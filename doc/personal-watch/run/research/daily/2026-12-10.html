@@ -43,8 +43,8 @@
 
 <header class="hero">
   <h1>论文观察日报 · 2026-12-10</h1>
-  <div class="sub">📄 每日滚动（早报 r382 + 午间 r386）· 今日进度 <b>5 / 5</b>（A 轨一次收满）· B 轨经典累计 <b>+15</b>（r382 +3 · r383 +3 · r384 +3 · r385 +3 · r386 +3）· 数据源 arXiv / OpenAlex / Crossref</div>
-  <div class="meta">更新：2026-12-10 12:0x CST（r386）｜ 双轨：A 最新论文 50%（今日 5/5）· B 经典论文 50%（B 累计 <b>761</b>）｜ 作者网 <b>766</b>（X 239）｜ 作者信 <b>318</b>（累计，今日 6/12）｜ 回复合计 16 封 / 15 人（实质 14/13 + 婉拒 2）</div>
+  <div class="sub">📄 每日滚动（早报 r382 + 午间 r386 + 下午 r387 + 晚间 r388 + 夜 r389 + 深夜 r390）· 今日进度 <b>5 / 5</b>（A 轨一次收满）· B 轨经典累计 <b>+27</b>（r382 +3 · r383 +3 · r384 +3 · r385 +3 · r386 +3 · r387 +3 · r388 +3 · r389 +3 · r390 +3）· 数据源 arXiv / OpenAlex / Crossref</div>
+  <div class="meta">更新：2026-12-10 22:3x CST（r390）｜ 双轨：A 最新论文 50%（今日 5/5）· B 经典论文 50%（B 累计 <b>773</b>）｜ 作者网 <b>781</b>（X 239）｜ 作者信 <b>319</b>（累计，今日 7/12）｜ 回复合计 17 封 / 15 人（实质 15/14 + 婉拒 2）</div>
 </header>
 
 <div class="note">
@@ -291,6 +291,190 @@
   </table>
 </div>
 
+<h3 class="sec">B 轨 · 经典论文（r387 · 15:00 时窗 +3 → 764）</h3>
+
+<div class="card">
+  <h2>762. McPAT: An Integrated Power, Area, and Timing Modeling Framework for Multicore and Manycore Architectures（架构级功耗-面积-时序建模）</h2>
+  <table class="kv">
+    <tr><th>出处 / 年份</th><td>MICRO-42 (2009) pp.469–480 · <b>2009</b> · Sheng Li · Jung Ho Ahn · Richard D. Strong et al. · Notre Dame / HP Labs / SNU / UCSD</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>2,959</b> / Crossref 1,859（查询日 2026-12-10）</td></tr>
+    <tr><th>DOI</th><td><a href="https://doi.org/10.1145/1669112.1669172">10.1145/1669112.1669172</a></td></tr>
+    <tr><th>一句话贡献</th><td>集成<b>功耗·面积·时序</b>的建模框架：微架构级核心/NoC/共享缓存/多域时钟 + 电路级关键路径时序/面积/动态·短路·漏电功耗（ITRS 90→22nm），XML 对接性能模拟器，可算 <b>EDA²P / EDAP</b>。</td></tr>
+    <tr><th>服务线</th><td>designflow（芯片/架构功耗-面积-时序评估 ground truth）/ harness（成本与能效口径）/ data（存储层级功耗）/ zhulong（EDA 评测轴）</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>763. SAT-Based Model Checking without Unrolling（IC3/PDR · 无展开 SAT 模型检测）</h2>
+  <table class="kv">
+    <tr><th>出处 / 年份</th><td>VMCAI 2011, LNCS 6538:70–87 · <b>2011</b> · Aaron R. Bradley · CU Boulder</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>868</b> / Crossref 468 / S2 842（查询日 2026-12-10）</td></tr>
+    <tr><th>DOI</th><td><a href="https://doi.org/10.1007/978-3-642-18275-4_7">10.1007/978-3-642-18275-4_7</a></td></tr>
+    <tr><th>一句话贡献</th><td>提出 <b>IC3/PDR</b>：维护过近似帧 F<sub>0..k</sub>，用 SAT 逐帧阻塞坏状态、泛化子句增量构造<b>归纳不变式</b>，<b>不展开转移关系</b>即得无界证明或反例，是硬件形式验证主流引擎。</td></tr>
+    <tr><th>服务线</th><td>designflow（形式性质/等价性判分 ground truth）/ harness（证明与反例口径）/ zhulong（EDA 评测轴）</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>764. Asymptotic Waveform Evaluation for Timing Analysis（AWE · 渐近波形评估）</h2>
+  <table class="kv">
+    <tr><th>出处 / 年份</th><td>IEEE TCAD 9(4):352–366 · <b>1990</b> · Lawrence T. Pillage · Ronald A. Rohrer · UT Austin / CMU</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>1,858</b> / Crossref 1,404（查询日 2026-12-10）</td></tr>
+    <tr><th>DOI</th><td><a href="https://doi.org/10.1109/43.45867">10.1109/43.45867</a></td></tr>
+    <tr><th>一句话贡献</th><td>提出 <b>AWE</b>：匹配初值与精确响应前 <b>2q−1 阶矩</b>到低阶 q-pole 模型，支持浮电容/接地电阻/电感/受控源；RC 树上退化为 RC-tree 法，是互连时序<b>模型降阶</b>奠基。</td></tr>
+    <tr><th>服务线</th><td>designflow（互连时序/延迟判分）/ harness（模型阶数与精度口径）/ zhulong（EDA 评测轴）/ data（片上互连 RC 建模）</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">B 轨 · 经典论文（r388 · 18:00 时窗 +3 → 767）</h3>
+
+<div class="card">
+  <h2>765. Test point insertion based on path tracing（可测性插入 · 路径追踪）</h2>
+  <table class="kv">
+    <tr><th>出处 / 年份</th><td>VTS 1996 pp.2–8 · <b>1996</b> · Nur A. Touba · Edward J. McCluskey · Stanford University</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>119</b> / Crossref 94（查询日 2026-12-10；Crossref&lt;500 按「开创范式 / 方法论常青」收）</td></tr>
+    <tr><th>DOI</th><td><a href="https://doi.org/10.1109/vtest.1996.510828">10.1109/vtest.1996.510828</a></td></tr>
+    <tr><th>一句话贡献</th><td>基于<b>路径追踪</b>的<b>测试点插入</b>：沿信号路径追踪，评估在何处插入<b>控制点 / 观测点</b>最能提升可测性（随机图样下的故障可测性），按代价-增益选点 —— test-point insertion / DFT 可测性增强经典。</td></tr>
+    <tr><th>服务线</th><td>designflow（可测性/故障覆盖判分）/ harness（test point 开销口径）/ zhulong（EDA 评测轴）</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>766. Reducing test application time for full scan embedded cores（Illinois scan · 扫描测试时间压缩）</h2>
+  <table class="kv">
+    <tr><th>出处 / 年份</th><td>FTCS-29 1999 pp.260–267 · <b>1999</b> · İlker Hamzaoğlu · Janak H. Patel · UIUC</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>323</b> / Crossref 255（查询日 2026-12-10；Crossref&lt;500 按「方法论常青 / 本领域权威」收）</td></tr>
+    <tr><th>DOI</th><td><a href="https://doi.org/10.1109/ftcs.1999.781060">10.1109/ftcs.1999.781060</a></td></tr>
+    <tr><th>一句话贡献</th><td>提出 <b>Illinois scan</b>：把全扫描链的<b>扫描输入在测试模式下并联/广播</b>（较少输入同时驱动多条子链），保持全扫描 ATPG 兼容的同时<b>大幅降低测试应用时间</b> —— broadcast scan / Illinois scan 奠基。</td></tr>
+    <tr><th>服务线</th><td>designflow（scan 测试成本/时间判分）/ harness（测试时间口径）/ zhulong（EDA 评测轴）</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>767. Test data compression for system-on-a-chip using Golomb codes（测试数据压缩 · Golomb 码）</h2>
+  <table class="kv">
+    <tr><th>出处 / 年份</th><td>VTS 2000 pp.113–120 · <b>2000</b> · Anshuman Chandra · Krishnendu Chakrabarty · Duke University</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>126</b> / Crossref 98（查询日 2026-12-10；Crossref&lt;500 按「方法论常青 / 本领域权威」收）</td></tr>
+    <tr><th>DOI</th><td><a href="https://doi.org/10.1109/vtest.2000.843834">10.1109/vtest.2000.843834</a></td></tr>
+    <tr><th>一句话贡献</th><td>用 <b>Golomb 码</b>对 SoC 测试数据（确定性 ATPG 向量）按 0/1 游程做<b>压缩/解压</b>、配片上解码器，保故障覆盖的同时显著降<b>测试数据体积</b>与 ATE 存储/测试应用时间 —— test-data compression 经典代表。</td></tr>
+    <tr><th>服务线</th><td>designflow（测试数据体积/传输判分）/ harness（压缩率口径）/ zhulong（EDA 评测轴）</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">B 轨 · 经典论文（r389 · 21:00 时窗 +3 → 770）</h3>
+
+<div class="card">
+  <h2>768. Noise in deep submicron digital design（互连串扰 / 信号完整性奠基）</h2>
+  <table class="kv">
+    <tr><th>出处 / 年份</th><td>ICCAD 1996 pp.524–531 · <b>1996</b> · Kenneth L. Shepard · Vijay Narayanan · IBM Research - Thomas J. Watson</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>233</b> / Crossref 230（查询日 2026-12-10；Crossref&lt;500 按「开创范式 / 方法论常青」收）</td></tr>
+    <tr><th>DOI</th><td><a href="https://doi.org/10.1109/iccad.1996.569906">10.1109/iccad.1996.569906</a></td></tr>
+    <tr><th>一句话贡献</th><td>系统建模深亚微米数字设计的<b>串扰噪声</b>（电容耦合在被侵害网络上造成的毛刺 / 延迟退化），给出考虑多侵害者聚合、开关时序窗口、驱动/接收端特性的<b>最坏情况噪声分析</b> —— signal integrity 奠基。</td></tr>
+    <tr><th>服务线</th><td>designflow（互连/信号完整性/噪声裕度判分）/ data（波形与串扰数据）/ harness / zhulong</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>769. Force-directed scheduling for the behavioral synthesis of ASICs（高层综合 · 力导向调度奠基）</h2>
+  <table class="kv">
+    <tr><th>出处 / 年份</th><td>IEEE TCAD 8(6):661–679 · <b>1989</b> · Pierre G. Paulin · John P. Knight · Bell Canada / Carleton University</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>1,162</b> / Crossref 782（查询日 2026-12-10；≥500）</td></tr>
+    <tr><th>DOI</th><td><a href="https://doi.org/10.1109/43.31522">10.1109/43.31522</a></td></tr>
+    <tr><th>一句话贡献</th><td>把高层综合（HLS）算子调度建模为<b>力导向</b>松弛：按操作 mobility 计算其落在各控制步的「力」，迭代移动操作以平衡资源/寄存器压力，得面积–延迟折中调度 —— force-directed scheduling / HLS 调度奠基。</td></tr>
+    <tr><th>服务线</th><td>designflow（HLS/调度 ground truth）/ harness（面积-延迟口径）/ zhulong</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>770. Inductance Calculations in a Complex Integrated Circuit Environment（互连电感 · PEEC 建模奠基）</h2>
+  <table class="kv">
+    <tr><th>出处 / 年份</th><td>IBM J. Res. Dev. 16(5):470–481 · <b>1972</b> · Albert E. Ruehli · IBM Research - Thomas J. Watson</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>1,129</b> / Crossref 850（查询日 2026-12-10；≥500）</td></tr>
+    <tr><th>DOI</th><td><a href="https://doi.org/10.1147/rd.165.0470">10.1147/rd.165.0470</a></td></tr>
+    <tr><th>一句话贡献</th><td>提出<b>部分元等效电路（PEEC）</b>：把互连导体的电感/部分电感按几何积分计算并等效为 R/L/C 受控源网络，使含电感的互连可在常规电路仿真中处理 —— 互连电感 / 传输线建模奠基。</td></tr>
+    <tr><th>服务线</th><td>designflow（互连电感/传输线建模）/ data（RLC 网络）/ harness / zhulong</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">B 轨 · 经典论文（r390 · 22:00 补时窗 +3 → 773）</h3>
+
+<div class="card">
+  <h2>771. Improving resolution in photolithography with a phase-shifting mask（相移掩模 · 分辨率增强技术 RET 奠基）</h2>
+  <table class="kv">
+    <tr><th>出处 / 年份</th><td>IEEE Trans. Electron Devices 29(12):1828–1836 · <b>1982</b> · M. D. Levenson · N. S. Viswanathan · R. A. Simpson · IBM（US）</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>747</b> / Crossref 450（查询日 2026-12-10；≥500）</td></tr>
+    <tr><th>DOI</th><td><a href="https://doi.org/10.1109/t-ed.1982.21037">10.1109/t-ed.1982.21037</a></td></tr>
+    <tr><th>一句话贡献</th><td>提出<b>相移掩模（PSM）</b>：在掩模相邻透光区引入交替 <b>0°/180° 相位</b>，使相邻开口衍射光<b>相消</b>、恢复被光学邻近效应抹平的对比度，提高分辨率 —— 分辨率增强技术（RET）/ 相移掩模奠基。</td></tr>
+    <tr><th>服务线</th><td>designflow（光刻/RET/可制造性判分）/ data（掩模-成像数据）/ harness / zhulong</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>772. Modeling of Lithography Related Yield Losses for CAD of VLSI Circuits（光刻相关良率 CAD 建模 · DFM 奠基）</h2>
+  <table class="kv">
+    <tr><th>出处 / 年份</th><td>IEEE TCAD 4(3):166–177 · <b>1985</b> · Wojciech P. Maly · Warsaw Tech / Carnegie Mellon</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>199</b> / Crossref 143（查询日 2026-12-10；Crossref&lt;500 按「开创范式 / 本领域权威」收）</td></tr>
+    <tr><th>DOI</th><td><a href="https://doi.org/10.1109/tcad.1985.1270112">10.1109/tcad.1985.1270112</a></td></tr>
+    <tr><th>一句话贡献</th><td>把<b>光刻导致的 IC 良率损失</b>（断线/桥连/针孔，由<b>缺陷密度</b>与<b>临界面积 critical area</b>决定）解析建模并接入 <b>CAD 流程</b>，使版图阶段即可预测/优化良率 —— DFM / lithography-aware yield 建模奠基。</td></tr>
+    <tr><th>服务线</th><td>designflow（DFM/良率/critical area）/ data（缺陷密度/工艺数据）/ harness / zhulong</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>773. Layout decomposition for triple patterning lithography（多重曝光 · 三重曝光版图分解奠基）</h2>
+  <table class="kv">
+    <tr><th>出处 / 年份</th><td>ICCAD 2011 pp.1–8 · <b>2011</b> · Bei Yu · Kun Yuan · Boyang Zhang（et al. 含 David Z. Pan）· UT Austin（Pan 组，论文时；OpenAlex 未给机构）</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>109</b> / Crossref 70（查询日 2026-12-10；Crossref&lt;500 按「开创范式 / 本领域权威」收）</td></tr>
+    <tr><th>DOI</th><td><a href="https://doi.org/10.1109/iccad.2011.6105297">10.1109/iccad.2011.6105297</a></td></tr>
+    <tr><th>一句话贡献</th><td>把<b>三曝光（triple patterning）</b>下的版图<b>着色/分解</b>建模为<b>图着色（冲突图 + 3-coloring）</b>，兼顾<b>着色可行性（冲突/奇数环）</b>与<b>分解代价（缝线 stitch、密度均衡）</b> —— 多重曝光版图分解奠基之一，后续 double/triple/quad 分解的基线。</td></tr>
+    <tr><th>服务线</th><td>designflow（多重曝光/版图分解）/ harness / zhulong（EDA 评测轴）/ data</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">对各线的可执行建议（6 线全覆盖 · r390）</h3>
+<table class="lines">
+  <tr><th>线</th><th>建议（可落地）</th></tr>
+  <tr><td><b>pretrain</b></td><td>无（本轮 A 轨未新收、B 轨为光刻/DFM/多重曝光经典，对预训练配方无直接结论）。</td></tr>
+  <tr><td><b>vision</b></td><td>无（本轮经典与视觉编码器/图文对无直接关系）。</td></tr>
+  <tr><td><b>harness</b></td><td>① 若评测涉及光刻/RET/版图分解题，判分须钉死<b>照明条件（NA/σ/光源形状）· resist model · pitch/defocus</b>，否则「分辨率/分解质量」不可比（<code>10.1109/t-ed.1982.21037</code>、<code>10.1109/iccad.2011.6105297</code>）；② 良率类题须固定<b>缺陷密度模型（Poisson / negative-binomial）+ critical area 提取口径</b>（<code>10.1109/tcad.1985.1270112</code>）。</td></tr>
+  <tr><td><b>data</b></td><td>PSM/RET、critical-area 良率、triple-patterning 分解可作<b>版图-制造</b>背景，但报告须注明是<b>建模/仿真输出而非硅实测</b>（<code>10.1109/t-ed.1982.21037</code>、<code>10.1109/tcad.1985.1270112</code>、<code>10.1109/iccad.2011.6105297</code>）。</td></tr>
+  <tr><td><b>zhulong</b></td><td>光刻/RET/多重曝光类经典仅作<b>单列背景轴</b>，不并入 3-run 论文数字；若做版图分解对比，报告记「冲突图构造·着色数·stitch 代价模型」三元组（<code>10.1109/iccad.2011.6105297</code>）。</td></tr>
+  <tr><td><b>designflow</b></td><td>① 光刻/RET 题判分须固定照明/工艺窗口，并能检出「仅调幅（OPC）vs 相移（PSM）」差异（<code>10.1109/t-ed.1982.21037</code>）；② 良率题用 <b>critical area 可解析真值</b>离线复核，固定缺陷密度模型（<code>10.1109/tcad.1985.1270112</code>）；③ 多重曝光分解题判分要同时验 <b>3-coloring 可行性（冲突/奇数环）</b> 与 <b>stitch 最小化</b>，固定间距阈值/着色数（<code>10.1109/iccad.2011.6105297</code>）。</td></tr>
+</table>
+
+<h3 class="sec">对各线的可执行建议（6 线全覆盖 · r389）</h3>
+<table class="lines">
+  <tr><th>线</th><th>建议（可落地）</th></tr>
+  <tr><td><b>pretrain</b></td><td>无（本轮 B 轨为互连/信号完整性/HLS 经典，对预训练配方无直接结论）。</td></tr>
+  <tr><td><b>vision</b></td><td>无（本轮经典与视觉编码器/图文对无直接关系）。</td></tr>
+  <tr><td><b>harness</b></td><td>① 串扰/噪声题判分须钉死<b>耦合电容模型 · 侵害者开关窗口 · 驱动/接收端阈值</b>，且区分 <b>functional noise（毛刺翻转）vs delay noise（延迟退化）</b>（<code>10.1109/iccad.1996.569906</code>）；② HLS/调度题判分须固定<b>资源约束（FU 数）· 延迟模型 · 是否允许 chaining/pipelining</b>（<code>10.1109/43.31522</code>）。</td></tr>
+  <tr><td><b>data</b></td><td>串扰/PEEC 经典可作片上互连 RLC 建模背景，但报告须注明是<b>建模输出而非硅实测</b>（<code>10.1109/iccad.1996.569906</code>、<code>10.1147/rd.165.0470</code>）。</td></tr>
+  <tr><td><b>zhulong</b></td><td>互连噪声/HLS/PEEC 经典作<b>单列背景轴</b>，不并入 3-run 论文数字；若做 HLS 调度对比，报告记「资源数·延迟模型·是否 chaining」三元组（<code>10.1109/43.31522</code>）。</td></tr>
+  <tr><td><b>designflow</b></td><td>① 串扰题要能检出「毛刺翻转 vs 仅延迟退化」，并固定侵害者窗口（<code>10.1109/iccad.1996.569906</code>）；② HLS 调度题固定资源库/时钟周期，「面积更小」须同资源库可比（<code>10.1109/43.31522</code>）；③ 含电感/传输线题须声明 <b>PEEC 离散粒度与回流路径/参考地</b>，否则高频/片上电感不可比（<code>10.1147/rd.165.0470</code>）。</td></tr>
+</table>
+
+<h3 class="sec">对各线的可执行建议（6 线全覆盖 · r388）</h3>
+<table class="lines">
+  <tr><th>线</th><th>建议（可落地）</th></tr>
+  <tr><td><b>pretrain</b></td><td>无（本轮 A 轨未新收、B 轨为测试/DFT 经典，对预训练配方无直接结论）。</td></tr>
+  <tr><td><b>vision</b></td><td>无（本轮经典与视觉编码器/图文对无直接关系）。</td></tr>
+  <tr><td><b>harness</b></td><td>① 测试类题须固定<b>故障模型 / 向量集</b>，并区分「随机图样可测性」与「确定性 ATPG 覆盖」（<code>10.1109/vtest.1996.510828</code>）；② 「测试时间 / 数据量下降」须同时报<b>原始向量集 / 扫描输入端口数 / 解码器开销</b>（<code>10.1109/ftcs.1999.781060</code>、<code>10.1109/vtest.2000.843834</code>）。</td></tr>
+  <tr><td><b>data</b></td><td>无直接数据配方结论；scan / 测试数据压缩经典仅作 EDA 测试成本背景（<code>10.1109/ftcs.1999.781060</code>、<code>10.1109/vtest.2000.843834</code>）。</td></tr>
+  <tr><td><b>zhulong</b></td><td>可把「test time / test data volume / 故障覆盖」作为<b>单列</b>纵轴（不并入 3-run 论文数字），口径写清故障模型 / 扫描链数 / 原始向量集。</td></tr>
+  <tr><td><b>designflow</b></td><td>① 可测性题判分要区分「随机可测 vs 确定性覆盖」，test point 的<b>面积/时序开销</b>须单列（<code>10.1109/vtest.1996.510828</code>）；② Illinois scan 题判分须能检出「<b>broadcast 冲突</b>」并声明 scan 链数/输入端口数（<code>10.1109/ftcs.1999.781060</code>）；③ 测试数据压缩题「压缩率」须固定原始向量集/故障覆盖/解码器开销，并报<b>向量 0 游程分布</b>（<code>10.1109/vtest.2000.843834</code>）。</td></tr>
+</table>
+
+<h3 class="sec">对各线的可执行建议（6 线全覆盖 · r387）</h3>
+<table class="lines">
+  <tr><th>线</th><th>建议（可落地）</th></tr>
+  <tr><td><b>pretrain</b></td><td>无（本轮 A 轨未新收、B 轨为架构级功耗/形式验证/互连时序经典，对预训练配方无直接结论）。</td></tr>
+  <tr><td><b>vision</b></td><td>无（本轮经典与视觉编码器/图文对无直接关系）。</td></tr>
+  <tr><td><b>harness</b></td><td>① 用 <code>cec/dsec</code> 作等价判分时，把结果拆 <b>PROVEN / DISPROVEN / INCONCLUSIVE(timeout)</b>，<code>INCONCLUSIVE</code> 不计 fail（作者自述：无重算术时 <code>cec</code>≈99%、<code>dsec</code>≈80% 通过，design-dependent；<code>10.1007/978-3-642-14295-6_5</code>）；② 引用 McPAT 功耗/面积/时序须声明<b>工艺节点·核心类型·是否耦合性能模拟器</b>（<code>10.1145/1669112.1669172</code>）。</td></tr>
+  <tr><td><b>data</b></td><td>① McPAT 可作为存储层级（共享缓存/内存控制器）<b>功耗-面积估算</b>的参照，但须注明是建模器输出而非硅实测（<code>10.1145/1669112.1669172</code>）；② AWE 的 RC/RLC 降阶可作片上互连 RC 建模背景（<code>10.1109/43.45867</code>）。</td></tr>
+  <tr><td><b>zhulong</b></td><td>评测报告可单列 <b>cec_timeout</b> 与 <b>是否含乘法器/重算术</b>，避免把「工具超时」误记为能力 fail（<code>10.1007/978-3-642-14295-6_5</code>）；互连/功耗类经典仅作背景，不并入 3-run 论文数字。</td></tr>
+  <tr><td><b>designflow</b></td><td>① 判分用 <code>cec</code> 时，题目须显式声明<b>是否允许 retiming / 顺序变换 / 是否移除无扇出 flop·memory·black_box·combo_loop</b>；允许顺序变换的题改用 <code>dsec</code>（<code>10.1007/978-3-642-14295-6_5</code>）；② ABC 重写收敛可用「改动节点 / 尝试节点 的移动平均跌破阈值」判停，替代固定 pass 预算（同 #709）；③ AWE 类时序题须声明<b>模型阶数 q、RC vs RLC</b>，不同 q 不可比（<code>10.1109/43.45867</code>）。</td></tr>
+</table>
+
 <h3 class="sec">对各线的可执行建议（6 线全覆盖 · r386）</h3>
 <table class="lines">
   <tr><th>线</th><th>建议（可落地）</th></tr>
@@ -330,13 +514,13 @@
     <li><b>检索</b>：<code>research/arxiv_fetch.py --fetch --json --seen research/SEEN.md</code>，15 条固化查询，<code>window_hours=72</code>（2026-12-06T16:03Z ~ 2026-12-09T16:03Z）；<code>n_kept=233</code>，<code>n_dropped=334</code>；15/15 查询 <code>200</code> + <code>application/atom+xml</code>。</li>
     <li><b>核验</b>：abs 5/5 <code>200</code> <code>text/html</code>；PDF 5/5 <code>200</code> <code>application/pdf</code>（800,780 / 466,431 / 757,326 / 1,462,175 / 592,314 B，均 &lt;5MB）。</li>
     <li><b>去重</b>：5 个 arXiv ID 在 <code>SEEN.md</code>/<code>papers.jsonl</code>/<code>TOP_K.jsonl</code>/近 7 天 <code>daily/</code> 均 0 命中。</li>
-    <li><b>B 轨核验</b>：OpenAlex 3/3 <code>200</code>（549/522/81）+ Crossref 3/3 <code>200</code>（405/285/66）+ DOI；r384 三篇均无 arXiv、PDF 因 IEEE/ACM 付费墙未取（贡献据 OpenAlex <code>abstract_inverted_index</code> + 公认表述，未据原文逐字核）；查重 0。</li>
+    <li><b>B 轨核验</b>：r390 OpenAlex 3/3 <code>200</code>（747 / 199 / 109）+ Crossref 3/3 <code>200</code>（450 / 143 / 70）+ DOI；三篇均无 arXiv、PDF 因 IEEE/ACM 付费墙未取（贡献据 OpenAlex 题名/机构 + 公认方法学表述，未逐字核原文）；查重 0（Levenson / Maly / triple patterning 均 0）。r389 OpenAlex 3/3 <code>200</code>（233 / 1,162 / 1,129）+ Crossref 3/3 <code>200</code>（230 / 782 / 850）+ DOI；三篇均无 arXiv、PDF 因 IEEE/IBM 付费墙未取（贡献据 OpenAlex 题名/机构 + 公认方法学表述，未逐字核原文）；查重 0（Noise in deep submicron / Force-directed / Inductance 均 0）。r388 OpenAlex 3/3 <code>200</code>（119 / 323 / 126）+ Crossref 3/3 <code>200</code>（94 / 255 / 98）+ DOI；三篇均无 arXiv、PDF 因 IEEE 付费墙未取（贡献据 OpenAlex 题名/机构 + 公认方法学表述，未逐字核原文）；查重 0（Touba / Illinois scan / Golomb 均 0）。r387 OpenAlex 3/3 <code>200</code>（2,959 / 868 / 1,858）+ Crossref 3/3 <code>200</code>（1,859 / 468 / 1,404）+ S2 1/1（868→842）+ DOI；三篇均无 arXiv、PDF 因 ACM/Springer/IEEE 付费墙未取（McPAT/AWE 贡献据 OpenAlex <code>abstract_inverted_index</code>，IC3 源站 502 未取、贡献据标题 + 领域标准定义并已标注）；查重 0。r386：OpenAlex 3/3（549/522/81）+ Crossref 3/3（405/285/66）。</li>
     <li><b>news_ready</b>：0 条（本期无发布/首次/开源事件）。<b>voice_ready</b>：0 条（本轮未做 X 抓取）。</li>
   </ul>
 </div>
 
 <footer>
-  research 线 · 双轨（A 最新论文 50% / B 经典论文 50% + 作者关系网 + 回信跟踪）· 生成于 2026-12-10 12:0x CST（r386；含 r382 早报 + r383/r384/r385/r386 B 轨补录）<br>
+  research 线 · 双轨（A 最新论文 50% / B 经典论文 50% + 作者关系网 + 回信跟踪）· 生成于 2026-12-10 22:3x CST（r390；含 r382 早报 + r383–r390 B 轨补录 + r390 B 轨（相移掩模 RET/光刻良率 CAD/三重曝光分解）；r387 收 Mishchenko/ABC 实质回信；r388 发 Touba 请教信 #321；r390 四新经典作者无 A 级邮箱只建档、0 发信）<br>
   产物：<code>research/daily/2026-12-10.html</code>（本文件，自包含、零外链）· 索引 <code>research/daily/index.html</code> · 台账 <code>research/SEEN.md</code> / <code>research/papers.jsonl</code> / <code>research/classic/PAPERS.md</code> / <code>research/classic/AUTHORS.md</code> / <code>research/mail/发送记录.md</code>
 </footer>
 

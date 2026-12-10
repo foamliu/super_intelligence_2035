@@ -9,6 +9,10 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
+**本轮快照**：累计 **773** 条（**r390 · 2026-12-10 22:3x +3 → 773**（承接 r389 的 #768–#770 = 770；B 轨补「光刻相移掩模 RET / 光刻相关良率 CAD / 三重曝光版图分解」三处真空白，均非 arXiv、OpenAlex+Crossref 双源被引 + DOI，条目级查重 0 命中）：Improving resolution in photolithography with a phase-shifting mask〔Levenson-Viswanathan-Simpson〕`10.1109/t-ed.1982.21037`（**747**/Crossref 450，IEEE Trans. Electron Devices 29(12):1828–1836，1982，IBM；相移掩模以交替 0/180° 相位使相邻透光区衍射相消恢复对比度，分辨率增强技术 RET / PSM 奠基，designflow/data/harness/zhulong）/ Modeling of Lithography Related Yield Losses for CAD of VLSI Circuits〔Maly〕`10.1109/tcad.1985.1270112`（**199**/Crossref 143，IEEE TCAD 4(3):166–177，1985，Warsaw Tech/CMU；缺陷密度 + 临界面积 critical area 解析建模并接入 CAD，DFM/lithography-aware yield 奠基，<500 按开创范式收，designflow/data/harness/zhulong）/ Layout decomposition for triple patterning lithography〔Bei Yu 等〕`10.1109/iccad.2011.6105297`（**109**/Crossref 70，ICCAD 2011 pp.1–8，UT Austin David Z. Pan 组〔论文时，OpenAlex 未给机构〕；冲突图 + 3-coloring 兼顾着色可行性与缝线 stitch/密度代价，多重曝光版图分解奠基，<500 按开创范式/本领域权威收，designflow/harness/zhulong/data）；本轮归属：designflow +3 · harness +3 · zhulong +3 · data +2 · pretrain/posttrain/vision/SLM 各 +0）
+**本轮快照**：累计 **770** 条（**r389 · 2026-12-10 21:0x +3 → 770**（承接 r388 的 #765–#767 = 767；B 轨补「互连串扰/信号完整性 / 高层综合力导向调度 / 互连电感 PEEC 建模」三处真空白，均非 arXiv、OpenAlex+Crossref 双源被引 + DOI，条目级查重 0 命中）：Noise in deep submicron digital design〔Shepard-Narayanan〕`10.1109/iccad.1996.569906`（**233**/Crossref 230，ICCAD 1996 pp.524–531，IBM Watson；深亚微米串扰噪声建模与最坏情况分析，signal integrity 奠基，designflow/data/harness/zhulong）/ Force-directed scheduling for the behavioral synthesis of ASICs〔Paulin-Knight〕`10.1109/43.31522`（**1,162**/Crossref 782，IEEE TCAD 8(6):661–679，1989，Bell Canada/Carleton；力导向调度按操作移动平衡资源压力，高层综合 HLS 奠基，designflow/harness/zhulong）/ Inductance Calculations in a Complex Integrated Circuit Environment〔Ruehli〕`10.1147/rd.165.0470`（**1,129**/Crossref 850，IBM J. Res. Dev. 16(5):470–481，1972，IBM Watson；PEEC 部分元等效电路，互连电感/传输线建模奠基，designflow/data/harness/zhulong）；本轮归属：designflow +3 · harness +3 · zhulong +3 · data +2 · pretrain/posttrain/vision/SLM 各 +0）
+**本轮快照**：累计 **767** 条（**r388 · 2026-12-10 18:0x +3 → 767**（承接 r387 的 #762–#764 = 764；B 轨补「可测性插入 test point insertion / 扫描测试时间压缩 Illinois scan / 测试数据压缩 Golomb 码」三处真空白，均非 arXiv、OpenAlex+Crossref 双源被引 + DOI，条目级查重 0 命中）：Test point insertion based on path tracing〔Touba-McCluskey〕`10.1109/vtest.1996.510828`（**119**/Crossref 94，VTS 1996 pp.2–8，Stanford；按路径追踪选控制/观测点以提升可测性，test-point insertion 经典，designflow/harness/zhulong）/ Reducing test application time for full scan embedded cores〔Illinois scan · Hamzaoğlu-Patel〕`10.1109/ftcs.1999.781060`（**323**/Crossref 255，FTCS-29 1999 pp.260–267，UIUC；扫描输入并联/广播式全扫描降测试应用时间，designflow/harness/zhulong）/ Test data compression for system-on-a-chip using Golomb codes〔Chandra-Chakrabarty〕`10.1109/vtest.2000.843834`（**126**/Crossref 98，VTS 2000 pp.113–120，Duke；Golomb 码按游程压缩测试数据 + 片上解码器，降 volume/测试时间；Crossref<500 按「方法论常青/本领域权威」收，designflow/harness/zhulong）；本轮归属：designflow +3 · harness +3 · zhulong +3 · pretrain/posttrain/vision/data/SLM 各 +0）
+**本轮快照**：累计 **764** 条（**r387 · 2026-12-10 15:0x +3 → 764**（承接 r386 的 #759–#761 = 761；B 轨补「架构级功耗-面积-时序建模 McPAT / SAT 无展开模型检测 IC3(PDR) / 渐近波形评估 AWE」三处真空白，均非 arXiv、OpenAlex+Crossref 双源被引 + DOI，条目级查重 0 命中）：McPAT: An Integrated Power, Area, and Timing Modeling Framework for Multicore and Manycore Architectures〔Li-Ahn-Strong et al.〕`10.1145/1669112.1669172`（**2,959**/Crossref 1,859，MICRO-42 2009 pp.469–480，Notre Dame/HP Labs/SNU/UCSD；微架构级核心/NoC/共享缓存/多域时钟 + 电路级关键路径时序/面积/动态·短路·漏电功耗（ITRS 90→22nm，bulk/SOI/双栅），XML 接口配性能模拟器，提出 EDA²P/EDAP；designflow/harness/data/zhulong）/ SAT-Based Model Checking without Unrolling〔IC3/PDR · Bradley〕`10.1007/978-3-642-18275-4_7`（**868**/Crossref 468/S2 842，VMCAI 2011 LNCS 6538 pp.70–87，CU Boulder；按帧 F_0..F_k 增量学习归纳不变式、SAT 逐帧阻塞坏状态并泛化到子句，不展开转移关系即得无界证明或反例，IC3/PDR 奠基；designflow/harness/zhulong）/ Asymptotic waveform evaluation for timing analysis〔AWE · Pillage-Rohrer〕`10.1109/43.45867`（**1,858**/Crossref 1,404，IEEE TCAD 9(4):352–366，1990，UT Austin/CMU；匹配初值与精确响应前 2q−1 阶矩到低阶 q-pole 模型，支持浮电容/接地电阻/电感/受控源，RC 树上退化为 RC-tree 法，互连时序模型降阶奠基；designflow/harness/zhulong/data）；本轮归属：designflow +3 · harness +3 · zhulong +3 · data +2 · pretrain/posttrain/vision/SLM/recruit 各 +0）
 **本轮快照**：累计 **758** 条（**r385 · 2026-12-10 09:0x +3 → 758**（承接 r384 的 #753–#755 = 755；B 轨补「多阈值电压 CMOS 电源门控 / 动态电压频率调节 DVFS / 内建自测试 BIST」三处真空白，均非 arXiv、OpenAlex+Crossref 双源被引 + DOI，条目级查重 0 命中）：1-V power supply high-speed digital circuit technology with multithreshold-voltage CMOS〔Mutoh et al.〕`10.1109/4.400426`（**1,204**/Crossref 784，IEEE JSSC 30(8):847–854，1995，NTT；低阈值管保 1V 速度、高阈值管作 sleep 开关抑漏电，1.7ns/0.3µW/MHz/gate，designflow/harness/data）/ A dynamic voltage scaled microprocessor system〔Burd-Pering-Stratakos-Brodersen〕`10.1109/4.881202`（**813**/Crossref 541，IEEE JSSC 35(11):1571–1580，2000，UC Berkeley；1.2–3.8V <70µs 切换、6–85 MIPS、最高 26200 MIPS/W，DVFS 系统代表作，designflow/harness/data）/ Built-In Self-Test Techniques〔McCluskey〕`10.1109/mdt.1985.294856`（**432**/Crossref 283，IEEE Design & Test 2(2):21–28，1985，Stanford；片上向量生成 + 响应签名 LFSR、扫描/边界扫描，Crossref<500 按「开创范式/方法论常青」收，designflow/harness/zhulong）；本轮归属：designflow +3 · harness +3 · data +2 · zhulong +1 · pretrain/posttrain/vision/SLM 各 +0）
 **本轮快照**：累计 **755** 条（**r384 · 2026-12-10 06:0x +3 → 755**（承接 r383 的 #750–#752 = 752；B 轨补「有用时钟偏斜 / 工艺绑定 DAG 匹配 / 3-D 全局布线层分配」三处真空白，均非 arXiv、OpenAlex+Crossref 双源被引 + DOI，条目级查重 0 命中）：Clock skew optimization〔Fishburn〕`10.1109/12.55696`（**549**/Crossref 405，IEEE Trans. Computers 39(7):945–951，1990，Bell Labs；把时钟路径延迟当作可调量（useful skew），两个线性规划分别最小化时钟周期/最大化安全裕度，并处理 CMOS N/P 驱动不对称引起的偏斜，designflow/harness/zhulong）/ DAGON: technology binding and local optimization by DAG matching〔Keutzer〕`10.1145/37888.37940`（**522**/Crossref 285，DAC 1987 pp.341–347，UC Berkeley〔论文时 AT&T Bell Labs〕；把工艺无关电路表示为 DAG、对 >3000 库模式做 DAG 匹配得到局部最优技术绑定的奠基工作，designflow/zhulong/harness）/ NCTU-GR〔Dai-Liu-Li〕`10.1109/tvlsi.2010.2102780`（**81**/Crossref 66，IEEE TVLSI 20(3):459–472，2012，NCTU；拥塞驱动 2-D 全局布线 + 演化式 rip-up/reroute + 层移动松弛的过孔最小化层分配，ISPD-2008 前二同等质量且 18.47× 更快；Crossref<500 按「本领域权威/方法论常青」收，designflow/zhulong/harness）；本轮归属：designflow +3 · zhulong +3 · harness +3 · data/pretrain/posttrain/vision/SLM 各 +0）
 **本轮快照**：累计 **752** 条（**r383 · 2026-12-10 03:0x +3 → 752**（承接 r382 的 #747–#749 = 749；B 轨补「模拟退火布局/布线 TimberWolf / 通道布线 Yoshimura-Kuh / 波形松弛 WR」三处真空白，均非 arXiv、OpenAlex+Crossref 双源被引 + DOI，条目级查重 0 命中）：The TimberWolf placement and routing package〔Sechen-Sangiovanni〕`10.1109/jssc.1985.1052337`（**548**/Crossref 351，IEEE JSSC 20(2):510–522，1985，UC Berkeley；模拟退火统一驱动标准单元/宏单元/门阵列布局 + 全局布线，工业电路面积节省 15%–62%，designflow/zhulong/harness）/ Efficient Algorithms for Channel Routing〔Yoshimura-Kuh〕`10.1109/tcad.1982.1269993`（**558**/Crossref 430，IEEE TCAD 1(1):25–35，1982，NEC/UC Berkeley；合并网络而非逐网分配轨道，8 算例 6 最优，designflow/zhulong/harness）/ The Waveform Relaxation Method for Time-Domain Analysis of Large Scale ICs〔Lelarasmee-Ruehli-Sangiovanni〕`10.1109/tcad.1982.1270004`（**917**/Crossref 658，IEEE TCAD 1(3):131–145，1982，UC Berkeley/IBM Watson；子系统分解 + 整段时间积分迭代求解，收敛充分条件，designflow/harness/zhulong）；本轮归属：designflow +3 · zhulong +3 · harness +3 · data/pretrain/posttrain/vision/SLM 各 +0）
@@ -12576,3 +12580,183 @@
 | 与我们工作的关系 | **designflow（主 · 低功耗时序题/判分）/ harness（次 · 功耗口径）/ data（次 · 处理器低功耗）/ zhulong（次 · EDA 评测轴）**。<b>动作</b>：① 低功耗题判分须声明**动态功耗 vs 漏电、是否计门控开销（ICG 面积/延迟）**；② 派生时钟必须**功能等价**——判分要能检出「省电但改功能」的门控；③ 与 DVFS(#757)/MTCMOS(#756) 合成能效轴。 |
 | 首次收录 | **2026-12-10**（r386 · 12:0x） |
 | 核验状态 | OpenAlex **`200`**（322；article；IEEE TCAS-I 47(3):415–420；有 `abstract_inverted_index`）+ Crossref **`200`**（164；卷期页码一致）+ DOI `10.1109/81.841927`；无 arXiv；PDF 因 IEEE 付费墙**未取**（一句话贡献据 OpenAlex 摘要，未据原文逐字核数）；条目级查重 0 命中（Clock-gating and its application 0 / 841927 0）。 |
+
+## 762. McPAT: An Integrated Power, Area, and Timing Modeling Framework for Multicore and Manycore Architectures（架构级功耗-面积-时序建模）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | McPAT: An Integrated Power, Area, and Timing Modeling Framework for Multicore and Manycore Architectures |
+| 作者（前 3） | Sheng Li · Jung Ho Ahn · Richard D. Strong（共 **6** 位，含 Jay B. Brockman / Dean Michael Tullsen / Norman Paul Jouppi；University of Notre Dame / Hewlett-Packard Labs / Seoul National University / UC San Diego〔OpenAlex 机构逐条核〕） |
+| 年份 | **2009**（MICRO-42: Proceedings of the 42nd Annual IEEE/ACM International Symposium on Microarchitecture, pp.469–480） |
+| 会议 / 期刊 | **MICRO 2009**（OpenAlex source；Crossref 页码 469–480 一致） |
+| 被引数 | **2,959**（OpenAlex `10.1145/1669112.1669172`，查询日 **2026-12-10**；Crossref = 1,859；≥500） |
+| arXiv / DOI | 无 arXiv（2009 年）｜DOI <https://doi.org/10.1145/1669112.1669172> |
+| 一句话贡献 | 一个**集成功率、面积、时序**的建模框架：微架构级覆盖**顺序/乱序核心、片上网络、共享缓存、集成内存控制器、多域时钟**；电路/工艺级支持**关键路径时序、面积、动态·短路·漏电功耗**建模，覆盖 ITRS 路线图 90nm→22nm 的 bulk CMOS / SOI / 双栅器件；以**灵活 XML 接口**对接多种性能模拟器，并可算 **EDA²P / EDAP** 等能效-面积复合指标（22nm PARSEC 案例：不计成本聚 8 核能耗-延迟最优，计成本聚 4 核 EDA²P/EDAP 最优）。 |
+| 与我们工作的关系 | **designflow（主 · 芯片/架构级功耗-面积-时序评估 ground truth）/ harness（次 · 成本与能效口径）/ data（次 · 存储层级功耗）/ zhulong（次 · EDA 评测轴）**。<b>动作</b>：① 凡引用 McPAT 数字，判分/报告须声明**工艺节点、核心类型、NoC/缓存配置、是否耦合性能模拟器**——McPAT 是**建模器输出**，不是硅实测；② 「能效更优」须固定**指标（EDP/EDA²P/EDAP）与成本是否计入**，否则结论不可比；③ 与 CACTI(#713 缓存)、HotSpot(#711 热)、CACTI/DRAM 轴合成「性能-功耗-面积-温度」评估链。 |
+| 首次收录 | **2026-12-10**（r387 · 15:0x） |
+| 核验状态 | OpenAlex **`200`**（2,959；MICRO；有 `abstract_inverted_index`，贡献据此重建）+ Crossref **`200`**（1,859；页码 469–480）+ DOI `10.1145/1669112.1669172`；无 arXiv；PDF 因 ACM 付费墙**未取**；条目级查重 0 命中（McPAT 0 / Power, Area, and Timing Modeling 0 / 1669172 0）。 |
+
+## 763. SAT-Based Model Checking without Unrolling（IC3/PDR · 无展开 SAT 模型检测）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | SAT-Based Model Checking without Unrolling |
+| 作者（前 3） | Aaron R. Bradley（**独著**；University of Colorado Boulder〔OpenAlex 机构核〕） |
+| 年份 | **2011**（VMCAI 2011: Verification, Model Checking, and Abstract Interpretation, LNCS 6538, pp.70–87） |
+| 会议 / 期刊 | **VMCAI 2011**（OpenAlex source = Lecture Notes in Computer Science；Crossref 页码 70–87 一致） |
+| 被引数 | **868**（OpenAlex `10.1007/978-3-642-18275-4_7`，查询日 **2026-12-10**；Crossref = 468；Semantic Scholar = 842；≥500） |
+| arXiv / DOI | 无 arXiv（2011 年）｜DOI <https://doi.org/10.1007/978-3-642-18275-4_7> |
+| 一句话贡献 | 提出 **IC3（后称 PDR, Property Directed Reachability）**：维护一串**过近似帧 F_0..F_k**，用 **SAT 查询逐帧阻塞可达坏状态**、把反例子句**泛化后加入相邻帧**，从而**增量构造归纳不变式**——**不展开转移关系**即得到**无界安全性证明或反例**，通常比 BMC / k-归纳更具可扩展性，是硬件形式验证的主流引擎之一。 |
+| 与我们工作的关系 | **designflow（主 · 形式性质/等价性判分 ground truth）/ harness（次 · 证明与反例口径）/ zhulong（次 · EDA 评测轴）**。<b>动作</b>：① 判分必须区分 **bounded BMC 通过**（只证到 k 步）与 **unbounded 证明**（IC3 之类给出归纳不变式）——两者不可混为「verified」；② 反例须可**回放**（给定输入序列在 RTL/网表上复现），否则不算证据；③ 与 ROBDD(#699)、SAT/GRASP(#703)、ABC(#722) 合成「等价性检查 / 性质验证」链。 |
+| 首次收录 | **2026-12-10**（r387 · 15:0x） |
+| 核验状态 | OpenAlex **`200`**（868；LNCS；**无 `abstract_inverted_index`**）+ Crossref **`200`**（468；页码 70–87；VMCAI）+ Semantic Scholar **`200`**（842；`openAccessPdf` GREEN，但 `abstract` 被出版方 elide）；无 arXiv；PDF 源站 `ecee.colorado.edu/~bradleya/ic3/ic3_bradley.pdf` 本轮直连 `502` / 代理 `000` **未取**（一句话贡献据论文标题 + IC3/PDR 领域标准定义，已如实标注未逐字核原文）；条目级查重 0 命中（SAT-Based Model Checking 0 / without Unrolling 0 / 18275 0）。 |
+
+## 764. Asymptotic Waveform Evaluation for Timing Analysis（AWE · 渐近波形评估）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Asymptotic Waveform Evaluation for Timing Analysis |
+| 作者（前 3） | Lawrence T. Pillage · Ronald A. Rohrer（共 **2** 位；The University of Texas at Austin / Carnegie Mellon University〔OpenAlex 机构核〕） |
+| 年份 | **1990**（IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems, 9(4):352–366） |
+| 会议 / 期刊 | **IEEE TCAD 1990**（OpenAlex source；Crossref 卷期页码一致 9(4):352–366） |
+| 被引数 | **1,858**（OpenAlex `10.1109/43.45867`，查询日 **2026-12-10**；Crossref = 1,404；≥500） |
+| arXiv / DOI | 无 arXiv（1990 年）｜DOI <https://doi.org/10.1109/43.45867> |
+| 一句话贡献 | 提出 **AWE（渐近波形评估）**：对**线性 RLC 电路**响应做广义近似——匹配**初始边界条件**与**精确响应的前 2q−1 阶矩**到**低阶 q-pole 模型**；RLC 互连可含**浮电容、接地电阻、电感、线性受控源**；对 **RC 树**，一阶 AWE 即退化为经典 RC-tree 法。为**互连/时序分析**提供了矩匹配式**模型降阶**奠基。 |
+| 与我们工作的关系 | **designflow（主 · 互连时序/延迟判分）/ harness（次 · 模型阶数与精度口径）/ zhulong（次 · EDA 评测轴）/ data（次 · 片上互连 RC 建模）**。<b>动作</b>：① 引用 AWE 类时序结果须声明**模型阶数 q（矩数 2q−1）、RC 还是 RLC、是否含受控源/电感**——不同 q 的精度与稳定性不可比；② 「延迟更小」须固定**线长/寄生提取/驱动负载**；③ 与 Elmore/RC-tree、SPICE2(#718)、波形松弛 WR(#752) 合成「互连-时序仿真」链。 |
+| 首次收录 | **2026-12-10**（r387 · 15:0x） |
+| 核验状态 | OpenAlex **`200`**（1,858；IEEE TCAD 9(4):352–366；有 `abstract_inverted_index`，贡献据此重建）+ Crossref **`200`**（1,404；卷期页码一致）+ DOI `10.1109/43.45867`；无 arXiv；PDF 因 IEEE 付费墙**未取**；条目级查重 0 命中（Asymptotic Waveform 0 / 45867 0）。 |
+
+## 765. Test point insertion based on path tracing（可测性插入 · 路径追踪）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Test point insertion based on path tracing |
+| 作者（前 3） | Nur A. Touba · Edward J. McCluskey（共 **2** 位；Stanford University〔OpenAlex 机构核〕） |
+| 年份 | **1996**（Proc. 14th IEEE VLSI Test Symposium, pp.2–8；OpenAlex `publication_year` 记为 2002、Crossref/会议为 VTS 1996，以会议年份为准并如实标注） |
+| 会议 / 期刊 | **VTS 1996**（IEEE VLSI Test Symposium；OpenAlex source = IEEE VLSI Test Symposium） |
+| 被引数 | **119**（OpenAlex `10.1109/vtest.1996.510828`，查询日 **2026-12-10**；Crossref = 94；Crossref<500 按「开创范式 / 方法论常青」收） |
+| arXiv / DOI | 无 arXiv（1996 年）｜DOI <https://doi.org/10.1109/vtest.1996.510828> |
+| 一句话贡献 | 提出**基于路径追踪（path tracing）的测试点插入**：沿信号路径追踪，评估在何处插入**控制点 / 观测点**最能提升可测性（改善随机图样下的故障可测性），按代价-增益选择测试点 —— 是 test-point insertion / DFT 可测性增强的经典方法。 |
+| 与我们工作的关系 | **designflow（主 · 可测性 / 故障覆盖判分）/ harness（次 · test point 开销口径）/ zhulong（次 · EDA 评测轴）**。<b>动作</b>：① 判分须区分**随机图样可测性**与**确定性 ATPG 覆盖率**，test point 带来的 pattern 数 / 覆盖率须固定故障模型；② 控制点/观测点有**面积/时序开销**，须单列；③ 与 LSSD(#720)、Illinois scan(#766)、Golomb 压缩(#767) 合成「DFT → 测试成本」链。 |
+| 首次收录 | **2026-12-10**（r388 · 18:0x） |
+| 核验状态 | OpenAlex **`200`**（119；VTS；biblio 2–8；无 `abstract_inverted_index`）+ Crossref **`200`**（94；pages 2–8；`Proceedings of 14th VLSI Test Symposium`）+ DOI `10.1109/vtest.1996.510828`；无 arXiv；PDF 因 IEEE 付费墙**未取**（一句话贡献据 OpenAlex 题名/机构 + 路径追踪 test-point insertion 公认表述，未据原文逐字核数）；条目级查重 0 命中（Touba 0 / test point insertion 0 / 510828 0）。 |
+
+## 766. Reducing test application time for full scan embedded cores（Illinois scan · 扫描测试时间压缩）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Reducing test application time for full scan embedded cores |
+| 作者（前 3） | İlker Hamzaoğlu · Janak H. Patel（共 **2** 位；University of Illinois Urbana-Champaign〔OpenAlex 机构核〕） |
+| 年份 | **1999**（Digest of Papers, Twenty-Ninth Annual International Symposium on Fault-Tolerant Computing (FTCS-29), pp.260–267；OpenAlex `publication_year` 记为 2003，以会议 1999 为准并如实标注） |
+| 会议 / 期刊 | **FTCS-29 1999**（IEEE International Symposium on Fault-Tolerant Computing） |
+| 被引数 | **323**（OpenAlex `10.1109/ftcs.1999.781060`，查询日 **2026-12-10**；Crossref = 255；Crossref<500 按「方法论常青 / 本领域权威」收） |
+| arXiv / DOI | 无 arXiv（1999 年）｜DOI <https://doi.org/10.1109/ftcs.1999.781060> |
+| 一句话贡献 | 提出 **Illinois scan**：把全扫描链的**扫描输入在测试模式下并联/广播**（用较少的扫描输入同时驱动多条子链），在保持全扫描 ATPG 兼容的同时**大幅降低测试应用时间**（减少向量加载周期），是 **broadcast scan / Illinois scan architecture** 的奠基工作。 |
+| 与我们工作的关系 | **designflow（主 · scan 测试成本/时间判分）/ harness（次 · 测试时间口径）/ zhulong（次 · EDA 评测轴）**。<b>动作</b>：① 「test time 更短」须固定 **scan 链数 / 扫描输入端口数 / 故障模型**；② Illinois scan 依赖 **broadcast 兼容性**（子链间无冲突），判分须能检出「broadcast 冲突」；③ 与 LSSD(#720)、path-tracing(#765)、Golomb 压缩(#767) 合成「scan → test time → test data」链；Patel 亦 HITEC(#722) 作者。 |
+| 首次收录 | **2026-12-10**（r388 · 18:0x） |
+| 核验状态 | OpenAlex **`200`**（323；FTCS；biblio 260–267）+ Crossref **`200`**（255；pages 260–267；`Digest of Papers FTCS-29`）+ DOI `10.1109/ftcs.1999.781060`；无 arXiv；PDF 因 IEEE 付费墙**未取**（一句话贡献据 OpenAlex 题名/机构 + Illinois scan 公认表述，未据原文逐字核数）；条目级查重 0 命中（Illinois 0〔PAPERS 内仅清单元数据〕/ ftcs.1999.781060 0）。 |
+
+## 767. Test data compression for system-on-a-chip using Golomb codes（测试数据压缩 · Golomb 码）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Test data compression for system-on-a-chip using Golomb codes |
+| 作者（前 3） | Anshuman Chandra · Krishnendu Chakrabarty（共 **2** 位；Duke University〔OpenAlex 机构核〕） |
+| 年份 | **2000**（Proc. 18th IEEE VLSI Test Symposium (VTS), pp.113–120；OpenAlex `publication_year` 记为 2002，以会议 2000 为准并如实标注） |
+| 会议 / 期刊 | **VTS 2000**（IEEE VLSI Test Symposium） |
+| 被引数 | **126**（OpenAlex `10.1109/vtest.2000.843834`，查询日 **2026-12-10**；Crossref = 98；Crossref<500 按「方法论常青 / 本领域权威」收） |
+| arXiv / DOI | 无 arXiv（2000 年）｜DOI <https://doi.org/10.1109/vtest.2000.843834> |
+| 一句话贡献 | 用 **Golomb 码**对 SoC 测试数据（确定性 ATPG 向量）做**压缩/解压**：按 0/1 游程做 Golomb 编码、配片上解码器，在保持故障覆盖的同时显著降低**测试数据体积**与 **ATE 存储 / 测试应用时间**；是 **test-data compression（编码式压缩）** 的经典代表。 |
+| 与我们工作的关系 | **designflow（主 · 测试数据体积/传输判分）/ harness（次 · 压缩率口径）/ zhulong（次 · EDA 评测轴）**。<b>动作</b>：① 「压缩率更高」须固定**原始向量集 / 故障覆盖 / 解码器开销**；② 压缩前提是测试集中 **0 游程多**，须报**向量分布**；③ 与 Illinois scan(#766)、X-Compact 响应压缩(#760)、LSSD(#720) 合成「test data volume」链。 |
+| 首次收录 | **2026-12-10**（r388 · 18:0x） |
+| 核验状态 | OpenAlex **`200`**（126；VTS；biblio 113–120）+ Crossref **`200`**（98；pages 113–120；`Proceedings 18th IEEE VLSI Test Symposium`）+ DOI `10.1109/vtest.2000.843834`；无 arXiv；PDF 因 IEEE 付费墙**未取**（一句话贡献据 OpenAlex 题名/机构 + Golomb 码测试数据压缩公认表述，未据原文逐字核数）；条目级查重 0 命中（Golomb 0 / test data compression 0 / vtest.2000.843834 0）。 |
+
+## 768. Noise in deep submicron digital design（互连串扰 / 信号完整性奠基）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Noise in deep submicron digital design |
+| 作者（前 3） | Kenneth L. Shepard · Vijay Narayanan（共 **2** 位；IBM Research - Thomas J. Watson Research Center〔OpenAlex 机构核〕） |
+| 年份 | **1996**（Proc. IEEE/ACM International Conference on Computer-Aided Design (ICCAD) 1996, pp.524–531；OpenAlex `publication_year` 记为 2002、Crossref `issued` 无年份，以会议 1996 为准并如实标注） |
+| 会议 / 期刊 | **ICCAD 1996**（IEEE/ACM International Conference on Computer-Aided Design；OpenAlex source = International Conference on Computer Aided Design） |
+| 被引数 | **233**（OpenAlex `10.1109/iccad.1996.569906`，查询日 **2026-12-10**；Crossref = 230；<500 但按「开创范式 / 方法论常青」收：signal integrity 奠基） |
+| arXiv / DOI | 无 arXiv（1996 年）｜DOI <https://doi.org/10.1109/iccad.1996.569906> |
+| 一句话贡献 | 系统建模**深亚微米数字设计的串扰噪声**：由相邻导线**电容耦合**在被侵害网络（victim）上引起的**毛刺（glitch）/ 延迟退化**，给出考虑多侵害者聚合、开关时序窗口与驱动/接收端特性的**最坏情况噪声分析**——是 **signal integrity / crosstalk noise 分析**的奠基工作。 |
+| 与我们工作的关系 | **designflow（主 · 互连/信号完整性/噪声裕度判分）/ data（次 · 波形与串扰数据）/ harness（次）/ zhulong（次 · EDA 评测轴）**。<b>动作</b>：① 噪声类题判分须固定**耦合电容模型、侵害者开关窗口、驱动强度/接收端阈值**，否则「噪声更小」不可比；② 与 AWE(#764 互连降阶) 与 PEEC(#770 电感) 合成「互连 RLC + 串扰」建模链；③ 报告须区分 **functional noise failure（毛刺翻转） vs delay noise（延迟退化）**，二者判据不同。 |
+| 首次收录 | **2026-12-10**（r389 · 21:0x） |
+| 核验状态 | OpenAlex **`200`**（233；ICCAD；biblio 524–531；authors 机构 = IBM Watson）+ Crossref **`200`**（230；pages 524–531；`Proceedings of International Conference on Computer Aided Design`）+ DOI `10.1109/iccad.1996.569906`；无 arXiv；PDF 因 IEEE 付费墙**未取**（一句话贡献据 OpenAlex 题名/机构 + 深亚微米串扰噪声公认表述，未据原文逐字核数）；条目级查重 0 命中（Noise in deep submicron 0 / iccad.1996.569906 0）。 |
+
+## 769. Force-directed scheduling for the behavioral synthesis of ASICs（高层综合 · 力导向调度奠基）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Force-directed scheduling for the behavioral synthesis of ASICs |
+| 作者（前 3） | Pierre G. Paulin · John P. Knight（共 **2** 位；Bell Canada / Carleton University〔OpenAlex 机构核〕） |
+| 年份 | **1989**（IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems 8(6):661–679） |
+| 会议 / 期刊 | **IEEE TCAD**（vol. 8, no. 6；Crossref 与 OpenAlex 卷期页码一致） |
+| 被引数 | **1,162**（OpenAlex `10.1109/43.31522`，查询日 **2026-12-10**；Crossref = 782；≥500） |
+| arXiv / DOI | 无 arXiv（1989 年）｜DOI <https://doi.org/10.1109/43.31522> |
+| 一句话贡献 | 把**高层综合（HLS）中的算子调度**建模为「**力导向**」松弛：按每个操作的 **mobility（可移动区间）** 计算其落在各控制步的「力」，迭代移动操作以**平衡各时刻的资源/寄存器压力**，得到面积–延迟折中的调度——是 **force-directed scheduling / HLS 调度**的奠基工作。 |
+| 与我们工作的关系 | **designflow（主 · HLS/调度类任务的 ground truth）/ harness（次 · 面积-延迟口径）/ zhulong（次 · EDA 评测轴）**。<b>动作</b>：① 调度类题判分须固定**资源约束（功能单元数）、延迟模型、是否允许 chaining / pipelining**；② 「面积更小」须固定**资源库与目标时钟周期**，否则 force-directed 与 ILP 调度不可比；③ 与 DAGON(#754 技术映射) 合成「HLS 调度 → 绑定 → 映射」链。 |
+| 首次收录 | **2026-12-10**（r389 · 21:0x） |
+| 核验状态 | OpenAlex **`200`**（1,162；TCAD；biblio 8/6/661–679）+ Crossref **`200`**（782；vol 8 iss 6 pages 661–679）+ DOI `10.1109/43.31522`；无 arXiv；PDF 因 IEEE 付费墙**未取**（一句话贡献据 OpenAlex 题名/机构 + force-directed scheduling 公认表述，未据原文逐字核数）；条目级查重 0 命中（Force-directed scheduling 0 / 43.31522 0）。 |
+
+## 770. Inductance Calculations in a Complex Integrated Circuit Environment（互连电感 · PEEC 建模奠基）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Inductance Calculations in a Complex Integrated Circuit Environment |
+| 作者（前 3） | Albert E. Ruehli（**唯一作者**；IBM Research - Thomas J. Watson Research Center〔OpenAlex 机构核〕） |
+| 年份 | **1972**（IBM Journal of Research and Development 16(5):470–481） |
+| 会议 / 期刊 | **IBM J. Res. Dev.**（vol. 16, no. 5；Crossref 与 OpenAlex 卷期页码一致） |
+| 被引数 | **1,129**（OpenAlex `10.1147/rd.165.0470`，查询日 **2026-12-10**；Crossref = 850；≥500） |
+| arXiv / DOI | 无 arXiv（1972 年）｜DOI <https://doi.org/10.1147/rd.165.0470> |
+| 一句话贡献 | 提出**部分元等效电路（PEEC, Partial Element Equivalent Circuit）**思路：把互连导体的**电感/部分电感**按几何积分计算并等效为**电路元件（R/L/C 受控源网络）**，使含电感的互连可在常规电路仿真中处理——是 **PEEC / 互连电感与传输线建模**的奠基工作。 |
+| 与我们工作的关系 | **designflow（主 · 互连电感/传输线建模 ground truth）/ data（次 · RLC 网络数据）/ harness（次）/ zhulong（次 · EDA 评测轴）**。<b>动作</b>：① 含电感仿真须声明 **PEEC 离散化粒度、回流路径、频域/时域口径**；② 与 AWE(#764 降阶)、Noise(#768 串扰) 合成「互连 RLC + 噪声」链；③ 高频/片上电感类题判分要固定**参考地 / 回流路径**与端口定义。 |
+| 首次收录 | **2026-12-10**（r389 · 21:0x） |
+| 核验状态 | OpenAlex **`200`**（1,129；IBM J. Res. Dev.；biblio 16/5/470–481）+ Crossref **`200`**（850；vol 16 iss 5 pages 470–481）+ DOI `10.1147/rd.165.0470`；无 arXiv；PDF 因付费墙**未取**（一句话贡献据 OpenAlex 题名/机构 + PEEC 公认表述，未据原文逐字核数）；条目级查重 0 命中（Inductance Calculations 0 / rd.165.0470 0）；Ruehli 亦 WR(#752) 作者，作者网已建档 #750。 |
+
+## 771. Improving resolution in photolithography with a phase-shifting mask（相移掩模 · 分辨率增强技术 RET 奠基）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Improving resolution in photolithography with a phase-shifting mask |
+| 作者（前 3） | M. D. Levenson · N. S. Viswanathan · R. A. Simpson（共 **3** 位；IBM（United States）〔OpenAlex 机构核〕） |
+| 年份 | **1982**（IEEE Transactions on Electron Devices 29(12):1828–1836） |
+| 会议 / 期刊 | **IEEE Trans. Electron Devices**（vol. 29, no. 12；Crossref 与 OpenAlex 卷期页码一致） |
+| 被引数 | **747**（OpenAlex `10.1109/t-ed.1982.21037`，查询日 **2026-12-10**；Crossref = 450；≥500） |
+| arXiv / DOI | 无 arXiv（1982 年）｜DOI <https://doi.org/10.1109/t-ed.1982.21037> |
+| 一句话贡献 | 提出**相移掩模（PSM, phase-shifting mask）**：在掩模相邻透光区引入交替 **0° / 180° 相位**，使相邻开口衍射光相互**相消**、恢复原本被光学邻近效应抹平的对比度，从而改善线宽控制、提高分辨率——是**分辨率增强技术（RET）/ 相移掩模**的奠基工作（OPC 之外另一条 RET 主干）。 |
+| 与我们工作的关系 | **designflow（主 · 光刻/RET/版图可制造性判分 ground truth）/ data（次 · 掩模/版图-成像数据）/ harness（次）/ zhulong（次 · EDA 评测轴）**。<b>动作</b>：① 光刻/RET 类题判分须固定 **照明条件（NA/σ/光源形状）、resist model、pitch 与 defocus**，否则「分辨率更高」不可比；② 与 Maly(#772 良率)、Triple-patterning(#773) 合成「光刻 RET → 多重曝光分解 → 良率」链；③ PSM 合法性（相位冲突 / 可制造性）可作为 designflow 版图约束题的**可验证真值**。 |
+| 首次收录 | **2026-12-10**（r390 · 22:3x） |
+| 核验状态 | OpenAlex **`200`**（747；IEEE TED；biblio 29/12/1828–1836；机构 IBM）+ Crossref **`200`**（450；vol 29 iss 12 pages 1828–1836）+ DOI `10.1109/t-ed.1982.21037`；无 arXiv；PDF 因 IEEE 付费墙**未取**（一句话贡献据 OpenAlex 题名/机构 + 相移掩模公认表述，未据原文逐字核数）；条目级查重 0 命中（Levenson 0 / t-ed.1982.21037 0）。 |
+
+## 772. Modeling of Lithography Related Yield Losses for CAD of VLSI Circuits（光刻相关良率 CAD 建模 · DFM 奠基）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Modeling of Lithography Related Yield Losses for CAD of VLSI Circuits |
+| 作者（前 3） | Wojciech P. Maly（**唯一作者**；Warsaw University of Technology / Carnegie Mellon University〔OpenAlex 机构核〕） |
+| 年份 | **1985**（IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems 4(3):166–177） |
+| 会议 / 期刊 | **IEEE TCAD**（vol. 4, no. 3；Crossref 与 OpenAlex 卷期页码一致） |
+| 被引数 | **199**（OpenAlex `10.1109/tcad.1985.1270112`，查询日 **2026-12-10**；Crossref = 143；<500 但按「开创范式 / 本领域权威」收：光刻相关良率 CAD 建模奠基） |
+| arXiv / DOI | 无 arXiv（1985 年）｜DOI <https://doi.org/10.1109/tcad.1985.1270112> |
+| 一句话贡献 | 把**光刻工艺导致的 IC 良率损失**（断线 / 桥连 / 针孔等由**缺陷密度**与**临界面积 critical area**决定）解析建模并接入 **CAD 流程**，使版图设计阶段即可预测/优化良率——是 **DFM / lithography-aware yield 建模**的奠基工作。 |
+| 与我们工作的关系 | **designflow（主 · DFM/良率/critical area ground truth）/ data（次 · 缺陷密度 / 工艺数据）/ harness（次）/ zhulong（次 · EDA 评测轴）**。<b>动作</b>：① 良率类题判分须固定 **缺陷密度模型（Poisson / negative-binomial）、critical area 提取口径、金属层/线宽**，否则「良率更高」不可比；② 与 Levenson(#771 PSM/RET)、Triple(#773) 合成「光刻 → 版图 → 良率」链；③ critical area 可作为**可解析计算**的版图度量真值（可离线复核）。 |
+| 首次收录 | **2026-12-10**（r390 · 22:3x） |
+| 核验状态 | OpenAlex **`200`**（199；TCAD；biblio 4/3/166–177；机构 Warsaw/CMU）+ Crossref **`200`**（143；vol 4 iss 3 pages 166–177）+ DOI `10.1109/tcad.1985.1270112`；无 arXiv；PDF 因 IEEE 付费墙**未取**（一句话贡献据 OpenAlex 题名/机构 + 光刻良率公认表述，未据原文逐字核数）；条目级查重 0 命中（Maly 0 / tcad.1985.1270112 0）。 |
+
+## 773. Layout decomposition for triple patterning lithography（多重曝光 · 三重曝光版图分解奠基）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Layout decomposition for triple patterning lithography |
+| 作者（前 3） | Bei Yu · Kun Yuan · Boyang Zhang（et al.，共 **5** 位，含 Duo Ding · David Z. Pan；OpenAlex 未给机构，据作者组归属 = **UT Austin（David Z. Pan 组，论文时）**，如实标注未逐条核） |
+| 年份 | **2011**（2011 IEEE/ACM International Conference on Computer-Aided Design (ICCAD), pp.1–8） |
+| 会议 / 期刊 | **ICCAD 2011**（IEEE/ACM International Conference on Computer-Aided Design） |
+| 被引数 | **109**（OpenAlex `10.1109/iccad.2011.6105297`，查询日 **2026-12-10**；Crossref = 70；<500 但按「开创范式 / 本领域权威」收：多重曝光（triple patterning）版图分解奠基之一） |
+| arXiv / DOI | 无 arXiv（2011 年）｜DOI <https://doi.org/10.1109/iccad.2011.6105297> |
+| 一句话贡献 | 把**三曝光（triple patterning）**下的版图**着色 / 分解**建模为**图着色（冲突图 + 3-coloring）**，给出兼顾**着色可行性（冲突 / 奇数环）**与**分解代价（缝线 stitch、密度均衡）**的分解算法——是 **multiple-patterning（多重曝光）版图分解**的奠基工作之一，后续 double / triple / quad patterning 分解的基线。 |
+| 与我们工作的关系 | **designflow（主 · 多重曝光 / 版图分解 / 可制造性判分 ground truth）/ harness（次）/ zhulong（次 · EDA 评测轴）/ data（次）**。<b>动作</b>：① 版图分解类题判分须固定**冲突图构造（间距阈值 / 最小间距规则）、着色数（2/3/4）、缝线代价模型**，否则分解质量不可比；② 与 Levenson(#771 RET)、Maly(#772 良率) 合成「光刻 RET → 多重曝光分解 → 良率」链；③ **3-coloring 可行性 + stitch 最小化**可作为可验证的 EDA 优化题真值。 |
+| 首次收录 | **2026-12-10**（r390 · 22:3x） |
+| 核验状态 | OpenAlex **`200`**（109；ICCAD；biblio 1–8）+ Crossref **`200`**（70；pages 1–8；conference）+ DOI `10.1109/iccad.2011.6105297`；无 arXiv；PDF 因 IEEE/ACM 付费墙**未取**（一句话贡献据 OpenAlex 题名 + 多重曝光分解公认表述，未据原文逐字核数）；条目级查重 0 命中（triple patterning 0 / iccad.2011.6105297 0）；Bei Yu 与 David Z. Pan 作者网已建档不重复。 |
