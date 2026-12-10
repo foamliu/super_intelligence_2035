@@ -60,9 +60,12 @@ def mcnemar_passrate(a, b):
     from scipy.stats import binomtest
     if b_count + c_count == 0:
         p_val = 1.0
+        p_val_onetail = 1.0
     else:
-        result = binomtest(b_count, b_count + c_count, 0.5, alternative='greater')
-        p_val = result.pvalue
+        # Two-tailed (project standard, matches stage3_p6/p7 scripts)
+        p_val = binomtest(min(b_count, c_count), b_count + c_count, 0.5).pvalue
+        # One-tailed (directional, for pre-registered hypothesis)
+        p_val_onetail = binomtest(b_count, b_count + c_count, 0.5, alternative='greater').pvalue
     
     a_acc = sum(a[k] for k in all_keys) / len(all_keys)
     b_acc = sum(b[k] for k in all_keys) / len(all_keys)
@@ -75,8 +78,10 @@ def mcnemar_passrate(a, b):
         "delta_pp": round(delta, 2),
         "b_count": int(b_count),
         "c_count": int(c_count),
-        "p_value": float(p_val),
-        "significant": bool(p_val < 0.05 and delta > 0),
+        "p_value_twotail": float(p_val),
+        "p_value_onetail": float(p_val_onetail),
+        "significant_twotail": bool(p_val < 0.05 and delta > 0),
+        "significant_onetail": bool(p_val_onetail < 0.05 and delta > 0),
         "method": "pass_rate comparison (project standard, matches stage3_p6/p7 scripts)",
     }
 
@@ -120,16 +125,22 @@ def main():
         print(f"P6 pass_rate: {len(p6_pass)} questions, mean={sum(p6_pass.values())/len(p6_pass)*100:.2f}%")
         r = mcnemar_passrate(p7_pass, p6_pass)
         results["p7_vs_p6"] = r
-        sig = "✅ SIGNIFICANT" if r["significant"] else "❌ NOT significant"
-        print(f"\nP7 vs P6: acc={r['a_acc_pct']}% vs {r['b_acc_pct']}%, Δ={r['delta_pp']}pp, b={r['b_count']}, c={r['c_count']}, p={r['p_value']:.6f} → {sig}")
+        sig2 = "✅ SIG" if r["significant_twotail"] else "❌ NS"
+        sig1 = "✅ SIG" if r["significant_onetail"] else "❌ NS"
+        print(f"\nP7 vs P6: acc={r['a_acc_pct']}% vs {r['b_acc_pct']}%, Δ={r['delta_pp']}pp, b={r['b_count']}, c={r['c_count']}")
+        print(f"  two-tail:   p={r['p_value_twotail']:.6f} → {sig2}")
+        print(f"  one-tail:   p={r['p_value_onetail']:.6f} → {sig1}")
     
     if p0_runs:
         p0_pass = compute_pass_rate(p0_runs)
         print(f"P0 pass_rate: {len(p0_pass)} questions, mean={sum(p0_pass.values())/len(p0_pass)*100:.2f}%")
         r = mcnemar_passrate(p7_pass, p0_pass)
         results["p7_vs_p0"] = r
-        sig = "✅ SIGNIFICANT" if r["significant"] else "❌ NOT significant"
-        print(f"\nP7 vs P0: acc={r['a_acc_pct']}% vs {r['b_acc_pct']}%, Δ={r['delta_pp']}pp, b={r['b_count']}, c={r['c_count']}, p={r['p_value']:.6f} → {sig}")
+        sig2 = "✅ SIG" if r["significant_twotail"] else "❌ NS"
+        sig1 = "✅ SIG" if r["significant_onetail"] else "❌ NS"
+        print(f"\nP7 vs P0: acc={r['a_acc_pct']}% vs {r['b_acc_pct']}%, Δ={r['delta_pp']}pp, b={r['b_count']}, c={r['c_count']}")
+        print(f"  two-tail:   p={r['p_value_twotail']:.6f} → {sig2}")
+        print(f"  one-tail:   p={r['p_value_onetail']:.6f} → {sig1}")
     
     # Per-run summaries
     print(f"\n--- P7 per-run ---")
