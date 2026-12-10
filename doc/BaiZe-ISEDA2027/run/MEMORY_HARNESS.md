@@ -1,15 +1,33 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-<!-- HEALTH: Phase 0 DONE (report 36ef9e7c91). Phase 1 Qiming batch 200 RUNNING (PID 3179291, 3/200 done, case 4/199 astropy-13398 predicting, 2.49M tok, personal key port 9108, 2.5% budget. Last API call 11:43:09. 37 calls in 5min window, healthy. ETA ~55-65h at 1 worker. Next: monitor batch → eval → 10×200 report. -->
+<!-- HEALTH: Phase 0 DONE (report 36ef9e7c91). Phase 1 Qiming batch 200 RUNNING with 2 workers: W1 PID 3179291 port 9108 personal key (5/200 done, 5.90M/100M=5.9%, last API 11:55, healthy) + W2 PID 3172889 port 9100 project key (0/100, django__django-13128 git checkout in progress). ETA ~25-50h at 2 workers. Next: monitor → eval → 10×200 report. -->
 ```
-PHASE:        Phase 1 Qiming batch 200 running (3/200 done, case 4 predicting)
-已完成:       9×200 report committed (36ef9e7c91, verified on remote) · canary PASSED (astropy-12907, 1753B patch, 510k tok) · case 2 done (astropy-13033, TIMEOUT 2180B patch, 397k tok) · case 3 done (astropy-13236, 1844B patch, 1.33M tok, rc=0) · 10-way report script prepared (gen_report_10way_200.py, commit fbbee141f4)
-当前动作:     wake1163 11:43: Qiming batch 200 running (PID 3179291, 3/200 done, case 4 astropy-13398 predicting, 2.49M/100M=2.5% budget, 37 calls in last 5min, last API call 11:43:09, healthy)
-下一步:       monitor batch progress → when 200/200 done → eval (workers=8) → run gen_report_10way_200.py → 10×200 report
+PHASE:        Phase 1 Qiming batch 200 running (5/200 done, 2 workers active)
+已完成:       9×200 report committed (36ef9e7c91, verified on remote) · canary PASSED · 5 predictions done · 10-way report script prepared (gen_report_10way_200.py, commit fbbee141f4)
+当前动作:     wake1164 11:55: 2 Qiming workers running — W1 (PID 3179291, port 9108 personal key, cases 1-100): 5/200 done, 5.90M/100M=5.9% budget, healthy. W2 (PID 3172889, port 9100 project key, cases 101-200): 0/100, django__django-13128 git checkout in progress. Added W2 per user directive "白天项目key能跑还是尽量跑".
+下一步:       monitor both workers → when 200/200 done → eval (workers=8) → run gen_report_10way_200.py → 10×200 report
 阻塞:         无
 ERROR_COUNT:  0
 ```
+
+## wake1164 11:55 · 2 Qiming workers running, 5/200 done, added project key worker
+
+- **Phase 0 COMPLETE** (unchanged): 9×200 report committed (36ef9e7c91), verified on remote.
+- **Phase 1 Qiming batch RUNNING with 2 workers** (added W2 per user 09:3x directive "白天项目key能跑还是尽量跑"):
+  - **W1** (PID 3179291, port 9108 personal key, cases 1-100 from ablation_set_200.txt):
+    - 5/200 predictions done (astropy-12907 1753B, astropy-13033 2180B, astropy-13236 1844B, +2 more)
+    - 5.90M/100M = 5.9% personal key budget, last API call 11:55, healthy
+    - Started 10:54:43, running ~61 min
+  - **W2** (PID 3172889, port 9100 project key, cases 101-200 from /tmp/qiming_batch_part2.txt):
+    - 0/100 done, django__django-13128 git checkout in progress (Django repo large)
+    - gw_proxy :9100 verified HTTP 200 + test API call returned valid response
+    - Started 11:53:15, no API calls yet (git setup phase)
+  - Both write to same output dir, resume mechanism prevents collision
+  - ETA: ~25-50h at 2 workers (was ~50-100h at 1 worker)
+- **Phase 2 prep**: 10-way report script `gen_report_10way_200.py` committed (fbbee141f4). Ready to run once batch + eval complete.
+- **429 monitoring**: W1 personal key no 429. W2 project key will be monitored — if 5min sliding window 0 success requests, will kill W2 and continue W1 only.
+- **Next**: monitor both workers → 200/200 → eval (workers=8) → `python3 gen_report_10way_200.py` → commit + push 10×200 report
 
 ## wake1163 11:43 · Qiming batch healthy, 3/200 done, case 4 predicting
 
