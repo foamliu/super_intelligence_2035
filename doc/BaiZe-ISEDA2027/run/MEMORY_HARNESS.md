@@ -1,19 +1,29 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-<!-- HEALTH: Phase 0 DONE (report 36ef9e7c91). Phase 1 Qiming batch 200 RUNNING: 51/200 done (48 non-empty + 3 ability_fail). 3 workers all healthy (W1 personal 9108 PID 3179291 4.8h + W2 project 9100 PID 2610857 + W3 project 9101 PID 2644215). All gateways HTTP 200, no 429. Token 66.4M total, 1.30M tok/case avg. Last prediction 15:42. ETA ~20:30 (3 arms daytime → 18:30 scale to 7 arms). Next: monitor → 18:30 scale → 200/200 → eval → 10×200 report. -->
+> ⛔ **BLOCKED**: gateway down (9090 unreachable after 2 restarts) (2026-12-10 15:55:53)
+<!-- HEALTH: Phase 0 DONE (report 36ef9e7c91). Phase 1 Qiming batch 200 RUNNING: 51/200 done (48 non-empty + 3 ability_fail). 3 workers all healthy (W1 personal 9108 PID 3179291 4.9h + W2 project 9100 PID 2610857 + W3 project 9101 PID 2644215). All gateways HTTP 200, no 429. Token: personal 29M/100M=29%, project 52.7M/500M=10.5%. Last API call 15:53. ETA ~21:00 (3 arms daytime → 18:30 scale to 7 arms). Next: monitor → 18:30 scale → 200/200 → eval → 10×200 report. -->
 ```
 PHASE:        Phase 1 Qiming batch 200 running (51/200 done, 3 workers healthy)
 已完成:       9×200 report committed (36ef9e7c91) · canary PASSED · 51 predictions (48 non-empty + 3 ability_fail) · 10-way report script ready (gen_report_10way_200.py) · race condition fixed (commit fad02ca4bf)
-当前动作:     wake~1190 15:46: 3 workers active & healthy. W1 (PID 3179291, personal 9108, 4.8h). W2 (PID 2610857, project 9100, 6.5min). W3 (PID 2644215, project 9101, 6min). All gw_proxy HTTP 200, no 429. 51/200 done, 66.4M tokens, 1.30M tok/case. Last prediction 15:42:47.
+当前动作:     wake1192 15:53: 3 workers active & healthy. W1 (PID 3179291, personal 9108, 4.9h, bun child 585s on django html.escape). W2 (PID 2610857, project 9100, 12min, bun child 805s on django GFK UUID). W3 (PID 2644215, project 9101, 11min, bun child 216s on django html.escape — duplicate with W1, write safety prevents bad overwrite). All gw_proxy HTTP 200, no 429. Last API call 15:53:26 (port 9101). 51/200 done, 81.7M tokens total (personal 29M + project 52.7M).
 下一步:       Monitor 3 workers → 18:30 scale to 7 arms (project 6 + personal 1) → 200/200 → eval (workers=8) → gen_report_10way_200.py → 10×200 report → commit+push
-阻塞:         无 (prior "gateway down" was stale — 9090 was old port_forward, real gateways 9100/9101/9108 all HTTP 200)
+阻塞:         无
 ERROR_COUNT:  0
 ```
 
-## wake~1190 15:46 · 3 workers healthy (51/200), gateways all HTTP 200, prior BLOCKED was stale
+## wake1192 15:53 · 3 workers healthy (51/200), all gateways HTTP 200, token budget OK
 
-- **Phase 0 COMPLETE** (unchanged): 9×200 report committed (36ef9e7c91), verified on remote.
+- **Phase 0 COMPLETE** (unchanged): 9×200 report committed (36ef9e7c91), verified on remote via `git show origin/main:`.
+- **Phase 1 Qiming batch — 3 workers active & healthy** (all HTTP 200, no 429):
+  - **W1** (PID 3179291, port 9108 personal key): running 17770s (~4.9h). Bun child PID 2871304, 585s, working on django html.escape case. gw_proxy 9108 HTTP 200, last API call 15:52:47.
+  - **W2** (PID 2610857, port 9100 project key): running 706s (~12min). Bun child PID 2613966, 805s, working on django GFK UUID case. gw_proxy 9100 HTTP 200, last API call 15:53:10.
+  - **W3** (PID 2644215, port 9101 project key): running 676s (~11min). Bun child PID 3322691, 216s, working on django html.escape case (same as W1 — duplicate, write safety prevents bad overwrite). gw_proxy 9101 HTTP 200, last API call 15:53:26.
+  - **Token**: personal (9108) 29.0M/100M=29% ✅. Project (9100+9101) 52.7M/500M=10.5% ✅.
+  - **Predictions**: 51/200 done (48 non-empty + 3 ability_fail). 81.7M tokens total, 1.60M tok/case avg. Last prediction 15:48:47.
+  - **ETA**: 149 remaining. 3 arms daytime (~15 cases/h): by 18:30 (~2.6h) → ~39 more → ~90 done. Night 7-arm (~45 cases/h): ~110 remaining → finish ~21:00.
+  - **Note**: W1/W3 duplicate on html.escape case is minor token waste (~200K), write safety prevents bad overwrite. Inherent limitation without inter-worker locking.
+- **Next**: Monitor 3 workers → 18:30 scale to 7 arms (project 6 + personal 1) → 200/200 → eval (workers=8) → gen_report_10way_200.py → 10×200 report → commit+push
 - **Phase 1 Qiming batch — 3 workers active & healthy** (all HTTP 200, no 429):
   - **W1** (PID 3179291, port 9108 personal key): running 17438s (~4.8h). Still alive, gw_proxy 9108 HTTP 200.
   - **W2** (PID 2610857, port 9100 project key): running 389s (~6.5min), bun child working on django GFK case. gw_proxy 9100 HTTP 200.
