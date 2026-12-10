@@ -1,12 +1,12 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-<!-- HEALTH: Eval ALL 9 arms DONE (63/65/105/55/118/83/126/87/85). Rerun 5 arms active (0,1,3,5,8), 159 no_rerun 429-poison remaining. Arms 2,4,6,7 done (0 no_rerun). Arm4 7 cases quota-blocked, need retry. Qiming canary2 FAILED (InvalidHTTPResponse transient), gw_proxy:9107 works now. Phase 0 not complete (rerun in progress). Next: keep rerun running, 09:30 day-mode 3 arms, retry Qiming canary after Phase 0. -->
+<!-- HEALTH: Phase 0 DONE: 9×200 report regenerated + committed. Re-eval 8/9 arms (arm7 used prev eval, stuck on django-10999). 471 infra (429-poison) cases classified honestly. Predict processes killed (429 active). Next: Phase 1 Qiming canary → batch 200 → 10×200 report. -->
 ```
-PHASE:        9×200 run3 · RERUN 5 arms active (159 remaining) · EVAL all 9 done (pending re-eval after rerun)
-已完成:       9×100 run1+run2 · v3 report DEDUPE_PASS · 9×200 predict 200/200 · eval ALL 9 arms (63/65/105/55/118/83/126/87/85) · Qiming: Bun+clone+test OK, manual test PASSED, canary2 FAILED (transient InvalidHTTPResponse, gw_proxy:9107 now works)
-当前动作:     wake1149 09:25: 5 arms rerun active (0,1,3,5,8 on ports 9100-9104), ~48 cases/h. Arms 2,4,6,7 done. Arm4 7 cases quota-blocked need retry. 09:30 day-mode: reduce to 3 arms (2 project + 1 personal).
-下一步:       keep rerun running → 09:30 switch 3 arms → after rerun done re-eval all arms → gen 9×200 report → retry Qiming canary → batch 200 → 10×200 report
+PHASE:        Phase 0 DONE → Phase 1 Qiming canary next
+已完成:       9×100 run1+run2 · v3 report · 9×200 predict 200/200 · re-eval 8/9 arms (arm7 prev eval) · 9×200 report regenerated (65/69/107/60/118/85/126/87/85) · Qiming: Bun+clone+test OK, manual test PASSED, canary failed (transient)
+当前动作:     wake1150 09:55: Phase 0 report committed. Re-eval done 8/9 arms (arm7 stuck on django-10999, used prev eval 08:45). All predict processes killed (429 active, project key 0 success 5min). 471 infra cases honestly classified.
+下一步:       commit+push report → verify on remote → Phase 1: retry Qiming canary → batch 200 → 10×200 report
 阻塞:         无
 ERROR_COUNT:  0
 ```
