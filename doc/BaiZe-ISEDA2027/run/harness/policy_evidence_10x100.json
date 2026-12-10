@@ -4,7 +4,7 @@
   "model": "doubao-seed-2.0-pro-cloud",
   "gate_status": "VERIFIED",
   "gate_reason": "B1-B6 全绿 + case级负例 ABORT 原文已落盘 + 每臂 100/100 (predict 1000/1000 收口 01:33)。policy 修复充分验证完成。剩余: eval_doubao_10x100.sh 运行中(arm0 起) + 10way 报告待生成。",
-  "reverified_at": "2026-12-11 02:35 wake1245: eval arm0-5 DONE(resolved 55/63/52/59/56/60) arm6进行中(02:34:26起~0.5min,swebench子进程12%CPU活跃)。速率~9.8min/臂(6臂实测)。剩4臂(arm6-9)⇒收口点估~03:14(乐观02:55/悲观04:00)+report~03:19。gate=VERIFIED不变。",
+  "reverified_at": "2026-12-11 02:40 wake1246: eval arm0-5 DONE(resolved 55/63/52/59/56/60) arm6进行中(02:34:26起~6min,已resolved 54/100,mtime 02:40活跃)。速率~9.8min/臂(6臂实测)。剩4臂(arm6收尾+arm7-9)⇒收口点估~03:14(乐观02:55/悲观04:00)+report~03:19。gate=VERIFIED不变。",
   "ETA": {
     "measured_at": "2026-12-11 01:24:24",
     "latest_check": {
@@ -91,7 +91,7 @@
     },
     "eval_report_eta": "predict 收口后 eval_doubao_10x100.sh ~1-2h -> report ~02:30-03:30 Dec 11",
     "eval_eta_current": {
-      "measured_at": "2026-12-11 02:34:53",
+      "measured_at": "2026-12-11 02:40:00",
       "completed_arms": {
         "arm0": "DONE resolved=55 (01:44:57)",
         "arm1": "DONE resolved=63 (01:54:45)",
@@ -100,9 +100,9 @@
         "arm4": "DONE resolved=56 (02:23:49)",
         "arm5": "DONE resolved=60 (02:34:26)"
       },
-      "in_progress": "arm6 (zhulong-policy, 02:34:26起, swebench eval 子进程12%CPU活跃)",
+      "in_progress": "arm6 (zhulong-policy, 02:34:26起, 已 resolved 54/100, mtime 02:40 活跃, swebench eval 子进程 3.4%CPU)",
       "remaining_arms": 4,
-      "remaining_list": "arm6(进行中)/arm7/arm8/arm9",
+      "remaining_list": "arm6(收尾54/100)/arm7/arm8/arm9",
       "per_arm_wall_measured": "arm1 9.8min/arm2 9.6min/arm3 9.7min/arm4 9.7min/arm5 10.6min => ~9.8min/臂 (6臂实测,稳定)",
       "eval_point": "约 2026-12-11 03:14",
       "eval_optimistic": "约 02:55",
