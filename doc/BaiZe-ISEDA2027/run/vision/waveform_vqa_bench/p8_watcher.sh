@@ -4,7 +4,7 @@
 
 PY=/nas_data/app.e0031982/miniforge3/envs/py310/bin/python
 BENCH=/nas_data/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/vision/waveform_vqa_bench
-TRAIN_PID=3861263
+TRAIN_PID=3959243
 LOG=/tmp/p8_watcher.log
 
 echo "[watcher] $(date) — waiting for PID $TRAIN_PID to exit" > "$LOG"

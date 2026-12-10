@@ -367,6 +367,9 @@ def _grpo_step(model, processor, opt, batch, group_size,
         image_grid_thw = inputs_prompt.get("image_grid_thw")
         if image_grid_thw is not None:
             image_grid_thw = image_grid_thw.to(device)
+        prompt_mm_ttids = inputs_prompt.get("mm_token_type_ids")
+        if prompt_mm_ttids is not None:
+            prompt_mm_ttids = prompt_mm_ttids.to(device)
 
         prompt_len = prompt_ids.shape[1]
 
@@ -388,6 +391,8 @@ def _grpo_step(model, processor, opt, batch, group_size,
                     gen_kwargs["pixel_values"] = pixel_values
                 if image_grid_thw is not None:
                     gen_kwargs["image_grid_thw"] = image_grid_thw
+                if prompt_mm_ttids is not None:
+                    gen_kwargs["mm_token_type_ids"] = prompt_mm_ttids
 
                 gen_out = model.generate(**gen_kwargs)
                 full_ids = gen_out.sequences[0]
@@ -412,6 +417,7 @@ def _grpo_step(model, processor, opt, batch, group_size,
             "prompt_attn": prompt_attn,
             "pixel_values": pixel_values,
             "image_grid_thw": image_grid_thw,
+            "prompt_mm_ttids": prompt_mm_ttids,
             "prompt_len": prompt_len,
             "completions": completions,
         })
@@ -440,6 +446,7 @@ def _grpo_step(model, processor, opt, batch, group_size,
         prompt_ids = rollout["prompt_ids"]
         pixel_values = rollout["pixel_values"]
         image_grid_thw = rollout["image_grid_thw"]
+        prompt_mm_ttids = rollout.get("prompt_mm_ttids")
         prompt_len = rollout["prompt_len"]
 
         for g_idx, comp in enumerate(rollout["completions"]):
@@ -452,6 +459,13 @@ def _grpo_step(model, processor, opt, batch, group_size,
                 fwd_kwargs["pixel_values"] = pixel_values
             if image_grid_thw is not None:
                 fwd_kwargs["image_grid_thw"] = image_grid_thw
+            if prompt_mm_ttids is not None:
+                comp_mm_ttids = torch.zeros(
+                    (1, comp_ids.shape[0]),
+                    dtype=prompt_mm_ttids.dtype, device=device)
+                full_mm_ttids = torch.cat(
+                    [prompt_mm_ttids, comp_mm_ttids], dim=1)
+                fwd_kwargs["mm_token_type_ids"] = full_mm_ttids
 
             outputs = model(**fwd_kwargs)
             logits = outputs.logits[0]
