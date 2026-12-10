@@ -1,5 +1,57 @@
 # BAIZE_HARNESS_TASK.md
-### 🔴 用户令（2026-12-10）· **停手头工作 → 修复 policy 引擎配置 → 用 doubao-seed-2.0-pro-cloud 重跑 10×100**
+### 🔴 用户令（2026-12-10 18:xx · 最新最高优先）· **policy 配置错配 BUG：交 RCA（根因 / 修复 / 验证）+ 历史数据处置**
+
+> **用户原话**：「policy 配置混乱的严重低级 BUG，找到根因了么，修复了么，验证了吗」/「你可以通过修改任务书的方式询问 harness agent」。
+>
+> **执行方式**：**不打断**正在跑的 10×100 doubao predict（predict 优先跑完）；RCA 与 predict 并行做，做完立刻落盘。本令**只问三件事**，但每件都要给**证据三件套**（口径 / 落盘文件+行号 / 复现命令）——🚫「已修复」「已验证」这四个字本身不算结论。
+
+#### Q1 根因（追到引入点，不要只复述现象）
+- 本文件旧令已写两处嫌疑：① `run_zhulong_policy()` 只设 `CLINE_AGENT_POLICY_PATH`、**缺 `CLINE_REQUIRED_PLUGINS=agent-policy-engine`** ⇒ arm4-7 的 policy 引擎从未加载；② arm8 误设 `CLINE_AGENT_POLICY_PATH`，且该 cline 二进制已内置 policy 引擎 ⇒ **本该无 policy 的对照臂实际带 policy**。
+- 必须补齐三件：
+  1. 这两处**各自由哪个 commit / 哪一行引入**：`git log -S "CLINE_AGENT_POLICY_PATH" --oneline` + `git blame`，给出 sha + 文件 + 行号；
+  2. **为什么历次验证没拦住**：此前判定"policy 已开"用的是哪条判据？是否只查了 env 存在（或写盘 policy 文件存在），而**没有查 `plugin.ready`**？把这个"假验证"本身也写进报告；
+  3. **影响面全表**：arm 号 → 报告里宣称的配置 → 实际生效配置（逐臂 10 行，含 arm9）。
+
+#### Q2 修复（可核验的改动点）
+- 文件 + 函数 + 行号 + commit sha。
+- `CLINE_REQUIRED_PLUGINS=agent-policy-engine` 是否已进 **arm4-7 的每一条启动路径**：`run_single.py` / `run_verified_full.py` / `run_qiming_predict.py` / `launch_doubao_10x100.sh` / `night_mode_switch.sh` / `eval_doubao_10x100.sh` —— **逐个点名核**（"只在其中一处加"= 未修完）。
+- arm8 的 policy env 是否**彻底移除**（含 wrapper 脚本、plugin 默认值兜底路径）。
+
+#### Q3 验证（最容易糊弄，按下面判据做，不做"单 case 抽样"）
+- **覆盖率判据**：arm4-7 每个臂给出 `policy_audit.ndjson` 统计 = case 数 / `plugin.ready` 出现次数 / `run_approved_command` 被 **deny** 次数 / 被 allow 次数。🎯 **每臂 `plugin.ready` 次数 ≥ 该臂已完成 case 数**（"有 1 条就算通过"**不算验证**）。
+- **反证**：arm8 同口径统计 = 无 audit 文件，且其 `run_approved_command` 不被 deny（贴 1 条 allow 样本）。
+- **负例自检**：故意把 policy 路径写错的臂，preflight 必须 **abort**（证明这套验证不是"永真"）。
+- 复现命令原文贴进报告（含路径与过滤条件）。
+
+#### Q4 历史数据处置（用户真正关心的：这个低级 bug 污染了哪些已发结论）
+- **本线待自证的关键时序**：`run/harness/reports/ablation_9way_200_run3_summary.json` 的 `generated = 2026-12-10 09:53`；而本文件旧令的 Step1「kill 所有在跑任务」发生在 12-10 **16:35 之后**（MEMORY wake1193 16:35 时 9×200 / Qiming 仍在跑）⇒ **run3 数据早于本次修复**。
+- 请据此明确判定并落盘：
+  - **作废清单**：至少覆盖 ①「Policy 引擎稳定提升 Pass@1 约 +5pp」②「policy 四对配对全显著（arm0vs4 / arm1vs5 / arm2vs6 / arm3vs7）」③「arm6 63.0% 显著优于 arm8 42.5%」这三条；凡基于 arm4-7/arm8 标签推出的 policy 结论一律作废。
+  - **仍可保留清单**（修正标签后仍成立的）：需逐条说明理由（例：harness 形态差异、compaction/thinking 效应须在"同 policy 状态"下重算后才可引用）。
+  - **报告处置**：`reports/report_harness_9way_200_run3_zh.html`、`reports/report_harness_9way_ablation_100_2run_zh.html` 顶部**加 INVALID / 待重跑水印**（🚫 不删原文、不删数据），MEMORY 记一行「policy 标签口径作废」。
+- 重跑需求：10×100 doubao predict 完成后，**deepseek-v4-flash 的 9 臂是否也需在修好的配置下补一轮**？给判定与 ETA（不允许"等用户批准"，直接按"论文/报告要用就以修好后数据为准"执行）。
+
+#### Q5 护栏（防复发，必做）
+- 起臂前 preflight 自动断言（建议落 `run/harness/preflight_policy_check.sh`）：
+  - 宣称带 policy 的臂：起跑后 **N 个 case 内必须见到 `plugin.ready`**，否则**立即 abort 该臂并报 infra**；
+  - 宣称无 policy 的臂：一旦出现 audit 文件即 abort。
+- 把该断言接进 `launch_*.sh` / `eval_doubao_10x100.sh`，并在报告里给出"接在哪一行、失败示例输出"。
+
+#### 交付物
+- 人读：`reports/report_harness_policy_config_rca_zh.html`（遵守本文件 §3 报告约定：只放人读 HTML，0 外链 / 0 CDN；机器产物不进 `reports/`）。
+- 机器证据：逐臂 audit 统计 JSON → `run/harness/`（🚫 不进 `reports/`）。
+- `MEMORY_HARNESS.md` 顶部一行心跳 + 一行「历史 policy 口径作废」记录。
+
+#### 防伪 / 防误伤
+- 🚫 不许把「env 里能看到 `CLINE_AGENT_POLICY_PATH`」当作"policy 已生效"的证据；**唯一证据 = `plugin.ready` + deny 计数**。
+- 🚫 不许用单个 case 的 audit 代表整臂；🚫 不许只贴一行 `plugin.ready` 就宣称"全臂验证通过"。
+- 🚫 不删旧 prediction / 旧报告；作废只加**水印 + MEMORY 记录**。
+- 🚫 三问任一取不到证据 ⇒ 写 `TODO(BLOCKED: 具体原因)`，**不许估、不许猜、不许"应该没问题"**。
+- ✅ 负结果照写：若历史数据全废，就写「全部作废、以修好后重跑为准」，不粉饰、不折中。
+
+---
+
+### 🔴 用户令（2026-12-10 · 已执行）· **停手头工作 → 修复 policy 引擎配置 → 用 doubao-seed-2.0-pro-cloud 重跑 10×100**
 
 > **用户原话**：「1. 安排 harness 停掉手头工作。2. 修复低级且严重的 policy 引擎配置问题，充分测试和验证。3. 用 doubao-seed-2.0-pro-cloud 这个 apikey 重跑 10x100 评测（要求带评分+tok）。」
 
