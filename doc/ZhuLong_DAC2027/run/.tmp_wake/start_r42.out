@@ -1,0 +1,31 @@
+=== r42 START Thu Dec 10 07:37:07 PM CST 2026 ===
+cline=/home/app.e0031982/.local/bin/cline ver=3.0.76
+model=doubao-seed-2.0-pro-cloud http://agi-gateway.cxmt.com/cloud/v1 25cdc15f 16384 {'enabled': False}
+start_commit=51b2a224e658a30d1b46a420df4aff3ea1399e92
+roster_sha=11a4e1d14f519f8915e8f5620a452dfae46172272bfae58482626ca664fa0cde
+workers=4 timeout=2400 thinking=low 500cases eda_flow_only
+status=/nasdata/app.e0031982/code/EDA-Flow-Bench/eval/status_thermo_r42.jsonl
+[run_batch] source=lite jsonl=/nasdata/app.e0031982/code/EDA-Flow-Bench/benchmarks/EDA-Eval-DesignFlow/EDA-Eval-DesignFlow.jsonl
+[run_batch] lite: /nasdata/app.e0031982/code/EDA-Flow-Bench/eval/cases_lite.txt (500 条高质量子集, 用 --full 跑全集)
+[run_batch] 共 500 条 case, 4 路并发, timeout=2400s, model=doubao-seed-2.0-pro-cloud thinking=low
+[run_batch] status -> /nasdata/app.e0031982/code/EDA-Flow-Bench/eval/status_thermo_r42.jsonl
+[run_batch] batch dir: /nasdata/app.e0031982/code/EDA-Flow-Bench/eval/run_batch_20261210_193707
+[run_batch] 启动 4 个 worker ...
+[worker 1] START EDA-Eval-DesignFlow-GaaFetDeckAugment-001
+[worker 2] START EDA-Eval-DesignFlow-SvTbBugFix-001-v2
+[worker 3] START EDA-Eval-DesignFlow-BridgeCfgDiag-001
+[worker 4] START EDA-Eval-DesignFlow-FinesimMatrixrunAgent-001
+[1/500] [░░░░░░░░░░░░░░░░░░░░] 0% | PASS:1 FAIL:0 | 1:08<9:25:32, 0.01/s, 68.0s/it | running: EDA-Eval-DesignFlow-GaaFetDeckAugment-001, EDA-Eval-DesignFlow-FinesimMatrixrunAgent-001, EDA-Eval-DesignFlow-BridgeCfgDiag-001 | EDA-Eval-DesignFlow-SvTbBugFix-001-v2 -> PASS
+[worker 5] START EDA-Eval-DesignFlow-CalibreDrcRunsetPatch-001
+[2/500] [░░░░░░░░░░░░░░░░░░░░] 0% | PASS:1 FAIL:1 | 1:27<5:56:54, 0.02/s, 43.5s/it | running: EDA-Eval-DesignFlow-GaaFetDeckAugment-001, EDA-Eval-DesignFlow-BridgeCfgDiag-001, EDA-Eval-DesignFlow-CalibreDrcRunsetPatch-001 | EDA-Eval-DesignFlow-FinesimMatrixrunAgent-001 -> FAIL
+[worker 6] START EDA-Eval-DesignFlow-CmlSweepHeadroomDiag-001
+[3/500] [░░░░░░░░░░░░░░░░░░░░] 0% | PASS:1 FAIL:2 | 2:46<7:35:35, 0.02/s, 55.3s/it | running: EDA-Eval-DesignFlow-GaaFetDeckAugment-001, EDA-Eval-DesignFlow-BridgeCfgDiag-001, EDA-Eval-DesignFlow-CmlSweepHeadroomDiag-001 | EDA-Eval-DesignFlow-CalibreDrcRunsetPatch-001 -> FAIL
+[worker 7] START EDA-Eval-DesignFlow-RunsetVer-001
+[4/500] [░░░░░░░░░░░░░░░░░░░░] 0% | PASS:1 FAIL:3 | 2:46<5:38:56, 0.02/s, 41.5s/it | running: EDA-Eval-DesignFlow-BridgeCfgDiag-001, EDA-Eval-DesignFlow-CmlSweepHeadroomDiag-001, EDA-Eval-DesignFlow-RunsetVer-001 | EDA-Eval-DesignFlow-GaaFetDeckAugment-001 -> FAIL
+[worker 8] START EDA-Eval-DesignFlow-MBistTopAnalyze-001
+[5/500] [░░░░░░░░░░░░░░░░░░░░] 1% | PASS:1 FAIL:4 | 3:58<6:27:45, 0.02/s, 47.6s/it | running: EDA-Eval-DesignFlow-BridgeCfgDiag-001, EDA-Eval-DesignFlow-RunsetVer-001, EDA-Eval-DesignFlow-MBistTopAnalyze-001 | EDA-Eval-DesignFlow-CmlSweepHeadroomDiag-001 -> FAIL
+[worker 9] START EDA-Eval-DesignFlow-ConnPriorityDupCheck-001
+[6/500] [░░░░░░░░░░░░░░░░░░░░] 1% | PASS:2 FAIL:4 | 4:53<6:35:12, 0.02/s, 48.8s/it | running: EDA-Eval-DesignFlow-BridgeCfgDiag-001, EDA-Eval-DesignFlow-RunsetVer-001, EDA-Eval-DesignFlow-ConnPriorityDupCheck-001 | EDA-Eval-DesignFlow-MBistTopAnalyze-001 -> PASS
+[worker 10] START EDA-Eval-DesignFlow-SiInpTokenRm-001
+[7/500] [░░░░░░░░░░░░░░░░░░░░] 1% | PASS:2 FAIL:5 | 4:57<5:45:06, 0.02/s, 42.4s/it | running: EDA-Eval-DesignFlow-BridgeCfgDiag-001, EDA-Eval-DesignFlow-RunsetVer-001, EDA-Eval-DesignFlow-SiInpTokenRm-001 | EDA-Eval-DesignFlow-ConnPriorityDupCheck-001 -> FAIL
+[worker 11] START EDA-Eval-DesignFlow-ToolchainID-001
