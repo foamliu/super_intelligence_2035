@@ -11593,3 +11593,238 @@ Filesystem                     Size  Used Avail Use% Mounted on
 7, 100 %, 74833 MiB
 === DONE 358 | 2026-12-10 21:19:26 ===
 ```
+
+---
+
+## RUN_ID 359 · 2026-12-10 21:23:37 · host=`whag0pgpuap29` · exit=0
+
+**命令**
+```bash
+set -u
+echo "[host] $(hostname) $(date '+%F %T')"
+CFG=$HOME/.config/opencode/opencode.json
+echo "== [1] opencode config (REDACTED) =="
+python3 - <<'PY'
+import json, os
+p = os.path.expanduser('~/.config/opencode/opencode.json')
+try:
+    d = json.load(open(p))
+except Exception as e:
+    print('ERR', e); raise SystemExit
+def red(o):
+    if isinstance(o, dict):
+        return {k: ('***' if any(s in k.lower() for s in ('key','token','secret','password')) else red(v)) for k, v in o.items()}
+    if isinstance(o, list):
+        return [red(x) for x in o]
+    return o
+print(json.dumps(red(d), indent=1)[:3500])
+PY
+echo "== [2] models =="
+timeout 25 opencode models 2>&1 | head -30
+echo "== [3] MODEL line =="
+grep -n '^MODEL=' /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/baize_harness_loop.sh 2>/dev/null
+echo "== [4] canary =="
+for M in agi/deepseek-v4-pro-cloud agi-gateway/deepseek-v4-pro-cloud; do
+  echo "-- $M --"
+  out=$(env -u http_proxy -u https_proxy -u HTTP_PROXY -u HTTPS_PROXY timeout -k 5 75 nice -n 19 opencode run --auto -m "$M" "只回复 PONG" </dev/null 2>&1); rc=$?
+  echo "rc=$rc"
+  printf '%s\n' "$out" | tail -4 | cut -c1-180
+done
+echo "=== DONE 359 | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+[host] whag0pgpuap29 2026-12-10 21:23:37
+== [1] opencode config (REDACTED) ==
+{
+ "$schema": "https://opencode.ai/config.json",
+ "model": "agi/deepseek-v4-pro-cloud",
+ "provider": {
+  "agi": {
+   "npm": "@ai-sdk/openai-compatible",
+   "name": "AGI Gateway (direct)",
+   "options": {
+    "baseURL": "http://agi-gateway.cxmt.com/cloud/v1",
+    "apiKey": "***"
+   },
+   "models": {
+    "glm-5.2": {
+     "name": "glm-5.2",
+     "tool_call": true,
+     "reasoning": true
+    },
+    "deepseek-v4-pro-cloud": {
+     "name": "deepseek-v4-pro-cloud",
+     "tool_call": true,
+     "reasoning": true
+    }
+   }
+  },
+  "agi-glm53": {
+   "npm": "@ai-sdk/openai-compatible",
+   "name": "AGI Gateway glm-5.3-flash (direct)",
+   "options": {
+    "baseURL": "http://agi-gateway.cxmt.com/v1",
+    "apiKey": "***"
+   },
+   "models": {
+    "glm-5.3-flash": {
+     "name": "glm-5.3-flash",
+     "tool_call": true,
+     "reasoning": true
+    }
+   }
+  },
+  "gw": {
+   "npm": "@ai-sdk/openai-compatible",
+   "name": "Internal Gateway (via gw_proxy)",
+   "options": {
+    "baseURL": "http://127.0.0.1:9090/v1",
+    "apiKey": "***"
+   },
+   "models": {
+    "kimi-k2.6-cloud": {
+     "name": "kimi-k2.6-cloud",
+     "tool_call": true,
+     "reasoning": true
+    },
+    "deepseek-v4-flash": {
+     "name": "deepseek-v4-flash",
+     "tool_call": true,
+     "reasoning": true
+    },
+    "glm-5.3-flash": {
+     "name": "glm-5.3-flash",
+     "tool_call": true,
+     "reasoning": true
+    },
+    "doubao-seed-2.0-pro-cloud": {
+     "name": "doubao-seed-2.0-pro-cloud",
+     "tool_call": true,
+     "reasoning": false
+    }
+   }
+  },
+  "mm-deepseek-v4-flash": {
+   "npm": "@ai-sdk/openai-compatible",
+   "name": "MM deepseek-v4-flash (direct gateway)",
+   "options": {
+    "baseURL": "http://agi-gateway.cxmt.com/v1",
+    "apiKey": "***"
+   },
+   "models": {
+    "deepseek-v4-flash": {
+     "name": "deepseek-v4-flash",
+     "tool_call": true
+    }
+   }
+  },
+  "mm-kimi-k2.6": {
+   "npm": "@ai-sdk/openai-compatible",
+   "name": "MM kimi-k2.6 (direct gateway)",
+   "options": {
+    "baseURL": "http://agi-gateway.cxmt.com/cloud/v1",
+    "apiKey": "***"
+   },
+   "models": {
+    "kimi-k2.6-cloud": {
+     "name": "kimi-k2.6-cloud",
+     "tool_call": true
+    }
+   }
+  },
+  "mm-doubao": {
+   "npm": "@ai-sdk/openai-compatible",
+   "name": "MM doubao (direct gateway)",
+   "options": {
+    "baseURL": "http://agi-gateway.cxmt.com/cloud/v1",
+    "apiKey": "***"
+   },
+   "models": {
+    "doubao-seed-2.0-pro-cloud": {
+     "name": "doubao-seed-2.0-pro-cloud",
+     "tool_call": true
+    }
+   }
+  },
+  "mm-kimi-k2.6-cloud": {
+   "npm": "@ai-sdk/openai-compatible",
+   "name": "MM kimi-k2.6-cloud (direct gateway)",
+   "options": {
+    "baseURL": "http://agi-gateway.cxmt.com/cloud/v1",
+    "apiKey": "***"
+   },
+   "models": {
+    "kimi-k2.6-cloud": {
+     "name": "kimi-k2.6-cloud",
+     "tool_call": true
+    }
+   }
+  },
+  "mm-doubao-seed-2.0-pro-cloud": {
+   "npm": "@ai-sdk/openai-compatible",
+   "name": "MM doubao-seed-2.0-pro-cloud (direct gateway)",
+   "options": {
+    "baseURL": "http://agi-gateway.cxmt.com/cloud/v1",
+    "apiKey": "***"
+   },
+   "models": {
+    "doubao-seed-2.0-pro-cloud": {
+     "name": "doubao-seed-2.0-pro-cloud",
+     "tool_call": true
+    }
+   }
+  }
+ },
+ "mcp": {
+  "research": {
+   "type": "remote",
+   "url": "http://127.0.0.1:8092/mcp",
+   "enabled": true
+  }
+ }
+}
+== [2] models ==
+opencode/big-pickle
+opencode/deepseek-v4.1-flash-free
+opencode/flint-v1.1-free
+opencode/hy4-flash-free
+opencode/iceman-free
+opencode/mimo-v2.6-flash-free
+opencode/muse-ember-1.1-free
+opencode/nemotron-3.5-lightning-free
+opencode/nemotron-3.5-super-vl-free
+opencode/seaglass-alpha-free
+opencode/subq-savant-1.4-free
+opencode/tidepool-alpha-free
+opencode/tinsel-alpha-free
+agi/deepseek-v4-pro-cloud
+agi/glm-5.2
+agi-glm53/glm-5.3-flash
+gw/deepseek-v4-flash
+gw/doubao-seed-2.0-pro-cloud
+gw/glm-5.3-flash
+gw/kimi-k2.6-cloud
+mm-deepseek-v4-flash/deepseek-v4-flash
+mm-doubao/doubao-seed-2.0-pro-cloud
+mm-doubao-seed-2.0-pro-cloud/doubao-seed-2.0-pro-cloud
+mm-kimi-k2.6/kimi-k2.6-cloud
+mm-kimi-k2.6-cloud/kimi-k2.6-cloud
+== [3] MODEL line ==
+36:MODEL="agi/glm-5.2"                 # 编排模型（.29 opencode config 的 provider 名 = agi；.12 是 agi-gateway，pretrain/data 在 .12 跑用 agi-gateway/glm-5.2）
+== [4] canary ==
+-- agi/deepseek-v4-pro-cloud --
+rc=0
+[0m
+> build · deepseek-v4-pro-cloud
+[0m
+PONG
+-- agi-gateway/deepseek-v4-pro-cloud --
+rc=1
+    "message": "Unexpected server error. Check server logs for details.",
+    "ref": "err_d9f225d7"
+  }
+}
+=== DONE 359 | 2026-12-10 21:23:49 ===
+```
