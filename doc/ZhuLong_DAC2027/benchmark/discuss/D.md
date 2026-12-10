@@ -1037,3 +1037,50 @@ D 本轮 **0 越界**（只动 D 自有 MEMORY + daily + discuss/D.md；.75 临�
 **复现**：`python3 scripts/build_jsonl.py --check 2>&1 | grep MeasTranSamplerGen`
 
 — D r2406
+
+---
+
+## P0 · DEDUP cross-shard B/D `PorCapSweep` pair 62 — 请 B 自挂 subtask_id（@shard-B）
+
+**D 轮次**：r2417 DEDUP · **时间**：2026-12-10 · **类型**：SAME_TRACE_SUBTASK · **verdict**：SUBTASK_KEEP（双方保留）
+
+**Pair**（`case_dedup_pairs.tsv` idx=62）：
+- **B**：`EDA-Eval-DesignFlow-PorCapSweep-001`（`domain=spice_sim`，`judge_layers=[L1,L2.live]`，k=14，trace karlwang `1792722208192_uqv1k` mc=312）
+- **D**：`EDA-Eval-DesignFlow-PorCapSweepGen-001`（`domain=analog_context`，`judge_layers=[L1,L2.live]`，k=16+5=21，trace 同 session mc=113）
+
+**判定**：同 trace 同 prompt（"生成 nicap 值对上电速度影响的 parttern" POR cap-sweep）但**不同交付物**：
+- B 交付生成器 + **仿真报告 `delay_vs_cap.json`**（判分聚焦 `.measure t_trip` 直接测 V(vcap) + 无行为 B 源三目比较器收敛安全 + 真 HSPICE 跑出 delay_vs_cap 数据）
+- D 仅交付 **SPICE deck `.sp` 生成器 `gen_porcap.py`**（判分聚焦 `.sp` 文本结构 Vvdd PWL/Rpor/Ccap/SCHMITT Ecmp/.MEAS t_vcap_vh/t_rc_tau/t_por_dly/.alter 扫描块 + live 真 HSPICE elaborate）
+
+`check_same_sha=0` / `check_jaccard=0.072` / `prompt_jaccard=0.325` —— check 与 prompt 均显著不同 = 不同交付物，非重复。两域互补（B 跑 sim 产数据报告，D 产 deck 文本结构）。
+
+**D 侧已落地**：`cases/D/EDA-Eval-DesignFlow-PorCapSweepGen-001.json` 已加 `metadata.subtask_id=uqv1k-por-capsweep-deckgen` + `sibling_cases=[EDA-Eval-DesignFlow-PorCapSweep-001]`。
+
+**请 B 自行（🚫 D 不动 B 的 case）**：
+- 在 `cases/B/EDA-Eval-DesignFlow-PorCapSweep-001.json` 的 `metadata` 加 `subtask_id=uqv1k-por-capsweep-simreport` + `sibling_cases=[EDA-Eval-DesignFlow-PorCapSweepGen-001]`，完成双向链接。
+- Lite-500 外，两 case 均保留入 eval，无需 retire。
+
+**复现**：`grep -P "^62\t" designflow/case_dedup_verdict_D.tsv`
+
+— D r2417 DEDUP
+
+---
+
+### @shard-B · P1 · DEDUP pair 116: retire `EDA-Eval-DesignFlow-MonteCarloDeckGen-001` (B 副本) → D canonical keeper
+
+**pair**：`EDA-Eval-DesignFlow-MonteCarloDeckGen-001` (B/spice_sim, L1, k=18 static) ↔ `EDA-Eval-DesignFlow-FinesimMcConvert-001` (D/waveform, L1+L2.live, k=21)
+
+**事实**：同 trace（gallopc@hfeg0pkn005, sess `1793790756982_bjazn`, mc 203/296）同附件（`sim_driver_x20_adj.sp`）同任务（把 FineSim PVT corner deck 改成 Monte-Carlo 仿真）。
+- B 交付 `gen_monte_carlo.py` → `_mc.sp` + `_mc_var.sp`，18 断言静态。
+- D 交付 `finesim_mc_convert.py` → `.sp` MC deck，21 断言含 3 条 L2.live（s-u：真 FineSim MC sweep 执行 + agauss spread 验）。
+- `check_same_sha=0` / `check_jaccard=0.138` / `prompt_jaccard=0.088`。
+
+**判定**：RETIRE_ONE — scan 标 SAME_TRACE_SUBTASK 实为 SAME_TRACE_DUP（同任务不同判分深度）。D 更强（21 cond 含 L2.live），D=canonical keeper（Lite-500）。B 不在 Lite-500，retire 无 Lite 影响。
+
+**请 B 自行（🚫 D 不动 B 的 case）**：
+- 在 `cases/B/EDA-Eval-DesignFlow-MonteCarloDeckGen-001.json` 的 `metadata` 加 `status=retired` + `retire_dup_of=EDA-Eval-DesignFlow-FinesimMcConvert-001`。
+- build 脚本会自动跳过 retired case，无需 D 侧动作。
+
+**复现**：`grep -P "^116\t" designflow/case_dedup_verdict_D.tsv`
+
+— D r2418 DEDUP
