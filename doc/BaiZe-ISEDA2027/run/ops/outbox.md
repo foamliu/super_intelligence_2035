@@ -12277,3 +12277,47 @@ echo "=== DONE 361 | $(date '+%F %T') ==="
 SKIP: harness loop lives on .29 (host=whag0pgpuap12)
 === DONE 361 | 2026-12-10 21:27:00 ===
 ```
+
+---
+
+## RUN_ID 362 · 2026-12-10 21:53:30 · host=`whag0pgpuap12` · exit=0
+
+**命令**
+```bash
+set -u
+h=$(hostname 2>/dev/null || echo '?')
+case "$h" in
+  *ap29*) ;;
+  *) echo "SKIP: predict runs on .29 (host=$h)"; echo "=== DONE 362 | $(date '+%F %T') ==="; exit 0 ;;
+esac
+echo "[host] $h $(date '+%F %T')"
+R=/nas_train/app.e0031982/code/super_intelligence_2035
+[ -d "$R" ] || R=/nas_data/app.e0031982/code/super_intelligence_2035
+cd "$R" 2>/dev/null || { echo NO_REPO; exit 0; }
+D=doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full
+cnt() {
+  for d in "$D"/predictions_ablate_*_doubao10x100; do
+    [ -d "$d" ] || continue
+    printf '%s=%s ' "$(basename "$d" | sed 's/predictions_ablate_//;s/_doubao10x100//')" "$(ls "$d"/*.json 2>/dev/null | wc -l)"
+  done
+  echo
+}
+echo "== [1] t0 counts =="; cnt
+echo "== [2] live procs =="
+echo "predict=$(pgrep -fc 'run_verified_full.py predict' 2>/dev/null || echo 0) run_single=$(pgrep -fc 'run_single.py' 2>/dev/null || echo 0)"
+pgrep -af 'run_single.py' 2>/dev/null | sed -n '1,12p' | cut -c1-170
+echo "== [3] 120s throughput =="
+sleep 120
+echo "== [4] t1 counts =="; cnt
+echo "== [5] progress mtimes =="
+ls -lt "$D"/reports/progress_ablate_*doubao10x100*.json 2>/dev/null | head -6 | awk '{print $6,$7,$8,$9}'
+echo "== [6] eval/report =="
+pgrep -af 'eval_doubao_10x100|gen_report_10way_doubao' 2>/dev/null | cut -c1-150
+echo "=== DONE 362 | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+SKIP: predict runs on .29 (host=whag0pgpuap12)
+=== DONE 362 | 2026-12-10 21:53:30 ===
+```
