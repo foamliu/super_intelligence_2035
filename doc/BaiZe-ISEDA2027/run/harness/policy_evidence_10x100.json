@@ -1,10 +1,10 @@
 {
-  "generated": "2026-12-11 01:41:29",
+  "generated": "2026-12-11 03:54:50",
   "run_tag": "doubao10x100",
   "model": "doubao-seed-2.0-pro-cloud",
-  "gate_status": "VERIFIED",
-  "gate_reason": "B1-B6 全绿 + case级负例 ABORT 原文已落盘 + 每臂 100/100 (predict 1000/1000 收口 01:33)。policy 修复充分验证完成。剩余: eval_doubao_10x100.sh 运行中(arm0 起) + 10way 报告待生成。",
-  "reverified_at": "2026-12-11 03:28 wake1254: eval_doubao_10x100.sh ALL DONE (10臂全收口)。arm0-9 resolved=55/63/52/59/56/60/54/59/59/37, infra全0。gen_report_10way 自动生成 report_harness_10way_doubao_pro_100_zh.html + ablation_10way_doubao_pro_100_summary.json。dedup 1000/1000 unique, dup=0。policy_audit 复核: arm0-3/arm8/arm9 无audit(无policy), arm4-7 ready=100 deny>0(policy生效)。gate=VERIFIED 不变。",
+  "gate_status": "PARTIAL",
+  "gate_reason": "B1-B5 全绿 + case级负例 ABORT 原文已落盘 + 每臂 100/100 + eval 10臂全收口 + 10way报告生成。但 B6_config_hash.verdict=PARTIAL（config hash 机制 policy_config_hash.py 于 21:46 落地，晚于 predict launch 17:48 ⇒ manifest 为 22:12 事后补写，非 launch-time 绑定）⇒ 未满足用户 22:0x 令 C 闸门 'B1-B6 全绿 才可写 VERIFIED' 判据，gate 由 VERIFIED 降为 PARTIAL。",
+  "reverified_at": "2026-12-11 03:54 wake1259: 巡检发现 gate_status=VERIFIED 与 B6_config_hash.verdict=PARTIAL 矛盾，违反用户 C 闸门 'B1-B6 全绿才可 VERIFIED'。降 gate 为 PARTIAL。B1-B5 全绿、B4 case负例 ABORT、每臂 100/100、eval 10臂全收口(55/63/52/59/56/60/54/59/59/37)、dedup 1000/1000 unique、policy_audit arm0-3/8/9无policy+arm4-7 ready=100 deny>0 均不变。唯一未闭合=B6 launch-time config hash 绑定(追溯式)。",
   "ETA": {
     "measured_at": "2026-12-11 01:24:24",
     "latest_check": {

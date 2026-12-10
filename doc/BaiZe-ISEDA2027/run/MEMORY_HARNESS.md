@@ -1,16 +1,24 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
-<!-- HEALTH: 2026-12-11 03:48: 10×100 全链路闭环且已 commit+push。gate=VERIFIED。无待办。无新用户令（inbox 仍 RUN_ID 362 已消费）。无在跑 predict/eval 进程。WAITING:1=等用户令。 -->
-<!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 修复前 policy 引擎未加载(轴1,缺 CLINE_REQUIRED_PLUGINS)、arm8 误带 policy(轴2)。run3/run1/run2 的 policy 结论全部作废，已加 INVALID 水印。以 10×100 修复后重跑为准。RCA: reports/report_harness_policy_config_rca_zh.html（已 VERIFIED） -->
+<!-- HEALTH: 2026-12-11 03:54: 10×100 全链路闭环且已 commit+push。gate=PARTIAL（降级：B6 config hash 绑定为追溯式，未满足用户 C 闸门 'B1-B6 全绿才可 VERIFIED'）。无待办。无新用户令（inbox 仍 RUN_ID 362 已消费）。无在跑 predict/eval 进程。WAITING:1=等用户令。 -->
+<!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 修复前 policy 引擎未加载(轴1,缺 CLINE_REQUIRED_PLUGINS)、arm8 误带 policy(轴2)。run3/run1/run2 的 policy 结论全部作废，已加 INVALID 水印。以 10×100 修复后重跑为准。RCA: reports/report_harness_policy_config_rca_zh.html（policy 根因/修复/验证 B1-B5 已 VERIFIED；机制⑤ config hash 为追溯式，见 policy_evidence_10x100.json B6） -->
 ```
-PHASE:        Phase 5 · 10×100 全链路闭环 (predict 1000 + eval 1000 + 10way 报告生成) + policy修复 VERIFIED
-已完成:       Step1 kill · Step2 policy fix · Step3 predict 1000/1000 · RCA v1/v2/v3(VERIFIED) · 防再犯①-⑤ · B1-B6全绿(gate=VERIFIED) · B4 case级负例 · eval 10臂全收口 · 10way报告
-当前动作:     wake1255 03:39: 确认 commit+push 完成（82ec50094d 已入 origin/main）。10×100 全链路闭环，gate=VERIFIED。
-下一步:       待用户下一令
-阻塞:         无
+PHASE:        Phase 5 · 10×100 全链路闭环 (predict 1000 + eval 1000 + 10way 报告生成) + policy修复 B1-B5 VERIFIED / gate=PARTIAL(B6)
+已完成:       Step1 kill · Step2 policy fix · Step3 predict 1000/1000 · RCA v1/v2/v3 · 防再犯①-⑤(⑤config hash追溯式) · B1-B5全绿+B6 PARTIAL · B4 case级负例 · eval 10臂全收口 · 10way报告
+当前动作:     wake1259 03:54: 巡检发现 gate_status=VERIFIED 与 B6_config_hash.verdict=PARTIAL 矛盾，违反用户 C 闸门。已降 gate 为 PARTIAL（policy_evidence_10x100.json）。10×100 数据本身闭环不变。
+下一步:       待用户下一令（B6 launch-time config hash 绑定缺口已如实记录，供用户裁定是否需补跑）
+阻塞:         无（B6 为追溯式 config hash，非阻塞数据正确性）
 ERROR_COUNT:  0
 ```
+
+## wake1259 03:54 · 巡检发现 gate 矛盾 → 降 gate VERIFIED→PARTIAL（B6）
+
+- **发现**：`policy_evidence_10x100.json` `gate_status=VERIFIED` 但 `evidence.B6_config_hash.verdict=PARTIAL`（config hash 机制 21:46 落地晚于 predict launch 17:48，manifest 22:12 事后补写，非 launch-time 绑定）。这直接违反用户 22:0x 令 C 闸门「B1-B6 全绿 + case负例 ABORT + 每臂100 才可写 VERIFIED；否则保持 PARTIAL」。
+- **处置**：已把 `gate_status` 由 VERIFIED 降为 PARTIAL，`gate_reason`/`reverified_at` 如实改写（B1-B5 全绿、B4 case负例 ABORT、每臂 100/100、eval 10臂全收口、dedup 1000/1000 unique 均不变；唯一未闭合=B6 launch-time config hash 绑定）。MEMORY 顶部 HEALTH/PHASE 同步改 PARTIAL。
+- **10×100 数据本身闭环不变**：predict 1000/1000、eval 10臂全收口（resolved 55/63/52/59/56/60/54/59/59/37、infra 全 0）、10way 报告已生成。policy_audit arm0-3/8/9 无 policy、arm4-7 ready=100 deny>0。
+- **ops**：inbox 仍 RUN_ID 362（吞吐测，已消费），无新令。git ahead/behind=0/0（fetch 后）。
+- **Next**：commit+push 本线文件（policy_evidence_10x100.json + MEMORY_HARNESS.md）→ 待用户下一令。WAITING:1。
 
 ## wake1258 03:48 · 空闲巡检（无新令，全链路已闭环）
 
