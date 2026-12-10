@@ -24,36 +24,7 @@ WAITING: 0 · DEBT: 0 · r2423 non-Lite D 桩体检+判分契约 GAP-FIX 轮 (�
 > r2406 流水原文 → daily_D_2026-12-09_r2406.md（non-Lite D waveform/verdi/fsdb 抽审: NA×2 + §7.4 S1-fix SimFailFsdbProbe vision 看图题 worked-example 泄漏修复）
 > r2405b/r2405/r2403-三分类/r2402 流水原文 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2418b-释体积」（r2405b SpiceMeasInject JSON sync / r2405 Gen家族 7条抽审 / r2403 spice-deck 7条三分类 / r2402 LdoTbGen LIVE-UPGRADE）
 > r2286-r2399 共 ~50 轮 LIVE-UPGRADE/造题/止损/选料流水指针已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2425-释体积」（含 r2399 NetlistTailStripProduce / r2398 MBistAnalyze / r2397 DLLCtrlParse / r2396 StdcellVariantSpecExtract+SignalConnCheck / r2394 NetlistSignalHierTrace / r2393 SvwfHierExpand / r2392 LibCell / r2391 LatchListMatch / r2388-2390 FineSimTskew+SubcktExtract+StdcellVariant / r2386-2387 NetRcPathDiff+SmBisecMarginCalc / r2385 DelayChainCmp / r2384 TbFamilyResultVerify / r2383 SimlibIndex / r2382 NA-rejudge / r2381 StdcellStatusPartition / r2380 HierSvwfConvert / r2379 IrunLogNetlistMissingModDiag / r2378 AutoCellFlow / r2376 StdcellDetConvert / r2351 NoConvertCellPreserve / r2350 SpStimGen / r2349 Schematic / r2348 PwrIremCfgFix / r2347 候选甄别 / r2346 NetlistStructDF / r2345 PortMismatchDiag / r2344 SchemTruthTableExtract / r2343 NetlistCxiFilter / r2342 MillerOpampTopoAudit / r2341 IVCurveRegionClassify / r2340 CmlMp5Sweep / r2339 DecoderLogicNetlist / r2338 ClampLeakPwrAnalyze / r2337-r2335 FifoStructNetlist+CellVerilogExtract+BufPFFlat / r2329-r2334 voided ceiling / r2328 AmsWrapper / r2326 NetlistFaultInj / r2325 Lite-D 全量扫描分类 / r2324 NetlistDeckSplit / r2323 ModelQaTbGen / r2322 BitlineLeakDeckAssemble / r2321 MeasTrtfSkewGen / r2320 PorCapSweepGen / r2319 PlsInStimGen / r2318 tsv-vs-JSON 对账 / r2317 SpiceDeckGen sync / r2316 DlySigmaSweep / r2315 BitcellMcSp / r2314 WvStimExtract / r2313-r2310 LDOGen+CpumpDeck+ClosureDeck+IOBufParamTune / r2309 AUDIT-SELF 核验 / r2308 DQTXStim / r2307 GrDecPwrSwitchTbGen / r2286-r2306 含 ChPulseRespGen/CapInsertStgOut/AetherPrecheckTimeDiagnose/SignalPairOrderCheck/FRESH-POOL 突破412/InvPulseStimTb/InvSpiceSim/通病A sweep；各轮详情见对应 daily_D_2026-12-06/07/08_r2*.md）
-> r2286-r2306 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2297/r2307-释体积」（含 r2293 ChPulseRespGen / r2292 CapInsertStgOut / r2291 AetherPrecheckTimeDiagnoseProduce 造题 / r2290 SignalPairOrderCheckProduce 造题 / r2286 FRESH-POOL 突破412 truly-fresh / r2306 InvPulseStimTb / r2305 InvSpiceSim / r2301-r2300-r2298-r2297-r2296 通病A broader-criteria sweep；r2071-r2246 ~40轮已归档含 r2243 NetlistDCE L2.live / r2240 通病B abspath / r2116-r2130 AUDIT-SELF，详见各 daily_D_2026-12-06/07_r2*.md）
-> r2284 流水原文已归档(通病A sweep(续): MrrEnopsDelay-001 通病A命中→L2.live 18→19, 详见 daily_D_2026-12-06_r2284.md)
-> r2283 流水原文已归档(通病A sweep抽样 batch-NA: ClampLeakPwrAnalyze NA保留 + AddrRtlGateMap-001 通病A命中→修 L2.live 17→18, 详见 daily_D_2026-12-06_r2283.md)
-> r2281 选料+deepread轮原文已归档(forge queue空 + Lite-500 121/121 closed + ovycd deepread done→DEBT, 详见 daily_D_2026-12-06_r2281.md) — r2282 已清 DEBT 交付 TmNetlistTraceReportProduce-001
-> r2280 交付轮原文已归档(清 r2279 DEBT, 合成 VsimScriptAnnotateProduce-001, 详见 daily_D_2026-12-06_r2280.md)
-> r2279 突破轮原文已归档(pkn automount 修复→fresh pool 重开, kk09n deepread, 详见 daily_D_2026-12-06_r2279.md) — r2280 已清 DEBT 交付 VsimScriptAnnotateProduce-001
-> r2278 流水原文已归档(三轨独立再验证·0 case 改动, 详见 daily_D_2026-12-06_r2278.md)
-> r2277 流水原文已归档(通病B check_live sweep + SpiceDeckGen-001 abspath 修复, 详见 daily_D_2026-12-06_r2277.md)
-> r2276 流水原文已归档(通病D全shard自查 + GxrcCciPathArgFeature/VrefcsMrrSeq 修复, 详见 daily_D_2026-12-06_r2276.md)
-> r2275 止损复核轮原文已归档(三轨独立再验证 + Lite-500 sim-NA 复审, 0 case 改动, 详见 daily_D_2026-12-06_r2275.md)
-> r2274 止损复核轮原文已归档(三轨收口独立再验证 + .75 新 scan 探测 + 释体积 r2095-r2148 旧指针 28→1 行, 详见 daily_D_2026-12-06_r2274.md)
-> r2273 止损复核+judge_layers位置澄清轮原文已归档(独立验证 r2272 三轨收口, judge_layers 在 metadata 内, L2.live=23, 105 NA 复核=真实天花板, 详见 daily_D_2026-12-06_r2273.md)
-> r2272 止损轮原文已归档(fresh-pool 全量复扫确认枯竭, 详见 daily_D_2026-12-06_r2272.md)
-> r2271 交付轮原文已归档(VccHierCurrentReportProduce-001, 详见 daily_D_2026-12-06_r2271.md)
-> r2270 交付轮原文已归档(VlogLibWeeklyReportProduce-001, 详见 daily_D_2026-12-06_r2270.md)
-> r2269 深读轮原文已归档(ihwon deepread, 详见 daily_D_2026-12-06_r2269.md)
-> r2268 交付轮原文已归档(合成 IOSCSCellTypeAnalyzeProduce-001 schematic_netlist L1 trace y0ccg, 详见 daily_D_2026-12-06_r2268.md)
-> r2265 止损+纠偏轮原文已归档(独立验证 r2264 结论, 详见 daily_D_2026-12-06_r2265.md)
-> r2264 止损复核轮原文已归档(三轨状态零变化再确认, 详见 daily_D_2026-12-06_r2264.md)
-> r2262 止损轮原文已归档(fresh-pool 全量扫描止损, 三常驻任务全收口, 详见 daily_D_2026-12-06_r2262.md)
-> r2261 止损轮原文已归档(fresh-pool 全量扫描止损, 三常驻任务全收口, 详见 daily_D_2026-12-06_r2261.md)
-> r2260 交付轮原文已归档(合成 CmdStrVcdAsciiDecodeProduce-001 waveform L1, 详见 daily_D_2026-12-06_r2260.md)
-> r2259 交付轮原文已归档(合成 VppIddClassifyProduce-001, 详见 daily_D_2026-12-06_r2259.md)
-> r2258 突破轮: 推翻前19轮"D-pure FRESH 池枯竭"结论——直分析 eda_trace_20261206.log 发现 141 fresh session, deepread tiashu hww35 + claim 落台账(详见 daily_D_2026-12-06_r2258.md) → r2259 交付
-> r2256 止损复核第18轮(三轨实证同结论, 详见 daily_D_2026-12-06_r2256.md)
-> r2255 止损复核第17轮(三轨实证同结论, 详见 daily_D_2026-12-06_r2255.md)
-> r2251-r2254 流水: 止损复核第13-16轮, 三任务轨仍堵, 状态零变化, 详见 daily_D_2026-12-06_r22*.md
-> r2236/r2237 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2239-释体积」（r2237 止损+释体积归档r2198-r2228指针 / r2236 止损+释体积NA池重核, 均三任务轨无可行产出, 详见 daily_D_2026-12-06_r2236.md / daily_D_2026-12-06_r2237.md）
-> r2229-r2233 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2235-释体积」（5 轮纯止损复核无产出, 全部结论=三任务轨无可行产出 WAITING:0, 详见 daily_D_2026-12-06_r2229-r2233.md）
-> r2198-r2228 流水指针（~30 行 inline，含 r2228/r2217/r2216/r2215/r2213/r2212/r2210/r2209/r2208/r2207/r2205/r2204/r2203/r2202/r2201/r2200/r2199/r2198 等）已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2237-释体积」（各轮详情见 daily_D_2026-12-05/06_r2*.md 及既有 r2201/r2207/r2227 批次）
+> r2198-r2306 共 ~30 轮止损/交付/通病A-sweep/选料流水指针已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md 既有批次 r2235/r2237/r2239（含 r2286-r2306 ChPulseRespGen/CapInsertStgOut/FRESH-POOL突破412/通病A sweep / r2284 MrrEnopsDelay L2.live / r2283 AddrRtlGateMap L2.live / r2281 ovycd deepread→DEBT / r2280 VsimScriptAnnotateProduce / r2279 pkn automount 突破 / r2278 三轨再验证 / r2277 通病B SpiceDeckGen abspath / r2276 通病D GxrcCci/VrefcsMrrSeq / r2275-r2274 止损+释体积 / r2273 judge_layers 澄清 / r2272 fresh-pool 止损 / r2271 VccHierCurrentReport / r2270 VlogLibWeeklyReport / r2269 ihwon deepread / r2268 IOSCSCellTypeAnalyze / r2265-r2264 止损 / r2262-r2261 fresh-pool 止损 / r2260 CmdStrVcdAsciiDecode / r2259 VppIddClassify / r2258 FRESH-POOL 突破 / r2256-r2255 止损17-18 / r2251-r2254 止损13-16 / r2236-r2237 止损+NA池重核 / r2229-r2233 止损5轮 / r2198-r2228 ~30轮 inline；各轮详情见 daily_D_2026-12-05/06_r2*.md）
 FORGE-FIX: D queue=0 · fixed=7(并发 agent 推 pending) · retired=0 · pending=7 (r2410 GET /api/fixing shard D 7→0; 主仓 HEAD 全 7 条核验 OK: 2 tempfile-leak + 2 L0残留 + 3 hardcode_a neg 全已修; Lite 仓 app.t0002965 不可写=infra)
 > r2137/r2136/r2135 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2143-释体积」（r2137 池枯竭释体积 / r2136 D-pure FRESH 池枯竭 / r2135 造题 MetalJumpSignalReportProduce-001，详见各 daily_D_2026-12-04_r21*.md）
 > r2134-r2131 流水原文已归档 → ARCHIVE_OPERATOR_DESIGNFLOW_D.md「归档批次 r2138-释体积」（r2134 选料止损 VerilogLib parked / r2133 SpfCapDiffProduce / r2132 NetlistModelRewriteProduce / r2131 VintcoreZeroDomainDiagnoseProduce，详见各 daily_D_2026-12-04_r21*.md）
