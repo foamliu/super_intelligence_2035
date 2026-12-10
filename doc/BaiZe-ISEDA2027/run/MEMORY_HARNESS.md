@@ -1,16 +1,28 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
-<!-- HEALTH: 2026-12-11 00:14: 10×100 predict 991/1000 不变(arm0=100 DONE arm1=91 arm2-9=100 DONE). 9剩(全django,全arm1). 自00:02后无新增(12min)。django-11477运行中(etime~16min,bun 2.4%CPU未卡死,<1800s超时,预计~00:28触超时)。并发仍1(django全共用单一django_django workdir⇒同repo串行)。⇒ETA点估计≈01:50 Dec11(11477~00:28+8 django),乐观00:55/悲观04:30(全触1800s)。无429/无infra。B1全量复扫GREEN(arm4-7 audit=100/100/100/100,plugin.ready=100/100/100/100,run_commands=0,run_approved_command deny=78/112/80/109>0)+B2 arm8 audit=0 GREEN+B3/B5原样绿+B6追溯式+B4 TODO等predict收口,policy_evidence_10x100.json 00:14更新ETA。gate仍PARTIAL — PILOT/CONFIG-DRIFT. 不打断predict,只读监测. -->
+<!-- HEALTH: 2026-12-11 00:23: 10×100 predict 991/1000 不变(arm0=100 DONE arm1=91 arm2-9=100 DONE). 9剩(全django,全arm1). 自00:02后无新增(~21min)。django-11477运行中(etime~1410s/23.5min,bun 2.5%CPU未卡死,<1800s超时,预计~00:28触超时)。并发仍1(django全共用单一django_django workdir⇒同repo串行)。⇒ETA点估计≈01:50 Dec11(11477~00:28+8 django),乐观00:55/悲观04:30(全触1800s)。无429/无infra。B1全量复扫GREEN(arm4-7 audit=100/100/100/100,plugin.ready总424,run_commands=0,run_approved_command deny总430>0)+B2 arm8 audit=0 GREEN+B3/B5原样绿+B6追溯式+B4 TODO等predict收口,policy_evidence_10x100.json 00:23更新ETA。gate仍PARTIAL — PILOT/CONFIG-DRIFT. 不打断predict,只读监测. -->
 <!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 修复前 policy 引擎未加载(轴1,缺 CLINE_REQUIRED_PLUGINS)、arm8 误带 policy(轴2)。run3/run1/run2 的 policy 结论全部作废，已加 INVALID 水印。以 10×100 修复后重跑为准。RCA: reports/report_harness_policy_config_rca_zh.html -->
 ```
-PHASE:        Phase 3 · 10×100 doubao-pro predict running (991/1000) + 22:0x用户令已交付 (wake1224)
+PHASE:        Phase 3 · 10×100 doubao-pro predict running (991/1000) + 22:0x用户令已交付 (wake1225)
 已完成:       Step1 kill · Step2 policy fix · Step3 predict · RCA v1/v2 · 防再犯①-⑤ · 报ETA+证据B1-B6(落盘policy_evidence_10x100.json) · arm9崩溃修复(errors=replace)+重启
-当前动作:     wake1224 00:14: 只读监测predict(991/1000,9剩,与00:04一致,12min 0新增)+全量复扫B1/B2确认GREEN。T实测00:14:27=arm0=100 DONE arm1=91 arm2-9=100 DONE。现1 worker(django-11477,etime~16min,bun 2.4%CPU未卡死,<1800s,预计~00:28触超时)。并发仍1(django全共用单一workdir串行)。剩余9(全django):11477运行中/11490/11532/11551/11555/11603/11728/11734/11740⇒ETA点估计≈01:50 Dec11,乐观00:55/悲观04:30(全触1800s)。无429/无infra。B1全量复扫GREEN(arm4-7 audit=100/100/100/100,plugin.ready=100/100/100/100,run_commands=0,run_approved_command deny=78/112/80/109>0)+B2 arm8 audit=0 GREEN+B3/B5原样绿+B6追溯式+B4 TODO(等predict收口),policy_evidence_10x100.json 00:14更新ETA。
+当前动作:     wake1225 00:23: 只读监测predict(991/1000,9剩,与00:02一致,~21min 0新增)+全量复扫B1/B2确认GREEN。T实测00:22:00=arm0=100 DONE arm1=91 arm2-9=100 DONE。现1 worker(django-11477,etime~1410s/23.5min,bun 2.5%CPU未卡死,<1800s,预计~00:28触超时)。并发仍1(django全共用单一workdir串行)。剩余9(全django):11477运行中/11490/11532/11551/11555/11603/11728/11734/11740⇒ETA点估计≈01:50 Dec11,乐观00:55/悲观04:30(全触1800s)。无429/无infra。B1全量复扫GREEN(arm4-7 audit=100/100/100/100,plugin.ready总424,run_commands=0,run_approved_command deny总430>0)+B2 arm8 audit=0 GREEN+B3/B5原样绿+B6追溯式+B4 TODO(等predict收口),policy_evidence_10x100.json 00:23更新ETA。
 下一步:       predict收口(arm1为最后) → B4 case级负例(起1臂去CLINE_REQUIRED_PLUGINS贴ABORT) → bash eval_doubao_10x100.sh → gen_report → PARTIAL→VERIFIED → commit+push
 阻塞:         无（B4 case级负例等 predict 收口；predict 不打断）
 ERROR_COUNT:  0
 ```
+
+## wake1225 00:23 · 只读监测 predict 991/1000（~21min 0 新增）+ 复扫 B1/B2
+
+- 只读监测，不打断 predict。T 实测 00:22:00：arm0=100 DONE arm1=91 arm2-9=100 DONE ⇒ 991/1000，9 剩（全 arm1，全 django）。与 00:02 一致（~21min 0 新增）。
+- 现 1 worker：django-11477（etime ~1410s/23.5min，bun 子进程 2.5% CPU 未卡死，<1800s 超时，预计 ~00:28 触超时）。其余臂 worker 已退（DONE）。无 429 / 无 infra。并发仍 1（django 全共用单一 `django_django` workdir ⇒ 同 repo 串行）。
+- **ETA**：自 00:02 后 ~21min 零新增（单一慢题占满 1 worker）。点估计 ≈01:50 Dec 11（乐观 00:55：11477 ~00:28 触超时 + 8 django ~3min/条串行 / 悲观 04:30：全触 1800s）。
+- **证据 B1-B6 复扫（本轮 00:22）**：
+  - **B1**：arm4-7 audit 各 100 绿；`plugin.ready` 总 424；`run_commands`=0；`run_approved_command` deny 总 430（>0，引擎 enforcing）。绿。
+  - **B2**：arm8 audit=0（`grep -l ablate_8_doubao10x100 /tmp/{zhulong,cline}_policy_*/policy_audit.ndjson`=0）。绿。
+  - **B3/B5**：原样绿；**B6** 追溯式（ids_sha256=a88158d2）；**B4** case 级负例 TODO(BLOCKED) 等 predict 收口。gate 仍 `PARTIAL — PILOT/CONFIG-DRIFT`。
+- 全落盘 `policy_evidence_10x100.json`（00:23 更新 ETA + B1 全量精确数）。
+- **Next**：继续监测 → 收口 → B4 负例 → eval → report → VERIFIED → commit+push。
 
 ## wake1224 00:14 · 只读监测 predict 991/1000（12min 0 新增）+ 全量复扫 B1/B2
 
