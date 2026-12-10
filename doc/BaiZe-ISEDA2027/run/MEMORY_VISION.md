@@ -1,11 +1,12 @@
 WAITING: 0
 
-> 🚀 wake#10800 2026-12-11 05:1x · **P8 GRPO 训练完成 300/300 · eval run2/3 进行中 · run1=70.83% 负结果 · 报告 v169**：
-> P8 GRPO 训练完成（300/300 steps · 27118s · final reward avg10=0.8163 · final exact avg10=0.7625 · loss=0.0 结构限制 · adapter saved@300）。
-> **P8 eval**：PID 186232 · port 30011 · GPU7 · run1=70.83%（85/120）@ 05:11 · run2 进行中（q34/120）· Δ=−11.67pp vs P7（82.5%）· Δ=−1.11pp vs P0（71.94%）· **负结果照写**。
-> **退化分析**：amplitude_read 50%→0%、amplitude_pp 50%→0%、glitch_position 100%→0% 完全退化；L1 −25.64pp（89.74%→64.10%）。GRPO 未有效探索，反而破坏 P7 已学技能。
-> **报告 v169**：已更新（P8 训练完成 + eval run1 结果 + 退化分析表 + 负结果结论 + 下一步表）。
-> **下一步**：① run2/3 完成后 McNemar vs P7/P0 + 论文更新（GRPO 负结果行）；② token 选择器实验。**WAITING: 0**。
+> 🚀 wake#10900 2026-12-11 06:3x · **P8 GRPO 3-run eval 全部完成 · McNemar done · 论文回填 P8 行 + clean compile ✅**：
+> **P8 GRPO 3-run eval**：70.83%±0%（85/120 × 3 完全一致）· cheat_rate=0。
+> **McNemar**（113 共同题，majority vote）：vs P7 b=17 c=3 **p=0.0026 显著负**（Δ=−12.39pp）；vs P0 b=19 c=11 p=0.200 NS（Δ=−7.08pp）。
+> **退化分析**：amplitude_read 50%→0%、amplitude_pp 50%→0%、glitch_position 100%→0% 完全退化；L1 −25.64pp（89.74%→64.10%）。GRPO 破坏 P7 已学技能。
+> **论文回填**：`6_domain_rl.tex` 新增 P8 行（tab:waveform-vqa-gpu）+ P8 叙事段 + Honest status 更新（P0→P6→P7→P8 进程 · RL 无益且有害）。Clean compile：0 undefined 0 error ✅。
+> **落盘**：`p8_grpo_3run_summary.json` / `p8_mcnemar_final.json` / `p8_vs_p0_comparison.json` / `p8_vs_p7_comparison.json`。
+> **下一步**：① token 选择器实验（脚本就绪 · GPU6 空闲）；② 方案 A/F 升级。**WAITING: 0**。
 
 > 📦 wake#10700（2026-12-11 03:5x·P8 GRPO step 260/300·token 选择器脚本就绪）已降级至 `daily-memories-vision/2026-12-10.md`。
 
@@ -233,13 +234,13 @@ WAITING: 0
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | P8 GRPO 训练完成 (300/300, 27118s, final reward avg10=0.8163, loss=0.0 结构限制) · eval run2/3 进行中 (PID 186232, port 30011, GPU7, run1=70.83% 负结果) · token 选择器实验脚本就绪 · 报告 v169 · wake#10800 |
+| PHASE | P8 GRPO 3-run eval 完成 (70.83%±0%, vs P7 p=0.0026 显著负, vs P0 p=0.200 NS) · 论文 P8 行回填 + clean compile ✅ · token 选择器实验脚本就绪 · 报告 v172 · wake#10900 |
 | WAITING | 0 |
-| 已完成 | 三阶段(1+2+3-P0/P1/P2/P3)✅ · 方法论报告✅ · P0 SFT 71.94%±11.32% p=9.67e-23✅ · P1 −8.6pp **p=0.011 显著负**(修正)✅ · P2 r=64 −8.6pp p=2.4e-05 显著负✅ · P3 tool −6.1pp p=0.034 显著负✅ · P4-aug 70.0%±0% p=0.200 NS✅ · P5 55.0%±0% **p=2.0e-4 显著负**(修正)✅ · P4-sel 69.17%±0% **p=0.121 NS**(修正)✅ · **P4-aug+sel Oracle=87.50% 互补✅** · **McNemar 修正(3处)**✅ · **论文 6_domain_rl.tex 回填(P7 行+叙事+clean compile)**✅ · WaveView p=0.008✅ · **P6 SFT 76.67%±0% p=0.000621 显著正✅** · **P7 targeted SFT 82.5%±0% 新高 p=1.3e-5✅** · **P7 论文回填✅** · **P8 GRPO 训练完成 300/300✅** · **P8 eval run1=70.83% 负结果照写✅** · 报告v169✅ |
-| 当前动作 | P8 eval run2/3 进行中（PID 186232, port 30011, GPU7, run1=70.83%, run2 q34/120） |
-| 下一步 | ① run2/3 完成后 McNemar vs P7/P0 + 论文更新（GRPO 负结果行）；② token 选择器实验（脚本已就绪）；③ 方案 A/F 升级 |
-| 阻塞 | 无（GPU6 空闲 · GPU7 eval 中 · token 选择器脚本已就绪待 GPU7 空闲） |
-| 更新 | **2026-12-11 (wake#10800)**：P8 GRPO 训练完成 300/300 · eval run1=70.83% 负结果 · 报告 v169。 |
+| 已完成 | 三阶段(1+2+3-P0/P1/P2/P3)✅ · 方法论报告✅ · P0 SFT 71.94%±11.32% p=9.67e-23✅ · P1 −8.6pp **p=0.011 显著负**(修正)✅ · P2 r=64 −8.6pp p=2.4e-05 显著负✅ · P3 tool −6.1pp p=0.034 显著负✅ · P4-aug 70.0%±0% p=0.200 NS✅ · P5 55.0%±0% **p=2.0e-4 显著负**(修正)✅ · P4-sel 69.17%±0% **p=0.121 NS**(修正)✅ · **P4-aug+sel Oracle=87.50% 互补✅** · **McNemar 修正(3处)**✅ · **论文 6_domain_rl.tex 回填(P0-P8 + 叙事 + clean compile)**✅ · WaveView p=0.008✅ · **P6 SFT 76.67%±0% p=0.000621 显著正✅** · **P7 targeted SFT 82.5%±0% 新高 p=1.3e-5✅** · **P8 GRPO 70.83%±0% vs P7 p=0.0026 显著负 · 负结果照写✅** · **P8 论文回填✅** · 报告v172✅ |
+| 当前动作 | token 选择器实验（脚本就绪 · GPU6 空闲待启动） |
+| 下一步 | ① token 选择器实验（RARS/Leverage/FPS @ 5%/10%/25% · P7 adapter · GPU6）；② 方案 A/F 升级（HSPICE/FineSim SPICE 仿真→波形→PNG） |
+| 阻塞 | 无（GPU6 空闲 · GPU7 P8 eval server 待清理） |
+| 更新 | **2026-12-11 (wake#10900)**：P8 GRPO 3-run eval 完成 · McNemar done · 论文 P8 回填 + clean compile ✅。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。

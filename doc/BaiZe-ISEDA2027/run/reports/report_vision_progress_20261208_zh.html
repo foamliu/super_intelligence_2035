@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vision 线进展报告 · 2026-12-11（v172 · P8 GRPO 3-run eval 完成 · 70.83%±0% · vs P7 p=0.0026 显著负 · vs P0 p=0.200 NS · 负结果照写 · token 选择器实验脚本就绪 ✅）</title>
+<title>Vision 线进展报告 · 2026-12-11（v173 · P8 GRPO 论文回填完成 · clean compile ✅ · token 选择器实验已启动 GPU6 · PID 269473）</title>
 <style>
 :root{
   --bg:#0d1117; --card:#161b22; --border:#30363d; --text:#c9d1d9;
@@ -51,7 +51,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
 <h1>Vision 线进展报告</h1>
 <div class="subtitle">
   生成时间：2026-12-11 06:30（v172 · <strong>P8 GRPO 3-run eval 全部完成</strong> · 70.83%±0%（85/120 × 3 完全一致） · McNemar vs P7: b=17, c=3, <strong>p=0.0026 显著负</strong> · vs P0: b=19, c=11, p=0.200 NS · 从 P7 adapter 继续 · shaped reward · G=4 · lr=1e-5 · loss=0.0 结构限制 · adapter saved@step50/100/150/200/250/300） ·
-  <strong>token 选择器实验脚本就绪 ✅</strong>（arXiv:2612.13312 AI-Math-AI · RARS/Leverage/FPS · 5%/10%/25% 预算 · commit a842f86） ·
+  <strong>token 选择器实验已启动 ✅</strong>（GPU6 · PID 269473 · RARS/Leverage/FPS · 5%/10%/25% 预算 · baseline 进行中） ·
   模型：Qwen3.5-2B（多模态 VLM） ·
   GPU：.17 GPU6-7 ·
   评测服务：:30001（基线 VQA）/ :30008（P4-selective eval） ·
@@ -629,7 +629,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
 <!-- 12. 阻塞与下一步 -->
 <h2>12. 阻塞与下一步</h2>
 <div class="card">
-  <div class="card-title">当前状态：P8 GRPO 训练完成（300/300）· eval run2 进行中（q90/120）（PID 186232 · port 30011 · GPU7）· run1=70.83%（85/120）· Δ=−11.67pp vs P7 · 负结果照写 · token 选择器脚本就绪 ✅ · 全实验 P0-P7 闭合 · 论文 clean compile ✅</div>
+  <div class="card-title">当前状态：P8 GRPO 3-run eval 完成（70.83%±0% · vs P7 p=0.0026 显著负 · vs P0 p=0.200 NS）· 论文 P8 行回填 + clean compile ✅ · token 选择器实验已启动（GPU6 · PID 269473）· 全实验 P0-P8 闭合</div>
   <div class="positive" style="margin-bottom:14px">
     <strong>🎉 P7 eval 3-run = 82.5% ± 0%（99/120 × 3）—— 新高！</strong> Δ=+10.56pp vs P0（71.94%），Δ=+5.83pp vs P6（76.67%）。<strong>5 个 P6 退化技能全部回升</strong>：amplitude_pp 0%→50%（+50pp）、amplitude_read 25%→50%（+25pp）、duty_cycle 12.5%→25%（+12.5pp）、high_time_fraction 12.5%→25%（+12.5pp）、protocol_ack 14.3%→42.86%（+28.56pp）。同时 12 个技能维持 100%。<br>
     <strong>分层</strong>：L1=89.74%（35/39）、L2=70.73%（29/41）、L3=87.50%（35/40）。L3 从 P6 的 72.5% 提升至 87.50%（+15pp）。<br>
@@ -1113,10 +1113,10 @@ tr:hover{background:rgba(88,166,255,0.06)}
     <tr><td>P5</td><td><strong>P7 eval 3-run + 最终 McNemar vs P6/P0</strong> + 报告/论文更新</td><td class="green">✅ 完成（82.5%±0% · vs P0 p=1.3e-5 ✅ · vs P6 p=0.065 双尾NS/单尾p=0.033）</td><td>—</td></tr>
     <tr><td>P6</td><td>论文回填 6_domain_rl.tex（P7 行 + 叙事更新）+ clean compile</td><td class="green">✅ 完成（P7 表行 + 叙事段 + Honest status 更新 · clean compile 0 undefined 0 error）</td><td>—</td></tr>
     <tr><td>P7</td><td><strong>P8 GRPO（shaped reward / 从 P7 继续）</strong></td><td class="green">✅ <strong>3-run eval 完成（70.83%±0% · vs P7 p=0.0026 显著负 · vs P0 p=0.200 NS · 负结果照写）</strong></td><td>—</td></tr>
-    <tr><td>P8</td><td>论文更新 6_domain_rl.tex（P8 GRPO 负结果行）+ clean compile</td><td class="yellow">🔄 待做</td><td>—</td></tr>
-    <tr><td>P9</td><td>token 选择器实验（research 日报 12-10: arXiv:2612.13312）</td><td class="green">✅ <strong>脚本就绪</strong>（RARS/Leverage/FPS · 5%/10%/25% · commit a842f86）· GPU6/7 空闲可启动</td><td>—</td></tr>
+    <tr><td>P8</td><td>论文更新 6_domain_rl.tex（P8 GRPO 负结果行）+ clean compile</td><td class="green">✅ 完成（P8 表行 + 叙事段 + Honest status 更新 · clean compile 0 undefined 0 error）</td><td>—</td></tr>
+    <tr><td>P9</td><td>token 选择器实验（research 日报 12-10: arXiv:2612.13312）</td><td class="yellow">🔄 <strong>已启动</strong>（GPU6 · PID 269473 · RARS/Leverage/FPS · 5%/10%/25% · baseline 进行中）</td><td>—</td></tr>
   </table>
-  <div class="note"><strong>总结</strong>：三阶段任务（评测集构建 → 基线评测 → 效果提升）<strong>全部闭合</strong>。核心发现：合成 SFT 主导（+64.2pp），六适配臂无一显著超越 SFT（4 显著负 / 2 NS），<strong>P6 合并训练 76.67% ± 0% 首次显著超越 P0（p=0.000621）</strong>。<strong>🎉 P7 targeted SFT 82.5% ± 0% 再创新高</strong>——McNemar vs P0 p=1.3e-5 高度显著 ✅。距 Oracle 87.50% 仅剩 5pp gap。<strong>✅ P7 论文回填完成</strong>。<strong>✅ P8 GRPO 3-run eval 完成</strong>（70.83%±0% · vs P7 p=0.0026 显著负 · vs P0 p=0.200 NS · <strong>负结果照写</strong>）。<strong>✅ token 选择器实验脚本就绪</strong>。下一步：论文更新 P8 行 → token 选择器实验。</div>
+  <div class="note"><strong>总结</strong>：三阶段任务（评测集构建 → 基线评测 → 效果提升）<strong>全部闭合</strong>。核心发现：合成 SFT 主导（+64.2pp），六适配臂无一显著超越 SFT（4 显著负 / 2 NS），<strong>P6 合并训练 76.67% ± 0% 首次显著超越 P0（p=0.000621）</strong>。<strong>🎉 P7 targeted SFT 82.5% ± 0% 再创新高</strong>——McNemar vs P0 p=1.3e-5 高度显著 ✅。距 Oracle 87.50% 仅剩 5pp gap。<strong>✅ P8 GRPO 3-run eval 完成</strong>（70.83%±0% · vs P7 p=0.0026 显著负 · vs P0 p=0.200 NS · <strong>负结果照写</strong>）。<strong>✅ P8 论文回填完成</strong>（P8 行 + 叙事 + Honest status · clean compile 0 undefined 0 error）。<strong>🔄 token 选择器实验已启动</strong>（GPU6 · PID 269473）。下一步：token 选择器结果 → 方案 A/F 升级。</div>
 </div>
 
 <div class="card">

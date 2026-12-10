@@ -422,7 +422,7 @@ def compute_mcnemar(baseline_results, exp_results):
     b = 0
     c = 0
     for i in range(n):
-        base_correct = baseline[i]["correct"]
+        base_correct = baseline_results[i]["correct"]
         exp_correct = exp_results[i]["correct"]
         if exp_correct and not base_correct:
             b += 1
