@@ -4,11 +4,11 @@
   "model": "doubao-seed-2.0-pro-cloud",
   "gate_status": "PARTIAL — PILOT/CONFIG-DRIFT",
   "gate_reason": "B4 case级负例未做(等predict收口)；B6 config-hash清单为事后补写(机制⑤在21:46晚于launch 17:48落地)。B1/B2/B3/B5 全绿。arm9曾崩溃已修复重启。",
-  "reverified_at": "2026-12-11 00:04:46 wake1222: 只读监测 predict 991/1000(arm1=91; astropy已清空 8872于00:02:26触1800s收口+django-11451于23:58:22触1800s收口)。B1/B2 复扫原样 GREEN(arm4-7 zhulong_policy audit=100/100/100/100全refer doubao10x100; arm8 audit=0[cline_policy 393个全旧run1/run2, 0个refer doubao10x100])。B3/B5 原样绿。B4 仍 TODO 等 predict 收口。gate 仍 PARTIAL — PILOT/CONFIG-DRIFT。",
+  "reverified_at": "2026-12-11 00:10:00 wake1223: 只读监测 predict 991/1000(arm1=91) 与00:04一致(6min 0新增)。django-11477运行中(etime~12min,bun 2.7%CPU未卡死,<1800s)。并发仍1(django全共用单一workdir串行)。B1/B2复扫原样GREEN(arm4-7 audit=100/100/100/100;arm8=0)。B3/B5原样绿。B4仍TODO等predict收口。gate仍PARTIAL — PILOT/CONFIG-DRIFT。",
   "ETA": {
     "measured_at": "2026-12-11 00:04:46",
     "latest_check": {
-      "measured_at": "2026-12-11 00:04:46 (wake1222 只读监测+复扫 B1/B2)",
+      "measured_at": "2026-12-11 00:10:00 (wake1223 只读监测+复扫B1/B2)",
       "per_arm_done": {
         "arm0": 100,
         "arm1": 91,
@@ -23,14 +23,14 @@
       },
       "total_done": 991,
       "total_rem": 9,
-      "delta_vs_23_56": "arm1 89->91(+2); astropy-8872 于 00:02:26 触 1800s 收口、django-11451 于 23:58:22 触 1800s 收口。astropy 全部清空，总剩 9 (全 arm1, 全 django)。",
-      "active_workers": "run_single 1 进程: arm1 (django-11477 etime ~5.4min, bun 子进程 3.4% CPU 未卡死)。其余臂 worker 已退(DONE)。无 429 风暴/无 infra。关键: django 全部共用单一 django_django workdir ⇒ run_verified_full 对同 repo 用例串行化调度，astropy 清空后无跨 workdir 并行，并发 2->1 (串行调度，非卡死)。",
+      "delta_vs_23_56": "与00:04一致(6min 0新增)。9剩全django。django-11477运行中(etime~12min)。",
+      "active_workers": "run_single 1进程: arm1(django-11477 etime~12min,bun 2.7%CPU未卡死,<1800s)。其余臂worker已退(DONE)。无429/无infra。并发仍1(django全共用单一django_django workdir⇒同repo串行)。",
       "per_arm_rate_60min": {
         "arm1": "23:56:23(89)->00:04:46(91)=+2/~8.4min(2 worker 各占慢题各触 1800s)。现 1 worker 串行 9 django。剩 9 = django 11477(运行中)/11490/11532/11551/11555/11603/11728/11734/11740",
         "arm2": "DONE"
       },
       "arm1_last_file": "2026-12-11 00:02:26 astropy-8872 (触 1800s 收口; 此后仅 django 串行)",
-      "predict_complete_eta_refined": "点估计约 00:50 Dec 11 (arm1 最后); 乐观约 00:35 (9 django 全 ~3min/条串行); 悲观约 01:30 (若 2-3 条 django 再触 1800s 超时)。较上轮 00:15 显著推迟(并发 2->1 + 慢题各触 1800s)。"
+      "predict_complete_eta_refined": "点估计约 00:55 Dec 11 (arm1 最后); 乐观约 00:45 (9 django 全~5min/条串行); 悲观约 01:30 (若 2-3 条 django 再触 1800s 超时)。与 00:04 基本一致(6min 无新增)。"
     },
     "method": "两时点计数 T0=23:56:23(arm1=89) / T1=00:04:46(arm1=91) + mtime 窗口吞吐；命令: ls predictions_ablate_{a}_doubao10x100/*__*__*.json | wc -l 与 comm -23 差集反查剩余 id",
     "per_arm_done_rem": {
