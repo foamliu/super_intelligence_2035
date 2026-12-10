@@ -37,6 +37,169 @@ def compute_avg20(steps, values, window=20):
         result.append(sum(dq) / len(dq))
     return result
 
+def make_svg_line_chart(series_list, title, x_label, y_label,
+                        width=1060, height=320, vline_x=None, vline_label=None):
+    """Generate inline SVG line chart (no external dependencies).
+
+    series_list: list of dicts with keys: steps, values, color, label, width
+    vline_x: optional x value for a vertical annotation line
+    vline_label: label text for the vertical line
+    Returns: SVG string (self-contained, no JS).
+    """
+    ml, mr, mt, mb = 75, 25, 35, 55
+    pw = width - ml - mr
+    ph = height - mt - mb
+
+    all_steps, all_vals = [], []
+    for s in series_list:
+        all_steps.extend(s['steps'])
+        all_vals.extend(s['values'])
+    if not all_steps:
+        return '<svg xmlns="http://www.w3.org/2000/svg"></svg>'
+
+    x_min, x_max = min(all_steps), max(all_steps)
+    y_min, y_max = min(all_vals), max(all_vals)
+    y_range = y_max - y_min
+    if y_range < 1e-9:
+        y_range = max(abs(y_min), 1.0)
+    y_min -= y_range * 0.05
+    y_max += y_range * 0.05
+    if x_max == x_min:
+        x_max = x_min + 1
+
+    def sx(x):
+        return ml + (x - x_min) / (x_max - x_min) * pw
+
+    def sy(y):
+        return mt + (1 - (y - y_min) / (y_max - y_min)) * ph
+
+    def nice_step(raw):
+        if raw <= 0:
+            return 1
+        exp = int(math.floor(math.log10(abs(raw))))
+        f = abs(raw) / (10 ** exp)
+        nf = 1 if f < 1.5 else (2 if f < 3 else (5 if f < 7 else 10))
+        return nf * (10 ** exp)
+
+    # X ticks
+    xs = nice_step((x_max - x_min) / 10)
+    x0 = math.ceil(x_min / xs) * xs
+    xticks = []
+    t = x0
+    while t <= x_max + 1e-9:
+        if t >= x_min - 1e-9:
+            xticks.append(t)
+        t += xs
+    # Y ticks
+    ys = nice_step((y_max - y_min) / 6)
+    y0 = math.ceil(y_min / ys) * ys
+    yticks = []
+    t = y0
+    while t <= y_max + 1e-9:
+        if t >= y_min - 1e-9:
+            yticks.append(t)
+        t += ys
+
+    parts = []
+    parts.append(
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="{height}" '
+        f'viewBox="0 0 {width} {height}" style="background:white;border-radius:8px;">'
+    )
+
+    # Title
+    parts.append(
+        f'<text x="{width/2:.0f}" y="22" text-anchor="middle" '
+        f'font-size="14" font-weight="bold" fill="#16213e">{title}</text>'
+    )
+
+    # Horizontal grid + Y labels
+    for yt in yticks:
+        py = sy(yt)
+        parts.append(
+            f'<line x1="{ml}" y1="{py:.1f}" x2="{ml+pw}" y2="{py:.1f}" '
+            f'stroke="#e0e0e0" stroke-width="1"/>'
+        )
+        parts.append(
+            f'<text x="{ml-8}" y="{py+4:.1f}" text-anchor="end" '
+            f'font-size="10" fill="#666">{yt:.4g}</text>'
+        )
+
+    # Vertical grid + X labels
+    for xt in xticks:
+        px = sx(xt)
+        parts.append(
+            f'<line x1="{px:.1f}" y1="{mt}" x2="{px:.1f}" y2="{mt+ph}" '
+            f'stroke="#f0f0f0" stroke-width="1"/>'
+        )
+        lbl = f'{int(xt/1000)}k' if xt >= 1000 else f'{int(xt)}'
+        parts.append(
+            f'<text x="{px:.1f}" y="{mt+ph+18}" text-anchor="middle" '
+            f'font-size="10" fill="#666">{lbl}</text>'
+        )
+
+    # Axes
+    parts.append(
+        f'<line x1="{ml}" y1="{mt}" x2="{ml}" y2="{mt+ph}" '
+        f'stroke="#333" stroke-width="1.5"/>'
+    )
+    parts.append(
+        f'<line x1="{ml}" y1="{mt+ph}" x2="{ml+pw}" y2="{mt+ph}" '
+        f'stroke="#333" stroke-width="1.5"/>'
+    )
+
+    # Axis labels
+    parts.append(
+        f'<text x="{ml+pw/2:.0f}" y="{height-8}" text-anchor="middle" '
+        f'font-size="12" fill="#333">{x_label}</text>'
+    )
+    cy = mt + ph / 2
+    parts.append(
+        f'<text x="20" y="{cy:.0f}" text-anchor="middle" font-size="12" '
+        f'fill="#333" transform="rotate(-90, 20, {cy:.0f})">{y_label}</text>'
+    )
+
+    # Vertical annotation line
+    if vline_x is not None and x_min <= vline_x <= x_max:
+        px = sx(vline_x)
+        parts.append(
+            f'<line x1="{px:.1f}" y1="{mt}" x2="{px:.1f}" y2="{mt+ph}" '
+            f'stroke="rgba(255,0,0,0.5)" stroke-width="2" stroke-dasharray="5,3"/>'
+        )
+        if vline_label:
+            parts.append(
+                f'<text x="{px+4:.1f}" y="{mt+12}" font-size="10" '
+                f'fill="red">{vline_label}</text>'
+            )
+
+    # Data lines
+    for s in series_list:
+        pts = ' '.join(
+            f'{sx(st):.1f},{sy(v):.1f}'
+            for st, v in zip(s['steps'], s['values'])
+        )
+        lw = s.get('width', 1.5)
+        parts.append(
+            f'<polyline points="{pts}" fill="none" '
+            f'stroke="{s["color"]}" stroke-width="{lw}"/>'
+        )
+
+    # Legend
+    lx = ml + pw - 200
+    for i, s in enumerate(series_list):
+        ly = mt + 10 + i * 16
+        lw = s.get('width', 1.5)
+        parts.append(
+            f'<line x1="{lx}" y1="{ly}" x2="{lx+20}" y2="{ly}" '
+            f'stroke="{s["color"]}" stroke-width="{lw}"/>'
+        )
+        parts.append(
+            f'<text x="{lx+25}" y="{ly+3}" font-size="10" '
+            f'fill="#333">{s["label"]}</text>'
+        )
+
+    parts.append('</svg>')
+    return '\n'.join(parts)
+
 def main():
     print("Loading TensorBoard data...")
     ea = EventAccumulator(TB_DIR, size_guidance={'scalars': 0})
@@ -195,7 +358,7 @@ def main():
     print(f"S1 loss @345k-350k: {s1_boundary_avg:.4f}" if s1_boundary_avg else "S1 boundary: N/A")
     print(f"S2 loss @350k-355k: {s2_boundary_avg:.4f}" if s2_boundary_avg else "S2 boundary: N/A")
     if s1_boundary_avg and s2_boundary_avg:
-        print(f"Loss jump at S1→S2: {s2_boundary_avg - s1_boundary_avg:.4f}")
+        print(f"Loss jump at S1->S2: {s2_boundary_avg - s1_boundary_avg:.4f}")
     print(f"S2 loss first 10k avg: {s2_first_avg:.4f}" if s2_first_avg else "N/A")
     print(f"S2 loss last 10k avg: {s2_last_avg:.4f}" if s2_last_avg else "N/A")
     if s2_first_avg and s2_last_avg:
@@ -211,7 +374,7 @@ def main():
     generate_html(data)
 
 def generate_html(data):
-    """Generate Chinese HTML report with charts."""
+    """Generate Chinese HTML report with inline SVG charts."""
     loss_steps = data['loss']['steps']
     loss_vals = data['loss']['values']
     loss_avg20 = data['loss']['avg20']
@@ -239,6 +402,37 @@ def generate_html(data):
 
     lr_chart_steps = lr_steps[::chart_sample]
     lr_chart_vals = [round(v, 8) for v in lr_vals[::chart_sample]]
+
+    # Generate inline SVG charts (no external dependencies)
+    loss_svg = make_svg_line_chart(
+        [
+            {'steps': loss_chart_steps, 'values': loss_chart_vals,
+             'color': 'rgba(54,162,235,0.35)', 'label': 'lm loss (raw)', 'width': 1},
+            {'steps': loss_chart_steps, 'values': loss_chart_avg,
+             'color': 'rgba(255,99,132,1)', 'label': 'lm loss (avg20)', 'width': 2},
+        ],
+        title='LM Loss 趋势 (红色=avg20, 蓝色=原始)',
+        x_label='Step', y_label='Loss',
+        vline_x=S2_START, vline_label='S2 start',
+    )
+    grad_svg = make_svg_line_chart(
+        [
+            {'steps': grad_chart_steps, 'values': grad_chart_vals,
+             'color': 'rgba(75,192,192,0.35)', 'label': 'grad-norm (raw)', 'width': 1},
+            {'steps': grad_chart_steps, 'values': grad_chart_avg,
+             'color': 'rgba(153,102,255,1)', 'label': 'grad-norm (avg20)', 'width': 2},
+        ],
+        title='Grad Norm 趋势 (紫色=avg20, 绿色=原始)',
+        x_label='Step', y_label='Grad Norm',
+    )
+    lr_svg = make_svg_line_chart(
+        [
+            {'steps': lr_chart_steps, 'values': lr_chart_vals,
+             'color': 'rgba(255,159,64,1)', 'label': 'learning-rate', 'width': 2},
+        ],
+        title='Learning Rate (WSD Schedule)',
+        x_label='Step', y_label='LR',
+    )
 
     # Health assessment
     nan_count = data['nan_count']
@@ -292,7 +486,6 @@ def generate_html(data):
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>S2 训练健康检查报告</title>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <style>
 body {{ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; margin: 20px; background: #f5f5f5; color: #333; }}
 .container {{ max-width: 1200px; margin: 0 auto; }}
@@ -308,7 +501,7 @@ table {{ width: 100%; border-collapse: collapse; background: white; border-radiu
 th, td {{ padding: 10px 15px; text-align: center; border-bottom: 1px solid #eee; }}
 th {{ background: #16213e; color: white; font-weight: 600; }}
 tr:hover {{ background: #f8f9fa; }}
-.chart-container {{ background: white; border-radius: 8px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin: 15px 0; position: relative; height: 350px; }}
+.chart-container {{ background: white; border-radius: 8px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin: 15px 0; }}
 .info-box {{ background: #e8f4f8; border-left: 4px solid #3498db; padding: 12px 15px; margin: 10px 0; border-radius: 0 6px 6px 0; font-size: 14px; }}
 code {{ background: #f0f0f0; padding: 2px 6px; border-radius: 3px; font-size: 13px; }}
 </style>
@@ -359,7 +552,7 @@ code {{ background: #f0f0f0; padding: 2px 6px; border-radius: 3px; font-size: 13
 
 <h2>1. Loss 趋势</h2>
 <div class="chart-container">
-<canvas id="lossChart"></canvas>
+{loss_svg}
 </div>
 <div class="info-box">
 <b>S1→S2 边界 loss 对比</b>:<br>
@@ -378,7 +571,7 @@ S2 loss 变化 = <b>{f"{s2_delta:+.4f}" if s2_delta else 'N/A'}</b>
 
 <h2>2. Grad Norm 趋势</h2>
 <div class="chart-container">
-<canvas id="gradChart"></canvas>
+{grad_svg}
 </div>
 <div class="info-box">
 <b>S2 Grad Norm 统计</b>: 均值={s2_grad['mean']:.4f} | 最小={s2_grad['min']:.4f} | 最大={s2_grad['max']:.4f} | Spike 次数={grad_spikes} (阈值={s2_grad['spike_threshold']:.4f})<br>
@@ -403,7 +596,7 @@ S2 loss 变化 = <b>{f"{s2_delta:+.4f}" if s2_delta else 'N/A'}</b>
 
 <h2>4. LR Schedule (WSD)</h2>
 <div class="chart-container">
-<canvas id="lrChart"></canvas>
+{lr_svg}
 </div>
 <div class="info-box">
 <b>WSD Schedule 验证</b>:<br>
@@ -463,115 +656,6 @@ S2 从 iter 350k 开始使用新数据配方 (9src/120shard: web~40% + code~40% 
 </div>
 
 </div>
-
-<script>
-const lossSteps = {json.dumps(loss_chart_steps)};
-const lossVals = {json.dumps(loss_chart_vals)};
-const lossAvg = {json.dumps(loss_chart_avg)};
-const gradSteps = {json.dumps(grad_chart_steps)};
-const gradVals = {json.dumps(grad_chart_vals)};
-const gradAvg = {json.dumps(grad_chart_avg)};
-const lrSteps = {json.dumps(lr_chart_steps)};
-const lrVals = {json.dumps(lr_chart_vals)};
-
-const s2StartLine = {S2_START};
-
-// Loss chart
-new Chart(document.getElementById('lossChart'), {{
-  type: 'line',
-  data: {{
-    labels: lossSteps,
-    datasets: [
-      {{
-        label: 'lm loss (raw)',
-        data: lossVals,
-        borderColor: 'rgba(54, 162, 235, 0.3)',
-        pointRadius: 0,
-        borderWidth: 1,
-      }},
-      {{
-        label: 'lm loss (avg20)',
-        data: lossAvg,
-        borderColor: 'rgba(255, 99, 132, 1)',
-        pointRadius: 0,
-        borderWidth: 2,
-        fill: false,
-      }},
-    ],
-  }},
-  options: {{
-    responsive: true,
-    maintainAspectRatio: false,
-    plugins: {{
-      title: {{ display: true, text: 'LM Loss 趋势 (红色=avg20, 蓝色=原始)' }},
-      annotation: {{ annotations: [{{ type: 'line', xMin: s2StartLine, xMax: s2StartLine, borderColor: 'rgba(255,0,0,0.5)', borderWidth: 2, label: {{ content: 'S2 start', enabled: true }} }}] }},
-    }},
-    scales: {{
-      x: {{ title: {{ display: true, text: 'Step' }}, ticks: {{ maxTicksLimit: 20 }} }},
-      y: {{ title: {{ display: true, text: 'Loss' }} }},
-    }},
-  }},
-}});
-
-// Grad norm chart
-new Chart(document.getElementById('gradChart'), {{
-  type: 'line',
-  data: {{
-    labels: gradSteps,
-    datasets: [
-      {{
-        label: 'grad-norm (raw)',
-        data: gradVals,
-        borderColor: 'rgba(75, 192, 192, 0.3)',
-        pointRadius: 0,
-        borderWidth: 1,
-      }},
-      {{
-        label: 'grad-norm (avg20)',
-        data: gradAvg,
-        borderColor: 'rgba(153, 102, 255, 1)',
-        pointRadius: 0,
-        borderWidth: 2,
-        fill: false,
-      }},
-    ],
-  }},
-  options: {{
-    responsive: true,
-    maintainAspectRatio: false,
-    plugins: {{ title: {{ display: true, text: 'Grad Norm 趋势 (紫色=avg20, 绿色=原始)' }} }},
-    scales: {{
-      x: {{ title: {{ display: true, text: 'Step' }}, ticks: {{ maxTicksLimit: 20 }} }},
-      y: {{ title: {{ display: true, text: 'Grad Norm' }} }},
-    }},
-  }},
-}});
-
-// LR chart
-new Chart(document.getElementById('lrChart'), {{
-  type: 'line',
-  data: {{
-    labels: lrSteps,
-    datasets: [{{
-      label: 'learning-rate',
-      data: lrVals,
-      borderColor: 'rgba(255, 159, 64, 1)',
-      pointRadius: 0,
-      borderWidth: 2,
-      fill: false,
-    }}],
-  }},
-  options: {{
-    responsive: true,
-    maintainAspectRatio: false,
-    plugins: {{ title: {{ display: true, text: 'Learning Rate (WSD Schedule)' }} }},
-    scales: {{
-      x: {{ title: {{ display: true, text: 'Step' }}, ticks: {{ maxTicksLimit: 20 }} }},
-      y: {{ title: {{ display: true, text: 'LR' }} }},
-    }},
-  }},
-}});
-</script>
 </body>
 </html>"""
 
