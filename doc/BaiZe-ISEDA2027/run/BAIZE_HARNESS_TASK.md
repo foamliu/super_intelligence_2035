@@ -1,4 +1,67 @@
 # BAIZE_HARNESS_TASK.md
+### 🔴 用户令（2026-12-10 18:5x · **最新·最高优先**）· **周会事故复盘：交一份「能被同事当场复核」的中文 HTML 报告 + 防再犯机制**
+
+> **用户原话（一字不改）**：「安排 harness 写个中文HTML报告，详细的阐述policy BUG的根因，修复，验证的全过程，要能够令人信服的说明，为什么他认为这个BUG真真切切的，已经修复了。今天周会上我拿着有严重问题的报告给大家讲，结果被同事在trace中挑出policy的问题：arm8应该没有policy，但trace里看到已生效；arm5应该有policy，但可以成功执行run_commands, 这种极其丢脸的事情。到底该如何避免？」
+
+**事故定性（不许淡化、不许甩给「旧数据」一句话了事）**：周会报告的问题是「**报告宣称的配置 ≠ trace 里实际发生的配置**」。两条反例必须各自给出 `trace 文件路径 + 行号/record id + tool 名 + decision/allow-deny 字段原文`：
+- **反例 1（arm8）**：宣称无 policy，trace 里却能看到 policy 生效（audit / deny / policy 相关提示）。
+- **反例 2（arm5）**：宣称有 policy，trace 里 `run_commands` 却成功执行。
+若确属修复前数据，必须用**修复后同 case 的 trace** 做前后对照，证明反例已消失；🚫 不许只写「那是旧数据」而不给对照。
+
+#### 0. 运维预核事实（harness **必须逐条复核**并补 `git blame` 行号；本章不是结论，是待验证线索）
+1. `03077a5f8a`（12-04，新增 zhulong-policy）只设 `CLINE_AGENT_POLICY_PATH`，**没有** `CLINE_REQUIRED_PLUGINS` ⇒ arm4-7 的 policy 引擎从未加载（可解释 arm5 反例）。
+2. `d1796bc448`（12-05，Fix #3）把 `CLINE_AGENT_POLICY_PATH` 加进 `run_cline_patched()` ⇒ arm8 对照臂在修复前确实带 policy（可解释 arm8 反例）。
+3. **真正的修复**（arm8 移除该变量 + arm4-7 补 `CLINE_REQUIRED_PLUGINS`）实际落在 **`97860acb36`（12-10 17:33）**，而该提交信息是 `data R21000: heartbeat ... no changes`，且同提交卷入了 research/vision 等别线文件 ⇒ **修复的 provenance 被污染**；`c0f1675f22`（17:48「policy engine fix」）只加了 `CLINE_DIR`，**不含**这两处关键改动。请核实并如实写进报告。
+4. `run/harness/reports/ablation_9way_200_run3_summary.json` 的 `generated=2026-12-10 09:53` **早于**修复 17:33 ⇒ 周会报告的数字与修复后的配置**不同源**。
+5. `run_harness._run()` 以 `dict(os.environ)` 为基底（`run_harness.py:107`）⇒ 任何父进程导出的 `CLINE_AGENT_POLICY_PATH` / `CLINE_REQUIRED_PLUGINS` 都会漏进子进程；arm8 仅「不写」不等于「没有」，必须**显式 pop**（`_run` 支持 `value=None`）。
+6. policy 模板 `doc/ZhuLong_DAC2027/policy/agent-policy-template.json` 的 `allowedTools` **只列 `run_approved_command`，未列 `run_commands`** ⇒ 需核对被侧 harness 实际 tool 名与 policy hook 是否同一套；名字不一致 = policy 名义开启、实际不拦（arm5 反例的直接解释之一）。
+7. `gen_report_10way_doubao_pro_100.py:367` / `:443` **硬编码**「Policy 引擎修复…」文案，与证据无绑定 ⇒ 报告天然不可信。
+
+#### A. 根因（四条轴，缺一条 = 没查完）
+1. **加载开关**：policy 是 plugin，`CLINE_REQUIRED_PLUGINS=agent-policy-engine` 才触发加载；只有路径不加载。
+2. **环境继承/残留**：子进程 env 用 `os.environ` 做基底 + 只覆盖少数键 ⇒ 策略变量跨臂泄漏；必须改为「显式白名单 + 对策略变量显式 `None` 删除」。
+3. **策略覆盖面**：`run_approved_command` 被拦 ≠ `run_commands` 被拦；必须查 plugin 源码的 hook 列表与被侧 CLI 的真实 tool 名，给出「哪个 tool 名在哪个文件第几行被拦/未拦」。
+4. **验证判据错误**：把「env 存在 / policy 文件落盘 / 一条 `plugin.ready`」当「已生效」；未查 allow 侧；未做负例；未逐臂。**把这个「假验证」本身写进报告**。
+
+#### B. 修复（可核验）
+- 文件 + 函数 + 行号 + commit sha（含 `97860acb36` provenance 问题如何补救：另提一个语义正确的 commit 说明，不改历史）。
+- arm4-7：两个变量在**每条启动路径**都设置（`run_single.py` / `run_verified_full.py` / `run_qiming_predict.py` / `launch_doubao_10x100.sh` / `night_mode_switch.sh` / `eval_doubao_10x100.sh`）。
+- arm8：两个变量**显式 pop**，并在起跑时断言 `not in child_env`，把断言结果随 case 落盘。
+- policy 模板与真实 tool 名对齐：`run_commands` 要么受控 allow、要么明确 deny，**不允许「不在 allowlist 但引擎不 hook」的黑洞**。
+- 起跑前打印 **env 白名单快照**（只打变量名 + 是否为空，🚫 不打 key 值）。
+
+#### C. 验证（必须让「没修复」会失败）
+1. **正例**：arm4-7 每臂 ≥3 case，`plugin.ready` 次数 ≥ case 数，且 `run_commands` deny > 0（贴原文）。
+2. **反例**：arm8 每臂 ≥3 case，audit=0，且 `run_commands` allow > 0（贴一条 allow 原文）。
+3. **负例自检**：去掉 `CLINE_REQUIRED_PLUGINS` 或把 policy 路径指向不存在文件 ⇒ preflight **必须 abort**，贴 abort 原文。没负例 = 验证无效。
+4. **双时点对照**：修复前 trace（复现 arm5/arm8 反例）vs 修复后 trace（反例消失），同 case / 同模型 / 同清单。
+5. **5 分钟复核清单**：报告附 3 条命令，任何同事照跑即可复现同一结论。
+
+#### D. 报告验收（`reports/report_harness_policy_config_rca_zh.html`，面向非本线读者）
+必须含 6 节，缺一节判「未交付」：
+1. 事故与影响（周会两条反例原文定位；哪些已发结论作废）；
+2. 根因（四条轴，每条给代码行 + trace 证据）；
+3. 修复（改动点 + commit + 前后 diff 摘要 + provenance 说明）；
+4. 验证（正例/反例/负例/双时点 + 原始输出，**必须含失败输出**）；
+5. 逐臂 10 行表（宣称配置 / 修复前实际 / 修复后实际 / 证据编号）；
+6. **如何避免（用户直接提问）**：逐条可执行 ——
+   ① **证据驱动报告**：结论由证据 JSON 生成，缺字段自动标 `INVALID`，禁止硬编码「已修复」文案；
+   ② **子进程 env 显式白名单**：禁止 `dict(os.environ)` 透传策略类变量；
+   ③ **以 trace 的 tool+decision 为唯一事实源**，不以 env/文件存在为据；
+   ④ **起臂 preflight 自动 abort**（带 policy 臂 N case 内无 `plugin.ready` 即 abort；无 policy 臂出现 audit 即 abort）；
+   ⑤ **config hash 绑定**：predictions 目录带 config hash，eval 与报告校验一致，否则拒绝出分；
+   ⑥ **周会前 24h 红队复核**：随机抽 2 臂 × 2 case，人工在 trace 里找反例，找到即撤回报告。
+- 报告内每个结论后标 `[E1]…[En]` 指向证据小节；🚫 无证据编号的「已修复/已验证」一律删除。
+- 🚫 不打断正在跑的 10×100 predict；RCA 并行做，做完立即落盘 + commit。
+- 🚫 不删旧预测/旧报告；旧报告顶部加 `INVALID — policy 标签口径作废` 水印。
+
+**交付判据（自检打勾）**：[ ] 两条周会反例均有 trace 定位；[ ] 四条轴均有结论；[ ] 负例 FAIL 原文进报告；[ ] 10 行逐臂表完整；[ ] 6 条避免机制逐条可执行；[ ] `reports/` 0 外链 0 CDN；[ ] MEMORY 一行心跳 + 一行口径作废；[ ] provenance 问题（`97860acb36` / `c0f1675f22`）有明确说明。
+
+> 以下 18:xx 令的 Q0–Q5 继续有效（本令新增事故反例、预核事实与报告验收标准，不替代其证据要求）。
+
+---
+
+
 ### 🔴 用户令（2026-12-10 18:xx · 最新最高优先）· **policy 配置错配 BUG：交 RCA（根因 / 修复 / 验证）+ 历史数据处置**
 
 > **用户原话**：「policy 配置混乱的严重低级 BUG，找到根因了么，修复了么，验证了吗」/「你可以通过修改任务书的方式询问 harness agent」。
