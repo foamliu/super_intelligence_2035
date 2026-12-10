@@ -1,17 +1,17 @@
 {
-  "generated": "2026-12-10 22:36:40",
+  "generated": "2026-12-10 22:45:55",
   "run_tag": "doubao10x100",
   "model": "doubao-seed-2.0-pro-cloud",
   "gate_status": "PARTIAL — PILOT/CONFIG-DRIFT",
   "gate_reason": "B4 case级负例未做(等predict收口)；B6 config-hash清单为事后补写(机制⑤在21:46晚于launch 17:48落地)。B1/B2/B3/B5 全绿。arm9曾崩溃已修复重启。",
   "ETA": {
-    "measured_at": "2026-12-10 22:14:33",
+    "measured_at": "2026-12-10 22:42:07",
     "latest_check": {
-      "measured_at": "2026-12-10 22:36:40 (wake1210 只读监测)",
+      "measured_at": "2026-12-10 22:45:55 (wake1211 只读监测)",
       "per_arm_done": {
         "arm0": 93,
-        "arm1": 77,
-        "arm2": 96,
+        "arm1": 78,
+        "arm2": 98,
         "arm3": 100,
         "arm4": 100,
         "arm5": 100,
@@ -20,39 +20,40 @@
         "arm8": 100,
         "arm9": 100
       },
-      "total_done": 966,
-      "total_rem": 34,
-      "delta_vs_22_33": "arm9 98→100 DONE(22:34收口); arm2 95→96; arm3/arm4-8维持DONE",
-      "active_workers": "run_single: arm0×2 arm1×2 arm2×4; arm9 qiming已退出(DONE)",
+      "total_done": 969,
+      "total_rem": 31,
+      "delta_vs_22_36": "arm2 96→98(+2); arm1 77→78(+1); arm0/arm3-8/arm9 维持",
+      "active_workers": "run_single: arm0×1(django-11532已跑23:46) arm1×2(astropy-14995 2:26 + django-11292 2:25) arm2×1(django-11734 8:49); arm9 qiming已退出(DONE)",
       "per_arm_rate_30min": {
-        "arm0": "3文件≈0.1/min 7剩≈70min≈23:50",
-        "arm1": "4文件/40min≈0.1/min 23剩≈230min(单worker口径); 现2worker→乐观~150min",
-        "arm2": "10文件≈0.33/min 4剩≈12min≈22:50"
+        "arm0": "3文件/30min 7剩 1worker(慢django-11532) ≈ 60-100min ≈ 00:00",
+        "arm1": "2文件/30min 22剩(7astropy慢+15django) 2worker 点估计≈01:30",
+        "arm2": "11文件/30min 2剩 1worker ≈ 10-20min ≈ 23:00"
       },
-      "arm1_last_file": "2026-12-10 22:23:09 (13min无新文件，astropy-14598已跑26min，长/难case)",
-      "predict_complete_eta_refined": "点估计≈01:00 Dec 11 (arm1最后); 乐观≈00:00(arm1 2worker); 悲观≈03:00(1800s超时题)"
+      "arm1_last_file": "2026-12-10 22:39:20 astropy-14598 (26min长case刚完成)",
+      "predict_complete_eta_refined": "点估计≈01:30 Dec 11 (arm1最后); 乐观≈23:50(arm1 2worker+astropy提速); 悲观≈03:30(7条astropy各~25min+1800s超时题)"
     },
     "method": "两时点计数 T0=22:01:42 / T1=22:12:11 (+T2=22:21:36) + mtime 20/40min 窗口吞吐；命令: ls predictions_ablate_{a}_doubao10x100/*__*__*.json | wc -l 与 find ... -mmin -20",
     "per_arm_done_rem": {
       "arm0": {
-        "done": 90,
-        "rem": 10,
-        "last20min": 0
+        "done": 93,
+        "rem": 7,
+        "last30min": 3
       },
       "arm1": {
-        "done": 76,
-        "rem": 24,
-        "last20min": 3
+        "done": 78,
+        "rem": 22,
+        "last30min": 2,
+        "note": "7 astropy(慢~25min/条) + 15 django"
       },
       "arm2": {
-        "done": 87,
-        "rem": 13,
-        "last20min": 8
+        "done": 98,
+        "rem": 2,
+        "last30min": 11
       },
       "arm3": {
-        "done": 94,
-        "rem": 6,
-        "last20min": 4
+        "done": 100,
+        "rem": 0,
+        "note": "DONE"
       },
       "arm4": {
         "done": 100,
@@ -80,19 +81,18 @@
         "note": "DONE"
       },
       "arm9": {
-        "done": 91,
-        "rem": 9,
-        "last20min": 1,
-        "note": "曾崩溃UnicodeDecodeError已修复重启22:09"
+        "done": 100,
+        "rem": 0,
+        "note": "DONE(22:34收口)"
       }
     },
-    "bottleneck": "arm1 (23 remaining, rate ~0.13/min → ~177min ≈ 01:30 Dec 11)",
+    "bottleneck": "arm1 (22 remaining: 7 astropy慢题 + 15 django, 2 worker, rate~0.067/min → 点估计≈01:30 Dec 11)",
     "predict_complete_eta": {
       "point": "约 2026-12-11 01:30 (arm1 最后完成)",
-      "optimistic": "约 2026-12-10 23:50 (arm1 2 worker 提速)",
-      "pessimistic": "约 2026-12-11 03:00 (大量 1800s 超时题/429 降并发)"
+      "optimistic": "约 2026-12-10 23:50 (arm1 2 worker + astropy 提速)",
+      "pessimistic": "约 2026-12-11 03:30 (7条 astropy 各~25min + 1800s 超时题/429 降并发)"
     },
-    "eval_report_eta": "predict 收口后 eval_doubao_10x100.sh ~1-2h → report ~03:00-04:30 Dec 11",
+    "eval_report_eta": "predict 收口后 eval_doubao_10x100.sh ~1-2h → report ~04:00-05:00 Dec 11",
     "confirm_round_eta": "case 级负例(起1臂去 CLINE_REQUIRED_PLUGINS 跑 N case) predict 收口后 ~30-60min → PARTIAL→VERIFIED"
   },
   "evidence": {
