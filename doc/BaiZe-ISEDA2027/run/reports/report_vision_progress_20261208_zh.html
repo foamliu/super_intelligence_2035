@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vision 线进展报告 · 2026-12-10（v97 · P6 eval + 论文回填完成 · 全实验闭合 · 下一步 GRPO+token 选择器）</title>
+<title>Vision 线进展报告 · 2026-12-10（v98 · P7 targeted SFT 就绪 · CUDA 死锁复发 · 阻塞中）</title>
 <style>
 :root{
   --bg:#0d1117; --card:#161b22; --border:#30363d; --text:#c9d1d9;
@@ -50,7 +50,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
 
 <h1>Vision 线进展报告</h1>
 <div class="subtitle">
-  生成时间：2026-12-10 05:30（v97 · P6 eval + 论文回填完成 · 全实验闭合 · 下一步 GRPO+token 选择器） ·
+  生成时间：2026-12-10 11:40（v98 · P7 targeted SFT 数据就绪 · CUDA 死锁复发 · 阻塞中） ·
   模型：Qwen3.5-2B（多模态 VLM） ·
   GPU：.17 GPU6-7 ·
   评测服务：:30001（基线 VQA）/ :30008（P4-selective eval） ·
@@ -578,12 +578,12 @@ tr:hover{background:rgba(88,166,255,0.06)}
 <!-- 12. 阻塞与下一步 -->
 <h2>12. 阻塞与下一步</h2>
 <div class="card">
-  <div class="card-title">当前状态：P6 eval 完成 76.67% ± 0% p=0.000621 显著正 · 全实验闭合 ✅</div>
+  <div class="card-title">当前状态：P7 targeted SFT 数据就绪 · CUDA 死锁复发 · 阻塞中 🔴</div>
   <div class="positive" style="margin-bottom:14px">
-    <strong>✅ P6 SFT 训练完成（3000/3000 steps, loss=0.0311, ~7.1h）</strong>——adapter 已保存，eval 已完成。
+    <strong>✅ P7 targeted SFT 数据已生成</strong>——2,406 条训练记录，针对 P6 退化的 5 个技能（amplitude_pp / amplitude_read / duty_cycle / high_time_fraction / protocol_ack），从 P6 adapter 继续训练。
   </div>
-  <div class="positive" style="margin-bottom:14px">
-    <strong>🎉 P6 eval 完成（3-run 全部 76.67%，McNemar vs P0 p=0.000621 显著正）</strong>——首个显著超越 P0 的实验臂。距 Oracle 87.50% 仍有 10.83pp gap。
+  <div class="negative" style="margin-bottom:14px">
+    <strong>🔴 CUDA 驱动死锁复发（2026-12-10 ~11:34）</strong>——所有 GPU 的新 CUDA 上下文初始化均挂起（GPU0/7 测试 <code>torch.zeros(1).cuda()</code> → 30s 超时）。P7 训练在 GPU6 因 VLLM survey 占用 38GB 导致 OOM，切到 GPU7 后卡在 CUDA init。需运维 <code>sudo nvidia-smi -r</code> 或重启。
   </div>
   <div class="positive" style="margin-bottom:14px">
     <strong>✅ P4-selective 3-run 完成 + post-analysis 闭合</strong>：69.17% ± 0%（3-run 完全一致），McNemar vs P0 b=22/c=12/p=0.121 <strong>不显著</strong>（§14 修正）。rise_edge_count 77.78%、fall_edge_count 100%——首次突破所有前序实验的 0% 持续弱点。
@@ -593,16 +593,18 @@ tr:hover{background:rgba(88,166,255,0.06)}
   </div>
   <table>
     <tr><th>阻塞项</th><th>状态</th><th>影响</th><th>预计解除</th></tr>
-    <tr><td>P6 eval（3-run + McNemar）</td><td><span class="badge badge-green">✅ 完成</span></td><td>76.67% ± 0%，McNemar p=0.000621 显著正</td><td>已完成 2026-12-10 02:48</td></tr>
+    <tr><td>CUDA 驱动死锁（复发）</td><td><span class="badge badge-red">🔴 阻塞</span></td><td>P7 训练无法启动，所有新 CUDA 上下文初始化挂起</td><td>需运维 sudo nvidia-smi -r 或重启</td></tr>
+    <tr><td>P7 targeted SFT 训练</td><td><span class="badge badge-yellow">⬜ 数据就绪</span></td><td>2,406 条记录已生成，脚本就绪，等 CUDA 恢复</td><td>CUDA 恢复后 ~5h（causal_conv1d fallback 较慢）</td></tr>
+    <tr><td>GPU6 被 VLLM survey 占用</td><td><span class="badge badge-gray">观察</span></td><td>MiniCPM5-1B survey VLLM 占用 GPU6 38GB，P7 改用 GPU7</td><td>非 vision 线进程，不 kill</td></tr>
     <tr><td>BaiZe-MLLM 训完</td><td><span class="badge badge-gray">等待</span></td><td>正式基座未就绪，当前用 Qwen3.5-2B 替身</td><td>未知（不在 vision 线控制内）</td></tr>
   </table>
 
   <div class="card-title" style="margin-top:20px">下一步计划</div>
   <table>
     <tr><th>#</th><th>任务</th><th>触发条件</th><th>预计耗时</th></tr>
-    <tr><td>1</td><td>论文回填 <code>6_domain_rl.tex</code> + <code>tab:waveform-vqa-gpu</code>（补充 P6 行 + 叙事更新）</td><td>P6 eval 已完成</td><td>~1h</td></tr>
-    <tr><td>2</td><td>GRPO 改进：增加 harder prompts / 调整 reward shape（解决奖励稀疏 3.8% 有梯度步数问题）</td><td>立即可开始</td><td>~2h 训练</td></tr>
-    <tr><td>3</td><td>token 选择器实验（research 日报 12-10: arXiv:2612.13312 AI-Math-AI）</td><td>论文回填后</td><td>~半天</td></tr>
+    <tr><td>1</td><td><strong>P7 targeted SFT 训练 + eval（3-run）+ McNemar vs P6/P0</strong>——数据就绪（2,406 条），脚本就绪</td><td>CUDA 驱动恢复</td><td>~5h 训练 + ~1h eval</td></tr>
+    <tr><td>2</td><td>GRPO 改进：增加 harder prompts / 调整 reward shape（解决奖励稀疏 3.8% 有梯度步数问题）</td><td>P7 完成后</td><td>~2h 训练</td></tr>
+    <tr><td>3</td><td>token 选择器实验（research 日报 12-10: arXiv:2612.13312 AI-Math-AI）</td><td>P7 完成后</td><td>~半天</td></tr>
     <tr><td>4</td><td>方案 A/F 升级（HSPICE/FineSim SPICE 仿真 → 真实模拟波形 → PNG）</td><td>需 SSH 隧道 + MCP 配置前置</td><td>~半天</td></tr>
   </table>
 
@@ -792,7 +794,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
 </div>
 
 <div class="footer">
-  Vision 线进展报告 · 生成于 2026-12-10 03:40 · v96（P6 eval 完成 76.67% ± 0% p=0.000621 首个显著正 · 全实验闭合） ·
+  Vision 线进展报告 · 生成于 2026-12-10 11:40 · v98（P7 targeted SFT 数据就绪 · CUDA 死锁复发 · 阻塞中） ·
   数据源：vision/waveform_vqa_bench/ + vision/vqa_tool/p5_runs/ + vision/vqa_tool/waveview_selftest/<br>
   遵守：负结果照写 · cheat_rate=0 · 跨口径不混比 · 证据三件套（口径+落盘+复现）
 </div>
@@ -826,6 +828,25 @@ tr:hover{background:rgba(88,166,255,0.06)}
     <li>Oracle 分析显示 P4-aug 与 P4-sel 互补（87.50% 上界）</li>
     <li><strong>P6 合并训练 76.67% ± 0%，McNemar p=0.000621 显著正</strong>——首个超越 P0 的实验臂，但幅度类技能局部退化（待论文更新）</li>
   </ul>
+</div>
+
+<div class="card">
+  <div class="card-title">🟡 P7 Targeted SFT — 数据就绪 · 阻塞于 CUDA 死锁（2026-12-10 11:40）</div>
+  <div class="positive" style="margin-bottom:10px">
+    <strong>P7 预注册</strong>：P6 首个显著正（76.67%），但 5 个 TOOL_OFF 技能严重退化（amplitude_pp 0%、amplitude_read 25%、duty_cycle 12.5%、high_time_fraction 12.5%、protocol_ack 14.3%）。假设：P6 的 tool-augmented 训练数据稀释了视觉 VQA 能力。通过生成大量针对性 VQA 训练数据并从 P6 adapter 继续训练，可恢复退化技能而不丢失 P6 的 TOOL_ON 增益。
+  </div>
+  <table>
+    <tr><th>项</th><th>值</th></tr>
+    <tr><td>训练数据</td><td>2,406 条（<code>p7_targeted_train_data/sft_targeted.jsonl</code>）——~400 条/退化技能 + ~400 其他 TOOL_OFF + ~200 TOOL_ON</td></tr>
+    <tr><td>基座 adapter</td><td>P6 merged adapter（继续训练）</td></tr>
+    <tr><td>超参</td><td>1 epoch, lr=3e-5, rank=16, alpha=32, seed=42</td></tr>
+    <tr><td>判据</td><td>McNemar per-question（run1）p&lt;0.05 AND delta&gt;0 vs P6 ⇒ P7 wins；同时报 vs P0</td></tr>
+    <tr><td>cheat_rate</td><td>0 by construction（train seeds 3000-3004 ≠ eval seed 42）</td></tr>
+    <tr><td>脚本</td><td><code>stage3_p7_targeted.py</code>（prep ✅ / sft 🔴 阻塞 / eval ⬜）</td></tr>
+  </table>
+  <div class="negative" style="margin-top:10px">
+    <strong>🔴 阻塞</strong>：P7 SFT 在 GPU6 因 VLLM survey（MiniCPM5-1B, PID 2912531, 38GB）OOM → 切 GPU7 → CUDA 驱动死锁复发（<code>torch.zeros(1).cuda()</code> 30s 超时）。需运维 <code>sudo nvidia-smi -r</code> 或重启。
+  </div>
 </div>
 
 <div class="card">
@@ -867,19 +888,20 @@ tr:hover{background:rgba(88,166,255,0.06)}
     <tr><td>7</td><td>41.7 GB</td><td>N/A</td><td>0 MiB（posttrain 已释放）</td></tr>
   </table>
   <p><strong>2026-12-09 15:16 恢复确认</strong>：<code>torch.cuda.is_available()=True</code>，<code>torch.zeros(1).cuda()</code> 成功。CUDA 驱动死锁已自行恢复。</p>
+  <p><strong>🔴 2026-12-10 ~11:34 死锁复发</strong>：<code>CUDA_VISIBLE_DEVICES=7 python -c "import torch; x=torch.zeros(1).cuda()"</code> → 30s 超时（exit=124）。GPU0 同样挂起。现有进程（sglang GPU0-3 / VLLM GPU4-6）已有上下文正常工作。<strong>仅新 CUDA 上下文创建死锁</strong>。P7 训练阻塞中。需运维 <code>sudo nvidia-smi -r</code> 或重启。</p>
 </div>
 
 <div class="card">
   <div class="card-title">📋 下一步计划</div>
   <table>
     <tr><th>优先级</th><th>任务</th><th>状态</th><th>阻塞</th></tr>
-    <tr><td>P0</td><td>报告已交付（v97）</td><td class="green">✅ 完成</td><td>—</td></tr>
+    <tr><td>P0</td><td>报告已交付（v98）</td><td class="green">✅ 完成</td><td>—</td></tr>
     <tr><td>P1</td><td>论文 6_domain_rl.tex 回填 + clean compile</td><td class="green">✅ 完成</td><td>—</td></tr>
     <tr><td>P2</td><td>P6 eval 3-run + McNemar vs P0 → 更新报告 + 论文表</td><td class="green">✅ 完成（76.67% p=0.000621）</td><td>—</td></tr>
     <tr><td>P3</td><td>论文回填 6_domain_rl.tex（P6 行 + 叙事更新）</td><td class="green">✅ 完成（commit 35d3099a92）</td><td>—</td></tr>
-    <tr><td>P4</td><td>GRPO 改进（reward shaping / curriculum / harder prompts）</td><td class="yellow">⬜ 当前最高优先</td><td>—</td></tr>
-    <tr><td>P5</td><td>token 选择器实验（research 日报 12-10: arXiv:2612.13312）</td><td class="yellow">⬜ 待 P4 探索后</td><td>—</td></tr>
-    <tr><td>P6</td><td>缓解 P6 遗忘 trade-off（amplitude/duty_cycle 针对性训练）</td><td class="yellow">⬜ 待 P4</td><td>—</td></tr>
+    <tr><td>P4</td><td><strong>P7 targeted SFT（缓解 P6 遗忘 trade-off）</strong>——数据就绪，脚本就绪</td><td class="red">🔴 CUDA 死锁阻塞</td><td>需 sudo nvidia-smi -r 或重启</td></tr>
+    <tr><td>P5</td><td>GRPO 改进（reward shaping / curriculum / harder prompts）</td><td class="yellow">⬜ 待 P7</td><td>—</td></tr>
+    <tr><td>P6</td><td>token 选择器实验（research 日报 12-10: arXiv:2612.13312）</td><td class="yellow">⬜ 待 P5</td><td>—</td></tr>
   </table>
     <div class="note"><strong>总结</strong>：三阶段任务（评测集构建 → 基线评测 → 效果提升）<strong>全部闭合</strong>。核心发现：合成 SFT 主导（+64.2pp），六适配臂无一显著超越 SFT（4 显著负 / 2 NS），<strong>但 P6 合并训练 76.67% ± 0% 首次显著超越 P0（p=0.000621）</strong>——融合 aug+sel 数据训练单一模型突破简单 SFT 瓶颈。论文 6_domain_rl.tex 已回填 P6 行 + 叙事更新（commit 35d3099a92）。距 Oracle 87.50% 仍有 10.83pp gap，集中在 amplitude/duty_cycle/protocol_ack 类技能——下一步通过 GRPO 改进与缓解遗忘 trade-off 缩小 gap。</div>
 </div>

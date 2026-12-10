@@ -1,9 +1,11 @@
 WAITING: 0
 
-> 🚀 wake#7200 2026-12-10 05:3x · **报告 v97 更新·论文回填 P3 已闭合·下一步 GRPO+token 选择器**：
-> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v97：P3（论文回填）标记为 ✅ 完成（commit 35d3099a92），下一步计划更新为 P4=GRPO 改进（当前最高优先）、P5=token 选择器实验（arXiv:2612.13312）、P6=缓解遗忘 trade-off。新增 2026-12-10 research 日报建议（AI-Math-AI token 选择器）。
-> **当前状态**：全实验闭合（P0-P6 + 论文 + 报告）。P6=76.67%±0% p=0.000621 首个显著正。论文 6_domain_rl.tex P6 行+叙事+honest status 已回填+clean compile。距 Oracle 87.50% 仍有 10.83pp gap。
-> **下一步**：① GRPO 改进（reward shaping / harder prompts / curriculum）；② token 选择器实验；③ 缓解 P6 遗忘 trade-off。**WAITING: 0**。
+> 🚀 wake#7300 2026-12-10 11:4x · **P7 targeted SFT 数据就绪·CUDA 死锁复发·报告 v98**：
+> **P7 预注册**：针对 P6 退化的 5 个 TOOL_OFF 技能（amplitude_pp 0% / amplitude_read 25% / duty_cycle 12.5% / high_time_fraction 12.5% / protocol_ack 14.3%），生成 2,406 条针对性 VQA 训练数据，从 P6 adapter 继续训练（1 epoch, lr=3e-5, rank=16）。判据：McNemar p<0.05 AND delta>0 vs P6。脚本 `stage3_p7_targeted.py`，数据 `p7_targeted_train_data/sft_targeted.jsonl`。
+> **🔴 CUDA 死锁复发**：GPU6 因 VLLM survey（MiniCPM5-1B PID 2912531, 38GB）OOM → 切 GPU7 → `torch.zeros(1).cuda()` 30s 超时 exit=124。GPU0 同样挂起。现有进程正常，仅新 CUDA 上下文初始化死锁。需运维 `sudo nvidia-smi -r` 或重启。
+> **报告 v98**：更新 P7 状态 + CUDA 复发 + 阻塞表 + 下一步计划。
+> **当前状态**：P7 数据就绪但训练阻塞于 CUDA。全实验 P0-P6 闭合。论文回填完成。**WAITING: 0**。
+> **下一步**：① CUDA 恢复后立即启动 P7 SFT（GPU7, `setsid bash /tmp/run_p7_sft.sh`）；② P7 eval 3-run + McNemar vs P6/P0；③ GRPO 改进；④ token 选择器实验。
 
 > 📦 wake#7100（2026-12-10 03:3x·P6 eval 完成·报告 v95）已降级至 `daily-memories-vision/2026-12-10.md`。
 > P6 eval（PID 2351184）已于 02:48 完成。3-run 全部 76.67%（92/120），std=0，cheat_rate=0。**McNemar vs P0: b=38, c=13, p=0.000621（显著正）**——Δ=+4.73pp vs P0（71.94%→76.67%）。距 Oracle 87.50% 仍有 10.83pp gap。
@@ -201,13 +203,13 @@ WAITING: 0
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | 全实验闭合·报告 v97·论文回填完成·下一步 GRPO · wake#7200 |
+| PHASE | P7 数据就绪·CUDA 死锁复发·报告 v98·阻塞中 · wake#7300 |
 | WAITING | 0 |
-| 已完成 | 三阶段(1+2+3-P0/P1/P2/P3)✅ · 方法论报告✅ · P0 SFT 71.94%±11.32% p=9.67e-23✅ · P1 −8.6pp **p=0.011 显著负**(修正)✅ · P2 r=64 −8.6pp p=2.4e-05 显著负✅ · P3 tool −6.1pp p=0.034 显著负✅ · P4-aug 70.0%±0% p=0.200 NS✅ · P5 55.0%±0% **p=2.0e-4 显著负**(修正)✅ · P4-sel 69.17%±0% **p=0.121 NS**(修正)✅ · **P4-aug+sel Oracle=87.50% 互补✅** · **McNemar 修正(3处)**✅ · **论文 6_domain_rl.tex 回填(GPU 规模节+表+P6行+叙事+honest status)**✅ · WaveView p=0.008✅ · **P6 SFT 训练完成(3000/3000)**✅ · **P6 eval 76.67%±0% p=0.000621 显著正(首个超越 P0)**✅ · 报告v97✅ |
-| 当前动作 | 全实验闭合·报告 v97·论文回填完成·下一步 GRPO 改进 |
-| 下一步 | ① GRPO 改进（reward shaping / harder prompts / curriculum）；② token 选择器实验（arXiv:2612.13312）；③ 缓解 P6 遗忘 trade-off（amplitude/duty_cycle 针对性训练） |
-| 阻塞 | 无 |
-| 更新 | **2026-12-10 (wake#7200)**：报告 v97 更新·P3 论文回填标记完成·下一步 GRPO+token 选择器+遗忘缓解。 |
+| 已完成 | 三阶段(1+2+3-P0/P1/P2/P3)✅ · 方法论报告✅ · P0 SFT 71.94%±11.32% p=9.67e-23✅ · P1 −8.6pp **p=0.011 显著负**(修正)✅ · P2 r=64 −8.6pp p=2.4e-05 显著负✅ · P3 tool −6.1pp p=0.034 显著负✅ · P4-aug 70.0%±0% p=0.200 NS✅ · P5 55.0%±0% **p=2.0e-4 显著负**(修正)✅ · P4-sel 69.17%±0% **p=0.121 NS**(修正)✅ · **P4-aug+sel Oracle=87.50% 互补✅** · **McNemar 修正(3处)**✅ · **论文 6_domain_rl.tex 回填(GPU 规模节+表+P6行+叙事+honest status)**✅ · WaveView p=0.008✅ · **P6 SFT 训练完成(3000/3000)**✅ · **P6 eval 76.67%±0% p=0.000621 显著正(首个超越 P0)**✅ · 报告v98✅ · **P7 targeted SFT 数据就绪(2406条)**✅ |
+| 当前动作 | P7 targeted SFT 阻塞于 CUDA 死锁·等运维恢复 |
+| 下一步 | ① CUDA 恢复后启动 P7 SFT（GPU7）；② P7 eval 3-run + McNemar vs P6/P0；③ GRPO 改进；④ token 选择器实验 |
+| 阻塞 | 🔴 CUDA 驱动死锁复发（需 sudo nvidia-smi -r 或重启） |
+| 更新 | **2026-12-10 (wake#7300)**：P7 数据就绪·CUDA 死锁复发·报告 v98。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
