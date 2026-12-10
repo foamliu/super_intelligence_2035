@@ -3812,3 +3812,35 @@ P=http://172.19.92.25:13128
 - **证据 B1-B6 复扫（本轮 23:18 原样确认）**：B1 arm4-7 audit 文件各 100 / plugin.ready=100 / run_approved_command deny>0 绿；B2 arm8 audit=0 绿（总计 424 个 /tmp/zhulong_policy_*/policy_audit.ndjson，arm4-7 各 100、arm8 0）；B3 源码 constants.ts:15 + index.ts:112 RAW_SHELL_TOOLS + index.ts:1414 硬编码 deny 绿；B5 arm8 66(前)+34(后) 均 0 audit 绿；B6 config-hash 追溯式(事后补写)；B4 case 负例 TODO(BLOCKED) 等 predict 收口。gate 仍 `PARTIAL — PILOT/CONFIG-DRIFT`。
 - **Next**：继续监测 → 收口 → B4 负例 → eval → report → VERIFIED → commit+push。
 
+
+---
+
+## 归档 2026-12-11 wake1237~1240（只读监测 eval 心跳）
+
+### wake1240 02:09 · 只读监测 eval（arm0/1/2 DONE, arm3 进行中 ~5min）
+
+- 只读监测，不打断 eval。T 实测 02:09:18：arm0 DONE resolved=55（01:44:57）、arm1 DONE resolved=63（01:54:45）、arm2 DONE resolved=52（02:04:24）、arm3 进行中（02:04:25 起，`swebench.harness.run_evaluation` 子进程 pid 1776505 活跃，`ablate_3_doubao10x100`，~5min）。
+- eval 正常无异常：无 429、无 infra、无 OOM（run_evaluation RSS~250MB）。速率 ~10min/臂不变。
+- **eval ETA**：剩 7 臂（arm3-9，含 arm9 qiming）⇒ 收口点估 **~03:15 Dec 11**（乐观 02:45 / 悲观 04:30）。report +3-5min ⇒ 整体 **~03:20**。
+- **ops**：inbox/outbox 最新 RUN_ID 362（Dec 10 21:53 吞吐测，predict 已收口，无新令）。git ahead/behind=0/0。
+
+### wake1239 02:06 · 只读监测 eval（arm0/1/2 DONE, arm3 进行中）+ 报 eval ETA + 实扫 B1/B2
+
+- 只读监测，不打断 eval。T 实测 02:05:55：arm0 DONE resolved=55、arm1 DONE resolved=63、arm2 DONE resolved=52（02:04:24）、arm3 进行中（02:04:25 起）。
+- **两时点计数（近 30min）**：T0=01:54:54 → T1=02:04:24（arm2 DONE）。arm2 wall=9.6min，与 arm0 11.3min / arm1 9.8min 一致 ⇒ 平均 ~10min/臂。
+- **eval ETA**：剩 7 臂 ⇒ 收口点估 **~03:15**（乐观 02:45 / 悲观 04:30）。report +3-5min ⇒ 整体 **~03:20**。
+- **B1 GREEN**：arm4-7 audit 各 100。**B2 GREEN**：arm8 audit=0。B3-B6 原样绿（gate=VERIFIED）。
+
+### wake1238 02:02 · 只读监测 eval（arm2 进行中 ~6.5min）+ 报 ETA 证据（B1/B2 实扫）
+
+- 只读监测，不打断 eval。T 实测 02:01:15：arm0 DONE(55)、arm1 DONE(63)、arm2 进行中（~6.5min）。
+- **两时点计数**：T0=01:54:54 → T1=02:01:15（arm2 未收口）。~10min/臂 一致。
+- **eval ETA**：剩 8 臂 ⇒ 收口点估 **~03:15**（乐观 02:45 / 悲观 04:30）。
+- **B1 GREEN**：arm4-7 audit 各 100、plugin.ready 各 100、run_commands=0、run_approved_command deny=78/112/80/109 allow=92/113/95/134。**B2 GREEN**：arm8 audit=0。B3/B4/B5/B6 绿（gate=VERIFIED）。
+
+### wake1237 01:55 · 只读监测 eval（arm0/1 DONE, arm2 进行中）+ 报 eval ETA
+
+- 只读监测，不打断 eval。T 实测 01:54:54：arm0 DONE(55)、arm1 DONE(63)、arm2 进行中。
+- 实测每臂 eval wall：arm0 ≈11.3min；arm1 ≈9.8min ⇒ 平均 ~10min/臂。
+- **eval ETA**：剩 8 臂 ⇒ 点估计 ≈ **03:15**（乐观 02:45 / 悲观 04:30）。report +3-5min ⇒ 整体 ~03:20。
+- 用户令 A（ETA）：predict 已 1000/1000 收口，无需再报 predict ETA；B1-B6 证据不变（gate=VERIFIED）。
