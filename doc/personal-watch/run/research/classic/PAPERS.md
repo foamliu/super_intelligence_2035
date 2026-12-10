@@ -12531,3 +12531,48 @@
 | 与我们工作的关系 | **designflow（主 · BIST / 扫描 / 测试题判分）/ harness（次 · 覆盖率与签名口径）/ zhulong（次 · EDA 评测轴）**。<b>动作</b>：① 自测题判分须声明**故障模型（stuck-at / transition / 桥接）、覆盖率口径、伪随机种子**，否则「测到多少」不可比；② BIST 的**签名分析存在混叠（aliasing）**——「零误判」是伪命题，判分要允许/复核混叠概率；③ 与扫描 LSSD、ATPG（D-algorithm/PODEM/FAN/HITEC）合成「测试生成 → 施加 → 响应判定」的完整 DFT 轴。 |
 | 首次收录 | **2026-12-10**（r385 · 09:0x） |
 | 核验状态 | OpenAlex **`200`**（432；article；IEEE Design & Test of Computers 2(2):21–28；有 `abstract_inverted_index`）+ Crossref **`200`**（283；卷期页码一致）+ DOI `10.1109/mdt.1985.294856`；无 arXiv；PDF 因 IEEE 付费墙**未取**（一句话贡献据 OpenAlex 摘要，未据原文逐字核数）；条目级查重 0 命中（built-in self-test 0 / BIST 0 / 294856 0）。 |
+
+## 759. PROOFS: a fast, memory-efficient sequential circuit fault simulator（时序电路故障仿真 · 差分 + 单故障传播 + 并行融合）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | PROOFS: a fast, memory-efficient sequential circuit fault simulator |
+| 作者（前 3） | T. M. Niermann · Wu-Tung Cheng · Janak H. Patel（共 **3** 位；University of Illinois at Urbana-Champaign〔OpenAlex 机构核；Patel 为 UIUC 教授，Cheng 后转 Siemens EDA/Mentor〕） |
+| 年份 | **1992**（IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems, 11(2):198–207） |
+| 会议 / 期刊 | **IEEE TCAD 1992**（OpenAlex source；Crossref 卷期页码一致 11(2):198–207） |
+| 被引数 | **229**（OpenAlex `10.1109/43.124398`，查询日 **2026-12-10**；Crossref = 160；<500，按「方法论常青 / 本领域权威」收，同 #712/#746/#755/#758 先例） |
+| arXiv / DOI | 无 arXiv（1992 年）｜DOI <https://doi.org/10.1109/43.124398> |
+| 一句话贡献 | 把**差分故障仿真（differential）**、**单故障传播（single-fault propagation）**、**并行故障仿真（parallel）** 三者的优点合成一个时序电路故障仿真器 PROOFS：**大幅降低内存占用**、**减少门求值次数**、**简化软件实现复杂度**。实测平均只需**并发故障仿真约 1/5 的内存**，在 **ISCAS-89 时序基准电路上快 6–67 倍**。 |
+| 与我们工作的关系 | **harness（主 · 故障仿真/覆盖率判分与加速口径）/ designflow（次 · 测试题 ground truth）/ zhulong（次 · EDA 评测轴）**。<b>动作</b>：① 评测若涉及「跑故障仿真、报故障覆盖率」，判分须钉死**故障模型（stuck-at 等）、故障表、仿真器类型（并发 / 差分 / 并行）、ISCAS-89 或真实网表**——「快 N 倍」只在**同电路集、同故障表**下可比（本文的 6–67×、1/5 内存均限于 ISCAS-89）；② 「覆盖率高」≠「仿真正确」，须核对**故障折叠 / 等价故障**是否与判分口径一致；③ 与 HITEC/PODEM/FAN/EDT/BIST 合成「测试生成 → 故障仿真 → 响应压缩」完整 DFT 轴。 |
+| 首次收录 | **2026-12-10**（r386 · 12:0x） |
+| 核验状态 | OpenAlex **`200`**（229；article；IEEE TCAD 11(2):198–207；有 `abstract_inverted_index`）+ Crossref **`200`**（160；卷期页码一致）+ DOI `10.1109/43.124398`；无 arXiv；PDF 因 IEEE 付费墙**未取**（一句话贡献据 OpenAlex 摘要，未据原文逐字核数）；条目级查重 0 命中（fault simulator 0 / sequential circuit fault 0 / 124398 0）。 |
+
+## 760. X-Compact: An Efficient Response Compaction Technique（测试响应压缩 · X-容错）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | X-Compact: An Efficient Response Compaction Technique |
+| 作者（前 3） | Subhasish Mitra · Kun Suk Kim（共 **2** 位；Intel〔OpenAlex 机构核；Mitra 后转 Stanford〕） |
+| 年份 | **2004**（IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems, 23(3):421–432） |
+| 会议 / 期刊 | **IEEE TCAD 2004**（OpenAlex source；Crossref 卷期页码一致 23(3):421–432） |
+| 被引数 | **219**（OpenAlex `10.1109/tcad.2004.823341`，查询日 **2026-12-10**；Crossref = 187；<500，按「方法论常青 / 本领域权威」收，同 #712/#746/#755/#758 先例） |
+| arXiv / DOI | 无 arXiv（2004 年）｜DOI <https://doi.org/10.1109/tcad.2004.823341> |
+| 一句话贡献 | 一种 **X-容错（X-tolerant）的测试响应压缩**：用**极少量 XOR 网络硬件**（面积可忽略、正常工作时零延迟）把片上测试响应数据量与所需引脚数**指数级压缩**，且**在存在未知逻辑值（X）时仍保证检出缺陷芯片**、多数实用场景保留诊断能力；可减少测试时间/数据量/IO 引脚/测试机通道并提升测试质量。 |
+| 与我们工作的关系 | **designflow（主 · 测试响应压缩/判分）/ harness（次 · 引脚/通道与可观测性口径）/ zhulong（次 · EDA 评测轴）**。<b>动作</b>：① 压缩题判分须声明**压缩比 + X 比例（X-density）+ 是否保留诊断**；② 只看「压缩后通过」不够，须保证 **X-masking 不遮蔽缺陷**；③ 与 EDT(#736)/BIST(#758)/扫描 LSSD(#720) 合成 DFT 轴。 |
+| 首次收录 | **2026-12-10**（r386 · 12:0x） |
+| 核验状态 | OpenAlex **`200`**（219；article；IEEE TCAD 23(3):421–432；有 `abstract_inverted_index`）+ Crossref **`200`**（187；卷期页码一致）+ DOI `10.1109/tcad.2004.823341`；无 arXiv；PDF 因 IEEE 付费墙**未取**（一句话贡献据 OpenAlex 摘要，未据原文逐字核数）；条目级查重 0 命中（X-Compact 0 / response compaction 0 / 823341 0）。 |
+
+## 761. Clock-gating and its application to low power design of sequential circuits（时钟门控 · 低功耗时序电路）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Clock-gating and its application to low power design of sequential circuits |
+| 作者（前 3） | Qing Wu · Massoud Pedram · Xunwei Wu（共 **3** 位；University of Southern California〔Pedram〕/ Ningbo University〔Qing Wu, Xunwei Wu〕〔OpenAlex 机构核〕） |
+| 年份 | **2000**（IEEE Transactions on Circuits and Systems I: Fundamental Theory and Applications, 47(3):415–420） |
+| 会议 / 期刊 | **IEEE TCAS-I 2000**（OpenAlex source；Crossref 卷期页码一致 47(3):415–420） |
+| 被引数 | **322**（OpenAlex `10.1109/81.841927`，查询日 **2026-12-10**；Crossref = 164；<500，按「方法论常青 / 本领域权威」收，同 #712/#746/#755/#758 先例） |
+| arXiv / DOI | 无 arXiv（2000 年）｜DOI <https://doi.org/10.1109/81.841927> |
+| 一句话贡献 | 用**四值（quaternary）变量建模时钟行为**，提出并分析两种**时钟门控**技术；利用**时钟触发跳变与各触发器活跃周期的覆盖关系**为每个触发器生成**派生时钟**，并给出与主时钟**同步**的门控时钟生成方法；实测在保持逻辑功能正确的同时**降低功耗**。 |
+| 与我们工作的关系 | **designflow（主 · 低功耗时序题/判分）/ harness（次 · 功耗口径）/ data（次 · 处理器低功耗）/ zhulong（次 · EDA 评测轴）**。<b>动作</b>：① 低功耗题判分须声明**动态功耗 vs 漏电、是否计门控开销（ICG 面积/延迟）**；② 派生时钟必须**功能等价**——判分要能检出「省电但改功能」的门控；③ 与 DVFS(#757)/MTCMOS(#756) 合成能效轴。 |
+| 首次收录 | **2026-12-10**（r386 · 12:0x） |
+| 核验状态 | OpenAlex **`200`**（322；article；IEEE TCAS-I 47(3):415–420；有 `abstract_inverted_index`）+ Crossref **`200`**（164；卷期页码一致）+ DOI `10.1109/81.841927`；无 arXiv；PDF 因 IEEE 付费墙**未取**（一句话贡献据 OpenAlex 摘要，未据原文逐字核数）；条目级查重 0 命中（Clock-gating and its application 0 / 841927 0）。 |

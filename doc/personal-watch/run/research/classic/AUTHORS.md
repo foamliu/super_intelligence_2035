@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-10 12:0x · r386 · 12:00 时窗）**：作者 **766** 人（编号最大 **766**，本轮 **+6**：Wu-Tung Cheng〔UIUC→Siemens EDA，PROOFS #759 二作〕/ Subhasish Mitra〔Stanford/Intel，X-Compact #760 一作〕/ Kun Suk Kim〔Intel，#760 二作〕/ Qing Wu〔Ningbo Univ，#761 一作〕/ Massoud Pedram〔USC，`pedram@ceng.usc.edu` 官方目录 **A 级，已发信 #320**，#761 二作〕/ Xunwei Wu〔Ningbo Univ，#761 三作〕；Cheng/Mitra/Kim/Wu×2 无 A 级明文邮箱 ⇒ 只建档；X 均未找到不猜）· X 已核验 **239**（+0）· 已发信 **318**（本轮 **+1**：**#320 Massoud Pedram**〔Clock-gating #761，英文 **198 词**（≤200），`pedram@ceng.usc.edu` A 级，`SENT OK 12:05:16`〕；今日 **6/12**）· 实质回信 **14 封 / 13 位作者**（发出口径 14/318 ≈**4.40%**；IMAP 只读 INBOX **105**，`SINCE 09-Dec-2026` = 9 全已知 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 24 · 无应答(>14d) 32 · 未到期 **245**（#320 +1）⇒ 实质14+婉拒2+自动1+退信24+无应答32+未到期245=**318** ✔；回复合计 16 封/15 人 ≈**5.03%**（16/318）
 > **当前计数（2026-12-10 09:0x · r385 · 09:00 时窗）**：作者 **760** 人（编号最大 **760**，本轮 **+4**：Shin'ichiro Mutoh〔NTT，MTCMOS #756 一作；无公开邮箱 ⇒ 待跟踪〕/ Takakuni Douseki〔NTT→立命馆，#756 二作；邮箱未核 ⇒ 待跟踪〕/ Thomas D. Burd〔UC Berkeley 论文时，DVFS #757 一作；邮箱未核 ⇒ 待跟踪〕/ Edward J. McCluskey〔Stanford，BIST #758 独著；2016 逝世 ⇒ 留史不跟踪〕；X 均未找到不猜）· X 已核验 **239**（+0）· 已发信 **317**（本轮 **+0**：三新经典作者均无 A 级明文邮箱 ⇒ 只建档、守「发得对」不猜地址；今日 **5/12**）· 实质回信 **14 封 / 13 位作者**（发出口径 14/317 ≈**4.42%**；IMAP 只读 INBOX **103**，`SINCE 10-Dec-2026` = **0** ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 24 · 无应答(>14d) 32 · 未到期 **244** ⇒ 实质14+婉拒2+自动1+退信24+无应答32+未到期244=**317** ✔；回复合计 16 封/15 人 ≈**5.05%**（16/317）
 > **当前计数（2026-12-10 06:0x · r384 · 06:00 时窗）**：作者 **756** 人（编号最大 **756**，本轮 **+5**：John P. Fishburn〔Bell Labs 论文时，Clock skew optimization #753 独著；无现明文邮箱 ⇒ 待跟踪〕/ Kurt Keutzer〔UC Berkeley EECS 现，DAGON #754 独著；`keutzer@berkeley.edu` 官方教师页 `mailto:` 明文 **A 级，已发信 #319**〕/ Ke-Ren Dai〔NCTU/NYCU 论文时，NCTU-GR #755 一作；邮箱未核 ⇒ 待跟踪〕/ Wenhao Liu〔NCTU/NYCU 论文时，#755 二作；邮箱未核 ⇒ 待跟踪〕/ Yih-Lang Li〔NYCU 现，NCTU-GR #755 末位/通讯；个人页仅系办邮箱、无明文本人邮箱 ⇒ 待跟踪〕；X 均未找到不猜）· X 已核验 **239**（+0）· 已发信 **317**（本轮 **+1**：**#319 Kurt Keutzer**〔DAGON #754，英文 **179 词**（≤200），`keutzer@berkeley.edu` A 级，`SENT OK 06:03:20`〕；今日 **5/12**）· 实质回信 **14 封 / 13 位作者**（发出口径 14/317 ≈**4.42%**；IMAP 只读 INBOX **103**，`SINCE 10-Dec-2026` = **0** ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 24 · 无应答(>14d) 32 · 未到期 **244**（#319 +1）⇒ 实质14+婉拒2+自动1+退信24+无应答32+未到期244=**317** ✔；回复合计 16 封/15 人 ≈**5.05%**（16/317）
 > **当前计数（2026-12-10 03:0x · r383 · 03:00 时窗）**：作者 **751** 人（编号最大 **751**，本轮 **+5**：Carl Sechen〔UC Berkeley 论文时，TimberWolf #750 一作；UT Dallas 个人页仅通用模板无明文邮箱 ⇒ 待跟踪〕/ Alberto L. Sangiovanni-Vincentelli〔UC Berkeley，TimberWolf #750 通讯 + WR #752 末位；`alberto@eecs.berkeley.edu` 本人主页 title.html 明文 **A 级，已发信 #318**〕/ Takeshi Yoshimura〔NEC/UC Berkeley 论文时，channel routing #751 一作；邮箱未核 ⇒ 待跟踪〕/ Albert E. Ruehli〔IBM Watson 论文时，WR #752 二作；邮箱未核 ⇒ 待跟踪〕/ E. Lelarasmee〔UC Berkeley 论文时，WR #752 一作；邮箱未核 ⇒ 待跟踪〕；X 均未找到不猜）· X 已核验 **239**（+0）· 已发信 **316**（本轮 **+1**：**#318 Alberto Sangiovanni-Vincentelli**〔TimberWolf #750，意大利语问候 + 英文 192 词，`alberto@eecs.berkeley.edu` A 级，`SENT OK 03:02:55`〕；今日 **4/12**）· 实质回信 **14 封 / 13 位作者**（发出口径 14/316 ≈**4.43%**；IMAP 只读 INBOX **103**，`SINCE 10-Dec-2026` = **0** ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 24 · 无应答(>14d) 32 · 未到期 **243**（#318 +1）⇒ 实质14+婉拒2+自动1+退信24+无应答32+未到期243=**316** ✔；回复合计 16 封/15 人 ≈**5.06%**（16/316）
@@ -10436,3 +10437,81 @@
 | X 账号 | 无（已故） |
 | 状态 | **留史不跟踪（已故；仅建档）** |
 | 备注 | 价值点：**BIST / DFT / 可测性设计** → serves **designflow / harness / zhulong**。 |
+
+### 761. Wu-Tung Cheng（语言=中文；判据=拼音姓名族属 Wu-Tung Cheng + 美国 UIUC 机构，论文以英文发表）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Wu-Tung Cheng（鄭武同） |
+| 机构 | University of Illinois at Urbana-Champaign（PROOFS 论文时；后转 Siemens EDA / Mentor Graphics 方向） |
+| 代表论文 | PROOFS: a fast, memory-efficient sequential circuit fault simulator（IEEE TCAD 1992，**#759**，二作） |
+| 邮箱 | 未核（工业界/无公开明文，不猜） |
+| 主页 | 未查 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**时序电路故障仿真 / ATPG / 测试** → serves **harness / designflow / zhulong**。 |
+
+### 762. Subhasish Mitra（语言=英文；判据=印度姓名族属 Mitra + 美国机构 Stanford/Intel）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Subhasish Mitra |
+| 机构 | Stanford University（现）；Intel（X-Compact 论文时） |
+| 代表论文 | X-Compact: An Efficient Response Compaction Technique（IEEE TCAD 2004，**#760**，一作）；另著 robust system design / 测试方向经典教材 |
+| 邮箱 | 未核（未从可访问页读到明文，不猜） |
+| 主页 | `web.stanford.edu/~subh/`（`HTTP 200`，未读到本人明文邮箱） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**测试响应压缩 / X-容错 / 可信系统** → serves **designflow / harness / zhulong**。 |
+
+### 763. Kun Suk Kim（语言=한국어；判据=韩文姓名族属 Kim + 美国 Intel，论文以英文发表）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kun Suk Kim |
+| 机构 | Intel（X-Compact 论文时） |
+| 代表论文 | X-Compact: An Efficient Response Compaction Technique（IEEE TCAD 2004，**#760**，二作） |
+| 邮箱 | 未核（工业界/无公开明文，不猜） |
+| 主页 | 未查 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**测试响应压缩** → serves **designflow / harness**。 |
+
+### 764. Qing Wu（语言=中文；判据=拼音姓名族属 Qing Wu + 中国宁波大学机构）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Qing Wu |
+| 机构 | Ningbo University（Clock-gating 论文时；OpenAlex 机构核） |
+| 代表论文 | Clock-gating and its application to low power design of sequential circuits（IEEE TCAS-I 2000，**#761**，一作） |
+| 邮箱 | 未核（不猜） |
+| 主页 | 未查 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**时钟门控 / 低功耗时序设计** → serves **designflow / harness / data**。 |
+
+### 765. Massoud Pedram（语言=英文；判据=伊朗裔姓名族属 Pedram + 美国 USC 机构）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Massoud Pedram |
+| 机构 | University of Southern California（Viterbi School of Engineering） |
+| 代表论文 | Clock-gating and its application to low power design of sequential circuits（IEEE TCAS-I 2000，**#761**，二作/资深） |
+| 邮箱 | `pedram@ceng.usc.edu`（**A 级**：USC Viterbi 官方教师目录页 `viterbi.usc.edu/directory/faculty/Pedram/Massoud` 明文，2026-12-10 12:0x 实测 `HTTP 200`） |
+| 主页 | `viterbi.usc.edu/directory/faculty/Pedram/Massoud` |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **已发信（#320，2026-12-10 12:05:16 `SENT OK`；未到期，到期 2026-12-24）** |
+| 备注 | 价值点：**低功耗时序 / 时钟门控 / DVFS / 电子设计自动化** → serves **designflow / harness / data / zhulong**；本轮唯一 A 级可发地址。 |
+
+### 766. Xunwei Wu（语言=中文；判据=拼音姓名族属 Xunwei Wu + 中国宁波大学机构）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xunwei Wu |
+| 机构 | Ningbo University（Clock-gating 论文时；OpenAlex 机构核） |
+| 代表论文 | Clock-gating and its application to low power design of sequential circuits（IEEE TCAS-I 2000，**#761**，三作） |
+| 邮箱 | 未核（不猜） |
+| 主页 | 未查 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**时钟门控 / 低功耗时序设计** → serves **designflow / harness / data**。 |

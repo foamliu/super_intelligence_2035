@@ -43,8 +43,8 @@
 
 <header class="hero">
   <h1>论文观察日报 · 2026-12-10</h1>
-  <div class="sub">🌅 早报 · 今日进度 <b>5 / 5</b>（A 轨一次收满）· B 轨经典累计 <b>+12</b>（r382 +3 · r383 +3 · r384 +3 · r385 +3）· 数据源 arXiv / OpenAlex / Crossref</div>
-  <div class="meta">更新：2026-12-10 09:0x CST（r385）｜ 双轨：A 最新论文 50%（今日 5/5）· B 经典论文 50%（B 累计 <b>758</b>）｜ 作者网 <b>760</b>（X 239）｜ 作者信 <b>317</b>（累计，今日 5/12）｜ 回复合计 16 封 / 15 人（实质 14/13 + 婉拒 2）</div>
+  <div class="sub">📄 每日滚动（早报 r382 + 午间 r386）· 今日进度 <b>5 / 5</b>（A 轨一次收满）· B 轨经典累计 <b>+15</b>（r382 +3 · r383 +3 · r384 +3 · r385 +3 · r386 +3）· 数据源 arXiv / OpenAlex / Crossref</div>
+  <div class="meta">更新：2026-12-10 12:0x CST（r386）｜ 双轨：A 最新论文 50%（今日 5/5）· B 经典论文 50%（B 累计 <b>761</b>）｜ 作者网 <b>766</b>（X 239）｜ 作者信 <b>318</b>（累计，今日 6/12）｜ 回复合计 16 封 / 15 人（实质 14/13 + 婉拒 2）</div>
 </header>
 
 <div class="note">
@@ -256,6 +256,52 @@
   </table>
 </div>
 
+<h3 class="sec">B 轨 · 经典论文（r386 · 12:00 时窗 +3 → 761）</h3>
+
+<div class="card">
+  <h2>759. PROOFS: a fast, memory-efficient sequential circuit fault simulator（时序电路故障仿真 · 差分 + 单故障传播 + 并行融合）</h2>
+  <table class="kv">
+    <tr><th>出处 / 年份</th><td>IEEE Transactions on CAD 11(2):198–207 · <b>1992</b> · Niermann · Cheng · Patel · UIUC</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>229</b> / Crossref 160（查询日 2026-12-10；&lt;500，按「方法论常青/本领域权威」收）</td></tr>
+    <tr><th>DOI</th><td><a href="https://doi.org/10.1109/43.124398">10.1109/43.124398</a></td></tr>
+    <tr><th>一句话贡献</th><td>融合<b>差分</b>、<b>单故障传播</b>、<b>并行</b>三类故障仿真之长：内存约为并发仿真 <b>1/5</b>，在 <b>ISCAS-89</b> 时序基准上快 <b>6–67×</b>。</td></tr>
+    <tr><th>服务线</th><td>harness（故障仿真/覆盖率判分口径）/ designflow（测试题 ground truth）/ zhulong（EDA 评测轴）</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>760. X-Compact: An Efficient Response Compaction Technique（测试响应压缩 · X-容错）</h2>
+  <table class="kv">
+    <tr><th>出处 / 年份</th><td>IEEE Transactions on CAD 23(3):421–432 · <b>2004</b> · Mitra · Kim · Intel</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>219</b> / Crossref 187（&lt;500，按「方法论常青/本领域权威」收）</td></tr>
+    <tr><th>DOI</th><td><a href="https://doi.org/10.1109/tcad.2004.823341">10.1109/tcad.2004.823341</a></td></tr>
+    <tr><th>一句话贡献</th><td>用<b>极少量 XOR 网络</b>做<b>X-容错</b>测试响应压缩：面积可忽略、正常零延迟，<b>存在 X 时仍保证检出缺陷芯片</b>，多数场景保留诊断。</td></tr>
+    <tr><th>服务线</th><td>designflow（测试响应压缩/判分）/ harness（引脚·通道·可观测性口径）/ zhulong（EDA 评测轴）</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>761. Clock-gating and its application to low power design of sequential circuits（时钟门控 · 低功耗时序电路）</h2>
+  <table class="kv">
+    <tr><th>出处 / 年份</th><td>IEEE TCAS-I 47(3):415–420 · <b>2000</b> · Qing Wu · Massoud Pedram · Xunwei Wu · USC / Ningbo Univ</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>322</b> / Crossref 164（&lt;500，按「方法论常青/本领域权威」收）</td></tr>
+    <tr><th>DOI</th><td><a href="https://doi.org/10.1109/81.841927">10.1109/81.841927</a></td></tr>
+    <tr><th>一句话贡献</th><td>用<b>四值变量</b>建模时钟行为，按「时钟触发跳变 ↔ 触发器活跃周期」的覆盖关系为每触发器生成<b>派生时钟</b>，并给出与主时钟<b>同步</b>的门控方法；保功能正确、降功耗。</td></tr>
+    <tr><th>服务线</th><td>designflow（低功耗时序题/判分）/ harness（功耗口径）/ data（处理器低功耗）/ zhulong（EDA 评测轴）</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">对各线的可执行建议（6 线全覆盖 · r386）</h3>
+<table class="lines">
+  <tr><th>线</th><th>建议（可落地）</th></tr>
+  <tr><td><b>pretrain</b></td><td>无（本轮 A 轨未新收、B 轨为测试/低功耗 EDA 经典，对预训练配方无直接结论）。</td></tr>
+  <tr><td><b>vision</b></td><td>无（本轮经典与视觉编码器/图文对无直接关系）。</td></tr>
+  <tr><td><b>harness</b></td><td>① 故障仿真题判分须钉死<b>故障模型 / 故障表 / 仿真器类型 / 电路集</b>（「快 N 倍」仅同集可比，<code>10.1109/43.124398</code>）；② 测试响应压缩题须同时报<b>压缩比 + X 比例 + 是否保留诊断</b>，并验证 X-masking 不遮蔽缺陷（<code>10.1109/tcad.2004.823341</code>）。</td></tr>
+  <tr><td><b>data</b></td><td>无直接数据配方结论；低功耗经典仅作处理器能效背景（<code>10.1109/81.841927</code>）。</td></tr>
+  <tr><td><b>zhulong</b></td><td>可把「故障覆盖率」与「测试响应压缩比」作为<b>单列</b>纵轴（不并入 3-run 论文数字），口径写清故障模型/种子/仿真器（<code>10.1109/43.124398</code>、<code>10.1109/tcad.2004.823341</code>）。</td></tr>
+  <tr><td><b>designflow</b></td><td>① 故障仿真/覆盖率题：固定故障模型与电路集后再比较速度（<code>10.1109/43.124398</code>）；② 压缩题：判分要证明「X-masking 不遮蔽缺陷」，不能只看压缩后通过（<code>10.1109/tcad.2004.823341</code>）；③ 低功耗时序题：派生时钟须<b>功能等价</b>，能检出「省电但改功能」的门控，功耗模型声明动态/漏电与门控开销（<code>10.1109/81.841927</code>）。</td></tr>
+</table>
+
 <h3 class="sec">对各线的可执行建议（6 线全覆盖 · r385）</h3>
 <table class="lines">
   <tr><th>线</th><th>建议（可落地）</th></tr>
@@ -290,7 +336,7 @@
 </div>
 
 <footer>
-  research 线 · 双轨（A 最新论文 50% / B 经典论文 50% + 作者关系网 + 回信跟踪）· 生成于 2026-12-10 09:0x CST（r385；含 r382 早报 + r383/r384/r385 B 轨补录）<br>
+  research 线 · 双轨（A 最新论文 50% / B 经典论文 50% + 作者关系网 + 回信跟踪）· 生成于 2026-12-10 12:0x CST（r386；含 r382 早报 + r383/r384/r385/r386 B 轨补录）<br>
   产物：<code>research/daily/2026-12-10.html</code>（本文件，自包含、零外链）· 索引 <code>research/daily/index.html</code> · 台账 <code>research/SEEN.md</code> / <code>research/papers.jsonl</code> / <code>research/classic/PAPERS.md</code> / <code>research/classic/AUTHORS.md</code> / <code>research/mail/发送记录.md</code>
 </footer>
 
