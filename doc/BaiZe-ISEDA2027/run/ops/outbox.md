@@ -12236,3 +12236,44 @@ predict_procs=4 run_single=8
   predictions_ablate_arm9_doubao10x100=90
 === DONE 361 | 2026-12-10 21:26:44 ===
 ```
+
+---
+
+## RUN_ID 361 · 2026-12-10 21:27:00 · host=`whag0pgpuap12` · exit=0
+
+**命令**
+```bash
+set -u
+h=$(hostname 2>/dev/null || echo '?')
+case "$h" in
+  *ap29*) ;;
+  *) echo "SKIP: harness loop lives on .29 (host=$h)"; echo "=== DONE 361 | $(date '+%F %T') ==="; exit 0 ;;
+esac
+echo "[host] $h $(date '+%F %T')"
+R=/nas_train/app.e0031982/code/super_intelligence_2035
+[ -d "$R" ] || R=/nas_data/app.e0031982/code/super_intelligence_2035
+cd "$R" 2>/dev/null || { echo NO_REPO; exit 0; }
+echo "== [1] loop/agent =="
+pgrep -af 'baize_harness_loop.sh' | cut -c1-160
+pgrep -af 'opencode run --auto' | cut -c1-200 | head -5
+echo "== [2] log tail =="
+tail -45 /tmp/baize_harness_loop.log | cut -c1-200
+echo "== [3] model evidence =="
+echo "deepseek_mentions=$(grep -c 'deepseek-v4-pro-cloud' /tmp/baize_harness_loop.log 2>/dev/null || echo 0)"
+grep -n 'build ·' /tmp/baize_harness_loop.log 2>/dev/null | tail -3 | cut -c1-160
+grep -nE 'Too Many Requests|额度已用完|Error:' /tmp/baize_harness_loop.log 2>/dev/null | tail -5 | cut -c1-200
+echo "== [4] memory/git =="
+ls -l --time-style=+%F_%T doc/BaiZe-ISEDA2027/run/MEMORY_HARNESS.md | awk '{print $6,$7}'
+sed -n '1,8p' doc/BaiZe-ISEDA2027/run/MEMORY_HARNESS.md | cut -c1-200
+git log -3 --format='%h %ad %s' --date=format:'%H:%M'
+echo "== [5] predict =="
+echo "predict_procs=$(pgrep -fc 'run_verified_full.py predict' 2>/dev/null || echo 0) run_single=$(pgrep -fc 'run_single.py' 2>/dev/null || echo 0)"
+for d in doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/predictions_ablate_*_doubao10x100; do [ -d "$d" ] || continue; echo "  $(basename "$d")=$(ls "$d"/*.json 2>/dev/null | wc -l)"; done
+echo "=== DONE 361 | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+SKIP: harness loop lives on .29 (host=whag0pgpuap12)
+=== DONE 361 | 2026-12-10 21:27:00 ===
+```
