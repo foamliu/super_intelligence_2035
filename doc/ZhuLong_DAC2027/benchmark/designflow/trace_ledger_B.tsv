@@ -2111,12 +2111,12 @@ a36vu					parked		2026-12-03 13:05	r1745: a36vu real session (39msgs) = Aether v
 1796381691205_atk3w	wendy1w	hfeg0plg74	83	spice_sim	case	EDA-Eval-DesignFlow-FinesimSweepIdsExtractProduce-001	2026-12-10 04:15	finesim sw0 DC-sweep waveform Y-value extraction at 19 load points
 1788485208249_1slv0	e0019581	hfeg0plg49	304	spice_sim	case	EDA-Eval-DesignFlow-FinesimSimDeckAssembleProduce-001	2026-12-10 04:16	
 1796114022642_q6xmw	vicyu	hfeg0plg97	98	spice_sim	case	EDA-Eval-DesignFlow-LstbBodeExtractProduce-001	2026-12-10 01:35	
-1796297290766_977uc	hhao	hfeg0plg36	97	spice_sim	case	EDA-Eval-DesignFlow-CabufWvMeasProduce-001	2026-12-10 09:09	
+1796297290766_977uc	hhao	hfeg0plg36	97	spice_sim	case	EDA-Eval-DesignFlow-WvTr0MeasJitterProduce-001	2026-12-10 09:49	
 1796365332398_6umg5	joeyl	hfeg0pkn002	302	spice_sim	parked		2026-12-09 23:48	DUP of DelvtoNetlistEdit-001 family (joeyl ULVT delvto netlist-edit, 8+ existing cases)
 1796352221450_crvq8	joeyl	hfeg0pkn002	302	spice_sim	parked		2026-12-09 23:08	dup sibling of 6umg5 (same joeyl ULVT delvto netlist-edit task)
 1796361954741_6m8vb	joeyl	hfeg0pkn002	302	spice_sim	parked		2026-12-09 23:08	dup sibling of 6umg5 (same joeyl ULVT delvto netlist-edit task)
 1796277355307_gketi	joeyl	hfeg0pkn002	302	spice_sim	parked		2026-12-09 23:08	dup sibling of 6umg5 (same joeyl ULVT delvto netlist-edit task)
 1796380721362_03999					parked		2026-12-10 01:47	r2232: trace evaporated (scan 20261207 stale 3d); ssh hfeg0plg74/49/36/pkn004 find *03999* = 0 on all 4 hosts (sessions dir shows other files); same evaporation as omzbr/wellesc; e0030760 rtl:1400+hspice:1244 mixed, hspice high but rtl dominant; unclaimable
 1796029251159_wyyjf					parked		2026-12-10 09:14	r2238 peek: alan17z ibis-extract skill session, env-coupled (/rundata/SIPI hspice queue LPDDR6 source), not self-contained-reframable
-1796195961396_ow9iy					parked		2026-12-10 09:14	r2238 peek: alan17z ibis-extract skill (DDCPC), env-coupled, not self-contained
-1796383032153_inml5					parked		2026-12-10 09:14	r2238 peek: mingyu1l /proj/drdxq sim debug+iteration 393msg, env-coupled sprawling, not self-contained
+1796195961396_ow9iy	alan17z	hfhds201	104	spice_sim	claimed		2026-12-10 10:30	r2233 override r2238 park: reframe=Stage3-only (.mt0 parse->code select->corner gen) is pure Python L1, NOT env-coupled (full pipeline w/LSF/t2b was parked but sub-task portable)
+1796383032153_inml5	mingyu1l	hfeg0plg75	160	spice_sim	parked		2026-12-10 09:14	r2238 peek: mingyu1l /proj/drdxq sim debug+iteration 393msg, env-coupled sprawling, not self-contained
