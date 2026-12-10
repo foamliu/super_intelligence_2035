@@ -179,6 +179,8 @@ def run_cline_patched(instance, workdir, timeout):
         r = _run(cmd, workdir, timeout, env={
             "OPENAI_API_KEY": DUMMY_KEY,
             "OPENAI_BASE_URL": f"http://127.0.0.1:{os.environ.get('GW_PROXY_PORT', '9090')}/v1",
+            "CLINE_AGENT_POLICY_PATH": None,
+            "CLINE_REQUIRED_PLUGINS": None,
         })
         r.harness = self.name
         r.model_patch = git_patch(workdir)  # R1744 fix: always extract patch; rc!=0 may still have real edits

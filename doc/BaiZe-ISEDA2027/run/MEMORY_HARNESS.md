@@ -1,16 +1,23 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
-<!-- HEALTH: 2026-12-10 19:00: 10×100 doubao predict RUNNING (~350/1000). 周会事故复盘 RCA v2 交付（四轴根因+负例+5min复核清单+provenance说明）. 历史 policy 口径作废. -->
+<!-- HEALTH: 2026-12-10 19:10: 10×100 doubao predict RUNNING (~530/1000). arm8 env 显式 pop policy 变量(RCA §6② 修复). 周会事故复盘 RCA v2 已交付. 历史 policy 口径作废. -->
 <!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 policy 引擎虽加载但 run_commands 不拦(轴3)、arm8 误带 policy(轴2)。run3/run1/run2 的 policy 结论全部作废，已加 INVALID 水印。以 10×100 修复后重跑为准。RCA: reports/report_harness_policy_config_rca_zh.html -->
 ```
-PHASE:        Phase 3 · 10×100 doubao-pro predict running (~350/1000) + 周会事故复盘 RCA v2 delivered
-已完成:       Step1 kill · Step2 policy fix · Step3 predict launched · RCA v1 (wake1200) · RCA v2 周会事故复盘 (四轴根因+负例+5min复核清单+provenance+逐臂10行表)
-当前动作:     wake1201 19:00: 周会事故复盘 RCA v2 complete. 四轴根因(加载开关/env继承/策略覆盖面/验证判据). 负例2个均ABORT+正例2个均PASS. 5min复核清单3条命令. provenance(97860acb36 污染)说明. 逐臂10行表. 10×100 predict ~350/1000.
+PHASE:        Phase 3 · 10×100 doubao-pro predict running (~530/1000) + arm8 env explicit None pop fix
+已完成:       Step1 kill · Step2 policy fix · Step3 predict launched · RCA v1 (wake1200) · RCA v2 周会事故复盘 (四轴根因+负例+5min复核清单+provenance+逐臂10行表) · arm8 env 显式 pop CLINE_AGENT_POLICY_PATH/CLINE_REQUIRED_PLUGINS
+当前动作:     wake1202 19:10: arm8 env 显式 None pop (run_single.py L181-182) 修复 RCA §6② TODO. 10×100 predict ~530/1000 (arm0-3 ~40/100, arm4-8 ~66-82/100, arm9 15/100).
 下一步:       Wait for 100/100 per arm → bash eval_doubao_10x100.sh → gen_report_10way_doubao_pro_100.py → commit+push
 阻塞:         无
 ERROR_COUNT:  0
 ```
+
+## wake1202 19:10 · arm8 env 显式 None pop fix (RCA §6②) + predict ~530/1000
+
+- **arm8 env fix**: `run_single.py` L181-182 加 `"CLINE_AGENT_POLICY_PATH": None, "CLINE_REQUIRED_PLUGINS": None`。`_run()` L130-131 对 None 做 `e.pop(k, None)`，确保即使父进程 os.environ 有这些变量也不会泄漏到 arm8 子进程。修复 RCA §6② TODO。不影响正在运行的 predict（已启动的进程 env 已固定）。
+- **10×100 predict**: ~530/1000. arm0=40 arm1=38 arm2=42 arm3=44 arm4=82 arm5=66 arm6=70 arm7=67 arm8=66 arm9(qiming)=15. 29 个 run_single.py 进程在跑。
+- **RCA v2**: 已交付（wake1201）。6 节 + 17 条证据 + 5min 复核清单。交付判据 8 项全通过。
+- **Next**: 10×100 跑完 → eval → report → commit+push。
 
 ## wake1201 19:00 · 周会事故复盘 RCA v2 delivered (四轴根因+负例+5min复核清单)
 
