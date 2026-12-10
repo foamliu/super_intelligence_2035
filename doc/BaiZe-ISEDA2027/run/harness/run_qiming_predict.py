@@ -257,9 +257,13 @@ def predict_one(inst: dict, out_dir: Path, timeout: int) -> dict:
     t_start = time.time()
     timed_out = False
     try:
+        env_extra["no_proxy"] = "127.0.0.1,localhost"
+        env_extra["NO_PROXY"] = "127.0.0.1,localhost"
+        env_extra["http_proxy"] = PROXY
+        env_extra["https_proxy"] = PROXY
         stdout, stderr, rc = run(qiming_cmd, workdir,
                                  timeout=timeout + 120,
-                                 with_proxy=False, extra_env=env_extra)
+                                 with_proxy=True, extra_env=env_extra)
     except subprocess.TimeoutExpired:
         stdout, stderr, rc = f"[qiming TIMEOUT after {timeout + 120}s]", "", -1
         timed_out = True
