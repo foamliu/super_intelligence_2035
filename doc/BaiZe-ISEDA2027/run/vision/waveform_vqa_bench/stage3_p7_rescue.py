@@ -38,9 +38,22 @@ import numpy as np
 
 # IMPORTANT: import torch/transformers BEFORE gen (which imports matplotlib).
 # matplotlib + transformers import order causes segfault on this machine.
+# Fix: torchvision stub version string breaks packaging.version.parse
+import packaging.version as _pv
+_OrigVersion = _pv.Version
+class _StubVersion(_OrigVersion):
+    def __init__(self, version, **kwargs):
+        if isinstance(version, str) and version.endswith("-stub"):
+            version = version[:-5]
+        super().__init__(version, **kwargs)
+_pv.Version = _StubVersion
+_pv.parse = lambda v: _pv.Version(v)
+
 import torch
 from transformers import AutoProcessor, Qwen3_5ForConditionalGeneration
 from peft import LoraConfig, get_peft_model, PeftModel
+import peft.import_utils as _peft_iu
+_peft_iu.is_torchao_available = lambda: False
 from PIL import Image
 
 import matplotlib
