@@ -1,10 +1,51 @@
 # OPS INBOX — 运维下发命令（外部运维编辑，中继只读）
+<!-- RUN_ID: 359 -->## RUN_ID 359 — 只读预检：.29 opencode provider/模型 + deepseek canary（不打印 key、不改文件）
+
+> 目的：确认能否把 harness 编排模型从 agi/glm-5.2 换成 deepseek-v4-pro-cloud。
+> 🚫 只读：不重启 loop、不改配置、不 kill。
+
+```bash
+set -u
+echo "[host] $(hostname) $(date '+%F %T')"
+CFG=$HOME/.config/opencode/opencode.json
+echo "== [1] opencode config (REDACTED) =="
+python3 - <<'PY'
+import json, os
+p = os.path.expanduser('~/.config/opencode/opencode.json')
+try:
+    d = json.load(open(p))
+except Exception as e:
+    print('ERR', e); raise SystemExit
+def red(o):
+    if isinstance(o, dict):
+        return {k: ('***' if any(s in k.lower() for s in ('key','token','secret','password')) else red(v)) for k, v in o.items()}
+    if isinstance(o, list):
+        return [red(x) for x in o]
+    return o
+print(json.dumps(red(d), indent=1)[:3500])
+PY
+echo "== [2] models =="
+timeout 25 opencode models 2>&1 | head -30
+echo "== [3] MODEL line =="
+grep -n '^MODEL=' /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/baize_harness_loop.sh 2>/dev/null
+echo "== [4] canary =="
+for M in agi/deepseek-v4-pro-cloud agi-gateway/deepseek-v4-pro-cloud; do
+  echo "-- $M --"
+  out=$(env -u http_proxy -u https_proxy -u HTTP_PROXY -u HTTPS_PROXY timeout -k 5 75 nice -n 19 opencode run --auto -m "$M" "只回复 PONG" </dev/null 2>&1); rc=$?
+  echo "rc=$rc"
+  printf '%s\n' "$out" | tail -4 | cut -c1-180
+done
+echo "=== DONE 359 | $(date '+%F %T') ==="
+```
+
+---
+
 <!-- RUN_ID: 358 -->## RUN_ID 358 — 只读探 harness 状态（loop / predict 进度 / eval / 推送；不启停任何进程）
 
 > 目的：确认为何 19:21 后 harness 零提交；10×100 是否仍在推进。
 > 🚫 只读：不 kill、不重启、不改配置、不删数据。
 
-```bash
+```text
 set -u
 echo "[host] $(hostname) $(date '+%F %T')"
 R=/nas_train/app.e0031982/code/super_intelligence_2035
