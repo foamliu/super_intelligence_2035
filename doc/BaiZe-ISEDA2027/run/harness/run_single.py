@@ -163,6 +163,7 @@ def run_cline_patched(instance, workdir, timeout):
             _tmpl = json.loads(Path(_POLICY_TEMPLATE).read_text())
             _tmpl_json = json.dumps(_tmpl).replace("{WORKDIR}", str(workdir)).replace("{AUDIT_PATH}", _audit_path)
             Path(_policy_path).write_text(_tmpl_json)
+
         cmd = [CLINE_BIN, "-c", str(workdir), "--data-dir", data_dir,
                "-P", "openai", "-m", UNIFIED_MODEL, "-k", DUMMY_KEY,
                "--auto-approve", "true",
