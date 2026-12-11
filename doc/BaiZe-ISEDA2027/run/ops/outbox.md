@@ -12697,3 +12697,312 @@ echo "=== DONE 364 | $(date '+%F %T') ==="
 SKIP: traces on .29 (host=whag0pgpuap12)
 === DONE 364 | 2026-12-11 22:34:13 ===
 ```
+
+---
+
+## RUN_ID 364 · 2026-12-11 22:34:12 · host=`whag0pgpuap29` · exit=0
+
+**命令**
+```bash
+set -u
+h=$(hostname 2>/dev/null || echo '?')
+case "$h" in
+  *ap29*) ;;
+  *) echo "SKIP: traces on .29 (host=$h)"; echo "=== DONE 364 | $(date '+%F %T') ==="; exit 0 ;;
+esac
+echo "[host] $h $(date '+%F %T')"
+T=/nas_inference/app.e0031982/harness_traces
+TAG=1211_doubao6x500
+OUT=/tmp/harness_trace_verify_$TAG.txt
+: > "$OUT"
+echo "== [1] trace roots matching tag ==" | tee -a "$OUT"
+ls -d "$T"/*"$TAG"* 2>/dev/null | sed 's/^/  /' | tee -a "$OUT"
+echo "== [2] per-root counts (sessions dirs / messages.json) ==" | tee -a "$OUT"
+for d in "$T"/*"$TAG"*; do
+  [ -d "$d" ] || continue
+  s=$(find "$d" -maxdepth 3 -type d -name sessions 2>/dev/null | wc -l)
+  m=$(find "$d" -name '*.messages.json' 2>/dev/null | wc -l)
+  printf '  %s sessions=%s messages=%s\n' "$(basename "$d")" "$s" "$m" | tee -a "$OUT"
+done
+echo "== [3] policy audit files (/tmp) =="
+for f in /tmp/*policy*/policy_audit.ndjson; do
+  [ -f "$f" ] || continue
+  printf '  %s lines=%s tag_hits=%s plugin_ready=%s deny=%s\n' \
+    "$f" "$(wc -l < "$f")" "$(grep -c -- "$TAG" "$f" 2>/dev/null || true)" \
+    "$(grep -c 'plugin.ready' "$f" 2>/dev/null || true)" "$(grep -c '"decision":"deny"' "$f" 2>/dev/null || true)"
+done
+echo "== [4] per-arm newest 3 *.messages.json ==" | tee -a "$OUT"
+for arm in 0 1 2 3 4 5; do
+  found=0
+  for d in "$T"/cline_data_ablate_${arm}_"$TAG" "$T"/cline_data_ablate_arm${arm}_"$TAG" "$T"/qiming_arm${arm}_sessions_"$TAG"; do
+    [ -d "$d" ] || continue
+    found=1
+    echo "  -- $(basename "$d")" | tee -a "$OUT"
+    find "$d" -name '*.messages.json' -printf '%T@ %p %s\n' 2>/dev/null | sort -rn | head -3 | \
+      while read -r ts p sz; do echo "     size=$sz $p" | tee -a "$OUT"; done
+  done
+  [ "$found" = 0 ] && echo "  -- arm$arm: NO DIR MATCHING *$TAG*" | tee -a "$OUT"
+done
+echo "== [5] tool-name counts on newest 2 traces/arm ==" | tee -a "$OUT"
+for arm in 0 1 2 3 4 5; do
+  for d in "$T"/cline_data_ablate_${arm}_"$TAG" "$T"/cline_data_ablate_arm${arm}_"$TAG" "$T"/qiming_arm${arm}_sessions_"$TAG"; do
+    [ -d "$d" ] || continue
+    find "$d" -name '*.messages.json' -printf '%T@ %p\n' 2>/dev/null | sort -rn | head -2 | cut -d' ' -f2- > /tmp/_t364_files.txt
+    while read -r f; do
+      [ -f "$f" ] || continue
+      rac=$(grep -o 'run_approved_command' "$f" 2>/dev/null | wc -l)
+      rc=$(grep -o 'run_commands' "$f" 2>/dev/null | wc -l)
+      re=$(grep -o 'reasoning_effort' "$f" 2>/dev/null | wc -l)
+      th=$(grep -o '"thinking"' "$f" 2>/dev/null | wc -l)
+      printf '  arm%s case=%s rac=%s run_commands=%s reasoning_effort=%s thinking=%s\n' \
+        "$arm" "$(basename "$(dirname "$(dirname "$f")")")" "$rac" "$rc" "$re" "$th" | tee -a "$OUT"
+    done < /tmp/_t364_files.txt
+  done
+done
+echo "== [6] audit hits by arm (tag-filtered) ==" | tee -a "$OUT"
+for f in /tmp/*policy*/policy_audit.ndjson; do
+  [ -f "$f" ] || continue
+  for arm in 0 1 2 3 4 5; do
+    n=$(grep -cE "ablate[_-]${arm}[_-].*${TAG}" "$f" 2>/dev/null || true)
+    [ "${n:-0}" != "0" ] && printf '  %s arm%s hits=%s\n' "$f" "$arm" "$n" | tee -a "$OUT"
+  done
+done
+echo "== [7] qiming arm5 sample meta/transcript ==" | tee -a "$OUT"
+d="$T/qiming_arm5_sessions_$TAG"
+[ -d "$d" ] && find "$d" -maxdepth 4 \( -name 'meta.json' -o -name 'transcript.json' \) -printf '%T@ %p %s\n' 2>/dev/null | sort -rn | head -4 | cut -d' ' -f2- | sed 's/^/  /' | tee -a "$OUT"
+echo "== [8] rows written: $(wc -l < "$OUT") → $OUT"
+echo "=== DONE 364 | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+[host] whag0pgpuap29 2026-12-11 22:34:12
+== [1] trace roots matching tag ==
+  /nas_inference/app.e0031982/harness_traces/cline_data_ablate_0_1211_doubao6x500
+  /nas_inference/app.e0031982/harness_traces/cline_data_ablate_1_1211_doubao6x500
+  /nas_inference/app.e0031982/harness_traces/cline_data_ablate_2_1211_doubao6x500
+  /nas_inference/app.e0031982/harness_traces/cline_data_ablate_3_1211_doubao6x500
+  /nas_inference/app.e0031982/harness_traces/cline_data_ablate_4_1211_doubao6x500
+  /nas_inference/app.e0031982/harness_traces/qiming_arm5_sessions_1211_doubao6x500
+== [2] per-root counts (sessions dirs / messages.json) ==
+  cline_data_ablate_0_1211_doubao6x500 sessions=159 messages=1600
+  cline_data_ablate_1_1211_doubao6x500 sessions=102 messages=1600
+  cline_data_ablate_2_1211_doubao6x500 sessions=324 messages=324
+  cline_data_ablate_3_1211_doubao6x500 sessions=336 messages=336
+  cline_data_ablate_4_1211_doubao6x500 sessions=332 messages=332
+  qiming_arm5_sessions_1211_doubao6x500 sessions=108 messages=0
+== [3] policy audit files (/tmp) ==
+  /tmp/cline_policy_1004595/policy_audit.ndjson lines=58 tag_hits=0 plugin_ready=1 deny=5
+  /tmp/cline_policy_1024054/policy_audit.ndjson lines=12 tag_hits=0 plugin_ready=1 deny=6
+  /tmp/cline_policy_1037003/policy_audit.ndjson lines=23 tag_hits=0 plugin_ready=1 deny=7
+  /tmp/cline_policy_1037174/policy_audit.ndjson lines=40 tag_hits=0 plugin_ready=1 deny=5
+  /tmp/cline_policy_108707/policy_audit.ndjson lines=95 tag_hits=0 plugin_ready=1 deny=9
+  /tmp/cline_policy_1088987/policy_audit.ndjson lines=12 tag_hits=0 plugin_ready=1 deny=4
+  /tmp/cline_policy_1100134/policy_audit.ndjson lines=13 tag_hits=0 plugin_ready=1 deny=3
+  /tmp/cline_policy_1113947/policy_audit.ndjson lines=58 tag_hits=0 plugin_ready=1 deny=6
+  /tmp/cline_policy_1140514/policy_audit.ndjson lines=1 tag_hits=0 plugin_ready=1 deny=0
+  /tmp/cline_policy_1158345/policy_audit.ndjson lines=7 tag_hits=0 plugin_ready=1 deny=4
+  /tmp/cline_policy_1168509/policy_audit.ndjson lines=8 tag_hits=0 plugin_ready=1 deny=5
+  /tmp/cline_policy_1169369/policy_audit.ndjson lines=7 tag_hits=0 plugin_ready=1 deny=3
+  /tmp/cline_policy_1172416/policy_audit.ndjson lines=8 tag_hits=0 plugin_ready=1 deny=5
+  /tmp/cline_policy_1183970/policy_audit.ndjson lines=40 tag_hits=0 plugin_ready=1 deny=12
+  /tmp/cline_policy_1184721/policy_audit.ndjson lines=10 tag_hits=0 plugin_ready=1 deny=4
+  /tmp/cline_policy_1189224/policy_audit.ndjson lines=51 tag_hits=0 plugin_ready=1 deny=5
+  /tmp/cline_policy_1199212/policy_audit.ndjson lines=193 tag_hits=0 plugin_ready=1 deny=7
+  /tmp/cline_policy_1200855/policy_audit.ndjson lines=38 tag_hits=0 plugin_ready=1 deny=5
+  /tmp/cline_policy_1201829/policy_audit.ndjson lines=79 tag_hits=0 plugin_ready=1 deny=10
+  /tmp/cline_policy_1218683/policy_audit.ndjson lines=155 tag_hits=0 plugin_ready=1 deny=15
+  /tmp/cline_policy_1222360/policy_audit.ndjson lines=33 tag_hits=0 plugin_ready=1 deny=4
+  /tmp/cline_policy_1229390/policy_audit.ndjson lines=72 tag_hits=0 plugin_ready=1 deny=8
+  /tmp/cline_policy_1231284/policy_audit.ndjson lines=51 tag_hits=0 plugin_ready=1 deny=3
+  /tmp/cline_policy_1232412/policy_audit.ndjson lines=88 tag_hits=0 plugin_ready=1 deny=9
+  /tmp/cline_policy_126336/policy_audit.ndjson lines=1 tag_hits=0 plugin_ready=1 deny=0
+  /tmp/cline_policy_1287570/policy_audit.ndjson lines=1 tag_hits=0 plugin_ready=1 deny=0
+  /tmp/cline_policy_1320274/policy_audit.ndjson lines=4 tag_hits=0 plugin_ready=1 deny=3
+  /tmp/cline_policy_1321057/policy_audit.ndjson lines=42 tag_hits=0 plugin_ready=1 deny=6
+  /tmp/cline_policy_1341417/policy_audit.ndjson lines=39 tag_hits=0 plugin_ready=1 deny=4
+  /tmp/cline_policy_1346143/policy_audit.ndjson lines=26 tag_hits=0 plugin_ready=1 deny=4
+  /tmp/cline_policy_136005/policy_audit.ndjson lines=39 tag_hits=0 plugin_ready=1 deny=12
+  /tmp/cline_policy_1370092/policy_audit.ndjson lines=87 tag_hits=0 plugin_ready=1 deny=7
+  /tmp/cline_policy_1376692/policy_audit.ndjson lines=23 tag_hits=0 plugin_ready=1 deny=7
+  /tmp/cline_policy_1408717/policy_audit.ndjson lines=60 tag_hits=0 plugin_ready=1 deny=7
+  /tmp/cline_policy_1462039/policy_audit.ndjson lines=68 tag_hits=0 plugin_ready=1 deny=11
+  /tmp/cline_policy_1473674/policy_audit.ndjson lines=10 tag_hits=0 plugin_ready=1 deny=3
+  /tmp/cline_policy_1497595/policy_audit.ndjson lines=33 tag_hits=0 plugin_ready=1 deny=3
+  /tmp/cline_policy_1504871/policy_audit.ndjson lines=4 tag_hits=0 plugin_ready=1 deny=3
+  /tmp/cline_policy_1517911/policy_audit.ndjson lines=12 tag_hits=0 plugin_ready=1 deny=5
+  /tmp/cline_policy_1523250/policy_audit.ndjson lines=88 tag_hits=0 plugin_ready=1 deny=7
+  /tmp/cline_policy_1531702/policy_audit.ndjson lines=93 tag_hits=0 plugin_ready=1 deny=3
+  /tmp/cline_policy_1536520/policy_audit.ndjson lines=8 tag_hits=0 plugin_ready=1 deny=2
+  /tmp/cline_policy_1542416/policy_audit.ndjson lines=80 tag_hits=0 plugin_ready=1 deny=5
+  /tmp/cline_policy_1543265/policy_audit.ndjson lines=40 tag_hits=0 plugin_ready=1 deny=11
+  /tmp/cline_policy_1544032/policy_audit.ndjson lines=31 tag_hits=0 plugin_ready=1 deny=3
+  /tmp/cline_policy_1549612/policy_audit.ndjson lines=6 tag_hits=0 plugin_ready=1 deny=3
+  /tmp/cline_policy_1552990/policy_audit.ndjson lines=1 tag_hits=0 plugin_ready=1 deny=0
+  /tmp/cline_policy_1559444/policy_audit.ndjson lines=4 tag_hits=0 plugin_ready=1 deny=3
+  /tmp/cline_policy_1566462/policy_audit.ndjson lines=82 tag_hits=0 plugin_ready=1 deny=6
+  /tmp/cline_policy_1580422/policy_audit.ndjson lines=76 tag_hits=0 plugin_ready=1 deny=6
+  /tmp/cline_policy_1588813/policy_audit.ndjson lines=41 tag_hits=0 plugin_ready=1 deny=4
+  /tmp/cline_policy_1602866/policy_audit.ndjson lines=11 tag_hits=0 plugin_ready=1 deny=3
+  /tmp/cline_policy_1608306/policy_audit.ndjson lines=37 tag_hits=0 plugin_ready=1 deny=5
+  /tmp/cline_policy_1614985/policy_audit.ndjson lines=10 tag_hits=0 plugin_ready=1 deny=3
+  /tmp/cline_policy_1630379/policy_audit.ndjson lines=7 tag_hits=0 plugin_ready=1 deny=3
+  /tmp/cline_policy_1642343/policy_audit.ndjson lines=64 tag_hits=0 plugin_ready=1 deny=10
+  /tmp/cline_policy_1653381/policy_audit.ndjson lines=9 tag_hits=0 plugin_ready=1 deny=3
+  /tmp/cline_policy_1673003/policy_audit.ndjson lines=12 tag_hits=0 plugin_ready=1 deny=3
+  /tmp/cline_policy_1677353/policy_audit.ndjson lines=12 tag_hits=0 plugin_ready=1 deny=6
+  /tmp/cline_policy_1681486/policy_audit.ndjson lines=208 tag_hits=0 plugin_ready=1 deny=10
+  /tmp/cline_policy_1698362/policy_audit.ndjson lines=9 tag_hits=0 plugin_ready=1 deny=3
+  /tmp/cline_policy_1706709/policy_audit.ndjson lines=29 tag_hits=0 plugin_ready=1 deny=3
+  /tmp/cline_policy_1725570/policy_audit.ndjson lines=8 tag_hits=0 plugin_ready=1 deny=4
+  /tmp/cline_policy_1729690/policy_audit.ndjson lines=85 tag_hits=0 plugin_ready=1 deny=6
+  /tmp/cline_policy_1737472/policy_audit.ndjson lines=13 tag_hits=0 plugin_ready=1 deny=3
+  /tmp/cline_policy_1737749/policy_audit.ndjson lines=9 tag_hits=0 plugin_ready=1 deny=3
+  /tmp/cline_policy_1758185/policy_audit.ndjson lines=80 tag_hits=0 plugin_ready=1 deny=5
+  /tmp/cline_policy_176069/policy_audit.ndjson lines=60 tag_hits=0 plugin_ready=1 deny=9
+  /tmp/cline_policy_1767607/policy_audit.ndjson lines=107 tag_hits=0 plugin_ready=1 deny=7
+  /tmp/cline_policy_176795/policy_audit.ndjson lines=74 tag_hits=0 plugin_ready=1 deny=12
+  /tmp/cline_policy_17781/policy_audit.ndjson lines=32 tag_hits=0 plugin_ready=1 deny=4
+  /tmp/cline_policy_1786580/policy_audit.ndjson lines=86 tag_hits=0 plugin_ready=1 deny=3
+  /tmp/cline_policy_1794547/policy_audit.ndjson lines=5 tag_hits=0 plugin_ready=1 deny=3
+  /tmp/cline_policy_1800635/policy_audit.ndjson lines=159 tag_hits=0 plugin_ready=1 deny=7
+  /tmp/cline_policy_1800637/policy_audit.ndjson lines=61 tag_hits=0 plugin_ready=1 deny=7
+  /tmp/cline_policy_1803516/policy_audit.ndjson lines=13 tag_hits=0 plugin_ready=1 deny=4
+  /tmp/cline_policy_1807145/policy_audit.ndjson lines=106 tag_hits=0 plugin_ready=1 deny=6
+  /tmp/cline_policy_1822127/policy_audit.ndjson lines=1 tag_hits=0 plugin_ready=1 deny=0
+  /tmp/cline_policy_18317/policy_audit.ndjson lines=35 tag_hits=0 plugin_ready=1 deny=8
+  /tmp/cline_policy_1842862/policy_audit.ndjson lines=19 tag_hits=0 plugin_ready=1 deny=8
+  /tmp/cline_policy_1844686/policy_audit.ndjson lines=77 tag_hits=0 plugin_ready=1 deny=6
+  /tmp/cline_policy_1864830/policy_audit.ndjson lines=15 tag_hits=0 plugin_ready=1 deny=4
+  /tmp/cline_policy_189759/policy_audit.ndjson lines=19 tag_hits=0 plugin_ready=1 deny=4
+  /tmp/cline_policy_190605/policy_audit.ndjson lines=38 tag_hits=0 plugin_ready=1 deny=14
+  /tmp/cline_policy_1948517/policy_audit.ndjson lines=7 tag_hits=0 plugin_ready=1 deny=4
+  /tmp/cline_policy_2021629/policy_audit.ndjson lines=6 tag_hits=0 plugin_ready=1 deny=3
+  /tmp/cline_policy_2024119/policy_audit.ndjson lines=18 tag_hits=0 plugin_ready=1 deny=4
+  /tmp/cline_policy_2025844/policy_audit.ndjson lines=27 tag_hits=0 plugin_ready=1 deny=6
+  /tmp/cline_policy_2027286/policy_audit.ndjson lines=76 tag_hits=0 plugin_ready=1 deny=12
+  /tmp/cline_policy_2036346/policy_audit.ndjson lines=33 tag_hits=0 plugin_ready=1 deny=10
+  /tmp/cline_policy_2052704/policy_audit.ndjson lines=16 tag_hits=0 plugin_ready=1 deny=3
+  /tmp/cline_policy_2087708/policy_audit.ndjson lines=1 tag_hits=0 plugin_ready=1 deny=0
+  /tmp/cline_policy_2103440/policy_audit.ndjson lines=8 tag_hits=0 plugin_ready=1 deny=4
+  /tmp/cline_policy_2105336/policy_audit.ndjson lines=7 tag_hits=0 plugin_ready=1 deny=3
+  /tmp/cline_policy_2119468/policy_audit.ndjson lines=6 tag_hits=0 plugin_ready=1 deny=3
+  /tmp/cline_policy_2125888/policy_audit.ndjson lines=1 tag_hits=0 plugin_ready=1 deny=0
+  /tmp/cline_policy_2131696/policy_audit.ndjson lines=28 tag_hits=0 plugin_ready=1 deny=6
+  /tmp/cline_policy_2141064/policy_audit.ndjson lines=48 tag_hits=0 plugin_ready=1 deny=7
+  /tmp/cline_policy_2142532/policy_audit.ndjson lines=55 tag_hits=0 plugin_ready=1 deny=5
+  /tmp/cline_policy_2144411/policy_audit.ndjson lines=19 tag_hits=0 plugin_ready=1 deny=3
+  /tmp/cline_policy_2158922/policy_audit.ndjson lines=9 tag_hits=0 plugin_ready=1 deny=3
+  /tmp/cline_policy_2164460/policy_audit.ndjson lines=19 tag_hits=0 plugin_ready=1 deny=4
+  /tmp/cline_policy_2168913/policy_audit.ndjson lines=84 tag_hits=0 plugin_ready=1 deny=7
+  /tmp/cline_policy_2172308/policy_audit.ndjson lines=66 tag_hits=0 plugin_ready=1 deny=3
+  /tmp/cline_policy_2173875/policy_audit.ndjson lines=45 tag_hits=0 plugin_ready=1 deny=5
+  /tmp/cline_policy_2174429/policy_audit.ndjson lines=8 tag_hits=0 plugin_ready=1 deny=4
+  /tmp/cline_policy_2187896/policy_audit.ndjson lines=5 tag_hits=0 plugin_ready=1 deny=2
+  /tmp/cline_policy_2189889/policy_audit.ndjson lines=6 tag_hits=0 plugin_ready=1 deny=3
+  /tmp/cline_policy_219647/policy_audit.ndjson lines=47 tag_hits=0 plugin_ready=1 deny=9
+  /tmp/cline_policy_2201809/policy_audit.ndjson lines=26 tag_hits=0 plugin_ready=1 deny=7
+  /tmp/cline_policy_2201950/policy_audit.ndjson lines=10 tag_hits=0 plugin_ready=1 deny=1
+  /tmp/cline_policy_2211488/policy_audit.ndjson lines=9 tag_hits=0 plugin_ready=1 deny=3
+  /tmp/cline_policy_2212871/policy_audit.ndjson lines=11 tag_hits=0 plugin_ready=1 deny=3
+  /tmp/cline_policy_2235460/policy_audit.ndjson lines=10 tag_hits=0 plugin_ready=1 deny=5
+  /tmp/cline_policy_2244228/policy_audit.ndjson lines=187 tag_hits=0 plugin_ready=1 deny=8
+  /tmp/cline_policy_2248679/policy_audit.ndjson lines=144 tag_hits=0 plugin_ready=1 deny=13
+  /tmp/cline_policy_2265900/policy_audit.ndjson lines=105 tag_hits=0 plugin_ready=1 deny=8
+  /tmp/cline_policy_2282178/policy_audit.ndjson lines=8 tag_hits=0 plugin_ready=1 deny=3
+  /tmp/cline_policy_2283043/policy_audit.ndjson lines=17 tag_hits=0 plugin_ready=1 deny=6
+  /tmp/cline_policy_22858/policy_audit.ndjson lines=47 tag_hits=0 plugin_ready=1 deny=11
+  /tmp/cline_policy_2290589/policy_audit.ndjson lines=44 tag_hits=0 plugin_ready=1 deny=8
+  /tmp/cline_policy_2293565/policy_audit.ndjson lines=111 tag_hits=0 plugin_ready=1 deny=10
+  /tmp/cline_policy_2319350/policy_audit.ndjson lines=22 tag_hits=0 plugin_ready=1 deny=5
+  /tmp/cline_policy_232384/policy_audit.ndjson lines=1 tag_hits=0 plugin_ready=1 deny=0
+  /tmp/cline_policy_2351851/policy_audit.ndjson lines=29 tag_hits=0 plugin_ready=1 deny=4
+  /tmp/cline_policy_2354963/policy_audit.ndjson lines=90 tag_hits=0 plugin_ready=1 deny=5
+  /tmp/cline_policy_238587/policy_audit.ndjson lines=1 tag_hits=0 plugin_ready=1 deny=0
+  /tmp/cline_policy_2388863/policy_audit.ndjson lines=14 tag_hits=0 plugin_ready=1 deny=5
+  /tmp/cline_policy_24023/policy_audit.ndjson lines=9 tag_hits=0 plugin_ready=1 deny=3
+  /tmp/cline_policy_2404963/policy_audit.ndjson lines=1 tag_hits=0 plugin_ready=1 deny=0
+  /tmp/cline_policy_2434376/policy_audit.ndjson lines=9 tag_hits=0 plugin_ready=1 deny=3
+  /tmp/cline_policy_2445638/policy_audit.ndjson lines=43 tag_hits=0 plugin_ready=1 deny=10
+  /tmp/cline_policy_2467368/policy_audit.ndjson lines=108 tag_hits=0 plugin_ready=1 deny=9
+  /tmp/cline_policy_2468032/policy_audit.ndjson lines=21 tag_hits=0 plugin_ready=1 deny=8
+  /tmp/cline_policy_2477212/policy_audit.ndjson lines=51 tag_hits=0 plugin_ready=1 deny=6
+  /tmp/cline_policy_2515739/policy_audit.ndjson lines=63 tag_hits=0 plugin_ready=1 deny=5
+  /tmp/cline_policy_2516953/policy_audit.ndjson lines=7 tag_hits=0 plugin_ready=1 deny=3
+  /tmp/cline_policy_2526702/policy_audit.ndjson lines=18 tag_hits=0 plugin_ready=1 deny=3
+  /tmp/cline_policy_2544849/policy_audit.ndjson lines=76 tag_hits=0 plugin_ready=1 deny=4
+  /tmp/cline_policy_2547678/policy_audit.ndjson lines=12 tag_hits=0 plugin_ready=1 deny=4
+  /tmp/cline_policy_2547873/policy_audit.ndjson lines=10 tag_hits=0 plugin_ready=1 deny=3
+  /tmp/cline_policy_2563336/policy_audit.ndjson lines=103 tag_hits=0 plugin_ready=1 deny=5
+  /tmp/cline_policy_2589245/policy_audit.ndjson lines=5 tag_hits=0 plugin_ready=1 deny=2
+  /tmp/cline_policy_2591574/policy_audit.ndjson lines=34 tag_hits=0 plugin_ready=1 deny=4
+  /tmp/cline_policy_2599532/policy_audit.ndjson lines=54 tag_hits=0 plugin_ready=1 deny=10
+  /tmp/cline_policy_26241/policy_audit.ndjson lines=1 tag_hits=0 plugin_ready=1 deny=0
+  /tmp/cline_policy_2641252/policy_audit.ndjson lines=59 tag_hits=0 plugin_ready=1 deny=11
+  /tmp/cline_policy_2661901/policy_audit.ndjson lines=20 tag_hits=0 plugin_ready=1 deny=6
+  /tmp/cline_policy_2664982/policy_audit.ndjson lines=54 tag_hits=0 plugin_ready=1 deny=5
+  /tmp/cline_policy_2700356/policy_audit.ndjson lines=1 tag_hits=0 plugin_ready=1 deny=0
+  /tmp/cline_policy_2715059/policy_audit.ndjson lines=5 tag_hits=0 plugin_ready=1 deny=3
+  /tmp/cline_policy_2717789/policy_audit.ndjson lines=42 tag_hits=0 plugin_ready=1 deny=4
+  /tmp/cline_policy_2720017/policy_audit.ndjson lines=8 tag_hits=0 plugin_ready=1 deny=3
+  /tmp/cline_policy_2732676/policy_audit.ndjson lines=94 tag_hits=0 plugin_ready=1 deny=15
+  /tmp/cline_policy_2749653/policy_audit.ndjson lines=9 tag_hits=0 plugin_ready=1 deny=4
+  /tmp/cline_policy_2749922/policy_audit.ndjson lines=30 tag_hits=0 plugin_ready=1 deny=4
+  /tmp/cline_policy_2762184/policy_audit.ndjson lines=10 tag_hits=0 plugin_ready=1 deny=1
+  /tmp/cline_policy_2786692/policy_audit.ndjson lines=11 tag_hits=0 plugin_ready=1 deny=5
+  /tmp/cline_policy_2794910/policy_audit.ndjson lines=26 tag_hits=0 plugin_ready=1 deny=6
+  /tmp/cline_policy_2807021/policy_audit.ndjson lines=15 tag_hits=0 plugin_ready=1 deny=6
+  /tmp/cline_policy_2840642/policy_audit.ndjson lines=5 tag_hits=0 plugin_ready=1 deny=4
+  /tmp/cline_policy_284295/policy_audit.ndjson lines=23 tag_hits=0 plugin_ready=1 deny=5
+  /tmp/cline_policy_2858621/policy_audit.ndjson lines=78 tag_hits=0 plugin_ready=1 deny=5
+  /tmp/cline_policy_2864797/policy_audit.ndjson lines=8 tag_hits=0 plugin_ready=1 deny=2
+  /tmp/cline_policy_2866327/policy_audit.ndjson lines=86 tag_hits=0 plugin_ready=1 deny=3
+  /tmp/cline_policy_287379/policy_audit.ndjson lines=11 tag_hits=0 plugin_ready=1 deny=5
+  /tmp/cline_policy_2892258/policy_audit.ndjson lines=88 tag_hits=0 plugin_ready=1 deny=10
+  /tmp/cline_policy_290407/policy_audit.ndjson lines=5 tag_hits=0 plugin_ready=1 deny=3
+  /tmp/cline_policy_2919759/policy_audit.ndjson lines=102 tag_hits=0 plugin_ready=1 deny=10
+  /tmp/cline_policy_2921468/policy_audit.ndjson lines=48 tag_hits=0 plugin_ready=1 deny=8
+  /tmp/cline_policy_2936063/policy_audit.ndjson lines=61 tag_hits=0 plugin_ready=1 deny=11
+  /tmp/cline_policy_2944847/policy_audit.ndjson lines=84 tag_hits=0 plugin_ready=1 deny=13
+  /tmp/cline_policy_2949248/policy_audit.ndjson lines=157 tag_hits=0 plugin_ready=1 deny=27
+  /tmp/cline_policy_2949522/policy_audit.ndjson lines=1 tag_hits=0 plugin_ready=1 deny=0
+  /tmp/cline_policy_2950155/policy_audit.ndjson lines=1 tag_hits=0 plugin_ready=1 deny=0
+  /tmp/cline_policy_2960134/policy_audit.ndjson lines=19 tag_hits=0 plugin_ready=1 deny=5
+  /tmp/cline_policy_2963599/policy_audit.ndjson lines=1 tag_hits=0 plugin_ready=1 deny=0
+  /tmp/cline_policy_2964376/policy_audit.ndjson lines=1 tag_hits=0 plugin_ready=1 deny=0
+  /tmp/cline_policy_2977501/policy_audit.ndjson lines=1 tag_hits=0 plugin_ready=1 deny=0
+  /tmp/cline_policy_2977572/policy_audit.ndjson lines=1 tag_hits=0 plugin_ready=1 deny=0
+  /tmp/cline_policy_2980079/policy_audit.ndjson lines=1 tag_hits=0 plugin_ready=1 deny=0
+  /tmp/cline_policy_2986112/policy_audit.ndjson lines=6 tag_hits=0 plugin_ready=1 deny=3
+  /tmp/cline_policy_2991842/policy_audit.ndjson lines=16 tag_hits=0 plugin_ready=1 deny=6
+  /tmp/cline_policy_2994159/policy_audit.ndjson lines=1 tag_hits=0 plugin_ready=1 deny=0
+  /tmp/cline_policy_2996667/policy_audit.ndjson lines=1 tag_hits=0 plugin_ready=1 deny=0
+  /tmp/cline_policy_3005901/policy_audit.ndjson lines=1 tag_hits=0 plugin_ready=1 deny=0
+  /tmp/cline_policy_3010906/policy_audit.ndjson lines=1 tag_hits=0 plugin_ready=1 deny=0
+  /tmp/cline_policy_3018443/policy_audit.ndjson lines=1 tag_hits=0 plugin_ready=1 deny=0
+  /tmp/cline_policy_3020548/policy_audit.ndjson lines=11 tag_hits=0 plugin_ready=1 deny=4
+  /tmp/cline_policy_3020549/policy_audit.ndjson lines=9 tag_hits=0 plugin_ready=1 deny=3
+  /tmp/cline_policy_3024551/policy_audit.ndjson lines=1 tag_hits=0 plugin_ready=1 deny=0
+  /tmp/cline_policy_3027444/policy_audit.ndjson lines=1 tag_hits=0 plugin_ready=1 deny=0
+  /tmp/cline_policy_303585/policy_audit.ndjson lines=13 tag_hits=0 plugin_ready=1 deny=4
+  /tmp/cline_policy_3036804/policy_audit.ndjson lines=88 tag_hits=0 plugin_ready=1 deny=8
+  /tmp/cline_policy_3038289/policy_audit.ndjson lines=1 tag_hits=0 plugin_ready=1 deny=0
+  /tmp/cline_policy_3039962/policy_audit.ndjson lines=1 tag_hits=0 plugin_ready=1 deny=0
+  /tmp/cline_policy_3040126/policy_audit.ndjson lines=1 tag_hits=0 plugin_ready=1 deny=0
+  /tmp/cline_policy_3049560/policy_audit.ndjson lines=1 tag_hits=0 plugin_ready=1 deny=0
+  /tmp/cline_policy_3053980/policy_audit.ndjson lines=1 tag_hits=0 plugin_ready=1 deny=0
+  /tmp/cline_policy_3063390/policy_audit.ndjson lines=1 tag_hits=0 plugin_ready=1 deny=0
+  /tmp/cline_policy_3071264/policy_audit.ndjson lines=1 tag_hits=0 plugin_ready=1 deny=0
+  /tmp/cline_policy_3078612/policy_audit.ndjson lines=26 tag_hits=0 plugin_ready=1 deny=5
+  /tmp/cline_policy_3085673/policy_audit.ndjson lines=1 tag_hits=0 plugin_ready=1 deny=0
+  /tmp/cline_policy_3091000/policy_audit.ndjson lines=1 tag_hits=0 plugin_ready=1 deny=0
+  /tmp/cline_policy_3098325/policy_audit.ndjson lines=1 tag_hits=0 plugin_ready=1 deny=0
+  /tmp/cline_policy_3100487/policy_audit.ndjson lines=4 tag_hits=0 plugin_ready=1 deny=3
+  /tmp/cline_policy_3104875/policy_audit.ndjson lines=1 tag_hits=0 plugin_ready=1 deny=0
+  /tmp/cline_policy_3107971/policy_audit.ndjson lines=1 tag_hits=0 plugin_ready=1 deny=0
+  /tmp/cline_policy_3118927/policy_audit.ndjson lines=1 tag_hits=0 plugin_ready=1 deny=0
+  /tmp/cline_policy_3126521/policy_audit.ndjson lines=1 tag_hits=0 plugin_ready=1 deny=0
+  /tmp/cline_policy_3134528/policy_audit.ndjson lines=1 tag_hits=0 plugin_ready=1 deny=0
+  /tmp/cline_policy_31
+[baize-relay] ⚠️ 输出超长，已截断到 20000 字符
+```
