@@ -1,16 +1,22 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
-<!-- HEALTH: 2026-12-11 22:08: wake1475 空闲巡检。6×500 predict(1211_doubao6x500) 健康运行 ~334min：done arm0-5=137/96/308/322/321/99(合计1283/3000)、ERROR=0、429=0、predict 17 进程存活、gw_proxy×6 UP。无新令(inbox 最新 RUN 325-339 均 pretrain/posttrain/data 线)。WAITING:1。 -->
+<!-- HEALTH: 2026-12-11 22:11: wake1476 空闲巡检。6×500 predict(1211_doubao6x500) 健康运行 ~337min：done arm0-5=143/97/309/323/323/99(合计1294/3000)、ERROR=0、429=0、predict 19 进程存活。无新令(inbox 最新 RUN 343 均 pretrain/posttrain/data/vision 线)。WAITING:1。 -->
 <!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 修复前 policy 引擎未加载(轴1)、arm8 误带 policy(轴2)。run3/run1/run2 policy 结论作废已加 INVALID 水印。RCA: reports/report_harness_policy_config_rca_zh.html（B1-B5 VERIFIED；B6 追溯式 PARTIAL） -->
 ```
 PHASE:        Phase 8 · 10臂→6臂 重启评测（run_tag=1211_doubao6x500 · 2026-12-11 用户令）
    已完成:       停 10×500(终值~2389/5000 归档) · 新增 6x500 脚本(commit 1e1bee33a6) · run_tag 加日期前缀 1211_doubao6x500(commit 983e6cd38c) · 旧 doubao6x500 产物归档 · canary 复验 PASS · 放 6×500 全量
-      当前动作:     wake1475 22:08: 空闲巡检，6×500 predict 健康运行 ~334min（done arm0-5=137/96/308/322/321/99=1283/3000，0 ERROR，0 429）。
+      当前动作:     wake1476 22:11: 空闲巡检，6×500 predict 健康运行 ~337min（done arm0-5=143/97/309/323/323/99=1294/3000，0 ERROR，0 429）。
      下一步:      巡检 predict 进度/429/ERROR；收口后 eval_doubao_6x500.sh + gen_report_6way + archive_traces_by_runtag.py 打包 trace。
    阻塞:         无
    ERROR_COUNT:  0
 ```
+
+## wake1476 22:11 · 空闲巡检（无新令，6×500 predict 运行中）
+
+- 只读复核：inbox 最新 RUN_ID 343（12-06，pretrain/data/posttrain/vision 线，均 DONE/SKIP），无 harness 新令；任务书最新 = run_tag 带日期前缀 + 10臂→6臂（均已执行）。git fetch+merge 后 HEAD==origin/main（`448e9e6f52` pretrain heartbeat，无本线文件待提交；`M MEMORY_PRETRAIN_2B.md` 为 pretrain 线在途、`m` 为 swebench 仓库 submodule 残留、`??` 均为别线/intern 残留）。无新令。
+- **6×500 predict（1211_doubao6x500）健康运行 ~337min**：done/500：arm0-5 = **143/97/309/323/323/99**（合计 **1294/3000**；arm0-4 目录 `predictions_ablate_<i>_1211_doubao6x500`、arm5=qiming 目录 `predictions_ablate_arm5_1211_doubao6x500`，qiming session 目录 `qiming_arm5_sessions_1211_doubao6x500`）。ERROR=0（`grep -rl '"status":"error"'`=0）、429=0（`grep -rl '"429"'`=0）。predict 19 进程存活（run_single + run_qiming_predict + run_verified_full）。arm1（无 policy zhulong medium，含 spawn_agent）与 arm5（qiming）仍最慢（97/99），与历史一致非 bug。磁盘 `/nas_inference` 28T 可用。
+- 无待办。WAITING:1（predict 运行中）。
 
 ## wake1475 22:08 · 空闲巡检（无新令，6×500 predict 运行中）
 
