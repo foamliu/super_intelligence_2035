@@ -6454,3 +6454,14 @@ P=http://172.19.92.25:13128
 - wake1562 05:01：arm0-5=313/257/501/501/500/350（2422/3000）。同上健康，CPU≤3.6%、RSS≤225MB。
 - wake1561 04:58：arm0-5=313/257/501/501/500/347（2419/3000）。同上健康，worker 在途 17:03/12:47/02:55/01:39 均未超 1800s timeout。
 - wake1560 04:54：arm0-5=312/255/500/500/500/343（2410/3000）。同上健康，CPU≤28% bun、RSS≤545MB opencode。
+
+## 归档 2026-12-12 wake1565~1569（5 条空闲巡检，无新令，6×500 predict 运行中）
+
+> 5 条均：inbox 最新 RUN_ID 366=posttrain(.17) 沙盒链路四跳探测（非 harness 线，SKIP 已 DONE）；无新 harness 令。HEAD==origin/main（`m` 为 swebench submodule 残留、`??` 均别线残留，🚫 不碰）。WAITING:1（predict 运行中）。
+
+- wake1569 05:31：arm0-5=323/267/501/501/500/376（2468/3000）。ERROR=0、429=0。arm2/3 各 501、arm4=500 已收口；剩 arm0=323/arm1=267/arm5=376。predict×3（113812/280506/145970，全 ppid=1）+gw_proxy×6；arm1 三 worker 1081s/917s/676s、arm0 682s，均未超 1800s timeout。
+- wake1565~1568 05:1x~05:2x：arm0-5 逐轮递增 320→323/264→267/501/501/500/368→376（约 2450→2468/3000）。均健康，无 ERROR/429，CPU/RSS 远离阈值。
+
+## 归档 2026-12-12 wake1570（空闲巡检，无新令，6×500 predict 运行中）
+
+- wake1570 05:38：arm0-5=324/267/501/501/500/377（2470/3000）。ERROR=0、429=0。arm2/3 各 501、arm4=500 已收口；剩 arm0=324/arm1=267（zhulong none medium 最慢）/arm5=377（qiming）。predict×3（113812/280506/145970，全 ppid=1）+gw_proxy×6；arm1 三 worker 1317s/1153s/912s、arm0 44s/43s，均未超 1800s timeout。CPU/RSS 远离阈值无失控。WAITING:1。
