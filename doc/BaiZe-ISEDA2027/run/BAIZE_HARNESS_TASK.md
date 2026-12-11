@@ -1,5 +1,37 @@
 # BAIZE_HARNESS_TASK.md
-### 🔴 用户令（2026-12-11 · **最新**）· **trace 必须隔离可回溯 + 报告带归档信息节 → 改脚本提交推送后重跑**
+### 🔴 用户令（2026-12-11 · **最新**）· **抽样核验 trace：policy 修复 + thinking/compaction 配置是否真生效**
+
+> **用户原话**：「安排 harness 找到 trace，抽样核验 'policy 引擎错配问题' 是否真的修复了，其它配置比如 low/medium、agentic/basic 是否真的生效。让他细致的核对，不要再犯低级错误，让我丢脸。」
+
+**背景（为什么必须做）**：上次 policy 配置错误（arm4-7 想开 policy 却只设了 `CLINE_AGENT_POLICY_PATH` 而没设 `CLINE_REQUIRED_PLUGINS`，plugin 从未加载）导致 9 臂 policy 维度标签全反、结论作废。这次必须**从落盘 trace 抽样核验**，不能只看「配置声明」或「audit 计数」，要看「实际行为」。
+
+**核验方法（从 trace 反证，不是看脚本/配置）**：
+
+**A. policy 修复核验（arm4-7 应开，arm0-3/8 应关）**：
+1. 从 `/nas_inference/app.e0031982/harness_traces/cline_data_ablate_<arm>_doubao10x500/<harness>__<iid>/sessions/*.messages.json` 抽 3-5 个 case。
+2. **arm4-7（policy 臂）**：trace 里模型调用的工具应是 `run_approved_command`（policy 引擎注册的白名单工具），**绝不能出现裸 `run_commands`**；且 `/tmp/zhulong_policy_*/policy_audit.ndjson` 里该 session 有 `plugin.ready` + `run_commands` 的 deny 记录。两者都要有，缺一即 FAIL。
+3. **arm8（cline-patched，应无 policy）**：trace 里正常用 `run_commands`/`execute_command` 等原生工具（不被 policy 拦），且 `/tmp/cline_policy_*/policy_audit.ndjson` 里 **无** 该 session 记录（按 `ablate_8_doubao10x500` 的 sessionId 过滤，忽略 Dec5-10 历史残留）。
+4. **arm0-3（zhulong 无 policy）**：同样不产生 policy audit、trace 里正常用原生工具。
+
+**B. thinking low/medium 核验（arm0/2/4/6=low，arm1/3/5/7=medium）**：
+1. 抽 low 臂 vs medium 臂各 1-2 个 case 的 trace。
+2. 看模型请求里 `reasoning_effort` / `thinking` 字段、或 trace 里的 reasoning 内容长度/是否出现。判据：medium 臂应比 low 臂有更明确的 thinking 参数或更长的 reasoning 输出。**若两边 trace 看不出任何 thinking 差异 = 配置没生效 = FAIL**。
+3. 也可从 provider 请求体里 `reasoning` 相关字段核对（若 trace 记录了请求参数）。
+
+**C. compaction basic/agentic 核验（arm0/1/4/5=basic，arm2/3/6/7=agentic）**：
+1. 抽 basic 臂 vs agentic 臂各 1-2 个 case。
+2. agentic 臂的 trace 应出现**子 agent 会话**（`agent_*.messages.json`，代表 spawn subagent/compaction 行为），basic 臂通常无或极少子 agent。判据：agentic 臂的子 agent 文件数应 > basic 臂。**若 basic/agentic 两边子 agent 数无差异 = 配置没生效 = FAIL**。
+
+**D. 交付判据**：
+- 每项给 `OK` / `FAIL`，附**证据三件套**：trace 文件路径 + 具体字段/行号 + 一句结论。
+- 任一 FAIL：定位是脚本 bug 还是 runtime 漂移，**如实报，不粉饰**，并提出修复 + 是否需重跑。
+- 输出核验报告（可追加到 MEMORY 或单独 HTML），数字全部可追到落盘 trace 文件。
+
+**WAITING: 0（立即执行）**。只读抽样核验，🚫 不打断正在跑的 predict。
+
+---
+
+### 🔴 用户令（2026-12-11 · **次新**）· **trace 必须隔离可回溯 + 报告带归档信息节 → 改脚本提交推送后重跑**
 
 > **用户原话**：「每个实验都有【归档信息】节，给出打包的 trace 供深入分析。为了给出这个报告，trace 必须隔离能够回溯。安排 harness 按此修改脚本，提交&推送，然后重跑。」
 
