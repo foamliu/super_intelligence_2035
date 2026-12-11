@@ -9,7 +9,8 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
-**本轮快照**：累计 **800** 条（**r399 · 2026-12-11 21:0x +3 → 800**（承接 r398 的 #795–#797 = 797；B 轨补「电荷泵锁相环 PLL / 半导体存储器 ECC 综述 / 脉动阵列架构」三处真空白，均非 arXiv、OpenAlex + S2 + Crossref 三源被引 + DOI，条目级查重 0 命中）：Charge-Pump Phase-Lock Loops〔Gardner〕`10.1109/tcom.1980.1094619`（**1001**/S2 904/CR700，IEEE Trans. Commun. 28(11):1849–1858，1980；三态鉴相器 + 电荷泵把定时逻辑转换为模拟控制量，现代电荷泵 PLL 奠基，≥500，designflow/harness/zhulong/data）/ Error-Correcting Codes for Semiconductor Memory Applications: A State-of-the-Art Review〔Chen-Hsiao〕`10.1147/rd.282.0124`（**593**/S2 616/CR452，IBM J. Res. Dev. 28(2):124–134，1984，IBM；四类存储器 ECC + 常用数据长度校验位数 + 纠检实现 + 软错误（α 粒子）纠错扩展，≥500，data/designflow/harness/zhulong）/ Why Systolic Architectures?〔Kung〕`10.1109/mc.1982.1653825`（**2515**/S2 2456/CR1840，Computer 15(1):37–46，1982，CMU；每访存多次计算 + 规则流水数据流，脉动阵列/TPU 矩阵乘法单元的思想源头，≥500，pretrain/vision/harness/data/zhulong）；本轮归属：designflow +3 · harness +3 · zhulong +3 · data +3 · pretrain +1 · vision +1 · posttrain/SLM 各 +0）
+**本轮快照**：累计 **809** 条（**r402 · 2026-12-12 06:0x +3 → 809**（承接 r401 的 #804–#806 = 806；B 轨补「硬件安全」三处真空白，均非 arXiv、OpenAlex + S2 + Crossref 三源被引 + DOI，条目级查重 0 命中）：Differential Power Analysis〔Kocher-Jaffe-Jun〕`10.1007/3-540-48405-1_25`（**7831**/CR4570/S2 19〔S2 低引重复条目，已标注〕，CRYPTO '99 LNCS pp.388–397；功耗差分统计恢复密钥，DPA/CPA 侧信道攻击奠基，≥500，designflow/data/harness/zhulong）/ A Survey of Hardware Trojan Taxonomy and Detection〔Tehranipoor-Koushanfar〕`10.1109/mdt.2010.7`（**1561**/S2 1412/CR1193，IEEE D&T 27(1):10–25，2010，UConn；触发/载荷/插入阶段分类 + 侧信道/逻辑/逆向检测综述，供应链可信权威，≥500，designflow/harness/data/zhulong）/ Physical Unclonable Functions for Device Authentication and Secret Key Generation〔Suh-Devadas〕`10.1145/1278480.1278484`（**2262**/S2 2645/CR744，DAC '07 pp.9–14，2007，Cornell/MIT；Arbiter PUF 不持久存密钥、上电重建，硬件信任根奠基，≥500，designflow/harness/data/zhulong）；本轮归属：designflow +3 · harness +3 · data +3 · zhulong +3 · pretrain/posttrain/vision/SLM 各 +0）
+**本轮快照（前一）**：累计 **800** 条（**r399 · 2026-12-11 21:0x +3 → 800**（承接 r398 的 #795–#797 = 797；B 轨补「电荷泵锁相环 PLL / 半导体存储器 ECC 综述 / 脉动阵列架构」三处真空白，均非 arXiv、OpenAlex + S2 + Crossref 三源被引 + DOI，条目级查重 0 命中）：Charge-Pump Phase-Lock Loops〔Gardner〕`10.1109/tcom.1980.1094619`（**1001**/S2 904/CR700，IEEE Trans. Commun. 28(11):1849–1858，1980；三态鉴相器 + 电荷泵把定时逻辑转换为模拟控制量，现代电荷泵 PLL 奠基，≥500，designflow/harness/zhulong/data）/ Error-Correcting Codes for Semiconductor Memory Applications: A State-of-the-Art Review〔Chen-Hsiao〕`10.1147/rd.282.0124`（**593**/S2 616/CR452，IBM J. Res. Dev. 28(2):124–134，1984，IBM；四类存储器 ECC + 常用数据长度校验位数 + 纠检实现 + 软错误（α 粒子）纠错扩展，≥500，data/designflow/harness/zhulong）/ Why Systolic Architectures?〔Kung〕`10.1109/mc.1982.1653825`（**2515**/S2 2456/CR1840，Computer 15(1):37–46，1982，CMU；每访存多次计算 + 规则流水数据流，脉动阵列/TPU 矩阵乘法单元的思想源头，≥500，pretrain/vision/harness/data/zhulong）；本轮归属：designflow +3 · harness +3 · zhulong +3 · data +3 · pretrain +1 · vision +1 · posttrain/SLM 各 +0）
 **本轮快照（前一）**：累计 **794** 条（**r397 · 2026-12-11 15:0x +3 → 794**（承接 r396 的 #789–#791 = 791；B 轨补「mm-wave CMOS 设计 / 图形依赖 CMP 建模 / 软错误与工艺缩放」三处真空白，均非 arXiv、OpenAlex + S2 + Crossref 三源被引 + DOI，条目级查重 0 命中）：Millimeter-wave CMOS design〔Doan-Emami-Niknejad-Brodersen〕`10.1109/jssc.2004.837251`（**793**/S2 776，IEEE JSSC 40(1):144–155，2005，UC Berkeley；130-nm 器件寄生 → 优化 layout 峰值 f_max 135 GHz + Q_L 作为传输线指标 + CPW 优于微带 + 40/60 GHz 放大器实测，RF/mm-wave 设计奠基，≥500，designflow/data/harness/zhulong）/ Rapid characterization and modeling of pattern-dependent variation in CMP〔Stine-Ouma-Divecha-Boning et al.〕`10.1109/66.661292`（**152**/S2 145，IEEE TSM 11(1):129–140，1998，MIT/Sandia/HP；测试掩模 + 图形密度/pitch/周长-面积比建模 ILD 厚度变化，pattern density 主导，<500 按开创范式/方法论常青收，designflow/data/harness/zhulong）/ Soft Errors in Advanced Computer Systems〔Baumann〕`10.1109/mdt.2005.69`（**983**/S2 949，IEEE D&T 22(3):258–266，2005，TI；地面辐射软错误 + 工艺缩放对 memory/logic SER 影响，应用相关，≥500，data/designflow/harness/zhulong）；本轮归属：designflow +3 · data +3 · harness +3 · zhulong +3 · pretrain/posttrain/vision/SLM 各 +0）
 **本轮快照（前一）**：累计 **791** 条（**r396 · 2026-12-11 12:0x +3 → 791**（承接 r395 的 #786–#788 = 788；B 轨补「混合信号衬底耦合 / 低功耗测试 / TSV 电学建模」三处真空白，均非 arXiv、OpenAlex + Crossref 双源被引 + DOI（substrate coupling 的 S2 `404` ⇒ 记「S2 未查」，该条只用 OA+CR），条目级查重 0 命中）：Modeling and analysis of substrate coupling in integrated circuits〔Gharpurey-Meyer〕`10.1109/4.494196`（**300**/CR232，IEEE JSSC 31(3):344–353，1996；静电 Green 函数 + FFT 快速衬底耦合仿真 + layout 优化 + guard ring 效用 + 实验验证，混合信号衬底耦合建模奠基，<500 按开创范式/方法论常青收，designflow/harness/data/zhulong）/ Survey of Low-Power Testing of VLSI Circuits〔Girard〕`10.1109/mdt.2002.1003802`（**449**/S2 149/CR334，IEEE D&T 19(3):82–92，2002，LIRMM/CNRS；测试功耗上升原因与后果（峰值/平均、shift vs capture）+ 低功耗 DFT/ATPG/调度技术综述，<500 按本领域权威/方法论常青收，designflow/harness/zhulong/data）/ Electrical Modeling and Characterization of Through Silicon via for Three-Dimensional ICs〔Katti-Stucchi-De Meyer-Dehaene〕`10.1109/ted.2009.2034508`（**623**/S2 609/CR525，IEEE TED 57(1):256–262，2010（OA 记 2009 在线年），IMEC；TSV 的 RLC 建模为几何/材料参数函数 + Raphael/Sdevice/实测验证 + 简化集总模型，3-D/TSV 电学建模代表作，≥500，designflow/data/harness/zhulong）；本轮归属：designflow +3 · harness +3 · zhulong +3 · data +3 · pretrain/posttrain/vision/SLM 各 +0）
 **本轮快照（前一）**：累计 **788** 条（**r395 · 2026-12-11 09:0x +3 → 788**（承接 r394 的 #783–#785 = 785；B 轨补「MOS 开关级仿真 switch-level / TCAD 工艺仿真 SUPREM III / EUV LPP 光源」三处真空白，均非 arXiv、OpenAlex + S2 + Crossref 三源被引 + DOI，条目级查重 0 命中）：A Switch-Level Model and Simulator for MOS Digital Systems〔Bryant〕`10.1109/tc.1984.1676408`（406/406/282，IEEE TC 1984，CMU；节点 0/1/X + 晶体管 open/closed/indeterminate，ratioed/precharged/pass transistor/charge sharing/sneak path，switch-level 仿真奠基，<500 按开创范式收）/ VLSI Process modeling—SUPREM III〔Ho-Plummer-Hansen-Dutton〕`10.1109/t-ed.1983.21322`（250/211/176，IEEE TED 1983，Stanford；多层结构 + 扩散/氧化/离子注入模型，TCAD 工艺仿真标志，<500 按本领域权威收）/ Light sources for HVM EUV lithography〔Fomenkov et al.〕`10.1515/aot-2017-0029`（209/155/181，Advanced Optical Technologies 2017，ASML/Cymer；二代 LPP 光源 + 功率/剂量稳定性/etendue/光谱/寿命 + 功率 scaling，<500 按本领域权威收）；本轮归属：designflow +2 · harness +2 · data +4 · zhulong +0 · pretrain/posttrain/vision/SLM 各 +0）
@@ -13264,3 +13265,48 @@
 | 与我们工作的关系 | <b>data（主）/ designflow / zhulong / harness</b>：非易失存储（NAND Flash、eFlash、存内计算）的器件基础；与 DRAM（易失、需刷新）形成存储体系对照。<b>动作</b>：① 讲存储分级/持久性时须区分<b>浮栅非易失</b>与<b>DRAM 电容易失</b>的机理差异，不可混谈保持时间来源；② 造「存储器件/可靠性」题时须给<b>编程/擦除电压、保持时间、耐久（P/E cycles）</b>，否则不可比；③ 与已收 DRAM 保持时间、半导体 ECC、软错误、3-D 集成合成「易失 DRAM → 非易失浮栅 → 存储体系可靠性」轴。 |
 | 首次收录 | **2026-12-12**（r401 · 03:0x） |
 | 核验状态 | OpenAlex **`200`**（527）+ Crossref **`200`**（370；46(6):1288–1295；作者 D. Kahng / S. M. Sze）+ DOI `10.1002/j.1538-7305.1967.tb01738.x`；无 arXiv；PDF 因 Wiley 付费墙**未取**（贡献据摘要 + 领域公认表述，未逐字核原文）；条目级查重 0 命中（tb01738 / "floating gate" 均 0；⚠️ 注意区分 Andrew B. Kahng（EDA 作者，已有档）与 Dawon Kahng，勿混淆）。 |
+
+## 807. Differential Power Analysis（侧信道攻击 · 功耗差分统计恢复密钥）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Differential Power Analysis |
+| 作者（前 3） | Paul C. Kocher · Joshua S. Jaffe · Benjamin Jun（共 **3** 位；机构 OpenAlex 未明示，Kocher 时为 **Cryptography Research**） |
+| 年份 | **1999**（CRYPTO '99，Lecture Notes in Computer Science） |
+| 会议 / 期刊 | **CRYPTO '99**（LNCS；Crossref pp.388–397） |
+| 被引数 | **7831**（OpenAlex `10.1007/3-540-48405-1_25`，查询日 **2026-12-12**；Crossref 4570 / Semantic Scholar **19**〔⚠️ 该 DOI 在 S2 关联到低引重复条目，疑条目合并异常，如实记录不作结论〕）— ≥500 |
+| arXiv / DOI | 无 arXiv（1999 年会议论文）｜DOI <https://doi.org/10.1007/3-540-48405-1_25> |
+| 一句话贡献 | 利用密码设备在运算不同密钥/数据时**功耗泄露的微小差异**，对大量随机明文做**统计差分分析**即可恢复密钥；把功耗侧信道从「单迹观察」变成可量化的统计分析，奠定 **DPA / CPA 侧信道攻击**范式，是后续所有掩码/隐藏防护与泄漏评估（TVLA 等）的起点。 |
+| 与我们工作的关系 | **designflow（主 · 安全感知综合 / DFT 的侧信道防线与判分）/ data（次 · 安全语料）/ harness（次 · 泄漏评估口径）/ zhulong（次 · 安全轴消融）**。<b>动作</b>：① 安全相关题判分须固定**旁路模型（假设/泄漏函数/测量噪声/迹数）**，🚫 只看「有没有 countermeasure」；② 「掩码 / 隐藏 / 恒定功耗」等防护须给**攻击成本**口径（迹数、SNR），不可只报「已加防护」；③ 与已收 #794 软错误、#799 存储器 ECC 合成「可靠性与安全」轴。 |
+| 首次收录 | **2026-12-12**（r402 · 06:0x） |
+| 核验状态 | OpenAlex **`200`**（7831）+ Crossref **`200`**（4570；pp.388–397）+ Semantic Scholar **`200`**（19；⚠️ 低引重复条目，已标注，不作结论）+ DOI `10.1007/3-540-48405-1_25`；无 arXiv；PDF 因 Springer 付费墙**未取**（贡献据 OpenAlex 标题/摘要 + 领域公认表述，未逐字核原文）；条目级查重 0 命中（Differential Power 0 / power analysis 0）。 |
+
+## 808. A Survey of Hardware Trojan Taxonomy and Detection（硬件木马 · 分类学 + 检测综述）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | A Survey of Hardware Trojan Taxonomy and Detection |
+| 作者（前 3） | Mohammad Tehranipoor · Farinaz Koushanfar（共 **2** 位；机构 **University of Connecticut**〔2010 论文时〕） |
+| 年份 | **2010**（IEEE Design & Test of Computers 27(1):10–25） |
+| 会议 / 期刊 | **IEEE Design & Test of Computers**（Crossref vol 27, iss 1, pp.10–25） |
+| 被引数 | **1561**（OpenAlex `10.1109/mdt.2010.7`，查询日 **2026-12-12**；Semantic Scholar 1412 / Crossref 1193）— ≥500 |
+| arXiv / DOI | 无 arXiv（2010 年期刊综述）｜DOI <https://doi.org/10.1109/mdt.2010.7> |
+| 一句话贡献 | 系统给出**硬件木马分类学**（触发/载荷、物理/激活特征、插入阶段）与**检测方法**综述（侧信道指纹、逻辑/功能测试、逆向/失效分析），是「供应链可信」问题的权威入口综述；其价值在于把「稀有触发 + 无侧信道足迹」这类**双通道盲区**显式标出来。 |
+| 与我们工作的关系 | **designflow（主 · 木马/后门检测题的威胁模型与判分）/ harness（次 · 检测率/假阳率口径）/ data（次 · 安全语料）/ zhulong（次 · 安全轴消融）**。<b>动作</b>：① 造「木马/后门检测」题须固定**威胁模型（插入阶段/触发条件/载荷）**与**可观测通道（侧信道/功能覆盖）**；② 报检测率须同时给**假阳率与测试成本**；③ 🚫 不许把「检测率为 0」写成「无木马」。 |
+| 首次收录 | **2026-12-12**（r402 · 06:0x） |
+| 核验状态 | OpenAlex **`200`**（1561）+ Semantic Scholar **`200`**（1412）+ Crossref **`200`**（1193；27(1):10–25）+ DOI `10.1109/mdt.2010.7`；无 arXiv；PDF 因 IEEE 付费墙**未取**（贡献据 OpenAlex 标题/摘要 + 领域公认表述，未逐字核原文）；条目级查重 0 命中（Hardware Trojan 0 / Trojan 0）。 |
+
+## 809. Physical Unclonable Functions for Device Authentication and Secret Key Generation（PUF · 硬件信任根）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Physical unclonable functions for device authentication and secret key generation |
+| 作者（前 3） | G. Edward Suh · Srinivas Devadas（共 **2** 位；机构 **Cornell University** / **Massachusetts Institute of Technology**） |
+| 年份 | **2007**（ACM/IEEE Design Automation Conference (DAC)） |
+| 会议 / 期刊 | **ACM/IEEE DAC '07**（Crossref 仅记起始页 9；proceedings pp.9–14） |
+| 被引数 | **2262**（OpenAlex `10.1145/1278480.1278484`，查询日 **2026-12-12**；Semantic Scholar 2645 / Crossref 744）— ≥500 |
+| arXiv / DOI | 无 arXiv（2007 年会议论文）｜DOI <https://doi.org/10.1145/1278480.1278484> |
+| 一句话贡献 | 提出基于芯片制造随机差异的 **PUF 电路**（如 Arbiter PUF）用于器件认证与密钥生成，密钥**不持久存储、上电重建**，奠定 PUF 作为**硬件信任根**的方向，后续衍生 helper data / fuzzy extractor / 建模攻击等研究线。 |
+| 与我们工作的关系 | **designflow（主 · PUF/认证题的指标口径与判分）/ harness（次 · 认证成功率口径）/ data（次 · 安全语料）/ zhulong（次 · 安全轴消融）**。<b>动作</b>：① PUF 题须固定**稳定性（温度/电压/老化误码率）、唯一性（片间汉明距离）、随机性**三口径；② 认证协议要报 **CRP 数量与敌手建模预算**（建模攻击）；③ 与 #807 DPA、#808 Trojan 合成「侧信道攻击 → 供应链木马 → 硬件信任根」安全轴。 |
+| 首次收录 | **2026-12-12**（r402 · 06:0x） |
+| 核验状态 | OpenAlex **`200`**（2262）+ Semantic Scholar **`200`**（2645）+ Crossref **`200`**（744；DAC '07，起始页 9）+ DOI `10.1145/1278480.1278484`；无 arXiv；PDF 因 ACM 付费墙**未取**（贡献据 OpenAlex 标题/摘要 + 领域公认表述，未逐字核原文）；条目级查重 0 命中（Physical Unclonable 0 / PUF 0）。 |

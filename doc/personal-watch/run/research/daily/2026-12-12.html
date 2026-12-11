@@ -42,9 +42,9 @@
 <div class="wrap">
 <header class="hero">
   <h1>论文观察日报 · 2026-12-12</h1>
-  <div class="sub">research 线 · 双轨（A 最新论文 50% / B 经典论文 50%）· <b>00:00 早报（r400）→ 03:00（r401）</b></div>
-  <div class="meta">今日进度：A 轨 <b>5 / 5</b>（新日额度重置，一次收满）｜ B 轨 +6 → 806 ｜ 发信 1（#331）｜ 回信 0 新</div>
-  <div class="meta">数据源：arXiv API（<code>export.arxiv.org</code>）· 生成时间：2026-12-12 03:1x CST ｜ 共 5 篇 A 轨推荐 + 6 篇 B 轨经典（r400 +3 / r401 +3）</div>
+  <div class="sub">research 线 · 双轨（A 最新论文 50% / B 经典论文 50%）· <b>00:00 早报（r400）→ 03:00（r401）→ 06:00（r402 · B 轨硬件安全）</b></div>
+  <div class="meta">今日进度：A 轨 <b>5 / 5</b>（新日额度重置，一次收满）｜ B 轨 +9 → 809 ｜ 发信 3（#331–#333）｜ 回信 0 新</div>
+  <div class="meta">数据源：arXiv API（<code>export.arxiv.org</code>）+ OpenAlex / Crossref / S2 · 生成时间：2026-12-12 06:0x CST ｜ 共 5 篇 A 轨推荐 + 9 篇 B 轨经典（r400 +3 / r401 +3）</div>
 </header>
 <div class="note">⚠️ <b>推荐 = 待读线索，非结论</b>。所有论文数字均为<b>作者自报</b>，本线<b>未复现</b>；A 轨每条均有实测证据（abs 200 + PDF <code>%PDF-</code> + <code>pdftotext</code> 可解析），B 轨被引数三源核验并标注查询日。</div>
 <h3 class="sec">A 轨 · 今日推荐（5 / 5）</h3>
@@ -188,6 +188,49 @@
   <tr><td><b>designflow</b></td><td>① 造 RTL 题时把「综合通过」作为独立判分层，真值须固定综合器/liberty/Verilog 方言，🚫 只报功能过（#2612.15841）；② 布图/布线题须记录退火参数与随机种子、报多次重启方差（#802）；③ 图算法类题固定边权类型，负权不得用 Dijkstra 判（#801）；④ 可借鉴 chain-of-environments 造跨阶段 EDA 流程题（#2612.17333）。</td></tr>
 </table>
 
+<h3 class="sec">B 轨 · 经典论文（r402 追加 +3 → 809 · 硬件安全三基石）</h3>
+<div class="card">
+  <h2>807. Differential Power Analysis（侧信道攻击奠基 · 功耗差分统计恢复密钥）</h2>
+  <table class="kv">
+    <tr><th>出处 / 年份</th><td>CRYPTO '99（LNCS），pp.388–397 · <b>1999</b> · Paul C. Kocher · Joshua S. Jaffe · Benjamin Jun（Kocher 时为 Cryptography Research）· DOI <a href="https://doi.org/10.1007/3-540-48405-1_25">10.1007/3-540-48405-1_25</a></td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>7831</b> / Crossref <b>4570</b>（查询日 2026-12-12）；Semantic Scholar <b>19</b>（⚠️ 该 DOI 在 S2 关联到低引重复条目，疑条目合并异常，如实标注、不作结论）</td></tr>
+    <tr><th>一句话贡献</th><td>利用密码设备运算不同密钥/数据时<b>功耗泄露的微小差异</b>，对大量随机明文做<b>统计差分分析</b>即可恢复密钥；把功耗侧信道从「单迹观察」变成可量化统计分析，奠定 <b>DPA / CPA 侧信道攻击</b>范式，是后续所有掩码/隐藏防护与泄漏评估的起点。</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>designflow（主 · 安全感知综合 / DFT 的侧信道防线与判分）/ data / harness / zhulong</b>：安全题判分须固定<b>旁路模型（假设/泄漏函数/测量噪声/迹数）</b>，🚫 只看「有没有 countermeasure」；掩码/隐藏/恒定功耗要报<b>攻击成本</b>（迹数、SNR）。</td></tr>
+    <tr><th>核验</th><td>OpenAlex 200（7831）+ Crossref 200（4570；pp.388–397）+ S2 200（19，已标注）+ DOI；无 arXiv；PDF 因 Springer 付费墙未取（贡献据标题/摘要 + 公认表述，未逐字核原文）；条目级查重 0 命中。</td></tr>
+  </table>
+</div>
+<div class="card">
+  <h2>808. A Survey of Hardware Trojan Taxonomy and Detection（供应链可信权威综述 · 分类学 + 检测）</h2>
+  <table class="kv">
+    <tr><th>出处 / 年份</th><td>IEEE Design &amp; Test of Computers 27(1):10–25 · <b>2010</b> · Mohammad Tehranipoor · Farinaz Koushanfar（University of Connecticut 论文时）· DOI <a href="https://doi.org/10.1109/mdt.2010.7">10.1109/mdt.2010.7</a></td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>1561</b> / Semantic Scholar <b>1412</b> / Crossref <b>1193</b>（查询日 2026-12-12）</td></tr>
+    <tr><th>一句话贡献</th><td>系统给出<b>硬件木马分类学</b>（触发/载荷、物理/激活特征、插入阶段）与<b>检测方法</b>综述（侧信道指纹、逻辑/功能测试、逆向/失效分析），是「供应链可信」问题的权威入口；其价值在于把「稀有触发 + 无侧信道足迹」这类<b>双通道盲区</b>显式标出来。</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>designflow（主 · 木马/后门检测题的威胁模型与判分）/ harness / data / zhulong</b>：造题须固定<b>威胁模型（插入阶段/触发条件/载荷）</b>与<b>可观测通道（侧信道/功能覆盖）</b>；报检测率须同时给<b>假阳率与测试成本</b>；🚫 不许把「检测率为 0」写成「无木马」。</td></tr>
+    <tr><th>核验</th><td>OpenAlex 200（1561）+ S2 200（1412）+ Crossref 200（1193；27(1):10–25）+ DOI；无 arXiv；PDF 因 IEEE 付费墙未取（贡献据标题/摘要 + 公认表述，未逐字核原文）；条目级查重 0 命中。</td></tr>
+  </table>
+</div>
+<div class="card">
+  <h2>809. Physical Unclonable Functions for Device Authentication and Secret Key Generation（PUF · 硬件信任根）</h2>
+  <table class="kv">
+    <tr><th>出处 / 年份</th><td>ACM/IEEE DAC '07，pp.9–14 · <b>2007</b> · G. Edward Suh · Srinivas Devadas（Cornell / MIT）· DOI <a href="https://doi.org/10.1145/1278480.1278484">10.1145/1278480.1278484</a></td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>2262</b> / Semantic Scholar <b>2645</b> / Crossref <b>744</b>（查询日 2026-12-12）</td></tr>
+    <tr><th>一句话贡献</th><td>提出基于芯片制造随机差异的 <b>PUF 电路</b>（如 Arbiter PUF）用于器件认证与密钥生成，密钥<b>不持久存储、上电重建</b>，奠定 PUF 作为<b>硬件信任根</b>的方向，后续衍生 helper data / fuzzy extractor / 建模攻击研究线。</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>designflow（主 · PUF/认证题的指标口径与判分）/ harness / data / zhulong</b>：PUF 题须固定<b>稳定性（温度/电压/老化误码率）、唯一性（片间汉明距离）、随机性</b>三口径；认证协议要报 <b>CRP 数量与敌手建模预算</b>；与 #807 DPA、#808 Trojan 合成「侧信道攻击 → 供应链木马 → 硬件信任根」安全轴。</td></tr>
+    <tr><th>核验</th><td>OpenAlex 200（2262）+ S2 200（2645）+ Crossref 200（744；DAC '07，起始页 9）+ DOI；无 arXiv；PDF 因 ACM 付费墙未取（贡献据标题/摘要 + 公认表述，未逐字核原文）；条目级查重 0 命中。</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">对各线的可执行建议（r402 · B 轨补充）</h3>
+<table class="lines">
+  <tr><th>线</th><th>可执行建议</th></tr>
+  <tr><td><b>pretrain</b></td><td>无（本期 B 轨三篇为硬件安全，无预训练直接增量；不硬凑）。</td></tr>
+  <tr><td><b>vision</b></td><td>无（本期无数模波形相关新增；不硬凑）。</td></tr>
+  <tr><td><b>harness</b></td><td>安全题评测须固定「威胁模型（插入阶段/触发稀有度/载荷）」「可观测通道（侧信道/功能覆盖）」「假阳率 + 测试成本」三元口径（#808）；PUF 题须报稳定性/唯一性/随机性 + CRP 数量（#809）。</td></tr>
+  <tr><td><b>data</b></td><td>DPA / Trojan / PUF（#807–#809）补齐硬件安全语料索引；安全样本须标「防护类型 + 攻击成本口径」，🚫 只标「安全/不安全」。</td></tr>
+  <tr><td><b>zhulong</b></td><td>可新增「安全轴」消融：同一电路在「无防护 / 掩码 / 隐藏 / 恒定功耗」下的侧信道攻击成本（迹数、SNR）与检测率，与功能/时序指标分开报。</td></tr>
+  <tr><td><b>designflow</b></td><td>造「侧信道 / 木马 / PUF」题：① 判分固定威胁模型与可观测通道（#807/#808）；② 木马题必须给假阳率与测试成本，🚫 把「检测率 0」写成「无木马」（#808）；③ PUF 题报可靠性/唯一性/随机性 + 建模攻击预算（#809）。</td></tr>
+</table>
+
 <h3 class="sec">附录 · 本轮检索与核验</h3>
 <ul class="small">
   <li><b>检索</b>：<code>arxiv_fetch.py --fetch --json --seen SEEN.md</code>，15 条查询（LLM / SLM / 多模态 / agent harness / 邻域），限速 ≥3.2s；<b>15/15 带回数据</b>（<code>nb-alignment</code> 一次 30s 读超时后重试成功，<code>kept 36</code>），去重后候选 <b>241</b>，按 72h 窗口与关注领域筛出 5 篇。</li>
@@ -197,6 +240,7 @@
   <li><b>B 轨选择理由（真空白）</b>：Dijkstra 最短路（布线/STA 图算法源头）、模拟退火（布局/布线组合优化范式）、反向传播（一切 NN 训练基础）——此前清单均无对应条目（已 grep 确认 0）。</li>
   <li><b>B 轨核验（r401 追加）</b>：OpenAlex 3/3 <code>200</code>（4679 / 523 / 527）+ Crossref 3/3 <code>200</code>（2761 / 349 / 370）+ DOI 3/3；三篇均非 arXiv（1967/1974 年期刊）；PDF 付费墙未取（贡献据摘要/题名 + 公认表述，未逐字核原文，已标注）；3 条条目级查重 0 命中。</li>
   <li><b>B 轨选择理由（r401 真空白）</b>：Dennard 等比例缩放（器件/工艺节点物理基础）、带隙基准（模拟/混合信号偏置）、浮栅存储（Flash/EEPROM 物理源头）——此前清单均无对应条目（grep：Dennard / bandgap / floating gate / 三个 DOI 均 0）。⚠️ 注意 D. Kahng（浮栅）≠ Andrew B. Kahng（EDA #554）。</li>
+  <li><b>B 轨核验（r402 追加）</b>：OpenAlex 3/3 <code>200</code>（7831 / 1561 / 2262）+ Semantic Scholar 3/3 <code>200</code>（19〔DPA；低引重复条目，已标注〕/ 1412 / 2645）+ Crossref 3/3 <code>200</code>（4570 / 1193 / 744）+ DOI 3/3；三篇均非 arXiv；PDF 付费墙未取（贡献据标题/摘要 + 公认表述，未逐字核原文，已标注）；3 条条目级查重 0 命中（Differential Power / Hardware Trojan / Physical Unclonable 均 0）。<b>B 轨选择理由（r402 真空白）</b>：侧信道攻击（DPA）、供应链木马（Trojan）、硬件信任根（PUF）此前清单均无对应条目（grep 0）。</li>
   <li><b>news_ready</b> 0 条（本轮 5 篇均为方法/基准，无「发布/首次/开源」事件点，不硬凑）· <b>voice_ready</b> 0 条（本轮未新增可核验研究者言论）。</li>
 </ul>
 

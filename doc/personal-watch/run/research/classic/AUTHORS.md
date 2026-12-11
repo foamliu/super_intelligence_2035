@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-12 06:0x · r402 · 06:00 时窗）**：作者 **875** 人（编号最大 **875**，本轮 **+7**：Paul C. Kocher / Joshua S. Jaffe / Benjamin Jun〔DPA #807，Cryptography Research 论文时；均无 A 级明文邮箱 ⇒ 只建档〕/ Mohammad Tehranipoor〔UConn，#808 一作；实验室/旧主页本轮直连不可达 ⇒ 邮箱未核、只建档〕/ Farinaz Koushanfar〔UCSD 现 / UConn 2010，`fkoushanfar@ucsd.edu` Jacobs School 个人页明文 **A 级，已发信 #332**；#808 二作〕/ G. Edward Suh〔Cornell，#809 一作；TSG 页 `200` 但无明文邮箱 ⇒ 只建档〕/ Srinivas Devadas〔MIT CSAIL，`devadas@mit.edu` 个人页明文+mailto **A 级，已发信 #333**；#809 二作〕；X 均未读到可核验本人外链、不猜）· X 已核验 **239**（+0）· 已发信 **331**（本轮 **+2**：**#332 Koushanfar**〔Trojan #808，英文 160 词，`fkoushanfar@ucsd.edu` A 级〕/ **#333 Devadas**〔PUF #809，英文 196 词，`devadas@mit.edu` A 级〕，`SENT OK 06:04:35`；今日 **3/12**）· 实质回信 **15 封 / 14 位作者**（发出口径 15/331 ≈**4.53%**；IMAP 只读 INBOX **103**，`SINCE 12-Dec-2026` = **0** 全已知 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **25** · 无应答(>14d) 32 · 未到期 **256**（#331–#333 +3，今日）⇒ 15+2+1+25+32+256=**331** ✔；回复合计 17 封/15 人 ≈**5.14%**（17/331）
 > **当前计数（2026-12-12 00:1x · r400 · 00:00 时窗）**：作者 **861** 人（编号最大 **861**，本轮 **+8**：E. W. Dijkstra〔#801 独著；历史作者，2002 逝世 ⇒ 只留史〕/ Scott Kirkpatrick、C. D. Gelatt、Mario P. Vecchi〔模拟退火 #802，IBM Watson / IVIC；无逐字核到的现明文邮箱 ⇒ 只建档〕/ David E. Rumelhart〔2011 逝世 ⇒ 只留史〕、Geoffrey E. Hinton〔#803 二作；CMU 论文时 → Toronto 现；X 未逐字核、不猜〕、Ronald J. Williams〔#803 三作；邮箱未核 ⇒ 只建档〕/ Chengmo Yang〔A 轨 VeriTune `2612.15841`；`chengmo@udel.edu` A 级已发信 #331〕；X 均未读到可核验本人外链、不猜）· X 已核验 **239**（+0）· 已发信 **329**（本轮 **+1**：**#331 Chengmo Yang**〔VeriTune，中文 217 汉字，`chengmo@udel.edu` A 级，`SENT OK 00:12:16`〕；今日 **1/12**）· 实质回信 **15 封 / 14 位作者**（发出口径 15/329 ≈**4.56%**；IMAP 只读 INBOX **103**，`SINCE 11-Dec-2026` = **3**：[101] Postmaster 退信〔#324，已记〕/ [102] Facebook 营销 / [103] huggingface 登录 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **25** · 无应答(>14d) 32 · 未到期 **254**（#331 +1）⇒ 15+2+1+25+32+254=**329** ✔；回复合计 17 封/15 人 ≈**5.17%**（17/329）
 > **当前计数（2026-12-11 21:0x · r399 · 21:00 时窗）**：作者 **853** 人（编号最大 **853**，本轮 **+4**：Floyd M. Gardner〔PLL #798 独著；长期独立顾问/《Phaselock Techniques》作者，机构未逐字核、无公开明文邮箱 ⇒ 只建档〕/ C. L. Chen（Chin-Long Chen）〔IBM，#799 一作；无公开明文邮箱 ⇒ 只建档〕/ M. Y. Hsiao（Mu Y. Hsiao）〔IBM，#799 二作；无公开明文邮箱 ⇒ 只建档〕/ H. T. Kung〔CMU 论文时 / Harvard SEAS 现，Systolic #800 独著；主页 `people.seas.harvard.edu/~htk/` `200`〔→`www.eecs.harvard.edu/htk/`〕但 contact 页无明文邮箱〔JS 渲染〕⇒ 待跟踪、不猜〕；另 #798–#800 均单人或少人历史作者，无重复；X 均未读到可核验本人外链、不猜）· X 已核验 **239**（+0）· 已发信 **328**（本轮 **+0**：四新经典作者均无 A 级明文邮箱 ⇒ 只建档、守「发得对」不猜地址；今日 **9/12**）· 实质回信 **15 封 / 14 位作者**（发出口径 15/328 ≈**4.57%**；IMAP 只读 INBOX **106**，`SINCE 10-Dec-2026` = **6**：[101] huggingface 登录 / [102] Facebook / [103] Mishchenko 已摘录 / [104] Postmaster 退信〔#324〕/ [105] Facebook 营销 / [106] huggingface 登录 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **25** · 无应答(>14d) 32 · 未到期 **253** ⇒ 15+2+1+25+32+253=**328** ✔；回复合计 17 封/15 人 ≈**5.18%**（17/328）
 > **当前计数（2026-12-11 18:0x · r398 · 18:00 时窗）**：作者 **849** 人（编号最大 **849**，本轮 **+8**：Takeshi Hamamoto / S. Sugiura / S. Sawada〔Toshiba，DRAM 保持时间 #795 三作者；工业界无公开明文邮箱 ⇒ 只建档〕/ Viresh Paruthi〔IBM Austin，#796 二作〕/ Malay Ganai〔NEC Princeton，#796 末位〔无 A 级明文邮箱 ⇒ 只建档〕/ Hongbo Zhang / Yuelin Du〔UIUC，#797 一/二作；早期作者无明文 ⇒ 只建档〕/ Rasit Onur Topaloglu〔GlobalFoundries，#797 末位；工业界 ⇒ 只建档〕；另 #796 一作 Andreas Kuehlmann 已 #788、三作 Florian Krohm 已 #789、#797 三作 Martin D. F. Wong 已 #429 均不重复；X 均未读到可核验本人外链、不猜）· X 已核验 **239**（+0）· 已发信 **328**（本轮 **+1**：**#330 Martin D. F. Wong**〔SADP 分解 #797，中文正文 218 汉字，A 级 `mdfwong@illinois.edu`，`SENT OK 18:04:43`〕；今日 **9/12**）· 实质回信 **15 封 / 14 位作者**（发出口径 15/328 ≈**4.57%**；IMAP 只读 INBOX **106**，`SINCE 10-Dec-2026` = **6**：[101] huggingface 登录 / [102] Facebook / [103] Mishchenko 已摘录 / [104] Postmaster 退信〔#324〕/ [105] Facebook 营销 / [106] huggingface 登录 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **25** · 无应答(>14d) 32 · 未到期 **253**（#330 +1）⇒ 15+2+1+25+32+253=**328** ✔；回复合计 17 封/15 人 ≈**5.18%**（17/328）
@@ -11856,3 +11857,94 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | 待跟踪（只建档） |
 | 备注 | 价值点：**浮栅存储 / 半导体器件物理** → serves **data / designflow**。中文姓名写法以通行「施敏」为准。 |
+
+### 869. Paul C. Kocher（待跟踪（只建档））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Paul C. Kocher（`语言=英文(判据=英语姓名族属+美国机构)`） |
+| 机构 | **Cryptography Research**（DPA 论文时；后被 Rambus 收购，现职未逐字核） |
+| 代表论文 | Differential Power Analysis（CRYPTO '99，**#807**，一作） |
+| 邮箱 | 未找到（无本机可访问的官方明文邮箱 ⇒ 不猜） |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（只建档） |
+| 备注 | 价值点：**侧信道攻击 / 密码硬件安全** → serves **designflow / data / harness**。 |
+
+### 870. Joshua S. Jaffe（待跟踪（只建档））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Joshua S. Jaffe（`语言=英文(判据=英语姓名族属+美国机构)`） |
+| 机构 | Cryptography Research（DPA 论文时；现职未核） |
+| 代表论文 | Differential Power Analysis（CRYPTO '99，**#807**，二作） |
+| 邮箱 | 未找到（不猜） |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（只建档） |
+| 备注 | 价值点：**侧信道 / 密码硬件** → serves **designflow / data / harness**。 |
+
+### 871. Benjamin Jun（待跟踪（只建档））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Benjamin Jun（`语言=英文(判据=英语姓名族属+美国机构)`） |
+| 机构 | Cryptography Research（DPA 论文时；现职未核） |
+| 代表论文 | Differential Power Analysis（CRYPTO '99，**#807**，三作） |
+| 邮箱 | 未找到（不猜） |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（只建档） |
+| 备注 | 价值点：**侧信道 / 密码硬件** → serves **designflow / data / harness**。 |
+
+### 872. Mohammad Tehranipoor（待跟踪（只建档））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mohammad Tehranipoor（`语言=英文(判据=伊朗裔姓名族属+美国机构)`） |
+| 机构 | **University of Connecticut**（2010 论文时；现职未逐字核） |
+| 代表论文 | A Survey of Hardware Trojan Taxonomy and Detection（IEEE D&T 2010，**#808**，一作） |
+| 邮箱 | 未找到（实验室主页 `tehranipoor.lab.uconn.edu` / `engr.uconn.edu/~tehrani/` 本轮直连不可达 ⇒ 不猜） |
+| 主页 | 未找到（不可达；不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（只建档） |
+| 备注 | 价值点：**硬件木马 / 供应链可信 / 硬件安全** → serves **designflow / harness / data**。 |
+
+### 873. Farinaz Koushanfar（已发信 #332）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Farinaz Koushanfar（`语言=英文(判据=伊朗裔姓名族属+美国机构)`） |
+| 机构 | **University of Connecticut**（2010 论文时）→ **UC San Diego**（现） |
+| 代表论文 | A Survey of Hardware Trojan Taxonomy and Detection（IEEE D&T 2010，**#808**，二作）；硬件安全 / PUF / 嵌入式系统 |
+| 邮箱 | **`fkoushanfar@ucsd.edu`**（UCSD Jacobs School 个人页 `jacobsschool.ucsd.edu/people/profile/farinaz-koushanfar` `HTTP 200` / 44,200 B，页内明文，**A 级**，2026-12-12 实测） |
+| 主页 | <https://jacobsschool.ucsd.edu/people/profile/farinaz-koushanfar>（`200`） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **已发信**（#332，2026-12-12 · 06:0x） |
+| 备注 | 价值点：**硬件安全 / 木马检测 / PUF / 可信设计** → serves **designflow / harness / data / zhulong**。 |
+
+### 874. G. Edward Suh（待跟踪（只建档））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | G. Edward Suh（`语言=英文(判据=韩裔/英语姓名族属+美国机构)`） |
+| 机构 | **Cornell University**（PUF 论文时；现 Cornell TSG 组，未逐字核） |
+| 代表论文 | Physical Unclonable Functions for Device Authentication and Secret Key Generation（DAC '07，**#809**，一作） |
+| 邮箱 | 未找到（`tsg.ece.cornell.edu/people/g-edward-suh/` `HTTP 200` 但未见明文邮箱 ⇒ 不猜） |
+| 主页 | <https://tsg.ece.cornell.edu/people/g-edward-suh/>（`200`，未见明文邮箱） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（只建档） |
+| 备注 | 价值点：**PUF / 硬件信任根 / 可信硬件** → serves **designflow / harness / data**。 |
+
+### 875. Srinivas Devadas（已发信 #333）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Srinivas Devadas（`语言=英文(判据=印度裔姓名族属+美国机构)`） |
+| 机构 | **Massachusetts Institute of Technology**（CSAIL / EECS） |
+| 代表论文 | Physical Unclonable Functions for Device Authentication and Secret Key Generation（DAC '07，**#809**，二作）；硬件安全 / 安全处理器 / 计算结构 |
+| 邮箱 | **`devadas@mit.edu`**（MIT CSAIL 个人页 `people.csail.mit.edu/devadas/` `HTTP 200` / 18,424 B，页内明文 + `mailto:`，**A 级**，2026-12-12 实测） |
+| 主页 | <https://people.csail.mit.edu/devadas/>（`200`） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **已发信**（#333，2026-12-12 · 06:0x） |
+| 备注 | 价值点：**PUF / 硬件信任根 / 安全架构** → serves **designflow / harness / data / zhulong**。 |

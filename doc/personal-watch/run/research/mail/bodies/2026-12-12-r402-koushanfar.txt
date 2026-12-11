@@ -1,0 +1,15 @@
+Dear Professor Koushanfar,
+
+I am Yang Liu, working on LLM agents for EDA and hardware design. Homepage: https://foamliu.github.io/.
+
+Your 2010 survey with Mohammad Tehranipoor is the reference I keep returning to when framing supply-chain trust. What I find most useful is not a list of detectors but the taxonomy itself: separating trigger, payload, and insertion phase makes it obvious that a rare-trigger, side-channel-silent Trojan can be invisible to both functional and side-channel testing.
+
+Three questions:
+1. For side-channel fingerprint detection, how do you separate process variation from the Trojan contribution without a golden-chip reference, and what is the realistic false-positive floor?
+2. Within your taxonomy, which trigger/payload classes are fundamentally invisible to functional testing yet detectable by side-channel analysis, and vice versa?
+3. If we build a benchmark task for Trojan detection, which threat-model parameters (insertion phase, trigger rarity, payload size) must be fixed so detection rates are comparable across methods?
+
+Thank you for any guidance.
+
+Best regards,
+Yang Liu
