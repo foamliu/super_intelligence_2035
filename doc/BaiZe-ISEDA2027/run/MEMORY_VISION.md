@@ -1,9 +1,9 @@
 WAITING: 0
 
-> 🚀 wake#15400 2026-12-11 19:3x · **报告 v217 更新 · P10 GRPO step 40 reward=0.300 持续趋降 · 训练曲线表已加**：
-> P10 日志已刷出 step 40：reward=0.300（1.0→0.662→0.600→0.350→0.300）· exact=0@step30+ · ratio=0.100（fix 生效）· ~113s/step · ETA ~8h。
-> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v217：新增 P10 逐 10 step 训练曲线表 + 趋势判读。
-> **下一步**：① 监控 P10 训练；② P10 eval 完成后更新报告 + 论文；③ P10 负则启动 P11 VA-SPO。**WAITING: 0**。
+> 🚀 wake#15500 2026-12-11 19:4x · **报告 v218 更新 · P10 GRPO step 50 reward=0.775 大幅回升 · exact=0.750**：
+> P10 日志刷出 step 50：reward=0.775（1.0→0.662→0.600→0.350→0.300→**0.775**）· exact=0.750（step 30-40=0 → step 50 回升）· ratio=0.200 · ~112s/step · ETA ~7.8h。
+> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v218：reward 从"持续趋降"改为"先降后升"，step 50 大幅反弹，趋势待观察。
+> **下一步**：① 监控 P10 训练（step 60-100 是否维持回升）；② P10 eval 完成后更新报告 + 论文；③ P10 负则启动 P11 VA-SPO。**WAITING: 0**。
 
 > 🚀 wake#15300 2026-12-11 19:2x · **P10 GRPO 训练中 ~step 42/300 · ⚠️ reward 趋降 · ratio fix 确认生效 · 报告 v216**：
 > **P10 训练**：PID 847792 · GPU6 · `stage3_p10_grpo_fixed.py` · ~step 42/300（日志缓冲，最新已刷出=step 30） · ~118.5s/step · ETA ~8.5h · **ratio fix 确认生效**（0.0→0.501→0.200→0.401，非恒=1.0） · **⚠️ reward 趋降**（1.0→0.662→0.600→0.350, exact=0@step30） · watcher PID 853638 自动 eval（3-run, port 30013, McNemar vs P7/P0/P8）。
