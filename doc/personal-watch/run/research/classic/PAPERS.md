@@ -13219,3 +13219,48 @@
 | 与我们工作的关系 | <b>pretrain（主）/ posttrain / vision / harness</b>：一切神经网络训练（含我们 2B 基模、VLM、RL 的 critic/策略网络）都建立在反向传播之上。<b>动作</b>：① 讲训练稳定性/梯度问题时可回溯到「误差反传 + 链式法则」的本源，避免把工程 trick 当原理；② 写「梯度消失/爆炸」分析时须区分<b>反传算法本身</b>与<b>激活/初始化/归一化</b>选择；③ 与已收 Adam、权重归一化、残差网络（ResNet）合成「反传 → 优化器 → 稳定训练架构」轴。 |
 | 首次收录 | **2026-12-12**（r400 · 00:0x） |
 | 核验状态 | OpenAlex **`200`**（41966）+ Crossref **`200`**（26820；323(6088):533–536）+ DOI `10.1038/323533a0`；无 arXiv；PDF 因 Nature 付费墙**未取**（贡献据摘要 + 领域公认表述，未逐字核原文）；条目级查重 0 命中（10.1038/323533a0 / "back-propagating" / Rumelhart 均 0）。 |
+
+## 804. Design of Ion-Implanted MOSFET's with Very Small Physical Dimensions（摩尔定律的物理基础 · Dennard 等比例缩放）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Design of Ion-Implanted MOSFET's with Very Small Physical Dimensions（摩尔定律的物理基础 · Dennard 等比例缩放） |
+| 作者（前 3） | Robert H. Dennard · Fritz H. Gaensslen · Hwa-Nien Yu（et al.，共 5 位；IBM T.J. Watson Research Center） |
+| 年份 | **1974** |
+| 会议 / 期刊 | IEEE Journal of Solid-State Circuits 9(5):256–268（IEEE） |
+| 被引数 | OpenAlex <b>4679</b> / Crossref <b>2761</b>（查询日 2026-12-12） |
+| arXiv / DOI | 无 arXiv（20 世纪期刊论文）｜DOI <https://doi.org/10.1109/JSSC.1974.1050511> |
+| 一句话贡献 | 提出<b>「等比例缩放」（Dennard scaling）</b>：当 MOSFET 的<b>横向与纵向尺寸、电压、掺杂浓度</b>按同一因子 κ 同步缩小，则器件内部电场不变、<b>每单元功耗随面积按 κ² 下降</b>，因而可在不烧毁的前提下持续缩小器件并提高集成密度与速度；用离子注入实现浅结与阈值可控，给出 1 µm 以下器件的可行性分析。是<b>其后三十年 CMOS 工艺等比例缩小（摩尔定律得以延续的物理依据）</b>的奠基论文。 |
+| 与我们工作的关系 | <b>data（主）/ pretrain / designflow / zhulong</b>：存储与算力工艺节点演进的底层依据；解释为何「更小节点 = 更高密度 + 更低单管功耗」。<b>动作</b>：① 讲算力/成本趋势时区分<b>Dennard scaling（恒定电场）</b>与<b>后 Dennard 时代（电压不再缩、漏电/暗硅）</b>，不要把 2005 后的失效归因于该文；② 评估不同工艺节点 DRAM/逻辑的面积·功耗预算时以其 κ² 关系作一阶基线；③ 与已收「识别并克服 CMOS 缩放极限」「3-D 集成」「SOC」合成「器件缩放 → 工艺节点 → 系统集成」轴。 |
+| 首次收录 | **2026-12-12**（r401 · 03:0x） |
+| 核验状态 | OpenAlex **`200`**（4679）+ Crossref **`200`**（2761；9(5):256–268）+ DOI `10.1109/JSSC.1974.1050511`；无 arXiv；PDF 因 IEEE 付费墙**未取**（贡献据摘要 + 领域公认表述，未逐字核原文）；条目级查重 0 命中（1050511 / "ion-implanted" / Dennard 均 0）。 |
+
+## 805. A Simple Three-Terminal IC Bandgap Reference（模拟基准电压 · 带隙基准电压源）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | A Simple Three-Terminal IC Bandgap Reference（模拟基准电压 · 带隙基准电压源） |
+| 作者（前 3） | A. Paul Brokaw（**独著**；Analog Devices） |
+| 年份 | **1974** |
+| 会议 / 期刊 | IEEE Journal of Solid-State Circuits 9(6):388–393（IEEE） |
+| 被引数 | OpenAlex <b>523</b> / Crossref <b>349</b>（查询日 2026-12-12） |
+| arXiv / DOI | 无 arXiv（20 世纪期刊论文）｜DOI <https://doi.org/10.1109/JSSC.1974.1050532> |
+| 一句话贡献 | 给出一种<b>仅三端、结构简单的带隙基准电压源</b>：用<b>双极晶体管 V_BE 的负温度系数</b>与 <b>ΔV_BE 的正温度系数</b>（PTAT）按适当权重相加，得到<b>近似零温度系数的基准电压</b>（约 1.2 V，对应硅带隙外推值），并给出启动电路与版图实现。是<b>CMOS/BiCMOS 模拟电路中带隙基准（bandgap reference）</b>的经典实现源头之一。 |
+| 与我们工作的关系 | <b>designflow（主）/ harness / data / zhulong</b>：ADC/DAC、LDO、传感器与存储读参考电压都依赖稳定基准。<b>动作</b>：① 造「基准电压/偏置电路」类模拟题时须给<b>温度范围、目标温度系数（ppm/°C）、电源抑制比 PSRR、工艺角（corner）</b>，否则「温漂小」不可比；② 判分须区分<b>理想电压源</b>与<b>带隙基准（含启动、PSRR、噪声）</b>，前者会掩盖真实设计难点；③ 与已收 IDAC、电荷泵 PLL、MINIMOS、衬底耦合合成「器件模型 → 模拟单元（基准/偏置/PLL）→ 混合信号」轴。 |
+| 首次收录 | **2026-12-12**（r401 · 03:0x） |
+| 核验状态 | OpenAlex **`200`**（523；OpenAlex 作者名误解析为 "Amy Brokaw"，实为 A. Paul Brokaw）+ Crossref **`200`**（349；9(6):388–393；作者 `A.P. Brokaw`）+ DOI `10.1109/JSSC.1974.1050532`；无 arXiv；PDF 因 IEEE 付费墙**未取**（贡献据摘要 + 领域公认表述，未逐字核原文）；条目级查重 0 命中（1050532 / bandgap / Brokaw 均 0）。 |
+
+## 806. A Floating Gate and Its Application to Memory Devices（浮栅存储 · Flash/EEPROM 的物理源头）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | A Floating Gate and Its Application to Memory Devices（浮栅存储 · Flash/EEPROM 的物理源头） |
+| 作者（前 3） | Dawon Kahng · Simon M. Sze（**共 2 位**；Bell Telephone Laboratories） |
+| 年份 | **1967** |
+| 会议 / 期刊 | Bell System Technical Journal 46(6):1288–1295（Bell Labs / Wiley） |
+| 被引数 | OpenAlex <b>527</b> / Crossref <b>370</b>（查询日 2026-12-12） |
+| arXiv / DOI | 无 arXiv（20 世纪期刊论文）｜DOI <https://doi.org/10.1002/j.1538-7305.1967.tb01738.x> |
+| 一句话贡献 | 提出在 MOS 结构的控制栅与沟道之间引入<b>电学隔离的「浮栅」（floating gate）</b>：通过<b>雪崩注入/隧穿</b>把电荷写入浮栅、电荷被绝缘层包围而长期保持，从而以<b>阈值电压漂移</b>表示存储状态；据此提出<b>非易失存储器</b>的实现构想。是<b>EPROM/EEPROM/Flash 存储器</b>的物理源头论文。 |
+| 与我们工作的关系 | <b>data（主）/ designflow / zhulong / harness</b>：非易失存储（NAND Flash、eFlash、存内计算）的器件基础；与 DRAM（易失、需刷新）形成存储体系对照。<b>动作</b>：① 讲存储分级/持久性时须区分<b>浮栅非易失</b>与<b>DRAM 电容易失</b>的机理差异，不可混谈保持时间来源；② 造「存储器件/可靠性」题时须给<b>编程/擦除电压、保持时间、耐久（P/E cycles）</b>，否则不可比；③ 与已收 DRAM 保持时间、半导体 ECC、软错误、3-D 集成合成「易失 DRAM → 非易失浮栅 → 存储体系可靠性」轴。 |
+| 首次收录 | **2026-12-12**（r401 · 03:0x） |
+| 核验状态 | OpenAlex **`200`**（527）+ Crossref **`200`**（370；46(6):1288–1295；作者 D. Kahng / S. M. Sze）+ DOI `10.1002/j.1538-7305.1967.tb01738.x`；无 arXiv；PDF 因 Wiley 付费墙**未取**（贡献据摘要 + 领域公认表述，未逐字核原文）；条目级查重 0 命中（tb01738 / "floating gate" 均 0；⚠️ 注意区分 Andrew B. Kahng（EDA 作者，已有档）与 Dawon Kahng，勿混淆）。 |

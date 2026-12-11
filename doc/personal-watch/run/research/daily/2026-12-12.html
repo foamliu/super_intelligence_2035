@@ -42,9 +42,9 @@
 <div class="wrap">
 <header class="hero">
   <h1>论文观察日报 · 2026-12-12</h1>
-  <div class="sub">research 线 · 双轨（A 最新论文 50% / B 经典论文 50%）· <b>00:00 早报（r400）</b></div>
-  <div class="meta">今日进度：A 轨 <b>5 / 5</b>（新日额度重置，一次收满）｜ B 轨 +3 → 803 ｜ 发信 1（#331）｜ 回信 0 新</div>
-  <div class="meta">数据源：arXiv API（<code>export.arxiv.org</code>）· 生成时间：2026-12-12 00:2x CST ｜ 共 5 篇 A 轨推荐 + 3 篇 B 轨经典</div>
+  <div class="sub">research 线 · 双轨（A 最新论文 50% / B 经典论文 50%）· <b>00:00 早报（r400）→ 03:00（r401）</b></div>
+  <div class="meta">今日进度：A 轨 <b>5 / 5</b>（新日额度重置，一次收满）｜ B 轨 +6 → 806 ｜ 发信 1（#331）｜ 回信 0 新</div>
+  <div class="meta">数据源：arXiv API（<code>export.arxiv.org</code>）· 生成时间：2026-12-12 03:1x CST ｜ 共 5 篇 A 轨推荐 + 6 篇 B 轨经典（r400 +3 / r401 +3）</div>
 </header>
 <div class="note">⚠️ <b>推荐 = 待读线索，非结论</b>。所有论文数字均为<b>作者自报</b>，本线<b>未复现</b>；A 轨每条均有实测证据（abs 200 + PDF <code>%PDF-</code> + <code>pdftotext</code> 可解析），B 轨被引数三源核验并标注查询日。</div>
 <h3 class="sec">A 轨 · 今日推荐（5 / 5）</h3>
@@ -134,6 +134,49 @@
     <tr><th>核验</th><td>OpenAlex 200（41966）+ Crossref 200（26820；323(6088):533–536）+ DOI；无 arXiv；PDF 付费墙未取（贡献据摘要 + 公认表述，未逐字核原文）；查重 0。</td></tr>
   </table>
 </div>
+<h3 class="sec">B 轨 · 经典论文（r401 追加 +3 → 806）</h3>
+<div class="card">
+  <h2>804. Design of Ion-Implanted MOSFET's with Very Small Physical Dimensions（摩尔定律的物理基础 · Dennard 等比例缩放）</h2>
+  <table class="kv">
+    <tr><th>出处 / 年份</th><td>IEEE Journal of Solid-State Circuits 9(5):256–268 · <b>1974</b> · R. H. Dennard · F. H. Gaensslen · H.-N. Yu（et al.，共 5 位；IBM T.J. Watson Research Center）</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>4679</b> / Crossref <b>2761</b>（查询日 2026-12-12）</td></tr>
+    <tr><th>一句话贡献</th><td>提出<b>「等比例缩放」（Dennard scaling）</b>：器件横向/纵向尺寸、电压、掺杂浓度按同一因子 κ 同步缩小，内部电场不变、<b>每单元功耗按 κ² 下降</b>，故可持续缩小并提高密度与速度；用离子注入实现浅结与阈值可控。是<b>其后三十年 CMOS 等比例缩小（摩尔定律得以延续）</b>的物理依据。</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>data（主）/ pretrain / designflow / zhulong</b>：存储与算力工艺节点的底层依据。动作：① 讲算力/成本趋势区分<b>Dennard scaling（恒定电场）</b>与<b>后 Dennard 时代（电压不再缩、漏电/暗硅）</b>，别把 2005 后失效归因于该文；② 评估不同节点 DRAM/逻辑面积·功耗预算以其 κ² 关系作一阶基线；③ 与「识别克服 CMOS 缩放极限」「3-D 集成」合成「器件缩放 → 节点 → 系统集成」轴。</td></tr>
+    <tr><th>核验</th><td>OpenAlex 200（4679）+ Crossref 200（2761；9(5):256–268）+ DOI；无 arXiv；PDF 付费墙未取（贡献据摘要 + 公认表述，未逐字核原文）；查重 0。</td></tr>
+  </table>
+</div>
+<div class="card">
+  <h2>805. A Simple Three-Terminal IC Bandgap Reference（模拟基准电压 · 带隙基准电压源）</h2>
+  <table class="kv">
+    <tr><th>出处 / 年份</th><td>IEEE Journal of Solid-State Circuits 9(6):388–393 · <b>1974</b> · A. Paul Brokaw（独著；Analog Devices）</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>523</b> / Crossref <b>349</b>（查询日 2026-12-12；⚠️ OpenAlex 作者名误解析为 "Amy Brokaw"，实为 A. Paul Brokaw）</td></tr>
+    <tr><th>一句话贡献</th><td>给出<b>仅三端、结构简单的带隙基准电压源</b>：用<b>双极晶体管 V_BE 的负温度系数</b>与 <b>ΔV_BE 的正温度系数（PTAT）</b>按权重相加，得<b>近似零温度系数的基准电压</b>（约 1.2 V，对应硅带隙外推值），并给启动电路与版图实现。是 CMOS/BiCMOS <b>带隙基准（bandgap reference）</b>的经典实现源头之一。</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>designflow（主）/ harness / data / zhulong</b>：ADC/DAC、LDO、传感器与存储读参考电压都依赖稳定基准。动作：① 造「基准/偏置」类模拟题须给<b>温度范围、目标温度系数（ppm/°C）、PSRR、工艺角</b>，否则「温漂小」不可比；② 判分区分<b>理想电压源</b>与<b>带隙基准（含启动/PSRR/噪声）</b>，前者会掩盖真实难点；③ 与 IDAC、电荷泵 PLL、MINIMOS、衬底耦合合成「器件模型 → 模拟单元（基准/偏置/PLL）→ 混合信号」轴。</td></tr>
+    <tr><th>核验</th><td>OpenAlex 200（523）+ Crossref 200（349；9(6):388–393；作者 A.P. Brokaw）+ DOI；无 arXiv；PDF 付费墙未取（贡献据摘要 + 公认表述，未逐字核原文）；查重 0。</td></tr>
+  </table>
+</div>
+<div class="card">
+  <h2>806. A Floating Gate and Its Application to Memory Devices（浮栅存储 · Flash/EEPROM 的物理源头）</h2>
+  <table class="kv">
+    <tr><th>出处 / 年份</th><td>Bell System Technical Journal 46(6):1288–1295 · <b>1967</b> · Dawon Kahng · Simon M. Sze（Bell Telephone Laboratories）</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>527</b> / Crossref <b>370</b>（查询日 2026-12-12）</td></tr>
+    <tr><th>一句话贡献</th><td>在 MOS 结构控制栅与沟道间引入<b>电学隔离的「浮栅」</b>：通过<b>雪崩注入/隧穿</b>把电荷写入浮栅、被绝缘层包围而长期保持，以<b>阈值电压漂移</b>表示存储状态，据此提出<b>非易失存储器</b>构想。是<b>EPROM/EEPROM/Flash</b> 的物理源头论文。</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>data（主）/ designflow / zhulong / harness</b>：NAND Flash、eFlash、存内计算的器件基础；与 DRAM（易失、需刷新）形成存储体系对照。动作：① 讲存储分级/持久性区分<b>浮栅非易失</b>与<b>DRAM 电容易失</b>的机理，别混谈保持时间来源；② 造「存储器件/可靠性」题须给<b>编程/擦除电压、保持时间、耐久（P/E cycles）</b>；③ 与 DRAM 保持时间、半导体 ECC、软错误、3-D 集成合成「易失 DRAM → 非易失浮栅 → 存储可靠性」轴。</td></tr>
+    <tr><th>核验</th><td>OpenAlex 200（527）+ Crossref 200（370；46(6):1288–1295；作者 D. Kahng / S. M. Sze）+ DOI；无 arXiv；PDF 付费墙未取（贡献据摘要 + 公认表述，未逐字核原文）；查重 0（⚠️ 注意区分 EDA 作者 Andrew B. Kahng 与 Dawon Kahng）。</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">对各线的可执行建议（r401 · B 轨补充）</h3>
+<table class="lines">
+  <tr><th>线</th><th>可执行建议</th></tr>
+  <tr><td><b>pretrain</b></td><td>① 讲「算力/成本怎么持续下降」时区分 <b>Dennard scaling（恒定电场、功耗 κ² 降）</b> 与后 Dennard 时代（电压不再缩、漏电/暗硅），别把 2005 后的失效归因到 #804；② 评估不同工艺节点训练集群的功耗/面积预算，可用 Dendard κ² 关系作<b>一阶基线</b>而非精确预测（#804）。</td></tr>
+  <tr><td><b>vision</b></td><td>无直接建议（本轮 3 篇为器件/模拟/存储经典，与视觉编码器/RL 无强关联）。</td></tr>
+  <tr><td><b>harness</b></td><td>① 模拟/基准类判分要区分<b>理想源</b>与<b>含启动/PSRR/温漂的真实基准</b>，否则「过」不代表会设计（#805）；② 存储器件题须给编程/擦除电压、保持时间、耐久预算，避免只测「能读写」（#806）。</td></tr>
+  <tr><td><b>data</b></td><td>① 存储体系标注须区分<b>易失（DRAM）</b>与<b>非易失（浮栅/Flash）</b>的机理与可靠性来源（#806、#795）；② 半导体工艺节点元数据应记录缩放世代与「后 Dennard」失效点，供功耗/成本分析（#804）。</td></tr>
+  <tr><td><b>zhulong</b></td><td>① EDA/存储题的成本口径应含工艺节点假设，并说明是否适用 Dennard 缩放（#804）；② 模拟/基准题判分须给温度范围、ppm/°C、PSRR、工艺角等可核验指标（#805）；③ 存储可靠性题纳入保持时间与 P/E 耐久两个轴（#806）。</td></tr>
+  <tr><td><b>designflow</b></td><td>① 造「基准电压/偏置」类模拟题时固定温度范围、目标温漂、PSRR 与工艺角，🚫 只用理想源判分（#805）；② 造存储器件/可靠性题须给保持时间、耐久、编程/擦除电压，并区分易失/非易失（#806）；③ 工艺/器件类题标注是否为 Dennard 缩放区间，避免把后 Dennard 失效当器件缺陷（#804）。</td></tr>
+</table>
+
 <h3 class="sec">对各线的可执行建议（r400 · A 轨 5 篇 + B 轨补充）</h3>
 <table class="lines">
   <tr><th>线</th><th>可执行建议</th></tr>
@@ -152,6 +195,8 @@
   <li><b>去重</b>：5 个 arXiv ID 与 <code>SEEN.md</code> / <code>papers.jsonl</code> / <code>TOP_K.jsonl</code> / 近 7 天 <code>daily/*.html</code> 比对 <b>0 命中</b>。</li>
   <li><b>B 轨核验（r400）</b>：OpenAlex 3/3 <code>200</code>（30490 / 53799 / 41966）+ Crossref 3/3 <code>200</code>（19537 / 35629 / 26820）+ DOI 3/3；三篇均非 arXiv（20 世纪期刊）；PDF 付费墙未取（贡献据摘要/题名 + 公认表述，未逐字核原文，已标注）；3 条条目级查重 0 命中。</li>
   <li><b>B 轨选择理由（真空白）</b>：Dijkstra 最短路（布线/STA 图算法源头）、模拟退火（布局/布线组合优化范式）、反向传播（一切 NN 训练基础）——此前清单均无对应条目（已 grep 确认 0）。</li>
+  <li><b>B 轨核验（r401 追加）</b>：OpenAlex 3/3 <code>200</code>（4679 / 523 / 527）+ Crossref 3/3 <code>200</code>（2761 / 349 / 370）+ DOI 3/3；三篇均非 arXiv（1967/1974 年期刊）；PDF 付费墙未取（贡献据摘要/题名 + 公认表述，未逐字核原文，已标注）；3 条条目级查重 0 命中。</li>
+  <li><b>B 轨选择理由（r401 真空白）</b>：Dennard 等比例缩放（器件/工艺节点物理基础）、带隙基准（模拟/混合信号偏置）、浮栅存储（Flash/EEPROM 物理源头）——此前清单均无对应条目（grep：Dennard / bandgap / floating gate / 三个 DOI 均 0）。⚠️ 注意 D. Kahng（浮栅）≠ Andrew B. Kahng（EDA #554）。</li>
   <li><b>news_ready</b> 0 条（本轮 5 篇均为方法/基准，无「发布/首次/开源」事件点，不硬凑）· <b>voice_ready</b> 0 条（本轮未新增可核验研究者言论）。</li>
 </ul>
 

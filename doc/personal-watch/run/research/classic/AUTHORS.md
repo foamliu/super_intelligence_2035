@@ -11765,3 +11765,94 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | 已发信（#331，2026-12-12 00:12:16，中文 217 汉字） |
 | 备注 | 价值点：**RTL 生成 / 综合反馈偏好对齐 / 可综合性** → serves **designflow / zhulong / posttrain**。 |
+
+### 862. Robert H. Dennard（留史（2024 逝世，仅存档））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Robert H. Dennard（`语言=英文(判据=欧美姓名族属 + IBM US)`） |
+| 机构 | IBM T.J. Watson Research Center（论文时；已故） |
+| 代表论文 | Design of Ion-Implanted MOSFET's with Very Small Physical Dimensions（JSSC 1974，**#804**，一作，Dennard scaling 源头）· 单晶体管 DRAM 发明（1966–67 专利） |
+| 邮箱 | 不适用（已故，不猜） |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | 留史（2024 逝世，仅存档） |
+| 备注 | 价值点：**DRAM 发明 + Dennard 等比例缩放** → serves **data / pretrain / designflow**。已故，不发信。 |
+
+### 863. Fritz H. Gaensslen（待跟踪（只建档））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Fritz H. Gaensslen（`语言=英文(判据=欧美姓名族属 + IBM US)`） |
+| 机构 | IBM T.J. Watson Research Center（论文时；现职未逐字核） |
+| 代表论文 | Design of Ion-Implanted MOSFET's with Very Small Physical Dimensions（JSSC 1974，**#804**，二作） |
+| 邮箱 | 未逐字核（不猜） |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | 待跟踪（只建档） |
+| 备注 | 价值点：**小尺寸 MOSFET / 器件缩放** → serves **data / designflow**。 |
+
+### 864. Hwa-Nien Yu（待跟踪（只建档））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hwa-Nien Yu（`语言=英文(判据=华人拼音姓名 + IBM US；族属按英文名处理)`） |
+| 机构 | IBM T.J. Watson Research Center（论文时；现职未逐字核） |
+| 代表论文 | Design of Ion-Implanted MOSFET's with Very Small Physical Dimensions（JSSC 1974，**#804**，三作） |
+| 邮箱 | 未逐字核（不猜） |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | 待跟踪（只建档） |
+| 备注 | 价值点：**小尺寸 MOS 器件工艺** → serves **data / designflow**。 |
+
+### 865. V. Leo Rideout（待跟踪（只建档））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | V. Leo Rideout（`语言=英文(判据=欧美姓名族属 + IBM US)`） |
+| 机构 | IBM（论文时；现职未逐字核） |
+| 代表论文 | Design of Ion-Implanted MOSFET's with Very Small Physical Dimensions（JSSC 1974，**#804**，合作者） |
+| 邮箱 | 未逐字核（不猜） |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | 待跟踪（只建档） |
+| 备注 | 价值点：**器件缩放建模** → serves **data / designflow**。 |
+
+### 866. A. Paul Brokaw（待跟踪（只建档））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | A. Paul Brokaw（`语言=英文(判据=欧美姓名族属 + Analog Devices US)`；⚠️ OpenAlex 误解析为 "Amy Brokaw"，实为 A. Paul Brokaw） |
+| 机构 | Analog Devices（论文时；现职未逐字核） |
+| 代表论文 | A Simple Three-Terminal IC Bandgap Reference（JSSC 1974，**#805**，独著） |
+| 邮箱 | 未逐字核（不猜） |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | 待跟踪（只建档） |
+| 备注 | 价值点：**带隙基准 / 模拟偏置电路** → serves **designflow / harness**。 |
+
+### 867. Dawon Kahng（留史（1992 逝世，仅存档））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Dawon Kahng（강대원，韩国族属；`语言=英文(仅存档，已故不发信)`） |
+| 机构 | Bell Telephone Laboratories（论文时；已故） |
+| 代表论文 | A Floating Gate and Its Application to Memory Devices（BSTJ 1967，**#806**，一作；浮栅/Flash 存储物理源头）· 与 Atalla 合作 MOSFET |
+| 邮箱 | 不适用（已故，不猜） |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | 留史（1992 逝世，仅存档） |
+| 备注 | 价值点：**浮栅/非易失存储 + MOSFET** → serves **data / designflow**。⚠️ 勿与 EDA 作者 Andrew B. Kahng（#554）混淆。 |
+
+### 868. Simon M. Sze（施敏，待跟踪（只建档））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Simon M. Sze（施敏；`语言=中文(判据=华人姓名 + 中文名通行写作「施敏」)`） |
+| 机构 | Bell Telephone Laboratories（论文时）→ 国立阳明交通大学（NCTU，荣誉教授，未逐字核） |
+| 代表论文 | A Floating Gate and Its Application to Memory Devices（BSTJ 1967，**#806**，二作；与 Kahng 共提浮栅）· 半导体器件物理经典教材《Physics of Semiconductor Devices》 |
+| 邮箱 | 未逐字核（不猜） |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | 待跟踪（只建档） |
+| 备注 | 价值点：**浮栅存储 / 半导体器件物理** → serves **data / designflow**。中文姓名写法以通行「施敏」为准。 |
