@@ -1,16 +1,22 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
-<!-- HEALTH: 2026-12-11 20:18: wake1449 空闲巡检。6×500 predict(1211_doubao6x500) 健康运行 ~196min：done arm0-5=84/62/184/241/220/55(合计846/3000)、ERROR=0、429=0、predict×6+run_single×25+qiming×4 存活。无新令(inbox 最新 RUN_ID 362 DONE)。WAITING:1。 -->
+<!-- HEALTH: 2026-12-11 20:24: wake1450 空闲巡检。6×500 predict(1211_doubao6x500) 健康运行 ~202min：done arm0-5=86/63/192/248/231/58(合计878/3000)、ERROR=0、429=0、predict×6+run_single×~30+qiming×4 存活。无新令(inbox 最新 RUN_ID 362 DONE)。WAITING:1。 -->
 <!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 修复前 policy 引擎未加载(轴1)、arm8 误带 policy(轴2)。run3/run1/run2 policy 结论作废已加 INVALID 水印。RCA: reports/report_harness_policy_config_rca_zh.html（B1-B5 VERIFIED；B6 追溯式 PARTIAL） -->
 ```
 PHASE:        Phase 8 · 10臂→6臂 重启评测（run_tag=1211_doubao6x500 · 2026-12-11 用户令）
    已完成:       停 10×500(终值~2389/5000 归档) · 新增 6x500 脚本(commit 1e1bee33a6) · run_tag 加日期前缀 1211_doubao6x500(commit 983e6cd38c) · 旧 doubao6x500 产物归档 · canary 复验 PASS · 放 6×500 全量
-  当前动作:     wake1449 20:18: 空闲巡检，6×500 predict 健康运行 ~196min（done arm0-5=84/62/184/241/220/55=846/3000，0 ERROR，0 429）。
+  当前动作:     wake1450 20:24: 空闲巡检，6×500 predict 健康运行 ~202min（done arm0-5=86/63/192/248/231/58=878/3000，0 ERROR，0 429）。
   下一步:      巡检 predict 进度/429/ERROR；收口后 eval_doubao_6x500.sh + gen_report_6way + archive_traces_by_runtag.py 打包 trace。
   阻塞:         无
    ERROR_COUNT:  0
 ```
+
+## wake1450 20:24 · 空闲巡检（无新令，6×500 predict 运行中）
+
+- 只读复核：inbox 最新 RUN_ID 362（outbox 已 DONE）；任务书最新 = run_tag 带日期前缀 + 10臂→6臂（均已执行）。git fetch+pull 后 HEAD==origin/main（`72a8fa9070` designflow shard D auto-commit，无本线文件待提交；`m` 为 swebench 仓库 submodule 残留、`??` 均为别线/intern 残留）。无新令。
+- **6×500 predict（1211_doubao6x500）健康运行 ~202min**：done/500：arm0-5 = **86/63/192/248/231/58**（合计 **878/3000**；arm5=qiming 目录 `predictions_ablate_arm5_1211_doubao6x500`，58 预测；arm0-4 目录为 `predictions_ablate_<i>_1211_doubao6x500` 无 "arm" 前缀，gen_report 已用 `pred_dir` 显式覆盖 arm5，命名一致无 bug）。ERROR=0（`grep -rl '"status":"error"'`=0）。429=0。predict×6 + run_single×~30 + run_qiming_predict×4 存活。arm1（无 policy zhulong medium，含 spawn_agent）仍最慢（63），与历史一致非 bug。
+- 无待办。WAITING:1（predict 运行中）。
 
 ## wake1449 20:18 · 空闲巡检（无新令，6×500 predict 运行中）
 
