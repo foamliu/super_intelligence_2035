@@ -1,16 +1,26 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
-<!-- HEALTH: 2026-12-11 16:4x: 10×500 predict 健康运行中（done=2198/5000、ERROR=0、429=0、33 run_single+4 qiming+11 gw_proxy 存活）。无新用户令（inbox RUN_ID 362 已 DONE 且为 .29 只读吞吐测量；任务书最新=抽样核验 trace 已闭环）。本轮独立复核 trace 核验证据（policy/thinking/compaction 三查）属实无造伪。等 predict 收口后 eval + gen_report + archive。 -->
+<!-- HEALTH: 2026-12-11 16:5x: 10×500 predict 健康运行中（done≈2210/5000、ERROR=0、429=0）。已交付「trace 核验方法严谨性评估」中文 HTML 报告（reports/report_harness_trace_verify_rigor_zh.html，回答 怎么核验/是否扎实/结果/是否严谨 四问）。等 predict 收口后 eval + gen_report + archive。 -->
 <!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 修复前 policy 引擎未加载(轴1)、arm8 误带 policy(轴2)。run3/run1/run2 policy 结论作废已加 INVALID 水印。RCA: reports/report_harness_policy_config_rca_zh.html（B1-B5 VERIFIED；B6 追溯式 PARTIAL） -->
 ```
 PHASE:        Phase 7 · trace 按 run_tag 隔离 + 报告归档信息节 + 重跑（2026-12-11 新用户令）
 已完成:       改 run_qiming_predict.py（--run-tag 隔离 QIMING_HOME_ROOT）· launch_doubao_10x500.sh（arm9 传 --run-tag）· canary_doubao_10x500.sh（arm9 补 --run-tag）· 新增 archive_traces_by_runtag.py · gen_report_10way_doubao_pro_500.py（归档信息节）· commit+push · 停旧 predict · 归档旧产物 · 重跑 canary · 放 500 全量 · trace 抽样核验（policy/thinking/compaction 三查）闭环
- 当前动作:     wake1412 16:4x: 空闲巡检 + 独立复核 trace 核验证据属实（policy/thinking/compaction 三查）无造伪。无新令；predict 健康运行（done=2198/5000，arm0-9=146/138/163/134/329/292/311/309/293/83）。
+ 当前动作:     wake1413 16:5x: 交付「trace 核验方法严谨性评估」中文 HTML 报告（report_harness_trace_verify_rigor_zh.html）。predict 健康运行（done≈2210/5000，arm0-9=148/139/166/137/335/297/315/312/297/-）。
  下一步:      predict 收口后 eval + gen_report（含归档信息节）+ archive_traces_by_runtag.py 打包 trace；期间巡检进度/429。
  阻塞:         无
   ERROR_COUNT:  0
 ```
+
+## wake1413 16:5x · 用户令（2026-12-11 最新）· 出「trace 核验」中文 HTML 报告（四问）—— 已交付
+
+- 产出 `reports/report_harness_trace_verify_rigor_zh.html`（单文件自包含、0 外链/CDN），回答用户四问：怎么核验的 / 是否扎实 / 结果如何 / 是否足够严谨。数据全部追到 `run/harness/trace_verify_policy_think_compaction_10x500.json` + 逐题 trace/audit 落盘。
+- **本轮新增补证**（为把「是否严谨」讲实）：
+  1. arm8 无 policy 的强判据 = cline_policy audit 文件 **mtime 全部 ≤ 2026-12-07**（393 个历史残留），Dec11 新增 = 0；早前 `grep -rl "doubao10x500"=0` 是弱判据（sessionId 是数字时间戳不含 run_tag），已在报告 4.1 如实标注。
+  2. arm4 session 元数据 `pluginRuntimeStatuses[0].state="enforcing"` + arm8 `.json` 无该字段（schema 不同：arm8 用 `session_id`/`enable_spawn`）—— 双源合证。
+  3. thinking 生效 = 行为双峰（reasoningDurationMs + thinking 文本长度）成立，但**未读到字面 reasoning_effort 请求参数**——报告 4.2 标为盲点。
+- **自评结论（如实，不吹）**：policy 严谨度足够（三重证据+真反向样本+负例）；thinking 基本成立但缺参数直读；compaction **本数据集上不可测**（触发 0 次），已明示「不作为有效自变量出结论，或换 enableSpawnAgent 变量」。
+- predict 健康运行中：done≈2210/5000，ERROR=0，429=0。WAITING:1。
 
 ## wake1412 16:4x · 空闲巡检 + 独立复核 trace 核验证据（无新令，predict 运行中）
 
