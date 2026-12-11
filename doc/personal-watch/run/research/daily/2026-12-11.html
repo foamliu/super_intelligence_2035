@@ -43,8 +43,8 @@
 
 <header class="hero">
   <h1>论文观察日报 · 2026-12-11</h1>
-  <div class="sub">📄 早报（r391 · 00:00 时窗）+ 补充（r392 · 01:3x / r393 · 03:00 / r394 · 06:00 / r395 · 09:00 / r396 · 12:00 时窗）· 今日进度 <b>5 / 5</b>（新日 A 轨一次收满）· B 轨经典 <b>+18 → 791</b>（#774–#791）· 数据源 arXiv / OpenAlex / Crossref / Semantic Scholar</div>
-  <div class="meta">更新：2026-12-11 12:0x CST（r396）｜ 双轨：A 最新论文 50%（今日 5/5）· B 经典论文 50%（累计 <b>791</b>）｜ 作者网 <b>827</b>（X 239）｜ 作者信 <b>326</b>（累计，今日 7/12）｜ 回复合计 17 封 / 15 人（实质 15/14 + 婉拒 2）· 退信 25</div>
+  <div class="sub">📄 早报（r391 · 00:00 时窗）+ 补充（r392 · 01:3x / r393 · 03:00 / r394 · 06:00 / r395 · 09:00 / r396 · 12:00 / r397 · 15:00 / r398 · 18:00 时窗）· 今日进度 <b>5 / 5</b>（新日 A 轨一次收满）· B 轨经典 <b>+24 → 797</b>（#774–#797）· 数据源 arXiv / OpenAlex / Crossref / Semantic Scholar</div>
+  <div class="meta">更新：2026-12-11 18:0x CST（r398）｜ 双轨：A 最新论文 50%（今日 5/5）· B 经典论文 50%（累计 <b>797</b>）｜ 作者网 <b>849</b>（X 239）｜ 作者信 <b>328</b>（累计，今日 9/12）｜ 回复合计 17 封 / 15 人（实质 15/14 + 婉拒 2）· 退信 25</div>
 </header>
 
 <div class="note">
@@ -370,6 +370,41 @@
   </table>
 </div>
 
+<h3 class="sec">B 轨 · 经典论文（r398 +3 → 797）</h3>
+
+<div class="card">
+  <h2>795. On the Retention Time Distribution of DRAM（存储/DRAM 保持时间 · tail/main 双分布 + TFE 模型）</h2>
+  <table class="kv">
+    <tr><th>出处 / 年份</th><td>IEEE Transactions on Electron Devices 45(6):1300–1309 · <b>1998</b> · T. Hamamoto, S. Sugiura, S. Sawada（Toshiba）</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>275</b> / Semantic Scholar 238 / Crossref 212（查询日 2026-12-11；&lt;500 按开创范式/方法论常青收）</td></tr>
+    <tr><th>一句话贡献</th><td>首次给出 DRAM <b>保持时间分布</b>的可控模型：分布 = <b>"tail distribution"（尾部，限制刷新）+ "main distribution"（主体）</b>；尾部随<b>存储单元区硼浓度升高而增强</b>（结漏电流增大），引入<b>热电子场发射（TFE）</b>解释——深能级激活能在单元间正态分布 ⇒ <b>log(保持时间) 正态</b>；提出两种压低尾部的方法（降低耗尽层电场 / 降低 TFE 深能级浓度）。</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>data（主，长鑫存储方向）/ designflow / harness / zhulong</b>：存储可靠性题须区分 <b>retention vs soft error（SER #794）vs disturbance（RowHammer #71）</b>；报保持时间须给<b>分布口径</b>（tail vs main、测试温度、fail-bit 判据）；与 #794、#71、#79（DRAMsim3）合成存储可靠性轴。</td></tr>
+    <tr><th>核验</th><td>OpenAlex 200（275）+ S2 200（238）+ Crossref 200（45(6):1300–1309；212）+ DOI；无 arXiv；PDF 因 IEEE 付费墙未取（贡献据 OpenAlex 摘要 + 公认表述，未逐字核）；查重 0。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>796. Robust Boolean Reasoning for Equivalence Checking and Functional Property Verification（形式等价/属性检查 · BDD + 结构变换 + SAT + 随机仿真共享图）</h2>
+  <table class="kv">
+    <tr><th>出处 / 年份</th><td>IEEE Transactions on CAD 21(12):1377–1394 · <b>2002</b> · A. Kuehlmann, V. Paruthi, F. Krohm, M. Ganai（Cadence Berkeley Labs + IBM + NEC）</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>418</b> / Semantic Scholar 365 / Crossref 257（查询日 2026-12-11；&lt;500 按开创范式/方法论常青收）</td></tr>
+    <tr><th>一句话贡献</th><td>指出等价检查/属性检查/逻辑综合/false-path 分析都需要高效布尔推理，但纯 BDD 与纯结构 SAT 各有局限、不够稳健；提出在<b>共享图（AIG）</b>上把 <b>BDD、结构变换、SAT、随机仿真</b>四种技术<b>原生交织</b>，得到各取所长的稳健推理机制，主要用于<b>形式等价检查与属性验证</b>并可推广；实验证明广泛有效。</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>designflow（主）/ harness / zhulong / posttrain</b>：CEC/属性检查题须写明<b>推理后端</b>（结构 SAT / BDD / 混合）与<b>是否用随机仿真剪枝</b>；报「等价/属性成立」须给<b>无界证明或有限界反例</b>；与 #777（cuts+heaps CEC）、#780（符号模型检查）、#783（Chaff SAT）合成形式方法轴。</td></tr>
+    <tr><th>核验</th><td>OpenAlex 200（418）+ S2 200（365）+ Crossref 200（21(12):1377–1394；257）+ DOI；无 arXiv；PDF 因 IEEE 付费墙未取（贡献据 OpenAlex 摘要 + 公认表述，未逐字核）；查重 0。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>797. Self-Aligned Double Patterning Decomposition for Overlay Minimization and Hot Spot Detection（多图形/DFM · SADP 分解最优算法 + 热斑完备）</h2>
+  <table class="kv">
+    <tr><th>出处 / 年份</th><td>ACM/IEEE Design Automation Conference (DAC) 2011, pp.71–76 · <b>2011</b> · H. Zhang, Y. Du, M. D. F. Wong（UIUC）+ R. O. Topaloglu（GlobalFoundries）</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>51</b> / Semantic Scholar 45 / Crossref 30（查询日 2026-12-11；&lt;500 按开创范式/方法论常青收）</td></tr>
+    <tr><th>一句话贡献</th><td>指出 <b>SADP</b> 可在 sub-32nm 降低 overlay 并印 2D 图形，但<b>如何最小化 overlay 地分解版图并做热斑检测仍是开放问题</b>；给出<b>可最优求解的 SADP 分解算法</b>——<b>可分解版图保证 overlay 最小</b>，<b>不可分解版图保证找出全部热斑（完备）</b>，并在 <b>Nangate 开放单元库</b>及更大用例上验证、运行时间有竞争力。</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>designflow（主）/ data / harness / zhulong</b>：多图形分解题须固定<b>图形规则集、窗口、层数（SADP vs SAQP）、overlay 代价模型</b>；判分须分列 <b>overlay 最优性</b> 与 <b>热斑完备性</b>，🚫 混为一个「通过」；与 #775（OPC）、#773（triple patterning）、#793（CMP/DFM）合成 DFM 轴。</td></tr>
+    <tr><th>核验</th><td>OpenAlex 200（51）+ S2 200（45）+ Crossref 200（pp.71–76, DAC 2011, 30）+ DOI；无 arXiv；PDF 因 ACM 付费墙未取（贡献据 OpenAlex 摘要 + 公认表述，未逐字核）；查重 0。</td></tr>
+  </table>
+</div>
+
 <h3 class="sec">对各线的可执行建议（r392 · B 轨补充）</h3>
 <table class="lines">
   <tr><th>线</th><th>可执行建议</th></tr>
@@ -436,6 +471,17 @@
   <tr><td><b>designflow</b></td><td>① 造「高频/无源」题：以 #792 的 f_max/Q_L/CPW 为量级校验，固定节点/叠层/频率，🚫 只给单一 Q；② 造「CMP/DFM」题：以 #793 的 pattern density 主导为判分维度，固定图形参数并区分 die/wafer 尺度；③ 造「存储可靠性」题：以 #794 的 SER vs disturbance vs retention 分类为判分，要求报 FIT/Mbit 口径，作者自报未复现。</td></tr>
 </table>
 
+<h3 class="sec">对各线的可执行建议（r398 · B 轨补充）</h3>
+<table class="lines">
+  <tr><th>线</th><th>可执行建议</th></tr>
+  <tr><td><b>pretrain</b></td><td>无（本轮经典论文不触及预训练配方/吞吐/长上下文）。</td></tr>
+  <tr><td><b>vision</b></td><td>无（本轮不涉多模态波形/视觉编码）。</td></tr>
+  <tr><td><b>harness</b></td><td>① CEC/属性检查题写明<b>推理后端</b>（结构 SAT / BDD / 混合）与<b>是否随机仿真剪枝</b>，要求给无界证明或有限界反例（#796）；② DRAM/存储可靠性题区分 <b>retention vs SER vs disturbance</b>，retention 须给 tail/main 与 fail-bit 口径（#795）；③ 多图形/DFM 题固定规则集/窗口/层数/overlay 代价模型，分列 overlay 最优性与热斑完备性（#797）。</td></tr>
+  <tr><td><b>data</b></td><td>① 存储可靠性样本登记 <b>retention 分布（tail/main）、温度、fail-bit 判据</b>（#795）；② 多图形样本登记 <b>图形规则集、层数（SADP/SAQP）、pitch/密度、Nangate 等基准库</b>（#797）；③ 形式验证样本登记推理后端与随机仿真剪枝开关（#796）。</td></tr>
+  <tr><td><b>zhulong</b></td><td>① 形式验证、存储可靠性、多图形/DFM 三类题与 Pass@1 分节，不混表；② 每类题记录数值口径（后端/证明界、retention 分布、SADP 规则集/层数）以保证跨轮可比。</td></tr>
+  <tr><td><b>designflow</b></td><td>① 造「形式等价/属性」题：以 #796 的混合 BDD+SAT+仿真在共享图为基线，判 proof 或可复现反例，固定后端/超时/种子；② 造「DRAM 保持时间」题：以 #795 的 tail/main + TFE 模型为真值，固定温度/硼浓度/判据，🚫 只给单一「保持时间」；③ 造「SADP 分解」题：以 #797 的 overlay 最优 + 热斑完备为判分维度，固定规则集/层数/Nangate 基准，作者自报未复现。</td></tr>
+</table>
+
 <h3 class="sec">附录 · 本轮检索与核验</h3>
 <ul class="small">
   <li><b>检索式（6 条，arXiv API，间隔 ≥3.2s）</b>：<code>cs.CL AND (agent OR reasoning)</code>；<code>cs.SE AND (agent OR LLM)</code>；<code>cs.LG AND ("language model" OR scaling)</code>；<code>cs.CV AND (multimodal OR vision-language)</code>；<code>cs.AI AND (agent OR "tool use")</code>；<code>cs.CL AND (instruction OR RLHF OR post-training)</code>。</li>
@@ -446,6 +492,7 @@
   <li><b>B 轨核验（r395）</b>：OpenAlex 3/3 <code>200</code>（406 / 250 / 209）+ Semantic Scholar 3/3 <code>200</code>（406 / 211 / 155）+ Crossref 3/3 <code>200</code>（282 / 176 / 181）+ DOI 3/3；三篇均非 arXiv；PDF 未取（IEEE/De Gruyter 付费墙；贡献据摘要 + 公认表述，未逐字核原文，已标注）；3 条条目级查重 0 命中（switch-level / SUPREM / Fomenkov / LPP / process simulation 均 0）。</li>
   <li><b>B 轨核验（r396）</b>：OpenAlex 3/3 <code>200</code>（300 / 449 / 623）+ Crossref 3/3 <code>200</code>（232 / 334 / 525）+ Semantic Scholar 2/3 <code>200</code>（149 / 609；substrate coupling 的 DOI <code>404</code> ⇒ 记「未查」）+ DOI 3/3；三篇均非 arXiv；PDF 未取（IEEE 付费墙；贡献据 OpenAlex <code>abstract_inverted_index</code> 摘要 + 公认表述，未逐字核原文，已标注）；3 条条目级查重 0 命中（substrate coupling / low-power testing / Katti 均 0）。</li>
   <li><b>B 轨核验（r397）</b>：OpenAlex 3/3 <code>200</code>（793 / 152 / 983）+ Semantic Scholar 3/3 <code>200</code>（776 / 145 / 949）+ Crossref 3/3 <code>200</code>（40(1):144–155 / 11(1):129–140 / 22(3):258–266）+ DOI 3/3；三篇均非 arXiv；PDF 未取（IEEE 付费墙；贡献据 OpenAlex <code>abstract_inverted_index</code> 摘要 + 公认表述，未逐字核原文，已标注）；3 条条目级查重 0 命中（mm-wave / pattern-dependent CMP / soft errors 均 0）。</li>
+  <li><b>B 轨核验（r398）</b>：OpenAlex 3/3 <code>200</code>（275 / 418 / 51）+ Semantic Scholar 3/3 <code>200</code>（238 / 365 / 45）+ Crossref 3/3 <code>200</code>（45(6):1300–1309 / 21(12):1377–1394 / DAC 2011 pp.71–76）+ DOI 3/3；三篇均非 arXiv；PDF 未取（IEEE/ACM 付费墙；贡献据 OpenAlex <code>abstract_inverted_index</code> 摘要 + 公认表述，未逐字核原文，已标注）；3 条条目级查重 0 命中（retention time distribution / Robust Boolean reasoning / SADP 均 0）。</li>
 <li><b>B 轨核验</b>：r391 = OpenAlex 3/3 <code>200</code> + Crossref 3/3 <code>200</code> + DOI 3/3；r392 = <b>OpenAlex 当日 <code>429</code>（日额度耗尽 ⇒ 记 infra）</b>，改用 <b>Semantic Scholar 3/3 <code>200</code> + Crossref 3/3 <code>200</code> + DOI 3/3</b>（被引口径：S2 311 / 402 / 1,408，Crossref 98 / 352 / 1,296；不写 OpenAlex 估算）；6 篇均非 arXiv；PDF 付费墙未取（贡献据摘要/题名 + 公认表述，未逐字核原文，已标注）。</li>
 </ul>
 

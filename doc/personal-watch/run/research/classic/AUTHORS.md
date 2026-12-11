@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-11 18:0x · r398 · 18:00 时窗）**：作者 **849** 人（编号最大 **849**，本轮 **+8**：Takeshi Hamamoto / S. Sugiura / S. Sawada〔Toshiba，DRAM 保持时间 #795 三作者；工业界无公开明文邮箱 ⇒ 只建档〕/ Viresh Paruthi〔IBM Austin，#796 二作〕/ Malay Ganai〔NEC Princeton，#796 末位〔无 A 级明文邮箱 ⇒ 只建档〕/ Hongbo Zhang / Yuelin Du〔UIUC，#797 一/二作；早期作者无明文 ⇒ 只建档〕/ Rasit Onur Topaloglu〔GlobalFoundries，#797 末位；工业界 ⇒ 只建档〕；另 #796 一作 Andreas Kuehlmann 已 #788、三作 Florian Krohm 已 #789、#797 三作 Martin D. F. Wong 已 #429 均不重复；X 均未读到可核验本人外链、不猜）· X 已核验 **239**（+0）· 已发信 **328**（本轮 **+1**：**#330 Martin D. F. Wong**〔SADP 分解 #797，中文正文 218 汉字，A 级 `mdfwong@illinois.edu`，`SENT OK 18:04:43`〕；今日 **9/12**）· 实质回信 **15 封 / 14 位作者**（发出口径 15/328 ≈**4.57%**；IMAP 只读 INBOX **106**，`SINCE 10-Dec-2026` = **6**：[101] huggingface 登录 / [102] Facebook / [103] Mishchenko 已摘录 / [104] Postmaster 退信〔#324〕/ [105] Facebook 营销 / [106] huggingface 登录 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **25** · 无应答(>14d) 32 · 未到期 **253**（#330 +1）⇒ 15+2+1+25+32+253=**328** ✔；回复合计 17 封/15 人 ≈**5.18%**（17/328）
 > **当前计数（2026-12-11 15:0x · r397 · 15:00 时窗）**：作者 **841** 人（编号最大 **841**，本轮 **+14**：Chinh H. Doan / Sohrab Emami / Ali M. Niknejad〔UC Berkeley，mm-wave CMOS #792；Niknejad `niknejad@eecs.berkeley.edu` Berkeley 官方个人页 `mailto:` 明文 **A 级，已发信 #329**；Doan/Emami 邮箱未核 ⇒ 只建档〕/ R. W. Brodersen〔UC Berkeley，#792 末位；邮箱未核 ⇒ 只建档〕/ Brian E. Stine / Dennis O. Ouma / R. Divecha / Duane S. Boning / J. E. Chung〔MIT，CMP #793；均无 A 级明文邮箱 ⇒ 只建档〕/ Dale L. Hetherington〔Sandia〕/ C. R. Harwood / O. S. Nakagawa / Soo-Young Oh〔HP，CMP #793；只建档〕/ R. Baumann〔Texas Instruments，Soft Errors #794 独著；无公开明文邮箱 ⇒ 只建档〕；X 均未读到可核验本人外链、不猜）· X 已核验 **239**（+0）· 已发信 **327**（本轮 **+1**：**#329 Niknejad**〔mm-wave CMOS #792，英文 199 词，`SENT OK 15:02:21`〕；今日 **8/12**）· 实质回信 **15 封 / 14 位作者**（发出口径 15/327 ≈**4.59%**；IMAP 只读 INBOX **105**，`SINCE 10-Dec-2026` = **5**：[101] huggingface 登录 / [102] Facebook / [103] Mishchenko 已摘录 / [104] Postmaster 退信〔#324〕/ [105] Facebook 公共主页营销 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **25** · 无应答(>14d) 32 · 未到期 **252**（#329 +1）⇒ 15+2+1+25+32+252=**327** ✔；回复合计 17 封/15 人 ≈**5.20%**（17/327）
 > **当前计数（2026-12-11 12:0x · r396 · 12:00 时窗）**：作者 **827** 人（编号最大 **827**，本轮 **+7**：Ranjit Gharpurey〔UC Berkeley 论文时 / 后 UT Austin·TI；#789 一作；邮箱未核〕/ Robert G. Meyer〔UC Berkeley；#789 二作；邮箱未核〕/ Patrick Girard〔LIRMM/CNRS，`girard@lirmm.fr` 本人页 `girard at lirmm dot fr` 逐词解码 **A 级，已发信 #328**；#790 独著〕/ Guruprasad Katti / Michele Stucchi / Kristin De Meyer / Wim Dehaene〔IMEC / KU Leuven，#791；工业界或 JS 渲染页面无公开明文邮箱 ⇒ 只建档〕；X 均未读到可核验本人外链、不猜）· X 已核验 **239**（+0）· 已发信 **326**（本轮 **+1**：**#328 Girard**〔低功耗测试 #790，法文称谓 + 英文正文 157 词，`SENT OK 12:04:41`〕；今日 **7/12**）· 实质回信 **15 封 / 14 位作者**（发出口径 15/326 ≈**4.60%**；IMAP 只读 INBOX **105**，`SINCE 10-Dec-2026` = **5**：[101] huggingface 登录 / [102] Facebook / [103] Mishchenko 已摘录 / [104] Postmaster 退信〔#324〕/ [105] Facebook 公共主页营销 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **25** · 无应答(>14d) 32 · 未到期 **251**（#328 +1）⇒ 15+2+1+25+32+251=**326** ✔；回复合计 17 封/15 人 ≈**5.21%**（17/326）
 > **当前计数（2026-12-11 09:0x · r395 · 09:00 时窗）**：作者 **820** 人（编号最大 **820**，本轮 **+9**：Randal E. Bryant〔CMU，switch-level #786 独著；`Randy.Bryant@cs.cmu.edu` 官方页 `Randy dot Bryant at cs dot cmu dot edu` 逐词解码 **A 级，已发信 #327**〕/ C. P. Ho / James D. Plummer / S. E. Hansen / R. W. Dutton〔SUPREM III #787；无 A 级明文邮箱 ⇒ 只建档〕/ Igor V. Fomenkov / David C. Brandt / Alex I. Ershov / Alexander A. Schafgans〔EUV LPP #788；ASML/Cymer 无公开明文邮箱 ⇒ 只建档〕；X 均未读到可核验本人外链、不猜）· X 已核验 **239**（+0）· 已发信 **325**（本轮 **+1**：**#327 Bryant**〔英文 199 词，`SENT OK 09:03:07`〕；今日 **6/12**）· 实质回信 **15 封 / 14 位作者**（发出口径 15/325 ≈**4.62%**；IMAP 只读 INBOX **104**，`SINCE 10-Dec-2026` = **4** 全已知 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **25** · 无应答(>14d) 32 · 未到期 **250**（#327 +1）⇒ 15+2+1+25+32+250=**325** ✔；回复合计 17 封/15 人 ≈**5.23%**（17/325）
@@ -11501,3 +11502,108 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪**（只建档） |
 | 备注 | 价值点：**软错误/SER、存储可靠性** → serves **data / designflow / harness**。 |
+
+
+### 842. Takeshi Hamamoto（未发信 · 邮箱未核）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Takeshi Hamamoto |
+| 机构 | **Toshiba**（日本；ULSI Device Engineering Laboratory, Yokohama；论文时） |
+| 代表论文 | On the retention time distribution of dynamic random access memory (DRAM)（IEEE TED 1998，**#795**，一作） |
+| 邮箱 | 未核（工业界，无公开明文邮箱 ⇒ 不猜） |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（只建档） |
+| 备注 | 价值点：**DRAM 保持时间 tail/main 分布 + TFE 模型** → serves **data / designflow / harness**。 |
+
+### 843. S. Sugiura（未发信 · 邮箱未核）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | S. Sugiura |
+| 机构 | **Toshiba**（日本；Semiconductor Division, Kawasaki；论文时） |
+| 代表论文 | On the retention time distribution of dynamic random access memory (DRAM)（IEEE TED 1998，**#795**，二作） |
+| 邮箱 | 未核（工业界，无公开明文邮箱 ⇒ 不猜） |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（只建档） |
+| 备注 | 价值点：**DRAM 保持时间/漏电** → serves **data / harness**。 |
+
+### 844. S. Sawada（未发信 · 邮箱未核）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | S. Sawada |
+| 机构 | **Toshiba**（日本；Semiconductor Division, Kawasaki；论文时） |
+| 代表论文 | On the retention time distribution of dynamic random access memory (DRAM)（IEEE TED 1998，**#795**，三作） |
+| 邮箱 | 未核（工业界，无公开明文邮箱 ⇒ 不猜） |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（只建档） |
+| 备注 | 价值点：**DRAM 保持时间/刷新** → serves **data / harness**。 |
+
+### 845. Viresh Paruthi（未发信 · 邮箱未核）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Viresh Paruthi |
+| 机构 | **IBM**（美国；IBM Enterprise Systems Group, Austin, TX；论文时） |
+| 代表论文 | Robust Boolean reasoning for equivalence checking and functional property verification（IEEE TCAD 2002，**#796**，二作） |
+| 邮箱 | 未核（IBM 工业界，无公开明文邮箱 ⇒ 不猜） |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（只建档） |
+| 备注 | 价值点：**形式等价/属性检查、SAT+BDD 混合推理** → serves **designflow / harness**。 |
+
+### 846. Malay Ganai（未发信 · 邮箱未核）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Malay Ganai |
+| 机构 | **NEC**（美国；NEC C&C Innovation Research Laboratories, Princeton, NJ；论文时） |
+| 代表论文 | Robust Boolean reasoning for equivalence checking and functional property verification（IEEE TCAD 2002，**#796**，末位） |
+| 邮箱 | 未核（工业界，无公开明文邮箱 ⇒ 不猜） |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（只建档） |
+| 备注 | 价值点：**形式验证、混合 SAT/BDD 推理** → serves **designflow / harness**。 |
+
+### 847. Hongbo Zhang（未发信 · 邮箱未核）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hongbo Zhang |
+| 机构 | **University of Illinois at Urbana-Champaign**（美国；Department of ECE；论文时） |
+| 代表论文 | Self-aligned double patterning decomposition for overlay minimization and hot spot detection（DAC 2011，**#797**，一作） |
+| 邮箱 | 未核（学生/早期作者，无公开明文邮箱 ⇒ 不猜） |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（只建档） |
+| 备注 | 价值点：**SADP 版图分解、多图形/DFM** → serves **designflow / data**。 |
+
+### 848. Yuelin Du（未发信 · 邮箱未核）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yuelin Du |
+| 机构 | **University of Illinois at Urbana-Champaign**（美国；Department of ECE；论文时） |
+| 代表论文 | Self-aligned double patterning decomposition for overlay minimization and hot spot detection（DAC 2011，**#797**，二作） |
+| 邮箱 | 未核（学生/早期作者，无公开明文邮箱 ⇒ 不猜） |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（只建档） |
+| 备注 | 价值点：**多图形分解、DFM** → serves **designflow**。 |
+
+### 849. Rasit Onur Topaloglu（未发信 · 邮箱未核）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Rasit Onur Topaloglu |
+| 机构 | **GlobalFoundries**（美国；论文时） |
+| 代表论文 | Self-aligned double patterning decomposition for overlay minimization and hot spot detection（DAC 2011，**#797**，末位） |
+| 邮箱 | 未核（工业界，无公开明文邮箱 ⇒ 不猜） |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（只建档） |
+| 备注 | 价值点：**DFM/多图形、工艺协同设计** → serves **designflow / data**。 |

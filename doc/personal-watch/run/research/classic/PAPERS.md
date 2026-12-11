@@ -13082,3 +13082,49 @@
 | 与我们工作的关系 | **data（主 · 存储可靠性/失效模式语料，长鑫存储方向）/ designflow（次 · 可靠性作为独立于性能的保真度层）/ harness（次 · 判分须独立 checker + 错误率口径）/ zhulong（次）**。<b>动作</b>：① 存储可靠性题必须区分 **soft error（SER，辐射翻转）vs disturbance（RowHammer #71）vs retention（保持时间）**，🚫 混为一类；② 报 SER 须给 **FIT/Mbit、工艺节点、海拔/中子通量**口径；③ 与已收 #71（RowHammer）、#79（DRAMsim3）、r375（Hamming ECC）合成「存储可靠性 → 错误率 → 防护/模拟」轴。 |
 | 首次收录 | **2026-12-11**（r397 · 15:0x） |
 | 核验状态 | OpenAlex **`200`**（983）+ Semantic Scholar **`200`**（949）+ Crossref **`200`**（22(3):258–266）+ DOI `10.1109/mdt.2005.69`；无 arXiv；PDF 因 IEEE 付费墙**未取**（贡献据 OpenAlex `abstract_inverted_index` 摘要 + 领域公认表述，未逐字核原文）；条目级查重 0 命中（mdt.2005.69 0 / "Soft Errors in Advanced" 0 / "Baumann" 0）。 |
+
+
+## 795. On the retention time distribution of dynamic random access memory (DRAM)（存储/DRAM 保持时间 · tail/main 双分布 + TFE 模型）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | On the retention time distribution of dynamic random access memory (DRAM) |
+| 作者（前 3） | Takeshi Hamamoto · S. Sugiura · S. Sawada（共 **3** 位；机构 **Toshiba**〔日本；Hamamoto = ULSI Device Engineering Laboratory, Yokohama；Sugiura/Sawada = Semiconductor Division, Kawasaki〕） |
+| 年份 | **1998**（IEEE Transactions on Electron Devices 45(6):1300–1309） |
+| 会议 / 期刊 | **IEEE Transactions on Electron Devices**（Crossref vol 45, iss 6, pp.1300–1309） |
+| 被引数 | **275**（OpenAlex `10.1109/16.678551`，查询日 **2026-12-11**；Semantic Scholar 238 / Crossref 212）— ⚠️ **低于 §1「被引 ≥500」门槛**，按判据 ②「开创范式」/③「方法论常青」收录：首次给出 DRAM 保持时间分布的可控双分布（tail + main）模型。 |
+| arXiv / DOI | 无 arXiv（期刊论文）｜DOI <https://doi.org/10.1109/16.678551> |
+| 一句话贡献 | 研究高密度 DRAM 的**保持时间（retention time）分布**并首次给出可控模型：分布由 **"tail distribution"（尾部，限制刷新特性）+ "main distribution"（主体）** 组成；尾部随**存储单元区硼浓度升高而增强**（源于存储节点结漏电流增大），并引入**热电子场发射（TFE, thermionic field emission）**解释——存储节点 pn 结高电场增强深能级 TFE，深能级**激活能在各单元间正态分布 ⇒ log(保持时间) 呈正态分布**；最后提出**两种压低尾部**的方法（降低存储节点耗尽层电场 / 降低 TFE 深能级浓度）。 |
+| 与我们工作的关系 | **data（主 · 存储可靠性/保持时间失效语料，长鑫存储方向）/ designflow（次 · 保持时间作为独立于性能的可靠性保真度层）/ harness（次 · 判分须区分 tail vs main 并给 retention 分布口径）/ zhulong（次）**。<b>动作</b>：① DRAM 可靠性题必须区分 **retention（保持/刷新）vs soft error（SER #794）vs disturbance（RowHammer #71）**，🚫 混为一类；② 报保持时间须给**分布口径**（tail vs main、测试温度、fail-bit 判据），🚫 只给单一「保持时间」；③ 与已收 #794（软错误 SER）、#71（RowHammer）、#79（DRAMsim3）合成「存储可靠性 → 错误率 → 模拟」轴。 |
+| 首次收录 | **2026-12-11**（r398 · 18:0x） |
+| 核验状态 | OpenAlex **`200`**（275）+ Semantic Scholar **`200`**（238）+ Crossref **`200`**（45(6):1300–1309；212）+ DOI `10.1109/16.678551`；无 arXiv；PDF 因 IEEE 付费墙**未取**（贡献据 OpenAlex `abstract_inverted_index` 摘要 + 领域公认表述，未逐字核原文）；条目级查重 0 命中（16.678551 0 / "retention time distribution" 0 / "Hamamoto" 0）。 |
+
+## 796. Robust Boolean Reasoning for Equivalence Checking and Functional Property Verification（形式等价/属性检查 · BDD + 结构变换 + SAT + 随机仿真共享图）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Robust Boolean reasoning for equivalence checking and functional property verification |
+| 作者（前 3） | Andreas Kuehlmann · Viresh Paruthi · F. Krohm（共 **4** 位，另 Malay Ganai；机构 **Cadence Berkeley Labs + IBM + NEC**〔Kuehlmann = Cadence Berkeley Labs；Paruthi = IBM Austin；Krohm = IBM Hopewell；Ganai = NEC Princeton〕） |
+| 年份 | **2002**（IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems 21(12):1377–1394） |
+| 会议 / 期刊 | **IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems**（Crossref vol 21, iss 12, pp.1377–1394） |
+| 被引数 | **418**（OpenAlex `10.1109/tcad.2002.804386`，查询日 **2026-12-11**；Semantic Scholar 365 / Crossref 257）— <500，按判据 ②「开创范式」/③「方法论常青」收录：把 BDD/SAT/结构变换/随机仿真四种正交方法在**共享图（AIG）** 上原生交织，成为稳健布尔推理（及 SAT sweeping / CEC）的经典。 |
+| arXiv / DOI | 无 arXiv（期刊论文）｜DOI <https://doi.org/10.1109/tcad.2002.804386> |
+| 一句话贡献 | 指出 CAD 中**等价检查 / 属性检查 / 逻辑综合 / false-path 分析**都需要高效布尔推理，但纯 BDD（规范表示）与纯结构 SAT 各有局限、都不够稳健；作者提出在**共享图表示**上把 **BDD、结构变换、SAT 过程、随机仿真**四种技术**原生交织**，得到各取所长的稳健推理机制，主要用于**形式等价检查与属性验证**并可推广到其它 CAD 应用，实验证明在广泛用例上有效。 |
+| 与我们工作的关系 | **designflow（主 · CEC/形式验证类题的真值与边界）/ harness（次 · 判分须区分 SAT / BDD / 混合推理的口径与难度）/ zhulong（次 · 形式方法作为独立能力轴）/ posttrain（次 · agent 做形式推理的 harness）**。<b>动作</b>：① CEC/属性检查题须写明**推理后端**（结构 SAT / BDD / 混合）与**是否用随机仿真剪枝**，否则不可比；② 报「等价/属性成立」须给**是否无界证明或有限界反例**（与已收 IC3 #〔r387〕、Symbolic MC #780 对齐）；③ 与 #777（cuts+heaps CEC）、#780（符号模型检查）、#783（Chaff SAT）合成「布尔推理 → 等价/模型检查 → SAT 工程」形式方法轴。 |
+| 首次收录 | **2026-12-11**（r398 · 18:0x） |
+| 核验状态 | OpenAlex **`200`**（418）+ Semantic Scholar **`200`**（365）+ Crossref **`200`**（21(12):1377–1394；257）+ DOI `10.1109/tcad.2002.804386`；无 arXiv；PDF 因 IEEE 付费墙**未取**（贡献据 OpenAlex `abstract_inverted_index` 摘要 + 领域公认表述，未逐字核原文）；条目级查重 0 命中（tcad.2002.804386 0 / "Robust Boolean reasoning" 0 / "Robust Boolean" 0）。 |
+
+## 797. Self-Aligned Double Patterning Decomposition for Overlay Minimization and Hot Spot Detection（多图形/DFM · SADP 分解最优算法 + overlay 最小 + 热斑完备）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Self-aligned double patterning decomposition for overlay minimization and hot spot detection |
+| 作者（前 3） | Hongbo Zhang · Yuelin Du · Martin D. F. Wong（共 **4** 位，另 Rasit Onur Topaloglu；机构 **University of Illinois at Urbana-Champaign + GlobalFoundries**〔Zhang/Du/Wong = UIUC ECE；Topaloglu = GLOBALFOUNDRIES〕） |
+| 年份 | **2011**（ACM/IEEE Design Automation Conference (DAC) 2011, pp.71–76） |
+| 会议 / 期刊 | **ACM/IEEE Design Automation Conference (DAC)**（Crossref pp.71–76；2011-06-05） |
+| 被引数 | **51**（OpenAlex `10.1145/2024724.2024741`，查询日 **2026-12-11**；Semantic Scholar 45 / Crossref 30）— ⚠️ **远低于 §1「被引 ≥500」门槛**，按判据 ②「开创范式」/③「方法论常青」收录：SADP **版图分解**（多图形/DFM 的核心子问题）的代表算法，把「最小化 overlay + 完备热斑检测」变成可判定问题。 |
+| arXiv / DOI | 无 arXiv（会议论文）｜DOI <https://doi.org/10.1145/2024724.2024741> |
+| 一句话贡献 | 指出 **SADP（self-aligned double patterning）** 是可在 sub-32nm 降低 overlay 并印出 2D 图形的有前景技术，而**如何在最小化 overlay 的前提下分解版图并做热斑检测仍是开放问题**；本文给出**可最优求解的 SADP 分解算法**——对**可分解版图保证找到使 overlay 最小的分解**，对**不可分解版图保证找出全部热斑（完备）**，并在 **Nangate 开放单元库**及更大用例上验证、运行时间有竞争力。 |
+| 与我们工作的关系 | **designflow（主 · SADP/多图形与 DFM 类题的判分口径、热斑完备性要求）/ data（次 · Nangate 开放单元库 / 图形密度 / pitch 作为版图特征）/ harness（次 · 判分须区分可分解 vs 不可分解、是否完备找热斑）/ zhulong（次）**。<b>动作</b>：① 多图形分解题必须固定**图形规则集、窗口、层数（SADP vs SAQP）、overlay 代价模型**，🚫 只报「分解成功」不给口径；② 判分须分别给 **overlay 最优性** 与 **热斑完备性**（找全 vs 找部分），🚫 混为一个「通过」；③ 与已收 #775（OPC）、#773（triple patterning）、#793（CMP/DFM）合成「光刻修正 → 多图形分解 → 制造变异」DFM 轴。 |
+| 首次收录 | **2026-12-11**（r398 · 18:0x） |
+| 核验状态 | OpenAlex **`200`**（51）+ Semantic Scholar **`200`**（45）+ Crossref **`200`**（pp.71–76, DAC 2011, 30）+ DOI `10.1145/2024724.2024741`；无 arXiv；PDF 因 ACM 付费墙**未取**（贡献据 OpenAlex `abstract_inverted_index` 摘要 + 领域公认表述，未逐字核原文）；条目级查重 0 命中（2024724.2024741 0 / "Self-aligned double patterning decomposition" 0 / "SADP" 0）。 |

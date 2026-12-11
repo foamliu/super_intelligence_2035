@@ -1,0 +1,15 @@
+Wong 教授，您好，
+
+我是刘杨，做 LLM agent 方向的研究，主页 https://foamliu.github.io/。
+
+我一直把您与 Hongbo Zhang、Yuelin Du、R. O. Topaloglu 的《Self-aligned double patterning decomposition for overlay minimization and hot spot detection》(DAC 2011) 当作把「多重曝光分解」从经验变成可判定问题的参考。文中三点对我们尤其关键：可分解版图能保证把 overlay 压到最小；不可分解版图能保证找出全部热斑；且用 Nangate 开放单元库验证。
+
+想请教三个问题：
+1. 「最优分解」的最小 overlay 是精确最优还是相对某个代价模型最优？代价模型里 overlay 与缝图（stitch）数量如何取舍？
+2. 「保证找出全部热斑」是否依赖固定的图形窗口与分解规则集？工艺从 SADP 换到 SAQP、或设计规则更新后，判据要重推多少？
+3. 把该算法接进 LLM agent 的 DRC/DFM 闭环时，最容易被误判为可分解的边界情形是哪几类？
+
+感谢指点。
+
+祝好，
+Yang Liu
