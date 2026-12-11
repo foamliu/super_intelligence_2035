@@ -2140,5 +2140,5 @@ a36vu					parked		2026-12-03 13:05	r1745: a36vu real session (39msgs) = Aether v
 1796697320551_kfm6q.messages.json	qiang3xu	hfeg0plg58	39	spice_sim	case	EDA-Eval-DesignFlow-ChktoggleLogMergeProduce-001	2026-12-11 14:02	ChktoggleLogMergeProduce-001: merge .chktoggle intnode/intnoden/compclk logs into summary table
 1795853359045_kphyc.messages.json	e0039396	hfeg0plg72	30	spice_sim	parked		2026-12-11 15:59	debug-Q&A FineSim -np crash thin pool-dry r2256
 1796780408489_5zz5q.messages.json	jianilu	hfeg0plg101	28	spice_sim	parked		2026-12-11 15:59	explain-how .tran/PWL Q&A thin pool-dry r2256
-1796782843062_syoh2.messages.json	ymhuang	hfeg0plg11	244	spice_sim	claimed		2026-12-11 16:02	
+1796782843062_syoh2.messages.json	ymhuang	hfeg0plg11	244	spice_sim	case	EDA-Eval-DesignFlow-IbiasPrePostSimDiagnoseProduce-001	2026-12-11 23:12	
 1796436513603_ip7rw.messages.json	haifengf	hfeg0plg05	14	spice_sim	parked		2026-12-11 16:27	r2258: skill-exec IO_MuxStage1_sim, U#0=skill path only, content fields empty, thin produce-task reject
