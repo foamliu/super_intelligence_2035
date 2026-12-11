@@ -5,16 +5,14 @@
 
 WAITING: 0
 
-> 🟢 **wake1494（2026-12-11 19:37 · survey2 orchestration running · MiniCPM5-1B codegen ~55/158 · Llama-3.2-3B=0% done）**：
-> - **infra 健康**：RAG :9003 UP(404) / MCP :18888 UP(404) / SSH tunnel PID 1501818 alive
-> - **GPU**：GPU0-3=root SGLang ~44GB/卡 / GPU4=vLLM minicpm5-1b(39GB,100%) / GPU5-6 空 / GPU7=vision(14GB)
-> - **pretrain 现状**：step~454k/700k ETA≈2027-01-03
-> - **survey2 进展**：orchestration PID 866249 运行中（第2个模型 minicpm5-1b codegen ~55/158 tasks started, 8 workers active, 最老worker elapsed~19min, tasks完成快(1B生成gibberish后cline快速放弃), ETA~21:00）。**Llama-3.2-3B=0%(infra:hermes parser不兼容,0/158代码生成,所有completion=None, summary已修正)**。eval watcher PID 913777 运行中自动评测后续模型。
-> - **修复2个bug**：①JSONL文件名模式不匹配(batch_id含`_survey2_run1_`但实际JSONL用独立时间戳)→创建eval watcher脚本绕过; ②EDA-Eval-Framework benchmark文件NFS stale handle→复制+merge_benchmarks.py注入lang/host字段修复
-> - **模型下载状态**：✅ ALL 9 models now have local weights
+> 🟢 **wake1495（2026-12-11 19:48 · survey2 orchestration running · MiniCPM5-1B codegen ~58/158 · Llama=0% done）**：
+> - **infra 健康**：RAG :9003 UP(404) / MCP :18888 UP(404) / SSH tunnel PID 1501818 alive(384753s)
+> - **GPU**：GPU0-3=root SGLang ~44GB/卡 / GPU4=vLLM minicpm5-1b(39GB,97%) / GPU5-6 空 / GPU7=vision(14GB)
+> - **survey2 进展**：orch PID 866249 运行中。**Llama-3.2-3B=0%(infra:hermes parser,0/158 code,eval watcher确认0 assembled)**。MiniCPM5-1B codegen ~58/158(8 workers,1B生成gibberish,仅1 .py,ETA~21:30)。eval watcher PID 913777 运行中。
+> - **orch JSONL lookup bug**：orch脚本找JSONL失败(batch_id vs实际时间戳不匹配)→标记infra_fail→kill serve→下一模型。eval watcher绕过此bug(±10s窗口+最近文件fallback)自动评测。所有9模型权重✅。
 > - **vLLM venv**：`/tmp/vllm_local_venv`（local disk, 40s startup）
-> - **git**：origin/main=8cf6d98db6(wake1493) / 本线最后提交=8cf6d98db6(wake1493)
-> - **ops inbox**：无 posttrain 新令（RUN_ID 362 = harness 线 .29）
+> - **git**：origin/main=ab421e8b93(pretrain heartbeat) / 本线最后提交=a7950f385f(wake1494)
+> - **ops inbox**：无 posttrain 新令
 > - **loop**：posttrain loop PID 495769 运行中
 
 > 📦 **wake1489-1492（2026-12-11 16:50-17:59 · heartbeat+survey2启动 · 均已被取代）**→ 要点：infra UP, survey1 闭合, survey2 启动。
