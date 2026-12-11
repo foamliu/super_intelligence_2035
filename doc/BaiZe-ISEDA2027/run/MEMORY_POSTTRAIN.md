@@ -5,20 +5,21 @@
 
 WAITING: 0
 
-> 🟢 **wake1456（2026-12-11 12:0x · 🔴 wake1440+1209 用户令 · survey 全部闭合 · 17 模型完成）**：
-> - **✅ 本轮收尾 3 模型**（上轮 wake1455 启动的 Phi-4-mini/Granite/Llama 已完成 codegen+eval）：
->   - **Phi-4-mini = 0%**（INFRA）— 3 parser 全试（phi4_json/hermes/llama3_json/mistral），均 0 code 生成。phi4_json: 158 codegen 但 JSONL completion 字段="pass"（无代码），eval 组装 0 脚本。hermes: 158 立即 fail。llama3_json/mistral: vLLM 启动 40-50s 后崩溃。落盘 `baseline_phi-4-mini-phi4json_survey_rerun1_summary.json`（已修正 pass_rate=0.0%+infra_reason）。
->   - **Granite-4.2-8b = 0%**（INFRA·部分兼容）— 3 parser 全试（granite42/hermes/mistral）。granite42 最佳: 10/158 code, 5 assembled, 0 pass。hermes: 3 code, 3 assembled, 0 pass。mistral: 0 code, 158 timeout。落盘 `baseline_granite-4.2-8b_survey_rerun1_summary.json`（已更新 parsers_tried 详情）。Granite vLLM :8098 已 kill（GPU5 释放）。
->   - **Llama-3.2-3B = 0%**（INFRA）— vLLM :8096 崩溃后仅 10/158 codegen, 5 assembled, 0 pass。GPU6 已空。落盘 `baseline_llama-3.2-3b_survey_rerun1_summary.json`。
-> - **✅ survey 全部完成（17 模型）**，最终排名：
->   GLM-5.2(cloud)=73.42% > **MiniCPM5-1B=72.15%⚠️** > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > Granite-4.2-8b=0%(infra) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra) > GLM-4-9B=0%(infra,旧)
->   - **MiniCPM5-15B-A2.5B SKIP**（MoE 不支持 vLLM 0.33.0）
->   - 3 个 0% 均为 INFRA（parser 不兼容/服务器崩溃），非能力结论
-> - **GPU 现状**：GPU0-3=root SGLang / GPU4=MiniCPM5-1B :8094(verify,23GB) / GPU5=空(已释放) / GPU6=空 / GPU7=vision(11GB)
-> - **RAG :9003 UP** / **MCP :18888 UP** / **tunnel :3333 UP** / 沙盒 UP
-> - **下一步**：①更新 HTML survey 报告 ②主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-03 ③wake1440 令 B(infra 清零)对 0% 模型=parser 不兼容无法清零（如实标注 infra）
+> 🟢 **wake1457（2026-12-11 12:3x · HTML survey 报告更新至 17 模型最终版 · survey 闭合）**：
+> - **✅ 更新 HTML survey 报告** `reports/report_model_survey_final_zh.html`：
+>   - 旧报告（Dec 10 00:27）仅含 14 模型 → 更新为 **17 模型最终版**
+>   - 新增 3 个有效模型行：MiniCPM5-1B=72.15%、MiniCPM5-2B survey=39.87%、Ministral-3-8B=39.24%、Qwen3.5-2B=3.80%
+>   - 新增 Llama-3.2-3B=0%(infra) 行（server crash）
+>   - 更新 Phi-4-mini/Granite 行为最新 rerun1 数据（多 parser 详情）
+>   - 新增 §五 GLM-5.2 4-run 方差分析表
+>   - 新增 MiniCPM5-1B 异常表现标注（⚠ 1B 超越大模型）
+>   - 更新 §三 规模表含 1B/3B 行 + §四 基线对比含全部 13 有效模型
+> - **修正 stale rebase-apply**：NFS 共享副本残留空 rebase-apply 目录（仅 autostash 文件），已清理
+> - **GPU 现状**：GPU0-3=root SGLang / GPU4=MiniCPM5-1B :8094(23GB) / GPU5=空 / GPU6=空 / GPU7=vision(13GB)
+> - **RAG :9003 UP** / **tunnel :3333 UP**
+> - **下一步**：①提交本轮文件（MEMORY+summary JSONs+HTML 报告）②主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-03
 >
-> 📦 **wake1455（2026-12-10 17:0x · Ministral+MCP5-1B 完成 · Phi/Granite/Llama 启动）**→ 要点：Ministral=39.24%✅; MiniCPM5-1B=72.15%✅(惊人); parser 确认 granite4+phi4_mini_json; Granite chat_template 修复; MCP5-15B MoE SKIP。已被 wake1456 取代。
+> 📦 **wake1456（2026-12-11 12:0x · survey 全部闭合 · 17 模型完成）**→ 要点：Phi-4-mini=0%(infra,4 parser)/Granite=0%(infra,3 parser)/Llama=0%(infra,server crash) 收尾; survey 17 模型排名定稿; GPU5/6 释放。已被 wake1457 取代。
 > 📦 **wake1450-1454（2026-12-10 14:0x–16:5x · 三路并行 eval+parser 确认+脚本就绪 · 均已被取代）**→ 要点：三路 codegen 启动(Ministral/MCP5-1B/Llama); parser 确认(granite4+phi4_mini_json); survey2_single.sh GPU/PORT 可配; MCP5-1B 0 failure 全 158 codegen。
 > 📦 **wake1442-1445（2026-12-10 10:4x–12:2x · GLM-5.2 rerun4 + vLLM mistral parser bug 修复 · 均已被取代）**→ 要点：GLM-5.2 方差根因=沙盒评分非确定性; Ministral vLLM mistral parser bug=`GrammarFactory.get_lark_from_jinja()`缺`force_tool_names`。
 
@@ -95,10 +96,10 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake1456。**🟢 wake1440+1209 用户令 survey 全部闭合 · 17 模型完成**。**完整 survey 结果**：GLM-5.2(cloud)=73.42% > **MiniCPM5-1B=72.15%⚠️** > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > Granite=0%(infra) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain iter≈441k/700k ETA≈2027-01-03。
-  - 已完成: P0-P3预备✅;R1-R211✅;A0 5-run✅;A1 5-run✅;**survey 17模型全部闭合✅**;GLM-5.2 4-run✅;Phi-4-mini=0%(infra,3 parser全试)✅;Granite=0%(infra,3 parser全试)✅;Llama=0%(infra,server crash)✅。
-  - 下一步: **更新 HTML survey 报告 → 主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-03**。
-  - GPU 现状: GPU0-3=root SGLang / GPU4=MiniCPM5-1B :8094(verify) / GPU5=空 / GPU6=空 / GPU7=vision。
+- PHASE: posttrain-wake1457。**🟢 survey 全部闭合 · 17 模型 HTML 报告已更新**。**完整 survey 结果**：GLM-5.2(cloud)=73.42% > **MiniCPM5-1B=72.15%⚠️** > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > Granite=0%(infra) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain iter≈441k/700k ETA≈2027-01-03。
+  - 已完成: P0-P3预备✅;R1-R211✅;A0 5-run✅;A1 5-run✅;**survey 17模型全部闭合✅**;GLM-5.2 4-run✅;**HTML 报告更新至 17 模型最终版✅**。
+  - 下一步: **主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-03**。
+  - GPU 现状: GPU0-3=root SGLang / GPU4=MiniCPM5-1B :8094(verify,23GB) / GPU5=空 / GPU6=空 / GPU7=vision(13GB)。
 - 阻塞: R0=诚实负结果(proxy reward 无方向信号);R2 5-run mean≈0.475% decisively负;RL 基座=MiniCPM5-2B/SFT step105。GPU 现状:GPU0-3=root SGLang/GPU4=Ministral:8097/GPU5=MiniCPM5-1B:8098/GPU6=Llama-3.2-3B:8096/GPU7=vision。沙盒经 dual-nix-tunnel 通。verl 0.4.0 GRPO 结论性 BLOCKED(自写单进程 GRPO loop 替代)。**正式 SFT/RL 阻塞于 pretrain ckpt ETA≈2027-01-04**。
 - 未完成指令: **wake1440 用户令**（survey 复测+infra 清零+补充5模型）**全部闭合✅**。A=GLM-5.2 rerun4✅73.42%; B=17模型 trace 审查+infra 清零（3个0%模型=parser不兼容/服务器崩溃，无法清零，如实标注infra）; C=补充5模型全部完成（Qwen3.5-2B✅3.80%/MiniCPM5-2B✅39.87%/MiniCPM5-1B✅72.15%/MiniCPM5-15B-A2.5B SKIP(MoE)/Ministral-3-8B✅39.24%）+Llama-3.2-3B✅0%(infra)+Phi-4-mini✅0%(infra)+Granite✅0%(infra)。**1209 用户令 7 模型全部完成**。
 - git 铁律(condensed):⚠ NFS stale-ref:`git fetch`后**绝不用符号 ref `origin/main` read-tree**,改用**显式 hash**(`git rev-parse FETCH_HEAD`),read-tree 带 `--reset <hash>`+verify `diff --cached <hash>` 为空;⚠ 工作树在 NFS 巨大,`pull --rebase`/`reset --mixed` hang D-state⇒**纯对象库提交法**:temp-index(`GIT_INDEX_FILE=/tmp/idx git read-tree --reset <显式hash>`→`hash-object -w`+`update-index --add --cacheinfo` 仅本线文件→`write-tree`→`commit-tree -p <显式hash>`→`update-ref`→`git push`)+verify diff 只含本线文件否则 abort;⚠ push 前重 fetch+用最新 origin 重建 tree(wake687 force-push 教训)。提交前缀 posttrain;不用 -A,用 `git add -- <本线路径>`。
