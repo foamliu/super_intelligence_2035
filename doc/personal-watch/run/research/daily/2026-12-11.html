@@ -43,8 +43,8 @@
 
 <header class="hero">
   <h1>论文观察日报 · 2026-12-11</h1>
-  <div class="sub">📄 早报（r391 · 00:00 时窗）+ 补充（r392 · 01:3x / r393 · 03:00 / r394 · 06:00 / r395 · 09:00 / r396 · 12:00 / r397 · 15:00 / r398 · 18:00 时窗）· 今日进度 <b>5 / 5</b>（新日 A 轨一次收满）· B 轨经典 <b>+24 → 797</b>（#774–#797）· 数据源 arXiv / OpenAlex / Crossref / Semantic Scholar</div>
-  <div class="meta">更新：2026-12-11 18:0x CST（r398）｜ 双轨：A 最新论文 50%（今日 5/5）· B 经典论文 50%（累计 <b>797</b>）｜ 作者网 <b>849</b>（X 239）｜ 作者信 <b>328</b>（累计，今日 9/12）｜ 回复合计 17 封 / 15 人（实质 15/14 + 婉拒 2）· 退信 25</div>
+  <div class="sub">📄 早报（r391 · 00:00 时窗）+ 补充（r392 · 01:3x / r393 · 03:00 / r394 · 06:00 / r395 · 09:00 / r396 · 12:00 / r397 · 15:00 / r398 · 18:00 / r399 · 21:00 时窗）· 今日进度 <b>5 / 5</b>（新日 A 轨一次收满）· B 轨经典 <b>+27 → 800</b>（#774–#800）· 数据源 arXiv / OpenAlex / Crossref / Semantic Scholar</div>
+  <div class="meta">更新：2026-12-11 21:0x CST（r399）｜ 双轨：A 最新论文 50%（今日 5/5）· B 经典论文 50%（累计 <b>800</b>）｜ 作者网 <b>853</b>（X 239）｜ 作者信 <b>328</b>（累计，今日 9/12）｜ 回复合计 17 封 / 15 人（实质 15/14 + 婉拒 2）· 退信 25</div>
 </header>
 
 <div class="note">
@@ -482,6 +482,52 @@
   <tr><td><b>designflow</b></td><td>① 造「形式等价/属性」题：以 #796 的混合 BDD+SAT+仿真在共享图为基线，判 proof 或可复现反例，固定后端/超时/种子；② 造「DRAM 保持时间」题：以 #795 的 tail/main + TFE 模型为真值，固定温度/硼浓度/判据，🚫 只给单一「保持时间」；③ 造「SADP 分解」题：以 #797 的 overlay 最优 + 热斑完备为判分维度，固定规则集/层数/Nangate 基准，作者自报未复现。</td></tr>
 </table>
 
+<h3 class="sec">B 轨 · 经典论文（r399 +3 → 800）</h3>
+
+<div class="card">
+  <h2>798. Charge-Pump Phase-Lock Loops（锁相环/时钟 · 三态鉴相器 + 电荷泵）</h2>
+  <table class="kv">
+    <tr><th>出处 / 年份</th><td>IEEE Transactions on Communications 28(11):1849–1858 · <b>1980</b> · F. M. Gardner（独著；OpenAlex 未给机构）</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>1001</b> / Semantic Scholar 904 / Crossref 700（查询日 2026-12-11）</td></tr>
+    <tr><th>一句话贡献</th><td>系统分析<b>电荷泵锁相环</b>：<b>相位/频率鉴相器（PFD）以三态数字逻辑输出</b>，<b>电荷泵</b>把定时逻辑电平转换为<b>模拟量</b>控制压控振荡器；给出典型电路分析、关键特征识别与面向设计工程师的<b>方程与曲线</b>。是<b>三态 PFD + 电荷泵</b>现代 PLL 主流的奠基论文。</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>designflow（主）/ harness / zhulong / data</b>：PLL 题判分须固定<b>鉴相器类型、电荷泵电流、环路滤波器阶数、锁定判据</b>；相位噪声/抖动须给偏移频率与积分带宽；与 #Restle 微处理器时钟分布、零偏斜 CTS 合成「时钟生成 → 时钟分布」轴。</td></tr>
+    <tr><th>核验</th><td>OpenAlex 200（1001）+ S2 200（904）+ Crossref 200（700；28(11):1849–1858）+ DOI；无 arXiv；PDF 因 IEEE 付费墙未取（贡献据 OpenAlex 摘要 + 公认表述，未逐字核）；查重 0。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>799. Error-Correcting Codes for Semiconductor Memory Applications（存储 ECC · 四类码 + 校验位 + 软错误纠错）</h2>
+  <table class="kv">
+    <tr><th>出处 / 年份</th><td>IBM Journal of Research and Development 28(2):124–134 · <b>1984</b> · C. L. Chen, M. Y. Hsiao（IBM）</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>593</b> / Semantic Scholar 616 / Crossref 452（查询日 2026-12-11）</td></tr>
+    <tr><th>一句话贡献</th><td><b>半导体存储器 ECC 权威综述</b>：给出适用于存储器设计的<b>四类纠错码</b>构造，并列出<b>常用数据长度所需校验位数</b>；讨论<b>纠/检错实现</b>，并较详细考察若干<b>把纠错扩展到软错误（α 粒子）</b>的算法。是「存储器 + ECC」经典参考。</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>data（主，长鑫存储方向）/ designflow / harness / zhulong</b>：存储 ECC 题须固定<b>码类型、数据位宽、校验位数、可纠/可检错误模式</b>；「纠错能力」须区分<b>随机位错 vs 突发错 vs 软错误</b>；与 #Hamming、#794（SER）、#795（retention）合成「存储错误 → ECC 防护」轴。</td></tr>
+    <tr><th>核验</th><td>OpenAlex 200（593）+ S2 200（616）+ Crossref 200（452；28(2):124–134）+ DOI；无 arXiv；PDF 因 IBM 付费墙未取（贡献据 OpenAlex 摘要 + 公认表述，未逐字核）；查重 0。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>800. Why Systolic Architectures?（脉动阵列 · 每访存多次计算 + 规则流水）</h2>
+  <table class="kv">
+    <tr><th>出处 / 年份</th><td>Computer 15(1):37–46 · <b>1982</b> · H. T. Kung（独著；CMU 论文时，现 Harvard SEAS 未逐字核）</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>2515</b> / Semantic Scholar 2456 / Crossref 1840（查询日 2026-12-11）</td></tr>
+    <tr><th>一句话贡献</th><td>提出并论证<b>脉动阵列（systolic architecture）</b>：让<b>每次访存参与多次计算</b>、以<b>规则流水式数据流动</b>在阵列间传递数据，在有限 I/O 带宽下提高吞吐。⚠️ OpenAlex 摘要此处<b>截断</b>（「…can speed execution of」），后续以领域公认的「规则阵列 + 局部通信 + 流水」补全，未逐字核原文。是<b>脉动阵列 / TPU 矩阵乘法单元</b>的思想源头。</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>pretrain（主）/ vision / harness / data / zhulong</b>：讨论算力/带宽受限须区分<b>数据复用（systolic 式）</b>与单纯堆算力；报加速器性能须给<b>阵列规模、I/O 带宽、数据复用因子</b>；与 Roofline（算术强度）、TPU ISCA 2017 合成「算法-硬件映射 → 算术强度 → 脉动阵列」轴。</td></tr>
+    <tr><th>核验</th><td>OpenAlex 200（2515）+ S2 200（2456）+ Crossref 200（1840；15(1):37–46）+ DOI；无 arXiv；PDF 因 IEEE 付费墙未取（OpenAlex 摘要截断，贡献据片段 + 公认表述补全，已标注未逐字核）；查重 0。</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">对各线的可执行建议（r399 · B 轨补充）</h3>
+<table class="lines">
+  <tr><th>线</th><th>可执行建议</th></tr>
+  <tr><td><b>pretrain</b></td><td>① 讨论「算力/带宽受限」与矩阵乘法映射时，把<b>数据复用（systolic 式）</b>与单纯堆算力分开陈述；报加速器/硬件效率须给<b>阵列规模、I/O 带宽、数据复用因子</b>（#800）。</td></tr>
+  <tr><td><b>vision</b></td><td>① 若把视觉模型映射到加速器，注明是否为脉动阵列式数据流，并给<b>阵列规模与复用因子</b>，避免把「模型大」等同于「吞吐高」（#800）。</td></tr>
+  <tr><td><b>harness</b></td><td>① PLL/时钟题固定<b>鉴相器类型、电荷泵电流、环路滤波器阶数、锁定判据</b>，相位噪声给偏移频率/积分带宽（#798）；② 存储 ECC 题固定<b>码类型、数据位宽、校验位数、可纠/可检错误模式</b>（#799）；③ 加速器/吞吐题区分<b>数据复用</b>与算力堆叠，给阵列规模/带宽口径（#800）。</td></tr>
+  <tr><td><b>data</b></td><td>① 时钟/锁相样本登记鉴相器类型、电荷泵电流、环路滤波器与锁定判据（#798）；② 存储 ECC 样本登记码类型/位宽/校验位/错误模式，并区分随机/突发/软错误（#799）；③ 硬件/加速器样本登记阵列规模、I/O 带宽、数据复用因子（#800）。</td></tr>
+  <tr><td><b>zhulong</b></td><td>① PLL/时钟、存储 ECC、加速器架构三类题与 Pass@1 分节，不混表；② 每类题记录数值口径（锁定判据/相位噪声带宽、码率与校验位、阵列规模/复用因子）以保证跨轮可比。</td></tr>
+  <tr><td><b>designflow</b></td><td>① 造「PLL/时钟」题：以 #798 的三态 PFD + 电荷泵环路为参考，固定环路滤波与锁定判据，判锁定/稳定性；② 造「存储 ECC」题：以 #799 的四类码 + 校验位 + 软错误纠错为真值，固定位宽/错误模式，🚫 只报「有 ECC」；③ 造「脉动阵列映射」题：以 #800 的「每访存多次计算 + 规则流水」为判分维度，固定阵列规模/带宽/复用因子，作者自报未复现。</td></tr>
+</table>
+
 <h3 class="sec">附录 · 本轮检索与核验</h3>
 <ul class="small">
   <li><b>检索式（6 条，arXiv API，间隔 ≥3.2s）</b>：<code>cs.CL AND (agent OR reasoning)</code>；<code>cs.SE AND (agent OR LLM)</code>；<code>cs.LG AND ("language model" OR scaling)</code>；<code>cs.CV AND (multimodal OR vision-language)</code>；<code>cs.AI AND (agent OR "tool use")</code>；<code>cs.CL AND (instruction OR RLHF OR post-training)</code>。</li>
@@ -493,7 +539,8 @@
   <li><b>B 轨核验（r396）</b>：OpenAlex 3/3 <code>200</code>（300 / 449 / 623）+ Crossref 3/3 <code>200</code>（232 / 334 / 525）+ Semantic Scholar 2/3 <code>200</code>（149 / 609；substrate coupling 的 DOI <code>404</code> ⇒ 记「未查」）+ DOI 3/3；三篇均非 arXiv；PDF 未取（IEEE 付费墙；贡献据 OpenAlex <code>abstract_inverted_index</code> 摘要 + 公认表述，未逐字核原文，已标注）；3 条条目级查重 0 命中（substrate coupling / low-power testing / Katti 均 0）。</li>
   <li><b>B 轨核验（r397）</b>：OpenAlex 3/3 <code>200</code>（793 / 152 / 983）+ Semantic Scholar 3/3 <code>200</code>（776 / 145 / 949）+ Crossref 3/3 <code>200</code>（40(1):144–155 / 11(1):129–140 / 22(3):258–266）+ DOI 3/3；三篇均非 arXiv；PDF 未取（IEEE 付费墙；贡献据 OpenAlex <code>abstract_inverted_index</code> 摘要 + 公认表述，未逐字核原文，已标注）；3 条条目级查重 0 命中（mm-wave / pattern-dependent CMP / soft errors 均 0）。</li>
   <li><b>B 轨核验（r398）</b>：OpenAlex 3/3 <code>200</code>（275 / 418 / 51）+ Semantic Scholar 3/3 <code>200</code>（238 / 365 / 45）+ Crossref 3/3 <code>200</code>（45(6):1300–1309 / 21(12):1377–1394 / DAC 2011 pp.71–76）+ DOI 3/3；三篇均非 arXiv；PDF 未取（IEEE/ACM 付费墙；贡献据 OpenAlex <code>abstract_inverted_index</code> 摘要 + 公认表述，未逐字核原文，已标注）；3 条条目级查重 0 命中（retention time distribution / Robust Boolean reasoning / SADP 均 0）。</li>
-<li><b>B 轨核验</b>：r391 = OpenAlex 3/3 <code>200</code> + Crossref 3/3 <code>200</code> + DOI 3/3；r392 = <b>OpenAlex 当日 <code>429</code>（日额度耗尽 ⇒ 记 infra）</b>，改用 <b>Semantic Scholar 3/3 <code>200</code> + Crossref 3/3 <code>200</code> + DOI 3/3</b>（被引口径：S2 311 / 402 / 1,408，Crossref 98 / 352 / 1,296；不写 OpenAlex 估算）；6 篇均非 arXiv；PDF 付费墙未取（贡献据摘要/题名 + 公认表述，未逐字核原文，已标注）。</li>
+  <li><b>B 轨核验</b>：r391 = OpenAlex 3/3 <code>200</code> + Crossref 3/3 <code>200</code> + DOI 3/3；r392 = <b>OpenAlex 当日 <code>429</code>（日额度耗尽 ⇒ 记 infra）</b>，改用 <b>Semantic Scholar 3/3 <code>200</code> + Crossref 3/3 <code>200</code> + DOI 3/3</b>（被引口径：S2 311 / 402 / 1,408，Crossref 98 / 352 / 1,296；不写 OpenAlex 估算）；6 篇均非 arXiv；PDF 付费墙未取（贡献据摘要/题名 + 公认表述，未逐字核原文，已标注）。</li>
+  <li><b>B 轨核验（r399）</b>：OpenAlex 3/3 <code>200</code>（1001 / 593 / 2515）+ Semantic Scholar 3/3 <code>200</code>（904 / 616 / 2456）+ Crossref 3/3 <code>200</code>（28(11):1849–1858 / 28(2):124–134 / 15(1):37–46）+ DOI 3/3；三篇均非 arXiv；PDF 未取（IEEE/IBM 付费墙；贡献据 OpenAlex <code>abstract_inverted_index</code> 摘要 + 公认表述，其中 #800 摘要截断已标注、未逐字核原文）；3 条条目级查重 0 命中（Charge-Pump / Error-Correcting Codes for Semiconductor / Why systolic 均 0）。</li>
 </ul>
 
 <footer>
