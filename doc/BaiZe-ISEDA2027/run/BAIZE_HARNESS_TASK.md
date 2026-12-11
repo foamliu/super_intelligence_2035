@@ -1,5 +1,35 @@
 # BAIZE_HARNESS_TASK.md
-### 🔴 用户令（2026-12-11 · **最新**）· **抽样核验 trace：policy 修复 + thinking/compaction 配置是否真生效**
+### 🔴 用户令（2026-12-11 · **最新**）· **出「trace 核验」中文 HTML 报告：怎么核验的 / 是否扎实 / 结果如何 / 是否足够严谨**
+
+> **用户原话**：「让 harness 出个报告：怎么核验的、是否扎实、结果如何、是否足够严谨。中文HTML」
+
+**要求**：产出中文 HTML 报告（单文件自包含、无外链/CDN，落 `run/reports/`），回答四个问题，每个问题都要有证据支撑、不许空谈：
+
+1. **怎么核验的**：
+   - policy 修复核验：抽了哪些 arm 的哪些 case、看的哪个 trace 文件（`*.messages.json`）、audit 文件（`/tmp/*policy*/policy_audit.ndjson`）怎么过滤的（尤其 arm8 如何排除 Dec5-10 历史残留）。
+   - thinking low/medium 核验：抽了哪些 arm/case，看的哪个字段（`reasoning_effort` / thinking 参数 / reasoning 输出），怎么判定「生效」。
+   - compaction basic/agentic 核验：怎么对比子 agent 会话（`agent_*.messages.json`）数量差异。
+
+2. **是否扎实**：
+   - 每项抽了几个 case（样本量）、是否覆盖了所有要验的臂、有没有漏掉某个 arm 或某个维度。
+   - 判据是否可证伪（即：如果配置错了，这个核验方法一定能发现，而不是「看起来像」）。
+   - 有没有用「反向样本」验证（例如：故意找一个该配置不该生效的臂，确认它确实没生效）。
+
+3. **结果如何**：
+   - policy 修复：arm4-7 / arm8 / arm0-3 各 OK 还是 FAIL（逐臂），贴关键证据（工具名 + deny/allow 计数 + trace 文件路径）。
+   - thinking：low vs medium 是否真生效，结论 + 证据。
+   - compaction：basic vs agentic 是否真生效，结论 + 证据。
+
+4. **是否足够严谨**：
+   - 自评这套核验的薄弱点：样本量是否够、有没有无法从 trace 反证的盲区、有没有仍依赖「配置声明」而非「实际行为」的地方。
+   - 若发现某处不够严谨，**如实写出来**，并给出「若要更严谨，下一步该补什么」。
+   - 🚫 不许自我吹嘘「已验证充分」；要把可能漏检的边界讲清楚。
+
+**WAITING: 0（立即执行）**。核验数据已存在（上一条令的抽样核验已闭环），本令是「把核验过程与结论写成严谨的中文 HTML 报告」，🚫 不打断 predict。
+
+---
+
+### 🔴 用户令（2026-12-11 · **次新**）· **抽样核验 trace：policy 修复 + thinking/compaction 配置是否真生效**
 
 > **用户原话**：「安排 harness 找到 trace，抽样核验 'policy 引擎错配问题' 是否真的修复了，其它配置比如 low/medium、agentic/basic 是否真的生效。让他细致的核对，不要再犯低级错误，让我丢脸。」
 
