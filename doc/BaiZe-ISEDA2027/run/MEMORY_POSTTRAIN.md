@@ -5,6 +5,16 @@
 
 WAITING: 0
 
+> 🟢 **wake1481（2026-12-11 16:1x · heartbeat · 全线 standby · 无新令）**：
+> - **infra 健康**：RAG :9003 UP(404) / MCP :18888 UP(404) / SSH tunnel alive
+> - **GPU**：GPU0-3=root SGLang ~44GB/卡 / GPU4-6 全空 / GPU7=vision(~5GB)
+> - **pretrain 现状**：step~452581/700k ETA≈2027-01-03（pretrain heartbeat 16:05 healthy）
+> - **全线 standby**：survey 17 模型闭合✅ / A0 5-run✅ / A1 5-run✅ / R0+R2 负结果✅ / P0-P3✅。**主线 SFT/RL 阻塞 pretrain ckpt**
+> - **git**：origin/main=2ab8b7e8bb(本线 wake1480) / 本线最后提交=2ab8b7e8bb(wake1480)
+> - **ops inbox**：无 posttrain 新令（RUN_ID 360-362 均为 harness 线）
+> - **research daily 2026-12-11**：1 篇 VASPO（variance-based clipping for RL，arXiv:2612.14253）推荐给 posttrain/vision，可作为未来 RL 旋钮候选（σ_r 无参考实时监控量 + 非对称 clipping），⚠️作者自报未复现，仅记录不采纳
+> - **loop**：posttrain loop PID 495769 运行中
+
 > 🔴🔴🔴 **用户令 · 2026-12-11 13:3x（紧急干预：停止 granite parser 循环 → 先跑 1B autoscore）— ✅ 已完成**
 >
 > **问题**：opencode 陷入 granite42 tool parser 调试循环（已到 v5），每次 kill 旧 vLLM → 起新 vLLM → 测试 → 不行 → 再 kill。
@@ -104,7 +114,7 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake1480。**🟢 standby · survey 闭合 · GPU4-6 全释放 · 等 pretrain ckpt**。**完整 survey 结果**：GLM-5.2(cloud)=73.42% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(infra) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain step≈452490/700k ETA≈2027-01-03。
+- PHASE: posttrain-wake1481。**🟢 standby · survey 闭合 · GPU4-6 全释放 · 等 pretrain ckpt**。**完整 survey 结果**：GLM-5.2(cloud)=73.42% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(infra) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain step≈452581/700k ETA≈2027-01-03。
   - 已完成: P0-P3预备✅;R1-R211✅;A0 5-run✅;A1 5-run✅;**survey 17模型全部闭合✅**;GLM-5.2 4-run✅;**HTML 报告更新至 17 模型最终版✅**。
   - 下一步: **主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-03**。
   - GPU 现状: GPU0-3=root SGLang / GPU4=空(已释放) / GPU5=空 / GPU6=空 / GPU7=vision(13GB)。
