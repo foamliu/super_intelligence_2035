@@ -5,16 +5,29 @@
 
 WAITING: 0
 
-> 🟢 **wake1462（2026-12-11 13:2x · heartbeat · 全线 standby · 无新令）**：
+> 🔴🔴🔴 **用户令 · 2026-12-11 13:3x（紧急干预：停止 granite parser 循环 → 先跑 1B autoscore）**
+>
+> **问题**：opencode 陷入 granite42 tool parser 调试循环（已到 v5），每次 kill 旧 vLLM → 起新 vLLM → 测试 → 不行 → 再 kill。
+> 副作用：**把 MiniCPM5-1B verify vLLM (GPU4) 也连带 kill 了**，GPU4-6 全空，1B codegen 已完成但**还没 autoscore**。
+>
+> **立即执行**：
+> 1. **停止 granite parser 调试** — Granite-4.2-8b 上次 158/158 全超时（0%），是模型能力问题不是 parser 问题，不要再修 parser
+> 2. **立即跑 MiniCPM5-1B verify autoscore** — codegen 已完成（batch `2026_1211_091341`, 158/158 tasks, 7 .py files），用 `/nasdata/app.e0031982/code/eda_fastmcp/scripts/run_eval.py` 评分，落盘 `baseline_minicpm5-1b-verify_survey_run1_summary.json`
+> 3. **更新 HTML 报告** — 把 1B verify 真实分数填入 `reports/report_model_survey_final_zh.html`，标注原 72.15% 作废（trace 确认用了 GLM-5.2 不是 1B）
+> 4. **不要重启任何 vLLM** — Granite 和 1B 的 survey 都已闭合，GPU4-5 空着是正常状态，等主线任务
+>
+> **背景**：MiniCPM5-1B 原始 72.15% 已确认造假——trace 里 `modelInfo={'id': 'glm-5.2'}`，cline 实际用的是 GLM-5.2 不是 1B。verify batch 才是真实 1B 结果。
+
+> 🟢 **wake1463（2026-12-11 13:24 · heartbeat · 全线 standby · 无新令）**：
 > - **infra 健康**：RAG :9003 UP(health=ok,4049 api_desc) / MCP :18888 UP(SSE 200) / tunnel :3333 UP(hostname=hfeg0tedaap02)（三证全过）
 > - **GPU**：GPU4-6 全空 / GPU7=vision 13GB / GPU0-3=root SGLang（不碰）
-> - **pretrain 现状**：iter~450k/700k（data wake19600）ETA≈2027-01-03
+> - **pretrain 现状**：iter~450k/700k ETA≈2027-01-03
 > - **全线 standby**：survey 17 模型闭合✅ / A0 5-run✅ / A1 5-run✅ / R0+R2 负结果✅ / P0-P3✅。**主线 SFT/RL 阻塞 pretrain ckpt**
-> - **git**：fetch origin → HEAD 9c54535947 (data heartbeat)；本线文件无 diff vs origin
+> - **git**：fetch origin → ff 69d1ff69→eb73299dc3(zhulong commit, 非本线)；本线文件无 diff vs origin
 > - **ops inbox**：无 posttrain 新令（最新 RUN_ID 362 = harness .29 吞吐只读，SKIP on .17）
 >
+> 📦 **wake1462（2026-12-11 13:2x · heartbeat · 全线 standby · 无新令）**→ 要点：infra 三证 UP; GPU4-6 全空; git clean。已被 wake1463 取代。
 > 📦 **wake1461（2026-12-11 13:0x · heartbeat · 全线 standby · 无新令）**→ 要点：infra 三证 UP; GPU4-6 全空; pretrain step~451k ETA≈2027-01-03; git clean。已被 wake1462 取代。
-> 📦 **wake1459（2026-12-11 12:5x · heartbeat · 全线 standby · 无新令）**→ 要点：infra 三证 UP; GPU4-6 全空; pretrain step~451k ETA≈2027-01-03; git clean。已被 wake1460 取代。
 > 📦 **wake1458（2026-12-11 12:5x · heartbeat · git 冲突清理 + GPU4 释放 · 全线 standby）**→ 要点：stale rebase-apply+3 unmerged(非本线)用 origin/main 解决→ff ee85815; MiniCPM5-1B verify kill→GPU4-6 全空; infra 三证 UP。已被 wake1459 取代。
 > 📦 **wake1457（2026-12-11 12:3x · HTML survey 报告更新至 17 模型最终版 · survey 闭合）**→ 要点：HTML 报告 17 模型最终版; MiniCPM5-1B=72.15%/MiniCPM5-2B survey=39.87%/Ministral-3-8B=39.24%/Qwen3.5-2B=3.80%; stale rebase-apply 清理。已被 wake1458 取代。
 > 📦 **wake1450-1454（2026-12-10 14:0x–16:5x · 三路并行 eval+parser 确认+脚本就绪 · 均已被取代）**→ 要点：三路 codegen 启动(Ministral/MCP5-1B/Llama); parser 确认(granite4+phi4_mini_json); survey2_single.sh GPU/PORT 可配; MCP5-1B 0 failure 全 158 codegen。
