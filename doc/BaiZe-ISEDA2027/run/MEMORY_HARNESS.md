@@ -1,16 +1,25 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
-<!-- HEALTH: 2026-12-11 15:4x: 10×500 全量 predict 健康运行中（10 臂全 RUN、done≈1691/5000、ERROR=0、infra=1 arm0+1 arm4+1 arm7+1 arm8、429 无新增降并发）。trace 隔离复核 OK（qiming 54 case + 9 cline_data_ablate 共 10 tagged 目录，untagged cline_data 空）。等 predict 收口后 eval + gen_report + archive_traces_by_runtag.py。 -->
+<!-- HEALTH: 2026-12-11 15:17: 10×500 全量 predict 健康运行中（10 臂全 RUN、done≈1736/5000、ERROR=0、infra=1 arm0+1 arm4+1 arm7+1 arm8、429 无新增降并发）。trace 隔离复核 OK（qiming 56 case tagged + 9 cline_data_ablate tagged，untagged cline_data 空）。等 predict 收口后 eval + gen_report + archive_traces_by_runtag.py。 -->
 <!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 修复前 policy 引擎未加载(轴1)、arm8 误带 policy(轴2)。run3/run1/run2 policy 结论作废已加 INVALID 水印。RCA: reports/report_harness_policy_config_rca_zh.html（B1-B5 VERIFIED；B6 追溯式 PARTIAL） -->
 ```
 PHASE:        Phase 7 · trace 按 run_tag 隔离 + 报告归档信息节 + 重跑（2026-12-11 新用户令）
 已完成:       改 run_qiming_predict.py（--run-tag 隔离 QIMING_HOME_ROOT）· launch_doubao_10x500.sh（arm9 传 --run-tag）· canary_doubao_10x500.sh（arm9 补 --run-tag）· 新增 archive_traces_by_runtag.py · gen_report_10way_doubao_pro_500.py（归档信息节）· commit+push（804049e517 + 9e9603c4eb + a07f471579）· 停旧 predict · 归档旧产物 · 重跑 canary（qiming 落 tagged 目录验证 OK）· 放 500 全量
- 当前动作:     wake1397 15:4x: 10×500 predict 健康运行中（10 臂全 RUN，arm0-9 done=111/99/116/97/279/223/229/254/229/54，合计~1691/5000；ERROR=0、infra=1(arm0)+1(arm4)+1(arm7)+1(arm8)；429 无新增降并发）。
+ 当前动作:     wake1398 15:17: 10×500 predict 健康运行中（10 臂全 RUN，arm0-9 done=114/101/120/98/281/229/238/260/239/56，合计~1736/5000；ERROR=0、infra=1(arm0)+1(arm4)+1(arm7)+1(arm8)；429 无新增降并发；arm3 仍 RUN 4 procs）。
  下一步:      predict 收口后 eval + gen_report（含归档信息节）+ archive_traces_by_runtag.py 打包 trace；期间巡检进度/429。
 阻塞:         无
 ERROR_COUNT:  0
 ```
+
+## wake1398 15:17 · 空闲巡检（无新令，predict 运行中）
+
+- 只读复核：inbox 最新 RUN_ID 362（outbox 已 DONE）；任务书最新 = trace 隔离令（wake1340/1341 已闭环）。无新令。
+- **10×500 predict 健康运行中**：`launch_doubao_10x500.sh status` 10 臂全 RUN（arm3 显示 idle 是 status 脚本显示 bug，实际 4 run_single + 4 bun procs 活）。done/500：arm0-9 = **114/101/120/98/281/229/238/260/239/56**（合计 ~1736/5000）。policy 列正确（arm4-7 pol=policy、arm8/arm0-3 pol=none）。ERROR=0、infra=1(arm0)+1(arm4)+1(arm7)+1(arm8)。
+- **429 巡检**：`grep -i '429\|storm\|降并发' /tmp/launch_doubao_10x500_*.log` = 0（loop 日志里的 429 计数是 MEMORY 心跳回显，非真实降并发）。
+- **policy 复核（当前 run）**：arm8 `cline_policy_*doubao10x500*/policy_audit.ndjson` = 0（历史 393 个 audit 是修复前 run1/run2 遗留，与本次无关）；arm4-7 policy_audit 非空（wake1337 已逐臂验证 plugin.ready==case 数）。
+- **trace 隔离复核**：qiming → `qiming_arm9_sessions_doubao10x500/`（56 case）；cline/zhulong → `cline_data_ablate_<0-8>_doubao10x500/` 9 个 tagged 目录；untagged `cline_data/` 空。✅ 隔离成立。
+- 无待办。WAITING:1（predict 运行中）。
 
 ## wake1397 15:4x · 空闲巡检（无新令，predict 运行中）
 
