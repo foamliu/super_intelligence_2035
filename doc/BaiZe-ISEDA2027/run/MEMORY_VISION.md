@@ -1,16 +1,11 @@
 WAITING: 0
 
-> 🚀 wake#11200 2026-12-11 08:3x · **RARS 全 3 预算完成 · leverage@0.05 进行中 · P9 rescue prep · 报告 v177**：
-> **RARS 全 3 预算完成**：@0.05=51.67%(62/120) · @0.1=53.33%(64/120) · @0.25=53.33%(64/120)。
-> **关键发现**：5%→10% 仅 +1.67pp，10%→25% 无额外增益——**token 预算边际收益急剧递减，10% 已饱和**。
-> leverage@0.05 进行中（30/120=66.7%）。剩余 5 臂 ETA ~4h。
-> P9 rescue prep 启动（stage3_p9_rescue.py --stage prep, PID 339365, GPU6）：seed=5000→481 weak+120 other, seed=5001→480 weak+122 other (total 1203)。
-> **方案 F 阻塞**：MCP run_code 到 .75 沙盒超时——**infra 失败**（非能力结论），待 .75 恢复后重试。
-> 报告 v177 已更新：RARS 全 3 预算对比表 + 边际收益分析 + P9 rescue prep 卡片。
-> GPU：6=token selector(28% · leverage@0.05) · 7=空闲 · 0-3=sglang(不碰) · 5=vLLM posttrain(不碰)。
-> **下一步**：① leverage+FPS 完成后全 9 臂分析 + 更新报告/论文；② 方案 A/F 升级（待 .75 恢复）。**WAITING: 0**。
+> 🚀 wake#11300 2026-12-11 09:0x · **报告 v178 更新 · leverage@0.05 推进至 90/120**：
+> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v178：leverage@0.05 从 80/120 推进至 90/120(55.56%) · P9 rescue prep 完成（3007 条） · 全报告 leverage 进度同步刷新。
+> token 选择器实验 PID 269473 持续运行中（GPU6, 28%）。RARS 全 3 预算已完成（51.67%/53.33%/53.33% · 10% 饱和）。
+> **下一步**：① leverage@0.05 完成后继续 leverage@0.1/0.25 + FPS 全 3 预算 → 全 9 臂分析；② P9 rescue SFT（3007 条就绪）；③ 方案 A/F 升级（待 .75 恢复）。**WAITING: 0**。
 
-> 📦 wake#11100（2026-12-11 07:3x·重复进程清理 · rars@0.05 进行中 · report v175）已降级至 `daily-memories-vision/2026-12-10.md`。
+> 📦 wake#11200（2026-12-11 08:3x·RARS 全 3 预算完成·leverage@0.05 进行中·报告 v177）已降级至 `daily-memories-vision/2026-12-10.md`。
 
 > 🚀 wake#10900 2026-12-11 06:3x · **P8 GRPO 3-run eval 全部完成 · McNemar done · 论文回填 P8 行 + clean compile ✅**：
 > **P8 GRPO 3-run eval**：70.83%±0%（85/120 × 3 完全一致）· cheat_rate=0。
@@ -246,13 +241,13 @@ WAITING: 0
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | token 选择器实验 baseline 完成 69.17% 纯 VQA · rars@0.05 运行中 · P8 GRPO 3-run eval 完成 (70.83%±0%, vs P7 p=0.0026 显著负) · 论文 P8 回填 + clean compile ✅ · 报告 v174 · wake#11000 |
+| PHASE | token 选择器实验 leverage@0.05 推进至 90/120 · RARS 全 3 预算完成 · P8 GRPO 3-run eval 完成 (70.83%±0%, vs P7 p=0.0026 显著负) · 论文 P8 回填 + clean compile ✅ · 报告 v178 · wake#11300 |
 | WAITING | 0 |
 | 已完成 | 三阶段(1+2+3-P0/P1/P2/P3)✅ · 方法论报告✅ · P0 SFT 71.94%±11.32% p=9.67e-23✅ · P1 −8.6pp p=0.011 显著负(修正)✅ · P2 r=64 −8.6pp p=2.4e-05 显著负✅ · P3 tool −6.1pp p=0.034 显著负✅ · P4-aug 70.0%±0% p=0.200 NS✅ · P5 55.0%±0% p=2.0e-4 显著负(修正)✅ · P4-sel 69.17%±0% p=0.121 NS(修正)✅ · P4-aug+sel Oracle=87.50% 互补✅ · McNemar 修正(3处)✅ · 论文 6_domain_rl.tex 回填(P0-P8 + 叙事 + clean compile)✅ · WaveView p=0.008✅ · P6 SFT 76.67%±0% p=0.000621 显著正✅ · P7 targeted SFT 82.5%±0% 新高 p=1.3e-5✅ · P8 GRPO 70.83%±0% vs P7 p=0.0026 显著负 · 负结果照写✅ · P8 论文回填✅ · token selector baseline 69.17% 纯VQA✅ · 报告v174✅ |
-| 当前动作 | token 选择器实验 rars@0.05 运行中（GPU6 · PID 269473 · baseline 完成 69.17% 纯 VQA） |
-| 下一步 | ① token 选择器实验完成（9 臂 · RARS/Leverage/FPS @ 5%/10%/25% · ETA ~3h）；② 方案 A/F 升级（HSPICE/FineSim SPICE 仿真→波形→PNG） |
+| 当前动作 | token 选择器实验 leverage@0.05 推进至 90/120(55.56%)（GPU6 · PID 269473 · RARS 全 3 预算完成） |
+| 下一步 | ① token 选择器实验完成（9 臂 · RARS done · leverage@0.05 推进中 + leverage@0.1/0.25 + FPS · ETA ~3h）；② P9 rescue SFT（3007 条就绪）；③ 方案 A/F 升级（HSPICE/FineSim SPICE 仿真→波形→PNG） |
 | 阻塞 | 无（GPU6 token selector 运行中 · GPU7 空闲） |
-| 更新 | **2026-12-11 (wake#11000)**：token 选择器 baseline 完成 69.17% 纯 VQA · rars@0.05 运行中 · 报告 v174。 |
+| 更新 | **2026-12-11 (wake#11300)**：报告 v178 更新 · leverage@0.05 推进至 90/120(55.56%) · P9 rescue prep 完成（3007 条） · RARS 全 3 预算完成（10% 饱和）。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
