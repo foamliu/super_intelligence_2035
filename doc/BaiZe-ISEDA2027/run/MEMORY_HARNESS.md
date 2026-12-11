@@ -1,7 +1,7 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
-<!-- HEALTH: 2026-12-11 09:37: trace 落盘迁出 /dev/shm→NFS 已完成+commit+push（4efa62db58，HEAD==origin/main）。用户令 2026-12-11 全部 6 条交付：QIMING_HOME_ROOT+DATA_DIRS→/nas_inference/harness_traces/、rmtree 删、canary 验证、workdir 留 /dev/shm、harness 直写 NFS。gate=PARTIAL(B6) 不变。无在跑 predict/eval。并发 opencode 会话 PID 1310459 仍跑，只读。WAITING:1=等用户令。 -->
+<!-- HEALTH: 2026-12-11 09:41: 复核 trace 迁 NFS 仍闭合（4efa62db58 在 HEAD==origin/main=ee8b5566b5；/nas_inference/harness_traces/{qiming_arm9_sessions,cline_data,tmp} 三目录齐；无在跑 harness predict/eval；inbox 最新 RUN_ID 362 已 DONE，无新令）。gate=PARTIAL(B6) 不变。WAITING:1=等用户令。 -->
 <!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 修复前 policy 引擎未加载(轴1)、arm8 误带 policy(轴2)。run3/run1/run2 policy 结论作废已加 INVALID 水印。RCA: reports/report_harness_policy_config_rca_zh.html（B1-B5 VERIFIED；B6 追溯式 PARTIAL） -->
 ```
 PHASE:        Phase 5 · 10×100 全链路闭环 + trace 落盘迁 NFS（2026-12-11 用户令）
