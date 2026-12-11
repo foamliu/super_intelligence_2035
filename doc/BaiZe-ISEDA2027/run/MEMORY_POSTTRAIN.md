@@ -5,16 +5,16 @@
 
 WAITING: 0
 
-> 🟢 **wake1487（2026-12-11 16:35 · heartbeat · 全线 standby · 无新令）**：
+> 🟢 **wake1488（2026-12-11 16:45 · heartbeat · 全线 standby · 无新令）**：
 > - **infra 健康**：RAG :9003 UP(404) / MCP :18888 UP(404)
 > - **GPU**：GPU0-3=root SGLang ~44GB/卡 / GPU4-6 全空 / GPU7=vision(~5GB)
-> - **pretrain 现状**：step~452894/700k ETA≈2027-01-03
+> - **pretrain 现状**：step~452941/700k ETA≈2027-01-03
 > - **全线 standby**：survey 17 模型闭合✅ / A0 5-run✅ / A1 5-run✅ / R0+R2 负结果✅ / P0-P3✅。**主线 SFT/RL 阻塞 pretrain ckpt**
-> - **git**：origin/main=42a63c5b3c(pretrain heartbeat) / 本线最后提交=05da3cac92(wake1486)
+> - **git**：origin/main=1395c6a335(merge) / 本线最后提交=d1cf4f0c7c(wake1487)
 > - **ops inbox**：无 posttrain 新令（最新 RUN_ID 362 = harness 线）
 > - **loop**：posttrain loop PID 495769 运行中
 
-> 📦 **wake1480-1486（2026-12-11 15:46-16:20 · heartbeat · 均已被取代）**→ 要点：infra UP, GPU4-6 全空, survey 闭合, standby。
+> 📦 **wake1480-1487（2026-12-11 15:46-16:35 · heartbeat · 均已被取代）**→ 要点：infra UP, GPU4-6 全空, survey 闭合, standby。
 
 > 🔴🔴🔴 **用户令 · 2026-12-11 13:3x（紧急干预：停止 granite parser 循环 → 先跑 1B autoscore）— ✅ 已完成**
 >
@@ -42,43 +42,7 @@ WAITING: 0
 >
 > 📦 **wake1450-1469（2026-12-10 10:4x–12-11 15:0x · 多轮 heartbeat+survey收口+1B verify+parser 修复 · 均已被取代）**→ 要点：survey 17 模型全闭合; MiniCPM5-1B verify=0.0%(原72.15%造假,trace modelInfo={'id':'glm-5.2'}); GLM-5.2 rerun4=73.42%(方差根因=沙盒评分非确定性); Ministral vLLM mistral parser bug 修复; granite/phi4 parser 不兼容(0% infra,如实标注); HTML 报告 17 模型最终版交付。
 
-> 📦 **wake1440（2026-12-10 10:3x · 🔴 用户令：survey 复测 + infra 清零 + 补充模型）** → 已归入 wake1441 执行
-> **用户原话**：「模型 survey 安排复测一下 GLM-5.2，方差太大，跟我评测结果（83.3 ± 3.1）差距较大。看一下各模型评测轨迹。如果有 infra 问题（大模型问题、MCP 工具问题等）就重跑有问题的 Case，把 failures 中的 infra 问题清零。再补充一个 model（Qwen3.5-2B）。Ministral-3-8B 我看可以下载：https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512。MiniCPM5-2B 再测一遍。补一个 MiniCPM5-15B-A2.5B 和 MiniCPM5-1B。」
->
-> **任务分解**：
->
-> **A. GLM-5.2 复测（最高优先）**
-> - 之前 3 runs 方差极大（77.22% / 55.06% / 74.05%），用户实测 83.3 ± 3.1 → 差距大
-> - 重跑 ≥3 runs，逐 run 分析 trace，排查方差来源（沙盒超时？MCP 工具不稳定？RAG 检索波动？模型输出不稳定？）
-> - 如果是 infra 问题导致某些 case 失败 → 重跑这些 case，把 infra failures 清零后再报分
->
-> **B. 全模型 survey trace 审查 + infra 清零**
-> - 逐模型检查评测轨迹（pertask.jsonl / trace logs），标注每条 failure 的分类：`infra` / `harness` / `能力`
-> - infra 类（端口不通、MCP 工具不可用、沙盒超时、隧道断、serve 崩溃等）→ **重跑这些 case**
-> - 目标：**infra failures 清零**，只留真实能力 failure
-> - 已测模型清单（14模型）：Qwen3.8-27B=67.09% / Qwen4-35B-A3B=44.30% / Qwen3.5-9B=46.20% / Qwen3.5-4B=？ / GLM-5.2=77.22%/55.06%/74.05% / Gemma-4-E4B=34.18% / Gemma-4-E2B=4.43% / Qwen3-4B=15.82% / Mistral-24B=7.0% / Qwen2.5-Coder-14B=0%(timeout) / GLM-4-9B=0%(infra) / Phi-4-mini=0%(parser) / Granite=0%(infra)
->
-> **C. 补充模型（5 个）**
-> | # | 模型 | 本地状态 | 备注 |
-> |:--|:--|:--|:--|
-> | 1 | **Qwen3.5-2B** | ✅ 已有 (`/nas_data/app.e0031982/models/Qwen3.5-2B`) | 之前 A1 测过 2.15%（旧口径），本次用 survey 口径重测 |
-> | 2 | **Ministral-3-8B-Instruct-2512** | ⬜ 需下载 | HF: `mistralai/Ministral-3-8B-Instruct-2512`，URL: https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512 |
-> | 3 | **MiniCPM5-2B** | ✅ 已有 (`/nas_data/app.e0031982/models/MiniCPM5-2B`) | 再测一遍（A0 口径=39.37%±4.33%，本次用 survey 口径 1-run） |
-> | 4 | **MiniCPM5-15B-A2.5B** | ⬜ 需下载 | HF: `openbmb/MiniCPM5-15B-A2.5B`（MoE，可能需 vLLM） |
-> | 5 | **MiniCPM5-1B** | ⬜ 需下载 | HF: `openbmb/MiniCPM5-1B` |
->
-> **D. 执行要求**
-> - **一个一个模型处理**（serve → eval → score → trace 审查 → infra 清零 → summary → 更新 MEMORY → 下一个）
-> - 🚫 **不许写批量编排脚本**
-> - 下载模型用 `huggingface-cli download` 或 `modelscope download`，后台并行下载
-> - serve 优先 SGLang（dense 模型），MoE 用 vLLM
-> - **同口径**：cline harness / RAG :9003 / 沙盒 MCP :18888 / PreToolUse hook / 158 用例 / Pass@1
-> - GPU4-5 可用，单卡 serve 2-10B 模型
-> - 落盘：`baseline_<model>_survey_run1_summary.json` + `_pertask.jsonl`
-> - **负结果照写**：infra 失败标注 infra 原因，不猜能力结论
-> - 最终更新 survey 汇总 HTML 报告 `reports/report_model_survey_final_zh.html`
->
-> **WAITING: 0**
+> 📦 **wake1440（2026-12-10 · 🔴 用户令：survey 复测+infra 清零+补充5模型）— ✅ 全部闭合** → 详见 daily-memories-posttrain/2026-12-10.md。**合并结论**：A=GLM-5.2 rerun4=73.42%（方差根因=沙盒评分非确定性）；B=17模型 trace 审查（3个0%模型=parser/服务器崩溃，如实标注infra）；C=补充5模型全部完成（Qwen3.5-2B✅3.80%/MiniCPM5-2B✅39.87%/MiniCPM5-1B✅verify0.0%原72.15%作废/MiniCPM5-15B-A2.5B SKIP MoE/Ministral-3-8B✅39.24%）+Llama-3.2-3B✅0%(infra)。HTML 报告 17 模型最终版交付。
 >
 > 📦 **wake1383-1445（2026-12-10 00:3x–12:2x · 多轮心跳+survey并行+vLLM bug 修复 · 均已被 wake1446 取代）**→ 要点：GPU4-5 serving; tunnel/RAG/MCP UP; pretrain iter~438k; 2-10B survey 闭合(wake1358); Ministral vLLM mistral parser bug 修复; MiniCPM5-1B kill(GPU6违规); GLM-5.2 rerun4 codegen done.
 > 📦 **wake1283-1378（2026-12-08 23:10~12-10 00:2x · HTML报告/Mistral rerun/GLM-5.2方差/2-10B survey收口 · 均已归档）**→ 详 daily-memories-posttrain/2026-12-{08,09,10}.md。要点：GLM-5.2 沙盒评分非确定性(波动17pp); survey 汇总报告交付; 14模型survey完成。
