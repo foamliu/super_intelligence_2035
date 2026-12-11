@@ -1,4 +1,4 @@
-# daily_D_2026-12-11 r2431 — non-Lite D 桩体检 NA-reconfirm 轮 (2 case, §7.4 waveform 红线专项)
+# daily_D_2026-12-11 r2433 — non-Lite D 桩体检 NA-reconfirm 轮 (2 case, §7.4 waveform 红线专项)
 
 ## 唤醒首查（P0 forge-fix 最高优先）
 - `GET http://10.251.36.15:8890/api/fixing` (Bearer forge-agent-2026) → 7 条 cases
@@ -46,7 +46,7 @@
 - 未改 check.py / 断言 / 阈值 / 条件 / prompt / assets / hidden / case JSON（2 条 NA-reconfirm 判分已 green 无需改）。
 - 未碰别 shard 文件，未 git add *.jsonl。
 - 无口径变更（判分契约未变，judge_layers 未改）→ 不登记 live_eval_changes.tsv。
-- live_eval_review_nonlite_D.tsv 2 行 round tag → r2431-桩体检-na-reconfirm（fcntl LOCK_EX 安全更新）。
+- live_eval_review_nonlite_D.tsv 2 行 round tag → r2433-桩体检-na-reconfirm（fcntl LOCK_EX 安全更新）。
 
 ## 心跳
 - LIVE-NL: D review 48→50/485 · NA-reconfirm +2 · REQ=2(done 1, pending WaveCmosAvg45-001 wv@.75 infra) · OPT=2 · NA=28 · L2.live(non-Lite D)=20
