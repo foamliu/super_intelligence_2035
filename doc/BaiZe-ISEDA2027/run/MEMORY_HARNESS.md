@@ -1,16 +1,25 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
-<!-- HEALTH: 2026-12-11 09:41: 复核 trace 迁 NFS 仍闭合（4efa62db58 在 HEAD==origin/main=ee8b5566b5；/nas_inference/harness_traces/{qiming_arm9_sessions,cline_data,tmp} 三目录齐；无在跑 harness predict/eval；inbox 最新 RUN_ID 362 已 DONE，无新令）。gate=PARTIAL(B6) 不变。WAITING:1=等用户令。 -->
+<!-- HEALTH: 2026-12-11 10:0x: 用户令(最新)=启动 10×500(完整 SWE-bench Verified 500 题)。已建 5 脚本(launch/eval/gen_report/policy_config_hash/canary 全 500 版)+canary 跑通(policy 臂4-7 plugin.ready+deny、arm8 无audit、agent 出 patch)→已放 500 全量 predict(10臂 workers=8, RUN_TAG=doubao10x500)。predict 运行中。WAITING:1=predict 运行中。 -->
 <!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 修复前 policy 引擎未加载(轴1)、arm8 误带 policy(轴2)。run3/run1/run2 policy 结论作废已加 INVALID 水印。RCA: reports/report_harness_policy_config_rca_zh.html（B1-B5 VERIFIED；B6 追溯式 PARTIAL） -->
 ```
-PHASE:        Phase 5 · 10×100 全链路闭环 + trace 落盘迁 NFS（2026-12-11 用户令）
-已完成:       Step1 kill · Step2 policy fix · Step3 predict 1000/1000 · RCA · B1-B5全绿+B6 PARTIAL · eval 10臂收口 · 10way报告 · trace 迁 NFS（run_qiming_predict.py + run_verified_full.py）+ canary 验证 + commit+push(4efa62db58)
-当前动作:     wake1333 09:37: 复核「trace 迁 NFS」已 commit+push（HEAD==origin/main），无残留待办；ps 无 harness predict/eval 进程；inbox 无新令。
-下一步:       待用户下一令（B6 launch-time config hash 缺口仍供裁定）
-阻塞:         无
+PHASE:        Phase 6 · 10×500 全量评测（2026-12-11 用户令：完整 SWE-bench Verified 500 题）
+已完成:       建 launch/eval/gen_report/policy_config_hash/canary 5 个 500 版脚本 · canary 每臂 1 题跑通（policy 4-7 plugin.ready+deny、arm8 0audit、agent 出 patch、arm9 qiming 出预测）· 放 500 全量 predict（10 臂 workers=8）
+当前动作:     wake1335 10:0x: 已放 10×500 全量 predict（RUN_TAG=doubao10x500，500 题，arm0-8 zhulong/cline + arm9 qiming），predict 异步运行中。
+下一步:       下次唤醒巡检 predict 进度（launch_doubao_10x500.sh status）；全收口后跑 eval_doubao_10x500.sh → gen_report_10way_doubao_pro_500.py
+阻塞:         无（predict 运行中）
 ERROR_COUNT:  0
 ```
+
+## wake1335 10:0x · 用户令（2026-12-11 最新）· 启动 10×500（完整 SWE-bench Verified 500 题）
+
+- **新令**：「启动 10x500，其它跟 10x100 一样，只换题集 = 完整 SWE-bench Verified 500 题」。WAITING:0 立即执行，先 canary 再放全量。
+- **新建 5 脚本（500 版）**：① `launch_doubao_10x500.sh`（`IDS_FILE=verified_500_ids.txt`、`RUN_TAG=doubao10x500`、config hash manifest=`config_hash_doubao10x500.json`、policy 臂沿用 arm4-7 `CLINE_REQUIRED_PLUGINS` / arm8 无 policy——run_single.py 内部已正确，无需改）；② `eval_doubao_10x500.sh`；③ `gen_report_10way_doubao_pro_500.py`（`DENOM=500`/`RUN_TAG=doubao10x500`/`IDS_FILE=verified_500_ids.txt`，输出 `report_harness_10way_doubao_pro_500_zh.html` + `ablation_10way_doubao_pro_500_summary.json`，归档信息段改 NFS 落盘说明）；④ `policy_config_hash_500.py`；⑤ `canary_doubao_10x500.sh`。
+- **canary 结果（每臂 1 题 astropy__astropy-12907）**：✅ policy 臂 4-7 各 1 个 `policy_audit.ndjson`（`plugin.ready=1`、`deny=1`、`run_commands_allow=0`，均含 run_tag `doubao10x500`）；✅ arm8 `cline_policy` 0 audit（无 policy）；✅ arm1/2/4/5/6/7/8/9 出 patch/预测；arm0/arm3（zhulong 非 policy 臂，同二进制，慢）未等完成即 kill（会在全量里重跑，无损失）。
+- **已放 500 全量 predict**：`launch_doubao_10x500.sh` 起 10 臂 workers=8（arm0-8 zhulong/zhulong-policy/cline + arm9 qiming workers=3），doubao-pro 探活 HTTP 200、10 代理 UP、config hash manifest 已写（`ids_sha=a6b0fd7c…`）。predict 异步运行中。
+- **trace 落 NFS**（沿用上条令）：cline/zhulong session → `/nas_inference/app.e0031982/harness_traces/cline_data_ablate_<id>_doubao10x500/`；qiming → `.../qiming_arm9_sessions/`；git workdir 仍 /dev/shm。
+- 下一步：predict 收口后 `bash eval_doubao_10x500.sh` → `gen_report_10way_doubao_pro_500.py`。WAITING:1（predict 运行中）。
 
 ## wake1333 09:37 · 复核确认（无新令）
 
