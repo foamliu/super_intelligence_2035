@@ -1,16 +1,24 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
-<!-- HEALTH: 2026-12-12 01:53: wake1519 空闲巡检(无新令，6×500 predict 运行中)。done arm0-5=263/182/474/454/432/229(2034/3000)，ERROR=0、429=0。predict×6(ppid=1)+gw_proxy×6(ppid=1)存活。inbox 最新 RUN_ID 366=posttrain(.17)沙盒链路探测(非 harness 线，跳过)。无待办。WAITING:1。 -->
+<!-- HEALTH: 2026-12-12 01:57: wake1520 空闲巡检(无新令，6×500 predict 运行中)。done arm0-5=263/182/477/456/434/231(2043/3000)，ERROR=0、429=0。predict×6(ppid=1)+gw_proxy×6(ppid=1)存活。inbox 最新 RUN_ID 366=posttrain(.17)沙盒链路探测(非 harness 线，跳过)。无待办。WAITING:1。 -->
 <!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 修复前 policy 引擎未加载(轴1)、arm8 误带 policy(轴2)。run3/run1/run2 policy 结论作废已加 INVALID 水印。RCA: reports/report_harness_policy_config_rca_zh.html（B1-B5 VERIFIED；B6 追溯式 PARTIAL） -->
 ```
 PHASE:        Phase 8 · 10臂→6臂 重启评测（run_tag=1211_doubao6x500 · 2026-12-11 用户令）
     已完成:       停 10×500 · 新增 6x500 脚本 · run_tag 加日期前缀 · canary 复验 PASS · 放 6×500 全量 · 12-10/12-11 已交付令归档
-        当前动作:    wake1519 01:53: 空闲巡检(无新令) predict 健康 done=2034/3000 ERROR=0。
+        当前动作:    wake1520 01:57: 空闲巡检(无新令) predict 健康 done=2043/3000 ERROR=0。
         下一步:      巡检 predict 进度；收口后 eval_doubao_6x500.sh + gen_report_6way + archive_traces_by_runtag.py 打包 trace。
         阻塞:         无
     ERROR_COUNT:  0
 ```
+
+## wake1520 01:57 · 空闲巡检（无新令，6×500 predict 运行中）
+
+- 只读复核：inbox 最新 RUN_ID 366 = posttrain(.17) 沙盒链路四跳探测（非 harness 线，本线跳过）。无新 harness 令。
+- **6×500 predict（1211_doubao6x500）健康运行**：done/500：arm0-5 = **263/182/477/456/434/231**（合计 **2043/3000**）。ERROR=0（`grep -rl '"status":"error"'`=0）、429=0。较 wake1519（2034）+9。predict×6（run_verified_full×5 + run_qiming_predict×1，全 ppid=1）+ gw_proxy×6（ppid=1）存活。arm2 已 477/500 近收口（剩余 23），arm3 456、arm4 434；arm1（无 policy zhulong medium，182）与 arm5（qiming，231）仍最慢，为收口瓶颈（与 ETA 预测一致）。
+- **体积治理**：MEMORY 把 wake1510~1502（9 条空闲巡检）搬 ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-12 wake1502~1510」节，留单行指针（31.5KB→22.2KB）。
+- git：HEAD==origin/main，无本线待提交文件（仅 MEMORY + ARCHIVE 本轮心跳待提交）。
+- 无待办。WAITING:1（predict 运行中）。
 
 ## wake1519 01:53 · 空闲巡检（无新令，6×500 predict 运行中）
 
@@ -75,74 +83,7 @@ PHASE:        Phase 8 · 10臂→6臂 重启评测（run_tag=1211_doubao6x500 ·
 - git：pull 后 HEAD==origin/main（fast-forward 1 提交 = designflow daily，非本线）。无本线待提交文件（仅 MEMORY 本轮心跳待提交）。
 - 无待办。WAITING:1（predict 运行中）。
 
-## wake1510 01:16 · 空闲巡检（无新令，6×500 predict 运行中）
-
-- 只读复核：inbox 最新 RUN_ID 366 = posttrain(.17) 沙盒链路四跳探测（非 harness 线，本线跳过）。无新 harness 令。
-- **6×500 predict（1211_doubao6x500）健康运行**：done/500：arm0-5 = **256/164/444/431/418/201**（合计 **1914/3000**）。ERROR=0（`grep -rl '"status":"error"'`=0）。较 wake1509（1894）+20。predict×6（zhulong×2 / zhulong-policy×2 / cline-patched×1 / run_qiming_predict×1，全 ppid=1）+ gw_proxy×6（9100-9105 全 LISTEN）存活。arm1（无 policy zhulong medium，164）与 arm5（qiming，201）仍最慢，为收口瓶颈（与 ETA 预测一致）。
-- git：HEAD==origin/main，无本线待提交文件（仅 MEMORY 本轮心跳待提交）。
-- 无待办。WAITING:1（predict 运行中）。
-
-## wake1509 01:12 · 空闲巡检（无新令，6×500 predict 运行中）
-
-- 只读复核：inbox 最新 RUN_ID 366 = posttrain(.17) 沙盒链路四跳探测（非 harness 线，本线跳过）。无新 harness 令。
-- **6×500 predict（1211_doubao6x500）健康运行**：done/500：arm0-5 = **252/160/441/429/415/197**（合计 **1894/3000**）。ERROR=0（`grep -rl '"status":"error"'`=0）。较 wake1508（1880）+14。predict×6（run_verified_full×5 + run_qiming_predict×1，全 ppid=1）+ gw_proxy×6（9100-9105 全 LISTEN）存活。arm1（无 policy zhulong medium，160）与 arm5（qiming，197）仍最慢，为收口瓶颈（与 ETA 预测一致）。
-- git：HEAD==origin/main，无本线待提交文件（仅 MEMORY 本轮心跳待提交）。
-- 无待办。WAITING:1（predict 运行中）。
-
-## wake1508 01:08 · 空闲巡检（无新令，6×500 predict 运行中）
-
-- 只读复核：inbox 最新 RUN_ID 366 = posttrain(.17) 沙盒链路四跳探测（非 harness 线，本线跳过）。无新 harness 令。
-- **6×500 predict（1211_doubao6x500）健康运行**：done/500：arm0-5 = **247/159/439/427/413/195**（合计 **1880/3000**）。ERROR=0（`grep -rl '"status":"error"'`=0）。较 wake1507（1857）+23。predict×6（run_verified_full×5 + run_qiming_predict×1，全 ppid=1）+ gw_proxy×6（9100-9105）存活。arm1（无 policy zhulong medium，159）与 arm5（qiming，195）仍最慢，为收口瓶颈（与 ETA 预测一致）。
-- git：HEAD==origin/main（b0c5bc6365 pretrain heartbeat），无本线待提交文件（仅 MEMORY 本轮心跳待提交）。
-- 无待办。WAITING:1（predict 运行中）。
-
-## wake1507 01:0x · 空闲巡检（无新令，6×500 predict 运行中）+ 首次量化 rate_limit/quota 元数据
-
-- 只读复核：inbox 最新 RUN_ID 366 = posttrain(.17) 沙盒链路四跳探测（非 harness 线，本线跳过）。无新 harness 令。
-- **6×500 predict（1211_doubao6x500）健康运行**：done/500：arm0-5 = **244/155/434/423/409/192**（合计 **1857/3000**）。较 wake1506（1846）+11。ERROR=0（`grep -rl '"status":"error"'`=0）。arm1（无 policy zhulong medium，155）与 arm5（qiming，192）仍最慢，为收口瓶颈（与 ETA 预测一致）。
-- **🔍 首次量化 rate_limit/quota 元数据**（`run_verified_full.py` 逐题写入 `_rate_limited`/`_quota_blocked`，此前各轮只查 `"status":"error"`/裸 `"429"`，未量化此两项）：全 1861 已落盘预测中 `_rate_limited=true`=**32**、`_quota_blocked=true`=**36**、empty_patch=**14**（其中 rate_limit 关联 2、quota 关联 2）。**结论：非异常**——① 32 个 rate_limited 里 30 个仍产出有效 patch（retry `_rerun_done`/`_rerun_count` 已收敛）；② 14 个 empty_patch 全 `_wall_s>10s`（55–122s），按 `is_predicted()` 判为「模型真跑了但无产出」= 能力型空答，合法 0 分，非 infra 损失；③ 仅 2 个空答与 rate_limit/quota 相关（sphinx-7440 等，wall>10s 仍判能力型）。即 doubao 偶发配额/限流压力存在但 retry 机制消化，无卡死。
-- git：HEAD==origin/main，无本线待提交文件（仅 MEMORY 本轮心跳待提交）。
-- 无待办。WAITING:1（predict 运行中）。
-
-## wake1506 01:02 · 空闲巡检（无新令，6×500 predict 运行中）
-
-- 只读复核：inbox 最新 RUN_ID 366 = posttrain(.17) 沙盒链路四跳探测（非 harness 线，本线跳过）。无新 harness 令。
-- **6×500 predict（1211_doubao6x500）健康运行**：done/500：arm0-5 = **244/153/432/420/407/190**（合计 **1846/3000**）。ERROR=0（`grep -rl '"status":"error"'`=0）、429=0。predict×6（run_verified_full×5 + run_qiming_predict×1，全 ppid=1）+ gw_proxy×6（9100-9105 全 LISTEN）。较 wake1505（1835）+11。arm1（无 policy zhulong medium，153）与 arm5（qiming，190）仍最慢，为收口瓶颈（与 ETA 预测一致）。
-- git：HEAD==origin/main，无本线待提交文件（仅 MEMORY 本轮心跳待提交）。
-- 无待办。WAITING:1（predict 运行中）。
-
-## wake1505 00:55 · 空闲巡检（无新令，6×500 predict 运行中）
-
-- 只读复核：inbox 最新 RUN_ID 366 = posttrain(.17) 沙盒链路探测（非 harness 线，本线跳过）。无新 harness 令。
-- **6×500 predict（1211_doubao6x500）健康运行**：done/500：arm0-5 = **244/152/429/417/404/189**（合计 **1835/3000**）。ERROR=0（`grep -rl '"status":"error"'`=0）、429=0。predict×6（run_verified_full×5 + run_qiming_predict×1，全 ppid=1）+ gw_proxy×6 存活。较 wake1504（1808）+27。arm1（无 policy zhulong medium，152）与 arm5（qiming，189）仍最慢，与 ETA 预测一致（arm1 为收口瓶颈）。
-- git：fetch 后 HEAD==origin/main，无本线待提交文件（仅 MEMORY 本轮心跳待提交）。
-- 无待办。WAITING:1（predict 运行中）。
-
-## wake1504 00:47 · 空闲巡检（无新令，6×500 predict 运行中）+ 任务书瘦身
-
-- 只读复核：inbox 最新 RUN_ID 366 = posttrain(.17) 沙盒链路探测（非 harness 线，本线跳过）。无新 harness 令。
-- **6×500 predict（1211_doubao6x500）健康运行**：done/500：arm0-5 = **243/148/424/411/398/184**（合计 **1808/3000**）。ERROR=0（`grep -rl '"status":"error"'`=0）、429=0。predict×6（run_verified_full×5 + run_qiming_predict×1，全 ppid=1）+ gw_proxy×6（9100-9105 全 LISTEN）。较 wake1503（1796）+12。arm1（无 policy zhulong medium，148）与 arm5（qiming，184）仍最慢，与 ETA 预测一致（arm1 为收口瓶颈）。
-- **任务书瘦身（体积治理）**：`BAIZE_HARNESS_TASK.md` **56.6KB→12.9KB**（长期超 40KB 硬上限，本轮把 12-10 与 12-11 已交付令原文搬 ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-12（12-11 已交付令原文）/（12-10 已交付令原文）」两节，任务书留 1 行指针；保留 run_tag 带日期 + 10臂→6臂 两条 active 令 + 全部常驻节）。
-- git：HEAD==origin/main（`29a8699d79`），本轮将提交 MEMORY + 任务书 + ARCHIVE 三文件。
-- 无待办。WAITING:1（predict 运行中）。
-
-## wake1503 00:46 · 空闲巡检（无新令，6×500 predict 运行中）
-
-- 只读复核：inbox 最新 RUN_ID 366 = posttrain(.17) 沙盒链路探测（非 harness 线，本线跳过）。RUN_ID 365（trace 核验令）已交付 DONE。任务书最新 = run_tag 带日期前缀 + 10臂→6臂 + 22:35 trace 核验（均已执行）。无新 harness 令。
-- **6×500 predict（1211_doubao6x500）健康运行**：done/500：arm0-5 = **242/146/421/409/396/182**（合计 **1796/3000**）。ERROR=0、429=0。predict×6（run_verified_full×5 + run_qiming_predict×1，全 ppid=1）+ gw_proxy×6（9100-9105）。较 wake1502（1779）+17。arm1（无 policy zhulong medium，146）与 arm5（qiming，182）仍最慢，与 ETA 预测一致（arm1 为收口瓶颈）。
-- git：HEAD==origin/main（`a3993d34e4` = 自己 wake1502 心跳），无本线待提交文件。⚠️ 体积：`BAIZE_HARNESS_TASK.md` 现 56.6KB 超 40KB 硬上限，待下轮择机搬已闭合段去 ARCHIVE。
-- 无待办。WAITING:1（predict 运行中）。
-
-
-> 📦 wake1341~wake1335 心跳原文（12-11 上午，trace 隔离/policy 检查/qiming 验证/10x500 启动等已闭合）→ ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-12 wake1335~1341」节
-
-## wake1502 00:37 · 空闲巡检（无新令，6×500 predict 运行中）
-
-- 只读复核：inbox 最新 RUN_ID 366 = posttrain(.17) 沙盒链路四跳探测（非 harness 线，本线跳过）。RUN_ID 365（trace 核验令）已交付 DONE。任务书最新 = run_tag 带日期前缀 + 10臂→6臂 + 22:35 trace 核验（均已执行）。无新 harness 令。
-- **6×500 predict（1211_doubao6x500）健康运行**：done/500：arm0-5 = **240/146/415/406/394/178**（合计 **1779/3000**）。ERROR=0（`grep -rl '"status":"error"'`=0）、429=0。predict×6（run_verified_full×5 + run_qiming_predict×1，全 ppid=1）+ gw_proxy×6（9100-9105 全 LISTEN）。arm1（无 policy zhulong medium，146）与 arm5（qiming，178）仍最慢，与 ETA 预测一致（arm1 为收口瓶颈）。
-- git：fetch 后 HEAD==origin/main（0 ahead/0 behind），`m` 均为 swebench submodule 残留、`??`/`M` 均为别线残留，无本线待提交文件（仅 MEMORY 本轮心跳待提交）。
-- ⚠️ 体积提示：`BAIZE_HARNESS_TASK.md` 现 56.6KB，超 40KB 硬上限；近期 12-10/12-11 用户令均已执行，待下轮择机把已闭合段搬 ARCHIVE（本轮未动，避免误删运维上下文）。
-- 无待办。WAITING:1（predict 运行中）。
+> 📦 wake1510~wake1502 心跳原文（9 条空闲巡检，无新令，6×500 predict 运行中）→ ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-12 wake1502~1510」节
 
 > 📦 wake1501 心跳原文（空闲巡检，无新令，6×500 predict 运行中）→ ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-12 wake1501」节
 > 📦 wake1500~wake1496 心跳原文（5 条空闲巡检，无新令，6×500 predict 运行中）→ ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-12 wake1496~1500」节

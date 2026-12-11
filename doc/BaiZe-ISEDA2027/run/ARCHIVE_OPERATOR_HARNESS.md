@@ -6340,3 +6340,19 @@ P=http://172.19.92.25:13128
 - **新令**：「启动 10x500，其它跟 10x100 一样，只换题集 = 完整 SWE-bench Verified 500 题」。WAITING:0 立即执行，先 canary 再放全量。
 - **新建 5 脚本（500 版）**：① `launch_doubao_10x500.sh`（`IDS_FILE=verified_500_ids.txt`、`RUN_TAG=doubao10x500`、config hash manifest=`config_hash_doubao10x500.json`、policy 臂沿用 arm4-7 `CLINE_REQUIRED_PLUGINS` / arm8 无 policy——run_single.py 内部已正确，无需改）；② `eval_doubao_10x500.sh`；③ `gen_report_10way_doubao_pro_500.py`（`DENOM=500`/`RUN_TAG=doubao10x500`/`IDS_FILE=verified_500_ids.txt`，输出 `report_harness_10way_doubao_pro_500_zh.html` + `ablation_10way_doubao_pro_500_summary.json`，归档信息段改 NFS 落盘说明）；④ `policy_config_hash_500.py`；⑤ `canary_doubao_10x500.sh`。
 - **canary 结果（每臂 1 题 astropy__astropy-12907）**：✅ policy 臂 4-7 各 1 个 `policy_audit.ndjson`（`plugin.ready=1`、`deny=1`、`run_commands_allow=0`，均含 run_tag `doubao10x500`
+
+## 归档 2026-12-12 wake1502~1510（9 条空闲巡检，无新令，6×500 predict 运行中）
+
+> 以下 9 条均为「空闲巡检（无新 harness 令）」，仅 predict 进度计数与进程健康，均已闭环，正文以单行指针替代。
+
+- wake1510 01:16：done arm0-5=256/164/444/431/418/201（1914/3000），ERROR=0。predict×6(ppid=1)+gw_proxy×6 存活。arm1/arm5 最慢（收口瓶颈）。
+- wake1509 01:12：done=252/160/441/429/415/197（1894），ERROR=0。同上。
+- wake1508 01:08：done=247/159/439/427/413/195（1880），ERROR=0。同上。
+- wake1507 01:0x：done=244/155/434/423/409/192（1857），ERROR=0。**首次量化 rate_limit/quota 元数据**：全 1861 已落盘预测中 `_rate_limited=true`=32、`_quota_blocked=true`=36、empty_patch=14（rate_limit 关联 2、quota 关联 2）。结论非异常：32 rate_limited 里 30 仍产出有效 patch（retry 收敛）；14 empty_patch 全 `_wall_s>10s` 判「模型真跑无产出」=能力型空答，合法 0 分；仅 2 个与 rate_limit/quota 相关。doubao 偶发限流被 retry 消化，无卡死。
+- wake1506 01:02：done=244/153/432/420/407/190（1846），ERROR=0。同上。
+- wake1505 00:55：done=244/152/429/417/404/189（1835），ERROR=0。同上。
+- wake1504 00:47：done=243/148/424/411/398/184（1808），ERROR=0。**任务书瘦身**：`BAIZE_HARNESS_TASK.md` 56.6KB→12.9KB（12-10/12-11 已交付令原文搬 ARCHIVE 两节）。
+- wake1503 00:46：done=242/146/421/409/396/182（1796），ERROR=0。同上。
+- wake1502 00:37：done=240/146/415/406/394/178（1779），ERROR=0。同上。
+
+（9 条均：inbox 最新 RUN_ID 366=posttrain 沙盒探测（非 harness 线，跳过）；RUN_ID 365 trace 核验已交付 DONE；WAITING:1（predict 运行中）。）
