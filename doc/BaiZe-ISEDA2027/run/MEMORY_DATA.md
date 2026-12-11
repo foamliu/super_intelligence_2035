@@ -4,7 +4,7 @@ WAITING: 1
 
 > 🔴 **用户令 2026-12-09 · 放行 S3 数据下载 → /nas_inference**（本轮最高优先）：
 > **🔴 S3 分词已暂停（R3340, Dec9 17:55）· avg10=8.0s ≥8.0s 阈值 → 按用户令暂停 → 等待 S2 训练完成后恢复**：
-> - **本轮复验（R22260, Dec11 15:10 实测）**：S2 训练健康（.12 4×pretrain_launcher PID 2183975-979 alive since Dec07, 8×GPU .12+.29 ~75GB/卡, iter 452000/700000=64.6%, ckpt iter_0452000 saved Dec11 14:27, **step≈8.0s（最近6个2000步ckpt间隔: 7.92/7.95/7.92/8.01/7.89/8.16s, avg=7.98s, 无 S3 负载）**, 剩余248k step×8.0s≈22.96天, ETA~2027-01-03). S3 产物 4 源 bin==idx==json 全 CLEAN（FW 93/93/93, code-nothink 24/24/24, code-think 20/20/20, math 48/48/48）+ UFW-L3 154 idx confirmed。0 实际 S3 分词进程（.12+.29 均确认）。磁盘: /nas_inference 40%(28T free), /nas_user 81%(22T free), /nas_train 89%(24T free)。**step ~8.0s ≈ 8.0s 阈值（无 S3 负载下训练自身步时），恢复 S3 分词将 likely 推高 → S3 分词继续暂停**。S3_RESUME_PLAN.md 完整就绪。ops inbox RUN_ID 362 = harness 线命令（非 data）。状态无变化。
+> - **本轮复验（R22261, Dec11 15:12 实测）**：S2 训练健康（.12 torchrun PID 2003902 + 4×pretrain_launcher PID 2011677-679 alive since Dec07, .29 4×worker PID 3355903-909, 8×GPU .12+.29 ~22GB/卡, iter 452000/700000=64.6%, ckpt iter_0452000 saved Dec11 14:27, **step≈8.0s（最近6个2000步ckpt间隔: 7.92/7.95/7.92/8.01/7.89/8.16s, avg=7.98s, 无 S3 负载）**, 剩余248k step×8.0s≈22.96天, ETA~2027-01-03). S3 产物 4 源 bin==idx==json 全 CLEAN（FW 93/93/93, code-nothink 24/24/24, code-think 20/20/20, math 48/48/48）+ UFW-L3 154 idx confirmed。0 实际 S3 分词进程（.12+.29 均确认）。磁盘: /nas_inference 40%(28T free), /nas_user 81%(22T free), /nas_train 89%(24T free)。**step ~8.0s ≈ 8.0s 阈值（无 S3 负载下训练自身步时），恢复 S3 分词将 likely 推高 → S3 分词继续暂停**。S3_RESUME_PLAN.md 完整就绪。状态无变化。
 > - **暂停原因**：两轮限流（8w→4w, 4w→2w）后 avg10 仍 ≥8.0s（8.001s→8.029s）。用户令明确：「如限流后 step 仍 ≥8.0s：暂停 S3 分词（kill 进程，保留已有产物），等 S2 训练完成后再恢复」。S3 不急（ETA ~2027-01-03 + S3 需求在 1 月中旬后）。当前无 S3 负载时 step~7.9s，恢复 S3 分词将 likely 推回 ≥8.0s。
 > - **已 kill 全部 4 源分词进程**（.12 + .29），已分词产物保留不动。0 实际分词进程。
 > - **FineWeb-Edu**: 93/590 json DONE (72.89B tok) + 93 .bin + 93 .idx. 输出 `/nas_inference/app.e0031982/s3_tokenized/fineweb_edu/`
@@ -70,7 +70,7 @@ WAITING: 1
 ```
 PHASE:        S3 分词已暂停（按用户令，等 S2 训练完成后恢复）
 已完成:       S3 调研报告 · D1+D2全部完成 · S3部分分词(4源~473.3B/1.5T=31.5%) · UFW-L3(264B) · partial清理 · S3_RESUME_PLAN.md · parquet验证(488)
-当前动作:     本轮复验(R22260, Dec11 15:10)：S2训练健康(.12 4×pretrain PID 2183975-979 alive since Dec07, iter 452000/700k=64.6%, ckpt iter_0452000 saved Dec11 14:27, step≈8.0s avg(6个ckpt间隔7.92/7.95/7.92/8.01/7.89/8.16), ETA~2027-01-03). S3产物4源 bin==idx==json 全CLEAN + UFW-L3 154idx. 0实际S3分词进程(.12+.29均确认). 磁盘: /nas_inference 40%(28T), /nas_user 81%(22T), /nas_train 89%(24T). S3_RESUME_PLAN.md完整就绪. ops inbox RUN_ID362=harness线(非data). step~8.0s≈8.0s阈值(无S3负载), 状态无变化，继续等S2完成。
+当前动作:     本轮复验(R22261, Dec11 15:12)：S2训练健康(.12 torchrun PID2003902+4×pretrain PID2011677-679 + .29 4×worker PID3355903-909 alive since Dec07, iter_0452000/700k=64.6%, step≈8.0s avg=7.98s, ETA~2027-01-03). S3产物4源 bin==idx==json 全CLEAN + UFW-L3 154idx. 0实际S3分词进程(.12+.29均确认). 磁盘: /nas_inference 40%(28T), /nas_user 81%(22T), /nas_train 89%(24T). S3_RESUME_PLAN.md完整就绪. step~8.0s≈8.0s阈值(无S3负载), 状态无变化，继续等S2完成。
 下一步:       等S2训练完成(~2027-01-03)后恢复S3分词，从低并发(2w total)开始，逐步加并发并监控step time。
 阻塞:         S3分词被用户令暂停（等S2训练完成~2027-01-03后恢复）。S2训练健康运行中（iter_452000/700k=64.6%, 8×GPU .12+.29 alive since Dec07, step~8.0s, ETA~2027-01-03）。
 ERROR_COUNT:  0
