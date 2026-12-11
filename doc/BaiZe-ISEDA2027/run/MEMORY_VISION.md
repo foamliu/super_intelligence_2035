@@ -1,11 +1,11 @@
 WAITING: 0
 
-> 🚀 wake#16500 2026-12-11 22:2x · **报告 v227 · P10 GRPO step 140 reward=1.000 · step 110-140 连续四步 ≥ 0.938 · 迄今最强积极信号**：
-> P10 日志刷出 step 140：reward=1.000（exact=1.000）——step 110-140 连续四步维持 reward ≥ 0.938（1.0/1.0/0.938/1.0），打破此前 step 80-90 峰值后 step 100 回落至 0.550 的模式，为迄今最强积极信号。ratio=0.100，clip=0.1%，PPO trust region 持续生效。~108.9s/step，ETA ~4.8h（约 03:10 完成）。
-> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v227。
-> **下一步**：① 监控 P10 训练（step 150-300 是否稳定 ≥0.7）；② P10 eval 完成后更新报告 + 论文；③ P10 负则启动 P11 VA-SPO。**WAITING: 0**。
+> 🚀 wake#16600 2026-12-11 22:4x · **报告 v228 · P10 GRPO step 150 reward 骤降至 0.150 · ⚠️ 高位被打破 · 策略可能发散**：
+> P10 日志刷出 step 150：reward=0.150（exact=0.000, ratio=0.000）——step 110-140 连续四步 ≥ 0.938 的积极信号被打破。ratio=0.000 表明策略对该批次输出概率远低于参考模型，⚠️ 策略可能发散。clip=0.0%。~107.8s/step，ETA ~4.4h（约 03:00 完成）。
+> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v228。
+> **下一步**：① 密切监控 step 160+ 是否恢复或持续崩溃；② P10 eval 完成后更新报告 + 论文；③ P10 负则启动 P11 VA-SPO。**WAITING: 0**。
 
-> 📦 wake#16400（2026-12-11 23:0x·报告 v226·P10 step 130 reward=0.938）已降级至 `daily-memories-vision/2026-12-10.md`。
+> 📦 wake#16500（2026-12-11 22:2x·报告 v227·P10 step 140 reward=1.000）已降级至 `daily-memories-vision/2026-12-10.md`。
 
 > 🚀 wake#15300 2026-12-11 19:2x · **P10 GRPO 训练中 ~step 42/300 · ⚠️ reward 趋降 · ratio fix 确认生效 · 报告 v216**：
 > **P10 训练**：PID 847792 · GPU6 · `stage3_p10_grpo_fixed.py` · ~step 42/300（日志缓冲，最新已刷出=step 30） · ~118.5s/step · ETA ~8.5h · **ratio fix 确认生效**（0.0→0.501→0.200→0.401，非恒=1.0） · **⚠️ reward 趋降**（1.0→0.662→0.600→0.350, exact=0@step30） · watcher PID 853638 自动 eval（3-run, port 30013, McNemar vs P7/P0/P8）。
