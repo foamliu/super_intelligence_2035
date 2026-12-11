@@ -1,16 +1,29 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
-<!-- HEALTH: 2026-12-11 15:35: 10×500 全量 predict 健康运行中（10 臂全 RUN、done=1866/5000、ERROR=0、429=0 无降并发、run_single 进程存活）。trace 隔离复核 OK（qiming→qiming_arm9_sessions_doubao10x500/ 61 case、无 untagged 残留；cline/zhulong→cline_data_ablate_<0-8>_doubao10x500/；legacy 已归档 legacy_pre_runtag_20261211_105845/）。archive_traces_by_runtag.py + gen_report 归档信息节已就绪。等 predict 收口后 eval + gen_report + archive。 -->
+<!-- HEALTH: 2026-12-11 16:2x: 10×500 predict 健康运行中（done=1975/5000、ERROR=0、429=0）。用户令「抽样核验 trace：policy+thinking/compaction 是否真生效」已闭环 → A policy=OK（arm4-7 开/arm0-3·8 关，trace+audit+session元数据三重证据）；B thinking=OK（low/medium reasoning 时长 1731-1897 vs 2441-3353ms 双峰）；C compaction=配置已传但无观测效应（compaction=上下文压缩策略非 subagent，从未触发；arm1 basic 子agent数 902 > arm3 agentic 798）。证据落 run/harness/trace_verify_policy_think_compaction_10x500.json + reports/report_harness_trace_verify_policy_think_compaction_zh.html。等 predict 收口后 eval + gen_report + archive。 -->
 <!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 修复前 policy 引擎未加载(轴1)、arm8 误带 policy(轴2)。run3/run1/run2 policy 结论作废已加 INVALID 水印。RCA: reports/report_harness_policy_config_rca_zh.html（B1-B5 VERIFIED；B6 追溯式 PARTIAL） -->
 ```
 PHASE:        Phase 7 · trace 按 run_tag 隔离 + 报告归档信息节 + 重跑（2026-12-11 新用户令）
-已完成:       改 run_qiming_predict.py（--run-tag 隔离 QIMING_HOME_ROOT）· launch_doubao_10x500.sh（arm9 传 --run-tag）· canary_doubao_10x500.sh（arm9 补 --run-tag）· 新增 archive_traces_by_runtag.py · gen_report_10way_doubao_pro_500.py（归档信息节）· commit+push（804049e517 + 9e9603c4eb + a07f471579）· 停旧 predict · 归档旧产物 · 重跑 canary（qiming 落 tagged 目录验证 OK）· 放 500 全量
- 当前动作:     wake1402 15:35: 10×500 predict 健康运行中（10 臂全 RUN，arm0-9 done=122/109/133/102/290/249/262/276/260/60，合计 1866/5000；ERROR=0；429=0 无降并发）。
+已完成:       改 run_qiming_predict.py（--run-tag 隔离 QIMING_HOME_ROOT）· launch_doubao_10x500.sh（arm9 传 --run-tag）· canary_doubao_10x500.sh（arm9 补 --run-tag）· 新增 archive_traces_by_runtag.py · gen_report_10way_doubao_pro_500.py（归档信息节）· commit+push · 停旧 predict · 归档旧产物 · 重跑 canary · 放 500 全量 · 【新】trace 抽样核验（policy/thinking/compaction 三查）闭环
+ 当前动作:     wake1403 16:2x: 完成用户令「抽样核验 trace」→ A policy OK / B thinking OK / C compaction 配置已传无观测效应。predict 健康运行（done=1975/5000）。
  下一步:      predict 收口后 eval + gen_report（含归档信息节）+ archive_traces_by_runtag.py 打包 trace；期间巡检进度/429。
-阻塞:         无
-ERROR_COUNT:  0
+ 阻塞:         无
+ ERROR_COUNT:  0
 ```
+
+## wake1403 16:2x · 用户令（2026-12-11 最新）· 抽样核验 trace：policy+thinking/compaction 是否真生效 —— 已闭环
+
+- **只读抽样核验（未打断 predict）**，证据落 `run/harness/trace_verify_policy_think_compaction_10x500.json` + 人读 `reports/report_harness_trace_verify_policy_think_compaction_zh.html`。
+- **A. policy 修复 = OK**（trace+audit+session 元数据三重证据）：
+  - arm4-7（zhulong-policy）：trace 工具 = `run_approved_command`(632/683/575/721) + `list_allowed_files`，**0 裸 run_commands/run_command**；audit plugin.ready=361/295/340/319（≥ done 数）、run_approved_command.deny=337/346/330/371（真在拦）；非白名单 `spawn_agent` 被显式 deny（"not in policy.allowedTools"）；session 元数据 `pluginRuntimeStatuses.state="enforcing"`。
+  - arm8（cline-patched）：trace 原生 `run_commands`(1796)，0 run_approved_command；cline_policy audit 引用 doubao10x500 = **0**（393 个带 audit 目录全为历史 run1/run2 残留）。
+  - arm0-3（zhulong）：原生 `run_commands`/`spawn_agent`，0 policy audit。
+- **口径澄清（避免误判）**：任务书 A.1 说「policy 臂 audit 有 run_commands.deny」——实测是 N/A。policy 机制：系统提示引导模型直接用 run_approved_command + 源码 `RAW_SHELL_TOOLS={bash,execute_command,run_commands}`(index.ts:112) 在 PreToolUse 对裸 shell 直接 deny，模型从不尝试裸 run_commands ⇒ 无该 deny 记录。等价证据 = run_approved_command.deny + spawn_agent.deny。**MEMORY wake1337 写「zhulong 无 run_commands」不准确**——zhulong 裸 shell 就叫 run_commands(复数, input.commands)；trace 里 `run_command`(单数) 是模型幻觉调用不存在的工具、被 harness 拒绝（"unavailable tool"）。
+- **B. thinking low/medium = OK**：reasoning 时长 ms（服务端 metrics.reasoningDurationMs）low 臂 1731/1865/1737/1731 vs medium 臂 3353/2785/2486/2441，thinking 文本长度 low 777/750/678/682 vs medium 1105/986/849/847——**两档无重叠，双峰成立**。命令行也逐臂确认 --thinking low/medium 正确。
+- **C. compaction basic/agentic = 配置已传，无观测效应**：命令行逐臂确认 --compaction basic/agentic 正确；但子 agent 文件数 basic={895,902} vs agentic={935,798} **无方向性差异**（arm1 basic 902 > arm3 agentic 798）；policy 臂全 0（policy 拒 spawn_agent）。**根因**：① 本 harness 的 compaction=上下文压缩策略（basic=截断/agentic=LLM 摘要），**不是 spawn subagent**；subagent 由 enableSpawnAgent 控制（恒开）；② 触发阈值=0.9×window，实测单轮最大 inputTokens 51k-94k << 阈值，**9 臂 compaction 事件数=0（从未触发）**。
+- **建议（如实）**：报告若要把 arm0/1/4/5 vs arm2/3/6/7 当「compaction 效应」分析，需标注该维度实测无效应、不作为有效自变量；或换真正影响子 agent 的变量（enableSpawnAgent）。非 bug、无需重跑。
+- predict 健康运行中：done=135/117/142/109/301/263/282/284/274/68（合计 ~1975/5000），ERROR=0、429=0。WAITING:1（predict 运行中）。
 
 ## wake1402 15:35 · 空闲巡检（无新令，predict 运行中）
 
