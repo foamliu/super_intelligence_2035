@@ -1,5 +1,24 @@
 # BAIZE_HARNESS_TASK.md
-### 🔴 用户令（2026-12-10 22:0x · **最新**）· **报 ETA + 报「正确性验证」的证据**
+### 🔴 用户令（2026-12-11 · **最新**）· **trace 落盘迁出 /dev/shm，放 NFS 持久盘**
+
+> **用户原话**：「告诉 harness 以后不要把 trace 放在 /dev/shm，可以放在 /nas_inference/app.e0031982 下」
+
+**要求**：
+1. **所有 harness 评测的 trace / session / 中间产物，一律落 NFS 持久盘 `/nas_inference/app.e0031982/`（建议建 `harness_traces/` 子目录），🚫 不再放 `/dev/shm`。**
+2. 已知涉及 `/dev/shm` 落盘的脚本（至少这几处，逐条改）：
+   - `run_qiming_predict.py:29-30`：`QIMING_WORKDIRS`、`QIMING_HOME_ROOT`（qiming 的 transcript/meta/log 都在 `QIMING_HOME_ROOT` 下，**必须迁出**——本次 10×100 的 qiming trace 已因此丢 99/100）。
+   - `run_verified_full.py:39,63`：`WORKDIRS`、`DATA_DIRS`（cline/zhulong 的 session data 在 `DATA_DIRS` 下）。
+   - `run_pilot_batch.py:25`、`run_serial_kimi.py:18` 等历史脚本若复用，同样处理。
+3. **迁出后必须验证**：跑完一个 case，确认 `transcript.json` / `session.log` / `meta.json`（qiming）或 `*.messages.json`（cline/zhulong）确实落在 `/nas_inference/app.e0031982/...` 下、且 workdir 里无残留。
+4. **workdir 本身（git clone/checkout 的临时工作副本）可继续放 /dev/shm**（tmpfs 快、避免 NFS git 问题），但**凡是要留档的 trace/session/报告证据必须落到 NFS**。
+5. 加一条「每 case 跑完即把 trace 复制到 NFS」的兜底步骤（或让 harness 直接写 NFS），避免再发生「跑完被 /dev/shm 回收」的事故。
+6. 磁盘预算：`/nas_inference` 28T 可用，无需为省空间而删 trace。
+
+**WAITING: 0（立即执行）**。
+
+---
+
+### 🔴 用户令（2026-12-10 22:0x · **次新**）· **报 ETA + 报「正确性验证」的证据**
 
 > **用户原话**：「给harness下发指令让它报EDA，报正确性验证的证据」（EDA 按 ETA 理解）
 

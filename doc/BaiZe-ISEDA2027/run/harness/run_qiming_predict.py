@@ -27,7 +27,10 @@ SWB_DIR = HERE / "swebench_verified_full"
 INSTANCE_DIR = SWB_DIR / "instances"
 ENRICHED = SWB_DIR / "enriched_500.json"
 WORKDIRS = Path(os.environ.get("QIMING_WORKDIRS", "/dev/shm/harness_verified_full_ablate_arm9_qiming/workdirs"))
-QIMING_HOME_ROOT = Path(os.environ.get("QIMING_HOME_ROOT", "/dev/shm/qiming_arm9_sessions"))
+# 2026-12-11 user令: qiming transcript/meta/log live under QIMING_HOME_ROOT and MUST be
+# on NFS persistent disk (NOT /dev/shm) — the 10×100 run lost 99/100 qiming traces to
+# /dev/shm reclamation + the old rmtree below. git workdir (WORKDIRS) stays on /dev/shm.
+QIMING_HOME_ROOT = Path(os.environ.get("QIMING_HOME_ROOT", "/nas_inference/app.e0031982/harness_traces/qiming_arm9_sessions"))
 QIMING_REPO = Path("/nas_train/app.e0031982/code/Qiming")
 BUN_BIN = os.path.expanduser("~/.bun/bin/bun")
 PROXY = "http://172.19.92.25:13128"
@@ -106,7 +109,9 @@ def git_patch(workdir: Path) -> str:
     qiming_bak = workdir / ".qiming.json.bak"
     saved = None
     if qiming_cfg.exists():
-        saved = Path("/dev/shm") / f"qiming_cfg_{os.getpid()}.json"
+        _tmp_dir = QIMING_HOME_ROOT.parent / "tmp"
+        _tmp_dir.mkdir(parents=True, exist_ok=True)
+        saved = _tmp_dir / f"qiming_cfg_{os.getpid()}.json"
         try:
             shutil.copy2(qiming_cfg, saved)
             qiming_cfg.unlink()
@@ -306,10 +311,9 @@ def predict_one(inst: dict, out_dir: Path, timeout: int) -> dict:
 
     reset_workdir(workdir, bc)
 
-    try:
-        shutil.rmtree(qiming_home)
-    except Exception:
-        pass
+    # 2026-12-11 user令: DO NOT delete the qiming session trace. It now lives on NFS
+    # (QIMING_HOME_ROOT) and is the per-case evidence (transcript.json / meta.json /
+    # session.log). Previously rmtree'd here → 99/100 traces irrecoverably lost.
 
     return {
         "instance_id": iid,

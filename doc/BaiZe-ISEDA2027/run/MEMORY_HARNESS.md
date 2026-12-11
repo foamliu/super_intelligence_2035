@@ -1,16 +1,24 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
-<!-- HEALTH: 2026-12-11 09:19: 空闲巡检（无新令）。gate=PARTIAL（B6 追溯式）不变；任务书 f429e12b15 已闭合；inbox RUN_ID=362 DONE；无在跑 harness predict/eval/report（全 1000/1000 已收口）。⚠️ 并发 opencode 会话 PID 1310459（非本 loop 子进程，etime≈17h00m，Sl+）仍在跑，find qiming 已收口；其未提交改动 reports/report_qiming_source_analysis_zh.html + run/reports/report_harness_10way_doubao_pro_100_zh.html 仍在。非本 loop 产出，🚫 不 commit、不 kill；只读观察。无待办。WAITING:1=等用户令。 -->
-<!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 修复前 policy 引擎未加载(轴1,缺 CLINE_REQUIRED_PLUGINS)、arm8 误带 policy(轴2)。run3/run1/run2 的 policy 结论全部作废，已加 INVALID 水印。以 10×100 修复后重跑为准。RCA: reports/report_harness_policy_config_rca_zh.html（policy 根因/修复/验证 B1-B5 已 VERIFIED；机制⑤ config hash 为追溯式，见 policy_evidence_10x100.json B6） -->
+<!-- HEALTH: 2026-12-11 09:33: trace 落盘迁出 /dev/shm→NFS 已完成并验证（用户令 2026-12-11）。QIMING_HOME_ROOT + DATA_DIRS → /nas_inference/app.e0031982/harness_traces/；qiming rmtree 已删；canary 实测 transcript/meta/session.log 落 NFS。gate=PARTIAL(B6) 不变。无在跑 predict/eval。⚠️ 并发 opencode 会话 PID 1310459 仍在跑，只读观察。WAITING:1=等用户令。 -->
+<!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 修复前 policy 引擎未加载(轴1)、arm8 误带 policy(轴2)。run3/run1/run2 policy 结论作废已加 INVALID 水印。RCA: reports/report_harness_policy_config_rca_zh.html（B1-B5 VERIFIED；B6 追溯式 PARTIAL） -->
 ```
-PHASE:        Phase 5 · 10×100 全链路闭环 (predict 1000 + eval 1000 + 10way 报告生成) + policy修复 B1-B5 VERIFIED / gate=PARTIAL(B6)
-已完成:       Step1 kill · Step2 policy fix · Step3 predict 1000/1000 · RCA v1/v2/v3 · 防再犯①-⑤(⑤config hash追溯式) · B1-B5全绿+B6 PARTIAL · B4 case级负例 · eval 10臂全收口 · 10way报告
- 当前动作:     wake1331 09:19: 空闲巡检（无新令）+ 体积归档（wake1313~1329 → ARCHIVE）；并发会话 1310459 仍在跑（find qiming 已收口），仅观察不干预。
- 下一步:       待用户下一令（B6 launch-time config hash 绑定缺口已如实记录，供用户裁定是否需补跑）
- 阻塞:         无（B6 为追溯式 config hash，非阻塞数据正确性）
- ERROR_COUNT:  0
+PHASE:        Phase 5 · 10×100 全链路闭环 + trace 落盘迁 NFS（2026-12-11 用户令）
+已完成:       Step1 kill · Step2 policy fix · Step3 predict 1000/1000 · RCA · B1-B5全绿+B6 PARTIAL · eval 10臂收口 · 10way报告 · trace 迁 NFS（run_qiming_predict.py + run_verified_full.py）+ canary 验证
+当前动作:     wake1332 09:33: 执行用户令「trace 迁出 /dev/shm → /nas_inference」；改 2 脚本 + 删 rmtree + canary 验证通过，落盘证据，待 commit+push。
+下一步:       待用户下一令（B6 launch-time config hash 缺口仍供裁定）
+阻塞:         无
+ERROR_COUNT:  0
 ```
+
+## wake1332 09:33 · 用户令（2026-12-11）· trace 落盘迁出 /dev/shm → NFS 持久盘
+
+- **新令**：「以后不要把 trace 放在 /dev/shm，可以放在 /nas_inference/app.e0031982 下」。
+- **改动（2 脚本）**：① `run_qiming_predict.py` `QIMING_HOME_ROOT` 默认 `/dev/shm/qiming_arm9_sessions` → `/nas_inference/app.e0031982/harness_traces/qiming_arm9_sessions`，且**删除 `predict_one` 里的 `shutil.rmtree(qiming_home)`**（原主动删 trace，10×100 因此丢 99/100）；git_patch 的 `qiming_cfg` 临时备份也迁 NFS `tmp/`。② `run_verified_full.py` `DATA_DIRS` `/dev/shm/.../cline_data` → `/nas_inference/app.e0031982/harness_traces/cline_data{tag}`。**git workdir（WORKDIRS/QIMING_WORKDIRS）按令第 4 条仍留 /dev/shm**（可 re-clone）。
+- **验证（canary 实测）**：`django__django-11099`（doubao, gw_proxy:9100, wall 38.6s rc=0 patch=901B）→ trace 落 `/nas_inference/.../qiming_arm9_sessions/django__django-11099/sessions/.../{transcript.json,meta.json,session.log}` 三件齐全，workdir 无残留；`DATA_DIRS` 解析到 NFS + `_seed_cline_data_dir` 可播种到 NFS（globalState/secrets/settings ✓）。证据落 `harness/trace_nfs_migration_evidence.md`（[E1][E2][E3]）。
+- **遗留观察**：policy audit `policy_audit.ndjson` 仍在 `/tmp/cline_policy_*/`（非 /dev/shm，本令未点名未改）；`run_pilot_batch.py`/`run_serial_kimi.py` 的 WORKDIRS 是 git workdir 且不在当前管线，未改。
+- 无在跑 predict/eval。并发会话 1310459 仍在跑（只读）。WAITING:1（等用户令）。
 
 ## wake1330 09:14 · 空闲巡检（无新令，与 wake1329 同态）
 

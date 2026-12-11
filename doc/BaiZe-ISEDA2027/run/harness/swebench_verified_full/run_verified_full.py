@@ -60,7 +60,11 @@ def log(msg: str):
 # ---------------------------------------------------------------------------
 # Parallel-predict helpers (2026-11-24: parallelize PREDICT, 429 adaptive backoff)
 # ---------------------------------------------------------------------------
-DATA_DIRS = Path(f"/dev/shm/harness_verified_full{WORKDIR_TAG}/cline_data")
+# 2026-12-11 user令: cline/zhulong session data (trace/session/中间产物) must live on
+# NFS persistent disk, NOT /dev/shm (tmpfs gets reclaimed → 99/100 qiming traces lost).
+# Only the git workdir (WORKDIRS) stays on /dev/shm for speed; it is re-cloneable.
+DATA_DIRS = Path(os.environ.get(
+    "DATA_DIRS", f"/nas_inference/app.e0031982/harness_traces/cline_data{WORKDIR_TAG}"))
 
 _repo_locks: dict[str, threading.Lock] = {}
 _repo_locks_guard = threading.Lock()
