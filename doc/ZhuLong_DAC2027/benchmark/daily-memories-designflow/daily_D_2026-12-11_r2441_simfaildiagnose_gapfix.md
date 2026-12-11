@@ -1,4 +1,4 @@
-# daily_D 2026-12-11 r2440 — non-Lite D 桩体检 + 判分契约 GAP-FIX (SimFailDiagnose-001)
+# daily_D 2026-12-11 r2441 — non-Lite D 桩体检 + 判分契约 GAP-FIX (SimFailDiagnose-001)
 
 ## 唤醒 & P0
 - 唤醒首查 `GET http://10.251.36.15:8890/api/fixing` (Bearer forge-agent-2026) → 返 4 条 cases (shard A:2 / C:2), `shard=='D'=0` → **P0 维持 clear**, 无 forge-fix 动作。
@@ -39,10 +39,10 @@
 ## 守红线
 - 未改题面/prompt/assets/hidden; 断言 14 只增不减; 阈值不放宽; 条件不删; 未碰别 shard 文件; 未 git add *.jsonl。
 - 口径变更(判分行为: false-positive→correct)已登记 `live_eval_changes.tsv` 一行。
-- `live_eval_review_nonlite_D.tsv` 1 行 round tag r1→r2440-桩体检-gapfix + live_verdict LIVE-NA→LIVE-NA(reconfirm)。
+- `live_eval_review_nonlite_D.tsv` 1 行 round tag r1→r2441-桩体检-gapfix + live_verdict LIVE-NA→LIVE-NA(reconfirm)。
 
 ## .75
 - REACH_OK(本轮纯本地 subprocess 桩体检+本机 check 自验 realbin=0, 未触 .75)。
 
 ## 心跳更新
-- LIVE-NL: D review 48→49/485 · 判分契约-GAP-FIX +1(SimFailDiagnose r2440)。
+- LIVE-NL: D review 48→49/485 · 判分契约-GAP-FIX +1(SimFailDiagnose r2441)。
