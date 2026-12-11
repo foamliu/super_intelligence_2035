@@ -1,16 +1,23 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
-<!-- HEALTH: 2026-12-11 18:0x: 用户令「run_tag 必须带日期前缀」已执行：RUN_TAG doubao6x500→1211_doubao6x500（launch/canary/eval/gen_report/policy_config_hash 5 脚本全改 + 报告/汇总 JSON 文件名带日期）→ git rm 旧 config_hash_doubao6x500.json → commit+push(983e6cd38c) → 旧 doubao6x500 产物归档(predictions 移 archive_doubao6x500_no_date) → canary 6 臂复验 PASS(policy arm2/3 plugin.ready+run_approved_command deny、arm4 无 audit) → 放 6×500 全量(1211_doubao6x500)。predict 运行中。 -->
+<!-- HEALTH: 2026-12-11 18:1x: wake1419 空闲巡检。6×500 predict(1211_doubao6x500) 健康运行 ~12min：done arm0-5=3/3/20/19/19/5(合计69/3000)、ERROR=0、429=0、gw_proxy×6 UP。无新令(HEAD==origin/main)。WAITING:1。 -->
 <!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 修复前 policy 引擎未加载(轴1)、arm8 误带 policy(轴2)。run3/run1/run2 policy 结论作废已加 INVALID 水印。RCA: reports/report_harness_policy_config_rca_zh.html（B1-B5 VERIFIED；B6 追溯式 PARTIAL） -->
 ```
 PHASE:        Phase 8 · 10臂→6臂 重启评测（run_tag=1211_doubao6x500 · 2026-12-11 用户令）
 已完成:       停 10×500(终值~2389/5000 归档) · 新增 6x500 脚本(commit 1e1bee33a6) · run_tag 加日期前缀 1211_doubao6x500(commit 983e6cd38c) · 旧 doubao6x500 产物归档 · canary 复验 PASS · 放 6×500 全量
- 当前动作:     wake1418 18:0x: run_tag 改名 1211_doubao6x500 并重启；6×500 predict 全量运行中（arm0-4 workers=8 + arm5 qiming=3，gw_proxy 9100-9105）。
+ 当前动作:     wake1419 18:1x: 空闲巡检，6×500 predict 健康运行 ~12min（done arm0-5=3/3/20/19/19/5=69/3000，0 ERROR 0 429）。
  下一步:      巡检 predict 进度/429/ERROR；收口后 eval_doubao_6x500.sh + gen_report_6way + archive_traces_by_runtag.py 打包 trace。
  阻塞:         无
   ERROR_COUNT:  0
 ```
+
+## wake1419 18:1x · 空闲巡检（无新令，6×500 predict 运行中）
+
+- 只读复核：inbox 最新 RUN_ID 362（outbox 已 DONE，10×100 只读吞吐，已废弃）；任务书最新 = run_tag 带日期前缀（wake1418 已执行并重启）。git fetch 后 HEAD==origin/main（behind/ahead=0/0，无本线文件待提交改动）。无新令。
+- **6×500 predict（1211_doubao6x500）健康运行 ~12min**：done/500：arm0-5 = **3/3/20/19/19/5**（合计 **69/3000**）。ERROR=0（`grep -rl '"status":"error"' predictions_ablate_*_1211_doubao6x500/`=0）。arm0-4 workers=8 + arm5 qiming=3 进程存活；gw_proxy×6 UP。arm0/1（无 policy 臂，含 spawn_agent 子 agent）进度慢于 arm2-4（policy 臂），与 10×500 历史一致（非 bug）。
+- **429 巡检**：`grep -hci '429\|storm\|降并发' /tmp/launch_doubao_6x500_*.log` = 0 无降并发。
+- 无待办。WAITING:1（predict 运行中）。
 
 ## wake1418 18:0x · 用户令（2026-12-11 最新）· run_tag 以后必须带日期（如 1211_doubao6x500）—— 已执行并重启
 
