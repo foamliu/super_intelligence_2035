@@ -794,16 +794,16 @@ tr:hover{background:rgba(88,166,255,0.06)}
     若后续 step 80-100 仍无持续上升趋势 ⇒ P10 大概率负结果，将启动 P11 VA-SPO。
   </div>
   <div class="note" style="margin-top:8px">
-    <strong>训练日志</strong>：<code>/tmp/p10_grpo_train.log</code> · 每 10 step 报 loss/reward/exact/ratio/clip_frac · <strong>最新已刷出=step 70</strong>（reward=0.550, exact=0.500, ratio=0.100, clip=0.1%）<br>
+    <strong>训练日志</strong>：<code>/tmp/p10_grpo_train.log</code> · 每 10 step 报 loss/reward/exact/ratio/clip_frac · <strong>最新已刷出=step 80</strong>（reward=1.000, exact=1.000, ratio=0.201, clip=0.1%）<br>
     <strong>watcher</strong>：PID 853638 监控训练进程，完成后自动启动 eval 3-run（port 30013, GPU6）+ McNemar vs P7/P0/P8<br>
-    <strong>ETA 更新</strong>：实际 ~111.4s/step，剩余 ~230 步 × 111.4s ≈ 7.1h → 约明日 ~03:30 完成
+    <strong>ETA 更新</strong>：实际 ~110.3s/step，剩余 ~220 步 × 110.3s ≈ 6.7h → 约明日 ~03:15 完成
   </div>
 </div>
 
 <!-- 12. 阻塞与下一步 -->
 <h2>12. 阻塞与下一步</h2>
 <div class="card">
-  <div class="card-title">当前状态：P10 GRPO（fixed frozen ref）🔄 训练中 ~step 70/300 · 🔴 reward 持平 0.55→0.55（step 60-70 平台期） · step 50 反弹确认非趋势 · clip=0.1% 首次触发 · ratio fix 确认生效 · GPU6 · P11 VA-SPO 脚本就绪待命 · P9 rescue SFT ✅ 80.0%±0% · 全实验 P0-P9 闭合</div>
+  <div class="card-title">当前状态：P10 GRPO（fixed frozen ref）🔄 训练中 ~step 80/300 · 🟢 step 80 reward 飙升 0.55→1.00（exact=1.00）突破平台期 · 待 step 90-100 确认趋势 · ratio fix 确认生效 · GPU6 · P11 VA-SPO 脚本就绪待命 · P9 rescue SFT ✅ 80.0%±0% · 全实验 P0-P9 闭合</div>
   <div class="positive" style="margin-bottom:14px">
     <strong>🎉 P7 eval 3-run = 82.5% ± 0%（99/120 × 3）—— 新高！</strong> Δ=+10.56pp vs P0（71.94%），Δ=+5.83pp vs P6（76.67%）。<strong>5 个 P6 退化技能全部回升</strong>：amplitude_pp 0%→50%（+50pp）、amplitude_read 25%→50%（+25pp）、duty_cycle 12.5%→25%（+12.5pp）、high_time_fraction 12.5%→25%（+12.5pp）、protocol_ack 14.3%→42.86%（+28.56pp）。同时 12 个技能维持 100%。<br>
     <strong>分层</strong>：L1=89.74%（35/39）、L2=70.73%（29/41）、L3=87.50%（35/40）。L3 从 P6 的 72.5% 提升至 87.50%（+15pp）。<br>
