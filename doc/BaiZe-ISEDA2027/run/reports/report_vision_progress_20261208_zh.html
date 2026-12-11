@@ -744,7 +744,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
     8. <strong>P4-aug 与 P4-selective 互补</strong>：P4-aug 强在 L3（80.0%）/ duty_cycle（62.5%）/ high_time_fraction（37.5%）；P4-selective 强在 L1（84.65%）/ rise_edge（77.78%）/ fall_edge（100%）——<strong>P6 合并训练验证完成</strong>。<br>
     9. 所有主结果 <span class="cheat-badge">cheat_rate = 0</span>，反作弊合规。<br>
     10. <strong>🎉 P7 targeted SFT 3-run=82.5%±0%——新高</strong>：从 P6 adapter 继续训练 2,406 条针对性数据，5 个退化技能全部回升（amplitude_pp +50pp、protocol_ack +28.56pp、amplitude_read +25pp、duty_cycle +12.5pp、high_time_fraction +12.5pp），同时保留 P6 的 TOOL_ON 增益（12 技能维持 100%）。L3 从 72.5%→87.50%（+15pp）。<strong>McNemar（pass_rate, 3-run 最终, 双尾 exact binomial）</strong>：vs P0 Δ=+10.56pp b=45 c=12 p=1.3e-5 高度显著 ✅；vs P6 Δ=+5.83pp b=9 c=2 p=0.065 双尾不显著 / 单尾 p=0.033 方向性显著。距 Oracle 87.50% 仅剩 5pp gap。<br>
-    11. <strong>下阶段方向</strong>：① <strong>✅ P8 GRPO 3-run eval 完成</strong>——70.83%±0%（3-run 完全一致），McNemar vs P7 p=0.0026 显著负，vs P0 p=0.200 NS——<strong>GRPO 负结果确认，已如实写入论文</strong>；② <strong>✅ token 选择器实验全 9 臂完成</strong>——baseline=69.17%（纯 VQA）· RARS 10% 饱和 · leverage 非单调 U 型 · <strong>FPS@25%=67.50% 最佳（保留 baseline 97.6%，仅 −1.67pp）</strong>· 所有臂仍低于 baseline · FPS 单调递增模式最优；③ <strong>🔄 P9 rescue SFT 训练中</strong>（GPU7 · PID 368283 · step 2150/3007 · 3007 条 · 从 P7 adapter · ETA ~1.8h · watcher PID 581722 已就绪自动 eval）；④ 方案 A/F 升级（HSPICE/FineSim 真实 SPICE 仿真波形 · 待 .75 恢复）。
+    11. <strong>下阶段方向</strong>：① <strong>✅ P8 GRPO 3-run eval 完成</strong>——70.83%±0%（3-run 完全一致），McNemar vs P7 p=0.0026 显著负，vs P0 p=0.200 NS——<strong>GRPO 负结果确认，已如实写入论文</strong>；② <strong>✅ token 选择器实验全 9 臂完成</strong>——baseline=69.17%（纯 VQA）· RARS 10% 饱和 · leverage 非单调 U 型 · <strong>FPS@25%=67.50% 最佳（保留 baseline 97.6%，仅 −1.67pp）</strong>· 所有臂仍低于 baseline · FPS 单调递增模式最优；③ <strong>🔄 P9 rescue SFT 训练中</strong>（GPU7 · PID 368283 · step 2350/3007 · 3007 条 · 从 P7 adapter · ETA ~1.4h · watcher PID 581722 已就绪自动 eval）；④ 方案 A/F 升级（HSPICE/FineSim 真实 SPICE 仿真波形 · 待 .75 恢复）。
   </div>
 </div>
 
@@ -919,7 +919,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
 </div>
 
 <div class="footer">
-  Vision 线进展报告 · 生成于 2026-12-11 13:55 · v201（RARS 全 3 预算完成：@0.05=51.67%/@0.1=53.33%/@0.25=53.33% · 10% 饱和 · leverage 全 3 预算完成：@0.05=53.33%/@0.1=46.67% 谷底/@0.25=60.83% 最佳 · 非单调 · 最佳 token 选择器臂=FPS@25%=67.50% 保留 97.6% · FPS 全 3 预算完成：@0.05=42.50%/@0.1=56.67%/@0.25=67.50% 最佳 · 单调递增 · P9 rescue SFT 训练中 step 2150/3007 · avg10=0.0278 · watcher 已就绪 · P8 GRPO 3-run eval 70.83%±0% · vs P7 p=0.0026 显著负 · 负结果照写 · 论文 P8 行回填 + clean compile ✅ · P7 targeted SFT 82.5%±0% 🎉 · McNemar vs P0 p=1.3e-5 ✅ · 全实验 P0-P8 闭合） ·
+  Vision 线进展报告 · 生成于 2026-12-11 14:10 · v203（RARS 全 3 预算完成：@0.05=51.67%/@0.1=53.33%/@0.25=53.33% · 10% 饱和 · leverage 全 3 预算完成：@0.05=53.33%/@0.1=46.67% 谷底/@0.25=60.83% 最佳 · 非单调 · 最佳 token 选择器臂=FPS@25%=67.50% 保留 97.6% · FPS 全 3 预算完成：@0.05=42.50%/@0.1=56.67%/@0.25=67.50% 最佳 · 单调递增 · P9 rescue SFT 训练中 step 2350/3007 · avg10=0.0322 · watcher 已就绪 · P8 GRPO 3-run eval 70.83%±0% · vs P7 p=0.0026 显著负 · 负结果照写 · 论文 P8 行回填 + clean compile ✅ · P7 targeted SFT 82.5%±0% 🎉 · McNemar vs P0 p=1.3e-5 ✅ · 全实验 P0-P8 闭合） ·
   数据源：vision/waveform_vqa_bench/ + vision/vqa_tool/p5_runs/ + vision/vqa_tool/waveview_selftest/<br>
   遵守：负结果照写 · cheat_rate=0 · 跨口径不混比 · 证据三件套（口径+落盘+复现）
 </div>
@@ -1043,7 +1043,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
     <tr><td>4</td><td>0 MiB</td><td>未测</td><td>空闲</td></tr>
     <tr><td>5</td><td>~39 GB</td><td>未测</td><td>vLLM 占用（posttrain 线 · 不碰）</td></tr>
     <tr><td>6</td><td>~0 MB</td><td class="green"><strong>✅ 空闲</strong></td><td>token 选择器实验已完成 · GPU6 已释放</td></tr>
-    <tr><td>7</td><td>~13 GB</td><td class="green"><strong>✅ 正常</strong></td><td><strong>P9 rescue SFT 训练中</strong>（PID 368283 · step 2150/3007 · 32% util）</td></tr>
+    <tr><td>7</td><td>~13 GB</td><td class="green"><strong>✅ 正常</strong></td><td><strong>P9 rescue SFT 训练中</strong>（PID 368283 · step 2350/3007 · 32% util）</td></tr>
   </table>
 </div>
 
@@ -1165,7 +1165,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
 </div>
 
 <div class="card">
-  <div class="card-title">📋 下一步计划（v202 · 2026-12-11 14:10）</div>
+  <div class="card-title">📋 下一步计划（v203 · 2026-12-11 14:10）</div>
   <table>
     <tr><th>优先级</th><th>任务</th><th>状态</th><th>阻塞</th></tr>
     <tr><td>P0</td><td>报告已交付（v102）</td><td class="green">✅ 完成</td><td>—</td></tr>
@@ -1178,9 +1178,9 @@ tr:hover{background:rgba(88,166,255,0.06)}
     <tr><td>P7</td><td><strong>P8 GRPO（shaped reward / 从 P7 继续）</strong></td><td class="green">✅ <strong>3-run eval 完成（70.83%±0% · vs P7 p=0.0026 显著负 · vs P0 p=0.200 NS · 负结果照写）</strong></td><td>—</td></tr>
     <tr><td>P8</td><td>论文更新 6_domain_rl.tex（P8 GRPO 负结果行）+ clean compile</td><td class="green">✅ 完成（P8 表行 + 叙事段 + Honest status 更新 · clean compile 0 undefined 0 error）</td><td>—</td></tr>
     <tr><td>P9</td><td>token 选择器实验（research 日报 12-10: arXiv:2612.13312）</td><td class="yellow">✅ <strong>全 9 臂完成</strong>（baseline=69.17% · RARS: @0.05=51.67%/@0.1=53.33%/@0.25=53.33% · 10% 饱和 · leverage: @0.05=53.33%/@0.1=46.67%/@0.25=60.83% · 非单调 · FPS: @0.05=42.50%/@0.1=56.67%/@0.25=67.50% 最佳（保留 97.6%） · ⚠️ 方案 F 阻塞（.75 沙盒超时）</td><td>—</td></tr>
-    <tr><td>P9b</td><td><strong>🔄 P9 rescue SFT</strong>——3007 条 · 从 P7 adapter · step 2250/3007（74.8%）· ETA ~1.6h</td><td class="yellow">🔄 训练中（GPU7 · PID 368283 · avg10=0.0269 · ~7.64s/step · watcher PID 581722 已就绪）</td><td>~1.6h（约 ~15:45 完成）</td></tr>
+    <tr><td>P9b</td><td><strong>🔄 P9 rescue SFT</strong>——3007 条 · 从 P7 adapter · step 2350/3007（78.2%）· ETA ~1.4h</td><td class="yellow">🔄 训练中（GPU7 · PID 368283 · avg10=0.0322 · ~7.63s/step · watcher PID 581722 已就绪）</td><td>~1.4h（约 ~15:34 完成）</td></tr>
   </table>
-  <div class="note"><strong>总结</strong>：三阶段任务（评测集构建 → 基线评测 → 效果提升）<strong>全部闭合</strong>。核心发现：合成 SFT 主导（+64.2pp），六适配臂无一显著超越 SFT（4 显著负 / 2 NS），<strong>P6 合并训练 76.67% ± 0% 首次显著超越 P0（p=0.000621）</strong>。<strong>🎉 P7 targeted SFT 82.5% ± 0% 再创新高</strong>——McNemar vs P0 p=1.3e-5 高度显著 ✅。距 Oracle 87.50% 仅剩 5pp gap。<strong>✅ P8 GRPO 3-run eval 完成</strong>（70.83%±0% · vs P7 p=0.0026 显著负 · vs P0 p=0.200 NS · <strong>负结果照写</strong>）。<strong>✅ P8 论文回填完成</strong>（P8 行 + 叙事 + Honest status · clean compile 0 undefined 0 error）。<strong>✅ token 选择器实验全 9 臂完成</strong>（baseline 69.17% 纯 VQA · RARS 全 3 预算：@0.05=51.67%/@0.1=53.33%/@0.25=53.33% · 10% 饱和 · leverage 全 3 预算：@0.05=53.33%/@0.1=46.67% 谷底/@0.25=60.83% 最佳 · 非单调 · FPS 全 3 预算：@0.05=42.50%/@0.1=56.67%/@0.25=<strong>67.50% 最佳（81/120 · 保留 baseline 97.6% · 仅 −1.67pp）</strong> · 单调递增 · ⚠️ 方案 F 阻塞：.75 沙盒超时）。<strong>🔄 P9 rescue SFT 训练中</strong>（GPU7 · step 2250/3007（74.8%）· ETA ~1.6h · watcher 已就绪）。下一步：P9 rescue SFT eval → 方案 A/F 升级（待 .75 恢复）。</div>
+  <div class="note"><strong>总结</strong>：三阶段任务（评测集构建 → 基线评测 → 效果提升）<strong>全部闭合</strong>。核心发现：合成 SFT 主导（+64.2pp），六适配臂无一显著超越 SFT（4 显著负 / 2 NS），<strong>P6 合并训练 76.67% ± 0% 首次显著超越 P0（p=0.000621）</strong>。<strong>🎉 P7 targeted SFT 82.5% ± 0% 再创新高</strong>——McNemar vs P0 p=1.3e-5 高度显著 ✅。距 Oracle 87.50% 仅剩 5pp gap。<strong>✅ P8 GRPO 3-run eval 完成</strong>（70.83%±0% · vs P7 p=0.0026 显著负 · vs P0 p=0.200 NS · <strong>负结果照写</strong>）。<strong>✅ P8 论文回填完成</strong>（P8 行 + 叙事 + Honest status · clean compile 0 undefined 0 error）。<strong>✅ token 选择器实验全 9 臂完成</strong>（baseline 69.17% 纯 VQA · RARS 全 3 预算：@0.05=51.67%/@0.1=53.33%/@0.25=53.33% · 10% 饱和 · leverage 全 3 预算：@0.05=53.33%/@0.1=46.67% 谷底/@0.25=60.83% 最佳 · 非单调 · FPS 全 3 预算：@0.05=42.50%/@0.1=56.67%/@0.25=<strong>67.50% 最佳（81/120 · 保留 baseline 97.6% · 仅 −1.67pp）</strong> · 单调递增 · ⚠️ 方案 F 阻塞：.75 沙盒超时）。<strong>🔄 P9 rescue SFT 训练中</strong>（GPU7 · step 2350/3007（78.2%）· ETA ~1.4h · watcher 已就绪）。下一步：P9 rescue SFT eval → 方案 A/F 升级（待 .75 恢复）。</div>
 </div>
 
 <div class="card">
