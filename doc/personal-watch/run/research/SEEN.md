@@ -5809,3 +5809,8 @@
 | 2026-12-11 | 2612.14253 | Variance-Aware Sequence Policy Optimization | cs.LG | 收录 |
 | 2026-12-11 | 2612.15131 | MIRA: Multimodal Interleaved Reasoning with Adaptive Visual Tokens | cs.CV | 收录 |
 | 2026-12-11 | 2612.13254 | Spec2Repo: Benchmarking Coding Agents on Software Generation from Behavioral Specifications | cs.SE | 收录 |
+| 2026-12-12 | 2612.16328 | HarnessWeaver: Continual Self-Improvement through Task-Conditioned Harness Composition and Model Routing | cs.AI | 收录 |
+| 2026-12-12 | 2612.15841 | VeriTune: Synthesis-Driven Preference Alignment for LLM-Based RTL Code Generation | cs.AI | 收录 |
+| 2026-12-12 | 2612.17347 | MI-MMSearch: Multi-Image Vision Centric Benchmark for Multimodal Agentic Search | cs.CV | 收录 |
+| 2026-12-12 | 2612.17260 | PipeTempo: Stagewise Accumulation for Asynchronous Pipeline-Parallel Training | cs.LG | 收录 |
+| 2026-12-12 | 2612.17333 | Mini-Frontier-Lab: Can Agents Automate Research and Train Language Models from Scratch? | cs.AI | 收录 |

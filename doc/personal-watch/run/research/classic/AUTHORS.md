@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-12 00:1x · r400 · 00:00 时窗）**：作者 **861** 人（编号最大 **861**，本轮 **+8**：E. W. Dijkstra〔#801 独著；历史作者，2002 逝世 ⇒ 只留史〕/ Scott Kirkpatrick、C. D. Gelatt、Mario P. Vecchi〔模拟退火 #802，IBM Watson / IVIC；无逐字核到的现明文邮箱 ⇒ 只建档〕/ David E. Rumelhart〔2011 逝世 ⇒ 只留史〕、Geoffrey E. Hinton〔#803 二作；CMU 论文时 → Toronto 现；X 未逐字核、不猜〕、Ronald J. Williams〔#803 三作；邮箱未核 ⇒ 只建档〕/ Chengmo Yang〔A 轨 VeriTune `2612.15841`；`chengmo@udel.edu` A 级已发信 #331〕；X 均未读到可核验本人外链、不猜）· X 已核验 **239**（+0）· 已发信 **329**（本轮 **+1**：**#331 Chengmo Yang**〔VeriTune，中文 217 汉字，`chengmo@udel.edu` A 级，`SENT OK 00:12:16`〕；今日 **1/12**）· 实质回信 **15 封 / 14 位作者**（发出口径 15/329 ≈**4.56%**；IMAP 只读 INBOX **103**，`SINCE 11-Dec-2026` = **3**：[101] Postmaster 退信〔#324，已记〕/ [102] Facebook 营销 / [103] huggingface 登录 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **25** · 无应答(>14d) 32 · 未到期 **254**（#331 +1）⇒ 15+2+1+25+32+254=**329** ✔；回复合计 17 封/15 人 ≈**5.17%**（17/329）
 > **当前计数（2026-12-11 21:0x · r399 · 21:00 时窗）**：作者 **853** 人（编号最大 **853**，本轮 **+4**：Floyd M. Gardner〔PLL #798 独著；长期独立顾问/《Phaselock Techniques》作者，机构未逐字核、无公开明文邮箱 ⇒ 只建档〕/ C. L. Chen（Chin-Long Chen）〔IBM，#799 一作；无公开明文邮箱 ⇒ 只建档〕/ M. Y. Hsiao（Mu Y. Hsiao）〔IBM，#799 二作；无公开明文邮箱 ⇒ 只建档〕/ H. T. Kung〔CMU 论文时 / Harvard SEAS 现，Systolic #800 独著；主页 `people.seas.harvard.edu/~htk/` `200`〔→`www.eecs.harvard.edu/htk/`〕但 contact 页无明文邮箱〔JS 渲染〕⇒ 待跟踪、不猜〕；另 #798–#800 均单人或少人历史作者，无重复；X 均未读到可核验本人外链、不猜）· X 已核验 **239**（+0）· 已发信 **328**（本轮 **+0**：四新经典作者均无 A 级明文邮箱 ⇒ 只建档、守「发得对」不猜地址；今日 **9/12**）· 实质回信 **15 封 / 14 位作者**（发出口径 15/328 ≈**4.57%**；IMAP 只读 INBOX **106**，`SINCE 10-Dec-2026` = **6**：[101] huggingface 登录 / [102] Facebook / [103] Mishchenko 已摘录 / [104] Postmaster 退信〔#324〕/ [105] Facebook 营销 / [106] huggingface 登录 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **25** · 无应答(>14d) 32 · 未到期 **253** ⇒ 15+2+1+25+32+253=**328** ✔；回复合计 17 封/15 人 ≈**5.18%**（17/328）
 > **当前计数（2026-12-11 18:0x · r398 · 18:00 时窗）**：作者 **849** 人（编号最大 **849**，本轮 **+8**：Takeshi Hamamoto / S. Sugiura / S. Sawada〔Toshiba，DRAM 保持时间 #795 三作者；工业界无公开明文邮箱 ⇒ 只建档〕/ Viresh Paruthi〔IBM Austin，#796 二作〕/ Malay Ganai〔NEC Princeton，#796 末位〔无 A 级明文邮箱 ⇒ 只建档〕/ Hongbo Zhang / Yuelin Du〔UIUC，#797 一/二作；早期作者无明文 ⇒ 只建档〕/ Rasit Onur Topaloglu〔GlobalFoundries，#797 末位；工业界 ⇒ 只建档〕；另 #796 一作 Andreas Kuehlmann 已 #788、三作 Florian Krohm 已 #789、#797 三作 Martin D. F. Wong 已 #429 均不重复；X 均未读到可核验本人外链、不猜）· X 已核验 **239**（+0）· 已发信 **328**（本轮 **+1**：**#330 Martin D. F. Wong**〔SADP 分解 #797，中文正文 218 汉字，A 级 `mdfwong@illinois.edu`，`SENT OK 18:04:43`〕；今日 **9/12**）· 实质回信 **15 封 / 14 位作者**（发出口径 15/328 ≈**4.57%**；IMAP 只读 INBOX **106**，`SINCE 10-Dec-2026` = **6**：[101] huggingface 登录 / [102] Facebook / [103] Mishchenko 已摘录 / [104] Postmaster 退信〔#324〕/ [105] Facebook 营销 / [106] huggingface 登录 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **25** · 无应答(>14d) 32 · 未到期 **253**（#330 +1）⇒ 15+2+1+25+32+253=**328** ✔；回复合计 17 封/15 人 ≈**5.18%**（17/328）
 > **当前计数（2026-12-11 15:0x · r397 · 15:00 时窗）**：作者 **841** 人（编号最大 **841**，本轮 **+14**：Chinh H. Doan / Sohrab Emami / Ali M. Niknejad〔UC Berkeley，mm-wave CMOS #792；Niknejad `niknejad@eecs.berkeley.edu` Berkeley 官方个人页 `mailto:` 明文 **A 级，已发信 #329**；Doan/Emami 邮箱未核 ⇒ 只建档〕/ R. W. Brodersen〔UC Berkeley，#792 末位；邮箱未核 ⇒ 只建档〕/ Brian E. Stine / Dennis O. Ouma / R. Divecha / Duane S. Boning / J. E. Chung〔MIT，CMP #793；均无 A 级明文邮箱 ⇒ 只建档〕/ Dale L. Hetherington〔Sandia〕/ C. R. Harwood / O. S. Nakagawa / Soo-Young Oh〔HP，CMP #793；只建档〕/ R. Baumann〔Texas Instruments，Soft Errors #794 独著；无公开明文邮箱 ⇒ 只建档〕；X 均未读到可核验本人外链、不猜）· X 已核验 **239**（+0）· 已发信 **327**（本轮 **+1**：**#329 Niknejad**〔mm-wave CMOS #792，英文 199 词，`SENT OK 15:02:21`〕；今日 **8/12**）· 实质回信 **15 封 / 14 位作者**（发出口径 15/327 ≈**4.59%**；IMAP 只读 INBOX **105**，`SINCE 10-Dec-2026` = **5**：[101] huggingface 登录 / [102] Facebook / [103] Mishchenko 已摘录 / [104] Postmaster 退信〔#324〕/ [105] Facebook 公共主页营销 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **25** · 无应答(>14d) 32 · 未到期 **252**（#329 +1）⇒ 15+2+1+25+32+252=**327** ✔；回复合计 17 封/15 人 ≈**5.20%**（17/327）
@@ -11660,3 +11661,107 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪**（只建档） |
 | 备注 | 价值点：**脉动阵列 / 并行与加速器架构 / 硬件安全** → serves **pretrain / vision / harness**。 |
+
+### 854. Edsger W. Dijkstra（留史（不跟踪））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Edsger W. Dijkstra（`语言=英文(判据=荷兰姓名族属 + 欧美机构)`） |
+| 机构 | Mathematical Center, Amsterdam（今 CWI，论文时）→ University of Texas at Austin（后期） |
+| 代表论文 | A Note on Two Problems in Connexion with Graphs（Numerische Mathematik 1959，**#801**，独著）；(1972) Turing Award |
+| 邮箱 | 未找到（2002 逝世 ⇒ 不联系） |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | 留史（不跟踪） |
+| 备注 | 价值点：**最短路 / 最小生成树 / 图算法** → serves **designflow / harness / zhulong**。 |
+
+### 855. Scott Kirkpatrick（待跟踪（只建档））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Scott Kirkpatrick（`语言=英文(判据=英美姓名族属 + IBM US)`） |
+| 机构 | IBM T.J. Watson Research Center（论文时） |
+| 代表论文 | Optimization by Simulated Annealing（Science 1983，**#802**，一作） |
+| 邮箱 | 未找到（不逐字核到现明文邮箱 ⇒ 不猜） |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | 待跟踪（只建档） |
+| 备注 | 价值点：**模拟退火 / 组合优化 / VLSI 布图** → serves **designflow / zhulong / harness**。 |
+
+### 856. C. D. Gelatt（待跟踪（只建档））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | C. D. Gelatt（`语言=英文(判据=欧美姓名族属 + IBM US)`） |
+| 机构 | IBM T.J. Watson Research Center（论文时） |
+| 代表论文 | Optimization by Simulated Annealing（Science 1983，**#802**，二作） |
+| 邮箱 | 未找到（不猜） |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | 待跟踪（只建档） |
+| 备注 | 价值点：**模拟退火 / 优化** → serves **designflow / zhulong**。 |
+
+### 857. Mario P. Vecchi（待跟踪（只建档））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mario P. Vecchi（`语言=英文(判据=欧美姓名族属 + 委内瑞拉机构)`） |
+| 机构 | Instituto Venezolano de Investigaciones Científicas (IVIC)（论文时） |
+| 代表论文 | Optimization by Simulated Annealing（Science 1983，**#802**，三作） |
+| 邮箱 | 未找到（不猜） |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | 待跟踪（只建档） |
+| 备注 | 价值点：**模拟退火 / 优化** → serves **designflow / zhulong**。 |
+
+### 858. David E. Rumelhart（留史（不跟踪））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | David E. Rumelhart（`语言=英文(判据=欧美姓名族属 + UCSD)`） |
+| 机构 | University of California, San Diego（论文时） |
+| 代表论文 | Learning Representations by Back-Propagating Errors（Nature 1986，**#803**，一作） |
+| 邮箱 | 未找到（2011 逝世 ⇒ 不联系） |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | 留史（不跟踪） |
+| 备注 | 价值点：**反向传播 / 神经网络训练** → serves **pretrain / posttrain / vision**。 |
+
+### 859. Geoffrey E. Hinton（待跟踪（只建档））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Geoffrey E. Hinton（`语言=英文(判据=英美姓名族属 + Toronto)`） |
+| 机构 | Carnegie Mellon University（论文时）→ University of Toronto（现） |
+| 代表论文 | Learning Representations by Back-Propagating Errors（Nature 1986，**#803**，二作）；(2018) Turing Award / (2024) Nobel Physics |
+| 邮箱 | 未逐字核（不猜；官方页本轮未取） |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未逐字核（不猜） |
+| 状态 | 待跟踪（只建档） |
+| 备注 | 价值点：**反向传播 / 深度学习** → serves **pretrain / posttrain / vision**。 |
+
+### 860. Ronald J. Williams（待跟踪（只建档））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ronald J. Williams（`语言=英文(判据=欧美姓名族属 + UCSD/Northeastern)`） |
+| 机构 | University of California, San Diego（论文时）→ Northeastern University（现，未逐字核） |
+| 代表论文 | Learning Representations by Back-Propagating Errors（Nature 1986，**#803**，三作） |
+| 邮箱 | 未逐字核（不猜） |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | 待跟踪（只建档） |
+| 备注 | 价值点：**反向传播 / 强化学习与信用分配** → serves **pretrain / posttrain**。 |
+
+### 861. Chengmo Yang（已发信（#331，2026-12-12 00:12:16，中文 217 汉字））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chengmo Yang（`语言=中文(判据=华人拼音姓名 + 本科北京大学〔个人页〕 + 论文华人作者)`） |
+| 机构 | University of Delaware, Dept. of Electrical & Computer Engineering |
+| 代表论文 | VeriTune: Synthesis-Driven Preference Alignment for LLM-Based RTL Code Generation（arXiv **2612.15841**，2026，二作/通讯之一） |
+| 邮箱 | `chengmo@udel.edu`（**A 级**：论文 PDF 首页 `{srajabi, chengmo, satwik}@udel.edu` + 个人页 `chengmo AT udel DOT edu` 复核） |
+| 主页 | <https://www.eecis.udel.edu/~chengmo/> |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | 已发信（#331，2026-12-12 00:12:16，中文 217 汉字） |
+| 备注 | 价值点：**RTL 生成 / 综合反馈偏好对齐 / 可综合性** → serves **designflow / zhulong / posttrain**。 |

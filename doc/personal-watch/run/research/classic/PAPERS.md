@@ -13174,3 +13174,48 @@
 | 与我们工作的关系 | **pretrain（主 · 硬件感知的算力/带宽比、矩阵乘法映射）/ vision（次 · 加速器上的视觉模型部署）/ harness（次 · 吞吐-带宽口径）/ data（次 · 数据复用与局部性）/ zhulong（次）**。<b>动作</b>：① 讨论「算力/带宽受限」时须区分**数据复用（systolic 式）**与**单纯堆算力**；② 报加速器性能须给**阵列规模、I/O 带宽、数据复用因子**口径；③ 与已收 Roofline（算术强度）、TPU ISCA 2017（脉动阵列工程实现）合成「算法-硬件映射 → 算术强度 → 脉动阵列」轴。 |
 | 首次收录 | **2026-12-11**（r399 · 21:0x） |
 | 核验状态 | OpenAlex **`200`**（2515）+ Semantic Scholar **`200`**（2456）+ Crossref **`200`**（1840；15(1):37–46）+ DOI `10.1109/mc.1982.1653825`；无 arXiv；PDF 因 IEEE 付费墙**未取**（OpenAlex 摘要截断，贡献据其片段 + 领域公认表述补全，**已标注未逐字核原文**）；条目级查重 0 命中（1653825 0 / "Why systolic" 0 / "systolic" 0）。 |
+
+## 801. A Note on Two Problems in Connexion with Graphs（最短路径 / 最小生成树 · Dijkstra 算法源头）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | A Note on Two Problems in Connexion with Graphs（最短路径 / 最小生成树 · Dijkstra 算法源头） |
+| 作者（前 3） | E. W. Dijkstra（**独著**；论文时 Mathematical Center, Amsterdam，即今 CWI） |
+| 年份 | **1959** |
+| 会议 / 期刊 | Numerische Mathematik 1(1):269–271（Springer） |
+| 被引数 | OpenAlex <b>30490</b> / Crossref <b>19537</b>（查询日 2026-12-12） |
+| arXiv / DOI | 无 arXiv（20 世纪期刊论文）｜DOI <https://doi.org/10.1007/BF01386390> |
+| 一句话贡献 | 用<b>统一的图算法框架</b>处理两个问题：① 构造<b>总长最小的生成树</b>（后称 Prim / Dijkstra 式生长）；② 求<b>两点间最短路径</b>，即今日的 <b>Dijkstra 算法</b>——按「已确定最短距离集合」逐步扩展、每次取未确定点中距离最小者，复杂度 O(n²)。是图论与最短路算法的源头论文。 |
+| 与我们工作的关系 | <b>designflow（主）/ harness / zhulong</b>：布线、时序分析（STA 的图遍历/关键路径）、布局与网络流都以最短路/生成树为数理基础。<b>动作</b>：① EDA 图算法题的判分要固定<b>图规模、边权类型（非负/可负）、是否允许负权与零权</b>；② Dijkstra 只对<b>非负边权</b>正确，负权须用 Bellman-Ford，判分应显式区分；③ 与已收 BFS/迷宫布线（Lee）、斯坦纳树、FPGA PathFinder 合成「图搜索 → 最短路 → 布线/时序」轴。 |
+| 首次收录 | **2026-12-12**（r400 · 00:0x） |
+| 核验状态 | OpenAlex **`200`**（30490）+ Crossref **`200`**（19537；1(1):269–271）+ DOI `10.1007/BF01386390`；无 arXiv（1959 年期刊）；PDF 因 Springer 付费墙**未取**（贡献据题名 + 领域公认算法表述，未逐字核原文）；条目级查重 0 命中（BF01386390 / "A Note on Two" / shortest path 均 0）。 |
+
+## 802. Optimization by Simulated Annealing（模拟退火 · Metropolis 接受准则 + 组合优化）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Optimization by Simulated Annealing（模拟退火 · Metropolis 接受准则 + 组合优化） |
+| 作者（前 3） | S. Kirkpatrick · C. D. Gelatt · M. P. Vecchi（IBM T.J. Watson Research Center / Instituto Venezolano de Investigaciones Científicas） |
+| 年份 | **1983** |
+| 会议 / 期刊 | Science 220(4598):671–680（AAAS） |
+| 被引数 | OpenAlex <b>53799</b> / Crossref <b>35629</b>（查询日 2026-12-12） |
+| arXiv / DOI | 无 arXiv（20 世纪期刊论文）｜DOI <https://doi.org/10.1126/science.220.4598.671> |
+| 一句话贡献 | 把<b>统计力学中的退火</b>与组合优化联系起来：以 <b>Metropolis 接受准则</b>（劣解以 exp(−ΔE/T) 概率接受）在<b>温度逐步下降</b>中搜索，理论保证在足够慢的降温下趋于全局最优；并给出在 <b>VLSI 布图/布线</b>、旅行商等大规模组合问题上的应用。是<b>模拟退火</b>作为通用优化范式的奠基论文。 |
+| 与我们工作的关系 | <b>designflow（主）/ zhulong / harness</b>：布局（TimberWolf 已收）、布线、划分、时序驱动优化大量使用退火类搜索。<b>动作</b>：① 造/评布图与布线题时须给<b>初始温度、降温表、接受准则、终止条件、随机种子</b>，否则解不可比；② 「退火能跳出局部最优」不等于「一定近全局」，报告须给多次随机重启的均值/方差；③ 与已收模拟退火 TimberWolf、ePlace（解析布局）、KL/FM 划分合成「组合优化搜索 → 物理设计」轴。 |
+| 首次收录 | **2026-12-12**（r400 · 00:0x） |
+| 核验状态 | OpenAlex **`200`**（53799）+ Crossref **`200`**（35629；220(4598):671–680）+ DOI `10.1126/science.220.4598.671`；无 arXiv；PDF 因 AAAS/Science 付费墙**未取**（贡献据摘要 + 领域公认表述，未逐字核原文）；条目级查重 0 命中（10.1126/science.220.4598.671 / "Optimization by Simulated" 均 0）。 |
+
+## 803. Learning Representations by Back-Propagating Errors（反向传播 · 多层网络内部表征学习）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Learning Representations by Back-Propagating Errors（反向传播 · 多层网络内部表征学习） |
+| 作者（前 3） | David E. Rumelhart · Geoffrey E. Hinton · Ronald J. Williams（UCSD / CMU〔论文时〕） |
+| 年份 | **1986** |
+| 会议 / 期刊 | Nature 323(6088):533–536（Nature Portfolio） |
+| 被引数 | OpenAlex <b>41966</b> / Crossref <b>26820</b>（查询日 2026-12-12） |
+| arXiv / DOI | 无 arXiv（20 世纪期刊论文）｜DOI <https://doi.org/10.1038/323533a0> |
+| 一句话贡献 | 提出用<b>反向传播（back-propagation）</b>在多层前馈网络中学习<b>内部表征</b>：用链式法则把输出端误差逐层反传、以梯度下降更新权重，使网络能学到输入的有用中间表示；在 XOR、家族树等任务上验证。是<b>现代深度学习训练</b>的奠基论文之一（与 Werbos 1974 的早期工作共同构成源头）。 |
+| 与我们工作的关系 | <b>pretrain（主）/ posttrain / vision / harness</b>：一切神经网络训练（含我们 2B 基模、VLM、RL 的 critic/策略网络）都建立在反向传播之上。<b>动作</b>：① 讲训练稳定性/梯度问题时可回溯到「误差反传 + 链式法则」的本源，避免把工程 trick 当原理；② 写「梯度消失/爆炸」分析时须区分<b>反传算法本身</b>与<b>激活/初始化/归一化</b>选择；③ 与已收 Adam、权重归一化、残差网络（ResNet）合成「反传 → 优化器 → 稳定训练架构」轴。 |
+| 首次收录 | **2026-12-12**（r400 · 00:0x） |
+| 核验状态 | OpenAlex **`200`**（41966）+ Crossref **`200`**（26820；323(6088):533–536）+ DOI `10.1038/323533a0`；无 arXiv；PDF 因 Nature 付费墙**未取**（贡献据摘要 + 领域公认表述，未逐字核原文）；条目级查重 0 命中（10.1038/323533a0 / "back-propagating" / Rumelhart 均 0）。 |

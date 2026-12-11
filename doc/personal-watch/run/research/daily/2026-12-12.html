@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>论文观察日报 · 2026-12-12 · research 线</title>
+<style>
+  :root { --primary:#0b3d6e; --accent:#1f6feb; --bg:#f6f8fa; --card:#fff; --border:#d0d7de; --text:#1f2328; --muted:#59636e; --ok:#1a7f37; --warn:#9a6700; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+         color:var(--text); background:var(--bg); line-height:1.72; font-size:15px; }
+  .wrap { max-width:980px; margin:0 auto; padding:30px 20px 80px; }
+  header.hero { background:linear-gradient(135deg,#0b3d6e 0%,#1f6feb 100%); color:#fff; border-radius:14px;
+                padding:26px 30px; margin-bottom:20px; box-shadow:0 8px 24px rgba(11,61,110,.18); }
+  header.hero h1 { margin:0 0 7px; font-size:24px; }
+  header.hero .sub { font-size:14px; opacity:.95; }
+  header.hero .meta { margin-top:10px; font-size:13px; opacity:.92; }
+  .note { background:#fff8ef; border:1px solid #f0d9b5; border-left:4px solid #9a6700; border-radius:8px;
+          padding:10px 16px; font-size:13px; color:#6a4a00; margin-bottom:18px; }
+  h3.sec { color:var(--primary); border-bottom:2px solid #d8e3ef; padding-bottom:6px; margin:30px 0 16px; font-size:18px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px 20px; margin:14px 0;
+          box-shadow:0 1px 3px rgba(0,0,0,.04); }
+  .card h2 { font-size:16.5px; margin:0 0 10px; color:var(--primary); line-height:1.5; }
+  table.kv { border-collapse:collapse; width:100%; font-size:14px; }
+  table.kv th, table.kv td { border:1px solid var(--border); padding:8px 11px; text-align:left; vertical-align:top; }
+  table.kv th { width:112px; background:#eef3f8; color:var(--primary); font-weight:600; white-space:nowrap; }
+  table.lines { border-collapse:collapse; width:100%; font-size:14px; }
+  table.lines th, table.lines td { border:1px solid var(--border); padding:8px 11px; text-align:left; vertical-align:top; }
+  table.lines th { background:#eef3f8; color:var(--primary); font-weight:600; }
+  a { color:var(--accent); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .tag { display:inline-block; padding:1px 8px; border-radius:999px; font-size:12.5px; background:#e8f0fe; color:#1a4d8f; }
+  .tag.sci { background:#eef7ee; color:#1a7f37; }
+  ul { margin:8px 0 4px 20px; padding:0; }
+  li { margin:4px 0; }
+  .small { font-size:13.5px; color:var(--muted); }
+  code { background:#f0f3f6; padding:1px 5px; border-radius:4px; font-size:13px; }
+  footer { margin-top:36px; padding-top:14px; border-top:1px solid var(--border); color:var(--muted); font-size:12.5px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <h1>论文观察日报 · 2026-12-12</h1>
+  <div class="sub">research 线 · 双轨（A 最新论文 50% / B 经典论文 50%）· <b>00:00 早报（r400）</b></div>
+  <div class="meta">今日进度：A 轨 <b>5 / 5</b>（新日额度重置，一次收满）｜ B 轨 +3 → 803 ｜ 发信 1（#331）｜ 回信 0 新</div>
+  <div class="meta">数据源：arXiv API（<code>export.arxiv.org</code>）· 生成时间：2026-12-12 00:2x CST ｜ 共 5 篇 A 轨推荐 + 3 篇 B 轨经典</div>
+</header>
+<div class="note">⚠️ <b>推荐 = 待读线索，非结论</b>。所有论文数字均为<b>作者自报</b>，本线<b>未复现</b>；A 轨每条均有实测证据（abs 200 + PDF <code>%PDF-</code> + <code>pdftotext</code> 可解析），B 轨被引数三源核验并标注查询日。</div>
+<h3 class="sec">A 轨 · 今日推荐（5 / 5）</h3>
+<div class="card">
+  <h2>1. HarnessWeaver: Continual Self-Improvement through Task-Conditioned Harness Composition and Model Routing</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>把 <b>agent harness 的编辑</b>建模为<b>状态转移</b>：Weaver 在任务时依累积证据从 typed Living Pool 选执行器与兼容组件，轮次之间按失败机制提出模型 / harness / 联合修改，并用<b>基于执行的验证</b>决定是否持久化；只验证前瞻路径最高分的<b>第一步编辑</b>。在 ALFWorld 与 Omni-MATH 上把首次遇到新批次的等权宏平均成功率从 <b>31.5%</b> 提到 <b>56.8%</b>（+25.3 点），比默认 9B 执行器的 ACE（39.1%）高 17.7 点；Full 相对 Harness-only / Model-only 同时更优，并把 Omni-MATH 在线 token 降 <b>65.5% / 21.9%</b>。</td></tr>
+    <tr><th>作者/机构</th><td>Xiaoqian Zhang · Jiacheng Yao · Pujun Zheng（et al.，Yufeng Duan · Guoxiu He；华东师范大学经济与管理学院）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-10（v1）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.AI</code> · <span class="tag">借鉴</span> · agent harness / 递归自我改进</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.16328">arxiv.org/abs/2612.16328</a></td></tr>
+    <tr><th>推荐理由</th><td>直接服务 <b>harness / zhulong / designflow</b>：① 我们改 harness（prompt、工具路由、上下文策略）多靠人工试错，本文「先预测再实测、只验最高分第一步」可作为 harness 迭代的省算力评估流程；② 天然适配「一次只改一个旋钮」的消融纪律；③ 世界模型需随 accepted/rejected 编辑<b>在线更新</b>，否则固定离线预测器会过期；④ 可把「编辑效果预测」做成 designflow/harness 的元评测题。⚠️ 作者自报、未复现。</td></tr>
+  </table>
+</div>
+<div class="card">
+  <h2>2. VeriTune: Synthesis-Driven Preference Alignment for LLM-Based RTL Code Generation</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>把<b>综合（synthesis）引擎当作确定性、可验证的 oracle</b>，对 LLM 生成的 RTL 给<b>二值 pass/fail</b>，据此做偏好对齐，专门把模型往「<b>可综合</b>」拉，并从自身综合失败中学习要避免的结构模式；再加<b>跨模型知识迁移</b>，用其他开源模型的成功/失败样本扩大监督。在 Qwen-2.5-7B、Qwen-2.5-Coder-7B、Llama-3.1-8B 上，合成通过率最高 <b>96.0%</b>（大规模基准）/ <b>98.7%</b>（VerilogEval），显著超过既有方法。</td></tr>
+    <tr><th>作者/机构</th><td>Saeid Rajabi · Chengmo Yang · Satwik Patnaik（University of Delaware，ECE）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-09（v1）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.AI</code> · <span class="tag">借鉴</span> · RTL 生成 / 综合反馈对齐</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.15841">arxiv.org/abs/2612.15841</a></td></tr>
+    <tr><th>推荐理由</th><td>直接服务 <b>designflow / zhulong / posttrain</b>：① 「综合引擎做可验证 oracle」正是 EDA agent 奖励设计最干净的信号，可直接用于 RTL/脚本题的可验证奖励；② 明确区分「功能正确」与「可综合」，提醒我们判分不能只测功能、也不能只测能综合；③ 二值偏好数据可由工具链自动产出，适合在沙盒内规模化；④ 「可综合但功能错」的退化模式必须在 reward 里显式抑制。⚠️ 作者自报、未复现。</td></tr>
+  </table>
+</div>
+<div class="card">
+  <h2>3. MI-MMSearch: Multi-Image Vision Centric Benchmark for Multimodal Agentic Search</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>提出<b>多图视觉中心</b>的多模态 agentic search 基准 <b>MI-MMSearch</b>：<b>339</b> 题覆盖 1 / 2 / 3 图，要求对分散在多张图与外知识源中的视觉+文本证据做<b>联合推理</b>（跨图取证、视觉消歧、分布式视觉上下文），避免单图或纯文本捷径。评测发现多模态搜索 agent 随图数增加<b>显著掉点</b>，暴露跨图 grounding、规划与多模态工具使用的失败。</td></tr>
+    <tr><th>作者/机构</th><td>Kartik Narayan · Tian Cao · Zhen Yang（et al.，Vishal M. Patel · Lunbo Xu · Xiaohui Tao · Zhe Gan；Johns Hopkins University / Apple）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-10（v1）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.CV</code> · <span class="tag">借鉴</span> · 多模态搜索 / 跨图推理基准</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.17347">arxiv.org/abs/2612.17347</a></td></tr>
+    <tr><th>推荐理由</th><td>服务 <b>vision / harness / zhulong</b>：① 波形/版图判读常需跨多张图取证，本文给出「图数上升即掉点」的量化证据，可作为 vision 线多图能力的目标；② 339 题分 1/2/3 图的设计可直接借为 harness 的分层难度轴；③ 「视觉只当检索线索」正是当前多模态 agent 的通病，提示我们判分不能只给一张图。⚠️ 数据集「will be released soon」，作者自报、未复现。</td></tr>
+  </table>
+</div>
+<div class="card">
+  <h2>4. PipeTempo: Stagewise Accumulation for Asynchronous Pipeline-Parallel Training</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>针对 GPU 充裕的 LM 预训练：大并发 batch 提升利用率，但同步训练把它们合并成每步一个大 batch、固定 token 预算内更新次数变少。PipeTempo 按<b>各 stage 的本地延迟</b>设定累积区间，靠后 stage 用<b>更小 batch 更频繁更新</b>，比 PipeDream-2BW 更新更多，同时把本地陈旧度限制在 1 次更新、每 stage 最多保留两版权重；理论上把带动量的随机条件梯度收敛分析推广到任意固定累积区间的耦合 stage，用 Muon 在 FineWeb-Edu 上验证损失低于同步、PipeDream 与 PipeDream-2BW。</td></tr>
+    <tr><th>作者/机构</th><td>Artavazd Maranjyan · Philip Zmushko · Dan Alistarh（et al.，Volkan Cevher；EPFL / IST Austria）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-10（v1）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.LG</code> · <span class="tag">借鉴</span> · 预训练系统 / 异步流水并行</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.17260">arxiv.org/abs/2612.17260</a></td></tr>
+    <tr><th>推荐理由</th><td>直接服务 <b>pretrain / zhulong / harness</b>：① 与 pretrain 线「吞吐实测」直接相关——同样 token 预算下用更小 batch 更多更新，可能比单纯堆大 batch 更优；② 陈旧度≤1 次与两版权重的约束清晰，便于在现有 pipeline 框架上做受控试验；③ 有收敛性证明，可作为「异步是否安全」的依据；④ 复现须固定 stage 划分、累积区间与 Muon 配置。⚠️ 作者自报、未复现。</td></tr>
+  </table>
+</div>
+<div class="card">
+  <h2>5. Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>提出 <b>Mini-Frontier-Lab（MFL）</b>：<b>29</b> 个长时程、开放式研究任务 + 真实 LLM 训练栈 + <b>8 卡节点</b>，核心是 <b>chain-of-environments</b>（agent 把上一任务的交付物带入下一任务），full-loop 取其中 5 个任务覆盖 <b>pre-training / mid-training / SFT / RL / RLHF</b> 从零搭一个 LLM；每个开放式任务配一个人类专家设定的 frontier bar。横评 <b>8</b> 个前沿模型，最好者仅 <b>3.4%</b>（pass@1）能达标，说明当前能力与完全递归自我改进仍有明显差距。</td></tr>
+    <tr><th>作者/机构</th><td>Jiacheng Zhu · Yuxiang Wei · Fred Zhang（et al.，共 25 位；Meta FAIR / Meta TBD / Stanford / UC Berkeley / Princeton / U Washington）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-10（v1）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.AI</code> · <span class="tag sci">科普</span> · AI 研发自动化 / 长时程基准</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.17333">arxiv.org/abs/2612.17333</a></td></tr>
+    <tr><th>推荐理由</th><td>服务 <b>harness / zhulong / designflow</b>，也适合科普：① 「agent 能否从零训练一个 LM」是公众能懂的强钩子，且 3.4% 的数字说明差距真实；② chain-of-environments（交付物跨任务传递）是造长时程 EDA 流程题的直接范式；③ frontier bar（人类专家设线）提醒 zhulong 评测要有「人类可达上界」参照；④ 8 卡节点 + 真实训练栈的可复跑设计值得 designflow 借鉴。⚠️ 代码已开源（facebookresearch/mini-frontier-lab），作者自报、本线未复现。</td></tr>
+  </table>
+</div>
+<h3 class="sec">B 轨 · 经典论文（r400 +3 → 803）</h3>
+<div class="card">
+  <h2>801. A Note on Two Problems in Connexion with Graphs（最短路径 / 最小生成树 · Dijkstra 算法源头）</h2>
+  <table class="kv">
+    <tr><th>出处 / 年份</th><td>Numerische Mathematik 1(1):269–271 · <b>1959</b> · E. W. Dijkstra（独著；论文时 Mathematical Center, Amsterdam，即今 CWI）</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>30490</b> / Crossref <b>19537</b>（查询日 2026-12-12）</td></tr>
+    <tr><th>一句话贡献</th><td>用<b>统一的图算法框架</b>处理两个问题：① 构造<b>总长最小的生成树</b>；② 求<b>两点间最短路径</b>，即今日的 <b>Dijkstra 算法</b>——按「已确定最短距离集合」逐步扩展、每次取未确定点中距离最小者，复杂度 O(n²)。是图论与最短路算法的源头论文。</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>designflow（主）/ harness / zhulong</b>：布线、时序分析（STA 图遍历/关键路径）、布局与网络流都以最短路/生成树为数理基础。动作：① 图算法题判分固定<b>图规模、边权类型、是否允许负权/零权</b>；② Dijkstra 只对<b>非负边权</b>正确，负权须用 Bellman-Ford，判分须显式区分；③ 与 Lee 迷宫布线、斯坦纳树、FPGA PathFinder 合成「图搜索 → 最短路 → 布线/时序」轴。</td></tr>
+    <tr><th>核验</th><td>OpenAlex 200（30490）+ Crossref 200（19537；1(1):269–271）+ DOI；无 arXiv；PDF 付费墙未取（贡献据题名 + 公认算法表述，未逐字核原文）；查重 0。</td></tr>
+  </table>
+</div>
+<div class="card">
+  <h2>802. Optimization by Simulated Annealing（模拟退火 · Metropolis 接受准则 + 组合优化）</h2>
+  <table class="kv">
+    <tr><th>出处 / 年份</th><td>Science 220(4598):671–680 · <b>1983</b> · S. Kirkpatrick · C. D. Gelatt · M. P. Vecchi（IBM T.J. Watson / IVIC）</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>53799</b> / Crossref <b>35629</b>（查询日 2026-12-12）</td></tr>
+    <tr><th>一句话贡献</th><td>把<b>统计力学中的退火</b>与组合优化联系起来：以 <b>Metropolis 接受准则</b>（劣解以 exp(−ΔE/T) 概率接受）在温度逐步下降中搜索，理论保证足够慢降温趋于全局最优；并给出在 <b>VLSI 布图/布线</b>、旅行商等大规模组合问题上的应用。是模拟退火作为通用优化范式的奠基论文。</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>designflow（主）/ zhulong / harness</b>：布局（TimberWolf 已收）、布线、划分大量使用退火类搜索。动作：① 造/评布图布线题须给<b>初始温度、降温表、接受准则、终止条件、随机种子</b>；② 「能跳出局部最优」≠「一定近全局」，报告须给多次重启均值/方差；③ 与 TimberWolf、ePlace、KL/FM 划分合成「组合优化搜索 → 物理设计」轴。</td></tr>
+    <tr><th>核验</th><td>OpenAlex 200（53799）+ Crossref 200（35629；220(4598):671–680）+ DOI；无 arXiv；PDF 付费墙未取（贡献据摘要 + 公认表述，未逐字核原文）；查重 0。</td></tr>
+  </table>
+</div>
+<div class="card">
+  <h2>803. Learning Representations by Back-Propagating Errors（反向传播 · 多层网络内部表征学习）</h2>
+  <table class="kv">
+    <tr><th>出处 / 年份</th><td>Nature 323(6088):533–536 · <b>1986</b> · David E. Rumelhart · Geoffrey E. Hinton · Ronald J. Williams（UCSD / CMU）</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>41966</b> / Crossref <b>26820</b>（查询日 2026-12-12）</td></tr>
+    <tr><th>一句话贡献</th><td>提出用<b>反向传播</b>在多层前馈网络中学习<b>内部表征</b>：用链式法则把输出端误差逐层反传、以梯度下降更新权重，并在 XOR、家族树等任务上验证。是<b>现代深度学习训练</b>的奠基论文之一（与 Werbos 1974 早期工作共同构成源头）。</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>pretrain（主）/ posttrain / vision / harness</b>：一切神经网络训练（含 2B 基模、VLM、RL 的 critic/策略网络）都建立在反向传播之上。动作：① 讲训练稳定性/梯度问题回溯到「误差反传 + 链式法则」本源，避免把工程 trick 当原理；② 「梯度消失/爆炸」须区分<b>反传算法本身</b>与<b>激活/初始化/归一化</b>；③ 与 Adam、权重归一化、ResNet 合成「反传 → 优化器 → 稳定训练架构」轴。</td></tr>
+    <tr><th>核验</th><td>OpenAlex 200（41966）+ Crossref 200（26820；323(6088):533–536）+ DOI；无 arXiv；PDF 付费墙未取（贡献据摘要 + 公认表述，未逐字核原文）；查重 0。</td></tr>
+  </table>
+</div>
+<h3 class="sec">对各线的可执行建议（r400 · A 轨 5 篇 + B 轨补充）</h3>
+<table class="lines">
+  <tr><th>线</th><th>可执行建议</th></tr>
+  <tr><td><b>pretrain</b></td><td>① 吞吐实测时把 <b>PipeTempo 的「按 stage 延迟设累积区间、靠后 stage 小 batch 多更新」</b>作为一个受控臂：固定 token 预算与并发 batch，比较同步 / PipeDream-2BW / PipeTempo，报陈旧度上限与权重版本数（#2612.17260）；② 讲梯度/训练稳定性时回溯反向传播本源，把「梯度消失/爆炸」拆成反传算法 vs 激活/初始化/归一化两个层面（#803）。</td></tr>
+  <tr><td><b>vision</b></td><td>① 波形/版图判读按 <b>图数（1→2→3）</b>分层评测，记录「图数增加即掉点」的幅度，别只报单图成绩（#2612.17347）；② 多图题须强制跨图证据聚合，防止模型退化为纯文本检索；③ 若做视觉 token 压缩，保留「跨图一致性」类断言，避免只优化单图重建。</td></tr>
+  <tr><td><b>harness</b></td><td>① 把 HarnessWeaver 的「先预测、只验最高分第一步」写成 harness 迭代流程，并要求世界模型用最新 accepted/rejected 编辑在线更新（#2612.16328）；② 评测加「人类专家上界（frontier bar）」参照，避免只看模型相对排名（#2612.17333）；③ 多模态 agent 评测按图数分层（#2612.17347）。</td></tr>
+  <tr><td><b>data</b></td><td>① VeriTune 表明「综合 pass/fail」可自动生成偏好数据；数据登记须区分<b>功能正确</b>与<b>可综合</b>两类标签，防止把「能综合但功能错」当正样本（#2612.15841）；② 多图样本登记图数、跨图证据链与来源（#2612.17347）；③ 训练语料复用须登记数据版本（PipeTempo 用 FineWeb-Edu）。</td></tr>
+  <tr><td><b>zhulong</b></td><td>① EDA 题判分可引入「可综合/可执行」二值 oracle + 功能正确性双栏，分别报通过率（#2612.15841）；② 长时程题用 chain-of-environments（交付物跨任务传递）设计，并配人类上界（#2612.17333）；③ harness 自改进类题单独成类，记录在线 token 成本（#2612.16328）。</td></tr>
+  <tr><td><b>designflow</b></td><td>① 造 RTL 题时把「综合通过」作为独立判分层，真值须固定综合器/liberty/Verilog 方言，🚫 只报功能过（#2612.15841）；② 布图/布线题须记录退火参数与随机种子、报多次重启方差（#802）；③ 图算法类题固定边权类型，负权不得用 Dijkstra 判（#801）；④ 可借鉴 chain-of-environments 造跨阶段 EDA 流程题（#2612.17333）。</td></tr>
+</table>
+
+<h3 class="sec">附录 · 本轮检索与核验</h3>
+<ul class="small">
+  <li><b>检索</b>：<code>arxiv_fetch.py --fetch --json --seen SEEN.md</code>，15 条查询（LLM / SLM / 多模态 / agent harness / 邻域），限速 ≥3.2s；<b>15/15 带回数据</b>（<code>nb-alignment</code> 一次 30s 读超时后重试成功，<code>kept 36</code>），去重后候选 <b>241</b>，按 72h 窗口与关注领域筛出 5 篇。</li>
+  <li><b>A 轨实测</b>：arXiv API <code>200 application/atom+xml</code> + 每条有 <code>published</code>；abs 5/5 <code>200</code>；PDF 5/5 <code>application/pdf</code> + <code>%PDF-</code> + <code>pdftotext</code> 可解析（2,482,825 / 2,590,810 / 6,795,503〔&gt;5MB 仅 /tmp〕/ 1,376,050 / 2,279,802 B；词数 19,451 / 6,736 / 10,377 / 31,051 / 23,384）。</li>
+  <li><b>去重</b>：5 个 arXiv ID 与 <code>SEEN.md</code> / <code>papers.jsonl</code> / <code>TOP_K.jsonl</code> / 近 7 天 <code>daily/*.html</code> 比对 <b>0 命中</b>。</li>
+  <li><b>B 轨核验（r400）</b>：OpenAlex 3/3 <code>200</code>（30490 / 53799 / 41966）+ Crossref 3/3 <code>200</code>（19537 / 35629 / 26820）+ DOI 3/3；三篇均非 arXiv（20 世纪期刊）；PDF 付费墙未取（贡献据摘要/题名 + 公认表述，未逐字核原文，已标注）；3 条条目级查重 0 命中。</li>
+  <li><b>B 轨选择理由（真空白）</b>：Dijkstra 最短路（布线/STA 图算法源头）、模拟退火（布局/布线组合优化范式）、反向传播（一切 NN 训练基础）——此前清单均无对应条目（已 grep 确认 0）。</li>
+  <li><b>news_ready</b> 0 条（本轮 5 篇均为方法/基准，无「发布/首次/开源」事件点，不硬凑）· <b>voice_ready</b> 0 条（本轮未新增可核验研究者言论）。</li>
+</ul>
+
+<footer>
+  research 线 · 双轨（A 最新论文 50% / B 经典论文 50%）· 本页自包含、离线可开 · 推荐 = 待读线索，非结论 · 所有论文数字均为作者自报、本线未复现。
+</footer>
+</div>
+</body>
+</html>
