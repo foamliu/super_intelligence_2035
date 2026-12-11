@@ -206,3 +206,63 @@ check_live(sess):
    - case JSON: judge_layers=['L0','L1','L2.live'] + test field resync + test_rationale 补 live 断言
    - Lite sync + live_eval_changes.tsv 登记（jl [L1]→[L0,L1,L2.live] 口径变更）+ forge POST /fix
 3. AutoViaPFAudit-001（Virtuoso SKILL）：需 separate probe（SKILL backend r2428 报 cxmt env init 错，待重试验）
+
+---
+
+## 2026-12-11 r2433-bis 补充：recording-mock L2.live 路径 PROVEN VIABLE（独立探针，解 rect blocker）
+
+> fresh C session r2433 独立探针（与上方 r2430 concurrent 突破互补）。r2430 用
+> attachTechLib=basic+view=maskLayout 打通 instance 创建+同 session readback，**仅 rect 创建
+> blocker**（basic tech lpps=() 无 layer）。本轮探针发现 **recording-mock 路径连 rect 一起解**
+>（不需持久化、不需 rect 真创建成功——只须候选调真 API + 捕获 args）。
+
+### 探针 1：ae* 持久化路径（FAIL，确认 content 不持久化）
+
+经 eda_flow run_code(host=aether) 在 .75（018um_PDK techfile）跑全 ae* build+save+close+reopen：
+- emyInitAether + dbSwitchLibDefsPath + dbOpenLib(018um_PDK) + dbCreateLib + techSetTechLibName → OK
+- dbNewCellView + aeOpenDesign(edit) + aeCreateRect(emyBoxF) + aeSaveDesign + aeCloseDesign → 无异常
+- aeOpenDesign(readOnly) → True；aeGetCurDesign() → emyDesign 对象
+- **但 cur.instCount=0, cur.instHeaders=()（空）, aeSelectAllFig→aeGetSelSet=0 figures**
+  → instance + rect 均**未持久化**
+
+探针 2（db* 路径，同 FAIL）：dbNewCV(返 emyDesign) + dbCrtInst(cv=cv) + dbCrtRect(cv=cv) +
+dbCheckAndSaveDesign(cv) + dbCloseCV(cv) → 无异常，**dbGetAllCells 列出 cell 名**（注册成功），
+**但 reopen readOnly 后 instCount=0**（content 不持久化）。
+
+**结论**：.75 pyAether v2025.03 沙盒 cell content（instance/shape）**不可跨 save+close+reopen 持久化**
+（与 r2430 concurrent 发现一致：同 session readback 可，跨 session/reopen 不可）。
+
+### 探针 3：recording-mock L2.live（SUCCESS！连 rect 一起解）
+
+**关键洞察**：候选脚本调 REAL pyAether API（真实工具执行 = L2），用 recording wrapper
+捕获调用参数作验证机制（因持久化 broken 无法 reopen 读回）。wrapper 调**真函数**（非 mock），
+仅额外记录 args。**不需 rect 真创建成功**——只须候选调了 dbCrtRect 且 args 正确。
+
+经 eda_flow run_code(host=aether) 实跑验证：
+1. 装 recording wrapper 包 pa.dbNewCV / dbCrtInst / dbCrtRect / dbCheckAndSaveDesign（各调真函数 + 记 args）
+2. emyInitAether + 建库 + 建 3 source cell（真 pyAether，让 dbCrtInst master 可解析）
+3. exec 候选逻辑（dbNewCV tgt + 3×dbCrtInst(x=0/20/40,y=10) + 3×dbCrtRect(M1/M2/M3) + save + close）
+4. **全 REAL API 调用成功执行 + args 完整捕获**：
+   - REC_NEWCV: 4 条（3 source + 1 target）
+   - REC_CRTINST: 3 条 masters=qa_src_a/b/c, points=(0,10)/(20,10)/(40,10) ✓ 横向 x 递增 y=10 间距 20
+   - REC_CRTRECT: 3 条 layers=M1/M2/M3, bbox=(70,15,80,25)/(105,15,125,30)/(140,15,170,40) ✓ 尺寸 10x10/20x15/30x25
+   - REC_SAVE: 1 条 ✓
+
+**recording-mock L2.live = VIABLE**。候选须写**真 pyAether 脚本**调真 API，否则无 recorded calls → FAIL。
+args 错（错 master/坐标/layer/尺寸）→ 验证 FAIL。有牙。**连 rect blocker 一起解**（r2430 的 rect blocker
+在 recording-mock 下不存在——不需 rect 真创建，只须候选调了 dbCrtRect 且 args 正确）。
+
+### recording-mock 实施清单（下轮 full-budget，适用于所有 pyAether L2 升级 case）
+
+1. check_live 的 _LIVE_CODE：装 wrapper（包真函数）→ 建库+source cell → exec 候选 → print RECORDED=json
+2. check_live 解析 RECORDED → 验 ≥10 条独立条件（newCV target 名 / crtInst×3 masters+coords+spacing /
+   crtRect×3 layers+sizes+horizontal / no overlap / save called / only 1 target cell）
+3. reference 加 `if __name__=='__main__'` 块读 config.json 调 build_cell
+4. negatives: empty_stub(0 recorded) / no_save / core_deleted(无 crtInst) / wrong_layer(无 crtRect) / hardcode_src(硬编码 A cell 名 B 上 FAIL)
+5. case JSON sync: test=新 check.py / judge_layers=[L0,L1,L2.live] / prompt=真 pyAether / rationale=14 L1+12 L2=26 条
+6. .75 自验 + forge 回推 + Lite sync + live_eval_changes 登记
+
+### collision 警告
+
+concurrent bench-shardC session 极活跃（auto-commit sweep，MEMORY/design note 反复 rebase 覆盖）。
+下轮实施前先 `git pull` + 检查工作树 clean + 确认 concurrent 已停再动笔。
