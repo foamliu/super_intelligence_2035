@@ -1,5 +1,27 @@
 # BAIZE_HARNESS_TASK.md
-### 🔴 用户令（2026-12-11 · **最新**）· **验证 qiming 及其它配置的 trace 是否正常落 /nas_inference 盘**
+### 🔴 用户令（2026-12-11 · **最新**）· **检查 trace，确保 policy 引擎配置正确**
+
+> **用户原话**：「让 harness 检查一下 trace，确保 policy 引擎的配置正确」
+
+**要求（就着 10×500 正在跑的 predict 产物查，不打断运行）**：
+
+1. **arm4-7（zhulong-policy，应开 policy）**：逐臂确认 `/tmp/zhulong_policy_*/policy_audit.ndjson` 有内容，且含 `plugin.ready` + `run_commands` 的 deny 记录（raw shell 被拦）、`run_approved_command` 的 allow/deny。给出每臂：audit 文件数 / `plugin.ready` 数 / `run_commands` attempt·deny·allow / `run_approved_command` deny·allow。**任一臂 audit 为空 = policy 没加载 = FAIL。**
+
+2. **arm8（cline-patched，应无 policy）**：确认 `/tmp/cline_policy_*/policy_audit.ndjson` 里**没有** `ablate_8_doubao10x500` 相关的 session（应为 0 或不存在）。非 0 = arm8 又误带 policy = FAIL。
+
+3. **arm0-3（zhulong，应无 policy）**：确认这些臂不产生 `zhulong_policy` / `cline_policy` audit（应无）。
+
+4. **trace 侧对照**：到 `/nas_inference/app.e0031982/harness_traces/cline_data_ablate_<arm>_doubao10x500/<harness>__<iid>/sessions/*.messages.json` 抽查，确认 policy 臂的 trace 里确实出现了 `run_approved_command` 工具调用（而非裸 `run_commands`），arm8/arm0-3 的 trace 里是正常工具调用。用 trace 反证 policy 配置，而不只看 audit 计数。
+
+5. **给结论**：每臂 `OK` / `FAIL`（附证据：audit 路径 + 计数 + trace 文件）。FAIL 的立即定位是脚本 bug 还是 runtime 漂移，报告不夸大。
+
+6. **防再犯**：把「policy 臂 audit 非空、arm8 audit 为空」的检查接进 500 版 launch 的 preflight（若 100 版已有 preflight，确认 500 版同样启用）。
+
+**WAITING: 0（立即执行）**。只读检查 + 必要修复，🚫 不打断 predict 主流程。
+
+---
+
+### 🔴 用户令（2026-12-11 · **次新**）· **验证 qiming 及其它配置的 trace 是否正常落 /nas_inference 盘**
 
 > **用户原话**：「让 harness 验证一下 qiming 和其它配置的 trace 是否正常保存在 /nas_inference 盘了」
 

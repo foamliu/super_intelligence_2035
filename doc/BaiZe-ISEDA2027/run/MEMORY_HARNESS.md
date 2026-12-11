@@ -1,16 +1,27 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
-<!-- HEALTH: 2026-12-11 10:1x: 用户令(最新)=验证 qiming/其它配置 trace 是否落 /nas_inference 盘。已逐臂核验全 OK：qiming(arm9) 4 文件齐(transcript/meta/session.log/outputs)；cline/zhulong(arm0-8) cline_data_ablate_*_doubao10x500 均产 *.messages.json+*.json；--data-dir/QIMING_HOME_ROOT 全部指向 /nas_inference，无旧 cline_harness_data//dev/shm trace 残留。10×500 predict 运行中。WAITING:1=predict 运行中。 -->
+<!-- HEALTH: 2026-12-11 10:2x: 用户令(最新)=检查 trace 确保 policy 引擎配置正确。已 trace+audit 双证据逐臂核验，10 臂全 OK：arm4-7(zhulong-policy) plugin.ready==case 数 + run_approved_command deny>0（policy 已加载且在拦）；arm8(cline-patched) 只写 agent-policy.json、0 audit、trace 里 raw run_commands（无 policy 正确）；arm0-3(zhulong) 无 policy audit、trace 裸 run_command/shell。preflight ALL PASS。10×500 predict 运行中。WAITING:1=predict 运行中。 -->
 <!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 修复前 policy 引擎未加载(轴1)、arm8 误带 policy(轴2)。run3/run1/run2 policy 结论作废已加 INVALID 水印。RCA: reports/report_harness_policy_config_rca_zh.html（B1-B5 VERIFIED；B6 追溯式 PARTIAL） -->
 ```
 PHASE:        Phase 6 · 10×500 全量评测（2026-12-11 用户令：完整 SWE-bench Verified 500 题）
 已完成:       建 launch/eval/gen_report/policy_config_hash/canary 5 个 500 版脚本 · canary 每臂 1 题跑通 · 放 500 全量 predict（10 臂 workers=8）· trace 落 NFS 逐臂核验全 OK（2026-12-11 最新令）
-当前动作:     wake1336 10:1x: 完成「trace 落 /nas_inference」逐臂核验（10 臂全 OK，无需修复）；predict 异步运行中。
+当前动作:     wake1337 10:2x: 完成「检查 trace 确保 policy 引擎配置正确」（trace+audit 双证据，10 臂全 OK）；predict 异步运行中。
 下一步:       下次唤醒巡检 predict 进度（launch_doubao_10x500.sh status）；全收口后跑 eval_doubao_10x500.sh → gen_report_10way_doubao_pro_500.py
 阻塞:         无（predict 运行中）
 ERROR_COUNT:  0
 ```
+
+## wake1337 10:2x · 用户令（2026-12-11 最新）· 检查 trace 确保 policy 引擎配置正确 —— 10 臂全 OK
+
+- **结论（trace + policy_audit.ndjson 双证据，不以 env/文件存在为据）**：10 臂全 OK，policy 配置正确。机器证据落 `run/harness/policy_trace_check_10x500.json`。
+- **arm4-7（zhulong-policy，应开 policy）OK**：每臂 `/tmp/zhulong_policy_*/policy_audit.ndjson`（用 agent-policy.json 归属 arm，限定 `doubao10x500`）→ arm4=27 文件/plugin.ready=27/rac.allow=21·deny=18；arm5=14/14/21·14；arm6=24/24/19·18；arm7=20/20/22·20。**plugin.ready == case 数（policy 每 case 都加载）+ run_approved_command deny>0（policy 真在拦，deny 原因如 "filePath is not a regular file"）**。
+- **关键口径**：zhulong harness **无 `run_commands` 工具**。裸 shell 工具名是 `run_command`/`run_shell_command`，policy 引擎把它**替换**为 `run_approved_command`（受控 allow/deny）。`run_commands` 是 **cline** harness 的工具名（仅 arm8 用）。所以「run_commands deny」对 zhulong 是 **N/A**，等价证据 = `run_approved_command` 的 deny 计数。
+- **arm8（cline-patched，应无 policy）OK**：`/tmp/cline_policy_*/` 当前 run 的 14 个目录**只写 agent-policy.json、0 个 policy_audit.ndjson**（`run_cline_patched` 仍写模板但 `CLINE_AGENT_POLICY_PATH`/`CLINE_REQUIRED_PLUGINS` 已显式 `None` pop——`_run` 支持 value=None 删除，见 run_single.py:182-183 + run_harness.py:130-131）。**trace 里是裸 `run_commands`(x82) + `submit_and_exit`，无 `run_approved_command` ⇒ 确证无 policy**。历史 run1(202)/run2(191) audit 是修复前 arm8 误带 policy 的产物，与本次无关。
+- **arm0-3（zhulong，应无 policy）OK**：无 zhulong_policy/cline_policy audit（0 文件引用 ablate_0~3_doubao10x500）；trace 裸 `run_command`/`run_shell_command`（各 1-3），`run_approved_command=0`。
+- **trace 侧反证（全量扫 messages.json 工具名）**：arm4-7 有 `run_approved_command`(34-49)、裸 shell=0；arm8 裸 `run_commands`(82)、rac=0；arm0-3 裸 shell、rac=0。与 audit 完全互证。
+- **防再犯（任务#6）已接好**：`launch_doubao_10x500.sh preflight`（L69-91）与 `eval_doubao_10x500.sh`（L79/82）均调用 `preflight_policy_check.sh`（policy 臂 audit 非空 + plugin.ready>=case 数 + run_commands allow>0→ABORT；无 policy 臂 audit 非空→ABORT）。本轮实测 `bash launch_doubao_10x500.sh preflight` = **ALL PASS**。
+- **predict 运行中**（`launch_doubao_10x500.sh status`）：arm0-9 已完成 9/4/5/1/23/13/21/17/12/5 题；10 个 gw_proxy UP（status 脚本里 "DOWN" 是 grep 显示 bug，实际 `ss -tln` 均 UP）。WAITING:1（predict 运行中）。
 
 ## wake1336 10:1x · 用户令（2026-12-11 最新）· 验证 trace 是否落 /nas_inference 盘 —— 逐臂核验全 OK
 
