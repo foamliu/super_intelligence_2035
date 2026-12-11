@@ -5,15 +5,16 @@
 
 WAITING: 0
 
-> 🟢 **wake1481（2026-12-11 16:1x · heartbeat · 全线 standby · 无新令）**：
-> - **infra 健康**：RAG :9003 UP(404) / MCP :18888 UP(404) / SSH tunnel alive
+> 🟢 **wake1482（2026-12-11 15:59 · heartbeat · 全线 standby · 无新令）**：
+> - **infra 健康**：RAG :9003 UP(404) / MCP :18888 UP(404)
 > - **GPU**：GPU0-3=root SGLang ~44GB/卡 / GPU4-6 全空 / GPU7=vision(~5GB)
-> - **pretrain 现状**：step~452581/700k ETA≈2027-01-03（pretrain heartbeat 16:05 healthy）
+> - **pretrain 现状**：step~452647/700k ETA≈2027-01-03（pretrain heartbeat 16:20 healthy）
 > - **全线 standby**：survey 17 模型闭合✅ / A0 5-run✅ / A1 5-run✅ / R0+R2 负结果✅ / P0-P3✅。**主线 SFT/RL 阻塞 pretrain ckpt**
-> - **git**：origin/main=2ab8b7e8bb(本线 wake1480) / 本线最后提交=2ab8b7e8bb(wake1480)
+> - **git**：origin/main=adc7e75f91(data R23010) / 本线最后提交=4a724adc52(wake1481)
 > - **ops inbox**：无 posttrain 新令（RUN_ID 360-362 均为 harness 线）
-> - **research daily 2026-12-11**：1 篇 VASPO（variance-based clipping for RL，arXiv:2612.14253）推荐给 posttrain/vision，可作为未来 RL 旋钮候选（σ_r 无参考实时监控量 + 非对称 clipping），⚠️作者自报未复现，仅记录不采纳
 > - **loop**：posttrain loop PID 495769 运行中
+
+> 📦 **wake1481（2026-12-11 16:1x · heartbeat · 全线 standby · 无新令）**→ 要点：infra UP, GPU4-6 全空, survey 闭合, standby。已被 wake1482 取代。
 
 > 🔴🔴🔴 **用户令 · 2026-12-11 13:3x（紧急干预：停止 granite parser 循环 → 先跑 1B autoscore）— ✅ 已完成**
 >
