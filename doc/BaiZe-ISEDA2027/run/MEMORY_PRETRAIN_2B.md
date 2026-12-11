@@ -1,8 +1,10 @@
-WAITING: 0 — **🟢 训练健康(iter=458440·step~7.7s·loss avg20=1.489·grad-norm avg20=0.104·0NaN·0Skip·16GPU全活)·**MiniCPM5-2B 参照线 DONE(L1 Avg=66.12%/L2 Avg=58.50%)·**BaiZe 450k L1+L2 DONE(L1=58.25%/L2=16.67%)·报告已刷新含450k L1+L2行+参照线**·SVG✅+S2健康✅·**L1趋势:410k=59.0%→420k=59.4%→430k=56.4%→440k=54.8%→450k=58.25%↑·L2趋势:410k=18.2%→420k=21.0%→430k=18.2%→440k=20.2%→450k=16.67%↓**·ckpt=458000(✅已落盘)·next=460k(ETA~08:00·~1560步×7.7s≈3.3h)·next eval=460k·ETA~2027-01-03**
+WAITING: 0 — **🟢 训练健康(iter≈458480·step~7.8s·0NaN·0Skip·16GPU全活)·**MiniCPM5-2B 参照线 DONE(L1 Avg=66.12%/L2 Avg=58.50%)·**BaiZe 450k L1+L2 DONE(L1=58.25%/L2=16.67%)·报告已刷新含450k L1+L2行+参照线**·SVG✅+S2健康✅·**L1趋势:410k=59.0%→420k=59.4%→430k=56.4%→440k=54.8%→450k=58.25%↑·L2趋势:410k=18.2%→420k=21.0%→430k=18.2%→440k=20.2%→450k=16.67%↓**·ckpt=458000(✅已落盘)·next=460k(ETA~08:02·~1520步×7.8s≈3.3h)·next eval=460k·ETA~2027-01-03**
 
 > MiniCPM5-2B 参照 L1 Avg=66.12% / L2 Avg=58.50%（llama.cpp, limit=100）
 
-> 📋 **心跳（04:40·12-12）· ✅ 训练健康·iter=458440/700k(TB step=458440·lm loss last5=[1.415,1.575,1.481,1.533,1.443]·avg20=1.489·grad-norm last5=[0.105,0.094,0.097,0.092]·avg20=0.104·0NaN·0Skip·494203采样点·lr=0.001·loss-scale=1.0·batch=256·step~7.7s)·latest_ckpt=458000(✅03:42落盘)·pretrain_launcher alive(PID2130368+workers·master_addr=10.239.2.12)·.12 8×66-100%/75GB+.29 8×94-100%/75GB(16GPU全活)·L1 autoqueue(PID3110126 alive·450k DONE·sleeping→460k)·L2 autoqueue(PID2611414 alive·450k DONE·sleeping→460k)·报告含450k+参照线·next ckpt=460000(ETA~08:00 12-12·~1560步×7.7s≈3.3h)·next eval=460k·eval未拖训练·**下轮**:监控训练→等460k L1+L2 eval
+> 📋 **心跳（04:44·12-12）· ✅ 训练健康·iter≈458480/700k(step~7.8s·0NaN·0Skip·48 step-time entries after 458k ckpt)·latest_ckpt=458000(✅03:42落盘)·pretrain_launcher alive(torchrun PID2003902+workers 2011677-84·master_addr=10.239.2.12)·.12 8×95-100%/75GB(16GPU全活·.29 via nnodes=2)·L1 autoqueue(PID3110126 alive·450k DONE·sleeping→460k)·L2 autoqueue(PID2611414 alive·450k DONE·sleeping→460k)·报告含450k+参照线·next ckpt=460000(ETA~08:02 12-12·~1520步×7.8s≈3.3h)·next eval=460k·eval未拖训练·**下轮**:监控训练→等460k L1+L2 eval
+
+> 📋 **心跳（04:40·12-12）· ✅ 训练健康·iter=458440/700k(TB step=458440·lm loss last5=[1.415,1.575,1.481,1.533,1.443]·avg20=1.489·grad-norm last5=[0.105,0.094,0.097,0.092]·avg20=0.104·0NaN·0Skip·494203采样点·lr=0.001·loss-scale=1.0·batch=256·step~7.7s)·latest_ckpt=458000(✅03:42落盘)·pretrain_launcher alive(PID2003902+workers·master_addr=10.239.2.12)·.12 8×66-100%/75GB+.29 8×94-100%/75GB(16GPU全活)·L1 autoqueue(PID3110126 alive·450k DONE·sleeping→460k)·L2 autoqueue(PID2611414 alive·450k DONE·sleeping→460k)·报告含450k+参照线·next ckpt=460000(ETA~08:00 12-12·~1560步×7.7s≈3.3h)·next eval=460k·eval未拖训练·**下轮**:监控训练→等460k L1+L2 eval → 已归档
 
 > 📋 **心跳（04:30·12-12）· ✅ 训练健康·iter=458369/700k(avg20=1.494·grad-norm avg20=0.113·0NaN·16GPU全活·ckpt=458000·两autoqueue存活等460k) → 已归档
 
@@ -104,7 +106,7 @@ WAITING: 0 — **🟢 训练健康(iter=458440·step~7.7s·loss avg20=1.489·gra
 
 **当前数据口径**: TSV=`configs/blend_s2_preblend.tsv`(9src) · cursor=`cursor_offsets_350k_120shard.json` · 9src/120shard/web40/code40/math20
 
-**下一步**: 监控训练等460k ckpt落盘(~08:05 12-12)→下次L1/L2 eval=460k(auto-trigger) · 当前03:58
+**下一步**: 监控训练等460k ckpt落盘(~08:02 12-12)→下次L1/L2 eval=460k(auto-trigger) · 当前04:44
 
 ---
 
