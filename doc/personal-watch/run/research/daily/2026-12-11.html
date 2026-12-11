@@ -335,6 +335,41 @@
   <tr><td><b>designflow</b></td><td>① 借 Spec2Repo 的「行为规格 + 空工作区 + 公共接口测试」形态造「规格→仓库」类题；判分必须用<b>独立测试集</b>，禁止用 agent 自写测试判停；② 增加跨组件 hand-off 行为断言（Spec2Repo 显示失败集中在这里）；③ 物理层可先用 #775 OPC / #776 MINIMOS 的可解析输出做真值（EPE、I-V、阈值），但须固定模型与容差。</td></tr>
 </table>
 
+<h3 class="sec">B 轨 · 经典论文（r397 +3 → 794）</h3>
+
+<div class="card">
+  <h2>792. Millimeter-Wave CMOS Design（RF/mmWave · 130-nm CMOS 器件/无源/电路建模 + 40/60 GHz 放大器）</h2>
+  <table class="kv">
+    <tr><th>出处 / 年份</th><td>IEEE Journal of Solid-State Circuits 40(1):144–155 · <b>2005</b> · C. H. Doan, S. Emami, A. M. Niknejad, R. W. Brodersen（UC Berkeley）</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>793</b> / Semantic Scholar 776（查询日 2026-12-11；≥500）</td></tr>
+    <tr><th>一句话贡献</th><td>研究 <b>130-nm CMOS</b> 的毫米波器件、集成无源与电路建模：寄生分析 + <b>优化 layout 达峰值 f_max 135 GHz</b>；提出 <b>Q_L</b> 作传输线更佳指标，标准后道中 <b>CPW 线 Q_L 优于微带</b>；据此设计 <b>40/60 GHz</b> 放大器并流片于 130-nm 6 层金属 bulk CMOS（40 GHz: \|S21\|=19 dB、P1dB=−0.9 dBm、IIP3=−7.4 dBm、24 mA@1.5 V；60 GHz: \|S21\|=12 dB、P1dB=+2.0 dBm、NF=8.8 dB、36 mA@1.5 V）。</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>designflow（主）/ data / harness / zhulong</b>：高频/模拟题须固定工艺节点、金属层与厚度、频率点、偏置；传输线比较报 <b>Q_L + 频率 + CPW vs 微带 + 后道叠层</b>，🚫 只给笼统「Q」；与 #784（3-D ICs）、#789（substrate coupling）、#791（TSV RLC）合成高频建模轴。</td></tr>
+    <tr><th>核验</th><td>OpenAlex 200（793）+ S2 200（776）+ Crossref 200（40(1):144–155）+ DOI；无 arXiv；PDF 因 IEEE 付费墙未取（贡献据 OpenAlex 摘要 + 公认表述，未逐字核）；查重 0。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>793. Rapid Characterization and Modeling of Pattern-Dependent Variation in CMP（CMP/DFM · 图形依赖 ILD 厚度建模）</h2>
+  <table class="kv">
+    <tr><th>出处 / 年份</th><td>IEEE Transactions on Semiconductor Manufacturing 11(1):129–140 · <b>1998</b> · B. E. Stine, D. O. Ouma, R. Divecha, D. S. Boning, J. E. Chung（MIT）+ D. L. Hetherington（Sandia）+ C. R. Harwood / O. S. Nakagawa / S.-Y. Oh（HP）</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>152</b> / Semantic Scholar 145（查询日 2026-12-11；&lt;500 按开创范式/方法论常青收）</td></tr>
+    <tr><th>一句话贡献</th><td>氧化物 CMP 中 <b>ILD 厚度在 die 内与 wafer 内的变化</b>影响性能与良率；本文用<b>测试掩模 + 测量/分析流程</b>把抛光行为建模为版图图形因子（<b>面积、pattern density、pitch、周长/面积比</b>）的函数；对比两种抛光垫后发现 <b>pattern density 强主导</b>，面积/pitch/周长-面积比作用较小 —— 图形依赖 CMP 建模代表作。</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>designflow（主）/ data / harness / zhulong</b>：CMP 题须固定<b>图形密度、pitch、周长/面积比、抛光垫与工艺</b>；判分区分 <b>die 内 vs wafer 内</b>变化；与 #772（lithography yield）、#789（substrate coupling）、#790（低功耗测试）合成「制造变异 → 良率/性能/测试」轴。</td></tr>
+    <tr><th>核验</th><td>OpenAlex 200（152）+ S2 200（145）+ Crossref 200（11(1):129–140）+ DOI；无 arXiv；PDF 因 IEEE 付费墙未取（贡献据 OpenAlex 摘要 + 公认表述，未逐字核）；查重 0。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>794. Soft Errors in Advanced Computer Systems（存储/逻辑可靠性 · 地面辐射软错误与工艺缩放）</h2>
+  <table class="kv">
+    <tr><th>出处 / 年份</th><td>IEEE Design &amp; Test of Computers 22(3):258–266 · <b>2005</b> · R. Baumann（Texas Instruments，独著）</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>983</b> / Semantic Scholar 949（查询日 2026-12-11；≥500）</td></tr>
+    <tr><th>一句话贡献</th><td>系统分析现代系统的<b>软错误敏感性</b>并指出其<b>与应用相关</b>：器件尺寸与电压下降使辐射敏感性上升，地面应用主要问题是<b>软错误</b>（单次辐射事件翻转一个存储位，直到重新写入）；覆盖主要<b>地面辐射机制</b>以及<b>工艺缩放对 memory/logic SER 的影响</b>。</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>data（主，长鑫存储方向）/ designflow / harness / zhulong</b>：存储可靠性题须区分 <b>soft error（SER，辐射翻转）vs disturbance（RowHammer #71）vs retention</b>；报 SER 须给 <b>FIT/Mbit、工艺节点、海拔/中子通量</b>口径；与 #71、#79（DRAMsim3）、r375（Hamming ECC）合成存储可靠性轴。</td></tr>
+    <tr><th>核验</th><td>OpenAlex 200（983）+ S2 200（949）+ Crossref 200（22(3):258–266）+ DOI；无 arXiv；PDF 因 IEEE 付费墙未取（贡献据 OpenAlex 摘要 + 公认表述，未逐字核）；查重 0。</td></tr>
+  </table>
+</div>
+
 <h3 class="sec">对各线的可执行建议（r392 · B 轨补充）</h3>
 <table class="lines">
   <tr><th>线</th><th>可执行建议</th></tr>
@@ -390,6 +425,17 @@
   <tr><td><b>designflow</b></td><td>① 造「衬底耦合」题：以 #789 的 Green+FFT 为离线真值，固定衬底/保护环/频率，校验 agent 是否退化成全 SPICE；② 造「低功耗测试」题：以 #790 的 shift vs capture 与 X-filling 权衡为判分维度，要求同时报覆盖率损失；③ 造「3-D/TSV 互连」题：以 #791 的 RLC(f) 为真值，固定几何/材料并检查频率依赖与集总模型。</td></tr>
 </table>
 
+<h3 class="sec">对各线的可执行建议（r397 · B 轨补充）</h3>
+<table class="lines">
+  <tr><th>线</th><th>可执行建议</th></tr>
+  <tr><td><b>pretrain</b></td><td>无（本轮经典论文不触及预训练配方/吞吐/长上下文）。</td></tr>
+  <tr><td><b>vision</b></td><td>无（本轮不涉多模态波形/视觉编码）。</td></tr>
+  <tr><td><b>harness</b></td><td>① 高频/模拟题固定工艺节点、金属层与厚度、频率点、偏置，传输线比较报 Q_L + 频率 + CPW vs 微带（#792）；② 可靠性题区分 soft error（SER）vs disturbance vs retention，SER 须给 FIT/Mbit、工艺节点、海拔/中子通量（#794）；③ CMP 题区分 die 内 vs wafer 内厚度变化（#793）。</td></tr>
+  <tr><td><b>data</b></td><td>① 无源/器件样本登记 PDK 后道叠层、金属厚度、器件几何（#792）；② CMP 样本登记图形密度、pitch、周长/面积比与抛光垫（#793）；③ 可靠性样本登记 FIT/Mbit、工艺节点、海拔/中子通量与错误类型（#794）。</td></tr>
+  <tr><td><b>zhulong</b></td><td>① 高频/模拟、CMP/DFM、存储可靠性三类题与 Pass@1 分节，不混表；② 每类题记录数值口径（Q_L 频率/CPW、图形密度/pitch、SER 的 FIT/Mbit）以保证跨轮可比。</td></tr>
+  <tr><td><b>designflow</b></td><td>① 造「高频/无源」题：以 #792 的 f_max/Q_L/CPW 为量级校验，固定节点/叠层/频率，🚫 只给单一 Q；② 造「CMP/DFM」题：以 #793 的 pattern density 主导为判分维度，固定图形参数并区分 die/wafer 尺度；③ 造「存储可靠性」题：以 #794 的 SER vs disturbance vs retention 分类为判分，要求报 FIT/Mbit 口径，作者自报未复现。</td></tr>
+</table>
+
 <h3 class="sec">附录 · 本轮检索与核验</h3>
 <ul class="small">
   <li><b>检索式（6 条，arXiv API，间隔 ≥3.2s）</b>：<code>cs.CL AND (agent OR reasoning)</code>；<code>cs.SE AND (agent OR LLM)</code>；<code>cs.LG AND ("language model" OR scaling)</code>；<code>cs.CV AND (multimodal OR vision-language)</code>；<code>cs.AI AND (agent OR "tool use")</code>；<code>cs.CL AND (instruction OR RLHF OR post-training)</code>。</li>
@@ -399,6 +445,7 @@
   <li><b>B 轨核验（r394）</b>：OpenAlex 3/3 <code>200</code>（3,229 / 1,123 / 3,416）+ Crossref 3/3 <code>200</code>（1,519 / 863 / 2,029）+ Semantic Scholar 2/3 <code>200</code>（3,914 / 1,080；Route packets 的 DOI 返回 <code>404</code> ⇒ 记「未查」）+ DOI 3/3；三篇均非 arXiv；PDF 未取（ACM/IEEE 付费墙；贡献据摘要 + 公认表述，未逐字核原文，已标注）；3 条条目级查重 0 命中。</li>
   <li><b>B 轨核验（r395）</b>：OpenAlex 3/3 <code>200</code>（406 / 250 / 209）+ Semantic Scholar 3/3 <code>200</code>（406 / 211 / 155）+ Crossref 3/3 <code>200</code>（282 / 176 / 181）+ DOI 3/3；三篇均非 arXiv；PDF 未取（IEEE/De Gruyter 付费墙；贡献据摘要 + 公认表述，未逐字核原文，已标注）；3 条条目级查重 0 命中（switch-level / SUPREM / Fomenkov / LPP / process simulation 均 0）。</li>
   <li><b>B 轨核验（r396）</b>：OpenAlex 3/3 <code>200</code>（300 / 449 / 623）+ Crossref 3/3 <code>200</code>（232 / 334 / 525）+ Semantic Scholar 2/3 <code>200</code>（149 / 609；substrate coupling 的 DOI <code>404</code> ⇒ 记「未查」）+ DOI 3/3；三篇均非 arXiv；PDF 未取（IEEE 付费墙；贡献据 OpenAlex <code>abstract_inverted_index</code> 摘要 + 公认表述，未逐字核原文，已标注）；3 条条目级查重 0 命中（substrate coupling / low-power testing / Katti 均 0）。</li>
+  <li><b>B 轨核验（r397）</b>：OpenAlex 3/3 <code>200</code>（793 / 152 / 983）+ Semantic Scholar 3/3 <code>200</code>（776 / 145 / 949）+ Crossref 3/3 <code>200</code>（40(1):144–155 / 11(1):129–140 / 22(3):258–266）+ DOI 3/3；三篇均非 arXiv；PDF 未取（IEEE 付费墙；贡献据 OpenAlex <code>abstract_inverted_index</code> 摘要 + 公认表述，未逐字核原文，已标注）；3 条条目级查重 0 命中（mm-wave / pattern-dependent CMP / soft errors 均 0）。</li>
 <li><b>B 轨核验</b>：r391 = OpenAlex 3/3 <code>200</code> + Crossref 3/3 <code>200</code> + DOI 3/3；r392 = <b>OpenAlex 当日 <code>429</code>（日额度耗尽 ⇒ 记 infra）</b>，改用 <b>Semantic Scholar 3/3 <code>200</code> + Crossref 3/3 <code>200</code> + DOI 3/3</b>（被引口径：S2 311 / 402 / 1,408，Crossref 98 / 352 / 1,296；不写 OpenAlex 估算）；6 篇均非 arXiv；PDF 付费墙未取（贡献据摘要/题名 + 公认表述，未逐字核原文，已标注）。</li>
 </ul>
 
