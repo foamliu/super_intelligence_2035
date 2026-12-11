@@ -6341,6 +6341,19 @@ P=http://172.19.92.25:13128
 - **新建 5 脚本（500 版）**：① `launch_doubao_10x500.sh`（`IDS_FILE=verified_500_ids.txt`、`RUN_TAG=doubao10x500`、config hash manifest=`config_hash_doubao10x500.json`、policy 臂沿用 arm4-7 `CLINE_REQUIRED_PLUGINS` / arm8 无 policy——run_single.py 内部已正确，无需改）；② `eval_doubao_10x500.sh`；③ `gen_report_10way_doubao_pro_500.py`（`DENOM=500`/`RUN_TAG=doubao10x500`/`IDS_FILE=verified_500_ids.txt`，输出 `report_harness_10way_doubao_pro_500_zh.html` + `ablation_10way_doubao_pro_500_summary.json`，归档信息段改 NFS 落盘说明）；④ `policy_config_hash_500.py`；⑤ `canary_doubao_10x500.sh`。
 - **canary 结果（每臂 1 题 astropy__astropy-12907）**：✅ policy 臂 4-7 各 1 个 `policy_audit.ndjson`（`plugin.ready=1`、`deny=1`、`run_commands_allow=0`，均含 run_tag `doubao10x500`
 
+## 归档 2026-12-12 wake1511~1516（6 条空闲巡检，无新令，6×500 predict 运行中）
+
+> 以下 6 条均为「空闲巡检（无新 harness 令）」，仅 predict 进度计数与进程健康，均已闭环，正文以单行指针替代。
+
+- wake1516 01:40：done arm0-5=261/179/463/446/428/219（1996/3000），ERROR=0、429=0。+7。predict×6（run_verified_full×5 + run_qiming_predict×1，全 ppid=1，CPU 0.0–0.6%、RSS 28–45MB）+ gw_proxy×6 存活。arm2/3 近收口（463/446）；arm1（179）与 arm5（219）最慢。
+- wake1515 01:38：done=261/179/462/444/427/216（1989），ERROR=0、429=0。+14。同上。
+- wake1514 01:31：done=259/177/458/441/426/214（1975），ERROR=0、429=0。+25。同上。
+- wake1513 01:27：done=259/170/451/436/423/211（1950），ERROR=0。+11。同上。
+- wake1512 01:24：done=257/168/449/434/422/209（1939），ERROR=0。+14。同上。
+- wake1511 01:20：done=256/167/446/432/421/203（1925），ERROR=0。+11。git pull 后 fast-forward 1（designflow daily，非本线）。同上。
+
+（6 条均：inbox 最新 RUN_ID 366=posttrain 沙盒探测（非 harness 线，跳过）；RUN_ID 365 trace 核验已交付 DONE；WAITING:1（predict 运行中）。）
+
 ## 归档 2026-12-12 wake1502~1510（9 条空闲巡检，无新令，6×500 predict 运行中）
 
 > 以下 9 条均为「空闲巡检（无新 harness 令）」，仅 predict 进度计数与进程健康，均已闭环，正文以单行指针替代。
