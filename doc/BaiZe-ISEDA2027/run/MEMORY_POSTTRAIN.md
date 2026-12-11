@@ -5,25 +5,26 @@
 
 WAITING: 0
 
-> 🟡 **wake1527（2026-12-12 01:04 · heartbeat · survey2 #3 codegen 117/158 task dirs, 82 .py, 8 workers active (vLLM ~200 tok/s, 8 reqs), ETA ~02:30 · 🔴 sandbox .75 FULLY DOWN: all TCP ports closed (22/8664/8665/8653/8669/8668), SSH timeout from both .17 direct and via 36.15, ICMP from .17=0% loss but from 36.15=100% loss — services not running, cannot restart (no SSH access）**：
+> 🟡 **wake1528（2026-12-12 01:32 · heartbeat · survey2 #3 codegen 127/158 task dirs, 87 .py, 10 workers active, rate slowed (~1 .py/10min), ETA ~04:00 · 🔴 sandbox .75 still FULLY DOWN · Calculate bug diagnosed: `generations_file: ''` → `Path('')` → directory error in calculate_results.py:191; works fine when config properly patched (loop agent produced valid final_report.json at 01:28 showing 0/158 pass=all connection_error); bug is intermittent in orchestrator multi-round eval flow · config.yaml confirmed restored to original）**：
 > - **infra 部分**：RAG :9003 UP(404) / MCP :18888 UP(404) / vLLM :8097 serving minicpm5-2b(PID 1040012, GPU4 38823MB 100%util) ✅
-> - **🔴 sandbox .75 FULLY DOWN**：All TCP ports CLOSED from .17 direct (22/8664/8665/8653/8669/8668). SSH timeout to 10.129.32.75 from both .17 and via 36.15. ICMP: .17→.75=0% loss, 36.15→.75=100% loss. SSH tunnel PID 1501818 alive but forwarded connections fail. **eval 仍无法产出 pass/fail**. Infra — .75 needs service restart (cannot self-recover, no SSH access).
+> - **🔴 sandbox .75 FULLY DOWN**：All TCP ports CLOSED. SSH timeout. **eval 仍无法产出 pass/fail**. Infra — .75 needs service restart (cannot self-recover, no SSH access).
 > - **GPU**：GPU0-3=root SGLang(Qwen3.8-27B TP4 ~44GB/卡) / GPU4=vLLM minicpm5-2b(38823MB,100%util) / GPU5 空 / GPU6=vision(24395MB) / GPU7 空
-> - **survey2 进展**：orch PID 866249 running(~7h).
+> - **survey2 进展**：orch PID 866249 running(~7.5h).
 >   - **#1 Llama-3.2-3B** ✅ DONE — FATAL: no JSONL(hermes parser incompatible,0 .py). Summary saved(infra_fail).
->   - **#2 MiniCPM5-1B** ✅ DONE — 158 entries,6 .py(1B too small). eval fail(sandbox down). pass=N/A. V1+V2 PASS. Summary saved.
->   - **#3 MiniCPM5-2B** 🔄 RUNNING — codegen started 22:06, **117/158 task dirs, 82 .py files (8 workers active, ~2 .py/10min recent rate, last .py at 01:01)**. V1+V2 PASS. batch=2026_1211_220615. 41 tasks remaining. ETA ~02:30.
+>   - **#2 MiniCPM5-1B** ✅ DONE — 158 entries,6 .py(1B too small). eval fail(sandbox down). pass=N/A. V1+V2 PASS. Summary saved. **Loop agent ran calculate_results.py manually at 01:28 → final_report.json: 0/158 pass (all connection_error)**.
+>   - **#3 MiniCPM5-2B** 🔄 RUNNING — codegen started 22:06, **127/158 task dirs, 87 .py files (10 workers active, rate slowed to ~1 .py/10min, last .py at 01:31)**. V1+V2 PASS. batch=2026_1211_220615. 31 tasks remaining. ETA ~04:00.
 >   - **#4-9 待跑**(all models downloaded ✅): nemotron-3-nano-4b(--trust-remote-code,hermes) / granite-4.2-3b(granite4) / lfm2.5-8b-a1b(--trust-remote-code,lfm2) / lfm2.5-2.6b(--trust-remote-code,lfm2) / gemma-4-e2b(gemma4_engine) / qwen4-35b-a3b(SGLang,auto)
 >   - **所有9模型权重✅ confirmed** + **所有 parser✅ verified in vLLM venv**
-> - **eval watcher KILLED** (was redundant with orch's own eval step). **Re-eval script ready**: `baize_posttrain_survey2_reeval.sh` — run after sandbox .75 fully recovers to re-eval all models.
+> - **Calculate bug diagnosis**: `calculate_results.py:191` reads `paths_config['generations_file']`; if `''` → `Path('')` = `Path('.')` → resolves to project_root dir → `[Errno 21] Is a directory`. `run_eval.py:patch_config()` correctly sets the value (tested manually → valid final_report.json). Bug is intermittent in orchestrator's `run_eval.py` multi-round eval flow — likely config restore/patch timing between rounds. Config.yaml confirmed restored to original (`generations_file: ''`).
+> - **eval watcher KILLED**. **Re-eval script ready**: `baize_posttrain_survey2_reeval.sh` — run after sandbox .75 fully recovers to re-eval all models.
 > - **plan**: orch continues #3-9 codegen (sandbox-independent, eval will fail but summaries saved as infra_fail); .75 服务恢复后 run re-eval script
 > - **12-09 order 7 models all complete ✅**: survey1 (17 models, HTML report delivered)
 > - **GLM-5.2 reference done ✅**: rerun4=73.42%(116/158), user=83.3±3.1
 > - **pretrain**：iter~457k/700k, ETA≈2027-01-03
-> - **loop**：posttrain loop PID 495769 running
+> - **loop**：posttrain loop PID 495769 running; loop agent PID 1181155 running since 01:13
 > - **git**：origin/main=7c52d04ae4; HEAD aligned; will use worktree for push
 >
-> 📦 **wake1515-1526（2026-12-11 22:15-12-12 00:50 · heartbeat · superseded by wake1527）**→ same state, #3 progressed from 52→82 .py, sandbox down throughout.
+> 📦 **wake1515-1527（2026-12-11 22:15-12-12 01:04 · heartbeat · superseded by wake1528）**→ same state, #3 progressed from 52→87 .py, sandbox down throughout, Calculate bug diagnosed.
 
 > 📦 **wake1489-1502（2026-12-11 16:50-21:08 · heartbeat+survey2启动 · 均已被取代）**→ 要点：infra UP, survey1 闭合, survey2 启动, V1-V4 验证通过, git conflict resolved, all 9 weights confirmed.
 
