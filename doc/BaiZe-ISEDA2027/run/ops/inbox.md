@@ -1,4 +1,74 @@
 # OPS INBOX — 运维下发命令（外部运维编辑，中继只读）
+<!-- RUN_ID: 363 -->## RUN_ID 363 — 只读测 6×500 吞吐并直接算 ETA（每臂窗口法 + 全程均速法 + 总收口）
+
+> 用户令 2026-12-11 22:15「安排 harness 给个 ETA」。从 `.29` 执行；**只读**：不 kill、不重启、不改配置、不打断 predict。
+> 采样窗口 300 s。总收口 = **最慢臂**（6 臂并行，不是总计数线性外推）。结果由 relay 落 outbox，harness 下个 wake 抄进 MEMORY。
+
+```bash
+set -u
+h=$(hostname 2>/dev/null || echo '?')
+case "$h" in
+  *ap29*) ;;
+  *) echo "SKIP: 6x500 predict runs on .29 (host=$h)"; echo "=== DONE 363 | $(date '+%F %T') ==="; exit 0 ;;
+esac
+echo "[host] $h $(date '+%F %T')"
+R=/nas_train/app.e0031982/code/super_intelligence_2035
+[ -d "$R" ] || R=/nas_data/app.e0031982/code/super_intelligence_2035
+cd "$R" 2>/dev/null || { echo NO_REPO; echo "=== DONE 363 | $(date '+%F %T') ==="; exit 0; }
+D=doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full
+TAG=1211_doubao6x500
+cnt() {
+  for d in "$D"/predictions_ablate_*_"$TAG" "$D"/qiming_arm*_sessions_"$TAG"; do
+    [ -d "$d" ] || continue
+    b=$(basename "$d")
+    a=$(printf '%s' "$b" | sed -e 's/^predictions_ablate_//' -e 's/^qiming_arm//' -e "s/_sessions_$TAG\$//" -e "s/_$TAG\$//" -e 's/^arm//')
+    n=$(ls "$d"/*.json 2>/dev/null | wc -l)
+    printf '%s %s\n' "$a" "$n"
+  done | awk '{ c[$1]++; if ($2+0 > m[$1]) m[$1]=$2+0 }
+               END { for (k in c) { if (c[k]>1) printf "(warn: %d dirs for arm%s, using max)\n", c[k], k > "/dev/stderr"; print k, m[k] } }' \
+       | sort -n -k1,1
+}
+echo "== [1] t0 $(date '+%F %T') =="
+cnt | tee /tmp/eta363_t0.txt
+echo "== [2] sleep 300s =="
+sleep 300
+echo "== [3] t1 $(date '+%F %T') =="
+cnt | tee /tmp/eta363_t1.txt
+echo "== [4] predict procs + elapsed anchor =="
+pgrep -af 'run_verified_full\.py predict' 2>/dev/null | cut -c1-130
+E=$(for p in $(pgrep -f 'run_verified_full\.py predict'); do ps -o etimes= -p "$p" 2>/dev/null; done | tr -d ' ' | sort -n | tail -1)
+[ -z "${E:-}" ] && E=0
+echo "elapsed_anchor_s=$E ($(awk -v e="$E" 'BEGIN{printf "%.1f", e/60}') min)"
+echo "== [5] per-arm ETA (window 300s | all-time) =="
+awk -v E="$E" '
+NR==FNR { c0[$1]=$2; next }
+{ a=$1; c1=$2; d=c1-c0[a]; rem=500-c1;
+  w=(d>0)? rem*300/d : -1;
+  al=(E>0 && c1>0)? rem*E/c1 : -1;
+  printf "arm%s done=%d/500 delta=%d/300s win_rate=%.2f/min win_ETA_min=%d alltime_rate=%.2f/min alltime_ETA_min=%d\n", a, c1, d, d/5.0, w, (E>0? c1*60.0/E : 0), al
+}' /tmp/eta363_t0.txt /tmp/eta363_t1.txt
+echo "== [6] OVERALL (slowest arm governs) =="
+awk -v E="$E" '
+NR==FNR { c0[$1]=$2; next }
+{ a=$1; c1=$2; d=c1-c0[a]; rem=500-c1;
+  w=(d>0)? rem*300/d : 0;
+  al=(E>0 && c1>0)? rem*E/c1 : 0;
+  if (w>mw) {mw=w; mwa=a}
+  if (al>ma) {ma=al; maa=a}
+  tot+=c1 }
+END { printf "total=%d/3000 slowest_win_arm=%s win_ETA_min=%d slowest_alltime_arm=%s alltime_ETA_min=%d\n", tot, mwa, mw, maa, ma }' /tmp/eta363_t0.txt /tmp/eta363_t1.txt | tee /tmp/eta363_overall.txt
+MW=$(sed -n 's/.*win_ETA_min=\([0-9-]*\).*/\1/p' /tmp/eta363_overall.txt)
+MA=$(sed -n 's/.*alltime_ETA_min=\([0-9-]*\).*/\1/p' /tmp/eta363_overall.txt)
+[ "${MW:-0}" -gt 0 ] && echo "window_ETA_wallclock=$(date -d "+$MW minutes" '+%F %H:%M')"
+[ "${MA:-0}" -gt 0 ] && echo "alltime_ETA_wallclock=$(date -d "+$MA minutes" '+%F %H:%M')"
+echo "== [7] eval/report procs =="
+pgrep -af 'eval_doubao_6x500|gen_report_6way' 2>/dev/null | cut -c1-140
+echo "=== DONE 363 | $(date '+%F %T') ==="
+```
+
+---
+
+
 <!-- RUN_ID: 362 -->## RUN_ID 362 — 只读测吞吐：10×100 当前计数 + 120s 增量（用于 ETA）
 
 > 仅 .29；不改文件、不启停进程。
