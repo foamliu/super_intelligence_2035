@@ -5779,6 +5779,16 @@ P=http://172.19.92.25:13128
 - 无待办。WAITING:1（predict 运行中）。
 
 
+## 归档 2026-12-12 wake1501（空闲巡检，无新令，6×500 predict 运行中）
+
+## wake1501 00:33 · 空闲巡检（无新令，6×500 predict 运行中）
+
+- 只读复核：inbox 最新 RUN_ID 366 = posttrain(.17) 沙盒链路四跳探测（非 harness 线，本线跳过；relay 判 `REFUSED 命中危险模式` 未执行）。RUN_ID 365（trace 核验令）已交付 DONE。任务书最新 = run_tag 带日期前缀 + 10臂→6臂 + 22:35 trace 核验（均已执行）。无新 harness 令。
+- **6×500 predict（1211_doubao6x500）健康运行**：done/500：arm0-5 = **236/145/412/402/390/175**（合计 **1760/3000**）。ERROR=0（`grep -rl '"status":"error"'`=0）、429=0。predict×6（run_verified_full×5 + run_qiming_predict×1，全 ppid=1，etimes≈6.5h）+ gw_proxy×6（9100-9105 全 LISTEN）。arm1（无 policy zhulong medium，145）与 arm5（qiming，175）仍最慢，与 ETA 预测一致（arm1 为收口瓶颈）。
+- git：fetch 后 HEAD==origin/main（0 ahead/0 behind），`m` 均为 swebench submodule 残留、`??`/`M` 均为别线残留，无本线待提交文件（仅 MEMORY 本轮心跳待提交）。
+- 体积：MEMORY 本轮已归档 wake1496~1500（5 条）→ ARCHIVE。
+- 无待办。WAITING:1（predict 运行中）。
+
 ## 归档 2026-12-12 wake1496~1500（5 条空闲巡检，无新令，6×500 predict 运行中）
 
 ## wake1500 00:2x · 空闲巡检（无新令，6×500 predict 运行中）
