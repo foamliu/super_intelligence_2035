@@ -2,7 +2,9 @@ WAITING: 0 — **🟢 训练健康(step=452828·loss=1.539·grad=0.095·lr=0.001
 
 > MiniCPM5-2B 参照 L1 Avg=66.12% / L2 Avg=58.50%（llama.cpp, limit=100）
 
-> 📋 **心跳（17:10·12-11）· ✅ 训练健康·训练长跑中(PID2003902 torchrun alive·PID1987411 train.sh alive·.29 node_rank1 alive)·.12 8×95-100%/75GB(16GPU全活)·step~7.9s·0NaN·0Skip** · TB step=452828·loss=1.539(last5=[1.438,1.470,1.486,1.407,1.539]正常·avg20≈1.49)·grad=0.095(last5=[0.081,0.094,0.091,0.085,0.095]正常·avg20≈0.09)·lr=0.001·loss-scale=1.0 · L1 autoqueue(PID3110126 alive·450k DONE·sleeping→460k) · L2 autoqueue(PID2611414 alive·450k DONE·sleeping→460k) · MiniCPM5-2B 参照线 COMPLETE(L1=66.12%/L2=58.50%) · 报告已刷新(含410k-450k L1+L2+参照线) · **ckpt=452000(✅14:27)** · next ckpt=454000(ETA~19:15·~1172步×7.9s) · next eval=460k(ETA~09:00 12-12·~7172步×7.9s) · eval未拖训练(step=452828继续推进) · SVG✅·S2健康✅ · ETA~2027-01-03 · **下轮**:监控训练等454k ckpt→460k L1+L2 eval→关注L2 450k下降是否趋势or噪声
+> 📋 **心跳（16:24·12-11）· ✅ 训练健康·训练长跑中(PID2003902 torchrun alive·PID1987411 train.sh alive·.29 node_rank1 alive)·.12 8×100%/75GB(16GPU全活)·step~7.9s·0NaN·0Skip** · TB step=452863·loss=1.487(last5=[1.492,1.526,1.430,1.568,1.487]正常·avg20≈1.49)·grad=0.093(last5=[0.078,0.608,0.084,0.093,0.085]·spike@452861已恢复·avg20≈0.09)·lr=0.001·loss-scale=1.0 · L1 autoqueue(PID3110126 alive·450k DONE·sleeping→460k) · L2 autoqueue(PID2611414 alive·450k DONE·sleeping→460k) · MiniCPM5-2B 参照线 COMPLETE(L1=66.12%/L2=58.50%) · 报告已刷新(含410k-450k L1+L2+参照线) · **ckpt=452000(✅14:27)** · next ckpt=454000(ETA~19:15·~1137步×7.9s) · next eval=460k(ETA~09:00 12-12·~7137步×7.9s) · eval未拖训练(step=452863继续推进) · SVG✅·S2健康✅ · ETA~2027-01-03 · **下轮**:监控训练等454k ckpt→460k L1+L2 eval→关注L2 450k下降是否趋势or噪声
+
+> 📋 **心跳（17:10·12-11）· ✅ 训练健康 → 已归档
 
 > 📋 **心跳（16:30·12-11）· ✅ 训练健康 → 已归档
 
