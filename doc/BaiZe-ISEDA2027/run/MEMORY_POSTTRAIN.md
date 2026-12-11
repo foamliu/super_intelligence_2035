@@ -5,14 +5,16 @@
 
 WAITING: 0
 
-> 🟢 **wake1484（2026-12-11 16:10 · heartbeat · 全线 standby · 无新令）**：
+> 🟢 **wake1485（2026-12-11 16:30 · heartbeat · 全线 standby · 无新令）**：
 > - **infra 健康**：RAG :9003 UP(404) / MCP :18888 UP(404)
 > - **GPU**：GPU0-3=root SGLang ~44GB/卡 / GPU4-6 全空 / GPU7=vision(~5GB)
 > - **pretrain 现状**：step~452690/700k ETA≈2027-01-03（data heartbeat healthy）
 > - **全线 standby**：survey 17 模型闭合✅ / A0 5-run✅ / A1 5-run✅ / R0+R2 负结果✅ / P0-P3✅。**主线 SFT/RL 阻塞 pretrain ckpt**
-> - **git**：origin/main=c8fe40e3b0(data R23150) / 本线最后提交=0f2f188fb3(wake1483)
+> - **git**：origin/main=1164c518cd(zhulong wake#2600) / 本线最后提交=0f2f188fb3(wake1483)
 > - **ops inbox**：无 posttrain 新令（RUN_ID 360-362 均为 harness 线）
 > - **loop**：posttrain loop PID 495769 运行中
+
+> 📦 **wake1480-1484（2026-12-11 15:46-16:1x · heartbeat · 均已被取代）**→ 要点：infra UP, GPU4-6 全空, survey 闭合, standby。
 
 > 📦 **wake1480-1483（2026-12-11 15:46-16:2x · heartbeat · 均已被取代）**→ 要点：infra UP, GPU4-6 全空, survey 闭合, standby。
 
