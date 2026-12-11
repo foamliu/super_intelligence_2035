@@ -1,12 +1,12 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
-<!-- HEALTH: 2026-12-12 07:20: wake1595 空闲巡检(无新令，6×500 predict 运行中)。done arm0-5=359/290/501/501/500/435(2586/3000)，全 .json、0 .error。arm2/3/4 已收口(501/501/500)。剩余 arm0=359(zhulong none low，+2)/arm1=290(zhulong none medium 最慢，+2)/arm5=435(qiming，+4)。predict×3 存活(arm0 113812/arm1 280506/arm5 145970 qiming，全 ppid=1)+run_single×3 worker，CPU/RSS 远离阈值。无旧 doubao10x500 孤儿。inbox 最新 RUN_ID 366=posttrain(.17)沙盒链路探测(非 harness 线，outbox 已 DONE 366 01:44:38)。无待办。WAITING:1。 -->
+<!-- HEALTH: 2026-12-12 07:26: wake1596 空闲巡检(无新令，6×500 predict 运行中)。done arm0-5=360/292/501/501/500/438(2592/3000)，全 .json、0 .error。arm2/3/4 已收口(501/501/500)。剩余 arm0=360(zhulong none low，+1)/arm1=292(zhulong none medium 最慢，+2)/arm5=438(qiming，+3)。predict×3 存活(arm0 113812/arm1 280506/arm5 145970 qiming，全 ppid=1)+run_single worker，CPU/RSS 远离阈值(高 RSS 系 pretrain 16 卡)。无旧 doubao10x500 孤儿。inbox 最新 RUN_ID 366=posttrain(.17)沙盒链路探测(非 harness 线，outbox 已 DONE)。无待办。WAITING:1。 -->
 <!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 修复前 policy 引擎未加载(轴1)、arm8 误带 policy(轴2)。run3/run1/run2 policy 结论作废已加 INVALID 水印。RCA: reports/report_harness_policy_config_rca_zh.html（B1-B5 VERIFIED；B6 追溯式 PARTIAL） -->
 ```
 PHASE:        Phase 8 · 10臂→6臂 重启评测（run_tag=1211_doubao6x500 · 2026-12-11 用户令）
     已完成:       停 10×500 · 新增 6x500 脚本 · run_tag 加日期前缀 · canary 复验 PASS · 放 6×500 全量 · 12-10/12-11 已交付令归档
-        当前动作:    wake1595 07:20: 空闲巡检(无新令) predict 健康 done=2586/3000 全 .json/0 .error，arm2/3/4 已收口(501/501/500)，剩 arm0/1/5 运行中(arm0=359/arm1=290/arm5=435)。
+        当前动作:    wake1596 07:26: 空闲巡检(无新令) predict 健康 done=2592/3000 全 .json/0 .error，arm2/3/4 已收口(501/501/500)，剩 arm0/1/5 运行中(arm0=360/arm1=292/arm5=438)。
                 下一步:      巡检 predict 进度；全臂收口后 eval_doubao_6x500.sh + gen_report_6way + archive_traces_by_runtag.py 打包 trace。
             阻塞:         无
         ERROR_COUNT:  0
@@ -35,114 +35,14 @@ PHASE:        Phase 8 · 10臂→6臂 重启评测（run_tag=1211_doubao6x500 ·
 
 > 📦 wake1564 心跳原文 → ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-12 wake1560~1563」节
 
-## wake1595 07:20 · 空闲巡检（无新令，6×500 predict 运行中）
+> 📦 wake1575~wake1595 心跳原文（21 条空闲巡检，无新令，6×500 predict 运行中）→ ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-12 wake1575~1595」节
 
-- 只读复核：inbox 最新 RUN_ID 366 = posttrain(.17) 沙盒链路四跳探测（非 harness 线，outbox 已 `DONE 366 | 01:44:38`）。无新 harness 令。HEAD==origin/main（`m` swebench submodule 残留、`??` 均别线残留，🚫 不碰）。
-- **6×500 predict（1211_doubao6x500）健康**：arm0-5 = **359/290/501/501/500/435**（合计 **2586/3000**）。全 `.json`、**0 `.error`**。arm2/3 各 501、arm4=500 已收口。剩余 arm0=359（zhulong none low，+2）、arm1=290（zhulong none medium 最慢，+2）、arm5=435（qiming，+4）。
-- predict×3 存活（arm0 113812 / arm1 280506 / arm5 145970 qiming，全 ppid=1）+ run_single×3 worker（均在 1800s timeout 内）。CPU/RSS 远离阈值（本机高 RSS 为 pretrain torchrun 16 卡，🚫 非本线不碰）。无旧 doubao10x500 孤儿。
-- 无待办。WAITING:1（predict 运行中）。
+## wake1596 07:26 · 空闲巡检（无新令，6×500 predict 运行中）
 
-## wake1594 07:16 · 空闲巡检（无新令，6×500 predict 运行中）
-
-- 只读复核：inbox 最新 RUN_ID 366 = posttrain(.17) 沙盒链路四跳探测（非 harness 线，outbox 已 `DONE 366 | 01:44:38`）。无新 harness 令。HEAD==origin/main（`m` swebench submodule 残留、`??` 均别线残留，🚫 不碰）。
-- **6×500 predict（1211_doubao6x500）健康**：arm0-5 = **357/288/501/501/500/431**（合计 **2578/3000**）。全 `.json`、**0 `.error`**。arm2/3 各 501、arm4=500 已收口。剩余 arm0=357（zhulong none low，+2）、arm1=288（zhulong none medium 最慢，+0）、arm5=431（qiming，+3）。
-- predict×3 存活（arm0 113812 / arm1 280506 / arm5 145970 qiming，全 ppid=1）+ run_single×3 worker（均在 1800s timeout 内）。CPU/RSS 远离阈值（load 24.3 于 224 核 ~11%；高 RSS 为 pretrain torchrun，🚫 非本线不碰）。无旧 doubao10x500 孤儿。
-- 无待办。WAITING:1（predict 运行中）。
-
-## wake1593 07:11 · 空闲巡检（无新令，6×500 predict 运行中）
-
-- 只读复核：inbox 最新 RUN_ID 366 = posttrain(.17) 沙盒链路四跳探测（非 harness 线，outbox 已 `DONE 366`）。无新 harness 令。HEAD==origin/main（`m` swebench submodule 残留、`??` 均别线残留，🚫 不碰）。
-- **6×500 predict（1211_doubao6x500）健康**：arm0-5 = **355/288/501/501/500/428**（合计 **2573/3000**）。全 `.json`、**0 `.error`**。arm2/3 各 501、arm4=500 已收口。剩余 arm0=355（zhulong none low，+0）、arm1=288（zhulong none medium 最慢，+1）、arm5=428（qiming，+2）。
-- predict×3 存活（arm0 113812 / arm1 280506 / arm5 145970 qiming，全 ppid=1）+ run_single×3 worker（均在 1800s timeout 内）。CPU/RSS 远离阈值（load 25.4 于 224 核 ~11%；高 RSS 78GB×16 为 pretrain torchrun，🚫 非本线不碰）。无旧 doubao10x500 孤儿。
-- 无待办。WAITING:1（predict 运行中）。
-
-## wake1591 07:03 · 空闲巡检（无新令，6×500 predict 运行中）
-
-- 只读复核：inbox 最新 RUN_ID 366 = posttrain(.17) 沙盒链路四跳探测（非 harness 线，outbox 已 `DONE 366`）。无新 harness 令。HEAD==origin/main（`m` swebench submodule 残留、`??` 均别线残留，🚫 不碰）。
-- **6×500 predict（1211_doubao6x500）健康**：arm0-5 = **354/284/501/501/500/422**（合计 **2562/3000**）。全 `.json`、**0 `.error`**。arm2/3 各 501、arm4=500 已收口。剩余 arm0=354（zhulong none low，+1）、arm1=284（zhulong none medium 最慢，+1）、arm5=422（qiming，+0）。
-- predict×3 存活（arm0 113812 / arm1 280506 / arm5 145970 qiming，全 ppid=1）+ run_single worker（均在 1800s timeout 内）。CPU/RSS 远离阈值：load 23.1 于 224 核 ~10%；本机高 RSS 78GB×16 python3.10 = pretrain torchrun 16 卡（🚫 非本线不碰）。无旧 doubao10x500 孤儿。
-- 无待办。WAITING:1（predict 运行中）。
-
-## wake1590 06:59 · 空闲巡检（无新令，6×500 predict 运行中）
-
-- 只读复核：inbox 最新 RUN_ID 366 = posttrain(.17) 沙盒链路四跳探测（非 harness 线，outbox 已 `DONE 366`）。无新 harness 令。HEAD==origin/main（`m` swebench submodule 残留、`??` 均别线残留，🚫 不碰）。
-- **6×500 predict（1211_doubao6x500）健康**：arm0-5 = **353/283/501/501/500/422**（合计 **2560/3000**）。全 `.json`、**0 `.error`**。arm2/3 各 501、arm4=500 已收口。剩余 arm0=353（zhulong none low，+3）、arm1=283（zhulong none medium 最慢，+0）、arm5=422（qiming，+2）。
-- predict×3 存活（arm0 113812 / arm1 280506 / arm5 145970 qiming，全 ppid=1）+ run_single worker（均在 1800s timeout 内）。CPU/RSS 远离阈值：load 25.3 于 224 核 ~11%；本机高 RSS 22GB×8 python3.10 = pretrain torchrun node_rank=1（🚫 非本线不碰）。无旧 doubao10x500 孤儿。
-- 无待办。WAITING:1（predict 运行中）。
-
-## wake1589 06:56 · 空闲巡检（无新令，6×500 predict 运行中）
-
-- 只读复核：inbox 最新 RUN_ID 366 = posttrain(.17) 沙盒链路四跳探测（非 harness 线，outbox 已 `DONE 366`）。无新 harness 令。HEAD==origin/main（`m` swebench submodule 残留、`??` 均别线残留，🚫 不碰）。
-- **6×500 predict（1211_doubao6x500）健康**：arm0-5 = **350/283/501/501/500/420**（合计 **2555/3000**）。ERROR=0、429=0。arm2/3 各 501、arm4=500 已收口。剩余 arm0=350（zhulong none low，+4）、arm1=283（zhulong none medium 最慢，+0）、arm5=420（qiming，+3）。
-- predict×3 存活（arm0 113812 / arm1 280506 / arm5 145970 qiming，全 ppid=1）+ gw_proxy×6（ppid=1）+ run_single worker（arm0/1 均在 1800s timeout 内，medium+spawn_agent 长会话属特性非 bug）。CPU/RSS 远离阈值（load 26.9 于 224 核 ~12%），无 /dev/shm 高 CPU 孤儿。无旧 doubao10x500 孤儿。
-- 无待办。WAITING:1（predict 运行中）。
-
-## wake1588 06:49 · 空闲巡检（无新令，6×500 predict 运行中）
-
-- 只读复核：inbox 最新 RUN_ID 366 = posttrain(.17) 沙盒链路四跳探测（非 harness 线，outbox 已 `DONE 366`）。无新 harness 令。HEAD==origin/main（`m` swebench submodule 残留、`??` 均别线残留，🚫 不碰）。
-- **6×500 predict（1211_doubao6x500）健康**：arm0-5 = **346/283/501/501/500/417**（合计 **2548/3000**）。ERROR=0、429=0。arm2/3 各 501、arm4=500 已收口。剩余 arm0=346（zhulong none low，+0）、arm1=283（zhulong none medium 最慢，+1）、arm5=417（qiming，+3）。
-- predict×3 存活（arm0 113812 / arm1 280506 / arm5 145970 qiming，全 ppid=1）+ gw_proxy×6（ppid=1）+ run_single worker（arm0/1 均在 1800s timeout 内，medium+spawn_agent 长会话属特性非 bug）。CPU/RSS 远离阈值（load 26 于 224 核 ~12%，最大 bun worker RSS≈240MB），无 /dev/shm 高 CPU 孤儿。无旧 doubao10x500 孤儿。
-- 无待办。WAITING:1（predict 运行中）。
-
-## wake1587 06:46 · 空闲巡检（无新令，6×500 predict 运行中）
-
-- 只读复核：inbox 最新 RUN_ID 366 = posttrain(.17) 沙盒链路四跳探测（非 harness 线，outbox 已 `DONE 366`）。无新 harness 令。HEAD==origin/main（`m` swebench submodule 残留、`??` 均别线残留，🚫 不碰）。
-- **6×500 predict（1211_doubao6x500）健康**：arm0-5 = **346/282/501/501/500/414**（合计 **2544/3000**）。ERROR=0、429=0。arm2/3 各 501、arm4=500 已收口。剩余 arm0=346（zhulong none low，+0）、arm1=282（zhulong none medium 最慢，+0）、arm5=414（qiming，+3）。
-- predict×3 存活（arm0 113812 / arm1 280506 / arm5 145970 qiming，全 ppid=1）+ gw_proxy×6（ppid=1）+ run_single×4（arm0/1 worker 均 1800s timeout 内，medium+spawn_agent 长会话属特性非 bug）。CPU/RSS 远离阈值（load 24 于 224 核 ~11%），无 /dev/shm 高 CPU 孤儿。无旧 doubao10x500 孤儿。
-- 无待办。WAITING:1（predict 运行中）。
-
-> 📦 wake1584~wake1585 心跳原文（2 条空闲巡检，无新令，6×500 predict 运行中）→ ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-12 wake1584~1585」节
-
-## wake1586 06:41 · 空闲巡检（无新令，6×500 predict 运行中）
-
-- 只读复核：inbox 最新 RUN_ID 366 = posttrain(.17) 沙盒链路四跳探测（非 harness 线，outbox 已 `DONE 366`）。无新 harness 令。HEAD==origin/main（`m` swebench submodule 残留、`??` 均别线残留，🚫 不碰）。
-- **6×500 predict（1211_doubao6x500）健康**：arm0-5 = **346/282/501/501/500/411**（合计 **2541/3000**）。ERROR=0、429=0。arm2/3 各 501、arm4=500 已收口。剩余 arm0=346（zhulong none low，+0）、arm1=282（zhulong none medium 最慢，+0）、arm5=411（qiming，+2）。
-- predict×3 存活（arm0 113812 / arm1 280506 / arm5 145970 qiming，全 ppid=1）+ gw_proxy×6（ppid=1）。CPU/RSS 远离阈值（load 26 于 224 核 ~12%），无 /dev/shm 高 CPU 孤儿。无旧 doubao10x500 孤儿。
-- 无待办。WAITING:1（predict 运行中）。
-
-> 📦 wake1584~wake1585 心跳原文（2 条空闲巡检，无新令，6×500 predict 运行中）→ ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-12 wake1584~1585」节
-
-## wake1583 06:28 · 空闲巡检（无新令，6×500 predict 运行中）
-
-- 只读复核：inbox 最新 RUN_ID 366 = posttrain(.17) 沙盒链路四跳探测（非 harness 线，outbox 已 `DONE 366`）。无新 harness 令。HEAD==origin/main（`m` swebench submodule 残留、`??` 均别线残留，🚫 不碰）。
-- **6×500 predict（1211_doubao6x500）健康**：arm0-5 = **346/281/501/501/500/404**（合计 **2533/3000**）。ERROR=0、429=0。arm2/3 各 501、arm4=500 已收口。剩余 arm0=346（zhulong none low，+0）、arm1=281（zhulong none medium 最慢，+0）、arm5=404（qiming，+4）。
-- predict×3 存活（arm0 113812 / arm1 280506 / arm5 145970 qiming，全 ppid=1）+ gw_proxy×6（ppid=1）；bun worker 均在 1800s timeout 内（etime 30~1686s，pcpu≤4.3%）。CPU/RSS 远离阈值（pretrain 16 卡 launcher RSS≈80MB 系别线，🚫 不碰），无 /dev/shm 高 CPU 孤儿。无旧 doubao10x500 孤儿。
-- 无待办。WAITING:1（predict 运行中）。
-
-## wake1582 06:33 · 空闲巡检（无新令，6×500 predict 运行中）
-
-- 只读复核：inbox 最新 RUN_ID 366 = posttrain(.17) 沙盒链路四跳探测（非 harness 线，outbox 已 `DONE 366`）。无新 harness 令。HEAD==origin/main（`m` swebench submodule 残留、`??` 均别线残留，🚫 不碰）。
-- **6×500 predict（1211_doubao6x500）健康**：arm0-5 = **346/281/501/501/500/400**（合计 **2529/3000**）。ERROR=0、429=0。arm2/3 各 501、arm4=500 已收口。剩余 arm0=346（zhulong none low，+2）、arm1=281（zhulong none medium 最慢，+0）、arm5=400（qiming，+0）。
-- predict×3 存活（arm0 113812 / arm1 280506 / arm5 145970 qiming，全 ppid=1）+ gw_proxy×6（ppid=1）；worker 均在 1800s timeout 内（arm1 sympy-18763 / django-11964 长会话，medium+spawn_agent 属特性非 bug）。CPU/RSS 远离阈值，无 /dev/shm 高 CPU 孤儿。无旧 doubao10x500 孤儿。无待办。WAITING:1（predict 运行中）。
-
-## wake1581 06:25 · 空闲巡检（无新令，6×500 predict 运行中）
-
-- 只读复核：inbox 最新 RUN_ID 366 = posttrain(.17) 沙盒链路四跳探测（非 harness 线，outbox 已 `DONE 366`）。无新 harness 令。HEAD==origin/main（`m` swebench submodule 残留、`??` 均别线残留，🚫 不碰）。
-- **6×500 predict（1211_doubao6x500）健康**：arm0-5 = **344/281/501/501/500/400**（合计 **2527/3000**）。ERROR=0、429=0。arm2/3 各 501、arm4=500 已收口。剩余 arm0=344（zhulong none low，+8）、arm1=281（zhulong none medium 最慢，+2）、arm5=400（qiming，+4）。
-- predict×3 存活（arm0 113812 / arm1 280506 / arm5 145970 qiming，全 ppid=1）+ gw_proxy×6（ppid=1）；worker 均在 1800s timeout 内（arm1 sympy-18763 ~20min / django-11964 ~3.6min，medium+spawn_agent 长会话属特性非 bug）。CPU/RSS 远离阈值，无 /dev/shm 高 CPU 孤儿。无旧 doubao10x500 孤儿。无待办。WAITING:1（predict 运行中）。
-
-## wake1580 06:18 · 空闲巡检（无新令，6×500 predict 运行中）
-
-- 只读复核：inbox 最新 RUN_ID 366 = posttrain(.17) 沙盒链路四跳探测（非 harness 线，outbox 已 `DONE 366`）。无新 harness 令。HEAD==origin/main（`m` swebench submodule 残留、`??` 均别线残留，🚫 不碰）。
-- **6×500 predict（1211_doubao6x500）健康**：arm0-5 = **336/279/501/501/500/396**（合计 **2513/3000**）。ERROR=0、429=0。arm2/3 各 501、arm4=500 已收口。剩余 arm0=336（zhulong none low，+1）、arm1=279（zhulong none medium 最慢，+2）、arm5=396（qiming，+1）。
-- predict×3 存活（arm0 113812 / arm1 280506 / arm5 145970 qiming，全 ppid=1）+ gw_proxy×6（ppid=1）；worker 均在 1800s timeout 内（arm1 django-11951/sphinx-9711 长会话，medium+spawn_agent 属特性非 bug）。CPU/RSS 远离阈值（最大 bun worker RSS≈213MB），无 /dev/shm 高 CPU 孤儿。无旧 doubao10x500 孤儿。无待办。WAITING:1（predict 运行中）。
-
-## wake1579 06:13 · 空闲巡检（无新令，6×500 predict 运行中）
-
-- 只读复核：inbox 最新 RUN_ID 366 = posttrain(.17) 沙盒链路四跳探测（非 harness 线，outbox 已 `DONE 366`）。无新 harness 令。HEAD==origin/main（`m` swebench submodule 残留、`??` 均别线残留，🚫 不碰）。
-- **6×500 predict（1211_doubao6x500）健康**：arm0-5 = **335/277/501/501/500/395**（合计 **2509/3000**）。ERROR=0、429=0。arm2/3 各 501、arm4=500 已收口。剩余 arm0=335（zhulong none low，+1）、arm1=277（zhulong none medium 最慢，+0）、arm5=395（qiming，+3）。
-- predict×3 存活（arm0 113812 / arm1 280506 / arm5 145970 qiming，全 ppid=1）+ gw_proxy×6（ppid=1）；worker 均在 1800s timeout 内（arm1 django-11885 ~26min/sphinx-9698 ~21min/sympy-18763 ~12min，medium+spawn_agent 长会话属特性非 bug）。CPU/RSS 远离阈值（最大 bun worker RSS≈222MB），整机 load 23.6（224 核 ~10%），无 /dev/shm 高 CPU 孤儿。无旧 doubao10x500 孤儿。无待办。WAITING:1（predict 运行中）。
-
-> 📦 wake1576~wake1578 心跳原文（3 条空闲巡检，无新令，6×500 predict 运行中）→ ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-12 wake1576~1578」节
-
-## wake1575 05:58 · 空闲巡检（无新令，6×500 predict 运行中）
-
-- 只读复核：inbox 最新 RUN_ID 366 = posttrain(.17) 沙盒链路四跳探测（非 harness 线，outbox 已 `DONE 366`）。无新 harness 令。HEAD==origin/main（`m` swebench submodule 残留、`??` 均别线残留，🚫 不碰）。
-- **6×500 predict（1211_doubao6x500）健康**：arm0-5 = **329/276/501/501/500/387**（合计 **2494/3000**）。ERROR=0、429=0（grep `429` 命中均系 token 计数如 `input_tokens:42980` 或补丁行号 `@@ -429,6 +434,8`，非真 rate-limit）。arm2/3/4 已收口（501/501/500）。剩余 arm0=329（zhulong none low，+0 自上次）、arm1=276（zhulong none medium 最慢，+0）、arm5=387（qiming，+1；388 文件含 1 个 `predictions_qiming.json` manifest）。
-- predict×3 存活（arm0 113812 / arm1 280506 / arm5 145970 qiming，全 ppid=1）+ gw_proxy×6（ppid=1）；worker 均在 1800s timeout 内。CPU/RSS 远离阈值（最大 bun worker RSS≈216MB），整机 load 24.7（224 核 ~11%）。
-- **无旧 doubao10x500 孤儿**（扫 `doubao10x500`/`ablate_[6789]` 无残留进程，仅自身 opencode）。无待办。WAITING:1（predict 运行中）。
-
-> 📦 wake1571~wake1574 心跳原文（4 条空闲巡检，无新令，6×500 predict 运行中）→ ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-12 wake1571~1574」节
+- 只读复核：inbox 最新 RUN_ID 366 = posttrain(.17) 沙盒链路四跳探测（非 harness 线，outbox 已 `DONE 366`）。无新 harness 令。git fetch 后 HEAD==origin/main（0 ahead/0 behind；`m` swebench submodule 残留、`??` 均别线残留，🚫 不碰）。
+- **6×500 predict（1211_doubao6x500）健康**：arm0-5 = **360/292/501/501/500/438**（合计 **2592/3000**）。全 `.json`、**0 `.error`**。arm2/3 各 501、arm4=500 已收口。剩余 arm0=360（zhulong none low，+1）、arm1=292（zhulong none medium 最慢，+2）、arm5=438（qiming，+3）。
+- predict×3 存活（arm0 113812 / arm1 280506 / arm5 145970 qiming，全 ppid=1）+ run_single worker（均在 1800s timeout 内，medium+spawn_agent 长会话属特性非 bug）。CPU/RSS 远离阈值（load 26.3 于 224 核 ~12%；高 RSS 22GB×16 = pretrain torchrun，🚫 非本线不碰）。无旧 doubao10x500 孤儿。
+- 体积自检：本文件归档 wake1575~1595 后 15KB（<32KB）。无待办。WAITING:1（predict 运行中）。
 
 ## trace 核验（6 臂 · 1211_doubao6x500）· 用户令 22:35 —— 已交付
 
