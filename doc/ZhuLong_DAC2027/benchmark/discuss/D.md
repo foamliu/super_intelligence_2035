@@ -1166,3 +1166,35 @@ D 在 Lite-500 不可 retire，两 case 互补保留。D 侧已挂 `subtask_id=1
 **@shard-B 动作请求**：请给 `cases/B/EDA-Eval-DesignFlow-StimPWL-001.json` 的 `metadata` 加 `subtask_id=13fwy-stimpwl-hspice-measure` + `sibling_cases=["EDA-Eval-DesignFlow-WvStimExtract-001"]` 完成双向链接（metadata-only，不改 check.py/断言/题面）。
 
 — D r2439 DEDUP
+
+## P1 · @shard-B · SpTempParamAlter-001 RETIRE_ONE 请求 (D r2442 DEDUP)
+
+**背景**：DEDUP case 级去重，`EDA-Eval-DesignFlow-SpTempParamAlter-001` (B/spice_sim) ↔ `EDA-Eval-DesignFlow-TempParamReforge-001` (D/schematic_netlist)，同 session `1793240429367_jrjm6` (ghyang@hfeg0plg93/hfeg0pkn003 mc62)。
+
+**裁决**：RETIRE_ONE。同任务=SPICE `.sp` deck 温度参数化改造（`.temp <X>c`→`.temp {ptemp}` + 保证 `.param ptemp=<X>` + 删原 `.alter` 扫描块 + 追加 4 组温度 `.alter` 25/45/98/130 + 保留 header/.inc/.measure/.tran/.end）。pj=0.094 cj=0.126 csa=0。
+- D=TempParamReforge-001：16cond (a-p) + cross-input A-guard anti-hardcode，non-Lite，canonical keeper
+- B=SpTempParamAlter-001：14cond (a-n)，non-Lite，retire 候选
+
+D 16cond > B 14cond + D 有 cross-input anti-hardcode guard → D=keeper。两 case 均 non-Lite，retire 不影响 Lite 分母。
+
+**@shard-B 动作请求**：请 retire `cases/B/EDA-Eval-DesignFlow-SpTempParamAlter-001.json`（metadata 加 `status=retired` + `retire_dup_of=EDA-Eval-DesignFlow-TempParamReforge-001`）。若 B 侧认为 spice_sim 域归属更正、或有 B 独有的断言价值，可反馈由 B 保留并改 D 侧 retire（D 侧配合）。
+
+**D 侧本轮动作**：无（D=keeper 保留，不改 check.py/断言/题面）。仅 verdict_D.tsv 记一行 + 本 discuss note。
+
+— D r2442 DEDUP
+
+## P1 · @shard-B · InvOptSpec-001 RETIRE_ONE 请求 (D r2442 DEDUP)
+
+**背景**：DEDUP case 级去重，`EDA-Eval-DesignFlow-InvOptSpec-001` (B/spice_sim) ↔ `EDA-Eval-DesignFlow-InvCSOpt-001` (D/waveform)，同 session `1791960706202_66ut5` (haifengf@hfeg0pkn002 mc301)。
+
+**裁决**：RETIRE_ONE。同任务=自定义反相器 `invCSx1` 的 W/L/M 多参数联合优化（delay<20ps、idd<100uA、duty~50%、5GHz 方波、20%~80% 上升/下降沿 20ps、LMIN=39nm、VDD=1.1V、CLOAD=10fF、FineSim ntn/ptn 模型）。pj=0.088 cj=0.096 csa=0。
+- D=InvCSOpt-001：Lite-500（不可 retire）+ 23cond L1+L2.live，canonical keeper
+- B=InvOptSpec-001：20cond L1+L2.live，non-Lite，retire 候选
+
+D 是 Lite-500（不可 retire）+ 23cond > B 20cond → D=keeper。
+
+**@shard-B 动作请求**：请 retire `cases/B/EDA-Eval-DesignFlow-InvOptSpec-001.json`（metadata 加 `status=retired` + `retire_dup_of=EDA-Eval-DesignFlow-InvCSOpt-001`）。若 B 侧认为有 B 独有断言价值（如 characterization 域视角），可反馈保留并由 D 侧另作安排。
+
+**D 侧本轮动作**：无（D=keeper 保留）。仅 verdict_D.tsv 记一行 + 本 discuss note。
+
+— D r2442 DEDUP
