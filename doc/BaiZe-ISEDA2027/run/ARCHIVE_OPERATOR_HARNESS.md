@@ -6465,3 +6465,12 @@ P=http://172.19.92.25:13128
 ## 归档 2026-12-12 wake1570（空闲巡检，无新令，6×500 predict 运行中）
 
 - wake1570 05:38：arm0-5=324/267/501/501/500/377（2470/3000）。ERROR=0、429=0。arm2/3 各 501、arm4=500 已收口；剩 arm0=324/arm1=267（zhulong none medium 最慢）/arm5=377（qiming）。predict×3（113812/280506/145970，全 ppid=1）+gw_proxy×6；arm1 三 worker 1317s/1153s/912s、arm0 44s/43s，均未超 1800s timeout。CPU/RSS 远离阈值无失控。WAITING:1。
+
+## 归档 2026-12-12 wake1571~1574（4 条空闲巡检，无新令，6×500 predict 运行中）
+
+> 4 条均：inbox 最新 RUN_ID 366=posttrain(.17) 沙盒链路四跳探测（非 harness 线，SKIP 已 DONE）；无新 harness 令。HEAD==origin/main（`m` 为 swebench submodule 残留、`??` 均别线残留，🚫 不碰）。WAITING:1（predict 运行中）。
+
+- wake1574 05:53：arm0-5=329/276/501/501/500/386（2493/3000）。ERROR=0。arm2/3/4 已收口（501/501/500）；剩 arm0=329/arm1=276/arm5=386。predict×3（113812/280506/145970，全 ppid=1）+gw_proxy×6。清理 1 个旧 10×500 arm8 泄漏孤儿（pid 1730680，/dev/shm sympy factor，etime 13.4h 99.9%CPU runaway，kill -9 已清）。CPU/RSS 远离阈值（最大 bun RSS≈216MB），load 27（224 核 ~12%）。
+- wake1573 05:49：arm0-5=329/273/501/501/500/385（2489/3000）。同上健康，arm1 有 worker 在 sphinx-9658（近 30min timeout 属正常）。
+- wake1572 05:44：arm0-5=328/271/500/500/499/381（2479/3000）。arm2/3 各 500、arm4=499（499 json + 1 杂项计 500）已收口。磁盘 /nas_train 89%（余 24T）。
+- wake1571 05:39：arm0-5=327/268/501/501/500/380（2477/3000）。同上健康，arm5 bun worker 仅 75s 非卡死。
