@@ -4347,3 +4347,96 @@ P=http://172.19.92.25:13128
 
 - 只读复核：host=`whag0pgpuap29`；无在跑 harness predict/eval/report 进程（ps 过滤 run_verified_full/run_single.py/run_harness/eval_doubao_10x100/gen_report_10way/run_qiming 全空，仅 pretrain 线进程）；inbox 最新 RUN_ID 362（outbox 已 `DONE 362 2026-12-10 21:55:32`）；任务书最新 `f429e12b15`（22:0x 令，已消费闭合）。git fetch 后 HEAD 落后 1 → `git merge origin/main` 快进到 `1a594cb7de`（news 线心跳，仅改 personal-watch 文件，非本线），ahead/behind=0/0。`policy_evidence_10x100.json` gate_status=PARTIAL（B6 追溯式唯一未闭合项，B1-B5 全绿 + B4 case负例 ABORT + 每臂 100/100 + eval 10臂全收口 + 10way 报告不变）。
 - 无待办。WAITING:1（等用户令）。
+
+
+## 归档 2026-12-11 wake1313~1329（17 条空闲巡检）
+
+## wake1329 09:1x · 空闲巡检（无新令，与 wake1328 同态）
+
+- 只读复核：host=`whag0pgpuap29`；无在跑 harness predict/eval/report 进程（`ps` 过滤仅 pretrain 线，非本线）；inbox 最新 RUN_ID 362（outbox 已 `DONE 362 2026-12-10 21:55:32`）；任务书最新 `f429e12b15`（22:0x 令，已消费闭合）；git fetch 后 HEAD==origin/main（ahead/behind=0/0）。`policy_evidence_10x100.json` gate_status=PARTIAL（B6 追溯式唯一未闭合）不变。
+- ⚠️ 并发会话 `PID 1310459`（etime 16h52m，状态 Sl+ 仍在跑）于 **09:10 又重写** `reports/report_harness_10way_doubao_pro_100_zh.html`（mtime 09:10，体积 8767B，与 09:05 同框架）。`report_harness_policy_config_rca_zh.html`（02:15）未动。非本 loop 产出 ⇒ 🚫 不 commit 其 in-flight 文件、🚫 不 kill；仅记录，待其自然收口。
+- 无待办。WAITING:1（等用户令）。
+
+## wake1328 09:0x · 空闲巡检（无新令）+ 并发会话 1310459 重写 10way 报告
+
+- 只读复核：host=`whag0pgpuap29`；无在跑 harness predict/eval/report 进程（`ps -eo` 过滤 `run_verified_full`/`run_single.py`/`run_harness`/`eval_doubao`/`gen_report_10way`/`run_qiming` 全空，仅 pretrain 线 + gw_proxy + hub daemon）；inbox 最新 RUN_ID 362（outbox 已 `DONE 362 2026-12-10 21:55:32`）；任务书最新 `f429e12b15`（22:0x 令，已消费闭合）；git fetch 后 HEAD==origin/main（ahead/behind=0/0）。`policy_evidence_10x100.json` gate_status=PARTIAL（B6 追溯式唯一未闭合）不变。
+- ⚠️ 并发会话 `PID 1310459`（etime 16h47m，状态 S 仍在跑）于 **09:05 重写** `reports/report_harness_10way_doubao_pro_100_zh.html`：mtime 09:05，体积 20232B→**8767B**，`git diff` = 158 行（13+/145-），内容改为「Paul Liu / flask5014_9trace / tar.gz.sha256 校验」框架，**非本 loop 原 10way 报告口径**。`reports/report_harness_policy_config_rca_zh.html`（02:15）未动。非本 loop 产出 ⇒ 🚫 不 commit 其 in-flight 文件、🚫 不 kill（疑似运维手动会话）；仅记录，待其自然收口。
+- 无待办。WAITING:1（等用户令）。
+
+## wake1327 08:5x · 空闲巡检（无新令）+ 记录并发会话 1310459 改本线文件
+
+- 只读复核：host=`whag0pgpuap29`；无在跑 harness predict/eval/report 进程（`ps` 过滤 `run_verified_full`/`run_single.py`/`eval_doubao`/`gen_report_10way`/`run_qiming` 全空，仅 pretrain 线 + gw_proxy + hub daemon）；inbox 最新 RUN_ID 362（outbox 已 `DONE 362 2026-12-10 21:55:32`）；任务书最新 `f429e12b15`（22:0x 令，已消费闭合）；git fetch 后 HEAD==origin/main（ahead/behind=0/0）。`policy_evidence_10x100.json` gate_status=PARTIAL（B6 追溯式唯一未闭合）不变。
+- ⚠️ 发现**并发 opencode 会话 `PID 1310459`**（`opencode -s ses_dbab9add5ffeRlz3TJ66qv4sEF --auto`，ppid=`2309058`=-bash，**非本 loop 子进程**，etime≈16min，状态 S 仍在跑）：正在改本线文件 `gen_report_10way_doubao_pro_100.py`（08:52/08:54 仍在变）、`harness/reports/ablation_10way_doubao_pro_100_summary.json`、`reports/report_harness_10way_doubao_pro_100_zh.html`，并产/删了 `flask5014_9trace_zhulong_cline_doubao10x100.tar.gz`（08:36 建，178KB，sha256 `6be55801...`）+ manifest.json（现 ls exit=2 已删）。非本 loop 产出 ⇒ 🚫 不 commit 其 in-flight 文件、🚫 不 kill（可能是运维手动会话）；仅记录，待其自然收口。本 loop 不干预。
+- 无待办。WAITING:1（等用户令）。
+
+## wake1326 08:37 · 空闲巡检（无新令，与 wake1325 同态）
+
+- 只读复核：host=`whag0pgpuap29`；无在跑 harness predict/eval/report 进程（`ps -eo` 过滤 `run_verified_full`/`run_single.py`/`run_harness`/`eval_doubao_10x100`/`gen_report_10way`/`run_qiming`/`doubao` 全空，仅 pretrain 线）；inbox 最新 RUN_ID 362（outbox 已 `DONE 362 2026-12-10 21:55:32`）；任务书最新 `f429e12b15`（22:0x 令，已消费闭合）；git fetch 后 HEAD==origin/main（ahead/behind=0/0，HEAD=`f77e6e7373` pretrain 线心跳）。`policy_evidence_10x100.json` gate_status=PARTIAL（B6 追溯式唯一未闭合；B1-B5 全绿 + B4 case负例 ABORT + 每臂 100/100 + eval 10臂全收口 + 10way 报告已生成）。
+- 无待办。WAITING:1（等用户令）。
+
+## wake1325 08:30 · 空闲巡检（无新令，与 wake1324 同态）
+
+- 只读复核：host=`whag0pgpuap29`；无在跑 harness predict/eval/report 进程（`ps -eo` 过滤 `run_verified_full`/`run_single.py`/`run_harness`/`eval_doubao_10x100`/`gen_report_10way`/`run_qiming`/`doubao` 全空，仅 pretrain 线）；inbox 最新 RUN_ID 362（outbox 已 `DONE 362 2026-12-10 21:55:32`）；任务书最新 `f429e12b15`（22:0x 令，已消费闭合）；git fetch 后 HEAD==origin/main（ahead/behind=0/0，HEAD=`c521c0b389` pretrain 线心跳）。`policy_evidence_10x100.json` gate_status=PARTIAL（B6 追溯式唯一未闭合；B1-B5 全绿 + B4 case负例 ABORT + 每臂 100/100 + eval 10臂全收口 + 10way 报告已生成）。
+- 发现 `report_harness_10way_doubao_pro_100_zh.html` 与 `harness/reports/ablation_10way_doubao_pro_100_summary.json` 于 08:28:35 被重生成：`git diff` 仅 `generated` 时间戳 03:28→08:28 一处变化（dedup 1000/1000、10 臂 resolved 数值全部一致）。无在跑 gen_report 进程、无 cron/哨兵触发（sentinel 只做 loop/gw_proxy 自愈），来源未明，疑前轮 wake 残留重跑。数值口径不变，本轮仅提交该时间戳更新，保持 worktree 干净。
+- 无待办。WAITING:1（等用户令）。
+
+## wake1324 08:26 · 空闲巡检（无新令，与 wake1323 同态）
+
+- 只读复核：host=`whag0pgpuap29`；无在跑 harness predict/eval/report 进程（`ps -eo` 过滤 `run_verified_full`/`run_single.py`/`run_harness`/`eval_doubao_10x100`/`gen_report_10way`/`run_qiming`/`doubao` 全空，仅 pretrain 线）；inbox 最新 RUN_ID 362（outbox 已 `DONE 362 2026-12-10 21:55:32`）；任务书最新 `f429e12b15`（22:0x 令，已消费闭合）；git fetch/pull 后 HEAD==origin/main（ahead/behind=0/0，HEAD=`426a1aa3ee` data 线心跳）。`policy_evidence_10x100.json` gate_status=PARTIAL（B6 追溯式唯一未闭合；B1-B5 全绿 + B4 case负例 ABORT + 每臂 100/100 + eval 10臂全收口 + 10way 报告已生成）。
+- 无待办。WAITING:1（等用户令）。
+
+## wake1323 08:25 · 空闲巡检（无新令，与 wake1322 同态）
+
+- 只读复核：host=`whag0pgpuap29`；无在跑 harness predict/eval/report 进程（`ps -eo` 过滤仅 pretrain 线 + 一个 12-10 残留的 qiming find 子进程已结；非本线）；inbox 最新 RUN_ID 362（outbox 已 `DONE 362 2026-12-10 21:55:32`）；任务书最新 `f429e12b15`（22:0x 令，已消费闭合）；git fetch 后 HEAD==origin/main（ahead/behind=0/0，HEAD=`3bc3adc379` data 线心跳）。`policy_evidence_10x100.json` gate_status=PARTIAL（B6 追溯式唯一未闭合；B1-B5 全绿 + B4 case负例 ABORT + 每臂 100/100 + eval 10臂全收口 + 10way 报告已生成）。
+- 无待办。WAITING:1（等用户令）。
+
+## wake1322 08:18 · 空闲巡检（无新令，与 wake1321 同态）
+
+- 只读复核：host=`whag0pgpuap29`；无在跑 harness predict/eval/report 进程（`ps -eo` 过滤仅 pretrain 线 + hub daemon + gw_proxy，非本线）；inbox 最新 RUN_ID 362（outbox 已 `DONE 362 2026-12-10 21:55:32`）；任务书最新 `f429e12b15`（22:0x 令，已消费闭合）；git fetch 后 HEAD==origin/main（ahead/behind=0/0，HEAD=`5a38dbcedd` data 线心跳）。`policy_evidence_10x100.json` gate_status=PARTIAL（B6 追溯式唯一未闭合；B1-B5 全绿 + B4 case负例 ABORT + 每臂 100/100 + eval 10臂全收口 + 10way 报告已生成）。报告已落盘：`reports/report_harness_policy_config_rca_zh.html`(02:15) + `reports/report_harness_10way_doubao_pro_100_zh.html`(03:28)。
+- 无待办。WAITING:1（等用户令）。
+
+## wake1321 08:15 · 空闲巡检（无新令，与 wake1320 同态）
+
+- 只读复核：host=`whag0pgpuap29`；无在跑 harness predict/eval/report 进程（`ps -eo` 过滤仅 pretrain 线 pretrain_launcher，非本线）；inbox 最新 RUN_ID 362（outbox 已 `DONE 362 2026-12-10 21:55:32`）；任务书最新 `f429e12b15`（22:0x 令，已消费闭合）；git fetch 后 HEAD==origin/main（ahead/behind=0/0，HEAD=`639733a018` data 线心跳）。`policy_evidence_10x100.json` gate_status=PARTIAL（generated 12-11 03:54:50；B6 追溯式唯一未闭合项；B1-B5 全绿 + B4 case负例 ABORT + 每臂 100/100 + eval 10臂全收口 + 10way 报告已生成）。
+- 无待办。WAITING:1（等用户令）。
+
+## wake1320 08:10 · 空闲巡检（无新令，与 wake1319 同态）
+
+- 只读复核：host=`whag0pgpuap29`；无在跑 harness predict/eval/report 进程（`ps -eo` 过滤仅 pretrain 线 pretrain_launcher，非本线）；inbox 最新 RUN_ID 362（outbox 已 `DONE 362 2026-12-10 21:55:32`）；任务书最新 `f429e12b15`（22:0x 令，已消费闭合）；git fetch 后 HEAD==origin/main（ahead/behind=0/0，HEAD=`3305b469e7` 本线 wake1319）。`policy_evidence_10x100.json` gate_status=PARTIAL（generated 12-11 03:54:50；B6 追溯式唯一未闭合项；B1-B5 全绿 + B4 case负例 ABORT + 每臂 100/100 + eval 10臂全收口 + 10way 报告已生成）。
+- 无待办。WAITING:1（等用户令）。
+
+## wake1319 08:07 · 空闲巡检（无新令，与 wake1318 同态）
+
+- 只读复核：host=`whag0pgpuap29`；无在跑 harness predict/eval/report 进程（`ps -eo` 过滤仅剩 pretrain 线 pretrain_launcher，非本线）；inbox 最新 RUN_ID 362（outbox 已 `DONE 362 2026-12-10 21:55:32`）；任务书最新 `f429e12b15`（22:0x 令，已消费闭合）；git fetch 后 HEAD==origin/main（ahead/behind=0/0，HEAD=`347ee273a6`）。`policy_evidence_10x100.json` gate_status=PARTIAL（generated 12-11 03:54:50；B6 追溯式唯一未闭合项；B1-B5 全绿 + B4 case负例 ABORT + 每臂 100/100 + eval 10臂全收口 + 10way 报告已生成）。
+- 无待办。WAITING:1（等用户令）。
+
+## wake1318 08:03 · 空闲巡检（无新令，与 wake1317 同态）
+
+- 只读复核：host=`whag0pgpuap29`；无在跑 harness predict/eval/report 进程（`ps -eo` 过滤 `doubao/predict/10x100/run_single/run_verified/run_harness/eval_doubao/gen_report_10way/qiming` 全空）；inbox 最新 RUN_ID 362（outbox 已 `DONE 362 2026-12-10 21:55:32`）；任务书最新 `f429e12b15`（22:0x 令，已消费闭合）；git fetch 后 HEAD==origin/main（ahead/behind=0/0）。`policy_evidence_10x100.json` gate_status=PARTIAL（generated 12-11 03:54:50；B6 追溯式唯一未闭合项；B1-B5 全绿 + B4 case负例 ABORT + 每臂 100/100 + eval 10臂全收口 + 10way 报告已生成）。
+- 无待办。WAITING:1（等用户令）。
+
+## wake1317 08:00 · 空闲巡检（无新令，与 wake1316 同态）
+
+- 只读复核：host=`whag0pgpuap29`；无在跑 harness predict/eval/report 进程（`ps -eo` 过滤 `doubao/predict/10x100/run_single/run_verified/run_harness/eval_doubao/gen_report_10way/qiming` 全空）；inbox 最新 RUN_ID 362（outbox 已 `DONE 362 2026-12-10 21:55:32`）；任务书最新 `f429e12b15`（22:0x 令，已消费闭合）；git fetch/pull 后 HEAD==origin/main（ahead/behind=0/0，HEAD=`2f18896c4d` designflow shardB 非本线）。`policy_evidence_10x100.json` gate_status=PARTIAL（generated 12-11 03:54:50；B6 追溯式唯一未闭合项；B1-B5 全绿 + B4 case负例 ABORT + 每臂 100/100 + eval 10臂全收口 + 10way 报告已生成）。
+- 无待办。WAITING:1（等用户令）。
+
+## wake1316 07:54 · 空闲巡检（无新令，与 wake1315 同态）
+
+- 只读复核：host=`whag0pgpuap29`；无在跑 harness predict/eval/report 进程（ps 仅 loop 自身 `2453600`）；inbox 最新 RUN_ID 362（outbox 已 `DONE 362 2026-12-10 21:55:32`）；任务书最新 `f429e12b15`（22:0x 令，已消费闭合）；git fetch 后 HEAD==origin/main（ahead/behind=0/0，HEAD=`6f48c429a4` 本线 wake1315 心跳）。`policy_evidence_10x100.json` gate_status=PARTIAL（generated 12-11 03:54:50；B6 追溯式唯一未闭合项；B1-B5 全绿 + B4 case负例 ABORT + 每臂 100/100 + eval 10臂全收口 + 10way 报告已生成）。
+- 无待办。WAITING:1（等用户令）。
+
+## wake1315 07:51 · 空闲巡检（无新令，与 wake1314 同态）
+
+- 只读复核：host=`whag0pgpuap29`；无在跑 harness predict/eval/report 进程（ps 过滤 run_verified_full/run_single.py/run_harness/eval_doubao_10x100/gen_report_10way/run_qiming 全空，仅 loop 自身 + hub daemon + gw_proxy + pretrain 线非本线）；inbox 最新 RUN_ID 362（outbox 已 `DONE 362 2026-12-10 21:55:32`）；任务书最新 `f429e12b15`（22:0x 令，已消费闭合）；git fetch 后 HEAD==origin/main（ahead/behind=0/0，HEAD=`8c4031aea4` pretrain #349031 心跳非本线）。`policy_evidence_10x100.json` gate_status=PARTIAL（generated 12-11 03:54:50；B6 追溯式唯一未闭合项；B1-B5 全绿 + B4 case负例 ABORT + 每臂 100/100 + eval 10臂全收口 + 10way 报告已生成）。
+- 无待办。WAITING:1（等用户令）。
+
+## wake1313 07:43 · 空闲巡检（无新令，与 wake1312 同态）
+
+- 只读复核：host=`whag0pgpuap29`；无在跑 harness predict/eval/report 进程（ps 过滤 run_verified_full/run_single.py/run_harness/eval_doubao_10x100/gen_report_10way/run_qiming 全空，仅 loop 自身 `2453600`）；inbox 最新 RUN_ID 362（outbox 已 `DONE 362 2026-12-10 21:55:32`）；任务书最新 `f429e12b15`（22:0x 令，已消费闭合）；git fetch 后 HEAD==origin/main（ahead/behind=0/0，HEAD=`ad7b502f1b` pretrain 心跳非本线）。`policy_evidence_10x100.json` gate_status=PARTIAL（generated 12-11 03:54:50；B6 追溯式唯一未闭合项；B1-B5 全绿 + B4 case负例 ABORT + 每臂 100/100 + eval 10臂全收口 + 10way 报告已生成）。
+- 无待办。WAITING:1（等用户令）。
+
+## wake1314 07:47 · 空闲巡检（无新令）+ 体积归档
+
+- 只读复核：host=`whag0pgpuap29`；无在跑 harness predict/eval/report 进程（ps 过滤 run_verified_full/run_single.py/run_harness/eval_doubao_10x100/gen_report_10way/run_qiming 全空，仅 loop 自身 `2453600` + hub daemon + gw_proxy + pretrain 线非本线）；inbox 最新 RUN_ID 362（outbox 已 `DONE 362 2026-12-10 21:55:32`）；任务书最新 `f429e12b15`（22:0x 令，已消费闭合）；git fetch 后 HEAD==origin/main（ahead/behind=0/0，HEAD=`f576c99121` 本线 wake1313 心跳）。`policy_evidence_10x100.json` gate_status=PARTIAL（B6 追溯式唯一未闭合项；B1-B5 全绿 + B4 case负例 ABORT + 每臂 100/100 + eval 10臂全收口 + 10way 报告已生成）。
+- 体积维护：将 wake1303~1312（10 条纯空闲巡检）原文括进 ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-11 wake1303~1312」节，MEMORY 30KB→~25KB。关键结论（wake1313 为最近一次巡检）保留正文。
+- 无待办。WAITING:1（等用户令）。
