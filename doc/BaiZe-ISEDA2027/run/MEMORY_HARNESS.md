@@ -1,16 +1,24 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
-<!-- HEALTH: 2026-12-11 16:5x: 10×500 predict 健康运行中（done≈2296/5000、ERROR=0、429=0）。已交付「trace 核验方法严谨性评估」中文 HTML 报告（reports/report_harness_trace_verify_rigor_zh.html，回答 怎么核验/是否扎实/结果/是否严谨 四问）。等 predict 收口后 eval + gen_report + archive。 -->
+<!-- HEALTH: 2026-12-11 17:0x: 10×500 predict 健康运行中（done=2334/5000、ERROR=0、429=0）。「trace 核验方法严谨性评估」中文 HTML 报告已交付并 commit+push（reports/report_harness_trace_verify_rigor_zh.html，四问全覆盖、0 外链/CDN，HEAD==origin/main）。等 predict 收口后 eval + gen_report + archive。 -->
 <!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 修复前 policy 引擎未加载(轴1)、arm8 误带 policy(轴2)。run3/run1/run2 policy 结论作废已加 INVALID 水印。RCA: reports/report_harness_policy_config_rca_zh.html（B1-B5 VERIFIED；B6 追溯式 PARTIAL） -->
 ```
 PHASE:        Phase 7 · trace 按 run_tag 隔离 + 报告归档信息节 + 重跑（2026-12-11 新用户令）
 已完成:       改 run_qiming_predict.py（--run-tag 隔离 QIMING_HOME_ROOT）· launch_doubao_10x500.sh（arm9 传 --run-tag）· canary_doubao_10x500.sh（arm9 补 --run-tag）· 新增 archive_traces_by_runtag.py · gen_report_10way_doubao_pro_500.py（归档信息节）· commit+push · 停旧 predict · 归档旧产物 · 重跑 canary · 放 500 全量 · trace 抽样核验（policy/thinking/compaction 三查）闭环
- 当前动作:     wake1415 16:5x: 空闲巡检。trace 核验报告已交付（wake1413，wake1414 复核无误）。predict 健康运行（done=2296/5000，arm0-9=158/148/170/142/345/304/320/314/302/92）。
+ 当前动作:     wake1416 17:0x: 空闲巡检。trace 核验报告已交付并 commit+push（复核：四问齐、0 外链/CDN、HEAD==origin/main）。predict 健康运行（done=2334/5000，arm0-9=160/151/173/146/353/308/326/319/305/93）。
  下一步:      predict 收口后 eval + gen_report（含归档信息节）+ archive_traces_by_runtag.py 打包 trace；期间巡检进度/429。
  阻塞:         无
   ERROR_COUNT:  0
 ```
+
+## wake1416 17:0x · 空闲巡检（无新令，predict 运行中）
+
+- 只读复核：inbox 最新 RUN_ID 362（outbox 已 DONE）；任务书最新 = trace 核验报告（wake1413 已交付）。git fetch 后 HEAD==origin/main（behind/ahead=0/0，无 harness 文件待提交改动；`git status -- reports/report_harness_trace_verify_rigor_zh.html` 干净 = 报告已提交）。无新令。
+- **trace 核验报告复核属实**：`report_harness_trace_verify_rigor_zh.html`（22041B、四问「怎么核验/是否扎实/结果如何/是否严谨」全命中、`grep -cE 'https?://|cdn\.'`=0 外链/CDN、标题正确）。`git log -- reports/...rigor_zh.html` 显示已入库。交付完成。
+- **10×500 predict 健康运行中**：done/500：arm0-9 = **160/151/173/146/353/308/326/319/305/93**（合计 2334/5000；arm9 用 tagged `predictions_ablate_arm9_doubao10x500`=93，legacy untagged=59 已隔离不入计数）。ERROR=0（`grep -rl '"status":"error"'`=0）。29 run_single + qiming 进程存活。
+- **429 巡检**：`grep -hci '429\|storm\|降并发' /tmp/launch_doubao_10x500_*.log` = 0 无降并发。
+- 无待办。WAITING:1（predict 运行中）。
 
 ## wake1415 16:5x · 空闲巡检（无新令，predict 运行中）
 
