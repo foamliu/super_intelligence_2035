@@ -1,5 +1,24 @@
 # BAIZE_PRETRAIN_2B_TASK.md
 
+> ## 🔴 用户令 · 2026-12-11 · **报告已改版（L1+L2 精简版）+ 补 MiniCPM5-2B 参照线**
+>
+> **背景（已由运维改版，勿回滚、勿加回已删章节）**：`run/gen_llamacpp_scaling_report.py` 已重写，`run/reports/report_pretrain_llamacpp_scaling_zh.html`（由 `baize_l1_autoqueue_continuous.sh` 自动刷新）现为「L1+L2 精简报告」，只保留三块：
+> ① **评测配置**（去掉「检查点」列；任务集改为「L1 8 个 + L2 6 个」；参照线只留 **MiniCPM5-2B**）；
+> ② **L1+L2 能力 vs step 折线图**（线性轴，非 log；蓝=L1 Avg、橙=L2 Avg）；
+> ③ **L1+L2 能力表格**（410k–440k 四个对齐点，L1 8 集 + L2 6 集逐任务 + 各自 Avg）。
+> 已删除「关键发现 / 700k 预测 / llama.cpp vs HF / 诚实条款」等章节。autoqueue 会用新代码刷新，**不要用旧脚本覆盖、不要加回已删章节**。
+>
+> **任务**：测 **MiniCPM5-2B 参照线**并填进报告。方法 = 与 L1 同款 llama.cpp（`fix/nemotron-h-undo-permute-and-rope` build 5dc38db00，GGUF F16），每集 `limit=100`：
+> 1. **L1 8 集**（ARC-C / ARC-E / BoolQ / HellaSwag / OpenBookQA / PIQA / SciQ / Winogrande；harness-standard 口径 = ARC-C/E/HellaSwag/OBQA/PIQA/SciQ 取 acc_norm，BoolQ/Winogrande 取 acc）→ **L1 Avg**。
+> 2. **L2 6 集**（GSM8K / MATH / HumanEval / MBPP / BBH / MMLU，llama.cpp 生成）→ **L2 Avg**。
+>    ⚠️ BaiZe 自己的 L2 用 HF transformers（hybrid SSM 生成 bug），但 **MiniCPM5-2B 是 dense transformer，llama.cpp 生成正常**；若 llama.cpp 对 MiniCPM5-2B 架构无支持或结果异常，则改用 HF transformers，并在报告/JSON 里**注明后端**，不许混报。
+> 3. 结果落盘：`run/pretrain/minicpm5_2b_l1_l2_reference.json`（逐任务分数 + L1/L2 Avg + 后端 + 复现命令）。
+> 4. 回填报告：把 `gen_llamacpp_scaling_report.py` 顶部 `MINICPM5_2B_REF = None` 改成 `{"l1_avg": <L1 Avg>, "l2_avg": <L2 Avg>}`，重跑生成器（`BAIZE_REPORT_PATH=<…>/run/reports/report_pretrain_llamacpp_scaling_zh.html python3 gen_llamacpp_scaling_report.py`），参照线即出现在折线图与配置表。
+>
+> **验收**：配置表「参照线」不再显示 TODO；折线图出现 MiniCPM5-2B L1/L2 两条虚线；`minicpm5_2b_l1_l2_reference.json` 含逐任务分数与复现命令；MEMORY 一行 `MiniCPM5-2B 参照 L1 Avg=x% / L2 Avg=y%（llama.cpp, limit=100）`。
+>
+> **WAITING=0**：立即执行；评测走 CPU（`CUDA_VISIBLE_DEVICES=""` + `nice -n 19`），别影响正在跑的 S2 训练与 L1/L2 autoqueue。
+
 > ## 🔴 用户令 · 2026-12-10（追加）· **修复 s2_training_health_check 报告：图表改内联 SVG**
 >
 > **问题**：`reports/s2_training_health_check_zh.html` 的图表显示为白板——报告依赖 CDN 的 Chart.js（`<script src="https://cdn.jsdelivr.net/...">`），在无网络环境下无法加载，`<canvas>` 空白。
