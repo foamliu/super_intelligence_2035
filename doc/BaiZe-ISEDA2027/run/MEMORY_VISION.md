@@ -1,9 +1,11 @@
 WAITING: 0
 
-> 🚀 wake#11800 2026-12-11 11:1x · **报告 v183 · token 选择器全 9 臂完成 · FPS@25%=67.50% 最佳 · P9 rescue SFT step 800/3007**：
-> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v183：token 选择器全 9 臂完成——FPS@0.05=42.50% / FPS@0.1=56.67% / <strong>FPS@0.25=67.50%（81/120 · 最佳 token 选择器臂 · 保留 baseline 97.6% · 仅 −1.67pp）</strong>。FPS 单调递增（5%→10%→25%），与 RARS 10% 饱和、leverage U 型非单调不同。所有臂仍低于 baseline 69.17%。JSON save 因 numpy bool 序列化崩溃，结果已从 log 提取落盘 `token_selector_all_results.json`。
-> **P9 rescue SFT 训练中**（PID 368283, GPU7）：step 800/3007（27%）· avg10=0.0467 · ~7.8s/step · ETA ~4.8h（约 16:00 完成）。
+> 🚀 wake#11900 2026-12-11 11:1x · **报告 v185 · P9 rescue SFT step 950/3007（32%）· token 选择器全 9 臂已完成**：
+> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v185：P9 rescue SFT step 950/3007（32%）· avg10=0.0457 · ~7.8s/step · ETA ~4.5h（约 15:41 完成）。token 选择器全 9 臂已完成（FPS@25%=67.50% 最佳）。报告同步更新了所有 v182 残留引用至 v185。
+> **P9 rescue SFT 训练中**（PID 368283, GPU7）：step 950/3007（32%）· avg10=0.0457 · ~7.8s/step · ETA ~4.5h（约 15:41 完成）。
 > **下一步**：① P9 rescue SFT 完成后 eval 3-run + McNemar vs P7/P0；② 方案 A/F 升级（待 .75 恢复）。**WAITING: 0**。
+
+> 📦 wake#11800（2026-12-11 11:1x·报告 v183·token 选择器全 9 臂完成·P9 step 800）已降级至 `daily-memories-vision/2026-12-10.md`。
 
 > 📦 wake#11700（2026-12-11 10:3x·报告 v182·FPS@0.05 完成·P9 step 450·FPS@0.1/0.25 进行中）已降级至 `daily-memories-vision/2026-12-10.md`。
 
