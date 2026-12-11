@@ -1,5 +1,23 @@
 # BAIZE_HARNESS_TASK.md
-### 🔴 用户令（2026-12-11 · **最新**）· **检查 trace，确保 policy 引擎配置正确**
+### 🔴 用户令（2026-12-11 · **最新**）· **trace 必须隔离可回溯 + 报告带归档信息节 → 改脚本提交推送后重跑**
+
+> **用户原话**：「每个实验都有【归档信息】节，给出打包的 trace 供深入分析。为了给出这个报告，trace 必须隔离能够回溯。安排 harness 按此修改脚本，提交&推送，然后重跑。」
+
+**需求（硬性）**：
+1. **trace 按 run_tag 隔离**：每次实验（如 `doubao10x100` / `doubao10x500`）的 trace 必须落在**独立目录**，互不混杂、可单独回溯分析。判据：给定一个 run_tag，能唯一确定它的全部 trace 目录，且不含其它 run_tag 的 trace。
+2. **当前隔离状态（要修）**：
+   - cline/zhulong（arm0-8）：`DATA_DIRS = .../harness_traces/cline_data{WORKDIR_TAG}` 已带 run_tag，✅ 基本隔离。
+   - **qiming（arm9）：`QIMING_HOME_ROOT = .../harness_traces/qiming_arm9_sessions` 不带 run_tag**，❌ 下次跑其它实验会跟本次 10×500 混在同一个 `qiming_arm9_sessions/<iid>/` 下，无法隔离。**必须改成按 run_tag 隔离**（如 `qiming_arm9_sessions_{RUN_TAG}/` 或 `qiming_arm9_sessions/<run_tag>/<iid>/`）。
+3. **报告【归档信息】节**：每个实验的报告都要有归档信息节，给出「打包的 trace」路径 + 大小 + SHA256 + 覆盖范围（run_tag / 臂 / case 数），供深入分析。打包脚本需按 run_tag 收集对应 trace 目录。
+4. **改动范围**：改 `run_qiming_predict.py`（qiming 按 run_tag 隔离）+ 500 版 launch 传 `QIMING_HOME_ROOT`/`DATA_DIRS` 带 run_tag；加一个按 run_tag 打包 trace 的归档脚本。
+5. **提交&推送**：改完 `git add -- 明确路径` + commit + push，提交信息前缀 `harness`。
+6. **重跑**：改完脚本后，把 10×500 predict **停掉重跑**（用户明示「现在还早」）。重跑前先清理已产出的、不带隔离的旧 trace/predictions（避免新旧混杂），或明确归档隔离旧产物。
+
+**WAITING: 0（立即执行）**。顺序：改脚本 → commit+push → 清旧产物 → 重跑 10×500。
+
+---
+
+### 🔴 用户令（2026-12-11 · **次新**）· **检查 trace，确保 policy 引擎配置正确**
 
 > **用户原话**：「让 harness 检查一下 trace，确保 policy 引擎的配置正确」
 

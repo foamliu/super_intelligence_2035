@@ -11,7 +11,7 @@ Output:
 Columns per arm: n / resolved / Pass@1 / ERROR / ABSENT / 空patch(infra) / token
 Token dedup: key=(arm, instance_id), take last record by mtime.
 """
-import json, glob, os, datetime, hashlib, statistics
+import json, glob, os, datetime, hashlib, statistics, subprocess
 from math import comb, erfc, sqrt
 from collections import Counter
 
@@ -51,6 +51,80 @@ def get_sha256():
     with open(IDS_FILE, "rb") as f:
         h.update(f.read())
     return h.hexdigest()
+
+
+TRACES_ROOT = os.environ.get(
+    "HARNESS_TRACES_ROOT", "/nas_inference/app.e0031982/harness_traces")
+ARCHIVE_SCRIPT = os.path.join(BASE, "archive_traces_by_runtag.py")
+
+
+def load_archive_info(run_tag):
+    """Run (or reuse) the trace archiver and return its manifest dict.
+
+    The archiver packs every run_tag-scoped trace dir into a tar.gz + manifest with
+    path/size/sha256/per-arm case counts. Report 【归档信息】 is rendered from this,
+    so the packaged-trace evidence is always bound to what is actually on NFS.
+    """
+    manifest_path = os.path.join(TRACES_ROOT, "archive", f"trace_archive_{run_tag}.json")
+    try:
+        if os.path.exists(manifest_path):
+            with open(manifest_path) as f:
+                return json.load(f)
+        proc = subprocess.run(
+            ["python3", ARCHIVE_SCRIPT, "--run-tag", run_tag],
+            capture_output=True, text=True, timeout=1800)
+        if os.path.exists(manifest_path):
+            with open(manifest_path) as f:
+                return json.load(f)
+        return {"run_tag": run_tag, "error": "archive script failed",
+                "stderr": proc.stderr[-2000:]}
+    except Exception as e:
+        return {"run_tag": run_tag, "error": str(e)}
+
+
+def fmt_bytes(n):
+    if n is None:
+        return "-"
+    n = int(n)
+    for unit in ("B", "KB", "MB", "GB", "TB"):
+        if n < 1024 or unit == "TB":
+            return f"{n:.1f} {unit}" if unit != "B" else f"{n} B"
+        n /= 1024
+    return f"{n} B"
+
+
+def render_archive_html(archive_info):
+    if not archive_info or archive_info.get("error"):
+        err = (archive_info or {}).get("error", "no archive info")
+        return f"<div class='note'><p><strong>【归档信息】打包 trace 不可用</strong>：{err}。原始 trace 仍落 NFS（见下方路径），可手工归档。</p></div>"
+
+    rows_html = ""
+    for c in archive_info.get("coverage", []):
+        rows_html += (f"<tr><td>{c['arm']}</td><td><code>{c['harness_dir']}</code></td>"
+                      f"<td>{c['cases']}</td><td>{fmt_bytes(c['bytes'])}</td></tr>\n")
+
+    archive_file = archive_info.get("archive_file")
+    if archive_file:
+        archive_line = (
+            f"<p><strong>打包 trace</strong>：<code>{archive_file}</code> "
+            f"（{fmt_bytes(archive_info.get('archive_bytes'))}，SHA256 <code>{archive_info.get('archive_sha256')}</code>）</p>"
+        )
+    else:
+        archive_line = "<p><strong>打包 trace</strong>：未生成 tarball（仅清单）。</p>"
+
+    return f"""
+<div class="note">
+{archive_line}
+<p><strong>覆盖范围</strong>：run_tag=<code>{archive_info.get('run_tag')}</code>，
+arm={len(archive_info.get('coverage', []))}，case 总数={archive_info.get('total_cases')}，
+trace 总大小={fmt_bytes(archive_info.get('total_bytes'))}。</p>
+<table class="table" style="width:100%;font-size:12px;">
+<tr><th>arm</th><th>trace 目录</th><th>case 数</th><th>大小</th></tr>
+{rows_html}
+</table>
+<p>trace 按 run_tag 隔离（用户令 2026-12-11）：给定 run_tag 可唯一确定其全部 trace 目录，
+互不混杂、可回溯。</p>
+</div>"""
 
 
 def load_ablation_set():
@@ -314,10 +388,11 @@ def mcnemar(resolved_a, failed_a, infra_a, resolved_b, failed_b, infra_b):
         return bb, cc, round(chi2, 3), round(p_val, 4)
 
 
-def build_html(rows, arm_data, mc_key, mc_all, sha, now, empty_scan, dedup_global, policy_audit):
+def build_html(rows, arm_data, mc_key, mc_all, sha, now, empty_scan, dedup_global, policy_audit, archive_info=None):
     policy_status_html = " ".join(
         f"arm{a}=<b>{policy_audit[a]['status']}</b>;" for a in sorted(policy_audit)
     )
+    archive_html = render_archive_html(archive_info)
     main_rows = ""
     for r in sorted(rows, key=lambda x: x["pass_pct"], reverse=True):
         cfg_str = f"{r['harness']}/{r['policy']}/{r['compaction']}/{r['thinking']}"
@@ -484,9 +559,10 @@ tok/解题 = total_tokens / resolved 数。Mean/Median = 每 case token 均值/�
 </div>
 
 <h2>归档信息</h2>
+{archive_html}
 <div class="note"><p>本次 10×500 评测（{RUN_TAG}）的 agent 交互轨迹 / session / audit log 一律落 NFS 持久盘（用户令 2026-12-11）：<br>
 • <strong>cline/zhulong session data</strong>：<code>/nas_inference/app.e0031982/harness_traces/cline_data_ablate_&lt;id&gt;_doubao10x500/</code><br>
-• <strong>qiming（arm9）session</strong>：<code>/nas_inference/app.e0031982/harness_traces/qiming_arm9_sessions/</code><br>
+• <strong>qiming（arm9）session</strong>：<code>/nas_inference/app.e0031982/harness_traces/qiming_arm9_sessions_doubao10x500/</code>（按 run_tag 隔离）<br>
 • <strong>policy audit</strong>：<code>/tmp/zhulong_policy_*/policy_audit.ndjson</code>（arm4-7）、<code>/tmp/cline_policy_*/policy_audit.ndjson</code>（arm8 应为空）<br>
 • <strong>git workdir</strong>（可 re-clone，非留档）：<code>/dev/shm/harness_verified_full_ablate_&lt;id&gt;_doubao10x500/workdirs/</code><br>
 如需评测轨迹或 audit log 进行深入分析，请联系 Paul Liu。</p></div>
@@ -610,7 +686,8 @@ def main():
 
     now = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
     policy_audit = scan_policy_audit(RUN_TAG)
-    build_html(rows, arm_data, key_pairs, mc_all, sha, now, empty_scan, dedup_global, policy_audit)
+    archive_info = load_archive_info(RUN_TAG)
+    build_html(rows, arm_data, key_pairs, mc_all, sha, now, empty_scan, dedup_global, policy_audit, archive_info)
 
     os.makedirs(os.path.dirname(OUT_JSON), exist_ok=True)
     with open(OUT_JSON, "w") as f:

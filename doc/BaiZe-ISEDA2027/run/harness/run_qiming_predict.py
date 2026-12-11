@@ -30,7 +30,11 @@ WORKDIRS = Path(os.environ.get("QIMING_WORKDIRS", "/dev/shm/harness_verified_ful
 # 2026-12-11 user令: qiming transcript/meta/log live under QIMING_HOME_ROOT and MUST be
 # on NFS persistent disk (NOT /dev/shm) — the 10×100 run lost 99/100 qiming traces to
 # /dev/shm reclamation + the old rmtree below. git workdir (WORKDIRS) stays on /dev/shm.
-QIMING_HOME_ROOT = Path(os.environ.get("QIMING_HOME_ROOT", "/nas_inference/app.e0031982/harness_traces/qiming_arm9_sessions"))
+# 2026-12-11 user令 (trace 按 run_tag 隔离): default root carries a run-tag suffix so each
+# experiment (doubao10x100 / doubao10x500 / ...) lands in its own directory. Pass
+# --run-tag <tag> (or set QIMING_HOME_ROOT) to override; no run-tag → legacy untagged root.
+QIMING_HOME_ROOT_DEFAULT = "/nas_inference/app.e0031982/harness_traces/qiming_arm9_sessions"
+QIMING_HOME_ROOT = Path(os.environ.get("QIMING_HOME_ROOT", QIMING_HOME_ROOT_DEFAULT))
 QIMING_REPO = Path("/nas_train/app.e0031982/code/Qiming")
 BUN_BIN = os.path.expanduser("~/.bun/bin/bun")
 PROXY = "http://172.19.92.25:13128"
@@ -339,7 +343,12 @@ def main():
     ap.add_argument("--canary", default=None, help="run single instance_id for canary test")
     ap.add_argument("--shard-id", type=int, default=0, help="shard index (0-based)")
     ap.add_argument("--num-shards", type=int, default=1, help="total number of shards")
+    ap.add_argument("--run-tag", default="", help="run tag for trace isolation (appends to QIMING_HOME_ROOT)")
     args = ap.parse_args()
+
+    global QIMING_HOME_ROOT
+    if args.run_tag and not os.environ.get("QIMING_HOME_ROOT"):
+        QIMING_HOME_ROOT = Path(f"{QIMING_HOME_ROOT_DEFAULT}_{args.run_tag}")
 
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)

@@ -1,16 +1,35 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
-WAITING: 1
-<!-- HEALTH: 2026-12-11 10:3x: 无新令（inbox RUN_ID 362 已 DONE）。10×500 predict 健康运行中，10 臂全 RUN、10 gw_proxy UP（ss -tln 均 LISTEN）。预测进度 arm0-9 = 12/6/8/2/32/18/28/21/15/6。WAITING:1=predict 运行中。 -->
+WAITING: 0
+<!-- HEALTH: 2026-12-11 10:4x: 新令「trace 必须隔离可回溯 + 报告带归档信息节 → 改脚本提交推送后重跑」。已改 4 脚本（qiming 按 run_tag 隔离 + 归档脚本 + 报告归档节），待 commit+push → 停 10×500 → 清旧产物 → 重跑。 -->
 <!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 修复前 policy 引擎未加载(轴1)、arm8 误带 policy(轴2)。run3/run1/run2 policy 结论作废已加 INVALID 水印。RCA: reports/report_harness_policy_config_rca_zh.html（B1-B5 VERIFIED；B6 追溯式 PARTIAL） -->
 ```
-PHASE:        Phase 6 · 10×500 全量评测（2026-12-11 用户令：完整 SWE-bench Verified 500 题）
-已完成:       建 launch/eval/gen_report/policy_config_hash/canary 5 个 500 版脚本 · canary 每臂 1 题跑通 · 放 500 全量 predict（10 臂 workers=8）· trace 落 NFS 逐臂核验全 OK · policy trace 检查 10 臂全 OK
-当前动作:     wake1338 10:3x: 巡检 predict 进度（10 臂全 RUN、gw_proxy 全 UP、预测 12/6/8/2/32/18/28/21/15/6）；无新令。
-下一步:       下次唤醒巡检 predict 进度；全收口后跑 eval_doubao_10x500.sh → gen_report_10way_doubao_pro_500.py
-阻塞:         无（predict 运行中）
+PHASE:        Phase 7 · trace 按 run_tag 隔离 + 报告归档信息节 + 重跑（2026-12-11 新用户令）
+已完成:       改 run_qiming_predict.py（--run-tag 隔离 QIMING_HOME_ROOT）· launch_doubao_10x500.sh（arm9 传 --run-tag）· 新增 archive_traces_by_runtag.py（打包+size+sha256+per-arm case）· gen_report_10way_doubao_pro_500.py（归档信息节）
+当前动作:     wake1340 10:4x: 待 commit+push（脚本改动）→ 停 10×500 predict → 清旧产物（无 tag 的 qiming_arm9_sessions + 旧 predictions）→ 重跑 canary + 500 全量。
+下一步:       commit+push 后停 predict、清旧产物、重跑；重跑后巡检进度。
+阻塞:         无
 ERROR_COUNT:  0
 ```
+
+## wake1340 10:4x · 用户令（2026-12-11 最新）· trace 必须隔离可回溯 + 报告带归档信息节 → 改脚本提交推送后重跑
+
+- **新令**：「每个实验都有【归档信息】节，给出打包的 trace 供深入分析。为了给出这个报告，trace 必须隔离能够回溯。安排 harness 按此修改脚本，提交&推送，然后重跑。」（顺序：改脚本 → commit+push → 清旧产物 → 重跑 10×500）
+- **现状核验**：cline/zhulong（arm0-8）`DATA_DIRS=.../cline_data{WORKDIR_TAG}` 已带 run_tag（`cline_data_ablate_<id>_doubao10x500`）✅；**qiming（arm9）`QIMING_HOME_ROOT=.../qiming_arm9_sessions` 不带 run_tag ❌**（下次跑会与本次 10×500 混在同一个 `<iid>/` 下）。
+- **改动（4 文件）**：
+  1. `run_qiming_predict.py`：加 `--run-tag` 参数；`QIMING_HOME_ROOT` 默认 `qiming_arm9_sessions_{run_tag}`（有 run_tag 且未显式设 env 时）。
+  2. `launch_doubao_10x500.sh`：arm9 启动传 `--run-tag "$RUN_TAG"`（→ `qiming_arm9_sessions_doubao10x500/`）。
+  3. 新增 `archive_traces_by_runtag.py`：按 run_tag 打包 trace（tar.gz）+ size + sha256 + per-arm case 数 → manifest `trace_archive_<tag>.json`（落 `harness_traces/archive/`）。
+  4. `gen_report_10way_doubao_pro_500.py`：加【归档信息】节（动态读 manifest，含打包 trace 路径/size/sha256/覆盖范围；qiming 路径改带 run_tag）。
+- **已测**：`py_compile` 3 py 全过 + `bash -n` 过；`archive_traces_by_runtag.py --run-tag doubao10x500 --no-tar` 实测 total_cases=299、arm9(qiming)=9（走 legacy fallback 因 tagged 目录尚未存在）。
+- **下一步**：commit+push → `launch_doubao_10x500.sh stop` → 清旧产物（legacy `qiming_arm9_sessions/` 无 tag + `predictions_ablate_*` + `cline_data_ablate_*` + `logs_doubao_pro` 旧日志）→ canary + 重跑 500。WAITING:0（执行中）。
+
+## wake1339 10:35 · 空闲巡检（无新令，predict 运行中）
+
+- 只读复核：inbox 最新 RUN_ID 362（outbox 已 `DONE 362 2026-12-10 21:55:32`）；任务书最新 `fc7a86777a`（wake1337 policy trace check，已消费）。无新令。
+- **10×500 predict 健康运行中**：`launch_doubao_10x500.sh status` 10 臂全 RUN；`ss -tln` 9100-9109 全 LISTEN（status 脚本 "DOWN" 仍是 grep 空串显示 bug）。
+- **预测进度**：arm0=15、arm1=11、arm2=13、arm3=10、arm4=39、arm5=19、arm6=36、arm7=25、arm8=16、arm9(qiming)=7。arm3 最慢（10/500，zhulong agentic+medium 慢臂，正常），policy 臂 arm4/arm6 领先。
+- trace 持续落 NFS（`/nas_inference/.../cline_data_ablate_*_doubao10x500/` + `qiming_arm9_sessions/`）。WAITING:1（predict 运行中）。
 
 ## wake1338 10:3x · 空闲巡检（无新令，predict 运行中）
 

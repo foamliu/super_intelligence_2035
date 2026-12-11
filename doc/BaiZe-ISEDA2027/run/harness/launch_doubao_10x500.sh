@@ -303,6 +303,7 @@ nice -n 19 setsid python3 "$HERE/run_qiming_predict.py" \
   --out-dir "$QIMING_OUT" \
   --timeout 1800 \
   --shard-id 0 --num-shards 1 \
+  --run-tag "$RUN_TAG" \
   > "$LOG" 2>&1 &
 echo "  PID=$!"
 
