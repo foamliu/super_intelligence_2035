@@ -209,6 +209,35 @@ check_live(sess):
 
 ---
 
+## 2026-12-11 r2433-bis 补充：recording-mock L2.live PROVEN VIABLE（独立探针，解 rect blocker）
+
+> fresh C session r2433 独立探针（与上方 r2430 concurrent 突破互补）。r2430 用
+> attachTechLib=basic+view=maskLayout 打通 instance 创建+同 session readback，**仅 rect 创建
+> blocker**。本轮探针发现 **recording-mock 路径连 rect 一起解**（不需持久化、不需 rect 真创建成功）。
+
+### 探针 1+2：ae*/db* 持久化路径均 FAIL（content 不持久化）
+
+经 eda_flow run_code(host=aether) 实跑：aeOpenDesign/aeSaveDesign/aeCloseDesign + dbNewCV/dbCrtInst/dbCrtRect/dbCheckAndSaveDesign 全无异常执行，dbGetAllCells 列出 cell 名（注册成功），**但 reopen readOnly 后 instCount=0/instHeaders=()/selSet=0**——instance+rect 均不持久化。
+
+### 探针 3：recording-mock L2.live（SUCCESS！连 rect 一起解）
+
+装 recording wrapper 包真 pa.dbNewCV/dbCrtInst/dbCrtRect/dbCheckAndSaveDesign（调真函数+记 args）→建库+source cell→exec 候选→**全 REAL API 执行+args 完整捕获**：4 newCV/3 crtInst(masters=src_a/b/c,points=0,10/20,10/40,10)/3 crtRect(layers=M1/M2/M3,bbox=70,15..170,40)/1 save。候选须写真 pyAether 脚本调真 API 否则 0 recorded=FAIL，args 错=FAIL，有牙。**rect blocker 不存在**（不需 rect 真创建，只须候选调了 dbCrtRect 且 args 正确）。
+
+### recording-mock 实施清单（下轮 full-budget，适用所有 pyAether L2 升级 case）
+
+1. check_live _LIVE_CODE：装 wrapper（包真函数）→建库+source cell→exec 候选→print RECORDED=json
+2. check_live 解析 RECORDED→验 ≥10 条（newCV target 名/crtInst×3 masters+coords+spacing/crtRect×3 layers+sizes+horizontal/no overlap/save called/only 1 target cell）
+3. reference 加 if __name__=='__main__' 块读 config.json 调 build_cell
+4. negatives: empty_stub(0 recorded)/no_save/core_deleted(无 crtInst)/wrong_layer(无 crtRect)/hardcode_src(硬编码 A cell 名 B 上 FAIL)
+5. case JSON sync: test=新 check.py/judge_layers=[L0,L1,L2.live]/prompt=真 pyAether/rationale=14 L1+12 L2=26 条
+6. .75 自验+forge 回推+Lite sync+live_eval_changes 登记
+
+### collision 警告
+
+concurrent bench-shardC session 极活跃（auto-commit sweep + 反复 rebase 覆盖 design note/MEMORY）。下轮实施前先 git pull+检查工作树 clean+确认 concurrent 已停再动笔。
+
+---
+
 ## 2026-12-11 r2433-bis 补充：recording-mock L2.live 路径 PROVEN VIABLE（独立探针，解 rect blocker）
 
 > fresh C session r2433 独立探针（与上方 r2430 concurrent 突破互补）。r2430 用
