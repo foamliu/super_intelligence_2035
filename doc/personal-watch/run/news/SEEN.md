@@ -5011,3 +5011,14 @@
 | 2026-12-11 | 澳总理阿尔巴尼斯：澳大利亚每六分钟就遭遇一次网络攻击尝试 | IT之家 | news（第 441 轮 · §2） | https://www.ithome.com/1/040/362.htm |
 | 2026-12-11 | 香港特区明年将推 AI 技能提升计划：为期 18 个月，提供免费网课 | IT之家 | news（第 441 轮 · §4） | https://www.ithome.com/1/040/329.htm |
 | 2026-12-11 | Anthropic CEO 阿莫迪怒批扎克伯格、黄仁勋：他们不理解 AI 系统的本质 | IT之家 | news（第 441 轮 · §5） | https://www.ithome.com/1/040/326.htm |
+| 2026-12-11 | 虚幻引擎 5.9 稳定版发布：AI 智能体深度入驻编辑器，支持直接调用 Claude Code/Codex/Cursor | IT之家 | news（第 442 轮 · §1） | https://www.ithome.com/1/040/428.htm |
+| 2026-12-11 | Kimi Work 接入超 30 款办公插件，含飞书/钉钉/企业微信/WPS/Notion 等 | IT之家 | news（第 442 轮 · §1） | https://www.ithome.com/1/040/417.htm |
+| 2026-12-11 | 「千问大小姐」上线阿里千问 App，成首个网友共创、官方认领 IP 形象 | IT之家 | news（第 442 轮 · §1） | https://www.ithome.com/1/040/335.htm |
+| 2026-12-11 | 凯捷研究：仅十分之一大型企业把最先进 AI 模型用于网络安全防护 | IT之家 | news（第 442 轮 · §2） | https://www.ithome.com/1/040/431.htm |
+| 2026-12-11 | 6G 标准最新进展：中国主导的核心网新架构获国际认可 | IT之家 | news（第 442 轮 · §3） | https://www.ithome.com/1/040/336.htm |
+| 2026-12-11 | 开智驾后双手离开方向盘吃东西拍视频，广西桂林一驾驶人被依法处罚 | IT之家 | news（第 442 轮 · §4） | https://www.ithome.com/1/040/435.htm |
+| 2026-12-11 | OpenAI 在华首家子公司「奥链」落地，布局供应链管理、软件开发等业务 | IT之家 | news（第 442 轮 · §5） | https://www.ithome.com/1/040/454.htm |
+| 2026-12-11 | 报道称英伟达 AI 商业模式大调整：从「卖铲子」转向「收租金」 | IT之家 | news（第 442 轮 · §5） | https://www.ithome.com/1/040/421.htm |
+| 2026-12-11 | 英伟达股价承压：黄仁勋回归行情落幕，近 1 万亿美元市值涨幅已回吐 | IT之家 | news（第 442 轮 · §5） | https://www.ithome.com/1/040/418.htm |
+| 2026-12-11 | Anthropic CEO 阿莫迪百度经历曝光：简历险被筛，与吴恩达分歧后离职 | IT之家 | news（第 442 轮 · §5） | https://www.ithome.com/1/040/414.htm |
+| 2026-12-11 | 国内首个：岩超聚能获批上海市「先进核能」项目，仿星器 AI 设计平台获专项支持 | IT之家 | news（第 442 轮 · §6） | https://www.ithome.com/1/040/476.htm |
