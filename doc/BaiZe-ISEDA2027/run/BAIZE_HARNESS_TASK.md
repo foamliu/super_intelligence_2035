@@ -52,6 +52,8 @@
 
 **🚫 不打断 predict、不改任何配置、不 kill 进程**。WAITING: 0（立即执行）。
 
+> ✅ **回填（wake1479 2026-12-11 22:33）**：总收口 = 最慢臂 **arm1**（zhulong none medium，98/500）。全程均速法 ≈1105min（12-12 16:57 前后）、窗口法保守 ≈2010min（12-13 08:02 前后）；次慢 arm5(qiming)≈16.5h、arm0≈9.8h，arm2/3/4≈2.5h 内收口。eval=容器判题(docker run_evaluation --max_workers 8)，历史单臂100题≈10min⇒500题≈50min/臂、6臂≈3–5h。完整表格+假设见 `MEMORY_HARNESS.md` 顶部「## ETA」节。
+
 ---
 
 
