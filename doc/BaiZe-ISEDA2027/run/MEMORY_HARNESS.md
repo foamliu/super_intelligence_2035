@@ -16,7 +16,7 @@ PHASE:        Phase 8 · 10臂→6臂 重启评测（run_tag=1211_doubao6x500 ·
 
 - 只读复核：inbox 最新 RUN_ID 366 = posttrain(.17) 沙盒链路四跳探测（非 harness 线，本线跳过）。无新 harness 令。
 - **6×500 predict（1211_doubao6x500）健康运行**：done/500：arm0-5 = **271/192/499/471/444/252**（合计 **2129/3000**）。ERROR=0、真实 429=0。较 wake1525（2110）+19。predict×6（zhulong×2 / zhulong-policy×2 / cline-patched×1 / run_qiming_predict×1，全 ppid=1，CPU 0.0–0.8%、RSS ≤46MB）+ gw_proxy×6（ppid=1）存活。最新产物 mtime 02:20（now 02:22），全臂推进。**arm2 已 499/500 近收口（剩 1）**，arm3 471、arm4 444；arm1（无 policy zhulong medium，192）与 arm5（qiming，252）仍最慢，为收口瓶颈（与 ETA 预测一致）。
-- git：HEAD==origin/main（本轮 pull 得 `ad2bb83235` posttrain MEMORY 心跳，无本线文件冲突）。无本线待提交（仅 MEMORY 本轮心跳待提交）。
+- **git 事故（已妥善交付，供下轮/运维参考）**：共享副本上出现「interactive rebase in progress」残留（`pull --rebase --autostash` 与本人 `git merge` 竞争所致，orig-head=0ae977faac 即本轮心跳提交）。按 AGENTS.md「不 reset --hard / 不删别线 stash」，**未自行 abort**，改用 **隔离 worktree** 完成推送：`git worktree add --detach /tmp/gitpush_harness origin/main` → `cherry-pick 0ae977faac` → `git push origin HEAD:main`（=7c90ec4cc9，已入 origin/main）。残留 rebase 由 loop 自身 `git_sync_and_push` 的 `git rebase --abort` 兜底（≤15min）。stale autostash（pretrain 19:30 心跳）已备份 `/tmp/autostash_pretrain_memory.diff`，未动。
 - 无待办。WAITING:1（predict 运行中）。
 
 ## wake1525 02:16 · 空闲巡检（无新令，6×500 predict 运行中）
