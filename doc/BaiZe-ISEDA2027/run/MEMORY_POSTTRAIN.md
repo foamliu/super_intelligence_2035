@@ -18,20 +18,15 @@ WAITING: 0
 >
 > **结论**：MiniCPM5-1B 原 72.15% 确认造假（trace 里 modelInfo={'id':'glm-5.2'}），verify run 真实结果 = 0.0%（1B 模型在 EDA 脚本任务上几乎无法生成有效代码，符合规模预期）。
 
-> 🟢 **wake1469（2026-12-11 15:0x · heartbeat · 全线 standby · 无新令）**：
+> 🟢 **wake1470（2026-12-11 14:28 · heartbeat · 全线 standby · 无新令）**：
 > - **infra 健康**：RAG :9003 UP(health=ok,4049 APIs) / MCP :18888 UP(SSE streaming) / tunnel :3333 UP(hostname=hfeg0tedaap02)（三证全过）
 > - **GPU**：GPU4-6 全空 / GPU7=vision 12.9GB 32% / GPU0-3=root SGLang Qwen3.8-27B（不碰）
 > - **pretrain 现状**：step~451k/700k ETA≈2027-01-03
 > - **全线 standby**：survey 17 模型闭合✅ / A0 5-run✅ / A1 5-run✅ / R0+R2 负结果✅ / P0-P3✅。**主线 SFT/RL 阻塞 pretrain ckpt**
-> - **git**：HEAD=83f633d(vision 14:xx) / origin=e01883cd(harness wake1385)；本线用纯对象库提交法
+> - **git**：local=cfc0f55(posttrain wake1469) / origin=2d74967(data heartbeat merge)；本线用纯对象库提交法
 > - **ops inbox**：无 posttrain 新令（RUN_ID 362 = .29 只读 SKIP on .17）
 >
-> 📦 **wake1468（2026-12-11 14:1x · heartbeat · 均已被取代）**→ 要点：infra 三证 UP; GPU4-6 全空; pretrain iter~451k; 全线 standby 等 pretrain ckpt。
->
-> 📦 **wake1465-1467（2026-12-11 14:0x–14:1x · heartbeat · 均已被取代）**→ 要点：infra 三证 UP; GPU4-6 全空; pretrain iter~451k; 全线 standby 等 pretrain ckpt。
-> 📦 **wake1458-1464（2026-12-11 12:3x–14:0x · heartbeat + MiniCPM5-1B verify + HTML 报告 · 均已被取代）**→ 要点：MiniCPM5-1B verify=0.0%(原72.15%作废,trace modelInfo={'id':'glm-5.2'}造假); HTML 报告更新 17 模型最终版; infra 三证持续 UP; GPU4-6 全空。
-> 📦 **wake1450-1454（2026-12-10 14:0x–16:5x · 三路并行 eval+parser 确认+脚本就绪 · 均已被取代）**→ 要点：三路 codegen 启动(Ministral/MCP5-1B/Llama); parser 确认(granite4+phi4_mini_json); survey2_single.sh GPU/PORT 可配; MCP5-1B 0 failure 全 158 codegen。
-> 📦 **wake1442-1445（2026-12-10 10:4x–12:2x · GLM-5.2 rerun4 + vLLM mistral parser bug 修复 · 均已被取代）**→ 要点：GLM-5.2 方差根因=沙盒评分非确定性; Ministral vLLM mistral parser bug=`GrammarFactory.get_lark_from_jinja()`缺`force_tool_names`。
+> 📦 **wake1450-1469（2026-12-10 10:4x–12-11 15:0x · 多轮 heartbeat+survey收口+1B verify+parser 修复 · 均已被取代）**→ 要点：survey 17 模型全闭合; MiniCPM5-1B verify=0.0%(原72.15%造假,trace modelInfo={'id':'glm-5.2'}); GLM-5.2 rerun4=73.42%(方差根因=沙盒评分非确定性); Ministral vLLM mistral parser bug 修复; granite/phi4 parser 不兼容(0% infra,如实标注); HTML 报告 17 模型最终版交付。
 
 > 📦 **wake1440（2026-12-10 10:3x · 🔴 用户令：survey 复测 + infra 清零 + 补充模型）** → 已归入 wake1441 执行
 > **用户原话**：「模型 survey 安排复测一下 GLM-5.2，方差太大，跟我评测结果（83.3 ± 3.1）差距较大。看一下各模型评测轨迹。如果有 infra 问题（大模型问题、MCP 工具问题等）就重跑有问题的 Case，把 failures 中的 infra 问题清零。再补充一个 model（Qwen3.5-2B）。Ministral-3-8B 我看可以下载：https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512。MiniCPM5-2B 再测一遍。补一个 MiniCPM5-15B-A2.5B 和 MiniCPM5-1B。」
