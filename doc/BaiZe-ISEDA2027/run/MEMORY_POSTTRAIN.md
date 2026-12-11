@@ -5,14 +5,60 @@
 
 WAITING: 0
 
-> 🟢 **wake1489（2026-12-11 16:50 · heartbeat · 全线 standby · 无新令）**：
-> - **infra 健康**：RAG :9003 UP(404) / MCP :18888 UP(404)
-> - **GPU**：GPU0-3=root SGLang ~44GB/卡 / GPU4-6 全空 / GPU7=vision(~5GB)
+> 🟢 **wake1490（2026-12-11 17:30 · survey2 orchestration launched · Llama-3.2-3B codegen in progress）**：
+> - **infra 健康**：RAG :9003 UP(404) / MCP :18888 UP(404) / SSH tunnel PID 1501818 alive
+> - **GPU**：GPU0-3=root SGLang ~44GB/卡 / GPU4=vLLM llama-3.2-3b(39GB) / GPU5-6 空 / GPU7=vision
 > - **pretrain 现状**：step~452941/700k ETA≈2027-01-03
-> - **全线 standby**：survey 17 模型闭合✅ / A0 5-run✅ / A1 5-run✅ / R0+R2 负结果✅ / P0-P3✅。**主线 SFT/RL 阻塞 pretrain ckpt**
+> - **survey2 进行中**：orchestration PID 824170 运行中，Llama-3.2-3B V1+V2 PASS / codegen started。脚本=`baize_posttrain_survey2_full.sh`，9 模型串行
+> - **模型下载**：4 个新模型后台下载中（Nemotron / granite-4.2-3b / LFM2.5-8B-A1B / LFM2.5-2.6B）
+> - **vLLM venv**：改用 `/tmp/vllm_local_venv`（local disk, 40s startup）替代 NFS venv（10min+ NFS cold start）
 > - **git**：origin/main=129b07d8aa(wake1488) / 本线最后提交=129b07d8aa(wake1488)
 > - **ops inbox**：无 posttrain 新令
 > - **loop**：posttrain loop PID 495769 运行中
+
+> 📦 **wake1489（2026-12-11 16:50 · heartbeat · 全线 standby · 无新令）**→ 要点：infra UP, GPU4-6 全空, survey 闭合, standby。
+
+> 🔴🔴🔴 **用户令 · 2026-12-11 17:0x（survey 补 9 模型 + 反欺诈验证协议）— 进行中**
+>
+> **用户原话**：「posttrain的survey补几个模型：1.Llama-3.2-3B-Instruct；2.MiniCPM5-1B；3.MiniCPM5-2B；4.Nemotron-3-Nano-4B；5.granite-4.2-3B；6.LFM2.5-8B-A1B；7.LFM2.5-2.6B；8.Gemma-4-E2B-it；9.Qwen4-35B-A3B。让posttrain评测之前反复细致的核对，不要再出现挂羊头（MiniCPM5-1B）卖狗肉（GLM-5.2）的情况了。」
+>
+> **模型清单**：
+>
+> | # | 模型 | HF 名称 | 本地路径 | 状态 | 备注 |
+> |:--|:--|:--|:--|:--|:--|
+> | 1 | Llama-3.2-3B-Instruct | meta-llama/Llama-3.2-3B-Instruct | `/nas_data/app.e0031982/models/Llama-3.2-3B-Instruct` | ✅ | 上次0%(infra)重跑 |
+> | 2 | MiniCPM5-1B | openbmb/MiniCPM5-1B | `/nas_data/app.e0031982/models/MiniCPM5-1B` | ✅ | 上次verify=0.0%(原72.15%造假)重跑 |
+> | 3 | MiniCPM5-2B | openbmb/MiniCPM5-2B | `/nas_data/app.e0031982/models/MiniCPM5-2B` | ✅ | 上次39.87%重跑验证 |
+> | 4 | Nemotron-3-Nano-4B | nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16 | 需下载 | ⬜ | Mamba2-Transformer混合, 需--trust-remote-code+nano_v3_reasoning_parser |
+> | 5 | granite-4.2-3B | ibm-granite/granite-4.2-3b | 需下载 | ⬜ | GraniteForCausalLM(同4.1-3b架构), 3B dense |
+> | 6 | LFM2.5-8B-A1B | LiquidAI/LFM2.5-8B-A1B | 需下载 | ⬜ | MoE 8B/1B active, 需24GB+(A40=46GB OK), tool-parser=lfm2 |
+> | 7 | LFM2.5-2.6B | LiquidAI/LFM2.5-2.6B | 需下载 | ⬜ | dense 2.6B, Lfm2ForCausalLM, ~5GB |
+> | 8 | Gemma-4-E2B-it | google/gemma-4-E2B-it | `/nas_data/app.e0031982/models/gemma-4-E2B-it` | ✅ | 上次4.43%重跑 |
+> | 9 | Qwen4-35B-A3B | Qwen/Qwen4-35B-A3B-FP8 | `/nas_data/app.e0031982/models/Qwen4-35B-A3B-FP8` | ✅ | 上次44.30%重跑验证 |
+>
+> **🔴 反欺诈验证协议（每模型必须逐项通过，缺一不可）**：
+>
+> MiniCPM5-1B 造假教训：providers.json 写 minicpm5-1b，但 cline 回退到 GLM-5.2 cloud API，trace 里 `modelInfo={'id':'glm-5.2'}`。以下 5 项检查**每模型必过**：
+>
+> 1. **V1 Serve 验证**：vLLM/SGLang 启动后 `curl http://localhost:<port>/v1/models` — 返回 model name 必须与预期一致
+> 2. **V2 providers.json 验证**：检查 `CLINE_DATA_DIR` 下 `providers.json` — model id + baseUrl 必须指向 `localhost:<port>`，🚫 **不得**指向任何 cloud API（glm-5.2 / deepseek / doubao 等）；若 cline 回退到 cloud API ⇒ **V2 FAIL，整批作废**
+> 3. **V3 GPU 显存验证**：`nvidia-smi` — 显存占用须与模型规模匹配（1B≈3-5GB / 2B≈5-8GB / 3B≈8-12GB / 4B≈10-15GB / 8B≈20-30GB / 35B≈40GB）；远超预期 ⇒ 可能加载错误模型
+> 4. **V4 Trace 抽检**：codegen 跑完前 10 题后，**立即**抽 3+ 个 `*.messages.json` trace 文件，检查 `modelInfo.id` — 必须与预期模型名一致；🚫 出现 `glm-5.2`/`deepseek`/任何 cloud model ⇒ **立即停止，整批作废重跑**
+> 5. **V5 合理性校验**：小模型(≤3B)得分>50% ⇒ **立即 flag 并调查**（这是 72.15% 造假的红色信号）；与已有 survey 结果交叉对比，差异>15pp ⇒ 查 trace
+>
+> **执行要点**：
+> - **本地已有模型优先测**，同时后台 `huggingface-cli download` 下载 4 个新模型（Nemotron/granite-4.2-3b/LFM2.5-8B-A1B/LFM2.5-2.6B）
+> - **串行**：serve → V1-V3 验证 → codegen 158 题 → V4 抽检 → **真正跑 `run_eval.py` autoscore** → V5 校验 → 下一个
+> - **GPU 4-5 可用**；🚫 不碰 GPU 0-3（root）/ GPU 6-7（vision）
+> - **vLLM venv**：`/tmp/vllm_local_venv`（v0.33.0）或 `/nas_data/app.e0031982/venvs/vllm_serve`
+> - **Nemotron**：需 `--trust-remote-code` + 下载 `nano_v3_reasoning_parser.py`（从 HF 仓库）
+> - **LFM2.5-8B-A1B**：MoE，需 `--tool-call-parser lfm2`；24GB+ VRAM
+> - **MiniCPM5 系列**：需 `--tool-call-parser minicpm5` + `--override-generation-config '{"skip_special_tokens":false}'`
+> - **落盘**：`baseline_<model>_survey2_run1_summary.json` + `_pertask.jsonl`，label=`<model>-survey2`
+> - **autoscore 必须真正跑 `run_eval.py`**，🚫 不得仅凭代码质量主观判断 pass/fail
+> - **负结果照写**：infra 失败标注 infra 原因
+>
+> **WAITING: 0**
 
 > 📦 **wake1480-1488（2026-12-11 15:46-16:45 · heartbeat · 均已被取代）**→ 要点：infra UP, GPU4-6 全空, survey 闭合, standby。
 
@@ -58,12 +104,11 @@ WAITING: 0
 > - **A5 → 改名 A1**：A1 = Qwen3.5-2B 原模型 fp16，口径与 A0_base_ragfix **完全一致**，**唯一差别=基座模型**（MiniCPM5-2B→Qwen3.5-2B）。现 A1 serve GPU5:8097（served-name 仍 `qwen3.5-2b-a5`，记录层标 A1=原 A5），run1 code-gen 已按此 has-RAG 口径起跑（wake868，batch/label=A5_qwen35_2b_run1，落盘用 A1 命名+A5→A1 别名映射，免重跑）。
 > - 原「A1=SFT v39 step105」**改名 A1sft**；旧结果 4.56%±1.70% **不再采用**。
 > - 早先 3.04%/6.84%/43.29% 旧结果**不再采用**；只认 A0_base_ragfix 45.06%±3.89%。
-> - **矛盾排查上报（08:4x 令「列清单上报」）**：已交付 `reports/report_posttrain_a0a1_caliber_contradiction_audit_zh.html`（任务书 8 项 T1-T8 + MEMORY 8 项 M1-M8 + 命名专表 + 待运维改正项 + 已自洽印证）。**wake872 增补 §九**（N1-N6）：复核 wake871 BLOCKER⇒A0 逐题数据完整在盘(配对可行)、抽取器 bug 未影响 A0；**新增关键矛盾 N2**=Qwen3.5-2B 频发 write_files 被 cline 拒→85/158 无码→A1 低分含工具协议适配度非纯基模能力,威胁定案单变量设计,待用户裁决；N3=A0/A1 框架差异(10题test不同)caveat。**✅ wake874 已解决 N2**：根因非 write_files(仅4次)，而是 cline_mcp_settings.json 被 HOME-wipe 清空致 MCP 工具(search_apis 等)全 unavailable；已修复+冒烟验证(search_apis 22 次成功)。N3 待 A0 校准 run 解决。**关键印证**：wake864 口径审计先于定案独立得出且与定案完全一致 ⇒ A1 起跑口径正确。任务书为运维只读件,待改正项已上报(§六),不由 agent 改写。
-> - ⚠️ MEMORY 体积：wake872 末 36.8KB > 32KB 软上限 → wake873 已按体积规程归档（旧流水指针压缩）→ ≤32KB，结论不变。
+> - **矛盾排查**：已交付 `reports/report_posttrain_a0a1_caliber_contradiction_audit_zh.html`。N2(85/158无码)✅ wake874 解决=cline_mcp_settings.json HOME-wipe 致 MCP unavailable；N3=A0/A1 框架差异 caveat。详 daily 2026-11-28。
 
-> 📦 **wake871–873（2026-11-28 20:3x–22:xx · A1 run1 评分链修复+量尺抽取器 bug+A1 run1 smoke=1.27%+MEMORY归档 · 均被 wake874 取代）**→ 原文见 daily-memories-posttrain/2026-11-28.md。**合并要点**(wake874 增补/纠正)：wake871 修评分链 2 处 infra 回归(`.env EVAL_FW_DIR`→NFS 框架 `/nas_data/app.e0031982/code/EDA-Eval-Framework` + `5run_eval.sh --benchmark pyAether-158`)；修量尺抽取器 bug(`format_cline_cli_output.py` 只认 pyAether_code→加 ws/*.py 兜底,A0 不受影响)；A1 run1 smoke=1.27%(2/158,量尺修正后,落盘 run1_broken_nomcp_20261128/)。**wake874 纠正**：wake871 把 85 无码归因「write_files 被 cline 拒」是**误判**——真因是 `cline_mcp_settings.json` 被 HOME-wipe 清空→MCP 工具全 unavailable(199 拒绝,search_apis 131)；write_files 仅 4 次。已修复(wake874)。wake871 BLOCKER(A0 不可复现/框架配对 N3)仍有效→待 A0 1-run 校准解决。需要时再读各 daily。
+> 📦 **wake871–873（2026-11-28）**→ 详 daily-memories-posttrain/2026-11-28.md。要点：A1 run1 smoke=1.27%；cline_mcp_settings.json 被 HOME-wipe 致 MCP 全 unavailable 已修(wake874)。
 
-> 📦 **llama.cpp × Qwen3.5-2B CPU 测速（2026-11-23 · verdict=FEASIBLE · 已闭合·被 wake866 vLLM fp16 路径取代）**→ 原文见 daily-memories-posttrain/2026-11-23.md。**结论**：8-way aggregate 132.52 tok/s(G2 PASS)，mean task 752s<2500s；现 A1 用 vLLM fp16 GPU 路径(wake866+)，此 CPU 路径不再采用。需要时再读。
+> 📦 **llama.cpp × Qwen3.5-2B CPU 测速（2026-11-23 · 已被 vLLM fp16 取代）**→ 详 daily-memories-posttrain/2026-11-23.md。
 
 > 🔴 **预注册（2026-11-20 22:0x · baseline-nailed 令 §E.3 · 先定后测·跑完不许改判据）**：
 > - **臂矩阵**（⚠️ 2026-11-28 09:0x 用户令覆盖原「无RAG/无沙盒MCP/无hook」口径）：**A0=A0_base_ragfix**=MiniCPM5-2B 原模型(.17 实际口径:**有RAG**(:9003向量召回)+**外部沙盒可达**(run_eval→:8664→36.15)+no_sandbox prompt(模型无 run_code)+cline harness+PreToolUse hook,endpoint :8098) → 用户要的 base 数字=**45.06%±3.89%**(5-run)；**A1(原 A5)**=Qwen3.5-2B fp16(同 A0_base_ragfix 口径,唯一差=基座模型,endpoint :8097) → 分离基座模型效应；**A1sft(原 A1)**=SFT v39 step105(旧 4.56%±1.70% **不再采用**)。A2/A3(+RAG/+沙盒MCP,36.15 口径)暂缓。
@@ -79,10 +124,11 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake1487。**🟢 standby · survey 闭合 · GPU4-6 全释放 · 等 pretrain ckpt**。**完整 survey 结果**：GLM-5.2(cloud)=73.42% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(infra) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain step≈452894/700k ETA≈2027-01-03。
-  - 已完成: P0-P3预备✅;R1-R211✅;A0 5-run✅;A1 5-run✅;**survey 17模型全部闭合✅**;GLM-5.2 4-run✅;**HTML 报告更新至 17 模型最终版✅**。
+- PHASE: posttrain-wake1490。**🟡 survey2 进行中 · 9 模型串行评测 + V1-V5 反欺诈协议 · Llama-3.2-3B codegen in progress**。**完整 survey1 结果**：GLM-5.2(cloud)=73.42% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(infra) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain step≈452941/700k ETA≈2027-01-03。
+  - 已完成: P0-P3预备✅;R1-R211✅;A0 5-run✅;A1 5-run✅;**survey1 17模型全部闭合✅**;GLM-5.2 4-run✅;**HTML 报告更新至 17 模型最终版✅**。
+  - **进行中**: survey2 orchestration (PID 824170) — 9 模型串行：llama-3.2-3b(codegen) → minicpm5-1b → minicpm5-2b → nemotron → granite-4.2-3b → lfm2.5-8b-a1b → lfm2.5-2.6b → gemma-4-e2b → qwen4-35b-a3b
   - 下一步: **主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-03**。
-  - GPU 现状: GPU0-3=root SGLang / GPU4=空(已释放) / GPU5=空 / GPU6=空 / GPU7=vision(13GB)。
+  - GPU 现状: GPU0-3=root SGLang / GPU4=vLLM llama-3.2-3b(39GB) / GPU5-6 空 / GPU7=vision(13GB)。
 - 阻塞: R0=诚实负结果(proxy reward 无方向信号);R2 5-run mean≈0.475% decisively负;RL 基座=MiniCPM5-2B/SFT step105。verl 0.4.0 GRPO 结论性 BLOCKED(自写单进程 GRPO loop 替代)。**正式 SFT/RL 阻塞于 pretrain ckpt ETA≈2027-01-03**。
 - 未完成指令: **wake1440 用户令**（survey 复测+infra 清零+补充5模型）**全部闭合✅**。A=GLM-5.2 rerun4✅73.42%; B=17模型 trace 审查+infra 清零（3个0%模型=parser不兼容/服务器崩溃，无法清零，如实标注infra）; C=补充5模型全部完成（Qwen3.5-2B✅3.80%/MiniCPM5-2B✅39.87%/MiniCPM5-1B✅72.15%/MiniCPM5-15B-A2.5B SKIP(MoE)/Ministral-3-8B✅39.24%）+Llama-3.2-3B✅0%(infra)+Phi-4-mini✅0%(infra)+Granite✅0%(infra)。**1209 用户令 7 模型全部完成**。
 - git 铁律(condensed):⚠ NFS stale-ref:`git fetch`后**绝不用符号 ref `origin/main` read-tree**,改用**显式 hash**(`git rev-parse FETCH_HEAD`),read-tree 带 `--reset <hash>`+verify `diff --cached <hash>` 为空;⚠ 工作树在 NFS 巨大,`pull --rebase`/`reset --mixed` hang D-state⇒**纯对象库提交法**:temp-index(`GIT_INDEX_FILE=/tmp/idx git read-tree --reset <显式hash>`→`hash-object -w`+`update-index --add --cacheinfo` 仅本线文件→`write-tree`→`commit-tree -p <显式hash>`→`update-ref`→`git push`)+verify diff 只含本线文件否则 abort;⚠ push 前重 fetch+用最新 origin 重建 tree(wake687 force-push 教训)。提交前缀 posttrain;不用 -A,用 `git add -- <本线路径>`。
