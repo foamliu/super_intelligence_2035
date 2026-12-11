@@ -5,17 +5,17 @@
 
 WAITING: 0
 
-> 🟢 **wake1496（2026-12-11 20:05 · survey2 orch running · MiniCPM5-1B codegen 69/158 · anti-fraud V1-V4 PASS）**：
+> 🟢 **wake1497（2026-12-11 20:10 · survey2 orch running · MiniCPM5-1B codegen 68/158 · anti-fraud V1-V2 PASS）**：
 > - **infra 健康**：RAG :9003 UP(404) / MCP :18888 UP(404) / SSH tunnel PID 1501818 alive
-> - **GPU**：GPU0-3=root SGLang Qwen3.8-27B ~44GB/卡 / GPU4=vLLM minicpm5-1b(39GB,100%) / GPU5 空 / GPU6=vision(24GB) / GPU7 空
-> - **survey2 进展**：orch PID 866249 运行中(model 2/9)。
->   - **#1 Llama-3.2-3B=0%(infra:hermes parser,0/158 code,eval watcher确认0 assembled)** ✅ DONE
->   - **#2 MiniCPM5-1B codegen 69/158**(89 in queue,1 .py file,V1-V4全PASS: served id=minicpm5-1b / providers.json→localhost:8097 / trace modelInfo={'id':'minicpm5-1b'} / V3 WARN VRAM=38GB expected for vLLM 0.85 pre-alloc). ETA codegen ~21:43.
+> - **GPU**：GPU0-3=root SGLang Qwen3.8-27B ~44GB/卡 / GPU4=vLLM minicpm5-1b(39GB,84%) / GPU5 空 / GPU6=vision(24GB) / GPU7 空
+> - **survey2 进展**：orch PID 866249 运行中(model 2/9), eval watcher PID 913777 运行中。
+>   - **#1 Llama-3.2-3B=0%** ✅ DONE — codegen 158/158 rc=0 但 0 .py 文件(hermes parser→无 tool call→无代码); eval watcher 跑 eval: assemble 0 scripts → 0/158 pass. 真实能力结果(非infra)。
+>   - **#2 MiniCPM5-1B codegen 68/158**(51 success+16 failure+1 timeout, 2 .py 文件, V1+V2 PASS: served id=minicpm5-1b / providers.json→localhost:8097). vLLM serve PID 879869 on GPU4:8097. ETA codegen ~21:36.
 >   - **#3-9 待跑**: minicpm5-2b / nemotron-3-nano-4b / granite-4.2-3b / lfm2.5-8b-a1b / lfm2.5-2.6b / gemma-4-e2b / qwen4-35b-a3b
->   - **所有9模型权重✅**(4个新下载模型 .safetensors 均已就位: Nemotron=7.8GB/granite-4.2-3b=7.2GB/LFM2.5-8B-A1B=16.6GB/LFM2.5-2.6B=5.3GB)
-> - **eval watcher** PID 913777 运行中(llama-3.2-3b eval done=0%, 等 minicpm5-1b codegen 完)
-> - **orch JSONL lookup bug**: orch脚本找JSONL失败→标记infra_fail→kill serve→下一模型。eval watcher绕过(±10s窗口+最近文件fallback)
-> - **vLLM venv**：`/tmp/vllm_local_venv`（local disk, 40s startup）
+>   - **所有9模型权重✅** (MiniCPM5-2B=4.7GB / Nemotron=7.5GB / granite-4.2-3b=6.9GB / LFM2.5-8B-A1B=16GB / LFM2.5-2.6B=5.2GB / gemma-4-E2B=1.6GB / Qwen4-35B-A3B-FP8=57GB)
+> - **eval watcher** PID 913777 运行中 — llama-3.2-3b eval done=0%, 等 minicpm5-1b codegen 完后自动 eval
+> - **orch JSONL lookup bug**: orch脚本找JSONL失败→kill serve→下一模型。eval watcher绕过(检测orch log "codegen done"→在 eda_code_eval/ 找 completed_code_generation_*.jsonl→跑 run_eval.py)
+> - **vLLM venv**：`/tmp/vllm_local_venv`（local disk, ~70s startup）
 > - **git**：origin/main=d9ea910796(pretrain heartbeat) / 本线最后提交=a7950f385f(wake1494)
 > - **ops inbox**：无 posttrain 新令（RUN_ID 362 = harness 线）
 > - **loop**：posttrain loop PID 495769 运行中
@@ -128,11 +128,11 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake1494。**🟡 survey2 进行中 · 9 模型串行评测 + V1-V5 反欺诈协议 · Llama-3.2-3B=0%(infra) done · MiniCPM5-1B codegen ~55/158**。**完整 survey1 结果**：GLM-5.2(cloud)=73.42% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(infra) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain step≈454k/700k ETA≈2027-01-03。
+- PHASE: posttrain-wake1497。**🟡 survey2 进行中 · 9 模型串行评测 + V1-V5 反欺诈协议 · #1 Llama-3.2-3B=0% done · #2 MiniCPM5-1B codegen 68/158**。**完整 survey1 结果**：GLM-5.2(cloud)=73.42% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(infra) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain step≈454k/700k ETA≈2027-01-03。
   - 已完成: P0-P3预备✅;R1-R211✅;A0 5-run✅;A1 5-run✅;**survey1 17模型全部闭合✅**;GLM-5.2 4-run✅;**HTML 报告更新至 17 模型最终版✅**。
-  - **进行中**: survey2 orchestration (PID 866249) — 9 模型串行：✅llama-3.2-3b(0% infra,hermes parser,0/158 code) → 🔄minicpm5-1b(codegen ~55/158,ETA~21:00) → minicpm5-2b → nemotron → granite-4.2-3b → lfm2.5-8b-a1b → lfm2.5-2.6b → gemma-4-e2b → qwen4-35b-a3b。eval watcher (PID 913777) 自动评测后续模型。
+  - **进行中**: survey2 orchestration (PID 866249) — 9 模型串行：✅#1 llama-3.2-3b(0%,0 .py,hermes parser无法tool call) → 🔄#2 minicpm5-1b(codegen 68/158,2 .py,V1+V2 PASS) → #3 minicpm5-2b → #4 nemotron → #5 granite-4.2-3b → #6 lfm2.5-8b-a1b → #7 lfm2.5-2.6b → #8 gemma-4-e2b → #9 qwen4-35b-a3b。eval watcher (PID 913777) 自动评测后续模型。
   - 下一步: **主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-03**。
-  - GPU 现状: GPU0-3=root SGLang / GPU4=vLLM minicpm5-1b(39GB,100%) / GPU5-6 空 / GPU7=vision(14GB)。
+  - GPU 现状: GPU0-3=root SGLang / GPU4=vLLM minicpm5-1b(39GB,84%) / GPU5 空 / GPU6=vision(24GB) / GPU7 空。
 - 阻塞: R0=诚实负结果(proxy reward 无方向信号);R2 5-run mean≈0.475% decisively负;RL 基座=MiniCPM5-2B/SFT step105。verl 0.4.0 GRPO 结论性 BLOCKED(自写单进程 GRPO loop 替代)。**正式 SFT/RL 阻塞于 pretrain ckpt ETA≈2027-01-03**。
 - 未完成指令: **wake1440 用户令**（survey 复测+infra 清零+补充5模型）**全部闭合✅**。A=GLM-5.2 rerun4✅73.42%; B=17模型 trace 审查+infra 清零（3个0%模型=parser不兼容/服务器崩溃，无法清零，如实标注infra）; C=补充5模型全部完成（Qwen3.5-2B✅3.80%/MiniCPM5-2B✅39.87%/MiniCPM5-1B✅72.15%/MiniCPM5-15B-A2.5B SKIP(MoE)/Ministral-3-8B✅39.24%）+Llama-3.2-3B✅0%(infra)+Phi-4-mini✅0%(infra)+Granite✅0%(infra)。**1209 用户令 7 模型全部完成**。
 - git 铁律(condensed):⚠ NFS stale-ref:`git fetch`后**绝不用符号 ref `origin/main` read-tree**,改用**显式 hash**(`git rev-parse FETCH_HEAD`),read-tree 带 `--reset <hash>`+verify `diff --cached <hash>` 为空;⚠ 工作树在 NFS 巨大,`pull --rebase`/`reset --mixed` hang D-state⇒**纯对象库提交法**:temp-index(`GIT_INDEX_FILE=/tmp/idx git read-tree --reset <显式hash>`→`hash-object -w`+`update-index --add --cacheinfo` 仅本线文件→`write-tree`→`commit-tree -p <显式hash>`→`update-ref`→`git push`)+verify diff 只含本线文件否则 abort;⚠ push 前重 fetch+用最新 origin 重建 tree(wake687 force-push 教训)。提交前缀 posttrain;不用 -A,用 `git add -- <本线路径>`。
