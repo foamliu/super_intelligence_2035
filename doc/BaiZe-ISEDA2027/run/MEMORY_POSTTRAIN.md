@@ -5,26 +5,25 @@
 
 WAITING: 0
 
-> 🟡 **wake1522（2026-12-11 23:52 · heartbeat · survey2 #3 codegen 71/158 tasks, 52 .py, actively producing · 🔴 sandbox .75 still HARD DOWN · V1-V4 all PASS re-verified · 12-09 order 7 models all complete ✅ · GLM-5.2 done 73.42% ✅）**：
-> - **infra 部分**：RAG :9003 UP(11744 docs) / MCP :18888 UP(404) / vLLM :8097 serving minicpm5-2b(PID 1040012, GPU4 38823MB 100%util) ✅
-> - **🔴 sandbox .75 STILL HARD DOWN**：SSH to 10.129.32.75:22 times out (rc=255). **eval 无法产出 pass/fail**. .75 恢复后需重跑所有已完成 codegen 模型的 eval.
+> 🟡 **wake1523（2026-12-12 00:15 · heartbeat · survey2 #3 codegen 85/158, 58 .py, actively producing · 🔴 sandbox .75 STILL HARD DOWN (pingable but SSH port 22 timeout from both .17 and 36.15) · eval watcher killed (redundant+path bug+race condition with orch) · re-eval script created for when sandbox returns）**：
+> - **infra 部分**：RAG :9003 UP(200) / MCP :18888 UP(404) / vLLM :8097 serving minicpm5-2b(PID 1040012, GPU4 38823MB 100%util) ✅
+> - **🔴 sandbox .75 STILL HARD DOWN**：Host pingable (0% packet loss) but SSH port 22 times out from both .17 AND via 36.15 tunnel. All sandbox ports (8664/8665/8653/8669) dead. SSH tunnel PID 1501818 to 36.15 alive but forwarded ports to .75 non-functional. **eval 无法产出 pass/fail**. This is infra — cannot fix without .75 SSH service restart.
 > - **GPU**：GPU0-3=root SGLang(Qwen3.8-27B TP4 ~44GB/卡) / GPU4=vLLM minicpm5-2b(38823MB,100%util) / GPU5 空 / GPU6=vision(24395MB) / GPU7 空
-> - **survey2 进展**：orch PID 866249 running(5.4h), eval watcher PID 913777 running(4.5h).
+> - **survey2 进展**：orch PID 866249 running(~6h).
 >   - **#1 Llama-3.2-3B** ✅ DONE — FATAL: no JSONL(hermes parser incompatible,0 .py). Summary saved(infra_fail).
->   - **#2 MiniCPM5-1B** ✅ DONE — 158 entries,6 .py(1B too small). eval rc=0 but no final_report(sandbox down). pass=N/A. V1+V2 PASS. Summary saved.
->   - **#3 MiniCPM5-2B** 🔄 RUNNING — codegen started 22:06, **71/158 task dirs, 52 .py files (actively producing, latest .py 23:49)**. 8 cline workers active. V1+V2 PASS(re-verified: per-worker providers.json=`minicpm5-2b@127.0.0.1:8097`), V3 WARN(38823MB=0.85 gpu_mem_util pre-alloc,expected), **V4 PASS**(3 trace samples all show minicpm5-2b, no cloud model). batch=2026_1211_220613. ETA ~2h more(~02:00).
->   - **#4-9 待跑**(all models downloaded ✅): nemotron-3-nano-4b(✅/hermes/--trust-remote-code) / granite-4.2-3b(✅/granite42) / lfm2.5-8b-a1b(✅/lfm2/--trust-remote-code) / lfm2.5-2.6b(✅/lfm2/--trust-remote-code) / gemma-4-e2b(✅/gemma4) / qwen4-35b-a3b(✅/SGLang auto)
+>   - **#2 MiniCPM5-1B** ✅ DONE — 158 entries,6 .py(1B too small). eval fail(sandbox down). pass=N/A. V1+V2 PASS. Summary saved.
+>   - **#3 MiniCPM5-2B** 🔄 RUNNING — codegen started 22:06, **85/158 task dirs, 58 .py files (actively producing, 2 .py in last 10min)**. V1+V2 PASS, V3 WARN(expected 0.85 util pre-alloc), V4 PASS. batch=2026_1211_220615. ETA ~4h more(~04:30).
+>   - **#4-9 待跑**(all models downloaded ✅): nemotron-3-nano-4b / granite-4.2-3b / lfm2.5-8b-a1b / lfm2.5-2.6b / gemma-4-e2b / qwen4-35b-a3b
 >   - **所有9模型权重✅ confirmed** + **所有 parser✅ verified in vLLM venv**
->   - ⚠ stale placeholder summaries (minicpm5-2b/nemotron at 17:19, "model not yet downloaded") will be overwritten by orch when reached
-> - **eval watcher** PID 913777 — auto-eval after codegen, all fail (sandbox down, assemble rc=1)
-> - **plan**: orch continues #3-9 codegen (sandbox-independent); .75 恢复后重跑所有 eval
-> - **12-09 order 7 models all complete ✅**: Qwen3.5-4B/Qwen3.5-9B/Gemma4-E2B/Gemma4-E4B/Phi-4-mini/Granite4.2-8B/Ministral-3-8B — all in survey1 (17 models, HTML report delivered)
-> - **GLM-5.2 reference done ✅**: rerun4=73.42%(116/158), user measurement=83.3±3.1, variance from sandbox non-determinism
+> - **eval watcher KILLED** (PID 913777): was redundant with orch's own eval step, had JSONL path bug (passed basename from results dir but patch_config looks in EVAL_CODE_DIR), caused race condition on config.yaml. **Re-eval script created**: `baize_posttrain_survey2_reeval.sh` — run after sandbox .75 recovers to re-eval all models with codegen done but no valid pass rate.
+> - **plan**: orch continues #3-9 codegen (sandbox-independent); .75 恢复后 run `baize_posttrain_survey2_reeval.sh` to re-eval all
+> - **12-09 order 7 models all complete ✅**: survey1 (17 models, HTML report delivered)
+> - **GLM-5.2 reference done ✅**: rerun4=73.42%(116/158), user=83.3±3.1
 > - **pretrain**：iter~456k/700k, ETA≈2027-01-03
-> - **loop**：posttrain loop PID 495769 running(47400s)
-> - **git**：origin/main=871c4065b3(data wake34220); working tree has other-line staged changes, will use worktree for push
+> - **loop**：posttrain loop PID 495769 running
+> - **git**：origin/main=ed5554f0d6; working tree has unmerged MEMORY_DATA.md (not our file), will use worktree for push
 >
-> 📦 **wake1515-1521（2026-12-11 22:15-23:42 · heartbeat · superseded by wake1522）**→ same state, less detail on codegen progress.
+> 📦 **wake1515-1522（2026-12-11 22:15-23:52 · heartbeat · superseded by wake1523）**→ same state, eval watcher still running at that point.
 
 > 📦 **wake1489-1502（2026-12-11 16:50-21:08 · heartbeat+survey2启动 · 均已被取代）**→ 要点：infra UP, survey1 闭合, survey2 启动, V1-V4 验证通过, git conflict resolved, all 9 weights confirmed.
 
