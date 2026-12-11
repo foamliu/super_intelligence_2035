@@ -5680,3 +5680,19 @@ P=http://172.19.92.25:13128
 - **6×500 predict（1211_doubao6x500）健康运行 ~320min**：done/500：arm0-5 = **131/91/297/315/312/92**（合计 **1238/3000**；arm5=qiming 目录 `predictions_ablate_arm5_1211_doubao6x500`；arm0-4 目录 `predictions_ablate_<i>_1211_doubao6x500`）。ERROR=0（`grep -rl '"status":"error"'`=0）、429=0（`grep -rl '"429"'`=0）。predict×7 + run_single×18 + run_qiming_predict×5 + gw_proxy×8 存活。arm1（无 policy zhulong medium，含 spawn_agent）与 arm5（qiming）仍最慢（91/92），与历史一致非 bug。
 - 无待办。WAITING:1（predict 运行中）。
 
+
+---
+
+## 归档 2026-12-11 wake1483~1484（2 条空闲巡检）
+
+## wake1484 23:2x · 空闲巡检（无新令，6×500 predict 运行中）
+
+- 只读复核：inbox 最新 RUN_ID 365（trace 核验令，wake1480 已交付 DONE，outbox `DONE 365 | 22:46:30`）；任务书最新 = run_tag 带日期前缀 + 10臂→6臂 + 22:35 trace 核验（均已执行）。无新令。
+- **6×500 predict（1211_doubao6x500）健康运行**：done/500：arm0-5 = **181/117/360/364/357/132**（合计 **1511/3000**）。ERROR=0。**429=0 真实值**：`"status":"429"`=0、`HTTP 429`=0，`_rate_limited` 字段全 `false`（上轮 `rate.?limit` 命中 1379 文件实为 `_rate_limited:false` 元数据字段，非限流）。predict×6 + gw_proxy×6 存活。arm1（117）与 arm5（132）仍最慢，非 bug。
+- 无待办。WAITING:1（predict 运行中）。
+
+## wake1483 23:3x · 空闲巡检（无新令，6×500 predict 运行中）
+
+- 只读复核：inbox 最新 RUN_ID 365（trace 核验令，wake1480 已交付 DONE）。任务书最新 = run_tag 带日期前缀 + 10臂→6臂 + 22:35 trace 核验（均已执行）。无新令。
+- **6×500 predict（1211_doubao6x500）健康运行**：done/500：arm0-5 = **180/116/359/362/356/130**（合计 **1503/3000**）。ERROR=0。**429=0 真实值**：`grep -rl '429'` 命中 18 文件均为误报（`4298` 数字），`"status":"429"\|HTTP 429\|rate.?limit`=0。predict×6 + 6 gw_proxy 存活。arm1（116）与 arm5（130）仍最慢，非 bug。
+- 无待办。WAITING:1（predict 运行中）。
