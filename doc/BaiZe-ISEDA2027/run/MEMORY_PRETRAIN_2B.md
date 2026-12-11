@@ -2,7 +2,7 @@ WAITING: 0 — **🟢 训练健康(step=454240·loss avg5≈1.49·grad≈0.092·
 
 > MiniCPM5-2B 参照 L1 Avg=66.12% / L2 Avg=58.50%（llama.cpp, limit=100）
 
-> 📋 **心跳（19:35·12-11）· ✅ 训练健康·训练长跑中(.12 8×96-100%/75GB+.29 8×100%/75GB·16GPU全活·.29 torchrun PID3337202 master_addr=10.239.2.12)·step=454240@19:25·loss avg5≈1.49(last5=[1.501,1.491,1.489,1.509,1.483])·grad avg5≈0.092(last5=[0.086,0.086,0.091,0.109,0.086])·lr=0.001·0NaN·0Skip·step~7.9s** · ckpt=454000 · next ckpt=456000(ETA~23:30) · L1 autoqueue(PID3110126 alive·450k DONE·sleeping→460k) · L2 autoqueue(PID2611414 alive·450k DONE·sleeping→460k) · MiniCPM5-2B 参照线 COMPLETE · 报告已刷新(19:31·含410k-450k L1+L2+参照线) · SVG✅·S2健康✅ · next eval=460k(ETA~08:00 12-12) · eval未拖训练(step持续推进) · **下轮**:监控训练→456k ckpt落盘→460k L1+L2 eval→关注L2 450k下降(16.67%)是否趋势or噪声
+> 📋 **心跳（19:43·12-11）· ✅ 训练健康·训练长跑中(.12 8×94-100%/75GB+.29 8×95-100%/75GB·16GPU全活·.12 pretrain_launcher PID2011683 alive)·step=454366@19:39·loss last5=[1.470,1.531,1.475,1.519,1.559]·grad last5=[0.089,0.104,0.081,0.084,0.083]·lr=0.001·0NaN·0Skip·step~7.9s** · ckpt=454000 · next ckpt=456000(ETA~00:00) · L1 autoqueue(PID3110126 alive·4d5h·450k DONE·sleeping→460k) · L2 autoqueue(PID2611414 alive·2d5h·450k DONE·sleeping→460k) · MiniCPM5-2B 参照线 COMPLETE · 报告已刷新(含410k-450k L1+L2+参照线) · SVG✅·S2健康✅ · next eval=460k(ETA~08:00 12-12) · eval未拖训练(step持续推进) · **下轮**:监控训练→456k ckpt落盘→460k L1+L2 eval→关注L2 450k下降(16.67%)是否趋势or噪声
 
 > 📋 19:15~10:42 12-11 心跳已归档（训练持续健康）
 
