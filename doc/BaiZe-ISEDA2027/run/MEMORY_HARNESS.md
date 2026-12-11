@@ -1,16 +1,24 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
-<!-- HEALTH: 2026-12-11 16:2x: 10×500 predict 健康运行中（done=1975/5000、ERROR=0、429=0）。用户令「抽样核验 trace：policy+thinking/compaction 是否真生效」已闭环 → A policy=OK（arm4-7 开/arm0-3·8 关，trace+audit+session元数据三重证据）；B thinking=OK（low/medium reasoning 时长 1731-1897 vs 2441-3353ms 双峰）；C compaction=配置已传但无观测效应（compaction=上下文压缩策略非 subagent，从未触发；arm1 basic 子agent数 902 > arm3 agentic 798）。证据落 run/harness/trace_verify_policy_think_compaction_10x500.json + reports/report_harness_trace_verify_policy_think_compaction_zh.html。等 predict 收口后 eval + gen_report + archive。 -->
+<!-- HEALTH: 2026-12-11 16:3x: 10×500 predict 健康运行中（done=1994/5000、ERROR=0、429=0）。无新用户令（inbox RUN_ID 362 已 DONE 且为 .29 只读吞吐测量；任务书最新=抽样核验 trace 已闭环）。trace 抽样核验三查已闭环落盘（policy/thinking/compaction）。等 predict 收口后 eval + gen_report + archive。 -->
 <!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 修复前 policy 引擎未加载(轴1)、arm8 误带 policy(轴2)。run3/run1/run2 policy 结论作废已加 INVALID 水印。RCA: reports/report_harness_policy_config_rca_zh.html（B1-B5 VERIFIED；B6 追溯式 PARTIAL） -->
 ```
 PHASE:        Phase 7 · trace 按 run_tag 隔离 + 报告归档信息节 + 重跑（2026-12-11 新用户令）
 已完成:       改 run_qiming_predict.py（--run-tag 隔离 QIMING_HOME_ROOT）· launch_doubao_10x500.sh（arm9 传 --run-tag）· canary_doubao_10x500.sh（arm9 补 --run-tag）· 新增 archive_traces_by_runtag.py · gen_report_10way_doubao_pro_500.py（归档信息节）· commit+push · 停旧 predict · 归档旧产物 · 重跑 canary · 放 500 全量 · 【新】trace 抽样核验（policy/thinking/compaction 三查）闭环
- 当前动作:     wake1403 16:2x: 完成用户令「抽样核验 trace」→ A policy OK / B thinking OK / C compaction 配置已传无观测效应。predict 健康运行（done=1975/5000）。
+ 当前动作:     wake1404 16:3x: 空闲巡检。无新令；predict 健康运行（done=1994/5000，arm0-8=134/116/144/110/304/267/286/287/278，arm9=68）。
  下一步:      predict 收口后 eval + gen_report（含归档信息节）+ archive_traces_by_runtag.py 打包 trace；期间巡检进度/429。
  阻塞:         无
  ERROR_COUNT:  0
 ```
+
+## wake1404 16:3x · 空闲巡检（无新令，predict 运行中）
+
+- 只读复核：inbox 最新 RUN_ID 362（outbox 已 DONE，且为 .29 只读吞吐测量，本机 .12 已 SKIP）；任务书最新 = 抽样核验 trace（wake1403 已闭环）。git 无 harness 文件待提交改动（`git status -- harness/` 仅 instance repo 子模块残留 m 状态，非本线文件）。无新令。
+- **10×500 predict 健康运行中**：done/500：arm0-9 = **134/116/144/110/304/267/286/287/278/68**（合计 ~1994/5000）。`grep -rl '"status":"error"'` = 0 ERROR。32 run_single + 4 run_qiming_predict 进程存活。
+- **429 巡检**：`grep -hc '429\|storm\|降并发' /tmp/launch_doubao_10x500_*.log` 求和 = 0 无降并发。
+- **arm9 隔离复核**：qiming 500 预测落 `predictions_ablate_arm9_doubao10x500/`（68 文件，Dec 11 新鲜，与旧 untagged `predictions_ablate_arm9_qiming/` 59 文件 Dec 10 已隔离）；sessions 落 `qiming_arm9_sessions_doubao10x500/`（68 case）。隔离成立。
+- 无待办。WAITING:1（predict 运行中）。
 
 ## wake1403 16:2x · 用户令（2026-12-11 最新）· 抽样核验 trace：policy+thinking/compaction 是否真生效 —— 已闭环
 
