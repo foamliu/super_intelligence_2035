@@ -1,12 +1,14 @@
 WAITING: 0
 
-> 🚀 wake#11200 2026-12-11 07:4x · **rars@0.05 完成 51.67% −17.5pp · rars@0.1 进行中 · 方案 F 阻塞(.75超时) · 报告 v176**：
-> **rars@0.05 完成**：51.67%（62/120）vs baseline 69.17%（83/120）= **−17.50pp**。5% token 预算（308→15 tokens）保留 74.7% 性能。L3 最重（−27.5pp），L2 最鲁棒（−7.4pp）。lost 32 / gained 11。lost 集中在 counter_hex(6)/cycle_count(8)/delay_measure(5)。
-> rars@0.1 进行中（10/120=40%）。剩余 7 臂，ETA ~5h。重复进程已清理（kill 267183+267160 保留 269473）。
-> **方案 F 阻塞**：MCP run_code 到 .75 沙盒超时（`Request timeout (150s) when calling http://10.129.32.75:8668/v1/run_code`）——**infra 失败**（非能力结论），待 .75 恢复后重试。
-> 报告 v176 已更新：rars@0.05 逐层级分析 + 技能级 lost/gained + 方案 F 阻塞卡片。
-> GPU：6=token selector(29% · rars@0.1) · 7=空闲 · 0-3=sglang(不碰) · 5=vLLM posttrain(不碰)。
-> **下一步**：① token selector 完成后分析全 9 臂结果 + 更新报告/论文；② 方案 A/F 升级（待 .75 恢复）。**WAITING: 0**。
+> 🚀 wake#11200 2026-12-11 08:3x · **RARS 全 3 预算完成 · leverage@0.05 进行中 · P9 rescue prep · 报告 v177**：
+> **RARS 全 3 预算完成**：@0.05=51.67%(62/120) · @0.1=53.33%(64/120) · @0.25=53.33%(64/120)。
+> **关键发现**：5%→10% 仅 +1.67pp，10%→25% 无额外增益——**token 预算边际收益急剧递减，10% 已饱和**。
+> leverage@0.05 进行中（30/120=66.7%）。剩余 5 臂 ETA ~4h。
+> P9 rescue prep 启动（stage3_p9_rescue.py --stage prep, PID 339365, GPU6）：seed=5000→481 weak+120 other, seed=5001→480 weak+122 other (total 1203)。
+> **方案 F 阻塞**：MCP run_code 到 .75 沙盒超时——**infra 失败**（非能力结论），待 .75 恢复后重试。
+> 报告 v177 已更新：RARS 全 3 预算对比表 + 边际收益分析 + P9 rescue prep 卡片。
+> GPU：6=token selector(28% · leverage@0.05) · 7=空闲 · 0-3=sglang(不碰) · 5=vLLM posttrain(不碰)。
+> **下一步**：① leverage+FPS 完成后全 9 臂分析 + 更新报告/论文；② 方案 A/F 升级（待 .75 恢复）。**WAITING: 0**。
 
 > 📦 wake#11100（2026-12-11 07:3x·重复进程清理 · rars@0.05 进行中 · report v175）已降级至 `daily-memories-vision/2026-12-10.md`。
 
