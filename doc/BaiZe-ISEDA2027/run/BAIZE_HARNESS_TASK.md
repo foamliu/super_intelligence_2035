@@ -1,5 +1,38 @@
 # BAIZE_HARNESS_TASK.md
-### 🔴 用户令（2026-12-11 · **最新**）· **出「trace 核验」中文 HTML 报告：怎么核验的 / 是否扎实 / 结果如何 / 是否足够严谨**
+### 🔴 用户令（2026-12-11 · **最新**）· **修改设定：10 臂 → 6 臂，重启评测**
+
+> **用户原话**：「今天如此，修改设定 10臂->6臂，重启评测」+ 给了 6 臂新配置表。
+
+**新 6 臂配置（替代原 10 臂，去掉 compaction 维度）**：
+
+| # | harness | LLM | policy | thinking |
+|:--|:--|:--|:--|:--|
+| 0 | zhulong | doubao-pro | 无 | low |
+| 1 | zhulong | doubao-pro | 无 | medium |
+| 2 | zhulong | doubao-pro | **有** | low |
+| 3 | zhulong | doubao-pro | **有** | medium |
+| 4 | cline（=cline-patched） | doubao-pro | 无 | medium |
+| 5 | qiming | doubao-pro | 无 | N/A |
+
+**改动要点（承接上一条核验结论）**：
+1. **臂数 10→6**：去掉 compaction 维度（basic/agentic）——核验已证该维度在 SWE-bench 500 上**触发条件从不满足、无观测效应、不该作有效自变量**。故 zhulong 从「policy×compaction×thinking=8 臂」缩为「policy×thinking=4 臂」。
+2. **消融变量只剩**：policy（无/有）× thinking（low/medium）2×2，+ cline 基线 + qiming 基线 = 6 臂。
+3. **题集不变**：完整 SWE-bench Verified 500 题（`verified_500_ids.txt`）。
+4. **模型不变**：doubao-seed-2.0-pro-cloud（key 已配置，🚫 不入库）。
+5. **policy 修复沿用**：arm2/3（有 policy）补 `CLINE_REQUIRED_PLUGINS=agent-policy-engine`；arm0/1/4/5（无 policy）不设。
+6. **trace 隔离 + 归档信息节沿用**：新 run_tag 建议 `doubao6x500`，trace 落 `/nas_inference/app.e0031982/harness_traces/`（按 run_tag 隔离），报告带【归档信息】节。
+
+**实施**：
+- 停掉当前 10×500 predict（`launch_doubao_10x500.sh stop`），旧产物归档（保留只读）。
+- 复制 500 版脚本 → 6 臂版（`launch_doubao_6x500.sh` / `gen_report_6way_doubao_pro_500.py` 等），改 CONFIGS 为上面 6 行、`RUN_TAG=doubao6x500`、`N_ARMS=6`、`DENOM=500`。
+- canary（每臂 1 题）验证 policy 臂 audit 有 deny / 无 policy 臂 0 audit，通过后放 500 全量。
+- 报告：核心结论（policy × thinking 均值对比 + cline/qiming 对比）+ 主表 + 归档信息节。
+
+**WAITING: 0（立即执行）**。顺序：停 10×500 → 改脚本 → commit+push → canary → 放 6×500 全量。
+
+---
+
+### 🔴 用户令（2026-12-11 · **次新**）· **出「trace 核验」中文 HTML 报告：怎么核验的 / 是否扎实 / 结果如何 / 是否足够严谨**
 
 > **用户原话**：「让 harness 出个报告：怎么核验的、是否扎实、结果如何、是否足够严谨。中文HTML」
 
