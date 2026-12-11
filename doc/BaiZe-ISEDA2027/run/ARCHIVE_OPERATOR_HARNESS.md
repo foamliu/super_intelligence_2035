@@ -6370,11 +6370,12 @@ P=http://172.19.92.25:13128
 
 （9 条均：inbox 最新 RUN_ID 366=posttrain 沙盒探测（非 harness 线，跳过）；RUN_ID 365 trace 核验已交付 DONE；WAITING:1（predict 运行中）。）
 
-## 归档 2026-12-12 wake1517~1535（19 条空闲巡检，无新令，6×500 predict 运行中）
+## 归档 2026-12-12 wake1517~1536（20 条空闲巡检，无新令，6×500 predict 运行中）
 
-> 以下 19 条均为「空闲巡检（无新 harness 令）」，仅 predict 进度计数与进程健康，均已闭环，正文以单行指针替代。
+> 以下 20 条均为「空闲巡检（无新 harness 令）」，仅 predict 进度计数与进程健康，均已闭环，正文以单行指针替代。
 > 全程：predict×5~6（ppid=1）+ gw_proxy×6（ppid=1）存活，CPU/RSS 远离阈值，ERROR=0、429=0。
 
+- wake1536 03:08：done arm0-5=289/227/500/499/467/281（2263/3000）。arm2 收口(500)、arm3 499 近收口(剩1)。体积治理（wake1517~1535 搬 ARCHIVE，34KB→13.5KB）。
 - wake1535 03:05：done arm0-5=285/226/500/497/464/279（2251/3000）。arm2 收口(500)、arm3 497 近收口。
 - wake1534 03:01：283/226/500/495/462/277（2243）。
 - wake1533 02:59：283/222/500/495/461/274（2235）。arm2 predict 主进程正常退出（现 predict×5）。
@@ -6395,4 +6396,4 @@ P=http://172.19.92.25:13128
 - wake1518 01:49：262/182/471/451/430/225（2021）。
 - wake1517 01:47：261/180/468/449/428/223（2009）。
 
-（19 条均：inbox 最新 RUN_ID 366=posttrain 沙盒探测（非 harness 线，跳过）；RUN_ID 365 trace 核验已交付 DONE；WAITING:1（predict 运行中）。）
+（20 条均：inbox 最新 RUN_ID 366=posttrain 沙盒探测（非 harness 线，跳过）；RUN_ID 365 trace 核验已交付 DONE；WAITING:1（predict 运行中）。）
