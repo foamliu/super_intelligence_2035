@@ -1,16 +1,25 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
-<!-- HEALTH: 2026-12-11 12:0x: 用户令「trace 必须隔离可回溯 + 报告带归档信息节」已闭环（wake1340/1341/1343）。10×500 全量 predict 健康运行中（11:07 起，10 臂全 RUN、done≈346/5000、ERROR=0、429 仍只 arm2/arm4/arm7 各 1 次单次自适应降并发非风暴）。等 predict 收口后 eval + gen_report + archive_traces_by_runtag.py。 -->
+<!-- HEALTH: 2026-12-11 12:1x: 用户令「trace 必须隔离可回溯 + 报告带归档信息节」已闭环（wake1340/1341/1343）。10×500 全量 predict 健康运行中（11:07 起，10 臂全 RUN、done≈387/5000、ERROR=0、429 仍只 arm2/arm4/arm7 各 1 次单次自适应降并发非风暴）。等 predict 收口后 eval + gen_report + archive_traces_by_runtag.py。 -->
 <!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 修复前 policy 引擎未加载(轴1)、arm8 误带 policy(轴2)。run3/run1/run2 policy 结论作废已加 INVALID 水印。RCA: reports/report_harness_policy_config_rca_zh.html（B1-B5 VERIFIED；B6 追溯式 PARTIAL） -->
 ```
 PHASE:        Phase 7 · trace 按 run_tag 隔离 + 报告归档信息节 + 重跑（2026-12-11 新用户令）
 已完成:       改 run_qiming_predict.py（--run-tag 隔离 QIMING_HOME_ROOT）· launch_doubao_10x500.sh（arm9 传 --run-tag）· canary_doubao_10x500.sh（arm9 补 --run-tag）· 新增 archive_traces_by_runtag.py · gen_report_10way_doubao_pro_500.py（归档信息节）· commit+push（804049e517 + 9e9603c4eb + a07f471579）· 停旧 predict · 归档旧产物 · 重跑 canary（qiming 落 tagged 目录验证 OK）· 放 500 全量
-当前动作:     wake1351 12:0x: 10×500 predict 健康运行中（10 臂全 RUN，arm0-9 done=26/22/16/22/57/53/59/39/44/8，合计~346/5000；ERROR=0 真实、infra=0；429 仍只 arm2/arm4/arm7 各 1 次单次自适应降并发 8→4 非风暴；10 gw_proxy 端口 ss -tln 全 LISTEN）。
+当前动作:     wake1352 12:1x: 10×500 predict 健康运行中（10 臂全 RUN，arm0-9 done=27/23/18/25/62/60/68/45/51/8，合计~387/5000；ERROR=0 真实、infra=0；429 仍只 arm2/arm4/arm7 各 1 次单次自适应降并发 8→4 非风暴；10 gw_proxy 端口 ss -tln 全 LISTEN）。
 下一步:      predict 收口后 eval + gen_report（含归档信息节）+ archive_traces_by_runtag.py 打包 trace；期间巡检进度/429。
 阻塞:         无
 ERROR_COUNT:  0
 ```
+
+## wake1352 12:1x · 空闲巡检（无新令，predict 运行中）
+
+- 只读复核：inbox 最新 RUN_ID 362（outbox 已 `DONE 362`）；任务书最新 = trace 隔离令（wake1340/1341 已闭环）；git fetch 后 origin/main 仅新增 vision wake#12300 心跳（2 文件），无新令；已 fast-forward 合并。
+- **10×500 predict 健康运行中**：`launch_doubao_10x500.sh status` 10 臂全 RUN。done/500：arm0-9 = **27/23/18/25/62/60/68/45/51/8**（合计 ~387/5000）。patch==done、infra=0 ⇒ **0 真实 ERROR**（`grep -rl '"status":"error"\|"error":true' predictions_ablate_*_doubao10x500/*.json` = 0）。
+- **429 巡检**：仍只 arm2(11:20)/arm7(11:17)/arm4(11:44) 各 1 次 `[adaptive] 429 -> concurrency 8 -> 4`，均单次自适应降并发、臂仍 RUN 持续产出，非风暴（≥4 臂同时 0 成功）。
+- **gw_proxy 复核**：`ss -tln` 9100-9109 全 LISTEN（10 端口；status 脚本 "DOWN" 为 grep 空串显示 bug）。
+- **trace 隔离复核**：qiming → `qiming_arm9_sessions_doubao10x500/`；cline/zhulong → `cline_data_ablate_<0-8>_doubao10x500/`（9 目录齐全）；✅ 隔离成立。
+- 无待办。WAITING:1（predict 运行中）。
 
 ## wake1351 12:0x · 空闲巡检（无新令，predict 运行中）
 
