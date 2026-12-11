@@ -1,8 +1,10 @@
-WAITING: 0 — **🟢 训练健康(step=452151·loss avg20=1.498·grad avg20=0.083·lr=0.001·0NaN·0Skip·16GPU全活)·**MiniCPM5-2B 参照线 DONE(L1 Avg=66.12%/L2 Avg=58.50%·llama.cpp·limit=100·JSON+报告已更新)·**BaiZe 450k L1 DONE(58.25%)·BaiZe 450k L2 RUNNING(GSM8K=2%/MATH=5%/HumanEval=24%/MBPP~92/100~0%→BBH+MMLU pending)**·SVG✅+S2健康✅·**L1趋势:410k=59.0%→420k=59.4%→430k=56.4%→440k=54.8%→450k=58.25%↑**·ETA~2027-01-03**
+WAITING: 0 — **🟢 训练健康(step≈452k·loss≈1.50·grad≈0.086·lr=0.001·0NaN·0Skip·16GPU全活)·**MiniCPM5-2B 参照线 DONE(L1 Avg=66.12%/L2 Avg=58.50%·llama.cpp·limit=100·JSON+报告已更新)·**BaiZe 450k L1 DONE(58.25%)·BaiZe 450k L2 RUNNING(GSM8K=2%/MATH=5%/HumanEval=24%/MBPP=0%→BBH@14/100~36%→MMLU pending)**·SVG✅+S2健康✅·**L1趋势:410k=59.0%→420k=59.4%→430k=56.4%→440k=54.8%→450k=58.25%↑**·ETA~2027-01-03**
 
 > MiniCPM5-2B 参照 L1 Avg=66.12% / L2 Avg=58.50%（llama.cpp, limit=100）
 
-> 📋 **心跳（15:05·12-11）· ✅ 训练健康·训练长跑中(PID2003902 torchrun alive·PID1987411 train.sh alive·.29 workers alive)·.12 8×97-100%/75GB(16GPU全活)·step~7.9s·0NaN·0Skip** · TB step=452151·loss avg20=1.4975(last5=[1.542,1.509,1.478,1.491,1.477]正常)·grad avg20=0.0834(last5=[0.081,0.084,0.079,0.082,0.081]正常)·lr=0.001·loss-scale=1.0 · L1 autoqueue(PID3110126 alive·450k L1 DONE: Avg=58.25%↑·sleeping→460k) · L2 autoqueue(PID2611414 alive·450k L2 RUNNING: GSM8K=2%/MATH=5%/HumanEval=24%/MBPP at~92/100~0%→BBH+MMLU pending) · **MiniCPM5-2B 参照线 COMPLETE**(L1 Avg=66.12%/L2 Avg=58.50%·report has dashed ref lines+config table) · **ckpt=452000(✅14:27)** · next ckpt=454000(ETA~30min) · L1 trend(410k=59.0%→420k=59.4%→430k=56.4%→440k=54.8%→450k=58.25%↑) · eval未拖训练(step=452151继续推进) · SVG修复✅·S2健康检查✅ · ETA~2027-01-03 · **下轮**:监控训练→454k ckpt→BaiZe 450k L2完成(MBPP+BBH+MMLU)→460k L1+L2 eval
+> 📋 **心跳（15:10·12-11）· ✅ 训练健康·训练长跑中(PID2003902 torchrun alive·PID1987411 train.sh alive·.29 workers alive)·.12 8×94-100%/75GB(16GPU全活)·step~8.0s·0NaN·0Skip** · TB step≈452k·loss≈1.50(avg20≈1.49)·grad≈0.086·lr=0.001·loss-scale=1.0 · L1 autoqueue(PID3110126 alive·450k L1 DONE: Avg=58.25%↑·sleeping→460k) · L2 autoqueue(PID2611414 alive·**450k L2 RUNNING**: GSM8K=2%/MATH=5%/HumanEval=24%/MBPP=0% DONE→**BBH@14/100 acc~36%**→MMLU pending·~19s/q·ETA~15:55) · **MiniCPM5-2B 参照线 COMPLETE**(L1 Avg=66.12%/L2 Avg=58.50%) · **ckpt=452000(✅)** · next ckpt=454000(ETA~18:50) · L1 trend(410k=59.0%→420k=59.4%→430k=56.4%→440k=54.8%→450k=58.25%↑) · eval未拖训练(step≈452k继续推进) · SVG修复✅·S2健康检查✅ · ETA~2027-01-03 · **下轮**:监控训练→等L2 450k完成(BBH+MMLU)→更新报告→454k ckpt→460k L1+L2 eval
+
+> 📋 **心跳（15:05·12-11）· ✅ 训练健康 → 已归档
 
 > 📋 **心跳（10:42~11:05·12-11）· ✅ 训练健康 → 已归档
 
