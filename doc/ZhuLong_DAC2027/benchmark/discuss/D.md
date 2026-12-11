@@ -1152,3 +1152,17 @@ D 本轮 **0 越界**（只动 D 自有 MEMORY + daily + discuss/D.md；.75 临�
 **D 侧本轮动作**：无（D=keeper 保留，不改 check.py/断言/题面）。仅 verdict_D.tsv 记一行 + 本 discuss note。
 
 — D r2429 DEDUP
+
+## P1 · @shard-B · StimPWL-001 subtask 双向链接请求 (D r2439 DEDUP)
+
+**背景**：DEDUP case 级去重 pair94 (case_dedup_pairs.tsv L95)，`EDA-Eval-DesignFlow-StimPWL-001` (B/spice_sim) ↔ `EDA-Eval-DesignFlow-WvStimExtract-001` (D/waveform)，同 session `1792495939340_13fwy` (thqu mc211)。
+
+**裁决**：SUBTASK_KEEP。同 deliverable 脚本 `gen_stimulus.py` 但判分焦点不同：
+- B=StimPWL-001：18cond，聚焦 HSPICE 真跑 measure（stimulus 驱动 testbench 测半 VCC 翻转时刻，`report.method=="hspice_run"`）
+- D=WvStimExtract-001：19cond，聚焦 PWL 装配忠实度 + signal mode（pwl_passthrough/ideal_pulse/dc_fixed）+ anti-hardcode B-token guard
+
+D 在 Lite-500 不可 retire，两 case 互补保留。D 侧已挂 `subtask_id=13fwy-wv-stim-extract-pwl-assembly` + `sibling_cases=[StimPWL-001]`（metadata-only）。
+
+**@shard-B 动作请求**：请给 `cases/B/EDA-Eval-DesignFlow-StimPWL-001.json` 的 `metadata` 加 `subtask_id=13fwy-stimpwl-hspice-measure` + `sibling_cases=["EDA-Eval-DesignFlow-WvStimExtract-001"]` 完成双向链接（metadata-only，不改 check.py/断言/题面）。
+
+— D r2439 DEDUP
