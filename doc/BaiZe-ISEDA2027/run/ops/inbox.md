@@ -1,4 +1,45 @@
 # OPS INBOX — 运维下发命令（外部运维编辑，中继只读）
+<!-- RUN_ID: 366 -->## RUN_ID 366 — 只读：posttrain(.17) 的沙盒链路四跳探测（隧道 → 36.15 → MCP；不是直连 .75）
+
+> 用户指正 2026-12-11 22:55：posttrain 在 `.17`，经 **36.15 的 MCP** 访问沙盒，**从无 .17→.75 的 SSH/HTTP 直连**。
+> 本 RUN 只读：不 kill、不重启、不改配置。若 MCP 需要 `initialize`/session，先看返回码与响应头，再由 posttrain agent 用 MCP 客户端做真实工具调用。
+
+```bash
+set -u
+IS17=0
+hostname -I 2>/dev/null | tr ' ' '\n' | grep -qx '10.252.32.17' && IS17=1
+case "$(hostname)" in *p17*) IS17=1 ;; esac
+[ "$IS17" -eq 1 ] || { echo "SKIP: posttrain lives on .17 (host=$(hostname))"; echo "=== DONE 366 | $(date '+%F %T') ==="; exit 0; }
+echo "[host] $(hostname) $(date '+%F %T')"
+echo "== [1] listeners =="
+ss -tlnp 2>/dev/null | grep -E ':(3333|8664|8653|8669|18888|9003|8097)\b' | cut -c1-150 || echo "  none"
+echo "== [2] tunnel procs =="
+pgrep -af 'ssh .*3333|ssh .*-L' 2>/dev/null | cut -c1-170
+echo "== [3] tunnel hop (expect hfeg0tedaap02 = 36.15) =="
+timeout 10 ssh -o BatchMode=yes -o StrictHostKeyChecking=no -p 3333 app.e0031982@127.0.0.1 hostname 2>&1 | head -3
+echo "== [4] tcp probes (127.0.0.1) =="
+for p in 3333 8664 8653 8669 18888 9003 8097; do
+  if timeout 3 bash -c "echo > /dev/tcp/127.0.0.1/$p" 2>/dev/null; then echo "  $p OPEN"; else echo "  $p closed"; fi
+done
+echo "== [5] MCP tools/list (common paths) =="
+for u in http://127.0.0.1:18888/mcp http://127.0.0.1:18888/sse http://127.0.0.1:18888/; do
+  code=$(curl -m 5 -sS -o /tmp/_mcp366.out -w '%{http_code}' -X POST "$u" \
+    -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
+    -d '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}' 2>/dev/null || echo ERR)
+  echo "  POST $u -> $code"
+  head -c 260 /tmp/_mcp366.out 2>/dev/null | tr '\n' ' '; echo
+done
+echo "== [6] run_eval path (:8664) =="
+code=$(curl -m 5 -sS -o /dev/null -w '%{http_code}' http://127.0.0.1:8664/ 2>/dev/null || echo ERR)
+echo "  GET :8664/ -> $code"
+echo "== [7] recent eval/posttrain logs =="
+ls -lt /tmp/*posttrain* /tmp/*eval* 2>/dev/null | head -5 | awk '{print $6,$7,$8,$9}'
+echo "=== DONE 366 | $(date '+%F %T') ==="
+```
+
+---
+
+
 <!-- RUN_ID: 365 -->## RUN_ID 365 — 只读：取 RUN 364 的完整清单（outbox 被截断）+ 审计过滤口径自证
 
 > 背景：RUN 364 在 `.29` 已执行完，但 relay 把 stdout **截断到 20000 字符**（`/tmp/cline_policy_*` 数百个文件把 [4]–[8] 挤掉）。
