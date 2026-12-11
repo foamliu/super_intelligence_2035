@@ -1,16 +1,22 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
-<!-- HEALTH: 2026-12-11 08:26: 空闲巡检（无新令，与 wake1323 同态）。gate=PARTIAL（B6 config hash 追溯式，B1-B5 全绿）不变；任务书最新 f429e12b15（22:0x 令）已消费闭合；inbox RUN_ID=362 已 DONE（outbox 21:55:32）；无在跑 harness predict/eval/report 进程（仅 pretrain 线）；git fetch 后 HEAD==origin/main（ahead/behind=0/0，HEAD=426a1aa3ee data 线心跳）。policy_evidence_10x100.json gate_status=PARTIAL（generated 12-11 03:54:50）不变。报告已落盘：reports/report_harness_policy_config_rca_zh.html(02:15)+report_harness_10way_doubao_pro_100_zh.html(03:28)。无待办。WAITING:1=等用户令。 -->
+<!-- HEALTH: 2026-12-11 08:30: 空闲巡检（无新令，与 wake1324 同态）。gate=PARTIAL（B6 config hash 追溯式，B1-B5 全绿）不变；任务书最新 f429e12b15（22:0x 令）已消费闭合；inbox RUN_ID=362 已 DONE（outbox 21:55:32）；无在跑 harness predict/eval/report 进程（仅 pretrain 线）；git fetch 后 HEAD==origin/main（ahead/behind=0/0，HEAD=c521c0b389 pretrain 线心跳）。policy_evidence_10x100.json gate_status=PARTIAL（generated 12-11 03:54:50）不变。报告已落盘：reports/report_harness_policy_config_rca_zh.html(02:15)+report_harness_10way_doubao_pro_100_zh.html(03:28)。无待办。WAITING:1=等用户令。 -->
 <!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 修复前 policy 引擎未加载(轴1,缺 CLINE_REQUIRED_PLUGINS)、arm8 误带 policy(轴2)。run3/run1/run2 的 policy 结论全部作废，已加 INVALID 水印。以 10×100 修复后重跑为准。RCA: reports/report_harness_policy_config_rca_zh.html（policy 根因/修复/验证 B1-B5 已 VERIFIED；机制⑤ config hash 为追溯式，见 policy_evidence_10x100.json B6） -->
 ```
 PHASE:        Phase 5 · 10×100 全链路闭环 (predict 1000 + eval 1000 + 10way 报告生成) + policy修复 B1-B5 VERIFIED / gate=PARTIAL(B6)
 已完成:       Step1 kill · Step2 policy fix · Step3 predict 1000/1000 · RCA v1/v2/v3 · 防再犯①-⑤(⑤config hash追溯式) · B1-B5全绿+B6 PARTIAL · B4 case级负例 · eval 10臂全收口 · 10way报告
- 当前动作:     wake1324 08:26: 空闲巡检（无新令）。
-下一步:       待用户下一令（B6 launch-time config hash 绑定缺口已如实记录，供用户裁定是否需补跑）
+ 当前动作:     wake1325 08:30: 空闲巡检（无新令）。
+ 下一步:       待用户下一令（B6 launch-time config hash 绑定缺口已如实记录，供用户裁定是否需补跑）
 阻塞:         无（B6 为追溯式 config hash，非阻塞数据正确性）
 ERROR_COUNT:  0
 ```
+
+## wake1325 08:30 · 空闲巡检（无新令，与 wake1324 同态）
+
+- 只读复核：host=`whag0pgpuap29`；无在跑 harness predict/eval/report 进程（`ps -eo` 过滤 `run_verified_full`/`run_single.py`/`run_harness`/`eval_doubao_10x100`/`gen_report_10way`/`run_qiming`/`doubao` 全空，仅 pretrain 线）；inbox 最新 RUN_ID 362（outbox 已 `DONE 362 2026-12-10 21:55:32`）；任务书最新 `f429e12b15`（22:0x 令，已消费闭合）；git fetch 后 HEAD==origin/main（ahead/behind=0/0，HEAD=`c521c0b389` pretrain 线心跳）。`policy_evidence_10x100.json` gate_status=PARTIAL（B6 追溯式唯一未闭合；B1-B5 全绿 + B4 case负例 ABORT + 每臂 100/100 + eval 10臂全收口 + 10way 报告已生成）。
+- 发现 `report_harness_10way_doubao_pro_100_zh.html` 与 `harness/reports/ablation_10way_doubao_pro_100_summary.json` 于 08:28:35 被重生成：`git diff` 仅 `generated` 时间戳 03:28→08:28 一处变化（dedup 1000/1000、10 臂 resolved 数值全部一致）。无在跑 gen_report 进程、无 cron/哨兵触发（sentinel 只做 loop/gw_proxy 自愈），来源未明，疑前轮 wake 残留重跑。数值口径不变，本轮仅提交该时间戳更新，保持 worktree 干净。
+- 无待办。WAITING:1（等用户令）。
 
 ## wake1324 08:26 · 空闲巡检（无新令，与 wake1323 同态）
 
