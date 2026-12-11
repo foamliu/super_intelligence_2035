@@ -1,10 +1,10 @@
-WAITING: 0 — **🟢 训练健康(step≈454520·step~7.8s·0NaN·0Skip·16GPU 78-100%)·**MiniCPM5-2B 参照线 DONE(L1 Avg=66.12%/L2 Avg=58.50%)·**BaiZe 450k L1+L2 DONE(L1=58.25%/L2=16.67%)·报告已刷新含450k L1+L2行**·SVG✅+S2健康✅·**L1趋势:410k=59.0%→420k=59.4%→430k=56.4%→440k=54.8%→450k=58.25%↑·L2趋势:410k=18.2%→420k=21.0%→430k=18.2%→440k=20.2%→450k=16.67%↓**·ETA~2027-01-03**
+WAITING: 0 — **🟢 训练健康(step=454635·loss avg20=1.507·grad avg20=0.196·lr=0.001·step~7.9s·0NaN·0Inf·0Skip·16GPU 96-100%)·**MiniCPM5-2B 参照线 DONE(L1 Avg=66.12%/L2 Avg=58.50%)·**BaiZe 450k L1+L2 DONE(L1=58.25%/L2=16.67%)·报告已刷新含450k L1+L2行+参照线**·SVG✅+S2健康✅·**L1趋势:410k=59.0%→420k=59.4%→430k=56.4%→440k=54.8%→450k=58.25%↑·L2趋势:410k=18.2%→420k=21.0%→430k=18.2%→440k=20.2%→450k=16.67%↓**·ETA~2027-01-03**
 
 > MiniCPM5-2B 参照 L1 Avg=66.12% / L2 Avg=58.50%（llama.cpp, limit=100）
 
-> 📋 **心跳（20:05·12-11）· ✅ 训练健康·训练长跑中(.12 8×95-100%/75GB+.29 8×78-94%/75GB·16GPU全活·pretrain_launcher PIDs alive·step~7.76-7.85s)·step≈454520@20:05** · ckpt=454000(✅18:54落盘) · next ckpt=456000(ETA~23:30) · L1 autoqueue(PID3110126 alive·4d6h·450k DONE·sleeping→460k) · L2 autoqueue(PID2611414 alive·2d6h·450k DONE·sleeping→460k) · MiniCPM5-2B 参照线 COMPLETE · 报告已刷新(含410k-450k L1+L2+参照线·0 TODO) · SVG✅·S2健康✅ · next eval=460k(ETA~08:00 12-12) · eval未拖训练(step持续推进) · **下轮**:监控训练→456k ckpt落盘→460k L1+L2 eval→关注L2 450k下降(16.67%)是否趋势or噪声
+> 📋 **心跳（20:17·12-11）· ✅ 训练健康·训练长跑中(.12 8×100%/75GB+.29 8×96-100%/75GB·16GPU全活·train.sh PID1987411 alive·step~7.9s·loss avg20=1.507·grad avg20=0.196·lr=0.001·0NaN·0Inf·0Skip)·step=454635@20:17** · ckpt=454000(✅落盘) · next ckpt=456000(ETA~23:30·~1365步×7.9s) · L1 autoqueue(PID3110126 alive·4d6h·450k DONE·sleeping→460k) · L2 autoqueue(PID2611414 alive·2d6h·450k DONE·sleeping→460k) · MiniCPM5-2B 参照线 COMPLETE(L1 Avg=66.12%/L2 Avg=58.50%·JSON+报告均含) · 报告已刷新(含410k-450k L1+L2+参照线虚线·0 TODO·13.5KB) · SVG✅·S2健康✅ · next eval=460k(ETA~08:00 12-12) · eval未拖训练(step持续推进) · **下轮**:监控训练→456k ckpt落盘→460k L1+L2 eval→关注L2 450k下降(16.67%)是否趋势or噪声
 
-> 📋 20:00~10:42 12-11 心跳已归档（训练持续健康）
+> 📋 20:05~10:42 12-11 心跳已归档（训练持续健康）
 
 > 📋 10:55~04:45 12-11 心跳已归档（训练持续健康·450k L1+L2 eval 完成·SVG✅·S2健康✅）
 
@@ -60,8 +60,8 @@ WAITING: 0 — **🟢 训练健康(step≈454520·step~7.8s·0NaN·0Skip·16GPU 
 
 > 📋 **#5300 心跳（13:24·12-07）· ✅ S1/S2 重叠.npy文档级实测任务闭合** · 实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · 逐类web 1.14%/code 0.07%/math 18.51% · vs #4221旧52.16%→降幅48.0pp · **交付**：reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html(22KB) + pretrain/measure_s1s2_overlap_npy.py
 
-## 进度快照（#354440 · 2026-12-11 19:55）· WAITING=0
-**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter=454440/700000(TB step=454440·loss avg20=1.497·grad avg20=0.089·lr=0.001·loss-scale=1.0·step~7.9s·0NaN·0Skip·batch=256) · 16GPU全活(.12 8×95-100%/75GB+.29 8×95-100%/75GB) · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash · **ckpt=454000(✅落盘)** · next=456000(ETA~23:30·1560步×7.9s)
+## 进度快照（#354635 · 2026-12-11 20:17）· WAITING=0
+**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter=454635/700000(TB step=454635·loss avg20=1.507·grad avg20=0.196·lr=0.001·loss-scale=1.0·step~7.9s·0NaN·0Inf·0Skip·batch=256) · 16GPU全活(.12 8×100%/75GB+.29 8×96-100%/75GB) · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash · **ckpt=454000(✅落盘)** · next=456000(ETA~23:30·1365步×7.9s)
 **S1/S2 重叠 .npy 实测**：**✅ 已闭合(#5300·12-07令)** · .npy文档级实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · vs #4221旧52.2%降幅48.0pp/92.0%相对 · 交付: reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html
 **ETA（口径定稿 2026-12-07 用户令）**：≈ **2027-01-03** · 剩余 ~245,560 step × 7.9 s ≈ 22.4 天 · 旧口径 `2026-12-25` 作废
 
@@ -78,7 +78,7 @@ WAITING: 0 — **🟢 训练健康(step≈454520·step~7.8s·0NaN·0Skip·16GPU 
 
 **当前数据口径**: TSV=`configs/blend_s2_preblend.tsv`(9src) · cursor=`cursor_offsets_350k_120shard.json` · 9src/120shard/web40/code40/math20
 
-**下一步**: 监控训练等456k ckpt落盘(~23:30)→460k ckpt(~08:00 12-12)→下次L1/L2 eval=460k(auto-trigger) · 当前20:00·距456k ckpt约3.3h
+**下一步**: 监控训练等456k ckpt落盘(~23:30)→460k ckpt(~08:00 12-12)→下次L1/L2 eval=460k(auto-trigger) · 当前20:17·距456k ckpt约3.0h
 
 ---
 
