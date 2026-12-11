@@ -5,14 +5,19 @@
 
 WAITING: 0
 
-> 🟢 **wake1495（2026-12-11 19:48 · survey2 orchestration running · MiniCPM5-1B codegen ~58/158 · Llama=0% done）**：
-> - **infra 健康**：RAG :9003 UP(404) / MCP :18888 UP(404) / SSH tunnel PID 1501818 alive(384753s)
-> - **GPU**：GPU0-3=root SGLang ~44GB/卡 / GPU4=vLLM minicpm5-1b(39GB,97%) / GPU5-6 空 / GPU7=vision(14GB)
-> - **survey2 进展**：orch PID 866249 运行中。**Llama-3.2-3B=0%(infra:hermes parser,0/158 code,eval watcher确认0 assembled)**。MiniCPM5-1B codegen ~58/158(8 workers,1B生成gibberish,仅1 .py,ETA~21:30)。eval watcher PID 913777 运行中。
-> - **orch JSONL lookup bug**：orch脚本找JSONL失败(batch_id vs实际时间戳不匹配)→标记infra_fail→kill serve→下一模型。eval watcher绕过此bug(±10s窗口+最近文件fallback)自动评测。所有9模型权重✅。
+> 🟢 **wake1496（2026-12-11 20:05 · survey2 orch running · MiniCPM5-1B codegen 69/158 · anti-fraud V1-V4 PASS）**：
+> - **infra 健康**：RAG :9003 UP(404) / MCP :18888 UP(404) / SSH tunnel PID 1501818 alive
+> - **GPU**：GPU0-3=root SGLang Qwen3.8-27B ~44GB/卡 / GPU4=vLLM minicpm5-1b(39GB,100%) / GPU5 空 / GPU6=vision(24GB) / GPU7 空
+> - **survey2 进展**：orch PID 866249 运行中(model 2/9)。
+>   - **#1 Llama-3.2-3B=0%(infra:hermes parser,0/158 code,eval watcher确认0 assembled)** ✅ DONE
+>   - **#2 MiniCPM5-1B codegen 69/158**(89 in queue,1 .py file,V1-V4全PASS: served id=minicpm5-1b / providers.json→localhost:8097 / trace modelInfo={'id':'minicpm5-1b'} / V3 WARN VRAM=38GB expected for vLLM 0.85 pre-alloc). ETA codegen ~21:43.
+>   - **#3-9 待跑**: minicpm5-2b / nemotron-3-nano-4b / granite-4.2-3b / lfm2.5-8b-a1b / lfm2.5-2.6b / gemma-4-e2b / qwen4-35b-a3b
+>   - **所有9模型权重✅**(4个新下载模型 .safetensors 均已就位: Nemotron=7.8GB/granite-4.2-3b=7.2GB/LFM2.5-8B-A1B=16.6GB/LFM2.5-2.6B=5.3GB)
+> - **eval watcher** PID 913777 运行中(llama-3.2-3b eval done=0%, 等 minicpm5-1b codegen 完)
+> - **orch JSONL lookup bug**: orch脚本找JSONL失败→标记infra_fail→kill serve→下一模型。eval watcher绕过(±10s窗口+最近文件fallback)
 > - **vLLM venv**：`/tmp/vllm_local_venv`（local disk, 40s startup）
-> - **git**：origin/main=ab421e8b93(pretrain heartbeat) / 本线最后提交=a7950f385f(wake1494)
-> - **ops inbox**：无 posttrain 新令
+> - **git**：origin/main=d9ea910796(pretrain heartbeat) / 本线最后提交=a7950f385f(wake1494)
+> - **ops inbox**：无 posttrain 新令（RUN_ID 362 = harness 线）
 > - **loop**：posttrain loop PID 495769 运行中
 
 > 📦 **wake1489-1492（2026-12-11 16:50-17:59 · heartbeat+survey2启动 · 均已被取代）**→ 要点：infra UP, survey1 闭合, survey2 启动。
