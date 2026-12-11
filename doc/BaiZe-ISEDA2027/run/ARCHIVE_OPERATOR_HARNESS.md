@@ -6410,3 +6410,13 @@ P=http://172.19.92.25:13128
   - predict×4（arm0 113812 / arm1 280506 / arm4 134062 / arm5 145970，全 ppid=1）+ gw_proxy×6（ppid=1）存活；CPU ≤1%、RSS ≤43MB，远离阈值。
 - git：HEAD==origin/main（e327f4ac18 本线 wake1538 已 push）。无本线待提交文件（`m`=swebench submodule 残留、`??`=别线残留，🚫 不碰）。
 - 无待办。WAITING:1（predict 运行中）。
+
+## 归档 2026-12-12 wake1540~1545（6 条空闲巡检，无新令，6×500 predict 运行中）
+
+> 6 条均：inbox 最新 RUN_ID 366=posttrain(.17) 沙盒链路四跳探测（非 harness 线，跳过）；RUN_ID 365 trace 审计已交付 DONE。无新 harness 令。WAITING:1（predict 运行中）。进度计数（done arm0-5/500）：
+
+- wake1545 03:48：300/237/500/500/485/306（2328）。predict×4 + gw_proxy×6 存活，CPU≤0.8%、RSS≤43MB。
+- wake1544 03:45：298/237/500/500/484/303（2322）。同上健康。
+- wake1543 03:46：299/234/500/500/482/303（2318）。同上健康。
+- wake1541 03:33：296/232/500/500/476/296（2300）。arm1 正在 scikit-learn-26194 已跑 21min（长会话，正常）。
+- wake1540 03:27：297/232/500/500/473/290（2294）。同上健康。
