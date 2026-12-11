@@ -1,6 +1,8 @@
-WAITING: 0 — **🟢 训练健康(iter=449533/700k·step~7.9s·0NaN·0Skip·loss avg20=1.4911·grad avg20=0.0937·.12 8×96-100%/75GB+.29 8×90-100%/74.8GB alive·ckpt=448000✅·next ckpt=450000(~467步×7.9s≈61min→~09:50)·L1+L2 autoqueue alive(done 440k·下次450k)·SVG✅+S2健康✅)**
+WAITING: 0 — **🟢 训练健康(iter=449578/700k·step~7.9s·0NaN·0Skip·loss avg20=1.4827·grad avg20=0.0980·.12 8×78-100%/75GB·ckpt=448000✅·next ckpt=450000(~422步×7.9s≈56min→~09:55)·L1+L2 autoqueue alive(done 440k·下次450k)·SVG✅+S2健康✅)**
 
-> 📋 **#349533 心跳（08:51·12-11）· ✅ 训练健康·训练长跑中(PID2003902 torchrun alive·PID1987411 train.sh alive·.29 PID3337202 node_rank1 alive·MASTER_ADDR=10.239.2.12)·.12 8×96-100%/75GB+.29 8×90-100%/74.8GB(16GPU全活)·step~7.9s·0NaN·0Skip** · TB step=449533·loss last5=[1.5513,1.4643,1.4976,1.5136,1.4086]正常·avg20=1.4911·grad-norm last5=[0.0852,0.0799,0.0881,0.0770,0.0815]正常·avg20=0.0937·lr=0.001·loss-scale=1.0·batch=256·0NaN·0Skip · L1 autoqueue(PID3110126 alive·4d·done 440k·sleeping→下次450k) · L2 autoqueue(PID2611414 alive·2d·done 440k·sleeping→下次450k) · **ckpt=448000(✅05:32落盘)** · next ckpt=450000(ETA~09:50·~467步×7.9s) · next eval=450k(~10:10) · SVG修复✅(3 SVG/0 canvas/0 CDN)·S2健康检查✅(两用户令已闭合) · ETA~2027-01-03 · **下轮**:监控训练等450k ckpt落盘→L1+L2 auto-eval
+> 📋 **#349578 心跳（08:59·12-11）· ✅ 训练健康·训练长跑中(PID2003902 torchrun alive·PID1987411 train.sh alive·.29 PID3337202 node_rank1 alive·MASTER_ADDR=10.239.2.12)·.12 8×78-100%/75GB(16GPU全活)·step~7.9s·0NaN·0Skip** · TB step=449578·loss last5=[1.4493,1.4752,1.5394,1.5546,1.3727]正常·avg20=1.4827·grad-norm last5=[0.0851,0.0813,0.3543,0.0858,0.0850](spike@449573已恢复)·avg20=0.0980·lr=0.001·loss-scale=1.0·batch=256·0NaN·0Skip · L1 autoqueue(PID3110126 alive·3.8d·done 440k·sleeping→下次450k) · L2 autoqueue(PID2611414 alive·1.8d·done 440k·sleeping→下次450k) · **ckpt=448000(✅05:32落盘)** · next ckpt=450000(ETA~09:55·~422步×7.9s) · next eval=450k(~10:15) · SVG修复✅(3 SVG/0 canvas/0 CDN)·S2健康检查✅(两用户令已闭合) · ETA~2027-01-03 · **下轮**:监控训练等450k ckpt落盘→L1+L2 auto-eval
+
+> 📋 **#349533 心跳（08:51·12-11）· ✅ 训练健康 → 已归档
 
 > 📋 **#349486 心跳（08:47·12-11）· ✅ 训练健康 → 已归档
 
