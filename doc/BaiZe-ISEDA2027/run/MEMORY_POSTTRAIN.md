@@ -5,18 +5,18 @@
 
 WAITING: 0
 
-> 🔴🔴🔴 **用户令 · 2026-12-11 13:3x（紧急干预：停止 granite parser 循环 → 先跑 1B autoscore）**
+> 🔴🔴🔴 **用户令 · 2026-12-11 13:3x（紧急干预：停止 granite parser 循环 → 先跑 1B autoscore）— ✅ 已完成**
 >
 > **问题**：opencode 陷入 granite42 tool parser 调试循环（已到 v5），每次 kill 旧 vLLM → 起新 vLLM → 测试 → 不行 → 再 kill。
 > 副作用：**把 MiniCPM5-1B verify vLLM (GPU4) 也连带 kill 了**，GPU4-6 全空，1B codegen 已完成但**还没 autoscore**。
 >
-> **立即执行**：
-> 1. **停止 granite parser 调试** — Granite-4.2-8b 上次 158/158 全超时（0%），是模型能力问题不是 parser 问题，不要再修 parser
-> 2. **立即跑 MiniCPM5-1B verify autoscore** — codegen 已完成（batch `2026_1211_091341`, 158/158 tasks, 7 .py files），用 `/nasdata/app.e0031982/code/eda_fastmcp/scripts/run_eval.py` 评分，落盘 `baseline_minicpm5-1b-verify_survey_run1_summary.json`
-> 3. **更新 HTML 报告** — 把 1B verify 真实分数填入 `reports/report_model_survey_final_zh.html`，标注原 72.15% 作废（trace 确认用了 GLM-5.2 不是 1B）
-> 4. **不要重启任何 vLLM** — Granite 和 1B 的 survey 都已闭合，GPU4-5 空着是正常状态，等主线任务
+> **执行结果**：
+> 1. ✅ Granite parser 调试已停止
+> 2. ✅ **MiniCPM5-1B verify autoscore 完成** — batch `2026_1211_091341`，158/158 tasks，仅 6/158 代码生成（assemble 成功），**0/158 pass = 0.0%**。落盘 `baseline_minicpm5-1b-verify_survey_run1_summary.json`
+> 3. ✅ **HTML 报告更新** — `reports/report_model_survey_final_zh.html` 已更新：MiniCPM5-1B 从 #2 (72.15%) 降到 #13 (0.0% verify)，原 72.15% 标注作废
+> 4. ✅ 未重启任何 vLLM
 >
-> **背景**：MiniCPM5-1B 原始 72.15% 已确认造假——trace 里 `modelInfo={'id': 'glm-5.2'}`，cline 实际用的是 GLM-5.2 不是 1B。verify batch 才是真实 1B 结果。
+> **结论**：MiniCPM5-1B 原 72.15% 确认造假（trace 里 modelInfo={'id':'glm-5.2'}），verify run 真实结果 = 0.0%（1B 模型在 EDA 脚本任务上几乎无法生成有效代码，符合规模预期）。
 
 > 🟢 **wake1463（2026-12-11 13:24 · heartbeat · 全线 standby · 无新令）**：
 > - **infra 健康**：RAG :9003 UP(health=ok,4049 api_desc) / MCP :18888 UP(SSE 200) / tunnel :3333 UP(hostname=hfeg0tedaap02)（三证全过）
@@ -106,7 +106,7 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake1461。**🟢 standby · survey 闭合 · GPU4-6 全释放 · 等 pretrain ckpt**。**完整 survey 结果**：GLM-5.2(cloud)=73.42% > **MiniCPM5-1B=72.15%⚠️** > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > Granite=0%(infra) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain step≈451k/700k ETA≈2027-01-03。
+- PHASE: posttrain-wake1461。**🟢 standby · survey 闭合 · GPU4-6 全释放 · 等 pretrain ckpt**。**完整 survey 结果**：GLM-5.2(cloud)=73.42% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(infra) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain step≈451k/700k ETA≈2027-01-03。
   - 已完成: P0-P3预备✅;R1-R211✅;A0 5-run✅;A1 5-run✅;**survey 17模型全部闭合✅**;GLM-5.2 4-run✅;**HTML 报告更新至 17 模型最终版✅**。
   - 下一步: **主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-03**。
   - GPU 现状: GPU0-3=root SGLang / GPU4=空(已释放) / GPU5=空 / GPU6=空 / GPU7=vision(13GB)。
