@@ -5,21 +5,14 @@
 
 WAITING: 0
 
-> 🟢 **wake1457（2026-12-11 12:3x · HTML survey 报告更新至 17 模型最终版 · survey 闭合）**：
-> - **✅ 更新 HTML survey 报告** `reports/report_model_survey_final_zh.html`：
->   - 旧报告（Dec 10 00:27）仅含 14 模型 → 更新为 **17 模型最终版**
->   - 新增 3 个有效模型行：MiniCPM5-1B=72.15%、MiniCPM5-2B survey=39.87%、Ministral-3-8B=39.24%、Qwen3.5-2B=3.80%
->   - 新增 Llama-3.2-3B=0%(infra) 行（server crash）
->   - 更新 Phi-4-mini/Granite 行为最新 rerun1 数据（多 parser 详情）
->   - 新增 §五 GLM-5.2 4-run 方差分析表
->   - 新增 MiniCPM5-1B 异常表现标注（⚠ 1B 超越大模型）
->   - 更新 §三 规模表含 1B/3B 行 + §四 基线对比含全部 13 有效模型
-> - **修正 stale rebase-apply**：NFS 共享副本残留空 rebase-apply 目录（仅 autostash 文件），已清理
-> - **GPU 现状**：GPU0-3=root SGLang / GPU4=MiniCPM5-1B :8094(23GB) / GPU5=空 / GPU6=空 / GPU7=vision(13GB)
-> - **RAG :9003 UP** / **tunnel :3333 UP**
-> - **下一步**：①提交本轮文件（MEMORY+summary JSONs+HTML 报告）②主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-03
+> 🟢 **wake1458（2026-12-11 12:5x · heartbeat · git 冲突清理 + GPU4 释放 · 全线 standby）**：
+> - **git 同步**：共享副本残留 stale rebase-apply + 3 个 unmerged 文件（MEMORY_PRETRAIN/DATA/HARNESS，均非本线）→ 用 origin/main 版本解决 → fast-forward 到 `ee85815aa5`
+> - **GPU 清理**：MiniCPM5-1B verify server（PID 370839, GPU4:8094, 23GB）已 kill → GPU4-6 全空
+> - **infra 健康**：RAG :9003 UP（11,744 docs）/ MCP :18888 UP / tunnel :3333 UP
+> - **pretrain 现状**：step~451k/700k ETA≈2027-01-03（从 MEMORY_PRETRAIN_2B.md 读取）
+> - **全线 standby**：survey 17 模型闭合✅ / A0 5-run✅ / A1 5-run✅ / R0+R2 负结果✅ / P0-P3✅。**主线 SFT/RL 阻塞 pretrain ckpt**
 >
-> 📦 **wake1456（2026-12-11 12:0x · survey 全部闭合 · 17 模型完成）**→ 要点：Phi-4-mini=0%(infra,4 parser)/Granite=0%(infra,3 parser)/Llama=0%(infra,server crash) 收尾; survey 17 模型排名定稿; GPU5/6 释放。已被 wake1457 取代。
+> 📦 **wake1457（2026-12-11 12:3x · HTML survey 报告更新至 17 模型最终版 · survey 闭合）**→ 要点：HTML 报告 17 模型最终版; MiniCPM5-1B=72.15%/MiniCPM5-2B survey=39.87%/Ministral-3-8B=39.24%/Qwen3.5-2B=3.80%; stale rebase-apply 清理。已被 wake1458 取代。
 > 📦 **wake1450-1454（2026-12-10 14:0x–16:5x · 三路并行 eval+parser 确认+脚本就绪 · 均已被取代）**→ 要点：三路 codegen 启动(Ministral/MCP5-1B/Llama); parser 确认(granite4+phi4_mini_json); survey2_single.sh GPU/PORT 可配; MCP5-1B 0 failure 全 158 codegen。
 > 📦 **wake1442-1445（2026-12-10 10:4x–12:2x · GLM-5.2 rerun4 + vLLM mistral parser bug 修复 · 均已被取代）**→ 要点：GLM-5.2 方差根因=沙盒评分非确定性; Ministral vLLM mistral parser bug=`GrammarFactory.get_lark_from_jinja()`缺`force_tool_names`。
 
@@ -96,11 +89,11 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake1457。**🟢 survey 全部闭合 · 17 模型 HTML 报告已更新**。**完整 survey 结果**：GLM-5.2(cloud)=73.42% > **MiniCPM5-1B=72.15%⚠️** > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > Granite=0%(infra) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain iter≈441k/700k ETA≈2027-01-03。
+- PHASE: posttrain-wake1458。**🟢 standby · survey 闭合 · GPU4-6 全释放 · 等 pretrain ckpt**。**完整 survey 结果**：GLM-5.2(cloud)=73.42% > **MiniCPM5-1B=72.15%⚠️** > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > Granite=0%(infra) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain step≈451k/700k ETA≈2027-01-03。
   - 已完成: P0-P3预备✅;R1-R211✅;A0 5-run✅;A1 5-run✅;**survey 17模型全部闭合✅**;GLM-5.2 4-run✅;**HTML 报告更新至 17 模型最终版✅**。
   - 下一步: **主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-03**。
-  - GPU 现状: GPU0-3=root SGLang / GPU4=MiniCPM5-1B :8094(verify,23GB) / GPU5=空 / GPU6=空 / GPU7=vision(13GB)。
-- 阻塞: R0=诚实负结果(proxy reward 无方向信号);R2 5-run mean≈0.475% decisively负;RL 基座=MiniCPM5-2B/SFT step105。GPU 现状:GPU0-3=root SGLang/GPU4=Ministral:8097/GPU5=MiniCPM5-1B:8098/GPU6=Llama-3.2-3B:8096/GPU7=vision。沙盒经 dual-nix-tunnel 通。verl 0.4.0 GRPO 结论性 BLOCKED(自写单进程 GRPO loop 替代)。**正式 SFT/RL 阻塞于 pretrain ckpt ETA≈2027-01-04**。
+  - GPU 现状: GPU0-3=root SGLang / GPU4=空(已释放) / GPU5=空 / GPU6=空 / GPU7=vision(13GB)。
+- 阻塞: R0=诚实负结果(proxy reward 无方向信号);R2 5-run mean≈0.475% decisively负;RL 基座=MiniCPM5-2B/SFT step105。verl 0.4.0 GRPO 结论性 BLOCKED(自写单进程 GRPO loop 替代)。**正式 SFT/RL 阻塞于 pretrain ckpt ETA≈2027-01-03**。
 - 未完成指令: **wake1440 用户令**（survey 复测+infra 清零+补充5模型）**全部闭合✅**。A=GLM-5.2 rerun4✅73.42%; B=17模型 trace 审查+infra 清零（3个0%模型=parser不兼容/服务器崩溃，无法清零，如实标注infra）; C=补充5模型全部完成（Qwen3.5-2B✅3.80%/MiniCPM5-2B✅39.87%/MiniCPM5-1B✅72.15%/MiniCPM5-15B-A2.5B SKIP(MoE)/Ministral-3-8B✅39.24%）+Llama-3.2-3B✅0%(infra)+Phi-4-mini✅0%(infra)+Granite✅0%(infra)。**1209 用户令 7 模型全部完成**。
 - git 铁律(condensed):⚠ NFS stale-ref:`git fetch`后**绝不用符号 ref `origin/main` read-tree**,改用**显式 hash**(`git rev-parse FETCH_HEAD`),read-tree 带 `--reset <hash>`+verify `diff --cached <hash>` 为空;⚠ 工作树在 NFS 巨大,`pull --rebase`/`reset --mixed` hang D-state⇒**纯对象库提交法**:temp-index(`GIT_INDEX_FILE=/tmp/idx git read-tree --reset <显式hash>`→`hash-object -w`+`update-index --add --cacheinfo` 仅本线文件→`write-tree`→`commit-tree -p <显式hash>`→`update-ref`→`git push`)+verify diff 只含本线文件否则 abort;⚠ push 前重 fetch+用最新 origin 重建 tree(wake687 force-push 教训)。提交前缀 posttrain;不用 -A,用 `git add -- <本线路径>`。
 - 🔧 fixes(condensed):SDPA patch(verl fsdp_sft L199 fa2→sdpa,venv 重建重打);verl0.4.0 GRPO 结论性 BLOCKED(list_named_actors 死锁)→wake412 自写单进程 GRPO loop `baize_posttrain_rl_grpo_loop.py`(纯 HF+torch 无 Ray,smoke PASS);torchrun --nproc_per_node=1;NCCL SOCKET_IFNAME=bond0+IB_DISABLE;R2 OOM 修复=`--batch-prompts 1`(Gtot=8/step)+expandable_segments;kill_gpu_serve child-PID bug wake634 已修(walk ppid 到 vLLM serve 祖先)。
@@ -114,9 +107,9 @@ WAITING: 0
 | GPU | 端口 | served-model-name | 用途 | VRAM | 状态 |
 |:--:|:--:|:--|:--|:--:|:--|
 | 0-3 | 8099 | qwen3.8-27b | root SGLang Qwen3.8-27B TP4 | ~44GB/卡 | ✅ root 占用 |
-| 4 | 8094 | minicpm5-1b-verify | MiniCPM5-1B verify (vLLM, minicpm5 parser) | ~23GB | ✅ UP(idle) |
-| 5 | — | — | 空闲（Granite 已 kill） | 0 | ✅ 空闲 |
-| 6 | — | — | 空闲（Llama 崩溃后未重启） | 0 | ✅ 空闲 |
+| 4 | — | — | 空闲（MiniCPM5-1B verify 已 kill, wake1458） | 0 | ✅ 空闲 |
+| 5 | — | — | 空闲 | 0 | ✅ 空闲 |
+| 6 | — | — | 空闲 | 0 | ✅ 空闲 |
 | 7 | — | — | vision | ~14GB | 🚫 不碰 |
 
 > **GLM-4-9B-Chat**：`/nas_data/app.e0031982/models/glm-4-9b-chat`（model_type=chatglm, vLLM 0.33.0 原生支持）。⚠ vLLM serve 用 `--tool-call-parser glm45`（应为 `glm4`）⇒ **全 158 题 0 py files=INFRA(parser mismatch)**, 非能力结论。batch 113123 providers.json 正确(glm-4-9b-chat@:8096), 但 parser 错误致 tool call 不工作。
