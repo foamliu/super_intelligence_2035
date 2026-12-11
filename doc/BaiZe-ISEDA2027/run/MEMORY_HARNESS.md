@@ -1,16 +1,24 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
-<!-- HEALTH: 2026-12-11 11:0x: 用户令「trace 必须隔离可回溯 + 报告带归档信息节 → 改脚本提交推送后重跑」全部闭环：canary 补 --run-tag(commit 9e9603c4eb) + 停旧 predict + 归档旧产物 + 重跑 canary(验证 qiming 落 tagged 目录) + 放 500 全量(10 臂已起 11:07)。predict 运行中。 -->
+<!-- HEALTH: 2026-12-11 11:15: 用户令「trace 必须隔离可回溯 + 报告带归档信息节 → 改脚本提交推送后重跑」全部闭环（wake1340/1341）。10×500 全量 predict 健康运行中（11:07 起，10 臂 RUN、gw_proxy 9100-9109 全 LISTEN、75 run_single 进程、qiming trace 已落 tagged 目录 qiming_arm9_sessions_doubao10x500）。等 predict 收口后 eval + gen_report + archive_traces_by_runtag.py。 -->
 <!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 修复前 policy 引擎未加载(轴1)、arm8 误带 policy(轴2)。run3/run1/run2 policy 结论作废已加 INVALID 水印。RCA: reports/report_harness_policy_config_rca_zh.html（B1-B5 VERIFIED；B6 追溯式 PARTIAL） -->
 ```
 PHASE:        Phase 7 · trace 按 run_tag 隔离 + 报告归档信息节 + 重跑（2026-12-11 新用户令）
-已完成:       改 run_qiming_predict.py（--run-tag 隔离 QIMING_HOME_ROOT）· launch_doubao_10x500.sh（arm9 传 --run-tag）· canary_doubao_10x500.sh（arm9 补 --run-tag）· 新增 archive_traces_by_runtag.py · gen_report_10way_doubao_pro_500.py（归档信息节）· commit+push（804049e517 + 9e9603c4eb）· 停旧 predict · 归档旧产物 · 重跑 canary（qiming 落 tagged 目录验证 OK）· 放 500 全量
-当前动作:     wake1341 11:0x: 10×500 全量已重跑（10 臂 11:07 起，arm0-8 workers=8 + arm9 qiming workers=3，qiming trace → qiming_arm9_sessions_doubao10x500）。
+已完成:       改 run_qiming_predict.py（--run-tag 隔离 QIMING_HOME_ROOT）· launch_doubao_10x500.sh（arm9 传 --run-tag）· canary_doubao_10x500.sh（arm9 补 --run-tag）· 新增 archive_traces_by_runtag.py · gen_report_10way_doubao_pro_500.py（归档信息节）· commit+push（804049e517 + 9e9603c4eb + a07f471579）· 停旧 predict · 归档旧产物 · 重跑 canary（qiming 落 tagged 目录验证 OK）· 放 500 全量
+当前动作:     wake1342 11:15: 10×500 predict 健康运行中（10 臂 RUN，arm0-9 done=3/2/2/4/8/5/8/5/3/2，近 3min 新产 18 预测文件，gw_proxy 9100-9109 全 LISTEN）。
 下一步:      predict 收口后 eval + gen_report（含归档信息节）+ archive_traces_by_runtag.py 打包 trace；期间巡检进度/429。
 阻塞:         无
 ERROR_COUNT:  0
 ```
+
+## wake1342 11:15 · 空闲巡检（无新令，predict 运行中）
+
+- 只读复核：inbox 最新 RUN_ID 362（outbox 已 `DONE 362 2026-12-10 21:55:32`）；任务书最新 = trace 隔离令（wake1340/1341 已闭环）；git fetch 后 ahead/behind=0/0（HEAD==origin/main）。无新令。
+- **10×500 predict 健康运行中**：`launch_doubao_10x500.sh status` 10 臂全 RUN；`ss -tln` 9100-9109 全 LISTEN（status "DOWN" 是 grep 空串显示 bug，实际均 UP）；75 run_single 进程 + 9 run_verified_full predict + run_qiming_predict（arm9）。
+- **进度**（done/500）：arm0-9 = 3/2/2/4/8/5/8/5/3/2；近 3min 新落 18 个预测文件（各臂持续写）。arm8/arm9 显示 "idle" = 该臂当前无活跃 worker（串行/队列调度），非卡死。
+- **trace 隔离验证（重跑后复核）**：qiming trace 已落 `qiming_arm9_sessions_doubao10x500/`（astropy-12907/astropy-13033 已落）；legacy 无 tag `qiming_arm9_sessions/` 已不存在；cline/zhulong 落 `cline_data_ablate_<0-8>_doubao10x500/`；旧产物在 `legacy_pre_runtag_20261211_105845/`。✅ 隔离成立。
+- 无待办。WAITING:1（predict 运行中）。
 
 ## wake1341 11:0x · 用户令（2026-12-11 最新）· trace 按 run_tag 隔离 → 改脚本提交推送后重跑（执行）
 
