@@ -1,18 +1,26 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
-<!-- HEALTH: 2026-12-12 03:46: wake1543 空闲巡检(无新令，6×500 predict 运行中)。done arm0-5=299/234/500/500/482/303(2318/3000)，ERROR=0、真实429=0。arm2/3 已收口(各500)、arm4 482 近收口(剩18)。剩余 arm0/1/5 运行中(arm1 234 最慢)。predict×6 存活，CPU/RSS 正常。inbox 最新 RUN_ID 366=posttrain(.17)沙盒链路探测(非 harness 线，跳过)。无待办。WAITING:1。 -->
+<!-- HEALTH: 2026-12-12 03:45: wake1544 空闲巡检(无新令，6×500 predict 运行中)。done arm0-5=298/237/500/500/484/303(2322/3000)，ERROR=0、真实429=0。arm2/3 已收口(各500)、arm4 484 近收口(剩16)。剩余 arm0/1/5 运行中(arm1 237 最慢)。predict×4 存活(arm0/1/4/5)，CPU/RSS 正常。inbox 最新 RUN_ID 366=posttrain(.17)沙盒链路探测(非 harness 线，跳过)。无待办。WAITING:1。 -->
 <!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 修复前 policy 引擎未加载(轴1)、arm8 误带 policy(轴2)。run3/run1/run2 policy 结论作废已加 INVALID 水印。RCA: reports/report_harness_policy_config_rca_zh.html（B1-B5 VERIFIED；B6 追溯式 PARTIAL） -->
 ```
 PHASE:        Phase 8 · 10臂→6臂 重启评测（run_tag=1211_doubao6x500 · 2026-12-11 用户令）
     已完成:       停 10×500 · 新增 6x500 脚本 · run_tag 加日期前缀 · canary 复验 PASS · 放 6×500 全量 · 12-10/12-11 已交付令归档
-        当前动作:    wake1543 03:46: 空闲巡检(无新令) predict 健康 done=2318/3000 ERROR=0，arm2/3 已收口(各500)、arm4 482 近收口(剩18)。
+        当前动作:    wake1544 03:45: 空闲巡检(无新令) predict 健康 done=2322/3000 ERROR=0，arm2/3 已收口(各500)、arm4 484 近收口(剩16)。
         下一步:      巡检 predict 进度；全臂收口后 eval_doubao_6x500.sh + gen_report_6way + archive_traces_by_runtag.py 打包 trace。
         阻塞:         无
     ERROR_COUNT:  0
 ```
 
-> 📦 wake1517~wake1542 心跳原文（24 条空闲巡检，无新令，6×500 predict 运行中）→ ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-12 wake1517~1536 / wake1537~1539 / wake1540~1542」节
+> 📦 wake1517~wake1543 心跳原文（25 条空闲巡检，无新令，6×500 predict 运行中）→ ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-12 wake1517~1536 / wake1537~1539 / wake1540~1543」节
+
+## wake1544 03:45 · 空闲巡检（无新令，6×500 predict 运行中）
+
+- 只读复核：inbox 最新 RUN_ID 366 = posttrain(.17) 沙盒链路四跳探测（非 harness 线，SKIP）；RUN_ID 365 trace 审计已交付。无新 harness 令。git pull 后 HEAD==origin/main（d24068951e posttrain heartbeat，0 ahead/0 behind）。
+- **6×500 predict（1211_doubao6x500）健康运行**：实例预测 json（`<harness>__<repo>__<id>.json`）：arm0-5 = **298/237/500/500/484/303**（合计 **2322/3000**）。ERROR=0（`"status":"error"`=0）、真实 429=0。
+  - arm2/arm3 已收口（各 500）。剩余 4 臂运行中：arm4=484（近收口剩 16）、arm1=237（zhulong none medium 最慢）、arm0=298、arm5=303（qiming）。
+  - predict×4 存活（arm0 113812 / arm1 280506 / arm4 134062 / arm5 145970，全 ppid=1）+ gw_proxy×6（ppid=1）存活；CPU ≤1%、RSS ≤43MB，远离阈值。
+- 无待办。WAITING:1（predict 运行中）。
 
 ## wake1543 03:46 · 空闲巡检（无新令，6×500 predict 运行中）
 
