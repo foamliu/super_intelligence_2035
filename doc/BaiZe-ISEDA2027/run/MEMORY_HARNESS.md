@@ -1,18 +1,26 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
-<!-- HEALTH: 2026-12-11 17:3x: 用户令「10臂→6臂 重启评测」已执行：停 10×500(终值~2389/5000 只读归档)→ 新增 launch/canary/eval 6x500 + 6way 报告 + config_hash_6x500 + archive arm 自动发现 → commit+push(1e1bee33a6) → canary 6 臂每臂1题 PASS(preflight: arm2/3 audit=1 plugin.ready=1 deny=1；arm4 无 policy audit=0) → 放 6×500 全量(doubao6x500, 6 臂×workers=8+qiming3)。predict 运行中。 -->
+<!-- HEALTH: 2026-12-11 18:0x: 用户令「run_tag 必须带日期前缀」已执行：RUN_TAG doubao6x500→1211_doubao6x500（launch/canary/eval/gen_report/policy_config_hash 5 脚本全改 + 报告/汇总 JSON 文件名带日期）→ git rm 旧 config_hash_doubao6x500.json → commit+push(983e6cd38c) → 旧 doubao6x500 产物归档(predictions 移 archive_doubao6x500_no_date) → canary 6 臂复验 PASS(policy arm2/3 plugin.ready+run_approved_command deny、arm4 无 audit) → 放 6×500 全量(1211_doubao6x500)。predict 运行中。 -->
 <!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 修复前 policy 引擎未加载(轴1)、arm8 误带 policy(轴2)。run3/run1/run2 policy 结论作废已加 INVALID 水印。RCA: reports/report_harness_policy_config_rca_zh.html（B1-B5 VERIFIED；B6 追溯式 PARTIAL） -->
 ```
-PHASE:        Phase 8 · 10臂→6臂 重启评测（去 compaction 维度 · 2026-12-11 用户令）
-已完成:       停 10×500（终值~2389/5000 只读归档）· 新增 launch/canary/eval_doubao_6x500.sh · gen_report_6way_doubao_pro_500.py · policy_config_hash_6x500.py · archive_traces_by_runtag.py 改 glob 自动发现 arm · commit+push(1e1bee33a6) · canary 6 臂每臂1题 PASS(preflight 全绿) · 放 6×500 全量(doubao6x500)
- 当前动作:     wake1417 17:3x: 6×500 predict 已放全量（6 臂：arm0/1/2/3/4 workers=8 + arm5 qiming=3，gw_proxy 9100-9105）。canary preflight 全绿（arm2/3 audit plugin.ready+deny、arm4 无 policy）。
+PHASE:        Phase 8 · 10臂→6臂 重启评测（run_tag=1211_doubao6x500 · 2026-12-11 用户令）
+已完成:       停 10×500(终值~2389/5000 归档) · 新增 6x500 脚本(commit 1e1bee33a6) · run_tag 加日期前缀 1211_doubao6x500(commit 983e6cd38c) · 旧 doubao6x500 产物归档 · canary 复验 PASS · 放 6×500 全量
+ 当前动作:     wake1418 18:0x: run_tag 改名 1211_doubao6x500 并重启；6×500 predict 全量运行中（arm0-4 workers=8 + arm5 qiming=3，gw_proxy 9100-9105）。
  下一步:      巡检 predict 进度/429/ERROR；收口后 eval_doubao_6x500.sh + gen_report_6way + archive_traces_by_runtag.py 打包 trace。
  阻塞:         无
   ERROR_COUNT:  0
 ```
 
-## wake1417 17:3x · 用户令（2026-12-11 最新）· 修改设定 10臂→6臂 重启评测 —— 已执行并放全量
+## wake1418 18:0x · 用户令（2026-12-11 最新）· run_tag 以后必须带日期（如 1211_doubao6x500）—— 已执行并重启
+
+- **用户令**：「告诉 harness，以后 run_tag 带上日期，比如 1211_doubao6x500」+「所有派生命名（predictions 目录 / trace 目录 / 归档 tar / 报告文件名 / eval JSON / config hash manifest）都要带日期前缀」。
+- **执行**：① 5 个 6x500 脚本 `RUN_TAG` 全改 `doubao6x500`→`1211_doubao6x500`（launch/canary/eval_doubao_6x500.sh + policy_config_hash_6x500.py + gen_report_6way_doubao_pro_500.py；gen_report 的 OUT_HTML/OUT_JSON 也加日期 `report_harness_6way_doubao_pro_500_1211_doubao6x500_zh.html` / `ablation_6way_..._1211_doubao6x500_summary.json`）。② `git rm` 旧 `reports/config_hash_doubao6x500.json`（已 track），commit+push = `983e6cd38c`（harness 前缀）。③ 旧 doubao6x500 predictions 移 `swebench_verified_full/archive_doubao6x500_no_date/`（只读归档，不删）。④ canary 6 臂每臂 1 题复验（policy 未变，仅 run_tag 变）→ arm2/3 audit 有 plugin.ready + run_approved_command deny、arm4 无 audit，判据满足。
+- **⚠️ 事件**：旧 doubao6x500 predict 在 17:38 因 loop `timeout -k 15` 强杀 opencode（rc=143）而连带停止（gw_proxy 也停）。本轮重启改用 `setsid bash -lc` 全脱离包装，predict 已脱离 loop 的 timeout 进程组。
+- **6×500 全量已起（1211_doubao6x500）**：gw_proxy 9100-9105×6 UP；arm0-4 workers=8 + arm5 qiming=3；qiming trace 落 `qiming_arm5_sessions_1211_doubao6x500`；config hash manifest 落 `reports/config_hash_1211_doubao6x500.json`。
+- 下一步：巡检进度 → predict 收口后 eval_doubao_6x500.sh + gen_report_6way + archive。WAITING:1（predict 运行中）。
+
+## wake1417 17:3x · 用户令（2026-12-11）· 修改设定 10臂→6臂 重启评测 —— 已执行并放全量
 
 - **用户令**：「今天如此，修改设定 10臂->6臂，重启评测」+ 6 臂新配置表。臂数 10→6：去掉 compaction 维度（basic/agentic，核验已证本数据集 0 触发无观测效应）；zhulong 从 policy×compaction×thinking=8 缩为 policy×thinking=4。
 - **新 6 臂**：arm0=zhulong/none/low · arm1=zhulong/none/medium · arm2=zhulong/policy/low · arm3=zhulong/policy/medium · arm4=cline-patched/none/medium · arm5=qiming。题集不变（Verified 500，`verified_500_ids.txt`）；模型不变 doubao-seed-2.0-pro-cloud。
