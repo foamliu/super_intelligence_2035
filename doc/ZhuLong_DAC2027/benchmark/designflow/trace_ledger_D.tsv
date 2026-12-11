@@ -2353,5 +2353,5 @@ agent_69602cd2-d562-4e0a-b3bf-226120afa573.messages.json	wellesc	hfeg0pkn003	704
 1796094583951_6hdyk.messages.json	e08230	hfeg0plg20	80	waveform	case	EDA-Eval-DesignFlow-WvMarkerShortcutCheatsheetProduce-001	2026-12-11 08:16	
 1795662035656_xld20.messages.json					case	EDA-Eval-DesignFlow-EyeSetupHoldTclProduce-001	2026-12-10 11:16	
 1796373067198_np3b4.messages.json	e0024852	hfeg0pkn005	145	waveform	parked		2026-12-11 00:48	cross-domain: M1 metal pitch/width/space layout opt + PEX GloryEX = layout_aether/physical_verify C-shard, waveview incidental
-1796784752296_epv1b.messages.json	chloezh	hfhds201	497	schematic_netlist	claimed		2026-12-11 00:44	
+1796784752296_epv1b.messages.json	chloezh	hfhds201	497	schematic_netlist	case	EDA-Eval-DesignFlow-CcrNetlistConnExtractProduce-001	2026-12-11 15:41	
 1796645761338_udf8w.messages.json	rachely	hfeahpc504	146	waveform	claimed		2026-12-11 00:59	
