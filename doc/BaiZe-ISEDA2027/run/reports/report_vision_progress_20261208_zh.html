@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vision 线进展报告 · 2026-12-12（v247 · P11 VA-SPO 🔄 训练中 ~step 64/300（日志缓冲于 step 50 · reward 回弹 1.0 · exact=1.0 · ratio=0.201 · sig_r=0.060）· ~110s/step · ETA ~7.2h（约 15:19）· reward 震荡非单向退化 · P10 GRPO fixed ✅ 77.5%±0% · vs P7 p=0.180 NS · vs P0 p=0.000355 *** · vs P8 p=0.021 * · frozen ref fix 生效 · P9 rescue SFT 80.0%±0% · 论文 clean compile ✅）</title>
+<title>Vision 线进展报告 · 2026-12-12（v248 · P11 VA-SPO 🔄 step 70/300 · reward=0.550 趋稳 · ETA ~7h · P12 DPO 脚本就绪（PIVOT ICLR 2026: DPO>SFT for vision VQA）· P10 GRPO fixed ✅ 77.5%±0% · vs P7 p=0.180 NS · vs P0 p=0.000355 *** · vs P8 p=0.021 * · P9 rescue SFT 80.0%±0% · 论文 clean compile ✅）</title>
 <style>
 :root{
   --bg:#0d1117; --card:#161b22; --border:#30363d; --text:#c9d1d9;
@@ -1365,9 +1365,72 @@ tr:hover{background:rgba(88,166,255,0.06)}
 </div>
 
 </div>
+
+<h2>12. P12 DPO 计划与文献调研（2026-12-12）</h2>
+
+<div class="card">
+  <div class="card-title">P12 Online DPO — 脚本就绪，待 P11 结果决定启动</div>
+  <p><b>动机</b>：P8 GRPO（有害）、P10 GRPO fixed（中性 NS）、P11 VA-SPO（进行中）均未超越 P7 SFT 82.5%。文献表明 SFT 后 GRPO 天花板效应是普遍现象，DPO 可能是更优路径。</p>
+  
+  <h3>文献支撑</h3>
+  <table>
+    <tr><th>论文</th><th>会议/年份</th><th>核心发现</th><th>与我们的关系</th></tr>
+    <tr>
+      <td><b>PIVOT</b><br>arXiv:2510.16333</td>
+      <td>ICLR 2026</td>
+      <td>DPO > SFT for vision-centric VQA · DPO 3K 样本 > SFT 40K（13× 数据效率）· DPO 增益集中在视觉侧（OCR/Chart +3.1pp · Vision-Centric +4.2pp）· DPO 重塑视觉编码器表征更细粒度</td>
+      <td><b>直接支撑</b>：波形 VQA 是 vision-centric 任务 · DPO 比较梯度可改善视觉感知</td>
+    </tr>
+    <tr>
+      <td><b>VLAA-Thinker</b><br>arXiv:2504.11468</td>
+      <td>2025</td>
+      <td>SFT+GRPO 平均掉 12.7%（SFT 诱导伪推理路径限制 RL 探索）· 纯 RL 优于 SFT+RL · 7B/3B 均呈现此模式</td>
+      <td><b>解释 P8/P10 负结果</b>：P7 SFT 后 GRPO 天花板 = SFT 伪推理路径 · DPO 不受此限</td>
+    </tr>
+    <tr>
+      <td><b>IP-DPO</b><br>doi:10.1145/3805622.3810807</td>
+      <td>ICMR 2026</td>
+      <td>小 MLLM 阶段式 DPO 超标准 DPO+SFT · 解决 Faithfulness Gap · Qwen2.5-VL 验证</td>
+      <td>小模型 DPO 有效 · 可借鉴阶段式设计</td>
+    </tr>
+    <tr>
+      <td><b>TinyEye</b><br>OpenReview</td>
+      <td>2026</td>
+      <td>2B 模型 DDPO（判别式 DPO）解决 likelihood displacement · 4 阶段：warm-up → instruction → rejection sampling → DDPO</td>
+      <td>2B 规模 DPO 可行 · DDPO 更稳定</td>
+    </tr>
+    <tr>
+      <td><b>VLM-R1</b><br>GitHub 6K★</td>
+      <td>2025</td>
+      <td>GRPO on Qwen2.5-VL · OOD 泛化优于 SFT · SFT 随训练步数 OOD 退化</td>
+      <td>RL/DPO 泛化优势 · 但需注意 SFT 后 RL 的兼容性</td>
+    </tr>
+  </table>
+
+  <h3>P12 设计</h3>
+  <div class="note">
+    <b>方法</b>：Online DPO — 每 step 生成 G=4 rollout → 用 check.py 判正确/错误 → 形成偏好对（chosen=correct, rejected=wrong）→ DPO logistic loss<br>
+    <b>Loss</b>：L = -E[log σ(β · (log π(yc)/πref(yc) - log π(yr)/πref(yr)))]<br>
+    <b>超参</b>：β=0.1（PIVOT 标准）· lr=1e-5 · G=4 · B=2 · 300 steps · temp=0.8 · P7 为 policy init + frozen ref<br>
+    <b>判据</b>：McNemar vs P7 p&lt;0.05 AND delta&gt;0 ⇒ P12 wins · cheat_rate=0（train seed 5000 ≠ eval seed 42）<br>
+    <b>脚本</b>：<code>stage3_p12_dpo.py</code>（728 行 · 编译通过 ✅）· eval port 30015<br>
+    <b>启动条件</b>：P11 eval 结果不敌 P7（NS 或显著负）⇒ P12 立即启动
+  </div>
+
+  <h3>为什么 DPO 可能突破 GRPO 天花板</h3>
+  <div class="positive">
+    1. <b>无需 reward shaping</b>：GRPO 的 shaped reward（close_2tol=0.5, far_5tol=0.2）可能引入噪声；DPO 只需二元正确/错误<br>
+    2. <b>无 clipping 不稳定</b>：P8 ratio=1.0（缺陷）、P10 ratio=0.2（正常但 reward 仍震荡）；DPO 无 ratio clipping<br>
+    3. <b>聚焦边界题</b>：P7 82.5% 正确率意味着 ~17.5% 错误题是边界案例；DPO 从这些题中学习偏好，不会浪费在已掌握的题上<br>
+    4. <b>视觉编码器重塑</b>：PIVOT 证明 DPO 梯度反传到视觉编码器，改善细粒度定位——正是 amplitude_read/pp 等「硬骨」所需的<br>
+    5. <b>SFT 不干扰</b>：VLAA-Thinker 证明 SFT+GRPO 不兼容；DPO 作为偏好对齐方法，与 SFT 的兼容性更好（DPO 本身就是 SFT 后的标准步骤）
+  </div>
+</div>
+
+</div>
 <div class="footer">
-  Vision 线进展报告 · v247 · 最后更新：2026-12-12 08:06 · 生成方式：vision agent 自动维护<br>
-  数据来源：P0-P10 实验落盘 JSON · P11 训练日志 /tmp/p11_grpo_train.log（最新已缓冲=step 50 · reward=1.0 回弹 · exact=1.0 · ratio=0.201 · sig_r=0.060 · adapter@50 saved · 进程已运行 7072s · 估计 ~step 64）· 论文 6_domain_rl.tex<br>
+  Vision 线进展报告 · v248 · 最后更新：2026-12-12 08:30 · 生成方式：vision agent 自动维护<br>
+  数据来源：P0-P10 实验落盘 JSON · P11 训练日志 /tmp/p11_grpo_train.log（step 70 · reward=0.550 · ratio=0.200 · sig_r=0.023 · ETA ~7h）· P12 DPO 脚本就绪（stage3_p12_dpo.py 728 行）· 论文 6_domain_rl.tex<br>
   反作弊：所有主结果 cheat_rate=0 · 负结果照写 · 预注册判据不变
 </div>
 </body>

@@ -1,9 +1,11 @@
 WAITING: 0
 
-> 🚀 wake#19300 2026-12-12 08:0x · **报告 v247 更新 · P11 VA-SPO ~step 64/300（日志已缓冲至 step 50 · reward 回弹 1.0 · exact=1.0 · ratio=0.201 · sig_r=0.060）· ETA ~7.2h**：
-> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v247：P11 VA-SPO ~step 64/300（日志已缓冲至 step 50 · 进程已运行 7072s · GPU6 31% util · 24GB mem）· ~110s/step · ETA ~7.2h（约 15:19 完成）· **reward 震荡 1.0→0.887→0.487→0.350→0.300→1.0（step 50 回弹 · exact=1.0 · ratio=0.201 恢复 · sig_r=0.060 · adapter@50 saved）——非单向退化，呈批次间震荡** · watcher PID 1382873 就绪。
+> 🚀 wake#19600 2026-12-12 08:3x · **P11 step 70/300 · reward=0.550 稳定 · P12 DPO 脚本就绪（728 行编译通过）· 文献调研完成**：
+> **P11 进展**：step 70/300（elapsed=7664s · ~109.5s/step · ETA ~7h）· reward=0.550 exact=0.500 ratio=0.200 sig_r=0.023 · reward 震荡趋稳（1.0→0.887→0.487→0.350→0.300→1.0→0.550→0.550）· watcher PID 1382873 就绪。
+> **P12 DPO 脚本就绪**：`stage3_p12_dpo.py`（728 行 · 编译通过 ✅）——基于 PIVOT (ICLR 2026, arXiv:2510.16333) DPO > SFT for vision-centric VQA · VLAA-Thinker (arXiv:2504.11468) SFT undermines GRPO · 在线 DPO：G=4 rollout → 正确/错误对 → DPO logistic loss · β=0.1 · P7 为 policy init + frozen ref · eval port 30015 · McNemar vs P7/P0/P8/P10/P11。**若 P11 不敌 P7 ⇒ P12 立即启动**。
+> **文献调研要点**：① PIVOT: DPO 3K > SFT 40K（数据效率 13×）· DPO 增益集中在视觉侧 · ② VLAA-Thinker: SFT+GRPO 平均掉 12.7%（SFT 伪推理路径限制 RL 探索）· ③ IP-DPO (ICMR 2026): 小模型阶段式 DPO 超标准 DPO+SFT · ④ TinyEye 2B: DDPO 解决 DPO likelihood displacement · ⑤ VLM-R1: GRPO OOD 泛化优于 SFT · ⑥ Medical VLM: GRPO 超过 SFT，Dr.GRPO 去 normalization bias 有效。
 > **infra**：.75+36.15 仍不可达=infra · MCP :18888 OPEN · GPU6 P11 训练中（31% util · 24GB mem）。
-> **下一步**：① 监控 P11 训练（`/tmp/p11_grpo_train.log`）；② P11 eval 完成后更新报告 + 论文（如显著）；③ 方案 A/F 升级（待 .75 恢复）。**WAITING: 0**。
+> **下一步**：① 监控 P11（`/tmp/p11_grpo_train.log`）；② P11 eval → 报告 + 论文；③ P11 不敌 P7 ⇒ P12 DPO 启动；④ 方案 A/F（待 .75 恢复）。**WAITING: 0**。
 
 > 📦 wake#19100（2026-12-12 07:0x·报告 v245·P11 step 53 reward=0.300）已降级至下方历史区。
 > **P11 预注册**：P10 GRPO fixed 77.5% vs P7 82.5% NS（p=0.180）——GRPO 天花板效应持续，SFT 已捕获大部分可学信号。P11 尝试 VA-SPO（arXiv:2612.14253）动态非对称 clipping：σ_r 自适应——正 advantage 扩展上界（保留稀有正确路径）、负 advantage 压缩下界（过滤错误推理）。
@@ -112,13 +114,13 @@ WAITING: 0
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | P11 VA-SPO 训练中 · GPU6 · ~step 64/300（日志已缓冲至 step 50 · reward 回弹 1.0）· ETA ~7.2h · wake#19300 |
+| PHASE | P11 VA-SPO 训练中 · GPU6 · step 70/300 · ETA ~7h · wake#19600 |
 | WAITING | 0 |
-| 已完成 | P0-P10 全闭合✅ · 论文 P0-P10 回填+clean compile✅ · token 选择器全 9 臂✅ · P10 77.5% vs P0 p=0.0004 显著正 vs P8 p=0.022 显著正(fix 生效) vs P7 p=0.180 NS✅ · P9 80.0% vs P0 NS vs P7 NS✅ · P8 GRPO 70.83% vs P7 p=0.0026 显著负✅ · P7 82.5% 新高✅ · P6 76.67%✅ · WaveView p=0.008✅ · 方法论报告✅ · 评测集 120 题 18 技能✅ |
-| 当前动作 | P11 VA-SPO 训练中（动态非对称 clipping · GPU6 · step 60 reward=0.550 回落） · watcher 就绪 |
-| 下一步 | P11 eval → 报告 v249 → 论文 P11 回填（如显著） · 方案 A/F（待 .75 恢复） |
+| 已完成 | P0-P10 全闭合✅ · 论文 P0-P10 回填+clean compile✅ · token 选择器全 9 臂✅ · P10 77.5% vs P0 p=0.0004 显著正 vs P8 p=0.022 显著正(fix 生效) vs P7 p=0.180 NS✅ · P9 80.0% vs P0 NS vs P7 NS✅ · P8 GRPO 70.83% vs P7 p=0.0026 显著负✅ · P7 82.5% 新高✅ · P6 76.67%✅ · WaveView p=0.008✅ · 方法论报告✅ · 评测集 120 题 18 技能✅ · P12 DPO 脚本就绪✅ |
+| 当前动作 | P11 VA-SPO 训练中（step 70/300 · reward=0.550 趋稳）· P12 DPO 脚本就绪（若 P11 不敌 P7 立即启动）· watcher 就绪 |
+| 下一步 | P11 eval → 报告 → 论文 · P11 不敌 P7 ⇒ P12 DPO 启动 · 方案 A/F（待 .75 恢复） |
 | 阻塞 | .75+36.15 不可达=infra |
-| 更新 | **2026-12-12 (wake#19500)**：P11 VA-SPO ~step 70/300（日志已缓冲至 step 60）· reward 震荡 1.0→0.300→1.0→0.550 step 60 回落 · exact=0.500 · ratio=0.200 · sig_r=0.013 · adapter@50 saved · ETA ~7h · watcher 就绪 · .75+36.15 仍不可达=infra。 |
+| 更新 | **2026-12-12 (wake#19600)**：P11 step 70/300 reward=0.550 趋稳 · P12 DPO 脚本就绪（728 行编译通过）· 文献调研：PIVOT DPO>SFT / VLAA-Thinker SFT 破坏 GRPO / IP-DPO 小模型 DPO · .75+36.15 仍不可达=infra。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
