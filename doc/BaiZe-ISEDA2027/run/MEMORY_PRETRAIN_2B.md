@@ -1,6 +1,8 @@
-WAITING: 0 — **🟢 训练健康(iter=449731/700k·step~7.9s·0NaN·0Skip·loss avg20=1.4878·grad avg20=0.087(正常无spike)·.12 8×55-100%/75GB+.29 8×95-100%/75GB·ckpt=448000✅·next ckpt=450000(~269步×7.9s≈35min→~09:52)·L1+L2 autoqueue alive(done 440k·下次450k)·SVG✅+S2健康✅)**
+WAITING: 0 — **🟢 训练健康(iter=449802/700k·step~7.9s·0NaN·0Skip·loss avg20=1.4754·grad avg20=0.0893(正常无spike)·.12 8×100%/75GB+.29 8×100%/75GB·ckpt=448000✅·next ckpt=450000(~198步×7.9s≈26min→~09:54)·L1+L2 autoqueue alive(done 440k·下次450k)·SVG✅+S2健康✅)**
 
-> 📋 **#349731 心跳（09:18·12-11）· ✅ 训练健康·训练长跑中(PID2003902 torchrun alive·PID1987411 train.sh alive·MASTER_ADDR=10.239.2.12)·.12 8×55-100%/75GB+.29 8×95-100%/75GB(16GPU全活)·step~7.9s·0NaN·0Skip** · TB step=449731·loss last5=[1.4317,1.4605,1.5337,1.4943,1.5264]正常·avg20=1.4878·grad-norm last5=[0.0808,0.0883,0.0893,0.0807,0.0836]正常·avg20=0.0871·lr=0.001·loss-scale=1.0·batch=256·0NaN·0Skip · L1 autoqueue(PID3110126 alive·3d19h·done 440k·sleeping→下次450k) · L2 autoqueue(PID2611414 alive·1d19h·done 440k·sleeping→下次450k) · **ckpt=448000(✅05:32落盘)** · next ckpt=450000(ETA~09:53·~269步×7.9s) · next eval=450k(~10:15) · SVG修复✅(3 SVG/0 canvas/0 CDN)·S2健康检查✅(两用户令已闭合) · ETA~2027-01-03 · **下轮**:监控训练等450k ckpt落盘→L1+L2 auto-eval
+> 📋 **#349802 心跳（09:28·12-11）· ✅ 训练健康·训练长跑中(PID2003902 torchrun alive·PID1987411 train.sh alive·MASTER_ADDR=10.239.2.12)·.12 8×100%/75GB+.29 8×100%/75GB(16GPU全活)·step~7.9s·0NaN·0Skip** · TB step=449802·loss last5=[1.5242,1.5612,1.4502,1.3641,1.4285]正常·avg20=1.4754·grad-norm last5=[0.0879,0.0919,0.0935,0.0974,0.0840]正常·avg20=0.0893·lr=0.001·loss-scale=1.0·batch=256·0NaN/5000·0Skip · L1 autoqueue(PID3110126 alive·4d·done 440k·sleeping→下次450k) · L2 autoqueue(PID2611414 alive·2d·done 440k·sleeping→下次450k) · **ckpt=448000(✅05:32落盘)** · next ckpt=450000(ETA~09:54·~198步×7.9s) · next eval=450k(~10:15 auto-trigger) · SVG修复✅(3 SVG/0 canvas/0 CDN)·S2健康检查✅(两用户令已闭合) · ETA~2027-01-03 · **下轮**:监控训练等450k ckpt落盘→L1+L2 auto-eval
+
+> 📋 **#349731 心跳（09:18·12-11）· ✅ 训练健康 → 已归档
 
 > 📋 **#349628 心跳（09:06·12-11）· ✅ 训练健康 → 已归档
 
