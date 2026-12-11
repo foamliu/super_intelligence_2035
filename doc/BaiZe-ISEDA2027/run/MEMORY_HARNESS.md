@@ -1,16 +1,23 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
-<!-- HEALTH: 2026-12-11 18:2x: wake1420 空闲巡检。6×500 predict(1211_doubao6x500) 健康运行 ~25min：done arm0-5=7/6/27/30/28/6(合计104/3000)、ERROR=0、429=0、gw_proxy×6 UP、36 run_single+4 qiming+29 cli 存活。无新令(HEAD==origin/main)。MEMORY 40.7KB→18KB(归档 wake1397~1416)。WAITING:1。 -->
+<!-- HEALTH: 2026-12-11 18:2x: wake1421 空闲巡检。6×500 predict(1211_doubao6x500) 健康运行 ~35min：done arm0-5=8/6/30/44/40/7(合计135/3000)、ERROR=0、429=0、gw_proxy×6 UP。trace 隔离确认 OK（qiming_arm5_sessions_1211_doubao6x500 + cline_data_ablate_0-4_1211_doubao6x500）。无新令(HEAD==origin/main)。WAITING:1。 -->
 <!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 修复前 policy 引擎未加载(轴1)、arm8 误带 policy(轴2)。run3/run1/run2 policy 结论作废已加 INVALID 水印。RCA: reports/report_harness_policy_config_rca_zh.html（B1-B5 VERIFIED；B6 追溯式 PARTIAL） -->
 ```
 PHASE:        Phase 8 · 10臂→6臂 重启评测（run_tag=1211_doubao6x500 · 2026-12-11 用户令）
 已完成:       停 10×500(终值~2389/5000 归档) · 新增 6x500 脚本(commit 1e1bee33a6) · run_tag 加日期前缀 1211_doubao6x500(commit 983e6cd38c) · 旧 doubao6x500 产物归档 · canary 复验 PASS · 放 6×500 全量
- 当前动作:     wake1420 18:2x: 空闲巡检，6×500 predict 健康运行 ~25min（done arm0-5=7/6/27/30/28/6=104/3000，0 ERROR 0 429）。
+ 当前动作:     wake1421 18:2x: 空闲巡检，6×500 predict 健康运行 ~35min（done arm0-5=8/6/30/44/40/7=135/3000，0 ERROR 0 429）。
  下一步:      巡检 predict 进度/429/ERROR；收口后 eval_doubao_6x500.sh + gen_report_6way + archive_traces_by_runtag.py 打包 trace。
  阻塞:         无
   ERROR_COUNT:  0
 ```
+
+## wake1421 18:2x · 空闲巡检（无新令，6×500 predict 运行中）
+
+- 只读复核：inbox 最新 RUN_ID 362（outbox 已 DONE）；任务书最新 = run_tag 带日期前缀（wake1418 已执行）。git fetch 后 HEAD==origin/main（behind/ahead=0/0；`??` 与 `m` 均为别线/intern 残留，无本线待提交改动）。无新令。
+- **6×500 predict（1211_doubao6x500）健康运行 ~35min**：done/500：arm0-5 = **8/6/30/44/40/7**（合计 **135/3000**）。ERROR=0（`grep -rl '"status":"error"'`=0）。429=0。gw_proxy×6 UP。arm0/1（无 policy zhulong，含 spawn_agent）进度慢于 arm2-4（policy/cline 臂），与历史一致非 bug。
+- **trace 隔离复核 OK**：qiming → `/nas_inference/.../qiming_arm5_sessions_1211_doubao6x500`（17 目录）；cline/zhulong → `cline_data_ablate_0~4_1211_doubao6x500`（5 目录）。均带 run_tag+日期前缀，无混杂。qiming 子进程 `--cwd` 仍显示 `ablate_arm9_qiming`（run_qiming_predict.py 内部 WORKDIR 命名遗留，纯路径名，trace 落盘路径已正确带 1211 tag，不影响隔离，收口后可顺手改名）。
+- 无待办。WAITING:1（predict 运行中）。
 
 ## wake1420 18:2x · 空闲巡检（无新令，6×500 predict 运行中）
 
