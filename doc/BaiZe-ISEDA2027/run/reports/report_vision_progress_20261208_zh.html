@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vision 线进展报告 · 2026-12-11（v212 · P9 rescue SFT 3-run eval ✅ 80.0%±0% · vs P0 p=0.690 NS · vs P7 p=0.581 NS · 救援—遗忘循环确认 · 论文 P9 回填 · clean compile ✅）</title>
+<title>Vision 线进展报告 · 2026-12-11（v213 · P9 rescue SFT 3-run eval ✅ 80.0%±0% · vs P0 p=0.690 NS · vs P7 p=0.581 NS · 救援—遗忘循环确认 · 论文 P9 回填 · clean compile ✅）</title>
 <style>
 :root{
   --bg:#0d1117; --card:#161b22; --border:#30363d; --text:#c9d1d9;
@@ -50,7 +50,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
 
 <h1>Vision 线进展报告</h1>
 <div class="subtitle">
-  生成时间：2026-12-11 17:10（v212 · <strong>P9 rescue SFT 3-run eval ✅ 80.0%±0%</strong> · vs P0 p=0.690 NS · vs P7 p=0.581 NS · <strong>duty_cycle 25%→37.5% / high_time_fraction 25%→37.5% 救援生效</strong> · amplitude_read/pp 50%→0% 再次退化 · protocol_ack −28.6pp · P9 论文回填 + clean compile ✅） ·
+  生成时间：2026-12-11 18:0x（v213 · <strong>P9 rescue SFT 3-run eval ✅ 80.0%±0%</strong> · vs P0 p=0.690 NS · vs P7 p=0.581 NS · <strong>duty_cycle 25%→37.5% / high_time_fraction 25%→37.5% 救援生效</strong> · amplitude_read/pp 50%→0% 再次退化 · protocol_ack −28.6pp · P9 论文回填 + clean compile ✅） ·
   token 选择器实验 ✅ 全 9 臂完成（baseline <strong>69.17%（83/120 纯 VQA）</strong> · <strong>FPS</strong> @0.25=<strong>67.50%（81/120 · 最佳 token 选择器臂）</strong> · ⚠️ 所有臂仍低于 baseline 69.17%） ·
   <strong>P9 rescue SFT ✅ 训练完成</strong>（3007/3007 · final avg10=0.0223 · 23034.9s ≈ 6.4h · adapter→<code>sft_p9_rescue_adapter/</code>） · <strong>P9 eval 3-run ✅ 80.0%±0%</strong>（96/120 × 3 完全一致 · vs P0 p=0.690 NS · vs P7 p=0.581 NS · cheat_rate=0） ·
   <strong>⚠️ baseline 口径差异</strong>：token 选择器实验 baseline=69.17%（纯 VQA，<code>do_sample=False</code>，无 TOOL_ON 技能增强）vs P7 eval=82.5%（含 TOOL_ON 9 技能增强 + VQA server）。两者<strong>不可混比</strong>，token 选择器实验的对比基准是其自身 baseline。
@@ -734,9 +734,27 @@ tr:hover{background:rgba(88,166,255,0.06)}
 </div>
 
 <!-- 12. 阻塞与下一步 -->
+<h2>12b. P10 GRPO Fixed（🔄 训练中 · 修复 P8 实现缺陷 · GPU6）</h2>
+<div class="card">
+  <div class="card-title">P10 GRPO Fixed — 修复 frozen reference model · 预注册 2026-12-11 · 🔄 训练中（PID 847792, GPU6, 300 steps）</div>
+  <div class="positive" style="margin-bottom:14px">
+    <strong>背景</strong>：P8 GRPO = 70.83%（vs P7 p=0.0026 显著负），但 P8 有已知实现缺陷：<code>ref_log_probs = log_probs.detach()</code>
+    ⇒ ratio 恒=1.0 ⇒ PPO clipping 完全失效 ⇒ 退化为 REINFORCE-with-group-baseline。<br>
+    <strong>P10 修复</strong>：加载独立冻结参考模型（model + P7 adapter, frozen, no_grad）计算 ref_log_probs，
+    使 ratio 真正变化、PPO clipping 生效。<br>
+    <strong>预注册臂</strong>：A=P0(71.94%) · B=P7(82.5%) · C=P8(70.83% flawed) · D=P10(THIS RUN, proper frozen ref)<br>
+    <strong>判据</strong>：McNemar vs P7 p&lt;0.05 AND delta&gt;0 ⇒ P10 wins；也报 vs P0/P8。cheat_rate=0（train seed 5000 ≠ eval seed 42）。<br>
+    <strong>配置</strong>：同 P8 数据/超参/reward · 500 题（弱技能 2-3x 加权）· G=4 · lr=1e-5 · 300 steps · clip=0.2 · temp=0.8 · shaped reward · GPU6<br>
+    <strong>脚本</strong>：<code>stage3_p10_grpo_fixed.py</code>（736 行，编译通过）· 输出 <code>sft_p10_grpo_fixed_adapter/</code> · eval port 30013<br>
+    <strong>监控</strong>：每 10 step 报 loss/reward/exact/ratio/clip_frac · watcher PID 853638 训练完成后自动 eval 3-run + McNemar<br>
+    <strong>research 日报 2026-12-11 vision 建议</strong>：① VA-SPO（arXiv:2612.14253）σ_r 动态 clipping——若 P10 仍负可试非对称 clipping；② MIRA 连续视觉 token+IRPO——token 预算方向。
+  </div>
+</div>
+
+<!-- 12. 阻塞与下一步 -->
 <h2>12. 阻塞与下一步</h2>
 <div class="card">
-  <div class="card-title">当前状态：P9 rescue SFT 3-run eval ✅ 80.0%±0% · McNemar vs P0 p=0.690 NS · vs P7 p=0.581 NS · 救援—遗忘循环确认 · P9 论文回填 + clean compile ✅ · token 选择器全 9 臂完成 · 全实验 P0-P9 闭合</div>
+  <div class="card-title">当前状态：P10 GRPO（fixed frozen ref）🔄 训练中 · GPU6 · P9 rescue SFT ✅ 80.0%±0% · 全实验 P0-P9 闭合 · P10 预注册 + 训练启动</div>
   <div class="positive" style="margin-bottom:14px">
     <strong>🎉 P7 eval 3-run = 82.5% ± 0%（99/120 × 3）—— 新高！</strong> Δ=+10.56pp vs P0（71.94%），Δ=+5.83pp vs P6（76.67%）。<strong>5 个 P6 退化技能全部回升</strong>：amplitude_pp 0%→50%（+50pp）、amplitude_read 25%→50%（+25pp）、duty_cycle 12.5%→25%（+12.5pp）、high_time_fraction 12.5%→25%（+12.5pp）、protocol_ack 14.3%→42.86%（+28.56pp）。同时 12 个技能维持 100%。<br>
     <strong>分层</strong>：L1=89.74%（35/39）、L2=70.73%（29/41）、L3=87.50%（35/40）。L3 从 P6 的 72.5% 提升至 87.50%（+15pp）。<br>
@@ -777,7 +795,8 @@ tr:hover{background:rgba(88,166,255,0.06)}
     <tr><td>6</td><td><strong>✅ token 选择器实验全 9 臂完成</strong>（research 日报 12-10: arXiv:2612.13312 AI-Math-AI）——<strong>baseline=69.17%（纯 VQA · 83/120）</strong> · <strong>RARS</strong>：@0.05=51.67% / @0.1=53.33% / @0.25=53.33%（10% 饱和）· <strong>leverage</strong>：@0.05=53.33% / @0.1=46.67% 谷底 / @0.25=60.83%（非单调 U 型）· <strong>FPS</strong>：@0.05=42.50% / @0.1=56.67% / @0.25=<strong>67.50%（81/120 · 最佳 token 选择器臂 · 保留 baseline 97.6% · 仅 −1.67pp）</strong> · 全部低于 baseline · ⚠️ 纯 VQA 口径 ≠ P7 eval 82.5%</td><td>已完成</td><td>—</td></tr>
     <tr><td>6b</td><td><strong>✅ P9 rescue SFT 训练完成</strong>——3007 条针对性救援数据 · 从 P7 adapter 继续训练 · 3007/3007 步 · final avg10=0.0223 · 6.4h · adapter→<code>sft_p9_rescue_adapter/</code></td><td>已完成</td><td>—</td></tr>
     <tr><td>6c</td><td><strong>✅ P9 eval 3-run + McNemar vs P7/P0</strong>——<strong>80.0%±0%（96/120 × 3 完全一致）✅</strong> · vs P0 p=0.690 NS · vs P7 p=0.581 NS · cheat_rate=0 · 论文 P9 行 + 叙事回填 + clean compile ✅</td><td>已完成</td><td>—</td></tr>
-    <tr><td>7</td><td>方案 A/F 升级（HSPICE/FineSim SPICE 仿真 → 真实模拟波形 → PNG）</td><td>需 SSH 隧道 + MCP 配置前置</td><td>~半天</td></tr>
+    <tr><td>7</td><td><strong>🔄 P10 GRPO（fixed frozen ref）训练中</strong>——修复 P8 实现缺陷（ref_log_probs=log_probs.detach()→ratio恒=1.0）· 加载独立冻结参考模型 · 同 P8 数据/超参 · GPU6 · PID 847792 · 300 steps · ETA ~7.5h · watcher 自动 eval</td><td>训练中</td><td>—</td></tr>
+    <tr><td>8</td><td>方案 A/F 升级（HSPICE/FineSim SPICE 仿真 → 真实模拟波形 → PNG）</td><td>需 .75 恢复（当前 infra 不可达）</td><td>~半天</td></tr>
   </table>
 
   <div class="note" style="margin-top:16px">
@@ -967,7 +986,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
 </div>
 
 <div class="footer">
-  Vision 线进展报告 · 生成于 2026-12-11 17:10 · v212（P9 rescue SFT 3-run eval ✅ 80.0%±0% · McNemar vs P0 p=0.690 NS · vs P7 p=0.581 NS · 救援—遗忘循环确认 · P9 论文回填 + clean compile ✅ · P7 targeted SFT 82.5%±0% 最佳 · P8 GRPO 70.83%±0% 显著负 · 负结果照写 · 全实验 P0-P9 闭合 · token 选择器全 9 臂完成 FPS@25%=67.50% 最佳） ·
+  Vision 线进展报告 · 生成于 2026-12-11 18:0x · v213（P9 rescue SFT 3-run eval ✅ 80.0%±0% · McNemar vs P0 p=0.690 NS · vs P7 p=0.581 NS · 救援—遗忘循环确认 · P9 论文回填 + clean compile ✅ · P7 targeted SFT 82.5%±0% 最佳 · P8 GRPO 70.83%±0% 显著负 · 负结果照写 · 全实验 P0-P9 闭合 · token 选择器全 9 臂完成 FPS@25%=67.50% 最佳） ·
   数据源：vision/waveform_vqa_bench/ + vision/vqa_tool/p5_runs/ + vision/vqa_tool/waveview_selftest/<br>
   遵守：负结果照写 · cheat_rate=0 · 跨口径不混比 · 证据三件套（口径+落盘+复现）
 </div>

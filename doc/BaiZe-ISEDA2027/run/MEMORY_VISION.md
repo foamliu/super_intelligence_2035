@@ -1,6 +1,14 @@
 WAITING: 0
 
-> 🚀 wake#15000 2026-12-11 17:10 · **P9 rescue SFT 3-run eval ✅ 80.0%±0% · McNemar done · 论文 P9 回填 + clean compile ✅**：
+> 🚀 wake#15100 2026-12-11 17:3x · **P10 GRPO（fixed frozen ref）预注册 + 训练启动 · GPU6 · 报告 v213**：
+> **P10 预注册**：P8 GRPO 负结果（70.83%, p=0.0026 显著负）有已知实现缺陷——`ref_log_probs = log_probs.detach()` 导致 ratio 恒=1.0，PPO clipping 完全失效，退化为 REINFORCE。P10 修复：加载独立冻结参考模型计算 ref_log_probs，使 ratio 真正变化、PPO clipping 生效。
+> **臂**：A=P0(71.94%) B=P7(82.5%) C=P8(70.83% flawed) D=P10(THIS RUN, proper frozen ref)
+> **判据**：McNemar vs P7 p<0.05 AND delta>0 ⇒ P10 wins；也报 vs P0/P8。cheat_rate=0（train seed 5000 ≠ eval seed 42）。
+> **脚本**：`stage3_p10_grpo_fixed.py`（736 行，编译通过）· 同 P8 数据/超参/reward · 输出 `sft_p10_grpo_fixed_adapter/` · eval port 30013。
+> **research 日报 2026-12-11 vision 建议**：① VA-SPO（arXiv:2612.14253）σ_r 动态 clipping——若 P10 仍负可试非对称 clipping；② MIRA 连续视觉 token+IRPO——token 预算方向。
+> **下一步**：P10 训练完成后自动 eval 3-run + McNemar vs P7/P0/P8 → 更新报告 + 论文。.75+36.15 不可达=infra。**WAITING: 0**。
+
+> 📦 wake#15000（2026-12-11 17:10·P9 rescue SFT 3-run eval ✅ 80.0%±0% · McNemar done · 论文 P9 回填 + clean compile ✅）已降级至 `daily-memories-vision/2026-12-10.md`。
 > **P9 rescue SFT 3-run eval**：80.0%±0%（96/120 × 3 完全一致）· cheat_rate=0。
 > **McNemar**（113 共同题，majority vote）：vs P0（SFT）b=14 c=11 **p=0.690 NS**；vs P7 b=5 c=8 **p=0.581 NS**。
 > **技能级 trade-off**：duty_cycle +12.5pp（25%→37.5%）、high_time_fraction +12.5pp（25%→37.5%）、counter_hex +12.5pp（87.5%→100%）救援生效；但 amplitude_read −50pp（50%→0%）、amplitude_pp −50pp（50%→0%）再次退化、protocol_ack −28.6pp（42.9%→14.3%）。
