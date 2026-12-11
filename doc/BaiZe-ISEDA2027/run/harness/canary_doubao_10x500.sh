@@ -138,6 +138,7 @@ echo "Starting canary [#9] qiming -> $LOG"
 nice -n 19 setsid python3 "$HERE/run_qiming_predict.py" \
   --ids-file "$CANARY_IDS" --out-dir "$QIMING_OUT" \
   --timeout 1800 --shard-id 0 --num-shards 1 \
+  --run-tag "$RUN_TAG" \
   > "$LOG" 2>&1 &
 PIDS+=($!)
 
