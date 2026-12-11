@@ -1,12 +1,12 @@
 WAITING: 0
 
-> 🚀 wake#11600 2026-12-11 10:0x · **报告 v181 · P9 rescue SFT step 400/3007 · FPS 进行中**：
-> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v181：P9 rescue SFT 推进至 step 400/3007（13%）· avg10=0.0694 · ~8s/step。leverage 全 3 预算完成（@0.25=60.83% 最佳 · 保留 87.9%）· RARS 全 3 预算完成（10% 饱和）· FPS 仍在运行。
-> **P9 rescue SFT 训练中**（PID 368283, GPU7）：step 400/3007 · 3007 条 · 1 epoch · lr=2e-5 · 从 P7 adapter · ETA ~5.5h（约 15:30 完成）。
-> token 选择器实验 PID 269473 持续运行中（GPU6, FPS 进行中）。
-> **下一步**：① FPS 完成 → 全 9 臂 token 选择器分析；② P9 rescue SFT 完成后 eval 3-run + McNemar vs P7/P0；③ 方案 A/F 升级（待 .75 恢复）。**WAITING: 0**。
+> 🚀 wake#11700 2026-12-11 10:3x · **报告 v182 · FPS@0.05=42.50% 完成 · P9 rescue SFT step 450/3007 · FPS@0.1/0.25 进行中**：
+> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v182：FPS@0.05=42.50%（51/120 · −26.67pp vs baseline=69.17%）完成 · FPS@0.1/0.25 进行中 · P9 rescue SFT step 450/3007（15%）· avg10=0.0495 · ~8s/step。
+> **P9 rescue SFT 训练中**（PID 368283, GPU7）：step 450/3007 · 3007 条 · 1 epoch · lr=2e-5 · 从 P7 adapter · ETA ~5.5h（约 16:00 完成）。
+> token 选择器实验 PID 269473 持续运行中（GPU6, FPS@0.1/0.25 进行中 · 7/9 臂完成）。
+> **下一步**：① FPS@0.1/0.25 完成 → 全 9 臂 token 选择器分析；② P9 rescue SFT 完成后 eval 3-run + McNemar vs P7/P0；③ 方案 A/F 升级（待 .75 恢复）。**WAITING: 0**。
 
-> 📦 wake#11400（2026-12-11 09:3x·报告 v179·leverage@0.05 完成 · P9 rescue SFT 启动）已降级至 `daily-memories-vision/2026-12-10.md`。
+> 📦 wake#11600（2026-12-11 10:0x·报告 v181·P9 rescue SFT step 400/3007·FPS 进行中）已降级至 `daily-memories-vision/2026-12-10.md`。
 
 > 🚀 wake#10900 2026-12-11 06:3x · **P8 GRPO 3-run eval 全部完成 · McNemar done · 论文回填 P8 行 + clean compile ✅**：
 > **P8 GRPO 3-run eval**：70.83%±0%（85/120 × 3 完全一致）· cheat_rate=0。
@@ -242,13 +242,13 @@ WAITING: 0
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | leverage 全 3 预算完成（@0.05=53.33%/@0.1=46.67% 谷底/@0.25=60.83% 最佳 · 非单调）· RARS 全 3 预算完成 · FPS 进行中 · P9 rescue SFT 训练中 step 400/3007 · 论文 P8 回填 + clean compile ✅ · 报告 v181 · wake#11600 |
+| PHASE | leverage 全 3 预算完成（@0.05=53.33%/@0.1=46.67% 谷底/@0.25=60.83% 最佳 · 非单调）· RARS 全 3 预算完成 · FPS@0.05=42.50% 完成 · FPS@0.1/0.25 进行中 · P9 rescue SFT 训练中 step 450/3007 · 论文 P8 回填 + clean compile ✅ · 报告 v182 · wake#11700 |
 | WAITING | 0 |
 | 已完成 | 三阶段(1+2+3-P0/P1/P2/P3)✅ · 方法论报告✅ · P0 SFT 71.94%±11.32% p=9.67e-23✅ · P1 −8.6pp p=0.011 显著负(修正)✅ · P2 r=64 −8.6pp p=2.4e-05 显著负✅ · P3 tool −6.1pp p=0.034 显著负✅ · P4-aug 70.0%±0% p=0.200 NS✅ · P5 55.0%±0% p=2.0e-4 显著负(修正)✅ · P4-sel 69.17%±0% p=0.121 NS(修正)✅ · P4-aug+sel Oracle=87.50% 互补✅ · McNemar 修正(3处)✅ · 论文 6_domain_rl.tex 回填(P0-P8 + 叙事 + clean compile)✅ · WaveView p=0.008✅ · P6 SFT 76.67%±0% p=0.000621 显著正✅ · P7 targeted SFT 82.5%±0% 新高 p=1.3e-5✅ · P8 GRPO 70.83%±0% vs P7 p=0.0026 显著负 · 负结果照写✅ · P8 论文回填✅ · token selector baseline 69.17% 纯VQA✅ · 报告v174✅ |
-| 当前动作 | P9 rescue SFT 训练中 step 400/3007（GPU7 · PID 368283）· token 选择器 FPS 进行中（GPU6 · PID 269473 · 7/9 臂完成） |
-| 下一步 | ① FPS 完成 → 全 9 臂 token 选择器分析；② P9 rescue SFT 完成后 eval 3-run + McNemar vs P7/P0（ETA ~6h）；③ 方案 A/F 升级（HSPICE/FineSim SPICE 仿真→波形→PNG） |
-| 阻塞 | 无（GPU6 FPS 运行中 · GPU7 P9 rescue SFT 训练中） |
-| 更新 | **2026-12-11 (wake#11600)**：报告 v181 更新 · P9 rescue SFT step 400/3007 · FPS 进行中。 |
+| 当前动作 | P9 rescue SFT 训练中 step 450/3007（GPU7 · PID 368283）· token 选择器 FPS@0.1/0.25 进行中（GPU6 · PID 269473 · 8/9 臂完成） |
+| 下一步 | ① FPS@0.1/0.25 完成 → 全 9 臂 token 选择器分析；② P9 rescue SFT 完成后 eval 3-run + McNemar vs P7/P0（ETA ~5.5h）；③ 方案 A/F 升级（HSPICE/FineSim SPICE 仿真→波形→PNG） |
+| 阻塞 | 无（GPU6 FPS@0.1/0.25 运行中 · GPU7 P9 rescue SFT 训练中） |
+| 更新 | **2026-12-11 (wake#11700)**：报告 v182 更新 · FPS@0.05=42.50% 完成 · P9 rescue SFT step 450/3007 · FPS@0.1/0.25 进行中。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
