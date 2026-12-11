@@ -10,9 +10,13 @@
   "run": 1,
   "n_tasks": 158,
   "n_pass": 0,
-  "pass_rate_pct": "N/A",
-  "pass_rate_fraction": "N/A",
+  "pass_rate_pct": 0.0,
+  "pass_rate_fraction": 0.0,
   "n_code_generated": 158,
+  "n_code_assembled": 0,
+  "infra_fail": true,
+  "infra_reason": "phi4_mini_json parser: 158/158 codegen sessions completed but 0 actual code captured in JSONL completion field. Eval assembled 0 scripts. Parser incompatibility — model tool calls not converted to cline-expected format. Also tried hermes (158 fail immediately) and llama3_json/mistral (vLLM died at startup). All 3 parsers failed.",
   "caliber": "A0_base_ragfix (has-RAG :9003 + sandbox reachable + no_sandbox prompt + cline harness + PreToolUse hook + -p 8 -n + 158 tasks + Pass@1 + 2500s + 1-run)",
-  "timestamp": "2026-12-10T21:51:45+08:00"
+  "timestamp": "2026-12-10T21:51:45+08:00",
+  "eval_timestamp": "2026-12-11T11:5x+08:00"
 }
