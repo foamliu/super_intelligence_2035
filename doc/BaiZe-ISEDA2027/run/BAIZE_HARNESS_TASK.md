@@ -1,5 +1,47 @@
 # BAIZE_HARNESS_TASK.md
-### 🔴 用户令（2026-12-11 · **最新**）· **trace 落盘迁出 /dev/shm，放 NFS 持久盘**
+### 🔴 用户令（2026-12-11 · **最新**）· **验证 qiming 及其它配置的 trace 是否正常落 /nas_inference 盘**
+
+> **用户原话**：「让 harness 验证一下 qiming 和其它配置的 trace 是否正常保存在 /nas_inference 盘了」
+
+**要求（canary 已起，就着 canary 的产物验证，不用另跑）**：
+
+1. **qiming（arm9）**：确认 `/nas_inference/app.e0031982/harness_traces/qiming_arm9_sessions/<case>/sessions/<id>/` 下四个文件齐全——`transcript.json`、`meta.json`、`session.log`、`outputs/`（若有长输出）。贴出 canary 题（astropy__astropy-12907）实际落盘的文件列表 + 各文件大小。
+
+2. **cline / zhulong（arm0-8）**：确认 `cline_data` 落盘路径 `/nas_inference/app.e0031982/harness_traces/cline_data<WORKDIR_TAG>/<harness>__<iid>/sessions/` 下 `*.messages.json` + `*.json` 是否真的产生。**当前 cline_data 目录是空的**——必须查清是 (a) canary 还没跑完所以还没写，还是 (b) 脚本没把 session data 真正写到 NFS（比如仍写到 `/dev/shm` 的旧路径、或 `--data-dir` 仍指向 `cline_harness_data`）。
+
+3. **对照检查**：逐臂确认进程命令行里的 `--data-dir` / `CLINE_DATA_DIR` / `QIMING_HOME` 到底指向哪。若 cline/zhulong 仍用 `--data-dir /nas_train/app.e0031982/harness_work/cline_harness_data`（旧共享目录）而非 NFS 路径，那就是**还没迁对**，必须修。
+
+4. **判据（给结论）**：每臂一个 `OK（NFS 已落盘，路径+文件数）` 或 `FAIL（原因：路径/文件）`。qiming 已确认 OK；重点确认 cline/zhulong 8 臂 + cline-patched 是否 OK。
+
+5. **修复**：若 cline/zhulong 的 session 仍落 `/dev/shm` 或旧共享目录，改 `run_verified_full.py` / `run_single.py` 的 data_dir 指向 NFS，并重跑 canary 验证。
+
+**WAITING: 0（立即执行）**。只验证 + 修复，不打断正在跑的 canary 之外的东西。
+
+---
+
+### 🔴 用户令（2026-12-11 · **次新**）· **启动 10×500（完整 SWE-bench Verified 500 题）**
+
+> **用户原话**：「启动10x500，也就是其它跟10x100一样，只不过这次用完整的SWE-bench Verified 评测集。」
+
+**要求（其它一切与 10×100 完全一致，只换题集规模）**：
+1. **题集**：完整 SWE-bench Verified **500 题**，清单用 `swebench_verified_full/verified_500_ids.txt`（500 行）；instance 数据已在 `enriched_500.json` + `instances/`（500 个）。
+2. **10 臂配置不变**（与 10×100 同）：arm0-7 = zhulong（policy × compaction × thinking 2^3=8）、arm8 = cline-patched、arm9 = Qiming。
+3. **模型不变**：`doubao-seed-2.0-pro-cloud`（key 已 `cline auth` 配置，🚫 不入库）。
+4. **policy 修复沿用**：arm4-7 补 `CLINE_REQUIRED_PLUGINS=agent-policy-engine`，arm8 无 policy env（已有 `launch_doubao_10x100.sh` 的 preflight 逻辑，改题集后同样适用）。
+5. **并发激进**：doubao 额度充裕，predict workers=8 起步，429 才降并发。
+6. **trace 落 NFS**（承接上一条令）：trace/session 一律落 `/nas_inference/app.e0031982/`，🚫 不放 /dev/shm。
+
+**实施方式（建议，可自主）**：
+- 复制 `launch_doubao_10x100.sh` → `launch_doubao_10x500.sh`，改 `IDS_FILE="$VF_DIR/verified_500_ids.txt"`、`RUN_TAG="doubao10x500"`。
+- 报告脚本同理：`gen_report_10way_doubao_pro_100.py` → `gen_report_10way_doubao_pro_500.py`，改 `DENOM=500`、`RUN_TAG="doubao10x500"`、`IDS_FILE`。
+- 每臂必带 n / resolved / Pass@1 / ERROR / ABSENT / 空patch(infra) / input·output·total token；报告含核心结论 + 主表 + 归档信息。
+- eval 照旧（workers=8，本地容器跑测试，不需 key）。
+
+**WAITING: 0（立即执行）**。先跑 canary（每臂 1 题）确认 policy/agent 正常，再放 500 全量。
+
+---
+
+### 🔴 用户令（2026-12-11 · **次新**）· **trace 落盘迁出 /dev/shm，放 NFS 持久盘**
 
 > **用户原话**：「告诉 harness 以后不要把 trace 放在 /dev/shm，可以放在 /nas_inference/app.e0031982 下」
 

@@ -483,27 +483,6 @@ ERROR = eval 容器基础设施失败数（eval JSON infra_or_quota）；ABSENT 
 tok/解题 = total_tokens / resolved 数。Mean/Median = 每 case token 均值/中位数（含 0-token case）。
 </div>
 
-<h2>实验配置</h2>
-<table>
-<thead><tr><th>项目</th><th>值</th></tr></thead>
-<tbody>
-<tr><td>模型</td><td>{MODEL}</td></tr>
-<tr><td>金标臂</td><td>arm8（cline-patched 3.0.76）</td></tr>
-<tr><td>新增臂</td><td>arm9（Qiming, https://github.com/foamliu/Qiming）</td></tr>
-<tr><td>固定清单</td><td>ablation_set_100.txt（N={DENOM}）</td></tr>
-<tr><td>清单 sha256</td><td>{sha}</td></tr>
-<tr><td>消融维度</td><td>arm0-7: harness x policy x compaction x thinking; arm8: cline-patched; arm9: Qiming</td></tr>
-<tr><td>10 臂配置</td><td>arm0-7 = zhulong(2^3=8); arm8 = cline-patched; arm9 = Qiming</td></tr>
-<tr><td>分母</td><td>{DENOM}（固定，10 臂同集）</td></tr>
-<tr><td>Predict 并发</td><td>每臂 workers=8</td></tr>
-<tr><td>Eval 并发</td><td>workers=8</td></tr>
-<tr><td>Token 采集</td><td>prediction JSON usage 字段（input/output/total/calls）</td></tr>
-<tr><td>Token 去重口径</td><td>每 (arm,case) 取最后一次运行；跨 run 不累加</td></tr>
-<tr><td>Predict timeout</td><td>1800s</td></tr>
-<tr><td>Policy 引擎修复</td><td>{policy_status_html}</td></tr>
-<tr><td>Qiming 配置</td><td>maxTurns=400, bashTimeoutMs=600000, maxOutputTokens=32000, contextWindow=1M</td></tr>
-</tbody></table>
-
 <h2>归档信息</h2>
 <div class="note"><p>本次 10×100 评测的 pallets__flask-5014 完整 agent 交互轨迹（9 条：arm0-8 = zhulong 8 条 + cline-patched 1 条；arm9=Qiming 不在此包）已归档：<br>
 • <strong>归档路径</strong>：<code>/nas_train/app.e0031982/harness_work/swebench_10way_ablation_100_flask5014_9trace_20261211.tar.gz</code>（174 KB）<br>
