@@ -1,8 +1,8 @@
-WAITING: 0 — **🟢 训练健康(step=454440·loss avg20=1.497·grad avg20=0.089·0NaN·0Skip·16GPU 95-100%)·**MiniCPM5-2B 参照线 DONE(L1 Avg=66.12%/L2 Avg=58.50%)·**BaiZe 450k L1+L2 DONE(L1=58.25%/L2=16.67%)·报告已刷新含450k L1+L2行**·SVG✅+S2健康✅·**L1趋势:410k=59.0%→420k=59.4%→430k=56.4%→440k=54.8%→450k=58.25%↑·L2趋势:410k=18.2%→420k=21.0%→430k=18.2%→440k=20.2%→450k=16.67%↓**·ETA~2027-01-03**
+WAITING: 0 — **🟢 训练健康(step=454478·loss avg20=1.493·grad avg20=0.109·0NaN·0Skip·16GPU 58-100%)·**MiniCPM5-2B 参照线 DONE(L1 Avg=66.12%/L2 Avg=58.50%)·**BaiZe 450k L1+L2 DONE(L1=58.25%/L2=16.67%)·报告已刷新含450k L1+L2行**·SVG✅+S2健康✅·**L1趋势:410k=59.0%→420k=59.4%→430k=56.4%→440k=54.8%→450k=58.25%↑·L2趋势:410k=18.2%→420k=21.0%→430k=18.2%→440k=20.2%→450k=16.67%↓**·ETA~2027-01-03**
 
 > MiniCPM5-2B 参照 L1 Avg=66.12% / L2 Avg=58.50%（llama.cpp, limit=100）
 
-> 📋 **心跳（19:55·12-11）· ✅ 训练健康·训练长跑中(.12 8×95-100%/75GB+.29 8×95-100%/75GB·16GPU全活·.12 pretrain_launcher PID2011677 alive)·step=454440@19:55·loss avg20=1.497·grad avg20=0.089·lr=0.001·loss-scale=1.0·0NaN·0Skip·step~7.9s** · ckpt=454000 · next ckpt=456000(ETA~23:30) · L1 autoqueue(PID3110126 alive·4d5h·450k DONE·sleeping→460k) · L2 autoqueue(PID2611414 alive·2d5h·450k DONE·sleeping→460k) · MiniCPM5-2B 参照线 COMPLETE · 报告已刷新(含410k-450k L1+L2+参照线) · SVG✅·S2健康✅ · next eval=460k(ETA~08:00 12-12) · eval未拖训练(step持续推进) · **下轮**:监控训练→456k ckpt落盘→460k L1+L2 eval→关注L2 450k下降(16.67%)是否趋势or噪声
+> 📋 **心跳（20:00·12-11）· ✅ 训练健康·训练长跑中(.12 8×87-100%/75GB+.29 8×58-100%/75GB·16GPU全活·pretrain_launcher PIDs alive)·step=454478@20:00·loss avg20=1.493·grad avg20=0.109·lr=0.001·loss-scale=1.0·0NaN·0Skip·step~7.9s** · ckpt=454000 · next ckpt=456000(ETA~23:30) · L1 autoqueue(PID3110126 alive·4d6h·450k DONE·sleeping→460k) · L2 autoqueue(PID2611414 alive·2d6h·450k DONE·sleeping→460k) · MiniCPM5-2B 参照线 COMPLETE · 报告已刷新(含410k-450k L1+L2+参照线) · SVG✅·S2健康✅ · next eval=460k(ETA~08:00 12-12) · eval未拖训练(step持续推进) · **下轮**:监控训练→456k ckpt落盘→460k L1+L2 eval→关注L2 450k下降(16.67%)是否趋势or噪声
 
 > 📋 19:52~10:42 12-11 心跳已归档（训练持续健康）
 
@@ -78,7 +78,7 @@ WAITING: 0 — **🟢 训练健康(step=454440·loss avg20=1.497·grad avg20=0.0
 
 **当前数据口径**: TSV=`configs/blend_s2_preblend.tsv`(9src) · cursor=`cursor_offsets_350k_120shard.json` · 9src/120shard/web40/code40/math20
 
-**下一步**: 监控训练等460k ckpt落盘(~08:00 12-12) → 下次L1/L2 eval=460k(auto-trigger) · 当前19:55·距460k ckpt约12h
+**下一步**: 监控训练等456k ckpt落盘(~23:30)→460k ckpt(~08:00 12-12)→下次L1/L2 eval=460k(auto-trigger) · 当前20:00·距456k ckpt约3.3h
 
 ---
 
