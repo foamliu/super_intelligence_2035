@@ -1,16 +1,23 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
-<!-- HEALTH: 2026-12-12 01:31: wake1514 空闲巡检(无新令，6×500 predict 运行中)。done arm0-5=259/177/458/441/426/214(1975/3000)，ERROR=0、429=0。predict×6(ppid=1)+gw_proxy×6(ppid=1)存活。inbox 最新 RUN_ID 366=posttrain(.17)沙盒链路探测(非 harness 线，跳过)。无待办。WAITING:1。 -->
+<!-- HEALTH: 2026-12-12 01:38: wake1515 空闲巡检(无新令，6×500 predict 运行中)。done arm0-5=261/179/462/444/427/216(1989/3000)，ERROR=0、429=0。predict×6(ppid=1)+gw_proxy×6(ppid=1)存活。inbox 最新 RUN_ID 366=posttrain(.17)沙盒链路探测(非 harness 线，跳过)。无待办。WAITING:1。 -->
 <!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 修复前 policy 引擎未加载(轴1)、arm8 误带 policy(轴2)。run3/run1/run2 policy 结论作废已加 INVALID 水印。RCA: reports/report_harness_policy_config_rca_zh.html（B1-B5 VERIFIED；B6 追溯式 PARTIAL） -->
 ```
 PHASE:        Phase 8 · 10臂→6臂 重启评测（run_tag=1211_doubao6x500 · 2026-12-11 用户令）
     已完成:       停 10×500 · 新增 6x500 脚本 · run_tag 加日期前缀 · canary 复验 PASS · 放 6×500 全量 · 12-10/12-11 已交付令归档
-        当前动作:    wake1514 01:31: 空闲巡检(无新令) predict 健康 done=1975/3000 ERROR=0。
+        当前动作:    wake1515 01:38: 空闲巡检(无新令) predict 健康 done=1989/3000 ERROR=0。
         下一步:      巡检 predict 进度；收口后 eval_doubao_6x500.sh + gen_report_6way + archive_traces_by_runtag.py 打包 trace。
         阻塞:         无
     ERROR_COUNT:  0
 ```
+
+## wake1515 01:38 · 空闲巡检（无新令，6×500 predict 运行中）
+
+- 只读复核：inbox 最新 RUN_ID 366 = posttrain(.17) 沙盒链路四跳探测（非 harness 线，本线跳过）。无新 harness 令。
+- **6×500 predict（1211_doubao6x500）健康运行**：done/500：arm0-5 = **261/179/462/444/427/216**（合计 **1989/3000**）。ERROR=0（`grep -rl '"status":"error"'`=0）、429=0。较 wake1514（1975）+14。predict×6（run_verified_full×5 + run_qiming_predict×1，全 ppid=1，CPU 0.0–0.6%、RSS 22–45MB）+ gw_proxy×6（ppid=1）存活。arm2 已 462/500 近收口，arm3/4 亦 444/427 接近；arm1（无 policy zhulong medium，179）与 arm5（qiming，216）仍最慢，为收口瓶颈（与 ETA 预测一致）。
+- git：HEAD==origin/main，无本线待提交文件（仅 MEMORY 本轮心跳待提交）。
+- 无待办。WAITING:1（predict 运行中）。
 
 ## wake1514 01:31 · 空闲巡检（无新令，6×500 predict 运行中）
 
