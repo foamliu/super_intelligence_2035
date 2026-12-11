@@ -337,8 +337,9 @@ def build_html(l1_data, l2_data, now_str):
     # ② 折线图
     h.append("<div class='card'><h2>② L1+L2 能力 vs step 折线图</h2>")
     h.append("<div class='chart'>" + build_capability_svg(l1_data, l2_data) + "</div>")
+    l2_range = f"{l2_iters[0]//1000}k–{l2_iters[-1]//1000}k" if l2_iters else "—"
     h.append("<p class='small' style='text-align:center'>图1：L1 Avg（8 集常识推理，蓝）与 L2 Avg（6 集复杂推理，橙）随训练步数变化（线性轴）。"
-             "L2 仅 410k–440k 四个整万检查点有评测。</p>")
+             f"L2 有 {len(l2_iters)} 个整万检查点（{l2_range}）有评测。</p>")
     h.append("</div>")
 
     # ③ 能力表格
@@ -375,7 +376,7 @@ def build_html(l1_data, l2_data, now_str):
         h.append("</table>")
         h.append("<p class='small'>注：L1 取 harness-standard 口径（ARC-C/E/HellaSwag/OBQA/PIQA/SciQ 取 acc_norm，"
                  "BoolQ/Winogrande 取 acc）；L2 取 acc。均为 <code>limit=100</code>。"
-                 "L1 有 68 个检查点（10k–440k），本表仅列出与 L2 对齐的整万检查点。</p>")
+                 f"L1 有 {len(l1_iters)} 个检查点（{l1_iters[0]//1000}k–{l1_iters[-1]//1000}k），本表仅列出与 L2 对齐的整万检查点。</p>")
     h.append("</div>")
 
     h.append(f"<div class='foot'>报告生成器：<code>run/gen_llamacpp_scaling_report.py</code>（幂等，可随评测进度反复刷新）"

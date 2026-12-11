@@ -152,7 +152,7 @@ code{background:#f1f5f9;padding:1px 5px;border-radius:3px;font-size:12px}
 <line x1="758" y1="102" x2="774" y2="102" stroke="#9333ea" stroke-width="1.5" stroke-dasharray="3,3"/>
 <text x="778" y="105" font-size="9" fill="#334155">MiniCPM5-2B L2</text>
 </svg></div>
-<p class='small' style='text-align:center'>图1：L1 Avg（8 集常识推理，蓝）与 L2 Avg（6 集复杂推理，橙）随训练步数变化（线性轴）。L2 仅 410k–440k 四个整万检查点有评测。</p>
+<p class='small' style='text-align:center'>图1：L1 Avg（8 集常识推理，蓝）与 L2 Avg（6 集复杂推理，橙）随训练步数变化（线性轴）。L2 有 4 个整万检查点（410k–440k）有评测。</p>
 </div>
 <div class='card'><h2>③ L1+L2 能力表格</h2>
 <table><tr><th>iter</th>
@@ -246,7 +246,7 @@ code{background:#f1f5f9;padding:1px 5px;border-radius:3px;font-size:12px}
 <td>19.0</td>
 <td class='avg'>20.17</td></tr>
 </table>
-<p class='small'>注：L1 取 harness-standard 口径（ARC-C/E/HellaSwag/OBQA/PIQA/SciQ 取 acc_norm，BoolQ/Winogrande 取 acc）；L2 取 acc。均为 <code>limit=100</code>。L1 有 68 个检查点（10k–440k），本表仅列出与 L2 对齐的整万检查点。</p>
+<p class='small'>注：L1 取 harness-standard 口径（ARC-C/E/HellaSwag/OBQA/PIQA/SciQ 取 acc_norm，BoolQ/Winogrande 取 acc）；L2 取 acc。均为 <code>limit=100</code>。L1 有 69 个检查点（10k–450k），本表仅列出与 L2 对齐的整万检查点。</p>
 </div>
 <div class='foot'>报告生成器：<code>run/gen_llamacpp_scaling_report.py</code>（幂等，可随评测进度反复刷新）　|　L1 数据源：<code>gguf_iter_*_fixed_8set/results.json</code>　|　L2 数据源：<code>hf_iter_*_l2/l2_summary.json</code>　|　2026-12-11 11:34:02</div>
 </body></html>
