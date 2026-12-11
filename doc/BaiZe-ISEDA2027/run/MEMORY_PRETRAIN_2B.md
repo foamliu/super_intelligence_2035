@@ -1,8 +1,10 @@
-WAITING: 0 — **🟢 训练健康(step=453033·loss=1.492(avg20)·grad=0.125(avg20·spike@0.693已恢复)·lr=0.001·0NaN·0Skip·16GPU 78-100%)·**MiniCPM5-2B 参照线 DONE(L1 Avg=66.12%/L2 Avg=58.50%)·**BaiZe 450k L1+L2 DONE(L1=58.25%/L2=16.67%)·报告已刷新含450k L1+L2行**·SVG✅+S2健康✅·**L1趋势:410k=59.0%→420k=59.4%→430k=56.4%→440k=54.8%→450k=58.25%↑·L2趋势:410k=18.2%→420k=21.0%→430k=18.2%→440k=20.2%→450k=16.67%↓**·ETA~2027-01-03**
+WAITING: 0 — **🟢 训练健康(step=453074·loss=1.512(avg20)·grad=0.116(avg20·spike@0.328已恢复)·lr=0.001·0NaN·0Skip·16GPU 100%)·**MiniCPM5-2B 参照线 DONE(L1 Avg=66.12%/L2 Avg=58.50%)·**BaiZe 450k L1+L2 DONE(L1=58.25%/L2=16.67%)·报告已刷新含450k L1+L2行**·SVG✅+S2健康✅·**L1趋势:410k=59.0%→420k=59.4%→430k=56.4%→440k=54.8%→450k=58.25%↑·L2趋势:410k=18.2%→420k=21.0%→430k=18.2%→440k=20.2%→450k=16.67%↓**·ETA~2027-01-03**
 
 > MiniCPM5-2B 参照 L1 Avg=66.12% / L2 Avg=58.50%（llama.cpp, limit=100）
 
-> 📋 **心跳（16:42·12-11）· ✅ 训练健康·训练长跑中(PID2003902 torchrun alive·PID1987411 train.sh alive·.29 node_rank1 alive)·.12 8×78-100%/75GB(16GPU全活)·step~7.9s·0NaN·0Skip** · TB step=453033·loss=1.6155(last5=[1.493,1.447,1.551,1.511,1.616]正常·avg20=1.492)·grad=0.1131(last5=[0.085,0.086,0.693,0.079,0.113]·spike@453028已恢复·avg20=0.125)·lr=0.001·loss-scale=1.0 · L1 autoqueue(PID3110126 alive·450k DONE·sleeping→460k) · L2 autoqueue(PID2611414 alive·450k DONE·sleeping→460k) · MiniCPM5-2B 参照线 COMPLETE(L1=66.12%/L2=58.50%) · 报告已刷新(含410k-450k L1+L2+参照线·16:28) · **ckpt=452000(✅14:27)** · next ckpt=454000(ETA~19:00·~1967步×7.9s) · next eval=460k(ETA~08:00 12-12·~6967步×7.9s) · eval未拖训练(step=453033继续推进) · SVG✅·S2健康✅ · ETA~2027-01-03 · **下轮**:监控训练等454k ckpt→460k L1+L2 eval→关注L2 450k下降是否趋势or噪声
+> 📋 **心跳（17:00·12-11）· ✅ 训练健康·训练长跑中(PID2003902 torchrun alive·PID1987411 train.sh alive·.29 PID1995247 ssh node_rank1 alive)·.12 8×100%/75GB(16GPU全活)·step~7.9s·0NaN·0Skip** · TB step=453074·loss=1.4495(last5=[1.572,1.439,1.604,1.547,1.450]正常·avg20=1.512)·grad=0.099(last5=[0.328,0.082,0.104,0.114,0.099]·spike@453066已恢复·avg20=0.116)·lr=0.001·loss-scale=1.0 · L1 autoqueue(PID3110126 alive·450k DONE·sleeping→460k) · L2 autoqueue(PID2611414 alive·450k DONE·sleeping→460k) · MiniCPM5-2B 参照线 COMPLETE(L1=66.12%/L2=58.50%) · 报告已刷新(含410k-450k L1+L2+参照线·16:51) · **ckpt=452000(✅14:27)** · next ckpt=454000(ETA~19:00·~926步×7.9s) · next eval=460k(ETA~08:00 12-12·~6926步×7.9s) · eval未拖训练(step=453074继续推进) · SVG✅·S2健康✅ · ETA~2027-01-03 · **下轮**:监控训练等454k ckpt→460k L1+L2 eval→关注L2 450k下降是否趋势or噪声
+
+> 📋 **心跳（16:42·12-11）· ✅ 训练健康 → 已归档
 
 > 📋 **心跳（16:37·12-11）· ✅ 训练健康 → 已归档
 
