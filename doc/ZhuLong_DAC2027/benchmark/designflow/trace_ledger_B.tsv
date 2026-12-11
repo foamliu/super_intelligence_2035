@@ -2135,3 +2135,6 @@ a36vu					parked		2026-12-03 13:05	r1745: a36vu real session (39msgs) = Aether v
 1796785245132_qxrrj.messages.json	renjiec	hfeg0plg75	196	spice_sim	claimed		2026-12-11 06:55	
 1796641897461_yj1xz.messages.json	zhililu	hfeg0pkn035	279	spice_sim	claimed		2026-12-11 07:03	
 1796022586396_zwp5w.messages.json	ylhu	hfeg0plg92	15	spice_sim	claimed		2026-12-11 09:14	
+1796198763654_rdhma.messages.json	huifangg	hfeg0pkn002	246	spice_sim	parked		2026-12-11 13:09	r2251 env-coupled: FSDB LPDDR6 ODT waveform debug on /rundata/dejoa, 425msgs/1.6MB, user analyzes finesim.fsdb signals + LPDDR6 SPEC, no portable produce-subtask
+1796698370514_uxwh2.messages.json	xflin	hfeg0plg52	214	spice_sim	parked		2026-12-11 13:09	r2251 env-coupled: ZQ calib .sp probe/node-path debug on /proj/dfvrt production IP, 361msgs/1.4MB, user edits .probe isub/Rpu + fixes finesim xi_/xxi_ node normalization, debug-Q&A no portable produce-subtask
+1796697320551_kfm6q.messages.json	qiang3xu	hfeg0plg58	39	spice_sim	claimed		2026-12-11 13:47	ChktoggleLogMergeProduce-001: merge .chktoggle intnode/intnoden/compclk logs into summary table
