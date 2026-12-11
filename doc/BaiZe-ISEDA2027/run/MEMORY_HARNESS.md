@@ -1,16 +1,23 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
-<!-- HEALTH: 2026-12-12 02:16: wake1525 空闲巡检(无新令，6×500 predict 运行中)。done arm0-5=269/188/495/468/442/248(2110/3000)，ERROR=0、429=0。predict×6(ppid=1)+gw_proxy×6(ppid=1)存活，CPU 0.0-0.8%、RSS≤45MB。inbox 最新 RUN_ID 366=posttrain(.17)沙盒链路探测(非 harness 线，跳过)。无待办。WAITING:1。 -->
+<!-- HEALTH: 2026-12-12 02:22: wake1526 空闲巡检(无新令，6×500 predict 运行中)。done arm0-5=271/192/499/471/444/252(2129/3000)，ERROR=0、429=0。predict×6(ppid=1)+gw_proxy×6(ppid=1)存活，CPU 0.0-0.8%、RSS≤46MB。inbox 最新 RUN_ID 366=posttrain(.17)沙盒链路探测(非 harness 线，跳过)。arm2 499/500 近收口(剩1)。无待办。WAITING:1。 -->
 <!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 修复前 policy 引擎未加载(轴1)、arm8 误带 policy(轴2)。run3/run1/run2 policy 结论作废已加 INVALID 水印。RCA: reports/report_harness_policy_config_rca_zh.html（B1-B5 VERIFIED；B6 追溯式 PARTIAL） -->
 ```
 PHASE:        Phase 8 · 10臂→6臂 重启评测（run_tag=1211_doubao6x500 · 2026-12-11 用户令）
     已完成:       停 10×500 · 新增 6x500 脚本 · run_tag 加日期前缀 · canary 复验 PASS · 放 6×500 全量 · 12-10/12-11 已交付令归档
-        当前动作:    wake1525 02:16: 空闲巡检(无新令) predict 健康 done=2110/3000 ERROR=0。
+        当前动作:    wake1526 02:22: 空闲巡检(无新令) predict 健康 done=2129/3000 ERROR=0。
         下一步:      巡检 predict 进度；收口后 eval_doubao_6x500.sh + gen_report_6way + archive_traces_by_runtag.py 打包 trace。
         阻塞:         无
     ERROR_COUNT:  0
 ```
+
+## wake1526 02:22 · 空闲巡检（无新令，6×500 predict 运行中）
+
+- 只读复核：inbox 最新 RUN_ID 366 = posttrain(.17) 沙盒链路四跳探测（非 harness 线，本线跳过）。无新 harness 令。
+- **6×500 predict（1211_doubao6x500）健康运行**：done/500：arm0-5 = **271/192/499/471/444/252**（合计 **2129/3000**）。ERROR=0、真实 429=0。较 wake1525（2110）+19。predict×6（zhulong×2 / zhulong-policy×2 / cline-patched×1 / run_qiming_predict×1，全 ppid=1，CPU 0.0–0.8%、RSS ≤46MB）+ gw_proxy×6（ppid=1）存活。最新产物 mtime 02:20（now 02:22），全臂推进。**arm2 已 499/500 近收口（剩 1）**，arm3 471、arm4 444；arm1（无 policy zhulong medium，192）与 arm5（qiming，252）仍最慢，为收口瓶颈（与 ETA 预测一致）。
+- git：HEAD==origin/main（本轮 pull 得 `ad2bb83235` posttrain MEMORY 心跳，无本线文件冲突）。无本线待提交（仅 MEMORY 本轮心跳待提交）。
+- 无待办。WAITING:1（predict 运行中）。
 
 ## wake1525 02:16 · 空闲巡检（无新令，6×500 predict 运行中）
 
