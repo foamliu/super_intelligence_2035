@@ -115,10 +115,10 @@ WAITING: 0
 | PHASE | P11 VA-SPO 训练中 · GPU6 · ~step 64/300（日志已缓冲至 step 50 · reward 回弹 1.0）· ETA ~7.2h · wake#19300 |
 | WAITING | 0 |
 | 已完成 | P0-P10 全闭合✅ · 论文 P0-P10 回填+clean compile✅ · token 选择器全 9 臂✅ · P10 77.5% vs P0 p=0.0004 显著正 vs P8 p=0.022 显著正(fix 生效) vs P7 p=0.180 NS✅ · P9 80.0% vs P0 NS vs P7 NS✅ · P8 GRPO 70.83% vs P7 p=0.0026 显著负✅ · P7 82.5% 新高✅ · P6 76.67%✅ · WaveView p=0.008✅ · 方法论报告✅ · 评测集 120 题 18 技能✅ |
-| 当前动作 | P11 VA-SPO 训练启动（动态非对称 clipping · GPU6） · watcher 就绪 |
-| 下一步 | P11 eval → 报告 v241 → 论文 P11 回填（如显著） · 方案 A/F（待 .75 恢复） |
+| 当前动作 | P11 VA-SPO 训练中（动态非对称 clipping · GPU6 · step 60 reward=0.550 回落） · watcher 就绪 |
+| 下一步 | P11 eval → 报告 v249 → 论文 P11 回填（如显著） · 方案 A/F（待 .75 恢复） |
 | 阻塞 | .75+36.15 不可达=infra |
-| 更新 | **2026-12-12 (wake#19300)**：P11 VA-SPO ~step 64/300（日志已缓冲至 step 50）· reward 震荡 1.0→0.300→1.0 step50 回弹 · exact=1.0 · ratio=0.201 · sig_r=0.060 · adapter@50 saved · ETA ~7.2h · watcher 就绪 · .75+36.15 仍不可达=infra。 |
+| 更新 | **2026-12-12 (wake#19500)**：P11 VA-SPO ~step 70/300（日志已缓冲至 step 60）· reward 震荡 1.0→0.300→1.0→0.550 step 60 回落 · exact=0.500 · ratio=0.200 · sig_r=0.013 · adapter@50 saved · ETA ~7h · watcher 就绪 · .75+36.15 仍不可达=infra。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
