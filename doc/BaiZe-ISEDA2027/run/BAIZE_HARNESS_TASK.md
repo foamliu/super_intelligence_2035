@@ -10,6 +10,31 @@
 
 **WAITING: 0（立即执行）**。与「10 臂→6 臂重启」合并执行。
 
+### 🔴 用户令（2026-12-11 22:35）· **抽查 trace 验证 policy 与 thinking level 配置正确（针对本次 6 臂 run_tag=1211_doubao6x500）**
+
+> **用户原话**：「安排 harness 抽查 trace验证 policy 与 thinking level配置正确」
+
+**本次 6 臂配置（核验矩阵，取自本文件 10 臂→6 臂令）**：
+`arm0` zhulong/**无 policy**/**low** · `arm1` zhulong/**无 policy**/**medium** · `arm2` zhulong/**policy**/**low** · `arm3` zhulong/**policy**/**medium** · `arm4` cline/**无 policy**/**medium** · `arm5` qiming/**N/A**。
+
+**要求（只读，🚫 不打断 predict；全部从落盘 trace 反证，🚫 不看脚本/配置声明）**：
+
+1. **抽样**：每臂 **≥3 个不同 case**（取已完成的最新 session），6 臂全覆盖；每个样本记 `case_id` + trace 绝对路径。
+2. **policy（双证据，缺一即 FAIL）**：
+   - **arm2/3（应开）**：trace 里模型实际调用 `run_approved_command`（policy 注册工具），**不得出现裸 `run_commands`**；且 `/tmp/zhulong_policy_*/policy_audit.ndjson` 中**该 session**有 `plugin.ready` + `run_commands` 的 `deny` 记录。按 run_tag/sessionId 过滤，**排除 Dec5–10 历史残留**。
+   - **arm0/1/4/5（应关）**：trace 用原生 `run_commands` 等；audit 中该 run_tag 记录 = **0**。
+3. **thinking**：low=`arm0/2`，medium=`arm1/3/4`。看请求参数 `reasoning_effort`/thinking 字段（trace 若记录）+ 每臂 3 个 case 的 reasoning 字符数（报中位数）。**medium 与 low 无差异 ⇒ FAIL（配置没生效）**。
+4. **可证伪 / 反向对照（必做）**：同一套 grep/解析同时打「应开」与「应关」臂——必须能在无 policy 臂上看到 `run_approved_command=0` 且 audit 命中 0。做不到 ⇒ 判**方法无效**，换方法重做，不得用"看起来像"交差。
+5. **arm5(qiming)**：查其 `transcript.json`/`meta.json` 是否记录 thinking 配置；有则核验，**没有就写 `BLOCKED(未记录)`**，🚫 猜。
+6. **判据**：每臂每项 `OK`/`FAIL` + **证据三件套**（文件绝对路径 + 字段/工具名 + 值或计数）。任一 FAIL 必须定位是**脚本 bug / runtime 漂移 / 配置错**，如实写，不粉饰。
+7. **落盘**：`MEMORY_HARNESS.md` 顶部 HEALTH + 新节「trace 核验（6 臂 · 1211_doubao6x500）」；`ops/outbox.md` 追加一行结论；中文 HTML 简报 `run/reports/report_harness_trace_verify_6arm_zh.html`（单文件自包含、无 CDN，四问：怎么核 / 是否扎实 / 结果 / 严谨性自评与盲区）。
+8. **工具**：ops 已下发 `RUN_ID 364`（只读清点：trace 根目录、session 数、audit 行数、工具名计数、qiming 样本），直接拿它的输出做抽样底稿，不必另写探测。
+
+**WAITING: 0（立即执行）**。核验结果若发现配置错位，**先如实报，再由用户决定是否重跑**；🚫 自行改判据或删样本。
+
+---
+
+
 ### 🔴 用户令（2026-12-11 22:15）· **给 6×500 的 ETA（按臂 + 总收口 + 假设）**
 
 > **用户原话**：「安排 harness 给个ETA」
