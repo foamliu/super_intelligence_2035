@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang='zh-CN'><head><meta charset='UTF-8'>
-<title>BaiZe-2B llama.cpp 常识推理 10 点能力曲线（10k–100k）与 700k 预测</title>
+<title>BaiZe-2B 预训练 L1+L2 能力评测</title>
 <style>
 body{font-family:-apple-system,"Microsoft YaHei",sans-serif;margin:0 auto;padding:20px;
 background:#f8fafc;color:#1e293b;max-width:1180px;line-height:1.6}
@@ -10,903 +10,243 @@ th,td{border:1px solid #cbd5e1;padding:5px 8px;text-align:center}
 th{background:#475569;color:white}
 tr:nth-child(even){background:#f1f5f9}
 .avg{background:#dbeafe;font-weight:bold}
-.ref{background:#ecfdf5;color:#065f46}
+.l1h{background:#dbeafe}
+.l2h{background:#fed7aa}
 .na{color:#94a3b8}
 .card{background:white;border:1px solid #e2e8f0;border-radius:8px;padding:14px 18px;margin:14px 0}
 .chart{text-align:center;margin:18px 0}
-.note{background:#fffbeb;border-left:4px solid #f59e0b;padding:10px 15px;margin:14px 0;font-size:13px}
-.success{background:#dcfce7;border-left:4px solid #16a34a;padding:10px 15px;margin:14px 0;font-size:13px}
-.warn{background:#fef2f2;border-left:4px solid #dc2626;padding:10px 15px;margin:14px 0;font-size:13px}
 .small{font-size:11px;color:#64748b}
 code{background:#f1f5f9;padding:1px 5px;border-radius:3px;font-size:12px}
 .foot{margin-top:30px;padding-top:12px;border-top:1px solid #e2e8f0;font-size:11px;color:#94a3b8;text-align:center}
 </style></head><body>
-<h1>BaiZe-2B llama.cpp 全 checkpoint 常识推理评测 · 10 点能力曲线（10k–100k）与 700k 预测</h1>
-<p class='small'>生成时间：2026-12-10 13:18:49　|　后端：llama.cpp 修复分支 <code>fix/nemotron-h-undo-permute-and-rope</code>（build 5dc38db00）　|　已完成 68/68 ckpt　|　8 集 zero-shot <code>limit=100</code></p>
+<h1>BaiZe-2B 预训练 L1+L2 能力评测</h1>
+<p class='small'>生成时间：2026-12-11 11:34:02　|　L1 69 ckpt（10000~450000）　|　L2 4 ckpt（410000, 420000, 430000, 440000）　|　zero-shot <code>limit=100</code></p>
 <div class='card'><h2>① 评测配置</h2><table>
 <tr><th>项目</th><th>说明</th></tr>
 <tr><td>模型</td><td>BaiZe-2B（Mamba2-hybrid，2.22B 参数）</td></tr>
-<tr><td>后端</td><td>llama.cpp（C++ SSM scan，数值稳定），GGUF F16，<code>-t 8</code> / <code>nice 19</code> / <code>OMP_NUM_THREADS=8</code></td></tr>
-<tr><td>8 个任务集</td><td>ARC-Challenge / ARC-Easy / BoolQ / HellaSwag / OpenBookQA / PIQA / SciQ / Winogrande（zero-shot，与 P-6 同口径）</td></tr>
-<tr><td>检查点</td><td>iter_{10000,20000,30000,40000,50000,60000,70000,80000,90000,100000,110000,120000,130000,140000,150000,160000,170000,180000,190000,200000,210000,220000,230000,240000,250000,260000,270000,272000,274000,276000,278000,280000,282000,284000,286000,288000,290000,292000,294000,296000,298000,300000,302000,304000,306000,308000,310000,312000,314000,316000,318000,320000,322000,324000,326000,328000,330000,340000,350000,360000,370000,380000,390000,400000,410000,420000,430000,440000}（token/step=4,194,304，即 41.94B ~ 1.85T）</td></tr>
-<tr><td>参照线</td><td>P-6 起点 0.4395@655M/20k；Xmodel-2 s1 (1.2B)；Phi-1.5 (1.3B)</td></tr>
-<tr><td>每任务样本</td><td><code>limit=100</code>（非全量），acc_stderr ≈ ±4.5%，逐集绝对值有统计波动，<strong>Avg 趋势比单集绝对值更可信</strong></td></tr>
+<tr><td>后端</td><td>L1：llama.cpp（GGUF F16）；L2：HF transformers</td></tr>
+<tr><td>任务集</td><td><strong>L1 8 个</strong>（ARC-C / ARC-E / BoolQ / HellaSwag / OpenBookQA / PIQA / SciQ / Winogrande） + <strong>L2 6 个</strong>（GSM8K / MATH / HumanEval / MBPP / BBH / MMLU）</td></tr>
+<tr><td>参照线</td><td>MiniCPM5-2B</td></tr>
+<tr><td>每任务样本</td><td><code>limit=100</code>（非全量），acc_stderr ≈ ±4.5%，<strong>Avg 趋势比单集绝对值更可信</strong></td></tr>
 </table></div>
-<div class='card'><h2>② 关键发现</h2><ul>
-<li>已完成 <strong>68/68</strong> 个检查点（iter_10000, iter_20000, iter_30000, iter_40000, iter_50000, iter_60000, iter_70000, iter_80000, iter_90000, iter_100000, iter_110000, iter_120000, iter_130000, iter_140000, iter_150000, iter_160000, iter_170000, iter_180000, iter_190000, iter_200000, iter_210000, iter_220000, iter_230000, iter_240000, iter_250000, iter_260000, iter_270000, iter_272000, iter_274000, iter_276000, iter_278000, iter_280000, iter_282000, iter_284000, iter_286000, iter_288000, iter_290000, iter_292000, iter_294000, iter_296000, iter_298000, iter_300000, iter_302000, iter_304000, iter_306000, iter_308000, iter_310000, iter_312000, iter_314000, iter_316000, iter_318000, iter_320000, iter_322000, iter_324000, iter_326000, iter_328000, iter_330000, iter_340000, iter_350000, iter_360000, iter_370000, iter_380000, iter_390000, iter_400000, iter_410000, iter_420000, iter_430000, iter_440000）。</li>
-<li>常识推理 Avg 从 iter_10000 的 <strong>51.50%</strong> 到 iter_292000 的 <strong>60.63%</strong>。</li>
-<li>相对 P-6 起点（44.0%@655M/20k）：当前最高 <strong>+16.7 pp</strong>（注：P-6 为 655M，本评测为 2B，参数量不同，仅作趋势参照）。</li>
-<li><strong>50k→60k 拐点分析</strong>：Avg 54.25% → 54.25%（Δ=+0.00 pp），趋于平台（50k 前 10k 段斜率 -0.88 pp → 50k 后 +0.00 pp）。S1 于 iter_58000 resume，此拐点可反映 resume 前后训练连续性影响。</li>
-<li><strong>llama.cpp 修复后恢复退化 ckpt</strong>：HF 侧（PyTorch CPU float32）iter_20000/40000/50000 因 Mamba2 SSM 数值不稳定 logits 全 NaN → sciq=0.0 退化；llama.cpp C++ SSM scan 数值稳定，<strong>所有已评测 ckpt 全部可正常出分</strong>，本报告即为修复后真实能力曲线。</li>
-</ul></div>
-<div class='card'><h2>③ 68 ckpt × 8 集汇总表（acc / acc_norm）</h2>
-<table><tr><th>iter</th><th>已训 token</th>
-<th>ARC-C<br><span class='small'>acc/norm</span></th>
-<th>ARC-E<br><span class='small'>acc/norm</span></th>
-<th>BoolQ<br><span class='small'>acc/norm</span></th>
-<th>HellaSwag<br><span class='small'>acc/norm</span></th>
-<th>OpenBookQA<br><span class='small'>acc/norm</span></th>
-<th>PIQA<br><span class='small'>acc/norm</span></th>
-<th>SciQ<br><span class='small'>acc/norm</span></th>
-<th>Winogrande<br><span class='small'>acc/norm</span></th>
-<th class='avg'>Avg<br>(harness)</th><th class='avg'>Avg<br>(raw acc)</th></tr>
-<tr><td><strong>iter_10000</strong></td><td>41.94B</td>
-<td>27.0 / 26.0</td>
-<td>49.0 / 47.0</td>
-<td>62.0 / —</td>
-<td>35.0 / 45.0</td>
-<td>21.0 / 35.0</td>
-<td>72.0 / 73.0</td>
-<td>79.0 / 70.0</td>
-<td>54.0 / —</td>
-<td class='avg'>51.50%</td><td class='avg'>49.88%</td></tr>
-<tr><td><strong>iter_20000</strong></td><td>83.89B</td>
-<td>24.0 / 29.0</td>
-<td>57.0 / 55.0</td>
-<td>56.0 / —</td>
-<td>36.0 / 45.0</td>
-<td>22.0 / 32.0</td>
-<td>69.0 / 68.0</td>
-<td>82.0 / 74.0</td>
-<td>57.0 / —</td>
-<td class='avg'>52.00%</td><td class='avg'>50.37%</td></tr>
-<tr><td><strong>iter_30000</strong></td><td>125.83B</td>
-<td>27.0 / 26.0</td>
-<td>54.0 / 58.0</td>
-<td>47.0 / —</td>
-<td>38.0 / 44.0</td>
-<td>21.0 / 37.0</td>
-<td>69.0 / 72.0</td>
-<td>83.0 / 80.0</td>
-<td>60.0 / —</td>
-<td class='avg'>53.00%</td><td class='avg'>49.88%</td></tr>
-<tr><td><strong>iter_40000</strong></td><td>167.77B</td>
-<td>24.0 / 32.0</td>
-<td>58.0 / 58.0</td>
-<td>67.0 / —</td>
-<td>35.0 / 46.0</td>
-<td>20.0 / 34.0</td>
-<td>71.0 / 73.0</td>
-<td>80.0 / 77.0</td>
-<td>54.0 / —</td>
-<td class='avg'>55.12%</td><td class='avg'>51.12%</td></tr>
-<tr><td><strong>iter_50000</strong></td><td>209.72B</td>
-<td>30.0 / 29.0</td>
-<td>57.0 / 56.0</td>
-<td>67.0 / —</td>
-<td>37.0 / 46.0</td>
-<td>20.0 / 34.0</td>
-<td>69.0 / 72.0</td>
-<td>83.0 / 77.0</td>
-<td>53.0 / —</td>
-<td class='avg'>54.25%</td><td class='avg'>52.00%</td></tr>
-<tr><td><strong>iter_60000</strong></td><td>251.66B</td>
-<td>31.0 / 33.0</td>
-<td>58.0 / 61.0</td>
-<td>58.0 / —</td>
-<td>39.0 / 49.0</td>
-<td>22.0 / 33.0</td>
-<td>69.0 / 70.0</td>
-<td>80.0 / 83.0</td>
-<td>47.0 / —</td>
-<td class='avg'>54.25%</td><td class='avg'>50.50%</td></tr>
-<tr><td><strong>iter_70000</strong></td><td>293.60B</td>
-<td>29.0 / 30.0</td>
-<td>58.0 / 57.0</td>
-<td>68.0 / —</td>
-<td>40.0 / 51.0</td>
-<td>21.0 / 39.0</td>
-<td>73.0 / 74.0</td>
-<td>84.0 / 78.0</td>
-<td>51.0 / —</td>
-<td class='avg'>56.00%</td><td class='avg'>53.00%</td></tr>
-<tr><td><strong>iter_80000</strong></td><td>335.54B</td>
-<td>36.0 / 35.0</td>
-<td>56.0 / 56.0</td>
-<td>66.0 / —</td>
-<td>41.0 / 52.0</td>
-<td>22.0 / 36.0</td>
-<td>70.0 / 68.0</td>
-<td>84.0 / 84.0</td>
-<td>59.0 / —</td>
-<td class='avg'>57.00%</td><td class='avg'>54.25%</td></tr>
-<tr><td><strong>iter_90000</strong></td><td>377.49B</td>
-<td>30.0 / 31.0</td>
-<td>55.0 / 53.0</td>
-<td>66.0 / —</td>
-<td>42.0 / 53.0</td>
-<td>22.0 / 42.0</td>
-<td>74.0 / 77.0</td>
-<td>84.0 / 77.0</td>
-<td>64.0 / —</td>
-<td class='avg'>57.88%</td><td class='avg'>54.62%</td></tr>
-<tr><td><strong>iter_100000</strong></td><td>419.43B</td>
-<td>30.0 / 32.0</td>
-<td>57.0 / 56.0</td>
-<td>67.0 / —</td>
-<td>41.0 / 50.0</td>
-<td>21.0 / 40.0</td>
-<td>74.0 / 73.0</td>
-<td>88.0 / 84.0</td>
-<td>60.0 / —</td>
-<td class='avg'>57.75%</td><td class='avg'>54.75%</td></tr>
-<tr><td><strong>iter_110000</strong></td><td>461.37B</td>
-<td>34.0 / 30.0</td>
-<td>63.0 / 61.0</td>
-<td>63.0 / —</td>
-<td>41.0 / 53.0</td>
-<td>23.0 / 37.0</td>
-<td>73.0 / 73.0</td>
-<td>87.0 / 80.0</td>
-<td>67.0 / —</td>
-<td class='avg'>58.00%</td><td class='avg'>56.38%</td></tr>
-<tr><td><strong>iter_120000</strong></td><td>503.32B</td>
-<td>41.0 / 33.0</td>
-<td>60.0 / 59.0</td>
-<td>57.0 / —</td>
-<td>41.0 / 53.0</td>
-<td>24.0 / 36.0</td>
-<td>76.0 / 76.0</td>
-<td>86.0 / 82.0</td>
-<td>58.0 / —</td>
-<td class='avg'>56.75%</td><td class='avg'>55.38%</td></tr>
-<tr><td><strong>iter_130000</strong></td><td>545.26B</td>
-<td>33.0 / 31.0</td>
-<td>61.0 / 60.0</td>
-<td>65.0 / —</td>
-<td>40.0 / 51.0</td>
-<td>26.0 / 40.0</td>
-<td>75.0 / 74.0</td>
-<td>87.0 / 83.0</td>
-<td>60.0 / —</td>
-<td class='avg'>58.00%</td><td class='avg'>55.88%</td></tr>
-<tr><td><strong>iter_140000</strong></td><td>587.20B</td>
-<td>36.0 / 33.0</td>
-<td>63.0 / 59.0</td>
-<td>48.0 / —</td>
-<td>41.0 / 53.0</td>
-<td>20.0 / 33.0</td>
-<td>75.0 / 75.0</td>
-<td>89.0 / 81.0</td>
-<td>60.0 / —</td>
-<td class='avg'>55.25%</td><td class='avg'>54.00%</td></tr>
-<tr><td><strong>iter_150000</strong></td><td>629.15B</td>
-<td>31.0 / 29.0</td>
-<td>68.0 / 62.0</td>
-<td>66.0 / —</td>
-<td>41.0 / 49.0</td>
-<td>29.0 / 39.0</td>
-<td>74.0 / 76.0</td>
-<td>87.0 / 80.0</td>
-<td>56.0 / —</td>
-<td class='avg'>57.12%</td><td class='avg'>56.50%</td></tr>
-<tr><td><strong>iter_160000</strong></td><td>671.09B</td>
-<td>35.0 / 34.0</td>
-<td>61.0 / 62.0</td>
-<td>67.0 / —</td>
-<td>39.0 / 53.0</td>
-<td>24.0 / 34.0</td>
-<td>75.0 / 75.0</td>
-<td>89.0 / 82.0</td>
-<td>58.0 / —</td>
-<td class='avg'>58.13%</td><td class='avg'>56.00%</td></tr>
-<tr><td><strong>iter_170000</strong></td><td>713.03B</td>
-<td>37.0 / 34.0</td>
-<td>66.0 / 57.0</td>
-<td>60.0 / —</td>
-<td>42.0 / 55.0</td>
-<td>26.0 / 37.0</td>
-<td>76.0 / 76.0</td>
-<td>88.0 / 85.0</td>
-<td>58.0 / —</td>
-<td class='avg'>57.75%</td><td class='avg'>56.62%</td></tr>
-<tr><td><strong>iter_180000</strong></td><td>754.97B</td>
-<td>32.0 / 29.0</td>
-<td>64.0 / 63.0</td>
-<td>58.0 / —</td>
-<td>42.0 / 56.0</td>
-<td>23.0 / 36.0</td>
-<td>76.0 / 79.0</td>
-<td>84.0 / 79.0</td>
-<td>58.0 / —</td>
-<td class='avg'>57.25%</td><td class='avg'>54.62%</td></tr>
-<tr><td><strong>iter_190000</strong></td><td>796.92B</td>
-<td>35.0 / 30.0</td>
-<td>59.0 / 62.0</td>
-<td>66.0 / —</td>
-<td>43.0 / 51.0</td>
-<td>21.0 / 39.0</td>
-<td>76.0 / 76.0</td>
-<td>83.0 / 83.0</td>
-<td>58.0 / —</td>
-<td class='avg'>58.13%</td><td class='avg'>55.12%</td></tr>
-<tr><td><strong>iter_200000</strong></td><td>838.86B</td>
-<td>32.0 / 31.0</td>
-<td>66.0 / 67.0</td>
-<td>70.0 / —</td>
-<td>42.0 / 54.0</td>
-<td>23.0 / 38.0</td>
-<td>75.0 / 77.0</td>
-<td>88.0 / 84.0</td>
-<td>60.0 / —</td>
-<td class='avg'>60.12%</td><td class='avg'>57.00%</td></tr>
-<tr><td><strong>iter_210000</strong></td><td>880.80B</td>
-<td>36.0 / 33.0</td>
-<td>69.0 / 64.0</td>
-<td>64.0 / —</td>
-<td>40.0 / 51.0</td>
-<td>22.0 / 37.0</td>
-<td>80.0 / 77.0</td>
-<td>89.0 / 86.0</td>
-<td>56.0 / —</td>
-<td class='avg'>58.50%</td><td class='avg'>57.00%</td></tr>
-<tr><td><strong>iter_220000</strong></td><td>922.75B</td>
-<td>39.0 / 33.0</td>
-<td>66.0 / 60.0</td>
-<td>59.0 / —</td>
-<td>42.0 / 55.0</td>
-<td>24.0 / 37.0</td>
-<td>79.0 / 80.0</td>
-<td>86.0 / 83.0</td>
-<td>55.0 / —</td>
-<td class='avg'>57.75%</td><td class='avg'>56.25%</td></tr>
-<tr><td><strong>iter_230000</strong></td><td>964.69B</td>
-<td>34.0 / 36.0</td>
-<td>71.0 / 65.0</td>
-<td>57.0 / —</td>
-<td>42.0 / 56.0</td>
-<td>24.0 / 40.0</td>
-<td>76.0 / 76.0</td>
-<td>84.0 / 84.0</td>
-<td>57.0 / —</td>
-<td class='avg'>58.88%</td><td class='avg'>55.62%</td></tr>
-<tr><td><strong>iter_240000</strong></td><td>1.01T</td>
-<td>33.0 / 36.0</td>
-<td>70.0 / 64.0</td>
-<td>56.0 / —</td>
-<td>41.0 / 50.0</td>
-<td>28.0 / 35.0</td>
-<td>72.0 / 72.0</td>
-<td>86.0 / 84.0</td>
-<td>66.0 / —</td>
-<td class='avg'>57.88%</td><td class='avg'>56.50%</td></tr>
-<tr><td><strong>iter_250000</strong></td><td>1.05T</td>
-<td>33.0 / 36.0</td>
-<td>68.0 / 66.0</td>
-<td>49.0 / —</td>
-<td>40.0 / 55.0</td>
-<td>27.0 / 35.0</td>
-<td>79.0 / 72.0</td>
-<td>87.0 / 83.0</td>
-<td>64.0 / —</td>
-<td class='avg'>57.50%</td><td class='avg'>55.88%</td></tr>
-<tr><td><strong>iter_260000</strong></td><td>1.09T</td>
-<td>32.0 / 32.0</td>
-<td>73.0 / 66.0</td>
-<td>65.0 / —</td>
-<td>42.0 / 51.0</td>
-<td>27.0 / 36.0</td>
-<td>77.0 / 76.0</td>
-<td>88.0 / 82.0</td>
-<td>64.0 / —</td>
-<td class='avg'>59.00%</td><td class='avg'>58.50%</td></tr>
-<tr><td><strong>iter_270000</strong></td><td>1.13T</td>
-<td>34.0 / 35.0</td>
-<td>68.0 / 60.0</td>
-<td>71.0 / —</td>
-<td>42.0 / 57.0</td>
-<td>28.0 / 36.0</td>
-<td>75.0 / 77.0</td>
-<td>89.0 / 82.0</td>
-<td>60.0 / —</td>
-<td class='avg'>59.75%</td><td class='avg'>58.37%</td></tr>
-<tr><td><strong>iter_272000</strong></td><td>1.14T</td>
-<td>34.0 / 32.0</td>
-<td>69.0 / 67.0</td>
-<td>49.0 / —</td>
-<td>42.0 / 51.0</td>
-<td>25.0 / 36.0</td>
-<td>77.0 / 78.0</td>
-<td>86.0 / 81.0</td>
-<td>60.0 / —</td>
-<td class='avg'>56.75%</td><td class='avg'>55.25%</td></tr>
-<tr><td><strong>iter_274000</strong></td><td>1.15T</td>
-<td>36.0 / 35.0</td>
-<td>68.0 / 66.0</td>
-<td>59.0 / —</td>
-<td>42.0 / 55.0</td>
-<td>27.0 / 39.0</td>
-<td>77.0 / 76.0</td>
-<td>88.0 / 85.0</td>
-<td>65.0 / —</td>
-<td class='avg'>60.00%</td><td class='avg'>57.75%</td></tr>
-<tr><td><strong>iter_276000</strong></td><td>1.16T</td>
-<td>38.0 / 35.0</td>
-<td>68.0 / 62.0</td>
-<td>63.0 / —</td>
-<td>43.0 / 52.0</td>
-<td>23.0 / 35.0</td>
-<td>77.0 / 74.0</td>
-<td>89.0 / 85.0</td>
-<td>59.0 / —</td>
-<td class='avg'>58.12%</td><td class='avg'>57.50%</td></tr>
-<tr><td><strong>iter_278000</strong></td><td>1.17T</td>
-<td>31.0 / 35.0</td>
-<td>65.0 / 61.0</td>
-<td>55.0 / —</td>
-<td>41.0 / 53.0</td>
-<td>24.0 / 37.0</td>
-<td>76.0 / 75.0</td>
-<td>86.0 / 82.0</td>
-<td>61.0 / —</td>
-<td class='avg'>57.38%</td><td class='avg'>54.87%</td></tr>
-<tr><td><strong>iter_280000</strong></td><td>1.17T</td>
-<td>38.0 / 35.0</td>
-<td>64.0 / 66.0</td>
-<td>52.0 / —</td>
-<td>46.0 / 60.0</td>
-<td>21.0 / 38.0</td>
-<td>76.0 / 75.0</td>
-<td>87.0 / 82.0</td>
-<td>59.0 / —</td>
-<td class='avg'>58.38%</td><td class='avg'>55.38%</td></tr>
-<tr><td><strong>iter_282000</strong></td><td>1.18T</td>
-<td>34.0 / 35.0</td>
-<td>65.0 / 68.0</td>
-<td>66.0 / —</td>
-<td>40.0 / 53.0</td>
-<td>24.0 / 36.0</td>
-<td>78.0 / 77.0</td>
-<td>89.0 / 80.0</td>
-<td>54.0 / —</td>
-<td class='avg'>58.62%</td><td class='avg'>56.25%</td></tr>
-<tr><td><strong>iter_284000</strong></td><td>1.19T</td>
-<td>33.0 / 34.0</td>
-<td>71.0 / 67.0</td>
-<td>56.0 / —</td>
-<td>44.0 / 55.0</td>
-<td>27.0 / 36.0</td>
-<td>74.0 / 77.0</td>
-<td>87.0 / 82.0</td>
-<td>59.0 / —</td>
-<td class='avg'>58.25%</td><td class='avg'>56.38%</td></tr>
-<tr><td><strong>iter_286000</strong></td><td>1.20T</td>
-<td>30.0 / 32.0</td>
-<td>70.0 / 70.0</td>
-<td>60.0 / —</td>
-<td>45.0 / 49.0</td>
-<td>23.0 / 41.0</td>
-<td>77.0 / 78.0</td>
-<td>87.0 / 84.0</td>
-<td>65.0 / —</td>
-<td class='avg'>59.88%</td><td class='avg'>57.12%</td></tr>
-<tr><td><strong>iter_288000</strong></td><td>1.21T</td>
-<td>35.0 / 34.0</td>
-<td>66.0 / 61.0</td>
-<td>65.0 / —</td>
-<td>41.0 / 49.0</td>
-<td>27.0 / 39.0</td>
-<td>78.0 / 76.0</td>
-<td>87.0 / 84.0</td>
-<td>60.0 / —</td>
-<td class='avg'>58.50%</td><td class='avg'>57.38%</td></tr>
-<tr><td><strong>iter_290000</strong></td><td>1.22T</td>
-<td>27.0 / 28.0</td>
-<td>66.0 / 61.0</td>
-<td>49.0 / —</td>
-<td>40.0 / 52.0</td>
-<td>22.0 / 35.0</td>
-<td>74.0 / 79.0</td>
-<td>86.0 / 81.0</td>
-<td>57.0 / —</td>
-<td class='avg'>55.25%</td><td class='avg'>52.62%</td></tr>
-<tr><td><strong>iter_292000</strong></td><td>1.22T</td>
-<td>39.0 / 36.0</td>
-<td>66.0 / 62.0</td>
-<td>65.0 / —</td>
-<td>46.0 / 56.0</td>
-<td>25.0 / 39.0</td>
-<td>79.0 / 78.0</td>
-<td>87.0 / 83.0</td>
-<td>66.0 / —</td>
-<td class='avg'>60.63%</td><td class='avg'>59.13%</td></tr>
-<tr><td><strong>iter_294000</strong></td><td>1.23T</td>
-<td>34.0 / 32.0</td>
-<td>73.0 / 68.0</td>
-<td>59.0 / —</td>
-<td>42.0 / 55.0</td>
-<td>24.0 / 35.0</td>
-<td>77.0 / 77.0</td>
-<td>90.0 / 85.0</td>
-<td>61.0 / —</td>
-<td class='avg'>59.00%</td><td class='avg'>57.50%</td></tr>
-<tr><td><strong>iter_296000</strong></td><td>1.24T</td>
-<td>32.0 / 36.0</td>
-<td>69.0 / 61.0</td>
-<td>66.0 / —</td>
-<td>42.0 / 54.0</td>
-<td>25.0 / 36.0</td>
-<td>77.0 / 76.0</td>
-<td>90.0 / 85.0</td>
-<td>59.0 / —</td>
-<td class='avg'>59.12%</td><td class='avg'>57.50%</td></tr>
-<tr><td><strong>iter_298000</strong></td><td>1.25T</td>
-<td>26.0 / 31.0</td>
-<td>65.0 / 64.0</td>
-<td>55.0 / —</td>
-<td>42.0 / 55.0</td>
-<td>25.0 / 38.0</td>
-<td>76.0 / 75.0</td>
-<td>84.0 / 83.0</td>
-<td>61.0 / —</td>
-<td class='avg'>57.75%</td><td class='avg'>54.25%</td></tr>
-<tr><td><strong>iter_300000</strong></td><td>1.26T</td>
-<td>37.0 / 31.0</td>
-<td>67.0 / 65.0</td>
-<td>59.0 / —</td>
-<td>37.0 / 51.0</td>
-<td>24.0 / 36.0</td>
-<td>74.0 / 75.0</td>
-<td>88.0 / 80.0</td>
-<td>58.0 / —</td>
-<td class='avg'>56.88%</td><td class='avg'>55.50%</td></tr>
-<tr><td><strong>iter_302000</strong></td><td>1.27T</td>
-<td>30.0 / 33.0</td>
-<td>67.0 / 67.0</td>
-<td>66.0 / —</td>
-<td>40.0 / 52.0</td>
-<td>25.0 / 35.0</td>
-<td>76.0 / 79.0</td>
-<td>89.0 / 83.0</td>
-<td>58.0 / —</td>
-<td class='avg'>59.13%</td><td class='avg'>56.38%</td></tr>
-<tr><td><strong>iter_304000</strong></td><td>1.28T</td>
-<td>34.0 / 32.0</td>
-<td>67.0 / 67.0</td>
-<td>56.0 / —</td>
-<td>43.0 / 59.0</td>
-<td>26.0 / 35.0</td>
-<td>77.0 / 75.0</td>
-<td>86.0 / 82.0</td>
-<td>66.0 / —</td>
-<td class='avg'>59.00%</td><td class='avg'>56.88%</td></tr>
-<tr><td><strong>iter_306000</strong></td><td>1.28T</td>
-<td>32.0 / 36.0</td>
-<td>65.0 / 68.0</td>
-<td>53.0 / —</td>
-<td>40.0 / 54.0</td>
-<td>26.0 / 35.0</td>
-<td>79.0 / 80.0</td>
-<td>90.0 / 85.0</td>
-<td>63.0 / —</td>
-<td class='avg'>59.25%</td><td class='avg'>56.00%</td></tr>
-<tr><td><strong>iter_308000</strong></td><td>1.29T</td>
-<td>30.0 / 31.0</td>
-<td>63.0 / 66.0</td>
-<td>66.0 / —</td>
-<td>42.0 / 50.0</td>
-<td>26.0 / 36.0</td>
-<td>80.0 / 75.0</td>
-<td>90.0 / 85.0</td>
-<td>58.0 / —</td>
-<td class='avg'>58.38%</td><td class='avg'>56.87%</td></tr>
-<tr><td><strong>iter_310000</strong></td><td>1.30T</td>
-<td>30.0 / 35.0</td>
-<td>64.0 / 56.0</td>
-<td>65.0 / —</td>
-<td>41.0 / 54.0</td>
-<td>22.0 / 35.0</td>
-<td>82.0 / 74.0</td>
-<td>84.0 / 80.0</td>
-<td>56.0 / —</td>
-<td class='avg'>56.88%</td><td class='avg'>55.50%</td></tr>
-<tr><td><strong>iter_312000</strong></td><td>1.31T</td>
-<td>35.0 / 32.0</td>
-<td>61.0 / 67.0</td>
-<td>43.0 / —</td>
-<td>41.0 / 53.0</td>
-<td>25.0 / 35.0</td>
-<td>75.0 / 77.0</td>
-<td>84.0 / 80.0</td>
-<td>58.0 / —</td>
-<td class='avg'>55.62%</td><td class='avg'>52.75%</td></tr>
-<tr><td><strong>iter_314000</strong></td><td>1.32T</td>
-<td>34.0 / 32.0</td>
-<td>68.0 / 64.0</td>
-<td>55.0 / —</td>
-<td>40.0 / 51.0</td>
-<td>25.0 / 33.0</td>
-<td>77.0 / 77.0</td>
-<td>87.0 / 82.0</td>
-<td>56.0 / —</td>
-<td class='avg'>56.25%</td><td class='avg'>55.25%</td></tr>
-<tr><td><strong>iter_316000</strong></td><td>1.33T</td>
-<td>36.0 / 34.0</td>
-<td>65.0 / 64.0</td>
-<td>54.0 / —</td>
-<td>41.0 / 57.0</td>
-<td>23.0 / 34.0</td>
-<td>76.0 / 76.0</td>
-<td>89.0 / 82.0</td>
-<td>58.0 / —</td>
-<td class='avg'>57.38%</td><td class='avg'>55.25%</td></tr>
-<tr><td><strong>iter_318000</strong></td><td>1.33T</td>
-<td>39.0 / 38.0</td>
-<td>68.0 / 69.0</td>
-<td>44.0 / —</td>
-<td>41.0 / 49.0</td>
-<td>25.0 / 37.0</td>
-<td>75.0 / 75.0</td>
-<td>83.0 / 81.0</td>
-<td>57.0 / —</td>
-<td class='avg'>56.25%</td><td class='avg'>54.00%</td></tr>
-<tr><td><strong>iter_320000</strong></td><td>1.34T</td>
-<td>34.0 / 31.0</td>
-<td>63.0 / 64.0</td>
-<td>41.0 / —</td>
-<td>44.0 / 51.0</td>
-<td>22.0 / 33.0</td>
-<td>78.0 / 78.0</td>
-<td>87.0 / 80.0</td>
-<td>59.0 / —</td>
-<td class='avg'>54.62%</td><td class='avg'>53.50%</td></tr>
-<tr><td><strong>iter_322000</strong></td><td>1.35T</td>
-<td>37.0 / 37.0</td>
-<td>67.0 / 62.0</td>
-<td>48.0 / —</td>
-<td>41.0 / 47.0</td>
-<td>23.0 / 38.0</td>
-<td>76.0 / 80.0</td>
-<td>92.0 / 87.0</td>
-<td>56.0 / —</td>
-<td class='avg'>56.88%</td><td class='avg'>55.00%</td></tr>
-<tr><td><strong>iter_324000</strong></td><td>1.36T</td>
-<td>33.0 / 33.0</td>
-<td>67.0 / 65.0</td>
-<td>47.0 / —</td>
-<td>42.0 / 46.0</td>
-<td>28.0 / 36.0</td>
-<td>77.0 / 76.0</td>
-<td>86.0 / 82.0</td>
-<td>55.0 / —</td>
-<td class='avg'>55.00%</td><td class='avg'>54.37%</td></tr>
-<tr><td><strong>iter_326000</strong></td><td>1.37T</td>
-<td>35.0 / 39.0</td>
-<td>65.0 / 64.0</td>
-<td>59.0 / —</td>
-<td>44.0 / 53.0</td>
-<td>25.0 / 36.0</td>
-<td>80.0 / 79.0</td>
-<td>87.0 / 84.0</td>
-<td>57.0 / —</td>
-<td class='avg'>58.88%</td><td class='avg'>56.50%</td></tr>
-<tr><td><strong>iter_328000</strong></td><td>1.38T</td>
-<td>34.0 / 36.0</td>
-<td>63.0 / 62.0</td>
-<td>49.0 / —</td>
-<td>43.0 / 55.0</td>
-<td>23.0 / 42.0</td>
-<td>75.0 / 77.0</td>
-<td>91.0 / 84.0</td>
-<td>62.0 / —</td>
-<td class='avg'>58.38%</td><td class='avg'>55.00%</td></tr>
-<tr><td><strong>iter_330000</strong></td><td>1.38T</td>
-<td>35.0 / 34.0</td>
-<td>70.0 / 62.0</td>
-<td>65.0 / —</td>
-<td>45.0 / 52.0</td>
-<td>25.0 / 36.0</td>
-<td>77.0 / 73.0</td>
-<td>89.0 / 83.0</td>
-<td>55.0 / —</td>
-<td class='avg'>57.50%</td><td class='avg'>57.62%</td></tr>
-<tr><td><strong>iter_340000</strong></td><td>1.43T</td>
-<td>37.0 / 38.0</td>
-<td>67.0 / 64.0</td>
-<td>63.0 / —</td>
-<td>45.0 / 55.0</td>
-<td>26.0 / 39.0</td>
-<td>79.0 / 80.0</td>
-<td>87.0 / 85.0</td>
-<td>57.0 / —</td>
-<td class='avg'>60.13%</td><td class='avg'>57.63%</td></tr>
-<tr><td><strong>iter_350000</strong></td><td>1.47T</td>
-<td>35.0 / 33.0</td>
-<td>68.0 / 69.0</td>
-<td>53.0 / —</td>
-<td>43.0 / 53.0</td>
-<td>26.0 / 39.0</td>
-<td>77.0 / 77.0</td>
-<td>86.0 / 84.0</td>
-<td>58.0 / —</td>
-<td class='avg'>58.25%</td><td class='avg'>55.75%</td></tr>
-<tr><td><strong>iter_360000</strong></td><td>1.51T</td>
-<td>31.0 / 31.0</td>
-<td>68.0 / 68.0</td>
-<td>47.0 / —</td>
-<td>44.0 / 52.0</td>
-<td>29.0 / 40.0</td>
-<td>79.0 / 77.0</td>
-<td>89.0 / 84.0</td>
-<td>65.0 / —</td>
-<td class='avg'>58.00%</td><td class='avg'>56.50%</td></tr>
-<tr><td><strong>iter_370000</strong></td><td>1.55T</td>
-<td>35.0 / 33.0</td>
-<td>64.0 / 63.0</td>
-<td>70.0 / —</td>
-<td>42.0 / 50.0</td>
-<td>25.0 / 40.0</td>
-<td>78.0 / 79.0</td>
-<td>88.0 / 84.0</td>
-<td>64.0 / —</td>
-<td class='avg'>60.38%</td><td class='avg'>58.25%</td></tr>
-<tr><td><strong>iter_380000</strong></td><td>1.59T</td>
-<td>31.0 / 36.0</td>
-<td>64.0 / 60.0</td>
-<td>67.0 / —</td>
-<td>41.0 / 53.0</td>
-<td>22.0 / 37.0</td>
-<td>77.0 / 77.0</td>
-<td>91.0 / 80.0</td>
-<td>57.0 / —</td>
-<td class='avg'>58.38%</td><td class='avg'>56.25%</td></tr>
-<tr><td><strong>iter_390000</strong></td><td>1.64T</td>
-<td>37.0 / 39.0</td>
-<td>68.0 / 66.0</td>
-<td>68.0 / —</td>
-<td>41.0 / 53.0</td>
-<td>24.0 / 40.0</td>
-<td>76.0 / 78.0</td>
-<td>87.0 / 81.0</td>
-<td>60.0 / —</td>
-<td class='avg'>60.62%</td><td class='avg'>57.62%</td></tr>
-<tr><td><strong>iter_400000</strong></td><td>1.68T</td>
-<td>37.0 / 36.0</td>
-<td>68.0 / 64.0</td>
-<td>65.0 / —</td>
-<td>40.0 / 51.0</td>
-<td>28.0 / 39.0</td>
-<td>78.0 / 76.0</td>
-<td>90.0 / 87.0</td>
-<td>66.0 / —</td>
-<td class='avg'>60.50%</td><td class='avg'>59.00%</td></tr>
-<tr><td><strong>iter_410000</strong></td><td>1.72T</td>
-<td>37.0 / 41.0</td>
-<td>66.0 / 66.0</td>
-<td>53.0 / —</td>
-<td>41.0 / 55.0</td>
-<td>27.0 / 41.0</td>
-<td>78.0 / 75.0</td>
-<td>86.0 / 88.0</td>
-<td>53.0 / —</td>
-<td class='avg'>59.00%</td><td class='avg'>55.12%</td></tr>
-<tr><td><strong>iter_420000</strong></td><td>1.76T</td>
-<td>32.0 / 36.0</td>
-<td>62.0 / 63.0</td>
-<td>63.0 / —</td>
-<td>38.0 / 53.0</td>
-<td>18.0 / 38.0</td>
-<td>73.0 / 74.0</td>
-<td>88.0 / 87.0</td>
-<td>61.0 / —</td>
-<td class='avg'>59.38%</td><td class='avg'>54.37%</td></tr>
-<tr><td><strong>iter_430000</strong></td><td>1.80T</td>
-<td>34.0 / 32.0</td>
-<td>64.0 / 60.0</td>
-<td>58.0 / —</td>
-<td>45.0 / 52.0</td>
-<td>23.0 / 37.0</td>
-<td>75.0 / 75.0</td>
-<td>84.0 / 80.0</td>
-<td>57.0 / —</td>
-<td class='avg'>56.38%</td><td class='avg'>55.00%</td></tr>
-<tr><td><strong>iter_440000</strong></td><td>1.85T</td>
-<td>32.0 / 31.0</td>
-<td>64.0 / 56.0</td>
-<td>45.0 / —</td>
-<td>41.0 / 52.0</td>
-<td>24.0 / 37.0</td>
-<td>80.0 / 76.0</td>
-<td>85.0 / 80.0</td>
-<td>61.0 / —</td>
-<td class='avg'>54.75%</td><td class='avg'>54.00%</td></tr>
-<tr><td colspan='12' style='background:#eef2f7;font-weight:600;text-align:left'>参照线</td></tr>
-<tr class='ref'><td>BaiZe P-6 (655M,20k)</td><td>655M tok</td><td colspan='8' class='na'>逐集见 P-6 报告</td><td class='avg'>44.0%</td><td class='avg'>43.1%</td></tr>
-<tr class='ref'><td>Xmodel-2 s1/10K (39.3B tok)</td><td>41.9B</td><td colspan='8' class='na'>逐集未列</td><td class='avg'>46.7%</td><td>—</td></tr>
-<tr class='ref'><td>Xmodel-2 s1/20K (78.6B tok)</td><td>83.9B</td><td colspan='8' class='na'>逐集未列</td><td class='avg'>49.1%</td><td>—</td></tr>
-<tr class='ref'><td>Xmodel-2 s1/30K (117.9B tok)</td><td>125.8B</td><td colspan='8' class='na'>逐集未列</td><td class='avg'>49.6%</td><td>—</td></tr>
-<tr class='ref'><td>Xmodel-2 s1/40K (157.2B tok)</td><td>167.8B</td><td colspan='8' class='na'>逐集未列</td><td class='avg'>50.3%</td><td>—</td></tr>
-<tr class='ref'><td>Phi-1.5 (1.3B, ~300B tok)</td><td>~300B</td><td colspan='8' class='na'>逐集未列</td><td class='avg'>50%</td><td>—</td></tr>
-</table>
-<p class='small'>注：每格「acc / acc_norm」（百分比）。Avg(harness)=与 P-6 同口径（ARC-C/E/HellaSwag/OBQA/PIQA/SciQ 取 acc_norm，BoolQ/Winogrande 取 acc）；Avg(raw acc)=8 集全取 acc。<code>limit=100</code> 下 acc_stderr ≈ ±4.5%。</p>
-</div>
-<div class='card'><h2>④ 能力-vs-step 曲线</h2>
+<div class='card'><h2>② L1+L2 能力 vs step 折线图</h2>
 <div class='chart'><svg xmlns="http://www.w3.org/2000/svg" width="900" height="560" style="font-family:monospace;background:#fff">
 <rect width="900" height="560" fill="white"/>
 <line x1="70" y1="500.0" x2="750" y2="500.0" stroke="#e2e8f0" stroke-width="1"/>
-<text x="64" y="503.0" font-size="10" fill="#64748b" text-anchor="end">41%</text>
-<line x1="70" y1="408.0" x2="750" y2="408.0" stroke="#e2e8f0" stroke-width="1"/>
-<text x="64" y="411.0" font-size="10" fill="#64748b" text-anchor="end">46%</text>
-<line x1="70" y1="316.0" x2="750" y2="316.0" stroke="#e2e8f0" stroke-width="1"/>
-<text x="64" y="319.0" font-size="10" fill="#64748b" text-anchor="end">51%</text>
-<line x1="70" y1="224.0" x2="750" y2="224.0" stroke="#e2e8f0" stroke-width="1"/>
-<text x="64" y="227.0" font-size="10" fill="#64748b" text-anchor="end">55%</text>
-<line x1="70" y1="132.0" x2="750" y2="132.0" stroke="#e2e8f0" stroke-width="1"/>
-<text x="64" y="135.0" font-size="10" fill="#64748b" text-anchor="end">60%</text>
-<line x1="70" y1="40.0" x2="750" y2="40.0" stroke="#e2e8f0" stroke-width="1"/>
-<text x="64" y="43.0" font-size="10" fill="#64748b" text-anchor="end">65%</text>
-<line x1="116.9" y1="40" x2="116.9" y2="500" stroke="#e2e8f0" stroke-width="1"/>
-<text x="116.9" y="516" font-size="10" fill="#64748b" text-anchor="middle">10k</text>
-<line x1="212.5" y1="40" x2="212.5" y2="500" stroke="#e2e8f0" stroke-width="1"/>
-<text x="212.5" y="516" font-size="10" fill="#64748b" text-anchor="middle">20k</text>
-<line x1="268.5" y1="40" x2="268.5" y2="500" stroke="#e2e8f0" stroke-width="1"/>
-<text x="268.5" y="516" font-size="10" fill="#64748b" text-anchor="middle">30k</text>
-<line x1="308.2" y1="40" x2="308.2" y2="500" stroke="#e2e8f0" stroke-width="1"/>
-<text x="308.2" y="516" font-size="10" fill="#64748b" text-anchor="middle">40k</text>
-<line x1="339.0" y1="40" x2="339.0" y2="500" stroke="#e2e8f0" stroke-width="1"/>
-<text x="339.0" y="516" font-size="10" fill="#64748b" text-anchor="middle">50k</text>
-<line x1="364.1" y1="40" x2="364.1" y2="500" stroke="#e2e8f0" stroke-width="1"/>
-<text x="364.1" y="516" font-size="10" fill="#64748b" text-anchor="middle">60k</text>
-<line x1="385.4" y1="40" x2="385.4" y2="500" stroke="#e2e8f0" stroke-width="1"/>
-<text x="385.4" y="516" font-size="10" fill="#64748b" text-anchor="middle">70k</text>
-<line x1="403.8" y1="40" x2="403.8" y2="500" stroke="#e2e8f0" stroke-width="1"/>
-<text x="403.8" y="516" font-size="10" fill="#64748b" text-anchor="middle">80k</text>
-<line x1="420.1" y1="40" x2="420.1" y2="500" stroke="#e2e8f0" stroke-width="1"/>
-<text x="420.1" y="516" font-size="10" fill="#64748b" text-anchor="middle">90k</text>
-<line x1="434.6" y1="40" x2="434.6" y2="500" stroke="#e2e8f0" stroke-width="1"/>
-<text x="434.6" y="516" font-size="10" fill="#64748b" text-anchor="middle">100k</text>
-<line x1="530.2" y1="40" x2="530.2" y2="500" stroke="#e2e8f0" stroke-width="1"/>
-<text x="530.2" y="516" font-size="10" fill="#64748b" text-anchor="middle">200k</text>
-<line x1="656.7" y1="40" x2="656.7" y2="500" stroke="#e2e8f0" stroke-width="1"/>
-<text x="656.7" y="516" font-size="10" fill="#64748b" text-anchor="middle">500k</text>
-<line x1="703.1" y1="40" x2="703.1" y2="500" stroke="#e2e8f0" stroke-width="1"/>
-<text x="703.1" y="516" font-size="10" fill="#64748b" text-anchor="middle">700k</text>
+<text x="64" y="503.0" font-size="10" fill="#64748b" text-anchor="end">0%</text>
+<line x1="70" y1="439.5" x2="750" y2="439.5" stroke="#e2e8f0" stroke-width="1"/>
+<text x="64" y="442.5" font-size="10" fill="#64748b" text-anchor="end">10%</text>
+<line x1="70" y1="379.0" x2="750" y2="379.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="64" y="382.0" font-size="10" fill="#64748b" text-anchor="end">20%</text>
+<line x1="70" y1="318.5" x2="750" y2="318.5" stroke="#e2e8f0" stroke-width="1"/>
+<text x="64" y="321.5" font-size="10" fill="#64748b" text-anchor="end">30%</text>
+<line x1="70" y1="258.0" x2="750" y2="258.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="64" y="261.0" font-size="10" fill="#64748b" text-anchor="end">40%</text>
+<line x1="70" y1="197.5" x2="750" y2="197.5" stroke="#e2e8f0" stroke-width="1"/>
+<text x="64" y="200.5" font-size="10" fill="#64748b" text-anchor="end">50%</text>
+<line x1="70" y1="137.1" x2="750" y2="137.1" stroke="#e2e8f0" stroke-width="1"/>
+<text x="64" y="140.1" font-size="10" fill="#64748b" text-anchor="end">60%</text>
+<line x1="70" y1="76.6" x2="750" y2="76.6" stroke="#e2e8f0" stroke-width="1"/>
+<text x="64" y="79.6" font-size="10" fill="#64748b" text-anchor="end">70%</text>
+<line x1="70.0" y1="40" x2="70.0" y2="500" stroke="#e2e8f0" stroke-width="1"/>
+<text x="70.0" y="516" font-size="10" fill="#64748b" text-anchor="middle">0k</text>
+<line x1="215.4" y1="40" x2="215.4" y2="500" stroke="#e2e8f0" stroke-width="1"/>
+<text x="215.4" y="516" font-size="10" fill="#64748b" text-anchor="middle">100k</text>
+<line x1="360.8" y1="40" x2="360.8" y2="500" stroke="#e2e8f0" stroke-width="1"/>
+<text x="360.8" y="516" font-size="10" fill="#64748b" text-anchor="middle">200k</text>
+<line x1="506.3" y1="40" x2="506.3" y2="500" stroke="#e2e8f0" stroke-width="1"/>
+<text x="506.3" y="516" font-size="10" fill="#64748b" text-anchor="middle">300k</text>
+<line x1="651.7" y1="40" x2="651.7" y2="500" stroke="#e2e8f0" stroke-width="1"/>
+<text x="651.7" y="516" font-size="10" fill="#64748b" text-anchor="middle">400k</text>
 <line x1="70" y1="40" x2="70" y2="500" stroke="#334155" stroke-width="1.5"/>
 <line x1="70" y1="500" x2="750" y2="500" stroke="#334155" stroke-width="1.5"/>
-<text x="410" y="542" font-size="11" fill="#334155" text-anchor="middle">训练步数 iter（对数轴）</text>
-<text x="18" y="270" font-size="11" fill="#334155" text-anchor="middle" transform="rotate(-90 18 270)">8 集常识推理 Avg (harness口径)</text>
-<polyline points="116.9,774.5 212.5,718.4 268.5,774.5 308.2,662.4 339.0,718.4 364.1,643.7 385.4,699.7 403.8,606.3 420.1,681.0 434.6,662.4 447.8,699.7 459.8,643.7 470.8,681.0 481.0,643.7 490.6,718.4 499.5,625.0 507.8,625.0 515.7,718.4 523.2,699.7 530.2,681.0 537.0,643.7 543.4,643.7 549.5,587.6 555.4,587.6 561.0,587.6 566.4,662.4 571.7,606.3 572.7,662.4 573.7,606.3 574.7,606.3 575.7,606.3 576.7,606.3 577.7,606.3 578.6,625.0 579.6,662.4 580.6,625.0 581.5,737.1 582.5,587.6 583.4,662.4 584.3,587.6 585.3,681.0 586.2,681.0 587.1,643.7 588.0,662.4 588.9,587.6 589.8,681.0 590.7,606.3 591.6,662.4 592.5,662.4 593.4,625.0 594.2,550.3 595.1,681.0 596.0,569.0 596.8,643.7 597.7,531.6 598.5,587.6 599.3,625.0 603.5,550.3 607.5,643.7 611.4,681.0 615.1,643.7 618.8,587.6 622.4,531.6 625.9,587.6 629.3,494.2 632.6,587.6 635.9,662.4 639.0,681.0" fill="none" stroke="#94a3b8" stroke-width="1" opacity="0.55"/>
-<polyline points="116.9,382.1 212.5,232.7 268.5,176.6 308.2,176.6 339.0,214.0 364.1,120.6 385.4,195.3 403.8,214.0 420.1,270.0 434.6,214.0 447.8,120.6 459.8,158.0 470.8,139.3 481.0,158.0 490.6,101.9 499.5,101.9 507.8,195.3 515.7,83.2 523.2,101.9 530.2,8.5 537.0,64.6 543.4,139.3 549.5,45.9 555.4,64.6 561.0,27.2 566.4,27.2 571.7,139.3 572.7,8.5 573.7,27.2 574.7,101.9 575.7,120.6 576.7,27.2 577.7,-10.2 578.6,8.5 579.6,-47.5 580.6,120.6 581.5,120.6 582.5,101.9 583.4,-10.2 584.3,120.6 585.3,64.6 586.2,45.9 587.1,8.5 588.0,8.5 588.9,-10.2 589.8,27.2 590.7,214.0 591.6,8.5 592.5,64.6 593.4,64.6 594.2,-28.9 595.1,64.6 596.0,101.9 596.8,45.9 597.7,64.6 598.5,101.9 599.3,101.9 603.5,64.6 607.5,-28.9 611.4,-10.2 615.1,83.2 618.8,139.3 622.4,27.2 625.9,64.6 629.3,27.2 632.6,83.2 635.9,139.3 639.0,214.0" fill="none" stroke="#a3b8c8" stroke-width="1" opacity="0.55"/>
-<polyline points="116.9,101.9 212.5,214.0 268.5,382.1 308.2,8.5 339.0,8.5 364.1,176.6 385.4,-10.2 403.8,27.2 420.1,27.2 434.6,8.5 447.8,83.2 459.8,195.3 470.8,45.9 481.0,363.5 490.6,27.2 499.5,8.5 507.8,139.3 515.7,176.6 523.2,27.2 530.2,-47.5 537.0,64.6 543.4,158.0 549.5,195.3 555.4,214.0 561.0,344.8 566.4,45.9 571.7,-66.2 572.7,344.8 573.7,158.0 574.7,83.2 575.7,232.7 576.7,288.7 577.7,27.2 578.6,214.0 579.6,139.3 580.6,45.9 581.5,344.8 582.5,45.9 583.4,158.0 584.3,27.2 585.3,232.7 586.2,158.0 587.1,27.2 588.0,214.0 588.9,270.0 589.8,27.2 590.7,45.9 591.6,456.9 592.5,232.7 593.4,251.4 594.2,438.2 595.1,494.2 596.0,363.5 596.8,382.1 597.7,158.0 598.5,344.8 599.3,45.9 603.5,83.2 607.5,270.0 611.4,382.1 615.1,-47.5 618.8,8.5 622.4,-10.2 625.9,45.9 629.3,270.0 632.6,83.2 635.9,176.6 639.0,419.5" fill="none" stroke="#b8a3c8" stroke-width="1" opacity="0.55"/>
-<polyline points="116.9,419.5 212.5,419.5 268.5,438.2 308.2,400.8 339.0,400.8 364.1,344.8 385.4,307.4 403.8,288.7 420.1,270.0 434.6,326.1 447.8,270.0 459.8,270.0 470.8,307.4 481.0,270.0 490.6,344.8 499.5,270.0 507.8,232.7 515.7,214.0 523.2,307.4 530.2,251.4 537.0,307.4 543.4,232.7 549.5,214.0 555.4,326.1 561.0,232.7 566.4,307.4 571.7,195.3 572.7,307.4 573.7,232.7 574.7,288.7 575.7,270.0 576.7,139.3 577.7,270.0 578.6,232.7 579.6,344.8 580.6,344.8 581.5,288.7 582.5,214.0 583.4,232.7 584.3,251.4 585.3,232.7 586.2,307.4 587.1,288.7 588.0,158.0 588.9,251.4 589.8,326.1 590.7,251.4 591.6,270.0 592.5,307.4 593.4,195.3 594.2,344.8 595.1,307.4 596.0,382.1 596.8,400.8 597.7,270.0 598.5,232.7 599.3,288.7 603.5,232.7 607.5,270.0 611.4,288.7 615.1,326.1 618.8,270.0 622.4,270.0 625.9,307.4 629.3,232.7 632.6,270.0 635.9,288.7 639.0,288.7" fill="none" stroke="#c8a3b8" stroke-width="1" opacity="0.55"/>
-<polyline points="116.9,606.3 212.5,662.4 268.5,569.0 308.2,625.0 339.0,625.0 364.1,643.7 385.4,531.6 403.8,587.6 420.1,475.5 434.6,512.9 447.8,569.0 459.8,587.6 470.8,512.9 481.0,643.7 490.6,531.6 499.5,625.0 507.8,569.0 515.7,587.6 523.2,531.6 530.2,550.3 537.0,569.0 543.4,569.0 549.5,512.9 555.4,606.3 561.0,606.3 566.4,587.6 571.7,587.6 572.7,587.6 573.7,531.6 574.7,606.3 575.7,569.0 576.7,550.3 577.7,587.6 578.6,587.6 579.6,494.2 580.6,531.6 581.5,606.3 582.5,531.6 583.4,606.3 584.3,587.6 585.3,550.3 586.2,587.6 587.1,606.3 588.0,606.3 588.9,606.3 589.8,587.6 590.7,606.3 591.6,606.3 592.5,643.7 593.4,625.0 594.2,569.0 595.1,643.7 596.0,550.3 596.8,587.6 597.7,587.6 598.5,475.5 599.3,587.6 603.5,531.6 607.5,531.6 611.4,512.9 615.1,512.9 618.8,569.0 622.4,512.9 625.9,531.6 629.3,494.2 632.6,550.3 635.9,569.0 639.0,569.0" fill="none" stroke="#a3c8b8" stroke-width="1" opacity="0.55"/>
-<polyline points="116.9,-103.6 212.5,-10.2 268.5,-84.9 308.2,-103.6 339.0,-84.9 364.1,-47.5 385.4,-122.3 403.8,-10.2 420.1,-178.3 434.6,-103.6 447.8,-103.6 459.8,-159.6 470.8,-122.3 481.0,-140.9 490.6,-159.6 499.5,-140.9 507.8,-159.6 515.7,-215.7 523.2,-159.6 530.2,-178.3 537.0,-178.3 543.4,-234.4 549.5,-159.6 555.4,-84.9 561.0,-84.9 566.4,-159.6 571.7,-178.3 572.7,-197.0 573.7,-159.6 574.7,-122.3 575.7,-140.9 576.7,-140.9 577.7,-178.3 578.6,-178.3 579.6,-197.0 580.6,-159.6 581.5,-215.7 582.5,-197.0 583.4,-178.3 584.3,-159.6 585.3,-140.9 586.2,-140.9 587.1,-215.7 588.0,-140.9 588.9,-234.4 589.8,-140.9 590.7,-122.3 591.6,-178.3 592.5,-178.3 593.4,-159.6 594.2,-140.9 595.1,-197.0 596.0,-234.4 596.8,-159.6 597.7,-215.7 598.5,-178.3 599.3,-103.6 603.5,-234.4 607.5,-178.3 611.4,-178.3 615.1,-215.7 618.8,-178.3 622.4,-197.0 625.9,-159.6 629.3,-140.9 632.6,-122.3 635.9,-140.9 639.0,-159.6" fill="none" stroke="#c8b8a3" stroke-width="1" opacity="0.55"/>
-<polyline points="116.9,-47.5 212.5,-122.3 268.5,-234.4 308.2,-178.3 339.0,-178.3 364.1,-290.4 385.4,-197.0 403.8,-309.1 420.1,-178.3 434.6,-309.1 447.8,-234.4 459.8,-271.7 470.8,-290.4 481.0,-253.0 490.6,-234.4 499.5,-271.7 507.8,-327.8 515.7,-215.7 523.2,-290.4 530.2,-309.1 537.0,-346.4 543.4,-290.4 549.5,-309.1 555.4,-309.1 561.0,-290.4 566.4,-271.7 571.7,-271.7 572.7,-253.0 573.7,-327.8 574.7,-327.8 575.7,-271.7 576.7,-271.7 577.7,-234.4 578.6,-271.7 579.6,-309.1 580.6,-309.1 581.5,-253.0 582.5,-290.4 583.4,-327.8 584.3,-327.8 585.3,-290.4 586.2,-234.4 587.1,-290.4 588.0,-271.7 588.9,-327.8 589.8,-327.8 590.7,-234.4 591.6,-234.4 592.5,-271.7 593.4,-271.7 594.2,-253.0 595.1,-234.4 596.0,-365.1 596.8,-271.7 597.7,-309.1 598.5,-309.1 599.3,-290.4 603.5,-327.8 607.5,-309.1 611.4,-309.1 615.1,-309.1 618.8,-234.4 622.4,-253.0 625.9,-365.1 629.3,-383.8 632.6,-365.1 635.9,-234.4 639.0,-234.4" fill="none" stroke="#b8c8a3" stroke-width="1" opacity="0.55"/>
-<polyline points="116.9,251.4 212.5,195.3 268.5,139.3 308.2,251.4 339.0,270.0 364.1,382.1 385.4,307.4 403.8,158.0 420.1,64.6 434.6,139.3 447.8,8.5 459.8,176.6 470.8,139.3 481.0,139.3 490.6,214.0 499.5,176.6 507.8,176.6 515.7,176.6 523.2,176.6 530.2,139.3 537.0,214.0 543.4,232.7 549.5,195.3 555.4,27.2 561.0,64.6 566.4,64.6 571.7,139.3 572.7,139.3 573.7,45.9 574.7,158.0 575.7,120.6 576.7,158.0 577.7,251.4 578.6,158.0 579.6,45.9 580.6,139.3 581.5,195.3 582.5,27.2 583.4,120.6 584.3,158.0 585.3,120.6 586.2,176.6 587.1,176.6 588.0,27.2 588.9,83.2 589.8,176.6 590.7,214.0 591.6,176.6 592.5,214.0 593.4,176.6 594.2,195.3 595.1,158.0 596.0,214.0 596.8,232.7 597.7,195.3 598.5,101.9 599.3,232.7 603.5,195.3 607.5,176.6 611.4,45.9 615.1,64.6 618.8,195.3 622.4,139.3 625.9,27.2 629.3,270.0 632.6,120.6 635.9,195.3 639.0,120.6" fill="none" stroke="#c8a3c8" stroke-width="1" opacity="0.55"/>
-<polyline points="116.9,298.1 212.5,288.7 268.5,270.0 308.2,230.4 339.0,246.7 364.1,246.7 385.4,214.0 403.8,195.3 420.1,179.0 434.6,181.3 447.8,176.6 459.8,200.0 470.8,176.6 481.0,228.0 490.6,193.0 499.5,174.3 507.8,181.3 515.7,190.7 523.2,174.3 530.2,136.9 537.0,167.3 543.4,181.3 549.5,160.3 555.4,179.0 561.0,186.0 566.4,158.0 571.7,143.9 572.7,200.0 573.7,139.3 574.7,174.3 575.7,188.3 576.7,169.6 577.7,165.0 578.6,172.0 579.6,141.6 580.6,167.3 581.5,228.0 582.5,127.6 583.4,158.0 584.3,155.6 585.3,181.3 586.2,197.7 587.1,155.6 588.0,158.0 588.9,153.3 589.8,169.6 590.7,197.7 591.6,221.0 592.5,209.3 593.4,188.3 594.2,209.3 595.1,239.7 596.0,197.7 596.8,232.7 597.7,160.3 598.5,169.6 599.3,186.0 603.5,136.9 607.5,172.0 611.4,176.6 615.1,132.3 618.8,169.6 622.4,127.6 625.9,129.9 629.3,158.0 632.6,151.0 635.9,207.0 639.0,237.4" fill="none" stroke="#1d4ed8" stroke-width="2.5"/>
-<circle cx="116.9" cy="298.1" r="4" fill="#1d4ed8"/>
-<circle cx="212.5" cy="288.7" r="4" fill="#1d4ed8"/>
-<circle cx="268.5" cy="270.0" r="4" fill="#1d4ed8"/>
-<circle cx="308.2" cy="230.4" r="4" fill="#1d4ed8"/>
-<circle cx="339.0" cy="246.7" r="4" fill="#1d4ed8"/>
-<circle cx="364.1" cy="246.7" r="4" fill="#1d4ed8"/>
-<circle cx="385.4" cy="214.0" r="4" fill="#1d4ed8"/>
-<circle cx="403.8" cy="195.3" r="4" fill="#1d4ed8"/>
-<circle cx="420.1" cy="179.0" r="4" fill="#1d4ed8"/>
-<circle cx="434.6" cy="181.3" r="4" fill="#1d4ed8"/>
-<circle cx="447.8" cy="176.6" r="4" fill="#1d4ed8"/>
-<circle cx="459.8" cy="200.0" r="4" fill="#1d4ed8"/>
-<circle cx="470.8" cy="176.6" r="4" fill="#1d4ed8"/>
-<circle cx="481.0" cy="228.0" r="4" fill="#1d4ed8"/>
-<circle cx="490.6" cy="193.0" r="4" fill="#1d4ed8"/>
-<circle cx="499.5" cy="174.3" r="4" fill="#1d4ed8"/>
-<circle cx="507.8" cy="181.3" r="4" fill="#1d4ed8"/>
-<circle cx="515.7" cy="190.7" r="4" fill="#1d4ed8"/>
-<circle cx="523.2" cy="174.3" r="4" fill="#1d4ed8"/>
-<circle cx="530.2" cy="136.9" r="4" fill="#1d4ed8"/>
-<circle cx="537.0" cy="167.3" r="4" fill="#1d4ed8"/>
-<circle cx="543.4" cy="181.3" r="4" fill="#1d4ed8"/>
-<circle cx="549.5" cy="160.3" r="4" fill="#1d4ed8"/>
-<circle cx="555.4" cy="179.0" r="4" fill="#1d4ed8"/>
-<circle cx="561.0" cy="186.0" r="4" fill="#1d4ed8"/>
-<circle cx="566.4" cy="158.0" r="4" fill="#1d4ed8"/>
-<circle cx="571.7" cy="143.9" r="4" fill="#1d4ed8"/>
-<circle cx="572.7" cy="200.0" r="4" fill="#1d4ed8"/>
-<circle cx="573.7" cy="139.3" r="4" fill="#1d4ed8"/>
-<circle cx="574.7" cy="174.3" r="4" fill="#1d4ed8"/>
-<circle cx="575.7" cy="188.3" r="4" fill="#1d4ed8"/>
-<circle cx="576.7" cy="169.6" r="4" fill="#1d4ed8"/>
-<circle cx="577.7" cy="165.0" r="4" fill="#1d4ed8"/>
-<circle cx="578.6" cy="172.0" r="4" fill="#1d4ed8"/>
-<circle cx="579.6" cy="141.6" r="4" fill="#1d4ed8"/>
-<circle cx="580.6" cy="167.3" r="4" fill="#1d4ed8"/>
-<circle cx="581.5" cy="228.0" r="4" fill="#1d4ed8"/>
-<circle cx="582.5" cy="127.6" r="4" fill="#1d4ed8"/>
-<circle cx="583.4" cy="158.0" r="4" fill="#1d4ed8"/>
-<circle cx="584.3" cy="155.6" r="4" fill="#1d4ed8"/>
-<circle cx="585.3" cy="181.3" r="4" fill="#1d4ed8"/>
-<circle cx="586.2" cy="197.7" r="4" fill="#1d4ed8"/>
-<circle cx="587.1" cy="155.6" r="4" fill="#1d4ed8"/>
-<circle cx="588.0" cy="158.0" r="4" fill="#1d4ed8"/>
-<circle cx="588.9" cy="153.3" r="4" fill="#1d4ed8"/>
-<circle cx="589.8" cy="169.6" r="4" fill="#1d4ed8"/>
-<circle cx="590.7" cy="197.7" r="4" fill="#1d4ed8"/>
-<circle cx="591.6" cy="221.0" r="4" fill="#1d4ed8"/>
-<circle cx="592.5" cy="209.3" r="4" fill="#1d4ed8"/>
-<circle cx="593.4" cy="188.3" r="4" fill="#1d4ed8"/>
-<circle cx="594.2" cy="209.3" r="4" fill="#1d4ed8"/>
-<circle cx="595.1" cy="239.7" r="4" fill="#1d4ed8"/>
-<circle cx="596.0" cy="197.7" r="4" fill="#1d4ed8"/>
-<circle cx="596.8" cy="232.7" r="4" fill="#1d4ed8"/>
-<circle cx="597.7" cy="160.3" r="4" fill="#1d4ed8"/>
-<circle cx="598.5" cy="169.6" r="4" fill="#1d4ed8"/>
-<circle cx="599.3" cy="186.0" r="4" fill="#1d4ed8"/>
-<circle cx="603.5" cy="136.9" r="4" fill="#1d4ed8"/>
-<circle cx="607.5" cy="172.0" r="4" fill="#1d4ed8"/>
-<circle cx="611.4" cy="176.6" r="4" fill="#1d4ed8"/>
-<circle cx="615.1" cy="132.3" r="4" fill="#1d4ed8"/>
-<circle cx="618.8" cy="169.6" r="4" fill="#1d4ed8"/>
-<circle cx="622.4" cy="127.6" r="4" fill="#1d4ed8"/>
-<circle cx="625.9" cy="129.9" r="4" fill="#1d4ed8"/>
-<circle cx="629.3" cy="158.0" r="4" fill="#1d4ed8"/>
-<circle cx="632.6" cy="151.0" r="4" fill="#1d4ed8"/>
-<circle cx="635.9" cy="207.0" r="4" fill="#1d4ed8"/>
-<circle cx="639.0" cy="237.4" r="4" fill="#1d4ed8"/>
-<polyline points="116.9,-55.9 127.5,-49.8 138.1,-44.0 148.8,-38.3 159.4,-32.8 170.0,-27.4 180.6,-22.3 191.2,-17.3 201.8,-12.5 212.5,-7.8 223.1,-3.3 233.7,1.1 244.3,5.3 254.9,9.4 265.6,13.4 276.2,17.2 286.8,20.9 297.4,24.5 308.0,27.9 318.7,31.3 329.3,34.5 339.9,37.7 350.5,40.7 361.1,43.7 371.8,46.5 382.4,49.2 393.0,51.9 403.6,54.5 414.2,57.0 424.8,59.4 435.5,61.7 446.1,64.0 456.7,66.1 467.3,68.3 477.9,70.3 488.6,72.3 499.2,74.2 509.8,76.0 520.4,77.8 531.0,79.5 541.7,81.2 552.3,82.8 562.9,84.4 573.5,85.9 584.1,87.4 594.8,88.8 605.4,90.2 616.0,91.5 626.6,92.8 637.2,94.0 647.9,95.2 658.5,96.4 669.1,97.5 679.7,98.6 690.3,99.7 700.9,100.7" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="6,4"/>
-<circle cx="703.1" cy="100.9" r="5" fill="#dc2626" stroke="white" stroke-width="1.5"/>
-<text x="697.1" y="92.9" font-size="10" fill="#dc2626" text-anchor="end">700k 预测 62.1%</text>
-<line x1="70" y1="439.1" x2="750" y2="439.1" stroke="#16a34a" stroke-width="1.2" stroke-dasharray="3,3"/>
-<line x1="70" y1="326.1" x2="750" y2="326.1" stroke="#9333ea" stroke-width="1.2" stroke-dasharray="3,3"/>
-<circle cx="116.9" cy="388.7" r="3.5" fill="#ea580c"/>
-<circle cx="212.5" cy="343.5" r="3.5" fill="#ea580c"/>
-<circle cx="268.5" cy="333.6" r="3.5" fill="#ea580c"/>
-<circle cx="308.2" cy="320.3" r="3.5" fill="#ea580c"/>
+<text x="410" y="542" font-size="11" fill="#334155" text-anchor="middle">训练步数 iter（线性轴）</text>
+<text x="18" y="270" font-size="11" fill="#334155" text-anchor="middle" transform="rotate(-90 18 270)">Avg acc（%）</text>
+<polyline points="84.5,188.5 99.1,185.4 113.6,179.4 128.2,166.5 142.7,171.8 157.3,171.8 171.8,161.2 186.3,155.2 200.9,149.9 215.4,150.7 230.0,149.1 244.5,156.7 259.1,149.1 273.6,165.8 288.1,154.4 302.7,148.4 317.2,150.7 331.8,153.7 346.3,148.4 360.8,136.3 375.4,146.1 389.9,150.7 404.5,143.9 419.0,149.9 433.6,152.2 448.1,143.1 462.6,138.6 465.6,156.7 468.5,137.1 471.4,148.4 474.3,152.9 477.2,146.9 480.1,145.4 483.0,147.6 485.9,137.8 488.8,146.1 491.7,165.8 494.6,133.3 497.5,143.1 500.5,142.3 503.4,150.7 506.3,156.0 509.2,142.3 512.1,143.1 515.0,141.6 517.9,146.9 520.8,156.0 523.7,163.5 526.6,159.7 529.5,152.9 532.4,159.7 535.4,169.6 538.3,156.0 541.2,167.3 544.1,143.9 547.0,146.9 549.9,152.2 564.4,136.3 579.0,147.6 593.5,149.1 608.1,134.8 622.6,146.9 637.2,133.3 651.7,134.0 666.2,143.1 680.8,140.8 695.3,159.0 709.9,168.8 724.4,147.6" fill="none" stroke="#1d4ed8" stroke-width="2.5"/>
+<circle cx="84.5" cy="188.5" r="3" fill="#1d4ed8"/>
+<circle cx="99.1" cy="185.4" r="3" fill="#1d4ed8"/>
+<circle cx="113.6" cy="179.4" r="3" fill="#1d4ed8"/>
+<circle cx="128.2" cy="166.5" r="3" fill="#1d4ed8"/>
+<circle cx="142.7" cy="171.8" r="3" fill="#1d4ed8"/>
+<circle cx="157.3" cy="171.8" r="3" fill="#1d4ed8"/>
+<circle cx="171.8" cy="161.2" r="3" fill="#1d4ed8"/>
+<circle cx="186.3" cy="155.2" r="3" fill="#1d4ed8"/>
+<circle cx="200.9" cy="149.9" r="3" fill="#1d4ed8"/>
+<circle cx="215.4" cy="150.7" r="3" fill="#1d4ed8"/>
+<circle cx="230.0" cy="149.1" r="3" fill="#1d4ed8"/>
+<circle cx="244.5" cy="156.7" r="3" fill="#1d4ed8"/>
+<circle cx="259.1" cy="149.1" r="3" fill="#1d4ed8"/>
+<circle cx="273.6" cy="165.8" r="3" fill="#1d4ed8"/>
+<circle cx="288.1" cy="154.4" r="3" fill="#1d4ed8"/>
+<circle cx="302.7" cy="148.4" r="3" fill="#1d4ed8"/>
+<circle cx="317.2" cy="150.7" r="3" fill="#1d4ed8"/>
+<circle cx="331.8" cy="153.7" r="3" fill="#1d4ed8"/>
+<circle cx="346.3" cy="148.4" r="3" fill="#1d4ed8"/>
+<circle cx="360.8" cy="136.3" r="3" fill="#1d4ed8"/>
+<circle cx="375.4" cy="146.1" r="3" fill="#1d4ed8"/>
+<circle cx="389.9" cy="150.7" r="3" fill="#1d4ed8"/>
+<circle cx="404.5" cy="143.9" r="3" fill="#1d4ed8"/>
+<circle cx="419.0" cy="149.9" r="3" fill="#1d4ed8"/>
+<circle cx="433.6" cy="152.2" r="3" fill="#1d4ed8"/>
+<circle cx="448.1" cy="143.1" r="3" fill="#1d4ed8"/>
+<circle cx="462.6" cy="138.6" r="3" fill="#1d4ed8"/>
+<circle cx="465.6" cy="156.7" r="3" fill="#1d4ed8"/>
+<circle cx="468.5" cy="137.1" r="3" fill="#1d4ed8"/>
+<circle cx="471.4" cy="148.4" r="3" fill="#1d4ed8"/>
+<circle cx="474.3" cy="152.9" r="3" fill="#1d4ed8"/>
+<circle cx="477.2" cy="146.9" r="3" fill="#1d4ed8"/>
+<circle cx="480.1" cy="145.4" r="3" fill="#1d4ed8"/>
+<circle cx="483.0" cy="147.6" r="3" fill="#1d4ed8"/>
+<circle cx="485.9" cy="137.8" r="3" fill="#1d4ed8"/>
+<circle cx="488.8" cy="146.1" r="3" fill="#1d4ed8"/>
+<circle cx="491.7" cy="165.8" r="3" fill="#1d4ed8"/>
+<circle cx="494.6" cy="133.3" r="3" fill="#1d4ed8"/>
+<circle cx="497.5" cy="143.1" r="3" fill="#1d4ed8"/>
+<circle cx="500.5" cy="142.3" r="3" fill="#1d4ed8"/>
+<circle cx="503.4" cy="150.7" r="3" fill="#1d4ed8"/>
+<circle cx="506.3" cy="156.0" r="3" fill="#1d4ed8"/>
+<circle cx="509.2" cy="142.3" r="3" fill="#1d4ed8"/>
+<circle cx="512.1" cy="143.1" r="3" fill="#1d4ed8"/>
+<circle cx="515.0" cy="141.6" r="3" fill="#1d4ed8"/>
+<circle cx="517.9" cy="146.9" r="3" fill="#1d4ed8"/>
+<circle cx="520.8" cy="156.0" r="3" fill="#1d4ed8"/>
+<circle cx="523.7" cy="163.5" r="3" fill="#1d4ed8"/>
+<circle cx="526.6" cy="159.7" r="3" fill="#1d4ed8"/>
+<circle cx="529.5" cy="152.9" r="3" fill="#1d4ed8"/>
+<circle cx="532.4" cy="159.7" r="3" fill="#1d4ed8"/>
+<circle cx="535.4" cy="169.6" r="3" fill="#1d4ed8"/>
+<circle cx="538.3" cy="156.0" r="3" fill="#1d4ed8"/>
+<circle cx="541.2" cy="167.3" r="3" fill="#1d4ed8"/>
+<circle cx="544.1" cy="143.9" r="3" fill="#1d4ed8"/>
+<circle cx="547.0" cy="146.9" r="3" fill="#1d4ed8"/>
+<circle cx="549.9" cy="152.2" r="3" fill="#1d4ed8"/>
+<circle cx="564.4" cy="136.3" r="3" fill="#1d4ed8"/>
+<circle cx="579.0" cy="147.6" r="3" fill="#1d4ed8"/>
+<circle cx="593.5" cy="149.1" r="3" fill="#1d4ed8"/>
+<circle cx="608.1" cy="134.8" r="3" fill="#1d4ed8"/>
+<circle cx="622.6" cy="146.9" r="3" fill="#1d4ed8"/>
+<circle cx="637.2" cy="133.3" r="3" fill="#1d4ed8"/>
+<circle cx="651.7" cy="134.0" r="3" fill="#1d4ed8"/>
+<circle cx="666.2" cy="143.1" r="3" fill="#1d4ed8"/>
+<circle cx="680.8" cy="140.8" r="3" fill="#1d4ed8"/>
+<circle cx="695.3" cy="159.0" r="3" fill="#1d4ed8"/>
+<circle cx="709.9" cy="168.8" r="3" fill="#1d4ed8"/>
+<circle cx="724.4" cy="147.6" r="3" fill="#1d4ed8"/>
+<polyline points="666.2,390.1 680.8,373.0 695.3,390.1 709.9,378.0" fill="none" stroke="#ea580c" stroke-width="2.5"/>
+<circle cx="666.2" cy="390.1" r="4" fill="#ea580c"/>
+<text x="666.2" y="382.1" font-size="10" fill="#ea580c" text-anchor="middle">18.2%</text>
+<circle cx="680.8" cy="373.0" r="4" fill="#ea580c"/>
+<text x="680.8" y="365.0" font-size="10" fill="#ea580c" text-anchor="middle">21.0%</text>
+<circle cx="695.3" cy="390.1" r="4" fill="#ea580c"/>
+<text x="695.3" y="382.1" font-size="10" fill="#ea580c" text-anchor="middle">18.2%</text>
+<circle cx="709.9" cy="378.0" r="4" fill="#ea580c"/>
+<text x="709.9" y="370.0" font-size="10" fill="#ea580c" text-anchor="middle">20.2%</text>
+<line x1="70" y1="100.0" x2="750" y2="100.0" stroke="#16a34a" stroke-width="1.2" stroke-dasharray="3,3"/>
+<line x1="70" y1="146.1" x2="750" y2="146.1" stroke="#9333ea" stroke-width="1.2" stroke-dasharray="3,3"/>
 <line x1="758" y1="54" x2="774" y2="54" stroke="#1d4ed8" stroke-width="2"/>
-<text x="778" y="57" font-size="9" fill="#334155">BaiZe-2B Avg（llama.cpp 修复后）</text>
-<line x1="758" y1="70" x2="774" y2="70" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3,3"/>
-<text x="778" y="73" font-size="9" fill="#334155">拟合外推（power, R²=0.466)</text>
-<circle cx="766" cy="86" r="3.5" fill="#ea580c"/>
-<text x="778" y="89" font-size="9" fill="#334155">Xmodel-2 s1 (1.2B)</text>
-<line x1="758" y1="102" x2="774" y2="102" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="3,3"/>
-<text x="778" y="105" font-size="9" fill="#334155">P-6 起点 (44.0%)</text>
-<line x1="758" y1="118" x2="774" y2="118" stroke="#9333ea" stroke-width="1.5" stroke-dasharray="3,3"/>
-<text x="778" y="121" font-size="9" fill="#334155">Phi-1.5 (50%)</text>
-<line x1="758" y1="134" x2="774" y2="134" stroke="#94a3b8" stroke-width="2"/>
-<text x="778" y="137" font-size="9" fill="#334155">逐集细线</text>
+<text x="778" y="57" font-size="9" fill="#334155">L1 Avg（常识推理 8 集）</text>
+<line x1="758" y1="70" x2="774" y2="70" stroke="#ea580c" stroke-width="2"/>
+<text x="778" y="73" font-size="9" fill="#334155">L2 Avg（复杂推理 6 集）</text>
+<line x1="758" y1="86" x2="774" y2="86" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="3,3"/>
+<text x="778" y="89" font-size="9" fill="#334155">MiniCPM5-2B L1</text>
+<line x1="758" y1="102" x2="774" y2="102" stroke="#9333ea" stroke-width="1.5" stroke-dasharray="3,3"/>
+<text x="778" y="105" font-size="9" fill="#334155">MiniCPM5-2B L2</text>
 </svg></div>
-<p class='small' style='text-align:center'>图1：8 集 Avg acc vs 训练步数（对数轴）。蓝粗线=BaiZe-2B Avg，灰细线=逐集，橙点=Xmodel-2 s1，绿/紫虚线=P-6/Phi-1.5 参照，红虚线=拟合外推，红点=700k 预测。</p>
+<p class='small' style='text-align:center'>图1：L1 Avg（8 集常识推理，蓝）与 L2 Avg（6 集复杂推理，橙）随训练步数变化（线性轴）。L2 仅 410k–440k 四个整万检查点有评测。</p>
 </div>
-<div class='card'><h2>⑤ 700k 步（≈2.94T token）常识推理水平预测</h2>
-<p>对 68 个完成点（iter 10000, 20000, 30000, 40000, 50000, 60000, 70000, 80000, 90000, 100000, 110000, 120000, 130000, 140000, 150000, 160000, 170000, 180000, 190000, 200000, 210000, 220000, 230000, 240000, 250000, 260000, 270000, 272000, 274000, 276000, 278000, 280000, 282000, 284000, 286000, 288000, 290000, 292000, 294000, 296000, 298000, 300000, 302000, 304000, 306000, 308000, 310000, 312000, 314000, 316000, 318000, 320000, 322000, 324000, 326000, 328000, 330000, 340000, 350000, 360000, 370000, 380000, 390000, 400000, 410000, 420000, 430000, 440000）的 8 集 Avg 做两种拟合，取 R² 更高者为预测：</p>
-<table><tr><th>拟合形式</th><th>公式</th><th>R²</th><th>RMSE</th><th>700k 预测 Avg</th></tr>
-<tr><td>log</td><td><code>acc = 0.3652 + 0.0395·log10(step)</code></td><td>0.4319</td><td>0.0147</td><td class='avg'>59.63%</td></tr>
-<tr><td>power ★</td><td><code>acc = 0.6045 - -5.2499·step^{-0.430}</code></td><td>0.4661</td><td>0.0652</td><td class='avg'>62.06%</td></tr>
+<div class='card'><h2>③ L1+L2 能力表格</h2>
+<table><tr><th>iter</th>
+<th colspan='8' class='l1h'>L1 · 常识推理 8 集</th>
+<th class='l1h'>L1 Avg</th>
+<th colspan='6' class='l2h'>L2 · 复杂推理 6 集</th>
+<th class='l2h'>L2 Avg</th></tr>
+<tr><th></th>
+<th>ARC-C</th>
+<th>ARC-E</th>
+<th>BoolQ</th>
+<th>HellaSwag</th>
+<th>OpenBookQA</th>
+<th>PIQA</th>
+<th>SciQ</th>
+<th>Winogrande</th>
+<th class='avg'></th>
+<th>GSM8K</th>
+<th>MATH</th>
+<th>HumanEval</th>
+<th>MBPP</th>
+<th>BBH</th>
+<th>MMLU</th>
+<th class='avg'></th></tr>
+<tr><td><strong>iter_410000</strong></td>
+<td>41.0</td>
+<td>66.0</td>
+<td>53.0</td>
+<td>55.0</td>
+<td>41.0</td>
+<td>75.0</td>
+<td>88.0</td>
+<td>53.0</td>
+<td class='avg'>59.00</td>
+<td>8.0</td>
+<td>4.0</td>
+<td>18.0</td>
+<td>0.0</td>
+<td>57.0</td>
+<td>22.0</td>
+<td class='avg'>18.17</td></tr>
+<tr><td><strong>iter_420000</strong></td>
+<td>36.0</td>
+<td>63.0</td>
+<td>63.0</td>
+<td>53.0</td>
+<td>38.0</td>
+<td>74.0</td>
+<td>87.0</td>
+<td>61.0</td>
+<td class='avg'>59.38</td>
+<td>4.0</td>
+<td>4.0</td>
+<td>24.0</td>
+<td>2.0</td>
+<td>64.0</td>
+<td>28.0</td>
+<td class='avg'>21.00</td></tr>
+<tr><td><strong>iter_430000</strong></td>
+<td>32.0</td>
+<td>60.0</td>
+<td>58.0</td>
+<td>52.0</td>
+<td>37.0</td>
+<td>75.0</td>
+<td>80.0</td>
+<td>57.0</td>
+<td class='avg'>56.38</td>
+<td>1.0</td>
+<td>5.0</td>
+<td>21.0</td>
+<td>0.0</td>
+<td>60.0</td>
+<td>22.0</td>
+<td class='avg'>18.17</td></tr>
+<tr><td><strong>iter_440000</strong></td>
+<td>31.0</td>
+<td>56.0</td>
+<td>45.0</td>
+<td>52.0</td>
+<td>37.0</td>
+<td>76.0</td>
+<td>80.0</td>
+<td>61.0</td>
+<td class='avg'>54.75</td>
+<td>1.0</td>
+<td>3.0</td>
+<td>29.0</td>
+<td>2.0</td>
+<td>67.0</td>
+<td>19.0</td>
+<td class='avg'>20.17</td></tr>
 </table>
-<div class='note'><strong>预测结论</strong>：取 power 拟合 （R²=0.466），700k 步（≈2.94T token）时 8 集常识推理 Avg 预测为 <strong>62.06%</strong>。公式：<code>acc = 0.6045 - -5.2499·step^{-0.430}</code>。</div>
-<div class='warn'><strong>⚠️ 外推不确定度（务必明示）</strong>：<ul><li>拟合仅基于 <strong>68 个点</strong>，覆盖 iter 10000–440000，700k 距最末点 <strong>1× 外推</strong>，误差可能很大。</li><li>两种拟合（对数=无上界单调增；幂律=逼近渐近上界 a）假设不同，二者 700k 预测值的差距即体现模型选择的不确定度。</li><li>RMSE ≈ 0.0652（6.52 pp）为拟合段内残差，<strong>外推误差通常远大于此</strong>。</li><li>每任务 <code>limit=100</code>（样本量小，逐集 ±4.5%），Avg 本身带统计噪声。</li><li>结论应理解为<strong>量级估计</strong>，非精确预测；需更多检查点（如 200k/500k）收窄区间。</li></ul></div>
+<p class='small'>注：L1 取 harness-standard 口径（ARC-C/E/HellaSwag/OBQA/PIQA/SciQ 取 acc_norm，BoolQ/Winogrande 取 acc）；L2 取 acc。均为 <code>limit=100</code>。L1 有 68 个检查点（10k–440k），本表仅列出与 L2 对齐的整万检查点。</p>
 </div>
-<div class='card'><h2>⑥ llama.cpp vs HF（PyTorch CPU）后端对比</h2><ul>
-<li><strong>HF 侧（PyTorch CPU float32）</strong>：iter_20000 / 40000 / 50000 因 Mamba2 SSM 数值不稳定（≥17 token 序列 logits 全 NaN）→ sciq=0.0 退化，仅 iter_10000（Avg 50.0%）/ iter_30000（Avg 50.25%）有效。</li>
-<li><strong>llama.cpp 侧（C++ SSM scan，修复后）</strong>：1-token logits 与 HF 对齐 （Δmax=0.006），sciq/piqa limit=100 复判 Δ≤1pp；C++ SSM 数值稳定，<strong>全部 68 个 ckpt 可正常出分</strong>。</li>
-<li><strong>结论</strong>：本报告（llama.cpp）给出真实的 68 点能力曲线，克服了 HF CPU 侧的 NaN 退化问题；NaN 为 PyTorch reference 实现的数值问题，非 ckpt 权重问题（逐张量扫描 ckpt 全无 NaN/Inf）。</li>
-</ul></div>
-<div class='card'><h2>⑦ 诚实条款与限制</h2><ul>
-<li>本评测为<strong>纯 CPU</strong>，llama.cpp 后端，<code>limit=100</code>，样本量较小，逐集 acc_stderr ≈ ±4.5%，<strong>Avg 趋势比单集绝对值更可信</strong>。</li>
-<li><strong>评测密度变更</strong>：≤328k 为历史 2k 密度（每 2k 步一个点，共 56 点）；≥330k 起为 10k 密度（每 1 万步一个点）。曲线密度在 330k 处发生变化，解读趋势时请注意此密度切换。</li>
-<li>700k 预测为<strong>外推</strong>，仅基于 68 点，<strong>误差大，仅作量级估计</strong>（见 §⑤ 不确定度）。</li>
-<li>Xmodel-2 / Phi-1.5 参照线为公开报告值，评测口径可能与我方不完全一致，仅作量级参照。</li>
-<li>S1 训练于 2026-11-02 19:51 从 ckpt 58000 resume，iter_10000–50000 均为 <strong>resume 前</strong>保存的检查点，不受 resume 影响；iter_60000+ 为 resume 后检查点。</li>
-<li>全程 <code>CUDA_VISIBLE_DEVICES=""</code>，未碰 GPU/S1，CPU load ≪80%。</li>
-</ul></div>
-<div class='foot'>报告生成器：<code>run/gen_llamacpp_scaling_report.py</code>（幂等，可随评测进度反复刷新）　|　数据源：<code>nemo_experiments/baize2b/lm_eval_results/gguf_iter_*_fixed_8set/</code>　|　2026-12-10 13:18:49</div>
+<div class='foot'>报告生成器：<code>run/gen_llamacpp_scaling_report.py</code>（幂等，可随评测进度反复刷新）　|　L1 数据源：<code>gguf_iter_*_fixed_8set/results.json</code>　|　L2 数据源：<code>hf_iter_*_l2/l2_summary.json</code>　|　2026-12-11 11:34:02</div>
 </body></html>
