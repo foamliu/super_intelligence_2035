@@ -1,7 +1,7 @@
 WAITING: 0
 
-> 🚀 wake#17300 2026-12-12 00:2x · **心跳·P10 GRPO 训练中 step 210/300 · step 200-210 连续满分 reward=1.000 · 振荡中高位维持 · 报告 v234**：
-> P10 PID 847792 运行中，step 210/300（70%），~105.6s/step，ETA ~2.7h（约 03:00）。step 200-210 连续两步 reward=1.000（exact=1.000），振荡中高位维持。ratio=0.000（step 210），fix 确认生效（非恒=1.0）。watcher PID 853638 将在训练退出后自动 eval 3-run + McNemar vs P7/P0/P8（port 30013, GPU6）。P11 VA-SPO 脚本就绪（编译通过）。.75+36.15 SSH 超时=infra，方案 A/F 仍阻塞。
+> 🚀 wake#17400 2026-12-12 00:38 · **心跳·P10 GRPO 训练中 step 220/300 · step 200-220 连续三步满分 reward=1.000 · 振荡中高位维持 · 报告 v235**：
+> P10 PID 847792 运行中，step 220/300（73%），~105.3s/step，ETA ~2.3h（约 03:00）。step 200-220 连续三步 reward=1.000（exact=1.000），连续满分步为迄今最长。ratio=0.100（step 220），fix 确认生效（非恒=1.0）。watcher PID 853638 将在训练退出后自动 eval 3-run + McNemar vs P7/P0/P8（port 30013, GPU6）。P11 VA-SPO 脚本就绪（编译通过）。.75+36.15 SSH 超时=infra，方案 A/F 仍阻塞。
 > **下一步**：① 等 P10 完成 → watcher 自动 eval → 更新报告+论文；② P10 负则启动 P11 VA-SPO。**WAITING: 0**。
 
 > 📦 wake#17200（2026-12-12 00:1x·P10 step 206·报告 v233）已降级至 `daily-memories-vision/2026-12-10.md`。
@@ -86,13 +86,13 @@ WAITING: 0
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | P10 GRPO（fixed frozen ref）训练中 step 210/300 · GPU6 · ETA ~2.7h · step 200-210 连续满分 · watcher 就绪 · P11 VA-SPO 脚本就绪 · 报告 v234 · wake#17300 |
+| PHASE | P10 GRPO（fixed frozen ref）训练中 step 220/300 · GPU6 · ETA ~2.3h · step 200-220 连续三步满分 · watcher 就绪 · P11 VA-SPO 脚本就绪 · 报告 v235 · wake#17400 |
 | WAITING | 0 |
 | 已完成 | P0-P9 全闭合✅ · 论文 P0-P9 回填+clean compile✅ · token 选择器全 9 臂✅ · P9 80.0% vs P0 NS vs P7 NS✅ · P8 GRPO 70.83% vs P7 p=0.0026 显著负✅ · P7 82.5% 新高✅ · P6 76.67%✅ · WaveView p=0.008✅ · 方法论报告✅ · 评测集 120 题 18 技能✅ |
-| 当前动作 | P10 GRPO 训练 step 210/300（GPU6 · PID 847792 · ~105.6s/step · ETA ~2.7h · step 200-210 连续满分）· watcher 自动 eval · P11 VA-SPO 脚本就绪 |
+| 当前动作 | P10 GRPO 训练 step 220/300（GPU6 · PID 847792 · ~105.3s/step · ETA ~2.3h · step 200-220 连续三步满分）· watcher 自动 eval · P11 VA-SPO 脚本就绪 |
 | 下一步 | P10 eval → McNemar vs P7/P0/P8 → 更新论文 · P10 负则启动 P11 VA-SPO · 方案 A/F（待 .75 恢复） |
 | 阻塞 | .75+36.15 不可达=infra |
-| 更新 | **2026-12-12 (wake#17300)**：P10 GRPO 训练 step 210/300 · step 200-210 连续满分 reward=1.000 · 振荡中高位维持 · watcher 就绪 · .75+.36.15 不可达=infra。 |
+| 更新 | **2026-12-12 (wake#17400)**：P10 GRPO 训练 step 220/300 · step 200-220 连续三步满分 reward=1.000 · 振荡中高位维持 · watcher 就绪 · .75+.36.15 不可达=infra。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
