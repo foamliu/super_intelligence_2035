@@ -5,8 +5,8 @@ Per 2026-12-11 user order: 10 臂 → 6 臂（去掉 compaction 维度）。
 6 arms = zhulong (policy x thinking 2×2=4) + cline-patched 基线 + qiming 基线。
 
 Output:
-  - run/reports/report_harness_6way_doubao_pro_500_zh.html
-  - run/harness/reports/ablation_6way_doubao_pro_500_summary.json
+  - run/reports/report_harness_6way_doubao_pro_500_1211_doubao6x500_zh.html
+  - run/harness/reports/ablation_6way_doubao_pro_500_1211_doubao6x500_summary.json
 
 Columns per arm: n / resolved / Pass@1 / ERROR / ABSENT / 空patch(infra) / token
 Token dedup: key=(arm, instance_id), take last record by mtime.
@@ -19,12 +19,12 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 SVF  = os.path.join(BASE, "swebench_verified_full")
 EVAL_DIR  = os.path.join(SVF, "reports")
 OUT_HTML  = os.path.join(BASE, "..", "reports",
-                         "report_harness_6way_doubao_pro_500_zh.html")
-OUT_JSON  = os.path.join(BASE, "reports", "ablation_6way_doubao_pro_500_summary.json")
+                         "report_harness_6way_doubao_pro_500_1211_doubao6x500_zh.html")
+OUT_JSON  = os.path.join(BASE, "reports", "ablation_6way_doubao_pro_500_1211_doubao6x500_summary.json")
 
 MODEL = "doubao-seed-2.0-pro-cloud"
 DENOM = 500
-RUN_TAG = "doubao6x500"
+RUN_TAG = "1211_doubao6x500"
 N_ARMS = 6
 
 CONFIGS = [
@@ -34,7 +34,7 @@ CONFIGS = [
     {"arm": 3, "harness": "zhulong", "policy": "policy", "thinking": "medium"},
     {"arm": 4, "harness": "cline-patched", "policy": "none", "thinking": "medium"},
     {"arm": 5, "harness": "qiming", "policy": "none", "thinking": "none",
-     "pred_dir": "predictions_ablate_arm5_doubao6x500"},
+     "pred_dir": "predictions_ablate_arm5_1211_doubao6x500"},
 ]
 
 IDS_FILE = os.path.join(SVF, "verified_500_ids.txt")
@@ -567,10 +567,10 @@ tok/解题 = total_tokens / resolved 数。Mean/Median = 每 case token 均值/�
 <h2>归档信息</h2>
 {archive_html}
 <div class="note"><p>本次 6×500 评测（{RUN_TAG}）的 agent 交互轨迹 / session / audit log 一律落 NFS 持久盘（用户令 2026-12-11）：<br>
-• <strong>cline/zhulong session data</strong>：<code>/nas_inference/app.e0031982/harness_traces/cline_data_ablate_&lt;id&gt;_doubao6x500/</code><br>
-• <strong>qiming（arm5）session</strong>：<code>/nas_inference/app.e0031982/harness_traces/qiming_arm5_sessions_doubao6x500/</code>（按 run_tag 隔离）<br>
+• <strong>cline/zhulong session data</strong>：<code>/nas_inference/app.e0031982/harness_traces/cline_data_ablate_&lt;id&gt;_1211_doubao6x500/</code><br>
+• <strong>qiming（arm5）session</strong>：<code>/nas_inference/app.e0031982/harness_traces/qiming_arm5_sessions_1211_doubao6x500/</code>（按 run_tag 隔离）<br>
 • <strong>policy audit</strong>：<code>/tmp/zhulong_policy_*/policy_audit.ndjson</code>（arm2/3）、<code>/tmp/cline_policy_*/policy_audit.ndjson</code>（arm4 应为空）<br>
-• <strong>git workdir</strong>（可 re-clone，非留档）：<code>/dev/shm/harness_verified_full_ablate_&lt;id&gt;_doubao6x500/workdirs/</code><br>
+• <strong>git workdir</strong>（可 re-clone，非留档）：<code>/dev/shm/harness_verified_full_ablate_&lt;id&gt;_1211_doubao6x500/workdirs/</code><br>
 如需评测轨迹或 audit log 进行深入分析，请联系 Paul Liu。</p></div>
 
 </body></html>"""

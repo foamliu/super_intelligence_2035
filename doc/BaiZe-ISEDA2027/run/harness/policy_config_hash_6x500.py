@@ -14,7 +14,7 @@ config hash = SHA256(harness + policy_env + thinking + model + 清单 sha256)
 import json, os, sys, hashlib, datetime
 
 MODEL = "doubao-seed-2.0-pro-cloud"
-RUN_TAG = "doubao6x500"
+RUN_TAG = "1211_doubao6x500"
 HERE = os.path.dirname(os.path.abspath(__file__))
 SVF = os.path.join(HERE, "swebench_verified_full")
 IDS_FILE = os.path.join(SVF, "verified_500_ids.txt")

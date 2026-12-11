@@ -17,7 +17,7 @@ LOG="$LOGDIR/eval_doubao_6x500.log"
 mkdir -p "$LOGDIR"
 
 MODEL_SUFFIX="doubao-seed-2.0-pro-cloud"
-RUN_TAG="doubao6x500"
+RUN_TAG="1211_doubao6x500"
 IDS_FILE="$HERE/verified_500_ids.txt"
 EVAL_MAX_WORKERS="${EVAL_MAX_WORKERS:-8}"
 
@@ -67,7 +67,7 @@ echo "=== eval_doubao_6x500 START $(date '+%F %T') ===" | tee -a "$LOG"
 
 # ── 防再犯机制④+⑤ (2026-12-10 用户令): eval 前 preflight + config hash 校验 ──
 PFC="$HARNESS_DIR/preflight_policy_check.sh"
-CONFIG_HASH_MANIFEST="$HARNESS_DIR/reports/config_hash_doubao6x500.json"
+CONFIG_HASH_MANIFEST="$HARNESS_DIR/reports/config_hash_1211_doubao6x500.json"
 echo "[$(date '+%T')] preflight policy check (arm2/3 policy / arm4 no-policy)..." | tee -a "$LOG"
 PF_FAIL=0
 for id in 2 3; do

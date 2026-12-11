@@ -18,7 +18,7 @@ mkdir -p "$LOGDIR"
 DOUBAO_MODEL="doubao-seed-2.0-pro-cloud"
 DOUBAO_UPSTREAM="http://agi-gateway.cxmt.com/cloud"
 GW_PROXY_PY="/nas_train/app.e0031982/harness_work/gw_proxy.py"
-RUN_TAG="doubao6x500"
+RUN_TAG="1211_doubao6x500"
 CANARY_IDS="$VF_DIR/canary_500_1id.txt"
 
 DOUBAO_KEY=$(python3 -c "

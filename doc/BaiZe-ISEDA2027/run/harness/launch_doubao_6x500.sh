@@ -60,7 +60,7 @@ CONFIGS=(
 )
 
 IDS_FILE="$VF_DIR/verified_500_ids.txt"
-RUN_TAG="doubao6x500"
+RUN_TAG="1211_doubao6x500"
 
 export HARNESS_MODEL="$DOUBAO_MODEL"
 export MODEL_SUFFIX="$DOUBAO_MODEL"
@@ -323,7 +323,7 @@ echo "Stop: bash $0 stop"
 echo "Logs: $LOGDIR/"
 
 # ── 防再犯机制⑤ config hash 绑定（2026-12-10 用户令）──
-CONFIG_HASH_MANIFEST="$HERE/reports/config_hash_doubao6x500.json"
+CONFIG_HASH_MANIFEST="$HERE/reports/config_hash_1211_doubao6x500.json"
 mkdir -p "$HERE/reports"
 python3 "$HERE/policy_config_hash_6x500.py" --write "$CONFIG_HASH_MANIFEST" >> "$LOGDIR/config_hash.log" 2>&1
 echo "config hash manifest -> $CONFIG_HASH_MANIFEST"
