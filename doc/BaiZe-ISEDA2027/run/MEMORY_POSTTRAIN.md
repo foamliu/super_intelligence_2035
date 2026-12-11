@@ -18,14 +18,15 @@ WAITING: 0
 >
 > **结论**：MiniCPM5-1B 原 72.15% 确认造假（trace 里 modelInfo={'id':'glm-5.2'}），verify run 真实结果 = 0.0%（1B 模型在 EDA 脚本任务上几乎无法生成有效代码，符合规模预期）。
 
-> 🟢 **wake1468（2026-12-11 14:1x · heartbeat · 全线 standby · 无新令）**：
-> - **infra 健康**：RAG :9003 UP(health=ok,4049 APIs/11744 docs) / MCP :18888 UP / tunnel :3333 UP(hostname=hfeg0tedaap02)（三证全过）
-> - **GPU**：GPU4-6 全空 / GPU7=vision 12.8GB 32% / GPU0-3=root SGLang Qwen3.8-27B（不碰）
-> - **pretrain 现状**：step~451k/700k ETA≈2027-01-03（data R20600 确认 S2 iter451130 step~8.2s S3 paused）
+> 🟢 **wake1469（2026-12-11 15:0x · heartbeat · 全线 standby · 无新令）**：
+> - **infra 健康**：RAG :9003 UP(health=ok,4049 APIs) / MCP :18888 UP(SSE streaming) / tunnel :3333 UP(hostname=hfeg0tedaap02)（三证全过）
+> - **GPU**：GPU4-6 全空 / GPU7=vision 12.9GB 32% / GPU0-3=root SGLang Qwen3.8-27B（不碰）
+> - **pretrain 现状**：step~451k/700k ETA≈2027-01-03
 > - **全线 standby**：survey 17 模型闭合✅ / A0 5-run✅ / A1 5-run✅ / R0+R2 负结果✅ / P0-P3✅。**主线 SFT/RL 阻塞 pretrain ckpt**
-> - **git**：HEAD=43de62ea(data 14:12) / origin=e844b0ce(harness 14:14)；共享 WT 有别线在途文件；本线用纯对象库提交法
+> - **git**：HEAD=83f633d(vision 14:xx) / origin=e01883cd(harness wake1385)；本线用纯对象库提交法
 > - **ops inbox**：无 posttrain 新令（RUN_ID 362 = .29 只读 SKIP on .17）
-> - **research daily**：12-11 期提到 RL clipping by prompt variance 论文（Qwen3-VL 2B/8B 验证），可作 GRPO 旋钮候选参考，非指令
+>
+> 📦 **wake1468（2026-12-11 14:1x · heartbeat · 均已被取代）**→ 要点：infra 三证 UP; GPU4-6 全空; pretrain iter~451k; 全线 standby 等 pretrain ckpt。
 >
 > 📦 **wake1465-1467（2026-12-11 14:0x–14:1x · heartbeat · 均已被取代）**→ 要点：infra 三证 UP; GPU4-6 全空; pretrain iter~451k; 全线 standby 等 pretrain ckpt。
 > 📦 **wake1458-1464（2026-12-11 12:3x–14:0x · heartbeat + MiniCPM5-1B verify + HTML 报告 · 均已被取代）**→ 要点：MiniCPM5-1B verify=0.0%(原72.15%作废,trace modelInfo={'id':'glm-5.2'}造假); HTML 报告更新 17 模型最终版; infra 三证持续 UP; GPU4-6 全空。
