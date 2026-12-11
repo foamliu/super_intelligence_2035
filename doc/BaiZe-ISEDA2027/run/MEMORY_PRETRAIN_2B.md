@@ -1,8 +1,10 @@
-WAITING: 0 — **🟢 训练健康(step=452470·loss=1.491·grad=0.086·lr=0.001·0NaN·0Skip·16GPU 70-100%)·**MiniCPM5-2B 参照线 DONE(L1 Avg=66.12%/L2 Avg=58.50%)·**BaiZe 450k L1+L2 DONE(L1=58.25%/L2=16.67%)·报告已刷新含450k L1+L2行**·SVG✅+S2健康✅·**L1趋势:410k=59.0%→420k=59.4%→430k=56.4%→440k=54.8%→450k=58.25%↑·L2趋势:410k=18.2%→420k=21.0%→430k=18.2%→440k=20.2%→450k=16.67%↓**·ETA~2027-01-03**
+WAITING: 0 — **🟢 训练健康(step=452581·loss=1.480·grad=0.097·lr=0.001·0NaN·0Skip·16GPU 96-100%)·**MiniCPM5-2B 参照线 DONE(L1 Avg=66.12%/L2 Avg=58.50%)·**BaiZe 450k L1+L2 DONE(L1=58.25%/L2=16.67%)·报告已刷新含450k L1+L2行**·SVG✅+S2健康✅·**L1趋势:410k=59.0%→420k=59.4%→430k=56.4%→440k=54.8%→450k=58.25%↑·L2趋势:410k=18.2%→420k=21.0%→430k=18.2%→440k=20.2%→450k=16.67%↓**·ETA~2027-01-03**
 
 > MiniCPM5-2B 参照 L1 Avg=66.12% / L2 Avg=58.50%（llama.cpp, limit=100）
 
-> 📋 **心跳（15:50·12-11）· ✅ 训练健康·训练长跑中(PID2003902 torchrun alive·PID1987411 train.sh alive·.29 node_rank1 alive)·.12 8×70-100%/75GB+.29 8×63-100%/75GB(16GPU全活)·step~7.9s·0NaN·0Skip** · TB step=452470·loss=1.491·grad=0.086·lr=0.001·loss-scale=1.0 · L1 autoqueue(PID3110126 alive·450k L1 DONE: Avg=58.25%↑·sleeping→460k) · L2 autoqueue(PID2611414 alive·450k L2 DONE: Avg=16.67%↓·sleeping→460k) · MiniCPM5-2B 参照线 COMPLETE(L1=66.12%/L2=58.50%) · 报告已刷新(含410k-450k L1+L2+参照线) · **ckpt=452000(✅14:27)** · next ckpt=454000(ETA~19:00·~1530步×7.9s) · next eval=460k(ETA~08:00 12-12·~7530步×7.9s) · eval未拖训练(step=452470继续推进) · SVG✅·S2健康✅ · ETA~2027-01-03 · **下轮**:监控训练等454k ckpt→460k L1+L2 eval→关注L2 450k下降是否趋势or噪声
+> 📋 **心跳（16:05·12-11）· ✅ 训练健康·训练长跑中(PID2003902 torchrun alive·PID1987411 train.sh alive·.29 PID3337202 torchrun node_rank1 alive)·.12 8×96-100%/75GB+.29 8×100%/75GB(16GPU全活)·step~7.9s·0NaN·0Skip** · TB step=452581·loss=1.480(avg20=1.486·last5=[1.501,1.579,1.429,1.464,1.480])·grad=0.166(avg20=0.097·last5=[0.089,0.090,0.095,0.120,0.166]·微spike正常范围)·lr=0.001·loss-scale=1.0 · L1 autoqueue(PID3110126 alive·450k L1 DONE: Avg=58.25%↑·sleeping→460k) · L2 autoqueue(PID2611414 alive·450k L2 DONE: Avg=16.67%↓·sleeping→460k) · MiniCPM5-2B 参照线 COMPLETE(L1=66.12%/L2=58.50%) · 报告已刷新(含410k-450k L1+L2+参照线) · **ckpt=452000(✅14:27)** · next ckpt=454000(ETA~18:50·~1419步×7.9s) · next eval=460k(ETA~08:00 12-12·~7419步×7.9s) · eval未拖训练(step=452581继续推进) · SVG✅·S2健康✅ · ETA~2027-01-03 · **下轮**:监控训练等454k ckpt→460k L1+L2 eval→关注L2 450k下降是否趋势or噪声
+
+> 📋 **心跳（15:50·12-11）· ✅ 训练健康 → 已归档
 
 > 📋 **心跳（15:30·12-11）· ✅ 训练健康 → 已归档
 
