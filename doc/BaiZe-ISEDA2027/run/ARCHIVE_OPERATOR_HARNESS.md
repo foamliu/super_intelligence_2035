@@ -5441,3 +5441,60 @@ P=http://172.19.92.25:13128
 - 只读复核：inbox 最新 RUN_ID 362（outbox 已 DONE）；任务书最新 = run_tag 带日期前缀（wake1418 已执行）。git fetch 后 HEAD==origin/main（无本线文件待提交；`m` 为 swebench 仓库 submodule 残留、`??` 均为别线/intern 残留）。无新令。
 - **6×500 predict（1211_doubao6x500）健康运行 ~130min**：done/500：arm0-5 = **49/30/97/136/114/24**（合计 **450/3000**；arm5=qiming，目录 `predictions_ablate_arm5_1211_doubao6x500`）。ERROR=0（`grep -rl '"status":"error"'`=0）。gw_proxy×6 UP（ss 9100-9105）。23 run_single + 4 run_qiming_predict 存活。arm1（无 policy zhulong medium，含 spawn_agent）最慢（30），与历史一致非 bug。
 - 无待办。WAITING:1（predict 运行中）。
+
+## 归档 2026-12-11 wake1442~1450 · 空闲巡检（无新令，6×500 predict 运行中）
+
+## wake1450 20:24 · 空闲巡检（无新令，6×500 predict 运行中）
+
+- 只读复核：inbox 最新 RUN_ID 362（outbox 已 DONE）；任务书最新 = run_tag 带日期前缀 + 10臂→6臂（均已执行）。git fetch+pull 后 HEAD==origin/main（`72a8fa9070` designflow shard D auto-commit，无本线文件待提交；`m` 为 swebench 仓库 submodule 残留、`??` 均为别线/intern 残留）。无新令。
+- **6×500 predict（1211_doubao6x500）健康运行 ~202min**：done/500：arm0-5 = **86/63/192/248/231/58**（合计 **878/3000**；arm5=qiming 目录 `predictions_ablate_arm5_1211_doubao6x500`，58 预测；arm0-4 目录为 `predictions_ablate_<i>_1211_doubao6x500` 无 "arm" 前缀，gen_report 已用 `pred_dir` 显式覆盖 arm5，命名一致无 bug）。ERROR=0（`grep -rl '"status":"error"'`=0）。429=0。predict×6 + run_single×~30 + run_qiming_predict×4 存活。arm1（无 policy zhulong medium，含 spawn_agent）仍最慢（63），与历史一致非 bug。
+- 无待办。WAITING:1（predict 运行中）。
+
+## wake1449 20:18 · 空闲巡检（无新令，6×500 predict 运行中）
+
+- 只读复核：inbox 最新 RUN_ID 362（outbox 已 DONE）；任务书最新 = run_tag 带日期前缀 + 10臂→6臂（均已执行）。git fetch+pull 后 HEAD==origin/main（`28ffdc5191` vision wake，无本线文件待提交；`m` 为 swebench 仓库 submodule 残留、`??` 均为别线/intern 残留）。无新令。
+- **6×500 predict（1211_doubao6x500）健康运行 ~196min**：done/500：arm0-5 = **84/62/184/241/220/55**（合计 **846/3000**；arm5=qiming 目录 `predictions_ablate_arm5_1211_doubao6x500`，55 预测）。ERROR=0（`grep -rl '"status":"error"'`=0）。429=0。predict×6 + run_single×25 + run_qiming_predict×4 存活。arm1（无 policy zhulong medium，含 spawn_agent）仍最慢（62），与历史一致非 bug。
+- 无待办。WAITING:1（predict 运行中）。
+
+## wake1448 20:16 · 空闲巡检（无新令，6×500 predict 运行中）
+
+- 只读复核：inbox 最新 RUN_ID 362（outbox 已 DONE）；任务书最新 = run_tag 带日期前缀 + 10臂→6臂（均已执行）。git fetch+pull 后 HEAD==origin/main（`7cfa75e0ba` designflow shard C auto-commit，无本线文件待提交；`m` 为 swebench 仓库 submodule 残留、`??` 均为别线/intern 残留）。无新令。
+- **6×500 predict（1211_doubao6x500）健康运行 ~194min**：done/500：arm0-5 = **84/62/180/232/214/52**（合计 **824/3000**；arm5=qiming 目录 `predictions_ablate_arm5_1211_doubao6x500`，52 预测）。ERROR=0（`grep -rl '"status":"error"'`=0）。429=0。gw_proxy×6 UP（ss 9100-9105）。run_single×23 + run_qiming_predict×4 + run_verified_full predict×6 存活。arm1（无 policy zhulong medium，含 spawn_agent）仍最慢（62），与历史一致非 bug。
+- 无待办。WAITING:1（predict 运行中）。
+
+## wake1447 20:11 · 空闲巡检（无新令，6×500 predict 运行中）
+
+- 只读复核：inbox 最新 RUN_ID 362（outbox 已 DONE）；任务书最新 = run_tag 带日期前缀 + 10臂→6臂（均已执行）。git fetch+pull 后 HEAD==origin/main（`bf32266550` vision heartbeat，无本线文件待提交；`m` 为 swebench 仓库 submodule 残留、`??` 均为别线/intern 残留）。无新令。
+- **6×500 predict（1211_doubao6x500）健康运行 ~189min**：done/500：arm0-5 = **83/58/172/227/208/51**（合计 **799/3000**；arm5=qiming 目录 `predictions_ablate_arm5_1211_doubao6x500`，51 预测）。ERROR=0（`grep -rl '"status":"error"'`=0）。429=0（`grep -rl '429'` 命中 10 文件均为 git hash `4297720a2`/token 计数 `4292` 等假阳性，无真实限流）。gw_proxy×7 UP（ss 9100-9105=6）。run_single×26 + run_qiming_predict×4 + run_verified_full predict×6 存活。arm1（无 policy zhulong medium，含 spawn_agent）仍最慢（58），与历史一致非 bug。
+- 无待办。WAITING:1（predict 运行中）。
+
+## wake1446 20:06 · 空闲巡检（无新令，6×500 predict 运行中）
+
+- 只读复核：inbox 最新 RUN_ID 362（outbox 已 DONE）；任务书最新 = run_tag 带日期前缀 + 10臂→6臂（均已执行）。git fetch 后 HEAD==origin/main（`76f5379b47` pretrain heartbeat，无本线文件待提交；`m` 为 swebench 仓库 submodule 残留、`??` 均为别线/intern 残留）。无新令。
+- **6×500 predict（1211_doubao6x500）健康运行 ~184min**：done/500：arm0-5 = **83/53/169/223/200/48**（合计 **776/3000**；arm5=qiming 目录 `predictions_ablate_arm5_1211_doubao6x500`，48 预测）。ERROR=0（`grep -rl '"status":"error"'`=0）。429=0。gw_proxy×8 UP。run_single×23 + run_qiming_predict×5 + run_verified_full predict×9 存活。arm1（无 policy zhulong medium，含 spawn_agent）仍最慢（53），与历史一致非 bug。
+- 无待办。WAITING:1（predict 运行中）。
+
+## wake1445 20:02 · 空闲巡检（无新令，6×500 predict 运行中）
+
+- 只读复核：inbox 最新 RUN_ID 362（outbox 已 DONE）；任务书最新 = run_tag 带日期前缀 + 10臂→6臂（均已执行）。git fetch 后 HEAD==origin/main（`42adc74592` zhulong heartbeat，无本线文件待提交；`m` 为 swebench 仓库 submodule 残留、`??` 均为别线/intern 残留）。无新令。
+- **6×500 predict（1211_doubao6x500）健康运行 ~180min**：done/500：arm0-5 = **78/53/164/215/192/46**（合计 **748/3000**；arm5=qiming 目录 `predictions_ablate_arm5_1211_doubao6x500`，46 预测）。ERROR=0（`grep -rl '"status":"error"'`=0）。429=0。gw_proxy×6 UP（ss 9100-9105）。run_single×24 + run_qiming_predict×4 + run_verified_full predict×6 存活。arm1（无 policy zhulong medium，含 spawn_agent）仍最慢（53），与历史一致非 bug。
+- 无待办。WAITING:1（predict 运行中）。
+
+## wake1444 19:59 · 空闲巡检（无新令，6×500 predict 运行中）
+
+- 只读复核：inbox 最新 RUN_ID 362（outbox 已 DONE）；任务书最新 = run_tag 带日期前缀 + 10臂→6臂（均已执行）。git fetch 后 HEAD==origin/main（`061d0dd5c4` pretrain heartbeat，无本线文件待提交；`m` 为 swebench 仓库 submodule 残留、`??` 均为别线/intern 残留）。无新令。
+- **6×500 predict（1211_doubao6x500）健康运行 ~177min**：done/500：arm0-5 = **72/53/159/210/179/45**（合计 **718/3000**；arm5=qiming 目录 `predictions_ablate_arm5_1211_doubao6x500`，45 预测）。ERROR=0（`grep -rl '"status":"error"'`=0）。429=0。gw_proxy×6 UP（ss 9100-9105）。run_single×24 + run_qiming_predict×4 + run_verified_full predict×6 存活。arm1（无 policy zhulong medium，含 spawn_agent）仍最慢（53），与历史一致非 bug。
+- 无待办。WAITING:1（predict 运行中）。
+
+## wake1443 19:55 · 空闲巡检（无新令，6×500 predict 运行中）
+
+- 只读复核：inbox 最新 RUN_ID 362（outbox 已 DONE）；任务书最新 = run_tag 带日期前缀 + 10臂→6臂（均已执行）。git fetch 后 HEAD==origin/main（`d9ea910796` pretrain heartbeat，无本线文件待提交；`m` 为 swebench 仓库 submodule 残留、`??` 均为别线/intern 残留）。无新令。
+- **6×500 predict（1211_doubao6x500）健康运行 ~173min**：done/500：arm0-5 = **69/52/155/203/173/44**（合计 **696/3000**；arm5=qiming 目录 `predictions_ablate_arm5_1211_doubao6x500`，44 预测）。ERROR=0（`grep -rl '"status":"error"'`=0）。429=0。gw_proxy×6 UP（ss 9100-9105）。run_single×25 + run_qiming_predict×4 + run_verified_full predict×6 存活。arm1（无 policy zhulong medium，含 spawn_agent）仍最慢（52），与历史一致非 bug。
+- 无待办。WAITING:1（predict 运行中）。
+
+## wake1442 19:51 · 空闲巡检（无新令，6×500 predict 运行中）
+
+- 只读复核：inbox 最新 RUN_ID 362（outbox 已 DONE）；任务书最新 = run_tag 带日期前缀 + 10臂→6臂（均已执行）。git fetch 后 HEAD==origin/main（`bf4707d8c0` vision heartbeat，无本线文件待提交；`m` 为 swebench 仓库 submodule 残留、`??` 均为别线/intern 残留）。无新令。
+- **6×500 predict（1211_doubao6x500）健康运行 ~169min**：done/500：arm0-5 = **67/49/149/194/164/43**（合计 **666/3000**；arm5=qiming 目录 `predictions_ablate_arm5_1211_doubao6x500`，43 预测）。ERROR=0（`grep -rl '"status":"error"'`=0）。429=0。gw_proxy×6 UP（ss 9100-9105）。run_single×25 + run_qiming_predict×4 + run_verified_full predict×8 存活。arm1（无 policy zhulong medium，含 spawn_agent）仍最慢（49），与历史一致非 bug。
+- 无待办。WAITING:1（predict 运行中）。
+
