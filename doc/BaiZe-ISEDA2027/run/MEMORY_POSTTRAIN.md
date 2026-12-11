@@ -5,26 +5,34 @@
 
 WAITING: 0
 
-> 🟡 **wake1538（2026-12-12 03:47 · heartbeat · killed stuck #3 eval · #4 nemotron codegen started · added timeout 600 to orch eval line · 🔴 sandbox .75 UNREACHABLE: Destination Host Unreachable）**：
-> - **infra 部分**：RAG :9003 UP(healthy,11744 docs) / MCP :18888 UP(404) / vLLM :8097 serving nemotron-3-nano-4b(PID 1290935, GPU4 38409MB) ✅ / tunnel SSH relay UP (localhost:3333 → 36.15 OK) / sandbox .75 UNREACHABLE
-> - **🔴 sandbox .75 status**：ping = "Destination Host Unreachable"（worse than before — host powered off or network down）. SSH port 22 unreachable. All sandbox ports closed. **Cannot restart services. eval 仍无法产出 pass/fail.**
-> - **GPU**：GPU0-3=root SGLang(Qwen3.8-27B TP4 ~44GB/卡) / GPU4=vLLM nemotron-3-nano-4b(38409MB) / GPU5 空 / GPU6=vision(4911MB) / GPU7 空
-> - **survey2 进展**：orch PID 866249 running. #3 eval was stuck(558s, 0 CPU, blocked on .75 I/O) → **killed manually** → orch saved #3 summary(N/A) → #4 started.
->   - **#1 Llama-3.2-3B** ✅ DONE — FATAL: no JSONL(hermes parser incompatible). infra_fail.
->   - **#2 MiniCPM5-1B** ✅ DONE — 158 entries,5 .py. eval fail(sandbox down). pass=N/A.
->   - **#3 MiniCPM5-2B** ✅ DONE — codegen OK(158 entries,103 .py). eval killed(stuck on .75). pass=N/A. batch=2026_1211_220615.
->   - **#4 nemotron-3-nano-4b** 🔄 CODEGEN RUNNING — V1 PASS, V2 PASS, V3 WARN(VRAM 38409MB, vLLM overhead). Started 03:52:57. Mamba2-Transformer hybrid, --trust-remote-code.
+> 🟡 **wake1539（2026-12-12 04:04 · sandbox .75 UP but services broken · orch #4 nemotron codegen running · restarted eda_fastmcp/main.py on .75:28000）**：
+> - **🔴 sandbox .75 status**: host UP (ping 0.3ms, SSH via :3333 OK, hostname=hfeg0tedaap02). BUT **sandbox services broken**:
+>   - Old workdirs `/proj/train/AI/workdir/t0002596*` **DO NOT EXIST** on .75 (/proj/ not mounted or wiped)
+>   - Expected sandbox ports 8664/8665/8653/8669: **NOTHING listening** — no sandbox server running
+>   - Old `eda_fastmcp/main.py` (PID 2778637, started Oct23) had stale env `PROXY_PORTS=8650,8651,8652,8654` (only 8652 was listening) → **killed** (kill -9)
+>   - Restarted `eda_fastmcp/main.py` on .75:28000 with correct env (PROXY_PORTS=8664,8665,8653,8669) — MCP server starts OK but **sandbox endpoints still not listening** (the sandbox HTTP servers on those ports are separate processes that need to be started separately, and the workdirs don't exist)
+>   - Ports that ARE listening on .75: 8652/8655/8661/8667/8668/18888/18656 — these are from **other users' processes** (app.e0023936 eda_aether_sandbox, app.t0002596 etc.), NOT our sandbox
+>   - Only port 8667 responds to POST /v1/run_code but with FileNotFoundError (workdir doesn't exist)
+>   - **MCP :18888 still working** (from `research_fastmcp/main.py` PID 167944, not from our eda_fastmcp)
+>   - **Tunnel UP**: .17 ports 8653/8657/8664/8665/8668/8669 → .75 (SSH PID 1238743)
+>   - **Conclusion: eval CANNOT work until sandbox services are restored on .75** (need: workdir creation + sandbox server startup). This is **infra failure**, not capability conclusion.
+> - **infra 部分**：RAG :9003 UP(healthy,11744 docs) / MCP :18888 UP(404, from research_fastmcp) / vLLM :8097 serving nemotron-3-nano-4b(PID 1290935, GPU4 38409MB) / tunnel SSH UP
+> - **GPU**：GPU0-3=root SGLang(Qwen3.8-27B TP4 ~44GB/卡) / GPU4=vLLM nemotron(38409MB) / GPU5 空 / GPU6=vision(4911MB) / GPU7 空
+> - **survey2 进展**：orch PID 866249 running. #4 nemotron codegen running (started 03:52:57, 24+ min, no JSONL yet, codegen log shows garbled output — hermes parser may be incompatible with Nemotron's Mamba2-Transformer output format).
+>   - **#1 Llama-3.2-3B** ✅ DONE — no JSONL(hermes parser incompatible). infra_fail.
+>   - **#2 MiniCPM5-1B** ✅ DONE — 158 entries,5 .py. eval fail(sandbox broken). pass=N/A.
+>   - **#3 MiniCPM5-2B** ✅ DONE — codegen OK(158 entries,103 .py). eval fail(sandbox broken). pass=N/A. batch=2026_1211_220615.
+>   - **#4 nemotron-3-nano-4b** 🔄 CODEGEN RUNNING — V1-V3 PASS. Started 03:52:57.
 >   - **#5-9 待跑**: granite-4.2-3b / lfm2.5-8b-a1b / lfm2.5-2.6b / gemma-4-e2b / qwen4-35b-a3b
-> - **🔴 orch eval timeout fix**: Added `timeout 600` to `run_eval.py` line in `baize_posttrain_survey2_full.sh` (line 439). Prevents future eval hangs when sandbox is unreachable. All eval will still fail (sandbox down) but won't block the pipeline.
+> - **Re-eval script ready**: `baize_posttrain_survey2_reeval.sh` — but will also fail until sandbox services restored.
 > - **12-09 order 7 models all complete ✅**: Qwen3.5-4B=33.54% / Qwen3.5-9B=46.20% / Gemma4-E2B=4.43% / Gemma4-E4B=34.18% / Phi-4-mini=0%(infra) / Granite4.2-8B=0%(infra) / Ministral3-8B=39.24%. survey1 (17 models, HTML report delivered)
 > - **GLM-5.2 reference done ✅**: rerun4=73.42%(116/158), user=83.3±3.1
-> - **Re-eval script ready**: `baize_posttrain_survey2_reeval.sh` — run after sandbox .75 recovers.
-> - **plan**: orch continues #4-9 codegen+eval(eval will timeout@600s, pass=N/A); .75 recovers 后 run re-eval script; **无法 SSH 到 .75, 只能等待**
+> - **plan**: orch continues #4-9 codegen+eval(eval will timeout@600s, pass=N/A); sandbox services need ops/user to restore workdirs + start sandbox servers on .75; after restoration run `baize_posttrain_survey2_reeval.sh`
 > - **pretrain**：iter~458k/700k, ETA≈2027-01-03
 > - **loop**：posttrain loop PID 495769 running
-> - **git**：behind origin/main(3d77f490b9), worktree commit needed (unmerged files from data/harness lines)
+> - **git**：behind origin/main, unmerged files from data/harness lines (MEMORY_DATA.md, MEMORY_HARNESS.md), worktree commit needed
 >
-> 📦 **wake1530-1537（2026-12-12 01:54-03:42 · heartbeat · superseded）**→ #3 codegen done, eval stuck on sandbox, killed in wake1538.
+> 📦 **wake1530-1538（2026-12-12 01:54-03:47 · heartbeat · superseded）**→ #3 codegen done, eval stuck on sandbox, killed in wake1538; sandbox .75 was UNREACHABLE (Destination Host Unreachable).
 
 > 📦 **wake1489-1502（2026-12-11 16:50-21:08 · heartbeat+survey2启动 · 均已被取代）**→ 要点：infra UP, survey1 闭合, survey2 启动, V1-V4 验证通过, git conflict resolved, all 9 weights confirmed.
 
