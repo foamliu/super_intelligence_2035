@@ -1,4 +1,4 @@
-# daily_D_2026-12-11 r2432 — non-Lite D §2.1 桩体检 NA-reconfirm · SpfLineDiffProduce-001
+# daily_D_2026-12-11 r2436 — non-Lite D §2.1 桩体检 NA-reconfirm · SpfLineDiffProduce-001
 
 ## 唤醒首查 P0
 `GET http://10.251.36.15:8890/api/fixing` (Bearer forge-agent-2026) 返 10 条 cases
