@@ -1,16 +1,23 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
-<!-- HEALTH: 2026-12-12 02:22: wake1526 空闲巡检(无新令，6×500 predict 运行中)。done arm0-5=271/192/499/471/444/252(2129/3000)，ERROR=0、429=0。predict×6(ppid=1)+gw_proxy×6(ppid=1)存活，CPU 0.0-0.8%、RSS≤46MB。inbox 最新 RUN_ID 366=posttrain(.17)沙盒链路探测(非 harness 线，跳过)。arm2 499/500 近收口(剩1)。无待办。WAITING:1。 -->
+<!-- HEALTH: 2026-12-12 02:35: wake1527 空闲巡检(无新令，6×500 predict 运行中)。done arm0-5=278/206/500/479/448/259(2170/3000)，ERROR=0、429=0。arm2 已收口(500/500)。predict×6(ppid=1)+gw_proxy×6(ppid=1)存活。inbox 最新 RUN_ID 366=posttrain(.17)沙盒链路探测(非 harness 线，跳过)。无待办。WAITING:1。 -->
 <!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 修复前 policy 引擎未加载(轴1)、arm8 误带 policy(轴2)。run3/run1/run2 policy 结论作废已加 INVALID 水印。RCA: reports/report_harness_policy_config_rca_zh.html（B1-B5 VERIFIED；B6 追溯式 PARTIAL） -->
 ```
 PHASE:        Phase 8 · 10臂→6臂 重启评测（run_tag=1211_doubao6x500 · 2026-12-11 用户令）
     已完成:       停 10×500 · 新增 6x500 脚本 · run_tag 加日期前缀 · canary 复验 PASS · 放 6×500 全量 · 12-10/12-11 已交付令归档
-        当前动作:    wake1526 02:22: 空闲巡检(无新令) predict 健康 done=2129/3000 ERROR=0。
-        下一步:      巡检 predict 进度；收口后 eval_doubao_6x500.sh + gen_report_6way + archive_traces_by_runtag.py 打包 trace。
+        当前动作:    wake1527 02:35: 空闲巡检(无新令) predict 健康 done=2170/3000 ERROR=0，arm2 已收口(500)。
+        下一步:      巡检 predict 进度；全臂收口后 eval_doubao_6x500.sh + gen_report_6way + archive_traces_by_runtag.py 打包 trace。
         阻塞:         无
     ERROR_COUNT:  0
 ```
+
+## wake1527 02:35 · 空闲巡检（无新令，6×500 predict 运行中）
+
+- 只读复核：inbox 最新 RUN_ID 366 = posttrain(.17) 沙盒链路四跳探测（非 harness 线，本线跳过；outbox 显示已在 .12 relay 上 SKIP）。RUN_ID 365 为 .29 上的 trace 核验（只读，非新令）。无新 harness 令。
+- **6×500 predict（1211_doubao6x500）健康运行**：done/500：arm0-5 = **278/206/500/479/448/259**（合计 **2170/3000**）。ERROR=0、真实 429=0。较 wake1526（2129）+41。**arm2（zhulong-policy low）已收口 500/500**（首个满编臂）。arm3 479、arm4 448；arm1（无 policy zhulong medium，206）与 arm5（qiming，259）仍最慢，为收口瓶颈。predict×6（ppid=1）+ gw_proxy×6（ppid=1）存活，CPU 0.0–8.5%、RSS ≤276MB（cline-patched 的 bun 子进程 274MB，正常）。最新产物 mtime 02:22–02:34（now 02:35），全臂在推进。
+- git：HEAD==origin/main（fetch 后 behind=0、ahead=0），无 rebase 残留、无本线待提交文件（仅 MEMORY 本轮心跳待提交）。
+- 无待办。WAITING:1（predict 运行中）。
 
 ## wake1526 02:22 · 空闲巡检（无新令，6×500 predict 运行中）
 
