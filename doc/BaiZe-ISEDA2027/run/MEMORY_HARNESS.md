@@ -1,16 +1,22 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
-<!-- HEALTH: 2026-12-11 09:33: trace 落盘迁出 /dev/shm→NFS 已完成并验证（用户令 2026-12-11）。QIMING_HOME_ROOT + DATA_DIRS → /nas_inference/app.e0031982/harness_traces/；qiming rmtree 已删；canary 实测 transcript/meta/session.log 落 NFS。gate=PARTIAL(B6) 不变。无在跑 predict/eval。⚠️ 并发 opencode 会话 PID 1310459 仍在跑，只读观察。WAITING:1=等用户令。 -->
+<!-- HEALTH: 2026-12-11 09:37: trace 落盘迁出 /dev/shm→NFS 已完成+commit+push（4efa62db58，HEAD==origin/main）。用户令 2026-12-11 全部 6 条交付：QIMING_HOME_ROOT+DATA_DIRS→/nas_inference/harness_traces/、rmtree 删、canary 验证、workdir 留 /dev/shm、harness 直写 NFS。gate=PARTIAL(B6) 不变。无在跑 predict/eval。并发 opencode 会话 PID 1310459 仍跑，只读。WAITING:1=等用户令。 -->
 <!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 修复前 policy 引擎未加载(轴1)、arm8 误带 policy(轴2)。run3/run1/run2 policy 结论作废已加 INVALID 水印。RCA: reports/report_harness_policy_config_rca_zh.html（B1-B5 VERIFIED；B6 追溯式 PARTIAL） -->
 ```
 PHASE:        Phase 5 · 10×100 全链路闭环 + trace 落盘迁 NFS（2026-12-11 用户令）
-已完成:       Step1 kill · Step2 policy fix · Step3 predict 1000/1000 · RCA · B1-B5全绿+B6 PARTIAL · eval 10臂收口 · 10way报告 · trace 迁 NFS（run_qiming_predict.py + run_verified_full.py）+ canary 验证
-当前动作:     wake1332 09:33: 执行用户令「trace 迁出 /dev/shm → /nas_inference」；改 2 脚本 + 删 rmtree + canary 验证通过，落盘证据，待 commit+push。
+已完成:       Step1 kill · Step2 policy fix · Step3 predict 1000/1000 · RCA · B1-B5全绿+B6 PARTIAL · eval 10臂收口 · 10way报告 · trace 迁 NFS（run_qiming_predict.py + run_verified_full.py）+ canary 验证 + commit+push(4efa62db58)
+当前动作:     wake1333 09:37: 复核「trace 迁 NFS」已 commit+push（HEAD==origin/main），无残留待办；ps 无 harness predict/eval 进程；inbox 无新令。
 下一步:       待用户下一令（B6 launch-time config hash 缺口仍供裁定）
 阻塞:         无
 ERROR_COUNT:  0
 ```
+
+## wake1333 09:37 · 复核确认（无新令）
+
+- 「trace 迁 NFS」已 commit+push：`4efa62db58`（含 task/MEMORY/run_qiming_predict.py/run_verified_full.py/evidence 5 文件），`git rev-parse HEAD origin/main` 一致（27a02664b9）。用户令 2026-12-11 全部 6 条交付闭合。
+- ps 无在跑 harness predict/eval/report 进程；inbox 无新令（最新 RUN_ID 328，outbox DONE 362）。git status 中仅 2 个 M（并发会话 1310459 的 report_qiming/10way html）为别线 in-flight，🚫 不 commit。
+- 无待办。WAITING:1（等用户令）。
 
 ## wake1332 09:33 · 用户令（2026-12-11）· trace 落盘迁出 /dev/shm → NFS 持久盘
 
