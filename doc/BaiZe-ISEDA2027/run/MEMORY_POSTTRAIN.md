@@ -5,22 +5,23 @@
 
 WAITING: 0
 
-> 🟡 **wake1517（2026-12-11 22:48 · heartbeat · survey2 orch on #3 minicpm5-2b codegen(19/158 .py) · V4 PASS · 🔴 sandbox .75 STILL DOWN · all 9 models+parsers verified）**：
-> - **infra 部分**：RAG :9003 UP / MCP :18888 UP / SSH tunnel PID 1501818 alive(395454s) / vLLM :8097 serving minicpm5-2b ✅
-> - **🔴 sandbox 10.129.32.75 STILL DOWN**：ping OK(0.439ms) but SSH(22) timeout. 主机网络层 UP 但 SSH 服务不可达。无法远程修复。**所有 eval 无法执行**。.75 恢复后需重跑所有已完成 codegen 模型的 eval。
-> - **GPU**：GPU0-3=root SGLang / GPU4=vLLM minicpm5-2b(38823MB,100%util) / GPU5 空 / GPU6=vision(24GB) / GPU7 空
-> - **survey2 进展**：orch PID 866249 running(4.3h), eval watcher PID 913777 running(3.3h).
->   - **#1 Llama-3.2-3B** ✅ DONE — codegen 0 .py(hermes parser incompatible,infra_fail). Summary saved.
->   - **#2 MiniCPM5-1B** ✅ DONE — codegen 158 entries,6 .py(1B too small). eval: assemble failed(sandbox down). pass=N/A. V1+V2+V4 PASS. Summary saved.
->   - **#3 MiniCPM5-2B** 🔄 RUNNING — codegen started 22:06, 19/158 .py, 25 traces. **V1+V2 PASS, V3 WARN(vLLM 0.85 pre-alloc=38823MB,expected for 2B on 46GB A40), V4 PASS(6/6 traces modelInfo.id=minicpm5-2b,provider=openai-compatible,NO cloud fallback)**. batch=2026_1211_220615.
->   - **#4-9 待跑**: nemotron-3-nano-4b / granite-4.2-3b / lfm2.5-8b-a1b / lfm2.5-2.6b / gemma-4-e2b / qwen4-35b-a3b
+> 🟡 **wake1518（2026-12-11 22:58 · heartbeat · survey2 orch on #3 minicpm5-2b codegen(28 .py,34 task dirs) · V4 reconfirmed · 🔴 sandbox .75 tunnel alive but services unresponsive(curl timeout) · all 9 models downloaded ✅）**：
+> - **infra 部分**：RAG :9003 UP(`{"detail":"Not Found"}`) / MCP :18888 UP(`Not Found`) / SSH tunnel PID 1501818 alive(396152s) / vLLM :8097 serving minicpm5-2b(PID 1040012, GPU4 38823MB 100%util) ✅
+> - **🔴 sandbox .75 STILL DOWN**：tunnel alive(ports forwarded) but `curl http://127.0.0.1:8664/v1/run_code` **times out(5s,0 bytes)**. minicpm5-1b eval got 6 results from sandbox but ALL were `connection_error`/`metadata_error`. SSH(22) to .75 also timeout. **eval 无法产出 pass/fail**. .75 恢复后需重跑所有已完成 codegen 模型的 eval.
+> - **GPU**：GPU0-3=root SGLang(Qwen3.8-27B TP4 ~44GB/卡) / GPU4=vLLM minicpm5-2b(38823MB,100%util) / GPU5 空 / GPU6=vision(24395MB) / GPU7 空
+> - **survey2 进展**：orch PID 866249 running(4.5h), eval watcher PID 913777 running(3.5h).
+>   - **#1 Llama-3.2-3B** ✅ DONE — 158 entries but 0 .py(hermes parser incompatible,all completions=None). eval: 0 scripts to assemble. Summary saved(infra_fail).
+>   - **#2 MiniCPM5-1B** ✅ DONE — 158 entries,6 .py(1B too small). eval: 6 scripts→sandbox→all connection_error/metadata_error. calculate_results.py failed(rc=1). pass=N/A. V1+V2+V4 PASS. Summary saved.
+>   - **#3 MiniCPM5-2B** 🔄 RUNNING — codegen started 22:06, 28 .py, 34 task dirs. **V1+V2 PASS, V3 WARN(vLLM 0.85 pre-alloc=38823MB), V4 reconfirmed: trace messages[2].modelInfo={'id':'minicpm5-2b','provider':'openai-compatible'} NO cloud fallback**. batch=2026_1211_220615.
+>   - **#4-9 待跑**(all models downloaded ✅): nemotron-3-nano-4b(✅/hermes/--trust-remote-code) / granite-4.2-3b(✅/granite42) / lfm2.5-8b-a1b(✅/lfm2/--trust-remote-code) / lfm2.5-2.6b(✅/lfm2/--trust-remote-code) / gemma-4-e2b(✅/gemma4) / qwen4-35b-a3b(✅/SGLang auto)
 >   - **所有9模型权重✅ confirmed** + **所有 parser✅ verified in vLLM venv**(granite42/lfm2/gemma4/hermes/minicpm5 all registered in __init__.py)
 > - **eval watcher** PID 913777 — auto-eval after codegen, all fail (sandbox down)
 > - **plan**: orch continues #3-9 codegen (sandbox-independent); .75 恢复后重跑所有 eval
 > - **pretrain**：iter~455k/700k, ETA≈2027-01-03
-> - **loop**：posttrain loop PID 495769 running
+> - **loop**：posttrain loop PID 495769 running(44375s)
+> - **git**：cleaned stale rebase-apply dir; origin/main=76b8258e40(zhulong); unstaged changes=other lines(ops/vision/designflow) not touched
 >
-> 📦 **wake1515-1516（2026-12-11 22:15-22:36 · heartbeat · superseded by wake1517）**→ same state, less detail on V4/codegen progress/parsers.
+> 📦 **wake1515-1517（2026-12-11 22:15-22:48 · heartbeat · superseded by wake1518）**→ same state, less detail on sandbox curl test/codegen progress.
 
 > 📦 **wake1489-1502（2026-12-11 16:50-21:08 · heartbeat+survey2启动 · 均已被取代）**→ 要点：infra UP, survey1 闭合, survey2 启动, V1-V4 验证通过, git conflict resolved, all 9 weights confirmed.
 
@@ -130,11 +131,11 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake1517。**🟡 survey2 进行中 · 9 模型串行评测 + V1-V5 反欺诈协议 · #1-2 DONE(infra/sandbox) · #3 MiniCPM5-2B codegen 19/158 .py · V4 PASS · 🔴 sandbox .75 STILL DOWN(ping OK SSH down) · 所有 9 模型+parser 已验证**。**完整 survey1 结果**：GLM-5.2(cloud)=73.42% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(infra) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain step≈455k/700k ETA≈2027-01-03。
+- PHASE: posttrain-wake1518。**🟡 survey2 进行中 · 9 模型串行评测 + V1-V5 反欺诈协议 · #1-2 DONE(infra/sandbox) · #3 MiniCPM5-2B codegen 28 .py/34 task dirs · V4 reconfirmed · 🔴 sandbox .75 tunnel alive but services unresponsive(curl timeout 5s 0 bytes) · 所有 9 模型 downloaded ✅**。**完整 survey1 结果**：GLM-5.2(cloud)=73.42% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(infra) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain step≈455k/700k ETA≈2027-01-03。
   - 已完成: P0-P3预备✅;R1-R211✅;A0 5-run✅;A1 5-run✅;**survey1 17模型全部闭合✅**;GLM-5.2 4-run✅;**HTML 报告更新至 17 模型最终版✅**。
-  - **进行中**: survey2 orchestration (PID 866249) — 9 模型串行：✅#1 llama-3.2-3b(0 .py,hermes parser incompatible,infra) → ✅#2 minicpm5-1b(6 .py,1B too small,eval failed sandbox down) → 🔄#3 minicpm5-2b(codegen 19/158 .py,V1+V2+V4 PASS,V3 WARN=vLLM pre-alloc) → #4 nemotron(✅downloaded,hermes parser) → #5 granite-4.2-3b(✅downloaded,granite42 parser) → #6 lfm2.5-8b-a1b(✅downloaded,lfm2 parser) → #7 lfm2.5-2.6b(✅downloaded,lfm2 parser) → #8 gemma-4-e2b(✅downloaded,gemma4 parser) → #9 qwen4-35b-a3b(✅downloaded,SGLang auto parser)。eval watcher (PID 913777) 自动评测但 sandbox down 全部 fail。**所有 parser 已验证存在于 vLLM venv __init__.py**。
-  - 下一步: **等 sandbox .75 恢复后重跑所有 eval；orch 自动继续 #4-9 codegen；主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-03**。
-  - GPU 现状: GPU0-3=root SGLang / GPU4=vLLM minicpm5-2b(38703MB) / GPU5 空 / GPU6=vision(24GB) / GPU7 空。
+  - **进行中**: survey2 orchestration (PID 866249) — 9 模型串行：✅#1 llama-3.2-3b(0 .py,hermes parser incompatible,infra) → ✅#2 minicpm5-1b(6 .py,1B too small,eval 6 results all connection_error,calculate failed rc=1) → 🔄#3 minicpm5-2b(codegen 28 .py/34 dirs,V1+V2+V4 PASS,V3 WARN=vLLM pre-alloc) → #4 nemotron(✅downloaded,hermes parser,--trust-remote-code) → #5 granite-4.2-3b(✅downloaded,granite42 parser) → #6 lfm2.5-8b-a1b(✅downloaded,lfm2 parser,--trust-remote-code) → #7 lfm2.5-2.6b(✅downloaded,lfm2 parser,--trust-remote-code) → #8 gemma-4-e2b(✅downloaded,gemma4 parser) → #9 qwen4-35b-a3b(✅downloaded,SGLang auto parser)。eval watcher (PID 913777) 自动评测但 sandbox down 全部 fail。**所有 parser 已验证存在于 vLLM venv __init__.py**。
+  - 下一步: **等 sandbox .75 恢复后重跑所有 eval；orch 自动继续 #4-9 codegen(all models downloaded)；主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-03**。
+  - GPU 现状: GPU0-3=root SGLang(Qwen3.8-27B TP4 ~44GB/卡) / GPU4=vLLM minicpm5-2b(38823MB,100%util) / GPU5 空 / GPU6=vision(24395MB) / GPU7 空。
 - 阻塞: R0=诚实负结果(proxy reward 无方向信号);R2 5-run mean≈0.475% decisively负;RL 基座=MiniCPM5-2B/SFT step105。verl 0.4.0 GRPO 结论性 BLOCKED(自写单进程 GRPO loop 替代)。**正式 SFT/RL 阻塞于 pretrain ckpt ETA≈2027-01-03**。
 - 未完成指令: **wake1440 用户令**（survey 复测+infra 清零+补充5模型）**全部闭合✅**。A=GLM-5.2 rerun4✅73.42%; B=17模型 trace 审查+infra 清零（3个0%模型=parser不兼容/服务器崩溃，无法清零，如实标注infra）; C=补充5模型全部完成（Qwen3.5-2B✅3.80%/MiniCPM5-2B✅39.87%/MiniCPM5-1B✅72.15%/MiniCPM5-15B-A2.5B SKIP(MoE)/Ministral-3-8B✅39.24%）+Llama-3.2-3B✅0%(infra)+Phi-4-mini✅0%(infra)+Granite✅0%(infra)。**1209 用户令 7 模型全部完成**。
 - git 铁律(condensed):⚠ NFS stale-ref:`git fetch`后**绝不用符号 ref `origin/main` read-tree**,改用**显式 hash**(`git rev-parse FETCH_HEAD`),read-tree 带 `--reset <hash>`+verify `diff --cached <hash>` 为空;⚠ 工作树在 NFS 巨大,`pull --rebase`/`reset --mixed` hang D-state⇒**纯对象库提交法**:temp-index(`GIT_INDEX_FILE=/tmp/idx git read-tree --reset <显式hash>`→`hash-object -w`+`update-index --add --cacheinfo` 仅本线文件→`write-tree`→`commit-tree -p <显式hash>`→`update-ref`→`git push`)+verify diff 只含本线文件否则 abort;⚠ push 前重 fetch+用最新 origin 重建 tree(wake687 force-push 教训)。提交前缀 posttrain;不用 -A,用 `git add -- <本线路径>`。
