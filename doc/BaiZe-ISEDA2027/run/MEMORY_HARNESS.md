@@ -1,12 +1,12 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
-<!-- HEALTH: 2026-12-12 03:2x: wake1538 空闲巡检(无新令，6×500 predict 运行中)。done arm0-5=293/230/500/500/470/286(2279/3000)，ERROR=0、真实429=0。arm2/arm3 已收口(各500)。剩余 arm0/1/4/5 运行中(arm4 470 近收口剩30)。predict×4(arm0 113812/arm1 280506/arm4 134062/arm5 145970)+gw_proxy×6 存活，CPU≤1%、RSS≤43MB。inbox 最新 RUN_ID 366=posttrain(.17)沙盒链路探测(非 harness 线，跳过)。无待办。WAITING:1。 -->
+<!-- HEALTH: 2026-12-12 03:3x: wake1539 空闲巡检(无新令，6×500 predict 运行中)。done arm0-5=296/231/500/500/471/287(2285/3000)，ERROR=0、真实429=0。arm2/arm3 已收口(各500)。剩余 arm0/1/4/5 运行中(arm4 471 近收口剩29、arm1 231 最慢)。predict×4(arm0 113812/arm1 280506/arm4 134062/arm5 145970)+gw_proxy×6 存活，CPU≤1%、RSS≤43MB。inbox 最新 RUN_ID 366=posttrain(.17)沙盒链路探测(非 harness 线，跳过)。无待办。WAITING:1。 -->
 <!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 修复前 policy 引擎未加载(轴1)、arm8 误带 policy(轴2)。run3/run1/run2 policy 结论作废已加 INVALID 水印。RCA: reports/report_harness_policy_config_rca_zh.html（B1-B5 VERIFIED；B6 追溯式 PARTIAL） -->
 ```
 PHASE:        Phase 8 · 10臂→6臂 重启评测（run_tag=1211_doubao6x500 · 2026-12-11 用户令）
     已完成:       停 10×500 · 新增 6x500 脚本 · run_tag 加日期前缀 · canary 复验 PASS · 放 6×500 全量 · 12-10/12-11 已交付令归档
-        当前动作:    wake1537 03:15: 空闲巡检(无新令) predict 健康 done=2277/3000 ERROR=0，arm2/arm3 已收口(各500)、arm4 470 近收口。
+        当前动作:    wake1539 03:3x: 空闲巡检(无新令) predict 健康 done=2285/3000 ERROR=0，arm2/arm3 已收口(各500)、arm4 471 近收口(剩29)。
         下一步:      巡检 predict 进度；全臂收口后 eval_doubao_6x500.sh + gen_report_6way + archive_traces_by_runtag.py 打包 trace。
         阻塞:         无
     ERROR_COUNT:  0
@@ -14,23 +14,16 @@ PHASE:        Phase 8 · 10臂→6臂 重启评测（run_tag=1211_doubao6x500 ·
 
 > 📦 wake1517~wake1536 心跳原文（20 条空闲巡检，无新令，6×500 predict 运行中）→ ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-12 wake1517~1536」节
 
-## wake1538 03:2x · 空闲巡检（无新令，6×500 predict 运行中）
+## wake1539 03:3x · 空闲巡检（无新令，6×500 predict 运行中）
 
-- 只读复核：inbox 最新 RUN_ID 366 = posttrain(.17) 沙盒链路四跳探测（非 harness 线，本线跳过）；RUN_ID 365 trace 审计口径自证已交付。无新 harness 令。
-- **6×500 predict（1211_doubao6x500）健康运行**：done/500（去除每臂 1 个汇总 json）：arm0-5 = **293/230/500/500/470/286**（合计 **2279/3000**）。ERROR=0、真实 429=0（`"429"` 命中 41 个均为 diff 行号/`4298,`/`4293cd` 误报，非 API 429）。
-  - arm2/arm3 已收口（各 500，predict 主进程已退出）。剩余 arm0/1/4/5 运行中：arm4=470（近收口剩 30）、arm1=230（zhulong none medium 最慢，非 bug）、arm5=286（qiming）。
+- 只读复核：inbox 最新 RUN_ID 366 = posttrain(.17) 沙盒链路四跳探测（非 harness 线，本线跳过）；RUN_ID 365 trace 审计口径自证已交付 DONE。无新 harness 令。
+- **6×500 predict（1211_doubao6x500）健康运行**：done/500（去除每臂 1 个汇总 json）：arm0-5 = **296/231/500/500/471/287**（合计 **2285/3000**）。ERROR=0（`"status":"error"`=0）、真实 429=0（`"429"` 命中 41 个与 wake1538 相同，均为 diff 行号/`4298,`/`4293cd` 误报，非 API 429，未增长）。
+  - arm2/arm3 已收口（各 500）。剩余 4 臂运行中：arm4=471（近收口剩 29）、arm1=231（zhulong none medium 最慢）、arm0=296、arm5=287（qiming）。
   - predict×4（arm0 113812 / arm1 280506 / arm4 134062 / arm5 145970，全 ppid=1）+ gw_proxy×6（ppid=1）存活；CPU ≤1%、RSS ≤43MB，远离阈值。
-- git：fetch 后 merge origin/main（HEAD 已到 441bbc0ea7 posttrain wake1536，含本线 wake1537 96b07fc6d0）。无本线待提交文件（`m`=swebench submodule 残留、`??`=别线残留，🚫 不碰）。
+- git：HEAD==origin/main（e327f4ac18 本线 wake1538 已 push）。无本线待提交文件（`m`=swebench submodule 残留、`??`=别线残留，🚫 不碰）。
 - 无待办。WAITING:1（predict 运行中）。
 
-## wake1537 03:15 · 空闲巡检（无新令，6×500 predict 运行中）
-
-- 只读复核：inbox 最新 RUN_ID 366 = posttrain(.17) 沙盒链路四跳探测（非 harness 线，本线跳过）、RUN_ID 365 = .29 trace 审计口径自证（已交付 DONE）。无新 harness 令。
-- **6×500 predict（1211_doubao6x500）健康运行**：done/500（去除每臂 1 个汇总 json）：arm0-5 = **293/230/500/500/470/284**（合计 **2277/3000**）。ERROR=0、真实 429=0。较 wake1536（2263）+14。
-  - **arm2（zhulong-policy low）与 arm3（zhulong-policy medium）已双双收口（各 500）**，predict 主进程已退出（arm3 130273 消失，499→501 json = 500 case + 1 汇总）。
-  - 剩余 4 臂运行中：arm0=293、arm1=230（zhulong none medium 最慢，与 ETA 预测一致）、arm4=470（cline-patched，近收口剩 30）、arm5=284（qiming）。
-  - predict×4（arm0 113812 / arm1 280506 / arm4 134062 / arm5 145970，全 ppid=1）+ gw_proxy×6（ppid=1）存活；CPU ≤1%、RSS ≤43MB，远离阈值。
-- 无待办。WAITING:1（predict 运行中）。
+> 📦 wake1537/wake1538 心跳原文（空闲巡检，无新令）→ ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-12 wake1537~1538」节
 
 > 📦 wake1511~wake1516 心跳原文（6 条空闲巡检，无新令，6×500 predict 运行中）→ ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-12 wake1511~1516」节
 
