@@ -1,7 +1,7 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
-<!-- HEALTH: 2026-12-11 20:51: wake1456 空闲巡检。6×500 predict(1211_doubao6x500) 健康运行 ~232min：done arm0-5=99/80/227/279/266/65(合计1016/3000)、ERROR=0、429=0(假阳性)、predict×6+run_single+qiming 共~30进程存活。无新令(inbox 最新 RUN_ID 362 DONE)。WAITING:1。 -->
+<!-- HEALTH: 2026-12-11 20:56: wake1457 空闲巡检。6×500 predict(1211_doubao6x500) 健康运行 ~236min：done arm0-5=104/81/230/281/271/66(合计1033/3000)、ERROR=0、429=0、predict×7+run_single×20+qiming×5 存活。无新令(inbox 最新 RUN_ID 362 DONE)。WAITING:1。 -->
 <!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 修复前 policy 引擎未加载(轴1)、arm8 误带 policy(轴2)。run3/run1/run2 policy 结论作废已加 INVALID 水印。RCA: reports/report_harness_policy_config_rca_zh.html（B1-B5 VERIFIED；B6 追溯式 PARTIAL） -->
 ```
 PHASE:        Phase 8 · 10臂→6臂 重启评测（run_tag=1211_doubao6x500 · 2026-12-11 用户令）
@@ -11,6 +11,12 @@ PHASE:        Phase 8 · 10臂→6臂 重启评测（run_tag=1211_doubao6x500 ·
   阻塞:         无
    ERROR_COUNT:  0
 ```
+
+## wake1457 20:56 · 空闲巡检（无新令，6×500 predict 运行中）
+
+- 只读复核：inbox 最新 RUN_ID 362（outbox 已 DONE）；任务书最新 = run_tag 带日期前缀 + 10臂→6臂（均已执行）。git fetch 后 HEAD==origin/main（`3281ddb04f` 0 ahead/0 behind，无本线文件待提交；`m` 为 swebench 仓库 submodule 残留、`??` 均为别线/intern 残留）。无新令。
+- **6×500 predict（1211_doubao6x500）健康运行 ~236min**：done/500：arm0-5 = **104/81/230/281/271/66**（合计 **1033/3000**；arm5=qiming 目录 `predictions_ablate_arm5_1211_doubao6x500`，66 预测）。ERROR=0（`grep -rl '"status":"error"'`=0）。429=0（无真实限流）。predict×7 + run_single×20 + run_qiming_predict×5 存活。arm1（无 policy zhulong medium，含 spawn_agent）仍最慢（81），与历史一致非 bug。
+- 无待办。WAITING:1（predict 运行中）。
 
 ## wake1456 20:51 · 空闲巡检（无新令，6×500 predict 运行中）
 
