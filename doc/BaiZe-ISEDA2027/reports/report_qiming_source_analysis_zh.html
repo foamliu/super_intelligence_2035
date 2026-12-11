@@ -200,6 +200,64 @@ code{background:#eee;padding:1px 4px;border-radius:2px;font-size:0.9em}
 <li>外部编辑的 JSON 必须通过结构校验（<code>isMessage()</code>），否则拒绝采纳</li>
 </ul>
 
+<h3>Trace 落盘机制（每轮完整可回溯）</h3>
+<p>Qiming 每个 session 是一个目录 <code>{QIMING_HOME}/sessions/{id}/</code>，其中写入 <strong>4 类文件</strong>，构成完整 agent 交互 trace（<code>session.ts</code>）：</p>
+
+<div class="svg-container">
+<svg width="720" height="360" viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="arrowT" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#333"/></marker></defs>
+<!-- session dir root -->
+<rect x="20" y="20" width="680" height="40" rx="5" fill="#eaecee" stroke="#95a5a6" stroke-width="1.5"/>
+<text x="360" y="40" text-anchor="middle" font-size="12" font-family="monospace">{QIMING_HOME}/sessions/&lt;id&gt;/</text>
+<!-- 4 files -->
+<rect x="40" y="90" width="300" height="70" rx="5" fill="#fef9e7" stroke="#f39c12" stroke-width="2"/>
+<text x="190" y="115" text-anchor="middle" font-size="13" font-family="monospace" font-weight="bold">transcript.json</text>
+<text x="190" y="135" text-anchor="middle" font-size="10" font-family="sans-serif">items[] 完整 user/assistant/tool 消息</text>
+<text x="190" y="150" text-anchor="middle" font-size="10" font-family="sans-serif">每轮 save() 原子写 · 模型可编辑</text>
+
+<rect x="380" y="90" width="300" height="70" rx="5" fill="#e8f8f5" stroke="#1abc9c" stroke-width="2"/>
+<text x="530" y="115" text-anchor="middle" font-size="13" font-family="monospace" font-weight="bold">meta.json</text>
+<text x="530" y="135" text-anchor="middle" font-size="10" font-family="sans-serif">sessionId / cwd / model / turn</text>
+<text x="530" y="150" text-anchor="middle" font-size="10" font-family="sans-serif">usage(input/output/cached) · costUsd</text>
+
+<rect x="40" y="190" width="300" height="70" rx="5" fill="#ebf5fb" stroke="#3498db" stroke-width="2"/>
+<text x="190" y="215" text-anchor="middle" font-size="13" font-family="monospace" font-weight="bold">session.log</text>
+<text x="190" y="235" text-anchor="middle" font-size="10" font-family="sans-serif">追加式事件流：turn/请求/工具/错误</text>
+<text x="190" y="250" text-anchor="middle" font-size="10" font-family="sans-serif">log() 每次 append · 永不中断 agent</text>
+
+<rect x="380" y="190" width="300" height="70" rx="5" fill="#fdebd0" stroke="#e67e22" stroke-width="2"/>
+<text x="530" y="215" text-anchor="middle" font-size="13" font-family="monospace" font-weight="bold">outputs/</text>
+<text x="530" y="235" text-anchor="middle" font-size="10" font-family="sans-serif">output-001.log … output-NNN.log</text>
+<text x="530" y="250" text-anchor="middle" font-size="10" font-family="sans-serif">超长工具输出（&gt;toolOutputMaxChars）落盘</text>
+
+<!-- connect root to files -->
+<line x1="80" y1="60" x2="80" y2="90" stroke="#333" stroke-width="1" marker-end="url(#arrowT)"/>
+<line x1="360" y1="60" x2="190" y2="90" stroke="#333" stroke-width="1" marker-end="url(#arrowT)"/>
+<line x1="360" y1="60" x2="530" y2="90" stroke="#333" stroke-width="1" marker-end="url(#arrowT)"/>
+<line x1="190" y1="160" x2="190" y2="190" stroke="#333" stroke-width="1" marker-end="url(#arrowT)"/>
+<line x1="530" y1="160" x2="530" y2="190" stroke="#333" stroke-width="1" marker-end="url(#arrowT)"/>
+
+<!-- write timing note -->
+<rect x="40" y="290" width="640" height="45" rx="5" fill="#d6eaf8" stroke="#2e86c1" stroke-width="1.5"/>
+<text x="360" y="308" text-anchor="middle" font-size="11" font-family="sans-serif">写入时机：save()（每轮 start / tool 后 / finally）· writeMeta()（每轮结束）· log()（每次事件）</text>
+<text x="360" y="326" text-anchor="middle" font-size="11" font-family="sans-serif">trace 完整可回溯 = transcript 全量消息 + meta 累计 usage + log 事件流 + outputs 长输出</text>
+</svg>
+</div>
+
+<p><strong>四类文件的分工</strong>（与 cline/zhulong 的 <code>sessions/&lt;id&gt;/*.messages.json</code> 单文件方案不同，Qiming 是"一 session 多文件"）：</p>
+<table>
+<thead><tr><th>文件</th><th>内容</th><th>写入方式</th><th>写入时机</th></tr></thead>
+<tbody>
+<tr><td><code>transcript.json</code></td><td><code>items[]</code> 全量消息（user/assistant/tool，含 toolCalls/reasoning）</td><td>原子写（tmp+rename）+ SHA256 记录</td><td>每轮 <code>save()</code>：send 入口、tool 执行后、finally 兜底</td></tr>
+<tr><td><code>meta.json</code></td><td>sessionId/cwd/model/turn + 累计 <code>usage</code>（input/output/cached）+ costUsd</td><td>整文件覆写</td><td>每轮结束 <code>writeMeta()</code>；<code>Session.create/open</code> 时</td></tr>
+<tr><td><code>session.log</code></td><td>追加式事件流（user/turn/请求/reply/工具/错误/abort）</td><td><code>appendFileSync</code></td><td>每次事件即时 <code>log()</code>；try/catch 永不中断</td></tr>
+<tr><td><code>outputs/output-NNN.log</code></td><td>超长工具输出（&gt;<code>toolOutputMaxChars</code>=60000）</td><td>整文件写</td><td>bash 输出超限时 <code>writeOutput()</code>，transcript 只留头尾+路径</td></tr>
+</tbody></table>
+
+<div class="note">
+<strong>trace 与评测的耦合（重要）</strong>：Qiming 的 trace 落在 <code>QIMING_HOME</code>（默认 <code>~/.qiming</code>），harness 胶水 <code>run_qiming_predict.py</code> 通过 <code>QIMING_HOME_ROOT</code> 把它重定向到评测工作区外的独立目录——且必须放在 workdir 之外避免污染 <code>git diff</code>。历史上一度落到 <code>/dev/shm/qiming_arm9_sessions/&lt;case&gt;/</code>（内存盘），trace 会随 /dev/shm 回收而丢失（flask-5014 的 qiming trace 即因此未能归档）。<strong>2026-12-11 已迁移到 NFS 持久盘</strong>：按 run_tag 隔离为 <code>/nas_inference/app.e0031982/harness_traces/qiming_arm9_sessions_{RUN_TAG}/&lt;case&gt;/</code>（如 <code>qiming_arm9_sessions_doubao10x500</code>）。token 计数取 <code>meta.json</code> 的 <code>usage.inputTokens/outputTokens</code>。
+</div>
+
 <h2>六、Provider 层</h2>
 <table>
 <thead><tr><th>特性</th><th>OpenAI Provider</th><th>Anthropic Provider</th></tr></thead>
