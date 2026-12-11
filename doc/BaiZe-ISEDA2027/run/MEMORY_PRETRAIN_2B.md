@@ -1,8 +1,8 @@
-WAITING: 0 — **🟢 训练健康(iter=455692·loss avg10=1.482·grad-norm=0.078·step~7.9s·0NaN·0Skip·16GPU 95-100%)·**MiniCPM5-2B 参照线 DONE(L1 Avg=66.12%/L2 Avg=58.50%)·**BaiZe 450k L1+L2 DONE(L1=58.25%/L2=16.67%)·报告已刷新含450k L1+L2行+参照线**·SVG✅+S2健康✅·**L1趋势:410k=59.0%→420k=59.4%→430k=56.4%→440k=54.8%→450k=58.25%↑·L2趋势:410k=18.2%→420k=21.0%→430k=18.2%→440k=20.2%→450k=16.67%↓**·ETA~2027-01-03**
+WAITING: 0 — **🟢 训练健康(iter=455721·loss~1.47·grad-norm=0.077·step~7.9s·0NaN·0Skip·16GPU 97-100%)·**MiniCPM5-2B 参照线 DONE(L1 Avg=66.12%/L2 Avg=58.50%)·**BaiZe 450k L1+L2 DONE(L1=58.25%/L2=16.67%)·报告已刷新含450k L1+L2行+参照线**·SVG✅+S2健康✅·**L1趋势:410k=59.0%→420k=59.4%→430k=56.4%→440k=54.8%→450k=58.25%↑·L2趋势:410k=18.2%→420k=21.0%→430k=18.2%→440k=20.2%→450k=16.67%↓**·ETA~2027-01-03**
 
 > MiniCPM5-2B 参照 L1 Avg=66.12% / L2 Avg=58.50%（llama.cpp, limit=100）
 
-> 📋 **心跳（22:42·12-11）· ✅ 训练健康·iter=455692/700k(TB lm_loss=1.4988·avg10=1.4820·grad-norm=0.078(last5=[0.085,0.083,0.074,0.080,0.078]正常)·lr=0.001·loss-scale=1.0·batch=256·0NaN·0Inf·0Skip)·latest_ckpt=454000(18:54落盘✅)·pretrain_launcher alive(PID2183975-78 on .12)·master_addr=10.239.2.12·.12 8×95-100%/75GB+.29 8×97-100%/75GB(16GPU全活)·L1 autoqueue(PID3110126 alive·450k DONE·sleeping 300s→460k)·L2 autoqueue(PID2611414 alive·450k DONE·sleeping 300s→460k)·报告含450k+参照线·next ckpt=456000(ETA~23:55·~308步×7.9s≈40min)·next eval=460k(ETA~01:30 12-12)·eval未拖训练·**下轮**:监控训练→456k ckpt落盘→等460k L1+L2 eval
+> 📋 **心跳（22:48·12-11）· ✅ 训练健康·iter=455721/700k(TB lm_loss~1.47(last10 avg~1.49)·grad-norm=0.077(last5=[0.095,0.086,0.088,0.082,0.077]正常)·lr=0.001·loss-scale=1.0·batch=256·0NaN·0Inf·0Skip)·latest_ckpt=454000(18:54落盘✅)·pretrain_launcher alive(PID2011679-82)·master_addr=10.239.2.12·.12 8×97-100%/75GB(16GPU全活)·L1 autoqueue(PID3110126 alive·450k DONE·sleeping 300s→460k)·L2 autoqueue(PID2611414 alive·450k DONE·sleeping 300s→460k)·报告含450k+参照线·next ckpt=456000(ETA~23:25·~279步×7.9s≈37min)·next eval=460k(ETA~01:00 12-12)·eval未拖训练·**下轮**:监控训练→456k ckpt落盘→等460k L1+L2 eval
 
 > 📋 **心跳（22:12·12-11）· ✅ 训练健康·iter=455481/700k·latest_ckpt=454000·两autoqueue存活等460k·报告已刷新** → 已归档
 
