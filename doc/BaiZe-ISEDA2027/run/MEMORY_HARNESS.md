@@ -1,16 +1,24 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
-<!-- HEALTH: 2026-12-11 16:5x: 10×500 predict 健康运行中（done≈2274/5000、ERROR=0、429=0）。已交付「trace 核验方法严谨性评估」中文 HTML 报告（reports/report_harness_trace_verify_rigor_zh.html，回答 怎么核验/是否扎实/结果/是否严谨 四问）。等 predict 收口后 eval + gen_report + archive。 -->
+<!-- HEALTH: 2026-12-11 16:5x: 10×500 predict 健康运行中（done≈2296/5000、ERROR=0、429=0）。已交付「trace 核验方法严谨性评估」中文 HTML 报告（reports/report_harness_trace_verify_rigor_zh.html，回答 怎么核验/是否扎实/结果/是否严谨 四问）。等 predict 收口后 eval + gen_report + archive。 -->
 <!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 修复前 policy 引擎未加载(轴1)、arm8 误带 policy(轴2)。run3/run1/run2 policy 结论作废已加 INVALID 水印。RCA: reports/report_harness_policy_config_rca_zh.html（B1-B5 VERIFIED；B6 追溯式 PARTIAL） -->
 ```
 PHASE:        Phase 7 · trace 按 run_tag 隔离 + 报告归档信息节 + 重跑（2026-12-11 新用户令）
 已完成:       改 run_qiming_predict.py（--run-tag 隔离 QIMING_HOME_ROOT）· launch_doubao_10x500.sh（arm9 传 --run-tag）· canary_doubao_10x500.sh（arm9 补 --run-tag）· 新增 archive_traces_by_runtag.py · gen_report_10way_doubao_pro_500.py（归档信息节）· commit+push · 停旧 predict · 归档旧产物 · 重跑 canary · 放 500 全量 · trace 抽样核验（policy/thinking/compaction 三查）闭环
- 当前动作:     wake1414 16:5x: 空闲巡检。trace 核验报告已交付（wake1413）。predict 健康运行（done≈2274/5000，arm0-9=157/146/167/139/341/301/318/313/301/91）。
+ 当前动作:     wake1415 16:5x: 空闲巡检。trace 核验报告已交付（wake1413，wake1414 复核无误）。predict 健康运行（done=2296/5000，arm0-9=158/148/170/142/345/304/320/314/302/92）。
  下一步:      predict 收口后 eval + gen_report（含归档信息节）+ archive_traces_by_runtag.py 打包 trace；期间巡检进度/429。
  阻塞:         无
   ERROR_COUNT:  0
 ```
+
+## wake1415 16:5x · 空闲巡检（无新令，predict 运行中）
+
+- 只读复核：inbox 最新 RUN_ID 362（outbox 已 DONE）；任务书最新 = trace 核验报告（wake1413 已交付、wake1414 独立复核属实）。git fetch 后 HEAD==origin/main。无新令。
+- **trace 核验报告已交付并复核**：`reports/report_harness_trace_verify_rigor_zh.html`（221 行、0 外链/CDN、已 commit+push），四问全覆盖：policy OK（三重证据）/ thinking OK（行为双峰，缺字面 reasoning_effort 直读）/ compaction 配置已传但本数据集 0 触发（不可测，如实标注）。自评盲点（plugin.ready 未逐 case 1:1 回连、thinking 参数未直读、compaction 判据测错对象）已在 ④ 节如实写出。
+- **10×500 predict 健康运行中**：done/500：arm0-9 = **158/148/170/142/345/304/320/314/302/92**（合计 2296/5000）。ERROR=0。33 run_single + 4 run_qiming_predict 进程存活（本机 whag0pgpuap29=.29）。
+- **429 巡检**：`grep -hci '429\|storm\|降并发' /tmp/launch_doubao_10x500_*.log` = 0 无降并发。
+- 无待办。WAITING:1（predict 运行中）。
 
 ## wake1414 16:5x · 空闲巡检（无新令，predict 运行中）
 
