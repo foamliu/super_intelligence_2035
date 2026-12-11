@@ -5,18 +5,19 @@
 
 WAITING: 0
 
-> 🟢 **wake1492（2026-12-11 17:59 · survey2 Llama-3.2-3B codegen progressing · ALL 9 models now have weights）**：
+> 🟢 **wake1493（2026-12-11 19:2x · survey2 orchestration running · MiniCPM5-1B codegen 47/158 · Llama-3.2-3B=0% done）**：
 > - **infra 健康**：RAG :9003 UP(404) / MCP :18888 UP(404) / SSH tunnel alive
-> - **GPU**：GPU0-3=root SGLang ~44GB/卡 / GPU4=vLLM llama-3.2-3b(39GB,--gpu-memory-utilization 0.85) / GPU5-6 空 / GPU7=vision
+> - **GPU**：GPU0-3=root SGLang ~44GB/卡 / GPU4=vLLM minicpm5-1b(39GB) / GPU5-6 空 / GPU7=vision
 > - **pretrain 现状**：step~454k/700k ETA≈2027-01-03
-> - **survey2 进行中**：orchestration PID 824170 运行中。Llama-3.2-3B：V1-V4 PASS。codegen batch=2026_1211_173325, 8 workers, 13/158 tasks done, ETA~2h(≈19:30)
-> - **模型下载状态**：✅ ALL 9 models now have local weights! granite-4.2-3b ✅(6.9GB,2 shards) / Nemotron-3-Nano-4B ✅(7.5GB) / LFM2.5-2.6B ✅(5.2GB) / LFM2.5-8B-A1B ✅(16GB) — proxy 503 已恢复, 下载完成
+> - **survey2 进展**：orchestration PID 866249 运行中（第2个模型 minicpm5-1b codegen 47/158, ETA~21:40）。**Llama-3.2-3B=0%(infra:hermes parser不兼容,0/158代码生成,所有completion="pass")**。eval watcher PID 913777 运行中自动评测后续模型。
+> - **修复2个bug**：①JSONL文件名模式不匹配(batch_id含`_survey2_run1_`但实际JSONL用独立时间戳)→创建eval watcher脚本绕过; ②EDA-Eval-Framework benchmark文件NFS stale handle→复制+merge_benchmarks.py注入lang/host字段修复
+> - **模型下载状态**：✅ ALL 9 models now have local weights
 > - **vLLM venv**：`/tmp/vllm_local_venv`（local disk, 40s startup）
-> - **git**：origin/main=44a05875bb(data) / 本线最后提交=dddaa37025(wake1491)
+> - **git**：origin/main=8cf6d98db6(wake1493) / 本线最后提交=8cf6d98db6(wake1493)
 > - **ops inbox**：无 posttrain 新令
 > - **loop**：posttrain loop PID 495769 运行中
 
-> 📦 **wake1489（2026-12-11 16:50 · heartbeat · 全线 standby · 无新令）**→ 要点：infra UP, GPU4-6 全空, survey 闭合, standby。
+> 📦 **wake1489-1492（2026-12-11 16:50-17:59 · heartbeat+survey2启动 · 均已被取代）**→ 要点：infra UP, survey1 闭合, survey2 启动。
 
 > 🔴🔴🔴 **用户令 · 2026-12-11 17:0x（survey 补 9 模型 + 反欺诈验证协议）— 进行中**
 >
@@ -124,11 +125,11 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake1490。**🟡 survey2 进行中 · 9 模型串行评测 + V1-V5 反欺诈协议 · Llama-3.2-3B codegen in progress**。**完整 survey1 结果**：GLM-5.2(cloud)=73.42% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(infra) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain step≈452941/700k ETA≈2027-01-03。
+- PHASE: posttrain-wake1493。**🟡 survey2 进行中 · 9 模型串行评测 + V1-V5 反欺诈协议 · Llama-3.2-3B=0% done · MiniCPM5-1B codegen 47/158**。**完整 survey1 结果**：GLM-5.2(cloud)=73.42% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(infra) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain step≈454k/700k ETA≈2027-01-03。
   - 已完成: P0-P3预备✅;R1-R211✅;A0 5-run✅;A1 5-run✅;**survey1 17模型全部闭合✅**;GLM-5.2 4-run✅;**HTML 报告更新至 17 模型最终版✅**。
-  - **进行中**: survey2 orchestration (PID 824170) — 9 模型串行：llama-3.2-3b(codegen) → minicpm5-1b → minicpm5-2b → nemotron → granite-4.2-3b → lfm2.5-8b-a1b → lfm2.5-2.6b → gemma-4-e2b → qwen4-35b-a3b
+  - **进行中**: survey2 orchestration (PID 866249) — 9 模型串行：✅llama-3.2-3b(0% infra) → 🔄minicpm5-1b(codegen 47/158) → minicpm5-2b → nemotron → granite-4.2-3b → lfm2.5-8b-a1b → lfm2.5-2.6b → gemma-4-e2b → qwen4-35b-a3b。eval watcher (PID 913777) 自动评测后续模型。
   - 下一步: **主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-03**。
-  - GPU 现状: GPU0-3=root SGLang / GPU4=vLLM llama-3.2-3b(39GB) / GPU5-6 空 / GPU7=vision(13GB)。
+  - GPU 现状: GPU0-3=root SGLang / GPU4=vLLM minicpm5-1b(39GB) / GPU5-6 空 / GPU7=vision(13GB)。
 - 阻塞: R0=诚实负结果(proxy reward 无方向信号);R2 5-run mean≈0.475% decisively负;RL 基座=MiniCPM5-2B/SFT step105。verl 0.4.0 GRPO 结论性 BLOCKED(自写单进程 GRPO loop 替代)。**正式 SFT/RL 阻塞于 pretrain ckpt ETA≈2027-01-03**。
 - 未完成指令: **wake1440 用户令**（survey 复测+infra 清零+补充5模型）**全部闭合✅**。A=GLM-5.2 rerun4✅73.42%; B=17模型 trace 审查+infra 清零（3个0%模型=parser不兼容/服务器崩溃，无法清零，如实标注infra）; C=补充5模型全部完成（Qwen3.5-2B✅3.80%/MiniCPM5-2B✅39.87%/MiniCPM5-1B✅72.15%/MiniCPM5-15B-A2.5B SKIP(MoE)/Ministral-3-8B✅39.24%）+Llama-3.2-3B✅0%(infra)+Phi-4-mini✅0%(infra)+Granite✅0%(infra)。**1209 用户令 7 模型全部完成**。
 - git 铁律(condensed):⚠ NFS stale-ref:`git fetch`后**绝不用符号 ref `origin/main` read-tree**,改用**显式 hash**(`git rev-parse FETCH_HEAD`),read-tree 带 `--reset <hash>`+verify `diff --cached <hash>` 为空;⚠ 工作树在 NFS 巨大,`pull --rebase`/`reset --mixed` hang D-state⇒**纯对象库提交法**:temp-index(`GIT_INDEX_FILE=/tmp/idx git read-tree --reset <显式hash>`→`hash-object -w`+`update-index --add --cacheinfo` 仅本线文件→`write-tree`→`commit-tree -p <显式hash>`→`update-ref`→`git push`)+verify diff 只含本线文件否则 abort;⚠ push 前重 fetch+用最新 origin 重建 tree(wake687 force-push 教训)。提交前缀 posttrain;不用 -A,用 `git add -- <本线路径>`。
