@@ -1,16 +1,24 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
-<!-- HEALTH: 2026-12-12 01:02: wake1506 空闲巡检(无新令，6×500 predict 运行中)。done arm0-5=244/153/432/420/407/190(1846/3000)，ERROR=0、真429=0。predict×6(run_verified_full×5+run_qiming×1)+6 gw_proxy(9100-9105) 存活，全 ppid=1。inbox 最新 RUN_ID 366=posttrain(.17)沙盒链路探测(非 harness 线，跳过)。无待办。WAITING:1。 -->
+<!-- HEALTH: 2026-12-12 01:0x: wake1507 空闲巡检(无新令，6×500 predict 运行中)。done arm0-5=244/155/434/423/409/192(1857/3000)，ERROR=0。首次量化 _rate_limited=32/_quota_blocked=36(诊断元数据，run_verified_full.py 逐题写入；retry 已收敛，30/32 仍出有效 patch)，empty_patch=14(全 wall>10s=能力型空答，合法 0 分)。inbox 最新 RUN_ID 366=posttrain(.17)沙盒链路探测(非 harness 线，跳过)。无待办。WAITING:1。 -->
 <!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 修复前 policy 引擎未加载(轴1)、arm8 误带 policy(轴2)。run3/run1/run2 policy 结论作废已加 INVALID 水印。RCA: reports/report_harness_policy_config_rca_zh.html（B1-B5 VERIFIED；B6 追溯式 PARTIAL） -->
 ```
 PHASE:        Phase 8 · 10臂→6臂 重启评测（run_tag=1211_doubao6x500 · 2026-12-11 用户令）
     已完成:       停 10×500 · 新增 6x500 脚本 · run_tag 加日期前缀 · canary 复验 PASS · 放 6×500 全量 · 12-10/12-11 已交付令归档
-        当前动作:    wake1506 01:02: 空闲巡检(无新令) predict 健康 done=1846/3000 ERROR=0 真429=0。
-        下一步:      巡检 predict 进度/429/ERROR；收口后 eval_doubao_6x500.sh + gen_report_6way + archive_traces_by_runtag.py 打包 trace。
-       阻塞:         无
+        当前动作:    wake1507 01:0x: 空闲巡检(无新令) predict 健康 done=1857/3000 ERROR=0；量化 rate_limited=32/quota_blocked=36(诊断元数据，retry 收敛)。
+        下一步:      巡检 predict 进度；收口后 eval_doubao_6x500.sh + gen_report_6way + archive_traces_by_runtag.py 打包 trace。
+        阻塞:         无
     ERROR_COUNT:  0
 ```
+
+## wake1507 01:0x · 空闲巡检（无新令，6×500 predict 运行中）+ 首次量化 rate_limit/quota 元数据
+
+- 只读复核：inbox 最新 RUN_ID 366 = posttrain(.17) 沙盒链路四跳探测（非 harness 线，本线跳过）。无新 harness 令。
+- **6×500 predict（1211_doubao6x500）健康运行**：done/500：arm0-5 = **244/155/434/423/409/192**（合计 **1857/3000**）。较 wake1506（1846）+11。ERROR=0（`grep -rl '"status":"error"'`=0）。arm1（无 policy zhulong medium，155）与 arm5（qiming，192）仍最慢，为收口瓶颈（与 ETA 预测一致）。
+- **🔍 首次量化 rate_limit/quota 元数据**（`run_verified_full.py` 逐题写入 `_rate_limited`/`_quota_blocked`，此前各轮只查 `"status":"error"`/裸 `"429"`，未量化此两项）：全 1861 已落盘预测中 `_rate_limited=true`=**32**、`_quota_blocked=true`=**36**、empty_patch=**14**（其中 rate_limit 关联 2、quota 关联 2）。**结论：非异常**——① 32 个 rate_limited 里 30 个仍产出有效 patch（retry `_rerun_done`/`_rerun_count` 已收敛）；② 14 个 empty_patch 全 `_wall_s>10s`（55–122s），按 `is_predicted()` 判为「模型真跑了但无产出」= 能力型空答，合法 0 分，非 infra 损失；③ 仅 2 个空答与 rate_limit/quota 相关（sphinx-7440 等，wall>10s 仍判能力型）。即 doubao 偶发配额/限流压力存在但 retry 机制消化，无卡死。
+- git：HEAD==origin/main，无本线待提交文件（仅 MEMORY 本轮心跳待提交）。
+- 无待办。WAITING:1（predict 运行中）。
 
 ## wake1506 01:02 · 空闲巡检（无新令，6×500 predict 运行中）
 
