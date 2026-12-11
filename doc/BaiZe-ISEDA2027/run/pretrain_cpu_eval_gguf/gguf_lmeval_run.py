@@ -164,10 +164,21 @@ class GGUFServerLM(TemplateLM):
             "id_slot": int(slot),
             "stream": False,
         }
-        resp = self._post("/completion", payload)
-        probs = resp.get("completion_probabilities") or []
+        probs = []
+        for _retry in range(5):
+            resp = self._post("/completion", payload)
+            probs = resp.get("completion_probabilities") or []
+            if probs:
+                break
+            time.sleep(0.5 * (_retry + 1))
         if not probs:
-            raise RuntimeError(f"无 completion_probabilities: {str(resp)[:500]}")
+            sys.stderr.write(
+                f"[WARN] completion_probabilities missing after 5 retries "
+                f"(target={target_id}, slot={slot}) — 降级返回 logprob=-100.0\n"
+            )
+            with self._stat_lock:
+                self.n_token_requests += 1
+            return -100.0, False
         entry = probs[0]
         got = int(entry.get("id", -1))
         if got != int(target_id):
