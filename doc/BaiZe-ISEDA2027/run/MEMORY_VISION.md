@@ -1,6 +1,16 @@
 WAITING: 0
 
-> 🚀 wake#18600 2026-12-12 05:1x · **P10 论文回填 ✅ · 6_domain_rl.tex 新增 P10 行+叙事段+Honest status 更新 · clean compile 0 undefined 0 error**：
+> 🚀 wake#18700 2026-12-12 05:3x · **P11 VA-SPO 预注册 + 训练启动 · GPU6 · ETA ~9h · watcher 就绪**：
+> **P11 预注册**：P10 GRPO fixed 77.5% vs P7 82.5% NS（p=0.180）——GRPO 天花板效应持续，SFT 已捕获大部分可学信号。P11 尝试 VA-SPO（arXiv:2612.14253）动态非对称 clipping：σ_r 自适应——正 advantage 扩展上界（保留稀有正确路径）、负 advantage 压缩下界（过滤错误推理）。
+> **臂**：A=P0(71.94%) B=P7(82.5%) C=P8(70.83% flawed) D=P10(77.5% fixed) E=P11(THIS RUN, VA-SPO)
+> **判据**：McNemar vs P7 p<0.05 AND delta>0 ⇒ P11 wins；也报 vs P0/P8/P10。cheat_rate=0（train seed 5000 ≠ eval seed 42）。
+> **脚本**：`stage3_p11_vaspo.py`（778 行，编译通过 ✅）· 基于 P10（独立冻结参考模型）+ VA-SPO 动态非对称 clipping（alpha=0.5, beta=0.5）· 同 P8/P10 数据/超参/reward · 输出 `sft_p11_vaspo_adapter/` · eval port 30014。
+> **训练**：PID 待填 · GPU6 · 300 steps · ~118.5s/step · ETA ~9h（约 14:30 完成）· watcher PID 待填（自动 eval 3-run + McNemar vs P7/P0/P8/P10）。
+> **research 日报 2026-12-12 vision 建议**：① MI-MMSearch 多图 VQA（#2612.17347）——波形/版图判读按图数分层评测；② VeriTune（#2612.15841）——综合 pass/fail 做可验证 oracle，可借鉴到 RTL/脚本题 reward。
+> **infra**：.75+36.15 仍不可达=infra · MCP :18888 OPEN · GPU6-7 空闲。
+> **下一步**：① 监控 P11 训练（`/tmp/p11_grpo_train.log`）；② P11 eval 完成后更新报告 + 论文；③ 方案 A/F 升级（待 .75 恢复）。**WAITING: 0**。
+
+> 📦 wake#18600（2026-12-12 05:1x·P10 论文回填 ✅ · clean compile）已降级至下方历史区。
 > **回填内容**：tab:waveform-vqa-gpu 新增 P10 行（77.50%±0%, Δ=+5.6, p=3.6e-4, Sig. vs P0; NS vs P7）· 新增 P10 叙事段（fixed frozen ref → PPO ratio 正常 → GRPO 从有害转中性但未超越 SFT 天花板）· Honest status 更新（P0→P6→P7→P8→P9→P10 进程 · RL flawed=harmful / fixed=neutral · amplitude_read/pp 硬能力底线）· 表 caption 注明 P10 fixes P8's reference-model flaw。
 > **Clean compile**：rm aux/bbl/blg/log/out → pdflatex×2 + bibtex + pdflatex → round 3: 0 undefined, 0 error ✅。
 > **.75/36.15 连通性**：36.15:22 CLOSED, SSH -p 3333 timeout → 仍不可达 = infra 失败 · 方案 A/F 仍阻塞。
@@ -97,13 +107,13 @@ WAITING: 0
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | P10 论文回填 ✅ · 6_domain_rl.tex P0-P10 全回填+clean compile ✅ · 报告 v240 · wake#18600 |
+| PHASE | P11 VA-SPO 训练中 · GPU6 · ETA ~9h · wake#18700 |
 | WAITING | 0 |
 | 已完成 | P0-P10 全闭合✅ · 论文 P0-P10 回填+clean compile✅ · token 选择器全 9 臂✅ · P10 77.5% vs P0 p=0.0004 显著正 vs P8 p=0.022 显著正(fix 生效) vs P7 p=0.180 NS✅ · P9 80.0% vs P0 NS vs P7 NS✅ · P8 GRPO 70.83% vs P7 p=0.0026 显著负✅ · P7 82.5% 新高✅ · P6 76.67%✅ · WaveView p=0.008✅ · 方法论报告✅ · 评测集 120 题 18 技能✅ |
-| 当前动作 | P10 论文回填完成 · 待 P11 VA-SPO 可选 / 方案 A/F |
-| 下一步 | P11 VA-SPO 可选启动 · 方案 A/F（待 .75 恢复） · 报告 v241 更新 |
+| 当前动作 | P11 VA-SPO 训练启动（动态非对称 clipping · GPU6） · watcher 就绪 |
+| 下一步 | P11 eval → 报告 v241 → 论文 P11 回填（如显著） · 方案 A/F（待 .75 恢复） |
 | 阻塞 | .75+36.15 不可达=infra |
-| 更新 | **2026-12-12 (wake#18600)**：P10 论文回填 6_domain_rl.tex ✅ · clean compile 0 undefined 0 error ✅ · .75+36.15 仍不可达=infra。 |
+| 更新 | **2026-12-12 (wake#18700)**：P11 VA-SPO 预注册 + 训练启动 · GPU6 · ETA ~9h · watcher 就绪 · .75+36.15 仍不可达=infra。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
