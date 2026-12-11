@@ -1,16 +1,22 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
-<!-- HEALTH: 2026-12-11 19:0x: wake1430 空闲巡检。6×500 predict(1211_doubao6x500) 健康运行 ~110min：done arm0-5=38/23/82/104/101/20(合计368/3000)、ERROR=0、429=0、gw_proxy×6 UP(9100-9105)、22 run_single+4 run_qiming alive。无新令(HEAD==origin/main，inbox 最新 RUN_ID 362 DONE)。WAITING:1。 -->
+<!-- HEALTH: 2026-12-11 19:0x: wake1431 空闲巡检。6×500 predict(1211_doubao6x500) 健康运行 ~115min：done arm0-5=44/26/86/112/105/22(合计395/3000)、ERROR=0、429=0、gw_proxy×6 UP(9100-9105)、23 run_single+4 run_qiming alive。无新令(HEAD==origin/main，inbox 最新 RUN_ID 362 DONE)。WAITING:1。 -->
 <!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 修复前 policy 引擎未加载(轴1)、arm8 误带 policy(轴2)。run3/run1/run2 policy 结论作废已加 INVALID 水印。RCA: reports/report_harness_policy_config_rca_zh.html（B1-B5 VERIFIED；B6 追溯式 PARTIAL） -->
 ```
 PHASE:        Phase 8 · 10臂→6臂 重启评测（run_tag=1211_doubao6x500 · 2026-12-11 用户令）
 已完成:       停 10×500(终值~2389/5000 归档) · 新增 6x500 脚本(commit 1e1bee33a6) · run_tag 加日期前缀 1211_doubao6x500(commit 983e6cd38c) · 旧 doubao6x500 产物归档 · canary 复验 PASS · 放 6×500 全量
-  当前动作:     wake1430 19:0x: 空闲巡检，6×500 predict 健康运行 ~110min（done arm0-5=38/23/82/104/101/20=368/3000，0 ERROR 0 429）。
+  当前动作:     wake1431 19:0x: 空闲巡检，6×500 predict 健康运行 ~115min（done arm0-5=44/26/86/112/105/22=395/3000，0 ERROR 0 429）。
   下一步:      巡检 predict 进度/429/ERROR；收口后 eval_doubao_6x500.sh + gen_report_6way + archive_traces_by_runtag.py 打包 trace。
   阻塞:         无
    ERROR_COUNT:  0
 ```
+
+## wake1431 19:0x · 空闲巡检（无新令，6×500 predict 运行中）
+
+- 只读复核：inbox 最新 RUN_ID 362（outbox 已 DONE）；任务书最新 = run_tag 带日期前缀（wake1418 已执行）。git fetch 后 HEAD==origin/main（`123f7c4436` vision auto-commit，无本线文件；`m` 为 swebench 仓库 submodule 残留、`??` 均为别线/intern 残留）。无新令。
+- **6×500 predict（1211_doubao6x500）健康运行 ~115min**：done/500：arm0-5 = **44/26/86/112/105/22**（合计 **395/3000**；arm5=qiming，目录 `predictions_ablate_arm5_1211_doubao6x500`）。ERROR=0（`grep -rl '"status":"error"'`=0）。429=0。gw_proxy×6 UP（ss 9100-9105）。23 run_single + 4 run_qiming_predict 存活。arm1（无 policy zhulong medium，含 spawn_agent）最慢（26），与历史一致非 bug。
+- 无待办。WAITING:1（predict 运行中）。
 
 ## wake1430 19:0x · 空闲巡检（无新令，6×500 predict 运行中）
 
