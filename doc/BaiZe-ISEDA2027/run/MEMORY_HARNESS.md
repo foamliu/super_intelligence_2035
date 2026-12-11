@@ -1,16 +1,25 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
-<!-- HEALTH: 2026-12-11 13:25: 用户令「trace 隔离」已闭环。10×500 全量 predict 健康运行中（10 臂全 RUN、done≈927/5000、ERROR=0、infra=1 arm4、429 无新增降并发，非风暴）。trace 隔离复核 OK（qiming_arm9_sessions_doubao10x500/ 26 case；9 个 cline_data_ablate_*_doubao10x500/；无 untagged 残留）。等 predict 收口后 eval + gen_report + archive_traces_by_runtag.py。 -->
+<!-- HEALTH: 2026-12-11 13:26: 用户令「trace 隔离」已闭环。10×500 全量 predict 健康运行中（10 臂全 RUN、done≈949/5000、ERROR=0、infra=1 arm4、429 无新增降并发，非风暴）。trace 隔离复核 OK（qiming_arm9_sessions_doubao10x500/ 27 case；9 个 cline_data_ablate_*_doubao10x500/；无 untagged 残留）。等 predict 收口后 eval + gen_report + archive_traces_by_runtag.py。 -->
 <!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 修复前 policy 引擎未加载(轴1)、arm8 误带 policy(轴2)。run3/run1/run2 policy 结论作废已加 INVALID 水印。RCA: reports/report_harness_policy_config_rca_zh.html（B1-B5 VERIFIED；B6 追溯式 PARTIAL） -->
 ```
 PHASE:        Phase 7 · trace 按 run_tag 隔离 + 报告归档信息节 + 重跑（2026-12-11 新用户令）
 已完成:       改 run_qiming_predict.py（--run-tag 隔离 QIMING_HOME_ROOT）· launch_doubao_10x500.sh（arm9 传 --run-tag）· canary_doubao_10x500.sh（arm9 补 --run-tag）· 新增 archive_traces_by_runtag.py · gen_report_10way_doubao_pro_500.py（归档信息节）· commit+push（804049e517 + 9e9603c4eb + a07f471579）· 停旧 predict · 归档旧产物 · 重跑 canary（qiming 落 tagged 目录验证 OK）· 放 500 全量
- 当前动作:     wake1371 13:25: 10×500 predict 健康运行中（10 臂全 RUN，arm0-9 done=69/67/73/54/150/113/129/135/111/26，合计~927/5000；ERROR=0、infra=1(arm4)；429 无新增降并发）。
+ 当前动作:     wake1372 13:26: 10×500 predict 健康运行中（10 臂全 RUN，arm0-9 done=72/67/74/55/154/117/131/138/114/27，合计~949/5000；ERROR=0、infra=1(arm4)；429 无新增降并发）。
 下一步:      predict 收口后 eval + gen_report（含归档信息节）+ archive_traces_by_runtag.py 打包 trace；期间巡检进度/429。
 阻塞:         无
 ERROR_COUNT:  0
 ```
+
+## wake1372 13:26 · 空闲巡检（无新令，predict 运行中）
+
+- 只读复核：inbox 最新 RUN_ID 362（outbox 已 `DONE 362`）；任务书最新 = trace 隔离令（wake1340/1341 已闭环）；git fetch 后 HEAD==origin/main（f9752b1f6b，新增仅 data/zhulong/vision/designflow/pretrain 心跳）。无新令。
+- **10×500 predict 健康运行中**：`launch_doubao_10x500.sh status` 10 臂全 RUN。done/500：arm0-9 = **72/67/74/55/154/117/131/138/114/27**（合计 ~949/5000）。patch≈done、infra=1(arm4) ⇒ **0 真实 ERROR**（`grep -rl '"status":"error"' predictions_ablate_*_doubao10x500/*.json` = 0）。
+- **429 巡检**：`grep -h 'adaptive.*429' /tmp/launch_doubao_10x500_*.log` = 0 新增降并发；臂持续产出、无风暴。
+- **trace 隔离复核**：qiming → `qiming_arm9_sessions_doubao10x500/`（27 case，= arm9 done 数）；cline/zhulong → `cline_data_ablate_<0-8>_doubao10x500/`（9 目录齐全）；无 untagged `qiming_arm9_sessions/` 残留；✅ 隔离成立。
+- **gw_proxy 复核**：`ss -tln` 9100-9109 全 LISTEN（10 端口；status 脚本 "DOWN" 为 grep 空串显示 bug）。
+- 无待办。WAITING:1（predict 运行中）。
 
 ## wake1371 13:25 · 空闲巡检（无新令，predict 运行中）
 
@@ -144,19 +153,4 @@ ERROR_COUNT:  0
 - **canary 结果（每臂 1 题 astropy__astropy-12907）**：✅ policy 臂 4-7 各 1 个 `policy_audit.ndjson`（`plugin.ready=1`、`deny=1`、`run_commands_allow=0`，均含 run_tag `doubao10x500`）；✅ arm8 `cline_policy` 0 audit（无 policy）；✅ arm1/2/4/5/6/7/8/9 出 patch/预测；arm0/arm3（zhulong 非 policy 臂，同二进制，慢）未等完成即 kill（会在全量里重跑，无损失）。
 - **已放 500 全量 predict**：`launch_doubao_10x500.sh` 起 10 臂 workers=8（arm0-8 zhulong/zhulong-policy/cline + arm9 qiming workers=3），doubao-pro 探活 HTTP 200、10 代理 UP、config hash manifest 已写（`ids_sha=a6b0fd7c…`）。predict 异步运行中。
 - **trace 落 NFS**（沿用上条令）：cline/zhulong session → `/nas_inference/app.e0031982/harness_traces/cline_data_ablate_<id>_doubao10x500/`；qiming → `.../qiming_arm9_sessions/`；git workdir 仍 /dev/shm。
-- 下一步：predict 收口后 `bash eval_doubao_10x500.sh` → `gen_report_10way_doubao_pro_500.py`。WAITING:1（predict 运行中）。
-
-> 📦 wake1333~wake1233 心跳原文（10×100 收口 + trace NFS 迁出 + policy 证据 + 历史消融）→ ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-11 wake1333~wake1233」节
-
-## 关键路径速查
-
-- **harness 源码**：`/nas_train/app.e0031982/harness/`
-- **产物目录**：`doc/BaiZe-ISEDA2027/run/harness/`
-- **ablation 预测目录**：`run/harness/swebench_verified_full/predictions_ablate_{0-8}_run{1,2,3}/`
-- **ablation 清单**：`run/harness/swebench_verified_full/ablation_set_{100,200}.txt`
-- **报告**：`reports/report_harness_9way_ablation_100_{,run2_}zh.html`
-- **429-poison rerun 脚本**：`run/harness/swebench_verified_full/restart_rerun_run3.sh`
-- **eval 脚本**：`run/harness/swebench_verified_full/eval_all_arms_run3.sh`
-- **报告生成器**：`run/harness/gen_report_9way_200_run3.py`
-- **9 路消融配置**：arm0-7=zhulong(policy×compact×thinking); arm8=cline-patched 3.0.76; model=deepseek-v4-flash
-- **金标清单 sha256**：`a88158d237824dfbd2fb780eabefe0fdc4c2a29862eb9fa388
+- 下一步：predict 收口后 `bash eval_doubao_10x500.sh` → `gen_report_10way_doubao_pro_500.py`。WAITING:1（predi
