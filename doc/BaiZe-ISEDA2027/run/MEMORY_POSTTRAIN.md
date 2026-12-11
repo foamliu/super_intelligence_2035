@@ -5,25 +5,25 @@
 
 WAITING: 0
 
-> 🟡 **wake1534（2026-12-12 02:36 · heartbeat · survey2 #3 codegen 97 .py / 154 task dirs, 10 active workers, 4 tasks remaining · 🔴 sandbox .75 internal IP (10.129.32.75) unreachable from 36.15 (100% packet loss), external IP (10.251.36.75) pingable from .17 but SSH/ports closed · tunnel re-established: old PID 1501818 killed (stale conn), new PID 1238743 via localhost:3333→36.15 SSH works, but 10.129.32.75 still unreachable from 36.15)**：
-> - **infra 部分**：RAG :9003 UP(404) / MCP :18888 UP(404) / vLLM :8097 serving minicpm5-2b(PID 1040012, GPU4 38823MB 100%util) ✅ / tunnel SSH relay UP (localhost:3333 → 36.15 OK) / sandbox ports listening but forwarded conn timeout (10.129.32.75 unreachable)
-> - **🔴 sandbox .75 status**：external 10.251.36.75 pingable(0% loss) but port 22 timeout + ports 8664/8665 closed; internal 10.129.32.75 NOT pingable from 36.15(100% loss). Tunnel re-established (PID 1238743) but sandbox services unreachable. **eval 仍无法产出 pass/fail**.
+> 🟡 **wake1535（2026-12-12 04:28 · heartbeat · survey2 #3 codegen 98 .py / 155 task dirs, 8 active workers, 3 tasks remaining (156-158 not started) · 🔴 sandbox .75: ICMP from .17 now works (0% loss to 10.129.32.75) BUT all ports still closed + SSH inaccessible from both .17 and 36.15 · from 36.15 still 100% packet loss · services not running on .75 · eval 仍无法产出 pass/fail)**：
+> - **infra 部分**：RAG :9003 UP(404) / MCP :18888 UP(404) / vLLM :8097 serving minicpm5-2b(PID 1040012, GPU4 38823MB 100%util) ✅ / tunnel SSH relay UP (localhost:3333 → 36.15 OK) / sandbox ports TCP-open locally but HTTP 000 (forwarded conn fails: .75 services down)
+> - **🔴 sandbox .75 status**：NEW: 10.129.32.75 pingable from .17 (0% loss, ~0.4ms) — improved from wake1534. BUT all ports (8664/8665/8653/8669/8667/8668/22) CLOSED from .17. From 36.15: 10.129.32.75 still 100% packet loss + all ports closed. SSH to .75 timeout on both IPs (10.129.32.75 + 10.251.36.75). **Cannot restart services — no SSH access. eval 仍无法产出 pass/fail.**
 > - **GPU**：GPU0-3=root SGLang(Qwen3.8-27B TP4 ~44GB/卡) / GPU4=vLLM minicpm5-2b(38823MB,100%util) / GPU5 空 / GPU6=vision(24395MB) / GPU7 空
-> - **survey2 进展**：orch PID 866249 running(~4.5h). #3 codegen 97 .py / 154 task dirs, 10 active workers, 4 tasks remaining (155-158). ETA ~03:15.
+> - **survey2 进展**：orch PID 866249 running(~8.5h). #3 codegen 98 .py / 155 task dirs, 8 active workers on tasks 151-155, 3 tasks remaining (156-158 not started). ETA ~05:30.
 >   - **#1 Llama-3.2-3B** ✅ DONE — FATAL: no JSONL(hermes parser incompatible,0 .py). Summary saved(infra_fail).
->   - **#2 MiniCPM5-1B** ✅ DONE — 158 entries,6 .py(1B too small). eval fail(sandbox down). pass=N/A. V1+V2 PASS. Summary saved.
->   - **#3 MiniCPM5-2B** 🔄 RUNNING — codegen started 22:06, **97 .py / 154 task dirs, 10 active workers, 4 tasks remaining**. V1 PASS (curl :8097/v1/models returns minicpm5-2b). V4 PASS (5/5 traces: modelInfo.id=minicpm5-2b). batch=2026_1211_220615. ETA ~03:15.
+>   - **#2 MiniCPM5-1B** ✅ DONE — 158 entries,5 .py(1B too small). eval fail(sandbox down, no final_report.json). pass=N/A. V1+V2 PASS. Summary saved.
+>   - **#3 MiniCPM5-2B** 🔄 RUNNING — codegen started 22:06, **98 .py / 155 task dirs, 8 active workers, 3 tasks remaining (156-158)**. V1 PASS (curl :8097/v1/models returns minicpm5-2b). V4 PASS (5/5 traces: modelInfo.id=minicpm5-2b). batch=2026_1211_220615. ETA ~05:30.
 >   - **#4-9 待跑**(all models downloaded ✅): nemotron-3-nano-4b(--trust-remote-code,hermes) / granite-4.2-3b(granite4) / lfm2.5-8b-a1b(--trust-remote-code,lfm2) / lfm2.5-2.6b(--trust-remote-code,lfm2) / gemma-4-e2b(gemma4_engine) / qwen4-35b-a3b(SGLang,auto)
 >   - **所有9模型权重✅ confirmed** + **所有 parser✅ verified in vLLM venv**
 > - **12-09 order 7 models all complete ✅**: Qwen3.5-4B=33.54% / Qwen3.5-9B=46.20% / Gemma4-E2B=4.43% / Gemma4-E4B=34.18% / Phi-4-mini=0%(infra,6+ parsers tried) / Granite4.2-8B=0%(infra,3 parsers tried) / Ministral3-8B=39.24%. survey1 (17 models, HTML report delivered)
 > - **GLM-5.2 reference done ✅**: rerun4=73.42%(116/158), user=83.3±3.1
 > - **Re-eval script ready**: `baize_posttrain_survey2_reeval.sh` — run after sandbox .75 recovers.
-> - **plan**: orch continues #3-9 codegen (sandbox-independent, eval will fail but summaries saved as infra_fail); .75 内网恢复后 run re-eval script
+> - **plan**: orch continues #3-9 codegen (sandbox-independent, eval will fail but summaries saved as infra_fail); .75 services recover 后 run re-eval script; **无法 SSH 到 .75 重启服务，只能等待**
 > - **pretrain**：iter~457k/700k, ETA≈2027-01-03
 > - **loop**：posttrain loop PID 495769 running
-> - **git**：behind 2, unmerged MEMORY_PRETRAIN_2B.md (not our file), using temp-index commit method
+> - **git**：origin/main=ff09369bc9 (data heartbeat), no new posttrain commits needed this wake
 >
-> 📦 **wake1530-1533（2026-12-12 01:54-02:25 · heartbeat · superseded）**→ same state, #3 progressed from 89→96 .py, sandbox down throughout, tunnel stale.
+> 📦 **wake1530-1534（2026-12-12 01:54-02:36 · heartbeat · superseded）**→ same state, #3 progressed from 89→97 .py, sandbox down throughout, tunnel stale then re-established.
 
 > 📦 **wake1489-1502（2026-12-11 16:50-21:08 · heartbeat+survey2启动 · 均已被取代）**→ 要点：infra UP, survey1 闭合, survey2 启动, V1-V4 验证通过, git conflict resolved, all 9 weights confirmed.
 
@@ -99,10 +99,10 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake1534。**🟡 survey2 进行中 · 9 模型串行评测 + V1-V5 反欺诈协议 · #1-2 DONE(infra/sandbox) · #3 MiniCPM5-2B codegen 97 .py / 154 task dirs, 10 active workers, 4 tasks remaining, ETA~03:15 · 🔴 sandbox .75 internal IP unreachable from 36.15 (tunnel re-established PID 1238743 but 10.129.32.75 100% packet loss) · 所有 9 模型 downloaded ✅ · 12-09 order 7 models all complete ✅ · GLM-5.2 done 73.42% ✅**。**完整 survey1 结果**：GLM-5.2(cloud)=73.42% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(infra) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain step≈457k/700k ETA≈2027-01-03。
+- PHASE: posttrain-wake1535。**🟡 survey2 进行中 · 9 模型串行评测 + V1-V5 反欺诈协议 · #1-2 DONE(infra/sandbox) · #3 MiniCPM5-2B codegen 98 .py / 155 task dirs, 8 active workers, 3 tasks remaining (156-158), ETA~05:30 · 🔴 sandbox .75: ICMP from .17 works (NEW) but all ports closed + SSH inaccessible, services not running · 所有 9 模型 downloaded ✅ · 12-09 order 7 models all complete ✅ · GLM-5.2 done 73.42% ✅**。**完整 survey1 结果**：GLM-5.2(cloud)=73.42% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(infra) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain step≈457k/700k ETA≈2027-01-03。
   - 已完成: P0-P3预备✅;R1-R211✅;A0 5-run✅;A1 5-run✅;**survey1 17模型全部闭合✅**;GLM-5.2 4-run✅;**HTML 报告更新至 17 模型最终版✅**。
-  - **进行中**: survey2 orchestration (PID 866249, ~4.5h) — 9 模型串行：✅#1 llama-3.2-3b(0 .py,hermes parser incompatible,infra) → ✅#2 minicpm5-1b(6 .py,1B too small,eval no final_report sandbox down) → 🔄#3 minicpm5-2b(codegen 97 .py / 154 task dirs, 10 active workers, 4 tasks remaining, V1+V4 PASS, ETA~03:15) → #4 nemotron(✅downloaded,hermes parser,--trust-remote-code) → #5 granite-4.2-3b(✅downloaded,granite42 parser) → #6 lfm2.5-8b-a1b(✅downloaded,lfm2 parser,--trust-remote-code) → #7 lfm2.5-2.6b(✅downloaded,lfm2 parser,--trust-remote-code) → #8 gemma-4-e2b(✅downloaded,gemma4 parser) → #9 qwen4-35b-a3b(✅downloaded,SGLang auto parser)。**所有 parser 已验证存在于 vLLM venv __init__.py**。
-  - 下一步: **orch 自动继续 #3 完成后 #4-9 codegen(sandbox-independent, eval will fail but summaries saved as infra_fail); sandbox .75 内网恢复后 run `baize_posttrain_survey2_reeval.sh`; 主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-03**。
+  - **进行中**: survey2 orchestration (PID 866249, ~8.5h) — 9 模型串行：✅#1 llama-3.2-3b(0 .py,hermes parser incompatible,infra) → ✅#2 minicpm5-1b(5 .py,1B too small,eval no final_report sandbox down) → 🔄#3 minicpm5-2b(codegen 98 .py / 155 task dirs, 8 active workers, 3 tasks remaining (156-158), V1+V4 PASS, ETA~05:30) → #4 nemotron(✅downloaded,hermes parser,--trust-remote-code) → #5 granite-4.2-3b(✅downloaded,granite42 parser) → #6 lfm2.5-8b-a1b(✅downloaded,lfm2 parser,--trust-remote-code) → #7 lfm2.5-2.6b(✅downloaded,lfm2 parser,--trust-remote-code) → #8 gemma-4-e2b(✅downloaded,gemma4 parser) → #9 qwen4-35b-a3b(✅downloaded,SGLang auto parser)。**所有 parser 已验证存在于 vLLM venv __init__.py**。
+  - 下一步: **orch 自动继续 #3 完成后 #4-9 codegen(sandbox-independent, eval will fail but summaries saved as infra_fail); sandbox .75 服务恢复后 run `baize_posttrain_survey2_reeval.sh`; 无法 SSH 到 .75 重启服务，只能等待; 主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-03**。
   - GPU 现状: GPU0-3=root SGLang(Qwen3.8-27B TP4 ~44GB/卡) / GPU4=vLLM minicpm5-2b(38823MB,100%util) / GPU5 空 / GPU6=vision(24395MB) / GPU7 空。
 - 阻塞: R0=诚实负结果(proxy reward 无方向信号);R2 5-run mean≈0.475% decisively负;RL 基座=MiniCPM5-2B/SFT step105。verl 0.4.0 GRPO 结论性 BLOCKED(自写单进程 GRPO loop 替代)。**正式 SFT/RL 阻塞于 pretrain ckpt ETA≈2027-01-03**。
 - 未完成指令: **wake1440 用户令**（survey 复测+infra 清零+补充5模型）**全部闭合✅**。A=GLM-5.2 rerun4✅73.42%; B=17模型 trace 审查+infra 清零（3个0%模型=parser不兼容/服务器崩溃，无法清零，如实标注infra）; C=补充5模型全部完成（Qwen3.5-2B✅3.80%/MiniCPM5-2B✅39.87%/MiniCPM5-1B✅72.15%/MiniCPM5-15B-A2.5B SKIP(MoE)/Ministral-3-8B✅39.24%）+Llama-3.2-3B✅0%(infra)+Phi-4-mini✅0%(infra)+Granite✅0%(infra)。**1209 用户令 7 模型全部完成**。
