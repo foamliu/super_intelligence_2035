@@ -1,11 +1,12 @@
 WAITING: 0
 
-> 🚀 wake#11300 2026-12-11 09:0x · **报告 v178 更新 · leverage@0.05 推进至 90/120**：
-> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v178：leverage@0.05 从 80/120 推进至 90/120(55.56%) · P9 rescue prep 完成（3007 条） · 全报告 leverage 进度同步刷新。
-> token 选择器实验 PID 269473 持续运行中（GPU6, 28%）。RARS 全 3 预算已完成（51.67%/53.33%/53.33% · 10% 饱和）。
-> **下一步**：① leverage@0.05 完成后继续 leverage@0.1/0.25 + FPS 全 3 预算 → 全 9 臂分析；② P9 rescue SFT（3007 条就绪）；③ 方案 A/F 升级（待 .75 恢复）。**WAITING: 0**。
+> 🚀 wake#11400 2026-12-11 09:3x · **报告 v179 · leverage@0.05 完成 · P9 rescue SFT 启动**：
+> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v179：leverage@0.05 完成 53.33%(64/120) · 与 rars@0.1/0.25 持平 · 5% 预算即达 RARS 10% 水平 · leverage@0.1 进行中。
+> **P9 rescue SFT 启动**（PID 368283, GPU7, `CUDA_VISIBLE_DEVICES=7`）：3007 条 · 1 epoch · lr=2e-5 · 从 P7 adapter 继续 · ~10.65s/step → ETA ~8.4h（~18:00 完成）。
+> token 选择器实验 PID 269473 持续运行中（GPU6, 29%）。RARS 全 3 预算完成（51.67%/53.33%/53.33% · 10% 饱和）· leverage@0.05 完成（53.33%）· leverage@0.1 进行中。
+> **下一步**：① leverage@0.1/0.25 + FPS 全 3 预算 → 全 9 臂分析；② P9 rescue SFT 完成后 eval 3-run + McNemar vs P7/P0；③ 方案 A/F 升级（待 .75 恢复）。**WAITING: 0**。
 
-> 📦 wake#11200（2026-12-11 08:3x·RARS 全 3 预算完成·leverage@0.05 进行中·报告 v177）已降级至 `daily-memories-vision/2026-12-10.md`。
+> 📦 wake#11300（2026-12-11 09:0x·报告 v178·leverage@0.05 推进至 90/120）已降级至 `daily-memories-vision/2026-12-10.md`。
 
 > 🚀 wake#10900 2026-12-11 06:3x · **P8 GRPO 3-run eval 全部完成 · McNemar done · 论文回填 P8 行 + clean compile ✅**：
 > **P8 GRPO 3-run eval**：70.83%±0%（85/120 × 3 完全一致）· cheat_rate=0。
