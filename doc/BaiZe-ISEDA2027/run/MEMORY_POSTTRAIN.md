@@ -5,14 +5,14 @@
 
 WAITING: 0
 
-> 🟢 **wake1491（2026-12-11 17:55 · survey2 Llama-3.2-3B codegen progressing · V1-V4 PASS · proxy down for 2 models）**：
-> - **infra 健康**：RAG :9003 UP(404) / MCP :18888 UP(404) / SSH tunnel PID 1501818 alive
+> 🟢 **wake1492（2026-12-11 17:59 · survey2 Llama-3.2-3B codegen progressing · ALL 9 models now have weights）**：
+> - **infra 健康**：RAG :9003 UP(404) / MCP :18888 UP(404) / SSH tunnel alive
 > - **GPU**：GPU0-3=root SGLang ~44GB/卡 / GPU4=vLLM llama-3.2-3b(39GB,--gpu-memory-utilization 0.85) / GPU5-6 空 / GPU7=vision
-> - **pretrain 现状**：step~452941/700k ETA≈2027-01-03
-> - **survey2 进行中**：orchestration PID 824170 运行中。Llama-3.2-3B：V1 PASS(id=llama-3.2-3b) / V2 PASS(localhost:8097) / V3 WARN(VRAM=39GB=vLLM 0.85 pre-alloc,正常) / V4 PASS(trace modelInfo.id=llama-3.2-3b,无 cloud fraud)。codegen batch=2026_1211_173325, 8 workers, task002 完成 426s, 已到 task009, ETA~2h
-> - **模型下载状态**：LFM2.5-2.6B ✅(5.3GB) / LFM2.5-8B-A1B ✅(16.9GB) / granite-4.2-3b ❌(缺 shard1, proxy 503) / Nemotron-3-Nano-4B ❌(无 weights, proxy 503)。代理 172.19.92.23:13128 返回 503(temporary)。7/9 模型有 weights 可测, 2 个将 skip(infra)
+> - **pretrain 现状**：step~454k/700k ETA≈2027-01-03
+> - **survey2 进行中**：orchestration PID 824170 运行中。Llama-3.2-3B：V1-V4 PASS。codegen batch=2026_1211_173325, 8 workers, 13/158 tasks done, ETA~2h(≈19:30)
+> - **模型下载状态**：✅ ALL 9 models now have local weights! granite-4.2-3b ✅(6.9GB,2 shards) / Nemotron-3-Nano-4B ✅(7.5GB) / LFM2.5-2.6B ✅(5.2GB) / LFM2.5-8B-A1B ✅(16GB) — proxy 503 已恢复, 下载完成
 > - **vLLM venv**：`/tmp/vllm_local_venv`（local disk, 40s startup）
-> - **git**：origin/main=129b07d8aa(wake1488) / 本线最后提交=129b07d8aa(wake1488)
+> - **git**：origin/main=44a05875bb(data) / 本线最后提交=dddaa37025(wake1491)
 > - **ops inbox**：无 posttrain 新令
 > - **loop**：posttrain loop PID 495769 运行中
 
