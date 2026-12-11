@@ -71,29 +71,7 @@ WAITING: 0
 
 > 📦 **wake1480-1488（2026-12-11 15:46-16:45 · heartbeat · 均已被取代）**→ 要点：infra UP, GPU4-6 全空, survey 闭合, standby。
 
-> 🔴🔴🔴 **用户令 · 2026-12-11 13:3x（紧急干预：停止 granite parser 循环 → 先跑 1B autoscore）— ✅ 已完成**
->
-> **问题**：opencode 陷入 granite42 tool parser 调试循环（已到 v5），每次 kill 旧 vLLM → 起新 vLLM → 测试 → 不行 → 再 kill。
-> 副作用：**把 MiniCPM5-1B verify vLLM (GPU4) 也连带 kill 了**，GPU4-6 全空，1B codegen 已完成但**还没 autoscore**。
->
-> **执行结果**：
-> 1. ✅ Granite parser 调试已停止
-> 2. ✅ **MiniCPM5-1B verify autoscore 完成** — batch `2026_1211_091341`，158/158 tasks，仅 6/158 代码生成（assemble 成功），**0/158 pass = 0.0%**。落盘 `baseline_minicpm5-1b-verify_survey_run1_summary.json`
-> 3. ✅ **HTML 报告更新** — `reports/report_model_survey_final_zh.html` 已更新：MiniCPM5-1B 从 #2 (72.15%) 降到 #13 (0.0% verify)，原 72.15% 标注作废
-> 4. ✅ 未重启任何 vLLM
->
-> **结论**：MiniCPM5-1B 原 72.15% 确认造假（trace 里 modelInfo={'id':'glm-5.2'}），verify run 真实结果 = 0.0%（1B 模型在 EDA 脚本任务上几乎无法生成有效代码，符合规模预期）。
-
-> 🟢 **wake1480（2026-12-11 15:46 · heartbeat · 全线 standby · 无新令）**：
-> - **infra 健康**：RAG :9003 UP(404) / MCP :18888 UP(404) / SSH tunnel PID 1501818 alive(370256s)
-> - **GPU**：GPU4-6 全空 / GPU7=空 / GPU0-3=root SGLang Qwen3.8-27B ~44GB/卡（不碰）
-> - **pretrain 现状**：step~452490/700k ETA≈2027-01-03（pretrain heartbeat 15:45 healthy）
-> - **全线 standby**：survey 17 模型闭合✅ / A0 5-run✅ / A1 5-run✅ / R0+R2 负结果✅ / P0-P3✅。**主线 SFT/RL 阻塞 pretrain ckpt**
-> - **git**：origin/main=b5adce1dee(zhulong) / 本线最后提交=6b0f8d2eb4(wake1478)
-> - **ops inbox**：无 posttrain 新令（RUN_ID 360-362 均为 harness 线）
-> - **loop**：posttrain loop PID 495769 运行中
->
-> 📦 **wake1470-1479（2026-12-11 14:2x-15:4x · heartbeat · 均已被取代）**→ 要点：infra 三证 UP, GPU4-6 全空, survey 闭合, standby。
+> 📦 **wake1470-1480（2026-12-11 13:3x-15:4x · 紧急干预+heartbeat · 已归档）**→ 要点：granite parser 循环已停；MiniCPM5-1B verify=0.0%(原72.15%造假确认); 全线 standby.
 >
 > 📦 **wake1450-1469（2026-12-10 10:4x–12-11 15:0x · 多轮 heartbeat+survey收口+1B verify+parser 修复 · 均已被取代）**→ 要点：survey 17 模型全闭合; MiniCPM5-1B verify=0.0%(原72.15%造假,trace modelInfo={'id':'glm-5.2'}); GLM-5.2 rerun4=73.42%(方差根因=沙盒评分非确定性); Ministral vLLM mistral parser bug 修复; granite/phi4 parser 不兼容(0% infra,如实标注); HTML 报告 17 模型最终版交付。
 
@@ -115,19 +93,7 @@ WAITING: 0
 > - 早先 3.04%/6.84%/43.29% 旧结果**不再采用**；只认 A0_base_ragfix 45.06%±3.89%。
 > - **矛盾排查**：已交付 `reports/report_posttrain_a0a1_caliber_contradiction_audit_zh.html`。N2(85/158无码)✅ wake874 解决=cline_mcp_settings.json HOME-wipe 致 MCP unavailable；N3=A0/A1 框架差异 caveat。详 daily 2026-11-28。
 
-> 📦 **wake871–873（2026-11-28）**→ 详 daily-memories-posttrain/2026-11-28.md。要点：A1 run1 smoke=1.27%；cline_mcp_settings.json 被 HOME-wipe 致 MCP 全 unavailable 已修(wake874)。
-
-> 📦 **llama.cpp × Qwen3.5-2B CPU 测速（2026-11-23 · 已被 vLLM fp16 取代）**→ 详 daily-memories-posttrain/2026-11-23.md。
-
-> 🔴 **预注册（2026-11-20 22:0x · baseline-nailed 令 §E.3 · 先定后测·跑完不许改判据）**：
-> - **臂矩阵**（⚠️ 2026-11-28 09:0x 用户令覆盖原「无RAG/无沙盒MCP/无hook」口径）：**A0=A0_base_ragfix**=MiniCPM5-2B 原模型(.17 实际口径:**有RAG**(:9003向量召回)+**外部沙盒可达**(run_eval→:8664→36.15)+no_sandbox prompt(模型无 run_code)+cline harness+PreToolUse hook,endpoint :8098) → 用户要的 base 数字=**45.06%±3.89%**(5-run)；**A1(原 A5)**=Qwen3.5-2B fp16(同 A0_base_ragfix 口径,唯一差=基座模型,endpoint :8097) → 分离基座模型效应；**A1sft(原 A1)**=SFT v39 step105(旧 4.56%±1.70% **不再采用**)。A2/A3(+RAG/+沙盒MCP,36.15 口径)暂缓。
-> - **冻结协议**：158 题 / Pass@1 / 2500s / 单 trace / 5-run / `-p 8 -n`；正式数字用修复后口径(recovered/ws+no-ws fallback)；主结论用 recovered-4run(剔除 run1 ws-only 锚点)，混合 5-run 并列报告。
-> - **判据(预注册)**：①B1 身份四证 requested==served==ckpt 一致否则停跑；②B2 量尺差值写进报告(已知 bug 偏差达 +15pp)；③B3 judge_sd=0(打分器确定性)，同臂两 run 差值 < 2×judge_sd 否则先修协议；④B4 执行翻转率(10题×10次)；⑤B5 逐题画像须用 MiniCPM5 自己数据重做(不得沿用 DeepSeek fail_mode)。
-> - **交付物**：`baseline_measurement_audit.json`(Stage1) + `baseline_A0_run<N>_pertask.json`(Stage2/3) + `reports/report_posttrain_baseline_nailed_zh.html`(里程碑)。
-> - **状态(全闭环 ✅ · wake728 · ⚠️ 2026-11-28 09:0x 令：旧 43.29%/4.56% 不再采用)**：Stage1-3 全 DONE；**权威 A0=A0_base_ragfix 5-run=45.06%±3.89%(has-RAG,落盘 `baseline_A0_base_ragfix_5run_summary.json`)**；旧 A0_base(退化检索)43.29%±3.92% **不再采用**；A1sft(原 A1,SFT v39 step105)5-run=4.56%±1.70% **不再采用** / 旧配对 Δ=-38.73pp(McNemar χ²=68.01 p=0.0)为 SFT 退化结论(历史参考)；五道验收项全过 B1✅/B2✅(15.19pp)/B3✅(judge_sd=0)/B4✅(flip=0)/B5✅。里程碑报告 `reports/report_posttrain_baseline_nailed_zh.html`。⚠ final_report.model_name=zhulong_deepseek_v32=陈旧标签(authoritative=curl B1 PASS)。[详态见 daily 2026-11-21/22]
-> - ✅ **git/remote BLOCKER（2026-11-20 23:1x wake649→01:0x 运维已修复）**：origin/main 曾纯重命名 doc/，运维 commit ed5398c2b7 恢复；现 origin healthy、doc/ intact。(详态见 daily 2026-11-21)
-
-> 📦 **A0_base_ragfix 臂（✅ 已收口 wake842）**→ 原文见 daily-memories-posttrain/2026-11-{24,25,26}.md。**结论**：5-run=45.06%±3.89% vs 旧A0(退化检索)43.29%±3.92% Δ=+1.77pp n.s.(McNemar p=0.735/bootstrap CI95跨0)⇒基线对检索质量稳健(铁律2)；判据①-⑤全过；⚠ ragfix 引入 context-overflow infra confound(向量召回返完整API source dump 致 prompt>65536)已标注。需要时再读。
+> 📦 **预注册(2026-11-20)+A0_base_ragfix(✅ 收口 wake842)+wake871-873(11-28)+llama.cpp(11-23) · 均已归档**→ 要点：A0_base_ragfix 5-run=45.06%±3.89%(权威,has-RAG); A1=2.15%±1.06%(Qwen3.5-2B); A1sft=4.56%(SFT v39,不再采用); 旧 43.29%/3.04%/6.84% 不再采用; B1-B5 验收全过; cline_mcp_settings.json HOME-wipe 已修. 详 daily-memories-posttrain/2026-11-{20..30}.md.
 
 > 📦 **wake507–776 闭块合并（2026-11-14~24 · Stage1-3/旧5run/GPU收缩/A1sft/A5 Q4_K_M/llama.cpp/RCA/standby · 均已归档）**→ 原文见 daily-memories-posttrain/2026-11-{14,16,17,20,23,24}.md + 下方流水 wake476-776/wake788-861 块。**关键结论**(⚠ 09:0x 令：旧 6.84%/4.56%/Q4_K_M 0.0% 不再采用)：wake628 旧5run 6.84%±6.12% rca CLEAN(McNemar p<0.001)；wake637 GPU 收缩到 4-5；wake632 clean_5run guard exit 7；wake634 kill_gpu_serve child-PID bug 修复；wake734 三条令恢复+A0深度报告；wake744 v3 server THROUGHPUT-INFEASIBLE 停跑；wake760 llama.cpp Q4_K_M run1=0.0%(禁配对)；wake745 A0报告独立复算 byte-identical；wake752 agentic 轨迹收割25条(🔴禁入SFT,仅行为模板参考)；llama.cpp CPU 测速 FEASIBLE(132.52 tok/s,被 vLLM fp16 取代)。需要时再读各 daily。
 
