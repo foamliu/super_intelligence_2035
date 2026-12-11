@@ -231,6 +231,49 @@
   <tr><td><b>designflow</b></td><td>造「侧信道 / 木马 / PUF」题：① 判分固定威胁模型与可观测通道（#807/#808）；② 木马题必须给假阳率与测试成本，🚫 把「检测率 0」写成「无木马」（#808）；③ PUF 题报可靠性/唯一性/随机性 + 建模攻击预算（#809）。</td></tr>
 </table>
 
+<h3 class="sec">B 轨 · 经典论文（r403 追加 +3 → 812 · 并行上限 / 计算复杂度 / 页替换）</h3>
+<div class="card">
+  <h2>810. Validity of the Single Processor Approach to Achieving Large Scale Computing Capabilities（Amdahl 定律 · 并行加速的串行分数天花板）</h2>
+  <table class="kv">
+    <tr><th>出处 / 年份</th><td>AFIPS '67 (Spring)，pp.483–485 · <b>1967</b> · Gene M. Amdahl（独著；IBM，论文时）· DOI <a href="https://doi.org/10.1145/1465482.1465560">10.1145/1465482.1465560</a></td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>5711</b> / Crossref <b>2260</b>（查询日 2026-12-12）</td></tr>
+    <tr><th>一句话贡献</th><td>提出 <b>Amdahl 定律</b>：加速比上限 <code>S = 1 / ((1−f) + f/s)</code>，其中 <code>(1−f)</code> 为<b>串行分数</b>、<code>s</code> 为并行宽度；串行分数决定加速天花板，把「更多处理器 ≠ 线性加速」形式化。</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>pretrain（主 · 数据并行/流水并行的加速上限与串行瓶颈）/ harness（次 · 评测成本与并行折衷）/ zhulong（次 · 成本口径）</b>：动作 ① 报多卡加速比须同时给<b>串行分数估计与单卡基线</b>，别把「加卡不涨」归因到模型；② 与 Roofline（#728）、PipeTempo（<code>2612.17260</code>）合成「性能建模 → 并行策略」轴；③ 通信/同步开销是串行分数的现实来源，须显式建模。</td></tr>
+    <tr><th>核验</th><td>OpenAlex 200（5711）+ Crossref 200（2260；pp.483 起始页）+ DOI；无 arXiv；PDF 因 ACM 付费墙未取（贡献据题名/摘要 + 公认表述，未逐字核原文）；查重 0。</td></tr>
+  </table>
+</div>
+<div class="card">
+  <h2>811. The Complexity of Theorem-Proving Procedures（Cook 定理 · NP-完全性与多项式归约）</h2>
+  <table class="kv">
+    <tr><th>出处 / 年份</th><td>STOC '71（Proceedings of the third annual ACM symposium on Theory of computing），pp.151–158 · <b>1971</b> · Stephen A. Cook（独著；University of Toronto）· DOI <a href="https://doi.org/10.1145/800157.805047">10.1145/800157.805047</a></td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>8588</b> / Crossref <b>3329</b>（查询日 2026-12-12）</td></tr>
+    <tr><th>一句话贡献</th><td>提出 <b>NP 类</b>与<b>多项式时间归约</b>（<b>Cook 定理</b>），证明<b>布尔可满足性 SAT 是 NP-完全</b>，给出「第一个 NP-完全问题」与判定问题复杂度的统一框架；SAT 的 NP-完全性成为 EDA 中<b>等价检查 / ATPG / 形式验证</b>「问题难度」的理论锚点。</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>designflow（主 · 造题难度定级与「为何 SAT 类题硬」）/ harness（次 · 可执行 oracle 与复杂度口径）/ zhulong（次 · 消融/成本口径）</b>：动作 ① 造「可归约到 SAT 的 EDA 题」时判分脚本要写明<b>归约规模与变量/子句数</b>，别只报「解不出 = 题难」；② 区分 <b>worst-case NP-hard</b> 与 <b>typical-instance 可解</b>（工业实例常有结构，CDCL 实际很快，见 #705 GRASP / #783 Chaff）；③ 与 BDD（#699）、IC3（#759）、CEC（#777）合成「复杂度理论 → 可验证性 → SAT 工程」轴。</td></tr>
+    <tr><th>核验</th><td>OpenAlex 200（8588）+ Crossref 200（3329；pp.151–158）+ DOI；无 arXiv；PDF 因 ACM 付费墙未取（贡献据题名/摘要 + 公认表述，未逐字核原文）；查重 0。</td></tr>
+  </table>
+</div>
+<div class="card">
+  <h2>812. A Study of Replacement Algorithms for a Virtual-Storage Computer（页替换 · MIN/OPT 最优算法与缓存评测方法学）</h2>
+  <table class="kv">
+    <tr><th>出处 / 年份</th><td>IBM Systems Journal 5(2):78–101 · <b>1966</b> · L. A. Belady（独著；IBM T.J. Watson Research Center）· DOI <a href="https://doi.org/10.1147/sj.52.0078">10.1147/sj.52.0078</a></td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>2081</b> / Crossref <b>1191</b>（查询日 2026-12-12）</td></tr>
+    <tr><th>一句话贡献</th><td>系统比较<b>页替换算法</b>并给出 <b>MIN/OPT</b>（Belady 最优算法，需先知未来引用串）作为理论下界；以<b>引用串（trace）驱动</b>评估「命中率 vs 算法代价」，把缓存/虚拟存储替换从工程技巧变成<b>可度量、可比较的算法问题</b>，是 LRU/Clock/ARC 等与缓存评测方法学的源头。</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>data（主 · 存储层级/cache 与 KV-cache 淘汰策略）/ harness（次 · trace 驱动评测方法）/ zhulong（次 · 成本/延迟口径）</b>：动作 ① KV-cache / 上下文淘汰题须固定 <b>trace（访问序列）</b>并把 <b>MIN 作为可计算下界</b>，报告「距 MIN 的命中率差距」而非只报绝对命中；② 换替代算法须<b>同 trace 同容量</b>、报多次方差；③ 与 CACTI（#714）、memory access scheduling（#710）合成「存储层级 → 替换/调度 → 可靠性」轴。</td></tr>
+    <tr><th>核验</th><td>OpenAlex 200（2081）+ Crossref 200（1191；5(2):78–101）+ DOI；无 arXiv；PDF 因 IBM/Wiley 付费墙未取（贡献据题名/摘要 + 公认表述，未逐字核原文）；查重 0。</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">对各线的可执行建议（r403 · B 轨补充）</h3>
+<table class="lines">
+  <tr><th>线</th><th>可执行建议</th></tr>
+  <tr><td><b>pretrain</b></td><td>报多卡/流水训练加速比时，同时给<b>串行分数估计与单卡基线</b>，用 Amdahl 定律解释「加卡不涨」的天花板，而非归因到模型能力（#810）；与 PipeTempo（<code>2612.17260</code>）、Roofline（#728）并列作「性能建模 → 并行策略」轴。</td></tr>
+  <tr><td><b>vision</b></td><td>无直接建议（本轮 3 篇为并行性能/复杂度/页替换经典，与视觉编码器/RL 无强关联；不硬凑）。</td></tr>
+  <tr><td><b>harness</b></td><td>① 可归约到 SAT 的题（等价检查/ATPG）判分脚本写明<b>归约规模与变量/子句数</b>，并区分 worst-case NP-hard 与 typical-instance 可解（#811）；② 缓存/淘汰类题用 <b>trace 驱动 + MIN 下界</b>评测，报「距 MIN 的命中率差距」（#812）。</td></tr>
+  <tr><td><b>data</b></td><td>KV-cache / 上下文淘汰策略用<b>固定 trace + MIN 最优下界</b>评测，替换算法须同 trace 同容量、报多次方差（#812）；存储元数据记录 cache 层级与替换策略（#812、#714）。</td></tr>
+  <tr><td><b>zhulong</b></td><td>成本/延迟口径加入<b>串行分数</b>（并行收益天花板，#810）与<b>命中率距 MIN 的差距</b>（#812）；SAT 类题的难度说明以「归约到的 NP-完全问题 + 规模」表述，别只写「超时=难」（#811）。</td></tr>
+  <tr><td><b>designflow</b></td><td>造「可归约到 SAT」的等价/ATPG 题须给<b>归约规模（变量/子句）</b>并区分 worst-case 与典型实例可解（#811）；缓存/淘汰类题固定 trace 与容量、用 MIN 作可计算下界（#812）；并行 EDA 仿真题成本口径注明串行分数（#810）。</td></tr>
+</table>
+
 <h3 class="sec">附录 · 本轮检索与核验</h3>
 <ul class="small">
   <li><b>检索</b>：<code>arxiv_fetch.py --fetch --json --seen SEEN.md</code>，15 条查询（LLM / SLM / 多模态 / agent harness / 邻域），限速 ≥3.2s；<b>15/15 带回数据</b>（<code>nb-alignment</code> 一次 30s 读超时后重试成功，<code>kept 36</code>），去重后候选 <b>241</b>，按 72h 窗口与关注领域筛出 5 篇。</li>
@@ -241,6 +284,9 @@
   <li><b>B 轨核验（r401 追加）</b>：OpenAlex 3/3 <code>200</code>（4679 / 523 / 527）+ Crossref 3/3 <code>200</code>（2761 / 349 / 370）+ DOI 3/3；三篇均非 arXiv（1967/1974 年期刊）；PDF 付费墙未取（贡献据摘要/题名 + 公认表述，未逐字核原文，已标注）；3 条条目级查重 0 命中。</li>
   <li><b>B 轨选择理由（r401 真空白）</b>：Dennard 等比例缩放（器件/工艺节点物理基础）、带隙基准（模拟/混合信号偏置）、浮栅存储（Flash/EEPROM 物理源头）——此前清单均无对应条目（grep：Dennard / bandgap / floating gate / 三个 DOI 均 0）。⚠️ 注意 D. Kahng（浮栅）≠ Andrew B. Kahng（EDA #554）。</li>
   <li><b>B 轨核验（r402 追加）</b>：OpenAlex 3/3 <code>200</code>（7831 / 1561 / 2262）+ Semantic Scholar 3/3 <code>200</code>（19〔DPA；低引重复条目，已标注〕/ 1412 / 2645）+ Crossref 3/3 <code>200</code>（4570 / 1193 / 744）+ DOI 3/3；三篇均非 arXiv；PDF 付费墙未取（贡献据标题/摘要 + 公认表述，未逐字核原文，已标注）；3 条条目级查重 0 命中（Differential Power / Hardware Trojan / Physical Unclonable 均 0）。<b>B 轨选择理由（r402 真空白）</b>：侧信道攻击（DPA）、供应链木马（Trojan）、硬件信任根（PUF）此前清单均无对应条目（grep 0）。</li>
+  <li><b>B 轨核验（r403 追加）</b>：OpenAlex 3/3 <code>200</code>（5711 / 8588 / 2081）+ Crossref 3/3 <code>200</code>（2260 / 3329 / 1191）+ DOI 3/3；三篇均非 arXiv（1966/1967/1971 年期刊/会议）；PDF 因 ACM/IBM 付费墙未取（贡献据题名/摘要 + 公认表述，未逐字核原文，已标注）；3 条条目级查重 0 命中（Amdahl 0 / complexity of theorem-proving 0 / Belady 0）。<b>B 轨选择理由（r403 真空白）</b>：并行加速上限（Amdahl）、计算复杂度/NP-完全（Cook）、页替换/MIN（Belady）此前清单均无对应条目（grep 0）。</li>
+  <li><b>发信（r403）</b>：#334 Stephen A. Cook〔Cook 定理 #811，<code>sacook@cs.toronto.edu</code> A 级，英文 178 词〕<code>SENT OK 06:15:24</code>；今日 <b>4/12</b>；Amdahl 已故（留史）、Belady 无 A 级现行邮箱（只建档）⇒ 守「发得对」不猜地址。草稿+正文发送前入仓。</li>
+  <li><b>回信（r403）</b>：IMAP 只读 INBOX <b>103</b>，<code>SINCE 12-Dec-2026</code> = <b>0</b> ⇒ <b>0 新实质回信、0 新退信</b>；累实 <b>15 信/14 人 ≈4.52%</b> + 婉拒 2 = 回复 <b>17 封/15 人 ≈5.12%</b>（17/332）。</li>
   <li><b>news_ready</b> 0 条（本轮 5 篇均为方法/基准，无「发布/首次/开源」事件点，不硬凑）· <b>voice_ready</b> 0 条（本轮未新增可核验研究者言论）。</li>
 </ul>
 

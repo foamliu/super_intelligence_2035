@@ -9,7 +9,8 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
-**本轮快照**：累计 **809** 条（**r402 · 2026-12-12 06:0x +3 → 809**（承接 r401 的 #804–#806 = 806；B 轨补「硬件安全」三处真空白，均非 arXiv、OpenAlex + S2 + Crossref 三源被引 + DOI，条目级查重 0 命中）：Differential Power Analysis〔Kocher-Jaffe-Jun〕`10.1007/3-540-48405-1_25`（**7831**/CR4570/S2 19〔S2 低引重复条目，已标注〕，CRYPTO '99 LNCS pp.388–397；功耗差分统计恢复密钥，DPA/CPA 侧信道攻击奠基，≥500，designflow/data/harness/zhulong）/ A Survey of Hardware Trojan Taxonomy and Detection〔Tehranipoor-Koushanfar〕`10.1109/mdt.2010.7`（**1561**/S2 1412/CR1193，IEEE D&T 27(1):10–25，2010，UConn；触发/载荷/插入阶段分类 + 侧信道/逻辑/逆向检测综述，供应链可信权威，≥500，designflow/harness/data/zhulong）/ Physical Unclonable Functions for Device Authentication and Secret Key Generation〔Suh-Devadas〕`10.1145/1278480.1278484`（**2262**/S2 2645/CR744，DAC '07 pp.9–14，2007，Cornell/MIT；Arbiter PUF 不持久存密钥、上电重建，硬件信任根奠基，≥500，designflow/harness/data/zhulong）；本轮归属：designflow +3 · harness +3 · data +3 · zhulong +3 · pretrain/posttrain/vision/SLM 各 +0）
+**本轮快照**：累计 **812** 条（**r403 · 2026-12-12 09:0x +3 → 812**（承接 r402 的 #807–#809 = 809；B 轨补「并行加速上限 / 计算复杂度 / 页替换」三处真空白，均非 arXiv、OpenAlex + Crossref 双源被引 + DOI，条目级查重 0 命中）：Validity of the Single Processor Approach to Achieving Large Scale Computing Capabilities〔Amdahl〕`10.1145/1465482.1465560`（**5711**/CR2260，AFIPS SJCC 1967 pp.483–485，IBM；Amdahl 定律 `S=1/((1−f)+f/s)`，串行分数决定并行加速天花板，并行/分布式性能建模经典，≥500，pretrain/harness/zhulong）/ The Complexity of Theorem-Proving Procedures〔Cook〕`10.1145/800157.805047`（**8588**/CR3329，STOC '71 pp.151–158，University of Toronto；NP 类 + 多项式归约 + SAT 是 NP-完全（Cook 定理），EDA 等价检查/ATPG/形式验证难度的理论锚点，≥500，designflow/harness/zhulong）/ A Study of Replacement Algorithms for a Virtual-Storage Computer〔Belady〕`10.1147/sj.52.0078`（**2081**/CR1191，IBM Systems Journal 5(2):78–101，1966，IBM Watson；MIN/OPT 最优页替换算法 + trace 驱动命中率评测方法学，缓存/KV-cache 淘汰策略源头，≥500，data/harness/zhulong）；本轮归属：designflow +1 · harness +3 · data +1 · pretrain +1 · zhulong +3 · posttrain/vision/SLM 各 +0）
+**本轮快照（前一）**：累计 **809** 条（**r402 · 2026-12-12 06:0x +3 → 809**（承接 r401 的 #804–#806 = 806；B 轨补「硬件安全」三处真空白，均非 arXiv、OpenAlex + S2 + Crossref 三源被引 + DOI，条目级查重 0 命中）：Differential Power Analysis〔Kocher-Jaffe-Jun〕`10.1007/3-540-48405-1_25`（**7831**/CR4570/S2 19〔S2 低引重复条目，已标注〕，CRYPTO '99 LNCS pp.388–397；功耗差分统计恢复密钥，DPA/CPA 侧信道攻击奠基，≥500，designflow/data/harness/zhulong）/ A Survey of Hardware Trojan Taxonomy and Detection〔Tehranipoor-Koushanfar〕`10.1109/mdt.2010.7`（**1561**/S2 1412/CR1193，IEEE D&T 27(1):10–25，2010，UConn；触发/载荷/插入阶段分类 + 侧信道/逻辑/逆向检测综述，供应链可信权威，≥500，designflow/harness/data/zhulong）/ Physical Unclonable Functions for Device Authentication and Secret Key Generation〔Suh-Devadas〕`10.1145/1278480.1278484`（**2262**/S2 2645/CR744，DAC '07 pp.9–14，2007，Cornell/MIT；Arbiter PUF 不持久存密钥、上电重建，硬件信任根奠基，≥500，designflow/harness/data/zhulong）；本轮归属：designflow +3 · harness +3 · data +3 · zhulong +3 · pretrain/posttrain/vision/SLM 各 +0）
 **本轮快照（前一）**：累计 **800** 条（**r399 · 2026-12-11 21:0x +3 → 800**（承接 r398 的 #795–#797 = 797；B 轨补「电荷泵锁相环 PLL / 半导体存储器 ECC 综述 / 脉动阵列架构」三处真空白，均非 arXiv、OpenAlex + S2 + Crossref 三源被引 + DOI，条目级查重 0 命中）：Charge-Pump Phase-Lock Loops〔Gardner〕`10.1109/tcom.1980.1094619`（**1001**/S2 904/CR700，IEEE Trans. Commun. 28(11):1849–1858，1980；三态鉴相器 + 电荷泵把定时逻辑转换为模拟控制量，现代电荷泵 PLL 奠基，≥500，designflow/harness/zhulong/data）/ Error-Correcting Codes for Semiconductor Memory Applications: A State-of-the-Art Review〔Chen-Hsiao〕`10.1147/rd.282.0124`（**593**/S2 616/CR452，IBM J. Res. Dev. 28(2):124–134，1984，IBM；四类存储器 ECC + 常用数据长度校验位数 + 纠检实现 + 软错误（α 粒子）纠错扩展，≥500，data/designflow/harness/zhulong）/ Why Systolic Architectures?〔Kung〕`10.1109/mc.1982.1653825`（**2515**/S2 2456/CR1840，Computer 15(1):37–46，1982，CMU；每访存多次计算 + 规则流水数据流，脉动阵列/TPU 矩阵乘法单元的思想源头，≥500，pretrain/vision/harness/data/zhulong）；本轮归属：designflow +3 · harness +3 · zhulong +3 · data +3 · pretrain +1 · vision +1 · posttrain/SLM 各 +0）
 **本轮快照（前一）**：累计 **794** 条（**r397 · 2026-12-11 15:0x +3 → 794**（承接 r396 的 #789–#791 = 791；B 轨补「mm-wave CMOS 设计 / 图形依赖 CMP 建模 / 软错误与工艺缩放」三处真空白，均非 arXiv、OpenAlex + S2 + Crossref 三源被引 + DOI，条目级查重 0 命中）：Millimeter-wave CMOS design〔Doan-Emami-Niknejad-Brodersen〕`10.1109/jssc.2004.837251`（**793**/S2 776，IEEE JSSC 40(1):144–155，2005，UC Berkeley；130-nm 器件寄生 → 优化 layout 峰值 f_max 135 GHz + Q_L 作为传输线指标 + CPW 优于微带 + 40/60 GHz 放大器实测，RF/mm-wave 设计奠基，≥500，designflow/data/harness/zhulong）/ Rapid characterization and modeling of pattern-dependent variation in CMP〔Stine-Ouma-Divecha-Boning et al.〕`10.1109/66.661292`（**152**/S2 145，IEEE TSM 11(1):129–140，1998，MIT/Sandia/HP；测试掩模 + 图形密度/pitch/周长-面积比建模 ILD 厚度变化，pattern density 主导，<500 按开创范式/方法论常青收，designflow/data/harness/zhulong）/ Soft Errors in Advanced Computer Systems〔Baumann〕`10.1109/mdt.2005.69`（**983**/S2 949，IEEE D&T 22(3):258–266，2005，TI；地面辐射软错误 + 工艺缩放对 memory/logic SER 影响，应用相关，≥500，data/designflow/harness/zhulong）；本轮归属：designflow +3 · data +3 · harness +3 · zhulong +3 · pretrain/posttrain/vision/SLM 各 +0）
 **本轮快照（前一）**：累计 **791** 条（**r396 · 2026-12-11 12:0x +3 → 791**（承接 r395 的 #786–#788 = 788；B 轨补「混合信号衬底耦合 / 低功耗测试 / TSV 电学建模」三处真空白，均非 arXiv、OpenAlex + Crossref 双源被引 + DOI（substrate coupling 的 S2 `404` ⇒ 记「S2 未查」，该条只用 OA+CR），条目级查重 0 命中）：Modeling and analysis of substrate coupling in integrated circuits〔Gharpurey-Meyer〕`10.1109/4.494196`（**300**/CR232，IEEE JSSC 31(3):344–353，1996；静电 Green 函数 + FFT 快速衬底耦合仿真 + layout 优化 + guard ring 效用 + 实验验证，混合信号衬底耦合建模奠基，<500 按开创范式/方法论常青收，designflow/harness/data/zhulong）/ Survey of Low-Power Testing of VLSI Circuits〔Girard〕`10.1109/mdt.2002.1003802`（**449**/S2 149/CR334，IEEE D&T 19(3):82–92，2002，LIRMM/CNRS；测试功耗上升原因与后果（峰值/平均、shift vs capture）+ 低功耗 DFT/ATPG/调度技术综述，<500 按本领域权威/方法论常青收，designflow/harness/zhulong/data）/ Electrical Modeling and Characterization of Through Silicon via for Three-Dimensional ICs〔Katti-Stucchi-De Meyer-Dehaene〕`10.1109/ted.2009.2034508`（**623**/S2 609/CR525，IEEE TED 57(1):256–262，2010（OA 记 2009 在线年），IMEC；TSV 的 RLC 建模为几何/材料参数函数 + Raphael/Sdevice/实测验证 + 简化集总模型，3-D/TSV 电学建模代表作，≥500，designflow/data/harness/zhulong）；本轮归属：designflow +3 · harness +3 · zhulong +3 · data +3 · pretrain/posttrain/vision/SLM 各 +0）
@@ -13310,3 +13311,48 @@
 | 与我们工作的关系 | **designflow（主 · PUF/认证题的指标口径与判分）/ harness（次 · 认证成功率口径）/ data（次 · 安全语料）/ zhulong（次 · 安全轴消融）**。<b>动作</b>：① PUF 题须固定**稳定性（温度/电压/老化误码率）、唯一性（片间汉明距离）、随机性**三口径；② 认证协议要报 **CRP 数量与敌手建模预算**（建模攻击）；③ 与 #807 DPA、#808 Trojan 合成「侧信道攻击 → 供应链木马 → 硬件信任根」安全轴。 |
 | 首次收录 | **2026-12-12**（r402 · 06:0x） |
 | 核验状态 | OpenAlex **`200`**（2262）+ Semantic Scholar **`200`**（2645）+ Crossref **`200`**（744；DAC '07，起始页 9）+ DOI `10.1145/1278480.1278484`；无 arXiv；PDF 因 ACM 付费墙**未取**（贡献据 OpenAlex 标题/摘要 + 领域公认表述，未逐字核原文）；条目级查重 0 命中（Physical Unclonable 0 / PUF 0）。 |
+
+## 810. Validity of the Single Processor Approach to Achieving Large Scale Computing Capabilities（Amdahl 定律 · 并行加速的串行分数天花板）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Validity of the single processor approach to achieving large scale computing capabilities |
+| 作者（前 3） | Gene M. Amdahl（**独著**；机构 **IBM**，论文时） |
+| 年份 | **1967**（AFIPS Spring Joint Computer Conference） |
+| 会议 / 期刊 | **AFIPS '67 (Spring)**，pp.483–485（Crossref 仅记起始页 483） |
+| 被引数 | **5711**（OpenAlex `10.1145/1465482.1465560`，查询日 **2026-12-12**；Crossref 2260）— ≥500 |
+| arXiv / DOI | 无 arXiv（1967 年会议论文）｜DOI <https://doi.org/10.1145/1465482.1465560> |
+| 一句话贡献 | 提出 **Amdahl 定律**：并行加速比上限 `S = 1 / ((1−f) + f/s)`，其中 `(1−f)` 为**串行分数**、`s` 为并行宽度；串行分数决定加速天花板，把「更多处理器 ≠ 线性加速」形式化。是并行/分布式系统性能建模与「何时并行不划算」的经典依据。 |
+| 与我们工作的关系 | **pretrain（主 · 数据并行/流水并行的加速上限与串行瓶颈）/ harness（次 · 评测成本与并行折衷）/ zhulong（次 · 成本口径）**。<b>动作</b>：① 报多卡加速比须同时给**串行分数估计与单卡基线**，别把「加卡不涨」归因到模型；② 与 Roofline（#728）、PipeTempo（`2612.17260`）合成「性能建模 → 并行策略」轴；③ 通信/同步开销是串行分数的现实来源，须显式建模。 |
+| 首次收录 | **2026-12-12**（r403 · 09:0x） |
+| 核验状态 | OpenAlex **`200`**（5711）+ Crossref **`200`**（2260；pp.483 起始页）+ DOI `10.1145/1465482.1465560`；无 arXiv；PDF 因 ACM 付费墙**未取**（贡献据题名/摘要 + 领域公认表述，未逐字核原文）；条目级查重 0（Amdahl 0 / Validity of the single processor 0）。 |
+
+## 811. The Complexity of Theorem-Proving Procedures（Cook 定理 · NP-完全性与多项式归约）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | The complexity of theorem-proving procedures |
+| 作者（前 3） | Stephen A. Cook（**独著**；机构 **University of Toronto**） |
+| 年份 | **1971**（ACM Symposium on Theory of Computing） |
+| 会议 / 期刊 | **STOC '71**（Proceedings of the third annual ACM symposium on Theory of computing），pp.151–158 |
+| 被引数 | **8588**（OpenAlex `10.1145/800157.805047`，查询日 **2026-12-12**；Crossref 3329）— ≥500 |
+| arXiv / DOI | 无 arXiv（1971 年会议论文）｜DOI <https://doi.org/10.1145/800157.805047> |
+| 一句话贡献 | 提出 **NP 类**与**多项式时间归约**（**Cook 定理**），证明**布尔可满足性 SAT 是 NP-完全**，给出「第一个 NP-完全问题」与判定问题复杂度的统一框架。SAT 的 NP-完全性后来成为 EDA 中**等价检查 / ATPG / 形式验证**「问题难度」的理论锚点。 |
+| 与我们工作的关系 | **designflow（主 · 造题难度定级与「为何 SAT 类题硬」）/ harness（次 · 可执行 oracle 与复杂度口径）/ zhulong（次 · 消融/成本口径）**。<b>动作</b>：① 造「可归约到 SAT 的 EDA 题」时，判分脚本要写明**归约规模与变量/子句数**，别只报「解不出 = 题难」；② 区分 **worst-case NP-hard** 与 **typical-instance 可解**（工业实例常有结构，CDCL 实际很快，见 #705 GRASP / #783 Chaff）；③ 与 BDD（#699）、IC3（#759）、CEC（#777）合成「复杂度理论 → 可验证性 → SAT 工程」轴。 |
+| 首次收录 | **2026-12-12**（r403 · 09:0x） |
+| 核验状态 | OpenAlex **`200`**（8588）+ Crossref **`200`**（3329；pp.151–158）+ DOI `10.1145/800157.805047`；无 arXiv；PDF 因 ACM 付费墙**未取**（贡献据题名/摘要 + 领域公认表述，未逐字核原文）；条目级查重 0（complexity of theorem-proving 0）。 |
+
+## 812. A Study of Replacement Algorithms for a Virtual-Storage Computer（页替换 · MIN/OPT 最优算法与缓存评测方法学）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | A study of replacement algorithms for a virtual-storage computer |
+| 作者（前 3） | L. A. Belady（**独著**；机构 **IBM T.J. Watson Research Center**） |
+| 年份 | **1966**（IBM Systems Journal） |
+| 会议 / 期刊 | **IBM Systems Journal** 5(2):78–101 |
+| 被引数 | **2081**（OpenAlex `10.1147/sj.52.0078`，查询日 **2026-12-12**；Crossref 1191）— ≥500 |
+| arXiv / DOI | 无 arXiv（1966 年期刊论文）｜DOI <https://doi.org/10.1147/sj.52.0078> |
+| 一句话贡献 | 系统比较**页替换算法**并给出 **MIN/OPT**（Belady 最优算法，需先知未来引用串）作为理论下界；以**引用串（trace）驱动**评估「命中率 vs 算法代价」，把缓存/虚拟存储替换从工程技巧变成**可度量、可比较的算法问题**，是后续 LRU/Clock/ARC 等与缓存评测方法学的源头。 |
+| 与我们工作的关系 | **data（主 · 存储层级/cache 与 KV-cache 淘汰策略）/ harness（次 · trace 驱动评测方法）/ zhulong（次 · 成本/延迟口径）**。<b>动作</b>：① KV-cache / 上下文淘汰题须固定 **trace（访问序列）**并把 **MIN 作为可计算下界**，报告「距 MIN 的命中率差距」而非只报绝对命中；② 换替代算法须**同 trace 同容量**、报多次方差；③ 与 CACTI（#714）、memory access scheduling（#710）合成「存储层级 → 替换/调度 → 可靠性」轴。 |
+| 首次收录 | **2026-12-12**（r403 · 09:0x） |
+| 核验状态 | OpenAlex **`200`**（2081）+ Crossref **`200`**（1191；5(2):78–101）+ DOI `10.1147/sj.52.0078`；无 arXiv；PDF 因 IBM/Wiley 付费墙**未取**（贡献据题名/摘要 + 领域公认表述，未逐字核原文）；条目级查重 0（Belady 0 / replacement algorithms 0）。 |

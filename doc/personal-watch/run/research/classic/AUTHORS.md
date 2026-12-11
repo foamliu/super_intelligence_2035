@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-12 09:0x · r403 · 09:00 时窗）**：作者 **878** 人（编号最大 **878**，本轮 **+3**：Gene M. Amdahl〔AFIPS SJCC 1967 #810 独著；1957 创立 Amdahl Corp，**2015-11-10 逝世 ⇒ 只留史、不发信**〕/ Stephen A. Cook〔University of Toronto 现 Emeritus，STOC '71 #811 独著，1982 图灵奖；个人页明文 `sacook [at] cs [dot] toronto [dot] edu` **A 级，已发信 #334**〕/ L. A. Belady〔László A. Belady；IBM Watson 论文时，IBM Syst. J. 1966 #812 独著；退休多年、无本机可访问的 A 级明文现行邮箱 ⇒ 只建档〕；X 均未读到可核验本人外链、不猜）· X 已核验 **239**（+0）· 已发信 **332**（本轮 **+1**：**#334 Stephen A. Cook**〔Cook 定理 #811，英文 **178 词**（≤200），`sacook@cs.toronto.edu` A 级〕，`SENT OK 06:15:24`；今日 **4/12**）· 实质回信 **15 封 / 14 位作者**（发出口径 15/332 ≈**4.52%**；IMAP 只读 INBOX **103**，`SINCE 12-Dec-2026` = **0** 全已知 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **25** · 无应答(>14d) 32 · 未到期 **257**（#334 +1）⇒ 15+2+1+25+32+257=**332** ✔；回复合计 17 封/15 人 ≈**5.12%**（17/332）
 > **当前计数（2026-12-12 06:0x · r402 · 06:00 时窗）**：作者 **875** 人（编号最大 **875**，本轮 **+7**：Paul C. Kocher / Joshua S. Jaffe / Benjamin Jun〔DPA #807，Cryptography Research 论文时；均无 A 级明文邮箱 ⇒ 只建档〕/ Mohammad Tehranipoor〔UConn，#808 一作；实验室/旧主页本轮直连不可达 ⇒ 邮箱未核、只建档〕/ Farinaz Koushanfar〔UCSD 现 / UConn 2010，`fkoushanfar@ucsd.edu` Jacobs School 个人页明文 **A 级，已发信 #332**；#808 二作〕/ G. Edward Suh〔Cornell，#809 一作；TSG 页 `200` 但无明文邮箱 ⇒ 只建档〕/ Srinivas Devadas〔MIT CSAIL，`devadas@mit.edu` 个人页明文+mailto **A 级，已发信 #333**；#809 二作〕；X 均未读到可核验本人外链、不猜）· X 已核验 **239**（+0）· 已发信 **331**（本轮 **+2**：**#332 Koushanfar**〔Trojan #808，英文 160 词，`fkoushanfar@ucsd.edu` A 级〕/ **#333 Devadas**〔PUF #809，英文 196 词，`devadas@mit.edu` A 级〕，`SENT OK 06:04:35`；今日 **3/12**）· 实质回信 **15 封 / 14 位作者**（发出口径 15/331 ≈**4.53%**；IMAP 只读 INBOX **103**，`SINCE 12-Dec-2026` = **0** 全已知 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **25** · 无应答(>14d) 32 · 未到期 **256**（#331–#333 +3，今日）⇒ 15+2+1+25+32+256=**331** ✔；回复合计 17 封/15 人 ≈**5.14%**（17/331）
 > **当前计数（2026-12-12 00:1x · r400 · 00:00 时窗）**：作者 **861** 人（编号最大 **861**，本轮 **+8**：E. W. Dijkstra〔#801 独著；历史作者，2002 逝世 ⇒ 只留史〕/ Scott Kirkpatrick、C. D. Gelatt、Mario P. Vecchi〔模拟退火 #802，IBM Watson / IVIC；无逐字核到的现明文邮箱 ⇒ 只建档〕/ David E. Rumelhart〔2011 逝世 ⇒ 只留史〕、Geoffrey E. Hinton〔#803 二作；CMU 论文时 → Toronto 现；X 未逐字核、不猜〕、Ronald J. Williams〔#803 三作；邮箱未核 ⇒ 只建档〕/ Chengmo Yang〔A 轨 VeriTune `2612.15841`；`chengmo@udel.edu` A 级已发信 #331〕；X 均未读到可核验本人外链、不猜）· X 已核验 **239**（+0）· 已发信 **329**（本轮 **+1**：**#331 Chengmo Yang**〔VeriTune，中文 217 汉字，`chengmo@udel.edu` A 级，`SENT OK 00:12:16`〕；今日 **1/12**）· 实质回信 **15 封 / 14 位作者**（发出口径 15/329 ≈**4.56%**；IMAP 只读 INBOX **103**，`SINCE 11-Dec-2026` = **3**：[101] Postmaster 退信〔#324，已记〕/ [102] Facebook 营销 / [103] huggingface 登录 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **25** · 无应答(>14d) 32 · 未到期 **254**（#331 +1）⇒ 15+2+1+25+32+254=**329** ✔；回复合计 17 封/15 人 ≈**5.17%**（17/329）
 > **当前计数（2026-12-11 21:0x · r399 · 21:00 时窗）**：作者 **853** 人（编号最大 **853**，本轮 **+4**：Floyd M. Gardner〔PLL #798 独著；长期独立顾问/《Phaselock Techniques》作者，机构未逐字核、无公开明文邮箱 ⇒ 只建档〕/ C. L. Chen（Chin-Long Chen）〔IBM，#799 一作；无公开明文邮箱 ⇒ 只建档〕/ M. Y. Hsiao（Mu Y. Hsiao）〔IBM，#799 二作；无公开明文邮箱 ⇒ 只建档〕/ H. T. Kung〔CMU 论文时 / Harvard SEAS 现，Systolic #800 独著；主页 `people.seas.harvard.edu/~htk/` `200`〔→`www.eecs.harvard.edu/htk/`〕但 contact 页无明文邮箱〔JS 渲染〕⇒ 待跟踪、不猜〕；另 #798–#800 均单人或少人历史作者，无重复；X 均未读到可核验本人外链、不猜）· X 已核验 **239**（+0）· 已发信 **328**（本轮 **+0**：四新经典作者均无 A 级明文邮箱 ⇒ 只建档、守「发得对」不猜地址；今日 **9/12**）· 实质回信 **15 封 / 14 位作者**（发出口径 15/328 ≈**4.57%**；IMAP 只读 INBOX **106**，`SINCE 10-Dec-2026` = **6**：[101] huggingface 登录 / [102] Facebook / [103] Mishchenko 已摘录 / [104] Postmaster 退信〔#324〕/ [105] Facebook 营销 / [106] huggingface 登录 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **25** · 无应答(>14d) 32 · 未到期 **253** ⇒ 15+2+1+25+32+253=**328** ✔；回复合计 17 封/15 人 ≈**5.18%**（17/328）
@@ -11948,3 +11949,42 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **已发信**（#333，2026-12-12 · 06:0x） |
 | 备注 | 价值点：**PUF / 硬件信任根 / 安全架构** → serves **designflow / harness / data / zhulong**。 |
+
+### 876. Gene M. Amdahl（留史 · 已故 2015-11-10）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Gene M. Amdahl（`语言=英文(判据=荷兰/英语姓名族属+美国机构)`） |
+| 机构 | **IBM**（论文时，1967）；后创立 Amdahl Corporation（大型机兼容厂商） |
+| 代表论文 | Validity of the Single Processor Approach to Achieving Large Scale Computing Capabilities（AFIPS SJCC 1967，**#810**，独著） |
+| 邮箱 | 不适用（**2015-11-10 逝世**，只留史，不发信） |
+| 主页 | 不适用 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **留史**（已故 2015）；只建档、不发信 |
+| 备注 | 价值点：**Amdahl's law / 串行分数限制并行加速** → serves **pretrain / harness / zhulong**。 |
+
+### 877. Stephen A. Cook（已发信 #334）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Stephen A. Cook（`语言=英文(判据=英语姓名族属+加拿大机构 University of Toronto)`） |
+| 机构 | **University of Toronto**（现 Emeritus；1982 年图灵奖得主） |
+| 代表论文 | The Complexity of Theorem-Proving Procedures（STOC '71，**#811**，独著）；NP-completeness / Cook's theorem |
+| 邮箱 | **`sacook@cs.toronto.edu`**（**A 级**；个人页 `https://www.cs.toronto.edu/~sacook/` 页内明文 `sacook [at] cs [dot] toronto [dot] edu`，实测 `HTTP 200` / 23,201 B，2026-12-12） |
+| 主页 | <https://www.cs.toronto.edu/~sacook/>（`200`） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **已发信**（#334，2026-12-12 · 06:0x） |
+| 备注 | 价值点：**NP-completeness / 复杂度下界 / 多项式归约** → serves **designflow / harness / zhulong**。 |
+
+### 878. L. A. Belady（László A. Belady · 待跟踪（只建档））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | L. A. Belady / László A. Belady（`语言=英文(判据=匈牙利裔姓名族属+美国机构，论文英文)`） |
+| 机构 | **IBM T.J. Watson Research Center**（论文时，1966）；后曾任 HP Labs / Microsoft Research（未逐字核） |
+| 代表论文 | A Study of Replacement Algorithms for a Virtual-Storage Computer（IBM Systems Journal 1966，**#812**，独著） |
+| 邮箱 | 未找到（退休多年；无本机可访问的 A 级明文现行邮箱 ⇒ 不猜） |
+| 主页 | 未找到 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（只建档） |
+| 备注 | 价值点：**页替换 / MIN 最优算法 / 缓存与 KV-cache 淘汰策略** → serves **data / harness**。 |
