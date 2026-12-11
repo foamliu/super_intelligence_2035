@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-11 12:0x · r396 · 12:00 时窗）**：作者 **827** 人（编号最大 **827**，本轮 **+7**：Ranjit Gharpurey〔UC Berkeley 论文时 / 后 UT Austin·TI；#789 一作；邮箱未核〕/ Robert G. Meyer〔UC Berkeley；#789 二作；邮箱未核〕/ Patrick Girard〔LIRMM/CNRS，`girard@lirmm.fr` 本人页 `girard at lirmm dot fr` 逐词解码 **A 级，已发信 #328**；#790 独著〕/ Guruprasad Katti / Michele Stucchi / Kristin De Meyer / Wim Dehaene〔IMEC / KU Leuven，#791；工业界或 JS 渲染页面无公开明文邮箱 ⇒ 只建档〕；X 均未读到可核验本人外链、不猜）· X 已核验 **239**（+0）· 已发信 **326**（本轮 **+1**：**#328 Girard**〔低功耗测试 #790，法文称谓 + 英文正文 157 词，`SENT OK 12:04:41`〕；今日 **7/12**）· 实质回信 **15 封 / 14 位作者**（发出口径 15/326 ≈**4.60%**；IMAP 只读 INBOX **105**，`SINCE 10-Dec-2026` = **5**：[101] huggingface 登录 / [102] Facebook / [103] Mishchenko 已摘录 / [104] Postmaster 退信〔#324〕/ [105] Facebook 公共主页营销 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **25** · 无应答(>14d) 32 · 未到期 **251**（#328 +1）⇒ 15+2+1+25+32+251=**326** ✔；回复合计 17 封/15 人 ≈**5.21%**（17/326）
 > **当前计数（2026-12-11 09:0x · r395 · 09:00 时窗）**：作者 **820** 人（编号最大 **820**，本轮 **+9**：Randal E. Bryant〔CMU，switch-level #786 独著；`Randy.Bryant@cs.cmu.edu` 官方页 `Randy dot Bryant at cs dot cmu dot edu` 逐词解码 **A 级，已发信 #327**〕/ C. P. Ho / James D. Plummer / S. E. Hansen / R. W. Dutton〔SUPREM III #787；无 A 级明文邮箱 ⇒ 只建档〕/ Igor V. Fomenkov / David C. Brandt / Alex I. Ershov / Alexander A. Schafgans〔EUV LPP #788；ASML/Cymer 无公开明文邮箱 ⇒ 只建档〕；X 均未读到可核验本人外链、不猜）· X 已核验 **239**（+0）· 已发信 **325**（本轮 **+1**：**#327 Bryant**〔英文 199 词，`SENT OK 09:03:07`〕；今日 **6/12**）· 实质回信 **15 封 / 14 位作者**（发出口径 15/325 ≈**4.62%**；IMAP 只读 INBOX **104**，`SINCE 10-Dec-2026` = **4** 全已知 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **25** · 无应答(>14d) 32 · 未到期 **250**（#327 +1）⇒ 15+2+1+25+32+250=**325** ✔；回复合计 17 封/15 人 ≈**5.23%**（17/325）
 > **当前计数（2026-12-11 06:0x · r394 · 06:00 时窗）**：作者 **811** 人（编号最大 **811**，本轮 **+11**：Matthew W. Moskewicz / Conor F. Madigan / Ying Zhao / Lintao Zhang / Sharad Malik〔Chaff #783 五作者，Princeton 论文时；邮箱均未核 ⇒ 只建档〕/ Kaustav Banerjee〔UC Santa Barbara ECE，3-D ICs #784 一作，`kaustav@ece.ucsb.edu` 官方教师页明文 **A 级，已发信 #326**〕/ S. J. Souri / P. Kapur / K. C. Saraswat〔3-D ICs #784 其余三作者；未核 ⇒ 只建档〕/ William J. Dally / Brian Towles〔Route packets #785 两作者，Stanford 论文时；未核 ⇒ 只建档〕；X 均未读到可核验本人外链、不猜）· X 已核验 **239**（+0）· 已发信 **324**（本轮 **+1**：**#326 Kaustav Banerjee**〔3-D ICs #784，英文 198 词，`kaustav@ece.ucsb.edu` A 级，`SENT OK 06:04:57`〕；今日 **5/12**）· 实质回信 **15 封 / 14 位作者**（发出口径 15/324 ≈**4.63%**；IMAP 只读 INBOX **104**，`SINCE 10-Dec-2026` = **4**：huggingface 登录 / Facebook 营销 / Mishchenko 已摘录 + **[104] Postmaster 系统退信** ⇒ **0 新实质回信**）· 婉拒 **2** · 自动 1 · 退信 **25**（🆕 **#324 Clarke `emc@cs.cmu.edu` 退信**：`550 5.1.1 user unknown`，2026-12-11 03:02:18 系统退信；官方页虽列该地址但服务器拒收 ⇒ 由「未到期」改记「退信」，不重发、不猜替代地址）· 无应答(>14d) 32 · 未到期 **249**（#324 退信 −1、#325 未变、#326 +1）⇒ 实质15+婉拒2+自动1+退信25+无应答32+未到期249=**324** ✔；回复合计 17 封/15 人 ≈**5.25%**（17/324）
 
@@ -11226,3 +11227,94 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪**（只建档） |
 | 备注 | 价值点：**EUV 光源 / 计量与剂量控制** → serves **data / designflow**。 |
+
+### 821. Ranjit Gharpurey（未发信 · 邮箱未核）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ranjit Gharpurey |
+| 机构 | **UC Berkeley**（论文时）/ 后 UT Austin·Texas Instruments（OpenAlex 记 Texas Instruments，未逐字核） |
+| 代表论文 | Modeling and analysis of substrate coupling in integrated circuits（IEEE JSSC 1996，**#789**，一作） |
+| 邮箱 | 未核（UT Austin ECE 页面本轮仅见“Emails/Mailto”入口，静态 HTML 无明文地址 ⇒ 守「不猜」） |
+| 主页 | 未取到明文邮箱（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（只建档） |
+| 备注 | 价值点：**混合信号衬底耦合 / 射频** → serves **designflow / data**。 |
+
+### 822. Robert G. Meyer（未发信 · 邮箱未核）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Robert G. Meyer |
+| 机构 | **University of California, Berkeley** |
+| 代表论文 | Modeling and analysis of substrate coupling in integrated circuits（IEEE JSSC 1996，**#789**，二作/资深） |
+| 邮箱 | 未核（不猜） |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（只建档） |
+| 备注 | 价值点：**模拟/射频集成电路** → serves **designflow / data**。 |
+
+### 823. Patrick Girard（已发信 #328 · 邮箱 A 级明文）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Patrick Girard |
+| 机构 | **LIRMM / CNRS, University of Montpellier**（法） |
+| 代表论文 | Survey of low-power testing of VLSI circuits（IEEE Design & Test of Computers 2002，**#790**，独著） |
+| 邮箱 | **`girard@lirmm.fr`**（本人主页 `https://www.lirmm.fr/~girard/corps.html` 页内以 `girard at lirmm dot fr` 明文逐词混淆书写，逐词解码；`HTTP 200`，2026-12-11 12:0x 实测；**A 级**） |
+| 主页 | `https://www.lirmm.fr/~girard/` |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **已发信 #328**（回信未到期，到期 2026-12-25） |
+| 备注 | 价值点：**低功耗测试 / DFT / ATPG** → serves **designflow / harness / zhulong**。 |
+
+### 824. Guruprasad Katti（未发信 · 邮箱未核）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Guruprasad Katti |
+| 机构 | **IMEC**（比利时） |
+| 代表论文 | Electrical Modeling and Characterization of Through Silicon via for 3-D ICs（IEEE TED 2010，**#791**，一作） |
+| 邮箱 | 未核（工业界/研究机构，页面无公开明文 ⇒ 不猜） |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（只建档） |
+| 备注 | 价值点：**3-D IC / TSV 电学建模** → serves **designflow / data / harness**。 |
+
+### 825. Michele Stucchi（未发信 · 邮箱未核）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Michele Stucchi |
+| 机构 | **IMEC**（比利时） |
+| 代表论文 | Electrical Modeling and Characterization of Through Silicon via for 3-D ICs（IEEE TED 2010，**#791**，二作） |
+| 邮箱 | 未核（不猜） |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（只建档） |
+| 备注 | 价值点：**3-D 互连 / TSV 工艺与建模** → serves **designflow / data**。 |
+
+### 826. Kristin De Meyer（未发信 · 邮箱未核）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kristin De Meyer |
+| 机构 | **IMEC / KU Leuven**（比利时） |
+| 代表论文 | Electrical Modeling and Characterization of Through Silicon via for 3-D ICs（IEEE TED 2010，**#791**，三作） |
+| 邮箱 | 未核（不猜） |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（只建档） |
+| 备注 | 价值点：**器件 / 3-D 集成** → serves **data / designflow**。 |
+
+### 827. Wim Dehaene（未发信 · 邮箱未核）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Wim Dehaene |
+| 机构 | **KU Leuven / IMEC**（比利时） |
+| 代表论文 | Electrical Modeling and Characterization of Through Silicon via for 3-D ICs（IEEE TED 2010，**#791**，末位/资深） |
+| 邮箱 | 未核（KU Leuven 页面本轮为 JS 渲染、静态文本无明文地址 ⇒ 不猜） |
+| 主页 | 未取到明文邮箱（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（只建档） |
+| 备注 | 价值点：**数字电路 / 3-D 集成** → serves **designflow / data**。 |
