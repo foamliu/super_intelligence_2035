@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-11 15:0x · r397 · 15:00 时窗）**：作者 **841** 人（编号最大 **841**，本轮 **+14**：Chinh H. Doan / Sohrab Emami / Ali M. Niknejad〔UC Berkeley，mm-wave CMOS #792；Niknejad `niknejad@eecs.berkeley.edu` Berkeley 官方个人页 `mailto:` 明文 **A 级，已发信 #329**；Doan/Emami 邮箱未核 ⇒ 只建档〕/ R. W. Brodersen〔UC Berkeley，#792 末位；邮箱未核 ⇒ 只建档〕/ Brian E. Stine / Dennis O. Ouma / R. Divecha / Duane S. Boning / J. E. Chung〔MIT，CMP #793；均无 A 级明文邮箱 ⇒ 只建档〕/ Dale L. Hetherington〔Sandia〕/ C. R. Harwood / O. S. Nakagawa / Soo-Young Oh〔HP，CMP #793；只建档〕/ R. Baumann〔Texas Instruments，Soft Errors #794 独著；无公开明文邮箱 ⇒ 只建档〕；X 均未读到可核验本人外链、不猜）· X 已核验 **239**（+0）· 已发信 **327**（本轮 **+1**：**#329 Niknejad**〔mm-wave CMOS #792，英文 199 词，`SENT OK 15:02:21`〕；今日 **8/12**）· 实质回信 **15 封 / 14 位作者**（发出口径 15/327 ≈**4.59%**；IMAP 只读 INBOX **105**，`SINCE 10-Dec-2026` = **5**：[101] huggingface 登录 / [102] Facebook / [103] Mishchenko 已摘录 / [104] Postmaster 退信〔#324〕/ [105] Facebook 公共主页营销 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **25** · 无应答(>14d) 32 · 未到期 **252**（#329 +1）⇒ 15+2+1+25+32+252=**327** ✔；回复合计 17 封/15 人 ≈**5.20%**（17/327）
 > **当前计数（2026-12-11 12:0x · r396 · 12:00 时窗）**：作者 **827** 人（编号最大 **827**，本轮 **+7**：Ranjit Gharpurey〔UC Berkeley 论文时 / 后 UT Austin·TI；#789 一作；邮箱未核〕/ Robert G. Meyer〔UC Berkeley；#789 二作；邮箱未核〕/ Patrick Girard〔LIRMM/CNRS，`girard@lirmm.fr` 本人页 `girard at lirmm dot fr` 逐词解码 **A 级，已发信 #328**；#790 独著〕/ Guruprasad Katti / Michele Stucchi / Kristin De Meyer / Wim Dehaene〔IMEC / KU Leuven，#791；工业界或 JS 渲染页面无公开明文邮箱 ⇒ 只建档〕；X 均未读到可核验本人外链、不猜）· X 已核验 **239**（+0）· 已发信 **326**（本轮 **+1**：**#328 Girard**〔低功耗测试 #790，法文称谓 + 英文正文 157 词，`SENT OK 12:04:41`〕；今日 **7/12**）· 实质回信 **15 封 / 14 位作者**（发出口径 15/326 ≈**4.60%**；IMAP 只读 INBOX **105**，`SINCE 10-Dec-2026` = **5**：[101] huggingface 登录 / [102] Facebook / [103] Mishchenko 已摘录 / [104] Postmaster 退信〔#324〕/ [105] Facebook 公共主页营销 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **25** · 无应答(>14d) 32 · 未到期 **251**（#328 +1）⇒ 15+2+1+25+32+251=**326** ✔；回复合计 17 封/15 人 ≈**5.21%**（17/326）
 > **当前计数（2026-12-11 09:0x · r395 · 09:00 时窗）**：作者 **820** 人（编号最大 **820**，本轮 **+9**：Randal E. Bryant〔CMU，switch-level #786 独著；`Randy.Bryant@cs.cmu.edu` 官方页 `Randy dot Bryant at cs dot cmu dot edu` 逐词解码 **A 级，已发信 #327**〕/ C. P. Ho / James D. Plummer / S. E. Hansen / R. W. Dutton〔SUPREM III #787；无 A 级明文邮箱 ⇒ 只建档〕/ Igor V. Fomenkov / David C. Brandt / Alex I. Ershov / Alexander A. Schafgans〔EUV LPP #788；ASML/Cymer 无公开明文邮箱 ⇒ 只建档〕；X 均未读到可核验本人外链、不猜）· X 已核验 **239**（+0）· 已发信 **325**（本轮 **+1**：**#327 Bryant**〔英文 199 词，`SENT OK 09:03:07`〕；今日 **6/12**）· 实质回信 **15 封 / 14 位作者**（发出口径 15/325 ≈**4.62%**；IMAP 只读 INBOX **104**，`SINCE 10-Dec-2026` = **4** 全已知 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **25** · 无应答(>14d) 32 · 未到期 **250**（#327 +1）⇒ 15+2+1+25+32+250=**325** ✔；回复合计 17 封/15 人 ≈**5.23%**（17/325）
 > **当前计数（2026-12-11 06:0x · r394 · 06:00 时窗）**：作者 **811** 人（编号最大 **811**，本轮 **+11**：Matthew W. Moskewicz / Conor F. Madigan / Ying Zhao / Lintao Zhang / Sharad Malik〔Chaff #783 五作者，Princeton 论文时；邮箱均未核 ⇒ 只建档〕/ Kaustav Banerjee〔UC Santa Barbara ECE，3-D ICs #784 一作，`kaustav@ece.ucsb.edu` 官方教师页明文 **A 级，已发信 #326**〕/ S. J. Souri / P. Kapur / K. C. Saraswat〔3-D ICs #784 其余三作者；未核 ⇒ 只建档〕/ William J. Dally / Brian Towles〔Route packets #785 两作者，Stanford 论文时；未核 ⇒ 只建档〕；X 均未读到可核验本人外链、不猜）· X 已核验 **239**（+0）· 已发信 **324**（本轮 **+1**：**#326 Kaustav Banerjee**〔3-D ICs #784，英文 198 词，`kaustav@ece.ucsb.edu` A 级，`SENT OK 06:04:57`〕；今日 **5/12**）· 实质回信 **15 封 / 14 位作者**（发出口径 15/324 ≈**4.63%**；IMAP 只读 INBOX **104**，`SINCE 10-Dec-2026` = **4**：huggingface 登录 / Facebook 营销 / Mishchenko 已摘录 + **[104] Postmaster 系统退信** ⇒ **0 新实质回信**）· 婉拒 **2** · 自动 1 · 退信 **25**（🆕 **#324 Clarke `emc@cs.cmu.edu` 退信**：`550 5.1.1 user unknown`，2026-12-11 03:02:18 系统退信；官方页虽列该地址但服务器拒收 ⇒ 由「未到期」改记「退信」，不重发、不猜替代地址）· 无应答(>14d) 32 · 未到期 **249**（#324 退信 −1、#325 未变、#326 +1）⇒ 实质15+婉拒2+自动1+退信25+无应答32+未到期249=**324** ✔；回复合计 17 封/15 人 ≈**5.25%**（17/324）
@@ -11318,3 +11319,185 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪**（只建档） |
 | 备注 | 价值点：**数字电路 / 3-D 集成** → serves **designflow / data**。 |
+
+### 828. Chinh H. Doan（未发信 · 邮箱未核）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chinh H. Doan |
+| 机构 | **University of California, Berkeley**（美国；论文时） |
+| 代表论文 | Millimeter-wave CMOS design（IEEE JSSC 2005，**#792**，一作） |
+| 邮箱 | 未核（不猜） |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（只建档） |
+| 备注 | 价值点：**mm-wave CMOS 器件/电路建模** → serves **designflow / data**。 |
+
+### 829. Sohrab Emami（未发信 · 邮箱未核）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sohrab Emami |
+| 机构 | **University of California, Berkeley**（美国；论文时） |
+| 代表论文 | Millimeter-wave CMOS design（IEEE JSSC 2005，**#792**，二作） |
+| 邮箱 | 未核（不猜） |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（只建档） |
+| 备注 | 价值点：**mm-wave 无源/电路** → serves **designflow / data**。 |
+
+### 830. Ali M. Niknejad（已发信 · 邮箱 A 级）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ali M. Niknejad |
+| 机构 | **University of California, Berkeley**（EECS，美国） |
+| 代表论文 | Millimeter-wave CMOS design（IEEE JSSC 2005，**#792**，三作/资深）；RF/mm-wave 集成电路方向 |
+| 邮箱 | `niknejad@eecs.berkeley.edu`（Berkeley 官方个人页 `https://www2.eecs.berkeley.edu/Faculty/Homepages/niknejad.html` 页内 `mailto:` **明文**，`HTTP 200` / 219,811 B，2026-12-11 15:0x 实测；**A 级**，已发信 **#329**，到期 2026-12-25） |
+| 主页 | `https://www2.eecs.berkeley.edu/Faculty/Homepages/niknejad.html` |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **已发信**（#329，mm-wave CMOS #792；英文 199 词） |
+| 备注 | 价值点：**mm-wave/RF CMOS 设计、无源建模、f_max** → serves **designflow / data / harness**。 |
+
+### 831. Robert W. Brodersen（未发信 · 邮箱未核）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Robert W. Brodersen |
+| 机构 | **University of California, Berkeley**（美国；论文时） |
+| 代表论文 | Millimeter-wave CMOS design（IEEE JSSC 2005，**#792**，末位）；早期亦见 DVFS/低功耗系统 |
+| 邮箱 | 未核（不猜） |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（只建档） |
+| 备注 | 价值点：**低功耗/无线系统、CMOS 集成** → serves **designflow / data**。 |
+
+### 832. Brian E. Stine（未发信 · 邮箱未核）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Brian E. Stine |
+| 机构 | **Massachusetts Institute of Technology**（美国；论文时） |
+| 代表论文 | Rapid characterization and modeling of pattern-dependent variation in CMP（IEEE TSM 1998，**#793**，一作） |
+| 邮箱 | 未核（不猜） |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（只建档） |
+| 备注 | 价值点：**CMP 图形依赖建模 / DFM** → serves **designflow / data**。 |
+
+### 833. Dennis O. Ouma（未发信 · 邮箱未核）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Dennis O. Ouma |
+| 机构 | **Massachusetts Institute of Technology**（美国；论文时） |
+| 代表论文 | Rapid characterization and modeling of pattern-dependent variation in CMP（IEEE TSM 1998，**#793**，二作） |
+| 邮箱 | 未核（不猜） |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（只建档） |
+| 备注 | 价值点：**CMP 建模/测量** → serves **designflow / data**。 |
+
+### 834. R. Divecha（未发信 · 邮箱未核）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | R. Divecha |
+| 机构 | **Massachusetts Institute of Technology**（美国；论文时） |
+| 代表论文 | Rapid characterization and modeling of pattern-dependent variation in CMP（IEEE TSM 1998，**#793**，三作） |
+| 邮箱 | 未核（不猜） |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（只建档） |
+| 备注 | 价值点：**CMP 测试掩模/测量** → serves **designflow / data**。 |
+
+### 835. Duane S. Boning（未发信 · 邮箱未核）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Duane S. Boning |
+| 机构 | **Massachusetts Institute of Technology**（美国；论文时） |
+| 代表论文 | Rapid characterization and modeling of pattern-dependent variation in CMP（IEEE TSM 1998，**#793**，资深作者）；CMP/制造变异建模 |
+| 邮箱 | 未核（`https://boning.mit.edu/` `HTTP 200`，静态页未见明文邮箱 ⇒ 不猜） |
+| 主页 | `https://boning.mit.edu/` |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（只建档） |
+| 备注 | 价值点：**CMP / 制造变异 / DFM** → serves **designflow / data / harness**。 |
+
+### 836. J. E. Chung（未发信 · 邮箱未核）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | J. E. Chung |
+| 机构 | **Massachusetts Institute of Technology**（美国；论文时） |
+| 代表论文 | Rapid characterization and modeling of pattern-dependent variation in CMP（IEEE TSM 1998，**#793**） |
+| 邮箱 | 未核（不猜） |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（只建档） |
+| 备注 | 价值点：**CMP 建模** → serves **designflow / data**。 |
+
+### 837. Dale L. Hetherington（未发信 · 邮箱未核）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Dale L. Hetherington |
+| 机构 | **Sandia National Laboratories**（美国；论文时） |
+| 代表论文 | Rapid characterization and modeling of pattern-dependent variation in CMP（IEEE TSM 1998，**#793**） |
+| 邮箱 | 未核（不猜） |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（只建档） |
+| 备注 | 价值点：**CMP 工艺/实验** → serves **data / designflow**。 |
+
+### 838. C. R. Harwood（未发信 · 邮箱未核）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | C. R. Harwood |
+| 机构 | 论文时与 **Hewlett-Packard** 关联（未逐字核） |
+| 代表论文 | Rapid characterization and modeling of pattern-dependent variation in CMP（IEEE TSM 1998，**#793**） |
+| 邮箱 | 未核（不猜） |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（只建档） |
+| 备注 | 价值点：**CMP 工艺** → serves **data / designflow**。 |
+
+### 839. O. S. Nakagawa（未发信 · 邮箱未核）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | O. S. Nakagawa |
+| 机构 | **Hewlett-Packard**（美国；论文时） |
+| 代表论文 | Rapid characterization and modeling of pattern-dependent variation in CMP（IEEE TSM 1998，**#793**） |
+| 邮箱 | 未核（不猜） |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（只建档） |
+| 备注 | 价值点：**CMP 工艺/抛光垫** → serves **data / designflow**。 |
+
+### 840. Soo-Young Oh（未发信 · 邮箱未核）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Soo-Young Oh |
+| 机构 | **Hewlett-Packard**（美国；论文时） |
+| 代表论文 | Rapid characterization and modeling of pattern-dependent variation in CMP（IEEE TSM 1998，**#793**，末位） |
+| 邮箱 | 未核（不猜） |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（只建档） |
+| 备注 | 价值点：**CMP/工艺建模** → serves **data / designflow**。 |
+
+### 841. R. Baumann（未发信 · 邮箱未核）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | R. Baumann |
+| 机构 | **Texas Instruments**（美国） |
+| 代表论文 | Soft Errors in Advanced Computer Systems（IEEE Design & Test 2005，**#794**，独著） |
+| 邮箱 | 未核（TI 工业界无公开明文邮箱 ⇒ 不猜） |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（只建档） |
+| 备注 | 价值点：**软错误/SER、存储可靠性** → serves **data / designflow / harness**。 |
