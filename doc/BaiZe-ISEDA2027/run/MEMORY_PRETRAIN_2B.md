@@ -1,8 +1,8 @@
-WAITING: 0 — **🟢 训练健康(step=454225·loss avg5≈1.49·0NaN·0Skip·16GPU 33-100%)·**MiniCPM5-2B 参照线 DONE(L1 Avg=66.12%/L2 Avg=58.50%)·**BaiZe 450k L1+L2 DONE(L1=58.25%/L2=16.67%)·报告已刷新含450k L1+L2行**·SVG✅+S2健康✅·**L1趋势:410k=59.0%→420k=59.4%→430k=56.4%→440k=54.8%→450k=58.25%↑·L2趋势:410k=18.2%→420k=21.0%→430k=18.2%→440k=20.2%→450k=16.67%↓**·ETA~2027-01-03**
+WAITING: 0 — **🟢 训练健康(step=454256·loss avg5≈1.49·grad≈0.086·0NaN·0Skip·16GPU 95-100%)·**MiniCPM5-2B 参照线 DONE(L1 Avg=66.12%/L2 Avg=58.50%)·**BaiZe 450k L1+L2 DONE(L1=58.25%/L2=16.67%)·报告已刷新含450k L1+L2行**·SVG✅+S2健康✅·**L1趋势:410k=59.0%→420k=59.4%→430k=56.4%→440k=54.8%→450k=58.25%↑·L2趋势:410k=18.2%→420k=21.0%→430k=18.2%→440k=20.2%→450k=16.67%↓**·ETA~2027-01-03**
 
 > MiniCPM5-2B 参照 L1 Avg=66.12% / L2 Avg=58.50%（llama.cpp, limit=100）
 
-> 📋 **心跳（19:20·12-11）· ✅ 训练健康·训练长跑中(.12 8×33-100%/75GB+.29 torchrun alive·16GPU全活)·step=454225·loss avg5≈1.49(last5=[1.460,1.451,1.549,1.500,1.505])·grad avg5≈0.101(last5=[0.096,0.093,0.080,0.090,0.147]·末点微高但非spike)·lr=0.001·loss-scale=1.0·0NaN·0Skip** · ckpt=454000 · next ckpt=456000(ETA~23:30·1775步×7.8s) · L1 autoqueue(PID3110126 alive·450k DONE·sleeping→460k) · L2 autoqueue(PID2611414 alive·450k DONE·sleeping→460k) · MiniCPM5-2B 参照线 COMPLETE · 报告已刷新(19:16·含410k-450k L1+L2+参照线) · SVG✅·S2健康✅ · next eval=460k(ETA~08:00 12-12) · eval未拖训练 · **下轮**:监控训练→460k L1+L2 eval→关注L2 450k下降(16.67%)是否趋势or噪声
+> 📋 **心跳（19:30·12-11）· ✅ 训练健康·训练长跑中(.12 8×95-100%/75GB+.29 8×96-100%/75GB·16GPU全活)·step=454256·loss avg5≈1.49(last5=[1.544,1.465,1.513,1.457,1.452])·grad≈0.086·lr=0.001·0NaN·0Skip** · ckpt=454000 · next ckpt=456000(ETA~23:30) · L1 autoqueue(PID3110126 alive·450k DONE·sleeping→460k) · L2 autoqueue(PID2611414 alive·450k DONE·sleeping→460k) · MiniCPM5-2B 参照线 COMPLETE · 报告已刷新(19:21·含410k-450k L1+L2+参照线) · SVG✅·S2健康✅ · next eval=460k(ETA~08:00 12-12) · eval未拖训练 · **下轮**:监控训练→460k L1+L2 eval→关注L2 450k下降(16.67%)是否趋势or噪声
 
 > 📋 **心跳（19:15·12-11）· ✅ 训练健康 → 已归档
 
