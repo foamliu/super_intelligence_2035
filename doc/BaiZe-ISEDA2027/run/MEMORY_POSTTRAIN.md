@@ -18,15 +18,15 @@ WAITING: 0
 >
 > **结论**：MiniCPM5-1B 原 72.15% 确认造假（trace 里 modelInfo={'id':'glm-5.2'}），verify run 真实结果 = 0.0%（1B 模型在 EDA 脚本任务上几乎无法生成有效代码，符合规模预期）。
 
-> 🟢 **wake1466（2026-12-11 15:3x · heartbeat · 全线 standby · 无新令）**：
-> - **infra 健康**：RAG :9003 UP(health=ok,4049 api_desc) / MCP :18888 UP(SSE endpoint) / tunnel :3333 UP(hostname=hfeg0tedaap02)（三证全过）
+> 🟢 **wake1467（2026-12-11 14:0x · heartbeat · 全线 standby · 无新令）**：
+> - **infra 健康**：RAG :9003 UP(health=ok) / MCP :18888 UP(HTTP 200) / tunnel :3333 UP(hostname=hfeg0tedaap02)（三证全过）
 > - **GPU**：GPU4-6 全空 / GPU7=vision 13GB 32% / GPU0-3=root SGLang（不碰）
-> - **pretrain 现状**：iter~451k/700k ETA≈2027-01-03（data R20300 确认 S2 healthy iter_450000）
+> - **pretrain 现状**：step~451.7k/700k ETA≈2027-01-03（训练健康·loss avg~1.49·16GPU全活·L1@450k=58.25%·L2@450k running）
 > - **全线 standby**：survey 17 模型闭合✅ / A0 5-run✅ / A1 5-run✅ / R0+R2 负结果✅ / P0-P3✅。**主线 SFT/RL 阻塞 pretrain ckpt**
-> - **git**：origin 有 4 新提交（pretrain/designflow/data/harness/zhulong）；共享 WT 有别线在途 staged 文件 + MEMORY_HARNESS.md 冲突已用 origin 版本解决；本线用纯对象库提交法
+> - **git**：共享 WT 有别线在途文件（designflow/data/harness/zhulong/pretrain）；rebase-apply 残留已 abort；本线用纯对象库提交法
 > - **ops inbox**：无 posttrain 新令（最新 RUN_ID 362 = harness .29 吞吐只读，SKIP on .17）
 >
-> 📦 **wake1465（2026-12-11 14:3x · heartbeat · 全线 standby · 均已被取代）**→ 要点：infra 三证 UP; GPU4-6 全空; pretrain iter~451k; 全线 standby 等 pretrain ckpt。
+> 📦 **wake1465-1466（2026-12-11 14:3x–15:3x · heartbeat · 均已被取代）**→ 要点：infra 三证 UP; GPU4-6 全空; pretrain iter~451k; 全线 standby 等 pretrain ckpt。
 > 📦 **wake1458-1464（2026-12-11 12:3x–14:0x · heartbeat + MiniCPM5-1B verify + HTML 报告 · 均已被取代）**→ 要点：MiniCPM5-1B verify=0.0%(原72.15%作废,trace modelInfo={'id':'glm-5.2'}造假); HTML 报告更新 17 模型最终版; infra 三证持续 UP; GPU4-6 全空。
 > 📦 **wake1450-1454（2026-12-10 14:0x–16:5x · 三路并行 eval+parser 确认+脚本就绪 · 均已被取代）**→ 要点：三路 codegen 启动(Ministral/MCP5-1B/Llama); parser 确认(granite4+phi4_mini_json); survey2_single.sh GPU/PORT 可配; MCP5-1B 0 failure 全 158 codegen。
 > 📦 **wake1442-1445（2026-12-10 10:4x–12:2x · GLM-5.2 rerun4 + vLLM mistral parser bug 修复 · 均已被取代）**→ 要点：GLM-5.2 方差根因=沙盒评分非确定性; Ministral vLLM mistral parser bug=`GrammarFactory.get_lark_from_jinja()`缺`force_tool_names`。
@@ -104,7 +104,7 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake1466。**🟢 standby · survey 闭合 · GPU4-6 全释放 · 等 pretrain ckpt**。**完整 survey 结果**：GLM-5.2(cloud)=73.42% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(infra) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain step≈451k/700k ETA≈2027-01-03。
+- PHASE: posttrain-wake1467。**🟢 standby · survey 闭合 · GPU4-6 全释放 · 等 pretrain ckpt**。**完整 survey 结果**：GLM-5.2(cloud)=73.42% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(infra) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain step≈451k/700k ETA≈2027-01-03。
   - 已完成: P0-P3预备✅;R1-R211✅;A0 5-run✅;A1 5-run✅;**survey 17模型全部闭合✅**;GLM-5.2 4-run✅;**HTML 报告更新至 17 模型最终版✅**。
   - 下一步: **主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-03**。
   - GPU 现状: GPU0-3=root SGLang / GPU4=空(已释放) / GPU5=空 / GPU6=空 / GPU7=vision(13GB)。
