@@ -12615,3 +12615,85 @@ alltime_ETA_wallclock=2027-01-26 10:05
 2395125 opencode run --auto -m agi/deepseek-v4-pro-cloud # BAIZE_HARNESS_TASK.md ### 🔴 用户令（2026-12-11 · **最新**）· **run_t
 === DONE 363 | 2026-12-11 22:28:58 ===
 ```
+
+---
+
+## RUN_ID 364 · 2026-12-11 22:34:13 · host=`whag0pgpuap12` · exit=0
+
+**命令**
+```bash
+set -u
+h=$(hostname 2>/dev/null || echo '?')
+case "$h" in
+  *ap29*) ;;
+  *) echo "SKIP: traces on .29 (host=$h)"; echo "=== DONE 364 | $(date '+%F %T') ==="; exit 0 ;;
+esac
+echo "[host] $h $(date '+%F %T')"
+T=/nas_inference/app.e0031982/harness_traces
+TAG=1211_doubao6x500
+OUT=/tmp/harness_trace_verify_$TAG.txt
+: > "$OUT"
+echo "== [1] trace roots matching tag ==" | tee -a "$OUT"
+ls -d "$T"/*"$TAG"* 2>/dev/null | sed 's/^/  /' | tee -a "$OUT"
+echo "== [2] per-root counts (sessions dirs / messages.json) ==" | tee -a "$OUT"
+for d in "$T"/*"$TAG"*; do
+  [ -d "$d" ] || continue
+  s=$(find "$d" -maxdepth 3 -type d -name sessions 2>/dev/null | wc -l)
+  m=$(find "$d" -name '*.messages.json' 2>/dev/null | wc -l)
+  printf '  %s sessions=%s messages=%s\n' "$(basename "$d")" "$s" "$m" | tee -a "$OUT"
+done
+echo "== [3] policy audit files (/tmp) =="
+for f in /tmp/*policy*/policy_audit.ndjson; do
+  [ -f "$f" ] || continue
+  printf '  %s lines=%s tag_hits=%s plugin_ready=%s deny=%s\n' \
+    "$f" "$(wc -l < "$f")" "$(grep -c -- "$TAG" "$f" 2>/dev/null || true)" \
+    "$(grep -c 'plugin.ready' "$f" 2>/dev/null || true)" "$(grep -c '"decision":"deny"' "$f" 2>/dev/null || true)"
+done
+echo "== [4] per-arm newest 3 *.messages.json ==" | tee -a "$OUT"
+for arm in 0 1 2 3 4 5; do
+  found=0
+  for d in "$T"/cline_data_ablate_${arm}_"$TAG" "$T"/cline_data_ablate_arm${arm}_"$TAG" "$T"/qiming_arm${arm}_sessions_"$TAG"; do
+    [ -d "$d" ] || continue
+    found=1
+    echo "  -- $(basename "$d")" | tee -a "$OUT"
+    find "$d" -name '*.messages.json' -printf '%T@ %p %s\n' 2>/dev/null | sort -rn | head -3 | \
+      while read -r ts p sz; do echo "     size=$sz $p" | tee -a "$OUT"; done
+  done
+  [ "$found" = 0 ] && echo "  -- arm$arm: NO DIR MATCHING *$TAG*" | tee -a "$OUT"
+done
+echo "== [5] tool-name counts on newest 2 traces/arm ==" | tee -a "$OUT"
+for arm in 0 1 2 3 4 5; do
+  for d in "$T"/cline_data_ablate_${arm}_"$TAG" "$T"/cline_data_ablate_arm${arm}_"$TAG" "$T"/qiming_arm${arm}_sessions_"$TAG"; do
+    [ -d "$d" ] || continue
+    find "$d" -name '*.messages.json' -printf '%T@ %p\n' 2>/dev/null | sort -rn | head -2 | cut -d' ' -f2- > /tmp/_t364_files.txt
+    while read -r f; do
+      [ -f "$f" ] || continue
+      rac=$(grep -o 'run_approved_command' "$f" 2>/dev/null | wc -l)
+      rc=$(grep -o 'run_commands' "$f" 2>/dev/null | wc -l)
+      re=$(grep -o 'reasoning_effort' "$f" 2>/dev/null | wc -l)
+      th=$(grep -o '"thinking"' "$f" 2>/dev/null | wc -l)
+      printf '  arm%s case=%s rac=%s run_commands=%s reasoning_effort=%s thinking=%s\n' \
+        "$arm" "$(basename "$(dirname "$(dirname "$f")")")" "$rac" "$rc" "$re" "$th" | tee -a "$OUT"
+    done < /tmp/_t364_files.txt
+  done
+done
+echo "== [6] audit hits by arm (tag-filtered) ==" | tee -a "$OUT"
+for f in /tmp/*policy*/policy_audit.ndjson; do
+  [ -f "$f" ] || continue
+  for arm in 0 1 2 3 4 5; do
+    n=$(grep -cE "ablate[_-]${arm}[_-].*${TAG}" "$f" 2>/dev/null || true)
+    [ "${n:-0}" != "0" ] && printf '  %s arm%s hits=%s\n' "$f" "$arm" "$n" | tee -a "$OUT"
+  done
+done
+echo "== [7] qiming arm5 sample meta/transcript ==" | tee -a "$OUT"
+d="$T/qiming_arm5_sessions_$TAG"
+[ -d "$d" ] && find "$d" -maxdepth 4 \( -name 'meta.json' -o -name 'transcript.json' \) -printf '%T@ %p %s\n' 2>/dev/null | sort -rn | head -4 | cut -d' ' -f2- | sed 's/^/  /' | tee -a "$OUT"
+echo "== [8] rows written: $(wc -l < "$OUT") → $OUT"
+echo "=== DONE 364 | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+SKIP: traces on .29 (host=whag0pgpuap12)
+=== DONE 364 | 2026-12-11 22:34:13 ===
+```
