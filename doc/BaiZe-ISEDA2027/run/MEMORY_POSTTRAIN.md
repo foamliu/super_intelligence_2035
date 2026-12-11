@@ -5,26 +5,25 @@
 
 WAITING: 0
 
-> 🟡 **wake1530（2026-12-12 01:54 · heartbeat · survey2 #3 codegen 133/158 task dirs, 89 .py, 8 workers active, latest .py 01:41, 25 tasks remaining, ETA~02:30 · 🔴 sandbox .75 still FULLY DOWN · git UU conflict on MEMORY_HARNESS+MEMORY_PRETRAIN blocking pull — worktree isolation for push）**：
-> - **infra 部分**：RAG :9003 UP(404) / MCP :18888 UP(404) / vLLM :8097 serving minicpm5-2b(PID 1040012, GPU4 38823MB 100%util) ✅
-> - **🔴 sandbox .75 FULLY DOWN**：SSH timeout. **eval 仍无法产出 pass/fail**. Infra — .75 needs service restart (cannot self-recover, no SSH access).
+> 🟡 **wake1531（2026-12-12 02:02 · heartbeat · survey2 #3 codegen 90/158 .py, 8 workers active on tasks 128-133, latest .py 02:01 · 🔴 sandbox .75 still FULLY DOWN (No route to host) · git pull succeeded after resolving UU on MEMORY_HARNESS)）**：
+> - **infra 部分**：RAG :9003 UP(404) / MCP :18888 UP(SSE) / vLLM :8097 serving minicpm5-2b(PID 1040012, GPU4 38823MB 100%util) ✅
+> - **🔴 sandbox .75 FULLY DOWN**：No route to host. **eval 仍无法产出 pass/fail**. Infra — .75 machine unreachable.
 > - **GPU**：GPU0-3=root SGLang(Qwen3.8-27B TP4 ~44GB/卡) / GPU4=vLLM minicpm5-2b(38823MB,100%util) / GPU5 空 / GPU6=vision(24395MB) / GPU7 空
-> - **survey2 进展**：orch PID 866249 running(~7.5h).
+> - **survey2 进展**：orch PID 866249 running(~8h).
 >   - **#1 Llama-3.2-3B** ✅ DONE — FATAL: no JSONL(hermes parser incompatible,0 .py). Summary saved(infra_fail).
 >   - **#2 MiniCPM5-1B** ✅ DONE — 158 entries,6 .py(1B too small). eval fail(sandbox down). pass=N/A. V1+V2 PASS. Summary saved.
->   - **#3 MiniCPM5-2B** 🔄 RUNNING — codegen started 22:06, **133/158 task dirs, 89 .py files (8 workers active, latest .py 01:41)**. V1+V2 PASS. batch=2026_1211_220615. 25 tasks remaining. ETA~02:30.
+>   - **#3 MiniCPM5-2B** 🔄 RUNNING — codegen started 22:06, **90 .py files (8 workers active on tasks 128-133, latest .py 02:01)**. V1+V2 PASS. batch=2026_1211_220615.
 >   - **#4-9 待跑**(all models downloaded ✅): nemotron-3-nano-4b(--trust-remote-code,hermes) / granite-4.2-3b(granite4) / lfm2.5-8b-a1b(--trust-remote-code,lfm2) / lfm2.5-2.6b(--trust-remote-code,lfm2) / gemma-4-e2b(gemma4_engine) / qwen4-35b-a3b(SGLang,auto)
 >   - **所有9模型权重✅ confirmed** + **所有 parser✅ verified in vLLM venv**
-> - **Calculate bug diagnosis**: `calculate_results.py:191` reads `paths_config['generations_file']`; if `''` → `Path('')` = `Path('.')` → resolves to project_root dir → `[Errno 21] Is a directory`. `run_eval.py:patch_config()` correctly sets the value. Bug is intermittent in orchestrator's multi-round eval flow. Config.yaml confirmed restored to original (`generations_file: ''`).
-> - **eval watcher KILLED**. **Re-eval script ready**: `baize_posttrain_survey2_reeval.sh` — run after sandbox .75 fully recovers to re-eval all models.
-> - **plan**: orch continues #3-9 codegen (sandbox-independent, eval will fail but summaries saved as infra_fail); .75 服务恢复后 run re-eval script
-> - **12-09 order 7 models all complete ✅**: survey1 (17 models, HTML report delivered)
+> - **12-09 order 7 models all complete ✅**: Qwen3.5-4B=33.54% / Qwen3.5-9B=46.20% / Gemma4-E2B=4.43% / Gemma4-E4B=34.18% / Phi-4-mini=0%(infra,6+ parsers tried) / Granite4.2-8B=0%(infra,3 parsers tried) / Ministral3-8B=39.24%. survey1 (17 models, HTML report delivered)
 > - **GLM-5.2 reference done ✅**: rerun4=73.42%(116/158), user=83.3±3.1
+> - **Re-eval script ready**: `baize_posttrain_survey2_reeval.sh` — run after sandbox .75 recovers.
+> - **plan**: orch continues #3-9 codegen (sandbox-independent, eval will fail but summaries saved as infra_fail); .75 服务恢复后 run re-eval script
 > - **pretrain**：iter~457k/700k, ETA≈2027-01-03
-> - **loop**：posttrain loop PID 495769 running; loop agent PID 1201688 running since 01:49
-> - **git**：UU conflict on MEMORY_HARNESS.md+MEMORY_PRETRAIN_2B.md (not posttrain files) blocking pull; will use worktree isolation for push
+> - **loop**：posttrain loop PID 495769 running
+> - **git**：pull succeeded (resolved UU on MEMORY_HARNESS by checkout --theirs); MEMORY_PRETRAIN pulled clean
 >
-> 📦 **wake1529（2026-12-12 01:50 · heartbeat · superseded）**→ same state, #3 at 128/158 task dirs.
+> 📦 **wake1530（2026-12-12 01:54 · heartbeat · superseded）**→ same state, #3 at 89 .py.
 >
 > 📦 **wake1515-1527（2026-12-11 22:15-12-12 01:04 · heartbeat · superseded）**→ same state, #3 progressed from 52→87 .py, sandbox down throughout, Calculate bug diagnosed.
 
