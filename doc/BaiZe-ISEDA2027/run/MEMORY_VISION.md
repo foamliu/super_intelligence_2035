@@ -1,9 +1,9 @@
 WAITING: 0
 
-> 🚀 wake#15500 2026-12-11 19:4x · **报告 v218 更新 · P10 GRPO step 50 reward=0.775 大幅回升 · exact=0.750**：
-> P10 日志刷出 step 50：reward=0.775（1.0→0.662→0.600→0.350→0.300→**0.775**）· exact=0.750（step 30-40=0 → step 50 回升）· ratio=0.200 · ~112s/step · ETA ~7.8h。
-> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v218：reward 从"持续趋降"改为"先降后升"，step 50 大幅反弹，趋势待观察。
-> **下一步**：① 监控 P10 训练（step 60-100 是否维持回升）；② P10 eval 完成后更新报告 + 论文；③ P10 负则启动 P11 VA-SPO。**WAITING: 0**。
+> 🚀 wake#15700 2026-12-11 20:0x · **报告 v219 更新 · P10 GRPO step 60 reward=0.550 反弹未持续 · 趋势不乐观**：
+> P10 日志刷出 step 60：reward=0.550（1.0→0.662→0.600→0.350→0.300→0.775→**0.550**）· exact=0.500（step 50=0.750 → step 60 回落）· ratio=0.201 · clip=0.0% · ~112.8s/step · ETA ~7.5h。
+> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v219：reward 从"先降后升"改为"先降后升再降"，step 50 反弹未持续，趋势不乐观。clip_frac 始终=0% 说明 PPO clipping 未实际触发。
+> **下一步**：① 监控 P10 训练（step 70-100 是否出现持续上升趋势）；② P10 eval 完成后更新报告 + 论文；③ P10 负则启动 P11 VA-SPO。**WAITING: 0**。
 
 > 🚀 wake#15300 2026-12-11 19:2x · **P10 GRPO 训练中 ~step 42/300 · ⚠️ reward 趋降 · ratio fix 确认生效 · 报告 v216**：
 > **P10 训练**：PID 847792 · GPU6 · `stage3_p10_grpo_fixed.py` · ~step 42/300（日志缓冲，最新已刷出=step 30） · ~118.5s/step · ETA ~8.5h · **ratio fix 确认生效**（0.0→0.501→0.200→0.401，非恒=1.0） · **⚠️ reward 趋降**（1.0→0.662→0.600→0.350, exact=0@step30） · watcher PID 853638 自动 eval（3-run, port 30013, McNemar vs P7/P0/P8）。
@@ -83,13 +83,13 @@ WAITING: 0
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | P10 GRPO（fixed frozen ref）训练中 ~step 42/300 · GPU6 · ETA ~8.5h · ⚠️ reward 趋降 · ratio fix 确认生效 · P11 VA-SPO 脚本就绪 · 报告 v216 · wake#15300 |
+| PHASE | P10 GRPO（fixed frozen ref）训练中 ~step 60/300 · GPU6 · ETA ~7.5h · 🔴 reward 先降后升再降 1.0→0.30→0.775→0.55 · step 50 反弹未持续 · ratio fix 确认生效 · P11 VA-SPO 脚本就绪 · 报告 v219 · wake#15700 |
 | WAITING | 0 |
 | 已完成 | P0-P9 全闭合✅ · 论文 P0-P9 回填+clean compile✅ · token 选择器全 9 臂✅ · P9 80.0% vs P0 NS vs P7 NS✅ · P8 GRPO 70.83% vs P7 p=0.0026 显著负✅ · P7 82.5% 新高✅ · P6 76.67%✅ · WaveView p=0.008✅ · 方法论报告✅ · 评测集 120 题 18 技能✅ |
-| 当前动作 | P10 GRPO 训练 ~step 42/300（GPU6 · PID 847792 · ~118.5s/step · ETA ~8.5h · ratio fix 确认生效 · ⚠️ reward 趋降 1.0→0.35）· watcher 自动 eval · P11 VA-SPO 脚本就绪 |
+| 当前动作 | P10 GRPO 训练 ~step 60/300（GPU6 · PID 847792 · ~112.8s/step · ETA ~7.5h · ratio fix 确认生效 · 🔴 reward 先降后升再降 1.0→0.35→0.775→0.55 · clip_frac=0% PPO clipping 未触发）· watcher 自动 eval · P11 VA-SPO 脚本就绪 |
 | 下一步 | P10 eval → McNemar vs P7/P0/P8 → 更新论文 · P10 负则启动 P11 VA-SPO · 方案 A/F（待 .75 恢复） |
 | 阻塞 | .75+36.15 不可达=infra |
-| 更新 | **2026-12-11 (wake#15300)**：P10 GRPO 训练中 ~step 42/300 · ratio fix 确认生效 · ⚠️ reward 趋降 · P11 VA-SPO 脚本就绪 · 报告 v216。 |
+| 更新 | **2026-12-11 (wake#15700)**：P10 GRPO 训练中 ~step 60/300 · ratio fix 确认生效 · 🔴 reward 先降后升再降 · step 50 反弹未持续 · P11 VA-SPO 脚本就绪 · 报告 v219。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。

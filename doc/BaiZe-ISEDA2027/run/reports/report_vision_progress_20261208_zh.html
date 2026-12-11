@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vision 线进展报告 · 2026-12-11（v218 · P10 GRPO fixed 🔄 训练中 ~step 50/300 · 🟡 reward 先降后升 1.0→0.30→0.775 · step 50 exact=0.750 回升 · ratio fix 确认生效 · P11 VA-SPO 脚本就绪待命 · P9 rescue SFT 80.0%±0% · 论文 clean compile ✅）</title>
+<title>Vision 线进展报告 · 2026-12-11（v219 · P10 GRPO fixed 🔄 训练中 ~step 60/300 · 🔴 reward 先降后升再降 1.0→0.30→0.775→0.55 · step 50 反弹未持续 · ratio fix 确认生效 · P11 VA-SPO 脚本就绪待命 · P9 rescue SFT 80.0%±0% · 论文 clean compile ✅）</title>
 <style>
 :root{
   --bg:#0d1117; --card:#161b22; --border:#30363d; --text:#c9d1d9;
@@ -50,7 +50,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
 
 <h1>Vision 线进展报告</h1>
 <div class="subtitle">
-  生成时间：2026-12-11 19:4x（v218 · <strong>🔄 P10 GRPO（fixed frozen ref）训练中 ~step 50/300</strong>（最新已刷出=step 50） · <strong>🟡 reward 先降后升</strong>：1.0→0.662→0.600→0.350→0.300→<strong class="green">0.775</strong>（step 50 反弹！） · exact=0@step30-40 → <strong class="green">0.750@step50</strong> · ratio=0.200（fix 确认生效，非恒=1.0） · clip=0.0% · ~112s/step · ETA ~7.8h · GPU6 · PID 847792 · watcher 自动 eval · <strong>P11 VA-SPO 脚本就绪</strong>） ·
+  生成时间：2026-12-11 20:0x（v219 · <strong>🔄 P10 GRPO（fixed frozen ref）训练中 ~step 60/300</strong>（最新已刷出=step 60） · <strong>🔴 reward 先降后升再降</strong>：1.0→0.662→0.600→0.350→0.300→<strong>0.775</strong>→<strong class="red">0.550</strong>（step 50 反弹未持续！） · exact=0@step30-40 → 0.750@step50 → <strong class="red">0.500@step60</strong> · ratio=0.201（fix 确认生效，非恒=1.0） · clip=0.0% · ~112.8s/step · ETA ~7.5h · GPU6 · PID 847792 · watcher 自动 eval · <strong>P11 VA-SPO 脚本就绪</strong>） ·
   P9 rescue SFT 3-run eval ✅ <strong>80.0%±0%</strong> · vs P0 p=0.690 NS · vs P7 p=0.581 NS · <strong>duty_cycle 25%→37.5% / high_time_fraction 25%→37.5% 救援生效</strong> · amplitude_read/pp 50%→0% 再次退化 · protocol_ack −28.6pp · P9 论文回填 + clean compile ✅ ·
   token 选择器实验 ✅ 全 9 臂完成（baseline <strong>69.17%（83/120 纯 VQA）</strong> · <strong>FPS</strong> @0.25=<strong>67.50%（81/120 · 最佳 token 选择器臂）</strong> · ⚠️ 所有臂仍低于 baseline 69.17%） ·
   <strong>P9 rescue SFT ✅ 训练完成</strong>（3007/3007 · final avg10=0.0223 · 23034.9s ≈ 6.4h · adapter→<code>sft_p9_rescue_adapter/</code>） · <strong>P9 eval 3-run ✅ 80.0%±0%</strong>（96/120 × 3 完全一致 · vs P0 p=0.690 NS · vs P7 p=0.581 NS · cheat_rate=0） ·
@@ -64,7 +64,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
 <!-- 摘要 -->
 <div class="card" style="border-color:var(--accent)">
   <div class="card-title">📌 一句话摘要</div>
-  <p>  三阶段任务（评测集构建 → 基线评测 → 效果提升）<strong>全部闭合</strong>。自建 120 题波形图 VQA 评测集（18 技能 / 3 层级 / cheat_rate=0），基线 7.78%，合成 SFT 提升至 71.94%（+64.2pp, p<10⁻²²）。经历 P1-P5 五个负结果臂后，<strong>P6 合并训练 76.67%（首个显著超越 P0, p=0.000621）→ P7 targeted SFT 82.5%（新高, vs P0 p=1.3e-5）</strong>。距 Oracle 上界 87.50% 仅剩 5pp。论文 <code>6_domain_rl.tex</code> 已回填并 clean compile。  P8 GRPO 3-run eval：70.83%±0%，vs P7 p=0.0026 显著负，vs P0 p=0.200 NS——GRPO 未带来提升，负结果照写。token 选择器实验全 9 臂完成（最佳=FPS@25%=67.50%，所有臂低于 baseline 69.17%）。  <strong>P9 rescue SFT 3-run eval ✅ 80.0%±0%</strong>（96/120 × 3 完全一致 · cheat_rate=0）——vs P0 p=0.690 NS · vs P7 p=0.581 NS。<strong>救援—遗忘循环确认</strong>：第二轮 rescue 收益递减。论文 P9 行 + 叙事已回填，clean compile ✅。  <strong>🔄 P10 GRPO（fixed frozen ref）训练中 ~step 50/300</strong>——修复 P8 实现缺陷（ratio恒=1.0），加载独立冻结参考模型，PPO trust region 恢复。<strong>ratio fix 确认生效</strong>（0.0→0.501→0.200→0.401→0.100→0.200，非恒=1.0），<strong>🟡 reward 先降后升</strong>（1.0→0.662→0.600→0.350→0.300→<strong>0.775</strong>，step 50 exact=0.750 大幅回升），趋势待观察。~112s/step，ETA ~7.8h，watcher 自动 eval。<br>
+  <p>  三阶段任务（评测集构建 → 基线评测 → 效果提升）<strong>全部闭合</strong>。自建 120 题波形图 VQA 评测集（18 技能 / 3 层级 / cheat_rate=0），基线 7.78%，合成 SFT 提升至 71.94%（+64.2pp, p<10⁻²²）。经历 P1-P5 五个负结果臂后，<strong>P6 合并训练 76.67%（首个显著超越 P0, p=0.000621）→ P7 targeted SFT 82.5%（新高, vs P0 p=1.3e-5）</strong>。距 Oracle 上界 87.50% 仅剩 5pp。论文 <code>6_domain_rl.tex</code> 已回填并 clean compile。  P8 GRPO 3-run eval：70.83%±0%，vs P7 p=0.0026 显著负，vs P0 p=0.200 NS——GRPO 未带来提升，负结果照写。token 选择器实验全 9 臂完成（最佳=FPS@25%=67.50%，所有臂低于 baseline 69.17%）。  <strong>P9 rescue SFT 3-run eval ✅ 80.0%±0%</strong>（96/120 × 3 完全一致 · cheat_rate=0）——vs P0 p=0.690 NS · vs P7 p=0.581 NS。<strong>救援—遗忘循环确认</strong>：第二轮 rescue 收益递减。论文 P9 行 + 叙事已回填，clean compile ✅。  <strong>🔄 P10 GRPO（fixed frozen ref）训练中 ~step 60/300</strong>——修复 P8 实现缺陷（ratio恒=1.0），加载独立冻结参考模型，PPO trust region 恢复。<strong>ratio fix 确认生效</strong>（0.0→0.501→0.200→0.401→0.100→0.200→0.201，非恒=1.0），<strong>🔴 reward 先降后升再降</strong>（1.0→0.662→0.600→0.350→0.300→<strong>0.775</strong>→<strong>0.550</strong>，step 50 反弹未持续，step 60 再次回落），趋势不乐观。~112.8s/step，ETA ~7.5h，watcher 自动 eval。<br>
   <strong>📋 P11 VA-SPO 脚本就绪</strong>——基于 VA-SPO（arXiv:2612.14253, AAAI 2027 accepted）动态非对称 clipping：σ_r 自适应，正优势放宽上界保留稀有正确路径，负优势压低下界过滤错误推理。脚本 <code>stage3_p11_vaspo.py</code>（778 行）编译通过，待 P10 结果决定是否启动。若 P10 仍负 ⇒ P11 立即启动。</p>
 </div>
 
@@ -74,9 +74,9 @@ tr:hover{background:rgba(88,166,255,0.06)}
   <table>
     <tr><th>卡点</th><th>状态</th><th>影响</th><th>缓解</th></tr>
     <tr>
-      <td>P10 GRPO 训练中（~step 50/300）</td>
+      <td>P10 GRPO 训练中（~step 60/300）</td>
       <td class="badge badge-blue">训练中</td>
-      <td>修复 P8 实现缺陷（frozen ref）· <strong>ratio fix 确认生效</strong>（0.0→0.501→0.200→0.401→0.100→0.200） · <strong>🟡 reward 先降后升</strong>（1.0→0.662→0.600→0.350→0.300→<strong>0.775</strong>, step 50 exact=0.750 回升） · ~112s/step · ETA ~7.8h · watcher 自动 eval · <strong>P11 VA-SPO 脚本就绪</strong></td>
+      <td>修复 P8 实现缺陷（frozen ref）· <strong>ratio fix 确认生效</strong>（0.0→0.501→0.200→0.401→0.100→0.200→0.201） · <strong>🔴 reward 先降后升再降</strong>（1.0→0.662→0.600→0.350→0.300→<strong>0.775</strong>→<strong>0.550</strong>, step 50 反弹未持续） · ~112.8s/step · ETA ~7.5h · watcher 自动 eval · <strong>P11 VA-SPO 脚本就绪</strong></td>
       <td>等待训练完成；eval 自动触发；若 P10 仍负 ⇒ P11 VA-SPO（动态非对称 clipping）</td>
     </tr>
     <tr>
@@ -758,22 +758,22 @@ tr:hover{background:rgba(88,166,255,0.06)}
     <strong>research 日报 2026-12-11 vision 建议</strong>：① VA-SPO（arXiv:2612.14253）σ_r 动态 clipping——若 P10 仍负可试非对称 clipping；② MIRA 连续视觉 token+IRPO——token 预算方向。
   </div>
   <div class="metric-row" style="margin-top:14px">
-    <div class="metric"><div class="label">训练进度</div><div class="value accent">~50 / 300</div></div>
-    <div class="metric"><div class="label">ratio（关键指标）</div><div class="value green">0.200</div></div>
-    <div class="metric"><div class="label">loss</div><div class="value cyan">-0.0003</div></div>
-    <div class="metric"><div class="label">reward</div><div class="value yellow">0.775 🟡</div></div>
-    <div class="metric"><div class="label">exact rate</div><div class="value green">0.750</div></div>
+    <div class="metric"><div class="label">训练进度</div><div class="value accent">~60 / 300</div></div>
+    <div class="metric"><div class="label">ratio（关键指标）</div><div class="value green">0.201</div></div>
+    <div class="metric"><div class="label">loss</div><div class="value cyan">0.0000</div></div>
+    <div class="metric"><div class="label">reward</div><div class="value red">0.550 🔴</div></div>
+    <div class="metric"><div class="label">exact rate</div><div class="value yellow">0.500</div></div>
     <div class="metric"><div class="label">clip frac</div><div class="value">0.0%</div></div>
-    <div class="metric"><div class="label">速度</div><div class="value">112 s/step</div></div>
-    <div class="metric"><div class="label">ETA</div><div class="value yellow">~7.8h</div></div>
+    <div class="metric"><div class="label">速度</div><div class="value">112.8 s/step</div></div>
+    <div class="metric"><div class="label">ETA</div><div class="value yellow">~7.5h</div></div>
   </div>
   <div class="positive" style="margin-top:10px">
     <strong>✅ ratio fix 确认生效：ratio 变化 0.0→0.501→0.200→0.401→0.100→0.200，非恒=1.0</strong><br>
     P8 的 <code>ref_log_probs = log_probs.detach()</code> 导致 ratio 恒=1.0，PPO clipping 完全失效。P10 加载独立冻结参考模型后，ratio 真正变化，PPO trust region 恢复。
   </div>
-  <div class="positive" style="margin-top:8px">
-    <strong>🟡 reward 先降后升：step 1→40 降至 0.300，step 50 反弹至 0.775（exact=0.750）</strong><br>
-    step 1 为易题批次（reward=1.0 属正常），step 10-40 逐步降至 0.300（exact=0@step30-40），但 <strong>step 50 大幅回升</strong>（reward=0.775, exact=0.750）——弱技能 2-3x 加权采样导致批次间难度波动，step 50 可能抽到较易批次。<strong>趋势待观察</strong>：需看 step 60-100 是否维持回升。与 P8 对比：P8 reward 全程震荡（0.3-1.0）无明确上升趋势，最终 3-run=70.83%。P10 的 ratio fix 生效后，PPO trust region 是否能带来稳定提升，取决于后续 step 是否出现持续上升趋势。<strong>P11 VA-SPO 脚本已就绪</strong>（动态非对称 clipping），若 P10 最终仍负 ⇒ P11 立即启动。
+  <div class="warn" style="margin-top:8px">
+    <strong>🔴 reward 先降后升再降：step 50 反弹未持续，step 60 回落至 0.550（exact=0.500）</strong><br>
+    step 1 为易题批次（reward=1.0 属正常），step 10-40 逐步降至 0.300（exact=0@step30-40），step 50 大幅回升（reward=0.775, exact=0.750），但 <strong>step 60 再次回落</strong>（reward=0.550, exact=0.500）——step 50 的反弹可能只是批次难度波动，<strong>非趋势性回升</strong>。reward 整体仍在 0.3-0.775 区间震荡，无明确上升趋势，与 P8 类似。clip_frac 始终=0% 说明 PPO clipping 未触发（ratio 在 0.1-0.5 之间，未超 clip_eps=0.2 阈值较多），trust region 虽修复但未带来稳定改进。<strong>P11 VA-SPO 脚本已就绪</strong>（动态非对称 clipping），若 P10 最终仍负 ⇒ P11 立即启动。
   </div>
   <h3>P10 训练曲线（逐 10 step）</h3>
   <table style="margin-top:10px">
@@ -784,24 +784,25 @@ tr:hover{background:rgba(88,166,255,0.06)}
     <tr><td>30</td><td>0.0000</td><td>0.350</td><td class="red">0.000</td><td>0.401</td><td>0.2%</td><td>118.5</td><td class="red">↓ reward · exact=0</td></tr>
     <tr><td>40</td><td>0.0000</td><td class="red">0.300</td><td class="red">0.000</td><td>0.100</td><td>0.0%</td><td>113.2</td><td class="red">↓ reward · exact=0 · ratio↓</td></tr>
     <tr><td>50</td><td>-0.0003</td><td class="green">0.775</td><td class="green">0.750</td><td>0.200</td><td>0.0%</td><td>112.1</td><td class="green">↑ reward · exact=0.75 回升</td></tr>
+    <tr><td>60</td><td>0.0000</td><td class="red">0.550</td><td>0.500</td><td>0.201</td><td>0.0%</td><td>112.8</td><td class="red">↓ reward · 反弹未持续</td></tr>
   </table>
   <div class="note" style="margin-top:8px">
-    <strong>趋势判读</strong>：reward 从 step 1 的 1.0 持续下降至 step 40 的 0.300（exact=0@step30-40），但 <strong>step 50 大幅反弹</strong>（reward=0.775, exact=0.750）。
-    ratio 确认在 0.0-0.5 之间变化（非恒=1.0），证明 PPO trust region 修复生效。
-    step 50 的回升可能因批次难度波动（弱技能加权采样的随机性），<strong>趋势待观察</strong>——需看 step 60-100 是否维持。
-    若后续维持回升趋势 ⇒ P10 有望超越 P8；若再次跌至 0.3 以下 ⇒ P10 大概率负结果，将启动 P11 VA-SPO。
+    <strong>趋势判读</strong>：reward 从 step 1 的 1.0 持续下降至 step 40 的 0.300（exact=0@step30-40），step 50 大幅反弹（reward=0.775, exact=0.750），但 <strong>step 60 再次回落</strong>（reward=0.550, exact=0.500）——反弹未持续。
+    ratio 确认在 0.0-0.5 之间变化（非恒=1.0），证明 PPO trust region 修复生效。但 clip_frac 始终=0%，说明 ratio 未超出 clip_eps=0.2 阈值过多，clipping 未实际触发。
+    <strong>趋势不乐观</strong>：reward 在 0.3-0.775 区间震荡，无明确上升趋势，与 P8 模式类似。
+    若后续 step 70-100 仍无持续上升趋势 ⇒ P10 大概率负结果，将启动 P11 VA-SPO。
   </div>
   <div class="note" style="margin-top:8px">
-    <strong>训练日志</strong>：<code>/tmp/p10_grpo_train.log</code> · 每 10 step 报 loss/reward/exact/ratio/clip_frac · <strong>最新已刷出=step 50</strong>（reward=0.775, exact=0.750, ratio=0.200）<br>
+    <strong>训练日志</strong>：<code>/tmp/p10_grpo_train.log</code> · 每 10 step 报 loss/reward/exact/ratio/clip_frac · <strong>最新已刷出=step 60</strong>（reward=0.550, exact=0.500, ratio=0.201）<br>
     <strong>watcher</strong>：PID 853638 监控训练进程，完成后自动启动 eval 3-run（port 30013, GPU6）+ McNemar vs P7/P0/P8<br>
-    <strong>ETA 更新</strong>：实际 ~112s/step，剩余 ~250 步 × 112s ≈ 7.8h → 约明日 ~03:20 完成
+    <strong>ETA 更新</strong>：实际 ~112.8s/step，剩余 ~240 步 × 112.8s ≈ 7.5h → 约明日 ~03:30 完成
   </div>
 </div>
 
 <!-- 12. 阻塞与下一步 -->
 <h2>12. 阻塞与下一步</h2>
 <div class="card">
-  <div class="card-title">当前状态：P10 GRPO（fixed frozen ref）🔄 训练中 ~step 50/300 · 🟡 reward 先降后升 1.0→0.30→0.775 · step 50 exact=0.750 回升 · ratio fix 确认生效 · GPU6 · P11 VA-SPO 脚本就绪待命 · P9 rescue SFT ✅ 80.0%±0% · 全实验 P0-P9 闭合</div>
+  <div class="card-title">当前状态：P10 GRPO（fixed frozen ref）🔄 训练中 ~step 60/300 · 🔴 reward 先降后升再降 1.0→0.30→0.775→0.55 · step 50 反弹未持续 · ratio fix 确认生效 · GPU6 · P11 VA-SPO 脚本就绪待命 · P9 rescue SFT ✅ 80.0%±0% · 全实验 P0-P9 闭合</div>
   <div class="positive" style="margin-bottom:14px">
     <strong>🎉 P7 eval 3-run = 82.5% ± 0%（99/120 × 3）—— 新高！</strong> Δ=+10.56pp vs P0（71.94%），Δ=+5.83pp vs P6（76.67%）。<strong>5 个 P6 退化技能全部回升</strong>：amplitude_pp 0%→50%（+50pp）、amplitude_read 25%→50%（+25pp）、duty_cycle 12.5%→25%（+12.5pp）、high_time_fraction 12.5%→25%（+12.5pp）、protocol_ack 14.3%→42.86%（+28.56pp）。同时 12 个技能维持 100%。<br>
     <strong>分层</strong>：L1=89.74%（35/39）、L2=70.73%（29/41）、L3=87.50%（35/40）。L3 从 P6 的 72.5% 提升至 87.50%（+15pp）。<br>
@@ -842,7 +843,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
     <tr><td>6</td><td><strong>✅ token 选择器实验全 9 臂完成</strong>（research 日报 12-10: arXiv:2612.13312 AI-Math-AI）——<strong>baseline=69.17%（纯 VQA · 83/120）</strong> · <strong>RARS</strong>：@0.05=51.67% / @0.1=53.33% / @0.25=53.33%（10% 饱和）· <strong>leverage</strong>：@0.05=53.33% / @0.1=46.67% 谷底 / @0.25=60.83%（非单调 U 型）· <strong>FPS</strong>：@0.05=42.50% / @0.1=56.67% / @0.25=<strong>67.50%（81/120 · 最佳 token 选择器臂 · 保留 baseline 97.6% · 仅 −1.67pp）</strong> · 全部低于 baseline · ⚠️ 纯 VQA 口径 ≠ P7 eval 82.5%</td><td>已完成</td><td>—</td></tr>
     <tr><td>6b</td><td><strong>✅ P9 rescue SFT 训练完成</strong>——3007 条针对性救援数据 · 从 P7 adapter 继续训练 · 3007/3007 步 · final avg10=0.0223 · 6.4h · adapter→<code>sft_p9_rescue_adapter/</code></td><td>已完成</td><td>—</td></tr>
     <tr><td>6c</td><td><strong>✅ P9 eval 3-run + McNemar vs P7/P0</strong>——<strong>80.0%±0%（96/120 × 3 完全一致）✅</strong> · vs P0 p=0.690 NS · vs P7 p=0.581 NS · cheat_rate=0 · 论文 P9 行 + 叙事回填 + clean compile ✅</td><td>已完成</td><td>—</td></tr>
-    <tr><td>7</td><td><strong>🔄 P10 GRPO（fixed frozen ref）训练中 ~step 50/300</strong>——修复 P8 实现缺陷（ref_log_probs=log_probs.detach()→ratio恒=1.0）· 加载独立冻结参考模型 · <strong>ratio fix 确认生效</strong>（0.0→0.501→0.200→0.401→0.100→0.200） · <strong>🟡 reward 先降后升</strong>（1.0→0.662→0.600→0.350→0.300→<strong>0.775</strong>, step 50 exact=0.750 回升） · ~112s/step · GPU6 · PID 847792 · ETA ~7.8h · watcher 自动 eval 3-run + McNemar vs P7/P0/P8</td><td>训练中 (17%)</td><td>~7.8h</td></tr>
+    <tr><td>7</td><td><strong>🔄 P10 GRPO（fixed frozen ref）训练中 ~step 60/300</strong>——修复 P8 实现缺陷（ref_log_probs=log_probs.detach()→ratio恒=1.0）· 加载独立冻结参考模型 · <strong>ratio fix 确认生效</strong>（0.0→0.501→0.200→0.401→0.100→0.200→0.201） · <strong>🔴 reward 先降后升再降</strong>（1.0→0.662→0.600→0.350→0.300→<strong>0.775</strong>→<strong>0.550</strong>, step 50 反弹未持续） · ~112.8s/step · GPU6 · PID 847792 · ETA ~7.5h · watcher 自动 eval 3-run + McNemar vs P7/P0/P8</td><td>训练中 (20%)</td><td>~7.5h</td></tr>
     <tr><td>7b</td><td><strong>📋 P11 VA-SPO 脚本就绪</strong>——arXiv:2612.14253 动态非对称 clipping（σ_r 自适应）· <code>stage3_p11_vaspo.py</code> 778 行编译通过 · 若 P10 仍负 ⇒ 立即启动 P11</td><td class="green">脚本就绪</td><td>待命</td></tr>
     <tr><td>8</td><td>方案 A/F 升级（HSPICE/FineSim SPICE 仿真 → 真实模拟波形 → PNG）</td><td>需 .75 恢复（当前 infra 不可达）</td><td>~半天</td></tr>
   </table>
@@ -859,7 +860,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
     8. <strong>P4-aug 与 P4-selective 互补</strong>：P4-aug 强在 L3（80.0%）/ duty_cycle（62.5%）/ high_time_fraction（37.5%）；P4-selective 强在 L1（84.65%）/ rise_edge（77.78%）/ fall_edge（100%）——<strong>P6 合并训练验证完成</strong>。<br>
     9. 所有主结果 <span class="cheat-badge">cheat_rate = 0</span>，反作弊合规。<br>
     10. <strong>🎉 P7 targeted SFT 3-run=82.5%±0%——新高</strong>：从 P6 adapter 继续训练 2,406 条针对性数据，5 个退化技能全部回升（amplitude_pp +50pp、protocol_ack +28.56pp、amplitude_read +25pp、duty_cycle +12.5pp、high_time_fraction +12.5pp），同时保留 P6 的 TOOL_ON 增益（12 技能维持 100%）。L3 从 72.5%→87.50%（+15pp）。<strong>McNemar（pass_rate, 3-run 最终, 双尾 exact binomial）</strong>：vs P0 Δ=+10.56pp b=45 c=12 p=1.3e-5 高度显著 ✅；vs P6 Δ=+5.83pp b=9 c=2 p=0.065 双尾不显著 / 单尾 p=0.033 方向性显著。距 Oracle 87.50% 仅剩 5pp gap。<br>
-    11. <strong>下阶段方向</strong>：① <strong>✅ P8 GRPO 3-run eval 完成</strong>——70.83%±0%（3-run 完全一致），McNemar vs P7 p=0.0026 显著负，vs P0 p=0.200 NS——<strong>GRPO 负结果确认，已如实写入论文</strong>；② <strong>✅ token 选择器实验全 9 臂完成</strong>——baseline=69.17%（纯 VQA）· RARS 10% 饱和 · leverage 非单调 U 型 · <strong>FPS@25%=67.50% 最佳（保留 baseline 97.6%，仅 −1.67pp）</strong>· 所有臂仍低于 baseline · FPS 单调递增模式最优；③ <strong>✅ P9 rescue SFT 3-run eval 完成</strong>——80.0%±0%（3-run 完全一致）· McNemar vs P0 p=0.690 NS · vs P7 p=0.581 NS · duty_cycle/high_time_fraction 救援生效（+12.5pp），但 amplitude_read/pp 50%→0% 再次退化、protocol_ack −28.6pp · <strong>救援—遗忘循环确认，收益递减</strong> · 论文 P9 行 + 叙事回填 + clean compile ✅；④ <strong>🔄 P10 GRPO（fixed frozen ref）训练中 ~step 50/300</strong>——ratio fix 确认生效（0.0→0.501→0.200→0.401→0.100→0.200，非恒=1.0），<strong>🟡 reward 先降后升</strong>（1.0→0.300→<strong>0.775</strong>, step 50 exact=0.750 回升），趋势待观察，ETA ~7.8h，P11 VA-SPO 脚本就绪待命；⑤ 方案 A/F 升级（HSPICE/FineSim 真实 SPICE 仿真波形 · 待 .75 恢复）。
+    11. <strong>下阶段方向</strong>：① <strong>✅ P8 GRPO 3-run eval 完成</strong>——70.83%±0%（3-run 完全一致），McNemar vs P7 p=0.0026 显著负，vs P0 p=0.200 NS——<strong>GRPO 负结果确认，已如实写入论文</strong>；② <strong>✅ token 选择器实验全 9 臂完成</strong>——baseline=69.17%（纯 VQA）· RARS 10% 饱和 · leverage 非单调 U 型 · <strong>FPS@25%=67.50% 最佳（保留 baseline 97.6%，仅 −1.67pp）</strong>· 所有臂仍低于 baseline · FPS 单调递增模式最优；③ <strong>✅ P9 rescue SFT 3-run eval 完成</strong>——80.0%±0%（3-run 完全一致）· McNemar vs P0 p=0.690 NS · vs P7 p=0.581 NS · duty_cycle/high_time_fraction 救援生效（+12.5pp），但 amplitude_read/pp 50%→0% 再次退化、protocol_ack −28.6pp · <strong>救援—遗忘循环确认，收益递减</strong> · 论文 P9 行 + 叙事回填 + clean compile ✅；④ <strong>🔄 P10 GRPO（fixed frozen ref）训练中 ~step 60/300</strong>——ratio fix 确认生效（0.0→0.501→0.200→0.401→0.100→0.200→0.201，非恒=1.0），<strong>🔴 reward 先降后升再降</strong>（1.0→0.300→<strong>0.775</strong>→<strong>0.550</strong>, step 50 反弹未持续），趋势不乐观，ETA ~7.5h，P11 VA-SPO 脚本就绪待命；⑤ 方案 A/F 升级（HSPICE/FineSim 真实 SPICE 仿真波形 · 待 .75 恢复）。
   </div>
 </div>
 
@@ -1295,9 +1296,9 @@ tr:hover{background:rgba(88,166,255,0.06)}
     <tr><td>P9</td><td>token 选择器实验（research 日报 12-10: arXiv:2612.13312）</td><td class="yellow">✅ <strong>全 9 臂完成</strong>（baseline=69.17% · RARS: @0.05=51.67%/@0.1=53.33%/@0.25=53.33% · 10% 饱和 · leverage: @0.05=53.33%/@0.1=46.67%/@0.25=60.83% · 非单调 · FPS: @0.05=42.50%/@0.1=56.67%/@0.25=67.50% 最佳（保留 97.6%） · ⚠️ 方案 F 阻塞（.75 沙盒超时）</td><td>—</td></tr>
     <tr><td>P9b</td><td><strong>✅ P9 rescue SFT 训练完成</strong>——3007 条 · 从 P7 adapter · 3007/3007 步 · final avg10=0.0223 · 6.4h · adapter→<code>sft_p9_rescue_adapter/</code></td><td class="green">✅ 训练完成</td><td>—</td></tr>
     <tr><td>P9c</td><td><strong>✅ P9 eval 3-run + McNemar vs P7/P0</strong>——<strong>80.0%±0%（96/120 × 3 完全一致）✅</strong> · vs P0 p=0.690 NS · vs P7 p=0.581 NS · cheat_rate=0 · 论文 P9 行 + 叙事回填 + clean compile ✅</td><td class="green">✅ 完成</td><td>—</td></tr>
-    <tr><td>P10</td><td><strong>🔄 P10 GRPO（fixed frozen ref）训练中</strong>——~step 50/300 · <strong>ratio fix 确认生效</strong>（0.0→0.501→0.200→0.401→0.100→0.200） · <strong>🟡 reward 先降后升</strong>（1.0→0.662→0.600→0.350→0.300→<strong>0.775</strong>, step 50 exact=0.750 回升） · ~112s/step · GPU6 · PID 847792 · ETA ~7.8h · watcher 自动 eval 3-run + McNemar vs P7/P0/P8</td><td class="yellow">🔄 训练中 (17%)</td><td>—</td></tr>
+    <tr><td>P10</td><td><strong>🔄 P10 GRPO（fixed frozen ref）训练中</strong>——~step 60/300 · <strong>ratio fix 确认生效</strong>（0.0→0.501→0.200→0.401→0.100→0.200→0.201） · <strong>🔴 reward 先降后升再降</strong>（1.0→0.662→0.600→0.350→0.300→<strong>0.775</strong>→<strong>0.550</strong>, step 50 反弹未持续） · ~112.8s/step · GPU6 · PID 847792 · ETA ~7.5h · watcher 自动 eval 3-run + McNemar vs P7/P0/P8</td><td class="yellow">🔄 训练中 (20%)</td><td>—</td></tr>
   </table>
-  <div class="note"><strong>总结</strong>：三阶段任务（评测集构建 → 基线评测 → 效果提升）<strong>全部闭合</strong>。核心发现：合成 SFT 主导（+64.2pp），六适配臂无一显著超越 SFT（4 显著负 / 2 NS），<strong>P6 合并训练 76.67% ± 0% 首次显著超越 P0（p=0.000621）</strong>。<strong>🎉 P7 targeted SFT 82.5% ± 0% 再创新高</strong>——McNemar vs P0 p=1.3e-5 高度显著 ✅。距 Oracle 87.50% 仅剩 5pp gap。<strong>✅ P8 GRPO 3-run eval 完成</strong>（70.83%±0% · vs P7 p=0.0026 显著负 · vs P0 p=0.200 NS · <strong>负结果照写</strong>）。<strong>✅ P8 论文回填完成</strong>。<strong>✅ token 选择器实验全 9 臂完成</strong>（baseline 69.17% 纯 VQA · FPS@25%=67.50% 最佳 · 所有臂低于 baseline）。<strong>✅ P9 rescue SFT 3-run eval 完成</strong>（80.0%±0% · vs P0 p=0.690 NS · vs P7 p=0.581 NS · cheat_rate=0）——duty_cycle/high_time_fraction 救援生效（+12.5pp），但 amplitude_read/pp 50%→0% 再次退化、protocol_ack −28.6pp。<strong>救援—遗忘循环确认</strong>：P9 捕获 oracle 空间 51%（vs P7 的 68%），第二轮 rescue 收益递减。<strong>✅ P9 论文回填完成</strong>（P9 行 + 叙事 + Honest status 更新 · clean compile ✅）。<strong>🔄 P10 GRPO（fixed frozen ref）训练中</strong>——~step 50/300 · ratio fix 确认生效（0.0→0.501→0.200→0.401→0.100→0.200，非恒=1.0） · <strong>🟡 reward 先降后升</strong>（1.0→0.300→<strong>0.775</strong>, step 50 exact=0.750 回升，趋势待观察） · ~112s/step · ETA ~7.8h · watcher 自动 eval 3-run + McNemar vs P7/P0/P8。<strong>📋 P11 VA-SPO 脚本就绪</strong>（arXiv:2612.14253 动态非对称 clipping · stage3_p11_vaspo.py 778 行编译通过）——若 P10 仍负 ⇒ P11 立即启动。下一步：方案 A/F 升级（HSPICE/FineSim 真实 SPICE 仿真波形 · 待 .75 恢复）。</div>
+  <div class="note"><strong>总结</strong>：三阶段任务（评测集构建 → 基线评测 → 效果提升）<strong>全部闭合</strong>。核心发现：合成 SFT 主导（+64.2pp），六适配臂无一显著超越 SFT（4 显著负 / 2 NS），<strong>P6 合并训练 76.67% ± 0% 首次显著超越 P0（p=0.000621）</strong>。<strong>🎉 P7 targeted SFT 82.5% ± 0% 再创新高</strong>——McNemar vs P0 p=1.3e-5 高度显著 ✅。距 Oracle 87.50% 仅剩 5pp gap。<strong>✅ P8 GRPO 3-run eval 完成</strong>（70.83%±0% · vs P7 p=0.0026 显著负 · vs P0 p=0.200 NS · <strong>负结果照写</strong>）。<strong>✅ P8 论文回填完成</strong>。<strong>✅ token 选择器实验全 9 臂完成</strong>（baseline 69.17% 纯 VQA · FPS@25%=67.50% 最佳 · 所有臂低于 baseline）。<strong>✅ P9 rescue SFT 3-run eval 完成</strong>（80.0%±0% · vs P0 p=0.690 NS · vs P7 p=0.581 NS · cheat_rate=0）——duty_cycle/high_time_fraction 救援生效（+12.5pp），但 amplitude_read/pp 50%→0% 再次退化、protocol_ack −28.6pp。<strong>救援—遗忘循环确认</strong>：P9 捕获 oracle 空间 51%（vs P7 的 68%），第二轮 rescue 收益递减。<strong>✅ P9 论文回填完成</strong>（P9 行 + 叙事 + Honest status 更新 · clean compile ✅）。<strong>🔄 P10 GRPO（fixed frozen ref）训练中</strong>——~step 60/300 · ratio fix 确认生效（0.0→0.501→0.200→0.401→0.100→0.200→0.201，非恒=1.0） · <strong>🔴 reward 先降后升再降</strong>（1.0→0.300→<strong>0.775</strong>→<strong>0.550</strong>, step 50 反弹未持续，趋势不乐观） · ~112.8s/step · ETA ~7.5h · watcher 自动 eval 3-run + McNemar vs P7/P0/P8。<strong>📋 P11 VA-SPO 脚本就绪</strong>（arXiv:2612.14253 动态非对称 clipping · stage3_p11_vaspo.py 778 行编译通过）——若 P10 仍负 ⇒ P11 立即启动。下一步：方案 A/F 升级（HSPICE/FineSim 真实 SPICE 仿真波形 · 待 .75 恢复）。</div>
 </div>
 
 <div class="card">
