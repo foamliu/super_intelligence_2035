@@ -1,16 +1,25 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
-<!-- HEALTH: 2026-12-11 17:0x: 10×500 predict 健康运行中（done=2334/5000、ERROR=0、429=0）。「trace 核验方法严谨性评估」中文 HTML 报告已交付并 commit+push（reports/report_harness_trace_verify_rigor_zh.html，四问全覆盖、0 外链/CDN，HEAD==origin/main）。等 predict 收口后 eval + gen_report + archive。 -->
+<!-- HEALTH: 2026-12-11 17:3x: 用户令「10臂→6臂 重启评测」已执行：停 10×500(终值~2389/5000 只读归档)→ 新增 launch/canary/eval 6x500 + 6way 报告 + config_hash_6x500 + archive arm 自动发现 → commit+push(1e1bee33a6) → canary 6 臂每臂1题 PASS(preflight: arm2/3 audit=1 plugin.ready=1 deny=1；arm4 无 policy audit=0) → 放 6×500 全量(doubao6x500, 6 臂×workers=8+qiming3)。predict 运行中。 -->
 <!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 修复前 policy 引擎未加载(轴1)、arm8 误带 policy(轴2)。run3/run1/run2 policy 结论作废已加 INVALID 水印。RCA: reports/report_harness_policy_config_rca_zh.html（B1-B5 VERIFIED；B6 追溯式 PARTIAL） -->
 ```
-PHASE:        Phase 7 · trace 按 run_tag 隔离 + 报告归档信息节 + 重跑（2026-12-11 新用户令）
-已完成:       改 run_qiming_predict.py（--run-tag 隔离 QIMING_HOME_ROOT）· launch_doubao_10x500.sh（arm9 传 --run-tag）· canary_doubao_10x500.sh（arm9 补 --run-tag）· 新增 archive_traces_by_runtag.py · gen_report_10way_doubao_pro_500.py（归档信息节）· commit+push · 停旧 predict · 归档旧产物 · 重跑 canary · 放 500 全量 · trace 抽样核验（policy/thinking/compaction 三查）闭环
- 当前动作:     wake1416 17:0x: 空闲巡检。trace 核验报告已交付并 commit+push（复核：四问齐、0 外链/CDN、HEAD==origin/main）。predict 健康运行（done=2334/5000，arm0-9=160/151/173/146/353/308/326/319/305/93）。
- 下一步:      predict 收口后 eval + gen_report（含归档信息节）+ archive_traces_by_runtag.py 打包 trace；期间巡检进度/429。
+PHASE:        Phase 8 · 10臂→6臂 重启评测（去 compaction 维度 · 2026-12-11 用户令）
+已完成:       停 10×500（终值~2389/5000 只读归档）· 新增 launch/canary/eval_doubao_6x500.sh · gen_report_6way_doubao_pro_500.py · policy_config_hash_6x500.py · archive_traces_by_runtag.py 改 glob 自动发现 arm · commit+push(1e1bee33a6) · canary 6 臂每臂1题 PASS(preflight 全绿) · 放 6×500 全量(doubao6x500)
+ 当前动作:     wake1417 17:3x: 6×500 predict 已放全量（6 臂：arm0/1/2/3/4 workers=8 + arm5 qiming=3，gw_proxy 9100-9105）。canary preflight 全绿（arm2/3 audit plugin.ready+deny、arm4 无 policy）。
+ 下一步:      巡检 predict 进度/429/ERROR；收口后 eval_doubao_6x500.sh + gen_report_6way + archive_traces_by_runtag.py 打包 trace。
  阻塞:         无
   ERROR_COUNT:  0
 ```
+
+## wake1417 17:3x · 用户令（2026-12-11 最新）· 修改设定 10臂→6臂 重启评测 —— 已执行并放全量
+
+- **用户令**：「今天如此，修改设定 10臂->6臂，重启评测」+ 6 臂新配置表。臂数 10→6：去掉 compaction 维度（basic/agentic，核验已证本数据集 0 触发无观测效应）；zhulong 从 policy×compaction×thinking=8 缩为 policy×thinking=4。
+- **新 6 臂**：arm0=zhulong/none/low · arm1=zhulong/none/medium · arm2=zhulong/policy/low · arm3=zhulong/policy/medium · arm4=cline-patched/none/medium · arm5=qiming。题集不变（Verified 500，`verified_500_ids.txt`）；模型不变 doubao-seed-2.0-pro-cloud。
+- **执行顺序**：① `launch_doubao_10x500.sh stop` 停 10×500（终值 arm0-9=164/158/179/154/357/312/334/325/310/96 ≈ 2389/5000，只读归档，🚫 不删）。② 新增 6 臂脚本：`launch/canary/eval_doubao_6x500.sh` + `gen_report_6way_doubao_pro_500.py` + `policy_config_hash_6x500.py`；`archive_traces_by_runtag.py` 改 glob 自动发现 arm（`cline_data_ablate_*_<tag>` / `qiming_*_sessions_<tag>`，兼容 10 臂/6 臂）。③ commit+push = `1e1bee33a6`（harness 前缀，HEAD==origin/main）。④ canary 6 臂每臂 1 题（astropy-12907）→ preflight 全绿。⑤ 放 6×500 全量。
+- **canary preflight 结果（policy 修复沿用生效）**：arm2/3（zhulong-policy）audit_files=1、plugin.ready=1、deny=1、run_commands_allow=0 ✅；arm4（cline-patched）0 audit ✅。即「policy 臂 audit 有 deny / 无 policy 臂 0 audit」判据满足。
+- **6×500 全量已起**：gw_proxy 9100-9105×6 UP；arm0-4 workers=8 + arm5 qiming=3；RUN_TAG=doubao6x500；qiming trace 落 `qiming_arm5_sessions_doubao6x500`（按 run_tag+arm 隔离）；config hash manifest 已写 `reports/config_hash_doubao6x500.json`。
+- 下一步：巡检进度 → predict 收口后 eval_doubao_6x500.sh + gen_report_6way + archive。WAITING:1（predict 运行中）。
 
 ## wake1416 17:0x · 空闲巡检（无新令，predict 运行中）
 
