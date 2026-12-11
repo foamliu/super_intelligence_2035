@@ -1,8 +1,8 @@
-WAITING: 0 — **🟢 训练健康(iter=455869·loss avg20=1.488·grad-norm avg20=0.088·step~7.9s·0NaN·0Skip·16GPU 100%)·**MiniCPM5-2B 参照线 DONE(L1 Avg=66.12%/L2 Avg=58.50%)·**BaiZe 450k L1+L2 DONE(L1=58.25%/L2=16.67%)·报告已刷新含450k L1+L2行+参照线**·SVG✅+S2健康✅·**L1趋势:410k=59.0%→420k=59.4%→430k=56.4%→440k=54.8%→450k=58.25%↑·L2趋势:410k=18.2%→420k=21.0%→430k=18.2%→440k=20.2%→450k=16.67%↓**·ETA~2027-01-03**
+WAITING: 0 — **🟢 训练健康(iter=455903·loss avg5=1.507·grad-norm avg5=0.085·step~7.9s·0NaN·0Skip·16GPU 100%)·**MiniCPM5-2B 参照线 DONE(L1 Avg=66.12%/L2 Avg=58.50%)·**BaiZe 450k L1+L2 DONE(L1=58.25%/L2=16.67%)·报告已刷新含450k L1+L2行+参照线**·SVG✅+S2健康✅·**L1趋势:410k=59.0%→420k=59.4%→430k=56.4%→440k=54.8%→450k=58.25%↑·L2趋势:410k=18.2%→420k=21.0%→430k=18.2%→440k=20.2%→450k=16.67%↓**·ETA~2027-01-03**
 
 > MiniCPM5-2B 参照 L1 Avg=66.12% / L2 Avg=58.50%（llama.cpp, limit=100）
 
-> 📋 **心跳（22:57·12-11）· ✅ 训练健康·iter=455869/700k(TB lm_loss avg20=1.488375(last5=[1.596,1.500,1.425,1.515,1.512])·grad-norm avg20=0.087775(last5=[0.080,0.086,0.075,0.080,0.078]正常)·lr=0.001·loss-scale=1.0·batch=256·0NaN·0Inf·0Skip·491648采样点)·latest_ckpt=454000(18:54落盘✅)·pretrain_launcher alive(PID2183975-78)·master_addr=10.239.2.12·.12 8×97-100%/75GB+.29 8×100%/75GB(16GPU全活)·L1 autoqueue(PID3110126 alive·450k DONE·sleeping 300s→460k)·L2 autoqueue(PID2611414 alive·450k DONE·sleeping 300s→460k)·报告含450k+参照线·next ckpt=456000(ETA~23:14·~131步×7.9s≈17min)·next eval=460k(ETA~08:00 12-12·~4131步×7.9s≈9.1h)·eval未拖训练·**下轮**:监控训练→456k ckpt落盘→等460k L1+L2 eval
+> 📋 **心跳（23:06·12-11）· ✅ 训练健康·iter=455903/700k(TB lm_loss=1.654·avg5=1.507·grad-norm=0.081·avg5=0.085正常·loss-scale=1.0·0NaN·0Inf·0Skip·5000采样点)·latest_ckpt=454000(18:54落盘✅)·pretrain_launcher alive(PID2183974-78)·master_addr=10.239.2.12·.12 8×82-100%/75GB+.29 8×95-100%/75GB(16GPU全活)·L1 autoqueue(PID3110126 alive·450k DONE·sleeping 300s→460k)·L2 autoqueue(PID2611414 alive·450k DONE·sleeping 300s→460k)·报告含450k+参照线·next ckpt=456000(ETA~23:19·~97步×7.9s≈13min)·next eval=460k(ETA~08:00 12-12·~4097步×7.9s≈9.0h)·eval未拖训练·**下轮**:监控训练→456k ckpt落盘→等460k L1+L2 eval
 
 > 📋 **心跳（22:51·12-11）· ✅ 训练健康·iter=455798/700k(TB lm_loss=1.4651(last5 avg=1.487)·grad-norm=0.084(last5=[0.092,0.086,0.091,0.078,0.084]正常)·lr=0.001·loss-scale=1.0·batch=256·0NaN·0Inf·0Skip)·latest_ckpt=454000(18:54落盘✅)·pretrain_launcher alive(PID2011680-83)·master_addr=10.239.2.12·.12 8×95-100%/75GB+.29 8×98-100%/75GB(16GPU全活)·L1 autoqueue(PID3110126 alive·450k DONE·sleeping 300s→460k)·L2 autoqueue(PID2611414 alive·450k DONE·sleeping 300s→460k)·报告含450k+参照线·next ckpt=456000(ETA~23:20·~202步×7.9s≈27min)·next eval=460k(ETA~08:00 12-12·~4202步×7.9s≈9.2h)·eval未拖训练·**下轮**:监控训练→456k ckpt落盘→等460k L1+L2 eval → 已归档
 
@@ -62,8 +62,8 @@ WAITING: 0 — **🟢 训练健康(iter=455869·loss avg20=1.488·grad-norm avg2
 
 > 📋 **#5300 心跳（13:24·12-07）· ✅ S1/S2 重叠.npy文档级实测任务闭合** · 实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · 逐类web 1.14%/code 0.07%/math 18.51% · vs #4221旧52.16%→降幅48.0pp · **交付**：reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html(22KB) + pretrain/measure_s1s2_overlap_npy.py
 
-## 进度快照（#355798 · 2026-12-11 22:51）· WAITING=0
-**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter=455798/700000(TB lm_loss avg5=1.487·grad-norm=0.084·lr=0.001·loss-scale=1.0·step~7.9s·0NaN·0Inf·0Skip·batch=256) · 16GPU全活(.12 8×95-100%/75GB+.29 8×98-100%/75GB) · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash · **ckpt=454000(✅落盘)** · next=456000(ETA~23:20·~202步×7.9s)
+## 进度快照（#355903 · 2026-12-11 23:06）· WAITING=0
+**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter=455903/700000(TB lm_loss=1.654·avg5=1.507·grad-norm=0.081·avg5=0.085·lr=0.001·loss-scale=1.0·step~7.9s·0NaN·0Inf·0Skip·batch=256) · 16GPU全活(.12 8×82-100%/75GB+.29 8×95-100%/75GB) · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash · **ckpt=454000(✅落盘)** · next=456000(ETA~23:19·~97步×7.9s)
 **S1/S2 重叠 .npy 实测**：**✅ 已闭合(#5300·12-07令)** · .npy文档级实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · vs #4221旧52.2%降幅48.0pp/92.0%相对 · 交付: reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html
 **ETA（口径定稿 2026-12-07 用户令）**：≈ **2027-01-03** · 剩余 ~244,519 step × 7.9 s ≈ 22.4 天 · 旧口径 `2026-12-25` 作废
 
