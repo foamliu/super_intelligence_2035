@@ -5,30 +5,28 @@
 
 WAITING: 0
 
-> 🟡 **wake1540（2026-12-12 04:30 · sandbox .75 still down (/proj not mounted) · orch #4 nemotron codegen in progress · git rebase conflicts resolved）**：
-> - **🔴 sandbox .75 status**: SSH UP (via :3333, hostname=hfeg0tedaap02). BUT **sandbox services still broken**:
->   - `/proj` NOT mounted on .75 → workdirs `/proj/train/AI/workdir/t0002596*` don't exist → sandbox HTTP servers can't start
->   - Ports 8664/8665/8653/8669: NOT listening on .75. Only :28000 (our eda_fastmcp/main.py PID 1752772) and :18888 (other user) listening.
->   - Port 8667 (other user's sandbox) responds but FileNotFoundError (workdir missing)
->   - `/home/app.e0031982` on .75 is **100% full** (401G/407G)
->   - **Tunnel UP**: .17 ports 8653/8664/8665/8669 → .75 (SSH PID 1238743)
->   - **Conclusion: eval CANNOT work until /proj is remounted + sandbox servers started on .75. This is infra failure, not capability.**
-> - **infra 部分**：RAG :9003 UP / MCP :18888 UP(.17, PID 3205280) / vLLM :8097 serving nemotron-3-nano-4b(PID 1290935, GPU4 39GB) / tunnel SSH UP
-> - **GPU**：GPU0-3=root SGLang(Qwen3.8-27B TP4 ~44GB/卡) / GPU4=vLLM nemotron(39069MB,100%util) / GPU5 空 / GPU6 空 / GPU7 空
-> - **survey2 进展**：orch PID 866249 running (elapsed ~10h). #4 nemotron codegen in progress (started 03:52:57, ~38min, 10 cline workers alive, 0 .py so far — hermes parser likely incompatible with Mamba2-Transformer, same as #1 llama).
+> 🟡 **wake1541（2026-12-12 04:50 · sandbox .75 still down (/proj not in fstab, was manual mount) · nemotron codegen 0 .py after ~1h (hermes parser incompatible with Mamba2-Transformer) · orch auto-continuing #5-9）**：
+> - **🔴 sandbox .75 deep diagnosis**: SSH UP (via :3333). BUT **cannot restore**:
+>   - `/proj` NOT in fstab → was a manual/admin mount that got lost. Can't remount (no sudo).
+>   - `/home` 100% full (401G/407G) — mostly other users' data (app.e0023936=56G etc.), our data only ~562M.
+>   - No `lib.defs` found anywhere on /nasdata or /home → can't create alternative workdirs.
+>   - `exec_code.py` is a CLIENT (connects to sandbox servers), not the server itself. Sandbox server startup mechanism unknown (no start script found).
+>   - **Conclusion: eval CANNOT work. Infra failure (铁律2). Requires ops/admin to: mount /proj + clean disk + start sandbox servers.**
+> - **infra 部分**：RAG :9003 UP / MCP :18888 UP(.17) / vLLM :8097 serving nemotron-3-nano-4b(PID 1290935, GPU4 39GB) / tunnel SSH UP (PID 1238743)
+> - **GPU**：GPU0-3=root SGLang(Qwen3.8-27B TP4) / GPU4=vLLM nemotron(39069MB,100%util) / GPU5-7 空
+> - **survey2 进展**：orch PID 866249 running (~11h). #4 nemotron codegen ~1h in, 8 cline workers alive (oldest at 2219s/2500s timeout), **0 .py** — vLLM receiving 200 OK responses but hermes parser not extracting tool calls → cline never reaches code generation phase. Same pattern as #1 llama. Will produce infra_fail summary when workers timeout.
 >   - **#1 Llama-3.2-3B** ✅ DONE — 0 .py (hermes parser incompatible). infra_fail.
->   - **#2 MiniCPM5-1B** ✅ DONE — 158 entries, 5 .py. eval fail(sandbox down). pass=N/A.
->   - **#3 MiniCPM5-2B** ✅ DONE — 158 entries, 103 .py. eval killed rc=137(sandbox down). pass=N/A. batch=2026_1211_220615.
->   - **#4 nemotron-3-nano-4b** 🔄 CODEGEN RUNNING — V1-V3 PASS. ~38min in, workers timing out soon.
->   - **#5-9 待跑**: granite-4.2-3b / lfm2.5-8b-a1b / lfm2.5-2.6b / gemma-4-e2b / qwen4-35b-a3b
+>   - **#2 MiniCPM5-1B** ✅ DONE — 5 .py. eval fail(sandbox down). pass=N/A.
+>   - **#3 MiniCPM5-2B** ✅ DONE — 103 .py. eval killed rc=137(sandbox down). pass=N/A.
+>   - **#4 nemotron-3-nano-4b** 🔄 CODEGEN RUNNING — V1+V2 PASS, V3 WARN(38GB for 4B Mamba2-hybrid, expected). 0 .py. infra_fail expected.
+>   - **#5-9 待跑**: granite-4.2-3b(granite42 parser) / lfm2.5-8b-a1b(lfm2 parser) / lfm2.5-2.6b(lfm2 parser) / gemma-4-e2b(gemma4 parser) / qwen4-35b-a3b(SGLang auto parser)
 > - **Reeval script ready**: `baize_posttrain_survey2_reeval.sh` — checks sandbox ports, aborts if down. Run after sandbox restored.
 > - **12-09 order 7 models all complete ✅** / **GLM-5.2 done 73.42% ✅** / survey1 17 models HTML report delivered ✅
-> - **plan**: orch continues #4-9 codegen (eval all fail, sandbox down); sandbox needs ops/user to remount /proj + start sandbox servers; after restoration run `baize_posttrain_survey2_reeval.sh`
+> - **plan**: orch auto-continues #4-9 (all eval will fail, sandbox down); after sandbox restored by ops → run `baize_posttrain_survey2_reeval.sh`; main SFT/RL blocked on pretrain ckpt ETA≈2027-01-03
 > - **pretrain**：iter~458k/700k, ETA≈2027-01-03
 > - **loop**：posttrain loop PID 495769 running
-> - **git**：`git pull --rebase --autostash` fast-forwarded OK but stash pop conflicted on MEMORY_HARNESS.md/MEMORY_PRETRAIN_2B.md (other lines' files); resolved by keeping stash version; `git reset HEAD` timed out on NFS (expected); will use pure-object-db commit for MEMORY only
 >
-> 📦 **wake1530-1539（2026-12-12 01:54-04:04 · heartbeat · superseded）**→ #3 codegen done, eval stuck on sandbox; sandbox .75 SSH UP but /proj not mounted, services broken.
+> 📦 **wake1530-1540（2026-12-12 01:54-04:30 · heartbeat · superseded）**→ #3 codegen done(103 .py), eval stuck on sandbox; sandbox .75 SSH UP but /proj not mounted, services broken; nemotron codegen started.
 
 > 📦 **wake1489-1502（2026-12-11 16:50-21:08 · heartbeat+survey2启动 · 均已被取代）**→ 要点：infra UP, survey1 闭合, survey2 启动, V1-V4 验证通过, git conflict resolved, all 9 weights confirmed.
 
