@@ -2,9 +2,9 @@ WAITING: 0 — **🟢 训练健康(iter~455k+·step~7.9s·0NaN·0Skip·16GPU 100
 
 > MiniCPM5-2B 参照 L1 Avg=66.12% / L2 Avg=58.50%（llama.cpp, limit=100）
 
-> 📋 **心跳（21:12·12-11）· ✅ 训练健康·latest_ckpt=454000(18:54落盘✅)·train.sh PID1987411 alive·torchrun alive·master_addr=10.239.2.12·.12 8×84-100%/75GB·16GPU全活·L1 autoqueue(PID3110126 alive·450k DONE·sleeping 300s→460k)·L2 autoqueue(PID2611414 alive·450k DONE·sleeping 300s→460k)·报告21:07刷新含450k+参照线·MiniCPM5-2B参照线COMPLETE·SVG✅·S2健康✅·next ckpt=456000(ETA~23:10·2000步×7.9s)·next eval=460k(ETA~08:00 12-12)·eval未拖训练·**下轮**:监控训练→456k ckpt落盘→等460k L1+L2 eval
+> 📋 **心跳（21:22·12-11）· ✅ 训练健康·iter=455114/700k(TB loss avg20=1.494·grad-norm last5=[0.092,0.103,0.100,0.088,0.084]正常·loss-scale=1.0·step~7.9s·0NaN·0Inf·0Skip)·latest_ckpt=454000(18:54落盘✅)·train.sh PID1987411 alive·torchrun alive·master_addr=10.239.2.12·.12 8×95-100%/75GB+.29 8×100%/75GB(16GPU全活)·L1 autoqueue(3 proc alive·450k DONE·sleeping 300s→460k)·L2 autoqueue(PID2611414 alive·450k DONE·sleeping 300s→460k)·报告含450k+参照线·MiniCPM5-2B参照线COMPLETE·SVG✅·S2健康✅·next ckpt=456000(ETA~23:25·886步×7.9s≈1.9h)·next eval=460k(ETA~08:00 12-12)·eval未拖训练·**下轮**:监控训练→456k ckpt落盘→等460k L1+L2 eval
 
-> 📋 **心跳（21:10·12-11）· ✅ 训练健康·iter=454960·ckpt=454000·两autoqueue存活等460k·报告已刷新** → 已归档
+> 📋 **心跳（21:15·12-11）· ✅ 训练健康·iter=455066·latest_ckpt=454000·两autoqueue存活等460k·报告已刷新** → 已归档
 
 > 📋 20:17~04:45 12-11 心跳已归档（训练持续健康·MiniCPM5-2B参照线完成）
 
