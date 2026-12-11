@@ -13244,3 +13244,9 @@ predictions_ablate_4_1211_doubao6x500=340
 predictions_ablate_arm5_1211_doubao6x500=112
 === DONE 365 | 2026-12-11 22:46:30 ===
 ```
+
+---
+
+## harness wake1480 · 2026-12-11 22:4x · trace 核验(6臂 1211_doubao6x500) 结论
+
+policy 6/6 OK（arm2/3 开：trace 仅 run_approved_command+audit deny；arm0/1/4/5 关：原生工具+0 audit）；thinking 参数接线正确（reasoning_effort low/medium 已入请求+进程--thinking 逐臂正确）但观测字符数无清晰分层；arm5 qiming thinking=BLOCKED(未记录)。报告：reports/report_harness_trace_verify_6arm_zh.html

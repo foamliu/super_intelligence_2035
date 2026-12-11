@@ -1,7 +1,7 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
-<!-- HEALTH: 2026-12-11 22:33: wake1479 执行用户令(22:15)报 ETA 已交付。6×500 predict(1211_doubao6x500) 健康运行 ~269min(etimes 16161s)：done arm0-5=157/98/323/335/333/107(合计1353/3000)、ERROR=0、429=0。总收口=最慢臂 arm1(zhulong none medium)。ETA 详见下方「## ETA」节。WAITING:1。 -->
+<!-- HEALTH: 2026-12-11 22:4x: wake1480 执行用户令(22:35)抽查 trace 核验 policy+thinking(6臂 1211_doubao6x500) 已交付。结论：policy 6/6 OK(arm2/3 开→rac+audit deny；arm0/1/4/5 关→原生工具+0 audit)；thinking 参数接线正确(reasoning_effort low/medium 均已入请求+进程--thinking逐臂正确)但观测字符数无清晰分层；arm5 qiming thinking=BLOCKED(未记录)。详见「## trace 核验(6臂)」节。predict 继续运行。WAITING:1。 -->
 <!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 修复前 policy 引擎未加载(轴1)、arm8 误带 policy(轴2)。run3/run1/run2 policy 结论作废已加 INVALID 水印。RCA: reports/report_harness_policy_config_rca_zh.html（B1-B5 VERIFIED；B6 追溯式 PARTIAL） -->
 ```
 PHASE:        Phase 8 · 10臂→6臂 重启评测（run_tag=1211_doubao6x500 · 2026-12-11 用户令）
@@ -11,6 +11,14 @@ PHASE:        Phase 8 · 10臂→6臂 重启评测（run_tag=1211_doubao6x500 ·
     阻塞:         无
    ERROR_COUNT:  0
 ```
+
+## trace 核验（6 臂 · 1211_doubao6x500）· 用户令 22:35 —— 已交付
+
+- **policy（6/6 OK，trace+audit 双证据，可证伪反向对照）**：arm2/3（应开）trace 只有 `run_approved_command`（全扫 424/520）、裸 shell 全 0，audit `plugin.ready` 343/351 + `run_approved_command` deny 337/405；arm0/1/4/5（应关）trace 用原生工具（run_commands/run_command/run_shell_command，rac=0）、audit=0。审计按 workdir `ablate_<arm>_1211_doubao6x500` 归臂，已排除 Dec5–10 残留。
+- **thinking（参数接线正确，观测效应弱）**：进程 `--thinking` 逐臂正确（0/2=low，1/3/4=medium）；`/tmp/gw_proxy_debug.log` 请求体含 `reasoning_effort` low=21363/medium=34325 且 rewrite 后保留送上游 ⇒ 配置真生效，非上次 policy 静默失效。**但** reasoning 字符中位数无清晰分层（arm0 low=555 vs arm1 medium=514 几乎相同；arm2=247 vs arm3=358），故只判「参数层面生效」，不声称「low/medium 带来明显推理差异」。
+- **arm5(qiming) thinking = BLOCKED(未记录)**：transcript/meta 只记 reasoning 内容(reasoningTokens=810)，未记 level。
+- **盲区**：①thinking 行为效应被题难度/轮次/spawn_agent 混淆，需同题双档对照才可干净验证；②reasoning_effort 无法从共享 debug log 精确逐臂归因（无端口标识），靠进程命令行间接闭合；③每臂仅抽样 3 最新 case。
+- 报告：`reports/report_harness_trace_verify_6arm_zh.html`（四问：怎么核/是否扎实/结果/严谨性自评与盲区）。机器证据 `/tmp/opencode/trace_verify_6arm_result.json`。
 
 ## ETA · 6×500 predict（2026-12-11 22:32 采 · 用户令 22:15）
 
