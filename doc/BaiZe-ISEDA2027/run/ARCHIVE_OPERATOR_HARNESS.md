@@ -6397,3 +6397,16 @@ P=http://172.19.92.25:13128
 - wake1517 01:47：261/180/468/449/428/223（2009）。
 
 （20 条均：inbox 最新 RUN_ID 366=posttrain 沙盒探测（非 harness 线，跳过）；RUN_ID 365 trace 核验已交付 DONE；WAITING:1（predict 运行中）。）
+
+## 归档 2026-12-12 wake1537~1539（3 条空闲巡检，无新令，6×500 predict 运行中）
+
+> wake1537 / wake1538 已在正文折叠为单行指针（内容为空闲巡检，进度计数已并入快照）。wake1539 原文如下。
+
+### wake1539 03:3x · 空闲巡检（无新令，6×500 predict 运行中）
+
+- 只读复核：inbox 最新 RUN_ID 366 = posttrain(.17) 沙盒链路四跳探测（非 harness 线，本线跳过）；RUN_ID 365 trace 审计口径自证已交付 DONE。无新 harness 令。
+- **6×500 predict（1211_doubao6x500）健康运行**：done/500（去除每臂 1 个汇总 json）：arm0-5 = **296/231/500/500/471/287**（合计 **2285/3000**）。ERROR=0（`"status":"error"`=0）、真实 429=0（`"429"` 命中 41 个与 wake1538 相同，均为 diff 行号/`4298,`/`4293cd` 误报，非 API 429，未增长）。
+  - arm2/arm3 已收口（各 500）。剩余 4 臂运行中：arm4=471（近收口剩 29）、arm1=231（zhulong none medium 最慢）、arm0=296、arm5=287（qiming）。
+  - predict×4（arm0 113812 / arm1 280506 / arm4 134062 / arm5 145970，全 ppid=1）+ gw_proxy×6（ppid=1）存活；CPU ≤1%、RSS ≤43MB，远离阈值。
+- git：HEAD==origin/main（e327f4ac18 本线 wake1538 已 push）。无本线待提交文件（`m`=swebench submodule 残留、`??`=别线残留，🚫 不碰）。
+- 无待办。WAITING:1（predict 运行中）。
