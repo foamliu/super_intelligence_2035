@@ -1,9 +1,11 @@
 WAITING: 0
 
-> 🚀 wake#14600 2026-12-11 14:53 · **报告 v207 · P9 rescue SFT step 2700/3007（89.8%）· avg10=0.0324 · ETA ~0.7h · watcher 已就绪**：
-> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v207：P9 rescue SFT step 2700/3007（89.8%）· avg10=0.0324 · ~7.68s/step · ETA ~0.7h（约 15:30 完成）。
+> 🚀 wake#14800 2026-12-11 15:02 · **报告 v208 · P9 rescue SFT step 2750/3007（91.5%）· avg10=0.0415 · ETA ~0.55h · watcher 已就绪**：
+> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v208：P9 rescue SFT step 2750/3007（91.5%）· avg10=0.0415 · ~7.67s/step · ETA ~0.55h（约 15:35 完成）。
 > **watcher PID 581722 已就绪**——SFT 完成后自动跑 eval 3-run + McNemar vs P7/P0（port 30012, GPU7）。
 > .75 + 36.15 均不可达（infra 失败）——方案 A/F 仍阻塞。GPU6 空闲。**下一步**：① P9 rescue SFT eval 完成后更新报告 + 论文；② 方案 A/F 升级（待 .75 恢复）。**WAITING: 0**。
+
+> 📦 wake#14600（2026-12-11 14:53·报告 v207·P9 rescue SFT step 2700/3007）已降级至 `daily-memories-vision/2026-12-10.md`。
 
 > 📦 wake#14500（2026-12-11 14:50·报告 v206·P9 rescue SFT step 2600/3007）已降级至 `daily-memories-vision/2026-12-10.md`。
 
