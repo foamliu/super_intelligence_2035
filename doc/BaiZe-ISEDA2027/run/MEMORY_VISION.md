@@ -1,11 +1,14 @@
 WAITING: 0
 
-> 🚀 wake#18700 2026-12-12 05:3x · **P11 VA-SPO 预注册 + 训练启动 · GPU6 · ETA ~9h · watcher 就绪**：
+> 🚀 wake#18800 2026-12-12 05:5x · **报告 v241 更新 · P11 VA-SPO 训练中 step 10/300 · ETA ~9h**：
+> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v241：P11 VA-SPO 训练中 step 10/300 · ~123s/step · ETA ~9h（约 15:00 完成）· ratio=0.400 · sig_r=0.074 · reward=0.887 · watcher PID 1382873 就绪（自动 eval 3-run + McNemar vs P7/P0/P8/P10）。
+> **infra**：.75+36.15 仍不可达=infra · MCP :18888 OPEN · GPU6 P11 训练中。
+> **下一步**：① 监控 P11 训练（`/tmp/p11_grpo_train.log`）；② P11 eval 完成后更新报告 + 论文（如显著）；③ 方案 A/F 升级（待 .75 恢复）。**WAITING: 0**。
 > **P11 预注册**：P10 GRPO fixed 77.5% vs P7 82.5% NS（p=0.180）——GRPO 天花板效应持续，SFT 已捕获大部分可学信号。P11 尝试 VA-SPO（arXiv:2612.14253）动态非对称 clipping：σ_r 自适应——正 advantage 扩展上界（保留稀有正确路径）、负 advantage 压缩下界（过滤错误推理）。
 > **臂**：A=P0(71.94%) B=P7(82.5%) C=P8(70.83% flawed) D=P10(77.5% fixed) E=P11(THIS RUN, VA-SPO)
 > **判据**：McNemar vs P7 p<0.05 AND delta>0 ⇒ P11 wins；也报 vs P0/P8/P10。cheat_rate=0（train seed 5000 ≠ eval seed 42）。
 > **脚本**：`stage3_p11_vaspo.py`（778 行，编译通过 ✅）· 基于 P10（独立冻结参考模型）+ VA-SPO 动态非对称 clipping（alpha=0.5, beta=0.5）· 同 P8/P10 数据/超参/reward · 输出 `sft_p11_vaspo_adapter/` · eval port 30014。
-> **训练**：PID 待填 · GPU6 · 300 steps · ~118.5s/step · ETA ~9h（约 14:30 完成）· watcher PID 待填（自动 eval 3-run + McNemar vs P7/P0/P8/P10）。
+> **训练**：PID 1379143 · GPU6 · 300 steps · ~123s/step · ETA ~9h（约 15:00 完成）· watcher PID 1382873 就绪（自动 eval 3-run + McNemar vs P7/P0/P8/P10）。
 > **research 日报 2026-12-12 vision 建议**：① MI-MMSearch 多图 VQA（#2612.17347）——波形/版图判读按图数分层评测；② VeriTune（#2612.15841）——综合 pass/fail 做可验证 oracle，可借鉴到 RTL/脚本题 reward。
 > **infra**：.75+36.15 仍不可达=infra · MCP :18888 OPEN · GPU6-7 空闲。
 > **下一步**：① 监控 P11 训练（`/tmp/p11_grpo_train.log`）；② P11 eval 完成后更新报告 + 论文；③ 方案 A/F 升级（待 .75 恢复）。**WAITING: 0**。
