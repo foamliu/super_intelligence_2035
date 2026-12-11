@@ -13078,3 +13078,169 @@ echo "=== DONE 365 | $(date '+%F %T') ==="
 SKIP: traces on .29 (host=whag0pgpuap12)
 === DONE 365 | 2026-12-11 22:45:33 ===
 ```
+
+---
+
+## RUN_ID 365 · 2026-12-11 22:45:38 · host=`whag0pgpuap29` · exit=0
+
+**命令**
+```bash
+set -u
+h=$(hostname 2>/dev/null || echo '?')
+case "$h" in
+  *ap29*) ;;
+  *) echo "SKIP: traces on .29 (host=$h)"; echo "=== DONE 365 | $(date '+%F %T') ==="; exit 0 ;;
+esac
+echo "[host] $h $(date '+%F %T')"
+T=/nas_inference/app.e0031982/harness_traces
+D=doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full
+TAG=1211_doubao6x500
+F=/tmp/harness_trace_verify_$TAG.txt
+echo "== [A] inventory file =="
+[ -f "$F" ] && { wc -l "$F"; } || echo "MISSING $F"
+echo "== [B] audit dir census =="
+echo "zhulong_policy_dirs=$(ls -d /tmp/zhulong_policy_* 2>/dev/null | wc -l) cline_policy_dirs=$(ls -d /tmp/cline_policy_* 2>/dev/null | wc -l)"
+echo "== [C] zhulong_policy aggregate (lines/tag_hits/ready/deny) =="
+for f in /tmp/zhulong_policy_*/policy_audit.ndjson; do
+  [ -f "$f" ] || continue
+  printf '%s %s %s %s %s\n' "$(wc -l < "$f")" "$(grep -c -- "$TAG" "$f" 2>/dev/null || true)" "$(grep -c 'plugin.ready' "$f" 2>/dev/null || true)" "$(grep -c '"decision":"deny"' "$f" 2>/dev/null || true)" "$f"
+done | awk '{l+=$1;t+=$2;r+=$3;d+=$4;n++} END{printf "files=%d lines=%d tag_hits=%d plugin_ready=%d deny=%d\n",n,l,t,r,d}'
+echo "== [D] zhulong_policy top5 by lines =="
+for f in /tmp/zhulong_policy_*/policy_audit.ndjson; do
+  [ -f "$f" ] || continue
+  printf '%s %s %s\n' "$(wc -l < "$f")" "$(grep -c -- "$TAG" "$f" 2>/dev/null || true)" "$f"
+done | sort -rn | head -5
+echo "== [E] audit sample lines (key census) =="
+for f in $(ls -t /tmp/zhulong_policy_*/policy_audit.ndjson 2>/dev/null | head -1) $(ls -t /tmp/cline_policy_*/policy_audit.ndjson 2>/dev/null | head -1); do
+  [ -f "$f" ] || continue
+  echo "-- $f (mtime $(date -r "$f" '+%F %T'))"
+  head -2 "$f" | cut -c1-260
+done
+echo "== [F] per-arm token census on newest 2 traces =="
+for arm in 0 1 2 3 4 5; do
+  for d in "$T"/cline_data_ablate_${arm}_"$TAG" "$T"/cline_data_ablate_arm${arm}_"$TAG" "$T"/qiming_arm${arm}_sessions_"$TAG"; do
+    [ -d "$d" ] || continue
+    find "$d" -name '*.messages.json' -printf '%T@ %p\n' 2>/dev/null | sort -rn | head -2 | cut -d' ' -f2- > /tmp/_t365.txt
+    while read -r f2; do
+      [ -f "$f2" ] || continue
+      printf 'arm%s case=%s rac=%s run_commands=%s re=%s th=%s\n' "$arm" "$(basename "$(dirname "$(dirname "$f2")")")" \
+        "$(grep -o 'run_approved_command' "$f2" 2>/dev/null | wc -l)" \
+        "$(grep -o 'run_commands' "$f2" 2>/dev/null | wc -l)" \
+        "$(grep -o 'reasoning_effort' "$f2" 2>/dev/null | wc -l)" \
+        "$(grep -o '"thinking"' "$f2" 2>/dev/null | wc -l)"
+    done < /tmp/_t365.txt
+  done
+done
+echo "== [G] sections [4]-[8] from inventory (head 60) =="
+[ -f "$F" ] && sed -n '/== \[4\] per-arm newest 3/,$p' "$F" | head -60
+echo "== [H] predictions counts =="
+for d in "$D"/predictions_ablate_*_"$TAG" "$D"/qiming_arm*_sessions_"$TAG"; do
+  [ -d "$d" ] || continue
+  printf '%s=%s\n' "$(basename "$d")" "$(ls "$d"/*.json 2>/dev/null | wc -l)"
+done
+echo "=== DONE 365 | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+[host] whag0pgpuap29 2026-12-11 22:45:38
+== [A] inventory file ==
+716 /tmp/harness_trace_verify_1211_doubao6x500.txt
+== [B] audit dir census ==
+zhulong_policy_dirs=5217 cline_policy_dirs=1449
+== [C] zhulong_policy aggregate (lines/tag_hits/ready/deny) ==
+files=2654 lines=34025 tag_hits=5768 plugin_ready=2654 deny=2919
+== [D] zhulong_policy top5 by lines ==
+74 0 /tmp/zhulong_policy_3498193/policy_audit.ndjson
+55 0 /tmp/zhulong_policy_3500208/policy_audit.ndjson
+53 0 /tmp/zhulong_policy_3498569/policy_audit.ndjson
+52 0 /tmp/zhulong_policy_3466155/policy_audit.ndjson
+51 0 /tmp/zhulong_policy_3542159/policy_audit.ndjson
+== [E] audit sample lines (key census) ==
+-- /tmp/zhulong_policy_3880248/policy_audit.ndjson (mtime 2026-12-11 22:46:25)
+{"timestamp":"2026-12-11T14:45:22.672Z","euid":6218,"egid":6002,"decision":"allow","action":"plugin.ready","reason":"Policy loaded and audit readiness check completed","sessionId":"1797000322332_d0v5j","userId":"8cf2b1b27f3fd21824c3fc3f9449433171aba020ae00b9ab
+{"timestamp":"2026-12-11T14:45:32.822Z","euid":6218,"egid":6002,"decision":"allow","action":"tool.before","reason":"The whole workspace is within policy.readableRoots","toolName":"search_codebase","paths":["/dev/shm/harness_verified_full_ablate_3_1211_doubao6x
+-- /tmp/cline_policy_3157098/policy_audit.ndjson (mtime 2026-12-07 08:09:45)
+{"timestamp":"2026-12-07T00:02:57.918Z","euid":6218,"egid":6002,"decision":"allow","action":"plugin.ready","reason":"Policy loaded and audit readiness check completed","sessionId":"1796601777623_hf6ad","userId":"8cf2b1b27f3fd21824c3fc3f9449433171aba020ae00b9ab
+{"timestamp":"2026-12-07T00:02:59.502Z","euid":6218,"egid":6002,"decision":"deny","action":"tool.before","reason":"Raw shell tool run_commands is disabled; use run_approved_command with a configured profile","toolName":"run_commands","inputHash":"a08e11ac00e8c
+== [F] per-arm token census on newest 2 traces ==
+arm0 case=sessions rac=0 run_commands=0 re=0 th=0
+arm0 case=sessions rac=0 run_commands=0 re=0 th=0
+arm1 case=sessions rac=0 run_commands=0 re=0 th=0
+arm1 case=sessions rac=0 run_commands=7 re=0 th=18
+arm2 case=sessions rac=8 run_commands=2 re=0 th=26
+arm2 case=sessions rac=0 run_commands=2 re=0 th=10
+arm3 case=sessions rac=0 run_commands=2 re=0 th=12
+arm3 case=sessions rac=9 run_commands=2 re=0 th=26
+arm4 case=sessions rac=0 run_commands=10 re=0 th=20
+arm4 case=sessions rac=0 run_commands=10 re=0 th=12
+== [G] sections [4]-[8] from inventory (head 60) ==
+== [4] per-arm newest 3 *.messages.json ==
+  -- cline_data_ablate_0_1211_doubao6x500
+     size=173 /nas_inference/app.e0031982/harness_traces/cline_data_ablate_0_1211_doubao6x500/zhulong__pydata__xarray-6744/sessions/1796998584685_qtgzf/agent_1796999694411_q83asi.messages.json
+     size=173 /nas_inference/app.e0031982/harness_traces/cline_data_ablate_0_1211_doubao6x500/zhulong__astropy__astropy-14598/sessions/1796998105832_4jtx4/agent_1796999693730_e7v1i8.messages.json
+     size=173 /nas_inference/app.e0031982/harness_traces/cline_data_ablate_0_1211_doubao6x500/zhulong__sympy__sympy-13974/sessions/1796998922833_gvxhn/agent_1796999692545_28g0s2.messages.json
+  -- cline_data_ablate_1_1211_doubao6x500
+     size=173 /nas_inference/app.e0031982/harness_traces/cline_data_ablate_1_1211_doubao6x500/zhulong__pytest-dev__pytest-6202/sessions/1796998242886_dm0fo/agent_1796999699433_ug8p5e.messages.json
+     size=173 /nas_inference/app.e0031982/harness_traces/cline_data_ablate_1_1211_doubao6x500/zhulong__sympy__sympy-13615/sessions/1796998244714_ojbr9/agent_1796999693234_5xcuu1.messages.json
+     size=173 /nas_inference/app.e0031982/harness_traces/cline_data_ablate_1_1211_doubao6x500/zhulong__matplotlib__matplotlib-23299/sessions/1796999254202_dbzlm/agent_1796999692720_n9xesk.messages.json
+  -- cline_data_ablate_2_1211_doubao6x500
+     size=56178 /nas_inference/app.e0031982/harness_traces/cline_data_ablate_2_1211_doubao6x500/zhulong-policy__sympy__sympy-22456/sessions/1796999617898_0u4s4/1796999617898_0u4s4.messages.json
+     size=35115 /nas_inference/app.e0031982/harness_traces/cline_data_ablate_2_1211_doubao6x500/zhulong-policy__django__django-12858/sessions/1796999616837_9dh1j/1796999616837_9dh1j.messages.json
+     size=247540 /nas_inference/app.e0031982/harness_traces/cline_data_ablate_2_1211_doubao6x500/zhulong-policy__sympy__sympy-22080/sessions/1796999349556_jhf5b/1796999349556_jhf5b.messages.json
+  -- cline_data_ablate_3_1211_doubao6x500
+     size=138 /nas_inference/app.e0031982/harness_traces/cline_data_ablate_3_1211_doubao6x500/zhulong-policy__django__django-13109/sessions/1796999699366_zqgo2/1796999699366_zqgo2.messages.json
+     size=19180 /nas_inference/app.e0031982/harness_traces/cline_data_ablate_3_1211_doubao6x500/zhulong-policy__sympy__sympy-23950/sessions/1796999655679_bifq6/1796999655679_bifq6.messages.json
+     size=32349 /nas_inference/app.e0031982/harness_traces/cline_data_ablate_3_1211_doubao6x500/zhulong-policy__django__django-13089/sessions/1796999585748_d8ow7/1796999585748_d8ow7.messages.json
+  -- cline_data_ablate_4_1211_doubao6x500
+     size=131780 /nas_inference/app.e0031982/harness_traces/cline_data_ablate_4_1211_doubao6x500/cline-patched__sympy__sympy-23413/sessions/1796999164054_bse9k/1796999164054_bse9k.messages.json
+     size=48299 /nas_inference/app.e0031982/harness_traces/cline_data_ablate_4_1211_doubao6x500/cline-patched__django__django-13028/sessions/1796999187369_pc5o8/1796999187369_pc5o8.messages.json
+     size=59012 /nas_inference/app.e0031982/harness_traces/cline_data_ablate_4_1211_doubao6x500/cline-patched__django__django-13023/sessions/1796999069966_7kr3o/1796999069966_7kr3o.messages.json
+  -- qiming_arm5_sessions_1211_doubao6x500
+== [5] tool-name counts on newest 2 traces/arm ==
+  arm0 case=sessions rac=0 run_commands=2 reasoning_effort=0 thinking=20
+  arm0 case=sessions rac=0 run_commands=0 reasoning_effort=0 thinking=0
+  arm1 case=sessions rac=0 run_commands=0 reasoning_effort=0 thinking=0
+  arm1 case=sessions rac=0 run_commands=0 reasoning_effort=0 thinking=0
+  arm2 case=sessions rac=12 run_commands=2 reasoning_effort=0 thinking=28
+  arm2 case=sessions rac=6 run_commands=2 reasoning_effort=0 thinking=12
+  arm3 case=sessions rac=0 run_commands=0 reasoning_effort=0 thinking=0
+  arm3 case=sessions rac=0 run_commands=2 reasoning_effort=0 thinking=8
+  arm4 case=sessions rac=0 run_commands=24 reasoning_effort=0 thinking=38
+  arm4 case=sessions rac=0 run_commands=10 reasoning_effort=0 thinking=20
+== [6] audit hits by arm (tag-filtered) ==
+  /tmp/zhulong_policy_1035394/policy_audit.ndjson arm3 hits=7
+  /tmp/zhulong_policy_1045749/policy_audit.ndjson arm3 hits=7
+  /tmp/zhulong_policy_1049926/policy_audit.ndjson arm3 hits=6
+  /tmp/zhulong_policy_1050242/policy_audit.ndjson arm3 hits=7
+  /tmp/zhulong_policy_1070118/policy_audit.ndjson arm2 hits=8
+  /tmp/zhulong_policy_1077710/policy_audit.ndjson arm3 hits=8
+  /tmp/zhulong_policy_1082595/policy_audit.ndjson arm2 hits=5
+  /tmp/zhulong_policy_108312/policy_audit.ndjson arm3 hits=8
+  /tmp/zhulong_policy_1095773/policy_audit.ndjson arm2 hits=10
+  /tmp/zhulong_policy_1100921/policy_audit.ndjson arm2 hits=9
+  /tmp/zhulong_policy_1102328/policy_audit.ndjson arm3 hits=12
+  /tmp/zhulong_policy_1103388/policy_audit.ndjson arm3 hits=16
+  /tmp/zhulong_policy_1103874/policy_audit.ndjson arm2 hits=8
+  /tmp/zhulong_policy_1104211/policy_audit.ndjson arm3 hits=7
+  /tmp/zhulong_policy_1110155/policy_audit.ndjson arm3 hits=14
+  /tmp/zhulong_policy_1113872/policy_audit.ndjson arm3 hits=11
+  /tmp/zhulong_policy_1120872/policy_audit.ndjson arm3 hits=13
+  /tmp/zhulong_policy_1127831/policy_audit.ndjson arm3 hits=4
+  /tmp/zhulong_policy_1131172/policy_audit.ndjson arm2 hits=8
+  /tmp/zhulong_policy_113294/policy_audit.ndjson arm2 hits=6
+  /tmp/zhulong_policy_113397/policy_audit.ndjson arm3 hits=7
+  /tmp/zhulong_policy_1136544/policy_audit.ndjson arm2 hits=7
+  /tmp/zhulong_policy_113714/policy_audit.ndjson arm2 hits=7
+  /tmp/zhulong_policy_1137728/policy_audit.ndjson arm3 hits=7
+  /tmp/zhulong_policy_1147853/policy_audit.ndjson arm2 hits=7
+  /tmp/zhulong_policy_1151083/policy_audit.ndjson arm3 hits=7
+== [H] predictions counts ==
+predictions_ablate_0_1211_doubao6x500=162
+predictions_ablate_1_1211_doubao6x500=101
+predictions_ablate_2_1211_doubao6x500=333
+predictions_ablate_3_1211_doubao6x500=346
+predictions_ablate_4_1211_doubao6x500=340
+predictions_ablate_arm5_1211_doubao6x500=112
+=== DONE 365 | 2026-12-11 22:46:30 ===
+```
