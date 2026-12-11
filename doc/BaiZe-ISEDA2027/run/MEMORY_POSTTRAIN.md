@@ -5,25 +5,26 @@
 
 WAITING: 0
 
-> 🟡 **wake1537（2026-12-12 03:42 · heartbeat · survey2 #3 codegen DONE(131 success/8 timeout/19 failed, 158 JSONL entries, 103 .py) → eval running(sandbox down, will fail) · 🔴 sandbox .75 STILL down: SSH timeout, all ports closed · orch will proceed to #4-9 automatically)**：
-> - **infra 部分**：RAG :9003 UP(healthy,11744 docs) / MCP :18888 UP(404) / vLLM :8097 serving minicpm5-2b(PID 1040012, GPU4 38823MB) ✅ / tunnel SSH relay UP (localhost:3333 → 36.15 OK) / sandbox .75 ports all closed
-> - **🔴 sandbox .75 status**：SSH timeout (port 22), ports 8664/8665/8653/8669 ALL CLOSED. **Cannot restart services — no SSH access. eval 仍无法产出 pass/fail.**
-> - **GPU**：GPU0-3=root SGLang(Qwen3.8-27B TP4 ~44GB/卡) / GPU4=vLLM minicpm5-2b(38823MB) / GPU5 空 / GPU6=vision(4909MB,40%util) / GPU7 空
-> - **survey2 进展**：orch PID 866249 running(~5.6h). #3 codegen DONE at 03:38(rc=0, batch=2026_1211_220615, 131 success/8 timeout/19 failed, 158 JSONL entries, 103 .py files). V1+V2 PASS. V4 WARN(trace path bug, non-critical). eval running(PID 1281864, sandbox down → will fail/timeout). orch will save summary as infra_fail then proceed to #4.
->   - **#1 Llama-3.2-3B** ✅ DONE — FATAL: no JSONL(hermes parser incompatible,0 .py). Summary saved(infra_fail).
->   - **#2 MiniCPM5-1B** ✅ DONE — 158 entries,5 .py(1B too small). eval fail(sandbox down, no final_report.json). pass=N/A. V1+V2 PASS. Summary saved.
->   - **#3 MiniCPM5-2B** ✅ CODEGEN DONE → eval RUNNING(sandbox down) — 131 success/8 timeout/19 failed, 158 JSONL entries, 103 .py. V1 PASS, V2 PASS, V3 WARN(VRAM 38703MB > expected 5-9GB, vLLM overhead normal), V4 WARN(trace path). batch=2026_1211_220615.
->   - **#4-9 待跑**(all models downloaded ✅): nemotron-3-nano-4b(--trust-remote-code,hermes) / granite-4.2-3b(granite4) / lfm2.5-8b-a1b(--trust-remote-code,lfm2) / lfm2.5-2.6b(--trust-remote-code,lfm2) / gemma-4-e2b(gemma4_engine) / qwen4-35b-a3b(SGLang,auto)
->   - **所有9模型权重✅ confirmed** + **所有 parser✅ verified in vLLM venv**
-> - **12-09 order 7 models all complete ✅**: Qwen3.5-4B=33.54% / Qwen3.5-9B=46.20% / Gemma4-E2B=4.43% / Gemma4-E4B=34.18% / Phi-4-mini=0%(infra,6+ parsers tried) / Granite4.2-8B=0%(infra,3 parsers tried) / Ministral3-8B=39.24%. survey1 (17 models, HTML report delivered)
+> 🟡 **wake1538（2026-12-12 03:47 · heartbeat · killed stuck #3 eval · #4 nemotron codegen started · added timeout 600 to orch eval line · 🔴 sandbox .75 UNREACHABLE: Destination Host Unreachable）**：
+> - **infra 部分**：RAG :9003 UP(healthy,11744 docs) / MCP :18888 UP(404) / vLLM :8097 serving nemotron-3-nano-4b(PID 1290935, GPU4 38409MB) ✅ / tunnel SSH relay UP (localhost:3333 → 36.15 OK) / sandbox .75 UNREACHABLE
+> - **🔴 sandbox .75 status**：ping = "Destination Host Unreachable"（worse than before — host powered off or network down）. SSH port 22 unreachable. All sandbox ports closed. **Cannot restart services. eval 仍无法产出 pass/fail.**
+> - **GPU**：GPU0-3=root SGLang(Qwen3.8-27B TP4 ~44GB/卡) / GPU4=vLLM nemotron-3-nano-4b(38409MB) / GPU5 空 / GPU6=vision(4911MB) / GPU7 空
+> - **survey2 进展**：orch PID 866249 running. #3 eval was stuck(558s, 0 CPU, blocked on .75 I/O) → **killed manually** → orch saved #3 summary(N/A) → #4 started.
+>   - **#1 Llama-3.2-3B** ✅ DONE — FATAL: no JSONL(hermes parser incompatible). infra_fail.
+>   - **#2 MiniCPM5-1B** ✅ DONE — 158 entries,5 .py. eval fail(sandbox down). pass=N/A.
+>   - **#3 MiniCPM5-2B** ✅ DONE — codegen OK(158 entries,103 .py). eval killed(stuck on .75). pass=N/A. batch=2026_1211_220615.
+>   - **#4 nemotron-3-nano-4b** 🔄 CODEGEN RUNNING — V1 PASS, V2 PASS, V3 WARN(VRAM 38409MB, vLLM overhead). Started 03:52:57. Mamba2-Transformer hybrid, --trust-remote-code.
+>   - **#5-9 待跑**: granite-4.2-3b / lfm2.5-8b-a1b / lfm2.5-2.6b / gemma-4-e2b / qwen4-35b-a3b
+> - **🔴 orch eval timeout fix**: Added `timeout 600` to `run_eval.py` line in `baize_posttrain_survey2_full.sh` (line 439). Prevents future eval hangs when sandbox is unreachable. All eval will still fail (sandbox down) but won't block the pipeline.
+> - **12-09 order 7 models all complete ✅**: Qwen3.5-4B=33.54% / Qwen3.5-9B=46.20% / Gemma4-E2B=4.43% / Gemma4-E4B=34.18% / Phi-4-mini=0%(infra) / Granite4.2-8B=0%(infra) / Ministral3-8B=39.24%. survey1 (17 models, HTML report delivered)
 > - **GLM-5.2 reference done ✅**: rerun4=73.42%(116/158), user=83.3±3.1
 > - **Re-eval script ready**: `baize_posttrain_survey2_reeval.sh` — run after sandbox .75 recovers.
-> - **plan**: orch continues #3 eval(infra_fail) → #4-9 codegen+eval(all eval will fail, sandbox down); .75 services recover 后 run re-eval script; **无法 SSH 到 .75 重启服务，只能等待**
-> - **pretrain**：iter~457k/700k, ETA≈2027-01-03
+> - **plan**: orch continues #4-9 codegen+eval(eval will timeout@600s, pass=N/A); .75 recovers 后 run re-eval script; **无法 SSH 到 .75, 只能等待**
+> - **pretrain**：iter~458k/700k, ETA≈2027-01-03
 > - **loop**：posttrain loop PID 495769 running
-> - **git**：HEAD=16eaa9ef06(harness wake1539), origin/main=d59497f015(designflow) — behind, need safe commit
+> - **git**：behind origin/main(3d77f490b9), worktree commit needed (unmerged files from data/harness lines)
 >
-> 📦 **wake1530-1536（2026-12-12 01:54-03:40 · heartbeat · superseded）**→ #3 progressed from 89→99→131 .py(codegen done), sandbox down throughout, tunnel re-established.
+> 📦 **wake1530-1537（2026-12-12 01:54-03:42 · heartbeat · superseded）**→ #3 codegen done, eval stuck on sandbox, killed in wake1538.
 
 > 📦 **wake1489-1502（2026-12-11 16:50-21:08 · heartbeat+survey2启动 · 均已被取代）**→ 要点：infra UP, survey1 闭合, survey2 启动, V1-V4 验证通过, git conflict resolved, all 9 weights confirmed.
 

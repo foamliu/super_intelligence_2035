@@ -436,7 +436,7 @@ json.dump(summary, open('$RUN_DIR/baseline_${label}_survey2_run1_summary.json','
   local eval_marker="$run_out/.eval_start"
   touch "$eval_marker"
   local eval_fw_dir="/nas_data/app.e0031982/code/EDA-Eval-Framework"
-  PYTHON="$VENV_PY" "$VENV_PY" scripts/run_eval.py --generations "$jsonl" --benchmark "$BENCHMARK" > "$run_out/eval.log" 2>&1
+  timeout 600 env PYTHON="$VENV_PY" "$VENV_PY" scripts/run_eval.py --generations "$jsonl" --benchmark "$BENCHMARK" > "$run_out/eval.log" 2>&1
   local eval_rc=$?
   log "[$label] eval done (rc=$eval_rc)"
   
