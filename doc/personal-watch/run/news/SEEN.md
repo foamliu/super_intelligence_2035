@@ -5047,3 +5047,13 @@
 | 2026-12-11 | SpaceXSI 拟建约六层楼高隔音墙，缓解密西西比州数据中心电厂噪音 | IT之家 | news（第 444 轮 · §4） | https://www.ithome.com/1/040/736.htm |
 | 2026-12-11 | 苹果在上海办了场 Apple at Work，用 Mac 和 iPad 跑端侧 AI，这几家企业都干了 | IT之家 | news（第 444 轮 · §4） | https://www.ithome.com/1/040/757.htm |
 | 2026-12-11 | 小米 AI 眼镜 Pro 搭载恒玄科技 BES2800BP 芯片：集成多核 CPU，支持低功耗 Wi-Fi 6 | IT之家 | news（第 444 轮 · §5） | https://www.ithome.com/1/040/747.htm |
+| 2026-12-12 | OpenAI 发布旗舰模型 GPT-6.3 Astra：速度提升 25%，首次解锁原生音视频理解 | IT之家 `1/040/785` | news（第 445 轮 · §1） | https://www.ithome.com/1/040/785.htm |
+| 2026-12-12 | 商汤开源实时交互数字人模型 SenseNova Realita：24fps 实时生成，指令最快 0.7 秒更新 | 量子位 `516571` | news（第 445 轮 · §1） | https://www.qbitai.com/2026/12/516571.html |
+| 2026-12-12 | 摩托罗拉首款带摄像头的耳夹式耳机曝光，或为联想 AI 助手 Qira 打造 | IT之家 `1/040/782` | news（第 445 轮 · §1） | https://www.ithome.com/1/040/782.htm |
+| 2026-12-12 | 高途教育部分业务系统数据遭未授权获取，可能含用户手机号、课程及订单信息 | IT之家 `1/040/767` | news（第 445 轮 · §2） | https://www.ithome.com/1/040/767.htm |
+| 2026-12-12 | 腾讯云通报 HashiCorp 安全事件：Terraform Provider 不受影响，客户需立即轮换 HCP Terraform 凭据 | IT之家 `1/040/766` | news（第 445 轮 · §2） | https://www.ithome.com/1/040/766.htm |
+| 2026-12-12 | 闲鱼规范 AI 相关商品及服务：禁止境外大模型账号、Token 与 API 中转交易 | IT之家 `1/040/761` | news（第 445 轮 · §3） | https://www.ithome.com/1/040/761.htm |
+| 2026-12-12 | B站公布“AI 大肥鱼”智能体账号治理公告：已处置约 400 万+ 评论、2 万个账号被禁言 | IT之家 `1/040/787` | news（第 445 轮 · §4） | https://www.ithome.com/1/040/787.htm |
+| 2026-12-12 | IDC：全球服务器市场 Q3 收入近翻倍，2276 亿美元创历史新高，戴尔、Supermicro、联想前三 | IT之家 `1/040/783` | news（第 445 轮 · §5） | https://www.ithome.com/1/040/783.htm |
+| 2026-12-12 | 特斯拉 Cybercab 无人驾驶出租车登陆迈阿密，5 美元即可乘坐 | IT之家 `1/040/779` | news（第 445 轮 · §6） | https://www.ithome.com/1/040/779.htm |
+| 2026-12-12 | 能量奇点“洪荒 70”实现 19835 秒等离子体运行，打破日本 23 年纪录 | IT之家 `1/040/764` | news（第 445 轮 · §6） | https://www.ithome.com/1/040/764.htm |
