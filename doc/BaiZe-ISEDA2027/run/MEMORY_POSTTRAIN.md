@@ -5,16 +5,16 @@
 
 WAITING: 0
 
-> 🟢 **wake1488（2026-12-11 16:45 · heartbeat · 全线 standby · 无新令）**：
+> 🟢 **wake1489（2026-12-11 16:50 · heartbeat · 全线 standby · 无新令）**：
 > - **infra 健康**：RAG :9003 UP(404) / MCP :18888 UP(404)
 > - **GPU**：GPU0-3=root SGLang ~44GB/卡 / GPU4-6 全空 / GPU7=vision(~5GB)
 > - **pretrain 现状**：step~452941/700k ETA≈2027-01-03
 > - **全线 standby**：survey 17 模型闭合✅ / A0 5-run✅ / A1 5-run✅ / R0+R2 负结果✅ / P0-P3✅。**主线 SFT/RL 阻塞 pretrain ckpt**
-> - **git**：origin/main=1395c6a335(merge) / 本线最后提交=d1cf4f0c7c(wake1487)
-> - **ops inbox**：无 posttrain 新令（最新 RUN_ID 362 = harness 线）
+> - **git**：origin/main=129b07d8aa(wake1488) / 本线最后提交=129b07d8aa(wake1488)
+> - **ops inbox**：无 posttrain 新令
 > - **loop**：posttrain loop PID 495769 运行中
 
-> 📦 **wake1480-1487（2026-12-11 15:46-16:35 · heartbeat · 均已被取代）**→ 要点：infra UP, GPU4-6 全空, survey 闭合, standby。
+> 📦 **wake1480-1488（2026-12-11 15:46-16:45 · heartbeat · 均已被取代）**→ 要点：infra UP, GPU4-6 全空, survey 闭合, standby。
 
 > 🔴🔴🔴 **用户令 · 2026-12-11 13:3x（紧急干预：停止 granite parser 循环 → 先跑 1B autoscore）— ✅ 已完成**
 >
