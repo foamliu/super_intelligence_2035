@@ -1,9 +1,9 @@
 WAITING: 0
 
-> 🚀 wake#16800 2026-12-11 23:1x · **报告 v230 · P10 GRPO step 170 完全恢复 · reward=1.000 exact=1.000 · step 150 骤降确认为暂时性 dip**：
-> P10 日志刷出 step 170：reward=1.000（exact=1.000, ratio=0.100）——step 150 骤降至 0.150 后经 step 160（0.600）→ step 170（1.000）完全恢复。step 150 骤降确认为 batch 采样运气导致的暂时性 dip，策略未崩溃。ratio=0.100 回归正常区间。clip=0.0%。~106.1s/step，ETA ~3.8h（约 02:55 完成）。
-> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v230。
-> **下一步**：① 继续监控 step 180+；② P10 eval 完成后更新报告 + 论文；③ P10 负则启动 P11 VA-SPO。**WAITING: 0**。
+> 🚀 wake#16900 2026-12-11 23:3x · **报告 v231 · P10 GRPO step 180 回落 · reward=0.500 exact=0.000 · 振荡模式持续**：
+> P10 日志刷出 step 180：reward=0.500（exact=0.000, ratio=0.100, clip=0.0%）——step 170 完全恢复（1.000）后再次回落，振荡模式持续。reward 序列：1.0→0.662→0.600→0.350→0.300→0.775→0.550→0.550→1.000→1.000→0.550→1.000→1.000→0.938→1.000→0.150→0.600→1.000→**0.500**。ratio=0.100 维持正常区间（fix 确认生效）。~105.5s/step，ETA ~3.5h（约 02:30 完成）。
+> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v231。
+> **下一步**：① 继续监控 step 190+；② P10 eval 完成后更新报告 + 论文；③ P10 负则启动 P11 VA-SPO。**WAITING: 0**。
 
 > 📦 wake#16700（2026-12-11 23:0x·报告 v229·P10 step 160 部分恢复 reward=0.600）已降级至 `daily-memories-vision/2026-12-10.md`。
 
@@ -85,13 +85,13 @@ WAITING: 0
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | P10 GRPO（fixed frozen ref）训练中 ~step 170/300 · GPU6 · ETA ~3.8h · step 170 完全恢复 reward=1.000 · step 150 骤降为暂时性 dip · P11 VA-SPO 脚本就绪 · 报告 v230 · wake#16800 |
+| PHASE | P10 GRPO（fixed frozen ref）训练中 ~step 180/300 · GPU6 · ETA ~3.5h · step 180 回落 reward=0.500 · 振荡模式持续 · P11 VA-SPO 脚本就绪 · 报告 v231 · wake#16900 |
 | WAITING | 0 |
 | 已完成 | P0-P9 全闭合✅ · 论文 P0-P9 回填+clean compile✅ · token 选择器全 9 臂✅ · P9 80.0% vs P0 NS vs P7 NS✅ · P8 GRPO 70.83% vs P7 p=0.0026 显著负✅ · P7 82.5% 新高✅ · P6 76.67%✅ · WaveView p=0.008✅ · 方法论报告✅ · 评测集 120 题 18 技能✅ |
-| 当前动作 | P10 GRPO 训练 ~step 170/300（GPU6 · PID 847792 · ~106.1s/step · ETA ~3.8h · step 170 完全恢复 reward=1.000 · step 150 骤降为暂时性 dip）· watcher 自动 eval · P11 VA-SPO 脚本就绪 |
+| 当前动作 | P10 GRPO 训练 ~step 180/300（GPU6 · PID 847792 · ~105.5s/step · ETA ~3.5h · step 180 回落 reward=0.500 · 振荡持续）· watcher 自动 eval · P11 VA-SPO 脚本就绪 |
 | 下一步 | P10 eval → McNemar vs P7/P0/P8 → 更新论文 · P10 负则启动 P11 VA-SPO · 方案 A/F（待 .75 恢复） |
 | 阻塞 | .75+36.15 不可达=infra |
-| 更新 | **2026-12-11 (wake#16800)**：P10 GRPO 训练中 ~step 170/300 · step 170 完全恢复 reward=1.000 · step 150 骤降为暂时性 dip · 报告 v230。 |
+| 更新 | **2026-12-11 (wake#16900)**：P10 GRPO 训练中 ~step 180/300 · step 180 回落 reward=0.500 · 振荡持续 · 报告 v231。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
