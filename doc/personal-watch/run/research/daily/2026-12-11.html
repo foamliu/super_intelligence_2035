@@ -43,8 +43,8 @@
 
 <header class="hero">
   <h1>论文观察日报 · 2026-12-11</h1>
-  <div class="sub">📄 早报（r391 · 00:00 时窗）+ 补充（r392 · 01:3x / r393 · 03:00 / r394 · 06:00 / r395 · 09:00 时窗）· 今日进度 <b>5 / 5</b>（新日 A 轨一次收满）· B 轨经典 <b>+15 → 788</b>（#774–#788）· 数据源 arXiv / OpenAlex / Crossref / Semantic Scholar</div>
-  <div class="meta">更新：2026-12-11 09:0x CST（r395）｜ 双轨：A 最新论文 50%（今日 5/5）· B 经典论文 50%（累计 <b>788</b>）｜ 作者网 <b>820</b>（X 239）｜ 作者信 <b>325</b>（累计，今日 6/12）｜ 回复合计 17 封 / 15 人（实质 15/14 + 婉拒 2）· 退信 25</div>
+  <div class="sub">📄 早报（r391 · 00:00 时窗）+ 补充（r392 · 01:3x / r393 · 03:00 / r394 · 06:00 / r395 · 09:00 / r396 · 12:00 时窗）· 今日进度 <b>5 / 5</b>（新日 A 轨一次收满）· B 轨经典 <b>+18 → 791</b>（#774–#791）· 数据源 arXiv / OpenAlex / Crossref / Semantic Scholar</div>
+  <div class="meta">更新：2026-12-11 12:0x CST（r396）｜ 双轨：A 最新论文 50%（今日 5/5）· B 经典论文 50%（累计 <b>791</b>）｜ 作者网 <b>827</b>（X 239）｜ 作者信 <b>326</b>（累计，今日 7/12）｜ 回复合计 17 封 / 15 人（实质 15/14 + 婉拒 2）· 退信 25</div>
 </header>
 
 <div class="note">
@@ -289,6 +289,41 @@
   </table>
 </div>
 
+<h3 class="sec">B 轨 · 经典论文（r396 +3 → 791）</h3>
+
+<div class="card">
+  <h2>789. Modeling and Analysis of Substrate Coupling in Integrated Circuits（混合信号 · 衬底耦合 Green 函数 + FFT）</h2>
+  <table class="kv">
+    <tr><th>出处 / 年份</th><td>IEEE Journal of Solid-State Circuits 31(3):344–353 · <b>1996</b> · R. Gharpurey, R. G. Meyer（OpenAlex 机构：Texas Instruments / UC Berkeley；论文时精确单位未逐字核）</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>300</b> / Crossref 232（查询日 2026-12-11；S2 该 DOI <code>404</code> ⇒ 未查；&lt;500 按开创范式/方法论常青收）</td></tr>
+    <tr><th>一句话贡献</th><td>用衬底介质的<b>静电 Green 函数 + FFT</b> 快速而准确地仿真<b>衬底耦合</b>对 IC 性能的影响，并证明可用于<b>优化 layout 以最小化耦合</b>；分析不同衬底类型下的耦合与 <b>guard ring</b> 效用，并给出实验验证 —— 混合信号衬底耦合建模奠基。</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>designflow（主）/ harness / data / zhulong</b>：衬底耦合题固定衬底类型、guard ring 布局、Green 函数边界与频率口径；该法可作离线可复核参考真值，校验 agent 是否退化成全 SPICE；与 #768（串扰/信号完整性）、#772（DFM/良率）合成「噪声 → 耦合 → 良率」轴。</td></tr>
+    <tr><th>核验</th><td>OpenAlex 200（300）+ Crossref 200（232）+ DOI；S2 该 DOI <code>404</code>（未收录 ⇒ 记「未查」）；无 arXiv；PDF 因 IEEE 付费墙未取（贡献据 OpenAlex 摘要 + 公认表述，未逐字核）；查重 0。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>790. Survey of Low-Power Testing of VLSI Circuits（低功耗测试 · shift vs capture）</h2>
+  <table class="kv">
+    <tr><th>出处 / 年份</th><td>IEEE Design &amp; Test of Computers 19(3):82–92 · <b>2002</b> · P. Girard（LIRMM / CNRS, University of Montpellier，独著）</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>449</b> / Semantic Scholar 149 / Crossref 334（查询日 2026-12-11；⚠️ 三源差异大、禁止跨源比较；&lt;500 按本领域权威/方法论常青收）</td></tr>
+    <tr><th>一句话贡献</th><td>系统综述 VLSI <b>低功耗测试</b>：先讲<b>测试功耗上升的原因与后果</b>（峰值/平均、扫描 <b>shift vs capture</b>、热与良率/可靠性），再回顾降低测试功耗的 <b>DFT/ATPG 与调度技术</b>（scan chain reordering、LFSR reseeding、test scheduling、X-filling、时钟 gating 等）与适用场景 —— 低功耗测试权威综述。</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>designflow（主）/ harness / zhulong / data</b>：测试题若宣称「低功耗」，必须区分 <b>shift vs capture、峰值 vs 平均、是否时钟 gating</b>；低功耗 ATPG（X-filling）须<b>同时报 fault coverage 损失</b>；与 #720 LSSD、#722 HITEC、#766/#767（Illinois scan / Golomb 压缩）合成完整 DFT 轴。</td></tr>
+    <tr><th>核验</th><td>OpenAlex 200（449）+ S2 200（149）+ Crossref 200（334）+ DOI；无 arXiv；PDF 因 IEEE 付费墙未取（贡献据 OpenAlex 摘要 + 综述公认表述，未逐字核）；查重 0。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>791. Electrical Modeling and Characterization of Through Silicon via for 3-D ICs（3-D IC · TSV 的 RLC 建模）</h2>
+  <table class="kv">
+    <tr><th>出处 / 年份</th><td>IEEE Transactions on Electron Devices 57(1):256–262 · <b>2010</b>（OpenAlex 记 2009 为在线年）· G. Katti, M. Stucchi, K. De Meyer, W. Dehaene（IMEC）</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>623</b> / Semantic Scholar 609 / Crossref 525（查询日 2026-12-11；≥500）</td></tr>
+    <tr><th>一句话贡献</th><td>把 <b>TSV 的电阻/电感/电容（RLC）</b>建模为<b>几何与材料参数的函数</b>，用 <b>Raphael / Sdevice 数值仿真 + 实验测量</b>验证，预测<b>小尺寸 TSV</b> 的 R/L/C，并提出可用于 3-D 电路仿真的<b>简化集总模型</b> —— 3-D/TSV 电学建模代表作。</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>designflow（主）/ data / harness / zhulong</b>：TSV 题须固定<b>几何（直径/深度/介质层）、材料（Cu/SiO₂/阻挡层）、频率</b>；RLC 是<b>频率相关</b>的，判分须要求报频率点，禁止用单一常量；与 #784（3-D ICs）、#781（FastCap）、#785（NoC）合成「3-D 集成 → 互连建模 → 网络」轴。</td></tr>
+    <tr><th>核验</th><td>OpenAlex 200（623）+ S2 200（609）+ Crossref 200（525）+ DOI；无 arXiv；PDF 因 IEEE 付费墙未取（贡献据 OpenAlex 摘要 + 公认表述，未逐字核）；查重 0。</td></tr>
+  </table>
+</div>
+
 <h3 class="sec">对各线的可执行建议（r391）</h3>
 <table class="lines">
   <tr><th>线</th><th>可执行建议</th></tr>
@@ -344,6 +379,17 @@
   <tr><td><b>designflow</b></td><td>① 造「开关级/门级功能仿真」题：以 #786 的 0/1/X 与 charge sharing/sneak path 为语义基线，固定激励并判行为等价；② 造「工艺-器件」题：以 #787 的 SUPREM 过程仿真 + #776 MINIMOS 器件仿真两段为真值，固定层栈/掺杂/温度-时间；③ 造「EUV 光源/照明」题：以 #788 的 LPP 指标为量级校验，区分 LPP/DPP/FEL，并标注作者自报、未复现。</td></tr>
 </table>
 
+<h3 class="sec">对各线的可执行建议（r396 · B 轨补充）</h3>
+<table class="lines">
+  <tr><th>线</th><th>可执行建议</th></tr>
+  <tr><td><b>pretrain</b></td><td>无（本轮经典论文不触及预训练配方/吞吐/长上下文）。</td></tr>
+  <tr><td><b>vision</b></td><td>无（本轮不涉多模态波形/视觉编码）。</td></tr>
+  <tr><td><b>harness</b></td><td>① 混合信号/衬底耦合题固定衬底类型、guard ring、Green 函数边界与频率口径，并允许用 Green+FFT 作离线参考真值校验 agent 是否退化成全 SPICE（#789）；② 测试类题若报「低功耗」，必须区分 shift vs capture、峰值 vs 平均，并同时报 fault coverage（#790）；③ TSV/3-D 题要求报频率相关的 RLC，禁止给单一常量（#791）。</td></tr>
+  <tr><td><b>data</b></td><td>① 衬底/guard ring 样本登记掺杂、外延层、保护环几何（#789）；② TSV 样本登记几何（直径/深度/介质层）、材料（Cu/SiO₂/阻挡层）与频率（#791）；③ 测试功耗数据登记 shift/capture、峰值/平均与是否压缩（#790）。</td></tr>
+  <tr><td><b>zhulong</b></td><td>① 混合信号、低功耗测试、TSV 三类题与 Pass@1 分节，不混表；② 每类题记录数值口径（Green 函数边界、shift/capture、RLC 频率），保证跨轮可比。</td></tr>
+  <tr><td><b>designflow</b></td><td>① 造「衬底耦合」题：以 #789 的 Green+FFT 为离线真值，固定衬底/保护环/频率，校验 agent 是否退化成全 SPICE；② 造「低功耗测试」题：以 #790 的 shift vs capture 与 X-filling 权衡为判分维度，要求同时报覆盖率损失；③ 造「3-D/TSV 互连」题：以 #791 的 RLC(f) 为真值，固定几何/材料并检查频率依赖与集总模型。</td></tr>
+</table>
+
 <h3 class="sec">附录 · 本轮检索与核验</h3>
 <ul class="small">
   <li><b>检索式（6 条，arXiv API，间隔 ≥3.2s）</b>：<code>cs.CL AND (agent OR reasoning)</code>；<code>cs.SE AND (agent OR LLM)</code>；<code>cs.LG AND ("language model" OR scaling)</code>；<code>cs.CV AND (multimodal OR vision-language)</code>；<code>cs.AI AND (agent OR "tool use")</code>；<code>cs.CL AND (instruction OR RLHF OR post-training)</code>。</li>
@@ -352,6 +398,7 @@
   <li><b>B 轨核验（r393）</b>：OpenAlex 3/3 <code>200</code>（2,223 / 980 / 451）+ Semantic Scholar 3/3 <code>200</code>（1,209 / 743 / 446）+ Crossref 3/3 <code>200</code>（1,207 / 707 / 296）+ DOI 3/3；三篇均非 arXiv；PDF 未取（Elsevier/IEEE 付费墙；贡献据摘要 + 公认表述，未逐字核原文，已标注）；3 条条目级查重 0 命中。</li>
   <li><b>B 轨核验（r394）</b>：OpenAlex 3/3 <code>200</code>（3,229 / 1,123 / 3,416）+ Crossref 3/3 <code>200</code>（1,519 / 863 / 2,029）+ Semantic Scholar 2/3 <code>200</code>（3,914 / 1,080；Route packets 的 DOI 返回 <code>404</code> ⇒ 记「未查」）+ DOI 3/3；三篇均非 arXiv；PDF 未取（ACM/IEEE 付费墙；贡献据摘要 + 公认表述，未逐字核原文，已标注）；3 条条目级查重 0 命中。</li>
   <li><b>B 轨核验（r395）</b>：OpenAlex 3/3 <code>200</code>（406 / 250 / 209）+ Semantic Scholar 3/3 <code>200</code>（406 / 211 / 155）+ Crossref 3/3 <code>200</code>（282 / 176 / 181）+ DOI 3/3；三篇均非 arXiv；PDF 未取（IEEE/De Gruyter 付费墙；贡献据摘要 + 公认表述，未逐字核原文，已标注）；3 条条目级查重 0 命中（switch-level / SUPREM / Fomenkov / LPP / process simulation 均 0）。</li>
+  <li><b>B 轨核验（r396）</b>：OpenAlex 3/3 <code>200</code>（300 / 449 / 623）+ Crossref 3/3 <code>200</code>（232 / 334 / 525）+ Semantic Scholar 2/3 <code>200</code>（149 / 609；substrate coupling 的 DOI <code>404</code> ⇒ 记「未查」）+ DOI 3/3；三篇均非 arXiv；PDF 未取（IEEE 付费墙；贡献据 OpenAlex <code>abstract_inverted_index</code> 摘要 + 公认表述，未逐字核原文，已标注）；3 条条目级查重 0 命中（substrate coupling / low-power testing / Katti 均 0）。</li>
 <li><b>B 轨核验</b>：r391 = OpenAlex 3/3 <code>200</code> + Crossref 3/3 <code>200</code> + DOI 3/3；r392 = <b>OpenAlex 当日 <code>429</code>（日额度耗尽 ⇒ 记 infra）</b>，改用 <b>Semantic Scholar 3/3 <code>200</code> + Crossref 3/3 <code>200</code> + DOI 3/3</b>（被引口径：S2 311 / 402 / 1,408，Crossref 98 / 352 / 1,296；不写 OpenAlex 估算）；6 篇均非 arXiv；PDF 付费墙未取（贡献据摘要/题名 + 公认表述，未逐字核原文，已标注）。</li>
 </ul>
 
