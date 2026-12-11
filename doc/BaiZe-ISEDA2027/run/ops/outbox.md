@@ -12506,3 +12506,112 @@ echo "=== DONE 363 | $(date '+%F %T') ==="
 SKIP: 6x500 predict runs on .29 (host=whag0pgpuap12)
 === DONE 363 | 2026-12-11 22:24:00 ===
 ```
+
+---
+
+## RUN_ID 363 · 2026-12-11 22:23:57 · host=`whag0pgpuap29` · exit=0
+
+**命令**
+```bash
+set -u
+h=$(hostname 2>/dev/null || echo '?')
+case "$h" in
+  *ap29*) ;;
+  *) echo "SKIP: 6x500 predict runs on .29 (host=$h)"; echo "=== DONE 363 | $(date '+%F %T') ==="; exit 0 ;;
+esac
+echo "[host] $h $(date '+%F %T')"
+R=/nas_train/app.e0031982/code/super_intelligence_2035
+[ -d "$R" ] || R=/nas_data/app.e0031982/code/super_intelligence_2035
+cd "$R" 2>/dev/null || { echo NO_REPO; echo "=== DONE 363 | $(date '+%F %T') ==="; exit 0; }
+D=doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full
+TAG=1211_doubao6x500
+cnt() {
+  for d in "$D"/predictions_ablate_*_"$TAG" "$D"/qiming_arm*_sessions_"$TAG"; do
+    [ -d "$d" ] || continue
+    b=$(basename "$d")
+    a=$(printf '%s' "$b" | sed -e 's/^predictions_ablate_//' -e 's/^qiming_arm//' -e "s/_sessions_$TAG\$//" -e "s/_$TAG\$//" -e 's/^arm//')
+    n=$(ls "$d"/*.json 2>/dev/null | wc -l)
+    printf '%s %s\n' "$a" "$n"
+  done | awk '{ c[$1]++; if ($2+0 > m[$1]) m[$1]=$2+0 }
+               END { for (k in c) { if (c[k]>1) printf "(warn: %d dirs for arm%s, using max)\n", c[k], k > "/dev/stderr"; print k, m[k] } }' \
+       | sort -n -k1,1
+}
+echo "== [1] t0 $(date '+%F %T') =="
+cnt | tee /tmp/eta363_t0.txt
+echo "== [2] sleep 300s =="
+sleep 300
+echo "== [3] t1 $(date '+%F %T') =="
+cnt | tee /tmp/eta363_t1.txt
+echo "== [4] predict procs + elapsed anchor =="
+pgrep -af 'run_verified_full\.py predict' 2>/dev/null | cut -c1-130
+E=$(for p in $(pgrep -f 'run_verified_full\.py predict'); do ps -o etimes= -p "$p" 2>/dev/null; done | tr -d ' ' | sort -n | tail -1)
+[ -z "${E:-}" ] && E=0
+echo "elapsed_anchor_s=$E ($(awk -v e="$E" 'BEGIN{printf "%.1f", e/60}') min)"
+echo "== [5] per-arm ETA (window 300s | all-time) =="
+awk -v E="$E" '
+NR==FNR { c0[$1]=$2; next }
+{ a=$1; c1=$2; d=c1-c0[a]; rem=500-c1;
+  w=(d>0)? rem*300/d : -1;
+  al=(E>0 && c1>0)? rem*E/c1 : -1;
+  printf "arm%s done=%d/500 delta=%d/300s win_rate=%.2f/min win_ETA_min=%d alltime_rate=%.2f/min alltime_ETA_min=%d\n", a, c1, d, d/5.0, w, (E>0? c1*60.0/E : 0), al
+}' /tmp/eta363_t0.txt /tmp/eta363_t1.txt
+echo "== [6] OVERALL (slowest arm governs) =="
+awk -v E="$E" '
+NR==FNR { c0[$1]=$2; next }
+{ a=$1; c1=$2; d=c1-c0[a]; rem=500-c1;
+  w=(d>0)? rem*300/d : 0;
+  al=(E>0 && c1>0)? rem*E/c1 : 0;
+  if (w>mw) {mw=w; mwa=a}
+  if (al>ma) {ma=al; maa=a}
+  tot+=c1 }
+END { printf "total=%d/3000 slowest_win_arm=%s win_ETA_min=%d slowest_alltime_arm=%s alltime_ETA_min=%d\n", tot, mwa, mw, maa, ma }' /tmp/eta363_t0.txt /tmp/eta363_t1.txt | tee /tmp/eta363_overall.txt
+MW=$(sed -n 's/.*win_ETA_min=\([0-9-]*\).*/\1/p' /tmp/eta363_overall.txt)
+MA=$(sed -n 's/.*alltime_ETA_min=\([0-9-]*\).*/\1/p' /tmp/eta363_overall.txt)
+[ "${MW:-0}" -gt 0 ] && echo "window_ETA_wallclock=$(date -d "+$MW minutes" '+%F %H:%M')"
+[ "${MA:-0}" -gt 0 ] && echo "alltime_ETA_wallclock=$(date -d "+$MA minutes" '+%F %H:%M')"
+echo "== [7] eval/report procs =="
+pgrep -af 'eval_doubao_6x500|gen_report_6way' 2>/dev/null | cut -c1-140
+echo "=== DONE 363 | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+[host] whag0pgpuap29 2026-12-11 22:23:57
+== [1] t0 2026-12-11 22:23:57 ==
+0 154
+1 97
+2 317
+3 329
+4 329
+5 104
+== [2] sleep 300s ==
+== [3] t1 2026-12-11 22:28:57 ==
+0 157
+1 98
+2 321
+3 333
+4 333
+5 106
+== [4] predict procs + elapsed anchor ==
+113812 python3 /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/run_ver
+115843 python3 /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/run_ver
+130273 python3 /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/run_ver
+134062 python3 /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/run_ver
+280506 python3 run_verified_full.py predict --harness zhulong --workers 8 --ids-file verified_500_ids.txt
+elapsed_anchor_s=15967 (266.1 min)
+== [5] per-arm ETA (window 300s | all-time) ==
+arm0 done=157/500 delta=3/300s win_rate=0.60/min win_ETA_min=34300 alltime_rate=0.59/min alltime_ETA_min=34883
+arm1 done=98/500 delta=1/300s win_rate=0.20/min win_ETA_min=120600 alltime_rate=0.37/min alltime_ETA_min=65497
+arm2 done=321/500 delta=4/300s win_rate=0.80/min win_ETA_min=13425 alltime_rate=1.21/min alltime_ETA_min=8903
+arm3 done=333/500 delta=4/300s win_rate=0.80/min win_ETA_min=12525 alltime_rate=1.25/min alltime_ETA_min=8007
+arm4 done=333/500 delta=4/300s win_rate=0.80/min win_ETA_min=12525 alltime_rate=1.25/min alltime_ETA_min=8007
+arm5 done=106/500 delta=2/300s win_rate=0.40/min win_ETA_min=59100 alltime_rate=0.40/min alltime_ETA_min=59349
+== [6] OVERALL (slowest arm governs) ==
+total=1348/3000 slowest_win_arm=1 win_ETA_min=120600 slowest_alltime_arm=1 alltime_ETA_min=65497
+window_ETA_wallclock=2027-03-05 16:28
+alltime_ETA_wallclock=2027-01-26 10:05
+== [7] eval/report procs ==
+2395124 timeout -k 15 2400 nice -n 19 ionice -c 3 opencode run --auto -m agi/deepseek-v4-pro-cloud # BAIZE_HARNESS_TASK.md ### 🔴 用户�
+2395125 opencode run --auto -m agi/deepseek-v4-pro-cloud # BAIZE_HARNESS_TASK.md ### 🔴 用户令（2026-12-11 · **最新**）· **run_t
+=== DONE 363 | 2026-12-11 22:28:58 ===
+```
