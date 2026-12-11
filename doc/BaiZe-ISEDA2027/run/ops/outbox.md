@@ -13250,3 +13250,90 @@ predictions_ablate_arm5_1211_doubao6x500=112
 ## harness wake1480 · 2026-12-11 22:4x · trace 核验(6臂 1211_doubao6x500) 结论
 
 policy 6/6 OK（arm2/3 开：trace 仅 run_approved_command+audit deny；arm0/1/4/5 关：原生工具+0 audit）；thinking 参数接线正确（reasoning_effort low/medium 已入请求+进程--thinking 逐臂正确）但观测字符数无清晰分层；arm5 qiming thinking=BLOCKED(未记录)。报告：reports/report_harness_trace_verify_6arm_zh.html
+
+---
+
+## RUN_ID 366 · 2026-12-11 23:30:28 · host=`whag0pgpuap12` · exit=0
+
+**命令**
+```bash
+set -u
+IS17=0
+hostname -I 2>/dev/null | tr ' ' '\n' | grep -qx '10.252.32.17' && IS17=1
+case "$(hostname)" in *p17*) IS17=1 ;; esac
+[ "$IS17" -eq 1 ] || { echo "SKIP: posttrain lives on .17 (host=$(hostname))"; echo "=== DONE 366 | $(date '+%F %T') ==="; exit 0; }
+echo "[host] $(hostname) $(date '+%F %T')"
+echo "== [1] listeners =="
+ss -tlnp 2>/dev/null | grep -E ':(3333|8664|8653|8669|18888|9003|8097)\b' | cut -c1-150 || echo "  none"
+echo "== [2] tunnel procs =="
+pgrep -af 'ssh .*3333|ssh .*-L' 2>/dev/null | cut -c1-170
+echo "== [3] tunnel hop (expect hfeg0tedaap02 = 36.15) =="
+timeout 10 ssh -o BatchMode=yes -o StrictHostKeyChecking=no -p 3333 app.e0031982@127.0.0.1 hostname 2>&1 | head -3
+echo "== [4] tcp probes (127.0.0.1) =="
+for p in 3333 8664 8653 8669 18888 9003 8097; do
+  if timeout 3 bash -c "echo > /dev/tcp/127.0.0.1/$p" 2>/dev/null; then echo "  $p OPEN"; else echo "  $p closed"; fi
+done
+echo "== [5] MCP tools/list (common paths) =="
+for u in http://127.0.0.1:18888/mcp http://127.0.0.1:18888/sse http://127.0.0.1:18888/; do
+  code=$(curl -m 5 -sS -o /tmp/_mcp366.out -w '%{http_code}' -X POST "$u" \
+    -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
+    -d '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}' 2>/dev/null || echo ERR)
+  echo "  POST $u -> $code"
+  head -c 260 /tmp/_mcp366.out 2>/dev/null | tr '\n' ' '; echo
+done
+echo "== [6] run_eval path (:8664) =="
+code=$(curl -m 5 -sS -o /dev/null -w '%{http_code}' http://127.0.0.1:8664/ 2>/dev/null || echo ERR)
+echo "  GET :8664/ -> $code"
+echo "== [7] recent eval/posttrain logs =="
+ls -lt /tmp/*posttrain* /tmp/*eval* 2>/dev/null | head -5 | awk '{print $6,$7,$8,$9}'
+echo "=== DONE 366 | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+SKIP: posttrain lives on .17 (host=whag0pgpuap12)
+=== DONE 366 | 2026-12-11 23:30:28 ===
+```
+
+---
+
+## RUN_ID 366 · 2026-12-11 23:30:28 · host=`whag0pgpuap29` · exit=126
+
+**命令**
+```bash
+set -u
+IS17=0
+hostname -I 2>/dev/null | tr ' ' '\n' | grep -qx '10.252.32.17' && IS17=1
+case "$(hostname)" in *p17*) IS17=1 ;; esac
+[ "$IS17" -eq 1 ] || { echo "SKIP: posttrain lives on .17 (host=$(hostname))"; echo "=== DONE 366 | $(date '+%F %T') ==="; exit 0; }
+echo "[host] $(hostname) $(date '+%F %T')"
+echo "== [1] listeners =="
+ss -tlnp 2>/dev/null | grep -E ':(3333|8664|8653|8669|18888|9003|8097)\b' | cut -c1-150 || echo "  none"
+echo "== [2] tunnel procs =="
+pgrep -af 'ssh .*3333|ssh .*-L' 2>/dev/null | cut -c1-170
+echo "== [3] tunnel hop (expect hfeg0tedaap02 = 36.15) =="
+timeout 10 ssh -o BatchMode=yes -o StrictHostKeyChecking=no -p 3333 app.e0031982@127.0.0.1 hostname 2>&1 | head -3
+echo "== [4] tcp probes (127.0.0.1) =="
+for p in 3333 8664 8653 8669 18888 9003 8097; do
+  if timeout 3 bash -c "echo > /dev/tcp/127.0.0.1/$p" 2>/dev/null; then echo "  $p OPEN"; else echo "  $p closed"; fi
+done
+echo "== [5] MCP tools/list (common paths) =="
+for u in http://127.0.0.1:18888/mcp http://127.0.0.1:18888/sse http://127.0.0.1:18888/; do
+  code=$(curl -m 5 -sS -o /tmp/_mcp366.out -w '%{http_code}' -X POST "$u" \
+    -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
+    -d '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}' 2>/dev/null || echo ERR)
+  echo "  POST $u -> $code"
+  head -c 260 /tmp/_mcp366.out 2>/dev/null | tr '\n' ' '; echo
+done
+echo "== [6] run_eval path (:8664) =="
+code=$(curl -m 5 -sS -o /dev/null -w '%{http_code}' http://127.0.0.1:8664/ 2>/dev/null || echo ERR)
+echo "  GET :8664/ -> $code"
+echo "== [7] recent eval/posttrain logs =="
+ls -lt /tmp/*posttrain* /tmp/*eval* 2>/dev/null | head -5 | awk '{print $6,$7,$8,$9}'
+echo "=== DONE 366 | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+REFUSED: 命中危险模式 [:()[[:space:]]*\{]（如需强行执行，请人工在服务器上操作）
+```
