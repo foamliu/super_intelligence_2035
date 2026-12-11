@@ -1,11 +1,11 @@
 WAITING: 0
 
-> 🚀 wake#17000 2026-12-11 23:5x · **报告 v232 · P10 GRPO step 190 部分恢复 · reward=0.550 exact=0.500 · 振荡模式持续**：
-> P10 日志刷出 step 190：reward=0.550（exact=0.500, ratio=0.300, clip=0.1%）——step 180 回落后部分恢复，振荡模式持续。reward 序列：1.0→0.662→0.600→0.350→0.300→0.775→0.550→0.550→1.000→1.000→0.550→1.000→1.000→0.938→1.000→0.150→0.600→1.000→0.500→**0.550**。ratio=0.300 维持正常区间（fix 确认生效）。~105.7s/step，ETA ~3.2h（约 03:00 完成）。
-> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v232。
-> **下一步**：① 继续监控 step 200+；② P10 eval 完成后更新报告 + 论文；③ P10 负则启动 P11 VA-SPO。**WAITING: 0**。
+> 🚀 wake#17100 2026-12-12 00:0x · **报告 v233 · P10 GRPO step 200 完全恢复 · reward=1.000 exact=1.000 · adapter 已保存**：
+> P10 日志刷出 step 200：reward=1.000（exact=1.000, ratio=0.300, clip=0.1%）——step 190 的 0.550 后完全恢复。reward 序列：1.0→0.662→0.600→0.350→0.300→0.775→0.550→0.550→1.000→1.000→0.550→1.000→1.000→0.938→1.000→0.150→0.600→1.000→0.500→0.550→**1.000**。ratio=0.300 维持正常区间（fix 确认生效）。adapter 已保存（step 50/100/150/200）。~106.3s/step，剩余 100 step，ETA ~2.9h（约 03:00 完成）。
+> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v233。
+> **下一步**：① 继续监控 step 210+；② P10 eval 完成后更新报告 + 论文；③ P10 负则启动 P11 VA-SPO。**WAITING: 0**。
 
-> 📦 wake#16900（2026-12-11 23:3x·报告 v231·P10 step 180 回落 reward=0.500）已降级至 `daily-memories-vision/2026-12-10.md`。
+> 📦 wake#17000（2026-12-11 23:5x·报告 v232·P10 step 190 部分恢复 reward=0.550）已降级至 `daily-memories-vision/2026-12-10.md`。
 
 > 🚀 wake#15300 2026-12-11 19:2x · **P10 GRPO 训练中 ~step 42/300 · ⚠️ reward 趋降 · ratio fix 确认生效 · 报告 v216**：
 > **P10 训练**：PID 847792 · GPU6 · `stage3_p10_grpo_fixed.py` · ~step 42/300（日志缓冲，最新已刷出=step 30） · ~118.5s/step · ETA ~8.5h · **ratio fix 确认生效**（0.0→0.501→0.200→0.401，非恒=1.0） · **⚠️ reward 趋降**（1.0→0.662→0.600→0.350, exact=0@step30） · watcher PID 853638 自动 eval（3-run, port 30013, McNemar vs P7/P0/P8）。
@@ -85,13 +85,13 @@ WAITING: 0
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | P10 GRPO（fixed frozen ref）训练中 ~step 190/300 · GPU6 · ETA ~3.2h · step 190 部分恢复 reward=0.550 · 振荡模式持续 · P11 VA-SPO 脚本就绪 · 报告 v232 · wake#17000 |
+| PHASE | P10 GRPO（fixed frozen ref）训练中 step 200/300 · GPU6 · ETA ~2.9h · step 200 完全恢复 reward=1.000 · adapter 已保存 · P11 VA-SPO 脚本就绪 · 报告 v233 · wake#17100 |
 | WAITING | 0 |
 | 已完成 | P0-P9 全闭合✅ · 论文 P0-P9 回填+clean compile✅ · token 选择器全 9 臂✅ · P9 80.0% vs P0 NS vs P7 NS✅ · P8 GRPO 70.83% vs P7 p=0.0026 显著负✅ · P7 82.5% 新高✅ · P6 76.67%✅ · WaveView p=0.008✅ · 方法论报告✅ · 评测集 120 题 18 技能✅ |
-| 当前动作 | P10 GRPO 训练 ~step 190/300（GPU6 · PID 847792 · ~105.7s/step · ETA ~3.2h · step 190 部分恢复 reward=0.550 · 振荡持续）· watcher 自动 eval · P11 VA-SPO 脚本就绪 |
+| 当前动作 | P10 GRPO 训练 step 200/300（GPU6 · PID 847792 · ~106.3s/step · ETA ~2.9h · step 200 完全恢复 reward=1.000 · adapter 已保存）· watcher 自动 eval · P11 VA-SPO 脚本就绪 |
 | 下一步 | P10 eval → McNemar vs P7/P0/P8 → 更新论文 · P10 负则启动 P11 VA-SPO · 方案 A/F（待 .75 恢复） |
 | 阻塞 | .75+36.15 不可达=infra |
-| 更新 | **2026-12-11 (wake#17000)**：P10 GRPO 训练中 ~step 190/300 · step 190 部分恢复 reward=0.550 · 振荡持续 · 报告 v232。 |
+| 更新 | **2026-12-12 (wake#17100)**：P10 GRPO 训练 step 200/300 · step 200 完全恢复 reward=1.000 · adapter 已保存 · 报告 v233。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
