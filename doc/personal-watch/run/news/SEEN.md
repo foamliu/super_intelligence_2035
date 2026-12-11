@@ -4991,3 +4991,15 @@
 | 2026-12-10 | 华为小艺输入法安装量突破 1 亿次，成为首款「破亿」鸿蒙应用 | IT之家 | news（第 439 轮 · §5） | https://www.ithome.com/1/040/195.htm |
 | 2026-12-10 | 宇树王兴兴：非常看好太空算力，它能让人类文明真正变成星际文明 | IT之家 | news（第 439 轮 · §6） | https://www.ithome.com/1/040/196.htm |
 | 2026-12-10 | 前 iOS 灵魂设计师 Alan Dye 加入 Meta，提出以用户意图为中心的 Intent OS 纲要 | 爱范儿 | news（第 439 轮 · §6） | https://www.ifanr.com/1700177 |
+| 2026-12-10 | Meta 发布大脑感知解码器：仅凭 fMRI 数据即可还原看到的画面与声音 | IT之家 | news（第 440 轮 · §1） | https://www.ithome.com/1/040/212.htm |
+| 2026-12-10 | 谷歌发布 2 款 Gemini AI 转录模型：可处理 8 小时录音、为每个词加时间戳 | IT之家 | news（第 440 轮 · §1） | https://www.ithome.com/1/040/207.htm |
+| 2026-12-10 | 谷歌 Chrome 升级 Gemini AI skill：支持参考文件、对话式创建与自动应用 | IT之家 | news（第 440 轮 · §1） | https://www.ithome.com/1/040/222.htm |
+| 2026-12-11 | 小鹏 XOS 6.4.0 开启推送，首批双 Orin 车型升级第二代 VLA Lite 蒸馏版 | IT之家 | news（第 440 轮 · §1） | https://www.ithome.com/1/040/236.htm |
+| 2026-12-10 | 谷歌家居 AI 学会记事：记住宠物长相，随时调录像帮寻宠 | IT之家 | news（第 440 轮 · §1） | https://www.ithome.com/1/040/209.htm |
+| 2026-12-11 | 14 年谷歌老兵杰夫·克林格纳离职：AI 发展太快，难以阻止这种疯狂 | IT之家 | news（第 440 轮 · §2） | https://www.ithome.com/1/040/224.htm |
+| 2026-12-11 | 谷歌定下 2029 年目标：推动抗量子安全成安卓手机新标配 | IT之家 | news（第 440 轮 · §3） | https://www.ithome.com/1/040/214.htm |
+| 2026-12-11 | 40℃ 的自来水：日本大阪一公寓楼地下室数据中心废热炙烤其他用户 | IT之家 | news（第 440 轮 · §4） | https://www.ithome.com/1/040/241.htm |
+| 2026-12-11 | OpenAI 砸重金扩充 IPO 筹备团队，相关岗位最高 32.5 万美元基本薪酬 | IT之家 | news（第 440 轮 · §5） | https://www.ithome.com/1/040/211.htm |
+| 2026-12-11 | Meta 计划为视频编辑应用 Edits 推出付费订阅 Edits Plus | IT之家 | news（第 440 轮 · §5） | https://www.ithome.com/1/040/248.htm |
+| 2026-12-11 | 曝三星为 Galaxy AI 付费积分设有效期，买多了用不完恐会清零 | IT之家 | news（第 440 轮 · §5） | https://www.ithome.com/1/040/228.htm |
+| 2026-12-11 | 通用汽车新专利：用自动驾驶协调串联停车，缓解停车难 | IT之家 | news（第 440 轮 · §6） | https://www.ithome.com/1/040/229.htm |
