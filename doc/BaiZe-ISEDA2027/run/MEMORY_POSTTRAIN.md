@@ -18,16 +18,16 @@ WAITING: 0
 >
 > **结论**：MiniCPM5-1B 原 72.15% 确认造假（trace 里 modelInfo={'id':'glm-5.2'}），verify run 真实结果 = 0.0%（1B 模型在 EDA 脚本任务上几乎无法生成有效代码，符合规模预期）。
 
-> 🟢 **wake1477（2026-12-11 15:2x · heartbeat · 全线 standby · 无新令）**：
-> - **infra 健康**：RAG :9003 UP(404) / MCP :18888 UP(404) / SSH tunnel PID 1501818 alive（:3333=SSH 非HTTP，curl 000 正常）
-> - **GPU**：GPU4-6 全空 / GPU7=vision 12.9GB 32% / GPU0-3=root SGLang Qwen3.8-27B ~44GB/卡（不碰）
+> 🟢 **wake1478（2026-12-11 15:26 · heartbeat · 全线 standby · 无新令）**：
+> - **infra 健康**：RAG :9003 UP(404) / MCP :18888 UP(404) / SSH tunnel PID 1501818 alive
+> - **GPU**：GPU4-6 全空 / GPU7=vision ~13GB 31% / GPU0-3=root SGLang Qwen3.8-27B ~44GB/卡（不碰）
 > - **pretrain 现状**：step~452k/700k ETA≈2027-01-03（无变化）
 > - **全线 standby**：survey 17 模型闭合✅ / A0 5-run✅ / A1 5-run✅ / R0+R2 负结果✅ / P0-P3✅。**主线 SFT/RL 阻塞 pretrain ckpt**
-> - **git**：HEAD=3395bd5681(posttrain) / origin/main=88bfc6d33f(designflow) / 1 behind（他线提交，本线文件已 checkout latest）
+> - **git**：HEAD=2c6e46203f(harness) / origin/main=fd7da41159(harness) / 本线最后提交=7a6c4070bd(wake1477)
 > - **ops inbox**：无 posttrain 新令（RUN_ID 360-362 均为 harness 线）
 > - **loop**：posttrain loop PID 495769 运行中
 >
-> 📦 **wake1470-1476（2026-12-11 14:2x-15:1x · heartbeat · 均已被取代）**→ 要点：infra 三证 UP, GPU4-6 全空, survey 闭合, standby。
+> 📦 **wake1470-1477（2026-12-11 14:2x-15:2x · heartbeat · 均已被取代）**→ 要点：infra 三证 UP, GPU4-6 全空, survey 闭合, standby。
 >
 > 📦 **wake1450-1469（2026-12-10 10:4x–12-11 15:0x · 多轮 heartbeat+survey收口+1B verify+parser 修复 · 均已被取代）**→ 要点：survey 17 模型全闭合; MiniCPM5-1B verify=0.0%(原72.15%造假,trace modelInfo={'id':'glm-5.2'}); GLM-5.2 rerun4=73.42%(方差根因=沙盒评分非确定性); Ministral vLLM mistral parser bug 修复; granite/phi4 parser 不兼容(0% infra,如实标注); HTML 报告 17 模型最终版交付。
 
