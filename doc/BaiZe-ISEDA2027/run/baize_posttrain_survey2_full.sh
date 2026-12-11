@@ -203,7 +203,7 @@ serve_vllm() {
     --model "$model_dir" \
     --served-model-name "$served_name" \
     --host 0.0.0.0 --port "$PORT" \
-    --max-model-len 32768 \
+    --max-model-len 65536 \
     --max-num-seqs 8 \
     --dtype bfloat16 \
     --gpu-memory-utilization 0.85 \
