@@ -1222,3 +1222,4 @@ agent_ea4caf66-4836-47fd-b940-7c286fb506ce	wellesc	hfeg0pkn001	945	verification	
 1796364926087_fb2rz					case	EDA-Eval-DesignFlow-NetlistDupModCheckProduce-001	2026-12-11 01:30	
 1796620783243_alnlw	lein	hfeg0plg79	324	verification	case	EDA-Eval-DesignFlow-RefreshSplitProduce-001	2026-12-11 08:16	U#414 refresh.run split into per-scenario refresh_N.run+inc; verification/digital produce-task; 25 assertions; hidden B synthetic 5-branch variant
 1796628525302_ebgew.messages.json	e0017906	hfeg0plg80	236	pnr_signoff	claimed		2026-12-11 13:36	
+1796620530032_sq3pk.messages.json	ethanw	hfeg0plg103	296	verification	claimed		2026-12-11 14:51	
