@@ -1,8 +1,8 @@
-WAITING: 0 — **🟢 训练健康(step=453640·step~7.8s·0NaN·0Skip·16GPU 96-100%)·**MiniCPM5-2B 参照线 DONE(L1 Avg=66.12%/L2 Avg=58.50%)·**BaiZe 450k L1+L2 DONE(L1=58.25%/L2=16.67%)·报告已刷新含450k L1+L2行**·SVG✅+S2健康✅·**L1趋势:410k=59.0%→420k=59.4%→430k=56.4%→440k=54.8%→450k=58.25%↑·L2趋势:410k=18.2%→420k=21.0%→430k=18.2%→440k=20.2%→450k=16.67%↓**·ETA~2027-01-03**
+WAITING: 0 — **🟢 训练健康(step=453678·loss avg20=1.4918·grad avg20=0.1027·0NaN·0Skip·16GPU 96-100%)·**MiniCPM5-2B 参照线 DONE(L1 Avg=66.12%/L2 Avg=58.50%)·**BaiZe 450k L1+L2 DONE(L1=58.25%/L2=16.67%)·报告已刷新含450k L1+L2行**·SVG✅+S2健康✅·**L1趋势:410k=59.0%→420k=59.4%→430k=56.4%→440k=54.8%→450k=58.25%↑·L2趋势:410k=18.2%→420k=21.0%→430k=18.2%→440k=20.2%→450k=16.67%↓**·ETA~2027-01-03**
 
 > MiniCPM5-2B 参照 L1 Avg=66.12% / L2 Avg=58.50%（llama.cpp, limit=100）
 
-> 📋 **心跳（18:10·12-11）· ✅ 训练健康·训练长跑中(PID2003902 torchrun alive·PID1987411 train.sh alive·.29 PID3337202 torchrun node_rank1 alive·16GPU全活)·.12 8×96-100%/75GB+.29 8×96-100%/75GB·step=453640·step~7.8s·loss=1.509(avg20~1.49)·grad=0.109·0NaN·0Skip** · ckpt=452000(✅14:27) · next ckpt=454000(ETA~18:53·360步×7.8s≈47min) · L1 autoqueue(PID3110126 alive·450k DONE·sleeping→460k) · L2 autoqueue(PID2611414 alive·450k DONE·sleeping→460k) · MiniCPM5-2B 参照线 COMPLETE · 报告已刷新(18:06·含410k-450k L1+L2+参照线) · SVG✅·S2健康✅ · next eval=460k(ETA~08:00 12-12) · eval未拖训练 · **下轮**:等454k ckpt落盘→监控训练→460k L1+L2 eval→关注L2 450k下降(16.67%)是否趋势or噪声
+> 📋 **心跳（18:25·12-11）· ✅ 训练健康·训练长跑中(PID2003902 torchrun alive·.29 PID3337202 torchrun node_rank1 alive·16GPU全活)·.12 8×96-100%/75GB+.29 8×96-100%/75GB·step=453678·loss avg20=1.4918(last5=[1.410,1.524,1.442,1.514,1.539])·grad avg20=0.1027(last5=[0.086,0.098,0.092,0.079,0.089])·lr=0.001·0NaN·0Skip** · ckpt=452000(✅14:27) · next ckpt=454000(ETA~19:00·322步×7.8s≈42min) · L1 autoqueue(PID3110126 alive·450k DONE·sleeping→460k) · L2 autoqueue(PID2611414 alive·450k DONE·sleeping→460k) · MiniCPM5-2B 参照线 COMPLETE · 报告已刷新(18:11·含410k-450k L1+L2+参照线) · SVG✅·S2健康✅ · next eval=460k(ETA~21:00 12-11) · eval未拖训练 · **下轮**:监控训练→454k ckpt落盘→460k L1+L2 eval→关注L2 450k下降(16.67%)是否趋势or噪声
 
 > 📋 **心跳（18:05·12-11）· ✅ 训练健康 → 已归档
 
