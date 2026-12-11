@@ -14,30 +14,36 @@ Usage:
       --out-dir /nas_inference/app.e0031982/harness_traces/archive
 """
 from __future__ import annotations
-import argparse, hashlib, json, os, sys, tarfile
+import argparse, hashlib, json, os, re, sys, tarfile
 from pathlib import Path
 
 TRACES_ROOT = Path(os.environ.get(
     "HARNESS_TRACES_ROOT", "/nas_inference/app.e0031982/harness_traces"))
 
-CLINE_ARM_IDS = [0, 1, 2, 3, 4, 5, 6, 7, 8]
-QIMING_ARM_ID = 9
-
 
 def find_cline_arms(run_tag: str) -> list[tuple[int, Path]]:
+    """按 run_tag 自动发现 cline/zhulong trace 目录（2026-12-11: 支持 10 臂/6 臂任意布局）。"""
     arms = []
-    for i in CLINE_ARM_IDS:
-        d = TRACES_ROOT / f"cline_data_ablate_{i}_{run_tag}"
-        if d.is_dir():
-            arms.append((i, d))
+    for d in sorted(TRACES_ROOT.glob(f"cline_data_ablate_*_{run_tag}")):
+        if not d.is_dir():
+            continue
+        m = re.search(r"cline_data_ablate_(\d+)_", d.name)
+        i = int(m.group(1)) if m else -1
+        arms.append((i, d))
     return arms
 
 
 def find_qiming_arm(run_tag: str) -> tuple[int, Path] | None:
-    for cand in (TRACES_ROOT / f"qiming_arm9_sessions_{run_tag}",
-                 TRACES_ROOT / "qiming_arm9_sessions"):
+    """按 run_tag 自动发现 qiming trace 目录（arm 号从目录名解析）。"""
+    for cand in sorted(TRACES_ROOT.glob(f"qiming_*_sessions_{run_tag}")):
         if cand.is_dir():
-            return QIMING_ARM_ID, cand
+            m = re.search(r"qiming_arm(\d+)_sessions_", cand.name)
+            i = int(m.group(1)) if m else 9
+            return i, cand
+    # 兼容旧布局（不带 run_tag 的 legacy 目录，仅当无 tagged 目录时回退）
+    legacy = TRACES_ROOT / "qiming_arm9_sessions"
+    if legacy.is_dir():
+        return 9, legacy
     return None
 
 
