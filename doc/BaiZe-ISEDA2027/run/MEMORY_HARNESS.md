@@ -1,18 +1,27 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
-<!-- HEALTH: 2026-12-12 03:33: wake1541 空闲巡检(无新令，6×500 predict 运行中)。done arm0-5=296/232/500/500/476/296(2300/3000)，ERROR=0、真实429=0。arm2/arm3 已收口(各500)。剩余 arm0/1/4/5 运行中(arm4 476 近收口剩24、arm1 232 最慢)。predict×4(arm0 113812/arm1 280506/arm4 134062/arm5 145970)+gw_proxy×6 存活，CPU≤1%、RSS≤43MB。inbox 最新 RUN_ID 366=posttrain(.17)沙盒链路探测(非 harness 线，跳过)。无待办。WAITING:1。 -->
+<!-- HEALTH: 2026-12-12 03:39: wake1542 空闲巡检(无新令，6×500 predict 运行中)。done arm0-5=299/233/500/500/479/300(2311/3000)，ERROR=0、真实429=0。arm2/3 已收口(各500)。剩余 arm0/1/4/5 运行中(arm4 479 近收口剩21、arm1 233 最慢)。predict×6 存活，CPU/RSS 正常。inbox 最新 RUN_ID 366=posttrain(.17)沙盒链路探测(非 harness 线，跳过)。无待办。WAITING:1。 -->
 <!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 修复前 policy 引擎未加载(轴1)、arm8 误带 policy(轴2)。run3/run1/run2 policy 结论作废已加 INVALID 水印。RCA: reports/report_harness_policy_config_rca_zh.html（B1-B5 VERIFIED；B6 追溯式 PARTIAL） -->
 ```
 PHASE:        Phase 8 · 10臂→6臂 重启评测（run_tag=1211_doubao6x500 · 2026-12-11 用户令）
     已完成:       停 10×500 · 新增 6x500 脚本 · run_tag 加日期前缀 · canary 复验 PASS · 放 6×500 全量 · 12-10/12-11 已交付令归档
-        当前动作:    wake1541 03:33: 空闲巡检(无新令) predict 健康 done=2300/3000 ERROR=0，arm2/arm3 已收口(各500)、arm4 476 近收口(剩24)。
+        当前动作:    wake1542 03:39: 空闲巡检(无新令) predict 健康 done=2311/3000 ERROR=0，arm2/3 已收口(各500)、arm4 479 近收口(剩21)。
         下一步:      巡检 predict 进度；全臂收口后 eval_doubao_6x500.sh + gen_report_6way + archive_traces_by_runtag.py 打包 trace。
         阻塞:         无
     ERROR_COUNT:  0
 ```
 
 > 📦 wake1517~wake1539 心跳原文（23 条空闲巡检，无新令，6×500 predict 运行中）→ ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-12 wake1517~1536 / wake1537~1539」节
+
+## wake1542 03:39 · 空闲巡检（无新令，6×500 predict 运行中）
+
+- 只读复核：inbox 最新 RUN_ID 366 = posttrain(.17) 沙盒链路四跳探测（仅 .17 执行，本线 SKIP）。无新 harness 令。
+- **6×500 predict（1211_doubao6x500）健康运行**：done/500（arm2/3 含 1 汇总 json 各 501）：arm0-5 = **299/233/500/500/479/300**（合计 **2311/3000**）。ERROR=0、真实 429=0。
+  - arm2/3 已收口（各 500）。剩余 4 臂运行中：arm4=479（近收口剩 21）、arm1=233（zhulong none medium 最慢）、arm0=299、arm5=300（qiming）。
+  - predict×6 存活（run_single.py + run_qiming_predict 各进程），CPU/RSS 正常，远离阈值。
+- git：HEAD==origin/main（2a758fdba8 本线已 push）。无本线待提交文件（`m`=swebench submodule 残留、`??`=别线残留，🚫 不碰）。
+- 无待办。WAITING:1（predict 运行中）。
 
 ## wake1541 03:33 · 空闲巡检（无新令，6×500 predict 运行中）
 
