@@ -95,3 +95,41 @@
   check_live（非侵入包装）+ reference 脚本 + ≥2 negative + .75 实跑自验 + Lite sync + forge 回推 ≈
   40min/full-session；本 session 接续时剩 ~12min 预算，强产 = 质量红线风险（🚫 半成品 fix_note per r2426）。
 - **下轮 full-budget session 直接接 Case1**（API 已验、设计已备、reference 模板 = trace build_cell_script.py 语义复刻）。
+
+## 2026-12-11 r2427-bis 实跑探针结论：pyAether L2 readback 遭遇真实 API 阻塞（infra，非能力结论）
+
+> fresh C session r2427-bis 经 eda_flow run_code(host=aether, :8664) 在 .75 跑 3 个递进探针
+> (probe_acib / probe_rb2 / probe_open3)。**纠正上方「5 build API callable + read 路径确认」
+> 的误导**：API 不抛异常 ≠ 功能可用。bench-shardA commit 2777b3b25 写的 check_live 是死代码。
+
+### 探针事实（.75 pyAether v2025.03）
+
+1. dbCreateLib(attachTechLib='reference_pdk') → ok（不抛异常）
+2. dbNewCV + dbCrtRect + dbCheckAndSaveDesign + dbCloseCV → ok（不抛异常），BUT
+3. **dbGetAllCells(lib)** after save+close → **[] 空**（cell 未持久化/未注册）
+4. **dbOpenCV(lib, cell, view, mode='r')** → **None**；**dbOpenCVByType(...'r')** → **None**
+5. **dbCrtInst(cv, point, master=open_src_cv)** → **None**（master=handle 与 lib/cell 命名两式均 None）
+6. **emyDesign.instances / .shapes 属性 → None**（check_live 的 `for inst in cv.instances` 全空）
+   - 正确 API（search_apis 命中）：`emyDesign.instRefs`、`emyBlock.getInsts()`、
+     `emyInstHeader.getInsts()`，**非** `.instances`/`.shapes`
+7. 第 4 次 dbNewCV（同 lib 建 3 src + 1 tgt）→ **None**（资源上限/前序未清理）
+
+### 结论
+
+- bench-shardA 2777b3b25 check_live = 死代码（readback 全 None/空）= 核验员打回 MuxForceSynthScript 同型。
+- case JSON test 字段仍是旧 L1（sha8 2271d536 ≠ disk a1528918）；框架用 test 字段故 L1 评测正常；
+  negative_selftest 测 L1 逻辑 OVERALL_RC=0 PASS。⚠️ 若并发把 disk check.py 同步进 test → case 立即坏。
+- **concurrent bench-shardC 正以 recording-mock L1 + L2.live API-existence probe 路径重写**
+  AetherCellInstPatternBuild check.py（工作树 uncommitted @06:58），可避开 readback 问题。
+
+### 下轮解阻塞三路径（均需 .75 迭代，超单轮 40min 预算）
+
+1. **cell 持久化**：试 dbSaveCell / dbOpenLib(mode='w') 前置 / lib.defs 注册 / attachTechLib 换 TECHLIB
+2. **instance 创建**：dbCrtInst 返 None 根因（master 未持久化？需 reference_pdk 真实 cell 作 master？）
+3. **readback 正确 API**：emyDesign.instRefs / emyBlock.getInsts() 替 .instances；shape 查询需另搜
+
+### 本轮处置（铁律守）
+
+🚫 不推 forge fix_note（无可用修复）· 🚫 不改 case 文件（concurrent in-flight）·
+infra 降级（铁律2，🚫 非能力结论）· P0 shard==C=1（AetherCellInstPatternBuild 仍 fixing，
+AutoViaPFAudit 已被 concurrent 回推清出）。
