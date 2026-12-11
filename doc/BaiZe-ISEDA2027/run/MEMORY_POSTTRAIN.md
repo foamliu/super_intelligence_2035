@@ -5,18 +5,16 @@
 
 WAITING: 0
 
-> 🟢 **wake1485（2026-12-11 16:30 · heartbeat · 全线 standby · 无新令）**：
+> 🟢 **wake1486（2026-12-11 16:20 · heartbeat · 全线 standby · 无新令）**：
 > - **infra 健康**：RAG :9003 UP(404) / MCP :18888 UP(404)
 > - **GPU**：GPU0-3=root SGLang ~44GB/卡 / GPU4-6 全空 / GPU7=vision(~5GB)
-> - **pretrain 现状**：step~452690/700k ETA≈2027-01-03（data heartbeat healthy）
+> - **pretrain 现状**：step~452690/700k ETA≈2027-01-03
 > - **全线 standby**：survey 17 模型闭合✅ / A0 5-run✅ / A1 5-run✅ / R0+R2 负结果✅ / P0-P3✅。**主线 SFT/RL 阻塞 pretrain ckpt**
-> - **git**：origin/main=1164c518cd(zhulong wake#2600) / 本线最后提交=0f2f188fb3(wake1483)
+> - **git**：origin/main=1f2ae5d169(merge) / 本线最后提交=877b05b06a(wake1485)
 > - **ops inbox**：无 posttrain 新令（RUN_ID 360-362 均为 harness 线）
 > - **loop**：posttrain loop PID 495769 运行中
 
-> 📦 **wake1480-1484（2026-12-11 15:46-16:1x · heartbeat · 均已被取代）**→ 要点：infra UP, GPU4-6 全空, survey 闭合, standby。
-
-> 📦 **wake1480-1483（2026-12-11 15:46-16:2x · heartbeat · 均已被取代）**→ 要点：infra UP, GPU4-6 全空, survey 闭合, standby。
+> 📦 **wake1480-1485（2026-12-11 15:46-16:1x · heartbeat · 均已被取代）**→ 要点：infra UP, GPU4-6 全空, survey 闭合, standby。
 
 > 🔴🔴🔴 **用户令 · 2026-12-11 13:3x（紧急干预：停止 granite parser 循环 → 先跑 1B autoscore）— ✅ 已完成**
 >
@@ -117,7 +115,7 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake1484。**🟢 standby · survey 闭合 · GPU4-6 全释放 · 等 pretrain ckpt**。**完整 survey 结果**：GLM-5.2(cloud)=73.42% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(infra) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain step≈452581/700k ETA≈2027-01-03。
+- PHASE: posttrain-wake1486。**🟢 standby · survey 闭合 · GPU4-6 全释放 · 等 pretrain ckpt**。**完整 survey 结果**：GLM-5.2(cloud)=73.42% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(infra) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain step≈452581/700k ETA≈2027-01-03。
   - 已完成: P0-P3预备✅;R1-R211✅;A0 5-run✅;A1 5-run✅;**survey 17模型全部闭合✅**;GLM-5.2 4-run✅;**HTML 报告更新至 17 模型最终版✅**。
   - 下一步: **主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-03**。
   - GPU 现状: GPU0-3=root SGLang / GPU4=空(已释放) / GPU5=空 / GPU6=空 / GPU7=vision(13GB)。
