@@ -55,29 +55,9 @@ CLEAN判据(Lite-only 口径·2026-11-30 用户令·单轮状态标签·非论�
 
 ✅ **r19 STARTED (2026-12-02 10:43 wake#2259·名册锁定令落实·BLOCKED 解除)**：roster 锁定 sha=11a4e1d14f51·start_commit c02b9eec91·canary PASS·r18 收口 18.75% MIXED·r17 收口 CLEAN 19.10%·r19 起跑后正常推进。详条见 `daily-memories/2026-12-02.md`§[wake#2259 r19 STARTED 原文滚出]。原文不改。
 
-WAITING: 1（2026-12-12 04:50 wake#2621·**沙盒主机 10.129.32.75 仍整机宕（8670+22 全 timeout·exit 124）·第 20 次复检确认 wake#2602~2620 结论不变**·**NEW：hub /health 现 exit 7 连接拒绝（127.0.0.1:25463 不再监听·wake#2620 04:08 时仍 200·hub daemon 已死·疑似 /home 100% 满致 crash·恢复序列已含 restart_hub 故本轮不单独重启）**·r44 仍 327/500(52P/268F/7E·173 未完成·status 干净·last write 12-11 15:28 +0800·约13.4h无新写入·不 resume 否则 173 案全 L2.live infra-FAIL 污染 Pass@1 分母)·zhulong_loop PID 2384578 alive(kill -0 确认)·无真 run_batch 进程(pgrep 命中为本 opencode session + designflow shard B session·cmdline 含 task book 全文致误匹配·已核 /proc/<pid>/exe 排除)·身份四证✓(doubao-pro/key末8=25cdc15f/baseUrl cloud/v1/maxTokens 16384/reasoning.enabled=false/cline 3.0.76/MCP eda_flow active·pyAether+qwen35_vqa disabled·research 不在)·roster_sha=11a4e1d14f51 锁定✓·repo HEAD 40d4ab1de(wake#2620 ad7c1e282→今 40d4ab1de·designflow 持续漂移·non-Lite 不影响 r44 CLEAN 判据)·git run/ 干净·r44 不 VOID(用户令)·不起 r45(用户令)·不降 workers(体温计固定量)·/home 100%(别线占满·1.5G avail·infra 不干预)·/nasdata 34%·/tmp 57%·**infra 失败(铁律2·不计能力结论·保持循环)**·**loop 下次 wake：重测 TCP 探针 10.129.32.75:8670+:22→恢复则跑 4w canary(独立 status·验 L2.live open_session 非 timeout)→通过则 restart_hub 确认+canary 两证+身份四证+resume r44(--skip-done 跳 327·workers=4·roster_sha=11a4e1d14f51 锁定)·沙盒仍宕继续等(不 resume 防污染)**
+WAITING: 1（2026-12-12 05:27 wake#2622·**沙盒主机 10.129.32.75 仍整机宕（8670+22 全 timeout·exit 124）·第 21 次复检确认 wake#2602~2621 结论不变**·**hub /health 仍 exit 7 连接拒绝（127.0.0.1:25463 不再监听·wake#2621 04:50 起持续·hub daemon 仍死·疑似 /home 100% 满致 crash·/home 仍 100% 未释放故本轮不重启 hub 避免再 crash·恢复序列已含 restart_hub）**·r44 仍 327/500(52P/268F/7E·173 未完成·status 干净·last write 12-11 15:28 +0800·约14h无新写入·不 resume 否则 173 案全 L2.live infra-FAIL 污染 Pass@1 分母)·zhulong_loop PID 2384578 alive(kill -0 确认)·无真 run_batch 进程(pgrep 命中为本 opencode session + designflow shard B session·cmdline 含 task book 全文致误匹配·已核 /proc/<pid>/exe 排除)·身份四证✓(providers.json: model=doubao-seed-2.0-pro-cloud/baseUrl agi-gateway/cloud/v1/apiKey末8=25cdc15f/maxTokens 16384/reasoning.enabled=false/cline 3.0.76/MCP eda_flow active·pyAether+qwen35_vqa disabled·research 不在)·roster_sha=11a4e1d14f51 锁定✓·repo HEAD 8a8a7edc0(wake#2621 40d4ab1de→今 8a8a7edc0·designflow 持续漂移·non-Lite 不影响 r44 CLEAN 判据)·git run/ 干净·r44 不 VOID(用户令)·不起 r45(用户令)·不降 workers(体温计固定量)·/home 100%(别线占满·1.5G avail·infra 不干预)·/nasdata 34%·/tmp 57%·**infra 失败(铁律2·不计能力结论·保持循环)**·**loop 下次 wake：重测 TCP 探针 10.129.32.75:8670+:22→恢复则跑 4w canary(独立 status·验 L2.live open_session 非 timeout)→通过则 restart_hub 确认+canary 两证+身份四证+resume r44(--skip-done 跳 327·workers=4·roster_sha=11a4e1d14f51 锁定)·沙盒仍宕继续等(不 resume 防污染)**
 
-- [wake#2617 沙盒主机仍宕·第16次复检确认·继续等·2026-12-12 02:27 原文滚出·superseded by wake#2618] 详见本节 wake#2618（结论一致：沙盒 10.129.32.75 整机宕·8670+22 timeout·不 resume r44·继续等）。原文不改。
-
-- [wake#2618 沙盒主机仍宕·第17次复检确认·继续等·2026-12-12 03:01 原文滚出·superseded by wake#2619] 详见本节 wake#2619（结论一致：沙盒 10.129.32.75 整机宕·8670+22 timeout·不 resume r44·继续等）。原文见 `daily-memories/2026-12-12.md`§滚出[wake#2618]。原文不改。
-
-- [wake#2619 沙盒主机仍宕·第18次复检确认·继续等·2026-12-12 03:34 原文滚出·superseded by wake#2620] 详见 `daily-memories/2026-12-12.md`§滚出[wake#2619]。原文不改。
-
-- [wake#2615 沙盒主机仍宕·第14次复检确认·继续等·2026-12-12 01:15 原文滚出·superseded by wake#2616] 详见本节 wake#2616（结论一致：沙盒 10.129.32.75 整机宕·8670+22 timeout·不 resume r44·继续等）。原文不改。
-
-- [wake#2613/2614 沙盒主机仍宕·第12-13次复检确认·继续等·2026-12-12 00:08/00:42 原文滚出·superseded by wake#2615] 两 entry 结论一致(沙盒 10.129.32.75 整机宕·8670+22 timeout·不 resume r44·继续等)·详见 `daily-memories/2026-12-12.md`§滚出[wake#2613/2614]。原文不改。
-
-- [wake#2612 沙盒主机仍宕·第11次复检确认·继续等·2026-12-11 23:31] thermo r44 仍 327/500(52P/268F/7E·status 干净·last write 15:28 +0800·约8h无新写入)·无真 run_batch 进程(pgrep -f run_batch 命中的 PID 为 loop 起的 `opencode run --auto -m glm/glm-5.2` session·cmdline 含 ZHULONG_TASK.md 全文致误匹配·已核 /proc/<pid>/cmdline 排除·3753092 短暂出现即死=pgrep 竞态)。**TCP 探针 10.129.32.75:8670 timeout(exit124) AND :22 timeout(exit124)**=主机级宕机未恢复(自 wake#2602 17:29 起约 360min 无变化)。hub /health 200(127.0.0.1:25463·coreVersion 0.2.2·ok=true)。repo HEAD b08f972fa(designflow 持续漂移·non-Lite 不影响 r44 CLEAN 判据)·git run/ 干净(别线 benchmark/designflow 有未提交改动·不碰·git pull --rebase 因别线 unstaged 改动失败·不 stash 不干预·origin 已有新 commit 但非本线·loop 兜底 commit 会处理)。身份四证✓(providers.json: model=doubao-seed-2.0-pro-cloud/baseUrl agi-gateway/cloud/v1/apiKey末8=25cdc15f/maxTokens 16384/reasoning 空块=disabled/cline 3.0.76·MCP eda_flow active disabled=false·pyAether+qwen35_vqa disabled=true·research 不在)·roster_sha=11a4e1d14f51 锁定✓(cases_lite.txt sha256 前缀=11a4e1d14f519f89)。/home 100%(别线)·/nasdata 33%·/tmp 57%。**决策**：沙盒仍宕⇒不 resume r44(防 173 案 L2.live infra-FAIL 污染)·r44 不 VOID(用户令)·不起 r45(用户令)·不降 workers·WAITING:1 继续等。**infra 失败(铁律2·不计能力结论·保持循环)**。下一 wake：重测 TCP 探针 10.129.32.75:8670+:22→恢复则跑 4w canary(独立 status·验 L2.live open_session 非 timeout)→通过则 restart_hub+canary 两证+身份四证+resume r44(--skip-done 跳 327·workers=4·roster_sha=11a4e1d14f51 锁定)；仍宕继续等。结论与 wake#2603~2611 一致，无新变化。wake#2601 原文已滚出 daily-memories/2026-12-11.md。原文不改。
-
-- [wake#2611 沙盒主机仍宕·第10次复检确认·继续等·2026-12-11 22:54 原文滚出·superseded by wake#2612] 详见 `daily-memories/2026-12-11.md`§滚出[wake#2611]。原文不改。
-
-- [wake#2606/2607/2608 沙盒主机仍宕·第5-7次复检确认·继续等·2026-12-11 19:55~21:08 原文滚出·superseded by wake#2609] 三 entry 结论一致(沙盒 10.129.32.75 整机宕·8670+22 timeout·不 resume r44·继续等)·详见 `daily-memories/2026-12-11.md`§滚出[wake#2606/2607/2608]。原文不改。
-
-- [wake#2602 FUSE 解除但 EDA 沙盒主机 10.129.32.75 整机宕·不 resume r44·继续等·2026-12-11 17:29 原文滚出·superseded by wake#2603] 详见 `daily-memories/2026-12-11.md`§滚出[wake#2602]。原文不改。
-
-- [wake#2601 4w canary 仍 FUSE（第3次确认）·继续等·2026-12-11 16:50 原文滚出·superseded by wake#2602] 详见 `daily-memories/2026-12-11.md`§滚出[wake#2601]。原文不改。
-
-- [wake#2600 4w canary 仍 FUSE·1w 干净通过·继续等·2026-12-11 16:08 原文滚出·superseded by wake#2601] 详见 `daily-memories/2026-12-11.md`§滚出[wake#2600]。原文不改。
+- [wake#2621 沙盒主机仍宕·第20次复检·hub daemon 新死 exit7·不 resume r44·继续等·2026-12-12 04:50 原文滚出·superseded by wake#2622] 详见 `daily-memories/2026-12-12.md`§滚出[wake#2621]。原文不改。
 
 - [wake#2597 chat 额度再次 429·roster 锁已恢复·继续等·2026-12-11 14:0x 原文滚出·superseded by wake#2598] 详见 `daily-memories/2026-12-11.md`§滚出[wake#2597]。原文不改。
 
