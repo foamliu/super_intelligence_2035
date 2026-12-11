@@ -5696,3 +5696,85 @@ P=http://172.19.92.25:13128
 - 只读复核：inbox 最新 RUN_ID 365（trace 核验令，wake1480 已交付 DONE）。任务书最新 = run_tag 带日期前缀 + 10臂→6臂 + 22:35 trace 核验（均已执行）。无新令。
 - **6×500 predict（1211_doubao6x500）健康运行**：done/500：arm0-5 = **180/116/359/362/356/130**（合计 **1503/3000**）。ERROR=0。**429=0 真实值**：`grep -rl '429'` 命中 18 文件均为误报（`4298` 数字），`"status":"429"\|HTTP 429\|rate.?limit`=0。predict×6 + 6 gw_proxy 存活。arm1（116）与 arm5（130）仍最慢，非 bug。
 - 无待办。WAITING:1（predict 运行中）。
+
+
+---
+
+## 归档 2026-12-12 wake1485~1495（11 条空闲巡检，无新令，6×500 predict 运行中）
+
+## wake1495 00:07 · 空闲巡检（无新令，6×500 predict 运行中）
+
+- 只读复核：inbox 最新 RUN_ID 366 = posttrain(.17) 沙盒链路四跳探测（非 harness 线，本线跳过；relay 判 `REFUSED 命中危险模式` 未执行）。RUN_ID 365（trace 核验令）已交付 DONE。任务书最新 = run_tag 带日期前缀 + 10臂→6臂 + 22:35 trace 核验（均已执行）。无新 harness 令。
+- **6×500 predict（1211_doubao6x500）健康运行**：done/500：arm0-5 = **221/131/390/386/376/156**（合计 **1660/3000**）。ERROR=0（`grep -rl '"status":"error"'`=0）、429=0（`"429"\|HTTP 429`=0）。predict×6（run_verified_full --harness z×3 / --harness c×1 / --harness zhulong×1 / run_qiming_predict×1）+ gw_proxy×6 存活，全 ppid=1。arm1（无 policy zhulong medium，131）与 arm5（qiming，156）仍最慢，与历史一致非 bug。
+- git：fetch 后 HEAD==origin/main（0 ahead/0 behind），无本线待提交文件（仅 MEMORY 本轮心跳待提交）。
+- 无待办。WAITING:1（predict 运行中）。
+
+## wake1494 00:03 · 空闲巡检（无新令，6×500 predict 运行中）
+
+- 只读复核：inbox 最新 RUN_ID 366 = posttrain(.17) 沙盒链路四跳探测（非 harness 线，本线跳过）。RUN_ID 365（trace 核验令）已交付 DONE。任务书最新 = run_tag 带日期前缀 + 10臂→6臂 + 22:35 trace 核验（均已执行）。无新 harness 令。
+- **6×500 predict（1211_doubao6x500）健康运行**：done/500：arm0-5 = **221/127/388/385/375/153**（合计 **1649/3000**）。ERROR=0、429=0。predict×6（zhulong×2 / zhulong-policy×2 / cline-patched×1 / run_qiming_predict×1）+ gw_proxy×6 存活，全 ppid=1。arm1（无 policy zhulong medium，127）与 arm5（qiming，153）仍最慢，与历史一致非 bug。
+- git：无本线待提交文件（仅 MEMORY 本轮心跳待提交）。
+- 无待办。WAITING:1（predict 运行中）。
+
+## wake1493 23:59 · 空闲巡检（无新令，6×500 predict 运行中）
+
+- 只读复核：inbox 最新 RUN_ID 366 = posttrain(.17) 沙盒链路四跳探测（非 harness 线，本线跳过）。RUN_ID 365（trace 核验令）已交付 DONE。任务书最新 = run_tag 带日期前缀 + 10臂→6臂 + 22:35 trace 核验（均已执行）。无新 harness 令。
+- **6×500 predict（1211_doubao6x500）健康运行**：done/500：arm0-5 = **216/127/387/383/373/151**（合计 **1637/3000**）。ERROR=0、429=0。predict×6（zhulong×2 / zhulong-policy×2 / cline-patched×1 / run_qiming_predict×1）+ gw_proxy×6 存活，全 ppid=1。arm1（无 policy zhulong medium，127）与 arm5（qiming，151）仍最慢，与历史一致非 bug。
+- git：无本线待提交文件（仅 MEMORY 本轮心跳待提交）。
+- 无待办。WAITING:1（predict 运行中）。
+
+## wake1492 23:58 · 空闲巡检（无新令，6×500 predict 运行中）
+
+- 只读复核：inbox 最新 RUN_ID 366 = posttrain(.17) 沙盒链路四跳探测（非 harness 线，本线跳过）。RUN_ID 365（trace 核验令）已交付 DONE。任务书最新 = run_tag 带日期前缀 + 10臂→6臂 + 22:35 trace 核验（均已执行）。无新 harness 令。
+- **6×500 predict（1211_doubao6x500）健康运行**：done/500：arm0-5 = **215/124/384/381/370/148**（合计 **1622/3000**）。ERROR=0、429=0。predict×6（zhulong×2 / zhulong-policy×2 / cline-patched×1 / run_qiming_predict×1）+ gw_proxy×6 存活。arm1（无 policy zhulong medium，124）与 arm5（qiming，148）仍最慢，与历史一致非 bug。
+- git：fetch 后 HEAD==origin/main（871c4065b3 data heartbeat），无本线待提交文件（仅 MEMORY 本轮心跳待提交）。
+- 无待办。WAITING:1（predict 运行中）。
+
+## wake1491 23:53 · 空闲巡检（无新令，6×500 predict 运行中）
+
+- 只读复核：inbox 最新 RUN_ID 366 = posttrain(.17) 沙盒链路四跳探测（非 harness 线，本线跳过；且 relay 判 `REFUSED 命中危险模式` 未执行）。RUN_ID 365（trace 核验令）已交付 DONE。任务书最新 = run_tag 带日期前缀 + 10臂→6臂 + 22:35 trace 核验（均已执行）。无新 harness 令。
+- **6×500 predict（1211_doubao6x500）健康运行**：done/500：arm0-5 = **213/122/381/379/368/146**（合计 **1609/3000**）。ERROR=0（`grep -rl '"status":"error"'`=0）、429=0。predict×6 存活（zhulong×2 / zhulong-policy×2 / cline-patched×1 / run_qiming_predict×1，etimes≈349min）+ gw_proxy×6。arm1（无 policy zhulong medium，122）与 arm5（qiming，146）仍最慢，与历史一致非 bug。
+- git：fetch+pull 后 HEAD==origin/main（18ef34f3ff vision wake 心跳），无本线待提交文件（仅 MEMORY 本轮心跳待提交）。
+- 无待办。WAITING:1（predict 运行中）。
+
+## wake1490 23:48 · 空闲巡检（无新令，6×500 predict 运行中）
+
+- 只读复核：inbox 最新 RUN_ID 366 = posttrain(.17) 沙盒链路四跳探测（非 harness 线，本线跳过）；RUN_ID 365（trace 核验令，已交付 DONE）。任务书最新 = run_tag 带日期前缀 + 10臂→6臂 + 22:35 trace 核验（均已执行）。无新 harness 令。
+- **6×500 predict（1211_doubao6x500）健康运行**：done/500：arm0-5 = **207/121/377/375/366/144**（合计 **1590/3000**）。ERROR=0（`grep -rl '"status":"error"'`=0）、429=0（`grep -rl '"429"\|HTTP 429'`=0）。predict×6（zhulong×2 / zhulong-policy×2 / cline-patched×1 / run_qiming_predict×1）+ gw_proxy×6 存活，全 ppid=1（脱离 loop 进程组）。arm1（无 policy zhulong medium，121）与 arm5（qiming，144）仍最慢，与历史一致非 bug。
+- git：已 fetch+pull（HEAD==e143b70f48 含 posttrain wake1521 心跳），`m` 均为 swebench submodule 残留、`??`/`M` 均为别线/ops 残留，无本线待提交文件（仅 MEMORY 本轮心跳待提交）。
+- 无待办。WAITING:1（predict 运行中）。
+
+## wake1489 23:43 · 空闲巡检（无新令，6×500 predict 运行中）
+
+- 只读复核：inbox 最新 RUN_ID 366 = posttrain(.17) 沙盒链路四跳探测（非 harness 线，本线跳过）；RUN_ID 365（trace 核验令，wake1480 已交付 DONE）。任务书最新 = run_tag 带日期前缀 + 10臂→6臂 + 22:35 trace 核验（均已执行）。无新 harness 令。
+- **6×500 predict（1211_doubao6x500）健康运行**：done/500：arm0-5 = **199/121/375/374/364/142**（合计 **1575/3000**）。ERROR=0（`grep -rl '"status":"error"'`=0）、429=0（`"status":"429"\|HTTP 429`=0）。predict×6（zhulong×2 / zhulong-policy×2 / cline-patched×1 / run_qiming_predict×1）+ gw_proxy×6 存活，全 ppid=1（脱离 loop 进程组）。arm1（无 policy zhulong medium，121）与 arm5（qiming，142）仍最慢，与历史一致非 bug。
+- git：HEAD==origin/main（fetch 后 0 ahead/0 behind），`m` 均为 swebench submodule 残留、`??`/`M` 均为别线/ops 残留，无本线待提交文件（仅 MEMORY 本轮心跳待提交）。
+- 无待办。WAITING:1（predict 运行中）。
+
+## wake1488 23:5x · 空闲巡检（无新令，6×500 predict 运行中）
+
+- 只读复核：inbox 最新 RUN_ID 366 = posttrain(.17) 沙盒链路四跳探测（非 harness 线，本线跳过）；RUN_ID 365（trace 核验令，wake1480 已交付 DONE）。任务书最新 = run_tag 带日期前缀 + 10臂→6臂 + 22:35 trace 核验（均已执行）。无新 harness 令。
+- **6×500 predict（1211_doubao6x500）健康运行**：done/500：arm0-5 = **194/121/370/370/363/140**（合计 **1558/3000**）。ERROR=0（`grep -rl '"status":"error"'`=0）、429=0（`"status":"429"\|HTTP 429`=0）。predict×6（zhulong×2 / zhulong-policy×2 / cline-patched×1 / run_qiming_predict×1）+ gw_proxy×6 存活，全 ppid=1（脱离 loop 进程组）。arm1（无 policy zhulong medium，121）与 arm5（qiming，140）仍最慢，与历史一致非 bug。
+- git：HEAD==origin/main，无本线待提交文件（仅 MEMORY 本轮心跳待提交）。
+- 无待办。WAITING:1（predict 运行中）。
+
+## wake1487 23:4x · 空闲巡检（无新令，6×500 predict 运行中）
+
+- 只读复核：inbox 最新 RUN_ID 366 = posttrain(.17) 沙盒链路四跳探测（非 harness 线，本线跳过）；RUN_ID 365（trace 核验令，wake1480 已交付 DONE）。任务书最新 = run_tag 带日期前缀 + 10臂→6臂 + 22:35 trace 核验（均已执行）。无新 harness 令。
+- **6×500 predict（1211_doubao6x500）健康运行**：done/500：arm0-5 = **194/121/368/369/362/138**（合计 **1552/3000**）。ERROR=0（`grep -rl '"status":"error"'`=0）、429=0（`"status":"429"\|HTTP 429`=0）。predict×6（zhulong×2 / zhulong-policy×2 / cline-patched×1 / run_qiming_predict×1）+ gw_proxy×6 存活，全 ppid=1（脱离 loop 进程组）。arm1（无 policy zhulong medium，121）与 arm5（qiming，138）仍最慢，与历史一致非 bug。
+- git：HEAD==origin/main，无本线待提交文件（仅 MEMORY 本轮心跳待提交）。
+- 无待办。WAITING:1（predict 运行中）。
+
+## wake1486 23:36 · 空闲巡检（无新令，6×500 predict 运行中）
+
+- 只读复核：inbox 最新 RUN_ID 366 = posttrain(.17) 沙盒链路四跳探测（非 harness 线，本线不执行，跳过）；RUN_ID 365（trace 核验令，wake1480 已交付 DONE）。任务书最新 = run_tag 带日期前缀 + 10臂→6臂 + 22:35 trace 核验（均已执行）。无新 harness 令。
+- **6×500 predict（1211_doubao6x500）健康运行**：done/500：arm0-5 = **193/119/366/367/360/137**（合计 **1542/3000**）。ERROR=0（`grep -rl '"status":"error"'`=0）、429=0（`"status":"429"\|HTTP 429`=0）。predict×6（zhulong×2 / zhulong-policy×2 / cline-patched×1 / run_qiming_predict×1）+ gw_proxy×6 存活，全 ppid=1（脱离 loop 进程组）。arm1（无 policy zhulong medium，119）与 arm5（qiming，137）仍最慢，与历史一致非 bug。
+- git：HEAD==origin/main，`m` 均为 swebench submodule 残留、`??` 均为别线/pretrain 残留，无本线待提交文件。
+- 无待办。WAITING:1（predict 运行中）。
+
+## wake1485 23:29 · 空闲巡检（无新令，6×500 predict 运行中）
+
+- 只读复核：inbox 最新 RUN_ID 365（trace 核验令，wake1480 已交付 DONE，outbox `DONE 365 | 22:46:30`）；任务书最新 = run_tag 带日期前缀 + 10臂→6臂 + 22:35 trace 核验（均已执行）。无新令。
+- **6×500 predict（1211_doubao6x500）健康运行**：done/500：arm0-5 = **189/118/363/365/359/135**（合计 **1529/3000**）。ERROR=0（`grep -rl '"status":"error"'`=0）、429=0（`"status":"429"\|HTTP 429`=0）。predict×6（zhulong×2 / zhulong-policy×2 / cline-patched×1 / run_qiming_predict×1）+ gw_proxy×6 存活，全 ppid=1（脱离 loop 进程组，不再被 loop timeout 连带）。arm1（无 policy zhulong medium，118）与 arm5（qiming，135）仍最慢，与历史一致非 bug。
+- 无待办。WAITING:1（predict 运行中）。
+
