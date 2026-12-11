@@ -12944,3 +12944,48 @@
 | 与我们工作的关系 | **designflow（主 · NoC/互连架构评估题）/ harness（次 · 网络拓扑/路由/面积开销口径）/ data（次 · 片上网络与存储层次样本）/ zhulong（次 · EDA 评测轴）**。<b>动作</b>：① NoC 题须固定**拓扑（mesh/torus/…）、路由算法、流控、分组/微片宽度、面积模型**；② 判分至少报「时延 + 吞吐 + 面积/功耗」，并区分**网络 vs ad-hoc 布线**两种基线；③ 与 McPAT(#762 架构功耗)、3-D ICs(#784 垂直集成) 合成「NoC → 功耗-面积-时序」链。 |
 | 首次收录 | **2026-12-11**（r394 · 06:0x） |
 | 核验状态 | OpenAlex **`200`**（3,416）+ Crossref **`200`**（2,029；pp.684–689）+ DOI `10.1145/378239.379048`；⚠️ Semantic Scholar 该 DOI 返回 **`404`**（DOI 未收录/不匹配）⇒ **S2 未查**，只用 OpenAlex + Crossref 双源（如实标注）；无 arXiv；PDF 因 ACM 付费墙**未取**（贡献据 OpenAlex `abstract_inverted_index` 摘要 + 领域公认表述，未逐字核原文）；条目级查重 0 命中（378239.379048 0 / "Route packets" 0 / NoC 0）。 |
+
+## 786. A Switch-Level Model and Simulator for MOS Digital Systems（MOS 开关级仿真 · 节点 0/1/X + 晶体管开关模型）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | A Switch-Level Model and Simulator for MOS Digital Systems |
+| 作者（前 3） | Randal E. Bryant（**独著**；机构 **Carnegie Mellon University**〔论文时〕） |
+| 年份 | **1984**（IEEE Transactions on Computers, vol. C-33, no. 2, pp.160–177） |
+| 会议 / 期刊 | **IEEE Transactions on Computers**（Crossref vol C-33 iss 2 pages 160–177） |
+| 被引数 | **406**（OpenAlex `10.1109/tc.1984.1676408`，查询日 **2026-12-11**；Semantic Scholar 406 / Crossref 282；<500 按**开创范式 / 方法论常青**收） |
+| arXiv / DOI | 无 arXiv（1984 年）｜DOI <https://doi.org/10.1109/tc.1984.1676408> |
+| 一句话贡献 | 把 MOS 电路抽象为**节点 + 晶体管开关**的网络：节点状态取 **0 / 1 / X**（invalid/uninitialized），晶体管状态取 **open / closed / indeterminate**；可准确建模 **ratioed / complementary / precharged 逻辑、动态与静态存储、双向 pass transistor、总线、charge sharing、sneak path** —— 是 **switch-level（开关级）仿真**的奠基论文。 |
+| 与我们工作的关系 | **designflow（主 · 门/开关级功能仿真与等价判分）/ harness（次 · 仿真语义与观测口径）/ zhulong（次 · EDA 评测轴）**。<b>动作</b>：① 仿真题须固定**节点状态语义（0/1/X）、晶体管 strength/indeterminate、初始 uninitialized 处理**；② 区分 **ratioed vs 全 CMOS**，并显式覆盖 **charge sharing / sneak path** 等会传播 X 的场景；③ 判分优先「行为等价 + 可复现激励」而非单点波形。 |
+| 首次收录 | **2026-12-11**（r395 · 09:0x） |
+| 核验状态 | OpenAlex **`200`**（406）+ Semantic Scholar **`200`**（406）+ Crossref **`200`**（282；C-33(2):160–177）+ DOI `10.1109/tc.1984.1676408`；无 arXiv；PDF 因 IEEE 付费墙**未取**（贡献据 OpenAlex `abstract_inverted_index` 摘要 + 领域公认表述，未逐字核原文）；条目级查重 0 命中（tc.1984.1676408 0 / "Switch-Level Model" 0 / "switch-level" 0）。 |
+
+## 787. VLSI Process Modeling—SUPREM III（工艺仿真 · 多层结构 + 扩散/氧化/离子注入模型）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | VLSI Process modeling—SUPREM III |
+| 作者（前 3） | C. P. Ho · J. D. Plummer · S. E. Hansen（共 **4** 位，另 R. W. Dutton；机构 **Stanford University**〔论文时〕） |
+| 年份 | **1983**（IEEE Transactions on Electron Devices 30(11):1438–1453） |
+| 会议 / 期刊 | **IEEE Transactions on Electron Devices**（vol. 30, no. 11；Crossref 页码 1438–1453） |
+| 被引数 | **250**（OpenAlex `10.1109/t-ed.1983.21322`，查询日 **2026-12-11**；Semantic Scholar 211 / Crossref 176；<500 按**本领域权威**收） |
+| arXiv / DOI | 无 arXiv（1983 年）｜DOI <https://doi.org/10.1109/t-ed.1983.21322> |
+| 一句话贡献 | SUPREM II 的显著增强版**工艺仿真器**：首次支持**多层结构（最多五层材料）**，并升级**扩散 / 氧化 / 离子注入**等 VLSI 级过程模型，用于 VLSI 器件设计中的工艺优化 —— 是 **TCAD 工艺仿真（process simulation）**的标志性工具论文。 |
+| 与我们工作的关系 | **data（主 · 工艺/器件样本与过程参数）/ designflow（次 · 工艺感知题与真值）/ harness（次 · 口径）**。<b>动作</b>：① 过程仿真题须固定**层数/材料栈、掺杂剖面、温度-时间曲线、注入剂量/能量**，否则结果不可比；② 工艺-器件耦合题区分「**过程仿真（SUPREM）** vs **器件仿真（MINIMOS #776）**」两段，禁止混成一个黑盒；③ 与 MINIMOS(#776) / EUV 光源(#788) 合成「工艺 → 器件 → 光刻」链。 |
+| 首次收录 | **2026-12-11**（r395 · 09:0x） |
+| 核验状态 | OpenAlex **`200`**（250）+ Semantic Scholar **`200`**（211）+ Crossref **`200`**（176；30(11):1438–1453）+ DOI `10.1109/t-ed.1983.21322`；无 arXiv；PDF 因 IEEE 付费墙**未取**（贡献据 OpenAlex `abstract_inverted_index` 摘要 + 领域公认表述，未逐字核原文）；条目级查重 0 命中（t-ed.1983.21322 0 / "SUPREM" 0 / "process simulation" 0）。 |
+
+## 788. Light Sources for High-Volume Manufacturing EUV Lithography（EUV 光刻 · LPP 光源与功率 scaling）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Light sources for high-volume manufacturing EUV lithography: technology, performance, and power scaling |
+| 作者（前 3） | Igor V. Fomenkov · David C. Brandt · Alex I. Ershov（共 **21** 位；机构 **ASML / Cymer**〔论文时〕） |
+| 年份 | **2017**（Advanced Optical Technologies 6(3-4):173–186） |
+| 会议 / 期刊 | **Advanced Optical Technologies**（vol. 6, no. 3-4；Crossref 页码 173–186） |
+| 被引数 | **209**（OpenAlex `10.1515/aot-2017-0029`，查询日 **2026-12-11**；Semantic Scholar 155 / Crossref 181；<500 按**本领域权威**收） |
+| arXiv / DOI | 无 arXiv（期刊论文）｜DOI <https://doi.org/10.1515/aot-2017-0029> |
+| 一句话贡献 | 面向 **HVM（high-volume manufacturing）EUV 光刻**的第二代 **LPP（激光等离子体）光源**：讨论 **功率、剂量稳定性（dose stability）、etendue、光谱内容、寿命** 等关键指标与**功率 scaling**，并报告配套 **ASML NXE:3300B** 扫描仪的部署与可用性数据 —— 是 **LPP-EUV 光源**的权威工程综述。 |
+| 与我们工作的关系 | **data（主 · 光刻/光源参数样本）/ designflow（次 · 光刻感知设计题）/ harness（次 · 口径）**。<b>动作</b>：① 光刻相关题须固定**光源类型（LPP）、功率、剂量稳定度、etendue、光谱、寿命口径**；② 显式区分 **LPP vs DPP vs 自由电子激光（FEL）** 光源，禁止混用；③ 与 EUV 综述(#778) / OPC(#775) 合成「光源 → 照明 → 掩模/OPC」链。 |
+| 首次收录 | **2026-12-11**（r395 · 09:0x） |
+| 核验状态 | OpenAlex **`200`**（209）+ Semantic Scholar **`200`**（155）+ Crossref **`200`**（181；6(3-4):173–186）+ DOI `10.1515/aot-2017-0029`；无 arXiv；PDF 因 De Gruyter 付费墙**未取**（贡献据 OpenAlex `abstract_inverted_index` 摘要 + 领域公认表述，未逐字核原文）；条目级查重 0 命中（aot-2017-0029 0 / "Fomenkov" 0 / "EUV source" 0 / "LPP" 0）。 |

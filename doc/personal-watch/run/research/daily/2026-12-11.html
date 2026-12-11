@@ -43,8 +43,8 @@
 
 <header class="hero">
   <h1>论文观察日报 · 2026-12-11</h1>
-  <div class="sub">📄 早报（r391 · 00:00 时窗）+ 补充（r392 · 01:3x / r393 · 03:00 / r394 · 06:00 时窗）· 今日进度 <b>5 / 5</b>（新日 A 轨一次收满）· B 轨经典 <b>+12 → 785</b>（#774–#785）· 数据源 arXiv / OpenAlex / Crossref / Semantic Scholar</div>
-  <div class="meta">更新：2026-12-11 06:0x CST（r394）｜ 双轨：A 最新论文 50%（今日 5/5）· B 经典论文 50%（累计 <b>785</b>）｜ 作者网 <b>811</b>（X 239）｜ 作者信 <b>324</b>（累计，今日 5/12）｜ 回复合计 17 封 / 15 人（实质 15/14 + 婉拒 2）· 退信 25</div>
+  <div class="sub">📄 早报（r391 · 00:00 时窗）+ 补充（r392 · 01:3x / r393 · 03:00 / r394 · 06:00 / r395 · 09:00 时窗）· 今日进度 <b>5 / 5</b>（新日 A 轨一次收满）· B 轨经典 <b>+15 → 788</b>（#774–#788）· 数据源 arXiv / OpenAlex / Crossref / Semantic Scholar</div>
+  <div class="meta">更新：2026-12-11 09:0x CST（r395）｜ 双轨：A 最新论文 50%（今日 5/5）· B 经典论文 50%（累计 <b>788</b>）｜ 作者网 <b>820</b>（X 239）｜ 作者信 <b>325</b>（累计，今日 6/12）｜ 回复合计 17 封 / 15 人（实质 15/14 + 婉拒 2）· 退信 25</div>
 </header>
 
 <div class="note">
@@ -254,6 +254,41 @@
   </table>
 </div>
 
+<h3 class="sec">B 轨 · 经典论文（r395 +3 → 788）</h3>
+
+<div class="card">
+  <h2>786. A Switch-Level Model and Simulator for MOS Digital Systems（MOS 开关级仿真 · 节点 0/1/X）</h2>
+  <table class="kv">
+    <tr><th>出处 / 年份</th><td>IEEE Transactions on Computers C-33(2):160–177 · <b>1984</b> · R. E. Bryant（CMU，论文时，独著）</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>406</b> / Semantic Scholar 406 / Crossref 282（查询日 2026-12-11；&lt;500 按开创范式/方法论常青收）</td></tr>
+    <tr><th>一句话贡献</th><td>把 MOS 电路抽象为<b>节点 + 晶体管开关</b>网络：节点状态 <b>0 / 1 / X</b>（invalid/uninitialized），晶体管 <b>open / closed / indeterminate</b>；可建模 ratioed/complementary/precharged 逻辑、动态/静态存储、双向 pass transistor、总线、<b>charge sharing / sneak path</b>；switch-level 仿真奠基。</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>designflow（主）/ harness / zhulong</b>：仿真题固定状态语义（0/1/X）、strength/indeterminate、初始 uninitialized；区分 ratioed vs 全 CMOS，覆盖 charge sharing / sneak path 的 X 传播；判分优先「行为等价 + 可复现激励」。</td></tr>
+    <tr><th>核验</th><td>OpenAlex 200（406）+ S2 200（406）+ Crossref 200（282）+ DOI；无 arXiv；PDF 因 IEEE 付费墙未取（贡献据摘要 + 公认表述，未逐字核）；查重 0。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>787. VLSI Process Modeling—SUPREM III（TCAD 工艺仿真 · 多层结构）</h2>
+  <table class="kv">
+    <tr><th>出处 / 年份</th><td>IEEE Transactions on Electron Devices 30(11):1438–1453 · <b>1983</b> · C. P. Ho, J. D. Plummer, S. E. Hansen, R. W. Dutton（Stanford，论文时）</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>250</b> / Semantic Scholar 211 / Crossref 176（查询日 2026-12-11；&lt;500 按本领域权威收）</td></tr>
+    <tr><th>一句话贡献</th><td>SUPREM II 的增强版<b>工艺仿真器</b>：首次支持<b>多层结构（最多五层材料）</b>，升级<b>扩散 / 氧化 / 离子注入</b>等 VLSI 过程模型，用于器件设计中的工艺优化 —— TCAD 工艺仿真（process simulation）标志性工具。</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>data（主）/ designflow / harness</b>：过程仿真题固定层数/材料栈、掺杂剖面、温度-时间曲线、注入剂量/能量；区分「<b>过程仿真（SUPREM）</b> vs <b>器件仿真（MINIMOS #776）</b>」两段，禁止混成一个黑盒；与 MINIMOS(#776)/EUV(#788) 合成「工艺 → 器件 → 光刻」链。</td></tr>
+    <tr><th>核验</th><td>OpenAlex 200（250）+ S2 200（211）+ Crossref 200（176）+ DOI；无 arXiv；PDF 因 IEEE 付费墙未取（贡献据摘要 + 公认表述，未逐字核）；查重 0。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>788. Light Sources for High-Volume Manufacturing EUV Lithography（EUV 光刻 · LPP 光源）</h2>
+  <table class="kv">
+    <tr><th>出处 / 年份</th><td>Advanced Optical Technologies 6(3-4):173–186 · <b>2017</b> · I. V. Fomenkov, D. C. Brandt, A. I. Ershov, et al.（ASML/Cymer，论文时）</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>209</b> / Semantic Scholar 155 / Crossref 181（查询日 2026-12-11；&lt;500 按本领域权威收）</td></tr>
+    <tr><th>一句话贡献</th><td>面向 HVM EUV 光刻的第二代 <b>LPP（激光等离子体）光源</b>：讨论<b>功率、剂量稳定性、etendue、光谱内容、寿命</b>与<b>功率 scaling</b>，报告配套 ASML NXE:3300B 的部署与可用性 —— LPP-EUV 光源权威工程综述。</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>data（主）/ designflow / harness</b>：光刻题固定光源类型（LPP）、功率、剂量稳定度、etendue、光谱、寿命口径；区分 LPP vs DPP vs FEL，禁止混用；与 EUV 综述(#778)/OPC(#775) 合成「光源 → 照明 → 掩模/OPC」链。</td></tr>
+    <tr><th>核验</th><td>OpenAlex 200（209）+ S2 200（155）+ Crossref 200（181）+ DOI；无 arXiv；PDF 因 De Gruyter 付费墙未取（贡献据摘要 + 公认表述，未逐字核）；查重 0。</td></tr>
+  </table>
+</div>
+
 <h3 class="sec">对各线的可执行建议（r391）</h3>
 <table class="lines">
   <tr><th>线</th><th>可执行建议</th></tr>
@@ -298,6 +333,17 @@
   <tr><td><b>designflow</b></td><td>① 造「SAT 求解」题：以 #783 的 watched-literal + VSIDS 为基线，固定种子/超时/预处理并判 sat/unsat + 时间；② 造「3-D 垂直集成」题：以 #784 的 VILIC/互连分布/温度为真值，检查互连收益与热约束两面；③ 造「NoC 评估」题：以 #785 的分组交换 + 6.6% 面积开销为量级校验，区分网络 vs ad-hoc 基线。</td></tr>
 </table>
 
+<h3 class="sec">对各线的可执行建议（r395 · B 轨补充）</h3>
+<table class="lines">
+  <tr><th>线</th><th>可执行建议</th></tr>
+  <tr><td><b>pretrain</b></td><td>无（本轮经典论文不触及预训练配方/吞吐）。</td></tr>
+  <tr><td><b>vision</b></td><td>无（本轮不涉多模态波形/视觉编码）。</td></tr>
+  <tr><td><b>harness</b></td><td>① 仿真/等价题固定节点状态语义（0/1/X）、晶体管 strength 与初始 uninitialized 处理，并记录 X 传播/消解规则（#786）；② 工艺/光刻类题把「模型参数缺失」单列为不可判分，区分 infra 与能力失败（#787/#788）。</td></tr>
+  <tr><td><b>data</b></td><td>① TCAD 样本登记层数/材料栈、掺杂剖面、温度-时间曲线、注入剂量/能量（#787）；② EUV 光源样本登记光源类型（LPP）、功率、剂量稳定度、etendue、光谱、寿命（#788）。</td></tr>
+  <tr><td><b>zhulong</b></td><td>① 仿真、工艺、光刻三类题与 Pass@1 分节，不混表；② 每类题记录状态语义/过程参数/光源口径，保证跨轮可比。</td></tr>
+  <tr><td><b>designflow</b></td><td>① 造「开关级/门级功能仿真」题：以 #786 的 0/1/X 与 charge sharing/sneak path 为语义基线，固定激励并判行为等价；② 造「工艺-器件」题：以 #787 的 SUPREM 过程仿真 + #776 MINIMOS 器件仿真两段为真值，固定层栈/掺杂/温度-时间；③ 造「EUV 光源/照明」题：以 #788 的 LPP 指标为量级校验，区分 LPP/DPP/FEL，并标注作者自报、未复现。</td></tr>
+</table>
+
 <h3 class="sec">附录 · 本轮检索与核验</h3>
 <ul class="small">
   <li><b>检索式（6 条，arXiv API，间隔 ≥3.2s）</b>：<code>cs.CL AND (agent OR reasoning)</code>；<code>cs.SE AND (agent OR LLM)</code>；<code>cs.LG AND ("language model" OR scaling)</code>；<code>cs.CV AND (multimodal OR vision-language)</code>；<code>cs.AI AND (agent OR "tool use")</code>；<code>cs.CL AND (instruction OR RLHF OR post-training)</code>。</li>
@@ -305,6 +351,7 @@
   <li><b>实测证据</b>：arXiv API <code>200</code> + <code>application/atom+xml; charset=utf-8</code> + 每条有 <code>published</code>；abs 5/5 <code>200</code>；PDF 5/5 <code>application/pdf</code>（496,939 / 431,094 / 426,617 / 1,973,001 / 1,361,226 B，均 &lt;5MB，仅 /tmp）。</li>
   <li><b>B 轨核验（r393）</b>：OpenAlex 3/3 <code>200</code>（2,223 / 980 / 451）+ Semantic Scholar 3/3 <code>200</code>（1,209 / 743 / 446）+ Crossref 3/3 <code>200</code>（1,207 / 707 / 296）+ DOI 3/3；三篇均非 arXiv；PDF 未取（Elsevier/IEEE 付费墙；贡献据摘要 + 公认表述，未逐字核原文，已标注）；3 条条目级查重 0 命中。</li>
   <li><b>B 轨核验（r394）</b>：OpenAlex 3/3 <code>200</code>（3,229 / 1,123 / 3,416）+ Crossref 3/3 <code>200</code>（1,519 / 863 / 2,029）+ Semantic Scholar 2/3 <code>200</code>（3,914 / 1,080；Route packets 的 DOI 返回 <code>404</code> ⇒ 记「未查」）+ DOI 3/3；三篇均非 arXiv；PDF 未取（ACM/IEEE 付费墙；贡献据摘要 + 公认表述，未逐字核原文，已标注）；3 条条目级查重 0 命中。</li>
+  <li><b>B 轨核验（r395）</b>：OpenAlex 3/3 <code>200</code>（406 / 250 / 209）+ Semantic Scholar 3/3 <code>200</code>（406 / 211 / 155）+ Crossref 3/3 <code>200</code>（282 / 176 / 181）+ DOI 3/3；三篇均非 arXiv；PDF 未取（IEEE/De Gruyter 付费墙；贡献据摘要 + 公认表述，未逐字核原文，已标注）；3 条条目级查重 0 命中（switch-level / SUPREM / Fomenkov / LPP / process simulation 均 0）。</li>
 <li><b>B 轨核验</b>：r391 = OpenAlex 3/3 <code>200</code> + Crossref 3/3 <code>200</code> + DOI 3/3；r392 = <b>OpenAlex 当日 <code>429</code>（日额度耗尽 ⇒ 记 infra）</b>，改用 <b>Semantic Scholar 3/3 <code>200</code> + Crossref 3/3 <code>200</code> + DOI 3/3</b>（被引口径：S2 311 / 402 / 1,408，Crossref 98 / 352 / 1,296；不写 OpenAlex 估算）；6 篇均非 arXiv；PDF 付费墙未取（贡献据摘要/题名 + 公认表述，未逐字核原文，已标注）。</li>
 </ul>
 

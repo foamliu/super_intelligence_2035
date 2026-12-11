@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-11 09:0x · r395 · 09:00 时窗）**：作者 **820** 人（编号最大 **820**，本轮 **+9**：Randal E. Bryant〔CMU，switch-level #786 独著；`Randy.Bryant@cs.cmu.edu` 官方页 `Randy dot Bryant at cs dot cmu dot edu` 逐词解码 **A 级，已发信 #327**〕/ C. P. Ho / James D. Plummer / S. E. Hansen / R. W. Dutton〔SUPREM III #787；无 A 级明文邮箱 ⇒ 只建档〕/ Igor V. Fomenkov / David C. Brandt / Alex I. Ershov / Alexander A. Schafgans〔EUV LPP #788；ASML/Cymer 无公开明文邮箱 ⇒ 只建档〕；X 均未读到可核验本人外链、不猜）· X 已核验 **239**（+0）· 已发信 **325**（本轮 **+1**：**#327 Bryant**〔英文 199 词，`SENT OK 09:03:07`〕；今日 **6/12**）· 实质回信 **15 封 / 14 位作者**（发出口径 15/325 ≈**4.62%**；IMAP 只读 INBOX **104**，`SINCE 10-Dec-2026` = **4** 全已知 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **25** · 无应答(>14d) 32 · 未到期 **250**（#327 +1）⇒ 15+2+1+25+32+250=**325** ✔；回复合计 17 封/15 人 ≈**5.23%**（17/325）
 > **当前计数（2026-12-11 06:0x · r394 · 06:00 时窗）**：作者 **811** 人（编号最大 **811**，本轮 **+11**：Matthew W. Moskewicz / Conor F. Madigan / Ying Zhao / Lintao Zhang / Sharad Malik〔Chaff #783 五作者，Princeton 论文时；邮箱均未核 ⇒ 只建档〕/ Kaustav Banerjee〔UC Santa Barbara ECE，3-D ICs #784 一作，`kaustav@ece.ucsb.edu` 官方教师页明文 **A 级，已发信 #326**〕/ S. J. Souri / P. Kapur / K. C. Saraswat〔3-D ICs #784 其余三作者；未核 ⇒ 只建档〕/ William J. Dally / Brian Towles〔Route packets #785 两作者，Stanford 论文时；未核 ⇒ 只建档〕；X 均未读到可核验本人外链、不猜）· X 已核验 **239**（+0）· 已发信 **324**（本轮 **+1**：**#326 Kaustav Banerjee**〔3-D ICs #784，英文 198 词，`kaustav@ece.ucsb.edu` A 级，`SENT OK 06:04:57`〕；今日 **5/12**）· 实质回信 **15 封 / 14 位作者**（发出口径 15/324 ≈**4.63%**；IMAP 只读 INBOX **104**，`SINCE 10-Dec-2026` = **4**：huggingface 登录 / Facebook 营销 / Mishchenko 已摘录 + **[104] Postmaster 系统退信** ⇒ **0 新实质回信**）· 婉拒 **2** · 自动 1 · 退信 **25**（🆕 **#324 Clarke `emc@cs.cmu.edu` 退信**：`550 5.1.1 user unknown`，2026-12-11 03:02:18 系统退信；官方页虽列该地址但服务器拒收 ⇒ 由「未到期」改记「退信」，不重发、不猜替代地址）· 无应答(>14d) 32 · 未到期 **249**（#324 退信 −1、#325 未变、#326 +1）⇒ 实质15+婉拒2+自动1+退信25+无应答32+未到期249=**324** ✔；回复合计 17 封/15 人 ≈**5.25%**（17/324）
 
 > **当前计数（2026-12-11 03:0x · r393 · 03:00 时窗）**：作者 **800** 人（编号最大 **800**，本轮 **+8**：Jerry R. Burch〔Symbolic MC #780 一作；机构未核〕/ Edmund M. Clarke〔CMU，`emc@cs.cmu.edu` 官方页明文 **A 级，已发信 #324**；#780 二作〕/ Kenneth L. McMillan〔论文时 CMU、现 UT Austin（未逐字核），#780 三作；邮箱未核〕/ David L. Dill〔Stanford，`https://web.stanford.edu/~dill/` `200` 但无明文邮箱 ⇒ 待跟踪；#780 四作〕/ L. J. Hwang〔#780 五作；机构未核〕/ Keith Nabors〔FastCap #781 一作；机构未核〕/ Jacob White〔MIT，FastCap #781 二作；MIT RLE 目录页 `404` ⇒ 邮箱未核〕/ Farid N. Najm〔University of Toronto ECE，`f.najm@utoronto.ca` 官方页明文 **A 级，已发信 #325**；#782 独著〕；X 均未读到可核验本人外链、不猜）· X 已核验 **239**（+0）· 已发信 **323**（本轮 **+2**：#324 Clarke〔英文 198 词〕/ #325 Najm〔英文 200 词〕；今日 **4/12**）· 实质回信 **15 封 / 14 位作者**（发出口径 15/323 ≈**4.64%**；IMAP 只读 INBOX **103**，`SINCE 09-Dec-2026` = **10** 全已知〔Satyam Rai / Xiaobo Chen / Weinberger / Kernighan / Mishchenko 已摘录 + Facebook×3 / ModelScope / huggingface 登录〕⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 24 · 无应答(>14d) 32 · 未到期 **249**（#324–#325 +2）⇒ 15+2+1+24+32+249=**323** ✔；回复合计 17 封/15 人 ≈**5.26%**（17/323）
@@ -11108,3 +11109,120 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪**（只建档） |
 | 备注 | 价值点：**NoC / 互连网络** → serves **designflow / harness / data**。 |
+
+### 812. Randal E. Bryant（已发信 #327 · A 级邮箱）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Randal E. Bryant |
+| 机构 | **Carnegie Mellon University**（论文时 CMU；现 emeritus，个人页仍维护在读学生列表） |
+| 代表论文 | A Switch-Level Model and Simulator for MOS Digital Systems（IEEE TC 1984，**#786**，独著） |
+| 邮箱 | `Randy.Bryant@cs.cmu.edu`（CMU 官方个人页 `https://www.cs.cmu.edu/~bryant/` 页内以 `Randy dot Bryant at cs dot cmu dot edu` 明文逐词混淆书写，解码得 **A 级**） |
+| 主页 | https://www.cs.cmu.edu/~bryant/ |
+| X 账号 | 未找到 X（不猜；页内无可核验 X 外链） |
+| 状态 | **已发信 #327**（英文，见 `mail/bodies/2026-12-11-r395-bryant.txt`） |
+| 备注 | 价值点：**switch-level 仿真 / 形式化验证 / 数字系统建模** → serves **designflow / harness / zhulong**。 |
+
+### 813. C. P. Ho（未发信 · 邮箱未核）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | C. P. Ho |
+| 机构 | **Stanford University**（论文时，据作者组；现职未核） |
+| 代表论文 | VLSI Process modeling—SUPREM III（IEEE TED 1983，**#787**，一作） |
+| 邮箱 | 未核（不猜） |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（只建档） |
+| 备注 | 价值点：**工艺仿真 / 扩散-氧化-注入建模** → serves **data / designflow**。 |
+
+### 814. James D. Plummer（未发信 · 邮箱未核）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | James D. Plummer |
+| 机构 | **Stanford University**（论文时；`profiles.stanford.edu/james-plummer` 本轮 `404` ⇒ 现职/邮箱未核） |
+| 代表论文 | VLSI Process modeling—SUPREM III（IEEE TED 1983，**#787**，二作 / PI） |
+| 邮箱 | 未核（不猜） |
+| 主页 | 未核（Stanford profile 返回 `404`） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（只建档） |
+| 备注 | 价值点：**VLSI 工艺 / 器件技术** → serves **data / designflow**。 |
+
+### 815. S. E. Hansen（未发信 · 邮箱未核）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | S. E. Hansen |
+| 机构 | **未核**（SUPREM III 论文时 Stanford 合作者，据作者组；现职未核） |
+| 代表论文 | VLSI Process modeling—SUPREM III（IEEE TED 1983，**#787**，三作） |
+| 邮箱 | 未核（不猜） |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（只建档） |
+| 备注 | 价值点：**工艺仿真 / 过程建模** → serves **data / designflow**。 |
+
+### 816. R. W. Dutton（未发信 · 邮箱未核）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Robert W. Dutton |
+| 机构 | **Stanford University**（论文时；`profiles.stanford.edu/robert-dutton` `200` 但页面无明文邮箱 ⇒ 未核） |
+| 代表论文 | VLSI Process modeling—SUPREM III（IEEE TED 1983，**#787**，末位 / 通讯） |
+| 邮箱 | 未核（Stanford profile 无明文邮箱；不猜） |
+| 主页 | https://profiles.stanford.edu/robert-dutton |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（只建档） |
+| 备注 | 价值点：**TCAD / 工艺-器件仿真 / 互连建模** → serves **data / designflow / harness**。 |
+
+### 817. Igor V. Fomenkov（未发信 · 邮箱未核）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Igor V. Fomenkov |
+| 机构 | **ASML / Cymer**（论文时；工业界） |
+| 代表论文 | Light sources for HVM EUV lithography（Advanced Optical Technologies 2017，**#788**，一作） |
+| 邮箱 | 未核（工业界，无公开明文邮箱；不猜） |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（只建档） |
+| 备注 | 价值点：**LPP-EUV 光源 / 功率 scaling / 剂量稳定性** → serves **data / designflow / harness**。 |
+
+### 818. David C. Brandt（未发信 · 邮箱未核）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | David C. Brandt |
+| 机构 | **ASML / Cymer**（论文时；工业界） |
+| 代表论文 | Light sources for HVM EUV lithography（Advanced Optical Technologies 2017，**#788**，二作） |
+| 邮箱 | 未核（不猜） |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（只建档） |
+| 备注 | 价值点：**EUV 光源工程** → serves **data / designflow**。 |
+
+### 819. Alex I. Ershov（未发信 · 邮箱未核）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alex I. Ershov |
+| 机构 | **ASML / Cymer**（论文时；工业界） |
+| 代表论文 | Light sources for HVM EUV lithography（Advanced Optical Technologies 2017，**#788**，三作） |
+| 邮箱 | 未核（不猜） |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（只建档） |
+| 备注 | 价值点：**EUV 光源 / 等离子体物理** → serves **data / designflow**。 |
+
+### 820. Alexander A. Schafgans（未发信 · 邮箱未核）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alexander A. Schafgans |
+| 机构 | **ASML / Cymer**（论文时；工业界） |
+| 代表论文 | Light sources for HVM EUV lithography（Advanced Optical Technologies 2017，**#788**，四作） |
+| 邮箱 | 未核（不猜） |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（只建档） |
+| 备注 | 价值点：**EUV 光源 / 计量与剂量控制** → serves **data / designflow**。 |
