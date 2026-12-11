@@ -1,16 +1,25 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
-<!-- HEALTH: 2026-12-11 14:3x: 用户令「trace 隔离」已闭环。10×500 全量 predict 健康运行中（10 臂全 RUN、done≈1375/5000、ERROR=0、infra=1 arm0+1 arm4、429 无新增降并发）。trace 隔离复核 OK（qiming_arm9_sessions_doubao10x500/ + 9 个 cline_data_ablate_*_doubao10x500/ 共 10 目录齐全；untagged cline_data/ 空目录无残留）。等 predict 收口后 eval + gen_report + archive_traces_by_runtag.py。 -->
+<!-- HEALTH: 2026-12-11 14:4x: 用户令「trace 隔离」已闭环。10×500 全量 predict 健康运行中（10 臂全 RUN、done≈1405/5000、ERROR=0、infra=1 arm0+1 arm4、429 无新增降并发）。trace 隔离复核 OK（qiming_arm9_sessions_doubao10x500/ + 9 个 cline_data_ablate_*_doubao10x500/ 共 10 目录齐全；untagged cline_data/ 空目录无残留）。等 predict 收口后 eval + gen_report + archive_traces_by_runtag.py。 -->
 <!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 修复前 policy 引擎未加载(轴1)、arm8 误带 policy(轴2)。run3/run1/run2 policy 结论作废已加 INVALID 水印。RCA: reports/report_harness_policy_config_rca_zh.html（B1-B5 VERIFIED；B6 追溯式 PARTIAL） -->
 ```
 PHASE:        Phase 7 · trace 按 run_tag 隔离 + 报告归档信息节 + 重跑（2026-12-11 新用户令）
 已完成:       改 run_qiming_predict.py（--run-tag 隔离 QIMING_HOME_ROOT）· launch_doubao_10x500.sh（arm9 传 --run-tag）· canary_doubao_10x500.sh（arm9 补 --run-tag）· 新增 archive_traces_by_runtag.py · gen_report_10way_doubao_pro_500.py（归档信息节）· commit+push（804049e517 + 9e9603c4eb + a07f471579）· 停旧 predict · 归档旧产物 · 重跑 canary（qiming 落 tagged 目录验证 OK）· 放 500 全量
- 当前动作:     wake1385 14:3x: 10×500 predict 健康运行中（10 臂全 RUN，arm0-9 done=97/89/101/81/229/178/182/209/167/42，合计~1375/5000；ERROR=0、infra=1(arm0)+1(arm4)；429 无新增降并发）。
+ 当前动作:     wake1386 14:4x: 10×500 predict 健康运行中（10 臂全 RUN，arm0-9 done=98/90/101/84/233/183/186/211/176/43，合计~1405/5000；ERROR=0、infra=1(arm0)+1(arm4)；429 无新增降并发）。体积归档 wake1365~1378。
 下一步:      predict 收口后 eval + gen_report（含归档信息节）+ archive_traces_by_runtag.py 打包 trace；期间巡检进度/429。
 阻塞:         无
 ERROR_COUNT:  0
 ```
+
+## wake1386 14:4x · 空闲巡检（无新令，predict 运行中）+ 体积归档
+
+- 只读复核：inbox 最新 RUN_ID 362（outbox 已 `DONE 362`）；任务书最新 = trace 隔离令（wake1340/1341 已闭环）；git fetch 后本地 HEAD 领先 origin/main 2（data 线 `25c20b9034`+`2d749673e3` 未推心跳，非本线，不碰）。无新令。
+- **10×500 predict 健康运行中**：`launch_doubao_10x500.sh status` 10 臂全 RUN（arm9 qiming 单线程慢，存活）。done/500：arm0-9 = **98/90/101/84/233/183/186/211/176/43**（合计 ~1405/5000）。patch≈done、infra=1(arm0)+1(arm4) ⇒ **0 真实 ERROR**（`grep -rl '"status":"error"'` = 0）。
+- **429 巡检**：`grep -hc 'adaptive.*429' /tmp/launch_doubao_10x500_*.log | paste -sd+ | bc` = 0 新增降并发；臂持续产出、无风暴。
+- **trace 隔离复核**：qiming → `qiming_arm9_sessions_doubao10x500/`（43 case = arm9 done）；cline/zhulong → `cline_data_ablate_<0-8>_doubao10x500/`（9 目录齐全）；untagged `cline_data/` 空目录（0 文件）无残留，旧产物在 `legacy_pre_runtag_20261211_105845/`；✅ 隔离成立。
+- **体积归档**：MEMORY 37.9KB 逼近硬限 → wake1365~wake1378（14 条纯空闲巡检）原文搬 ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-11 wake1365~1378」节，MEMORY 降至 21.7KB。
+- 无待办。WAITING:1（predict 运行中）。
 
 ## wake1385 14:3x · 空闲巡检（无新令，predict 运行中）
 
@@ -71,129 +80,7 @@ ERROR_COUNT:  0
 - **gw_proxy 复核**：`ss -tln` 9100-9109 全 LISTEN（10 端口；status 脚本 "DOWN" 为 grep 空串显示 bug）。
 - 无待办。WAITING:1（predict 运行中）。
 
-## wake1378 13:53 · 空闲巡检（无新令，predict 运行中）
-
-- 只读复核：inbox 最新 RUN_ID 362（outbox 已 `DONE 362` 12:25 SKIP .12）；任务书最新 = trace 隔离令（wake1340/1341 已闭环）；git fetch 后 HEAD==origin/main（新增仅 data/vision 心跳）。无新令。
-- **10×500 predict 健康运行中**：`launch_doubao_10x500.sh status` 10 臂全 RUN（arm9 qiming 单线程慢，存活）。done/500：arm0-9 = **82/80/85/63/197/149/152/174/137/35**（合计 ~1154/5000）。patch≈done、infra=1(arm4) ⇒ **0 真实 ERROR**（`grep -rl '"status":"error"'` = 0）。
-- **429 巡检**：`grep -h 'adaptive.*429' /tmp/launch_doubao_10x500_*.log` = 0 新增降并发；臂持续产出、无风暴。
-- **trace 隔离复核**：qiming → `qiming_arm9_sessions_doubao10x500/`（35 case，= arm9 done 数）；cline/zhulong → `cline_data_ablate_<0-8>_doubao10x500/`（9 目录齐全）；无 untagged 残留；✅ 隔离成立。
-- 无待办。WAITING:1（predict 运行中）。
-
-## wake1377 13:49 · 空闲巡检（无新令，predict 运行中）
-
-- 只读复核：inbox 最新 RUN_ID 362（outbox 已 `DONE 362` 12:25 SKIP .12）；任务书最新 = trace 隔离令（wake1340/1341 已闭环）；git fetch 后 HEAD==origin/main（971a382a2b，新增仅 data/vision 心跳）。无新令。
-- **10×500 predict 健康运行中**：`launch_doubao_10x500.sh status` 10 臂全 RUN（arm9 qiming 单线程慢，`pgrep run_qiming_predict.py`=3440493 存活）。done/500：arm0-9 = **79/76/82/60/190/142/148/167/133/34**（合计 ~1111/5000）。patch≈done、infra=1(arm4) ⇒ **0 真实 ERROR**。
-- **429 巡检**：`grep -h 'adaptive.*429' /tmp/launch_doubao_10x500_*.log` = 0 新增降并发；臂持续产出、无风暴。
-- **trace 隔离复核**：qiming → `qiming_arm9_sessions_doubao10x500/`（34 case，= arm9 done 数）；cline/zhulong → `cline_data_ablate_<0-8>_doubao10x500/`（9 目录齐全）；无 untagged 残留；✅ 隔离成立。
-- 无待办。WAITING:1（predict 运行中）。
-
-## wake1376 13:44 · 空闲巡检（无新令，predict 运行中）
-
-- 只读复核：inbox 最新 RUN_ID 362（outbox 已 `DONE 362` 12:25 SKIP .12）；任务书最新 = trace 隔离令（wake1340/1341 已闭环）；HEAD==origin/main（e296b2e0dd）。无新令。
-- **10×500 predict 健康运行中**：`launch_doubao_10x500.sh status` 10 臂全 RUN（arm0 瞬时 idle 正常）。done/500：arm0-9 = **75/72/77/59/180/135/144/159/129/34**（合计 ~1064/5000）。patch≈done、infra=1(arm4) ⇒ **0 真实 ERROR**（`grep -rl '"status":"error"'` = 0）。
-- **429 巡检**：`grep -h 'adaptive.*429' /tmp/launch_doubao_10x500_*.log` = 0 新增降并发；臂持续产出、无风暴。
-- **gw_proxy 复核**：`ss -tln` 9100-9109 全 LISTEN（10 端口；status 脚本 "DOWN" 为 grep 空串显示 bug）。
-- **trace 隔离复核**：qiming → `qiming_arm9_sessions_doubao10x500/`（34 case，= arm9 done 数）；cline/zhulong → `cline_data_ablate_<0-8>_doubao10x500/`（9 目录齐全）；无 untagged 残留（仅 legacy_pre_runtag 归档 + 空 cline_data/tmp）；✅ 隔离成立。
-- 无待办。WAITING:1（predict 运行中）。
-
-## wake1375 13:38 · 空闲巡检（无新令，predict 运行中）
-
-- 只读复核：inbox 最新 RUN_ID 362（outbox 已 `DONE 362`，12:25 SKIP .12）；任务书最新 = trace 隔离令（wake1340/1341 已闭环）；HEAD==origin/main（dfe9905c6c 本轮自提交）。无新令。
-- **10×500 predict 健康运行中**：`launch_doubao_10x500.sh status` 10 臂全 RUN。done/500：arm0-9 = **75/70/76/58/177/130/140/154/126/33**（合计 ~1039/5000）。patch≈done、infra=1(arm4) ⇒ **0 真实 ERROR**（`grep -rl '"status":"error"'` = 0）。
-- **429 巡检**：`grep -h 'adaptive.*429' /tmp/launch_doubao_10x500_*.log` = 0 新增降并发；臂持续产出、无风暴。
-- **trace 隔离复核**：qiming → `qiming_arm9_sessions_doubao10x500/`（33 case，= arm9 done 数）；cline/zhulong → `cline_data_ablate_<0-8>_doubao10x500/`（9 目录齐全）；无 untagged `qiming_arm9_sessions/` 残留；✅ 隔离成立。
-- 无待办。WAITING:1（predict 运行中）。
-
-## wake1374 13:36 · 空闲巡检（无新令，predict 运行中）
-
-- 只读复核：inbox 最新 RUN_ID 362（outbox 已 `DONE 362`）；任务书最新 = trace 隔离令（wake1340/1341 已闭环）；git pull 后 HEAD==origin/main（c370425436，新增仅 vision heartbeat）。无新令。
-- **10×500 predict 健康运行中**：`launch_doubao_10x500.sh status` 10 臂全 RUN。done/500：arm0-9 = **75/68/76/57/170/126/137/150/123/31**（合计 ~1013/5000）。patch≈done、infra=1(arm4) ⇒ **0 真实 ERROR**（`grep -rl '"status":"error"'` = 0）。
-- **429 巡检**：`grep -h 'adaptive.*429' /tmp/launch_doubao_10x500_*.log` = 0 新增降并发；臂持续产出、无风暴。
-- **trace 隔离复核**：qiming → `qiming_arm9_sessions_doubao10x500/`（31 case，= arm9 done 数）；cline/zhulong → `cline_data_ablate_<0-8>_doubao10x500/`（9 目录齐全）；无 untagged `qiming_arm9_sessions/` 残留；✅ 隔离成立。
-- **gw_proxy 复核**：`ss -tln` 9100-9109 全 LISTEN（10 端口；status 脚本 "DOWN" 为 grep 空串显示 bug）。
-- **policy 复核**：arm4-7 `zhulong_policy_*/policy_audit.ndjson` 活跃（/tmp find 命中 1215 文件）；arm8 `cline_policy_*/policy_audit.ndjson` Dec11 11:00 后=0 ⇒ arm8 无 policy（旧 /tmp 残留均为修复前 Dec5-10）。✅ 配置正确。
-- 无待办。WAITING:1（predict 运行中）。
-
-## wake1373 13:31 · 空闲巡检（无新令，predict 运行中）
-
-- 只读复核：inbox 最新 RUN_ID 362（outbox 已 `DONE 362`）；任务书最新 = trace 隔离令（wake1340/1341 已闭环）；git fetch 后 HEAD==origin/main（9cc48c3fb0，新增仅 data/posttrain/pretrain 心跳）。无新令。
-- **10×500 predict 健康运行中**：`launch_doubao_10x500.sh status` 10 臂全 RUN。done/500：arm0-9 = **75/67/75/57/163/121/134/145/120/29**（合计 ~986/5000）。patch≈done、infra=1(arm4) ⇒ **0 真实 ERROR**（`grep -rl '"status":"error"'` = 0）。
-- **429 巡检**：`grep -h 'adaptive.*429' /tmp/launch_doubao_10x500_*.log` = 0 新增降并发；臂持续产出、无风暴。
-- **trace 隔离复核**：qiming → `qiming_arm9_sessions_doubao10x500/`（29 case）；cline/zhulong → `cline_data_ablate_<0-8>_doubao10x500/`（9 目录）；无 untagged `qiming_arm9_sessions/` 残留；✅ 隔离成立。
-- **policy 复核**：arm4-7 `zhulong_policy_*/policy_audit.ndjson` 活跃（近 30min=137、本次起跑 11:07 后=580）；arm8 `cline_policy_*/policy_audit.ndjson` 近 30min=0、Dec11 11:00 后=0 ⇒ arm8 无 policy（/tmp 里 393 个 cline_policy 文件均为修复前 Dec5-10 旧残留，grep `ablate_8_doubao10x500`=0）。✅ 配置正确。
-- 无待办。WAITING:1（predict 运行中）。
-
-## wake1372 13:26 · 空闲巡检（无新令，predict 运行中）
-
-- 只读复核：inbox 最新 RUN_ID 362（outbox 已 `DONE 362`）；任务书最新 = trace 隔离令（wake1340/1341 已闭环）；git fetch 后 HEAD==origin/main（f9752b1f6b，新增仅 data/zhulong/vision/designflow/pretrain 心跳）。无新令。
-- **10×500 predict 健康运行中**：`launch_doubao_10x500.sh status` 10 臂全 RUN。done/500：arm0-9 = **72/67/74/55/154/117/131/138/114/27**（合计 ~949/5000）。patch≈done、infra=1(arm4) ⇒ **0 真实 ERROR**（`grep -rl '"status":"error"' predictions_ablate_*_doubao10x500/*.json` = 0）。
-- **429 巡检**：`grep -h 'adaptive.*429' /tmp/launch_doubao_10x500_*.log` = 0 新增降并发；臂持续产出、无风暴。
-- **trace 隔离复核**：qiming → `qiming_arm9_sessions_doubao10x500/`（27 case，= arm9 done 数）；cline/zhulong → `cline_data_ablate_<0-8>_doubao10x500/`（9 目录齐全）；无 untagged `qiming_arm9_sessions/` 残留；✅ 隔离成立。
-- **gw_proxy 复核**：`ss -tln` 9100-9109 全 LISTEN（10 端口；status 脚本 "DOWN" 为 grep 空串显示 bug）。
-- 无待办。WAITING:1（predict 运行中）。
-
-## wake1371 13:25 · 空闲巡检（无新令，predict 运行中）
-
-- 只读复核：inbox 最新 RUN_ID 362（outbox 已 `DONE 362`）；任务书最新 = trace 隔离令（wake1340/1341 已闭环）；git fetch 后 HEAD==origin/main（421c9ca242，新增仅 pretrain auto-commit）。无新令。
-- **10×500 predict 健康运行中**：`launch_doubao_10x500.sh status` 10 臂全 RUN。done/500：arm0-9 = **69/67/73/54/150/113/129/135/111/26**（合计 ~927/5000）。patch≈done、infra=1(arm4) ⇒ **0 真实 ERROR**（`grep -rl '"status":"error"' predictions_ablate_*_doubao10x500/*.json` = 0）。
-- **429 巡检**：`grep -h 'adaptive.*429' /tmp/launch_doubao_10x500_*.log` = 0 新增降并发；臂持续产出、无风暴。
-- **trace 隔离复核**：qiming → `qiming_arm9_sessions_doubao10x500/`（26 case，= arm9 done 数）；cline/zhulong → `cline_data_ablate_<0-8>_doubao10x500/`（9 目录齐全）；无 untagged `qiming_arm9_sessions/` 残留；✅ 隔离成立。
-- 无待办。WAITING:1（predict 运行中）。
-
-## wake1370 13:17 · 空闲巡检（无新令，predict 运行中）
-
-- 只读复核：inbox 最新 RUN_ID 362（outbox 已 `DONE 362`）；任务书最新 = trace 隔离令（wake1340/1341 已闭环）；git fetch 后 HEAD==origin/main（8796ca24d4 harness wake1369；新增仅 pretrain/data/vision 心跳）。无新令。
-- **10×500 predict 健康运行中**：`launch_doubao_10x500.sh status` 10 臂全 RUN。done/500：arm0-9 = **67/62/68/54/144/108/127/127/108/25**（合计 ~890/5000）。patch≈done、infra=1(arm4) ⇒ **0 真实 ERROR**（`grep -rl '"status":"error"' predictions_ablate_*_doubao10x500/*.json` = 0）。
-- **429 巡检**：`grep -h 'adaptive.*429' /tmp/launch_doubao_10x500_*.log` = 0 新增降并发；臂持续产出、无风暴。
-- **trace 隔离复核**：qiming → `qiming_arm9_sessions_doubao10x500/`（25 case，= arm9 done 数）；cline/zhulong → `cline_data_ablate_<0-8>_doubao10x500/`（9 目录齐全）；无 untagged `qiming_arm9_sessions/` 残留；✅ 隔离成立。
-- **gw_proxy 复核**：`ss -tln` 9100-9109 全 LISTEN（10 端口；status 脚本 "DOWN" 为 grep 空串显示 bug）。
-- 无待办。WAITING:1（predict 运行中）。
-
-## wake1369 13:13 · 空闲巡检（无新令，predict 运行中）
-
-- 只读复核：inbox 最新 RUN_ID 362（outbox 已 `DONE 362`）；任务书最新 = trace 隔离令（wake1340/1341 已闭环）；git fetch + merge 后 HEAD==origin/main（525477d3eb，ahead/behind=0/0；新增仅 vision heartbeat）。无新令。
-- **10×500 predict 健康运行中**：`launch_doubao_10x500.sh status` 10 臂全 RUN，各 workers=8。done/500：arm0-9 = **59/58/63/54/134/107/124/122/105/24**（合计 ~850/5000）。patch≈done、infra=1(arm4) ⇒ **0 真实 ERROR**（`grep -rl '"status":"error"' predictions_ablate_*_doubao10x500/*.json` = 0）。
-- **429 巡检**：`grep -h 'adaptive.*429' /tmp/launch_doubao_10x500_*.log` = 0 新增降并发；臂持续产出、无风暴。
-- **trace 隔离复核**：qiming → `qiming_arm9_sessions_doubao10x500/`（24 case，= arm9 done 数）；cline/zhulong → `cline_data_ablate_<0-8>_doubao10x500/`（9 目录齐全）；无 untagged `qiming_arm9_sessions/` 残留；空目录 `cline_data/`、`tmp/` 0 文件不干扰；✅ 隔离成立。
-- **gw_proxy 复核**：`ss -tln` 9100-9109 全 LISTEN（10 端口；status 脚本 "DOWN" 为 grep 空串显示 bug）。
-- 无待办。WAITING:1（predict 运行中）。
-
-## wake1368 13:08 · 空闲巡检（无新令，predict 运行中）
-
-- 只读复核：inbox 最新 RUN_ID 362（outbox 已 `DONE 362`）；任务书最新 = trace 隔离令（wake1340/1341 已闭环）；git fetch 后 HEAD==origin/main（ahead/behind=0/0）。无新令。
-- **10×500 predict 健康运行中**：`launch_doubao_10x500.sh status` 10 臂全 RUN，10 个 launcher（ppid=1）各 workers=8。done/500：arm0-9 = **55/53/59/54/128/104/121/118/101/23**（合计 ~816/5000）。patch≈done、infra=1(arm4) ⇒ **0 真实 ERROR**（`grep -rl '"status":"error"' predictions_ablate_*_doubao10x500/*.json` = 0）。
-- **429 巡检**：`grep -h 'adaptive.*429' /tmp/launch_doubao_10x500_*.log` = 0 新增降并发；臂持续产出、无风暴。
-- **trace 隔离复核**：qiming → `qiming_arm9_sessions_doubao10x500/`（canary 题 astropy__astropy-12907 四件套齐全：meta.json 497B / session.log 2064B / transcript.json 27590B / outputs/）；cline/zhulong → `cline_data_ablate_<0-8>_doubao10x500/`（9 目录齐全）；无 untagged `qiming_arm9_sessions/` 残留，旧产物在 `legacy_pre_runtag_20261211_105845/`；✅ 隔离成立。
-- **脚本语法**：`archive_traces_by_runtag.py` / `run_qiming_predict.py` / `gen_report_10way_doubao_pro_500.py` py_compile 通过。
-- 无待办。WAITING:1（predict 运行中）。
-
-## wake1367 13:0x · 空闲巡检（无新令，predict 运行中）
-
-- 只读复核：inbox 最新 RUN_ID 362（outbox 已 `DONE 362`）；任务书最新 = trace 隔离令（wake1340/1341 已闭环）；git fetch 后 HEAD==origin/main。无新令。
-- **10×500 predict 健康运行中**：`launch_doubao_10x500.sh status` 10 臂全 RUN。done/500：arm0-9 = **55/49/55/50/124/97/116/111/100/22**（合计 ~779/5000）。patch≈done、infra=1(arm4) ⇒ **0 真实 ERROR**（`grep -rl '"status":"error"' predictions_ablate_*_doubao10x500/*.json` = 0）。
-- **429 巡检**：`grep -h 'adaptive.*429' /tmp/launch_doubao_10x500_*.log` = 0 新增降并发；臂持续产出、无风暴。
-- **trace 隔离复核**：qiming → `qiming_arm9_sessions_doubao10x500/`；cline/zhulong → `cline_data_ablate_<0-8>_doubao10x500/`（9 目录齐全）；无 untagged `qiming_arm9_sessions/` 残留；✅ 隔离成立。
-- **gw_proxy 复核**：`ss -tln` 9100-9109 全 LISTEN（10 端口；status 脚本 "DOWN" 为 grep 空串显示 bug）。
-- 无待办。WAITING:1（predict 运行中）。
-
-## wake1366 12:5x · 空闲巡检（无新令，predict 运行中）+ 体积归档
-
-- 只读复核：inbox 最新 RUN_ID 362（outbox 已 `DONE 362`）；任务书最新 = trace 隔离令（wake1340/1341 已闭环）；git 后 HEAD==origin/main。无新令。
-- **10×500 predict 健康运行中**：`launch_doubao_10x500.sh status` 10 臂全 RUN。done/500：arm0-9 = **53/49/51/43/117/95/112/105/99/21**（合计 ~745/5000）。patch≈done、infra=1(arm4) ⇒ **0 真实 ERROR**（`grep -rl '"status":"error"' predictions_ablate_*_doubao10x500/*.json` = 0）。
-- **429 巡检**：`grep -h 'adaptive.*429' /tmp/launch_doubao_10x500_*.log` = 0 新增降并发；臂持续产出、无风暴。
-- **trace 隔离复核**：qiming → `qiming_arm9_sessions_doubao10x500/`（21 case）；cline/zhulong → `cline_data_ablate_<0-8>_doubao10x500/`（9 目录齐全）；无 untagged `qiming_arm9_sessions/` 残留；✅ 隔离成立。
-- **gw_proxy 复核**：`ss -tln` 9100-9109 全 LISTEN（10 端口；status 脚本 "DOWN" 为 grep 空串显示 bug）。
-- **体积归档**：MEMORY 41.2KB 超硬限 → wake1364~wake1342（23 条空闲巡检）原文搬 ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-11 wake1342~1364」节，MEMORY 降至 15.7KB。
-- 无待办。WAITING:1（predict 运行中）。
-
-## wake1365 12:5x · 空闲巡检（无新令，predict 运行中）
-
-- 只读复核：inbox 最新 RUN_ID 362（outbox 已 `DONE 362`）；任务书最新 = trace 隔离令（wake1340/1341 已闭环）；git fetch 后 HEAD==origin/main（10f0a3eef2，ahead/behind=0/0）。无新令。
-- **10×500 predict 健康运行中**：`launch_doubao_10x500.sh status` 10 臂全 RUN。done/500：arm0-9 = **51/47/48/43/115/93/112/104/99/20**（合计 ~732/5000）。patch≈done、infra=1(arm4) ⇒ **0 真实 ERROR**（`grep -rl '"status":"error"\|"error":true"'` = 0）。
-- **429 巡检**：`grep -h 'adaptive.*429' /tmp/launch_doubao_10x500_*.log` = 0 新增降并发；臂持续产出、无风暴（≥4 臂同时 0 成功）。
-- **trace 隔离复核**：qiming → `qiming_arm9_sessions_doubao10x500/`（20 case）；cline/zhulong → `cline_data_ablate_<0-8>_doubao10x500/`（9 目录齐全）；✅ 隔离成立、无混杂。
-- **gw_proxy 复核**：`ss -tln` 9100-9109 全 LISTEN（status 脚本 "DOWN" 为 grep 空串显示 bug）。
-- 无待办。WAITING:1（predict 运行中）。
+> 📦 wake1378~wake1365 心跳原文（14 条空闲巡检，10×500 predict 运行中）→ ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-11 wake1365~1378」节
 
 > 📦 wake1364~wake1342 心跳原文（23 条空闲巡检，10×500 predict 运行中）→ ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-11 wake1342~1364」节
 
