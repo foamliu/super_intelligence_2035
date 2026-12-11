@@ -1,12 +1,12 @@
-WAITING: 0 — **🟢 训练健康(step=453287·loss avg20=1.5276·grad=0.0884·lr=0.001·0NaN·0Skip·16GPU 100%)·**MiniCPM5-2B 参照线 DONE(L1 Avg=66.12%/L2 Avg=58.50%)·**BaiZe 450k L1+L2 DONE(L1=58.25%/L2=16.67%)·报告已刷新含450k L1+L2行**·SVG✅+S2健康✅·**L1趋势:410k=59.0%→420k=59.4%→430k=56.4%→440k=54.8%→450k=58.25%↑·L2趋势:410k=18.2%→420k=21.0%→430k=18.2%→440k=20.2%→450k=16.67%↓**·ETA~2027-01-03**
+WAITING: 0 — **🟢 训练健康(step≈453400·step~7.9s·0NaN·0Skip·16GPU 96-100%)·**MiniCPM5-2B 参照线 DONE(L1 Avg=66.12%/L2 Avg=58.50%)·**BaiZe 450k L1+L2 DONE(L1=58.25%/L2=16.67%)·报告已刷新含450k L1+L2行**·SVG✅+S2健康✅·**L1趋势:410k=59.0%→420k=59.4%→430k=56.4%→440k=54.8%→450k=58.25%↑·L2趋势:410k=18.2%→420k=21.0%→430k=18.2%→440k=20.2%→450k=16.67%↓**·ETA~2027-01-03**
 
 > MiniCPM5-2B 参照 L1 Avg=66.12% / L2 Avg=58.50%（llama.cpp, limit=100）
 
-> 📋 **心跳（17:22·12-11）· ✅ 训练健康·训练长跑中(PID1987411 train.sh alive·PID2003902 torchrun alive·.29 PID3337202 node_rank1 alive·16GPU全活)·.12 8×97-100%/75GB·step~7.5s·0NaN·0Skip** · TB step=453287·loss avg20=1.5276(last5=[1.465,1.584,1.498,1.504,1.500]正常)·grad avg20=0.0884(last5=[0.088,0.087,0.125,0.081,0.087]正常)·lr=0.001 · L1 autoqueue(PID3110126 alive·450k DONE·sleeping→460k) · L2 autoqueue(PID2611414 alive·450k DONE·sleeping→460k) · MiniCPM5-2B 参照线 COMPLETE(L1=66.12%/L2=58.50%) · 报告已刷新(含410k-450k L1+L2+参照线) · **ckpt=452000(✅14:27)** · next ckpt=454000(ETA~18:50·~713步×7.5s) · next eval=460k(ETA~07:30 12-12) · eval未拖训练 · **下轮**:监控训练等454k ckpt→460k L1+L2 eval→关注L2 450k下降是否趋势or噪声
+> 📋 **心跳（17:35·12-11）· ✅ 训练健康·训练长跑中(PID1987411 train.sh alive·PID2003902 torchrun alive·.29 PID3337202 node_rank1 alive·16GPU全活)·.12 8×77-100%/75GB·.29 8×96-100%/75GB·step~7.9s·0NaN·0Skip** · TB step≈453400·loss avg20≈1.49·grad avg20≈0.097·lr=0.001·loss-scale=1.0 · L1 autoqueue(PID3110126 alive·450k DONE·sleeping→460k) · L2 autoqueue(PID2611414 alive·450k DONE·sleeping→460k) · MiniCPM5-2B 参照线 COMPLETE(L1=66.12%/L2=58.50%) · 报告已刷新(含410k-450k L1+L2+参照线·17:31 autoqueue自动刷新) · **ckpt=452000(✅14:27)** · next ckpt=454000(ETA~18:40·~600步×7.9s) · next eval=460k(ETA~07:00 12-12) · eval未拖训练 · **下轮**:监控训练等454k ckpt→460k L1+L2 eval→关注L2 450k下降是否趋势or噪声
 
-> 📋 **心跳（17:13·12-11）· ✅ 训练健康 → 已归档
+> 📋 **心跳（17:22·12-11）· ✅ 训练健康 → 已归档
 
-> 📋 **心跳（17:20·12-11）· ✅ 训练健康 → 已归档
+> 📋 **心跳（17:20·12-11）· ✅ 训练健康 → 已归档（旧）
 
 > 📋 **心跳（17:15·12-11）· ✅ 训练健康 → 已归档
 
