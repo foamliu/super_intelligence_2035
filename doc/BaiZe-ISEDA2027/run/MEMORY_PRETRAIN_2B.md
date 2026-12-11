@@ -1,4 +1,4 @@
-WAITING: 0 — **🟢 训练健康(step=450689·loss avg20=1.490·grad avg20=0.084·lr=0.001·0NaN·0Skip·.12 8×100%)·MiniCPM5-2B参照线评测RUNNING(PID3405155·L1=49%@21min·ETA~27min·llama-server port8192·L2待跑·全自动脚本=run_minicpm5_2b_reference.sh→L1→L2→aggregate→update report)·**BaiZe 450k L1 DONE(Avg=58.25%↑recovery!)**·BaiZe 450k L2 RUNNING(PID2242249·GSM8K 79/100 acc=2.5%·5 tasks待跑)·SVG✅+S2健康✅·L2趋势:410k=18.2%→420k=21%→430k=18.2%→440k=20.2%·**L1趋势:410k=59.0%→420k=59.4%→430k=56.4%→440k=54.8%→450k=58.25%↑**·ETA~2027-01-03)**
+WAITING: 0 — **🟢 训练健康(step=450862·loss avg20=1.484·lr=0.001·0NaN·0Skip·.12 8×100%)·MiniCPM5-2B参照线评测RUNNING(PID3405155·L1=72%@32min·ETA~48min·CPU contention with BaiZe L2·全自动L1→L2→aggregate→update report)·**BaiZe 450k L1 DONE(Avg=58.25%↑)**·BaiZe 450k L2 RUNNING(GSM8K 88/100 acc=2.3%·5 tasks待跑)·SVG✅+S2健康✅·L2趋势:410k=18.2%→420k=21%→430k=18.2%→440k=20.2%·**L1趋势:410k=59.0%→420k=59.4%→430k=56.4%→440k=54.8%→450k=58.25%↑**·ETA~2027-01-03)**
 
 > 📋 **心跳（10:42~11:05·12-11）· ✅ 训练健康 → 已归档
 
