@@ -1,8 +1,8 @@
 WAITING: 0
 
-> 🚀 wake#19000 2026-12-12 06:5x · **报告 v244 更新 · P11 VA-SPO step 40/300 · reward 持续下降 0.300 · ratio 崩塌 0.100 · sig_r≈0.005**：
-> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v244：P11 VA-SPO step 40/300 · ~111s/step · ETA ~8.0h · ratio=0.100 · sig_r=0.005 · reward=0.300 · exact=0（reward 持续下降 1.0→0.887→0.487→0.350→0.300 · ratio 从 0.400 崩塌至 0.100 · sig_r≈0.005——VA-SPO 同样未能逆转 RL 退化趋势）· watcher PID 1382873 就绪。
-> **infra**：.75+36.15 仍不可达=infra · MCP :18888 OPEN · GPU6 P11 训练中（31% util · 23GB mem）。
+> 🚀 wake#19100 2026-12-12 07:0x · **报告 v245 更新 · P11 VA-SPO ~step 53/300（日志缓冲于 step 40）· ETA ~7.5h**：
+> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v245：P11 VA-SPO ~step 53/300（日志缓冲于 step 40 · 进程已运行 5900s · GPU6 31% util · 24GB mem）· ~110s/step · ETA ~7.5h（约 14:35 完成）· ratio=0.100 · sig_r=0.005 · reward=0.300 · exact=0（reward 持续下降 1.0→0.887→0.487→0.350→0.300 · ratio 从 0.400 崩塌至 0.100 · sig_r≈0.005——VA-SPO 同样未能逆转 RL 退化趋势）· watcher PID 1382873 就绪。
+> **infra**：.75+36.15 仍不可达=infra · MCP :18888 OPEN · GPU6 P11 训练中（31% util · 24GB mem）。
 > **下一步**：① 监控 P11 训练（`/tmp/p11_grpo_train.log`）；② P11 eval 完成后更新报告 + 论文（如显著）；③ 方案 A/F 升级（待 .75 恢复）。**WAITING: 0**。
 
 > 📦 wake#18900（2026-12-12 06:4x·报告 v243·P11 step 30/300）已降级至下方历史区。
@@ -112,13 +112,13 @@ WAITING: 0
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | P11 VA-SPO 训练中 · GPU6 · step 40/300 · ETA ~8.0h · wake#19000 |
+| PHASE | P11 VA-SPO 训练中 · GPU6 · ~step 53/300（日志缓冲于 step 40）· ETA ~7.5h · wake#19100 |
 | WAITING | 0 |
 | 已完成 | P0-P10 全闭合✅ · 论文 P0-P10 回填+clean compile✅ · token 选择器全 9 臂✅ · P10 77.5% vs P0 p=0.0004 显著正 vs P8 p=0.022 显著正(fix 生效) vs P7 p=0.180 NS✅ · P9 80.0% vs P0 NS vs P7 NS✅ · P8 GRPO 70.83% vs P7 p=0.0026 显著负✅ · P7 82.5% 新高✅ · P6 76.67%✅ · WaveView p=0.008✅ · 方法论报告✅ · 评测集 120 题 18 技能✅ |
 | 当前动作 | P11 VA-SPO 训练启动（动态非对称 clipping · GPU6） · watcher 就绪 |
 | 下一步 | P11 eval → 报告 v241 → 论文 P11 回填（如显著） · 方案 A/F（待 .75 恢复） |
 | 阻塞 | .75+36.15 不可达=infra |
-| 更新 | **2026-12-12 (wake#19000)**：P11 VA-SPO step 40/300 · reward=0.300 exact=0 · ratio 崩塌 0.100 · sig_r≈0.005 · ETA ~8.0h · watcher 就绪 · .75+36.15 仍不可达=infra。 |
+| 更新 | **2026-12-12 (wake#19100)**：P11 VA-SPO ~step 53/300（日志缓冲于 step 40）· reward=0.300 exact=0 · ratio 崩塌 0.100 · sig_r≈0.005 · ETA ~7.5h · watcher 就绪 · .75+36.15 仍不可达=infra。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
