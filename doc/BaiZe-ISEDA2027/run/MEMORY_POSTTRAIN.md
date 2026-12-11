@@ -5,15 +5,15 @@
 
 WAITING: 0
 
-> 🟢 **wake1461（2026-12-11 13:0x · heartbeat · 全线 standby · 无新令）**：
-> - **infra 健康**：RAG :9003 UP(health=ok,4049 api_desc) / MCP :18888 UP / tunnel :3333 UP（三证全过）
+> 🟢 **wake1462（2026-12-11 13:2x · heartbeat · 全线 standby · 无新令）**：
+> - **infra 健康**：RAG :9003 UP(health=ok,4049 api_desc) / MCP :18888 UP(SSE 200) / tunnel :3333 UP(hostname=hfeg0tedaap02)（三证全过）
 > - **GPU**：GPU4-6 全空 / GPU7=vision 13GB / GPU0-3=root SGLang（不碰）
-> - **pretrain 现状**：step~451k/700k ETA≈2027-01-03
+> - **pretrain 现状**：iter~450k/700k（data wake19600）ETA≈2027-01-03
 > - **全线 standby**：survey 17 模型闭合✅ / A0 5-run✅ / A1 5-run✅ / R0+R2 负结果✅ / P0-P3✅。**主线 SFT/RL 阻塞 pretrain ckpt**
-> - **git**：fetch origin → 1 new commit (data heartbeat 3f3dfb7569)；pull blocked by MEMORY_DATA.md 本地改动（非本线，不碰）；本线文件无 diff vs origin
-> - **ops inbox**：无 posttrain 新令（最新 RUN_ID 362 = harness .29 吞吐只读）
+> - **git**：fetch origin → HEAD 9c54535947 (data heartbeat)；本线文件无 diff vs origin
+> - **ops inbox**：无 posttrain 新令（最新 RUN_ID 362 = harness .29 吞吐只读，SKIP on .17）
 >
-> 📦 **wake1460（2026-12-11 13:0x · heartbeat · 全线 standby · 无新令）**→ 要点：infra 三证 UP; GPU4-6 全空; pretrain step~451k ETA≈2027-01-03; git clean。已被 wake1461 取代。
+> 📦 **wake1461（2026-12-11 13:0x · heartbeat · 全线 standby · 无新令）**→ 要点：infra 三证 UP; GPU4-6 全空; pretrain step~451k ETA≈2027-01-03; git clean。已被 wake1462 取代。
 > 📦 **wake1459（2026-12-11 12:5x · heartbeat · 全线 standby · 无新令）**→ 要点：infra 三证 UP; GPU4-6 全空; pretrain step~451k ETA≈2027-01-03; git clean。已被 wake1460 取代。
 > 📦 **wake1458（2026-12-11 12:5x · heartbeat · git 冲突清理 + GPU4 释放 · 全线 standby）**→ 要点：stale rebase-apply+3 unmerged(非本线)用 origin/main 解决→ff ee85815; MiniCPM5-1B verify kill→GPU4-6 全空; infra 三证 UP。已被 wake1459 取代。
 > 📦 **wake1457（2026-12-11 12:3x · HTML survey 报告更新至 17 模型最终版 · survey 闭合）**→ 要点：HTML 报告 17 模型最终版; MiniCPM5-1B=72.15%/MiniCPM5-2B survey=39.87%/Ministral-3-8B=39.24%/Qwen3.5-2B=3.80%; stale rebase-apply 清理。已被 wake1458 取代。
