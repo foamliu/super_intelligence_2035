@@ -1,8 +1,8 @@
-WAITING: 0 — **🟢 训练健康(iter=455517·loss avg10=1.531·step~7.9s·0NaN·0Skip·16GPU 100%)·**MiniCPM5-2B 参照线 DONE(L1 Avg=66.12%/L2 Avg=58.50%)·**BaiZe 450k L1+L2 DONE(L1=58.25%/L2=16.67%)·报告已刷新含450k L1+L2行+参照线**·SVG✅+S2健康✅·**L1趋势:410k=59.0%→420k=59.4%→430k=56.4%→440k=54.8%→450k=58.25%↑·L2趋势:410k=18.2%→420k=21.0%→430k=18.2%→440k=20.2%→450k=16.67%↓**·ETA~2027-01-03**
+WAITING: 0 — **🟢 训练健康(iter=455692·loss avg10=1.482·grad-norm=0.078·step~7.9s·0NaN·0Skip·16GPU 95-100%)·**MiniCPM5-2B 参照线 DONE(L1 Avg=66.12%/L2 Avg=58.50%)·**BaiZe 450k L1+L2 DONE(L1=58.25%/L2=16.67%)·报告已刷新含450k L1+L2行+参照线**·SVG✅+S2健康✅·**L1趋势:410k=59.0%→420k=59.4%→430k=56.4%→440k=54.8%→450k=58.25%↑·L2趋势:410k=18.2%→420k=21.0%→430k=18.2%→440k=20.2%→450k=16.67%↓**·ETA~2027-01-03**
 
 > MiniCPM5-2B 参照 L1 Avg=66.12% / L2 Avg=58.50%（llama.cpp, limit=100）
 
-> 📋 **心跳（22:20·12-11）· ✅ 训练健康·iter=455517/700k(TB lm_loss avg10=1.531·grad-norm last5=[0.089,0.077,0.089,0.089,0.087]正常·lr=0.001·loss-scale=1.0·step~7.9s·0NaN·0Inf·0Skip·batch=256)·latest_ckpt=454000(18:54落盘✅)·pretrain_launcher PID2003902 alive·train.sh PID1987411 alive·master_addr=10.239.2.12·.12 8×67-100%/75GB+.29 8×56-100%/75GB(16GPU全活)·L1 autoqueue(PID3110126 alive·450k DONE·sleeping 300s→460k)·L2 autoqueue(PID2611414 alive·450k DONE·sleeping 300s→460k)·报告含450k+参照线·MiniCPM5-2B参照线COMPLETE·SVG✅·S2健康✅·next ckpt=456000(ETA~23:15·~483步×7.9s≈1.1h)·next eval=460k(ETA~08:00 12-12)·eval未拖训练·**下轮**:监控训练→456k ckpt落盘→等460k L1+L2 eval
+> 📋 **心跳（22:42·12-11）· ✅ 训练健康·iter=455692/700k(TB lm_loss=1.4988·avg10=1.4820·grad-norm=0.078(last5=[0.085,0.083,0.074,0.080,0.078]正常)·lr=0.001·loss-scale=1.0·batch=256·0NaN·0Inf·0Skip)·latest_ckpt=454000(18:54落盘✅)·pretrain_launcher alive(PID2183975-78 on .12)·master_addr=10.239.2.12·.12 8×95-100%/75GB+.29 8×97-100%/75GB(16GPU全活)·L1 autoqueue(PID3110126 alive·450k DONE·sleeping 300s→460k)·L2 autoqueue(PID2611414 alive·450k DONE·sleeping 300s→460k)·报告含450k+参照线·next ckpt=456000(ETA~23:55·~308步×7.9s≈40min)·next eval=460k(ETA~01:30 12-12)·eval未拖训练·**下轮**:监控训练→456k ckpt落盘→等460k L1+L2 eval
 
 > 📋 **心跳（22:12·12-11）· ✅ 训练健康·iter=455481/700k·latest_ckpt=454000·两autoqueue存活等460k·报告已刷新** → 已归档
 
@@ -62,8 +62,8 @@ WAITING: 0 — **🟢 训练健康(iter=455517·loss avg10=1.531·step~7.9s·0Na
 
 > 📋 **#5300 心跳（13:24·12-07）· ✅ S1/S2 重叠.npy文档级实测任务闭合** · 实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · 逐类web 1.14%/code 0.07%/math 18.51% · vs #4221旧52.16%→降幅48.0pp · **交付**：reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html(22KB) + pretrain/measure_s1s2_overlap_npy.py
 
-## 进度快照（#355517 · 2026-12-11 22:20）· WAITING=0
-**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter=455481/700000(TB lm_loss avg20=1.486·grad-norm=0.079·lr=0.001·loss-scale=1.0·step~7.9s·0NaN·0Inf·0Skip·batch=256) · 16GPU全活(.12 8×100%/75GB+.29 8×100%/75GB) · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash · **ckpt=454000(✅落盘)** · next=456000(ETA~23:20·~519步×7.9s)
+## 进度快照（#355692 · 2026-12-11 22:42）· WAITING=0
+**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter=455692/700000(TB lm_loss avg10=1.482·grad-norm=0.078·lr=0.001·loss-scale=1.0·step~7.9s·0NaN·0Inf·0Skip·batch=256) · 16GPU全活(.12 8×95-100%/75GB+.29 8×97-100%/75GB) · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash · **ckpt=454000(✅落盘)** · next=456000(ETA~23:55·~308步×7.9s)
 **S1/S2 重叠 .npy 实测**：**✅ 已闭合(#5300·12-07令)** · .npy文档级实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · vs #4221旧52.2%降幅48.0pp/92.0%相对 · 交付: reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html
 **ETA（口径定稿 2026-12-07 用户令）**：≈ **2027-01-03** · 剩余 ~244,519 step × 7.9 s ≈ 22.4 天 · 旧口径 `2026-12-25` 作废
 
@@ -80,7 +80,7 @@ WAITING: 0 — **🟢 训练健康(iter=455517·loss avg10=1.531·step~7.9s·0Na
 
 **当前数据口径**: TSV=`configs/blend_s2_preblend.tsv`(9src) · cursor=`cursor_offsets_350k_120shard.json` · 9src/120shard/web40/code40/math20
 
-**下一步**: 监控训练等456k ckpt落盘(~23:20)→460k ckpt(~08:00 12-12)→下次L1/L2 eval=460k(auto-trigger) · 当前21:50·距456k ckpt约1.5h
+**下一步**: 监控训练等456k ckpt落盘(~23:55)→460k ckpt(~01:30 12-12)→下次L1/L2 eval=460k(auto-trigger) · 当前22:42·距456k ckpt约40min
 
 ---
 
