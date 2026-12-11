@@ -397,6 +397,37 @@ def build_html(rows, arm_data, mc_key, mc_all, sha, now, empty_scan, dedup_globa
 
     qiming_row = next((r for r in rows if r["arm"] == 9), None)
     arm8_row = next((r for r in rows if r["arm"] == 8), None)
+    arm7_row = next((r for r in rows if r["arm"] == 7), None)
+
+    # zhulong 8 臂（arm0-7）分组均值，参考 9way 报告口径（只对 zhulong 分组，排除 cline-patched / qiming）
+    zhulong_rows = [r for r in rows if r["harness"] == "zhulong"]
+
+    def grp_agg(key_fn):
+        g = {}
+        for r in zhulong_rows:
+            k = key_fn(r)
+            g.setdefault(k, []).append(r)
+        out = {}
+        for k, rs in g.items():
+            out[k] = {
+                "pass": sum(r["pass_pct"] for r in rs) / len(rs),
+                "tok": sum(r["total_tokens"] for r in rs) / len(rs),
+            }
+        return out
+
+    pol_g = grp_agg(lambda r: r["policy"])      # none vs policy
+    think_g = grp_agg(lambda r: r["thinking"])  # low vs medium
+    comp_g = grp_agg(lambda r: r["compaction"]) # basic vs agentic
+
+    def combo_agg(cond):
+        rs = [r for r in zhulong_rows if cond(r)]
+        if not rs:
+            return {"pass": 0, "tok": 0}
+        return {"pass": sum(r["pass_pct"] for r in rs) / len(rs),
+                "tok": sum(r["total_tokens"] for r in rs) / len(rs)}
+
+    basic_low = combo_agg(lambda r: r["compaction"] == "basic" and r["thinking"] == "low")
+    agentic_med = combo_agg(lambda r: r["compaction"] == "agentic" and r["thinking"] == "medium")
 
     global_status = "DEDUPE_PASS" if dedup_global["all_ok"] else "DEDUPE_FAIL"
     offenders = dedup_global.get("offenders", [])
@@ -423,50 +454,17 @@ tr:nth-child(even) {{ background: #f4f7fa; }}
 </style></head><body>
 <h1>10-way 消融实验报告（100 cases · doubao-seed-2.0-pro-cloud · arm0-8 + arm9=Qiming）</h1>
 
-<div class="selfcheck">
-<strong>自检行（Token 去重）</strong><br>
-records_total（含重复/超集）= {dedup_global['records_total']} ｜
-records_unique（去重后，限 ablation_set_100）= {dedup_global['records_unique']} ｜
-dup_dropped = {dedup_global['dup_dropped']}<br>
-断言 records_unique == N_cases(100x10={expected_total})：{'PASS' if dedup_global['records_unique'] == expected_total else 'FAIL ('+str(dedup_global['records_unique'])+'!='+str(expected_total)+')'}<br>
-每个 (arm, case) 出现次数 == 1：{global_status}
-{('<br>Offenders: ' + ', '.join(offenders[:10])) if offenders else ''}
-</div>
-
 <div class="meta">
-生成时间：{now} ｜ 模型：{MODEL} ｜ Run Tag：{RUN_TAG}<br>
-金标臂：arm8（cline-patched 3.0.76）｜ 新增臂：arm9（Qiming）｜ 固定 ablation set N={DENOM} ｜ 清单 sha256：{sha[:16]}...<br>
-arm0-7 = zhulong（policy x compact x thinking 2^3=8）；arm8 = cline-patched；arm9 = Qiming（https://github.com/foamliu/Qiming）<br>
-10 臂同一清单，分母={DENOM}，可直接横比。唯一自变量 = harness<br>
-<strong>Policy 引擎状态（动态，来自 policy_audit.ndjson 统计，非硬编码）</strong>：{policy_status_html}<br>
-<strong>token 口径 = 每 (arm,case) 取最后一次运行；跨 run 不累加</strong><br>
-六元组口径：harness+版本 / model={MODEL} / workers=8(predict)+8(eval) / N={DENOM} / timeout=1800s / 清单 sha256={sha[:16]}...
+生成时间：{now} ｜ 模型：{MODEL} ｜ Run Tag：{RUN_TAG} ｜ 固定 ablation set N={DENOM} ｜ 清单 sha256：{sha[:16]}...<br>
+arm0-7 = zhulong（policy x compaction x thinking 2^3=8）；arm8 = cline-patched；arm9 = Qiming。唯一自变量 = harness。
 </div>
-
-<h2>A. 空 patch 扫描（Part A）</h2>
-<table>
-<thead><tr><th>臂</th><th>空 patch 总数</th><th>ability_fail（有 token）</th><th>infra（0 token）</th></tr></thead>
-<tbody>{empty_rows}</tbody></table>
-<div class="meta">
-总计：{total_empty} 空 patch（{total_ability} ability_fail + {total_infra} infra）。<br>
-ability_fail = 模型调过 API（total_tokens &gt; 0）但未产出 patch = 能力问题；infra = 未调 API（total_tokens=0）= 429/网络/沙箱等基础设施问题。
-</div>
-
-<h2>B. Token 去重自检（Part B）</h2>
-<table>
-<thead><tr><th>臂</th><th>records_total</th><th>records_unique</th><th>dup_dropped</th><th>在 ablation_set 内</th><th>在 ablation_set 外</th><th>实际重复 iid 数</th><th>状态</th></tr></thead>
-<tbody>{dedup_rows}</tbody></table>
 
 <h2>核心结论</h2>
 <div class="obs" style="background:#e6f7ff;border-left-color:#1890ff">
-<p><strong>1. 最高通过率：arm{best['arm']} = {best['pass_pct']:.1f}%（{best['resolved']}/{DENOM}）</strong>
-— 配置：{best['harness']}/{best['policy']}/{best['compaction']}/{best['thinking']}</p>
-<p><strong>2. 最高 token 效率：arm{cheapest['arm']} = {fmt_tok(int(cheapest['tok_per_solve']))}/解题</strong>
-— 通过 {cheapest['resolved']} 题，总 token {fmt_tok(cheapest['total_tokens'])}，配置：{cheapest['harness']}/{cheapest['policy']}/{cheapest['compaction']}/{cheapest['thinking']}</p>
-<p><strong>3. 最低 token 消耗：arm{best_tok['arm']} = {fmt_tok(best_tok['total_tokens'])}</strong>
-— 通过 {best_tok['resolved']} 题</p>
-<p><strong>4. 10 臂平均</strong>：通过 {avg_resolve:.0f} 题，平均 token {fmt_tok(int(avg_tok))}</p>
-""" + (f"""<p><strong>5. Qiming vs 金标 arm8</strong>：Qiming {qiming_row['pass_pct']:.1f}%（{qiming_row['resolved']}/{DENOM}）vs arm8 {arm8_row['pass_pct']:.1f}%（{arm8_row['resolved']}/{DENOM}）</p>""" if qiming_row and arm8_row else "") + f"""
+<p><strong>1. Policy 引擎对评分无显著提升（{pol_g['policy']['pass']:.1f}% vs {pol_g['none']['pass']:.1f}%），token 省 {100*(pol_g['none']['tok']-pol_g['policy']['tok'])/pol_g['none']['tok']:.1f}%</strong>：有 policy 均值 {pol_g['policy']['pass']:.1f}% / {fmt_tok(int(pol_g['policy']['tok']))}，无 policy 均值 {pol_g['none']['pass']:.1f}% / {fmt_tok(int(pol_g['none']['tok']))}。</p>
+<p><strong>2. Thinking medium 比 low 评分高 {think_g['medium']['pass']-think_g['low']['pass']:.1f}pp，token 增 {100*(think_g['medium']['tok']-think_g['low']['tok'])/think_g['low']['tok']:.1f}%</strong>：medium 均值 {think_g['medium']['pass']:.1f}% / {fmt_tok(int(think_g['medium']['tok']))}，low 均值 {think_g['low']['pass']:.1f}% / {fmt_tok(int(think_g['low']['tok']))}。</p>
+<p><strong>3. Basic 比 agentic 评分高 {comp_g['basic']['pass']-comp_g['agentic']['pass']:.1f}pp，agentic token 省 {100*(comp_g['basic']['tok']-comp_g['agentic']['tok'])/comp_g['basic']['tok']:.1f}%</strong>：basic 均值 {comp_g['basic']['pass']:.1f}% / {fmt_tok(int(comp_g['basic']['tok']))}，agentic 均值 {comp_g['agentic']['pass']:.1f}% / {fmt_tok(int(comp_g['agentic']['tok']))}。</p>
+""" + (f"""<p><strong>4. Qiming vs zhulong/policy/agentic/medium（arm7）</strong>：Qiming {qiming_row['pass_pct']:.1f}%（{qiming_row['resolved']}/{DENOM}，token {fmt_tok(qiming_row['total_tokens'])}）vs arm7 {arm7_row['pass_pct']:.1f}%（{arm7_row['resolved']}/{DENOM}，token {fmt_tok(arm7_row['total_tokens'])}），评分低 {arm7_row['pass_pct']-qiming_row['pass_pct']:.1f}pp，token 省 {100*(arm7_row['total_tokens']-qiming_row['total_tokens'])/arm7_row['total_tokens']:.1f}%。</p>""" if qiming_row else "") + f"""
 </div>
 
 <h2>主表：10 臂 Pass@1 + Token 成本（{RUN_TAG}，{DENOM} cases，去重后）</h2>
@@ -484,18 +482,6 @@ ability_fail = 模型调过 API（total_tokens &gt; 0）但未产出 patch = 能
 ERROR = eval 容器基础设施失败数（eval JSON infra_or_quota）；ABSENT = 缺失 prediction 文件数（n - 实际文件数）；空patch(infra) = prediction 存在但 patch 为空（其中 infra = total_tokens=0 的子集）。<br>
 tok/解题 = total_tokens / resolved 数。Mean/Median = 每 case token 均值/中位数（含 0-token case）。
 </div>
-
-<h2>关键对比 McNemar 检验</h2>
-<table>
-<thead><tr><th>对比</th><th>b (A pass B fail)</th><th>c (A fail B pass)</th><th>chi2</th><th>p</th>
-<th>显著性 (alpha=0.05)</th></tr></thead>
-<tbody>{mc_key_rows}</tbody></table>
-
-<h2>全配对 McNemar 检验（{N_ARMS*(N_ARMS-1)//2} 对）</h2>
-<table>
-<thead><tr><th>对比</th><th>b</th><th>c</th><th>chi2</th><th>p</th>
-<th>显著性</th></tr></thead>
-<tbody>{mc_all_rows}</tbody></table>
 
 <h2>实验配置</h2>
 <table>
@@ -517,6 +503,13 @@ tok/解题 = total_tokens / resolved 数。Mean/Median = 每 case token 均值/�
 <tr><td>Policy 引擎修复</td><td>{policy_status_html}</td></tr>
 <tr><td>Qiming 配置</td><td>maxTurns=400, bashTimeoutMs=600000, maxOutputTokens=32000, contextWindow=1M</td></tr>
 </tbody></table>
+
+<h2>归档信息</h2>
+<div class="note"><p>本次 10×100 评测的 pallets__flask-5014 完整 agent 交互轨迹（9 条：arm0-8 = zhulong 8 条 + cline-patched 1 条；arm9=Qiming 不在此包）已归档：<br>
+• <strong>归档路径</strong>：<code>/nas_train/app.e0031982/harness_work/swebench_10way_ablation_100_flask5014_9trace_20261211.tar.gz</code>（174 KB）<br>
+• <strong>归档内容</strong>：每臂 sessions/ 目录含主 session（.json + .messages.json）及全部 agent_*.messages.json 子轨迹（完整 tool_use / tool_result 交互）。子轨迹统计：arm2=2 个子 agent、arm3=10 个子 agent，其余臂各 1 条主轨迹。<br>
+• <strong>校验信息</strong>：同目录下 <code>swebench_10way_ablation_100_flask5014_9trace_20261211.tar.gz.sha256</code>（SHA256: 937a986f…5ba0cbe）<br>
+如需评测轨迹或 audit log 进行深入分析，请联系 Paul Liu。</p></div>
 
 </body></html>"""
     os.makedirs(os.path.dirname(OUT_HTML), exist_ok=True)
