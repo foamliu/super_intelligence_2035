@@ -1,16 +1,26 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
-<!-- HEALTH: 2026-12-11 10:0x: 用户令(最新)=启动 10×500(完整 SWE-bench Verified 500 题)。已建 5 脚本(launch/eval/gen_report/policy_config_hash/canary 全 500 版)+canary 跑通(policy 臂4-7 plugin.ready+deny、arm8 无audit、agent 出 patch)→已放 500 全量 predict(10臂 workers=8, RUN_TAG=doubao10x500)。predict 运行中。WAITING:1=predict 运行中。 -->
+<!-- HEALTH: 2026-12-11 10:1x: 用户令(最新)=验证 qiming/其它配置 trace 是否落 /nas_inference 盘。已逐臂核验全 OK：qiming(arm9) 4 文件齐(transcript/meta/session.log/outputs)；cline/zhulong(arm0-8) cline_data_ablate_*_doubao10x500 均产 *.messages.json+*.json；--data-dir/QIMING_HOME_ROOT 全部指向 /nas_inference，无旧 cline_harness_data//dev/shm trace 残留。10×500 predict 运行中。WAITING:1=predict 运行中。 -->
 <!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 修复前 policy 引擎未加载(轴1)、arm8 误带 policy(轴2)。run3/run1/run2 policy 结论作废已加 INVALID 水印。RCA: reports/report_harness_policy_config_rca_zh.html（B1-B5 VERIFIED；B6 追溯式 PARTIAL） -->
 ```
 PHASE:        Phase 6 · 10×500 全量评测（2026-12-11 用户令：完整 SWE-bench Verified 500 题）
-已完成:       建 launch/eval/gen_report/policy_config_hash/canary 5 个 500 版脚本 · canary 每臂 1 题跑通（policy 4-7 plugin.ready+deny、arm8 0audit、agent 出 patch、arm9 qiming 出预测）· 放 500 全量 predict（10 臂 workers=8）
-当前动作:     wake1335 10:0x: 已放 10×500 全量 predict（RUN_TAG=doubao10x500，500 题，arm0-8 zhulong/cline + arm9 qiming），predict 异步运行中。
+已完成:       建 launch/eval/gen_report/policy_config_hash/canary 5 个 500 版脚本 · canary 每臂 1 题跑通 · 放 500 全量 predict（10 臂 workers=8）· trace 落 NFS 逐臂核验全 OK（2026-12-11 最新令）
+当前动作:     wake1336 10:1x: 完成「trace 落 /nas_inference」逐臂核验（10 臂全 OK，无需修复）；predict 异步运行中。
 下一步:       下次唤醒巡检 predict 进度（launch_doubao_10x500.sh status）；全收口后跑 eval_doubao_10x500.sh → gen_report_10way_doubao_pro_500.py
 阻塞:         无（predict 运行中）
 ERROR_COUNT:  0
 ```
+
+## wake1336 10:1x · 用户令（2026-12-11 最新）· 验证 trace 是否落 /nas_inference 盘 —— 逐臂核验全 OK
+
+- **结论（10 臂全 OK，无 FAIL，无需修复）**：
+  - **qiming (arm9) OK**：canary 题 `astropy__astropy-12907` 落 `/nas_inference/app.e0031982/harness_traces/qiming_arm9_sessions/astropy__astropy-12907/sessions/20261211-095042-386a81/`，四件齐全：`transcript.json`(85902B)、`meta.json`(496B)、`session.log`(1198B)、`outputs/output-001.log`(76869B)。另有 django-11099/astropy-13033/astropy-13236 共 4 case 均三件齐（部分无 outputs 属正常）。
+  - **cline/zhulong (arm0-8) OK**：每臂 `cline_data_ablate_<id>_doubao10x500/<harness>__<iid>/sessions/` 下 `*.messages.json`+`*.json` 均真实产生。计数（messages.json/dirs）：arm0 37/11、arm1 33/9、arm2 37/10、arm3 38/8、arm4 14/14、arm5 10/10、arm6 15/15、arm7 11/11、arm8(cline-patched) 10/10。
+  - **旧 `cline_data/`（无 tag）为空 = 正常**：那是 wake1332 迁移播种残留目录，不是本次 10×500 的活跃路径；活跃路径带 `_ablate_*_doubao10x500` 后缀，均已有真实数据。
+- **命令行核验**：全部运行中 bun 进程 `--data-dir` 均指向 `/nas_inference/.../cline_data_ablate_*_doubao10x500/`；git workdir 仍在 /dev/shm（按令第 4 条允许，可 re-clone）；🚫 无任何进程用旧 `/nas_train/.../cline_harness_data` 或把 trace 写 /dev/shm。
+- **源码核验**：`run_verified_full.py:66-67` `DATA_DIRS` 默认 `/nas_inference/.../cline_data{WORKDIR_TAG}`；`run_qiming_predict.py:33` `QIMING_HOME_ROOT` 默认 `/nas_inference/.../qiming_arm9_sessions`，且已删 `shutil.rmtree`。均落 NFS。
+- **10×500 predict 运行中**：arm9 qiming 已出 3 预测（astropy-12907/13033、predictions_qiming.json）；cline/zhulong 各臂持续产出。WAITING:1（predict 运行中）。
 
 ## wake1335 10:0x · 用户令（2026-12-11 最新）· 启动 10×500（完整 SWE-bench Verified 500 题）
 
