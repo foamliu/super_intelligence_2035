@@ -5035,3 +5035,15 @@
 | 2026-12-11 | 拍张舌头照片就能判断体质 "AI中医"究竟能看准多少？ | 中新网 | news（第 443 轮 · §4） | https://www.chinanews.com.cn/jk/2026/12-11/10747000.shtml |
 | 2026-12-11 | OpenAI 被曝解散数学团队 | 量子位 | news（第 443 轮 · §5） | https://www.qbitai.com/2026/12/516523.html |
 | 2026-12-11 | 图灵奖得主萨顿团队共建北京"机器人幼儿园"：不靠人类演示，从零开始"试错成长" | 中新网 | news（第 443 轮 · §6） | https://www.chinanews.com.cn/sh/2026/12-11/10747022.shtml |
+| 2026-12-11 | 谷歌 AI 再攻生命科学：DeepMind 推出 AlphaFold Kinome 模型，从预测蛋白质结构到破解细胞“通信网络” | IT之家 | news（第 444 轮 · §1） | https://www.ithome.com/1/040/153.htm |
+| 2026-12-11 | 微信视觉团队开源全模态向量模型 WeMM-Embedding-Omni，不仅能看视频帧还能听声音 | IT之家 | news（第 444 轮 · §1） | https://www.ithome.com/1/040/675.htm |
+| 2026-12-11 | 消息称快手可灵 AI 全新 4.5 preview 模型已启动超前内测，支持 45 秒画面内容直出 | IT之家 | news（第 444 轮 · §1） | https://www.ithome.com/1/040/748.htm |
+| 2026-12-11 | 消息称字节预计先推 Seedance 2.6 模型，接招阿里 HappyWan | IT之家 | news（第 444 轮 · §1） | https://www.ithome.com/1/040/731.htm |
+| 2026-12-11 | 一句话让机器人学会绘画、下棋：宇树 UnitreeRobotSkills 技能库开源，无需训练模型 | IT之家 | news（第 444 轮 · §1） | https://www.ithome.com/1/040/732.htm |
+| 2026-12-11 | 雷鸟发布第四代彩色光学系统，iO+ AI 智能眼镜亮相 | IT之家 | news（第 444 轮 · §1） | https://www.ithome.com/1/040/750.htm |
+| 2026-12-11 | 贾跃亭旗下 FFR 交付首台工业人形机器人，All New Futurist Ultra 标价 12.99 万美元 | IT之家 | news（第 444 轮 · §1） | https://www.ithome.com/1/040/749.htm |
+| 2026-12-11 | 微软 .NET Framework 远程代码执行漏洞已遭利用，国家互联网应急中心发布提醒 | IT之家 | news（第 444 轮 · §2） | https://www.ithome.com/1/040/723.htm |
+| 2026-12-11 | 美国网络司令部内网遭入侵，五角大楼已下令隔离软件开发系统 | IT之家 | news（第 444 轮 · §2 · 军事只记不发） | https://www.ithome.com/1/040/755.htm |
+| 2026-12-11 | SpaceXSI 拟建约六层楼高隔音墙，缓解密西西比州数据中心电厂噪音 | IT之家 | news（第 444 轮 · §4） | https://www.ithome.com/1/040/736.htm |
+| 2026-12-11 | 苹果在上海办了场 Apple at Work，用 Mac 和 iPad 跑端侧 AI，这几家企业都干了 | IT之家 | news（第 444 轮 · §4） | https://www.ithome.com/1/040/757.htm |
+| 2026-12-11 | 小米 AI 眼镜 Pro 搭载恒玄科技 BES2800BP 芯片：集成多核 CPU，支持低功耗 Wi-Fi 6 | IT之家 | news（第 444 轮 · §5） | https://www.ithome.com/1/040/747.htm |
