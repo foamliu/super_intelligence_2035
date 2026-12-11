@@ -133,3 +133,76 @@
 🚫 不推 forge fix_note（无可用修复）· 🚫 不改 case 文件（concurrent in-flight）·
 infra 降级（铁律2，🚫 非能力结论）· P0 shard==C=1（AetherCellInstPatternBuild 仍 fixing，
 AutoViaPFAudit 已被 concurrent 回推清出）。
+
+## r2430 突破：pyAether build+readback 全链路实测确认（2026-12-11，fresh-session eda_flow probe）
+
+**关键纠错**：r2425-r2429 五轮 deferral 的核心依据「dbCrtInst 返回 None + emyDesign dir() 空 无 readback API」是**错误结论**，
+根因 = 用了不存在的 tech lib `cxmt10G3_LP`（沙盒无此 PDK）。换 `attachTechLib="basic"` 后全链路打通。
+
+### 实测确认（eda_flow run_code host=aether，单 session 内 build+readback）
+
+**BUILD（全部 GREEN）**：
+- `dbCreateLib(LIB, attachTechLib="basic")` → 返回 `db: 0x...`，lib 落盘（`.oalib` + `data.dm` + `<cell>/layout/layout.oa`）
+  - ⚠️ `attachTechLib="cxmt10G3_LP"` / `"TECHLIB"` / `"zlc_work"` 全部 created=False（沙盒无这些 PDK）；**只有 `"basic"` 可用**
+  - `dbCreateLib(LIB)` 不带 tech 也能创建 lib（r=db:0x... in_libs=True）
+- `dbNewCellView(LIB, cell, "layout", "maskLayout")` → 返回 `db: 0x...`（emyDesign）
+- `emyPointF(x, y)` → 必须两参数（**非 tuple**：`emyPointF((x,y))` 报 TypeError）；`emyBoxF(x0,y0,x1,y1)` 四参数 OK
+- `dbCrtInst(cv=cv, point=pt, lib=LIB, cell=cn, view="layout", inst="I0")` → 返回 `db: 0x...`（emyInst）✅ **非 None**
+  - 关键：传 `lib=`/`cell=`/`view=` 字符串（**不传 master=None**），API 内部解析 master
+- `dbCheckAndSaveDesign(cv=cv)` → 返回 `False`（⚠️ save 报 False 但 `.oa` 文件仍落盘；session 内 readback 正常）
+
+**READBACK（全部 GREEN，单 session 内）**：
+- `dbOpenCV(lib=LIB, cell=cell, view="layout")` → 返回 `db: 0x...`（emyDesign，214 个公共属性/方法）✅ **非 None**
+  - ⚠️ **必须同一 run_code session**：跨 session lib 未注册 → dbOpenCV 返回 None
+- `cv2.instances`（属性非方法）→ 返回 tuple of emyScalarInst ✅
+- `cv2.bbox` → `(0.0, 10.0, 40.0, 10.0)` ✅
+- `cv2.cellName` → `"pcomb"` ✅
+- `cv2.shapes` → tuple of shapes（见下方 rect blocker）
+- **emyScalarInst 属性全可读**：
+  - `inst.name` → `"I0"` / `"I1"` / `"I2"`（instance 名）
+  - `inst.cellName` → `"p0"`（master cell）
+  - `inst.libName` → `"pl2_final"`（master lib）
+  - `inst.origin` → `(0.0, 10.0)` / `(20.0, 10.0)` / `(40.0, 10.0)` ← **横向排列可验（x 严格递增 + y 全等）**
+  - `inst.orient` → `"R0"`
+  - `inst.master` → `db: 0x...`（master design 对象）
+  - `inst.bbox` → 注意：master 无 shape 时 bbox 退化（0 宽）；master 有 shape 时应正常
+
+### 剩余唯一 blocker：rect 创建（tech lib 无 layer 定义）
+
+- `cv0.lpps` → `()`（"basic" tech 无任何 layer-purpose pair）
+- `dbCrtRect(cv=cv, bbox=box, layer="M1"/"1"/"drawing"/"metal1"/"poly"/"Metal1")` → **全返回 None**（layer 不存在）
+- `cv0.shapes` → `()`（rect 未创建）
+- **解法方向**（下轮）：① 找一个含 M1/M2/M3 layer 的 tech file（沙盒内 PDK 路径待查，可能 `/apps/empyrean/.../techfile` 或 `zlc_work` 实有 layer 但 attach 失败需另法加载）② 用 tech API 手动 define layer ③ 用 `aeCreateRect`（drawing-area 模型，可能绕过 tech layer 限制）④ 降级 rect 部分为 L1-static（仅 instance 部分走 L2.live）—— 但此法违反「断言只增不减」需慎重
+- **非能力结论**：是 tech lib 配置问题（沙盒只有 "basic" 通用 tech，无 PDK layer），属 infra 配置待解
+
+### check_live 设计（已可落地 instance 部分，rect 待 blocker 解）
+
+```
+check_live(sess):
+  # 1. 写候选脚本 build_cell_aether.py 到 workdir
+  # 2. 单次 run_code：exec 候选脚本（建 lib/cell/instance/rect/save）+ 同 session readback
+  code = open('build_cell_aether.py').read() + "\\n# === READBACK ===\\n" + readback_code
+  sess.run_code(code, lang='pyAether', host='aether', workdir=wd)
+  # 3. 解析 readback 输出（print 出来的 JSON），断言：
+  #   ① 新 cell 存在（dbOpenCV 非 None）
+  #   ② instances 数量 == 3
+  #   ③ 每个 inst.cellName 取自 source_cells
+  #   ④ inst.origin x 严格递增、y 全等（横向排列）
+  #   ⑤ inst.libName == target lib（未用其它 lib cell）
+  #   ⑥ [rect blocker 解后] shapes 数量==3、layer 按 spec、bbox 尺寸、与 instance 不重叠
+  #   ⑦ 只动新 cell（其它 cell 内容不变——reopen 其它 cell 验空）
+  #   ⑧ B 隐藏输入（不同 lib/cell/specs）跑出与 A 不同的 instance（反硬编码）
+```
+
+### 下轮接续动作（full-budget session）
+
+1. 解 rect blocker：查沙盒 PDK tech file 路径（`find /apps/empyrean -name '*tech*'` 经 eda_flow run_commands）或试 `aeCreateRect`
+2. rect 通后，单轮闭环 AetherCellInstPatternBuild-001 L2 升级：
+   - prompt 重写（交付物 = pyAether build_cell_aether.py，非纯 Python JSON 引擎）
+   - check_live 非侵入包装（原 check_static→_check_static_impl 保留 + check_live 新增 + check 兼容）
+   - reference build_cell_aether.py（复刻 trace build_cell_script.py 语义 + 上述 confirmed recipe）
+   - ≥2 negative（empty_shell / 只建 cell 不放 instance / instance 重叠）
+   - .75 实跑自验（reference PASS + negative 全 FAIL + §4.9 三假 FAIL）
+   - case JSON: judge_layers=['L0','L1','L2.live'] + test field resync + test_rationale 补 live 断言
+   - Lite sync + live_eval_changes.tsv 登记（jl [L1]→[L0,L1,L2.live] 口径变更）+ forge POST /fix
+3. AutoViaPFAudit-001（Virtuoso SKILL）：需 separate probe（SKILL backend r2428 报 cxmt env init 错，待重试验）
