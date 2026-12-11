@@ -28,7 +28,8 @@
 5. **arm5(qiming)**：查其 `transcript.json`/`meta.json` 是否记录 thinking 配置；有则核验，**没有就写 `BLOCKED(未记录)`**，🚫 猜。
 6. **判据**：每臂每项 `OK`/`FAIL` + **证据三件套**（文件绝对路径 + 字段/工具名 + 值或计数）。任一 FAIL 必须定位是**脚本 bug / runtime 漂移 / 配置错**，如实写，不粉饰。
 7. **落盘**：`MEMORY_HARNESS.md` 顶部 HEALTH + 新节「trace 核验（6 臂 · 1211_doubao6x500）」；`ops/outbox.md` 追加一行结论；中文 HTML 简报 `run/reports/report_harness_trace_verify_6arm_zh.html`（单文件自包含、无 CDN，四问：怎么核 / 是否扎实 / 结果 / 严谨性自评与盲区）。
-8. **工具**：ops 已下发 `RUN_ID 364`（只读清点：trace 根目录、session 数、audit 行数、工具名计数、qiming 样本），直接拿它的输出做抽样底稿，不必另写探测。
+8. **工具**：ops 已下发 `RUN_ID 364`（只读清点）→ **其 stdout 在 outbox 被 relay 截断到 20000 字符**（`/tmp/cline_policy_*` 数百个文件挤掉 [4]–[8]），**完整清单在 `.29:/tmp/harness_trace_verify_1211_doubao6x500.txt`**；另下发 `RUN_ID 365`（只输出摘要 + 审计过滤口径自证）。直接读这两处做底稿，🚫 不要把全量列表再灌进 outbox。
+9. **审计过滤口径（重要）**：RUN 364 实测 `/tmp/cline_policy_*/policy_audit.ndjson` **tag_hits 全为 0**（审计行可能不含 run_tag）。若 `zhulong_policy` 同样不含 run_tag ⇒ 改用「sessionId 前缀 / 目录 mtime 落在本次起跑窗口（16:2x 之后）」过滤，并在报告里**写明用的是什么过滤规则**；🚫 不得因为"没有 tag"就把 audit 结论记成"无策略"。
 
 **WAITING: 0（立即执行）**。核验结果若发现配置错位，**先如实报，再由用户决定是否重跑**；🚫 自行改判据或删样本。
 

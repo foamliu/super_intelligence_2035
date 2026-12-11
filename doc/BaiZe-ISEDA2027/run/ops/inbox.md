@@ -1,4 +1,69 @@
 # OPS INBOX — 运维下发命令（外部运维编辑，中继只读）
+<!-- RUN_ID: 365 -->## RUN_ID 365 — 只读：取 RUN 364 的完整清单（outbox 被截断）+ 审计过滤口径自证
+
+> 背景：RUN 364 在 `.29` 已执行完，但 relay 把 stdout **截断到 20000 字符**（`/tmp/cline_policy_*` 数百个文件把 [4]–[8] 挤掉）。
+> 完整清单已由脚本落盘：`/tmp/harness_trace_verify_1211_doubao6x500.txt`。本 RUN **只读**、只输出摘要，不重复全量列表。
+
+```bash
+set -u
+h=$(hostname 2>/dev/null || echo '?')
+case "$h" in
+  *ap29*) ;;
+  *) echo "SKIP: traces on .29 (host=$h)"; echo "=== DONE 365 | $(date '+%F %T') ==="; exit 0 ;;
+esac
+echo "[host] $h $(date '+%F %T')"
+T=/nas_inference/app.e0031982/harness_traces
+D=doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full
+TAG=1211_doubao6x500
+F=/tmp/harness_trace_verify_$TAG.txt
+echo "== [A] inventory file =="
+[ -f "$F" ] && { wc -l "$F"; } || echo "MISSING $F"
+echo "== [B] audit dir census =="
+echo "zhulong_policy_dirs=$(ls -d /tmp/zhulong_policy_* 2>/dev/null | wc -l) cline_policy_dirs=$(ls -d /tmp/cline_policy_* 2>/dev/null | wc -l)"
+echo "== [C] zhulong_policy aggregate (lines/tag_hits/ready/deny) =="
+for f in /tmp/zhulong_policy_*/policy_audit.ndjson; do
+  [ -f "$f" ] || continue
+  printf '%s %s %s %s %s\n' "$(wc -l < "$f")" "$(grep -c -- "$TAG" "$f" 2>/dev/null || true)" "$(grep -c 'plugin.ready' "$f" 2>/dev/null || true)" "$(grep -c '"decision":"deny"' "$f" 2>/dev/null || true)" "$f"
+done | awk '{l+=$1;t+=$2;r+=$3;d+=$4;n++} END{printf "files=%d lines=%d tag_hits=%d plugin_ready=%d deny=%d\n",n,l,t,r,d}'
+echo "== [D] zhulong_policy top5 by lines =="
+for f in /tmp/zhulong_policy_*/policy_audit.ndjson; do
+  [ -f "$f" ] || continue
+  printf '%s %s %s\n' "$(wc -l < "$f")" "$(grep -c -- "$TAG" "$f" 2>/dev/null || true)" "$f"
+done | sort -rn | head -5
+echo "== [E] audit sample lines (key census) =="
+for f in $(ls -t /tmp/zhulong_policy_*/policy_audit.ndjson 2>/dev/null | head -1) $(ls -t /tmp/cline_policy_*/policy_audit.ndjson 2>/dev/null | head -1); do
+  [ -f "$f" ] || continue
+  echo "-- $f (mtime $(date -r "$f" '+%F %T'))"
+  head -2 "$f" | cut -c1-260
+done
+echo "== [F] per-arm token census on newest 2 traces =="
+for arm in 0 1 2 3 4 5; do
+  for d in "$T"/cline_data_ablate_${arm}_"$TAG" "$T"/cline_data_ablate_arm${arm}_"$TAG" "$T"/qiming_arm${arm}_sessions_"$TAG"; do
+    [ -d "$d" ] || continue
+    find "$d" -name '*.messages.json' -printf '%T@ %p\n' 2>/dev/null | sort -rn | head -2 | cut -d' ' -f2- > /tmp/_t365.txt
+    while read -r f2; do
+      [ -f "$f2" ] || continue
+      printf 'arm%s case=%s rac=%s run_commands=%s re=%s th=%s\n' "$arm" "$(basename "$(dirname "$(dirname "$f2")")")" \
+        "$(grep -o 'run_approved_command' "$f2" 2>/dev/null | wc -l)" \
+        "$(grep -o 'run_commands' "$f2" 2>/dev/null | wc -l)" \
+        "$(grep -o 'reasoning_effort' "$f2" 2>/dev/null | wc -l)" \
+        "$(grep -o '"thinking"' "$f2" 2>/dev/null | wc -l)"
+    done < /tmp/_t365.txt
+  done
+done
+echo "== [G] sections [4]-[8] from inventory (head 60) =="
+[ -f "$F" ] && sed -n '/== \[4\] per-arm newest 3/,$p' "$F" | head -60
+echo "== [H] predictions counts =="
+for d in "$D"/predictions_ablate_*_"$TAG" "$D"/qiming_arm*_sessions_"$TAG"; do
+  [ -d "$d" ] || continue
+  printf '%s=%s\n' "$(basename "$d")" "$(ls "$d"/*.json 2>/dev/null | wc -l)"
+done
+echo "=== DONE 365 | $(date '+%F %T') ==="
+```
+
+---
+
+
 <!-- RUN_ID: 364 -->## RUN_ID 364 — 只读清点：6×500 的 trace / policy audit / 工具名计数（供 policy+thinking 抽查）
 
 > 用户令 2026-12-11 22:35「抽查 trace 验证 policy 与 thinking level 配置」。从 `.29` 执行；**只读**：不 kill、不改配置、不打断 predict。
