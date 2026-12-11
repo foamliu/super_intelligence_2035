@@ -1,16 +1,29 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
-WAITING: 0
-<!-- HEALTH: 2026-12-11 10:4x: 新令「trace 必须隔离可回溯 + 报告带归档信息节 → 改脚本提交推送后重跑」。已改 4 脚本（qiming 按 run_tag 隔离 + 归档脚本 + 报告归档节），待 commit+push → 停 10×500 → 清旧产物 → 重跑。 -->
+WAITING: 1
+<!-- HEALTH: 2026-12-11 11:0x: 用户令「trace 必须隔离可回溯 + 报告带归档信息节 → 改脚本提交推送后重跑」全部闭环：canary 补 --run-tag(commit 9e9603c4eb) + 停旧 predict + 归档旧产物 + 重跑 canary(验证 qiming 落 tagged 目录) + 放 500 全量(10 臂已起 11:07)。predict 运行中。 -->
 <!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 修复前 policy 引擎未加载(轴1)、arm8 误带 policy(轴2)。run3/run1/run2 policy 结论作废已加 INVALID 水印。RCA: reports/report_harness_policy_config_rca_zh.html（B1-B5 VERIFIED；B6 追溯式 PARTIAL） -->
 ```
 PHASE:        Phase 7 · trace 按 run_tag 隔离 + 报告归档信息节 + 重跑（2026-12-11 新用户令）
-已完成:       改 run_qiming_predict.py（--run-tag 隔离 QIMING_HOME_ROOT）· launch_doubao_10x500.sh（arm9 传 --run-tag）· 新增 archive_traces_by_runtag.py（打包+size+sha256+per-arm case）· gen_report_10way_doubao_pro_500.py（归档信息节）
-当前动作:     wake1340 10:4x: 待 commit+push（脚本改动）→ 停 10×500 predict → 清旧产物（无 tag 的 qiming_arm9_sessions + 旧 predictions）→ 重跑 canary + 500 全量。
-下一步:       commit+push 后停 predict、清旧产物、重跑；重跑后巡检进度。
+已完成:       改 run_qiming_predict.py（--run-tag 隔离 QIMING_HOME_ROOT）· launch_doubao_10x500.sh（arm9 传 --run-tag）· canary_doubao_10x500.sh（arm9 补 --run-tag）· 新增 archive_traces_by_runtag.py · gen_report_10way_doubao_pro_500.py（归档信息节）· commit+push（804049e517 + 9e9603c4eb）· 停旧 predict · 归档旧产物 · 重跑 canary（qiming 落 tagged 目录验证 OK）· 放 500 全量
+当前动作:     wake1341 11:0x: 10×500 全量已重跑（10 臂 11:07 起，arm0-8 workers=8 + arm9 qiming workers=3，qiming trace → qiming_arm9_sessions_doubao10x500）。
+下一步:      predict 收口后 eval + gen_report（含归档信息节）+ archive_traces_by_runtag.py 打包 trace；期间巡检进度/429。
 阻塞:         无
 ERROR_COUNT:  0
 ```
+
+## wake1341 11:0x · 用户令（2026-12-11 最新）· trace 按 run_tag 隔离 → 改脚本提交推送后重跑（执行）
+
+- **顺序执行完毕**：改脚本 → commit+push → 停 predict → 清旧产物 → 重跑 canary + 500 全量。
+- **补修 canary**：`canary_doubao_10x500.sh` 的 arm9 qiming 启动原本缺 `--run-tag`（launch 版已带、canary 版漏了），已补 `--run-tag "$RUN_TAG"` → commit `9e9603c4eb` push。否则 canary 的 qiming trace 又会落无 tag 目录。
+- **停 predict**：`launch_doubao_10x500.sh stop` 杀光 arm0-8 + 代理（qiming 早已停、7 预测）。0 残留进程、0 代理。
+- **归档旧产物**（🚫 不删，mv 隔离）：
+  - trace → `/nas_inference/app.e0031982/harness_traces/legacy_pre_runtag_20261211_105845/`（`qiming_arm9_sessions_noruntag` + `cline_data_ablate_{0..8}_doubao10x500`）。
+  - predictions + progress → `swebench_verified_full/predictions_legacy_pre_runtag_20261211_105845/`。
+  - 清空 doubao10x500 日志 + config_hash manifest。
+- **重跑 canary**：qiming canary 落 `qiming_arm9_sessions_doubao10x500/astropy__astropy-12907/sessions/...`（transcript.json+meta.json+session.log 三件齐，52s）；policy 臂 4-7 audit 有 plugin.ready；arm8 cline_policy 0（无 policy）；legacy `qiming_arm9_sessions` 目录已不存在。✅ 隔离验证 OK。
+- **放 500 全量**：`launch_doubao_10x500.sh`（11:07 起）10 臂全 RUN，API 探活 200，qiming cmdline 含 `--run-tag doubao10x500`。config hash manifest 已写。
+- WAITING:1（predict 运行中）。
 
 ## wake1340 10:4x · 用户令（2026-12-11 最新）· trace 必须隔离可回溯 + 报告带归档信息节 → 改脚本提交推送后重跑
 
