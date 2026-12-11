@@ -1,8 +1,10 @@
 {
-  "p7_mean": 0.825,
-  "p9_mean": 0.8,
-  "delta": -0.025,
+  "p7_mean": 0.8230088495575221,
+  "p9_mean": 0.7964601769911505,
+  "delta": -0.02654867256637161,
   "mcnemar_b": 5,
   "mcnemar_c": 8,
-  "mcnemar_p": 0.581055,
-  "significant": 
+  "mcnemar_p": 0.5810546875,
+  "significant": false,
+  "n_common": 113
+}

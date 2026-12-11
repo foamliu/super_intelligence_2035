@@ -1,8 +1,15 @@
 WAITING: 0
 
-> 🚀 wake#14950 2026-12-11 16:35 · **报告 v211 · P9 rescue SFT eval run1=80.0% · run2=80.0%（2-run 完全一致 96/120）· run3 🔄 运行中**：
-> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v211：P9 eval run1+run2 均为 80.0%（96/120），2-run 完全一致（暗示 std=0）· run3 运行中（PID 726133 · GPU7 · port 30012 · watcher PID 581722 自动 McNemar vs P7/P0 · ETA ~17:10）。
-> .75 + 36.15 均不可达（infra 失败）——方案 A/F 仍阻塞。GPU6 空闲。**下一步**：① P9 eval 3-run 完成后更新报告 + 论文；② 方案 A/F 升级（待 .75 恢复）。**WAITING: 0**。
+> 🚀 wake#15000 2026-12-11 17:10 · **P9 rescue SFT 3-run eval ✅ 80.0%±0% · McNemar done · 论文 P9 回填 + clean compile ✅**：
+> **P9 rescue SFT 3-run eval**：80.0%±0%（96/120 × 3 完全一致）· cheat_rate=0。
+> **McNemar**（113 共同题，majority vote）：vs P0（SFT）b=14 c=11 **p=0.690 NS**；vs P7 b=5 c=8 **p=0.581 NS**。
+> **技能级 trade-off**：duty_cycle +12.5pp（25%→37.5%）、high_time_fraction +12.5pp（25%→37.5%）、counter_hex +12.5pp（87.5%→100%）救援生效；但 amplitude_read −50pp（50%→0%）、amplitude_pp −50pp（50%→0%）再次退化、protocol_ack −28.6pp（42.9%→14.3%）。
+> **救援—遗忘循环确认**：P9 捕获 oracle 空间 51%（vs P7 的 68%），第二轮 rescue 部分抵消第一轮，收益递减。
+> **论文回填**：`6_domain_rl.tex` 新增 P9 行（tab:waveform-vqa-gpu）+ P9 叙事段 + Honest status 更新（P0→P6→P7→P8→P9 进程 · 救援—遗忘循环 · 第二轮不叠加）。
+> **落盘**：`p9_rescue_3run_summary.json` / `p9_mcnemar_final.json` / `p9_vs_p0_comparison.json` / `p9_vs_p7_comparison.json`。
+> 报告 v212 更新。GPU7 已释放（VQA server 已关闭）。.75+36.15 不可达=infra。**下一步**：方案 A/F 升级（待 .75 恢复）。**WAITING: 0**。
+
+> 📦 wake#14950（2026-12-11 16:35·报告 v211·P9 eval run1+run2=80.0%）已降级至 `daily-memories-vision/2026-12-10.md`。
 
 > 🚀 wake#14900 2026-12-11 15:42 · **报告 v209 · P9 rescue SFT ✅ 训练完成 3007/3007 · final avg10=0.0223 · 6.4h · eval 🔄 运行中**：
 > 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v209：P9 rescue SFT 3007/3007 步完成（final avg10=0.0223 · 23034.9s ≈ 6.4h · ~7.67s/step）· adapter→`sft_p9_rescue_adapter/`。
@@ -263,13 +270,13 @@ WAITING: 0
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | P9 rescue SFT ✅ 训练完成 · eval run1=80.0% · run2=80.0%（2-run 一致）· run3 🔄 运行中 · token 选择器全 9 臂完成 · 论文 P8 回填 + clean compile ✅ · 报告 v211 · wake#14950 |
+| PHASE | P9 rescue SFT ✅ 3-run eval 80.0%±0% · McNemar vs P0 p=0.690 NS · vs P7 p=0.581 NS · 论文 P9 回填 + clean compile ✅ · 报告 v212 · wake#15000 |
 | WAITING | 0 |
-| 已完成 | 三阶段(1+2+3-P0/P1/P2/P3)✅ · 方法论报告✅ · P0 SFT 71.94%±11.32% p=9.67e-23✅ · P1 −8.6pp p=0.011 显著负(修正)✅ · P2 r=64 −8.6pp p=2.4e-05 显著负✅ · P3 tool −6.1pp p=0.034 显著负✅ · P4-aug 70.0%±0% p=0.200 NS✅ · P5 55.0%±0% p=2.0e-4 显著负(修正)✅ · P4-sel 69.17%±0% p=0.121 NS(修正)✅ · P4-aug+sel Oracle=87.50% 互补✅ · McNemar 修正(3处)✅ · 论文 6_domain_rl.tex 回填(P0-P8 + 叙事 + clean compile)✅ · WaveView p=0.008✅ · P6 SFT 76.67%±0% p=0.000621 显著正✅ · P7 targeted SFT 82.5%±0% 新高 p=1.3e-5✅ · P8 GRPO 70.83%±0% vs P7 p=0.0026 显著负 · 负结果照写✅ · P8 论文回填✅ · token 选择器全 9 臂完成（FPS@25%=67.50% 最佳）✅ · P9 rescue SFT 训练完成 3007/3007✅ · P9 eval run1=80.0% run2=80.0%✅ · 报告v211✅ |
-| 当前动作 | P9 rescue SFT ✅ 训练完成（3007/3007）· P9 eval run1=80.0% · run2=80.0%（2-run 一致）· run3 🔄 运行中（PID 726133 · GPU7 · port 30012 · 3-run · watcher PID 581722 自动 McNemar vs P7/P0） · token 选择器实验全 9 臂完成 · GPU6 已释放 |
-| 下一步 | ① P9 eval run3 完成后更新报告 + 论文（watcher 自动触发 McNemar vs P7/P0 · ETA ~17:10）；② 方案 A/F 升级（HSPICE/FineSim SPICE 仿真→波形→PNG · 待 .75 恢复） |
-| 阻塞 | 无（GPU6 已释放 · GPU7 P9 eval run3 运行中 · watcher 已就绪 · .75+36.15 不可达=infra） |
-| 更新 | **2026-12-11 (wake#14950)**：报告 v211 更新 · P9 eval run1+run2=80.0%（2-run 一致）· run3 运行中。 |
+| 已完成 | 三阶段(1+2+3-P0/P1/P2/P3)✅ · 方法论报告✅ · P0 SFT 71.94%±11.32% p=9.67e-23✅ · P1 −8.6pp p=0.011 显著负(修正)✅ · P2 r=64 −8.6pp p=2.4e-05 显著负✅ · P3 tool −6.1pp p=0.034 显著负✅ · P4-aug 70.0%±0% p=0.200 NS✅ · P5 55.0%±0% p=2.0e-4 显著负(修正)✅ · P4-sel 69.17%±0% p=0.121 NS(修正)✅ · P4-aug+sel Oracle=87.50% 互补✅ · McNemar 修正(3处)✅ · 论文 6_domain_rl.tex 回填(P0-P9 + 叙事 + clean compile)✅ · WaveView p=0.008✅ · P6 SFT 76.67%±0% p=0.000621 显著正✅ · P7 targeted SFT 82.5%±0% 新高 p=1.3e-5✅ · P8 GRPO 70.83%±0% vs P7 p=0.0026 显著负 · 负结果照写✅ · P8 论文回填✅ · token 选择器全 9 臂完成（FPS@25%=67.50% 最佳）✅ · P9 rescue SFT 3-run eval 80.0%±0% vs P0 p=0.690 NS vs P7 p=0.581 NS✅ · P9 论文回填✅ · 报告v212✅ |
+| 当前动作 | 全实验 P0-P9 闭合 · 论文 clean compile ✅ · 报告 v212 · GPU6+GPU7 均已释放 |
+| 下一步 | 方案 A/F 升级（HSPICE/FineSim SPICE 仿真→波形→PNG · 待 .75 恢复） |
+| 阻塞 | 无（.75+36.15 不可达=infra） |
+| 更新 | **2026-12-11 (wake#15000)**：P9 3-run eval 完成 + McNemar done + 论文 P9 回填 + clean compile ✅ · 报告 v212。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
