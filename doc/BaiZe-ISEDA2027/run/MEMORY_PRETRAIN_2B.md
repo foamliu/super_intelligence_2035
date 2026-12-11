@@ -1,4 +1,4 @@
-WAITING: 0 — **🟢 训练健康(iter=450424/700k·step~7.9s·0NaN·0Skip·loss avg20=1.475·grad avg20=0.086·lr=0.001·.12 8×94-100%+.29 8×100%·ckpt=450000✅·L1 eval 450k RUNNING(lmeval PID1989490·[5/6]eval·~58min·no results yet)·L2 eval 450k RUNNING(GSM8K 45/100 acc=1/45=2.2%·~70s/q·ETA~12:00)·SVG✅+S2健康✅·L2趋势:410k=18.2%→420k=21%→430k=18.2%→440k=20.2%·L1趋势:410k=59.0%→420k=59.4%→430k=56.4%→440k=54.8%↓)**
+WAITING: 0 — **🟢 训练健康·**MiniCPM5-2B参照线评测RUNNING**(PID3405155·GGUF✅4.7G·L1 eval RUNNING(llama-server port8192·gguf_lmeval_run.py·2599 reqs·10%@3min·ETA~25min·CPU nice19)·L2待跑·脚本=run_minicpm5_2b_reference.sh·日志=/tmp/minicpm5_2b_ref.log)·L1 eval 450k RUNNING([5/6])·L2 eval 450k RUNNING(GSM8K 66/100)·SVG✅+S2健康✅·L2趋势:410k=18.2%→420k=21%→430k=18.2%→440k=20.2%·L1趋势:410k=59.0%→420k=59.4%→430k=56.4%→440k=54.8%↓)**
 
 > 📋 **心跳（10:42~11:05·12-11）· ✅ 训练健康 → 已归档
 
