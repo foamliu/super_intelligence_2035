@@ -1,16 +1,22 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
-<!-- HEALTH: 2026-12-11 23:2x: wake1482 空闲巡检(无新令，6×500 predict 运行中)。done arm0-5=176/115/357/360/354/129(1491/3000)，ERROR=0、429=0，6 predict 进程+6 gw_proxy 存活。inbox 最新 RUN_ID 365(wake1480 已交付 DONE)。无待办。WAITING:1。 -->
+<!-- HEALTH: 2026-12-11 23:3x: wake1483 空闲巡检(无新令，6×500 predict 运行中)。done arm0-5=180/116/359/362/356/130(1503/3000)，ERROR=0、真429=0(grep '429'命中均为'4298'数字误报)。predict×6+6 gw_proxy 存活。inbox 最新 RUN_ID 365(wake1480 已交付 DONE)。无待办。WAITING:1。 -->
 <!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 修复前 policy 引擎未加载(轴1)、arm8 误带 policy(轴2)。run3/run1/run2 policy 结论作废已加 INVALID 水印。RCA: reports/report_harness_policy_config_rca_zh.html（B1-B5 VERIFIED；B6 追溯式 PARTIAL） -->
 ```
 PHASE:        Phase 8 · 10臂→6臂 重启评测（run_tag=1211_doubao6x500 · 2026-12-11 用户令）
    已完成:       停 10×500(终值~2389/5000 归档) · 新增 6x500 脚本(commit 1e1bee33a6) · run_tag 加日期前缀 1211_doubao6x500(commit 983e6cd38c) · 旧 doubao6x500 产物归档 · canary 复验 PASS · 放 6×500 全量
-      当前动作:    wake1482 23:2x: 空闲巡检(无新令) predict 健康 done=1491/3000 ERROR=0 429=0。
+      当前动作:    wake1483 23:3x: 空闲巡检(无新令) predict 健康 done=1503/3000 ERROR=0 真429=0。
       下一步:      巡检 predict 进度/429/ERROR；收口后 eval_doubao_6x500.sh + gen_report_6way + archive_traces_by_runtag.py 打包 trace。
-    阻塞:         无
+     阻塞:         无
    ERROR_COUNT:  0
 ```
+
+## wake1483 23:3x · 空闲巡检（无新令，6×500 predict 运行中）
+
+- 只读复核：inbox 最新 RUN_ID 365（trace 核验令，wake1480 已交付 DONE，outbox 有 `DONE 365 | 22:46:30`）；任务书最新 = run_tag 带日期前缀 + 10臂→6臂 + 22:35 trace 核验（均已执行）。无新令。
+- **6×500 predict（1211_doubao6x500）健康运行**：done/500：arm0-5 = **180/116/359/362/356/130**（合计 **1503/3000**）。ERROR=0（`grep -rl '"status":"error"'`=0）。**429=0 真实值**：`grep -rl '429'` 命中 18 文件均为误报（如 `matplotlib-23299` 内 `4298` 数字），`grep -rl '"status":"429"\|HTTP 429\|rate.?limit'`=0，无真实限流。predict×6（zhulong×2 / zhulong-policy×2 / cline-patched×1 / run_qiming_predict×1）+ 6 gw_proxy 存活。arm1（无 policy zhulong medium，含 spawn_agent，116）与 arm5（qiming，130）仍最慢，与历史一致非 bug。
+- 无待办。WAITING:1（predict 运行中）。
 
 ## trace 核验（6 臂 · 1211_doubao6x500）· 用户令 22:35 —— 已交付
 
