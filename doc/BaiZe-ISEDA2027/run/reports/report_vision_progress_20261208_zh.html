@@ -772,8 +772,8 @@ tr:hover{background:rgba(88,166,255,0.06)}
     P8 的 <code>ref_log_probs = log_probs.detach()</code> 导致 ratio 恒=1.0，PPO clipping 完全失效。P10 加载独立冻结参考模型后，ratio 真正变化，PPO trust region 恢复。
   </div>
   <div class="warn" style="margin-top:8px">
-    <strong>⚠️ 振荡模式持续 — step 110 reward=1.000 反弹，趋势仍未稳定</strong><br>
-    step 1 为易题批次（reward=1.0 属正常），step 10-40 逐步降至 0.300（exact=0@step30-40），step 50 大幅回升（reward=0.775, exact=0.750），step 60-70 均为 0.550（exact=0.500）进入平台期，step 80-90 飙升至 reward=1.000（exact=1.000），step 100 回落至 reward=0.550（exact=0.500），<strong>step 110 再次反弹至 reward=1.000（exact=1.000）</strong>——reward 呈<strong>振荡</strong>模式（1.0→0.300→0.775→0.550→0.550→1.000→1.000→0.550→1.000），偶数 step 倾向低 reward、奇数 step 倾向高 reward，可能与 batch 采样随机性有关。clip_frac 在 step 110 升至 0.4%，ratio=0.502 为训练以来最大值，证明 PPO clipping 正常工作。<strong>P11 VA-SPO 脚本已就绪</strong>（动态非对称 clipping），若 P10 最终 eval 仍负 ⇒ P11 立即启动。
+    <strong>⚠️ 振荡模式持续 — step 110-120 连续两步 1.000，趋势仍未稳定</strong><br>
+    step 1 为易题批次（reward=1.0 属正常），step 10-40 逐步降至 0.300（exact=0@step30-40），step 50 大幅回升（reward=0.775, exact=0.750），step 60-70 均为 0.550（exact=0.500）进入平台期，step 80-90 飙升至 reward=1.000（exact=1.000），step 100 回落至 reward=0.550（exact=0.500），<strong>step 110-120 连续两步 reward=1.000（exact=1.000）</strong>——reward 呈<strong>振荡</strong>模式（1.0→0.300→0.775→0.550→0.550→1.000→1.000→0.550→1.000→1.000），step 100 低谷后连续两步高位为积极信号，但整体仍未形成稳定上升趋势。ratio 在 0.1-0.5 之间变化（step 110 达 0.502 最大值，step 120 回落至 0.100），clip_frac ≤0.4%，证明 PPO clipping 正常工作。<strong>P11 VA-SPO 脚本已就绪</strong>（动态非对称 clipping），若 P10 最终 eval 仍负 ⇒ P11 立即启动。
   </div>
   <h3>P10 训练曲线（逐 10 step）</h3>
   <table style="margin-top:10px">
