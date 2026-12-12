@@ -5936,3 +5936,9 @@ P0 forge-fix infra-block stand-down · .75 第4轮复验仍 down · GET /api/fix
 - round 11 (~17:3x): pyAether probe ConnectionRefused (本轮实测) + eda_flow list_files 前轮 timeout(600s)（避重跑 hang）. §4.4 ✅ PDKQA-001 (physical_verify) 5 fakes FAIL distinct.
 - round 7 (~15:37): eda_flow list_files/write_file timeout(600s) + pyAether probe ConnectionRefused. deepread 池复验: Dec8-11 C 域 deepread (qm3j1/r2169/x1ekr/0ttju) 全部已是 case. §4.4 ✅ (前轮已抽).
 均 0 new case, 0 bench改动, 铁律2: infra block not capability conclusion. shard==C=0 P0 CLEARED 全程.
+
+[ARCHIVED 2026-12-13 ~00:0x] 同日 stand-down round 6/14/15 + 19:1x/21:0x WAITING 心跳（均 .75 infra-block 同因，pyAether ConnectionRefused + eda_flow list_files/open_session timeout 600s @ 10.129.32.75:8670；P0 forge queue shard==C=0 throughout）-> ARCHIVE_OPERATOR_DESIGNFLOW_C.md
+- round 15 (~23:0x): spot-check LayoutNonUniformScale-001 GREEN
+- round 14 (~22:0x): spot-check SpfAbusCapExtract-001 GREEN
+- round 6 (~21:0x): 3 fixing cases exited queue (concurrent/cron)
+- 19:1x WAITING: 3 fixing cases [Gds2Lef/PGAssemblyLVS/ScmosCrossProbe] design notes turnkey
