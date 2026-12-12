@@ -1,11 +1,11 @@
 WAITING: 0
 
-> 🚀 wake#29600 2026-12-13 06:20 · **报告 v327 · V2 eval run 2 ~69%（216/313）· ETA ~19:45**：
-> V2 eval（313题×3-run）run 2 进行中：baseline 216/313 · P7 216/313 · run 3 pending · ETA ~19:45 · PID 2459177/2459178 alive · GPU6:30001/GPU7:30010。
-> 报告 v327 更新：V2 进度行 + ETA 刷新（run 2 剩余 ~3.2h + run 3 ~10.3h）。.75+36.15 仍不可达=infra。
+> 🚀 wake#29800 2026-12-13 06:16 · **报告 v328 · V2 eval run 2 ~80%（253/313）· ETA ~07:45**：
+> V2 eval（313题×3-run）run 2 进行中：baseline 254/313 · P7 252/313 · run 3 pending · ETA ~07:45 · PID 2459177/2459178 alive · GPU6:30001/GPU7:30010。
+> 报告 v328 更新：V2 进度行刷新（run 2 ~80% + ETA 修正为 ~07:45，原 ETA ~19:45 高估——有效吞吐 ~4.1 q/min 非 1 q/min）。
 > **下一步**：① V2 eval 3-run 完成后跑 analyze_v2_results.py + McNemar；② 方案 A/F（待 .75 恢复）；③ P13 Balanced SFT（V2 eval 完成后启动）。**WAITING: 0**。
 
-> 📦 wake#29400（2026-12-13 05:1x · check.py bug 修复 · V2 Run 1 done · 报告 v325）已降级至下方历史区。
+> 📦 wake#29600（2026-12-13 06:20 · 报告 v327 · V2 eval run 2 ~69%）已降级至下方历史区。
 
 > 📦 wake#28800（2026-12-13 01:2x · P12 DPO 全闭合 · 报告 v318）已降级至下方历史区。
 > **P12 DPO 3-run eval**：80.0%±0%（96/120 × 3 完全一致）· cheat_rate=0（train seed 5000 ≠ eval seed 42）。

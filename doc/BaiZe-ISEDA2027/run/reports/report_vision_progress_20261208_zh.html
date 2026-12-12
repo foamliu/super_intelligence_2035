@@ -54,7 +54,7 @@
 
 <h1>BaiZe Vision 线 · 进展 / 卡点 / 计划报告</h1>
 <p class="meta">
-  报告版本：v327 · 生成时间：2026-12-13 06:30<br>
+  报告版本：v328 · 生成时间：2026-12-13 06:16<br>
   目标论文：NeurIPS 2027 · <code>6_domain_rl.tex</code>（Domain Adaptation: Waveform Understanding）<br>
   基座模型：Qwen3.5-2B（1.88B）+ LoRA（r=16, ~10.9M trainable）<br>
   GPU：.17 GPU6-7（vision 线自有）· 不碰 GPU0-3（sglang）<br>
@@ -98,7 +98,7 @@
   </div>
   <div class="card card-purple stat">
     <div class="num" style="color:var(--purple)">313</div>
-    <div class="label">V2 扩展评测集（313 题）<br>Run 1 done · Run 2 ~69%（216/313）· Run 3 pending · ETA ~19:45</div>
+    <div class="label">V2 扩展评测集（313 题）<br>Run 1 done · Run 2 ~80%（253/313）· Run 3 pending · ETA ~07:45</div>
   </div>
 </div>
 
@@ -416,9 +416,9 @@
     <tr><td>进程 PID</td><td>2459177</td><td>2459178</td></tr>
     <tr><td>脚本</td><td colspan="2"><code>run_eval_v2.py --bench bench_v2.jsonl --n-runs 3 --n-workers 8</code></td></tr>
     <tr><td>Run 1 结果</td><td class="green">63/313 = 20.13%</td><td class="green">211/313 = 67.41%</td></tr>
-    <tr><td>当前进度</td><td>run 2 ~69%（216/313）</td><td>run 2 ~69%（216/313）</td></tr>
-    <tr><td>延迟</td><td>~100-130s/query</td><td>~105-140s/query</td></tr>
-    <tr><td>ETA</td><td colspan="2">run 2 剩余 ~3.2h + run 3 ~10.3h ≈ ~19:45 完成</td></tr>
+    <tr><td>当前进度</td><td>run 2 ~80%（254/313）</td><td>run 2 ~80%（252/313）</td></tr>
+    <tr><td>延迟</td><td>~100-130s/query（8 workers 并行，有效吞吐 ~4.1 q/min）</td><td>~105-140s/query（8 workers 并行）</td></tr>
+    <tr><td>ETA</td><td colspan="2">run 2 剩余 ~15min + run 3 ~76min ≈ ~07:45 完成</td></tr>
     <tr><td>cheat_rate</td><td colspan="2">预期 0（train seed 5000 ≠ eval seed 42）</td></tr>
   </table>
   <h4>Run 1 逐层级结果（313 题）</h4>
@@ -556,7 +556,7 @@
 <div class="card card-blue">
   <h3>短期（V2 评测进行中）</h3>
   <ol>
-    <li><strong>V2 全量评测完成</strong>：313 题 × 3-run baseline + P7 并行评测，Run 1 已完成（baseline 20.13% / P7 67.41%），Run 2 ~69%，Run 3 pending，ETA ~19:45。完成后运行 <code>analyze_v2_results.py</code>。</li>
+    <li><strong>V2 全量评测完成</strong>：313 题 × 3-run baseline + P7 并行评测，Run 1 已完成（baseline 20.13% / P7 67.41%），Run 2 ~80%（253/313），Run 3 pending，ETA ~07:45。完成后运行 <code>analyze_v2_results.py</code>。</li>
     <li><strong>V2 结果分析</strong>：McNemar + by-level + by-skill 对比，验证 P7 天花板效应在 313 题上是否持续。</li>
     <li><strong>P13 Balanced SFT 启动</strong>：V2 eval 完成后立即启动 P13（预注册完毕 · 平衡答案分布 · 修复 freq_compare 退化）。判据：McNemar vs P7 on V2 p&lt;0.05 AND delta&gt;0。</li>
     <li><strong>更新报告 + MEMORY</strong>：V2 + P13 结果入报告。</li>
@@ -668,9 +668,9 @@
 
 <hr style="border:0;border-top:1px solid var(--border);margin:24px 0">
 <p class="dim" style="text-align:center">
-  BaiZe Vision 线 · 2026-12-13 · 报告 v327<br>
+  BaiZe Vision 线 · 2026-12-13 · 报告 v328<br>
   所有数字可追到落盘 JSON / log / 脚本 · cheat_rate=0 · 负结果照写 · infra 失败不计入能力结论<br>
-  V2 扩展评测集（313 题）Run 1 done · Run 2 ~69% · P7 SFT 67.41% vs Baseline 20.13% · P13 Balanced SFT 预注册完毕
+  V2 扩展评测集（313 题）Run 1 done · Run 2 ~80%（253/313）· P7 SFT 67.41% vs Baseline 20.13% · P13 Balanced SFT 预注册完毕
 </p>
 
 </body>
