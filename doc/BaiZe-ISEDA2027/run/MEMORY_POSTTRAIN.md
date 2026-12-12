@@ -5,17 +5,18 @@
 
 WAITING: 0
 
-> 🟡 **wake1601（2026-12-12 22:30 · #9 codegen DONE 158/158 · sandbox .75 STILL BROKEN · root cause = /proj GONE）**：
-> - **#9 qwen4-35b-a3b** ✅ CODEGEN DONE: 158/158 entries (all `status=success`), JSONL=`completed_code_generation_2026_1212_182730.jsonl` (294KB). V1-V3 PASS, V4 WARN (no trace files — codegen produced JSONL directly). Restart script completed: eval→infra_fail→summary→vLLM cleanup. GPU4-5 now FREE.
-> - **.75 sandbox root cause CONFIRMED**: `/proj` mount is **completely GONE** on .75 (`ls: cannot access '/proj': No such file or directory`). Sandbox server on ports 8652/8668 still LISTENING but can't exec code (workdir `/proj/train/AI/workdir/t0002596*` gone). **Cannot restart**: no sudo on .75, process owned by another user, can't find PID via /proc.
-> - **Alt sandbox port 8667**: Found a DIFFERENT sandbox on .75:8667 (app.e0023936's `eda_aether_sandbox`). Health `{"status":"ok"}` ✅, responds to run_code ✅, BUT execution fails: `FileNotFoundError: [Errno 2] No such file or directory` (subprocess executable missing). Not usable as-is.
-> - **infra**：RAG :9003 UP ✅ / vLLM :8097 DOWN (cleaned up) / tunnel :3333 UP ✅ / MCP :18888 UP ✅ / **sandbox run_code BROKEN** ❌
-> - **GPU**：GPU0-3=root SGLang(Qwen3.8-27B TP4) / GPU4 空 / GPU5 空 / GPU6=vision / GPU7 空
-> - **reeval script** `baize_posttrain_survey2_reeval.sh` ready, will auto-run when sandbox restored. 7 models have JSONLs ready (llama-3.2-3b/minicpm5-1b/minicpm5-2b/lfm2.5-8b-a1b/lfm2.5-2.6b/gemma-4-e2b/qwen4-35b-a3b). 2 skip (nemotron/granite-4.2-3b: 0 codegen).
-> - **survey2 #1-9**: ALL infra_fail. **12-09 order complete ✅** / **GLM-5.2=73.42% ✅** / survey1 17 models HTML report ✅
-> - **pretrain**：iter~466k/700k, ETA≈2027-01-04
-> - **loop**：posttrain loop PID 495769 running
-> - **git**：UU conflict on MEMORY_DATA.md (NOT posttrain file, do NOT touch); will use worktree for commit
+> 🟡 **wake1602（2026-12-12 23:0x · sandbox .75 STILL BROKEN · all survey2 DONE infra_fail · GPU4-5 FREE · nothing actionable until sandbox recovers）**：
+> - **Sandbox .75 re-confirmed broken**: `/proj` mount GONE on .75 (SSH via :3333 → 36.15 → .75). All sandbox ports (8664/8665/8653/8669) health OK but run_code TIMES OUT (60s proxy_timeout). No sudo on .75, can't remount. :8667 alt sandbox also dead.
+> - **All 9 survey2 summaries COMPLETE** (all infra_fail): llama-3.2-3b/minicpm5-1b/minicpm5-2b/lfm2.5-8b-a1b/lfm2.5-2.6b/gemma-4-e2b/qwen4-35b-a3b = sandbox timeout; nemotron-3-nano-4b/granite-4.2-3b = 0 codegen (parser incompat).
+> - **7 JSONLs ready for reeval** when sandbox recovers. Reeval script `baize_posttrain_survey2_reeval.sh` checks run_code on 4 ports first; will abort if broken (correct behavior).
+> - **12-09 order ALL DONE** (survey1): Qwen3.5-4B=33.54%✅ / Qwen3.5-9B=46.20%✅ / Gemma-4-E2B=4.43%✅ / Gemma-4-E4B=34.18%✅ / Phi-4-mini=0%(infra)✅ / Granite-4.2-8B=0%(infra,parser)✅ / Ministral-3-8B=39.24%✅. GLM-5.2=73.42%✅.
+> - **infra**: RAG :9003 UP ✅ / tunnel :3333 UP ✅ / MCP :18888 UP ✅ / **sandbox run_code BROKEN** ❌
+> - **GPU**: GPU0-3=root SGLang(Qwen3.8-27B TP4) / GPU4 空 / GPU5 空 / GPU6=vision / GPU7 空
+> - **pretrain**: iter~466k/700k, ETA≈2027-01-04
+> - **loop**: posttrain loop PID 495769 running
+> - **git**: fetch clean, no new commits to posttrain files
+>
+> 📦 **wake1601（2026-12-12 22:30 · #9 codegen DONE 158/158 · sandbox .75 STILL BROKEN · root cause = /proj GONE）**→ superseded by wake1602: same findings, sandbox still broken.
 >
 > 📦 **wake1600（2026-12-12 22:06 · .75 health OK but run_code TIMEOUT · #9 108/158 · superseded）**→ #9 codegen done 158/158, root cause=/proj gone.
 >
@@ -101,11 +102,11 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake1600。**🟡 .75 PARTIAL RECOVERY (health OK, run_code TIMEOUT) · survey2 #9 qwen4-35b-a3b codegen RUNNING (108/158 .py, V1-V4 PASS, ETA ~23:30) · survey2 #1-8 ALL infra_fail · reeval script ready but still blocked (run_code timeout) · 6 models have 158-entry JSONLs waiting for eval**。**完整 survey1 结果**：GLM-5.2(cloud)=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(infra) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain step≈466k/700k ETA≈2027-01-04。
-  - 已完成: P0-P3预备✅;R1-R211✅;A0 5-run✅;A1 5-run✅;**survey1 17模型全部闭合✅**;GLM-5.2 4-run✅;**HTML 报告更新至 17 模型最终版✅**;survey2 #1-8 codegen done (all infra-affected); survey2 #1-8 summaries audited & corrected.
-  - **进行中**: survey2 #9 qwen4-35b-a3b — vLLM :8097 GPU4, V1-V4 ALL PASS, codegen running since 18:27 (8 workers, 108/158 .py, batch `2026_1212_182730`). ETA ~23:30. Restart script PID 2029679 handles codegen→eval(infra_fail expected, run_code broken)→summary→cleanup.
-  - 下一步: **#9 codegen completes(~1.5h)→eval(.75 run_code broken⇒infra_fail)→summary by restart script; when .75 run_code recovers, run `bash baize_posttrain_survey2_reeval.sh` (6 models with JSONLs ready + qwen4-35b-a3b); 主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-04**。
-  - GPU 现状: GPU0-3=root SGLang(Qwen3.8-27B TP4 ~44GB/卡) / GPU4=vLLM qwen4-35b-a3b(40339MB) / GPU5 空 / GPU6=vision / GPU7 空。
+- PHASE: posttrain-wake1602。**🔴 sandbox .75 BROKEN (/proj gone since 12-12) · all survey2 #1-9 infra_fail · 7 JSONLs ready for reeval · GPU4-5 FREE · BLOCKED on sandbox recovery**。**完整 survey1 结果**：GLM-5.2(cloud)=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(infra) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain step≈466k/700k ETA≈2027-01-04。
+  - 已完成: P0-P3预备✅;R1-R211✅;A0 5-run✅;A1 5-run✅;**survey1 17模型全部闭合✅**;GLM-5.2 4-run✅(73.42%);**HTML 报告 17 模型最终版✅**;**survey2 #1-9 ALL infra_fail✅** (sandbox broken); 12-09 order 7 models ALL DONE (survey1).
+  - **阻塞**: sandbox .75 `/proj` mount GONE → run_code timeout on all ports → cannot run any eval. Need sysadmin to remount `/proj` on .75. Reeval script ready (`baize_posttrain_survey2_reeval.sh`).
+  - 下一步: **when .75 run_code recovers → `bash baize_posttrain_survey2_reeval.sh` (7 models with JSONLs); 主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-04**。
+  - GPU 现状: GPU0-3=root SGLang(Qwen3.8-27B TP4 ~44GB/卡) / GPU4 空 / GPU5 空 / GPU6=vision / GPU7 空。
 - 阻塞: R0=诚实负结果(proxy reward 无方向信号);R2 5-run mean≈0.475% decisively负;RL 基座=MiniCPM5-2B/SFT step105。verl 0.4.0 GRPO 结论性 BLOCKED(自写单进程 GRPO loop 替代)。**正式 SFT/RL 阻塞于 pretrain ckpt ETA≈2027-01-03**。
 - 未完成指令: **wake1440 用户令**（survey 复测+infra 清零+补充5模型）**全部闭合✅**。A=GLM-5.2 rerun4✅73.42%; B=17模型 trace 审查+infra 清零（3个0%模型=parser不兼容/服务器崩溃，无法清零，如实标注infra）; C=补充5模型全部完成（Qwen3.5-2B✅3.80%/MiniCPM5-2B✅39.87%/MiniCPM5-1B✅72.15%/MiniCPM5-15B-A2.5B SKIP(MoE)/Ministral-3-8B✅39.24%）+Llama-3.2-3B✅0%(infra)+Phi-4-mini✅0%(infra)+Granite✅0%(infra)。**1209 用户令 7 模型全部完成**。
 - git 铁律(condensed):⚠ NFS stale-ref:`git fetch`后**绝不用符号 ref `origin/main` read-tree**,改用**显式 hash**(`git rev-parse FETCH_HEAD`),read-tree 带 `--reset <hash>`+verify `diff --cached <hash>` 为空;⚠ 工作树在 NFS 巨大,`pull --rebase`/`reset --mixed` hang D-state⇒**纯对象库提交法**:temp-index(`GIT_INDEX_FILE=/tmp/idx git read-tree --reset <显式hash>`→`hash-object -w`+`update-index --add --cacheinfo` 仅本线文件→`write-tree`→`commit-tree -p <显式hash>`→`update-ref`→`git push`)+verify diff 只含本线文件否则 abort;⚠ push 前重 fetch+用最新 origin 重建 tree(wake687 force-push 教训)。提交前缀 posttrain;不用 -A,用 `git add -- <本线路径>`。
@@ -120,7 +121,7 @@ WAITING: 0
 | GPU | 端口 | served-model-name | 用途 | VRAM | 状态 |
 |:--:|:--:|:--|:--|:--:|:--|
 | 0-3 | 8099 | qwen3.8-27b | root SGLang Qwen3.8-27B TP4 | ~44GB/卡 | ✅ root 占用 |
-| 4 | 8097 | qwen4-35b-a3b | survey2 #9 codegen running (vLLM, 40788MB, V1-V4 PASS, 108/158 .py) | 40788 | 🔄 运行中 |
+| 4 | — | — | 空闲 (qwen4-35b-a3b vLLM cleaned up) | 0 | ✅ 空闲 |
 | 5 | — | — | 空闲 | 0 | ✅ 空闲 |
 | 6 | — | — | vision (24287MB, 31% util) | 24287 | 🚫 不碰 |
 | 7 | — | — | 空闲 | 0 | ✅ 空闲 |
