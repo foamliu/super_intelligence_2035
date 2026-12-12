@@ -1,6 +1,10 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
+<!-- ✅ 2026-12-12 10:18 wake1626：例行巡检。方案A 已落地（09:25），本轮仅确认健康。
+     done arm0/1/2/3/4/5 = 391/317/500/500/500/500（合计 2708/3000；arm2/3/4/5 已收口）。arm0(workers14) 在途 django-14140(392s)；arm1(workers20) 在途 sympy-22456(1063s)+django-12663(112s)。
+     predict×2 ppid=1(3816274/3820843) + gw_proxy×6 ppid=1 全存活。0 error / 0 status:error。
+     429 累计 960/1009/522/800/918/161 未变（arm0/1 proxy mtime 12-11 20:26 / 12-12 02:36 历史，无新 429）。git 0/0 同步，inbox 无新 harness 令。 -->
 <!-- ✅ 2026-12-12 10:13 wake1625：例行巡检。方案A 已落地（09:25），本轮仅确认健康。
      done arm0/1/2/3/4/5 = 390/316/500/500/500/500（arm2/3/4/5 已收口）。arm0(workers14) 1 子进程跑 django-14140；arm1(workers20) 2 子进程跑 django-12419+sympy-22456。predict×2 ppid=1 + gw_proxy×6 ppid=1 全存活。
      CPU 全 <1%、RSS 15-67MB 无失控。429 累计 960/1009/522/800/918/161 未变（arm0/1 proxy mtime 12-11 20:26 / 12-12 02:36 历史，无新 429）。 -->
@@ -45,8 +49,8 @@ WAITING: 1
 ```
 PHASE:        Phase 8 · 10臂→6臂 重启评测（run_tag=1211_doubao6x500 · 2026-12-11 用户令）
      已完成:       停 10×500 · 新增 6x500 脚本 · run_tag 加日期前缀 · canary 复验 PASS · 放 6×500 全量 · 12-10/12-11 已交付令归档 · 扩并发(方案A)arm1=20/arm0=14/arm5=3shard · arm5 收口 500/500 · arm4 补题完成(缺 django-15732 已收口 500/500)
-         当前动作:    wake1625 10:13: 例行巡检。方案A 已落地，done arm0/1/2/3/4/5=390/316/500/500/500/500。arm0(14)/arm1(20) 均正常运行，无新 429。
-                     下一步:      等 arm0(~110 django)/arm1(~184 medium) 收口 → eval_doubao_6x500.sh + gen_report_6way + archive_traces_by_runtag.py 打包 trace。报告须标「分段并发」(arm0/1/5 后半段 14/20/3shard vs 前半段 8/8/1shard) + 用逐 ID 比对复核 6 臂 done 数 + 单列 arm1 的 429/quota-blocked 题。
+          当前动作:    wake1626 10:18: 例行巡检。方案A 已落地，done arm0/1/2/3/4/5=391/317/500/500/500/500。arm0(14)/arm1(20) 均正常运行，无新 429。
+                      下一步:      等 arm0(~109 django)/arm1(~183 medium) 收口 → eval_doubao_6x500.sh + gen_report_6way + archive_traces_by_runtag.py 打包 trace。报告须标「分段并发」(arm0/1/5 后半段 14/20/3shard vs 前半段 8/8/1shard) + 用逐 ID 比对复核 6 臂 done 数 + 单列 arm1 的 429/quota-blocked 题。
              阻塞:         无
         ERROR_COUNT:  0
 ```
