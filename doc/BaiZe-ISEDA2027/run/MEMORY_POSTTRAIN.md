@@ -5,23 +5,24 @@
 
 WAITING: 0
 
-> 🟡 **wake1577（2026-12-12 16:31 · sandbox .75 machine BACK (pingable, health OK) but run_code still proxy_timeout · #8 gemma-4-e2b codegen 121/158 .py progressing · resume PID 1810610 healthy）**：
-> - **🟡 sandbox .75**: Machine BACK! `ping` 0% packet loss, health endpoints `{"status":"ok"}` on ports 8664/8665/8653. BUT `POST /v1/run_code` returns `{"error":"Sandbox timeout after 60s","error_log":"proxy_timeout"}` on ALL ports (tested python+pyAether lang). **Eval still blocked — code execution backend not ready**.
-> - **infra**：RAG :9003 UP (11744 docs) / MCP :18888 UP / vLLM :8097 UP (gemma-4-e2b confirmed, GPU4 39109MB, 100% util) / SSH tunnel UP (.17→36.15→.75) / **.75 pingable+health OK but run_code timeout**
-> - **GPU**：GPU0-3=root SGLang(Qwen3.8-27B TP4 ~44GB/卡,0% util) / GPU4=vLLM gemma-4-e2b(39109MB,100% util codegen) / GPU5 空 / GPU6=vision(4911MB,0% util) / GPU7 空
-> - **survey2 进展**：resume script PID 1810610 healthy (~2h elapsed), auto-running #8→#9.
+> 🟡 **wake1578（2026-12-12 16:42 · 🔴 SANDBOX ROOT CAUSE FOUND: `/proj` mount GONE from .75 · #8 gemma-4-e2b codegen 121/158 .py (stalled, last .py 16:17, 4 cline workers on hard tasks) · resume PID 1810610 healthy）**：
+> - **🔴 SANDBOX ROOT CAUSE**: SSH'd to .75 (hfeg0tedaap02) via tunnel. `/proj` directory DOES NOT EXIST — sandbox workdirs (`/proj/train/AI/workdir/t0002596*`) all gone. Ports 8652/8668 listen but hang on `run_code` (proxy_timeout after 60s). Port 8667 (different sandbox by app.e0023936) responds but returns `FileNotFoundError` (pyAether binary missing). `/home` at 100% (402G/407G). **This is infra — not fixable from posttrain.** Eval blocked until `/proj` remounted or sandbox reconfigured.
+> - **infra**：RAG :9003 UP (11744 docs) / MCP :18888 UP / vLLM :8097 UP (gemma-4-e2b, GPU4 39109MB, 100% util) / SSH tunnel UP (.17→36.15→.75) / **.75 pingable+health OK but run_code BROKEN (/proj gone)**
+> - **GPU**：GPU0-3=root SGLang(Qwen3.8-27B TP4 ~44GB/卡,0% util) / GPU4=vLLM gemma-4-e2b(39109MB,100% util codegen) / GPU5 空 / GPU6=vision(17644MB,33% util) / GPU7 空
+> - **survey2 进展**：resume script PID 1810610 healthy (~2h17m elapsed), auto-running #8→#9.
 >   - **#1-7 DONE (all eval infra_fail sandbox)**: #1 llama(158 .py) / #2 minicpm5-1b(5 .py) / #3 minicpm5-2b(129 .py) / #4 nemotron(0 .py,rc=143) / #5 granite(0 .py,rc=143) / #6 lfm2.5-8b-a1b(57 .py,rc=124) / #7 lfm2.5-2.6b(158 entries,85 .py,V4 PASS,rc=124)
->   - **#8 gemma-4-e2b** 🔄 CODEGEN RUNNING (vLLM :8097, V1 PASS confirmed, started 14:27:34, 121/158 .py at 16:31, batch=2026_1212_142734, codegen dir=/home/app.e0031982/eda_code_eval/2026_1212_142735/)
+>   - **#8 gemma-4-e2b** 🔄 CODEGEN RUNNING (vLLM :8097, V1+V2 PASS, started 14:27:34, 121/158 .py at 16:42, last new .py at 16:17, 4 cline workers on hard tasks, batch=2026_1212_142734, codegen dir=/home/app.e0031982/eda_code_eval/2026_1212_142735/)
 >   - **#9 qwen4-35b-a3b** ⬜ pending (after #8, SGLang engine — may need vLLM fallback if SGLang can't serve MoE)
 > - **codegen JSONLs available** for reeval: llama(`2026_1211_182838`), minicpm5-1b(`2026_1211_184014`), minicpm5-2b(`2026_1211_220615`), lfm2.5-8b-a1b(`2026_1212_061405`), lfm2.5-2.6b(`2026_1212_112722`)
-> - **reeval plan**: once sandbox run_code works → `bash baize_posttrain_survey2_reeval.sh` → re-eval #1/#2/#3/#6/#7/#8/#9 (nemotron+granite skipped: no JSONL). Script has built-in sandbox check, auto-aborts if run_code broken.
+> - **reeval plan**: once sandbox `/proj` restored → `bash baize_posttrain_survey2_reeval.sh` → re-eval #1/#2/#3/#6/#7/#8/#9 (nemotron+granite skipped: no JSONL). Script has built-in sandbox check, auto-aborts if run_code broken. **Need to add #8/#9 JSONL filenames to script's JSONL_MAP once codegen completes.**
 > - **12-09 order 7 models all complete ✅** (verified: Qwen3.5-4B=33.54% / Qwen3.5-9B=46.20% / Gemma4-E2B=4.43% / Gemma4-E4B=34.18% / Phi-4-mini=0%(infra) / Granite4.2-8B=0%(infra) / Ministral3-8B=39.24%) / **GLM-5.2 done 74.05% ✅** / survey1 17 models HTML report ✅
-> - **plan**: resume script auto-runs #8 codegen+eval(will fail sandbox run_code)→#9 codegen+eval(will fail sandbox); after run_code works, run reeval script; main SFT/RL blocked pretrain ckpt ETA≈2027-01-04
+> - **plan**: resume script auto-runs #8 codegen+eval(will fail sandbox)→#9 codegen+eval(will fail sandbox); after /proj restored, run reeval script; main SFT/RL blocked pretrain ckpt ETA≈2027-01-04
 > - **pretrain**：iter~463k/700k, ETA≈2027-01-04
 > - **loop**：posttrain loop PID 495769 running
 > - **git**：fetch OK (origin/main at ace855cc5c); using worktree approach to commit
 >
-> 📦 **wake1576（2026-12-12 16:20 · .75 100% packet loss · #8 92/158 · superseded）**→ .75 now back but run_code timeout.
+> 📦 **wake1577（2026-12-12 16:31 · sandbox .75 health OK but run_code proxy_timeout · #8 121/158 · superseded by wake1578）**→ root cause found: `/proj` gone.
+> 📦 **wake1576（2026-12-12 16:20 · .75 100% packet loss · #8 92/158 · superseded）**→ .75 came back but run_code broken.
 > 📦 **wake1571-1575（2026-12-12 15:26-16:14 · #8 40→84 .py · superseded）**→ codegen progressing.
 
 > 📦 **wake1489-1502（2026-12-11 16:50-21:08 · heartbeat+survey2启动 · 均已被取代）**→ 要点：infra UP, survey1 闭合, survey2 启动, V1-V4 验证通过, git conflict resolved, all 9 weights confirmed.
@@ -98,11 +99,11 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake1577。**🟡 sandbox .75 machine BACK (pingable+health OK) but run_code proxy_timeout · survey2 #8 gemma-4-e2b codegen RUNNING(121/158 .py, V1 PASS) · #1-7 DONE(all eval infra_fail) · #9 pending · reeval blocked infra(run_code) · 所有 9 模型 downloaded ✅ · 12-09 order 7 models all complete ✅(verified) · GLM-5.2 done 74.05% ✅**。**完整 survey1 结果**：GLM-5.2(cloud)=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(infra) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain step≈463k/700k ETA≈2027-01-04。
+- PHASE: posttrain-wake1578。**🔴 SANDBOX ROOT CAUSE: `/proj` mount GONE from .75 (workdirs+pyAether binary missing) · survey2 #8 gemma-4-e2b codegen RUNNING(121/158 .py, last .py 16:17, 4 workers on hard tasks) · #1-7 DONE(all eval infra_fail) · #9 pending · reeval blocked infra(/proj gone) · 所有 9 模型 downloaded ✅ · 12-09 order 7 models all complete ✅(verified) · GLM-5.2 done 74.05% ✅**。**完整 survey1 结果**：GLM-5.2(cloud)=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(infra) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain step≈463k/700k ETA≈2027-01-04。
   - 已完成: P0-P3预备✅;R1-R211✅;A0 5-run✅;A1 5-run✅;**survey1 17模型全部闭合✅**;GLM-5.2 4-run✅;**HTML 报告更新至 17 模型最终版✅**;**reeval script fixed+updated✅**。
-  - **进行中**: survey2 resume script (PID 1810610, /tmp/survey2_resume_8_9.sh) — auto-running #8-9：✅#1-7 DONE(all eval infra_fail sandbox) → 🔄#8 gemma-4-e2b(codegen RUNNING, vLLM :8097 V1 PASS, 121/158 .py at 16:31) → ⬜#9 qwen4-35b-a3b。
-  - 下一步: **resume script auto-runs #8 codegen+eval(will fail run_code)→#9 codegen+eval(will fail run_code); after run_code works, run `bash baize_posttrain_survey2_reeval.sh` to re-eval #1/#2/#3/#6/#7/#8/#9; 主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-04**。
-  - GPU 现状: GPU0-3=root SGLang(Qwen3.8-27B TP4 ~44GB/卡) / GPU4=vLLM gemma-4-e2b(39109MB,100% util codegen) / GPU5 空 / GPU6=vision(4911MB,0% util) / GPU7 空。
+  - **进行中**: survey2 resume script (PID 1810610, /tmp/survey2_resume_8_9.sh) — auto-running #8-9：✅#1-7 DONE(all eval infra_fail sandbox) → 🔄#8 gemma-4-e2b(codegen RUNNING, vLLM :8097 V1+V2 PASS, 121/158 .py at 16:42, last new .py 16:17) → ⬜#9 qwen4-35b-a3b。
+  - 下一步: **resume script auto-runs #8 codegen+eval(will fail run_code /proj gone)→#9 codegen+eval(will fail run_code); after /proj restored, run `bash baize_posttrain_survey2_reeval.sh` to re-eval #1/#2/#3/#6/#7/#8/#9 (need to add #8/#9 JSONL to script); 主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-04**。
+  - GPU 现状: GPU0-3=root SGLang(Qwen3.8-27B TP4 ~44GB/卡) / GPU4=vLLM gemma-4-e2b(39109MB,100% util codegen) / GPU5 空 / GPU6=vision(17644MB,33% util) / GPU7 空。
 - 阻塞: R0=诚实负结果(proxy reward 无方向信号);R2 5-run mean≈0.475% decisively负;RL 基座=MiniCPM5-2B/SFT step105。verl 0.4.0 GRPO 结论性 BLOCKED(自写单进程 GRPO loop 替代)。**正式 SFT/RL 阻塞于 pretrain ckpt ETA≈2027-01-03**。
 - 未完成指令: **wake1440 用户令**（survey 复测+infra 清零+补充5模型）**全部闭合✅**。A=GLM-5.2 rerun4✅73.42%; B=17模型 trace 审查+infra 清零（3个0%模型=parser不兼容/服务器崩溃，无法清零，如实标注infra）; C=补充5模型全部完成（Qwen3.5-2B✅3.80%/MiniCPM5-2B✅39.87%/MiniCPM5-1B✅72.15%/MiniCPM5-15B-A2.5B SKIP(MoE)/Ministral-3-8B✅39.24%）+Llama-3.2-3B✅0%(infra)+Phi-4-mini✅0%(infra)+Granite✅0%(infra)。**1209 用户令 7 模型全部完成**。
 - git 铁律(condensed):⚠ NFS stale-ref:`git fetch`后**绝不用符号 ref `origin/main` read-tree**,改用**显式 hash**(`git rev-parse FETCH_HEAD`),read-tree 带 `--reset <hash>`+verify `diff --cached <hash>` 为空;⚠ 工作树在 NFS 巨大,`pull --rebase`/`reset --mixed` hang D-state⇒**纯对象库提交法**:temp-index(`GIT_INDEX_FILE=/tmp/idx git read-tree --reset <显式hash>`→`hash-object -w`+`update-index --add --cacheinfo` 仅本线文件→`write-tree`→`commit-tree -p <显式hash>`→`update-ref`→`git push`)+verify diff 只含本线文件否则 abort;⚠ push 前重 fetch+用最新 origin 重建 tree(wake687 force-push 教训)。提交前缀 posttrain;不用 -A,用 `git add -- <本线路径>`。
