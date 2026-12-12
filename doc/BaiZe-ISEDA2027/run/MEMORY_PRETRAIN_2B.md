@@ -1,8 +1,10 @@
-WAITING: 0 — **🟢 训练健康(iter=466056/700k·step~7.8s·loss=1.473·avg20=1.493·grad-norm=0.081/avg20=0.090·lr=0.001·0NaN·0Inf·0Skip·16GPU全活(.12 8×96-100%+.29 8×92-100%)·torchrun PID2003902 alive·460k L1 ✅Avg=60.0%·460k L2 ✅Avg=21.0%·报告已刷新(含460k L1+L2+MiniCPM5-2B参照线·0TODO)·ckpt=466000(✅)·next ckpt=468000(ETA~02:00 12-13·~1944步×7.8s)·next eval=470k(ETA~06:00 12-13)·L1+L2 autoqueue存活(sleeping→470k)·ETA~2027-01-03**
+WAITING: 0 — **🟢 训练健康(iter=466083/700k·step~7.8s·loss=1.475·avg20=1.482·grad-norm=0.117/avg20=0.118·lr=0.001·0NaN·0Inf·0Skip·16GPU全活(.12 8×96-100%+.29 8×95-100%)·torchrun PID2003902 alive·460k L1 ✅Avg=60.0%·460k L2 ✅Avg=21.0%·报告已刷新(含460k L1+L2+MiniCPM5-2B参照线·0TODO)·ckpt=466000(✅)·next ckpt=468000(ETA~02:00 12-13·~1917步×7.8s)·next eval=470k(ETA~06:00 12-13)·L1+L2 autoqueue存活(sleeping→470k)·ETA~2027-01-03**
 
 > MiniCPM5-2B 参照 L1 Avg=66.12% / L2 Avg=58.50%（llama.cpp, limit=100）
 
-> 📋 **心跳（21:50·12-12）· ✅ 训练健康·iter=466056/700k(TB step=466056·lm loss=1.473/avg20=1.4932·grad-norm=0.081/avg20=0.090·lr=0.001·loss-scale=1.0·batch-size=256·0NaN·0Inf·0Skip·step~7.8s)·.12 8×96-100%/75GB+.29 8×92-100%/75GB(16GPU全活·torchrun PID2003902 alive·5.8d)·**460k L1 ✅Avg=60.0%**·**460k L2 ✅Avg=21.0%**·L1 autoqueue(PID3110126 alive·sleeping→470k)·L2 autoqueue(PID2611414 alive·sleeping→470k)·报告已刷新(含460k L1+L2+MiniCPM5-2B参照线·0 TODO)·ckpt=466000(✅)·next ckpt=468000(ETA~02:00 12-13)·next eval=470k(ETA~06:00 12-13)·eval未拖训练·**下轮**:监控训练→等470k ckpt→470k L1+L2 eval
+> 📋 **心跳（21:27·12-12）· ✅ 训练健康·iter=466083/700k(TB step=466083·lm loss=1.475/avg20=1.482·grad-norm=0.117/avg20=0.118·lr=0.001·loss-scale=1.0·batch-size=256·0NaN·0Inf·0Skip·step~7.8s)·.12 8×96-100%/75GB+.29 8×95-100%/75GB(16GPU全活·torchrun PID2003902 alive·5.8d)·**460k L1 ✅Avg=60.0%**·**460k L2 ✅Avg=21.0%**·L1 autoqueue(PID3110126 alive·sleeping→470k)·L2 autoqueue(PID2611414 alive·sleeping→470k)·报告已刷新(含460k L1+L2+MiniCPM5-2B参照线·0 TODO)·ckpt=466000(✅)·next ckpt=468000(ETA~02:00 12-13)·next eval=470k(ETA~06:00 12-13)·eval未拖训练·**下轮**:监控训练→等470k ckpt→470k L1+L2 eval
+
+> 📦 21:50 心跳已归档（iter=466056·step~7.8s·0NaN·460k L1+L2 ✅COMPLETE·报告已刷新）
 
 > 📦 21:42 心跳已归档（iter=466021·step~7.8s·0NaN·460k L1+L2 ✅COMPLETE·报告已刷新）
 
