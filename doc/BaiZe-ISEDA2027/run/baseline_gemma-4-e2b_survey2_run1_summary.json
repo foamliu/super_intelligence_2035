@@ -10,11 +10,14 @@
   "run": 1,
   "n_tasks": 158,
   "n_pass": 0,
-  "pass_rate_pct": 0.0,
-  "pass_rate_fraction": 0.0,
-  "n_code_generated": 158,
+  "pass_rate_pct": "N/A",
+  "pass_rate_fraction": "N/A",
+  "n_code_generated": 25,
   "caliber": "A0_base_ragfix",
   "v1_v5_protocol": "V1-V5 checked",
   "extra_args": "--chat-template /nas_data/app.e0031982/models/gemma-4-E2B-it/chat_template.jinja",
-  "timestamp": "2026-12-12T17:35:58+08:00"
+  "timestamp": "2026-12-12T17:35:58+08:00",
+  "infra_fail": true,
+  "infra_reason": "25/158 code generated but all execution http_error (sandbox .75 down); 133/158 generation fail (parser/tool-call issue)",
+  "reeval": true
 }

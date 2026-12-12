@@ -29,7 +29,7 @@ declare -A JSONL_MAP=(
   # granite-4.2-3b: rc=143, no JSONL — skip
   ["lfm2.5-2.6b"]="completed_code_generation_2026_1212_112722.jsonl"
   ["gemma-4-e2b"]="completed_code_generation_2026_1212_142735.jsonl"
-  # qwen4-35b-a3b: pending
+  ["qwen4-35b-a3b"]="completed_code_generation_2026_1212_182730.jsonl"
 )
 
 # Models to attempt reeval (in order)
@@ -60,12 +60,6 @@ log "All sandbox ports executing code correctly."
 
 # --- Re-eval each model ---
 for label in "${MODELS[@]}"; do
-  # Check if codegen is done
-  if ! grep -q "\[$label\] codegen done" "$ORCH_LOG" 2>/dev/null; then
-    log "[$label] codegen not done yet — skipping"
-    continue
-  fi
-
   # Check for hardcoded JSONL or find dynamically
   jsonl=""
   if [ -n "${JSONL_MAP[$label]:-}" ]; then
@@ -83,7 +77,7 @@ for label in "${MODELS[@]}"; do
   fi
 
   if [ -z "$jsonl" ] || [ ! -f "$jsonl" ]; then
-    log "[$label] No JSONL found — skipping (likely 0 .py files / killed codegen)"
+    log "[$label] No JSONL found — skipping (likely 0 .py files / killed codegen / codegen still running)"
     continue
   fi
 
