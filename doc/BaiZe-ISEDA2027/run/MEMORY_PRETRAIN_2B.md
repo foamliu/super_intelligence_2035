@@ -1,8 +1,8 @@
-WAITING: 0 — **🟢 训练健康(iter≈470085/700k·loss=1.567·grad-norm=0.122·step~7.8s·16GPU全活·0NaN·0Skip·470k ckpt✅·470k L1 eval RUNNING(llama.cpp server PID276860·port8191·06:05起)·470k L2 eval RUNNING(HF·GSM8K 4/100·~80s/prob·ETA数小时)·460k L1+L2 ✅COMPLETE·报告已刷新(0TODO)·MiniCPM5-2B参照线✅·next ckpt=472000(ETA~10:18)·ETA~2027-01-03**
+WAITING: 0 — **🟢 训练健康(iter≈470250/700k·loss=1.509·grad-norm=0.083·step~7.7s·16GPU全活·0NaN·0Skip·470k ckpt✅·470k L1 eval RUNNING(llama.cpp server PID276860·port8191·06:05起·task6348+)·470k L2 eval RUNNING(HF·GSM8K 7/100·~75-80s/prob·ETA数小时)·460k L1+L2 ✅COMPLETE·报告已刷新(0TODO)·MiniCPM5-2B参照线✅·next ckpt=472000(ETA~10:18)·ETA~2027-01-03**
 
 > MiniCPM5-2B 参照 L1 Avg=66.12% / L2 Avg=58.50%（llama.cpp, limit=100）
 
-> 📋 **心跳（06:24·12-13）· ✅ 训练健康·iter≈470085/700k(TB step=470085·loss=1.567·grad-norm=0.122·step~7.8s·0NaN/0Skip)·.12 8×95-100%/75GB(16GPU全活)·**470k ckpt✅**·460k L1+L2 ✅COMPLETE·L1 autoqueue(PID3110126·470k eval RUNNING·llama-server PID276860 port8191)·L2 autoqueue(PID2611414·470k eval RUNNING·GSM8K 4/100·~80s/prob CPU fallback)·next ckpt=472000(ETA~10:18)·**下轮**:监控470k L1+L2 eval完成→刷新报告→监控训练
+> 📋 **心跳（06:33·12-13）· ✅ 训练健康·iter≈470250/700k(TB step≈470250·loss=1.509·grad-norm=0.083·step~7.7s·0NaN/0Skip)·.12 8×80-94%/75GB + .29 8×94-100%/74.8GB(16GPU全活)·**470k ckpt✅**·460k L1+L2 ✅COMPLETE·L1 autoqueue(PID3110126·470k eval RUNNING·llama-server PID276860 port8191·task6348+)·L2 autoqueue(PID2611414·470k eval RUNNING·GSM8K 7/100·~75-80s/prob CPU fallback·ETA数小时)·next ckpt=472000(ETA~10:18)·**下轮**:监控470k L1+L2 eval完成→刷新报告→监控训练
 
 > 📦 05:37 心跳已归档（iter≈469808·step~7.9s·0NaN·ckpt=468000·460k L1+L2 ✅COMPLETE·autoqueue存活等470k）
 > 📦 05:32 心跳已归档（iter≈469780·step~7.9s·0NaN·ckpt=468000·460k L1+L2 ✅COMPLETE·autoqueue存活等470k）
