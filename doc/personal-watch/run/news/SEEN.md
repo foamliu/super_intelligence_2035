@@ -5078,3 +5078,10 @@
 | 2026-12-12 | 井贤栋：蚂蚁集团将在 AI 时代加大在港战略投入 | IT之家 `1/041/034` | news（第 447 轮 · §5） | https://www.ithome.com/1/041/034.htm |
 | 2026-12-12 | 马斯克：2 至 3 年内智能体 Token 消耗量将达人类 1000 倍 | IT之家 `1/040/952` | news（第 447 轮 · §5） | https://www.ithome.com/1/040/952.htm |
 | 2026-12-12 | 微软高管：不会把 Copilot 做成 10 亿级国民应用，重点是管钱报税 | IT之家 `1/040/956` | news（第 447 轮 · §5） | https://www.ithome.com/1/040/956.htm |
+| 2026-12-13 | FM-Pochi-32B：全开源 32B 模型考出 IMO 铜牌（IMO26 21/42，IMO25 专家复核 28/42 银牌） | arXiv 2612.17241（引用 research 2026-12-13 · news_ready · 作者自报未复现） | news（第 448 轮 · §1） | https://arxiv.org/abs/2612.17241 |
+| 2026-12-13 | 智源、北大发布 StreamDLM：业内首个基于扩散语言的实时流式视频理解模型（4B/8B，首字延迟 97.5ms，9 芯适配） | 雷峰网 | news（第 448 轮 · §1 · 作者自报） | https://www.leiphone.com/category/industrynews/KQJfVNKO4tbigD84.html |
+| 2026-12-13 | 颜水成团队 CoEvo-RSI：模型与 Harness 协同进化，9B 小模型特定任务超越 DeepSeek-V4-Pro、GLM-5.3 | 雷峰网 | news（第 448 轮 · §1 · 作者自报） | https://www.leiphone.com/category/yanxishe/G5qKd028bpLX9CMI.html |
+| 2026-12-13 | 百望 TAX Mind：27B 税务垂类模型 CTA 五科同题综合第一，领先多款万亿级通用大模型 | 雷峰网 | news（第 448 轮 · §1 · 厂商自报） | https://www.leiphone.com/category/ai/E9VM3wWfxqXhLVW9.html |
+| 2026-12-13 | GitHub 公布 5 月安全事件：恶意 VS Code 扩展 Nx Console 窃取凭据，约 4300 内部代码仓库遭窃 | IT之家 `1/041/049` | news（第 448 轮 · §2） | https://www.ithome.com/1/041/049.htm |
+| 2026-12-13 | 金山办公 WPS Comate：把 AI 办公智能体推进企业 To B 场景（12-09 峰会 CEO 章庆元谈落地） | 雷峰网 | analysis（第 448 轮 · §5 · 行业分析稿） | https://www.leiphone.com/category/industrynews/J5rGIiYgmY53kRig.html |
+| 2026-12-13 | ATEC2026 线下决赛香港开幕：真实山地环线当考场，20 支赛队 131 位选手拼真机 | 雷峰网 | news（第 448 轮 · §6） | https://www.leiphone.com/category/ai/l0vMO6alf72c1GZu.html |
