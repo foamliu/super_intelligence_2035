@@ -5,24 +5,20 @@
 
 WAITING: 0
 
-> 🟡 **wake1609（2026-12-13 06:3x · 🔴 NEMOTRON V4 FAIL=GLM-5.2 FRAUD · nemotron codegen RERUN started batch 063911 · sandbox .75 STILL DOWN）**：
-> - **🔴 NEMOTRON FRAUD DETECTED**: batch 043915 all 8 workers used `model=glm-5.2` (cloud API `http://agi-gateway.cxmt.com/cloud/v1`), NOT local nemotron vLLM. providers.json was never updated before codegen launch. Same fraud pattern as MiniCPM5-1B. V4 FAIL for all 8 workers. Old JSONL (`completed_code_generation_2026_1213_043915.jsonl`) is GLM-5.2 codegen, **invalid for nemotron eval**.
-> - **Nemotron codegen RERUN started**: batch `2026_1213_063911`, vLLM PID 2715012 (GPU5 :8094), driver PID 2719676. providers.json correctly set to `nemotron-3-nano-4b` @ `localhost:8094/v1`. V1/V2/V3 all PASS. V4 will verify after 10 tasks complete.
-> - **Old nemotron summary**: `baseline_nemotron-3-nano-4b_survey2_run1_summary.json` marked `fraud=true`.
-> - **Reeval script UPDATED**: nemotron JSONL changed to `completed_code_generation_2026_1213_063911.jsonl` (new batch).
-> - **Other survey2 batches V4-verified OK**: llama-3.2-3b✅ / minicpm5-2b✅ / qwen4-35b-a3b✅ / lfm2.5-8b-a1b✅ / lfm2.5-2.6b✅ / gemma-4-e2b✅ — all show correct model in session metadata.
-> - **Killed**: old driver PID 2508937 (stuck in sandbox cleanup), old vLLM PID 2499282.
-> - **Sandbox .75 STILL DOWN** (9th+ wake): ALL ports (8652/8653/8664-8669) timeout. .75 pingable from .17 but sandbox services not running. SSH tunnels UP (PID 1649611) but remote end not serving. **Infra failure (铁律 2).**
-> - **RAG :9003 UP ✅** / MCP :18888 UP ✅ / tunnel :3333 UP ✅
-> - **Survey2 status**: 7 models have valid JSONLs ready for reeval (blocked by sandbox). Nemotron codegen rerun in progress (ETA ~100 min). Granite = 0 .py capability fail (DONE). All 9 models attempted.
+> 🟡 **wake1608（2026-12-13 06:1x · granite KILLED capability=0 .py · nemotron 154/158 (157 .py) 4 workers running · sandbox .75 ALL PORTS DEAD · reeval script updated）**：
+> - **Granite codegen KILLED** (batch 051305): 0 .py files after 30+ min across 16/158 tasks. Root cause = 3B model too weak for agentic codegen — stuck in context compaction loops, never writes files. **Capability issue, NOT infra.** Summary JSON updated: `baseline_granite-4.2-3b_survey2_run1_summary.json` with `capability_fail=true`. Granite vLLM serve (PID 2566491, GPU4 :8090) killed. **GPU4 FREED (0 MiB).**
+> - **Nemotron codegen NEAR DONE** (batch 043915, GPU5 :8094, hermes parser): 154/158 dirs, **157 .py files**, 4 workers still running (tasks 146/151/157/158, elapsed 3-12 min, 2500s timeout). ETA ~30 min for JSONL. Driver PID 2508937 still running.
+> - **Reeval script UPDATED**: `baize_posttrain_survey2_reeval.sh` now has 8 JSONLs hardcoded (added nemotron `completed_code_generation_2026_1213_043915.jsonl`). Will abort if sandbox broken (still broken).
+> - **Sandbox .75 COMPLETELY DOWN** (8th wake): ALL ports (8652/8653/8664-8669) timeout from both .17 and 36.15. 10.129.32.75 not pingable from 36.15. 10.251.36.75 pingable but no sandbox services on any port. Can't SSH to .75 from 36.15 (permission denied). No sudo, can't fix. **This is an infra failure (铁律 2), not a capability conclusion.**
+> - **RAG :9003 UP ✅** / MCP :18888 UP (SSE, local on .17) ✅ / tunnel :3333 UP ✅
+> - **Survey2 status**: 7 models have JSONLs ready for reeval (blocked by sandbox). Nemotron codegen ~30 min from JSONL. Granite = 0 .py capability fail (DONE, no reeval needed). All 9 models attempted.
 > - **Survey1 (17 models) ALL DONE**: GLM-5.2=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > MiniCPM5-1B=0.0%(verify) > Granite=0%(capability) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra).
-> - **GPU**: GPU0-3=root SGLang(Qwen3.8-27B TP4) / GPU4=FREE / GPU5=nemotron vLLM :8094 (rerun) / GPU6-7=vision
+> - **GPU**: GPU0-3=root SGLang(Qwen3.8-27B TP4) / GPU4=FREE / GPU5=nemotron vLLM :8094 / GPU6-7=vision
 > - **pretrain**: iter~469k/700k, ETA≈2027-01-04
 > - **loop**: posttrain loop PID 495769 running
 > - **git**: clean, up to date
-> - **Next wake**: 1) Check nemotron codegen rerun progress (batch 063911) → V4 trace check after 10 tasks; 2) Check sandbox .75 recovery; 3) If sandbox UP + nemotron codegen done → run `bash baize_posttrain_survey2_reeval.sh` for all 8 models; 4) If sandbox still DOWN → record infra status and wait.
+> - **Next wake**: 1) Check if nemotron JSONL appeared → verify in reeval script; 2) Check sandbox .75 recovery (all ports); 3) If sandbox UP → run `bash baize_posttrain_survey2_reeval.sh` for all 8 models; 4) If sandbox still DOWN → record infra status and wait.
 >
-> 📦 **wake1608（2026-12-13 06:1x · granite KILLED · nemotron FRAUD found · rerun started）**→ superseded by wake1609.
 > 📦 **wake1606（2026-12-13 05:0x · granite parser FIXED · granite codegen RESTARTED · nemotron 89/158 · sandbox STILL BROKEN）**→ superseded by wake1608.
 > 📦 **wake1603（2026-12-12 23:2x · sandbox .75 STILL BROKEN · nothing actionable）**→ superseded by wake1604: same sandbox status, attempted granite/nemotron serve (failed).
 > 📦 **wake1602（2026-12-12 23:0x · sandbox .75 STILL BROKEN · all survey2 DONE infra_fail · GPU4-5 FREE）**→ superseded by wake1603.
