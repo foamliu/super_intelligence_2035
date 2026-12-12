@@ -1,6 +1,12 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
+<!-- ✅ 2026-12-12 15:14 wake1675：例行巡检。方案A 早已落地（09:25），任务书重复下发（2026-12-12 用户令·扩并发），无需重复执行。
+     done arm0/1/2/3/4/5 = 442/368/500/500/500/500（逐ID任务文件口径，合计 2810/3000，剩 190）。arm2/3/4/5 已收口（进程已退）。
+     arm0(workers14 low)：0 error，最新 14:58:04 patch=2441B，1 worker 在途(django-15503 run_single etime~16min)，0 adaptive/0 quota-blocked，pending~58(django)，非停滞。
+     arm1(workers20 medium)：0 error，最新 14:44:19 patch=4164B wall=492.9s，1 worker 在途(django-13569 etime~29min medium 长会话<1800s 正常)，adaptive clean ramp 13:00以来 4→5→6→7→8 无新429，quota-blocked 累计5 全带patch rerun(历史，无新增)，非停滞不回滚。
+     proxy 429 累计 960/1009/522/800/918/161 未变（mtime 12-11 20:26/12-12 02:36/04:02/09:33 全未动，无新增 429）。predict×2(arm0/1 PID 3816274/3820843 ppid=1 RSS 35/38MB)+gw_proxy×6 存活，无失控。
+     HEAD==origin/main（00f41b338d，fetch 后 ahead/behind=0/0）。inbox 无新 harness 令（RUN365 trace 核验 / RUN366 posttrain 均非本线）。下一步等 arm0(~58)/arm1(~132) 收口 → eval_doubao_6x500 + gen_report_6way + archive_traces_by_runtag。 -->
 <!-- ✅ 2026-12-12 15:05 wake1674：例行巡检。方案A 早已落地（09:25），任务书重复下发（2026-12-12 用户令·扩并发），无需重复执行。
      done arm0/1/2/3/4/5 = 441/368/500/500/500/500（逐ID任务文件口径，合计 2809/3000，剩 191）。arm2/3/4/5 已收口（进程已退）。
      arm0(workers14 low)：0 error，最新 14:58:04 patch=2441B wall=60.8s，1 worker 在途(run_single etime~7.5min)，0 adaptive/0 quota-blocked，pending~59(django)，非停滞。
