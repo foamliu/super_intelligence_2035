@@ -1,10 +1,12 @@
 WAITING: 0
 
-> 🚀 wake#25300 2026-12-12 18:4x · **报告 v290 · P12 DPO step 90/300 日志刷出（loss=0.0000 · reward=1.000 · exact=1.000 · pairs=0 · elapsed=8276s · ~92.0s/step · ETA ~5.4h ≈ 00:05）**：
-> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v290：P12 DPO step 90/300 日志刷出（step 90 loss=0.0 reward=1.000 exact=1.000 pairs=0 · elapsed=8276s · ~92.0s/step · ETA ~5.4h ≈ 00:05）· ⚠️ **稀疏信号持续**：10 个已记录步中 8 步（step 1/20/30/40/60/70/80/90）pairs=0，仅 step 10/50 有效信号。
-> **P12 DPO**：进程 PID 1932358 活跃（R state · GPU6 32% util · 21.5GB mem）· watcher PID 1566248 alive · port 30015。
+> 🚀 wake#25500 2026-12-12 19:0x · **报告 v291 · P12 DPO step 100/300 adapter@100 saved（loss=0.0000 · reward=0.500 · exact=0.500 · pairs=0 · elapsed=9188s · ~91.9s/step · ETA ~5.1h ≈ 00:15）**：
+> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v291：P12 DPO step 100/300 日志刷出（step 100 loss=0.0 reward=0.500 exact=0.500 pairs=0 · elapsed=9188s · ~91.9s/step · ETA ~5.1h ≈ 00:15 · adapter@100 saved）· ⚠️ **稀疏信号持续**：11 个已记录步中 9 步（step 1/20/30/40/60/70/80/90/100）pairs=0，仅 step 10/50 有效信号。
+> **P12 DPO**：进程 PID 1932358 活跃（R state · 2:42 elapsed · GPU6 51% util · 21.5GB mem）· watcher PID 1566248 alive · port 30015。
 > **infra**：36.15 已恢复可达（隧道 :3333 OPEN）· **.75 仍不可达**（36.15→.75 :22/:8653/:8664 均 timeout）· MCP :18888 OPEN。
-> **下一步**：① 等待 P12 DPO 训练完成（ETA ~00:05）→ watcher 自动 eval 3-run + McNemar；② P12 eval 完成后论文回填（如显著）；③ 方案 A/F（待 .75 恢复）。**WAITING: 0**。
+> **下一步**：① 等待 P12 DPO 训练完成（ETA ~00:15）→ watcher 自动 eval 3-run + McNemar；② P12 eval 完成后论文回填（如显著）；③ 方案 A/F（待 .75 恢复）。**WAITING: 0**。
+
+> 📦 wake#25300（2026-12-12 18:4x · 报告 v290 · P12 DPO step 90/300）已降级至下方历史区。
 
 > 📦 wake#25100（2026-12-12 18:19 · 报告 v287 · P12 DPO step 70/300）已降级至下方历史区。
 
