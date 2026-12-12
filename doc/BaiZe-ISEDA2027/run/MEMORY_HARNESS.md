@@ -1,6 +1,12 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
+<!-- ✅ 2026-12-12 19:15 wake1719：例行巡检(无新令)。任务书顶部「扩并发用户令·方案A」继续重复下发，**再次核实无需重复执行**（09:25 已落地，PID 未变 3816274/3820843 ppid=1 etime~9h49m，均存活持续产出）。
+     done(zhulong__*.json 任务口径) arm0/1 = 493/395，arm2/3=501(zhulong-policy__*)、arm4=501(cline-patched__*)、arm5=500(qiming__*，predictions_ablate_arm5_* 目录)，剩 = arm0 7 + arm1 105（逐 ID 比对全部 django 同 repo 锁串行化尾部）。
+     arm0(14 low) 最新 19:13:15(django-16901)，当前 django-16938(cline ~1.5min) 活跃；arm1(20 medium) 最新 19:13:51(django-14238)，当前 django-14311(cline ~1min)。各 1 个活跃 cline 子进程。
+     proxy 429 累计 960/1009/522/800/918/161 未变（无新增 429 行；arm0 proxy mtime 19:02:36 为 ConnectionResetError traceback 非 429）。
+     ERROR=0(status:error=0、_returncode!=0=0、_timeout=0)。predict×2(3816274/3820843) + gw_proxy×6 存活无失控(父进程 0%CPU RSS 36/40MB)。arm0 较上轮 +2(491→493)、arm1 +1(394→395)。
+     下一步等 arm0(~7)/arm1(~105) 收口 → eval_doubao_6x500 + gen_report_6way + archive_traces_by_runtag（报告须标「分段并发」+ 单列 quota-blocked + timeout-budget 列 RUN369）。 -->
 <!-- ✅ 2026-12-12 19:10 wake1718：例行巡检(无新令)。任务书顶部「扩并发用户令·方案A」继续重复下发，**再次核实无需重复执行**（09:25 已落地，PID 未变 3816274/3820843 ppid=1 etime~9h45m，均存活持续产出）。
      done(zhulong__*.json 任务口径) arm0/1 = 491/394，arm2/3=501(zhulong-policy__*)、arm4=501(cline-patched__*)、arm5=501(qiming__*，predictions_ablate_arm5_* 目录)，剩 = arm0 9 + arm1 106（逐 ID 比对全部 django 同 repo 锁串行化尾部）。
      arm0(14 low) 最新 19:02:51(django-16493 patch=2856B wall=1564.2s)，当前 django-16877(cline 已跑 ~8min) 活跃；arm1(20 medium) 最新 18:43:47(django-14170 patch=581B)，当前 django-14238(cline 已跑 ~27min=medium 长题)。各 1 个活跃 cline 子进程。
@@ -85,8 +91,8 @@ WAITING: 0
 ```
 PHASE:        Phase 8 · 10臂→6臂 重启评测（run_tag=1211_doubao6x500 · 2026-12-11 用户令）
        已完成:       停 10×500 · 新增 6x500 脚本 · run_tag 加日期前缀 · canary 复验 PASS · 放 6×500 全量 · 12-10/12-11 已交付令归档 · 扩并发(方案A)arm1=20/arm0=14/arm5=3shard · arm5 收口 500/500 · arm4 补题完成(缺 django-15732 已收口 500/500)
-                      当前动作:    wake1718 19:10: 例行巡检。方案A 已落地（09:25），任务书顶部令继续重复下发，已再次核实无需重复执行。done arm0/1/2/3/4/5=491/394/501/501/501/501（arm2/3=zhulong-policy__*、arm4=cline-patched__*、arm5=qiming__*.json=501 在 predictions_ablate_arm5_* 目录，剩 = arm0 9 + arm1 106，逐 ID 比对确认全部为 django 同 repo 锁串行化尾部）。429 无新增（960/1009/522/800/918/161 未变；arm0 proxy mtime 19:02:36 为 ConnectionResetError 非 429）。arm0(14 low) 最新 19:02:51(django-16493) 当前 django-16877(cline ~8min)；arm1(20 medium) 最新 18:43:47(django-14170) 当前 django-14238(cline ~27min)，均活跃非停滞。ERROR=0。
-                       下一步:      等 arm0(~11)/arm1(~106) 收口 → eval_doubao_6x500.sh + gen_report_6way + archive_traces_by_runtag.py 打包 trace。报告须标「分段并发」(arm0/1/5 后半段 14/20/3shard vs 前半段 8/8/1shard) + 用逐 ID 比对复核 6 臂 done 数 + 单列 arm0/arm1 的 429/quota-blocked 题 + timeout-budget 列(RUN369)。
+                       当前动作:    wake1719 19:15: 例行巡检。方案A 已落地（09:25），任务书顶部令继续重复下发，已再次核实无需重复执行。done arm0/1/2/3/4/5=493/395/501/501/501/500（arm2/3=zhulong-policy__*、arm4=cline-patched__*、arm5=qiming__*.json=500 在 predictions_ablate_arm5_* 目录，剩 = arm0 7 + arm1 105，逐 ID 比对确认全部为 django 同 repo 锁串行化尾部）。429 无新增（960/1009/522/800/918/161 未变；arm0 proxy mtime 19:02:36 为 ConnectionResetError 非 429）。arm0(14 low) 最新 19:13:15(django-16901) 当前 django-16938(cline ~1.5min)；arm1(20 medium) 最新 19:13:51(django-14238) 当前 django-14311(cline ~1min)，均活跃非停滞。ERROR=0。
+                        下一步:      等 arm0(~7)/arm1(~105) 收口 → eval_doubao_6x500.sh + gen_report_6way + archive_traces_by_runtag.py 打包 trace。报告须标「分段并发」(arm0/1/5 后半段 14/20/3shard vs 前半段 8/8/1shard) + 用逐 ID 比对复核 6 臂 done 数 + 单列 arm0/arm1 的 429/quota-blocked 题 + timeout-budget 列(RUN369)。
              阻塞:         无
         ERROR_COUNT:  0
 ```
