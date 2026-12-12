@@ -1,10 +1,12 @@
 WAITING: 0
 
-> 🚀 wake#24800 2026-12-12 17:5x · **报告 v285 · P12 DPO step 50/300 日志已刷出（loss=0.6532 · reward=0.750 · pairs=1 · dpo_acc=1.000 · margin=0.082 · elapsed=4617s · ~92.3s/step · ETA ~6.4h ≈ 00:12）**：
-> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v285：P12 DPO step 50/300 日志已刷出（step 50 loss=0.6532 reward=0.750 exact=0.750 pairs=1 dpo_acc=1.000 margin=0.082 · adapter@50 saved · elapsed=4617s · ~92.3s/step · ETA ~6.4h ≈ 00:12）· step 50 偏好对恢复（pairs=1 · margin=0.082 > step 10 的 0.029）· ⚠️ **稀疏信号仍严重**：6 个已记录步中 4 步（step 1/20/30/40）pairs=0，仅 step 10/50 有效信号。
+> 🚀 wake#25000 2026-12-12 18:04 · **报告 v286 · P12 DPO step 60/300 日志已刷出（loss=0.0000 · reward=0.500 · exact=0.500 · pairs=0 · dpo_acc=0.000 · margin=0.000 · elapsed=5541s · ~92.4s/step · ETA ~6.2h ≈ 00:15）**：
+> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v286：P12 DPO step 60/300 日志已刷出（step 60 loss=0.0 reward=0.500 exact=0.500 pairs=0 · elapsed=5541s · ~92.4s/step · ETA ~6.2h ≈ 00:15）· ⚠️ **稀疏信号加剧**：7 个已记录步中 5 步（step 1/20/30/40/60）pairs=0，仅 step 10/50 有效信号。
 > **P12 DPO**：进程 PID 1932358 活跃（R state · GPU6 32% util · 21.5GB mem）· watcher PID 1566248 alive · port 30015。
-> **infra**：.75+36.15 仍不可达=infra（36.15:22 timeout）· MCP :18888 OPEN。
+> **infra 更新**：36.15 已恢复可达（隧道 :3333 OPEN · SSH hostname=hfeg0tedaap02）· **.75 仍不可达**（36.15→.75 :22/:8653/:8664 均 timeout）· MCP :18888 OPEN。
 > **下一步**：① P12 DPO eval 完成后更新报告 + McNemar + 论文回填（如显著）；② 方案 A/F（待 .75 恢复）。**WAITING: 0**。
+
+> 📦 wake#24800（2026-12-12 17:5x · 报告 v285 · P12 DPO step 50/300）已降级至下方历史区。
 > **P12 DPO**：基于 PIVOT（arXiv:2510.16333, ICLR 2026）DPO > SFT for vision VQA + VLAA-Thinker（arXiv:2504.11468）SFT 可损害后续 GRPO。DPO logistic loss on preference pairs（beta=0.1）。预注册判据：McNemar vs P7 p<0.05 AND delta>0 ⇒ P12 wins。
 > **infra**：.75+36.15 仍不可达=infra（36.15:22 + :3333 均 timeout）· MCP :18888 OPEN · GPU6 P12 训练中（32% util · 21.5GB mem）· watcher PID 1566248 alive。
 > **下一步**：① P12 DPO eval 完成后更新报告 + McNemar + 论文回填（如显著）；② 方案 A/F（待 .75 恢复）。**WAITING: 0**。
@@ -136,13 +138,13 @@ WAITING: 0
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | P11 VA-SPO ✅ 全闭合 77.5%±0%（与 P10 完全一致 · 论文 P11 回填 + clean compile ✅）· 🔄 P12 DPO 训练中（step 50/300 · ~92.3s/step · ETA ~6.4h · ⚠️ 稀疏信号 6 步中 4 步 pairs=0 · PID 1932358 · port 30015 · GPU6）· wake#24800 |
+| PHASE | P11 VA-SPO ✅ 全闭合 77.5%±0%（与 P10 完全一致 · 论文 P11 回填 + clean compile ✅）· 🔄 P12 DPO 训练中（step 60/300 · ~92.4s/step · ETA ~6.2h · ⚠️ 稀疏信号加剧 7 步中 5 步 pairs=0 · PID 1932358 · port 30015 · GPU6）· wake#25000 |
 | WAITING | 0 |
 | 已完成 | P0-P11 全闭合✅ · 论文 P0-P11 回填+clean compile✅ · token 选择器全 9 臂✅ · P11 77.5% vs P10 p=1.0 完全一致(动态 clipping 零效果)✅ · P10 77.5% vs P0 p=0.0004 显著正 vs P8 p=0.022 显著正(fix 生效) vs P7 p=0.180 NS✅ · P9 80.0% vs P0 NS vs P7 NS✅ · P8 GRPO 70.83% vs P7 p=0.0026 显著负✅ · P7 82.5% 新高✅ · P6 76.67%✅ · WaveView p=0.008✅ · 方法论报告✅ · 评测集 120 题 18 技能✅ |
-| 当前动作 | P12 DPO 🔄 训练中（step 50/300 · ~92.3s/step · ⚠️ 稀疏信号 6 步中 4 步 pairs=0 · step 50 pairs=1 dpo_acc=1.000 margin=0.082 · PID 1932358 · `stage3_p12_dpo.py` · beta=0.1 · 从 P7 adapter 继续 · port 30015 · GPU6 · watcher PID 1566248 自动 eval）· 报告更新至 v285 |
-| 下一步 | P12 DPO eval → McNemar vs P7/P0/P8/P10/P11 + 论文回填（如显著） · 方案 A/F（待 .75 恢复） |
-| 阻塞 | .75+36.15 不可达=infra |
-| 更新 | **2026-12-12 (wake#24800)**：报告 v285 更新（P12 DPO step 50/300 · loss=0.6532 pairs=1 dpo_acc=1.000 margin=0.082 · ~92.3s/step ETA ~6.4h）· .75+36.15 仍不可达=infra。 |
+| 当前动作 | P12 DPO 🔄 训练中（step 60/300 · ~92.4s/step · ⚠️ 稀疏信号加剧 7 步中 5 步 pairs=0 · step 60 loss=0.0 reward=0.500 pairs=0 · PID 1932358 · `stage3_p12_dpo.py` · beta=0.1 · 从 P7 adapter 继续 · port 30015 · GPU6 · watcher PID 1566248 自动 eval）· 报告更新至 v286 |
+| 下一步 | P12 DPO eval → McNemar vs P7/P0/P8/P10/P11 + 论文回填（如显著） · 方案 A/F（36.15 已恢复 · 待 .75 恢复） |
+| 阻塞 | .75 不可达=infra（36.15 已恢复可达） |
+| 更新 | **2026-12-12 (wake#25000)**：报告 v286 更新（P12 DPO step 60/300 · loss=0.0 reward=0.500 pairs=0 · ~92.4s/step ETA ~6.2h · 稀疏信号加剧 7/5 pairs=0）· 36.15 已恢复可达（隧道 :3333 OPEN）· .75 仍不可达=infra。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
