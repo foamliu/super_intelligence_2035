@@ -1,6 +1,12 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
+<!-- ✅ 2026-12-12 16:05 wake1684：例行巡检(无新令)。方案A 早已落地(09:25)，任务书顶部「扩并发用户令」重复下发，**已核实无需重复执行**——arm0 PID 3816274 已带 --workers 14、arm1 PID 3820843 已带 --workers 20、arm5=500/500(qiming__*.json=500+predictions_qiming.json)、arm2/3/4=500/500/500 全收口。若按任务书 §三重启会误杀健康进程+空转，故只巡检不回滚。
+     done(预测文件口径) arm0/1/2/3/4/5 = 448/379/500/500/500/500（合计 2727/3000，剩 173）。arm0 最新 16:04:02(django-15572)、arm1 最新 16:04:10(django-13820)，均持续产出非停滞。
+     🔴 arm1 新 429（16:02:53，真实限流，今日第 2 次）：boost_arm1.log 现 [adaptive] 429 -> concurrency 10 -> 5，1 题 quota-blocked（patch=846B wall=60.5s，L377-381 会 rerun ≤2 次）；16:04:10 已恢复 patch-produced ⇒ adaptive 自愈，**不回滚**（重启回 workers=8 仍高于当前 adaptive 5，更易再撞，沿用 wake1623 既定判据）。
+     arm0(workers14 low)：0 error、boost_arm0.log 无真实 429 事件（仅进度计数器「[429/500]」误匹配）、无 adaptive 降级，正常。
+     proxy 429 累计 960/1009/522/800/918/161 未变（mtime 12-11 20:26/12-12 02:36/04:02/09:33 全未动；arm1 的 429 走 cline 子进程输出，不写 proxy 日志，真源看 boost log）。predict×2(arm0/1 PID 3816274/3820843 ppid=1)+gw_proxy×6 存活，CPU/RSS 无失控，load=24.6/224核，0 error 文件。
+     HEAD==origin/main。inbox 顶部 RUN366(posttrain/.17) 非本线，无新 harness 令。下一步等 arm0(~52)/arm1(~121) 收口 → eval_doubao_6x500 + gen_report_6way + archive_traces_by_runtag（报告须标「分段并发」+ 单列 quota-blocked + timeout-budget 列）。
 <!-- ✅ 2026-12-12 15:52 wake1683：例行巡检(无新令)。方案A 早已落地(09:25)，任务书顶部令重复下发，已核实无需重复执行(arm0/1 进程已带 --workers 14/20，arm5/2/3/4 全收口)。
      done(预测文件口径) arm0/1/2/3/4/5 = 443/374/500/500/500/500（剩 ~183，尾部 django 串行慢）。arm0 最新 15:28:46(django-15525)、arm1 最新 15:29:10(django-13786)；status:error=0/0。
      在途：arm0 bun PID 418993(django-15554 etime~27min)、arm1 bun PID 444940(django-13794 etime~26.5min)，均 django 同 repo 单题长墙钟(repo 锁串行，非停滞)。
