@@ -26,7 +26,7 @@ def load_bench(path):
     return items
 
 
-def vqa_query(server, image_path, question, max_tokens=256, timeout=120):
+def vqa_query(server, image_path, question, max_tokens=128, timeout=300):
     with open(image_path, "rb") as f:
         b64 = base64.b64encode(f.read()).decode()
     body = json.dumps({

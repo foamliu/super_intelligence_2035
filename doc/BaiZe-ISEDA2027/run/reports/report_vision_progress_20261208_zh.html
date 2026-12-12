@@ -441,10 +441,10 @@
     <tr><th>项</th><th>状态</th></tr>
     <tr><td>论文文件</td><td><code>BaiZe-NeurIPS2027/NeurIPS2027/6_domain_rl.tex</code>（109 行）</td></tr>
     <tr><td>CPU pilot 结果（v5-v11）</td><td class="green">已回填（类型分类 RFT 唯一显著正、GRPO/频率比较/生成增强如实写负）</td></tr>
-    <tr><td>GPU 结果表 <code>tab:waveform-vqa-gpu</code></td><td class="green">P0/P6/P7/P8/P9/P10/P11 已回填</td></tr>
-    <tr><td>P12 行</td><td class="yellow">待 P12 eval 完成后回填</td></tr>
-    <tr><td>Honest status 段</td><td class="green">已更新（P0->P6->P7->P8->P9->P10->P11 进程 · RL flawed=harmful / fixed=neutral / VA-SPO=zero-effect）</td></tr>
-    <tr><td>Clean compile</td><td class="green">0 undefined, 0 error（P11 回填后验证通过）</td></tr>
+    <tr><td>GPU 结果表 <code>tab:waveform-vqa-gpu</code></td><td class="green">P0/P6/P7/P8/P9/P10/P11/P12 全部回填</td></tr>
+    <tr><td>P12 行</td><td class="green">已回填（80.0±0% · NS vs P0/P7 · sig. vs P8 p=0.001 · DPO 稀疏信号叙事段）</td></tr>
+    <tr><td>Honest status 段</td><td class="green">已更新（P0->P6->P7->P8->P9->P10->P11->P12 进程 · RL flawed=harmful / fixed=neutral / VA-SPO=zero-effect / DPO=safer-but-no-ceiling-break）</td></tr>
+    <tr><td>Clean compile</td><td class="green">0 undefined, 0 error（P12 回填后验证通过）</td></tr>
     <tr><td>cheat_rate</td><td class="green">全部轮次 = 0（train seed 5000 不等于 eval seed 42）</td></tr>
   </table>
 </div>
@@ -509,7 +509,7 @@
 
 <hr style="border:0;border-top:1px solid var(--border);margin:24px 0">
 <p class="dim" style="text-align:center">
-  BaiZe Vision 线 · 2026-12-13 · 报告 v317<br>
+  BaiZe Vision 线 · 2026-12-13 · 报告 v318<br>
   所有数字可追到落盘 JSON / log / 脚本 · cheat_rate=0 · 负结果照写 · infra 失败不计入能力结论
 </p>
 
