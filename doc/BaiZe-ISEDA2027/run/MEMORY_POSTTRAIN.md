@@ -5,19 +5,20 @@
 
 WAITING: 0
 
-> 🟡 **wake1591（2026-12-12 20:00 · .75 HOST DOWN confirmed · #9 codegen 64/158 .py · V1-V4 re-verified）**：
-> - **🔴 SANDBOX .75 CONFIRMED DOWN**: SSH to 36.15 OK (hostname hfeg0tedaap02), tunnel ports listening locally (8653/8664/8665/8668/8669), health endpoint on 8664 returns OK, BUT **.75 (10.129.32.75) is unreachable from 36.15** — ping 100% packet loss, curl to .75:8664/.75:8668 connection timeout. Code execution on 8668 connects but 0 bytes received (60s timeout). **Infra — not fixable from posttrain.**
-> - **infra**：RAG :9003 UP(11744 docs) / MCP :18888 LISTEN / vLLM :8097 UP(qwen4-35b-a3b,GPU4 40859MB) / **.75 host DOWN (not just code exec — entire host unreachable)**
-> - **GPU**：GPU0-3=root SGLang(Qwen3.8-27B TP4 ~44GB/卡) / GPU4=vLLM qwen4-35b-a3b(40859MB) / GPU5 空 / GPU6=vision(21558MB) / GPU7 空
-> - **#9 qwen4-35b-a3b** 🔄 CODEGEN RUNNING: batch dir `2026_1212_182730`, run_cline_script PID 2031616 (8 workers), restart script PID 2029679. **64/158 .py generated** (up from 51 at wake1590). Rate ~0.5/min → ETA ~3h. Codegen doesn't need sandbox (MCP search_apis/get_api_details are local) — only eval needs .75.
+> 🟡 **wake1592（2026-12-12 20:15 · .75 HOST BACK but CODE EXEC STILL BROKEN · #9 codegen 71/158 .py）**：
+> - **🟡 SANDBOX .75 HOST BACK but CODE EXEC BROKEN**: ping .75 from .17 = 0% packet loss (0.7ms). Health endpoints on 8664/8665/8653 return OK via tunnel. BUT **code execution POST /v1/run_code on 8664+8665 both return `{"error":"Sandbox timeout after 60s","error_log":"proxy_timeout"}`** — the sandbox execution service on .75 itself is unresponsive. Direct curl to .75:8664 from .17 returns empty (firewalled, must go through 36.15 proxy). **Infra — not fixable from posttrain.**
+> - **infra**：RAG :9003 UP(11744 docs) / MCP :18888 LISTEN / vLLM :8097 UP(qwen4-35b-a3b,GPU4 40859MB,100% util) / **.75 host UP but code exec timeout (60s proxy_timeout)**
+> - **GPU**：GPU0-3=root SGLang(Qwen3.8-27B TP4 ~44GB/卡) / GPU4=vLLM qwen4-35b-a3b(40859MB,100% util codegen) / GPU5 空 / GPU6=vision(21558MB) / GPU7 空
+> - **#9 qwen4-35b-a3b** 🔄 CODEGEN RUNNING: batch dir `2026_1212_182730`, run_cline_script PID 2031616 (8 workers), restart script PID 2029679. **71/158 .py generated** (up from 64 at wake1591). Rate ~0.67/min → ETA ~2.2h (~22:30). Codegen doesn't need sandbox — only eval needs .75 code exec.
 > - **V1-V4 re-verified (all PASS)**: V1 curl :8097→qwen4-35b-a3b✅ / V2 all 8 workers providers.json→model=qwen4-35b-a3b baseUrl=http://127.0.0.1:8097/v1✅ / V3 VRAM=40859MB✅ / V4 trace modelInfo={} (empty, no cloud model leak — providers.json authoritative)✅
-> - **reeval script**: `baize_posttrain_survey2_reeval.sh` ready — covers 7 models (excl. nemotron+granite which had rc=143 no JSONL). **Can't run until .75 restored.**
+> - **reeval script**: `baize_posttrain_survey2_reeval.sh` ready — covers 7 models (excl. nemotron+granite which had rc=143 no JSONL). Checks 4 sandbox ports (8664/8665/8653/8669) with POST /v1/run_code before proceeding. **Still blocked: code exec returns proxy_timeout.**
 > - **survey2 #1-8**: ALL infra_fail (confirmed: summaries show infra_fail=True, infra_reason="eval failed - no final_report"). Codegen counts: minicpm5-2b=131.py / gemma-4-e2b=121.py / lfm2.5-2.6b=87.py / lfm2.5-8b-a1b=73.py / minicpm5-1b=6py / llama-3.2-3b=0py / nemotron=skip(rc143) / granite=skip(rc143).
 > - **All 12-09 + 12-11 order models DOWNLOADED** ✅ / **12-09 order 7 models all complete ✅** / **GLM-5.2 done 74.05% ✅** / survey1 17 models HTML report ✅
 > - **pretrain**：iter~465k/700k, ETA≈2027-01-04
 > - **loop**：posttrain loop PID 495769 running
-> - **git**：fetched origin/main (126413bda5), new commits from designflow/vision/data/harness/pretrain; no new commits on posttrain files
+> - **git**：fetched origin/main (126413bda5), no new commits on posttrain files
 >
+> 📦 **wake1591（2026-12-12 20:00 · .75 HOST DOWN confirmed · #9 64/158 · superseded）**→ .75 unreachable from 36.15, codegen running.
 > 📦 **wake1590（2026-12-12 19:37 · .75 SSH BACK but CODE EXEC BROKEN · #9 51/158 · superseded）**→ V1-V4 PASS, .75 SSH up but code exec 504.
 > 📦 **wake1589（2026-12-12 19:25 · .75 DOWN · #9 43/158 · superseded）**→ V1-V4 PASS, survey2 #1-8 all infra_fail.
 > 📦 **wake1588（2026-12-12 19:14 · .75 DOWN · #9 31/158 · superseded）**→ V1-V4 PASS, survey2 #1-8 all infra_fail.
@@ -102,10 +103,10 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake1591。**🔴 .75 HOST CONFIRMED DOWN (ping 100% loss from 36.15) · survey2 #9 qwen4-35b-a3b codegen RUNNING (64/158 .py, V1-V4 all PASS, ETA ~3h) · survey2 #1-8 ALL infra_fail · reeval script ready but blocked by .75 host down**。**完整 survey1 结果**：GLM-5.2(cloud)=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(infra) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain step≈465k/700k ETA≈2027-01-04。
+- PHASE: posttrain-wake1592。**🟡 .75 HOST BACK (ping OK) but CODE EXEC STILL BROKEN (proxy_timeout 60s) · survey2 #9 qwen4-35b-a3b codegen RUNNING (71/158 .py, V1-V4 all PASS, ETA ~2.2h) · survey2 #1-8 ALL infra_fail · reeval script ready but blocked by .75 code exec timeout**。**完整 survey1 结果**：GLM-5.2(cloud)=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(infra) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain step≈465k/700k ETA≈2027-01-04。
   - 已完成: P0-P3预备✅;R1-R211✅;A0 5-run✅;A1 5-run✅;**survey1 17模型全部闭合✅**;GLM-5.2 4-run✅;**HTML 报告更新至 17 模型最终版✅**;survey2 #1-8 codegen done (all infra-affected); survey2 #1-8 summaries audited & corrected.
-  - **进行中**: survey2 #9 qwen4-35b-a3b — vLLM :8097 GPU4, V1-V4 ALL PASS (8 workers verified), codegen running since 18:27 (8 workers, 64/158 .py, batch dir `2026_1212_182730`). ETA ~3h. Restart script PID 2029679 handles codegen→eval(fail expected: .75 down)→summary→cleanup.
-  - 下一步: **#9 codegen completes(~3h)→eval(.75 down⇒infra_fail expected)→summary saved by restart script; after .75 restored, run `bash baize_posttrain_survey2_reeval.sh` (7 models incl. qwen4 JSONL mapping); 主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-04**。
+  - **进行中**: survey2 #9 qwen4-35b-a3b — vLLM :8097 GPU4, V1-V4 ALL PASS (8 workers verified), codegen running since 18:27 (8 workers, 71/158 .py, batch dir `2026_1212_182730`). ETA ~2.2h (~22:30). Restart script PID 2029679 handles codegen→eval(fail expected: .75 code exec broken)→summary→cleanup.
+  - 下一步: **#9 codegen completes(~2h)→eval(.75 code exec broken⇒infra_fail expected)→summary saved by restart script; when .75 code exec recovers, run `bash baize_posttrain_survey2_reeval.sh` (7 models incl. qwen4 JSONL mapping); 主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-04**。
   - GPU 现状: GPU0-3=root SGLang(Qwen3.8-27B TP4 ~44GB/卡) / GPU4=vLLM qwen4-35b-a3b(40859MB) / GPU5 空 / GPU6=vision(21558MB) / GPU7 空。
 - 阻塞: R0=诚实负结果(proxy reward 无方向信号);R2 5-run mean≈0.475% decisively负;RL 基座=MiniCPM5-2B/SFT step105。verl 0.4.0 GRPO 结论性 BLOCKED(自写单进程 GRPO loop 替代)。**正式 SFT/RL 阻塞于 pretrain ckpt ETA≈2027-01-03**。
 - 未完成指令: **wake1440 用户令**（survey 复测+infra 清零+补充5模型）**全部闭合✅**。A=GLM-5.2 rerun4✅73.42%; B=17模型 trace 审查+infra 清零（3个0%模型=parser不兼容/服务器崩溃，无法清零，如实标注infra）; C=补充5模型全部完成（Qwen3.5-2B✅3.80%/MiniCPM5-2B✅39.87%/MiniCPM5-1B✅72.15%/MiniCPM5-15B-A2.5B SKIP(MoE)/Ministral-3-8B✅39.24%）+Llama-3.2-3B✅0%(infra)+Phi-4-mini✅0%(infra)+Granite✅0%(infra)。**1209 用户令 7 模型全部完成**。
