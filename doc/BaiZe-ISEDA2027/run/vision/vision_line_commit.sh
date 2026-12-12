@@ -53,6 +53,7 @@ VISION_WHITELIST=(
   doc/BaiZe-ISEDA2027/run/reports
   doc/BaiZe-ISEDA2027/run/GPU29_ALLOC.md
   doc/BaiZe-ISEDA2027/BaiZe-NeurIPS2027/NeurIPS2027/6_domain_rl.tex
+  doc/BaiZe-ISEDA2027/BaiZe-NeurIPS2027/main.pdf
 )
 
 # Paths WITHIN the whitelist that belong to OTHER lines — vision must never stage these.
