@@ -1,8 +1,10 @@
-WAITING: 0 — **🟢 训练健康(iter≈470250/700k·loss=1.509·grad-norm=0.083·step~7.7s·16GPU全活·0NaN·0Skip·470k ckpt✅·470k L1 eval RUNNING(llama.cpp server PID276860·port8191·06:05起·task6348+)·470k L2 eval RUNNING(HF·GSM8K 7/100·~75-80s/prob·ETA数小时)·460k L1+L2 ✅COMPLETE·报告已刷新(0TODO)·MiniCPM5-2B参照线✅·next ckpt=472000(ETA~10:18)·ETA~2027-01-03**
+WAITING: 0 — **🟢 训练健康(iter≈470141/700k·loss=1.399·grad-norm=0.092·lr=1e-3·step~7.8s·16GPU全活(.12 8×95-100%+.29 8×95-100%)·0NaN·0Skip·470k ckpt✅·470k L1 eval RUNNING(llama-server PID276860·port8191·06:05起·gguf_lmeval_run PID293295·8task limit100·ETA~07:00)·470k L2 eval RUNNING(HF·GSM8K 11/100·0%·~70s/prob·ETA gsm8k~07:50·后续math/humaneval/mbpp/bbh/mmlu)·460k L1+L2 ✅COMPLETE·报告已刷新(0TODO)·MiniCPM5-2B参照线✅·next ckpt=472000(ETA~10:00)·ETA~2027-01-03**
 
 > MiniCPM5-2B 参照 L1 Avg=66.12% / L2 Avg=58.50%（llama.cpp, limit=100）
 
-> 📋 **心跳（06:33·12-13）· ✅ 训练健康·iter≈470250/700k(TB step≈470250·loss=1.509·grad-norm=0.083·step~7.7s·0NaN/0Skip)·.12 8×80-94%/75GB + .29 8×94-100%/74.8GB(16GPU全活)·**470k ckpt✅**·460k L1+L2 ✅COMPLETE·L1 autoqueue(PID3110126·470k eval RUNNING·llama-server PID276860 port8191·task6348+)·L2 autoqueue(PID2611414·470k eval RUNNING·GSM8K 7/100·~75-80s/prob CPU fallback·ETA数小时)·next ckpt=472000(ETA~10:18)·**下轮**:监控470k L1+L2 eval完成→刷新报告→监控训练
+> 📋 **心跳（06:45·12-13）· ✅ 训练健康·iter≈470141/700k(TB step=470141·loss=1.399·grad-norm=0.092·lr=1e-3·step~7.8s·0NaN/0Skip)·.12 8×95-100%/75GB + .29 8×95-100%/74.8GB(16GPU全活)·**470k ckpt✅**·460k L1+L2 ✅COMPLETE·L1 autoqueue(PID3110126·470k eval RUNNING·llama-server PID276860 port8191·gguf_lmeval_run PID293295)·L2 autoqueue(PID2611414·470k eval RUNNING·GSM8K 11/100·0%·~70s/prob CPU·ETA gsm8k~07:50·后续math/humaneval/mbpp/bbh/mmlu)·next ckpt=472000(ETA~10:00)·**下轮**:监控470k L1+L2 eval完成→刷新报告→监控训练
+
+> 📦 06:33 心跳已归档（iter≈470250·step~7.7s·0NaN·ckpt=470k·L1+L2 eval RUNNING）
 
 > 📦 05:37 心跳已归档（iter≈469808·step~7.9s·0NaN·ckpt=468000·460k L1+L2 ✅COMPLETE·autoqueue存活等470k）
 > 📦 05:32 心跳已归档（iter≈469780·step~7.9s·0NaN·ckpt=468000·460k L1+L2 ✅COMPLETE·autoqueue存活等470k）
