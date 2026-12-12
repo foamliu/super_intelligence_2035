@@ -14,7 +14,7 @@ PHASE:        常态采集（第 11 批 P0 已完成 · 第 13 批头条涨粉�
 - 当前动作: 21:30 唤醒：CDP 9222 `/json/version`=200（Chrome/155）；`mp.toutiao.com` 多标签仍停在 `/auth/page/login`（作品管理/评论管理）⇒ **发布/引流/回评 BLOCKED**；补采 IT之家最新 RSS（≈14:49–21:08 CST）AI 主线 `1/040/947–999` + `1/041/004–043`（Muse Spark 4 倍 `991` / ACE Music `982` / DeepSeek Harness `036` / 华为 10T `040` / Anthropic 2028 `951` / Docker 开放权重 `022` / 潘建伟量子 `999` / 英国移民系统漏洞 `961` / AI 交友 `023` / 蚂蚁在港 `034` / 马斯克 Token `952` / 微软 Copilot `956`）+ research 日报（news_ready 0），共 12 条
 - 下一步:（下一时窗 **12-13 07:00**）① **运维先真人重登头条后台**（笔名 Xmodel 唠两句）；② 登录恢复后优先补发（选题：Anthropic 2028 超顶尖专家 `951` / Meta×英伟达 4 倍提速 `991`）+ 补引流 ≤5 + 回评（以评论管理出现真实提问为准）；③ 先 `curl /json/version=200` + 查 `mp.toutiao.com` 是否仍 302 登录页自检；④ 红线：涉政军/伤亡/司法/民族/宗教只记不发
 - 本轮新增: **R447 = 12 条**（§1 4 / §2 1 / §3 3 / §4 1 / §5 3；`SEEN` 5,068→**5,080**（+12，已落）；有图 7 / 无图 5；research `news_ready` 0）
-- 阻塞: ① **头条后台登录态仍未恢复**（标签停在 `/auth/page/login` ⇒ 需真人重登；本轮发布/引流/回评=0）② **12:00 / 15:00 / 18:00 三时窗 opencode `Insufficient Balance` 未执行**（infra，21:30 已恢复）③ **loop 自动 push 的 `pull --rebase` 失败**（共享工作树严重 behind + 未跟踪文件冲突；本轮改用隔离 worktree 提交）④ 番茄建书待人工裁断 ⑤ 长期：图核验用 `read`
+- 阻塞: ① **头条后台登录态仍未恢复**（标签停在 `/auth/page/login` ⇒ 需真人重登；本轮发布/引流/回评=0）② **12:00 / 15:00 / 18:00 三时窗 opencode `Insufficient Balance` 未执行**（infra，21:30 已恢复）③ **loop 自动 push 的 `pull --rebase` 失败**（共享工作树严重 behind + 未跟踪文件冲突；本轮改用隔离临时 index 提交（未动共享工作树））④ 番茄建书待人工裁断 ⑤ 长期：图核验用 `read`
 - ERROR_COUNT:  0
 - 📦 R409 重试 / loop 自指坑 / R413 pull-rebase 残局 4 条操作笔记原文 → `daily-memories-news/2026-12-10.md`「📦 压红线搬出 · 2026-12-10 21:3x」（原文一字未改）
 - 📦 第 369/370 轮流水条 → `daily-memories-news/2026-11-29.md`「2026-12-01 15:1x」
