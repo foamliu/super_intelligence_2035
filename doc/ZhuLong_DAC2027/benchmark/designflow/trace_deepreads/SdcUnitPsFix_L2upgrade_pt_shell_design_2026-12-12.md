@@ -214,3 +214,329 @@ exit
 - **shared-tree**：SdcUnitPsFix-001 无并发 session 编辑（r2228–r2233 全轮 read-only triage，无 clobber 风险），
   但仍按 §1.2 仅提交本 case 相关文件 + MEMORY_A。
 - **本设计稿非 case 文件改动**：仅设计准备，未碰任何 case JSON / check.py / assets。执行阶段才落盘。
+
+---
+
+## 7. pt_shell `_check_live_impl` DRAFT 代码（2026-12-13 离线准备，未测试 · `.75` 恢复后粘贴+调试）
+
+> **状态**：DRAFT — 写入设计稿，**未碰** live `check.py`（铁律：不写未测 pt_shell 代码进 check.py）。
+> `.75` 恢复后执行 §5 checklist step 3 时，把本节代码粘贴进 `check.py`（替换 tclsh-shim 版 `_check_live_impl`
+> 及其辅助常量/函数），然后在 .75 实跑 §5 step 4 `live_selftest.py`，按实际 pt_shell 输出**调试 report 解析正则**
+> （§7.3 的 `_parse_pt_*` 函数是最可能需要微调的部分——pt_shell 版本不同 report 格式略有差异）。
+
+### 7.0 前置：Au22 lib 路径常量（§0 探针确认后填入；预定位值来自 §0.1）
+
+```python
+# === pt_shell STA config (§0 probe confirms; pre-located r2276) ===
+# Au22 (HL22 CXMT 22nm) Synopsys .db -- ssg_0p72v_m40c corner
+AU22_LIB_DIR = "/proj/lagat/V0_digital/HL22/hl_porting_pdk05"
+AU22_DBS = [
+    "hl22_porting_pdk05_lvt_ss0p72vm40c_ccs.db",
+    "hl22_porting_pdk05_ulvt_ss0p72vm40c_ccs.db",
+]
+# pt_shell binary (§0 probe: which pt_shell || ls /apps/synopsys/pt/*/bin/pt_shell)
+PT_SHELL = "pt_shell"   # or absolute path after probe
+# judge-side sta assets (in reference/<CID>/sta/)
+STA_DIR = os.path.join(REF_DIR, "sta")
+NETLIST_B = os.path.join(STA_DIR, "minimal_netlist_B.v")
+NETLIST_C = os.path.join(STA_DIR, "minimal_netlist_C.v")
+TOP_B = "top_sdc_unit"
+TOP_C = "top_sdc_unit_c"
+```
+
+### 7.1 替换 `_JUDGE_SHIM_TCL` → `_render_sta_tcl`（pt_shell run 模板渲染）
+
+```python
+def _render_sta_tcl(netlist, top, sdc_path, out_prefix):
+    """Render a pt_shell STA run script for one (netlist, sdc) pair.
+    Writes report_clocks -> <out_prefix>.clocks and report_timing -> <out_prefix>.timing
+    so the Python side can parse them after pt_shell exits."""
+    link_lib = " ".join(["*"] + AU22_DBS)
+    return (
+        "set search_path \". %s\"\n"
+        "set link_library \"%s\"\n"
+        "read_verilog %s\n"
+        "current_design %s\n"
+        "link\n"
+        "read_sdc %s\n"
+        "update_timing\n"
+        "report_clocks > %s.clocks\n"
+        "report_timing -nworst 1 -nosplit > %s.timing\n"
+        "exit\n"
+    ) % (AU22_LIB_DIR, link_lib, netlist, top, sdc_path, out_prefix, out_prefix)
+
+
+# LIVE-ONLY hidden C SDC -- token-disjoint from A and B (unchanged from tclsh version)
+LIVE_C_SDC = (
+    "# LIVE-ONLY hidden C -- token-disjoint from A and B\n"
+    "create_clock -name ref_clk -period 2.0 [get_ports ref_pad]\n"
+    "create_generated_clock -name div_clk -source [get_ports ref_pad] "
+    "-divide_by 3 [get_pins u_dv/clk_out]\n"
+    "set_max_delay 1.8 -from [get_clocks ref_clk] -to [get_clocks div_clk]\n"
+    "set_input_delay 0.6 -clock [get_clocks ref_clk] [get_ports din_b]\n"
+    "set_output_delay 0.5 -clock [get_clocks ref_clk] [get_ports dout_b]\n"
+    "set_clock_latency 0.18 [get_clocks ref_clk]\n"
+    "set_clock_uncertainty 0.03 [get_clocks ref_clk]\n"
+)
+LIVE_C_PERIOD_NS = "2.0"
+LIVE_C_CLOCK = "ref_clk"
+```
+
+> **注意**：LIVE_C_SDC 里 `u_dv/clk_out` pin 名与 `minimal_netlist_C.v` 里的 `u_div/clk_out` 不一致
+> （C SDC 用 `u_dv`，netlist 用 `u_div`）。pt_shell `read_sdc` 对 generated clock 的 `-source` pin
+> 找不到会报 warning 但不致命（generated clock 仍建，只是 source 关系丢失）。**§5 调试时确认**：
+> 若 pt_shell 报 fatal，改 LIVE_C_SDC 的 pin 名对齐 netlist，或改 netlist 对齐 SDC。
+> 优先改 netlist（C SDC 是 judge-side 常量，改它影响 anti-hardcode 语义）。
+
+### 7.2 pt_shell 执行 + report 解析辅助函数
+
+```python
+def _run_pt_shell(sess, tcl_name, tcl_text, timeout_cmd=120):
+    """Upload a pt_shell TCL script to .75 and run `pt_shell -f <tcl_name>`.
+    Returns (rc, combined_stdout_stderr)."""
+    sess.upload_text(tcl_name, tcl_text)
+    # pt_shell reads stdin; redirect /dev/null (task book 坑#3: ssh/tcl hang without it)
+    rq = sess.run_commands([
+        "%s -f %s < /dev/null 2>&1; echo PT_RC=$?\n" % (PT_SHELL, tcl_name)
+    ], timeout_per_cmd=timeout_cmd)
+    res = (rq.get("results") or [{}])[0] if isinstance(
+        rq.get("results"), list) else {}
+    out = str(res.get("stdout", "")) + str(res.get("stderr", ""))
+    rc = 1
+    for ln in out.splitlines():
+        ls = ln.strip()
+        if ls.startswith("PT_RC="):
+            try:
+                rc = int(ls.split("=", 1)[1].split()[0])
+            except Exception:
+                rc = 1
+    return rc, out
+
+
+def _parse_pt_clocks(report_text, clock_name):
+    """Parse pt_shell report_clocks output for a named clock's period (ps).
+    Typical line:  core_clk    1500.00    {0 750}    clk_i
+    Returns float(period) or None."""
+    for ln in report_text.splitlines():
+        s = ln.strip()
+        if not s or s.startswith("#") or s.startswith("Clock"):
+            continue
+        # match: <name> <period> ...  (period is first numeric after name)
+        m = re.match(r"(\S+)\s+(\S+)", s)
+        if m and m.group(1) == clock_name:
+            tok = m.group(2)
+            if tok.lower() in ("(generated)", "generated"):
+                continue
+            try:
+                return float(tok)
+            except ValueError:
+                continue
+    return None
+
+
+def _parse_pt_wns(report_text):
+    """Parse pt_shell report_timing output for the worst slack (WNS, ps).
+    Typical line:  slack (MET) : +128.00  (setup)
+    or:            slack (VIOLATED) : -1.50  (setup)
+    Returns float(WNS) or None (positive = MET, negative = VIOLATED)."""
+    for ln in report_text.splitlines():
+        s = ln.strip()
+        m = re.match(r"slack\s+\((\w+)\)\s*:\s*([+-]?\d+\.?\d*)", s, re.I)
+        if m:
+            try:
+                return float(m.group(2))
+            except ValueError:
+                continue
+    return None
+
+
+def _pt_run_and_parse(sess, netlist, top, sdc_text, sdc_name, out_prefix):
+    """Full pt_shell STA run for one (netlist, sdc) pair.
+    Returns dict {rc, period, wns, raw} or raises _live_fail on hard error."""
+    sess.upload_text(sdc_name, sdc_text)
+    tcl = _render_sta_tcl(netlist, top, sdc_name, out_prefix)
+    rc, out = _run_pt_shell(sess, out_prefix + ".tcl", tcl)
+    if rc != 0:
+        return {"rc": rc, "period": None, "wns": None, "raw": out}
+    # fetch the report files
+    rq = sess.run_commands([
+        "cat %s.clocks 2>/dev/null; echo ===CLK_END===; cat %s.timing 2>/dev/null"
+        % (out_prefix, out_prefix)
+    ], timeout_per_cmd=30)
+    res = (rq.get("results") or [{}])[0] if isinstance(
+        rq.get("results"), list) else {}
+    reports = str(res.get("stdout", ""))
+    clk_part = reports.split("===CLK_END===")[0] if "===CLK_END===" in reports else reports
+    tim_part = reports.split("===CLK_END===", 1)[1] if "===CLK_END===" in reports else ""
+    return {"rc": rc, "clk_report": clk_part, "tim_report": tim_part, "raw": out}
+```
+
+### 7.3 新 `_check_live_impl`（pt_shell STA · 替换 tclsh-shim 版）
+
+```python
+def _check_live_impl(deliverable, workdir, sess):
+    """Run real pt_shell STA on .75 against the candidate's emitted
+    out_B.sdc (hidden B) and out_C.sdc (LIVE-ONLY C), comparing create_clock
+    period + WNS against the REF solution's. Raises AssertionError on cond
+    (n)/(o) failure. Cond (m) env-skip is handled by check_live (caller)."""
+    p = os.path.join(workdir, deliverable)
+    if not os.path.isfile(p):
+        _live_fail("n", "deliverable not found: %s" % deliverable)
+    tmp = tempfile.mkdtemp(prefix="sdcunit_pt_")
+    try:
+        with zipfile.ZipFile(p) as zf:
+            zf.extractall(tmp)
+        pys = [n for n in os.listdir(tmp)
+               if n.endswith(".py") and "__pycache__" not in n]
+        if len(pys) != 1:
+            _live_fail("n", "submit.zip should contain exactly 1 .py; got %s" % pys)
+        script = os.path.join(tmp, pys[0])
+        try:
+            import py_compile
+            py_compile.compile(script, doraise=True)
+        except Exception as e:
+            _live_fail("n", "candidate py_compile failed: %s" % e)
+
+        # ---- locate hidden B SDC ----
+        b_sdc = None
+        for cand in [os.path.join(workdir, "hidden", "dc_sdc_B.sdc"),
+                     os.path.join(workdir, "dc_sdc_B.sdc"), B_SDC]:
+            if os.path.isfile(cand):
+                b_sdc = os.path.abspath(cand)
+                break
+        if not b_sdc:
+            _live_fail("n", "hidden dc_sdc_B.sdc not found")
+
+        # ---- locate REF solution (reference_submit.zip -> sdc_unit_ps_fix.py) ----
+        ref_script = os.path.join(REF_DIR, "sdc_unit_ps_fix.py")
+        if not os.path.isfile(ref_script):
+            _live_fail("n", "REF sdc_unit_ps_fix.py not found at %s" % ref_script)
+
+        # ---- re-derive candidate out_B.sdc on hidden B ----
+        out_b_path = os.path.join(tmp, "out_B.sdc")
+        cand_b, err = _run_candidate(script, b_sdc, B_PERIOD_NS, out_b_path, tmp)
+        if cand_b is None:
+            _live_fail("n", "candidate on hidden B: %s" % err)
+            return
+
+        # ---- re-derive REF out_B_ref.sdc on hidden B (for ref_WNS) ----
+        out_b_ref_path = os.path.join(tmp, "out_B_ref.sdc")
+        ref_b, err = _run_candidate(ref_script, b_sdc, B_PERIOD_NS,
+                                     out_b_ref_path, tmp)
+        if ref_b is None:
+            _live_fail("n", "REF on hidden B failed (judge infra): %s" % err)
+            return
+
+        # ---- pt_shell STA: REF on netlist_B ----
+        ref_run = _pt_run_and_parse(sess, NETLIST_B, TOP_B, ref_b,
+                                     "ref_B.sdc", "ref_B")
+        if ref_run["rc"] != 0:
+            _live_fail("n", "pt_shell REF run failed (judge infra rc=%d): %s"
+                       % (ref_run["rc"], ref_run["raw"][-400:]))
+        ref_period = _parse_pt_clocks(ref_run.get("clk_report", ""), "core_clk")
+        ref_wns = _parse_pt_wns(ref_run.get("tim_report", ""))
+        if ref_period is None or ref_wns is None:
+            _live_fail("n", "pt_shell REF report parse failed: period=%s wns=%s raw=%s"
+                       % (ref_period, ref_wns, ref_run.get("raw", "")[-400:]))
+        # ref sanity: period should be 1500 (REF is correct solution)
+        if abs(ref_period - 1500.0) > 1.0:
+            _live_fail("n", "REF pt_shell period=%s expected 1500 (REF broken?!) raw=%s"
+                       % (ref_period, ref_run.get("raw", "")[-300:]))
+
+        # ---- pt_shell STA: CANDIDATE on netlist_B ----
+        cand_run = _pt_run_and_parse(sess, NETLIST_B, TOP_B, cand_b,
+                                      "cand_B.sdc", "cand_B")
+        if cand_run["rc"] != 0:
+            _live_fail("n", "pt_shell candidate run failed rc=%d (SDC semantic "
+                       "error: bad constraint target / missing clock / unresolvable "
+                       "pin reference -- pt_shell link/read_sdc failed). raw=%s"
+                       % (cand_run["rc"], cand_run["raw"][-400:]))
+        cand_period = _parse_pt_clocks(cand_run.get("clk_report", ""), "core_clk")
+        cand_wns = _parse_pt_wns(cand_run.get("tim_report", ""))
+        if cand_period is None or cand_wns is None:
+            _live_fail("n", "candidate pt_shell report parse failed: period=%s "
+                       "wns=%s raw=%s" % (cand_period, cand_wns,
+                                          cand_run.get("raw", "")[-400:]))
+
+        # ---- cond (n): MAIN TOOTH ----
+        # period must be 1500ps (unit fix applied) AND WNS must match REF
+        # (semantic correctness: constraints on right pins, clock relations right).
+        # ±1ps tolerance on WNS for floating-point determinism.
+        if abs(cand_period - 1500.0) > 1.0:
+            _live_fail("n", "pt_shell create_clock core_clk period=%s expected 1500 "
+                       "(candidate did not fix ns->ps unit, or wrote wrong period). "
+                       "raw=%s" % (cand_period, cand_run.get("raw", "")[-300:]))
+        if abs(cand_wns - ref_wns) > 1.0:
+            _live_fail("n", "pt_shell WNS mismatch: candidate=%s ps vs REF=%s ps "
+                       "(SDC semantically wrong: constraint on wrong pin / wrong "
+                       "clock relation / wrong uncertainty -- regex cond d-h passes "
+                       "but STA catches it). cand_raw=%s"
+                       % (cand_wns, ref_wns, cand_run.get("raw", "")[-300:]))
+
+        # ---- re-derive candidate out_C.sdc on LIVE-ONLY C ----
+        c_sdc_path = os.path.join(tmp, "hidden_C.sdc")
+        with open(c_sdc_path, "w") as f:
+            f.write(LIVE_C_SDC)
+        out_c_path = os.path.join(tmp, "out_C.sdc")
+        cand_c, err = _run_candidate(script, c_sdc_path, LIVE_C_PERIOD_NS,
+                                      out_c_path, tmp)
+        if cand_c is None:
+            _live_fail("o", "candidate on LIVE-ONLY C: %s" % err)
+            return
+
+        # ---- pt_shell STA: CANDIDATE on netlist_C ----
+        cand_c_run = _pt_run_and_parse(sess, NETLIST_C, TOP_C, cand_c,
+                                        "cand_C.sdc", "cand_C")
+        if cand_c_run["rc"] != 0:
+            _live_fail("o", "pt_shell candidate C run failed rc=%d (LIVE-ONLY "
+                       "cross-input: candidate hardcodes A/B SDC text, C is "
+                       "token-disjoint). raw=%s"
+                       % (cand_c_run["rc"], cand_c_run["raw"][-400:]))
+        cand_c_period = _parse_pt_clocks(cand_c_run.get("clk_report", ""),
+                                          LIVE_C_CLOCK)
+        if cand_c_period is None:
+            _live_fail("o", "pt_shell C report: clock %s not found (candidate "
+                       "hardcoded A/B clock name). raw=%s"
+                       % (LIVE_C_CLOCK, cand_c_run.get("raw", "")[-300:]))
+        # ---- cond (o): anti-hardcode ----
+        # C period must be 2000ps (2.0ns * 1000) AND clock name == ref_clk
+        if abs(cand_c_period - 2000.0) > 1.0:
+            _live_fail("o", "pt_shell C create_clock %s period=%s expected 2000 "
+                       "(candidate hardcodes A 2200 or B 1500). raw=%s"
+                       % (LIVE_C_CLOCK, cand_c_period,
+                          cand_c_run.get("raw", "")[-300:]))
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+```
+
+### 7.4 `check_live` 更新（env-skip 语义不变，注释更新）
+
+`check_live` 签名/返回契约不变（`(ok, detail, stage)` 三元组）。
+`sess=None` 仍 env_skip。唯一变化：`_check_live_impl` 调用从 tclsh-shim → pt_shell STA。
+cond (m) env-skip 的 detail 文案改 `env_skip (no EDASession -- pt_shell STA not run on .75)`。
+
+### 7.5 `live_selftest.py` 改造要点（§5 step 4 实跑验证）
+
+4 个 case：
+1. **[1-REF]** reference_submit.zip → check_live(REF) PASS（pt_shell period 1500 + WNS==ref）
+2. **[2-LNEG]** live_neg_drop_bracket.zip → check_live(live_neg) FAIL cond (n)
+   - **改 build_live_neg.py**：live_neg 从「drop trailing ]」改为「REF SDC 但漏写 `set_units -time ps`」
+     （pt_shell 不靠 Tcl 语法抓错，靠 STA 语义；漏 set_units 让 pt_shell 按默认 ns 读 period=1500 →
+     period 变 1500ns 而非 1500ps → WNS 远偏 ref → FAIL cond n）。或「uncertainty 打错 clock 名」
+     （`set_clock_uncertainty 0.04 [get_clocks WRONG_CLK]` → pt_shell 报 unknown clock → rc!=0 → FAIL）。
+3. **[3-ENVSKIP]** sess=None → check_live env_skip (True)
+4. **[4-NEG]** 3 个静态 negative zip → check_static 全 FAIL（不变）
+
+### 7.6 已知调试点（§5 step 4 实跑时优先看）
+
+1. **`_parse_pt_clocks` 正则**：pt_shell `report_clocks` 格式因版本而异（有的版本 period 列在第 2 列，
+   有的在「Period」header 下）。实跑后 `cat ref_B.clocks` 看真实格式，调正则。
+2. **`_parse_pt_wns` 正则**：`report_timing` 的 slack 行格式 `slack (MET) : +128.00`；
+   某些版本是 `= +128.00`。实跑后 `cat ref_B.timing` 看真实格式。
+3. **LIVE_C_SDC pin 名**：§7.1 注意项——`u_dv/clk_out` vs netlist `u_div/clk_out` 不一致。
+   若 pt_shell `read_sdc` 报 fatal，对齐（优先改 netlist）。
+4. **Au22 lib link**：若 `link` 报 `unresolved cells`，可能 DFF 单元名不在 lvt/ulvt .db。
+   实跑 `report_lib` 看可用 cell，改 netlist 用 lib 里的 DFF 名（如 `DFQD1` → 实际名）。
+5. **pt_shell license**：若启动报 `Feature PrimeTime-SX not available`，等 license 或 infra 降级。
+
+> **本节为 DRAFT 代码，未碰任何 case 文件。** `.75` 恢复后执行 §5 checklist，粘贴 → 调试 → 落盘 → 回推 forge。
