@@ -1,15 +1,11 @@
 WAITING: 0
 
-> 🚀 wake#29400 2026-12-13 05:1x · **🐛 check.py --bench bug 修复 · V2 Run 1 完成 · 报告 v325**：
-> **Bug 修复**：`check.py` 的 `score_file()`/`selftest()` 忽略 `--bench` 参数，始终加载 `bench.jsonl`（120 题）。V2 评测只评分 120/313 题。已修复：`score_file(pred_path, out_path, summary_path, bench_path)` + `main()` 传 `args.bench`。self-test 313/313 ✅。
-> **V2 Run 1 结果（313 题）**：baseline 63/313=20.13% · P7 211/313=67.41%（+47.28pp）。P7 run 1 被 buggy 版评分 n=120 acc=72.5%，已用修复版重评 n=313 acc=67.41%。
-> **逐层级**：L1 28.42%→72.63% · L2 13.59%→59.22% · L3 19.13%→70.43%。
-> **逐技能亮点**：freq_compare baseline 88.89%→P7 55.56%（⚠️ SFT 退化！）· amplitude_read 43.48%→69.57%（V2 上非 0%） · duty_cycle 0%→54.05% · protocol_ack 5%→40%（仍硬骨头） · glitch_detect 84.62%→100%。
-> **V2 eval 进度**：baseline + P7 run 2 进行中 · ETA ~07:30 · PID 2459177/2459178 · GPU6:30001/GPU7:30010。
-> **报告** v325 更新：bug 修复说明 + V2 Run 1 逐层级/逐技能表 + 硬骨头重新定义。
-> **下一步**：① V2 eval 3-run 完成后跑 analyze_v2_results.py；② McNemar vs baseline；③ 方案 A/F（待 .75 恢复）；④ V2 硬骨头攻关（duty_cycle / protocol_ack / counter_hex / freq_compare 退化）。**WAITING: 0**。
+> 🚀 wake#29500 2026-12-13 06:00 · **报告 v326 · V2 eval run 2 ~52% · infra 仍阻塞**：
+> V2 eval（313题×3-run）run 2 进行中：baseline 164/313 · P7 165/313 · run 3 pending · ETA ~07:45 · PID 2459177/2459178 alive · GPU6:30001/GPU7:30010。
+> 报告 v326 更新：摘要框 + V2 进度行 + ETA 刷新。.75+36.15 仍不可达=infra。
+> **下一步**：① V2 eval 3-run 完成后跑 analyze_v2_results.py + McNemar；② 方案 A/F（待 .75 恢复）；③ V2 硬骨头攻关。**WAITING: 0**。
 
-> 📦 wake#29300（2026-12-13 05:0x · 报告 v323 · V2 run 1 ~80%）已降级至下方历史区。
+> 📦 wake#29400（2026-12-13 05:1x · check.py bug 修复 · V2 Run 1 done · 报告 v325）已降级至下方历史区。
 
 > 📦 wake#28800（2026-12-13 01:2x · P12 DPO 全闭合 · 报告 v318）已降级至下方历史区。
 > **P12 DPO 3-run eval**：80.0%±0%（96/120 × 3 完全一致）· cheat_rate=0（train seed 5000 ≠ eval seed 42）。
