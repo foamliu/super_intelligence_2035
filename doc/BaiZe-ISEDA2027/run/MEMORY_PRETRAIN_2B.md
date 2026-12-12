@@ -1,8 +1,8 @@
-WAITING: 0 — **🟢 训练健康(iter=460020·step~8.0s·loss=1.490·grad=0.085·0NaN·0Inf·16GPU全活)·**MiniCPM5-2B 参照线 DONE(L1 Avg=66.12%/L2 Avg=58.50%)·**460k L1+L2 eval RUNNING(autoqueue自动触发)·ckpt=460000(✅08:04落盘)·next=462k(ETA~08:31)·next eval=470k·ETA~2027-01-03**
+WAITING: 0 — **🟢 训练健康(iter=460275·step~8.0s·loss=1.464·avg20=1.497·grad=0.093·0NaN·0Inf·16GPU全活)·**MiniCPM5-2B 参照线 DONE(L1 Avg=66.12%/L2 Avg=58.50%)·**460k L1+L2 eval RUNNING(L1 phase5/6 llama-server·L2 GSM8K HF)·ckpt=460000(✅08:04落盘)·next=462k(ETA~12:30)·next eval=470k·ETA~2027-01-03**
 
 > MiniCPM5-2B 参照 L1 Avg=66.12% / L2 Avg=58.50%（llama.cpp, limit=100）
 
-> 📋 **心跳（08:09·12-12）· ✅ 训练健康·iter=460020/700k(step=460020·lm loss=1.489841·grad-norm=0.085·lr=0.001·loss-scale=1.0·step~8.0s·NaN/Inf=0)·latest_ckpt=460000(✅08:04落盘)·.12 8×89-95%/75GB+.29 8×95-100%/75GB(16GPU全活)·L1 autoqueue(PID3110126 alive·460k eval RUNNING phase5/6 llama-server)·L2 autoqueue(PID2611414 alive·460k eval RUNNING GSM8K HF transformers)·next ckpt=462000(ETA~08:31)·next eval=470k·eval未拖训练·**下轮**:监控训练→等460k L1+L2 eval完成→刷新报告
+> 📋 **心跳（08:42·12-12）· ✅ 训练健康·iter=460275/700k(TB step=460275·lm loss=1.464012·avg20=1.497204·grad-norm=0.092869·avg20=0.088749·lr=0.001·loss-scale=1.0·batch-size=256·0NaN·0Inf)·latest_ckpt=460000(✅08:04落盘)·.12 8×69-100%/75GB+.29 8×86-100%/75GB(16GPU全活)·L1 autoqueue(PID3110126 alive·460k eval RUNNING phase5/6 llama-server PID1425645)·L2 autoqueue(PID2611414 alive·460k eval RUNNING GSM8K HF PID1596049)·next ckpt=462000(ETA~12:30·~1725步×8s)·next eval=470k·eval未拖训练·**下轮**:监控训练→等460k L1+L2 eval完成→刷新报告
 
 > 📦 00:05~07:51 12-12 心跳已归档（~28轮监控心跳 iter 456341→459910·step~7.7-8.1s·0NaN·0Skip·ckpt 458000·两autoqueue存活等460k·eval未拖训练）
 
