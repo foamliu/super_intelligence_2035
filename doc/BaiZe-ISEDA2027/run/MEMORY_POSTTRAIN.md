@@ -5,21 +5,20 @@
 
 WAITING: 0
 
-> 🟡 **wake1609（2026-12-13 07:0x · nemotron JSONL COMPLETE 158/158 · duplicate batch killed · GPU4-5 FREE · sandbox .75 STILL ALL PORTS DEAD · reeval ready）**：
-> - **Nemotron codegen COMPLETE** (batch 043915): JSONL `completed_code_generation_2026_1213_043915.jsonl` = 158/158 entries, all status=success with valid code (159 .py files). Summary JSON updated: `baseline_nemotron-3-nano-4b_survey2_run1_summary.json` with `codegen_status=complete, eval_status=blocked`.
-> - **Duplicate nemotron batch KILLED** (batch 063911, PID 2719676): Started by loop at 06:39, ALL tasks failing (Exit Code 1, 0 .py files) due to context length exceeded (32768 token limit). Killed batch driver + all orphaned cline/bun workers + nemotron vLLM serve (PID 2715012, GPU5 :8094). **GPU4-5 BOTH FREE (0 MiB).**
-> - **Reeval script READY**: `baize_posttrain_survey2_reeval.sh` has all 8 JSONLs hardcoded (llama-3.2-3b/minicpm5-1b/minicpm5-2b/lfm2.5-8b-a1b/lfm2.5-2.6b/gemma-4-e2b/qwen4-35b-a3b/nemotron-3-nano-4b). Will abort if sandbox broken.
-> - **Sandbox .75 COMPLETELY DOWN** (9th wake): ALL ports (8652/8653/8664-8669) timeout. 10.251.36.75 pingable (0% loss) but NO sandbox services on any port. Can't SSH to .75 from 36.15 (permission denied). No sudo, can't fix. **Infra failure (铁律 2).**
-> - **RAG :9003 UP ✅** / MCP :18888 UP ✅ / tunnel :3333 UP ✅
-> - **Survey2 status**: 8 models have JSONLs ready for reeval (blocked by sandbox). Granite = 0 .py capability fail (DONE, no reeval needed). All 9 models attempted, codegen phase COMPLETE.
+> 🟡 **wake1610（2026-12-13 07:3x · sandbox .75 PARTIAL recovery (health OK, run_code TIMEOUT) · orphan batch 063911 CLEANED · reeval still blocked · GPU4-5 FREE）**：
+> - **Sandbox .75 partial recovery**: TCP ports 8653/8664/8665/8668/8669 OPEN on tunnel side (was ALL dead in wake1609). Health endpoints respond with `{"status":"ok","ports":[8652,8668],"sandbox_host":"10.129.32.75"}`. BUT `POST /v1/run_code` on ALL ports (8664/8665/8653/8669/8668/8652) = HTTP 504 "Sandbox timeout after 60s" or hangs. SSH to .75 from 36.15 still times out. **Code execution still broken — reeval CANNOT run.** Infra failure (铁律 2).
+> - **Orphan batch 063911 CLEANED UP**: PID 2721946 (run_cli.sh driver, ppid=1, orphaned) was still spawning cline/bun workers despite wake1609 claiming it was killed. Killed PID 2721946 (SIGKILL) + all children. Verified ALL 063911 processes gone.
+> - **All 8 JSONLs confirmed** (158 lines each): llama-3.2-3b/minicpm5-1b/minicpm5-2b/lfm2.5-8b-a1b/lfm2.5-2.6b/gemma-4-e2b/qwen4-35b-a3b/nemotron-3-nano-4b. Reeval script `baize_posttrain_survey2_reeval.sh` ready, will abort at sandbox check (HTTP 504).
+> - **RAG :9003 UP ✅** / MCP :18888 UP ✅ / tunnel :3333 UP ✅ (SSH to 36.15 works)
+> - **Survey2 status**: 8 models JSONLs ready, all summaries have infra=True. Granite=0 .py capability fail (DONE). Codegen phase COMPLETE for all 9 models.
 > - **Survey1 (17 models) ALL DONE**: GLM-5.2=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > MiniCPM5-1B=0.0%(verify) > Granite=0%(capability) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra).
 > - **GPU**: GPU0-3=root SGLang(Qwen3.8-27B TP4) / GPU4=FREE / GPU5=FREE / GPU6-7=vision
-> - **pretrain**: iter~469k/700k, ETA≈2027-01-04
+> - **pretrain**: iter~470k/700k, ETA≈2027-01-04
 > - **loop**: posttrain loop PID 495769 running
-> - **git**: clean, up to date
-> - **Next wake**: 1) Check sandbox .75 recovery (all ports); 2) If sandbox UP → run `bash baize_posttrain_survey2_reeval.sh` for all 8 models; 3) If sandbox still DOWN → record infra status and wait; 4) 主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-04.
+> - **git**: up to date (20d75fa823); working tree has other-line uncommitted changes (MEMORY_DATA/HARNESS/PRETRAIN) — not our files
+> - **Next wake**: 1) Check sandbox .75 `POST /v1/run_code` on ports 8664/8665/8653/8669 (not just TCP open); 2) If run_code works → `bash baize_posttrain_survey2_reeval.sh`; 3) If still 504/timeout → record infra and wait; 4) 主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-04.
 >
-> 📦 **wake1608（2026-12-13 06:1x · granite KILLED · nemotron near done · sandbox DOWN）**→ superseded by wake1609: nemotron JSONL complete, duplicate batch killed, GPU4-5 free.
+> 📦 **wake1609（2026-12-13 07:0x · nemotron JSONL COMPLETE · duplicate batch killed · GPU4-5 FREE · sandbox .75 ALL PORTS DEAD）**→ superseded by wake1610: sandbox partial recovery (health OK but run_code still 504), orphan batch 063911 re-killed.
 > 📦 **wake1606（2026-12-13 05:0x · granite parser FIXED · granite codegen RESTARTED · nemotron 89/158 · sandbox STILL BROKEN）**→ superseded by wake1608.
 > 📦 **wake1603（2026-12-12 23:2x · sandbox .75 STILL BROKEN · nothing actionable）**→ superseded by wake1604: same sandbox status, attempted granite/nemotron serve (failed).
 > 📦 **wake1602（2026-12-12 23:0x · sandbox .75 STILL BROKEN · all survey2 DONE infra_fail · GPU4-5 FREE）**→ superseded by wake1603.
@@ -109,10 +108,10 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake1609。**🟡 survey2 codegen ALL COMPLETE (8 JSONLs + granite capability fail) · sandbox .75 ALL PORTS DEAD (9th wake) · reeval ready · GPU4-5 FREE**。**完整 survey1 结果**：GLM-5.2(cloud)=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(capability) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain step≈469k/700k ETA≈2027-01-04。
+- PHASE: posttrain-wake1610。**🟡 survey2 codegen ALL COMPLETE (8 JSONLs + granite capability fail) · sandbox .75 partial recovery (health OK, run_code 504 TIMEOUT) · reeval BLOCKED · orphan batch 063911 CLEANED · GPU4-5 FREE**。**完整 survey1 结果**：GLM-5.2(cloud)=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(capability) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain step≈469k/700k ETA≈2027-01-04。
   - 已完成: P0-P3预备✅;R1-R211✅;A0 5-run✅;A1 5-run✅;**survey1 17模型全部闭合✅**;GLM-5.2 4-run✅(73.42%);**HTML 报告 17 模型最终版✅**;**survey2 #1-9 ALL codegen COMPLETE✅** (8 JSONLs ready + granite 0 .py capability fail); 12-09 order 7 models ALL DONE (survey1).
-  - **阻塞**: sandbox .75 ALL PORTS DEAD (8652/8653/8664-8669 timeout; 10.251.36.75 pingable but no sandbox services; can't SSH to .75). Need sysadmin to restore. Reeval script ready (`baize_posttrain_survey2_reeval.sh`, 8 JSONLs hardcoded). When sandbox recovers → `bash baize_posttrain_survey2_reeval.sh`.
-  - 下一步: **1) Check sandbox .75 recovery; 2) If UP → `bash baize_posttrain_survey2_reeval.sh` (8 models); 3) If still DOWN → record infra and wait; 4) 主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-04**。
+  - **阻塞**: sandbox .75 code execution broken (health endpoints OK but `POST /v1/run_code` = HTTP 504 timeout on ALL ports; SSH to .75 from 36.15 still times out). Need sysadmin to restore /proj on .75. Reeval script ready (`baize_posttrain_survey2_reeval.sh`, 8 JSONLs hardcoded). When sandbox code execution recovers → `bash baize_posttrain_survey2_reeval.sh`.
+  - 下一步: **1) Check sandbox .75 `POST /v1/run_code` (not just TCP); 2) If works → `bash baize_posttrain_survey2_reeval.sh` (8 models); 3) If still 504 → record infra and wait; 4) 主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-04**。
   - GPU 现状: GPU0-3=root SGLang(Qwen3.8-27B TP4 ~44GB/卡) / GPU4=FREE / GPU5=FREE / GPU6-7=vision。
 - 阻塞: R0=诚实负结果(proxy reward 无方向信号);R2 5-run mean≈0.475% decisively负;RL 基座=MiniCPM5-2B/SFT step105。verl 0.4.0 GRPO 结论性 BLOCKED(自写单进程 GRPO loop 替代)。**正式 SFT/RL 阻塞于 pretrain ckpt ETA≈2027-01-03**。
 - 未完成指令: **wake1440 用户令**（survey 复测+infra 清零+补充5模型）**全部闭合✅**。A=GLM-5.2 rerun4✅73.42%; B=17模型 trace 审查+infra 清零（3个0%模型=parser不兼容/服务器崩溃，无法清零，如实标注infra）; C=补充5模型全部完成（Qwen3.5-2B✅3.80%/MiniCPM5-2B✅39.87%/MiniCPM5-1B✅72.15%/MiniCPM5-15B-A2.5B SKIP(MoE)/Ministral-3-8B✅39.24%）+Llama-3.2-3B✅0%(infra)+Phi-4-mini✅0%(infra)+Granite✅0%(infra)。**1209 用户令 7 模型全部完成**。
