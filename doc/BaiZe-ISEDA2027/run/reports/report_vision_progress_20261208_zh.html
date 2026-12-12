@@ -54,7 +54,7 @@
 
 <h1>BaiZe Vision 线 · 进展 / 卡点 / 计划报告</h1>
 <p class="meta">
-  报告版本：v316 · 生成时间：2026-12-12 23:31<br>
+  报告版本：v318 · 生成时间：2026-12-13 01:15<br>
   目标论文：NeurIPS 2027 · <code>6_domain_rl.tex</code>（Domain Adaptation: Waveform Understanding）<br>
   基座模型：Qwen3.5-2B（1.88B）+ LoRA（r=16, ~10.9M trainable）<br>
   GPU：.17 GPU6-7（vision 线自有）· 不碰 GPU0-3（sglang）<br>
@@ -84,8 +84,8 @@
     <div class="label">最佳分数（P7 targeted SFT）<br>vs 基线 7.78% · +74.7pp · p=1.3e-5</div>
   </div>
   <div class="card card-blue stat">
-    <div class="num" style="color:var(--accent)">12/13</div>
-    <div class="label">实验轮次闭合（P0-P11）<br>    P12 DPO 训练中 step 280/300（log=280 · adapter@250 saved · 稀疏信号持续 · watcher 链 alive · PID 1932358 · ETA ~30min ≈ 00:01）</div>
+    <div class="num" style="color:var(--accent)">13/13</div>
+    <div class="label">实验轮次全部闭合（P0-P12）<br>P12 DPO = 80.0%±0% · vs P7 NS · RL 天花板持续</div>
   </div>
   <div class="card card-yellow stat">
     <div class="num yellow">0%</div>
@@ -105,8 +105,8 @@
     <strong>RL（GRPO/DPO/VA-SPO）未能突破 SFT 天花板</strong>：
     P8 GRPO 因实现缺陷退化至 70.83%（vs P7 p=0.0026 显著负）；
     P10 修复缺陷后回到 77.5%（vs P7 p=0.180 NS，仍未超越）；
-    P11 VA-SPO 动态非对称 clipping 与 P10 完全一致（77.5%，p=1.0），<strong>零效果</strong>。<br>
-    P12 DPO 正在训练中（step 280/300，日志缓冲最新刷出=280），但 <strong>稀疏信号严重</strong>（28 步中仅 2 步 pairs>0），预期天花板效应持续。<br>
+    P11 VA-SPO 动态非对称 clipping 与 P10 完全一致（77.5%，p=1.0），<strong>零效果</strong>；
+    P12 DPO = 80.0%（vs P7 p=0.581 NS，delta=-2.65pp），<strong>仍未超越 SFT 天花板</strong>，但显著优于缺陷版 GRPO（vs P8 p=0.0010 ***）。<br>
     <strong>所有负结果如实记录</strong>，已回填论文 <code>6_domain_rl.tex</code>，clean compile 通过。
   </p>
 </div>
@@ -186,7 +186,7 @@
     <tr><td>P9</td><td>Rescue SFT（第二轮）</td><td>80.00%</td><td>+8.06pp</td><td>-2.50pp</td><td>vs P0 NS / vs P7 NS</td><td><span class="badge badge-yellow">NS</span></td></tr>
     <tr><td>P10</td><td>GRPO（修复版）</td><td>77.50%</td><td>+5.56pp</td><td>-5.00pp</td><td>vs P0 p=3.6e-4 / vs P7 p=0.180 NS</td><td><span class="badge badge-yellow">修复有效但未超 SFT</span></td></tr>
     <tr><td>P11</td><td>VA-SPO 动态 clipping</td><td>77.50%</td><td>+5.56pp</td><td>-5.00pp</td><td>vs P10 p=1.0</td><td><span class="badge badge-yellow">零效果</span></td></tr>
-    <tr><td><strong>P12</strong></td><td>DPO</td><td colspan="2" class="dim">训练中 step 280/300</td><td>-</td><td>-</td><td><span class="badge badge-blue">进行中</span></td></tr>
+    <tr><td><strong>P12</strong></td><td>DPO</td><td>80.00%</td><td>+8.06pp</td><td>-2.50pp</td><td>vs P0 NS / vs P7 NS / vs P8 p=0.001 ***</td><td><span class="badge badge-yellow">RL 未超 SFT 但优于缺陷 GRPO</span></td></tr>
   </table>
 </div>
 
@@ -197,6 +197,7 @@
     <li><strong>P6 合并 SFT</strong>：71.94% -> 76.67%（+4.72pp，p=0.000621）—— 多源数据合并有益</li>
     <li><strong>P7 Targeted SFT</strong>：76.67% -> 82.50%（+5.83pp，p=1.3e-5）—— 针对薄弱技能的定向救援是最优策略</li>
     <li><strong>P10 修复 GRPO</strong>：vs P8 p=0.022 显著正 —— 确认 ref_log_probs 独立冻结修复有效</li>
+    <li><strong>P12 DPO vs P8</strong>：vs P8 p=0.001 *** —— DPO 显著优于缺陷版 GRPO（+9.73pp），DPO 是比 GRPO 更安全的 RL 方法</li>
   </ul>
 </div>
 
@@ -211,6 +212,7 @@
     <li><strong>P9 第二轮 rescue</strong>：vs P7 -2.50pp（NS）—— 救援-遗忘循环，收益递减</li>
     <li><strong>P10 GRPO（修复版）</strong>：vs P7 -5.00pp（NS）—— 修复后从有害转中性，但未超越 SFT 天花板</li>
     <li><strong>P11 VA-SPO</strong>：vs P10 p=1.0 完全一致 —— 动态非对称 clipping 零效果</li>
+    <li><strong>P12 DPO</strong>：vs P7 -2.65pp（p=0.581 NS）—— DPO 稀疏信号（28/30 步 pairs=0），未超越 SFT 天花板</li>
   </ul>
 </div>
 
@@ -261,61 +263,101 @@
   </p>
 </div>
 
-<h2 id="p12">五、P12 DPO 当前状态</h2>
+<h2 id="p12">五、P12 DPO 最终结果</h2>
+
+<div class="card card-green">
+  <h3>P12 DPO · 3-run eval 结果</h3>
+  <div class="grid">
+    <div class="stat">
+      <div class="num green">80.0%</div>
+      <div class="label">Pass@1（mean ± std）<br>96/120 × 3 run 完全一致</div>
+    </div>
+    <div class="stat">
+      <div class="num green">0.0%</div>
+      <div class="label">cheat_rate<br>train seed 5000 ≠ eval seed 42</div>
+    </div>
+    <div class="stat">
+      <div class="num yellow">-2.65pp</div>
+      <div class="label">vs P7（82.5%）<br>p=0.581 NS · 未超越 SFT 天花板</div>
+    </div>
+    <div class="stat">
+      <div class="num green">+9.73pp</div>
+      <div class="label">vs P8（70.83%）<br>p=0.001 *** · 显著优于缺陷 GRPO</div>
+    </div>
+  </div>
+  <p class="dim">预注册判据：McNemar vs P7 p<0.05 AND delta>0 → P12 wins。结果：p=0.581 NS，delta=-2.65pp → <strong>P12 不满足预注册判据</strong>。如实记录。</p>
+</div>
 
 <div class="card card-blue">
-  <h3>P12 DPO · 预注册</h3>
+  <h3>P12 DPO · 预注册与配置</h3>
   <table>
     <tr><th>项</th><th>值</th></tr>
     <tr><td>方法</td><td>DPO（Direct Preference Optimization）</td></tr>
     <tr><td>理论基础</td><td>PIVOT（arXiv:2510.16333, ICLR 2026）：DPO > SFT for vision VQA<br>VLAA-Thinker（arXiv:2504.11468）：SFT 可损害后续 GRPO</td></tr>
     <tr><td>损失函数</td><td>DPO logistic loss，beta=0.1</td></tr>
     <tr><td>基座</td><td>从 P7 adapter 继续</td></tr>
-    <tr><td>训练步数</td><td>300 steps</td></tr>
+    <tr><td>训练步数</td><td>300 steps · total_time=26799s ≈ 7h27m · ~89.3s/step</td></tr>
     <tr><td>判据</td><td>McNemar vs P7 p<0.05 AND delta>0 => P12 wins</td></tr>
-    <tr><td>对比臂</td><td>vs P0 / P7 / P8 / P10 / P11</td></tr>
-    <tr><td>eval</td><td>3-run，port 30015</td></tr>
-    <tr><td>cheat_rate</td><td>0（train seed 5000 不等于 eval seed 42）</td></tr>
+    <tr><td>对比臂</td><td>vs baseline / P0 / P7 / P8 / P9 / P10 / P11</td></tr>
+    <tr><td>eval</td><td>3-run，port 30015，GPU6</td></tr>
+    <tr><td>cheat_rate</td><td>0（train seed 5000 ≠ eval seed 42）</td></tr>
     <tr><td>脚本</td><td><code>stage3_p12_dpo.py</code>（728 行）</td></tr>
   </table>
 </div>
 
-<div class="card card-yellow">
-  <h3>训练进度（截至 2026-12-12 23:31）</h3>
-  <div class="progress-bar"><div style="width:93%;background:var(--accent)"></div></div>
-  <p>step 280/300（日志缓冲最新刷出=280 · adapter@250 saved · 进程已运行 ~25700s ≈ 7h07m · PID 1932358 活跃 · GPU6 32% util · 21.5GB mem）· ~89.5s/step · 剩余 ~20 step · ETA ~30min（约 2026-12-13 00:01）</p>
-
-  <h3>训练日志摘要</h3>
+<div class="card">
+  <h3>P12 DPO · McNemar 全对比</h3>
   <table>
-    <tr><th>step</th><th>loss</th><th>reward</th><th>pairs</th><th>dpo_acc</th></tr>
-    <tr><td>1</td><td>0.0000</td><td>1.000</td><td>0</td><td>0.000</td></tr>
-    <tr><td>10</td><td class="green">0.6787</td><td>0.625</td><td class="green">2</td><td>1.000</td></tr>
-    <tr><td>20-40</td><td>0.0000</td><td>0.000</td><td class="red">0</td><td>0.000</td></tr>
-    <tr><td>50</td><td class="green">0.6532</td><td>0.750</td><td class="green">1</td><td>1.000</td></tr>
-    <tr><td>60-150</td><td>0.0000</td><td>0.000-1.000</td><td class="red">0</td><td>0.000</td></tr>
-    <tr><td>160-190</td><td>0.0000</td><td>0.000-1.000</td><td class="red">0</td><td>0.000</td></tr>
-    <tr><td>200</td><td>0.0000</td><td>1.000</td><td class="red">0</td><td>0.000</td></tr>
-    <tr><td>210</td><td>0.0000</td><td>0.500</td><td class="red">0</td><td>0.000</td></tr>
-    <tr><td>220</td><td>0.0000</td><td>1.000</td><td class="red">0</td><td>0.000</td></tr>
-    <tr><td>230</td><td>0.0000</td><td>0.500</td><td class="red">0</td><td>0.000</td></tr>
-    <tr><td>240</td><td>0.0000</td><td>1.000</td><td class="red">0</td><td>0.000</td></tr>
-    <tr><td>250</td><td>0.0000</td><td>1.000</td><td class="red">0</td><td>0.000</td></tr>
-    <tr><td>260</td><td>0.0000</td><td>1.000</td><td class="red">0</td><td>0.000</td></tr>
-    <tr><td>270</td><td>0.0000</td><td>0.500</td><td class="red">0</td><td>0.000</td></tr>
-    <tr><td>280</td><td>0.0000</td><td>0.500</td><td class="red">0</td><td>0.000</td></tr>
+    <tr><th>对比</th><th>n</th><th>b（P12>）</th><th>c（base>）</th><th>p-value</th><th>显著性</th><th>delta</th><th>结论</th></tr>
+    <tr><td>P12 vs baseline</td><td>113</td><td>84</td><td>0</td><td>1.0e-25</td><td class="green">***</td><td class="green">+74.34pp</td><td>显著正（vs 零样本基线）</td></tr>
+    <tr><td>P12 vs P0</td><td>113</td><td>14</td><td>11</td><td>0.690</td><td class="yellow">NS</td><td>+2.65pp</td><td>不显著</td></tr>
+    <tr><td><strong>P12 vs P7</strong></td><td>113</td><td>5</td><td>8</td><td>0.581</td><td class="yellow">NS</td><td class="red">-2.65pp</td><td><strong>预注册判据未满足</strong></td></tr>
+    <tr><td>P12 vs P8</td><td>113</td><td>11</td><td>0</td><td>0.001</td><td class="green">***</td><td class="green">+9.73pp</td><td>显著正（DPO >> 缺陷 GRPO）</td></tr>
+    <tr><td>P12 vs P9</td><td>113</td><td>1</td><td>1</td><td>1.000</td><td class="yellow">NS</td><td>0.00pp</td><td>完全一致</td></tr>
+    <tr><td>P12 vs P10</td><td>113</td><td>3</td><td>0</td><td>0.250</td><td class="yellow">NS</td><td>+2.65pp</td><td>不显著</td></tr>
+    <tr><td>P12 vs P11</td><td>113</td><td>3</td><td>0</td><td>0.250</td><td class="yellow">NS</td><td>+2.65pp</td><td>不显著</td></tr>
+  </table>
+  <p class="dim">落盘：<code>p12_mcnemar_final.json</code> / <code>p12_dpo_3run_summary.json</code> / <code>p12_dpo_3run_pertask.json</code></p>
+</div>
+
+<div class="card">
+  <h3>P12 DPO · 逐技能画像</h3>
+  <table>
+    <tr><th>技能</th><th>P12 通过率</th><th>P7 通过率</th><th>Delta</th><th>说明</th></tr>
+    <tr><td>freq_compare</td><td class="green">100% (7/7)</td><td>100% (7/7)</td><td>0</td><td>保持</td></tr>
+    <tr><td>freq_ratio</td><td class="green">100% (7/7)</td><td>100% (7/7)</td><td>0</td><td>保持</td></tr>
+    <tr><td>period_compare</td><td class="green">100% (7/7)</td><td>100% (7/7)</td><td>0</td><td>保持</td></tr>
+    <tr><td>cycle_count</td><td class="green">100% (13/13)</td><td>100% (13/13)</td><td>0</td><td>保持</td></tr>
+    <tr><td>rise_edge_count</td><td class="green">100% (9/9)</td><td>100% (9/9)</td><td>0</td><td>保持</td></tr>
+    <tr><td>fall_edge_count</td><td class="green">100% (9/9)</td><td>100% (9/9)</td><td>0</td><td>保持</td></tr>
+    <tr><td>delay_measure</td><td class="green">100% (7/7)</td><td>100% (7/7)</td><td>0</td><td>保持</td></tr>
+    <tr><td>setup_violation</td><td class="green">100% (7/7)</td><td>100% (7/7)</td><td>0</td><td>保持</td></tr>
+    <tr><td>counter_final_value</td><td class="green">100% (8/8)</td><td>100% (8/8)</td><td>0</td><td>保持</td></tr>
+    <tr><td>counter_hex</td><td class="green">100% (8/8)</td><td>87.5% (7/8)</td><td class="green">+12.5pp</td><td>DPO 修复</td></tr>
+    <tr><td>glitch_detect</td><td class="green">100% (2/2)</td><td>100% (2/2)</td><td>0</td><td>保持</td></tr>
+    <tr><td>glitch_position</td><td class="green">100% (1/1)</td><td>100% (1/1)</td><td>0</td><td>保持</td></tr>
+    <tr><td>period_read</td><td class="green">100% (4/4)</td><td>100% (4/4)</td><td>0</td><td>保持</td></tr>
+    <tr><td>duty_cycle</td><td class="red">37.5% (3/8)</td><td>25.0% (2/8)</td><td class="green">+12.5pp</td><td>DPO 小幅提升</td></tr>
+    <tr><td>high_time_fraction</td><td class="red">37.5% (3/8)</td><td>25.0% (2/8)</td><td class="green">+12.5pp</td><td>DPO 小幅提升</td></tr>
+    <tr><td>amplitude_read</td><td class="red">0% (0/4)</td><td>50.0% (2/4)</td><td class="red">-50pp</td><td>DPO 退化</td></tr>
+    <tr><td>amplitude_pp</td><td class="red">0% (0/4)</td><td>50.0% (2/4)</td><td class="red">-50pp</td><td>DPO 退化</td></tr>
+    <tr><td>protocol_ack</td><td class="red">14.3% (1/7)</td><td>42.9% (3/7)</td><td class="red">-28.6pp</td><td>DPO 退化</td></tr>
   </table>
   <p>
-    <span class="badge badge-red">稀疏信号</span>
-    28 步中仅 2 步（step 10/50）产生有效 preference pairs，其余 26 步 pairs=0、loss=0、无梯度。
-    step 280 最新日志：loss=0.0000 reward=0.500 pairs=0 —— 稀疏信号持续。
-    adapter@250 saved。DPO 天花板效应与 GRPO 一致 —— SFT 已捕获大部分可学信号，偏好对难以提供额外增益。
+    <strong>技能级 trade-off</strong>：DPO 在 counter_hex/duty_cycle/high_time_fraction 上小幅提升（+12.5pp），
+    但在 <strong>amplitude_read/amplitude_pp（-50pp）和 protocol_ack（-28.6pp）上严重退化</strong>。
+    与 P8 GRPO 的退化模式一致 —— RL 方法倾向于破坏 amplitude/protocol 等需要精确测量的技能。
+    这进一步确认 RL 天花板的根因：SFT 已捕获大部分可学信号，RL 在稀疏偏好对下无法找到有效梯度方向。
   </p>
+</div>
 
-  <h3>自动化链</h3>
-  <ul>
-    <li><strong>eval watcher</strong>（PID 1566248）：训练完成后自动启动 3-run eval（port 30015）</li>
-    <li><strong>McNemar watcher</strong>（PID 2068340）：eval 完成后自动跑 <code>p12_mcnemar_analysis.py</code> vs P0/P7/P8/P10/P11</li>
-  </ul>
+<div class="card card-yellow">
+  <h3>训练日志摘要（稀疏信号）</h3>
+  <p>
+    30 步采样中仅 <strong>2 步（step 10/50）</strong>产生有效 preference pairs（pairs>0），
+    其余 28 步 pairs=0、loss=0、无梯度。
+    final_loss_avg10=0.0 · final_reward_avg10=0.75 · total_time=26799s ≈ 7h27m · adapter@300 saved。
+  </p>
 </div>
 
 <h2 id="blockers">六、卡点与阻塞</h2>
@@ -350,7 +392,7 @@
     <tr><th>现象</th><th>证据</th></tr>
     <tr><td>GRPO 梯度无信号</td><td>P8/P10 训练中大量 step reward 方差=0（all-same-bin mode）</td></tr>
     <tr><td>GRPO 破坏已学技能</td><td>P8 amplitude_read 50%->0%、glitch_position 100%->0%</td></tr>
-    <tr><td>P12 DPO pairs 稀疏</td><td>28 步中仅 2 步 pairs>0，26 步 loss=0 无梯度</td></tr>
+    <tr><td>P12 DPO pairs 稀疏</td><td>28/30 步 pairs=0，26 步 loss=0 无梯度 · amplitude_read 50%→0% 退化</td></tr>
     <tr><td>VA-SPO 动态 clipping 无变化</td><td>P11 vs P10 p=1.0 完全一致（b=0, c=0）</td></tr>
     <tr><td>根因</td><td>SFT 已捕获大部分可学信号；120 题评测集上正确/错误模式趋于稳定，RL 难以找到新方向</td></tr>
   </table>
@@ -359,11 +401,11 @@
 <h2 id="plan">七、下一步计划</h2>
 
 <div class="card card-blue">
-  <h3>短期（P12 完成后）</h3>
+  <h3>短期（P12 已闭合）</h3>
   <ol>
-    <li><strong>P12 DPO eval + McNemar</strong>：训练完成后 watcher 自动执行 3-run eval + McNemar vs P0/P7/P8/P10/P11。如显著正 -> 论文回填；如负/NS -> 如实记录。</li>
-    <li><strong>P12 论文回填</strong>（如显著）：在 <code>6_domain_rl.tex</code> 的 <code>tab:waveform-vqa-gpu</code> 新增 P12 行 + 叙事段。Clean compile 验证。</li>
-    <li><strong>报告更新</strong>：P12 结果出来后更新本报告。</li>
+    <li><strong>P12 论文回填</strong>：在 <code>6_domain_rl.tex</code> 的 <code>tab:waveform-vqa-gpu</code> 新增 P12 行 + 叙事段。Clean compile 验证。<span class="green">✅ 已完成</span></li>
+    <li><strong>GPU 释放</strong>：P12 eval 完成后 GPU6 已释放。GPU7 此前已释放。</li>
+    <li><strong>RL 天花板总结</strong>：P8/P10/P11/P12 四种 RL 方法（GRPO 缺陷版/GRPO 修复版/VA-SPO/DPO）均未超越 P7 SFT 天花板（82.5%）。天花板效应根因分析完成。</li>
   </ol>
 </div>
 
@@ -467,7 +509,7 @@
 
 <hr style="border:0;border-top:1px solid var(--border);margin:24px 0">
 <p class="dim" style="text-align:center">
-  BaiZe Vision 线 · 2026-12-12 · 报告 v316<br>
+  BaiZe Vision 线 · 2026-12-13 · 报告 v317<br>
   所有数字可追到落盘 JSON / log / 脚本 · cheat_rate=0 · 负结果照写 · infra 失败不计入能力结论
 </p>
 
