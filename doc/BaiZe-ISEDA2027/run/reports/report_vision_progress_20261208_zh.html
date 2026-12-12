@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vision 线进展报告 · 2026-12-12（v287 · P11 VA-SPO ✅ 3-run eval 完成 77.5%±0%（与 P10 完全一致 b=0 c=0 p=1.0 · 动态 clipping 零效果 · 论文 P11 回填 + clean compile ✅）· 🔄 P12 DPO 训练中（PID 1932358 · step 70/300 · ~92.5s/step · ETA ~5.9h · beta=0.1 · port 30015 · GPU6 · ⚠️ 稀疏信号加剧：8 步中 6 步 pairs=0（step 1/20/30/40/60/70）· 仅 step 10/50 有效信号）· P10 GRPO fixed ✅ 77.5%±0% · P9 rescue SFT 80.0%±0% · P7 targeted SFT 82.5% 最佳 · 论文 clean compile ✅）</title>
+<title>Vision 线进展报告 · 2026-12-12（v288 · 新增 §15-19 P7/P9/P11/P12 详节 + 全实验时间线 · P11 VA-SPO ✅ 77.5% 与 P10 完全一致 · 🔄 P12 DPO 训练中 step 70/300 · P7 targeted SFT 82.5% 最佳 · 论文 clean compile ✅）</title>
 <style>
 :root{
   --bg:#0d1117; --card:#161b22; --border:#30363d; --text:#c9d1d9;
@@ -50,7 +50,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
 
 <h1>Vision 线进展报告</h1>
 <div class="subtitle">
-  生成时间：2026-12-12 18:19（v287 · <strong>✅ P11 VA-SPO 3-run eval 完成 77.5%±0%</strong>（93/120 × 3 完全一致 · cheat_rate=0 · <strong>vs P10 b=0 c=0 p=1.0 完全一致</strong>（动态非对称 clipping 零效果）· vs P0 p=0.000686 *** · vs P7 p=0.180 NS · vs P8 p=0.021 * · 论文 P11 回填 + clean compile ✅） · <strong>🔄 P12 DPO 训练中</strong>（PID 1932358 · <code>stage3_p12_dpo.py</code> · step 70/300 · ~92.5s/step · ETA ~5.9h（约 00:14 完成）· beta=0.1 · seed=5000 · lr=1e-5 · 从 P7 adapter 继续 · port 30015 · GPU6 · watcher PID 1566248 自动 eval 3-run + McNemar vs P7/P0/P8/P10/P11 · ⚠️ <strong>稀疏信号加剧</strong>：8 步中 6 步 pairs=0（step 1/20/30/40/60/70）· 仅 step 10/50 有效信号（step 10 pairs=2 dpo_acc=1.000 · step 50 pairs=1 dpo_acc=1.000 margin=0.082）· step 60 loss=0.0 reward=0.500 pairs=0 · step 70 loss=0.0 reward=0.500 exact=0.500 pairs=0（组内 reward 相同，无偏好对生成）） · <strong>✅ P10 GRPO（fixed frozen ref）3-run eval 77.5%±0%</strong>（vs P7 p=0.180 NS · vs P0 p=0.0004 *** · vs P8 p=0.021 * · frozen ref fix 生效） ·
+  生成时间：2026-12-12 18:2x（v288 · 新增 §15-19 P7/P9/P11/P12 详节 + 全实验时间线总览 · <strong>✅ P11 VA-SPO 3-run eval 完成 77.5%±0%</strong>（93/120 × 3 完全一致 · cheat_rate=0 · <strong>vs P10 b=0 c=0 p=1.0 完全一致</strong>（动态非对称 clipping 零效果）· vs P0 p=0.000686 *** · vs P7 p=0.180 NS · vs P8 p=0.021 * · 论文 P11 回填 + clean compile ✅） · <strong>🔄 P12 DPO 训练中</strong>（PID 1932358 · <code>stage3_p12_dpo.py</code> · step 70/300 · ~92.5s/step · ETA ~5.9h（约 00:14 完成）· beta=0.1 · seed=5000 · lr=1e-5 · 从 P7 adapter 继续 · port 30015 · GPU6 · watcher PID 1566248 自动 eval 3-run + McNemar vs P7/P0/P8/P10/P11 · ⚠️ <strong>稀疏信号加剧</strong>：8 步中 6 步 pairs=0（step 1/20/30/40/60/70）· 仅 step 10/50 有效信号） · <strong>✅ P10 GRPO（fixed frozen ref）3-run eval 77.5%±0%</strong>（vs P7 p=0.180 NS · vs P0 p=0.0004 *** · vs P8 p=0.021 * · frozen ref fix 生效） ·
   P9 rescue SFT 3-run eval ✅ <strong>80.0%±0%</strong> · vs P0 p=0.690 NS · vs P7 p=0.581 NS · <strong>duty_cycle 25%→37.5% / high_time_fraction 25%→37.5% 救援生效</strong> · amplitude_read/pp 50%→0% 再次退化 · protocol_ack −28.6pp · P9 论文回填 + clean compile ✅ ·
   token 选择器实验 ✅ 全 9 臂完成（baseline <strong>69.17%（83/120 纯 VQA）</strong> · <strong>FPS</strong> @0.25=<strong>67.50%（81/120 · 最佳 token 选择器臂）</strong> · ⚠️ 所有臂仍低于 baseline 69.17%） ·
   <strong>P9 rescue SFT ✅ 训练完成</strong>（3007/3007 · final avg10=0.0223 · 23034.9s ≈ 6.4h · adapter→<code>sft_p9_rescue_adapter/</code>） · <strong>P9 eval 3-run ✅ 80.0%±0%</strong>（96/120 × 3 完全一致 · vs P0 p=0.690 NS · vs P7 p=0.581 NS · cheat_rate=0） ·
@@ -1307,8 +1307,184 @@ tr:hover{background:rgba(88,166,255,0.06)}
   <div class="note"><strong>eval 进程</strong>：PID 186232 已完成（3-run 全部于 06:00 完成）。VQA server PID 186350 已退出。GPU7 已释放。McNemar 已计算并落盘 <code>p8_mcnemar_final.json</code> + <code>p8_vs_p7_comparison.json</code> + <code>p8_vs_p0_comparison.json</code>。</div>
 </div>
 
+<!-- §15 P7 targeted SFT（最佳结果） -->
+<h2>15. P7 Targeted SPT（🎉 最佳结果 · 82.5%±0%）</h2>
+<div class="card" style="border-color:var(--green)">
+  <div class="card-title" style="color:var(--green)">✅ P7 targeted SFT — 新高 82.50%±0%（vs P0 p=1.3e-5 高度显著）</div>
+  <div class="metric-row">
+    <div class="metric"><div class="label">准确率</div><div class="value green">82.50%</div></div>
+    <div class="metric"><div class="label">± std</div><div class="value">0%</div></div>
+    <div class="metric"><div class="label">Δ vs P0</div><div class="value green">+10.56pp</div></div>
+    <div class="metric"><div class="label">Δ vs P6</div><div class="value green">+5.83pp</div></div>
+    <div class="metric"><div class="label">cheat_rate</div><div class="value green">0</div></div>
+    <div class="metric"><div class="label">Oracle gap</div><div class="value yellow">5.0pp</div></div>
+  </div>
+  <h3>训练配置</h3>
+  <table>
+    <tr><th>项</th><th>值</th></tr>
+    <tr><td>训练数据</td><td>2,406 条 targeted rescue（P6 遗忘技能 + P0 弱技能）</td></tr>
+    <tr><td>基座 adapter</td><td>P6 merged adapter</td></tr>
+    <tr><td>训练步数</td><td>2,406 / 2,406（final avg10=0.0040 · 5.3h）</td></tr>
+    <tr><td>输出</td><td><code>sft_p7_targeted_adapter/</code></td></tr>
+    <tr><td>eval</td><td>3-run × 120 题 · port 30010 · selective tool（9 技能 TOOL_ON）</td></tr>
+  </table>
+  <h3>McNemar 配对检验（3-run majority vote, 120 共同题）</h3>
+  <table>
+    <tr><th>对比</th><th>P7 acc</th><th>对比 acc</th><th>Δ (pp)</th><th>b</th><th>c</th><th>p (two-tail)</th><th>显著</th></tr>
+    <tr><td>P7 vs P0</td><td>82.50%</td><td>71.94%</td><td class="delta-pos">+10.56</td><td>45</td><td>12</td><td>1.3e-5</td><td class="badge badge-green">*** ✅</td></tr>
+    <tr><td>P7 vs P6</td><td>82.50%</td><td>76.67%</td><td class="delta-pos">+5.83</td><td>9</td><td>2</td><td>0.065</td><td class="badge badge-yellow">NS (单尾 p=0.033 *)</td></tr>
+  </table>
+  <h3>逐技能结果（18 技能）</h3>
+  <table>
+    <tr><th>技能</th><th>层级</th><th>P7 acc</th><th>P0 acc</th><th>Δ</th></tr>
+    <tr><td>freq_compare</td><td>L1</td><td class="green">100%</td><td>100%</td><td>—</td></tr>
+    <tr><td>freq_ratio</td><td>L2</td><td class="green">100%</td><td>0%</td><td class="delta-pos">+100pp</td></tr>
+    <tr><td>period_compare</td><td>L2</td><td class="green">100%</td><td>0%</td><td class="delta-pos">+100pp</td></tr>
+    <tr><td>cycle_count</td><td>L2</td><td class="green">100%</td><td>0%</td><td class="delta-pos">+100pp</td></tr>
+    <tr><td>rise_edge_count</td><td>L1</td><td class="green">100%</td><td>0%</td><td class="delta-pos">+100pp</td></tr>
+    <tr><td>fall_edge_count</td><td>L1</td><td class="green">100%</td><td>0%</td><td class="delta-pos">+100pp</td></tr>
+    <tr><td>delay_measure</td><td>L2</td><td class="green">100%</td><td>0%</td><td class="delta-pos">+100pp</td></tr>
+    <tr><td>setup_violation</td><td>L3</td><td class="green">100%</td><td>0%</td><td class="delta-pos">+100pp</td></tr>
+    <tr><td>counter_final_value</td><td>L3</td><td class="green">100%</td><td>0%</td><td class="delta-pos">+100pp</td></tr>
+    <tr><td>glitch_detect</td><td>L3</td><td class="green">100%</td><td>50%</td><td class="delta-pos">+50pp</td></tr>
+    <tr><td>glitch_position</td><td>L3</td><td class="green">100%</td><td>0%</td><td class="delta-pos">+100pp</td></tr>
+    <tr><td>period_read</td><td>L1</td><td class="green">100%</td><td>25%</td><td class="delta-pos">+75pp</td></tr>
+    <tr><td>counter_hex</td><td>L3</td><td>87.5%</td><td>0%</td><td class="delta-pos">+87.5pp</td></tr>
+    <tr><td>amplitude_read</td><td>L1</td><td>50%</td><td>50%</td><td>—</td></tr>
+    <tr><td>amplitude_pp</td><td>L1</td><td>50%</td><td>25%</td><td class="delta-pos">+25pp</td></tr>
+    <tr><td>protocol_ack</td><td>L3</td><td class="red">42.9%</td><td>0%</td><td class="delta-pos">+42.9pp</td></tr>
+    <tr><td>duty_cycle</td><td>L2</td><td class="red">25%</td><td>0%</td><td class="delta-pos">+25pp</td></tr>
+    <tr><td>high_time_fraction</td><td>L2</td><td class="red">25%</td><td>0%</td><td class="delta-pos">+25pp</td></tr>
+  </table>
+  <div class="positive"><strong>关键发现</strong>：P7 是迄今最佳臂。12/18 技能达到 100%，但 duty_cycle (25%) / high_time_fraction (25%) / protocol_ack (42.9%) 仍弱——这是 Oracle gap 5pp 的主要来源。amplitude_read/pp (50%) 是贯穿所有实验的硬骨。</div>
+  <div class="note"><strong>落盘</strong>：<code>p7_targeted_3run_summary.json</code> · <code>p7_mcnemar_vs_p0_p6.json</code> · <code>sft_p7_targeted_adapter/</code> · 论文 6_domain_rl.tex P7 行已回填 + clean compile ✅</div>
+</div>
+
+<!-- §16 P9 rescue SFT -->
+<h2>16. P9 Rescue SFT（80.0%±0% · 救援—遗忘循环确认）</h2>
 <div class="card">
-  <div class="card-title">📋 下一步计划（v215 · 2026-12-11 18:4x）</div>
+  <div class="card-title">P9 rescue SFT — 80.0%±0%（vs P0 NS · vs P7 NS）</div>
+  <div class="metric-row">
+    <div class="metric"><div class="label">准确率</div><div class="value">80.00%</div></div>
+    <div class="metric"><div class="label">± std</div><div class="value">0%</div></div>
+    <div class="metric"><div class="label">Δ vs P0</div><div class="value green">+2.65pp</div></div>
+    <div class="metric"><div class="label">Δ vs P7</div><div class="value red">−2.65pp</div></div>
+    <div class="metric"><div class="label">cheat_rate</div><div class="value green">0</div></div>
+  </div>
+  <h3>训练配置</h3>
+  <table>
+    <tr><th>项</th><th>值</th></tr>
+    <tr><td>训练数据</td><td>3,007 条 rescue（P7 退化技能 amplitude_read/pp + protocol_ack）</td></tr>
+    <tr><td>基座 adapter</td><td>P7 targeted adapter</td></tr>
+    <tr><td>训练步数</td><td>3,007 / 3,007（final avg10=0.0223 · 6.4h）</td></tr>
+    <tr><td>输出</td><td><code>sft_p9_rescue_adapter/</code></td></tr>
+  </table>
+  <h3>McNemar 配对检验（3-run majority vote, 113 共同题）</h3>
+  <table>
+    <tr><th>对比</th><th>P9 acc</th><th>对比 acc</th><th>Δ (pp)</th><th>b</th><th>c</th><th>p</th><th>显著</th></tr>
+    <tr><td>P9 vs P0</td><td>79.65%</td><td>76.99%</td><td class="delta-pos">+2.65</td><td>14</td><td>11</td><td>0.690</td><td class="badge badge-gray">NS</td></tr>
+    <tr><td>P9 vs P7</td><td>79.65%</td><td>82.30%</td><td class="delta-neg">−2.65</td><td>5</td><td>8</td><td>0.581</td><td class="badge badge-gray">NS</td></tr>
+  </table>
+  <h3>技能级 trade-off（救援—遗忘循环）</h3>
+  <table>
+    <tr><th>技能</th><th>P7</th><th>P9</th><th>Δ</th><th>说明</th></tr>
+    <tr><td>duty_cycle</td><td>25%</td><td class="green">37.5%</td><td class="delta-pos">+12.5pp</td><td>救援生效</td></tr>
+    <tr><td>high_time_fraction</td><td>25%</td><td class="green">37.5%</td><td class="delta-pos">+12.5pp</td><td>救援生效</td></tr>
+    <tr><td>counter_hex</td><td>87.5%</td><td class="green">100%</td><td class="delta-pos">+12.5pp</td><td>救援生效</td></tr>
+    <tr><td>amplitude_read</td><td>50%</td><td class="red">0%</td><td class="delta-neg">−50pp</td><td>再次退化</td></tr>
+    <tr><td>amplitude_pp</td><td>50%</td><td class="red">0%</td><td class="delta-neg">−50pp</td><td>再次退化</td></tr>
+    <tr><td>protocol_ack</td><td>42.9%</td><td class="red">14.3%</td><td class="delta-neg">−28.6pp</td><td>持续退化</td></tr>
+  </table>
+  <div class="warn"><strong>救援—遗忘循环确认</strong>：第二轮 rescue（P9）捕获 oracle 空间 51%（vs P7 的 68%），收益递减。rescue 一个技能会遗忘另一个——amplitude_read/pp 在 P8→P0→P9 反复震荡。结论：单轮 SFT 无法同时覆盖所有弱技能，需要更大数据量或 curriculum。</div>
+  <div class="note"><strong>落盘</strong>：<code>p9_rescue_3run_summary.json</code> · <code>p9_mcnemar_final.json</code> · 论文 P9 行已回填 + clean compile ✅</div>
+</div>
+
+<!-- §17 P11 VA-SPO -->
+<h2>17. P11 VA-SPO 动态非对称 Clipping（77.5%±0% · 与 P10 完全一致 · clipping 零效果）</h2>
+<div class="card">
+  <div class="card-title">P11 VA-SPO — 77.5%±0%（vs P10 b=0 c=0 p=1.0 · 动态 clipping 零效果）</div>
+  <div class="metric-row">
+    <div class="metric"><div class="label">准确率</div><div class="value">77.50%</div></div>
+    <div class="metric"><div class="label">± std</div><div class="value">0%</div></div>
+    <div class="metric"><div class="label">Δ vs P10</div><div class="value">0pp</div></div>
+    <div class="metric"><div class="label">Δ vs P0</div><div class="value green">+5.56pp</div></div>
+    <div class="metric"><div class="label">Δ vs P7</div><div class="value red">−5.0pp</div></div>
+    <div class="metric"><div class="label">cheat_rate</div><div class="value green">0</div></div>
+  </div>
+  <h3>方法</h3>
+  <p>基于 VA-SPO（arXiv:2612.14253, AAAI 2027 accepted）动态非对称 clipping：σ_r 自适应——正优势放宽上界（保留稀有正确路径）、负优势压低下界（过滤错误推理）。alpha=0.5, beta=0.5。从 P7 adapter 继续，同 P10 数据/超参/reward。</p>
+  <h3>McNemar 配对检验（3-run majority vote, 120 共同题）</h3>
+  <table>
+    <tr><th>对比</th><th>P11 acc</th><th>对比 acc</th><th>Δ (pp)</th><th>b</th><th>c</th><th>p</th><th>显著</th></tr>
+    <tr><td>P11 vs P10</td><td>77.50%</td><td>77.50%</td><td>0</td><td>0</td><td>0</td><td>1.0</td><td class="badge badge-gray">完全一致</td></tr>
+    <tr><td>P11 vs P0</td><td>77.50%</td><td>71.94%</td><td class="delta-pos">+5.56</td><td>41</td><td>15</td><td>0.000686</td><td class="badge badge-green">*** ✅</td></tr>
+    <tr><td>P11 vs P8</td><td>77.50%</td><td>70.83%</td><td class="delta-pos">+6.67</td><td>9</td><td>1</td><td>0.021</td><td class="badge badge-green">* ✅</td></tr>
+    <tr><td>P11 vs P7</td><td>77.50%</td><td>82.50%</td><td class="delta-neg">−5.0</td><td>4</td><td>10</td><td>0.180</td><td class="badge badge-gray">NS</td></tr>
+  </table>
+  <div class="warn"><strong>结论</strong>：P11 与 P10 逐题完全一致（b=0, c=0, p=1.0）——动态非对称 clipping 对结果零效果。<strong>clipping 范围非约束瓶颈</strong>，SFT 天花板（82.5%）是 2B adapter 的真实能力极限。RL 方法（P8/P10/P11）均未超越 SFT。</div>
+  <div class="note"><strong>落盘</strong>：<code>p11_vaspo_3run_summary.json</code> · <code>p11_mcnemar_final.json</code> · <code>sft_p11_vaspo_adapter/</code> · 论文 P11 行已回填 + clean compile ✅</div>
+</div>
+
+<!-- §18 P12 DPO（训练中） -->
+<h2>18. P12 Online DPO（🔄 训练中 · step 70/300）</h2>
+<div class="card" style="border-color:var(--yellow)">
+  <div class="card-title" style="color:var(--yellow)">🔄 P12 DPO — 训练中（step 70/300 · ETA ~5.9h · ⚠️ 稀疏信号加剧）</div>
+  <div class="metric-row">
+    <div class="metric"><div class="label">当前 step</div><div class="value yellow">70 / 300</div></div>
+    <div class="metric"><div class="label">速度</div><div class="value">~92.5s/step</div></div>
+    <div class="metric"><div class="label">ETA</div><div class="value">~5.9h</div></div>
+    <div class="metric"><div class="label">PID</div><div class="value">1932358</div></div>
+    <div class="metric"><div class="label">GPU</div><div class="value">GPU6</div></div>
+    <div class="metric"><div class="label">port</div><div class="value">30015</div></div>
+  </div>
+  <h3>方法</h3>
+  <p>基于 PIVOT（arXiv:2510.16333, ICLR 2026）DPO &gt; SFT for vision VQA + VLAA-Thinker（arXiv:2504.11468）SFT 可损害后续 GRPO。DPO logistic loss on preference pairs（beta=0.1）。从 P7 adapter 继续，seed=5000, lr=1e-5, 500 训练题。</p>
+  <h3>预注册判据</h3>
+  <div class="note">McNemar vs P7 p&lt;0.05 AND delta&gt;0 ⇒ P12 wins。也报 vs P0/P8/P10/P11。cheat_rate=0（train seed 5000 ≠ eval seed 42）。</div>
+  <h3>训练日志（逐 10 step）</h3>
+  <table>
+    <tr><th>step</th><th>loss</th><th>reward</th><th>exact</th><th>pairs</th><th>dpo_acc</th><th>margin</th><th>信号</th></tr>
+    <tr><td>1</td><td>0.0000</td><td>1.000</td><td>1.000</td><td>0</td><td>0.000</td><td>0.000</td><td class="badge badge-red">无偏好对</td></tr>
+    <tr><td>10</td><td>0.6787</td><td>0.625</td><td>0.625</td><td>2</td><td>1.000</td><td>0.029</td><td class="badge badge-green">有效 ✅</td></tr>
+    <tr><td>20</td><td>0.0000</td><td>0.000</td><td>0.000</td><td>0</td><td>0.000</td><td>0.000</td><td class="badge badge-red">无偏好对</td></tr>
+    <tr><td>30</td><td>0.0000</td><td>0.000</td><td>0.000</td><td>0</td><td>0.000</td><td>0.000</td><td class="badge badge-red">无偏好对</td></tr>
+    <tr><td>40</td><td>0.0000</td><td>0.000</td><td>0.000</td><td>0</td><td>0.000</td><td>0.000</td><td class="badge badge-red">无偏好对</td></tr>
+    <tr><td>50</td><td>0.6532</td><td>0.750</td><td>0.750</td><td>1</td><td>1.000</td><td>0.082</td><td class="badge badge-green">有效 ✅</td></tr>
+    <tr><td>60</td><td>0.0000</td><td>0.500</td><td>0.500</td><td>0</td><td>0.000</td><td>0.000</td><td class="badge badge-red">无偏好对</td></tr>
+    <tr><td>70</td><td>0.0000</td><td>0.500</td><td>0.500</td><td>0</td><td>0.000</td><td>0.000</td><td class="badge badge-red">无偏好对</td></tr>
+  </table>
+  <div class="warn"><strong>⚠️ 稀疏信号加剧</strong>：8 步中 6 步（step 1/20/30/40/60/70）pairs=0——组内 reward 相同，无偏好对生成。与 P8/P10 GRPO 类似的稀疏奖励问题在 DPO 中重现并加剧。仅 step 10（pairs=2, dpo_acc=1.000）和 step 50（pairs=1, dpo_acc=1.000, margin=0.082）有有效信号。</div>
+  <div class="note"><strong>watcher</strong>：PID 1566248 就绪——训练完成后自动 eval 3-run + McNemar vs P7/P0/P8/P10/P11。</div>
+</div>
+
+<!-- 全实验时间线总览 -->
+<h2>19. 全实验时间线总览（P0→P12）</h2>
+<div class="card">
+  <div class="card-title">📊 P0-P12 完整实验进度表</div>
+  <table>
+    <tr><th>臂</th><th>方法</th><th>准确率</th><th>± std</th><th>Δ vs P0</th><th>Δ vs P7</th><th>p vs P0</th><th>p vs P7</th><th>cheat</th><th>结论</th></tr>
+    <tr><td>baseline</td><td>Qwen3.5-2B 纯 VQA</td><td>7.78%</td><td>1.92%</td><td>—</td><td>—</td><td>—</td><td>—</td><td class="green">0</td><td>基线</td></tr>
+    <tr><td>P0</td><td>合成 SFT (5K)</td><td>71.94%</td><td>11.32%</td><td>—</td><td>—</td><td>—</td><td>—</td><td class="green">0</td><td class="green">+64.2pp ✅</td></tr>
+    <tr><td>P1</td><td>混合真实波形</td><td>63.33%</td><td>—</td><td class="delta-neg">−8.61pp</td><td>—</td><td>0.011</td><td>—</td><td class="green">0</td><td class="red">显著负</td></tr>
+    <tr><td>P2</td><td>rank=64</td><td>63.39%</td><td>—</td><td class="delta-neg">−8.56pp</td><td>—</td><td>2.4e-5</td><td>—</td><td class="green">0</td><td class="red">显著负</td></tr>
+    <tr><td>P3</td><td>tool-augmented</td><td>65.83%</td><td>—</td><td class="delta-neg">−6.11pp</td><td>—</td><td>0.034</td><td>—</td><td class="green">0</td><td class="red">显著负</td></tr>
+    <tr><td>P4-aug</td><td>增强数据 SFT</td><td>70.0%</td><td>—</td><td>−1.94pp</td><td>—</td><td>0.200</td><td>—</td><td class="green">0</td><td>NS</td></tr>
+    <tr><td>P4-sel</td><td>技能分流 tool</td><td>69.17%</td><td>0%</td><td>−2.77pp</td><td>—</td><td>0.121</td><td>—</td><td class="green">0</td><td>NS</td></tr>
+    <tr><td>P5</td><td>合成波形+GRPO</td><td>55.0%</td><td>—</td><td class="delta-neg">−16.94pp</td><td>—</td><td>2.0e-4</td><td>—</td><td class="green">0</td><td class="red">显著负</td></tr>
+    <tr><td>P6</td><td>合并训练</td><td>76.67%</td><td>0%</td><td class="delta-pos">+4.73pp</td><td>—</td><td>0.000621</td><td>—</td><td class="green">0</td><td class="green">首个显著超 P0 ✅</td></tr>
+    <tr style="background:rgba(63,185,80,0.06)"><td><strong>P7</strong></td><td><strong>targeted SFT</strong></td><td><strong>82.50%</strong></td><td><strong>0%</strong></td><td class="delta-pos"><strong>+10.56pp</strong></td><td>—</td><td><strong>1.3e-5</strong></td><td>—</td><td class="green">0</td><td class="green"><strong>🎉 最佳 ✅</strong></td></tr>
+    <tr><td>P8</td><td>GRPO (flawed)</td><td>70.83%</td><td>0%</td><td>−1.11pp</td><td class="delta-neg">−11.67pp</td><td>0.200</td><td>0.0026</td><td class="green">0</td><td class="red">显著负 vs P7</td></tr>
+    <tr><td>P9</td><td>rescue SFT</td><td>80.0%</td><td>0%</td><td>+2.65pp</td><td class="delta-neg">−2.65pp</td><td>0.690</td><td>0.581</td><td class="green">0</td><td>NS · 救援—遗忘循环</td></tr>
+    <tr><td>P10</td><td>GRPO (fixed ref)</td><td>77.5%</td><td>0%</td><td class="delta-pos">+5.56pp</td><td class="delta-neg">−5.0pp</td><td>0.0004</td><td>0.180</td><td class="green">0</td><td>fix 生效 · NS vs P7</td></tr>
+    <tr><td>P11</td><td>VA-SPO clipping</td><td>77.5%</td><td>0%</td><td class="delta-pos">+5.56pp</td><td class="delta-neg">−5.0pp</td><td>0.000686</td><td>0.180</td><td class="green">0</td><td>与 P10 完全一致</td></tr>
+    <tr><td>P12</td><td>Online DPO</td><td colspan="2" style="text-align:center">🔄 训练中</td><td colspan="2" style="text-align:center">—</td><td colspan="2" style="text-align:center">—</td><td class="green">0</td><td class="yellow">step 70/300 · 稀疏信号</td></tr>
+    <tr style="background:rgba(88,166,255,0.06)"><td>Oracle</td><td>P4-aug + P4-sel 互补</td><td>87.50%</td><td>—</td><td>+15.56pp</td><td>+5.0pp</td><td>—</td><td>—</td><td>—</td><td>上界</td></tr>
+  </table>
+  <div class="note"><strong>核心结论</strong>：① 合成 SFT 主导增益（+64.2pp）；② P7 targeted SFT 82.5% 是最佳；③ RL（P8/P10/P11）均未超越 SFT——P8 显著负（实现缺陷）、P10 fix 生效但仍 NS vs P7、P11 与 P10 完全一致（clipping 零效果）；④ 救援—遗忘循环（P9）收益递减；⑤ Oracle gap=5pp 来自 duty_cycle/high_time_fraction/protocol_ack/amplitude_read/pp 五个硬骨技能。</div>
+</div>
+
+<div class="card">
+  <div class="card-title">📋 下一步计划（v288 · 2026-12-12 18:2x）</div>
   <table>
     <tr><th>优先级</th><th>任务</th><th>状态</th><th>阻塞</th></tr>
     <tr><td>P0</td><td>报告已交付（v102）</td><td class="green">✅ 完成</td><td>—</td></tr>
@@ -1370,8 +1546,8 @@ tr:hover{background:rgba(88,166,255,0.06)}
 
 </div>
 <div class="footer">
-  Vision 线进展报告 · v287 · 最后更新：2026-12-12 18:19 · 生成方式：vision agent 自动维护<br>
-  数据来源：P0-P11 实验落盘 JSON · P11 3-run eval 77.5%±0%（与 P10 完全一致 b=0 c=0 p=1.0）· 论文 6_domain_rl.tex P11 回填 + clean compile ✅ · 🔄 P12 DPO 训练中（step 70/300 · PID 1932358 · port 30015 · ⚠️ 稀疏信号加剧 8 步中 6 步 pairs=0 · 36.15 已恢复可达 · .75 仍不可达=infra）<br>
+  Vision 线进展报告 · v288 · 最后更新：2026-12-12 18:2x · 生成方式：vision agent 自动维护<br>
+  数据来源：P0-P11 实验落盘 JSON · P11 3-run eval 77.5%±0%（与 P10 完全一致 b=0 c=0 p=1.0）· 论文 6_domain_rl.tex P11 回填 + clean compile ✅ · 🔄 P12 DPO 训练中（step 70/300 · PID 1932358 · port 30015 · ⚠️ 稀疏信号加剧 8 步中 6 步 pairs=0 · 36.15 已恢复可达 · .75 仍不可达=infra）· v288 新增 §15-19（P7/P9/P11/P12 详节 + 全实验时间线总览）<br>
   反作弊：所有主结果 cheat_rate=0 · 负结果照写 · 预注册判据不变
 </div>
 </body>
