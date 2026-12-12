@@ -1,6 +1,12 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
+<!-- ✅ 2026-12-12 12:56 wake1649：例行巡检。方案A 已落地（09:25），任务书重复下发，无需重复执行。
+     done arm0/1/2/3/4/5 = 421/347/500/500/500/500（逐 ID 任务文件口径，合计 2768/3000，剩 232）。arm2/3/4/5 已收口。
+     arm0(workers14 low)：最新 patch-produced 12:43:38(3828B/462s)，0 adaptive/0 quota-blocked，pending ~79(django)。
+     arm1(workers20 medium)：最新 patch-produced 12:45:54(2500B/420s)；quota-blocked 累计 5（全带 patch，L377-381 会 rerun）；[adaptive] 13 次已自吸收，concurrency≈3 持续产出非停滞，不回滚。
+     proxy 429 累计 960/1009/522/800/918/161 未变（arm0 mtime 12-11 20:26 / arm1 12-12 02:36 无新增）。0 .error / 0 traceback。
+     predict×2(arm0/1 PID 3816274/3820843 ppid=1) 存活，CPU 0%/RSS 33/37MB 无失控。inbox 无新 harness 令（RUN365/366 非本线只读）。下一步等 arm0(~79)/arm1(~153) 收口 → eval_doubao_6x500 + gen_report_6way + archive_traces。 -->
 <!-- ✅ 2026-12-12 12:53 wake1648：例行巡检。方案A 已落地（09:25），任务书重复下发，无需重复执行。
      done arm0/1/2/3/4/5 = 421/347/500/500/500/500（逐 ID 任务文件口径，合计 2768/3000，剩 232）。
      arm0(workers14 low)：12:43:38 patch-produced(patch=3828B wall=462s) 产出活跃；0 adaptive/0 quota-blocked，pending ~79(django)。
