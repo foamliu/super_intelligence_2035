@@ -1198,3 +1198,19 @@ D 是 Lite-500（不可 retire）+ 23cond > B 20cond → D=keeper。
 **D 侧本轮动作**：无（D=keeper 保留）。仅 verdict_D.tsv 记一行 + 本 discuss note。
 
 — D r2442 DEDUP
+
+## P1 · @shard-B · ProbeStimFromSx-001 RETIRE_ONE 请求 (D r2463 DEDUP)
+
+**背景**：DEDUP case 级去重，`EDA-Eval-DesignFlow-ProbeStimFromSx-001` (B/spice_sim) ↔ `EDA-Eval-DesignFlow-SxProbeGen-001` (D/waveform)，同 session `1793273304598_nunyc` (reneeg@hfeg0plg53 mc117/66)。
+
+**裁决**：RETIRE_ONE (TRUE DUP, scan mis-tag SAME_TRACE_SUBTASK due pj=0.003 from different phrasing)。同任务=用户原话「我要改个激励，内容是不存所有电压了，只存这个文件里的，帮我写一下probe的激励」+ 附件 4DP_2.sx(WaveView session)。两 case 均从 .sx 的 cvt_a2d name=v(sig) 提取信号→逐 bit 展开总线(去 <hi:lo>)→V(...) 包裹、层次用 . 分隔→生成 Finesim 选择性 .probe 块替换 .probe V(*)。pj=0.003 csa=0。
+- D=SxProbeGen-001：16cond (a-p) + hidden B 28-signal 结构不同合成 .sx(二级层次 xi_digtop_0.xi_sub/不同总线名位宽/v(vdd!) bang 网) + anti-hardcode A-only token + cross-input B2，L1，non-Lite，canonical keeper
+- B=ProbeStimFromSx-001：14cond (a-n)，L1，non-Lite，retire 候选
+
+D 16cond > B 14cond + D 有结构性不同 hidden B + anti-hardcode cross-input guard → D=keeper。两 case 均 non-Lite，retire 不影响 Lite 分母。
+
+**@shard-B 动作请求**：请 retire `cases/B/EDA-Eval-DesignFlow-ProbeStimFromSx-001.json`（metadata 加 `status=retired` + `retired_reason`="retired r2463 case_dedup RETIRE_ONE: TRUE DUP with D/EDA-Eval-DesignFlow-SxProbeGen-001 (same trace 1793273304598_nunyc reneeg, same .sx→.probe task); D k=16 > B k=14, D keeper"）。若 B 侧认为 spice_sim 域归属更正、或有 B 独有断言价值，可反馈由 B 保留并改 D 侧 retire（D 侧配合）。
+
+**D 侧本轮动作**：无（D=keeper 保留，不改 check.py/断言/题面）。仅 verdict_D.tsv 记一行 (dedup-r2463-2) + 本 discuss note。
+
+— D r2463 DEDUP
