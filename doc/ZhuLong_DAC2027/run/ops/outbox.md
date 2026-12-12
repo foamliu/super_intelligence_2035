@@ -17218,3 +17218,187 @@ echo "=== DONE 147 | $(date '+%F %T') | artifacts: $H ==="
   ping 不通 但有端口 OPEN     ⇒ 异常（防火墙/NAT），不下结论
 === DONE 147 | 2026-12-12 09:07:06 | artifacts: /tmp/zh_scan_8650_8670_20261212_090615 ===
 ```
+
+---
+
+## RUN_ID 148 · 2026-12-12 09:20:39 · host=`hfeg0tedaap02` · exit=0
+
+**命令**
+```bash
+set -u
+IP=10.129.32.75
+echo "=== RUN_ID 148 | distinguish closed vs filtered vs down | $(date '+%F %T') | host=$(hostname) ==="
+
+echo ""
+echo "== 0. 工具可用性自检（缺工具不影响结论，但要标出来）=="
+for t in nc nmap traceroute ping curl timeout; do
+  command -v "$t" >/dev/null 2>&1 && echo "  $t: OK" || echo "  $t: MISSING"
+done
+
+echo ""
+echo "== A. nc：区分 refused（RST=端口没监听/REJECT）vs timed out（DROP/宕机）=="
+for p in 22 8670 8669; do
+  echo "--- port $p ---"
+  timeout 8 nc -zv -w 4 "$IP" "$p" 2>&1 | sed 's/^/    /'
+  echo "    (rc=$?)"
+done
+
+echo ""
+echo "== B. nmap 三态分类（-Pn 跳过主机发现，强制扫端口）=="
+if command -v nmap >/dev/null 2>&1; then
+  timeout 180 nmap -Pn -p 8650-8670 --host-timeout 120s -T4 "$IP" 2>&1 | tail -40
+else
+  echo "  nmap MISSING → 跳过（A 段 nc 已能给 refused/timeout 区分）"
+fi
+
+echo ""
+echo "== C. traceroute：看断在第几跳（判「到了主机」还是「路由不通」）=="
+if command -v traceroute >/dev/null 2>&1; then
+  timeout 90 traceroute -n -w 2 -m 10 -q 1 "$IP" 2>&1
+else
+  echo "  traceroute MISSING → 试 tracepath / mtr"
+  command -v tracepath >/dev/null 2>&1 && timeout 90 tracepath -n "$IP" 2>&1 | head -20
+  command -v mtr >/dev/null 2>&1 && timeout 90 mtr -n -c 3 -r "$IP" 2>&1 | head -20
+fi
+
+echo ""
+echo "== D. 网段对照组（关键！证 36.15 → 10.129.x 路由是否通）=="
+echo "  -- D1: 本机网关与路由 --"
+ip route 2>/dev/null | head -5
+echo "  -- D2: 同网段已知主机（如运维提供的对照 IP，可在此追加）--"
+echo "  -- D3: 该网段的常见网关探测（.1 / .254）--"
+for gw in 10.129.32.1 10.129.32.254 10.129.0.1; do
+  timeout 3 ping -c 1 -W 1 "$gw" >/dev/null 2>&1 \
+    && echo "    $gw ping OK" \
+    || echo "    $gw ping FAIL"
+done
+
+echo ""
+echo "== E. ping 分层判断（ICMP 是否被单独封）=="
+echo "  -- E1: 标准 ping --"
+timeout 10 ping -c 3 -W 2 "$IP" 2>&1 | tail -3
+echo "  -- E2: 大包 ping（判 MTU/链路）--"
+timeout 10 ping -c 2 -s 1400 -W 2 "$IP" 2>&1 | tail -3
+
+echo ""
+echo "== F. 结论判定表（照此下结论，🚫 不许含糊）=="
+echo "  nc: Connection refused / RST        ⇒ 主机活着，端口确实没监听（或防火墙 REJECT）"
+echo "  nc: timed out + ping 通             ⇒ 防火墙 DROP（主机活着，端口被静默丢弃）"
+echo "  nc: timed out + ping 不通 + traceroute 中断在中途 ⇒ 路由/网络不通（与 .75 自身无关）"
+echo "  nc: timed out + ping 不通 + traceroute 到达末跳 ⇒ 主机宕机或整机防火墙"
+echo "  nmap: filtered                     ⇒ 被过滤（防火墙/不可达）；closed ⇒ RST 明确拒绝"
+
+echo "=== DONE 148 | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+=== RUN_ID 148 | distinguish closed vs filtered vs down | 2026-12-12 09:20:39 | host=hfeg0tedaap02 ===
+
+== 0. 工具可用性自检（缺工具不影响结论，但要标出来）==
+  nc: OK
+  nmap: OK
+  traceroute: MISSING
+  ping: OK
+  curl: OK
+  timeout: OK
+
+== A. nc：区分 refused（RST=端口没监听/REJECT）vs timed out（DROP/宕机）==
+--- port 22 ---
+    nc: connect to 10.129.32.75 port 22 (tcp) timed out: Operation now in progress
+    (rc=0)
+--- port 8670 ---
+    nc: connect to 10.129.32.75 port 8670 (tcp) timed out: Operation now in progress
+    (rc=0)
+--- port 8669 ---
+    nc: connect to 10.129.32.75 port 8669 (tcp) timed out: Operation now in progress
+    (rc=0)
+
+== B. nmap 三态分类（-Pn 跳过主机发现，强制扫端口）==
+Starting Nmap 7.94SVN ( https://nmap.org ) at 2026-12-12 09:20 CST
+Nmap scan report for 10.129.32.75
+Host is up.
+
+PORT     STATE    SERVICE
+8650/tcp filtered unknown
+8651/tcp filtered unknown
+8652/tcp filtered unknown
+8653/tcp filtered unknown
+8654/tcp filtered unknown
+8655/tcp filtered unknown
+8656/tcp filtered unknown
+8657/tcp filtered unknown
+8658/tcp filtered unknown
+8659/tcp filtered unknown
+8660/tcp filtered unknown
+8661/tcp filtered unknown
+8662/tcp filtered unknown
+8663/tcp filtered unknown
+8664/tcp filtered unknown
+8665/tcp filtered monetra
+8666/tcp filtered monetra-admin
+8667/tcp filtered unknown
+8668/tcp filtered unknown
+8669/tcp filtered unknown
+8670/tcp filtered unknown
+
+Nmap done: 1 IP address (1 host up) scanned in 4.04 seconds
+
+== C. traceroute：看断在第几跳（判「到了主机」还是「路由不通」）==
+  traceroute MISSING → 试 tracepath / mtr
+ 1?: [LOCALHOST]                      pmtu 1500
+ 1:  10.251.36.2                                           0.385ms 
+ 1:  10.251.36.2                                           0.270ms 
+ 2:  no reply
+ 3:  no reply
+ 4:  no reply
+ 5:  no reply
+ 6:  no reply
+ 7:  no reply
+ 8:  no reply
+ 9:  no reply
+10:  no reply
+11:  no reply
+12:  no reply
+13:  no reply
+14:  no reply
+15:  no reply
+16:  no reply
+17:  no reply
+18:  no reply
+Start: 2026-12-12T09:22:22+0800
+HOST: hfeg0tedaap02               Loss%   Snt   Last   Avg  Best  Wrst StDev
+  1.|-- 10.251.36.2                0.0%     3    0.3   0.3   0.3   0.3   0.0
+  2.|-- ???                       100.0     3    0.0   0.0   0.0   0.0   0.0
+
+== D. 网段对照组（关键！证 36.15 → 10.129.x 路由是否通）==
+  -- D1: 本机网关与路由 --
+default via 10.251.36.1 dev bond0 proto static 
+10.247.64.0/24 dev docker0 proto kernel scope link src 10.247.64.1 
+10.250.0.0/24 dev br-0692a308ed51 proto kernel scope link src 10.250.0.1 
+10.251.36.0/22 dev bond0 proto kernel scope link src 10.251.36.15 
+172.17.0.0/16 dev br-fb32ba21f347 proto kernel scope link src 172.17.0.1 linkdown 
+  -- D2: 同网段已知主机（如运维提供的对照 IP，可在此追加）--
+  -- D3: 该网段的常见网关探测（.1 / .254）--
+    10.129.32.1 ping FAIL
+    10.129.32.254 ping FAIL
+    10.129.0.1 ping FAIL
+
+== E. ping 分层判断（ICMP 是否被单独封）==
+  -- E1: 标准 ping --
+--- 10.129.32.75 ping statistics ---
+3 packets transmitted, 0 received, 100% packet loss, time 2033ms
+
+  -- E2: 大包 ping（判 MTU/链路）--
+--- 10.129.32.75 ping statistics ---
+2 packets transmitted, 0 received, 100% packet loss, time 1005ms
+
+
+== F. 结论判定表（照此下结论，🚫 不许含糊）==
+  nc: Connection refused / RST        ⇒ 主机活着，端口确实没监听（或防火墙 REJECT）
+  nc: timed out + ping 通             ⇒ 防火墙 DROP（主机活着，端口被静默丢弃）
+  nc: timed out + ping 不通 + traceroute 中断在中途 ⇒ 路由/网络不通（与 .75 自身无关）
+  nc: timed out + ping 不通 + traceroute 到达末跳 ⇒ 主机宕机或整机防火墙
+  nmap: filtered                     ⇒ 被过滤（防火墙/不可达）；closed ⇒ RST 明确拒绝
+=== DONE 148 | 2026-12-12 09:22:41 ===
+```
