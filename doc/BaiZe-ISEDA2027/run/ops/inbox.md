@@ -1131,7 +1131,114 @@ uptime
 
 echo "=== DONE 335 | $(date '+%F %T') ==="
 ```
+## RUN_ID 369 — **timeout 1800s vs 2400s 口径确认 + `timeout-budget` 单列统计（只读 · harness 机 · 2026-12-12 用户令）**
+
+> **用户令**（2026-12-12）：web search 确认 SWE-bench 时限 → 评估 2400>1800 影响范围 → **影响可控则保持 1800s 跑完**。
+> **已完成核实（结论写进 `MEMORY_HARNESS.md` 🟡 注释块）**：官方 `run_evaluation.py` `--timeout` 默认 **1800**（评测阶段）；**2400 是 mini-SWE-agent 的 `tool_timeout_seconds`（单条命令），不是 SWE-bench 规定**。
+> **结论：保持 1800s**（增益上限 3.6%、实际撞墙丢 patch ≤0.75%）。
+> **本工单只需做统计（不读、不改任何配置）**：
+
+```bash
+set -u
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+echo "== A. 各臂 wall>=1790 的题数（timeout-budget 候选）=="
+python3 - <<'PY'
+import json,glob,os,collections
+for d in sorted(glob.glob('/nas_train/app.e0031982/harness_work/swebench_verified_full/predictions_ablate_*_1211_doubao6x500')):
+    tot=0; near=0; near_empty=0; empty=0; ids_near=[]
+    for fp in glob.glob(os.path.join(d,'*__*__*.json')):
+        tot+=1
+        try: x=json.load(open(fp))
+        except Exception: continue
+        w=float(x.get('wall_s') or 0); pl=len(x.get('model_patch') or '')
+        if pl==0: empty+=1
+        if w>=1790:
+            near+=1
+            if pl==0: near_empty+=1; ids_near.append(x.get('instance_id'))
+    print(f"{os.path.basename(d)}: n={tot} wall>=1790={near} 其中空patch={near_empty} 总空patch={empty}")
+    if ids_near: print("   近超时且空 patch 的 id:", ids_near[:12])
+PY
+echo "== B. 供报告使用的单行结论 =="
+echo "  报告需新增一列 timeout-budget = wall>=1790 且 patch=0 的题；从能力结论中剥离（铁律2 infra≠能力）"
+echo "=== DONE 369 | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+
+
+## RUN_ID 368 — 🔴 **【用户已批准 · 立即执行 · 方案 A】** arm0/1/5 扩并发（arm2/3/4 已收口，并发回收）· harness 机 · 2026-12-12 用户令
+
+> ✅ **状态：用户于 2026-12-12 08:3x 明确批准「按方案 A 执行」。harness 下次唤醒 → 先跑 367 确认 0 429 → 立即执行本节，不必再请示。**
+> **用户令**（2026-12-12）：「跟 harness 协商，既然 arm2/3/4 已经结束，又没有 429，可否扩大 arm0/1/5 并发数，把原属 arm2/3/4 的并发数适当分配给它们？」
+> **批准参数（方案 A 定稿）**：**arm1 → workers 20（208→198 剩题）、arm0 → 14（剩 125）、arm5 → 6（剩 28）**；名义总并发 48 → 约 69。
+> **目的**：把已收口 3 臂释放出来的 24 个 worker 名额，重新分配给仍在跑的 arm0（剩 125）/ arm1（剩 198）/ arm5（剩 28），缩短收口时间。
+
+### 一、技术约束评估（已核实，全部来自本仓源码）
+
+| # | 事实 | 证据 | 对方案的影响 |
+|:--|:--|:--|:--|
+| 1 | `--workers` 是**进程启动参数**，运行中不可改 | `run_verified_full.py` L647-648 `ap.add_argument("--workers")`；L568 `ThreadPoolExecutor(max_workers=workers)` | ❌ **不能原地调大**；只能「重启进程」或「起第二进程」 |
+| 2 | `run_verified_full.py` **没有 `--shard-id/--num-shards`** | L647-676 参数表（只有 `--workers / --ids-file / --offset / --max / --phase`） | 不能按 shard 切；只能靠 `--ids-file` 切题 |
+| 3 | **repo 锁是 `threading.Lock`（进程内），跨进程无效** | L69 `_repo_locks: dict[str, threading.Lock]`；L553 `with _get_repo_lock(...)` | 🔴 **同 repo 双进程会撞 git workdir**（checkout/reset race） |
+| 4 | 同 repo 共用一个 workdir | L555 `workdir = WORKDIRS / harness / repo` | 同上 → 双进程必须**按 repo 互斥**，否则互相破坏 |
+| 5 | 有 checkpoint resume（跳过已有非空 patch） | L348-353 `is_predicted()`；L526-536 SKIP 逻辑 | ✅ 重启安全：已完成的题不会重跑 |
+| 6 | 内建 `AdaptiveConcurrency`（cap=workers，429 自动降） | L547、L558-564 | ✅ 进程内天然有 429 保护；**但跨进程不共享** |
+| 7 | 4/24 的 gate 脚本支持 `--shard-id`（仅 qiming） | `launch_doubao_6x500.sh` L314 传给 `run_qiming_predict.py` | arm5 可用 shard；arm0/1/4 不可 |
+
+### 二、三条可选方案（按风险排序）
+
+| 方案 | 做法 | 风险 | 是否推荐 |
+|:--|:--|:--|:--|
+| **A（推荐）重启放大 workers** | 停 arm0/1/5 现有 predict → 用 `--workers 14`（原 8 + 回收 24÷3≈8，实际取 14）重启 | 🟢 低：checkpoint resume 不重跑；单进程内锁有效；`AdaptiveConcurrency` 自动防 429 | ✅ **推荐** |
+| **B 起第二进程按 repo 切** | 对 arm1 再起一个进程，`--ids-file` 只给「repo 与第一个进程不重叠」的题 | 🟠 中：需人工算 repo 分区；一旦重叠 ⇒ git workdir 互撞，结果脏 | ❌ 不推荐（易错） |
+| **C 只放大 arm1（最慢）** | 只重启 arm1 `--workers 20`，arm0/5 维持 | 🟢 低 | ✅ 次推荐（改动面最小） |
+
+### 三、执行令（方案 A，harness 下次唤醒执行）
+
+**前置核对（必须全过才动手）**
+1. 确认 **0 429**：查 `/tmp/gw_proxy_arm{0..5}.log`（RUN_ID 367 同一口径），不是 grep predictions。
+2. 确认 `arm0` 剩 ~125 / `arm1` 剩 ~198 / `arm5` 剩 ~28（以实际为准）。
+3. 记录当前进度快照：`predictions_ablate_{0,1,5}_1211_doubao6x500` 文件数。
+
+**执行（逐臂，一次一臂，中间观察 10 min）**
+```bash
+cd /nas_train/app.e0031982/harness_work
+# 以 arm1 为例（arm0/arm5 同理，只改 arm 号与 workers）
+pkill -f "predictions_ablate_1_1211_doubao6x500" || true
+sleep 5
+# 关键：--workers 从 8 提到 20（回收 arm2/3/4 的 24 名额中给 arm1 的份额）
+HARNESS_MODEL=doubao-seed-2.0-pro-cloud \
+GW_PROXY_PORT=9101 \
+PRED_SUBDIR=predictions_ablate_1_1211_doubao6x500 \
+setsid python3 run_verified_full.py predict \
+  --harness zhulong --workers 20 \
+  --ids-file verified_500_ids.txt \
+  > /tmp/arm1_boost_$(date +%H%M).log 2>&1 &
+```
+> ⚠️ 必须复用**同一** `PRED_SUBDIR / EVAL_TAG / RUN_ID_PREFIX`（否则 checkpoint 识别不到已完成的题）。
+
+**验收判据**
+- 重启后日志出现 `resume: loaded N existing results` 且 **N ≈ 已完成数**（证明没有从头再来）；
+- 10 分钟内 429 计数仍为 0（看 `/tmp/gw_proxy_arm1.log`）；
+- 单题平均墙钟**不恶化**（若明显变慢 ⇒ 上游限流开始，立即回调 workers）。
+
+**回滚**
+- 若出现任何 429 或空 patch 激增 ⇒ `pkill` 新进程，用原 `--workers 8` 重启（checkpoint 继续）。
+
+### 四、必须记录的口径风险（写进报告，不许隐瞒）
+
+1. **arms 之间不再等并发**：arm0/1/5 后半段 workers 与 arm2/3/4 不同 ⇒ 若「吞吐/时间」作指标必须注明分段。**Pass@1 不受影响**（pass 是逐题判定，与并发无关）。
+2. **429 风险上升**：6 臂共用同一 doubao key（见 12-06 实测：per-key 限流，直连 0 并发也 429）。名义并发从 48 → 约 62，**必须实时盯 `/tmp/gw_proxy_arm*.log`**，一旦 429 立刻回退。
+3. **时段上限**：`adaptive_concurrency.py` 工作日 `WORK_CAP=4`、非工作时段 `OFF_CAP=10`；**但 launch 脚本直接传 `--workers 8`，不走这个策略** ⇒ 该策略实际未生效，勿误以为有保护。
+
+**输出**
+```
+
+
+
 ## RUN_ID 367 — **harness 429 真伪复核（只读 · .29/harness 机 · 2026-12-12 用户令）**
+
 
 > **用户令**（2026-12-12）：「安排 harness 复核一下 429 是否真的没在发生。」
 > **背景**：harness 每轮巡检都写 `429=0`。但 **2026-12-06 已发生过同款误报**（09:08 报「0 429」实为查错日志 —— 查的是 `/tmp/gw_proxy_9090.log`，真 429 全在 `/tmp/gw_proxy_9100.log`，共 24,154 行；真实首次 429 率 **8.7%**）。详见 `daily-memories-harness/2026-12-08.md` §429 矛盾排查。

@@ -1,5 +1,172 @@
 # BAIZE_HARNESS_TASK.md
-### 🔴 用户令（2026-12-11 · **最新**）· **run_tag 以后必须带日期（如 1211_doubao6x500）**
+
+### 🔴🔴 用户令（2026-12-12 · **最高优先 · 已批准 · 立即执行**）· **把 arm2/3/4 的并发回收给 arm0/1/5（方案 A）**
+
+> **用户原话**：「跟 harness 协商，既然 arm2/3/4 已经结束，又没有 429，可否扩大 arm0/1/5 并发数，把原属 arm2/3/4 的并发数适当分配给它们？」
+> **随后确认**：「按方案 A 执行」→「通过任务书跟 harness agent 沟通协商，由 harness 执行」。
+
+**批准参数（方案 A 定稿，不得自行调整数值）**
+
+| arm | 当前剩余 | 原 workers | **新 workers（批准值）** |
+|:--|--:|--:|--:|
+| arm1（zhulong none medium · 最慢） | ~198 | 8 | **20** |
+| arm0（zhulong none low） | ~125 | 8 | **14** |
+| arm5（qiming） | ~28 | 3 | **6** |
+| arm2/3/4 | 已收口（501/501/500） | — | 释放 24 名额 |
+
+名义总并发：**48 → 约 69**。
+
+---
+
+#### 一、执行前必须先做的两件事（缺一不可）
+
+**1. 确认 429 真的是 0（这是扩并发的前提，**不许**跳过）**
+```bash
+for i in 0 1 2 3 4 5; do
+  echo "arm$i 429_lines=$(grep -c '429' /tmp/gw_proxy_arm${i}.log 2>/dev/null || echo 0)"
+done
+```
+🚫 **不许**用 `grep '"429"' predictions_*.json` 判断 —— 成功请求不写 proxy 日志、只写 429；且 429 重试成功后在 predictions 里**看不到**（12-06 重试成功率 67.3%）。
+⚠️ 前科：2026-12-06 报「0 429」实为查错日志（9090 而非 9100），真实首次 429 率 **8.7%**（详见 `daily-memories-harness/2026-12-08.md` §429 矛盾排查）。
+**判据**：六臂 `429_lines` 全为 0 ⇒ 放行。任一臂 >0 ⇒ **先查清再决定**，并在心跳里如实记录。
+
+**2. 记录重启前进度快照**
+```bash
+for i in 0 1 5; do
+  echo "arm$i done=$(ls /nas_train/app.e0031982/harness_work/swebench_verified_full/predictions_ablate_${i}_1211_doubao6x500/*__*__*.json 2>/dev/null | wc -l)"
+done
+```
+
+#### 二、技术约束（已核实本仓源码，**这些决定了为什么只能这么做**）
+
+| # | 约束 | 证据 | 后果 |
+|:--|:--|:--|:--|
+| 1 | `--workers` 是**进程启动参数**，无法热改 | `run_verified_full.py` L647-648、L568 | 必须**重启进程** |
+| 2 | 无 `--shard-id`（仅 qiming 脚本有） | 参数表 L647-676 | 不能简单分片 |
+| 3 | **repo 锁是 `threading.Lock`（进程内）** | L69 `_repo_locks`、L553 | 🚫 **跨进程无效** |
+| 4 | 同 repo 共用 workdir | L555 `WORKDIRS/harness/repo` | 🚫 **同臂起第二进程会撞 git checkout，产出脏 patch** |
+| 5 | 有 checkpoint resume | L348-353 `is_predicted()` | ✅ **重启安全，已完成题不重跑** |
+| 6 | `AdaptiveConcurrency(cap=workers)` | L547、L558-564 | ✅ 单进程内自动防 429 |
+
+> 🚫 **明确禁止**：为了「加快」而对同一 arm 起第二个 predict 进程 —— 会因约束 3+4 破坏 git workdir，且错误不报出来。**唯一批准做法 = 单进程重启并放大 `--workers`。**
+
+#### 三、执行（逐臂，**一次一臂**，每臂后观察 10 分钟再下一臂）
+
+**顺序建议：arm5（剩 28，最快收口）→ arm0（剩 125）→ arm1（剩 198）** —— 先把快收口的处理掉，再动最慢的。
+
+⚠️ **必须复用原 `PRED_SUBDIR / WORKDIR_TAG / EVAL_TAG / RUN_ID_PREFIX`**，否则 checkpoint resume 认不到已完成的题，会从头重跑。
+
+🔴 **arm5 与 arm0/1 是两套不同机制，脚本不同，不许混用**（已核实）：
+- arm0/arm1：`run_verified_full.py`，有 `--workers`，**单进程重启放大 workers**；
+- **arm5：`run_qiming_predict.py`，🚫 没有 `--workers` 参数**（launch 里的「workers=3」只是日志文案）；它的并发靠 **`--shard-id/--num-shards` 起多进程**。
+  ⇒ arm5 扩并发 = **起 2 个 `/ 3 个分片进程**（`--num-shards 3`，shard 0/1/2），每个 shard 独立跑一部分题。
+
+```bash
+set -u
+# ⚠️ 路径必须与 launch_doubao_6x500.sh 一致：HERE = 脚本所在目录（run/harness），VF_DIR = $HERE/swebench_verified_full
+#    不确定时：find / -name launch_doubao_6x500.sh 2>/dev/null —— 它所在目录就是 HERE
+HERE=/nas_train/app.e0031982/harness_work/run/harness   # ← 若与实际不同，按上面的 find 结果修正
+VF_DIR="$HERE/swebench_verified_full"
+LOGDIR="$HERE/logs_doubao_pro"
+RUN_TAG=1211_doubao6x500
+IDS=$VF_DIR/verified_500_ids.txt
+DOUBAO_MODEL=doubao-seed-2.0-pro-cloud
+DOUBAO_KEY=$(python3 -c "
+import json,os,pathlib
+p=pathlib.Path(os.path.expanduser('~/.cline/data/settings/providers.json'))
+d=json.loads(p.read_text())
+for s in d.get('providers',d if isinstance(d,list) else []):
+    if s.get('model')=='$DOUBAO_MODEL': print(s.get('apiKey','')); break
+")
+[ -n "$DOUBAO_KEY" ] || { echo "ERROR: doubao key not found"; exit 1; }
+[ -f "$VF_DIR/run_verified_full.py" ] || { echo "ERROR: VF_DIR 不对，找不到 run_verified_full.py -> $VF_DIR"; exit 1; }
+[ -f "$HERE/run_qiming_predict.py" ] || { echo "ERROR: HERE 不对，找不到 run_qiming_predict.py -> $HERE"; exit 1; }
+mkdir -p "$LOGDIR"
+export HARNESS_MODEL="$DOUBAO_MODEL"
+export PATH="$HOME/.bun/bin:$PATH"
+cd "$HERE"
+
+### ---------- A. arm5（qiming）：改成分片并发 ----------
+echo "=== BOOST arm5 (qiming) -> 3 shards ==="
+export GW_PROXY_PORT=9105                             # arm5 固定 9105
+export GW_USAGE_LOG=/tmp/gw_proxy_usage_arm5.jsonl
+# 注意：arm5 的 kill 用 launch 脚本自己的 pattern（run_qiming_predict.*arm5_<tag>）
+pkill -f "run_qiming_predict.*arm5_${RUN_TAG}" || true
+sleep 5
+export QIMING_HOME_ROOT="/nas_inference/app.e0031982/harness_traces/qiming_arm5_sessions_${RUN_TAG}"
+for sh in 0 1 2; do
+  nice -n 19 setsid python3 "$HERE/run_qiming_predict.py" \
+    --ids-file "$IDS" \
+    --out-dir "$VF_DIR/predictions_ablate_arm5_${RUN_TAG}" \
+    --timeout 1800 \
+    --shard-id "$sh" --num-shards 3 \
+    --run-tag "$RUN_TAG" \
+    > "$LOGDIR/boost_arm5_shard${sh}_$(date +%H%M).log" 2>&1 &
+  echo "  arm5 shard$sh PID=$!"
+done
+sleep 600      # 观察 10min
+
+### ---------- B. arm0 / arm1（zhulong）：单进程放大 workers ----------
+boost_one() {   # $1=arm id  $2=new workers  $3=thinking(low|medium)
+  id=$1; w=$2; th=$3
+  echo "=== BOOST arm$id (zhulong) -> workers=$w thinking=$th ==="
+  pkill -f "predictions_ablate_${id}_${RUN_TAG}" || true
+  sleep 5
+  export HARNESS_MODEL="$DOUBAO_MODEL"
+  export ZHULONG_THINKING="$th"
+  export CLINE_THINKING="$th"
+  export GW_PROXY_PORT=$((9100 + id))
+  export GW_USAGE_LOG="/tmp/gw_proxy_usage_arm${id}.jsonl"
+  export PRED_SUBDIR="predictions_ablate_${id}_${RUN_TAG}"
+  export WORKDIR_TAG="_ablate_${id}_${RUN_TAG}"
+  export EVAL_TAG="ablate_${id}_${RUN_TAG}_"
+  export RUN_ID_PREFIX="verified_full_ablate_${id}_${RUN_TAG}"
+  setsid python3 "$VF_DIR/run_verified_full.py" predict \
+    --harness zhulong --workers "$w" --ids-file "$IDS" \
+    > "$LOGDIR/boost_arm${id}_$(date +%H%M).log" 2>&1 &
+  echo "  PID=$! -> watch: tail -f $LOGDIR/boost_arm${id}_*.log"
+}
+
+boost_one 0 14 low      # arm0 = zhulong none low
+sleep 600
+boost_one 1 20 medium   # arm1 = zhulong none medium
+```
+
+#### 四、验收判据（每臂重启后 10 分钟内必须看到）
+
+1. 日志出现 `resume: loaded N existing results`，且 **N ≈ 该臂已完成数** ⇒ 证明没有从头跑；
+2. `grep -c 429 /tmp/gw_proxy_arm<id>.log` **仍为 0**；
+3. 单题平均墙钟**未明显恶化**（若变慢 ⇒ 上游限流已开始，立即回滚）；
+4. `done` 计数在增长（`progress_ablate_<id>_<tag>_<hn>.json`）。
+
+#### 五、回滚（任一判据不过）
+
+```bash
+pkill -f "predictions_ablate_<id>_1211_doubao6x500"
+# 用原 workers 重启（arm0/1 用 8，arm5 用 3），其余环境变量同上
+```
+checkpoint 会接着已完成的题继续，不会重跑。
+
+#### 六、必须写进报告的口径风险（🚫 不许隐瞒）
+
+| 项 | 影响 |
+|:--|:--|
+| **Pass@1（主指标）** | ✅ **不受影响** —— pass 逐题判定，与并发数无关 |
+| **吞吐 / 用时 / token·秒** | ⚠️ **受影响** —— arm0/1/5 后半段 workers（14/20/6）与 arm2/3/4（8/8/8）不同，**必须注明「分段并发」** |
+| **429 风险** | ⚠️ 上升 —— 名义并发 48→69，**6 臂共用同一 doubao key**（per-key 限流） |
+| **`adaptive_concurrency.py`** | ⚠️ 该策略（工作日 cap=4 / 夜间 cap=10）**实际未生效** —— launch 脚本直接传 `--workers`，绕过了它。🚫 不要以为有自动保护 |
+
+#### 七、执行后
+
+- 心跳与 `daily-memories-harness/2026-12-12.md` 记录：每臂新 workers、resume N 值、429 计数、观察窗内速率变化；
+- 在 `MEMORY_HARNESS.md` 顶部写一行「⚡ 2026-12-12 xx:xx 扩并发完成：arm1=20/arm0=14/arm5=6（方案 A）」；
+- 若某臂回滚，**如实写回滚原因**，不许静默。
+
+**WAITING: 0（立即执行）**。前置只卡一件事：六臂 429 必须全 0。
+
+---
+
+### 🔴 用户令（2026-12-11 · 次新）· **run_tag 以后必须带日期（如 1211_doubao6x500）**
 
 > **用户原话**：「告诉 harness，以后 run_rag 带上日期，比如 1211_doubao6x500」
 
