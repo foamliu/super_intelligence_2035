@@ -1,6 +1,11 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
+<!-- ✅ 2026-12-12 18:42 wake1713：例行巡检(无新令)。任务书顶部「扩并发用户令·方案A」继续重复下发，**再次核实无需重复执行**（09:25 已落地，进程 PID 未变 3816274/3820843 ppid=1 etime~9h17m，均存活持续产出）。
+     done(预测文件口径) arm0/1 = 489/393(zhulong__*.json)，arm2/3=500(zhulong-policy__*.json)、arm4=500(cline-patched__*.json)、arm5=500(qiming__*.json)，剩 ~118=arm0 11 + arm1 107。
+     arm0(14 low) 最新 18:36:43(django-16485)，当前 django-16493(cline 已跑 ~6min) 活跃；arm1(20 medium) 最新 18:30:32(django-14140 patch=5734B wall=1800.7s 贴 timeout 预算)，当前 django-14170(cline 刚起 ~14s=medium 长题)。各 1 个活跃 cline 子进程 = django 同 repo 锁串行化尾部。arm1 较上轮 +1(392→393)。
+     proxy 429 累计 960/1009/522/800/918/161 未变(mtime 全未动=历史+间歇非活跃)。ERROR=0(status:error=0、_returncode!=0=0、_timeout=0)。predict×2 + gw_proxy×6 存活无失控(父进程 0%CPU RSS 36/40MB)。
+     下一步等 arm0(~11)/arm1(~107) 收口 → eval_doubao_6x500 + gen_report_6way + archive_traces_by_runtag（报告须标「分段并发」+ 单列 quota-blocked + timeout-budget 列 RUN369）。 -->
 <!-- ✅ 2026-12-12 18:37 wake1712：例行巡检(无新令)。任务书顶部「扩并发用户令·方案A」继续重复下发，**再次核实无需重复执行**（09:25 已落地，进程 PID 未变 3816274/3820843 ppid=1 etime~9h12m，均存活持续产出）。
      done(预测文件口径) arm0/1 = 489/392(zhulong__*.json)，arm2/3=500(zhulong-policy__*.json)、arm4=500(cline-patched__*.json)、arm5=500(qiming__*.json)，剩 ~119=arm0 11 + arm1 108。
      arm0(14 low) 最新 18:36:43(django-16485)，当前 django-16493(cline 已跑 ~1min) 活跃；arm1(20 medium) 最新 18:30:32(django-14140 patch=5734B wall=1800.7s 贴 timeout 预算)，当前 django-14155(cline 已跑 ~7min=medium 长题)。各 1 个活跃 cline 子进程 = django 同 repo 锁串行化尾部。
@@ -11,13 +16,7 @@ WAITING: 0
      arm0(14 low) 最新 18:21:01(django-16667)，当前 django-16485(run_single 6:20) 活跃；arm1(20 medium) 最新 18:00:26(django-14122 patch=593B wall=1800.7s 贴 timeout 预算)，当前 django-14140(cline 已跑 ~27min=medium 长题)。各 1 个活跃 cline 子进程 = django 同 repo 锁串行化尾部。
      proxy 429 累计 960/1009/522/800/918/161 未变(mtime 全未动=历史+间歇非活跃)。ERROR=0(status:error=0、_returncode!=0=0、_timeout=0)。predict×2 + gw_proxy×6 存活无失控(父进程 0%CPU RSS 36/40MB)。
      下一步等 arm0(~12)/arm1(~109) 收口 → eval_doubao_6x500 + gen_report_6way + archive_traces_by_runtag（报告须标「分段并发」+ 单列 quota-blocked + timeout-budget 列 RUN369）。 -->
-<!-- ✅ 2026-12-12 18:24 wake1710：例行巡检(无新令)。任务书顶部「扩并发用户令·方案A」继续重复下发，**再次核实无需重复执行**（09:25 已落地，进程 PID 未变 3816274/3820843 ppid=1 etime~9h，均存活持续产出）。
-     done(预测文件口径) arm0/1 = 488/391(zhulong__*.json)，arm2/3=500(zhulong-policy__*.json)、arm4=500(cline-patched__*.json)、arm5=500(qiming__*.json)，剩 ~121=arm0 12 + arm1 109。
-     arm0(14 low) 最新 18:21:01(django-16667)，当前 django-16485(run_single 2:13) 活跃；arm1(20 medium) 最新 18:00:26(django-14122 patch=593B wall=1800.7s 贴 timeout 预算)，当前 django-14140(cline 已跑 ~23min=medium 长题)。各 1 个活跃 cline 子进程 = django 同 repo 锁串行化尾部。
-     proxy 429 累计 960/1009/522/800/918/161 未变(mtime 全未动=历史+间歇非活跃)。ERROR=0(status:error=0、_returncode!=0=0、_timeout=0)。predict×2 + gw_proxy×6 存活无失控(父进程 0%CPU RSS 36/40MB)。
-     下一步等 arm0(~12)/arm1(~109) 收口 → eval_doubao_6x500 + gen_report_6way + archive_traces_by_runtag（报告须标「分段并发」+ 单列 quota-blocked + timeout-budget 列 RUN369）。 -->
-
-<!-- 📦 wake1700~1709 例行巡检心跳原文（方案A 落地后逐轮确认健康，done arm0/1 473→486 / 389→391，无新令）→ daily-memories-harness/2026-12-12.md（已归档） -->
+<!-- 📦 wake1700~1710 例行巡检心跳原文（方案A 落地后逐轮确认健康，done arm0/1 473→488 / 389→391，无新令）→ daily-memories-harness/2026-12-12.md（已归档） -->
 <!-- 📦 wake1697 例行巡检心跳原文（done 462/386，方案A 落地后确认健康，无新令，arm0/1 均 django 尾部串行持续产出）→ daily-memories-harness/2026-12-12.md（已归档） -->
 <!-- 📦 wake1699 例行巡检心跳原文（done 470/389，方案A 落地后确认健康，无新令）→ daily-memories-harness/2026-12-12.md（已归档） -->
 <!-- 📦 wake1698 例行巡检心跳原文（done 467/387，方案A 落地后确认健康，无新令）→ daily-memories-harness/2026-12-12.md（已归档） -->
