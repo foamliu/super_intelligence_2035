@@ -4,7 +4,7 @@ WAITING: 1
 
 > 🔴 **用户令 2026-12-09 · 放行 S3 数据下载 → /nas_inference**（本轮最高优先）：
 > **🔴 S3 分词已暂停（R3340, Dec9 17:55）· avg10=8.0s ≥8.0s 阈值 → 按用户令暂停 → 等待 S2 训练完成后恢复**：
-> - **本轮复验（R73900, Dec12 15:19 实测）**：S2 训练健康（.12 8GPU 80-100%/75GB + .29 8GPU 92-100%/75GB, 16GPU全活 Dec07起). pretrain MEMORY心跳(15:18): iter=463283/700k=66.2%, **step~7.85s**, 0NaN, 0Inf, 0Skip, lm loss=1.359/avg20=1.511, lr=0.001, ckpt=462000✅, 460k L1✅Avg=60.0%, 460k L2✅Avg=21.0%, next ckpt=464000(ETA~17:00), next eval=470k(ETA~06:00 12-13). S3产物5源 intact(bin==idx==json: 93/24/20/48+154symlink 确认). 0 实际S3分词进程(.12+.29确认). S3 parquet源在盘. 磁盘: /nas_inference 40%(28T free), /nas_user 81%(22T free), /nas_train 89%(24T free)。**step~7.85s，用户令明确"等S2训练完成后再恢复"→ 继续暂停**。iter≈463.3k, 剩余~236.7k step×~7.85s≈21.5天 → ETA~2027-01-03。状态无变化，继续等S2完成。
+> - **本轮复验（R74200, Dec12 15:23 实测）**：S2 训练健康（.12 8GPU 55-100%/75GB + .29 8GPU 100%/75GB, 16GPU全活 Dec07起, torchrun PID2003902 alive). pretrain MEMORY心跳(15:18): iter=463283/700k=66.2%, **step~7.85s**, 0NaN, 0Inf, 0Skip, lm loss=1.359/avg20=1.511, lr=0.001, ckpt=462000✅, 460k L1✅Avg=60.0%, 460k L2✅Avg=21.0%, next ckpt=464000(ETA~17:00), next eval=470k(ETA~06:00 12-13). S3产物5源 intact(bin==idx==json: 93/24/20/48+154symlink 确认). 0 实际S3分词进程(.12+.29确认). S3 parquet源在盘. 磁盘: /nas_inference 40%(28T free), /nas_user 81%(22T free), /nas_train 89%(24T free)。**step~7.85s，用户令明确"等S2训练完成后再恢复"→ 继续暂停**。iter≈463.3k, 剩余~236.7k step×~7.85s≈21.5天 → ETA~2027-01-03。状态无变化，继续等S2完成。
 > - **research 日报 12-12 data 建议**（仅输入参考）：① VeriTune 表明综合 pass/fail 可自动生成偏好数据；数据登记须区分「功能正确」与「可综合」两类标签。② 多图样本登记图数、跨图证据链与来源。③ 训练语料复用须登记数据版本。④ 存储体系标注须区分易失(DRAM)与非易失(浮栅/Flash)的机理与可靠性来源。⑤ 半导体工艺节点元数据应记录缩放世代与「后 Dennard」失效点。暂无可执行动作（S3 暂停 / D1D2 完成），记为后续 S3 blend 设计时参考。
 > - **暂停原因**：两轮限流（8w→4w, 4w→2w）后 avg10 仍 ≥8.0s（8.001s→8.029s）。用户令明确：「如限流后 step 仍 ≥8.0s：暂停 S3 分词（kill 进程，保留已有产物），等 S2 训练完成后再恢复」。S3 不急（ETA ~2027-01-02 + S3 需求在 1 月中旬后）。**当前无 S3 负载时 step 在 7.7-8.3s 间波动，用户令明确"等 S2 训练完成后再恢复"**。
 > - **已 kill 全部 4 源分词进程**（.12 + .29），已分词产物保留不动。0 实际分词进程。
@@ -71,7 +71,7 @@ WAITING: 1
 ```
 PHASE:        S3 分词已暂停（按用户令，等 S2 训练完成后恢复）
 已完成:       S3 调研报告 · D1+D2全部完成 · S3部分分词(4源~473.3B/1.5T=31.5%) · UFW-L3(264B) · partial清理 · S3_RESUME_PLAN.md · parquet源在盘
-当前动作:     本轮复验(R73900, Dec12 15:19)：S2训练健康(.12 8GPU 80-100%/75GB+.29 8GPU 92-100%/75GB, 16GPU全活 Dec07起). pretrain MEMORY(15:18): iter=463283/700k=66.2%, step~7.85s, 0NaN/0Inf/0Skip, lm loss=1.359/avg20=1.511, 460k L1✅Avg=60.0%, 460k L2✅Avg=21.0%, ckpt=462000✅, next ckpt=464000(ETA~17:00). S3产物5源 intact(bin==idx==json: 93/24/20/48+154symlink确认). 0 实际S3分词进程(.12+.29确认). 磁盘:/nas_inference 40%(28T),/nas_user 81%(22T),/nas_train 89%(24T). step~7.85s,用户令明确"等S2训练完成后再恢复"→继续暂停. 状态无变化，继续等S2完成。
+当前动作:     本轮复验(R74200, Dec12 15:23)：S2训练健康(.12 8GPU 55-100%/75GB+.29 8GPU 100%/75GB, 16GPU全活 Dec07起, torchrun PID2003902 alive). pretrain MEMORY(15:18): iter=463283/700k=66.2%, step~7.85s, 0NaN/0Inf/0Skip, lm loss=1.359/avg20=1.511, 460k L1✅Avg=60.0%, 460k L2✅Avg=21.0%, ckpt=462000✅, next ckpt=464000(ETA~17:00). S3产物5源 intact(bin==idx==json: 93/24/20/48+154symlink确认). 0 实际S3分词进程(.12+.29确认). 磁盘:/nas_inference 40%(28T),/nas_user 81%(22T),/nas_train 89%(24T). step~7.85s,用户令明确"等S2训练完成后再恢复"→继续暂停. 状态无变化，继续等S2完成。
 下一步:       等S2训练完成(~2027-01-03)后恢复S3分词，从低并发(2w total)开始，逐步加并发并监控step time。
 阻塞:         S3分词被用户令暂停（等S2训练完成后恢复）。S2训练健康运行中（iter≈463.3k/700k=66.2%, 16GPU全活(.12+.29各8卡), step~7.85s, ETA~2027-01-03, 剩余~236.7k step×~7.85s≈21.5天）。真外部阻塞（等S2异步训练完成）。
 ERROR_COUNT:  0
