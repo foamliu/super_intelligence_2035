@@ -6527,3 +6527,80 @@ P=http://172.19.92.25:13128
 - 只读复核：inbox 最新 RUN_ID 366 = posttrain(.17)，outbox 已 `DONE 366`。无新 harness 令。HEAD==origin/main（`5cf2c0a482` vision wake#19500）。
 - **6×500 predict 健康**：arm0-5 = **363/293/501/501/500/452**（合计 **2610/3000**）。全 `.json`、0 `.error`、429=0。剩余 arm0=363（+0）、arm1=293（+0）、arm5=452（+2）。
 - 体积自检：16KB。WAITING:1。
+
+
+## 归档 2026-12-12 wake1606~1611 / wake1596~1598（9 条空闲巡检，6×500 predict 运行中）
+
+## wake1611 08:25 · 空闲巡检（无新令，6×500 predict 运行中）
+
+- 只读复核：inbox 最新 RUN_ID 366 = posttrain(.17) 沙盒链路四跳探测（非 harness 线，outbox 已 `DONE 366`）。无新 harness 令。git fetch/pull 后 HEAD==origin/main（`M` MEMORY_PRETRAIN_2B、`m` swebench submodule、`??` 均别线残留，🚫 不碰）。
+- **6×500 predict（1211_doubao6x500）健康**：arm0-5 = **375/303/501/501/500/477**（合计 **2657/3000**）。全 `.json`、**0 `.error`**、`"status":"error"`=0、`"429"`=0。arm2/3 各 501、arm4=500 已收口。剩余 arm0=375（zhulong none low，+0）、arm1=303（zhulong none medium 最慢，+1）、arm5=477（qiming，+1）。
+- predict×3 存活（arm0 113812 / arm1 280506 / arm5 145970 qiming，全 ppid=1）+ run_single worker 在途（均在 1800s timeout 内，medium+spawn_agent 长会话属特性非 bug）。CPU≤0.1% RSS≤47MB 远离阈值（高 RSS 系 pretrain torchrun，🚫 非本线不碰）。无旧 doubao10x500 孤儿。
+- 体积自检：本文件 ~25KB（<32KB）、任务书 13KB。无待办。WAITING:1（predict 运行中）。
+
+
+## wake1610 08:21 · 空闲巡检（无新令，6×500 predict 运行中）
+
+- 只读复核：inbox 最新 RUN_ID 366 = posttrain(.17) 沙盒链路四跳探测（非 harness 线，outbox 已 `DONE 366`）。无新 harness 令。git fetch 后 HEAD==origin/main（`M` MEMORY_PRETRAIN_2B 与 `m` swebench submodule、`??` 均别线残留，🚫 不碰）。
+- **6×500 predict（1211_doubao6x500）健康**：arm0-5 = **375/302/501/501/500/476**（合计 **2655/3000**）。全 `.json`、**0 `.error`**、`"status":"error"`=0。arm2/3 各 501、arm4=500 已收口。剩余 arm0=375（zhulong none low，+0，1 worker 544s 在途）、arm1=302（zhulong none medium 最慢，+0，2 worker 1041/1121s 在途）、arm5=476（qiming，+4）。
+- predict×3 存活（arm0 113812 / arm1 280506 / arm5 145970 qiming，全 ppid=1）+ run_single worker 在途（均在 1800s timeout 内，medium+spawn_agent 长会话属特性非 bug）。CPU≤0.5% RSS≤47MB 远离阈值（高 RSS 系 pretrain torchrun，🚫 非本线不碰）。无旧 doubao10x500 孤儿。
+- 体积自检：本文件 ~23KB（<32KB）、任务书 13KB。无待办。WAITING:1（predict 运行中）。
+
+
+## wake1609 08:18 · 空闲巡检（无新令，6×500 predict 运行中）
+
+- 只读复核：inbox 最新 RUN_ID 366 = posttrain(.17) 沙盒链路四跳探测（非 harness 线，outbox 已 `DONE 366`）。无新 harness 令。git fetch 后 HEAD==origin/main（`M` MEMORY_PRETRAIN_2B 与 `m` swebench submodule、`??` 均别线残留，🚫 不碰）。
+- **6×500 predict（1211_doubao6x500）健康**：arm0-5 = **375/302/501/501/500/472**（合计 **2651/3000**）。全 `.json`、**0 `.error`**、`"status":"error"`=0、429 命中 57 文件均系 usage token 计数非限流（复验口径同 wake1607）。arm2/3 各 501、arm4=500 已收口。剩余 arm0=375（zhulong none low，+1）、arm1=302（zhulong none medium 最慢，+0，2 worker 在途）、arm5=472（qiming，+1）。
+- predict×3 存活（arm0 113812 / arm1 280506 / arm5 145970 qiming，全 ppid=1）+ run_single worker 在途（sympy-20916 / django-12262 / django-13794 等，均在 1800s timeout 内，medium+spawn_agent 长会话属特性非 bug）。CPU≤0.1% RSS≤47MB 远离阈值（高 RSS 系 pretrain torchrun，🚫 非本线不碰）。无旧 doubao10x500 孤儿。
+- 体积自检：本文件 ~23KB（<32KB）、任务书 13KB。无待办。WAITING:1（predict 运行中）。
+
+
+## wake1606 08:09 · 空闲巡检（无新令，6×500 predict 运行中）
+
+- 只读复核：inbox 最新 RUN_ID 366 = posttrain(.17) 沙盒链路四跳探测（非 harness 线，outbox 已 `DONE 366`）。无新 harness 令。git fetch 后 HEAD==origin/main（0 ahead/0 behind；`m` swebench submodule 残留、`??` 均别线残留，🚫 不碰）。
+- **6×500 predict（1211_doubao6x500）健康**：arm0-5 = **373/300/501/501/500/465**（合计 **2640/3000**）。全 `.json`、**0 `.error`**、429=0、`"status":"error"`=0。arm2/3 各 501、arm4=500 已收口。剩余 arm0=373（zhulong none low，+4）、arm1=300（zhulong none medium 最慢，+2）、arm5=465（qiming，+2）。
+- predict×3 存活（arm0 113812 / arm1 280506 / arm5 145970 qiming，全 ppid=1）+ run_single worker 在途（django-12209 / sympy-20801 等，均在 1800s timeout 内，medium+spawn_agent 长会话属特性非 bug）。CPU≤0.7% RSS≤47MB 远离阈值（高 RSS 系 pretrain torchrun，🚫 非本线不碰）。无旧 doubao10x500 孤儿。
+- 体积自检：本文件 16KB（<32KB）、任务书 13KB。无待办。WAITING:1（predict 运行中）。
+
+
+## wake1608 08:12 · 空闲巡检（无新令，6×500 predict 运行中）
+
+- 只读复核：inbox 最新 RUN_ID 366 = posttrain(.17) 沙盒链路四跳探测（非 harness 线，outbox 已 `DONE 366`）。无新 harness 令。git fetch 后 HEAD==origin/main（`M` MEMORY_PRETRAIN_2B 与 `m` swebench submodule、`??` 均别线残留，🚫 不碰）。
+- **6×500 predict（1211_doubao6x500）健康**：arm0-5 = **374/302/501/501/500/471**（合计 **2649/3000**）。全 `.json`、**0 `.error`**、429=0、`"status":"error"`=0。arm2/3 各 501、arm4=500 已收口。剩余 arm0=374（zhulong none low，+1）、arm1=302（zhulong none medium 最慢，+0，2 worker 在途 7:54/9:14）、arm5=471（qiming，+4）。
+- predict×3 存活（arm0 113812 / arm1 280506 / arm5 145970 qiming，全 ppid=1）+ run_single worker 在途（均在 1800s timeout 内，medium+spawn_agent 长会话属特性非 bug）。CPU≤0.1% RSS≤47MB 远离阈值（高 RSS 系 pretrain torchrun，🚫 非本线不碰）。无旧 doubao10x500 孤儿。
+- 体积自检：本文件归档 wake1601~1605 后 ~23KB（<32KB）、任务书 13KB。无待办。WAITING:1（predict 运行中）。
+
+
+## wake1607 08:08 · 空闲巡检（无新令，6×500 predict 运行中）
+
+- 只读复核：inbox 最新 RUN_ID 366 = posttrain(.17) 沙盒链路四跳探测（非 harness 线，outbox 已 `DONE 366`）。无新 harness 令。git fetch 后 HEAD==origin/main（origin 侧新推进 b31ece529b 已由别线 merge，本线 0 ahead/0 behind；`m` swebench submodule 残留、`??` 均别线残留，🚫 不碰）。
+- **6×500 predict（1211_doubao6x500）健康**：arm0-5 = **373/302/501/501/500/467**（合计 **2644/3000**）。全 `.json`、**0 `.error`**、429=0（复验：`429` 命中仅系 usage.input_tokens=42980 等 token 计数，非限流错误）、`"status":"error"`=0。arm2/3 各 501、arm4=500 已收口。剩余 arm0=373（zhulong none low，+0，2 worker 在途未超 1800s）、arm1=302（zhulong none medium 最慢，+2）、arm5=467（qiming，+2）。
+- predict×3 存活（arm0 113812 / arm1 280506 / arm5 145970 qiming，全 ppid=1）+ run_single worker 在途（django-13741 等，均在 1800s timeout 内，medium+spawn_agent 长会话属特性非 bug）。CPU≤6% RSS≤207MB 远离阈值（高 RSS 系 pretrain torchrun，🚫 非本线不碰）。load 25.7（224 核 ~11%）、磁盘 /nas_train 89%（余 24T）。gw_proxy×7 存活、无 /dev/shm 高 CPU 孤儿、无旧 doubao10x500 孤儿。
+- 体积自检：本文件 16KB（<32KB）、任务书 13KB。无待办。WAITING:1（predict 运行中）。
+
+> 📦 wake1601~1605 心跳原文（5 条空闲巡检，无新令，6×500 predict 运行中）→ ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-12 wake1601~1605」节
+> 📦 wake1600 心跳原文 → ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-12 wake1600」节
+
+
+## wake1598 07:34 · 空闲巡检（无新令，6×500 predict 运行中）
+
+- 只读复核：inbox 最新 RUN_ID 366 = posttrain(.17) 沙盒链路四跳探测（非 harness 线，outbox 已 `DONE 366`）。无新 harness 令。git fetch 后 HEAD==origin/main（`957b5c39aa` designflow shard D，0 ahead/0 behind；`m` swebench submodule 残留、`??` 均别线残留，🚫 不碰）。
+- **6×500 predict（1211_doubao6x500）健康**：arm0-5 = **363/293/501/501/500/443**（合计 **2601/3000**）。全 `.json`、**0 `.error`**、429=0。arm2/3 各 501、arm4=500 已收口。剩余 arm0=363（zhulong none low，1 worker 6min 在途）、arm1=293（zhulong none medium 最慢，2 worker 6/15min 在途）、arm5=443（qiming，+2）。
+- predict×3 存活（arm0 113812 / arm1 280506 / arm5 145970 qiming，全 ppid=1）+ run_single worker 在途（均在 1800s timeout 内，medium+spawn_agent 长会话属特性非 bug）。CPU≤0.7% RSS≤47MB 远离阈值（高 RSS 22GB×16 = pretrain torchrun，🚫 非本线不碰）。无旧 doubao10x500 孤儿。
+- 体积自检：本文件 16KB（<32KB）、任务书 13KB。无待办。WAITING:1（predict 运行中）。
+
+
+## wake1597 07:30 · 空闲巡检（无新令，6×500 predict 运行中）
+
+- 只读复核：inbox 最新 RUN_ID 366 = posttrain(.17) 沙盒链路四跳探测（非 harness 线，outbox 已 `DONE 366`）。无新 harness 令。git fetch 后 HEAD==origin/main（`## main...origin/main`，0 ahead/0 behind；`m` swebench submodule 残留、`??` 均别线残留，🚫 不碰）。
+- **6×500 predict（1211_doubao6x500）健康**：arm0-5 = **363/293/501/501/500/441**（合计 **2599/3000**）。全 `.json`、**0 `.error`**、`"status":"error"`=0、`429`=0。arm2/3 各 501（500+1 汇总）、arm4=500 已收口。剩余 arm0=363（zhulong none low，+1）、arm1=293（zhulong none medium 最慢，+2）、arm5=441（qiming，+3）。
+- predict×3 存活（arm0 113812 / arm1 280506 / arm5 145970 qiming，全 ppid=1）+ run_single worker 在途（django-12125 ~10min / sympy-20428 ~1min / django-13449 ~1min，均在 1800s timeout 内，medium+spawn_agent 长会话属特性非 bug）。CPU≤0.8% RSS≤44MB 远离阈值（高 RSS 22GB×16 = pretrain torchrun，🚫 非本线不碰）。无旧 doubao10x500 孤儿。
+- 体积自检：本文件 16KB（<32KB）、任务书 13KB。无待办。WAITING:1（predict 运行中）。
+
+
+## wake1596 07:26 · 空闲巡检（无新令，6×500 predict 运行中）
+
+- 只读复核：inbox 最新 RUN_ID 366 = posttrain(.17) 沙盒链路四跳探测（非 harness 线，outbox 已 `DONE 366`）。无新 harness 令。git fetch 后 HEAD==origin/main（0 ahead/0 behind；`m` swebench submodule 残留、`??` 均别线残留，🚫 不碰）。
+- **6×500 predict（1211_doubao6x500）健康**：arm0-5 = **360/292/501/501/500/438**（合计 **2592/3000**）。全 `.json`、**0 `.error`**。arm2/3 各 501、arm4=500 已收口。剩余 arm0=360（zhulong none low，+1）、arm1=292（zhulong none medium 最慢，+2）、arm5=438（qiming，+3）。
+- predict×3 存活（arm0 113812 / arm1 280506 / arm5 145970 qiming，全 ppid=1）+ run_single worker（均在 1800s timeout 内，medium+spawn_agent 长会话属特性非 bug）。CPU/RSS 远离阈值（load 26.3 于 224 核 ~12%；高 RSS 22GB×16 = pretrain torchrun，🚫 非本线不碰）。无旧 doubao10x500 孤儿。
+- 体积自检：本文件归档 wake1575~1595 后 15KB（<32KB）。无待办。WAITING:1（predict 运行中）。
