@@ -1,10 +1,10 @@
-WAITING: 0 — **🟢 训练健康(iter=460613·loss=1.566·grad-norm=0.109·lr=0.001·loss-scale=1.0·0NaN·0Skip·step~7.8s·16GPU全活)·**MiniCPM5-2B 参照线 DONE(L1 Avg=66.12%/L2 Avg=58.50%)·**460k L1+L2 eval RUNNING(L1 gguf_lmeval PID1437763·llama-server PID1425645·1h20m no results yet·L2 GSM8K 60/100 acc=6.7% PID1596049·~75s/prob·ETA~50min+5 tasks)·ckpt=460000(✅08:04落盘)·next=462k(ETA~12:30)·next eval=470k·报告已刷新(410k-450k+参照线)·ETA~2027-01-03**
+WAITING: 0 — **🟢 训练健康(iter=460658·loss=1.569·grad-norm=0.080·lr=0.001·loss-scale=1.0·0NaN·0Skip·step~7.8s·16GPU全活)·**MiniCPM5-2B 参照线 DONE(L1 Avg=66.12%/L2 Avg=58.50%)·**460k L1+L2 eval RUNNING(L1 gguf_lmeval PID1437763·llama-server PID1425645·1h40m no results yet·L2 GSM8K 65/100 acc=6.2% PID1596049·~75s/prob·ETA~44min+5 tasks)·ckpt=460000(✅08:04落盘)·next=462k(ETA~12:30)·next eval=470k·报告已刷新(410k-450k+参照线)·ETA~2027-01-03**
 
 > MiniCPM5-2B 参照 L1 Avg=66.12% / L2 Avg=58.50%（llama.cpp, limit=100）
 
-> 📋 **心跳（09:26·12-12）· ✅ 训练健康·iter=460613/700k(TB step=460613·lm loss=1.566·grad-norm=0.109·lr=0.001·loss-scale=1.0·step~7.8s·0NaN·0Skip)·.12 8×96-100%/75GB + .29 8×84-100%/75GB(16GPU全活)·L1 autoqueue(PID3110126 alive·460k eval RUNNING 1h20m gguf_lmeval PID1437763/llama-server PID1425645·no results yet)·L2 autoqueue(PID2611414 alive·460k eval RUNNING GSM8K 60/100 acc=6.7% PID1596049·ETA~50min+5tasks)·报告已刷新(14KB·410k-450k+MiniCPM5-2B参照线)·next ckpt=462000(ETA~12:30)·next eval=470k·eval未拖训练·**下轮**:监控训练→等460k L1+L2 eval完成→刷新报告
+> 📋 **心跳（09:47·12-12）· ✅ 训练健康·iter=460658/700k(TB step=460658·lm loss=1.569·grad-norm=0.080·lr=0.001·loss-scale=1.0·step~7.8s·0NaN·0Skip)·.12 8×71-100%/75GB + .29 8×100%/75GB(16GPU全活)·L1 autoqueue(PID3110126 alive·460k eval RUNNING ~1h40m gguf_lmeval PID1437763/llama-server PID1425645·no results yet)·L2 autoqueue(PID2611414 alive·460k eval RUNNING GSM8K 65/100 acc=6.2% PID1596049·~44min remaining+5tasks)·报告已刷新(410k-450k+MiniCPM5-2B参照线)·next ckpt=462000(ETA~12:30)·next eval=470k·eval未拖训练·**下轮**:监控训练→等460k L1+L2 eval完成→刷新报告
 
-> 📦 09:00~09:20 12-12 心跳已归档（iter 460316→460575·step~8s·0NaN·L1+L2 460k eval 进行中·eval未拖训练）
+> 📦 09:00~09:26 12-12 心跳已归档（iter 460316→460613·step~8s·0NaN·L1+L2 460k eval 进行中·eval未拖训练）
 
 > 📦 00:05~07:51 12-12 心跳已归档（~28轮监控心跳 iter 456341→459910·step~7.7-8.1s·0NaN·0Skip·ckpt 458000·两autoqueue存活等460k·eval未拖训练）
 
