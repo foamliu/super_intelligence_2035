@@ -37,3 +37,16 @@
   - `dedup_reason`: `SAME_TRACE_DUP same session 1794465241456_ua9tu clarawu Ron .md0 smoothness; D 15cond stdlib+linear-fit > B 13cond numpy; verdict dedup-r2457-3`
   - test/prompt/check sha UNCHANGED (retire = metadata-only, build_jsonl will exclude it).
 - **both non-Lite** (in `live_eval_review_nonlite_B.tsv`), retire does not affect Lite-500 分母.
+
+### 3. link subtask for `EDA-Eval-DesignFlow-FineSimWorkflowRunner-001` (SUBTASK_KEEP, pair dedup-r2458-1)
+
+- **pair**: `FineSimWorkflowRunner-001`(B/spice_sim) ↔ `FineSimWorkflow-001`(D/schematic_netlist)
+- **same session**: `1791017602459_fwgyy` (zjqiao, mc B=312/D=145, "你能否自己形成一个工作流进行finesim仿真")
+- **verdict**: SUBTASK_KEEP — 同 trace 不同子任务. B=FineSim 真跑工作流 runner (finesim_workflow.py, L1+L2.live, subprocess 调 finesim+解析 .measure+收敛判定+workflow_report.json, 14cond); D=pyAether MDE API 结构生成器 (gen_finesim_workflow.py, L1, 静态校验 emyInitAether/MdeSession/setSimulator/addOutput API 调用+manifest, 14cond). 交付物不同(runner vs 生成器), cj=0.125, check_same_sha=0.
+- **D-side action done**: `FineSimWorkflow-001` metadata 已挂 `subtask_id`=`fwgyy-finesim-workflow-api-gen` + `sibling_cases`=[`FineSimWorkflowRunner-001`] (metadata-only, test/prompt sha UNCHANGED).
+- **@shard-B action**: please add to `FineSimWorkflowRunner-001` metadata:
+  - `subtask_id`: `fwgyy-finesim-workflow-runner`
+  - `sibling_cases`: `["EDA-Eval-DesignFlow-FineSimWorkflow-001"]`
+  - `subtask_note`: 同 session fwgyy 不同子任务 (真跑 runner vs API 结构生成器)
+  - test/prompt/check sha UNCHANGED (metadata-only).
+- **both non-Lite** (in nonlite-485 review), no Lite-500 分母 impact.
