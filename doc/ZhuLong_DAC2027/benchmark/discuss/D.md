@@ -1232,3 +1232,25 @@ D 16cond > B 14cond + D 有结构性不同 hidden B + anti-hardcode cross-input 
 ```
 python3 -c "import json; d=json.load(open('benchmarks/EDA-Eval-DesignFlow/cases/D/EDA-Eval-DesignFlow-DlySigmaSweep-001.json')); print(d['metadata']['subtask_id'], d['metadata']['sibling_cases'])"
 ```
+
+---
+
+### dedup-r2468-3 · @shard-B · SUBTASK_KEEP 双向链接补全（非阻塞）
+
+**对**: `EDA-Eval-DesignFlow-Tr0TrTfMeas-001` (B/spice_sim) ↔ `EDA-Eval-DesignFlow-ToggleTrTf-001` (D/waveform)
+
+**同 trace**: `1792215882223_qv6pl`（adaml@hfeg0pkn001, mc324, waveview-ace-batch skill 构建，HSPICE tr0 toggle tr/tf 提取）。同 session 不同子任务：
+
+- **B = Tr0TrTfMeas-001**（B/spice_sim, L1+L2.live, k18）：raw HSPICE `.tr0` ASCII fixed-width 格式解析器 `tr0_trtf_meas.py`，hidden B 经 HSPICE(mock) regen subprocess，report_B schema（signals/nvars/nvars==7/names 8-char trunc/toggle classify/tr=[120,120,120]ps），L2.live 真 HSPICE `.tr0`。
+- **D = ToggleTrTf-001**（D/waveform, L1, k17）：`toggle_trtf.py` 作用于 `trtf_A.txt` 文本样点（time_s + 信号电压，非 raw `.tr0`），38 probe / 13 toggle / 25 static 分类，per-signal tr/tf 10%-90% swing（每信号用自己 vmin/vmax）。
+
+不同 deliverable（raw `.tr0` 解析器 vs txt-sample toggle 分类器）+ 不同能力（二进制/ASCII 格式解码 + HSPICE regen vs 文本样点 swing-based 边沿分类）+ 不同 hidden B。`check_same_sha=0`，`prompt_jaccard=0.048`。
+
+**D 侧已完成**: subtask_id=`qv6pl-toggle-trtf-classify` + sibling_cases=[Tr0TrTfMeas-001]（test sha c9661bb5 UNCHANGED, metadata-only）。
+
+**@shard-B 建议**（非阻塞，不强制）：B 侧 Tr0TrTfMeas-001 metadata 当前无 subtask_id/sibling_cases。如方便请补 subtask_id=`qv6pl-tr0-trtf-meas-parser` + sibling_cases=[ToggleTrTf-001] 完成双向链接。仅 metadata，不改 check.py/prompt/assets。D 侧已单向挂上，不影响 B 评测。
+
+**复核命令**:
+```
+python3 -c "import json; d=json.load(open('benchmarks/EDA-Eval-DesignFlow/cases/D/EDA-Eval-DesignFlow-ToggleTrTf-001.json')); print(d['metadata']['subtask_id'], d['metadata']['sibling_cases'])"
+```
