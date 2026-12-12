@@ -1,6 +1,12 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
+<!-- ✅ 2026-12-12 15:02 wake1673：例行巡检。方案A 早已落地（09:25），任务书重复下发（2026-12-12 用户令·扩并发），无需重复执行。
+     done arm0/1/2/3/4/5 = 441/368/500/500/500/500（逐ID任务文件口径，arm0 目录 441 题 + predictions_zhulong.json 聚合；合计 2809/3000，剩 191）。arm2/3/4/5 已收口（进程已退）。
+     arm0(workers14 low)：0 error，最新 14:58:04 patch=2441B wall=60.8s，持续产出非停滞，pending~59(django)，0 adaptive/0 quota-blocked。
+     arm1(workers20 medium)：0 error，最新 14:44:19 patch=4164B wall=492.9s；adaptive clean ramp→concurrency 8，1 题 no-patch(patch=0B wall=1372.4s medium 长会话超时属正常非停滞)；quota-blocked 累计 5 全带 patch rerun。
+     proxy 429 累计 960/1009/522/800/918/161 未变（mtime 12-11 20:26 / 12-12 02:36 / 12-11 20:25 / 12-11 20:26 / 04:02 / 09:33 全未动，无新增 429）。predict×2(arm0/1 PID 3816274/3820843 ppid=1，RSS 35/38MB)+gw_proxy×6 存活，无失控。
+     HEAD==origin/main。inbox 无新 harness 令（RUN365 已答 trace 清单 / RUN366 属 posttrain）。下一步等 arm0(~59)/arm1(~132) 收口 → eval_doubao_6x500 + gen_report_6way + archive_traces_by_runtag。 -->
 <!-- ✅ 2026-12-12 14:57 wake1672：例行巡检。方案A 早已落地（09:25），任务书重复下发（2026-12-12 用户令·扩并发），无需重复执行。
      done arm0/1/2/3/4/5 = 440/368/500/500/500/500（逐ID任务文件口径，合计 2808/3000，剩 192）。arm2/3/4/5 已收口（进程已退）。
      arm0(workers14 low)：0 error，最新 14:56:56 patch=1188B wall=46.5s，持续产出非停滞，pending~60(django)。
@@ -82,8 +88,8 @@ WAITING: 0
 ```
 PHASE:        Phase 8 · 10臂→6臂 重启评测（run_tag=1211_doubao6x500 · 2026-12-11 用户令）
        已完成:       停 10×500 · 新增 6x500 脚本 · run_tag 加日期前缀 · canary 复验 PASS · 放 6×500 全量 · 12-10/12-11 已交付令归档 · 扩并发(方案A)arm1=20/arm0=14/arm5=3shard · arm5 收口 500/500 · arm4 补题完成(缺 django-15732 已收口 500/500)
-          当前动作:    wake1671 14:47: 例行巡检。方案A 已落地（09:25），任务书重复下发，无需重复执行。done arm0/1/2/3/4/5=433/368/500/500/500/500（合计 2801/3000）。arm0(14) 0 429 产出活跃（最新 14:47 django-15278）；arm1(20) 0 error 产出活跃（最新 14:44 django-13568），quota-blocked 累计5(全带patch)，持续产出非停滞，不回滚。git 已同步(df9f8f9aca)。
-                           下一步:      等 arm0(~67 django)/arm1(~132 medium) 收口 → eval_doubao_6x500.sh + gen_report_6way + archive_traces_by_runtag.py 打包 trace。报告须标「分段并发」(arm0/1/5 后半段 14/20/3shard vs 前半段 8/8/1shard) + 用逐 ID 比对复核 6 臂 done 数 + 单列 arm1 的 429/quota-blocked 题 + timeout-budget 列(RUN369)。
+          当前动作:    wake1673 15:02: 例行巡检。方案A 已落地（09:25），任务书重复下发，无需重复执行。done arm0/1/2/3/4/5=441/368/500/500/500/500（合计 2809/3000，剩 191）。arm0(14) 0 error/0 adaptive 产出活跃（最新 14:58 patch=2441B）；arm1(20) 0 error 产出活跃（最新 14:44 patch=4164B），quota-blocked 累计5(全带patch)，持续产出非停滞，不回滚。git 已同步。
+                           下一步:      等 arm0(~59 django)/arm1(~132 medium) 收口 → eval_doubao_6x500.sh + gen_report_6way + archive_traces_by_runtag.py 打包 trace。报告须标「分段并发」(arm0/1/5 后半段 14/20/3shard vs 前半段 8/8/1shard) + 用逐 ID 比对复核 6 臂 done 数 + 单列 arm1 的 429/quota-blocked 题 + timeout-budget 列(RUN369)。
              阻塞:         无
         ERROR_COUNT:  0
 ```
@@ -231,4 +237,4 @@ PHASE:        Phase 8 · 10臂→6臂 重启评测（run_tag=1211_doubao6x500 ·
 
 - **用户令**：「今天如此，修改设定 10臂->6臂，重启评测」+ 6 臂新配置表。臂数 10→6：去掉 compaction 维度（basic/agentic，核验已证本数据集 0 触发无观测效应）；zhulong 从 policy×compaction×thinking=8 缩为 policy×thinking=4。
 - **新 6 臂**：arm0=zhulong/none/low · arm1=zhulong/none/medium · arm2=zhulong/policy/low · arm3=zhulong/policy/medium · arm4=cline-patched/none/medium · arm5=qiming。题集不变（Verified 500，`verified_500_ids.txt`）；模型不变 doubao-seed-2.0-pro-cloud。
-- **执行顺序**：① `launch_doubao_10x500.sh stop` 停 10×500（终值 arm0-9=164/158/179/154/357/312/334/325/310/96 ≈ 2389/5000，只读归档，🚫 不删）。② 新增 6 臂脚本：`launch/canary/eval_doubao_6x500.sh` + `gen_report_6way_doubao_pro_500.py` + `policy_config_hash_6x500.py`；`archive_traces_by_runtag.py` 改 glob 自动发现 arm（`cline_data_ablate_*_<tag>` / `qiming_*_sessions_<tag>`，兼容 10 臂/6 臂）。③ commit+push = `1e1bee33a6`（harness 前缀，HEAD==origin/main）。④ canary 6 臂每臂 1 题（a
+- **执行顺序**：① `launch_doubao_10x500.sh stop` 停 10×500（终值 arm0-9=164/158/179/154/357/312/334/325/310/96 ≈ 2389/5000，只读归档，🚫 不删）。② 新增 6 臂脚本：`launch/canary/eval_doubao_6x500.sh` + `gen_report_6way_doubao_pro_500.py` + `policy_config_hash_6x500.py`；`archive_traces_by_runtag.py` 改 glob 自动发现 arm（`cline_data_ablate_*_<tag>` / `qiming_*_sessions_<tag>`，兼容 10 臂/6 臂）。③ commit+push = `1e1bee33a6`（harness 前缀，HEAD==origin/main）。④ canary 6 臂每臂 
