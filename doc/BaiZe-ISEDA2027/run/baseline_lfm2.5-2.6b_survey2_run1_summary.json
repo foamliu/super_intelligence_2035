@@ -1,0 +1,20 @@
+{
+  "arm": "lfm2.5-2.6b_survey2",
+  "model": "LFM2.5-2.6B",
+  "model_path": "/nas_data/app.e0031982/models/LFM2.5-2.6B",
+  "served_model_name": "lfm2.5-2.6b",
+  "endpoint": "http://127.0.0.1:8097/v1",
+  "gpu": "GPU4(:8097)",
+  "parser": "lfm2",
+  "serving_engine": "vllm",
+  "run": 1,
+  "n_tasks": 158,
+  "n_pass": 0,
+  "pass_rate_pct": "N/A",
+  "pass_rate_fraction": "N/A",
+  "n_code_generated": 158,
+  "caliber": "A0_base_ragfix (has-RAG :9003 + sandbox reachable + cline harness + PreToolUse hook + -p 8 -n + 158 tasks + Pass@1 + 2500s + 1-run)",
+  "v1_v5_protocol": "V1 PASS, V2 PASS, V3 checked, V4 checked, V5 checked",
+  "extra_args": "--trust-remote-code --chat-template /nas_data/app.e0031982/models/LFM2.5-2.6B/chat_template.jinja",
+  "timestamp": "2026-12-12T14:20:51+08:00"
+}
