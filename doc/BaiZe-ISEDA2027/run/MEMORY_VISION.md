@@ -1,6 +1,10 @@
 WAITING: 0
 
-> 🚀 wake#24400 2026-12-12 17:45 · **报告 v284 更新 · P12 DPO 🔄 训练中 step 40/300 · ⚠️ 稀疏信号持续加剧（5 步中 4 步 pairs=0）**：
+> 🚀 wake#24600 2026-12-12 17:4x · **报告 v284 一致性修复 · P12 DPO 🔄 训练中 ~step 53/300（日志缓冲 step 40 已刷出）· ⚠️ 稀疏信号持续加剧（5 步中 4 步 pairs=0）**：
+> 报告 `reports/report_vision_progress_20261208_zh.html` v284 一致性修复完成：标题/副标题/卡片标题/表格中残留的 step 10/30 旧值统一更新为 step 40/300 · ~91.5s/step · ETA ~6.7h · 稀疏信号描述更新为「step 1/20/30/40 pairs=0 · 5 步中 4 步无偏好对」· 版本号 v282→v284 · 生成时间 17:18→17:45。
+> **P12 DPO**：进程 PID 1932358 活跃（R state · 98.9% CPU · elapsed 4938s ≈ 82 min · 估算 ~step 53/300 · 日志缓冲未刷出 step 50）· GPU6 32% util · 21.5GB mem · watcher PID 1566248 alive。
+> **infra**：.75+36.15 仍不可达=infra（36.15:22 timeout）· MCP :18888 OPEN。
+> **下一步**：① P12 DPO eval 完成后更新报告 + McNemar + 论文回填（如显著）；② 方案 A/F（待 .75 恢复）。**WAITING: 0**。
 > 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v284：P12 DPO step 40/300 日志已刷出（loss=0.0000 · reward=0.000 · exact=0.000 · pairs=0 · dpo_acc=0.000 · margin=0.000 · elapsed=3661s · ~91.5s/step · ETA ~6.7h ≈ 00:25）· ⚠️ **稀疏信号持续加剧**：5 个已记录步中 4 步（step 1/20/30/40）pairs=0（组内 reward 相同无偏好对生成），仅 step 10 有 pairs=2 dpo_acc=1.000 · 与 P8/P10 GRPO 类似的稀疏奖励问题在 DPO 中重现并加剧。
 > **P12 DPO**：基于 PIVOT（arXiv:2510.16333, ICLR 2026）DPO > SFT for vision VQA + VLAA-Thinker（arXiv:2504.11468）SFT 可损害后续 GRPO。DPO logistic loss on preference pairs（beta=0.1）。预注册判据：McNemar vs P7 p<0.05 AND delta>0 ⇒ P12 wins。
 > **infra**：.75+36.15 仍不可达=infra（36.15:22 + :3333 均 timeout）· MCP :18888 OPEN · GPU6 P12 训练中（32% util · 21.5GB mem）· watcher PID 1566248 alive。
