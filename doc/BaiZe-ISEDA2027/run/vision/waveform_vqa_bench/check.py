@@ -132,8 +132,8 @@ def check_one(item, pred_text):
     return False, pred, "unknown_type"
 
 
-def selftest():
-    items = load_bench()
+def selftest(bench_path=BENCH):
+    items = load_bench(bench_path)
     n_ok = 0
     for it in items:
         # render GT as a string the way a model might
@@ -148,8 +148,8 @@ def selftest():
     return n_ok == len(items)
 
 
-def score_file(pred_path, out_path=None, summary_path=None):
-    items = load_bench()
+def score_file(pred_path, out_path=None, summary_path=None, bench_path=BENCH):
+    items = load_bench(bench_path)
     by_qid = {it["qid"]: it for it in items}
     preds = {}
     with open(pred_path) as f:
@@ -204,10 +204,10 @@ def main():
     ap.add_argument("--bench", default=BENCH)
     args = ap.parse_args()
     if args.selftest:
-        sys.exit(0 if selftest() else 1)
+        sys.exit(0 if selftest(args.bench) else 1)
     if not args.predictions:
         ap.error("provide --selftest or --predictions")
-    score_file(args.predictions, args.out, args.summary)
+    score_file(args.predictions, args.out, args.summary, args.bench)
 
 
 if __name__ == "__main__":
