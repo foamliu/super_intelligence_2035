@@ -1,6 +1,10 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
+<!-- ✅ 2026-12-12 10:08 wake1624：收到「方案A」任务书（重复下发）——核实 09:25 已全部落地，无需重复执行；本轮只做例行巡检。
+     done arm0/1/2/3/4/5 = 390/315/500/500/500/500（合计 2705/3000，逐 ID __json 口径）。arm2/3/4/5 已收口。
+     arm0(workers14)：无 429，patch-produced 正常（37~1437s）；arm1(workers20)：09:55 撞的 429 已被 adaptive 自愈（并发 20→10→5），10:04~10:07 连续 patch-produced(133~499s) 已恢复，2 题 quota-blocked 留待 L377-381 rerun。
+     proxy 429 累计 960/1009/522/800/918/161 未变（arm0/1 proxy mtime 仍 12-11 20:26 / 12-12 02:36 历史）。predict×2(3816274/3820843) + gw_proxy×6 存活。无新 harness 令（inbox 仅 RUN_ID 366=posttrain 只读）。 -->
 <!-- 🔴 2026-12-12 10:03 wake1623：方案A 已全部落地，例行巡检 + 🔴 arm1 新 429（09:55 真实限流，adaptive 已自愈，不回滚）。
      done arm0/1/2/3/4/5 = 389/312/500/500/500/500（合计 2701/3000）。arm2/3/4/5 已收口。arm0=workers14 无 429（0 adaptive/0 quota-blocked，wall 37~1437s 正常）。
      🔴 arm1（workers20）09:55:33 撞真实 429/quota → boost_arm1.log 现 [adaptive] 429 -> concurrency 20->10->5，2 题 quota-blocked（wall=1800.7/1801.1s，patch 26860B/493B 已产出但标 blocked；L377-381 会 rerun ≤2 次）。降并发后 09:56~09:58 连续 3 题 patch-produced(70-97s) ⇒ 已恢复。
@@ -38,8 +42,8 @@ WAITING: 1
 ```
 PHASE:        Phase 8 · 10臂→6臂 重启评测（run_tag=1211_doubao6x500 · 2026-12-11 用户令）
      已完成:       停 10×500 · 新增 6x500 脚本 · run_tag 加日期前缀 · canary 复验 PASS · 放 6×500 全量 · 12-10/12-11 已交付令归档 · 扩并发(方案A)arm1=20/arm0=14/arm5=3shard · arm5 收口 500/500 · arm4 补题完成(缺 django-15732 已收口 500/500)
-        当前动作:    wake1623 10:03: 例行巡检。done arm0/1/2/3/4/5=389/312/500/500/500/500。🔴 arm1 09:55 撞真实 429(adaptive 自动降 20→10→5, 2 题 quota-blocked 将 rerun, 已自愈不回滚)。arm0(workers14) 无 429。proxy 429 累计 960/1009/522/800/918/161 未变(arm0/1 proxy mtime 仍为历史)。
-                     下一步:      等 arm0(~111 django)/arm1(~188 medium) 收口 → eval_doubao_6x500.sh + gen_report_6way + archive_traces_by_runtag.py 打包 trace。报告须标「分段并发」(arm0/1/5 后半段 14/20/3shard vs 前半段 8/8/1shard) + 用逐 ID 比对复核 6 臂 done 数 + 单列 arm1 的 429/quota-blocked 题。
+         当前动作:    wake1624 10:08: 收到方案A任务书(重复下发)，核实已落地无需重跑，例行巡检。done arm0/1/2/3/4/5=390/315/500/500/500/500(合计2705/3000)。arm0(workers14) 无 429；arm1(workers20) 09:55 429 已由 adaptive 自愈(并发降至5)，10:04~10:07 连续 patch-produced 已恢复。proxy 429 累计 960/1009/522/800/918/161 未变。
+                     下一步:      等 arm0(~110 django)/arm1(~185 medium) 收口 → eval_doubao_6x500.sh + gen_report_6way + archive_traces_by_runtag.py 打包 trace。报告须标「分段并发」(arm0/1/5 后半段 14/20/3shard vs 前半段 8/8/1shard) + 用逐 ID 比对复核 6 臂 done 数 + 单列 arm1 的 429/quota-blocked 题。
              阻塞:         无
         ERROR_COUNT:  0
 ```
