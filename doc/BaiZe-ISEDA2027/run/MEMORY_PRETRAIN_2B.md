@@ -1,9 +1,10 @@
-WAITING: 0 — **🟢 训练健康(iter≈469540/700k·step~7.9s·16GPU全活(.12 8×96-100%+.29 8×96-100%)·loss=1.45·0NaN·0Skip·460k L1+L2 ✅COMPLETE·报告已刷新(0TODO)·MiniCPM5-2B参照线✅·ckpt=468000(✅01:38落盘)·next ckpt=470000(ETA~05:55·~460步×7.9s≈1h)·next eval=470k·L1+L2 autoqueue存活(sleeping→470k)·ETA~2027-01-03**
+WAITING: 0 — **🟢 训练健康(iter≈469572/700k·step~7.9s·16GPU全活(.12 8×33-100%+.29 8×100%)·loss_avg20=1.4841·0NaN·0Skip·460k L1+L2 ✅COMPLETE·报告已刷新(0TODO)·MiniCPM5-2B参照线✅·ckpt=468000(✅01:38落盘)·next ckpt=470000(ETA~06:01·~428步×7.9s≈56min)·next eval=470k·L1+L2 autoqueue存活(sleeping→470k)·ETA~2027-01-03**
 
 > MiniCPM5-2B 参照 L1 Avg=66.12% / L2 Avg=58.50%（llama.cpp, limit=100）
 
-> 📋 **心跳（05:02·12-13）· ✅ 训练健康·iter≈469540/700k(TB lm loss=1.4515·step~7.9s·0NaN/0Skip)·.12 8×96-100%/75GB+.29 8×96-100%/75GB(16GPU全活)·460k L1+L2 ✅COMPLETE·L1 autoqueue(PID3110126 alive·sleeping·报告已刷新·0TODO)·L2 autoqueue(PID2611414 alive·sleeping)·ckpt=468000(✅01:38落盘)·470k ckpt ETA~05:55(~460步×7.9s≈1h)·next eval=470k·**下轮**:监控训练→等470k ckpt(~05:55)→470k L1+L2 eval
+> 📋 **心跳（05:05·12-13）· ✅ 训练健康·iter≈469572/700k(TB lm loss=1.434·loss_avg20=1.4841·grad-norm=0.081·lr=0.001·step~7.9s·0NaN/0Skip)·.12 8×33-100%/75GB+.29 8×100%/75GB(16GPU全活)·460k L1+L2 ✅COMPLETE·L1 autoqueue(PID3110126 alive·sleeping·报告已刷新·0TODO)·L2 autoqueue(PID2611414 alive·sleeping)·ckpt=468000(✅01:38落盘)·470k ckpt ETA~06:01(~428步×7.9s≈56min)·next eval=470k·**下轮**:监控训练→等470k ckpt(~06:01)→470k L1+L2 eval
 
+> 📦 05:02 心跳已归档（iter≈469540·step~7.9s·0NaN·ckpt=468000·460k L1+L2 ✅COMPLETE·autoqueue存活等470k）
 > 📦 04:47 心跳已归档（iter≈469418·step~7.9s·0NaN·ckpt=468000·460k L1+L2 ✅COMPLETE·autoqueue存活等470k）
 > 📦 04:40 心跳已归档（iter≈469400·step~7.9s·0NaN·ckpt=468000·460k L1+L2 ✅COMPLETE·autoqueue存活等470k）
 > 📦 04:00 心跳已归档（iter≈469051·step~8.0s·0NaN·ckpt=468000·460k L1+L2 ✅COMPLETE·autoqueue存活等470k）
@@ -75,4 +76,4 @@ WAITING: 0 — **🟢 训练健康(iter≈469540/700k·step~7.9s·16GPU全活(.1
 
 **当前数据口径**: TSV=`configs/blend_s2_preblend.tsv`(9src) · cursor=`cursor_offsets_350k_120shard.json` · 9src/120shard/web40/code40/math20
 
-**下一步**: 监控训练→等470k ckpt落盘(~06:00 12-13)→470k L1+L2 eval · 当前04:40
+**下一步**: 监控训练→等470k ckpt落盘(~06:01 12-13)→470k L1+L2 eval · 当前05:05
