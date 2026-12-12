@@ -1,6 +1,22 @@
 WAITING: 0
 
-> 🚀 wake#28800 2026-12-13 01:2x · **P12 DPO 全闭合 ✅ · 80.0%±0% · vs P7 NS · vs P8 p=0.001 *** · 论文回填 ✅ · clean compile ✅ · 报告 v318**：
+> 🚀 wake#29100 2026-12-13 04:3x · **报告 v319 更新 · V2 全量评测（313 题）运行中 ~30% · 正弦波 bug 修复重评完成**：
+> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v319：新增 V2 扩展评测集节（313 题 · L1 95/L2 103/L3 115 · gen_expand.py）+ 正弦波幅度渲染 bug 修复重评节 + V2 全量评测进度节。
+> **正弦波 bug 修复重评**（120 题修正口径）：baseline 7.78%→0.56%（-7.22pp）· P7 82.5%→74.44%（-8.06pp）。bug 图一致应用于所有臂，原 P0-P12 对比有效；V2 313 题用修正图独立口径。
+> **V2 全量评测**：baseline PID 2459177 GPU6:30001 · P7 PID 2459178 GPU7:30010 · run 1 ~92/313（29%）· ~100-110s/query · ETA ~07:00。
+> **分析脚本就绪**：analyze_v2_results.py（McNemar + by-level + by-skill）。
+> **infra**：.75+36.15 仍不可达=infra。
+> **下一步**：① V2 eval 完成后跑 analyze_v2_results.py；② 更新报告 v320；③ 方案 A/F（待 .75 恢复）；④ 硬骨头技能攻关。**WAITING: 0**。
+> **评测集**：bench_v2.jsonl（313 题 = 原 120 + V2 新增 200 = 313 unique，qid 无冲突）· gen_expand.py 生成 · 18 技能 · L1/L2/L3 = 95/103/115。
+> **VQA servers**：baseline GPU6:30001（PID 2441650）· P7 adapter GPU7:30010（PID 2442013）· 均 ready。
+> **eval 进程**：baseline PID 2459177 · P7 PID 2459178 · 3-run · 8 workers · 脚本 run_eval_v2.py。
+> **进度**：run 1 进行中 · ~100s/query（模型生成长 CoT）· ETA ~3h（约 07:00 完成）。
+> **目的**：① 验证 P7 天花板效应是否在 313 题上持续；② 硬骨头技能（duty_cycle/amplitude_read/protocol_ack）在更大题量上的通过率；③ 为后续 hard skill 攻关提供基线。
+> **infra**：.75+36.15 仍不可达=infra · 清理了 2 个 stale VQA 进程（PID 2425132/2332940）· GPU6-7 已清理并重新用于 V2 eval。
+> **分析脚本就绪**：analyze_v2_results.py（McNemar + by-level + by-skill 对比）。
+> **下一步**：① V2 eval 完成后跑 analyze_v2_results.py；② 更新报告 v319；③ 方案 A/F（待 .75 恢复）。**WAITING: 0**。
+
+> 📦 wake#28800（2026-12-13 01:2x · P12 DPO 全闭合 · 报告 v318）已降级至下方历史区。
 > **P12 DPO 3-run eval**：80.0%±0%（96/120 × 3 完全一致）· cheat_rate=0（train seed 5000 ≠ eval seed 42）。
 > **McNemar**（113 共同题，majority vote）：vs P7 b=5 c=8 **p=0.581 NS**（Δ=−2.65pp，预注册判据未满足）；vs P8 b=11 c=0 **p=0.001 ***（Δ=+9.73pp，DPO 显著优于缺陷 GRPO）；vs P0 NS（+2.65pp）；vs P9 p=1.0 完全一致；vs P10/P11 NS（+2.65pp）。
 > **技能级**：duty_cycle/high_time_fraction +12.5pp（25%→37.5%）· counter_hex +12.5pp（87.5%→100%）· ⚠️ amplitude_read/amplitude_pp −50pp（50%→0%）· protocol_ack −28.6pp（42.9%→14.3%）—— 与 GRPO 相同退化模式。
@@ -152,13 +168,13 @@ WAITING: 0
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | P0-P12 全闭合 ✅ · 四种 RL 方法均未超越 SFT 天花板（P7=82.5%）· wake#28800 |
+| PHASE | P0-P12 全闭合 ✅ · V2 扩展评测（313 题）进行中 · wake#29000 |
 | WAITING | 0 |
-| 已完成 | P0-P12 全闭合✅ · 论文 P0-P12 回填+clean compile✅ · P12 DPO 80.0%±0% vs P7 NS vs P8 p=0.001 ***✅ · P11 77.5% vs P10 p=1.0 完全一致(动态 clipping 零效果)✅ · P10 77.5% vs P0 p=0.0004 显著正 vs P8 p=0.022 显著正(fix 生效) vs P7 p=0.180 NS✅ · P9 80.0% vs P0 NS vs P7 NS✅ · P8 GRPO 70.83% vs P7 p=0.0026 显著负✅ · P7 82.5% 新高✅ · P6 76.67%✅ · WaveView p=0.008✅ · 方法论报告✅ · 评测集 120 题 18 技能✅ |
-| 当前动作 | P12 DPO 全闭合 ✅（80.0%±0% · vs P7 NS · vs P8 p=0.001 *** · 论文回填+clean compile ✅ · GPU6-7 已释放）· 报告 v318 |
-| 下一步 | 方案 A/F（36.15+75 待恢复）· 评测集扩至 300+ · 硬骨头技能攻关 |
+| 已完成 | P0-P12 全闭合✅ · 论文 P0-P12 回填+clean compile✅ · P12 DPO 80.0%±0% vs P7 NS vs P8 p=0.001 ***✅ · P11 77.5% vs P10 p=1.0✅ · P10 77.5% vs P0 p=0.0004✅ · P9 80.0% NS✅ · P8 GRPO 70.83% vs P7 p=0.0026✅ · P7 82.5% 新高✅ · P6 76.67%✅ · WaveView p=0.008✅ · 方法论报告✅ · 评测集 120 题 18 技能✅ · V2 扩展集 313 题✅ |
+| 当前动作 | V2 扩展评测（313 题 × 3-run）baseline+P7 并行 · GPU6:30001 baseline · GPU7:30010 P7 · ~100s/query · ETA ~07:00 |
+| 下一步 | V2 eval 完成后 analyze_v2_results.py → 更新报告 v319 · 方案 A/F（待 .75 恢复）· 硬骨头技能攻关 |
 | 阻塞 | .75+36.15 不可达=infra |
-| 更新 | **2026-12-13 (wake#28800)**：P12 DPO 全闭合 · 80.0%±0% · vs P7 NS · vs P8 p=0.001 *** · 论文回填+clean compile ✅ · 报告 v318 · GPU 释放。 |
+| 更新 | **2026-12-13 (wake#29000)**：V2 扩展评测集（313 题）baseline+P7 eval 进行中 · 清理 stale VQA 进程 · 分析脚本就绪。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。

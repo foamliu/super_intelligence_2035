@@ -54,11 +54,11 @@
 
 <h1>BaiZe Vision 线 · 进展 / 卡点 / 计划报告</h1>
 <p class="meta">
-  报告版本：v318 · 生成时间：2026-12-13 01:15<br>
+  报告版本：v319 · 生成时间：2026-12-13 04:30<br>
   目标论文：NeurIPS 2027 · <code>6_domain_rl.tex</code>（Domain Adaptation: Waveform Understanding）<br>
   基座模型：Qwen3.5-2B（1.88B）+ LoRA（r=16, ~10.9M trainable）<br>
   GPU：.17 GPU6-7（vision 线自有）· 不碰 GPU0-3（sglang）<br>
-  评测集：<code>waveform_vqa_bench/</code>（120 题 · 18 技能 · 3 层级）
+  评测集：<code>waveform_vqa_bench/</code>（120 题 → V2 扩展 313 题 · 18 技能 · 3 层级）
 </p>
 
 <div class="toc">
@@ -68,11 +68,12 @@
     <li><a href="#bench">二、评测集构建（阶段 1）</a></li>
     <li><a href="#baseline">三、基线评测（阶段 2）</a></li>
     <li><a href="#experiments">四、提升实验全景（阶段 3 · P0-P12）</a></li>
-    <li><a href="#p12">五、P12 DPO 当前状态</a></li>
-    <li><a href="#blockers">六、卡点与阻塞</a></li>
-    <li><a href="#plan">七、下一步计划</a></li>
-    <li><a href="#paper">八、论文回填状态</a></li>
-    <li><a href="#integrity">九、证据与诚信</a></li>
+    <li><a href="#p12">五、P12 DPO 最终结果</a></li>
+    <li><a href="#v2">六、V2 扩展评测集（313 题）· 进行中</a></li>
+    <li><a href="#blockers">七、卡点与阻塞</a></li>
+    <li><a href="#plan">八、下一步计划</a></li>
+    <li><a href="#paper">九、论文回填状态</a></li>
+    <li><a href="#integrity">十、证据与诚信</a></li>
   </ul>
 </div>
 
@@ -94,6 +95,10 @@
   <div class="card card-red stat">
     <div class="num red">2</div>
     <div class="label">infra 阻塞<br>.75 + 36.15 不可达</div>
+  </div>
+  <div class="card card-purple stat">
+    <div class="num" style="color:var(--purple)">313</div>
+    <div class="label">V2 扩展评测集<br>baseline + P7 并行评测运行中</div>
   </div>
 </div>
 
@@ -130,9 +135,10 @@
 </div>
 
 <div class="card card-yellow">
-  <h3>评测集扩展计划</h3>
-  <p>当前 120 题满足任务书「>=100 题」要求，后续计划扩至 300+：
+  <h3>评测集扩展（V2 · 313 题）</h3>
+  <p>原 120 题满足任务书「>=100 题」要求，V2 已扩展至 313 题：
   <ul>
+    <li><strong>V2 扩展</strong>（当前）：<code>gen_expand.py</code> 生成 193 新题 → 合计 313 unique 题。覆盖 L1 95 / L2 103 / L3 115。评测运行中。</li>
     <li><strong>方案 B</strong>（当前主方案）：Python 合成波形 -> PNG -> QA 对。已验证可行，覆盖 L1-L3。</li>
     <li><strong>方案 A/F</strong>（待 infra 恢复）：通过 .75 上 HSPICE/FineSim 跑真实 SPICE 仿真 -> 模拟波形 -> PNG。覆盖更真实的模拟信号场景。方法论比较报告已交付（<code>report_waveform_gen_methodology_comparison_zh.html</code>）。</li>
   </ul>
@@ -360,7 +366,62 @@
   </p>
 </div>
 
-<h2 id="blockers">六、卡点与阻塞</h2>
+<h2 id="v2">六、V2 扩展评测集（313 题）· 进行中</h2>
+
+<div class="card card-blue">
+  <h3>V2 评测集概览</h3>
+  <table>
+    <tr><th>项</th><th>值</th></tr>
+    <tr><td>文件</td><td><code>bench_v2.jsonl</code>（98KB）</td></tr>
+    <tr><td>题量</td><td><strong>313 题</strong>（原 120 + V2 新增 193 = 313 unique，qid 无冲突）</td></tr>
+    <tr><td>层级</td><td>L1 识别（95 题）· L2 测量（103 题）· L3 推理（115 题）</td></tr>
+    <tr><td>技能</td><td>18 个（与原评测集同技能集 + 新增三角波/脉冲波/分频器/多周期比较等变体）</td></tr>
+    <tr><td>生成器</td><td><code>gen_expand.py</code>（23KB，可复跑）</td></tr>
+    <tr><td>判分</td><td>同一 <code>check.py</code>（确定性判分，数值容差 / 字符串匹配 / 结构化断言）</td></tr>
+  </table>
+</div>
+
+<div class="card card-yellow">
+  <h3>正弦波幅度渲染 Bug 修复 + 重评</h3>
+  <p>
+    V2 扩展过程中发现：原评测集中正弦波 PNG 的幅度渲染有 bug（振幅偏移）。
+    修复后对原 120 题重评（<code>reeval_corrected.py</code>），结果：
+  </p>
+  <table>
+    <tr><th>模型</th><th>原口径（bug 图）</th><th>修正口径（corrected 图）</th><th>Delta</th></tr>
+    <tr><td>Baseline（Qwen3.5-2B 零样本）</td><td class="red">7.78% ± 1.92%</td><td class="red">0.56% ± 0.96%</td><td class="red">-7.22pp</td></tr>
+    <tr><td>P7 Targeted SFT</td><td class="green">82.50% ± 0%</td><td class="yellow">74.44% ± 1.93%</td><td class="red">-8.06pp</td></tr>
+  </table>
+  <p class="dim">
+    <strong>影响分析</strong>：修正后 baseline 几乎归零（仅 2/120 正确），说明原 baseline 的 7.78% 部分来自幅度渲染 bug 造成的"巧合正确"。
+    P7 从 82.5% 降至 74.44%，降幅 8.06pp，主要来自 amplitude_read/amplitude_pp 技能（正弦波相关）。
+    <strong>论文回填说明</strong>：原 120 题的 P0-P12 数字仍以原口径为准（bug 图一致应用于所有臂，对比有效）；
+    V2 313 题评测将使用修正后图片，作为独立口径报告。
+  </p>
+  <p class="dim">落盘：<code>reeval_p7_3run_summary.json</code> / <code>baseline_v2_3run_summary.json</code>（120 题修正口径）</p>
+</div>
+
+<div class="card card-purple">
+  <h3>V2 全量评测（313 题 × 3-run）· 运行中</h3>
+  <table>
+    <tr><th>项</th><th>Baseline（GPU6:30001）</th><th>P7（GPU7:30010）</th></tr>
+    <tr><td>进程 PID</td><td>2459177</td><td>2459178</td></tr>
+    <tr><td>脚本</td><td colspan="2"><code>run_eval_v2.py --bench bench_v2.jsonl --n-runs 3 --n-workers 8</code></td></tr>
+    <tr><td>当前进度</td><td>run 1 · ~92/313（29%）</td><td>run 1 · ~92/313（29%）</td></tr>
+    <tr><td>延迟</td><td>~100s/query</td><td>~110s/query</td></tr>
+    <tr><td>ETA</td><td colspan="2">run 1 剩余 ~46 min · 全 3 run ~2.5h（约 07:00 完成）</td></tr>
+    <tr><td>cheat_rate</td><td colspan="2">预期 0（train seed 5000 ≠ eval seed 42）</td></tr>
+  </table>
+  <p>
+    <strong>目的</strong>：① 验证 P7 天花板效应是否在 313 题上持续；② 硬骨头技能（duty_cycle / amplitude_read / protocol_ack）在更大题量上的通过率；
+    ③ 为后续 hard skill 攻关提供基线。
+  </p>
+  <p>
+    <strong>分析脚本就绪</strong>：<code>analyze_v2_results.py</code>（McNemar + by-level + by-skill 对比），V2 eval 完成后立即运行。
+  </p>
+</div>
+
+<h2 id="blockers">七、卡点与阻塞</h2>
 
 <div class="card card-red">
   <h3>Infra 阻塞 1：.75（EDA 沙盒）不可达</h3>
@@ -398,14 +459,16 @@
   </table>
 </div>
 
-<h2 id="plan">七、下一步计划</h2>
+<h2 id="plan">八、下一步计划</h2>
 
 <div class="card card-blue">
-  <h3>短期（P12 已闭合）</h3>
+  <h3>短期（V2 评测进行中）</h3>
   <ol>
-    <li><strong>P12 论文回填</strong>：在 <code>6_domain_rl.tex</code> 的 <code>tab:waveform-vqa-gpu</code> 新增 P12 行 + 叙事段。Clean compile 验证。<span class="green">✅ 已完成</span></li>
-    <li><strong>GPU 释放</strong>：P12 eval 完成后 GPU6 已释放。GPU7 此前已释放。</li>
-    <li><strong>RL 天花板总结</strong>：P8/P10/P11/P12 四种 RL 方法（GRPO 缺陷版/GRPO 修复版/VA-SPO/DPO）均未超越 P7 SFT 天花板（82.5%）。天花板效应根因分析完成。</li>
+    <li><strong>V2 全量评测完成</strong>：313 题 × 3-run baseline + P7 并行评测，ETA ~07:00。完成后运行 <code>analyze_v2_results.py</code>。</li>
+    <li><strong>V2 结果分析</strong>：McNemar + by-level + by-skill 对比，验证 P7 天花板效应在 313 题上是否持续。</li>
+    <li><strong>更新报告 + MEMORY</strong>：V2 结果入报告 v320。</li>
+    <li><strong>P12 论文回填</strong>：<code>6_domain_rl.tex</code> P12 行 + 叙事段。Clean compile 验证。<span class="green">✅ 已完成</span></li>
+    <li><strong>RL 天花板总结</strong>：P8/P10/P11/P12 四种 RL 方法均未超越 P7 SFT 天花板（82.5% 原口径 / 74.44% 修正口径）。</li>
   </ol>
 </div>
 
@@ -433,7 +496,7 @@
   </ol>
 </div>
 
-<h2 id="paper">八、论文回填状态</h2>
+<h2 id="paper">九、论文回填状态</h2>
 
 <div class="card card-green">
   <h3>当前回填状态</h3>
@@ -463,7 +526,7 @@
   </ol>
 </div>
 
-<h2 id="integrity">九、证据与诚信</h2>
+<h2 id="integrity">十、证据与诚信</h2>
 
 <div class="card card-green">
   <h3>证据三件套</h3>
@@ -493,9 +556,12 @@
   <h3>落盘文件索引</h3>
   <table>
     <tr><th>类别</th><th>路径</th></tr>
-    <tr><td>评测集</td><td><code>vision/waveform_vqa_bench/bench.jsonl</code> / <code>check.py</code> / <code>gen.py</code> / <code>assets/</code></td></tr>
+    <tr><td>评测集</td><td><code>vision/waveform_vqa_bench/bench.jsonl</code>（120 题）/ <code>bench_v2.jsonl</code>（313 题）/ <code>check.py</code> / <code>gen.py</code> / <code>gen_expand.py</code> / <code>assets/</code></td></tr>
     <tr><td>实验脚本</td><td><code>vision/waveform_vqa_bench/stage3_p{0..12}_*.py</code></td></tr>
     <tr><td>评测结果</td><td><code>vision/waveform_vqa_bench/{baseline,p[0-9]*}_*run_summary.json</code></td></tr>
+    <tr><td>V2 评测</td><td><code>vision/waveform_vqa_bench/{baseline_v2_full,p7_v2_full}_*run_summary.json</code>（运行中）</td></tr>
+    <tr><td>修正图重评</td><td><code>vision/waveform_vqa_bench/reeval_p7_3run_summary.json</code> / <code>baseline_v2_3run_summary.json</code></td></tr>
+    <tr><td>V2 分析</td><td><code>vision/waveform_vqa_bench/analyze_v2_results.py</code></td></tr>
     <tr><td>McNemar 分析</td><td><code>vision/waveform_vqa_bench/p{7..11}_mcnemar_*.json</code></td></tr>
     <tr><td>Adapter 权重</td><td><code>vision/waveform_vqa_bench/sft_p{0..12}_*_adapter/</code></td></tr>
     <tr><td>Token 选择器</td><td><code>vision/waveform_vqa_bench/token_selector_all_results.json</code></td></tr>
@@ -509,8 +575,9 @@
 
 <hr style="border:0;border-top:1px solid var(--border);margin:24px 0">
 <p class="dim" style="text-align:center">
-  BaiZe Vision 线 · 2026-12-13 · 报告 v318<br>
-  所有数字可追到落盘 JSON / log / 脚本 · cheat_rate=0 · 负结果照写 · infra 失败不计入能力结论
+  BaiZe Vision 线 · 2026-12-13 · 报告 v319<br>
+  所有数字可追到落盘 JSON / log / 脚本 · cheat_rate=0 · 负结果照写 · infra 失败不计入能力结论<br>
+  V2 扩展评测集（313 题）运行中 · 正弦波幅度渲染 bug 已修复并重评
 </p>
 
 </body>
