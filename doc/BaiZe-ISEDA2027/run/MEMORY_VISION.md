@@ -1,10 +1,10 @@
 WAITING: 0
 
-> 🚀 wake#30400 2026-12-13 06:5x · **V2 eval run 3 进行中（baseline 122/313 · P7 109/313）· 报告 v333 更新**：
-> V2 eval run 3 进展：baseline 122/313（~39%）· P7 109/313（~35%）· ETA ~07:40。
+> 🚀 wake#30600 2026-12-13 07:15 · **V2 eval run 3 进行中（baseline 196/313 ~63% · P7 176/313 ~56%）· 报告 v334 更新**：
+> V2 eval run 3 进展：baseline 196/313（~63%）· P7 176/313（~56%）· ETA ~07:55。
 > run1+run2 已完成：baseline 20.13%/20.45% · P7 67.41%/67.41%（完全一致）。
 > **P13 watcher PID 2721897** alive：V2 完成 → analyze_v2_results.py → kill VQA → P13 train+eval+McNemar 全自动。
-> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v333（run 3 进度 + PID 修正）。
+> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v334（run 3 最新进度）。
 > infra：.75+36.15 仍不可达=infra · MCP :18888 OPEN · GPU6:30001/GPU7:30010 VQA server 运行中。
 > **下一步**：watcher 自动推进 V2 分析 → P13 训练+评测 · 方案 A/F（待 .75 恢复）。**WAITING: 0**。
 
@@ -164,13 +164,13 @@ WAITING: 0
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | P0-P12 全闭合 ✅ · V2 扩展评测（313 题）进行中 · wake#29000 |
+| PHASE | P0-P12 全闭合 ✅ · V2 扩展评测（313 题）run 3 ~63% · wake#30600 |
 | WAITING | 0 |
 | 已完成 | P0-P12 全闭合✅ · 论文 P0-P12 回填+clean compile✅ · P12 DPO 80.0%±0% vs P7 NS vs P8 p=0.001 ***✅ · P11 77.5% vs P10 p=1.0✅ · P10 77.5% vs P0 p=0.0004✅ · P9 80.0% NS✅ · P8 GRPO 70.83% vs P7 p=0.0026✅ · P7 82.5% 新高✅ · P6 76.67%✅ · WaveView p=0.008✅ · 方法论报告✅ · 评测集 120 题 18 技能✅ · V2 扩展集 313 题✅ |
-| 当前动作 | V2 扩展评测（313 题 × 3-run）baseline+P7 并行 · GPU6:30001 baseline · GPU7:30010 P7 · ~100s/query · ETA ~07:00 |
-| 下一步 | V2 eval 完成后 analyze_v2_results.py → 更新报告 v319 · 方案 A/F（待 .75 恢复）· 硬骨头技能攻关 |
+| 当前动作 | V2 扩展评测（313 题 × 3-run）run 3 · baseline 196/313 ~63% · P7 176/313 ~56% · ETA ~07:55 |
+| 下一步 | V2 eval 完成后 analyze_v2_results.py → P13 balanced SFT → 更新报告 · 方案 A/F（待 .75 恢复）· 硬骨头技能攻关 |
 | 阻塞 | .75+36.15 不可达=infra |
-| 更新 | **2026-12-13 (wake#29000)**：V2 扩展评测集（313 题）baseline+P7 eval 进行中 · 清理 stale VQA 进程 · 分析脚本就绪。 |
+| 更新 | **2026-12-13 (wake#30600)**：V2 eval run 3 ~63% · 报告 v334 · P13 watcher alive。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
