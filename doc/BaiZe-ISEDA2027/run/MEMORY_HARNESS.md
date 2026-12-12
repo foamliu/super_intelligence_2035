@@ -1,6 +1,11 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
+<!-- 🔴 2026-12-12 10:03 wake1623：方案A 已全部落地，例行巡检 + 🔴 arm1 新 429（09:55 真实限流，adaptive 已自愈，不回滚）。
+     done arm0/1/2/3/4/5 = 389/312/500/500/500/500（合计 2701/3000）。arm2/3/4/5 已收口。arm0=workers14 无 429（0 adaptive/0 quota-blocked，wall 37~1437s 正常）。
+     🔴 arm1（workers20）09:55:33 撞真实 429/quota → boost_arm1.log 现 [adaptive] 429 -> concurrency 20->10->5，2 题 quota-blocked（wall=1800.7/1801.1s，patch 26860B/493B 已产出但标 blocked；L377-381 会 rerun ≤2 次）。降并发后 09:56~09:58 连续 3 题 patch-produced(70-97s) ⇒ 已恢复。
+     ⚠️ 口径修正：这 429 走 cline 子进程输出含「429/quota/forbidden」字样（run_verified_full.py L306-307 blocked/rate_limited 判定），非 gw_proxy 日志；/tmp/gw_proxy_arm1.log mtime=02:36 无新增 ⇒ 判 429 真源应看 boost log 的 [adaptive]+quota-blocked，proxy 日志只作辅助。
+     ⚠️ 决定：不回滚 —— adaptive 已把 arm1 降到 5（低于原 8），重启回 8 反而更高更易再撞；属任务书 §六预言风险（名义并发 48→69）成真但被自适应吸收。predict×2(arm0/1 PID 3816274/3820843 ppid=1) + gw_proxy×6 存活。 -->
 <!-- ⚡ 2026-12-12 09:25 扩并发完成（方案 A · 用户已批准）：
      arm1→workers 20（resume 307，pending 193）· arm0→workers 14（resume 385，pending 115）· arm5→3 shard（resume 486，pending 14）。
      新 PID（全 ppid=1）：arm5 shard0/1/2=3816074/3816075/3816076，arm0=3816274，arm1=3820843。
@@ -32,9 +37,9 @@ WAITING: 1
   执行动作：报告中把 wall>=1790 的题单列一列（标 timeout-budget），从能力结论中剥离（铁律2 infra≠能力）。下一轮是否改 2400s 由用户令决定。 -->
 ```
 PHASE:        Phase 8 · 10臂→6臂 重启评测（run_tag=1211_doubao6x500 · 2026-12-11 用户令）
-     已完成:       停 10×500 · 新增 6x500 脚本 · run_tag 加日期前缀 · canary 复验 PASS · 放 6×500 全量 · 12-10/12-11 已交付令归档 · 扩并发(方案A)arm1=20/arm0=14/arm5=3shard · arm4 补题完成(缺 django-15732 已收口 500/500)
-        当前动作:    wake1622 09:55: 方案A核查完成 + arm4 补题完成(缺 django-15732 已收口 500/500)。arm0=388(workers14)/arm1=307(workers20)。429 无 spike(960/1009/522/800/918/161 全未变)。
-                     下一步:      等 arm0(~112 django)/arm1(~193 medium) 收口 → eval_doubao_6x500.sh + gen_report_6way + archive_traces_by_runtag.py 打包 trace。报告须标「分段并发」(arm0/1/5 后半段 14/20/3shard vs 前半段 8/8/1shard) + 用逐 ID 比对复核 6 臂 done 数。
+     已完成:       停 10×500 · 新增 6x500 脚本 · run_tag 加日期前缀 · canary 复验 PASS · 放 6×500 全量 · 12-10/12-11 已交付令归档 · 扩并发(方案A)arm1=20/arm0=14/arm5=3shard · arm5 收口 500/500 · arm4 补题完成(缺 django-15732 已收口 500/500)
+        当前动作:    wake1623 10:03: 例行巡检。done arm0/1/2/3/4/5=389/312/500/500/500/500。🔴 arm1 09:55 撞真实 429(adaptive 自动降 20→10→5, 2 题 quota-blocked 将 rerun, 已自愈不回滚)。arm0(workers14) 无 429。proxy 429 累计 960/1009/522/800/918/161 未变(arm0/1 proxy mtime 仍为历史)。
+                     下一步:      等 arm0(~111 django)/arm1(~188 medium) 收口 → eval_doubao_6x500.sh + gen_report_6way + archive_traces_by_runtag.py 打包 trace。报告须标「分段并发」(arm0/1/5 后半段 14/20/3shard vs 前半段 8/8/1shard) + 用逐 ID 比对复核 6 臂 done 数 + 单列 arm1 的 429/quota-blocked 题。
              阻塞:         无
         ERROR_COUNT:  0
 ```
