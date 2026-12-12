@@ -1,5 +1,82 @@
 # OPS INBOX — 运维下发命令（外部运维编辑，中继只读）
-<!-- RUN_ID: 147 -->
+<!-- RUN_ID: 148 -->
+## RUN_ID 148 — **.75 端口探测升级：区分「端口没监听 / 防火墙挡 / 主机宕 / 路由不通」（只读）**
+
+> **用户追问**：「你的 8650-8670 端口探查能分辨是端口没监听还是被防火墙挡掉吗」。
+> **RUN_ID 147 的局限**：用 `/dev/tcp` 把 **RST（明确拒绝）** 和 **timeout（无响应）** 都记成 `closed` ⇒ **分不清** 端口没监听 / 防火墙 REJECT / 防火墙 DROP / 主机宕 / 路由不通。
+> **本块用四件武器分开它们**：`nc`（refused vs timeout）、`nmap`（open/closed/filtered 三态）、`traceroute`（断在哪一跳）、**同网段对照组**（证明 36.15 到该网段路由是否正常）。
+> **只读**：🚫 不 kill / 不重启 / 不 resume r44。
+
+```bash
+set -u
+IP=10.129.32.75
+echo "=== RUN_ID 148 | distinguish closed vs filtered vs down | $(date '+%F %T') | host=$(hostname) ==="
+
+echo ""
+echo "== 0. 工具可用性自检（缺工具不影响结论，但要标出来）=="
+for t in nc nmap traceroute ping curl timeout; do
+  command -v "$t" >/dev/null 2>&1 && echo "  $t: OK" || echo "  $t: MISSING"
+done
+
+echo ""
+echo "== A. nc：区分 refused（RST=端口没监听/REJECT）vs timed out（DROP/宕机）=="
+for p in 22 8670 8669; do
+  echo "--- port $p ---"
+  timeout 8 nc -zv -w 4 "$IP" "$p" 2>&1 | sed 's/^/    /'
+  echo "    (rc=$?)"
+done
+
+echo ""
+echo "== B. nmap 三态分类（-Pn 跳过主机发现，强制扫端口）=="
+if command -v nmap >/dev/null 2>&1; then
+  timeout 180 nmap -Pn -p 8650-8670 --host-timeout 120s -T4 "$IP" 2>&1 | tail -40
+else
+  echo "  nmap MISSING → 跳过（A 段 nc 已能给 refused/timeout 区分）"
+fi
+
+echo ""
+echo "== C. traceroute：看断在第几跳（判「到了主机」还是「路由不通」）=="
+if command -v traceroute >/dev/null 2>&1; then
+  timeout 90 traceroute -n -w 2 -m 10 -q 1 "$IP" 2>&1
+else
+  echo "  traceroute MISSING → 试 tracepath / mtr"
+  command -v tracepath >/dev/null 2>&1 && timeout 90 tracepath -n "$IP" 2>&1 | head -20
+  command -v mtr >/dev/null 2>&1 && timeout 90 mtr -n -c 3 -r "$IP" 2>&1 | head -20
+fi
+
+echo ""
+echo "== D. 网段对照组（关键！证 36.15 → 10.129.x 路由是否通）=="
+echo "  -- D1: 本机网关与路由 --"
+ip route 2>/dev/null | head -5
+echo "  -- D2: 同网段已知主机（如运维提供的对照 IP，可在此追加）--"
+echo "  -- D3: 该网段的常见网关探测（.1 / .254）--"
+for gw in 10.129.32.1 10.129.32.254 10.129.0.1; do
+  timeout 3 ping -c 1 -W 1 "$gw" >/dev/null 2>&1 \
+    && echo "    $gw ping OK" \
+    || echo "    $gw ping FAIL"
+done
+
+echo ""
+echo "== E. ping 分层判断（ICMP 是否被单独封）=="
+echo "  -- E1: 标准 ping --"
+timeout 10 ping -c 3 -W 2 "$IP" 2>&1 | tail -3
+echo "  -- E2: 大包 ping（判 MTU/链路）--"
+timeout 10 ping -c 2 -s 1400 -W 2 "$IP" 2>&1 | tail -3
+
+echo ""
+echo "== F. 结论判定表（照此下结论，🚫 不许含糊）=="
+echo "  nc: Connection refused / RST        ⇒ 主机活着，端口确实没监听（或防火墙 REJECT）"
+echo "  nc: timed out + ping 通             ⇒ 防火墙 DROP（主机活着，端口被静默丢弃）"
+echo "  nc: timed out + ping 不通 + traceroute 中断在中途 ⇒ 路由/网络不通（与 .75 自身无关）"
+echo "  nc: timed out + ping 不通 + traceroute 到达末跳 ⇒ 主机宕机或整机防火墙"
+echo "  nmap: filtered                     ⇒ 被过滤（防火墙/不可达）；closed ⇒ RST 明确拒绝"
+
+echo "=== DONE 148 | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+
 ## RUN_ID 147 — **扫描 .75 的 8650–8670 共 21 端口（只读 · 用户令 2026-12-12）**
 
 > **用户原话**：「安排 zhulong 扫描一下 .75 服务器 8650-8670 这21个端口」+「你可以试试用 36.15 机器上的 ops 中继探查 .75 的 8650-8670 端口」。
