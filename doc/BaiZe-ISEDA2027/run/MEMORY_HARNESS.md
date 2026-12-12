@@ -1,6 +1,11 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
+<!-- ✅ 2026-12-12 15:49 wake1682：例行巡检(无新令)。方案A 已落地(09:25)，无需重复执行。
+     done arm0/1/2/3/4/5 = 444/374/501/501/501/500（预测文件口径，合计 2821/3000，剩 179，与 wake1681 同，尾部串行慢）。
+     arm0(workers14 low) 在途 bun PID 418993(django-15554 etime~21min)、arm1(workers20 medium) 在途 bun PID 444940(django-13794 etime~20.5min)，均 django 同 repo 单题长墙钟（repo 锁串行），非停滞。
+     proxy 429 累计 960/1009/522/800/918/161 未变（mtime 12-11 20:26/12-12 02:36/04:02/09:33 全未动）。predict×2(3816274/3820843 ppid=1)+gw_proxy×6 存活，CPU/内存无失控。
+     HEAD==origin/main。inbox 顶部 RUN366(posttrain/.17) 非本线。下一步等 arm0(~56)/arm1(~126) 收口 → eval+gen_report_6way+archive_traces。 -->
 <!-- ✅ 2026-12-12 15:46 wake1681：例行巡检(无新令)。任务书顶部「扩并发用户令·方案A」重复下发，方案A 早已落地(09:25)，已核实无需重复执行——arm0 PID 3816274 已带 --workers 14、arm1 PID 3820843 已带 --workers 20、arm5/arm2/3/4 全收口(500/501/501/501)，故只巡检不回滚。
      done arm0/1/2/3/4/5 = 444/374/501/501/501/500（预测文件口径，合计 2821/3000，剩 179）。arm0 最新 patch 15:28:46(django-15525)、arm1 最新 15:29:10(django-13786)；各 1 worker 在途(django-15554 etime~17min / django-13794 etime~16min)，均 django 尾部单题长墙钟（repo 锁串行，非停滞）。
      proxy 429 累计 960/1009/522/800/918/161 未变（log mtime 12-11 20:26/12-12 02:36/04:02/09:33 全未动，无新增 spike）。predict×2(arm0/1 PID 3816274/3820843 ppid=1 RSS~35/40MB CPU~0%)+gw_proxy×6 存活，无失控（CPU/内存自检通过）。
