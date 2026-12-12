@@ -1,6 +1,10 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
+<!-- ✅ 2026-12-12 11:13 wake1633：例行巡检。方案A 已落地（09:25），任务书重复下发（11:12 第 N 次），无需重复执行。
+     done arm0/1/2/3/4/5 = 397/328/500/500/500/500（逐 ID __json 口径，合计 2725/3000；arm2/3/4=500、arm5=500 qiming 收口，arm5 目录 501 文件含 1 个 merged predictions_qiming.json）。
+     arm0(workers14) 在途 django-14349(~8m)；arm1(workers20) 在途 django-12858(~14m)+sympy-23534(~9m)。predict×2 ppid=1(3816274/3820843) 存活，run_single×3 子进程正常产出。
+     0 status:error / 0 .error（六臂逐 ID 核对）。429 累计 960/1009/522/800/918/161 未变（proxy mtime 12-11 20:26 / 12-12 02:36 / 12-12 09:33 全历史，无新 429）。CPU≤0.0%/proc、RSS 20-25MB 无失控，load 23.9(224核~11%)。inbox 无新 harness 令（仅 RUN_ID 366=posttrain 只读已 DONE）。 -->
 <!-- ✅ 2026-12-12 11:09 wake1632：例行巡检。方案A 已落地（09:25），任务书重复下发，无需重复执行。
      done arm0/1/2/3/4/5 = 397/328/500/500/500/500（逐 ID __json 口径，合计 2725/3000；arm2/3/4=500、arm5=500 qiming 收口，arm5 目录 501 文件含 1 个 merged predictions_qiming.json）。
      arm0(workers14) 在途 django-14349(~3.5m)；arm1(workers20) 在途 django-12858(~10m)+sympy-23534(~5m)。predict×2 ppid=1(3816274/3820843) 存活，run_single×3 子进程正常产出。
