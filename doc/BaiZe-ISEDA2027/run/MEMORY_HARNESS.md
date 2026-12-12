@@ -1,6 +1,12 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
+<!-- ✅ 2026-12-12 13:00 wake1650：例行巡检。方案A 已落地（09:25），任务书重复下发，无需重复执行。
+     done arm0/1/2/3/4/5 = 422/347/500/500/500/500（逐 ID 任务文件口径，合计 2769/3000，剩 231）。arm2/3/4/5 已收口。
+     arm0(workers14 low)：最新 patch-produced 12:57:xx django-15022，0 adaptive/0 quota-blocked，pending ~78(django)。
+     arm1(workers20 medium)：最新 12:45:54 patch=2500B wall=420s；quota-blocked 累计 5（全带 patch，L377-381 会 rerun）；[adaptive] 11 次已自吸收，concurrency≈3 持续产出非停滞，不回滚。
+     proxy 429 累计 960/1009/522/800/918/161 未变（arm0 mtime 12-11 20:26 / arm1 12-12 02:36 无新增）。0 .error / 0 traceback。
+     predict×2(arm0/1 PID 3816274/3820843 ppid=1) 存活，CPU 0%/RSS 33/37MB 无失控。inbox 无新 harness 令（RUN366 非本线只读）。下一步等 arm0(~78)/arm1(~153) 收口 → eval_doubao_6x500 + gen_report_6way + archive_traces。 -->
 <!-- ✅ 2026-12-12 12:56 wake1649：例行巡检。方案A 已落地（09:25），任务书重复下发，无需重复执行。
      done arm0/1/2/3/4/5 = 421/347/500/500/500/500（逐 ID 任务文件口径，合计 2768/3000，剩 232）。arm2/3/4/5 已收口。
      arm0(workers14 low)：最新 patch-produced 12:43:38(3828B/462s)，0 adaptive/0 quota-blocked，pending ~79(django)。
@@ -25,12 +31,7 @@ WAITING: 0
      arm1(workers20 medium)：346 done；12:01/12:03 撞 429 → adaptive 7→3→2 自吸收；5 quota-blocked(全带 patch，L377-381 会 rerun)；现 concurrency≈3 仍持续产出(12:38:53 patch=4190B wall=1800.6s)，非停滞，不回滚(wake1623 已定：重启回 8 更易再撞)。
      proxy 429 累计 960/1009/522/800/918/161 未变（arm0 mtime 12-11 20:26 / arm1 12-12 02:36 无新增）。0 .error / 0 traceback。
      predict×2(PID 3816274/3820843 ppid=1) 存活，CPU 0%/RSS 33/37MB 无失控。inbox 无新 harness 令（RUN367 已答）。下一步等 arm0(~80)/arm1(~154) 收口 → eval + 报告。 -->
-<!-- ✅ 2026-12-12 12:38 wake1645：例行巡检。方案A 已落地（09:25），任务书重复下发，无需重复执行。
-     done arm0/1/2/3/4/5 = 420/344/500/500/500/500（逐 ID 任务文件口径，合计 2764/3000，剩 236）。
-     arm0(workers14 low)：12:35:52 新题 patch=398B wall=28.7s，活跃正常，0 adaptive/0 quota-blocked，pending ~80(django)。
-     arm1(workers20 medium)：12:35:44 新题 patch=889B wall=49.4s；12:01/12:03 撞 429 → adaptive 7→3→2 自吸收后照常产出，现 concurrency≈3，非停滞，不回滚。
-     proxy 429 累计 960/1009/522/800/918/161 未变（arm0 mtime 12-11 20:26 / arm1 12-12 02:36 无新增）。0 .error。
-     predict×2(PID 3816274/3820843 ppid=1) 存活，CPU 0%/RSS 33/37MB 无失控。下一步等 arm0(~80)/arm1(~156) 收口 → eval_doubao_6x500 + gen_report_6way + archive_traces_by_runtag。 -->
+<!-- 📦 wake1645 心跳原文 → daily-memories-harness/2026-12-12.md -->
 <!-- 📦 wake1644 心跳原文（12:29，done 412/341，方案A 落地后确认健康）→ daily-memories-harness/2026-12-12.md -->
 <!-- 📦 wake1641~1643 例行巡检心跳原文（3 条，方案A 落地后确认健康）→ daily-memories-harness/2026-12-12.md -->
 <!-- 📦 wake1640 心跳原文 → daily-memories-harness/2026-12-12.md（方案A 已落地，任务书重复下发，无新令）-->
