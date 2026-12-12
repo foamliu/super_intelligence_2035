@@ -1,6 +1,10 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
+<!-- ✅ 2026-12-12 19:34 wake1723：例行巡检(无新令)。任务书顶部「扩并发用户令·方案A」继续重复下发，**再次核实无需重复执行**（09:25 已落地）。⚡ **arm0 已收口 500/500**，predict PID 3816274 已干净退出（末题 django-9296 19:32:22 落盘）；仅剩 arm1 predict PID 3820843（workers=20 medium）存活。
+     done(zhulong__*.json 任务口径) arm0/1 = 500/399，arm2/3=500(zhulong-policy__*)、arm4=500(cline-patched__*)、arm5=500(qiming__*，predictions_ablate_arm5_* 目录)，剩 = arm0 0 + arm1 101（逐 ID 比对全部 django 同 repo 锁串行化尾部）。合计 2899/3000。
+     arm1(20 medium) 当前 django-14373(cline 活跃 ~8min) 1 个活跃 cline 子进程(3%CPU 正常)。arm0 较上轮 +3(497→500)收口、arm1 持平 399。
+     proxy 429 累计 960/1009/522/800/918/161 未变（无新增 429 行；mtime 全未动：arm0=19:02 ConnectionResetError 非 429）。ERROR=0(status:error=0、_returncode!=0=0、_timeout=0)。quota_blocked arm0=11(全已产出 patch)、arm1=15(14 已产出 + 1 无 patch=psf__requests-6028，报告阶段单列；较上轮 +1=django-14349 已产出 patch)。predict×1(3820843 ppid=1 CPU0% RSS40MB)+gw_proxy×6 存活无失控。inbox 顶部仍为 RUN366(posttrain/.17)非本线新令；RUN369 留待报告阶段。下一步等 arm1(~101) 收口→eval_doubao_6x500+gen_report_6way+archive_traces_by_runtag（报告须标「分段并发」+ 单列 quota-blocked + timeout-budget 列）。
 <!-- ✅ 2026-12-12 19:28 wake1722：例行巡检(无新令)。任务书顶部「扩并发用户令·方案A」继续重复下发，**再次核实无需重复执行**（09:25 已落地，PID 未变 3816274/3820843 ppid=1 etime~10h03m，均存活持续产出）。
      done(zhulong__*.json 任务口径) arm0/1 = 497/399，arm2/3=500(zhulong-policy__*)、arm4=500(cline-patched__*)、arm5=500(qiming__*，predictions_ablate_arm5_* 目录)，剩 = arm0 3 + arm1 101（逐 ID 比对全部 django 同 repo 锁串行化尾部）。合计 2896/3000。
      arm0(14 low) 最新 19:24:28(django-17029 patch 落盘)，当前 django-17084(cline 活跃 2.3%CPU)；arm1(20 medium) 当前 django-14373(cline 活跃 3.9%CPU)。各 1 个活跃 cline 子进程(正常)。arm0 较上轮 +1(496→497)、arm1 持平 399。
