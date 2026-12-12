@@ -54,7 +54,7 @@
 
 <h1>BaiZe Vision 线 · 进展 / 卡点 / 计划报告</h1>
 <p class="meta">
-  报告版本：v302 · 生成时间：2026-12-12 21:25<br>
+  报告版本：v303 · 生成时间：2026-12-12 21:32<br>
   目标论文：NeurIPS 2027 · <code>6_domain_rl.tex</code>（Domain Adaptation: Waveform Understanding）<br>
   基座模型：Qwen3.5-2B（1.88B）+ LoRA（r=16, ~10.9M trainable）<br>
   GPU：.17 GPU6-7（vision 线自有）· 不碰 GPU0-3（sglang）<br>
@@ -85,7 +85,7 @@
   </div>
   <div class="card card-blue stat">
     <div class="num" style="color:var(--accent)">12/13</div>
-    <div class="label">实验轮次闭合（P0-P11）<br>P12 DPO 训练中 step 190/300</div>
+    <div class="label">实验轮次闭合（P0-P11）<br>P12 DPO 训练中 step ~205/300（日志缓冲至 190）</div>
   </div>
   <div class="card card-yellow stat">
     <div class="num yellow">0%</div>
@@ -186,7 +186,7 @@
     <tr><td>P9</td><td>Rescue SFT（第二轮）</td><td>80.00%</td><td>+8.06pp</td><td>-2.50pp</td><td>vs P0 NS / vs P7 NS</td><td><span class="badge badge-yellow">NS</span></td></tr>
     <tr><td>P10</td><td>GRPO（修复版）</td><td>77.50%</td><td>+5.56pp</td><td>-5.00pp</td><td>vs P0 p=3.6e-4 / vs P7 p=0.180 NS</td><td><span class="badge badge-yellow">修复有效但未超 SFT</span></td></tr>
     <tr><td>P11</td><td>VA-SPO 动态 clipping</td><td>77.50%</td><td>+5.56pp</td><td>-5.00pp</td><td>vs P10 p=1.0</td><td><span class="badge badge-yellow">零效果</span></td></tr>
-    <tr><td><strong>P12</strong></td><td>DPO</td><td colspan="2" class="dim">训练中 step 190/300</td><td>-</td><td>-</td><td><span class="badge badge-blue">进行中</span></td></tr>
+    <tr><td><strong>P12</strong></td><td>DPO</td><td colspan="2" class="dim">训练中 step ~205/300</td><td>-</td><td>-</td><td><span class="badge badge-blue">进行中</span></td></tr>
   </table>
 </div>
 
@@ -281,9 +281,9 @@
 </div>
 
 <div class="card card-yellow">
-  <h3>训练进度（截至 2026-12-12 21:25）</h3>
-  <div class="progress-bar"><div style="width:63%;background:var(--accent)"></div></div>
-  <p>step 190/300 · ~90.4s/step · elapsed ~4.8h（17172s）· ETA ~2.8h（约 00:12）· PID 1932358 活跃 · GPU6 32% util · 21.5GB mem</p>
+  <h3>训练进度（截至 2026-12-12 21:32）</h3>
+  <div class="progress-bar"><div style="width:68%;background:var(--accent)"></div></div>
+  <p>step ~205/300（日志缓冲至 step 190，进程已运行 ~5h10m / 18603s · PID 1932358 活跃 · GPU6 33% util · 21.5GB mem）· ~90.4s/step · ETA ~1.4h（约 23:00）</p>
 
   <h3>训练日志摘要</h3>
   <table>
@@ -299,6 +299,7 @@
     <span class="badge badge-red">稀疏信号</span>
     20 步中仅 2 步（step 10/50）产生有效 preference pairs，其余 18 步 pairs=0、loss=0、无梯度。
     step 190 最新日志：loss=0.0000 reward=0.500 pairs=0 —— 稀疏信号持续。
+    日志缓冲至 step 190（进程已运行 ~18603s ≈ step ~205），后续 step 待 flush。
     DPO 天花板效应与 GRPO 一致 —— SFT 已捕获大部分可学信号，偏好对难以提供额外增益。
   </p>
 
@@ -458,7 +459,7 @@
 
 <hr style="border:0;border-top:1px solid var(--border);margin:24px 0">
 <p class="dim" style="text-align:center">
-  BaiZe Vision 线 · 2026-12-12 · 报告 v302<br>
+  BaiZe Vision 线 · 2026-12-12 · 报告 v303<br>
   所有数字可追到落盘 JSON / log / 脚本 · cheat_rate=0 · 负结果照写 · infra 失败不计入能力结论
 </p>
 
