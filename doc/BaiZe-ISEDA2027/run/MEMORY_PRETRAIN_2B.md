@@ -1,8 +1,8 @@
-WAITING: 0 — **🟢 训练健康(iter=461338·loss avg20=1.519·grad-norm avg20=0.150·lr=0.001·loss-scale=1.0·step~8.0s·0NaN·16GPU 96-100%)·**460k L1 ✅COMPLETE Avg=60.0%(↑新高!)·**460k L2 RUNNING(GSM8K✅7.0%·MATH 62/100 RUNNING acc=0/62·~40s/prob·ETA~12:55 MATH完·后续humaneval/mbpp/bbh/mmlu·全6集ETA~14:30完)·ckpt=460000(✅08:04)·next=462k(ETA~13:00·662步×8s≈1.5h)·next eval=470k·L1+L2 autoqueue存活·报告自动刷新(含460k L1+MiniCPM5-2B参照线)·ETA~2027-01-03**
+WAITING: 0 — **🟢 训练健康(iter=461401·loss avg20=1.504·grad-norm avg20=0.091·lr=0.001·loss-scale=1.0·step~8s·0NaN·0Skip·16GPU 100%)·**460k L1 ✅COMPLETE Avg=60.0%·**460k L2 RUNNING(GSM8K✅7.0%·MATH 75/100 RUNNING acc=1/75=1.3%·~17min剩余·后续humaneval/mbpp/bbh/mmlu)·ckpt=460000(✅08:04)·next=462k(ETA~12:30·599步×8s)·next eval=470k·L1+L2 autoqueue存活·报告自动刷新(含460k L1+MiniCPM5-2B参照线)·ETA~2027-01-03**
 
 > MiniCPM5-2B 参照 L1 Avg=66.12% / L2 Avg=58.50%（llama.cpp, limit=100）
 
-> 📋 **心跳（12:15·12-12）· ✅ 训练健康·iter=461338/700k(TB step=461338·lm loss avg20=1.519·grad-norm avg20=0.150·lr=0.001·loss-scale=1.0·step~8.0s·0NaN·0Skip·batch-size=256)·.12 8×96-100%/75GB(16GPU全活)·**460k L1 ✅COMPLETE**: Avg=60.0%(↑新高!) · L2 autoqueue(PID2611414 alive·460k GSM8K✅7.0%·MATH 62/100 RUNNING acc=0/62 ~40s/prob·ETA~12:55 MATH完·后续humaneval/mbpp/bbh/mmlu·全6集ETA~14:30)·L1 autoqueue(PID3110126 alive·done 460k·sleeping→470k)·报告已刷新(含460k L1+MiniCPM5-2B参照线·14KB)·ckpt=460000(✅08:04)·next ckpt=462000(ETA~13:00·662步×8s≈1.5h)·next eval=470k·eval未拖训练·**下轮**:监控训练→等460k L2 MATH完成(~12:55)→后续4集→报告自动含460k L2
+> 📋 **心跳（11:06·12-12）· ✅ 训练健康·iter=461401/700k(TB step=461401·lm loss=1.468/avg20=1.504·grad-norm=0.087/avg20=0.091·lr=0.001·loss-scale=1.0·step~8s·0NaN·0Skip·batch-size=256)·.12 8×100%/75GB(16GPU全活)·**460k L1 ✅COMPLETE**: Avg=60.0% · L2 autoqueue(PID2611414 alive·460k GSM8K✅7.0%·MATH 75/100 RUNNING acc=1/75·~17min MATH完·后续humaneval/mbpp/bbh/mmlu·全6集ETA~14:00)·L1 autoqueue(PID3110126 alive·done 460k·sleeping→470k)·报告已刷新(含460k L1+MiniCPM5-2B参照线·14KB)·ckpt=460000(✅08:04)·next ckpt=462000(ETA~12:30·599步×8s≈80min)·next eval=470k·eval未拖训练·**下轮**:监控训练→等460k L2 MATH完成(~11:25)→后续4集→报告自动含460k L2
 
 > 📦 12:05 心跳已归档（iter~461286·460k L2 MATH 52/100 RUNNING）
 
