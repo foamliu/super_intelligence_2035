@@ -115,7 +115,7 @@ for label in "${MODELS[@]}"; do
   jsonl_basename=$(basename "$jsonl")
   log "[$label] Running eval with --generations $jsonl_basename ..."
   cd "$EDA_BASE"
-  timeout 600 env PYTHON="$VENV_PY" "$VENV_PY" scripts/run_eval.py \
+  timeout 1800 env PYTHON="$VENV_PY" "$VENV_PY" scripts/run_eval.py \
     --generations "$jsonl_basename" \
     --benchmark "$BENCHMARK" \
     > "$run_out/eval_reeval.log" 2>&1
