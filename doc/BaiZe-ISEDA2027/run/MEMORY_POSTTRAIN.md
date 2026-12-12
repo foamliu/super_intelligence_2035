@@ -5,20 +5,19 @@
 
 WAITING: 0
 
-> 🟡 **wake1596（2026-12-12 21:15 · .75 PING BACK BUT SANDBOX SERVICES DOWN · #9 codegen 95/158 .py · V1-V4 PASS）**：
-> - **🔴 SANDBOX .75 PARTIAL**: ping BACK (0.3ms from .17, 0.1ms from 36.15) but SSH port 22 OPEN yet key auth fails for app.e0031982. **nmap from 36.15: all sandbox ports (8652/8653/8664/8665/8668/8669) CLOSED** — services crashed, host itself up. 36.15 proxies on localhost:8652/8668 accept TCP but hang (forwarding to .75 dead ports). **Needs ops with .75 SSH access to restart sandbox services.**
-> - **infra**：RAG :9003 UP(4049 api_desc + 5035 skill_desc) / MCP :18888 LISTEN(SSE) / vLLM :8097 UP(qwen4-35b-a3b,GPU4 40859MB,100% util) / SSH tunnel .17→36.15(:3333) ALIVE / **.75 sandbox services DOWN (ports closed)**
-> - **GPU**：GPU0-3=root SGLang(Qwen3.8-27B TP4 ~44GB/卡) / GPU4=vLLM qwen4-35b-a3b(40859MB,100% util,codegen) / GPU5 空 / GPU6=vision(21558MB) / GPU7 空
-> - **#9 qwen4-35b-a3b** 🔄 CODEGEN RUNNING: batch dir `2026_1212_182730`, PID 2031616 (8 workers), restart script PID 2029679. **95/158 .py generated** (up from 93 at wake1595). Latest .py at 21:15. Rate ~0.25/min → ETA ~4h (~01:15). Restart script auto: finish codegen → eval (expected infra_fail) → summary → cleanup vLLM.
-> - **V1-V4 re-verified (all PASS)**: V1 curl :8097→qwen4-35b-a3b✅ / V2 worker providers.json→model=qwen4-35b-a3b baseUrl=http://127.0.0.1:8097/v1✅ / V3 VRAM=40859MB✅ / V4 session JSON→model=qwen4-35b-a3b provider=openai-compatible✅
-> - **reeval script**: `baize_posttrain_survey2_reeval.sh` ready — 7 models, checks sandbox before proceeding. **Still blocked by .75 sandbox services down.**
-> - **survey2 #1-8**: ALL infra_fail. Codegen: minicpm5-2b=158.py / gemma-4-e2b=121.py / lfm2.5-2.6b=87.py / lfm2.5-8b-a1b=73.py / minicpm5-1b=6py / llama-3.2-3b=0py / nemotron=skip(rc143) / granite=skip(rc143).
-> - **All 12-09 + 12-11 order models DOWNLOADED** ✅ / **12-09 order 7 models all complete ✅** / **GLM-5.2 done 74.05% ✅** / survey1 17 models HTML report ✅
+> 🟡 **wake1597（2026-12-12 21:29 · 用户修隧道后 .75 run_code 仍超时 · #9 codegen 98/158）**：
+> - **用户修隧道后复测**：隧道 :3333 SSH→36.15 OK(hostname hfeg0tedaap02) ✅ / TCP ports 3333/8664/8653/8669/8668/18888/9003/8097 ALL OPEN ✅ / **但 .75 `/v1/run_code` 仍 60s 超时无响应**（health 返回 OK 但 code exec 挂死）/ **.75 SSH port 22 仍 timeout**（无法登录重启服务）
+> - **结论**：隧道层面已通（端口转发正常），但 .75 上的 code execution 服务本身挂死（health proxy 响应但实际执行超时）。**需要能直接登录 .75 的人重启 sandbox 服务**。
+> - **infra**：RAG :9003 UP / MCP :18888 UP / vLLM :8097 UP(qwen4-35b-a3b) / tunnel :3333 UP / **.75 run_code BROKEN (60s timeout)**
+> - **GPU**：GPU0-3=root SGLang / GPU4=vLLM qwen4-35b-a3b(40859MB,100%) / GPU5 空 / GPU6=vision(21558MB) / GPU7 空
+> - **#9 qwen4-35b-a3b** 🔄 CODEGEN RUNNING: 98/158 .py, PID 2031616(8 workers), restart script PID 2029679. Latest .py at 21:23. Rate ~0.3/min → ETA ~3h (~00:30). Restart script auto: codegen→eval(infra_fail expected)→summary→cleanup vLLM.
+> - **reeval script** `baize_posttrain_survey2_reeval.sh` ready — checks sandbox run_code before proceeding. **Blocked by .75 code exec broken.**
+> - **survey2 #1-8**: ALL infra_fail. **All 12-09 + 12-11 models DOWNLOADED** ✅ / **12-09 order complete ✅** / **GLM-5.2=74.05% ✅** / survey1 17 models HTML report ✅
 > - **pretrain**：iter~466k/700k, ETA≈2027-01-04
-> - **loop**：posttrain loop PID 495769 running
-> - **git**：origin/main at 7092c700e6; shared WT has UU on MEMORY_PRETRAIN_2B.md (resolved theirs); other-line files dirty; will use worktree for commit
+> - **loop**：posttrain loop PID 495769 running; ops relay PID 2919422 running
+> - **git**：origin/main fetched to a7065c1d52; shared WT has autostash conflict (stash@{0}); will use worktree for commit
 >
-> 📦 **wake1595（2026-12-12 21:00 · .75 HOST COMPLETELY DOWN · #9 codegen 93/158 · superseded）**→ ping 100% loss, SSH timeout, all ports dead.
+> 📦 **wake1596（2026-12-12 21:15 · .75 PING BACK BUT SANDBOX SERVICES DOWN · #9 codegen 95/158 · superseded）**→ ping BACK but SSH key auth fails; nmap from 36.15 all sandbox ports CLOSED.
 > 📦 **wake1593（2026-12-12 20:35 · .75 CODE EXEC BROKEN · #9 88/158 · superseded）**→ Same .75 issue, V1-V4 PASS.
 > 📦 **wake1592（2026-12-12 20:15 · .75 HOST BACK but CODE EXEC STILL BROKEN · #9 71/158 · superseded）**→ .75 ping OK, health OK, code exec proxy_timeout.
 > 📦 **wake1590（2026-12-12 19:37 · .75 SSH BACK but CODE EXEC BROKEN · #9 51/158 · superseded）**→ V1-V4 PASS, .75 SSH up but code exec 504.
@@ -105,10 +104,10 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake1594。**🟡 .75 CODE EXEC STILL BROKEN (all 6 ports: health OK but /v1/run_code timeout; SSH to .75 blocked from .17 AND 36.15) · survey2 #9 qwen4-35b-a3b codegen RUNNING (91/158 .py, V1-V4 all PASS, ETA ~22:38) · survey2 #1-8 ALL infra_fail · reeval script ready but blocked**。**完整 survey1 结果**：GLM-5.2(cloud)=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(infra) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain step≈465k/700k ETA≈2027-01-04。
+- PHASE: posttrain-wake1597。**🟡 用户修隧道后端口全通但 .75 run_code 仍 60s 超时（需登录 .75 重启服务）· survey2 #9 qwen4-35b-a3b codegen RUNNING (98/158 .py, V1-V4 PASS, ETA ~00:30) · survey2 #1-8 ALL infra_fail · reeval script ready but blocked**。**完整 survey1 结果**：GLM-5.2(cloud)=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(infra) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain step≈466k/700k ETA≈2027-01-04。
   - 已完成: P0-P3预备✅;R1-R211✅;A0 5-run✅;A1 5-run✅;**survey1 17模型全部闭合✅**;GLM-5.2 4-run✅;**HTML 报告更新至 17 模型最终版✅**;survey2 #1-8 codegen done (all infra-affected); survey2 #1-8 summaries audited & corrected.
-  - **进行中**: survey2 #9 qwen4-35b-a3b — vLLM :8097 GPU4, V1-V4 ALL PASS, codegen running since 18:27 (8 workers, 91/158 .py, batch `2026_1212_182730`). ETA ~22:38. Restart script PID 2029679 handles codegen→eval(infra_fail expected)→summary→cleanup.
-  - 下一步: **#9 codegen completes(~1h45m)→eval(.75 broken⇒infra_fail)→summary by restart script; when .75 code exec recovers, run `bash baize_posttrain_survey2_reeval.sh` (7 models); 主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-04**。
+  - **进行中**: survey2 #9 qwen4-35b-a3b — vLLM :8097 GPU4, V1-V4 ALL PASS, codegen running since 18:27 (8 workers, 98/158 .py, batch `2026_1212_182730`). ETA ~00:30. Restart script PID 2029679 handles codegen→eval(infra_fail expected)→summary→cleanup.
+  - 下一步: **#9 codegen completes(~3h)→eval(.75 broken⇒infra_fail)→summary by restart script; when .75 code exec recovers, run `bash baize_posttrain_survey2_reeval.sh` (7 models); 主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-04**。
   - GPU 现状: GPU0-3=root SGLang(Qwen3.8-27B TP4 ~44GB/卡) / GPU4=vLLM qwen4-35b-a3b(40859MB) / GPU5 空 / GPU6=vision(21558MB) / GPU7 空。
 - 阻塞: R0=诚实负结果(proxy reward 无方向信号);R2 5-run mean≈0.475% decisively负;RL 基座=MiniCPM5-2B/SFT step105。verl 0.4.0 GRPO 结论性 BLOCKED(自写单进程 GRPO loop 替代)。**正式 SFT/RL 阻塞于 pretrain ckpt ETA≈2027-01-03**。
 - 未完成指令: **wake1440 用户令**（survey 复测+infra 清零+补充5模型）**全部闭合✅**。A=GLM-5.2 rerun4✅73.42%; B=17模型 trace 审查+infra 清零（3个0%模型=parser不兼容/服务器崩溃，无法清零，如实标注infra）; C=补充5模型全部完成（Qwen3.5-2B✅3.80%/MiniCPM5-2B✅39.87%/MiniCPM5-1B✅72.15%/MiniCPM5-15B-A2.5B SKIP(MoE)/Ministral-3-8B✅39.24%）+Llama-3.2-3B✅0%(infra)+Phi-4-mini✅0%(infra)+Granite✅0%(infra)。**1209 用户令 7 模型全部完成**。
@@ -124,7 +123,7 @@ WAITING: 0
 | GPU | 端口 | served-model-name | 用途 | VRAM | 状态 |
 |:--:|:--:|:--|:--|:--:|:--|
 | 0-3 | 8099 | qwen3.8-27b | root SGLang Qwen3.8-27B TP4 | ~44GB/卡 | ✅ root 占用 |
-| 4 | 8097 | qwen4-35b-a3b | survey2 #9 codegen running (vLLM, 40859MB, V1-V4 ALL PASS, 64/158 .py) | 40859 | 🔄 运行中 |
+| 4 | 8097 | qwen4-35b-a3b | survey2 #9 codegen running (vLLM, 40859MB, V1-V4 ALL PASS, 98/158 .py) | 40859 | 🔄 运行中 |
 | 5 | — | — | 空闲 | 0 | ✅ 空闲 |
 | 6 | — | — | vision (24287MB, 31% util) | 24287 | 🚫 不碰 |
 | 7 | — | — | 空闲 | 0 | ✅ 空闲 |
