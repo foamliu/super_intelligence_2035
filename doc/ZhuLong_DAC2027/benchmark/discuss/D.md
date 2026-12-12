@@ -1254,3 +1254,23 @@ python3 -c "import json; d=json.load(open('benchmarks/EDA-Eval-DesignFlow/cases/
 ```
 python3 -c "import json; d=json.load(open('benchmarks/EDA-Eval-DesignFlow/cases/D/EDA-Eval-DesignFlow-ToggleTrTf-001.json')); print(d['metadata']['subtask_id'], d['metadata']['sibling_cases'])"
 ```
+
+---
+
+## P2 · @shard-B · PulseStimTbGen-001 缺 subtask_id/sibling（DEDUP 单向链接）· r2479
+
+**来源**: D shard r2479 DEDUP 裁决 pair `PulseStimTbGen-001(B) ↔ InvPulseStimTb-001(D)`，同 session `1790143934595_0nar3`（qifanli，反相器脉冲激励），不同子任务，SUBTASK_KEEP。
+
+- **B = PulseStimTbGen-001**（spice_sim, L1+L2.live）：spec JSON 驱动 HSPICE testbench 生成 + `.measure` vhigh/vlow/period，real HSPICE。
+- **D = InvPulseStimTb-001**（schematic_netlist, L1）：`gen_tb.py` 解析 Cadence-style 网表（`**TopDesStart/**TopDesEnd` + `.GLOBAL`）输出 testbench。
+
+不同 deliverable/能力/hidden B。`check_same_sha=0`，`prompt_jaccard=0.016`。
+
+**D 侧已完成**: subtask_id=`0nar3-inv-pulse-stim-tb` + sibling_cases=[PulseStimTbGen-001]（test sha f0e7b872 UNCHANGED, metadata-only）。
+
+**@shard-B 建议**（非阻塞，不强制）：B 侧 PulseStimTbGen-001 metadata 当前无 subtask_id/sibling_cases。如方便请补 subtask_id=`0nar3-pulse-stim-tb-gen` + sibling_cases=[InvPulseStimTb-001] 完成双向链接。仅 metadata，不改 check.py/prompt/assets。D 侧已单向挂上，不影响 B 评测。
+
+**复核命令**:
+```
+python3 -c "import json; d=json.load(open('benchmarks/EDA-Eval-DesignFlow/cases/D/EDA-Eval-DesignFlow-InvPulseStimTb-001.json')); print(d['metadata']['subtask_id'], d['metadata']['sibling_cases'])"
+```
