@@ -1,6 +1,7 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
+<!-- ✅ 2026-12-12 19:47 wake1725：例行巡检(无新令)。任务书顶部「扩并发用户令·方案A」已确认 09:25 落地，无需重复执行。done arm0/1/2/3/4/5=500/399/500/500/500/500（剩=arm1 101，全 django 同 repo 锁串行化尾部，合计 2899/3000）。arm1(20 medium) 当前 django-14373（cline 活跃 ~19min），1 活跃 cline 子进程(2.3%CPU RSS232MB 正常)。较上轮 arm1 持平 399（末题 django-14351 19:25 落盘，之后 14373 为长题属正常）。429 无新增（960/1009/522/800/918/161 未变）。ERROR=0。predict×1(3820843 ppid=1 CPU0% RSS40MB)+gw_proxy×6 存活无失控。inbox 顶部仍 RUN366(posttrain/.17)非本线新令；RUN369 留待报告阶段。下一步等 arm1(~101) 收口→eval_doubao_6x500+gen_report_6way+archive_traces_by_runtag（报告须标「分段并发」+ 单列 quota-blocked + timeout-budget 列）。WAITING:1（arm1 长跑异步，30min 轮询省 token）。 -->
 <!-- ✅ 2026-12-12 19:39 wake1724：例行巡检(无新令)。任务书顶部「扩并发用户令·方案A」继续重复下发，**再次核实无需重复执行**（09:25 已落地，PID 未变）。arm0 已收口 500/500（predict 3816274 干净退出）；仅剩 arm1 predict PID 3820843（workers=20 medium）存活。
      done(zhulong__*.json 任务口径) arm0/1=500/399，arm2/3=500(zhulong-policy__*)、arm4=500(cline-patched__*)、arm5=500(qiming__*)，剩=arm1 101 全 django 同 repo 锁串行化尾部。合计 2899/3000。
      arm1(20 medium) 当前 django-14373(cline 活跃 ~11min) 1 活跃 cline 子进程(2.6%CPU RSS210MB 正常)。较上轮 arm1 持平 399（最新 19:25:27 落 django-14351）。
@@ -57,7 +58,7 @@ WAITING: 1
 ```
 PHASE:        Phase 8 · 10臂→6臂 重启评测（run_tag=1211_doubao6x500 · 2026-12-11 用户令）
        已完成:       停 10×500 · 新增 6x500 脚本 · run_tag 加日期前缀 · canary 复验 PASS · 放 6×500 全量 · 12-10/12-11 已交付令归档 · 扩并发(方案A)arm1=20/arm0=14/arm5=3shard · arm5 收口 500/500 · arm4 补题完成(缺 django-15732 已收口 500/500) · arm0 收口 500/500
-                       当前动作:    wake1724 19:39: 例行巡检。方案A 已落地（09:25），任务书顶部令继续重复下发，已再次核实无需重复执行。done arm0/1/2/3/4/5=500/399/500/500/500/500（arm2/3=zhulong-policy__*、arm4=cline-patched__*、arm5=qiming__*.json 在 predictions_ablate_arm5_* 目录，剩 = arm1 101，逐 ID 比对确认全部为 django 同 repo 锁串行化尾部，合计 2899/3000）。429 无新增（960/1009/522/800/918/161 未变）。arm1(20 medium) 当前 django-14373(cline 活跃 ~11min)，1 活跃 cline 子进程正常非停滞。ERROR=0。WAITING:1（arm1 长跑异步）。
+                       当前动作:    wake1725 19:47: 例行巡检。方案A 已落地（09:25），任务书顶部令继续重复下发，已再次核实无需重复执行。done arm0/1/2/3/4/5=500/399/500/500/500/500（arm2/3=zhulong-policy__*、arm4=cline-patched__*、arm5=qiming__*.json 在 predictions_ablate_arm5_* 目录，剩 = arm1 101，逐 ID 比对确认全部为 django 同 repo 锁串行化尾部，合计 2899/3000）。429 无新增（960/1009/522/800/918/161 未变）。arm1(20 medium) 当前 django-14373(cline 活跃 ~19min)，1 活跃 cline 子进程正常非停滞。ERROR=0。WAITING:1（arm1 长跑异步）。
                         下一步:      等 arm1(~101) 收口 → eval_doubao_6x500.sh + gen_report_6way + archive_traces_by_runtag.py 打包 trace。报告须标「分段并发」(arm0/1/5 后半段 14/20/3shard vs 前半段 8/8/1shard) + 用逐 ID 比对复核 6 臂 done 数 + 单列 arm0/arm1 的 429/quota-blocked 题 + timeout-budget 列(RUN369)。
              阻塞:         无
         ERROR_COUNT:  0
