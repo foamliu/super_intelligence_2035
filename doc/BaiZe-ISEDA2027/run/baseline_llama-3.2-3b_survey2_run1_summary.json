@@ -1,23 +1,15 @@
 {
   "arm": "llama-3.2-3b_survey2",
   "model": "llama-3.2-3b",
-  "served_model_name": "llama-3.2-3b",
-  "endpoint": "http://127.0.0.1:8097/v1",
-  "gpu": "GPU4(:8097)",
   "run": 1,
   "n_tasks": 158,
   "n_pass": 0,
   "pass_rate_pct": "N/A",
   "pass_rate_fraction": "N/A",
-  "n_code_generated": 0,
+  "n_code_generated": 158,
   "caliber": "A0_base_ragfix (has-RAG :9003 + sandbox reachable + cline harness + PreToolUse hook + -p 8 -n + 158 tasks + Pass@1 + 1-run)",
-  "v4_status": "V4 SKIP (no traces found)",
-  "v5_pass_pct": "N/A",
-  "prev_pass": "0",
   "infra_fail": true,
-  "infra_reason": "hermes parser incompatible — 0/158 code generated, all completions=None (pass)",
-  "timestamp": "2026-12-11T19:24:07+08:00",
-  "n_jsonl_entries": 158,
-  "parser": "hermes",
-  "serving_engine": "vllm"
+  "infra_reason": "eval failed - no final_report",
+  "reeval": true,
+  "timestamp": "2026-12-12T11:13:31+08:00"
 }
