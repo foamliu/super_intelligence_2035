@@ -54,7 +54,7 @@
 
 <h1>BaiZe Vision 线 · 进展 / 卡点 / 计划报告</h1>
 <p class="meta">
-  报告版本：v324 · 生成时间：2026-12-13 05:10<br>
+  报告版本：v325 · 生成时间：2026-12-13 05:15<br>
   目标论文：NeurIPS 2027 · <code>6_domain_rl.tex</code>（Domain Adaptation: Waveform Understanding）<br>
   基座模型：Qwen3.5-2B（1.88B）+ LoRA（r=16, ~10.9M trainable）<br>
   GPU：.17 GPU6-7（vision 线自有）· 不碰 GPU0-3（sglang）<br>
@@ -402,18 +402,53 @@
 </div>
 
 <div class="card card-purple">
-  <h3>V2 全量评测（313 题 × 3-run）· 运行中</h3>
+  <h3>V2 全量评测（313 题 × 3-run）· 运行中 · Run 1 已完成</h3>
+  <div class="card card-red" style="margin: 8px 0;">
+    <h3 style="color: var(--red);">🐛 Bug 修复：check.py 未传 --bench 参数</h3>
+    <p><strong>发现</strong>：<code>check.py</code> 的 <code>score_file()</code> 和 <code>selftest()</code> 函数始终加载 <code>bench.jsonl</code>（120 题），忽略了 <code>--bench</code> 命令行参数。
+    导致 V2 评测只评分 313 题中的 120 题（原评测集子集），193 道 V2 新题完全未判分。</p>
+    <p><strong>修复</strong>：已修改 <code>score_file()</code> 和 <code>selftest()</code> 接受 <code>bench_path</code> 参数，<code>main()</code> 传递 <code>args.bench</code>。</p>
+    <p><strong>影响</strong>：P7 run 1 被用 buggy 版本评分（n=120, acc=72.5%），已用修复版重新评分（n=313, acc=67.41%）。Baseline run 1 恰好用修复版评分（n=313, acc=20.13%）。Run 2-3 均使用修复版。</p>
+    <p class="dim">修复时间：2026-12-13 05:1x · self-test 313/313 ✅</p>
+  </div>
   <table>
     <tr><th>项</th><th>Baseline（GPU6:30001）</th><th>P7（GPU7:30010）</th></tr>
     <tr><td>进程 PID</td><td>2459177</td><td>2459178</td></tr>
     <tr><td>脚本</td><td colspan="2"><code>run_eval_v2.py --bench bench_v2.jsonl --n-runs 3 --n-workers 8</code></td></tr>
-    <tr><td>当前进度</td><td>run 1 · ~272/313（87%）</td><td>run 1 · ~272/313（87%）</td></tr>
-    <tr><td>延迟</td><td>~100-115s/query</td><td>~105-118s/query</td></tr>
-    <tr><td>ETA</td><td colspan="2">run 1 剩余 ~8 min · 全 3 run ~2.5h（约 06:30 完成）</td></tr>
+    <tr><td>Run 1 结果</td><td class="green">63/313 = 20.13%</td><td class="green">211/313 = 67.41%</td></tr>
+    <tr><td>当前进度</td><td>run 2 进行中</td><td>run 2 进行中</td></tr>
+    <tr><td>延迟</td><td>~100-120s/query</td><td>~105-140s/query</td></tr>
+    <tr><td>ETA</td><td colspan="2">run 2-3 剩余 ~2.5h（约 07:30 完成）</td></tr>
     <tr><td>cheat_rate</td><td colspan="2">预期 0（train seed 5000 ≠ eval seed 42）</td></tr>
   </table>
+  <h4>Run 1 逐层级结果（313 题）</h4>
+  <table>
+    <tr><th>层级</th><th>Baseline</th><th>P7 SFT</th><th>Delta</th></tr>
+    <tr><td>L1 识别（95 题）</td><td>27/95 = 28.42%</td><td>69/95 = 72.63%</td><td class="green">+44.21pp</td></tr>
+    <tr><td>L2 测量（103 题）</td><td>14/103 = 13.59%</td><td>61/103 = 59.22%</td><td class="green">+45.63pp</td></tr>
+    <tr><td>L3 推理（115 题）</td><td>22/115 = 19.13%</td><td>81/115 = 70.43%</td><td class="green">+51.30pp</td></tr>
+    <tr><td><strong>总体（313 题）</strong></td><td><strong>20.13%</strong></td><td><strong>67.41%</strong></td><td class="green"><strong>+47.28pp</strong></td></tr>
+  </table>
+  <h4>Run 1 逐技能亮点（313 题）</h4>
+  <table>
+    <tr><th>技能</th><th>Baseline</th><th>P7 SFT</th><th>分析</th></tr>
+    <tr><td>glitch_detect</td><td>84.62%（11/13）</td><td class="green">100%（13/13）</td><td>Baseline 已擅长，SFT 满分</td></tr>
+    <tr><td>freq_compare</td><td class="green">88.89%（8/9）</td><td class="red">55.56%（5/9）</td><td>⚠️ SFT 退化！Baseline 反而更好</td></tr>
+    <tr><td>cycle_count</td><td>6.45%（2/31）</td><td class="green">87.10%（27/31）</td><td>SFT 大幅提升</td></tr>
+    <tr><td>duty_cycle</td><td>0%（0/37）</td><td class="green">54.05%（20/37）</td><td>SFT 从零到半数</td></tr>
+    <tr><td>amplitude_read</td><td>43.48%（10/23）</td><td class="green">69.57%（16/23）</td><td>V2 上不再是 0%（120 题口径=0%）</td></tr>
+    <tr><td>protocol_ack</td><td>5.00%（1/20）</td><td class="green">40.00%（8/20）</td><td>SFT 大幅提升但仍是硬骨头</td></tr>
+    <tr><td>period_compare</td><td>0%（0/5）</td><td class="green">100%（5/5）</td><td>SFT 完美（小样本 n=5）</td></tr>
+  </table>
   <p>
-    <strong>目的</strong>：① 验证 P7 天花板效应是否在 313 题上持续；② 硬骨头技能（duty_cycle / amplitude_read / protocol_ack）在更大题量上的通过率；
+    <strong>关键发现</strong>：
+    ① P7 SFT 在 313 题上将 baseline 从 20.13% 提升到 67.41%（+47.28pp），效果显著；
+    ② <span class="red">freq_compare 出现 SFT 退化</span>（88.89% → 55.56%），baseline 反而更擅长频率比较——可能是 SFT 数据中 freq_compare 样本不足或分布偏差；
+    ③ 120 题上的"硬骨头"（amplitude_read=0%）在 313 题上变为 69.57%——原 120 题样本量太小（n=4）导致误判；
+    ④ V2 上的新硬骨头：duty_cycle（54%）、high_time_fraction（58%）、protocol_ack（40%）、counter_hex（54%）。
+  </p>
+  <p>
+    <strong>目的</strong>：① 验证 P7 天花板效应是否在 313 题上持续；② 硬骨头技能在更大题量上的通过率；
     ③ 为后续 hard skill 攻关提供基线。
   </p>
   <p>
@@ -484,9 +519,9 @@
 <div class="card card-blue">
   <h3>短期（V2 评测进行中）</h3>
   <ol>
-    <li><strong>V2 全量评测完成</strong>：313 题 × 3-run baseline + P7 并行评测，ETA ~06:30。完成后运行 <code>analyze_v2_results.py</code>。</li>
+    <li><strong>V2 全量评测完成</strong>：313 题 × 3-run baseline + P7 并行评测，Run 1 已完成（baseline 20.13% / P7 67.41%），Run 2-3 进行中，ETA ~07:30。完成后运行 <code>analyze_v2_results.py</code>。</li>
     <li><strong>V2 结果分析</strong>：McNemar + by-level + by-skill 对比，验证 P7 天花板效应在 313 题上是否持续。</li>
-    <li><strong>更新报告 + MEMORY</strong>：V2 结果入报告 v321。</li>
+    <li><strong>更新报告 + MEMORY</strong>：V2 结果入报告 v325+。</li>
     <li><strong>P12 论文回填</strong>：<code>6_domain_rl.tex</code> P12 行 + 叙事段。Clean compile 验证。<span class="green">✅ 已完成</span></li>
     <li><strong>RL 天花板总结</strong>：P8/P10/P11/P12 四种 RL 方法均未超越 P7 SFT 天花板（82.5% 原口径 / 74.44% 修正口径）。</li>
   </ol>
@@ -595,9 +630,9 @@
 
 <hr style="border:0;border-top:1px solid var(--border);margin:24px 0">
 <p class="dim" style="text-align:center">
-  BaiZe Vision 线 · 2026-12-13 · 报告 v324<br>
+  BaiZe Vision 线 · 2026-12-13 · 报告 v325<br>
   所有数字可追到落盘 JSON / log / 脚本 · cheat_rate=0 · 负结果照写 · infra 失败不计入能力结论<br>
-  V2 扩展评测集（313 题）运行中 · 正弦波幅度渲染 bug 已修复并重评
+  V2 扩展评测集（313 题）Run 1 已完成 · check.py --bench bug 已修复 · P7 SFT 67.41% vs Baseline 20.13%
 </p>
 
 </body>
