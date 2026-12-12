@@ -5,32 +5,25 @@
 
 WAITING: 0
 
-> 🟡 **wake1585（2026-12-12 18:42 · .75 STILL UNREACHABLE · #9 codegen PRODUCING .py（7/158）· V1-V4 ALL PASS）**：
+> 🟡 **wake1586（2026-12-12 18:55 · .75 STILL UNREACHABLE · #9 codegen 12/158 .py PRODUCING · V1-V4 ALL PASS）**：
 > - **🔴 SANDBOX .75**: SSH `Connection timed out` — **host completely unreachable** since ~16:20. Eval blocked. Infra — not fixable from posttrain.
-> - **infra**：RAG :9003 UP(4049 api_descriptions) / MCP :18888 LISTEN / vLLM :8097 UP(qwen4-35b-a3b+chat_template,GPU4 40859MB,100% util) / **.75 UNREACHABLE**
-> - **GPU**：GPU0-3=root SGLang(Qwen3.8-27B TP4) / GPU4=vLLM qwen4-35b-a3b(40859MB) / GPU5 空 / GPU6=vision(21558MB) / GPU7 空
-> - **#9 qwen4-35b-a3b** 🔄 CODEGEN RUNNING + **PRODUCING .py**: batch=`2026_1212_182728`, script PID 2029679, run_cline_script PID 2031616. **7/158 .py generated** in ~15min (tasks 001-005,007,009 done). Codegen prompt has "本场景无沙箱可实际执行" mode → cline generates code via RAG API search + internal reasoning, **does NOT need sandbox**. ETA ~2-3h for full 158.
-> - **V1-V4 ALL PASS**: V1 served=qwen4-35b-a3b✅ / V1.5 chat completion✅ / V2 providers.json→localhost:8097 model=qwen4-35b-a3b✅(no cloud fallback) / V3 VRAM=40859MB(matches 35B FP8)✅ / V4 3/3 traces modelInfo={'id':'qwen4-35b-a3b'}✅
-> - **CORRECTION from wake1584**: Previous assessment "will likely produce 0 .py unless .75 restored" was WRONG — codegen DOES produce .py without sandbox (no-sandbox prompt mode).
-> - **reeval plan**: once .75 reachable → add #9 JSONL → `bash baize_posttrain_survey2_reeval.sh` → re-eval all 9 models with .py files
-> - **All 12-09 + 12-11 order models DOWNLOADED** ✅
-> - **#8 gemma-4-e2b** ✅ COMPLETE: 0.0%(infra-affected). Summary+JSONL saved.
-> - **survey2 进展**：#1-8 DONE(all infra_fail/0.0% due to .75 down); #9 codegen RUNNING+producing .py
-> - **12-09 order 7 models all complete ✅** / **GLM-5.2 done 74.05% ✅** / survey1 17 models HTML report ✅
-> - **plan**: #9 codegen running(~2-3h ETA); after .75 restored → eval #9 + reeval all survey2 models; main SFT/RL blocked pretrain ckpt ETA≈2027-01-04
+> - **infra**：RAG :9003 UP / MCP :18888 LISTEN / vLLM :8097 UP(qwen4-35b-a3b,GPU4 40859MB,100% util) / **.75 UNREACHABLE**
+> - **GPU**：GPU0-3=root SGLang(Qwen3.8-27B TP4) / GPU4=vLLM qwen4-35b-a3b(40859MB,100% util) / GPU5 空 / GPU6=vision(21558MB) / GPU7 空
+> - **#9 qwen4-35b-a3b** 🔄 CODEGEN RUNNING: batch=`2026_1212_182728`(/home/app.e0031982/eda_code_eval/2026_1212_182730/), run_cline_script PID 2031616, 8 workers. **12/158 .py generated** in ~28min (tasks 001-012 done). Rate ~0.43 tasks/min → ETA ~5-6h. Codegen works WITHOUT sandbox (no-sandbox prompt mode).
+> - **V1-V4 ALL PASS** (re-verified wake1586): V1 served=qwen4-35b-a3b✅ / V2 providers.json→localhost:8097✅ / V3 VRAM=40859MB✅ / **V4 3/3 traces modelInfo={'id':'qwen4-35b-a3b'}✅** (no cloud fallback)
+> - **survey2 #1-8 status**: codegen ran on 12-11 but most produced 0-9 .py each (infra-affected, .75 down since 12-12 16:20). No summary/pertask JSON saved yet. **reeval script exists**: `baize_posttrain_survey2_reeval.sh`. When .75 restored → run reeval on all 9 models.
+> - **reeval plan**: once .75 reachable → #9 codegen completes → eval all → run `bash baize_posttrain_survey2_reeval.sh` → re-eval all 9 survey2 models
+> - **All 12-09 + 12-11 order models DOWNLOADED** ✅ / **12-09 order 7 models all complete ✅** / **GLM-5.2 done 74.05% ✅** / survey1 17 models HTML report ✅
 > - **pretrain**：iter~464k/700k, ETA≈2027-01-04
 > - **loop**：posttrain loop PID 495769 running
-> - **git**：HEAD=`ab594e812d`(auto-commit 17:57); 3 behind origin/main but none touch posttrain files; can't merge (other lines' uncommitted changes in shared WT); my files clean
+> - **git**：cleaned stale rebase-apply, fetched; 7 behind origin/main (vision/harness commits, none touch posttrain); HEAD=`ab594e812d`; my files clean
 >
-> 📦 **wake1584（2026-12-12 18:25 · .75 STILL UNREACHABLE · #9 vLLM RESTARTED with chat_template fix · superseded）**→ Codegen producing .py contrary to expectation (see wake1585 correction).
-> 📦 **wake1583（2026-12-12 18:01 · .75 STILL UNREACHABLE · #9 codegen running V4 PASS · superseded）**→ Previous codegen had chat_template bug (vLLM 400), V4 PASS was misleading (traces had empty modelInfo).
-> 📦 **wake1581（2026-12-12 17:36 · #8 eval running · superseded）**→ #8 eval completed 0.0%(infra), SGLang segfaulted for #9.
-> 📦 **wake1580（2026-12-12 17:16 · #8 eval running · superseded）**→ .75 /proj gone but host reachable; eval started.
-> 📦 **wake1579（2026-12-12 17:0x · #8 codegen DONE · superseded）**→ git rebase cleanup + eval running status confirmed.
-> 📦 **wake1578（2026-12-12 16:42 · #8 codegen stalled · superseded）**→ #8 codegen resumed and completed.
-> 📦 **wake1577（2026-12-12 16:31 · sandbox run_code proxy_timeout · superseded）**→ root cause: `/proj` gone.
-> 📦 **wake1576（2026-12-12 16:20 · .75 100% packet loss · superseded）**→ .75 came back but run_code broken.
-> 📦 **wake1571-1575（2026-12-12 15:26-16:14 · #8 40→84 .py · superseded）**→ codegen progressing.
+> 📦 **wake1585（2026-12-12 18:42 · .75 STILL UNREACHABLE · #9 codegen 7/158 · superseded）**→ Progress confirmed, V1-V4 PASS.
+> 📦 **wake1584（2026-12-12 18:25 · #9 vLLM RESTARTED with chat_template fix · superseded）**→ Codegen producing .py contrary to expectation.
+> 📦 **wake1583（2026-12-12 18:01 · #9 codegen running V4 PASS · superseded）**→ Previous codegen had chat_template bug.
+> 📦 **wake1581（2026-12-12 17:36 · #8 eval running · superseded）**→ #8 eval completed 0.0%(infra).
+> 📦 **wake1576-1580（2026-12-12 16:20-17:16 · .75 down/comeback/run_code broken · superseded）**→ .75 /proj gone, host came back briefly then went unreachable.
+> 📦 **wake1571-1575（2026-12-12 15:26-16:14 · #8 codegen 40→84 .py · superseded）**→ codegen progressing.
 
 > 📦 **wake1489-1502（2026-12-11 16:50-21:08 · heartbeat+survey2启动 · 均已被取代）**→ 要点：infra UP, survey1 闭合, survey2 启动, V1-V4 验证通过, git conflict resolved, all 9 weights confirmed.
 
@@ -106,10 +99,10 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake1585。**🔴 SANDBOX .75 STILL UNREACHABLE (SSH timeout since ~16:20) · survey2 #9 qwen4-35b-a3b codegen RUNNING+PRODUCING .py (7/158, V1-V4 ALL PASS) · #1-8 DONE(all infra_fail) · 12-09 order 7 models all complete ✅(verified) · GLM-5.2 done 74.05% ✅**。**完整 survey1 结果**：GLM-5.2(cloud)=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(infra) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain step≈464k/700k ETA≈2027-01-04。
-  - 已完成: P0-P3预备✅;R1-R211✅;A0 5-run✅;A1 5-run✅;**survey1 17模型全部闭合✅**;GLM-5.2 4-run✅;**HTML 报告更新至 17 模型最终版✅**;survey2 #1-8 DONE(all infra_fail due to .75 down)。
-  - **进行中**: survey2 #9 qwen4-35b-a3b — vLLM :8097 GPU4, V1-V4 ALL PASS, codegen running since 18:27 (8 workers, 7/158 .py, batch `2026_1212_182728`). ETA ~2-3h. Codegen works WITHOUT sandbox (no-sandbox prompt mode).
-  - 下一步: **#9 codegen completes(~2-3h)→eval(.75 down⇒infra_fail expected)→summary saved; after .75 restored, add #9 JSONL to reeval script + run `bash baize_posttrain_survey2_reeval.sh`; 主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-04**。
+- PHASE: posttrain-wake1586。**🔴 SANDBOX .75 STILL UNREACHABLE (SSH timeout since ~16:20) · survey2 #9 qwen4-35b-a3b codegen RUNNING (12/158 .py, V1-V4 ALL PASS, ETA ~5-6h) · #1-8 codegen done but infra-affected (0-9 .py each, .75 down) · 12-09 order 7 models all complete ✅ · GLM-5.2 done 74.05% ✅**。**完整 survey1 结果**：GLM-5.2(cloud)=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(infra) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain step≈464k/700k ETA≈2027-01-04。
+  - 已完成: P0-P3预备✅;R1-R211✅;A0 5-run✅;A1 5-run✅;**survey1 17模型全部闭合✅**;GLM-5.2 4-run✅;**HTML 报告更新至 17 模型最终版✅**;survey2 #1-8 codegen done (infra-affected).
+  - **进行中**: survey2 #9 qwen4-35b-a3b — vLLM :8097 GPU4, V1-V4 ALL PASS, codegen running since 18:27 (8 workers, 12/158 .py, batch `2026_1212_182728`). ETA ~5-6h. Codegen works WITHOUT sandbox (no-sandbox prompt mode).
+  - 下一步: **#9 codegen completes(~5-6h)→eval(.75 down⇒infra_fail expected)→summary saved; after .75 restored, run `bash baize_posttrain_survey2_reeval.sh`; 主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-04**。
   - GPU 现状: GPU0-3=root SGLang(Qwen3.8-27B TP4 ~44GB/卡) / GPU4=vLLM qwen4-35b-a3b(40859MB) / GPU5 空 / GPU6=vision(21558MB) / GPU7 空。
 - 阻塞: R0=诚实负结果(proxy reward 无方向信号);R2 5-run mean≈0.475% decisively负;RL 基座=MiniCPM5-2B/SFT step105。verl 0.4.0 GRPO 结论性 BLOCKED(自写单进程 GRPO loop 替代)。**正式 SFT/RL 阻塞于 pretrain ckpt ETA≈2027-01-03**。
 - 未完成指令: **wake1440 用户令**（survey 复测+infra 清零+补充5模型）**全部闭合✅**。A=GLM-5.2 rerun4✅73.42%; B=17模型 trace 审查+infra 清零（3个0%模型=parser不兼容/服务器崩溃，无法清零，如实标注infra）; C=补充5模型全部完成（Qwen3.5-2B✅3.80%/MiniCPM5-2B✅39.87%/MiniCPM5-1B✅72.15%/MiniCPM5-15B-A2.5B SKIP(MoE)/Ministral-3-8B✅39.24%）+Llama-3.2-3B✅0%(infra)+Phi-4-mini✅0%(infra)+Granite✅0%(infra)。**1209 用户令 7 模型全部完成**。
