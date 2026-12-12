@@ -1,11 +1,13 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
-<!-- ✅ 2026-12-12 11:50 wake1639：例行巡检。方案A 已落地（09:25），任务书重复下发，无需重复执行。
-     done arm0/1/2/3/4/5 = 405/334/500/500/500/500（逐 ID __json 口径，合计 2739/3000；arm0 自 11:44 持平，arm1 +1）。arm2/3/4/5 已收口（arm5 目录 500 qiming__*.json + predictions_qiming.json 聚合）。
-     arm0(workers14 low) 无 429/无 quota-blocked，末题 11:43:25 patch=1094B wall=32.7s，pending ~95(django)。arm1(workers20 medium) adaptive concurrency 现 ~6，末题 11:49:35 patch=1059B wall=290.5s，quota-blocked 累计 3(09:55×2 + 10:37×1，L377-381 会 rerun)，pending ~166。
-     predict×2 ppid=1(3816274/3820843) 存活。0 status:error / 0 .error。429 累计 960/1009/522/800/918/161 未变（proxy mtime 12-11 20:26 / 12-12 02:36 / 09:33 全历史，无新 429）。CPU/RSS 无失控。git 同步。inbox 仅 RUN_ID 366（posttrain 只读，非本线）。下一步等 arm0(~95)/arm1(~166) 收口 → eval + 报告。 -->
-<!-- 📦 wake1637~1638 例行巡检心跳原文 → daily-memories-harness/2026-12-12.md -->
+<!-- ✅ 2026-12-12 12:05 wake1640：例行巡检。方案A 已落地（09:25），任务书重复下发，无需重复执行。
+     done arm0/1/2/3/4/5 = 405/336/500/500/500/500（逐 ID __json 口径，合计 2741/3000；arm0 自 11:44 持平，arm1 +2）。arm2/3/4/5 已收口（arm5 目录 500 qiming__*.json + predictions_qiming.json 聚合）。
+     arm0(workers14 low)：在途 django-14534（run_single etimes~1263s≈21m 长 django 会话），0 adaptive/0 quota-blocked，非停滞，pending ~95(django)。
+     🔴 arm1(workers20 medium)：12:01:03 与 12:03:12 撞新 429 → [adaptive] 7→3→2，quota-blocked 累计 5（09:55×2+10:37×1+12:01+12:03，L377-381 会 rerun）。末题 12:03:12 quota-blocked patch=1602B wall=74.1s。proxy 429 累计 960/1009/522/800/918/161 未变（mtime 全历史；arm1 新 429 走 cline 子进程输出，非 gw_proxy 日志，同 wake1623 口径）。
+     ⚠️ 不回滚：adaptive 已把 arm1 降到 2-3（远低于原 8），重启回 8 反而更易再撞；属任务书 §六预言风险成真但被自适应吸收。
+     predict×2 ppid=1(3816274/3820843) 存活。0 status:error / 0 .error。CPU/RSS 无失控。git 同步。inbox 仅 RUN_ID 366（posttrain 只读，非本线）。下一步等 arm0(~95)/arm1(~164) 收口 → eval + 报告。 -->
+<!-- 📦 wake1637~1639 例行巡检心跳原文 → daily-memories-harness/2026-12-12.md -->
 <!-- 📦 wake1624~1635 例行巡检心跳原文（12 条，方案A 落地后逐轮确认健康，无新令）→ daily-memories-harness/2026-12-12.md -->
 <!-- 🔴 2026-12-12 10:03 wake1623：方案A 已全部落地，例行巡检 + 🔴 arm1 新 429（09:55 真实限流，adaptive 已自愈，不回滚）。
      done arm0/1/2/3/4/5 = 389/312/500/500/500/500（合计 2701/3000）。arm2/3/4/5 已收口。arm0=workers14 无 429（0 adaptive/0 quota-blocked，wall 37~1437s 正常）。
@@ -43,8 +45,8 @@ WAITING: 1
 ```
 PHASE:        Phase 8 · 10臂→6臂 重启评测（run_tag=1211_doubao6x500 · 2026-12-11 用户令）
       已完成:       停 10×500 · 新增 6x500 脚本 · run_tag 加日期前缀 · canary 复验 PASS · 放 6×500 全量 · 12-10/12-11 已交付令归档 · 扩并发(方案A)arm1=20/arm0=14/arm5=3shard · arm5 收口 500/500 · arm4 补题完成(缺 django-15732 已收口 500/500)
-       当前动作:    wake1639 11:50: 例行巡检。方案A 已落地，done arm0/1/2/3/4/5=405/334/500/500/500/500。arm0(14)/arm1(20,adaptive 降至 ~6) 均正常运行，无新 429。git 已同步。
-                     下一步:      等 arm0(~95 django)/arm1(~166 medium) 收口 → eval_doubao_6x500.sh + gen_report_6way + archive_traces_by_runtag.py 打包 trace。报告须标「分段并发」(arm0/1/5 后半段 14/20/3shard vs 前半段 8/8/1shard) + 用逐 ID 比对复核 6 臂 done 数 + 单列 arm1 的 429/quota-blocked 题。
+       当前动作:    wake1640 12:05: 例行巡检。方案A 已落地，done arm0/1/2/3/4/5=405/336/500/500/500/500。arm0(14) 长 django 会话中；arm1(20) 12:01/12:03 撞新 429，adaptive 降至 2-3 自吸收，不回滚。git 已同步。
+                     下一步:      等 arm0(~95 django)/arm1(~164 medium) 收口 → eval_doubao_6x500.sh + gen_report_6way + archive_traces_by_runtag.py 打包 trace。报告须标「分段并发」(arm0/1/5 后半段 14/20/3shard vs 前半段 8/8/1shard) + 用逐 ID 比对复核 6 臂 done 数 + 单列 arm1 的 429/quota-blocked 题。
              阻塞:         无
         ERROR_COUNT:  0
 ```
