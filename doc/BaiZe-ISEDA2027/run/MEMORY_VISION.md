@@ -1,9 +1,10 @@
 WAITING: 0
 
-> 🚀 wake#29200 2026-12-13 04:4x · **报告 v322 更新 · V2 全量评测 run 1 ~56% · 正常推进**：
-> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v322：V2 进度从 ~160 更新至 ~175/313（56%）· run 1 · ~100-115s/query · ETA ~07:40。
-> **V2 全量评测**：baseline PID 2459177 GPU6:30001 · P7 PID 2459178 GPU7:30010 · run 1 ~175/313（56%）· ~100-115s/query · ETA ~3h。
-> **下一步**：① V2 eval 完成后跑 analyze_v2_results.py；② 更新报告 v323；③ 方案 A/F（待 .75 恢复）；④ 硬骨头技能攻关。**WAITING: 0**。
+> 🚀 wake#29300 2026-12-13 05:0x · **报告 v323 更新 · V2 全量评测 run 1 ~80% · 硬骨头技能分析入报告**：
+> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v323：V2 进度 ~252/313（80%）· run 1 · ~100-115s/query · ETA ~07:00。
+> **新增硬骨头技能分析**：P7 SFT vs P12 DPO 逐技能对比——amplitude_read 50%→0% · amplitude_pp 50%→0% · protocol_ack 43%→14%（RL 退化已学硬技能）· duty_cycle 25%→38%（DPO 略改善）· 其余 13 技能 ~100% 饱和。数字离散任务饱和，模拟连续值感知 + 多信号关联推理存在根本能力缺口。
+> **V2 全量评测**：baseline PID 2459177 GPU6:30001 · P7 PID 2459178 GPU7:30010 · run 1 ~252/313（80%）· ~100-115s/query · ETA ~3h。
+> **下一步**：① V2 eval 完成后跑 analyze_v2_results.py；② 更新报告 v324；③ 方案 A/F（待 .75 恢复）；④ 硬骨头技能攻关（工具增强 / 针对性训练数据）。**WAITING: 0**。
 
 > 📦 wake#28800（2026-12-13 01:2x · P12 DPO 全闭合 · 报告 v318）已降级至下方历史区。
 > **P12 DPO 3-run eval**：80.0%±0%（96/120 × 3 完全一致）· cheat_rate=0（train seed 5000 ≠ eval seed 42）。
