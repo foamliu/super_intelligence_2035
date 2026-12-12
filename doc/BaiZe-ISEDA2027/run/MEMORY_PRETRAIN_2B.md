@@ -1,10 +1,10 @@
-WAITING: 0 — **🟢 训练健康(iter=460658·loss=1.569·grad-norm=0.080·lr=0.001·loss-scale=1.0·0NaN·0Skip·step~7.8s·16GPU全活)·**MiniCPM5-2B 参照线 DONE(L1 Avg=66.12%/L2 Avg=58.50%)·**460k L1+L2 eval RUNNING(L1 gguf_lmeval PID1437763·llama-server PID1425645·1h40m no results yet·L2 GSM8K 65/100 acc=6.2% PID1596049·~75s/prob·ETA~44min+5 tasks)·ckpt=460000(✅08:04落盘)·next=462k(ETA~12:30)·next eval=470k·报告已刷新(410k-450k+参照线)·ETA~2027-01-03**
+WAITING: 0 — **🟢 训练健康(iter=460687·loss=1.508·grad-norm=0.091·lr=0.001·loss-scale=1.0·0NaN·0Skip·step~7.8s·16GPU全活)·**460k L1 ✅COMPLETE Avg=60.0%(↑from 450k 58.25%·新高!)·**460k L2 RUNNING(GSM8K 69/100 acc=5.8%·~39min+5tasks)·ckpt=460000(✅08:04)·next=462k(ETA~12:30)·next eval=470k·报告已刷新(含460k L1+参照线)·ETA~2027-01-03**
 
 > MiniCPM5-2B 参照 L1 Avg=66.12% / L2 Avg=58.50%（llama.cpp, limit=100）
 
-> 📋 **心跳（09:47·12-12）· ✅ 训练健康·iter=460658/700k(TB step=460658·lm loss=1.569·grad-norm=0.080·lr=0.001·loss-scale=1.0·step~7.8s·0NaN·0Skip)·.12 8×71-100%/75GB + .29 8×100%/75GB(16GPU全活)·L1 autoqueue(PID3110126 alive·460k eval RUNNING ~1h40m gguf_lmeval PID1437763/llama-server PID1425645·no results yet)·L2 autoqueue(PID2611414 alive·460k eval RUNNING GSM8K 65/100 acc=6.2% PID1596049·~44min remaining+5tasks)·报告已刷新(410k-450k+MiniCPM5-2B参照线)·next ckpt=462000(ETA~12:30)·next eval=470k·eval未拖训练·**下轮**:监控训练→等460k L1+L2 eval完成→刷新报告
+> 📋 **心跳（09:52·12-12）· ✅ 训练健康·iter=460687/700k(TB step=460687·lm loss=1.508·avg20=1.492·grad-norm=0.091·avg20=0.114·lr=0.001·loss-scale=1.0·step~7.8s·0NaN·0Skip)·.12 8×97-100%/75GB + .29 8×100%/75GB(16GPU全活)·**460k L1 ✅COMPLETE**: ARC-C=31/ARC-E=67/BoolQ=63/HellaSwag=51/OBQA=43/PIQA=77/SciQ=84/Winogrande=64 → **L1 Avg=60.0%(↑新高!)** · L1 trend:410k=59.00→420k=59.38→430k=56.38→440k=54.75→450k=58.25→**460k=60.00** · L2 autoqueue(PID2611414 alive·460k GSM8K 69/100 acc=5.8%·~39min+5tasks)·报告已刷新(含460k L1+MiniCPM5-2B参照线)·next ckpt=462000(ETA~12:30)·next eval=470k·eval未拖训练·**下轮**:监控训练→等460k L2完成→刷新报告
 
-> 📦 09:00~09:26 12-12 心跳已归档（iter 460316→460613·step~8s·0NaN·L1+L2 460k eval 进行中·eval未拖训练）
+> 📦 09:00~09:47 12-12 心跳已归档（iter 460316→460687·step~8s·0NaN·460k L1 完成 Avg=60.0%·L2 进行中·eval未拖训练）
 
 > 📦 00:05~07:51 12-12 心跳已归档（~28轮监控心跳 iter 456341→459910·step~7.7-8.1s·0NaN·0Skip·ckpt 458000·两autoqueue存活等460k·eval未拖训练）
 
@@ -64,12 +64,12 @@ WAITING: 0 — **🟢 训练健康(iter=460658·loss=1.569·grad-norm=0.080·lr=
 
 > 📋 **#5300 心跳（13:24·12-07）· ✅ S1/S2 重叠.npy文档级实测任务闭合** · 实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · 逐类web 1.14%/code 0.07%/math 18.51% · vs #4221旧52.16%→降幅48.0pp · **交付**：reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html(22KB) + pretrain/measure_s1s2_overlap_npy.py
 
-## 进度快照（#384000 · 2026-12-12 09:26）· WAITING=0
-**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter=460613/700000(TB step=460613·loss=1.566·grad-norm=0.109·lr=0.001·0NaN·0Skip·16GPU全活) · 16GPU全活(.12 8×96-100%/75GB + .29 8×84-100%/75GB) · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash · **ckpt=460000(✅08:04落盘)** · next=462000(ETA~12:30 12-12)
+## 进度快照（#385000 · 2026-12-12 09:52）· WAITING=0
+**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter=460687/700000(TB step=460687·loss=1.508·grad-norm=0.091·lr=0.001·0NaN·0Skip·16GPU全活) · 16GPU全活(.12 8×97-100%/75GB + .29 8×100%/75GB) · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash · **ckpt=460000(✅08:04落盘)** · next=462000(ETA~12:30 12-12)
 **S1/S2 重叠 .npy 实测**：**✅ 已闭合(#5300·12-07令)** · .npy文档级实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · vs #4221旧52.2%降幅48.0pp/92.0%相对 · 交付: reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html
-**ETA（口径定稿 2026-12-07 用户令）**：≈ **2027-01-03** · 剩余 ~241,384 step × 7.9 s ≈ 22.1 天 · 旧口径 `2026-12-25` 作废
+**ETA（口径定稿 2026-12-07 用户令）**：≈ **2027-01-03** · 剩余 ~239,313 step × 7.9 s ≈ 21.9 天 · 旧口径 `2026-12-25` 作废
 
-**L1 eval**：**@450k ✅ COMPLETE Avg=58.25%** · L1 trend:410k=59.00%→420k=59.38%→430k=56.38%→440k=54.75%→450k=58.25%(↑回升) · **@460k RUNNING(gguf_lmeval PID1437763·llama-server PID1425645·8 tasks limit=100)**
+**L1 eval**：**@460k ✅ COMPLETE Avg=60.00%** · L1 trend:410k=59.00%→420k=59.38%→430k=56.38%→440k=54.75%→450k=58.25%→460k=60.00%(↑新高!) · **@470k next(等462k ckpt→470k ckpt落盘)**
 
 **L2 六集 eval（12-07令·每整万ckpt·limit=100）**：
 - **@410k ✅ COMPLETE**: Avg=18.17% · gsm8k=8.0%·math=4.0%·humaneval=18.0%·mbpp=0.0%·bbh=57.0%·mmlu=22.0%
@@ -77,10 +77,10 @@ WAITING: 0 — **🟢 训练健康(iter=460658·loss=1.569·grad-norm=0.080·lr=
 - **@430k ✅ COMPLETE**: Avg=18.17% · gsm8k=1.0%·math=5.0%·humaneval=21.0%·mbpp=0.0%·bbh=60.0%·mmlu=22.0%
 - **@440k ✅ COMPLETE**: Avg=20.17% · gsm8k=1.0%·math=3.0%·humaneval=29.0%·mbpp=2.0%·bbh=67.0%·mmlu=19.0%
 - **@450k ✅ COMPLETE**: Avg=16.67% · gsm8k=2.0%·math=5.0%·humaneval=24.0%·mbpp=0.0%·bbh=41.0%·mmlu=28.0%
-- **@460k RUNNING**: GSM8K 60/100 acc=6.7% PID1596049 (~50min remaining for GSM8K, then 5 more tasks)
+- **@460k RUNNING**: GSM8K 69/100 acc=5.8% PID1596049 (~39min remaining for GSM8K, then 5 more tasks)
 
 **MiniCPM5-2B 参照线**（12-11令·llama.cpp·limit=100）：L1 Avg=66.12% / L2 Avg=58.50% · 交付: pretrain/minicpm5_2b_l1_l2_reference.json · 报告已含参照线虚线
 
 **当前数据口径**: TSV=`configs/blend_s2_preblend.tsv`(9src) · cursor=`cursor_offsets_350k_120shard.json` · 9src/120shard/web40/code40/math20
 
-**下一步**: 监控训练→等460k L1+L2 eval完成(~1-2h)→刷新报告→next ckpt=462000(~12:30) · 当前09:26
+**下一步**: 监控训练→等460k L2 eval完成(~2-3h)→刷新报告→next ckpt=462000(~12:30) · 当前09:52
