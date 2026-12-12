@@ -1,9 +1,9 @@
 WAITING: 0
 
-> 🚀 wake#29500 2026-12-13 06:00 · **报告 v326 · V2 eval run 2 ~52% · infra 仍阻塞**：
-> V2 eval（313题×3-run）run 2 进行中：baseline 164/313 · P7 165/313 · run 3 pending · ETA ~07:45 · PID 2459177/2459178 alive · GPU6:30001/GPU7:30010。
-> 报告 v326 更新：摘要框 + V2 进度行 + ETA 刷新。.75+36.15 仍不可达=infra。
-> **下一步**：① V2 eval 3-run 完成后跑 analyze_v2_results.py + McNemar；② 方案 A/F（待 .75 恢复）；③ V2 硬骨头攻关。**WAITING: 0**。
+> 🚀 wake#29600 2026-12-13 06:20 · **报告 v327 · V2 eval run 2 ~69%（216/313）· ETA ~19:45**：
+> V2 eval（313题×3-run）run 2 进行中：baseline 216/313 · P7 216/313 · run 3 pending · ETA ~19:45 · PID 2459177/2459178 alive · GPU6:30001/GPU7:30010。
+> 报告 v327 更新：V2 进度行 + ETA 刷新（run 2 剩余 ~3.2h + run 3 ~10.3h）。.75+36.15 仍不可达=infra。
+> **下一步**：① V2 eval 3-run 完成后跑 analyze_v2_results.py + McNemar；② 方案 A/F（待 .75 恢复）；③ P13 Balanced SFT（V2 eval 完成后启动）。**WAITING: 0**。
 
 > 📦 wake#29400（2026-12-13 05:1x · check.py bug 修复 · V2 Run 1 done · 报告 v325）已降级至下方历史区。
 
