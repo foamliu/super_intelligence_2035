@@ -13356,3 +13356,48 @@
 | 与我们工作的关系 | **data（主 · 存储层级/cache 与 KV-cache 淘汰策略）/ harness（次 · trace 驱动评测方法）/ zhulong（次 · 成本/延迟口径）**。<b>动作</b>：① KV-cache / 上下文淘汰题须固定 **trace（访问序列）**并把 **MIN 作为可计算下界**，报告「距 MIN 的命中率差距」而非只报绝对命中；② 换替代算法须**同 trace 同容量**、报多次方差；③ 与 CACTI（#714）、memory access scheduling（#710）合成「存储层级 → 替换/调度 → 可靠性」轴。 |
 | 首次收录 | **2026-12-12**（r403 · 09:0x） |
 | 核验状态 | OpenAlex **`200`**（2081）+ Crossref **`200`**（1191；5(2):78–101）+ DOI `10.1147/sj.52.0078`；无 arXiv；PDF 因 IBM/Wiley 付费墙**未取**（贡献据题名/摘要 + 领域公认表述，未逐字核原文）；条目级查重 0（Belady 0 / replacement algorithms 0）。 |
+
+## 813. Scalable Parallel Programming with CUDA（GPU 编程模型 · SIMT 线程层级 + 显式存储层级）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Scalable parallel programming with CUDA |
+| 作者（前 3） | John R. Nickolls · Ian Buck · Michael Garland（共 **4** 位，含 Kevin Skadron；机构 **NVIDIA** / **University of Virginia**） |
+| 年份 | **2008**（ACM Queue，6(2):40–53；同年 IEEE Micro 亦有版本） |
+| 会议 / 期刊 | **ACM Queue** 6(2):40–53 |
+| 被引数 | **2509**（OpenAlex `10.1145/1365490.1365500`，查询日 **2026-12-12**；Crossref 1597）— ≥500 |
+| arXiv / DOI | 无 arXiv（2008 年期刊文章）｜DOI <https://doi.org/10.1145/1365490.1365500> |
+| 一句话贡献 | 系统给出 **CUDA 编程模型**：**thread / block / grid** 三层并行层级 + **每个 block 私有 shared memory + barrier 同步**，把 GPU 的 **SIMT 执行**与**显式存储层级**暴露给通用程序员；同一份代码按硬件规模缩放（「scalable」= 程序不随核数改写）。是通用 GPU 计算（GPGPU）从图形管线走向通用并行的奠基性论述。 |
+| 与我们工作的关系 | **pretrain（主 · GPU 训练/推理的 kernel 与存储层级；attention 分块、shared-memory tiling、occupancy）/ harness（次 · 吞吐与成本口径）/ zhulong（次 · 成本口径）**。<b>动作</b>：① 报训练吞吐须给 **occupancy / 寄存器与 shared-memory 压力 / 是否带宽受限**，别只报 tokens/s；② 与 Roofline（#728）、Amdahl（#810）、systolic（#800）合成「性能模型 → 并行映射 → 实测」轴；③ 现代 `cp.async`/TMA、FlashAttention 的 tiling 仍是本模型（存储层级 + 同步）的延伸。 |
+| 首次收录 | **2026-12-12**（r404 · 09:0x） |
+| 核验状态 | OpenAlex **`200`**（2509）+ Crossref **`200`**（1597；6(2):40–53）+ DOI `10.1145/1365490.1365500`；无 arXiv；PDF 因 ACM 付费墙**未取**（贡献据摘要/题名 + 领域公认表述，未逐字核原文）；条目级查重 0（CUDA 0 / Scalable Parallel Programming 0）。 |
+
+## 814. MapReduce: Simplified Data Processing on Large Clusters（大规模数据处理的 map/reduce 抽象 + 容错运行时）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | MapReduce: simplified data processing on large clusters |
+| 作者（前 3） | Jeffrey Dean · Sanjay Ghemawat（**2** 位；机构 **Google**） |
+| 年份 | **2004**（OSDI '04 原版）／本条目 **CACM 2008** 期刊版（51(1):107–113） |
+| 会议 / 期刊 | 原版 **OSDI '04**；期刊版 **Communications of the ACM** 51(1):107–113 |
+| 被引数 | **21112**（OpenAlex `10.1145/1327452.1327492`〔CACM 版〕，查询日 **2026-12-12**；Crossref 11762）— ≥500 |
+| arXiv / DOI | 无 arXiv（2004 年会议论文）｜CACM 版 DOI <https://doi.org/10.1145/1327452.1327492> |
+| 一句话贡献 | 把大规模数据处理抽象为 **map**（分片并行）与 **reduce**（聚合）两个用户函数，运行时负责**分区、调度、数据本地性、中间 shuffle、失败重试/容错**；用简单接口承载「几千台机器、TB 级数据、机器天天坏」的工程现实，成为后续分布式数据处理（Hadoop/Spark 等）的思想源头。 |
+| 与我们工作的关系 | **data（主 · 大规模语料清洗/去重/分片/shuffle 的并行范式与容错）/ harness（次 · 并行评测分发、失败重跑与幂等）/ zhulong（次 · 成本口径）**。<b>动作</b>：① 数据管线把「map 阶段可并行、reduce 阶段须确定性」写进规格，保证**重跑去重**与**幂等**；② 评测分发借鉴其**失败重试 + 数据本地性**，别把 infra 失败计为能力（铁律 2）；③ 与 LSM-tree（#698）、B-tree（#815）合成「数据处理 → 存储索引」轴。 |
+| 首次收录 | **2026-12-12**（r404 · 09:0x） |
+| 核验状态 | OpenAlex **`200`**（21112）+ Crossref **`200`**（11762；51(1):107–113）+ DOI `10.1145/1327452.1327492`；无 arXiv；PDF 因 ACM 付费墙**未取**（贡献据摘要/题名 + 领域公认表述，未逐字核原文）；条目级查重 0（MapReduce 0 / simplified data processing 0）。 |
+
+## 815. Organization and Maintenance of Large Ordered Indexes（B-tree · 平衡多路搜索树与数据库/文件系统索引）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Organization and maintenance of large ordered indexes |
+| 作者（前 3） | Rudolf Bayer · Edward M. McCreight（**2** 位；机构 **Purdue University**） |
+| 年份 | **1972**（Acta Informatica） |
+| 会议 / 期刊 | **Acta Informatica** 1(3):173–189 |
+| 被引数 | **1667**（OpenAlex `10.1007/BF00288683`，查询日 **2026-12-12**；Crossref 965）— ≥500 |
+| arXiv / DOI | 无 arXiv（1972 年期刊论文）｜DOI <https://doi.org/10.1007/BF00288683> |
+| 一句话贡献 | 提出 **B-tree**（平衡多路搜索树）：所有叶子同深度、节点多叉以匹配磁盘块大小，使**查找/插入/删除**均为 `O(log n)` 且**维持平衡**；把「大而有序的索引」组织成可高效维护的结构，成为数据库、文件系统与键值存储索引的通用基础（后衍生 B+ 树；LSM-tree 的 SSTable 亦以其为查询结构）。 |
+| 与我们工作的关系 | **data（主 · 索引/去重/检索；KV-store、向量库与倒排的底层查询结构）/ harness（次 · 评测结果/日志存储与检索）/ zhulong（次 · 成本与延迟口径）**。<b>动作</b>：① 造「检索/索引」类题须区分 **点查 vs 范围查 vs 顺序扫描** 的复杂度与 I/O 口径，别只报平均延迟；② KV-cache / 向量库选型要报 **写放大、缓存命中、叶子深度**，并与 B-tree / LSM-tree（#698）同 trace 对比；③ 与 Belady 页替换（#812）合成「存储层级 → 索引/替换 → 命中率」轴。 |
+| 首次收录 | **2026-12-12**（r404 · 09:0x） |
+| 核验状态 | OpenAlex **`200`**（1667）+ Crossref **`200`**（965；1(3):173–189）+ DOI `10.1007/BF00288683`；无 arXiv；PDF 因 Springer 付费墙**未取**（贡献据摘要/题名 + 领域公认表述，未逐字核原文）；条目级查重 0（Bayer 0 / large ordered indexes 0）。 |

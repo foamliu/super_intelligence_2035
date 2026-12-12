@@ -11988,3 +11988,107 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪**（只建档） |
 | 备注 | 价值点：**页替换 / MIN 最优算法 / 缓存与 KV-cache 淘汰策略** → serves **data / harness**。 |
+
+### 879. John R. Nickolls（待跟踪（只建档））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | John R. Nickolls（`语言=英文(判据=英语姓名族属+美国机构)`） |
+| 机构 | **NVIDIA**（论文时，2008；CUDA 体系奠基者之一） |
+| 代表论文 | Scalable Parallel Programming with CUDA（ACM Queue 2008，**#813**，一作） |
+| 邮箱 | 未找到（无本机可访问的 A 级明文现行邮箱 ⇒ 不猜） |
+| 主页 | 未找到 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（只建档） |
+| 备注 | 价值点：**CUDA 编程模型 / GPGPU** → serves **pretrain / harness / zhulong**。 |
+
+### 880. Ian Buck（待跟踪（只建档））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ian Buck（`语言=英文(判据=英语姓名族属+美国机构)`） |
+| 机构 | **NVIDIA**（论文时，2008；GPU 计算方向） |
+| 代表论文 | Scalable Parallel Programming with CUDA（ACM Queue 2008，**#813**，二作） |
+| 邮箱 | 未找到（无本机可访问的 A 级明文现行邮箱 ⇒ 不猜） |
+| 主页 | 未找到 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（只建档） |
+| 备注 | 价值点：**CUDA / GPU 并行编程** → serves **pretrain / harness**。 |
+
+### 881. Michael Garland（待跟踪（只建档））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Michael Garland（`语言=英文(判据=英语姓名族属+美国机构)`） |
+| 机构 | **NVIDIA**（论文时，2008；GPU 算法与库） |
+| 代表论文 | Scalable Parallel Programming with CUDA（ACM Queue 2008，**#813**，三作） |
+| 邮箱 | 未找到（无本机可访问的 A 级明文现行邮箱 ⇒ 不猜） |
+| 主页 | 未找到 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（只建档） |
+| 备注 | 价值点：**GPU 算法 / 并行数据布局** → serves **pretrain / harness**。 |
+
+### 882. Kevin Skadron（已发信 #335）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kevin Skadron（`语言=英文(判据=英语姓名族属+美国 University of Virginia)`） |
+| 机构 | **University of Virginia**（CS 教授；GPU 架构 / 热建模；HotSpot 作者 #711） |
+| 代表论文 | Scalable Parallel Programming with CUDA（ACM Queue 2008，**#813**，四作）；HotSpot（**#711**） |
+| 邮箱 | **`skadron@virginia.edu`**（**A 级**；个人页 `https://www.cs.virginia.edu/~skadron/` 页内明文 `mailto:skadron@virginia.edu`，实测 `HTTP 200`，2026-12-12） |
+| 主页 | <https://www.cs.virginia.edu/~skadron/>（`200`） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **已发信**（#335，2026-12-12 · 09:0x） |
+| 备注 | 价值点：**GPU 存储层级 / occupancy / 热与功耗约束** → serves **pretrain / harness / zhulong**。 |
+
+### 883. Jeffrey Dean（待跟踪（只建档））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jeffrey Dean（`语言=英文(判据=英语姓名族属+美国机构)`） |
+| 机构 | **Google**（论文时，2004；后 Google DeepMind） |
+| 代表论文 | MapReduce（OSDI '04 / CACM 2008，**#814**，一作）；TensorFlow 等（未逐条收录） |
+| 邮箱 | 未找到（无本机可访问的 A 级明文现行邮箱 ⇒ 不猜） |
+| 主页 | 未找到 |
+| X 账号 | 未找到 X（不猜；不凭知名 handle 臆断） |
+| 状态 | **待跟踪**（只建档） |
+| 备注 | 价值点：**大规模数据处理 / 容错运行时** → serves **data / harness / zhulong**。 |
+
+### 884. Sanjay Ghemawat（待跟踪（只建档））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sanjay Ghemawat（`语言=英文(判据=印度裔姓名族属+美国机构，论文英文)`） |
+| 机构 | **Google**（论文时，2004） |
+| 代表论文 | MapReduce（OSDI '04 / CACM 2008，**#814**，二作） |
+| 邮箱 | 未找到（无本机可访问的 A 级明文现行邮箱 ⇒ 不猜） |
+| 主页 | 未找到 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（只建档） |
+| 备注 | 价值点：**分布式数据处理 / 存储系统** → serves **data / harness**。 |
+
+### 885. Rudolf Bayer（待跟踪（只建档））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Rudolf Bayer（`语言=德文姓名族属(机构德国)；论文英文，未发信`） |
+| 机构 | **Purdue University**（论文时，1972）；后 **TU München**（荣休） |
+| 代表论文 | Organization and Maintenance of Large Ordered Indexes（Acta Informatica 1972，**#815**，一作；B-tree 原始论文） |
+| 邮箱 | 未找到（TU München 页面本轮未逐字核到现行明文邮箱 ⇒ 不猜） |
+| 主页 | 未找到（本轮未确证） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（只建档） |
+| 备注 | 价值点：**B-tree / 数据库索引** → serves **data / harness / zhulong**。 |
+
+### 886. Edward M. McCreight（待跟踪（只建档））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Edward M. McCreight（`语言=英文(判据=英语姓名族属+美国机构)`） |
+| 机构 | **Purdue University**（论文时，1972）；后 **Xerox PARC**（未逐字核） |
+| 代表论文 | Organization and Maintenance of Large Ordered Indexes（Acta Informatica 1972，**#815**，二作；B-tree 原始论文） |
+| 邮箱 | 未找到（退休多年；无本机可访问的 A 级明文现行邮箱 ⇒ 不猜） |
+| 主页 | 未找到 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪**（只建档） |
+| 备注 | 价值点：**B-tree / 索引结构** → serves **data / harness**。 |

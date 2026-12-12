@@ -42,9 +42,9 @@
 <div class="wrap">
 <header class="hero">
   <h1>论文观察日报 · 2026-12-12</h1>
-  <div class="sub">research 线 · 双轨（A 最新论文 50% / B 经典论文 50%）· <b>00:00 早报（r400）→ 03:00（r401）→ 06:00（r402 · B 轨硬件安全）</b></div>
-  <div class="meta">今日进度：A 轨 <b>5 / 5</b>（新日额度重置，一次收满）｜ B 轨 +9 → 809 ｜ 发信 3（#331–#333）｜ 回信 0 新</div>
-  <div class="meta">数据源：arXiv API（<code>export.arxiv.org</code>）+ OpenAlex / Crossref / S2 · 生成时间：2026-12-12 06:0x CST ｜ 共 5 篇 A 轨推荐 + 9 篇 B 轨经典（r400 +3 / r401 +3）</div>
+  <div class="sub">research 线 · 双轨（A 最新论文 50% / B 经典论文 50%）· <b>00:00 早报（r400）→ 03:00（r401）→ 06:00（r402 · 硬件安全）→ 09:00（r404 · 系统/数据基础）</b></div>
+  <div class="meta">今日进度：A 轨 <b>5 / 5</b>（新日额度重置，一次收满）｜ B 轨 +15 → 815 ｜ 发信 5（#331–#335）｜ 回信 0 新</div>
+  <div class="meta">数据源：arXiv API（<code>export.arxiv.org</code>）+ OpenAlex / Crossref / S2 · 生成时间：2026-12-12 09:0x CST ｜ 共 5 篇 A 轨推荐 + 15 篇 B 轨经典（r400 +3 / r401 +3 / r402 +3 / r403 +3 / r404 +3）</div>
 </header>
 <div class="note">⚠️ <b>推荐 = 待读线索，非结论</b>。所有论文数字均为<b>作者自报</b>，本线<b>未复现</b>；A 轨每条均有实测证据（abs 200 + PDF <code>%PDF-</code> + <code>pdftotext</code> 可解析），B 轨被引数三源核验并标注查询日。</div>
 <h3 class="sec">A 轨 · 今日推荐（5 / 5）</h3>
@@ -274,6 +274,49 @@
   <tr><td><b>designflow</b></td><td>造「可归约到 SAT」的等价/ATPG 题须给<b>归约规模（变量/子句）</b>并区分 worst-case 与典型实例可解（#811）；缓存/淘汰类题固定 trace 与容量、用 MIN 作可计算下界（#812）；并行 EDA 仿真题成本口径注明串行分数（#810）。</td></tr>
 </table>
 
+<h3 class="sec">B 轨 · 经典论文（r404 追加 +3 → 815 · GPU 编程模型 / 大规模数据处理 / B-tree 索引）</h3>
+<div class="card">
+  <h2>813. Scalable Parallel Programming with CUDA（GPU 编程模型 · SIMT 线程层级 + 显式存储层级）</h2>
+  <table class="kv">
+    <tr><th>出处 / 年份</th><td>ACM Queue 6(2):40–53（同年 IEEE Micro 亦有版本）· <b>2008</b> · John R. Nickolls · Ian Buck · Michael Garland · Kevin Skadron（NVIDIA / University of Virginia）· DOI <a href="https://doi.org/10.1145/1365490.1365500">10.1145/1365490.1365500</a></td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>2509</b> / Crossref <b>1597</b>（查询日 2026-12-12）</td></tr>
+    <tr><th>一句话贡献</th><td>系统给出 <b>CUDA 编程模型</b>：<b>thread / block / grid</b> 三层并行层级 + <b>每个 block 私有 shared memory + barrier 同步</b>，把 GPU 的 <b>SIMT 执行</b>与<b>显式存储层级</b>暴露给通用程序员；同一份代码按硬件规模缩放（程序不随核数改写），是 GPGPU 走向通用并行的奠基性论述。</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>pretrain（主 · GPU kernel 与存储层级；attention 分块、shared-memory tiling、occupancy）/ harness（次 · 吞吐与成本口径）/ zhulong（次 · 成本口径）</b>：动作 ① 报训练吞吐须给 <b>occupancy / 寄存器与 shared-memory 压力 / 是否带宽受限</b>，别只报 tokens/s；② 与 Roofline（#728）、Amdahl（#810）、systolic（#800）合成「性能模型 → 并行映射 → 实测」轴；③ 现代 <code>cp.async</code>/TMA、FlashAttention 的 tiling 仍是本模型（存储层级 + 同步）的延伸。</td></tr>
+    <tr><th>核验</th><td>OpenAlex 200（2509）+ Crossref 200（1597；6(2):40–53）+ DOI；无 arXiv；PDF 因 ACM 付费墙未取（贡献据题名/摘要 + 公认表述，未逐字核原文）；查重 0。</td></tr>
+  </table>
+</div>
+<div class="card">
+  <h2>814. MapReduce: Simplified Data Processing on Large Clusters（map/reduce 抽象 + 容错运行时）</h2>
+  <table class="kv">
+    <tr><th>出处 / 年份</th><td>原版 OSDI '04；期刊版 CACM 51(1):107–113 · <b>2004 / 2008</b> · Jeffrey Dean · Sanjay Ghemawat（Google）· DOI <a href="https://doi.org/10.1145/1327452.1327492">10.1145/1327452.1327492</a>（CACM 版）</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>21112</b> / Crossref <b>11762</b>（查询日 2026-12-12）</td></tr>
+    <tr><th>一句话贡献</th><td>把大规模数据处理抽象为 <b>map</b>（分片并行）与 <b>reduce</b>（聚合）两个用户函数，运行时负责<b>分区、调度、数据本地性、中间 shuffle、失败重试/容错</b>；用简单接口承载「几千台机器、TB 级数据、机器天天坏」的工程现实，是后续分布式数据处理的思想源头。</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>data（主 · 大规模语料清洗/去重/分片/shuffle 的并行范式与容错）/ harness（次 · 并行评测分发、失败重跑与幂等）/ zhulong（次 · 成本口径）</b>：动作 ① 数据管线把「map 可并行、reduce 须确定性」写进规格，保证<b>重跑去重</b>与<b>幂等</b>；② 评测分发借鉴其<b>失败重试 + 数据本地性</b>，别把 infra 失败计为能力（铁律 2）；③ 与 LSM-tree（#698）、B-tree（#815）合成「数据处理 → 存储索引」轴。</td></tr>
+    <tr><th>核验</th><td>OpenAlex 200（21112）+ Crossref 200（11762；51(1):107–113）+ DOI；无 arXiv；PDF 因 ACM 付费墙未取（贡献据题名/摘要 + 公认表述，未逐字核原文）；查重 0。</td></tr>
+  </table>
+</div>
+<div class="card">
+  <h2>815. Organization and Maintenance of Large Ordered Indexes（B-tree · 平衡多路搜索树与索引）</h2>
+  <table class="kv">
+    <tr><th>出处 / 年份</th><td>Acta Informatica 1(3):173–189 · <b>1972</b> · Rudolf Bayer · Edward M. McCreight（Purdue University）· DOI <a href="https://doi.org/10.1007/BF00288683">10.1007/BF00288683</a></td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>1667</b> / Crossref <b>965</b>（查询日 2026-12-12）</td></tr>
+    <tr><th>一句话贡献</th><td>提出 <b>B-tree</b>（平衡多路搜索树）：所有叶子同深度、节点多叉以匹配磁盘块大小，使<b>查找/插入/删除</b>均为 <code>O(log n)</code> 且<b>维持平衡</b>；成为数据库、文件系统与键值存储索引的通用基础（后衍生 B+ 树；LSM-tree 的 SSTable 亦以其为查询结构）。</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>data（主 · 索引/去重/检索；KV-store、向量库与倒排的底层查询结构）/ harness（次 · 评测结果/日志存储与检索）/ zhulong（次 · 成本与延迟口径）</b>：动作 ① 造「检索/索引」类题须区分 <b>点查 vs 范围查 vs 顺序扫描</b> 的复杂度与 I/O 口径，别只报平均延迟；② KV-cache / 向量库选型要报 <b>写放大、缓存命中、叶子深度</b>，并与 B-tree / LSM-tree（#698）同 trace 对比；③ 与 Belady 页替换（#812）合成「存储层级 → 索引/替换 → 命中率」轴。</td></tr>
+    <tr><th>核验</th><td>OpenAlex 200（1667）+ Crossref 200（965；1(3):173–189）+ DOI；无 arXiv；PDF 因 Springer 付费墙未取（贡献据题名/摘要 + 公认表述，未逐字核原文）；查重 0。</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">对各线的可执行建议（r404 · B 轨补充）</h3>
+<table class="lines">
+  <tr><th>线</th><th>可执行建议</th></tr>
+  <tr><td><b>pretrain</b></td><td>① 报训练吞吐时补 <b>occupancy、寄存器/shared-memory 压力、带宽受限与否</b>（#813），与 Roofline（#728）、Amdahl（#810）并列；② 用 CUDA 存储层级模型定位「算力利用率低」是 tiling/occupancy 还是通信/串行分数。</td></tr>
+  <tr><td><b>vision</b></td><td>无直接建议（本轮 3 篇为 GPU 编程模型 / 分布式数据处理 / 索引结构经典，与视觉编码器、图文对、RL 无强关联；不硬凑）。</td></tr>
+  <tr><td><b>harness</b></td><td>① 并行评测分发借鉴 MapReduce 的<b>失败重试 + 数据本地性 + 幂等</b>（#814），infra 失败单列不计能力；② 结果/日志存储用 B-tree 口径报<b>点查/范围查</b>延迟与写放大（#815）。</td></tr>
+  <tr><td><b>data</b></td><td>① 语料清洗/去重管线按「map 可并行、reduce 须确定性」设计，保证<b>重跑去重与幂等</b>（#814）；② 索引/向量库选型同 trace 对比 <b>B-tree（#815）vs LSM-tree（#698）</b> 的点查/范围查/写放大；③ 与页替换（#812）合成「存储层级 → 索引/替换 → 命中率」。</td></tr>
+  <tr><td><b>zhulong</b></td><td>成本口径补 GPU 存储层级/带宽受限属性（#813）与索引/检索的 I/O 口径（#815）；并行评测的失败重跑单列 infra（#814），别混入 Pass@1。</td></tr>
+  <tr><td><b>designflow</b></td><td>「检索/索引」「数据处理」类题的判分区分<b>点查/范围查/顺序扫描</b>与 <b>I/O 复杂度</b>（#815）；并行仿真/回归题的失败重跑按 MapReduce 口径做幂等、可复现（#814）。</td></tr>
+</table>
+
 <h3 class="sec">附录 · 本轮检索与核验</h3>
 <ul class="small">
   <li><b>检索</b>：<code>arxiv_fetch.py --fetch --json --seen SEEN.md</code>，15 条查询（LLM / SLM / 多模态 / agent harness / 邻域），限速 ≥3.2s；<b>15/15 带回数据</b>（<code>nb-alignment</code> 一次 30s 读超时后重试成功，<code>kept 36</code>），去重后候选 <b>241</b>，按 72h 窗口与关注领域筛出 5 篇。</li>
@@ -287,6 +330,9 @@
   <li><b>B 轨核验（r403 追加）</b>：OpenAlex 3/3 <code>200</code>（5711 / 8588 / 2081）+ Crossref 3/3 <code>200</code>（2260 / 3329 / 1191）+ DOI 3/3；三篇均非 arXiv（1966/1967/1971 年期刊/会议）；PDF 因 ACM/IBM 付费墙未取（贡献据题名/摘要 + 公认表述，未逐字核原文，已标注）；3 条条目级查重 0 命中（Amdahl 0 / complexity of theorem-proving 0 / Belady 0）。<b>B 轨选择理由（r403 真空白）</b>：并行加速上限（Amdahl）、计算复杂度/NP-完全（Cook）、页替换/MIN（Belady）此前清单均无对应条目（grep 0）。</li>
   <li><b>发信（r403）</b>：#334 Stephen A. Cook〔Cook 定理 #811，<code>sacook@cs.toronto.edu</code> A 级，英文 178 词〕<code>SENT OK 06:15:24</code>；今日 <b>4/12</b>；Amdahl 已故（留史）、Belady 无 A 级现行邮箱（只建档）⇒ 守「发得对」不猜地址。草稿+正文发送前入仓。</li>
   <li><b>回信（r403）</b>：IMAP 只读 INBOX <b>103</b>，<code>SINCE 12-Dec-2026</code> = <b>0</b> ⇒ <b>0 新实质回信、0 新退信</b>；累实 <b>15 信/14 人 ≈4.52%</b> + 婉拒 2 = 回复 <b>17 封/15 人 ≈5.12%</b>（17/332）。</li>
+  <li><b>B 轨核验（r404 追加）</b>：OpenAlex 3/3 <code>200</code>（2509 / 21112 / 1667）+ Crossref 3/3 <code>200</code>（1597 / 11762 / 965）+ DOI 3/3；三篇均非 arXiv（1972/2004/2008 年期刊/会议）；PDF 因 ACM/Springer 付费墙未取（贡献据题名/摘要 + 公认表述，未逐字核原文，已标注）；3 条条目级查重 0 命中（CUDA 0 / MapReduce 0 / large ordered indexes 0）。<b>B 轨选择理由（r404 真空白）</b>：GPU 编程模型（CUDA）、大规模数据处理范式（MapReduce）、B-tree 索引此前清单均无对应条目（grep 0）——补「系统/数据基础」轴。</li>
+  <li><b>发信（r404）</b>：#335 Kevin Skadron〔CUDA #813，<code>skadron@virginia.edu</code> A 级，英文 167 词〕<code>SENT OK 09:02:17</code>；今日 <b>5/12</b>；其余 7 位作者无 A 级明文现行邮箱 ⇒ 只建档，守「发得对」不猜地址。草稿+正文发送前入仓。</li>
+  <li><b>回信（r404）</b>：IMAP 只读 INBOX，<code>SINCE 12-Dec-2026</code> = <b>0</b> ⇒ <b>0 新实质回信、0 新退信</b>；累实 <b>15 信/14 人 ≈4.50%</b> + 婉拒 2 = 回复 <b>17 封/15 人 ≈5.11%</b>（17/333）。</li>
   <li><b>news_ready</b> 0 条（本轮 5 篇均为方法/基准，无「发布/首次/开源」事件点，不硬凑）· <b>voice_ready</b> 0 条（本轮未新增可核验研究者言论）。</li>
 </ul>
 
