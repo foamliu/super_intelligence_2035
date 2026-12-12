@@ -1,10 +1,10 @@
-WAITING: 0 — **🟢 训练健康(iter=461663·loss=1.587/avg20=1.516·grad-norm=0.105/avg20=0.121·0NaN·0Skip·57663点·16GPU 100%·step~7.8s)·**460k L1 ✅COMPLETE Avg=60.0%·**460k L2 RUNNING(GSM8K✅7.0%·MATH✅4.0%·HumanEval 51/100 pass@1=41.2%·~25s/prob·ETA~12:05·后续mbpp/bbh/mmlu·全6集ETA~14:30)·ckpt=460000(✅08:04)·next=462k(ETA~12:28)·next eval=470k·L1+L2 autoqueue存活·报告自动刷新(含460k L1+MiniCPM5-2B参照线)·ETA~2027-01-03**
+WAITING: 0 — **🟢 训练健康(iter~461700·step~8.0s·0NaN·0Skip·16GPU 100%)·**460k L1 ✅COMPLETE Avg=60.0%·**460k L2 RUNNING(GSM8K✅7.0%·MATH✅4.0%·HumanEval 67/100 pass@1=38.8%·~25s/prob·ETA~12:10·后续mbpp/bbh/mmlu·全6集ETA~14:30)·ckpt=460000(✅08:04)·next=462k(ETA~12:32)·next eval=470k·L1+L2 autoqueue存活·报告自动刷新(含460k L1+MiniCPM5-2B参照线)·ETA~2027-01-03**
 
 > MiniCPM5-2B 参照 L1 Avg=66.12% / L2 Avg=58.50%（llama.cpp, limit=100）
 
-> 📋 **心跳（11:44·12-12）· ✅ 训练健康·iter=461663/700k(TB step=461663·lm loss=1.587/avg20=1.516·grad-norm=0.105/avg20=0.121(last5=[0.347,0.112,0.144,0.100,0.105]正常)·lr=0.001·loss-scale=1.0·0NaN·57663采样点·step~7.8s)·.12 8×100%/75GB+.29 8×96-100%/75GB(16GPU全活)·**460k L1 ✅COMPLETE**: Avg=60.0% · L2 autoqueue(PID2611414 alive·460k GSM8K✅7.0%·MATH✅4.0%·HumanEval 51/100 pass@1=41.2%(PID2922230·~25s/prob·ETA~12:05)·后续mbpp/bbh/mmlu·全6集ETA~14:30)·L1 autoqueue(PID3110126 alive·done 460k·sleeping→470k)·报告已刷新(含460k L1+MiniCPM5-2B参照线)·ckpt=460000(✅08:04)·next ckpt=462000(ETA~12:28)·next eval=470k·eval未拖训练·**下轮**:监控训练→等460k L2 HumanEval完成(~12:05)→后续mbpp/bbh/mmlu→报告自动含460k L2
+> 📋 **心跳（11:52·12-12）· ✅ 训练健康·iter~461700/700k(step~8.0s·0NaN·0Skip·16GPU全活)·.12 8×100%/75GB+.29 8×100%/75GB·**460k L1 ✅COMPLETE**: Avg=60.0% · L2 autoqueue(PID2611414 alive·460k GSM8K✅7.0%·MATH✅4.0%·HumanEval 67/100 pass@1=38.8%(PID2922230·~25s/prob·ETA~12:10)·后续mbpp/bbh/mmlu·全6集ETA~14:30)·L1 autoqueue(PID3110126 alive·done 460k·sleeping→470k)·报告已刷新(含460k L1+MiniCPM5-2B参照线)·ckpt=460000(✅08:04)·next ckpt=462000(ETA~12:32)·next eval=470k·eval未拖训练·**下轮**:监控训练→等460k L2 HumanEval完成(~12:10)→后续mbpp/bbh/mmlu→报告自动含460k L2
 
-> 📦 12:00 心跳已归档（iter~461601·460k L2 HumanEval 32/100 RUNNING）
+> 📦 11:44 心跳已归档（iter~461663·460k L2 HumanEval 51/100 RUNNING）
 
 > 📋 **心跳（10:50·12-12）· ✅ 训练健康·iter=461189/700k(TB step=461189·lm loss=1.471/avg20=1.516·grad-norm=0.084/avg20=0.094·lr=0.001·loss-scale=1.0·step~8s·0NaN·0Skip·batch-size=256)·.12 8×96-100%/75GB + .29 8×97-100%/75GB(16GPU全活)·**460k L1 ✅COMPLETE**: Avg=60.0%(↑新高!) · L2 autoqueue(PID2611414 alive·460k GSM8K✅7.0%·MATH 40/100 RUNNING acc=0/40 ~41s/prob·ETA~14:00全6集完)·L1 autoqueue(PID3110126 alive·done 460k·sleeping→470k)·报告已刷新(含460k L1+MiniCPM5-2B参照线)·ckpt=460000(✅08:04)·next ckpt=462000(ETA~12:40·811步×8s≈1.8h)·next eval=470k·eval未拖训练·**下轮**:监控训练→等460k L2完成(~14:00)→报告自动含460k L2 → 已归档
 
