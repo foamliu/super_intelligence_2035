@@ -17100,3 +17100,121 @@ echo "=== DONE 146 ==="
 [时钟] now=2026-11-17 22:48:18
 === DONE 146 ===
 ```
+
+---
+
+## RUN_ID 147 · 2026-12-12 09:06:15 · host=`hfeg0tedaap02` · exit=0
+
+**命令**
+```bash
+set -u
+IP=10.129.32.75
+H="/tmp/zh_scan_8650_8670_$(date +%Y%m%d_%H%M%S)"
+mkdir -p "$H"
+echo "=== RUN_ID 147 | scan $IP:8650-8670 | $(date '+%F %T') | host=$(hostname) ==="
+
+echo "== A. 主机存活判定（避免把「主机宕」误报成「端口全关」）=="
+ping -c 3 -W 2 "$IP" 2>&1 | tail -3
+echo "-- 22 端口（基线）--"
+timeout 5 bash -c "echo > /dev/tcp/$IP/22" 2>/dev/null && echo "  22 OPEN" || echo "  22 closed/timeout"
+
+echo ""
+echo "== B. 8650-8670 逐端口扫描（TCP connect，2s 超时）=="
+OPEN=""
+for p in $(seq 8650 8670); do
+  if timeout 2 bash -c "echo > /dev/tcp/$IP/$p" 2>/dev/null; then
+    echo "  $p OPEN"
+    OPEN="$OPEN $p"
+  else
+    echo "  $p closed"
+  fi
+done
+
+echo ""
+echo "== C. 结果汇总 =="
+if [ -z "$OPEN" ]; then
+  echo "  RESULT: 21/21 全 closed（无端口漂移）"
+else
+  echo "  RESULT: OPEN 端口 =$OPEN"
+  echo "  ⇒ 疑似端口漂移，逐个做指纹（见 D）"
+fi
+
+echo ""
+echo "== D. 对 OPEN 端口做指纹（http_code + banner）=="
+for p in $OPEN; do
+  echo "--- port $p ---"
+  timeout 5 curl -sS -m 4 -o /dev/null -w "  http_code=%{http_code}\n" "http://$IP:$p/" 2>&1
+  timeout 5 curl -sS -m 4 "http://$IP:$p/" 2>&1 | head -c 200
+  echo ""
+done
+
+echo ""
+echo "== E. 对照：本机已知端口（看是否只有 .75 挂了）=="
+for p in 8670 8664 8653 8669 22; do
+  timeout 2 bash -c "echo > /dev/tcp/127.0.0.1/$p" 2>/dev/null \
+    && echo "  localhost:$p OPEN" \
+    || echo "  localhost:$p closed"
+done
+
+echo ""
+echo "== F. 判定提示（照此下结论）=="
+echo "  ping 通 + 22 开 + 有 OPEN   ⇒ 端口漂移（主机活着）"
+echo "  ping 通 + 22 通 + 21 全关   ⇒ 服务全挂但主机在线"
+echo "  ping 不通 + 22 timeout + 全关 ⇒ 确认整机宕"
+echo "  ping 不通 但有端口 OPEN     ⇒ 异常（防火墙/NAT），不下结论"
+
+echo "=== DONE 147 | $(date '+%F %T') | artifacts: $H ==="
+```
+
+**输出**
+```
+=== RUN_ID 147 | scan 10.129.32.75:8650-8670 | 2026-12-12 09:06:15 | host=hfeg0tedaap02 ===
+== A. 主机存活判定（避免把「主机宕」误报成「端口全关」）==
+--- 10.129.32.75 ping statistics ---
+3 packets transmitted, 0 received, 100% packet loss, time 2043ms
+
+-- 22 端口（基线）--
+  22 closed/timeout
+
+== B. 8650-8670 逐端口扫描（TCP connect，2s 超时）==
+  8650 closed
+  8651 closed
+  8652 closed
+  8653 closed
+  8654 closed
+  8655 closed
+  8656 closed
+  8657 closed
+  8658 closed
+  8659 closed
+  8660 closed
+  8661 closed
+  8662 closed
+  8663 closed
+  8664 closed
+  8665 closed
+  8666 closed
+  8667 closed
+  8668 closed
+  8669 closed
+  8670 closed
+
+== C. 结果汇总 ==
+  RESULT: 21/21 全 closed（无端口漂移）
+
+== D. 对 OPEN 端口做指纹（http_code + banner）==
+
+== E. 对照：本机已知端口（看是否只有 .75 挂了）==
+  localhost:8670 closed
+  localhost:8664 closed
+  localhost:8653 closed
+  localhost:8669 closed
+  localhost:22 OPEN
+
+== F. 判定提示（照此下结论）==
+  ping 通 + 22 开 + 有 OPEN   ⇒ 端口漂移（主机活着）
+  ping 通 + 22 通 + 21 全关   ⇒ 服务全挂但主机在线
+  ping 不通 + 22 timeout + 全关 ⇒ 确认整机宕
+  ping 不通 但有端口 OPEN     ⇒ 异常（防火墙/NAT），不下结论
+=== DONE 147 | 2026-12-12 09:07:06 | artifacts: /tmp/zh_scan_8650_8670_20261212_090615 ===
+```
