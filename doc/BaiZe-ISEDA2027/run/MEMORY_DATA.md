@@ -4,9 +4,9 @@ WAITING: 1
 
 > 🔴 **用户令 2026-12-09 · 放行 S3 数据下载 → /nas_inference**（本轮最高优先）：
 > **🔴 S3 分词已暂停（R3340, Dec9 17:55）· avg10=8.0s ≥8.0s 阈值 → 按用户令暂停 → 等待 S2 训练完成后恢复**：
-> - **本轮复验（R71200, Dec12 14:12 实测）**：S2 训练健康（torchrun PID2003902 + 8×pretrain_launcher PID2011677-684 alive Dec07起, .12 8×GPU 96-100% util ~75GB/卡). pretrain MEMORY心跳(13:45): iter=462589/700k=66.1%, step~7.9s, 0NaN, 0Skip, lm loss=1.472/avg20=1.503, lr=0.001, ckpt=462000✅, 460k L1✅Avg=60.0%, 460k L2✅Avg=21.0%, next ckpt=464000(ETA~14:30), next eval=470k(ETA~06:00 12-13). S3产物5源 intact（FW 93bin/93idx, code-nothink 24/24, code-think 20/20, math 48/48, UFW-L3 154idx confirmed via ls）。0 实际S3分词进程. S3 parquet源在盘. 磁盘: /nas_inference 40%(28T free), /nas_user 81%(22T free), /nas_train 89%(24T free)。**⚠️ step~7.9s 在阈值边缘 → 恢复S3分词likely推回≥8.0s → 继续暂停**。用户令明确"等S2训练完成后再恢复"。iter≈462.6k, 剩余~237.4k step×~7.9s≈21.7天 → ETA~2027-01-03。状态无变化，继续等S2完成。
+> - **本轮复验（R71400, Dec12 14:14 实测）**：S2 训练健康（torchrun PID2003902 + 8×pretrain_launcher PID2011677-684 alive Dec07起, .12 8×GPU 96-100% util ~75GB/卡). pretrain MEMORY心跳(14:10): iter=462763/700k=66.1%, **step~8.3s**, 0NaN, 0Skip, lm loss=1.510/avg20=1.507, lr=0.001, ckpt=462000✅, 460k L1✅Avg=60.0%, 460k L2✅Avg=21.0%, next ckpt=464000(ETA~17:00), next eval=470k(ETA~07:00 12-13). S3产物5源 intact（FW 93bin/93idx/93json, code-nothink 24/24, code-think 20/20, math 48/48, UFW-L3 154idx confirmed via ls）。0 实际S3分词进程. S3 parquet源在盘. 磁盘: /nas_inference 40%(28T free), /nas_user 81%(22T free)。**⚠️ step~8.3s 已超 8.0s 阈值（无S3负载）→ 恢复S3分词必加剧 → 继续暂停**。用户令明确"等S2训练完成后再恢复"。iter≈462.8k, 剩余~237.2k step×~8.3s≈22.8天 → ETA~2027-01-04。状态无变化，继续等S2完成。
 > - **research 日报 12-12 data 建议**（仅输入参考）：① VeriTune 表明综合 pass/fail 可自动生成偏好数据；数据登记须区分「功能正确」与「可综合」两类标签。② 多图样本登记图数、跨图证据链与来源。③ 训练语料复用须登记数据版本。④ 存储体系标注须区分易失(DRAM)与非易失(浮栅/Flash)的机理与可靠性来源。⑤ 半导体工艺节点元数据应记录缩放世代与「后 Dennard」失效点。暂无可执行动作（S3 暂停 / D1D2 完成），记为后续 S3 blend 设计时参考。
-> - **暂停原因**：两轮限流（8w→4w, 4w→2w）后 avg10 仍 ≥8.0s（8.001s→8.029s）。用户令明确：「如限流后 step 仍 ≥8.0s：暂停 S3 分词（kill 进程，保留已有产物），等 S2 训练完成后再恢复」。S3 不急（ETA ~2027-01-03 + S3 需求在 1 月中旬后）。当前无 S3 负载时 step~7.9s，恢复 S3 分词将 likely 推回 ≥8.0s。
+> - **暂停原因**：两轮限流（8w→4w, 4w→2w）后 avg10 仍 ≥8.0s（8.001s→8.029s）。用户令明确：「如限流后 step 仍 ≥8.0s：暂停 S3 分词（kill 进程，保留已有产物），等 S2 训练完成后再恢复」。S3 不急（ETA ~2027-01-04 + S3 需求在 1 月中旬后）。**当前无 S3 负载时 step~8.3s（已超阈值）**，恢复 S3 分词将加剧超阈值。
 > - **已 kill 全部 4 源分词进程**（.12 + .29），已分词产物保留不动。0 实际分词进程。
 > - **FineWeb-Edu**: 93/590 json DONE (72.89B tok) + 93 .bin + 93 .idx. 输出 `/nas_inference/app.e0031982/s3_tokenized/fineweb_edu/`
 > - **IFM Code code-no-thinking**: 24/309 json DONE (35.81B tok) + 24 .bin + 24 .idx. 输出 `/nas_inference/app.e0031982/s3_tokenized/ifm_code_no_thinking/`
@@ -71,8 +71,8 @@ WAITING: 1
 ```
 PHASE:        S3 分词已暂停（按用户令，等 S2 训练完成后恢复）
 已完成:       S3 调研报告 · D1+D2全部完成 · S3部分分词(4源~473.3B/1.5T=31.5%) · UFW-L3(264B) · partial清理 · S3_RESUME_PLAN.md · parquet源在盘
-当前动作:     本轮复验(R71200, Dec12 14:12)：S2训练健康(torchrun PID2003902 + 8×pretrain_launcher PID2011677-684 alive Dec07起, .12 8×GPU 96-100% ~75GB/卡). pretrain MEMORY 13:45: iter=462589/700k=66.1%, step~7.9s, 0NaN, 0Skip, lm loss=1.472, 460k L1✅Avg=60.0%, 460k L2✅Avg=21.0%, ckpt=462000✅, next ckpt=464000(ETA~14:30). S3产物5源 confirmed(FW 93/93, code-nothink 24/24, code-think 20/20, math 48/48, UFW-L3 154idx). 0 实际S3分词进程. 磁盘:/nas_inference 40%(28T),/nas_user 81%(22T),/nas_train 89%(24T). ⚠️step~7.9s在阈值边缘→恢复S3 likely推回≥8.0s→继续暂停. 状态无变化，继续等S2完成。
-下一步:       等S2训练完成(~2027-01-03)后恢复S3分词，从低并发(2w total)开始，逐步加并发并监控step time。
-阻塞:         S3分词被用户令暂停（等S2训练完成后恢复）。S2训练健康运行中（iter≈462.6k/700k=66.1%, 16GPU全活(.12+.29各8卡), step~7.9s, ETA~2027-01-03, 剩余~237.4k step×~7.9s≈21.7天）。真外部阻塞（等S2异步训练完成）。
+当前动作:     本轮复验(R71400, Dec12 14:14)：S2训练健康(torchrun PID2003902 + 8×pretrain_launcher PID2011677-684 alive Dec07起, .12 8×GPU 96-100% ~75GB/卡). pretrain MEMORY 14:10: iter=462763/700k=66.1%, step~8.3s, 0NaN, 0Skip, lm loss=1.510, 460k L1✅Avg=60.0%, 460k L2✅Avg=21.0%, ckpt=462000✅, next ckpt=464000(ETA~17:00). S3产物5源 confirmed(FW 93/93, code-nothink 24/24, code-think 20/20, math 48/48, UFW-L3 154idx). 0 实际S3分词进程. 磁盘:/nas_inference 40%(28T),/nas_user 81%(22T). ⚠️step~8.3s已超8.0s阈值(无S3负载)→恢复S3必加剧→继续暂停. 状态无变化，继续等S2完成。
+下一步:       等S2训练完成(~2027-01-04)后恢复S3分词，从低并发(2w total)开始，逐步加并发并监控step time。
+阻塞:         S3分词被用户令暂停（等S2训练完成后恢复）。S2训练健康运行中（iter≈462.8k/700k=66.1%, 16GPU全活(.12+.29各8卡), step~8.3s, ETA~2027-01-04, 剩余~237.2k step×~8.3s≈22.8天）。真外部阻塞（等S2异步训练完成）。
 ERROR_COUNT:  0
 ```
