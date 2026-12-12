@@ -1,8 +1,8 @@
 WAITING: 0
 
-> 🚀 wake#21200 2026-12-12 11:27 · **心跳 · P11 step 190 仍为最新（日志缓冲 · 进程健康 etimes~21400s · ~step 198 · step 200 预计 ~11:31 刷出）· 报告 v263 无变化**：
-> P11 VA-SPO 训练健康运行中（PID 1379143 · 101% CPU · GPU6 32% · 24GB mem · etimes~21400s）。日志最新仍为 step 190（reward=0.550 · flush=True 但每 10 步输出一次 · 当前约 step 198 · step 200 预计 ~11:31）。.75+36.15 仍不可达=infra。P12 DPO watcher 就绪（PID 1566248）。报告 v263 无需更新（无新数据）。
-> **下一步**：① 等待 step 200 刷出 → 更新报告；② P11 eval → P12 DPO 自动启动；③ 方案 A/F（待 .75 恢复）。**WAITING: 0**。
+> 🚀 wake#21200 2026-12-12 11:30 · **心跳 · P11 step 200 刷出（reward=1.000 完全回弹！· exact=1.000 · ratio=0.300 · sig_r=0.046 · elapsed=21054s · adapter@200 saved）· 报告 v263→v264**：
+> P11 VA-SPO step 200 日志已确认（reward=1.000 完全回弹 · exact=1.000 · ratio=0.300 · sig_r=0.046 · adapter@50/100/150/200 saved · 进程健康 PID 1379143 · 101% CPU · GPU6 32% · 24GB mem · etimes~21600s）。reward 震荡持续（step 190=0.550 → step 200=1.000 第九次回弹至 1.0）。.75+36.15 仍不可达=infra。P12 DPO watcher 就绪（PID 1566248）。报告全量更新 v263→v264（step 190→200 · ETA 3.2h→2.9h）。
+> **下一步**：① 监控 P11 训练（ETA ~14:25）；② P11 eval → P12 DPO 自动启动；③ 方案 A/F（待 .75 恢复）。**WAITING: 0**。
 
 > 📦 wake#21000（2026-12-12 11:14 · 心跳 · P11 step 190 · 报告 v263）已降级至下方历史区。
 
@@ -121,13 +121,13 @@ WAITING: 0
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | P11 VA-SPO 训练中 · GPU6 · step ~198/300（日志最新=step 190 · reward=0.550 · ETA ~3h（~14:20）· P12 DPO watcher 就绪 · wake#21200 |
+| PHASE | P11 VA-SPO 训练中 · GPU6 · step 200/300（reward=1.000 完全回弹 · exact=1.000 · ratio=0.300 · sig_r=0.046 · adapter@50/100/150/200 saved）· ETA ~2.9h（~14:25）· P12 DPO watcher 就绪 · wake#21200 |
 | WAITING | 0 |
 | 已完成 | P0-P10 全闭合✅ · 论文 P0-P10 回填+clean compile✅ · token 选择器全 9 臂✅ · P10 77.5% vs P0 p=0.0004 显著正 vs P8 p=0.022 显著正(fix 生效) vs P7 p=0.180 NS✅ · P9 80.0% vs P0 NS vs P7 NS✅ · P8 GRPO 70.83% vs P7 p=0.0026 显著负✅ · P7 82.5% 新高✅ · P6 76.67%✅ · WaveView p=0.008✅ · 方法论报告✅ · 评测集 120 题 18 技能✅ |
-| 当前动作 | P11 VA-SPO 训练中（step 190/300 · reward=0.550 · exact=0.500 · ratio=0.300 · sig_r=0.068 · adapter@50/100/150 saved）· P12 DPO watcher 就绪（待 P11 eval 自动启动）· P12 脚本编译通过 ✅ |
+| 当前动作 | P11 VA-SPO 训练中（step 200/300 · reward=1.000 完全回弹 · exact=1.000 · ratio=0.300 · sig_r=0.046 · adapter@50/100/150/200 saved）· P12 DPO watcher 就绪（待 P11 eval 自动启动）· P12 脚本编译通过 ✅ |
 | 下一步 | P11 eval → P12 DPO 自动启动（watcher 就绪）→ 论文回填（如显著） · 方案 A/F（待 .75 恢复） |
 | 阻塞 | .75+36.15 不可达=infra |
-| 更新 | **2026-12-12 (wake#21200)**：P11 VA-SPO 训练健康运行中（~step 198/300 · 日志最新=step 190 · reward=0.550 · etimes~21400s · step 200 预计 ~11:31 刷出）· ETA ~3h（~14:20）· P12 DPO watcher 就绪（PID 1566248）· 报告 v263 无变化 · .75+36.15 仍不可达=infra。 |
+| 更新 | **2026-12-12 (wake#21200)**：P11 VA-SPO step 200/300（reward=1.000 完全回弹 · exact=1.000 · ratio=0.300 · sig_r=0.046 · elapsed=21054s · adapter@50/100/150/200 saved）· ETA ~2.9h（~14:25）· 第九次回弹至 1.0 · P12 DPO watcher 就绪（PID 1566248）· 报告 v264 更新 · .75+36.15 仍不可达=infra。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
