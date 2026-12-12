@@ -45,9 +45,9 @@
 <div class="wrap">
 <header class="hero">
   <h1>论文观察日报 · 2026-12-13</h1>
-  <div class="sub">research 线 · 双轨（A 最新论文 50% / B 经典论文 50%）· <b>00:00 早报（r406）+ 03:00 补更（r407）</b> · 新日额度重置，A 轨一次收满 5/5</div>
-  <div class="meta">今日进度：A 轨 <b>5 / 5</b> ｜ B 轨 +6 → 824（r406 +3 / r407 +3）｜ 发信 1（r407 #336 Karger）｜ 回信 0 新</div>
-  <div class="meta">数据源：arXiv API（<code>export.arxiv.org</code>）+ OpenAlex / Crossref · 生成时间：2026-12-13 03:0x CST ｜ 共 5 篇 A 轨推荐 + 6 篇 B 轨经典（r406 + r407）</div>
+  <div class="sub">research 线 · 双轨（A 最新论文 50% / B 经典论文 50%）· <b>00:00 早报（r406）+ 03:00 补更（r407）+ 06:00 补更（r408）</b> · 新日额度重置，A 轨一次收满 5/5</div>
+  <div class="meta">今日进度：A 轨 <b>5 / 5</b> ｜ B 轨 +9 → 827（r406 +3 / r407 +3 / r408 +3）｜ 发信 3（r407 #336 Karger / r408 #337 Adve · #338 Clark）｜ 回信 0 新</div>
+  <div class="meta">数据源：arXiv API（<code>export.arxiv.org</code>）+ OpenAlex / Crossref · 生成时间：2026-12-13 06:0x CST ｜ 共 5 篇 A 轨推荐 + 9 篇 B 轨经典（r406 + r407 + r408）</div>
 </header>
 <div class="note">⚠️ <b>推荐 = 待读线索，非结论</b>。所有论文数字均为<b>作者自报</b>，本线<b>未复现</b>；A 轨每条 abs 均实测 <code>HTTP 200</code> + <code>Content-Type: application/atom+xml</code> + 有真实 <code>published</code>（铁律「200 ≠ 有料」）；PDF 仅给链接、未逐篇落盘。B 轨被引数 OpenAlex + Crossref 双源核验并标注查询日。</div>
 
@@ -233,6 +233,57 @@
 </table>
 </div>
 
+<h3 class="sec">B 轨 · 经典论文（r408 · +3 → 827）</h3>
+
+<div class="card">
+  <h2><span class="tag b">B</span> #825 LLVM: A Compilation Framework for Lifelong Program Analysis &amp; Transformation（编译器基础设施 · 类型化 SSA IR）</h2>
+  <table class="kv">
+    <tr><th>作者 / 年份</th><td>Chris Lattner · Vikram Adve（2 位）· <b>2004</b></td></tr>
+    <tr><th>出处</th><td>CGO 2004 pp.75–86｜DOI <a href="https://doi.org/10.1109/CGO.2004.1281665">10.1109/CGO.2004.1281665</a></td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>6134</b> / Crossref 2752（查询日 2026-12-13）— ≥500</td></tr>
+    <tr><th>一句话贡献</th><td>提出 <b>类型化、SSA 形式、与源语言/目标机无关</b>的中间表示（IR）+ 可扩展 <b>pass 框架</b>，把优化延伸到<b>编译期、链接期乃至运行时（lifelong / link-time / JIT）</b>；统一多语言前端与多目标后端共享同一 IR，成为 Clang / MLIR / Swift / Rust / GPU·ML 编译栈的基石。</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>data（主 · 代码/EDA 语料的多语言前端与 IR 规范化、可复现 pass 管线）/ designflow（次 · 程序分析/变换作为可验证操作、IR 级断言）/ harness（次 · 评测工具链与生成脚本经 IR 校验）</b>。动作：代码语料/生成脚本的规范化用 IR 层做稳定表示，报 IR 版本 + pass 列表；与 MLIR(#522) 合成「IR → pass → 目标代码」编译器栈；代码变换评测把「编译通过 + pass 级不变式」当可验证判据。</td></tr>
+    <tr><th>核验</th><td>OpenAlex 200（6134；2 作者）+ Crossref 200（2752；CGO 2004 pp.75–86）+ DOI；无 arXiv；PDF 因 IEEE 付费墙未取（未逐字核原文）；条目级查重 0。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2><span class="tag b">B</span> #826 Basic Linear Algebra Subprograms for Fortran Usage（BLAS · 分层线性代数内核标准）</h2>
+  <table class="kv">
+    <tr><th>作者 / 年份</th><td>C. L. Lawson · R. J. Hanson · D. R. Kincaid · F. T. Krogh（4 位）· <b>1979</b></td></tr>
+    <tr><th>出处</th><td>ACM TOMS 5(3):308–323｜DOI <a href="https://doi.org/10.1145/355841.355847">10.1145/355841.355847</a></td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>2043</b> / Crossref 1117（查询日 2026-12-13）— ≥500</td></tr>
+    <tr><th>一句话贡献</th><td>提出 <b>BLAS 分层标准接口</b>：<b>Level-1 向量-向量 / Level-2 矩阵-向量 / Level-3 矩阵-矩阵（gemm）</b>，定义可移植的高性能线性代数内核，使上层算法与底层优化解耦；其中 <b>Level-3 GEMM</b> 成为 CPU/GPU 深度学习算子库（cuBLAS / oneDNN / 厂商 BLAS）与数值稳定实现的共同基础。</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>pretrain（主 · GEMM 内核/矩阵乘吞吐、算子库选择、bf16/fp16/fp32 混精度的数值稳定）/ data（次 · 数值管线复用标准内核）/ harness（次 · 数值一致性与可复现口径）</b>。动作：报训练吞吐时区分是否调厂商 BLAS/GEMM 内核，注明 dtype 与 tile 配置；数值漂移（logits/loss 不一致）先按 BLAS 内核 / 归约顺序 / 混精度累加归因，记 infra/数值变量（铁律 2）；与 CUDA(#813) / ZeRO(#94) / Megatron-LM(#72) 合成「算子库 → 并行 → 存储」训练栈。</td></tr>
+    <tr><th>核验</th><td>OpenAlex 200（2043；4 作者）+ Crossref 200（1117；TOMS 5(3):308–323，1979-09）+ DOI；无 arXiv；PDF 因 ACM 付费墙未取（未逐字核原文）；条目级查重 0。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2><span class="tag b">B</span> #827 End-to-End Arguments in System Design（端到端论证 · 检查该放在哪一层）</h2>
+  <table class="kv">
+    <tr><th>作者 / 年份</th><td>J. H. Saltzer · D. P. Reed · D. D. Clark（3 位，MIT）· <b>1984</b></td></tr>
+    <tr><th>出处</th><td>ACM TOCS 2(4):277–288｜DOI <a href="https://doi.org/10.1145/357401.357402">10.1145/357401.357402</a></td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>1914</b> / Crossref 1262（查询日 2026-12-13）— ≥500</td></tr>
+    <tr><th>一句话贡献</th><td>提出<b>端到端论证（end-to-end argument）</b>：一项功能（可靠性/正确性/安全）<b>只有在其最终使用端完整实现才有意义</b>；网络/中间层提供的部分保证往往冗余甚至有害（增加复杂度），除非它显著帮助应用且不损害上层自检。给出「<b>一个检查/保证该放在系统哪一层</b>」的经典设计判据。</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>harness（主 · 判分正确性检查应放端到端（最终结果）而非中间产物；agent harness 验证位置）/ data（次 · 完整性校验放端到端而非每级重复）/ zhulong（次 · 结论以最终 outcome 为准，不只信中间日志）</b>。动作：agentic 评测把 <b>pass/正确性判定放在端到端执行结果（check.py / 最终产物）</b>，中间层只做快速失败；不因中间产物「看着对」就判过（反作弊/反假阳）；写清「端到端保证 vs 中间检查」取舍。</td></tr>
+    <tr><th>核验</th><td>OpenAlex 200（1914；3 作者）+ Crossref 200（1262；TOCS 2(4):277–288，1984-11）+ DOI；无 arXiv；PDF 因 ACM 付费墙未取（未逐字核原文）；条目级查重 0。</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">对各线的可执行建议（r408 · B 轨补充）</h3>
+<div class="card">
+<table class="lines">
+<tr><th>线</th><th>可执行建议（本轮 B 轨 #825/#826/#827 相关）</th></tr>
+<tr><td><b>pretrain</b></td><td>① 报训练吞吐时区分是否调用厂商 <b>BLAS/GEMM 内核</b>（#826），注明 dtype 与 tile；② 数值不收敛 / logits 漂移先按 BLAS 内核 / 归约顺序 / 混精度累加归因（infra/数值变量，铁律 2），不据此下能力结论。</td></tr>
+<tr><td><b>vision</b></td><td>① WaveView 评测的数值后处理/特征归一化若走 BLAS/GEMM，报 dtype 与内核一致性，避免跨机数值漂移误判模型差异；② 视觉 trace 的判分检查放端到端最终结果（#827），中间特征只作诊断。</td></tr>
+<tr><td><b>harness</b></td><td>① agentic 评测把权威 pass/fail 放<b>端到端执行结果</b>（#827），中间层只做 fast-fail；② 代码/脚本类评测把「编译通过 + IR 级 pass 不变式」当可验证判据（LLVM #825 思路），不只比对输出字符串。</td></tr>
+<tr><td><b>data</b></td><td>① 数据/代码语料以 <b>IR 层</b>做稳定规范化表示（#825），与源语法解耦、可复现；② 数值管线复用标准 BLAS 内核（#826），报 dtype/混精度设置。</td></tr>
+<tr><td><b>zhulong</b></td><td>① 评测结论以<b>最终 outcome（端到端）</b>为准（#827），中间日志只作诊断；② 报分布式评测吞吐时区分是否调厂商 GEMM 内核（#826），别把未调优内核的低吞吐当 harness 问题。</td></tr>
+<tr><td><b>designflow</b></td><td>① 程序分析/变换类用例的判据除最终产物外，可加 <b>IR 级断言</b>（#825）；② 判分放端到端最终产物（#827），中间检查只做快速失败；自检「不看波形/不看中间层也能做对」不成立。</td></tr>
+</table>
+</div>
+
 <h3 class="sec">附录 · 检索式与命中数（可核验）</h3>
 <div class="card small">
 <p>窗口：<code>window_hours=120</code>（<code>weekend_batch</code>，含周末公告批次）；<code>sortBy=submittedDate&sortOrder=descending</code>；限速 ≥3s。共 15 条查询，全部 <code>HTTP 200</code> + <code>application/atom+xml</code>。本轮 kept <b>266</b> 条，已按 SEEN 去重后从 kept 中精选 5 篇入日报。</p>
@@ -252,7 +303,7 @@
 
 <footer>
 <p>research 线 · 观察哨（personal-watch）｜ 本页自包含、零外链依赖（arXiv / DOI 链接除外）｜ 推荐 = 待读线索，非结论；数字均为作者自报、本线未复现。</p>
-<p>口径：A 轨「借鉴」看与 BaiZe/ZhuLong 在研工作相关性，「科普」看大众可否一句话接住；B 轨经典被引数 OpenAlex + Crossref 双源、标注查询日，禁止跨源比较。news_ready 1 条 / voice_ready 0 条。r407 B 轨 +3（#822 一致性哈希 / #823 逻辑时钟 / #824 布谷鸟哈希），累计 824 篇；发信 #336（David Karger，A 级明文邮箱）1 封。</p>
+<p>口径：A 轨「借鉴」看与 BaiZe/ZhuLong 在研工作相关性，「科普」看大众可否一句话接住；B 轨经典被引数 OpenAlex + Crossref 双源、标注查询日，禁止跨源比较。news_ready 1 条 / voice_ready 0 条。r407 B 轨 +3（#822 一致性哈希 / #823 逻辑时钟 / #824 布谷鸟哈希）+ r408 B 轨 +3（#825 LLVM / #826 BLAS / #827 端到端论证），累计 827 篇；发信 r408 #337（Vikram Adve，LLVM）+ #338（David D. Clark，端到端论证）共 2 封（均 A 级明文邮箱）。</p>
 </footer>
 </div>
 </body>

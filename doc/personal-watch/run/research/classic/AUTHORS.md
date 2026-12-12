@@ -12379,3 +12379,120 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**布谷鸟哈希实现与实验** → serves **data / harness**。 |
+
+### 909. Chris Lattner（待跟踪（只建档））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chris Lattner（`语言=英文(判据=英语姓名族属 + 美国)`） |
+| 机构 | 论文时 **University of Illinois at Urbana-Champaign** → Apple → Google → SiFive → **Modular**（现 Qualcomm） |
+| 代表论文 | LLVM（**#825**，CGO 2004 pp.75–86）；另 Mojo / MLIR 生态 |
+| 邮箱 | 未找到（nondot.org 主页 `HTTP 200` 无明文邮箱；不猜） |
+| 主页 | <https://nondot.org/sabre/>（`HTTP 200`，12,622 B，2026-12-13） |
+| X 账号 | **@clattner_llvm**（`x.com/clattner_llvm` `200`，title「Chris Lattner (@clattner_llvm) / X」核验 2026-12-13）— 已核验，**待 follow（未登录不可自动执行）** |
+| 状态 | **待跟踪（只建档；X 已核）** |
+| 备注 | 价值点：**编译器 IR / pass 框架 / ML 编译栈** → serves **data / designflow / harness**。 |
+
+### 910. Vikram Adve（已发信 #337）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Vikram S. Adve（`语言=英文(判据=印度裔英语姓名族属 + 美国机构)`） |
+| 机构 | **University of Illinois at Urbana-Champaign**（Siebel School of Computing and Data Science；LLVM 共同作者，AI 方向共同负责人） |
+| 代表论文 | LLVM（**#825**，CGO 2004 pp.75–86） |
+| 邮箱 | **`vadve@illinois.edu`**（UIUC 官方教师页 `mailto:` 明文 **A 级**，`HTTP 200`，2026-12-13） |
+| 主页 | <https://cs.illinois.edu/about/people/faculty/vadve>（`HTTP 200`，68,284 B，2026-12-13） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **已发信（#337 · 2026-12-13）** |
+| 备注 | 价值点：**LLVM IR / lifelong 优化 / 编译器与 AI 交叉** → serves **data / designflow / harness**。 |
+
+### 911. C. L. Lawson（待跟踪（只建档））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Charles L. Lawson（`语言=英文(判据=英语姓名族属 + 美国)`） |
+| 机构 | 论文时/JPL（未逐字核） |
+| 代表论文 | BLAS（**#826**，TOMS 5(3):308–323，1979） |
+| 邮箱 | 未找到（历史作者；不猜） |
+| 主页 | 未核（本轮未检索） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**BLAS 分层接口 / 最小二乘数值方法** → serves **pretrain / data / harness**。 |
+
+### 912. R. J. Hanson（待跟踪（只建档））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Richard J. Hanson（`语言=英文(判据=英语姓名族属 + 美国)`） |
+| 机构 | 论文时/Sandia（未逐字核） |
+| 代表论文 | BLAS（**#826**，TOMS 5(3):308–323，1979） |
+| 邮箱 | 未找到（历史作者；不猜） |
+| 主页 | 未核（本轮未检索） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**数值线性代数 / BLAS 规范** → serves **pretrain / data**。 |
+
+### 913. D. R. Kincaid（待跟踪（只建档））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | David R. Kincaid（`语言=英文(判据=英语姓名族属 + 美国)`） |
+| 机构 | 论文时（未逐字核；后 Univ. of Texas 常见记载，未核） |
+| 代表论文 | BLAS（**#826**，TOMS 5(3):308–323，1979） |
+| 邮箱 | 未找到（历史作者；不猜） |
+| 主页 | 未核（本轮未检索） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**数值方法 / BLAS** → serves **pretrain / data**。 |
+
+### 914. F. T. Krogh（待跟踪（只建档））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Fred T. Krogh（`语言=英文(判据=英语姓名族属 + 美国)`） |
+| 机构 | 论文时/JPL（未逐字核） |
+| 代表论文 | BLAS（**#826**，TOMS 5(3):308–323，1979） |
+| 邮箱 | 未找到（历史作者；不猜） |
+| 主页 | 未核（本轮未检索） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**常微分方程数值解 / BLAS** → serves **pretrain / data**。 |
+
+### 915. Jerome H. Saltzer（待跟踪（只建档））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jerome H. Saltzer（`语言=英文(判据=英语姓名族属 + 美国 MIT)`） |
+| 机构 | **MIT**（Emeritus；论文时 MIT） |
+| 代表论文 | End-to-End Arguments（**#827**，TOCS 2(4):277–288，1984） |
+| 邮箱 | **`Saltzer@mit.edu`**（MIT 个人主页 `mailto:` 明文 **A 级**，`HTTP 200`，2026-12-13；已荣休，回信率未定） |
+| 主页 | <http://web.mit.edu/Saltzer/www/>（`HTTP 200`，2,239 B，2026-12-13） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档；有 A 级邮箱，本轮同论文已发 Clark，不重复发）** |
+| 备注 | 价值点：**端到端论证 / 系统分层 / 安全设计** → serves **harness / data / zhulong**。 |
+
+### 916. David P. Reed（待跟踪（只建档））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | David P. Reed（`语言=英文(判据=英语姓名族属 + 美国 MIT)`） |
+| 机构 | **MIT**（论文时；后从事分布式系统/UDDI 等，未逐字核） |
+| 代表论文 | End-to-End Arguments（**#827**，TOCS 2(4):277–288，1984） |
+| 邮箱 | 未找到（`reed.com` 为无关英国招聘公司，非本人；不猜） |
+| 主页 | 未核（本轮未检索到本人主页） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**端到端论证 / 分布式系统** → serves **harness / data**。 |
+
+### 917. David D. Clark（已发信 #338）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | David D. Clark（`语言=英文(判据=英语姓名族属 + 美国 MIT)`） |
+| 机构 | **MIT CSAIL**（论文时 MIT；互联网架构资深研究者） |
+| 代表论文 | End-to-End Arguments（**#827**，TOCS 2(4):277–288，1984） |
+| 邮箱 | **`ddc@csail.mit.edu`**（MIT CSAIL 个人页 `mailto:` 明文 **A 级**，`HTTP 200`，2026-12-13） |
+| 主页 | <https://www.csail.mit.edu/person/david-clark>（`HTTP 200`，84,120 B，2026-12-13） |
+| X 账号 | 未找到 X（`@ddc` 为他人〔Diederik Decraene〕，非本人；不猜） |
+| 状态 | **已发信（#338 · 2026-12-13）** |
+| 备注 | 价值点：**端到端论证 / 互联网架构 / 系统设计原则** → serves **harness / data / zhulong**。 |

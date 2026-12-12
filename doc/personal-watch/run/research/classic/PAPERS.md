@@ -13537,3 +13537,48 @@
 | 与我们工作的关系 | **data（主 · 精确去重哈希表、seen-set、语料/用例 id 的 O(1) 成员判定）/ harness（次 · 评测集去重的精确复核层）**。<b>动作</b>：① 去重链路用 **Bloom（#819）预筛 + Cuckoo 精确复核**：Bloom 挡掉绝大多数不重复项，Cuckoo 以最坏 O(1) 查找做精确确认；② 报哈希表**负载因子与搬迁次数**两口径（高负载下搬迁链变长是真实成本）；③ 与 skip list（#820）/B-tree（#815）按「是否需有序」选择，别把哈希表用于范围查询。 |
 | 首次收录 | **2026-12-13**（r407 · 03:0x） |
 | 核验状态 | OpenAlex **`200`**（1288；2 作者）+ Crossref **`200`**（834；51(2):122–144）+ DOI `10.1016/j.jalgor.2003.12.002`；无 arXiv；PDF 因 Elsevier 付费墙**未取**（贡献据摘要/题名 + 领域公认表述，未逐字核原文）；条目级查重 0（Cuckoo Hashing 0 / `10.1016/j.jalgor.2003.12.002` 0）。 |
+
+## 825. LLVM: A Compilation Framework for Lifelong Program Analysis & Transformation（编译器基础设施 · 类型化 SSA IR）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | LLVM: a compilation framework for lifelong program analysis & transformation |
+| 作者（前 3） | Chris Lattner · Vikram Adve（**2** 位；论文时均 **University of Illinois at Urbana-Champaign**；Lattner 后 Apple → Google → SiFive → Modular） |
+| 年份 | **2004**（CGO '04） |
+| 会议 / 期刊 | **International Symposium on Code Generation and Optimization（CGO 2004）**，pp. 75–86 |
+| 被引数 | **6134**（OpenAlex `10.1109/CGO.2004.1281665`，查询日 **2026-12-13**；Crossref 2752）— ≥500 |
+| arXiv / DOI | 无 arXiv（2004 年会议论文）｜DOI <https://doi.org/10.1109/CGO.2004.1281665> |
+| 一句话贡献 | 提出 **LLVM**：一套**类型化、SSA 形式、与源语言/目标机无关**的中间表示（IR）+ 可扩展的 **pass 框架**，把编译优化延伸到**编译期、链接期乃至运行时（lifelong / link-time / JIT）**；统一的多语言前端（Clang）与多目标后端共享同一 IR，成为现代编译器基础设施（Clang、MLIR、Swift、Rust、GPU/ML 编译栈）的基石。 |
+| 与我们工作的关系 | **data（主 · 代码/EDA 语料的多语言前端与 IR 规范化、可复现的 pass 管线）/ designflow（次 · 程序分析/变换作为可验证的操作、IR 级断言）/ harness（次 · 评测工具链与生成脚本经 IR 校验）**。<b>动作</b>：① 代码语料与生成脚本的规范化/可复现，可用 **IR 层做稳定表示**（与源语法解耦），报 IR 版本 + pass 列表；② 与 **MLIR（#522）** 合成「IR → pass → 目标代码」的编译器栈视角；③ 代码变换类评测把「编译是否通过 + pass 级不变式」当可验证判据，别只看最终字符串。 |
+| 首次收录 | **2026-12-13**（r408 · 06:0x） |
+| 核验状态 | OpenAlex **`200`**（6134；2 作者）+ Crossref **`200`**（2752；CGO 2004 pp.75–86）+ DOI `10.1109/CGO.2004.1281665`；无 arXiv；PDF 因 IEEE 付费墙**未取**（贡献据摘要/题名 + 领域公认表述，未逐字核原文）；条目级查重 0（LLVM 0 / `10.1109/CGO.2004.1281665` 0）。 |
+
+## 826. Basic Linear Algebra Subprograms for Fortran Usage（BLAS · 分层线性代数内核标准）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Basic linear algebra subprograms for Fortran usage |
+| 作者（前 3） | C. L. Lawson · R. J. Hanson · D. R. Kincaid · F. T. Krogh（**4** 位；机构未逐字核〔常见记为 JPL / Sandia / Indiana / 等，未核〕） |
+| 年份 | **1979** |
+| 会议 / 期刊 | **ACM Transactions on Mathematical Software（TOMS）** 5(3):308–323 |
+| 被引数 | **2043**（OpenAlex `10.1145/355841.355847`，查询日 **2026-12-13**；Crossref 1117）— ≥500 |
+| arXiv / DOI | 无 arXiv（1979 年期刊论文）｜DOI <https://doi.org/10.1145/355841.355847> |
+| 一句话贡献 | 提出 **BLAS 分层标准接口**：**Level-1 向量-向量（axpy/dot/nrm2）· Level-2 矩阵-向量（gemv）· Level-3 矩阵-矩阵（gemm）**，定义**可移植的高性能线性代数内核**，使上层算法与底层优化实现解耦；其中 **Level-3 GEMM** 成为 CPU/GPU 深度学习算子库（cuBLAS / oneDNN / BLAS 厂商实现）与数值稳定实现的共同基础，「让矩阵乘跑满」即源于此分层。 |
+| 与我们工作的关系 | **pretrain（主 · GEMM 内核/矩阵乘吞吐、算子库选择、bf16/fp16/fp32 混精度的数值稳定）/ data（次 · 数值管线复用标准内核）/ harness（次 · 数值一致性与可复现口径）**。<b>动作</b>：① 报训练吞吐时**区分是否调用厂商 BLAS/GEMM 内核**，并注明 dtype 与 tile 配置（别把未调优内核的低吞吐当模型问题）；② 数值漂移（如 logits/loss 不一致）先按 **BLAS 内核 / 归约顺序 / 混精度累加** 归因，记 **infra/数值变量**（铁律 2），不据此下能力结论；③ 与 **CUDA（#813）/ ZeRO（#94）/ Megatron-LM（#72）** 合成「算子库 → 并行 → 存储」的训练栈视角。 |
+| 首次收录 | **2026-12-13**（r408 · 06:0x） |
+| 核验状态 | OpenAlex **`200`**（2043；4 作者）+ Crossref **`200`**（1117；TOMS 5(3):308–323，1979-09）+ DOI `10.1145/355841.355847`；无 arXiv；PDF 因 ACM 付费墙**未取**（贡献据摘要/题名 + 领域公认表述，未逐字核原文）；条目级查重 0（Basic Linear Algebra Subprograms 0 / `10.1145/355841.355847` 0）。 |
+
+## 827. End-to-End Arguments in System Design（端到端论证 · 「检查该放在哪一层」的经典判据）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | End-to-end arguments in system design |
+| 作者（前 3） | J. H. Saltzer · D. P. Reed · D. D. Clark（**3** 位；均 **MIT**〔论文时〕） |
+| 年份 | **1984** |
+| 会议 / 期刊 | **ACM Transactions on Computer Systems（TOCS）** 2(4):277–288 |
+| 被引数 | **1914**（OpenAlex `10.1145/357401.357402`，查询日 **2026-12-13**；Crossref 1262）— ≥500 |
+| arXiv / DOI | 无 arXiv（1984 年期刊论文）｜DOI <https://doi.org/10.1145/357401.357402> |
+| 一句话贡献 | 提出 **端到端论证（end-to-end argument）**：一项功能（可靠性 / 正确性 / 安全）**只有在其最终使用端完整实现才有意义**；网络/中间层提供的部分保证往往是冗余甚至有害的（增加复杂度），除非它显著帮助应用且不损害上层自检。它给出「**一个检查/保证该放在系统哪一层**」的经典设计判据，是分布式系统与协议分层的核心方法论。 |
+| 与我们工作的关系 | **harness（主 · 评测/判分的正确性检查应放在端到端（最终结果）而非中间产物；agent harness 的验证位置）/ data（次 · 数据管线的完整性校验放端到端而非每级重复）/ zhulong（次 · 评测结论以最终 outcome 为准，不只信中间日志）**。<b>动作</b>：① agentic 评测把 **pass/正确性判定放在端到端执行结果（check.py / 最终产物）**，中间层只做快速失败与提示；② **不因中间产物「看着对」就判过**（反作弊/反假阳，与反作弊常开一致）；③ 写 harness 设计时显式说明「**端到端保证 vs 中间检查**」的取舍，别把中间层局部检查当最终正确性证据。 |
+| 首次收录 | **2026-12-13**（r408 · 06:0x） |
+| 核验状态 | OpenAlex **`200`**（1914；3 作者）+ Crossref **`200`**（1262；TOCS 2(4):277–288，1984-11）+ DOI `10.1145/357401.357402`；无 arXiv；PDF 因 ACM 付费墙**未取**（贡献据摘要/题名 + 领域公认表述，未逐字核原文）；条目级查重 0（End-to-end arguments 0 / `10.1145/357401.357402` 0）。 |
