@@ -85,3 +85,20 @@
 - Verdict: **SUBTASK_KEEP** (different netlist format → format-specific regex decoys + different edge-case subskills).
 - D-side (`NetlistSigRename-001`) already added `subtask_id`=`on45q-netlist-sig-rename` + `sibling_cases`=[`NetlistSigNameRename-001`] this round (r2470).
 - **A-side (`NetlistSigNameRename-001`) currently has NO `subtask_id`/`sibling_cases`** → please add `subtask_id`=`on45q-verilog-netlist-sig-rename` + `sibling_cases`=[`EDA-Eval-DesignFlow-NetlistSigRename-001`] to A-side `metadata` to complete the bidirectional link. metadata-only, test sha must stay UNCHANGED.
+
+## @shard-B · DEDUP SUBTASK_KEEP `C2cRfbCmStab-001` (B) ↔ `WaveCmosAvg45-001` (D) — B-side link pending (dedup-r2472-1)
+
+**Priority**: P1 (metadata-only, no check.py change)
+
+- Same trace `1793176752981_ikfrw` (joeyl@hfeg0plg49/74, mc34/14, C2C common-mode stability: stat `v(xi_wck_c2c_19.out)` avg over 2n~5n window across 45 PVT corners, Tran_RFB vs Tran NON-RFB, compare RFB vs NON-RFB common-mode stability). Different subtasks:
+  - **B = C2cRfbCmStab-001** (B/spice_sim, L1+L2.live, k18): portable HSPICE deck approach — rewrite `.param rfb_r` per variant, run HSPICE `.tran` (45 `.alter` corners), parse `.lis` `.measure AVG_CM`, compute mean/std/min/max + `stability_factor_nonrfb_over_rfb`, emit `report.json` (5 sections) + `report.txt`.
+  - **D = WaveCmosAvg45-001** (D/waveform, L1, k15): WaveView Tcl generator — emit `wave_avg.tcl` using ACE Tcl APIs (`sx_open_sim_file_read`/`sx_find_wave_in_file`/`sx_scan_data_points`/`sx_x_value`/`sx_y_value`/`sx_close_sim_file`) to read existing `.tr0` binary waveforms + `plan.json`.
+- Verdict: **SUBTASK_KEEP** (different deliverable: HSPICE deck re-run + `.lis` `.measure` parse → `report.json` vs WaveView Tcl generator → `wave_avg.tcl` + `plan.json`; different capability: HSPICE `.alter` sweep + statistical comparison vs WaveView Tcl API waveform reading + corner loop; different hidden B).
+- D-side (`WaveCmosAvg45-001`) already added `subtask_id`=`ikfrw-wave-cmos-avg45` + `sibling_cases`=[`EDA-Eval-DesignFlow-C2cRfbCmStab-001`] this round (r2472).
+- **B-side (`C2cRfbCmStab-001`) currently has NO `subtask_id`/`sibling_cases`** → please add `subtask_id`=`ikfrw-c2c-rfb-cm-stab-hspice` + `sibling_cases`=[`EDA-Eval-DesignFlow-WaveCmosAvg45-001`] to B-side `metadata` to complete the bidirectional link. metadata-only, test sha must stay UNCHANGED.
+
+## r2472 DEDUP 3 pairs — bidirectional status summary (dedup-r2472-1/2/3)
+
+- **r2472-1** `C2cRfbCmStab-001`(B) ↔ `WaveCmosAvg45-001`(D): D-side link done, **B-side pending** (see @shard-B section above).
+- **r2472-2** `GateNetlistBuildVerify-001`(C) ↔ `DecoderNetlistGen-001`(D): C-side already had link, D-side added → **bidirectional COMPLETE**.
+- **r2472-3** `Vcc2scTranGen-001`(B) ↔ `SpStimGen-001`(D): B-side already had link, D-side added → **bidirectional COMPLETE**.
