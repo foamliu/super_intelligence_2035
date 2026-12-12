@@ -74,24 +74,11 @@ for label in "${MODELS[@]}"; do
       jsonl="$candidate"
     fi
   fi
-  # Dynamic fallback: find from orch log batch timestamp
+  # Dynamic fallback: parse JSONL path from orch log "[$label] jsonl:" line
   if [ -z "$jsonl" ]; then
-    batch_ts=$(grep "\[$label\] codegen starting" "$ORCH_LOG" 2>/dev/null | tail -1 | grep -oP '\d{4}_\d{4}_\d{6}' | tail -1)
-    if [ -n "$batch_ts" ]; then
-      # Search for JSONL with timestamp within +0 to +3600 seconds of batch start
-      for offset in $(seq 0 60 3600); do
-        ts=$(python3 -c "
-import datetime
-t = datetime.datetime.strptime('$batch_ts', '%Y_%m%d_%H%M%S')
-t2 = t + datetime.timedelta(seconds=$offset)
-print(t2.strftime('%Y_%m%d_%H%M%S'))
-" 2>/dev/null)
-        candidate="$EVAL_CODE_DIR/completed_code_generation_${ts}.jsonl"
-        if [ -f "$candidate" ]; then
-          jsonl="$candidate"
-          break
-        fi
-      done
+    orch_jsonl=$(grep "\[$label\] jsonl:" "$ORCH_LOG" 2>/dev/null | tail -1 | grep -oP '/\S+\.jsonl' | head -1)
+    if [ -n "$orch_jsonl" ] && [ -f "$orch_jsonl" ]; then
+      jsonl="$orch_jsonl"
     fi
   fi
 
@@ -128,7 +115,7 @@ print(t2.strftime('%Y_%m%d_%H%M%S'))
   jsonl_basename=$(basename "$jsonl")
   log "[$label] Running eval with --generations $jsonl_basename ..."
   cd "$EDA_BASE"
-  PYTHON="$VENV_PY" "$VENV_PY" scripts/run_eval.py \
+  timeout 600 env PYTHON="$VENV_PY" "$VENV_PY" scripts/run_eval.py \
     --generations "$jsonl_basename" \
     --benchmark "$BENCHMARK" \
     > "$run_out/eval_reeval.log" 2>&1
