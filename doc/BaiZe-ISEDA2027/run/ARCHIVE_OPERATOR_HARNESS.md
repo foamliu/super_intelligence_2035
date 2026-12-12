@@ -6494,3 +6494,36 @@ P=http://172.19.92.25:13128
 - wake1579 06:13：335/277/501/501/500/395（2509）。
 - wake1575 05:58：329/276/501/501/500/387（2494）。
 - wake1576~1578、wake1571~1574、wake1560~1569、wake1556~1559、wake1540~1555、wake1501~1539、wake1483~1500 原文此前已逐批归档。
+
+## 归档 2026-12-12 wake1601~1605（5 条空闲巡检，无新令，6×500 predict 运行中）
+
+## wake1605 08:05 · 空闲巡检（无新令，6×500 predict 运行中）
+
+- 只读复核：inbox 最新 RUN_ID 366 = posttrain(.17) 沙盒链路四跳探测（非 harness 线，outbox 已 `DONE 366`）。无新 harness 令。git fetch 后 HEAD==origin/main（0 ahead/0 behind；`m` swebench submodule 残留、`??` 均别线残留，🚫 不碰）。
+- **6×500 predict（1211_doubao6x500）健康**：arm0-5 = **369/298/501/501/500/463**（合计 **2632/3000**）。全 `.json`、**0 `.error`**、429=0、`"status":"error"`=0。arm2/3 各 501、arm4=500 已收口。剩余 arm0=369（+3）、arm1=298（最慢 +3）、arm5=463（+3）。
+- 体积自检：16KB（<32KB）。WAITING:1。
+
+## wake1604 07:59 · 空闲巡检（无新令，6×500 predict 运行中）
+
+- 只读复核：inbox 最新 RUN_ID 366 = posttrain(.17)，outbox 已 `DONE 366`。无新 harness 令。HEAD==origin/main。
+- **6×500 predict 健康**：arm0-5 = **366/295/501/501/500/460**（合计 **2623/3000**）。全 `.json`、0 `.error`、429=0、status:error=0。剩余 arm0=366（+2）、arm1=295（+0）、arm5=460（+3）。
+- research 日报 2026-12-12：harness 相关建议 4 条（HarnessWeaver 单旋钮消融+编辑效果预测、多图取证、异步批、最短路/退火判分口径）——均与当前 6 臂「单旋钮」消融方向一致，仅作输入参考，无新指令、不入排期。
+- 体积自检：16KB。WAITING:1。
+
+## wake1603 07:52 · 空闲巡检（无新令，6×500 predict 运行中）
+
+- 只读复核：inbox 最新 RUN_ID 366 = posttrain(.17)，outbox 已 `DONE 366`。无新 harness 令。HEAD==origin/main。
+- **6×500 predict 健康**：arm0-5 = **364/295/501/501/500/457**（合计 **2618/3000**）。全 `.json`、0 `.error`、429=0、status:error=0。剩余 arm0=364（+0）、arm1=295（+2）、arm5=457（+3）。
+- 体积自检：16KB。WAITING:1。
+
+## wake1602 07:47 · 空闲巡检（无新令，6×500 predict 运行中）
+
+- 只读复核：inbox 最新 RUN_ID 366 = posttrain(.17)，outbox 已 `DONE 366`。无新 harness 令。HEAD==origin/main（`e32fac5f4e` data heartbeat）。
+- **6×500 predict 健康**：arm0-5 = **364/293/501/501/500/454**（合计 **2613/3000**）。全 `.json`、0 `.error`、429=0、status:error=0。剩余 arm0=364（+1）、arm1=293（+0）、arm5=454（+2）。
+- 体积自检：16KB。WAITING:1。
+
+## wake1601 07:44 · 空闲巡检（无新令，6×500 predict 运行中）
+
+- 只读复核：inbox 最新 RUN_ID 366 = posttrain(.17)，outbox 已 `DONE 366`。无新 harness 令。HEAD==origin/main（`5cf2c0a482` vision wake#19500）。
+- **6×500 predict 健康**：arm0-5 = **363/293/501/501/500/452**（合计 **2610/3000**）。全 `.json`、0 `.error`、429=0。剩余 arm0=363（+0）、arm1=293（+0）、arm5=452（+2）。
+- 体积自检：16KB。WAITING:1。
