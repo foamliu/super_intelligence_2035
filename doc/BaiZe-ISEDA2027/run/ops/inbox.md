@@ -1131,7 +1131,73 @@ uptime
 
 echo "=== DONE 335 | $(date '+%F %T') ==="
 ```
-## RUN_ID 334 — 清掉 data 残余 merge（保留 data agent 答案进程 · .12 · 2026-12-06）
+## RUN_ID 367 — **harness 429 真伪复核（只读 · .29/harness 机 · 2026-12-12 用户令）**
+
+> **用户令**（2026-12-12）：「安排 harness 复核一下 429 是否真的没在发生。」
+> **背景**：harness 每轮巡检都写 `429=0`。但 **2026-12-06 已发生过同款误报**（09:08 报「0 429」实为查错日志 —— 查的是 `/tmp/gw_proxy_9090.log`，真 429 全在 `/tmp/gw_proxy_9100.log`，共 24,154 行；真实首次 429 率 **8.7%**）。详见 `daily-memories-harness/2026-12-08.md` §429 矛盾排查。
+> **已知陷阱**：`gw_proxy_dual.py` 的 **成功请求不写日志、只有 429 才写**；且 429 会重试 5 次（12-06 实测重试成功率 67.3%）⇒ **用 predictions JSON 里 grep `"429"` 会漏掉全部「重试后才成功」的 429**。
+> **目的**：给出本轮 `1211_doubao6x500` 的**真实 429 触发次数 + 会话占比 + 是否造成空 patch**。
+> 执行方式：**只读**（不 kill / 不重启 proxy / 不动 predictions）。
+
+```bash
+set -u
+echo "[0] host=$(hostname) date=$(date '+%F %T')"
+
+echo "== A. 6 臂 proxy 存活 + 端口 =="
+ss -tlnp 2>/dev/null | grep -E ':(910[0-5])\b' | cut -c1-140 || echo "  none"
+
+echo "== B. 429 原始行计数（唯一真源：proxy 日志）=="
+tot=0
+for i in 0 1 2 3 4 5; do
+  f=/tmp/gw_proxy_arm${i}.log
+  n=$(grep -c '429' "$f" 2>/dev/null || echo 0)
+  tot=$((tot+n))
+  echo "  arm$i 429_lines=$n  ($f)"
+done
+echo "  TOTAL_429_LINES=$tot"
+
+echo "== C. 429 类型拆分（首次 vs 重试）=="
+for i in 0 1 2 3 4 5; do
+  f=/tmp/gw_proxy_arm${i}.log
+  [ -f "$f" ] || continue
+  echo "  --- arm$i ---"
+  grep -o '429 retry [0-9]/[0-9]*' "$f" 2>/dev/null | sort | uniq -c | sort -rn | head -8
+  grep -c 'both keys 429' "$f" 2>/dev/null | sed 's/^/    both_keys_429_giveup=/'
+done
+
+echo "== D. 成功调用数（分母：usage jsonl）=="
+for i in 0 1 2 3 4 5; do
+  f=/tmp/gw_proxy_usage_arm${i}.jsonl
+  n=$(wc -l < "$f" 2>/dev/null || echo 0)
+  echo "  arm$i usage_calls=$n"
+done
+
+echo "== E. 空 patch / timeout 是否由 429 导致（分臂统计）=="
+python3 - <<'PY'
+import json,glob,collections,os
+for arm_dir in sorted(glob.glob('/nas_train/app.e0031982/harness_work/swebench_verified_full/predictions_ablate_*_1211_doubao6x500')):
+    files=glob.glob(os.path.join(arm_dir,'*__*__*.json'))
+    empty=0; tot=0; wall_ge=0; cls=collections.Counter()
+    for fp in files:
+        tot+=1
+        try: d=json.load(open(fp))
+        except Exception: continue
+        if not d.get('model_patch'): empty+=1
+        if (d.get('wall_s') or 0) >= 1790: wall_ge+=1
+        cls[d.get('classification') or 'none'] += 1
+    print(f"{os.path.basename(arm_dir)}: n={tot} empty_patch={empty} wall>=1790={wall_ge} class={dict(cls)}")
+PY
+
+echo "== F. 结论模板 =="
+echo "  若 B 的 TOTAL_429_LINES=0 且 D 的 usage_calls 正常增长 => 本轮确实 0 429（可写入 MEMORY 佐证）"
+echo "  若 TOTAL_429_LINES>0 => 立刻在 MEMORY_HARNESS.md 纠正「429=0」为实测值，并算出 首429率=retry1/(usage+retry1)"
+echo "=== DONE 367 | $(date '+%F %T') ==="
+```
+
+**输出**
+```
+
+
 
 ```bash
 set -u
