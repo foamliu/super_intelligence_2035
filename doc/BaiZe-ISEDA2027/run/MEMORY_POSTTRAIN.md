@@ -5,24 +5,24 @@
 
 WAITING: 0
 
-> 🟡 **wake1565（2026-12-12 13:40 · sandbox .75 MACHINE DOWN · #7 codegen 71 .py/137 dirs running · reeval timeout→1800s）**：
-> - **🔴 sandbox .75 MACHINE COMPLETELY DOWN**: ping 100% packet loss, SSH timeout from both .17 and 36.15. Not just service — the machine itself is unreachable. **Needs ops/user physical restart of 10.129.32.75.**
-> - **reeval script**: `baize_posttrain_survey2_reeval.sh` — timeout increased 600→1800s (was rc=124 at 600s). Pre-checks sandbox run_code on all ports before evaling. Ready to run once sandbox restored.
-> - **infra**：RAG :9003 UP / MCP :18888 UP / vLLM :8097 UP (lfm2.5-2.6b, GPU4 38955MB 100%) / tunnel UP (all 6 ports, but tunnel only reaches 36.15, .75 is beyond 36.15 and unreachable)
+> 🟡 **wake1566（2026-12-12 14:15 · sandbox .75 PARTIALLY UP (ping OK, run_code 504) · #7 codegen DONE 158 entries · eval running will fail · reeval script updated）**：
+> - **🟡 sandbox .75 PARTIALLY UP**: ping 0% loss (was 100% loss in wake1565), health endpoint returns `{"error":"Sandbox timeout after 60s","error_log":"proxy_timeout"}`, run_code returns 504/empty after 60s. SSH port 22 still times out. **Machine is reachable but pyAether/Virtuoso sandbox services not functioning.** Needs ops restart of sandbox services on .75.
+> - **reeval script**: `baize_posttrain_survey2_reeval.sh` — updated with #7 JSONL, timeout 90s for pre-check (was 15s). Ready to run once sandbox run_code works.
+> - **infra**：RAG :9003 UP / MCP :18888 UP / vLLM :8097 UP (lfm2.5-2.6b, GPU4 38955MB 100%) / tunnel UP (all 6 ports)
 > - **GPU**：GPU0-3=root SGLang(Qwen3.8-27B TP4 ~44GB/卡,0% util) / GPU4=vLLM lfm2.5-2.6b(38955MB,100%) / GPU5 空 / GPU6=vision(24287MB,31%) / GPU7 空
-> - **survey2 进展**：resume script PID 1421228 healthy, auto-running #7-9.
->   - **#1-6 DONE**: #1 llama(0 .py,hermes parser infra) / #2 minicpm5-1b(5 .py,eval infra 504) / #3 minicpm5-2b(129 .py,eval infra 504) / #4 nemotron(0 .py,rc=143 infra) / #5 granite(0 .py,rc=143 infra) / #6 lfm2.5-8b-a1b(57 .py,eval infra 504,rc=124)
->   - **#7 lfm2.5-2.6b** 🔄 CODEGEN RUNNING — V1+V2+V3 PASS. 71 .py / 137 dirs / ~8 cline workers active (tasks 134-137). batch=lfm2.5-2.6b_survey2_run1_2026_1212_112720. Started 11:27.
->   - **#8-9 pending**: gemma-4-e2b / qwen4-35b-a3b (all models ✅ available)
-> - **codegen JSONLs available** for reeval: llama(`2026_1211_182838`), minicpm5-1b(`2026_1211_184014`), minicpm5-2b(`2026_1211_220615`), lfm2.5-8b-a1b(`2026_1212_061405`)
-> - **reeval plan**: once sandbox restored → run `bash baize_posttrain_survey2_reeval.sh` → re-eval #1/#2/#3/#6/#7/#8/#9 (nemotron+granite skipped: no JSONL)
+> - **survey2 进展**：resume script PID 1421228 healthy (30393s elapsed), auto-running #7-9.
+>   - **#1-6 DONE**: #1 llama(0 .py,hermes parser infra) / #2 minicpm5-1b(5 .py,eval infra 504) / #3 minicpm5-2b(129 .py,eval infra 504) / #4 nemotron(0 .py,rc=143 infra,no JSONL) / #5 granite(0 .py,rc=143 infra,no JSONL) / #6 lfm2.5-8b-a1b(57 .py,eval infra 504,rc=124)
+>   - **#7 lfm2.5-2.6b** ✅ CODEGEN DONE (rc=0, 158 entries, 85 .py assembled, V4 PASS: all traces show lfm2.5-2.6b). JSONL=`completed_code_generation_2026_1212_112722.jsonl`. 🔄 EVAL RUNNING (started 14:10:49, will fail sandbox 504).
+>   - **#8-9 pending**: gemma-4-e2b / qwen4-35b-a3b (all models ✅ available locally)
+> - **codegen JSONLs available** for reeval: llama(`2026_1211_182838`), minicpm5-1b(`2026_1211_184014`), minicpm5-2b(`2026_1211_220615`), lfm2.5-8b-a1b(`2026_1212_061405`), lfm2.5-2.6b(`2026_1212_112722`)
+> - **reeval plan**: once sandbox run_code works → run `bash baize_posttrain_survey2_reeval.sh` → re-eval #1/#2/#3/#6/#7/#8/#9 (nemotron+granite skipped: no JSONL)
 > - **12-09 order 7 models all complete ✅** / **GLM-5.2 done 73.42% ✅** / survey1 17 models HTML report ✅
-> - **plan**: resume script auto-runs #7-9 codegen+eval(eval will fail sandbox 504); after sandbox restored, run reeval script; main SFT/RL blocked pretrain ckpt ETA≈2027-01-03
+> - **plan**: resume script auto-runs #7 eval(will fail)→#8 codegen+eval→#9 codegen+eval; after sandbox restored, run reeval script; main SFT/RL blocked pretrain ckpt ETA≈2027-01-03
 > - **pretrain**：iter~461k/700k, ETA≈2027-01-03
 > - **loop**：posttrain loop PID 495769 running
-> - **git**：fetched origin/main (f1bb2bff93 harness); use pure object library commit method
+> - **git**：fetched origin/main (c858729422 posttrain wake1565); use pure object library commit method
 >
-> 📦 **wake1552-1564（2026-12-12 08:08-13:15 · sandbox .75 DOWN/partial · #6 codegen done+eval infra · #7 codegen running · reeval script FIXED · superseded）**→ #6 lfm2.5-8b-a1b codegen done(57 .py), eval infra_fail(sandbox 504 rc=124), #7 lfm2.5-2.6b codegen started, reeval script bugs found+fixed (timeout 600→1800 in wake1565).
+> 📦 **wake1552-1565（2026-12-12 08:08-13:40 · sandbox .75 DOWN→partial · #6 codegen done+eval infra · #7 codegen done · reeval script FIXED · superseded）**→ #6 lfm2.5-8b-a1b codegen done(57 .py), eval infra_fail(sandbox 504 rc=124), #7 lfm2.5-2.6b codegen done(158 entries,85 .py,V4 PASS), sandbox .75 was 100% packet loss→now ping OK but run_code 504.
 
 > 📦 **wake1489-1502（2026-12-11 16:50-21:08 · heartbeat+survey2启动 · 均已被取代）**→ 要点：infra UP, survey1 闭合, survey2 启动, V1-V4 验证通过, git conflict resolved, all 9 weights confirmed.
 
@@ -98,10 +98,10 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake1565。**🟡 survey2 resume running · #1-6 DONE(all eval infra_fail sandbox 504) · #7 lfm2.5-2.6b codegen running(71 .py,137 dirs,~8 workers) · #8-9 pending · 🔴 sandbox .75 MACHINE COMPLETELY DOWN (ping 100% loss, needs physical restart) · reeval script ready (timeout→1800s) ✅ · 所有 9 模型 downloaded ✅ · 12-09 order 7 models all complete ✅ · GLM-5.2 done 73.42% ✅**。**完整 survey1 结果**：GLM-5.2(cloud)=73.42% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(infra) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain step≈461k/700k ETA≈2027-01-03。
-  - 已完成: P0-P3预备✅;R1-R211✅;A0 5-run✅;A1 5-run✅;**survey1 17模型全部闭合✅**;GLM-5.2 4-run✅;**HTML 报告更新至 17 模型最终版✅**;**reeval script fixed✅**。
-  - **进行中**: survey2 resume script (PID 1421228, /tmp/survey2_resume.sh) — auto-running #7-9：✅#1 llama-3.2-3b(0 .py,hermes parser infra) → ✅#2 minicpm5-1b(5 .py,eval infra 504) → ✅#3 minicpm5-2b(129 .py,eval infra 504) → ✅#4 nemotron(0 .py,rc=143 infra) → ✅#5 granite-4.2-3b(0 .py,rc=143 infra) → ✅#6 lfm2.5-8b-a1b(57 .py,eval infra 504 rc=124) → 🔄#7 lfm2.5-2.6b(codegen running,71 .py,137 dirs,V1+V2+V3 PASS,~8 workers on tasks 134-137) → ⬜#8 gemma-4-e2b → ⬜#9 qwen4-35b-a3b。
-  - 下一步: **resume script auto-runs #7-9 codegen+eval(eval will fail sandbox 504); after sandbox .75 machine restored (needs physical restart, ping 100% loss), run `bash baize_posttrain_survey2_reeval.sh` to re-eval #1/#2/#3/#6/#7/#8/#9; 主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-03**。
+- PHASE: posttrain-wake1566。**🟡 survey2 resume running · #1-6 DONE(all eval infra_fail sandbox 504) · #7 lfm2.5-2.6b codegen DONE(158 entries,85 .py,V4 PASS) eval running(will fail 504) · #8-9 pending · 🟡 sandbox .75 PARTIALLY UP (ping OK, run_code 504, SSH timeout) · reeval script ready ✅ · 所有 9 模型 downloaded ✅ · 12-09 order 7 models all complete ✅ · GLM-5.2 done 73.42% ✅**。**完整 survey1 结果**：GLM-5.2(cloud)=73.42% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(infra) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain step≈461k/700k ETA≈2027-01-03。
+  - 已完成: P0-P3预备✅;R1-R211✅;A0 5-run✅;A1 5-run✅;**survey1 17模型全部闭合✅**;GLM-5.2 4-run✅;**HTML 报告更新至 17 模型最终版✅**;**reeval script fixed+updated✅**。
+  - **进行中**: survey2 resume script (PID 1421228, /tmp/survey2_resume.sh) — auto-running #7-9：✅#1 llama-3.2-3b(0 .py,hermes parser infra) → ✅#2 minicpm5-1b(5 .py,eval infra 504) → ✅#3 minicpm5-2b(129 .py,eval infra 504) → ✅#4 nemotron(0 .py,rc=143 infra) → ✅#5 granite-4.2-3b(0 .py,rc=143 infra) → ✅#6 lfm2.5-8b-a1b(57 .py,eval infra 504 rc=124) → 🔄#7 lfm2.5-2.6b(codegen DONE 158 entries 85 .py V4 PASS, eval running will fail 504) → ⬜#8 gemma-4-e2b → ⬜#9 qwen4-35b-a3b。
+  - 下一步: **resume script auto-runs #7 eval(will fail 504)→#8 codegen+eval→#9 codegen+eval; after sandbox .75 run_code restored, run `bash baize_posttrain_survey2_reeval.sh` to re-eval #1/#2/#3/#6/#7/#8/#9; 主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-03**。
   - GPU 现状: GPU0-3=root SGLang(Qwen3.8-27B TP4 ~44GB/卡) / GPU4=vLLM lfm2.5-2.6b(codegen,38955MB,100% util) / GPU5 空 / GPU6=vision(24GB,31%) / GPU7 空。
 - 阻塞: R0=诚实负结果(proxy reward 无方向信号);R2 5-run mean≈0.475% decisively负;RL 基座=MiniCPM5-2B/SFT step105。verl 0.4.0 GRPO 结论性 BLOCKED(自写单进程 GRPO loop 替代)。**正式 SFT/RL 阻塞于 pretrain ckpt ETA≈2027-01-03**。
 - 未完成指令: **wake1440 用户令**（survey 复测+infra 清零+补充5模型）**全部闭合✅**。A=GLM-5.2 rerun4✅73.42%; B=17模型 trace 审查+infra 清零（3个0%模型=parser不兼容/服务器崩溃，无法清零，如实标注infra）; C=补充5模型全部完成（Qwen3.5-2B✅3.80%/MiniCPM5-2B✅39.87%/MiniCPM5-1B✅72.15%/MiniCPM5-15B-A2.5B SKIP(MoE)/Ministral-3-8B✅39.24%）+Llama-3.2-3B✅0%(infra)+Phi-4-mini✅0%(infra)+Granite✅0%(infra)。**1209 用户令 7 模型全部完成**。
@@ -117,7 +117,7 @@ WAITING: 0
 | GPU | 端口 | served-model-name | 用途 | VRAM | 状态 |
 |:--:|:--:|:--|:--|:--:|:--|
 | 0-3 | 8099 | qwen3.8-27b | root SGLang Qwen3.8-27B TP4 | ~44GB/卡 | ✅ root 占用 |
-| 4 | 8097 | lfm2.5-8b-a1b | survey2 #6 codegen (vLLM, 39001MB, 100% util) | 39001 | ✅ 运行中 |
+| 4 | 8097 | lfm2.5-2.6b | survey2 #7 codegen done, eval running (vLLM, 38955MB, 100% util) | 38955 | ✅ 运行中 |
 | 5 | — | — | 空闲 | 0 | ✅ 空闲 |
 | 6 | — | — | vision (24287MB, 31% util) | 24287 | 🚫 不碰 |
 | 7 | — | — | 空闲 | 0 | ✅ 空闲 |
