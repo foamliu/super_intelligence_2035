@@ -447,6 +447,23 @@
     ③ 120 题上的"硬骨头"（amplitude_read=0%）在 313 题上变为 69.57%——原 120 题样本量太小（n=4）导致误判；
     ④ V2 上的新硬骨头：duty_cycle（54%）、high_time_fraction（58%）、protocol_ack（40%）、counter_hex（54%）。
   </p>
+  <div class="card card-red" style="margin: 12px 0;">
+    <h3 style="color: var(--red);">🔍 SFT 训练数据偏差分析（freq_compare 退化根因）</h3>
+    <p><strong>根因</strong>：SFT 训练数据中 freq_compare 的 <strong>554 条全部答案=B</strong>（sft_cot.jsonl 324 条 + sft_merged.jsonl 166 条 + sft_targeted.jsonl 64 条）。
+    模型学会"频率比较 → 永远选 B"的模式匹配，而非真正的频率比较能力。</p>
+    <table>
+      <tr><th>技能</th><th>训练数据答案分布</th><th>V2 bench 答案分布</th><th>P7 acc</th><th>问题</th></tr>
+      <tr><td>freq_compare</td><td>100% B（554/554）</td><td>5B + 4A</td><td class="red">55.56%（5/9）</td><td>4 道 A 题 P7 全错（模式匹配失败）</td></tr>
+      <tr><td>period_compare</td><td>100% A（324/324）</td><td>5A</td><td>100%（5/5）</td><td>⚠️ V2 仍全 A，无法验证是否真正学会</td></tr>
+      <tr><td>freq_ratio</td><td>仅 first&lt;second（2:4, 2:6, 4:8…）</td><td>含 reversed（4:2, 5:1, 3:1, 4:1）</td><td>55.56%（5/9）</td><td>反序比 P7 可能全错</td></tr>
+      <tr><td>duty_cycle</td><td>仅 25/50/75 三值</td><td>含 30/40/60/70 等</td><td>54.05%（20/37）</td><td>训练值域过窄</td></tr>
+      <tr><td>setup_violation</td><td>79% no / 21% yes</td><td>84% no / 16% yes</td><td>84%（21/25）</td><td>偏向 no，但偏差较轻</td></tr>
+    </table>
+    <p><strong>V2 divider 题目详情</strong>（V2-L2-divcmp-*，gt=A 即输入时钟频率更高）：
+    <br>baseline 答对 3/4（看波形判断），P7 答对 0/4（全回答 B，因为训练数据全是 B）。
+    <br>P7 pred 典型：<code>"Signal A has 2 cycles and signal B has 4 [cycles]"</code> → 提取 B → 错（A 是输入时钟，频率更高但周期更短、cycles 更少）。</p>
+    <p><strong>改进方向</strong>：生成<strong>平衡答案分布</strong>的训练数据——freq_compare 加 A 题和 B 题各半；period_compare 加 B 题；freq_ratio 加 reversed 比例；duty_cycle 加 30/40/60/70 等值。预期可修复 freq_compare 退化并提升 duty_cycle。</p>
+  </div>
   <p>
     <strong>目的</strong>：① 验证 P7 天花板效应是否在 313 题上持续；② 硬骨头技能在更大题量上的通过率；
     ③ 为后续 hard skill 攻关提供基线。
