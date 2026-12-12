@@ -1,6 +1,10 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
+<!-- ✅ 2026-12-12 15:46 wake1681：例行巡检(无新令)。任务书顶部「扩并发用户令·方案A」重复下发，方案A 早已落地(09:25)，已核实无需重复执行——arm0 PID 3816274 已带 --workers 14、arm1 PID 3820843 已带 --workers 20、arm5/arm2/3/4 全收口(500/501/501/501)，故只巡检不回滚。
+     done arm0/1/2/3/4/5 = 444/374/501/501/501/500（预测文件口径，合计 2821/3000，剩 179）。arm0 最新 patch 15:28:46(django-15525)、arm1 最新 15:29:10(django-13786)；各 1 worker 在途(django-15554 etime~17min / django-13794 etime~16min)，均 django 尾部单题长墙钟（repo 锁串行，非停滞）。
+     proxy 429 累计 960/1009/522/800/918/161 未变（log mtime 12-11 20:26/12-12 02:36/04:02/09:33 全未动，无新增 spike）。predict×2(arm0/1 PID 3816274/3820843 ppid=1 RSS~35/40MB CPU~0%)+gw_proxy×6 存活，无失控（CPU/内存自检通过）。
+     下一步等 arm0(~56)/arm1(~126) 收口 → eval_doubao_6x500 + gen_report_6way + archive_traces_by_runtag（报告须标「分段并发」+ 单列 arm1 quota-blocked + timeout-budget 列）。 -->
 <!-- ✅ 2026-12-12 15:42 wake1680：例行巡检(无新令)。方案A 早已落地(09:25)，任务书顶部「扩并发用户令·方案A」重复下发，**已核实无需重复执行**——arm0 predict PID 3816274 已带 --workers 14、arm1 PID 3820843 已带 --workers 20、arm5 已 500/500 收口(qiming__*.json=500+predictions_qiming.json)、arm2/3/4=501/501/500 全收口。若再按任务书 §三重启会误杀健康进程 + 空转，故只巡检不回滚。
      done arm0/1/2/3/4/5 = 444/374/501/501/501/500（预测文件口径，合计 2821/3000，剩 179）。arm0 最新 patch 15:28:46(django-15525)、arm1 最新 15:29:10(django-13786)，均处 django 尾部单题长墙钟（repo 锁串行），持续产出非停滞。
      🔵 RUN_ID 369（timeout-budget 统计）本轮补做（只读，路径已更正为 code/super_intelligence_2035 且字段为 _wall_s）：arm0 n=443 wall>=1790=41(空patch=0)；arm1 n=374 wall>=1790=74(近超时且空patch=1→sphinx-doc__sphinx-9229)；arm2/3/4/5 n=500 wall>=1790=0/0/0/0。总空patch 5/5/7/4/1/9。⇒ timeout-budget 列(wall>=1790 且 patch=0)仅 arm1 的 sphinx-9229 1 题，**印证「保持 1800s 影响可控」**（铁律2 剥离即可）。注：inbox RUN369 脚本字段名 wall_s 是错的，真字段 _wall_s。
