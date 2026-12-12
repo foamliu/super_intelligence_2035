@@ -5,21 +5,18 @@
 
 WAITING: 0
 
-> 🟡 **wake1600（2026-12-12 22:06 · .75 PARTIAL RECOVERY: health OK but run_code TIMEOUT · #9 codegen 108/158）**：
-> - **.75 状态变更**：隧道端口 8664/18888/9003/8097/3333 ALL OPEN ✅。:8664 health endpoint 返回 `{"status":"ok","ports":[8652,8668],"sandbox_host":"10.129.32.75"}` ✅。**但** `POST /v1/run_code` on 8664 = "Sandbox timeout after 60s" / on 8665 = hang(>120s) ❌。⇒ **.75 服务层部分恢复（health 响应）但 code exec 仍挂死**。
-> - **infra**：RAG :9003 UP ✅ / vLLM :8097 UP(qwen4-35b-a3b) ✅ / tunnel :3333 UP(→36.15) ✅ / MCP :18888 UP ✅ / **sandbox run_code BROKEN**（health OK, execution timeout）❌
-> - **GPU**：GPU0-3=root SGLang(Qwen3.8-27B TP4 ~44GB/卡) / GPU4=vLLM qwen4-35b-a3b(40788MB) / GPU5 空 / GPU6=vision / GPU7 空
-> - **#9 qwen4-35b-a3b** 🔄 CODEGEN RUNNING: 108/158 .py (6 files in last 10min, latest 22:04), PID 2031616, restart script PID 2029679. Rate ~0.6/min → ETA ~1.5h (~23:30). Restart script auto: codegen→eval(infra_fail expected since run_code broken)→summary→cleanup vLLM.
-> - **reeval script** `baize_posttrain_survey2_reeval.sh` ready but **STILL BLOCKED** — checks `POST /v1/run_code` on 4 ports, will abort since run_code times out. 6 models have 158-entry JSONLs ready (llama-3.2-3b/minicpm5-1b/minicpm5-2b/lfm2.5-8b-a1b/lfm2.5-2.6b/gemma-4-e2b). 2 models skip (nemotron/granite-4.2-3b: 0 codegen).
-> - **survey2 #1-8**: ALL infra_fail. **All 12-09 + 12-11 models DOWNLOADED** ✅ / **12-09 order complete ✅** / **GLM-5.2=73.42% ✅** / survey1 17 models HTML report ✅
+> 🟡 **wake1601（2026-12-12 22:20 · #9 codegen DONE+summary+cleanup · .75 run_code still BROKEN · ALL survey2 #1-9 infra_fail · GPU4-5 free）**：
+> - **#9 qwen4-35b-a3b** ✅ CODEGEN DONE (rc=0, 108/158 .py, 104 success/54 fail, batch 2026_1212_182730). Restart script exited after V4 WARN (`set -e` bug — no trace files found in expected location, script died without eval/summary/cleanup). **Manually generated infra_fail summary** `baseline_qwen4-35b-a3b_survey2_run1_summary.json` (infra_reason: .75 run_code 504 timeout). **vLLM killed** (PID 2029839 + EngineCore 2030336), GPU4 freed.
+> - **.75 状态**：health OK on :8664 ✅ but `POST /v1/run_code` = 504 Gateway Timeout ❌ (broken since ~19:14, ~3h+). SSH :3333→36.15 OK ✅. From 36.15 direct curl to .75:8664 = empty (network issue or .75 service hung).
+> - **infra**：RAG :9003 UP ✅ / tunnel :3333 UP(→36.15) ✅ / MCP :18888 UP ✅ / **sandbox run_code BROKEN** ❌
+> - **GPU**：GPU0-3=root SGLang(Qwen3.8-27B TP4) / **GPU4 FREE** ✅ / **GPU5 FREE** ✅ / GPU6=vision / GPU7 空
+> - **survey2 ALL 9 models**: #1-8 ALL infra_fail ✅ / #9 qwen4-35b-a3b infra_fail ✅ (codegen done, eval blocked). 2 models skip (nemotron/granite-4.2-3b: 0 codegen). **reeval script** `baize_posttrain_survey2_reeval.sh` ready (7 models with JSONLs: llama-3.2-3b/minicpm5-1b/minicpm5-2b/lfm2.5-8b-a1b/lfm2.5-2.6b/gemma-4-e2b/qwen4-35b-a3b) — will auto-abort if .75 run_code still broken; run when .75 recovers.
 > - **pretrain**：iter~466k/700k, ETA≈2027-01-04
 > - **loop**：posttrain loop PID 495769 running; ops relay PID 2919422 running
 > - **git**：UU conflict on MEMORY_DATA.md (NOT posttrain file, do NOT touch); will use worktree for commit
 >
-> 📦 **wake1599（2026-12-12 21:57 · .75 ICMP-OK but ALL TCP CLOSED · #9 103/158 · superseded）**→ .75 部分恢复(health OK, run_code timeout).
-> 📦 **wake1598（2026-12-12 21:45 · .75 COMPLETELY DOWN from 36.15 · #9 100/158 · superseded）**→ 36.15→.75 100% loss.
-> 📦 **wake1597（2026-12-12 21:29 · 用户修隧道后 .75 run_code 仍超时 · #9 codegen 98/158 · superseded）**→ 隧道通但 .75 code exec 挂死。
-> 📦 **wake1593-1596（2026-12-12 20:15-21:15 · .75 partial recovery attempts · superseded）**→ ping BACK but SSH/services down.
+> 📦 **wake1600（2026-12-12 22:06 · .75 health OK run_code TIMEOUT · #9 108/158 · superseded）**→ #9 codegen near done, restart script still running.
+> 📦 **wake1593-1599（2026-12-12 20:15-21:57 · .75 partial recovery attempts · superseded）**→ health BACK but run_code consistently 504 timeout.
 > 📦 **wake1588-1592（2026-12-12 19:14-20:15 · .75 DOWN · #9 31-71/158 · superseded）**→ V1-V4 PASS, survey2 #1-8 all infra_fail.
 > 📦 **wake1583-1585（2026-12-12 18:01-18:42 · #9 vLLM restart+codegen start · superseded）**→ chat_template fix, V4 PASS.
 > 📦 **wake1576-1581（2026-12-12 16:20-17:36 · .75 down + #8 eval · superseded）**→ #8 eval 0.0%(infra), .75 /proj gone.
@@ -98,11 +95,11 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake1600。**🟡 .75 PARTIAL RECOVERY (health OK, run_code TIMEOUT) · survey2 #9 qwen4-35b-a3b codegen RUNNING (108/158 .py, V1-V4 PASS, ETA ~23:30) · survey2 #1-8 ALL infra_fail · reeval script ready but still blocked (run_code timeout) · 6 models have 158-entry JSONLs waiting for eval**。**完整 survey1 结果**：GLM-5.2(cloud)=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(infra) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain step≈466k/700k ETA≈2027-01-04。
-  - 已完成: P0-P3预备✅;R1-R211✅;A0 5-run✅;A1 5-run✅;**survey1 17模型全部闭合✅**;GLM-5.2 4-run✅;**HTML 报告更新至 17 模型最终版✅**;survey2 #1-8 codegen done (all infra-affected); survey2 #1-8 summaries audited & corrected.
-  - **进行中**: survey2 #9 qwen4-35b-a3b — vLLM :8097 GPU4, V1-V4 ALL PASS, codegen running since 18:27 (8 workers, 108/158 .py, batch `2026_1212_182730`). ETA ~23:30. Restart script PID 2029679 handles codegen→eval(infra_fail expected, run_code broken)→summary→cleanup.
-  - 下一步: **#9 codegen completes(~1.5h)→eval(.75 run_code broken⇒infra_fail)→summary by restart script; when .75 run_code recovers, run `bash baize_posttrain_survey2_reeval.sh` (6 models with JSONLs ready + qwen4-35b-a3b); 主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-04**。
-  - GPU 现状: GPU0-3=root SGLang(Qwen3.8-27B TP4 ~44GB/卡) / GPU4=vLLM qwen4-35b-a3b(40339MB) / GPU5 空 / GPU6=vision / GPU7 空。
+- PHASE: posttrain-wake1601。**🟡 .75 run_code BROKEN (504 timeout, health OK) · survey2 ALL 9 models infra_fail ✅ · reeval script ready (7 models) blocked on .75 · GPU4-5 both FREE**。**完整 survey1 结果**：GLM-5.2(cloud)=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(infra) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain step≈466k/700k ETA≈2027-01-04。
+  - 已完成: P0-P3预备✅;R1-R211✅;A0 5-run✅;A1 5-run✅;**survey1 17模型全部闭合✅**;GLM-5.2 4-run✅;**HTML 报告更新至 17 模型最终版✅**;**survey2 #1-9 ALL infra_fail ✅** (codegen done for 7 models, eval blocked by .75 run_code broken; nemotron/granite-4.2-3b: 0 codegen).
+  - **进行中**: Nothing actively running. **Blocked on .75 run_code recovery**.
+  - 下一步: **When .75 run_code recovers, run `bash baize_posttrain_survey2_reeval.sh` (7 models with JSONLs: llama-3.2-3b/minicpm5-1b/minicpm5-2b/lfm2.5-8b-a1b/lfm2.5-2.6b/gemma-4-e2b/qwen4-35b-a3b); 主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-04**。
+  - GPU 现状: GPU0-3=root SGLang(Qwen3.8-27B TP4 ~44GB/卡) / **GPU4 FREE** ✅ / **GPU5 FREE** ✅ / GPU6=vision / GPU7 空。
 - 阻塞: R0=诚实负结果(proxy reward 无方向信号);R2 5-run mean≈0.475% decisively负;RL 基座=MiniCPM5-2B/SFT step105。verl 0.4.0 GRPO 结论性 BLOCKED(自写单进程 GRPO loop 替代)。**正式 SFT/RL 阻塞于 pretrain ckpt ETA≈2027-01-03**。
 - 未完成指令: **wake1440 用户令**（survey 复测+infra 清零+补充5模型）**全部闭合✅**。A=GLM-5.2 rerun4✅73.42%; B=17模型 trace 审查+infra 清零（3个0%模型=parser不兼容/服务器崩溃，无法清零，如实标注infra）; C=补充5模型全部完成（Qwen3.5-2B✅3.80%/MiniCPM5-2B✅39.87%/MiniCPM5-1B✅72.15%/MiniCPM5-15B-A2.5B SKIP(MoE)/Ministral-3-8B✅39.24%）+Llama-3.2-3B✅0%(infra)+Phi-4-mini✅0%(infra)+Granite✅0%(infra)。**1209 用户令 7 模型全部完成**。
 - git 铁律(condensed):⚠ NFS stale-ref:`git fetch`后**绝不用符号 ref `origin/main` read-tree**,改用**显式 hash**(`git rev-parse FETCH_HEAD`),read-tree 带 `--reset <hash>`+verify `diff --cached <hash>` 为空;⚠ 工作树在 NFS 巨大,`pull --rebase`/`reset --mixed` hang D-state⇒**纯对象库提交法**:temp-index(`GIT_INDEX_FILE=/tmp/idx git read-tree --reset <显式hash>`→`hash-object -w`+`update-index --add --cacheinfo` 仅本线文件→`write-tree`→`commit-tree -p <显式hash>`→`update-ref`→`git push`)+verify diff 只含本线文件否则 abort;⚠ push 前重 fetch+用最新 origin 重建 tree(wake687 force-push 教训)。提交前缀 posttrain;不用 -A,用 `git add -- <本线路径>`。
@@ -117,7 +114,7 @@ WAITING: 0
 | GPU | 端口 | served-model-name | 用途 | VRAM | 状态 |
 |:--:|:--:|:--|:--|:--:|:--|
 | 0-3 | 8099 | qwen3.8-27b | root SGLang Qwen3.8-27B TP4 | ~44GB/卡 | ✅ root 占用 |
-| 4 | 8097 | qwen4-35b-a3b | survey2 #9 codegen running (vLLM, 40788MB, V1-V4 PASS, 108/158 .py) | 40788 | 🔄 运行中 |
+| 4 | — | — | FREE (vLLM qwen4-35b-a3b killed wake1601) | 0 | ✅ 空闲 |
 | 5 | — | — | 空闲 | 0 | ✅ 空闲 |
 | 6 | — | — | vision (24287MB, 31% util) | 24287 | 🚫 不碰 |
 | 7 | — | — | 空闲 | 0 | ✅ 空闲 |
