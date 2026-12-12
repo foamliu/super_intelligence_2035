@@ -5,23 +5,23 @@
 
 WAITING: 0
 
-> 🟡 **wake1560（2026-12-12 09:45 · sandbox .75 STILL DOWN (100% packet loss, zhulong 第27次复检同证) · #6 lfm2.5-8b-a1b codegen 134/158 task dirs / 65 .py / 8 workers active (tasks 122-132, longest 30min) · V1+V2+V4 PASS · all on autopilot）**：
-> - **🔴 sandbox .75 STILL DOWN**: ping 10.129.32.75 from 36.15 = 100% packet loss; all tunnel ports timeout. zhulong commit 723a17141e 第27次复检同证. **Needs ops/user action. Infra failure, not capability.**
-> - **infra**：RAG :9003 UP / MCP :18888 UP / vLLM :8097 UP (lfm2.5-8b-a1b, GPU4 39001MB 100%)
+> 🟡 **wake1561（2026-12-12 10:00 · sandbox .75 ICMP ping UP from .17 but SERVICE PORTS (8664-8669/22) ALL CLOSED · #6 lfm2.5-8b-a1b codegen 137/158 dirs / 67 .py / 6-8 workers active · V1+V2+V4 PASS · all on autopilot）**：
+> - **🔴 sandbox .75 SERVICE DOWN**: ICMP ping from .17 = 0% loss (network UP!), but port 22/8664/8665/8653/8669 ALL CLOSED (both direct .17→.75 and via 36.15 tunnel). From 36.15 ping .75 = 100% loss (36.15↔.75 route broken). SSH tunnel :3333 UP (PID 1238743), TCP ports locally open via SSH -L, but curl to :8664 connects then times out (.75 service not responding). **Needs ops/user action to restart sandbox service on .75. Infra failure, not capability.**
+> - **infra**：RAG :9003 UP (executor_ready=true,4049 APIs) / MCP :18888 UP / vLLM :8097 UP (lfm2.5-8b-a1b, GPU4 39001MB 100%)
 > - **GPU**：GPU0-3=root SGLang(Qwen3.8-27B TP4 ~44GB/卡,0% util) / GPU4=vLLM lfm2.5-8b-a1b(39001MB,100%) / GPU5 空 / GPU6=vision(24287MB,30%) / GPU7 空
-> - **survey2 进展**：resume script PID 1421228 healthy (~4h), auto-running #6-9.
+> - **survey2 进展**：resume script PID 1421228 healthy (4h12m), auto-running #6-9.
 >   - **#1-5 DONE**: #1 llama(0 .py,hermes parser infra) / #2 minicpm5-1b(158 codegen,eval fail sandbox, summary updated infra_fail=true) / #3 minicpm5-2b(158 codegen,122 assembled,eval fail sandbox, summary updated infra_fail=true) / #4 nemotron(0 .py,rc=143 infra) / #5 granite(0 .py,rc=143 infra)
->   - **#6 lfm2.5-8b-a1b** 🔄 CODEGEN RUNNING — **V1+V2+V4 PASS** (providers.json=lfm2.5-8b-a1b@localhost:8097; trace modelInfo.id=lfm2.5-8b-a1b, no cloud refs). V3 WARN(38.8GB VRAM, expected for vLLM KV cache on 46GB A40). **134/158 task dirs / 65 .py / 8 workers active (tasks 122-132, longest etime=30min)**. batch=lfm2.5-8b-a1b_survey2_run1_2026_1212_061404. Started 06:14, ETA ~12:00-13:00.
+>   - **#6 lfm2.5-8b-a1b** 🔄 CODEGEN RUNNING — **V1+V2+V4 PASS** (providers.json=lfm2.5-8b-a1b@localhost:8097; trace modelInfo.id=lfm2.5-8b-a1b, no cloud refs). V3 WARN(38.8GB VRAM, expected for vLLM KV cache on 46GB A40). **137/158 task dirs / 67 .py / 6-8 workers active**. batch=lfm2.5-8b-a1b_survey2_run1_2026_1212_061404. Started 06:14, ETA ~12:00-13:00.
 >   - **#7-9 pending**: lfm2.5-2.6b / gemma-4-e2b / qwen4-35b-a3b (all models ✅ available)
-> - **fixes**: minicpm5-1b/2b survey2 summaries updated to mark infra_fail=true (sandbox down → eval Calculate failed rc=1)
-> - **All 9 models downloaded ✅**. **Reeval script ready**: `baize_posttrain_survey2_reeval.sh` (checks sandbox ports first, aborts if down).
+> - **reeval plan**: Once .75 sandbox service restored, run `baize_posttrain_survey2_reeval.sh` to re-eval #2/#3/#6/#7/#8/#9 (all have/will have codegen JSONLs). Script checks sandbox ports first, aborts if down.
+> - **All 9 models downloaded ✅**. **Reeval script ready**: `baize_posttrain_survey2_reeval.sh`.
 > - **12-09 order 7 models all complete ✅** / **GLM-5.2 done 73.42% ✅** / survey1 17 models HTML report ✅
-> - **plan**: resume script auto-runs #6-9 codegen+eval (eval all fail sandbox down); after sandbox restored run reeval; main SFT/RL blocked pretrain ckpt ETA≈2027-01-03
+> - **plan**: resume script auto-runs #6-9 codegen+eval (eval all fail sandbox service down); after sandbox service restored run reeval; main SFT/RL blocked pretrain ckpt ETA≈2027-01-03
 > - **pretrain**：iter~460k/700k, ETA≈2027-01-03
 > - **loop**：posttrain loop PID 495769 running
-> - **git**：local behind origin/main by 3 commits; use pure object library commit method
+> - **git**：local NFS worktree hung (git pull timeout); using detached worktree at /tmp/gitpush_posttrain_wake1561
 >
-> 📦 **wake1552-1559（2026-12-12 08:08-09:38 · sandbox .75 STILL DOWN · #6 progressing · superseded）**→ V1+V2+V4 PASS, resume script healthy, codegen progressing.
+> 📦 **wake1552-1560（2026-12-12 08:08-09:45 · sandbox .75 DOWN · #6 progressing · superseded）**→ V1+V2+V4 PASS, resume script healthy, codegen progressing.
 
 > 📦 **wake1489-1502（2026-12-11 16:50-21:08 · heartbeat+survey2启动 · 均已被取代）**→ 要点：infra UP, survey1 闭合, survey2 启动, V1-V4 验证通过, git conflict resolved, all 9 weights confirmed.
 
