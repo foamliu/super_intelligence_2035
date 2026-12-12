@@ -1,8 +1,10 @@
 WAITING: 0
 
-> 🚀 wake#22700 2026-12-12 13:30 · **心跳 · P11 训练中 ~step 275/300（log 最新刷出=step 270 · reward=0.600 · exact=0.500 · ratio=0.301 · sig_r=0.085 · 进程健康 PID 1379143 · 101% CPU · etimes~28970s · ~105.2s/step · ETA ~44min 约 14:14）· 报告 v272**：
-> P11 VA-SPO 训练持续推进。进程已运行 28970s（~8.0h），推算当前 ~step 275/300。日志最新已刷出=step 270（reward=0.600 · exact=0.500 · ratio=0.301 · sig_r=0.085 · elapsed=28406s），下次日志刷出=step 280。reward 震荡持续（step 270=0.600 回落后 · step 260=0.938 高位 · step 250=1.000 第十二次回弹 · 非单向退化 · step 150 sig_r=0.208 仍为训练最高）。adapter@50/100/150/200/250 saved（下次 save@300）。.75+36.15 仍不可达=infra。P11 watcher PID 1382873 就绪（自动 eval 3-run + McNemar vs P7/P0/P8/P10 · port 30014）。P12 DPO watcher PID 1566248 就绪（待 P11 eval 完成后自动启动训练+eval · port 30015）。
+> 🚀 wake#22800 2026-12-12 13:35 · **报告 v273 更新 · P11 step 270/300 日志已刷出（reward=0.600 · exact=0.500 · ratio=0.301 · sig_r=0.085 · elapsed=28406s · ~105.2s/step · ETA ~44min 约 14:14）**：
+> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v273：全量同步 P11 step 270 日志数据（reward=0.600 · exact=0.500 · ratio=0.301 · clip=0.2% · sig_r=0.085 · 进程健康 PID 1379143 · etimes~28970s）· reward 震荡序列追加 step 270=0.600（step 260=0.938 高位后回落 · step 150 sig_r=0.208 仍为训练最高）· adapter@50/100/150/200/250 saved。
 > **下一步**：① 监控 P11 训练（ETA ~14:14）；② P11 eval → P12 DPO 自动启动；③ 方案 A/F（待 .75 恢复）。**WAITING: 0**。
+
+> 📦 wake#22700（2026-12-12 13:30 · 心跳 · P11 step 270 · 报告 v272）已降级至下方历史区。
 
 > 📦 wake#22600（2026-12-12 13:20 · 心跳 · P11 step 260 · 报告 v272）已降级至下方历史区。
 
