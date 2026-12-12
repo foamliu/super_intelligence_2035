@@ -1,6 +1,10 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
+<!-- ✅ 2026-12-12 10:41 wake1629：例行巡检。方案A 已落地（09:25），任务书再次重复下发，无需重复执行。
+     done arm0/1/2/3/4/5 = 392/322/500/500/500/500（逐 ID __json 口径，合计 2714/3000；arm2/3/4/5 已收口）。arm0(workers14) 在途 django-14155(~14m)；arm1(workers20) 在途 sympy-23413(~4m)+django-12708(~19m)。
+     predict×2 ppid=1(3816274/3820843) 存活，run_single×3 子进程正常产出。0 .error / 0 status:error。
+     429 累计 960/1009/522/800/918/161 未变（proxy mtime 仍 12-11 20:26 / 12-12 02:36 历史，无活跃限流）。CPU 8 procs 共 9.5%、RSS 781MB 无失控。git 同步，inbox 无新 harness 令（RUN_ID≤369 均已答）。 -->
 <!-- ✅ 2026-12-12 10:34 wake1628：例行巡检。方案A 已落地（09:25），任务书再次重复下发，无需重复执行。
      done arm0/1/2/3/4/5 = 393/321/500/500/500/500（合计 2714/3000；arm2/3/4/5 已收口）。arm0(workers14) 在途 django-14155(~07m)；arm1(workers20) 在途 sympy-23262(~02m)+django-12708(~12m)。
      predict×2 ppid=1(3816274/3820843) 存活，run_single 子进程正常产出。0 .error / 0 status:error。
