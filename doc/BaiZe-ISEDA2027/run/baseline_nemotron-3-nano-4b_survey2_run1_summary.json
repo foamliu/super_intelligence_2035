@@ -3,8 +3,8 @@
   "model": "Nemotron-3-Nano-4B-BF16",
   "model_path": "/nas_data/app.e0031982/models/Nemotron-3-Nano-4B-BF16",
   "served_model_name": "nemotron-3-nano-4b",
-  "endpoint": "http://127.0.0.1:8097/v1",
-  "gpu": "GPU4(:8097)",
+  "endpoint": "http://127.0.0.1:8094/v1",
+  "gpu": "GPU5(:8094)",
   "parser": "hermes",
   "serving_engine": "vllm",
   "run": 1,
@@ -13,8 +13,13 @@
   "pass_rate_pct": 0.0,
   "pass_rate_fraction": 0.0,
   "caliber": "A0_base_ragfix",
+  "codegen_status": "complete",
+  "codegen_jsonl": "completed_code_generation_2026_1213_043915.jsonl",
+  "codegen_entries": 158,
+  "codegen_valid_code": true,
+  "eval_status": "blocked",
   "infra_fail": true,
-  "infra_reason": "no codegen JSONL output — likely parser incompatibility",
-  "v1_v5_protocol": "V1 PASS, V2 PASS, V3 checked, V4 checked, V5 N/A (no eval)",
-  "timestamp": "2026-12-12T05:03:22+08:00"
+  "infra_reason": "sandbox .75 ALL PORTS DEAD (8664/8652/8665/8669 timeout) — codegen complete but eval blocked",
+  "v1_v5_protocol": "V1 PASS, V2 PASS, V3 checked, V4 checked, V5 N/A (no eval yet)",
+  "timestamp": "2026-12-13T07:10:00+08:00"
 }
