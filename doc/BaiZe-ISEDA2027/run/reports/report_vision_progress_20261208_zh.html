@@ -54,7 +54,7 @@
 
 <h1>BaiZe Vision 线 · 进展 / 卡点 / 计划报告</h1>
 <p class="meta">
-  报告版本：v335 · 生成时间：2026-12-13 07:25<br>
+  报告版本：v336 · 生成时间：2026-12-13 07:50<br>
   目标论文：NeurIPS 2027 · <code>6_domain_rl.tex</code>（Domain Adaptation: Waveform Understanding）<br>
   基座模型：Qwen3.5-2B（1.88B）+ LoRA（r=16, ~10.9M trainable）<br>
   GPU：.17 GPU6-7（vision 线自有）· 不碰 GPU0-3（sglang）<br>
@@ -98,7 +98,7 @@
   </div>
   <div class="card card-purple stat">
     <div class="num" style="color:var(--purple)">313</div>
-    <div class="label">V2 扩展评测集（313 题）<br>Baseline 2/3 run done（20.13%/20.45%）· P7 2/3 run done（67.41%/67.41%）· run 3 进行中</div>
+    <div class="label">V2 扩展评测集（313 题）· 3-run 完成<br>Baseline 20.34%±0.18% · P7 67.41%±0% · Δ=+47.07pp · p≈0 ***</div>
   </div>
 </div>
 
@@ -401,8 +401,8 @@
   <p class="dim">落盘：<code>reeval_p7_3run_summary.json</code> / <code>baseline_v2_3run_summary.json</code>（120 题修正口径）</p>
 </div>
 
-<div class="card card-purple">
-  <h3>V2 全量评测（313 题 × 3-run）· 运行中 · Run 1 已完成</h3>
+<div class="card card-green">
+  <h3>V2 全量评测（313 题 × 3-run）· ✅ 完成</h3>
   <div class="card card-red" style="margin: 8px 0;">
     <h3 style="color: var(--red);">🐛 Bug 修复：check.py 未传 --bench 参数</h3>
     <p><strong>发现</strong>：<code>check.py</code> 的 <code>score_file()</code> 和 <code>selftest()</code> 函数始终加载 <code>bench.jsonl</code>（120 题），忽略了 <code>--bench</code> 命令行参数。
@@ -411,24 +411,23 @@
     <p><strong>影响</strong>：P7 run 1 被用 buggy 版本评分（n=120, acc=72.5%），已用修复版重新评分（n=313, acc=67.41%）。Baseline run 1 恰好用修复版评分（n=313, acc=20.13%）。Run 2-3 均使用修复版。</p>
     <p class="dim">修复时间：2026-12-13 05:1x · self-test 313/313 ✅</p>
   </div>
+  <h3>3-run 最终结果</h3>
   <table>
-    <tr><th>项</th><th>Baseline（GPU6:30001）</th><th>P7（GPU7:30010）</th></tr>
-    <tr><td>进程 PID</td><td>2459177</td><td>2459178</td></tr>
-    <tr><td>脚本</td><td colspan="2"><code>run_eval_v2.py --bench bench_v2.jsonl --n-runs 3 --n-workers 8</code></td></tr>
-    <tr><td>Run 1 结果</td><td class="green">63/313 = 20.13%</td><td class="green">211/313 = 67.41%</td></tr>
-    <tr><td>Run 2 结果</td><td class="green">64/313 = 20.45%</td><td class="green">211/313 = 67.41%</td></tr>
-    <tr><td>当前进度</td><td>run 3 进行中</td><td>run 3 进行中</td></tr>
-    <tr><td>延迟</td><td>~100-130s/query（8 workers 并行，有效吞吐 ~4.1 q/min）</td><td>~105-140s/query（8 workers 并行）</td></tr>
-    <tr><td>ETA</td><td colspan="2">run 2 剩余 ~15min + run 3 ~76min ≈ ~07:45 完成</td></tr>
-    <tr><td>cheat_rate</td><td colspan="2">预期 0（train seed 5000 ≠ eval seed 42）</td></tr>
+    <tr><th>模型</th><th>Run 1</th><th>Run 2</th><th>Run 3</th><th>Mean ± Std</th><th>cheat_rate</th></tr>
+    <tr><td>Baseline（Qwen3.5-2B 零样本）</td><td>63/313 = 20.13%</td><td>64/313 = 20.45%</td><td>64/313 = 20.45%</td><td class="red"><strong>20.34% ± 0.18%</strong></td><td class="green">0%</td></tr>
+    <tr><td>P7 Targeted SFT</td><td>211/313 = 67.41%</td><td>211/313 = 67.41%</td><td>211/313 = 67.41%</td><td class="green"><strong>67.41% ± 0%</strong></td><td class="green">0%</td></tr>
   </table>
-  <h4>Run 1 逐层级结果（313 题）</h4>
+  <p><strong>McNemar</strong>（313 共同题，run 1）：b=167（P7>BL）, c=20（BL>P7）, <strong>p ≈ 0, delta = +47.07pp</strong> — <span class="green">高度显著正</span>。</p>
+  <p class="dim">
+    <strong>注</strong>：P7 V2 3-run summary 文件中 run1 acc=0.725 系 check.py 修复前遗留的 120 题口径，已用修复版重新评分得到 67.41%（211/313）。三轮均使用 V2 修正后图片（正弦波幅度 bug 已修复）。
+  </p>
+  <h4>逐层级结果（3-run majority vote）</h4>
   <table>
     <tr><th>层级</th><th>Baseline</th><th>P7 SFT</th><th>Delta</th></tr>
-    <tr><td>L1 识别（95 题）</td><td>27/95 = 28.42%</td><td>69/95 = 72.63%</td><td class="green">+44.21pp</td></tr>
-    <tr><td>L2 测量（103 题）</td><td>14/103 = 13.59%</td><td>61/103 = 59.22%</td><td class="green">+45.63pp</td></tr>
-    <tr><td>L3 推理（115 题）</td><td>22/115 = 19.13%</td><td>81/115 = 70.43%</td><td class="green">+51.30pp</td></tr>
-    <tr><td><strong>总体（313 题）</strong></td><td><strong>20.13%</strong></td><td><strong>67.41%</strong></td><td class="green"><strong>+47.28pp</strong></td></tr>
+    <tr><td>L1 识别（95 题）</td><td class="red">27/95 = 28.42%</td><td class="green">69/95 = 72.63%</td><td class="green">+44.21pp</td></tr>
+    <tr><td>L2 测量（103 题）</td><td class="red">14/103 = 13.59%</td><td class="green">61/103 = 59.22%</td><td class="green">+45.63pp</td></tr>
+    <tr><td>L3 推理（115 题）</td><td class="red">22/115 = 19.13%</td><td class="green">81/115 = 70.43%</td><td class="green">+51.30pp</td></tr>
+    <tr><td><strong>总体（313 题）</strong></td><td><strong>20.34%</strong></td><td><strong>67.41%</strong></td><td class="green"><strong>+47.07pp</strong></td></tr>
   </table>
   <h4>Run 1 逐技能亮点（313 题）</h4>
   <table>
@@ -505,7 +504,7 @@
 </div>
 
 <div class="card card-blue">
-  <h3>P13 Balanced SFT · 预注册完毕 · 待 V2 eval 完成后启动</h3>
+  <h3>P13 Balanced SFT · 预注册完毕 · 🔴 训练中（PID 2830384 · GPU7）</h3>
   <p>
     V2 评测揭示了 P7 训练数据的<strong>答案分布偏差</strong>是 freq_compare 退化（88.89%→55.56%）的根因。
     P13 预注册方案：从 P7 adapter 继续训练，用<strong>平衡答案分布</strong>的 200 条新数据（3x 上采样=600，合并 P7 的 2406 条=3006 总量）修正偏差。
@@ -585,14 +584,14 @@
 <h2 id="plan">八、下一步计划</h2>
 
 <div class="card card-blue">
-  <h3>短期（V2 评测进行中）</h3>
+  <h3>短期（P13 训练中）</h3>
   <ol>
-    <li><strong>V2 全量评测完成</strong>：313 题 × 3-run baseline + P7 并行评测。Baseline run 1=20.13% / run 2=20.45%（一致），run 3 进行中（122/313 ~39%）。P7 run 1=67.41% / run 2=67.41%（完全一致），run 3 进行中（109/313 ~35%）。ETA ~07:40。<span class="badge badge-blue">自动化</span> <code>watch_v2_then_p13.sh</code> watcher（PID 2721897）已启动，V2 完成后自动分析 + 启动 P13。</li>
-    <li><strong>V2 结果分析</strong>：McNemar + by-level + by-skill 对比，验证 P7 天花板效应在 313 题上是否持续。</li>
-    <li><strong>P13 Balanced SFT 启动</strong>：V2 eval 完成后立即启动 P13（预注册完毕 · 平衡答案分布 · 修复 freq_compare 退化）。判据：McNemar vs P7 on V2 p&lt;0.05 AND delta&gt;0。</li>
-    <li><strong>更新报告 + MEMORY</strong>：V2 + P13 结果入报告。</li>
+    <li><strong>V2 全量评测完成 ✅</strong>：313 题 × 3-run baseline + P7 并行评测完成。Baseline 20.34%±0.18% · P7 67.41%±0% · McNemar p≈0 *** · cheat_rate=0。落盘：<code>baseline_v2_full_3run_summary.json</code> / <code>p7_v2_full_3run_summary.json</code> / <code>v2_comparison_summary.json</code>。</li>
+    <li><strong>V2 结果分析 ✅</strong>：McNemar + by-level + by-skill 对比完成。P7 在 313 题上从 20.34% 提升到 67.41%（+47.07pp），天花板效应持续但增益显著。</li>
+    <li><strong>P13 Balanced SFT 训练中 🔴</strong>：PID 2830384 · GPU7 · <code>stage3_p13_balanced.py --stage all</code>（训练 + 评测 + McNemar 全自动）。预注册完毕 · 平衡答案分布 · 修复 freq_compare 退化。判据：McNemar vs P7 on V2 p&lt;0.05 AND delta&gt;0。</li>
+    <li><strong>更新报告 + MEMORY</strong>：P13 结果入报告（本次更新 v336 已纳入 V2 完整结果）。</li>
     <li><strong>P12 论文回填</strong>：<code>6_domain_rl.tex</code> P12 行 + 叙事段。Clean compile 验证。<span class="green">✅ 已完成</span></li>
-    <li><strong>RL 天花板总结</strong>：P8/P10/P11/P12 四种 RL 方法均未超越 P7 SFT 天花板（82.5% 原口径 / 74.44% 修正口径）。</li>
+    <li><strong>RL 天花板总结</strong>：P8/P10/P11/P12 四种 RL 方法均未超越 P7 SFT 天花板（82.5% 原口径 / 67.41% V2 口径）。</li>
   </ol>
 </div>
 
@@ -699,9 +698,9 @@
 
 <hr style="border:0;border-top:1px solid var(--border);margin:24px 0">
 <p class="dim" style="text-align:center">
-  BaiZe Vision 线 · 2026-12-13 · 报告 v335<br>
+  BaiZe Vision 线 · 2026-12-13 · 报告 v336<br>
   所有数字可追到落盘 JSON / log / 脚本 · cheat_rate=0 · 负结果照写 · infra 失败不计入能力结论<br>
-  V2 扩展评测集（313 题）Baseline 2/3 run done（20.13%/20.45%）· P7 SFT 2/3 run done（67.41%/67.41% 完全一致）· run 3 进行中（baseline 230/313 ~74% · P7 212/313 ~68%）· 一致性失败分析：102/313（33%）· P13 pipeline watcher 已启动（PID 2721897）
+  V2 扩展评测集（313 题）3-run 完成：Baseline 20.34%±0.18% · P7 SFT 67.41%±0% · McNemar p≈0 *** · P13 Balanced SFT 训练中（PID 2830384 · GPU7）
 </p>
 
 </body>

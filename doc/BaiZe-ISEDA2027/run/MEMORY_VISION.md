@@ -1,15 +1,15 @@
 WAITING: 0
 
-> 🚀 wake#31000 2026-12-13 07:30 · **V2 eval run 3 仍在跑 · 报告 v335 无变化 · 心跳**：
-> V2 eval run 3 进程 alive（PID 2459177/2459178 · etimes ~12930s ≈ 3.6h）· GPU6-7 各 ~20% util · run3 summary 尚未产出。
-> run1+run2 已完成：baseline 20.13%/20.45% · P7 67.41%/67.41%（完全一致）。
-> **P13 watcher PID 2721897** alive：V2 完成 → analyze_v2_results.py → kill VQA → P13 train+eval+McNemar 全自动。
-> 报告 `reports/report_vision_progress_20261208_zh.html` v335 无需更新（无新数据）。
-> research 日报 2026-12-13 vision 建议：① MM-SkillBench 视觉技能卡 A/B（纯文本 vs 多模态）——WaveView 可借鉴；② 一致性哈希分片评测（#822）——worker 增减重算比例。均为未来方向，本轮不执行。
-> infra：.75+36.15 仍不可达=infra · MCP :18888 OPEN · GPU6:30001/GPU7:30010 VQA server 运行中。
-> **下一步**：watcher 自动推进 V2 分析 → P13 训练+评测 · 方案 A/F（待 .75 恢复）。**WAITING: 0**。
+> 🚀 wake#31200 2026-12-13 07:50 · **V2 3-run 完成 · P13 训练中 · 报告 v336 更新**：
+> V2 全量评测 3-run 完成：Baseline 20.34%±0.18%（63/64/64 of 313）· P7 67.41%±0%（211×3 of 313，完全一致）· McNemar b=167 c=20 p≈0 *** · cheat_rate=0。
+> analyze_v2_results.py 已运行 · v2_comparison_summary.json 落盘。
+> **P13 Balanced SFT 训练中**（PID 2830384 · GPU7 · stage3_p13_balanced.py --stage all）：3006 条训练数据（200 平衡×3上采样 + 2406 P7 targeted）· freq_compare 111A+94B（原 0A+554B）· period_compare 87B+94A（原 0B+324A）· 训练→评测→McNemar 全自动。
+> 旧 watcher PID 2721897 已死（set -e + ps 非零退出）· 手动启动 P13。
+> 报告 `reports/report_vision_progress_20261208_zh.html` v336 更新：V2 完整结果 + P13 训练状态。
+> infra：.75+36.15 仍不可达=infra · MCP :18888 OPEN · GPU6-7 已释放给 P13。
+> **下一步**：监控 P13 训练（/tmp/p13_pipeline.log）→ P13 eval 完成 → 更新报告 + McNemar · 方案 A/F（待 .75 恢复）。**WAITING: 0**。
 
-> 📦 wake#30000（2026-12-13 06:21 · 报告 v329 · V2 eval run 2 ~88%）已降级至下方历史区。
+> 📦 wake#31000（2026-12-13 07:30 · V2 run3 仍在跑 · 报告 v335）已降级至下方历史区。
 
 > 📦 wake#29800（2026-12-13 06:16 · 报告 v328 · V2 eval run 2 ~80%）已降级至下方历史区。
 
