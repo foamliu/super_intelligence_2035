@@ -1,6 +1,8 @@
-WAITING: 0 — **🟢 训练健康(iter=462763·step~8.3s·0NaN·0Skip·16GPU全活)·**460k L1 ✅COMPLETE Avg=60.0%·**460k L2 ✅COMPLETE Avg=21.0%·报告已刷新(含460k L1+L2+MiniCPM5-2B参照线)·ckpt=462000(✅)·next ckpt=464000(ETA~17:00)·next eval=470k(ETA~07:00 12-13)·L1+L2 autoqueue存活(sleeping→470k)·ETA~2027-01-04**
+WAITING: 0 — **🟢 训练健康(iter=462826·step~7.7s·0NaN·0Inf·0Skip·16GPU全活)·**460k L1 ✅COMPLETE Avg=60.0%·**460k L2 ✅COMPLETE Avg=21.0%·报告已刷新(含460k L1+L2+MiniCPM5-2B参照线)·ckpt=462000(✅)·next ckpt=464000(ETA~17:00)·next eval=470k(ETA~07:00 12-13)·L1+L2 autoqueue存活(sleeping→470k)·ETA~2027-01-04**
 
 > MiniCPM5-2B 参照 L1 Avg=66.12% / L2 Avg=58.50%（llama.cpp, limit=100）
+
+> 📋 **心跳（14:17·12-12）· ✅ 训练健康·iter=462826/700k(TB step=462826·lm loss=1.446/avg20=1.505·grad-norm=0.094/avg20=0.159·lr=0.001·batch-size=256·step~7.7s·0NaN·0Inf·58823采样点)·.12 8×75-100%/75GB+.29 8×73-100%/75GB(16GPU全活·torchrun PID2003902 alive)·**460k L1 ✅COMPLETE Avg=60.0%**·**460k L2 ✅COMPLETE Avg=21.0%(gsm8k=7%/math=4%/humaneval=26%/mbpp=2%/bbh=60%/mmlu=27%)**·L1 autoqueue(PID3110126 alive·5d·done 460k·sleeping→470k)·L2 autoqueue(PID2611414 alive·3d·done 460k·sleeping→470k)·报告已刷新(含460k L1+L2+MiniCPM5-2B参照线)·ckpt=462000(✅12:29)·next ckpt=464000(ETA~17:00·~1174步×7.7s)·next eval=470k(ETA~07:00 12-13)·eval未拖训练·**下轮**:监控训练→等464k ckpt落盘→等470k ckpt落盘(~07:00 12-13)→470k L1+L2 eval
 
 > 📦 14:05 心跳已归档（iter=462664·460k L1+L2 ✅COMPLETE·报告已刷新）
 
