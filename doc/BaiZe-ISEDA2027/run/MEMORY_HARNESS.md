@@ -1,8 +1,8 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
-<!-- ✅ 2026-12-13 02:27 wake1788：例行巡检(无新令；方案A 已落地无需重做)。done arm0/1/2/3/4/5=500/456/500/500/500/500（剩=arm1 44 全 django 同 repo 锁串行化，合计 2956/3000）。arm1(20 medium) 进程 3820843 ppid=1 存活，当前 django-15916（run_single 892991 etime≈8:22）+bun(892999) 活跃跑 cline CLI，thinking=medium 正确。429 无新增（proxy 960/1009/522/800/918/161 未变，mtime 全未变）。git behind/ahead=0/0。CPU/内存：harness predict×1+run_single+bun+gw_proxy×6 低占用无失控（高 CPU/RSS 均为 pretrain 线进程，非本线不碰）。ERROR=0。下一步等 arm1(~44 django 尾串行) 收口→eval_doubao_6x500+gen_report_6way+archive_traces。WAITING:1（arm1 长跑异步）。 -->
-<!-- ✅ 2026-12-13 02:19 wake1787：例行巡检(无新令；方案A 已落地无需重做)。done arm0/1/2/3/4/5=500/456/500/500/500/500（剩=arm1 44 全 django 同 repo 锁串行化，合计 2956/3000）。arm1(20 medium) 进程 3820843 ppid=1 存活(etime 16:56)，当前 django-15916（run_single 892991 etime≈37s 新起）+bun(892999 pcpu12.1% 活跃跑 cline CLI，thinking=medium 正确）。429 无新增（proxy 960/1009/522/800/918/161 未变，mtime arm0 19:02/arm1 02:36/arm5 09:33 未变）。git behind/ahead=0/0。CPU/内存：harness predict×1+run_single+bun+gw_proxy×6 低占用无失控（高 CPU/RSS 均为 pretrain 线进程，非本线不碰）。ERROR=0。下一步等 arm1(~44 django 尾串行) 收口→eval_doubao_6x500+gen_report_6way+archive_traces。WAITING:1（arm1 长跑异步）。 -->
+<!-- ✅ 2026-12-13 02:33 wake1789：例行巡检(无新令；方案A 已落地无需重做)。done arm0/1/2/3/4/5=500/456/500/500/500/500（剩=arm1 44 全 django 同 repo 锁串行化，合计 2956/3000，与 wake1788 无变化）。arm1(20 medium) 进程 3820843 ppid=1 存活(etime 17:07)，当前 django-15916（run_single 892991 etime≈11:27）+bun(892999 pcpu2.7% 活跃跑 cline CLI）。boost_arm1.log 末条 02:21:35 patch-produced(2175B wall=77.7s) 健康。429 无新增（proxy 960/1009/522/800/918/161 未变，mtime 全未变）。git behind/ahead=0/0。CPU 86.8% idle，harness predict×1(3820843)+run_single+bun+gw_proxy×6 低占用无失控（高 CPU/RSS 均为 pretrain 线 16.6t VIRT 进程，非本线不碰）。ERROR=0。下一步等 arm1(~44 django 尾串行) 收口→eval_doubao_6x500+gen_report_6way+archive_traces。WAITING:1（arm1 长跑异步）。 -->
+<!-- 📦 wake1787~wake1788 例行巡检心跳原文 → daily-memories-harness/2026-12-13.md -->
 <!-- 📦 wake1784~wake1786 例行巡检心跳原文（done arm1 453，django 尾串行，无新令，无新增 429）→ daily-memories-harness/2026-12-13.md -->
 <!-- 📦 wake1765~wake1783 例行巡检心跳原文（done arm1 436→453，django 尾串行，无新令，无新增 429）→ daily-memories-harness/2026-12-13.md -->
 <!-- 📦 wake1757~wake1764 例行巡检心跳原文（方案A 已落地复核，done arm1 433→436，django 尾串行缓慢无进展，无新令，无新增 429）→ daily-memories-harness/2026-12-12.md -->
@@ -62,7 +62,7 @@ WAITING: 1
 ```
 PHASE:        Phase 8 · 10臂→6臂 重启评测（run_tag=1211_doubao6x500 · 2026-12-11 用户令）
        已完成:       停 10×500 · 新增 6x500 脚本 · run_tag 加日期前缀 · canary 复验 PASS · 放 6×500 全量 · 12-10/12-11 已交付令归档 · 扩并发(方案A)arm1=20/arm0=14/arm5=3shard · arm5 收口 500/500 · arm4 补题完成(缺 django-15732 已收口 500/500) · arm0 收口 500/500
-                              当前动作:    wake1788 02:27: 例行巡检。方案A 已落地（09:25），任务书顶部令重复下发已核实无需重做。done arm0/1/2/3/4/5=500/456/500/500/500/500（剩 = arm1 44 全 django 同 repo 锁串行化，合计 2956/3000）。arm1(20 medium) 进程 3820843 ppid=1 存活，当前 django-15916（run_single 892991 etime≈8:22）+bun 活跃跑 cline CLI。429 无新增（960/1009/522/800/918/161 未变）。git behind/ahead=0/0。ERROR=0。WAITING:1（arm1 长跑异步，django 尾串行）。
+                              当前动作:    wake1789 02:33: 例行巡检。方案A 已落地（09:25），任务书顶部令重复下发已核实无需重做。done arm0/1/2/3/4/5=500/456/500/500/500/500（剩 = arm1 44 全 django 同 repo 锁串行化，合计 2956/3000）。arm1(20 medium) 进程 3820843 ppid=1 存活，当前 django-15916（run_single 892991 etime≈11:27）+bun 活跃跑 cline CLI。429 无新增（960/1009/522/800/918/161 未变）。git behind/ahead=0/0。ERROR=0。WAITING:1（arm1 长跑异步，django 尾串行）。
                              下一步:      等 arm1(~47 django 尾串行) 收口 → eval_doubao_6x500.sh + gen_report_6way + archive_traces_by_runtag.py 打包 trace。报告须标「分段并发」(arm0/1/5 后半段 14/20/3shard vs 前半段 8/8/1shard) + 用逐 ID 比对复核 6 臂 done 数 + 单列 arm0/arm1 的 429/quota-blocked 题 + timeout-budget 列(RUN369)。
              阻塞:         无
         ERROR_COUNT:  0
