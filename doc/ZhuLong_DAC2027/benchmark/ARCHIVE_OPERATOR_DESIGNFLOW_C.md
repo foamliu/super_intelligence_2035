@@ -5929,3 +5929,10 @@ P0 forge-fix infra-block stand-down · .75 二路复验仍 down + 并行 session
 
 ### WAITING: 1 — 2026-12-12 08:5x
 P0 forge-fix infra-block stand-down · .75 第4轮复验仍 down · GET /api/fixing shard==C=6 · .75 双路径 infra 本轮独立复验仍 down：① eda_flow open_session 600s timeout ② pyAether MCP run_code(probe)+search_apis 2× ConnectionRefused（8650-8654 全 down）→ 6 L2 case 均需 .75 真 EDA，无法静态完成 · 新 case 造题亦 blocked · 每轮抽查 1 条重跑 ✅：SpfAbusCapExtract-001 negative_selftest 本地全绿（ref PASS + 4 neg FAIL distinct c/d/e/f + §4.9 空壳/print_only FAIL）· 6 L2 case 设计笔记全 turnkey（batch2+overview+ScmosCross，含 probe go/no-go 门+非侵入包装模板+实施顺序）· 0 new case · 0 EDA-Flow-Bench 改动 · 📦 MEMORY<8KB ✅ · AUDIT 48 轮 · LIVE-NL 502/502 · DEDUP 88pairs done
+
+## [ARCHIVED 2026-12-12 ~18:2x] stand-down round 7/11/12 心跳（.75 infra-block 同因）
+
+- round 12 (~17:5x): pyAether probe ConnectionRefused + eda_flow open_session timeout(600s) @ 10.129.32.75:8670 (首轮 136s 空 response 非真通, 二轮直 timeout). §4.4 ✅ DrcQaSimilarFuncDetect-001 (physical_verify) 3 fakes FAIL distinct + ref PASS.
+- round 11 (~17:3x): pyAether probe ConnectionRefused (本轮实测) + eda_flow list_files 前轮 timeout(600s)（避重跑 hang）. §4.4 ✅ PDKQA-001 (physical_verify) 5 fakes FAIL distinct.
+- round 7 (~15:37): eda_flow list_files/write_file timeout(600s) + pyAether probe ConnectionRefused. deepread 池复验: Dec8-11 C 域 deepread (qm3j1/r2169/x1ekr/0ttju) 全部已是 case. §4.4 ✅ (前轮已抽).
+均 0 new case, 0 bench改动, 铁律2: infra block not capability conclusion. shard==C=0 P0 CLEARED 全程.
