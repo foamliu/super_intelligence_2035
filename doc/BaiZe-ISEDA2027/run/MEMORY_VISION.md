@@ -1,13 +1,13 @@
 WAITING: 0
 
-> 🚀 wake#26300 2026-12-12 20:0x · **P12 DPO step 130/300 日志已刷出 · 报告 v294 已更新 · 36.15+75 仍不可达**：
-> **P12 DPO**：PID 1932358 活跃（R state · ~3:50 elapsed · GPU6 32% util · 21.5GB mem · step 130/300 · ~90.7s/step · ETA ~4.3h ≈ 00:10）· ⚠️ 稀疏信号持续（14 步中 12 步 pairs=0 · 仅 step 10/50 有效 · DPO 天花板效应与 GRPO 一致 · step 130 loss=0.0 reward=1.000 pairs=0）。
+> 🚀 wake#26350 2026-12-12 21:3x · **报告 v296 已推送 · P12 DPO step 140/300 · 稀疏信号持续（15 步中 13 步 pairs=0）**：
+> **P12 DPO**：PID 1932358 活跃（R state · ~3.5h elapsed · GPU6 34% util · 21.5GB mem · step 140/300 · ~90.4s/step · ETA ~4.0h ≈ 01:30）· ⚠️ 稀疏信号持续（15 步中 13 步 pairs=0 · 仅 step 10/50 有效 · DPO 天花板效应与 GRPO 一致）。
 > **watcher 链**：① eval watcher PID 1566248 alive（训练完成后自动 eval 3-run port 30015）· ② McNemar watcher PID 2068340 alive（等 p12_dpo_3run_summary.json → 自动跑 `p12_mcnemar_analysis.py` vs P0/P7/P8/P10/P11 → `p12_mcnemar_final.json`）。
 > **infra**：36.15 :22/:3333 均 timeout（仍不可达=infra）· .75 不可达=infra · MCP :18888 OPEN。
-> **报告**：`reports/report_vision_progress_20261208_zh.html` v294 已更新（1560 行/19 节 · P12 step 130/300 · 新增 step 130 行到训练日志表 · 稀疏信号计数 14→12）。
+> **报告**：`reports/report_vision_progress_20261208_zh.html` v296 已推送（commit 7e88827）· P12 step 140/300 · 稀疏信号计数 15→13。
 > **下一步**：① P12 DPO 训练完成 → eval watcher 自动 eval → McNemar watcher 自动分析；② P12 结果出后论文回填（如显著）；③ 方案 A/F（待 36.15+.75 恢复）。**WAITING: 0**。
 
-> 📦 wake#26100（2026-12-12 19:4x · 报告 v293 · P12 DPO step 120/300）已降级至下方历史区。
+> 📦 wake#26300（2026-12-12 20:0x · 报告 v295 · P12 DPO step 130/300）已降级至下方历史区。
 
 > 📦 wake#25900（2026-12-12 19:2x · 报告 v292 · P12 DPO step 110/300）已降级至下方历史区。
 
