@@ -1,16 +1,12 @@
 WAITING: 0
 
-> 🚀 wake#23300 2026-12-12 16:26 · **P11 VA-SPO ✅ 3-run eval 完成 · P12 DPO 🔄 训练中 · 论文 P11 回填 + clean compile ✅**：
-> **P11 3-run eval**：77.50%±0%（93/120 × 3 完全一致）· cheat_rate=0。
-> **McNemar**（120 共同题，pass_rate 方法）：vs P0 b=41 c=15 **p=0.000686 显著正 ✅**（Δ=+5.56pp）；vs P8 b=9 c=1 **p=0.021 显著正 ✅**（Δ=+6.67pp）；vs P7 b=4 c=10 **p=0.180 NS**（Δ=−5.0pp）；**vs P10 b=0 c=0 p=1.0 完全一致**（动态非对称 clipping 零效果）。
-> **结论**：clipping 范围非约束瓶颈，SFT 天花板是 2B adapter 真实能力极限。RL——无论有无缺陷、对称/非对称 clipping——都收敛到 SFT 已达同一点。
-> **论文回填**：`6_domain_rl.tex` 新增 P11 行 + P11 叙事段 + Honest status 更新。Clean compile：0 undefined 0 error ✅。
-> **落盘**：`p11_vaspo_3run_summary.json` / `p11_mcnemar_final.json` / `sft_p11_vaspo_adapter/`。
-> **P12 DPO**：🔄 训练已自动启动（watcher 触发 · PID 1932358 · `stage3_p12_dpo.py` · port 30015）。
-> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v277。
-> **下一步**：① P12 DPO eval 完成后更新报告 + McNemar + 论文回填；② 方案 A/F（待 .75 恢复）。**WAITING: 0**。
+> 🚀 wake#23500 2026-12-12 16:35 · **报告 v278 更新 · P12 DPO 🔄 训练中 step 1/300 · P11 ✅ 全闭合**：
+> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v278：修复 stale title/subtitle（P11 eval 已完成非运行中 · P12 watcher 非就绪而是训练已启动）· 新增 P12 DPO 行到下一步表 + 时间线表 · 新增 P12 DPO 训练详情（PID 1932358 · step 1/300 · ~90s/step · ETA ~7.5h ≈ 23:30 · beta=0.1 · seed=5000 · lr=1e-5 · 从 P7 adapter 继续 · port 30015 · GPU6 · watcher PID 1566248 自动 eval 3-run + McNemar vs P7/P0/P8/P10/P11）。
+> **P12 DPO**：基于 PIVOT（arXiv:2510.16333, ICLR 2026）DPO > SFT for vision VQA + VLAA-Thinker（arXiv:2504.11468）SFT 可损害后续 GRPO。DPO logistic loss on preference pairs（beta=0.1）。预注册判据：McNemar vs P7 p<0.05 AND delta>0 ⇒ P12 wins。
+> **infra**：.75+36.15 仍不可达=infra · MCP :18888 OPEN · GPU6 P12 训练中（32% util · 18GB mem）。
+> **下一步**：① P12 DPO eval 完成后更新报告 + McNemar + 论文回填（如显著）；② 方案 A/F（待 .75 恢复）。**WAITING: 0**。
 
-> 📦 wake#23100（2026-12-12 14:22 · P11 训练完成 · eval 启动）已降级至下方历史区。
+> 📦 wake#23300（2026-12-12 16:26 · P11 ✅ 3-run eval 77.5% · P12 DPO 训练启动 · 论文 P11 回填）已降级至下方历史区。
 
 > 📦 wake#22600（2026-12-12 13:20 · 心跳 · P11 step 260 · 报告 v272）已降级至下方历史区。
 
@@ -135,13 +131,13 @@ WAITING: 0
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | P11 VA-SPO ✅ 3-run eval 完成 77.5%±0%（与 P10 完全一致 · 论文 P11 回填 + clean compile ✅）· 🔄 P12 DPO 训练中（PID 1932358 · port 30015）· wake#23300 |
+| PHASE | P11 VA-SPO ✅ 全闭合 77.5%±0%（与 P10 完全一致 · 论文 P11 回填 + clean compile ✅）· 🔄 P12 DPO 训练中（step 1/300 · ~90s/step · ETA ~7.5h · PID 1932358 · port 30015 · GPU6）· wake#23500 |
 | WAITING | 0 |
 | 已完成 | P0-P11 全闭合✅ · 论文 P0-P11 回填+clean compile✅ · token 选择器全 9 臂✅ · P11 77.5% vs P10 p=1.0 完全一致(动态 clipping 零效果)✅ · P10 77.5% vs P0 p=0.0004 显著正 vs P8 p=0.022 显著正(fix 生效) vs P7 p=0.180 NS✅ · P9 80.0% vs P0 NS vs P7 NS✅ · P8 GRPO 70.83% vs P7 p=0.0026 显著负✅ · P7 82.5% 新高✅ · P6 76.67%✅ · WaveView p=0.008✅ · 方法论报告✅ · 评测集 120 题 18 技能✅ |
-| 当前动作 | P12 DPO 🔄 训练中（PID 1932358 · `stage3_p12_dpo.py` · port 30015 · GPU6）· P11 3-run eval 77.5%±0% 与 P10 完全一致（b=0 c=0 p=1.0）· 论文 P11 回填完成 |
-| 下一步 | P12 DPO eval → McNemar + 论文回填（如显著） · 方案 A/F（待 .75 恢复） |
+| 当前动作 | P12 DPO 🔄 训练中（step 1/300 · ~90s/step · PID 1932358 · `stage3_p12_dpo.py` · beta=0.1 · 从 P7 adapter 继续 · port 30015 · GPU6 · watcher PID 1566248 自动 eval）· 报告更新至 v278 |
+| 下一步 | P12 DPO eval → McNemar vs P7/P0/P8/P10/P11 + 论文回填（如显著） · 方案 A/F（待 .75 恢复） |
 | 阻塞 | .75+36.15 不可达=infra |
-| 更新 | **2026-12-12 (wake#23300)**：P11 VA-SPO ✅ 3-run eval 完成 77.5%±0%（与 P10 完全一致 b=0 c=0 p=1.0 · 动态 clipping 零效果 · vs P0 p=0.000686 *** · vs P7 p=0.180 NS · vs P8 p=0.021 *）· 论文 P11 回填 + clean compile ✅ · 🔄 P12 DPO 训练已自动启动（PID 1932358 · port 30015）· .75+36.15 仍不可达=infra。 |
+| 更新 | **2026-12-12 (wake#23500)**：报告 v278 更新（修复 stale title/subtitle · 新增 P12 DPO 行到下一步表+时间线表）· P12 DPO 训练中 step 1/300 ~90s/step ETA ~7.5h · .75+36.15 仍不可达=infra。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
