@@ -1,13 +1,13 @@
 WAITING: 0
 
-> 🚀 wake#26500 2026-12-12 21:1x · **报告 v301 已更新 · P12 DPO step 180/300 · 稀疏信号持续（18 步中 16 步 pairs=0）**：
-> **P12 DPO**：PID 1932358 活跃（R state · ~4.5h elapsed · GPU6 32% util · 21.5GB mem · step 180/300 · ~90.7s/step · ETA ~3.0h ≈ 00:10）· ⚠️ 稀疏信号持续（18 步中 16 步 pairs=0 · 仅 step 10/50 有效 · DPO 天花板效应与 GRPO 一致）。
+> 🚀 wake#26600 2026-12-12 21:25 · **报告 v302 已更新 · P12 DPO step 190/300 · 稀疏信号持续（20 步中 18 步 pairs=0）**：
+> **P12 DPO**：PID 1932358 活跃（R state · ~4.8h elapsed · GPU6 32% util · 21.5GB mem · step 190/300 · ~90.4s/step · ETA ~2.8h ≈ 00:12）· ⚠️ 稀疏信号持续（20 步中 18 步 pairs=0 · 仅 step 10/50 有效 · DPO 天花板效应与 GRPO 一致）。
 > **watcher 链**：① eval watcher PID 1566248 alive（训练完成后自动 eval 3-run port 30015）· ② McNemar watcher PID 2068340 alive（等 p12_dpo_3run_summary.json → 自动跑 `p12_mcnemar_analysis.py` vs P0/P7/P8/P10/P11 → `p12_mcnemar_final.json`）。
 > **infra**：36.15 :22/:3333 均 timeout（仍不可达=infra）· .75 不可达=infra · MCP :18888 OPEN。
-> **报告**：`reports/report_vision_progress_20261208_zh.html` v301 已更新（P12 step 180/300 · step 180 loss=0.0000 reward=0.000 pairs=0）· commit caa8c4d7 pushed ✅。
+> **报告**：`reports/report_vision_progress_20261208_zh.html` v302 已更新（P12 step 190/300 · step 190 loss=0.0000 reward=0.500 pairs=0）。
 > **下一步**：① P12 DPO 训练完成 → eval watcher 自动 eval → McNemar watcher 自动分析；② P12 结果出后论文回填（如显著）；③ 方案 A/F（待 36.15+.75 恢复）。**WAITING: 0**。
 
-> 📦 wake#26400（2026-12-12 20:2x · 报告 v297 · P12 DPO step 150/300）已降级至下方历史区。
+> 📦 wake#26500（2026-12-12 21:1x · 报告 v301 · P12 DPO step 180/300）已降级至下方历史区。
 
 > 📦 wake#25900（2026-12-12 19:2x · 报告 v292 · P12 DPO step 110/300）已降级至下方历史区。
 
