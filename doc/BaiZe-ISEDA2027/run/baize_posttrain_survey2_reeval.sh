@@ -27,7 +27,7 @@ declare -A JSONL_MAP=(
   ["lfm2.5-8b-a1b"]="completed_code_generation_2026_1212_061405.jsonl"
   # nemotron-3-nano-4b: rc=143, no JSONL — skip
   # granite-4.2-3b: rc=143, no JSONL — skip
-  # lfm2.5-2.6b: codegen in progress, JSONL TBD
+  ["lfm2.5-2.6b"]="completed_code_generation_2026_1212_112722.jsonl"
   # gemma-4-e2b: pending
   # qwen4-35b-a3b: pending
 )
@@ -46,7 +46,7 @@ declare -a MODELS=(
 # --- Check sandbox code execution (not just health) ---
 log "Checking sandbox code execution (POST /v1/run_code)..."
 for port in 8664 8665 8653 8669; do
-  rc=$(curl -s -m 15 -X POST "http://127.0.0.1:$port/v1/run_code" \
+  rc=$(curl -s -m 90 -X POST "http://127.0.0.1:$port/v1/run_code" \
     -H "Content-Type: application/json" \
     -d '{"code": "print(1+1)", "lang": "python"}' \
     -o /dev/null -w "%{http_code}" 2>/dev/null || echo "000")
