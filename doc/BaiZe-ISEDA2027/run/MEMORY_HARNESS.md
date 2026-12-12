@@ -1,6 +1,12 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
+<!-- ✅ 2026-12-12 13:18 wake1653：例行巡检。方案A 已落地（09:25），任务书重复下发，无需重复执行。
+     done arm0/1/2/3/4/5 = 422/349/500/500/500/500（逐 ID 任务文件口径，合计 2771/3000，剩 229）。arm2/3/4/5 已收口。
+     arm0(workers14 low)：末题 12:57:58 django-15022(patch=1170B wall=856.6s)，现 1 worker 在途 etimes~21min（长 django 会话，I/O 等待），0 adaptive/0 quota-blocked，pending ~78(django)，非停滞。
+     arm1(workers20 medium)：末题 13:02:16 patch=598B wall=119.1s，现 1 worker 在途 etimes~18min（medium 长会话），13:00:10 clean ramp→4，quota-blocked 累计 5(全带patch，L377-381 rerun)，非停滞，不回滚。
+     proxy 429 累计 960/1009/522/800/918/161 未变（arm0 mtime 12-11 20:26 / arm1 12-12 02:36 无新增）。0 .error / 0 status:error（六臂逐 ID 核对）。
+     predict×2(arm0/1 PID 3816274/3820843 ppid=1，各 1 子 worker 在途) + gw_proxy×6 存活，CPU 0%/RSS 33/37MB 无失控。inbox 无新 harness 令（RUN369 timeout-budget 留待报告阶段）。下一步等 arm0(~78)/arm1(~151) 收口 → eval_doubao_6x500 + gen_report_6way + archive_traces。 -->
 <!-- ✅ 2026-12-12 13:12 wake1652：例行巡检。方案A 已落地（09:25），任务书重复下发，无需重复执行。
      done arm0/1/2/3/4/5 = 422/349/500/500/500/500（逐 ID 任务文件口径，合计 2771/3000，剩 229）。arm2/3/4/5 已收口。
      arm0(workers14 low)：最新 patch-produced 12:57:58 django-15022(patch=1170B wall=856.6s)，0 adaptive/0 quota-blocked，pending ~78(django)。
