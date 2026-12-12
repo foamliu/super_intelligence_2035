@@ -1,8 +1,8 @@
-WAITING: 0 — **🟢 训练健康(iter~470k/700k·loss=1.509·grad-norm=0.083·lr=1e-3·step~7.8s·16GPU全活(.12 8×95-100%+.29 8×53-100%)·0NaN·0Skip·470k ckpt✅·470k L1 eval RUNNING(~67min elapsed·~32% done·ETA~09:30)·470k L2 eval RUNNING(GSM8K 44/100·~73s/prob·ETA gsm8k~08:20·后续math/humaneval/mbpp/bbh/mmlu)·460k L1+L2 ✅COMPLETE·报告已刷新06:52(0TODO)·MiniCPM5-2B参照线✅·next ckpt=472000(ETA~10:30)·ETA~2027-01-03**
+WAITING: 0 — **🟢 训练健康(iter=470502/700k·loss=1.554·avg20=1.506·grad-norm=0.091·lr=1e-3·step=7.85s·16GPU全活(.12 8×65-100%+.29 8×94-100%)·0NaN·0Skip·470k ckpt✅·470k L1 eval RUNNING(~67min·results dir仍空·eval进行中)·470k L2 eval RUNNING(GSM8K 48/100·acc=2.1%·~73s/prob·ETA gsm8k~08:10·后续math/humaneval/mbpp/bbh/mmlu)·460k L1+L2 ✅COMPLETE·报告已刷新07:03(0TODO)·MiniCPM5-2B参照线✅·next ckpt=472000(ETA~10:30)·ETA~2027-01-03**
 
 > MiniCPM5-2B 参照 L1 Avg=66.12% / L2 Avg=58.50%（llama.cpp, limit=100）
 
-> 📋 **心跳（07:12·12-13）· ✅ 训练健康·iter~470k/700k(loss=1.509·grad-norm=0.083·lr=1e-3·step~7.8s·0NaN/0Skip)·.12 8×95-100%/75GB+.29 8×53-100%/75GB(16GPU全活)·**470k ckpt✅(06:02)**·460k L1+L2 ✅COMPLETE·L1 autoqueue(PID3110126·470k eval RUNNING·gguf_lmeval PID293295·llama-server PID276860·port8191·4线程·~67min elapsed·460k耗时~3.5h·ETA~09:30)·L2 autoqueue(PID2611414·470k eval RUNNING·GSM8K 44/100·~73s/prob CPU·ETA gsm8k~08:20·后续math/humaneval/mbpp/bbh/mmlu)·报告已刷新06:52·next ckpt=472000(ETA~10:30)·**下轮**:监控470k L1+L2 eval完成→刷新报告→监控训练
+> 📋 **心跳（07:15·12-13）· ✅ 训练健康·iter=470502/700k(loss=1.554·avg20=1.506·grad-norm=0.091·lr=1e-3·step=7.85s·0NaN/0Skip)·.12 8×65-100%/75GB+.29 8×94-100%/74.8GB(16GPU全活)·**470k ckpt✅(06:02)**·460k L1+L2 ✅COMPLETE·L1 autoqueue(PID3110126·470k eval RUNNING·gguf_lmeval PID293295·llama-server PID276860·port8191·4线程·~67min elapsed·results dir仍空·eval进行中·460k耗时~3.5h·ETA~09:30)·L2 autoqueue(PID2611414·470k eval RUNNING·GSM8K 48/100·acc=2.1%·~73s/prob CPU·ETA gsm8k~08:10·后续math/humaneval/mbpp/bbh/mmlu)·报告已刷新07:03·next ckpt=472000(ETA~10:30)·**下轮**:监控470k L1+L2 eval完成→刷新报告→监控训练
 
 > 📦 06:48 心跳已归档（iter≈470346·step~7.8s·0NaN·ckpt=470k·L1+L2 eval RUNNING）
 
@@ -87,4 +87,4 @@ WAITING: 0 — **🟢 训练健康(iter~470k/700k·loss=1.509·grad-norm=0.083·
 
 **当前数据口径**: TSV=`configs/blend_s2_preblend.tsv`(9src) · cursor=`cursor_offsets_350k_120shard.json` · 9src/120shard/web40/code40/math20
 
-**下一步**: 监控470k L1+L2 eval完成→刷新报告→监控训练 · 当前06:37
+**下一步**: 监控470k L1+L2 eval完成→刷新报告→监控训练 · 当前07:15
