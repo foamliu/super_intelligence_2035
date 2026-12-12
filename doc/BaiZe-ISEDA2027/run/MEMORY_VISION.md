@@ -1,7 +1,7 @@
 WAITING: 0
 
-> 🚀 wake#19600 2026-12-12 08:42 · **报告 v249 更新 · P11 VA-SPO ~step 90/300（进程已运行 9857s · 100% CPU · GPU6 31% util · 24GB mem · 估算 step ~90 · 日志最新刷出=step 80 reward=1.0 第二次回弹）· ETA ~6.4h**：
-> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v249：P11 VA-SPO ~step 90/300（进程已运行 9857s ≈ 2.7h · 100% CPU · GPU6 31% util · 24GB mem · 日志 stdout 缓冲未刷出最新 step · 最新已刷出=step 80 reward=1.0 第二次回弹 · exact=1.0 · ratio=0.200 · sig_r=0.048）· ~109s/step · ETA ~6.4h（约 14:30 完成）· watcher PID 1382873 就绪。
+> 🚀 wake#19800 2026-12-12 09:10 · **报告 v250 更新 · P11 VA-SPO step 90/300 日志已刷出（reward=1.0 连续两步 · exact=1.0 · ratio=0.300 · sig_r=0.036 · elapsed=9714s · ~108s/step · ETA ~6.3h 约 15:30）**：
+> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v250：解决 git merge 冲突（12 处 conflict markers → 取 stashed/updated 侧）；P11 step 90/300 日志已刷出（reward=1.0 · exact=1.0 · ratio=0.300 · sig_r=0.036 · elapsed=9714s · ~107.9s/step · ETA ~6.3h 约 15:30）· reward 序列：1.0→0.887→0.487→0.350→0.300→1.0→0.550→0.550→1.0→1.0（step 50/80/90 三次回弹至 1.0，step 80-90 连续两步满分）· watcher PID 1382873 就绪。
 > **infra**：.75+36.15 仍不可达=infra · MCP :18888 OPEN · GPU6 P11 训练中（31% util · 24GB mem）。
 > **下一步**：① 监控 P11 训练（`/tmp/p11_grpo_train.log`）；② P11 eval 完成后更新报告 + 论文（如显著）；③ 方案 A/F 升级（待 .75 恢复）。**WAITING: 0**。
 
