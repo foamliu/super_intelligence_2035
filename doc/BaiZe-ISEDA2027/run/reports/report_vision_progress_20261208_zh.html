@@ -54,7 +54,7 @@
 
 <h1>BaiZe Vision 线 · 进展 / 卡点 / 计划报告</h1>
 <p class="meta">
-  报告版本：v319 · 生成时间：2026-12-13 04:30<br>
+  报告版本：v320 · 生成时间：2026-12-13 04:55<br>
   目标论文：NeurIPS 2027 · <code>6_domain_rl.tex</code>（Domain Adaptation: Waveform Understanding）<br>
   基座模型：Qwen3.5-2B（1.88B）+ LoRA（r=16, ~10.9M trainable）<br>
   GPU：.17 GPU6-7（vision 线自有）· 不碰 GPU0-3（sglang）<br>
@@ -407,9 +407,9 @@
     <tr><th>项</th><th>Baseline（GPU6:30001）</th><th>P7（GPU7:30010）</th></tr>
     <tr><td>进程 PID</td><td>2459177</td><td>2459178</td></tr>
     <tr><td>脚本</td><td colspan="2"><code>run_eval_v2.py --bench bench_v2.jsonl --n-runs 3 --n-workers 8</code></td></tr>
-    <tr><td>当前进度</td><td>run 1 · ~92/313（29%）</td><td>run 1 · ~92/313（29%）</td></tr>
-    <tr><td>延迟</td><td>~100s/query</td><td>~110s/query</td></tr>
-    <tr><td>ETA</td><td colspan="2">run 1 剩余 ~46 min · 全 3 run ~2.5h（约 07:00 完成）</td></tr>
+    <tr><td>当前进度</td><td>run 1 · ~120/313（38%）</td><td>run 1 · ~123/313（39%）</td></tr>
+    <tr><td>延迟</td><td>~100-115s/query</td><td>~105-115s/query</td></tr>
+    <tr><td>ETA</td><td colspan="2">run 1 剩余 ~35 min · 全 3 run ~2h（约 06:30 完成）</td></tr>
     <tr><td>cheat_rate</td><td colspan="2">预期 0（train seed 5000 ≠ eval seed 42）</td></tr>
   </table>
   <p>
@@ -575,7 +575,7 @@
 
 <hr style="border:0;border-top:1px solid var(--border);margin:24px 0">
 <p class="dim" style="text-align:center">
-  BaiZe Vision 线 · 2026-12-13 · 报告 v319<br>
+  BaiZe Vision 线 · 2026-12-13 · 报告 v320<br>
   所有数字可追到落盘 JSON / log / 脚本 · cheat_rate=0 · 负结果照写 · infra 失败不计入能力结论<br>
   V2 扩展评测集（313 题）运行中 · 正弦波幅度渲染 bug 已修复并重评
 </p>

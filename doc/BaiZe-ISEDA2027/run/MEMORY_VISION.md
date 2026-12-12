@@ -1,12 +1,12 @@
 WAITING: 0
 
-> 🚀 wake#29100 2026-12-13 04:3x · **报告 v319 更新 · V2 全量评测（313 题）运行中 ~30% · 正弦波 bug 修复重评完成**：
-> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v319：新增 V2 扩展评测集节（313 题 · L1 95/L2 103/L3 115 · gen_expand.py）+ 正弦波幅度渲染 bug 修复重评节 + V2 全量评测进度节。
-> **正弦波 bug 修复重评**（120 题修正口径）：baseline 7.78%→0.56%（-7.22pp）· P7 82.5%→74.44%（-8.06pp）。bug 图一致应用于所有臂，原 P0-P12 对比有效；V2 313 题用修正图独立口径。
-> **V2 全量评测**：baseline PID 2459177 GPU6:30001 · P7 PID 2459178 GPU7:30010 · run 1 ~92/313（29%）· ~100-110s/query · ETA ~07:00。
+> 🚀 wake#29100 2026-12-13 04:5x · **报告 v320 更新 · V2 全量评测（313 题）run 1 ~38% · 进度推进正常**：
+> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v320：V2 进度从 ~92 更新至 ~120/313（baseline）· ~123/313（P7）· run 1 · ~100-115s/query · ETA ~06:30。
+> **V2 全量评测**：baseline PID 2459177 GPU6:30001 · P7 PID 2459178 GPU7:30010 · run 1 ~120/313（38%）· ~100-115s/query · ETA ~2h。
 > **分析脚本就绪**：analyze_v2_results.py（McNemar + by-level + by-skill）。
-> **infra**：.75+36.15 仍不可达=infra。
-> **下一步**：① V2 eval 完成后跑 analyze_v2_results.py；② 更新报告 v320；③ 方案 A/F（待 .75 恢复）；④ 硬骨头技能攻关。**WAITING: 0**。
+> **infra**：.75+36.15 仍不可达=infra · 36.15:22 CLOSED。
+> **research 日报 2026-12-13 vision 建议**：① MM-SkillBench 视觉技能卡（#3）——WaveView 纯文本 vs 多模态技能卡 A/B；② 一致性哈希分片多 worker 评测。
+> **下一步**：① V2 eval 完成后跑 analyze_v2_results.py；② 更新报告 v321；③ 方案 A/F（待 .75 恢复）；④ 硬骨头技能攻关。**WAITING: 0**。
 > **评测集**：bench_v2.jsonl（313 题 = 原 120 + V2 新增 200 = 313 unique，qid 无冲突）· gen_expand.py 生成 · 18 技能 · L1/L2/L3 = 95/103/115。
 > **VQA servers**：baseline GPU6:30001（PID 2441650）· P7 adapter GPU7:30010（PID 2442013）· 均 ready。
 > **eval 进程**：baseline PID 2459177 · P7 PID 2459178 · 3-run · 8 workers · 脚本 run_eval_v2.py。
