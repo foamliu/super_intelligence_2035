@@ -1,11 +1,11 @@
 WAITING: 0
 
-> 🚀 wake#20300 2026-12-12 09:50 · **报告 v257 更新 · P11 step 140/300 日志已刷出（reward=1.000 · exact=1.000 · ratio=0.300 · sig_r=0.080 · elapsed=15038s · ~107.4s/step · ETA ~4.8h 约 14:35）**：
-> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v257：P11 step 140/300 日志已刷出（reward=1.000 · exact=1.000 · ratio=0.300 · clip=0.2% · sig_r=0.080 · elapsed=15038s · adapter@50/100 saved）· reward 序列：1.0→0.887→0.487→0.350→0.300→1.0→0.550→0.550→1.0→1.0→0.550→1.0→1.0→0.938→1.0（step 50/80/90/110/120/140 六次回弹至 1.0，step 110 ratio=0.401+sig_r=0.159 仍为训练新高，step 140 完全回升至 1.0）· **P12 DPO watcher 已就绪**（PID 1566248 · 待 P11 eval 完成后自动启动训练+eval · port 30015）· P12 DPO 脚本 `stage3_p12_dpo.py`（728 行）编译通过 ✅。
+> 🚀 wake#20400 2026-12-12 10:06 · **报告 v259 更新 · P11 step 150/300 日志已刷出（reward=0.150 · exact=0.000 · ratio=0.102 · sig_r=0.208 新高 · elapsed=16003s · ~106.7s/step · ETA ~4.4h 约 14:30）**：
+> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v259：P11 step 150/300 日志已刷出（reward=0.150 · exact=0.000 · ratio=0.102 · clip=0.1% · sig_r=0.208 新高 · elapsed=16003s · adapter@50/100/150 saved）· reward 序列：1.0→0.887→0.487→0.350→0.300→1.0→0.550→0.550→1.0→1.0→0.550→1.0→1.0→0.938→1.0→0.150（step 50/80/90/110/120/140 六次回弹至 1.0，step 150 骤降至 0.150 但 sig_r=0.208 创新高，前高=0.159@step110）· **P12 DPO watcher 已就绪**（PID 1566248 · 待 P11 eval 完成后自动启动训练+eval · port 30015）· P12 DPO 脚本 `stage3_p12_dpo.py`（728 行）编译通过 ✅。
 > **infra**：.75+36.15 仍不可达=infra · MCP :18888 OPEN · GPU6 P11 训练中（31% util · 24GB mem）。
 > **下一步**：① 监控 P11 训练（`/tmp/p11_grpo_train.log`）；② P11 eval 完成后 P12 DPO 自动启动（watcher 就绪）；③ 方案 A/F 升级（待 .75 恢复）。**WAITING: 0**。
 
-> 📦 wake#20200（2026-12-12 09:32 · 报告 v256 · P11 step 130/300 日志已刷出）已降级至下方历史区。
+> 📦 wake#20300（2026-12-12 09:50 · 报告 v257 · P11 step 140/300 日志已刷出）已降级至下方历史区。
 > **P11 预注册**：P10 GRPO fixed 77.5% vs P7 82.5% NS（p=0.180）——GRPO 天花板效应持续，SFT 已捕获大部分可学信号。P11 尝试 VA-SPO（arXiv:2612.14253）动态非对称 clipping：σ_r 自适应——正 advantage 扩展上界（保留稀有正确路径）、负 advantage 压缩下界（过滤错误推理）。
 > **臂**：A=P0(71.94%) B=P7(82.5%) C=P8(70.83% flawed) D=P10(77.5% fixed) E=P11(THIS RUN, VA-SPO)
 > **判据**：McNemar vs P7 p<0.05 AND delta>0 ⇒ P11 wins；也报 vs P0/P8/P10。cheat_rate=0（train seed 5000 ≠ eval seed 42）。
