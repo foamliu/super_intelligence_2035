@@ -5,21 +5,23 @@
 
 WAITING: 0
 
-> 🟡 **wake1583（2026-12-12 18:01 · .75 STILL UNREACHABLE · #9 codegen running V4 PASS · #8 reeval script updated）**：
-> - **🔴 SANDBOX .75**: SSH `Connection timed out` — **host completely unreachable** since ~16:20. All eval blocked. Infra — not fixable from posttrain.
-> - **infra**：RAG :9003 UP / MCP :18888 LISTEN / vLLM :8097 UP(qwen4-35b-a3b,GPU4 39821MB) / **.75 UNREACHABLE**
-> - **GPU**：GPU0-3=root SGLang(Qwen3.8-27B TP4) / GPU4=vLLM qwen4-35b-a3b(39821MB) / GPU5 空 / GPU6=vision(21558MB) / GPU7 空
-> - **#9 qwen4-35b-a3b** 🔄 IN PROGRESS: vLLM UP :8097, V1+V2+V3 PASS, **V4 PASS** (8/8 traces `modelInfo.id=qwen4-35b-a3b`, no fraud). Codegen running since 17:52:40 (batch=`2026_1212_175240`), 8 cline workers started, 0 .py files yet (~9min in, normal early phase). ETA ~2-3h. Script: `/tmp/survey2_qwen4_vllm.sh`, PID 1988746.
-> - **#8 gemma-4-e2b** ✅ COMPLETE: 0.0%(infra-affected). Summary+JSONL saved. **Added to reeval script** (`baize_posttrain_survey2_reeval.sh` JSONL_MAP now has 8 models: llama/minicpm5-1b/minicpm5-2b/lfm2.5-8b-a1b/lfm2.5-2.6b/gemma-4-e2b + #8 gemma-4-e2b). #9 pending codegen completion.
-> - **survey2 进展**：#1-8 DONE(all infra_fail/0.0% due to .75 down); #9 codegen running(V4 PASS)
+> 🟡 **wake1584（2026-12-12 18:25 · .75 STILL UNREACHABLE · #9 vLLM RESTARTED with chat_template fix · codegen running but 0 .py due to sandbox down）**：
+> - **🔴 SANDBOX .75**: SSH `No route to host` — **host completely unreachable** since ~16:20. All eval + codegen sandbox execution blocked. Infra — not fixable from posttrain.
+> - **infra**：RAG :9003 UP / MCP :18888 LISTEN / vLLM :8097 UP(qwen4-35b-a3b+chat_template,GPU4 40339MB) / **.75 UNREACHABLE**
+> - **GPU**：GPU0-3=root SGLang(Qwen3.8-27B TP4) / GPU4=vLLM qwen4-35b-a3b(40339MB) / GPU5 空 / GPU6=vision(21558MB) / GPU7 空
+> - **#9 qwen4-35b-a3b** 🔄 RESTARTED: Previous codegen (batch 2026_1212_175240) FAILED — **root cause: Qwen4-35B-A3B-FP8 tokenizer_config.json missing `chat_template`** → vLLM returned 400 "default chat template is no longer allowed" for ALL requests → 0 .py generated. **FIX**: extracted chat_template from Qwen3.5-4B → `/tmp/qwen4_chat_template.jinja` → restarted vLLM with `--chat-template` flag. V1+V1.5(chat completion works!)+V2+V3 ALL PASS. New codegen batch=`2026_1212_182728`, script PID 2029679, run_cline_script PID 2031616. BUT sandbox .75 down → 504 Gateway Timeout on ports 8653/8665 → cline can't execute code → 0 .py so far (7 errors in codegen.log). Will likely produce 0 .py unless .75 restored.
+> - **OLD script bug**: `/tmp/survey2_qwen4_vllm.sh` had `RESULTS_DIR=/nasdata/...` (missing underscore) → mkdir silently failed → codegen.log never created → script died. **FIXED** in `/tmp/survey2_qwen4_restart.sh` with correct `/nas_data/...` path + `set -euo pipefail`.
+> - **All 12-09 + 12-11 order models DOWNLOADED** ✅: Qwen3.5-4B, Qwen3.5-9B, gemma-4-E2B-it, gemma-4-E4B-it, Phi-4-mini-instruct, granite-4.2-8b, Ministral-3-8B-Instruct-2512, granite-4.2-3b, LFM2.5-8B-A1B, LFM2.5-2.6B, Nemotron-3-Nano-4B-BF16 — all in `/nas_data/app.e0031982/models/`
+> - **#8 gemma-4-e2b** ✅ COMPLETE: 0.0%(infra-affected). Summary+JSONL saved. Added to reeval script.
+> - **survey2 进展**：#1-8 DONE(all infra_fail/0.0% due to .75 down); #9 codegen restarted with chat_template fix but sandbox still down
 > - **reeval plan**: once .75 reachable → add #9 JSONL → `bash baize_posttrain_survey2_reeval.sh` → re-eval all 9 models
 > - **12-09 order 7 models all complete ✅** / **GLM-5.2 done 74.05% ✅** / survey1 17 models HTML report ✅
-> - **plan**: wait for #9 codegen(~2-3h)→eval(.75 down⇒infra_fail expected)→summary; after .75 restored, run reeval all 9 models; main SFT/RL blocked pretrain ckpt ETA≈2027-01-04
+> - **plan**: codegen running(will 0 .py if .75 stays down); after .75 restored → reeval all 9 survey2 models + test 12-09 order models; main SFT/RL blocked pretrain ckpt ETA≈2027-01-04
 > - **pretrain**：iter~464k/700k, ETA≈2027-01-04
 > - **loop**：posttrain loop PID 495769 running
 > - **git**：HEAD=`ab594e812d`(auto-commit 17:57); 3 behind origin/main(`190c104ec0`) but none touch posttrain files; can't merge (other lines' uncommitted changes in shared WT); my files clean
 >
-> 📦 **wake1582（2026-12-12 17:50 · .75 STILL UNREACHABLE · #8 DONE · #9 vLLM serving+codegen running · superseded）**→ V4 PASS confirmed, #8 added to reeval script.
+> 📦 **wake1583（2026-12-12 18:01 · .75 STILL UNREACHABLE · #9 codegen running V4 PASS · superseded）**→ Previous codegen had chat_template bug (vLLM 400), V4 PASS was misleading (traces had empty modelInfo).
 > 📦 **wake1581（2026-12-12 17:36 · #8 eval running · superseded）**→ #8 eval completed 0.0%(infra), SGLang segfaulted for #9.
 > 📦 **wake1580（2026-12-12 17:16 · #8 eval running · superseded）**→ .75 /proj gone but host reachable; eval started.
 > 📦 **wake1579（2026-12-12 17:0x · #8 codegen DONE · superseded）**→ git rebase cleanup + eval running status confirmed.
