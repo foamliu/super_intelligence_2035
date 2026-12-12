@@ -54,7 +54,7 @@
 
 <h1>BaiZe Vision 线 · 进展 / 卡点 / 计划报告</h1>
 <p class="meta">
-  报告版本：v332 · 生成时间：2026-12-13 06:42<br>
+  报告版本：v335 · 生成时间：2026-12-13 07:25<br>
   目标论文：NeurIPS 2027 · <code>6_domain_rl.tex</code>（Domain Adaptation: Waveform Understanding）<br>
   基座模型：Qwen3.5-2B（1.88B）+ LoRA（r=16, ~10.9M trainable）<br>
   GPU：.17 GPU6-7（vision 线自有）· 不碰 GPU0-3（sglang）<br>
@@ -469,6 +469,36 @@
     <strong>目的</strong>：① 验证 P7 天花板效应是否在 313 题上持续；② 硬骨头技能在更大题量上的通过率；
     ③ 为后续 hard skill 攻关提供基线。
   </p>
+  <h4>Run 1+2 一致性失败分析（102/313 = 33%）</h4>
+  <p>对 run 1 + run 2 scored 数据交叉分析，P7 在两轮中<strong>一致失败</strong>的题目共 102/313（33%）。逐技能拆解：</p>
+  <table>
+    <tr><th>技能</th><th>一致失败/总量</th><th>失败率</th><th>失败模式</th></tr>
+    <tr><td>protocol_ack</td><td>12/20</td><td class="red">60%</td><td>多信号关联计数（valid AND ready），最硬骨头</td></tr>
+    <tr><td>glitch_position</td><td>3/6</td><td class="red">50%</td><td>毛刺定位——精确位置感知</td></tr>
+    <tr><td>amplitude_pp</td><td>11/23</td><td class="red">48%</td><td>峰峰值系统性 2x 误差（gt=3→pred=6, gt=2→pred=3）</td></tr>
+    <tr><td>counter_hex</td><td>6/13</td><td>46%</td><td>十六进制计数器终值</td></tr>
+    <tr><td>duty_cycle</td><td>17/37</td><td class="red">46%</td><td>训练值域仅 25/50/75，V2 含 30/40/60/70/80</td></tr>
+    <tr><td>freq_compare</td><td>4/9</td><td class="red">44%</td><td>训练数据 100% B，V2 有 A 题全错</td></tr>
+    <tr><td>freq_ratio</td><td>4/9</td><td class="red">44%</td><td>训练仅 first&lt;second，V2 含 reversed</td></tr>
+    <tr><td>high_time_fraction</td><td>11/26</td><td>42%</td><td>同 duty_cycle 模式</td></tr>
+    <tr><td>counter_final_value</td><td>5/13</td><td>38%</td><td>计数器终值</td></tr>
+    <tr><td>amplitude_read</td><td>7/23</td><td>30%</td><td>幅度读取 2x 误差（gt=1.5→pred=3.0）</td></tr>
+    <tr><td>delay_measure</td><td>8/29</td><td>28%</td><td>延迟测量</td></tr>
+    <tr><td>rise/fall_edge_count</td><td>2/9 each</td><td>22%</td><td>off-by-one（gt=8→pred=9，计数初始状态）</td></tr>
+    <tr><td>setup_violation</td><td>4/25</td><td>16%</td><td>建立时间违例判断</td></tr>
+    <tr><td>period_read</td><td>2/13</td><td>15%</td><td>周期读取</td></tr>
+    <tr><td>cycle_count</td><td>4/31</td><td>13%</td><td>off-by-one 周期计数</td></tr>
+  </table>
+  <p>
+    <strong>三大失败模式</strong>：
+    <br>① <strong>答案分布偏差</strong>（freq_compare 44% / duty_cycle 46%）——P13 balanced SFT 专门修复；
+    <br>② <strong>模拟连续值感知</strong>（amplitude_read/pp 30-48%）——模型系统性 2x 误差，视觉编码能力不足；
+    <br>③ <strong>off-by-one 计数</strong>（cycle/edge count 13-22%）——初始状态被误计为边沿/周期。
+  </p>
+  <p>
+    <strong>P7 增益 vs 退化</strong>（run 1+2 交叉）：P7 增益 167 题（P7 ok, baseline fail），退化 20 题（baseline ok, P7 fail）。
+    退化集中在 amplitude_pp（8 题）、freq_compare（3 题）、delay_measure（3 题）——SFT 在这些技能上引入了偏差。
+  </p>
   <p>
     <strong>分析脚本就绪</strong>：<code>analyze_v2_results.py</code>（McNemar + by-level + by-skill 对比），V2 eval 完成后立即运行。
   </p>
@@ -669,9 +699,9 @@
 
 <hr style="border:0;border-top:1px solid var(--border);margin:24px 0">
 <p class="dim" style="text-align:center">
-  BaiZe Vision 线 · 2026-12-13 · 报告 v333<br>
+  BaiZe Vision 线 · 2026-12-13 · 报告 v335<br>
   所有数字可追到落盘 JSON / log / 脚本 · cheat_rate=0 · 负结果照写 · infra 失败不计入能力结论<br>
-  V2 扩展评测集（313 题）Baseline 2/3 run done（20.13%/20.45%）· P7 SFT 2/3 run done（67.41%/67.41% 完全一致）· run 3 进行中（baseline 122/313 · P7 109/313）· P13 pipeline watcher 已启动（PID 2721897）
+  V2 扩展评测集（313 题）Baseline 2/3 run done（20.13%/20.45%）· P7 SFT 2/3 run done（67.41%/67.41% 完全一致）· run 3 进行中（baseline 230/313 ~74% · P7 212/313 ~68%）· 一致性失败分析：102/313（33%）· P13 pipeline watcher 已启动（PID 2721897）
 </p>
 
 </body>

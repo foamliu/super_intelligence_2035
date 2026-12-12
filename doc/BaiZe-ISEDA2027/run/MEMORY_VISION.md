@@ -1,10 +1,13 @@
 WAITING: 0
 
-> 🚀 wake#30400 2026-12-13 06:5x · **V2 eval run 3 进行中（baseline 122/313 · P7 109/313）· 报告 v333 更新**：
-> V2 eval run 3 进展：baseline 122/313（~39%）· P7 109/313（~35%）· ETA ~07:40。
+> 🚀 wake#30800 2026-12-13 07:25 · **V2 eval run 3 ~75% · 一致性失败分析完成 · 报告 v335**：
+> V2 eval run 3 进展：baseline 237/313（~76%）· P7 217/313（~69%）· ETA ~15min。
 > run1+run2 已完成：baseline 20.13%/20.45% · P7 67.41%/67.41%（完全一致）。
+> **一致性失败分析**（run1+run2 scored 交叉）：102/313（33%）一致失败。
+> 三大模式：① 答案分布偏差（freq_compare 44%/duty_cycle 46%）· ② 模拟连续值感知（amplitude_read/pp 30-48%，系统性 2x 误差）· ③ off-by-one 计数（cycle/edge 13-22%）。
+> P7 增益 167 题 / 退化 20 题（退化集中在 amplitude_pp/freq_compare/delay_measure）。
 > **P13 watcher PID 2721897** alive：V2 完成 → analyze_v2_results.py → kill VQA → P13 train+eval+McNemar 全自动。
-> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v333（run 3 进度 + PID 修正）。
+> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v335（新增一致性失败分析节）。
 > infra：.75+36.15 仍不可达=infra · MCP :18888 OPEN · GPU6:30001/GPU7:30010 VQA server 运行中。
 > **下一步**：watcher 自动推进 V2 分析 → P13 训练+评测 · 方案 A/F（待 .75 恢复）。**WAITING: 0**。
 
