@@ -54,7 +54,7 @@
 
 <h1>BaiZe Vision 线 · 进展 / 卡点 / 计划报告</h1>
 <p class="meta">
-  报告版本：v300 · 生成时间：2026-12-12 21:00<br>
+  报告版本：v301 · 生成时间：2026-12-12 21:1x<br>
   目标论文：NeurIPS 2027 · <code>6_domain_rl.tex</code>（Domain Adaptation: Waveform Understanding）<br>
   基座模型：Qwen3.5-2B（1.88B）+ LoRA（r=16, ~10.9M trainable）<br>
   GPU：.17 GPU6-7（vision 线自有）· 不碰 GPU0-3（sglang）<br>
@@ -281,9 +281,9 @@
 </div>
 
 <div class="card card-yellow">
-  <h3>训练进度（截至 2026-12-12 21:00）</h3>
+  <h3>训练进度（截至 2026-12-12 21:1x）</h3>
   <div class="progress-bar"><div style="width:60%;background:var(--accent)"></div></div>
-  <p>step 180/300 · ~90.7s/step · elapsed ~4.5h · ETA ~3.0h（约 00:00）</p>
+  <p>step 180/300 · ~90.7s/step · elapsed ~4.5h（16329s）· ETA ~3.0h（约 00:10）· PID 1932358 活跃 · GPU6 32% util · 21.5GB mem</p>
 
   <h3>训练日志摘要</h3>
   <table>
@@ -298,6 +298,7 @@
   <p>
     <span class="badge badge-red">稀疏信号</span>
     18 步中仅 2 步（step 10/50）产生有效 preference pairs，其余 16 步 pairs=0、loss=0、无梯度。
+    step 180 最新日志：loss=0.0000 reward=0.000 pairs=0 —— 稀疏信号持续。
     DPO 天花板效应与 GRPO 一致 —— SFT 已捕获大部分可学信号，偏好对难以提供额外增益。
   </p>
 
@@ -457,7 +458,7 @@
 
 <hr style="border:0;border-top:1px solid var(--border);margin:24px 0">
 <p class="dim" style="text-align:center">
-  BaiZe Vision 线 · 2026-12-12 · 报告 v300<br>
+  BaiZe Vision 线 · 2026-12-12 · 报告 v301<br>
   所有数字可追到落盘 JSON / log / 脚本 · cheat_rate=0 · 负结果照写 · infra 失败不计入能力结论
 </p>
 
