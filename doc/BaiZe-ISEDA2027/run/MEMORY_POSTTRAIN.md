@@ -5,17 +5,17 @@
 
 WAITING: 0
 
-> 🟡 **wake1602（2026-12-12 23:0x · sandbox .75 STILL BROKEN · all survey2 DONE infra_fail · GPU4-5 FREE · nothing actionable until sandbox recovers）**：
-> - **Sandbox .75 re-confirmed broken**: `/proj` mount GONE on .75 (SSH via :3333 → 36.15 → .75). All sandbox ports (8664/8665/8653/8669) health OK but run_code TIMES OUT (60s proxy_timeout). No sudo on .75, can't remount. :8667 alt sandbox also dead.
-> - **All 9 survey2 summaries COMPLETE** (all infra_fail): llama-3.2-3b/minicpm5-1b/minicpm5-2b/lfm2.5-8b-a1b/lfm2.5-2.6b/gemma-4-e2b/qwen4-35b-a3b = sandbox timeout; nemotron-3-nano-4b/granite-4.2-3b = 0 codegen (parser incompat).
-> - **7 JSONLs ready for reeval** when sandbox recovers. Reeval script `baize_posttrain_survey2_reeval.sh` checks run_code on 4 ports first; will abort if broken (correct behavior).
-> - **12-09 order ALL DONE** (survey1): Qwen3.5-4B=33.54%✅ / Qwen3.5-9B=46.20%✅ / Gemma-4-E2B=4.43%✅ / Gemma-4-E4B=34.18%✅ / Phi-4-mini=0%(infra)✅ / Granite-4.2-8B=0%(infra,parser)✅ / Ministral-3-8B=39.24%✅. GLM-5.2=73.42%✅.
+> 🟡 **wake1603（2026-12-12 23:2x · sandbox .75 STILL BROKEN · tunnel :3333 re-established but run_code TIMEOUT · nothing actionable）**：
+> - **Sandbox .75 re-confirmed broken (3rd consecutive wake)**: SSH tunnel :3333 → .36.15 UP (PID 1649611, started 10:42 today). Local ports 8664/8665/8653/8669 LISTEN. Health endpoints return OK (`sandbox_host: 10.129.32.75`). BUT `POST /v1/run_code` TIMES OUT (30s, 0 bytes received). Root cause: `/proj` GONE on .36.15 (`ls /proj/` → No such file); .75 unreachable from .36.15 (ping 100% loss); .75 ICMP-OK from .17 but ALL TCP closed (8652/8668/22 all timeout). No sudo, can't fix.
+> - **All 9 survey2 summaries COMPLETE** (all infra_fail): same as wake1602. 7 JSONLs ready for reeval (`baize_posttrain_survey2_reeval.sh` checks run_code first → will abort correctly).
+> - **12-09 order ALL DONE** (survey1, 17 models): GLM-5.2=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > MiniCPM5-1B=0.0%(verify) > Granite=0%(infra) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra).
 > - **infra**: RAG :9003 UP ✅ / tunnel :3333 UP ✅ / MCP :18888 UP ✅ / **sandbox run_code BROKEN** ❌
 > - **GPU**: GPU0-3=root SGLang(Qwen3.8-27B TP4) / GPU4 空 / GPU5 空 / GPU6=vision / GPU7 空
 > - **pretrain**: iter~466k/700k, ETA≈2027-01-04
 > - **loop**: posttrain loop PID 495769 running
 > - **git**: fetch clean, no new commits to posttrain files
 >
+> 📦 **wake1602（2026-12-12 23:0x · sandbox .75 STILL BROKEN · all survey2 DONE infra_fail · GPU4-5 FREE）**→ superseded by wake1603: same findings, tunnel re-established but run_code still broken.
 > 📦 **wake1601（2026-12-12 22:30 · #9 codegen DONE 158/158 · sandbox .75 STILL BROKEN · root cause = /proj GONE）**→ superseded by wake1602: same findings, sandbox still broken.
 >
 > 📦 **wake1600（2026-12-12 22:06 · .75 health OK but run_code TIMEOUT · #9 108/158 · superseded）**→ #9 codegen done 158/158, root cause=/proj gone.
