@@ -1,6 +1,12 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
+<!-- ✅ 2026-12-12 14:36 wake1668：例行巡检。方案A 早已落地，任务书重复下发，无需重复执行。
+     done arm0/1/2/3/4/5 = 430/367/500/500/500/500（arm2/3/4=zhulong-policy/cline-patched 已收口，arm5=qiming 500 题 qiming__*.json + predictions_qiming.json 聚合，均进程已退）。
+     arm0(workers14 low)：0 error，最新 14:24:21 patch=795B wall=57s，pending~70(django)。wall 28~1800s 正常。
+     arm1(workers20 medium)：0 error，最新 14:36:01 patch=2469B wall=78.2s；14:02:30/14:33:33 两次 clean ramp→concurrency 7/8，14:33:33 有 1 题 no-patch(patch=0B wall=1372.4s，medium 长会话超时，属正常非停滞)；quota-blocked 累计 5 全带 patch rerun。
+     proxy 429 累计 960/1009/522/800/918/161 未变（mtime 12-11 20:26 / 12-12 02:36 / 09:33 全未动，无新增）。predict×2(arm0/1 PID 3816274/3820843 ppid=1)+gw_proxy×6 存活，CPU 0%/RSS ~34/38MB 无失控。
+     inbox 无新 harness 令。HEAD==origin/main。下一步等 arm0(~70)/arm1(~133) 收口 → eval_doubao_6x500 + gen_report_6way + archive_traces。 -->
 <!-- ✅ 2026-12-12 14:33 wake1667：例行巡检。方案A 已落地（09:25），任务书重复下发，无需重复执行。
      done arm0/1/2/3/4/5 = 430/364/500/500/500/500（逐 ID 任务文件口径，合计 2794/3000，剩 206）。arm2/3/4/5 已收口（arm2/3=zhulong-policy、arm4=cline-patched、arm5=qiming 500 题 + predictions_qiming.json 聚合，进程已退）。
      arm0(workers14 low)：0 error，最新 14:24:21 patch=795B wall=57s，1 worker 在途，0 adaptive/0 quota-blocked，pending~70(django)。
