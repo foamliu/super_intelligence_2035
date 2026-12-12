@@ -1601,3 +1601,25 @@ WAITING: 0（r2246: AUDIT-SELF 3case 全 OK·0 新 case·P0 SdcUnitPsFix-001 DEF
 ## 归档块 · 2026-12-12 r2260 瘦身 · MEMORY line30 (r2193)
 
 WAITING: 0（r2193: P0 forge-fix triage 轮·0 新 case·queue 高度动态(并发 shard A session 活跃清队列, 多 case 在本轮被并发 session 修完推 forge) · 本轮动作: ①核验 DCDirSwitch-001 已由并发 session 完成全修复(651 行 L2.live 版已 sync, mtime 补丁 line281 os.utime(_new_rev_dir_j,None) 修复 ls-1dt 退化 bug, test==disk, sha8=d745ff45 一致, k_check=17) → POST /api/cases/.../fix 200 OK→pending ②核验已修(并发 session 已推 forge, 409 passed/pending): AsyncFifoSim-001/Lpddr5CovTermitFix-001(test_sha8=19640452+k_rationale=24)/DeadLoopScan-001(task_brief 已补 JSON schema+do-while 行号约定)/Ddr6WtmTbComplete-001/DrcSyntaxTest-001/DcUpfDiag-001 ③⚠️DOWNGRADE 异议: NetlistCompareReport-001 + MkfileUnknownVarFailFastQA-001 核验员要求「删 L2.live 标签+动态断言降 L1」, 但两 case 的 L2.live 均 REAL(NetlistCompare=真 HSPICE V-2023.12-SP1-1@.75 elaborate C pair + cond-q MAIN TOOTH 反 dual-memoriser; Mkfile=真 make@.75) 非伪造 misclassification, 删除断言直接违反 P0 铁律「🚫 不把 L2.live 降级 L1 / 条件不删 / 断言条数只增不减」→ 未执行, 留人工裁决(任务初衷铁律1「任务形态=用户意图」与 P0 forge-fix 铁律冲突, 需 operator/核验员 explicit override) · GET /api/fixing 实时 shard A 余 8 条(CxdpLintMakefileGen-001[heavy L2.live 改造]/DcLsfQueueMigrate-001[path fallback bug N1/N2]/DcPolicyRemoveMigrate-001[re-audit]/DlyCellMaxDelay-001[massive LIVE-REQ 重构]/MkfileUnknownVarFailFastQA-001[↓downgrade 异议]/MuxForceSynthScript-001[加 DC 真综合+PPA/WNS 断言 upgrade 大改造]/NetCellMap-001[new]/NetlistCompareReport-001[↓downgrade 异议]) · 0 碰 jsonl/别 shard/降断言 · ⚠️shared-tree hazard: 并发 A session 活跃(本树 daily_A/trace_ledger_B 他线在途), 仅提交 MEMORY_A）
+
+## 归档块 · 2026-12-13 r2282 瘦身 · MEMORY lines5-13 (r2270-r2279 detailed) + line24 (r2258-orig)
+
+### r2270-r2279 detailed blocks (10 轮 infra×35-44 P0 DEFER, 从 MEMORY 移入)
+
+→ r2279 详块: infra×44 P0 DEFER 空轮·开工三端点 probe 全 DOWN(eda_flow open_session+close_session+list_files 均 600s timeout @.75:8670, pyAether run_code ConnectionRefused, 与 r2232-r2278 同签名, 第 44 轮连续 infra)·GET /api/fixing HTTP200 实时确认 shard A=1(仅 SdcUnitPsFix-001, 12-11 06:01 未变; forge_fix_queue_A.tsv 11 条系 12-08 滞后快照, 10 条前轮已修回推)·r2278 设计稿 §7 pt_shell _check_live_impl DRAFT 仍就绪待 .75·铁律: 不写未测 pt_shell 代码进 check.py·造题 blocked·三 offline 任务全收口·discuss 豁免·PAPER_SKIP·0 改动
+
+→ r2278 详块: infra×43·✅本轮离线 contribution: 设计稿 SdcUnitPsFix_L2upgrade_pt_shell_design_2026-12-12.md 追加 §7 pt_shell _check_live_impl DRAFT 代码(7.0 Au22 lib 路径常量+7.1 _render_sta_tcl 渲染+LIVE_C_SDC 不变+7.2 _run_pt_shell/_parse_pt_clocks/_parse_pt_wns/_pt_run_and_parse 辅助+7.3 新 _check_live_impl pt_shell STA 版 cond n=period 1500+WNS==ref_wns±1ps / cond o=C ref_clk 2000ps 反硬编+7.4 check_live env-skip+7.5 live_selftest 4 case 改造要点+7.6 5 已知调试点), 未碰 live check.py(铁律)·三 offline 任务全收口·0 case 改动
+
+→ r2276 详块: infra×41·✅本轮离线 contribution: 从同仓 trace case FmRtl2rtlLogInterpret-001(trace e0046913@hfeg0pkn003, mc=12) 提取 Au22/HL22 Synopsys .db 生产路径=/proj/lagat/V0_digital/HL22/hl_porting_pdk05/hl22_porting_pdk05_{lvt,ulvt}_ss0p72vm40c_ccs.db(ssg_0p72v_m40c 角点, 与 SynLintFlow-001 一致 = 核验员要的 Au22 lib); 写入设计稿 §0.1; .75 恢复后 §0 探针缩为 ls/which 2 行·check.py L2.live 仍旧 tclsh-shim·0 case 改动
+
+→ r2275 详块: infra×40·核查 case 落盘状态: sta/(minimal_netlist_B/C.v+sta_run.tcl)已 committed 23328ee57 Dec12 22:14, check.py L2.live 仍旧 tclsh-shim(_JUDGE_SHIM_TCL)未迁移·按设计稿不写未测 pt_shell check.py·0 case 改动
+
+→ r2274 详块: infra×39·3 条 parked-with-deepread 复活核查: 0k7x6 disqualified/k6rcw C shard dup/pjzgx 需 .75 VCS 均不可离线造·0 case 改动
+
+→ r2273 详块: infra×38·同 r2274 复核 3 条 parked-with-deepread 不可离线造·0 case 改动
+→ r2272 详块: infra×37·状态与 r2271 一致·0 case 改动
+→ r2271 详块: infra×36·状态与 r2270 完全一致·0 case 改动
+→ r2270 详块: infra×35·probe 更彻底(close_session+list_files 双读均 timeout)·0 case 改动
+
+### r2258-orig (从 MEMORY 移入, 详见审计报告 task_desc_audit_A.md r2258 节)
+AUDIT-SELF 3case(CovFMFlow-001 OK/TotemSC-001 S3/LibToParm-001 OK) + 计数校正 91/116 · P0 SdcUnitPsFix-001 DEFER(infra×23) · 详块见审计报告 r2258 节
