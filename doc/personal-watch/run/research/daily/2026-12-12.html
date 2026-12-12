@@ -317,6 +317,49 @@
   <tr><td><b>designflow</b></td><td>「检索/索引」「数据处理」类题的判分区分<b>点查/范围查/顺序扫描</b>与 <b>I/O 复杂度</b>（#815）；并行仿真/回归题的失败重跑按 MapReduce 口径做幂等、可复现（#814）。</td></tr>
 </table>
 
+<h3 class="sec">B 轨 · 经典论文（r405 追加 +3 → 818 · 分布式系统三基石：共识 / 存储 / 可用性）</h3>
+<div class="card">
+  <h2>816. The Part-Time Parliament（Paxos 共识算法 · 分布式状态机复制）</h2>
+  <table class="kv">
+    <tr><th>出处 / 年份</th><td>ACM Transactions on Computer Systems 16(2):133–169 · <b>1998</b> · Leslie Lamport（DEC Systems Research Center → Microsoft Research）· DOI <a href="https://doi.org/10.1145/279227.279229">10.1145/279227.279229</a></td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>3572</b> / Crossref <b>1998</b>（查询日 2026-12-12）</td></tr>
+    <tr><th>一句话贡献</th><td>用「兼职议会」寓言提出 <b>Paxos 共识算法</b>：进程可能宕机、消息可能丢失/重排，仍能就单个值达成一致，并由此构造 <b>状态机复制</b>；给出 safety（永不分叉）与 liveness 论证，成为分布式共识/容错协同的奠基算法（通俗版为 2001《Paxos Made Simple》）。</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>data（主 · 分布式参数服务器/分片元数据一致性、故障重跑去重）/ harness（次 · 分布式评测 leader 选举、任务认领与幂等）/ zhulong（次 · 分布式调度与失败重试口径）</b>：动作 ① 多机训练/评测的「主节点选举 + 配置一致」写明采用 Paxos/Raft 类共识，脑裂/消息重排记 infra；② checkpoint/任务认领用「单一权威日志 + 幂等提交」防重复；③ 与 GFS（#817）、Dynamo（#818）合成「共识 → 存储 → 可用性」轴。</td></tr>
+    <tr><th>核验</th><td>OpenAlex 200（3572）+ Crossref 200（1998；16(2):133–169）+ DOI；无 arXiv；PDF 因 ACM 付费墙未取（贡献据摘要/题名 + 公认表述，未逐字核原文）；查重 0。⚠️ Lamport 主页明示不回答其论文相关提问 ⇒ 只建档不发信。</td></tr>
+  </table>
+</div>
+<div class="card">
+  <h2>817. The Google File System（GFS · 大规模分布式文件存储）</h2>
+  <table class="kv">
+    <tr><th>出处 / 年份</th><td>ACM SOSP '03，pp. 29–43 · <b>2003</b> · Sanjay Ghemawat · Howard Gobioff · Shun-Tak Leung（Google）· DOI <a href="https://doi.org/10.1145/945445.945450">10.1145/945445.945450</a></td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>2917</b> / Crossref <b>2788</b>（查询日 2026-12-12）</td></tr>
+    <tr><th>一句话贡献</th><td>面向「<b>便宜、常坏的商品化硬件 + 超大规模数据</b>」设计分布式文件系统：<b>单 master + 多 chunkserver</b>、<b>64 MB 大块</b>、<b>多副本</b>、<b>原子 record append</b> 与宽松一致性；把「机器天天坏」当常态做自动恢复 + 重复制，是 HDFS 等大数据存储的直接思想源头。</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>data（主 · 超大规模语料/checkpoint 的分布式存储、分块/多副本、坏节点恢复）/ harness（次 · 评测产物可靠落盘与重跑）/ zhulong（次 · 存储吞吐/成本口径）</b>：动作 ① 大语料/ckpt 存储写明 chunk 大小、副本数、master 元数据单点与恢复，报吞吐别只报容量；② 坏节点重复制当 infra 常态，失败重跑须幂等；③ 与 MapReduce（#814）合成「存储 → 计算」大数据栈。</td></tr>
+    <tr><th>核验</th><td>OpenAlex 200（2917）+ Crossref 200（2788；SOSP '03 pp.29–43）+ DOI；无 arXiv；PDF 因 ACM 付费墙未取（贡献据摘要/题名 + 公认表述，未逐字核原文）；查重 0。</td></tr>
+  </table>
+</div>
+<div class="card">
+  <h2>818. Dynamo: Amazon's Highly Available Key-value Store（最终一致 KV · 可用性优先）</h2>
+  <table class="kv">
+    <tr><th>出处 / 年份</th><td>ACM SOSP '07，pp. 205–220 · <b>2007</b> · Giuseppe DeCandia 等 9 位（含 Avinash Lakshman · Werner Vogels；Amazon）· DOI <a href="https://doi.org/10.1145/1294261.1294281">10.1145/1294261.1294281</a></td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>3586</b> / Crossref <b>1767</b>（查询日 2026-12-12）</td></tr>
+    <tr><th>一句话贡献</th><td>在「<b>永远可写（availability 优先于 consistency，AP）</b>」前提下做高可用 KV：<b>一致性哈希 + 虚拟节点</b> 分区、<b>向量时钟</b> 处理版本冲突、<b>hinted handoff + Merkle tree anti-entropy</b> 故障接管与后台修复、gossip 成员管理；是 Cassandra / DynamoDB 等最终一致存储的思想源头。</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>data（主 · 最终一致 KV/去重版本化、向量时钟/冲突合并、anti-entropy 增量修复）/ harness（次 · 成员管理与故障接管、失败重跑幂等）/ zhulong（次 · 可用性 vs 一致性/成本口径）</b>：动作 ① KV 选型显式报「一致性模型 + 冲突解决」，别把最终一致当强一致；② 去重/版本合并借鉴向量时钟 + anti-entropy 并报增量修复成本；③ 与 Paxos（#816，CP）对照成「CP vs AP」取舍轴。</td></tr>
+    <tr><th>核验</th><td>OpenAlex 200（3586）+ Crossref 200（1767；SOSP '07 pp.205–220）+ DOI；无 arXiv；PDF 因 ACM 付费墙未取（贡献据摘要/题名 + 公认表述，未逐字核原文）；查重 0。</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">对各线的可执行建议（r405 · B 轨补充 + 两封作者回信）</h3>
+<table class="lines">
+  <tr><th>线</th><th>可执行建议</th></tr>
+  <tr><td><b>pretrain</b></td><td>① 2B 的 ICL/少样本能力**不因规模小就判死**：赵鑫（#260 回信）判断 ICL 主要受训练技巧 + 数据质量驱动；把「训练技巧 × 数据质量」当自变量，在同一 2B 基座上对比（作者个人判断，未复现）。② 数据去重/配比对小模型**不降级**：作者称「都会很重要，大模型数据效率更高」⇒ 同 token 预算下应做「强去重 vs 弱去重」消融。</td></tr>
+  <tr><td><b>vision</b></td><td>无直接建议（本轮 3 篇为分布式系统经典 + 2 封回信偏 SLM/器件判分，与视觉编码器、图文对、RL 无强关联；不硬凑）。</td></tr>
+  <tr><td><b>harness</b></td><td>① 分布式评测借鉴 Paxos（#816）主节点选举 + 幂等提交、GFS（#817）坏节点恢复、Dynamo（#818）成员管理，infra 失败单列不计能力（铁律 2）。② 2B 评测加入 ICL/少样本子项，并以 <b>MiniCPM / Nanbeige</b>（赵鑫 #260 回信点名）为对照锚点（同基准/同 prompt/同判分）。</td></tr>
+  <tr><td><b>data</b></td><td>① 大语料/ckpt 存储按 GFS（#817）报 chunk/副本/master 单点与吞吐；② 去重/版本化参考 Dynamo（#818）向量时钟 + anti-entropy，报增量修复成本；③ 小模型语料去重**不降级**（赵鑫 #260 回信：对小模型更敏感）。</td></tr>
+  <tr><td><b>zhulong</b></td><td>成本/可靠性口径补两轴：CP（Paxos #816）vs AP（Dynamo #818）的可用性/一致性取舍；GFS（#817）存储吞吐与恢复成本。并行评测的失败重跑单列 infra，别混入 Pass@1。</td></tr>
+  <tr><td><b>designflow</b></td><td>器件级（MINIMOS）题按 Selberherr（#323 回信）改判分：① checker 增 <code>MESH_NOT_CONVERGED</code>（网格加密后关键量超容差）与 <code>DOPING_PROFILE_MISMATCH</code> 两类 fail，且与「模型/公式错误」分开；② 题面标注 <code>application=analog|digital</code>，模拟判输出电导/gm、数字判阈值/亚阈值斜率/漏电，跨域不共用容差。</td></tr>
+</table>
+
 <h3 class="sec">附录 · 本轮检索与核验</h3>
 <ul class="small">
   <li><b>检索</b>：<code>arxiv_fetch.py --fetch --json --seen SEEN.md</code>，15 条查询（LLM / SLM / 多模态 / agent harness / 邻域），限速 ≥3.2s；<b>15/15 带回数据</b>（<code>nb-alignment</code> 一次 30s 读超时后重试成功，<code>kept 36</code>），去重后候选 <b>241</b>，按 72h 窗口与关注领域筛出 5 篇。</li>
@@ -333,7 +376,10 @@
   <li><b>B 轨核验（r404 追加）</b>：OpenAlex 3/3 <code>200</code>（2509 / 21112 / 1667）+ Crossref 3/3 <code>200</code>（1597 / 11762 / 965）+ DOI 3/3；三篇均非 arXiv（1972/2004/2008 年期刊/会议）；PDF 因 ACM/Springer 付费墙未取（贡献据题名/摘要 + 公认表述，未逐字核原文，已标注）；3 条条目级查重 0 命中（CUDA 0 / MapReduce 0 / large ordered indexes 0）。<b>B 轨选择理由（r404 真空白）</b>：GPU 编程模型（CUDA）、大规模数据处理范式（MapReduce）、B-tree 索引此前清单均无对应条目（grep 0）——补「系统/数据基础」轴。</li>
   <li><b>发信（r404）</b>：#335 Kevin Skadron〔CUDA #813，<code>skadron@virginia.edu</code> A 级，英文 167 词〕<code>SENT OK 09:02:17</code>；今日 <b>5/12</b>；其余 7 位作者无 A 级明文现行邮箱 ⇒ 只建档，守「发得对」不猜地址。草稿+正文发送前入仓。</li>
   <li><b>回信（r404）</b>：IMAP 只读 INBOX，<code>SINCE 12-Dec-2026</code> = <b>0</b> ⇒ <b>0 新实质回信、0 新退信</b>；累实 <b>15 信/14 人 ≈4.50%</b> + 婉拒 2 = 回复 <b>17 封/15 人 ≈5.11%</b>（17/333）。</li>
-  <li><b>news_ready</b> 0 条（本轮 5 篇均为方法/基准，无「发布/首次/开源」事件点，不硬凑）· <b>voice_ready</b> 0 条（本轮未新增可核验研究者言论）。</li>
+  <li><b>B 轨核验（r405 追加）</b>：OpenAlex 3/3 <code>200</code>（3572 / 2917 / 3586）+ Crossref 3/3 <code>200</code>（1998 / 2788 / 1767）+ DOI 3/3；三篇均非 arXiv（1998/2003/2007 年期刊/会议）；PDF 因 ACM 付费墙未取（贡献据摘要/题名 + 公认表述，未逐字核原文，已标注）；3 条条目级查重 0 命中（Paxos/Part-Time Parliament 0 / Google file system 0 / Dynamo 0）。<b>B 轨选择理由（r405 真空白）</b>：分布式共识（Paxos）、分布式存储（GFS）、最终一致高可用 KV（Dynamo）此前清单均无对应条目（grep 0）——补「分布式系统」轴，承接 #814 MapReduce / #815 B-tree / #816-818。</li>
+  <li><b>发信（r405）</b>：**+0 → 333**（今日 <b>5/12</b>，主动不发）：Paxos 作者 Leslie Lamport 主页**明示不回答其论文相关提问** ⇒ 尊重不发；GFS/Dynamo 其余作者无本机可访问的 A 级明文现行邮箱（Werner Vogels 仅核到 X <code>@Werner</code>，非邮箱）⇒ 只建档，守「发得对」不猜地址。</li>
+  <li><b>回信（r405）· 🆕 实质 +2</b>：IMAP 只读 INBOX <b>106</b>，<code>SINCE 12-Dec-2026</code> = <b>3</b>（Facebook 营销 1 + 2 封作者信）：① <b>#323 Selberherr</b>（MINIMOS #776，<code>Date 2026-12-12 13:00 +01</code>，延迟 1.8 天）逐问作答 → <code>replies/minimos-ted1980.md</code>；② <b>#260 赵鑫</b>（LLM 综述 2303.18223，<code>Date 2026-12-12 20:40 +08</code>，延迟 8.2 天）→ <code>replies/2303.18223.md</code>。#323/#260 由「未到期」改「已回复」⇒ 累实 <b>17 信/16 人 ≈5.11%</b> + 婉拒 2 = 回复 <b>19 封/17 人 ≈5.71%</b>（19/333），未到期 256。</li>
+  <li><b>news_ready</b> 0 条（本轮 3 篇为系统经典、无「发布/首次/开源」事件点；2 封回信为学术观点，不硬凑）· <b>voice_ready</b> 0 条（Vogels <code>@Werner</code> 仅核到主页 200，未取到可逐字引用的新推 ⇒ 不标 voice_ready）。</li>
 </ul>
 
 <footer>

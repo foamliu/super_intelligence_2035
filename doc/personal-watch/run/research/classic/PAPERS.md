@@ -13401,3 +13401,48 @@
 | 与我们工作的关系 | **data（主 · 索引/去重/检索；KV-store、向量库与倒排的底层查询结构）/ harness（次 · 评测结果/日志存储与检索）/ zhulong（次 · 成本与延迟口径）**。<b>动作</b>：① 造「检索/索引」类题须区分 **点查 vs 范围查 vs 顺序扫描** 的复杂度与 I/O 口径，别只报平均延迟；② KV-cache / 向量库选型要报 **写放大、缓存命中、叶子深度**，并与 B-tree / LSM-tree（#698）同 trace 对比；③ 与 Belady 页替换（#812）合成「存储层级 → 索引/替换 → 命中率」轴。 |
 | 首次收录 | **2026-12-12**（r404 · 09:0x） |
 | 核验状态 | OpenAlex **`200`**（1667）+ Crossref **`200`**（965；1(3):173–189）+ DOI `10.1007/BF00288683`；无 arXiv；PDF 因 Springer 付费墙**未取**（贡献据摘要/题名 + 领域公认表述，未逐字核原文）；条目级查重 0（Bayer 0 / large ordered indexes 0）。 |
+
+## 816. The Part-Time Parliament（Paxos 共识算法 · 分布式状态机复制）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | The part-time parliament |
+| 作者（前 3） | Leslie Lamport（**1** 位；机构 **DEC Systems Research Center**〔论文时〕，后 **Microsoft Research**） |
+| 年份 | **1998**（ACM TOCS；1990 年内部报告） |
+| 会议 / 期刊 | **ACM Transactions on Computer Systems** 16(2):133–169 |
+| 被引数 | **3572**（OpenAlex `10.1145/279227.279229`，查询日 **2026-12-12**；Crossref 1998）— ≥500 |
+| arXiv / DOI | 无 arXiv（1998 年期刊论文）｜DOI <https://doi.org/10.1145/279227.279229> |
+| 一句话贡献 | 用「兼职议会」寓言提出 **Paxos 共识算法**：一组可能宕机、消息可能丢失/重排的进程，仍能就**单个值达成一致**，并由此构造 **状态机复制**（state machine replication）；给出 safety（永不分叉）与 liveness（最终推进）的论证，成为**分布式共识**与容错协同的奠基算法（后续 Raft 等均以其为理论锚点；通俗版为 Lamport 2001《Paxos Made Simple》）。 |
+| 与我们工作的关系 | **data（主 · 分布式数据/参数服务器、分片元数据一致性、故障下重跑去重）/ harness（次 · 分布式评测的 leader 选举、任务认领与幂等）/ zhulong（次 · 分布式任务调度与失败重试口径）**。<b>动作</b>：① 多机训练/评测若需「主节点选举 + 配置一致」，写明采用 Paxos/Raft 类共识，并把**脑裂/消息重排**当 infra 变量而非能力（铁律 2）；② 分布式 checkpoint / 任务认领用「单一权威日志 + 幂等提交」，避免重复执行；③ 与 GFS（#817）、Dynamo（#818）合成「共识 → 存储 → 可用性」分布式轴。 |
+| 首次收录 | **2026-12-12**（r405 · 21:0x） |
+| 核验状态 | OpenAlex **`200`**（3572）+ Crossref **`200`**（1998；16(2):133–169）+ DOI `10.1145/279227.279229`；无 arXiv；PDF 因 ACM 付费墙**未取**（贡献据摘要/题名 + 领域公认表述，未逐字核原文）；条目级查重 0（Part-Time Parliament 0 / Paxos 0）。⚠️ Lamport 主页明示**不回答关于其论文的提问** ⇒ 只建档、不发信（见 AUTHORS #887）。 |
+
+## 817. The Google File System（GFS · 大规模分布式文件存储）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | The Google file system |
+| 作者（前 3） | Sanjay Ghemawat · Howard Gobioff · Shun-Tak Leung（**3** 位；机构 **Google**） |
+| 年份 | **2003**（SOSP '03） |
+| 会议 / 期刊 | **Proceedings of the 19th ACM Symposium on Operating Systems Principles（SOSP '03）**，pp. 29–43 |
+| 被引数 | **2917**（OpenAlex `10.1145/945445.945450`，查询日 **2026-12-12**；Crossref 2788）— ≥500 |
+| arXiv / DOI | 无 arXiv（2003 年会议论文）｜DOI <https://doi.org/10.1145/945445.945450> |
+| 一句话贡献 | 面向「**便宜、常坏的商品化硬件 + 超大规模数据**」设计分布式文件系统：**单 master + 多 chunkserver**、**64 MB 大块**、**多副本**、**原子 record append** 与宽松一致性模型；把「机器天天坏」当常态做**自动恢复 + 重复制**，成为 HDFS 等大数据存储的直接思想源头。 |
+| 与我们工作的关系 | **data（主 · 超大规模语料/checkpoint 的分布式存储、分块与多副本、坏节点自动恢复）/ harness（次 · 分布式评测产物的可靠落盘与重跑）/ zhulong（次 · 存储吞吐/成本口径）**。<b>动作</b>：① 大语料/ckpt 存储写明 **chunk 大小、副本数、master 元数据单点**与恢复策略，报吞吐别只报容量；② 大数据管线把「坏节点重复制」当 infra 常态，失败重跑须**幂等**（与 #816 共识、#818 可用性合成一轴）；③ 与 MapReduce（#814）合成「存储 → 计算」大数据栈。 |
+| 首次收录 | **2026-12-12**（r405 · 21:0x） |
+| 核验状态 | OpenAlex **`200`**（2917）+ Crossref **`200`**（2788；SOSP '03 pp.29–43）+ DOI `10.1145/945445.945450`；无 arXiv；PDF 因 ACM 付费墙**未取**（贡献据摘要/题名 + 领域公认表述，未逐字核原文）；条目级查重 0（Google file system 0）。 |
+
+## 818. Dynamo: Amazon's Highly Available Key-value Store（最终一致 KV 存储 · 高可用优先）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Dynamo: amazon's highly available key-value store |
+| 作者（前 3） | Giuseppe DeCandia · Deniz Hastorun · Madan Jampani 等 **9** 位（含 Avinash Lakshman · Swaminathan Sivasubramanian · Peter Vosshall · **Werner Vogels**；机构 **Amazon**） |
+| 年份 | **2007**（SOSP '07） |
+| 会议 / 期刊 | **Proceedings of the 21st ACM Symposium on Operating Systems Principles（SOSP '07）**，pp. 205–220 |
+| 被引数 | **3586**（OpenAlex `10.1145/1294261.1294281`，查询日 **2026-12-12**；Crossref 1767）— ≥500 |
+| arXiv / DOI | 无 arXiv（2007 年会议论文）｜DOI <https://doi.org/10.1145/1294261.1294281> |
+| 一句话贡献 | 在「**永远可写（availability 优先于 consistency**，AP）」前提下做高可用 KV 存储：**一致性哈希 + 虚拟节点** 做分区与负载均衡、**向量时钟** 处理版本冲突、**hinted handoff** 与 **Merkle tree anti-entropy** 做故障接管与后台修复、gossip 做成员管理；是 Cassandra / DynamoDB 等最终一致存储的思想源头。 |
+| 与我们工作的关系 | **data（主 · 最终一致 KV/去重版本化、向量时钟/冲突合并、anti-entropy 增量修复）/ harness（次 · 成员管理与故障接管，失败重跑幂等）/ zhulong（次 · 可用性 vs 一致性/成本权衡口径）**。<b>动作</b>：① 数据/缓存层选 KV 时显式报 **一致性模型（强/最终一致）与冲突解决（向量时钟/时间戳）**，别把「最终一致」当「强一致」用；② 去重/版本合并可借鉴**向量时钟 + anti-entropy**，报增量修复成本；③ 与 Paxos（#816，CP 共识）对照成「**CP vs AP**」取舍轴，写清我们选哪边、为什么。 |
+| 首次收录 | **2026-12-12**（r405 · 21:0x） |
+| 核验状态 | OpenAlex **`200`**（3586）+ Crossref **`200`**（1767；SOSP '07 pp.205–220）+ DOI `10.1145/1294261.1294281`；无 arXiv；PDF 因 ACM 付费墙**未取**（贡献据摘要/题名 + 领域公认表述，未逐字核原文）；条目级查重 0（Dynamo 0）。 |

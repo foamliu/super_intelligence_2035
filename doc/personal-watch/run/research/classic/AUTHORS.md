@@ -12092,3 +12092,159 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪**（只建档） |
 | 备注 | 价值点：**B-tree / 索引结构** → serves **data / harness**。 |
+
+### 887. Leslie Lamport（待跟踪（只建档 · 作者明示不发信））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Leslie Lamport（`语言=英文(判据=英语姓名族属+美国机构)`） |
+| 机构 | **DEC Systems Research Center**（论文时）→ **Microsoft Research**（已退休） |
+| 代表论文 | The Part-Time Parliament（ACM TOCS 1998，**#816**，Paxos 原始论文）；Time, Clocks, and the Ordering of Events in a Distributed System（CACM 1978） |
+| 邮箱 | **不收录 / 不发信**（个人主页明确声明：不回答关于其论文的提问、不提供建议、不读「描述你的工作」的邮件） |
+| 主页 | <https://lamport.azurewebsites.net/>（`HTTP 200`，2026-12-12） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档 · 不发信）** |
+| 备注 | 价值点：**Paxos 共识 / 状态机复制 / TLA+** → serves **data / harness / zhulong**。图灵奖得主；尊重其明示，后续轮次**不得**给其发请教信。 |
+
+### 888. Howard Gobioff（待跟踪（只建档））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Howard Gobioff（`语言=英文(判据=英语姓名族属+美国机构)`） |
+| 机构 | **Google**（论文时，2003；后曾在 IBM；2008 年逝世） |
+| 代表论文 | The Google File System（SOSP 2003，**#817**，二作） |
+| 邮箱 | 未找到（已故；不猜） |
+| 主页 | 未找到 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档 · 不发信）** |
+| 备注 | 价值点：**GFS 大规模分布式存储** → serves **data / harness / zhulong**。 |
+
+### 889. Shun-Tak Leung（待跟踪（只建档））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Shun-Tak Leung（`语言=英文(判据=粤语拼音姓名族属，机构美国；非本机可核中文主页 ⇒ 英文兜底)`） |
+| 机构 | **Google**（论文时，2003） |
+| 代表论文 | The Google File System（SOSP 2003，**#817**，三作） |
+| 邮箱 | 未找到（无本机可访问的 A 级明文现行邮箱 ⇒ 不猜） |
+| 主页 | 未找到 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**GFS 分布式存储 / chunkserver** → serves **data / harness**。 |
+
+### 890. Giuseppe DeCandia（待跟踪（只建档））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Giuseppe DeCandia（`语言=英文(判据=意大利裔姓名族属+美国机构，论文英文；正文英文兜底)`） |
+| 机构 | **Amazon**（论文时，2007） |
+| 代表论文 | Dynamo: Amazon's Highly Available Key-value Store（SOSP 2007，**#818**，一作） |
+| 邮箱 | 未找到（无本机可访问的 A 级明文现行邮箱 ⇒ 不猜） |
+| 主页 | 未找到 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**Dynamo 最终一致 KV / 高可用** → serves **data / harness / zhulong**。 |
+
+### 891. Deniz Hastorun（待跟踪（只建档））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Deniz Hastorun（`语言=英文(判据=土耳其裔姓名族属+美国机构，论文英文)`） |
+| 机构 | **Amazon**（论文时，2007） |
+| 代表论文 | Dynamo（SOSP 2007，**#818**，二作） |
+| 邮箱 | 未找到（不猜） |
+| 主页 | 未找到 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**Dynamo 高可用 KV** → serves **data / harness**。 |
+
+### 892. Madan Jampani（待跟踪（只建档））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Madan Jampani（`语言=英文(判据=印度裔姓名族属+美国机构，论文英文)`） |
+| 机构 | **Amazon**（论文时，2007） |
+| 代表论文 | Dynamo（SOSP 2007，**#818**，三作） |
+| 邮箱 | 未找到（不猜） |
+| 主页 | 未找到 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**Dynamo 高可用 KV** → serves **data / harness**。 |
+
+### 893. Gunavardhan Kakulapati（待跟踪（只建档））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Gunavardhan Kakulapati（`语言=英文(判据=印度裔姓名族属+美国机构，论文英文)`） |
+| 机构 | **Amazon**（论文时，2007） |
+| 代表论文 | Dynamo（SOSP 2007，**#818**，四作） |
+| 邮箱 | 未找到（不猜） |
+| 主页 | 未找到 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**Dynamo 高可用 KV** → serves **data / harness**。 |
+
+### 894. Avinash Lakshman（待跟踪（只建档））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Avinash Lakshman（`语言=英文(判据=印度裔姓名族属+美国机构，论文英文)`） |
+| 机构 | **Amazon**（论文时，2007）→ 后 Hedvig / Nutanix（简历未逐字核） |
+| 代表论文 | Dynamo（SOSP 2007，**#818**，五作；另为 Cassandra 论文作者） |
+| 邮箱 | 未找到（不猜） |
+| 主页 | 未找到 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**Dynamo / Cassandra 最终一致存储** → serves **data / harness / zhulong**。 |
+
+### 895. Alex Pilchin（待跟踪（只建档））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alex Pilchin（`语言=英文(判据=英语/俄裔姓名 + 美国机构，论文英文)`） |
+| 机构 | **Amazon**（论文时，2007） |
+| 代表论文 | Dynamo（SOSP 2007，**#818**，六作） |
+| 邮箱 | 未找到（不猜） |
+| 主页 | 未找到 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**Dynamo 高可用 KV** → serves **data / harness**。 |
+
+### 896. Swaminathan Sivasubramanian（待跟踪（只建档））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Swaminathan Sivasubramanian（`语言=英文(判据=印度裔姓名族属+美国机构，论文英文)`） |
+| 机构 | **Amazon**（论文时，2007；后在 AWS，简历未逐字核） |
+| 代表论文 | Dynamo（SOSP 2007，**#818**，七作） |
+| 邮箱 | 未找到（不猜） |
+| 主页 | 未找到 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**Dynamo 高可用 KV / 云存储** → serves **data / harness / zhulong**。 |
+
+### 897. Peter Vosshall（待跟踪（只建档））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Peter Vosshall（`语言=英文(判据=英语姓名族属+美国机构)`） |
+| 机构 | **Amazon**（论文时，2007；后 Amazon Distinguished Engineer，简历未逐字核） |
+| 代表论文 | Dynamo（SOSP 2007，**#818**，八作） |
+| 邮箱 | 未找到（不猜） |
+| 主页 | 未找到 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**Dynamo 高可用 KV** → serves **data / harness**。 |
+
+### 898. Werner Vogels（待跟踪（已核 X · 待 follow））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Werner Vogels（`语言=英文(判据=荷兰裔姓名族属 + Amazon/美国机构，论文英文)`） |
+| 机构 | **Amazon**（CTO / VP；论文时 2007） |
+| 代表论文 | Dynamo（SOSP 2007，**#818**，末位作者）；「Eventually Consistent」（CACM 2009） |
+| 邮箱 | 未找到（不猜；不通过非公开渠道） |
+| 主页 | <https://www.allthingsdistributed.com/>（`HTTP 200`，2026-12-12） |
+| X 账号 | **@Werner**（<https://x.com/Werner>，只读核验 `HTTP 200` / 184,822 B，2026-12-12） |
+| 状态 | **待跟踪（已核 X · 待 follow；follow 需登录态 ⇒ 只出待 follow 清单，不假装已 follow）** |
+| 备注 | 价值点：**高可用/最终一致 + 云基础设施** → serves **data / harness / zhulong**；顶级发声者，后续可作 `voice_ready` 候选（须原文+链接，未核前不标）。 |
