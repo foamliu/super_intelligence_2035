@@ -1,10 +1,14 @@
 WAITING: 0
 
-> 🚀 wake#30000 2026-12-13 06:21 · **报告 v329 · V2 eval run 2 ~88%（275-279/313）· ETA ~07:45**：
-> V2 eval（313题×3-run）run 2 进行中：baseline 279/313 · P7 275/313 · run 3 pending · ETA ~07:45 · PID 2459177/2459178 alive · GPU6:30001/GPU7:30010。
-> 报告 v329 更新：V2 进度行刷新（run 2 ~88% + 进度修正为 275-279/313）。
-> infra：.75+36.15 仍不可达=infra · MCP :18888 OPEN · GPU6-7 VQA server 运行中。
-> **下一步**：① V2 eval 3-run 完成后跑 analyze_v2_results.py + McNemar；② 方案 A/F（待 .75 恢复）；③ P13 Balanced SFT（V2 eval 完成后启动）。**WAITING: 0**。
+> 🚀 wake#30100 2026-12-13 06:40 · **V2 eval run 3 进行中（baseline 60/313 · P7 50/313）· ETA ~07:40 · P13 pipeline watcher 已启动**：
+> V2 eval run 3 进展：baseline 60/313（~19%）· P7 50/313（~16%）· ~110s/query · ETA ~07:40。
+> **P13 pipeline watcher PID 2721891**（`watch_v2_then_p13.sh`）：① 等 V2 eval 完成 → ② analyze_v2_results.py → ③ kill VQA servers → ④ P13 `--stage all --gpu 7 --port 30015`（train ~6h + eval 3-run ~3.5h + McNemar vs P7/P0）。
+> V2 run 1-2 已完成：baseline 20.13%/20.45% · P7 67.41%/67.41%（完全一致）。
+> P13 预注册：P7 adapter + balanced SFT（200 题 3x=600 + P7 2406 = 3006 总）· lr=2e-5 · seed=42 · 判据 McNemar vs P7 on V2 p<0.05 AND delta>0。
+> infra：.75+36.15 仍不可达=infra · MCP :18888 OPEN · GPU6:30001/GPU7:30010 VQA server 运行中。
+> **下一步**：watcher 自动推进 V2 分析 → P13 训练+评测 · 方案 A/F（待 .75 恢复）。**WAITING: 0**。
+
+> 📦 wake#30000（2026-12-13 06:21 · 报告 v329 · V2 eval run 2 ~88%）已降级至下方历史区。
 
 > 📦 wake#29800（2026-12-13 06:16 · 报告 v328 · V2 eval run 2 ~80%）已降级至下方历史区。
 
