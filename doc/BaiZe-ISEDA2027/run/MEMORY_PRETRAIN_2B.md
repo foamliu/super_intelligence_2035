@@ -1,8 +1,8 @@
-WAITING: 0 — **🟢 训练健康(iter=470577/700k·loss=1.51·grad-norm=0.085·lr=1e-3·step~7.6-7.9s·16GPU全活(.12 8×100%+.29 8×100%)·0NaN·0Skip·470k ckpt✅·470k L1 eval RUNNING(~1h20m·results dir仍空·eval进行中·ETA~09:30)·470k L2 eval RUNNING(GSM8K 57/100·acc=1.8%·~74s/prob·ETA gsm8k~08:15·后续math/humaneval/mbpp/bbh/mmlu)·460k L1+L2 ✅COMPLETE·报告已刷新07:03(0TODO)·MiniCPM5-2B参照线✅·next ckpt=472000(ETA~10:30)·ETA~2027-01-03**
+WAITING: 0 — **🟢 训练健康(iter=470612/700k·loss=1.4752·avg20=1.5009·grad-norm=0.0822·lr=1e-3·16GPU全活(.12 8×95-100%)·0NaN·0Skip·470k ckpt✅·470k L1 eval RUNNING(~1h25m·results dir仍空·ETA~09:35·460k耗时~3.5h)·470k L2 eval RUNNING(GSM8K 60/100·acc=1.7%·~72s/prob·ETA gsm8k~07:55·后续math/humaneval/mbpp/bbh/mmlu)·460k L1+L2 ✅COMPLETE·报告已刷新07:20(0TODO)·MiniCPM5-2B参照线✅·next ckpt=472000(ETA~10:30)·ETA~2027-01-03**
 
 > MiniCPM5-2B 参照 L1 Avg=66.12% / L2 Avg=58.50%（llama.cpp, limit=100）
 
-> 📋 **心跳（07:26·12-13）· ✅ 训练健康·iter=470577/700k(TB:loss=1.51·grad-norm=0.085·lr=1e-3·step~7.6-7.9s·0NaN/0Skip)·.12 8×100%/75GB(16GPU全活)·**470k ckpt✅(06:02)**·460k L1+L2 ✅COMPLETE·L1 autoqueue(PID3110126·470k eval RUNNING·gguf_lmeval PID293295·llama-server PID276860·port8191·4线程·~1h20m elapsed·results dir仍空·eval进行中·460k耗时~3.5h·ETA~09:30)·L2 autoqueue(PID2611414·470k eval RUNNING·GSM8K 57/100·acc=1.8%·~74s/prob CPU·ETA gsm8k~08:15·后续math/humaneval/mbpp/bbh/mmlu)·报告已刷新07:03·next ckpt=472000(ETA~10:30)·**下轮**:监控470k L1+L2 eval完成→刷新报告→监控训练
+> 📋 **心跳（07:30·12-13）· ✅ 训练健康·iter=470612/700k(TB:loss=1.4752·avg20=1.5009·grad-norm=0.0822·lr=1e-3·0NaN/0Skip)·.12 8×95-100%/75GB(16GPU全活)·**470k ckpt✅(06:02)**·460k L1+L2 ✅COMPLETE·L1 autoqueue(PID3110126·470k eval RUNNING·gguf_lmeval PID293295·llama-server PID276860·port8191·health OK·~1h25m elapsed·results dir仍空·460k耗时~3.5h·ETA~09:35)·L2 autoqueue(PID2611414·470k eval RUNNING·GSM8K 60/100·acc=1.7%·~72s/prob CPU·ETA gsm8k~07:55·后续math/humaneval/mbpp/bbh/mmlu)·报告已刷新07:20·next ckpt=472000(ETA~10:30)·**下轮**:监控470k L1+L2 eval完成→刷新报告→监控训练
 
 > 📦 07:25 心跳已归档（iter≈470547·step~7.9s·0NaN·ckpt=470k·L1+L2 eval RUNNING）
 > 📦 06:48 心跳已归档（iter≈470346·step~7.8s·0NaN·ckpt=470k·L1+L2 eval RUNNING）
