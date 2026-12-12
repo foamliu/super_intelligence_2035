@@ -5,19 +5,19 @@
 
 WAITING: 0
 
-> 🟡 **wake1605（2026-12-13 04:2x · granite+nemotron codegen RUNNING · sandbox STILL BROKEN · nemotron serve FIX = /dev/shm）**：
-> - **Granite-4.2-3b codegen RUNNING** (GPU4, vLLM :8090, started ~03:55 by loop): V1-V4 ✅ (modelInfo.id=granite-4.2-3b, providers.json→localhost:8090, no cloud fallback). 15 task dirs, **0 .py files** after 60 min — model struggling with tool use (125-283 msgs/task but not producing code). Model copied to /dev/shm first (fixes NFS I/O hang that blocked vLLM v1 in wake1604).
-> - **Nemotron-3-nano-4b codegen RUNNING** (GPU5, vLLM :8094, started ~04:35): V1-V3 ✅, V4 pending. 6 task dirs, **3 .py files** after 20 min — model generating code successfully. **Serve fix**: copied model from NFS to `/dev/shm/nemotron-3-nano-4b` → vLLM v1 loads in 5s (was handshake timeout on NFS). SGLang tried first but couldn't start (import hang).
-> - **Root cause of previous serve failures SOLVED**: vLLM v1 handshake timeout was caused by NFS I/O during model loading. Copying model weights to `/dev/shm` (TMPFS) eliminates NFS dependency → both granite and nemotron now serve successfully.
-> - **Sandbox .75 STILL BROKEN** (5th wake): run_code 504 Gateway Timeout on all ports (8664/8665/8653/8669). `/proj` still gone. No sudo, can't fix.
-> - **Reeval script ready**: `baize_posttrain_survey2_reeval.sh` has 7 JSONLs. After granite+nemotron codegen complete, add their JSONLs to the script.
+> 🟡 **wake1606（2026-12-13 05:0x · granite parser FIXED (hermes→granite42) · granite codegen RESTARTED · nemotron 89/158 · sandbox STILL BROKEN）**：
+> - **Granite-4.2-3b parser ROOT CAUSE FOUND**: previous serve used `--tool-call-parser hermes` (WRONG) → 0 .py files in 97 min. vLLM 0.33.0 has `granite42` parser available. Killed old serve+codegen, restarted vLLM with `--tool-call-parser granite42` on GPU4 :8090. V1-V3 ✅ (serve returns granite-4.2-3b, providers.json→localhost:8090, GPU4=39267 MiB). Codegen restarted (batch 2026_1213_051305, PID 2572100), currently in sandbox cleanup phase (will timeout, then proceed to codegen).
+> - **Nemotron-3-nano-4b codegen PROGRESSING** (GPU5, vLLM :8094, started ~04:39): 89 code dirs, **83 .py files** after ~30 min — generating code successfully. hermes parser works for nemotron. ETA ~30 min to finish 158 tasks.
+> - **Sandbox .75 STILL BROKEN** (6th wake): health endpoints NOW return OK (were 504 in wake1605), but `run_code` returns `{"error":"Sandbox timeout after 60s","error_log":"proxy_timeout"}`. `/proj` still GONE on .75. No sudo, can't fix.
+> - **Reeval script ready**: `baize_posttrain_survey2_reeval.sh` has 7 JSONLs. After granite+nemotron codegen complete, add their JSONLs. Script will abort if sandbox run_code fails (still broken).
 > - **12-09 order ALL DONE** (survey1, 17 models): GLM-5.2=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > MiniCPM5-1B=0.0%(verify) > Granite=0%(infra) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra).
-> - **infra**: RAG :9003 UP ✅ / tunnel :3333 UP ✅ / MCP :18888 UP ✅ / **sandbox run_code BROKEN** ❌
-> - **GPU**: GPU0-3=root SGLang(Qwen3.8-27B TP4) / GPU4=granite vLLM :8090 / GPU5=nemotron vLLM :8094 / GPU6-7=vision
+> - **infra**: RAG :9003 UP ✅ / tunnel :3333 UP ✅ / MCP :18888 UP (SSE) ✅ / **sandbox run_code BROKEN** ❌ (health OK but exec timeout, /proj GONE)
+> - **GPU**: GPU0-3=root SGLang(Qwen3.8-27B TP4) / GPU4=granite vLLM :8090 (granite42 parser) / GPU5=nemotron vLLM :8094 / GPU6-7=vision
 > - **pretrain**: iter~469k/700k, ETA≈2027-01-04
 > - **loop**: posttrain loop PID 495769 running
 > - **git**: clean, up to date
 >
+> 📦 **wake1605（2026-12-13 04:2x · granite+nemotron codegen RUNNING · sandbox STILL BROKEN · nemotron serve FIX = /dev/shm）**→ superseded by wake1606: granite parser fix (hermes→granite42), nemotron progressing (83 .py), sandbox health UP but run_code still timeout.
 > 📦 **wake1603（2026-12-12 23:2x · sandbox .75 STILL BROKEN · nothing actionable）**→ superseded by wake1604: same sandbox status, attempted granite/nemotron serve (failed).
 > 📦 **wake1602（2026-12-12 23:0x · sandbox .75 STILL BROKEN · all survey2 DONE infra_fail · GPU4-5 FREE）**→ superseded by wake1603.
 > 📦 **wake1601（2026-12-12 22:30 · #9 codegen DONE 158/158 · sandbox .75 STILL BROKEN · root cause = /proj GONE）**→ superseded by wake1602.
@@ -106,11 +106,11 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake1605。**🟡 granite+nemotron codegen RUNNING (GPU4 :8090 + GPU5 :8094) · sandbox .75 STILL BROKEN (5th wake, /proj gone) · 7 JSONLs ready for reeval · nemotron serve fix=/dev/shm copy**。**完整 survey1 结果**：GLM-5.2(cloud)=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(infra) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain step≈469k/700k ETA≈2027-01-04。
+- PHASE: posttrain-wake1606。**🟡 granite parser FIXED (hermes→granite42), codegen RESTARTED (batch 051305) · nemotron 89/158 code dirs, 83 .py · sandbox .75 STILL BROKEN (health UP but run_code timeout, /proj gone) · 7 JSONLs ready for reeval**。**完整 survey1 结果**：GLM-5.2(cloud)=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(infra) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain step≈469k/700k ETA≈2027-01-04。
   - 已完成: P0-P3预备✅;R1-R211✅;A0 5-run✅;A1 5-run✅;**survey1 17模型全部闭合✅**;GLM-5.2 4-run✅(73.42%);**HTML 报告 17 模型最终版✅**;**survey2 #1-9 ALL infra_fail✅** (sandbox broken); 12-09 order 7 models ALL DONE (survey1).
-  - **阻塞**: sandbox .75 `/proj` mount GONE → run_code 504 on all ports → cannot run any eval. Need sysadmin to remount `/proj` on .75. Reeval script ready (`baize_posttrain_survey2_reeval.sh`, 7 JSONLs verified). Granite+nemotron codegen running (serve fix: model→/dev/shm eliminates NFS I/O hang).
+  - **阻塞**: sandbox .75 `/proj` mount GONE → run_code returns "Sandbox timeout after 60s" (health endpoints now OK but exec hangs). Need sysadmin to remount `/proj` on .75. Reeval script ready (`baize_posttrain_survey2_reeval.sh`, 7 JSONLs verified). Granite codegen restarted with correct `granite42` parser (was `hermes` = wrong, caused 0 .py in 97 min). Nemotron codegen progressing (83 .py, ETA ~30 min).
   - 下一步: **1) Wait for granite+nemotron codegen to finish → add their JSONLs to reeval script; 2) When .75 run_code recovers → `bash baize_posttrain_survey2_reeval.sh` (9 models); 3) 主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-04**。
-  - GPU 现状: GPU0-3=root SGLang(Qwen3.8-27B TP4 ~44GB/卡) / GPU4=granite vLLM :8090 (~39GB) / GPU5=nemotron vLLM :8094 (~38GB) / GPU6-7=vision。
+  - GPU 现状: GPU0-3=root SGLang(Qwen3.8-27B TP4 ~44GB/卡) / GPU4=granite vLLM :8090 (granite42 parser, ~39GB) / GPU5=nemotron vLLM :8094 (~38GB) / GPU6-7=vision。
 - 阻塞: R0=诚实负结果(proxy reward 无方向信号);R2 5-run mean≈0.475% decisively负;RL 基座=MiniCPM5-2B/SFT step105。verl 0.4.0 GRPO 结论性 BLOCKED(自写单进程 GRPO loop 替代)。**正式 SFT/RL 阻塞于 pretrain ckpt ETA≈2027-01-03**。
 - 未完成指令: **wake1440 用户令**（survey 复测+infra 清零+补充5模型）**全部闭合✅**。A=GLM-5.2 rerun4✅73.42%; B=17模型 trace 审查+infra 清零（3个0%模型=parser不兼容/服务器崩溃，无法清零，如实标注infra）; C=补充5模型全部完成（Qwen3.5-2B✅3.80%/MiniCPM5-2B✅39.87%/MiniCPM5-1B✅72.15%/MiniCPM5-15B-A2.5B SKIP(MoE)/Ministral-3-8B✅39.24%）+Llama-3.2-3B✅0%(infra)+Phi-4-mini✅0%(infra)+Granite✅0%(infra)。**1209 用户令 7 模型全部完成**。
 - git 铁律(condensed):⚠ NFS stale-ref:`git fetch`后**绝不用符号 ref `origin/main` read-tree**,改用**显式 hash**(`git rev-parse FETCH_HEAD`),read-tree 带 `--reset <hash>`+verify `diff --cached <hash>` 为空;⚠ 工作树在 NFS 巨大,`pull --rebase`/`reset --mixed` hang D-state⇒**纯对象库提交法**:temp-index(`GIT_INDEX_FILE=/tmp/idx git read-tree --reset <显式hash>`→`hash-object -w`+`update-index --add --cacheinfo` 仅本线文件→`write-tree`→`commit-tree -p <显式hash>`→`update-ref`→`git push`)+verify diff 只含本线文件否则 abort;⚠ push 前重 fetch+用最新 origin 重建 tree(wake687 force-push 教训)。提交前缀 posttrain;不用 -A,用 `git add -- <本线路径>`。
