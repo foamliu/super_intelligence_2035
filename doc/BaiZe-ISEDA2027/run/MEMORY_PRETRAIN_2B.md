@@ -1,8 +1,10 @@
-WAITING: 0 — **🟢 训练健康(iter=460316·step~8.0s·loss=1.482·0NaN·0Inf·16GPU全活)·**MiniCPM5-2B 参照线 DONE(L1 Avg=66.12%/L2 Avg=58.50%)·**460k L1+L2 eval RUNNING(L1 phase5/6 llama-server PID1425645·L2 GSM8K HF 27/100 PID1596049)·ckpt=460000(✅08:04落盘)·next=462k(ETA~12:30)·next eval=470k·报告已刷新(410k-450k+参照线)·ETA~2027-01-03**
+WAITING: 0 — **🟢 训练健康(iter=460343·step~8.0s·loss=1.589·grad-norm=0.108·0NaN·0Inf·16GPU全活)·**MiniCPM5-2B 参照线 DONE(L1 Avg=66.12%/L2 Avg=58.50%)·**460k L1+L2 eval RUNNING(L1 eval phase5/6 llama-server PID1425645 43min·L2 GSM8K HF 32/100 acc=6.2% PID1596049)·ckpt=460000(✅08:06落盘)·next=462k(ETA~12:30)·next eval=470k·报告已刷新(410k-450k+参照线)·ETA~2027-01-03**
 
 > MiniCPM5-2B 参照 L1 Avg=66.12% / L2 Avg=58.50%（llama.cpp, limit=100）
 
-> 📋 **心跳（09:05·12-12）· ✅ 训练健康·iter=460316/700k(TB step=460316·lm loss=1.482002·grad-norm=0.083084·lr=0.001·step~8s·0NaN·0Inf)·.12 8×77-100%/75GB+.29 8×95-100%/75GB(16GPU全活)·L1 autoqueue(PID3110126 alive·460k eval RUNNING phase5/6 llama-server PID1425645)·L2 autoqueue(PID2611414 alive·460k eval RUNNING GSM8K 27/100 HF PID1596049)·报告已刷新(report_pretrain_llamacpp_scaling_zh.html 14KB·410k-450k+MiniCPM5-2B参照线)·next ckpt=462000(ETA~12:30)·next eval=470k·eval未拖训练·**下轮**:监控训练→等460k L1+L2 eval完成→刷新报告
+> 📋 **心跳（09:30·12-12）· ✅ 训练健康·iter=460343/700k(TB step=460343·lm loss=1.589081·grad-norm=0.107603·lr=0.001·batch-size=256·step~8s·0NaN·0Inf)·.12 8×92-100%/75GB+.29 8×100%/75GB(16GPU全活)·L1 autoqueue(PID3110126 alive·460k eval RUNNING llama-server PID1425645 43min)·L2 autoqueue(PID2611414 alive·460k eval RUNNING GSM8K 32/100 acc=6.2% PID1596049·~74s/prob·ETA~84min)·报告已刷新(14KB·410k-450k+MiniCPM5-2B参照线)·next ckpt=462000(ETA~12:30)·next eval=470k·eval未拖训练·**下轮**:监控训练→等460k L1+L2 eval完成→刷新报告
+
+> 📋 **心跳（09:05·12-12）· ✅ 训练健康·iter=460316/700k(TB step=460316·lm loss=1.482002·grad-norm=0.083084·lr=0.001·step~8s·0NaN·0Inf)·.12 8×77-100%/75GB+.29 8×95-100%/75GB(16GPU全活)·L1 autoqueue(PID3110126 alive·460k eval RUNNING phase5/6 llama-server PID1425645)·L2 autoqueue(PID2611414 alive·460k eval RUNNING GSM8K 27/100 HF PID1596049)·报告已刷新(report_pretrain_llamacpp_scaling_zh.html 14KB·410k-450k+MiniCPM5-2B参照线)·next ckpt=462000(ETA~12:30)·next eval=470k·eval未拖训练·**下轮**:监控训练→等460k L1+L2 eval完成→刷新报告 → 已归档
 
 > 📦 00:05~07:51 12-12 心跳已归档（~28轮监控心跳 iter 456341→459910·step~7.7-8.1s·0NaN·0Skip·ckpt 458000·两autoqueue存活等460k·eval未拖训练）
 
