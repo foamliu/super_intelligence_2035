@@ -1,0 +1,20 @@
+{
+  "arm": "gemma-4-e2b_survey2",
+  "model": "gemma-4-E2B-it",
+  "model_path": "/nas_data/app.e0031982/models/gemma-4-E2B-it",
+  "served_model_name": "gemma-4-e2b",
+  "endpoint": "http://127.0.0.1:8097/v1",
+  "gpu": "GPU4(:8097)",
+  "parser": "gemma4",
+  "serving_engine": "vllm",
+  "run": 1,
+  "n_tasks": 158,
+  "n_pass": 0,
+  "pass_rate_pct": 0.0,
+  "pass_rate_fraction": 0.0,
+  "n_code_generated": 158,
+  "caliber": "A0_base_ragfix",
+  "v1_v5_protocol": "V1-V5 checked",
+  "extra_args": "--chat-template /nas_data/app.e0031982/models/gemma-4-E2B-it/chat_template.jinja",
+  "timestamp": "2026-12-12T17:35:58+08:00"
+}
