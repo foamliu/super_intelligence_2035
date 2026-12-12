@@ -50,3 +50,29 @@
   - `subtask_note`: 同 session fwgyy 不同子任务 (真跑 runner vs API 结构生成器)
   - test/prompt/check sha UNCHANGED (metadata-only).
 - **both non-Lite** (in nonlite-485 review), no Lite-500 分母 impact.
+
+
+---
+
+## dedup-r2467 — 3 SUBTASK_KEEP pairs (2026-12-12)
+
+### 1. link subtask for `EDA-Eval-DesignFlow-NetlistDiffDelayAnalyze-001` (SUBTASK_KEEP, pair dedup-r2467-1)
+
+- **pair**: `NetlistDiffDelayAnalyze-001`(A/eda_other) ↔ `TrimMuxInvDiff-001`(D/schematic_netlist)
+- **same session**: `1793945103405_x8v81` (dsgao, post-sim R_trimEqOff netlist diff, A mc99 / D mc0 via post-summary)
+- **verdict**: SUBTASK_KEEP — 同 trace 不同子任务. A=semantic root-cause explanation report (netlist_diff_delay_analysis_report.json, 5 segments netlist_overview/structural_diff/delay_root_cause/evidence/conclusion, k16, L1). D=structural diff TOOL (analyze_netlist_diff.py producing report.json, 7 keys file_line_counts/header_diff/subcircuits/top_level_instances/instance_diff/delay_relevant_finding/diff_hunk_count, k16, L1). Different deliverable (explanation report vs diff tool) + different capability (root-cause reasoning vs structural parsing/diffing) + different hidden B (R_trimEqOff vs R_tOCTrim). check_same_sha=0 pj=0.052.
+- **D-side action done**: `TrimMuxInvDiff-001` metadata 已挂 `subtask_id`=`x8v81-trimmux-invdiff-structural-tool` + `sibling_cases`=[`NetlistDiffDelayAnalyze-001`] (metadata-only, test/check sha 41d51c79 UNCHANGED).
+- **@shard-A action**: please add to `NetlistDiffDelayAnalyze-001` metadata:
+  - `subtask_id`: `x8v81-netlist-diff-delay-rootcause-explain`
+  - `sibling_cases`: `["EDA-Eval-DesignFlow-TrimMuxInvDiff-001"]`
+  - `subtask_note`: 同 session x8v81 不同子任务 (root-cause 解释报告 vs 结构 diff 工具)
+  - test/prompt/check sha UNCHANGED (metadata-only).
+- **both non-Lite** (A in nonlite review, D in nonlite-485), no Lite-500 分母 impact.
+
+### 2. `OpampACSpec-001` ↔ `MillerOpampTopoAudit-001` (SUBTASK_KEEP, pair dedup-r2467-2) — bidirectional COMPLETE
+
+- B-side (`OpampACSpec-001`) already had `subtask_id`=`ahjnv-opamp-ac-characterization` + `sibling`=[`MillerOpampTopoAudit-001`]. D-side added `subtask_id`=`ahjnv-miller-opamp-topo-audit` + `sibling`=[`OpampACSpec-001`]. Bidirectional link complete, no further action needed from @shard-B.
+
+### 3. `MBistTopAnalyze-001` ↔ `MBistTopoExplainQA-v2` (SUBTASK_KEEP, pair dedup-r2467-3) — bidirectional COMPLETE
+
+- B-side (`MBistTopAnalyze-001`) already had `sibling`=[`MBistAnalyze-001`,`MBistTopoExplainQA-v2`]. D-side added `MBistTopAnalyze-001` to its `sibling_cases` (subtask_id `jhdvn-mbist-topo-explain` already present). Bidirectional link complete, no further action needed from @shard-B.
