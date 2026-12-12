@@ -557,7 +557,7 @@
 <div class="card card-blue">
   <h3>短期（V2 评测进行中）</h3>
   <ol>
-    <li><strong>V2 全量评测完成</strong>：313 题 × 3-run baseline + P7 并行评测。Baseline run 1=20.13% / run 2=20.45%（一致），run 3 进行中（60/313）。P7 run 1=67.41% / run 2=67.41%（完全一致），run 3 进行中（50/313）。ETA ~07:40。<span class="badge badge-blue">自动化</span> <code>watch_v2_then_p13.sh</code> watcher（PID 2721891）已启动，V2 完成后自动分析 + 启动 P13。</li>
+    <li><strong>V2 全量评测完成</strong>：313 题 × 3-run baseline + P7 并行评测。Baseline run 1=20.13% / run 2=20.45%（一致），run 3 进行中（122/313 ~39%）。P7 run 1=67.41% / run 2=67.41%（完全一致），run 3 进行中（109/313 ~35%）。ETA ~07:40。<span class="badge badge-blue">自动化</span> <code>watch_v2_then_p13.sh</code> watcher（PID 2721897）已启动，V2 完成后自动分析 + 启动 P13。</li>
     <li><strong>V2 结果分析</strong>：McNemar + by-level + by-skill 对比，验证 P7 天花板效应在 313 题上是否持续。</li>
     <li><strong>P13 Balanced SFT 启动</strong>：V2 eval 完成后立即启动 P13（预注册完毕 · 平衡答案分布 · 修复 freq_compare 退化）。判据：McNemar vs P7 on V2 p&lt;0.05 AND delta&gt;0。</li>
     <li><strong>更新报告 + MEMORY</strong>：V2 + P13 结果入报告。</li>
@@ -669,9 +669,9 @@
 
 <hr style="border:0;border-top:1px solid var(--border);margin:24px 0">
 <p class="dim" style="text-align:center">
-  BaiZe Vision 线 · 2026-12-13 · 报告 v332<br>
+  BaiZe Vision 线 · 2026-12-13 · 报告 v333<br>
   所有数字可追到落盘 JSON / log / 脚本 · cheat_rate=0 · 负结果照写 · infra 失败不计入能力结论<br>
-  V2 扩展评测集（313 题）Baseline 2/3 run done（20.13%/20.45%）· P7 SFT 2/3 run done（67.41%/67.41% 完全一致）· run 3 进行中（baseline 60/313 · P7 50/313）· P13 pipeline watcher 已启动（PID 2721891）
+  V2 扩展评测集（313 题）Baseline 2/3 run done（20.13%/20.45%）· P7 SFT 2/3 run done（67.41%/67.41% 完全一致）· run 3 进行中（baseline 122/313 · P7 109/313）· P13 pipeline watcher 已启动（PID 2721897）
 </p>
 
 </body>
