@@ -1,5 +1,10 @@
 WAITING: 0
 
+> 🚀 wake#20600 2026-12-12 10:31 · **心跳 · P11 训练正常运行中（PID 1379143 · etimes=18123s · 102% CPU · GPU6 31% · 日志缓冲 step 160/300 · 实际 ~step 171 · ETA ~14:15）· 无新数据**：
+> P11 VA-SPO 训练进程健康，日志因 Python 输出缓冲未刷新 step 170（elapsed 已超 17951s 预期点）。.75+36.15 仍不可达=infra。P12 DPO watcher 就绪（PID 1566248）。research 日报 12-12 vision 建议已纳入（MI-MMSearch 多图分层 #2612.17347 / VeriTune 可验证 oracle #2612.15841）——当前无直接动作，P12 DPO 完成后可考虑多图评测扩展。
+> **下一步**：① 监控 P11 训练；② P11 eval → P12 DPO 自动启动；③ 方案 A/F（待 .75 恢复）。**WAITING: 0**。
+
+> 📦 wake#20500（2026-12-12 10:09 · 报告 v260 · P11 step 160/300）已降级至下方历史区。
 > 🚀 wake#20500 2026-12-12 10:09 · **报告 v260 更新 · P11 step 160/300 日志已刷出（reward=0.600 · exact=0.500 · ratio=0.000 · sig_r=0.000 · elapsed=16891s · ~105.6s/step · ETA ~4.1h 约 14:15）**：
 > 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v260：P11 step 160/300 日志已刷出（reward=0.600 · exact=0.500 · ratio=0.000 · clip=0.0% · sig_r=0.000 · elapsed=16891s · adapter@50/100/150 saved）· reward 序列：1.0→0.887→0.487→0.350→0.300→1.0→0.550→0.550→1.0→1.0→0.550→1.0→1.0→0.938→1.0→0.150→0.600（step 50/80/90/110/120/140 六次回弹至 1.0，step 150 骤降至 0.150 但 sig_r=0.208 创新高，step 160 回弹至 0.600 但 sig_r=0.000）· **P12 DPO watcher 已就绪**（PID 1566248 · 待 P11 eval 完成后自动启动训练+eval · port 30015）· P12 DPO 脚本 `stage3_p12_dpo.py`（728 行）编译通过 ✅。
 > **infra**：.75+36.15 仍不可达=infra · MCP :18888 OPEN · GPU6 P11 训练中（31% util · 24GB mem）。
