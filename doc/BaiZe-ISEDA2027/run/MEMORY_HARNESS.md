@@ -1,6 +1,11 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
+<!-- ✅ 2026-12-12 11:44 wake1638：例行巡检。方案A 已落地（09:25），任务书重复下发，无需重复执行。
+     done arm0/1/2/3/4/5 = 405/333/500/500/500/500（逐 ID __json 口径，合计 2738/3000；arm0 自 11:41 +3，arm1 +2）。
+     arm0(workers14 low) 无 429/无 quota-blocked，末题 11:43:25，pending ~95(django)。arm1(workers20 medium) adaptive clean ramp 至 concurrency 6，quota-blocked 累计 3(09:55×2 + 10:37×1，L377-381 会 rerun)，末题 11:44:41，pending ~167。
+     predict×2 ppid=1(3816274/3820843) 存活。0 status:error / 0 .error。429 累计 960/1009/522/800/918/161 未变（proxy mtime 全历史，无新 429）。CPU 9.7% 整机 / 单 proc 0.0%、RSS 33-37MB 无失控；mem 1363/2015G。
+     git 同步。inbox 仅 RUN_ID 366（posttrain .17 只读，非本线）。下一步等 arm0(~95)/arm1(~167) 收口 → eval + 报告。 -->
 <!-- ✅ 2026-12-12 11:41 wake1637：例行巡检。方案A 已落地（09:25），任务书重复下发，无需重复执行。
      done arm0/1/2/3/4/5 = 402/331/500/500/500/500（逐 ID __json 口径，合计 2733/3000；arm0 自 11:36 +5，arm1 持平——medium 长会话 wall 1500-1800s 属特性非停滞）。
      arm0(workers14 low) 在途 django，末题 11:39 patch=569B wall=27.5s（后段多 26-190s 快题）；arm1(workers20 medium，adaptive 已降至 ~4-5) 末题 11:33 patch=1841B wall=1760.7s。predict×2 ppid=1(3816274/3820843) 存活，run_single 子进程正常产出。
@@ -43,8 +48,8 @@ WAITING: 1
 ```
 PHASE:        Phase 8 · 10臂→6臂 重启评测（run_tag=1211_doubao6x500 · 2026-12-11 用户令）
       已完成:       停 10×500 · 新增 6x500 脚本 · run_tag 加日期前缀 · canary 复验 PASS · 放 6×500 全量 · 12-10/12-11 已交付令归档 · 扩并发(方案A)arm1=20/arm0=14/arm5=3shard · arm5 收口 500/500 · arm4 补题完成(缺 django-15732 已收口 500/500)
-              当前动作:    wake1637 11:41: 例行巡检。方案A 已落地，done arm0/1/2/3/4/5=402/331/500/500/500/500。arm0(14)/arm1(20) 均正常运行，无新 429。git 已同步。
-                        下一步:      等 arm0(~103 django)/arm1(~169 medium) 收口 → eval_doubao_6x500.sh + gen_report_6way + archive_traces_by_runtag.py 打包 trace。报告须标「分段并发」(arm0/1/5 后半段 14/20/3shard vs 前半段 8/8/1shard) + 用逐 ID 比对复核 6 臂 done 数 + 单列 arm1 的 429/quota-blocked 题。
+       当前动作:    wake1638 11:44: 例行巡检。方案A 已落地，done arm0/1/2/3/4/5=405/333/500/500/500/500。arm0(14)/arm1(20,adaptive 降至 6) 均正常运行，无新 429。git 已同步。
+                     下一步:      等 arm0(~95 django)/arm1(~167 medium) 收口 → eval_doubao_6x500.sh + gen_report_6way + archive_traces_by_runtag.py 打包 trace。报告须标「分段并发」(arm0/1/5 后半段 14/20/3shard vs 前半段 8/8/1shard) + 用逐 ID 比对复核 6 臂 done 数 + 单列 arm1 的 429/quota-blocked 题。
              阻塞:         无
         ERROR_COUNT:  0
 ```
