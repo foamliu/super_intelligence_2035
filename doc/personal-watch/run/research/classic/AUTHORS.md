@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-13 00:0x · r406 · 00:00 时窗）**：作者 **902** 人（编号最大 **902**，本轮 **+4**：Burton H. Bloom〔#819 Bloom filter 独著；历史作者，机构未逐字核 ⇒ 只建档〕/ William Pugh〔#820 跳表独著；机构未逐字核 ⇒ 只建档〕/ Seth Gilbert · Nancy Lynch〔#821 CAP 定理两作者；机构未逐字核 ⇒ 只建档〕；均无本机可访问的 A 级明文邮箱、X 未核到本人外链，不猜）· X 已核验 **240**（+0）· 已发信 **333**（本轮 **+0**：新经典作者均无 A 级明文邮箱 ⇒ 守「发得对」不猜地址）· 实质回信 **17 封 / 16 位作者**（发出口径 17/333 ≈**5.11%**；IMAP 只读 INBOX **105**，`SINCE 12-Dec-2026` = **3** 全已知〔Facebook 营销 1 + Selberherr #323 + 赵鑫 #260〕⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **25** · 无应答(>14d) 32 · 未到期 **256** ⇒ 17+2+1+25+32+256=**333** ✔；回复合计（实质+婉拒）**19 封 / 17 人 ≈5.71%**（19/333）
 > **当前计数（2026-12-12 09:0x · r403 · 09:00 时窗）**：作者 **878** 人（编号最大 **878**，本轮 **+3**：Gene M. Amdahl〔AFIPS SJCC 1967 #810 独著；1957 创立 Amdahl Corp，**2015-11-10 逝世 ⇒ 只留史、不发信**〕/ Stephen A. Cook〔University of Toronto 现 Emeritus，STOC '71 #811 独著，1982 图灵奖；个人页明文 `sacook [at] cs [dot] toronto [dot] edu` **A 级，已发信 #334**〕/ L. A. Belady〔László A. Belady；IBM Watson 论文时，IBM Syst. J. 1966 #812 独著；退休多年、无本机可访问的 A 级明文现行邮箱 ⇒ 只建档〕；X 均未读到可核验本人外链、不猜）· X 已核验 **239**（+0）· 已发信 **332**（本轮 **+1**：**#334 Stephen A. Cook**〔Cook 定理 #811，英文 **178 词**（≤200），`sacook@cs.toronto.edu` A 级〕，`SENT OK 06:15:24`；今日 **4/12**）· 实质回信 **15 封 / 14 位作者**（发出口径 15/332 ≈**4.52%**；IMAP 只读 INBOX **103**，`SINCE 12-Dec-2026` = **0** 全已知 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **25** · 无应答(>14d) 32 · 未到期 **257**（#334 +1）⇒ 15+2+1+25+32+257=**332** ✔；回复合计 17 封/15 人 ≈**5.12%**（17/332）
 > **当前计数（2026-12-12 06:0x · r402 · 06:00 时窗）**：作者 **875** 人（编号最大 **875**，本轮 **+7**：Paul C. Kocher / Joshua S. Jaffe / Benjamin Jun〔DPA #807，Cryptography Research 论文时；均无 A 级明文邮箱 ⇒ 只建档〕/ Mohammad Tehranipoor〔UConn，#808 一作；实验室/旧主页本轮直连不可达 ⇒ 邮箱未核、只建档〕/ Farinaz Koushanfar〔UCSD 现 / UConn 2010，`fkoushanfar@ucsd.edu` Jacobs School 个人页明文 **A 级，已发信 #332**；#808 二作〕/ G. Edward Suh〔Cornell，#809 一作；TSG 页 `200` 但无明文邮箱 ⇒ 只建档〕/ Srinivas Devadas〔MIT CSAIL，`devadas@mit.edu` 个人页明文+mailto **A 级，已发信 #333**；#809 二作〕；X 均未读到可核验本人外链、不猜）· X 已核验 **239**（+0）· 已发信 **331**（本轮 **+2**：**#332 Koushanfar**〔Trojan #808，英文 160 词，`fkoushanfar@ucsd.edu` A 级〕/ **#333 Devadas**〔PUF #809，英文 196 词，`devadas@mit.edu` A 级〕，`SENT OK 06:04:35`；今日 **3/12**）· 实质回信 **15 封 / 14 位作者**（发出口径 15/331 ≈**4.53%**；IMAP 只读 INBOX **103**，`SINCE 12-Dec-2026` = **0** 全已知 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **25** · 无应答(>14d) 32 · 未到期 **256**（#331–#333 +3，今日）⇒ 15+2+1+25+32+256=**331** ✔；回复合计 17 封/15 人 ≈**5.14%**（17/331）
 > **当前计数（2026-12-12 00:1x · r400 · 00:00 时窗）**：作者 **861** 人（编号最大 **861**，本轮 **+8**：E. W. Dijkstra〔#801 独著；历史作者，2002 逝世 ⇒ 只留史〕/ Scott Kirkpatrick、C. D. Gelatt、Mario P. Vecchi〔模拟退火 #802，IBM Watson / IVIC；无逐字核到的现明文邮箱 ⇒ 只建档〕/ David E. Rumelhart〔2011 逝世 ⇒ 只留史〕、Geoffrey E. Hinton〔#803 二作；CMU 论文时 → Toronto 现；X 未逐字核、不猜〕、Ronald J. Williams〔#803 三作；邮箱未核 ⇒ 只建档〕/ Chengmo Yang〔A 轨 VeriTune `2612.15841`；`chengmo@udel.edu` A 级已发信 #331〕；X 均未读到可核验本人外链、不猜）· X 已核验 **239**（+0）· 已发信 **329**（本轮 **+1**：**#331 Chengmo Yang**〔VeriTune，中文 217 汉字，`chengmo@udel.edu` A 级，`SENT OK 00:12:16`〕；今日 **1/12**）· 实质回信 **15 封 / 14 位作者**（发出口径 15/329 ≈**4.56%**；IMAP 只读 INBOX **103**，`SINCE 11-Dec-2026` = **3**：[101] Postmaster 退信〔#324，已记〕/ [102] Facebook 营销 / [103] huggingface 登录 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **25** · 无应答(>14d) 32 · 未到期 **254**（#331 +1）⇒ 15+2+1+25+32+254=**329** ✔；回复合计 17 封/15 人 ≈**5.17%**（17/329）
@@ -12248,3 +12249,55 @@
 | X 账号 | **@Werner**（<https://x.com/Werner>，只读核验 `HTTP 200` / 184,822 B，2026-12-12） |
 | 状态 | **待跟踪（已核 X · 待 follow；follow 需登录态 ⇒ 只出待 follow 清单，不假装已 follow）** |
 | 备注 | 价值点：**高可用/最终一致 + 云基础设施** → serves **data / harness / zhulong**；顶级发声者，后续可作 `voice_ready` 候选（须原文+链接，未核前不标）。 |
+
+### 899. Burton H. Bloom（待跟踪（只建档））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Burton H. Bloom（`语言=英文(判据=英文姓名族属 + 1970 CACM 英文论文)`） |
+| 机构 | 未逐字核（历史作者；Bloom filter 1970 论文时） |
+| 代表论文 | Space/Time Trade-offs in Hash Coding with Allowable Errors（**#819**，CACM 13(7):422–426，1970） |
+| 邮箱 | 未找到（不猜；不通过非公开渠道） |
+| 主页 | 未找到 |
+| X 账号 | 未找到 X |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**Bloom filter 概率型集合成员判定** → serves **data / harness / zhulong**（去重预筛、seen-set）。 |
+
+### 900. William Pugh（待跟踪（只建档））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | William Pugh（`语言=英文(判据=英文姓名族属 + 1990 CACM 英文论文)`） |
+| 机构 | 未逐字核（常记为 University of Maryland，未核） |
+| 代表论文 | Skip Lists: A Probabilistic Alternative to Balanced Trees（**#820**，CACM 33(6):668–676，1990） |
+| 邮箱 | 未找到（不猜；不通过非公开渠道） |
+| 主页 | 未找到 |
+| X 账号 | 未找到 X |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**跳表概率平衡有序索引** → serves **data / harness / zhulong**（有序索引/MemTable）。 |
+
+### 901. Seth Gilbert（待跟踪（只建档））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Seth Gilbert（`语言=英文(判据=英文姓名族属 + 2002 美国 SIGACT News 英文论文)`） |
+| 机构 | 未逐字核（CAP 论文与 Nancy Lynch 合作；现况未核） |
+| 代表论文 | Brewer's Conjecture and the Feasibility of Consistent, Available, Partition-Tolerant Web Services（**#821**，ACM SIGACT News 33(2):51–59，2002） |
+| 邮箱 | 未找到（不猜；不通过非公开渠道） |
+| 主页 | 未找到 |
+| X 账号 | 未找到 X |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**CAP 定理（C/A/P 取舍）** → serves **data / harness / zhulong**（分布式取舍口径）。 |
+
+### 902. Nancy Lynch（待跟踪（只建档））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Nancy Lynch（`语言=英文(判据=英文姓名族属 + 2002 美国 SIGACT News 英文论文)`） |
+| 机构 | 未逐字核（MIT 系，分布式算法理论；未核） |
+| 代表论文 | Brewer's Conjecture and the Feasibility of Consistent, Available, Partition-Tolerant Web Services（**#821**，ACM SIGACT News 33(2):51–59，2002） |
+| 邮箱 | 未找到（不猜；不通过非公开渠道） |
+| 主页 | 未找到 |
+| X 账号 | 未找到 X |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**分布式算法/共识与 CAP 理论** → serves **data / harness / zhulong**。 |

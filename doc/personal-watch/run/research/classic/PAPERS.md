@@ -9,6 +9,7 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
+**本轮快照（r406）**：累计 **821** 条（**r406 · 2026-12-13 00:0x +3 → 821**（承接 r405 的 #816–#818 = 818；B 轨补「概率型集合成员判定 / 概率平衡有序索引 / 分布式一致性-可用性权衡」三处真空白，均非 arXiv、OpenAlex + Crossref 双源被引 + DOI，条目级查重 0 命中）：Space/Time Trade-offs in Hash Coding with Allowable Errors〔Bloom filter〕`10.1145/362686.362692`（**8782**/CR5788，CACM 13(7):422–426，1970；m 位位数组 + k 个哈希，ALLOWABLE false positive 下 O(1) 成员判定，内存/误报率权衡，≥500，data/harness/zhulong）/ Skip Lists: A Probabilistic Alternative to Balanced Trees〔Pugh〕`10.1145/78973.78977`（**1400**/CR788，CACM 33(6):668–676，1990；随机提升多层索引 + 无再平衡的期望 O(log n) 查找/插入/删除，有序索引与 MemTable 思想，≥500，data/harness/zhulong）/ Brewer's Conjecture and the Feasibility of Consistent, Available, Partition-Tolerant Web Services〔Gilbert-Lynch，CAP〕`10.1145/564585.564601`（**2552**/CR1181，ACM SIGACT News 33(2):51–59，2002；形式化证明分区发生时无法同时保证 C/A，至多三者取二（CAP 定理），≥500，data/harness/zhulong）；本轮归属：data +3 · harness +3 · zhulong +3 · pretrain/posttrain/vision/designflow/SLM 各 +0）
 **本轮快照**：累计 **812** 条（**r403 · 2026-12-12 09:0x +3 → 812**（承接 r402 的 #807–#809 = 809；B 轨补「并行加速上限 / 计算复杂度 / 页替换」三处真空白，均非 arXiv、OpenAlex + Crossref 双源被引 + DOI，条目级查重 0 命中）：Validity of the Single Processor Approach to Achieving Large Scale Computing Capabilities〔Amdahl〕`10.1145/1465482.1465560`（**5711**/CR2260，AFIPS SJCC 1967 pp.483–485，IBM；Amdahl 定律 `S=1/((1−f)+f/s)`，串行分数决定并行加速天花板，并行/分布式性能建模经典，≥500，pretrain/harness/zhulong）/ The Complexity of Theorem-Proving Procedures〔Cook〕`10.1145/800157.805047`（**8588**/CR3329，STOC '71 pp.151–158，University of Toronto；NP 类 + 多项式归约 + SAT 是 NP-完全（Cook 定理），EDA 等价检查/ATPG/形式验证难度的理论锚点，≥500，designflow/harness/zhulong）/ A Study of Replacement Algorithms for a Virtual-Storage Computer〔Belady〕`10.1147/sj.52.0078`（**2081**/CR1191，IBM Systems Journal 5(2):78–101，1966，IBM Watson；MIN/OPT 最优页替换算法 + trace 驱动命中率评测方法学，缓存/KV-cache 淘汰策略源头，≥500，data/harness/zhulong）；本轮归属：designflow +1 · harness +3 · data +1 · pretrain +1 · zhulong +3 · posttrain/vision/SLM 各 +0）
 **本轮快照（前一）**：累计 **809** 条（**r402 · 2026-12-12 06:0x +3 → 809**（承接 r401 的 #804–#806 = 806；B 轨补「硬件安全」三处真空白，均非 arXiv、OpenAlex + S2 + Crossref 三源被引 + DOI，条目级查重 0 命中）：Differential Power Analysis〔Kocher-Jaffe-Jun〕`10.1007/3-540-48405-1_25`（**7831**/CR4570/S2 19〔S2 低引重复条目，已标注〕，CRYPTO '99 LNCS pp.388–397；功耗差分统计恢复密钥，DPA/CPA 侧信道攻击奠基，≥500，designflow/data/harness/zhulong）/ A Survey of Hardware Trojan Taxonomy and Detection〔Tehranipoor-Koushanfar〕`10.1109/mdt.2010.7`（**1561**/S2 1412/CR1193，IEEE D&T 27(1):10–25，2010，UConn；触发/载荷/插入阶段分类 + 侧信道/逻辑/逆向检测综述，供应链可信权威，≥500，designflow/harness/data/zhulong）/ Physical Unclonable Functions for Device Authentication and Secret Key Generation〔Suh-Devadas〕`10.1145/1278480.1278484`（**2262**/S2 2645/CR744，DAC '07 pp.9–14，2007，Cornell/MIT；Arbiter PUF 不持久存密钥、上电重建，硬件信任根奠基，≥500，designflow/harness/data/zhulong）；本轮归属：designflow +3 · harness +3 · data +3 · zhulong +3 · pretrain/posttrain/vision/SLM 各 +0）
 **本轮快照（前一）**：累计 **800** 条（**r399 · 2026-12-11 21:0x +3 → 800**（承接 r398 的 #795–#797 = 797；B 轨补「电荷泵锁相环 PLL / 半导体存储器 ECC 综述 / 脉动阵列架构」三处真空白，均非 arXiv、OpenAlex + S2 + Crossref 三源被引 + DOI，条目级查重 0 命中）：Charge-Pump Phase-Lock Loops〔Gardner〕`10.1109/tcom.1980.1094619`（**1001**/S2 904/CR700，IEEE Trans. Commun. 28(11):1849–1858，1980；三态鉴相器 + 电荷泵把定时逻辑转换为模拟控制量，现代电荷泵 PLL 奠基，≥500，designflow/harness/zhulong/data）/ Error-Correcting Codes for Semiconductor Memory Applications: A State-of-the-Art Review〔Chen-Hsiao〕`10.1147/rd.282.0124`（**593**/S2 616/CR452，IBM J. Res. Dev. 28(2):124–134，1984，IBM；四类存储器 ECC + 常用数据长度校验位数 + 纠检实现 + 软错误（α 粒子）纠错扩展，≥500，data/designflow/harness/zhulong）/ Why Systolic Architectures?〔Kung〕`10.1109/mc.1982.1653825`（**2515**/S2 2456/CR1840，Computer 15(1):37–46，1982，CMU；每访存多次计算 + 规则流水数据流，脉动阵列/TPU 矩阵乘法单元的思想源头，≥500，pretrain/vision/harness/data/zhulong）；本轮归属：designflow +3 · harness +3 · zhulong +3 · data +3 · pretrain +1 · vision +1 · posttrain/SLM 各 +0）
@@ -13446,3 +13447,48 @@
 | 与我们工作的关系 | **data（主 · 最终一致 KV/去重版本化、向量时钟/冲突合并、anti-entropy 增量修复）/ harness（次 · 成员管理与故障接管，失败重跑幂等）/ zhulong（次 · 可用性 vs 一致性/成本权衡口径）**。<b>动作</b>：① 数据/缓存层选 KV 时显式报 **一致性模型（强/最终一致）与冲突解决（向量时钟/时间戳）**，别把「最终一致」当「强一致」用；② 去重/版本合并可借鉴**向量时钟 + anti-entropy**，报增量修复成本；③ 与 Paxos（#816，CP 共识）对照成「**CP vs AP**」取舍轴，写清我们选哪边、为什么。 |
 | 首次收录 | **2026-12-12**（r405 · 21:0x） |
 | 核验状态 | OpenAlex **`200`**（3586）+ Crossref **`200`**（1767；SOSP '07 pp.205–220）+ DOI `10.1145/1294261.1294281`；无 arXiv；PDF 因 ACM 付费墙**未取**（贡献据摘要/题名 + 领域公认表述，未逐字核原文）；条目级查重 0（Dynamo 0）。 |
+
+## 819. Space/Time Trade-offs in Hash Coding with Allowable Errors（Bloom filter · 概率型集合成员判定）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Space/time trade-offs in hash coding with allowable errors |
+| 作者（前 3） | Burton H. Bloom（**1** 位；机构未逐字核〔历史论文〕） |
+| 年份 | **1970** |
+| 会议 / 期刊 | **Communications of the ACM** 13(7):422–426 |
+| 被引数 | **8782**（OpenAlex `10.1145/362686.362692`，查询日 **2026-12-13**；Crossref 5788）— ≥500 |
+| arXiv / DOI | 无 arXiv（1970 年期刊论文）｜DOI <https://doi.org/10.1145/362686.362692> |
+| 一句话贡献 | 提出 **Bloom filter**：用 **m 位位数组 + k 个独立哈希函数** 表示一个集合，**允许假阳性（false positive）但不允许假阴性**——查询 O(k) 时间、空间远小于精确集合；给出位数组大小/哈希数/误报率 p 的权衡与最优 k，是**内存受限的集合成员判定与去重预筛**的奠基工作（数据库、缓存、网络、去重系统广泛使用）。 |
+| 与我们工作的关系 | **data（主 · 语料/用例去重的「可能重复」预筛、缓存穿透过滤、增量同步前筛）/ harness（次 · SEEN/评测集去重、seen-set 内存优化）/ zhulong（次 · Lite/Full 用例去重预筛）**。<b>动作</b>：① 去重用 Bloom filter 只做**预筛**（假阳性可容忍、假阴性不可），命中后走精确结构复核，并按 `m/n = −k / ln(1 − p^{1/k})` 配参、报**内存 m 与误报率 p** 两口径；② 报去重成本时区分「Bloom 预筛 + 精确复核」两段，别把预筛误报算成漏检。 |
+| 首次收录 | **2026-12-13**（r406 · 00:0x） |
+| 核验状态 | OpenAlex **`200`**（8782）+ Crossref **`200`**（5788；13(7):422–426，1970-07）+ DOI `10.1145/362686.362692`；无 arXiv；PDF 因 ACM 付费墙**未取**（贡献据摘要/题名 + 领域公认表述，未逐字核原文）；条目级查重 0（Bloom filter 0 / `10.1145/362686.362692` 0）。 |
+
+## 820. Skip Lists: A Probabilistic Alternative to Balanced Trees（概率平衡有序索引）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Skip lists: a probabilistic alternative to balanced trees |
+| 作者（前 3） | William Pugh（**1** 位；机构未逐字核〔常记为 University of Maryland，未核〕） |
+| 年份 | **1990** |
+| 会议 / 期刊 | **Communications of the ACM** 33(6):668–676 |
+| 被引数 | **1400**（OpenAlex `10.1145/78973.78977`，查询日 **2026-12-13**；Crossref 788）— ≥500 |
+| arXiv / DOI | 无 arXiv（1990 年期刊论文）｜DOI <https://doi.org/10.1145/78973.78977> |
+| 一句话贡献 | 提出 **跳表（skip list）**：在有序链表上叠加**随机提升的多层索引**，以**概率平衡（而非严格再平衡）**获得**期望 O(log n)** 的查找/插入/删除；实现远比平衡树简单、易并发，成为 Redis 有序集合、LevelDB/RocksDB MemTable 等工程系统的索引结构。 |
+| 与我们工作的关系 | **data（主 · 内存有序索引/MemTable、范围查询与去重表）/ harness（次 · 评测结果按 key 有序聚合）/ zhulong（次 · 用例/结果索引）**。<b>动作</b>：① 需要**有序 + 并发写 + 范围扫描**的内存索引时，可把跳表作为平衡树的替代，报告**期望复杂度与随机层参数 p**；② 存储引擎写路径（MemTable→SSTable）对照 LSM-tree（**#698**）理解「内存有序结构 + 批量落盘」。 |
+| 首次收录 | **2026-12-13**（r406 · 00:0x） |
+| 核验状态 | OpenAlex **`200`**（1400）+ Crossref **`200`**（788；33(6):668–676，1990-06）+ DOI `10.1145/78973.78977`；无 arXiv；PDF 因 ACM 付费墙**未取**（贡献据摘要/题名 + 领域公认表述，未逐字核原文）；条目级查重 0（skip list 0 / `10.1145/78973.78977` 0）。 |
+
+## 821. Brewer's Conjecture and the Feasibility of Consistent, Available, Partition-Tolerant Web Services（CAP 定理）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Brewer's conjecture and the feasibility of consistent, available, partition-tolerant web services |
+| 作者（前 3） | Seth Gilbert · Nancy Lynch（**2** 位；机构未逐字核〔MIT 系，未核〕） |
+| 年份 | **2002** |
+| 会议 / 期刊 | **ACM SIGACT News** 33(2):51–59 |
+| 被引数 | **2552**（OpenAlex `10.1145/564585.564601`，查询日 **2026-12-13**；Crossref 1181）— ≥500 |
+| arXiv / DOI | 无 arXiv（2002 年期刊论文）｜DOI <https://doi.org/10.1145/564585.564601> |
+| 一句话贡献 | 把 **Brewer 的 CAP 猜想**形式化证明：一个分布式系统在**网络分区（Partition）**发生时，无法同时保证**一致性（Consistency）与可用性（Availability）**，至多三者取二；给出异步模型下的严格不可能性证明，是分布式存储/服务取舍（CP vs AP）的理论锚点。 |
+| 与我们工作的关系 | **data（主 · 分布式数据/参数服务器、缓存与元数据的 CP/AP 取舍）/ harness（次 · 分布式评测的可用性 vs 一致性口径）/ zhulong（次 · 多机调度与结果一致性）**。<b>动作</b>：① 选分布式存储/KV 时**显式声明 CAP 取舍**（分区时选 C 还是 A），别把「最终一致」当强一致（与 Dynamo **#818** AP、Paxos **#816** CP 对照）；② 报「可用性/一致性」权衡时写明**分区假设**，把分区当 infra 变量（铁律 2），失败重跑须幂等。 |
+| 首次收录 | **2026-12-13**（r406 · 00:0x） |
+| 核验状态 | OpenAlex **`200`**（2552）+ Crossref **`200`**（1181；33(2):51–59，2002-06）+ DOI `10.1145/564585.564601`；无 arXiv；PDF 因 ACM 付费墙**未取**（贡献据摘要/题名 + 领域公认表述，未逐字核原文）；条目级查重 0（CAP theorem 0 / `10.1145/564585.564601` 0）。 |

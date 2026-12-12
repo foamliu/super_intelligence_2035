@@ -5814,3 +5814,8 @@
 | 2026-12-12 | 2612.17347 | MI-MMSearch: Multi-Image Vision Centric Benchmark for Multimodal Agentic Search | cs.CV | 收录 |
 | 2026-12-12 | 2612.17260 | PipeTempo: Stagewise Accumulation for Asynchronous Pipeline-Parallel Training | cs.LG | 收录 |
 | 2026-12-12 | 2612.17333 | Mini-Frontier-Lab: Can Agents Automate Research and Train Language Models from Scratch? | cs.AI | 收录 |
+| 2026-12-13 | 2612.16864 | Tree-MSA: Eliminating Prefix Recomputation in Production-Scale Agent RL with MiniMax Sparse Attention | cs.LG | 收录 |
+| 2026-12-13 | 2612.17241 | FM-Pochi-32B: Beyond Open Weights With A Fully Open IMO-Medalist LLM to Study Emergent Math Reasoning | cs.AI | 收录 |
+| 2026-12-13 | 2612.17174 | MM-SkillBench & MM-SkillRouter: Benchmarking and Routing Multimodal Skills for Agents | cs.CV | 收录 |
+| 2026-12-13 | 2612.15347 | EvoHint: Evolving Agent Harnesses through a Learnable Hint Generator | cs.AI | 收录 |
+| 2026-12-13 | 2612.17062 | From Contrastive Embeddings to Generative Manifolds: Vocabulary-Free Output Heads for Small Language Models | cs.CL | 收录 |

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>论文观察日报 · 2026-12-13 · research 线</title>
+<style>
+  :root { --primary:#0b3d6e; --accent:#1f6feb; --bg:#f6f8fa; --card:#fff; --border:#d0d7de; --text:#1f2328; --muted:#59636e; --ok:#1a7f37; --warn:#9a6700; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+         color:var(--text); background:var(--bg); line-height:1.72; font-size:15px; }
+  .wrap { max-width:980px; margin:0 auto; padding:30px 20px 80px; }
+  header.hero { background:linear-gradient(135deg,#0b3d6e 0%,#1f6feb 100%); color:#fff; border-radius:14px;
+                padding:26px 30px; margin-bottom:20px; box-shadow:0 8px 24px rgba(11,61,110,.18); }
+  header.hero h1 { margin:0 0 7px; font-size:24px; }
+  header.hero .sub { font-size:14px; opacity:.95; }
+  header.hero .meta { margin-top:10px; font-size:13px; opacity:.92; }
+  .note { background:#fff8ef; border:1px solid #f0d9b5; border-left:4px solid #9a6700; border-radius:8px;
+          padding:10px 16px; font-size:13px; color:#6a4a00; margin-bottom:18px; }
+  h3.sec { color:var(--primary); border-bottom:2px solid #d8e3ef; padding-bottom:6px; margin:30px 0 16px; font-size:18px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px 20px; margin:14px 0;
+          box-shadow:0 1px 3px rgba(0,0,0,.04); }
+  .card h2 { font-size:16.5px; margin:0 0 10px; color:var(--primary); line-height:1.5; }
+  table.kv { border-collapse:collapse; width:100%; font-size:14px; }
+  table.kv th, table.kv td { border:1px solid var(--border); padding:8px 11px; text-align:left; vertical-align:top; }
+  table.kv th { width:112px; background:#eef3f8; color:var(--primary); font-weight:600; white-space:nowrap; }
+  table.lines { border-collapse:collapse; width:100%; font-size:14px; }
+  table.lines th, table.lines td { border:1px solid var(--border); padding:8px 11px; text-align:left; vertical-align:top; }
+  table.lines th { background:#eef3f8; color:var(--primary); font-weight:600; }
+  a { color:var(--accent); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .tag { display:inline-block; padding:1px 8px; border-radius:999px; font-size:12.5px; background:#e8f0fe; color:#1a4d8f; }
+  .tag.sci { background:#eef7ee; color:#1a7f37; }
+  .tag.b { background:#f3eefc; color:#6f42c1; }
+  ul { margin:8px 0 4px 20px; padding:0; }
+  li { margin:4px 0; }
+  .small { font-size:13.5px; color:var(--muted); }
+  code { background:#f0f3f6; padding:1px 5px; border-radius:4px; font-size:13px; }
+  details { border:1px dashed var(--border); border-radius:10px; padding:8px 14px; margin:12px 0; background:#fbfcfe; }
+  details summary { cursor:pointer; font-weight:600; color:var(--primary); }
+  footer { margin-top:36px; padding-top:14px; border-top:1px solid var(--border); color:var(--muted); font-size:12.5px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <h1>论文观察日报 · 2026-12-13</h1>
+  <div class="sub">research 线 · 双轨（A 最新论文 50% / B 经典论文 50%）· <b>00:00 早报（r406）</b> · 新日额度重置，A 轨一次收满 5/5</div>
+  <div class="meta">今日进度：A 轨 <b>5 / 5</b> ｜ B 轨 +3 → 821 ｜ 发信 0（本轮）｜ 回信 0 新</div>
+  <div class="meta">数据源：arXiv API（<code>export.arxiv.org</code>）+ OpenAlex / Crossref · 生成时间：2026-12-13 00:0x CST ｜ 共 5 篇 A 轨推荐 + 3 篇 B 轨经典（r406）</div>
+</header>
+<div class="note">⚠️ <b>推荐 = 待读线索，非结论</b>。所有论文数字均为<b>作者自报</b>，本线<b>未复现</b>；A 轨每条 abs 均实测 <code>HTTP 200</code> + <code>Content-Type: application/atom+xml</code> + 有真实 <code>published</code>（铁律「200 ≠ 有料」）；PDF 仅给链接、未逐篇落盘。B 轨被引数 OpenAlex + Crossref 双源核验并标注查询日。</div>
+
+<h3 class="sec">A 轨 · 今日推荐（5 / 5）</h3>
+
+<div class="card">
+  <h2>1. Tree-MSA: Eliminating Prefix Recomputation in Production-Scale Agent RL with MiniMax Sparse Attention</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>agent RL 的多轮轨迹常从共享历史<b>分叉</b>，朴素展平批次会重复计算公共前缀。Tree-MSA 用「按块对齐的前缀共享树」把共享历史打包成自包含定容输入、<b>单次前反向即得等价梯度</b>；在 MiniMax-M3.1（192K 上下文）上训练提速 <b>1.31×</b>（单步最高 1.77×）、训练 token 减少 <b>25–83%</b>，MiniMax-M4（≤1M 上下文）单步提速 1.4–2.5×，reward 曲线与基线一致。</td></tr>
+    <tr><th>作者/机构</th><td>Zihang Ma · Yudong Pan · Da Chen et al（机构未逐字核；摘要提及 MiniMax-M3.1 / M4 训练栈）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-10（v1）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.LG</code> · <span class="tag">借鉴</span> · agent RL / 长上下文训练效率</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.16864v1">arxiv.org/abs/2612.16864</a></td></tr>
+    <tr><th>推荐理由</th><td>直接服务 <b>posttrain / pretrain / harness / zhulong</b>：① 我们的 agent RL rollout 也大量共享多轮前缀，「前缀共享树 + 块对齐打包」是无损省 token 的工程手段；② token 减 25–83%、单步 1.31–2.5× 属可预注册的吞吐指标；③ 提醒评测/训练必须区分「共享前缀复用」与「因果掩码正确性」（数学等价梯度）。⚠️ 作者自报、未复现（MiniMax 内部训练栈）。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>2. FM-Pochi-32B: Beyond Open Weights With A Fully Open IMO-Medalist LLM to Study Emergent Math Reasoning</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>基于 Olmo-3.1-32B-Think 的<b>全开放</b> 32B 模型（权重、训练数据、代码、中间 checkpoint 全开源），在 IMO26 六题得 <b>21/42</b>（铜牌线 16/42）、专家复核 IMO25 得 <b>28/42</b>（银牌）；方法为 SFT + 多智能体 on-policy 全词表蒸馏 + 证明搜索（生成/验证/精炼/选择），且在 IMO26 开考<b>前</b>固定权重以排除赛后题目污染。</td></tr>
+    <tr><th>作者/机构</th><td>Yi-Chia Chen · Kha Vu Chan · Manh Nguyen et al（机构未逐字核；120 页报告）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-10（v1）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.AI</code> · <span class="tag sci">科普</span> · LLM / 开放权重 / 数学推理</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.17241v1">arxiv.org/abs/2612.17241</a></td></tr>
+    <tr><th>推荐理由</th><td>服务 <b>pretrain / posttrain / data / harness</b>：① 罕见地连训练数据 + 中间 ckpt 全开放，可作为「数学能力如何涌现」的可复现研究对象；② on-policy 全词表蒸馏 + 证明搜索的配方可对照我们的 SFT/RL 路线；③ 「赛前固定权重 + 专家人工判分」是评测防污染的范本。⚠️ 作者自报、未复现。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>3. MM-SkillBench &amp; MM-SkillRouter: Benchmarking and Routing Multimodal Skills for Agents</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>多模态技能检索基准：<b>34,421</b> 条训练技能 + <b>500</b> 条评测 query（13 类），每个技能配「视觉技能卡 + 文本摘要/schema」（意图/输入输出/约束/执行流/视觉语义）；提出 <b>MM-SkillRouter</b>（先多模态检索候选、再精排），实验显示多模态技能表示比纯文本提供更强检索信号。</td></tr>
+    <tr><th>作者/机构</th><td>Siqi Wan · Jingwen Chen · Yehao Li et al（机构未逐字核；项目页 HiDream-ai/MM-SkillRouter）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-10（v1）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.CV</code> · <span class="tag">借鉴</span> · 多模态 / agent 技能路由 / benchmark</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.17174v1">arxiv.org/abs/2612.17174</a></td></tr>
+    <tr><th>推荐理由</th><td>服务 <b>harness / vision / designflow</b>：① 我们 harness 若要「按任务挑工具/技能」，本文的「视觉技能卡 + 多模态检索」是可借鉴的接口设计；② 500 query / 13 类规模可作技能路由评测参照口径；③ 与 WaveView「看图才能做对」的立场一致——纯文本技能卡会丢视觉信号。⚠️ 作者自报、未复现。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>4. EvoHint: Evolving Agent Harnesses through a Learnable Hint Generator</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>联合训练 agent 与「反思提示（hint）生成器」：生成器以 agent 自身本轮尝试为条件、用后续 hint 条件下尝试的结果奖励优化，并维护「有效提示记忆」做检索适配；在 Search-QA/WebShop 两个 agentic 任务 + 6 个数学推理基准上，较 RLSD 基线最多 <b>+5.6pp</b>（agentic 准确率）/ <b>+3.1pp</b>（数学平均）。</td></tr>
+    <tr><th>作者/机构</th><td>Ziyan Jiang · Yang Li · Zeyu Leo Liu et al（机构未逐字核）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-09（v1）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.AI</code> · <span class="tag">借鉴</span> · agent harness / 自改进 / hint</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.15347v1">arxiv.org/abs/2612.15347</a></td></tr>
+    <tr><th>推荐理由</th><td>直接服务 <b>harness / posttrain / zhulong</b>：① 「让 hint 随策略演化自适应」比固定 prompt 更接近我们改 harness 的真实痛点；② 「hint 生成器 + 记忆 + 同任务 rollout 反馈」是可落地的自改进循环，且只改提示不改判分；③ 提醒：hint 增益需按任务难度分层报，别只看均值。⚠️ 作者自报、未复现。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>5. From Contrastive Embeddings to Generative Manifolds: Vocabulary-Free Output Heads for Small Language Models</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>小模型常把 <b>50–94%</b> 参数花在词表 embedding/unembedding（V×d）。IsoLM 用冻结对比编码器的语义流形替代自由词表查找（float32 ZCA 白化 + L2 球面归一 + 可学温度 + 轻量残差 adapter + embedding 条件 bias），<b>4.77M</b> 参数在 TinyStories 上 PPL 5.53（vs 4.6× 大的 Scratch 5.60）、稀有词 PPL 改善约 <b>1495×</b>；WikiText-103 上参数少 16.9× 而 top-1 更高。</td></tr>
+    <tr><th>作者/机构</th><td>Nihal Gazi（单作者；代码 <code>github.com/nihal-gazi/IsoLM</code>，checkpoint <code>huggingface.co/NihalGazi</code>）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-10（v1）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.CL</code> · <span class="tag">借鉴</span> · SLM / 参数效率 / 词表</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.17062v1">arxiv.org/abs/2612.17062</a></td></tr>
+    <tr><th>推荐理由</th><td>服务 <b>pretrain / SLM / data</b>：① 小模型/端侧下「词表 embedding 占大头」是可验证的结构性低效，本文给出「冻结语义流形替代词表头」的具体做法与数字；② 稀有词 PPL 大幅改善对长尾/术语（含 EDA 术语）值得关注；③ 提醒：单一作者、小规模（TinyStories/WikiText），外推需先复现。⚠️ 作者自报、未复现。</td></tr>
+  </table>
+</div>
+
+<details class="news-ready">
+<summary>📰 news_ready · 可发头条（1 条）</summary>
+<ul>
+  <li><b>大众标题</b>：全开源的 32B 模型考出 IMO 铜牌——训练数据、代码、中间权重的全部公开</li>
+  <li><b>一句话事实</b>：研究者开源 32B 模型（权重 + 训练数据 + 代码 + 中间 checkpoint），在 IMO 2026 六题得 21/42（铜牌线 16/42），专家复核 IMO 2025 得 28/42（银牌）。</li>
+  <li><b>可用数字</b>：21/42 IMO26（铜牌线 16/42）→ arXiv 2612.17241 摘要；28/42 IMO25（银牌，专家复核）→ 摘要；32B 参数 → 摘要。<i>（均为论文作者自报，未复现）</i></li>
+  <li><b>配图</b>：论文含 9 幅图（120 页报告），可用训练/证明搜索流程示意图；<b>具体 Figure 号与 PDF 页码待核</b>（本轮未逐页下载 PDF）。</li>
+  <li><b>一手信源</b>：FM-Pochi 团队（机构以论文为准）+ arXiv <a href="https://arxiv.org/abs/2612.17241v1">2612.17241</a></li>
+  <li><b>话题点</b>：「开源到什么程度才叫可复现」——连训练数据与中间 checkpoint 都放出来。</li>
+  <li><b>不适合发的理由</b>：IMO 铜/银牌门槛偏专业，需向大众解释；数字均为作者自报、未独立复现。</li>
+</ul>
+</details>
+
+<details class="voice-ready">
+<summary>🗣 voice_ready · 研究者言论（可发头条）</summary>
+<ul><li><b>本期无</b>：本轮未采集到可核验的顶级研究者 X 原文（须原文 + 链接，未核前不标）。</li></ul>
+</details>
+
+<h3 class="sec">B 轨 · 经典论文（r406 · +3 → 821）</h3>
+
+<div class="card">
+  <h2><span class="tag b">B</span> #819 Space/Time Trade-offs in Hash Coding with Allowable Errors（Bloom filter）</h2>
+  <table class="kv">
+    <tr><th>作者 / 年份</th><td>Burton H. Bloom（1 位）· <b>1970</b></td></tr>
+    <tr><th>出处</th><td>Communications of the ACM 13(7):422–426｜DOI <a href="https://doi.org/10.1145/362686.362692">10.1145/362686.362692</a></td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>8782</b> / Crossref 5788（查询日 2026-12-13）— ≥500</td></tr>
+    <tr><th>一句话贡献</th><td>m 位位数组 + k 个独立哈希表示集合，<b>允许假阳性、不允许假阴性</b>，O(k) 查询、空间远小于精确集合；给出 m/k/误报率 p 权衡，是内存受限集合成员判定与去重预筛的奠基工作。</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>data（主 · 语料/用例去重「可能重复」预筛、增量同步前筛）/ harness（次 · SEEN/评测集去重、seen-set 内存）/ zhulong（次 · Lite/Full 去重预筛）</b>。动作：去重前用 Bloom 预筛（命中后再精确复核），按 <code>m/n = −k/ln(1−p^{1/k})</code> 配参并报内存 m 与误报率 p 两口径。</td></tr>
+    <tr><th>核验</th><td>OpenAlex 200（8782）+ Crossref 200（5788；13(7):422–426）+ DOI；无 arXiv；PDF 因 ACM 付费墙未取（未逐字核原文）；条目级查重 0。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2><span class="tag b">B</span> #820 Skip Lists: A Probabilistic Alternative to Balanced Trees</h2>
+  <table class="kv">
+    <tr><th>作者 / 年份</th><td>William Pugh（1 位）· <b>1990</b></td></tr>
+    <tr><th>出处</th><td>Communications of the ACM 33(6):668–676｜DOI <a href="https://doi.org/10.1145/78973.78977">10.1145/78973.78977</a></td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>1400</b> / Crossref 788（查询日 2026-12-13）— ≥500</td></tr>
+    <tr><th>一句话贡献</th><td>在有序链表上叠加<b>随机提升的多层索引</b>，以概率平衡（而非严格再平衡）获得<b>期望 O(log n)</b> 查找/插入/删除；实现简单、易并发，是 Redis 有序集合、LevelDB/RocksDB MemTable 等索引结构。</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>data（主 · 内存有序索引/MemTable、范围查询与去重表）/ harness（次 · 结果按 key 有序聚合）/ zhulong（次 · 用例/结果索引）</b>。动作：需要「有序 + 并发写 + 范围扫描」的内存索引时可作平衡树替代，报期望复杂度与随机层参数 p；对照 LSM-tree（#698）理解「内存有序结构 + 批量落盘」。</td></tr>
+    <tr><th>核验</th><td>OpenAlex 200（1400）+ Crossref 200（788；33(6):668–676）+ DOI；无 arXiv；PDF 因 ACM 付费墙未取；条目级查重 0。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2><span class="tag b">B</span> #821 Brewer's Conjecture…（CAP 定理）</h2>
+  <table class="kv">
+    <tr><th>作者 / 年份</th><td>Seth Gilbert · Nancy Lynch（2 位）· <b>2002</b></td></tr>
+    <tr><th>出处</th><td>ACM SIGACT News 33(2):51–59｜DOI <a href="https://doi.org/10.1145/564585.564601">10.1145/564585.564601</a></td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>2552</b> / Crossref 1181（查询日 2026-12-13）— ≥500</td></tr>
+    <tr><th>一句话贡献</th><td>把 Brewer 的 CAP 猜想形式化证明：网络分区发生时，分布式系统<b>无法同时保证一致性（C）与可用性（A）</b>，至多三者取二；是分布式存储/服务 CP vs AP 取舍的理论锚点。</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>data（主 · 分布式数据/参数服务器、缓存与元数据 CP/AP 取舍）/ harness（次 · 分布式评测的可用性 vs 一致性口径）/ zhulong（次 · 多机调度一致性）</b>。动作：选分布式存储/KV 时显式声明 CAP 取舍，别把「最终一致」当强一致（对照 Dynamo #818 AP、Paxos #816 CP）；分区当 infra 变量（铁律 2），失败重跑须幂等。</td></tr>
+    <tr><th>核验</th><td>OpenAlex 200（2552）+ Crossref 200（1181；33(2):51–59）+ DOI；无 arXiv；PDF 因 ACM 付费墙未取；条目级查重 0。</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">对各线的可执行建议（6 线）</h3>
+<div class="card">
+<table class="lines">
+<tr><th>线</th><th>可执行建议（本轮 ≥2 条，其余显式「无」）</th></tr>
+<tr><td><b>pretrain</b></td><td>① 统计小模型 checkpoint 里 embedding/unembedding 参数占比：若 &gt;40%，可试 IsoLM（#5）式「冻结语义流形头」对照实验，<b>预注册</b>「验证 PPL + 稀有词 PPL」两指标；② 若做多轮 agent RL，先离线统计「共享前缀 token 占比」，再决定是否上 Tree-MSA（#1）式前缀共享树，报「单步时间 + 训练 token」。</td></tr>
+<tr><td><b>vision</b></td><td>① 在 WaveView harness 里给工具/技能加「视觉技能卡」（截图 + 视觉语义 + schema），做 A/B：纯文本技能卡 vs 多模态技能卡（MM-SkillBench #3 思路），预注册 top-k 命中；② 坚持「不降级题目形态」：视觉卡只补充检索信号，不把看图题改成读文本。</td></tr>
+<tr><td><b>harness</b></td><td>① 参考 EvoHint（#4）做「提示生成器 + 有效提示记忆」的最小实现（只改 prompt、不改判分），在 2 个 agentic 任务上报 +pp 并<b>按难度分层 + 配对检验</b>；② 对「技能/工具路由」引入视觉技能卡（#3），评测「按任务选技能」的命中率而非只报端到端 pass。</td></tr>
+<tr><td><b>data</b></td><td>① 语料/用例去重前加 Bloom filter（#819）预筛，报内存 m 与误报率 p 两口径，命中后再精确复核；② 小模型数据效率实验记录「稀有词占比 + 稀有词 PPL」，检验 IsoLM（#5）式词表压缩对长尾（含 EDA 术语）的影响。</td></tr>
+<tr><td><b>zhulong</b></td><td>① 在 lite-500 的长 agent 轨迹上统计「可复用前缀比例」，若高则评估前缀缓存模式（Tree-MSA #1 思想），报告区分「复用缓存 vs 冷启动」两口径；② 分布式评测/调度写明 CAP 取舍（#821）与分区假设，把分区失败记 infra（铁律 2），不入能力结论。</td></tr>
+<tr><td><b>designflow</b></td><td>① 给一个域的 3 个用例试写「视觉技能卡（意图/输入输出/约束/视觉语义）」（#3 思路），自检「不会看波形的 DE 能否纯文本做对」——能则说明被降级，改回；② 用例去重台账可引入 Bloom 预筛（#819），但最终仍以精确 ID 去重为准（防假阳性漏题）。</td></tr>
+</table>
+</div>
+
+<h3 class="sec">附录 · 检索式与命中数（可核验）</h3>
+<div class="card small">
+<p>窗口：<code>window_hours=120</code>（<code>weekend_batch</code>，含周末公告批次）；<code>sortBy=submittedDate&sortOrder=descending</code>；限速 ≥3s。共 15 条查询，全部 <code>HTTP 200</code> + <code>application/atom+xml</code>。本轮 kept <b>266</b> 条，已按 SEEN 去重后从 kept 中精选 5 篇入日报。</p>
+<table class="lines">
+<tr><th>查询</th><th>命中(kept)</th><th>查询</th><th>命中(kept)</th></tr>
+<tr><td>sweep-cs-5cats</td><td>37</td><td>mm-csmm</td><td>18</td></tr>
+<tr><td>llm-large-language-model</td><td>40</td><td>agent-harness-title</td><td>1</td></tr>
+<tr><td>llm-long-context</td><td>3</td><td>agent-swe-bench</td><td>1</td></tr>
+<tr><td>llm-scaling-law</td><td>4</td><td>agent-tool-use</td><td>13</td></tr>
+<tr><td>slm-small-language-model</td><td>7</td><td>agent-csma-multiagent</td><td>17</td></tr>
+<tr><td>slm-on-device</td><td>18</td><td>nb-retrieval-augmented</td><td>10</td></tr>
+<tr><td>mm-vision-language</td><td>37</td><td>nb-alignment</td><td>35</td></tr>
+<tr><td>mm-multimodal</td><td>25</td><td>—</td><td>—</td></tr>
+</table>
+<p>去重：主键 arXiv ID，已比对 <code>SEEN.md</code> / <code>papers.jsonl</code> / 近 7 天 <code>daily/</code>；本轮 dropped 记录含「already in SEEN」与「stale &gt;120h」两类。B 轨不占 A 轨 5 篇额度、不进 SEEN。</p>
+</div>
+
+<footer>
+<p>research 线 · 观察哨（personal-watch）｜ 本页自包含、零外链依赖（arXiv / DOI 链接除外）｜ 推荐 = 待读线索，非结论；数字均为作者自报、本线未复现。</p>
+<p>口径：A 轨「借鉴」看与 BaiZe/ZhuLong 在研工作相关性，「科普」看大众可否一句话接住；B 轨经典被引数 OpenAlex + Crossref 双源、标注查询日，禁止跨源比较。news_ready 1 条 / voice_ready 0 条。</p>
+</footer>
+</div>
+</body>
+</html>
