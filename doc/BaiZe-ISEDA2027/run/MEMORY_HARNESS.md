@@ -1,6 +1,7 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
+<!-- ✅ 2026-12-13 00:16 wake1766：例行巡检(无新令；方案A 令继续重复下发已再次核实 09:25 已落地无需重做)。done arm0/1/2/3/4/5=500/436/500/500/500/500（剩=arm1 64 全 django，合计 2936/3000，与 wake1765 无变化）。arm1(20 medium) 进程 3820843 ppid=1 存活，当前 run_single django-15375（etime≈12:41，同一进程仍在跑）+1 bun(3570718)。boost_arm1.log 末条 00:02:37 patch-produced(3035B wall=1419.4s)，adaptive clean ramp→20。429 无新增（proxy 960/1009/522/800/918/161 未变）。ERROR=0。CPU/内存：predict×1+run_single+bun+gw_proxy×6 低占用，无 harness 失控。下一步等 arm1(~64 django 尾串行) 收口→eval_doubao_6x500+gen_report_6way+archive_traces。WAITING:1（arm1 长跑异步）。 -->
 <!-- ✅ 2026-12-13 00:10 wake1765：例行巡检(无新令；方案A 令重复下发已核实 09:25 已落地无需重做)。done arm0/1/2/3/4/5=500/436/500/500/500/500（剩=arm1 64 全 django，合计 2936/3000，与 wake1764 无变化）。arm1(20 medium) 进程 3820843 ppid=1 存活，当前 run_single django-15375（etime≈06:42）+1 bun(1881553)。boost_arm1.log 末条 00:02:37 patch-produced(3035B wall=1419.4s)。429 无新增（proxy 960/1009/522/800/918/161 未变）。git fetch 后 HEAD=origin/main 无 behind。CPU/内存：predict×1(3820843)+run_single(3570542)+bun+gw_proxy×6 低占用，无 >50GB/>8000% 失控。ERROR=0。下一步等 arm1(~64 django 尾串行) 收口→eval_doubao_6x500+gen_report_6way+archive_traces_by_runtag（报告标「分段并发」+ quota-blocked + timeout-budget 列）。WAITING:1（arm1 长跑异步）。 -->
 <!-- 📦 wake1757~wake1764 例行巡检心跳原文（方案A 已落地复核，done arm1 433→436，django 尾串行缓慢无进展，无新令，无新增 429）→ daily-memories-harness/2026-12-12.md -->
 <!-- 📦 wake1748~wake1756 例行巡检心跳原文（方案A 已落地复核，done arm0/1 428→433，arm1 django 尾串行，无新令，无新增 429）→ daily-memories-harness/2026-12-12.md -->
@@ -59,7 +60,7 @@ WAITING: 1
 ```
 PHASE:        Phase 8 · 10臂→6臂 重启评测（run_tag=1211_doubao6x500 · 2026-12-11 用户令）
        已完成:       停 10×500 · 新增 6x500 脚本 · run_tag 加日期前缀 · canary 复验 PASS · 放 6×500 全量 · 12-10/12-11 已交付令归档 · 扩并发(方案A)arm1=20/arm0=14/arm5=3shard · arm5 收口 500/500 · arm4 补题完成(缺 django-15732 已收口 500/500) · arm0 收口 500/500
-                            当前动作:    wake1765 00:10: 例行巡检。方案A 已落地（09:25），任务书顶部令重复下发已再次核实无需重做。done arm0/1/2/3/4/5=500/436/500/500/500/500（剩 = arm1 64，合计 2936/3000，与 wake1764 无变化）。🔴 arm1 剩余 64 全 django，repo 锁串行 → 仅 1 run_single(django-15375)+1 bun 活跃，workers20 对 django 尾无效。boost_arm1.log 末条 00:02:37 patch-produced(3035B wall=1419.4s)。429 无新增（960/1009/522/800/918/161 未变）。git fetch 后 HEAD=origin/main 无 behind。ERROR=0。WAITING:1（arm1 长跑异步，django 尾串行 ETA 约 24-35h）。
+                            当前动作:    wake1766 00:16: 例行巡检。方案A 已落地（09:25），任务书顶部令继续重复下发已再次核实无需重做。done arm0/1/2/3/4/5=500/436/500/500/500/500（剩 = arm1 64 全 django，合计 2936/3000，与 wake1765 无变化）。arm1(20 medium) 进程 3820843 ppid=1 存活，当前 run_single django-15375（etime≈12:41）+1 bun。boost_arm1.log 末条 00:02:37 patch-produced(3035B wall=1419.4s)，adaptive clean ramp→20。429 无新增（960/1009/522/800/918/161 未变）。ERROR=0。WAITING:1（arm1 长跑异步，django 尾串行 ETA 约 24-35h）。
                             下一步:      等 arm1(~67 django 尾串行) 收口 → eval_doubao_6x500.sh + gen_report_6way + archive_traces_by_runtag.py 打包 trace。报告须标「分段并发」(arm0/1/5 后半段 14/20/3shard vs 前半段 8/8/1shard) + 用逐 ID 比对复核 6 臂 done 数 + 单列 arm0/arm1 的 429/quota-blocked 题 + timeout-budget 列(RUN369)。
              阻塞:         无
         ERROR_COUNT:  0
