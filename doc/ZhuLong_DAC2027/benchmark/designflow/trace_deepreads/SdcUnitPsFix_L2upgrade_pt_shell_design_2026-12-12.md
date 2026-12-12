@@ -37,6 +37,34 @@ pt_shell -x "puts OK; exit" 2>&1 | tail -5
 - **若 Au22 库在 .75 上找不到** ⇒ 回 forge 走「核验员指定资源不可达」路径（POST /fix 说明需核验员指路
   Au22 lib 路径），🚫 自行换其它 lib（核验员 explicit 要求 Au22）。
 
+### 0.1 Au22 lib 路径预定位（r2276 离线 contribution · 2026-12-13）
+
+`.75` 仍 infra-DOWN（infra×41，pyAether MCP ConnectionRefused + eda_flow→.75:8670 600s timeout，
+r2232–r2276 连续 41 轮）。本轮**离线**缩小 §0 最大不确定项（Au22 lib 路径）：
+
+从同仓 trace-anchored case `EDA-Eval-DesignFlow-FmRtl2rtlLogInterpret-001`
+（trace: `e0046913@hfeg0pkn003`, session `1794227785944_i555n`, mc=12，真实 DC/Formality/PT 流）
+提取到 **HL22/Au22 (CXMT 22nm) Synopsys .db 生产路径**（trace 原文 `Loading db file '...'`）：
+
+```
+/proj/lagat/V0_digital/HL22/hl_porting_pdk05/hl22_porting_pdk05_lvt_ss0p72vm40c_ccs.db
+/proj/lagat/V0_digital/HL22/hl_porting_pdk05/hl22_porting_pdk05_ulvt_ss0p72vm40c_ccs.db
+/proj/lagat/V0_digital/HL22/hl_porting_pdk05/hl22_porting_pdk05_lvt_ff0p88vm40c_ccs.db
+```
+
+- 角点 `ss0p72vm40c` = ssg_0p72v_m40c（SS / 0.72V / -40°C），与 `SynLintFlow-001` 的
+  "HL22 Au22 ulvt+lvt ssg_0p72v_m40c ccs" 描述一致 → **这就是核验员要的 Au22 lib**。
+- `/proj/lagat/` 是 CXMT 项目 NFS，.75 (hfhds201) 为内网机大概率挂载 → §0 探针首选路径。
+- 同 PDK 的 LEF 在 `/apps/imctf/extpdk/HL22/LAGAT/Digital/current`（来自 `PwrGlobals-001`，
+  Innovus 用；pt_shell 用 .db 不用 LEF）。
+
+**`.75` 恢复后 §0 探针缩为 2 行**（替代原 `find / -name '*.db' -path '*au22*'` 全盘扫）：
+```bash
+ls /proj/lagat/V0_digital/HL22/hl_porting_pdk05/hl22_porting_pdk05_*ss0p72vm40c_ccs.db
+which pt_shell || ls /apps/synopsys/pt/*/bin/pt_shell 2>/dev/null
+```
+任一不存在 ⇒ 走 forge 问核验员要路径（不自行换库）。**本节仅为路径预定位，未碰任何 case 文件。**
+
 ---
 
 ## 1. 极小 netlist 设计（judge-side 资源，候选不可见）
