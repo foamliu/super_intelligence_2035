@@ -1,8 +1,10 @@
-WAITING: 0 — **🟢 训练健康(iter=461001·loss avg20=1.493·grad-norm avg20=0.088·lr=0.001·loss-scale=1.0·0NaN·0Skip·step~7.8-8.0s·16GPU全活)·**460k L1 ✅COMPLETE Avg=60.0%(↑新高!)·**460k L2 RUNNING(GSM8K✅7.0%·MATH RUNNING·4tasks后)·ckpt=460000(✅08:04)·next=462k(ETA~13:00)·next eval=470k·报告已刷新(含460k L1+参照线·10:07)·ETA~2027-01-03**
+WAITING: 0 — **🟢 训练健康(iter~461053·loss=1.562·grad-norm=0.114·lr=0.001·loss-scale=1.0·0NaN·0Skip·step~7.8-8.1s·16GPU全活)·**460k L1 ✅COMPLETE Avg=60.0%(↑新高!)·**460k L2 RUNNING(GSM8K✅7.0%·MATH 15/100 RUNNING·4tasks后·ETA~14:00)·ckpt=460000(✅08:04)·next=462k(ETA~12:30)·next eval=470k·L1 autoqueue自动刷新报告(含460k L1+参照线)·ETA~2027-01-03**
 
 > MiniCPM5-2B 参照 L1 Avg=66.12% / L2 Avg=58.50%（llama.cpp, limit=100）
 
-> 📋 **心跳（10:15·12-12）· ✅ 训练健康·iter=461001/700k(TB step=461001·lm loss=1.463792·avg20=1.493296·grad-norm=0.091817·avg20=0.088340·lr=0.001·loss-scale=1.0·10000采样点·0NaN·0Skip)·.12 8×89-100%/75GB(16GPU全活)·**460k L1 ✅COMPLETE**: Avg=60.0%(↑新高!) · L2 autoqueue(PID2611414 alive·460k GSM8K✅7.0%·MATH RUNNING 1/100·后续4tasks)·L1 autoqueue(PID3110126 alive·done 460k·sleeping→470k)·报告已刷新(含460k L1+MiniCPM5-2B参照线·10:07)·next ckpt=462000(ETA~13:00·~999步×8s)·next eval=470k·eval未拖训练·**下轮**:监控训练→等460k L2完成(~2-3h)→手动刷新报告(L2 autoqueue不自带report refresh)
+> 📋 **心跳（10:22·12-12）· ✅ 训练健康·iter~461053/700k(TB step=461053·lm loss=1.562·grad-norm=0.114·lr=0.001·loss-scale=1.0·step~7.8-8.1s·0NaN·0Skip)·.12 8×92-100%/75GB(16GPU全活)·**460k L1 ✅COMPLETE**: Avg=60.0%(↑新高!) · L2 autoqueue(PID2611414 alive·460k GSM8K✅7.0%·MATH 15/100 RUNNING·ETA~14:00全6集完)·L1 autoqueue(PID3110126 alive·done 460k·自动刷新报告·sleeping→470k)·报告已刷新(含460k L1+MiniCPM5-2B参照线)·next ckpt=462000(ETA~12:30)·next eval=470k·eval未拖训练·**下轮**:监控训练→等460k L2完成(~14:00)→报告自动含460k L2
+
+> 📦 10:15 心跳已归档（iter~461001·460k L1 Avg=60.0%·460k L2 GSM8K✅7.0% MATH RUNNING）
 
 > 📦 09:00~10:10 12-12 心跳已归档（iter 460316→460900·step~8s·0NaN·460k L1 完成 Avg=60.0%·L2 GSM8K 进行中·eval未拖训练）
 
@@ -83,4 +85,4 @@ WAITING: 0 — **🟢 训练健康(iter=461001·loss avg20=1.493·grad-norm avg2
 
 **当前数据口径**: TSV=`configs/blend_s2_preblend.tsv`(9src) · cursor=`cursor_offsets_350k_120shard.json` · 9src/120shard/web40/code40/math20
 
-**下一步**: 监控训练→等460k L2 eval完成(~2-3h)→手动刷新报告(L2 autoqueue不自带report refresh)→next ckpt=462000(~13:00) · 当前10:15
+**下一步**: 监控训练→等460k L2 eval完成(~14:00)→L1 autoqueue自动刷新报告(含460k L2)→next ckpt=462000(~12:30) · 当前10:22
