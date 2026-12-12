@@ -1,13 +1,13 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
-<!-- HEALTH: 2026-12-12 08:35: wake1613 空闲巡检(无新令，6×500 predict 运行中)。done arm0-5=379/305/501/501/500/477(2663/3000)，全 .json、0 .error、status:error=0、429=0。arm2/3/4 已收口(501/501/500)。剩余 arm0=379(+4)/arm1=305(+2 最慢)/arm5=477(qiming，仍在推进，最新 08:22 sympy-20428)。predict×3 存活(arm0 113812/arm1 280506/arm5 145970 qiming，全 ppid=1)+run_single worker(sympy-21596 medium 在途<1800s)+bun cli 子进程(arm0 django-13820/arm1 django-12273/qiming sympy-16764)。CPU≤0.1% RSS≤47MB 远离阈值(高 RSS 系 pretrain torchrun)。无旧 doubao10x500 孤儿。inbox 最新 RUN_ID 366=posttrain(.17)沙盒链路探测(非 harness 线，outbox 已 DONE 366)。无待办。WAITING:1。 -->
+<!-- HEALTH: 2026-12-12 08:39: wake1614 空闲巡检(无新令，6×500 predict 运行中)。done arm0-5=380/305/501/501/500/480(2667/3000)，全 .json、0 .error、status:error=0、429=0。arm2/3/4 已收口(501/501/500)。剩余 arm0=380(+1)/arm1=305(+0 停滞 2 轮，medium 最慢)/arm5=480(qiming +3)。predict×3 存活(arm0 113812/arm1 280506/arm5 145970 qiming，全 ppid=1)+run_single worker(arm0 219629 / arm1 125828+155791)。CPU≤1% RSS≤47MB 远离阈值(高 RSS 系 pretrain torchrun)。无旧 doubao10x500 孤儿。inbox 最新 RUN_ID 366=posttrain(.17)沙盒链路探测(非 harness 线，outbox 已 DONE 366)。无待办。WAITING:1。 -->
 <!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 修复前 policy 引擎未加载(轴1)、arm8 误带 policy(轴2)。run3/run1/run2 policy 结论作废已加 INVALID 水印。RCA: reports/report_harness_policy_config_rca_zh.html（B1-B5 VERIFIED；B6 追溯式 PARTIAL） -->
 ```
 PHASE:        Phase 8 · 10臂→6臂 重启评测（run_tag=1211_doubao6x500 · 2026-12-11 用户令）
     已完成:       停 10×500 · 新增 6x500 脚本 · run_tag 加日期前缀 · canary 复验 PASS · 放 6×500 全量 · 12-10/12-11 已交付令归档
-        当前动作:    wake1613 08:35: 空闲巡检(无新令) predict 健康 done=2663/3000 全 .json/0 .error/0 status:error/0 429，arm2/3/4 已收口(501/501/500)，剩 arm0/1/5 运行中(arm0=379/arm1=305/arm5=477)。
-                   下一步:      巡检 predict 进度；全臂收口后 eval_doubao_6x500.sh + gen_report_6way + archive_traces_by_runtag.py 打包 trace。
+        当前动作:    wake1614 08:39: 空闲巡检(无新令) predict 健康 done=2667/3000 全 .json/0 .error/0 status:error/0 429，arm2/3/4 已收口(501/501/500)，剩 arm0/1/5 运行中(arm0=380/arm1=305/arm5=480)。
+                    下一步:      巡检 predict 进度；全臂收口后 eval_doubao_6x500.sh + gen_report_6way + archive_traces_by_runtag.py 打包 trace。
              阻塞:         无
         ERROR_COUNT:  0
 ```
@@ -46,6 +46,13 @@ PHASE:        Phase 8 · 10臂→6臂 重启评测（run_tag=1211_doubao6x500 ·
 - 报告：`reports/report_harness_trace_verify_6arm_zh.html`（四问：怎么核/是否扎实/结果/严谨性自评与盲区）。机器证据 `/tmp/opencode/trace_verify_6arm_result.json`。
 
 > 📦 wake1606~wake1611 / wake1596~wake1598 心跳原文（9 条空闲巡检，无新令，6×500 predict 运行中）→ ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-12 wake1606~1611 / wake1596~1598」节
+
+## wake1614 08:39 · 空闲巡检（无新令，6×500 predict 运行中）
+
+- 只读复核：inbox 最新 RUN_ID 366（posttrain 线沙盒链路探测，非 harness，outbox 已 `DONE 366`）。无新 harness 令。git fetch 后 HEAD==origin/main（本线无待提交）。
+- **6×500 predict（1211_doubao6x500）健康**：arm0-5 = **380/305/501/501/500/480**（合计 **2667/3000**）。全 `.json`、0 `.error`、`status:error`=0、429=0。arm2/3=501、arm4=500 已收口。剩余 arm0=380(+1)、arm1=305(+0 停滞 2 轮，medium+spawn_agent 最慢，特性非 bug)、arm5=480(qiming +3)。
+- predict×3 存活（arm0 113812 / arm1 280506 / arm5 145970 qiming，全 ppid=1）+ run_single worker 在途（arm0 219629 / arm1 125828+155791）。CPU≤1% RSS≤47MB 远离阈值（高 RSS 系 pretrain torchrun，🚫 非本线不碰）。无旧 doubao10x500 孤儿。
+- 无待办。WAITING:1（predict 运行中）。
 
 ## wake1613 08:35 · 空闲巡检（无新令，6×500 predict 运行中）
 
