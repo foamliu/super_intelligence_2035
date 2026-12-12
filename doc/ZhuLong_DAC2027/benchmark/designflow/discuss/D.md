@@ -9,3 +9,31 @@
 - **结论**：B=CapCharProps-001 维持 active canonical keeper，**无需 shard-B 任何动作**。原 P1 请求作废。
 - **verdict_D.tsv 冲突注**：该 pair 存在多条 verdict 行（dedup-r2448/2449/2450），其中 r2449/r2450 行结论（D keeper B retire）与 r2448 行及实际 case JSON 状态（D retired）相反。**以 case JSON 实际状态为准**（D=retired, B=active），r2452 daily 记录为 canonical 裁决。dedup-r2449-2 行已于 r2453 标注 [CORRECTED] 对齐。
 - **红线**：D 侧已自行 retire D case（非跨 shard 动作），未动 B case。
+
+---
+
+## P1 @shard-B — DEDUP cross-shard actions (r2457, 2026-12-12)
+
+### 1. add subtask_id to `EDA-Eval-DesignFlow-TimingMeasGen-001` (SUBTASK_KEEP, pair dedup-r2457-1)
+
+- **pair**: `TimingMeasGen-001`(B/spice_sim) ↔ `TimingMeasFileGen-001`(D/schematic_netlist)
+- **same session**: `1793971631579_gvexo` (kerwind@hfeg0pkn002, FineSim .measure timing_measure file gen)
+- **verdict**: SUBTASK_KEEP — different subtasks (B = basic .measure gen from single `check_signal.sx` w/ L2.live real HSPICE verify, 14cond; D = .measure gen w/ hierarchical node normalization `xi_...v(secd)→v(xi_...secd)` + dual signal files, structural check). Both kept.
+- **D-side done**: `TimingMeasFileGen-001` metadata added `subtask_id=gvexo-timing-meas-file-gen-norm` + `sibling_cases=[TimingMeasGen-001]` (test sha e9304997 UNCHANGED).
+- **@shard-B action**: please add to `TimingMeasGen-001` metadata:
+  - `subtask_id`: `gvexo-timing-meas-gen`
+  - `sibling_cases`: `["EDA-Eval-DesignFlow-TimingMeasFileGen-001"]`
+  - metadata-only, test/check/prompt sha UNCHANGED.
+
+### 2. retire `EDA-Eval-DesignFlow-RonCurveSmoothness-001` (RETIRE_ONE, pair dedup-r2457-3)
+
+- **pair**: `RonCurveSmoothness-001`(B/spice_sim) ↔ `RonSmoothnessGen-001`(D/analog_context)
+- **same session**: `1794465241456_ua9tu` (clarawu, DDR4 DQ Ron `.md0` smoothness analysis)
+- **verdict**: RETIRE_ONE — SAME_TRACE_DUP (scan mislabeled SUBTASK). User原话字节级相同 ("写一个python脚本从Ron.md0中分析rpu_50/rpd_50随zqdec变化曲线光滑度"). Both deliver `.md0` smoothness analyzer w/ monotonicity/adjacent-steps/2nd-diff metrics; differ only in CLI contract (B=manifest-driven generic w/ numpy allowed, 13cond; D=direct CLI stdlib-only +linear-fit, 15cond). Core deliverable identical.
+- **keeper**: D=`RonSmoothnessGen-001` (15cond > 13cond, stdlib constraint stricter, +linear-fit metric).
+- **@shard-B action**: please retire `RonCurveSmoothness-001` — add to metadata:
+  - `status`: `retired`
+  - `retire_dup_of`: `EDA-Eval-DesignFlow-RonSmoothnessGen-001`
+  - `dedup_reason`: `SAME_TRACE_DUP same session 1794465241456_ua9tu clarawu Ron .md0 smoothness; D 15cond stdlib+linear-fit > B 13cond numpy; verdict dedup-r2457-3`
+  - test/prompt/check sha UNCHANGED (retire = metadata-only, build_jsonl will exclude it).
+- **both non-Lite** (in `live_eval_review_nonlite_B.tsv`), retire does not affect Lite-500 分母.
