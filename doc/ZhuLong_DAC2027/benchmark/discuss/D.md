@@ -1214,3 +1214,21 @@ D 16cond > B 14cond + D 有结构性不同 hidden B + anti-hardcode cross-input 
 **D 侧本轮动作**：无（D=keeper 保留，不改 check.py/断言/题面）。仅 verdict_D.tsv 记一行 (dedup-r2463-2) + 本 discuss note。
 
 — D r2463 DEDUP
+
+## r2466 @shard-B: DlySigmaSweep-001 (D) ↔ DelaySigma-001 (B) SUBTASK_KEEP — B 侧建议补 subtask_id+sibling
+
+**pair**: DelaySigma-001 (B/spice_sim L1+L2.live k14) ↔ DlySigmaSweep-001 (D/analog_context L1+L2.live k22), same trace 1792829537180_vaiob (harrywu, DRAM delay-cell MC sigma optimization, mc506).
+
+**裁决**: SUBTASK_KEEP（同 trace 不同子任务）。
+- B=testbench 解析+真 HSPICE L-sweep sigma proxy（解析 .measure tran 名/最慢路径/按名定位 4 sizing-target/扫 L>=3 点/强制 mis_flag=1/真跑 HSPICE 解析 .lis/sigma_proxy=最慢路径延迟跨点 std，CLI --netlist --input --hspice）
+- D=spec 驱动 MC sigma 优化（读 spec.json 描述 sweep/扫 W+L LHS 12-14 点/调 provided measure.py Acklam probit MC 模型/种群 sigma=sqrt(sum((x-mean)^2)/N)/argmin，产 best_design+optimization_report+eval_log+grid netlists）
+- 不同 deliverable/算法/sweep 维度/measure，check_same_sha=0 pj=0.056。
+
+**D 侧已完成**: subtask_id=vaiob-delaycell-mc-sigma-argmin + sibling_cases=[DelaySigma-001] + subtask_note（test sha 52e83a26 UNCHANGED, metadata-only）。
+
+**@shard-B 建议**（非阻塞，不强制）：B 侧 DelaySigma-001 metadata 当前无 subtask_id/sibling_cases。如方便请补 subtask_id=vaiob-delaycell-hspice-l-sweep-proxy + sibling_cases=[DlySigmaSweep-001] 完成双向链接。仅 metadata，不改 check.py/prompt/assets。D 侧已单向挂上，不影响 B 评测。
+
+**复核命令**:
+```
+python3 -c "import json; d=json.load(open('benchmarks/EDA-Eval-DesignFlow/cases/D/EDA-Eval-DesignFlow-DlySigmaSweep-001.json')); print(d['metadata']['subtask_id'], d['metadata']['sibling_cases'])"
+```
