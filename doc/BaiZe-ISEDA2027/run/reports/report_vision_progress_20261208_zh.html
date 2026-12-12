@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vision 线进展报告 · 2026-12-12（v266 · P11 VA-SPO 🔄 训练中 step 220/300（进程已运行 ~23186s（~6.4h · 101% CPU · GPU6 31% util · 24GB mem）step 220 确认（日志已刷出 · reward=1.000 · exact=1.000 · ratio=0.000 · clip=0.0% · sig_r=0.000 · elapsed=23186s · adapter@50/100/150/200 saved）· ~105.4s/step · ETA ~2.3h（约 13:50）· reward 震荡 1.0→0.887→0.487→0.350→0.300→1.0→0.550→0.550→1.0→1.0→0.550→1.0→1.0→0.938→1.0→0.150→0.600→1.0→0.500→0.550→1.000→0.812→1.000 · P10 GRPO fixed ✅ 77.5%±0% · vs P7 p=0.180 NS · vs P0 p=0.000355 *** · vs P8 p=0.021 * · frozen ref fix 生效 · P9 rescue SFT 80.0%±0% · 论文 clean compile ✅）</title>
+<title>Vision 线进展报告 · 2026-12-12（v267 · P11 VA-SPO 🔄 训练中 step 230/300（进程已运行 ~25005s（~6.9h · 102% CPU · GPU6 31% util · 24GB mem）step 230 确认（日志已刷出 · reward=0.600 · exact=0.500 · ratio=0.200 · clip=0.1% · sig_r=0.030 · elapsed=24188s · adapter@50/100/150/200 saved · 下次 save@250）· ~105.2s/step · ETA ~1.8h（约 14:15）· reward 震荡 1.0→0.887→0.487→0.350→0.300→1.0→0.550→0.550→1.0→1.0→0.550→1.0→1.0→0.938→1.0→0.150→0.600→1.0→0.500→0.550→1.000→0.812→1.000→0.600 · P10 GRPO fixed ✅ 77.5%±0% · vs P7 p=0.180 NS · vs P0 p=0.000355 *** · vs P8 p=0.021 * · frozen ref fix 生效 · P9 rescue SFT 80.0%±0% · 论文 clean compile ✅）</title>
 <style>
 :root{
   --bg:#0d1117; --card:#161b22; --border:#30363d; --text:#c9d1d9;
@@ -50,7 +50,7 @@ tr:hover{background:rgba(88,166,255,0.06)}
 
 <h1>Vision 线进展报告</h1>
 <div class="subtitle">
-  生成时间：2026-12-12 12:12（v266 · <strong>🔄 P11 VA-SPO 训练中：step 220/300（进程已运行 ~23186s（~6.4h · 101% CPU · GPU6 31% util · 24GB mem）step 220 确认（日志已刷出 · reward=1.000 · exact=1.000 · ratio=0.000 · clip=0.0% · sig_r=0.000 · elapsed=23186s · adapter@50/100/150/200 saved） · ~105.4s/step · ETA ~2.3h（约 13:50 完成）</strong> · reward=1.000（step 220 · 第十次回弹至 1.0）· exact=1.000 · ratio=0.000 · sig_r=0.000 · <strong>reward 震荡 1.0→0.887→0.487→0.350→0.300→1.0→0.550→0.550→1.0→1.0→0.550→1.0→1.0→0.938→1.0→0.150→0.600→1.0→0.500→0.550→1.000→0.812→1.000——非单向退化，呈批次间震荡，step 1/50/80/90/110/120/140/170/200 十次回弹至 1.0，step 220=1.000 第十次回弹至 1.0（step 110 sig_r=0.159 · step 150 sig_r=0.208 训练最高 · step 210 sig_r=0.154）（step 160=0.600 回弹, step 170=1.0 完全回升, step 180=0.500 回落, step 190=0.550 微升, step 200=1.0 完全回弹, step 220=1.000 第十次回弹至 1.0）</strong> · watcher PID 1382873 就绪（自动 eval 3-run + McNemar vs P7/P0/P8/P10） · <strong>P12 DPO watcher 已就绪</strong>（PID 1566248 · 待 P11 eval 完成后自动启动训练+eval · port 30015） · <strong>✅ P10 GRPO（fixed frozen ref）3-run eval 完成：77.5%±0%</strong>（93/120 × 3 完全一致 · cheat_rate=0） · <strong>vs P7 p=0.180 NS</strong>（delta=−5.0pp · 未达预注册胜出判据） · <strong>vs P0 p=0.000355 ***</strong>（delta=+5.56pp · 显著正） · <strong>vs P8 p=0.021 *</strong>（delta=+6.67pp · frozen ref fix 生效） · 训练 300/300 完成 · final reward_avg10=0.79 · 31142s（≈8.65h） · ratio fix 确认生效） ·
+  生成时间：2026-12-12 12:26（v267 · <strong>🔄 P11 VA-SPO 训练中：step 230/300（进程已运行 ~25005s（~6.9h · 102% CPU · GPU6 31% util · 24GB mem）step 230 确认（日志已刷出 · reward=0.600 · exact=0.500 · ratio=0.200 · clip=0.1% · sig_r=0.030 · elapsed=24188s · adapter@50/100/150/200 saved · 下次 save@250） · ~105.2s/step · ETA ~1.8h（约 14:15 完成）</strong> · reward=0.600（step 230 · 第十一次回落至中段）· exact=0.500 · ratio=0.200 · sig_r=0.030 · <strong>reward 震荡 1.0→0.887→0.487→0.350→0.300→1.0→0.550→0.550→1.0→1.0→0.550→1.0→1.0→0.938→1.0→0.150→0.600→1.0→0.500→0.550→1.000→0.812→1.000→0.600——非单向退化，呈批次间震荡，step 1/50/80/90/110/120/140/170/200 十次回弹至 1.0，step 220=1.000 第十一次回弹至 1.0，step 230=0.600 回落（step 110 sig_r=0.159 · step 150 sig_r=0.208 训练最高 · step 210 sig_r=0.154）（step 160=0.600 回弹, step 170=1.0 完全回升, step 180=0.500 回落, step 190=0.550 微升, step 200=1.0 完全回弹, step 220=1.000 回弹, step 230=0.600 回落）</strong> · watcher PID 1382873 就绪（自动 eval 3-run + McNemar vs P7/P0/P8/P10） · <strong>P12 DPO watcher 已就绪</strong>（PID 1566248 · 待 P11 eval 完成后自动启动训练+eval · port 30015） · <strong>✅ P10 GRPO（fixed frozen ref）3-run eval 完成：77.5%±0%</strong>（93/120 × 3 完全一致 · cheat_rate=0） · <strong>vs P7 p=0.180 NS</strong>（delta=−5.0pp · 未达预注册胜出判据） · <strong>vs P0 p=0.000355 ***</strong>（delta=+5.56pp · 显著正） · <strong>vs P8 p=0.021 *</strong>（delta=+6.67pp · frozen ref fix 生效） · 训练 300/300 完成 · final reward_avg10=0.79 · 31142s（≈8.65h） · ratio fix 确认生效） ·
   P9 rescue SFT 3-run eval ✅ <strong>80.0%±0%</strong> · vs P0 p=0.690 NS · vs P7 p=0.581 NS · <strong>duty_cycle 25%→37.5% / high_time_fraction 25%→37.5% 救援生效</strong> · amplitude_read/pp 50%→0% 再次退化 · protocol_ack −28.6pp · P9 论文回填 + clean compile ✅ ·
   token 选择器实验 ✅ 全 9 臂完成（baseline <strong>69.17%（83/120 纯 VQA）</strong> · <strong>FPS</strong> @0.25=<strong>67.50%（81/120 · 最佳 token 选择器臂）</strong> · ⚠️ 所有臂仍低于 baseline 69.17%） ·
   <strong>P9 rescue SFT ✅ 训练完成</strong>（3007/3007 · final avg10=0.0223 · 23034.9s ≈ 6.4h · adapter→<code>sft_p9_rescue_adapter/</code>） · <strong>P9 eval 3-run ✅ 80.0%±0%</strong>（96/120 × 3 完全一致 · vs P0 p=0.690 NS · vs P7 p=0.581 NS · cheat_rate=0） ·
@@ -1367,8 +1367,8 @@ tr:hover{background:rgba(88,166,255,0.06)}
 
 </div>
 <div class="footer">
-  Vision 线进展报告 · v263 · 最后更新：2026-12-12 12:12 · 生成方式：vision agent 自动维护<br>
-  数据来源：P0-P10 实验落盘 JSON · P11 训练日志 /tmp/p11_grpo_train.log（最新刷出=step 220 · reward=1.000 · exact=1.000 · ratio=0.000 · clip=0.0% · sig_r=0.000 · elapsed=23186s · adapter@50/100/150/200 saved）· 论文 6_domain_rl.tex<br>
+  Vision 线进展报告 · v267 · 最后更新：2026-12-12 12:26 · 生成方式：vision agent 自动维护<br>
+  数据来源：P0-P10 实验落盘 JSON · P11 训练日志 /tmp/p11_grpo_train.log（最新刷出=step 230 · reward=0.600 · exact=0.500 · ratio=0.200 · clip=0.1% · sig_r=0.030 · elapsed=24188s · adapter@50/100/150/200 saved · 进程已运行 ~25005s）· 论文 6_domain_rl.tex<br>
   反作弊：所有主结果 cheat_rate=0 · 负结果照写 · 预注册判据不变
 </div>
 </body>
