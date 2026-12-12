@@ -952,7 +952,7 @@ jl461	ericwang	hfeg0plg53	69	cross_domain	parked		2026-11-29 22:52	r1717 fullsca
 1792650210446_bhzmr.messages.json	wellesc	hfeg0pkn004	385	eda_other	case	EDA-Eval-DesignFlow-XrunStubGen-001	2026-11-30 03:22	
 1795585301757_auz76	wellesc	hfeg0pkn004	355	eda_other	case	EDA-Eval-DesignFlow-ConvertRunScript-001	2026-11-30 03:45	
 1792662300598_f9pgi	wellesc	hfeg0plg17	297	eda_other	case	EDA-Eval-DesignFlow-RailCollapseCheck-001	2026-11-30 04:14	
-1794191683120_k3za8	wellesc	hfeg0pkn004	137	eda_other	deepread		2026-11-30 04:37	r1735 deepread DONE: handover_stats sub-task (wellesc v2.2copy seam). DEBT:1 next round synthesize. see trace_deepreads/k3za8_handover_stats_gen.md
+1794191683120_k3za8	wellesc	hfeg0pkn004	137	eda_other	case	EDA-Eval-DesignFlow-HandoverStatsGen-001	2026-12-12 20:14	r1735 deepread DONE: handover_stats sub-task (wellesc v2.2copy seam). DEBT:1 next round synthesize. see trace_deepreads/k3za8_handover_stats_gen.md
 k3za8					case	EDA-Eval-DesignFlow-HandoverStatsGen-001	2026-11-30 04:51	
 1795687510821_wc81h	e0046913	hfeg0plg90	85	pnr_signoff	case	EDA-Eval-DesignFlow-PtReadSdcErrorParse-001	2026-11-30 05:22	
 1795403080669_xv3m3.messages.json	wellesc	hfeg0plg17	375	eda_other	case	EDA-Eval-DesignFlow-DlyCellMaxDelay-001	2026-11-30 05:47	
