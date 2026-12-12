@@ -1,5 +1,83 @@
 # ZHULONG_TASK.md — ZhuLong（DAC2027）EDA 消融评测 · 合并任务书
 
+> ## 🔴🔴 用户令（2026-12-12 · **最高优先 · 立即执行一次**）— **扫描 .75 服务器 8650–8670 共 21 个端口**
+
+> **用户原话**：「安排 zhulong 扫描一下 .75 服务器 8650-8670 这21个端口」。
+> **背景**：`10.129.32.75` 已判「整机宕」**26 次复检**（wake#2602~2627，自 12-11 17:29 起 ~21.5h）。但此前**只探过 `8670` 和 `:22` 两个端口** —— 若服务只是**端口漂移**（而非整机宕），只测这两点会误判为「整机宕」。
+> **目的**：一次扫完 `8650–8670` 全 21 个端口，**判定是「端口漂移」还是「真整机宕」**，避免继续盲等。
+
+#### 一、执行（只读扫描，不重启任何服务）
+
+```bash
+set -u
+H=.75_scan_8650_8670_$(date +%Y%m%d_%H%M%S)
+mkdir -p "$H"
+IP=10.129.32.75
+echo "[0] host=$(hostname) date=$(date '+%F %T') target=$IP" | tee "$H/summary.txt"
+
+echo "== A. 存活判定（先确认主机是否在线，避免把「主机宕」误报成「端口全关」）==" | tee -a "$H/summary.txt"
+ping -c 3 -W 2 "$IP" 2>&1 | tail -3 | tee -a "$H/summary.txt"
+echo "-- 22 端口（基线）--" | tee -a "$H/summary.txt"
+timeout 5 bash -c "echo > /dev/tcp/$IP/22" 2>/dev/null \
+  && echo "  22 OPEN" | tee -a "$H/summary.txt" \
+  || echo "  22 closed/timeout" | tee -a "$H/summary.txt"
+
+echo "== B. 8650-8670 逐端口扫描（TCP connect，2s 超时）==" | tee -a "$H/summary.txt"
+OPEN=""
+for p in $(seq 8650 8670); do
+  if timeout 2 bash -c "echo > /dev/tcp/$IP/$p" 2>/dev/null; then
+    echo "  $p OPEN" | tee -a "$H/summary.txt"; OPEN="$OPEN $p"
+  else
+    echo "  $p closed" | tee -a "$H/summary.txt"
+  fi
+done
+
+echo "== C. 结果汇总 ==" | tee -a "$H/summary.txt"
+if [ -z "$OPEN" ]; then
+  echo "  RESULT: 21/21 全 closed（无端口漂移）" | tee -a "$H/summary.txt"
+else
+  echo "  RESULT: OPEN 端口 =$OPEN" | tee -a "$H/summary.txt"
+  echo "  ⇒ 疑似端口漂移，需逐个做指纹（见 D）" | tee -a "$H/summary.txt"
+fi
+
+echo "== D. 对 OPEN 端口做指纹（HTTP banner / 服务类型）==" | tee -a "$H/summary.txt"
+for p in $OPEN; do
+  echo "--- $p ---" | tee -a "$H/summary.txt"
+  timeout 5 curl -sS -m 4 -o /dev/null -w "  http_code=%{http_code}\n" "http://$IP:$p/" 2>&1 | tee -a "$H/summary.txt"
+  timeout 5 curl -sS -m 4 "http://$IP:$p/" 2>&1 | head -c 200 | tee -a "$H/summary.txt"; echo | tee -a "$H/summary.txt"
+done
+
+echo "== E. 对照：本地已知服务端口（看是否只有 .75 挂了）==" | tee -a "$H/summary.txt"
+for p in 8670 8664 8653 8669; do
+  timeout 2 bash -c "echo > /dev/tcp/127.0.0.1/$p" 2>/dev/null \
+    && echo "  localhost:$p OPEN" | tee -a "$H/summary.txt" \
+    || echo "  localhost:$p closed" | tee -a "$H/summary.txt"
+done
+
+echo "=== DONE | $(date '+%F %T') | artifacts in $H ===" | tee -a "$H/summary.txt"
+```
+
+#### 二、判定规则（照此写结论，🚫 不许含糊）
+
+| 扫描结果 | 结论 | 后续动作 |
+|:--|:--|:--|
+| **ping 通 + 22 开 + 8650–8670 有 OPEN** | **端口漂移**（主机活着） | 记录新端口 → 更新 `.75` 连接配置 → 尝试恢复 hub → **可立即 resume r44** |
+| **ping 通 + 22 通 + 21 端口全关** | **服务全挂，主机在线** | 结论写「主机在线但服务未启」→ 不再叫「整机宕」→ 提请用户/运维重启服务 |
+| **ping 不通 + 22 timeout + 21 端口全关** | **确认为整机宕** | 维持现状（不 resume r44），继续等；记录为第 27 次复检证据 |
+| **ping 不通但某端口 OPEN** | **异常**（可能有防火墙/NAT） | 单独记录，不许直接下结论 |
+
+#### 三、纪律（铁律 2 优先）
+
+- 本轮**只读**：🚫 不 kill / 不重启任何服务 / 不重启 hub / 不 resume r44 / 不动 roster。
+- 结果**如实写回** `MEMORY_ZHULONG.md` 顶部 WAITING 行 + `daily-memories/2026-12-12.md`，格式：
+  `**2026-12-12 xx:xx 端口扫描 8650-8670：OPEN=[...] / 22=<状态> / ping=<结果> ⇒ 判定=<端口漂移|服务全挂|整机宕|异常>**`
+- 若判定为「端口漂移」⇒ 这是 **21.5h 来第一次有新信息**，优先处理，并在心跳里醒目标注。
+- 扫描**只做一次**（不是每轮都扫）；下一轮开始回归常规复检。
+
+**WAITING: 不改（仍 1）**。本扫描执行完即回到常规等待节奏。
+
+---
+
 > ## 🔴 2026-12-02 用户令（历史）— **名册锁定不变 · 不再每 run 重建** · 覆盖 12-01 的 build_lite.py 令
 
 > **用户原话**：「修改之前的用户令：每 run 之前用 build_lite 重建名册 → 名册不变」+「清理 zhulong 任务书中与此冲突的措辞」。
