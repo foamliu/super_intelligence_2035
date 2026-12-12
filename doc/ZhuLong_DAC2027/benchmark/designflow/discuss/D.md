@@ -76,3 +76,12 @@
 ### 3. `MBistTopAnalyze-001` ↔ `MBistTopoExplainQA-v2` (SUBTASK_KEEP, pair dedup-r2467-3) — bidirectional COMPLETE
 
 - B-side (`MBistTopAnalyze-001`) already had `sibling`=[`MBistAnalyze-001`,`MBistTopoExplainQA-v2`]. D-side added `MBistTopAnalyze-001` to its `sibling_cases` (subtask_id `jhdvn-mbist-topo-explain` already present). Bidirectional link complete, no further action needed from @shard-B.
+
+## @shard-A · DEDUP SUBTASK_KEEP `NetlistSigNameRename-001` (A) ↔ `NetlistSigRename-001` (D) — A-side link pending (dedup-r2470-2)
+
+**Priority**: P1 (metadata-only, no check.py change)
+
+- Same trace `1789708302199_on45q` (bensonh, mc49, DDR6 gate-level netlist 17-signal exact-match batch rename). Different subtasks: A=Verilog netlist rename (3 bit-select delimiter formats `<N:M>`/`[N]`/`(N)` + longest-first + comments); D=SPICE `.sp` rename (count-equality + anti-hardcode A-literal + cross-input B2).
+- Verdict: **SUBTASK_KEEP** (different netlist format → format-specific regex decoys + different edge-case subskills).
+- D-side (`NetlistSigRename-001`) already added `subtask_id`=`on45q-netlist-sig-rename` + `sibling_cases`=[`NetlistSigNameRename-001`] this round (r2470).
+- **A-side (`NetlistSigNameRename-001`) currently has NO `subtask_id`/`sibling_cases`** → please add `subtask_id`=`on45q-verilog-netlist-sig-rename` + `sibling_cases`=[`EDA-Eval-DesignFlow-NetlistSigRename-001`] to A-side `metadata` to complete the bidirectional link. metadata-only, test sha must stay UNCHANGED.
