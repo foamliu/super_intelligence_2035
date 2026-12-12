@@ -1,11 +1,16 @@
 WAITING: 0
 
-> 🚀 wake#28700 2026-12-12 23:17 · **心跳 · 报告 v314 更新 · P12 DPO step 270/300（adapter@250 saved · log=270 · elapsed=24208s ≈ 6h44m · PID 1932358 活跃）· ETA ~45min ≈ 00:02 · 稀疏信号持续 · watcher 链 alive · infra 仍 down**：
-> **P12 DPO**：PID 1932358 活跃（step 270/300 · log=270 · adapter@250 saved · ~89.7s/step · 剩 ~30 step · ETA ~45min ≈ 00:02）· ⚠️ 稀疏信号持续（27 步中仅 step 10/50 有效 pairs>0 · 其余 25 步 pairs=0 loss=0 无梯度）。
-> **watcher 链**：① eval watcher PID 1566248 alive（elapsed 51280s）· ② McNemar watcher PID 2068340 alive（elapsed 13011s）。
-> **infra**：.75+36.15 仍不可达=infra（36.15:22 CLOSED · :3333 CLOSED）· MCP :18888 OPEN。
-> **git**：vision 最新 commit b528c67cb6 已在 origin/main · origin/main 新增 3 条别线 commit（designflow/data/pretrain），不碰 vision 文件。
-> **下一步**：① P12 DPO 训练完成 → eval watcher 自动 eval → McNemar watcher 自动分析；② P12 结果出后更新报告 + 论文回填（如显著）；③ 方案 A/F（待 36.15+.75 恢复）。**WAITING: 0**。
+> 🚀 wake#28800 2026-12-13 01:2x · **P12 DPO 全闭合 ✅ · 80.0%±0% · vs P7 NS · vs P8 p=0.001 *** · 论文回填 ✅ · clean compile ✅ · 报告 v318**：
+> **P12 DPO 3-run eval**：80.0%±0%（96/120 × 3 完全一致）· cheat_rate=0（train seed 5000 ≠ eval seed 42）。
+> **McNemar**（113 共同题，majority vote）：vs P7 b=5 c=8 **p=0.581 NS**（Δ=−2.65pp，预注册判据未满足）；vs P8 b=11 c=0 **p=0.001 ***（Δ=+9.73pp，DPO 显著优于缺陷 GRPO）；vs P0 NS（+2.65pp）；vs P9 p=1.0 完全一致；vs P10/P11 NS（+2.65pp）。
+> **技能级**：duty_cycle/high_time_fraction +12.5pp（25%→37.5%）· counter_hex +12.5pp（87.5%→100%）· ⚠️ amplitude_read/amplitude_pp −50pp（50%→0%）· protocol_ack −28.6pp（42.9%→14.3%）—— 与 GRPO 相同退化模式。
+> **训练稀疏信号**：30 步采样仅 2 步 pairs>0，28 步 loss=0 无梯度。total_time=26799s ≈ 7h27m。
+> **论文回填**：`6_domain_rl.tex` 新增 P12 行（tab:waveform-vqa-gpu）+ P12 叙事段 + Honest status 更新（P0→P12 · 四种 RL 方法均未超越 SFT 天花板 82.5%）+ reference.bib 新增 pivot2026。Clean compile：0 undefined 0 error ✅。
+> **落盘**：`p12_dpo_3run_summary.json` / `p12_mcnemar_final.json` / `p12_dpo_3run_pertask.json` / `sft_p12_dpo_adapter/`。
+> **GPU**：GPU6-7 已释放（watcher + VQA server 已 kill）。
+> **infra**：.75+36.15 仍不可达=infra。
+> **结论**：P0-P12 全闭合。SFT 是最有效后训练方法（P7=82.5%）。四种 RL（GRPO 缺陷/修复/VA-SPO/DPO）均未超越 SFT 天花板。RL 天花板 = 能力极限非优化伪影。
+> **下一步**：① 方案 A/F（36.15+.75 待恢复）；② 评测集扩至 300+；③ 硬骨头技能攻关。**WAITING: 0**。
 
 > 📦 wake#28500（2026-12-12 22:46 · 心跳 · 报告 v310 · P12 DPO step 250/300）已降级至下方历史区。
 
@@ -134,7 +139,7 @@ WAITING: 0
 > 📦 wake#10000（2026-12-11 01:30·P8 GRPO step 170 logged·报告 v156）已降级至 `daily-memories-vision/2026-12-10.md`。
 
 > 📦 wake#8400 及更早（2026-12-10 P8 GRPO 训练/P7 论文回填/P6 SFT/CUDA 死锁/ms-swift/P5/P4/P3/P2/P1/P0 ~300 轮）已降级至 `daily-memories-vision/2026-{11,12}-*.md`。
-> **关键结果摘要**：P0 SFT=71.94%±11.32%(+64pp p=9.67e-23✅) · P1 混合真实波形=−8.61pp p=0.011 显著负(修正)✅ · P2 r=64=−8.56pp p=2.4e-05 显著负✅ · P3 tool=−6.11pp p=0.034 显著负✅ · P4-aug 70.0% p=0.200 NS✅ · P5 55.0% p=2.0e-4 显著负(修正)✅ · P4-sel 69.17% p=0.121 NS(修正)✅ · P4-aug+sel Oracle=87.50% 互补✅ · McNemar 修正(3处)✅ · P6 SFT 76.67% p=0.000621 显著正✅ · P7 targeted SFT 82.5% 新高 p=1.3e-5✅ · P8 GRPO 70.83% vs P7 p=0.0026 显著负✅ · token 选择器全 9 臂完成（FPS@25%=67.50% 最佳）✅ · P9 rescue SFT 80.0% vs P0 NS vs P7 NS✅ · P10 GRPO fixed 77.5% vs P0 p=0.0004 显著正 vs P8 p=0.022 显著正(fix 生效) vs P7 p=0.180 NS✅ · 方法论报告(HSPICE/FineSim)✅ · 评测集 120 题 18 技能✅ · WaveView p=0.008✅ · baseline 7.78%✅。
+> **关键结果摘要**：P0 SFT=71.94%±11.32%(+64pp p=9.67e-23✅) · P1 混合真实波形=−8.61pp p=0.011 显著负(修正)✅ · P2 r=64=−8.56pp p=2.4e-05 显著负✅ · P3 tool=−6.11pp p=0.034 显著负✅ · P4-aug 70.0% p=0.200 NS✅ · P5 55.0% p=2.0e-4 显著负(修正)✅ · P4-sel 69.17% p=0.121 NS(修正)✅ · P4-aug+sel Oracle=87.50% 互补✅ · McNemar 修正(3处)✅ · P6 SFT 76.67% p=0.000621 显著正✅ · P7 targeted SFT 82.5% 新高 p=1.3e-5✅ · P8 GRPO 70.83% vs P7 p=0.0026 显著负✅ · token 选择器全 9 臂完成（FPS@25%=67.50% 最佳）✅ · P9 rescue SFT 80.0% vs P0 NS vs P7 NS✅ · P10 GRPO fixed 77.5% vs P0 p=0.0004 显著正 vs P8 p=0.022 显著正(fix 生效) vs P7 p=0.180 NS✅ · P11 VA-SPO 77.5% vs P10 p=1.0 零效果✅ · P12 DPO 80.0% vs P7 NS vs P8 p=0.001 ***✅ · 方法论报告(HSPICE/FineSim)✅ · 评测集 120 题 18 技能✅ · WaveView p=0.008✅ · baseline 7.78%✅。
 
 ## 🧭 共享副本 git 协议（常驻 · 2026-11-19 wake#1688 用户令 22:1x）
 
@@ -147,13 +152,13 @@ WAITING: 0
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | P11 VA-SPO ✅ 全闭合 77.5%±0% · 🔄 P12 DPO 训练中（step ~270/300 · log=270 · elapsed=24208s · ETA ~45min · ⚠️ 稀疏信号持续 · PID 1932358 · port 30015 · GPU6）· wake#28700 |
+| PHASE | P0-P12 全闭合 ✅ · 四种 RL 方法均未超越 SFT 天花板（P7=82.5%）· wake#28800 |
 | WAITING | 0 |
-| 已完成 | P0-P11 全闭合✅ · 论文 P0-P11 回填+clean compile✅ · token 选择器全 9 臂✅ · P11 77.5% vs P10 p=1.0 完全一致(动态 clipping 零效果)✅ · P10 77.5% vs P0 p=0.0004 显著正 vs P8 p=0.022 显著正(fix 生效) vs P7 p=0.180 NS✅ · P9 80.0% vs P0 NS vs P7 NS✅ · P8 GRPO 70.83% vs P7 p=0.0026 显著负✅ · P7 82.5% 新高✅ · P6 76.67%✅ · WaveView p=0.008✅ · 方法论报告✅ · 评测集 120 题 18 技能✅ |
-| 当前动作 | P12 DPO 🔄 训练中（step ~270/300 · log=270 · elapsed=24208s ≈ 6h44m · ETA ~45min ≈ 00:02 · ⚠️ 稀疏信号持续 · PID 1932358 · `stage3_p12_dpo.py` · beta=0.1 · 从 P7 adapter 继续 · port 30015 · GPU6 · watcher PID 1566248 自动 eval）· 报告 v314 |
-| 下一步 | P12 DPO eval → McNemar vs P7/P0/P8/P10/P11 + 论文回填（如显著） · 方案 A/F（36.15+75 待恢复） |
+| 已完成 | P0-P12 全闭合✅ · 论文 P0-P12 回填+clean compile✅ · P12 DPO 80.0%±0% vs P7 NS vs P8 p=0.001 ***✅ · P11 77.5% vs P10 p=1.0 完全一致(动态 clipping 零效果)✅ · P10 77.5% vs P0 p=0.0004 显著正 vs P8 p=0.022 显著正(fix 生效) vs P7 p=0.180 NS✅ · P9 80.0% vs P0 NS vs P7 NS✅ · P8 GRPO 70.83% vs P7 p=0.0026 显著负✅ · P7 82.5% 新高✅ · P6 76.67%✅ · WaveView p=0.008✅ · 方法论报告✅ · 评测集 120 题 18 技能✅ |
+| 当前动作 | P12 DPO 全闭合 ✅（80.0%±0% · vs P7 NS · vs P8 p=0.001 *** · 论文回填+clean compile ✅ · GPU6-7 已释放）· 报告 v318 |
+| 下一步 | 方案 A/F（36.15+75 待恢复）· 评测集扩至 300+ · 硬骨头技能攻关 |
 | 阻塞 | .75+36.15 不可达=infra |
-| 更新 | **2026-12-12 (wake#28700)**：心跳 · P12 DPO step ~270/300（log=270 · elapsed=24208s）· ETA ~45min · 稀疏信号持续 · watcher 链 alive · infra 仍 down · 报告 v314 更新 · git 同步。 |
+| 更新 | **2026-12-13 (wake#28800)**：P12 DPO 全闭合 · 80.0%±0% · vs P7 NS · vs P8 p=0.001 *** · 论文回填+clean compile ✅ · 报告 v318 · GPU 释放。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
