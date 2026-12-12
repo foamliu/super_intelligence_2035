@@ -1,6 +1,10 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
+<!-- ✅ 2026-12-12 16:38 wake1690：例行巡检(无新令)。任务书顶部「扩并发用户令·方案A」重复下发，**已核实无需重复执行**（09:25 早已落地）——arm0 PID 3816274 已带 --workers 14、arm1 PID 3820843 已带 --workers 20（ppid=1，etime 7h10m），arm5=501(qiming__*.json=500+predictions_qiming.json)、arm2/3/4=501/501/501(500+merged) 全收口。若按任务书 §三重启会误杀健康进程+空转，故只巡检不回滚。
+     done(预测文件口径) arm0/1/2/3/4/5 = 451/381/500/500/500/500（合计 2832/3000，剩 ~168=arm0 49 + arm1 119）。arm0 最新 16:34:16(django-15695 patch=3537B wall=1486s)、arm1 最新 16:13:03(django-13837)，均 django 尾部串行(同一 repo _get_repo_lock 串行化)持续产出非停滞，0 error 文件。arm1 16:02:53 的 429(quota-blocked 1 题)16:04:10 已自愈(adaptive 20->10->5 后连续 patch-produced)，不回滚。
+     proxy 429 累计 960/1009/522/800/918/161 未变（log mtime 12-11 20:26/12-12 02:36/20:25/20:26/04:02/09:33 全未动，无新增 spike）。predict×2(3816274/3820843 ppid=1 CPU~0% RSS~35/40MB)+gw_proxy×6 存活，无失控，load~23/224核。
+     HEAD==origin/main。inbox 顶部 RUN366(posttrain/.17) 非本线，无新 harness 令。下一步等 arm0(~49)/arm1(~119) 收口 → eval_doubao_6x500 + gen_report_6way + archive_traces_by_runtag（报告须标「分段并发」+ 单列 quota-blocked + timeout-budget 列）。 -->
 <!-- ✅ 2026-12-12 16:32 wake1689：例行巡检(无新令)。方案A 早已落地(09:25)，任务书顶部「扩并发用户令·方案A」重复下发，**已核实无需重复执行**——arm0 PID 3816274 已带 --workers 14、arm1 PID 3820843 已带 --workers 20（ppid=1，etimes~7.1h），arm5=500 qiming__*.json+predictions_qiming.json、arm2/3/4=500/500/500 全收口。若按任务书 §三重启会误杀健康进程+空转，故只巡检不回滚。
      done(预测文件口径) arm0/1/2/3/4/5 = 449/381/500/500/500/500（合计 2830/3000，剩 ~170）。arm0 最新 16:09:23(django-15629 patch=3542B wall=317s)、arm1 最新 16:13:03(django-13837 patch=1753B wall=87s)，均 django 尾部串行(同一 repo _get_repo_lock 串行化)持续产出非停滞，status:error=0。arm1 16:02:53 的 429(quota-blocked 1 题)16:04:10 已自愈(adaptive->5 后连续 patch-produced)，不回滚。
      proxy 429 累计 960/1009/522/800/918/161 未变（log mtime 12-11 20:26/12-12 02:36/20:25/20:26/04:02/09:33 全未动，无新增 spike）。predict×2(3816274/3820843 ppid=1 CPU~0% RSS~35/40MB)+gw_proxy×6 存活，无失控，load=22.6/224核。
