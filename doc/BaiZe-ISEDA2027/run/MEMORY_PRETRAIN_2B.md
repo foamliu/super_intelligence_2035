@@ -1,8 +1,8 @@
-WAITING: 0 — **🟢 训练健康(iter=462589·step~7.8s·0NaN·0Skip·16GPU全活)·**460k L1 ✅COMPLETE Avg=60.0%·**460k L2 ✅COMPLETE Avg=21.0%(gsm8k=7.0%/math=4.0%/humaneval=26.0%/mbpp=2.0%/bbh=60.0%/mmlu=27.0%)·报告已刷新(13:43·含460k L1+L2+MiniCPM5-2B参照线)·ckpt=462000(✅)·next ckpt=464000(ETA~14:30)·next eval=470k(ETA~06:00 12-13)·L1+L2 autoqueue存活(sleeping→470k)·ETA~2027-01-03**
+WAITING: 0 — **🟢 训练健康(iter=462630·step~8.8s·0NaN·0Skip·16GPU全活)·**460k L1 ✅COMPLETE Avg=60.0%·**460k L2 ✅COMPLETE Avg=21.0%·报告已刷新(含460k L1+L2+MiniCPM5-2B参照线)·ckpt=462000(✅)·next ckpt=464000(ETA~17:00)·next eval=470k(ETA~06:00 12-13)·L1+L2 autoqueue存活(sleeping→470k)·ETA~2027-01-03**
 
 > MiniCPM5-2B 参照 L1 Avg=66.12% / L2 Avg=58.50%（llama.cpp, limit=100）
 
-> 📋 **心跳（13:45·12-12）· ✅ 训练健康·iter=462589/700k(TB step=462589·lm loss=1.472/avg20=1.503·grad-norm=0.082/avg20=0.086·lr=0.001·loss-scale=1.0·step~7.8s·0NaN·0Skip·batch-size=256)·.12 8×95-100%/75GB + .29 8×92-100%/75GB(16GPU全活·torchrun PID2003902 alive)·**460k L1 ✅COMPLETE Avg=60.0%**·**460k L2 ✅COMPLETE Avg=21.0%**(gsm8k=7.0%/math=4.0%/humaneval=26.0%/mbpp=2.0%/bbh=60.0%/mmlu=27.0%)·L1 autoqueue(PID3110126 alive·5d·done 460k·sleeping→470k)·L2 autoqueue(PID2611414 alive·3d·done 460k·sleeping→470k)·报告已刷新(13:43·含460k L1+L2+MiniCPM5-2B参照线)·ckpt=462000(✅12:29)·next ckpt=464000(ETA~14:30)·next eval=470k(ETA~06:00 12-13)·eval未拖训练·**下轮**:监控训练→等464k ckpt落盘→等470k ckpt落盘(~06:00 12-13)→470k L1+L2 eval
+> 📋 **心跳（13:51·12-12）· ✅ 训练健康·iter=462630/700k(TB step=462630·lm loss=1.524/avg20=1.499·grad-norm=0.085/avg20=0.100·lr=0.001·loss-scale=1.0·step~8.8s·0NaN·0Skip·batch-size=256)·.12 8×76-100%/75GB + .29 8×95-100%/75GB(16GPU全活·torchrun PID2003902 alive)·**460k L1 ✅COMPLETE Avg=60.0%**·**460k L2 ✅COMPLETE Avg=21.0%**·L1 autoqueue(PID3110126 alive·5d·done 460k·sleeping→470k)·L2 autoqueue(PID2611414 alive·3d·done 460k·sleeping→470k)·报告已刷新(含460k L1+L2+MiniCPM5-2B参照线)·ckpt=462000(✅12:29)·next ckpt=464000(ETA~17:00·~1370步×8.8s)·next eval=470k(ETA~06:00 12-13)·eval未拖训练·**下轮**:监控训练→等464k ckpt落盘→等470k ckpt落盘(~06:00 12-13)→470k L1+L2 eval
 
 > 📦 13:00 心跳已归档（iter=462196·460k L2 RUNNING MBPP 98/100）
 
