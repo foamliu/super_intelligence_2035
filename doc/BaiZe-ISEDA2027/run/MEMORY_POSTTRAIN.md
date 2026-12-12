@@ -5,24 +5,21 @@
 
 WAITING: 0
 
-> 🟡 **wake1582（2026-12-12 17:50 · .75 STILL UNREACHABLE · #8 DONE(0.0%,infra) · #9 vLLM serving+codegen running · SGLang segfault→vLLM switch）**：
+> 🟡 **wake1583（2026-12-12 18:01 · .75 STILL UNREACHABLE · #9 codegen running V4 PASS · #8 reeval script updated）**：
 > - **🔴 SANDBOX .75**: SSH `Connection timed out` — **host completely unreachable** since ~16:20. All eval blocked. Infra — not fixable from posttrain.
 > - **infra**：RAG :9003 UP / MCP :18888 LISTEN / vLLM :8097 UP(qwen4-35b-a3b,GPU4 39821MB) / **.75 UNREACHABLE**
 > - **GPU**：GPU0-3=root SGLang(Qwen3.8-27B TP4) / GPU4=vLLM qwen4-35b-a3b(39821MB) / GPU5 空 / GPU6=vision(21558MB) / GPU7 空
-> - **#8 gemma-4-e2b** ✅ COMPLETE: codegen(158 entries,25 ok/122 fail) → eval(rc=0,0/158 pass,0.0%). Eval ran but .75 down⇒25 evaluated tasks all failed. **Summary+JSONL saved** (`baseline_gemma-4-e2b_survey2_run1_*`). V1+V2 PASS, V3 WARN(38837MB), V4 GAP(no traces found).
-> - **#9 qwen4-35b-a3b** 🔄 IN PROGRESS: SGLang segfaulted(MoE unsupported)→**switched to vLLM**. vLLM UP on :8097 after 100s. V1 PASS(id=qwen4-35b-a3b), V2 PASS(providers.json local:8097), V3 PASS(VRAM=39821MB). **Codegen running** since 17:52:40 (batch=qwen4-35b-a3b_survey2_run1_2026_1212_175240). Script: `/tmp/survey2_qwen4_vllm.sh`, PID 1988746.
-> - **survey2 进展**：
->   - **#1-8 DONE**: #1-7 all eval infra_fail(sandbox); #8 gemma-4-e2b=0.0%(infra-affected,eval completed but .75 down)
->   - **#9 qwen4-35b-a3b** 🔄 codegen running → eval will attempt (.75 down⇒infra_fail expected)
-> - **codegen JSONLs available** for reeval: llama(`2026_1211_182838`), minicpm5-1b(`2026_1211_184014`), minicpm5-2b(`2026_1211_220615`), lfm2.5-8b-a1b(`2026_1212_061405`), lfm2.5-2.6b(`2026_1212_112722`), gemma-4-e2b(`2026_1212_142735`), +qwen4-35b-a3b(pending codegen complete)
-> - **reeval script** ✅: `baize_posttrain_survey2_reeval.sh` JSONL_MAP has 7 models. Need to add #8+#9 JSONLs.
-> - **reeval plan**: once .75 reachable → add #8+#9 JSONLs → `bash baize_posttrain_survey2_reeval.sh` → re-eval all models.
+> - **#9 qwen4-35b-a3b** 🔄 IN PROGRESS: vLLM UP :8097, V1+V2+V3 PASS, **V4 PASS** (8/8 traces `modelInfo.id=qwen4-35b-a3b`, no fraud). Codegen running since 17:52:40 (batch=`2026_1212_175240`), 8 cline workers started, 0 .py files yet (~9min in, normal early phase). ETA ~2-3h. Script: `/tmp/survey2_qwen4_vllm.sh`, PID 1988746.
+> - **#8 gemma-4-e2b** ✅ COMPLETE: 0.0%(infra-affected). Summary+JSONL saved. **Added to reeval script** (`baize_posttrain_survey2_reeval.sh` JSONL_MAP now has 8 models: llama/minicpm5-1b/minicpm5-2b/lfm2.5-8b-a1b/lfm2.5-2.6b/gemma-4-e2b + #8 gemma-4-e2b). #9 pending codegen completion.
+> - **survey2 进展**：#1-8 DONE(all infra_fail/0.0% due to .75 down); #9 codegen running(V4 PASS)
+> - **reeval plan**: once .75 reachable → add #9 JSONL → `bash baize_posttrain_survey2_reeval.sh` → re-eval all 9 models
 > - **12-09 order 7 models all complete ✅** / **GLM-5.2 done 74.05% ✅** / survey1 17 models HTML report ✅
-> - **plan**: wait for #9 codegen(~2-3h)→eval(infra_fail expected)→summary; after .75 restored, run reeval for all 8+1 models; main SFT/RL blocked pretrain ckpt ETA≈2027-01-04
+> - **plan**: wait for #9 codegen(~2-3h)→eval(.75 down⇒infra_fail expected)→summary; after .75 restored, run reeval all 9 models; main SFT/RL blocked pretrain ckpt ETA≈2027-01-04
 > - **pretrain**：iter~464k/700k, ETA≈2027-01-04
 > - **loop**：posttrain loop PID 495769 running
-> - **git**：HEAD=`4e840408b2`(merged origin/main); NFS object-store commit approach for pushes
+> - **git**：HEAD=`ab594e812d`(auto-commit 17:57); 3 behind origin/main(`190c104ec0`) but none touch posttrain files; can't merge (other lines' uncommitted changes in shared WT); my files clean
 >
+> 📦 **wake1582（2026-12-12 17:50 · .75 STILL UNREACHABLE · #8 DONE · #9 vLLM serving+codegen running · superseded）**→ V4 PASS confirmed, #8 added to reeval script.
 > 📦 **wake1581（2026-12-12 17:36 · #8 eval running · superseded）**→ #8 eval completed 0.0%(infra), SGLang segfaulted for #9.
 > 📦 **wake1580（2026-12-12 17:16 · #8 eval running · superseded）**→ .75 /proj gone but host reachable; eval started.
 > 📦 **wake1579（2026-12-12 17:0x · #8 codegen DONE · superseded）**→ git rebase cleanup + eval running status confirmed.
@@ -105,10 +102,10 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake1582。**🔴 SANDBOX .75 STILL UNREACHABLE (SSH timeout since ~16:20) · survey2 #8 gemma-4-e2b DONE(0.0%,infra-affected) · #9 qwen4-35b-a3b vLLM serving+codegen RUNNING(since 17:52) · #1-8 DONE · 12-09 order 7 models all complete ✅(verified) · GLM-5.2 done 74.05% ✅**。**完整 survey1 结果**：GLM-5.2(cloud)=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(infra) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain step≈464k/700k ETA≈2027-01-04。
-  - 已完成: P0-P3预备✅;R1-R211✅;A0 5-run✅;A1 5-run✅;**survey1 17模型全部闭合✅**;GLM-5.2 4-run✅;**HTML 报告更新至 17 模型最终版✅**;survey2 #1-8 DONE(#8 gemma-4-e2b=0.0% infra-affected)。
-  - **进行中**: survey2 #9 qwen4-35b-a3b — vLLM :8097 GPU4 (PID 1988746 script, V1+V2+V3 PASS, codegen running since 17:52:40). SGLang segfaulted(MoE unsupported)→switched to vLLM with `--tool-call-parser qwen4`.
-  - 下一步: **#9 codegen completes(~2-3h)→eval(.75 down⇒infra_fail expected)→summary saved; after .75 restored, add #8+#9 JSONLs to reeval script + run `bash baize_posttrain_survey2_reeval.sh`; 主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-04**。
+- PHASE: posttrain-wake1583。**🔴 SANDBOX .75 STILL UNREACHABLE (SSH timeout since ~16:20) · survey2 #9 qwen4-35b-a3b codegen RUNNING(V4 PASS, 8 workers, 0 .py, ~9min in) · #1-8 DONE(all infra_fail) · 12-09 order 7 models all complete ✅(verified) · GLM-5.2 done 74.05% ✅**。**完整 survey1 结果**：GLM-5.2(cloud)=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(infra) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain step≈464k/700k ETA≈2027-01-04。
+  - 已完成: P0-P3预备✅;R1-R211✅;A0 5-run✅;A1 5-run✅;**survey1 17模型全部闭合✅**;GLM-5.2 4-run✅;**HTML 报告更新至 17 模型最终版✅**;survey2 #1-8 DONE(all infra_fail due to .75 down)。
+  - **进行中**: survey2 #9 qwen4-35b-a3b — vLLM :8097 GPU4, V1+V2+V3+V4 PASS, codegen running since 17:52:40 (8 workers, 0 .py, batch `2026_1212_175240`). ETA ~2-3h.
+  - 下一步: **#9 codegen completes(~2-3h)→eval(.75 down⇒infra_fail expected)→summary saved; after .75 restored, add #9 JSONL to reeval script + run `bash baize_posttrain_survey2_reeval.sh`; 主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-04**。
   - GPU 现状: GPU0-3=root SGLang(Qwen3.8-27B TP4 ~44GB/卡) / GPU4=vLLM qwen4-35b-a3b(39821MB) / GPU5 空 / GPU6=vision(21558MB) / GPU7 空。
 - 阻塞: R0=诚实负结果(proxy reward 无方向信号);R2 5-run mean≈0.475% decisively负;RL 基座=MiniCPM5-2B/SFT step105。verl 0.4.0 GRPO 结论性 BLOCKED(自写单进程 GRPO loop 替代)。**正式 SFT/RL 阻塞于 pretrain ckpt ETA≈2027-01-03**。
 - 未完成指令: **wake1440 用户令**（survey 复测+infra 清零+补充5模型）**全部闭合✅**。A=GLM-5.2 rerun4✅73.42%; B=17模型 trace 审查+infra 清零（3个0%模型=parser不兼容/服务器崩溃，无法清零，如实标注infra）; C=补充5模型全部完成（Qwen3.5-2B✅3.80%/MiniCPM5-2B✅39.87%/MiniCPM5-1B✅72.15%/MiniCPM5-15B-A2.5B SKIP(MoE)/Ministral-3-8B✅39.24%）+Llama-3.2-3B✅0%(infra)+Phi-4-mini✅0%(infra)+Granite✅0%(infra)。**1209 用户令 7 模型全部完成**。
