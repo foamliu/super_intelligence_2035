@@ -1,6 +1,10 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
+<!-- ✅ 2026-12-12 10:59 wake1631：例行巡检。方案A 已落地（09:25），任务书重复下发，无需重复执行。
+     done arm0/1/2/3/4/5 = 394/326/500/500/500/501（arm2/3/4=500 收口、arm5=501 收口）。arm0(workers14) 在途 django-14238(~6m)；arm1(workers20) 在途 sympy-23413(~21m)+django-12774(~3m)。
+     predict×2 ppid=1(3816274/3820843) 存活，run_single×3 子进程正常产出。0 .error / 0 status:error。
+     429 累计 960/1009/522/800/918/161 未变（proxy mtime 12-11 20:26 / 12-12 02:36 / 12-12 09:33 历史，无新 429）。arm1 adaptive 自愈：09:55 撞 429 降并发 20→10→5，10:20 clean ramp→6，10:37 又 429→3，10:52 ramp→4（当前并发 4，3 题 quota-blocked 留 L377-381 rerun）。CPU 4.6% us / 91.3% idle、RSS 无失控。git 同步（4 个 repo workdir 脏属 predict 正常态），inbox 无新 harness 令。 -->
 <!-- ✅ 2026-12-12 10:52 wake1630：例行巡检。方案A 已落地（09:25），任务书重复下发，无需重复执行。
      done arm0/1/2/3/4/5 = 393/322/500/500/500/500（逐 ID __json 口径，合计 2715/3000；arm2/3/4/5 已收口）。arm0(workers14) 在途 django-14170(~35s)；arm1(workers20) 在途 sympy-23413(~15m)+django-12708(~29m33s，近 1800s timeout 属正常 timeout-budget)。
      predict×2 ppid=1(3816274/3820843) 存活，run_single×3 子进程正常产出。0 .error / 0 status:error。
@@ -65,7 +69,7 @@ WAITING: 1
 ```
 PHASE:        Phase 8 · 10臂→6臂 重启评测（run_tag=1211_doubao6x500 · 2026-12-11 用户令）
      已完成:       停 10×500 · 新增 6x500 脚本 · run_tag 加日期前缀 · canary 复验 PASS · 放 6×500 全量 · 12-10/12-11 已交付令归档 · 扩并发(方案A)arm1=20/arm0=14/arm5=3shard · arm5 收口 500/500 · arm4 补题完成(缺 django-15732 已收口 500/500)
-            当前动作:    wake1630 10:52: 例行巡检。方案A 已落地，done arm0/1/2/3/4/5=393/322/500/500/500/500。arm0(14)/arm1(20) 均正常运行，无新 429。
+            当前动作:    wake1631 10:59: 例行巡检。方案A 已落地，done arm0/1/2/3/4/5=394/326/500/500/500/501。arm0(14)/arm1(20) 均正常运行，无新 429。
                        下一步:      等 arm0(~107 django)/arm1(~178 medium) 收口 → eval_doubao_6x500.sh + gen_report_6way + archive_traces_by_runtag.py 打包 trace。报告须标「分段并发」(arm0/1/5 后半段 14/20/3shard vs 前半段 8/8/1shard) + 用逐 ID 比对复核 6 臂 done 数 + 单列 arm1 的 429/quota-blocked 题。
              阻塞:         无
         ERROR_COUNT:  0
