@@ -1,7 +1,7 @@
 WAITING: 0
 
-> 🚀 wake#19500 2026-12-12 08:30 · **报告 v248 更新 · P11 VA-SPO step 80/300（reward=1.0 第二次回弹 · exact=1.0 · ratio=0.200 · sig_r=0.048）· ETA ~6.7h**：
-> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v248：P11 VA-SPO step 80/300（进程已运行 8662s · GPU6 31% util · 24GB mem）· ~109s/step · ETA ~6.7h（约 14:50 完成）· **reward 震荡 1.0→0.887→0.487→0.350→0.300→1.0→0.550→0.550→1.0（step 50/80 两次回弹至 1.0 · exact=1.0 · ratio=0.200 · sig_r=0.048 · adapter@50 saved）——非单向退化，呈批次间震荡，两次回弹表明训练仍在探索有效梯度方向** · watcher PID 1382873 就绪。
+> 🚀 wake#19600 2026-12-12 08:42 · **报告 v249 更新 · P11 VA-SPO ~step 90/300（进程已运行 9857s · 100% CPU · GPU6 31% util · 24GB mem · 估算 step ~90 · 日志最新刷出=step 80 reward=1.0 第二次回弹）· ETA ~6.4h**：
+> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v249：P11 VA-SPO ~step 90/300（进程已运行 9857s ≈ 2.7h · 100% CPU · GPU6 31% util · 24GB mem · 日志 stdout 缓冲未刷出最新 step · 最新已刷出=step 80 reward=1.0 第二次回弹 · exact=1.0 · ratio=0.200 · sig_r=0.048）· ~109s/step · ETA ~6.4h（约 14:30 完成）· watcher PID 1382873 就绪。
 > **infra**：.75+36.15 仍不可达=infra · MCP :18888 OPEN · GPU6 P11 训练中（31% util · 24GB mem）。
 > **下一步**：① 监控 P11 训练（`/tmp/p11_grpo_train.log`）；② P11 eval 完成后更新报告 + 论文（如显著）；③ 方案 A/F 升级（待 .75 恢复）。**WAITING: 0**。
 
