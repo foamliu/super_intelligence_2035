@@ -71,8 +71,8 @@ WAITING: 1
 ```
 PHASE:        S3 分词已暂停（按用户令，等 S2 训练完成后恢复）
 已完成:       S3 调研报告 · D1+D2全部完成 · S3部分分词(4源~473.3B/1.5T=31.5%) · UFW-L3(264B) · partial清理 · S3_RESUME_PLAN.md · parquet验证(FW590+IFM)
-当前动作:     本轮复验(R64710, Dec12 11:30)：S2训练健康(.12 8GPU 88-100% + .29 8GPU 82-100% util ~75GB/卡, torchrun PID2003902 Dec07起跑, 16GPU全活). iter=461221/700k loss avg20=1.516 step~7.9s. latest ckpt=iter_0460000(Dec12 08:04). 460k L1 Avg=60.0%(↑新高!) L2 RUNNING(MATH 46/100). S3产物5源 bin confirmed(FW93+code-nothink24+code-think20+math48+UFW-L3 154idx). 0 S3分词进程. 磁盘:/nas_inference 40%(28T),/nas_user 81%(22T),/nas_train 89%(24T). 状态无变化，继续等S2完成。
+当前动作:     本轮复验(R64780, Dec12 10:52)：S2训练健康(.12 8GPU 95-100% + .29 8GPU 82-100% util ~75GB/卡, torchrun PID2003902 Dec07起跑, 16GPU全活). iter=461221/700k loss avg20=1.516 step~8s. latest ckpt=iter_0460000(Dec12 08:04). 460k L1 Avg=60.0%(↑新高!) L2 RUNNING(MATH acc=0/46). S3产物5源 bin confirmed(FW93+code-nothink24+code-think20+math48+UFW-L3 154idx). 0 S3分词进程. 磁盘:/nas_inference 40%(28T),/nas_user 81%(22T),/nas_train 89%(24T). 状态无变化，继续等S2完成。
 下一步:       等S2训练完成(~2027-01-03)后恢复S3分词，从低并发(2w total)开始，逐步加并发并监控step time。
-阻塞:         S3分词被用户令暂停（等S2训练完成~2027-01-03后恢复）。S2训练健康运行中（iter≈461k/700k=65.9%, 16GPU全活(.12+.29各8卡), step~7.9s, ETA~2027-01-03, 剩余~239k step×~7.9s≈21.9天）。真外部阻塞（等S2异步训练完成）。
+阻塞:         S3分词被用户令暂停（等S2训练完成~2027-01-03后恢复）。S2训练健康运行中（iter≈461k/700k=65.9%, 16GPU全活(.12+.29各8卡), step~8s, ETA~2027-01-03, 剩余~239k step×~8s≈22.1天）。真外部阻塞（等S2异步训练完成）。
 ERROR_COUNT:  0
 ```
