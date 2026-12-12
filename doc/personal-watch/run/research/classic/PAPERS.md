@@ -13492,3 +13492,48 @@
 | 与我们工作的关系 | **data（主 · 分布式数据/参数服务器、缓存与元数据的 CP/AP 取舍）/ harness（次 · 分布式评测的可用性 vs 一致性口径）/ zhulong（次 · 多机调度与结果一致性）**。<b>动作</b>：① 选分布式存储/KV 时**显式声明 CAP 取舍**（分区时选 C 还是 A），别把「最终一致」当强一致（与 Dynamo **#818** AP、Paxos **#816** CP 对照）；② 报「可用性/一致性」权衡时写明**分区假设**，把分区当 infra 变量（铁律 2），失败重跑须幂等。 |
 | 首次收录 | **2026-12-13**（r406 · 00:0x） |
 | 核验状态 | OpenAlex **`200`**（2552）+ Crossref **`200`**（1181；33(2):51–59，2002-06）+ DOI `10.1145/564585.564601`；无 arXiv；PDF 因 ACM 付费墙**未取**（贡献据摘要/题名 + 领域公认表述，未逐字核原文）；条目级查重 0（CAP theorem 0 / `10.1145/564585.564601` 0）。 |
+
+## 822. Consistent Hashing and Random Trees（一致性哈希 · 最小再分配的分布式分片）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Consistent hashing and random trees: distributed caching protocols for relieving hot spots on the World Wide Web |
+| 作者（前 3） | David Karger · Eric Lehman · Tom Leighton · Rina Panigrahy（**4** 位；Karger/Leighton 常记 MIT，Lehman/Panigrahy 常记 Google〔未逐字核〕） |
+| 年份 | **1997** |
+| 会议 / 期刊 | **Proceedings of the 29th Annual ACM Symposium on Theory of Computing（STOC '97）**，pp.654–663 |
+| 被引数 | **2395**（OpenAlex `10.1145/258533.258660`，查询日 **2026-12-13**；Crossref 1329）— ≥500 |
+| arXiv / DOI | 无 arXiv（1997 年会议论文）｜DOI <https://doi.org/10.1145/258533.258660> |
+| 一句话贡献 | 提出 **一致性哈希（consistent hashing）**：把**数据项与缓存节点共同映射到一个哈希环**上，使增删一个节点只需**迁移约 K/n 个 key**（普通取模哈希几乎全部重排）；用 **虚拟节点（virtual nodes，每个物理节点挂 O(log n) 个副本）**控制负载方差、缓解热点；以 **随机树（random trees）** 给出期望 O(log n)、负载均衡与高概率界的分析，是分布式缓存/分片/去中心化索引的奠基协议。 |
+| 与我们工作的关系 | **data（主 · 分片与去重、参数/语料在 worker 间的最小搬迁）/ harness（次 · 评测用例跨 worker 分片、缓存亲和、worker 增减时结果不整体重算）/ zhulong（次 · 多 worker 评测的确定性分片）**。<b>动作</b>：① 评测/训练分片按一致性哈希而非取模，报「worker 增减时的**迁移比例**」而非只看均值；② 用**虚拟节点副本数**控制尾延迟（straggler 由 max load 而非 mean 决定），报副本数 k 与负载尾部两口径；③ 去重后 item 集变化时，另测 rendezvous hashing 作对照。 |
+| 首次收录 | **2026-12-13**（r407 · 03:0x） |
+| 核验状态 | OpenAlex **`200`**（2395；4 作者）+ Crossref **`200`**（1329；STOC '97 pp.654–663）+ DOI `10.1145/258533.258660`；无 arXiv；PDF 因 ACM 付费墙**未取**（贡献据摘要/题名 + 领域公认表述，未逐字核原文）；条目级查重 0（Consistent Hashing 0 / `10.1145/258533.258660` 0）。 |
+
+## 823. Time, Clocks, and the Ordering of Events in a Distributed System（分布式系统的逻辑时钟与因果序）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Time, clocks, and the ordering of events in a distributed system |
+| 作者（前 3） | Leslie Lamport（**1** 位；机构 **DEC Systems Research Center**〔论文时〕，后 **Microsoft Research**〔已退休〕） |
+| 年份 | **1978** |
+| 会议 / 期刊 | **Communications of the ACM** 21(7):558–565 |
+| 被引数 | **10513**（OpenAlex `10.1145/359545.359563`，查询日 **2026-12-13**；Crossref 6313）— ≥500 |
+| arXiv / DOI | 无 arXiv（1978 年期刊论文）｜DOI <https://doi.org/10.1145/359545.359563> |
+| 一句话贡献 | 提出 **happens-before（先行发生）关系**与 **逻辑时钟（logical clock / Lamport timestamp）**：无需全局物理时钟，只要每条消息携带并递增计数器，即可在分布式系统中**由偏序（partial order）构造全序（total order）**（(时间戳, 进程 id) 打破平局）；据此给出分布式互斥算法，并讨论物理时钟与逻辑时钟的关系，是**因果一致性、事件排序、状态机复制**的理论基石。 |
+| 与我们工作的关系 | **data（主 · 多 worker 事件/日志的因果排序、可重放 trace 的先后关系）/ harness（次 · 评测执行顺序与幂等回放、失败重跑的一致性口径）/ zhulong（次 · 多机调度 trace 的规范化排序）**。<b>动作</b>：① 记录分布式评测/训练的**逻辑时钟**（每个事件带 Lamport 时间戳 + worker id），使日志可**确定性重排与重放**；② 区分「物理时间戳」与「因果序」，报告重跑一致性时用**因果序**而非墙钟；③ 把跨 worker 的乱序当 **infra 变量**（铁律 2），不据此下能力结论。 |
+| 首次收录 | **2026-12-13**（r407 · 03:0x） |
+| 核验状态 | OpenAlex **`200`**（10513）+ Crossref **`200`**（6313；21(7):558–565，1978）+ DOI `10.1145/359545.359563`；无 arXiv；PDF 因 ACM 付费墙**未取**（贡献据摘要/题名 + 领域公认表述，未逐字核原文）；条目级查重 0（Time, Clocks 0 / `10.1145/359545.359563` 0）；作者 **Leslie Lamport 已在 AUTHORS #887**（主页明示不发信）。 |
+
+## 824. Cuckoo Hashing（布谷鸟哈希 · 最坏 O(1) 查找的精确集合结构）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Cuckoo hashing |
+| 作者（前 3） | Rasmus Pagh · Flemming Friche Rodler（**2** 位；Pagh 常记 IT University of Copenhagen〔未逐字核〕） |
+| 年份 | **2004**（会议版 ESA 2001） |
+| 会议 / 期刊 | **Journal of Algorithms** 51(2):122–144 |
+| 被引数 | **1288**（OpenAlex `10.1016/j.jalgor.2003.12.002`，查询日 **2026-12-13**；Crossref 834）— ≥500 |
+| arXiv / DOI | 无 arXiv（2001/2004 年期刊论文）｜DOI <https://doi.org/10.1016/j.jalgor.2003.12.002> |
+| 一句话贡献 | 提出 **布谷鸟哈希（cuckoo hashing）**：用 **2 个（或 k 个）哈希函数 + 2 张表**，插入时把被占位的元素「踢」到其另一候选位置（沿增广路径搬迁），从而实现 **最坏情况 O(1) 查找（只需看 2 个位置）**、期望 O(1) 插入/删除，在**高负载因子**下仍高效；给出搬迁链长与失败概率的界，是**精确成员判定 / 去重哈希表**的高空间效率结构。 |
+| 与我们工作的关系 | **data（主 · 精确去重哈希表、seen-set、语料/用例 id 的 O(1) 成员判定）/ harness（次 · 评测集去重的精确复核层）**。<b>动作</b>：① 去重链路用 **Bloom（#819）预筛 + Cuckoo 精确复核**：Bloom 挡掉绝大多数不重复项，Cuckoo 以最坏 O(1) 查找做精确确认；② 报哈希表**负载因子与搬迁次数**两口径（高负载下搬迁链变长是真实成本）；③ 与 skip list（#820）/B-tree（#815）按「是否需有序」选择，别把哈希表用于范围查询。 |
+| 首次收录 | **2026-12-13**（r407 · 03:0x） |
+| 核验状态 | OpenAlex **`200`**（1288；2 作者）+ Crossref **`200`**（834；51(2):122–144）+ DOI `10.1016/j.jalgor.2003.12.002`；无 arXiv；PDF 因 Elsevier 付费墙**未取**（贡献据摘要/题名 + 领域公认表述，未逐字核原文）；条目级查重 0（Cuckoo Hashing 0 / `10.1016/j.jalgor.2003.12.002` 0）。 |

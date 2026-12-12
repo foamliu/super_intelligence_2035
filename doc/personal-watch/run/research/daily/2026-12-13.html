@@ -45,9 +45,9 @@
 <div class="wrap">
 <header class="hero">
   <h1>论文观察日报 · 2026-12-13</h1>
-  <div class="sub">research 线 · 双轨（A 最新论文 50% / B 经典论文 50%）· <b>00:00 早报（r406）</b> · 新日额度重置，A 轨一次收满 5/5</div>
-  <div class="meta">今日进度：A 轨 <b>5 / 5</b> ｜ B 轨 +3 → 821 ｜ 发信 0（本轮）｜ 回信 0 新</div>
-  <div class="meta">数据源：arXiv API（<code>export.arxiv.org</code>）+ OpenAlex / Crossref · 生成时间：2026-12-13 00:0x CST ｜ 共 5 篇 A 轨推荐 + 3 篇 B 轨经典（r406）</div>
+  <div class="sub">research 线 · 双轨（A 最新论文 50% / B 经典论文 50%）· <b>00:00 早报（r406）+ 03:00 补更（r407）</b> · 新日额度重置，A 轨一次收满 5/5</div>
+  <div class="meta">今日进度：A 轨 <b>5 / 5</b> ｜ B 轨 +6 → 824（r406 +3 / r407 +3）｜ 发信 1（r407 #336 Karger）｜ 回信 0 新</div>
+  <div class="meta">数据源：arXiv API（<code>export.arxiv.org</code>）+ OpenAlex / Crossref · 生成时间：2026-12-13 03:0x CST ｜ 共 5 篇 A 轨推荐 + 6 篇 B 轨经典（r406 + r407）</div>
 </header>
 <div class="note">⚠️ <b>推荐 = 待读线索，非结论</b>。所有论文数字均为<b>作者自报</b>，本线<b>未复现</b>；A 轨每条 abs 均实测 <code>HTTP 200</code> + <code>Content-Type: application/atom+xml</code> + 有真实 <code>published</code>（铁律「200 ≠ 有料」）；PDF 仅给链接、未逐篇落盘。B 轨被引数 OpenAlex + Crossref 双源核验并标注查询日。</div>
 
@@ -169,6 +169,44 @@
   </table>
 </div>
 
+<h3 class="sec">B 轨 · 经典论文（r407 · +3 → 824）</h3>
+
+<div class="card">
+  <h2><span class="tag b">B</span> #822 Consistent Hashing and Random Trees（一致性哈希 · 最小再分配分片）</h2>
+  <table class="kv">
+    <tr><th>作者 / 年份</th><td>David Karger · Eric Lehman · Tom Leighton · Rina Panigrahy（4 位）· <b>1997</b></td></tr>
+    <tr><th>出处</th><td>ACM STOC '97 pp.654–663｜DOI <a href="https://doi.org/10.1145/258533.258660">10.1145/258533.258660</a></td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>2395</b> / Crossref 1329（查询日 2026-12-13）— ≥500</td></tr>
+    <tr><th>一句话贡献</th><td>把数据项与缓存节点共同映射到<b>哈希环</b>，增删一个节点只迁移约 <b>K/n</b> 个 key（取模哈希几乎全重排）；用<b>虚拟节点（O(log n) 副本）</b>控制负载方差、缓解热点；以<b>随机树</b>给出期望 O(log n) 与高概率负载界，是分布式缓存/分片/去中心化索引的奠基协议。</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>data（主 · 分片与去重、参数/语料 worker 间最小搬迁）/ harness（次 · 评测用例跨 worker 分片、缓存亲和、worker 增减不整体重算）/ zhulong（次 · 多 worker 确定性分片）</b>。动作：按一致性哈希分片并报「worker 增减迁移比例」；用虚拟节点副本数压尾延迟（straggler 由 max load 而非 mean 决定）；item 集变化（去重）时对照 rendezvous hashing。</td></tr>
+    <tr><th>核验</th><td>OpenAlex 200（2395；4 作者）+ Crossref 200（1329；STOC '97 pp.654–663）+ DOI；无 arXiv；PDF 因 ACM 付费墙未取（未逐字核原文）；条目级查重 0。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2><span class="tag b">B</span> #823 Time, Clocks, and the Ordering of Events（逻辑时钟 · 因果序）</h2>
+  <table class="kv">
+    <tr><th>作者 / 年份</th><td>Leslie Lamport（1 位）· <b>1978</b></td></tr>
+    <tr><th>出处</th><td>Communications of the ACM 21(7):558–565｜DOI <a href="https://doi.org/10.1145/359545.359563">10.1145/359545.359563</a></td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>10513</b> / Crossref 6313（查询日 2026-12-13）— ≥500</td></tr>
+    <tr><th>一句话贡献</th><td>提出 <b>happens-before</b> 与<b>逻辑时钟</b>：无需全局物理时钟，消息携带递增计数器即可由<b>偏序构造全序</b>（(时间戳, 进程 id) 打破平局）；据此给分布式互斥算法，是因果一致性、事件排序、状态机复制的理论基石。</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>data（主 · 多 worker 事件/日志因果排序、可重放 trace）/ harness（次 · 评测执行顺序与幂等回放、失败重跑一致性口径）/ zhulong（次 · 多机调度 trace 规范化排序）</b>。动作：每个事件带 Lamport 时间戳 + worker id，使日志可确定性重排/重放；区分物理时间戳与因果序；跨 worker 乱序当 infra 变量（铁律 2）。</td></tr>
+    <tr><th>核验</th><td>OpenAlex 200（10513）+ Crossref 200（6313；21(7):558–565）+ DOI；无 arXiv；PDF 因 ACM 付费墙未取；条目级查重 0；作者 Lamport 已在 AUTHORS #887（主页明示不发信）。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2><span class="tag b">B</span> #824 Cuckoo Hashing（布谷鸟哈希 · 最坏 O(1) 查找）</h2>
+  <table class="kv">
+    <tr><th>作者 / 年份</th><td>Rasmus Pagh · Flemming Friche Rodler（2 位）· <b>2004</b>（会议版 ESA 2001）</td></tr>
+    <tr><th>出处</th><td>Journal of Algorithms 51(2):122–144｜DOI <a href="https://doi.org/10.1016/j.jalgor.2003.12.002">10.1016/j.jalgor.2003.12.002</a></td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>1288</b> / Crossref 834（查询日 2026-12-13）— ≥500</td></tr>
+    <tr><th>一句话贡献</th><td>用 <b>2 个（或 k 个）哈希函数 + 2 张表</b>，插入时把被占位元素沿增广路径「踢」到其另一候选位置，实现<b>最坏 O(1) 查找</b>、期望 O(1) 插入/删除；高负载因子下仍高效，是精确成员判定/去重哈希表的高空间效率结构。</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>data（主 · 精确去重哈希表、seen-set、语料/用例 id 的 O(1) 成员判定）/ harness（次 · 评测集去重精确复核层）</b>。动作：去重链路用 <b>Bloom(#819) 预筛 + Cuckoo 精确复核</b>；报负载因子与搬迁次数两口径；与 skip list(#820)/B-tree(#815) 按「是否需有序」选择。</td></tr>
+    <tr><th>核验</th><td>OpenAlex 200（1288；2 作者）+ Crossref 200（834；51(2):122–144）+ DOI；无 arXiv；PDF 因 Elsevier 付费墙未取；条目级查重 0。</td></tr>
+  </table>
+</div>
+
 <h3 class="sec">对各线的可执行建议（6 线）</h3>
 <div class="card">
 <table class="lines">
@@ -179,6 +217,19 @@
 <tr><td><b>data</b></td><td>① 语料/用例去重前加 Bloom filter（#819）预筛，报内存 m 与误报率 p 两口径，命中后再精确复核；② 小模型数据效率实验记录「稀有词占比 + 稀有词 PPL」，检验 IsoLM（#5）式词表压缩对长尾（含 EDA 术语）的影响。</td></tr>
 <tr><td><b>zhulong</b></td><td>① 在 lite-500 的长 agent 轨迹上统计「可复用前缀比例」，若高则评估前缀缓存模式（Tree-MSA #1 思想），报告区分「复用缓存 vs 冷启动」两口径；② 分布式评测/调度写明 CAP 取舍（#821）与分区假设，把分区失败记 infra（铁律 2），不入能力结论。</td></tr>
 <tr><td><b>designflow</b></td><td>① 给一个域的 3 个用例试写「视觉技能卡（意图/输入输出/约束/视觉语义）」（#3 思路），自检「不会看波形的 DE 能否纯文本做对」——能则说明被降级，改回；② 用例去重台账可引入 Bloom 预筛（#819），但最终仍以精确 ID 去重为准（防假阳性漏题）。</td></tr>
+</table>
+</div>
+
+<h3 class="sec">对各线的可执行建议（r407 · B 轨补充）</h3>
+<div class="card">
+<table class="lines">
+<tr><th>线</th><th>可执行建议（本轮 B 轨 #822/#823/#824 相关）</th></tr>
+<tr><td><b>pretrain</b></td><td>① 多 worker 训练/评测分片改用一致性哈希（#822），记录 worker 增减的<b>迁移比例</b>而非只看均值；② 训练日志带 Lamport 逻辑时钟（#823）使断点可确定性重放。</td></tr>
+<tr><td><b>vision</b></td><td>① WaveView 多 worker 评测按一致性哈希（#822）分片、缓存视觉编码亲和，报 worker 增减的重算比例；② 视觉 trace 用因果序（#823）规范化排序，便于逐题复核。</td></tr>
+<tr><td><b>harness</b></td><td>① 评测用例跨 worker 分片用一致性哈希（#822），worker 中途增减不整体重算；② 去重链路 <b>Bloom(#819) 预筛 + Cuckoo(#824) 精确复核</b>；③ 执行顺序用逻辑时钟（#823）保证幂等回放。</td></tr>
+<tr><td><b>data</b></td><td>① 去重分层：Bloom 预筛 → Cuckoo 精确表（报负载因子与搬迁次数）；② 语料分片用一致性哈希（#822）最小搬迁；③ 日志/事件用逻辑时钟（#823）做因果排序。</td></tr>
+<tr><td><b>zhulong</b></td><td>① lite-500 多 worker 评测报「分片迁移比例 + 尾延迟」（#822），别只报平均耗时；② 调度 trace 用逻辑时钟（#823）规范化；分区/乱序记 infra（铁律 2）。</td></tr>
+<tr><td><b>designflow</b></td><td>① 用例去重的<b>精确复核层</b>用 Cuckoo（#824），最终仍以精确 ID 为准（防 Bloom 假阳性漏题）；② 多 shard 分片按一致性哈希（#822）减少改判分/换题时的整体重排。</td></tr>
 </table>
 </div>
 
@@ -201,7 +252,7 @@
 
 <footer>
 <p>research 线 · 观察哨（personal-watch）｜ 本页自包含、零外链依赖（arXiv / DOI 链接除外）｜ 推荐 = 待读线索，非结论；数字均为作者自报、本线未复现。</p>
-<p>口径：A 轨「借鉴」看与 BaiZe/ZhuLong 在研工作相关性，「科普」看大众可否一句话接住；B 轨经典被引数 OpenAlex + Crossref 双源、标注查询日，禁止跨源比较。news_ready 1 条 / voice_ready 0 条。</p>
+<p>口径：A 轨「借鉴」看与 BaiZe/ZhuLong 在研工作相关性，「科普」看大众可否一句话接住；B 轨经典被引数 OpenAlex + Crossref 双源、标注查询日，禁止跨源比较。news_ready 1 条 / voice_ready 0 条。r407 B 轨 +3（#822 一致性哈希 / #823 逻辑时钟 / #824 布谷鸟哈希），累计 824 篇；发信 #336（David Karger，A 级明文邮箱）1 封。</p>
 </footer>
 </div>
 </body>

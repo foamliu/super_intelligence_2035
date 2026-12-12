@@ -12301,3 +12301,81 @@
 | X 账号 | 未找到 X |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**分布式算法/共识与 CAP 理论** → serves **data / harness / zhulong**。 |
+
+### 903. David Karger（待跟踪（A 级明文邮箱 · 本轮已发信））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | David Ron Karger（`语言=英文(判据=英语姓名族属 + 美国 MIT)`） |
+| 机构 | MIT CSAIL（计算机科学与人工智能实验室） |
+| 代表论文 | Consistent Hashing and Random Trees（**#822**，STOC '97 pp.654–663，一致性哈希） |
+| 邮箱 | **`karger@mit.edu`**（A 级：本人主页 `https://people.csail.mit.edu/karger/` 页内 `mailto:karger@mit.edu` 明文，`HTTP 200` / 10,589 B，2026-12-13 核） |
+| 主页 | <https://people.csail.mit.edu/karger/>（`HTTP 200`，2026-12-13） |
+| X 账号 | 未核到本人外链（不猜） |
+| 状态 | **待跟踪（本轮已发信 #336）** |
+| 备注 | 价值点：**一致性哈希 / 随机树 / 分片最小搬迁** → serves **data / harness / zhulong**。抗模板细节=虚拟节点副本数 O(log n)、随机树分析、(时间戳式) 尾部负载 vs 均值。 |
+
+### 904. Eric Lehman（待跟踪（只建档））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Eric Lehman（`语言=英文(判据=英语姓名族属 + 美国/Google)`） |
+| 机构 | 常记 Google（未逐字核） |
+| 代表论文 | Consistent Hashing and Random Trees（**#822**，STOC '97 pp.654–663） |
+| 邮箱 | 未找到（不猜；不通过非公开渠道） |
+| 主页 | 未核（本轮未检索） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**一致性哈希的随机树分析 / 负载界** → serves **data / harness / zhulong**。 |
+
+### 905. Tom Leighton（待跟踪（只建档））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | F. Thomson Leighton（Tom Leighton；`语言=英文(判据=英语姓名族属 + 美国 MIT/Akamai)`） |
+| 机构 | 常记 MIT 数学系 + Akamai（联合创始人；未逐字核） |
+| 代表论文 | Consistent Hashing and Random Trees（**#822**，STOC '97 pp.654–663） |
+| 邮箱 | 未找到（不猜；不通过非公开渠道） |
+| 主页 | 未核（本轮未检索） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**随机树 / 分布式缓存与热点的理论分析** → serves **data / harness / zhulong**。 |
+
+### 906. Rina Panigrahy（待跟踪（只建档））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Rina Panigrahy（`语言=英文(判据=英语/印度裔姓名族属 + 美国 Google，判据冲突按英文兜底)`） |
+| 机构 | 常记 Google Research（未逐字核） |
+| 代表论文 | Consistent Hashing and Random Trees（**#822**，STOC '97 pp.654–663） |
+| 邮箱 | 未找到（不猜；不通过非公开渠道） |
+| 主页 | 未核（本轮未检索） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**哈希与负载均衡、随机树** → serves **data / harness / zhulong**。 |
+
+### 907. Rasmus Pagh（待跟踪（只建档））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Rasmus Pagh（`语言=丹麦语母语 → 母语问候 + 英文正文(判据=丹麦姓名族属 + 丹麦 IT University of Copenhagen)`） |
+| 机构 | 常记 IT University of Copenhagen（未逐字核） |
+| 代表论文 | Cuckoo Hashing（**#824**，J. Algorithms 51(2):122–144） |
+| 邮箱 | 未找到个人明文（本人主页 `https://www.itu.dk/people/pagh/` 仅见机构通用 `itu@itu.dk`，非本人；不猜） |
+| 主页 | <https://www.itu.dk/people/pagh/>（`HTTP 200`，326,764 B，2026-12-13） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**布谷鸟哈希 / 高负载因子哈希表 / 成员判定** → serves **data / harness**。 |
+
+### 908. Flemming Friche Rodler（待跟踪（只建档））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Flemming Friche Rodler（`语言=丹麦语母语 → 母语问候 + 英文正文(判据=丹麦姓名族属 + 丹麦机构)`） |
+| 机构 | 未逐字核（Cuckoo Hashing 合作者；现况未核） |
+| 代表论文 | Cuckoo Hashing（**#824**，J. Algorithms 51(2):122–144） |
+| 邮箱 | 未找到（不猜；不通过非公开渠道） |
+| 主页 | 未核（本轮未检索） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**布谷鸟哈希实现与实验** → serves **data / harness**。 |
