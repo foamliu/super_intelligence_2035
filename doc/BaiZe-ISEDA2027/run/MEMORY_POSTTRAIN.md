@@ -5,18 +5,20 @@
 
 WAITING: 0
 
-> 🟡 **wake1597（2026-12-12 21:29 · 用户修隧道后 .75 run_code 仍超时 · #9 codegen 98/158）**：
-> - **用户修隧道后复测**：隧道 :3333 SSH→36.15 OK(hostname hfeg0tedaap02) ✅ / TCP ports 3333/8664/8653/8669/8668/18888/9003/8097 ALL OPEN ✅ / **但 .75 `/v1/run_code` 仍 60s 超时无响应**（health 返回 OK 但 code exec 挂死）/ **.75 SSH port 22 仍 timeout**（无法登录重启服务）
-> - **结论**：隧道层面已通（端口转发正常），但 .75 上的 code execution 服务本身挂死（health proxy 响应但实际执行超时）。**需要能直接登录 .75 的人重启 sandbox 服务**。
-> - **infra**：RAG :9003 UP / MCP :18888 UP / vLLM :8097 UP(qwen4-35b-a3b) / tunnel :3333 UP / **.75 run_code BROKEN (60s timeout)**
+> 🟡 **wake1598（2026-12-12 21:45 · .75 COMPLETELY DOWN (not pingable from 36.15) · #9 codegen 100/158）**：
+> - **.75 状态**：从 36.15 ping .75(10.129.32.75) = 100% packet loss / SSH timeout / run_code 静默超时。**.75 主机完全不可达**，非仅服务挂死。
+> - **隧道层面**：:3333 SSH→36.15 OK(hostname hfeg0tedaap02) ✅ / 本地 TCP ports 3333/8664/8653/8669/18888/9003/8097 ALL OPEN ✅（但转发到的 .75 端口无响应）
+> - **结论**：.75 主机宕机或网络断开。**需运维/用户介入重启 .75 主机或恢复网络**。posttrain 无法从 .17 修复。
+> - **infra**：RAG :9003 UP / MCP :18888 UP / vLLM :8097 UP(qwen4-35b-a3b) / tunnel :3333 UP(→36.15) / **.75 COMPLETELY DOWN (ping 100% loss)**
 > - **GPU**：GPU0-3=root SGLang / GPU4=vLLM qwen4-35b-a3b(40859MB,100%) / GPU5 空 / GPU6=vision(21558MB) / GPU7 空
-> - **#9 qwen4-35b-a3b** 🔄 CODEGEN RUNNING: 98/158 .py, PID 2031616(8 workers), restart script PID 2029679. Latest .py at 21:23. Rate ~0.3/min → ETA ~3h (~00:30). Restart script auto: codegen→eval(infra_fail expected)→summary→cleanup vLLM.
-> - **reeval script** `baize_posttrain_survey2_reeval.sh` ready — checks sandbox run_code before proceeding. **Blocked by .75 code exec broken.**
-> - **survey2 #1-8**: ALL infra_fail. **All 12-09 + 12-11 models DOWNLOADED** ✅ / **12-09 order complete ✅** / **GLM-5.2=74.05% ✅** / survey1 17 models HTML report ✅
+> - **#9 qwen4-35b-a3b** 🔄 CODEGEN RUNNING: 100/158 .py, 8 cline workers active (PID 2031616), restart script PID 2029679. Latest .py at 21:34. Rate ~0.3/min → ETA ~3h (~00:45). Restart script auto: codegen→eval(infra_fail expected)→summary→cleanup vLLM.
+> - **reeval script** `baize_posttrain_survey2_reeval.sh` ready — checks sandbox run_code before proceeding. **Blocked by .75 down.**
+> - **survey2 #1-8**: ALL infra_fail. 3 models with 158 codegen waiting for eval: llama-3.2-3b / minicpm5-2b / lfm2.5-2.6b. **All 12-09 + 12-11 models DOWNLOADED** ✅ / **12-09 order complete ✅** / **GLM-5.2=73.42% ✅** / survey1 17 models HTML report ✅
 > - **pretrain**：iter~466k/700k, ETA≈2027-01-04
 > - **loop**：posttrain loop PID 495769 running; ops relay PID 2919422 running
-> - **git**：origin/main fetched to a7065c1d52; shared WT has autostash conflict (stash@{0}); will use worktree for commit
+> - **git**：origin/main at 68893aadc8; shared WT has unmerged files (MEMORY_DATA.md / MEMORY_PRETRAIN_2B.md from other lines); will use worktree for commit
 >
+> 📦 **wake1597（2026-12-12 21:29 · 用户修隧道后 .75 run_code 仍超时 · #9 codegen 98/158 · superseded）**→ 隧道通但 .75 code exec 挂死。
 > 📦 **wake1596（2026-12-12 21:15 · .75 PING BACK BUT SANDBOX SERVICES DOWN · #9 codegen 95/158 · superseded）**→ ping BACK but SSH key auth fails; nmap from 36.15 all sandbox ports CLOSED.
 > 📦 **wake1593（2026-12-12 20:35 · .75 CODE EXEC BROKEN · #9 88/158 · superseded）**→ Same .75 issue, V1-V4 PASS.
 > 📦 **wake1592（2026-12-12 20:15 · .75 HOST BACK but CODE EXEC STILL BROKEN · #9 71/158 · superseded）**→ .75 ping OK, health OK, code exec proxy_timeout.
