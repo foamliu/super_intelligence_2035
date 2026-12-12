@@ -1,6 +1,11 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 0
+<!-- ✅ 2026-12-12 14:43 wake1670：例行巡检。方案A 早已落地（09:25），任务书重复下发（2026-12-12 用户令·扩并发），无需重复执行。
+     done arm0/1/2/3/4/5 = 431/367/500/500/500/500（合计 2798/3000）。arm2/3/4/5 已收口（进程已退）。arm0(14 low)=431、arm1(20 medium)=367 仍在跑。
+     arm0：最新 14:38 django-15268 patch=2439B，持续产出非停滞。arm1：最新 14:36 django-13551 patch=2904B，持续产出非停滞。
+     proxy 429 累计 960/1009/522/800/918/161 未变（mtime arm0=12-11 20:26 / arm1=12-12 02:36 / arm2/3=12-11 20:2x / arm4=12-12 04:02 / arm5=12-12 09:33 全未动，无新增 429）。predict×2(arm0/1 PID 3816274/3820843 ppid=1，CPU 0%/RSS 34/38MB)+gw_proxy×6 存活，无失控。
+     HEAD==origin/main(dc17aa3212)。inbox 无新 harness 令。下一步等 arm0(~69)/arm1(~133) 收口 → eval_doubao_6x500 + gen_report_6way + archive_traces_by_runtag。
 <!-- ✅ 2026-12-12 14:40 wake1669：例行巡检。方案A 早已落地（09:25），任务书重复下发，无需重复执行。
      done arm0/1/2/3/4/5 = 431/367/500/500/500/500（arm0 目录 431 题文件 + predictions_zhulong.json 聚合；arm2/3/4=zhulong-policy/cline-patched 已收口；arm5=qiming 500 题 qiming__*.json + predictions_qiming.json 聚合，进程已退）。
      arm0(workers14 low)：0 error，最新 14:38:52 patch=2439B django-15268，pending~69(django)。持续产出非停滞。
