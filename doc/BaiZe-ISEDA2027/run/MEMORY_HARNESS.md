@@ -1,6 +1,10 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
+<!-- ✅ 2026-12-12 11:09 wake1632：例行巡检。方案A 已落地（09:25），任务书重复下发，无需重复执行。
+     done arm0/1/2/3/4/5 = 397/328/500/500/500/500（逐 ID __json 口径，合计 2725/3000；arm2/3/4=500、arm5=500 qiming 收口，arm5 目录 501 文件含 1 个 merged predictions_qiming.json）。
+     arm0(workers14) 在途 django-14349(~3.5m)；arm1(workers20) 在途 django-12858(~10m)+sympy-23534(~5m)。predict×2 ppid=1(3816274/3820843) 存活，run_single×3 子进程正常产出。
+     0 status:error / 0 .error。429 累计 960/1009/522/800/918/161 未变（proxy mtime 12-11 20:26 / 12-12 02:36 等全历史，无新 429）。CPU≤0.7%/proc、RSS 17-41MB 无失控。inbox 无新 harness 令（RUN_ID≤366 均已答）。 -->
 <!-- ✅ 2026-12-12 10:59 wake1631：例行巡检。方案A 已落地（09:25），任务书重复下发，无需重复执行。
      done arm0/1/2/3/4/5 = 394/326/500/500/500/501（arm2/3/4=500 收口、arm5=501 收口）。arm0(workers14) 在途 django-14238(~6m)；arm1(workers20) 在途 sympy-23413(~21m)+django-12774(~3m)。
      predict×2 ppid=1(3816274/3820843) 存活，run_single×3 子进程正常产出。0 .error / 0 status:error。
@@ -68,8 +72,8 @@ WAITING: 1
   执行动作：报告中把 wall>=1790 的题单列一列（标 timeout-budget），从能力结论中剥离（铁律2 infra≠能力）。下一轮是否改 2400s 由用户令决定。 -->
 ```
 PHASE:        Phase 8 · 10臂→6臂 重启评测（run_tag=1211_doubao6x500 · 2026-12-11 用户令）
-     已完成:       停 10×500 · 新增 6x500 脚本 · run_tag 加日期前缀 · canary 复验 PASS · 放 6×500 全量 · 12-10/12-11 已交付令归档 · 扩并发(方案A)arm1=20/arm0=14/arm5=3shard · arm5 收口 500/500 · arm4 补题完成(缺 django-15732 已收口 500/500)
-            当前动作:    wake1631 10:59: 例行巡检。方案A 已落地，done arm0/1/2/3/4/5=394/326/500/500/500/501。arm0(14)/arm1(20) 均正常运行，无新 429。
+      已完成:       停 10×500 · 新增 6x500 脚本 · run_tag 加日期前缀 · canary 复验 PASS · 放 6×500 全量 · 12-10/12-11 已交付令归档 · 扩并发(方案A)arm1=20/arm0=14/arm5=3shard · arm5 收口 500/500 · arm4 补题完成(缺 django-15732 已收口 500/500)
+             当前动作:    wake1632 11:09: 例行巡检。方案A 已落地，done arm0/1/2/3/4/5=397/328/500/500/500/500。arm0(14)/arm1(20) 均正常运行，无新 429。
                        下一步:      等 arm0(~107 django)/arm1(~178 medium) 收口 → eval_doubao_6x500.sh + gen_report_6way + archive_traces_by_runtag.py 打包 trace。报告须标「分段并发」(arm0/1/5 后半段 14/20/3shard vs 前半段 8/8/1shard) + 用逐 ID 比对复核 6 臂 done 数 + 单列 arm1 的 429/quota-blocked 题。
              阻塞:         无
         ERROR_COUNT:  0
