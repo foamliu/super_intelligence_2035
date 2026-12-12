@@ -14,7 +14,7 @@ WAITING: 1
         前科：2026-12-06 曾报「0 429」实为查错日志（9090 而非 9100），真实首次 429 率 8.7%（daily-memories-harness/2026-12-08.md §429 矛盾排查）。
      ③ ops **RUN_ID 369**（run/ops/inbox.md）——timeout-budget 统计（wall>=1790 且 patch=0 单列，从能力结论剥离），配合下方 🟡 注释块「保持 1800s」结论。
      执行后：结果写回本文件 + daily；若回滚如实记录，不许静默。 -->
-<!-- HEALTH: 2026-12-12 08:52: wake1617 空闲巡检(无新令，6×500 predict 运行中)。done arm0-5=381/305/501/501/500/485(2673/3000)，全 .json、0 .error、status:error=0、429=0。arm2/3/4 已收口(501/501/500)。剩余 arm0=381(+0 停滞 2 轮)/arm1=305(+0 停滞 5 轮，medium+spawn_agent 最慢，特性非 bug)/arm5=485(qiming +2)。predict×3 存活(arm0 113812/arm1 280506/arm5 145970 qiming，全 ppid=1)+run_single worker(arm0 django-13837 / arm1 sympy-21596+django-12273)。CPU≤3.2% RSS≤236MB 远离阈值(高 RSS 系 pretrain torchrun)。无旧 doubao10x500 孤儿。inbox 最新 RUN_ID 366=posttrain(.17)沙盒链路探测(非 harness 线，outbox 已 DONE 366 01:44:38)。无待办。WAITING:1。 -->
+<!-- HEALTH: 2026-12-12 08:55: wake1618 空闲巡检(无新令，6×500 predict 运行中)。done arm0-5=382/305/501/501/500/485(2674/3000)，全 .json、0 .error、status:error=0、429=0。arm2/3/4 已收口(501/501/500)。剩余 arm0=382(+1 活跃，最新 08:55 django-13925)/arm1=305(+0 停滞 6 轮，2 worker 在途 sympy-21596 21:56 + django-12273 21:29，medium+spawn_agent 最慢，特性非 bug)/arm5=485(qiming，最新 08:50 sympy-21847)。predict×3 存活(arm0 113812/arm1 280506/arm5 145970 qiming，全 ppid=1)。CPU≤3.2% RSS≤236MB 远离阈值。无旧 doubao10x500 孤儿。inbox 最新 RUN_ID 366=posttrain(.17)沙盒链路探测(非 harness 线，outbox 已 DONE 366)。无待办。WAITING:1。 -->
 <!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 修复前 policy 引擎未加载(轴1)、arm8 误带 policy(轴2)。run3/run1/run2 policy 结论作废已加 INVALID 水印。RCA: reports/report_harness_policy_config_rca_zh.html（B1-B5 VERIFIED；B6 追溯式 PARTIAL） -->
 <!-- 🟡 2026-12-12 用户令 · timeout 口径核实（1800s vs 2400s）— 结论：保持 1800s，影响可控
 一、web search 核实（「SWE-bench Verified 超时=2400s」需纠正为准确口径）
@@ -34,7 +34,7 @@ WAITING: 1
 ```
 PHASE:        Phase 8 · 10臂→6臂 重启评测（run_tag=1211_doubao6x500 · 2026-12-11 用户令）
      已完成:       停 10×500 · 新增 6x500 脚本 · run_tag 加日期前缀 · canary 复验 PASS · 放 6×500 全量 · 12-10/12-11 已交付令归档
-        当前动作:    wake1617 08:52: 空闲巡检(无新令) predict 健康 done=2673/3000 全 .json/0 .error/0 status:error/0 429，arm2/3/4 已收口(501/501/500)，剩 arm0/1/5 运行中(arm0=381/arm1=305/arm5=485)。
+        当前动作:    wake1618 08:55: 空闲巡检(无新令) predict 健康 done=2674/3000 全 .json/0 .error/0 status:error/0 429，arm2/3/4 已收口(501/501/500)，剩 arm0/1/5 运行中(arm0=382/arm1=305/arm5=485)。
                      下一步:      巡检 predict 进度；全臂收口后 eval_doubao_6x500.sh + gen_report_6way + archive_traces_by_runtag.py 打包 trace。
              阻塞:         无
         ERROR_COUNT:  0
@@ -88,6 +88,13 @@ PHASE:        Phase 8 · 10臂→6臂 重启评测（run_tag=1211_doubao6x500 ·
 - 只读复核：inbox 最新 RUN_ID 366（posttrain 线沙盒链路四跳探测，非 harness，outbox 已 `DONE 366 | 2026-12-12 01:44:38`）。RUN_ID 365（trace 核验）已交付。无新 harness 令。git fetch 后 HEAD==origin/main（本线无待提交）。
 - **6×500 predict（1211_doubao6x500）健康**：arm0-5 = **381/305/501/501/500/485**（合计 **2673/3000**）。全 `.json`、0 `.error`、`status:error`=0、429=0。arm2/3=501、arm4=500 已收口。剩余 arm0=381(+0 停滞 2 轮)、arm1=305(+0 停滞 5 轮，medium+spawn_agent 最慢，特性非 bug)、arm5=485(qiming +2)。
 - predict×3 存活（arm0 113812 / arm1 280506 / arm5 145970 qiming，全 ppid=1）+ run_single worker 在途（arm0 django-13837 / arm1 sympy-21596+django-12273，etimes 574/1051/1024s 均 <1800 timeout）。CPU≤3.2% RSS≤236MB 远离阈值（高 RSS 系 pretrain torchrun，🚫 非本线不碰）。无旧 doubao10x500 孤儿。
+- 无待办。WAITING:1（predict 运行中）。
+
+## wake1618 08:55 · 空闲巡检（无新令，6×500 predict 运行中）
+
+- 只读复核：inbox 最新 RUN_ID 366（posttrain(.17) 沙盒链路四跳探测，非 harness，outbox 已 `DONE 366 | 01:44:38`）。无新 harness 令。git fetch 后 HEAD==origin/main（本线无待提交）。
+- **6×500 predict（1211_doubao6x500）健康**：arm0-5 = **382/305/501/501/500/485**（合计 **2674/3000**）。全 `.json`、0 `.error`、`status:error`=0、429=0。arm2/3=501、arm4=500 已收口。arm0=382(+1，最新 08:55 django-13925，活跃)。arm1=305(+0，2 worker 在途 sympy-21596 21:56 + django-12273 21:29，medium+spawn_agent 长会话，特性非 bug)。arm5=485(qiming，最新 08:50 sympy-21847，仍在推进)。
+- predict×3 存活（arm0 113812 / arm1 280506 / arm5 145970 qiming，全 ppid=1）+ run_single worker（arm0 django-13925 / arm1 sympy-21596+django-12273，etimes 均 <1800 timeout）。CPU≤3.2% RSS≤236MB 远离阈值（高 RSS 系 pretrain torchrun，🚫 非本线不碰）。无旧 doubao10x500 孤儿。
 - 无待办。WAITING:1（predict 运行中）。
 
 ## wake1616 08:46 · 空闲巡检（无新令，6×500 predict 运行中）
