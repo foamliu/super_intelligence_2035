@@ -1,10 +1,10 @@
-WAITING: 0 — **🟢 训练健康(iter≈470270/700k·loss=1.579(avg20=1.514)·grad-norm=0.090·lr=1e-3·step~7.9s·16GPU全活(.12 8×100%+.29 8×97-100%)·0NaN·0Skip·470k ckpt✅·470k L1 eval RUNNING(llama-server PID276860·port8191·06:05起·gguf_lmeval_run PID293295·8task limit100·output dir空=仍在跑)·470k L2 eval RUNNING(HF·GSM8K 24/100·4.2%·~72s/prob·ETA gsm8k~08:08·后续math/humaneval/mbpp/bbh/mmlu)·460k L1+L2 ✅COMPLETE·报告已刷新(0TODO)·MiniCPM5-2B参照线✅·next ckpt=472000(ETA~10:00)·ETA~2027-01-03**
+WAITING: 0 — **🟢 训练健康(iter≈470310/700k·loss=1.523(avg20=1.485)·grad-norm=0.096·lr=1e-3·step~7.9s·16GPU全活(.12 8×80-100%+.29 8×100%)·0NaN·0Skip·470k ckpt✅·470k L1 eval RUNNING(llama-server PID276860·port8191·06:05起·gguf_lmeval_run PID293295·8task limit100·output dir空=仍在跑)·470k L2 eval RUNNING(HF·GSM8K 27/100·3.7%·~72s/prob·ETA gsm8k~08:08·后续math/humaneval/mbpp/bbh/mmlu)·460k L1+L2 ✅COMPLETE·报告已刷新(0TODO)·MiniCPM5-2B参照线✅·next ckpt=472000(ETA~10:00)·ETA~2027-01-03**
 
 > MiniCPM5-2B 参照 L1 Avg=66.12% / L2 Avg=58.50%（llama.cpp, limit=100）
 
-> 📋 **心跳（06:37·12-13）· ✅ 训练健康·iter≈470270/700k(TB step=470270·loss=1.579·avg20=1.514·grad-norm=0.090·lr=1e-3·step~7.9s·0NaN/0Skip)·.12 8×100%/75GB+.29 8×97-100%/75GB(16GPU全活)·**470k ckpt✅**·460k L1+L2 ✅COMPLETE·L1 autoqueue(PID3110126·470k eval RUNNING·llama-server PID276860 port8191·gguf_lmeval_run PID293295·output dir空=仍在跑)·L2 autoqueue(PID2611414·470k eval RUNNING·GSM8K 24/100·4.2%·~72s/prob CPU·ETA gsm8k~08:08·后续math/humaneval/mbpp/bbh/mmlu)·next ckpt=472000(ETA~10:00)·**下轮**:监控470k L1+L2 eval完成→刷新报告→监控训练
+> 📋 **心跳（06:40·12-13）· ✅ 训练健康·iter≈470310/700k(TB step=470310·loss=1.523·avg20=1.485·grad-norm=0.096·lr=1e-3·step~7.9s·0NaN/0Skip)·.12 8×80-100%/75GB+.29 8×100%/75GB(16GPU全活)·**470k ckpt✅**·460k L1+L2 ✅COMPLETE·L1 autoqueue(PID3110126·470k eval RUNNING·llama-server PID276860 port8191·gguf_lmeval_run PID293295·output dir空=仍在跑·~35min elapsed)·L2 autoqueue(PID2611414·470k eval RUNNING·GSM8K 27/100·3.7%·~72s/prob CPU·ETA gsm8k~08:08·后续math/humaneval/mbpp/bbh/mmlu)·next ckpt=472000(ETA~10:00)·**下轮**:监控470k L1+L2 eval完成→刷新报告→监控训练
 
-> 📦 06:35 心跳已归档（iter≈470237·step~7.9s·0NaN·ckpt=470k·L1+L2 eval RUNNING）
+> 📦 06:37 心跳已归档（iter≈470270·step~7.9s·0NaN·ckpt=470k·L1+L2 eval RUNNING）
 
 > 📦 07:00 心跳已归档（iter≈470186·step~7.9s·0NaN·ckpt=470k·L1+L2 eval RUNNING）
 > 📦 06:45 心跳已归档（iter≈470141·step~7.8s·0NaN·ckpt=470k·L1+L2 eval RUNNING）
