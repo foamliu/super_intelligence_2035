@@ -71,9 +71,8 @@ realbin=0 无需沙盒，不阻塞。
 ## 台账登记
 - live_eval_changes.tsv 追加 1 行（口径变更=断言增加，必登记）。
 - live_eval_review_nonlite_D.tsv 2 行 fcntl LOCK_EX 更新：
-  FarMegCouplingCompare → r2435-桩体检-na-reconfirm / NA-reconfirm
-  ShiftIntervalReport → r2435-桩体检-gapfix / NA-reconfirm(gapfix)
-  （注：round tag 标 r2435 系沿用 MEMORY 最新轮次编号习惯；实际本轮流水 r2454）
+  FarMegCouplingCompare → r2454-桩体检-na-reconfirm / NA-reconfirm
+  ShiftIntervalReport → r2454-桩体检-gapfix / NA-reconfirm(gapfix)
 
 ## 心跳
 LIVE-NL: D review=55→57/485 · REQ=2(done 1) · OPT=2 · NA=34 · 判分契约-GAP-FIX=5
