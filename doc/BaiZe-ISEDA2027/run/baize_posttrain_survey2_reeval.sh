@@ -28,7 +28,7 @@ declare -A JSONL_MAP=(
   # nemotron-3-nano-4b: rc=143, no JSONL — skip
   # granite-4.2-3b: rc=143, no JSONL — skip
   ["lfm2.5-2.6b"]="completed_code_generation_2026_1212_112722.jsonl"
-  # gemma-4-e2b: pending
+  ["gemma-4-e2b"]="completed_code_generation_2026_1212_142735.jsonl"
   # qwen4-35b-a3b: pending
 )
 
