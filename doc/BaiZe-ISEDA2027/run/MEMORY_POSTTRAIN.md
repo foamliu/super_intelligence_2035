@@ -5,26 +5,27 @@
 
 WAITING: 0
 
-> 🟡 **wake1573（2026-12-12 15:50 · sandbox .75 partial recovery: 5/6 tunnel ports OPEN (8652 closed), but run_code POST times out — .75 services still not executing code · #8 gemma-4-e2b codegen 61/158 .py ~1.3py/min ETA~17:05 · resume PID 1810610 healthy · reeval still blocked infra）**：
-> - **🔴 sandbox .75 status update**: Tunnel .17→36.15 UP (ssh -p3333 hostname=hfeg0tedaap02). TCP ports 8664/8665/8653/8669/8668 now OPEN (was all timeout in wake1572), but `POST /v1/run_code` on 8664/8665/8653 all return HTTP 000 (curl timeout 30s), 8669 hung >120s. **Ports open but .75 services not executing code — still infra broken.** Only 8652 remains closed.
-> - **infra**：RAG :9003 UP / MCP :18888 UP (SSE responding, codegen progressing) / vLLM :8097 UP (gemma-4-e2b, GPU4 39109MB, 100% util, V1+V2+V4 PASS) / SSH tunnel .17→.15 UP (port 3333, hostname=hfeg0tedaap02)
+> 🟡 **wake1574（2026-12-12 15:58 · sandbox .75 unchanged: 5/6 ports OPEN health=200 but run_code POST hangs 60s+ 0 bytes · #8 gemma-4-e2b codegen 65/158 .py · resume PID 1810610 healthy 1h33m · reeval still blocked infra）**：
+> - **🔴 sandbox .75 status**: Tunnel .17→36.15 UP. Ports 8664/8665/8653/8669/8668 OPEN (health=200), 8652 closed. **But `POST /v1/run_code` on 8664 hangs: TCP connects, request sent, 0 bytes received after 60s timeout. Services not executing code — still infra broken.**
+> - **infra**：RAG :9003 UP (4049 api_descriptions, 11744 docs) / MCP :18888 UP / vLLM :8097 UP (gemma-4-e2b, GPU4 39109MB, 100% util) / SSH tunnel UP
 > - **GPU**：GPU0-3=root SGLang(Qwen3.8-27B TP4 ~44GB/卡,0% util) / GPU4=vLLM gemma-4-e2b(39109MB,100% util codegen) / GPU5 空 / GPU6=vision(4911MB,26% util) / GPU7 空
-> - **survey2 进展**：resume script PID 1810610 healthy (5094s elapsed), auto-running #8→#9.
+> - **survey2 进展**：resume script PID 1810610 healthy (1h33m elapsed), 9 cline workers active, auto-running #8→#9.
 >   - **#1-7 DONE (all eval infra_fail sandbox)**: #1 llama(158 .py) / #2 minicpm5-1b(5 .py) / #3 minicpm5-2b(129 .py) / #4 nemotron(0 .py,rc=143) / #5 granite(0 .py,rc=143) / #6 lfm2.5-8b-a1b(57 .py,rc=124) / #7 lfm2.5-2.6b(158 entries,85 .py,V4 PASS,rc=124)
->   - **#8 gemma-4-e2b** 🔄 CODEGEN RUNNING (vLLM :8097, V1+V2+V4 PASS, started 14:27:34, 61/158 .py at 15:50, ~1.3py/min, ETA~17:05, batch=2026_1212_142734, codegen dir=/home/app.e0031982/eda_code_eval/2026_1212_142735/)
+>   - **#8 gemma-4-e2b** 🔄 CODEGEN RUNNING (vLLM :8097, V1+V2+V4 PASS, started 14:27:34, 65/158 .py at 15:58, batch=2026_1212_142734, codegen dir=/home/app.e0031982/eda_code_eval/2026_1212_142735/)
 >   - **#9 qwen4-35b-a3b** ⬜ pending (after #8, SGLang engine — may need vLLM fallback if SGLang can't serve MoE)
 > - **codegen JSONLs available** for reeval: llama(`2026_1211_182838`), minicpm5-1b(`2026_1211_184014`), minicpm5-2b(`2026_1211_220615`), lfm2.5-8b-a1b(`2026_1212_061405`), lfm2.5-2.6b(`2026_1212_112722`)
-> - **reeval plan**: once sandbox .75 run_code functional → `bash baize_posttrain_survey2_reeval.sh` → re-eval #1/#2/#3/#6/#7/#8/#9 (nemotron+granite skipped: no JSONL). Script auto-finds #8/#9 JSONLs via orch log dynamic lookup.
+> - **reeval plan**: once sandbox .75 run_code functional → `bash baize_posttrain_survey2_reeval.sh` → re-eval #1/#2/#3/#6/#7/#8/#9 (nemotron+granite skipped: no JSONL). Script has built-in sandbox check, auto-aborts if run_code broken.
 > - **12-09 order 7 models all complete ✅** (verified: Qwen3.5-4B=33.54% / Qwen3.5-9B=46.20% / Gemma4-E2B=4.43% / Gemma4-E4B=34.18% / Phi-4-mini=0%(infra) / Granite4.2-8B=0%(infra) / Ministral3-8B=39.24%) / **GLM-5.2 done 74.05% ✅** / survey1 17 models HTML report ✅
 > - **plan**: resume script auto-runs #8 codegen+eval(will fail sandbox)→#9 codegen+eval(will fail sandbox); after sandbox run_code functional, run reeval script; main SFT/RL blocked pretrain ckpt ETA≈2027-01-04
 > - **pretrain**：iter~463k/700k, ETA≈2027-01-04
 > - **loop**：posttrain loop PID 495769 running
 > - **git**：fetch OK, no new commits since wake1570
 >
-> 📦 **wake1572（2026-12-12 15:33 · sandbox .75 all ports timeout · #8 55/158 .py · superseded）**→ Ports now 5/6 OPEN but run_code still times out. Now 61/158 .py.
-> 📦 **wake1571（2026-12-12 15:26 · sandbox .75 100% loss from .15 · #8 40/158 .py · superseded）**→ V4 PASS confirmed, now 61/158 .py.
-> 📦 **wake1570（2026-12-12 15:15 · #8 27/158 .py · superseded）**→ V4 not yet checked, now confirmed PASS.
-> 📦 **wake1569（2026-12-12 15:00 · sandbox .75 pingable from .17 but run_code read-timeout · superseded）**→ #8 codegen 23/158 .py at 15:00, resume script healthy.
+> 📦 **wake1573（2026-12-12 15:50 · sandbox .75 5/6 ports OPEN but run_code times out · #8 61/158 .py · superseded）**→ Now 65/158 .py, sandbox unchanged.
+> 📦 **wake1572（2026-12-12 15:33 · sandbox .75 all ports timeout · #8 55/158 .py · superseded）**→ Ports now 5/6 OPEN but run_code still times out.
+> 📦 **wake1571（2026-12-12 15:26 · sandbox .75 100% loss from .15 · #8 40/158 .py · superseded）**→ V4 PASS confirmed.
+> 📦 **wake1570（2026-12-12 15:15 · #8 27/158 .py · superseded）**→ V4 confirmed PASS.
+> 📦 **wake1569（2026-12-12 15:00 · sandbox .75 pingable but run_code read-timeout · superseded）**→ #8 codegen 23/158 .py at 15:00.
 
 > 📦 **wake1489-1502（2026-12-11 16:50-21:08 · heartbeat+survey2启动 · 均已被取代）**→ 要点：infra UP, survey1 闭合, survey2 启动, V1-V4 验证通过, git conflict resolved, all 9 weights confirmed.
 
@@ -100,9 +101,9 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake1573。**🔴 sandbox .75 partial recovery: 5/6 tunnel ports OPEN but run_code POST times out (services not executing code) · survey2 #8 gemma-4-e2b codegen RUNNING(61/158 .py, V4 PASS, ~1.3py/min, ETA~17:05) · #1-7 DONE(all eval infra_fail) · #9 pending · reeval blocked infra · 所有 9 模型 downloaded ✅ · 12-09 order 7 models all complete ✅(verified) · GLM-5.2 done 74.05% ✅**。**完整 survey1 结果**：GLM-5.2(cloud)=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(infra) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain step≈463k/700k ETA≈2027-01-04。
+- PHASE: posttrain-wake1574。**🔴 sandbox .75 unchanged: 5/6 ports OPEN health=200 but run_code POST hangs 60s+ 0 bytes · survey2 #8 gemma-4-e2b codegen RUNNING(65/158 .py, V4 PASS) · #1-7 DONE(all eval infra_fail) · #9 pending · reeval blocked infra · 所有 9 模型 downloaded ✅ · 12-09 order 7 models all complete ✅(verified) · GLM-5.2 done 74.05% ✅**。**完整 survey1 结果**：GLM-5.2(cloud)=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(infra) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain step≈463k/700k ETA≈2027-01-04。
   - 已完成: P0-P3预备✅;R1-R211✅;A0 5-run✅;A1 5-run✅;**survey1 17模型全部闭合✅**;GLM-5.2 4-run✅;**HTML 报告更新至 17 模型最终版✅**;**reeval script fixed+updated✅**。
-  - **进行中**: survey2 resume script (PID 1810610, /tmp/survey2_resume_8_9.sh) — auto-running #8-9：✅#1-7 DONE(all eval infra_fail sandbox) → 🔄#8 gemma-4-e2b(codegen RUNNING, vLLM :8097 V1+V2+V4 PASS, 61/158 .py at 15:50, ~1.3py/min, ETA~17:05) → ⬜#9 qwen4-35b-a3b。
+  - **进行中**: survey2 resume script (PID 1810610, /tmp/survey2_resume_8_9.sh) — auto-running #8-9：✅#1-7 DONE(all eval infra_fail sandbox) → 🔄#8 gemma-4-e2b(codegen RUNNING, vLLM :8097 V1+V2+V4 PASS, 65/158 .py at 15:58) → ⬜#9 qwen4-35b-a3b。
   - 下一步: **resume script auto-runs #8 codegen+eval(will fail sandbox)→#9 codegen+eval(will fail sandbox); after sandbox .75 run_code functional, run `bash baize_posttrain_survey2_reeval.sh` to re-eval #1/#2/#3/#6/#7/#8/#9; 主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-04**。
   - GPU 现状: GPU0-3=root SGLang(Qwen3.8-27B TP4 ~44GB/卡) / GPU4=vLLM gemma-4-e2b(39109MB,100% util codegen) / GPU5 空 / GPU6 空 / GPU7 空。
 - 阻塞: R0=诚实负结果(proxy reward 无方向信号);R2 5-run mean≈0.475% decisively负;RL 基座=MiniCPM5-2B/SFT step105。verl 0.4.0 GRPO 结论性 BLOCKED(自写单进程 GRPO loop 替代)。**正式 SFT/RL 阻塞于 pretrain ckpt ETA≈2027-01-03**。
