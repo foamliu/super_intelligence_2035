@@ -1,13 +1,13 @@
 WAITING: 0
 
-> 🚀 wake#28500 2026-12-12 22:46 · **心跳 · 报告 v310 更新 · P12 DPO step 250/300（adapter@250 saved · log=250 · elapsed=22471s ≈ 6h14m · PID 1932358 活跃）· ETA ~75min ≈ 00:01 · 稀疏信号持续 · watcher 链 alive · infra 仍 down**：
-> **P12 DPO**：PID 1932358 活跃（step 250/300 · adapter@250 saved · ~89.9s/step · 剩 ~50 step · ETA ~75min ≈ 00:01）· ⚠️ 稀疏信号持续（25 步中仅 step 10/50 有效 pairs>0 · 其余 23 步 pairs=0 loss=0 无梯度）。
+> 🚀 wake#28600 2026-12-12 22:55 · **心跳 · 报告 v311 更新 · P12 DPO step 260/300（adapter@250 saved · log=260 · elapsed=23292s ≈ 6h28m · PID 1932358 活跃）· ETA ~60min ≈ 23:55 · 稀疏信号持续 · watcher 链 alive · infra 仍 down**：
+> **P12 DPO**：PID 1932358 活跃（step 260/300 · adapter@250 saved · ~89.6s/step · 剩 ~40 step · ETA ~60min ≈ 23:55）· ⚠️ 稀疏信号持续（26 步中仅 step 10/50 有效 pairs>0 · 其余 24 步 pairs=0 loss=0 无梯度）。
 > **watcher 链**：① eval watcher PID 1566248 alive（elapsed 51280s）· ② McNemar watcher PID 2068340 alive（elapsed 13011s）。
 > **infra**：.75+36.15 仍不可达=infra（36.15:22 CLOSED · :3333 CLOSED）· MCP :18888 OPEN。
-> **git**：vision 最新 commit b528c67cb6 已在 origin/main · origin/main 新增 3 条别线 commit（designflow/harness/merge），不碰 vision 文件。
+> **git**：vision 最新 commit b528c67cb6 已在 origin/main · origin/main 新增 3 条别线 commit（designflow/data/pretrain），不碰 vision 文件。
 > **下一步**：① P12 DPO 训练完成 → eval watcher 自动 eval → McNemar watcher 自动分析；② P12 结果出后更新报告 + 论文回填（如显著）；③ 方案 A/F（待 36.15+.75 恢复）。**WAITING: 0**。
 
-> 📦 wake#28400（2026-12-12 22:41 · 心跳 · 报告 v309 · P12 DPO step 240/300）已降级至下方历史区。
+> 📦 wake#28500（2026-12-12 22:46 · 心跳 · 报告 v310 · P12 DPO step 250/300）已降级至下方历史区。
 
 > 📦 wake#27900（2026-12-12 22:10 · 报告 v307 · P12 DPO step 230/300）已降级至下方历史区。
 
@@ -147,13 +147,13 @@ WAITING: 0
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | P11 VA-SPO ✅ 全闭合 77.5%±0% · 🔄 P12 DPO 训练中（step ~250/300 · log=250 · elapsed=22471s · ETA ~75min · ⚠️ 稀疏信号持续 · PID 1932358 · port 30015 · GPU6）· wake#28500 |
+| PHASE | P11 VA-SPO ✅ 全闭合 77.5%±0% · 🔄 P12 DPO 训练中（step ~260/300 · log=260 · elapsed=23292s · ETA ~60min · ⚠️ 稀疏信号持续 · PID 1932358 · port 30015 · GPU6）· wake#28600 |
 | WAITING | 0 |
 | 已完成 | P0-P11 全闭合✅ · 论文 P0-P11 回填+clean compile✅ · token 选择器全 9 臂✅ · P11 77.5% vs P10 p=1.0 完全一致(动态 clipping 零效果)✅ · P10 77.5% vs P0 p=0.0004 显著正 vs P8 p=0.022 显著正(fix 生效) vs P7 p=0.180 NS✅ · P9 80.0% vs P0 NS vs P7 NS✅ · P8 GRPO 70.83% vs P7 p=0.0026 显著负✅ · P7 82.5% 新高✅ · P6 76.67%✅ · WaveView p=0.008✅ · 方法论报告✅ · 评测集 120 题 18 技能✅ |
-| 当前动作 | P12 DPO 🔄 训练中（step ~250/300 · log=250 · elapsed=22471s ≈ 6h14m · ETA ~75min ≈ 00:01 · ⚠️ 稀疏信号持续 · PID 1932358 · `stage3_p12_dpo.py` · beta=0.1 · 从 P7 adapter 继续 · port 30015 · GPU6 · watcher PID 1566248 自动 eval）· 报告 v310 |
+| 当前动作 | P12 DPO 🔄 训练中（step ~260/300 · log=260 · elapsed=23292s ≈ 6h28m · ETA ~60min ≈ 23:55 · ⚠️ 稀疏信号持续 · PID 1932358 · `stage3_p12_dpo.py` · beta=0.1 · 从 P7 adapter 继续 · port 30015 · GPU6 · watcher PID 1566248 自动 eval）· 报告 v311 |
 | 下一步 | P12 DPO eval → McNemar vs P7/P0/P8/P10/P11 + 论文回填（如显著） · 方案 A/F（36.15+75 待恢复） |
 | 阻塞 | .75+36.15 不可达=infra |
-| 更新 | **2026-12-12 (wake#28500)**：心跳 · P12 DPO step ~250/300（log=250 · elapsed=22471s）· ETA ~75min · 稀疏信号持续 · watcher 链 alive · infra 仍 down · 报告 v310 更新 · git 同步。 |
+| 更新 | **2026-12-12 (wake#28600)**：心跳 · P12 DPO step ~260/300（log=260 · elapsed=23292s）· ETA ~60min · 稀疏信号持续 · watcher 链 alive · infra 仍 down · 报告 v311 更新 · git 同步。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
