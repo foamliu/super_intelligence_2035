@@ -1,8 +1,8 @@
-WAITING: 0 — **🟢 训练健康(iter~461053·loss=1.562·grad-norm=0.114·lr=0.001·loss-scale=1.0·0NaN·0Skip·step~7.8-8.1s·16GPU全活)·**460k L1 ✅COMPLETE Avg=60.0%(↑新高!)·**460k L2 RUNNING(GSM8K✅7.0%·MATH 15/100 RUNNING·4tasks后·ETA~14:00)·ckpt=460000(✅08:04)·next=462k(ETA~12:30)·next eval=470k·L1 autoqueue自动刷新报告(含460k L1+参照线)·ETA~2027-01-03**
+WAITING: 0 — **🟢 训练健康(iter~461095·loss=1.572·16GPU全活·.12 8×96-100%+.29 8×100%)·**460k L1 ✅COMPLETE Avg=60.0%(↑新高!)·**460k L2 RUNNING(GSM8K✅7.0%·MATH 23/100 RUNNING·acc=0/23·~41s/prob·后续humaneval/mbpp/bbh/mmlu·ETA~14:00)·ckpt=460000(✅08:04)·next=462k(ETA~12:30)·next eval=470k·L1 autoqueue自动刷新报告(含460k L1+参照线)·ETA~2027-01-03**
 
 > MiniCPM5-2B 参照 L1 Avg=66.12% / L2 Avg=58.50%（llama.cpp, limit=100）
 
-> 📋 **心跳（10:22·12-12）· ✅ 训练健康·iter~461053/700k(TB step=461053·lm loss=1.562·grad-norm=0.114·lr=0.001·loss-scale=1.0·step~7.8-8.1s·0NaN·0Skip)·.12 8×92-100%/75GB(16GPU全活)·**460k L1 ✅COMPLETE**: Avg=60.0%(↑新高!) · L2 autoqueue(PID2611414 alive·460k GSM8K✅7.0%·MATH 15/100 RUNNING·ETA~14:00全6集完)·L1 autoqueue(PID3110126 alive·done 460k·自动刷新报告·sleeping→470k)·报告已刷新(含460k L1+MiniCPM5-2B参照线)·next ckpt=462000(ETA~12:30)·next eval=470k·eval未拖训练·**下轮**:监控训练→等460k L2完成(~14:00)→报告自动含460k L2
+> 📋 **心跳（10:30·12-12）· ✅ 训练健康·iter~461095/700k(TB step=461095·lm loss=1.572·16GPU全活·.12 8×96-100%+.29 8×100%)·**460k L1 ✅COMPLETE**: Avg=60.0%(↑新高!) · L2 autoqueue(PID2611414 alive·460k GSM8K✅7.0%·MATH 23/100 RUNNING acc=0/23 ~41s/prob·ETA~14:00全6集完)·L1 autoqueue(PID3110126 alive·done 460k·sleeping→470k)·报告已刷新(含460k L1+MiniCPM5-2B参照线)·next ckpt=462000(ETA~12:30)·next eval=470k·eval未拖训练·**下轮**:监控训练→等460k L2完成(~14:00)→报告自动含460k L2
 
 > 📦 10:15 心跳已归档（iter~461001·460k L1 Avg=60.0%·460k L2 GSM8K✅7.0% MATH RUNNING）
 
