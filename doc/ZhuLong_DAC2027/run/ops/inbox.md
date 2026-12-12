@@ -1,5 +1,75 @@
 # OPS INBOX — 运维下发命令（外部运维编辑，中继只读）
-<!-- RUN_ID: 146 -->
+<!-- RUN_ID: 147 -->
+## RUN_ID 147 — **扫描 .75 的 8650–8670 共 21 端口（只读 · 用户令 2026-12-12）**
+
+> **用户原话**：「安排 zhulong 扫描一下 .75 服务器 8650-8670 这21个端口」+「你可以试试用 36.15 机器上的 ops 中继探查 .75 的 8650-8670 端口」。
+> **背景**：`10.129.32.75` 被判「整机宕」已 **26 次复检**（wake#2602~2627，~21.5h），但**只探过 8670 和 :22**。
+> 若服务是**端口漂移**而非整机宕，只测这两点会一直误判。本块一次扫完 21 个端口做区分。
+> **只读**：🚫 不 kill / 不重启服务 / 不重启 hub / 不 resume r44 / 不动 roster。
+
+```bash
+set -u
+IP=10.129.32.75
+H="/tmp/zh_scan_8650_8670_$(date +%Y%m%d_%H%M%S)"
+mkdir -p "$H"
+echo "=== RUN_ID 147 | scan $IP:8650-8670 | $(date '+%F %T') | host=$(hostname) ==="
+
+echo "== A. 主机存活判定（避免把「主机宕」误报成「端口全关」）=="
+ping -c 3 -W 2 "$IP" 2>&1 | tail -3
+echo "-- 22 端口（基线）--"
+timeout 5 bash -c "echo > /dev/tcp/$IP/22" 2>/dev/null && echo "  22 OPEN" || echo "  22 closed/timeout"
+
+echo ""
+echo "== B. 8650-8670 逐端口扫描（TCP connect，2s 超时）=="
+OPEN=""
+for p in $(seq 8650 8670); do
+  if timeout 2 bash -c "echo > /dev/tcp/$IP/$p" 2>/dev/null; then
+    echo "  $p OPEN"
+    OPEN="$OPEN $p"
+  else
+    echo "  $p closed"
+  fi
+done
+
+echo ""
+echo "== C. 结果汇总 =="
+if [ -z "$OPEN" ]; then
+  echo "  RESULT: 21/21 全 closed（无端口漂移）"
+else
+  echo "  RESULT: OPEN 端口 =$OPEN"
+  echo "  ⇒ 疑似端口漂移，逐个做指纹（见 D）"
+fi
+
+echo ""
+echo "== D. 对 OPEN 端口做指纹（http_code + banner）=="
+for p in $OPEN; do
+  echo "--- port $p ---"
+  timeout 5 curl -sS -m 4 -o /dev/null -w "  http_code=%{http_code}\n" "http://$IP:$p/" 2>&1
+  timeout 5 curl -sS -m 4 "http://$IP:$p/" 2>&1 | head -c 200
+  echo ""
+done
+
+echo ""
+echo "== E. 对照：本机已知端口（看是否只有 .75 挂了）=="
+for p in 8670 8664 8653 8669 22; do
+  timeout 2 bash -c "echo > /dev/tcp/127.0.0.1/$p" 2>/dev/null \
+    && echo "  localhost:$p OPEN" \
+    || echo "  localhost:$p closed"
+done
+
+echo ""
+echo "== F. 判定提示（照此下结论）=="
+echo "  ping 通 + 22 开 + 有 OPEN   ⇒ 端口漂移（主机活着）"
+echo "  ping 通 + 22 通 + 21 全关   ⇒ 服务全挂但主机在线"
+echo "  ping 不通 + 22 timeout + 全关 ⇒ 确认整机宕"
+echo "  ping 不通 但有端口 OPEN     ⇒ 异常（防火墙/NAT），不下结论"
+
+echo "=== DONE 147 | $(date '+%F %T') | artifacts: $H ==="
+```
+
+**输出**
+```
+
 ## RUN_ID 146 — **确认 zhulong agent 工作副本是否已拉到新任务书（只读）**
 
 > 背景：22:43 已在 `doc/ZhuLong_DAC2027/run/ZHULONG_TASK.md` 顶部下发「EDA-Flow-Bench 重定位 + 消融设计 + 计划书」新令；
