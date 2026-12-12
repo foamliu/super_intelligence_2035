@@ -5,19 +5,20 @@
 
 WAITING: 0
 
-> 🟡 **wake1594（2026-12-12 20:52 · .75 CODE EXEC STILL BROKEN · #9 codegen 91/158 .py · ETA ~1h45m）**：
-> - **🟡 SANDBOX .75 CODE EXEC BROKEN**: All 6 ports (8652/8653/8664/8665/8668/8669) health=OK but `/v1/run_code` returns empty (curl exit=28 timeout). SSH to .75 from .17 AND 36.15 both timeout (port 22 blocked). Tried `/restart` + `/v1/restart` endpoints with JSON body → empty (timeout). **Infra — not fixable from posttrain, needs ops to physically restart sandbox service on .75.**
-> - **infra**：RAG :9003 UP(4049 api_desc + 5035 skill_desc) / MCP :18888 LISTEN / vLLM :8097 UP(qwen4-35b-a3b,GPU4 40859MB,~70 tok/s, 1 running 7 waiting) / **.75 host UP (ping 0.3ms) but code exec timeout on ALL ports**
-> - **GPU**：GPU0-3=root SGLang(Qwen3.8-27B TP4 ~44GB/卡) / GPU4=vLLM qwen4-35b-a3b(40859MB,codegen) / GPU5 空 / GPU6=vision(21558MB) / GPU7 空
-> - **#9 qwen4-35b-a3b** 🔄 CODEGEN RUNNING: batch dir `2026_1212_182730`, PID 2031616 (8 workers), restart script PID 2029679. **91/158 .py generated** (up from 88 at wake1593). vLLM actively serving (latest .py at 20:51:50). Rate ~0.63/min → ETA ~1h45m (~22:38). Restart script auto: finish codegen → V4 trace check → eval (expected infra_fail) → summary → cleanup vLLM.
-> - **V1-V4 re-verified (all PASS)**: V1 curl :8097→qwen4-35b-a3b✅ / V2 providers.json→model=qwen4-35b-a3b baseUrl=:8097✅ / V3 VRAM=40859MB✅ / V4 trace modelInfo={} (no cloud leak)✅
-> - **reeval script**: `baize_posttrain_survey2_reeval.sh` ready — 7 models, checks sandbox POST /v1/run_code before proceeding. **Still blocked.**
+> 🟡 **wake1595（2026-12-12 21:00 · .75 HOST NOW COMPLETELY DOWN · #9 codegen 93/158 .py · V1-V4 PASS）**：
+> - **🔴 SANDBOX .75 WORSE**: ping now 100% packet loss (was 0.3ms at wake1594). SSH timeout. All 6 ports dead. **Host appears crashed — needs ops physical restart.**
+> - **infra**：RAG :9003 UP(4049 api_desc + 5035 skill_desc) / MCP :18888 LISTEN / vLLM :8097 UP(qwen4-35b-a3b,GPU4 40859MB,100% util) / **.75 COMPLETELY UNREACHABLE (ping+SSH all fail)**
+> - **GPU**：GPU0-3=root SGLang(Qwen3.8-27B TP4 ~44GB/卡) / GPU4=vLLM qwen4-35b-a3b(40859MB,100% util,codegen) / GPU5 空 / GPU6=vision(21558MB) / GPU7 空
+> - **#9 qwen4-35b-a3b** 🔄 CODEGEN RUNNING: batch dir `2026_1212_182730`, PID 2031616 (8 workers), restart script PID 2029679. **93/158 .py generated** (up from 91 at wake1594). Latest .py at 20:57. Rate ~0.25/min (slowed) → ETA ~4h+ (~01:00+). Restart script auto: finish codegen → eval (expected infra_fail) → summary → cleanup vLLM.
+> - **V1-V4 re-verified (all PASS)**: V1 curl :8097→qwen4-35b-a3b✅ / V2 worker providers.json→model=qwen4-35b-a3b baseUrl=http://127.0.0.1:8097/v1✅ (note: ~/.cline global providers.json still has glm-5.2 cloud — but workers use per-data-dir override) / V3 VRAM=40859MB✅ / V4 session JSON→model=qwen4-35b-a3b provider=openai-compatible✅
+> - **reeval script**: `baize_posttrain_survey2_reeval.sh` ready — 7 models, checks sandbox before proceeding. **Still blocked by .75 down.**
 > - **survey2 #1-8**: ALL infra_fail. Codegen: minicpm5-2b=158.py / gemma-4-e2b=121.py / lfm2.5-2.6b=87.py / lfm2.5-8b-a1b=73.py / minicpm5-1b=6py / llama-3.2-3b=0py / nemotron=skip(rc143) / granite=skip(rc143).
 > - **All 12-09 + 12-11 order models DOWNLOADED** ✅ / **12-09 order 7 models all complete ✅** / **GLM-5.2 done 74.05% ✅** / survey1 17 models HTML report ✅
 > - **pretrain**：iter~465k/700k, ETA≈2027-01-04
 > - **loop**：posttrain loop PID 495769 running
-> - **git**：fetched origin/main (8bd7f54f7c), pull had autostash conflict on other-line files — not posttrain files, left as-is
+> - **git**：origin/main advanced (97631a9b75..1ddcffefaf); shared WT has UU conflicts on other-line files (MEMORY_DATA/MEMORY_DESIGNFLOW_C/D) — not posttrain files; will use worktree for commit
 >
+> 📦 **wake1594（2026-12-12 20:52 · .75 CODE EXEC STILL BROKEN · #9 codegen 91/158 · superseded）**→ Same .75 issue, V1-V4 PASS. .75 was still pingable (0.3ms) at this point.
 > 📦 **wake1593（2026-12-12 20:35 · .75 CODE EXEC BROKEN · #9 88/158 · superseded）**→ Same .75 issue, V1-V4 PASS.
 > 📦 **wake1592（2026-12-12 20:15 · .75 HOST BACK but CODE EXEC STILL BROKEN · #9 71/158 · superseded）**→ .75 ping OK, health OK, code exec proxy_timeout.
 > 📦 **wake1590（2026-12-12 19:37 · .75 SSH BACK but CODE EXEC BROKEN · #9 51/158 · superseded）**→ V1-V4 PASS, .75 SSH up but code exec 504.
