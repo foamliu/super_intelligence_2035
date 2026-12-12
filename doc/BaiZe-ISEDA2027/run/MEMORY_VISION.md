@@ -1,13 +1,13 @@
 WAITING: 0
 
-> 🚀 wake#28300 2026-12-12 22:36 · **心跳 · P12 DPO step ~248/300（log 仍 240 · 进程 elapsed=22386s ≈ 6h13m）· ETA ~78min ≈ 23:53 · 稀疏信号持续 · watcher 链 alive · infra 仍 down**：
-> **P12 DPO**：PID 1932358 活跃（R state · elapsed=22386s ≈ 6h13m · GPU6 32% util · 21.5GB mem · step 240/300 last logged · estimated ~step 248 · adapter@200 saved · ~90.1s/step · 剩 ~52 step · ETA ~78min ≈ 23:53）· ⚠️ 稀疏信号持续（24 步中仅 step 10/50 有效 pairs>0 · 其余 22 步 pairs=0 loss=0 无梯度）。
+> 🚀 wake#28400 2026-12-12 22:41 · **心跳 · 报告 v309 更新 · P12 DPO step 240/300（log=240 · 进程 elapsed=22699s ≈ 6h18m · PID 1932358 活跃）· ETA ~90min ≈ 00:10 · 稀疏信号持续 · watcher 链 alive · infra 仍 down**：
+> **P12 DPO**：PID 1932358 活跃（R state · elapsed=22699s ≈ 6h18m · GPU6 32% util · 21.5GB mem · step 240/300 last logged · ~90.1s/step · 剩 ~60 step · ETA ~90min ≈ 00:10）· ⚠️ 稀疏信号持续（24 步中仅 step 10/50 有效 pairs>0 · 其余 22 步 pairs=0 loss=0 无梯度）。
 > **watcher 链**：① eval watcher PID 1566248 alive（elapsed 50357s）· ② McNemar watcher PID 2068340 alive（elapsed 12088s）。
 > **infra**：.75+36.15 仍不可达=infra（36.15:22 CLOSED · :3333 CLOSED）· MCP :18888 OPEN。
 > **git**：vision 最新 commit b528c67cb6 已在 origin/main · origin/main 新增 3 条别线 commit（designflow/harness/merge），不碰 vision 文件。
 > **下一步**：① P12 DPO 训练完成 → eval watcher 自动 eval → McNemar watcher 自动分析；② P12 结果出后更新报告 + 论文回填（如显著）；③ 方案 A/F（待 36.15+.75 恢复）。**WAITING: 0**。
 
-> 📦 wake#28100（2026-12-12 22:22 · 心跳 · P12 DPO step ~242/300）已降级至下方历史区。
+> 📦 wake#28300（2026-12-12 22:36 · 心跳 · P12 DPO step ~248/300）已降级至下方历史区。
 
 > 📦 wake#27900（2026-12-12 22:10 · 报告 v307 · P12 DPO step 230/300）已降级至下方历史区。
 
