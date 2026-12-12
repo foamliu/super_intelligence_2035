@@ -1,9 +1,10 @@
-WAITING: 0 — **🟢 训练健康(iter=463166/700k·step~7.9s·0NaN·0Inf·16GPU全活)·**460k L1 ✅Avg=60.0%·460k L2 ✅Avg=21.0%·报告已刷新(含460k L1+L2+MiniCPM5-2B参照线)·ckpt=462000(✅)·next ckpt=464000(ETA~17:30)·next eval=470k(ETA~06:00 12-13)·L1+L2 autoqueue存活(sleeping→470k)·ETA~2027-01-04**
+WAITING: 0 — **🟢 训练健康(iter=463214/700k·step~7.8s·0NaN·0Inf·0Skip·16GPU全活)·460k L1 ✅Avg=60.0%·460k L2 ✅Avg=21.0%·报告已刷新(含460k L1+L2+MiniCPM5-2B参照线)·ckpt=462000(✅12:29)·next ckpt=464000(ETA~17:30)·next eval=470k(ETA~06:00 12-13)·L1+L2 autoqueue存活(sleeping→470k)·ETA~2027-01-04**
 
 > MiniCPM5-2B 参照 L1 Avg=66.12% / L2 Avg=58.50%（llama.cpp, limit=100）
 
-> 📋 **心跳（15:30·12-12）· ✅ 训练健康·iter=463166/700k(TB step=463166·lm loss=1.471/avg20=1.496·grad-norm=0.084·lr=0.001·loss-scale=1.0·step~7.9s·0NaN·0Inf·0Skip·59166采样点)·.12 8×100%/75GB + .29 8×94-100%/75GB(16GPU全活·train.sh PID1987411 alive 5d10h·torchrun PID2003902 alive 5d10h)·**460k L1 ✅Avg=60.0%**·**460k L2 ✅Avg=21.0%(gsm8k=7%/math=4%/humaneval=26%/mbpp=2%/bbh=60%/mmlu=27%)**·L1 autoqueue(PID3110126 alive·5d·done 460k·sleeping→470k)·L2 autoqueue(PID2611414 alive·3d·done 460k·sleeping→470k)·报告已刷新14:55(含460k L1+L2+MiniCPM5-2B参照线)·ckpt=462000(✅12:29)·next ckpt=464000(ETA~17:30·~834步×7.9s≈1.8h)·next eval=470k(ETA~06:00 12-13)·eval未拖训练·**下轮**:监控训练→等464k ckpt落盘→等470k ckpt落盘(~06:00 12-13)→470k L1+L2 eval
+> 📋 **心跳（15:08·12-12）· ✅ 训练健康·iter=463214/700k(TB step=463214·lm loss=1.445·grad-norm=0.082·lr=0.001·loss-scale=1.0·batch-size=256·step~7.7-8.0s·0NaN·0Inf·0Skip·59214采样点)·.12 8×96-100%/75GB(16GPU全活·train.sh PID1987411 alive·torchrun PID2003902 alive)·**460k L1 ✅Avg=60.0%**·**460k L2 ✅Avg=21.0%(gsm8k=7%/math=4%/humaneval=26%/mbpp=2%/bbh=60%/mmlu=27%)**·L1 autoqueue(PID3110126 alive·done 460k·sleeping→470k)·L2 autoqueue(PID2611414 alive·done 460k·sleeping→470k)·报告已刷新15:05(含460k L1+L2+MiniCPM5-2B参照线)·ckpt=462000(✅12:29)·next ckpt=464000(ETA~17:30·~786步×7.8s≈1.7h)·next eval=470k(ETA~06:00 12-13)·eval未拖训练·**下轮**:监控训练→等464k ckpt落盘→等470k ckpt落盘(~06:00 12-13)→470k L1+L2 eval
 
+> 📦 15:30 心跳已归档（iter=463166·460k L1+L2 ✅COMPLETE·报告已刷新）
 > 📦 14:45 心跳已归档（iter=463031·460k L1+L2 ✅COMPLETE·报告已刷新）
 
 > 📦 14:38 心跳已归档（iter~462990·460k L1+L2 ✅COMPLETE·报告已刷新）
