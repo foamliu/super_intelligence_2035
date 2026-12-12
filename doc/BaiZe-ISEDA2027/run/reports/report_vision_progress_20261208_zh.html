@@ -54,7 +54,7 @@
 
 <h1>BaiZe Vision 线 · 进展 / 卡点 / 计划报告</h1>
 <p class="meta">
-  报告版本：v322 · 生成时间：2026-12-13 04:40<br>
+  报告版本：v323 · 生成时间：2026-12-13 05:00<br>
   目标论文：NeurIPS 2027 · <code>6_domain_rl.tex</code>（Domain Adaptation: Waveform Understanding）<br>
   基座模型：Qwen3.5-2B（1.88B）+ LoRA（r=16, ~10.9M trainable）<br>
   GPU：.17 GPU6-7（vision 线自有）· 不碰 GPU0-3（sglang）<br>
@@ -98,7 +98,7 @@
   </div>
   <div class="card card-purple stat">
     <div class="num" style="color:var(--purple)">313</div>
-    <div class="label">V2 扩展评测集（313 题）<br>baseline + P7 并行评测 run 1 ~56% · ETA ~07:40</div>
+    <div class="label">V2 扩展评测集（313 题）<br>baseline + P7 并行评测 run 1 ~75% · ETA ~07:00</div>
   </div>
 </div>
 
@@ -407,9 +407,9 @@
     <tr><th>项</th><th>Baseline（GPU6:30001）</th><th>P7（GPU7:30010）</th></tr>
     <tr><td>进程 PID</td><td>2459177</td><td>2459178</td></tr>
     <tr><td>脚本</td><td colspan="2"><code>run_eval_v2.py --bench bench_v2.jsonl --n-runs 3 --n-workers 8</code></td></tr>
-    <tr><td>当前进度</td><td>run 1 · ~175/313（56%）</td><td>run 1 · ~175/313（56%）</td></tr>
+    <tr><td>当前进度</td><td>run 1 · ~235/313（75%）</td><td>run 1 · ~235/313（75%）</td></tr>
     <tr><td>延迟</td><td>~100-115s/query</td><td>~105-116s/query</td></tr>
-    <tr><td>ETA</td><td colspan="2">run 1 剩余 ~32 min · 全 3 run ~3.0h（约 07:40 完成）</td></tr>
+    <tr><td>ETA</td><td colspan="2">run 1 剩余 ~15 min · 全 3 run ~3.0h（约 07:00 完成）</td></tr>
     <tr><td>cheat_rate</td><td colspan="2">预期 0（train seed 5000 ≠ eval seed 42）</td></tr>
   </table>
   <p>
@@ -418,6 +418,26 @@
   </p>
   <p>
     <strong>分析脚本就绪</strong>：<code>analyze_v2_results.py</code>（McNemar + by-level + by-skill 对比），V2 eval 完成后立即运行。
+  </p>
+</div>
+
+<div class="card card-yellow">
+  <h3>硬骨头技能分析（P7 SFT vs P12 DPO，120 题）</h3>
+  <p>V2 评测运行期间，对 120 题上 P7（最佳 SFT）与 P12（DPO）的逐技能对比揭示了明确的<strong>能力边界</strong>：</p>
+  <table>
+    <tr><th>技能</th><th>P7 SFT</th><th>P12 DPO</th><th>变化</th><th>分析</th></tr>
+    <tr><td>amplitude_read</td><td>50%（2/4）</td><td class="red">0%（0/4）</td><td class="red">-50pp</td><td>从 y 轴读幅度——视觉连续值感知，RL 退化</td></tr>
+    <tr><td>amplitude_pp</td><td>50%（2/4）</td><td class="red">0%（0/4）</td><td class="red">-50pp</td><td>峰峰值测量——同理退化</td></tr>
+    <tr><td>protocol_ack</td><td>43%（3/7）</td><td class="red">14%（1/7）</td><td class="red">-29pp</td><td>双信号相关性计数（valid AND ready），RL 退化</td></tr>
+    <tr><td>duty_cycle</td><td>25%（2/8）</td><td>38%（3/8）</td><td class="green">+13pp</td><td>占空比测量——DPO 略有改善</td></tr>
+    <tr><td>high_time_fraction</td><td>25%（2/8）</td><td>38%（3/8）</td><td class="green">+13pp</td><td>同 duty_cycle</td></tr>
+    <tr><td>其余 13 技能</td><td>~100%</td><td>~100%</td><td>0</td><td>数字离散任务（计数/比较/延迟）已饱和</td></tr>
+  </table>
+  <p>
+    <strong>关键发现</strong>：模型在<strong>数字离散视觉任务</strong>（边沿计数、周期计数、频率比较）上已达 100%，
+    但在<strong>模拟连续值感知</strong>（从 y 轴读幅度）和<strong>多信号关联推理</strong>（协议握手计数）上存在根本性能力缺口。
+    SFT 能部分习得这些技能（50%/43%），但 RL（GRPO/DPO）反而<strong>破坏</strong>已习得的硬技能——与 VLAA-Thinker（arXiv:2504.11468）发现一致。
+    V2（313 题）将提供更细粒度的硬技能统计（amplitude_read 23 题 / protocol_ack 20 题）。
   </p>
 </div>
 
@@ -464,7 +484,7 @@
 <div class="card card-blue">
   <h3>短期（V2 评测进行中）</h3>
   <ol>
-    <li><strong>V2 全量评测完成</strong>：313 题 × 3-run baseline + P7 并行评测，ETA ~07:40。完成后运行 <code>analyze_v2_results.py</code>。</li>
+    <li><strong>V2 全量评测完成</strong>：313 题 × 3-run baseline + P7 并行评测，ETA ~07:00。完成后运行 <code>analyze_v2_results.py</code>。</li>
     <li><strong>V2 结果分析</strong>：McNemar + by-level + by-skill 对比，验证 P7 天花板效应在 313 题上是否持续。</li>
     <li><strong>更新报告 + MEMORY</strong>：V2 结果入报告 v321。</li>
     <li><strong>P12 论文回填</strong>：<code>6_domain_rl.tex</code> P12 行 + 叙事段。Clean compile 验证。<span class="green">✅ 已完成</span></li>
@@ -575,7 +595,7 @@
 
 <hr style="border:0;border-top:1px solid var(--border);margin:24px 0">
 <p class="dim" style="text-align:center">
-  BaiZe Vision 线 · 2026-12-13 · 报告 v322<br>
+  BaiZe Vision 线 · 2026-12-13 · 报告 v323<br>
   所有数字可追到落盘 JSON / log / 脚本 · cheat_rate=0 · 负结果照写 · infra 失败不计入能力结论<br>
   V2 扩展评测集（313 题）运行中 · 正弦波幅度渲染 bug 已修复并重评
 </p>
