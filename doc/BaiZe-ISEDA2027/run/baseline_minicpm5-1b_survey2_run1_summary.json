@@ -4,13 +4,14 @@
   "run": 1,
   "n_tasks": 158,
   "n_pass": 0,
-  "pass_rate_pct": 0.0,
-  "pass_rate_fraction": 0.0,
-  "n_code_generated": 158,
+  "pass_rate_pct": "N/A",
+  "pass_rate_fraction": "N/A",
+  "n_code_generated": 5,
   "caliber": "A0_base_ragfix (has-RAG :9003 + sandbox reachable + cline harness + PreToolUse hook + -p 8 -n + 158 tasks + Pass@1 + 1-run)",
-  "infra_fail": false,
-  "infra_reason": "",
+  "infra_fail": true,
+  "infra_reason": "sandbox .75 code execution timeout (504) - health check passes but run_code times out",
   "reeval": true,
-  "reeval_reason": "sandbox .75 was down during initial eval, now restored",
-  "timestamp": "2026-12-12T12:06:55+08:00"
+  "reeval_reason": "sandbox .75 run_code service needs restoration",
+  "note": "5 .py files generated; eval ran but all 4 shards got http_error 504 sandbox timeout",
+  "timestamp": "2026-12-12T12:52:00+08:00"
 }

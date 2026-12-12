@@ -6,11 +6,13 @@
   "n_pass": 0,
   "pass_rate_pct": "N/A",
   "pass_rate_fraction": "N/A",
-  "n_code_generated": 158,
+  "n_code_generated": 57,
   "caliber": "A0_base_ragfix (has-RAG :9003 + sandbox reachable + cline harness + PreToolUse hook + -p 8 -n + 158 tasks + Pass@1 + 1-run)",
   "infra_fail": true,
-  "infra_reason": "eval failed - no final_report",
+  "infra_reason": "sandbox .75 code execution timeout (504) - health check passes but run_code times out after 60s",
   "reeval": true,
-  "reeval_reason": "sandbox .75 was down during initial eval, now restored",
-  "timestamp": "2026-12-12T11:58:28+08:00"
+  "reeval_reason": "sandbox .75 run_code service needs restoration",
+  "note": "57 .py files generated (158 codegen rc=0); eval ran but all 4 shards got http_error 504 sandbox timeout",
+  "final_report": "/nas_data/app.e0031982/code/EDA-Eval-Framework/output_evaluation/20261212_1244_app.e0031982/final_report.json",
+  "timestamp": "2026-12-12T12:52:00+08:00"
 }
