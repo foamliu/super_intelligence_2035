@@ -54,7 +54,7 @@
 
 <h1>BaiZe Vision 线 · 进展 / 卡点 / 计划报告</h1>
 <p class="meta">
-  报告版本：v320 · 生成时间：2026-12-13 04:55<br>
+  报告版本：v322 · 生成时间：2026-12-13 04:40<br>
   目标论文：NeurIPS 2027 · <code>6_domain_rl.tex</code>（Domain Adaptation: Waveform Understanding）<br>
   基座模型：Qwen3.5-2B（1.88B）+ LoRA（r=16, ~10.9M trainable）<br>
   GPU：.17 GPU6-7（vision 线自有）· 不碰 GPU0-3（sglang）<br>
@@ -98,7 +98,7 @@
   </div>
   <div class="card card-purple stat">
     <div class="num" style="color:var(--purple)">313</div>
-    <div class="label">V2 扩展评测集<br>baseline + P7 并行评测运行中</div>
+    <div class="label">V2 扩展评测集（313 题）<br>baseline + P7 并行评测 run 1 ~56% · ETA ~07:40</div>
   </div>
 </div>
 
@@ -407,9 +407,9 @@
     <tr><th>项</th><th>Baseline（GPU6:30001）</th><th>P7（GPU7:30010）</th></tr>
     <tr><td>进程 PID</td><td>2459177</td><td>2459178</td></tr>
     <tr><td>脚本</td><td colspan="2"><code>run_eval_v2.py --bench bench_v2.jsonl --n-runs 3 --n-workers 8</code></td></tr>
-    <tr><td>当前进度</td><td>run 1 · ~120/313（38%）</td><td>run 1 · ~123/313（39%）</td></tr>
-    <tr><td>延迟</td><td>~100-115s/query</td><td>~105-115s/query</td></tr>
-    <tr><td>ETA</td><td colspan="2">run 1 剩余 ~35 min · 全 3 run ~2h（约 06:30 完成）</td></tr>
+    <tr><td>当前进度</td><td>run 1 · ~175/313（56%）</td><td>run 1 · ~175/313（56%）</td></tr>
+    <tr><td>延迟</td><td>~100-115s/query</td><td>~105-116s/query</td></tr>
+    <tr><td>ETA</td><td colspan="2">run 1 剩余 ~32 min · 全 3 run ~3.0h（约 07:40 完成）</td></tr>
     <tr><td>cheat_rate</td><td colspan="2">预期 0（train seed 5000 ≠ eval seed 42）</td></tr>
   </table>
   <p>
@@ -464,9 +464,9 @@
 <div class="card card-blue">
   <h3>短期（V2 评测进行中）</h3>
   <ol>
-    <li><strong>V2 全量评测完成</strong>：313 题 × 3-run baseline + P7 并行评测，ETA ~07:00。完成后运行 <code>analyze_v2_results.py</code>。</li>
+    <li><strong>V2 全量评测完成</strong>：313 题 × 3-run baseline + P7 并行评测，ETA ~07:40。完成后运行 <code>analyze_v2_results.py</code>。</li>
     <li><strong>V2 结果分析</strong>：McNemar + by-level + by-skill 对比，验证 P7 天花板效应在 313 题上是否持续。</li>
-    <li><strong>更新报告 + MEMORY</strong>：V2 结果入报告 v320。</li>
+    <li><strong>更新报告 + MEMORY</strong>：V2 结果入报告 v321。</li>
     <li><strong>P12 论文回填</strong>：<code>6_domain_rl.tex</code> P12 行 + 叙事段。Clean compile 验证。<span class="green">✅ 已完成</span></li>
     <li><strong>RL 天花板总结</strong>：P8/P10/P11/P12 四种 RL 方法均未超越 P7 SFT 天花板（82.5% 原口径 / 74.44% 修正口径）。</li>
   </ol>
@@ -575,7 +575,7 @@
 
 <hr style="border:0;border-top:1px solid var(--border);margin:24px 0">
 <p class="dim" style="text-align:center">
-  BaiZe Vision 线 · 2026-12-13 · 报告 v320<br>
+  BaiZe Vision 线 · 2026-12-13 · 报告 v322<br>
   所有数字可追到落盘 JSON / log / 脚本 · cheat_rate=0 · 负结果照写 · infra 失败不计入能力结论<br>
   V2 扩展评测集（313 题）运行中 · 正弦波幅度渲染 bug 已修复并重评
 </p>

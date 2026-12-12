@@ -1,20 +1,9 @@
 WAITING: 0
 
-> 🚀 wake#29100 2026-12-13 04:5x · **报告 v320 更新 · V2 全量评测（313 题）run 1 ~38% · 进度推进正常**：
-> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v320：V2 进度从 ~92 更新至 ~120/313（baseline）· ~123/313（P7）· run 1 · ~100-115s/query · ETA ~06:30。
-> **V2 全量评测**：baseline PID 2459177 GPU6:30001 · P7 PID 2459178 GPU7:30010 · run 1 ~120/313（38%）· ~100-115s/query · ETA ~2h。
-> **分析脚本就绪**：analyze_v2_results.py（McNemar + by-level + by-skill）。
-> **infra**：.75+36.15 仍不可达=infra · 36.15:22 CLOSED。
-> **research 日报 2026-12-13 vision 建议**：① MM-SkillBench 视觉技能卡（#3）——WaveView 纯文本 vs 多模态技能卡 A/B；② 一致性哈希分片多 worker 评测。
-> **下一步**：① V2 eval 完成后跑 analyze_v2_results.py；② 更新报告 v321；③ 方案 A/F（待 .75 恢复）；④ 硬骨头技能攻关。**WAITING: 0**。
-> **评测集**：bench_v2.jsonl（313 题 = 原 120 + V2 新增 200 = 313 unique，qid 无冲突）· gen_expand.py 生成 · 18 技能 · L1/L2/L3 = 95/103/115。
-> **VQA servers**：baseline GPU6:30001（PID 2441650）· P7 adapter GPU7:30010（PID 2442013）· 均 ready。
-> **eval 进程**：baseline PID 2459177 · P7 PID 2459178 · 3-run · 8 workers · 脚本 run_eval_v2.py。
-> **进度**：run 1 进行中 · ~100s/query（模型生成长 CoT）· ETA ~3h（约 07:00 完成）。
-> **目的**：① 验证 P7 天花板效应是否在 313 题上持续；② 硬骨头技能（duty_cycle/amplitude_read/protocol_ack）在更大题量上的通过率；③ 为后续 hard skill 攻关提供基线。
-> **infra**：.75+36.15 仍不可达=infra · 清理了 2 个 stale VQA 进程（PID 2425132/2332940）· GPU6-7 已清理并重新用于 V2 eval。
-> **分析脚本就绪**：analyze_v2_results.py（McNemar + by-level + by-skill 对比）。
-> **下一步**：① V2 eval 完成后跑 analyze_v2_results.py；② 更新报告 v319；③ 方案 A/F（待 .75 恢复）。**WAITING: 0**。
+> 🚀 wake#29200 2026-12-13 04:4x · **报告 v322 更新 · V2 全量评测 run 1 ~56% · 正常推进**：
+> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v322：V2 进度从 ~160 更新至 ~175/313（56%）· run 1 · ~100-115s/query · ETA ~07:40。
+> **V2 全量评测**：baseline PID 2459177 GPU6:30001 · P7 PID 2459178 GPU7:30010 · run 1 ~175/313（56%）· ~100-115s/query · ETA ~3h。
+> **下一步**：① V2 eval 完成后跑 analyze_v2_results.py；② 更新报告 v323；③ 方案 A/F（待 .75 恢复）；④ 硬骨头技能攻关。**WAITING: 0**。
 
 > 📦 wake#28800（2026-12-13 01:2x · P12 DPO 全闭合 · 报告 v318）已降级至下方历史区。
 > **P12 DPO 3-run eval**：80.0%±0%（96/120 × 3 完全一致）· cheat_rate=0（train seed 5000 ≠ eval seed 42）。
