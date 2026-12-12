@@ -11,5 +11,6 @@
   "infra_fail": true,
   "infra_reason": "eval failed - no final_report",
   "reeval": true,
-  "timestamp": "2026-12-12T11:13:31+08:00"
+  "reeval_reason": "sandbox .75 was down during initial eval, now restored",
+  "timestamp": "2026-12-12T11:59:16+08:00"
 }
