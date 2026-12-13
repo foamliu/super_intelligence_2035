@@ -25,7 +25,7 @@ declare -A JSONL_MAP=(
   ["minicpm5-1b"]="completed_code_generation_2026_1211_184014.jsonl"
   ["minicpm5-2b"]="completed_code_generation_2026_1211_220615.jsonl"
   ["lfm2.5-8b-a1b"]="completed_code_generation_2026_1212_061405.jsonl"
-  ["nemotron-3-nano-4b"]="completed_code_generation_2026_1213_043915.jsonl"
+  ["nemotron-3-nano-4b"]="completed_code_generation_2026_1214_041130.jsonl"
   # granite-4.2-3b: 0 .py files, capability issue (3B too weak) — skip
   ["lfm2.5-2.6b"]="completed_code_generation_2026_1212_112722.jsonl"
   ["gemma-4-e2b"]="completed_code_generation_2026_1212_142735.jsonl"
