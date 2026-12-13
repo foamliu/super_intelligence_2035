@@ -1,16 +1,13 @@
 WAITING: 0
 
-> 🚀 wake#46100 2026-12-14 06:0x · **P14 Run 1 负结果 · 71.88% vs P13 72.84% · McNemar p=0.72 NS · 预注册判据未满足 · 报告 v484**：
-> P14 Run 1 完成（225/313=71.88%）· McNemar vs P13 b=14 c=17 p=0.72 NS · delta=-0.96pp · **判据未满足**。
-> **4 目标技能全部退化**：protocol_ack 45%→25%(-20pp) / glitch_position 50%→33.3%(-16.7pp) / amplitude_pp 52.2%→43.5%(-8.7pp) / duty_cycle 56.8%→54.1%(-2.7pp)。
-> **非目标技能部分改善**：freq_ratio +22.2pp / fall_edge_count +11.1pp / freq_compare +11.1pp / rise_edge_count +11.1pp / setup_violation +4.0pp。
-> **结论**：确认「救援—遗忘」trade-off —— targeted SFT 在提升硬骨头技能的同时导致其他技能退化，净效果为负。
-> 落盘：`p14_v2_full_run1_scored.json` / `p14_mcnemar_vs_p13_run1.json`。
-> 3-run eval 进行中（Run 2 🔄 · GPU6 · port 30016 · CUDNN disabled · ~110s/query · PID 3616302）。
+> 🚀 wake#46200 2026-12-14 06:35 · **心跳 · P14 Run 2 at 206/313 · 报告 v485**：
+> P14 3-run eval Run 2 进行中（206/313 · GPU6 · port 30016 · CUDNN disabled · ~90s/query · ETA ~1.6h Run 2）。
+> Run 1 已完成：225/313=71.88% · McNemar vs P13 p=0.72 NS · 4 目标技能全退化。
+> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v485（Run 2 进度 206/313）。
 > **infra**：36.15 仍不可达=infra · .75 全端口 CLOSED · 方案 A/F 仍阻塞 · MCP :18888 OPEN。
-> **下一步**：① 监控 P14 3-run eval（ETA ~2.5h）；② 3-run 完成后汇总 mean±std → 更新报告；③ 方案 A/F（待 .75+36.15 恢复）。**WAITING: 0**。
+> **下一步**：① 监控 P14 3-run eval（Run 2 ETA ~1.6h · Run 3 ~4.7h）；② 3-run 完成后汇总 mean±std → 更新报告；③ 方案 A/F（待 .75+36.15 恢复）。**WAITING: 0**。
 
-> 📦 wake#45950（2026-12-14 05:14 · P14 eval Run 1 197/313 · 报告 v482）已降级至下方历史区。
+> 📦 wake#46100（2026-12-14 06:0x · P14 Run 1 负结果 · 报告 v484）已降级至下方历史区。
 
 > 📦 wake#41700（2026-12-13 23:1x · P14 step 1850 · 报告 v436）已降级至下方历史区。
 
@@ -201,13 +198,13 @@ WAITING: 0
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | P0-P13 全闭合 ✅ · 论文 P0-P13 全回填+clean compile✅ · P14 训练完成✅ · P14 3-run eval 进行中 🔄 (GPU6 · CUDNN disabled · ~110s/query) · wake#46100 |
+| PHASE | P0-P13 全闭合 ✅ · 论文 P0-P13 全回填+clean compile✅ · P14 训练完成✅ · P14 3-run eval 进行中 🔄 (GPU6 · CUDNN disabled · ~90s/query · Run 2 at 206/313) · wake#46200 |
 | WAITING | 0 |
-| 已完成 | P0-P13 全闭合✅ · 论文 P0-P13 全回填+clean compile✅ · V2 3-run 完成（BL 20.34%±0.18% / P7 67.41%±0% / p≈0***）✅ · P13 3-run 72.84%±0% vs P7 p=0.003** 预注册判据满足✅ · P13 论文回填 ✅✅ · P14 训练完成（4305步 · loss avg10=0.0072）✅ · CUDNN bug 修复 + check.py 参数修复 ✅ |
-| 当前动作 | P14 3-run eval 进行中 · GPU6 · port 30016 · CUDNN disabled · ~110s/query · Run 1: 245/313 · ETA ~2h Run 1 |
+| 已完成 | P0-P13 全闭合✅ · 论文 P0-P13 全回填+clean compile✅ · V2 3-run 完成（BL 20.34%±0.18% / P7 67.41%±0% / p≈0***）✅ · P13 3-run 72.84%±0% vs P7 p=0.003** 预注册判据满足✅ · P13 论文回填 ✅✅ · P14 训练完成（4305步 · loss avg10=0.0072）✅ · P14 Run 1 eval ✅（71.88% · p=0.72 NS · 负结果） · CUDNN bug 修复 + check.py 参数修复 ✅ |
+| 当前动作 | P14 3-run eval 进行中 · GPU6 · port 30016 · CUDNN disabled · ~90s/query · Run 2: 206/313 · ETA ~1.6h Run 2 |
 | 下一步 | P14 eval 完成后 McNemar vs P13 → 更新报告+论文 · 方案 A/F（待 .75+36.15 恢复）· 评测集扩至 300+ |
 | 阻塞 | 36.15 不可达=infra · .75 全端口 CLOSED=infra · GPU7 CUDNN 已绕过（用 GPU6） |
-| 更新 | **2026-12-14 (wake#46100)**：P14 eval Run 1 245/313 · 报告 v483 · infra 不变。 |
+| 更新 | **2026-12-14 (wake#46200)**：P14 eval Run 2 206/313 · 报告 v485 · infra 不变。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
