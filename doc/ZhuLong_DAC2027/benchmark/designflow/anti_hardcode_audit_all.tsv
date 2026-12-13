@@ -204,7 +204,7 @@ D	EDA-Eval-DesignFlow-Lib2dbFlowGuideProduce-001	18	y	y	FAIL	FAIL	FAIL	PASS	batc
 D	EDA-Eval-DesignFlow-LibCell-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | RESULT: ALL-OK
 D	EDA-Eval-DesignFlow-LibDiscoveryLacaa2prf420QA-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | === All selftests PASS ===
 D	EDA-Eval-DesignFlow-LvlShftCatalog-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | === negative_selftest: ALL OK ===
-D	EDA-Eval-DesignFlow-LvlShftSizing-001	13	?	?	?	?	?	REVIEW	batch-selftest rc=1 REVIEW-OTHER | RESULT: MISMATCH
+D	EDA-Eval-DesignFlow-LvlShftSizing-001	13	y	y	-	-	-	RESOLVED-r2524	r2524 contract-fix: return True (ignored ok) -> _result(ok,det){pass:bool} + 6 early return ok,det->_result + __main__ dict; REF 13/13 PASS+3neg ALL FAIL+fake_wrong_content(hole-closed){pass:False}+fake_empty{pass:False}; test field synced sha eda88557
 D	EDA-Eval-DesignFlow-LvlshftScenarioReportQA-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | }
 D	EDA-Eval-DesignFlow-LvlshftStepFix-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL CORRECTLY, REF PASSES
 D	EDA-Eval-DesignFlow-LvsConnDiagnose-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 ALL-NEGATIVES-REJECTED
