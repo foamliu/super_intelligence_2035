@@ -1,6 +1,7 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
+<!-- ✅ 2026-12-13 09:02 wake1845：例行巡检(无新令；方案A 早已落地无需重做)。eval 健康推进——arm0(zhulong none low) 容器判题 8 workers 并行，已判 259/500 实例(logs/evaluation/verified_full_ablate_0_1211_doubao6x500_zhulong/zhulong-doubao-seed-2.0-pro-cloud 259 实例目录，较 wake1844 django-13297 前进到 django-9296/matplotlib-14623)。docker ps 8 个 sweb.eval.django__* 容器活跃。run_evaluation(2850776, max_workers=8, timeout=1800, etime~20min)。predict 进程全退(3000/3000 收口)。429 无新增：proxy 960/1009/522/800/918/161 未变(全历史值)。CPU/内存：eval 侧 docker pytest/testbed 低占用无失控；高 CPU/RSS 全 pretrain 非本线。git behind/ahead=0/0。ERROR=0。下一步：eval 3-5h 异步，等 arm0→1→2→3→4→5 依次判题完 → gen_report_6way_doubao_pro_500 + archive。WAITING:1（eval running）。 -->
 <!-- ✅ 2026-12-13 09:05 wake1844：例行巡检(无新令；方案A 早已落地无需重做)。eval 健康推进——arm0(zhulong none low) 容器判题 8 workers 并行中，docker ps 8 个 sweb.eval.django__* 容器活跃(已推进到 django-13297，较 wake1843 django-10097 明显前进)，run_evaluation(2850776, max_workers=8, timeout=1800, etime ~23min) 跑 500 题。predict 进程全退(3000/3000 收口)。429 无新增：proxy 960/1009/522/800/918/161 未变(全历史值)。CPU/内存：eval 侧 run_evaluation rss=296MB/cpu3.8% 健康，docker 低占用无失控；高 CPU/RSS 全 pretrain(3355903 torchrun worker 树)非本线。git behind/ahead=0/0。ERROR=0。下一步：eval 3-5h 异步，等 arm0→1→2→3→4→5 依次判题完 → gen_report_6way_doubao_pro_500 + archive。WAITING:1（eval running）。 -->
 <!-- ✅ 2026-12-13 08:48 wake1843：例行巡检(无新令)。eval 健康推进中——arm0(zhulong none low) 容器判题 8 workers 并行，docker ps 见 8 个 sweb.eval.django__* 容器活跃(django-10097 已 2min，其余刚起)，run_evaluation(2850776, max_workers=8, timeout=1800) 正在跑 500 题。predict 进程全退(3000/3000 已收口)。429 无新增：proxy 960/1009/522/800/918/161 未变(mtime 全 12-11/12-12 历史值)。CPU/内存：eval 侧 docker 低占用无失控；高 CPU/RSS 全 pretrain 非本线。git behind/ahead=0/0。ERROR=0。下一步：eval 3-5h 异步，等 arm0→1→2→3→4→5 依次判题完 → gen_report_6way_doubao_pro_500 + archive。WAITING:1（eval running）。 -->
 <!-- 🔴 2026-12-13 08:45 wake1842：里程碑——6 臂 predict 全部收口(3000/3000) + 启动 eval 被 preflight 拦下(arm2/3 astropy-12907 缺 policy audit) + 已定位并重跑。
@@ -53,23 +54,7 @@ WAITING: 1
 <!-- 📦 wake1684~1693 例行巡检心跳原文（方案A 落地后逐轮确认健康，done arm0/1 448→456 / 379→382，无新令，arm1 16:02 一次 429 已自愈，无新增 proxy 429 spike）→ daily-memories-harness/2026-12-12.md（已归档） -->
 <!-- 📦 wake1677~1683 例行巡检心跳原文（方案A 落地后逐轮确认健康，done 441→443/372→374，无新令，无新增 429）→ daily-memories-harness/2026-12-12.md（已归档） -->
 <!-- 📦 wake1624~1676 例行巡检心跳原文（方案A 落地后逐轮确认健康，done 412→442/341→372，无新令，无新增 429）→ daily-memories-harness/2026-12-12.md -->
-<!-- 🔴 2026-12-12 10:03 wake1623：方案A 已全部落地，例行巡检 + 🔴 arm1 新 429（09:55 真实限流，adaptive 已自愈，不回滚）。
-     done arm0/1/2/3/4/5 = 389/312/500/500/500/500（合计 2701/3000）。arm2/3/4/5 已收口。arm0=workers14 无 429（0 adaptive/0 quota-blocked，wall 37~1437s 正常）。
-     🔴 arm1（workers20）09:55:33 撞真实 429/quota → boost_arm1.log 现 [adaptive] 429 -> concurrency 20->10->5，2 题 quota-blocked（wall=1800.7/1801.1s，patch 26860B/493B 已产出但标 blocked；L377-381 会 rerun ≤2 次）。降并发后 09:56~09:58 连续 3 题 patch-produced(70-97s) ⇒ 已恢复。
-     ⚠️ 口径修正：这 429 走 cline 子进程输出含「429/quota/forbidden」字样（run_verified_full.py L306-307 blocked/rate_limited 判定），非 gw_proxy 日志；/tmp/gw_proxy_arm1.log mtime=02:36 无新增 ⇒ 判 429 真源应看 boost log 的 [adaptive]+quota-blocked，proxy 日志只作辅助。
-     ⚠️ 决定：不回滚 —— adaptive 已把 arm1 降到 5（低于原 8），重启回 8 反而更高更易再撞；属任务书 §六预言风险（名义并发 48→69）成真但被自适应吸收。predict×2(arm0/1 PID 3816274/3820843 ppid=1) + gw_proxy×6 存活。 -->
-<!-- ⚡ 2026-12-12 09:25 扩并发完成（方案 A · 用户已批准）：
-     arm1→workers 20（resume 307，pending 193）· arm0→workers 14（resume 385，pending 115）· arm5→3 shard（resume 486，pending 14）。
-     新 PID（全 ppid=1）：arm5 shard0/1/2=3816074/3816075/3816076，arm0=3816274，arm1=3820843。
-     🔴 429 真相（不许隐瞒）：六臂 gw_proxy 累计 429 = arm0-5=960/1009/522/800/918/161，**非 0**。
-        但 arm0/arm1 proxy 日志 mtime = 12-11 20:26 / 12-12 02:36（已静默 13h/7h）；arm5 间歇（末次 09:05，~1次/15min 且 retry 后 PATCH 照出）。
-        ⇒ 判「历史+间歇」非「活跃限流」，放行（重启后总并发 40 < 原 6 臂 48 已验证容量）。观察窗内 0 新增 429，若 spike 按任务书 §五回滚。
-     ⚠️ arm5 原进程已死（09:05 停于 486/500，无 traceback）⇒ 3 shard 重启顺带修复；剩余 14 题**全是 sympy/sympy 同一 repo**，
-        故每 shard 设独立 QIMING_WORKDIRS（..._shard{0,1,2}/workdirs）防撞 git checkout（任务书约束4 同源），3 个 sympy 工作副本隔离，已实测 3 题并行无冲突。 -->
-<!-- ✅ ops RUN_ID 367（429 真伪复核）已答：查 /tmp/gw_proxy_arm{0..5}.log（唯一真源），累计非 0 但为历史+间歇，见上条。RUN_ID 369（timeout-budget）尚未做，留待报告阶段。 -->
-<!-- HEALTH: 2026-12-12 09:35 观察窗验证通过（方案A 健康，无需回滚）。done arm0/1/5=388/307/499（arm2/3/4 已收口 501/501/500）。arm0 pending=115(django,workers14)、arm1 pending=193(django175+sympy18,workers20,仍最慢)、arm5 剩 1 题(shard2 已收口退出)。429 无 spike：proxy 960/1009/161 未变，arm5 仅 1 次间歇 429(09:33 sympy-24443) retry 后 PATCH 照出。墙钟正常(qiming 40-205s/arm0 95-418s)。 -->
-<!-- ✅ 2026-12-12 09:41 wake1621：arm5(qiming) 500/500 收口完成（shard0 09:34:52 + shard1 09:36:31 各 merged 167，shard2 已早退 merged 166 = 500，500 个 qiming__*.json + predictions_qiming.json 聚合）。arm5 扩并发 3-shard 方案 A 全流程验证成功。剩余 arm0=388(workers14, django 112) / arm1=307(workers20, 最慢 medium)。429 仍无 spike（960/1009/522/800/918/161 全未变）。 -->
-<!-- 🔴 2026-12-12 09:55 wake1622：发现 arm4 实为 **499/500（缺 django__django-15732）**，并非「已收口 500」——前几轮计数把 merged `predictions_cline-patched.json` 也当任务文件计入了。已按原 launch 配置 relaunch arm4（harness=cline-patched workers=8 port=9104 think=medium），checkpoint resume 确认 499 SKIP + 1 pending(django=1)。**09:55:01 补题完成，merged 500/500**，arm4 现已真正收口（逐 ID 比对 missing=[]）。429 六臂累计 960/1009/522/800/918/161 未变，无 spike。arm0=388(workers14)/arm1=307(workers20) 仍在跑。 -->
+<!-- 📦 方案A 落地详情原文（wake1623/⚡扩并发/ops RUN_ID 367/HEALTH/wake1621/wake1622）→ ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-13 wake1845」节。核心结论：方案A 落地成功，arm1=20/arm0=14/arm5=3shard，六臂 gw_proxy 累计 429=960/1009/522/800/918/161（历史+间歇，非活跃限流），arm1 09:55 一次真实限流被 adaptive 吸收未回滚。-->
 <!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 修复前 policy 引擎未加载(轴1)、arm8 误带 policy(轴2)。run3/run1/run2 policy 结论作废已加 INVALID 水印。RCA: reports/report_harness_policy_config_rca_zh.html（B1-B5 VERIFIED；B6 追溯式 PARTIAL） -->
 <!-- 🟡 2026-12-12 用户令 · timeout 口径核实（1800s vs 2400s）— 结论：保持 1800s，影响可控
 一、web search 核实（「SWE-bench Verified 超时=2400s」需纠正为准确口径）
@@ -89,7 +74,7 @@ WAITING: 1
 ```
 PHASE:        Phase 8 · 10臂→6臂 重启评测（run_tag=1211_doubao6x500 · 2026-12-11 用户令）
        已完成:       停 10×500 · 新增 6x500 脚本 · run_tag 加日期前缀 · canary 复验 PASS · 放 6×500 全量 · 12-10/12-11 已交付令归档 · 扩并发(方案A)arm1=20/arm0=14/arm5=3shard · arm5 收口 500/500 · arm4 补题完成 · arm0 收口 500/500 · arm1 收口 500/500（6 臂 3000/3000 全收口）
-          当前动作:    wake1844 09:05: eval arm0 容器判题推进中(8 workers, django 已到 13297)。predict 3000/3000 全收口。429 无新增。无新令。
+          当前动作:    wake1845 09:02: eval arm0 容器判题推进中(8 workers, 已判 259/500 实例)。predict 3000/3000 全收口。429 无新增。无新令。
          下一步:      等 eval 6 臂全部收口(eval_ablate_{0..4,5}_1211_doubao6x500_*.json) → gen_report_6way_doubao_pro_500.py + archive_traces_by_runtag.py 打包 trace。报告须标「分段并发」(arm0/1/5 后半段 14/20/3shard vs 前半段 8/8/1shard) + 逐 ID 复核 + 单列 429/quota-blocked 题 + timeout-budget 列(RUN369)。
              阻塞:         无
         ERROR_COUNT:  0

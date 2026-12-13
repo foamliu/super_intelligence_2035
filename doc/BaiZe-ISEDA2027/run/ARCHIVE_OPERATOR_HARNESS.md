@@ -6658,3 +6658,30 @@ P=http://172.19.92.25:13128
 - predict×3 存活（arm0 113812 / arm1 280506 / arm5 145970 qiming，全 ppid=1）+ run_single worker 在途（django-13794 / django-12262 / sympy-21379，均在 1800s timeout 内，medium+spawn_agent 长会话属特性非 bug）。CPU≤0.1% RSS≤47MB 远离阈值（高 RSS 系 pretrain torchrun，🚫 非本线不碰）。无旧 doubao10x500 孤儿。
 - 体积自检：本文件归档 9 条旧巡检后 ~21KB（<32KB）、任务书 13KB。无待办。WAITING:1（predict 运行中）。
 
+
+---
+## 归档 2026-12-13 wake1845（方案A 落地详情 · 2026-12-12 原文）
+> 从 MEMORY_HARNESS.md 搬出（体积自检 36.9KB→降回 32KB 内）。方案A 已全部落地并收口，以下为落地过程原始记录。
+
+<!-- 🔴 2026-12-12 10:03 wake1623：方案A 已全部落地，例行巡检 + 🔴 arm1 新 429（09:55 真实限流，adaptive 已自愈，不回滚）。
+     done arm0/1/2/3/4/5 = 389/312/500/500/500/500（合计 2701/3000）。arm2/3/4/5 已收口。arm0=workers14 无 429（0 adaptive/0 quota-blocked，wall 37~1437s 正常）。
+     🔴 arm1（workers20）09:55:33 撞真实 429/quota → boost_arm1.log 现 [adaptive] 429 -> concurrency 20->10->5，2 题 quota-blocked（wall=1800.7/1801.1s，patch 26860B/493B 已产出但标 blocked；L377-381 会 rerun ≤2 次）。降并发后 09:56~09:58 连续 3 题 patch-produced(70-97s) ⇒ 已恢复。
+     ⚠️ 口径修正：这 429 走 cline 子进程输出含「429/quota/forbidden」字样（run_verified_full.py L306-307 blocked/rate_limited 判定），非 gw_proxy 日志；/tmp/gw_proxy_arm1.log mtime=02:36 无新增 ⇒ 判 429 真源应看 boost log 的 [adaptive]+quota-blocked，proxy 日志只作辅助。
+     ⚠️ 决定：不回滚 —— adaptive 已把 arm1 降到 5（低于原 8），重启回 8 反而更高更易再撞；属任务书 §六预言风险（名义并发 48→69）成真但被自适应吸收。predict×2(arm0/1 PID 3816274/3820843 ppid=1) + gw_proxy×6 存活。 -->
+
+<!-- ⚡ 2026-12-12 09:25 扩并发完成（方案 A · 用户已批准）：
+     arm1→workers 20（resume 307，pending 193）· arm0→workers 14（resume 385，pending 115）· arm5→3 shard（resume 486，pending 14）。
+     新 PID（全 ppid=1）：arm5 shard0/1/2=3816074/3816075/3816076，arm0=3816274，arm1=3820843。
+     🔴 429 真相（不许隐瞒）：六臂 gw_proxy 累计 429 = arm0-5=960/1009/522/800/918/161，**非 0**。
+        但 arm0/arm1 proxy 日志 mtime = 12-11 20:26 / 12-12 02:36（已静默 13h/7h）；arm5 间歇（末次 09:05，~1次/15min 且 retry 后 PATCH 照出）。
+        ⇒ 判「历史+间歇」非「活跃限流」，放行（重启后总并发 40 < 原 6 臂 48 已验证容量）。观察窗内 0 新增 429，若 spike 按任务书 §五回滚。
+     ⚠️ arm5 原进程已死（09:05 停于 486/500，无 traceback）⇒ 3 shard 重启顺带修复；剩余 14 题**全是 sympy/sympy 同一 repo**，
+        故每 shard 设独立 QIMING_WORKDIRS（..._shard{0,1,2}/workdirs）防撞 git checkout（任务书约束4 同源），3 个 sympy 工作副本隔离，已实测 3 题并行无冲突。 -->
+
+<!-- ✅ ops RUN_ID 367（429 真伪复核）已答：查 /tmp/gw_proxy_arm{0..5}.log（唯一真源），累计非 0 但为历史+间歇，见上条。RUN_ID 369（timeout-budget）尚未做，留待报告阶段。 -->
+
+<!-- HEALTH: 2026-12-12 09:35 观察窗验证通过（方案A 健康，无需回滚）。done arm0/1/5=388/307/499（arm2/3/4 已收口 501/501/500）。arm0 pending=115(django,workers14)、arm1 pending=193(django175+sympy18,workers20,仍最慢)、arm5 剩 1 题(shard2 已收口退出)。429 无 spike：proxy 960/1009/161 未变，arm5 仅 1 次间歇 429(09:33 sympy-24443) retry 后 PATCH 照出。墙钟正常(qiming 40-205s/arm0 95-418s)。 -->
+
+<!-- ✅ 2026-12-12 09:41 wake1621：arm5(qiming) 500/500 收口完成（shard0 09:34:52 + shard1 09:36:31 各 merged 167，shard2 已早退 merged 166 = 500，500 个 qiming__*.json + predictions_qiming.json 聚合）。arm5 扩并发 3-shard 方案 A 全流程验证成功。剩余 arm0=388(workers14, django 112) / arm1=307(workers20, 最慢 medium)。429 仍无 spike（960/1009/522/800/918/161 全未变）。 -->
+
+<!-- 🔴 2026-12-12 09:55 wake1622：发现 arm4 实为 **499/500（缺 django__django-15732）**，并非「已收口 500」——前几轮计数把 merged `predictions_cline-patched.json` 也当任务文件计入了。已按原 launch 配置 relaunch arm4（harness=cline-patched workers=8 port=9104 think=medium），checkpoint resume 确认 499 SKIP + 1 pending(django=1)。**09:55:01 补题完成，merged 500/500**，arm4 现已真正收口（逐 ID 比对 missing=[]）。429 六臂累计 960/1009/522/800/918/161 未变，无 spike。arm0=388(workers14)/arm1=307(workers20) 仍在跑。 -->
