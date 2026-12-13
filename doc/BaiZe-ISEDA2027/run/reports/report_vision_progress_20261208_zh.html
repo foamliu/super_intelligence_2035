@@ -54,7 +54,7 @@
 
 <h1>BaiZe Vision 线 · 进展 / 卡点 / 计划报告</h1>
 <p class="meta">
-  报告版本：v484 · 生成时间：2026-12-14 06:30<br>
+  报告版本：v486 · 生成时间：2026-12-14 06:40<br>
   目标论文：NeurIPS 2027 · <code>6_domain_rl.tex</code>（Domain Adaptation: Waveform Understanding）<br>
   基座模型：Qwen3.5-2B（1.88B）+ LoRA（r=16, ~10.9M trainable）<br>
   GPU：.17 GPU6-7（vision 线自有）· 不碰 GPU0-3（sglang）<br>
@@ -104,7 +104,7 @@
   </div>
   <div class="card card-yellow stat">
     <div class="num yellow">P14</div>
-    <div class="label">    Hard-Skill SFT 训练完成 ✅ · 评测中 🔄<br>4305/4305 步 · loss avg10=0.0072 · 训练完成<br>VQA server CUDNN 修复后重启 GPU6 · 3-run eval 进行中（~110s/query · CUDNN disabled · Run 1 ✅ 225/313=71.88% · Run 2 🔄 146/313）<br>针对 4 个硬骨头技能（protocol_ack / glitch_position / amplitude_pp / duty_cycle）</div>
+    <div class="label">    Hard-Skill SFT 训练完成 ✅ · 评测中 🔄<br>4305/4305 步 · loss avg10=0.0072 · 训练完成<br>VQA server CUDNN 修复后重启 GPU6 · 3-run eval 进行中（~90s/query · CUDNN disabled · Run 1 ✅ 225/313=71.88% · Run 2 🔄 247/313）<br>针对 4 个硬骨头技能（protocol_ack / glitch_position / amplitude_pp / duty_cycle）</div>
   </div>
 </div>
 
@@ -420,7 +420,7 @@
     <tr><td>判据</td><td>McNemar vs P13 on V2（313 题）p&lt;0.05 AND delta&gt;0 ⇒ P14 wins</td></tr>
     <tr><td>脚本</td><td><code>stage3_p14_hardskill.py</code> · pipeline <code>run_p14_pipeline.sh</code></td></tr>
     <tr><td>Run 1 结果</td><td><strong>225/313 = 71.88%</strong> · McNemar b=14 c=17 p=0.72 NS · delta=-0.96pp · <strong>判据未满足</strong></td></tr>
-    <tr><td>3-run 状态</td><td>Run 1 ✅ 完成 · Run 2 🔄 进行中 · Run 3 待开始</td></tr>
+    <tr><td>3-run 状态</td><td>Run 1 ✅ 完成 · Run 2 🔄 247/313（~90s/query · ETA ~1.7h）· Run 3 待开始（ETA ~7.8h）</td></tr>
   </table>
   <p class="dim">落盘：<code>p14_v2_full_run1_scored.json</code> / <code>p14_mcnemar_vs_p13_run1.json</code> / <code>sft_p14_hardskill_adapter/</code> · 日志：<code>/tmp/p14_eval.log</code></p>
 </div>
@@ -755,10 +755,10 @@
 <h2 id="plan">九、下一步计划</h2>
 
 <div class="card card-red">
-  <h3>当前状态：P14 Run 1 负结果 · 3-Run 进行中</h3>
+  <h3>当前状态：P14 Run 1 负结果 · 3-Run 进行中（Run 2 @ 247/313）</h3>
   <ol>
     <li><strong>P14 Hard-Skill SFT Run 1 完成</strong>：225/313 = 71.88% · vs P13 72.84% · McNemar p=0.72 NS · <strong>预注册判据未满足</strong>。4 个目标技能全部退化（protocol_ack -20pp / glitch_position -16.7pp / amplitude_pp -8.7pp / duty_cycle -2.7pp），部分非目标技能改善（freq_ratio +22.2pp / fall_edge_count +11.1pp）。</li>
-    <li><strong>3-run eval 进行中</strong>：Run 2 🔄 进行中（146/313 · GPU6 · port 30016 · CUDNN disabled · ~110s/query · ETA ~1.5h）。Run 1 结果已落盘 <code>p14_v2_full_run1_scored.json</code> + <code>p14_mcnemar_vs_p13_run1.json</code>。</li>
+    <li><strong>3-run eval 进行中</strong>：Run 2 🔄 247/313（GPU6 · port 30016 · CUDNN disabled · ~90s/query · ETA ~1.7h）。Run 1 结果已落盘 <code>p14_v2_full_run1_scored.json</code> + <code>p14_mcnemar_vs_p13_run1.json</code>。</li>
     <li><strong>3-run 完成后</strong>：汇总 mean±std → 更新报告 → 如仍负则不回填论文（P14 为 P0-P13 之外的探索性实验，负结果如实记录在报告中）。</li>
     <li><strong>结论趋势</strong>：P14 确认了「救援—遗忘」trade-off —— targeted SFT 在提升硬骨头技能的同时导致其他技能退化，净效果为负。硬骨头技能（视觉连续值感知 + 多信号关联推理）可能是 2B 模型的能力极限。</li>
   </ol>
