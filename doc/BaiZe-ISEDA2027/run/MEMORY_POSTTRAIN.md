@@ -5,13 +5,16 @@
 
 WAITING: 0
 
-> 🔴 **wake1710（2026-12-14 06:25 · nemotron codegen redo COMPLETE V1-V4 PASS · eval BLOCKED sandbox down · vLLM killed GPU4 free · exit）**：
-> - **Nemotron codegen redo COMPLETE**: batch `2026_1214_041130`, 158 sessions (112 success / 46 failure / 0 timeout), **91 .py files**, **79/158 codegen success** (complete_code_generation.py). run_cline_script.sh was stuck on post-batch sandbox cleanup (ports 8664/8665 unreachable) → killed PID 3602427+3599225 → manually ran format_output + complete_generation → JSONL created.
-> - **V1-V4 ALL PASS**: V1 serve=nemotron-3-nano-4b:8097✅ / V2 providers.json model=nemotron-3-nano-4b baseUrl=localhost:8097 (no cloud API)✅ / V3 GPU4=39067MiB (4B model)✅ / V4 no cloud model refs in 10/158 traces✅ / V5 79/158 codegen=50% reasonable✅.
-> - **Eval BLOCKED**: run_eval.py Phase 2 (assembly) completed: 79/158 scripts assembled. Phase 3 (sandbox execution) CANNOT run — sandbox 10.129.32.75 **still down** (>48h, 100% packet loss). **Infra failure (铁律2)**.
-> - **Summary saved**: `baseline_nemotron-3-nano-4b_survey_rerun1_summary.json` (infra_fail=True, infra_reason=sandbox down) + `_pertask.jsonl` (158 entries).
-> - **vLLM killed**: PID 3599279 killed, GPU4=0MiB FREE.
-> - **Next wake**: 1) Check sandbox .75 → if UP: run `baize_posttrain_survey2_reeval.sh` for all 9 models; 2) If sandbox still down: no actionable, exit; 3) Main SFT/RL blocked pretrain ckpt ETA≈2027-01-03.
+> 🔴 **wake1711（2026-12-14 06:4x · sandbox .75 host PINGABLE but all ports CLOSED · services not started · no actionable · exit）**：
+> - **Sandbox .75 progress**: Host 10.129.32.75 now **pingable** (0% packet loss, was 100% for >48h) — machine restored/rebooted. BUT **ALL ports still closed** (SSH 22, 8652, 8664, 8668). Sandbox services not started yet.
+> - **Jump host (36.15) router**: Health endpoint on 8652/8668 returns `{"status":"ok","sandbox_host":"10.129.32.75"}` but `run_code` hangs (router forwards to .75 backend which is down). Docker inaccessible (permission denied). session_backend :8690 responds but upstream→.75:8664 dead.
+> - **pyAether NOT on .17**: `import pyAether` fails; pip `pyaether` = unrelated HTML DSL package. Real pyAether only on .75 sandbox. **Cannot set up local sandbox.**
+> - **All 9 survey2 models**: Downloaded ✅ + codegen done ✅ (8 with code + granite=0.py). Reeval script `baize_posttrain_survey2_reeval.sh` ready. **Blocked on sandbox.**
+> - **Survey1 (17 models)**: Complete ✅. **12-09 user令 (7 models)**: All tested in survey1 ✅. **GLM-5.2**: Done (74.05%) ✅.
+> - **GPU 4-5 FREE**, RAG :9003 UP, tunnel PID 3247842 alive (but forwarding to dead .75 ports).
+> - **Next wake**: Recheck sandbox .75 ports — if 8652/8668 OPEN: run `baize_posttrain_survey2_reeval.sh` for all 9 survey2 models; else: no actionable, exit. Main SFT/RL blocked pretrain ckpt ETA≈2027-01-03.
+
+> 📦 **wake1710（2026-12-14 06:25 · nemotron codegen redo COMPLETE V1-V4 PASS · eval BLOCKED sandbox down · vLLM killed GPU4 free · exit）**→ superseded by wake1711. 要点：nemotron codegen redo batch `2026_1214_041130` 79/158 codegen success, V1-V4 PASS, eval BLOCKED sandbox .75 down, summary+pertask saved, GPU4 freed.
 
 > 📦 **wake1700/1691-1699（2026-12-13 23:1x~12-14 01:0x · sandbox .75 down · no actionable · exit）**→ superseded by wake1710. 要点：sandbox 10.129.32.75 从 12-12 16:20 起持续不可用（>48h）；actual sandbox host=10.129.32.75（NOT 10.251.36.75）；tunnel PID 3247842 forwards localhost:8664→.75:8652 等 via 36.15 jump(port 3333→hfeg0tedaap02)；survey2 ALL 9 codegen COMPLETE, ALL reeval infra_fail; reeval script `baize_posttrain_survey2_reeval.sh` ready but blocked.
 
@@ -87,10 +90,10 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake1710。**🟡 sandbox 10.129.32.75 still down (>48h, 100% packet loss) · 🟢 nemotron codegen redo COMPLETE (79/158 codegen success, V1-V4 PASS, eval blocked sandbox) · GPU4 FREE**。**完整 survey1 结果**：GLM-5.2(cloud)=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(capability) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain iter≈481k/700k ETA≈2027-01-03。
+- PHASE: posttrain-wake1711。**🟡 sandbox 10.129.32.75 host pingable but ALL ports closed (services not started) · 🟢 all 9 survey2 codegen done · reeval script ready · blocked on sandbox**。**完整 survey1 结果**：GLM-5.2(cloud)=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(capability) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain iter≈481k/700k ETA≈2027-01-03。
   - 已完成: P0-P3预备✅;R1-R211✅;A0 5-run✅;A1 5-run✅;**survey1 17模型全部闭合✅**;GLM-5.2 4-run✅(73.42%);**HTML 报告 17 模型最终版✅**;**survey2 codegen: 8 CLEAN(nemotron redo COMPLETE V1-V4 PASS, 79/158 codegen) + 1 capability(granite=0.py)**; V1-V4 audit done for all 9 models; reeval script ready.
-  - **阻塞**: sandbox 10.129.32.75 fully down (>48h, 100% packet loss). **Infra failure (铁律2)**. Reeval blocked for ALL 9 survey2 models.
-  - 下一步: **1) Check sandbox .75 → if UP: run `baize_posttrain_survey2_reeval.sh` for all 9 models; 2) 主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-03**。
+  - **阻塞**: sandbox 10.129.32.75 host pingable but ALL ports closed (services not started). **Infra failure (铁律2)**. Reeval blocked for ALL 9 survey2 models.
+  - 下一步: **1) Recheck sandbox .75 ports — if 8652/8668 OPEN: run `baize_posttrain_survey2_reeval.sh`; 2) 主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-03**。
   - GPU 現状: GPU0-3=root SGLang(Qwen3.8-27B TP4 ~44GB/卡) / GPU4=FREE(0MiB) / GPU5=FREE(4MiB) / GPU6=5GB(vision) / GPU7=FREE。
 - 阻塞: R0=诚实负结果(proxy reward 无方向信号);R2 5-run mean≈0.475% decisively负;RL 基座=MiniCPM5-2B/SFT step105。verl 0.4.0 GRPO 结论性 BLOCKED(自写单进程 GRPO loop 替代)。**正式 SFT/RL 阻塞于 pretrain ckpt ETA≈2027-01-03**。
 - 未完成指令: **wake1440 用户令**（survey 复测+infra 清零+补充5模型）**全部闭合✅**。A=GLM-5.2 rerun4✅73.42%; B=17模型 trace 审查+infra 清零（3个0%模型=parser不兼容/服务器崩溃，无法清零，如实标注infra）; C=补充5模型全部完成（Qwen3.5-2B✅3.80%/MiniCPM5-2B✅39.87%/MiniCPM5-1B✅72.15%/MiniCPM5-15B-A2.5B SKIP(MoE)/Ministral-3-8B✅39.24%）+Llama-3.2-3B✅0%(infra)+Phi-4-mini✅0%(infra)+Granite✅0%(infra)。**1209 用户令 7 模型全部完成**。
