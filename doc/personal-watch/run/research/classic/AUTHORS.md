@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-13 21:0x · r414 · 21:00 时窗）**：作者 **945** 人（编号最大 **945**，本轮 **+5**：Herbert Robbins〔随机逼近 #840 一作；据公开记录 1915–2001，已故 ⇒ 只留史〕/ Sutton Monro〔#840 二作；历史作者，现况未逐字核 ⇒ 只建档、不发信〕/ G. David Forney, Jr.〔Viterbi #841 独著；Codex Corporation〔论文时〕→ MIT Emeritus；MIT 旧页 `404`、无 A 级明文邮箱 ⇒ 只建档〕/ Alfred V. Aho〔Aho-Corasick #842 一作；Columbia 荣誉教授，个人页 `200` 但无明文邮箱 ⇒ 只建档〕/ Margaret J. Corasick〔#842 二作；Bell Labs〔论文时〕历史作者 ⇒ 只建档〕；均无 A 级明文现行邮箱、X 未核到本人外链，不猜）· X 已核验 **240**（+0）· 已发信 **337**（本轮 **+0**：新经典作者历史/无 A 级明文邮箱 ⇒ 守「发得对」不猜地址；今日 **6/12**）· 实质回信 **17 封 / 16 位作者**（发出口径 17/337 ≈**5.04%**；IMAP 只读 INBOX **107**，`SINCE 13-Dec-2026` = **2** 均 Facebook 营销 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **25** · 无应答(>14d) 32 · 未到期 **260** ⇒ 17+2+1+25+32+260=**337** ✔；回复合计（实质+婉拒）**19 封 / 17 人 ≈5.64%**（19/337）
 > **当前计数（2026-12-13 15:0x · r411 · 15:00 时窗）**：作者 **936** 人（编号最大 **936**，本轮 **+5**：Yuhuai Wu〔STaR #835 二作；`tonywu0206@gmail.com` 本人主页明文 **A 级，已发信 #339**〕/ Jesse Mu〔#835 三作；无 A 级明文邮箱 ⇒ 只建档〕/ Noah D. Goodman〔#835 末位；主页 `200` 但无明文邮箱 ⇒ 只建档〕/ Niklas Eén · Niklas Sörensson〔MiniSat #836 两作者；项目页仅公共邮件列表、无个人明文邮箱 ⇒ 只建档〕；X 均未核到本人外链、不猜）· X 已核验 **240**（+0）· 已发信 **337**（本轮 **+1**：**#339 Yuhuai Wu**〔STaR #835，中文 ≤300 字，`tonywu0206@gmail.com` A 级，`SENT OK 15:04:xx`〕；今日 **6/12**）· 实质回信 **17 封 / 16 位作者**（发出口径 17/337 ≈**5.04%**；IMAP 只读 INBOX **106**，`SINCE 13-Dec-2026` = **1** 仅 Facebook 营销 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **25** · 无应答(>14d) 32 · 未到期 **260**（#339 +1）⇒ 17+2+1+25+32+260=**337** ✔；回复合计（实质+婉拒）**19 封 / 17 人 ≈5.64%**（19/337）
 > **当前计数（2026-12-13 00:0x · r406 · 00:00 时窗）**：作者 **902** 人（编号最大 **902**，本轮 **+4**：Burton H. Bloom〔#819 Bloom filter 独著；历史作者，机构未逐字核 ⇒ 只建档〕/ William Pugh〔#820 跳表独著；机构未逐字核 ⇒ 只建档〕/ Seth Gilbert · Nancy Lynch〔#821 CAP 定理两作者；机构未逐字核 ⇒ 只建档〕；均无本机可访问的 A 级明文邮箱、X 未核到本人外链，不猜）· X 已核验 **240**（+0）· 已发信 **333**（本轮 **+0**：新经典作者均无 A 级明文邮箱 ⇒ 守「发得对」不猜地址）· 实质回信 **17 封 / 16 位作者**（发出口径 17/333 ≈**5.11%**；IMAP 只读 INBOX **105**，`SINCE 12-Dec-2026` = **3** 全已知〔Facebook 营销 1 + Selberherr #323 + 赵鑫 #260〕⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **25** · 无应答(>14d) 32 · 未到期 **256** ⇒ 17+2+1+25+32+256=**333** ✔；回复合计（实质+婉拒）**19 封 / 17 人 ≈5.71%**（19/333）
 > **当前计数（2026-12-12 09:0x · r403 · 09:00 时窗）**：作者 **878** 人（编号最大 **878**，本轮 **+3**：Gene M. Amdahl〔AFIPS SJCC 1967 #810 独著；1957 创立 Amdahl Corp，**2015-11-10 逝世 ⇒ 只留史、不发信**〕/ Stephen A. Cook〔University of Toronto 现 Emeritus，STOC '71 #811 独著，1982 图灵奖；个人页明文 `sacook [at] cs [dot] toronto [dot] edu` **A 级，已发信 #334**〕/ L. A. Belady〔László A. Belady；IBM Watson 论文时，IBM Syst. J. 1966 #812 独著；退休多年、无本机可访问的 A 级明文现行邮箱 ⇒ 只建档〕；X 均未读到可核验本人外链、不猜）· X 已核验 **239**（+0）· 已发信 **332**（本轮 **+1**：**#334 Stephen A. Cook**〔Cook 定理 #811，英文 **178 词**（≤200），`sacook@cs.toronto.edu` A 级〕，`SENT OK 06:15:24`；今日 **4/12**）· 实质回信 **15 封 / 14 位作者**（发出口径 15/332 ≈**4.52%**；IMAP 只读 INBOX **103**，`SINCE 12-Dec-2026` = **0** 全已知 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **25** · 无应答(>14d) 32 · 未到期 **257**（#334 +1）⇒ 15+2+1+25+32+257=**332** ✔；回复合计 17 封/15 人 ≈**5.12%**（17/332）
@@ -12796,3 +12797,68 @@
 | X 账号 | 不适用 |
 | 状态 | **历史建档（已故，不发信）** |
 | 备注 | 价值点：**关系数据模型 / 数据独立性 / 规范化** → serves **data / harness / zhulong / designflow**。 |
+
+### 941. Herbert Robbins（历史建档 · 已故 · 随机逼近）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Herbert Robbins（据公开记录 1915–2001，已故） |
+| 机构 | **University of North Carolina, Chapel Hill**（随机逼近 #840 一作；论文时；后 Columbia 长期任教） |
+| 代表论文 | A Stochastic Approximation Method（**#840**，一作） |
+| 邮箱 | 不适用（历史作者，已故） |
+| 主页 | 不适用 |
+| X 账号 | 不适用 |
+| 状态 | **历史建档（已故，不发信）** |
+| 备注 | 价值点：**随机逼近 / SGD 理论基础 / 步长条件** → serves **pretrain / posttrain / data**。 |
+
+### 942. Sutton Monro（历史建档 · 只建档 · 随机逼近）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sutton Monro（姓名族属未定 ⇒ 若可联系按英文） |
+| 机构 | **University of North Carolina, Chapel Hill**（随机逼近 #840 二作；论文时；现况未逐字核） |
+| 代表论文 | A Stochastic Approximation Method（**#840**，二作） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜） |
+| 主页 | 未核到现行个人主页 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **历史建档（只建档；历史作者、无 A 级明文现行邮箱 ⇒ 不发信）** |
+| 备注 | 价值点：**随机逼近 / 带噪求根** → serves **pretrain / posttrain / data**。 |
+
+### 943. G. David Forney, Jr.（待跟踪 · 只建档 · Viterbi 算法）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | G. David Forney, Jr.（姓名族属属英文 ⇒ 英文） |
+| 机构 | **Codex Corporation**〔论文时〕→ **MIT**（后，现 Emeritus；Viterbi 算法 #841 独著） |
+| 代表论文 | The Viterbi Algorithm（**#841**，独著）· 相关：Viterbi 1967 原始算法（IEEE Trans. Info. Theory，DOI `10.1109/TIT.1967.1054010`） |
+| 邮箱 | 未找到 A 级明文现行邮箱（MIT 旧页 `404`；不猜） |
+| 主页 | 未核到现行个人主页（`mit.edu/~gforney/` = `404`） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档；无 A 级明文现行邮箱 ⇒ 暂不发信）** |
+| 备注 | 价值点：**动态规划序列解码 / 网格最优路径** → serves **vision / designflow / harness / zhulong**。 |
+
+### 944. Alfred V. Aho（待跟踪 · 只建档 · Aho-Corasick）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alfred V. Aho（姓名族属属英文 ⇒ 英文） |
+| 机构 | **Bell Laboratories**〔论文时〕→ **Columbia University**（Lawrence Gussman Professor Emeritus；Aho-Corasick #842 一作） |
+| 代表论文 | Efficient String Matching: An Aid to Bibliographic Search（**#842**，一作）· 相关：《Compilers: Principles, Techniques, and Tools》（龙书作者之一） |
+| 邮箱 | 未找到 A 级明文现行邮箱（Columbia 个人页 `200` 但页内无明文邮箱；不猜） |
+| 主页 | <https://www.cs.columbia.edu/~aho/>（`200`，页内无明文邮箱） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档；无 A 级明文现行邮箱 ⇒ 暂不发信）** |
+| 备注 | 价值点：**多模式串匹配 / 编译器 / 13-gram 黑名单扫描** → serves **data / pretrain / harness / designflow**。 |
+
+### 945. Margaret J. Corasick（历史建档 · 只建档 · Aho-Corasick）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Margaret J. Corasick（姓名族属未定 ⇒ 若可联系按英文） |
+| 机构 | **Bell Laboratories**（Aho-Corasick #842 二作；论文时；现况未逐字核） |
+| 代表论文 | Efficient String Matching: An Aid to Bibliographic Search（**#842**，二作） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜） |
+| 主页 | 未核到现行个人主页 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **历史建档（只建档；无 A 级明文现行邮箱 ⇒ 不发信）** |
+| 备注 | 价值点：**多模式串匹配（trie + 失败指针）** → serves **data / pretrain / harness / designflow**。 |

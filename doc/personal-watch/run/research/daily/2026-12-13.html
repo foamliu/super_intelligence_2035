@@ -45,9 +45,9 @@
 <div class="wrap">
 <header class="hero">
   <h1>论文观察日报 · 2026-12-13</h1>
-  <div class="sub">research 线 · 双轨（A 最新论文 50% / B 经典论文 50%）· <b>早报（r406）+ 补更（r407 · r408 · r409 · r410 · r411 · r413）</b> · 新日额度重置，A 轨一次收满 5/5</div>
-  <div class="meta">今日进度：A 轨 <b>5 / 5</b> ｜ B 轨 +21 → 839（r406–r411 各 +3 · r413 +3）｜ 发信 4（r407 #336 Karger / r408 #337 Adve · #338 Clark / r411 #339 Wu）｜ r413 回信 0 新</div>
-  <div class="meta">数据源：arXiv API（<code>export.arxiv.org</code>）+ OpenAlex / Crossref · 生成时间：2026-12-13 18:0x CST ｜ 共 5 篇 A 轨推荐 + 21 篇 B 轨经典（r406–r411 + r413）</div>
+  <div class="sub">research 线 · 双轨（A 最新论文 50% / B 经典论文 50%）· <b>早报（r406）+ 补更（r407 · r408 · r409 · r410 · r411 · r413 · r414）</b> · 新日额度重置，A 轨一次收满 5/5</div>
+  <div class="meta">今日进度：A 轨 <b>5 / 5</b> ｜ B 轨 +24 → 842（r406–r411 各 +3 · r413 +3 · r414 +3）｜ 发信 4（r407 #336 Karger / r408 #337 Adve · #338 Clark / r411 #339 Wu）｜ r414 回信 0 新</div>
+  <div class="meta">数据源：arXiv API（<code>export.arxiv.org</code>）+ OpenAlex / Crossref · 生成时间：2026-12-13 21:0x CST ｜ 共 5 篇 A 轨推荐 + 24 篇 B 轨经典（r406–r411 + r413 + r414）</div>
 </header>
 <div class="note">⚠️ <b>推荐 = 待读线索，非结论</b>。所有论文数字均为<b>作者自报</b>，本线<b>未复现</b>；A 轨每条 abs 均实测 <code>HTTP 200</code> + <code>Content-Type: application/atom+xml</code> + 有真实 <code>published</code>（铁律「200 ≠ 有料」）；PDF 仅给链接、未逐篇落盘。B 轨被引数 OpenAlex + Crossref 双源核验并标注查询日。</div>
 
@@ -482,6 +482,51 @@
 </table>
 </div>
 
+<h3 class="sec">B 轨 · 经典论文（r414 · +3 → 842）</h3>
+<div class="card">
+  <h2>840. A Stochastic Approximation Method（Robbins-Monro 随机逼近 · SGD 理论基石）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>提出<b>随机逼近（Robbins-Monro）</b>：面对只能观测<b>带噪取值</b>的函数，用 <code>x_{n+1}=x_n−a_n·y_n</code> 逐步逼近其根（期望损失最小点），步长满足 <code>Σa_n=∞</code>、<code>Σa_n²&lt;∞</code> 即<b>几乎必然收敛</b>。是 <b>SGD</b> 及一切自适应优化（含 Adam 底层）的理论基石。</td></tr>
+    <tr><th>作者/机构</th><td>Herbert Robbins · Sutton Monro（University of North Carolina, Chapel Hill）</td></tr>
+    <tr><th>年份 / 出处</th><td><b>1951</b> · The Annals of Mathematical Statistics 22(3):400–407 ｜ DOI <code>10.1214/aoms/1177729586</code></td></tr>
+    <tr><th>被引数</th><td>OpenAlex <b>13845</b> / Crossref <b>7429</b>（查询日 2026-12-13；禁跨源比较）</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>pretrain</b>：SGD/Adam 与 WSD 学习率衰减的理论锚点——decay 段可视为步长→0 的 RM 序列，须满足 Σa_n=∞ 与 Σa_n²&lt;∞ 才收敛；发散诊断先查「有效步长÷梯度 RMS」是否破坏 RM 条件；<b>posttrain</b>：RL/GRPO 随机梯度同属带噪求根；<b>data/harness</b>：在线估计与偏差口径。</td></tr>
+  </table>
+</div>
+<div class="card">
+  <h2>841. The Viterbi Algorithm（Forney · 动态规划序列解码）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>把 <b>Viterbi 算法</b>确立为卷积码的<b>最大似然序列解码</b>：本质是在<b>网格（trellis）</b>上做<b>动态规划</b>（逐时刻 <code>add-compare-select</code> 保留最优路径，免指数穷举），并推广到「有限状态马尔可夫过程经无记忆信道观测」的序列估计。是通信/序列估计的常青方法。</td></tr>
+    <tr><th>作者/机构</th><td>G. David Forney, Jr.（Codex Corporation〔论文时〕→ 后 MIT，现 Emeritus）</td></tr>
+    <tr><th>年份 / 出处</th><td><b>1973</b> · Proceedings of the IEEE 61(3):268–278 ｜ DOI <code>10.1109/PROC.1973.9030</code></td></tr>
+    <tr><th>被引数</th><td>OpenAlex <b>6891</b> / Crossref <b>4296</b>（查询日 2026-12-13）</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>vision</b>：波形/时序的序列级理解可类比「逐时刻最优标签序列」，用 DP 求全局最优而非贪心，报告需给网格状态与每步候选数；<b>designflow/harness/zhulong</b>：时序最长路、ATPG 序列判定等 DP 类算法的复杂度（<code>O(T·S)</code>）与成本口径。</td></tr>
+  </table>
+</div>
+<div class="card">
+  <h2>842. Efficient String Matching: An Aid to Bibliographic Search（Aho-Corasick 多模式串匹配）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>提出 <b>Aho-Corasick</b>：一组关键词建 <b>trie</b> + <b>失败指针</b>构成自动机，文本<b>单遍扫描</b>即报告<b>所有模式的所有出现</b>，时间 <code>O(文本长度+匹配数)</code>、<b>与模式数无关</b>。是文献检索、IDS、词法分析、<b>n-gram 黑名单扫描</b>的经典底座。</td></tr>
+    <tr><th>作者/机构</th><td>Alfred V. Aho · Margaret J. Corasick（Bell Laboratories）</td></tr>
+    <tr><th>年份 / 出处</th><td><b>1975</b> · Communications of the ACM 18(6):333–340 ｜ DOI <code>10.1145/360825.360855</code></td></tr>
+    <tr><th>被引数</th><td>OpenAlex <b>3412</b> / Crossref <b>2143</b>（查询日 2026-12-13）</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>data/pretrain</b>：13-gram 污染黑名单扫描正是多模式匹配——把黑名单 n-gram 哈希为 token 建 AC 自动机、语料单遍 <code>O(n)</code> 命中，替代「每条 n-gram 扫全文」的 <code>O(n·m)</code>；<b>harness/designflow</b>：日志/trace 多模式批量解析、工具输出关键词抽取。</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">对各线的可执行建议（r414 · B 轨补充）</h3>
+<div class="card">
+<table class="lines">
+<tr><th>线</th><th>可执行建议（本轮 B 轨 #840/#841/#842 相关）</th></tr>
+<tr><td><b>pretrain</b></td><td>① WSD decay 段按 <b>Robbins-Monro 步长条件</b>（#840）校验：末端步长不反弹、Σa_n 发散；② 训练发散先做「有效学习率÷梯度 RMS」标度检查，再归因数据；③ 污染控制 13-gram 黑名单改用 <b>AC 自动机单遍扫描</b>（#842），并把假阳性复核写进流程。</td></tr>
+<tr><td><b>vision</b></td><td>① 波形/时序若做「逐时刻最优标签序列」，用 <b>Viterbi 式 DP</b>（#841）保证全局最优，报告给网格状态与每步候选数（复杂度 <code>O(T·S)</code>）；② 别用贪心近似却声称最优。</td></tr>
+<tr><td><b>harness</b></td><td>① 日志/trace 判定用 <b>AC 自动机</b>（#842）一次抽多类模式，替代多次 grep，并记录假阳性；② 序列类评测交代状态空间与 DP 复杂度（#841）；③ 统计估计记账步长/偏差口径（#840）。</td></tr>
+<tr><td><b>data</b></td><td>① 13-gram / 近似重复 / 敏感词扫描统一走 <b>AC 自动机</b>（#842），给出命中位置 + 假阳性复核；② 在线均值/分位数估计写明步长策略（#840）。</td></tr>
+<tr><td><b>zhulong</b></td><td>① 序列/时序类任务的成本口径显式含 <b>DP 开销 O(T·S)</b>（#841）；② 评测日志解析用 AC（#842）降开销，但需单列解析成本。</td></tr>
+<tr><td><b>designflow</b></td><td>① 时序最长路/关键路径等 DP 类判分写明状态定义与复杂度（#841），超时归 infra；② 工具输出/日志的多关键词抽取用 AC（#842），并复核匹配假阳性以免误判通过。</td></tr>
+</table>
+</div>
+
 <h3 class="sec">附录 · 检索式与命中数（可核验）</h3>
 <div class="card small">
 <p>窗口：<code>window_hours=120</code>（<code>weekend_batch</code>，含周末公告批次）；<code>sortBy=submittedDate&sortOrder=descending</code>；限速 ≥3s。共 15 条查询，全部 <code>HTTP 200</code> + <code>application/atom+xml</code>。本轮 kept <b>266</b> 条，已按 SEEN 去重后从 kept 中精选 5 篇入日报。</p>
@@ -501,7 +546,7 @@
 
 <footer>
 <p>research 线 · 观察哨（personal-watch）｜ 本页自包含、零外链依赖（arXiv / DOI 链接除外）｜ 推荐 = 待读线索，非结论；数字均为作者自报、本线未复现。</p>
-<p>口径：A 轨「借鉴」看与 BaiZe/ZhuLong 在研工作相关性，「科普」看大众可否一句话接住；B 轨经典被引数 OpenAlex + Crossref 双源、标注查询日，禁止跨源比较。news_ready 1 条 / voice_ready 0 条。B 轨累计 839 篇（r408 +3 LLVM/BLAS/端到端论证 · r409 +3 Spanner/工作集/ARIES · r410 +3 尾延迟/FLP 不可能性/Sagas · r411 +3 SimCLR/STaR/MiniSat · **r413 +3 Cooley-Tukey FFT/R-tree/Codd 关系模型**）；发信 4 封（r407 #336 Karger / r408 #337 Adve · #338 Clark / **r411 #339 Yuhuai Wu〔STaR，中文，A 级主页明文邮箱〕**）；r413 新经典作者 Cooley/Tukey/Codd 已故、Guttman 无 A 级明文现行邮箱 ⇒ 只建档不发、不猜地址。</p>
+<p>口径：A 轨「借鉴」看与 BaiZe/ZhuLong 在研工作相关性，「科普」看大众可否一句话接住；B 轨经典被引数 OpenAlex + Crossref 双源、标注查询日，禁止跨源比较。news_ready 1 条 / voice_ready 0 条。B 轨累计 842 篇（r408 +3 LLVM/BLAS/端到端论证 · r409 +3 Spanner/工作集/ARIES · r410 +3 尾延迟/FLP 不可能性/Sagas · r411 +3 SimCLR/STaR/MiniSat · r413 +3 Cooley-Tukey FFT/R-tree/Codd 关系模型 · **r414 +3 Robbins-Monro 随机逼近/Forney Viterbi/Aho-Corasick 多模式串匹配**）；发信 4 封（r407 #336 Karger / r408 #337 Adve · #338 Clark / **r411 #339 Yuhuai Wu〔STaR，中文，A 级主页明文邮箱〕**）；r414 新经典作者 Robbins/Monro/Corasick 历史（Robbins 已故 2001），Forney/Aho 无 A 级明文现行邮箱（MIT 旧页 `404`、Columbia 页无明文邮箱）⇒ 只建档不发、不猜地址。</p>
 </footer>
 </div>
 </body>

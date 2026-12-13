@@ -9,6 +9,7 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
+**本轮快照（r414）**：累计 **842** 条（**r414 · 2026-12-13 21:0x +3 → 842**（承接 r413 的 #837–#839 = 839；B 轨补「随机逼近（SGD 理论基石）/ 动态规划序列解码 / 多模式串匹配」三处真空白，均非 arXiv、OpenAlex + Crossref 双源被引 + DOI，条目级查重 0 命中）：A Stochastic Approximation Method〔Robbins-Monro〕`10.1214/aoms/1177729586`（**13845**/CR7429，Ann. Math. Stat. 22(3):400–407，1951；`x_{n+1}=x_n−a_n·y_n` 带噪求根，步长 Σa_n=∞、Σa_n²<∞ 即几乎必然收敛，SGD/Adam 理论基石，≥500，pretrain/posttrain/data/harness）/ The Viterbi Algorithm〔Forney〕`10.1109/PROC.1973.9030`（**6891**/CR4296，Proc. IEEE 61(3):268–278，1973；把 Viterbi 算法确立为卷积码最大似然序列解码、本质是网格 trellis 上的动态规划 + add-compare-select，并推广到「有限状态马尔可夫过程经无记忆信道观测」的序列估计，≥500，vision/designflow/harness/zhulong）/ Efficient String Matching: An Aid to Bibliographic Search〔Aho-Corasick〕`10.1145/360825.360855`（**3412**/CR2143，CACM 18(6):333–340，1975；trie + 失败指针构成自动机、文本单遍扫描报告所有模式所有出现，O(文本长度+匹配数) 与模式数无关，13-gram 污染黑名单/IDS/词法/日志解析底座，≥500，data/pretrain/harness/designflow）；本轮归属：pretrain +2 · posttrain +1 · data +2 · harness +3 · vision +1 · designflow +2 · zhulong +1 · SLM +0）
 **本轮快照（r411）**：累计 **836** 条（**r411 · 2026-12-13 15:0x +3 → 836**（承接 r410 的 #831–#833 = 833；B 轨补「对比自监督视觉表征 / 自举推理 / 可扩展 CDCL SAT 求解器」三处真空白）：SimCLR: A Simple Framework for Contrastive Learning of Visual Representations〔Chen-Kornblith-Norouzi-Hinton〕`10.48550/arxiv.2002.05709`（**17560**，ICML 2020；强增强组合 + 投影头 `g(·)` + NT-Xent 对比、大 batch 长训练，≥500，vision/data/harness）/ STaR: Bootstrapping Reasoning With Reasoning〔Zelikman-Wu-Mu-Goodman〕`10.48550/arxiv.2203.14465`（**2429**/CR107，NeurIPS 2022；少量 rationale prompt → 答对保留 / 答错给答案重生成（rationalization）→ 微调循环；GSM8K 5.8→10.1/10.7、CommonsenseQA 60.0→68.8/72.5，≥500，posttrain/harness/zhulong/data）/ An Extensible SAT-solver〔Eén-Sörensson，MiniSat〕`10.1007/978-3-540-24605-3_37`（**2694**/CR1173，SAT 2003 LNCS 2919:502–518，Springer；极简可扩展 CDCL SAT + 增量 + 非子句约束，EDA 形式验证/等价检查底座，≥500，designflow/harness/zhulong/data）；本轮归属：vision +1 · data +3 · harness +3 · posttrain +1 · zhulong +2 · designflow +1 · pretrain +0）
 **本轮快照（r406）**：累计 **821** 条（**r406 · 2026-12-13 00:0x +3 → 821**（承接 r405 的 #816–#818 = 818；B 轨补「概率型集合成员判定 / 概率平衡有序索引 / 分布式一致性-可用性权衡」三处真空白，均非 arXiv、OpenAlex + Crossref 双源被引 + DOI，条目级查重 0 命中）：Space/Time Trade-offs in Hash Coding with Allowable Errors〔Bloom filter〕`10.1145/362686.362692`（**8782**/CR5788，CACM 13(7):422–426，1970；m 位位数组 + k 个哈希，ALLOWABLE false positive 下 O(1) 成员判定，内存/误报率权衡，≥500，data/harness/zhulong）/ Skip Lists: A Probabilistic Alternative to Balanced Trees〔Pugh〕`10.1145/78973.78977`（**1400**/CR788，CACM 33(6):668–676，1990；随机提升多层索引 + 无再平衡的期望 O(log n) 查找/插入/删除，有序索引与 MemTable 思想，≥500，data/harness/zhulong）/ Brewer's Conjecture and the Feasibility of Consistent, Available, Partition-Tolerant Web Services〔Gilbert-Lynch，CAP〕`10.1145/564585.564601`（**2552**/CR1181，ACM SIGACT News 33(2):51–59，2002；形式化证明分区发生时无法同时保证 C/A，至多三者取二（CAP 定理），≥500，data/harness/zhulong）；本轮归属：data +3 · harness +3 · zhulong +3 · pretrain/posttrain/vision/designflow/SLM 各 +0）
 **本轮快照**：累计 **812** 条（**r403 · 2026-12-12 09:0x +3 → 812**（承接 r402 的 #807–#809 = 809；B 轨补「并行加速上限 / 计算复杂度 / 页替换」三处真空白，均非 arXiv、OpenAlex + Crossref 双源被引 + DOI，条目级查重 0 命中）：Validity of the Single Processor Approach to Achieving Large Scale Computing Capabilities〔Amdahl〕`10.1145/1465482.1465560`（**5711**/CR2260，AFIPS SJCC 1967 pp.483–485，IBM；Amdahl 定律 `S=1/((1−f)+f/s)`，串行分数决定并行加速天花板，并行/分布式性能建模经典，≥500，pretrain/harness/zhulong）/ The Complexity of Theorem-Proving Procedures〔Cook〕`10.1145/800157.805047`（**8588**/CR3329，STOC '71 pp.151–158，University of Toronto；NP 类 + 多项式归约 + SAT 是 NP-完全（Cook 定理），EDA 等价检查/ATPG/形式验证难度的理论锚点，≥500，designflow/harness/zhulong）/ A Study of Replacement Algorithms for a Virtual-Storage Computer〔Belady〕`10.1147/sj.52.0078`（**2081**/CR1191，IBM Systems Journal 5(2):78–101，1966，IBM Watson；MIN/OPT 最优页替换算法 + trace 驱动命中率评测方法学，缓存/KV-cache 淘汰策略源头，≥500，data/harness/zhulong）；本轮归属：designflow +1 · harness +3 · data +1 · pretrain +1 · zhulong +3 · posttrain/vision/SLM 各 +0）
@@ -13763,3 +13764,48 @@
 | 与我们工作的关系 | **data（主 · 评测台账/数据集的结构化建模、去重与一致性约束，用关系/范式定义字段与主键，避免「一料多题」重复计分）/ harness（次 · 评测结果（case_id × run × 指标）以关系表存储，便于配对检验与可复现查询）/ zhulong（次 · 3-run 统计与逐域结果的表结构）/ designflow（次 · 用例台账 `case_id/domain/断言数/assets` 的关系化与唯一约束）**。<b>动作</b>：① 各线台账统一用**显式主键 + 唯一约束**（如 `case_id`、`arxiv_id`）表达「一记录一实体」，从 schema 层防重复；② 评测结果用表存原始 run 行，统计由查询派生（而非手抄汇总），保证可复现。 |
 | 首次收录 | **2026-12-13**（r413 · 18:0x） |
 | 核验状态 | OpenAlex **`200`**（9,422；1 作者，source = Communications of the ACM）+ Crossref **`200`**（5,156；vol 13，pp.377–387，1970-06）+ DOI；无 arXiv；**论文 PDF 未取**（ACM 付费墙，贡献据题名/摘要 + 公认表述）；条目级查重 0（`Codd` / `Relational Model` 0 / DOI 0）。 |
+
+## 840. A Stochastic Approximation Method（Robbins-Monro 随机逼近 · SGD 理论基石）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | A Stochastic Approximation Method |
+| 作者（前 3） | Herbert Robbins · Sutton Monro（**University of North Carolina, Chapel Hill**〔论文时〕） |
+| 年份 | **1951** |
+| 会议 / 期刊 | **The Annals of Mathematical Statistics** 22(3):400–407，Institute of Mathematical Statistics |
+| 被引数 | **13845**（OpenAlex `10.1214/aoms/1177729586`，查询日 **2026-12-13**；Crossref 7429）— ≥500 |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1214/aoms/1177729586> |
+| 一句话贡献 | 提出**随机逼近（Robbins-Monro 算法）**：面对只能观测到**带噪声取值**的函数，用递推 `x_{n+1} = x_n − a_n·y_n`（`y_n` 为函数在 `x_n` 处的带噪观测）逐步逼近其**根**（此处即期望损失的最小点），只要步长满足 `Σa_n = ∞`、`Σa_n² < ∞` 即**几乎必然收敛**。它是**随机梯度下降（SGD）**及一切自适应优化（含 Adam 的底层）的**理论基石**，给出「带噪梯度下为何/何时收敛」的第一个严格框架。 |
+| 与我们工作的关系 | **pretrain（主 · SGD/Adam 与 WSD 学习率衰减的理论锚点：decay 段可视为步长→0 的 RM 序列，须满足 Σa_n=∞ 与 Σa_n²<∞ 才保证收敛；loss 发散诊断先查「有效步长 vs 梯度尺度」是否破坏 RM 条件，再归因数据）/ posttrain（次 · RL/GRPO 的随机梯度估计同属带噪求根）/ data（次 · 在线均值/分位数/阈值估计的收敛口径）/ harness（次 · 统计估计的可复现与偏差口径）**。<b>动作</b>：① 写 WSD/余弦衰减时校验末端步长**不反弹**、且 decay 段总步长和发散（Σa_n=∞）才能在有限预算内收敛到最优点；② 训练发散先做「有效学习率 ÷ 梯度 RMS」的标度检查，判断是优化器/步长破坏 RM 条件，而非直接归咎数据；③ 任何在线估计（如 running mean/variance）记账时写明步长策略。 |
+| 首次收录 | **2026-12-13**（r414 · 21:0x） |
+| 核验状态 | OpenAlex **`200`**（13,845；2 作者，source = The Annals of Mathematical Statistics）+ Crossref **`200`**（7,429；vol 22，pp.400–407，1951-09）+ DOI；无 arXiv；**论文 PDF 未取**（JSTOR/IMS 付费墙，贡献据题名/摘要 + 公认表述）；条目级查重 0（`Robbins` / `Stochastic Approximation` / DOI 均 0）。 |
+
+## 841. The Viterbi Algorithm（Forney · 动态规划序列解码）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | The Viterbi Algorithm |
+| 作者（前 3） | G. David Forney, Jr.（**Codex Corporation**〔论文时〕→ 后 MIT，现 Emeritus） |
+| 年份 | **1973** |
+| 会议 / 期刊 | **Proceedings of the IEEE** 61(3):268–278，IEEE |
+| 被引数 | **6891**（OpenAlex `10.1109/PROC.1973.9030`，查询日 **2026-12-13**；Crossref 4296）— ≥500 |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1109/PROC.1973.9030> |
+| 一句话贡献 | 系统阐述并推广 **Viterbi 算法**（原 Viterbi 1967）：把它确立为对卷积码的**最大似然序列解码**，本质是在**网格（trellis）**上做**动态规划**——逐时刻 `add-compare-select` 保留最优路径，从而不必穷举指数条候选序列；并推广到任何「**有限状态马尔可夫过程经无记忆信道观测**」的序列估计问题。它把序列解码统一进 DP 框架，是通信 / 序列估计的常青方法。 |
+| 与我们工作的关系 | **vision（主 · 波形/时序的序列级理解可类比「逐时刻最优标签序列」：给出网格状态定义与每步候选数，用 DP 求全局最优而非贪心）/ designflow（次 · 时序最长路/关键路径、ATPG 序列判定等 DP 类算法的复杂度口径）/ harness（次 · 序列级评测的状态空间与复杂度记账）/ zhulong（次 · 序列任务成本口径）**。<b>动作</b>：① 序列/轨迹类任务用 DP 时**显式写出网格状态与每步候选数**，复杂度记为 `O(T·S)`，与暴力搜索区分；② 波形理解若做「逐时刻最优标签序列」，用 Viterbi 式 DP 保证全局最优，并在报告里标注状态空间大小；③ 别把 DP 的解码开销漏记进成本。 |
+| 首次收录 | **2026-12-13**（r414 · 21:0x） |
+| 核验状态 | OpenAlex **`200`**（6,891；1 作者，source = Proceedings of the IEEE）+ Crossref **`200`**（4,296；vol 61，pp.268–278，1973）+ DOI；无 arXiv；**论文 PDF 未取**（IEEE 付费墙，贡献据题名/摘要 + 公认表述）；条目级查重 0（`Viterbi` / DOI 均 0）。 |
+
+## 842. Efficient String Matching: An Aid to Bibliographic Search（Aho-Corasick 多模式串匹配）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Efficient String Matching: An Aid to Bibliographic Search |
+| 作者（前 3） | Alfred V. Aho · Margaret J. Corasick（**Bell Laboratories**〔论文时〕） |
+| 年份 | **1975** |
+| 会议 / 期刊 | **Communications of the ACM** 18(6):333–340 |
+| 被引数 | **3412**（OpenAlex `10.1145/360825.360855`，查询日 **2026-12-13**；Crossref 2143）— ≥500 |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1145/360825.360855> |
+| 一句话贡献 | 提出 **Aho-Corasick 多模式串匹配算法**：把一组关键词建成 **trie** 并加**失败指针（fail / border 链接）**构成自动机，对文本**单遍扫描**即报告**所有模式的所有出现**，时间 `O(文本长度 + 匹配数)`、**与模式数量无关**。它是文献检索、IDS、词法分析、n-gram 黑名单扫描的经典底座。 |
+| 与我们工作的关系 | **data（主 · 13-gram 污染黑名单扫描正是多模式匹配：把黑名单 n-gram 哈希为 token 建 AC 自动机，语料单遍 `O(n)` 命中，避免「每条 n-gram 都对全文扫一遍」的 `O(n·m)`）/ pretrain（主 · 污染控制 13-gram 黑名单的实际可用算法；跨语料去重/近似重复检测）/ harness（次 · 日志/trace 多模式批量解析）/ designflow（次 · 工具输出/日志中一次性抽取多类关键词）**。<b>动作</b>：① 预训练语料的 13-gram 黑名单改用 **AC 自动机单遍扫描**，显著降扫描成本并给出每处命中位置；② 记录**假阳性处理**（命中后按上下文人工/规则复核，避免误删合法文本）；③ 日志解析用 AC 一次抽多类模式，替代多次 `grep`。 |
+| 首次收录 | **2026-12-13**（r414 · 21:0x） |
+| 核验状态 | OpenAlex **`200`**（3,412；2 作者，source = Communications of the ACM）+ Crossref **`200`**（2,143；vol 18，pp.333–340，1975-06）+ DOI；无 arXiv；**论文 PDF 未取**（ACM 付费墙，贡献据题名/摘要 + 公认表述）；条目级查重 0（`Aho` / `Corasick` / DOI 均 0）。 |
