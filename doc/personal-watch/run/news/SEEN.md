@@ -5104,3 +5104,5 @@
 | 2026-12-13 | 京东 Personal Agent 体验稿：把接待待办外包给 Agent | 量子位 | analysis（第 450 轮 · 附录·体验） | https://www.qbitai.com/2026/12/516677.html |
 | 2026-12-13 | 酷哇科技廖文龙：机器人还需「养成」物理直觉（MEET2027 演讲） | 量子位 | opinion（第 450 轮 · 附录·演讲） | https://www.qbitai.com/2026/12/516713.html |
 | 2026-12-13 | 端侧智能「听懂」成第一瓶颈（产业分析） | 量子位 | analysis（第 450 轮 · 附录·分析） | https://www.qbitai.com/2026/12/516705.html |
+| 2026-12-13 | 消息称三星会长李在镕长女李元珠已入职谷歌，担任数据科学家 | IT之家 | news（第 451 轮 · §5） | https://www.ithome.com/1/041/159.htm |
+| 2026-12-13 | 猫咪拦路困住特斯拉 Cybercab，马斯克称马上改进 | IT之家 | news（第 451 轮 · §6） | https://www.ithome.com/1/041/157.htm |
