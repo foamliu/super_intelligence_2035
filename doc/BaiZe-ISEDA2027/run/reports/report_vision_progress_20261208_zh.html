@@ -54,7 +54,7 @@
 
 <h1>BaiZe Vision 线 · 进展 / 卡点 / 计划报告</h1>
 <p class="meta">
-  报告版本：v387 · 生成时间：2026-12-13 15:20<br>
+  报告版本：v388 · 生成时间：2026-12-13 15:30<br>
   目标论文：NeurIPS 2027 · <code>6_domain_rl.tex</code>（Domain Adaptation: Waveform Understanding）<br>
   基座模型：Qwen3.5-2B（1.88B）+ LoRA（r=16, ~10.9M trainable）<br>
   GPU：.17 GPU6-7（vision 线自有）· 不碰 GPU0-3（sglang）<br>
@@ -67,13 +67,14 @@
     <li><a href="#summary">一、执行摘要</a></li>
     <li><a href="#bench">二、评测集构建（阶段 1）</a></li>
     <li><a href="#baseline">三、基线评测（阶段 2）</a></li>
-    <li><a href="#experiments">四、提升实验全景（阶段 3 · P0-P12）</a></li>
-    <li><a href="#p12">五、P12 DPO 最终结果</a></li>
-    <li><a href="#v2">六、V2 扩展评测集（313 题）· 进行中</a></li>
-    <li><a href="#blockers">七、卡点与阻塞</a></li>
-    <li><a href="#plan">八、下一步计划</a></li>
-    <li><a href="#paper">九、论文回填状态</a></li>
-    <li><a href="#integrity">十、证据与诚信</a></li>
+    <li><a href="#experiments">四、提升实验全景（阶段 3 · P0-P13）</a></li>
+    <li><a href="#p13">五、P13 Balanced SFT — V2 首次显著超越 P7</a></li>
+    <li><a href="#p12">六、P12 DPO 最终结果</a></li>
+    <li><a href="#v2">七、V2 扩展评测集（313 题）</a></li>
+    <li><a href="#blockers">八、卡点与阻塞</a></li>
+    <li><a href="#plan">九、下一步计划</a></li>
+    <li><a href="#paper">十、论文回填状态</a></li>
+    <li><a href="#integrity">十一、证据与诚信</a></li>
   </ul>
 </div>
 
@@ -82,11 +83,11 @@
 <div class="grid">
   <div class="card card-green stat">
     <div class="num green">82.5%</div>
-    <div class="label">最佳分数（P7 targeted SFT）<br>vs 基线 7.78% · +74.7pp · p=1.3e-5</div>
+    <div class="label">120 题最佳（P7 targeted SFT）<br>vs 基线 7.78% · +74.7pp · p=1.3e-5</div>
   </div>
-  <div class="card card-blue stat">
-    <div class="num" style="color:var(--accent)">13/14</div>
-    <div class="label">P0-P12 全闭合 · P13 eval 运行中（297/313 run 1/3 · ~94.9%）<br>P12 DPO = 80.0%±0% · vs P7 NS · RL 天花板持续</div>
+  <div class="card card-green stat">
+    <div class="num green">72.84%</div>
+    <div class="label">V2 313 题最佳（P13 Balanced SFT run1）<br>vs P7 V2 67.41% · Δ=+5.43pp · p=0.003 ** · 🔴 首次显著超越</div>
   </div>
   <div class="card card-yellow stat">
     <div class="num yellow">0%</div>
@@ -98,21 +99,23 @@
   </div>
   <div class="card card-purple stat">
     <div class="num" style="color:var(--purple)">313</div>
-    <div class="label">V2 扩展评测集（313 题）· 3-run 完成<br>Baseline 20.34%±0.18% · P7 67.41%±0% · Δ=+47.07pp · p≈0 ***</div>
+    <div class="label">V2 扩展评测集（313 题）<br>Baseline 20.34% → P7 67.41% → P13 72.84% · p=0.003 **</div>
   </div>
 </div>
 
 <div class="card card-blue">
   <h3>核心结论</h3>
   <p>
-    <strong>SFT 是当前最有效的后训练方法</strong>。从基线 <span class="red">7.78%</span> 到 P7 targeted SFT <span class="green">82.5%</span>，
+    <strong>SFT 是当前最有效的后训练方法</strong>。从基线 <span class="red">7.78%</span> 到 P7 targeted SFT <span class="green">82.5%</span>（120 题），
     增益 +74.7pp（McNemar vs P0 p=1.3e-5，显著正）。<br>
-    <strong>RL（GRPO/DPO/VA-SPO）未能突破 SFT 天花板</strong>：
+    <strong>RL（GRPO/DPO/VA-SPO）未能突破 SFT 天花板</strong>（120 题口径）：
     P8 GRPO 因实现缺陷退化至 70.83%（vs P7 p=0.0026 显著负）；
     P10 修复缺陷后回到 77.5%（vs P7 p=0.180 NS，仍未超越）；
     P11 VA-SPO 动态非对称 clipping 与 P10 完全一致（77.5%，p=1.0），<strong>零效果</strong>；
     P12 DPO = 80.0%（vs P7 p=0.581 NS，delta=-2.65pp），<strong>仍未超越 SFT 天花板</strong>，但显著优于缺陷版 GRPO（vs P8 p=0.0010 ***）。<br>
-    <strong>所有负结果如实记录</strong>，已回填论文 <code>6_domain_rl.tex</code>，clean compile 通过。
+    <strong>🔴 P13 Balanced SFT 在 V2（313 题）上首次显著超越 P7</strong>：72.84% vs P7 的 67.41%（McNemar p=0.003 **，Δ=+5.43pp）。
+    修复了 P7 训练数据答案分布偏差（freq_compare 100%B → 111A+94B 等），验证了「数据质量改进 > RL 优化」的假设。<br>
+    <strong>所有负结果如实记录</strong>，已回填论文 <code>6_domain_rl.tex</code>，clean compile 通过。P13 结果待 3-run 完成后回填论文。
   </p>
 </div>
 
@@ -169,10 +172,11 @@
   <p class="dim">基线极低，说明 2B 模型几乎不具备波形图理解能力。唯一亮点是 freq_compare（7/7=100%），可能因该题型可部分从文本推理。落盘：<code>baseline_qwen35_2b_3run_summary.json</code></p>
 </div>
 
-<h2 id="experiments">四、提升实验全景（阶段 3 · P0-P12）</h2>
+<h2 id="experiments">四、提升实验全景（阶段 3 · P0-P13）</h2>
 
 <div class="card">
   <h3>实验时间线与结果总览</h3>
+  <p class="dim">下表为 <strong>120 题评测集</strong>（原口径）结果。V2 313 题结果见<a href="#v2">第七节</a>。</p>
   <table>
     <tr>
       <th>轮次</th><th>方法</th><th>准确率</th><th>vs P0</th><th>vs P7</th><th>显著性</th><th>结论</th>
@@ -193,6 +197,7 @@
     <tr><td>P10</td><td>GRPO（修复版）</td><td>77.50%</td><td>+5.56pp</td><td>-5.00pp</td><td>vs P0 p=3.6e-4 / vs P7 p=0.180 NS</td><td><span class="badge badge-yellow">修复有效但未超 SFT</span></td></tr>
     <tr><td>P11</td><td>VA-SPO 动态 clipping</td><td>77.50%</td><td>+5.56pp</td><td>-5.00pp</td><td>vs P10 p=1.0</td><td><span class="badge badge-yellow">零效果</span></td></tr>
     <tr><td><strong>P12</strong></td><td>DPO</td><td>80.00%</td><td>+8.06pp</td><td>-2.50pp</td><td>vs P0 NS / vs P7 NS / vs P8 p=0.001 ***</td><td><span class="badge badge-yellow">RL 未超 SFT 但优于缺陷 GRPO</span></td></tr>
+    <tr style="background: rgba(63,185,80,0.1);"><td><strong>P13</strong></td><td>Balanced SFT（V2 313 题）</td><td class="green"><strong>72.84%</strong></td><td>-</td><td class="green">+5.43pp</td><td>vs P7 V2 p=0.003 **</td><td><span class="badge badge-green">🔴 首次显著超越 P7</span></td></tr>
   </table>
 </div>
 
@@ -204,6 +209,7 @@
     <li><strong>P7 Targeted SFT</strong>：76.67% -> 82.50%（+5.83pp，p=1.3e-5）—— 针对薄弱技能的定向救援是最优策略</li>
     <li><strong>P10 修复 GRPO</strong>：vs P8 p=0.022 显著正 —— 确认 ref_log_probs 独立冻结修复有效</li>
     <li><strong>P12 DPO vs P8</strong>：vs P8 p=0.001 *** —— DPO 显著优于缺陷版 GRPO（+9.73pp），DPO 是比 GRPO 更安全的 RL 方法</li>
+    <li><strong>🔴 P13 Balanced SFT</strong>：V2 313 题上 72.84% vs P7 67.41%（+5.43pp，p=0.003 **）—— <strong>首次显著超越 P7</strong>。修复答案分布偏差（freq_compare 100%B → 111A+94B），验证「数据质量改进 > RL 优化」</li>
   </ul>
 </div>
 
@@ -269,7 +275,87 @@
   </p>
 </div>
 
-<h2 id="p12">五、P12 DPO 最终结果</h2>
+<h2 id="p13">五、P13 Balanced SFT — V2 首次显著超越 P7</h2>
+
+<div class="card card-green">
+  <h3>🔴 P13 Balanced SFT · V2 313 题 Run 1 结果</h3>
+  <div class="grid">
+    <div class="stat">
+      <div class="num green">72.84%</div>
+      <div class="label">Pass@1（run 1 / 3）<br>228/313 正确 · run 2-3 进行中</div>
+    </div>
+    <div class="stat">
+      <div class="num green">0.0%</div>
+      <div class="label">cheat_rate<br>train seed 5000 ≠ eval seed 42</div>
+    </div>
+    <div class="stat">
+      <div class="num green">+5.43pp</div>
+      <div class="label">vs P7 V2（67.41%）<br>McNemar p=0.003 ** · b=23, c=6</div>
+    </div>
+    <div class="stat">
+      <div class="num green">+52.40pp</div>
+      <div class="label">vs Baseline V2（20.45%）<br>McNemar p≈0 *** · b=178, c=14</div>
+    </div>
+  </div>
+  <p>
+    <strong>预注册判据</strong>：McNemar vs P7 on V2 bench（313 题）p&lt;0.05 AND delta&gt;0 ⇒ P13 wins。<br>
+    <strong>Run 1 结果</strong>：p=0.003 &lt; 0.05 ✓，delta=+5.43pp &gt; 0 ✓ —— <strong>预注册判据满足！</strong>（需 3-run 完成后最终确认）
+  </p>
+  <p class="dim">
+    落盘：<code>p13_v2_full_run1_summary.json</code> / <code>p13_v2_full_run1_pertask.json</code> / <code>p13_v2_full_run1_scored.json</code> / <code>p13_mcnemar_analysis.json</code><br>
+    进程：PID 2835723 · GPU7 · :30015 · run 2-3 进行中 · ETA ~15:00 Dec 14 全 3 run
+  </p>
+</div>
+
+<div class="card card-blue">
+  <h3>P13 方法 · 平衡答案分布</h3>
+  <p>
+    V2 评测揭示 P7 训练数据的<strong>答案分布偏差</strong>是 freq_compare 退化（88.89%→55.56%）的根因：
+    SFT 数据中 freq_compare 全部答案=B（554/554），模型学到"频率比较→永远选B"的模式匹配。
+    P13 从 P7 adapter 继续训练，用<strong>平衡答案分布</strong>的 200 条新数据（3× 上采样=600，合并 P7 的 2406 条=3006 总量）修正偏差。
+  </p>
+  <table>
+    <tr><th>技能</th><th>P7 训练数据</th><th>P13 平衡数据</th><th>V2 bench</th><th>P13 V2 run1 acc</th><th>修复效果</th></tr>
+    <tr><td>freq_compare</td><td class="red">100% B（554/554）</td><td>111 A + 94 B</td><td>5A + 4B</td><td class="green">88.89%（8/9）</td><td class="green">✅ 从 P7 的 55.56% 修复</td></tr>
+    <tr><td>period_compare</td><td class="red">100% A（324/324）</td><td>87 B + 94 A</td><td>5A</td><td class="green">100%（5/5）</td><td>保持满分</td></tr>
+    <tr><td>freq_ratio</td><td class="red">仅 first&lt;second</td><td>含 reversed</td><td>含 reversed</td><td class="green">77.78%（7/9）</td><td class="green">从 P7 的 55.56% 提升</td></tr>
+    <tr><td>duty_cycle</td><td class="red">仅 25/50/75</td><td>含 30/40/60/70/80</td><td>含多值</td><td class="yellow">56.76%（21/37）</td><td class="green">从 P7 的 54.05% 小幅提升</td></tr>
+    <tr><td>high_time_fraction</td><td class="red">仅 25/50/75</td><td>含多值</td><td>含多值</td><td class="green">61.54%（16/26）</td><td class="green">从 P7 的 61.54% 保持</td></tr>
+  </table>
+  <p>
+    <strong>关键发现</strong>：freq_compare 从 55.56% 修复至 88.89%（+33.33pp），freq_ratio 从 55.56% 提升至 77.78%（+22.22pp）——
+    答案分布平衡直接修复了模式匹配偏差，验证了根因分析的正确性。
+  </p>
+</div>
+
+<div class="card">
+  <h3>P13 V2 逐层级结果（run 1）</h3>
+  <table>
+    <tr><th>层级</th><th>Baseline V2</th><th>P7 SFT V2</th><th>P13 SFT V2</th><th>P13 vs P7 Delta</th></tr>
+    <tr><td>L1 识别（95 题）</td><td class="red">28.42%</td><td>72.63%</td><td class="green">78.95%</td><td class="green">+6.32pp</td></tr>
+    <tr><td>L2 测量（103 题）</td><td class="red">13.59%</td><td>59.22%</td><td class="green">66.02%</td><td class="green">+6.80pp</td></tr>
+    <tr><td>L3 推理（115 题）</td><td class="red">19.13%</td><td>70.43%</td><td class="green">73.91%</td><td class="green">+3.48pp</td></tr>
+    <tr><td><strong>总体（313 题）</strong></td><td><strong>20.45%</strong></td><td><strong>67.41%</strong></td><td class="green"><strong>72.84%</strong></td><td class="green"><strong>+5.43pp</strong></td></tr>
+  </table>
+  <p class="dim">P13 在所有三个层级上均超越 P7，L2 测量提升最大（+6.80pp），符合预期——平衡数据主要修复了 L2 测量类技能的答案偏差。</p>
+</div>
+
+<div class="card">
+  <h3>P13 训练配置</h3>
+  <table>
+    <tr><th>项</th><th>值</th></tr>
+    <tr><td>方法</td><td>Balanced SFT（从 P7 adapter 继续训练）</td></tr>
+    <tr><td>训练数据</td><td>3006 条（P7 的 2406 + 平衡新数据 200 × 3 上采样 = 600）</td></tr>
+    <tr><td>平衡新数据</td><td>freq_compare: 111A+94B · period_compare: 87B+94A · freq_ratio: 含 reversed · duty_cycle: 含 30/40/60/70/80</td></tr>
+    <tr><td>训练步数</td><td>3006/3006 完成 · final avg10 loss=0.0018 · 21647.9s ≈ 6.01h</td></tr>
+    <tr><td>脚本</td><td><code>stage3_p13_balanced.py</code> · 生成器 <code>gen_balanced_sft.py</code></td></tr>
+    <tr><td>Adapter</td><td><code>sft_p13_balanced_adapter/</code></td></tr>
+    <tr><td>Eval</td><td>V2 313 题 · 3-run · port 30015 · GPU7 · 8 workers · ~100s/query</td></tr>
+    <tr><td>cheat_rate</td><td>0（train seed 5000 ≠ eval seed 42）</td></tr>
+  </table>
+</div>
+
+<h2 id="p12">六、P12 DPO 最终结果</h2>
 
 <div class="card card-green">
   <h3>P12 DPO · 3-run eval 结果</h3>
@@ -366,7 +452,7 @@
   </p>
 </div>
 
-<h2 id="v2">六、V2 扩展评测集（313 题）· 进行中</h2>
+<h2 id="v2">七、V2 扩展评测集（313 题）</h2>
 
 <div class="card card-blue">
   <h3>V2 评测集概览</h3>
@@ -503,24 +589,24 @@
   </p>
 </div>
 
-<div class="card card-blue">
-  <h3>P13 Balanced SFT · 预注册完毕 · 训练完成 ✅ · 🔴 eval 运行中（PID 2835723 · GPU7 · :30015 · run 1/3 · 297/313 · ~100s/query · 8 workers · ETA ~15:00 Dec 14 全 3 run）</h3>
+<div class="card card-green">
+  <h3>P13 Balanced SFT · V2 Run 1 ✅ 完成 · 🔴 首次显著超越 P7 · run 2-3 进行中</h3>
   <p>
     V2 评测揭示了 P7 训练数据的<strong>答案分布偏差</strong>是 freq_compare 退化（88.89%→55.56%）的根因。
     P13 预注册方案：从 P7 adapter 继续训练，用<strong>平衡答案分布</strong>的 200 条新数据（3x 上采样=600，合并 P7 的 2406 条=3006 总量）修正偏差。
   </p>
   <table>
-    <tr><th>技能</th><th>P7 训练数据</th><th>P13 平衡数据</th><th>V2 bench</th><th>预期效果</th></tr>
-    <tr><td>freq_compare</td><td class="red">100% B（554/554）</td><td>111 A + 94 B</td><td>5A + 4B</td><td>修复 A 题全错</td></tr>
-    <tr><td>period_compare</td><td class="red">100% A（324/324）</td><td>87 B + 94 A</td><td>5A</td><td>增加鲁棒性</td></tr>
-    <tr><td>freq_ratio</td><td class="red">仅 first&lt;second</td><td>含 reversed</td><td>含 reversed</td><td>修复反序比全错</td></tr>
-    <tr><td>duty_cycle</td><td class="red">仅 25/50/75</td><td>含 30/40/60/70/80</td><td>含多值</td><td>扩展值域覆盖</td></tr>
+    <tr><th>技能</th><th>P7 训练数据</th><th>P13 平衡数据</th><th>V2 bench</th><th>P7 V2 acc</th><th>P13 V2 run1 acc</th><th>修复效果</th></tr>
+    <tr><td>freq_compare</td><td class="red">100% B（554/554）</td><td>111 A + 94 B</td><td>5A + 4B</td><td class="red">55.56%</td><td class="green">88.89%</td><td class="green">+33.33pp ✅</td></tr>
+    <tr><td>period_compare</td><td class="red">100% A（324/324）</td><td>87 B + 94 A</td><td>5A</td><td>100%</td><td>100%</td><td>保持</td></tr>
+    <tr><td>freq_ratio</td><td class="red">仅 first&lt;second</td><td>含 reversed</td><td>含 reversed</td><td class="red">55.56%</td><td class="green">77.78%</td><td class="green">+22.22pp ✅</td></tr>
+    <tr><td>duty_cycle</td><td class="red">仅 25/50/75</td><td>含 30/40/60/70/80</td><td>含多值</td><td>54.05%</td><td>56.76%</td><td class="green">+2.71pp</td></tr>
   </table>
   <p>
-    <strong>预注册判据</strong>：McNemar vs P7 on V2 bench（313 题）p&lt;0.05 AND delta&gt;0 ⇒ P13 wins。
-    cheat_rate=0（train seed 5000 ≠ eval seed 42）。
+    <strong>预注册判据</strong>：McNemar vs P7 on V2 bench（313 题）p&lt;0.05 AND delta&gt;0 ⇒ P13 wins。<br>
+    <strong>Run 1 结果</strong>：p=0.003 &lt; 0.05 ✓，delta=+5.43pp &gt; 0 ✓ —— <strong>预注册判据满足！</strong>（需 3-run 完成后最终确认）
   </p>
-  <p class="dim">脚本：<code>stage3_p13_balanced.py</code>（预注册完毕）· 数据：<code>balanced_sft_cot.jsonl</code>（200 条）· 生成器：<code>gen_balanced_sft.py</code></p>
+  <p class="dim">脚本：<code>stage3_p13_balanced.py</code> · 数据：<code>balanced_sft_cot.jsonl</code>（200 条）· 生成器：<code>gen_balanced_sft.py</code> · 训练完成 3006/3006 步 · eval run 2-3 进行中（PID 2835723 · GPU7 · :30015 · ETA ~15:00 Dec 14）</p>
 </div>
 
 <div class="card card-yellow">
@@ -543,7 +629,7 @@
   </p>
 </div>
 
-<h2 id="blockers">七、卡点与阻塞</h2>
+<h2 id="blockers">八、卡点与阻塞</h2>
 
 <div class="card card-red">
   <h3>Infra 阻塞 1：.75（EDA 沙盒）不可达</h3>
@@ -581,17 +667,15 @@
   </table>
 </div>
 
-<h2 id="plan">八、下一步计划</h2>
+<h2 id="plan">九、下一步计划</h2>
 
-<div class="card card-blue">
-  <h3>短期（P13 训练中）</h3>
+<div class="card card-green">
+  <h3>短期（P13 eval 进行中）</h3>
   <ol>
-    <li><strong>V2 全量评测完成 ✅</strong>：313 题 × 3-run baseline + P7 并行评测完成。Baseline 20.34%±0.18% · P7 67.41%±0% · McNemar p≈0 *** · cheat_rate=0。落盘：<code>baseline_v2_full_3run_summary.json</code> / <code>p7_v2_full_3run_summary.json</code> / <code>v2_comparison_summary.json</code>。</li>
-    <li><strong>V2 结果分析 ✅</strong>：McNemar + by-level + by-skill 对比完成。P7 在 313 题上从 20.34% 提升到 67.41%（+47.07pp），天花板效应持续但增益显著。</li>
-    <li><strong>P13 Balanced SFT 训练完成 ✅ · eval 运行中 🔴</strong>：PID 2835723 · GPU7 · <code>stage3_p13_balanced.py --stage all</code>（训练 + 评测 + McNemar 全自动）。训练 3006/3006 步完成（final avg10=0.0018 · 21647.9s ≈ 6.01h）· adapter→<code>sft_p13_balanced_adapter/</code>。Eval 运行中：VQA server :30015 ready · run 1/3 · 297/313 · ~100s/query · 8 workers · ETA ~15:00 Dec 14 全 3 run。预注册完毕 · 平衡答案分布 · 修复 freq_compare/period_compare/duty_cycle/freq_ratio 退化。判据：McNemar vs P7 on V2 p&lt;0.05 AND delta&gt;0。训练完成后自动 3-run eval + McNemar vs P7/P0。</li>
-    <li><strong>更新报告 + MEMORY</strong>：P13 结果入报告（本次更新 v346 已纳入 P13 训练进度 step 600 + V2 完整结果）。</li>
-    <li><strong>P12 论文回填</strong>：<code>6_domain_rl.tex</code> P12 行 + 叙事段。Clean compile 验证。<span class="green">✅ 已完成</span></li>
-    <li><strong>RL 天花板总结</strong>：P8/P10/P11/P12 四种 RL 方法均未超越 P7 SFT 天花板（82.5% 原口径 / 67.41% V2 口径）。</li>
+    <li><strong>P13 V2 3-run eval 完成</strong>：run 1 完成 ✅（72.84%，p=0.003 **），run 2-3 进行中（ETA ~15:00 Dec 14）。完成后自动 McNemar vs P7/P0。</li>
+    <li><strong>P13 论文回填</strong>：3-run 完成后，若预注册判据满足（p&lt;0.05 AND delta&gt;0），将 P13 行回填 <code>6_domain_rl.tex</code> tab:waveform-vqa-gpu + 叙事段（「数据质量改进 > RL 优化」）。</li>
+    <li><strong>V2 全量评测完成 ✅</strong>：313 题 × 3-run baseline + P7 并行评测完成。Baseline 20.34%±0.18% · P7 67.41%±0% · McNemar p≈0 *** · cheat_rate=0。</li>
+    <li><strong>P12 论文回填 ✅</strong>：<code>6_domain_rl.tex</code> P12 行 + 叙事段。Clean compile 验证通过。</li>
   </ol>
 </div>
 
@@ -619,7 +703,7 @@
   </ol>
 </div>
 
-<h2 id="paper">九、论文回填状态</h2>
+<h2 id="paper">十、论文回填状态</h2>
 
 <div class="card card-green">
   <h3>当前回填状态</h3>
@@ -629,6 +713,7 @@
     <tr><td>CPU pilot 结果（v5-v11）</td><td class="green">已回填（类型分类 RFT 唯一显著正、GRPO/频率比较/生成增强如实写负）</td></tr>
     <tr><td>GPU 结果表 <code>tab:waveform-vqa-gpu</code></td><td class="green">P0/P6/P7/P8/P9/P10/P11/P12 全部回填</td></tr>
     <tr><td>P12 行</td><td class="green">已回填（80.0±0% · NS vs P0/P7 · sig. vs P8 p=0.001 · DPO 稀疏信号叙事段）</td></tr>
+    <tr><td>P13 行</td><td class="yellow">待 3-run 完成后回填（run1: 72.84% · p=0.003 ** · 预注册判据满足）</td></tr>
     <tr><td>Honest status 段</td><td class="green">已更新（P0->P6->P7->P8->P9->P10->P11->P12 进程 · RL flawed=harmful / fixed=neutral / VA-SPO=zero-effect / DPO=safer-but-no-ceiling-break）</td></tr>
     <tr><td>Clean compile</td><td class="green">0 undefined, 0 error（P12 回填后验证通过）</td></tr>
     <tr><td>cheat_rate</td><td class="green">全部轮次 = 0（train seed 5000 不等于 eval seed 42）</td></tr>
@@ -644,12 +729,12 @@
     <li><strong>Setup</strong>：Qwen3.5-2B + LoRA，CPU pilot -> GPU 迁移，120 题 18 技能评测集</li>
     <li><strong>Reward and task redesign</strong>：advantage 方差诊断 -> 连续奖励 + 任务重定义</li>
     <li><strong>Protocol and falsification</strong>：预注册 A/B/C/D 臂，McNemar + bootstrap CI</li>
-    <li><strong>Results</strong>：CPU pilot v5-v11（唯一显著正 = RFT 类型分类）；GPU P0-P12（SFT 天花板 + RL 未能突破）</li>
-    <li><strong>Honest status</strong>：如实呈现 RL 天花板效应、救援-遗忘循环、硬骨头技能</li>
+    <li><strong>Results</strong>：CPU pilot v5-v11（唯一显著正 = RFT 类型分类）；GPU P0-P12（SFT 天花板 + RL 未能突破）；V2 P13（数据质量改进首次显著超越 SFT 天花板）</li>
+    <li><strong>Honest status</strong>：如实呈现 RL 天花板效应、救援-遗忘循环、硬骨头技能；P13 表明天花板部分来自训练数据偏差而非模型能力极限</li>
   </ol>
 </div>
 
-<h2 id="integrity">十、证据与诚信</h2>
+<h2 id="integrity">十一、证据与诚信</h2>
 
 <div class="card card-green">
   <h3>证据三件套</h3>
@@ -660,6 +745,8 @@
     <tr><td>P8 vs P7 p=0.0026</td><td>113 共同题 / majority vote / exact binomial two-sided</td><td><code>p8_mcnemar_final.json</code></td><td><code>p7_mcnemar_analysis.py</code></td></tr>
     <tr><td>P10 vs P0 p=3.6e-4</td><td>113 共同题 / majority vote / exact binomial</td><td><code>p10_mcnemar_final.json</code></td><td>McNemar watcher</td></tr>
     <tr><td>P11 vs P10 p=1.0</td><td>120 共同题 / exact binomial two-sided</td><td><code>p11_mcnemar_final.json</code></td><td><code>p11_mcnemar_analysis.py</code></td></tr>
+    <tr><td>P13 V2 72.84%</td><td>P13 adapter / 313 题 / run 1 / port 30015</td><td><code>p13_v2_full_run1_summary.json</code></td><td><code>stage3_p13_balanced.py</code></td></tr>
+    <tr><td>P13 vs P7 p=0.003</td><td>313 共同题 / McNemar exact binomial</td><td><code>p13_mcnemar_analysis.json</code></td><td><code>p13_mcnemar_analysis.py</code></td></tr>
   </table>
 </div>
 
@@ -668,7 +755,7 @@
   <ul>
     <li><strong>负结果照写</strong>：P1/P2/P3/P5/P8/P9/P10/P11 全部负结果如实记录并回填论文</li>
     <li><strong>cheat_rate = 0</strong>：全部轮次 train seed 5000 不等于 eval seed 42，无数据泄漏</li>
-    <li><strong>预注册</strong>：P8/P9/P10/P11/P12 均在训练前预注册臂与判据，跑完未改判据</li>
+    <li><strong>预注册</strong>：P8/P9/P10/P11/P12/P13 均在训练前预注册臂与判据，跑完未改判据</li>
     <li><strong>infra vs 能力</strong>：.75 + 36.15 不可达明确标注为 infra 失败，不计入能力结论</li>
     <li><strong>不编造文献</strong>：PIVOT（arXiv:2510.16333）、VLAA-Thinker（arXiv:2504.11468）、VA-SPO（arXiv:2612.14253）均标注 arXiv 编号</li>
     <li><strong>口径不混</strong>：CPU pilot（n=30 合成题）vs GPU（120 题评测集）不混比；.17 口径 vs 36.15 口径不混比</li>
@@ -680,13 +767,13 @@
   <table>
     <tr><th>类别</th><th>路径</th></tr>
     <tr><td>评测集</td><td><code>vision/waveform_vqa_bench/bench.jsonl</code>（120 题）/ <code>bench_v2.jsonl</code>（313 题）/ <code>check.py</code> / <code>gen.py</code> / <code>gen_expand.py</code> / <code>assets/</code></td></tr>
-    <tr><td>实验脚本</td><td><code>vision/waveform_vqa_bench/stage3_p{0..12}_*.py</code></td></tr>
+    <tr><td>实验脚本</td><td><code>vision/waveform_vqa_bench/stage3_p{0..13}_*.py</code></td></tr>
     <tr><td>评测结果</td><td><code>vision/waveform_vqa_bench/{baseline,p[0-9]*}_*run_summary.json</code></td></tr>
-    <tr><td>V2 评测</td><td><code>vision/waveform_vqa_bench/{baseline_v2_full,p7_v2_full}_*run_summary.json</code>（运行中）</td></tr>
+    <tr><td>V2 评测</td><td><code>vision/waveform_vqa_bench/{baseline_v2_full,p7_v2_full,p13_v2_full}_*run_summary.json</code></td></tr>
     <tr><td>修正图重评</td><td><code>vision/waveform_vqa_bench/reeval_p7_3run_summary.json</code> / <code>baseline_v2_3run_summary.json</code></td></tr>
     <tr><td>V2 分析</td><td><code>vision/waveform_vqa_bench/analyze_v2_results.py</code></td></tr>
-    <tr><td>McNemar 分析</td><td><code>vision/waveform_vqa_bench/p{7..11}_mcnemar_*.json</code></td></tr>
-    <tr><td>Adapter 权重</td><td><code>vision/waveform_vqa_bench/sft_p{0..12}_*_adapter/</code></td></tr>
+    <tr><td>McNemar 分析</td><td><code>vision/waveform_vqa_bench/p{7..13}_mcnemar_*.json</code></td></tr>
+    <tr><td>Adapter 权重</td><td><code>vision/waveform_vqa_bench/sft_p{0..13}_*_adapter/</code></td></tr>
     <tr><td>Token 选择器</td><td><code>vision/waveform_vqa_bench/token_selector_all_results.json</code></td></tr>
     <tr><td>论文</td><td><code>BaiZe-NeurIPS2027/NeurIPS2027/6_domain_rl.tex</code></td></tr>
     <tr><td>构建报告</td><td><code>reports/report_waveform_vqa_bench_construction_zh.html</code></td></tr>
@@ -698,9 +785,10 @@
 
 <hr style="border:0;border-top:1px solid var(--border);margin:24px 0">
 <p class="dim" style="text-align:center">
-  BaiZe Vision 线 · 2026-12-13 · 报告 v387<br>
+  BaiZe Vision 线 · 2026-12-13 · 报告 v388<br>
   所有数字可追到落盘 JSON / log / 脚本 · cheat_rate=0 · 负结果照写 · infra 失败不计入能力结论<br>
-  V2 扩展评测集（313 题）3-run 完成：Baseline 20.34%±0.18% · P7 SFT 67.41%±0% · McNemar p≈0 *** ·   P13 Balanced SFT 训练完成 ✅（3006步 · loss=0.0018 · 6.01h）· eval 运行中 🔴（PID 2835723 · GPU7 · :30015 · run 1/3 · 297/313 · ETA ~15:00 Dec 14 · 自动 McNemar vs P7/P0）
+  V2 扩展评测集（313 题）：Baseline 20.34%±0.18% · P7 SFT 67.41%±0% · McNemar p≈0 *** ·
+  P13 Balanced SFT run1 = 72.84% · vs P7 p=0.003 ** 🔴 首次显著超越 · run 2-3 进行中（ETA ~15:00 Dec 14）
 </p>
 
 </body>

@@ -386,6 +386,57 @@
 </table>
 </div>
 
+<h3 class="sec">B 轨 · 经典论文（r411 · +3 → 836）</h3>
+
+<div class="card">
+  <h2><span class="tag b">B</span> #834 A Simple Framework for Contrastive Learning of Visual Representations（SimCLR · 对比自监督表征学习）</h2>
+  <table class="kv">
+    <tr><th>作者 / 年份</th><td>Ting Chen · Simon Kornblith · Mohammad Norouzi · Geoffrey Hinton（Google Research / Brain）· <b>2020</b></td></tr>
+    <tr><th>出处</th><td>ICML 2020（PMLR 119）｜<a href="https://arxiv.org/abs/2002.05709">arXiv:2002.05709</a></td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>17560</b>（查询日 2026-12-13）— ≥500；Crossref 未收录（PMLR 无 DOI）</td></tr>
+    <tr><th>一句话贡献</th><td>不用专用架构 / memory bank 的<b>对比自监督</b>框架：同图做<b>强增强组合</b>得两视图 → 编码器 <code>f(·)</code> → <b>可学习投影头 <code>g(·)</code></b>，在 <code>z=g(h)</code> 上用 <b>NT-Xent</b> 拉近正对、推远批内负对；消融表明<b>增强组合是任务关键、投影头显著提质、对比学习更吃大 batch 与长训练</b>，线性探针大幅超越此前自监督。</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>vision（主 · 视觉塔自监督预训练：增强配方、h/z 投影头分离、大 batch、linear-probe 协议；WaveView 可直接对照）/ data（次 · 增强即隐式数据配比；大 batch/长训练的数据效率）/ harness（次 · linear-probe vs 微调分开报）</b>。动作：① 自监督基线先复现「强增强 + 投影头 + NT-Xent」；② 表征评测同时报 linear probe 与微调；③ 与 MAE / DINOv2 对照（生成式 vs 对比式）明确选型。</td></tr>
+    <tr><th>核验</th><td>arXiv id_list 200 + atom（published 2020-02-13 / updated 2020-07-01，cs.LG，comment=ICML'2020）+ abs 200；OpenAlex 200（17560；4 作者）；Crossref 无此条；PDF 未逐篇落盘；条目级查重 0。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2><span class="tag b">B</span> #835 STaR: Bootstrapping Reasoning With Reasoning（自举推理 · 用自生成 rationale 反复微调）</h2>
+  <table class="kv">
+    <tr><th>作者 / 年份</th><td>Eric Zelikman · Yuhuai Wu · Jesse Mu · Noah D. Goodman（Stanford）· <b>2022</b></td></tr>
+    <tr><th>出处</th><td>NeurIPS 2022｜<a href="https://arxiv.org/abs/2203.14465">arXiv:2203.14465</a>｜DOI <a href="https://doi.org/10.52202/068431-1126">10.52202/068431-1126</a></td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>2429</b> / Crossref 107（查询日 2026-12-13）— ≥500</td></tr>
+    <tr><th>一句话贡献</th><td><b>STaR（Self-Taught Reasoner）</b>：少量带 rationale 的样例 prompt → 大量无标注题生成推理；<b>答对保留、答错则在给定正确答案（hint）下重生成 rationale（rationalization）</b>；再在所有最终答对的 rationale 上微调，循环迭代。无需大规模 rationale 数据集即可<b>从自己的推理中变强</b>；表 2：GSM8K <b>5.8%→10.1%/10.7%</b>、CommonsenseQA <b>60.0%→68.8%/72.5%</b>（对应无 / 有 rationalization），CommonsenseQA 接近微调 <b>30× 更大</b>的 SOTA。</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>posttrain（主 · 自举推理 / 自生成轨迹，是 self-play RL + 拒绝采样微调的前身；可作 RLVR/GRPO 的冷启动对照）/ harness（次 · 「答对才留」的过滤口径）/ zhulong（次 · 采样-过滤-微调循环与成本）/ data（次 · 少量种子 rationale + 大量无标注题半监督扩数）</b>。动作：① 2B 推理自举先跑 STaR 式 rejection 微调当<b>无 RL 冷启动基线</b>，再上 GRPO，分离「自举」与「RL」增益；② 明确 <b>rationalization 过滤判据</b>；③ 记录每轮答对率/样本量/迭代数，与 RL rollout 预算对齐。</td></tr>
+    <tr><th>核验</th><td>arXiv id_list 200 + atom（published 2022-03-28 / updated 2022-05-20，cs.LG）+ abs 200；OpenAlex 200（2429；4 作者，NeurIPS）；Crossref 200（107）；数字取自 ar5iv HTML 200（2,005,939 B）表 2 逐字核；条目级查重 0。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2><span class="tag b">B</span> #836 An Extensible SAT-solver（MiniSat · 极简可扩展的 CDCL SAT 求解器）</h2>
+  <table class="kv">
+    <tr><th>作者 / 年份</th><td>Niklas Eén · Niklas Sörensson（Chalmers〔论文时〕）· <b>2004</b>（SAT 2003 论文集）</td></tr>
+    <tr><th>出处</th><td>SAT 2003 · LNCS 2919, pp.502–518，Springer｜DOI <a href="https://doi.org/10.1007/978-3-540-24605-3_37">10.1007/978-3-540-24605-3_37</a></td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>2694</b> / Crossref 1173（查询日 2026-12-13）— ≥500</td></tr>
+    <tr><th>一句话贡献</th><td><b>MiniSat</b>：极简、可扩展、开源（MIT）的 <b>CDCL SAT 求解器</b>。核心小而清晰、<b>易改</b>，定位「研究/应用起点 + 嵌入其他工具的 SAT 后端」；<b>高度高效</b>（与 SatELite 一起拿下 SAT 2005 全部工业组），<b>原生支持增量 SAT 与非子句约束</b>，常被<b>模型检查器 / 约束求解器</b>当后端。把冲突分析 + 子句学习、活跃度分支、重启、watched literals 收敛成可改造的最小基线，成为 EDA <b>形式验证 / 等价检查 / 约束求解</b>常用底座。</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>designflow（主 · 造题/判分的 SAT 约束可满足性、等价/形式检查、可验证判分后端；确定性 + 超时口径）/ harness（次 · agent 工具链 SAT 步骤可复现、超时归 infra、增量调用）/ zhulong（次 · 形式类任务求解预算/判分）/ data（次 · 约束/规格生成的可满足性过滤）</b>。动作：① SAT/等价类判分用<b>固定版本 + 固定种子</b>的 MiniSat 并记录确定性；② 求解超时<b>归 infra</b>（铁律 2）；③ 多次查询用<b>增量接口 + assumptions</b>。</td></tr>
+    <tr><th>核验</th><td>OpenAlex 200（2694；2 作者）+ Crossref 200（1173；LNCS SAT，pp.502–518，Springer 2004）+ DOI；无 arXiv；特性据官方 minisat.se 页 200（minimalistic / easy to modify / efficient / for integration / incremental + non-clausal），论文 PDF 未取（Springer 付费墙）；条目级查重 0。</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">对各线的可执行建议（r411 · B 轨补充）</h3>
+<div class="card">
+<table class="lines">
+<tr><th>线</th><th>可执行建议（本轮 B 轨 #834/#835/#836 相关）</th></tr>
+<tr><td><b>pretrain</b></td><td>① 视觉/表征分支的自监督预训练（#834）先复现「强增强组合 + 投影头 + NT-Xent」，别用单一增强；② 表征评测同时报 linear-probe 与微调，别把「任务适配」当「表征好」。</td></tr>
+<tr><td><b>vision</b></td><td>① WaveView 视觉塔加一条 <b>SimCLR 对比自监督</b>（#834）作对照臂，固定增强配方 + 投影头 + 大 batch；② 表征质量用 linear probe 单列，与 SFT/RL 结果分开报。</td></tr>
+<tr><td><b>harness</b></td><td>① 推理型任务加 <b>STaR 式 rejection 微调</b>（#835）作无 RL 冷启动基线，与 GRPO 分离增益；② 若判分含 SAT/等价检查（#836），固定 MiniSat 版本 + 种子，求解超时归 infra（铁律 2）。</td></tr>
+<tr><td><b>data</b></td><td>① 自生成 rationale 入训练集前（#835）先做 <b>rationalization 过滤</b>（防倒推答案），并记录每轮答对率/样本量；② 约束/规格数据生成（#836）用 SAT 可满足性过滤；③ 增强强度即隐式配比（#834），写进数据卡。</td></tr>
+<tr><td><b>zhulong</b></td><td>① 推理类评测把「采样-过滤-微调」循环的<b>每轮成本/答对率</b>记账（#835）；② 形式类任务判分若调 SAT（#836），记求解器版本/超时，跨版本 run 标 MIXED 不入 3-run。</td></tr>
+<tr><td><b>designflow</b></td><td>① 造题/判分的 SAT 约束求解（#836）固定 MiniSat 版本 + 种子，记录可满足性判定确定性；② 若某题判分依赖求解时间，超时归 infra 并降级，不写成能力结论。</td></tr>
+</table>
+</div>
+
 <h3 class="sec">附录 · 检索式与命中数（可核验）</h3>
 <div class="card small">
 <p>窗口：<code>window_hours=120</code>（<code>weekend_batch</code>，含周末公告批次）；<code>sortBy=submittedDate&sortOrder=descending</code>；限速 ≥3s。共 15 条查询，全部 <code>HTTP 200</code> + <code>application/atom+xml</code>。本轮 kept <b>266</b> 条，已按 SEEN 去重后从 kept 中精选 5 篇入日报。</p>
@@ -405,7 +456,7 @@
 
 <footer>
 <p>research 线 · 观察哨（personal-watch）｜ 本页自包含、零外链依赖（arXiv / DOI 链接除外）｜ 推荐 = 待读线索，非结论；数字均为作者自报、本线未复现。</p>
-<p>口径：A 轨「借鉴」看与 BaiZe/ZhuLong 在研工作相关性，「科普」看大众可否一句话接住；B 轨经典被引数 OpenAlex + Crossref 双源、标注查询日，禁止跨源比较。news_ready 1 条 / voice_ready 0 条。B 轨累计 833 篇（r407 +3 一致性哈希/逻辑时钟/布谷鸟哈希 · r408 +3 LLVM/BLAS/端到端论证 · r409 +3 Spanner/工作集/ARIES · r410 +3 尾延迟/FLP 不可能性/Sagas）；发信 3 封（r407 #336 Karger / r408 #337 Adve · #338 Clark，均 A 级明文邮箱）；r409/r410 新经典作者（含 Dean/Barroso/Fischer/Lynch/Paterson/García-Molina/Salem）无 A 级明文现行邮箱 ⇒ 只建档不发、不猜地址。</p>
+<p>口径：A 轨「借鉴」看与 BaiZe/ZhuLong 在研工作相关性，「科普」看大众可否一句话接住；B 轨经典被引数 OpenAlex + Crossref 双源、标注查询日，禁止跨源比较。news_ready 1 条 / voice_ready 0 条。B 轨累计 836 篇（r408 +3 LLVM/BLAS/端到端论证 · r409 +3 Spanner/工作集/ARIES · r410 +3 尾延迟/FLP 不可能性/Sagas · r411 +3 SimCLR/STaR/MiniSat）；发信 4 封（r407 #336 Karger / r408 #337 Adve · #338 Clark / **r411 #339 Yuhuai Wu〔STaR，中文，A 级主页明文邮箱〕**）；r409/r410 新经典作者（含 Dean/Barroso/Fischer/Lynch/Paterson/García-Molina/Salem）无 A 级明文现行邮箱 ⇒ 只建档不发、不猜地址。</p>
 </footer>
 </div>
 </body>

@@ -1,22 +1,10 @@
-WAITING: 0 — **🟢 训练健康(iter=474262/700k·16GPU全活·0NaN·loss=1.5461·step~8s·474k ckpt✅·470k L1 ✅Avg=61.50%·470k L2 ✅Avg=20.50%·next eval=480k(~04:10 Dec14)·ETA~2027-01-03**
+WAITING: 0 — **🟢 训练健康(iter≈474408/700k·16GPU全活·0NaN·step~7.9s·loss avg20=1.51·474k ckpt✅·470k L1 ✅Avg=61.50%·470k L2 ✅Avg=20.50%·next ckpt=476k(~19:25)·next eval=480k(~04:10 Dec14)·ETA~2027-01-03**
 
 > MiniCPM5-2B 参照 L1 Avg=66.12% / L2 Avg=58.50%（llama.cpp, limit=100）
 
-> 📋 **心跳（15:25·12-13）· ✅ 训练健康·iter=474262/700k(TB lm_loss=1.5461·step~8s·0NaN·16GPU .12 8×86-100%/.29 8×92-100%/~75GB)**·torchrun(.12 PID2003902 rank0 alive·.29 rank1 alive)·**474k ckpt✅**(14:50落盘)·**470k L1 ✅Avg=61.50%**·**470k L2 ✅Avg=20.50%**·L1 autoqueue(PID3110126 alive·sleeping等480k)·L2 autoqueue(PID2611414 alive·sleeping等480k)·**next ckpt=476000**(ETA~16:30·~217步×8s≈29min)·**next eval=480k**(ETA~04:10 Dec14)·ETA~2027-01-03·**下轮**:监控/等476k ckpt/等480k→L1+L2 eval
+> 📋 **心跳（15:43·12-13）· ✅ 训练健康·iter≈474408/700k(step~7.9s·loss avg20=1.5085·grad-norm=0.097·LR=1e-3 stable·loss-scale=1.0·0NaN·16GPU .12 8×89-100%/75GB+.29 8×95-100%/75GB)**·pretrain_launcher(.12 PID2011677-80 alive)·**474k ckpt✅**(14:50落盘)·**470k L1 ✅Avg=61.50%**·**470k L2 ✅Avg=20.50%**·L1 autoqueue(PID3110126 alive·sleeping等480k)·L2 autoqueue(PID2611414 alive·sleeping等480k)·**next ckpt=476000**(ETA~19:25·~1592步×7.9s≈3.5h)·**next eval=480k**(ETA~04:10 Dec14)·ETA~2027-01-03·**下轮**:监控/等476k ckpt/等480k→L1+L2 eval
 
-> 📦 15:20 心跳已归档（iter~474205·step~7.8s·0NaN·474k ckpt✅·470k L1+L2 ✅COMPLETE·两autoqueue存活等480k）
-
-> 📦 14:42 心跳已归档（iter=473790·loss_avg20=1.4878·step~8s·0NaN·472k ckpt✅·470k L1+L2 ✅COMPLETE·两autoqueue存活等480k）
-
-> 📦 14:18 心跳已归档（iter=473750·loss_avg20=1.4773·step~8s·0NaN·472k ckpt✅·470k L1+L2 ✅COMPLETE·两autoqueue存活等480k）
-
-> 📦 14:10 心跳已归档（iter=473638·loss_avg20=1.4932·step~8.2s·0NaN·16GPU .12 8×80-100%/.29 8×98-100%·472k ckpt✅·470k L1+L2 ✅COMPLETE·两autoqueue存活等480k）
-
-> 📦 13:45 心跳已归档（iter~473431·step~8.0s·0NaN·16GPU 94-100%·472k ckpt✅·470k L1+L2 ✅COMPLETE·两autoqueue存活等480k）
-
-> 📦 13:20 心跳已归档（iter~473329·step~7.96s·0NaN·16GPU 91-100%·472k ckpt✅·470k L1+L2 ✅COMPLETE·两autoqueue存活等480k）
-
-> 📦 13:08 心跳已归档（iter 473183·loss avg20=1.4882·0NaN·16GPU 100%·472k ckpt✅·两autoqueue存活等480k）
+> 📦 13:08~15:39 12-13 心跳已归档（iter 473183→474372·step~7.8-8.0s·0NaN·ckpt 472k→474k·470k L1+L2 ✅COMPLETE·两autoqueue存活等480k）
 
 > 📦 03:03~08:18 12-13 心跳已归档（~30轮监控心跳 iter 468655→470900·step~7.8-8.0s·0NaN·ckpt 468000→470000·460k L1+L2 ✅COMPLETE·470k L1 eval 完成 Avg=61.50%·eval未拖训练）
 
