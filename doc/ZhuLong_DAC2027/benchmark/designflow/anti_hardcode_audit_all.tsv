@@ -417,7 +417,7 @@ D	EDA-Eval-DesignFlow-StdcellTrace-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest
 D	EDA-Eval-DesignFlow-StrongARM-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL: OK
 D	EDA-Eval-DesignFlow-SubSecFilter-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | OK: all negatives correctly rejected
 D	EDA-Eval-DesignFlow-SubcktExtract-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | RESULT: ALL-OK
-D	EDA-Eval-DesignFlow-SvFmonitorFmtDiagQA-001	16	?	?	?	?	?	REVIEW	batch-selftest rc=1 REVIEW-OTHER | === negative_selftest: PROBLEM ===
+D	EDA-Eval-DesignFlow-SvFmonitorFmtDiagQA-001	16	?	?	?	?	?	RESOLVED-r2523	contract-reform botch: final return True -> _result(results) dict envelope; negs reaching end now {pass:False}; REF 16/16 PASS, 5 negs+§4.9 FAIL; test field synced; check_sha 8d080c84
 D	EDA-Eval-DesignFlow-SvdbSignalSummary-001	17	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 (all negatives FAIL as expected)
 D	EDA-Eval-DesignFlow-SvwfHierExpand-001	13	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL (correct).
 D	EDA-Eval-DesignFlow-SweepCfgParse-001	17	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 (6/6 negatives correctly FAIL)
