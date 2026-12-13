@@ -69,8 +69,8 @@ WAITING: 1
 
 ```
 PHASE:        S3 分词已暂停（按用户令，等 S2 训练完成后恢复）
-已完成:       S3 调研报告 · D1+D2全部完成 · S3部分分词(4源~473.3B/1.5T=31.5%) · UFW-L3(264B) · partial清理 · S3_RESUME_PLAN.md · R1083xx复验通过
-当前动作:     本轮复验(R1083xx, Dec13 ~10:4x)：S2训练健康(.12 PID2011677-680+torchrun2003902 Dec07, ckpt iter_472k✅, 8GPU 94-100% util ~75GB/卡, ~10k step/day). S3产物4源 intact(185 idx, 783G). 0实际分词进程(.12+.29均无). 磁盘:/nas_inference 40%(28T),/nas_user 81%(22T),/nas_train 89%(23T). 用户令明确"等S2训练完成后再恢复"→继续暂停. 状态无变化。
+已完成:       S3 调研报告 · D1+D2全部完成 · S3部分分词(4源~473.3B/1.5T=31.5%) · UFW-L3(264B) · partial清理 · S3_RESUME_PLAN.md · R1084xx复验通过
+当前动作:     本轮复验(R1084xx, Dec13 ~11:0x)：S2训练健康(.12 4×pretrain_launcher PID2011680-683 Dec07, ckpt iter_472k✅, 8GPU 95-100% util ~75GB/卡). S3产物4源 intact(185 idx, 783G+990G symlink). 0分词进程(.12+.29均无). 磁盘:/nas_inference 40%(28T),/nas_user 81%(22T),/nas_train 89%(23T). 用户令"等S2训练完成后再恢复"→继续暂停. 状态无变化。
 下一步:       等S2训练完成(~2027-01-03, 剩余~228k step×~8s≈21天)后恢复S3分词，从低并发(2w/source)开始，按S3_RESUME_PLAN.md ramp-up计划逐步加并发并监控step time
 阻塞:         无（等S2训练完成，真外部阻塞）
 ERROR_COUNT:  0
