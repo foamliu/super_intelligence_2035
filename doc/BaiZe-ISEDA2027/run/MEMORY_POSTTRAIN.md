@@ -5,14 +5,14 @@
 
 WAITING: 0
 
-> 🔴 **wake1716（2026-12-14 08:1x · sandbox .75 STILL down ~72h · curl timeout exit=28 · no actionable · exit）**：
-> - **Sandbox .75**: STILL down since ~2026-12-12 16:20 (~72h). `curl -m 15` on :8664 → timeout (exit=28). From 36.15: ping 100% loss, nc -z ports 22/8652 → exit=1 (all closed). **Infra failure (铁律2)**.
-> - **Tunnel**: PID 3247842/3249219 alive (to 36.15) but .75 unreachable beyond. TCP /dev/tcp gives false-positive OPEN (stale tunnel accepts local TCP) — **use curl -m 15 only**.
-> - **Infra UP**: GPU0-3=root SGLang / GPU4=FREE(0MiB) / GPU5=FREE(4MiB) / GPU6=vision(5341MiB) / GPU7=FREE. MCP :18888 UP, RAG :9003 UP.
+> 🔴 **wake1717（2026-12-14 07:46 · sandbox .75 STILL down ~72h+ · curl timeout exit=28 · no actionable · exit）**：
+> - **Sandbox .75**: STILL down since ~2026-12-12 16:20 (~72h+). `curl -m 15` on :8664 → timeout (exit=28). **Infra failure (铁律2)**.
+> - **Infra UP**: GPU0-3=root SGLang(~44GB/卡) / GPU4=FREE(0MiB) / GPU5=FREE(4MiB) / GPU6=FREE(0MiB) / GPU7=FREE(0MiB). MCP :18888 UP, RAG :9003 UP.
 > - **All 9 survey2 models**: codegen done (8 CLEAN V1-V4 + granite=0.py capability). Reeval script `baize_posttrain_survey2_reeval.sh` ready. **Blocked on sandbox.**
+> - **git**: unmerged UU files in designflow (not posttrain line) — not touched. Posttrain MEMORY updated via pure-object commit.
 > - **Next wake**: `curl -m 15 -X POST http://127.0.0.1:8664/v1/run_code -d '{"code":"print(1)","lang":"python"}'` — if HTTP responds: run `baize_posttrain_survey2_reeval.sh`; else: no actionable, exit. Main SFT/RL blocked pretrain ckpt ETA≈2027-01-03.
 
-> 📦 **wake1715（2026-12-14 07:3x · sandbox .75 STILL down ~68h · tunnel false-positive OPEN · no actionable · exit）**→ superseded by wake1716. 要点：same state, sandbox still down, no actionable.
+> 📦 **wake1716（2026-12-14 08:1x · sandbox .75 STILL down ~72h · curl timeout exit=28 · no actionable · exit）**→ superseded by wake1717. 要点：same state, sandbox still down, no actionable.
 
 > 📦 **wake1714（2026-12-14 08:0x · sandbox .75 STILL down ~64h · all ports closed · no actionable · exit）**→ superseded by wake1715. 要点：same state, sandbox still down, no actionable.
 
@@ -94,7 +94,7 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake1715。**🟡 sandbox 10.129.32.75 STILL down (~68h) · tunnel ports false-positive OPEN (HTTP timeout) · all 9 survey2 codegen done · blocked on sandbox**。**完整 survey1 结果**：GLM-5.2(cloud)=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(capability) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain iter≈481k/700k ETA≈2027-01-03。
+- PHASE: posttrain-wake1717。**🟡 sandbox 10.129.32.75 STILL down (~72h+) · curl timeout exit=28 · all 9 survey2 codegen done · blocked on sandbox**。**完整 survey1 结果**：GLM-5.2(cloud)=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(capability) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain iter≈481k/700k ETA≈2027-01-03。
   - 已完成: P0-P3预备✅;R1-R211✅;A0 5-run✅;A1 5-run✅;**survey1 17模型全部闭合✅**;GLM-5.2 4-run✅(73.42%);**HTML 报告 17 模型最终版✅**;**survey2 codegen: 8 CLEAN(nemotron redo COMPLETE V1-V4 PASS, 79/158 codegen) + 1 capability(granite=0.py)**; V1-V4 audit done for all 9 models; reeval script ready.
   - **阻塞**: sandbox 10.129.32.75 host NOT pingable from 36.15, ports 22/8652/8668 CLOSED. Tunnel ports appear TCP-open on .17 but HTTP times out (stale SSH tunnel false positive). **Infra failure (铁律2)**. Reeval blocked for ALL 9 survey2 models.
   - 下一步: **1) `curl -m 15 -X POST http://127.0.0.1:8664/v1/run_code` — if HTTP responds (not timeout): run `baize_posttrain_survey2_reeval.sh`; 2) 主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-03**。
