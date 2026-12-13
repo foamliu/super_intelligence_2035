@@ -1,7 +1,8 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
-<!-- ✅ 2026-12-14 06:37 wake2003：例行巡检(无新令，续 wake2002)。✅ probe 实测 deepseek 仍 429「本次Token额度已用完，请等待26分钟29秒后重试」(key_len=72) → 重置 ETA≈07:04(较 wake2002 提前 ~1min)。✅ 6 predict driver + gw_proxy 仍全死(ps=0，符合预期，等 quota)。✅ preds 计数 arm0-4=164/132/171/172/157、arm5=18(与 wake2002 一致，driver 已死无新增)。✅ delete_quota_blocked_1213.py dry-run=0 待删(无新增 quota_blocked 空 patch)。✅ preservation_1211_doubao6x500.json verdict=PRESERVED 完好。✅ inbox 无本线新令(RUN366=posttrain/.17、RUN365=traces/.29 均非本线)。✅ git behind/ahead=0/0，本线 0 自身改动。✅ 无 runaway。下一步：等 quota 重置(≈07:04)→probe 200→bash launch_deepseek_6x500.sh(checkpoint resume)→eval_deepseek_6x500.sh(剥离 429 伪 patch)→gen_report(含模型身份核验节)→trace 归档。BLOCKED=deepseek token 配额耗尽(infra 铁律2)。ERROR=0。WAITING=1(quota 外部阻塞，约 26min 后再 probe)。 -->
+<!-- ✅ 2026-12-14 06:44 wake2004：例行巡检(无新令，续 wake2003)。✅ probe 实测 deepseek 仍 429「本次Token额度已用完，请等待19分钟49秒后重试」(key_len=72) → 重置 ETA≈07:04。✅ 6 predict driver + gw_proxy 仍全死(ps=0，符合预期，等 quota)。✅ preds 计数 arm0-4=164/132/171/172/157、arm5=18 total/17 real(与 wake2003 一致，driver 已死无新增)。✅ delete_quota_blocked_1213.py dry-run=0(无新增 quota_blocked 空 patch)。✅ preservation_1211_doubao6x500.json verdict=PRESERVED 完好。✅ inbox 无本线新令(RUN366=posttrain/.17、RUN365=traces/.29 均非本线)。✅ git behind/ahead=0/0，本线 0 自身改动。✅ 无 runaway。下一步：等 quota 重置(≈07:04)→probe 200→bash launch_deepseek_6x500.sh(checkpoint resume)→eval_deepseek_6x500.sh(剥离 429 伪 patch)→gen_report(含模型身份核验节)→trace 归档。BLOCKED=deepseek token 配额耗尽(infra 铁律2)。ERROR=0。WAITING=1(quota 外部阻塞，约 20min 后再 probe)。 -->
+<!-- 📦 wake2003 例行巡检心跳原文 → daily-memories-harness/2026-12-14.md -->
 <!-- 📦 wake2002 例行巡检心跳原文 → daily-memories-harness/2026-12-14.md -->
 <!-- 📦 wake2001 例行巡检心跳原文 → daily-memories-harness/2026-12-14.md -->
 <!-- 📦 wake2000 例行巡检心跳原文（quota 仍耗尽 + quota_blocked 空 patch 清理 11 个全删）→ daily-memories-harness/2026-12-14.md -->
