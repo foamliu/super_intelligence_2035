@@ -1,8 +1,8 @@
-WAITING: 0 — **🟢 训练健康(iter=479149/700k·16GPU全活·0NaN·step~7.8s·loss avg20=1.4853·grad-norm avg20=0.1017·478k ckpt✅·470k L1 ✅Avg=61.50%·470k L2 ✅Avg=20.50%·MiniCPM5-2B参照✅L1=66.12%/L2=58.50%·next ckpt=480k(ETA~03:55 Dec14)·next eval=480k·ETA~2027-01-02**
+WAITING: 0 — **🟢 训练健康(iter=479190/700k·16GPU全活·0NaN·step~7.8s·loss avg20=1.4905·grad-norm avg20=0.1063·478k ckpt✅·470k L1 ✅Avg=61.50%·470k L2 ✅Avg=20.50%·MiniCPM5-2B参照✅L1=66.12%/L2=58.50%·next ckpt=480k(ETA~04:10 Dec14)·next eval=480k·ETA~2027-01-02**
 
 > MiniCPM5-2B 参照 L1 Avg=66.12% / L2 Avg=58.50%（llama.cpp, limit=100）
 
-> 📋 **心跳（02:06·12-14）· ✅ 训练健康·step=479149/700k(TB·loss=1.4841·avg20=1.4853·grad-norm=0.0866·avg20=0.1017·0NaN)**·.12 8×70-100%/75GB·torchrun+pretrain_launcher alive(PID2003902)·**478k ckpt✅**(saved 23:36 Dec13)·480k ckpt未落盘(~851步×7.8s≈1.8h·ETA~03:55 Dec14)·L1 autoqueue(PID3110126 alive·sleeping等480k)·L2 autoqueue(PID2611414 alive·sleeping等480k)·报告含MiniCPM5-2B参照线✅·所有用户令已完成·ETA~2027-01-02(剩余~220851步×7.8s≈20.0天)·**下轮**:监控/等480k ckpt落盘→L1+L2 eval自动触发
+> 📋 **心跳（02:12·12-14）· ✅ 训练健康·step=479190/700k(TB·loss=1.5051·avg20=1.4905·grad-norm=0.0789·avg20=0.1063·0NaN)**·.12 8×84-100%/75GB·.29 8×95-100%/75GB·torchrun+pretrain_launcher alive(PID2003902)·**478k ckpt✅**(saved 23:36 Dec13)·480k ckpt未落盘(~810步×7.8s≈1.75h·ETA~04:10 Dec14)·L1 autoqueue(PID3110126 alive·sleeping等480k)·L2 autoqueue(PID2611414 alive·sleeping等480k)·报告含MiniCPM5-2B参照线✅·所有用户令已完成·ETA~2027-01-02(剩余~220810步×7.8s≈20.0天)·**下轮**:监控/等480k ckpt落盘→L1+L2 eval自动触发
 
 > 📦 12-13 13:08~01:50 12-14 心跳已归档（~40轮监控心跳 iter 473183→479030·step~7.5-8.2s·0NaN·ckpt 472k→478k·470k L1+L2 ✅COMPLETE·两autoqueue存活等480k·报告含MiniCPM5-2B参照线✅）
 
