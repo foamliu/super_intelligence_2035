@@ -407,6 +407,67 @@ def scan_disclosures(run_tag):
     return results
 
 
+def scan_model_identity(run_tag, expected_model):
+    """模型身份核验（2026-12-13 用户令 §2.3）：每臂抽 >=3 条 trace 核验实际调用模型。
+
+    arm0-4（zhulong/cline-patched）：cline_data_ablate_<arm>_<run_tag>/<case>/globalState.json
+        -> actModeOpenAiModelId（openai 模式下即为实际对话模型 id）。
+    arm5（qiming）：qiming_arm5_sessions_<run_tag>/<case>/sessions/*/meta.json -> model。
+
+    判据：抽样样本的模型 id 必须 == expected_model；任何回退到其它模型即判 MISMATCH。
+    """
+    results = {}
+    for cfg in CONFIGS:
+        arm = cfg["arm"]
+        samples = []   # (case_id, model)
+        if cfg["harness"] == "qiming":
+            qdir = os.path.join(TRACES_ROOT, f"qiming_arm5_sessions_{run_tag}")
+            if os.path.isdir(qdir):
+                for case in sorted(os.listdir(qdir)):
+                    cdir = os.path.join(qdir, case)
+                    if not os.path.isdir(cdir):
+                        continue
+                    metas = sorted(glob.glob(os.path.join(cdir, "sessions", "*", "meta.json")))
+                    if not metas:
+                        continue
+                    try:
+                        m = json.load(open(metas[-1]))
+                        samples.append((case, m.get("model", "")))
+                    except Exception:
+                        pass
+        else:
+            cdir = os.path.join(TRACES_ROOT, f"cline_data_ablate_{arm}_{run_tag}")
+            if os.path.isdir(cdir):
+                for case in sorted(os.listdir(cdir)):
+                    gs = os.path.join(cdir, case, "globalState.json")
+                    if not os.path.exists(gs):
+                        continue
+                    try:
+                        g = json.load(open(gs))
+                        samples.append((case, g.get("actModeOpenAiModelId", "")))
+                    except Exception:
+                        pass
+        shown = samples[:5]
+        matched = [s for s in samples if s[1] == expected_model]
+        mismatched = [s for s in samples if s[1] != expected_model]
+        if mismatched:
+            status = "MISMATCH"
+        elif len(samples) >= 3:
+            status = "OK"
+        else:
+            status = f"CHECK (仅 {len(samples)} 样本 < 3)"
+        results[arm] = {
+            "n_sampled": len(samples),
+            "n_shown": len(shown),
+            "matched": len(matched),
+            "mismatched": len(mismatched),
+            "status": status,
+            "samples": shown,
+            "expected": expected_model,
+        }
+    return results
+
+
 def fmt_tok(n):
     if n == 0: return "0"
     if n >= 1_000_000_000: return f"{n/1e9:.2f}B"
@@ -433,10 +494,24 @@ def mcnemar(resolved_a, failed_a, infra_a, resolved_b, failed_b, infra_b):
         return bb, cc, round(chi2, 3), round(p_val, 4)
 
 
-def build_html(rows, arm_data, mc_key, mc_all, sha, now, empty_scan, dedup_global, policy_audit, disclosures=None, archive_info=None):
+def build_html(rows, arm_data, mc_key, mc_all, sha, now, empty_scan, dedup_global, policy_audit, disclosures=None, archive_info=None, model_identity=None):
     policy_status_html = " ".join(
         f"arm{a}=<b>{policy_audit[a]['status']}</b>;" for a in sorted(policy_audit)
     )
+    # ---- 模型身份核验（2026-12-13 用户令 §2.3）----
+    model_identity = model_identity or {}
+    mi_rows = ""
+    for cfg in CONFIGS:
+        arm = cfg["arm"]
+        m = model_identity.get(arm, {})
+        s = m.get("samples", [])
+        cells = "; ".join(f"<code>{c}</code>→<code>{mdl}</code>" for c, mdl in s) if s else "—"
+        mi_rows += (
+            f"<tr><td>arm{arm}</td><td>{m.get('n_sampled',0)}</td>"
+            f"<td>{m.get('matched',0)}</td><td>{m.get('mismatched',0)}</td>"
+            f"<td><b>{m.get('status','')}</b></td>"
+            f"<td style='text-align:left'>{cells}</td></tr>\n"
+        )
     archive_html = render_archive_html(archive_info)
     main_rows = ""
     for r in sorted(rows, key=lambda x: x["pass_pct"], reverse=True):
@@ -601,6 +676,16 @@ arm0-3 = zhulong（policy x thinking 2×2=4）；arm4 = cline-patched 基线；a
 </div>
 
 <div class="selfcheck"><strong>Policy 配置动态校验（防再犯机制①）</strong>：{policy_status_html}</div>
+
+<h2>模型身份核验（2026-12-13 用户令 · 防模型回退）</h2>
+<div class="note">
+<p>本次换模型复跑的唯一自变量应为「模型」，其余协议与 1211 doubao 轮一致。以下逐臂抽样 trace 核验实际调用模型，
+期望 = <code>{MODEL}</code>；任何回退到 doubao / glm / kimi / 其它 cloud 模型即判 <b>MISMATCH</b>，整批作废。</p>
+<p>arm0-4 证据 = trace <code>globalState.json</code> 的 <code>actModeOpenAiModelId</code>；arm5（qiming）证据 = session <code>meta.json</code> 的 <code>model</code>。</p>
+</div>
+<table>
+<thead><tr><th>臂</th><th>抽样数</th><th>匹配期望</th><th>不匹配</th><th>状态</th><th>抽样样本（case → model）</th></tr></thead>
+<tbody>{mi_rows}</tbody></table>
 
 <h2>核心结论</h2>
 <div class="obs" style="background:#e6f7ff;border-left-color:#1890ff">
@@ -805,7 +890,8 @@ def main():
     policy_audit = scan_policy_audit(RUN_TAG)
     disclosures = scan_disclosures(RUN_TAG)
     archive_info = load_archive_info(RUN_TAG)
-    build_html(rows, arm_data, key_pairs, mc_all, sha, now, empty_scan, dedup_global, policy_audit, disclosures, archive_info)
+    model_identity = scan_model_identity(RUN_TAG, MODEL)
+    build_html(rows, arm_data, key_pairs, mc_all, sha, now, empty_scan, dedup_global, policy_audit, disclosures, archive_info, model_identity)
 
     os.makedirs(os.path.dirname(OUT_JSON), exist_ok=True)
     with open(OUT_JSON, "w") as f:
@@ -815,7 +901,8 @@ def main():
                    "dedup_global": dedup_global,
                    "policy_audit": {str(k): v for k, v in policy_audit.items()},
                    "empty_scan": {str(k): v for k, v in empty_scan.items()},
-                   "disclosures": {str(k): v for k, v in disclosures.items()}},
+                   "disclosures": {str(k): v for k, v in disclosures.items()},
+                   "model_identity": {str(k): v for k, v in model_identity.items()}},
                   f, indent=2, ensure_ascii=False)
 
     print(f"[OK] HTML -> {OUT_HTML} ({os.path.getsize(OUT_HTML)} bytes)")
