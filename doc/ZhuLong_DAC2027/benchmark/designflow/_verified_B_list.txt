@@ -66,3 +66,4 @@ TspcPvtCollectProduce-001
 VcoRingPvtComplianceProduce-001
 WtmWriteArrayScope-001
 BsubNoFolderDiag-001
+CckNetlistDocCmp-001
