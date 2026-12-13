@@ -35,6 +35,7 @@ CabufPvtDatAudit-001
 CcompBiasInterfaceProduce-001
 CdfPdkDiffCompareProduce-001
 CdlPvtDeckGen-001
+CdlVerilogFaultInjectProduce-001
 CfgBatchMeasProduce-001
 ChktoggleLogMergeProduce-001
 CmpStg1CapAdd-001
