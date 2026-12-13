@@ -1636,3 +1636,13 @@ WAITING: 0（r2280: infra×45 P0 DEFER 续·0 新 case·GET /api/fixing HTTP200 
 → r2280 详块: infra×45 P0 DEFER 续·0 新 case·开工 eda_flow open_session(SdcUnitPsFix001/forge-fix-20261213)×2 均 600s timeout @.75:8670·GET /api/fixing HTTP200 确认 shard A=1·✅本轮 offline contribution: ①sta/minimal_netlist_B.v+C.v 重写为全结构化 gate-level(module clk_div2/clk_div4 用 BUFX1, top_sdc_unit 用 DFFX1×2 移位寄存器, 端口 clk_i/data_i/data_o + 引脚 u_div/clk_out/u_div2/clk_out2 严格对齐 dc_sdc_B.sdc; C 侧 token-disjoint ref_pad/ref_clk) ②sta/sdc_unit_lib.lib draft 合成 NLDM lib(time_unit=1ps, DFFX1 含 ff/clocked_on/next_state+setup_rising/hold_rising arc 避 LBDB-23/LIBG-3, BUFX1 I/Z) ③sta/sta_run.tcl 修正(占位→可用模板 read_db+read_verilog+link+read_sdc+report_clocks+report_timing, 注 </dev/null per r2086) ④新设计说明 forge_fix_SdcUnitPsFix_design.md·static negative_selftest PASS·committed EDA-Flow-Bench master 14e6befa4(sta 4文件) + super_intelligence main 737bcb4147(设计稿)·check.py L2.live 仍旧 tclsh-shim·造题 blocked·三 offline 任务全收口·0 碰 jsonl/别 shard case/降断言/删条件
 
 WAITING: 0（r2279: infra×44 P0 DEFER 续·0 新 case·GET /api/fixing HTTP200 实时确认 shard A=1(仅 SdcUnitPsFix-001, 12-11 06:01 revise 未变, TSV 11 条系 12-08 滞后快照已清 10) · 开工三端点 probe 全 DOWN(eda_flow open_session+close_session+list_files 均 600s timeout @.75:8670 + pyAether run_code ConnectionRefused, 与 r2232→r2278 同签名, 第 44 轮连续 infra) · r2278 已写完设计稿 §7 pt_shell _check_live_impl DRAFT 代码就绪 · check.py L2.live 仍旧 tclsh-shim · 造题 blocked · 三 offline 任务全收口 · discuss 豁免 · PAPER_SKIP · 本轮 0 改动(仅 MEMORY 心跳) · 📊755/35345≈2.1% · 📦体积: MEMORY≈27KB/TASK 49KB）
+
+---
+
+## 归档块 · r2328 瘦身（2026-12-14）· r2292-r2293 详块原文
+
+> 从 MEMORY_DESIGNFLOW_A.md 搬出（infra×57-58 P0 DEFER 续轮，纯 infra 复验记录，已闭合）。
+
+→ r2293 详块: infra×58 P0 DEFER 续·0 新 case·GET /api/fixing shard A=1·✅de-risk 复验: negative_selftest static PASS(REF+4neg distinct c/d/e/k+live_neg static PASS)+两 draft ast.parse OK+sta/ 6 文件结构复核 OK·✅跨线佐证 posttrain wake1622 报「.75 fully down (ICMP+TCP)」网络层全断·0 改动(仅 MEMORY)·原文见本行上方 r2294 引用
+
+→ r2292 详块: infra×57 P0 DEFER 续·0 新 case·GET /api/fixing shard A=1·✅contribution: offline prep 最终 QA 验证(sta/ 文件复核+static negative_selftest 复跑 PASS+wrong_port live_neg 端到端验证+两 draft ast.parse OK)·commit 399a7902ef(super_intelligence main)·原文见本行上方 r2293 引用 + daily_A_2026-12-13.md r2292 节
