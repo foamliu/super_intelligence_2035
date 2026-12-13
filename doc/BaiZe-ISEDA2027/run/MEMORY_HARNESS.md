@@ -1,7 +1,8 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
-<!-- ✅ 2026-12-14 07:22 wake2007：例行巡检(无新令，6 臂健康运行)。✅ 6 predict driver 全活(ppid=1)+6 gw_proxy 全 UP(9100-9105)。✅ bun cline 全 -m deepseek-v4-pro-cloud(0 回退 doubao/glm)。✅ done(progress json) arm0-4=172/140/180/182/166，arm5 qiming=483 pending(2 real+17 stub，卡 astropy 第19/22 题 astropy-7606，tok_in≈151k/题，wall≈500s 后额度已用完)。⚠️ arm5 astropy token 配额 429 持续记 infra(铁律2)。⚠️ 429(自 07:07 restart)arm0-5=288/308/273/278/297/51，gw_proxy retry 自愈(RPM 限流非 quota 耗尽)。✅ config hash model=deepseek-v4-pro-cloud run_tag=1213_deepseek6x500 ✓。✅ inbox 无本线新令(RUN366=posttrain/.17)。✅ git behind/ahead=0/0，无 runaway。下一步：监控收口(arm5 最慢，近 astropy 尾→django 块)→eval_deepseek_6x500.sh(剥离 429 伪 patch)→gen_report(含模型身份核验节)→trace 归档。BLOCKED=无(arm5 astropy 429 记 infra)。ERROR=0。WAITING=1(predict running)。 -->
+<!-- ✅ 2026-12-14 07:26 wake2008：例行巡检(无新令，6 臂健康运行)。✅ 6 predict driver 全活(ppid=1，etime~20min)+6 gw_proxy 全 UP(9100-9105)。✅ bun cline 34 进程全 -m deepseek-v4-pro-cloud(0 回退 doubao/glm)。✅ 预测计数(main+quarantine)arm0-4=226/190/236/242/208，arm5=39。⚠️ arm5 qiming 仍卡 astropy token 配额 429：每题 wall≈875s/tok_in≈740k/「额度已用完」→EMPTY patch 0B，现 [3/483] astropy-7671，记 infra(铁律2)。⚠️ 429(RPM 限流自 07:07 restart)arm0-5=412/474/403/432/446/72，gw_proxy retry 自愈。✅ config hash model=deepseek-v4-pro-cloud run_tag=1213_deepseek6x500 ✓。✅ inbox 无本线新令(RUN366=posttrain/.17)。✅ git behind/ahead=0/0，无 runaway。下一步：监控收口(arm5 最慢)→eval_deepseek_6x500.sh(剥离 429 伪 patch)→gen_report(含模型身份核验节)→trace 归档。BLOCKED=无(arm5 astropy 429 记 infra)。ERROR=0。WAITING=1(predict running)。 -->
+<!-- 📦 wake2007 例行巡检心跳原文 → daily-memories-harness/2026-12-14.md -->
 <!-- 📦 wake2006 例行巡检心跳原文 → daily-memories-harness/2026-12-14.md -->
 <!-- 📦 wake2005 例行巡检心跳原文(quota 重置确认 + 6 臂 checkpoint resume 成功)→ daily-memories-harness/2026-12-14.md -->
 <!-- 📦 wake2004 例行巡检心跳原文（quota 耗尽 + 6 driver 全死 + preds 164/132/171/172/157 无新增）→ daily-memories-harness/2026-12-14.md -->
