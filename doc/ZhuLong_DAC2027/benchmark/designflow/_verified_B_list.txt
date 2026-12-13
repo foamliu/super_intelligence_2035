@@ -82,3 +82,4 @@ VcoRingPvtComplianceProduce-001
 WtmWriteArrayScope-001
 BatchHspiceSubmit-001
 EDA-Eval-DesignFlow-AcDcCapMerge-001
+CellFamilyExtractGen-001
