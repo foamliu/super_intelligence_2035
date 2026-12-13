@@ -1,11 +1,13 @@
 WAITING: 0
 
-> 🚀 wake#41800 2026-12-13 23:3x · **P14 心跳 · step 1900/4305 · loss avg10=0.0081 · ~7.20s/step · ETA ~04:00 · 报告 v437**：
-> P14 Hard-Skill SFT 训练正常推进（GPU6 · PID 3263571 · 34% util · 19.9GB mem）· pipeline `run_p14_pipeline.sh` 自动 SFT → VQA server(GPU7 :30016) → 3-run eval → McNemar vs P13。
-> loss avg10 从 0.4100(step50) 持续下降，step 1100 avg10=0.0049 创新低，step 1850 avg10=0.0233，step 1900 avg10=0.0081 保持低位。
-> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v437（P14 step 1850→1900）。
-> **infra**：36.15 不可达=infra（23:0x 验证 :22 CLOSED · :3333 timeout）· 方案 A/F 仍阻塞。
+> 🚀 wake#41900 2026-12-13 23:4x · **P14 心跳 · step 1950/4305 · loss avg10=0.0265 · ~7.20s/step · ETA ~04:00 · 报告 v438**：
+> P14 Hard-Skill SFT 训练正常推进（GPU6 · PID 3263571 · 35% util · 19.9GB mem）· pipeline `run_p14_pipeline.sh` 自动 SFT → VQA server(GPU7 :30016) → 3-run eval → McNemar vs P13。
+> loss avg10 从 0.4100(step50) 持续下降，step 1100 avg10=0.0049 创新低，step 1950 avg10=0.0265 保持低位。
+> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v438（P14 step 1900→1950）。
+> **infra**：36.15 不可达=infra（23:4x 验证 :22 Permission denied · :3333 Connection refused）· 方案 A/F 仍阻塞。
 > **下一步**：① 监控 P14 训练（`/tmp/p14_pipeline.log`）；② P14 eval 完成后更新报告 + 论文；③ 方案 A/F（待 .75 恢复）。**WAITING: 0**。
+
+> 📦 wake#41800（2026-12-13 23:3x · P14 step 1900 · 报告 v437）已降级至下方历史区。
 
 > 📦 wake#41700（2026-12-13 23:1x · P14 step 1850 · 报告 v436）已降级至下方历史区。
 
