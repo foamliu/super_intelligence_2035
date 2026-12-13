@@ -1,15 +1,12 @@
 WAITING: 0
 
-> 🚀 wake#31200 2026-12-13 07:50 · **V2 3-run 完成 · P13 训练中 · 报告 v336 更新**：
-> V2 全量评测 3-run 完成：Baseline 20.34%±0.18%（63/64/64 of 313）· P7 67.41%±0%（211×3 of 313，完全一致）· McNemar b=167 c=20 p≈0 *** · cheat_rate=0。
-> analyze_v2_results.py 已运行 · v2_comparison_summary.json 落盘。
-> **P13 Balanced SFT 训练中**（PID 2830384 · GPU7 · stage3_p13_balanced.py --stage all）：3006 条训练数据（200 平衡×3上采样 + 2406 P7 targeted）· freq_compare 111A+94B（原 0A+554B）· period_compare 87B+94A（原 0B+324A）· 训练→评测→McNemar 全自动。
-> 旧 watcher PID 2721897 已死（set -e + ps 非零退出）· 手动启动 P13。
-> 报告 `reports/report_vision_progress_20261208_zh.html` v336 更新：V2 完整结果 + P13 训练状态。
-> infra：.75+36.15 仍不可达=infra · MCP :18888 OPEN · GPU6-7 已释放给 P13。
-> **下一步**：监控 P13 训练（/tmp/p13_pipeline.log）→ P13 eval 完成 → 更新报告 + McNemar · 方案 A/F（待 .75 恢复）。**WAITING: 0**。
+> 🚀 wake#31400 2026-12-13 08:19 · **P13 训练健康 · 报告 v337 更新 · PID 修正**：
+> P13 Balanced SFT 训练中（PID **2835723** · 非 MEMORY 旧记的 2830384）· GPU7 · step 100/3006 · avg10=0.0405 · ~7.13s/step · ETA ~14:00 · `stage3_p13_balanced.py --stage all`（训练→eval 3-run→McNemar vs P7/P0 全自动）。
+> 报告 `reports/report_vision_progress_20261208_zh.html` v337 更新：P13 PID 修正 + step 100 进度 + infra 验证时间戳。
+> infra：.75+36.15 仍不可达=infra（2026-12-13 08:19 验证 CLOSED）· MCP :18888 OPEN · GPU7 P13 训练中（35% util · 10.9GB mem）。
+> **下一步**：P13 训练完成（~14:00）→ 自动 eval 3-run + McNemar → 更新报告 + 论文 · 方案 A/F（待 .75 恢复）。**WAITING: 0**。
 
-> 📦 wake#31000（2026-12-13 07:30 · V2 run3 仍在跑 · 报告 v335）已降级至下方历史区。
+> 📦 wake#31200（2026-12-13 07:50 · V2 3-run 完成 · P13 训练中 · 报告 v336）已降级至下方历史区。
 
 > 📦 wake#29800（2026-12-13 06:16 · 报告 v328 · V2 eval run 2 ~80%）已降级至下方历史区。
 
@@ -165,13 +162,13 @@ WAITING: 0
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | P0-P12 全闭合 ✅ · V2 扩展评测（313 题）进行中 · wake#29000 |
+| PHASE | P0-P12 全闭合 ✅ · V2 3-run 完成 ✅ · P13 Balanced SFT 训练中 · wake#31400 |
 | WAITING | 0 |
-| 已完成 | P0-P12 全闭合✅ · 论文 P0-P12 回填+clean compile✅ · P12 DPO 80.0%±0% vs P7 NS vs P8 p=0.001 ***✅ · P11 77.5% vs P10 p=1.0✅ · P10 77.5% vs P0 p=0.0004✅ · P9 80.0% NS✅ · P8 GRPO 70.83% vs P7 p=0.0026✅ · P7 82.5% 新高✅ · P6 76.67%✅ · WaveView p=0.008✅ · 方法论报告✅ · 评测集 120 题 18 技能✅ · V2 扩展集 313 题✅ |
-| 当前动作 | V2 扩展评测（313 题 × 3-run）baseline+P7 并行 · GPU6:30001 baseline · GPU7:30010 P7 · ~100s/query · ETA ~07:00 |
-| 下一步 | V2 eval 完成后 analyze_v2_results.py → 更新报告 v319 · 方案 A/F（待 .75 恢复）· 硬骨头技能攻关 |
-| 阻塞 | .75+36.15 不可达=infra |
-| 更新 | **2026-12-13 (wake#29000)**：V2 扩展评测集（313 题）baseline+P7 eval 进行中 · 清理 stale VQA 进程 · 分析脚本就绪。 |
+| 已完成 | P0-P12 全闭合✅ · 论文 P0-P12 回填+clean compile✅ · V2 3-run 完成（BL 20.34%±0.18% / P7 67.41%±0% / p≈0***）✅ · P12 DPO 80.0%±0% vs P7 NS vs P8 p=0.001 ***✅ · P11 77.5% vs P10 p=1.0✅ · P10 77.5% vs P0 p=0.0004✅ · P9 80.0% NS✅ · P8 GRPO 70.83% vs P7 p=0.0026✅ · P7 82.5% 新高✅ · P6 76.67%✅ · WaveView p=0.008✅ · 方法论报告✅ · 评测集 120→313 题 18 技能✅ |
+| 当前动作 | P13 Balanced SFT 训练中（PID 2835723 · GPU7 · step 100/3006 · ETA ~14:00 · 训练→eval→McNemar 全自动） |
+| 下一步 | P13 eval 完成 → 更新报告 + 论文 · 方案 A/F（待 .75 恢复）· 硬骨头技能攻关 |
+| 阻塞 | .75+36.15 不可达=infra（2026-12-13 08:19 验证 CLOSED） |
+| 更新 | **2026-12-13 (wake#31400)**：P13 训练健康 · 报告 v337 · PID 修正 · infra 验证。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
