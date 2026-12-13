@@ -13718,3 +13718,48 @@
 | 与我们工作的关系 | **designflow（主 · 造题/判分里的 SAT 约束求解：生成约束是否可满足、等价/形式检查、把 SAT 当可验证判分后端；确定性 + 超时口径）/ harness（次 · agent 工具链里的 SAT 求解步骤：可复现、超时归 infra、增量调用）/ zhulong（次 · 形式类任务评测的求解预算与判分口径）/ data（次 · 约束/规格数据生成时的可满足性过滤）**。<b>动作</b>：① 造题若含 SAT/等价类判分，用**固定版本 + 固定随机种子**的 MiniSat，记录确定性；② 求解超时**归 infra**（铁律 2），不当能力失败；③ 需要多次增量查询时用其**增量接口 + assumptions**，避免每次重建。 |
 | 首次收录 | **2026-12-13**（r411 · 15:0x） |
 | 核验状态 | OpenAlex **`200`**（2,694；2 作者）+ Crossref **`200`**（1,173；LNCS「Theory and Applications of Satisfiability Testing」pp.502–518，Springer，2004）+ DOI；无 arXiv；**特性据官方 `minisat.se` 页 `200`**（minimalistic / easy to modify / highly efficient / designed for integration / incremental SAT + non-clausal constraints），**论文 PDF 未取**（Springer 付费墙）；条目级查重 0（`An Extensible SAT-solver` 0 / DOI 0）。 |
+
+## 837. An Algorithm for the Machine Calculation of Complex Fourier Series（Cooley-Tukey FFT · 分治快速傅里叶变换）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | An Algorithm for the Machine Calculation of Complex Fourier Series |
+| 作者（前 3） | James W. Cooley · John W. Tukey（**IBM Watson Research Center** · **Princeton University / Bell Labs**〔论文时〕） |
+| 年份 | **1965** |
+| 会议 / 期刊 | **Mathematics of Computation** 19(90):297–301，AMS |
+| 被引数 | **17528**（OpenAlex `10.1090/S0025-5718-1965-0178586-1`，查询日 **2026-12-13**；Crossref 11699）— ≥500 |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1090/S0025-5718-1965-0178586-1> |
+| 一句话贡献 | 提出 **Cooley-Tukey FFT（快速傅里叶变换）**：把离散傅里叶变换（DFT）从朴素 **O(N²)** 降为 **O(N log N)** —— 用**分治**把 N 点 DFT 递归拆成两个 N/2 点子变换，配合**旋转因子（twiddle factor）**与比特反转重排，在 `N = 2^k` 时反复二分。它是**数字信号处理 / 频谱分析 / 数值计算**最基础的算法之一，几乎所有 FFT 库（FFTPACK / FFTW 等）都建立在该分治思想上。 |
+| 与我们工作的关系 | **designflow（主 · 已收 #730 ePlace 与 #789 衬底耦合都用 FFT 求解 Poisson/Green 函数；造题/判分若复现解析布局或衬底耦合，FFT 的归一化、采样与复数约定必须与基线一致）/ harness（次 · 数值内核的 O(N log N) 口径与浮点误差预算）/ vision（次 · 波形/频谱类视觉任务的底层变换）/ pretrain（次 · 数值线性代数内核，与 #826 BLAS 同属底层算子）/ data（次 · 信号/时序数据的频域特征）**。<b>动作</b>：① 复现 #730/#789 类 FFT 求解时**固定采样点数 N、归一化因子与实/复输入约定**，否则 HPWL/耦合值不可比；② 需要频域特征时用成熟 FFTW 而非手写朴素 DFT，并把「是否用 FFT」作为成本口径写清。 |
+| 首次收录 | **2026-12-13**（r413 · 18:0x） |
+| 核验状态 | OpenAlex **`200`**（17,528；2 作者，source = Mathematics of Computation）+ Crossref **`200`**（11,699；vol 19，pp.297–301，1965）+ DOI；无 arXiv；**论文 PDF 未取**（AMS 站点，本轮未逐页复核，贡献据题名 + 公认表述）；条目级查重 0（`Cooley` 0 / DOI 0）。 |
+
+## 838. R-trees: A Dynamic Index Structure for Spatial Searching（R-tree · 动态空间索引）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | R-trees: A Dynamic Index Structure for Spatial Searching |
+| 作者（前 3） | Antonin Guttman（**University of California, Berkeley**〔论文时〕） |
+| 年份 | **1984** |
+| 会议 / 期刊 | **ACM SIGMOD 1984**，ACM SIGMOD Record 14(2):47–57 |
+| 被引数 | **2812**（OpenAlex `10.1145/971697.602266`，查询日 **2026-12-13**；Crossref 1614）— ≥500 |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1145/971697.602266> |
+| 一句话贡献 | 提出 **R-tree**：一种**高度平衡的动态树索引**，用**最小外接矩形（MBR）**层层包裹空间对象，支持**范围查询、点查询、最近邻/相交查询**，且插入/删除/分裂**动态维护平衡**。它是**空间数据库 / GIS / 几何检索引擎**的奠基结构，PostGIS、SQLite R*Tree 等至今沿用。 |
+| 与我们工作的关系 | **designflow（主 · 版图几何检索：DRC 的区域查询、布局/布线的重叠与邻域查询、按边界框加速「哪些图形在窗口内」；造题里的几何判分可用 R-tree 做合法的空间加速）/ data（次 · 大规模几何/坐标数据的索引与去重）/ harness（次 · 评测中空间查询的可复现与超时口径）/ zhulong（次 · 物理设计类任务的规模-成本口径）**。<b>动作</b>：① 造题若需「窗口内图元」类查询，用**确定性的 R-tree 实现 + 固定插入顺序**，避免不同库的 MBR 分裂策略带来非确定性；② 文档/数据去重若按空间邻近聚类，可用 R-tree 邻居查询替代两两 O(n²) 比较。 |
+| 首次收录 | **2026-12-13**（r413 · 18:0x） |
+| 核验状态 | OpenAlex **`200`**（2,812；1 作者，source = ACM SIGMOD Record）+ Crossref **`200`**（1,614；vol 14，pp.47–57，1984-06）+ DOI；无 arXiv；**论文 PDF 未取**（ACM 付费墙，贡献据题名/摘要 + 公认表述）；条目级查重 0（`R-tree` / `R-Tree` 0 / DOI 0）。 |
+
+## 839. A Relational Model of Data for Large Shared Data Banks（Codd 关系模型 · 关系数据库理论奠基）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | A Relational Model of Data for Large Shared Data Banks |
+| 作者（前 3） | E. F. Codd（**IBM Research, San Jose**〔论文时〕） |
+| 年份 | **1970** |
+| 会议 / 期刊 | **Communications of the ACM** 13(6):377–387 |
+| 被引数 | **9422**（OpenAlex `10.1145/362384.362685`，查询日 **2026-12-13**；Crossref 5156）— ≥500 |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1145/362384.362685> |
+| 一句话贡献 | 提出**关系数据模型**：把数据表示为**n 元关系（表）**，用**数据独立性**（应用的逻辑视图与物理存储解耦）取代当时的层次/网状模型，并引入规范化思想。它是 **SQL 与整个关系数据库（System R / PostgreSQL / MySQL 等）**的理论源头，也是「用声明式查询而非手工遍历」这一数据管理范式的奠基。 |
+| 与我们工作的关系 | **data（主 · 评测台账/数据集的结构化建模、去重与一致性约束，用关系/范式定义字段与主键，避免「一料多题」重复计分）/ harness（次 · 评测结果（case_id × run × 指标）以关系表存储，便于配对检验与可复现查询）/ zhulong（次 · 3-run 统计与逐域结果的表结构）/ designflow（次 · 用例台账 `case_id/domain/断言数/assets` 的关系化与唯一约束）**。<b>动作</b>：① 各线台账统一用**显式主键 + 唯一约束**（如 `case_id`、`arxiv_id`）表达「一记录一实体」，从 schema 层防重复；② 评测结果用表存原始 run 行，统计由查询派生（而非手抄汇总），保证可复现。 |
+| 首次收录 | **2026-12-13**（r413 · 18:0x） |
+| 核验状态 | OpenAlex **`200`**（9,422；1 作者，source = Communications of the ACM）+ Crossref **`200`**（5,156；vol 13，pp.377–387，1970-06）+ DOI；无 arXiv；**论文 PDF 未取**（ACM 付费墙，贡献据题名/摘要 + 公认表述）；条目级查重 0（`Codd` / `Relational Model` 0 / DOI 0）。 |

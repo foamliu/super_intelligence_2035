@@ -45,9 +45,9 @@
 <div class="wrap">
 <header class="hero">
   <h1>论文观察日报 · 2026-12-13</h1>
-  <div class="sub">research 线 · 双轨（A 最新论文 50% / B 经典论文 50%）· <b>00:00 早报（r406）+ 03:00 补更（r407）+ 06:00 补更（r408）+ 09:00 补更（r409）+ 12:00 补更（r410）</b> · 新日额度重置，A 轨一次收满 5/5</div>
-  <div class="meta">今日进度：A 轨 <b>5 / 5</b> ｜ B 轨 +15 → 833（r406 +3 / r407 +3 / r408 +3 / r409 +3 / r410 +3）｜ 发信 3（r407 #336 Karger / r408 #337 Adve · #338 Clark）｜ r410 回信 0 新</div>
-  <div class="meta">数据源：arXiv API（<code>export.arxiv.org</code>）+ OpenAlex / Crossref · 生成时间：2026-12-13 12:0x CST ｜ 共 5 篇 A 轨推荐 + 15 篇 B 轨经典（r406 + r407 + r408 + r409 + r410）</div>
+  <div class="sub">research 线 · 双轨（A 最新论文 50% / B 经典论文 50%）· <b>早报（r406）+ 补更（r407 · r408 · r409 · r410 · r411 · r413）</b> · 新日额度重置，A 轨一次收满 5/5</div>
+  <div class="meta">今日进度：A 轨 <b>5 / 5</b> ｜ B 轨 +21 → 839（r406–r411 各 +3 · r413 +3）｜ 发信 4（r407 #336 Karger / r408 #337 Adve · #338 Clark / r411 #339 Wu）｜ r413 回信 0 新</div>
+  <div class="meta">数据源：arXiv API（<code>export.arxiv.org</code>）+ OpenAlex / Crossref · 生成时间：2026-12-13 18:0x CST ｜ 共 5 篇 A 轨推荐 + 21 篇 B 轨经典（r406–r411 + r413）</div>
 </header>
 <div class="note">⚠️ <b>推荐 = 待读线索，非结论</b>。所有论文数字均为<b>作者自报</b>，本线<b>未复现</b>；A 轨每条 abs 均实测 <code>HTTP 200</code> + <code>Content-Type: application/atom+xml</code> + 有真实 <code>published</code>（铁律「200 ≠ 有料」）；PDF 仅给链接、未逐篇落盘。B 轨被引数 OpenAlex + Crossref 双源核验并标注查询日。</div>
 
@@ -437,6 +437,51 @@
 </table>
 </div>
 
+<h3 class="sec">B 轨 · 经典论文（r413 · +3 → 839）</h3>
+<div class="card">
+  <h2>837. An Algorithm for the Machine Calculation of Complex Fourier Series（Cooley-Tukey FFT）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>把离散傅里叶变换（DFT）从朴素 <b>O(N²)</b> 降到 <b>O(N log N)</b>：用<b>分治</b>把 N 点 DFT 递归拆成两个 N/2 点子变换，配<b>旋转因子</b>与比特反转重排。是数字信号处理 / 频谱分析 / 数值计算最基础的算法之一，FFTW 等库皆源于此。</td></tr>
+    <tr><th>作者/机构</th><td>James W. Cooley（IBM Watson Research Center）· John W. Tukey（Princeton / Bell Labs）</td></tr>
+    <tr><th>年份 / 出处</th><td><b>1965</b> · Mathematics of Computation 19(90):297–301，AMS ｜ DOI <code>10.1090/S0025-5718-1965-0178586-1</code></td></tr>
+    <tr><th>被引数</th><td>OpenAlex <b>17528</b> / Crossref <b>11699</b>（查询日 2026-12-13；禁跨源比较）</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>designflow</b>：#730 ePlace 与 #789 衬底耦合都用 FFT 解 Poisson/Green 函数，复现时须固定采样点数 N、归一化与实/复约定；<b>harness</b>：数值内核 O(N log N) 口径与浮点误差；<b>vision</b>：波形/频谱底层变换；<b>pretrain/data</b>：数值线性代数/时序频域特征。</td></tr>
+  </table>
+</div>
+<div class="card">
+  <h2>838. R-trees: A Dynamic Index Structure for Spatial Searching（R-tree）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>用<b>最小外接矩形（MBR）</b>层层包裹空间对象的高度平衡动态树，支持<b>范围/点/最近邻/相交</b>查询且插入删除动态维护平衡。空间数据库 / GIS / 几何检索引擎的奠基结构（PostGIS、SQLite R*Tree 沿用）。</td></tr>
+    <tr><th>作者/机构</th><td>Antonin Guttman（University of California, Berkeley）</td></tr>
+    <tr><th>年份 / 出处</th><td><b>1984</b> · ACM SIGMOD 1984，SIGMOD Record 14(2):47–57 ｜ DOI <code>10.1145/971697.602266</code></td></tr>
+    <tr><th>被引数</th><td>OpenAlex <b>2812</b> / Crossref <b>1614</b>（查询日 2026-12-13）</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>designflow</b>：版图几何检索（DRC 区域查询、布局/布线重叠与邻域查询、窗口内图元）可用 R-tree 加速，且需固定实现 + 插入顺序保证确定性；<b>data</b>：坐标/几何数据索引与去重；<b>harness/zhulong</b>：空间查询可复现与规模-成本口径。</td></tr>
+  </table>
+</div>
+<div class="card">
+  <h2>839. A Relational Model of Data for Large Shared Data Banks（Codd 关系模型）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>把数据表示为<b>n 元关系（表）</b>，以<b>数据独立性</b>（逻辑视图与物理存储解耦）取代层次/网状模型，并引入规范化。是 SQL 与整个关系数据库的理论源头、声明式查询范式奠基。</td></tr>
+    <tr><th>作者/机构</th><td>E. F. Codd（IBM Research, San Jose）</td></tr>
+    <tr><th>年份 / 出处</th><td><b>1970</b> · Communications of the ACM 13(6):377–387 ｜ DOI <code>10.1145/362384.362685</code></td></tr>
+    <tr><th>被引数</th><td>OpenAlex <b>9422</b> / Crossref <b>5156</b>（查询日 2026-12-13）</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>data</b>：评测台账/数据集用关系+范式建模、显式主键与唯一约束防「一料多题」重复计分；<b>harness</b>：评测结果（case_id × run × 指标）以关系表存、统计由查询派生（可复现）；<b>zhulong/designflow</b>：3-run 统计与用例台账（case_id/domain/断言数/assets）的关系化与唯一约束。</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">对各线的可执行建议（r413 · B 轨补充）</h3>
+<div class="card">
+<table class="lines">
+<tr><th>线</th><th>可执行建议（本轮 B 轨 #837/#838/#839 相关）</th></tr>
+<tr><td><b>pretrain</b></td><td>无新增专属建议（FFT/R-tree/关系模型不触及预训练配方本身）；#837 FFT 对「数值内核」有间接参考，已在 harness 行覆盖。</td></tr>
+<tr><td><b>vision</b></td><td>① WaveView 若做频域/信号类特征，底层变换用 <b>FFTW（#837）</b> 而非手写 DFT，并把「是否用 FFT、采样点数、归一化」写进预处理口径；② 波形图的坐标/几何查询若规模大，可用 R-tree（#838）加速。</td></tr>
+<tr><td><b>harness</b></td><td>① 复现含 FFT 的判分（#837）须固定 <b>N / 归一化 / 实复约定</b>，否则数值不可比；② 评测结果以关系表（#839）存原始 run 行、统计由查询派生，杜绝手抄汇总；③ 数值查询超时归 infra（铁律 2）。</td></tr>
+<tr><td><b>data</b></td><td>① 台账/数据集用<b>关系模型 + 显式主键/唯一约束</b>（#839）表达「一记录一实体」，从 schema 层防重复；② 几何/坐标数据聚类去重用 R-tree 邻居查询（#838）替代 O(n²) 两两比较。</td></tr>
+<tr><td><b>zhulong</b></td><td>① 3-run 统计与逐域结果用关系表存原始 run、汇总由查询派生（#839），保证可复现；② 空间/物理设计类任务若用 R-tree 加速查询（#838），固定插入顺序避免非确定性。</td></tr>
+<tr><td><b>designflow</b></td><td>① 造题若复现解析布局 / 衬底耦合（#730/#789），FFT（#837）的采样与归一口径必须与基线一致；② 版图几何查询（窗口内图元、重叠/邻域）用确定性 R-tree（#838）；③ 用例台账 `case_id/domain/断言数/assets` 关系化并加唯一约束（#839）。</td></tr>
+</table>
+</div>
+
 <h3 class="sec">附录 · 检索式与命中数（可核验）</h3>
 <div class="card small">
 <p>窗口：<code>window_hours=120</code>（<code>weekend_batch</code>，含周末公告批次）；<code>sortBy=submittedDate&sortOrder=descending</code>；限速 ≥3s。共 15 条查询，全部 <code>HTTP 200</code> + <code>application/atom+xml</code>。本轮 kept <b>266</b> 条，已按 SEEN 去重后从 kept 中精选 5 篇入日报。</p>
@@ -456,7 +501,7 @@
 
 <footer>
 <p>research 线 · 观察哨（personal-watch）｜ 本页自包含、零外链依赖（arXiv / DOI 链接除外）｜ 推荐 = 待读线索，非结论；数字均为作者自报、本线未复现。</p>
-<p>口径：A 轨「借鉴」看与 BaiZe/ZhuLong 在研工作相关性，「科普」看大众可否一句话接住；B 轨经典被引数 OpenAlex + Crossref 双源、标注查询日，禁止跨源比较。news_ready 1 条 / voice_ready 0 条。B 轨累计 836 篇（r408 +3 LLVM/BLAS/端到端论证 · r409 +3 Spanner/工作集/ARIES · r410 +3 尾延迟/FLP 不可能性/Sagas · r411 +3 SimCLR/STaR/MiniSat）；发信 4 封（r407 #336 Karger / r408 #337 Adve · #338 Clark / **r411 #339 Yuhuai Wu〔STaR，中文，A 级主页明文邮箱〕**）；r409/r410 新经典作者（含 Dean/Barroso/Fischer/Lynch/Paterson/García-Molina/Salem）无 A 级明文现行邮箱 ⇒ 只建档不发、不猜地址。</p>
+<p>口径：A 轨「借鉴」看与 BaiZe/ZhuLong 在研工作相关性，「科普」看大众可否一句话接住；B 轨经典被引数 OpenAlex + Crossref 双源、标注查询日，禁止跨源比较。news_ready 1 条 / voice_ready 0 条。B 轨累计 839 篇（r408 +3 LLVM/BLAS/端到端论证 · r409 +3 Spanner/工作集/ARIES · r410 +3 尾延迟/FLP 不可能性/Sagas · r411 +3 SimCLR/STaR/MiniSat · **r413 +3 Cooley-Tukey FFT/R-tree/Codd 关系模型**）；发信 4 封（r407 #336 Karger / r408 #337 Adve · #338 Clark / **r411 #339 Yuhuai Wu〔STaR，中文，A 级主页明文邮箱〕**）；r413 新经典作者 Cooley/Tukey/Codd 已故、Guttman 无 A 级明文现行邮箱 ⇒ 只建档不发、不猜地址。</p>
 </footer>
 </div>
 </body>

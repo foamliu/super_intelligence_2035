@@ -12744,3 +12744,55 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**SAT 求解器简化/扩展性 / 工具集成** → serves **designflow / harness / zhulong**。 |
+
+### 937. James W. Cooley（历史建档 · 已故 · FFT）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | James W. Cooley（美国姓名族属；据公开记录 1926–2016，已故） |
+| 机构 | **IBM Watson Research Center**（FFT #837 一作；论文时） |
+| 代表论文 | An Algorithm for the Machine Calculation of Complex Fourier Series（**#837**，一作） |
+| 邮箱 | 不适用（历史作者，已故） |
+| 主页 | 不适用 |
+| X 账号 | 不适用 |
+| 状态 | **历史建档（已故，不发信）** |
+| 备注 | 价值点：**FFT 分治快速傅里叶变换** → serves **designflow / harness / vision / pretrain / data**。 |
+
+### 938. John W. Tukey（历史建档 · 已故 · FFT / 统计）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | John W. Tukey（美国姓名族属；据公开记录 1915–2000，已故） |
+| 机构 | **Princeton University / Bell Labs**（FFT #837 二作；论文时） |
+| 代表论文 | An Algorithm for the Machine Calculation of Complex Fourier Series（**#837**，二作） |
+| 邮箱 | 不适用（历史作者，已故） |
+| 主页 | 不适用 |
+| X 账号 | 不适用 |
+| 状态 | **历史建档（已故，不发信）** |
+| 备注 | 价值点：**FFT + 探索性数据分析（EDA）/ 稳健统计** → serves **designflow / harness / data**。 |
+
+### 939. Antonin Guttman（待跟踪 · 只建档 · R-tree）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Antonin Guttman（姓名族属未定 ⇒ 若可联系按英文） |
+| 机构 | **University of California, Berkeley**（R-tree #838 作者；论文时；现况未核） |
+| 代表论文 | R-trees: A Dynamic Index Structure for Spatial Searching（**#838**，独作） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜） |
+| 主页 | 未核到现行个人主页 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档；无 A 级明文现行邮箱 ⇒ 暂不发信）** |
+| 备注 | 价值点：**空间索引 / 多维几何检索** → serves **designflow / data / harness / zhulong**。 |
+
+### 940. E. F. Codd（历史建档 · 已故 · 关系模型）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Edgar F. Codd（英国姓名族属；据公开记录 1921–2003，已故） |
+| 机构 | **IBM Research, San Jose**（关系模型 #839 作者；论文时） |
+| 代表论文 | A Relational Model of Data for Large Shared Data Banks（**#839**，独作） |
+| 邮箱 | 不适用（历史作者，已故） |
+| 主页 | 不适用 |
+| X 账号 | 不适用 |
+| 状态 | **历史建档（已故，不发信）** |
+| 备注 | 价值点：**关系数据模型 / 数据独立性 / 规范化** → serves **data / harness / zhulong / designflow**。 |
