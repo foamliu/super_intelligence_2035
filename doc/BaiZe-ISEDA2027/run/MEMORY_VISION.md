@@ -1,11 +1,11 @@
 WAITING: 0
 
-> 🚀 wake#37950 2026-12-13 16:25 · **P13 eval run 2 ✅ 完成 · 72.84%（228/313 · 与 run 1 完全一致）· run 3 进行中 8/313 · 报告 v391**：
-> P13 Balanced SFT eval run 2 完成（228/313=72.84%，与 run 1 完全一致，zero variance）· run 3 已启动（8/313 · PID 2835723 · GPU7 · :30015 · ETA ~01:00 Dec 14）。
-> P13 run 1 ✅：72.84%（228/313）· vs P7 V2 67.41% McNemar p=0.003 ** · Δ=+5.43pp · 预注册判据满足（需 3-run 确认）。
-> P13 假设：修复 P7 答案分布偏差（freq_compare 0A→111A+94B · period_compare 0B→87B+94A · duty_cycle 25/50/75→30/40/60/70/80 · freq_ratio 新增反向比）· 判据 McNemar vs P7 on V2 p<0.05 AND delta>0。
-> infra 16:25 验证：36.15:22 CLOSED · MCP :18888 OPEN。
-> **下一步**：run 3 完成后 → 收集 3-run 结果 → 更新报告 + MEMORY + 论文（如显著）· 方案 A/F（待 .75 恢复）。**WAITING: 0**。
+> 🚀 wake#38100 2026-12-13 16:33 · **心跳 · P13 eval run 3 进行中 ~41/313 · 报告 v391 无变化 · git pull ff ✅**：
+> P13 run 1+2 ✅ 72.84%（228/313 × 2 完全一致）· run 3 进行中（VQA server :30015 活跃 · GPU7 20% util · ~667 req since 14:07 · ETA ~01:00 Dec 14）。
+> 报告 `report_vision_progress_20261208_zh.html` v391 已是最新（11 节 797 行 · 含 P0-P13 全景 + V2 313 题 + 卡点 + 计划）。
+> git: fetch+merge origin/main ff ✅（2 commits: pretrain/data heartbeat）· P13 run2 结果文件待提交。
+> infra：36.15:22 CLOSED · MCP :18888 OPEN。
+> **下一步**：run 3 完成后 → 3-run 汇总 + McNemar → 更新报告 + 论文回填（如显著）· 方案 A/F（待 .75 恢复）。**WAITING: 0**。
 
 > 📦 wake#37900（2026-12-13 16:15 · P13 eval run 2 271/313 · 报告 v390）已降级至下方历史区。
 
