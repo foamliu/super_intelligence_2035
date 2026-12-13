@@ -20,7 +20,7 @@ code{background:#f1f5f9;padding:1px 5px;border-radius:3px;font-size:12px}
 .foot{margin-top:30px;padding-top:12px;border-top:1px solid #e2e8f0;font-size:11px;color:#94a3b8;text-align:center}
 </style></head><body>
 <h1>BaiZe-2B 预训练 L1+L2 能力评测</h1>
-<p class='small'>生成时间：2026-12-13 07:32:38　|　L1 71 ckpt（10000~470000）　|　L2 6 ckpt（410000, 420000, 430000, 440000, 450000, 460000）　|　zero-shot <code>limit=100</code></p>
+<p class='small'>生成时间：2026-12-13 11:17:30　|　L1 71 ckpt（10000~470000）　|　L2 7 ckpt（410000, 420000, 430000, 440000, 450000, 460000, 470000）　|　zero-shot <code>limit=100</code></p>
 <div class='card'><h2>① 评测配置</h2><table>
 <tr><th>项目</th><th>说明</th></tr>
 <tr><td>模型</td><td>BaiZe-2B（Mamba2-hybrid，2.22B 参数）</td></tr>
@@ -134,7 +134,7 @@ code{background:#f1f5f9;padding:1px 5px;border-radius:3px;font-size:12px}
 <circle cx="696.5" cy="147.6" r="3" fill="#1d4ed8"/>
 <circle cx="710.5" cy="137.1" r="3" fill="#1d4ed8"/>
 <circle cx="724.4" cy="128.0" r="3" fill="#1d4ed8"/>
-<polyline points="640.8,390.1 654.8,373.0 668.7,390.1 682.6,378.0 696.5,399.2 710.5,373.0" fill="none" stroke="#ea580c" stroke-width="2.5"/>
+<polyline points="640.8,390.1 654.8,373.0 668.7,390.1 682.6,378.0 696.5,399.2 710.5,373.0 724.4,376.0" fill="none" stroke="#ea580c" stroke-width="2.5"/>
 <circle cx="640.8" cy="390.1" r="4" fill="#ea580c"/>
 <text x="640.8" y="382.1" font-size="10" fill="#ea580c" text-anchor="middle">18.2%</text>
 <circle cx="654.8" cy="373.0" r="4" fill="#ea580c"/>
@@ -147,6 +147,8 @@ code{background:#f1f5f9;padding:1px 5px;border-radius:3px;font-size:12px}
 <text x="696.5" y="391.2" font-size="10" fill="#ea580c" text-anchor="middle">16.7%</text>
 <circle cx="710.5" cy="373.0" r="4" fill="#ea580c"/>
 <text x="710.5" y="365.0" font-size="10" fill="#ea580c" text-anchor="middle">21.0%</text>
+<circle cx="724.4" cy="376.0" r="4" fill="#ea580c"/>
+<text x="724.4" y="368.0" font-size="10" fill="#ea580c" text-anchor="middle">20.5%</text>
 <line x1="70" y1="100.0" x2="750" y2="100.0" stroke="#16a34a" stroke-width="1.2" stroke-dasharray="3,3"/>
 <line x1="70" y1="146.1" x2="750" y2="146.1" stroke="#9333ea" stroke-width="1.2" stroke-dasharray="3,3"/>
 <line x1="758" y1="54" x2="774" y2="54" stroke="#1d4ed8" stroke-width="2"/>
@@ -158,7 +160,7 @@ code{background:#f1f5f9;padding:1px 5px;border-radius:3px;font-size:12px}
 <line x1="758" y1="102" x2="774" y2="102" stroke="#9333ea" stroke-width="1.5" stroke-dasharray="3,3"/>
 <text x="778" y="105" font-size="9" fill="#334155">MiniCPM5-2B L2</text>
 </svg></div>
-<p class='small' style='text-align:center'>图1：L1 Avg（8 集常识推理，蓝）与 L2 Avg（6 集复杂推理，橙）随训练步数变化（线性轴）。L2 有 6 个整万检查点（410k–460k）有评测。</p>
+<p class='small' style='text-align:center'>图1：L1 Avg（8 集常识推理，蓝）与 L2 Avg（6 集复杂推理，橙）随训练步数变化（线性轴）。L2 有 7 个整万检查点（410k–470k）有评测。</p>
 </div>
 <div class='card'><h2>③ L1+L2 能力表格</h2>
 <table><tr><th>iter</th>
@@ -285,8 +287,25 @@ code{background:#f1f5f9;padding:1px 5px;border-radius:3px;font-size:12px}
 <td>60.0</td>
 <td>27.0</td>
 <td class='avg'>21.00</td></tr>
+<tr><td><strong>iter_470000</strong></td>
+<td>36.0</td>
+<td>72.0</td>
+<td>68.0</td>
+<td>54.0</td>
+<td>40.0</td>
+<td>76.0</td>
+<td>86.0</td>
+<td>60.0</td>
+<td class='avg'>61.50</td>
+<td>4.0</td>
+<td>7.0</td>
+<td>21.0</td>
+<td>3.0</td>
+<td>60.0</td>
+<td>28.0</td>
+<td class='avg'>20.50</td></tr>
 </table>
 <p class='small'>注：L1 取 harness-standard 口径（ARC-C/E/HellaSwag/OBQA/PIQA/SciQ 取 acc_norm，BoolQ/Winogrande 取 acc）；L2 取 acc。均为 <code>limit=100</code>。L1 有 71 个检查点（10k–470k），本表仅列出与 L2 对齐的整万检查点。</p>
 </div>
-<div class='foot'>报告生成器：<code>run/gen_llamacpp_scaling_report.py</code>（幂等，可随评测进度反复刷新）　|　L1 数据源：<code>gguf_iter_*_fixed_8set/results.json</code>　|　L2 数据源：<code>hf_iter_*_l2/l2_summary.json</code>　|　2026-12-13 07:32:38</div>
+<div class='foot'>报告生成器：<code>run/gen_llamacpp_scaling_report.py</code>（幂等，可随评测进度反复刷新）　|　L1 数据源：<code>gguf_iter_*_fixed_8set/results.json</code>　|　L2 数据源：<code>hf_iter_*_l2/l2_summary.json</code>　|　2026-12-13 11:17:30</div>
 </body></html>
