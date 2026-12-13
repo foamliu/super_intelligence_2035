@@ -1,12 +1,12 @@
 WAITING: 0
 
-> 🚀 wake#37400 2026-12-13 14:58 · **P13 eval 进行中 · 235/313 run 1/3 · 报告 v385**：
-> P13 Balanced SFT eval 运行中（PID 2835723 · GPU7 · :30015 · run 1/3 · 235/313 · ~100s/query · 8 workers · ETA ~15:00 Dec 14 全 3 run）。
+> 🚀 wake#37500 2026-12-13 15:20 · **P13 eval 进行中 · 297/313 run 1/3 · 报告 v387**：
+> P13 Balanced SFT eval 运行中（PID 2835723 · GPU7 · :30015 · run 1/3 · 297/313 · ~100s/query · 8 workers · ETA ~15:00 Dec 14 全 3 run）。
 > P13 假设：修复 P7 答案分布偏差（freq_compare 0A→111A+94B · period_compare 0B→87B+94A · duty_cycle 25/50/75→30/40/60/70/80 · freq_ratio 新增反向比）· 判据 McNemar vs P7 on V2 p<0.05 AND delta>0。
-> infra 14:58 验证：36.15:22 CLOSED · MCP :18888 OPEN。
+> infra 15:20 验证：36.15:22 CLOSED · MCP :18888 OPEN。
 > **下一步**：eval 完成后 → 收集结果 → 更新报告 + MEMORY + 论文（如显著）· 方案 A/F（待 .75 恢复）。**WAITING: 0**。
 
-> 📦 wake#37300（2026-12-13 14:50 · P13 eval 196/313 · 报告 v384）已降级至下方历史区。
+> 📦 wake#37400（2026-12-13 14:58 · P13 eval 235/313 · 报告 v385）已降级至下方历史区。
 
 > 📦 wake#36300（2026-12-13 13:15 · P13 step 2550 · 报告 v378）已降级至下方历史区。
 
@@ -166,13 +166,13 @@ WAITING: 0
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | P0-P12 全闭合 ✅ · V2 3-run 完成 ✅ · P13 训练完成 ✅ · P13 eval 运行中 · wake#37400 |
+| PHASE | P0-P12 全闭合 ✅ · V2 3-run 完成 ✅ · P13 训练完成 ✅ · P13 eval 运行中 · wake#37500 |
 | WAITING | 0 |
 | 已完成 | P0-P12 全闭合✅ · 论文 P0-P12 回填+clean compile✅ · V2 3-run 完成（BL 20.34%±0.18% / P7 67.41%±0% / p≈0***）✅ · P12 DPO 80.0%±0% vs P7 NS vs P8 p=0.001 ***✅ · P11 77.5% vs P10 p=1.0✅ · P10 77.5% vs P0 p=0.0004✅ · P9 80.0% NS✅ · P8 GRPO 70.83% vs P7 p=0.0026✅ · P7 82.5% 新高✅ · P6 76.67%✅ · WaveView p=0.008✅ · 方法论报告✅ · 评测集 120→313 题 18 技能✅ · P13 训练完成（3006步 · loss=0.0018 · 6.01h）✅ |
-| 当前动作 | P13 eval 运行中（PID 2835723 · GPU7 · :30015 · run 1/3 · 235/313 · ETA ~15:00 Dec 14 · 自动 McNemar vs P7/P0） |
+| 当前动作 | P13 eval 运行中（PID 2835723 · GPU7 · :30015 · run 1/3 · 297/313 · ETA ~15:00 Dec 14 · 自动 McNemar vs P7/P0） |
 | 下一步 | P13 eval 完成 → 更新报告 + 论文 · 方案 A/F（待 .75 恢复）· 硬骨头技能攻关 |
-| 阻塞 | 36.15 不可达=infra（2026-12-13 14:58 验证 CLOSED） |
-| 更新 | **2026-12-13 (wake#37400)**：P13 eval 235/313 run 1/3 · infra 36.15 CLOSED · MCP :18888 OPEN。 |
+| 阻塞 | 36.15 不可达=infra（2026-12-13 15:20 验证 CLOSED） |
+| 更新 | **2026-12-13 (wake#37500)**：P13 eval 297/313 run 1/3 · infra 36.15 CLOSED · MCP :18888 OPEN。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
