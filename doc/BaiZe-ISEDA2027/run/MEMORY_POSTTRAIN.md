@@ -5,17 +5,17 @@
 
 WAITING: 0
 
-> 🟡 **wake1619（2026-12-13 12:0x · sandbox .75 ICMP UP but TCP STILL DOWN · reeval BLOCKED · GPU4-5 FREE · no actionable work）**：
-> - **Sandbox .75 partial recovery**: ICMP ping NOW WORKS from both .17 (0% loss, 0.3ms) and 36.15 (0% loss). BUT all TCP ports still timeout: SSH:22, sandbox 8664/8665/8653/8669/8652/8668 — connection timeout from both .17 (via tunnel) and 36.15 (direct). SSH to .75 from 36.15 also times out. 36.15 has services LISTENING on 8652/8668 but they can't proxy to .75. Likely .75 just rebooted and services not started yet, or firewall blocks TCP.
-> - **Tunnel .17→36.15 UP ✅** (SSH PID 2832926) / **RAG :9003 UP ✅** (health ok) / **MCP :18888 UP** (Not Found on /health but service running) — all local infra UP except .75 TCP backend.
-> - **Survey2 status**: 8 models codegen 158/158 (all infra_fail=True, sandbox down) + granite-4.2-3b=0%(capability, 0 .py files). All 12-09 order models already done in survey1.
+> 🟡 **wake1620（2026-12-13 10:04 · sandbox .75 STILL TCP DOWN · reeval BLOCKED · GPU4-5 FREE · no actionable work）**：
+> - **Sandbox .75**: ICMP ping UP (0% loss, 0.4ms from .17) BUT TCP STILL DOWN — `curl -m 10 :8664/v1/run_code` timeout, `ssh -o ConnectTimeout=8 .75` timeout (both direct & via 36.15). Same state as wake1619, outage now ~42h+ (since 12-12 16:20).
+> - **Local infra**: RAG :9003 UP ✅ / MCP :18888 UP ✅ / Tunnel .17→36.15 UP ✅.
+> - **Survey2**: 9 codegen ALL DONE (8 infra_fail + granite-4.2-3b=0% capability). Reeval script ready (`baize_posttrain_survey2_reeval.sh`) but BLOCKED on .75 TCP.
 > - **Survey1 (17 models) ALL DONE**: GLM-5.2=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > MiniCPM5-1B=0.0%(verify) > Granite=0%(infra,parser) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra).
 > - **GPU**: GPU0-3=root SGLang(Qwen3.8-27B TP4 ~44GB/卡) / GPU4=FREE / GPU5=FREE / GPU6=0MiB / GPU7=vision(12.6GB,35%)
 > - **pretrain**: iter~471k/700k, ETA≈2027-01-04
 > - **loop**: posttrain loop PID 495769 running (since Dec 11)
-> - **Next wake**: 1) Check if .75 TCP recovered — try `ssh -o ConnectTimeout=10 app.e0031982@10.129.32.75 'echo ok'` from 36.15, AND `curl -m 15 -X POST http://127.0.0.1:8664/v1/run_code -d '{"code":"print(1+1)","lang":"python"}'` from .17; 2) If TCP works → `bash baize_posttrain_survey2_reeval.sh` (8 models); 3) If still TCP down → record infra and wait; 4) 主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-04.
+> - **Next wake**: 1) Check if .75 TCP recovered — `curl -m 10 -X POST http://127.0.0.1:8664/v1/run_code -d '{"code":"print(1+1)","lang":"python"}'`; 2) If TCP works → `bash baize_posttrain_survey2_reeval.sh` (8 models); 3) If still down → record infra and wait; 4) 主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-04.
 >
-> 📦 **wake1576-1618（2026-12-12 16:20–12-13 12:0x · sandbox .75 反复 down/partial · survey2 codegen 完成 · 均已取代）**→ 要点：.75 从 12-12 16:20 起反复 down/partial recovery；9 模型 codegen 全完成；reeval 全部 infra_fail；tunnel/36.15 可达但 .75 TCP 全 timeout。wake1618 .75 ICMP 恢复但 TCP 仍 down。
+> 📦 **wake1576-1619（2026-12-12 16:20–12-13 10:0x · sandbox .75 反复 down/partial · survey2 codegen 完成 · 均已取代）**→ 要点：.75 从 12-12 16:20 起反复 down/partial recovery；9 模型 codegen 全完成；reeval 全部 infra_fail；tunnel/36.15 可达但 .75 TCP 全 timeout。wake1618-1620 .75 ICMP 恢复但 TCP 仍 down。
 
 > 📦 **wake1489-1502（2026-12-11 16:50-21:08 · heartbeat+survey2启动 · 均已被取代）**→ 要点：infra UP, survey1 闭合, survey2 启动, V1-V4 验证通过, git conflict resolved, all 9 weights confirmed.
 
@@ -91,7 +91,7 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake1619。**🟡 survey2 codegen ALL COMPLETE (8 JSONLs 158-each + granite 0% capability) · sandbox .75 ICMP UP but TCP STILL DOWN (all ports timeout incl SSH:22) · reeval BLOCKED · GPU4-5 FREE**。**完整 survey1 结果**：GLM-5.2(cloud)=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(capability) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain step≈471k/700k ETA≈2027-01-04。
+- PHASE: posttrain-wake1620。**🟡 survey2 codegen ALL COMPLETE (8 JSONLs 158-each + granite 0% capability) · sandbox .75 ICMP UP but TCP STILL DOWN (all ports timeout incl SSH:22) · reeval BLOCKED · GPU4-5 FREE**。**完整 survey1 结果**：GLM-5.2(cloud)=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(capability) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain step≈471k/700k ETA≈2027-01-04。
   - 已完成: P0-P3预备✅;R1-R211✅;A0 5-run✅;A1 5-run✅;**survey1 17模型全部闭合✅**;GLM-5.2 4-run✅(73.42%);**HTML 报告 17 模型最终版✅**;**survey2 #1-9 ALL codegen COMPLETE✅** (8 JSONLs 158-each + granite 0 .py capability fail); all 4 model downloads complete; 12-09 order 7 models ALL DONE (survey1).
   - **阻塞**: sandbox .75 code execution broken (~44h, since 12-12 16:20). ICMP ping now works (0% loss) but ALL TCP ports still timeout (SSH:22, sandbox 8664/8665/8653/8669/8652/8668). SSH to .75 from 36.15 also times out. 36.15 services on 8652/8668 are LISTENING but can't proxy to .75. Likely .75 rebooted and services not started, or firewall issue. Need sysadmin to restore .75 TCP/services. Reeval script ready (`baize_posttrain_survey2_reeval.sh`, 8 JSONLs hardcoded, auto-aborts if sandbox broken). When sandbox `run_code` recovers → `bash baize_posttrain_survey2_reeval.sh`.
   - 下一步: **1) Check if .75 TCP recovered (try SSH from 36.15 + curl run_code from .17); 2) If TCP works → `bash baize_posttrain_survey2_reeval.sh` (8 models); 3) If still TCP down → record infra and wait; 4) 主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-04**。
