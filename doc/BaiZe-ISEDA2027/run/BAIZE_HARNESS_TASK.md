@@ -1,5 +1,75 @@
 # BAIZE_HARNESS_TASK.md
 
+### 🔴🔴 用户令（2026-12-13 · **最高优先 · 立即执行**）· **换模型复跑：SWE-bench Verified 6×500 → DeepSeek-V4-Pro-Cloud**
+
+> **用户原话**：「harness：1.确保前一个实验的数据已经妥善保存。2.开启新实验，仍然是 SWE-bench Verified 6×500，但模型换成 DeepSeek-V4-Pro-Cloud.」
+
+#### 一、先做数据保全核验（未通过不得启动新实验）
+
+```bash
+cd /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/harness
+python3 verify_preserve_1211_doubao6x500.py --write
+```
+
+- 判据：输出 `VERDICT=PRESERVED`（缺项会逐条列出 predictions / eval json / summary / HTML / tar.gz / archive manifest / qiming sessions）
+- 期望值（MEMORY wake1877 记录）：trace 包 `traces_1211_doubao6x500.tar.gz` ≈133.7MB、sha256 前缀 `f3a52662`；summary json ≈1.10MB；中文 HTML ≈19.7KB
+- 缺项 ⇒ **就地补齐**（重跑 `archive_traces_by_runtag.py` / 重跑 `gen_report`），并保证 `run/harness/reports/preservation_1211_doubao6x500.json` 落地且 `verdict=PRESERVED`
+- 🚫 **禁止删除/覆盖** `predictions_ablate_*_1211_doubao6x500`、`eval_ablate_*_1211_doubao6x500_*.json`、trace 包；新实验一律用新 `run_tag`
+- MEMORY 记一行：「1211_doubao6x500 保全核验 PRESERVED + tar sha256」
+
+#### 二、启动新实验（协议不变，唯一自变量 = 模型）
+
+| 项 | 值 |
+|:--|:--|
+| 数据集 | SWE-bench Verified **500 题**（`swebench_verified_full/verified_500_ids.txt`） |
+| 臂数 | **6 臂**（zhulong policy×thinking 4 + cline-patched + qiming），与 1211 轮完全一致 |
+| 模型 | **`deepseek-v4-pro-cloud`**（唯一变量；网关 `http://agi-gateway.cxmt.com/cloud`） |
+| run_tag | **`1213_deepseek6x500`**（日期令） |
+| 新脚本 | `canary_deepseek_6x500.sh` / `launch_deepseek_6x500.sh` / `eval_deepseek_6x500.sh`（与 doubao 版逐字同构，仅模型/run_tag/key 读取不同） |
+
+**2.0 key 就位（🚫 不入库）**
+- 优先读 `~/.cline/data/settings/providers.json` 中 model=`deepseek-v4-pro-cloud`（或任一 `deepseek*`）provider 的 `apiKey`；没有则 `export DEEPSEEK_API_KEY=...`
+- 三份脚本会自动读；读不到直接 ABORT。日志/报告/MEMORY 只允许出现「key 长度=N」，🚫 不写 key 明文
+
+**2.1 canary（每臂 1 题，必须过；不过不得放量）**
+```bash
+bash canary_deepseek_6x500.sh
+bash canary_deepseek_6x500.sh status
+```
+判据（缺一即停）：
+1. 6 臂各产出 1 条 prediction（arm5 → `predictions_ablate_arm5_1213_deepseek6x500/`）
+2. **身份核验**：arm0-4 的 trace/meta `modelInfo.id` == `deepseek-v4-pro-cloud`；arm5 meta model == `qiming-deepseek-v4-pro-cloud`
+3. 🚫 任一臂回退到 doubao / glm / 其他 cloud model ⇒ **整批作废**，先修 providers.json / globalState / gw_proxy
+4. policy 臂 audit 有 deny；无 policy 臂 audit=0（沿用旧 canary 判据）
+
+**2.2 preflight + 全量起跑**
+```bash
+bash launch_deepseek_6x500.sh preflight
+bash launch_deepseek_6x500.sh            # 6 臂 × 500
+bash launch_deepseek_6x500.sh status
+```
+- 产物 `run/harness/reports/config_hash_1213_deepseek6x500.json`，其中 `model` 必须是 `deepseek-v4-pro-cloud`、`run_tag` 必须是 `1213_deepseek6x500`；不符视为未绑定，不得出分
+- 429：六臂全 0 才可考虑放大并发；出现 429 先记录并观察，不得隐瞒
+
+**2.3 eval + 报告**
+```bash
+bash eval_deepseek_6x500.sh
+```
+全 6 份 eval json 齐后自动生成（脚本已按 deepseek 口径参数化）：
+- `run/reports/report_harness_6way_deepseek_v4_pro_500_1213_deepseek6x500_zh.html`
+- `run/harness/reports/ablation_6way_deepseek_v4_pro_500_1213_deepseek6x500_summary.json`
+
+报告必须沿用 §六 三段披露（分段并发 / eval 超时单列 / 429-quota 单列），并**新增「模型身份核验」节**：每臂抽 ≥3 条 trace 显示 `modelInfo.id=deepseek-v4-pro-cloud`。
+
+#### 三、交付与纪律
+
+- 收口时给：6 臂 Pass@1 / token、timeout 与 quota 单列、trace 归档路径 + sha256 + 大小、报告路径
+- 与 1211 doubao 轮只作**跨模型对照**，🚫 不得说成同口径提升；负结果照写
+- key 缺失 / 网关不通 / 持续 429 / 模型回退 ⇒ 记 `infra`（铁律2）+ `BLOCKED: <具体项>`，🚫 不伪造分数、🚫 私自降级成本地模型
+- 旧实验目录全程只读；新实验全部落 `*_1213_deepseek6x500`
+
+---
+
 ### 🔴🔴 用户令（2026-12-12 · **最高优先 · 已批准 · 立即执行**）· **把 arm2/3/4 的并发回收给 arm0/1/5（方案 A）**
 
 > **用户原话**：「跟 harness 协商，既然 arm2/3/4 已经结束，又没有 429，可否扩大 arm0/1/5 并发数，把原属 arm2/3/4 的并发数适当分配给它们？」

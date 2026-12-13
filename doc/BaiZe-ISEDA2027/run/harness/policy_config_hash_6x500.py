@@ -13,8 +13,9 @@ config hash = SHA256(harness + policy_env + thinking + model + 清单 sha256)
 """
 import json, os, sys, hashlib, datetime
 
-MODEL = "doubao-seed-2.0-pro-cloud"
-RUN_TAG = "1211_doubao6x500"
+# 2026-12-13 用户令: 支持换模型复跑（DeepSeek-V4-Pro-Cloud）；默认值保持旧实验不变。
+MODEL = os.environ.get("HARNESS_REPORT_MODEL", "doubao-seed-2.0-pro-cloud")
+RUN_TAG = os.environ.get("HARNESS_RUN_TAG", "1211_doubao6x500")
 HERE = os.path.dirname(os.path.abspath(__file__))
 SVF = os.path.join(HERE, "swebench_verified_full")
 IDS_FILE = os.path.join(SVF, "verified_500_ids.txt")
