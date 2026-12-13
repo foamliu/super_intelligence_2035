@@ -1,10 +1,10 @@
 WAITING: 0
 
-> 🚀 wake#47000 2026-12-14 06:53 · **心跳 · P14 Run 3 at 56/313 · 报告 v488 更新**：
-> P14 Run 3 进行中（56/313 · GPU6 · port 30016 · CUDNN disabled · ~95s/query · ETA ~13:30）。
+> 🚀 wake#47110 2026-12-14 07:10 · **心跳 · P14 Run 3 at 123/313 · 报告 v490 更新**：
+> P14 Run 3 进行中（123/313 · GPU6 · port 30016 · CUDNN disabled · ~90s/query · ETA ~12:00）。
 > P14 Run 1&2 已完成：225/313=71.88% · 完全一致 · McNemar vs P13 p=0.72 NS · **预注册判据未满足** · 负结果。
-> 报告 `reports/report_vision_progress_20261208_zh.html` v488 已更新：Run 3 进度 + infra 验证时间戳。
-> **infra**：36.15 仍不可达=infra（06:53 验证 :22 CLOSED · :3333 CLOSED）· .75 全端口 CLOSED · 方案 A/F 仍阻塞 · MCP :18888 OPEN。
+> 报告 `reports/report_vision_progress_20261208_zh.html` v490 已更新：Run 3 进度 123/313。
+> **infra**：36.15 仍不可达=infra · .75 全端口 CLOSED · 方案 A/F 仍阻塞 · MCP :18888 OPEN。
 > **下一步**：① 等 P14 Run 3 完成 → 汇总 3-run mean±std → 更新报告；② P0-P14 实验链闭合 · SFT 是最有效方法；③ 方案 A/F（待 .75+36.15 恢复）。**WAITING: 0**。
 
 > 📦 wake#46600（2026-12-14 06:43 · P14 Run 1&2 完成 71.88% · 报告 v487）已降级至下方历史区。
