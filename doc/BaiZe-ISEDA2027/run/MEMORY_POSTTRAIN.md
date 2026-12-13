@@ -5,13 +5,15 @@
 
 WAITING: 0
 
-> 🟡 **wake1670（2026-12-13 18:22 · sandbox .75 still 100% packet loss · no actionable work · exit）**：
-> - Sandbox .75: From 36.15: ping .75 = **100% packet loss** (2/2 lost). Tunnel ports 8664/8665/8653/8669 all HTTP 000 (connection refused/timeout). Direct curl from 36.15 to 10.129.32.75:8652 = empty. **.75 completely unreachable, >96h since 12-12 16:20.**
-> - Survey2: ALL 9 codegen COMPLETE, ALL 9 summaries infra_fail=True. Reeval script `baize_posttrain_survey2_reeval.sh` ready — auto-aborts at sandbox check.
-> - Infra UP: tunnel PID 2832926 alive / RAG :9003 healthy (4049 api_desc collections) / MCP :18888 listening (SSE).
-> - GPU: GPU0-3=root SGLang(Qwen3.8-27B TP4) / GPU4=FREE / GPU5=FREE / GPU6=FREE / GPU7=vision(5.3GB).
+> 🟡 **wake1671（2026-12-13 18:29 · sandbox .75 ICMP back but ALL ports closed · no actionable work · exit）**：
+> - Sandbox .75: ping .75 = **0% packet loss** (was 100% for >96h). BUT port scan from 36.15: ALL ports closed (22/80/443/8652/8653/8664/8665/8667/8668/8669/18888). Machine is up at network level but **no services running**. SSH:22 timeout → cannot remotely restart sandbox services. **Infra issue requiring direct/console access to .75.**
+> - Tunnel: old PID 2832926 dead → rebuilt as PID 3247842 (forwards to 10.129.32.75:8652/8668 via 36.15). Ports listening on .17 but remote side silent.
+> - Survey2: ALL 9 codegen COMPLETE, ALL 9 summaries infra_fail=True (except granite-4.2-3b infra_fail=False but 0 .py files). Reeval script `baize_posttrain_survey2_reeval.sh` ready — auto-aborts at sandbox check.
+> - Survey1 (12-09 order) already completed: Qwen3.5-4B=33.54%✅ / Qwen3.5-9B=46.2%✅ / Gemma4-E4B=34.18%✅ / Granite4.2-8B=0%(infra)❌ / Gemma4-E2B=4.43%✅ / Ministral-3-8B=39.24%✅ / GLM-5.2=73.42%(rerun4)✅
+> - Infra UP: tunnel PID 3247842 / RAG :9003 healthy / MCP :18888 listening.
+> - GPU: GPU0-3=root SGLang(Qwen3.8-27B TP4) / GPU4=FREE / GPU5=FREE / GPU6=FREE / GPU7=FREE.
 > - Git: 3 UU conflicts in other lines' files (MEMORY_HARNESS/MEMORY_PRETRAIN_2B/daily-harness) — NOT posttrain, left untouched. Posttrain commit via temp-index.
-> - **No actionable work**: .75 down >96h, survey2 reeval blocked, main SFT/RL blocked pretrain ckpt ETA≈2027-01-03. **Exit.**
+> - **No actionable work**: .75 services down, survey2 reeval blocked, main SFT/RL blocked pretrain ckpt ETA≈2027-01-03. **Exit.**
 
 > 📦 **wake1664-1669（2026-12-13 17:15-18:30 · sandbox .75 反复 down/partial/全断 · 均已取代）**→ 要点：.75 从 12-12 16:20 起 ICMP/ports 反复 oscillate (0%→100% loss, open→closed)；POST /v1/run_code consistently hangs/504/empty；36.15:8667 alt sandbox FileNotFoundError；survey2 ALL 9 codegen COMPLETE, ALL reeval infra_fail；same conclusion every wake: no actionable work.
 
