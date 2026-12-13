@@ -54,7 +54,7 @@
 
 <h1>BaiZe Vision 线 · 进展 / 卡点 / 计划报告</h1>
 <p class="meta">
-  报告版本：v482 · 生成时间：2026-12-14 05:14<br>
+  报告版本：v483 · 生成时间：2026-12-14 05:30<br>
   目标论文：NeurIPS 2027 · <code>6_domain_rl.tex</code>（Domain Adaptation: Waveform Understanding）<br>
   基座模型：Qwen3.5-2B（1.88B）+ LoRA（r=16, ~10.9M trainable）<br>
   GPU：.17 GPU6-7（vision 线自有）· 不碰 GPU0-3（sglang）<br>
@@ -104,7 +104,7 @@
   </div>
   <div class="card card-yellow stat">
     <div class="num yellow">P14</div>
-    <div class="label">    Hard-Skill SFT 训练完成 ✅ · 评测中 🔄<br>4305/4305 步 · loss avg10=0.0072 · 训练完成<br>VQA server CUDNN 修复后重启 GPU6 · 3-run eval 进行中（~110s/query · CUDNN disabled · Run 1: 197/313）<br>针对 4 个硬骨头技能（protocol_ack / glitch_position / amplitude_pp / duty_cycle）</div>
+    <div class="label">    Hard-Skill SFT 训练完成 ✅ · 评测中 🔄<br>4305/4305 步 · loss avg10=0.0072 · 训练完成<br>VQA server CUDNN 修复后重启 GPU6 · 3-run eval 进行中（~110s/query · CUDNN disabled · Run 1: 245/313）<br>针对 4 个硬骨头技能（protocol_ack / glitch_position / amplitude_pp / duty_cycle）</div>
   </div>
 </div>
 
@@ -122,7 +122,7 @@
     修复了 P7 训练数据答案分布偏差（freq_compare 100%B → 111A+94B 等），验证了「数据质量改进 > RL 优化」的假设。<br>
     <strong>所有负结果如实记录</strong>，已回填论文 <code>6_domain_rl.tex</code>（P0-P13 全部回填 + clean compile 0 undefined 0 error ✅）。<br>
     <strong>P14 Hard-Skill SFT 训练完成</strong>（4305/4305 步 · loss avg10=0.0072 · 收敛良好）。针对 4 个硬骨头技能（protocol_ack 45% / glitch_position 50% / amplitude_pp 52% / duty_cycle 57%）生成 4305 条带 CoT 训练数据，预注册判据 = McNemar vs P13 on V2 p&lt;0.05 AND delta&gt;0。
-    <strong>P14 评测进行中</strong>：首次 eval 因 GPU7 CUDNN 错误（<code>CUDNN_STATUS_SUBLIBRARY_LOADING_FAILED</code>，conv3d 失败）+ check.py 参数 bug（<code>--output</code> vs <code>--out</code>）全部失败。已修复：VQA server 重启于 GPU6（CUDNN disabled · ~110s/query），check.py 参数已修正，3-run eval 正在运行中。Run 1 进度：197/313 题（全部 ok=true），ETA ~3.5h 完成 Run 1，3-run 总 ETA ~23h。
+    <strong>P14 评测进行中</strong>：首次 eval 因 GPU7 CUDNN 错误（<code>CUDNN_STATUS_SUBLIBRARY_LOADING_FAILED</code>，conv3d 失败）+ check.py 参数 bug（<code>--output</code> vs <code>--out</code>）全部失败。已修复：VQA server 重启于 GPU6（CUDNN disabled · ~110s/query），check.py 参数已修正，3-run eval 正在运行中。Run 1 进度：245/313 题（全部 ok=true），ETA ~2h 完成 Run 1，3-run 总 ETA ~20h。
   </p>
 </div>
 
@@ -743,7 +743,7 @@
 <div class="card card-yellow">
   <h3>当前进行：P14 Hard-Skill SFT 评测中</h3>
   <ol>
-    <li><strong>P14 Hard-Skill SFT</strong>（✅ 训练完成 · 🔄 评测中）：4305/4305 步 · loss avg10=0.0072 · 收敛良好。VQA server 在 GPU6 上运行（CUDNN disabled · port 30016 · ~110s/query）。3-run eval 进行中，Run 1 进度 197/313（全部 ok=true），ETA ~3.5h 完成 Run 1。</li>
+    <li><strong>P14 Hard-Skill SFT</strong>（✅ 训练完成 · 🔄 评测中）：4305/4305 步 · loss avg10=0.0072 · 收敛良好。VQA server 在 GPU6 上运行（CUDNN disabled · port 30016 · ~110s/query）。3-run eval 进行中，Run 1 进度 245/313（全部 ok=true），ETA ~2h 完成 Run 1。</li>
     <li><strong>P14 eval 完成后</strong>：McNemar vs P13 → 更新报告 + 论文回填（如显著）+ 技能级画像分析（4 个硬骨头技能是否提升）。</li>
     <li><strong>如 P14 显著正</strong>：论文回填 P14 行 + 叙事段（hard-skill targeted SFT 进一步突破）。</li>
     <li><strong>如 P14 不显著或负</strong>：如实记录，分析硬骨头技能是否为模型能力极限（视觉连续值感知 + 多信号关联推理）。</li>
@@ -866,11 +866,11 @@
 
 <hr style="border:0;border-top:1px solid var(--border);margin:24px 0">
 <p class="dim" style="text-align:center">
-  BaiZe Vision 线 · 2026-12-14 · 报告 v482<br>
+  BaiZe Vision 线 · 2026-12-14 · 报告 v483<br>
   所有数字可追到落盘 JSON / log / 脚本 · cheat_rate=0 · 负结果照写 · infra 失败不计入能力结论<br>
   V2 扩展评测集（313 题）：Baseline 20.34%±0.18% · P7 SFT 67.41%±0% · McNemar p≈0 *** ·
   P13 Balanced SFT 3-run = 72.84% ± 0%（完全一致）· vs P7 p=0.003 ** 🔴 首次显著超越 · 预注册判据满足 ✅<br>
-  P14 Hard-Skill SFT 训练完成 ✅（4305/4305 · loss avg10=0.0072）· 3-run eval 进行中 🔄（Run 1: 197/313 · GPU6 · CUDNN disabled · ~110s/query · ETA ~3.5h 完成 Run 1）· 针对 4 个硬骨头技能（protocol_ack 45% / glitch_position 50% / amplitude_pp 52% / duty_cycle 57%）
+  P14 Hard-Skill SFT 训练完成 ✅（4305/4305 · loss avg10=0.0072）· 3-run eval 进行中 🔄（Run 1: 245/313 · GPU6 · CUDNN disabled · ~110s/query · ETA ~2h 完成 Run 1）· 针对 4 个硬骨头技能（protocol_ack 45% / glitch_position 50% / amplitude_pp 52% / duty_cycle 57%）
 </p>
 
 </body>
