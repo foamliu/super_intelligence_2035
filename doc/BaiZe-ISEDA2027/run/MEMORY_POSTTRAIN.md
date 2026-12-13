@@ -5,13 +5,11 @@
 
 WAITING: 0
 
-> 🔴 **wake1712（2026-12-14 06:5x · sandbox .75 STILL down (pingable but ALL ports closed) · reeval script nemotron JSONL bug FIXED · no actionable · exit）**：
-> - **Sandbox .75**: Host pingable (0% packet loss) but ALL ports STILL closed (SSH 22, 8652, 8664, 8668). From 36.15 jump host: .75:22/8652/8664/8668 ALL closed. Services not started. **Infra failure (铁律2)**. Down since ~2026-12-12 16:20 (~39h).
-> - **🔴 CRITICAL FIX**: `baize_posttrain_survey2_reeval.sh` had nemotron JSONL mapping pointing to **FRAUD batch** (`2026_1213_043915.jsonl` = GLM-5.2 cloud codegen) instead of **redo batch** (`2026_1214_041130.jsonl` = local Nemotron V1-V5 PASS). **FIXED** — if script had run as-is, would have produced fraudulent Nemotron results.
-> - **Nemotron redo status**: V1-V5 ALL PASS, 79/158 codegen success (50%, reasonable for 4B). Eval BLOCKED on sandbox. Summary: `baseline_nemotron-3-nano-4b_survey_rerun1_summary.json`.
-> - **All 9 survey2 models**: codegen done (8 with code + granite=0.py capability). Reeval script now ready (fixed). **Blocked on sandbox.**
-> - **Infra UP**: GPU4-5 FREE, RAG :9003 UP, tunnel PID 3247842 alive, MCP :18888 UP (but can't reach .75 backend).
-> - **Next wake**: Recheck sandbox .75 ports — if 8652/8668 OPEN: run `baize_posttrain_survey2_reeval.sh`; else: no actionable, exit. Main SFT/RL blocked pretrain ckpt ETA≈2027-01-03.
+> 🔴 **wake1713（2026-12-14 07:0x · sandbox .75 STILL down ~55h · all ports closed incl SSH 22 · no actionable · exit）**：
+> - **Sandbox .75**: Host pingable (0% packet loss, 0.3ms RTT) but ALL ports STILL closed (SSH 22, 8652, 8668). Confirmed from both .17 and 36.15 jump host. Services not started. **Infra failure (铁律2)**. Down since ~2026-12-12 16:20 (~55h).
+> - **Infra UP**: GPU4-5 FREE (0/4 MiB), RAG :9003 UP (Octen-Embedding-4B, 11744 docs), tunnel PID 3247842 alive, MCP :18888 UP (but can't reach .75 backend).
+> - **All 9 survey2 models**: codegen done (8 with code + granite=0.py capability). Reeval script `baize_posttrain_survey2_reeval.sh` ready (nemotron bug fixed). **Blocked on sandbox.**
+> - **Next wake**: Recheck sandbox .75 ports — if 8652/8668 OPEN: run `baize_posttrain_survey2_reeval.sh`; else: no actionable, exit. Main SFT/RL blocked pretrain ckpt ETA≈2027-01-03 (iter≈481k/700k).
 
 > 📦 **wake1710（2026-12-14 06:25 · nemotron codegen redo COMPLETE V1-V4 PASS · eval BLOCKED sandbox down · vLLM killed GPU4 free · exit）**→ superseded by wake1711. 要点：nemotron codegen redo batch `2026_1214_041130` 79/158 codegen success, V1-V4 PASS, eval BLOCKED sandbox .75 down, summary+pertask saved, GPU4 freed.
 
