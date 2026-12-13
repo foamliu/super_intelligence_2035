@@ -1,8 +1,8 @@
 WAITING: 0
 
-> 🚀 wake#33600 2026-12-13 10:24 · **P13 step 1100/3006 · 报告 v355**：
-> P13 Balanced SFT 训练中（PID **2835723** · GPU7 · step ~1100/3006 · avg10=0.0118 · ~7.29s/step · ETA ~14:15）· `stage3_p13_balanced.py --stage all`（训练→eval 3-run→McNemar vs P7/P0 全自动）。
-> 报告 `reports/report_vision_progress_20261208_zh.html` v355 更新：P13 step 1100。
+> 🚀 wake#33800 2026-12-13 10:31 · **P13 step 1150/3006 · 报告 v356**：
+> P13 Balanced SFT 训练中（PID **2835723** · GPU7 · step ~1150/3006 · avg10=0.0264 · ~7.29s/step · ETA ~14:15）· `stage3_p13_balanced.py --stage all`（训练→eval 3-run→McNemar vs P7/P0 全自动）。
+> 报告 `reports/report_vision_progress_20261208_zh.html` v356 更新：P13 step 1150。
 > **下一步**：P13 训练完成（~14:15）→ 自动 eval 3-run + McNemar → 更新报告 + 论文 · 方案 A/F（待 .75 恢复）。**WAITING: 0**。
 
 > 📦 wake#33400（2026-12-13 10:40 · P13 step 1050 · 报告 v354）已降级至下方历史区。
