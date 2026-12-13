@@ -5,13 +5,14 @@
 
 WAITING: 0
 
-> 🔴 **wake1715（2026-12-14 07:3x · sandbox .75 STILL down ~68h · tunnel false-positive OPEN · no actionable · exit）**：
-> - **Sandbox .75**: STILL down since ~2026-12-12 16:20 (~68h). **Infra failure (铁律2)**.
-> - ⚠️ **NEW — false-positive tunnel ports**: Tunnel ports 8664/8665/8653/8669 appear TCP-OPEN on .17 (stale SSH tunnel PID 3247842 accepts local TCP), but **HTTP requests time out** (90s). Verified from 36.15: .75 NOT pingable (100% packet loss), ports 22/8652/8668 ALL CLOSED, nmap shows "filtered".
-> - **Correct sandbox check**: Use `curl -m 15 -X POST http://127.0.0.1:8664/v1/run_code -d '{"code":"print(1)","lang":"python"}'` — if HTTP 000/TIMEOUT ⇒ sandbox still down. **Do NOT rely on TCP /dev/tcp check** (gives false positive via stale tunnel).
-> - **Infra UP**: GPU4-5 FREE, MCP :18888 UP, RAG :9003 UP, tunnel PID 3247842 alive (to 36.15, but .75 unreachable beyond).
+> 🔴 **wake1716（2026-12-14 08:1x · sandbox .75 STILL down ~72h · curl timeout exit=28 · no actionable · exit）**：
+> - **Sandbox .75**: STILL down since ~2026-12-12 16:20 (~72h). `curl -m 15` on :8664 → timeout (exit=28). From 36.15: ping 100% loss, nc -z ports 22/8652 → exit=1 (all closed). **Infra failure (铁律2)**.
+> - **Tunnel**: PID 3247842/3249219 alive (to 36.15) but .75 unreachable beyond. TCP /dev/tcp gives false-positive OPEN (stale tunnel accepts local TCP) — **use curl -m 15 only**.
+> - **Infra UP**: GPU0-3=root SGLang / GPU4=FREE(0MiB) / GPU5=FREE(4MiB) / GPU6=vision(5341MiB) / GPU7=FREE. MCP :18888 UP, RAG :9003 UP.
 > - **All 9 survey2 models**: codegen done (8 CLEAN V1-V4 + granite=0.py capability). Reeval script `baize_posttrain_survey2_reeval.sh` ready. **Blocked on sandbox.**
-> - **Next wake**: `curl -m 15` test on :8664 — if HTTP response (not timeout): run `baize_posttrain_survey2_reeval.sh`; else: no actionable, exit. Main SFT/RL blocked pretrain ckpt ETA≈2027-01-03 (iter≈481k/700k).
+> - **Next wake**: `curl -m 15 -X POST http://127.0.0.1:8664/v1/run_code -d '{"code":"print(1)","lang":"python"}'` — if HTTP responds: run `baize_posttrain_survey2_reeval.sh`; else: no actionable, exit. Main SFT/RL blocked pretrain ckpt ETA≈2027-01-03.
+
+> 📦 **wake1715（2026-12-14 07:3x · sandbox .75 STILL down ~68h · tunnel false-positive OPEN · no actionable · exit）**→ superseded by wake1716. 要点：same state, sandbox still down, no actionable.
 
 > 📦 **wake1714（2026-12-14 08:0x · sandbox .75 STILL down ~64h · all ports closed · no actionable · exit）**→ superseded by wake1715. 要点：same state, sandbox still down, no actionable.
 
