@@ -5,17 +5,11 @@
 
 WAITING: 0
 
-> 🔴 **wake1703（2026-12-14 04:4x · nemotron codegen redo IN PROGRESS · V1-V4 ALL PASS · sandbox still down · exit）**：
-> - **Nemotron serve**: PID 3599279 on GPU4:8097, UP and serving `nemotron-3-nano-4b` (vLLM, `--tool-call-parser qwen3_coder --trust-remote-code`, 39GB VRAM). `curl localhost:8097/v1/models` returns correct model.
-> - **Nemotron codegen redo**: batch `2026_1214_041130` started 04:14, 8 workers, 42/158 sessions done, 22 .py files generated. Started by `baize_posttrain_survey2_single.sh`. ETA ~07:00.
-> - **V1-V4 verification ALL PASS** ✅:
->   - V1: `curl :8097/v1/models` → `nemotron-3-nano-4b` ✅
->   - V2: providers.json → `localhost:8097/v1`, model=`nemotron-3-nano-4b`, NOT cloud ✅
->   - V3: GPU4=39GB (consistent with 4B BF16 model) ✅
->   - V4: 10/10 session JSONs confirm `model=nemotron-3-nano-4b`, provider=`openai-compatible` ✅ (NO glm-5.2 fraud)
->   - V5: pending codegen completion + reeval
-> - **Sandbox**: 10.129.32.75 still down (>48h, 100% packet loss from 36.15). Tunnel localhost:3333→36.15 UP. **Infra failure (铁律2)**. Reeval blocked.
-> - **Git**: MEMORY_DATA.md conflict resolved (data line's autostash mess); git status clean.
+> 🔴 **wake1704（2026-12-14 05:0x · nemotron codegen redo IN PROGRESS 66/158 · V1-V4 ALL PASS · sandbox still down · exit）**：
+> - **Nemotron codegen redo**: batch `2026_1214_041130` running, 66/158 tasks started, 35 .py files, 66 sessions. V4 re-verified: 5/5 sampled traces confirm `model=nemotron-3-nano-4b provider=openai-compatible` ✅ (NO glm-5.2 fraud). ETA ~06:50.
+> - **Nemotron serve**: PID 3599279 on GPU4:8097, vLLM UP (39GB VRAM).
+> - **Sandbox**: 10.129.32.75 still 100% down (>48h, ping from 36.15 = 100% packet loss). SSH tunnel localhost:3333→36.15 UP but .75 unreachable. **Infra failure (铁律2)**. Reeval blocked for all 8 survey2 models.
+> - **Git**: pull OK (cleaned stale rebase-apply + index.lock).
 > - **Next wake**: 1) Check if nemotron codegen done (158 tasks) → if done: save JSONL + update summary; 2) Check sandbox :8664 → if UP: run `baize_posttrain_survey2_reeval.sh` for all 8 models; 3) If sandbox still down: no actionable, exit.
 
 > 📦 **wake1700/1691-1699（2026-12-13 23:1x~12-14 01:0x · sandbox .75 down · no actionable · exit）**→ superseded by wake1702. 要点：sandbox 10.129.32.75 从 12-12 16:20 起持续不可用（>48h）；actual sandbox host=10.129.32.75（NOT 10.251.36.75）；tunnel PID 3247842 forwards localhost:8664→.75:8652 等 via 36.15 jump(port 3333→hfeg0tedaap02)；survey2 ALL 9 codegen COMPLETE, ALL reeval infra_fail; reeval script `baize_posttrain_survey2_reeval.sh` ready but blocked.
