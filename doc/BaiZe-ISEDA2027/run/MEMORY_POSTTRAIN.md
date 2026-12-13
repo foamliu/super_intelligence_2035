@@ -5,13 +5,13 @@
 
 WAITING: 0
 
-> 🟡 **wake1688（2026-12-13 23:3x · sandbox .75 still down >48h · verified all prior eval=infra_fail · no actionable work · exit）**：
-> - Sandbox .75: From 36.15: `ping -c2` = **100% packet loss**; :22/:8652/:8668 all `nc -z` FAIL. Tunnel ports 8664/8665/8653/8669 `curl run_code` = **000 timeout**. **Infra failure (铁律2)**. >48h since 12-12 16:20.
-> - **Verified all prior survey2 eval attempts = infra_fail**: gemma-4-e2b (25 exec results, ALL `http_error`), minicpm5-1b (6 results, ALL `http_error`), unknown/1244 (4 results, ALL `http_error`). Zero real execution results across all prior eval runs.
-> - RAG :9003=healthy (4049 API descriptions). MCP :18888=UP. GPU4-5 FREE, GPU6=20GB(vision), GPU0-3=root SGLang Qwen3.8-27B.
-> - **Survey2 codegen verified COMPLETE**: 8 models × 158 entries each in `$HOME/eda_code_eval/completed_code_generation_*.jsonl`; granite-4.2-3b=0 .py (capability). Reeval script `baize_posttrain_survey2_reeval.sh` ready, blocked only on sandbox.
+> 🟡 **wake1689（2026-12-13 23:5x · sandbox 10.129.32.75 still 100% packet loss from 36.15 · no actionable work · exit）**：
+> - Sandbox 10.129.32.75: From 36.15 (via ssh -p3333): `ping -c2` = **100% packet loss**; SSH :22 timeout. Tunnel ports 8664/8653 `curl run_code` = **timeout (exit 28)**. **Infra failure (铁律2)**. >48h since 12-12 16:20.
+> - Note: `10.251.36.75` (different IP!) is pingable from .17 but is NOT the sandbox — sandbox is `10.129.32.75` behind 36.15.
+> - RAG :9003=healthy (404). MCP :18888=UP (404). GPU4-5 FREE, GPU6=20GB(vision), GPU0-3=root SGLang Qwen3.8-27B.
+> - **Survey2 codegen COMPLETE**: 8 models × 158 entries; granite-4.2-3b=0 .py (capability). Reeval script `baize_posttrain_survey2_reeval.sh` ready, blocked only on sandbox.
 > - Pretrain iter~478k/700k, ETA≈2027-01-03. git: synced to origin/main (no new posttrain orders since 12-11).
-> - **No actionable work**: .75 100% packet loss (host/network down, can't restart remotely), survey2 reeval blocked, main SFT/RL blocked pretrain ckpt. **Exit.**
+> - **No actionable work**: sandbox down (can't restart remotely), survey2 reeval blocked, main SFT/RL blocked pretrain ckpt. **Exit.**
 
 > 📦 **wake1664-1687（2026-12-13 17:15-23:2x · sandbox .75 反复 down/partial/全断 · 均已被取代）**→ 要点：.75 从 12-12 16:20 起持续不可用（ICMP/ports 反复 oscillate，最终 100% packet loss）；survey2 ALL 9 codegen COMPLETE, ALL reeval infra_fail (verified wake1688: all execution_results.jsonl entries = http_error)；same conclusion every wake: no actionable work.
 
