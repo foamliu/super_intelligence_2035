@@ -33,6 +33,7 @@ BndGaussPwlGen-001
 ButterflyCurve-001
 CabufPvtDatAudit-001
 CcompBiasInterfaceProduce-001
+CdfPdkDiffCompareProduce-001
 CdlPvtDeckGen-001
 CfgBatchMeasProduce-001
 ChktoggleLogMergeProduce-001
