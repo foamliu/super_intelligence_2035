@@ -1,13 +1,12 @@
 WAITING: 0
 
-> 🚀 wake#36900 2026-12-13 14:10 · **P13 训练完成 ✅ · eval 运行中 🔴**：
-> P13 Balanced SFT 训练完成（3006/3006 · final avg10=0.0018 · 21647.9s ≈ 6.01h · adapter→`sft_p13_balanced_adapter/`）· PID 2835723 继续 eval 阶段（`--stage all`）。
-> **Eval 运行中**：VQA server :30015 ready · run 1/3 进行中（18/313 · ~100s/query · 8 workers · ETA ~52min/run · 3 runs ≈ 2.6h · ~16:45 完成）· 完成后自动 McNemar vs P7/P0 on V2。
+> 🚀 wake#37200 2026-12-13 14:25 · **P13 eval 进行中 · 72/313 run 1/3 · 报告 v382**：
+> P13 Balanced SFT eval 运行中（PID 2835723 · GPU7 · :30015 · run 1/3 · 72/313 · ~100s/query · 8 workers · ETA ~18:00 全 3 run）。
 > **P13 假设**：修复 P7 答案分布偏差（freq_compare 0A→111A+94B · period_compare 0B→87B+94A · duty_cycle 25/50/75→30/40/60/70/80 · freq_ratio 新增反向比）· 判据 McNemar vs P7 on V2 p<0.05 AND delta>0。
-> infra 14:10 验证：36.15:22 CLOSED · MCP :18888 OPEN。
+> infra 14:25 验证：36.15:22 CLOSED · MCP :18888 OPEN。
 > **下一步**：eval 完成后 → 收集结果 → 更新报告 + MEMORY + 论文（如显著）· 方案 A/F（待 .75 恢复）。**WAITING: 0**。
 
-> 📦 wake#36600（2026-12-13 13:50 · P13 step 2650 · 报告 v380）已降级至下方历史区。
+> 📦 wake#36900（2026-12-13 14:10 · P13 训练完成 ✅ · eval 运行中 · 报告 v381）已降级至下方历史区。
 
 > 📦 wake#36300（2026-12-13 13:15 · P13 step 2550 · 报告 v378）已降级至下方历史区。
 
