@@ -1,12 +1,10 @@
 WAITING: 0
 
-> 🚀 wake#45800 2026-12-14 04:30 · **P14 训练完成 ✅ · 3-run eval 进行中 🔄 · 报告 v478**：
-> P14 Hard-Skill SFT 训练完成（4305/4305 步 · final avg10=0.0072 · 收敛良好）· adapter → `sft_p14_hardskill_adapter/`。
-> **首次 eval 失败**：GPU7 CUDNN 错误（`CUDNN_STATUS_SUBLIBRARY_LOADING_FAILED`，conv3d 失败）→ 全部 313 题预测为空；check.py 参数 bug（`--output` vs `--out`）。
-> **已修复**：VQA server 重启于 GPU6（`torch.backends.cudnn.enabled=False` · port 30016 · PID 3607029 · ~110s/query）· check.py 参数已修正 · 3-run eval 正在运行（16/313 run1 已完成，全部 ok=true）。
-> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v478（P14 训练完成 + eval 进行中 + CUDNN bug 修复）。
+> 🚀 wake#45900 2026-12-14 05:00 · **P14 eval Run 1 进度 130/313 · 报告 v479**：
+> P14 3-run eval 持续推进（GPU6 · port 30016 · CUDNN disabled · ~110s/query · PID 3616302）· Run 1 已完成 130/313 题（全部 ok=true）· ETA ~3h 完成 3-run。
+> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v479（Run 1 进度 130/313）。
 > **infra**：36.15 仍不可达=infra · .75:8653 CLOSED · 方案 A/F 仍阻塞 · GPU7 CUDNN 已绕过（用 GPU6）。
-> **下一步**：① 监控 P14 eval（`/tmp/p14_eval.log` · ETA ~3.6h）；② eval 完成后 McNemar vs P13 + 更新报告 + 论文回填（如显著）；③ 方案 A/F（待 .75+36.15 恢复）。**WAITING: 0**。
+> **下一步**：① 监控 P14 eval（`/tmp/p14_eval.log` · ETA ~3h）；② eval 完成后 McNemar vs P13 + 更新报告 + 论文回填（如显著）；③ 方案 A/F（待 .75+36.15 恢复）。**WAITING: 0**。
 
 > 📦 wake#45700（2026-12-14 03:45 · P14 step 4100/4305 · 报告 v477）已降级至下方历史区。
 
