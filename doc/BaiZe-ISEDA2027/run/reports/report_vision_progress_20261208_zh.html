@@ -54,7 +54,7 @@
 
 <h1>BaiZe Vision 线 · 进展 / 卡点 / 计划报告</h1>
 <p class="meta">
-  报告版本：v344 · 生成时间：2026-12-13 09:11<br>
+  报告版本：v345 · 生成时间：2026-12-13 09:17<br>
   目标论文：NeurIPS 2027 · <code>6_domain_rl.tex</code>（Domain Adaptation: Waveform Understanding）<br>
   基座模型：Qwen3.5-2B（1.88B）+ LoRA（r=16, ~10.9M trainable）<br>
   GPU：.17 GPU6-7（vision 线自有）· 不碰 GPU0-3（sglang）<br>
@@ -504,7 +504,7 @@
 </div>
 
 <div class="card card-blue">
-  <h3>P13 Balanced SFT · 预注册完毕 · 🔴 训练中（PID 2835723 · GPU7 · step ~620/3006 · avg10=0.0190 · ~7.14s/step · ETA ~13:50）</h3>
+  <h3>P13 Balanced SFT · 预注册完毕 · 🔴 训练中（PID 2835723 · GPU7 · step ~550/3006 · avg10=0.0195 · ~7.13s/step · ETA ~13:30 · 09:17 验证）</h3>
   <p>
     V2 评测揭示了 P7 训练数据的<strong>答案分布偏差</strong>是 freq_compare 退化（88.89%→55.56%）的根因。
     P13 预注册方案：从 P7 adapter 继续训练，用<strong>平衡答案分布</strong>的 200 条新数据（3x 上采样=600，合并 P7 的 2406 条=3006 总量）修正偏差。
@@ -698,9 +698,9 @@
 
 <hr style="border:0;border-top:1px solid var(--border);margin:24px 0">
 <p class="dim" style="text-align:center">
-  BaiZe Vision 线 · 2026-12-13 · 报告 v344<br>
+  BaiZe Vision 线 · 2026-12-13 · 报告 v345<br>
   所有数字可追到落盘 JSON / log / 脚本 · cheat_rate=0 · 负结果照写 · infra 失败不计入能力结论<br>
-  V2 扩展评测集（313 题）3-run 完成：Baseline 20.34%±0.18% · P7 SFT 67.41%±0% · McNemar p≈0 *** · P13 Balanced SFT 训练中（PID 2835723 · GPU7 · step ~620/3006 · avg10=0.0190 · ETA ~13:50 · 训练完成后自动 eval+McNemar）
+  V2 扩展评测集（313 题）3-run 完成：Baseline 20.34%±0.18% · P7 SFT 67.41%±0% · McNemar p≈0 *** · P13 Balanced SFT 训练中（PID 2835723 · GPU7 · step ~550/3006 · avg10=0.0195 · ETA ~13:30 · 训练完成后自动 eval+McNemar）
 </p>
 
 </body>
