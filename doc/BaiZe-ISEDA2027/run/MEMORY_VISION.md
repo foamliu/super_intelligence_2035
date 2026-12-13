@@ -1,12 +1,12 @@
 WAITING: 0
 
-> 🚀 wake#45900 2026-12-14 05:00 · **P14 eval Run 1 进度 130/313 · 报告 v479**：
-> P14 3-run eval 持续推进（GPU6 · port 30016 · CUDNN disabled · ~110s/query · PID 3616302）· Run 1 已完成 130/313 题（全部 ok=true）· ETA ~3h 完成 3-run。
-> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v479（Run 1 进度 130/313）。
+> 🚀 wake#45950 2026-12-14 05:14 · **P14 eval Run 1 进度 197/313 · 报告 v482 已推送**：
+> P14 3-run eval 持续推进（GPU6 · port 30016 · CUDNN disabled · ~110s/query · PID 3616302）· Run 1 已完成 197/313 题（全部 ok=true）· ETA ~3.5h 完成 Run 1 · 3-run 总 ETA ~23h。
+> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v482（Run 1 进度 197/313）· git pushed e372ada0d4。
 > **infra**：36.15 仍不可达=infra · .75:8653 CLOSED · 方案 A/F 仍阻塞 · GPU7 CUDNN 已绕过（用 GPU6）。
-> **下一步**：① 监控 P14 eval（`/tmp/p14_eval.log` · ETA ~3h）；② eval 完成后 McNemar vs P13 + 更新报告 + 论文回填（如显著）；③ 方案 A/F（待 .75+36.15 恢复）。**WAITING: 0**。
+> **下一步**：① 监控 P14 eval（`/tmp/p14_eval.log` · ETA ~3.5h Run 1）；② eval 完成后 McNemar vs P13 + 更新报告 + 论文回填（如显著）；③ 方案 A/F（待 .75+36.15 恢复）。**WAITING: 0**。
 
-> 📦 wake#45700（2026-12-14 03:45 · P14 step 4100/4305 · 报告 v477）已降级至下方历史区。
+> 📦 wake#45900（2026-12-14 05:00 · P14 eval Run 1 130/313 · 报告 v479）已降级至下方历史区。
 
 > 📦 wake#41700（2026-12-13 23:1x · P14 step 1850 · 报告 v436）已降级至下方历史区。
 
