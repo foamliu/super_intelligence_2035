@@ -5,8 +5,8 @@
 
 WAITING: 0
 
-> 🟡 **wake1690（2026-12-14 00:0x · sandbox .75 still 100% packet loss · no actionable work · exit）**：
-> - Sandbox 10.129.32.75: From 36.15 (via ssh -p3333): `ping -c2` = **100% packet loss**; `.75:8652` HTTP=000; `.75:22`=000. Tunnel ports 8664/8653/8669 TCP-OPEN on localhost but HTTP=000 (backend dead). **Infra failure (铁律2)**. >48h since 12-12 16:20.
+> 🟡 **wake1691（2026-12-14 23:1x · sandbox .75 still down >48h · no actionable work · exit）**：
+> - Sandbox 10.129.32.75: From 36.15 (via ssh -p3333): `ping -c2` = **100% packet loss**; `.75:22` CLOSED; `.75:8652` CLOSED. Tunnel ports 8664/8653/8669 TCP-OPEN on localhost but HTTP=000 (backend dead); 8668/8652 CLOSED. **Infra failure (铁律2)**. >48h since 12-12 16:20.
 > - RAG :9003=healthy (404). MCP :18888=UP (404). GPU4-5 FREE, GPU6=20GB(vision), GPU0-3=root SGLang Qwen3.8-27B.
 > - **Survey2 codegen COMPLETE** (9 models): llama-3.2-3b/minicpm5-1b/minicpm5-2b all 158 .py; lfm2.5-2.6b 158 .py; lfm2.5-8b-a1b 57 .py; gemma-4-e2b 25 .py; nemotron-3-nano-4b 158 .py; qwen4-35b-a3b 108 .py; granite-4.2-3b 0 .py (capability). Reeval script `baize_posttrain_survey2_reeval.sh` ready, blocked only on sandbox.
 > - 12-09 令全闭合: GLM-5.2 rerun4=73.42%✅; survey1 17模型全闭合✅.
