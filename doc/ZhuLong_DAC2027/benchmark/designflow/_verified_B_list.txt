@@ -92,3 +92,4 @@ TocDvblSubmitProduce-001
 TspcPvtCollectProduce-001
 VcoRingPvtComplianceProduce-001
 WtmWriteArrayScope-001
+CharRemovalAbort-001
