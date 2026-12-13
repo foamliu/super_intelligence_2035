@@ -220,7 +220,7 @@ D	EDA-Eval-DesignFlow-MbistMpprModuleFindQA-001	12	?	?	?	?	?	RESOLVED-r2521	self
 D	EDA-Eval-DesignFlow-McpSseApiDocParseProduce-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE SELF-TEST PASSED: all 3 fakes correctly FAIL
 D	EDA-Eval-DesignFlow-MeasStmtExtract-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST PASS: all 10 negatives fail check
 D	EDA-Eval-DesignFlow-MeasTranSamplerGen-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC = 3 / 3
-D	EDA-Eval-DesignFlow-MeasTrtfSkewGen-001	15	?	?	?	?	?	REVIEW-INFRA	batch-selftest rc=1 SELFTEST-INFRA | FileNotFoundError: [Errno 2] No such file or directory: '/nasdata/app.e0031982/c
+D	EDA-Eval-DesignFlow-MeasTrtfSkewGen-001	15	?	?	?	?	?	RESOLVED-r2528	stale REVIEW-INFRA; rerun PASS (ref PASS + 5neg FAIL), no code change needed
 D	EDA-Eval-DesignFlow-MillerOpampTopoAudit-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE SELFTEST PASS (ref PASS, all 3 negatives FAIL)
 D	EDA-Eval-DesignFlow-ModBodySwapCelldefine-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE_SELFTEST: PASS (reference PASS, all 6 negatives/fakes FAIL)
 D	EDA-Eval-DesignFlow-ModelLibStructInventoryQA-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0
@@ -281,7 +281,7 @@ D	EDA-Eval-DesignFlow-OscSpDeckMigrateInclude-001	14	y	y	FAIL	FAIL	FAIL	PASS	bat
 D	EDA-Eval-DesignFlow-OtaSimReport-001	16	y	y	FAIL	FAIL	FAIL	RESOLVED-r1744	r1744 fixed (HOLE WrTimeSame pattern): check() final return True ignored 16 conds a-p in conds list (only early script-fail path returned verdict tuple; success path return True = PASS regardless of c-p content) = REAL HOLE. Fix: _result(conds) helper strict-contract dict {pass,score,message,conditions} + 4 early return False,tuple->return _result(conds/_cond) + final return True->return _result(conds) + __main__ dict-aware. negative_selftest rewritten dict-aware (_verdict). 4neg(empty/print_A/no_core/naive_stub)全FAIL first_fails{b,c,c,b} 2-distinct + §4.9 trio(empty:b/print_A:c/no_core:c) allFAIL + REF PASS 16/16 + SKIP_RUN=1 framework accept(infra_fail=0 hook_blocks=0 workdir clean). JSON test sha b8dbb9ebf5d4d48c... 3-way sync. judge_layers None->[L0,L1]. repo_commit=r1744-pending
 D	EDA-Eval-DesignFlow-PGcheckTcl-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_FAIL
 D	EDA-Eval-DesignFlow-ParallelMeasFanout-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE SELFTEST OK: reference PASS + 6 negatives/fakes FAIL
-D	EDA-Eval-DesignFlow-PassModuleSplice-001	12	?	?	?	?	?	REVIEW-INFRA	batch-selftest rc=1 SELFTEST-INFRA | FileNotFoundError: [Errno 2] No such file or directory: '/nasdata/app.e0031982/c
+D	EDA-Eval-DesignFlow-PassModuleSplice-001	12	?	?	?	?	?	RESOLVED-r2528	selftest referenced missing neg_append_all.py; removed from neg list (4 negs remain, all FAIL); check.py zero-change
 D	EDA-Eval-DesignFlow-PatternParamAudit-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST PASS: all 8 negatives FAIL check as expected
 D	EDA-Eval-DesignFlow-PatternVDepResolver-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST PASS
 D	EDA-Eval-DesignFlow-PcellGenProduce-001	18	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL: True
@@ -383,7 +383,7 @@ D	EDA-Eval-DesignFlow-SpSweepDeckGen-001	18	y	y	FAIL	FAIL	FAIL	PASS	batch-selfte
 D	EDA-Eval-DesignFlow-SpTestbenchParamFix-001	14	y	y	FAIL	FAIL	FAIL	PASS	r1742 fixed WrTimeSame HOLE: final return True->_result/_summarize dict; trio all FAIL verified
 D	EDA-Eval-DesignFlow-SpfBitcellParmHack-001	18	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELTEST: ALL FAIL (good)
 D	EDA-Eval-DesignFlow-SpfCapResAnomaly-001	14	y	y	n	n	n	RESOLVED-r1739	fixed WrTimeSame: return True→_result(conds) dict + _reject for REJECTED; selftest dict parse; 4neg FAIL §4.9 trio 3-distinct; REF 14/14
-D	EDA-Eval-DesignFlow-SpfCleanFlow-001	14	?	?	?	?	?	REVIEW-INFRA	batch-selftest rc=1 SELFTEST-INFRA | zipfile.BadZipFile: File is not a zip file
+D	EDA-Eval-DesignFlow-SpfCleanFlow-001	14	?	?	?	?	?	RESOLVED-r2528	stale REVIEW-INFRA; rerun PASS (ref PASS + 7neg FAIL), no code change needed
 D	EDA-Eval-DesignFlow-SpfCouplingCapExtract-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL
 D	EDA-Eval-DesignFlow-SpfDielectricLeakageQA-001	18	?	?	?	?	?	RESOLVED-r2138	r2138 fixed: REF-BROKEN root cause = check() return-shape contract violation (return True vs tuple/list/dict) crashing __main__/selftest OR real anti-hardcode hole (FsdbSpfbaPowerfillCatalog line603 bypassed conds c-l). selftest now REF PASS + all neg FAIL. JSON test synced. see live_eval_changes.tsv
 D	EDA-Eval-DesignFlow-SpfDiffCompare-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | OK: all 3 negatives FAIL the grader
@@ -411,7 +411,7 @@ D	EDA-Eval-DesignFlow-StdcellCatalogGen-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-sel
 D	EDA-Eval-DesignFlow-StdcellDetConvert-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 (all must FAIL -> 0 means pass)
 D	EDA-Eval-DesignFlow-StdcellFullAdderBuild-001	12	y	y	FAIL	FAIL	FAIL	RESOLVED-r2525	RESOLVED-r2525: ROOT CAUSE=cleanup commit cab283d86(rm 334 temp scripts) accidentally deleted reference solution_build_adder.py needed by negative_selftest fake_core_deleted. FIX=restored solution_build_adder.py(283L) from git history cab283d86^. VERIFIED: negative_selftest NEG_RC=0(3 neg+3 sec4.9 fakes all FAIL good) + ref solution check()=True PASS. NOT anti-hardcode hole.
 D	EDA-Eval-DesignFlow-StdcellListXtract-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL FAIL: True
-D	EDA-Eval-DesignFlow-StdcellRerunCollect-001	14	?	?	?	?	?	REVIEW-INFRA	batch-selftest rc=1 SELFTEST-INFRA | FileNotFoundError: [Errno 2] No such file or directory: '/nasdata/app.e0031982/c
+D	EDA-Eval-DesignFlow-StdcellRerunCollect-001	14	?	?	?	?	?	RESOLVED-r2528	stale REVIEW-INFRA; selftest in negative/ subdir, rerun PASS, no code change
 D	EDA-Eval-DesignFlow-StdcellStatusPartition-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0
 D	EDA-Eval-DesignFlow-StdcellTrace-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE SELFTEST ALL-FAIL OK (6/6 negatives correctly rejected)
 D	EDA-Eval-DesignFlow-StrongARM-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL: OK
@@ -424,8 +424,8 @@ D	EDA-Eval-DesignFlow-SweepCfgParse-001	17	y	y	FAIL	FAIL	FAIL	PASS	batch-selftes
 D	EDA-Eval-DesignFlow-SxProbeGen-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0  all_fail=True  distinct=5  section4.9=True
 D	EDA-Eval-DesignFlow-SxWaveAvgSum-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST PASS (all negatives FAIL)
 D	EDA-Eval-DesignFlow-TbArchDataflowProduce-001	19	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=ALL FAIL
-D	EDA-Eval-DesignFlow-TbFamilyMergeConverted-001	16	?	?	?	?	?	REVIEW-INFRA	batch-selftest rc=1 SELFTEST-INFRA | FileNotFoundError: [Errno 2] No such file or directory: '/nasdata/app.e0031982/c
-D	EDA-Eval-DesignFlow-TbFamilyResultVerify-001	15	?	?	?	?	?	REVIEW-INFRA	batch-selftest rc=1 SELFTEST-INFRA | FileNotFoundError: [Errno 2] No such file or directory: '/nasdata/app.e0031982/c
+D	EDA-Eval-DesignFlow-TbFamilyMergeConverted-001	16	?	?	?	?	?	RESOLVED-r2528	stale REVIEW-INFRA; selftest in negative/ subdir, rerun PASS, no code change
+D	EDA-Eval-DesignFlow-TbFamilyResultVerify-001	15	?	?	?	?	?	RESOLVED-r2528	stale REVIEW-INFRA; selftest in negative/ subdir, rerun NEGATIVE SELFTEST PASS, no code change
 D	EDA-Eval-DesignFlow-TclAreaCsvAnnotate-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | negative_selftest: ALL STUBS FAIL -> check.py is sound
 D	EDA-Eval-DesignFlow-Tcs0PatAnalyze-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 (0 = all 5 fakes FAIL + ref PASS + 3-fake distinct>=3)
 D	EDA-Eval-DesignFlow-TempHalfWLModuleFuncExplainQA-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | RESULT: ALL GOOD (ref PASS, all 5 negatives FAIL, §4.9 three degenerate cases co
@@ -445,7 +445,7 @@ D	EDA-Eval-DesignFlow-TrMatchHelper-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftes
 D	EDA-Eval-DesignFlow-TrimMuxInvDiff-001	16	y	y	FAIL	FAIL	FAIL	RESOLVED-r1747	r1747 fixed (REAL HOLE dead-code): check() never called _check_inner (16-cond logic) - just checked deliverable exists then return True = any submit.zip=PASS. Fix: check() now calls _check_inner(deliverable,workdir,tmp) and returns its result (raise-on-fail + return True=PASS). judge_layers [L0,L1] unchanged. See live_eval_changes r1747.
 D	EDA-Eval-DesignFlow-TskewCalc-001	13	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0
 D	EDA-Eval-DesignFlow-TwoStepOcNetlistAudit-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_NEG_FAIL=True NEG_RC=0 n_distinct=4
-D	EDA-Eval-DesignFlow-UlvtDelvtoReducer-001	14	?	?	?	?	?	REVIEW	batch-selftest rc=1 REVIEW-OTHER | NEGATIVE SELFTEST FAILED
+D	EDA-Eval-DesignFlow-UlvtDelvtoReducer-001	14	?	?	?	?	?	RESOLVED-r2528	negative_selftest harness True-vs-PASS contract fix (is_pass: True/dict.pass/dict.ok/str PASS); ref PASS+3neg FAIL verified; check.py zero-change; test sha synced
 D	EDA-Eval-DesignFlow-VAMSGen-001	21	y	y	FAIL	FAIL	FAIL	PASS	r1742 fixed WrTimeSame HOLE: final return True->_result/_summarize dict; trio all FAIL verified
 D	EDA-Eval-DesignFlow-VamCellReco-001	35	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST: 4/4 behaved as expected
 D	EDA-Eval-DesignFlow-VamCosimEnvBuild-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE SELFTEST PASS: all three fake submissions rejected
@@ -470,7 +470,7 @@ D	EDA-Eval-DesignFlow-VohVolDocProduce-001	22	y	y	FAIL	FAIL	FAIL	PASS	batch-self
 D	EDA-Eval-DesignFlow-VoltageDomainCheckProduce-001	17	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | RESULT: ALL NEGATIVES FAIL (good)
 D	EDA-Eval-DesignFlow-VparamDeadAudit-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0
 D	EDA-Eval-DesignFlow-VrefcsMrrSeq-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST PASS: all 10 negatives FAIL check
-D	EDA-Eval-DesignFlow-VscForceInsert-001	14	?	?	?	?	?	REVIEW-INFRA	batch-selftest rc=1 SELFTEST-INFRA | FileNotFoundError: [Errno 2] No such file or directory: '/nasdata/app.e0031982/c
+D	EDA-Eval-DesignFlow-VscForceInsert-001	14	?	?	?	?	?	RESOLVED-r2528	selftest NEGATIVES list included missing naive_append_end.py; removed (2 negs + 2 §4.9 fakes remain, all FAIL distinct); check.py zero-change
 D	EDA-Eval-DesignFlow-VsimCovReport-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE SELFTEST: ALL FAIL (good)
 D	EDA-Eval-DesignFlow-VwlpDetectMDrive-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL + REFERENCE PASS: True
 D	EDA-Eval-DesignFlow-WaveCmosAvg45-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST: PASS — all 5 fakes FAIL (3 §4.9 + 2 naive); NEG_RC=0
@@ -502,7 +502,7 @@ D	EDA-Eval-DesignFlow-WvEyeDiagExtTrigMethodQA-001	12	y	y	FAIL	FAIL	FAIL	PASS	ba
 D	EDA-Eval-DesignFlow-WvEyeSelect-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | == 4 negatives, 0 unexpectedly passed (should be 0)
 D	EDA-Eval-DesignFlow-WvFsdbBatchOpenCmd-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_NEG_FAIL = True
 D	EDA-Eval-DesignFlow-WvFsdbReaderV2Gen-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE_SELFTEST PASS
-D	EDA-Eval-DesignFlow-WvGridLayout-001	14	?	?	?	?	?	REVIEW-INFRA	batch-selftest rc=1 SELFTEST-INFRA | FileNotFoundError: [Errno 2] No such file or directory: '/nasdata/app.e0031982/c
+D	EDA-Eval-DesignFlow-WvGridLayout-001	14	?	?	?	?	?	RESOLVED-r2528	stale REVIEW-INFRA; selftest in negative/ subdir, rerun PASS, no code change
 D	EDA-Eval-DesignFlow-WvHierSignalOpen-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK |   OVERALL: PASS
 D	EDA-Eval-DesignFlow-WvNetVIDisplayQA-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 (all negatives fail correctly)
 D	EDA-Eval-DesignFlow-WvProbeReuseGuideQA-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_NEGATIVES_FAIL: PASS
@@ -606,20 +606,20 @@ D	EDA-Eval-DesignFlow-SacapSigRenameProduce-001	15	y	y	-	-	-	PASS	VERIFY rc=0 OK
 D	EDA-Eval-DesignFlow-SchBoundaryGenProduce-001	14	y	y	-	-	-	PASS	batch-selftest rc=0 OK | OVERALL_RC=0
 D	EDA-Eval-DesignFlow-XrunUminqtStringizeFix-001	16	y	y	-	-	-	PASS	batch-selftest rc=0 OK | SELFTEST OK
 D	EdgeLatchWindowCheckProduce-001	14	y	y	-	-	-	PASS	VERIFY rc=0 OK | ALL GOOD: gold PASS, 3 negatives FAIL
-D	FinesimMtxCmdAgentProduce-001	12	y	y	-	-	-	REVIEW-INFRA	VERIFY rc=1 infra | FileNotFoundError: [Errno 2] No such file or directory: '/nasdata/app.e0031982/code/EDA-Flow-Bench/benchmarks/EDA-Eval-DesignFlow/
+D	FinesimMtxCmdAgentProduce-001	12	y	y	-	-	-	RESOLVED-r2528	selftest A_ASSETS hardcoded EDA-Eval-DesignFlow- prefix but assets dir has no prefix; removed prefix; check.py zero-change
 D	FsdbNoDataHierAuditProduce-001	13	y	y	-	-	-	PASS	VERIFY rc=0 OK | NEG_SELFTEST_OK=yes
 D	FsdbSigTypeClusterAnalyzeProduce-001	12	y	y	-	-	-	PASS	VERIFY rc=0 OK | ALL_OK
-D	FsmChkEnableProduce-001	14	y	y	-	-	-	REVIEW-INFRA	VERIFY rc=1 infra | FileNotFoundError: [Errno 2] No such file or directory: '/nasdata/app.e0031982/code/EDA-Flow-Bench/benchmarks/EDA-Eval-DesignFlow/
+D	FsmChkEnableProduce-001	14	y	y	-	-	-	RESOLVED-r2528	selftest A_ASSETS hardcoded EDA-Eval-DesignFlow- prefix but assets dir has no prefix; removed prefix; check.py zero-change
 D	HierShieldedEmptyFindProduce-001	14	y	y	-	-	-	PASS	batch-selftest rc=0 OK | ALL OK: {'gold': True, 'empty_shell.py': False, 'hardcode_a.py': False, 'print_expected.py': False}
 D	MosParamBatchEditProduce-001	14	y	y	-	-	-	PASS	VERIFY rc=0 OK | negative_selftest: PASS (all stubs correctly rejected)
-D	MosTypeHierCount6Lvl-001	19	y	y	-	-	-	REVIEW-INFRA	VERIFY rc=1 infra | FileNotFoundError: [Errno 2] No such file or directory: '/nasdata/app.e0031982/code/EDA-Flow-Bench/benchmarks/EDA-Eval-DesignFlow/
+D	MosTypeHierCount6Lvl-001	19	y	y	-	-	-	RESOLVED-r2528	check.py _hidden_dir() used CASE_ID with prefix but assets dir has no prefix; added robust fallback (try prefixed then stripped); test field synced; assertions zero-change
 D	Mt0ContribRankProduce-001	14	y	y	-	-	-	PASS	VERIFY rc=0 OK | OK: all 3 degenerate stubs FAIL on B1
 D	NetToggleStimGenProduce-001	14	y	y	-	-	-	PASS	batch-selftest rc=0 OK | [check] b_vals=[0, 0] c_vals=[1, 1]
 D	NetlistDriverTraceProduce-001	14	y	y	-	-	-	PASS	VERIFY rc=0 OK | negative_selftest: PASS (all stubs correctly rejected)
 D	NetlistHierExtractProduce-001	14	y	y	-	-	-	PASS	VERIFY rc=0 OK | negative_selftest: PASS (all stubs correctly rejected)
 D	NetlistModelRewriteProduce-001	15	y	y	-	-	-	PASS	VERIFY rc=0 OK | negative_selftest: PASS (gold PASS, all stubs rejected)
-D	NetlistStructureGraphProduce-001	18	y	y	-	-	-	REVIEW-INFRA	VERIFY rc=1 infra | FileNotFoundError: [Errno 2] No such file or directory: '/nasdata/app.e0031982/code/EDA-Flow-Bench/benchmarks/EDA-Eval-DesignFlow/
-D	PinEdgeClassifyProduce-001	15	y	y	-	-	-	REVIEW-INFRA	VERIFY rc=1 infra | FileNotFoundError: [Errno 2] No such file or directory: '/nasdata/app.e0031982/code/EDA-Flow-Bench/benchmarks/EDA-Eval-DesignFlow/
+D	NetlistStructureGraphProduce-001	18	y	y	-	-	-	RESOLVED-r2528	selftest A_ASSETS hardcoded EDA-Eval-DesignFlow- prefix but assets dir has no prefix; removed prefix; check.py zero-change
+D	PinEdgeClassifyProduce-001	15	y	y	-	-	-	RESOLVED-r2528	check.py assets_dir used CASE_ID with prefix but assets dir has no prefix; added robust fallback (try prefixed then stripped); test field synced; assertions zero-change
 D	RowCtrlModInvProduce-001	12	y	y	-	-	-	PASS	batch-selftest rc=0 OK | NEGATIVE SELFTEST OK: all 3 negatives FAIL as required
 D	SignalSourceTraceProduce-001	15	y	y	-	-	-	PASS	batch-selftest rc=0 OK | net085 [M4_Source] reg_term | fake
 D	SpfLoadingAnalyzeProduce-001	11	y	y	-	-	-	PASS	batch-selftest rc=0 OK | SELFTEST OK: gold PASS, all 3 negatives FAIL
