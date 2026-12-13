@@ -68,3 +68,4 @@ WtmWriteArrayScope-001
 BsubNoFolderDiag-001
 CckNetlistDocCmp-001
 CellPortExtract-001
+ClampPwrStateExtract-001
