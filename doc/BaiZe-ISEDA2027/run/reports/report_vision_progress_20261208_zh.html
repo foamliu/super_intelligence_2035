@@ -54,7 +54,7 @@
 
 <h1>BaiZe Vision 线 · 进展 / 卡点 / 计划报告</h1>
 <p class="meta">
-  报告版本：v388 · 生成时间：2026-12-13 15:30<br>
+  报告版本：v389 · 生成时间：2026-12-13 15:45<br>
   目标论文：NeurIPS 2027 · <code>6_domain_rl.tex</code>（Domain Adaptation: Waveform Understanding）<br>
   基座模型：Qwen3.5-2B（1.88B）+ LoRA（r=16, ~10.9M trainable）<br>
   GPU：.17 GPU6-7（vision 线自有）· 不碰 GPU0-3（sglang）<br>
@@ -209,7 +209,7 @@
     <li><strong>P7 Targeted SFT</strong>：76.67% -> 82.50%（+5.83pp，p=1.3e-5）—— 针对薄弱技能的定向救援是最优策略</li>
     <li><strong>P10 修复 GRPO</strong>：vs P8 p=0.022 显著正 —— 确认 ref_log_probs 独立冻结修复有效</li>
     <li><strong>P12 DPO vs P8</strong>：vs P8 p=0.001 *** —— DPO 显著优于缺陷版 GRPO（+9.73pp），DPO 是比 GRPO 更安全的 RL 方法</li>
-    <li><strong>🔴 P13 Balanced SFT</strong>：V2 313 题上 72.84% vs P7 67.41%（+5.43pp，p=0.003 **）—— <strong>首次显著超越 P7</strong>。修复答案分布偏差（freq_compare 100%B → 111A+94B），验证「数据质量改进 > RL 优化」</li>
+    <li><strong>P13 Balanced SFT</strong>：V2 313 题上 72.84% vs P7 67.41%（+5.43pp，p=0.003 **）—— <strong>首次显著超越 P7</strong>。修复答案分布偏差（freq_compare 100%B → 111A+94B），验证「数据质量改进 > RL 优化」。run 2 进行中（241/313）。</li>
   </ul>
 </div>
 
@@ -303,7 +303,7 @@
   </p>
   <p class="dim">
     落盘：<code>p13_v2_full_run1_summary.json</code> / <code>p13_v2_full_run1_pertask.json</code> / <code>p13_v2_full_run1_scored.json</code> / <code>p13_mcnemar_analysis.json</code><br>
-    进程：PID 2835723 · GPU7 · :30015 · run 2-3 进行中 · ETA ~15:00 Dec 14 全 3 run
+    进程：PID 2835723 · GPU7 · :30015 · run 2 进行中（241/313 · ~100s/query · 8 workers）· run 3 待跑 · ETA ~16:30 Dec 13 全 3 run
   </p>
 </div>
 
@@ -637,7 +637,7 @@
     <tr><th>项</th><th>详情</th></tr>
     <tr><td>目标</td><td>10.129.32.75（EDA 沙盒，HSPICE + FineSim）</td></tr>
     <tr><td>路径</td><td>.17 -> SSH -p 3333 -> 36.15 -> .75</td></tr>
-    <tr><td>状态</td><td class="red">36.15:22 CLOSED（2026-12-13 13:15 验证）· SSH -p 3333 timeout · .75 不可达</td></tr>
+    <tr><td>状态</td><td class="red">36.15:22 CLOSED（2026-12-13 15:45 验证）· SSH -p 3333 timeout · .75 不可达</td></tr>
     <tr><td>分类</td><td><strong>infra 失败</strong>（非能力问题，铁律 2）</td></tr>
     <tr><td>影响</td><td>方案 A/F（HSPICE/FineSim 真实 SPICE 波形 -> PNG）完全阻塞</td></tr>
     <tr><td>缓解</td><td>MCP :18888 OPEN（eda_flow MCP 可用），但底层 .75 不通则 run_code 无法执行仿真</td></tr>
@@ -649,7 +649,7 @@
   <table>
     <tr><th>项</th><th>详情</th></tr>
     <tr><td>目标</td><td>10.251.36.15（zhulong 线机器，中转节点）</td></tr>
-    <tr><td>状态</td><td class="red">:22 CLOSED（2026-12-13 13:15 验证）· :3333 timeout</td></tr>
+    <tr><td>状态</td><td class="red">:22 CLOSED（2026-12-13 15:45 验证）· :3333 timeout</td></tr>
     <tr><td>分类</td><td><strong>infra 失败</strong></td></tr>
     <tr><td>影响</td><td>无法 SSH 中转至 .75；无法从 36.15 采样真实 EDA trace</td></tr>
   </table>
@@ -672,7 +672,7 @@
 <div class="card card-green">
   <h3>短期（P13 eval 进行中）</h3>
   <ol>
-    <li><strong>P13 V2 3-run eval 完成</strong>：run 1 完成 ✅（72.84%，p=0.003 **），run 2-3 进行中（ETA ~15:00 Dec 14）。完成后自动 McNemar vs P7/P0。</li>
+    <li><strong>P13 V2 3-run eval 完成</strong>：run 1 完成 ✅（72.84%，p=0.003 **），run 2 进行中（241/313），run 3 待跑（ETA ~16:30 Dec 13）。完成后自动 McNemar vs P7/P0。</li>
     <li><strong>P13 论文回填</strong>：3-run 完成后，若预注册判据满足（p&lt;0.05 AND delta&gt;0），将 P13 行回填 <code>6_domain_rl.tex</code> tab:waveform-vqa-gpu + 叙事段（「数据质量改进 > RL 优化」）。</li>
     <li><strong>V2 全量评测完成 ✅</strong>：313 题 × 3-run baseline + P7 并行评测完成。Baseline 20.34%±0.18% · P7 67.41%±0% · McNemar p≈0 *** · cheat_rate=0。</li>
     <li><strong>P12 论文回填 ✅</strong>：<code>6_domain_rl.tex</code> P12 行 + 叙事段。Clean compile 验证通过。</li>
@@ -785,10 +785,10 @@
 
 <hr style="border:0;border-top:1px solid var(--border);margin:24px 0">
 <p class="dim" style="text-align:center">
-  BaiZe Vision 线 · 2026-12-13 · 报告 v388<br>
+  BaiZe Vision 线 · 2026-12-13 · 报告 v389<br>
   所有数字可追到落盘 JSON / log / 脚本 · cheat_rate=0 · 负结果照写 · infra 失败不计入能力结论<br>
   V2 扩展评测集（313 题）：Baseline 20.34%±0.18% · P7 SFT 67.41%±0% · McNemar p≈0 *** ·
-  P13 Balanced SFT run1 = 72.84% · vs P7 p=0.003 ** 🔴 首次显著超越 · run 2-3 进行中（ETA ~15:00 Dec 14）
+  P13 Balanced SFT run1 = 72.84% · vs P7 p=0.003 ** 🔴 首次显著超越 · run 2 进行中（241/313）
 </p>
 
 </body>
