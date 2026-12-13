@@ -5,15 +5,15 @@
 
 WAITING: 0
 
-> 🟡 **wake1681（2026-12-13 21:2x · sandbox .75 partial: ICMP UP from .17 but ALL ports CLOSED · no actionable work · exit）**：
-> - Sandbox .75: **ICMP now responds from .17** (0% loss, 0.3ms) — improvement from wake1680 (was 100% loss). BUT all service ports still CLOSED (8664/8665/8653/8669 direct→.75=closed; via 36.15 tunnel ports=open but requests timeout). SSH:22 to .75=timeout (both direct and via 36.15). **Machine booting but services not started / firewall blocking.** Cannot restart remotely. **Infra failure (铁律2)**. ~77h since 12-12 16:20.
-> - Tunnel PIDs 3247842+3249219 still running (duplicate). 36.15 reachable via `ssh -p 3333 localhost` (up 404 days). From 36.15, .75 ping=100% loss.
-> - RAG :9003 healthy (404). MCP :18888 SSE=200 but run_code fails (sandbox-dependent). GPU4-5 FREE, GPU6=20GB(vision 76%).
-> - **12-09 order (7 models) ALL DONE ✅**. **12-11 order (survey2, 9 models)**: ALL 9 codegen COMPLETE ✅. Reeval script `baize_posttrain_survey2_reeval.sh` ready. **8 models need reeval** (blocked sandbox); granite-4.2-3b=0% capability (valid, 0 .py files, 3B too weak, V1-V5 PASS).
-> - Pretrain iter~476k/700k, ETA≈2027-01-03.
-> - **No actionable work**: .75 services down (can't restart), survey2 reeval blocked, main SFT/RL blocked pretrain ckpt. **Exit.**
+> 🟡 **wake1682（2026-12-13 21:3x · sandbox .75 TCP ports now OPEN from 36.15 but HTTP still no response · no actionable work · exit）**：
+> - Sandbox .75: ICMP from .17 UP (0% loss). From 36.15: `nc -z` to .75:8652/8668 = **OPEN** (improvement — TCP handshake succeeds). BUT `curl` to .75:8652/8668 = **empty/timeout** (services accept TCP but don't respond to HTTP). SSH:22 to .75 = timeout. **Infra failure (铁律2)**. ~77h since 12-12 16:20.
+> - Tunnel PIDs 3247842+3249219 running. MCP :18888 SSE=200 (session OK) but `run_code` POST via MCP = 120s timeout (sandbox-dependent). RAG :9003=404 healthy. GPU4-5 FREE, GPU6=20GB(vision), GPU0-3=root.
+> - Cleaned stale `.git/rebase-apply` (from ~21:13, likely another line's interrupted `pull --rebase`); resolved 2 conflicting files (MEMORY_DATA/HARNESS) by `git checkout origin/main`; git synced to `964a457556`.
+> - **12-09 order (7 models) ALL DONE ✅**. **12-11 order (survey2, 9 models)**: ALL 9 codegen COMPLETE ✅. Reeval script ready. **8 models need reeval** (all infra_fail, blocked sandbox); granite-4.2-3b=0% capability (valid, V1-V5 PASS).
+> - Pretrain iter~478k/700k, ETA≈2027-01-03.
+> - **No actionable work**: .75 services TCP-open but HTTP-dead (can't restart remotely), survey2 reeval blocked, main SFT/RL blocked pretrain ckpt. **Exit.**
 
-> 📦 **wake1664-1680（2026-12-13 17:15-21:07 · sandbox .75 反复 down/partial/全断 · 均已被取代）**→ 要点：.75 从 12-12 16:20 起持续不可用（ICMP/ports 反复 oscillate）；survey2 ALL 9 codegen COMPLETE, ALL reeval infra_fail；same conclusion every wake: no actionable work. wake1681: .75 ICMP 恢复但端口仍全闭。
+> 📦 **wake1664-1681（2026-12-13 17:15-21:2x · sandbox .75 反复 down/partial/全断 · 均已被取代）**→ 要点：.75 从 12-12 16:20 起持续不可用（ICMP/ports 反复 oscillate）；survey2 ALL 9 codegen COMPLETE, ALL reeval infra_fail；same conclusion every wake: no actionable work. wake1681: .75 ICMP 恢复但端口仍全闭. wake1682: TCP ports 从 36.15 OPEN 但 HTTP 无响应。
 
 > 🔴🔴🔴 **用户令 · 2026-12-11 17:0x（survey 补 9 模型 + 反欺诈验证协议）— 进行中**
 >
@@ -87,11 +87,11 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake1680。**🟡 sandbox .75 still down (>72h, no ARP/ping/SSH, can't restart remotely) · GPU4-5 FREE**。**完整 survey1 结果**：GLM-5.2(cloud)=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(capability) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain step≈476k/700k ETA≈2027-01-03。
-  - 已完成: P0-P3预备✅;R1-R211✅;A0 5-run✅;A1 5-run✅;**survey1 17模型全部闭合✅**;GLM-5.2 4-run✅(73.42%);**HTML 报告 17 模型最终版✅**;**survey2 #1-9 ALL codegen COMPLETE✅** (8 JSONLs 158-each verified; llama-3.2-3b=capability fail all "pass"; granite=0 .py capability fail; qwen4=104/158 success but wrong benchmark in eval); reeval script verified ready.
-  - **阻塞**: sandbox .75 **truly down** (from 36.15 via tunnel SSH: ping=no response, nc to 8652/8668=CLOSED). **Infra failure (铁律2)**, not capability. >72h since 12-12 16:20.
-  - 下一步: **1) Recheck .75 (ping+nc) — if ports respond → `bash baize_posttrain_survey2_reeval.sh`; 2) If still down → no actionable work, exit; 3) 主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-03**。
-  - GPU 現状: GPU0-3=root SGLang(Qwen3.8-27B TP4 ~44GB/卡) / GPU4=FREE / GPU5=FREE / GPU6=18GB(vision SFT) / GPU7=FREE。
+- PHASE: posttrain-wake1682。**🟡 sandbox .75 TCP-open but HTTP-dead (>77h, can't restart remotely) · GPU4-5 FREE**。**完整 survey1 结果**：GLM-5.2(cloud)=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(capability) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain step≈478k/700k ETA≈2027-01-03。
+  - 已完成: P0-P3预备✅;R1-R211✅;A0 5-run✅;A1 5-run✅;**survey1 17模型全部闭合✅**;GLM-5.2 4-run✅(73.42%);**HTML 报告 17 模型最终版✅**;**survey2 #1-9 ALL codegen COMPLETE✅** (8 JSONLs 158-each verified; granite=0 .py capability fail); reeval script verified ready.
+  - **阻塞**: sandbox .75 TCP ports OPEN from 36.15 (nc -z succeeds) but HTTP=no response (curl=000/timeout). SSH:22=timeout. **Infra failure (铁律2)**, not capability. >77h since 12-12 16:20.
+  - 下一步: **1) Recheck .75 — if HTTP responds → `bash baize_posttrain_survey2_reeval.sh`; 2) If still HTTP-dead → no actionable work, exit; 3) 主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-03**。
+  - GPU 現状: GPU0-3=root SGLang(Qwen3.8-27B TP4 ~44GB/卡) / GPU4=FREE / GPU5=FREE / GPU6=20GB(vision) / GPU7=FREE。
 - 阻塞: R0=诚实负结果(proxy reward 无方向信号);R2 5-run mean≈0.475% decisively负;RL 基座=MiniCPM5-2B/SFT step105。verl 0.4.0 GRPO 结论性 BLOCKED(自写单进程 GRPO loop 替代)。**正式 SFT/RL 阻塞于 pretrain ckpt ETA≈2027-01-03**。
 - 未完成指令: **wake1440 用户令**（survey 复测+infra 清零+补充5模型）**全部闭合✅**。A=GLM-5.2 rerun4✅73.42%; B=17模型 trace 审查+infra 清零（3个0%模型=parser不兼容/服务器崩溃，无法清零，如实标注infra）; C=补充5模型全部完成（Qwen3.5-2B✅3.80%/MiniCPM5-2B✅39.87%/MiniCPM5-1B✅72.15%/MiniCPM5-15B-A2.5B SKIP(MoE)/Ministral-3-8B✅39.24%）+Llama-3.2-3B✅0%(infra)+Phi-4-mini✅0%(infra)+Granite✅0%(infra)。**1209 用户令 7 模型全部完成**。
 - git 铁律(condensed):⚠ NFS stale-ref:`git fetch`后**绝不用符号 ref `origin/main` read-tree**,改用**显式 hash**(`git rev-parse FETCH_HEAD`),read-tree 带 `--reset <hash>`+verify `diff --cached <hash>` 为空;⚠ 工作树在 NFS 巨大,`pull --rebase`/`reset --mixed` hang D-state⇒**纯对象库提交法**:temp-index(`GIT_INDEX_FILE=/tmp/idx git read-tree --reset <显式hash>`→`hash-object -w`+`update-index --add --cacheinfo` 仅本线文件→`write-tree`→`commit-tree -p <显式hash>`→`update-ref`→`git push`)+verify diff 只含本线文件否则 abort;⚠ push 前重 fetch+用最新 origin 重建 tree(wake687 force-push 教训)。提交前缀 posttrain;不用 -A,用 `git add -- <本线路径>`。
