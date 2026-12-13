@@ -1,8 +1,8 @@
-WAITING: 0 — **🟢 训练健康(iter~473370/700k·16GPU全活·0NaN·loss_avg20=1.480·472k ckpt✅·470k L1 ✅Avg=61.50%·470k L2 ✅Avg=20.50%·next ckpt=474k(~15:00)·next eval=480k(~04:00 Dec14)·ETA~2027-01-03**
+WAITING: 0 — **🟢 训练健康(iter~473406/700k·16GPU全活·0NaN·loss_avg20=1.497·472k ckpt✅·470k L1 ✅Avg=61.50%·470k L2 ✅Avg=20.50%·next ckpt=474k(~15:00)·next eval=480k(~04:00 Dec14)·ETA~2027-01-03**
 
 > MiniCPM5-2B 参照 L1 Avg=66.12% / L2 Avg=58.50%（llama.cpp, limit=100）
 
-> 📋 **心跳（13:30·12-13）· ✅ 训练健康·iter≈473370/700k(TB step=473370·loss_avg20=1.480·grad_norm_avg20=0.111·lr=1e-3·0NaN·16GPU 94-100%/75GB)**·torchrun(PID2003902 master_addr=.12·.29 8×100%)·**472k ckpt✅**(10:25落盘)·**470k L1 ✅Avg=61.50%**·**470k L2 ✅Avg=20.50%**·L1 autoqueue(PID3110126 alive·sleeping等480k)·L2 autoqueue(PID2611414 alive·sleeping等480k)·**next ckpt=474000**(ETA~15:00·630步×8s)·**next eval=480k**(ETA~04:00 Dec14)·ETA~2027-01-03·**下轮**:监控/等474k ckpt落盘
+> 📋 **心跳（13:35·12-13）· ✅ 训练健康·iter≈473406/700k(TB step=473406·loss_avg20=1.497·grad_norm_avg20=0.104·lr=1e-3·0NaN·16GPU 94-100%/75GB)**·torchrun(PID2003902 master_addr=.12·.29 8×100%)·**472k ckpt✅**(10:25落盘)·**470k L1 ✅Avg=61.50%**·**470k L2 ✅Avg=20.50%**·L1 autoqueue(PID3110126 alive·sleeping等480k)·L2 autoqueue(PID2611414 alive·sleeping等480k)·**next ckpt=474000**(ETA~15:00·~600步×8s)·**next eval=480k**(ETA~04:00 Dec14)·ETA~2027-01-03·**下轮**:监控/等474k ckpt落盘
 
 > 📦 13:20 心跳已归档（iter~473329·step~7.96s·0NaN·16GPU 91-100%·472k ckpt✅·470k L1+L2 ✅COMPLETE·两autoqueue存活等480k）
 
