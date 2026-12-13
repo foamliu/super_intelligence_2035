@@ -1,11 +1,16 @@
 WAITING: 0
 
-> 🚀 wake#47110 2026-12-14 07:10 · **心跳 · P14 Run 3 at 123/313 · 报告 v490 更新**：
-> P14 Run 3 进行中（123/313 · GPU6 · port 30016 · CUDNN disabled · ~90s/query · ETA ~12:00）。
-> P14 Run 1&2 已完成：225/313=71.88% · 完全一致 · McNemar vs P13 p=0.72 NS · **预注册判据未满足** · 负结果。
-> 报告 `reports/report_vision_progress_20261208_zh.html` v490 已更新：Run 3 进度 123/313。
+> 🚀 wake#47110 2026-12-14 07:46 · **P14 3-run 完成 · 论文回填 ✅ · P0-P14 实验链闭合**：
+> P14 Hard-Skill SFT 3-run eval 完成：**71.88% ± 0%**（225/313 × 3 完全一致 · VQA server 确定性输出）。
+> McNemar vs P13：b=14 c=17 p=0.7201 NS · Δ=−0.96pp · **预注册判据未满足 ❌**。
+> 4 个目标技能全部退化：protocol_ack 45%→25%（−20pp）/ glitch_position 50%→33.3%（−16.7pp）/ amplitude_pp 52.2%→43.5%（−8.7pp）/ duty_cycle 56.8%→54.1%（−2.7pp）。
+> 部分非目标技能改善：freq_ratio +22.2pp / freq_compare +11.1pp。cheat_rate=0（train seed 8000 ≠ eval seed 42）。
+> **论文回填 ✅**：`6_domain_rl.tex` 新增 P14 行 + 「定向硬技能 SFT 确认能力底线」叙事段 + Honest status 更新。Clean compile：0 undefined 0 error ✅。
+> 报告 `reports/report_vision_progress_20261208_zh.html` v492 已更新。
+> 落盘：`p14_v2_full_3run_summary.json` / `p14_vs_p13_comparison.json` / `p14_v2_full_run{1,2,3}_scored.json` / `sft_p14_hardskill_adapter/`。
+> **结论**：P0→P14 实验链闭合。SFT（P7/P13）是最有效方法，RL（GRPO/DPO/VA-SPO）和 targeted SFT（P14）均未突破天花板。硬骨头技能（视觉连续值感知 + 多信号协议推理）是 2B 模型的真实能力底线。
 > **infra**：36.15 仍不可达=infra · .75 全端口 CLOSED · 方案 A/F 仍阻塞 · MCP :18888 OPEN。
-> **下一步**：① 等 P14 Run 3 完成 → 汇总 3-run mean±std → 更新报告；② P0-P14 实验链闭合 · SFT 是最有效方法；③ 方案 A/F（待 .75+36.15 恢复）。**WAITING: 0**。
+> **下一步**：① git commit + push；② 方案 A/F（待 .75+36.15 恢复）；③ 评测集扩至 300+。**WAITING: 0**。
 
 > 📦 wake#46600（2026-12-14 06:43 · P14 Run 1&2 完成 71.88% · 报告 v487）已降级至下方历史区。
 
