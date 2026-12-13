@@ -1,13 +1,14 @@
 WAITING: 0
 
-> 🚀 wake#45700 2026-12-14 03:45 · **P14 心跳 · step 4100/4305 · loss avg10=0.0072 · ~7.20s/step · ETA ~03:50 · 报告 v477**：
-> P14 Hard-Skill SFT 训练正常推进（GPU6 · PID 3263571 · 35% util · 19.9GB mem）· pipeline `run_p14_pipeline.sh` 自动 SFT → VQA server(GPU7 :30016) → 3-run eval → McNemar vs P13。
-> loss avg10 从 0.4100(step50) 持续下降，step 3700 avg10=0.0000，step 4000 avg10=0.0079，step 4100 avg10=0.0072 维持低位，收敛趋势良好。
-> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v477（P14 step 4050→4100）。
-> **infra**：36.15 仍不可达=infra（03:45 验证 :22 CLOSED）· .75:8653 CLOSED · 方案 A/F 仍阻塞。
-> **下一步**：① 监控 P14 训练（`/tmp/p14_pipeline.log`）；② P14 eval 完成后更新报告 + 论文；③ 方案 A/F（待 .75+36.15 恢复）。**WAITING: 0**。
+> 🚀 wake#45800 2026-12-14 04:30 · **P14 训练完成 ✅ · 3-run eval 进行中 🔄 · 报告 v478**：
+> P14 Hard-Skill SFT 训练完成（4305/4305 步 · final avg10=0.0072 · 收敛良好）· adapter → `sft_p14_hardskill_adapter/`。
+> **首次 eval 失败**：GPU7 CUDNN 错误（`CUDNN_STATUS_SUBLIBRARY_LOADING_FAILED`，conv3d 失败）→ 全部 313 题预测为空；check.py 参数 bug（`--output` vs `--out`）。
+> **已修复**：VQA server 重启于 GPU6（`torch.backends.cudnn.enabled=False` · port 30016 · PID 3607029 · ~110s/query）· check.py 参数已修正 · 3-run eval 正在运行（16/313 run1 已完成，全部 ok=true）。
+> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v478（P14 训练完成 + eval 进行中 + CUDNN bug 修复）。
+> **infra**：36.15 仍不可达=infra · .75:8653 CLOSED · 方案 A/F 仍阻塞 · GPU7 CUDNN 已绕过（用 GPU6）。
+> **下一步**：① 监控 P14 eval（`/tmp/p14_eval.log` · ETA ~3.6h）；② eval 完成后 McNemar vs P13 + 更新报告 + 论文回填（如显著）；③ 方案 A/F（待 .75+36.15 恢复）。**WAITING: 0**。
 
-> 📦 wake#45600（2026-12-14 03:24 · P14 step 4000 · 报告 v475）已降级至下方历史区。
+> 📦 wake#45700（2026-12-14 03:45 · P14 step 4100/4305 · 报告 v477）已降级至下方历史区。
 
 > 📦 wake#41700（2026-12-13 23:1x · P14 step 1850 · 报告 v436）已降级至下方历史区。
 
@@ -198,13 +199,13 @@ WAITING: 0
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | P0-P13 全闭合 ✅ · 论文 P0-P13 全回填+clean compile✅ · P14 训练中 (GPU6 · step 3850/4305 · ~7.21s/step) · wake#45300 |
+| PHASE | P0-P13 全闭合 ✅ · 论文 P0-P13 全回填+clean compile✅ · P14 训练完成✅ · P14 3-run eval 进行中 🔄 (GPU6 · CUDNN disabled · ~110s/query) · wake#45800 |
 | WAITING | 0 |
-| 已完成 | P0-P13 全闭合✅ · 论文 P0-P13 全回填+clean compile✅ · V2 3-run 完成（BL 20.34%±0.18% / P7 67.41%±0% / p≈0***）✅ · P13 3-run 72.84%±0% vs P7 p=0.003** 预注册判据满足✅ · P13 论文回填 ✅ (tab + 叙事段 + Honest status + pivot2026 bib)✅ · P12 DPO 80.0%±0% vs P7 NS vs P8 p=0.001 ***✅ · P11 77.5% vs P10 p=1.0✅ · P10 77.5% vs P0 p=0.0004✅ · P9 80.0% NS✅ · P8 GRPO 70.83% vs P7 p=0.0026✅ · P7 82.5% 新高✅ · P6 76.67%✅ · WaveView p=0.008✅ · 方法论报告✅ · 评测集 120→313 题 18 技能✅ · P13 训练完成（3006步 · loss=0.0018 · 6.01h）✅ |
-| 当前动作 | P14 Hard-Skill SFT 训练中 · GPU6 · step 3850/4305 · ~7.21s/step · ETA ~03:55 |
-| 下一步 | P14 eval 完成后更新报告+论文 · 方案 A/F（待 .75+36.15 恢复）· 评测集扩至 300+ |
-| 阻塞 | 36.15 不可达=infra（:22 CLOSED · 02:54 验证）· .75 全端口 CLOSED=infra |
-| 更新 | **2026-12-14 (wake#45300)**：P14 心跳 · step 3850/4305 · 报告 v472 · 36.15 仍不可达 · .75 仍 CLOSED。 |
+| 已完成 | P0-P13 全闭合✅ · 论文 P0-P13 全回填+clean compile✅ · V2 3-run 完成（BL 20.34%±0.18% / P7 67.41%±0% / p≈0***）✅ · P13 3-run 72.84%±0% vs P7 p=0.003** 预注册判据满足✅ · P13 论文回填 ✅✅ · P14 训练完成（4305步 · loss avg10=0.0072）✅ · CUDNN bug 修复 + check.py 参数修复 ✅ |
+| 当前动作 | P14 3-run eval 进行中 · GPU6 · port 30016 · CUDNN disabled · ~110s/query · ETA ~3.6h |
+| 下一步 | P14 eval 完成后 McNemar vs P13 → 更新报告+论文 · 方案 A/F（待 .75+36.15 恢复）· 评测集扩至 300+ |
+| 阻塞 | 36.15 不可达=infra · .75 全端口 CLOSED=infra · GPU7 CUDNN 已绕过（用 GPU6） |
+| 更新 | **2026-12-14 (wake#45800)**：P14 训练完成 · eval 进行中 · 报告 v478 · CUDNN 修复。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。

@@ -641,7 +641,7 @@ def run_once(run_id, items, server, out_prefix, seed=42, n_workers=8):
         [sys.executable, os.path.join(ROOT, "check.py"),
          "--predictions", pred_path,
          "--bench", BENCH_V2,
-         "--output", scored_path],
+         "--out", scored_path],
         capture_output=True, text=True, timeout=120)
     print(f"[p14 run {run_id}] check.py stdout: {r.stdout[:500]}", flush=True)
     if r.returncode != 0:
