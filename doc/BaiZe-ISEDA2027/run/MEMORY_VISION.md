@@ -1,13 +1,13 @@
 WAITING: 0
 
-> 🚀 wake#44300 2026-12-14 02:06 · **P14 心跳 · step 3400/4305 · loss avg10=0.0215 · ~7.22s/step · ETA ~03:55 · 报告 v464**：
+> 🚀 wake#44400 2026-12-14 02:18 · **P14 心跳 · step 3450/4305 · loss avg10=0.0134 · ~7.22s/step · ETA ~04:00 · 报告 v465**：
 > P14 Hard-Skill SFT 训练正常推进（GPU6 · PID 3263571 · 35% util · 19.9GB mem）· pipeline `run_p14_pipeline.sh` 自动 SFT → VQA server(GPU7 :30016) → 3-run eval → McNemar vs P13。
-> loss avg10 从 0.4100(step50) 持续下降，step 2700 avg10=0.0018 创新低，step 3400 avg10=0.0215 维持低位，收敛趋势良好。
-> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v464（P14 step 3300→3400）。
-> **infra**：36.15 仍不可达=infra（02:06 验证 :22 CLOSED · :3333 timeout）· .75:8653 CLOSED · 方案 A/F 仍阻塞。
+> loss avg10 从 0.4100(step50) 持续下降，step 2700 avg10=0.0018 创新低，step 3450 avg10=0.0134 维持低位，收敛趋势良好。
+> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v465（P14 step 3400→3450）。
+> **infra**：36.15 仍不可达=infra（02:18 验证 :22 CLOSED · :3333 CLOSED）· .75:8653 CLOSED · 方案 A/F 仍阻塞。
 > **下一步**：① 监控 P14 训练（`/tmp/p14_pipeline.log`）；② P14 eval 完成后更新报告 + 论文；③ 方案 A/F（待 .75+36.15 恢复）。**WAITING: 0**。
 
-> 📦 wake#44200（2026-12-14 02:00 · P14 step 3300 · 报告 v463）已降级至下方历史区。
+> 📦 wake#44300（2026-12-14 02:06 · P14 step 3400 · 报告 v464）已降级至下方历史区。
 
 > 📦 wake#41700（2026-12-13 23:1x · P14 step 1850 · 报告 v436）已降级至下方历史区。
 
@@ -198,13 +198,13 @@ WAITING: 0
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | P0-P13 全闭合 ✅ · 论文 P0-P13 全回填+clean compile✅ · P14 训练中 (GPU6 · step 3400/4305 · ~7.22s/step) · wake#44300 |
+| PHASE | P0-P13 全闭合 ✅ · 论文 P0-P13 全回填+clean compile✅ · P14 训练中 (GPU6 · step 3450/4305 · ~7.22s/step) · wake#44400 |
 | WAITING | 0 |
 | 已完成 | P0-P13 全闭合✅ · 论文 P0-P13 全回填+clean compile✅ · V2 3-run 完成（BL 20.34%±0.18% / P7 67.41%±0% / p≈0***）✅ · P13 3-run 72.84%±0% vs P7 p=0.003** 预注册判据满足✅ · P13 论文回填 ✅ (tab + 叙事段 + Honest status + pivot2026 bib)✅ · P12 DPO 80.0%±0% vs P7 NS vs P8 p=0.001 ***✅ · P11 77.5% vs P10 p=1.0✅ · P10 77.5% vs P0 p=0.0004✅ · P9 80.0% NS✅ · P8 GRPO 70.83% vs P7 p=0.0026✅ · P7 82.5% 新高✅ · P6 76.67%✅ · WaveView p=0.008✅ · 方法论报告✅ · 评测集 120→313 题 18 技能✅ · P13 训练完成（3006步 · loss=0.0018 · 6.01h）✅ |
-| 当前动作 | P14 Hard-Skill SFT 训练中 · GPU6 · step 3400/4305 · ~7.22s/step · ETA ~03:55 |
+| 当前动作 | P14 Hard-Skill SFT 训练中 · GPU6 · step 3450/4305 · ~7.22s/step · ETA ~04:00 |
 | 下一步 | P14 eval 完成后更新报告+论文 · 方案 A/F（待 .75+36.15 恢复）· 评测集扩至 300+ |
-| 阻塞 | 36.15 不可达=infra（:22 CLOSED · :3333 timeout · 02:06 验证）· .75 全端口 CLOSED=infra |
-| 更新 | **2026-12-14 (wake#44300)**：P14 心跳 · step 3400/4305 · 报告 v464 · 36.15 仍不可达 · .75 仍 CLOSED。 |
+| 阻塞 | 36.15 不可达=infra（:22 CLOSED · :3333 CLOSED · 02:18 验证）· .75 全端口 CLOSED=infra |
+| 更新 | **2026-12-14 (wake#44400)**：P14 心跳 · step 3450/4305 · 报告 v465 · 36.15 仍不可达 · .75 仍 CLOSED。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。

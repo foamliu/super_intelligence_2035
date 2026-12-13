@@ -54,7 +54,7 @@
 
 <h1>BaiZe Vision 线 · 进展 / 卡点 / 计划报告</h1>
 <p class="meta">
-  报告版本：v463 · 生成时间：2026-12-14 02:00<br>
+  报告版本：v465 · 生成时间：2026-12-14 02:18<br>
   目标论文：NeurIPS 2027 · <code>6_domain_rl.tex</code>（Domain Adaptation: Waveform Understanding）<br>
   基座模型：Qwen3.5-2B（1.88B）+ LoRA（r=16, ~10.9M trainable）<br>
   GPU：.17 GPU6-7（vision 线自有）· 不碰 GPU0-3（sglang）<br>
@@ -104,7 +104,7 @@
   </div>
   <div class="card card-yellow stat">
     <div class="num yellow">P14</div>
-    <div class="label">    Hard-Skill SFT 训练中<br>GPU6 · step 3300/4305 · ~7.22s/step · ETA ~04:00 · loss avg10=0.0136<br>针对 4 个硬骨头技能（protocol_ack / glitch_position / amplitude_pp / duty_cycle）</div>
+    <div class="label">    Hard-Skill SFT 训练中<br>GPU6 · step 3450/4305 · ~7.22s/step · ETA ~04:00 · loss avg10=0.0134<br>针对 4 个硬骨头技能（protocol_ack / glitch_position / amplitude_pp / duty_cycle）</div>
   </div>
 </div>
 
@@ -700,7 +700,7 @@
   <table>
     <tr><th>项</th><th>详情</th></tr>
     <tr><td>目标</td><td>10.251.36.15（zhulong 线机器，中转节点）</td></tr>
-    <tr><td>状态</td><td class="red">:22 直连 CLOSED · SSH -p 3333 隧道 timeout（2026-12-14 01:40 验证）· ping 可达但 SSH 端口不通 · MCP :18888 OPEN</td></tr>
+    <tr><td>状态</td><td class="red">:22 直连 CLOSED · SSH -p 3333 隧道 timeout（2026-12-14 02:18 验证）· ping 可达但 SSH 端口不通 · MCP :18888 OPEN</td></tr>
     <tr><td>分类</td><td><strong>infra 失败</strong></td></tr>
     <tr><td>影响</td><td>36.15 隧道不可用 · .75 不可达 · 方案 A/F 完全阻塞</td></tr>
   </table>
@@ -723,7 +723,7 @@
 <div class="card card-yellow">
   <h3>当前进行：P14 Hard-Skill SFT 训练中</h3>
   <ol>
-    <li><strong>P14 Hard-Skill SFT</strong>（🔄 训练中）：GPU6 · step 3400/4305 · ~7.22s/step · ETA ~03:55 · loss avg10=0.0215。针对 4 个硬骨头技能（protocol_ack 45% / glitch_position 50% / amplitude_pp 52% / duty_cycle 57%）生成 4305 条带 CoT 训练数据。pipeline 自动 SFT → VQA server → 3-run eval → McNemar vs P13。</li>
+    <li><strong>P14 Hard-Skill SFT</strong>（🔄 训练中）：GPU6 · step 3450/4305 · ~7.22s/step · ETA ~04:00 · loss avg10=0.0134。针对 4 个硬骨头技能（protocol_ack 45% / glitch_position 50% / amplitude_pp 52% / duty_cycle 57%）生成 4305 条带 CoT 训练数据。pipeline 自动 SFT → VQA server → 3-run eval → McNemar vs P13。</li>
     <li><strong>P14 eval 完成后</strong>：更新报告 + 论文回填（如显著）+ 技能级画像分析。</li>
   </ol>
 </div>
@@ -844,11 +844,11 @@
 
 <hr style="border:0;border-top:1px solid var(--border);margin:24px 0">
 <p class="dim" style="text-align:center">
-  BaiZe Vision 线 · 2026-12-14 · 报告 v464<br>
+  BaiZe Vision 线 · 2026-12-14 · 报告 v465<br>
   所有数字可追到落盘 JSON / log / 脚本 · cheat_rate=0 · 负结果照写 · infra 失败不计入能力结论<br>
   V2 扩展评测集（313 题）：Baseline 20.34%±0.18% · P7 SFT 67.41%±0% · McNemar p≈0 *** ·
   P13 Balanced SFT 3-run = 72.84% ± 0%（完全一致）· vs P7 p=0.003 ** 🔴 首次显著超越 · 预注册判据满足 ✅<br>
-  P14 Hard-Skill SFT 训练中 · GPU6 · step 3400/4305 · loss avg10=0.0215 · ~7.22s/step · ETA ~03:55 · 针对 4 个硬骨头技能（protocol_ack 45% / glitch_position 50% / amplitude_pp 52% / duty_cycle 57%）
+  P14 Hard-Skill SFT 训练中 · GPU6 · step 3450/4305 · loss avg10=0.0134 · ~7.22s/step · ETA ~04:00 · 针对 4 个硬骨头技能（protocol_ack 45% / glitch_position 50% / amplitude_pp 52% / duty_cycle 57%）
 </p>
 
 </body>
