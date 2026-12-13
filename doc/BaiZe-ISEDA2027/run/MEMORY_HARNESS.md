@@ -1,7 +1,8 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
-<!-- ✅ 2026-12-14 06:31 wake2002：例行巡检(无新令，续 wake2001)。✅ probe 实测 deepseek 仍 429「本次Token额度已用完，请等待33分钟33秒后重试」(key_len=72) → 重置 ETA≈07:05。✅ 6 predict driver + gw_proxy 仍全死(ps=0，符合预期，等 quota)。✅ preds 计数 arm0-4=164/132/171/172/157、arm5=18(与 wake2000 清理后一致，无新增)。✅ preservation_1211_doubao6x500.json verdict=PRESERVED 完好。✅ inbox 无本线新令(RUN366=posttrain/.17 非本线)。✅ quota_blocked 空 patch 无新增(12-14 00:00 后 0 个)。✅ git behind/ahead=0/0，本线 0 自身改动。✅ 无 runaway。下一步：等 quota 重置(≈07:05)→probe 200→bash launch_deepseek_6x500.sh(checkpoint resume)→eval_deepseek_6x500.sh(剥离 429 伪 patch)→gen_report(含模型身份核验节)→trace 归档。BLOCKED=deepseek token 配额耗尽(infra 铁律2)。ERROR=0。WAITING=1(quota 外部阻塞，~30min 后再 probe)。 -->
+<!-- ✅ 2026-12-14 06:37 wake2003：例行巡检(无新令，续 wake2002)。✅ probe 实测 deepseek 仍 429「本次Token额度已用完，请等待26分钟29秒后重试」(key_len=72) → 重置 ETA≈07:04(较 wake2002 提前 ~1min)。✅ 6 predict driver + gw_proxy 仍全死(ps=0，符合预期，等 quota)。✅ preds 计数 arm0-4=164/132/171/172/157、arm5=18(与 wake2002 一致，driver 已死无新增)。✅ delete_quota_blocked_1213.py dry-run=0 待删(无新增 quota_blocked 空 patch)。✅ preservation_1211_doubao6x500.json verdict=PRESERVED 完好。✅ inbox 无本线新令(RUN366=posttrain/.17、RUN365=traces/.29 均非本线)。✅ git behind/ahead=0/0，本线 0 自身改动。✅ 无 runaway。下一步：等 quota 重置(≈07:04)→probe 200→bash launch_deepseek_6x500.sh(checkpoint resume)→eval_deepseek_6x500.sh(剥离 429 伪 patch)→gen_report(含模型身份核验节)→trace 归档。BLOCKED=deepseek token 配额耗尽(infra 铁律2)。ERROR=0。WAITING=1(quota 外部阻塞，约 26min 后再 probe)。 -->
+<!-- 📦 wake2002 例行巡检心跳原文 → daily-memories-harness/2026-12-14.md -->
 <!-- 📦 wake2001 例行巡检心跳原文 → daily-memories-harness/2026-12-14.md -->
 <!-- 📦 wake2000 例行巡检心跳原文（quota 仍耗尽 + quota_blocked 空 patch 清理 11 个全删）→ daily-memories-harness/2026-12-14.md -->
 <!-- 📦 wake1991~wake1999 例行巡检心跳原文（quota 枯竭→reset→resume→RPM 429 全流程，逐轮 done/429 计数 + quota_blocked 空 patch 发现）→ daily-memories-harness/2026-12-14.md -->
@@ -97,9 +98,9 @@ WAITING: 1
 ```
 PHASE:        Phase 9 · 换模型复跑 SWE-bench Verified 6×500（run_tag=1213_deepseek6x500 · deepseek-v4-pro-cloud · 2026-12-13 用户令）
              已完成:       1211_doubao6x500 保全核验 PRESERVED(修 verify 脚本 qiming 计数 bug) · providers.json 加 deepseek provider(同 key 同网关) · canary 6 臂各 1 题全过(身份核验全 deepseek-v4-pro-cloud) · policy audit arm2 deny=1/arm3 deny=4/arm4=0 · preflight ALL PASS · config hash manifest(model=deepseek-v4-pro-cloud) · 全量 6×500 起跑(16:35 arm0-4 workers=8 + arm5 qiming) · gen_report 新增「模型身份核验」节 · quota 枯竭(19:36)后 209 空答隔离 · helper 自动重启 6 臂 resume(21:03:35) · quota 二次枯竭(00:17)后 ep2 隔离 106 空答/gitlink stub · restart helper(00:45) · quota 重置(≈02:03)后 helper attempt9 02:06:08 LAUNCH OK → 6 臂 checkpoint resume(arm0-4 loaded 131/100/110/117/112)
-                    当前动作:   wake2002 06:31: 6 predict driver + gw_proxy 仍全死。deepseek probe 429「请等待33分钟33秒」→ 配额重置 ETA≈07:05。preds 计数 arm0-4=164/132/171/172/157、arm5=18(无新增)。quota_blocked 空 patch 无新增。本轮 WAITING=1(~30min 后再 probe)。
-                         下一步:     等 quota 重置(≈07:05)→probe 得 200 → bash launch_deepseek_6x500.sh(checkpoint resume，quota_blocked 文件已删) → 6 臂继续 → eval_deepseek_6x500.sh(剥离 429 伪 patch) → gen_report(含模型身份核验节) → trace 归档。
-                        阻塞:         deepseek token 配额耗尽(infra 铁律2)，重置 ETA≈07:05。历史 quota 已于 02:03 重置过一次；arm5 qiming astropy 逐题 token 配额 429 记 infra 非能力。
+                    当前动作:   wake2003 06:37: 6 predict driver + gw_proxy 仍全死。deepseek probe 429「请等待26分钟29秒」→ 配额重置 ETA≈07:04。preds 计数 arm0-4=164/132/171/172/157、arm5=18(无新增)。delete_quota_blocked dry-run=0。本轮 WAITING=1(~26min 后再 probe)。
+                         下一步:     等 quota 重置(≈07:04)→probe 得 200 → bash launch_deepseek_6x500.sh(checkpoint resume，quota_blocked 文件已删) → 6 臂继续 → eval_deepseek_6x500.sh(剥离 429 伪 patch) → gen_report(含模型身份核验节) → trace 归档。
+                        阻塞:         deepseek token 配额耗尽(infra 铁律2)，重置 ETA≈07:04。历史 quota 已于 02:03 重置过一次；arm5 qiming astropy 逐题 token 配额 429 记 infra 非能力。
            ERROR_COUNT:  0
 ```
 
