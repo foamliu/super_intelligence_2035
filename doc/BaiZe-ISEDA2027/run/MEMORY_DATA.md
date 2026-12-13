@@ -4,7 +4,7 @@ WAITING: 1
 
 > 🔴 **用户令 2026-12-09 · 放行 S3 数据下载 → /nas_inference**（本轮最高优先）：
 > **🔴 S3 分词已暂停（R3340, Dec9 17:55）· avg10=8.0s ≥8.0s 阈值 → 按用户令暂停 → 等待 S2 训练完成后恢复**：
-> - **Dec13 12:26 复验**：S2 训练健康（.12 4GPU 67-100% util ~75GB/卡 + .29 4GPU 72-100% util ~75GB/卡, torchrun PID 2003902 + 4×pretrain_launcher PID 2011677-680 on .12 + 4× on .29 PID 3355903-518, all alive since Dec07. ckpt latest=iter_0472000=472k, prev=iter_0470000=470k, delta=2000step/15779s=7.89s/step. iter_474000 not yet (~2.3h out). iter~472.9k/700k, 剩余~227.1k step×7.89s≈20.7天→ETA~2027-01-03). S3产物4源 intact(93+24+20+48=185 idx/bin + UFW-L3 154 symlink idx=339 total confirmed). 0 实际分词进程(.12+.29均无). S3_RESUME_PLAN.md 就绪. 磁盘: /nas_inference 40%(28T free), /nas_user 81%(22T free). **用户令明确"等S2训练完成后再恢复"→ 继续暂停**。状态无变化。
+> - **Dec13 12:30 复验**：S2 训练健康（.12 8GPU 86-100% util ~75GB/卡, torchrun PID 2003902 + 4×pretrain_launcher PID 2011677-680 on .12 + 4× on .29, all alive since Dec07. ckpt latest=iter_0472000=472k, prev=iter_0470000=470k, delta=2000step/15779s=7.89s/step. iter~473k/700k, 剩余~227k step×7.89s≈20.7天→ETA~2027-01-03). S3产物4源 intact(93+24+20+48=185 idx/bin + UFW-L3 154 symlink idx=339 total confirmed). 0 实际分词进程(.12+.29均无). S3_RESUME_PLAN.md 就绪. 磁盘: /nas_inference 40%(28T free), /nas_user 81%(22T free). **用户令明确"等S2训练完成后再恢复"→ 继续暂停**。状态无变化。
 > - **暂停原因**：两轮限流（8w→4w, 4w→2w）后 avg10 仍 ≥8.0s（8.001s→8.029s）。用户令明确：「如限流后 step 仍 ≥8.0s：暂停 S3 分词（kill 进程，保留已有产物），等 S2 训练完成后再恢复」。S3 不急（ETA ~2027-01-02 + S3 需求在 1 月中旬后）。**当前无 S3 负载时 step 在 7.7-8.3s 间波动，用户令明确"等 S2 训练完成后再恢复"**。
 > - **已 kill 全部 4 源分词进程**（.12 + .29），已分词产物保留不动。0 实际分词进程。
 > - **FineWeb-Edu**: 93/590 json DONE (72.89B tok) + 93 .bin + 93 .idx. 输出 `/nas_inference/app.e0031982/s3_tokenized/fineweb_edu/`
@@ -70,7 +70,7 @@ WAITING: 1
 ```
 PHASE:        S3 分词已暂停（按用户令，等 S2 训练完成后恢复）
 已完成:       S3 调研报告 · D1+D2全部完成 · S3部分分词(4源~473.3B/1.5T=31.5%) · UFW-L3(264B) · partial清理 · S3_RESUME_PLAN.md
-当前动作:     本轮复验(Dec13 12:26)：S2训练健康(.12 4GPU 67-100% + .29 4GPU 72-100% ~75GB/卡. torchrun PID 2003902 + .12 4× + .29 4× pretrain_launcher alive since Dec07. ckpt latest=iter_0472000=472k. step~7.89s. iter~472.9k/700k, 剩余~227.1k step×7.89s≈20.7天→ETA~2027-01-03). S3产物 intact(93+24+20+48=185 idx + 154 UFW-L3 symlink=339 total). 0分词进程(.12+.29均无). 磁盘:/nas_inference 40%(28T free),/nas_user 81%(22T free). 用户令"等S2训练完成后再恢复"→继续暂停. 状态无变化。
+当前动作:     本轮复验(Dec13 12:30)：S2训练健康(.12 8GPU 86-100% ~75GB/卡. torchrun PID 2003902 + .12 4× + .29 4× pretrain_launcher alive since Dec07. ckpt latest=iter_0472000=472k. step~7.89s. iter~473k/700k, 剩余~227k step×7.89s≈20.7天→ETA~2027-01-03). S3产物 intact(93+24+20+48=185 idx + 154 UFW-L3 symlink=339 total). 0分词进程(.12+.29均无). 磁盘:/nas_inference 40%(28T free),/nas_user 81%(22T free). 用户令"等S2训练完成后再恢复"→继续暂停. 状态无变化。
 下一步:       等S2训练完成(~2027-01-03, 剩余~227k step≈20.7天)后恢复S3分词，从低并发(2w/source)开始，按S3_RESUME_PLAN.md ramp-up计划逐步加并发并监控step time
 阻塞:         无（等S2训练完成，真外部阻塞）
 ERROR_COUNT:  0
