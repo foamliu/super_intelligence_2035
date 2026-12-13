@@ -70,8 +70,8 @@ WAITING: 1
 ```
 PHASE:        S3 分词已暂停（按用户令，等 S2 训练完成后恢复）
 已完成:       S3 调研报告 · D1+D2全部完成 · S3部分分词(4源~473.3B/1.5T=31.5%) · UFW-L3(264B) · partial清理 · S3_RESUME_PLAN.md
-当前动作:     Dec14 08:00 复验：pretrain_launcher 8proc alive(.12 PID2011681-684+torchrun 2003902 +.29 4proc alive,Dec07启动)·ckpt iter_0480000/700k·step~8.0s·loss~1.49·0NaN·16GPU全活·0 S3分词·S3 idx 339✅·tokenized 783G✅·ops inbox RUN_ID 366=posttrain沙盒探测无data新令·disk /nas_inference 28T(40%) /nas_user 22T(81%) /nas_train 23T(89%). ETA~2027-01-03(剩余218k step×8s≈20.2天). step仍~8.0s≥阈值，继续WAITING:1。
-下一步:       等S2训练完成(~2027-01-03, iter 480000/700k, 剩余218000 step×8s≈20.2天)后恢复S3分词，从低并发(2w/source)开始，逐步加并发并监控 step time。
+当前动作:     Dec14 07:56 复验：torchrun PID2003902+pretrain_launcher alive(.12+.29 Dec07启动)·iter 481690/700k·step 8.25s·loss~1.50·0NaN·16GPU全活·0 S3分词·S3 idx 339✅·ops inbox RUN_ID366=posttrain沙盒探测无data新令·disk /nas_inference 28T(40%) /nas_user 22T(81%) /nas_train 23T(89%). ETA~2027-01-03(剩余218310 step×8.25s≈20.8天). step 8.25s≥阈值，继续WAITING:1。
+下一步:       等S2训练完成(~2027-01-03, iter 481690/700k, 剩余218310 step×8.25s≈20.8天)后恢复S3分词，从低并发(2w/source)开始，逐步加并发并监控 step time。
 阻塞:         用户令"等S2训练完成后再恢复S3分词"=真外部阻塞，ETA~2027-01-03。无其它阻塞。
 ERROR_COUNT:  0
 ```
