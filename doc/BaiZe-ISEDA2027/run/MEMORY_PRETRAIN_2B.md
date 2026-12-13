@@ -1,10 +1,10 @@
-WAITING: 0 — **🟢 训练健康(iter~477040/700k·16GPU全活(.12 8×66-100%/.29 8×94-100%)·0NaN·step~7.9s·loss=1.482·grad-norm=0.084·lr=1e-3·476k ckpt✅·470k L1 ✅Avg=61.50%·470k L2 ✅Avg=20.50%·MiniCPM5-2B参照✅L1=66.12%/L2=58.50%·报告@21:33刷新✅·next ckpt=478k(~23:35 Dec13)·next eval=480k(~04:00 Dec14)·ETA~2027-01-03**
+WAITING: 0 — **🟢 训练健康(iter~477120/700k·16GPU全活(.12 8×80-100%/.29 8×100%)·0NaN·step~7.7s·loss avg20=1.487·grad-norm=0.08·lr=1e-3·476k ckpt✅·470k L1 ✅Avg=61.50%·470k L2 ✅Avg=20.50%·MiniCPM5-2B参照✅L1=66.12%/L2=58.50%·报告@21:38刷新✅·next ckpt=478k(~23:30 Dec13)·next eval=480k(~03:45 Dec14)·ETA~2027-01-02**
 
 > MiniCPM5-2B 参照 L1 Avg=66.12% / L2 Avg=58.50%（llama.cpp, limit=100）
 
-> 📋 **心跳（21:33·12-13）· ✅ 训练健康·iter~477040/700k(worker log@21:29·loss=1.482·grad-norm=0.084·lr=1e-3·0NaN·0skip)**·pretrain_launcher(alive since Dec07·.12 rank0 + .29 worker)·16GPU全活(.12 8×66-100%/75GB + .29 8×94-100%/75GB)·**476k ckpt✅**·**470k L1 ✅Avg=61.50%**·**470k L2 ✅Avg=20.50%**·L1 autoqueue(PID3110126 alive·sleeping等480k)·L2 autoqueue(PID2611414 alive·sleeping等480k)·报告@21:33刷新✅·next ckpt=478000(ETA~23:35 Dec13)·**next eval=480k**(ETA~04:00 Dec14)·ETA~2027-01-03·**下轮**:监控/等478k ckpt落盘→等480k→L1+L2 eval
+> 📋 **心跳（21:40·12-13）· ✅ 训练健康·iter~477120/700k(TB@21:39·loss avg20=1.487·grad-norm=0.08·lr=1e-3·0NaN·0skip)**·pretrain_launcher(alive since Dec07·.12 rank0 + .29 worker)·16GPU全活(.12 8×80-100%/75GB + .29 8×100%/75GB)·**476k ckpt✅**·**470k L1 ✅Avg=61.50%**·**470k L2 ✅Avg=20.50%**·L1 autoqueue(PID3110126 alive·sleeping等480k)·L2 autoqueue(PID2611414 alive·sleeping等480k)·报告@21:38刷新✅·next ckpt=478000(ETA~23:30 Dec13·~880步×7.7s≈113min)·**next eval=480k**(ETA~03:45 Dec14·~2880步×7.7s≈6.2h)·ETA~2027-01-02(剩余222880步×7.7s≈19.9天)·**下轮**:监控/等478k ckpt落盘→等480k→L1+L2 eval
 
-> 📦 21:30~21:13 12-13 心跳已归档（iter~477037→476856·step~7.8-8.0s·0NaN·16GPU全活·ckpt 476k·470k L1+L2 ✅COMPLETE·两autoqueue存活等480k）
+> 📦 21:33~21:13 12-13 心跳已归档（iter~477040→476856·step~7.8-8.0s·0NaN·16GPU全活·ckpt 476k·470k L1+L2 ✅COMPLETE·两autoqueue存活等480k）
 
 > 📦 20:56 12-13 心跳已归档（iter~476790·step~7.9s·0NaN·16GPU全活·ckpt 476k·470k L1+L2 ✅COMPLETE·两autoqueue存活等480k·报告@20:53刷新✅）
 
