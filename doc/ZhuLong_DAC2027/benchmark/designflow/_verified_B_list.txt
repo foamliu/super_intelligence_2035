@@ -23,6 +23,7 @@ AplmmxGen025RootCause-001
 AutoDebugTraceOtherSideProduce-001
 AvaMcMomentsExtractProduce-001
 BankLogicCellMapAnalyze-001
+BatchFinesimRunner-001
 BiasOpAnalysis-001
 BiasTrimSubcktFilter-001
 BinCountBusStimGen-001
@@ -34,6 +35,7 @@ ButterflyCurve-001
 CabufPvtDatAudit-001
 CcompBiasInterfaceProduce-001
 CdfPdkDiffCompareProduce-001
+CdlInstReportGen-001
 CdlPvtDeckGen-001
 CdlVerilogFaultInjectProduce-001
 CfgBatchMeasProduce-001
@@ -58,4 +60,3 @@ TocDvblSubmitProduce-001
 TspcPvtCollectProduce-001
 VcoRingPvtComplianceProduce-001
 WtmWriteArrayScope-001
-CdlInstReportGen-001
