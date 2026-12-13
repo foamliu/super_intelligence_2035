@@ -1,8 +1,8 @@
-WAITING: 0 — **🟢 训练健康(iter=474673/700k·16GPU全活·0NaN·loss avg20=1.4922·grad-norm avg20=0.144·step=7.74s·474k ckpt✅·470k L1 ✅Avg=61.50%·470k L2 ✅Avg=20.50%·next ckpt=476k(~19:10)·next eval=480k(~04:00 Dec14)·ETA~2027-01-03**
+WAITING: 0 — **🟢 训练健康(iter=474713/700k·16GPU全活·0NaN·loss avg20=1.5000·grad-norm avg20=0.0886·LR=0.001 stable·474k ckpt✅·470k L1 ✅Avg=61.50%·470k L2 ✅Avg=20.50%·next ckpt=476k(~19:10)·next eval=480k(~04:00 Dec14)·ETA~2027-01-03**
 
 > MiniCPM5-2B 参照 L1 Avg=66.12% / L2 Avg=58.50%（llama.cpp, limit=100）
 
-> 📋 **心跳（16:19·12-13）· ✅ 训练健康·iter=474673/700k(TB step=474673·loss=1.5350·avg20=1.4922·grad-norm avg20=0.1440·LR=0.001 stable·0NaN·16GPU .12 8×94-100%/.29 8×95-100%/75GB)**·pretrain_launcher(.12 PIDs 2011677-83 alive)·**474k ckpt✅**(14:50落盘)·**470k L1 ✅Avg=61.50%**·**470k L2 ✅Avg=20.50%**·L1 autoqueue(PID3110126 alive·sleeping等480k)·L2 autoqueue(PID2611414 alive·sleeping等480k)·**next ckpt=476000**(ETA~19:10·~1327步×7.74s≈2.85h)·**next eval=480k**(ETA~04:00 Dec14)·ETA~2027-01-03·**下轮**:监控/等476k ckpt/等480k→L1+L2 eval
+> 📋 **心跳（16:26·12-13）· ✅ 训练健康·iter=474713/700k(TB step=474713·loss=1.5841·avg20=1.5000·grad-norm avg20=0.0886·LR=0.001 stable·0NaN·16GPU .12 8×79-100%/75GB)**·pretrain_launcher(.12 PIDs 2183975-78 alive)·**474k ckpt✅**(14:50落盘)·**470k L1 ✅Avg=61.50%**·**470k L2 ✅Avg=20.50%**·L1 autoqueue(PID3110126 alive·sleeping等480k)·L2 autoqueue(PID2611414 alive·sleeping等480k)·报告16:26刷新✅·**next ckpt=476000**(ETA~19:10·~1287步×7.7s≈2.75h)·**next eval=480k**(ETA~04:00 Dec14)·ETA~2027-01-03·**下轮**:监控/等476k ckpt/等480k→L1+L2 eval
 
 > 📦 13:08~15:43 12-13 心跳已归档（iter 473183→474408·step~7.8-8.0s·0NaN·ckpt 472k→474k·470k L1+L2 ✅COMPLETE·两autoqueue存活等480k）
 
@@ -72,4 +72,4 @@ WAITING: 0 — **🟢 训练健康(iter=474673/700k·16GPU全活·0NaN·loss avg
 
 **当前数据口径**: TSV=`configs/blend_s2_preblend.tsv`(9src) · cursor=`cursor_offsets_350k_120shard.json` · 9src/120shard/web40/code40/math20
 
-**下一步**: 监控训练健康 / 等476k ckpt落盘(ETA~16:30) / 等480k ckpt落盘(ETA~04:10 Dec14)→L1+L2 eval · 当前15:20
+**下一步**: 监控训练健康 / 等476k ckpt落盘(ETA~19:10) / 等480k ckpt落盘(ETA~04:10 Dec14)→L1+L2 eval · 当前16:26
