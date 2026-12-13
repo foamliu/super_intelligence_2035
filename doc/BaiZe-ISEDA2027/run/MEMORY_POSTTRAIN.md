@@ -5,34 +5,19 @@
 
 WAITING: 0
 
-> 🟡 **wake1610（2026-12-13 07:3x · sandbox .75 PARTIAL recovery (health OK, run_code TIMEOUT) · orphan batch 063911 CLEANED · reeval still blocked · GPU4-5 FREE）**：
-> - **Sandbox .75 partial recovery**: TCP ports 8653/8664/8665/8668/8669 OPEN on tunnel side (was ALL dead in wake1609). Health endpoints respond with `{"status":"ok","ports":[8652,8668],"sandbox_host":"10.129.32.75"}`. BUT `POST /v1/run_code` on ALL ports (8664/8665/8653/8669/8668/8652) = HTTP 504 "Sandbox timeout after 60s" or hangs. SSH to .75 from 36.15 still times out. **Code execution still broken — reeval CANNOT run.** Infra failure (铁律 2).
-> - **Orphan batch 063911 CLEANED UP**: PID 2721946 (run_cli.sh driver, ppid=1, orphaned) was still spawning cline/bun workers despite wake1609 claiming it was killed. Killed PID 2721946 (SIGKILL) + all children. Verified ALL 063911 processes gone.
-> - **All 8 JSONLs confirmed** (158 lines each): llama-3.2-3b/minicpm5-1b/minicpm5-2b/lfm2.5-8b-a1b/lfm2.5-2.6b/gemma-4-e2b/qwen4-35b-a3b/nemotron-3-nano-4b. Reeval script `baize_posttrain_survey2_reeval.sh` ready, will abort at sandbox check (HTTP 504).
-> - **RAG :9003 UP ✅** / MCP :18888 UP ✅ / tunnel :3333 UP ✅ (SSH to 36.15 works)
-> - **Survey2 status**: 8 models JSONLs ready, all summaries have infra=True. Granite=0 .py capability fail (DONE). Codegen phase COMPLETE for all 9 models.
+> 🟡 **wake1611（2026-12-13 08:0x · sandbox .75 ALL PORTS DEAD (HTTP 000) · SSH .75 timeout from 36.15 · tunnel re-established to 36.15 · reeval BLOCKED · GPU4-5 FREE）**：
+> - **Sandbox .75 DOWN**: ALL ports 8664/8665/8653/8669 return HTTP 000 (connection refused/timeout). SSH from 36.15 to 10.129.32.75 port 22 = timeout. Worse than wake1610 (which had 504 with health OK). Infra failure (铁律 2).
+> - **Jump host 36.15 reachable**: `ssh -p 3333 app.e0031982@localhost` works (hostname=hfeg0tedaap02). Old SSH tunnel PID 1649611 killed; new tunnel re-established with `nohup ssh -fN -L 8664:localhost:8652 -L 8665:localhost:8668 -L 8653:localhost:8652 -L 8669:localhost:8668`. But .75 itself unreachable so ports still 000.
+> - **RAG :9003 UP ✅** / MCP :18888 UP ✅ (SSE responds) / tunnel :3333 to 36.15 UP ✅
+> - **Survey2 status**: 8 models JSONLs ready (codegen complete), all summaries infra=True. Granite-4.2-3b=0% capability (DONE). Reeval script `baize_posttrain_survey2_reeval.sh` ready — will abort at sandbox check. BLOCKED on .75.
 > - **Survey1 (17 models) ALL DONE**: GLM-5.2=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > MiniCPM5-1B=0.0%(verify) > Granite=0%(capability) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra).
 > - **GPU**: GPU0-3=root SGLang(Qwen3.8-27B TP4) / GPU4=FREE / GPU5=FREE / GPU6-7=vision
 > - **pretrain**: iter~470k/700k, ETA≈2027-01-04
 > - **loop**: posttrain loop PID 495769 running
 > - **git**: up to date (20d75fa823); working tree has other-line uncommitted changes (MEMORY_DATA/HARNESS/PRETRAIN) — not our files
-> - **Next wake**: 1) Check sandbox .75 `POST /v1/run_code` on ports 8664/8665/8653/8669 (not just TCP open); 2) If run_code works → `bash baize_posttrain_survey2_reeval.sh`; 3) If still 504/timeout → record infra and wait; 4) 主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-04.
+> - **Next wake**: 1) Check sandbox .75 `POST /v1/run_code` on ports 8664/8665/8653/8669; 2) If run_code works → `bash baize_posttrain_survey2_reeval.sh`; 3) If still 000/504/timeout → record infra and wait; 4) 主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-04.
 >
-> 📦 **wake1609（2026-12-13 07:0x · nemotron JSONL COMPLETE · duplicate batch killed · GPU4-5 FREE · sandbox .75 ALL PORTS DEAD）**→ superseded by wake1610: sandbox partial recovery (health OK but run_code still 504), orphan batch 063911 re-killed.
-> 📦 **wake1606（2026-12-13 05:0x · granite parser FIXED · granite codegen RESTARTED · nemotron 89/158 · sandbox STILL BROKEN）**→ superseded by wake1608.
-> 📦 **wake1603（2026-12-12 23:2x · sandbox .75 STILL BROKEN · nothing actionable）**→ superseded by wake1604: same sandbox status, attempted granite/nemotron serve (failed).
-> 📦 **wake1602（2026-12-12 23:0x · sandbox .75 STILL BROKEN · all survey2 DONE infra_fail · GPU4-5 FREE）**→ superseded by wake1603.
-> 📦 **wake1601（2026-12-12 22:30 · #9 codegen DONE 158/158 · sandbox .75 STILL BROKEN · root cause = /proj GONE）**→ superseded by wake1602.
->
-> 📦 **wake1600（2026-12-12 22:06 · .75 health OK but run_code TIMEOUT · #9 108/158 · superseded）**→ #9 codegen done 158/158, root cause=/proj gone.
->
-> 📦 **wake1599（2026-12-12 21:57 · .75 ICMP-OK but ALL TCP CLOSED · #9 103/158 · superseded）**→ .75 部分恢复(health OK, run_code timeout).
-> 📦 **wake1598（2026-12-12 21:45 · .75 COMPLETELY DOWN from 36.15 · #9 100/158 · superseded）**→ 36.15→.75 100% loss.
-> 📦 **wake1597（2026-12-12 21:29 · 用户修隧道后 .75 run_code 仍超时 · #9 codegen 98/158 · superseded）**→ 隧道通但 .75 code exec 挂死。
-> 📦 **wake1593-1596（2026-12-12 20:15-21:15 · .75 partial recovery attempts · superseded）**→ ping BACK but SSH/services down.
-> 📦 **wake1588-1592（2026-12-12 19:14-20:15 · .75 DOWN · #9 31-71/158 · superseded）**→ V1-V4 PASS, survey2 #1-8 all infra_fail.
-> 📦 **wake1583-1585（2026-12-12 18:01-18:42 · #9 vLLM restart+codegen start · superseded）**→ chat_template fix, V4 PASS.
-> 📦 **wake1576-1581（2026-12-12 16:20-17:36 · .75 down + #8 eval · superseded）**→ #8 eval 0.0%(infra), .75 /proj gone.
+> 📦 **wake1576-1610（2026-12-12 16:20–12-13 07:3x · sandbox .75 反复 down/partial · survey2 codegen 完成 · 均已取代）**→ 要点：.75 从 12-12 16:20 起反复 down/partial recovery；9 模型 codegen 全完成（nemotron 158/158 最后一个）；reeval 全部 infra_fail；orphan batch 063911 清理；tunnel/36.15 可达但 .75 SSH timeout。
 
 > 📦 **wake1489-1502（2026-12-11 16:50-21:08 · heartbeat+survey2启动 · 均已被取代）**→ 要点：infra UP, survey1 闭合, survey2 启动, V1-V4 验证通过, git conflict resolved, all 9 weights confirmed.
 
