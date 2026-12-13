@@ -5,18 +5,17 @@
 
 WAITING: 0
 
-> 🟡 **wake1617（2026-12-13 09:1x · sandbox .75 STILL DOWN ~29h · .75 unreachable from 36.15 (ping 100% loss, "Destination Host Unreachable" from .17) · reeval BLOCKED · GPU4-5 FREE）**：
-> - **Sandbox .75 DOWN (~29h, since 12-12 16:20)**: ALL 6 ports (8664/8665/8653/8669/8652/8668) `POST /v1/run_code` = HTTP 000 (timeout). **From .17**: ping 10.252.32.75 = "Destination Host Unreachable"; SSH .75:22 = "No route to host". **From 36.15** (via tunnel SSH -p 3333): ping 10.129.32.75 = 100% packet loss. `.75` host itself is down/network-isolated — needs sysadmin.
-> - **Tunnel .17→36.15 UP ✅** (SSH PID 2832926, started 07:51, ports 8653/8664/8665/8669 listening) / **RAG :9003 UP ✅** / **MCP :18888 UP ✅**
-> - **Survey2 codegen ALL COMPLETE (9 models)**: 8 JSONLs with 158 entries each + granite=0% capability (DONE). All 9 summary JSONs show `eval_status: "blocked"`, `infra_fail: true`. Reeval script ready (`baize_posttrain_survey2_reeval.sh`) — BLOCKED on .75 run_code.
-> - **Survey1 (17 models) ALL DONE**: GLM-5.2=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > MiniCPM5-1B=0.0%(verify) > Granite=0%(capability) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra).
+> 🟡 **wake1618（2026-12-13 10:3x · sandbox .75 STILL DOWN ~42h · reeval BLOCKED · GPU4-5 FREE · no actionable work）**：
+> - **Sandbox .75 DOWN (~42h, since 12-12 16:20)**: `.17` ping .75 = "Destination Host Unreachable"; via 36.15 tunnel SSH → ping 10.129.32.75 = 100% packet loss. Host is down/network-isolated — needs sysadmin. All 8 survey2 JSONLs (158-each) verified present; reeval script `baize_posttrain_survey2_reeval.sh` ready, auto-aborts if sandbox broken.
+> - **Tunnel .17→36.15 UP ✅** (SSH PID 2832926) / **RAG :9003 UP ✅** (health ok) / **MCP :18888 UP ✅** — all infra UP except .75 backend.
+> - **Survey2 status**: 8 models codegen 158/158 (infra_fail=True, sandbox down) + granite-4.2-3b=0%(capability, 0 .py files). All 12-09 order models already done in survey1.
+> - **Survey1 (17 models) ALL DONE**: GLM-5.2=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > MiniCPM5-1B=0.0%(verify) > Granite=0%(infra,parser) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra).
 > - **GPU**: GPU0-3=root SGLang(Qwen3.8-27B TP4 ~44GB/卡) / GPU4=FREE / GPU5=FREE / GPU6=0MiB / GPU7=vision(12.6GB,35%)
 > - **pretrain**: iter~470k/700k, ETA≈2027-01-04
 > - **loop**: posttrain loop PID 495769 running (since Dec 11)
-> - **git**: fetched to a51093206a (vision heartbeat). No posttrain changes in origin/main. Working tree has other-line uncommitted changes — not touched.
 > - **Next wake**: 1) Check if .75 `run_code` recovered (POST http://127.0.0.1:8664/v1/run_code with `{"code":"print(1+1)","lang":"python"}`); 2) If works → `bash baize_posttrain_survey2_reeval.sh` (8 models); 3) If still down → record infra and wait; 4) 主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-04.
 >
-> 📦 **wake1576-1616（2026-12-12 16:20–12-13 19:0x · sandbox .75 反复 down/partial · survey2 codegen 完成 · 均已取代）**→ 要点：.75 从 12-12 16:20 起反复 down/partial recovery；9 模型 codegen 全完成；reeval 全部 infra_fail；tunnel/36.15 可达但 .75 SSH timeout。wake1616 确认 .75 从 36.15 ping 也 100% loss。wake1617 确认 .17 ping .75 = "Destination Host Unreachable"，从 36.15 ping 10.129.32.75 仍 100% loss。
+> 📦 **wake1576-1617（2026-12-12 16:20–12-13 10:0x · sandbox .75 反复 down/partial · survey2 codegen 完成 · 均已取代）**→ 要点：.75 从 12-12 16:20 起反复 down/partial recovery；9 模型 codegen 全完成；reeval 全部 infra_fail；tunnel/36.15 可达但 .75 SSH timeout。wake1617 确认 .17 ping .75 = "Destination Host Unreachable"，从 36.15 ping 10.129.32.75 仍 100% loss。
 
 > 📦 **wake1489-1502（2026-12-11 16:50-21:08 · heartbeat+survey2启动 · 均已被取代）**→ 要点：infra UP, survey1 闭合, survey2 启动, V1-V4 验证通过, git conflict resolved, all 9 weights confirmed.
 
@@ -92,9 +91,9 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake1617。**🟡 survey2 codegen ALL COMPLETE (8 JSONLs 158-each + granite 0% capability) · sandbox .75 STILL DOWN (~29h, .75 "Destination Host Unreachable" from .17 + 100% packet loss from 36.15) · reeval BLOCKED · GPU4-5 FREE**。**完整 survey1 结果**：GLM-5.2(cloud)=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(capability) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain step≈470k/700k ETA≈2027-01-04。
+- PHASE: posttrain-wake1618。**🟡 survey2 codegen ALL COMPLETE (8 JSONLs 158-each + granite 0% capability) · sandbox .75 STILL DOWN (~42h, .75 "Destination Host Unreachable" from .17 + 100% packet loss from 36.15) · reeval BLOCKED · GPU4-5 FREE**。**完整 survey1 结果**：GLM-5.2(cloud)=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(capability) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain step≈470k/700k ETA≈2027-01-04。
   - 已完成: P0-P3预备✅;R1-R211✅;A0 5-run✅;A1 5-run✅;**survey1 17模型全部闭合✅**;GLM-5.2 4-run✅(73.42%);**HTML 报告 17 模型最终版✅**;**survey2 #1-9 ALL codegen COMPLETE✅** (8 JSONLs 158-each + granite 0 .py capability fail); all 4 model downloads complete; 12-09 order 7 models ALL DONE (survey1).
-  - **阻塞**: sandbox .75 code execution broken (~29h, since 12-12 16:20). .75 host unreachable: from .17 ping = "Destination Host Unreachable", from 36.15 ping 10.129.32.75 = 100% packet loss, SSH = "No route to host". All 6 ports run_code timeout. Tunnel .17→36.15 UP (SSH PID 2832926) but backend .75 dead. Need sysadmin to restore .75. Reeval script ready (`baize_posttrain_survey2_reeval.sh`, 8 JSONLs hardcoded, auto-aborts if sandbox broken). When sandbox `run_code` recovers → `bash baize_posttrain_survey2_reeval.sh`.
+  - **阻塞**: sandbox .75 code execution broken (~42h, since 12-12 16:20). .75 host unreachable: from .17 ping = "Destination Host Unreachable", from 36.15 ping 10.129.32.75 = 100% packet loss, SSH = "No route to host". All 6 ports run_code timeout. Tunnel .17→36.15 UP (SSH PID 2832926) but backend .75 dead. Need sysadmin to restore .75. Reeval script ready (`baize_posttrain_survey2_reeval.sh`, 8 JSONLs hardcoded, auto-aborts if sandbox broken). When sandbox `run_code` recovers → `bash baize_posttrain_survey2_reeval.sh`.
   - 下一步: **1) Check if .75 `run_code` recovered (POST to http://127.0.0.1:8664/v1/run_code); 2) If works → `bash baize_posttrain_survey2_reeval.sh` (8 models); 3) If still down → record infra and wait; 4) 主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-04**。
   - GPU 现状: GPU0-3=root SGLang(Qwen3.8-27B TP4 ~44GB/卡) / GPU4=FREE / GPU5=FREE / GPU6=0MiB / GPU7=vision(12.6GB,34%)。
 - 阻塞: R0=诚实负结果(proxy reward 无方向信号);R2 5-run mean≈0.475% decisively负;RL 基座=MiniCPM5-2B/SFT step105。verl 0.4.0 GRPO 结论性 BLOCKED(自写单进程 GRPO loop 替代)。**正式 SFT/RL 阻塞于 pretrain ckpt ETA≈2027-01-03**。
