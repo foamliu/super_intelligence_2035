@@ -93,3 +93,4 @@ TspcPvtCollectProduce-001
 VcoRingPvtComplianceProduce-001
 WtmWriteArrayScope-001
 CharRemovalAbort-001
+CircuitIdentPromptGuide-001
