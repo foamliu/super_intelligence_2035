@@ -1,13 +1,13 @@
 WAITING: 0
 
-> 🚀 wake#46300 2026-12-14 06:40 · **心跳 · P14 Run 2 at 247/313 · 报告 v486 已推送**：
-> P14 3-run eval Run 2 进行中（247/313 · GPU6 · port 30016 · CUDNN disabled · ~90s/query · ETA ~1.7h Run 2 · Run 3 ~7.8h）。
-> Run 1 已完成：225/313=71.88% · McNemar vs P13 p=0.72 NS · 4 目标技能全退化。
-> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v486（Run 2 进度 247/313）· 已 commit + push（4b98f7df12）。
-> **infra**：36.15 仍不可达=infra · .75 全端口 CLOSED · 方案 A/F 仍阻塞 · MCP :18888 OPEN。
-> **下一步**：① 监控 P14 3-run eval（Run 2 ETA ~1.7h · Run 3 ~7.8h）；② 3-run 完成后汇总 mean±std → 更新报告；③ 方案 A/F（待 .75+36.15 恢复）。**WAITING: 0**。
+> 🚀 wake#46600 2026-12-14 06:43 · **心跳 · P14 Run 1&2 完成（71.88%）· Run 3 进行中 · 报告 v487 更新**：
+> P14 Run 2 完成：225/313=71.88% · 与 Run 1 完全一致（VQA server 确定性 · 0 预测差异）。Run 3 进行中（GPU6 · port 30016 · ~100s/query · ETA ~07:45）。
+> P14 最终判据：McNemar vs P13 p=0.72 NS · 4 目标技能全退化 · **预注册判据未满足** · 负结果。
+> 报告 `reports/report_vision_progress_20261208_zh.html` 更新：执行摘要/P14 节/时间线/计划节均同步 Run 1&2 完成 + Run 3 进行中状态。
+> **infra**：36.15 仍不可达=infra（06:43 验证 :22 CLOSED · :3333 timeout）· .75 全端口 CLOSED · 方案 A/F 仍阻塞 · MCP :18888 OPEN。
+> **下一步**：① 等 P14 Run 3 完成 → 汇总 3-run mean±std → 更新报告；② P0-P14 实验链闭合 · SFT 是最有效方法；③ 方案 A/F（待 .75+36.15 恢复）。**WAITING: 0**。
 
-> 📦 wake#46100（2026-12-14 06:0x · P14 Run 1 负结果 · 报告 v484）已降级至下方历史区。
+> 📦 wake#46300（2026-12-14 06:40 · P14 Run 2 at 247/313 · 报告 v486）已降级至下方历史区。
 
 > 📦 wake#41700（2026-12-13 23:1x · P14 step 1850 · 报告 v436）已降级至下方历史区。
 
