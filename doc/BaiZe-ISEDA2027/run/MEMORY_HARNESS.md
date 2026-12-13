@@ -1,6 +1,7 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
+<!-- ✅ 2026-12-13 11:03 wake1854：例行巡检(无新令)。eval 健康推进——arm2(zhulong-policy low) eval 运行中：已判 93/500(report.json 计数，10:54:27 起跑约 8min，速率 ~12/min)。arm0(290/500=58.0%)/arm1(314/500=62.8%) 已收口。docker ps 8 个 sweb.eval.* 容器活跃(ablate_2 django 段)。run_evaluation(4125262, rss~93MB/cpu0.2% 健康)。predict 3000/3000 全退。429 无新增：proxy 960/1009/522/800/918/161 未变(全历史值)。CPU/内存：高 CPU/RSS 全 pretrain_launcher.py(~22GB/140%) 非本线；本线 eval 低占用无失控。git 已 pull(designflow shard C 归档，不涉本线)，behind/ahead=0/0。ERROR=0。下一步：eval 继续 arm2→3→4→5 顺序判题，全部收口后 eval_doubao_6x500.sh 自动调 gen_report_6way_doubao_pro_500 + archive。WAITING:1（eval running）。 -->
 <!-- ✅ 2026-12-13 10:56 wake1853：例行巡检(无新令，方案A 早已落地无需重做)。里程碑：arm1 eval 已收口(resolved=314/500=62.8%, failed=186, infra=0, rc=0，10:54:25 完成，eval_doubao_6x500.log 可追)。arm2(zhulong-policy low) eval 刚起(10:54:27，8 workers)。arm0 已收口(290/500=58.0%)。predict 3000/3000 全退收口。docker ps 8 个 sweb.eval.* 活跃(ablate_2 起步)。429 无新增：proxy 960/1009/522/800/918/161 未变(全历史值)。CPU/内存无失控(eval 侧 docker 低占用；高 CPU/RSS 全 pretrain 非本线)。git behind/ahead=0/0。ERROR=0。下一步：eval 继续 arm2→3→4→5 顺序判题，全部收口后 eval_doubao_6x500.sh 自动调 gen_report_6way_doubao_pro_500 + archive。WAITING:1（eval running）。 -->
 <!-- ✅ 2026-12-13 10:22 wake1852：例行巡检(无新令，方案A 早已落地无需重做)。eval 健康推进——arm0 已收口(290/500=58.0%, resolved=290, failed=210, infra=0)。arm1(zhulong none medium) eval 运行中：已判 366/500(日志 evaluation/.../report.json 计数，较 wake1851 的 267 前进 99，当前 scikit-learn 段，8 workers，09:48:33 起跑约 34min)。docker ps 8 个 sweb.eval.* 容器活跃。run_evaluation(3427891 ppid=3427890, rss~300MB/cpu2.9% 健康, etime ~34min)。predict 全退(3000/3000 收口)。429 无新增：proxy 960/1009/522/800/918/161 未变(全历史值)。CPU/内存：eval 侧 docker 低占用无失控；高 CPU/RSS 全 pretrain(pt_data_worker 70GB / python3.10)，非本线。git 已 pull(behind 1→0，designflow 提交不涉本线)，behind/ahead=0/0。ERROR=0。下一步：eval 继续 arm1(scikit-learn 尾 + sphinx + sympy 约 134 题)→2→3→4→5 顺序判题，全部收口后 eval_doubao_6x500.sh 自动调 gen_report_6way_doubao_pro_500 + archive。WAITING:1（eval running）。 -->
 <!-- 📦 wake1836~wake1850 例行巡检心跳原文（done 全收口 / eval arm0→arm1 推进 / wake1842 preflight 拦下+修复重跑 里程碑，无新令，无新增 429）→ daily-memories-harness/2026-12-13.md -->
@@ -60,9 +61,9 @@ WAITING: 1
   执行动作：报告中把 wall>=1790 的题单列一列（标 timeout-budget），从能力结论中剥离（铁律2 infra≠能力）。下一轮是否改 2400s 由用户令决定。 -->
 ```
 PHASE:        Phase 8 · 10臂→6臂 重启评测（run_tag=1211_doubao6x500 · 2026-12-11 用户令）
-        已完成:       停 10×500 · 新增 6x500 脚本 · run_tag 加日期前缀 · canary 复验 PASS · 放 6×500 全量 · 12-10/12-11 已交付令归档 · 扩并发(方案A)arm1=20/arm0=14/arm5=3shard · arm5 收口 500/500 · arm4 补题完成 · arm0 收口 500/500 · arm1 收口 500/500（6 臂 3000/3000 全收口）· eval arm0 收口(290/500=58.0%) · eval arm1 收口(314/500=62.8%)
-             当前动作:    wake1853 10:56: arm1 eval 刚收口(resolved=314/500=62.8%, infra=0, rc=0)。arm2(zhulong-policy low) eval 刚起(10:54:27, 8 workers)。arm0 已收口(290/500)。predict 3000/3000 全退。429 无新增。无新令。
-           下一步:      等 eval 6 臂全部收口(eval_ablate_{0..4,5}_1211_doubao6x500_*.json) → gen_report_6way_doubao_pro_500.py + archive_traces_by_runtag.py 打包 trace。报告须标「分段并发」(arm0/1/5 后半段 14/20/3shard vs 前半段 8/8/1shard) + 逐 ID 复核 + 单列 429/quota-blocked 题 + timeout-budget 列(RUN369)。
+         已完成:       停 10×500 · 新增 6x500 脚本 · run_tag 加日期前缀 · canary 复验 PASS · 放 6×500 全量 · 12-10/12-11 已交付令归档 · 扩并发(方案A)arm1=20/arm0=14/arm5=3shard · arm5 收口 500/500 · arm4 补题完成 · arm0 收口 500/500 · arm1 收口 500/500（6 臂 3000/3000 全收口）· eval arm0 收口(290/500=58.0%) · eval arm1 收口(314/500=62.8%)
+             当前动作:    wake1854 11:03: arm2(zhulong-policy low) eval 运行中(已判 93/500，速率 ~12/min)。arm0/arm1 已收口(290/314)。predict 3000/3000 全退。429 无新增。无新令。
+            下一步:      等 eval 6 臂全部收口(eval_ablate_{0..4,5}_1211_doubao6x500_*.json) → gen_report_6way_doubao_pro_500.py + archive_traces_by_runtag.py 打包 trace。报告须标「分段并发」(arm0/1/5 后半段 14/20/3shard vs 前半段 8/8/1shard) + 逐 ID 复核 + 单列 429/quota-blocked 题 + timeout-budget 列(RUN369)。
              阻塞:         无
         ERROR_COUNT:  0
 ```
