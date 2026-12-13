@@ -5,12 +5,18 @@
 
 WAITING: 0
 
-> 🔴 **wake1702（2026-12-14 03:4x · nemotron serve restart · NFS stalls · sandbox still down · exit）**：
-> - **wake1701 summary**: NEMOTRON-3-NANO-4B codegen=FRAUD (all 8 workers had model=glm-5.2 cloud, not local Nemotron). 7 other models V2/V4 audit ALL CLEAN ✅. Codegen quality: llama-3.2-3b=0/158(infra) / minicpm5-1b=6/158 / minicpm5-2b=122/158 / lfm2.5-8b-a1b=57/158 / lfm2.5-2.6b=85/158 / gemma-4-e2b=25/158 / qwen4-35b-a3b=104/158.
-> - **Nemotron serve**: wake1701 PID 3470418→3558825 both stuck in NFS RPC stall (`rpc_wait_bit_killable`, rchar frozen). Killed both. New serve PID=3567538 (GPU4, port 8097, `--tool-call-parser qwen3_coder`), log=/tmp/vllm_nemotron_serve5.log. NFS having intermittent 5-30s stalls but recovering; vLLM still in Python import phase after 4+ min (rchar~72MB, RSS~650MB, GPU4=0MiB, log=3 lines torch deprecation warnings at 03:47). **Process IS progressing but very slowly**.
-> - **Sandbox**: 10.129.32.75 still down (>48h). Tunnel localhost:3333→36.15 UP (returns hfeg0tedaap02). From 36.15: port 8652 timeout. **Infra failure (铁律2)**. Reeval blocked.
-> - **Git**: stale `.git/rebase-apply` cleaned; `git fetch` OK; origin/main=55e26f540b. No new ops inbox (RUN_ID 366 already executed).
-> - **Next wake**: 1) `curl localhost:8097/v1/models` → if UP: V1-V5 verify → codegen 158 tasks (redo nemotron with proper providers.json) → 2) if still loading: wait (NFS stalls are transient) → 3) Check sandbox :8664 → if UP: run `baize_posttrain_survey2_reeval.sh` for 7 clean models (skip nemotron fraud).
+> 🔴 **wake1703（2026-12-14 04:4x · nemotron codegen redo IN PROGRESS · V1-V4 ALL PASS · sandbox still down · exit）**：
+> - **Nemotron serve**: PID 3599279 on GPU4:8097, UP and serving `nemotron-3-nano-4b` (vLLM, `--tool-call-parser qwen3_coder --trust-remote-code`, 39GB VRAM). `curl localhost:8097/v1/models` returns correct model.
+> - **Nemotron codegen redo**: batch `2026_1214_041130` started 04:14, 8 workers, 42/158 sessions done, 22 .py files generated. Started by `baize_posttrain_survey2_single.sh`. ETA ~07:00.
+> - **V1-V4 verification ALL PASS** ✅:
+>   - V1: `curl :8097/v1/models` → `nemotron-3-nano-4b` ✅
+>   - V2: providers.json → `localhost:8097/v1`, model=`nemotron-3-nano-4b`, NOT cloud ✅
+>   - V3: GPU4=39GB (consistent with 4B BF16 model) ✅
+>   - V4: 10/10 session JSONs confirm `model=nemotron-3-nano-4b`, provider=`openai-compatible` ✅ (NO glm-5.2 fraud)
+>   - V5: pending codegen completion + reeval
+> - **Sandbox**: 10.129.32.75 still down (>48h, 100% packet loss from 36.15). Tunnel localhost:3333→36.15 UP. **Infra failure (铁律2)**. Reeval blocked.
+> - **Git**: MEMORY_DATA.md conflict resolved (data line's autostash mess); git status clean.
+> - **Next wake**: 1) Check if nemotron codegen done (158 tasks) → if done: save JSONL + update summary; 2) Check sandbox :8664 → if UP: run `baize_posttrain_survey2_reeval.sh` for all 8 models; 3) If sandbox still down: no actionable, exit.
 
 > 📦 **wake1700/1691-1699（2026-12-13 23:1x~12-14 01:0x · sandbox .75 down · no actionable · exit）**→ superseded by wake1702. 要点：sandbox 10.129.32.75 从 12-12 16:20 起持续不可用（>48h）；actual sandbox host=10.129.32.75（NOT 10.251.36.75）；tunnel PID 3247842 forwards localhost:8664→.75:8652 等 via 36.15 jump(port 3333→hfeg0tedaap02)；survey2 ALL 9 codegen COMPLETE, ALL reeval infra_fail; reeval script `baize_posttrain_survey2_reeval.sh` ready but blocked.
 
@@ -86,11 +92,11 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake1702。**🟡 sandbox 10.129.32.75 still down (>48h) · 🔴 nemotron codegen FRAUD detected · nemotron vLLM serve PID=3567538 loading slowly (NFS stalls)**。**完整 survey1 结果**：GLM-5.2(cloud)=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(capability) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain iter≈478k/700k ETA≈2027-01-03。
-  - 已完成: P0-P3预备✅;R1-R211✅;A0 5-run✅;A1 5-run✅;**survey1 17模型全部闭合✅**;GLM-5.2 4-run✅(73.42%);**HTML 报告 17 模型最终版✅**;**survey2 codegen: 7 CLEAN + 1 FRAUD(nemotron) + 1 capability(granite=0.py)**; V2/V4 audit done for all 8 models; reeval script ready.
-  - **阻塞**: sandbox 10.129.32.75 fully down from 36.15 (port 8652 timeout, >48h). Tunnel localhost:3333→36.15 UP but can't reach .75. **Infra failure (铁律2)**. Reeval blocked. Nemotron serve PID=3567538 loading slowly from NFS (intermittent stalls, still in import phase).
-  - 下一步: **1) Check nemotron serve `curl localhost:8097/v1/models` → if UP: V1-V5 verify → redo codegen with proper providers.json; 2) Check sandbox :8664 → if UP: run `baize_posttrain_survey2_reeval.sh` for 7 clean models (skip nemotron fraud); 3) 主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-03**。
-  - GPU 現状: GPU0-3=root SGLang(Qwen3.8-27B TP4 ~44GB/卡) / GPU4=vLLM Nemotron loading(PID 3567538,0MiB still importing) / GPU5=FREE(4MiB) / GPU6=20GB(vision) / GPU7=FREE。
+- PHASE: posttrain-wake1703。**🟡 sandbox 10.129.32.75 still down (>48h) · 🟢 nemotron codegen redo IN PROGRESS (batch 2026_1214_041130, V1-V4 ALL PASS, 42/158 done, ETA~07:00)**。**完整 survey1 结果**：GLM-5.2(cloud)=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(capability) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain iter≈480k/700k ETA≈2027-01-03。
+  - 已完成: P0-P3预备✅;R1-R211✅;A0 5-run✅;A1 5-run✅;**survey1 17模型全部闭合✅**;GLM-5.2 4-run✅(73.42%);**HTML 报告 17 模型最终版✅**;**survey2 codegen: 7 CLEAN + 1 FRAUD(nemotron,redo in progress) + 1 capability(granite=0.py)**; V2/V4 audit done for all 8 models; reeval script ready.
+  - **阻塞**: sandbox 10.129.32.75 fully down (>48h, 100% packet loss from 36.15). **Infra failure (铁律2)**. Reeval blocked. Nemotron codegen redo running (will complete without sandbox, but reeval needs sandbox).
+  - 下一步: **1) Wait for nemotron codegen to complete (~07:00) → save JSONL + update summary; 2) Check sandbox :8664 → if UP: run `baize_posttrain_survey2_reeval.sh` for all 8 models; 3) 主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-03**。
+  - GPU 現状: GPU0-3=root SGLang(Qwen3.8-27B TP4 ~44GB/卡) / GPU4=vLLM Nemotron PID 3599279 (39GB, serving :8097) / GPU5=FREE(4MiB) / GPU6=5GB(vision) / GPU7=FREE。
 - 阻塞: R0=诚实负结果(proxy reward 无方向信号);R2 5-run mean≈0.475% decisively负;RL 基座=MiniCPM5-2B/SFT step105。verl 0.4.0 GRPO 结论性 BLOCKED(自写单进程 GRPO loop 替代)。**正式 SFT/RL 阻塞于 pretrain ckpt ETA≈2027-01-03**。
 - 未完成指令: **wake1440 用户令**（survey 复测+infra 清零+补充5模型）**全部闭合✅**。A=GLM-5.2 rerun4✅73.42%; B=17模型 trace 审查+infra 清零（3个0%模型=parser不兼容/服务器崩溃，无法清零，如实标注infra）; C=补充5模型全部完成（Qwen3.5-2B✅3.80%/MiniCPM5-2B✅39.87%/MiniCPM5-1B✅72.15%/MiniCPM5-15B-A2.5B SKIP(MoE)/Ministral-3-8B✅39.24%）+Llama-3.2-3B✅0%(infra)+Phi-4-mini✅0%(infra)+Granite✅0%(infra)。**1209 用户令 7 模型全部完成**。
 - git 铁律(condensed):⚠ NFS stale-ref:`git fetch`后**绝不用符号 ref `origin/main` read-tree**,改用**显式 hash**(`git rev-parse FETCH_HEAD`),read-tree 带 `--reset <hash>`+verify `diff --cached <hash>` 为空;⚠ 工作树在 NFS 巨大,`pull --rebase`/`reset --mixed` hang D-state⇒**纯对象库提交法**:temp-index(`GIT_INDEX_FILE=/tmp/idx git read-tree --reset <显式hash>`→`hash-object -w`+`update-index --add --cacheinfo` 仅本线文件→`write-tree`→`commit-tree -p <显式hash>`→`update-ref`→`git push`)+verify diff 只含本线文件否则 abort;⚠ push 前重 fetch+用最新 origin 重建 tree(wake687 force-push 教训)。提交前缀 posttrain;不用 -A,用 `git add -- <本线路径>`。
@@ -105,8 +111,8 @@ WAITING: 0
 | GPU | 端口 | served-model-name | 用途 | VRAM | 状态 |
 |:--:|:--:|:--|:--|:--:|:--|
 | 0-3 | 8099 | qwen3.8-27b | root SGLang Qwen3.8-27B TP4 | ~44GB/卡 | ✅ root 占用 |
-| 4 | — | — | 空闲 (qwen4-35b-a3b vLLM cleaned up) | 0 | ✅ 空闲 |
-| 5 | — | — | 空闲 | 0 | ✅ 空闲 |
+| 4 | 8097 | nemotron-3-nano-4b | vLLM Nemotron (survey2 redo) | 39067 | ✅ serving |
+| 5 | — | — | 空闲 | 4 | ✅ 空闲 |
 | 6 | — | — | 空闲 (0MiB) | 0 | ✅ 空闲 |
 | 7 | — | — | vision (12593MB, 35% util) | 12593 | 🚫 不碰 |
 
