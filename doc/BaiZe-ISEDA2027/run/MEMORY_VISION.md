@@ -1,8 +1,8 @@
 WAITING: 0
 
-> 🚀 wake#34200 2026-12-13 10:55 · **P13 step 1350/3006 · 报告 v359**：
-> P13 Balanced SFT 训练中（PID **2835723** · GPU7 · step ~1350/3006 · avg10=0.0041 · ~7.27s/step · ETA ~14:10）· `stage3_p13_balanced.py --stage all`（训练→eval 3-run→McNemar vs P7/P0 全自动）。
-> 报告 `reports/report_vision_progress_20261208_zh.html` v359 更新：P13 step 1350 · infra 10:55 验证 .75+36.15 仍 CLOSED · MCP :18888 OPEN。
+> 🚀 wake#34400 2026-12-13 11:05 · **P13 step 1400/3006 · 报告 v360**：
+> P13 Balanced SFT 训练中（PID **2835723** · GPU7 · step ~1400/3006 · avg10=0.0424 · ~7.26s/step · ETA ~14:10）· `stage3_p13_balanced.py --stage all`（训练→eval 3-run→McNemar vs P7/P0 全自动）。
+> 报告 `reports/report_vision_progress_20261208_zh.html` v360 更新：P13 step 1400 · infra 11:05 验证 .75+36.15 仍 CLOSED · MCP :18888 OPEN。
 > **下一步**：P13 训练完成（~14:10）→ 自动 eval 3-run + McNemar → 更新报告 + 论文 · 方案 A/F（待 .75 恢复）。**WAITING: 0**。
 
 > 📦 wake#33800（2026-12-13 10:39 · P13 step 1250 · 报告 v357）已降级至下方历史区。
@@ -166,10 +166,10 @@ WAITING: 0
 | PHASE | P0-P12 全闭合 ✅ · V2 3-run 完成 ✅ · P13 Balanced SFT 训练中 · wake#34200 |
 | WAITING | 0 |
 | 已完成 | P0-P12 全闭合✅ · 论文 P0-P12 回填+clean compile✅ · V2 3-run 完成（BL 20.34%±0.18% / P7 67.41%±0% / p≈0***）✅ · P12 DPO 80.0%±0% vs P7 NS vs P8 p=0.001 ***✅ · P11 77.5% vs P10 p=1.0✅ · P10 77.5% vs P0 p=0.0004✅ · P9 80.0% NS✅ · P8 GRPO 70.83% vs P7 p=0.0026✅ · P7 82.5% 新高✅ · P6 76.67%✅ · WaveView p=0.008✅ · 方法论报告✅ · 评测集 120→313 题 18 技能✅ |
-| 当前动作 | P13 Balanced SFT 训练中（PID 2835723 · GPU7 · step ~1350/3006 · ETA ~14:10 · 训练→eval→McNemar 全自动） |
+| 当前动作 | P13 Balanced SFT 训练中（PID 2835723 · GPU7 · step ~1400/3006 · ETA ~14:10 · 训练→eval→McNemar 全自动） |
 | 下一步 | P13 eval 完成 → 更新报告 + 论文 · 方案 A/F（待 .75 恢复）· 硬骨头技能攻关 |
 | 阻塞 | .75+36.15 不可达=infra（2026-12-13 10:55 验证 CLOSED） |
-| 更新 | **2026-12-13 (wake#34200)**：P13 step 1350 · 报告 v359 · infra .75+36.15 CLOSED · MCP :18888 OPEN。 |
+| 更新 | **2026-12-13 (wake#34400)**：P13 step 1400 · 报告 v360 · infra .75+36.15 CLOSED · MCP :18888 OPEN。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
