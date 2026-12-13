@@ -1,6 +1,7 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
+<!-- ✅ 2026-12-14 07:44 wake2010：例行巡检(无新令，续 wake2009)。✅ 6 predict driver 全活(ppid=1，etime~35min)+6 gw_proxy 全 UP(9100-9105)。✅ bun cline 36 进程全 -m deepseek-v4-pro-cloud(0 回退)。✅ done(progress file)arm0-4=174/142/180/182/166(patch=102/83/107/102/69)，arm5=3 real/17 inst(现 [3/483] astropy-7671)；~5min 净增 arm0-4≈+1。⚠️ 429(RPM 限流)arm0-5=687/796/649/676/740/119，gw_proxy retry 自愈，adaptive 已 8→4 收敛。⚠️ arm5 qiming 仍卡 astropy 大 token 配额 429(当前请求额度已用完，tok_in 740k/题)，记 infra(铁律2)。✅ config hash model=deepseek-v4-pro-cloud run_tag=1213_deepseek6x500 ✓。✅ inbox 无本线新令(RUN366=posttrain/.17)。下一步：监控收口(arm5 最慢)→eval_deepseek_6x500.sh(剥离 429 伪 patch)→gen_report(含模型身份核验节)→trace 归档。BLOCKED=无。ERROR=0。WAITING=1(predict running)。 -->
 <!-- ✅ 2026-12-14 07:38 wake2009：例行巡检(无新令，6 臂健康运行)。✅ 6 predict driver 全活(ppid=1，etime~30min)+6 gw_proxy 全 UP(9100-9105)。✅ bun cline 36 进程全 -m deepseek-v4-pro-cloud(0 回退 doubao/glm)。✅ 预测计数(main dir)arm0-4=173/141/179/181/165(real>800B=102/84/105/102/66)，arm5=20 total/3 real；10min 净增 arm0-4≈+3/+7/+5/+7/+6。⚠️ arm5 qiming 仍卡 astropy token 配额 429(现 astropy-7606)，记 infra(铁律2)。⚠️ 429(RPM 限流自 07:07 restart)arm0-5=580/675/553/586/615/104，gw_proxy retry 自愈。✅ config hash model=deepseek-v4-pro-cloud run_tag=1213_deepseek6x500 ✓。✅ inbox 无本线新令(RUN366=posttrain/.17)。✅ git behind/ahead=0/0，无 runaway(0 进程>200%cpu/0 RSS>30GB)。下一步：监控收口(arm5 最慢)→eval_deepseek_6x500.sh(剥离 429 伪 patch)→gen_report(含模型身份核验节)→trace 归档。BLOCKED=无(arm5 astropy 429 记 infra)。ERROR=0。WAITING=1(predict running)。 -->
 <!-- 📦 wake2008 例行巡检心跳原文 → daily-memories-harness/2026-12-14.md -->
 <!-- 📦 wake2007 例行巡检心跳原文 → daily-memories-harness/2026-12-14.md -->
@@ -104,7 +105,7 @@ WAITING: 1
 ```
 PHASE:        Phase 9 · 换模型复跑 SWE-bench Verified 6×500（run_tag=1213_deepseek6x500 · deepseek-v4-pro-cloud · 2026-12-13 用户令）
              已完成:       1211_doubao6x500 保全核验 PRESERVED(修 verify 脚本 qiming 计数 bug) · providers.json 加 deepseek provider(同 key 同网关) · canary 6 臂各 1 题全过(身份核验全 deepseek-v4-pro-cloud) · policy audit arm2 deny=1/arm3 deny=4/arm4=0 · preflight ALL PASS · config hash manifest(model=deepseek-v4-pro-cloud) · 全量 6×500 起跑(16:35 arm0-4 workers=8 + arm5 qiming) · gen_report 新增「模型身份核验」节 · quota 枯竭(19:36)后 209 空答隔离 · helper 自动重启 6 臂 resume(21:03:35) · quota 二次枯竭(00:17)后 ep2 隔离 106 空答/gitlink stub · restart helper(00:45) · quota 重置(≈02:03)后 helper attempt9 02:06:08 LAUNCH OK → 6 臂 checkpoint resume(arm0-4 loaded 131/100/110/117/112)
-                     当前动作:   wake2006 07:13 例行巡检：6 driver + 6 gw_proxy 全活，done arm0-5=165/132/172/172/158/17(real)，38 bun 全 deepseek-v4-pro-cloud 无回退，429 自愈(RPM 限流非 quota 耗尽)。
+                     当前动作:   wake2010 07:44 例行巡检：6 driver + 6 gw_proxy 全活，done arm0-4=174/142/180/182/166(patch 102/83/107/102/69)+arm5 3 real(卡 astropy 大 token)，36 bun 全 deepseek-v4-pro-cloud 无回退，429 RPM 限流自愈(adaptive 8→4)。
                          下一步:     监控 6 臂收口(arm5 最慢，卡 astropy 大 token) → eval_deepseek_6x500.sh(剥离 429 伪 patch) → gen_report(含模型身份核验节) → trace 归档。
                         阻塞:         无。历史 quota 已于 07:07 重置；arm5 qiming astropy 逐题 token 配额 429 记 infra 非能力。
            ERROR_COUNT:  0
