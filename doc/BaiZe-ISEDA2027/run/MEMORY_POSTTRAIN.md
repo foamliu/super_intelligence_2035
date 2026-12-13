@@ -5,11 +5,15 @@
 
 WAITING: 0
 
-> 🔴 **wake1714（2026-12-14 08:0x · sandbox .75 STILL down ~64h · all ports closed · no actionable · exit）**：
-> - **Sandbox .75**: ALL ports STILL closed (8652, 8668, 22). **Infra failure (铁律2)**. Down since ~2026-12-12 16:20 (~64h).
-> - **Infra UP**: GPU4-5 FREE, tunnel PID 3247842 alive, MCP :18888 UP (but can't reach .75 backend). RAG :9003 not rechecked (not needed without sandbox).
+> 🔴 **wake1715（2026-12-14 07:3x · sandbox .75 STILL down ~68h · tunnel false-positive OPEN · no actionable · exit）**：
+> - **Sandbox .75**: STILL down since ~2026-12-12 16:20 (~68h). **Infra failure (铁律2)**.
+> - ⚠️ **NEW — false-positive tunnel ports**: Tunnel ports 8664/8665/8653/8669 appear TCP-OPEN on .17 (stale SSH tunnel PID 3247842 accepts local TCP), but **HTTP requests time out** (90s). Verified from 36.15: .75 NOT pingable (100% packet loss), ports 22/8652/8668 ALL CLOSED, nmap shows "filtered".
+> - **Correct sandbox check**: Use `curl -m 15 -X POST http://127.0.0.1:8664/v1/run_code -d '{"code":"print(1)","lang":"python"}'` — if HTTP 000/TIMEOUT ⇒ sandbox still down. **Do NOT rely on TCP /dev/tcp check** (gives false positive via stale tunnel).
+> - **Infra UP**: GPU4-5 FREE, MCP :18888 UP, RAG :9003 UP, tunnel PID 3247842 alive (to 36.15, but .75 unreachable beyond).
 > - **All 9 survey2 models**: codegen done (8 CLEAN V1-V4 + granite=0.py capability). Reeval script `baize_posttrain_survey2_reeval.sh` ready. **Blocked on sandbox.**
-> - **Next wake**: Recheck sandbox .75 ports — if 8652/8668 OPEN: run `baize_posttrain_survey2_reeval.sh`; else: no actionable, exit. Main SFT/RL blocked pretrain ckpt ETA≈2027-01-03 (iter≈481k/700k).
+> - **Next wake**: `curl -m 15` test on :8664 — if HTTP response (not timeout): run `baize_posttrain_survey2_reeval.sh`; else: no actionable, exit. Main SFT/RL blocked pretrain ckpt ETA≈2027-01-03 (iter≈481k/700k).
+
+> 📦 **wake1714（2026-12-14 08:0x · sandbox .75 STILL down ~64h · all ports closed · no actionable · exit）**→ superseded by wake1715. 要点：same state, sandbox still down, no actionable.
 
 > 📦 **wake1713（2026-12-14 07:0x · sandbox .75 STILL down ~55h · no actionable · exit）**→ superseded by wake1714. 要点：same state, sandbox still down, no actionable.
 
@@ -89,10 +93,10 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake1714。**🟡 sandbox 10.129.32.75 ALL ports closed (~64h downtime) · all 9 survey2 codegen done · blocked on sandbox**。**完整 survey1 结果**：GLM-5.2(cloud)=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(capability) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain iter≈481k/700k ETA≈2027-01-03。
+- PHASE: posttrain-wake1715。**🟡 sandbox 10.129.32.75 STILL down (~68h) · tunnel ports false-positive OPEN (HTTP timeout) · all 9 survey2 codegen done · blocked on sandbox**。**完整 survey1 结果**：GLM-5.2(cloud)=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(capability) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain iter≈481k/700k ETA≈2027-01-03。
   - 已完成: P0-P3预备✅;R1-R211✅;A0 5-run✅;A1 5-run✅;**survey1 17模型全部闭合✅**;GLM-5.2 4-run✅(73.42%);**HTML 报告 17 模型最终版✅**;**survey2 codegen: 8 CLEAN(nemotron redo COMPLETE V1-V4 PASS, 79/158 codegen) + 1 capability(granite=0.py)**; V1-V4 audit done for all 9 models; reeval script ready.
-  - **阻塞**: sandbox 10.129.32.75 host pingable but ALL ports closed (services not started). **Infra failure (铁律2)**. Reeval blocked for ALL 9 survey2 models.
-  - 下一步: **1) Recheck sandbox .75 ports — if 8652/8668 OPEN: run `baize_posttrain_survey2_reeval.sh`; 2) 主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-03**。
+  - **阻塞**: sandbox 10.129.32.75 host NOT pingable from 36.15, ports 22/8652/8668 CLOSED. Tunnel ports appear TCP-open on .17 but HTTP times out (stale SSH tunnel false positive). **Infra failure (铁律2)**. Reeval blocked for ALL 9 survey2 models.
+  - 下一步: **1) `curl -m 15 -X POST http://127.0.0.1:8664/v1/run_code` — if HTTP responds (not timeout): run `baize_posttrain_survey2_reeval.sh`; 2) 主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-03**。
   - GPU 現状: GPU0-3=root SGLang(Qwen3.8-27B TP4 ~44GB/卡) / GPU4=FREE(0MiB) / GPU5=FREE(4MiB) / GPU6=5GB(vision) / GPU7=FREE。
 - 阻塞: R0=诚实负结果(proxy reward 无方向信号);R2 5-run mean≈0.475% decisively负;RL 基座=MiniCPM5-2B/SFT step105。verl 0.4.0 GRPO 结论性 BLOCKED(自写单进程 GRPO loop 替代)。**正式 SFT/RL 阻塞于 pretrain ckpt ETA≈2027-01-03**。
 - 未完成指令: **wake1440 用户令**（survey 复测+infra 清零+补充5模型）**全部闭合✅**。A=GLM-5.2 rerun4✅73.42%; B=17模型 trace 审查+infra 清零（3个0%模型=parser不兼容/服务器崩溃，无法清零，如实标注infra）; C=补充5模型全部完成（Qwen3.5-2B✅3.80%/MiniCPM5-2B✅39.87%/MiniCPM5-1B✅72.15%/MiniCPM5-15B-A2.5B SKIP(MoE)/Ministral-3-8B✅39.24%）+Llama-3.2-3B✅0%(infra)+Phi-4-mini✅0%(infra)+Granite✅0%(infra)。**1209 用户令 7 模型全部完成**。
