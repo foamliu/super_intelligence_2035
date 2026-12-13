@@ -5,23 +5,17 @@
 
 WAITING: 0
 
-> 🟡 **wake1672（2026-12-13 18:55 · sandbox .75 confirmed truly down from 36.15 · no actionable work · exit）**：
-> - Sandbox .75: ping from .17 = 0% loss (likely network device proxy-ARP, NOT .75 itself). **From 36.15: ping = 100% loss, nmap = "Host seems down", nc to ports 22/8652/8668 = timeout.** .75 is **truly down**, not just services stopped.
-> - 36.15 local ports 8652/8668 listening but POST /v1/run_code hangs (zombie proxy forwarding to dead .75). pyAether not installed on 36.15 (only on .75).
-> - Tunnel PID 3247842 still running, ports listening on .17, but remote side dead. Duplicate tunnel PID 3249219 also running.
-> - Survey2: ALL 9 codegen COMPLETE, 8/9 infra_fail=true (granite-4.2-3b infra_fail=false but 0 .py = capability fail). Reeval script ready but aborts at sandbox check.
-> - Infra UP: RAG :9003 healthy / MCP :18888 listening (but sandbox behind it dead). GPU4-7 all FREE.
-> - Pretrain iter~475k/700k, ETA≈2027-01-03. No early ckpt.
-> - Git: origin/main ahead by 2 commits (designflow+data). UU conflicts in other lines' files (not posttrain).
-> - **No actionable work**: .75 truly down, survey2 reeval blocked, main SFT/RL blocked pretrain ckpt. **Exit.**
-> - Survey2: ALL 9 codegen COMPLETE, ALL 9 summaries infra_fail=True (except granite-4.2-3b infra_fail=False but 0 .py files). Reeval script `baize_posttrain_survey2_reeval.sh` ready — auto-aborts at sandbox check.
-> - Survey1 (12-09 order) already completed: Qwen3.5-4B=33.54%✅ / Qwen3.5-9B=46.2%✅ / Gemma4-E4B=34.18%✅ / Granite4.2-8B=0%(infra)❌ / Gemma4-E2B=4.43%✅ / Ministral-3-8B=39.24%✅ / GLM-5.2=73.42%(rerun4)✅
-> - Infra UP: tunnel PID 3247842 / RAG :9003 healthy / MCP :18888 listening.
-> - GPU: GPU0-3=root SGLang(Qwen3.8-27B TP4) / GPU4=FREE / GPU5=FREE / GPU6=FREE / GPU7=FREE.
-> - Git: 3 UU conflicts in other lines' files (MEMORY_HARNESS/MEMORY_PRETRAIN_2B/daily-harness) — NOT posttrain, left untouched. Posttrain commit via temp-index.
-> - **No actionable work**: .75 services down, survey2 reeval blocked, main SFT/RL blocked pretrain ckpt ETA≈2027-01-03. **Exit.**
+> 🟡 **wake1673（2026-12-13 19:10 · sandbox .75 still truly down · no actionable work · exit）**：
+> - Sandbox .75: **From 36.15: ping = 100% loss, nc to ports 22/8652/8668 = timeout.** Still truly down (>72h since 12-12 16:20).
+> - Tunnel PIDs 3247842+3249219 still running; .17 local ports 8653/8664/8665/8669 OPEN but POST /v1/run_code all return HTTP 000 (dead remote).
+> - RAG :9003 healthy. MCP :18888 listening. pyAether NOT on 36.15 (only on .75).
+> - Survey2: ALL 9 codegen COMPLETE, 8/9 summaries infra_fail=True (granite-4.2-3b infra_fail=False but 0 .py=capability fail). Reeval script `baize_posttrain_survey2_reeval.sh` ready — auto-aborts at sandbox check (all 4 ports HTTP 000).
+> - Codegen stats: minicpm5-2b=122/158 success / gemma-4-e2b=25/158 / llama-3.2-3b=0/158 (infra).
+> - GPU: GPU0-3=root SGLang(Qwen3.8-27B TP4) / GPU4-7 all FREE (4MiB each).
+> - Pretrain iter~475k/700k, ETA≈2027-01-03.
+> - **No actionable work**: .75 down, survey2 reeval blocked, main SFT/RL blocked pretrain ckpt. **Exit.**
 
-> 📦 **wake1664-1669（2026-12-13 17:15-18:30 · sandbox .75 反复 down/partial/全断 · 均已取代）**→ 要点：.75 从 12-12 16:20 起 ICMP/ports 反复 oscillate (0%→100% loss, open→closed)；POST /v1/run_code consistently hangs/504/empty；36.15:8667 alt sandbox FileNotFoundError；survey2 ALL 9 codegen COMPLETE, ALL reeval infra_fail；same conclusion every wake: no actionable work.
+> 📦 **wake1664-1672（2026-12-13 17:15-18:55 · sandbox .75 反复 down/partial/全断 · 均已取代）**→ 要点：.75 从 12-12 16:20 起 ICMP/ports 反复 oscillate (0%→100% loss, open→closed)；POST /v1/run_code consistently hangs/504/empty/HTTP000；36.15:8667 alt sandbox FileNotFoundError；survey2 ALL 9 codegen COMPLETE, ALL reeval infra_fail；same conclusion every wake: no actionable work.
 
 > 🔴🔴🔴 **用户令 · 2026-12-11 17:0x（survey 补 9 模型 + 反欺诈验证协议）— 进行中**
 >
@@ -95,7 +89,7 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake1672。**🟡 sandbox .75 truly down (100% loss from 36.15, ICMP from .17 = proxy-ARP) · GPU4-7 FREE**。**完整 survey1 结果**：GLM-5.2(cloud)=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(capability) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain step≈475k/700k ETA≈2027-01-03。
+- PHASE: posttrain-wake1673。**🟡 sandbox .75 still truly down (>72h, from 36.15: ping=100% loss, ports timeout) · GPU4-7 FREE**。**完整 survey1 结果**：GLM-5.2(cloud)=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(capability) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain step≈475k/700k ETA≈2027-01-03。
   - 已完成: P0-P3预备✅;R1-R211✅;A0 5-run✅;A1 5-run✅;**survey1 17模型全部闭合✅**;GLM-5.2 4-run✅(73.42%);**HTML 报告 17 模型最终版✅**;**survey2 #1-9 ALL codegen COMPLETE✅** (8 JSONLs 158-each + granite 0 .py capability fail); all 4 model downloads complete; 12-09 order 7 models ALL DONE (survey1).
   - **阻塞**: sandbox .75 **truly down** (from 36.15: ping=100% loss, nmap="Host seems down", nc to ports 22/8652/8668=timeout). ICMP from .17 = 0% loss but likely network device proxy-ARP, NOT .75 itself. 36.15 local ports 8652/8668 listening but POST hangs (zombie proxy). pyAether not on 36.15. **Infra failure (铁律2)**, not capability. >96h since 12-12 16:20.
   - 下一步: **1) Recheck .75 from 36.15 (ping+nc) — if ports respond → `bash baize_posttrain_survey2_reeval.sh`; 2) If still down → no actionable work, exit; 3) 主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-03**。
