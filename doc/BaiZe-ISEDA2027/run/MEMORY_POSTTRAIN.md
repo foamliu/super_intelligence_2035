@@ -5,15 +5,15 @@
 
 WAITING: 0
 
-> 🟡 **wake1682（2026-12-13 21:3x · sandbox .75 TCP ports now OPEN from 36.15 but HTTP still no response · no actionable work · exit）**：
-> - Sandbox .75: ICMP from .17 UP (0% loss). From 36.15: `nc -z` to .75:8652/8668 = **OPEN** (improvement — TCP handshake succeeds). BUT `curl` to .75:8652/8668 = **empty/timeout** (services accept TCP but don't respond to HTTP). SSH:22 to .75 = timeout. **Infra failure (铁律2)**. ~77h since 12-12 16:20.
-> - Tunnel PIDs 3247842+3249219 running. MCP :18888 SSE=200 (session OK) but `run_code` POST via MCP = 120s timeout (sandbox-dependent). RAG :9003=404 healthy. GPU4-5 FREE, GPU6=20GB(vision), GPU0-3=root.
-> - Cleaned stale `.git/rebase-apply` (from ~21:13, likely another line's interrupted `pull --rebase`); resolved 2 conflicting files (MEMORY_DATA/HARNESS) by `git checkout origin/main`; git synced to `964a457556`.
-> - **12-09 order (7 models) ALL DONE ✅**. **12-11 order (survey2, 9 models)**: ALL 9 codegen COMPLETE ✅. Reeval script ready. **8 models need reeval** (all infra_fail, blocked sandbox); granite-4.2-3b=0% capability (valid, V1-V5 PASS).
+> 🟡 **wake1683（2026-12-13 22:1x · sandbox .75 完全不可达（ICMP+TCP+SSH 全失败 from 36.15）· no actionable work · exit）**：
+> - Sandbox .75: From 36.15: `ping` = 100% packet loss, `nc -z` to .75:8668/8652/22 = **ALL CLOSED** (worse than wake1682 where TCP was open). **Infra failure (铁律2)**. >80h since 12-12 16:20.
+> - Tunnel PIDs 3247842+3249219 still running (ssh -p 3333 → 36.15 = OK, hostname=hfeg0tedaap02). RAG :9003=404 healthy. MCP :18888 UP. GPU4-5 FREE, GPU6=20GB(vision), GPU0-3=root SGLang Qwen3.8-27B.
+> - GLM-5.2 codegen batch 2026_1209_092425 = 158 entries COMPLETE (12-09 11:30), but scoring needs sandbox. GLM-5.2 already has 2 valid scored runs: rerun2=74.05%, rerun4=73.42%.
+> - **12-09 order (7 models) ALL DONE ✅**. **12-11 order (survey2, 9 models)**: ALL 9 codegen COMPLETE ✅. Reeval script `baize_posttrain_survey2_reeval.sh` ready. **8 models need reeval** (all infra_fail, blocked sandbox); granite-4.2-3b=0% capability (valid, V1-V5 PASS).
 > - Pretrain iter~478k/700k, ETA≈2027-01-03.
-> - **No actionable work**: .75 services TCP-open but HTTP-dead (can't restart remotely), survey2 reeval blocked, main SFT/RL blocked pretrain ckpt. **Exit.**
+> - **No actionable work**: .75 completely unreachable (can't restart remotely — no SSH to .75), survey2 reeval blocked, main SFT/RL blocked pretrain ckpt. **Exit.**
 
-> 📦 **wake1664-1681（2026-12-13 17:15-21:2x · sandbox .75 反复 down/partial/全断 · 均已被取代）**→ 要点：.75 从 12-12 16:20 起持续不可用（ICMP/ports 反复 oscillate）；survey2 ALL 9 codegen COMPLETE, ALL reeval infra_fail；same conclusion every wake: no actionable work. wake1681: .75 ICMP 恢复但端口仍全闭. wake1682: TCP ports 从 36.15 OPEN 但 HTTP 无响应。
+> 📦 **wake1664-1682（2026-12-13 17:15-21:3x · sandbox .75 反复 down/partial/全断 · 均已被取代）**→ 要点：.75 从 12-12 16:20 起持续不可用（ICMP/ports 反复 oscillate）；survey2 ALL 9 codegen COMPLETE, ALL reeval infra_fail；same conclusion every wake: no actionable work. wake1681: .75 ICMP 恢复但端口仍全闭. wake1682: TCP ports 从 36.15 OPEN 但 HTTP 无响应. wake1683: 完全不可达（ICMP+TCP+SSH 全失败）.
 
 > 🔴🔴🔴 **用户令 · 2026-12-11 17:0x（survey 补 9 模型 + 反欺诈验证协议）— 进行中**
 >
