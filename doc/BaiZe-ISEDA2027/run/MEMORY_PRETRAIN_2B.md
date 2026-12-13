@@ -1,8 +1,8 @@
-WAITING: 0 — **🟢 训练健康(iter≈481080/700k@06:22·16GPU全活·0NaN·0skip·step~7.9s·480k ckpt✅·L1 480k ✅Avg=60.75%·L2 480k RUNNING(gsm8k ✅12.0%·math 6/100 RUNNING·后续humaneval/mbpp/bbh/mmlu)·470k L1 ✅Avg=61.50%·470k L2 ✅Avg=20.50%·MiniCPM5-2B参照✅L1=66.12%/L2=58.50%·next ckpt=482k(ETA~08:30)·ETA~2027-01-03**
+WAITING: 0 — **🟢 训练健康(iter≈481120/700k@06:30·16GPU全活·0NaN·0skip·step~7.9s·480k ckpt✅·L1 480k ✅Avg=60.75%·L2 480k RUNNING(gsm8k ✅12.0%·math 13/100 RUNNING acc=0%·~50s/prob·ETA math~07:40·后续humaneval/mbpp/bbh/mmlu)·470k L1 ✅Avg=61.50%·470k L2 ✅Avg=20.50%·MiniCPM5-2B参照✅L1=66.12%/L2=58.50%·next ckpt=482k(ETA~08:30)·ETA~2027-01-03**
 
 > MiniCPM5-2B 参照 L1 Avg=66.12% / L2 Avg=58.50%（llama.cpp, limit=100）
 
-> 📋 **心跳（06:22·12-14）· ✅ 训练健康·iter≈481080/700k(TB step=481080·loss=1.409·grad-norm=0.088·lr=1e-3·0NaN·16GPU全活)**·.12 8×96-100%/75GB·pretrain_launcher(PID2130368+2183974-76) alive·.29 worker via ssh alive·**480k ckpt✅**(latest_checkpointed_iteration=480000)·HF export✅·**L1 480k ✅COMPLETE Avg=60.75%**(ARC-C=35%/ARC-E=67%/BoolQ=63%/HS=53%/OBQA=36%/PIQA=80%/SciQ=86%/WG=66%)·L2 autoqueue(PID2611414 alive·**480k eval RUNNING**·gsm8k ✅12/100=12.0%·math RUNNING 6/100 acc=0%·~40s/prob·ETA math~07:00·后续humaneval/mbpp/bbh/mmlu)·L1 autoqueue(PID3110126 alive·sleeping等482k)·报告含MiniCPM5-2B参照线✅·所有用户令已完成·ETA~2027-01-03(剩余~218920步×7.9s≈20.1天)·**下轮**:监控L2 480k math完成+后续L2任务+482k ckpt落盘(ETA~08:30)
+> 📋 **心跳（06:30·12-14）· ✅ 训练健康·iter≈481120/700k(step~7.8-8.2s·0NaN·16GPU全活)**·.12 8×82-100%/75GB·.29 8×91-100%/75GB·pretrain_launcher(PID2183980-83) alive·.29 worker alive·**480k ckpt✅**(saved 04:00)·**L1 480k ✅COMPLETE Avg=60.75%**·L2 autoqueue(PID2611414 alive·**480k eval RUNNING**·gsm8k ✅12.0%·math RUNNING 13/100 acc=0%·~50s/prob·ETA~07:40·后续humaneval/mbpp/bbh/mmlu)·L1 autoqueue(PID3110126 alive·sleeping等482k)·报告含MiniCPM5-2B参照线✅·所有用户令已完成·ETA~2027-01-03(剩余~218880步×8s≈20.3天)·**下轮**:监控L2 480k math完成+后续L2任务+482k ckpt落盘(ETA~08:30)
 
 > 📋 **心跳（06:14·12-14）· ✅ 训练健康·iter≈481009/700k(TB step=481009·loss=1.427/grad-norm=0.080·lr=1e-3·0NaN·16GPU全活)**·480k ckpt✅·L1 480k ✅Avg=60.75%·L2 480k gsm8k 99/100 acc=12.1%·ETA~2027-01-03 → 已归档
 
