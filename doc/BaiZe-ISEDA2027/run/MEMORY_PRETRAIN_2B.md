@@ -1,10 +1,10 @@
-WAITING: 0 — **🟢 训练健康(iter≈481259/700k@06:46·16GPU全活·0NaN·0skip·step~7.97s·loss~1.49·grad-norm~0.14(avg5)·lr=1e-3·480k ckpt✅·L1 480k ✅Avg=60.75%·L2 480k RUNNING(gsm8k ✅12.0%·math 32/100 RUNNING acc=0%·~50s/prob·ETA math~07:42·后续humaneval/mbpp/bbh/mmlu)·MiniCPM5-2B参照✅L1=66.12%/L2=58.50%·next ckpt=482k(ETA~08:24)·ETA~2027-01-03**
+WAITING: 0 — **🟢 训练健康(iter≈481294/700k@06:51·16GPU全活·0NaN·0skip·step~8s·loss~1.45·grad-norm~0.08·lr=1e-3·480k ckpt✅·L1 480k ✅Avg=60.75%·L2 480k RUNNING(gsm8k ✅12.0%·math 37/100 RUNNING acc=0%·~50s/prob·ETA math~07:35·后续humaneval/mbpp/bbh/mmlu)·MiniCPM5-2B参照✅L1=66.12%/L2=58.50%·next ckpt=482k(ETA~08:24)·ETA~2027-01-03**
 
 > MiniCPM5-2B 参照 L1 Avg=66.12% / L2 Avg=58.50%（llama.cpp, limit=100）
 
-> 📋 **心跳（06:46·12-14）· ✅ 训练健康·iter≈481259/700k(TB step=481259·loss=1.4935·avg5=1.4975·grad-norm=0.363·avg5=0.142·lr=1e-3·0NaN·0skip·16GPU全活)**·.12 8×41-93%/75GB·.29 8×95-100%/75GB·pretrain_launcher(PID2183975) alive·step~7.97s·grad spikes>1.0: 513/77259(0.66%·正常)·**480k ckpt✅**(saved 04:00)·**L1 480k ✅COMPLETE Avg=60.75%**·L2 autoqueue(PID2611414 alive·**480k eval RUNNING**·gsm8k ✅12.0%·math RUNNING 32/100 acc=0%·~50s/prob·ETA~07:42·后续humaneval/mbpp/bbh/mmlu)·L1 autoqueue(PID3110126 alive·sleeping等482k)·报告含MiniCPM5-2B参照线✅·所有用户令已完成·ETA~2027-01-03(剩余~218741步×7.97s≈20.2天)·**下轮**:监控L2 480k math完成+后续L2任务+482k ckpt落盘(ETA~08:24)
+> 📋 **心跳（06:51·12-14）· ✅ 训练健康·iter≈481294/700k(TB step=481294·loss=1.4462·grad-norm=0.0829·lr=0.001·0NaN·0skip·16GPU全活)**·.12 8×100%/75GB·.29 8×95-100%/75GB·pretrain_launcher(PID2183975) alive·step~8s·**480k ckpt✅**·**L1 480k ✅COMPLETE Avg=60.75%**·L2 autoqueue(PID2611414 alive·**480k eval RUNNING**·gsm8k ✅12.0%·math RUNNING 37/100 acc=0%·~50s/prob·ETA~07:35·后续humaneval/mbpp/bbh/mmlu)·L1 autoqueue(alive·sleeping等482k)·报告含MiniCPM5-2B参照线✅·所有用户令已完成·ETA~2027-01-03(剩余~218706步×8s≈20.2天)·**下轮**:监控L2 480k math完成+后续L2任务+482k ckpt落盘(ETA~08:24)
 
-> 📋 **心跳（06:30·12-14）· ✅ 训练健康·iter≈481120/700k(step~7.8-8.2s·0NaN·16GPU全活)**·480k ckpt✅·L1 480k ✅Avg=60.75%·L2 480k gsm8k ✅12.0%·math RUNNING 13/100 acc=0%·ETA~07:40 → 已归档
+> 📋 **心跳（06:46·12-14）· ✅ 训练健康·iter≈481259/700k(step~7.97s·loss~1.49·0NaN·16GPU全活)·L2 480k math 32/100 → 已归档
 
 > 📦 12-13 13:08~05:03 12-14 心跳已归档（~50轮监控心跳 iter 473183→480485·step~7.5-8.6s·0NaN·ckpt 472k→480k·470k L1+L2 ✅COMPLETE·480k L1 ✅COMPLETE Avg=60.75%·两autoqueue存活·报告含MiniCPM5-2B参照线✅）
 
