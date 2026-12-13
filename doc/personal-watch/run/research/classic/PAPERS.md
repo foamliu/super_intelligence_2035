@@ -13582,3 +13582,48 @@
 | 与我们工作的关系 | **harness（主 · 评测/判分的正确性检查应放在端到端（最终结果）而非中间产物；agent harness 的验证位置）/ data（次 · 数据管线的完整性校验放端到端而非每级重复）/ zhulong（次 · 评测结论以最终 outcome 为准，不只信中间日志）**。<b>动作</b>：① agentic 评测把 **pass/正确性判定放在端到端执行结果（check.py / 最终产物）**，中间层只做快速失败与提示；② **不因中间产物「看着对」就判过**（反作弊/反假阳，与反作弊常开一致）；③ 写 harness 设计时显式说明「**端到端保证 vs 中间检查**」的取舍，别把中间层局部检查当最终正确性证据。 |
 | 首次收录 | **2026-12-13**（r408 · 06:0x） |
 | 核验状态 | OpenAlex **`200`**（1914；3 作者）+ Crossref **`200`**（1262；TOCS 2(4):277–288，1984-11）+ DOI `10.1145/357401.357402`；无 arXiv；PDF 因 ACM 付费墙**未取**（贡献据摘要/题名 + 领域公认表述，未逐字核原文）；条目级查重 0（End-to-end arguments 0 / `10.1145/357401.357402` 0）。 |
+
+## 828. Spanner: Google's Globally-Distributed Database（全球分布式数据库 · TrueTime 外部一致性）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Spanner: Google's globally-distributed database |
+| 作者（前 3） | J. C. Corbett · J. Dean · M. Epstein · A. Fikes · C. Frost · J. J. Furman · S. Ghemawat · A. Gubarev 等（**Google**） |
+| 年份 | **2012**（OSDI 会议版）/ **2013**（ACM TOCS 期刊版） |
+| 会议 / 期刊 | **OSDI 2012** pp.251–264（USENIX）｜**ACM TOCS** 31(3):1–22（2013-08） |
+| 被引数 | **1392**（OpenAlex `10.1145/2491245`〔TOCS 版〕，查询日 **2026-12-13**；Crossref 1170；OSDI 版 OpenAlex 另计 980）— ≥500 |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1145/2491245>（TOCS 版；OSDI 版 USENIX 无 DOI） |
+| 一句话贡献 | 提出跨地域、多数据中心可扩展的**同步复制**分布式数据库：分片副本用 **Paxos 组**、跨分片事务用**两阶段提交**，并引入 **TrueTime**（GPS + 原子钟给出的**有界**时钟不确定性 `[earliest, latest]`，误差 ε 已知）——提交时**等待 ε 过去**再分配全局单调时间戳，从而提供**外部一致性（external consistency ≈ 跨数据中心 linearizability）**；同时支持 SQL/半关系化 schema、自动分片与再平衡。核心洞见：**把「时钟不确定性有界且可查询」当系统原语，用少量等待换可证的全局顺序**。 |
+| 与我们工作的关系 | **data（主 · 分布式实验/数据台账的外部一致性：跨机记录用全局单调时间戳定序，避免墙钟漂移造成乱序）/ harness（次 · 分布式评测多 worker 的结果合并与去重需确定性全局顺序）/ zhulong（次 · 体温计多轮 run / ledger 的跨机一致记账，参照 TrueTime「不确定性上界 + 等待」换取可证顺序）**。<b>动作</b>：① 跨机评测/数据记台账**不只信墙钟**：以单调计数器 + 可证的有界误差（或中心化分配序号）定序，并写清时间同步假设；② 需要「外部一致」的分布式实验状态时，**优先牺牲少量等待换取可证的全局顺序**（同 Spanner commit-wait），别用乐观时间戳却不声明误差界；③ 与 **Paxos(#?) / GFS(#817) / Dynamo(#818) / 逻辑时钟(#823)** 合成「分布式存储 → 共识 → 一致性」视角；④ 多机评测合并结果时把「时间戳误差界」写进口径，防跨机乱序被判成模型差异（铁律 2）。 |
+| 首次收录 | **2026-12-13**（r409 · 09:0x） |
+| 核验状态 | OpenAlex **`200`**（1392；TOCS 版 8 作者前 8）+ Crossref **`200`**（1170；TOCS 31(3):1–22，2013-08）+ DOI `10.1145/2491245`；OSDI 版 OpenAlex `200`（980，DOI 无）；无 arXiv；PDF 因 USENIX/ACM 目录未逐篇落盘**未取**（贡献据摘要 + 领域公认表述，未逐字核原文）；条目级查重 0（Spanner 0 / `10.1145/2491245` 0）。 |
+
+## 829. The Working Set Model for Program Behavior（工作集模型 · 局部性与虚拟内存的奠基）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | The working set model for program behavior |
+| 作者（前 3） | Peter J. Denning（**MIT Project MAC**〔论文时〕；后 Naval Postgraduate School） |
+| 年份 | **1968** |
+| 会议 / 期刊 | **Communications of the ACM（CACM）** 11(5):323–333 |
+| 被引数 | **1018**（OpenAlex `10.1145/363095.363141`，查询日 **2026-12-13**；Crossref 635）— ≥500 |
+| arXiv / DOI | 无 arXiv（1968 年期刊论文）｜DOI <https://doi.org/10.1145/363095.363141> |
+| 一句话贡献 | 定义程序在时刻 t 的**工作集（working set）** `W(t, τ)` = **最近 τ 时间窗口内被访问的页面集合**，用**局部性（locality）**刻画程序的内存需求随时间滑动的规律；据此给出**需求分页（demand paging）**下避免**抖动（thrashing）**的判据（多道程序度超过可用页框 ⇒ 抖动），把「程序行为」与「内存分配/置换策略」分离建模。是虚拟内存与缓存局部性理论的奠基工作。 |
+| 与我们工作的关系 | **pretrain（主 · GPU 显存层级与 KV cache 的「工作集」= 活跃张量/页的滑窗局部性；换出 vs 重算按 working set 估算，避免 working set > 容量导致抖动）/ data（次 · 预取/缓存的 working set 估计与批内局部性）/ harness（次 · 显存/缓存驻留预算与 recompute 判据）**。<b>动作</b>：① 调 batch/序列长/并行切分时，先估**当前活跃工作集**（激活 + KV cache 滑窗）是否超显存，超了就是「抖动」而非能力问题；② 用 working set 而非「平均占用」解释吞吐骤降；③ 与 **FlashAttention(#?)/ ZeRO(#94)/ CUDA(#813)** 合成「局部性 → 缓存/显存层级 → 吞吐」视角。 |
+| 首次收录 | **2026-12-13**（r409 · 09:0x） |
+| 核验状态 | OpenAlex **`200`**（1018；1 作者）+ Crossref **`200`**（635；CACM 11(5):323–333，1968-05）+ DOI `10.1145/363095.363141`；无 arXiv；PDF 因 ACM 付费墙**未取**（贡献据摘要/题名 + 领域公认表述，未逐字核原文）；条目级查重 0（working set 0 / `10.1145/363095.363141` 0）。 |
+
+## 830. ARIES: A Transaction Recovery Method Supporting Fine-Granularity Locking and Partial Rollbacks Using Write-Ahead Logging（WAL 崩溃恢复 · redo/undo 与补偿日志）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | ARIES: a transaction recovery method supporting fine-granularity locking and partial rollbacks using write-ahead logging |
+| 作者（前 3） | C. Mohan · Don Haderle · Bruce Lindsay · Hamid Pirahesh · Peter Schwarz（**IBM Almaden 研究中心**） |
+| 年份 | **1992** |
+| 会议 / 期刊 | **ACM Transactions on Database Systems（TODS）** 17(1):94–162 |
+| 被引数 | **1247**（OpenAlex `10.1145/128765.128770`，查询日 **2026-12-13**；Crossref 733）— ≥500 |
+| arXiv / DOI | 无 arXiv（1992 年期刊论文）｜DOI <https://doi.org/10.1145/128765.128770> |
+| 一句话贡献 | 基于**预写日志（WAL）+ 日志序号（LSN）**的恢复算法：**analysis / redo / undo 三遍**——redo 从最早未完成事务的 LSN 起「**重复历史（repeating history）**」重建崩溃前状态，undo 用**补偿日志记录（CLR）**做**可重入的部分回滚**；支持**细粒度锁 + 部分回滚**，且**恢复过程本身可再次崩溃**（幂等）。是现代数据库/存储**崩溃一致性与 checkpoint 恢复**的奠基算法。 |
+| 与我们工作的关系 | **data（主 · 实验/数据管线的崩溃一致性：checkpoint + WAL，崩溃后「重复历史」再补偿，避免重跑全量）/ harness（次 · 长评测中断后的可恢复执行：记录 LSN/进度、部分回滚失败子任务而不整批重来）/ zhulong（次 · 长时评测多轮/多 worker 的可恢复记账）**。<b>动作</b>：① 长评测/训练 checkpoint 采用**append-only 日志 + 单调 LSN/step**，恢复时「redo 到最新已提交 + 补偿未提交」，不靠覆盖写；② 失败子任务做**部分回滚**（撤销该子任务、保留其余），别整批重跑；③ 恢复路径要**可重入**（恢复中途再崩溃也不出错），把「恢复幂等性」当可验证判据写进 harness。 |
+| 首次收录 | **2026-12-13**（r409 · 09:0x） |
+| 核验状态 | OpenAlex **`200`**（1247；5 作者）+ Crossref **`200`**（733；TODS 17(1):94–162，1992-03）+ DOI `10.1145/128765.128770`；无 arXiv；PDF 因 ACM 付费墙**未取**（贡献据摘要/题名 + 领域公认表述，未逐字核原文）；条目级查重 0（ARIES 0〔仅 ProGen2 正文提及〕/ `10.1145/128765.128770` 0）。 |
