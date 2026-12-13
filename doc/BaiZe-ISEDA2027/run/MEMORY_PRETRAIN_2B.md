@@ -1,10 +1,12 @@
-WAITING: 0 — **🟢 训练健康(iter=475305/700k·16GPU全活·0NaN·step~8s·loss=1.591/avg20=1.4959·grad-norm=0.094·lr=1e-3·474k ckpt✅·470k L1 ✅Avg=61.50%·470k L2 ✅Avg=20.50%·MiniCPM5-2B参照✅L1=66.12%/L2=58.50%·next ckpt=476k(~19:10)·next eval=480k(~04:00 Dec14)·ETA~2027-01-03**
+WAITING: 0 — **🟢 训练健康(iter=475356/700k·16GPU全活·0NaN·step~7.9s·loss=1.420/avg20=1.4959·grad-norm=0.117·lr=1e-3·474k ckpt✅·470k L1 ✅Avg=61.50%·470k L2 ✅Avg=20.50%·MiniCPM5-2B参照✅L1=66.12%/L2=58.50%·next ckpt=476k(~19:15)·next eval=480k(~04:00 Dec14)·ETA~2027-01-03**
 
 > MiniCPM5-2B 参照 L1 Avg=66.12% / L2 Avg=58.50%（llama.cpp, limit=100）
 
-> 📋 **心跳（17:45·12-13）· ✅ 训练健康·iter=475305/700k(TB step=475305·loss=1.591·avg20=1.4959·grad-norm=0.094·lr=1e-3·step~8s·0NaN·16GPU .12 8×96-100%/75GB)**·pretrain_launcher(.12 PID2011678 alive·etimes563358s)·**474k ckpt✅**(checkpoints/iter_0474000)·**470k L1 ✅Avg=61.50%**·**470k L2 ✅Avg=20.50%**·L1 autoqueue(PID3110126 alive·sleeping 300s等480k)·L2 autoqueue(PID2611414 alive·sleeping 300s等480k)·报告@17:41刷新✅·**next ckpt=476000**(ETA~19:10·~695步×8s≈1.5h)·**next eval=480k**(ETA~04:00 Dec14)·ETA~2027-01-03·**下轮**:监控/等476k ckpt/等480k→L1+L2 eval
+> 📋 **心跳（17:52·12-13）· ✅ 训练健康·iter=475356/700k(TB step=475356·loss=1.420·avg20=1.4959·grad-norm=0.117·lr=1e-3·step~7.9s·0NaN·16GPU .12 8×97-100%/75GB)**·pretrain_launcher(.12 PID2011678 alive·etimes563760s)·**474k ckpt✅**(checkpoints/iter_0474000)·**470k L1 ✅Avg=61.50%**·**470k L2 ✅Avg=20.50%**·L1 autoqueue(PID3110126 alive·sleeping等480k)·L2 autoqueue(PID2611414 alive·sleeping等480k)·报告已含MiniCPM5-2B参照线✅·**next ckpt=476000**(ETA~19:15·~644步×8s≈1.4h)·**next eval=480k**(ETA~04:00 Dec14)·ETA~2027-01-03·**下轮**:监控/等476k ckpt/等480k→L1+L2 eval
 
-> 📦 17:36 12-13 心跳已归档（iter 475245·step~8s·0NaN·ckpt 474k·470k L1+L2 ✅COMPLETE·两autoqueue存活等480k）
+> 📦 17:45 12-13 心跳已归档（iter 475305·step~8s·0NaN·ckpt 474k·470k L1+L2 ✅COMPLETE·两autoqueue存活等480k）
+
+> 📦 17:36 12-13 心跳已归档（iter 475245·step~8s·0NaN·ckpt 474k·470k L1+L2 ✅COMPLETE·两autoqueue存活等480k·报告@17:41刷新✅）
 
 > 📦 17:19 12-13 心跳已归档（iter 475149·step~7.8s·0NaN·ckpt 474k·470k L1+L2 ✅COMPLETE·两autoqueue存活等480k）
 
