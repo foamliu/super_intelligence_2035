@@ -1,8 +1,8 @@
-WAITING: 0 — **🟢 训练健康(iter~472700/700k·16GPU全活·0NaN·472k ckpt✅·470k L1 ✅Avg=61.50%·470k L2 ✅COMPLETE Avg=20.50%(gsm8k=4/math=7/humaneval=21/mbpp=3/bbh=60/mmlu=28)·报告已刷新·next eval=480k·ETA~2027-01-03**
+WAITING: 0 — **🟢 训练健康(iter~472454/700k·16GPU全活·0NaN·loss avg20=1.50·472k ckpt✅·470k L1 ✅Avg=61.50%·470k L2 ✅COMPLETE Avg=20.50%·报告已刷新·next eval=480k·ETA~2027-01-03**
 
 > MiniCPM5-2B 参照 L1 Avg=66.12% / L2 Avg=58.50%（llama.cpp, limit=100）
 
-> 📋 **心跳（11:18·12-13）· ✅ 训练健康·**472k ckpt✅(10:25落盘)**·16GPU全活(.12 8×54-100%/75GB)·**470k L1 ✅Avg=61.50%**·**470k L2 ✅COMPLETE Avg=20.50%**(gsm8k=4.0%·math=7.0%·humaneval=21.0%·mbpp=3.0%·bbh=60.0%·mmlu=28.0%)·报告已刷新(report_pretrain_llamacpp_scaling_zh.html·15KB·L1=71ckpt·L2=7ckpt)·L1 autoqueue(PID3110126 alive·等480k)·L2 autoqueue(PID2611414 alive·idle等480k)·**next eval=480k**(lands~04:10 Dec14)·ETA~2027-01-03·**下轮**:等480k ckpt落盘→L1+L2 eval
+> 📋 **心跳（11:23·12-13）· ✅ 训练健康·iter=472454/700k(loss avg20=1.4998·grad_norm=0.10·lr=1e-3·0NaN·step~8s)**·16GPU全活(.12 8×100%/75GB)·**472k ckpt✅**·**470k L1 ✅Avg=61.50%**·**470k L2 ✅COMPLETE Avg=20.50%**(gsm8k=4.0%·math=7.0%·humaneval=21.0%·mbpp=3.0%·bbh=60.0%·mmlu=28.0%)·报告已刷新·L1 autoqueue(PID3110126 alive·等480k)·L2 autoqueue(PID2611414 alive·等480k)·**next eval=480k**(lands~04:10 Dec14)·ETA~2027-01-03·**下轮**:等480k ckpt落盘→L1+L2 eval
 
 > 📦 03:03~08:18 12-13 心跳已归档（~30轮监控心跳 iter 468655→470900·step~7.8-8.0s·0NaN·ckpt 468000→470000·460k L1+L2 ✅COMPLETE·470k L1 eval 完成 Avg=61.50%·eval未拖训练）
 
@@ -17,6 +17,8 @@ WAITING: 0 — **🟢 训练健康(iter~472700/700k·16GPU全活·0NaN·472k ckp
 > 📦 12-12 09:00~14:05 心跳已归档（iter 460316→462664·step~8s·0NaN·460k L1 完成 Avg=60.0%·460k L2 逐集完成 Avg=21.0%·报告已刷新·eval未拖训练）
 
 > 📋 20:17~04:45 12-11 心跳已归档（训练持续健康·MiniCPM5-2B参照线完成）
+
+> 📦 11:18 心跳已归档（iter 472454·loss avg20=1.50·0NaN·16GPU 100%·472k ckpt✅·两autoqueue存活等480k）
 
 > 📋 10:55~04:45 12-11 心跳已归档（训练持续健康·450k L1+L2 eval 完成·SVG✅·S2健康✅）
 
@@ -48,10 +50,10 @@ WAITING: 0 — **🟢 训练健康(iter~472700/700k·16GPU全活·0NaN·472k ckp
 
 > 📋 **#5300 心跳（13:24·12-07）· ✅ S1/S2 重叠.npy文档级实测任务闭合** · 实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · 逐类web 1.14%/code 0.07%/math 18.51% · vs #4221旧52.16%→降幅48.0pp · **交付**：reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html(22KB) + pretrain/measure_s1s2_overlap_npy.py
 
-## 进度快照（#400000 · 2026-12-13 10:46）· WAITING=0
-**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter~472400+/700000(0NaN·0Skip·16GPU全活) · 16GPU全活(.12 8×80-100%/75GB) · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash · **ckpt=472000(✅10:25落盘)** · next=474000(ETA~14:50 12-13)
+## 进度快照（#400000 · 2026-12-13 11:23）· WAITING=0
+**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter~472454/700000(loss avg20=1.4998·0NaN·16GPU全活) · 16GPU全活(.12 8×100%/75GB) · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash · **ckpt=472000(✅10:25落盘)** · next=474000(ETA~15:30 12-13) · next eval=480k(ETA~04:10 Dec14)
 **S1/S2 重叠 .npy 实测**：**✅ 已闭合(#5300·12-07令)** · .npy文档级实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · vs #4221旧52.2%降幅48.0pp/92.0%相对 · 交付: reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html
-**ETA（口径定稿 2026-12-07 用户令）**：≈ **2027-01-03** · 剩余 ~232,070 step × 7.9 s ≈ 21.2 天 · 旧口径 `2026-12-25` 作废
+**ETA（口径定稿 2026-12-07 用户令）**：≈ **2027-01-03** · 剩余 ~227,546 step × 8.0 s ≈ 21.0 天 · 旧口径 `2026-12-25` 作废
 
 **L1 eval**：**@470k ✅ COMPLETE Avg=61.50%**(↑新高!) · L1 trend:410k=59.00%→420k=59.38%→430k=56.38%→440k=54.75%→450k=58.25%→460k=60.00%→470k=61.50%(↑) · **@480k next(等480k ckpt落盘)**
 
