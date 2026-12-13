@@ -54,7 +54,7 @@
 
 <h1>BaiZe Vision 线 · 进展 / 卡点 / 计划报告</h1>
 <p class="meta">
-  报告版本：v438 · 生成时间：2026-12-13 23:4x<br>
+  报告版本：v439 · 生成时间：2026-12-14 00:0x<br>
   目标论文：NeurIPS 2027 · <code>6_domain_rl.tex</code>（Domain Adaptation: Waveform Understanding）<br>
   基座模型：Qwen3.5-2B（1.88B）+ LoRA（r=16, ~10.9M trainable）<br>
   GPU：.17 GPU6-7（vision 线自有）· 不碰 GPU0-3（sglang）<br>
@@ -121,7 +121,7 @@
     <strong>    P13 Balanced SFT 在 V2（313 题）上首次显著超越 P7</strong>：72.84% ± 0%（3-run 完全一致，228/313 × 3）vs P7 的 67.41%（McNemar p=0.003 **，Δ=+5.43pp，b=23, c=6）。<strong>预注册判据满足</strong>（p&lt;0.05 AND delta&gt;0 ✓）。
     修复了 P7 训练数据答案分布偏差（freq_compare 100%B → 111A+94B 等），验证了「数据质量改进 > RL 优化」的假设。<br>
     <strong>所有负结果如实记录</strong>，已回填论文 <code>6_domain_rl.tex</code>（P0-P13 全部回填 + clean compile 0 undefined 0 error ✅）。<br>
-    <strong>P14 Hard-Skill SFT 训练中</strong>（GPU6 · step 1950/4305 · ETA ~04:00 · loss avg10=0.0265）：从 P13 adapter 继续训练，针对 4 个硬骨头技能（protocol_ack 45% / glitch_position 50% / amplitude_pp 52% / duty_cycle 57%）生成 4305 条带 CoT 训练数据，预注册判据 = McNemar vs P13 on V2 p&lt;0.05 AND delta&gt;0。
+    <strong>P14 Hard-Skill SFT 训练中</strong>（GPU6 · step 2000/4305 · ETA ~04:30 · loss avg10=0.0094）：从 P13 adapter 继续训练，针对 4 个硬骨头技能（protocol_ack 45% / glitch_position 50% / amplitude_pp 52% / duty_cycle 57%）生成 4305 条带 CoT 训练数据，预注册判据 = McNemar vs P13 on V2 p&lt;0.05 AND delta&gt;0。
   </p>
 </div>
 
@@ -204,7 +204,7 @@
     <tr><td>P11</td><td>VA-SPO 动态 clipping</td><td>77.50%</td><td>+5.56pp</td><td>-5.00pp</td><td>vs P10 p=1.0</td><td><span class="badge badge-yellow">零效果</span></td></tr>
     <tr><td><strong>P12</strong></td><td>DPO</td><td>80.00%</td><td>+8.06pp</td><td>-2.50pp</td><td>vs P0 NS / vs P7 NS / vs P8 p=0.001 ***</td><td><span class="badge badge-yellow">RL 未超 SFT 但优于缺陷 GRPO</span></td></tr>
     <tr style="background: rgba(63,185,80,0.1);"><td><strong>P13</strong></td><td>Balanced SFT（V2 313 题）</td><td class="green"><strong>72.84% ± 0%</strong></td><td>-</td><td class="green">+5.43pp</td><td>vs P7 V2 p=0.003 **</td><td><span class="badge badge-green">🔴 首次显著超越 P7 · 3-run ✅</span></td></tr>
-    <tr style="background: rgba(210,153,34,0.1);"><td><strong>P14</strong></td><td>Hard-Skill SFT（V2 313 题）</td><td class="yellow">训练中</td><td>-</td><td>-</td><td>-</td><td><span class="badge badge-yellow">🔄 GPU6 step 1950/4305 · ETA ~04:00 · loss avg10=0.0265</span></td></tr>
+    <tr style="background: rgba(210,153,34,0.1);"><td><strong>P14</strong></td><td>Hard-Skill SFT（V2 313 题）</td><td class="yellow">训练中</td><td>-</td><td>-</td><td>-</td><td><span class="badge badge-yellow">🔄 GPU6 step 2000/4305 · ETA ~04:30 · loss avg10=0.0094</span></td></tr>
   </table>
 </div>
 
@@ -723,7 +723,7 @@
 <div class="card card-yellow">
   <h3>当前进行：P14 Hard-Skill SFT 训练中</h3>
   <ol>
-    <li><strong>P14 Hard-Skill SFT</strong>（🔄 训练中）：GPU6 · step 1950/4305 · ~7.20s/step · ETA ~04:00 · loss avg10=0.0265。针对 4 个硬骨头技能（protocol_ack 45% / glitch_position 50% / amplitude_pp 52% / duty_cycle 57%）生成 4305 条带 CoT 训练数据。pipeline 自动 SFT → VQA server → 3-run eval → McNemar vs P13。</li>
+    <li><strong>P14 Hard-Skill SFT</strong>（🔄 训练中）：GPU6 · step 2000/4305 · ~7.20s/step · ETA ~04:30 · loss avg10=0.0094。针对 4 个硬骨头技能（protocol_ack 45% / glitch_position 50% / amplitude_pp 52% / duty_cycle 57%）生成 4305 条带 CoT 训练数据。pipeline 自动 SFT → VQA server → 3-run eval → McNemar vs P13。</li>
     <li><strong>P14 eval 完成后</strong>：更新报告 + 论文回填（如显著）+ 技能级画像分析。</li>
   </ol>
 </div>
@@ -844,11 +844,11 @@
 
 <hr style="border:0;border-top:1px solid var(--border);margin:24px 0">
 <p class="dim" style="text-align:center">
-  BaiZe Vision 线 · 2026-12-13 · 报告 v438<br>
+  BaiZe Vision 线 · 2026-12-14 · 报告 v439<br>
   所有数字可追到落盘 JSON / log / 脚本 · cheat_rate=0 · 负结果照写 · infra 失败不计入能力结论<br>
   V2 扩展评测集（313 题）：Baseline 20.34%±0.18% · P7 SFT 67.41%±0% · McNemar p≈0 *** ·
   P13 Balanced SFT 3-run = 72.84% ± 0%（完全一致）· vs P7 p=0.003 ** 🔴 首次显著超越 · 预注册判据满足 ✅<br>
-  P14 Hard-Skill SFT 训练中 · GPU6 · step 1950/4305 · ETA ~04:00 · 针对 4 个硬骨头技能
+  P14 Hard-Skill SFT 训练中 · GPU6 · step 2000/4305 · ETA ~04:30 · 针对 4 个硬骨头技能
 </p>
 
 </body>
