@@ -1,6 +1,13 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
+<!-- 🔴 2026-12-13 08:45 wake1842：里程碑——6 臂 predict 全部收口(3000/3000) + 启动 eval 被 preflight 拦下(arm2/3 astropy-12907 缺 policy audit) + 已定位并重跑。
+     done arm0/1/2/3/4/5 = 500/500/500/500/500/500（arm1 最后 3 题 django 已收口，进程 3820843 已退出）。predict 进程已全退(predict×0)。
+     启动 eval_doubao_6x500.sh → preflight ABORT：arm2/arm3 plugin.ready=499 < case_count=500（各缺 1 题 policy audit）。
+     定位：缺题 = astropy__astropy-12907（两臂同缺），是 12-11 17:56 新鲜 run 首题（冷启动），有合法 patch（arm2 wall112.9s / arm3 wall94.6s，_returncode=0，非 quota/timeout）但无 trace 目录也无 /tmp/zhulong_policy_* 审计。
+     修复：原 pred 归档至 swebench_verified_full/archive_astropy12907_missing_policy_20261213/；relaunch arm2(workers=2,think=low,9102,PID=2644034) + arm3(workers=2,think=medium,9103,PID=2644035)，checkpoint resume pending=1（仅 astropy-12907）。
+     429 无新增（proxy 960/1009/522/800/918/161 未变）。CPU/内存低占用无失控。git behind/ahead=0/0。ERROR=0。
+     下一步：等 astropy-12907 重跑出 audit → 重跑 preflight 确认 PASS → 重启 eval_doubao_6x500.sh。WAITING:1（rerun 异步）。 -->
 <!-- ✅ 2026-12-13 08:22 wake1841：例行巡检(无新令；方案A 已落地无需重做)。done arm0/1/2/3/4/5=500/497/500/500/500/500（剩=arm1 3 全 django：17087 在跑 + 7530/9296 待跑，同 repo 锁尾串行，合计 2997/3000，较 wake1840 +0）。arm1(20 medium) 进程 3820843 ppid=1 存活(etime 23.0h)；当前 django-17087(run_single 3804326 + bun 3804330 活跃，medium，etime ~26min 逼近 1800s 超时，bun 2.1%CPU/219MB)。boost_arm1.log 末条 07:56:32 patch-produced(wall=144.2s)。429 无新增：proxy 960/1009/522/800/918/161 未变(mtime 全 12-11/12-12 历史值)。CPU/内存：predict×1(3820843)+run_single(3804326)+bun(2.1%CPU/219MB)+gw_proxy×6 低占用无失控；高 CPU/RSS 全 pretrain 非本线。git behind/ahead=0/0。ERROR=0。下一步等 arm1(3 django) 收口→eval_doubao_6x500+gen_report_6way+archive。WAITING:1（arm1 长跑异步）。 -->
 <!-- ✅ 2026-12-13 08:18 wake1840：例行巡检(无新令；方案A 已落地无需重做)。done arm0/1/2/3/4/5=500/497/500/500/500/500（剩=arm1 3 全 django：17087 在跑 + 7530/9296 待跑，同 repo 锁尾串行，合计 2997/3000，较 wake1839 +0）。arm1(20 medium) 进程 3820843 ppid=1 存活(etime 22.9h)；当前 django-17087(run_single 3804326 + bun 3804330 活跃，medium，etime ~22min 未超 1800s，bun 2.1%CPU/217MB)。boost_arm1.log 末条 07:56:32 patch-produced(wall=144.2s)。429 无新增：proxy 960/1009/522/800/918/161 未变(mtime 全 12-11/12-12 历史值)。CPU/内存：predict×1(3820843)+run_single(3804326)+bun(2.1%CPU/217MB)+gw_proxy×6 低占用无失控；高 CPU/RSS 全 pretrain 非本线。git behind/ahead=0/0。ERROR=0。下一步等 arm1(3 django) 收口→eval_doubao_6x500+gen_report_6way+archive。WAITING:1（arm1 长跑异步）。 -->
 <!-- ✅ 2026-12-13 08:08 wake1839：例行巡检(无新令；方案A 已落地无需重做)。done arm0/1/2/3/4/5=500/497/500/500/500/500（剩=arm1 3 全 django：17087 在跑 + 7530/9296 待跑，同 repo 锁尾串行，合计 2997/3000，较 wake1838 +0）。arm1(20 medium) 进程 3820843 ppid=1 存活(etime 22.7h)；当前 django-17087(run_single 3804326 + bun 3804330 活跃，medium，etime ~13min 未超 1800s，bun 2.4%CPU/211MB)。boost_arm1.log 末条 07:56:32 patch-produced(wall=144.2s)。429 无新增：proxy 960/1009/522/800/918/161 未变(mtime 全 12-11/12-12 历史值)。CPU/内存：predict×1(3820843)+run_single(3804326)+bun(2.4%CPU/211MB)+gw_proxy×6 低占用无失控；高 CPU/RSS 全 pretrain 非本线。git behind/ahead=0/0。ERROR=0。下一步等 arm1(3 django) 收口→eval_doubao_6x500+gen_report_6way+archive。WAITING:1（arm1 长跑异步）。 -->
@@ -78,9 +85,9 @@ WAITING: 1
   执行动作：报告中把 wall>=1790 的题单列一列（标 timeout-budget），从能力结论中剥离（铁律2 infra≠能力）。下一轮是否改 2400s 由用户令决定。 -->
 ```
 PHASE:        Phase 8 · 10臂→6臂 重启评测（run_tag=1211_doubao6x500 · 2026-12-11 用户令）
-       已完成:       停 10×500 · 新增 6x500 脚本 · run_tag 加日期前缀 · canary 复验 PASS · 放 6×500 全量 · 12-10/12-11 已交付令归档 · 扩并发(方案A)arm1=20/arm0=14/arm5=3shard · arm5 收口 500/500 · arm4 补题完成(缺 django-15732 已收口 500/500) · arm0 收口 500/500
-         当前动作:    wake1841 08:22: 例行巡检。方案A 已落地（12-12 09:25），无需重做。done arm0/1/2/3/4/5=500/497/500/500/500/500（剩 = arm1 3 全 django 同 repo 锁串行化，合计 2997/3000，较 wake1840 +0）。arm1(20 medium) 进程 3820843 ppid=1 存活(etime 23.0h)，当前 django-17087（run_single 3804326 + bun 3804330，thinking=medium，etime ~26min 逼近 1800s 超时，bun 2.1%CPU/219MB）。boost_arm1.log 末条 07:56:32 patch-produced(wall=144.2s)。429 无新增（proxy 960/1009/522/800/918/161 未变，mtime 全 12-11/12-12 历史值）。CPU/内存低占用无失控；高 CPU/RSS 全 pretrain 非本线。git behind/ahead=0/0。ERROR=0。WAITING:1（arm1 长跑异步，django 尾串行剩 3）。
-        下一步:      等 arm1(3 django 尾串行) 收口 → eval_doubao_6x500.sh + gen_report_6way + archive_traces_by_runtag.py 打包 trace。报告须标「分段并发」(arm0/1/5 后半段 14/20/3shard vs 前半段 8/8/1shard) + 用逐 ID 比对复核 6 臂 done 数 + 单列 arm0/arm1 的 429/quota-blocked 题 + timeout-budget 列(RUN369)。
+       已完成:       停 10×500 · 新增 6x500 脚本 · run_tag 加日期前缀 · canary 复验 PASS · 放 6×500 全量 · 12-10/12-11 已交付令归档 · 扩并发(方案A)arm1=20/arm0=14/arm5=3shard · arm5 收口 500/500 · arm4 补题完成 · arm0 收口 500/500 · arm1 收口 500/500（6 臂 3000/3000 全收口）
+         当前动作:    wake1842 08:45: 6 臂 predict 全收口(3000/3000)。启动 eval_doubao_6x500.sh → preflight ABORT：arm2/3 各缺 1 题 policy audit（plugin.ready=499<500）。定位缺题 = astropy__astropy-12907（12-11 17:56 首题冷启动，有合法 patch 但无 trace/审计）。已归档原 pred + relaunch arm2/arm3（workers=2，checkpoint resume pending=1）重跑 astropy-12907 补 policy audit。rerun 异步进行中。
+         下一步:      等 astropy-12907 重跑出 audit → 重跑 preflight 确认 arm2/3 PASS → 重启 eval_doubao_6x500.sh（6 臂容器判题 ~3-5h）→ gen_report_6way_doubao_pro_500.py + archive_traces_by_runtag.py 打包 trace。报告须标「分段并发」(arm0/1/5 后半段 14/20/3shard vs 前半段 8/8/1shard) + 逐 ID 复核 + 单列 429/quota-blocked 题 + timeout-budget 列(RUN369)。
              阻塞:         无
         ERROR_COUNT:  0
 ```
