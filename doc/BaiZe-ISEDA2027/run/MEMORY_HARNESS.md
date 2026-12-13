@@ -1,6 +1,7 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
+<!-- ✅ 2026-12-13 19:07 wake1906：例行巡检(无新令)。6×500 deepseek predict 健康推进(done arm0=51/arm1=47/arm2=53/arm3=50/arm4=48/arm5=9，较 wake1905 各 +3~7)。6 predict driver(5 run_verified_full + 1 run_qiming_predict) ppid=1 低 CPU/RSS(~28-32MB) cpu0.0% 无失控，无 RUNAWAY。bun 全 -m deepseek-v4-pro-cloud(0 回退)。⚠️ 429 继续涨(累计 arm0=3143/arm1=2712/arm2=3393/arm3=2946/arm4=3488/arm5=450，wake1905 为 3115/2664/3346/2900/3439/444)，且出现硬额度枯竭：arm5 qiming astropy-14182 命中「本次Token额度已用完，请等待1小时59分钟后重试」→ 空 patch rc=1；arm0 现 quota-blocked(patch=2225B wall=1800s)+adaptive 降 8→4。arm0-4 多题 wall=1800s 贴 timeout 边界、近 1h 大量 no-patch wall~357s(报告需单列 timeout 与 quota)。按 §2.2 不放大并发，如实观察。inbox 无新令。git 本线无待提交。ERROR=0。下一步：等 6 臂 predict 收口 → eval_deepseek_6x500.sh → gen_report → trace 归档。WAITING:1(predict running)。 -->
 <!-- ✅ 2026-12-13 19:02 wake1905：例行巡检(无新令)。6×500 deepseek predict 健康推进 ~2h27m(16:35 起)：done arm0=48/arm1=41/arm2=46/arm3=42/arm4=42/arm5=8(qiming 单 shard 串行)。patch 计数 arm0-4=33/27/36/29/24，no_patch=14/13/10/12/18，quota=1/1/0/1/0，timeout=0，infra=0(progress json，last_update 19:00-19:01 均在推进)。6 predict driver(5 run_verified_full + 1 run_qiming_predict) ppid=1 低 CPU/RSS(~28-31MB) cpu0.0% 无失控，无 RUNAWAY(CPU>800%/RSS>50GB 均 0)。bun 全 -m deepseek-v4-pro-cloud(0 回退 doubao/glm)。⚠️ 429 继续涨：arm0=3038/arm1=2516/arm2=3194/arm3=2748/arm4=3285/arm5=425(wake1904 为 2964/2391/3066/2622/3151/408，deepseek key 限流持续收紧，gw_proxy retry 自愈、patch 正常产出)，按 §2.2 不放大并发(8 workers)如实观察。arm0-4 多题 wall=1800s 贴 timeout 边界(报告单列)。inbox 无新令(RUN366=posttrain/RUN365=.29 trace 只读，均非本线)。git 本线无待提交(脏文件全 submodule+别线)。ERROR=0。下一步：等 6 臂 predict 收口 → eval_deepseek_6x500.sh → gen_report(已含模型身份核验节) → trace 归档。WAITING:1(predict running)。 -->
 <!-- 📦 wake1899~wake1904 例行巡检心跳原文（deepseek 6×500 predict 运行中，无新令，逐轮 done/429 计数）→ daily-memories-harness/2026-12-13.md -->
 <!-- 📦 wake1882~wake1898 例行巡检心跳原文（deepseek 6×500 predict 运行中，无新令，无新增 429，逐轮 done/429 计数）→ daily-memories-harness/2026-12-13.md -->
@@ -71,7 +72,7 @@ WAITING: 1
 ```
 PHASE:        Phase 9 · 换模型复跑 SWE-bench Verified 6×500（run_tag=1213_deepseek6x500 · deepseek-v4-pro-cloud · 2026-12-13 用户令）
           已完成:       1211_doubao6x500 保全核验 PRESERVED(修 verify 脚本 qiming 计数 bug) · providers.json 加 deepseek provider(同 key 同网关) · canary 6 臂各 1 题全过(身份核验全 deepseek-v4-pro-cloud) · policy audit arm2 deny=1/arm3 deny=4/arm4=0 · preflight ALL PASS · config hash manifest(model=deepseek-v4-pro-cloud) · 全量 6×500 起跑(16:35 arm0-4 workers=8 + arm5 qiming) · gen_report 新增「模型身份核验」节(arm0-4 globalState / arm5 meta.json，抽≥3 trace，防回退)
-                   当前动作:   wake1905 19:02: 6×500 predict 运行中(done arm0=48/arm1=41/arm2=46/arm3=42/arm4=42/arm5=8，6 predict driver ppid=1 低 CPU/RSS 无失控，patch 持续产出；arm5 qiming 单 shard 串行)。429 累计 arm0=3038/arm1=2516/arm2=3194/arm3=2748/arm4=3285/arm5=425(gw_proxy retry 自愈，不放大并发)。
+                   当前动作:   wake1906 19:07: 6×500 predict 运行中(done arm0=51/arm1=47/arm2=53/arm3=50/arm4=48/arm5=9，6 predict driver ppid=1 低 CPU/RSS 无失控)。429 累计 arm0=3143/arm1=2712/arm2=3393/arm3=2946/arm4=3488/arm5=450；新增硬额度枯竭(arm5 qiming「请等待1小时59分钟后重试」→空 patch；arm0 quota-blocked+adaptive 8→4)，不放大并发。
                下一步:      等 6 臂 predict 收口 → eval_deepseek_6x500.sh → gen_report(已含模型身份核验节) → trace 归档。
              阻塞:         无（predict 异步运行中，WAITING:1）
           ERROR_COUNT:  0
