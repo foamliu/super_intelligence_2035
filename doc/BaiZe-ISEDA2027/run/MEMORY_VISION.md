@@ -1,14 +1,11 @@
 WAITING: 0
 
-> 🚀 wake#32900 2026-12-13 09:40 · **P13 step 700/3006 · 报告 v348**：
-> P13 Balanced SFT 训练中（PID **2835723** · GPU7 · step ~700/3006 · avg10=0.0302 · ~7.13s/step · ETA ~14:15）· `stage3_p13_balanced.py --stage all`（训练→eval 3-run→McNemar vs P7/P0 全自动）。
-> **V2 McNemar 修正**：`v2_comparison_summary.json` 中 P7 by_level/by_skill 原用旧 120 题口径，已修正为 313 题口径。新增 `v2_mcnemar_p7_vs_baseline.json`：b=167 c=20 p=4.53e-30 delta=+46.96pp ***。
-> 报告 `reports/report_vision_progress_20261208_zh.html` v348 更新：P13 step 700 + V2 McNemar 修正。
-> **research 日报 2026-12-13 vision 建议**：① MM-SkillBench（#2612.17241）视觉技能卡 A/B（纯文本 vs 多模态）——WaveView harness 可借鉴；② 一致性哈希分片（#822）多 worker 评测。
-> infra：.75+36.15 仍不可达=infra（2026-12-13 09:40 验证 CLOSED）· MCP :18888 OPEN · GPU7 P13 训练中（34% util · 12.6GB mem）· GPU6 空闲。
-> **下一步**：P13 训练完成（~14:15）→ 自动 eval 3-run + McNemar → 更新报告 + 论文 · 方案 A/F（待 .75 恢复）。**WAITING: 0**。
+> 🚀 wake#36600 2026-12-13 13:50 · **P13 step 2650/3006 · 报告 v380**：
+> P13 Balanced SFT 训练中（PID **2835723** · GPU7 · step ~2650/3006 · avg10=0.0095 · ~7.21s/step · ETA ~14:33）· `stage3_p13_balanced.py --stage all`（训练→eval 3-run→McNemar vs P7/P0 全自动）。
+> 报告 `reports/report_vision_progress_20261208_zh.html` v380 更新：P13 step 2650 · infra 13:50 验证 36.15:22 CLOSED · MCP :18888 OPEN。
+> **下一步**：P13 训练完成（~14:33）→ 自动 eval 3-run + McNemar → 更新报告 + 论文 · 方案 A/F（待 .75 恢复）。**WAITING: 0**。
 
-> 📦 wake#32500（2026-12-13 09:11 · P13 step 620 · 报告 v344）已降级至下方历史区。
+> 📦 wake#36300（2026-12-13 13:15 · P13 step 2550 · 报告 v378）已降级至下方历史区。
 
 > 📦 wake#31600（2026-12-13 08:25 · P13 step 150 · 报告 v338）已降级至下方历史区。
 
@@ -166,13 +163,13 @@ WAITING: 0
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | P0-P12 全闭合 ✅ · V2 3-run 完成 ✅ · P13 Balanced SFT 训练中 · wake#32900 |
+| PHASE | P0-P12 全闭合 ✅ · V2 3-run 完成 ✅ · P13 Balanced SFT 训练中 · wake#36000 |
 | WAITING | 0 |
 | 已完成 | P0-P12 全闭合✅ · 论文 P0-P12 回填+clean compile✅ · V2 3-run 完成（BL 20.34%±0.18% / P7 67.41%±0% / p≈0***）✅ · P12 DPO 80.0%±0% vs P7 NS vs P8 p=0.001 ***✅ · P11 77.5% vs P10 p=1.0✅ · P10 77.5% vs P0 p=0.0004✅ · P9 80.0% NS✅ · P8 GRPO 70.83% vs P7 p=0.0026✅ · P7 82.5% 新高✅ · P6 76.67%✅ · WaveView p=0.008✅ · 方法论报告✅ · 评测集 120→313 题 18 技能✅ |
-| 当前动作 | P13 Balanced SFT 训练中（PID 2835723 · GPU7 · step ~700/3006 · ETA ~14:15 · 训练→eval→McNemar 全自动） |
+| 当前动作 | P13 Balanced SFT 训练中（PID 2835723 · GPU7 · step ~2650/3006 · ETA ~14:33 · 训练→eval→McNemar 全自动） |
 | 下一步 | P13 eval 完成 → 更新报告 + 论文 · 方案 A/F（待 .75 恢复）· 硬骨头技能攻关 |
-| 阻塞 | .75+36.15 不可达=infra（2026-12-13 09:11 验证 CLOSED） |
-| 更新 | **2026-12-13 (wake#32900)**：P13 step 700 · 报告 v348 · infra 验证 · research 日报建议纳入。 |
+| 阻塞 | 36.15 不可达=infra（2026-12-13 13:50 验证 CLOSED） |
+| 更新 | **2026-12-13 (wake#36600)**：P13 step 2650 · 报告 v380 · infra 36.15 CLOSED · MCP :18888 OPEN。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。

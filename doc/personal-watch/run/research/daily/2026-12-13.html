@@ -45,9 +45,9 @@
 <div class="wrap">
 <header class="hero">
   <h1>论文观察日报 · 2026-12-13</h1>
-  <div class="sub">research 线 · 双轨（A 最新论文 50% / B 经典论文 50%）· <b>00:00 早报（r406）+ 03:00 补更（r407）+ 06:00 补更（r408）+ 09:00 补更（r409）</b> · 新日额度重置，A 轨一次收满 5/5</div>
-  <div class="meta">今日进度：A 轨 <b>5 / 5</b> ｜ B 轨 +12 → 830（r406 +3 / r407 +3 / r408 +3 / r409 +3）｜ 发信 3（r407 #336 Karger / r408 #337 Adve · #338 Clark）｜ 回信 0 新</div>
-  <div class="meta">数据源：arXiv API（<code>export.arxiv.org</code>）+ OpenAlex / Crossref · 生成时间：2026-12-13 09:0x CST ｜ 共 5 篇 A 轨推荐 + 12 篇 B 轨经典（r406 + r407 + r408 + r409）</div>
+  <div class="sub">research 线 · 双轨（A 最新论文 50% / B 经典论文 50%）· <b>00:00 早报（r406）+ 03:00 补更（r407）+ 06:00 补更（r408）+ 09:00 补更（r409）+ 12:00 补更（r410）</b> · 新日额度重置，A 轨一次收满 5/5</div>
+  <div class="meta">今日进度：A 轨 <b>5 / 5</b> ｜ B 轨 +15 → 833（r406 +3 / r407 +3 / r408 +3 / r409 +3 / r410 +3）｜ 发信 3（r407 #336 Karger / r408 #337 Adve · #338 Clark）｜ r410 回信 0 新</div>
+  <div class="meta">数据源：arXiv API（<code>export.arxiv.org</code>）+ OpenAlex / Crossref · 生成时间：2026-12-13 12:0x CST ｜ 共 5 篇 A 轨推荐 + 15 篇 B 轨经典（r406 + r407 + r408 + r409 + r410）</div>
 </header>
 <div class="note">⚠️ <b>推荐 = 待读线索，非结论</b>。所有论文数字均为<b>作者自报</b>，本线<b>未复现</b>；A 轨每条 abs 均实测 <code>HTTP 200</code> + <code>Content-Type: application/atom+xml</code> + 有真实 <code>published</code>（铁律「200 ≠ 有料」）；PDF 仅给链接、未逐篇落盘。B 轨被引数 OpenAlex + Crossref 双源核验并标注查询日。</div>
 
@@ -332,6 +332,57 @@
 <tr><td><b>data</b></td><td>① 数据管线崩溃一致性：checkpoint + WAL + redo/补偿（#830），恢复「重复历史」再撤销未提交；② 跨机数据台账用全局单调时间戳 + 误差界（#828）；③ 预取/缓存按 working set 估（#829）。</td></tr>
 <tr><td><b>zhulong</b></td><td>① 体温计多轮 run / ledger 跨机记账参照 TrueTime「不确定性上界 + 等待」换可证顺序（#828）；② 长时评测支持断点续跑与部分回滚（#830），不整批重来。</td></tr>
 <tr><td><b>designflow</b></td><td>① 造题/判分的批处理中断后可恢复（#830 的 redo/undo 思路），部分失败不拖垮整批；② 跨 shard 去重/合并用确定性全局序号（#828），防跨机乱序导致「一料多题」漏判。</td></tr>
+ </table>
+</div>
+
+<h3 class="sec">B 轨 · 经典论文（r410 · +3 → 833）</h3>
+
+<div class="card">
+  <h2><span class="tag b">B</span> #831 The Tail at Scale（尾延迟 · 大规模在线服务的尾延迟放大与对冲）</h2>
+  <table class="kv">
+    <tr><th>作者 / 年份</th><td>Jeffrey Dean · Luiz André Barroso（Google）· <b>2013</b></td></tr>
+    <tr><th>出处</th><td>Communications of the ACM 56(2):74–80｜DOI <a href="https://doi.org/10.1145/2408776.2408794">10.1145/2408776.2408794</a></td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>2674</b> / Crossref 1670（查询日 2026-12-13）— ≥500</td></tr>
+    <tr><th>一句话贡献</th><td>请求 fan-out 到大量服务器后，<b>响应时间由最慢的少数（p99/p99.9）决定</b>而非平均值；剖析<b>尾延迟放大</b>成因（共享资源排队、后台任务抢占、慢节点），对策：<b>对冲请求（hedged requests，多副本再发取先到）/ tied requests、微分区、分层优先级队列、慢节点剔除</b>。核心洞见：<b>优化均值远远不够，必须显式压制尾延迟</b>。</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>harness（主 · 分布式/agent 多步评测按 p99/max 而非均值；跨 worker fan-out 的尾延迟；对冲/超时/重试）/ zhulong（次 · 体温计多轮 run 的尾延迟 SLO 与慢轮剔除）/ data（次 · 数据管线长尾 straggler 缓解）</b>。动作：评测/agent 耗时报 p50/p99/max 不只 mean；跨 worker 慢任务用 hedge + 超时；慢/超时归 infra（铁律 2）。</td></tr>
+    <tr><th>核验</th><td>OpenAlex 200（2674；2 作者）+ Crossref 200（1670；CACM 56(2):74–80，2013-02）+ DOI；无 arXiv；PDF 未取（贡献据摘要/题名 + 公认表述）；条目级查重 0。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2><span class="tag b">B</span> #832 Impossibility of Distributed Consensus with One Faulty Process（FLP 不可能性 · 异步共识的理论边界）</h2>
+  <table class="kv">
+    <tr><th>作者 / 年份</th><td>Michael J. Fischer · Nancy A. Lynch · Michael S. Paterson（MIT / Stanford / Warwick〔论文时〕）· <b>1985</b></td></tr>
+    <tr><th>出处</th><td>Journal of the ACM 32(2):374–382｜DOI <a href="https://doi.org/10.1145/3149.214121">10.1145/3149.214121</a></td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>5545</b> / Crossref 3160（查询日 2026-12-13）— ≥500</td></tr>
+    <tr><th>一句话贡献</th><td><b>FLP 不可能性定理</b>：<b>完全异步</b>（无时限、消息任意延迟但最终送达）+ <b>至多一个进程崩溃</b>下，<b>不存在</b>同时保证 <b>safety（一致性）</b>与 <b>liveness（终止性）</b>的<b>确定性</b>共识算法；即确定性 / 终止性 / 容错三者不可兼得。它解释了为何实际系统必须引入<b>部分同步 / 超时 / 随机化 / 失败检测器</b>，是 Paxos(#816)/Raft/CAP(#821) 之外的理论基石。</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>data（主 · 分布式训练/评测协调不能假设「异步下必有确定结论」；需超时/租约/失败检测器，把「无进展」当 infra 而非能力）/ harness（次 · 分布式评测协调器分区下可能无法达成一致，需显式超时与降级）/ zhulong（次 · 多 worker 记账的终止性保证需部分同步假设）</b>。动作：写明同步假设；用 timeout/租约/随机退避/leader 心跳实现 failure detector 并声明完备性假设；分区下无法进展归 infra（铁律 2）。</td></tr>
+    <tr><th>核验</th><td>OpenAlex 200（5545；3 作者）+ Crossref 200（3160；JACM 32(2):374–382，1985-04）+ DOI；无 arXiv；PDF 未取（贡献据摘要/题名 + 公认表述）；条目级查重 0。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2><span class="tag b">B</span> #833 Sagas（长活事务 · 用补偿动作替代全局回滚的部分回滚）</h2>
+  <table class="kv">
+    <tr><th>作者 / 年份</th><td>Héctor García-Molina · Kenneth Salem（Princeton〔论文时〕）· <b>1987</b></td></tr>
+    <tr><th>出处</th><td>ACM SIGMOD '87 pp.249–259｜DOI <a href="https://doi.org/10.1145/38713.38742">10.1145/38713.38742</a></td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>736</b> / Crossref 432（查询日 2026-12-13）— ≥500</td></tr>
+    <tr><th>一句话贡献</th><td>提出 <b>saga（长活事务）= 一串可按序执行的子事务 <code>T1…Tn</code></b>，每个子事务配一个<b>补偿动作 <code>Ci</code></b>；正常顺序执行，中途失败则<b>逆序补偿已完成子事务</b>（而非全局回滚），在<b>长时间/分布式事务</b>中换取<b>部分回滚 + 并发/可用性</b>，避免长事务长期持锁。核心洞见：<b>用「补偿」替代「回滚」</b>，把长事务拆成可回退的步骤集合；微服务 Saga 模式即源于此。</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>harness（主 · 长评测/多步 agent 任务建模为 saga：失败逆序补偿已完成步骤而不整批重跑；与 ARIES #830 的 undo/部分回滚互补）/ data（次 · 长数据管线部分失败只补偿受影响步骤）/ zhulong（次 · 长时评测多轮/多 worker 部分回滚，避免整批作废）</b>。动作：把长评测/agent 多步执行拆成显式步骤 + 每步补偿，失败逆序补偿；与 ARIES(#830) 区分（崩溃恢复 vs 业务级补偿）；补偿须幂等并记录已完成步骤；与端到端论证(#827) 合成「可恢复/可回退长流程」判据。</td></tr>
+    <tr><th>核验</th><td>OpenAlex 200（736；2 作者）+ Crossref 200（432；SIGMOD '87 pp.249–259，1987）+ DOI；无 arXiv；PDF 未取（贡献据摘要/题名 + 公认表述）；条目级查重 0。</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">对各线的可执行建议（r410 · B 轨补充）</h3>
+<div class="card">
+<table class="lines">
+<tr><th>线</th><th>可执行建议（本轮 B 轨 #831/#832/#833 相关）</th></tr>
+<tr><td><b>pretrain</b></td><td>① 分布式训练协调写明<b>同步假设</b>（#832），用超时/租约/failure detector，别默认异步下必能达成一致；② 训练长任务按 <b>saga</b>（#833）拆步 + 补偿，单步失败不整批重来；③ 吞吐骤降先按 <b>p99/尾延迟</b>（#831）定位 straggler，别只信平均。</td></tr>
+<tr><td><b>vision</b></td><td>① 视觉评测/多 worker 合并按 <b>p99/max</b>（#831）看尾延迟，别只看均值；② WaveView 多步流程用 <b>saga</b>（#833）显式步骤 + 部分回滚；③ 协调器写明同步假设（#832）。</td></tr>
+<tr><td><b>harness</b></td><td>① 评测耗时报 <b>p50/p99/max</b> + 对冲/超时（#831）；② 长评测用 <b>saga</b>（#833）显式步骤 + 逆序补偿，不整批重跑；③ 协调器写明同步假设与 failure detector（#832），分区下无进展归 infra。</td></tr>
+<tr><td><b>data</b></td><td>① 数据管线长尾 <b>straggler</b>（#831）与 saga 补偿（#833）止损受影响步骤；② 分布式台账协调写明同步假设（#832）；③ 与 Spanner(#828)/ARIES(#830) 合成「一致性/恢复/尾延迟」视角。</td></tr>
+<tr><td><b>zhulong</b></td><td>① 体温计破均值看 <b>p99/max</b>（#831）；② 长时评测断点续跑 + <b>saga</b> 部分回滚（#833）；③ 多 worker 记账终止性需部分同步假设（#832）。</td></tr>
+<tr><td><b>designflow</b></td><td>① 造题/判分批处理用 <b>saga</b>（#833）部分失败不拖垮整批；② 跨 shard 合并慢 shard 用 <b>hedge</b>（#831）；③ 协调器超时/降级并写明同步假设（#832）。</td></tr>
 </table>
 </div>
 
@@ -354,7 +405,7 @@
 
 <footer>
 <p>research 线 · 观察哨（personal-watch）｜ 本页自包含、零外链依赖（arXiv / DOI 链接除外）｜ 推荐 = 待读线索，非结论；数字均为作者自报、本线未复现。</p>
-<p>口径：A 轨「借鉴」看与 BaiZe/ZhuLong 在研工作相关性，「科普」看大众可否一句话接住；B 轨经典被引数 OpenAlex + Crossref 双源、标注查询日，禁止跨源比较。news_ready 1 条 / voice_ready 0 条。B 轨累计 830 篇（r407 +3 一致性哈希/逻辑时钟/布谷鸟哈希 · r408 +3 LLVM/BLAS/端到端论证 · r409 +3 Spanner/工作集/ARIES）；发信 3 封（r407 #336 Karger / r408 #337 Adve · #338 Clark，均 A 级明文邮箱）；r409 新经典作者无 A 级明文现行邮箱 ⇒ 只建档不发、不猜地址。</p>
+<p>口径：A 轨「借鉴」看与 BaiZe/ZhuLong 在研工作相关性，「科普」看大众可否一句话接住；B 轨经典被引数 OpenAlex + Crossref 双源、标注查询日，禁止跨源比较。news_ready 1 条 / voice_ready 0 条。B 轨累计 833 篇（r407 +3 一致性哈希/逻辑时钟/布谷鸟哈希 · r408 +3 LLVM/BLAS/端到端论证 · r409 +3 Spanner/工作集/ARIES · r410 +3 尾延迟/FLP 不可能性/Sagas）；发信 3 封（r407 #336 Karger / r408 #337 Adve · #338 Clark，均 A 级明文邮箱）；r409/r410 新经典作者（含 Dean/Barroso/Fischer/Lynch/Paterson/García-Molina/Salem）无 A 级明文现行邮箱 ⇒ 只建档不发、不猜地址。</p>
 </footer>
 </div>
 </body>

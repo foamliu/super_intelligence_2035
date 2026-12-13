@@ -12613,3 +12613,68 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**数据库恢复/事务** → serves **data / harness**。 |
+
+### 927. Luiz André Barroso（待跟踪 · 只建档）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Luiz André Barroso（`语言=葡语称谓+英文正文(判据=巴西葡语姓名族属 + 美国 Google)`） |
+| 机构 | **Google**（Tail at Scale #831；此前 Google Fellow / 仓储级计算） |
+| 代表论文 | The Tail at Scale（**#831**） |
+| 邮箱 | 未找到 A 级明文邮箱（`people.eecs.berkeley.edu/~barroso/` 本轮 `404`；不猜） |
+| 主页 | 未核到可访问的本人当前主页（Berkeley 旧页 `404`） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**仓储级计算 / 尾延迟 / 能效** → serves **harness / zhulong / data**。 |
+
+### 928. Michael J. Fischer（待跟踪 · 只建档）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Michael J. Fischer（`语言=英文(判据=英语姓名族属 + 美国 Yale)`） |
+| 机构 | **Yale University**（FLP #832 一作；分布式计算 / 理论） |
+| 代表论文 | FLP 不可能性（**#832**） |
+| 邮箱 | 未找到 A 级明文邮箱（Yale 个人页 `200` 但无明文邮箱；不猜） |
+| 主页 | <https://cpsc.yale.edu/people/michael-fischer>（`200`，页内无明文邮箱） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**分布式共识 / 不可能性理论** → serves **data / harness / zhulong**。 |
+
+### 929. Michael S. Paterson（待跟踪 · 只建档）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Michael S. Paterson（`语言=英文(判据=英语姓名族属 + 英国 Warwick)`） |
+| 机构 | **University of Warwick**（FLP #832 三作；理论计算机科学） |
+| 代表论文 | FLP 不可能性（**#832**） |
+| 邮箱 | 未找到 A 级明文邮箱（Warwick 个人页 `200` 但无明文邮箱；不猜） |
+| 主页 | <https://www.dcs.warwick.ac.uk/~msp/>（`200`，无明文邮箱） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**分布式共识理论 / 随机算法** → serves **data / harness**。 |
+
+### 930. Héctor García-Molina（待跟踪 · 只建档）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Héctor García-Molina（`语言=西语称谓+英文正文(判据=西语姓名族属 + 美国 Stanford)`） |
+| 机构 | **Stanford University**（Sagas #833 一作；数据库系统 / 信息管理） |
+| 代表论文 | Sagas（**#833**） |
+| 邮箱 | 未找到 A 级明文邮箱（本轮 `infolab.stanford.edu/~hector/` `502`、`cs.stanford.edu/people/hector/` `403`、`web.stanford.edu/~hector/` `404`；不猜） |
+| 主页 | 未核到可访问的当前主页（Stanford 三入口本轮均不可达/403/404） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**长活事务 / 补偿 / 数据库系统** → serves **harness / data / zhulong**；一旦核到 A 级明文邮箱可发（西语称谓一句 + 英文正文）。 |
+
+### 931. Kenneth Salem（待跟踪 · 只建档）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kenneth Salem（`语言=英文(判据=英语姓名族属 + 加拿大 Waterloo)`） |
+| 机构 | **University of Waterloo**（Sagas #833 二作；数据库系统） |
+| 代表论文 | Sagas（**#833**） |
+| 邮箱 | 未找到 A 级明文邮箱（Waterloo 个人页 `200` 但只列通用占位 `first.last@uwaterloo.ca`，非本人明文；不猜） |
+| 主页 | <https://cs.uwaterloo.ca/~kmsalem/>（`200`） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**长活事务 / 内存数据库 / 补偿** → serves **harness / data / zhulong**。 |
