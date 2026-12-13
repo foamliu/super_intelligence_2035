@@ -5,9 +5,15 @@
 
 WAITING: 0
 
-> 🟡 **wake1665（2026-12-13 17:27 · sandbox .75 still deadlocked · no actionable work · exit）**：
-> - Sandbox .75: tunnel ports 8664/8665/8653/8669 OPEN locally (SSH tunnel PID 2832926 alive), GET returns 200 `{"status":"ok","sandbox_host":"10.129.32.75"}`, but **POST /v1/run_code still hangs** (25s timeout tested). Direct IP 10.129.32.75:8664 CLOSED/unreachable. 36.15:8667 also times out now.
-> - Same conclusion as wake1664: **No actionable work**. Survey2 reeval blocked, main SFT/RL blocked pretrain ckpt ETA≈2027-01-03. **Exit.**
+> 🟡 **wake1666（2026-12-13 17:40 · sandbox .75 still down (100% packet loss from 36.15) · no actionable work · exit）**：
+> - Sandbox .75: tunnel ports 8653/8664/8665/8669 OPEN locally (tunnel PID 2832926 alive), GET returns 200, but **POST /v1/run_code returns HTTP 504** (sandbox timeout after 60s). From 36.15: ping .75 = **100% packet loss**, POST .75:8668 = HTTP 000 (connection failed). **.75 completely down at network level**.
+> - 36.15:8667 alt sandbox: POST returns HTTP 200 but **FileNotFoundError** (broken pyAether subprocess exec, owned by app.e0023936). Not usable.
+> - Survey2 codegen .py counts: llama-3.2-3b=0 / minicpm5-1b=6 / minicpm5-2b=131 / lfm2.5-8b-a1b=73 / nemotron=159 / lfm2.5-2.6b=87 / gemma-4-e2b=121 / qwen4-35b-a3b=108 / granite=0(capability fail).
+> - Infra UP: tunnel PID 2832926 alive / RAG :9003 healthy (4049 api_desc + 5035 skill_desc) / MCP :18888 listening.
+> - GPU: GPU0-3=root SGLang(Qwen3.8-27B) / GPU4-6=FREE / GPU7=vision(5.3GB).
+> - **No actionable work**: sandbox .75 down >72h since 12-12 16:20, survey2 reeval blocked, main SFT/RL blocked pretrain ckpt ETA≈2027-01-03. **Exit.**
+
+> 📦 **wake1664-1665（2026-12-13 17:15-17:27 · sandbox .75 deadlocked/closed · no actionable work · exit）**→ 要点：.75 ports oscillate (open→closed→open) but POST /v1/run_code consistently hangs/504. 36.15:8667 FileNotFoundError. Same conclusion: no actionable work.
 
 > 📦 **wake1664（2026-12-13 17:15 · sandbox .75 WORSE — all ports now closed · no actionable work · exit）**：
 > - Sandbox .75: **ALL ports closed** (8650-8670 scanned from 36.15, all closed). Previously GET / returned 200 OK but POST /v1/run_code hung (deadlocked); now .75 is completely unreachable. Port 22 SSH still timeout. **Infra failure (铁律2), >72h since 12-12 16:20, worsening**.
@@ -96,7 +102,7 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake1665。**🟡 sandbox .75 still deadlocked (GET 200, POST hangs) · GPU4-6 FREE**。**完整 survey1 结果**：GLM-5.2(cloud)=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(capability) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain step≈474k/700k ETA≈2027-01-03。
+- PHASE: posttrain-wake1666。**🟡 sandbox .75 down (100% packet loss from 36.15, POST 504) · GPU4-6 FREE**。**完整 survey1 结果**：GLM-5.2(cloud)=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(capability) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain step≈474k/700k ETA≈2027-01-03。
   - 已完成: P0-P3预备✅;R1-R211✅;A0 5-run✅;A1 5-run✅;**survey1 17模型全部闭合✅**;GLM-5.2 4-run✅(73.42%);**HTML 报告 17 模型最终版✅**;**survey2 #1-9 ALL codegen COMPLETE✅** (8 JSONLs 158-each + granite 0 .py capability fail); all 4 model downloads complete; 12-09 order 7 models ALL DONE (survey1).
   - **阻塞**: sandbox .75 ALL ports closed (was deadlocked, now completely unreachable; >72h since 12-12 16:20). Cannot SSH (port 22 timeout), service owned by another user, no sudo. 36.15 alt sandbox (port 8667) broken (FileNotFoundError). **Infra failure (铁律2)**, not capability. Reeval script `baize_posttrain_survey2_reeval.sh` auto-aborts on failure.
   - 下一步: **1) Recheck .75 ports — if any open → test POST /v1/run_code → if 200 → `bash baize_posttrain_survey2_reeval.sh`; 2) If still all closed → no actionable work, exit; 3) 主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-03**。
