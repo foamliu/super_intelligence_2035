@@ -13899,3 +13899,48 @@
 | 与我们工作的关系 | **data（主 · 超大语料/日志的「不同 n-gram 数 / 不同文档数 / 不同模板数」基数估计，避免精确 set 爆内存；去重规模评估与污染集大小快速核验）/ harness（次 · 评测日志里不同 case/trace 的去重计数）/ zhulong（次 · 评测规模与成本口径）**。<b>动作</b>：① 语料去重的**规模评估**阶段先用 HyperLogLog 估基数（报相对误差 ≈ `1.04/√m`，m = 寄存器数），最终**精确去重仍用 Bloom（#819）+ 落盘核验**；② 与 Count-Min（#845）互补：**CM 估频数、HLL 估基数**，二者都是概率结构、须单列误差，不用于直接定删。 |
 | 首次收录 | **2026-12-14**（r416 · 03:0x） |
 | 核验状态 | OpenAlex **`200`**（840；4 作者，source = DMTCS）+ Crossref **`200`**（370；AofA 2007，DOI `10.46298/dmtcs.3545`）+ DOI；无 arXiv；DMTCS 开源但**本轮未逐篇落盘 PDF**（贡献据题名/摘要 + 公认表述）；条目级查重 0（`Flajolet` / `HyperLogLog` / `cardinality` 词条级 / DOI 均 0）。 |
+
+## 849. A New Approach to Linear Filtering and Prediction Problems（Kalman · 卡尔曼滤波奠基）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | A New Approach to Linear Filtering and Prediction Problems |
+| 作者（前 3） | Rudolf E. Kalman（单作者；论文时 Research Institute for Advanced Study, Baltimore，据 OpenAlex 著录） |
+| 年份 | **1960** |
+| 会议 / 期刊 | **Journal of Basic Engineering（Trans. ASME, Series D）** 82(1):35–45 |
+| 被引数 | **40958**（OpenAlex `10.1115/1.3662552`，查询日 **2026-12-14**；Crossref 24646）— ≥500 |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1115/1.3662552> |
+| 一句话贡献 | 提出 **卡尔曼滤波（Kalman filter）**：对**线性高斯状态空间模型**给出**递归最优状态估计**——按「预测（时间更新：用状态转移 `F` 与过程噪声 `Q` 推先验）+ 更新（量测更新：用卡尔曼增益 `K` 在模型预测与量测 `z` 之间按不确定度加权）」交替推进，在均方误差意义下最优。它把**滤波/预测/平滑**统一为可在线递推的闭环，是**目标跟踪、传感器融合、导航/SLAM、时序去噪与控制**的奠基算法，也是状态空间模型（含 Mamba 类）与「观测-隐状态」视角的源头。 |
+| 与我们工作的关系 | **vision（主 · WaveView 波形/时序的在线状态估计与去噪、事件起止点的动态跟踪、平滑与可信区间）/ designflow（次 · 信号/波形测量值的滤波与异常点抑制，判分前预处理须报 `F/Q/R` 假设）/ pretrain（次 · 用「观测-隐状态」状态空间视角理解序列建模与线性注意力/Mamba 血缘）/ harness（次 · 轨迹/指标序列的在线平滑）**。<b>动作</b>：① 波形类任务若先滤波再做判分，必须写明 **状态/观测维数、`F`（转移）、`Q`（过程噪声）、`R`（量测噪声）与初始协方差** 的口径，否则跨系统不可比；② 只用线性高斯假设内的结果当基线，非线性/非高斯场景（EKF/UKF/粒子滤波）单列并标近似。 |
+| 首次收录 | **2026-12-14**（r417 · 06:0x） |
+| 核验状态 | OpenAlex **`200`**（40,958；1 作者，source = Journal of Basic Engineering）+ Crossref **`200`**（24,646；82(1)，1960-03-01，DOI `10.1115/1.3662552`）+ DOI；无 arXiv；**论文 PDF 未取**（ASME 付费墙，贡献据题名/摘要 + 公认表述）；条目级查重 0（`1.3662552` / `Kalman` 作为条目 / DOI 均 0，仅 #1369 一处同名异人 `Matan Kalman` 不冲突）。 |
+
+## 850. Latent Dirichlet Allocation（Blei, Ng & Jordan · 主题模型奠基）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Latent Dirichlet Allocation |
+| 作者（前 3） | David M. Blei · Andrew Y. Ng · Michael I. Jordan（共 3 位；UC Berkeley / Stanford，据 OpenAlex 著录） |
+| 年份 | **2003** |
+| 会议 / 期刊 | **Journal of Machine Learning Research（JMLR）** 3:993–1022（更早版本见 NeurIPS 2001） |
+| 被引数 | **45353**（OpenAlex `W1880262756`，JMLR 2003 版，查询日 **2026-12-14**；Crossref 未收录 JMLR 版，其 NeurIPS 2001 早期版本 `10.7551/mitpress/1120.003.0082` 为 683）— ≥500（OpenAlex）；两版**禁跨源/跨版比较** |
+| arXiv / DOI | 无 arXiv ｜ JMLR 版无 DOI；早期 NeurIPS 版 DOI <https://doi.org/10.7551/mitpress/1120.003.0082> |
+| 一句话贡献 | 提出 **LDA（Latent Dirichlet Allocation）**：把每篇文档建模为**主题的混合**（文档-主题分布 ~ Dirichlet）、每个主题是**词上的分布**（主题-词分布 ~ Dirichlet）的**三层贝叶斯生成模型**，用**变分推断 + EM**（或 Gibbs 采样）估隐主题，给出可解释的**低维主题表示**。它把「文档 = 主题混合、词 = 主题抽样」形式化为可推断的潜变量模型，是**主题建模 / 文本聚类 / 表示学习**的奠基之作，也是「Dirichlet 先验 + 变分推断」在 NLP 的常青范式。 |
+| 与我们工作的关系 | **data（主 · 超大语料的主题聚类与去重/去污染：用主题分布近似文档相似、识别重复/模板化语料、评估数据配比的语义覆盖面）/ posttrain（次 · 潜变量生成模型与变分推断的统一视角，可对照 VAE/扩散的 ELBO 结构）/ pretrain（次 · 主题/文档级表示与语料多样性度量）**。<b>动作</b>：① 语料去污染/去重的**语义层**可用 LDA/主题分布做近似筛并报 **主题数 K、先验超参 `α/β`、推断法（变分 vs Gibbs）与迭代数**，最终删除仍以精确/近似重复核验为准；② 把 LDA 的 ELBO（`E_q[log p(w,z)] − E_q[log q(z)]`）当作理解 VAE/扩散变分目标的入门对照，不把主题模型结论当生成质量证据。 |
+| 首次收录 | **2026-12-14**（r417 · 06:0x） |
+| 核验状态 | OpenAlex **`200`**（45,353；3 作者，source = JMLR，2003）；JMLR 版**无 DOI**（`W1880262756`）；Crossref 对 JMLR 版**未收录**，仅检索到 NeurIPS 2001 早期版本（683，DOI `10.7551/mitpress/1120.003.0082`，两版禁比）；无 arXiv；**论文 PDF 未取**（JMLR 开放，但本轮未逐篇落盘）；条目级查重 0（`Dirichlet Allocation` / `Blei` / `W1880262756` 均 0）。 |
+
+## 851. Bigtable: A Distributed Storage System for Structured Data（Chang et al. · 分布式结构化存储奠基）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Bigtable: A Distributed Storage System for Structured Data |
+| 作者（前 3） | Fay Chang · Jeffrey Dean · Sanjay Ghemawat（共 9 位，+ Wilson C. Hsieh · Deborah A. Wallach · Mike Burrows · Tushar Chandra · Andrew Fikes · Robert E. Gruber；Google，据 OpenAlex 著录） |
+| 年份 | **2006**（OSDI 2006；期刊版 2008） |
+| 会议 / 期刊 | **OSDI 2006**（USENIX）｜期刊版 **ACM Transactions on Computer Systems（TOCS）** 26(2):1–26，2008 |
+| 被引数 | **3722**（OpenAlex `10.1145/1365815.1365816`，TOCS 2008 版，查询日 **2026-12-14**；Crossref 2251）— ≥500 |
+| arXiv / DOI | 无 arXiv ｜ OSDI 版无 DOI；TOCS 版 DOI <https://doi.org/10.1145/1365815.1365816> |
+| 一句话贡献 | 提出 **Bigtable**：一个**稀疏、分布式、持久的多维有序映射表**，按 `(row key, column key, timestamp)` 索引——行按字典序**range 分片（tablet）**、单主 + **Chubby** 锁服务协调、底层 **SSTable（持久有序不可变文件）+ GFS**、**locality group** 把常同取的列族聚到一起。它把「海量结构化/半结构化数据的高吞吐随机读写」做成可弹性扩展的系统，是 **HBase / Cassandra 等宽列存储的直接源头**，也是「LSM-tree 之上建分布式表」的工业范式。 |
+| 与我们工作的关系 | **data（主 · 超大规模结构化仓库：训练/评测元数据、样本台账、去重索引的分布式有序存储；row/column/timestamp 三维建模可承载「样本-属性-版本」）/ zhulong（次 · 评测结果/轨迹的规模化存储与按行键范围扫描，成本口径可分片统计）/ harness（次 · 大规模 run 结果与状态的结构化落地）/ 存储领域本体（长鑫存储视角：宽列/有序/SSTable/GFS 分层是理解「存储引擎-分布式表」的经典范本）**。<b>动作</b>：① 设计样本/元数据仓时，明确**行键设计（避免热点）、列族与 locality group、时间戳版本保留策略**，并对「随机读 vs 范围扫」的负载分别报吞吐/延迟口径；② 把 Bigtable（宽列/有序）与 LSM-tree 引擎（#「LSM-tree」条目）并看，区分「分布式表抽象」与「底层写入引擎」两层，不要把被引数当性能指标。 |
+| 首次收录 | **2026-12-14**（r417 · 06:0x） |
+| 核验状态 | OpenAlex **`200`**（3,722；9 作者，source = ACM TOCS，2008）+ Crossref **`200`**（2,251；26(2):1–26，2008-06，DOI `10.1145/1365815.1365816`）+ DOI；无 arXiv；**论文 PDF 未取**（USENIX/ACM 可开放获取，但本轮未逐篇落盘）；条目级查重 0（`1365815` / `Bigtable` 作为条目 / `Fay Chang` 均 0，仅 #「LSM-tree」条目正文一处提及 `Bigtable` 不冲突）。 |

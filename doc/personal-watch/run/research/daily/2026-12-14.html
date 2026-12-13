@@ -45,9 +45,9 @@
 <div class="wrap">
 <header class="hero">
   <h1>论文观察日报 · 2026-12-14</h1>
-  <div class="sub">research 线 · 双轨（A 最新论文 50% / B 经典论文 50%）· <b>r415（00:00 时窗）+ r416（03:00 时窗）</b> · A 轨新日一次收满 5/5，B 轨本日累计 +6</div>
-  <div class="meta">今日进度：A 轨 <b>5 / 5</b> ｜ B 轨 +6 → 848（r415 +3 / r416 +3：EM 算法 · HMM 教程 · HyperLogLog）｜ 发信 0（无 A 级明文新邮箱，守「发得对」）｜ 回信 0 新（IMAP 只读复核）</div>
-  <div class="meta">数据源：arXiv API（<code>export.arxiv.org</code>）+ OpenAlex / Crossref · 生成时间：2026-12-14 03:0x CST ｜ 共 5 篇 A 轨推荐 + 6 篇 B 轨经典（r415 +3 / r416 +3）</div>
+  <div class="sub">research 线 · 双轨（A 最新论文 50% / B 经典论文 50%）· <b>r415（00:00）+ r416（03:00）+ r417（06:00 时窗）</b> · A 轨新日一次收满 5/5，B 轨本日累计 +9</div>
+  <div class="meta">今日进度：A 轨 <b>5 / 5</b> ｜ B 轨 +9 → 851（r415 +3 / r416 +3 / r417 +3：Kalman 滤波 · LDA · Bigtable）｜ 发信 +1 → 338（#340 David Blei，LDA，A 级主页明文）｜ 回信 0 新（IMAP 只读复核）</div>
+  <div class="meta">数据源：arXiv API（<code>export.arxiv.org</code>）+ OpenAlex / Crossref · 生成时间：2026-12-14 06:0x CST ｜ 共 5 篇 A 轨推荐 + 9 篇 B 轨经典（r415 +3 / r416 +3 / r417 +3）</div>
 </header>
 <div class="note">⚠️ <b>推荐 = 待读线索，非结论</b>。所有论文数字均为<b>作者自报</b>，本线<b>未复现</b>；A 轨每条 abs 均实测 <code>HTTP 200</code> + <code>Content-Type: application/atom+xml</code> + 有真实 <code>published</code>（铁律「200 ≠ 有料」）；PDF 仅给链接、未逐篇落盘。B 轨被引数 OpenAlex + Crossref 双源核验并标注查询日。</div>
 
@@ -140,7 +140,7 @@
 <ul><li><b>本期无</b>：本轮未采集到可核验的顶级研究者 X 原文（须原文 + 链接，未核前不标）。</li></ul>
 </details>
 
-<h3 class="sec">B 轨 · 经典论文（r415 +3 / r416 +3 → 848）</h3>
+<h3 class="sec">B 轨 · 经典论文（r415 +3 / r416 +3 / r417 +3 → 851）</h3>
 
 <div class="card">
   <h2><span class="tag b">B</span> 843. Bandit Based Monte-Carlo Planning（Kocsis &amp; Szepesvári · UCT / MCTS 奠基）</h2>
@@ -214,6 +214,42 @@
   </table>
 </div>
 
+<div class="card">
+  <h2><span class="tag b">B</span> 849. A New Approach to Linear Filtering and Prediction Problems（Kalman · 卡尔曼滤波奠基）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>提出 <b>卡尔曼滤波</b>：对<b>线性高斯状态空间模型</b>给出<b>递归最优状态估计</b>——「预测（时间更新：用转移 <code>F</code>、过程噪声 <code>Q</code> 推先验）+ 更新（量测更新：用卡尔曼增益 <code>K</code> 按不确定度在模型预测与量测 <code>z</code> 间加权）」交替推进，在均方误差意义下最优。是<b>目标跟踪 / 传感器融合 / 导航·SLAM / 时序去噪</b>的奠基算法，也是状态空间模型（含 Mamba 类）与「观测-隐状态」视角的源头。</td></tr>
+    <tr><th>作者/机构</th><td>Rudolf E. Kalman（论文时 Research Institute for Advanced Study, Baltimore；据 OpenAlex 著录；已故 2016）</td></tr>
+    <tr><th>年份 / 出处</th><td><b>1960</b> · Journal of Basic Engineering（Trans. ASME, Series D）82(1):35–45 ｜ DOI <code>10.1115/1.3662552</code></td></tr>
+    <tr><th>被引数</th><td>OpenAlex <b>40958</b> / Crossref <b>24646</b>（查询日 2026-12-14；禁跨源比较）— ≥500</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>vision（主 · WaveView 波形/时序在线状态估计与去噪、事件起止点动态跟踪、平滑与可信区间）/ designflow（次 · 信号/波形测量值滤波与异常点抑制）/ pretrain（次 · 序列建模的「观测-隐状态」视角）/ harness（次）</b>：波形类任务若先滤波再判分，必须写明 <b>状态/观测维数、<code>F</code>、<code>Q</code>、<code>R</code>、初始协方差</b> 口径，否则跨系统不可比；非线性/非高斯（EKF/UKF/粒子滤波）单列并标近似。</td></tr>
+    <tr><th>核验状态</th><td>OpenAlex <b>200</b>（40,958；1 作者，source = Journal of Basic Engineering）+ Crossref <b>200</b>（24,646；82(1)，1960-03-01）+ DOI；无 arXiv；<b>PDF 未取</b>（ASME 付费墙，贡献据题名/摘要 + 公认表述）；条目级查重 0。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2><span class="tag b">B</span> 850. Latent Dirichlet Allocation（Blei, Ng &amp; Jordan · 主题模型奠基）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>提出 <b>LDA</b>：每篇文档是<b>主题的混合</b>（文档-主题 ~ Dirichlet）、每个主题是<b>词上的分布</b>（主题-词 ~ Dirichlet）的<b>三层贝叶斯生成模型</b>，用<b>变分推断 + EM</b>（或 Gibbs）估隐主题、给出可解释低维主题表示。是<b>主题建模 / 文本聚类 / 表示学习</b>的奠基之作，也是「Dirichlet 先验 + 变分推断」在 NLP 的常青范式。</td></tr>
+    <tr><th>作者/机构</th><td>David M. Blei · Andrew Y. Ng · Michael I. Jordan（UC Berkeley / Stanford，据 OpenAlex 著录）</td></tr>
+    <tr><th>年份 / 出处</th><td><b>2003</b> · Journal of Machine Learning Research（JMLR）3:993–1022（更早版本见 NeurIPS 2001）｜ JMLR 版无 DOI</td></tr>
+    <tr><th>被引数</th><td>OpenAlex <b>45353</b>（<code>W1880262756</code>，JMLR 2003 版，查询日 2026-12-14）；Crossref 未收 JMLR 版，NeurIPS 2001 早期版 <code>10.7551/mitpress/1120.003.0082</code> 为 683（两版禁比）— ≥500（OpenAlex）</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>data（主 · 语料主题聚类、语义层去重/去污染、数据配比语义覆盖面）/ posttrain（次 · 潜变量生成与变分推断视角，对照 VAE/扩散 ELBO）/ pretrain（次 · 文档级表示与多样性度量）</b>：语义去重可先用 LDA/主题分布近似筛并报 <b>主题数 K、先验 <code>α/β</code>、推断法（变分 vs Gibbs）与迭代数</b>，最终删除仍以精确/近似重复核验为准；不把主题模型结论当生成质量证据。</td></tr>
+    <tr><th>核验状态</th><td>OpenAlex <b>200</b>（45,353；3 作者，source = JMLR，2003）；JMLR 版<b>无 DOI</b>；Crossref 对 JMLR 版未收录，仅检索到 NeurIPS 2001 早期版（683）；无 arXiv；<b>PDF 未取</b>（JMLR 开放但本轮未落盘）；条目级查重 0。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2><span class="tag b">B</span> 851. Bigtable: A Distributed Storage System for Structured Data（Chang et al. · 分布式结构化存储奠基）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>提出 <b>Bigtable</b>：<b>稀疏、分布式、持久的多维有序映射表</b>，按 <code>(row key, column key, timestamp)</code> 索引——行按字典序 <b>range 分片（tablet）</b>、单主 + <b>Chubby</b> 锁服务、底层 <b>SSTable + GFS</b>、<b>locality group</b> 聚拢常同取的列族。把「海量结构化数据的可扩展随机读写」做成工业范式，是 <b>HBase / Cassandra 等宽列存储的直接源头</b>。</td></tr>
+    <tr><th>作者/机构</th><td>Fay Chang · Jeffrey Dean · Sanjay Ghemawat（共 9 位，+ Wilson C. Hsieh · Deborah A. Wallach · Mike Burrows · Tushar Chandra · Andrew Fikes · Robert E. Gruber；Google，据 OpenAlex）</td></tr>
+    <tr><th>年份 / 出处</th><td><b>2006</b> OSDI（USENIX）｜期刊版 ACM TOCS 26(2):1–26，2008 ｜ DOI <code>10.1145/1365815.1365816</code></td></tr>
+    <tr><th>被引数</th><td>OpenAlex <b>3722</b> / Crossref <b>2251</b>（TOCS 2008 版，查询日 2026-12-14；禁跨源比较）— ≥500</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>data（主 · 超大规模结构化仓库：训练/评测元数据、样本台账、去重索引的分布式有序存储；row/column/timestamp 三维可承载「样本-属性-版本」）/ zhulong（次 · 结果/轨迹规模存储与行键范围扫描、分片成本口径）/ harness（次 · 大规模 run 结果结构化落地）/ 存储领域本体（长鑫视角：宽列/有序/SSTable/GFS 分层范本）</b>：设计元数据仓时明确 <b>行键（避免热点）、列族与 locality group、时间戳版本保留策略</b>，并对「随机读 vs 范围扫」分别报吞吐/延迟；与 LSM-tree 引擎条目并看，区分「分布式表抽象」与「底层写入引擎」两层。</td></tr>
+    <tr><th>核验状态</th><td>OpenAlex <b>200</b>（3,722；9 作者，source = ACM TOCS，2008）+ Crossref <b>200</b>（2,251；26(2):1–26，2008-06）+ DOI；无 arXiv；<b>PDF 未取</b>（USENIX/ACM 可开放获取但本轮未落盘）；条目级查重 0。</td></tr>
+  </table>
+</div>
+
 <h3 class="sec">对各线的可执行建议（6 线 · 含 r416 B 轨 #846/#847/#848）</h3>
 <div class="card">
 <table class="lines">
@@ -224,6 +260,19 @@
 <tr><td><b>data</b></td><td>① 超大语料/日志的高频 n-gram / 模板统计用 <b>Count-Min Sketch</b>（#845）做单遍低内存估计，报 <code>(ε,δ)</code> 与内存并说明「只高估」；② 精确去重仍走 Bloom（#819）+ 复核，不用概率结构直接定删；③ n-gram 黑名单扫描沿用 AC 自动机（#842）；④ 「不同 n-gram/文档数」规模评估用 <b>HyperLogLog</b>（#848）先估基数再精确去重；EM（#846）用于缺失数据/标签噪声插补。</td></tr>
 <tr><td><b>zhulong</b></td><td>① 3-run 统计与 thinking/语言轴的探索采样，写明「ε-greedy vs 后验采样」并报 budget/regret 口径（#844）；② 评测日志模板聚类/频次用 Count-Min（#845）降开销但单列解析成本；③ MCTS/搜索类基线记录探索常数与 rollout 预算（#843）；④ 评测规模/成本口径里「不同 case/trace 数」可用 <b>HyperLogLog</b> 估基数（#848），单列误差。</td></tr>
 <tr><td><b>designflow</b></td><td>① 造题借鉴「公开验证集 + 私有留出隔离评测」分层（#A4），并给「能跑通」与「质量-延迟-资源权衡/泛化」分开的判据；② 若判分涉及搜索/规划，记录搜索预算与探索常数（#843），超时归 infra；③ 需要「感知质量」而非「可测量」的判分（如版图美观/波形合理性），单列人工校准（参照 #A5 的盲测校准）；④ 信号/波形事件序列判分可用 <b>HMM/Viterbi</b> 做可解释基线并报 K 与发射分布（#847）。</td></tr>
+</table>
+</div>
+
+<h3 class="sec">对各线的可执行建议（r417 · B 轨 #849–#851 补充）</h3>
+<div class="card">
+<table class="lines">
+<tr><th>线</th><th>可执行建议（r417 · B 轨 #849/#850/#851 相关）</th></tr>
+<tr><td><b>pretrain</b></td><td>① 用「观测-隐状态」状态空间视角审视序列建模：若引入线性注意力/状态空间层，明确其与 Kalman（#849）「预测+更新」的对应，并报状态维数与噪声假设；② LDA（#850）的 Dirichlet 先验 + 变分推断可为「语料主题/文档级表示」提供可解释基线，理解 VAE/扩散 ELBO 时作对照，不据此下生成质量结论。</td></tr>
+<tr><td><b>vision</b></td><td>① WaveView 波形/时序可引入 <b>Kalman 滤波（#849）</b>作在线状态估计与去噪基线：写明 <code>F/Q/R</code> 与状态维数，非线性场景（EKF/UKF/粒子滤波）单列并标近似；② 事件起止点动态跟踪、平滑与可信区间可作为判分前的可解释预处理，报告滤波参数对判分的影响。</td></tr>
+<tr><td><b>harness</b></td><td>① 大规模 run 结果/状态的结构化落地可借鉴 <b>Bigtable（#851）</b>的「行键-列族-时间戳」建模，明确分片与版本保留，避免热点；② 波形判分若先滤波，须把滤波口径（#849 的 <code>F/Q/R</code>）写进评测协议，否则跨系统不可比。</td></tr>
+<tr><td><b>data</b></td><td>① 语义层去重/去污染可用 <b>LDA（#850）</b>主题分布做近似筛，报主题数 K、<code>α/β</code>、推断法（变分 vs Gibbs）与迭代数，最终删除仍以精确/近似重复核验为准；② 训练/评测元数据与去重索引的规模化存储可借鉴 <b>Bigtable（#851）</b>宽列/有序 + SSTable 分层，并对随机读/范围扫分别报吞吐·延迟；③ 波形/信号类数据的在线去噪可用 Kalman（#849）作可解释基线。</td></tr>
+<tr><td><b>zhulong</b></td><td>① 评测结果/轨迹的规模化存储与按行键范围扫描可参照 <b>Bigtable（#851）</b>，分片成本口径单列；② 波形/时序类子集的预处理若用 Kalman（#849），在 3-run 统计中固定并记录滤波参数，避免跨轮漂移。</td></tr>
+<tr><td><b>designflow</b></td><td>① 波形/信号类判分的预处理若引入 <b>Kalman 滤波（#849）</b>，须在题面/判分中写明参数与假设，且不得因此把「看图判分」降级成纯数值；② 版图/几何与元数据的大规模检索可参考 Bigtable（#851）行键设计思路（仅架构借鉴，不引入外部依赖）。</td></tr>
 </table>
 </div>
 
@@ -246,7 +295,7 @@
 
 <footer>
 <p>research 线 · 观察哨（personal-watch）｜ 本页自包含、零外链依赖（arXiv / DOI 链接除外）｜ 推荐 = 待读线索，非结论；数字均为作者自报、本线未复现。</p>
-<p>口径：A 轨「借鉴」看与 BaiZe/ZhuLong 在研工作相关性，「科普」看大众可否一句话接住；B 轨经典被引数 OpenAlex + Crossref 双源、标注查询日，禁止跨源比较。news_ready 2 条 / voice_ready 0 条。B 轨累计 848 篇（r415 +3 Bandit-MCTS/UCT · Thompson Sampling 教程 · Count-Min Sketch；r416 +3 EM 算法 · HMM 教程 · HyperLogLog）；r415/r416 发信 0（A 级明文新邮箱未命中，守「发得对」不猜地址）；回信 0 新（IMAP 只读，INBOX 103，SINCE 13-Dec=2 均 Facebook 营销、SINCE 14-Dec=0）。累计实质回信 17 封/16 人 ≈5.04% + 婉拒 2 = 19 封/17 人 ≈5.64%（19/337）。作者网 954 → 962。</p>
+<p>口径：A 轨「借鉴」看与 BaiZe/ZhuLong 在研工作相关性，「科普」看大众可否一句话接住；B 轨经典被引数 OpenAlex + Crossref 双源、标注查询日，禁止跨源比较。news_ready 2 条 / voice_ready 0 条。B 轨累计 851 篇（r415 +3 Bandit-MCTS/UCT · Thompson Sampling 教程 · Count-Min Sketch；r416 +3 EM 算法 · HMM 教程 · HyperLogLog；r417 +3 Kalman 滤波 · LDA · Bigtable）；r417 发信 +1 → 338（#340 David Blei / LDA #850，英文 197 词，A 级主页明文 `david.blei@columbia.edu`，`SENT OK 06:01:54`）；回信 0 新（IMAP 只读，INBOX 103，SINCE 13-Dec=2 均 Facebook 营销、SINCE 14-Dec=0）。累计实质回信 17 封/16 人 ≈5.03% + 婉拒 2 = 19 封/17 人 ≈5.62%（19/338）。作者网 962 → 973。</p>
 </footer>
 </div>
 </body>

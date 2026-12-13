@@ -13084,3 +13084,146 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档；无 A 级明文现行邮箱 ⇒ 暂不发信）** |
 | 备注 | 价值点：**组合优化 / 概率方法** → serves **data**。 |
+
+### 963. Rudolf E. Kalman（已故 · 只留档 · 卡尔曼滤波）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Rudolf E. Kalman（匈牙利裔美国；**已故 2016**） |
+| 机构 | 论文时 Research Institute for Advanced Study（Baltimore）；后 ETH / Univ. of Florida（**已故**） |
+| 代表论文 | A New Approach to Linear Filtering and Prediction Problems（**#849**，单作者） |
+| 邮箱 | 不适用（已故） |
+| 主页 | 历史页（不追） |
+| X 账号 | 不适用 |
+| 状态 | **不适用（已故，只留档）** |
+| 备注 | 价值点：**卡尔曼滤波 / 状态估计 / 线性系统** → serves **vision / designflow / pretrain / harness**。 |
+
+### 964. David M. Blei（待跟踪 · 只建档 · LDA / 主题模型）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | David M. Blei（姓名族属属英文 ⇒ 英文） |
+| 机构 | **Columbia University**（Computer Science / Statistics；据 OpenAlex #850 一作） |
+| 代表论文 | Latent Dirichlet Allocation（**#850**，一作）；Online Learning for LDA、Dynamic Topic Models 等 |
+| 邮箱 | 主页 `cs.columbia.edu/~blei/` 本轮 `200`，未检到 A 级明文邮箱 ⇒ 不猜、暂不发信 |
+| 主页 | <https://www.cs.columbia.edu/~blei/>（`200`） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档；无 A 级明文现行邮箱 ⇒ 暂不发信）** |
+| 备注 | 价值点：**主题模型 / 变分推断 / 贝叶斯** → serves **data / posttrain / pretrain**。 |
+
+### 965. Andrew Y. Ng（待跟踪 · 只建档 · LDA）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Andrew Y. Ng（姓名族属属英文（华人家庭，英文常用名）⇒ 英文；无汉字明文） |
+| 机构 | **Stanford University**（adjunct）+ Landing AI / DeepLearning.AI（据 OpenAlex #850 二作） |
+| 代表论文 | Latent Dirichlet Allocation（**#850**，二作）；深度学习课程等 |
+| 邮箱 | 主页 `andrewng.org` 本轮 `200`，未检到 A 级明文邮箱 ⇒ 不猜、暂不发信 |
+| 主页 | <https://www.andrewng.org/>（`200`） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档；无 A 级明文现行邮箱 ⇒ 暂不发信）** |
+| 备注 | 价值点：**表示学习 / 深度学习** → serves **data / vision**。 |
+
+### 966. Michael I. Jordan（待跟踪 · 只建档 · LDA）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Michael I. Jordan（姓名族属属英文 ⇒ 英文） |
+| 机构 | **UC Berkeley**（EECS / Statistics；据 OpenAlex #850 三作） |
+| 代表论文 | Latent Dirichlet Allocation（**#850**，三作）；variational methods 等 |
+| 邮箱 | 主页 `people.eecs.berkeley.edu/~jordan/` 本轮 `200`，未检到 A 级明文邮箱 ⇒ 不猜、暂不发信 |
+| 主页 | <https://people.eecs.berkeley.edu/~jordan/>（`200`） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档；无 A 级明文现行邮箱 ⇒ 暂不发信）** |
+| 备注 | 价值点：**统计机器学习 / 变分推断 / 优化** → serves **posttrain / data**。 |
+
+### 967. Fay Chang（待跟踪 · 只建档 · Bigtable）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Fay Chang（姓名族属属英文 ⇒ 英文；华人姓氏，无汉字明文） |
+| 机构 | **Google**（论文时；据 OpenAlex #851 一作） |
+| 代表论文 | Bigtable: A Distributed Storage System for Structured Data（**#851**，一作） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜） |
+| 主页 | 未核到现行个人主页 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档；无 A 级明文现行邮箱 ⇒ 暂不发信）** |
+| 备注 | 价值点：**分布式结构化存储 / 宽列** → serves **data / zhulong / harness（存储领域）**。 |
+
+### 968. Wilson C. Hsieh（待跟踪 · 只建档 · Bigtable）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Wilson C. Hsieh（姓名族属属英文（华人姓氏）⇒ 英文；无汉字明文） |
+| 机构 | 论文时 **Google / MIT**（据 OpenAlex #851 作者；现职未逐字核） |
+| 代表论文 | Bigtable（**#851**） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜） |
+| 主页 | 未核到现行个人主页 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档；无 A 级明文现行邮箱 ⇒ 暂不发信）** |
+| 备注 | 价值点：**系统 / 分布式存储** → serves **data / 存储领域**。 |
+
+### 969. Deborah A. Wallach（待跟踪 · 只建档 · Bigtable）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Deborah A. Wallach（姓名族属属英文 ⇒ 英文） |
+| 机构 | 论文时 **Google**（据 OpenAlex #851 作者；现职未逐字核） |
+| 代表论文 | Bigtable（**#851**） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜） |
+| 主页 | 未核到现行个人主页 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档；无 A 级明文现行邮箱 ⇒ 暂不发信）** |
+| 备注 | 价值点：**分布式系统 / 存储** → serves **data**。 |
+
+### 970. Mike Burrows（待跟踪 · 只建档 · Bigtable / Chubby）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mike Burrows（姓名族属属英文 ⇒ 英文） |
+| 机构 | 论文时 **Google**（据 OpenAlex #851 作者） |
+| 代表论文 | Bigtable（**#851**）；Chubby 锁服务 |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜） |
+| 主页 | 未核到现行个人主页 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档；无 A 级明文现行邮箱 ⇒ 暂不发信）** |
+| 备注 | 价值点：**分布式锁 / 存储系统** → serves **data / harness**。 |
+
+### 971. Tushar Chandra（待跟踪 · 只建档 · Bigtable）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tushar Chandra（姓名族属属英文（印度裔）⇒ 英文） |
+| 机构 | 论文时 **Google**（据 OpenAlex #851 作者；现职未逐字核） |
+| 代表论文 | Bigtable（**#851**） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜） |
+| 主页 | 未核到现行个人主页 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档；无 A 级明文现行邮箱 ⇒ 暂不发信）** |
+| 备注 | 价值点：**分布式存储 / 系统** → serves **data**。 |
+
+### 972. Andrew Fikes（待跟踪 · 只建档 · Bigtable）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Andrew Fikes（姓名族属属英文 ⇒ 英文） |
+| 机构 | 论文时 **Google**（据 OpenAlex #851 作者；现职未逐字核） |
+| 代表论文 | Bigtable（**#851**） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜） |
+| 主页 | 未核到现行个人主页 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档；无 A 级明文现行邮箱 ⇒ 暂不发信）** |
+| 备注 | 价值点：**分布式存储 / 系统** → serves **data**。 |
+
+### 973. Robert E. Gruber（待跟踪 · 只建档 · Bigtable）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Robert E. Gruber（姓名族属属英文 ⇒ 英文） |
+| 机构 | 论文时 **Google**（据 OpenAlex #851 作者；现职未逐字核） |
+| 代表论文 | Bigtable（**#851**） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜） |
+| 主页 | 未核到现行个人主页 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档；无 A 级明文现行邮箱 ⇒ 暂不发信）** |
+| 备注 | 价值点：**分布式存储 / 系统** → serves **data**。 |
