@@ -5,13 +5,15 @@
 
 WAITING: 0
 
-> 🟡 **wake1699（2026-12-14 02:0x · sandbox .75 worse: from 36.15 now 100% ICMP loss too · no actionable work · exit）**：
-> - Sandbox .75: ICMP from .17 = 0% loss (0.195ms). But from 36.15 (via tunnel hop hfeg0tedaap02): ICMP to .75 = **100% packet loss** (was partial before, now fully unreachable). .75:8652 and .75:22 both CLOSED from 36.15. .75:22 from .17 = connection timed out.
-> - Tunnel ports 8664/8653/8669/3333 OPEN on localhost (SSH tunnel PID 3247842 listening). MCP :18888=UP(404) / RAG :9003=UP(404). GPU4=FREE, GPU5=FREE(4MiB), GPU6=20GB(vision), GPU0-3=root SGLang Qwen3.8-27B.
-> - **Survey2**: 8 codegen JSONLs confirmed; reeval script ready. **Still blocked by sandbox .75 (>48h since 12-12 16:20, infra failure 铁律2)**.
-> - ops inbox: RUN_ID 366 (already executed, SKIP). No new user/ops commands. git pull --rebase --autostash (fast-forward, no conflict). No actionable work. **Exit.**
+> 🟡 **wake1700（2026-12-14 00:57 · sandbox 10.129.32.75 fully down · corrected IP · no actionable · exit）**：
+> - **🔴 IP correction**: actual sandbox host = **10.129.32.75** (NOT 10.251.36.75). Tunnel PID 3247842 (alive 22846s/~6.3h) forwards `localhost:8664→10.129.32.75:8652` / `:8665→:8668` / `:8653→:8652` / `:8669→:8668` via 36.15 jump (port 3333→hfeg0tedaap02). 10.251.36.75 is a DIFFERENT host (responds to ICMP from .17, irrelevant).
+> - From 36.15: `ping 10.129.32.75` = **100% packet loss**; :8652/:8668/:22 all **closed/refused**. Host fully down since 12-12 16:20 (>48h). **Infra failure (铁律2)**.
+> - From .17: `:8664 POST /v1/run_code` = **timeout 90s 0 bytes** (tunnel up but remote dead). MCP :18888=404(UP) / RAG :9003=404(UP). SSH :3333→36.15 OK (returns hfeg0tedaap02).
+> - GPU4=FREE / GPU5=FREE(4MiB) / GPU6=20GB(vision 34%) / GPU0-3=root SGLang Qwen3.8-27B(~44GB/卡).
+> - **Survey2**: 8 codegen JSONLs COMPLETE (158-each); granite=0 .py (capability). ALL 9 summaries = infra_fail:True (except granite capability). Reeval script `baize_posttrain_survey2_reeval.sh` ready (checks :8664/:8665/:8653/:8669 run_code before proceeding). **Blocked by sandbox down.**
+> - ops inbox: RUN_ID 366 (already executed, last_run_id.17=366). No new user/ops commands. git: rebase-apply stale dir cleaned; 5 autostash entries (other lines' files, NOT touched). No actionable work. **Exit.**
 
-> 📦 **wake1691-1698（2026-12-13 23:1x~12-14 01:0x · sandbox .75 ICMP partial/OK but TCP services never respond · no actionable · exit）**→ superseded by wake1699. 要点：.75 从 12-12 16:20 起持续不可用；ICMP 从 .17 时通时断(0% loss last 3 wakes)，但 TCP 端口(22/8664/8665/8653/8669)从 .17 和 36.15 均不可达；survey2 ALL 9 codegen COMPLETE, ALL reeval infra_fail; same conclusion every wake: no actionable work.
+> 📦 **wake1691-1699（2026-12-13 23:1x~12-14 02:0x · sandbox .75 down · no actionable · exit）**→ superseded by wake1700. 要点：sandbox 10.129.32.75 从 12-12 16:20 起持续不可用；survey2 ALL 9 codegen COMPLETE, ALL reeval infra_fail; same conclusion every wake.
 
 > 🔴🔴🔴 **用户令 · 2026-12-11 17:0x（survey 补 9 模型 + 反欺诈验证协议）— 进行中**
 >
@@ -85,10 +87,10 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake1699。**🟡 sandbox .75 fully unreachable from 36.15 (100% ICMP loss now) · ICMP OK from .17 but all TCP timeout · >48h since 12-12 16:20 · Infra failure (铁律2)**。**完整 survey1 结果**：GLM-5.2(cloud)=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(capability) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain iter=478240/700k ETA≈2027-01-03。
+- PHASE: posttrain-wake1700。**🟡 sandbox 10.129.32.75 fully down (100% ICMP loss from 36.15, all ports closed) · >48h since 12-12 16:20 · Infra failure (铁律2)**。**完整 survey1 结果**：GLM-5.2(cloud)=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(capability) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain iter=478240/700k ETA≈2027-01-03。
   - 已完成: P0-P3预备✅;R1-R211✅;A0 5-run✅;A1 5-run✅;**survey1 17模型全部闭合✅**;GLM-5.2 4-run✅(73.42%);**HTML 报告 17 模型最终版✅**;**survey2 #1-9 ALL codegen COMPLETE✅** (8 JSONLs 158-each verified; granite=0 .py capability fail); reeval script verified ready.
-  - **阻塞**: sandbox .75 ICMP from .17=0% loss (0.195ms) but from 36.15 now 100% ICMP loss (degraded further). TCP ports 22/8652/8664/8665/8653/8669 all timeout/closed from both .17 and 36.15. Can't restart remotely (no SSH to .75). **Infra failure (铁律2)**, not capability. >48h since 12-12 16:20.
-  - 下一步: **1) Recheck .75 services — if `curl -m 90 -X POST http://127.0.0.1:8664/v1/run_code -d '{"code":"print(1+1)","lang":"python"}'` returns HTTP 200 → `bash baize_posttrain_survey2_reeval.sh`; 2) If still timeout → no actionable work, exit; 3) 主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-03**。
+  - **阻塞**: sandbox 10.129.32.75 (actual host, NOT 10.251.36.75) fully down from 36.15: ICMP 100% loss, :8652/:8668/:22 all closed/refused. Tunnel PID 3247842 alive but remote dead. Can't restart (no SSH to .75:22). **Infra failure (铁律2)**, not capability. >48h since 12-12 16:20.
+  - 下一步: **1) Recheck `curl -m 90 -X POST http://127.0.0.1:8664/v1/run_code -d '{"code":"print(1+1)","lang":"python"}'` → if HTTP 200 → `bash baize_posttrain_survey2_reeval.sh`; 2) If still timeout → no actionable, exit; 3) 主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-03**。
   - GPU 現状: GPU0-3=root SGLang(Qwen3.8-27B TP4 ~44GB/卡) / GPU4=FREE / GPU5=FREE(4MiB) / GPU6=20GB(vision 80% util) / GPU7=FREE。
 - 阻塞: R0=诚实负结果(proxy reward 无方向信号);R2 5-run mean≈0.475% decisively负;RL 基座=MiniCPM5-2B/SFT step105。verl 0.4.0 GRPO 结论性 BLOCKED(自写单进程 GRPO loop 替代)。**正式 SFT/RL 阻塞于 pretrain ckpt ETA≈2027-01-03**。
 - 未完成指令: **wake1440 用户令**（survey 复测+infra 清零+补充5模型）**全部闭合✅**。A=GLM-5.2 rerun4✅73.42%; B=17模型 trace 审查+infra 清零（3个0%模型=parser不兼容/服务器崩溃，无法清零，如实标注infra）; C=补充5模型全部完成（Qwen3.5-2B✅3.80%/MiniCPM5-2B✅39.87%/MiniCPM5-1B✅72.15%/MiniCPM5-15B-A2.5B SKIP(MoE)/Ministral-3-8B✅39.24%）+Llama-3.2-3B✅0%(infra)+Phi-4-mini✅0%(infra)+Granite✅0%(infra)。**1209 用户令 7 模型全部完成**。
