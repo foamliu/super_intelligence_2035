@@ -1,8 +1,8 @@
-WAITING: 0 — **🟢 训练健康(iter~476440/700k·16GPU全活·0NaN·0skip·step~7.8s·476k ckpt✅·470k L1 ✅Avg=61.50%·470k L2 ✅Avg=20.50%·MiniCPM5-2B参照✅L1=66.12%/L2=58.50%·报告已刷新✅·next eval=480k(~04:00 Dec14)·ETA~2027-01-03**
+WAITING: 0 — **🟢 训练健康(iter~476474/700k·16GPU全活·0NaN·0skip·step~8.0s·476k ckpt✅·470k L1 ✅Avg=61.50%·470k L2 ✅Avg=20.50%·MiniCPM5-2B参照✅L1=66.12%/L2=58.50%·报告已刷新✅·next eval=480k(~04:00 Dec14)·ETA~2027-01-03**
 
 > MiniCPM5-2B 参照 L1 Avg=66.12% / L2 Avg=58.50%（llama.cpp, limit=100）
 
-> 📋 **心跳（20:10·12-13）· ✅ 训练健康·iter~476440/700k(step~7.6-8.5s·0NaN·0skip)**·pretrain_launcher(alive·.12 8×96-100%/75GB + .29 8×95-100%/75GB)·**476k ckpt✅**(saved 19:12)·**470k L1 ✅Avg=61.50%**·**470k L2 ✅Avg=20.50%**·L1 autoqueue(PID3110126 alive·sleeping等480k)·L2 autoqueue(PID2611414 alive·sleeping等480k)·报告@20:07刷新✅·next ckpt=478000(ETA~23:24 Dec13)·**next eval=480k**(ETA~04:00 Dec14)·ETA~2027-01-03·**下轮**:监控/等480k→L1+L2 eval
+> 📋 **心跳（20:15·12-13）· ✅ 训练健康·iter~476474/700k(step~8.0s·0NaN·0skip)**·pretrain_launcher(alive·.12 8×100%/75GB)·**476k ckpt✅**(saved 19:12)·**470k L1 ✅Avg=61.50%**·**470k L2 ✅Avg=20.50%**·L1 autoqueue(PID3110126 alive·sleeping等480k)·L2 autoqueue(PID2611414 alive·sleeping等480k)·报告@20:07刷新✅·next ckpt=478000(ETA~23:24 Dec13)·**next eval=480k**(ETA~04:00 Dec14)·ETA~2027-01-03·**下轮**:监控/等480k→L1+L2 eval
 
 > 📦 20:06 12-13 心跳已归档（iter~476407·step~7.8s·0NaN·ckpt 476k·470k L1+L2 ✅COMPLETE·两autoqueue存活等480k·报告@20:07刷新✅）
 
