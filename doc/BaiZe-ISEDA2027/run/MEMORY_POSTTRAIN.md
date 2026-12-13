@@ -5,16 +5,17 @@
 
 WAITING: 0
 
-> 🟡 **wake1637（2026-12-13 ~14:30 · sandbox .75 STILL FULLY DOWN (~42h, since 12-12 16:20 · ICMP+TCP from .17 · reeval BLOCKED · GPU4-6 FREE · no actionable work）**：
-> - **Sandbox .75**: STILL DOWN — ICMP "Destination Host Unreachable" (100% loss from .17), curl :8664 timeout (exit 28). Outage since 12-12 16:20 (~42h). Machine appears powered off / network-disconnected. Needs sysadmin.
-> - **Local infra**: RAG :9003 UP ✅ (health ok, 11744 docs) / Tunnel .17→36.15 UP ✅ (SSH -p3333 OK) / Loop PID 495769 running.
+> 🟡 **wake1638（2026-12-13 12:36 · sandbox .75 STILL DOWN (~20h since 12-12 16:20) · tunnel 36.15 NOW ALSO DOWN · reeval BLOCKED · GPU4-6 FREE · no actionable work）**：
+> - **Sandbox .75**: STILL DOWN — ICMP "Destination Host Unreachable" (100% loss from .17), curl :8664 exit 7. Machine appears powered off / network-disconnected. Needs sysadmin.
+> - **Tunnel .17→36.15**: NOW DOWN — SSH -p3333 timeout (was UP in wake1637). New infra degradation.
+> - **Local infra**: RAG :9003 UP ✅ (health ok, 11744 docs) / Loop PID 495769 running.
 > - **Survey2**: 9 codegen ALL DONE. 8 JSONLs with 158 entries each (need reeval) + granite-4.2-3b 0 .py capability fail (COMPLETE, no reeval). All 4 model downloads complete. Reeval script ready (`baize_posttrain_survey2_reeval.sh`, 8 models, auto-aborts if sandbox broken). BLOCKED on .75.
 > - **Survey1 (17 models) ALL DONE**: GLM-5.2=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > MiniCPM5-1B=0.0%(verify) > Granite=0%(capability) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra).
 > - **GPU**: GPU0-3=root SGLang(Qwen3.8-27B TP4 ~44GB/卡) / GPU4=FREE / GPU5=FREE / GPU6=FREE / GPU7=vision(12.6GB,35%)
-> - **pretrain**: iter~472k/700k, ETA≈2027-01-04
-> - **Next wake**: 1) Check if .75 recovered — `ping -c 2 10.252.32.75` + `curl -m 10 -X POST http://127.0.0.1:8664/v1/run_code -d '{"code":"print(1+1)","lang":"python"}'`; 2) If TCP works → `bash baize_posttrain_survey2_reeval.sh` (8 models); 3) If still down → record infra and wait; 4) 主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-04.
+> - **pretrain**: iter~473k/700k, ETA≈2027-01-03
+> - **Next wake**: 1) Check if .75 recovered — `ping -c 2 10.252.32.75` + `curl -m 10 -X POST http://127.0.0.1:8664/v1/run_code -d '{"code":"print(1+1)","lang":"python"}'`; 2) If TCP works → `bash baize_posttrain_survey2_reeval.sh` (8 models); 3) If still down → record infra and wait; 4) 主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-03.
 >
-> 📦 **wake1624-1636（2026-12-13 ~10:36-12:30 · sandbox .75 STILL DOWN · same findings · superseded by wake1637）**→ 要点：同 wake1637，.75 ICMP+TCP 全 down from .17 AND 36.15，no actionable work。⚠ outage 时长 ~24-30h（since 12-12 16:20）。
+> 📦 **wake1624-1637（2026-12-13 ~10:36-14:30 · sandbox .75 STILL DOWN · same findings · superseded by wake1638）**→ 要点：同 wake1638，.75 ICMP+TCP 全 down from .17，no actionable work。wake1637 tunnel 36.15 was UP but wake1638 tunnel also DOWN.
 
 > 📦 **wake1576-1623（2026-12-12 16:20–12-13 14:0x · sandbox .75 反复 down/partial · survey2 codegen 完成 · 均已取代）**→ 要点：.75 从 12-12 16:20 起反复 down/partial recovery；8 模型 codegen 全完成(8×158 entries)；reeval 全部 infra_fail；tunnel/36.15 可达但 .75 TCP 全 timeout。wake1618-1623 .75 ICMP 恢复但 TCP 仍 down，后 ICMP 也垮（Destination Host Unreachable）。
 
@@ -92,11 +93,11 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake1637。**🟡 survey2 codegen ALL COMPLETE (9×158 entries) · sandbox .75 STILL FULLY DOWN (~42h, since 12-12 16:20 · ICMP+TCP from .17 · reeval BLOCKED · GPU4-6 FREE**。**完整 survey1 结果**：GLM-5.2(cloud)=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(capability) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain step≈472k/700k ETA≈2027-01-04。
+- PHASE: posttrain-wake1638。**🟡 survey2 codegen ALL COMPLETE (9×158 entries) · sandbox .75 STILL DOWN (~20h since 12-12 16:20) · tunnel 36.15 NOW ALSO DOWN · reeval BLOCKED · GPU4-6 FREE**。**完整 survey1 结果**：GLM-5.2(cloud)=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(capability) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain step≈473k/700k ETA≈2027-01-03。
   - 已完成: P0-P3预备✅;R1-R211✅;A0 5-run✅;A1 5-run✅;**survey1 17模型全部闭合✅**;GLM-5.2 4-run✅(73.42%);**HTML 报告 17 模型最终版✅**;**survey2 #1-9 ALL codegen COMPLETE✅** (8 JSONLs 158-each + granite 0 .py capability fail); all 4 model downloads complete; 12-09 order 7 models ALL DONE (survey1).
-  - **阻塞**: sandbox .75 code execution broken (~42h, since 12-12 16:20). ICMP "Destination Host Unreachable" (100% loss from .17). ALL TCP ports timeout. Machine appears powered off or network-disconnected. Needs sysadmin to restore .75. Reeval script ready (`baize_posttrain_survey2_reeval.sh`, 8 JSONLs hardcoded, auto-aborts if sandbox broken). When sandbox `run_code` recovers → `bash baize_posttrain_survey2_reeval.sh`.
-  - 下一步: **1) Check if .75 recovered (ping + curl run_code from .17); 2) If TCP works → `bash baize_posttrain_survey2_reeval.sh` (8 models); 3) If still down → record infra and wait; 4) 主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-04**。wake1637 confirmed: .75 STILL FULLY DOWN (~42h, ICMP+TCP from .17); no actionable work this wake.
-  - GPU 现状: GPU0-3=root SGLang(Qwen3.8-27B TP4 ~44GB/卡) / GPU4=FREE / GPU5=FREE / GPU6=0MiB / GPU7=vision(12.6GB,35%)。
+  - **阻塞**: sandbox .75 code execution broken (~20h, since 12-12 16:20). ICMP "Destination Host Unreachable" (100% loss from .17). Tunnel .17→36.15:3333 NOW ALSO DOWN (was UP in wake1637). Reeval script ready (`baize_posttrain_survey2_reeval.sh`, 8 JSONLs hardcoded, auto-aborts if sandbox broken). When sandbox `run_code` recovers → `bash baize_posttrain_survey2_reeval.sh`.
+  - 下一步: **1) Check if .75 recovered (ping + curl run_code from .17); 2) If TCP works → `bash baize_posttrain_survey2_reeval.sh` (8 models); 3) If still down → record infra and wait; 4) 主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-03**。wake1638 confirmed: .75 STILL DOWN + tunnel 36.15 NOW DOWN; no actionable work this wake.
+  - GPU 现状: GPU0-3=root SGLang(Qwen3.8-27B TP4 ~44GB/卡) / GPU4=FREE / GPU5=FREE / GPU6=FREE / GPU7=vision(12.6GB,35%)。
 - 阻塞: R0=诚实负结果(proxy reward 无方向信号);R2 5-run mean≈0.475% decisively负;RL 基座=MiniCPM5-2B/SFT step105。verl 0.4.0 GRPO 结论性 BLOCKED(自写单进程 GRPO loop 替代)。**正式 SFT/RL 阻塞于 pretrain ckpt ETA≈2027-01-03**。
 - 未完成指令: **wake1440 用户令**（survey 复测+infra 清零+补充5模型）**全部闭合✅**。A=GLM-5.2 rerun4✅73.42%; B=17模型 trace 审查+infra 清零（3个0%模型=parser不兼容/服务器崩溃，无法清零，如实标注infra）; C=补充5模型全部完成（Qwen3.5-2B✅3.80%/MiniCPM5-2B✅39.87%/MiniCPM5-1B✅72.15%/MiniCPM5-15B-A2.5B SKIP(MoE)/Ministral-3-8B✅39.24%）+Llama-3.2-3B✅0%(infra)+Phi-4-mini✅0%(infra)+Granite✅0%(infra)。**1209 用户令 7 模型全部完成**。
 - git 铁律(condensed):⚠ NFS stale-ref:`git fetch`后**绝不用符号 ref `origin/main` read-tree**,改用**显式 hash**(`git rev-parse FETCH_HEAD`),read-tree 带 `--reset <hash>`+verify `diff --cached <hash>` 为空;⚠ 工作树在 NFS 巨大,`pull --rebase`/`reset --mixed` hang D-state⇒**纯对象库提交法**:temp-index(`GIT_INDEX_FILE=/tmp/idx git read-tree --reset <显式hash>`→`hash-object -w`+`update-index --add --cacheinfo` 仅本线文件→`write-tree`→`commit-tree -p <显式hash>`→`update-ref`→`git push`)+verify diff 只含本线文件否则 abort;⚠ push 前重 fetch+用最新 origin 重建 tree(wake687 force-push 教训)。提交前缀 posttrain;不用 -A,用 `git add -- <本线路径>`。
