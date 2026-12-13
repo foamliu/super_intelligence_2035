@@ -409,7 +409,7 @@ D	EDA-Eval-DesignFlow-SramHierAdapter-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selft
 D	EDA-Eval-DesignFlow-StdCellFromNetlistProduce-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE_SELFTEST: PASS (all negatives failed as expected)
 D	EDA-Eval-DesignFlow-StdcellCatalogGen-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0
 D	EDA-Eval-DesignFlow-StdcellDetConvert-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 (all must FAIL -> 0 means pass)
-D	EDA-Eval-DesignFlow-StdcellFullAdderBuild-001	12	?	?	?	?	?	REVIEW-INFRA	batch-selftest rc=1 SELFTEST-INFRA | FileNotFoundError: [Errno 2] No such file or directory: '/nasdata/app.e0031982/c
+D	EDA-Eval-DesignFlow-StdcellFullAdderBuild-001	12	y	y	FAIL	FAIL	FAIL	RESOLVED-r2525	RESOLVED-r2525: ROOT CAUSE=cleanup commit cab283d86(rm 334 temp scripts) accidentally deleted reference solution_build_adder.py needed by negative_selftest fake_core_deleted. FIX=restored solution_build_adder.py(283L) from git history cab283d86^. VERIFIED: negative_selftest NEG_RC=0(3 neg+3 sec4.9 fakes all FAIL good) + ref solution check()=True PASS. NOT anti-hardcode hole.
 D	EDA-Eval-DesignFlow-StdcellListXtract-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL FAIL: True
 D	EDA-Eval-DesignFlow-StdcellRerunCollect-001	14	?	?	?	?	?	REVIEW-INFRA	batch-selftest rc=1 SELFTEST-INFRA | FileNotFoundError: [Errno 2] No such file or directory: '/nasdata/app.e0031982/c
 D	EDA-Eval-DesignFlow-StdcellStatusPartition-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0
