@@ -5,22 +5,13 @@
 
 WAITING: 0
 
-> 🟡 **wake1674（2026-12-13 19:3x · sandbox .75 still truly down · reeval script verified ready · no actionable work · exit）**：
-> - Sandbox .75: **From 36.15 (via tunnel SSH): ping = no response, nc to ports 8652/8668 = CLOSED.** Still truly down (>72h since 12-12 16:20).
-> - Tunnel PIDs 3247842+3249219 still running; 36.15 reachable via `ssh -p 3333 localhost` (hostname hfeg0tedaap02). .17 local ports 8653/8664/8665/8669 listening but dead remote.
-> - RAG :9003 healthy. MCP :18888 responding.
-> - Survey2: ALL 9 codegen COMPLETE. Verified all 8 JSONL files exist (158 lines each) in `/home/app.e0031982/eda_code_eval/`. Detailed codegen stats:
->   - llama-3.2-3b: 158 entries ALL status=fail, completions are just "pass" (4 chars) — **capability/parser fail** (no extractable code)
->   - granite-4.2-3b: 0 .py files — **capability fail** (3B too weak)
->   - minicpm5-2b: 122/158 codegen success, eval ran Dec 12 but only 4/122 execution results (sandbox partially down)
->   - gemma-4-e2b: 25/158 codegen success, eval ran Dec 12 but all HTTP errors (sandbox down)
->   - qwen4-35b-a3b: 104/158 codegen success, eval ran but used WRONG benchmark file (EDA-Eval-SkipperTcl-3.jsonl instead of EDA-Eval-PyAether-158.jsonl) — all 158 tasks skipped
->   - minicpm5-1b: eval ran, "Assemble failed" — needs reeval
->   - lfm2.5-8b-a1b: eval failed with wrong venv path (/nasdata/ vs /nas_data/) — reeval script has correct path
->   - lfm2.5-2.6b: 85/158 assembled, eval cut off — needs reeval
->   - nemotron-3-nano-4b: 57/158 assembled, eval cut off — needs reeval
-> - Reeval script `baize_posttrain_survey2_reeval.sh` **verified ready**: correct venv path, correct benchmark file, all JSONL paths valid. Will auto-abort at sandbox check until .75 restored.
-> - GPU: GPU0-3=root SGLang(Qwen3.8-27B TP4) / GPU4-7 all FREE (0-4 MiB each).
+> 🟡 **wake1675（2026-12-13 19:4x · sandbox 10.129.32.75 still truly down · 10.251.36.75 ping OK but diff IP · no actionable work · exit）**：
+> - Sandbox: **10.129.32.75 = 100% packet loss** from 36.15; 10.251.36.75 responds to ping but is a **different IP/interface** — sandbox services on 10.129.32.75 ports 8652/8664/8668/8669 all CLOSED. Still truly down (>72h since 12-12 16:20). **Infra failure (铁律2)**.
+> - Cannot SSH to .75 (permission denied from 36.15) — cannot restart sandbox services.
+> - Tunnel PIDs 3247842+3249219 still running; 36.15 reachable via `ssh -p 3333 localhost`. .17 local ports 8653/8664/8665/8669 listening but dead remote.
+> - RAG :9003 healthy (HTTP 200). MCP :18888 responding (SSE endpoint).
+> - Survey2: ALL 9 codegen COMPLETE. Reeval script `baize_posttrain_survey2_reeval.sh` verified ready — will auto-abort at sandbox check until .75 restored. Same status as wake1674.
+> - GPU: GPU0-3=root SGLang(Qwen3.8-27B TP4 ~44GB/卡) / GPU4-5 FREE / GPU6=18GB(vision) / GPU7 FREE.
 > - Pretrain iter~475k/700k, ETA≈2027-01-03.
 > - **No actionable work**: .75 down, survey2 reeval blocked, main SFT/RL blocked pretrain ckpt. **Exit.**
 
@@ -98,11 +89,11 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake1674。**🟡 sandbox .75 still truly down (>72h, from 36.15: ping=no response, ports CLOSED) · GPU4-7 FREE**。**完整 survey1 结果**：GLM-5.2(cloud)=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(capability) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain step≈475k/700k ETA≈2027-01-03。
+- PHASE: posttrain-wake1675。**🟡 sandbox 10.129.32.75 still truly down (>72h, 100% packet loss from 36.15; 10.251.36.75 ping OK but diff IP) · GPU4-5 FREE**。**完整 survey1 结果**：GLM-5.2(cloud)=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(capability) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain step≈475k/700k ETA≈2027-01-03。
   - 已完成: P0-P3预备✅;R1-R211✅;A0 5-run✅;A1 5-run✅;**survey1 17模型全部闭合✅**;GLM-5.2 4-run✅(73.42%);**HTML 报告 17 模型最终版✅**;**survey2 #1-9 ALL codegen COMPLETE✅** (8 JSONLs 158-each verified; llama-3.2-3b=capability fail all "pass"; granite=0 .py capability fail; qwen4=104/158 success but wrong benchmark in eval); reeval script verified ready.
   - **阻塞**: sandbox .75 **truly down** (from 36.15 via tunnel SSH: ping=no response, nc to 8652/8668=CLOSED). **Infra failure (铁律2)**, not capability. >72h since 12-12 16:20.
   - 下一步: **1) Recheck .75 from 36.15 (ping+nc) — if ports respond → `bash baize_posttrain_survey2_reeval.sh`; 2) If still down → no actionable work, exit; 3) 主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-03**。
-  - GPU 現状: GPU0-3=root SGLang(Qwen3.8-27B TP4 ~44GB/卡) / GPU4=FREE / GPU5=FREE / GPU6=FREE / GPU7=FREE。
+  - GPU 現状: GPU0-3=root SGLang(Qwen3.8-27B TP4 ~44GB/卡) / GPU4=FREE / GPU5=FREE / GPU6=18GB(vision SFT) / GPU7=FREE。
 - 阻塞: R0=诚实负结果(proxy reward 无方向信号);R2 5-run mean≈0.475% decisively负;RL 基座=MiniCPM5-2B/SFT step105。verl 0.4.0 GRPO 结论性 BLOCKED(自写单进程 GRPO loop 替代)。**正式 SFT/RL 阻塞于 pretrain ckpt ETA≈2027-01-03**。
 - 未完成指令: **wake1440 用户令**（survey 复测+infra 清零+补充5模型）**全部闭合✅**。A=GLM-5.2 rerun4✅73.42%; B=17模型 trace 审查+infra 清零（3个0%模型=parser不兼容/服务器崩溃，无法清零，如实标注infra）; C=补充5模型全部完成（Qwen3.5-2B✅3.80%/MiniCPM5-2B✅39.87%/MiniCPM5-1B✅72.15%/MiniCPM5-15B-A2.5B SKIP(MoE)/Ministral-3-8B✅39.24%）+Llama-3.2-3B✅0%(infra)+Phi-4-mini✅0%(infra)+Granite✅0%(infra)。**1209 用户令 7 模型全部完成**。
 - git 铁律(condensed):⚠ NFS stale-ref:`git fetch`后**绝不用符号 ref `origin/main` read-tree**,改用**显式 hash**(`git rev-parse FETCH_HEAD`),read-tree 带 `--reset <hash>`+verify `diff --cached <hash>` 为空;⚠ 工作树在 NFS 巨大,`pull --rebase`/`reset --mixed` hang D-state⇒**纯对象库提交法**:temp-index(`GIT_INDEX_FILE=/tmp/idx git read-tree --reset <显式hash>`→`hash-object -w`+`update-index --add --cacheinfo` 仅本线文件→`write-tree`→`commit-tree -p <显式hash>`→`update-ref`→`git push`)+verify diff 只含本线文件否则 abort;⚠ push 前重 fetch+用最新 origin 重建 tree(wake687 force-push 教训)。提交前缀 posttrain;不用 -A,用 `git add -- <本线路径>`。
