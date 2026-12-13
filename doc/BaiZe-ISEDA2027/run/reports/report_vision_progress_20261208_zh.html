@@ -54,7 +54,7 @@
 
 <h1>BaiZe Vision 线 · 进展 / 卡点 / 计划报告</h1>
 <p class="meta">
-  报告版本：v442 · 生成时间：2026-12-14 00:5x<br>
+  报告版本：v444 · 生成时间：2026-12-14 00:0x<br>
   目标论文：NeurIPS 2027 · <code>6_domain_rl.tex</code>（Domain Adaptation: Waveform Understanding）<br>
   基座模型：Qwen3.5-2B（1.88B）+ LoRA（r=16, ~10.9M trainable）<br>
   GPU：.17 GPU6-7（vision 线自有）· 不碰 GPU0-3（sglang）<br>
@@ -104,7 +104,7 @@
   </div>
   <div class="card card-yellow stat">
     <div class="num yellow">P14</div>
-    <div class="label">    Hard-Skill SFT 训练中<br>GPU6 · step 2250/4305 · ~7.19s/step · ETA ~04:50 · loss avg10=0.0093<br>针对 4 个硬骨头技能（protocol_ack / glitch_position / amplitude_pp / duty_cycle）</div>
+    <div class="label">    Hard-Skill SFT 训练中<br>GPU6 · step 2300/4305 · ~7.19s/step · ETA ~04:00 · loss avg10=0.0197<br>针对 4 个硬骨头技能（protocol_ack / glitch_position / amplitude_pp / duty_cycle）</div>
   </div>
 </div>
 
@@ -121,7 +121,7 @@
     <strong>    P13 Balanced SFT 在 V2（313 题）上首次显著超越 P7</strong>：72.84% ± 0%（3-run 完全一致，228/313 × 3）vs P7 的 67.41%（McNemar p=0.003 **，Δ=+5.43pp，b=23, c=6）。<strong>预注册判据满足</strong>（p&lt;0.05 AND delta&gt;0 ✓）。
     修复了 P7 训练数据答案分布偏差（freq_compare 100%B → 111A+94B 等），验证了「数据质量改进 > RL 优化」的假设。<br>
     <strong>所有负结果如实记录</strong>，已回填论文 <code>6_domain_rl.tex</code>（P0-P13 全部回填 + clean compile 0 undefined 0 error ✅）。<br>
-    <strong>P14 Hard-Skill SFT 训练中</strong>（GPU6 · step 2250/4305 · ETA ~04:50 · loss avg10=0.0093）：从 P13 adapter 继续训练，针对 4 个硬骨头技能（protocol_ack 45% / glitch_position 50% / amplitude_pp 52% / duty_cycle 57%）生成 4305 条带 CoT 训练数据，预注册判据 = McNemar vs P13 on V2 p&lt;0.05 AND delta&gt;0。
+    <strong>P14 Hard-Skill SFT 训练中</strong>（GPU6 · step 2300/4305 · ETA ~04:00 · loss avg10=0.0197）：从 P13 adapter 继续训练，针对 4 个硬骨头技能（protocol_ack 45% / glitch_position 50% / amplitude_pp 52% / duty_cycle 57%）生成 4305 条带 CoT 训练数据，预注册判据 = McNemar vs P13 on V2 p&lt;0.05 AND delta&gt;0。
   </p>
 </div>
 
@@ -204,7 +204,7 @@
     <tr><td>P11</td><td>VA-SPO 动态 clipping</td><td>77.50%</td><td>+5.56pp</td><td>-5.00pp</td><td>vs P10 p=1.0</td><td><span class="badge badge-yellow">零效果</span></td></tr>
     <tr><td><strong>P12</strong></td><td>DPO</td><td>80.00%</td><td>+8.06pp</td><td>-2.50pp</td><td>vs P0 NS / vs P7 NS / vs P8 p=0.001 ***</td><td><span class="badge badge-yellow">RL 未超 SFT 但优于缺陷 GRPO</span></td></tr>
     <tr style="background: rgba(63,185,80,0.1);"><td><strong>P13</strong></td><td>Balanced SFT（V2 313 题）</td><td class="green"><strong>72.84% ± 0%</strong></td><td>-</td><td class="green">+5.43pp</td><td>vs P7 V2 p=0.003 **</td><td><span class="badge badge-green">🔴 首次显著超越 P7 · 3-run ✅</span></td></tr>
-    <tr style="background: rgba(210,153,34,0.1);"><td><strong>P14</strong></td><td>Hard-Skill SFT（V2 313 题）</td><td class="yellow">训练中</td><td>-</td><td>-</td><td>-</td><td><span class="badge badge-yellow">🔄 GPU6 step 2250/4305 · ETA ~04:50 · loss avg10=0.0093</span></td></tr>
+    <tr style="background: rgba(210,153,34,0.1);"><td><strong>P14</strong></td><td>Hard-Skill SFT（V2 313 题）</td><td class="yellow">训练中</td><td>-</td><td>-</td><td>-</td><td><span class="badge badge-yellow">🔄 GPU6 step 2300/4305 · ETA ~04:00 · loss avg10=0.0197</span></td></tr>
   </table>
 </div>
 
@@ -368,8 +368,8 @@
   <h3>🔄 P14 Hard-Skill SFT · 训练进行中</h3>
   <div class="grid">
     <div class="stat">
-      <div class="num yellow">1800/4305</div>
-      <div class="label">训练步数<br>~7.21s/step · ETA ~04:00（约 5.0h 剩余）</div>
+      <div class="num yellow">2300/4305</div>
+      <div class="label">训练步数 · 53% 完成<br>~7.19s/step · ETA ~04:00（约 4.0h 剩余）</div>
     </div>
     <div class="stat">
       <div class="num" style="color:var(--accent)">GPU6</div>
@@ -397,7 +397,7 @@
     <tr><td>臂</td><td>A=P0(20.34% V2) B=P7(67.41% V2) C=P13(72.84% V2) D=P14(THIS RUN)</td></tr>
     <tr><td>判据</td><td>McNemar vs P13 on V2（313 题）p&lt;0.05 AND delta&gt;0 ⇒ P14 wins</td></tr>
     <tr><td>脚本</td><td><code>stage3_p14_hardskill.py</code> · pipeline <code>run_p14_pipeline.sh</code></td></tr>
-    <tr><td>训练日志</td><td>step 1: loss=0.0031 · step 50: loss=0.0012 avg10=0.4100 · step 100: loss=0.0020 avg10=0.1186 · step 150: loss=0.0084 avg10=0.1276 · step 200: loss=0.0733 avg10=0.1371 · step 250: loss=0.0333 avg10=0.1008 · step 300: loss=0.0053 avg10=0.0445 · step 350: loss=0.0034 avg10=0.0320 · step 400: loss=0.0020 avg10=0.0137 · step 450: loss=0.0347 avg10=0.0689 · step 500: loss=0.0001 avg10=0.0388 · step 550: loss=0.0145 avg10=0.0189 · step 600: loss=0.0414 avg10=0.0284 · step 650: loss=0.0069 avg10=0.0346 · step 700: loss=0.0161 avg10=0.0241 · step 750: loss=0.0011 avg10=0.0381 · step 800: loss=0.0005 avg10=0.0113 · step 850: loss=0.0002 avg10=0.0065 · step 900: loss=0.0001 avg10=0.0242 · step 950: loss=0.0000 avg10=0.0062 · step 1000: loss=0.0009 avg10=0.0314 · step 1050: loss=0.0205 avg10=0.0070 · step 1100: loss=0.0003 avg10=0.0049 · step 1150: loss=0.0001 avg10=0.0205 · step 1200: loss=0.0011 avg10=0.0284 · step 1250: loss=0.0866 avg10=0.0138 · step 1300: loss=0.0013 avg10=0.0146 · step 1350: loss=0.0022 avg10=0.0054 · step 1400: loss=0.0005 avg10=0.0050 · step 1450: loss=0.0000 avg10=0.0197 · step 1500: loss=0.0066 avg10=0.0172 · step 1550: loss=0.0024 avg10=0.0121 · step 1600: loss=0.0001 avg10=0.0100 · step 1650: loss=0.0000 avg10=0.0158 · step 1700: loss=0.0001 avg10=0.0065 · step 1750: loss=0.0000 avg10=0.0083 · step 1800: loss=0.0001 avg10=0.0106 · step 1850: loss=0.0005 avg10=0.0233 · step 1900: loss=0.0000 avg10=0.0081 · step 1950: loss=0.0000 avg10=0.0265 · step 2000: loss=0.0025 avg10=0.0094 · step 2050: loss=0.0022 avg10=0.0120 · step 2100: loss=0.0012 avg10=0.0305 · step 2150: loss=0.0000 avg10=0.0014 · step 2200: loss=0.0003 avg10=0.0249 · step 2250: loss=0.0006 avg10=0.0093</td></tr>
+    <tr><td>训练日志</td><td>step 1: loss=0.0031 · step 50: loss=0.0012 avg10=0.4100 · step 100: loss=0.0020 avg10=0.1186 · step 150: loss=0.0084 avg10=0.1276 · step 200: loss=0.0733 avg10=0.1371 · step 250: loss=0.0333 avg10=0.1008 · step 300: loss=0.0053 avg10=0.0445 · step 350: loss=0.0034 avg10=0.0320 · step 400: loss=0.0020 avg10=0.0137 · step 450: loss=0.0347 avg10=0.0689 · step 500: loss=0.0001 avg10=0.0388 · step 550: loss=0.0145 avg10=0.0189 · step 600: loss=0.0414 avg10=0.0284 · step 650: loss=0.0069 avg10=0.0346 · step 700: loss=0.0161 avg10=0.0241 · step 750: loss=0.0011 avg10=0.0381 · step 800: loss=0.0005 avg10=0.0113 · step 850: loss=0.0002 avg10=0.0065 · step 900: loss=0.0001 avg10=0.0242 · step 950: loss=0.0000 avg10=0.0062 · step 1000: loss=0.0009 avg10=0.0314 · step 1050: loss=0.0205 avg10=0.0070 · step 1100: loss=0.0003 avg10=0.0049 · step 1150: loss=0.0001 avg10=0.0205 · step 1200: loss=0.0011 avg10=0.0284 · step 1250: loss=0.0866 avg10=0.0138 · step 1300: loss=0.0013 avg10=0.0146 · step 1350: loss=0.0022 avg10=0.0054 · step 1400: loss=0.0005 avg10=0.0050 · step 1450: loss=0.0000 avg10=0.0197 · step 1500: loss=0.0066 avg10=0.0172 · step 1550: loss=0.0024 avg10=0.0121 · step 1600: loss=0.0001 avg10=0.0100 · step 1650: loss=0.0000 avg10=0.0158 · step 1700: loss=0.0001 avg10=0.0065 · step 1750: loss=0.0000 avg10=0.0083 · step 1800: loss=0.0001 avg10=0.0106 · step 1850: loss=0.0005 avg10=0.0233 · step 1900: loss=0.0000 avg10=0.0081 · step 1950: loss=0.0000 avg10=0.0265 · step 2000: loss=0.0025 avg10=0.0094 · step 2050: loss=0.0022 avg10=0.0120 · step 2100: loss=0.0012 avg10=0.0305 · step 2150: loss=0.0000 avg10=0.0014 · step 2200: loss=0.0003 avg10=0.0249 · step 2250: loss=0.0006 avg10=0.0093 · step 2300: loss=0.1180 avg10=0.0197</td></tr>
     <tr><td>pipeline</td><td>SFT 训练 → 自动启动 VQA server(GPU7 :30016) → 3-run eval → McNemar vs P13</td></tr>
   </table>
   <p class="dim">落盘（完成后）：<code>p14_hardskill_3run_summary.json</code> / <code>p14_hardskill_3run_pertask.json</code> / <code>sft_p14_hardskill_adapter/</code> · 日志：<code>/tmp/p14_pipeline.log</code></p>
@@ -723,7 +723,7 @@
 <div class="card card-yellow">
   <h3>当前进行：P14 Hard-Skill SFT 训练中</h3>
   <ol>
-    <li><strong>P14 Hard-Skill SFT</strong>（🔄 训练中）：GPU6 · step 2250/4305 · ~7.19s/step · ETA ~04:50 · loss avg10=0.0093。针对 4 个硬骨头技能（protocol_ack 45% / glitch_position 50% / amplitude_pp 52% / duty_cycle 57%）生成 4305 条带 CoT 训练数据。pipeline 自动 SFT → VQA server → 3-run eval → McNemar vs P13。</li>
+    <li><strong>P14 Hard-Skill SFT</strong>（🔄 训练中）：GPU6 · step 2300/4305 · ~7.19s/step · ETA ~04:00 · loss avg10=0.0197。针对 4 个硬骨头技能（protocol_ack 45% / glitch_position 50% / amplitude_pp 52% / duty_cycle 57%）生成 4305 条带 CoT 训练数据。pipeline 自动 SFT → VQA server → 3-run eval → McNemar vs P13。</li>
     <li><strong>P14 eval 完成后</strong>：更新报告 + 论文回填（如显著）+ 技能级画像分析。</li>
   </ol>
 </div>
@@ -844,11 +844,11 @@
 
 <hr style="border:0;border-top:1px solid var(--border);margin:24px 0">
 <p class="dim" style="text-align:center">
-  BaiZe Vision 线 · 2026-12-14 · 报告 v442<br>
+  BaiZe Vision 线 · 2026-12-14 · 报告 v444<br>
   所有数字可追到落盘 JSON / log / 脚本 · cheat_rate=0 · 负结果照写 · infra 失败不计入能力结论<br>
   V2 扩展评测集（313 题）：Baseline 20.34%±0.18% · P7 SFT 67.41%±0% · McNemar p≈0 *** ·
   P13 Balanced SFT 3-run = 72.84% ± 0%（完全一致）· vs P7 p=0.003 ** 🔴 首次显著超越 · 预注册判据满足 ✅<br>
-  P14 Hard-Skill SFT 训练中 · GPU6 · step 2250/4305 · loss avg10=0.0093 · ~7.19s/step · ETA ~04:50 · 针对 4 个硬骨头技能（protocol_ack 45% / glitch_position 50% / amplitude_pp 52% / duty_cycle 57%）
+  P14 Hard-Skill SFT 训练中 · GPU6 · step 2300/4305 · loss avg10=0.0197 · ~7.19s/step · ETA ~04:00 · 针对 4 个硬骨头技能（protocol_ack 45% / glitch_position 50% / amplitude_pp 52% / duty_cycle 57%）
 </p>
 
 </body>
