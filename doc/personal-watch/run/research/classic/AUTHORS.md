@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-14 00:0x · r415 · 00:00 时窗）**：作者 **954** 人（编号最大 **954**，本轮 **+9**：Levente Kocsis · Csaba Szepesvári〔Bandit Based Monte-Carlo Planning #843 两作者；据 OpenAlex 均 HUN-REN / Hungarian Academy of Sciences，论文时机构未逐字核；无 A 级明文邮箱 ⇒ 只建档〕/ Daniel Russo〔#844 一作；Columbia〕· Benjamin Van Roy〔Stanford〕· Abbas Kazerouni〔Bentley+Stanford〕· Ian Osband〔Google DeepMind〕· Zheng Wen〔Adobe〕〔#844 五作者；均无 A 级明文邮箱 ⇒ 只建档〕/ Graham Cormode〔#845 一作；Rutgers/DIMACS/AT&T→Warwick 主页 `200` 但邮箱 JS 混淆无明文 ⇒ 只建档〕· S. Muthukrishnan〔#845 二作；Rutgers/AT&T ⇒ 只建档〕；X 均未核到本人外链、不猜）· X 已核验 **240**（+0）· 已发信 **337**（本轮 **+0**：新经典作者均无 A 级明文现行邮箱 ⇒ 守「发得对」不猜地址；今日 **0/12**）· 实质回信 **17 封 / 16 位作者**（发出口径 17/337 ≈**5.04%**；IMAP 只读 INBOX **103**，`SINCE 13-Dec-2026` = **2** 均 Facebook 营销、`SINCE 14-Dec-2026` = **0** ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **25** · 无应答(>14d) 32 · 未到期 **260** ⇒ 17+2+1+25+32+260=**337** ✔；回复合计（实质+婉拒）**19 封 / 17 人 ≈5.64%**（19/337）
 > **当前计数（2026-12-13 21:0x · r414 · 21:00 时窗）**：作者 **945** 人（编号最大 **945**，本轮 **+5**：Herbert Robbins〔随机逼近 #840 一作；据公开记录 1915–2001，已故 ⇒ 只留史〕/ Sutton Monro〔#840 二作；历史作者，现况未逐字核 ⇒ 只建档、不发信〕/ G. David Forney, Jr.〔Viterbi #841 独著；Codex Corporation〔论文时〕→ MIT Emeritus；MIT 旧页 `404`、无 A 级明文邮箱 ⇒ 只建档〕/ Alfred V. Aho〔Aho-Corasick #842 一作；Columbia 荣誉教授，个人页 `200` 但无明文邮箱 ⇒ 只建档〕/ Margaret J. Corasick〔#842 二作；Bell Labs〔论文时〕历史作者 ⇒ 只建档〕；均无 A 级明文现行邮箱、X 未核到本人外链，不猜）· X 已核验 **240**（+0）· 已发信 **337**（本轮 **+0**：新经典作者历史/无 A 级明文邮箱 ⇒ 守「发得对」不猜地址；今日 **6/12**）· 实质回信 **17 封 / 16 位作者**（发出口径 17/337 ≈**5.04%**；IMAP 只读 INBOX **107**，`SINCE 13-Dec-2026` = **2** 均 Facebook 营销 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **25** · 无应答(>14d) 32 · 未到期 **260** ⇒ 17+2+1+25+32+260=**337** ✔；回复合计（实质+婉拒）**19 封 / 17 人 ≈5.64%**（19/337）
 > **当前计数（2026-12-13 15:0x · r411 · 15:00 时窗）**：作者 **936** 人（编号最大 **936**，本轮 **+5**：Yuhuai Wu〔STaR #835 二作；`tonywu0206@gmail.com` 本人主页明文 **A 级，已发信 #339**〕/ Jesse Mu〔#835 三作；无 A 级明文邮箱 ⇒ 只建档〕/ Noah D. Goodman〔#835 末位；主页 `200` 但无明文邮箱 ⇒ 只建档〕/ Niklas Eén · Niklas Sörensson〔MiniSat #836 两作者；项目页仅公共邮件列表、无个人明文邮箱 ⇒ 只建档〕；X 均未核到本人外链、不猜）· X 已核验 **240**（+0）· 已发信 **337**（本轮 **+1**：**#339 Yuhuai Wu**〔STaR #835，中文 ≤300 字，`tonywu0206@gmail.com` A 级，`SENT OK 15:04:xx`〕；今日 **6/12**）· 实质回信 **17 封 / 16 位作者**（发出口径 17/337 ≈**5.04%**；IMAP 只读 INBOX **106**，`SINCE 13-Dec-2026` = **1** 仅 Facebook 营销 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **25** · 无应答(>14d) 32 · 未到期 **260**（#339 +1）⇒ 17+2+1+25+32+260=**337** ✔；回复合计（实质+婉拒）**19 封 / 17 人 ≈5.64%**（19/337）
 > **当前计数（2026-12-13 00:0x · r406 · 00:00 时窗）**：作者 **902** 人（编号最大 **902**，本轮 **+4**：Burton H. Bloom〔#819 Bloom filter 独著；历史作者，机构未逐字核 ⇒ 只建档〕/ William Pugh〔#820 跳表独著；机构未逐字核 ⇒ 只建档〕/ Seth Gilbert · Nancy Lynch〔#821 CAP 定理两作者；机构未逐字核 ⇒ 只建档〕；均无本机可访问的 A 级明文邮箱、X 未核到本人外链，不猜）· X 已核验 **240**（+0）· 已发信 **333**（本轮 **+0**：新经典作者均无 A 级明文邮箱 ⇒ 守「发得对」不猜地址）· 实质回信 **17 封 / 16 位作者**（发出口径 17/333 ≈**5.11%**；IMAP 只读 INBOX **105**，`SINCE 12-Dec-2026` = **3** 全已知〔Facebook 营销 1 + Selberherr #323 + 赵鑫 #260〕⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **25** · 无应答(>14d) 32 · 未到期 **256** ⇒ 17+2+1+25+32+256=**333** ✔；回复合计（实质+婉拒）**19 封 / 17 人 ≈5.71%**（19/333）
@@ -12862,3 +12863,120 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **历史建档（只建档；无 A 级明文现行邮箱 ⇒ 不发信）** |
 | 备注 | 价值点：**多模式串匹配（trie + 失败指针）** → serves **data / pretrain / harness / designflow**。 |
+
+### 946. Levente Kocsis（待跟踪 · 只建档 · UCT / MCTS）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Levente Kocsis（姓名族属属匈牙利 ⇒ 若可联系按英文兜底） |
+| 机构 | **HUN-REN Institute for Computer Science and Control / Hungarian Academy of Sciences**（据 OpenAlex 著录；Bandit Based Monte-Carlo Planning #843 一作；论文时机构未逐字核） |
+| 代表论文 | Bandit Based Monte-Carlo Planning（**#843**，一作） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜） |
+| 主页 | 未核到现行个人主页 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档；无 A 级明文现行邮箱 ⇒ 暂不发信）** |
+| 备注 | 价值点：**UCT / 蒙特卡洛树搜索 / 探索-利用** → serves **harness / posttrain / zhulong**。 |
+
+### 947. Csaba Szepesvári（待跟踪 · 只建档 · bandit / RL）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Csaba Szepesvári（姓名族属属匈牙利 ⇒ 若可联系按英文兜底） |
+| 机构 | **HUN-REN Institute for Computer Science and Control / Hungarian Academy of Sciences**（据 OpenAlex 著录；#843 二作；论文时机构未逐字核） |
+| 代表论文 | Bandit Based Monte-Carlo Planning（**#843**，二作） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜） |
+| 主页 | 未核到现行个人主页 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档；无 A 级明文现行邮箱 ⇒ 暂不发信）** |
+| 备注 | 价值点：**bandit / 强化学习 / 探索理论** → serves **posttrain / harness**。 |
+
+### 948. Daniel Russo（待跟踪 · 只建档 · Thompson Sampling）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Daniel Russo（姓名族属属英文 ⇒ 英文） |
+| 机构 | **Columbia University**（据 OpenAlex 著录；A Tutorial on Thompson Sampling #844 一作） |
+| 代表论文 | A Tutorial on Thompson Sampling（**#844**，一作） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜） |
+| 主页 | 未核到现行个人主页 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档；无 A 级明文现行邮箱 ⇒ 暂不发信）** |
+| 备注 | 价值点：**后验采样 / 探索-利用 / regret** → serves **posttrain / data**。 |
+
+### 949. Benjamin Van Roy（待跟踪 · 只建档 · Thompson Sampling）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Benjamin Van Roy（姓名族属属英文 ⇒ 英文） |
+| 机构 | **Stanford University**（据 OpenAlex 著录；#844 二作） |
+| 代表论文 | A Tutorial on Thompson Sampling（**#844**，二作） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜） |
+| 主页 | 未核到现行个人主页 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档；无 A 级明文现行邮箱 ⇒ 暂不发信）** |
+| 备注 | 价值点：**后验采样 / 贝叶斯 RL** → serves **posttrain / data**。 |
+
+### 950. Abbas Kazerouni（待跟踪 · 只建档 · Thompson Sampling）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Abbas Kazerouni（姓名族属属波斯/伊朗 ⇒ 若可联系按英文兜底） |
+| 机构 | **Bentley University · Stanford University**（据 OpenAlex 著录；#844 三作） |
+| 代表论文 | A Tutorial on Thompson Sampling（**#844**，三作） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜） |
+| 主页 | 未核到现行个人主页 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档；无 A 级明文现行邮箱 ⇒ 暂不发信）** |
+| 备注 | 价值点：**bandit / 后验采样** → serves **posttrain / data**。 |
+
+### 951. Ian Osband（待跟踪 · 只建档 · 探索 / RL）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ian Osband（姓名族属属英文 ⇒ 英文） |
+| 机构 | **Google DeepMind (United Kingdom)**（据 OpenAlex 著录；#844 四作） |
+| 代表论文 | A Tutorial on Thompson Sampling（**#844**，四作） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜） |
+| 主页 | 未核到现行个人主页 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档；无 A 级明文现行邮箱 ⇒ 暂不发信）** |
+| 备注 | 价值点：**深度探索 / RL 探索** → serves **posttrain**。 |
+
+### 952. Zheng Wen（待跟踪 · 只建档 · Thompson Sampling）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zheng Wen（姓名族属可能为华人，但无中文名/母语明文信号 ⇒ 按英文兜底、不据此判母语） |
+| 机构 | **Adobe Systems (United States)**（据 OpenAlex 著录；#844 末位） |
+| 代表论文 | A Tutorial on Thompson Sampling（**#844**，末位） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜） |
+| 主页 | 未核到现行个人主页 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档；无 A 级明文现行邮箱 ⇒ 暂不发信）** |
+| 备注 | 价值点：**bandit / 后验采样** → serves **posttrain / data**。 |
+
+### 953. Graham Cormode（待跟踪 · 只建档 · Count-Min Sketch）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Graham Cormode（姓名族属属英文 ⇒ 英文） |
+| 机构 | **Rutgers / DIMACS / AT&amp;T**（据 OpenAlex 著录；An Improved Data Stream Summary #845 一作；现 University of Warwick，未逐字核） |
+| 代表论文 | An Improved Data Stream Summary: The Count-Min Sketch and Its Applications（**#845**，一作） |
+| 邮箱 | 主页 `warwick.ac.uk/fac/sci/dcs/people/graham_cormode/` 本轮 `200`，但邮箱经 JS 混淆、页内**无明文** ⇒ 不猜、暂不发信 |
+| 主页 | <https://warwick.ac.uk/fac/sci/dcs/people/graham_cormode/>（`200`，无明文邮箱） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档；无 A 级明文现行邮箱 ⇒ 暂不发信）** |
+| 备注 | 价值点：**流式频率估计 / Count-Min / 概率数据结构** → serves **data / harness / zhulong**。 |
+
+### 954. S. Muthukrishnan（待跟踪 · 只建档 · Count-Min Sketch）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | S. Muthukrishnan（姓名族属属印度 ⇒ 若可联系按英文兜底） |
+| 机构 | **Rutgers / AT&amp;T**（据 OpenAlex 著录；#845 二作；论文时/现况未逐字核） |
+| 代表论文 | An Improved Data Stream Summary: The Count-Min Sketch and Its Applications（**#845**，二作） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜） |
+| 主页 | 未核到现行个人主页 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档；无 A 级明文现行邮箱 ⇒ 暂不发信）** |
+| 备注 | 价值点：**数据流算法 / Count-Min / 子线性结构** → serves **data / harness / zhulong**。 |

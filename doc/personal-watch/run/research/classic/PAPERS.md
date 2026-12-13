@@ -13809,3 +13809,48 @@
 | 与我们工作的关系 | **data（主 · 13-gram 污染黑名单扫描正是多模式匹配：把黑名单 n-gram 哈希为 token 建 AC 自动机，语料单遍 `O(n)` 命中，避免「每条 n-gram 都对全文扫一遍」的 `O(n·m)`）/ pretrain（主 · 污染控制 13-gram 黑名单的实际可用算法；跨语料去重/近似重复检测）/ harness（次 · 日志/trace 多模式批量解析）/ designflow（次 · 工具输出/日志中一次性抽取多类关键词）**。<b>动作</b>：① 预训练语料的 13-gram 黑名单改用 **AC 自动机单遍扫描**，显著降扫描成本并给出每处命中位置；② 记录**假阳性处理**（命中后按上下文人工/规则复核，避免误删合法文本）；③ 日志解析用 AC 一次抽多类模式，替代多次 `grep`。 |
 | 首次收录 | **2026-12-13**（r414 · 21:0x） |
 | 核验状态 | OpenAlex **`200`**（3,412；2 作者，source = Communications of the ACM）+ Crossref **`200`**（2,143；vol 18，pp.333–340，1975-06）+ DOI；无 arXiv；**论文 PDF 未取**（ACM 付费墙，贡献据题名/摘要 + 公认表述）；条目级查重 0（`Aho` / `Corasick` / DOI 均 0）。 |
+
+## 843. Bandit Based Monte-Carlo Planning（Kocsis & Szepesvári · UCT / MCTS 奠基）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Bandit Based Monte-Carlo Planning |
+| 作者（前 3） | Levente Kocsis · Csaba Szepesvári（据 OpenAlex 著录：HUN-REN Institute for Computer Science and Control / Hungarian Academy of Sciences；论文时机构未逐字核） |
+| 年份 | **2006** |
+| 会议 / 期刊 | **ECML 2006**（European Conference on Machine Learning），Lecture Notes in Computer Science，Springer |
+| 被引数 | **4184**（OpenAlex `10.1007/11871842_29`，查询日 **2026-12-14**；Crossref 1472）— ≥500 |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1007/11871842_29> |
+| 一句话贡献 | 提出 **UCT（Upper Confidence bounds applied to Trees）**：把每个树节点的选择视为**多臂老虎机**，用 UCB 平衡**利用与探索**，在**蒙特卡洛树搜索（MCTS）**的「树内选择」上取代 ε-greedy 等启发式，使搜索把算力集中到有希望的子树，并给出收敛性分析。是 **AlphaGo / AlphaGo Zero / LATS 等一切「树搜索 + 值估计」**的算法骨架。 |
+| 与我们工作的关系 | **harness（主 · LLM test-time 树搜索 ToT/LATS/推理时 MCTS 的「树内选择」正是 UCT/UCB，评测必须把探索常数 `c`、模拟次数/预算写进口径，否则跨方法不可比）/ posttrain（主 · 树搜索式 rollout 的预算-质量权衡可预注册）/ pretrain（次 · 规划类任务算力口径）/ zhulong（次 · 搜索/规划类基线成本口径）**。<b>动作</b>：① 凡用 MCTS 的基线，显式记录 `c`（探索常数）、展开数、rollout 数；② 报「budget vs 成功率」曲线而非单点，避免不同预算下比 SOTA。 |
+| 首次收录 | **2026-12-14**（r415 · 00:0x） |
+| 核验状态 | OpenAlex **`200`**（4,184；2 作者，source = Lecture Notes in Computer Science）+ Crossref **`200`**（1,472；2006，ECML）+ DOI；无 arXiv；**论文 PDF 未取**（Springer 付费墙，贡献据题名/摘要 + 公认表述）；条目级查重 0（`Kocsis` / `Bandit Based` / `UCT` / DOI 均 0）。 |
+
+## 844. A Tutorial on Thompson Sampling（Russo et al. · 汤普森采样方法论）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | A Tutorial on Thompson Sampling |
+| 作者（前 3） | Daniel Russo · Benjamin Van Roy · Abbas Kazerouni（共 5 位：+ Ian Osband · Zheng Wen；据 OpenAlex：Columbia / Stanford / Bentley+Stanford / Google DeepMind / Adobe） |
+| 年份 | **2018** |
+| 会议 / 期刊 | **Foundations and Trends® in Machine Learning** 11(1):1–96 |
+| 被引数 | **1263**（OpenAlex `10.1561/2200000070`，查询日 **2026-12-14**；Crossref 431）— ≥500 |
+| arXiv / DOI | arXiv <https://arxiv.org/abs/1707.02038>（2017-07-07 首发）｜ DOI <https://doi.org/10.1561/2200000070> |
+| 一句话贡献 | 系统综述 **Thompson Sampling（汤普森采样）**：维护每个动作「最优」的后验概率，按**后验采样**选动作，天然在**探索与利用**间平衡；给出算法、分析工具（information ratio / 贝叶斯 regret），以及在推荐、广告、A/B、强化学习等场景的适用条件与近似实现。是**基于后验的探索**这一范式的常青教程。 |
+| 与我们工作的关系 | **posttrain（主 · RL 的探索策略——数据选题、难度课程、best-of-N 的采样温度/预算，可统一到「后验采样」视角，对「有限预算下先探哪些题」给出可分析口径）/ data（次 · 主动学习/标注预算分配）/ harness（次 · 在线 A/B 的探索-利用权衡）**。<b>动作</b>：① 设计 rollout 采样/温度时写明是 ε-greedy 还是后验采样，并报 regret/budget 口径；② 主动学习式选数据可先做「后验采样 vs 贪心」的对照，再定课程。 |
+| 首次收录 | **2026-12-14**（r415 · 00:0x） |
+| 核验状态 | OpenAlex **`200`**（1,263；5 作者，source = Foundations and Trends in ML）+ Crossref **`200`**（431；2018）+ DOI；arXiv API **`200`** + `application/atom+xml` + `published` 逐字 `2017-07-07T05:22:16Z`（5 作者逐字核）；**PDF 未逐篇落盘**；条目级查重 0（`Thompson` / DOI 均 0）。 |
+
+## 845. An Improved Data Stream Summary: The Count-Min Sketch and Its Applications（Cormode & Muthukrishnan · 数据流频率估计）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | An improved data stream summary: the count-min sketch and its applications |
+| 作者（前 3） | Graham Cormode · S. Muthukrishnan（据 OpenAlex：Rutgers / DIMACS / AT&T） |
+| 年份 | **2005**（在线 2004） |
+| 会议 / 期刊 | **Journal of Algorithms** 55(1):58–75，Elsevier |
+| 被引数 | **2615**（OpenAlex `10.1016/j.jalgor.2003.12.001`，查询日 **2026-12-14**；Crossref 1768）— ≥500 |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1016/j.jalgor.2003.12.001> |
+| 一句话贡献 | 提出 **Count-Min Sketch**：用 **d 个哈希函数**把流元素映射到 **w 列计数器**并只增不减，查询取各列最小即得**近似频数（只会高估、不会低估）**，空间 `O(d·w)`、更新/查询 `O(d)`，误差随 `w` 指数下降。是**流式 heavy-hitter、近似频率、join 估计、日志/词频统计**的经典子线性结构（与 Bloom #819 同为概率数据结构的双璧）。 |
+| 与我们工作的关系 | **data（主 · 超大语料/日志的流式词频、heavy-hitter（高频 n-gram / 高频模板）、近似重复计数，可单遍低内存估计，替代全量精确计数）/ harness（次 · 评测/训练日志 top-k、错误模板聚类）/ zhulong（次 · 评测日志解析成本口径）**。<b>动作</b>：① 统计高频 n-gram/模板时给出 `(ε, δ)` 与内存 `d·w` 口径，并说明「只高估」的偏差方向；② 精确去重仍走 Bloom（#819）+ 复核，不用概率结构直接定删。 |
+| 首次收录 | **2026-12-14**（r415 · 00:0x） |
+| 核验状态 | OpenAlex **`200`**（2,615；2 作者，source = Journal of Algorithms）+ Crossref **`200`**（1,768；55(1):58–75，2005）+ DOI；无 arXiv；**论文 PDF 未取**（Elsevier 付费墙，贡献据题名/摘要 + 公认表述）；条目级查重 0（`Cormode` / `Count-Min` / DOI 均 0）。 |

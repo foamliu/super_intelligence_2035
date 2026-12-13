@@ -5819,3 +5819,8 @@
 | 2026-12-13 | 2612.17174 | MM-SkillBench & MM-SkillRouter: Benchmarking and Routing Multimodal Skills for Agents | cs.CV | 收录 |
 | 2026-12-13 | 2612.15347 | EvoHint: Evolving Agent Harnesses through a Learnable Hint Generator | cs.AI | 收录 |
 | 2026-12-13 | 2612.17062 | From Contrastive Embeddings to Generative Manifolds: Vocabulary-Free Output Heads for Small Language Models | cs.CL | 收录 |
+| 2026-12-14 | 2612.17271 | Intervened partial replay for multi-turn agent trajectory repair | cs.AI | 收录 |
+| 2026-12-14 | 2612.17319 | On-Policy Self Distillation As Automatisation: When and Why Thinking Collapses in Reasoning Models | cs.LG | 收录 |
+| 2026-12-14 | 2612.16368 | ResiSight: Adapting Decoders to Visual Token Compression via On-Policy Self-Distillation | cs.CV | 收录 |
+| 2026-12-14 | 2612.16984 | Can Coding Agents Build Search Engines? | cs.IR | 收录 |
+| 2026-12-14 | 2612.14340 | AgenticVBench Pro: Can AI Agents Deliver Real Post-Production Jobs in Professional Apps? | cs.MM | 收录 |

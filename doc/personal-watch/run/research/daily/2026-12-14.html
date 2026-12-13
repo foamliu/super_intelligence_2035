@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>论文观察日报 · 2026-12-14 · research 线</title>
+<style>
+  :root { --primary:#0b3d6e; --accent:#1f6feb; --bg:#f6f8fa; --card:#fff; --border:#d0d7de; --text:#1f2328; --muted:#59636e; --ok:#1a7f37; --warn:#9a6700; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+         color:var(--text); background:var(--bg); line-height:1.72; font-size:15px; }
+  .wrap { max-width:980px; margin:0 auto; padding:30px 20px 80px; }
+  header.hero { background:linear-gradient(135deg,#0b3d6e 0%,#1f6feb 100%); color:#fff; border-radius:14px;
+                padding:26px 30px; margin-bottom:20px; box-shadow:0 8px 24px rgba(11,61,110,.18); }
+  header.hero h1 { margin:0 0 7px; font-size:24px; }
+  header.hero .sub { font-size:14px; opacity:.95; }
+  header.hero .meta { margin-top:10px; font-size:13px; opacity:.92; }
+  .note { background:#fff8ef; border:1px solid #f0d9b5; border-left:4px solid #9a6700; border-radius:8px;
+          padding:10px 16px; font-size:13px; color:#6a4a00; margin-bottom:18px; }
+  h3.sec { color:var(--primary); border-bottom:2px solid #d8e3ef; padding-bottom:6px; margin:30px 0 16px; font-size:18px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px 20px; margin:14px 0;
+          box-shadow:0 1px 3px rgba(0,0,0,.04); }
+  .card h2 { font-size:16.5px; margin:0 0 10px; color:var(--primary); line-height:1.5; }
+  table.kv { border-collapse:collapse; width:100%; font-size:14px; }
+  table.kv th, table.kv td { border:1px solid var(--border); padding:8px 11px; text-align:left; vertical-align:top; }
+  table.kv th { width:112px; background:#eef3f8; color:var(--primary); font-weight:600; white-space:nowrap; }
+  table.lines { border-collapse:collapse; width:100%; font-size:14px; }
+  table.lines th, table.lines td { border:1px solid var(--border); padding:8px 11px; text-align:left; vertical-align:top; }
+  table.lines th { background:#eef3f8; color:var(--primary); font-weight:600; }
+  a { color:var(--accent); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .tag { display:inline-block; padding:1px 8px; border-radius:999px; font-size:12.5px; background:#e8f0fe; color:#1a4d8f; }
+  .tag.sci { background:#eef7ee; color:#1a7f37; }
+  .tag.b { background:#f3eefc; color:#6f42c1; }
+  ul { margin:8px 0 4px 20px; padding:0; }
+  li { margin:4px 0; }
+  .small { font-size:13.5px; color:var(--muted); }
+  code { background:#f0f3f6; padding:1px 5px; border-radius:4px; font-size:13px; }
+  details { border:1px dashed var(--border); border-radius:10px; padding:8px 14px; margin:12px 0; background:#fbfcfe; }
+  details summary { cursor:pointer; font-weight:600; color:var(--primary); }
+  footer { margin-top:36px; padding-top:14px; border-top:1px solid var(--border); color:var(--muted); font-size:12.5px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <h1>论文观察日报 · 2026-12-14</h1>
+  <div class="sub">research 线 · 双轨（A 最新论文 50% / B 经典论文 50%）· <b>早报（r415 · 00:00 时窗）</b> · 新日额度重置，A 轨一次收满 5/5</div>
+  <div class="meta">今日进度：A 轨 <b>5 / 5</b> ｜ B 轨 +3 → 845（r415）｜ 发信 0（无 A 级明文新邮箱，守「发得对」）｜ 回信 0 新（IMAP 只读复核）</div>
+  <div class="meta">数据源：arXiv API（<code>export.arxiv.org</code>）+ OpenAlex / Crossref · 生成时间：2026-12-14 00:0x CST ｜ 共 5 篇 A 轨推荐 + 3 篇 B 轨经典</div>
+</header>
+<div class="note">⚠️ <b>推荐 = 待读线索，非结论</b>。所有论文数字均为<b>作者自报</b>，本线<b>未复现</b>；A 轨每条 abs 均实测 <code>HTTP 200</code> + <code>Content-Type: application/atom+xml</code> + 有真实 <code>published</code>（铁律「200 ≠ 有料」）；PDF 仅给链接、未逐篇落盘。B 轨被引数 OpenAlex + Crossref 双源核验并标注查询日。</div>
+
+<h3 class="sec">A 轨 · 今日推荐（5 / 5）</h3>
+
+<div class="card">
+  <h2>1. Intervened partial replay for multi-turn agent trajectory repair</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>多轮 agent 的失败常发生在<b>长程、任务开始难以预见</b>的位置，逐例人工修复代价高。作者把 agent 可靠性当「寿命测试」，提出<b>离线 partial replay</b>：用 <b>best-of-N</b> 在对的时机插入一条<b>局部指令干预</b>（由另一个 agent 生成，而非自修复），仅凭<b>失败起点附近的单条局部反馈</b>即诱导轨迹转向修复，在现有长程 agent 任务上以「成功率 + 按回合的生存指标」显著提升，且<b>不增强模型能力</b>、不增加推理成本。</td></tr>
+    <tr><th>作者/机构</th><td>Hanav Modasiya · R. Patrick Xian · Ahmed Alaa · Reza Abbasi-Asl（NeurIPS 2026 LCFM Workshop 接收）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-10（v1）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.AI</code> · <span class="tag">借鉴</span> · agent 可靠性 / 轨迹修复 / offline replay</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.17271v1">arxiv.org/abs/2612.17271</a></td></tr>
+    <tr><th>推荐理由</th><td>直接服务 <b>posttrain / harness / zhulong</b>：① 我们的 agent RL/SFT 也大量面对「多轮长程、失败点难定位」——「失败起点插一条局部干预 + best-of-N 回放」是低成本可试的修复范式，可预注册「成功率 + 按回合生存曲线」两指标；② 把修复交给<b>独立 agent</b>（不占主模型自修复的认知预算）是可落地的 harness 设计；③ 注意：修复用的是离线回放，需警惕「贴着验证集修」的过拟合。⚠️ 作者自报、未复现。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>2. On-Policy Self Distillation As Automatisation: When and Why Thinking Collapses in Reasoning Models</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td><b>On-policy self-distillation（OPSD）</b>用一个拿到「特权上下文」（如标准答案）的自身副本蒸馏，被报可媲美甚至超过 GRPO 且推理更短。作者用 <b>usable/𝒱-information</b> 框架发现：特权上下文越长越贴答案，学生推理缩得越狠；当特权上下文是<b>模型自己生成的 rollout</b> 时缩短会变成<b>「thinking collapse」</b>——推理被「自动化」后几乎不再携带对答案有用的信息、也不再随难度加长，导致准确率随难度上升而掉（甚至泛化域外）。还揭示 OPSD 学生<b>继承教师对上下文的信任</b>、易被恶意上下文错导的新失效模式。</td></tr>
+    <tr><th>作者/机构</th><td>Tommaso Green · Ava Batchkala · Henry Conklin · Seraphina Goldfarb-Tarrant（40 页 / 24 图 / 6 表）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-10（v1）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.LG</code> · <span class="tag">借鉴</span> · 后训练 / 自蒸馏 / 推理长度塌缩 / 安全</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.17319v1">arxiv.org/abs/2612.17319</a></td></tr>
+    <tr><th>推荐理由</th><td>直接服务 <b>posttrain（主）</b> 与 <b>pretrain</b>：我们正探索「SFT → RL(GRPO) 哪一步有效」，本文给出一个反直觉判据——<b>「推理变短 ≠ 更好」</b>：若蒸馏特权上下文来自模型自身 rollout，会把推理「练成自动响应」而塌缩；这为我们的 RL/SFT 配方提供<b>预注册负面判据</b>（按任务难度分桶看准确率是否随难度单调掉 + 推理长度分布漂移），并提醒蒸馏/蒸馏老师选择要与「是否给学生可获得的信息」绑定；安全上提示「继承教师信任上下文」是新的对齐风险。⚠️ 作者自报、未复现。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>3. ResiSight: Adapting Decoders to Visual Token Compression via On-Policy Self-Distillation</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>视觉 token 压缩能加速 VLM，但<b>被丢的 token 可能含答案证据</b>；SFT 只学参考回答、学不到压缩模型自己的错误，而朴素 OPSD 的「全视图老师」目标可能依赖学生已看不到的证据、反而<b>教出幻觉</b>。ResiSight 对<b>同一学生前缀</b>分别用「全视图」与「仅保留视图」查询同一老师，两者分歧即「对已移除证据的依赖」，用 <b>CBCG</b> 把它转成软权重、用 <b>PHR</b> 聚焦「图像能稳定预测」的位置。Qwen3.5-9B 在 <b>11.1% token 保留率</b>下四项基准超压缩模型与六个训练基线；<b>1% 保留率</b>下在三项幻觉基准上优于 basic OPSD、更少误判「不存在物体」。</td></tr>
+    <tr><th>作者/机构</th><td>Jiatong Si · Zhengyang Liang · Zhihan Zhang · Lizi Liao（29 页）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-10（v1）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.CV</code> · <span class="tag">借鉴</span> · VLM / 视觉 token 压缩 / 自蒸馏 / 幻觉</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.16368v1">arxiv.org/abs/2612.16368</a></td></tr>
+    <tr><th>推荐理由</th><td>直接服务 <b>vision（主）/ harness</b>：① 我们的 VLM 波形/版图理解也受视觉 token 预算约束；「全视图 vs 保留视图分歧 = 依赖被删证据」是一个<b>可测信号</b>，能把压缩带来的幻觉显式监控；② 11.1% / 1% 两档保留率给了「压到多低」的可操作锚点，可在 WaveView 子集上预注册「保留率 × 幻觉率」曲线；③ 提醒评测要单列「absent-object 是否被误判存在」。⚠️ 作者自报、未复现（Qwen3.5-9B，非我们 2B 规模）。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>4. Can Coding Agents Build Search Engines?</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>作者提出 <b>Search-Engine Bench</b>——<b>首个</b>评测 coding agent 开发与优化搜索引擎的基准，含 <b>47</b> 个横跨现代搜索栈的真实任务（建/优化检索管线、训骨干模型、做 RAG 系统），每任务把「公开验证集上的交互开发」与「私有留出查询上的隔离评测」分开。结论：agent 多数能产出可执行方案，但在<b>适配任务特定需求、在质量/延迟/资源间权衡、有效利用验证反馈、泛化到未见查询</b>上仍有明显短板。</td></tr>
+    <tr><th>作者/机构</th><td>Jianlyu Chen · Bingyu Yan · Haoran Jin · Niklas Muennighoff et al.</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-10（v1）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.IR</code> · <span class="tag sci">科普</span> · coding agent / 搜索引擎 / 基准</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.16984v1">arxiv.org/abs/2612.16984</a></td></tr>
+    <tr><th>推荐理由</th><td>服务 <b>harness / zhulong（主）</b> 与 <b>data</b>：① 「公开验证集开发 + 私有留出隔离评测」的分层正是我们造题/判分要的防泄题结构，可直接借鉴到 EDA-Flow-Bench 的 live-eval 设计；② 把「能跑通」与「在质量-延迟-资源上权衡、能泛化」分开评，是可预注册的多目标判据；③ 大众可懂（「AI 自己造搜索引擎」），适合科普。⚠️ 作者自报、未复现。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>5. AgenticVBench Pro: Can AI Agents Deliver Real Post-Production Jobs in Professional Apps?</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>后期制作（剪辑/调色/混音）都在专业 App 里按客户真实项目、赶交期完成，但现有 agentic 视频基准多在命令行或只给单步打分。作者提出 <b>AgenticVBench Pro</b>：<b>53</b> 个来自真实制作的完整后期任务，按<b>客户最终发布的成片</b>对照打分、按每项后期技能给部分分；agent 在 <b>CapCut / DaVinci Resolve / Premiere Pro / Kdenlive</b> 里以<b>GUI + CLI</b> 操作。盲测中专业剪辑师排序与作者判分一致（Spearman <b>0.97</b>）。评 12 个前沿 coding agent 与 3 个内置视频 agent：仅 4 个能交出可接受成片，最好平均 <b>0.39</b>（成片=1.0）；agent「按 brief 写得到的、按表量得出的」得分高，<b>最差在「每个剪切点落在哪」</b>——它们能测量却<b>看不了也听不了</b>成片。</td></tr>
+    <tr><th>作者/机构</th><td>Zongheng Cao · Xiatao Sun · Jiaxuan Luo et al.（benchmark 页 agenticvbench.com）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-09（v1）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.MM</code> · <span class="tag sci">科普</span> · computer-use agent / 视频后期 / 多模态评测</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.14340v1">arxiv.org/abs/2612.14340</a></td></tr>
+    <tr><th>推荐理由</th><td>服务 <b>vision / harness（主）</b> 与 <b>zhulong</b>：① 「按最终交付物打分 + 每项技能部分分 + 盲测专业人评校准（Spearman 0.97）」是可直接借的判分方法论；② 结论「agent 能测量却看/听不了成片」对我们是重要提醒——评测要区分「能产出度量」与「能感知质量」；③ 大众可懂（AI 在剪映/达芬奇里剪片）。⚠️ 作者自报、未复现；CapCut 等商业 App 的可复跑性需评估。</td></tr>
+  </table>
+</div>
+
+<details class="news-ready">
+<summary>📰 news_ready · 可发头条（2 条）</summary>
+<ul>
+  <li><b>大众标题</b>：AI 编程智能体能不能从零造出一个搜索引擎？首个基准说：能跑，但难做好</li>
+  <li><b>一句话事实</b>：研究者发布 Search-Engine Bench，含 47 个真实搜索任务，评测 coding agent 自建/优化搜索引擎的能力，发现多数能产出可执行方案但难在质量-延迟-资源权衡与泛化。</li>
+  <li><b>可用数字</b>：47 个任务 → arXiv 2612.16984 摘要；任务覆盖检索管线 / 训骨干模型 / RAG 三块 → 摘要。<i>（论文作者自报，未复现）</i></li>
+  <li><b>配图</b>：论文含 7 图；具体 Figure 号与 PDF 页码<b>待核</b>（本轮未逐页下载 PDF）。</li>
+  <li><b>一手信源</b>：Search-Engine Bench 团队（机构以论文为准）+ arXiv <a href="https://arxiv.org/abs/2612.16984v1">2612.16984</a></li>
+  <li><b>话题点</b>：「AI 自己造搜索引擎」是最直觉的 agent 能力海报，正好检验 coding agent 的真实上限。</li>
+  <li><b>不适合发的理由</b>：纯基准工作、无「发布/开源大事件」钩子；结论偏方法层，非产品级。</li>
+</ul>
+<ul>
+  <li><b>大众标题</b>：AI 进剪映、达芬奇剪片子：能交活，但最差在“每个剪切点落在哪”</li>
+  <li><b>一句话事实</b>：新基准 AgenticVBench Pro 用 53 个真实后期任务、对照客户成片打分，评 12 个前沿 AI 智能体，最好的平均仅 0.39（成片=1.0），且专业剪辑师盲测排序与机器判分高度一致（Spearman 0.97）。</li>
+  <li><b>可用数字</b>：53 个任务 / 12 个 agent / 最佳均分 0.39 / Spearman 0.97 → arXiv 2612.14340 摘要。<i>（论文作者自报，未复现）</i></li>
+  <li><b>配图</b>：benchmark 官网与论文图；具体 Figure 号与 PDF 页码<b>待核</b>（本轮未逐页下载 PDF）。</li>
+  <li><b>一手信源</b>：AgenticVBench Pro 团队 + arXiv <a href="https://arxiv.org/abs/2612.14340v1">2612.14340</a> + 官网 agenticvbench.com</li>
+  <li><b>话题点</b>：「AI 会不会剪视频」人人有体感，结论「能交活但没手艺」比堆分数更好讲。</li>
+  <li><b>不适合发的理由</b>：CapCut/达芬奇等为商业 App，复跑受许可限制；大众标题里的 App 名需注意合规表述。</li>
+</ul>
+</details>
+
+<details class="voice-ready">
+<summary>🗣 voice_ready · 研究者言论（可发头条）</summary>
+<ul><li><b>本期无</b>：本轮未采集到可核验的顶级研究者 X 原文（须原文 + 链接，未核前不标）。</li></ul>
+</details>
+
+<h3 class="sec">B 轨 · 经典论文（r415 · +3 → 845）</h3>
+
+<div class="card">
+  <h2><span class="tag b">B</span> 843. Bandit Based Monte-Carlo Planning（Kocsis &amp; Szepesvári · UCT / MCTS 奠基）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>提出 <b>UCT（Upper Confidence bounds applied to Trees）</b>：把每个树节点的选择视为<b>多臂老虎机</b>，用 UCB 平衡<b>利用与探索</b>，在<b>蒙特卡洛树搜索（MCTS）</b>的「树内选择」上取代 ε-greedy 等启发式，使搜索把算力集中到有希望的子树，并给出收敛性分析。是 <b>AlphaGo / AlphaGo Zero / LATS 等一切「树搜索 + 值估计」</b>的算法骨架。</td></tr>
+    <tr><th>作者/机构</th><td>Levente Kocsis · Csaba Szepesvári（据 OpenAlex 著录：HUN-REN Institute for Computer Science and Control / Hungarian Academy of Sciences；论文时机构未逐字核）</td></tr>
+    <tr><th>年份 / 出处</th><td><b>2006</b> · ECML 2006，Lecture Notes in Computer Science（Springer）｜ DOI <code>10.1007/11871842_29</code></td></tr>
+    <tr><th>被引数</th><td>OpenAlex <b>4184</b> / Crossref <b>1472</b>（查询日 2026-12-14；禁跨源比较）— ≥500</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>harness（主）/ posttrain（主）</b>：LLM 的 test-time 树搜索（ToT / LATS / 推理时 MCTS）的「树内选择」正是 UCT/UCB，评测时应把 <b>探索常数、模拟次数（budget）</b>写进口径，否则跨方法不可比；<b>pretrain/zhulong（次）</b>：搜索/规划类任务的算力-质量权衡（budget vs 收益）可预注册。动作：凡用 MCTS 的基线，显式记录 <code>c</code>（探索常数）、展开数、rollout 数。</td></tr>
+    <tr><th>核验状态</th><td>OpenAlex <b>200</b>（4,184；2 作者，source = Lecture Notes in Computer Science）+ Crossref <b>200</b>（1,472；2006，ECML）+ DOI；无 arXiv；<b>论文 PDF 未取</b>（Springer 付费墙，贡献据题名/摘要 + 公认表述）；条目级查重 0（<code>Kocsis</code> / <code>Bandit Based</code> / <code>UCT</code> / DOI 均 0）。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2><span class="tag b">B</span> 844. A Tutorial on Thompson Sampling（Russo et al. · 汤普森采样方法论）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>系统综述 <b>Thompson Sampling（汤普森采样）</b>：维护每个动作「最优」的后验概率，按<b>后验采样</b>选动作，天然在<b>探索与利用</b>间平衡；给出算法、分析工具（information ratio / 贝叶斯 regret）、以及在推荐、广告、A/B、强化学习等场景的适用条件与近似实现。是<b>基于后验的探索</b>这一范式的常青教程。</td></tr>
+    <tr><th>作者/机构</th><td>Daniel Russo · Benjamin Van Roy · Abbas Kazerouni · Ian Osband · Zheng Wen（据 OpenAlex：Columbia / Stanford / Bentley+Stanford / Google DeepMind / Adobe）</td></tr>
+    <tr><th>年份 / 出处</th><td><b>2018</b> · Foundations and Trends® in Machine Learning 11(1):1–96 ｜ DOI <code>10.1561/2200000070</code> ｜ arXiv <a href="https://arxiv.org/abs/1707.02038">1707.02038</a>（2017-07-07 首发）</td></tr>
+    <tr><th>被引数</th><td>OpenAlex <b>1263</b> / Crossref <b>431</b>（查询日 2026-12-14）— ≥500</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>posttrain（主）</b>：RL 的探索策略（数据选择、难度课程、best-of-N 采样温度/预算）可统一到「后验采样」视角，对「有限预算下先探哪些题」给出可分析的口径；<b>data/harness（次）</b>：主动学习/标注预算分配、在线 A/B 的探索-利用权衡。动作：设计 rollout/temperat 采样时，写明是 ε-greedy 还是后验采样、并报 regret/budget 口径。</td></tr>
+    <tr><th>核验状态</th><td>OpenAlex <b>200</b>（1,263；5 作者，source = Foundations and Trends in ML）+ Crossref <b>200</b>（431；2018）+ DOI；arXiv API <b>200</b> + <code>application/atom+xml</code> + <code>published</code> 逐字 <code>2017-07-07T05:22:16Z</code>（5 作者逐字核）；<b>PDF 未逐篇落盘</b>；条目级查重 0（<code>Thompson</code> / DOI 均 0）。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2><span class="tag b">B</span> 845. An Improved Data Stream Summary: The Count-Min Sketch and Its Applications（Cormode &amp; Muthukrishnan · 数据流频率估计）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>提出 <b>Count-Min Sketch</b>：用 <b>d 个哈希函数</b>把流元素映射到 <b>w 列计数器</b>并只增不减，查询取各列最小即得<b>近似频数（只会高估、不会低估）</b>，空间 <code>O(d·w)</code>、更新/查询 <code>O(d)</code>，误差随 <code>w</code> 指数下降。是<b>流式 heavy-hitter、近似频率、join 估计、日志/词频统计</b>的经典子线性结构（与 Bloom #819 同为概率数据结构的双璧）。</td></tr>
+    <tr><th>作者/机构</th><td>Graham Cormode · S. Muthukrishnan（据 OpenAlex：Rutgers / DIMACS / AT&amp;T）</td></tr>
+    <tr><th>年份 / 出处</th><td><b>2005</b>（在线 2004）· Journal of Algorithms 55(1):58–75 ｜ DOI <code>10.1016/j.jalgor.2003.12.001</code></td></tr>
+    <tr><th>被引数</th><td>OpenAlex <b>2615</b> / Crossref <b>1768</b>（查询日 2026-12-14）— ≥500</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>data（主）</b>：超大语料/日志的<b>流式词频、heavy-hitter（高频 n-gram / 高频模板）、近似重复计数</b>可用 Count-Min 做单遍低内存估计，替代「全量精确计数」；<b>harness/zhulong（次）</b>：评测/训练日志的频次 top-k、错误模板聚类。动作：统计高频 n-gram/模板时给出 <code>(ε, δ)</code> 与内存 <code>d·w</code> 口径，并说明「只高估」的偏差方向；精确去重仍走 Bloom（#819）+ 复核。</td></tr>
+    <tr><th>核验状态</th><td>OpenAlex <b>200</b>（2,615；2 作者，source = Journal of Algorithms）+ Crossref <b>200</b>（1,768；55(1):58–75，2005）+ DOI；无 arXiv；<b>论文 PDF 未取</b>（Elsevier 付费墙，贡献据题名/摘要 + 公认表述）；条目级查重 0（<code>Cormode</code> / <code>Count-Min</code> / DOI 均 0）。</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">对各线的可执行建议（6 线）</h3>
+<div class="card">
+<table class="lines">
+<tr><th>线</th><th>可执行建议（本轮 A 轨 + B 轨 #843/#844/#845 相关）</th></tr>
+<tr><td><b>pretrain</b></td><td>① 把 OPSD「thinking collapse」（#A2）作为<b>预训练/蒸馏阶段的负面判据</b>：按难度分桶看准确率是否随难度单调掉、推理长度分布是否异常收缩；② 蒸馏老师若给学生看不到的信息，先评估「继承老师对上下文的信任」带来的鲁棒性风险（#A2）。</td></tr>
+<tr><td><b>vision</b></td><td>① 在 WaveView 子集预注册「视觉 token 保留率 × 幻觉率」曲线，用「全视图 vs 保留视图分歧」监控被删证据依赖（#A3，可在 11.1% / 1% 两档起测）；② 评测单列「absent-object 是否被误判为存在」（#A3）；③ AgenticVBench Pro 的「按最终交付物+部分分+盲测校准」判分法（Spearman 0.97）可借鉴到多模态 agent 评测（#A5）。</td></tr>
+<tr><td><b>harness</b></td><td>① agent 轨迹修复用「失败起点插一条局部干预 + best-of-N 回放」（#A1），预注册「成功率 + 按回合生存曲线」；② 采用「公开验证集开发 + 私有留出隔离评测」防泄题结构（#A4），对齐 EDA-Flow-Bench live-eval；③ 凡基线用树搜索（MCTS/LATS）须记录 <code>c</code>、展开数、rollout 数（#843），否则跨方法不可比。</td></tr>
+<tr><td><b>data</b></td><td>① 超大语料/日志的高频 n-gram / 模板统计用 <b>Count-Min Sketch</b>（#845）做单遍低内存估计，报 <code>(ε,δ)</code> 与内存并说明「只高估」；② 精确去重仍走 Bloom（#819）+ 复核，不用概率结构直接定删；③ n-gram 黑名单扫描沿用 AC 自动机（#842）。</td></tr>
+<tr><td><b>zhulong</b></td><td>① 3-run 统计与 thinking/语言轴的探索采样，写明「ε-greedy vs 后验采样」并报 budget/regret 口径（#844）；② 评测日志模板聚类/频次用 Count-Min（#845）降开销但单列解析成本；③ MCTS/搜索类基线记录探索常数与 rollout 预算（#843）。</td></tr>
+<tr><td><b>designflow</b></td><td>① 造题借鉴「公开验证集 + 私有留出隔离评测」分层（#A4），并给「能跑通」与「质量-延迟-资源权衡/泛化」分开的判据；② 若判分涉及搜索/规划，记录搜索预算与探索常数（#843），超时归 infra；③ 需要「感知质量」而非「可测量」的判分（如版图美观/波形合理性），单列人工校准（参照 #A5 的盲测校准）。</td></tr>
+</table>
+</div>
+
+<h3 class="sec">附录 · 检索式与命中数（可核验）</h3>
+<div class="card small">
+<p>窗口：<code>window_hours=120</code>（<code>weekend_batch</code>，周一早覆盖最近一次公告批次：本轮最新 <code>published</code> 为 2026-12-10）；<code>sortBy=submittedDate&sortOrder=descending</code>；限速 ≥3s。共 15 条查询，全部 <code>HTTP 200</code> + <code>application/atom+xml</code>。本轮 <code>n_kept=231</code>、<code>n_dropped=338</code>（含 already-in-SEEN 与 stale&gt;120h），从 kept 中精选 5 篇入日报。</p>
+<table class="lines">
+<tr><th>查询</th><th>命中(kept)</th><th>查询</th><th>命中(kept)</th></tr>
+<tr><td>sweep-cs-5cats</td><td>36</td><td>mm-csmm</td><td>10</td></tr>
+<tr><td>llm-large-language-model</td><td>40</td><td>agent-harness-title</td><td>0</td></tr>
+<tr><td>llm-long-context</td><td>3</td><td>agent-swe-bench</td><td>1</td></tr>
+<tr><td>llm-scaling-law</td><td>3</td><td>agent-tool-use</td><td>8</td></tr>
+<tr><td>slm-small-language-model</td><td>4</td><td>agent-csma-multiagent</td><td>10</td></tr>
+<tr><td>slm-on-device</td><td>14</td><td>nb-retrieval-augmented</td><td>7</td></tr>
+<tr><td>mm-vision-language</td><td>37</td><td>nb-alignment</td><td>34</td></tr>
+<tr><td>mm-multimodal</td><td>24</td><td>—</td><td>—</td></tr>
+</table>
+<p>去重：主键 arXiv ID，已比对 <code>SEEN.md</code> / <code>papers.jsonl</code> / 近 7 天 <code>daily/</code>；B 轨不占 A 轨 5 篇额度、不进 SEEN。生成时间（UTC）：2026-12-13T16:00:30Z。</p>
+</div>
+
+<footer>
+<p>research 线 · 观察哨（personal-watch）｜ 本页自包含、零外链依赖（arXiv / DOI 链接除外）｜ 推荐 = 待读线索，非结论；数字均为作者自报、本线未复现。</p>
+<p>口径：A 轨「借鉴」看与 BaiZe/ZhuLong 在研工作相关性，「科普」看大众可否一句话接住；B 轨经典被引数 OpenAlex + Crossref 双源、标注查询日，禁止跨源比较。news_ready 2 条 / voice_ready 0 条。B 轨累计 845 篇（r415 +3 Bandit-MCTS/UCT · Thompson Sampling 教程 · Count-Min Sketch）；r415 发信 0（A 级明文新邮箱未命中，守「发得对」不猜地址）；回信 0 新（IMAP 只读，INBOX 103，SINCE 13-Dec=2 均 Facebook 营销）。累计实质回信 17 封/16 人 ≈5.04% + 婉拒 2 = 19 封/17 人 ≈5.64%（19/337）。</p>
+</footer>
+</div>
+</body>
+</html>
