@@ -1,12 +1,13 @@
 WAITING: 0
 
-> 🚀 wake#32500 2026-12-13 09:11 · **P13 训练健康 · 报告 v344 更新 · step ~620**：
-> P13 Balanced SFT 训练中（PID **2835723** · GPU7 · step ~620/3006 · avg10=0.0190 · ~7.14s/step · ETA ~13:50）· `stage3_p13_balanced.py --stage all`（训练→eval 3-run→McNemar vs P7/P0 全自动）。
-> 报告 `reports/report_vision_progress_20261208_zh.html` v344 更新：P13 step ~620 进度 + infra 验证时间戳。
-> infra：.75+36.15 仍不可达=infra（2026-12-13 09:11 验证 CLOSED）· MCP :18888 OPEN · GPU7 P13 训练中（35% util · 12.6GB mem）。
-> **下一步**：P13 训练完成（~13:50）→ 自动 eval 3-run + McNemar → 更新报告 + 论文 · 方案 A/F（待 .75 恢复）。**WAITING: 0**。
+> 🚀 wake#32700 2026-12-13 09:35 · **V2 McNemar 修正 · 报告 v347 · P13 step ~650**：
+> P13 Balanced SFT 训练中（PID **2835723** · GPU7 · step ~650/3006 · avg10=0.0213 · ~7.14s/step · ETA ~14:30）· `stage3_p13_balanced.py --stage all`（训练→eval 3-run→McNemar vs P7/P0 全自动）。
+> **V2 McNemar 修正**：`v2_comparison_summary.json` 中 P7 by_level/by_skill 原用旧 120 题口径，已修正为 313 题口径。新增 `v2_mcnemar_p7_vs_baseline.json`：b=167 c=20 p=4.53e-30 delta=+46.96pp ***。
+> 报告 `reports/report_vision_progress_20261208_zh.html` v347 更新：P13 step 650 + V2 McNemar 修正。
+> infra：.75+36.15 仍不可达=infra（2026-12-13 09:35 验证 CLOSED）· MCP :18888 OPEN · GPU7 P13 训练中（35% util · 12.6GB mem）。
+> **下一步**：P13 训练完成（~14:30）→ 自动 eval 3-run + McNemar → 更新报告 + 论文 · 方案 A/F（待 .75 恢复）。**WAITING: 0**。
 
-> 📦 wake#32300（2026-12-13 09:05 · P13 step 450 · 报告 v343）已降级至下方历史区。
+> 📦 wake#32500（2026-12-13 09:11 · P13 step 620 · 报告 v344）已降级至下方历史区。
 
 > 📦 wake#31600（2026-12-13 08:25 · P13 step 150 · 报告 v338）已降级至下方历史区。
 

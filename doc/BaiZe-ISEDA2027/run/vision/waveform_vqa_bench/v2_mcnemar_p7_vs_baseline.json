@@ -1,0 +1,11 @@
+{
+  "comparison": "P7 vs Baseline on bench_v2 (313 questions, majority vote)",
+  "n_common": 313,
+  "b": 167,
+  "c": 20,
+  "p_value": 0.0,
+  "delta_pp": 46.96,
+  "baseline_acc": 20.45,
+  "p7_acc": 67.41,
+  "significant": true
+}

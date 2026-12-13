@@ -10,14 +10,14 @@
     "n_questions": 313
   },
   "p7": {
-    "mean_acc": 0.6911,
-    "std_acc": 0.0294,
+    "mean_acc": 0.6741,
+    "std_acc": 0.0,
     "run_accs": [
-      0.725,
+      0.6741,
       0.6741,
       0.6741
     ],
-    "n_questions": 120
+    "n_questions": 313
   },
   "mcnemar": {
     "b": 167,
@@ -45,19 +45,19 @@
   },
   "by_level_p7": {
     "L3": {
-      "correct": 33,
-      "total": 40,
-      "acc": 0.825
+      "correct": 81,
+      "total": 115,
+      "acc": 0.7043
     },
     "L2": {
-      "correct": 29,
-      "total": 41,
-      "acc": 0.7073
+      "correct": 61,
+      "total": 103,
+      "acc": 0.5922
     },
     "L1": {
-      "correct": 25,
-      "total": 39,
-      "acc": 0.641
+      "correct": 69,
+      "total": 95,
+      "acc": 0.7263
     }
   },
   "by_skill_baseline": {
@@ -154,29 +154,29 @@
   },
   "by_skill_p7": {
     "protocol_ack": {
-      "correct": 2,
-      "total": 7,
-      "acc": 0.2857
+      "correct": 8,
+      "total": 20,
+      "acc": 0.4
     },
     "freq_ratio": {
-      "correct": 7,
-      "total": 7,
-      "acc": 1.0
+      "correct": 5,
+      "total": 9,
+      "acc": 0.5556
     },
     "period_compare": {
-      "correct": 7,
-      "total": 7,
+      "correct": 5,
+      "total": 5,
       "acc": 1.0
     },
     "freq_compare": {
-      "correct": 7,
-      "total": 7,
-      "acc": 1.0
+      "correct": 5,
+      "total": 9,
+      "acc": 0.5556
     },
     "cycle_count": {
-      "correct": 11,
-      "total": 13,
-      "acc": 0.8462
+      "correct": 27,
+      "total": 31,
+      "acc": 0.871
     },
     "rise_edge_count": {
       "correct": 7,
@@ -189,59 +189,59 @@
       "acc": 0.7778
     },
     "duty_cycle": {
-      "correct": 2,
-      "total": 8,
-      "acc": 0.25
+      "correct": 20,
+      "total": 37,
+      "acc": 0.5405
     },
     "high_time_fraction": {
-      "correct": 2,
-      "total": 8,
-      "acc": 0.25
+      "correct": 15,
+      "total": 26,
+      "acc": 0.5769
     },
     "delay_measure": {
-      "correct": 7,
-      "total": 7,
-      "acc": 1.0
+      "correct": 21,
+      "total": 29,
+      "acc": 0.7241
     },
     "setup_violation": {
-      "correct": 6,
-      "total": 7,
-      "acc": 0.8571
+      "correct": 21,
+      "total": 25,
+      "acc": 0.84
     },
     "counter_final_value": {
       "correct": 8,
-      "total": 8,
-      "acc": 1.0
+      "total": 13,
+      "acc": 0.6154
     },
     "counter_hex": {
       "correct": 7,
-      "total": 8,
-      "acc": 0.875
+      "total": 13,
+      "acc": 0.5385
     },
     "glitch_detect": {
-      "correct": 2,
-      "total": 2,
+      "correct": 13,
+      "total": 13,
       "acc": 1.0
     },
     "glitch_position": {
-      "correct": 1,
-      "total": 1,
-      "acc": 1.0
+      "correct": 3,
+      "total": 6,
+      "acc": 0.5
     },
     "amplitude_read": {
-      "correct": 0,
-      "total": 4,
-      "acc": 0.0
+      "correct": 16,
+      "total": 23,
+      "acc": 0.6957
     },
     "amplitude_pp": {
-      "correct": 0,
-      "total": 4,
-      "acc": 0.0
+      "correct": 12,
+      "total": 23,
+      "acc": 0.5217
     },
     "period_read": {
-      "correct": 4,
-      "total": 4,
-      "acc": 1.0
+      "correct": 11,
+      "total": 13,
+      "acc": 0.8462
     }
   }
 }
