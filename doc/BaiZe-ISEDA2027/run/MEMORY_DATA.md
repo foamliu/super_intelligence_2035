@@ -4,7 +4,7 @@ WAITING: 1
 
 > 🔴 **用户令 2026-12-09 · 放行 S3 数据下载 → /nas_inference**（本轮最高优先）：
 > **🔴 S3 分词已暂停（R3340, Dec9 17:55）· avg10=8.0s ≥8.0s 阈值 → 按用户令暂停 → 等待 S2 训练完成后恢复**：
-> - **Dec13 19:1x 复验**：S2 训练健康（.12 torchrun PID2003902+4×pretrain_launcher PID2011677-680 alive since Dec07·latest ckpt iter_0474000(Dec13 14:50)·8 GPU 95-100% util ~75GB/卡·ETA~2027-01-03 剩余~226k step×7.8s≈20.4天). S3 tokenized产物 intact(FW-Edu 93 idx + IFM-Code-NT 24 + IFM-Code-T 20 + IFM-Math 48 + UFW-L3 154 idx). S3_RESUME_PLAN.md在盘✅. 0 S3分词进程. D1 8/8+D2 6/6 *.done✅. blend_d1/d2_template.tsv在盘✅. ops inbox无data新令(RUN_ID 366=posttrain SKIP). /nas_inference 28T free(40%)·/nas_user 22T free(81%)·/nas_train 23T free(89%). **用户令"等S2训练完成后再恢复"→ 继续暂停**。状态无变化。
+> - **Dec13 19:2x 复验**：S2 训练健康（.12 torchrun PID2003902+4×pretrain_launcher PID2011677-680 alive since Dec07·latest ckpt iter_0476000(Dec13 ~19:0x)·8 GPU 97-100% util ~75GB/卡·ETA~2027-01-02 剩余~224k step×7.8s≈20.2天). .29 torchrun PID3337202 alive. S3 tokenized产物 intact(FW-Edu 93 idx + IFM-Code-NT 24 + IFM-Code-T 20 + IFM-Math 48 + UFW-L3 154 idx). S3_RESUME_PLAN.md在盘✅. 0 S3分词进程(.12+.29 confirmed). D1 8/8+D2 6/6 *.done✅. blend_d1/d2_template.tsv在盘✅. ops inbox无data新令(RUN_ID 366=posttrain SKIP). /nas_inference 28T free(40%)·/nas_user 22T free(81%)·/nas_train 23T free(89%). **用户令"等S2训练完成后再恢复"→ 继续暂停**。状态无变化。
 > - **暂停原因**：两轮限流（8w→4w, 4w→2w）后 avg10 仍 ≥8.0s（8.001s→8.029s）。用户令明确：「如限流后 step 仍 ≥8.0s：暂停 S3 分词（kill 进程，保留已有产物），等 S2 训练完成后再恢复」。S3 不急（ETA ~2027-01-02 + S3 需求在 1 月中旬后）。**当前无 S3 负载时 step 在 7.7-8.3s 间波动，用户令明确"等 S2 训练完成后再恢复"**。
 > - **已 kill 全部 4 源分词进程**（.12 + .29），已分词产物保留不动。0 实际分词进程。
 > - **FineWeb-Edu**: 93/590 json DONE (72.89B tok) + 93 .bin + 93 .idx. 输出 `/nas_inference/app.e0031982/s3_tokenized/fineweb_edu/`
