@@ -5,17 +5,17 @@
 
 WAITING: 0
 
-> 🟡 **wake1623（2026-12-13 ~14:0x · sandbox .75 STILL FULLY DOWN (ICMP+TCP) · reeval BLOCKED · GPU4-5 FREE · no actionable work）**：
-> - **Sandbox .75**: STILL DOWN — ICMP "Destination Host Unreachable" (100% loss from .17 AND from 36.15 via tunnel). curl run_code timeout (exit 28). Outage ~50h+ (since 12-12 16:20). Needs sysadmin intervention.
-> - **Local infra**: RAG :9003 UP ✅ / MCP :18888 UP ✅ / Tunnel .17→36.15 UP ✅ (SSH -p3333 OK, hostname hfeg0tedaap02, .75 unreachable from 36.15 too).
-> - **Survey2**: 9 codegen ALL DONE (8 infra_fail + granite-4.2-3b=0% capability). Reeval script ready (`baize_posttrain_survey2_reeval.sh`) but BLOCKED on .75. Nemotron codegen=158 entries complete but eval=blocked.
+> 🟡 **wake1624（2026-12-13 ~15:0x · sandbox .75 STILL FULLY DOWN (ICMP+TCP ~52h+) · reeval BLOCKED · GPU4-5 FREE · no actionable work）**：
+> - **Sandbox .75**: STILL DOWN — ICMP "Destination Host Unreachable" (100% loss). curl :8664 run_code timeout (exit 28). Outage ~52h+ (since 12-12 16:20). Needs sysadmin intervention.
+> - **Local infra**: RAG :9003 UP ✅ (HTTP 404=root) / MCP :18888 UP ✅ (HTTP 404=root) / Tunnel .17→36.15 UP ✅ (SSH -p3333 → hfeg0tedaap02).
+> - **Survey2**: 8 codegen ALL DONE (8×158 entries confirmed in ~/eda_code_eval/). All 8 summaries exist: 7 infra_fail (sandbox down) + granite-4.2-3b=0% capability (0 .py files, genuine fail). Reeval script ready (`baize_posttrain_survey2_reeval.sh`) but BLOCKED on .75. Nemotron codegen=158 complete, eval=blocked.
 > - **Survey1 (17 models) ALL DONE**: GLM-5.2=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > MiniCPM5-1B=0.0%(verify) > Granite=0%(infra,parser) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra).
-> - **GPU**: GPU0-3=root SGLang(Qwen3.8-27B TP4 ~44GB/卡) / GPU4=FREE / GPU5=FREE(4MiB) / GPU6=0MiB / GPU7=vision(12.6GB,35%)
+> - **GPU**: GPU0-3=root SGLang(Qwen3.8-27B TP4 ~44GB/卡) / GPU4=FREE / GPU5=FREE(4MiB) / GPU6=FREE(0MiB) / GPU7=vision(12.6GB,35%)
 > - **pretrain**: iter~471k/700k, ETA≈2027-01-04
-> - **loop**: posttrain loop PID 495769 running (since Dec 11)
+> - **loop**: posttrain loop PID 495769 running (since Dec 11, etimes~172k)
 > - **Next wake**: 1) Check if .75 recovered — `ping -c 2 10.252.32.75` + `curl -m 10 -X POST http://127.0.0.1:8664/v1/run_code -d '{"code":"print(1+1)","lang":"python"}'`; 2) If TCP works → `bash baize_posttrain_survey2_reeval.sh` (8 models); 3) If still down → record infra and wait; 4) 主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-04.
 >
-> 📦 **wake1576-1622（2026-12-12 16:20–12-13 12:0x · sandbox .75 反复 down/partial · survey2 codegen 完成 · 均已取代）**→ 要点：.75 从 12-12 16:20 起反复 down/partial recovery；9 模型 codegen 全完成；reeval 全部 infra_fail；tunnel/36.15 可达但 .75 TCP 全 timeout。wake1618-1621 .75 ICMP 恢复但 TCP 仍 down。wake1622-1623 .75 ICMP 也垮（Destination Host Unreachable）。
+> 📦 **wake1576-1623（2026-12-12 16:20–12-13 14:0x · sandbox .75 反复 down/partial · survey2 codegen 完成 · 均已取代）**→ 要点：.75 从 12-12 16:20 起反复 down/partial recovery；8 模型 codegen 全完成(8×158 entries)；reeval 全部 infra_fail；tunnel/36.15 可达但 .75 TCP 全 timeout。wake1618-1623 .75 ICMP 恢复但 TCP 仍 down，后 ICMP 也垮（Destination Host Unreachable）。
 
 > 📦 **wake1489-1502（2026-12-11 16:50-21:08 · heartbeat+survey2启动 · 均已被取代）**→ 要点：infra UP, survey1 闭合, survey2 启动, V1-V4 验证通过, git conflict resolved, all 9 weights confirmed.
 
@@ -91,10 +91,10 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake1623。**🟡 survey2 codegen ALL COMPLETE (8 JSONLs 158-each + granite 0% capability) · sandbox .75 STILL FULLY DOWN (ICMP+TCP, ~50h+) · reeval BLOCKED · GPU4-5 FREE**。**完整 survey1 结果**：GLM-5.2(cloud)=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(capability) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain step≈471k/700k ETA≈2027-01-04。
+- PHASE: posttrain-wake1624。**🟡 survey2 codegen ALL COMPLETE (8×158 entries) · sandbox .75 STILL FULLY DOWN (ICMP+TCP, ~52h+) · reeval BLOCKED · GPU4-5 FREE**。**完整 survey1 结果**：GLM-5.2(cloud)=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(capability) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain step≈471k/700k ETA≈2027-01-04。
   - 已完成: P0-P3预备✅;R1-R211✅;A0 5-run✅;A1 5-run✅;**survey1 17模型全部闭合✅**;GLM-5.2 4-run✅(73.42%);**HTML 报告 17 模型最终版✅**;**survey2 #1-9 ALL codegen COMPLETE✅** (8 JSONLs 158-each + granite 0 .py capability fail); all 4 model downloads complete; 12-09 order 7 models ALL DONE (survey1).
-  - **阻塞**: sandbox .75 code execution broken (~48h, since 12-12 16:20). ICMP now "Destination Host Unreachable" (100% loss from both .17 and 36.15) — machine appears powered off or network-disconnected. ALL TCP ports timeout (SSH:22, sandbox 8664/8665/8653/8669/8652/8668). 36.15 is reachable via tunnel but cannot reach .75. Needs sysadmin to restore .75. Reeval script ready (`baize_posttrain_survey2_reeval.sh`, 8 JSONLs hardcoded, auto-aborts if sandbox broken). When sandbox `run_code` recovers → `bash baize_posttrain_survey2_reeval.sh`.
-  - 下一步: **1) Check if .75 recovered (ping + curl run_code from .17); 2) If TCP works → `bash baize_posttrain_survey2_reeval.sh` (8 models); 3) If still down → record infra and wait; 4) 主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-04**。wake1623 confirmed: .75 STILL FULLY DOWN (ICMP+TCP) from both .17 and 36.15; no actionable work this wake.
+  - **阻塞**: sandbox .75 code execution broken (~52h, since 12-12 16:20). ICMP "Destination Host Unreachable" (100% loss from .17). ALL TCP ports timeout (SSH:22, sandbox 8664/8665/8653/8669/8652/8668). Machine appears powered off or network-disconnected. Needs sysadmin to restore .75. Reeval script ready (`baize_posttrain_survey2_reeval.sh`, 8 JSONLs hardcoded, auto-aborts if sandbox broken). When sandbox `run_code` recovers → `bash baize_posttrain_survey2_reeval.sh`.
+  - 下一步: **1) Check if .75 recovered (ping + curl run_code from .17); 2) If TCP works → `bash baize_posttrain_survey2_reeval.sh` (8 models); 3) If still down → record infra and wait; 4) 主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-04**。wake1624 confirmed: .75 STILL FULLY DOWN (ICMP+TCP); no actionable work this wake.
   - GPU 现状: GPU0-3=root SGLang(Qwen3.8-27B TP4 ~44GB/卡) / GPU4=FREE / GPU5=FREE / GPU6=0MiB / GPU7=vision(12.6GB,34%)。
 - 阻塞: R0=诚实负结果(proxy reward 无方向信号);R2 5-run mean≈0.475% decisively负;RL 基座=MiniCPM5-2B/SFT step105。verl 0.4.0 GRPO 结论性 BLOCKED(自写单进程 GRPO loop 替代)。**正式 SFT/RL 阻塞于 pretrain ckpt ETA≈2027-01-03**。
 - 未完成指令: **wake1440 用户令**（survey 复测+infra 清零+补充5模型）**全部闭合✅**。A=GLM-5.2 rerun4✅73.42%; B=17模型 trace 审查+infra 清零（3个0%模型=parser不兼容/服务器崩溃，无法清零，如实标注infra）; C=补充5模型全部完成（Qwen3.5-2B✅3.80%/MiniCPM5-2B✅39.87%/MiniCPM5-1B✅72.15%/MiniCPM5-15B-A2.5B SKIP(MoE)/Ministral-3-8B✅39.24%）+Llama-3.2-3B✅0%(infra)+Phi-4-mini✅0%(infra)+Granite✅0%(infra)。**1209 用户令 7 模型全部完成**。
@@ -112,8 +112,8 @@ WAITING: 0
 | 0-3 | 8099 | qwen3.8-27b | root SGLang Qwen3.8-27B TP4 | ~44GB/卡 | ✅ root 占用 |
 | 4 | — | — | 空闲 (qwen4-35b-a3b vLLM cleaned up) | 0 | ✅ 空闲 |
 | 5 | — | — | 空闲 | 0 | ✅ 空闲 |
-| 6 | — | — | vision (24287MB, 31% util) | 24287 | 🚫 不碰 |
-| 7 | — | — | 空闲 | 0 | ✅ 空闲 |
+| 6 | — | — | 空闲 (0MiB) | 0 | ✅ 空闲 |
+| 7 | — | — | vision (12593MB, 35% util) | 12593 | 🚫 不碰 |
 
 > **GLM-4-9B-Chat**：`/nas_data/app.e0031982/models/glm-4-9b-chat`（model_type=chatglm, vLLM 0.33.0 原生支持）。⚠ vLLM serve 用 `--tool-call-parser glm45`（应为 `glm4`）⇒ **全 158 题 0 py files=INFRA(parser mismatch)**, 非能力结论。batch 113123 providers.json 正确(glm-4-9b-chat@:8096), 但 parser 错误致 tool call 不工作。
 > **Mistral-Small-3.1-24B-Instruct**：48GB bf16 > A40 46GB 单卡 ⇒ **--quantization fp8**（≈24GB，可装下）。下载 COMPLETE。multimodal(Mistral3ForConditionalGeneration+Pixtral vision)，text-only 评测。
