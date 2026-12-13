@@ -504,7 +504,7 @@
 </div>
 
 <div class="card card-blue">
-  <h3>P13 Balanced SFT · 预注册完毕 · 🔴 训练中（PID 2835723 · GPU7 · step 1150/3006 · avg10=0.0264 · ~7.29s/step · ETA ~14:15 · 10:31 验证）</h3>
+  <h3>P13 Balanced SFT · 预注册完毕 · 🔴 训练中（PID 2835723 · GPU7 · step 1350/3006 · avg10=0.0041 · ~7.27s/step · ETA ~14:10 · 10:55 验证）</h3>
   <p>
     V2 评测揭示了 P7 训练数据的<strong>答案分布偏差</strong>是 freq_compare 退化（88.89%→55.56%）的根因。
     P13 预注册方案：从 P7 adapter 继续训练，用<strong>平衡答案分布</strong>的 200 条新数据（3x 上采样=600，合并 P7 的 2406 条=3006 总量）修正偏差。
@@ -588,7 +588,7 @@
   <ol>
     <li><strong>V2 全量评测完成 ✅</strong>：313 题 × 3-run baseline + P7 并行评测完成。Baseline 20.34%±0.18% · P7 67.41%±0% · McNemar p≈0 *** · cheat_rate=0。落盘：<code>baseline_v2_full_3run_summary.json</code> / <code>p7_v2_full_3run_summary.json</code> / <code>v2_comparison_summary.json</code>。</li>
     <li><strong>V2 结果分析 ✅</strong>：McNemar + by-level + by-skill 对比完成。P7 在 313 题上从 20.34% 提升到 67.41%（+47.07pp），天花板效应持续但增益显著。</li>
-    <li><strong>P13 Balanced SFT 训练中 🔴</strong>：PID 2835723 · GPU7 · <code>stage3_p13_balanced.py --stage all</code>（训练 + 评测 + McNemar 全自动）。当前 step 1150/3006 · avg10=0.0264 · ~7.29s/step · ETA ~14:15。预注册完毕 · 平衡答案分布 · 修复 freq_compare 退化。判据：McNemar vs P7 on V2 p&lt;0.05 AND delta&gt;0。训练完成后自动 3-run eval + McNemar vs P7/P0。</li>
+    <li><strong>P13 Balanced SFT 训练中 🔴</strong>：PID 2835723 · GPU7 · <code>stage3_p13_balanced.py --stage all</code>（训练 + 评测 + McNemar 全自动）。当前 step 1350/3006 · avg10=0.0041 · ~7.27s/step · ETA ~14:10。预注册完毕 · 平衡答案分布 · 修复 freq_compare 退化。判据：McNemar vs P7 on V2 p&lt;0.05 AND delta&gt;0。训练完成后自动 3-run eval + McNemar vs P7/P0。</li>
     <li><strong>更新报告 + MEMORY</strong>：P13 结果入报告（本次更新 v346 已纳入 P13 训练进度 step 600 + V2 完整结果）。</li>
     <li><strong>P12 论文回填</strong>：<code>6_domain_rl.tex</code> P12 行 + 叙事段。Clean compile 验证。<span class="green">✅ 已完成</span></li>
     <li><strong>RL 天花板总结</strong>：P8/P10/P11/P12 四种 RL 方法均未超越 P7 SFT 天花板（82.5% 原口径 / 67.41% V2 口径）。</li>
@@ -698,9 +698,9 @@
 
 <hr style="border:0;border-top:1px solid var(--border);margin:24px 0">
 <p class="dim" style="text-align:center">
-  BaiZe Vision 线 · 2026-12-13 · 报告 v357<br>
+  BaiZe Vision 线 · 2026-12-13 · 报告 v359<br>
   所有数字可追到落盘 JSON / log / 脚本 · cheat_rate=0 · 负结果照写 · infra 失败不计入能力结论<br>
-  V2 扩展评测集（313 题）3-run 完成：Baseline 20.34%±0.18% · P7 SFT 67.41%±0% · McNemar p≈0 *** ·   P13 Balanced SFT 训练中（PID 2835723 · GPU7 · step 1250/3006 · avg10=0.0033 · ETA ~14:12 · 训练完成后自动 eval+McNemar）
+  V2 扩展评测集（313 题）3-run 完成：Baseline 20.34%±0.18% · P7 SFT 67.41%±0% · McNemar p≈0 *** ·   P13 Balanced SFT 训练中（PID 2835723 · GPU7 · step 1350/3006 · avg10=0.0041 · ETA ~14:10 · 训练完成后自动 eval+McNemar）
 </p>
 
 </body>
