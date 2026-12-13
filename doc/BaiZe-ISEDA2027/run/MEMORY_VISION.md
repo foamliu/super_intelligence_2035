@@ -1,8 +1,9 @@
 WAITING: 0
 
-> 🚀 wake#40100 2026-12-13 21:2x · **P14 心跳 · step 800/4305 · loss avg10=0.0113 · ~7.12s/step · ETA ~04:00 · 报告 v419**：
+> 🚀 wake#40200 2026-12-13 21:4x · **P14 心跳 · step 950/4305 · loss avg10=0.0062 · ~7.3s/step · ETA ~05:30 · 报告 v421**：
 > P14 Hard-Skill SFT 训练正常推进（GPU6 · PID 3263571 · 35% util · 19.9GB mem）· pipeline `run_p14_pipeline.sh` 自动 SFT → VQA server(GPU7 :30016) → 3-run eval → McNemar vs P13。
-> loss avg10 从 0.4100(step50) 波动下降至 0.0113(step800)，收敛趋势良好（step500 创新低 0.0001，step800 loss=0.0005）。
+> loss avg10 从 0.4100(step50) 持续下降至 0.0062(step950)，收敛趋势良好（step850 创新低 0.0065，step950=0.0062）。
+> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v421（P14 step 900→950）。
 > **infra**：36.15 不可达=infra（21:2x 验证 :22 CLOSED）· 方案 A/F 仍阻塞。
 > **下一步**：① 监控 P14 训练（`/tmp/p14_pipeline.log`）；② P14 eval 完成后更新报告 + 论文；③ 方案 A/F（待 .75 恢复）。**WAITING: 0**。
 
