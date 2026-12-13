@@ -70,7 +70,7 @@ WAITING: 1
 ```
 PHASE:        S3 分词已暂停（按用户令，等 S2 训练完成后恢复）
 已完成:       S3 调研报告 · D1+D2全部完成 · S3部分分词(4源~473.3B/1.5T=31.5%) · UFW-L3(264B) · partial清理 · S3_RESUME_PLAN.md
-当前动作:     本轮复验(Dec13 11:35)：S2训练健康(.12 torchrun PID2003902+pretrain_launcher PID2011677-680 Dec07启动; .29 pretrain_launcher PID3355907/08/09/920 Dec07启动, 16GPU 88-100% util ~75GB/卡. ckpt latest=iter_0472000=472k saved Dec13 10:25✅. step time=15780s/2000step=7.89s/step(470k→472k). iter~472k/700k, 剩余~228k step×7.89s≈20.8天→ETA~2027-01-03). S3产物4源 intact(93+24+20+48=185 idx/185 bin confirmed). 0分词进程. 磁盘:/nas_inference 40%(28T free),/nas_user 81%(22T free),/nas_train 89%(23T free). 用户令"等S2训练完成后再恢复"→继续暂停. 状态无变化。
+当前动作:     本轮复验(Dec13 11:39)：S2训练健康(.12 torchrun PID2003902+pretrain_launcher PID2011677-680 Dec07启动; .29 pretrain_launcher PID3355907/08/09/920 Dec07启动, 16GPU 92-100% util ~75GB/卡. iter~472559/700k, ckpt latest=iter_0472000=472k saved Dec13 10:25✅. step time=15780s/2000step=7.89s/step(470k→472k). 剩余~227.4k step×7.89s≈20.8天→ETA~2027-01-03). S3产物4源 intact(93+24+20+48=185 idx/185 bin + 154 UFW-L3 symlink idx=339 total confirmed). 0分词进程(.12+.29均无). 磁盘:/nas_inference 40%(28T free),/nas_user 81%(22T free),/nas_train 89%(23T free). 用户令"等S2训练完成后再恢复"→继续暂停. 状态无变化。
 下一步:       等S2训练完成(~2027-01-03, 剩余~228k step≈20.8天)后恢复S3分词，从低并发(2w/source)开始，按S3_RESUME_PLAN.md ramp-up计划逐步加并发并监控step time
 阻塞:         无（等S2训练完成，真外部阻塞）
 ERROR_COUNT:  0
