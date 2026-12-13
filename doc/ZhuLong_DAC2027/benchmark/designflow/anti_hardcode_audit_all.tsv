@@ -210,7 +210,7 @@ D	EDA-Eval-DesignFlow-LvlshftStepFix-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selfte
 D	EDA-Eval-DesignFlow-LvsConnDiagnose-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 ALL-NEGATIVES-REJECTED
 D	EDA-Eval-DesignFlow-LvsDeckCmp-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 OK (all 5 negatives FAIL)
 D	EDA-Eval-DesignFlow-LvsMrcBrknetDiag-001	16	n	?	?	?	?	PASS	PASS-NOST-STALE: selftest rc=0 all 5 negs FAIL-as-expected (audit NOST was stale)
-D	EDA-Eval-DesignFlow-LvsPrfLogicDiagQA-001	12	?	?	?	?	?	REVIEW	batch-selftest rc=1 REVIEW-OTHER | stderr:
+D	EDA-Eval-DesignFlow-LvsPrfLogicDiagQA-001	12	?	?	?	?	?	RESOLVED-r2520	selftest-harness bug fixed: same True-vs-PASS detection. negs all FAIL distinct a/d/e/g. check.py sha UNCHANGED.
 D	EDA-Eval-DesignFlow-LvsRptAnalyze-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL — OK
 D	EDA-Eval-DesignFlow-LvsRuleAudit-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | distinct first_fail: True (set=['?', 'b'])
 D	EDA-Eval-DesignFlow-MBistAnalyze-001	19	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | OK: reference PASSes; all 6 negatives FAIL check with distinct labels.
@@ -266,7 +266,7 @@ D	EDA-Eval-DesignFlow-NetlistSignalHierTrace-001	14	y	y	FAIL	FAIL	FAIL	PASS	batc
 D	EDA-Eval-DesignFlow-NetlistStructDF-001	17	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE SELFTEST PASS
 D	EDA-Eval-DesignFlow-NetlistStructDiff-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 (all negatives FAIL)
 D	EDA-Eval-DesignFlow-NetlistSubstPlan-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL: YES
-D	EDA-Eval-DesignFlow-NetlistSvPair-001	17	?	?	?	?	?	REVIEW	batch-selftest rc=1 REVIEW-OTHER |  err=
+D	EDA-Eval-DesignFlow-NetlistSvPair-001	17	?	?	?	?	?	RESOLVED-r2520	selftest-harness bug fixed: check.py returns True (contract PASS) but selftest detected only literal 'PASS'; now accepts True/{pass:True}/{ok:True}. negs all FAIL distinct c/f/l/m. check.py sha UNCHANGED.
 D	EDA-Eval-DesignFlow-NetlistSvRulesReorg-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0  (REF PASS + all 4 fakes correctly FAIL)
 D	EDA-Eval-DesignFlow-NetlistVdomPrefixCount-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0  (REF PASS + all 4 fakes correctly FAIL)
 D	EDA-Eval-DesignFlow-NetlistVoltDomainCheck-001	17	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 (non-zero = a negative passed = BAD)
@@ -675,7 +675,7 @@ D	EDA-Eval-DesignFlow-SkillScriptComprehensionQA-001	16	y	y	-	-	-	PASS	batch-sel
 D	EDA-Eval-DesignFlow-SnapOriginSkill-001	14	y	y	-	-	-	PASS	batch-selftest rc=0 OK | ALL GOOD: reference PASS + 4 negatives FAIL
 D	EDA-Eval-DesignFlow-SpMeasParseProduce-001	12	y	y	-	-	-	PASS	batch-selftest rc=0 OK | ALL_NEG_FAIL=True
 D	EDA-Eval-DesignFlow-SpfLineDiffProduce-001	16	y	y	-	-	-	PASS	VERIFY rc=0 OK | OVERALL: PASS
-D	EDA-Eval-DesignFlow-SpfMosCapRatio-001	13	y	y	-	-	-	REVIEW	VERIFY rc=1 other |   RESULT: MISMATCH
+D	EDA-Eval-DesignFlow-SpfMosCapRatio-001	13	y	y	-	-	-	RESOLVED-r2520	selftest-harness bug fixed: stored raw True then compared to string 'PASS'; now stores 'PASS' for contract-True. 3 negs all FAIL. check.py sha UNCHANGED.
 D	EDA-Eval-DesignFlow-SpfPortMismatchPatchProduce-001	16	y	y	-	-	-	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL (good).
 D	EDA-Eval-DesignFlow-SpiceOptionAudit-001	15	y	y	-	-	-	PASS	VERIFY rc=0 OK | negative_selftest PASS: all 3 negatives FAIL the gate (BUG): 0
 D	EDA-Eval-DesignFlow-Sram2pTilingPreflightProduce-001	12	y	y	-	-	-	PASS	batch-selftest rc=0 OK | ALL GOOD
