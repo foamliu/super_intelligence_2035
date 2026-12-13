@@ -7,6 +7,7 @@
 |:--|:--|:--|:--|--:|:--|:--|:--|
 | 2026-12-07 | 2612.02442v1 | Freehand（Microsoft Research 技术报告） | arXiv 永久许可 | 28 | `5EC455AC6C6201F6B2AB06F6B92B4290` | http://106.54.228.191/abs/2612.02442v1 | 首发；本地/线上 MD5 一致 |
 | 2026-12-10 | 2612.12725v1 | 什么让智能体技能真正有效？（What Makes an Agent Skill Effective?） | arXiv 永久许可 | 12 | `97382CFFA182FDBEE964D1C0A1D72441` | http://106.54.228.191/abs/2612.12725v1 | 首发；acmart sigconf 原版式；`^!`/Missing/Overfull 均 0；三处 MD5 一致 |
+| 2026-12-13 | 2612.15841v1 | VeriTune：面向 LLM 的 RTL 代码生成之综合驱动偏好对齐 | CC BY-SA 4.0 | 9 | `C351418C07AE8655C89031DC122201DB` | http://106.54.228.191/abs/2612.15841v1 | 首发；IEEEtran conference 原版式；`^!`/Missing/Overfull 均 0，undefined 仅字体回退；三处 MD5 一致 |
 
 ## 站点事实（2026-12-09 实测）
 

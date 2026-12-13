@@ -1,0 +1,22 @@
+% \vspace{-3mm}
+\section{Conclusion}
+\label{sec:Conclusion}
+
+This paper introduced \texttt{VeriTune}, the first framework that treats 
+synthesizability as an explicit training objective for LLM-based RTL code generation. 
+\texttt{VeriTune} adopts on-policy mining to 
+probe each model's synthesis knowledge to disclose its blind spots, 
+enabling it to learn from its own failures rather than
+static offline data alone. Cross-model knowledge transfer further broadens supervision beyond any 
+single model's experience.
+Experiments 
+confirm consistent gains in synthesizability,
+reaching up to 98.7\% Synth@1 on standard benchmarks and improving by up to 18.5
+points over the pretrained baseline, with functional correctness improved by
+1.7$\times$.
+These results show that synthesis tools provide a verifiable learning signal for LLM
+fine-tuning without human annotation, establishing synthesizability as a viable
+training objective for RTL generation in real chip design flows.
+Future work includes incorporating functional correctness as an explicit 
+training signal alongside synthesizability, enhancing both
+objectives.

@@ -1,0 +1,67 @@
+\section{引言}
+\label{sec:introduction}
+芯片设计复杂度不断攀升，使手工编写寄存器传输级（RTL）描述成为芯片设计周期中的主要瓶颈~\cite{zehua2024betterv}。
+与此同时，大语言模型（LLM）已展现出强大的代码生成能力~\cite{chen2021codex,li2023starcoder}，这促使人们将其用于 RTL 代码生成。
+由于商业 API 存在 IP 泄露与安全风险~\cite{mashnoor2025circuitguard}，开源模型更受青睐。
+开源 LLM 已被应用于
+% different stages of 
+IC 设计流程的各环节~\cite{liu2024rtlcoder,thakur2024verigen,rajabi2025stellar,bai2025assertionforge,wu2024chateda,lu2025autoeda}，
+其中从自然语言生成 RTL 尤其受到关注，因为 RTL 是设计流程的源头，并塑造了所有下游工作。
+
+
+与通用代码生成侧重于语法与功能正确性~\cite{chen2021codex,chen2022codet,austin2021program} 不同，RTL 必须经过 EDA（电子设计自动化）工具才有实用价值。
+RTL 通常先针对设计意图完成功能正确性验证，再进入下游阶段。
+如图~\ref{fig:IC_design_flow}(a) 所示，紧随其后的关键一步是逻辑综合，它把 RTL 映射为门级表示。
+若设计因结构问题或不可综合的构造而无法综合，
+所有后续阶段都会被阻塞，从而浪费 RTL 生成工作与先前的验证工作。
+\textbf{在实践中，LLM 生成的 RTL 代码频繁违反综合约束。}
+
+
+
+现有改进 LLM 生成 RTL 的工作有两个\textbf{关键局限}。
+第一，\textit{可综合性并非显式的训练目标}。
+各类方法或在训练数据中忽略综合结果~\cite{liu2024rtlcoder,nadimi2025pyranet}，或让模型接触有缺陷的代码~\cite{zhao2025codev,calzada2025verilogdb}，或只在可综合的 RTL 上训练~\cite{yubeatonverithoughts,akyash2025rtl++}，从而丢弃了可从不可综合模式中汲取的经验。
+近期的强化学习（RL）方法~\cite{wang2025verireason,teng2025verirl,zhao2025rtlppa}
+同样以功能正确性或设计质量为优化目标，忽略了可综合性。
+第二，\textit{模型很少从自身错误中学习}。
+已有工作要么
+依赖静态数据集而不考虑目标模型自身的知识~\cite{zhou2024wpo}，要么没有针对模型自身失败进行定向学习。
+
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{figures/IC_design_flow_v7.drawio_10.pdf}
+    \caption{(a) 综合失败会阻塞所有下游阶段，浪费代码生成与验证工作。(b) 经综合反馈训练的 \texttt{VeriTune} 可直接通过综合。}
+    \label{fig:IC_design_flow}
+\end{figure}
+
+
+
+为克服上述局限，需要一种把可综合性作为显式训练目标、针对每个模型自身的盲点、并把监督扩展到单一模型之外的方法。
+为此我们提出 \texttt{VeriTune}，这是首个
+把 RTL 代码生成视为可验证偏好学习问题、并由 EDA 工具的综合反馈加以引导的框架。
+\texttt{VeriTune} 利用综合结果确定性的二值特性，
+为偏好对齐提供自动化的通过/失败监督。
+受人类通过识别并纠正重复性错误来改进的启发，
+\texttt{VeriTune} 超越了静态训练数据。
+具体而言，在基于现有综合标注数据完成初始对齐后，它
+探测模型自身的生成行为，以找出该模型
+容易产生的综合失败模式，并训练模型规避这些模式。\texttt{VeriTune} 进一步利用多个开源模型挖掘
+多样的失败模式，把学习监督扩展到任何单一模型的经验之外。
+总体而言，本文的主要贡献包括：
+
+\begin{itemize}
+\item \textbf{\texttt{VeriTune}}，首个把 RTL 代码生成表述为可验证偏好学习问题的方法，利用 EDA 综合反馈强化可综合模式、抑制不可综合模式。
+
+\item \textbf{同策略难负样本挖掘（On-Policy Hard Negative Mining）}，它探测模型自身生成结果中的综合失败并将其纳入训练，纠正模型容易产生的特定结构错误。
+
+
+\item \textbf{跨模型知识迁移（Cross-Model Knowledge Transfer）}，它把多个生成画像各异的开源 LLM 的综合经验纳入训练，帮助模型相互学习，并将监督扩展到任何单一模型的知识容量之外。
+
+
+\item \textbf{全面评测}：在三个开源 LLM（Qwen-2.5-7B、QwenCoder-2.5-7B 与 Llama-3.1-8B）及多个基准上进行，在标准基准上最高达到 98.7\% 的 Synth@1（较预训练提升 18.5 个百分点），同时将综合错误减少最多 15$\times$ 倍，功能正确性提升 1.7$\times$ 倍。
+\end{itemize}
+
+本文其余部分安排如下。第~\ref{sec:related_work} 节简要回顾相关工作，第~\ref{sec:VeriTune} 节详述 \texttt{VeriTune} 的设计。第~\ref{sec:exp_setup} 节说明实验设置，
+第~\ref{sec:results} 节给出实验结果与消融研究。
+最后，第~\ref{sec:Conclusion} 节总结全文。

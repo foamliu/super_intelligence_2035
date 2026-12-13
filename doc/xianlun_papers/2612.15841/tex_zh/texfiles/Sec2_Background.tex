@@ -1,0 +1,107 @@
+\section{相关工作}
+\label{sec:related_work}
+
+\subsection{基于 LLM 的 RTL 生成}
+
+
+LLM 已通过监督微调（SFT）被用于 RTL 生成，各方法在如何整理训练数据、如何处理综合结果上存在差异（表~\ref{tab:related}）。
+
+
+早期工作聚焦于数据整理。VeriGen~\cite{thakur2024verigen} 在抓取的 Verilog 上微调，
+RTLCoder~\cite{liu2024rtlcoder} 与
+OriGen~\cite{cui2024origen} 通过 LLM 生成的指令与代码到代码的增广来缓解数据稀缺。CraftRTL~\cite{liu2025craftrtl} 通过加入 K 图与状态
+% -transition 
+图来丰富训练信号。
+PyraNet~\cite{nadimi2025pyranet} 在带标注的问题上做课程学习，
+BetterV~\cite{zehua2024betterv} 通过
+Verilog 到 C 的翻译把生成引向 EDA 目标。然而，\textbf{这些方法都没有把
+综合结果纳入数据整理或训练。}
+
+
+
+有若干工作在数据准备阶段就注意到可综合性。
+RTL++~\cite{akyash2025rtl++} 在微调前的数据整理中滤除不可综合的代码。VeriThoughts~\cite{yubeatonverithoughts} 
+% exclusively 
+只在 MetRex 数据集~\cite{abdelatty2025metrex}（仅由可综合的 RTL 设计构成）上训练。VerilogDB~\cite{calzada2025verilogdb} 在
+预处理阶段运行综合，只保留有效样本。\textbf{所有这些方法
+都把可综合性当作数据过滤准则，而不是
+显式的训练信号。} 只在可综合数据上训练固然能让有效代码更
+可能出现，但模型从未接触不可综合的模式，也就无法
+学会识别导致综合失败的结构错误。
+
+
+近来，强化学习（RL）被用于把
+基于执行的反馈引入微调。
+VeriReason~\cite{wang2025verireason} 使用结合测试平台执行与结构正确性的多级奖励来提升功能正确率。
+VeriRL~\cite{teng2025verirl} 训练一个学习式奖励模型，在 RL 微调中提供反馈；
+RTL-PPA~\cite{zhao2025rtlppa} 利用综合后 PPA 指标构成的离线样本对进行学习。这些方法面临三方面局限：
+\textit{(i) 反馈非确定性。}
+基于执行的奖励依赖测试平台的
+质量与覆盖率~\cite{wang2025verireason}，引入噪声，因而需要一个
+确定性、可验证的训练信号。
+\textit{(ii) 奖励模型的泛化性。} 用奖励模型近似代码
+正确性~\cite{teng2025verirl} 会带来泛化风险，而且在任务本身存在
+判定器时显得多余。
+\textit{(iii) 可综合性是前提条件。} 功能
+正确性~\cite{teng2025verirl,wang2025verireason} 与 PPA~\cite{zhao2025rtlppa}
+都是合理的目标，但除非设计能在硬件上实现，二者都无从谈起。一个综合失败的设计既得不到 PPA 指标，也无法
+推进到制造环节（图~\ref{fig:IC_design_flow}(a)）。因此可综合性
+被当作理所当然的前提，而不是被优化的对象。
+
+
+
+
+\subsection{从 SFT 到偏好对齐}
+
+\textbf{监督微调（SFT）}最小化相对于参考实现的交叉熵损失。它虽擅长领域适配，却对所有样本一视同仁，也无法把外部验证器的反馈纳入训练。
+\textbf{基于人类反馈的强化学习
+（RLHF）}~\cite{ouyang2022rlhf,christiano2017deep,ziegler2019fine} 通过在人类偏好标注上训练奖励模型，
+再在策略自身的生成上优化策略（\textit{例如} PPO~\cite{schulman2017ppo}），从而引入这类反馈。但它
+大规模标注数据代价高昂，且学到的奖励模型容易
+误泛化并出现奖励劫持~\cite{casper2023open}。
+\textbf{直接偏好优化（DPO）}~\cite{rafailov2023dpo} 直接基于偏好对进行优化，因而不需要奖励模型。
+把这类技术用于综合目标面临两道障碍。其一，与
+测试平台执行可给出部分分数不同，综合结果是二值的，
+使 RL 奖励塑形不可行，并会在稀疏二值奖励下造成严重的收敛困难~\cite{andrychowicz2017hindsightSparseReward}。其二，DPO 同样
+不适用，因为硬件数据集每个
+规格只提供一个参考实现，因而不存在天然的成对比较来源。
+\textbf{Kahneman-Tversky 优化（KTO）}~\cite{ethayarajh2024kto} 通过对\textit{非成对}的二值反馈
+（每个样本标注为可取或不可取）进行优化，消除了这一要求。它根植于前景
+理论~\cite{kahneman2013prospect}，其目标函数对不可取结果的加权
+高于可取结果，因而非常适合二值的验证器信号。
+
+
+\begin{table}[t]
+\centering
+\caption{以往 RTL 生成方法中综合的使用情况。}
+\smallerspacecaption
+% \smallerspacecaption
+\label{tab:related}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.0}
+\resizebox{\columnwidth}{!}{
+\begin{tabular}{lcccc}
+\toprule
+& & \textbf{优化} & \textbf{训练} & \textbf{可综合性} \\
+\textbf{模型} & \textbf{方法} & \textbf{目标}& \textbf{反馈} & \textbf{是否优化}\\
+\midrule
+VeriGen~\cite{thakur2024verigen}, RTLCoder~\cite{liu2024rtlcoder}        & SFT & 功能 & --                          & \redcell 否 \\
+% RTLCoder~\cite{liu2024rtlcoder}         & SFT & Functional & --                          & \redcell No \\
+OriGen~\cite{cui2024origen}, CraftRTL~\cite{liu2025craftrtl}              & SFT & 功能 & --                          & \redcell 否 \\
+BetterV~\cite{zehua2024betterv}           & SFT & PPA        & --                          & \redcell 否 \\
+% CraftRTL~\cite{liu2025craftrtl}         & SFT & Functional & --                          & \redcell No \\
+PyraNet~\cite{nadimi2025pyranet}        & SFT & 功能 & --                          & \redcell 否 \\
+RTL++~\cite{akyash2025rtl++}            & SFT & 功能 & --                          & \yellowcell 仅过滤 \\
+VeriThoughts~\cite{yubeatonverithoughts}& SFT & 功能 & --                          & \yellowcell 仅过滤 \\
+VerilogDB~\cite{calzada2025verilogdb}, MetRex~\cite{abdelatty2025metrex}              & 数据集 & --     & --                          & \yellowcell 仅过滤 \\
+% MetRex~\cite{abdelatty2025metrex}              & Dataset & --     & --                          & \yellowcell Filter only \\
+\midrule
+VeriReason~\cite{wang2025verireason}    & RL  & 功能 & 测试平台（直接）          & \redcell 否 \\
+VeriRL~\cite{teng2025verirl}            & RL  & 功能 & 测试平台（奖励模型）    & \redcell 否 \\
+RTL-PPA~\cite{zhao2025rtlppa}           & DPO & PPA        & 综合后指标 & \redcell 否 \\
+\midrule
+\textbf{\texttt{VeriTune}（本文）} & \textbf{KTO} & \textbf{可综合性} & \textbf{综合判定器} & \greencell \textbf{是} \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
