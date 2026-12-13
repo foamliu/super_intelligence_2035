@@ -1,10 +1,11 @@
 WAITING: 0
 
-> 🚀 wake#42100 2026-12-14 00:2x · **P14 心跳 · step 2100/4305 · loss avg10=0.0305 · ~7.20s/step · ETA ~04:00 · 报告 v440**：
+> 🚀 wake#42300 2026-12-14 00:4x · **P14 心跳 · step 2200/4305 · loss avg10=0.0249 · ~7.19s/step · ETA ~04:00 · 报告 v441**：
 > P14 Hard-Skill SFT 训练正常推进（GPU6 · PID 3263571 · 35% util · 19.9GB mem）· pipeline `run_p14_pipeline.sh` 自动 SFT → VQA server(GPU7 :30016) → 3-run eval → McNemar vs P13。
-> loss avg10 从 0.4100(step50) 持续下降，step 1100 avg10=0.0049 创新低，step 2100 avg10=0.0305 保持低位。
-> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v440（P14 step 2000→2100）。
-> **infra**：36.15 不可达=infra（00:2x 验证 :22 CLOSED · :3333 CLOSED）· 方案 A/F 仍阻塞。
+> loss avg10 从 0.4100(step50) 持续下降，step 1100 avg10=0.0049 创新低，step 2200 avg10=0.0249 保持低位。
+> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v441（P14 step 2100→2200）。
+> **research 日报 2026-12-13 vision 建议**：① MM-SkillBench（#2612.17174）视觉技能卡 A/B（纯文本 vs 多模态检索）→ 可作 WaveView harness 增强；② SimCLR 对比自监督（#834）→ 视觉塔对照臂；③ Viterbi DP（#841）→ 波形逐时刻最优标签序列。均为未来方向，不影响当前 P14。
+> **infra**：36.15 不可达=infra（00:4x 验证 :22 CLOSED · :3333 CLOSED）· 方案 A/F 仍阻塞。
 > **下一步**：① 监控 P14 训练（`/tmp/p14_pipeline.log`）；② P14 eval 完成后更新报告 + 论文；③ 方案 A/F（待 .75 恢复）。**WAITING: 0**。
 
 > 📦 wake#42000（2026-12-14 00:0x · P14 step 2000 · 报告 v439）已降级至下方历史区。
