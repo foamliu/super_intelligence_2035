@@ -1,6 +1,15 @@
 WAITING: 0
 
-> 🚀 wake#39000 2026-12-13 18:0x · **P13 论文回填 ✅ · clean compile 0 undefined 0 error · 报告 v410**：
+> 🚀 wake#39200 2026-12-13 19:1x · **P14 Hard-Skill SFT 训练启动 · GPU6 · PID 3263571**：
+> **P14 预注册**（stage3_p14_hardskill.py 脚本内）：从 P13 adapter 继续训练，针对 4 个硬骨头技能（protocol_ack 45% / glitch_position 50% / amplitude_pp 52% / duty_cycle 57%）生成 4305 条带详细 CoT 的训练数据。
+> **臂**：A=P0(20.34% V2) B=P7(67.41% V2) C=P13(72.84% V2) D=P14(THIS RUN)。
+> **判据**：McNemar vs P13 on V2（313 题）p<0.05 AND delta>0 ⇒ P14 wins。cheat_rate=0（train seed 8000 ≠ eval seed 42）。
+> **训练**：PID 3263571 · GPU6（18.2GB mem · 35% util）· 4305 步 · ~7.17s/step · ETA ~8.6h（约 04:00 完成）· step 50 loss=0.0012 avg10=0.4100。
+> **pipeline**：`run_p14_pipeline.sh` 自动 SFT → 启动 VQA server(GPU7 :30016) → 3-run eval → McNemar vs P13。
+> **infra**：36.15 不可达=infra（19:09 验证 :22 CLOSED · :3333 timeout）· 方案 A/F 仍阻塞。
+> **下一步**：① 监控 P14 训练（`/tmp/p14_pipeline.log`）；② P14 eval 完成后更新报告 + 论文；③ 方案 A/F（待 .75 恢复）。**WAITING: 0**。
+
+> 📦 wake#39000（2026-12-13 18:0x · P13 论文回填 ✅ · clean compile · 报告 v410）已降级至下方历史区。
 > `6_domain_rl.tex` 新增：① tab:waveform-vqa-gpu P13 行（V2 313 题 · 72.84%±0% · vs P7 p=0.003 **）+ V2 Baseline/P7 参考行；② 新叙事段「Breaking the SFT ceiling via data-quality correction」（P13 方法 + 答案分布偏差根因 + 预注册判据满足 + 技能级修复 + 核心洞察）；③ Honest status 更新（P0→P13 完整进程 · 天花板部分源于数据质量而非纯能力极限）。
 > 修复 pivot2026 bib 条目缺失（P12 回填时遗漏，arXiv:2510.16333, ICLR 2026）。
 > Clean compile：rm aux/bbl/blg/log → pdflatex×2 + bibtex + pdflatex → round 3: **0 undefined, 0 error** ✅（main.pdf 10 pages 248KB）。
@@ -172,13 +181,13 @@ WAITING: 0
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | P0-P13 全闭合 ✅ · 论文 P0-P13 全回填+clean compile✅ · V2 3-run 完成 ✅ · P13 3-run ✅ (72.84% ± 0% · p=0.003** · 预注册判据满足) · wake#39000 |
+| PHASE | P0-P13 全闭合 ✅ · 论文 P0-P13 全回填+clean compile✅ · P14 训练中 (GPU6 · step 50/4305 · ~7.17s/step) · wake#39200 |
 | WAITING | 0 |
 | 已完成 | P0-P13 全闭合✅ · 论文 P0-P13 全回填+clean compile✅ · V2 3-run 完成（BL 20.34%±0.18% / P7 67.41%±0% / p≈0***）✅ · P13 3-run 72.84%±0% vs P7 p=0.003** 预注册判据满足✅ · P13 论文回填 ✅ (tab + 叙事段 + Honest status + pivot2026 bib)✅ · P12 DPO 80.0%±0% vs P7 NS vs P8 p=0.001 ***✅ · P11 77.5% vs P10 p=1.0✅ · P10 77.5% vs P0 p=0.0004✅ · P9 80.0% NS✅ · P8 GRPO 70.83% vs P7 p=0.0026✅ · P7 82.5% 新高✅ · P6 76.67%✅ · WaveView p=0.008✅ · 方法论报告✅ · 评测集 120→313 题 18 技能✅ · P13 训练完成（3006步 · loss=0.0018 · 6.01h）✅ |
-| 当前动作 | P13 论文回填完成 · 报告 v410 · clean compile ✅ |
-| 下一步 | 方案 A/F（待 .75 恢复）· 评测集扩至 300+ · 硬骨头技能攻关 |
+| 当前动作 | P14 Hard-Skill SFT 训练中 · GPU6 · step 50/4305 · ~7.17s/step · ETA ~04:00 |
+| 下一步 | P14 eval 完成后更新报告+论文 · 方案 A/F（待 .75 恢复）· 评测集扩至 300+ |
 | 阻塞 | 36.15 不可达=infra（2026-12-13 17:00 验证 CLOSED · 22+3333 均 timeout） |
-| 更新 | **2026-12-13 (wake#39000)**：P13 论文回填 ✅ · clean compile 0 undefined 0 error · 报告 v410 · pivot2026 bib 修复。 |
+| 更新 | **2026-12-13 (wake#39200)**：P14 Hard-Skill SFT 训练启动 · GPU6 · PID 3263571 · 4305 步 · ETA ~04:00。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
