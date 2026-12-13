@@ -4,7 +4,7 @@ WAITING: 1
 
 > 🔴 **用户令 2026-12-09 · 放行 S3 数据下载 → /nas_inference**（本轮最高优先）：
 > **🔴 S3 分词已暂停（R3340, Dec9 17:55）· avg10=8.0s ≥8.0s 阈值 → 按用户令暂停 → 等待 S2 训练完成后恢复**：
-> - **Dec14 00:15 复验**：S2 训练健康（.12 torchrun PID2003902 + 4×pretrain_launcher alive since Dec07·.29 4×pretrain_launcher PID3355903-906 alive since Dec07·8 GPU 94-100% util ~75GB/卡·latest ckpt iter_0478000 saved Dec13 23:36·prev iter_0476000 Dec13 19:12 → 2000 step/4.4h = ~7.92s/step·est cur iter~478400/700k·remaining ~221.6k step×7.92s≈20.3d·ETA~2027-01-03). S3 tokenized产物 intact(93+24+20+48=185 idx in /nas_inference/s3_tokenized/ + UFW-L3 154 idx in /nas_env/full_ufw_l3/ = 339 total confirmed✅). S3_RESUME_PLAN.md在盘✅. 0 S3分词进程(.12+.29 both clean, .29 的41个match是pretrain_launcher匹配--tokenizer-path). D1 8/8src(.done)+D2 6/6src .done all confirmed✅. blend_d1/d2_template.tsv在盘✅(code/baize-llm/configs/). ops inbox无data新令(RUN_ID366=posttrain .17 sandbox probe). /nas_inference 28T free(40%)·/nas_user 22T free(81%)·/nas_train 23T free(89%). **用户令"等S2训练完成后再恢复"→ 继续暂停**。状态无变化。
+> - **Dec14 00:40 复验**：S2 训练健康（.12 4×pretrain_launcher PID2011681-684 alive since Dec07 R/Sl state·8 GPU 100% util ~75GB/卡·latest ckpt iter_0478000 saved Dec13 23:36·prev iter_0476000 Dec13 19:12 → 2000 step/15824s = ~7.91s/step·est cur iter~478450/700k·remaining ~221.5k step×7.91s≈20.3d·ETA~2027-01-03). S3 tokenized产物 intact(93+24+20+48=185 idx confirmed✅). S3_RESUME_PLAN.md在盘✅. 0 S3分词进程(.12+.29 both clean, 46/41 matches=pretrain_launcher --tokenizer-path). D1 8/8src(.done)+D2 6/6src .done all confirmed✅. blend_d1/d2_template.tsv在盘✅. ops inbox无data新令(RUN_ID366=posttrain .17 sandbox probe). /nas_inference 28T free(40%)·/nas_user 22T free(81%)·/nas_train 23T free(89%). **用户令"等S2训练完成后再恢复"→ 继续暂停**。状态无变化。
 > - **暂停原因**：两轮限流（8w→4w, 4w→2w）后 avg10 仍 ≥8.0s（8.001s→8.029s）。用户令明确：「如限流后 step 仍 ≥8.0s：暂停 S3 分词（kill 进程，保留已有产物），等 S2 训练完成后再恢复」。S3 不急（ETA ~2027-01-02 + S3 需求在 1 月中旬后）。**当前无 S3 负载时 step 在 7.7-8.3s 间波动，用户令明确"等 S2 训练完成后再恢复"**。
 > - **已 kill 全部 4 源分词进程**（.12 + .29），已分词产物保留不动。0 实际分词进程。
 > - **FineWeb-Edu**: 93/590 json DONE (72.89B tok) + 93 .bin + 93 .idx. 输出 `/nas_inference/app.e0031982/s3_tokenized/fineweb_edu/`
@@ -70,7 +70,7 @@ WAITING: 1
 ```
 PHASE:        S3 分词已暂停（按用户令，等 S2 训练完成后恢复）
 已完成:       S3 调研报告 · D1+D2全部完成 · S3部分分词(4源~473.3B/1.5T=31.5%) · UFW-L3(264B) · partial清理 · S3_RESUME_PLAN.md
-当前动作:     Dec14 00:15 复验：S2训练健康(2-node torchrun alive since Dec07·.12 PID2003902+4×launcher·.29 4×launcher PID3355903+·8 GPU 94-100% util·latest ckpt iter_0478000 saved Dec13 23:36·7.92s/step·est cur iter~478400/700k·ETA~2027-01-03). S3 tokenized产物 intact(185+154=339 idx total confirmed). 0 S3分词进程(.12+.29 clean). D1 8/8src+D2 6/6src .done all confirmed✅. blend TSV在盘✅. ops inbox无data新令(RUN_ID366=posttrain). /nas_inference 28T free(40%)·/nas_user 22T free(81%)·/nas_train 23T free(89%). 用户令"等S2训练完成后再恢复"→继续暂停. 状态无变化。
-下一步:       等S2训练完成(~2027-01-03, iter ~478400/700k, 剩余~221.6k step×7.92s≈20.3天)后恢复S3分词，从低并发(2w/source)开始，按S3_RESUME_PLAN.md ramp-up计划逐步加并发并监控step time
+当前动作:     Dec14 00:40 复验：S2训练健康(.12 4×pretrain_launcher alive since Dec07·8 GPU 100% util·latest ckpt iter_0478000 Dec13 23:36·7.91s/step·est cur iter~478450/700k·ETA~2027-01-03). S3 tokenized产物 intact(185 idx confirmed). 0 S3分词进程(.12+.29 clean). D1 8/8src+D2 6/6src .done all confirmed✅. blend TSV在盘✅. ops inbox无data新令(RUN_ID366=posttrain). /nas_inference 28T free(40%)·/nas_user 22T free(81%)·/nas_train 23T free(89%). 用户令"等S2训练完成后再恢复"→继续暂停. 状态无变化。
+下一步:       等S2训练完成(~2027-01-03, iter ~478450/700k, 剩余~221.5k step×7.91s≈20.3天)后恢复S3分词，从低并发(2w/source)开始，按S3_RESUME_PLAN.md ramp-up计划逐步加并发并监控step time
 阻塞:         无（等S2训练完成(~2027-01-03)后恢复S3分词，真外部阻塞）
 ERROR_COUNT:  0
