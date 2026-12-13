@@ -5126,3 +5126,6 @@
 | 2026-12-13 | 金山办公 CEO 章庆元：AI 写 PPT / 文档对企业价值并不大（企业家表态） | IT之家 | news（第 454 轮 · §5） | https://www.ithome.com/1/041/225.htm |
 | 2026-12-13 | 微软 AI 产品负责人之一 Bustamante 称「RIP React」：明年智能体会让世界 Rust、Solid 化 | IT之家 | news（第 455 轮 · §1） | https://www.ithome.com/1/041/245.htm |
 | 2026-12-13 | 广汽丰田：铂智品牌智能驾驶辅助总里程超 1.5 亿公里，智能泊车事故率 0.005% | IT之家 | news（第 455 轮 · §6） | https://www.ithome.com/1/041/238.htm |
+| 2026-12-14 | OpenAI 称内部模型以 21 页证明 π 与 e 代数独立（先证沙努埃尔猜想；与 R449 同批，待学术复核） | 量子位 | news（第 456 轮 · §1） | https://www.qbitai.com/2026/12/516837.html |
+| 2026-12-14 | Search-Engine Bench：47 个真实搜索任务评测 coding agent 自建/优化搜索引擎（arXiv 2612.16984，research news_ready） | arXiv / research 日报 | news（第 456 轮 · §1） | https://arxiv.org/abs/2612.16984 |
+| 2026-12-14 | AgenticVBench Pro：53 个真实后期任务评 12 个 agent，最佳均分 0.39 / Spearman 0.97（arXiv 2612.14340，research news_ready） | arXiv / research 日报 | news（第 456 轮 · §1） | https://arxiv.org/abs/2612.14340 |
