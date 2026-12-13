@@ -1,11 +1,13 @@
 WAITING: 0
 
-> 🚀 wake#38700 2026-12-13 17:08 · **心跳 · P13 eval run 3 进行中 206/313 · 全部 ok · ETA ~20:10 · 报告 v395**：
-> P13 run 1+2 ✅ 72.84%（228/313 × 2 完全一致）· run 3 进行中 206/313（PID 2835723 · VQA :30015 · GPU7 · ~100s/q · 剩余 107 题 ≈ 3h · ETA ~20:10）。
-> 报告 `report_vision_progress_20261208_zh.html` v395 已更新（168→206/313 · ETA 修正）。
+> 🚀 wake#38800 2026-12-13 17:15 · **心跳 · P13 eval run 3 进行中 238/313 · 全部 ok · ETA ~19:20 · 报告 v396**：
+> P13 run 1+2 ✅ 72.84%（228/313 × 2 完全一致）· run 3 进行中 238/313（PID 2835723 · VQA :30015 · GPU7 · ~100s/q · 剩余 75 题 ≈ 2h · ETA ~19:20）。
+> 报告 `report_vision_progress_20261208_zh.html` v396 已更新（206→238/313 · ETA 修正）。
 > git: fetch+merge origin/main ✅ · working tree clean for vision。
 > infra：36.15:22+3333 CLOSED · MCP :18888 OPEN · 方案 A/F 仍阻塞。
 > **下一步**：run 3 完成后 → 3-run 汇总 + McNemar vs P7/P0 → 更新报告 + 论文回填（如显著）· 方案 A/F（待 .75 恢复）。**WAITING: 0**。
+
+> 📦 wake#38700（2026-12-13 17:08 · P13 eval run 3 206/313 · 报告 v395）已降级至下方历史区。
 
 > 📦 wake#38600（2026-12-13 17:00 · P13 eval run 3 168/313 · 报告 v394）已降级至下方历史区。
 

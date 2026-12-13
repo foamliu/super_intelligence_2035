@@ -54,7 +54,7 @@
 
 <h1>BaiZe Vision 线 · 进展 / 卡点 / 计划报告</h1>
 <p class="meta">
-  报告版本：v395 · 生成时间：2026-12-13 17:08<br>
+  报告版本：v396 · 生成时间：2026-12-13 17:15<br>
   目标论文：NeurIPS 2027 · <code>6_domain_rl.tex</code>（Domain Adaptation: Waveform Understanding）<br>
   基座模型：Qwen3.5-2B（1.88B）+ LoRA（r=16, ~10.9M trainable）<br>
   GPU：.17 GPU6-7（vision 线自有）· 不碰 GPU0-3（sglang）<br>
@@ -113,7 +113,7 @@
     P10 修复缺陷后回到 77.5%（vs P7 p=0.180 NS，仍未超越）；
     P11 VA-SPO 动态非对称 clipping 与 P10 完全一致（77.5%，p=1.0），<strong>零效果</strong>；
     P12 DPO = 80.0%（vs P7 p=0.581 NS，delta=-2.65pp），<strong>仍未超越 SFT 天花板</strong>，但显著优于缺陷版 GRPO（vs P8 p=0.0010 ***）。<br>
-    <strong>P13 Balanced SFT 在 V2（313 题）上首次显著超越 P7</strong>：72.84% vs P7 的 67.41%（McNemar p=0.003 **，Δ=+5.43pp）。Run 1+2 完全一致（228/313 × 2），run 3 进行中（206/313 · ETA ~20:10）。
+    <strong>    P13 Balanced SFT 在 V2（313 题）上首次显著超越 P7</strong>：72.84% vs P7 的 67.41%（McNemar p=0.003 **，Δ=+5.43pp）。Run 1+2 完全一致（228/313 × 2），run 3 进行中（238/313 · ETA ~19:20）。
     修复了 P7 训练数据答案分布偏差（freq_compare 100%B → 111A+94B 等），验证了「数据质量改进 > RL 优化」的假设。<br>
     <strong>所有负结果如实记录</strong>，已回填论文 <code>6_domain_rl.tex</code>，clean compile 通过。P13 结果待 3-run 完成后回填论文。
   </p>
@@ -606,9 +606,9 @@
     <strong>预注册判据</strong>：McNemar vs P7 on V2 bench（313 题）p&lt;0.05 AND delta&gt;0 ⇒ P13 wins。<br>
     <strong>Run 1 结果</strong>：p=0.003 &lt; 0.05 ✓，delta=+5.43pp &gt; 0 ✓ —— <strong>预注册判据满足！</strong>（需 3-run 完成后最终确认）<br>
     <strong>Run 2 结果</strong>：228/313 = 72.84%，与 run 1 <strong>完全一致</strong>（zero variance）<br>
-    <strong>Run 3</strong>：进行中（206/313 · ETA ~20:10）
+    <strong>Run 3</strong>：进行中（238/313 · ETA ~19:20）
   </p>
-  <p class="dim">脚本：<code>stage3_p13_balanced.py</code> · 数据：<code>balanced_sft_cot.jsonl</code>（200 条）· 生成器：<code>gen_balanced_sft.py</code> · 训练完成 3006/3006 步 · run 2 ✅（228/313=72.84%）· run 3 进行中（206/313 · ETA ~20:10）</p>
+  <p class="dim">脚本：<code>stage3_p13_balanced.py</code> · 数据：<code>balanced_sft_cot.jsonl</code>（200 条）· 生成器：<code>gen_balanced_sft.py</code> · 训练完成 3006/3006 步 · run 2 ✅（228/313=72.84%）· run 3 进行中（238/313 · ETA ~19:20）</p>
 </div>
 
 <div class="card card-yellow">
@@ -674,7 +674,7 @@
 <div class="card card-green">
   <h3>短期（P13 eval 进行中）</h3>
   <ol>
-    <li><strong>P13 V2 3-run eval 完成</strong>：run 1 ✅（72.84%，p=0.003 **），run 2 ✅（72.84%，与 run 1 完全一致），run 3 进行中（206/313，ETA ~20:10）。两轮 zero variance，结果高度稳定。完成后自动 McNemar vs P7/P0。</li>
+    <li><strong>P13 V2 3-run eval 完成</strong>：run 1 ✅（72.84%，p=0.003 **），run 2 ✅（72.84%，与 run 1 完全一致），run 3 进行中（238/313，ETA ~19:20）。两轮 zero variance，结果高度稳定。完成后自动 McNemar vs P7/P0。</li>
     <li><strong>P13 论文回填</strong>：3-run 完成后，若预注册判据满足（p&lt;0.05 AND delta&gt;0），将 P13 行回填 <code>6_domain_rl.tex</code> tab:waveform-vqa-gpu + 叙事段（「数据质量改进 > RL 优化」）。</li>
     <li><strong>V2 全量评测完成 ✅</strong>：313 题 × 3-run baseline + P7 并行评测完成。Baseline 20.34%±0.18% · P7 67.41%±0% · McNemar p≈0 *** · cheat_rate=0。</li>
     <li><strong>P12 论文回填 ✅</strong>：<code>6_domain_rl.tex</code> P12 行 + 叙事段。Clean compile 验证通过。</li>
@@ -787,10 +787,10 @@
 
 <hr style="border:0;border-top:1px solid var(--border);margin:24px 0">
 <p class="dim" style="text-align:center">
-  BaiZe Vision 线 · 2026-12-13 · 报告 v395<br>
+  BaiZe Vision 线 · 2026-12-13 · 报告 v396<br>
   所有数字可追到落盘 JSON / log / 脚本 · cheat_rate=0 · 负结果照写 · infra 失败不计入能力结论<br>
   V2 扩展评测集（313 题）：Baseline 20.34%±0.18% · P7 SFT 67.41%±0% · McNemar p≈0 *** ·
-  P13 Balanced SFT run1+2 = 72.84%（完全一致）· vs P7 p=0.003 ** 🔴 首次显著超越 · run 3 进行中（206/313 · ETA ~20:10）
+  P13 Balanced SFT run1+2 = 72.84%（完全一致）· vs P7 p=0.003 ** 🔴 首次显著超越 · run 3 进行中（238/313 · ETA ~19:20）
 </p>
 
 </body>
