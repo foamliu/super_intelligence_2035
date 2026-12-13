@@ -13854,3 +13854,48 @@
 | 与我们工作的关系 | **data（主 · 超大语料/日志的流式词频、heavy-hitter（高频 n-gram / 高频模板）、近似重复计数，可单遍低内存估计，替代全量精确计数）/ harness（次 · 评测/训练日志 top-k、错误模板聚类）/ zhulong（次 · 评测日志解析成本口径）**。<b>动作</b>：① 统计高频 n-gram/模板时给出 `(ε, δ)` 与内存 `d·w` 口径，并说明「只高估」的偏差方向；② 精确去重仍走 Bloom（#819）+ 复核，不用概率结构直接定删。 |
 | 首次收录 | **2026-12-14**（r415 · 00:0x） |
 | 核验状态 | OpenAlex **`200`**（2,615；2 作者，source = Journal of Algorithms）+ Crossref **`200`**（1,768；55(1):58–75，2005）+ DOI；无 arXiv；**论文 PDF 未取**（Elsevier 付费墙，贡献据题名/摘要 + 公认表述）；条目级查重 0（`Cormode` / `Count-Min` / DOI 均 0）。 |
+
+## 846. Maximum Likelihood from Incomplete Data via the EM Algorithm（Dempster, Laird & Rubin · EM 算法奠基）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Maximum Likelihood from Incomplete Data via the EM Algorithm |
+| 作者（前 3） | Arthur P. Dempster · Nan M. Laird · Donald B. Rubin（共 3 位；据 OpenAlex 著录，论文时机构 Harvard / Univ. of Wisconsin 等，未逐字核） |
+| 年份 | **1977** |
+| 会议 / 期刊 | **Journal of the Royal Statistical Society, Series B (Statistical Methodology)** 39(1):1–22 |
+| 被引数 | **60449**（OpenAlex `10.1111/j.2517-6161.1977.tb01600.x`，查询日 **2026-12-14**；Crossref 34638）— ≥500 |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1111/j.2517-6161.1977.tb01600.x> |
+| 一句话贡献 | 提出 **EM 算法（Expectation–Maximization）**：在含**隐变量 / 缺失数据**的模型中，交替执行 **E 步（用当前参数求隐变量的后验期望，构造期望完全数据对数似然）** 与 **M 步（对其最大化更新参数）**，可**单调提升观测数据似然**并收敛到局部极大；给出一般收敛性框架。它把 **GMM / HMM（#847）/ VAE / 扩散模型 / 缺失数据插补** 等一大批含隐变量的极大似然方法统一到同一范式，是统计机器学习最常青的算法之一。 |
+| 与我们工作的关系 | **posttrain（主 · 含隐变量的后训练目标、VAE/扩散/混合模型的似然优化、拒绝采样与重要性权重的期望估计）/ pretrain（次 · 语言模型在带隐层/缺失 token 时的极大似然、用 EM 视角理解自蒸馏与伪标签）/ data（次 · 缺失数据插补、标签噪声下的去噪建模）/ vision（次 · VAE/扩散类生成模型训练）**。<b>动作</b>：① 遇到含隐变量或缺失标签的训练目标，先判断能否用「E 步期望 + M 步最大化」的清晰分解代替黑盒优化；② 报 EM 类方法时写清 **E/M 交替次数、初始化、并监控观测似然是否单调上升**（作为收敛自检）。 |
+| 首次收录 | **2026-12-14**（r416 · 03:0x） |
+| 核验状态 | OpenAlex **`200`**（60,449；3 作者，source = JRSS-B）+ Crossref **`200`**（34,638；39(1):1–22，1977）+ DOI；无 arXiv；**论文 PDF 未取**（Wiley 付费墙，贡献据题名/摘要 + 公认表述）；条目级查重 0（`Dempster` / `EM Algorithm` / DOI 均 0）。 |
+
+## 847. A Tutorial on Hidden Markov Models and Selected Applications in Speech Recognition（Rabiner · HMM 教程与三大基本问题）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | A Tutorial on Hidden Markov Models and Selected Applications in Speech Recognition |
+| 作者（前 3） | L. R. Rabiner（Lawrence R. Rabiner；论文时 Bell Laboratories / AT&amp;T，据 OpenAlex 著录；现 Rutgers/Google 未逐字核） |
+| 年份 | **1989** |
+| 会议 / 期刊 | **Proceedings of the IEEE** 77(2):257–286 |
+| 被引数 | **26829**（OpenAlex `10.1109/5.18626`，查询日 **2026-12-14**；Crossref 15860）— ≥500 |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1109/5.18626> |
+| 一句话贡献 | HMM 的经典教程：把**不可观测的马尔可夫状态链 + 可观测发射**形式化，系统给出三大基本问题与其算法——**前向-后向算法**（似然计算/状态平滑）、**Baum-Welch**（EM 特例，参数估计）、**Viterbi**（最可能状态序列解码），并以语音识别为例。是**序列/波形/时序建模**的奠基教程，也是 EM（#846）在序列模型上的具体化。 |
+| 与我们工作的关系 | **vision（主 · WaveView 波形/时序可对照 HMM 的「状态-观测」分解、前向/后向可信区间、Viterbi 最可能事件序列）/ pretrain（次 · 序列生成的概率模型视角）/ designflow（次 · 信号/时序波形中事件序列解码与状态切分）/ harness（次 · 轨迹状态切分与最可能路径解码）**。<b>动作</b>：① 当波形类判分需要「事件序列」而非单点值时，可用 HMM/Viterbi 作**可解释基线**，并报**状态数 K 与发射分布假设**（离散/高斯）；② Baum-Welch 与 EM（#846）同族，可并看收敛监控。 |
+| 首次收录 | **2026-12-14**（r416 · 03:0x） |
+| 核验状态 | OpenAlex **`200`**（26,829；1 作者，source = Proceedings of the IEEE）+ Crossref **`200`**（15,860；77(2):257–286，1989）+ DOI；无 arXiv；**论文 PDF 未取**（IEEE 付费墙，贡献据题名/摘要 + 公认表述）；条目级查重 0（`Rabiner` / `hidden Markov` / DOI 均 0）。 |
+
+## 848. HyperLogLog: the analysis of a near-optimal cardinality estimation algorithm（Flajolet et al. · 基数估计）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | HyperLogLog: the analysis of a near-optimal cardinality estimation algorithm |
+| 作者（前 3） | Philippe Flajolet · Éric Fusy · Olivier Gandouet（共 4 位，+ Frédéric Meunier；据 OpenAlex 著录：INRIA / École Polytechnique 等，论文时机构未逐字核） |
+| 年份 | **2007** |
+| 会议 / 期刊 | **Discrete Mathematics &amp; Theoretical Computer Science（DMTCS）**，AofA 2007 特辑 |
+| 被引数 | **840**（OpenAlex `10.46298/dmtcs.3545`，查询日 **2026-12-14**；Crossref 370）— ≥500 达标（OpenAlex）；Crossref 如实低于 500，禁跨源比较 |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.46298/dmtcs.3545> |
+| 一句话贡献 | 提出 **HyperLogLog**：对每个元素哈希后用**寄存器记录前导零的最大长度（LogLog 思想）**，再把多个寄存器估计做**调和平均 + 偏差修正**，用约 **1.5 KB 内存**即可在约 **2% 相对误差**内估计**十亿级不同元素数（基数）**，把「精确去重计数」的 O(n) 内存降到近乎常数。是 **distinct-count / 去重基数估计**的工业标准（Redis `PFADD` 即其实现）。 |
+| 与我们工作的关系 | **data（主 · 超大语料/日志的「不同 n-gram 数 / 不同文档数 / 不同模板数」基数估计，避免精确 set 爆内存；去重规模评估与污染集大小快速核验）/ harness（次 · 评测日志里不同 case/trace 的去重计数）/ zhulong（次 · 评测规模与成本口径）**。<b>动作</b>：① 语料去重的**规模评估**阶段先用 HyperLogLog 估基数（报相对误差 ≈ `1.04/√m`，m = 寄存器数），最终**精确去重仍用 Bloom（#819）+ 落盘核验**；② 与 Count-Min（#845）互补：**CM 估频数、HLL 估基数**，二者都是概率结构、须单列误差，不用于直接定删。 |
+| 首次收录 | **2026-12-14**（r416 · 03:0x） |
+| 核验状态 | OpenAlex **`200`**（840；4 作者，source = DMTCS）+ Crossref **`200`**（370；AofA 2007，DOI `10.46298/dmtcs.3545`）+ DOI；无 arXiv；DMTCS 开源但**本轮未逐篇落盘 PDF**（贡献据题名/摘要 + 公认表述）；条目级查重 0（`Flajolet` / `HyperLogLog` / `cardinality` 词条级 / DOI 均 0）。 |

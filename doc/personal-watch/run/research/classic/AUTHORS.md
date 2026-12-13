@@ -12980,3 +12980,107 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档；无 A 级明文现行邮箱 ⇒ 暂不发信）** |
 | 备注 | 价值点：**数据流算法 / Count-Min / 子线性结构** → serves **data / harness / zhulong**。 |
+
+### 955. Arthur P. Dempster（待跟踪 · 只建档 · EM 算法）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Arthur P. Dempster（姓名族属属英文 ⇒ 英文） |
+| 机构 | **Harvard University**（Dept. of Statistics，emeritus；据 OpenAlex 著录；#846 一作） |
+| 代表论文 | Maximum Likelihood from Incomplete Data via the EM Algorithm（**#846**，一作） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜） |
+| 主页 | 未核到现行个人主页 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档；无 A 级明文现行邮箱 ⇒ 暂不发信）** |
+| 备注 | 价值点：**EM 算法 / 含隐变量极大似然** → serves **pretrain / posttrain / data**。 |
+
+### 956. Nan M. Laird（待跟踪 · 只建档 · EM 算法）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Nan M. Laird（姓名族属属英文 ⇒ 英文） |
+| 机构 | **Harvard T.H. Chan School of Public Health**（据 OpenAlex 著录；#846 二作） |
+| 代表论文 | Maximum Likelihood from Incomplete Data via the EM Algorithm（**#846**，二作） |
+| 邮箱 | 个人页 `hsph.harvard.edu/nan-laird/` 本轮 `200`，但邮箱经混淆、页内**无明文** ⇒ 不猜、暂不发信 |
+| 主页 | <https://www.hsph.harvard.edu/nan-laird/>（`200`，无明文邮箱） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档；无 A 级明文现行邮箱 ⇒ 暂不发信）** |
+| 备注 | 价值点：**EM / 纵向数据 / 缺失数据** → serves **data / posttrain**。 |
+
+### 957. Donald B. Rubin（待跟踪 · 只建档 · EM 算法）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Donald B. Rubin（姓名族属属英文 ⇒ 英文） |
+| 机构 | **Harvard University**（Statistics；据 OpenAlex 著录；#846 三作；现职未逐字核） |
+| 代表论文 | Maximum Likelihood from Incomplete Data via the EM Algorithm（**#846**，三作） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜） |
+| 主页 | 未核到现行个人主页 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档；无 A 级明文现行邮箱 ⇒ 暂不发信）** |
+| 备注 | 价值点：**EM / 缺失数据 / 因果推断** → serves **data / posttrain**。 |
+
+### 958. L. R. Rabiner（待跟踪 · 只建档 · HMM 教程）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Lawrence R. Rabiner（姓名族属属英文 ⇒ 英文） |
+| 机构 | **Rutgers University / Google**（emeritus；论文时 Bell Laboratories；据 OpenAlex #847） |
+| 代表论文 | A Tutorial on Hidden Markov Models and Selected Applications in Speech Recognition（**#847**） |
+| 邮箱 | Rutgers 旧页 `ece.rutgers.edu/~rabiner/` `404`；Google Sites 个人页 `200` 但页内**无明文邮箱** ⇒ 不猜、暂不发信 |
+| 主页 | <https://sites.google.com/view/lawrencerabiner>（`200`，无明文邮箱） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档；无 A 级明文现行邮箱 ⇒ 暂不发信）** |
+| 备注 | 价值点：**HMM / 语音 / 序列建模** → serves **vision / pretrain / designflow**。 |
+
+### 959. Philippe Flajolet（已故 · 只留档 · HyperLogLog）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Philippe Flajolet（法国；**已故 2011**） |
+| 机构 | **INRIA**（论文时；**已故**） |
+| 代表论文 | HyperLogLog（**#848**，一作） |
+| 邮箱 | 不适用（已故） |
+| 主页 | 历史页（不追） |
+| X 账号 | 不适用 |
+| 状态 | **不适用（已故，只留档）** |
+| 备注 | 价值点：**HyperLogLog / 基数估计 / 分析组合学** → serves **data**。 |
+
+### 960. Éric Fusy（待跟踪 · 只建档 · HyperLogLog）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Éric Fusy（法国 ⇒ 若可联系按法英；无中文信号） |
+| 机构 | **CNRS / École Polytechnique（LIX）**（据 OpenAlex #848 二作） |
+| 代表论文 | HyperLogLog（**#848**，二作） |
+| 邮箱 | IRIF 主页 `irif.fr/~fusy/` 本轮 `200`，但页内**未检到明文邮箱** ⇒ 不猜、暂不发信 |
+| 主页 | <https://www.irif.fr/~fusy/>（`200`） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档；无 A 级明文现行邮箱 ⇒ 暂不发信）** |
+| 备注 | 价值点：**组合枚举 / 随机结构 / 基数估计算法分析** → serves **data**。 |
+
+### 961. Olivier Gandouet（待跟踪 · 只建档 · HyperLogLog）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Olivier Gandouet（法国；历史作者） |
+| 机构 | 论文时机构未逐字核（据 OpenAlex #848 三作） |
+| 代表论文 | HyperLogLog（**#848**，三作） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜） |
+| 主页 | 未核到 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档；无 A 级明文现行邮箱 ⇒ 暂不发信）** |
+| 备注 | 价值点：**基数估计** → serves **data**。 |
+
+### 962. Frédéric Meunier（待跟踪 · 只建档 · HyperLogLog）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Frédéric Meunier（法国 ⇒ 若可联系按法英；无中文信号） |
+| 机构 | **École des Ponts / CNRS（CERMICS）**（据 OpenAlex #848 末位） |
+| 代表论文 | HyperLogLog（**#848**，末位） |
+| 邮箱 | ENPC 主页 `cermics.enpc.fr/~meunierf/` 本轮 `000`（连接失败，未核到明文）⇒ 不猜、暂不发信 |
+| 主页 | 未核到（`000`） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档；无 A 级明文现行邮箱 ⇒ 暂不发信）** |
+| 备注 | 价值点：**组合优化 / 概率方法** → serves **data**。 |
