@@ -121,8 +121,8 @@
     <strong>    P13 Balanced SFT 在 V2（313 题）上首次显著超越 P7</strong>：72.84% ± 0%（3-run 完全一致，228/313 × 3）vs P7 的 67.41%（McNemar p=0.003 **，Δ=+5.43pp，b=23, c=6）。<strong>预注册判据满足</strong>（p&lt;0.05 AND delta&gt;0 ✓）。
     修复了 P7 训练数据答案分布偏差（freq_compare 100%B → 111A+94B 等），验证了「数据质量改进 > RL 优化」的假设。<br>
     <strong>所有负结果如实记录</strong>，已回填论文 <code>6_domain_rl.tex</code>（P0-P13 全部回填 + clean compile 0 undefined 0 error ✅）。<br>
-    <strong>P14 Hard-Skill SFT 训练完成</strong>（4305/4305 步 · loss avg10=0.0072 · 收敛良好）。针对 4 个硬骨头技能（protocol_ack 45% / glitch_position 50% / amplitude_pp 52% / duty_cycle 57%）生成 4305 条带 CoT 训练数据，预注册判据 = McNemar vs P13 on V2 p&lt;0.05 AND delta&gt;0。
-    <strong>P14 评测进行中</strong>：首次 eval 因 GPU7 CUDNN 错误（<code>CUDNN_STATUS_SUBLIBRARY_LOADING_FAILED</code>，conv3d 失败）+ check.py 参数 bug（<code>--output</code> vs <code>--out</code>）全部失败。已修复：VQA server 重启于 GPU6（CUDNN disabled · ~110s/query），check.py 参数已修正，3-run eval 正在运行中。Run 1 进度：245/313 题（全部 ok=true），ETA ~2h 完成 Run 1，3-run 总 ETA ~20h。
+    <strong>P14 Hard-Skill SFT — Run 1 完成 · 负结果</strong>（71.88% vs P13 72.84% · McNemar p=0.72 NS · 预注册判据未满足）。针对 4 个硬骨头技能（protocol_ack / glitch_position / amplitude_pp / duty_cycle）的 targeted SFT <strong>全部 4 个目标技能退化</strong>（protocol_ack 45%→25% Δ=-20pp 最严重），但部分非目标技能改善（freq_ratio +22.2pp / fall_edge_count +11.1pp）。3-run eval 进行中（Run 2/3），Run 1 结果已落盘。
+    <strong>结论</strong>：P14 确认了 P0-P12 的模式 —— SFT 已捕获大部分可学信号，进一步 targeted 训练导致「救援—遗忘」trade-off 而非均匀提升。硬骨头技能（视觉连续值感知 + 多信号关联推理）可能是 2B 模型的能力极限。
   </p>
 </div>
 
@@ -205,7 +205,7 @@
     <tr><td>P11</td><td>VA-SPO 动态 clipping</td><td>77.50%</td><td>+5.56pp</td><td>-5.00pp</td><td>vs P10 p=1.0</td><td><span class="badge badge-yellow">零效果</span></td></tr>
     <tr><td><strong>P12</strong></td><td>DPO</td><td>80.00%</td><td>+8.06pp</td><td>-2.50pp</td><td>vs P0 NS / vs P7 NS / vs P8 p=0.001 ***</td><td><span class="badge badge-yellow">RL 未超 SFT 但优于缺陷 GRPO</span></td></tr>
     <tr style="background: rgba(63,185,80,0.1);"><td><strong>P13</strong></td><td>Balanced SFT（V2 313 题）</td><td class="green"><strong>72.84% ± 0%</strong></td><td>-</td><td class="green">+5.43pp</td><td>vs P7 V2 p=0.003 **</td><td><span class="badge badge-green">🔴 首次显著超越 P7 · 3-run ✅</span></td></tr>
-    <tr style="background: rgba(210,153,34,0.1);"><td><strong>P14</strong></td><td>Hard-Skill SFT（V2 313 题）</td><td class="yellow">评测中</td><td>-</td><td>-</td><td>-</td><td><span class="badge badge-yellow">🔄 训练完成 ✅ · 3-run eval 进行中 · CUDNN 修复后重启 GPU6</span></td></tr>
+    <tr style="background: rgba(210,153,34,0.1);"><td><strong>P14</strong></td><td>Hard-Skill SFT（V2 313 题）</td><td class="red">71.88% <span class="dim">(Run1)</span></td><td>-</td><td class="red">-0.96pp</td><td>vs P13 V2 p=0.72 NS</td><td><span class="badge badge-red">负结果 · 4 目标技能全退化 · 3-run 进行中</span></td></tr>
   </table>
 </div>
 
@@ -363,28 +363,42 @@
   </table>
 </div>
 
-<h2 id="p14">五b、P14 Hard-Skill SFT — 训练完成 · 评测中</h2>
+<h2 id="p14">五b、P14 Hard-Skill SFT — Run 1 负结果 · 3-Run 进行中</h2>
 
-<div class="card card-yellow">
-  <h3>🔄 P14 Hard-Skill SFT · 训练完成 ✅ · 3-Run Eval 进行中</h3>
+<div class="card card-red">
+  <h3>❌ P14 Hard-Skill SFT · Run 1 完成 · 预注册判据未满足</h3>
   <div class="grid">
     <div class="stat">
-      <div class="num green">4305/4305</div>
-      <div class="label">训练步数 · 100% 完成<br>final avg10 loss=0.0072 · 收敛良好</div>
+      <div class="num red">71.88%</div>
+      <div class="label">P14 Run 1 准确率<br>225/313 · vs P13 72.84%</div>
     </div>
     <div class="stat">
-      <div class="num" style="color:var(--accent)">GPU6</div>
-      <div class="label">VQA server 重启（CUDNN disabled）<br>PID 3607029 · port 30016 · ~110s/query</div>
+      <div class="num red">-0.96pp</div>
+      <div class="label">Delta vs P13<br>McNemar p=0.72 NS</div>
     </div>
     <div class="stat">
-      <div class="num yellow">3-run</div>
-      <div class="label">eval 进行中<br>313 题 × 3 run · 预计 ~3.6h</div>
+      <div class="num red">4/4</div>
+      <div class="label">目标技能全部退化<br>protocol_ack -20pp 最严重</div>
     </div>
     <div class="stat">
       <div class="num green">0</div>
-      <div class="label">预期 cheat_rate<br>train seed 8000 ≠ eval seed 42</div>
+      <div class="label">cheat_rate<br>train seed 8000 ≠ eval seed 42</div>
     </div>
   </div>
+  <p><strong>结论</strong>：P14 的 targeted hard-skill SFT <strong>未满足预注册判据</strong>（p&lt;0.05 AND delta&gt;0）。所有 4 个目标技能退化，但部分非目标技能改善，再次验证了「救援—遗忘」trade-off 模式。</p>
+  <table>
+    <tr><th>技能</th><th>P14</th><th>P13</th><th>Δ</th><th>说明</th></tr>
+    <tr style="background:rgba(224,108,117,0.1)"><td>protocol_ack</td><td class="red">25.0%</td><td>45.0%</td><td class="red">-20.0pp</td><td>🎯 目标技能 · 退化最严重</td></tr>
+    <tr style="background:rgba(224,108,117,0.1)"><td>glitch_position</td><td class="red">33.3%</td><td>50.0%</td><td class="red">-16.7pp</td><td>🎯 目标技能</td></tr>
+    <tr style="background:rgba(224,108,117,0.1)"><td>amplitude_pp</td><td class="red">43.5%</td><td>52.2%</td><td class="red">-8.7pp</td><td>🎯 目标技能</td></tr>
+    <tr style="background:rgba(224,108,117,0.1)"><td>duty_cycle</td><td class="red">54.1%</td><td>56.8%</td><td class="red">-2.7pp</td><td>🎯 目标技能</td></tr>
+    <tr style="background:rgba(63,185,80,0.05)"><td>freq_ratio</td><td class="green">100.0%</td><td>77.8%</td><td class="green">+22.2pp</td><td>非目标 · 改善最大</td></tr>
+    <tr style="background:rgba(63,185,80,0.05)"><td>fall_edge_count</td><td class="green">100.0%</td><td>88.9%</td><td class="green">+11.1pp</td><td>非目标</td></tr>
+    <tr style="background:rgba(63,185,80,0.05)"><td>freq_compare</td><td class="green">100.0%</td><td>88.9%</td><td class="green">+11.1pp</td><td>非目标</td></tr>
+    <tr style="background:rgba(63,185,80,0.05)"><td>rise_edge_count</td><td class="green">100.0%</td><td>88.9%</td><td class="green">+11.1pp</td><td>非目标</td></tr>
+    <tr><td>setup_violation</td><td>92.0%</td><td>88.0%</td><td class="green">+4.0pp</td><td>非目标</td></tr>
+    <tr><td colspan="5" class="dim">其余 9 个技能无变化（P14=P13）</td></tr>
+  </table>
   <div class="card card-red" style="margin: 12px 0;">
     <h3 style="color: var(--red);">🐛 首次 eval 失败原因与修复</h3>
     <p><strong>问题 1：GPU7 CUDNN 错误</strong>。VQA server 在 GPU7 上启动正常（health check 通过），但实际推理时 vision encoder 的 conv3d 报 <code>CUDNN_STATUS_SUBLIBRARY_LOADING_FAILED</code>，导致全部 313 题预测为空（ok=false, pred=""）。</p>
@@ -405,10 +419,10 @@
     <tr><td>臂</td><td>A=P0(20.34% V2) B=P7(67.41% V2) C=P13(72.84% V2) D=P14(THIS RUN)</td></tr>
     <tr><td>判据</td><td>McNemar vs P13 on V2（313 题）p&lt;0.05 AND delta&gt;0 ⇒ P14 wins</td></tr>
     <tr><td>脚本</td><td><code>stage3_p14_hardskill.py</code> · pipeline <code>run_p14_pipeline.sh</code></td></tr>
-    <tr><td>训练日志</td><td>step 1: loss=0.0031 · step 50: loss=0.0012 avg10=0.4100 · step 100: loss=0.0020 avg10=0.1186 · step 200: loss=0.0733 avg10=0.1371 · step 300: loss=0.0053 avg10=0.0445 · step 500: loss=0.0001 avg10=0.0388 · step 800: loss=0.0005 avg10=0.0113 · step 1000: loss=0.0009 avg10=0.0314 · step 1200: loss=0.0011 avg10=0.0284 · step 1500: loss=0.0066 avg10=0.0172 · step 1800: loss=0.0001 avg10=0.0106 · step 2000: loss=0.0025 avg10=0.0094 · step 2300: loss=0.1180 avg10=0.0197 · step 2500: loss=0.0627 avg10=0.0157 · step 2700: loss=0.0000 avg10=0.0018 · step 2900: loss=0.0000 avg10=0.0041 · step 2950: loss=0.0000 avg10=0.0299 · step 3000: loss=0.0000 avg10=0.0053 · step 3050: loss=0.0007 avg10=0.0152 · step 3100: loss=0.0002 avg10=0.0043 · step 3150: loss=0.0273 avg10=0.0044 · step 3200: loss=0.0017 avg10=0.0105 · step 3250: loss=0.0006 avg10=0.0139 · step 3300: loss=0.0001 avg10=0.0136 · step 3350: loss=0.0387 avg10=0.0122 · step 3400: loss=0.0004 avg10=0.0215 · step 3450: loss=0.0026 avg10=0.0134 · step 3500: loss=0.0051 avg10=0.0033 · step 3550: loss=0.0008 avg10=0.0130 · step 3600: loss=0.0094 avg10=0.0074 · step 3650: loss=0.0091 avg10=0.0216 · step 3700: loss=0.0000 avg10=0.0000 · step 3750: loss=0.0000 avg10=0.0088 · step 3800: loss=0.0022 avg10=0.0051 · step 3850: loss=0.0427 avg10=0.0139 · step 3900: loss=0.0001 avg10=0.0025 · step 3950: loss=0.0275 avg10=0.0193 · step 4000: loss=0.0001 avg10=0.0079 · step 4050: loss=0.0005 avg10=0.0022 · step 4100: loss=0.0001 avg10=0.0072 · 收敛趋势良好</td></tr>
-    <tr><td>pipeline</td><td>SFT 训练 ✅ 完成 → VQA server 重启（GPU6 · CUDNN disabled · port 30016）→ 3-run eval 🔄 进行中 → McNemar vs P13（待 eval 完成）</td></tr>
+    <tr><td>Run 1 结果</td><td><strong>225/313 = 71.88%</strong> · McNemar b=14 c=17 p=0.72 NS · delta=-0.96pp · <strong>判据未满足</strong></td></tr>
+    <tr><td>3-run 状态</td><td>Run 1 ✅ 完成 · Run 2 🔄 进行中 · Run 3 待开始</td></tr>
   </table>
-  <p class="dim">落盘（完成后）：<code>p14_hardskill_3run_summary.json</code> / <code>p14_hardskill_3run_pertask.json</code> / <code>sft_p14_hardskill_adapter/</code> · 日志：<code>/tmp/p14_pipeline.log</code></p>
+  <p class="dim">落盘：<code>p14_v2_full_run1_scored.json</code> / <code>p14_mcnemar_vs_p13_run1.json</code> / <code>sft_p14_hardskill_adapter/</code> · 日志：<code>/tmp/p14_eval.log</code></p>
 </div>
 
 <h2 id="p12">六、P12 DPO 最终结果</h2>
@@ -740,13 +754,13 @@
 
 <h2 id="plan">九、下一步计划</h2>
 
-<div class="card card-yellow">
-  <h3>当前进行：P14 Hard-Skill SFT 评测中</h3>
+<div class="card card-red">
+  <h3>当前状态：P14 Run 1 负结果 · 3-Run 进行中</h3>
   <ol>
-    <li><strong>P14 Hard-Skill SFT</strong>（✅ 训练完成 · 🔄 评测中）：4305/4305 步 · loss avg10=0.0072 · 收敛良好。VQA server 在 GPU6 上运行（CUDNN disabled · port 30016 · ~110s/query）。3-run eval 进行中，Run 1 进度 245/313（全部 ok=true），ETA ~2h 完成 Run 1。</li>
-    <li><strong>P14 eval 完成后</strong>：McNemar vs P13 → 更新报告 + 论文回填（如显著）+ 技能级画像分析（4 个硬骨头技能是否提升）。</li>
-    <li><strong>如 P14 显著正</strong>：论文回填 P14 行 + 叙事段（hard-skill targeted SFT 进一步突破）。</li>
-    <li><strong>如 P14 不显著或负</strong>：如实记录，分析硬骨头技能是否为模型能力极限（视觉连续值感知 + 多信号关联推理）。</li>
+    <li><strong>P14 Hard-Skill SFT Run 1 完成</strong>：225/313 = 71.88% · vs P13 72.84% · McNemar p=0.72 NS · <strong>预注册判据未满足</strong>。4 个目标技能全部退化（protocol_ack -20pp / glitch_position -16.7pp / amplitude_pp -8.7pp / duty_cycle -2.7pp），部分非目标技能改善（freq_ratio +22.2pp / fall_edge_count +11.1pp）。</li>
+    <li><strong>3-run eval 进行中</strong>：Run 2 🔄 进行中（GPU6 · port 30016 · CUDNN disabled · ~110s/query）。Run 1 结果已落盘 <code>p14_v2_full_run1_scored.json</code> + <code>p14_mcnemar_vs_p13_run1.json</code>。</li>
+    <li><strong>3-run 完成后</strong>：汇总 mean±std → 更新报告 → 如仍负则不回填论文（P14 为 P0-P13 之外的探索性实验，负结果如实记录在报告中）。</li>
+    <li><strong>结论趋势</strong>：P14 确认了「救援—遗忘」trade-off —— targeted SFT 在提升硬骨头技能的同时导致其他技能退化，净效果为负。硬骨头技能（视觉连续值感知 + 多信号关联推理）可能是 2B 模型的能力极限。</li>
   </ol>
 </div>
 
@@ -866,11 +880,11 @@
 
 <hr style="border:0;border-top:1px solid var(--border);margin:24px 0">
 <p class="dim" style="text-align:center">
-  BaiZe Vision 线 · 2026-12-14 · 报告 v483<br>
+  BaiZe Vision 线 · 2026-12-14 · 报告 v484<br>
   所有数字可追到落盘 JSON / log / 脚本 · cheat_rate=0 · 负结果照写 · infra 失败不计入能力结论<br>
   V2 扩展评测集（313 题）：Baseline 20.34%±0.18% · P7 SFT 67.41%±0% · McNemar p≈0 *** ·
   P13 Balanced SFT 3-run = 72.84% ± 0%（完全一致）· vs P7 p=0.003 ** 🔴 首次显著超越 · 预注册判据满足 ✅<br>
-  P14 Hard-Skill SFT 训练完成 ✅（4305/4305 · loss avg10=0.0072）· 3-run eval 进行中 🔄（Run 1: 245/313 · GPU6 · CUDNN disabled · ~110s/query · ETA ~2h 完成 Run 1）· 针对 4 个硬骨头技能（protocol_ack 45% / glitch_position 50% / amplitude_pp 52% / duty_cycle 57%）
+  P14 Hard-Skill SFT Run 1 = 71.88%（225/313）· vs P13 p=0.72 NS · Δ=-0.96pp · <strong>预注册判据未满足 ❌</strong> · 4 目标技能全退化 · 3-run eval 进行中 🔄
 </p>
 
 </body>

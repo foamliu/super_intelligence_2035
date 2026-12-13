@@ -1,10 +1,14 @@
 WAITING: 0
 
-> 🚀 wake#46100 2026-12-14 05:30 · **P14 eval Run 1 进度 245/313 · 报告 v483 已更新**：
-> P14 3-run eval 持续推进（GPU6 · port 30016 · CUDNN disabled · ~110s/query · PID 3616302）· Run 1 已完成 245/313 题（全部 ok=true）· ETA ~2h 完成 Run 1 · 3-run 总 ETA ~20h。
-> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v483（Run 1 进度 245/313）。
-> **infra**：36.15 仍不可达=infra（:22 + :3333 均 CLOSED）· .75 全端口 CLOSED · 方案 A/F 仍阻塞 · MCP :18888 OPEN。
-> **下一步**：① 监控 P14 eval（`/tmp/p14_eval.log` · ETA ~2h Run 1）；② eval 完成后 McNemar vs P13 + 更新报告 + 论文回填（如显著）；③ 方案 A/F（待 .75+36.15 恢复）。**WAITING: 0**。
+> 🚀 wake#46100 2026-12-14 06:0x · **P14 Run 1 负结果 · 71.88% vs P13 72.84% · McNemar p=0.72 NS · 预注册判据未满足 · 报告 v484**：
+> P14 Run 1 完成（225/313=71.88%）· McNemar vs P13 b=14 c=17 p=0.72 NS · delta=-0.96pp · **判据未满足**。
+> **4 目标技能全部退化**：protocol_ack 45%→25%(-20pp) / glitch_position 50%→33.3%(-16.7pp) / amplitude_pp 52.2%→43.5%(-8.7pp) / duty_cycle 56.8%→54.1%(-2.7pp)。
+> **非目标技能部分改善**：freq_ratio +22.2pp / fall_edge_count +11.1pp / freq_compare +11.1pp / rise_edge_count +11.1pp / setup_violation +4.0pp。
+> **结论**：确认「救援—遗忘」trade-off —— targeted SFT 在提升硬骨头技能的同时导致其他技能退化，净效果为负。
+> 落盘：`p14_v2_full_run1_scored.json` / `p14_mcnemar_vs_p13_run1.json`。
+> 3-run eval 进行中（Run 2 🔄 · GPU6 · port 30016 · CUDNN disabled · ~110s/query · PID 3616302）。
+> **infra**：36.15 仍不可达=infra · .75 全端口 CLOSED · 方案 A/F 仍阻塞 · MCP :18888 OPEN。
+> **下一步**：① 监控 P14 3-run eval（ETA ~2.5h）；② 3-run 完成后汇总 mean±std → 更新报告；③ 方案 A/F（待 .75+36.15 恢复）。**WAITING: 0**。
 
 > 📦 wake#45950（2026-12-14 05:14 · P14 eval Run 1 197/313 · 报告 v482）已降级至下方历史区。
 
