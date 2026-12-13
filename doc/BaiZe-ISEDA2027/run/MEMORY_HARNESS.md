@@ -1,6 +1,7 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
+<!-- ✅ 2026-12-13 09:05 wake1844：例行巡检(无新令；方案A 早已落地无需重做)。eval 健康推进——arm0(zhulong none low) 容器判题 8 workers 并行中，docker ps 8 个 sweb.eval.django__* 容器活跃(已推进到 django-13297，较 wake1843 django-10097 明显前进)，run_evaluation(2850776, max_workers=8, timeout=1800, etime ~23min) 跑 500 题。predict 进程全退(3000/3000 收口)。429 无新增：proxy 960/1009/522/800/918/161 未变(全历史值)。CPU/内存：eval 侧 run_evaluation rss=296MB/cpu3.8% 健康，docker 低占用无失控；高 CPU/RSS 全 pretrain(3355903 torchrun worker 树)非本线。git behind/ahead=0/0。ERROR=0。下一步：eval 3-5h 异步，等 arm0→1→2→3→4→5 依次判题完 → gen_report_6way_doubao_pro_500 + archive。WAITING:1（eval running）。 -->
 <!-- ✅ 2026-12-13 08:48 wake1843：例行巡检(无新令)。eval 健康推进中——arm0(zhulong none low) 容器判题 8 workers 并行，docker ps 见 8 个 sweb.eval.django__* 容器活跃(django-10097 已 2min，其余刚起)，run_evaluation(2850776, max_workers=8, timeout=1800) 正在跑 500 题。predict 进程全退(3000/3000 已收口)。429 无新增：proxy 960/1009/522/800/918/161 未变(mtime 全 12-11/12-12 历史值)。CPU/内存：eval 侧 docker 低占用无失控；高 CPU/RSS 全 pretrain 非本线。git behind/ahead=0/0。ERROR=0。下一步：eval 3-5h 异步，等 arm0→1→2→3→4→5 依次判题完 → gen_report_6way_doubao_pro_500 + archive。WAITING:1（eval running）。 -->
 <!-- 🔴 2026-12-13 08:45 wake1842：里程碑——6 臂 predict 全部收口(3000/3000) + 启动 eval 被 preflight 拦下(arm2/3 astropy-12907 缺 policy audit) + 已定位并重跑。
      done arm0/1/2/3/4/5 = 500/500/500/500/500/500（arm1 最后 3 题 django 已收口，进程 3820843 已退出）。predict 进程已全退(predict×0)。
@@ -88,7 +89,7 @@ WAITING: 1
 ```
 PHASE:        Phase 8 · 10臂→6臂 重启评测（run_tag=1211_doubao6x500 · 2026-12-11 用户令）
        已完成:       停 10×500 · 新增 6x500 脚本 · run_tag 加日期前缀 · canary 复验 PASS · 放 6×500 全量 · 12-10/12-11 已交付令归档 · 扩并发(方案A)arm1=20/arm0=14/arm5=3shard · arm5 收口 500/500 · arm4 补题完成 · arm0 收口 500/500 · arm1 收口 500/500（6 臂 3000/3000 全收口）
-         当前动作:    wake1842 08:45: 6 臂 predict 全收口(3000/3000)。启动 eval → preflight ABORT(arm2/3 各缺 astropy-12907 policy audit) → 已定位并重跑补 audit(rerun ~70s 收口, preflight 复跑 ALL PASS) → ✅ eval_doubao_6x500.sh 已重启(PID=2850661, 08:42 起 arm0 eval 500 题 workers=8, docker 判题)。eval 3-5h 异步进行中。
+          当前动作:    wake1844 09:05: eval arm0 容器判题推进中(8 workers, django 已到 13297)。predict 3000/3000 全收口。429 无新增。无新令。
          下一步:      等 eval 6 臂全部收口(eval_ablate_{0..4,5}_1211_doubao6x500_*.json) → gen_report_6way_doubao_pro_500.py + archive_traces_by_runtag.py 打包 trace。报告须标「分段并发」(arm0/1/5 后半段 14/20/3shard vs 前半段 8/8/1shard) + 逐 ID 复核 + 单列 429/quota-blocked 题 + timeout-budget 列(RUN369)。
              阻塞:         无
         ERROR_COUNT:  0
