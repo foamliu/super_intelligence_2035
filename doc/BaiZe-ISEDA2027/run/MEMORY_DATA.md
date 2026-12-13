@@ -4,7 +4,7 @@ WAITING: 1
 
 > 🔴 **用户令 2026-12-09 · 放行 S3 数据下载 → /nas_inference**（本轮最高优先）：
 > **🔴 S3 分词已暂停（R3340, Dec9 17:55）· avg10=8.0s ≥8.0s 阈值 → 按用户令暂停 → 等待 S2 训练完成后恢复**：
-> - **Dec14 03:15 复验**：S2 训练健康（.12 torchrun PID 2003902 + 4×pretrain_launcher PID 2011677-680 Dec07启·iter~479532/700k·step≈7.8s·ETA~2027-01-02·478k ckpt✅·next=480k). S3 tokenized产物 intact(93+24+20+48=185 idx confirmed✅ + UFW-L3 154 idx symlink). S3_RESUME_PLAN.md在盘✅. 0 S3分词进程(.12 clean). D1 8src+D2 6src all .done confirmed✅. blend_d1/d2_template.tsv在盘✅. ops inbox无data新令(RUN_ID 366=posttrain). /nas_inference 45T/18T used(40%)·/nas_user 113T/91T used(81%)·/nas_train 207T/185T used(89%). **用户令"等S2训练完成后再恢复"→ 继续暂停**。状态无变化。
+> - **Dec14 04:10 复验**：S2 训练健康（.12 4×pretrain_launcher PID 2011679-682 Dec07启·ckpt=478k·iter~479.5k/700k·step≈7.9s·loss=1.447·0 NaN·ETA~2027-01-02·next=480k). S3 tokenized产物 intact(93+24+20+48=185 idx confirmed✅ + UFW-L3 154 idx). S3_RESUME_PLAN.md在盘✅. 0 S3分词进程(.12+.29 clean). D1 8src+D2 6src all .done confirmed✅. blend_d1/d2_template.tsv在盘✅. ops inbox无data新令(RUN_ID 366=posttrain sandbox probe). /nas_inference 28T free(40%)·/nas_user 22T free(81%)·/nas_train 23T free(89%). **用户令"等S2训练完成后再恢复"→ 继续暂停**。状态无变化。
 > - **暂停原因**：两轮限流（8w→4w, 4w→2w）后 avg10 仍 ≥8.0s（8.001s→8.029s）。用户令明确：「如限流后 step 仍 ≥8.0s：暂停 S3 分词（kill 进程，保留已有产物），等 S2 训练完成后再恢复」。S3 不急（ETA ~2027-01-02 + S3 需求在 1 月中旬后）。**当前无 S3 负载时 step 在 7.7-8.3s 间波动，用户令明确"等 S2 训练完成后再恢复"**。
 > - **已 kill 全部 4 源分词进程**（.12 + .29），已分词产物保留不动。0 实际分词进程。
 > - **FineWeb-Edu**: 93/590 json DONE (72.89B tok) + 93 .bin + 93 .idx. 输出 `/nas_inference/app.e0031982/s3_tokenized/fineweb_edu/`
@@ -70,8 +70,8 @@ WAITING: 1
 ```
 PHASE:        S3 分词已暂停（按用户令，等 S2 训练完成后恢复）
 已完成:       S3 调研报告 · D1+D2全部完成 · S3部分分词(4源~473.3B/1.5T=31.5%) · UFW-L3(264B) · partial清理 · S3_RESUME_PLAN.md
-当前动作:     Dec14 03:15 复验：S2训练健康(.12 torchrun PID 2003902+4×pretrain_launcher 2011677-680·iter~479532/700k·step≈7.8s·ETA~2027-01-02·478k ckpt✅). S3 tokenized产物 intact(185+154 idx confirmed). 0 S3分词进程. D1 8/8+D2 6/6 .done confirmed✅. blend TSV在盘✅. ops inbox无data新令(RUN_ID 366=posttrain). /nas_inference 28T free·/nas_user 22T free·/nas_train 23T free. 用户令"等S2训练完成后再恢复"→继续暂停. 状态无变化。
-下一步:       等S2训练完成(~2027-01-02, iter ~479.5k/700k, 剩余~220468 step×7.8s≈19.9天)后恢复S3分词，从低并发(2w/source)开始，逐步加并发并监控 step time。
+当前动作:     Dec14 04:10 复验：S2训练健康(.12 4×pretrain_launcher PID 2011679-682·ckpt=478k·iter~479.5k/700k·step≈7.9s·loss=1.447·ETA~2027-01-02). S3 tokenized产物 intact(185+154 idx confirmed). 0 S3分词进程. D1 8/8+D2 6/6 .done confirmed✅. blend TSV在盘✅. ops inbox无data新令. /nas_inference 28T free·/nas_user 22T free·/nas_train 23T free. 用户令"等S2训练完成后再恢复"→继续暂停. 状态无变化。
+下一步:       等S2训练完成(~2027-01-02, iter ~479.5k/700k, 剩余~220432 step×7.9s≈20.2天)后恢复S3分词，从低并发(2w/source)开始，逐步加并发并监控 step time。
 阻塞:         无（用户令"等S2训练完成后再恢复S3分词"=真外部阻塞，ETA~2027-01-02）
 ERROR_COUNT:  0
 ```
