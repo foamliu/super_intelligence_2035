@@ -70,7 +70,7 @@ WAITING: 1
 ```
 PHASE:        S3 分词已暂停（按用户令，等 S2 训练完成后恢复）
 已完成:       S3 调研报告 · D1+D2全部完成 · S3部分分词(4源~473.3B/1.5T=31.5%) · UFW-L3(264B) · partial清理 · S3_RESUME_PLAN.md
-当前动作:     本轮复验(Dec13 13:10)：S2训练健康(.12 8GPU 83-100% ~75GB/卡. torchrun PID 2003902 alive since Dec07. ckpt latest=iter_0472000=472k(saved Dec13 10:25). iter~473k/700k·step~7.9s. 剩余~227k step×7.9s≈20.8天→ETA~2027-01-03). S3产物 intact(93+24+20+48=185 idx + 154 UFW-L3 symlink=339 total). 0 S3分词进程(.12+.29 confirmed). 磁盘:/nas_inference 40%(28T free),/nas_user 81%(22T free),/nas_train 89%(23T free). 用户令"等S2训练完成后再恢复"→继续暂停. 状态无变化。
+当前动作:     本轮复验(Dec13 13:10)：S2训练健康(.12 8GPU 95-100% ~75GB/卡. torchrun PID 2003902 alive since Dec07(etimes=546751s). ckpt latest=iter_0472000=472k(saved Dec13 10:25). iter~473k/700k·step~7.9s. 剩余~227k step×7.9s≈20.8天→ETA~2027-01-03). S3产物 intact(93+24+20+48=185 idx/bin + 154 UFW-L3 symlink=339 total). 0 S3分词进程(.12 confirmed). 磁盘:/nas_inference 40%(28T free),/nas_user 81%(22T free). 用户令"等S2训练完成后再恢复"→继续暂停. 状态无变化。
 下一步:       等S2训练完成(~2027-01-03, 剩余~227k step×7.9s≈20.8天)后恢复S3分词，从低并发(2w/source)开始，按S3_RESUME_PLAN.md ramp-up计划逐步加并发并监控step time
 阻塞:         无（等S2训练完成，真外部阻塞）
 ERROR_COUNT:  0
