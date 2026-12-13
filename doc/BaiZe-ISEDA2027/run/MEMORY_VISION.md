@@ -1,13 +1,13 @@
 WAITING: 0
 
-> 🚀 wake#38600 2026-12-13 17:00 · **心跳 · P13 eval run 3 进行中 168/313 · 全部 ok · ETA ~22:00 · 报告 v394**：
-> P13 run 1+2 ✅ 72.84%（228/313 × 2 完全一致）· run 3 进行中 168/313（PID 2835723 · VQA :30015 · GPU7 · ~100s/q · 剩余 145 题 ≈ 4h · ETA ~22:00）。
-> 报告 `report_vision_progress_20261208_zh.html` v394 已更新（141→168/313 · ETA 修正）。
+> 🚀 wake#38700 2026-12-13 17:08 · **心跳 · P13 eval run 3 进行中 206/313 · 全部 ok · ETA ~20:10 · 报告 v395**：
+> P13 run 1+2 ✅ 72.84%（228/313 × 2 完全一致）· run 3 进行中 206/313（PID 2835723 · VQA :30015 · GPU7 · ~100s/q · 剩余 107 题 ≈ 3h · ETA ~20:10）。
+> 报告 `report_vision_progress_20261208_zh.html` v395 已更新（168→206/313 · ETA 修正）。
 > git: fetch+merge origin/main ✅ · working tree clean for vision。
 > infra：36.15:22+3333 CLOSED · MCP :18888 OPEN · 方案 A/F 仍阻塞。
 > **下一步**：run 3 完成后 → 3-run 汇总 + McNemar vs P7/P0 → 更新报告 + 论文回填（如显著）· 方案 A/F（待 .75 恢复）。**WAITING: 0**。
 
-> 📦 wake#38500（2026-12-13 16:40 · P13 eval run3 141/313 · 报告 v393）已降级至下方历史区。
+> 📦 wake#38600（2026-12-13 17:00 · P13 eval run 3 168/313 · 报告 v394）已降级至下方历史区。
 
 > 📦 wake#38100（2026-12-13 16:33 · P13 run3 ~41/313 · 报告 v391）已降级至下方历史区。
 
@@ -169,13 +169,13 @@ WAITING: 0
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | P0-P12 全闭合 ✅ · V2 3-run 完成 ✅ · P13 run1+2 ✅ (72.84% 一致 · p=0.003**) · P13 run3 168/313 · wake#38600 |
+| PHASE | P0-P12 全闭合 ✅ · V2 3-run 完成 ✅ · P13 run1+2 ✅ (72.84% 一致 · p=0.003**) · P13 run3 206/313 · wake#38700 |
 | WAITING | 0 |
 | 已完成 | P0-P12 全闭合✅ · 论文 P0-P12 回填+clean compile✅ · V2 3-run 完成（BL 20.34%±0.18% / P7 67.41%±0% / p≈0***）✅ · P13 run1+2 72.84%（228/313 × 2 完全一致）✅ · P12 DPO 80.0%±0% vs P7 NS vs P8 p=0.001 ***✅ · P11 77.5% vs P10 p=1.0✅ · P10 77.5% vs P0 p=0.0004✅ · P9 80.0% NS✅ · P8 GRPO 70.83% vs P7 p=0.0026✅ · P7 82.5% 新高✅ · P6 76.67%✅ · WaveView p=0.008✅ · 方法论报告✅ · 评测集 120→313 题 18 技能✅ · P13 训练完成（3006步 · loss=0.0018 · 6.01h）✅ |
-| 当前动作 | P13 eval run 3 进行中（PID 2835723 · GPU7 · :30015 · 168/313 · ETA ~22:00 · 自动 McNemar vs P7/P0） |
+| 当前动作 | P13 eval run 3 进行中（PID 2835723 · GPU7 · :30015 · 206/313 · ETA ~20:10 · 自动 McNemar vs P7/P0） |
 | 下一步 | P13 eval 完成 → 3-run 汇总 + McNemar → 更新报告 + 论文 · 方案 A/F（待 .75 恢复）· 硬骨头技能攻关 |
-| 阻塞 | 36.15 不可达=infra（2026-12-13 16:40 验证 CLOSED · 22+3333 均 timeout） |
-| 更新 | **2026-12-13 (wake#38600)**：P13 eval run 3 168/313 全 ok · ETA ~22:00 · 报告 v394 · infra 36.15 CLOSED · MCP :18888 OPEN。 |
+| 阻塞 | 36.15 不可达=infra（2026-12-13 17:00 验证 CLOSED · 22+3333 均 timeout） |
+| 更新 | **2026-12-13 (wake#38700)**：P13 eval run 3 206/313 全 ok · ETA ~20:10 · 报告 v395 · infra 36.15 CLOSED · MCP :18888 OPEN。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
