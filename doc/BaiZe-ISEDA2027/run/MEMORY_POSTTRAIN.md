@@ -5,7 +5,16 @@
 
 WAITING: 0
 
-> 🟡 **wake1667（2026-12-13 17:50 · sandbox .75 partially recovered but code exec still 504 · no actionable work · exit）**：
+> 🟡 **wake1668（2026-12-13 18:10 · sandbox .75 WORSE — 100% packet loss from 36.15 · no actionable work · exit）**：
+> - Sandbox .75: **WORSE than wake1667**. From 36.15: ping .75 = **100% packet loss** (wake1667 had 0% loss via tunnel). SSH .75:22 = timeout. curl .75:8652/ from 36.15 = no response. Tunnel proxy GET / on :8653/8664/8665/8669 from .17 returns `{"status":"ok"}` (proxy alive) but POST /v1/run_code = empty/timeout. **.75 completely unreachable.**
+> - Survey2: ALL 9 codegen COMPLETE, ALL 9 summaries infra_fail=True. Reeval script `baize_posttrain_survey2_reeval.sh` ready — will auto-abort if sandbox still broken (checks all 4 ports).
+> - Infra UP: tunnel PID 2832926 alive / RAG :9003 healthy (4049 api_desc + 5035 skill_desc) / MCP :18888 listening.
+> - GPU: GPU0-3=root SGLang(Qwen3.8-27B) / GPU4=FREE / GPU5=FREE / GPU6=FREE / GPU7=vision(5.3GB).
+> - Pretrain: iter≈475k/700k, step~8s, ETA≈2027-01-03.
+> - Git: 3 UU conflicts in other lines' files (MEMORY_DATA.md, MEMORY_DESIGNFLOW_A.md, daily_A_2026-12-13.md) — NOT posttrain files, left untouched. Posttrain commit via temp-index.
+> - **No actionable work**: .75 completely down >96h, survey2 reeval blocked, main SFT/RL blocked pretrain ckpt. **Exit.**
+
+> 📦 **wake1667（2026-12-13 17:50 · sandbox .75 partially recovered but code exec still 504 · no actionable work · exit）**：
 > - Sandbox .75: **ICMP recovered** (ping 0% loss, 0.19ms) vs wake1666's 100% loss. Proxy GET / returns 200 on all 4 tunnel ports (8653/8664/8665/8669). **BUT POST /v1/run_code still returns 504** (sandbox timeout after 60s) on all ports — service alive (aiohttp/3.14.3) but execution path deadlocked. Direct .75:8652/8668 access from .17 = 000 (blocked). SSH .75:22 = timeout. 36.15:8667 alt sandbox = empty/no response.
 > - Survey2: ALL 9 models codegen COMPLETE. 8/9 have .py files (granite=0 capability fail). ALL 9 summaries = infra_fail=True (reeval blocked by sandbox 504).
 > - Infra UP: tunnel PID 2832926 alive / RAG :9003 healthy / MCP :18888 listening (but run_code proxies to .75 → same 504).
@@ -102,10 +111,10 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake1667。**🟡 sandbox .75 ICMP recovered but code exec still 504 · GPU4-6 FREE**。**完整 survey1 结果**：GLM-5.2(cloud)=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(capability) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain step≈475k/700k ETA≈2027-01-03。
+- PHASE: posttrain-wake1668。**🟡 sandbox .75 100% packet loss from 36.15 · completely down · GPU4-6 FREE**。**完整 survey1 结果**：GLM-5.2(cloud)=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(capability) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain step≈475k/700k ETA≈2027-01-03。
   - 已完成: P0-P3预备✅;R1-R211✅;A0 5-run✅;A1 5-run✅;**survey1 17模型全部闭合✅**;GLM-5.2 4-run✅(73.42%);**HTML 报告 17 模型最终版✅**;**survey2 #1-9 ALL codegen COMPLETE✅** (8 JSONLs 158-each + granite 0 .py capability fail); all 4 model downloads complete; 12-09 order 7 models ALL DONE (survey1).
-  - **阻塞**: sandbox .75 ICMP recovered (ping 0% loss) but code exec still 504 (POST /v1/run_code timeout after 60s on all 4 tunnel ports). SSH .75:22 still timeout. Service alive (aiohttp GET 200) but execution path deadlocked. **Infra failure (铁律2)**, not capability. >96h since 12-12 16:20.
-  - 下一步: **1) Recheck .75 POST /v1/run_code — if 200 → `bash baize_posttrain_survey2_reeval.sh`; 2) If still 504 → no actionable work, exit; 3) 主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-03**。
+  - **阻塞**: sandbox .75 **completely down** (100% packet loss from 36.15, SSH timeout, all ports unreachable). Tunnel proxy alive (GET returns status:ok) but POST /v1/run_code = timeout. **Infra failure (铁律2)**, not capability. >96h since 12-12 16:20, worsening.
+  - 下一步: **1) Recheck .75 — if POST /v1/run_code returns 200 → `bash baize_posttrain_survey2_reeval.sh`; 2) If still down → no actionable work, exit; 3) 主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-03**。
   - GPU 現状: GPU0-3=root SGLang(Qwen3.8-27B TP4 ~44GB/卡) / GPU4=FREE / GPU5=FREE / GPU6=FREE / GPU7=vision(5.3GB)。
 - 阻塞: R0=诚实负结果(proxy reward 无方向信号);R2 5-run mean≈0.475% decisively负;RL 基座=MiniCPM5-2B/SFT step105。verl 0.4.0 GRPO 结论性 BLOCKED(自写单进程 GRPO loop 替代)。**正式 SFT/RL 阻塞于 pretrain ckpt ETA≈2027-01-03**。
 - 未完成指令: **wake1440 用户令**（survey 复测+infra 清零+补充5模型）**全部闭合✅**。A=GLM-5.2 rerun4✅73.42%; B=17模型 trace 审查+infra 清零（3个0%模型=parser不兼容/服务器崩溃，无法清零，如实标注infra）; C=补充5模型全部完成（Qwen3.5-2B✅3.80%/MiniCPM5-2B✅39.87%/MiniCPM5-1B✅72.15%/MiniCPM5-15B-A2.5B SKIP(MoE)/Ministral-3-8B✅39.24%）+Llama-3.2-3B✅0%(infra)+Phi-4-mini✅0%(infra)+Granite✅0%(infra)。**1209 用户令 7 模型全部完成**。
