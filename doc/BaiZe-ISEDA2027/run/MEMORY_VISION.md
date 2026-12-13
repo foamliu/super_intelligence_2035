@@ -1,13 +1,13 @@
 WAITING: 0
 
-> 🚀 wake#46600 2026-12-14 06:43 · **心跳 · P14 Run 1&2 完成（71.88%）· Run 3 进行中 · 报告 v487 更新**：
-> P14 Run 2 完成：225/313=71.88% · 与 Run 1 完全一致（VQA server 确定性 · 0 预测差异）。Run 3 进行中（GPU6 · port 30016 · ~100s/query · ETA ~07:45）。
-> P14 最终判据：McNemar vs P13 p=0.72 NS · 4 目标技能全退化 · **预注册判据未满足** · 负结果。
-> 报告 `reports/report_vision_progress_20261208_zh.html` 更新：执行摘要/P14 节/时间线/计划节均同步 Run 1&2 完成 + Run 3 进行中状态。
-> **infra**：36.15 仍不可达=infra（06:43 验证 :22 CLOSED · :3333 timeout）· .75 全端口 CLOSED · 方案 A/F 仍阻塞 · MCP :18888 OPEN。
+> 🚀 wake#47000 2026-12-14 06:53 · **心跳 · P14 Run 3 at 56/313 · 报告 v488 更新**：
+> P14 Run 3 进行中（56/313 · GPU6 · port 30016 · CUDNN disabled · ~95s/query · ETA ~13:30）。
+> P14 Run 1&2 已完成：225/313=71.88% · 完全一致 · McNemar vs P13 p=0.72 NS · **预注册判据未满足** · 负结果。
+> 报告 `reports/report_vision_progress_20261208_zh.html` v488 已更新：Run 3 进度 + infra 验证时间戳。
+> **infra**：36.15 仍不可达=infra（06:53 验证 :22 CLOSED · :3333 CLOSED）· .75 全端口 CLOSED · 方案 A/F 仍阻塞 · MCP :18888 OPEN。
 > **下一步**：① 等 P14 Run 3 完成 → 汇总 3-run mean±std → 更新报告；② P0-P14 实验链闭合 · SFT 是最有效方法；③ 方案 A/F（待 .75+36.15 恢复）。**WAITING: 0**。
 
-> 📦 wake#46300（2026-12-14 06:40 · P14 Run 2 at 247/313 · 报告 v486）已降级至下方历史区。
+> 📦 wake#46600（2026-12-14 06:43 · P14 Run 1&2 完成 71.88% · 报告 v487）已降级至下方历史区。
 
 > 📦 wake#41700（2026-12-13 23:1x · P14 step 1850 · 报告 v436）已降级至下方历史区。
 
@@ -198,13 +198,13 @@ WAITING: 0
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | P0-P13 全闭合 ✅ · 论文 P0-P13 全回填+clean compile✅ · P14 训练完成✅ · P14 3-run eval 进行中 🔄 (GPU6 · CUDNN disabled · ~90s/query · Run 2 at 247/313) · wake#46300 |
+| PHASE | P0-P13 全闭合 ✅ · 论文 P0-P13 全回填+clean compile✅ · P14 训练完成✅ · P14 3-run eval 进行中 🔄 (GPU6 · CUDNN disabled · Run 3 at 56/313 · ~95s/query) · wake#47000 |
 | WAITING | 0 |
-| 已完成 | P0-P13 全闭合✅ · 论文 P0-P13 全回填+clean compile✅ · V2 3-run 完成（BL 20.34%±0.18% / P7 67.41%±0% / p≈0***）✅ · P13 3-run 72.84%±0% vs P7 p=0.003** 预注册判据满足✅ · P13 论文回填 ✅✅ · P14 训练完成（4305步 · loss avg10=0.0072）✅ · P14 Run 1 eval ✅（71.88% · p=0.72 NS · 负结果） · CUDNN bug 修复 + check.py 参数修复 ✅ · 报告 v486 已推送 ✅ |
-| 当前动作 | P14 3-run eval 进行中 · GPU6 · port 30016 · CUDNN disabled · ~90s/query · Run 2: 247/313 · ETA ~1.7h Run 2 · Run 3 ~7.8h |
+| 已完成 | P0-P13 全闭合✅ · 论文 P0-P13 全回填+clean compile✅ · V2 3-run 完成（BL 20.34%±0.18% / P7 67.41%±0% / p≈0***）✅ · P13 3-run 72.84%±0% vs P7 p=0.003** 预注册判据满足✅ · P13 论文回填 ✅✅ · P14 训练完成（4305步 · loss avg10=0.0072）✅ · P14 Run 1&2 eval ✅（71.88% · p=0.72 NS · 负结果） · CUDNN bug 修复 + check.py 参数修复 ✅ · 报告 v488 已推送 ✅ |
+| 当前动作 | P14 Run 3 eval 进行中 · GPU6 · port 30016 · CUDNN disabled · ~95s/query · 56/313 · ETA ~13:30 |
 | 下一步 | P14 eval 完成后 McNemar vs P13 → 更新报告+论文 · 方案 A/F（待 .75+36.15 恢复）· 评测集扩至 300+ |
 | 阻塞 | 36.15 不可达=infra · .75 全端口 CLOSED=infra · GPU7 CUDNN 已绕过（用 GPU6） |
-| 更新 | **2026-12-14 (wake#46300)**：P14 eval Run 2 247/313 · 报告 v486 已推送 · infra 不变。 |
+| 更新 | **2026-12-14 (wake#47000)**：P14 Run 3 at 56/313 · 报告 v488 已推送 · infra 不变。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
