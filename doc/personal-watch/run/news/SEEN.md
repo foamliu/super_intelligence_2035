@@ -5085,3 +5085,14 @@
 | 2026-12-13 | GitHub 公布 5 月安全事件：恶意 VS Code 扩展 Nx Console 窃取凭据，约 4300 内部代码仓库遭窃 | IT之家 `1/041/049` | news（第 448 轮 · §2） | https://www.ithome.com/1/041/049.htm |
 | 2026-12-13 | 金山办公 WPS Comate：把 AI 办公智能体推进企业 To B 场景（12-09 峰会 CEO 章庆元谈落地） | 雷峰网 | analysis（第 448 轮 · §5 · 行业分析稿） | https://www.leiphone.com/category/industrynews/J5rGIiYgmY53kRig.html |
 | 2026-12-13 | ATEC2026 线下决赛香港开幕：真实山地环线当考场，20 支赛队 131 位选手拼真机 | 雷峰网 | news（第 448 轮 · §6） | https://www.leiphone.com/category/ai/l0vMO6alf72c1GZu.html |
+| 2026-12-13 | OpenAI 详解 Codex「持续模式」：GPT-6.3 Astra 可自主执行多步骤任务 | IT之家 `1/041/080` | news（第 449 轮 · §1） | https://www.ithome.com/1/041/080.htm |
+| 2026-12-13 | OpenAI 称用内部模型解决多个数学难题，含广义黎曼猜想新证明（未 verified，Lean 已验证） | IT之家 `1/041/063` | news（第 449 轮 · §1 · 待学术复核） | https://www.ithome.com/1/041/063.htm |
+| 2026-12-13 | Anthropic 限制 AI 密码学研究，200 余名专家公开反对（Claude 禁答密码学数学问题） | IT之家 `1/041/077` | news（第 449 轮 · §2） | https://www.ithome.com/1/041/077.htm |
+| 2026-12-13 | Tracebit 研究：AI 智能体被游戏诱饵带偏，部分完全忘记攻击目标 | IT之家 `1/041/070` | news（第 449 轮 · §2） | https://www.ithome.com/1/041/070.htm |
+| 2026-12-13 | 英国 AISI 发布首批《前沿 AI 模型安全开发技术指南》征求意见 | IT之家 `1/041/085` | news（第 449 轮 · §3） | https://www.ithome.com/1/041/085.htm |
+| 2026-12-13 | OpenAI、Anthropic 前安全团队成员呼吁立法约束前沿 AI 研发（加入 Encode） | IT之家 `1/041/079` | news（第 449 轮 · §3） | https://www.ithome.com/1/041/079.htm |
+| 2026-12-13 | 报告称 AI 导致入门级岗位流失，美国经济每年或损失 110 亿美元（Implan） | IT之家 `1/041/091` | news（第 449 轮 · §4） | https://www.ithome.com/1/041/091.htm |
+| 2026-12-13 | 美国得州三分之二拟建数据中心暂无客户，「幽灵」AI 项目或推高居民电价（ERCOT） | IT之家 `1/041/068` | news（第 449 轮 · §4） | https://www.ithome.com/1/041/068.htm |
+| 2026-12-13 | 华为徐直军：AI 关键供应产能准备与国产化替代（2026 全球核心供应伙伴大会致辞） | IT之家 `1/041/086` | news（第 449 轮 · §5） | https://www.ithome.com/1/041/086.htm |
+| 2026-12-13 | 极星汽车与 Meta 合作，Muse AI 智能体安排购车试驾（瑞典/挪威/丹麦/英国） | IT之家 `1/041/082` | news（第 449 轮 · §5） | https://www.ithome.com/1/041/082.htm |
+| 2026-12-13 | 吴恩达：警惕以 AI 安全之名打压开源竞争（斯坦福演讲综述） | IT之家 `1/041/065` | opinion（第 449 轮 · 附录） | https://www.ithome.com/1/041/065.htm |
