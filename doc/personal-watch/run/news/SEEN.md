@@ -5123,3 +5123,4 @@
 | 2026-12-13 | 脑机接口启源计划在复旦大学启动，构建全链条人才培养生态 | 中新网 | news（第 453 轮 · §6） | https://www.chinanews.com.cn/jk/2026/12-13/10747888.shtml |
 | 2026-12-13 | 仙工智能叶杨笙：具身智能不等 ChatGPT 时刻（演讲/观点） | IT之家 | opinion（第 453 轮 · 附录） | https://www.ithome.com/1/041/190.htm |
 | 2026-12-13 | 国盾量子发布国产量子计算操作系统 ez-Q OS（非 AI） | IT之家 | tool（第 453 轮 · 附录） | https://www.ithome.com/1/041/211.htm |
+| 2026-12-13 | 金山办公 CEO 章庆元：AI 写 PPT / 文档对企业价值并不大（企业家表态） | IT之家 | news（第 454 轮 · §5） | https://www.ithome.com/1/041/225.htm |
