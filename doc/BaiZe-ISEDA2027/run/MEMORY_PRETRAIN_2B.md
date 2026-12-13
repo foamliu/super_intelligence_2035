@@ -1,8 +1,8 @@
-WAITING: 0 — **🟢 训练健康(iter=471930/700k·16GPU全活·0NaN·loss=1.515·lr=1e-3·470k ckpt✅·470k L1 ✅Avg=61.50%·470k L2 RUNNING(gsm8k=4.0%·math=7.0%·humaneval=21.0%·mbpp 36/100 RUNNING·后续bbh/mmlu)·next ckpt=472000(ETA~10min)·ETA~2027-01-03**
+WAITING: 0 — **🟢 训练健康(iter=472133/700k·16GPU全活·0NaN·loss avg20=1.507·step~7.9s·lr=1e-3·470k ckpt✅·470k L1 ✅Avg=61.50%·470k L2 RUNNING(gsm8k=4.0%·math=7.0%·humaneval=21.0%·mbpp ✅3.0%·bbh 3/100 RUNNING·后续mmlu)·next eval=480k(非472k·472k%10000≠0)·ETA~2027-01-03**
 
 > MiniCPM5-2B 参照 L1 Avg=66.12% / L2 Avg=58.50%（llama.cpp, limit=100）
 
-> 📋 **心跳（10:16·12-13）· ✅ 训练健康·iter=471930/700k(loss=1.515·grad-norm=0.103·lr=1e-3·0NaN·16GPU全活·.12 8×100%/75GB)·**470k ckpt✅**·**470k L1 ✅Avg=61.50%**·**470k L2**: gsm8k ✅4.0%·math ✅7.0%·humaneval ✅21.0%·mbpp 36/100 RUNNING(~25s/prob·ETA~27min)·后续bbh/mmlu·L1 autoqueue(PID3110126 alive·sleeping等472k)·L2 autoqueue(PID2611414 alive·mbpp PID290949)·next ckpt=472000(ETA~10:25·~70步×8s)·ETA~2027-01-03·**下轮**:监控mbpp完成→bbh/mmlu→刷新报告→472k ckpt落盘→L1 eval
+> 📋 **心跳（10:43·12-13）· ✅ 训练健康·iter=472133/700k(loss avg20=1.507·step~7.9s·lr=1e-3·0NaN·16GPU全活·.12 8×95-100%/75GB)·**470k ckpt✅**·**470k L1 ✅Avg=61.50%**·**470k L2**: gsm8k ✅4.0%·math ✅7.0%·humaneval ✅21.0%·mbpp ✅3.0%(完成10:40)·bbh 3/100 RUNNING(ETA~11:15)·后续mmlu·L1 autoqueue(PID3110126 alive·等480k)·L2 autoqueue(PID2611414 alive·bbh PID3332368)·**next eval=480k**(472k非10k倍数→autoqueue跳过)·ETA~2027-01-03·**下轮**:监控bbh完成→mmlu→刷新报告→等480k ckpt落盘→L1+L2 eval
 
 > 📦 03:03~08:18 12-13 心跳已归档（~30轮监控心跳 iter 468655→470900·step~7.8-8.0s·0NaN·ckpt 468000→470000·460k L1+L2 ✅COMPLETE·470k L1 eval 完成 Avg=61.50%·eval未拖训练）
 
@@ -62,10 +62,10 @@ WAITING: 0 — **🟢 训练健康(iter=471930/700k·16GPU全活·0NaN·loss=1.5
 - **@440k ✅ COMPLETE**: Avg=20.17% · gsm8k=1.0%·math=3.0%·humaneval=29.0%·mbpp=2.0%·bbh=67.0%·mmlu=19.0%
 - **@450k ✅ COMPLETE**: Avg=16.67% · gsm8k=2.0%·math=5.0%·humaneval=24.0%·mbpp=0.0%·bbh=41.0%·mmlu=28.0%
 - **@460k ✅ COMPLETE**: Avg=21.0% · gsm8k=7.0%·math=4.0%·humaneval=26.0%·mbpp=2.0%·bbh=60.0%·mmlu=27.0%
-- **@470k RUNNING**: gsm8k ✅4.0% · math ✅7.0% · humaneval ✅21.0% · mbpp 30/100(3.3%) RUNNING · 后续 bbh/mmlu
+- **@470k RUNNING**: gsm8k ✅4.0% · math ✅7.0% · humaneval ✅21.0% · mbpp ✅3.0% · bbh RUNNING(3/100) · 后续 mmlu
 
 **MiniCPM5-2B 参照线**（12-11令·llama.cpp·limit=100）：L1 Avg=66.12% / L2 Avg=58.50% · 交付: pretrain/minicpm5_2b_l1_l2_reference.json · 报告已含参照线虚线
 
 **当前数据口径**: TSV=`configs/blend_s2_preblend.tsv`(9src) · cursor=`cursor_offsets_350k_120shard.json` · 9src/120shard/web40/code40/math20
 
-**下一步**: 监控470k L2 eval完成(mbpp 30/100→bbh→mmlu)→刷新报告→472k ckpt落盘→L1 eval · 当前10:10
+**下一步**: 监控470k L2 bbh完成→mmlu→刷新报告→等480k ckpt落盘→L1+L2 eval · 当前10:43
