@@ -633,16 +633,8 @@
     },
     "2": {
       "dir": "predictions_ablate_2_1213_deepseek6x500",
-      "moved": 47,
+      "moved": 46,
       "files": [
-        {
-          "instance_id": "astropy__astropy-12907",
-          "file": "zhulong-policy__astropy__astropy-12907.json",
-          "wall_s": 367.0,
-          "output_tokens": 0,
-          "mtime": "2026-12-13 16:09:59",
-          "patch_len": 1502
-        },
         {
           "instance_id": "astropy__astropy-12907",
           "file": "predictions_zhulong-policy.json",
@@ -1405,16 +1397,8 @@
     },
     "4": {
       "dir": "predictions_ablate_4_1213_deepseek6x500",
-      "moved": 35,
+      "moved": 34,
       "files": [
-        {
-          "instance_id": "astropy__astropy-12907",
-          "file": "cline-patched__astropy__astropy-12907.json",
-          "wall_s": 364.6,
-          "output_tokens": 0,
-          "mtime": "2026-12-13 16:09:56",
-          "patch_len": 1418
-        },
         {
           "instance_id": "astropy__astropy-12907",
           "file": "predictions_cline-patched.json",
@@ -1728,5 +1712,12 @@
       ]
     }
   },
-  "total_moved": 211
+  "total_moved": 209,
+  "restored_false_positives": {
+    "note": "2 canary patches (usage absent but model_patch non-empty) restored to predictions dirs on 2026-12-13 20:0x (wake1910); they are real patches, not quota artifacts.",
+    "files": [
+      "predictions_ablate_2_1213_deepseek6x500/zhulong-policy__astropy__astropy-12907.json",
+      "predictions_ablate_4_1213_deepseek6x500/cline-patched__astropy__astropy-12907.json"
+    ]
+  }
 }
