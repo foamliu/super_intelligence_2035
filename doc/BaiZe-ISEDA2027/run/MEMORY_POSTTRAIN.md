@@ -5,7 +5,11 @@
 
 WAITING: 0
 
-> 🟡 **wake1664（2026-12-13 17:15 · sandbox .75 WORSE — all ports now closed · no actionable work · exit）**：
+> 🟡 **wake1665（2026-12-13 17:27 · sandbox .75 still deadlocked · no actionable work · exit）**：
+> - Sandbox .75: tunnel ports 8664/8665/8653/8669 OPEN locally (SSH tunnel PID 2832926 alive), GET returns 200 `{"status":"ok","sandbox_host":"10.129.32.75"}`, but **POST /v1/run_code still hangs** (25s timeout tested). Direct IP 10.129.32.75:8664 CLOSED/unreachable. 36.15:8667 also times out now.
+> - Same conclusion as wake1664: **No actionable work**. Survey2 reeval blocked, main SFT/RL blocked pretrain ckpt ETA≈2027-01-03. **Exit.**
+
+> 📦 **wake1664（2026-12-13 17:15 · sandbox .75 WORSE — all ports now closed · no actionable work · exit）**：
 > - Sandbox .75: **ALL ports closed** (8650-8670 scanned from 36.15, all closed). Previously GET / returned 200 OK but POST /v1/run_code hung (deadlocked); now .75 is completely unreachable. Port 22 SSH still timeout. **Infra failure (铁律2), >72h since 12-12 16:20, worsening**.
 > - 36.15 alt sandboxes: port 8667 (app.e0023936 eda_aether_sandbox) responds to POST /v1/run_code but returns FileNotFoundError (broken subprocess exec) — not usable. Port 8655 = web UI. Port 8690 = session_backend (needs session, proxies to .75).
 > - Infra UP: tunnel PID 2832926 alive / RAG :9003 healthy (4049 api_desc + 5035 skill_desc) / MCP :18888 listening.
@@ -92,7 +96,7 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake1664。**🟡 sandbox .75 ALL ports closed (worse than deadlocked) · GPU4-6 FREE**。**完整 survey1 结果**：GLM-5.2(cloud)=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(capability) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain step≈474k/700k ETA≈2027-01-03。
+- PHASE: posttrain-wake1665。**🟡 sandbox .75 still deadlocked (GET 200, POST hangs) · GPU4-6 FREE**。**完整 survey1 结果**：GLM-5.2(cloud)=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(capability) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain step≈474k/700k ETA≈2027-01-03。
   - 已完成: P0-P3预备✅;R1-R211✅;A0 5-run✅;A1 5-run✅;**survey1 17模型全部闭合✅**;GLM-5.2 4-run✅(73.42%);**HTML 报告 17 模型最终版✅**;**survey2 #1-9 ALL codegen COMPLETE✅** (8 JSONLs 158-each + granite 0 .py capability fail); all 4 model downloads complete; 12-09 order 7 models ALL DONE (survey1).
   - **阻塞**: sandbox .75 ALL ports closed (was deadlocked, now completely unreachable; >72h since 12-12 16:20). Cannot SSH (port 22 timeout), service owned by another user, no sudo. 36.15 alt sandbox (port 8667) broken (FileNotFoundError). **Infra failure (铁律2)**, not capability. Reeval script `baize_posttrain_survey2_reeval.sh` auto-aborts on failure.
   - 下一步: **1) Recheck .75 ports — if any open → test POST /v1/run_code → if 200 → `bash baize_posttrain_survey2_reeval.sh`; 2) If still all closed → no actionable work, exit; 3) 主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-03**。
