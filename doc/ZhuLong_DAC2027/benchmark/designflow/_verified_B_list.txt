@@ -51,3 +51,7 @@ WtmWriteArrayScope-001
 AplmmxGen025RootCause-001
 AnalogIddAggregatorProduce-001
 AnalogOptPipeline-001
+BankLogicCellMapAnalyze-001
+DelvtoSkewNetlistProduce-001
+BinCountBusStimGen-001
+AutoDebugTraceOtherSideProduce-001
