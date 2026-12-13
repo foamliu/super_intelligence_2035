@@ -5,17 +5,15 @@
 
 WAITING: 0
 
-> 🟡 **wake1680（2026-12-13 21:07 · sandbox .75 still down >72h · same as wake1679 · no actionable work · exit）**：
-> - Sandbox .75: ARP=no entry, ping=100% loss, SSH:22=timeout, all tunnel ports 8664/8665/8653/8669=HTTP 000. **Machine powered off or network disconnected. Cannot restart remotely.** >72h since 12-12 16:20. **Infra failure (铁律2)**.
-> - Tunnel PIDs 3247842+3249219 still running (duplicate). 36.15 reachable via `ssh -p 3333 localhost` (up 404 days).
-> - RAG :9003 healthy (4049 api_descriptions, 11744 docs). MCP :18888 SSE endpoint UP but `run_code` will fail (sandbox-dependent).
-> - **12-09 order (7 models) ALL DONE ✅**: Qwen3.5-4B=33.54% / Qwen3.5-9B=46.20% / Gemma-4-E2B=4.43% / Gemma-4-E4B=34.18% / Ministral-3-8B=39.24% / Phi-4-mini=0%(infra) / Granite-4.2-8B=0%(infra). GLM-5.2=73.42%.
-> - **12-11 order (survey2, 9 models)**: ALL 9 codegen COMPLETE ✅. Reeval script `baize_posttrain_survey2_reeval.sh` ready but auto-aborts at sandbox check. 8/9 summaries infra_fail=True; granite-4.2-3b=0% capability (0 .py files, 3B too weak).
-> - All 25 models present in `/nas_data/app.e0031982/models/`. GPU4-5 FREE. Pretrain iter~476k/700k, ETA≈2027-01-03.
-> - Git: UU conflict on MEMORY_PRETRAIN_2B.md (pretrain's file, not touching). origin/main=bc008763bb.
-> - **No actionable work**: .75 down (can't restart remotely), survey2 reeval blocked, main SFT/RL blocked pretrain ckpt. **Exit.**
+> 🟡 **wake1681（2026-12-13 21:2x · sandbox .75 partial: ICMP UP from .17 but ALL ports CLOSED · no actionable work · exit）**：
+> - Sandbox .75: **ICMP now responds from .17** (0% loss, 0.3ms) — improvement from wake1680 (was 100% loss). BUT all service ports still CLOSED (8664/8665/8653/8669 direct→.75=closed; via 36.15 tunnel ports=open but requests timeout). SSH:22 to .75=timeout (both direct and via 36.15). **Machine booting but services not started / firewall blocking.** Cannot restart remotely. **Infra failure (铁律2)**. ~77h since 12-12 16:20.
+> - Tunnel PIDs 3247842+3249219 still running (duplicate). 36.15 reachable via `ssh -p 3333 localhost` (up 404 days). From 36.15, .75 ping=100% loss.
+> - RAG :9003 healthy (404). MCP :18888 SSE=200 but run_code fails (sandbox-dependent). GPU4-5 FREE, GPU6=20GB(vision 76%).
+> - **12-09 order (7 models) ALL DONE ✅**. **12-11 order (survey2, 9 models)**: ALL 9 codegen COMPLETE ✅. Reeval script `baize_posttrain_survey2_reeval.sh` ready. **8 models need reeval** (blocked sandbox); granite-4.2-3b=0% capability (valid, 0 .py files, 3B too weak, V1-V5 PASS).
+> - Pretrain iter~476k/700k, ETA≈2027-01-03.
+> - **No actionable work**: .75 services down (can't restart), survey2 reeval blocked, main SFT/RL blocked pretrain ckpt. **Exit.**
 
-> 📦 **wake1664-1679（2026-12-13 17:15-20:57 · sandbox .75 反复 down/partial/全断 · 均已被取代）**→ 要点：.75 从 12-12 16:20 起 ICMP/ports 反复 oscillate (0%→100% loss, open→closed)；POST /v1/run_code consistently hangs/504/empty/HTTP000；survey2 ALL 9 codegen COMPLETE, ALL reeval infra_fail；same conclusion every wake: no actionable work.
+> 📦 **wake1664-1680（2026-12-13 17:15-21:07 · sandbox .75 反复 down/partial/全断 · 均已被取代）**→ 要点：.75 从 12-12 16:20 起持续不可用（ICMP/ports 反复 oscillate）；survey2 ALL 9 codegen COMPLETE, ALL reeval infra_fail；same conclusion every wake: no actionable work. wake1681: .75 ICMP 恢复但端口仍全闭。
 
 > 🔴🔴🔴 **用户令 · 2026-12-11 17:0x（survey 补 9 模型 + 反欺诈验证协议）— 进行中**
 >
