@@ -1,15 +1,12 @@
 WAITING: 0
 
-> 🚀 wake#38900 2026-12-13 17:35 · **P13 3-run eval 全部完成 ✅ · 72.84% ± 0% · McNemar vs P7 p=0.003 ** · 预注册判据满足 ✅ · 报告 v400**：
-> P13 run 3 完成（228/313=72.84%，与 run 1+2 完全一致，zero variance）· 3-run mean±std = 72.84% ± 0% · cheat_rate=0。
-> McNemar（313 共同题）：vs P7 b=23 c=6 **p=0.003 ** Δ=+5.43pp** · vs Baseline b=178 c=14 **p≈0 *** Δ=+52.40pp**。
-> **预注册判据满足**：p<0.05 ✓ AND delta>0 ✓ ⇒ P13 wins ✅。
-> 技能级修复：freq_compare 55.56%→88.89%（+33.3pp）· freq_ratio 55.56%→77.78%（+22.2pp）· amplitude_read 69.57%→82.61%（+13.0pp）· rise/fall_edge_count 77.78%→88.89%（+11.1pp）。
-> 报告 `report_vision_progress_20261208_zh.html` v400 已更新（3-run 最终结果 + McNemar + 预注册判据满足）。
-> GPU7 已释放（VQA server + eval 进程已退出）。stage3_p13_balanced.py 末尾 McNemar JSON 保存因 numpy bool 序列化报错，但 p13_mcnemar_analysis.py 独立运行成功，结果已落盘。
-> git: fetch+merge origin/main ✅ · working tree clean for vision。
-> infra：36.15:22+3333 CLOSED · MCP :18888 OPEN · 方案 A/F 仍阻塞。
-> **下一步**：① P13 论文回填（6_domain_rl.tex P13 行 + 叙事段）；② 方案 A/F（待 .75 恢复）；③ 评测集扩至 300+；④ 硬骨头技能攻关。**WAITING: 0**。
+> 🚀 wake#39000 2026-12-13 18:0x · **P13 论文回填 ✅ · clean compile 0 undefined 0 error · 报告 v410**：
+> `6_domain_rl.tex` 新增：① tab:waveform-vqa-gpu P13 行（V2 313 题 · 72.84%±0% · vs P7 p=0.003 **）+ V2 Baseline/P7 参考行；② 新叙事段「Breaking the SFT ceiling via data-quality correction」（P13 方法 + 答案分布偏差根因 + 预注册判据满足 + 技能级修复 + 核心洞察）；③ Honest status 更新（P0→P13 完整进程 · 天花板部分源于数据质量而非纯能力极限）。
+> 修复 pivot2026 bib 条目缺失（P12 回填时遗漏，arXiv:2510.16333, ICLR 2026）。
+> Clean compile：rm aux/bbl/blg/log → pdflatex×2 + bibtex + pdflatex → round 3: **0 undefined, 0 error** ✅（main.pdf 10 pages 248KB）。
+> 报告 `report_vision_progress_20261208_zh.html` v410 已更新（P13 论文回填状态 → green）。
+> git: 待 commit + push（worktree 隔离）。
+> **下一步**：① 方案 A/F（待 .75 恢复）；② 评测集扩至 300+（当前 313，可进一步扩大）；③ 硬骨头技能攻关（protocol_ack 45% / amplitude_pp 52% / glitch_position 50%）。**WAITING: 0**。
 
 > 📦 wake#38800（2026-12-13 17:15 · P13 eval run 3 进行中 238/313）已降级至下方历史区。
 
@@ -175,13 +172,13 @@ WAITING: 0
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | P0-P12 全闭合 ✅ · V2 3-run 完成 ✅ · P13 3-run ✅ (72.84% ± 0% · p=0.003** · 预注册判据满足) · wake#38900 |
+| PHASE | P0-P13 全闭合 ✅ · 论文 P0-P13 全回填+clean compile✅ · V2 3-run 完成 ✅ · P13 3-run ✅ (72.84% ± 0% · p=0.003** · 预注册判据满足) · wake#39000 |
 | WAITING | 0 |
-| 已完成 | P0-P13 全闭合✅ · 论文 P0-P12 回填+clean compile✅ · V2 3-run 完成（BL 20.34%±0.18% / P7 67.41%±0% / p≈0***）✅ · P13 3-run 72.84%±0% vs P7 p=0.003** 预注册判据满足✅ · P12 DPO 80.0%±0% vs P7 NS vs P8 p=0.001 ***✅ · P11 77.5% vs P10 p=1.0✅ · P10 77.5% vs P0 p=0.0004✅ · P9 80.0% NS✅ · P8 GRPO 70.83% vs P7 p=0.0026✅ · P7 82.5% 新高✅ · P6 76.67%✅ · WaveView p=0.008✅ · 方法论报告✅ · 评测集 120→313 题 18 技能✅ · P13 训练完成（3006步 · loss=0.0018 · 6.01h）✅ |
-| 当前动作 | P13 3-run 完成 · 报告 v400 已更新 · 待论文回填 P13 行 |
-| 下一步 | P13 论文回填（6_domain_rl.tex）· 方案 A/F（待 .75 恢复）· 评测集扩至 300+ · 硬骨头技能攻关 |
+| 已完成 | P0-P13 全闭合✅ · 论文 P0-P13 全回填+clean compile✅ · V2 3-run 完成（BL 20.34%±0.18% / P7 67.41%±0% / p≈0***）✅ · P13 3-run 72.84%±0% vs P7 p=0.003** 预注册判据满足✅ · P13 论文回填 ✅ (tab + 叙事段 + Honest status + pivot2026 bib)✅ · P12 DPO 80.0%±0% vs P7 NS vs P8 p=0.001 ***✅ · P11 77.5% vs P10 p=1.0✅ · P10 77.5% vs P0 p=0.0004✅ · P9 80.0% NS✅ · P8 GRPO 70.83% vs P7 p=0.0026✅ · P7 82.5% 新高✅ · P6 76.67%✅ · WaveView p=0.008✅ · 方法论报告✅ · 评测集 120→313 题 18 技能✅ · P13 训练完成（3006步 · loss=0.0018 · 6.01h）✅ |
+| 当前动作 | P13 论文回填完成 · 报告 v410 · clean compile ✅ |
+| 下一步 | 方案 A/F（待 .75 恢复）· 评测集扩至 300+ · 硬骨头技能攻关 |
 | 阻塞 | 36.15 不可达=infra（2026-12-13 17:00 验证 CLOSED · 22+3333 均 timeout） |
-| 更新 | **2026-12-13 (wake#38900)**：P13 3-run ✅ 72.84%±0% · McNemar vs P7 p=0.003** · 预注册判据满足 · 报告 v400 · infra 36.15 CLOSED。 |
+| 更新 | **2026-12-13 (wake#39000)**：P13 论文回填 ✅ · clean compile 0 undefined 0 error · 报告 v410 · pivot2026 bib 修复。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
