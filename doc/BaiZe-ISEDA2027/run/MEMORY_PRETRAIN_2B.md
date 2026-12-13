@@ -1,8 +1,10 @@
-WAITING: 0 — **🟢 训练健康(iter~478485/700k·16GPU全活(.12 8×100%/.29 8×100%)·0NaN·loss=1.5289·grad-norm=0.083·lr=1e-3·step~7.5s·478k ckpt✅·470k L1 ✅Avg=61.50%·470k L2 ✅Avg=20.50%·MiniCPM5-2B参照✅L1=66.12%/L2=58.50%·next ckpt=480k(~03:50 Dec14)·next eval=480k·ETA~2027-01-02**
+WAITING: 0 — **🟢 训练健康(iter~478516/700k·16GPU全活(.12 8×87-100%/.29 8×95-100%)·0NaN·loss=1.461·grad-norm=0.504(spike)/0.082(prev)·lr=1e-3·step~7.5s·478k ckpt✅·470k L1 ✅Avg=61.50%·470k L2 ✅Avg=20.50%·MiniCPM5-2B参照✅L1=66.12%/L2=58.50%·next ckpt=480k(~03:50 Dec14)·next eval=480k·ETA~2027-01-02**
 
 > MiniCPM5-2B 参照 L1 Avg=66.12% / L2 Avg=58.50%（llama.cpp, limit=100）
 
-> 📋 **心跳（00:37·12-14）· ✅ 训练健康·iter=478485/700k(TB step=478485·loss=1.5289·grad-norm=0.083·lr=1e-3·loss-scale=1.0·0NaN·step~7.5s)**·torchrun(PID2003902 alive since Dec07·.12 rank0 + .29 worker)·16GPU全活(.12 8×96-100%/75GB + .29 8×100%/75GB)·**478k ckpt✅**(saved 23:36 Dec13)·**470k L1 ✅Avg=61.50%**·**470k L2 ✅Avg=20.50%**·L1 autoqueue(PID3110126 alive·sleeping等480k)·L2 autoqueue(PID2611414 alive·sleeping等480k)·报告含MiniCPM5-2B参照线✅·next ckpt=480000(ETA~03:50 Dec14·~1515步×7.5s≈3.2h)·**next eval=480k**(autoqueue自动触发)·ETA~2027-01-02(剩余221515步×7.5s≈19.3天)·**下轮**:监控/等480k ckpt落盘→L1+L2 eval自动触发
+> 📋 **心跳（00:42·12-14）· ✅ 训练健康·iter=478516/700k(TB step=478516·loss=1.461·grad-norm=0.504(spike,prev=0.082)·lr=1e-3·loss-scale=1.0·0NaN·step~7.5s)**·torchrun(PID2003902 alive since Dec07·.12 rank0 + .29 worker PID1995247)·16GPU全活(.12 8×87-100%/75GB + .29 8×95-100%/75GB)·**478k ckpt✅**(saved 23:36 Dec13)·**470k L1 ✅Avg=61.50%**·**470k L2 ✅Avg=20.50%**·L1 autoqueue(PID3110126 alive·sleeping等480k)·L2 autoqueue(PID2611414 alive·sleeping等480k)·报告含MiniCPM5-2B参照线✅·next ckpt=480000(ETA~03:50 Dec14·~1484步×7.5s≈3.1h)·**next eval=480k**(autoqueue自动触发)·ETA~2027-01-02(剩余221484步×7.5s≈19.2天)·**下轮**:监控/等480k ckpt落盘→L1+L2 eval自动触发
+
+> 📦 12-13 13:08~00:37 心跳已归档（~40轮监控心跳 iter 473183→478485·step~7.8-8.2s·0NaN·ckpt 472k→478k·470k L1+L2 ✅COMPLETE·两autoqueue存活等480k·报告含MiniCPM5-2B参照线✅）
 
 > 📦 12-13 13:08~23:52 心跳已归档（~40轮监控心跳 iter 473183→478121·step~7.8-8.2s·0NaN·ckpt 472k→478k·470k L1+L2 ✅COMPLETE·两autoqueue存活等480k·报告含MiniCPM5-2B参照线✅·MiniCPM5-2B参照线完成✅）
 
