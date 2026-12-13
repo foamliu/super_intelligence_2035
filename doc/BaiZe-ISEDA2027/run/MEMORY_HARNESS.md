@@ -1,6 +1,13 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
+<!-- 🔴 2026-12-13 16:38 wake1880：用户令·换模型复跑(deepseek-v4-pro-cloud 6×500)启动完成。
+① 保全核验：verify_preserve_1211_doubao6x500.py 输出 VERDICT=PRESERVED（修了脚本 bug：qiming_sessions 计数只查顶层、实为 per-case 子目录 1002 json；改为 os.walk 递归后全通过）。manifest 落 reports/preservation_1211_doubao6x500.json；trace tar 140.2MB sha256 前缀 f3a52662 与 MEMORY 一致。
+② key 就位：providers.json 原只有 doubao(72 位 key, gateway agi-gateway.cxmt.com/cloud/v1)；实测同 key 调 deepseek-v4-pro-cloud 得 HTTP 200（backend deepseek-v4-pro-260813）；已加 providers.json[deepseek] 条目(model=deepseek-v4-pro-cloud 同 key 同网关)，不入库。
+③ canary 6 臂各 1 题全过：arm0/2/3/4/5 分别产出 patch(1478/1503/1660/1419/1833B)，arm1(medium 慢 1577s) 产出 1655B。身份核验全过：arm0-4 modelInfo.id=deepseek-v4-pro-cloud(cline -m deepseek-v4-pro-cloud / prediction model_name_or_path=zhulong|zhulong-policy|cline-deepseek-v4-pro-cloud)，arm5 meta model=deepseek-v4-pro-cloud；无回退 doubao/glm。policy audit：arm2 deny=1/arm3 deny=4 均 plugin.ready=1，arm4 无 audit(0)。
+④ preflight ALL PASS(arm2/3 policy 有 deny、arm4 无 policy)。config hash manifest reports/config_hash_1213_deepseek6x500.json：model=deepseek-v4-pro-cloud run_tag=1213_deepseek6x500 ✓。
+⑤ 全量 6×500 已起跑(16:35)：arm0-4 workers=8、arm5 qiming shard 0/1，6 臂均 resume loaded 1 existing(跳过 canary 题)，pending 499/500 交叠 12 repos。⚠️ 429 观察：canary 期间已有 429(arm1=16/arm3=16/arm5=3 等，gw_proxy retry 自愈)；按 §2.2 不放大并发，用默认 8 workers，如实记录。
+⑥ TODO(下一唤醒)：eval 收口后 gen_report_6way_doubao_pro_500.py 需新增「模型身份核验」节(每臂抽≥3 trace 显示 modelInfo.id=deepseek-v4-pro-cloud)，尚未加。下一步：等 predict 推进，监控 429。 -->
 <!-- ✅ 2026-12-13 15:51 wake1879：例行巡检(无新令)。确认 6×500 主线全闭环无变化——报告 reports/report_harness_6way_doubao_pro_500_1211_doubao6x500_zh.html(15:43)、trace 归档 traces_1211_doubao6x500.tar.gz(140.2MB 15:34) 均在。ps 无 predict/eval 进程(全退)。方案A 早已落地交付(arm1=20/arm0=14/arm5=3shard)无需重做。429 六臂 960/1009/522/800/918/161 全历史值未新增。inbox 最新 RUN 366=posttrain/365=.29 trace(非本线新令)。git behind/ahead=0/0 本线无待提交(脏文件全 submodule+别线)。ERROR=0。下一步：等用户下一令。 -->
 <!-- ✅ 2026-12-13 15:47 wake1878：例行巡检(无新令)。6×500 主线全闭环已确认——报告 reports/report_harness_6way_doubao_pro_500_1211_doubao6x500_zh.html(15:43 重生成，含 §六口径披露 3 节)、trace 归档 /nas_inference/app.e0031982/harness_traces/archive/traces_1211_doubao6x500.tar.gz(140.2MB 15:34) 均在。predict/eval 进程全退(ps 无 run_verified_full/run_qiming_predict/launch_doubao)。429 无新增：proxy 960/1009/522/800/918/161(全历史值)。inbox 无新令(最新 RUN 366=posttrain 非本线，harness 367/368/369 已交付)。git behind/ahead=0/0，本线无待提交(脏文件全 submodule+别线)。ERROR=0。下一步：等用户下一令(6×500 已闭环，无外部阻塞、无在途异步任务，转 WAITING:1 省 token)。 -->
 <!-- ✅ 2026-12-13 15:35 wake1877：里程碑 🎉 6×500 评测全流程收口。arm5(qiming) eval 15:31:14 收口(resolved=234)，eval_doubao_6x500.sh 输出「ALL DONE」(all_eval_ok=1)，随后自动调 gen_report_6way + archive_traces，15:34 全部 rc=0，进程已全退。最终 6 臂 resolved：arm0=290(58.0%)/arm1=314(62.8%)/arm2=305(61.0%)/arm3=317(63.4%)/arm4=326(65.2%)/arm5=234(46.8%)。trace 已打包 /nas_inference/app.e0031982/harness_traces/archive/traces_1211_doubao6x500.tar.gz(133.7MB sha256 f3a52662，case 2998，覆盖 4.0GB)。⚠️ 本轮补做「§六 口径风险披露」(许隐瞒项)并已重跑 gen_report：给报告新增 3 节——①分段并发(方案A：arm0/1/5 后半段 14/20/3shard vs 前半 8/8/1，arm2/3/4 全程 8/8/8；影响吞吐/token·秒，不影响 Pass@1)；②eval 超时单列(timeout-budget：非空 patch 但无 report.json，arm0-3 各 2 题、arm4=3、arm5=6，公共题 scikit-learn-14710/sphinx-7590，按保守口径计 failed 并剥离能力结论)；③429/quota-blocked 单列(arm0=11/arm1=17/arm2=15/arm3=12/arm4=9/arm5=0，均重试后出 patch)。已改 gen_report_6way_doubao_pro_500.py 增 scan_disclosures()。429 无新增：proxy 960/1009/522/800/918/161 未变(全历史值)。inbox 无新令(最新 RUN 366=posttrain)。ERROR=0。下一步：6×500 主线已全部交付(报告+归档+口径披露)，等用户下一令。WAITING:0（eval 已收口，无外部阻塞）。 -->
@@ -65,11 +72,11 @@ WAITING: 1
   中途改会让 6 臂前后不一致（自造口径漂移），代价 > 收益。官方 eval 默认同为 1800s。
   执行动作：报告中把 wall>=1790 的题单列一列（标 timeout-budget），从能力结论中剥离（铁律2 infra≠能力）。下一轮是否改 2400s 由用户令决定。 -->
 ```
-PHASE:        Phase 8 · 10臂→6臂 重启评测（run_tag=1211_doubao6x500 · 2026-12-11 用户令）
-          已完成:       停 10×500 · 新增 6x500 脚本 · run_tag 加日期前缀 · canary 复验 PASS · 放 6×500 全量 · 12-10/12-11 已交付令归档 · 扩并发(方案A)arm1=20/arm0=14/arm5=3shard · 6 臂 predict 3000/3000 全收口 · 6 臂 eval 全部收口(290/314/305/317/326/234) · gen_report 生成报告 · trace 归档(tar.gz 133.7MB) · 补做 §六 口径风险披露(分段并发/eval超时单列/429quota单列)并入报告
-                当前动作:   wake1879 15:51: 例行巡检确认 6×500 主线全闭环无变化，无新令，待用户下一令。
-                下一步:      等用户下一令（6×500 主线已闭环）。
-              阻塞:         无
+PHASE:        Phase 9 · 换模型复跑 SWE-bench Verified 6×500（run_tag=1213_deepseek6x500 · deepseek-v4-pro-cloud · 2026-12-13 用户令）
+          已完成:       1211_doubao6x500 保全核验 PRESERVED(修 verify 脚本 qiming 计数 bug) · providers.json 加 deepseek provider(同 key 同网关) · canary 6 臂各 1 题全过(身份核验全 deepseek-v4-pro-cloud) · policy audit arm2 deny=1/arm3 deny=4/arm4=0 · preflight ALL PASS · config hash manifest(model=deepseek-v4-pro-cloud) · 全量 6×500 起跑(16:35 arm0-4 workers=8 + arm5 qiming)
+                当前动作:   wake1880 16:38: 全量 6×500 predict 运行中(6 臂 resume loaded 1、pending 499/500)。监控 429 与推进。
+                下一步:      等 6 臂 predict 收口 → eval_deepseek_6x500.sh → gen_report(需先加「模型身份核验」节) → trace 归档。
+              阻塞:         无（predict 异步运行中）
          ERROR_COUNT:  0
 ```
 

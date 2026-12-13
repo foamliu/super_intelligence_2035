@@ -61,7 +61,9 @@ def file_info(path, do_sha=True):
 def count_files(d):
     if not os.path.isdir(d):
         return {"path": d, "exists": False, "files": 0}
-    n = len([x for x in os.listdir(d) if x.endswith(".json")])
+    n = 0
+    for root, _dirs, files in os.walk(d):
+        n += len([x for x in files if x.endswith(".json")])
     return {"path": d, "exists": True, "files": n}
 
 
