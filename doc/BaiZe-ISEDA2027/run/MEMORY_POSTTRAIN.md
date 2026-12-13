@@ -5,19 +5,20 @@
 
 WAITING: 0
 
-> 🟡 **wake1611（2026-12-13 08:0x · sandbox .75 ALL PORTS DEAD (HTTP 000) · SSH .75 timeout from 36.15 · tunnel re-established to 36.15 · reeval BLOCKED · GPU4-5 FREE）**：
-> - **Sandbox .75 DOWN**: ALL ports 8664/8665/8653/8669 return HTTP 000 (connection refused/timeout). SSH from 36.15 to 10.129.32.75 port 22 = timeout. Worse than wake1610 (which had 504 with health OK). Infra failure (铁律 2).
-> - **Jump host 36.15 reachable**: `ssh -p 3333 app.e0031982@localhost` works (hostname=hfeg0tedaap02). Old SSH tunnel PID 1649611 killed; new tunnel re-established with `nohup ssh -fN -L 8664:localhost:8652 -L 8665:localhost:8668 -L 8653:localhost:8652 -L 8669:localhost:8668`. But .75 itself unreachable so ports still 000.
+> 🟡 **wake1612（2026-12-13 08:1x · sandbox .75 health=200 but run_code=60s proxy_timeout · SSH .75 still timeout from 36.15 · reeval BLOCKED · GPU4-5 FREE）**：
+> - **Sandbox .75 PARTIAL**: Health endpoints return 200 on ALL ports (8664/8665/8653/8669) — improvement from wake1611 (HTTP 000). BUT `POST /v1/run_code` returns `{"error":"Sandbox timeout after 60s","error_log":"proxy_timeout"}` on all ports. Proxy on 36.15 responds but cannot reach .75 for code execution. Infra failure (铁律 2).
+> - **SSH .75 still DOWN**: `ssh -p 3333 app.e0031982@localhost` → 36.15 OK (hostname=hfeg0tedaap02). From 36.15: `ssh 10.129.32.75` = connection timeout. .75 unreachable at network level.
 > - **RAG :9003 UP ✅** / MCP :18888 UP ✅ (SSE responds) / tunnel :3333 to 36.15 UP ✅
-> - **Survey2 status**: 8 models JSONLs ready (codegen complete), all summaries infra=True. Granite-4.2-3b=0% capability (DONE). Reeval script `baize_posttrain_survey2_reeval.sh` ready — will abort at sandbox check. BLOCKED on .75.
+> - **Duplicate SSH tunnels cleaned**: 4 tunnel PIDs → kept 1 (PID 2832926, started 07:51). Health still 200 after cleanup.
+> - **Survey2 status**: 8 models codegen JSONLs in `~/eda_code_eval/` (all complete incl nemotron 1213_043915). 6 pertask JSONLs created (minicpm5-2b=122/158 success, lfm2.5-8b=85/158, lfm2.5-2.6b=85/158, gemma-4-e2b=25/158, minicpm5-1b=6/158, llama-3.2-3b=0/158). Granite=0% capability (DONE). All summaries infra=True. Reeval script `baize_posttrain_survey2_reeval.sh` ready — BLOCKED on .75.
 > - **Survey1 (17 models) ALL DONE**: GLM-5.2=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > MiniCPM5-1B=0.0%(verify) > Granite=0%(capability) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra).
 > - **GPU**: GPU0-3=root SGLang(Qwen3.8-27B TP4) / GPU4=FREE / GPU5=FREE / GPU6-7=vision
 > - **pretrain**: iter~470k/700k, ETA≈2027-01-04
 > - **loop**: posttrain loop PID 495769 running
-> - **git**: up to date (20d75fa823); working tree has other-line uncommitted changes (MEMORY_DATA/HARNESS/PRETRAIN) — not our files
-> - **Next wake**: 1) Check sandbox .75 `POST /v1/run_code` on ports 8664/8665/8653/8669; 2) If run_code works → `bash baize_posttrain_survey2_reeval.sh`; 3) If still 000/504/timeout → record infra and wait; 4) 主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-04.
+> - **git**: HEAD=6feb27ab79, origin/main=fe4623121e (4 commits behind, other-line only: DATA/PRETRAIN/DESIGNFLOW_B). Cannot merge — other-line uncommitted changes in working tree (MEMORY_PRETRAIN/MEMORY_DESIGNFLOW_B). Aborted rebase leftover cleaned (reset HEAD + checkout 3 unmerged other-line files).
+> - **Next wake**: 1) Check sandbox .75 `POST /v1/run_code` (not just /health); 2) If run_code works → `bash baize_posttrain_survey2_reeval.sh` (8 models); 3) If still proxy_timeout → record infra and wait; 4) 主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-04.
 >
-> 📦 **wake1576-1610（2026-12-12 16:20–12-13 07:3x · sandbox .75 反复 down/partial · survey2 codegen 完成 · 均已取代）**→ 要点：.75 从 12-12 16:20 起反复 down/partial recovery；9 模型 codegen 全完成（nemotron 158/158 最后一个）；reeval 全部 infra_fail；orphan batch 063911 清理；tunnel/36.15 可达但 .75 SSH timeout。
+> 📦 **wake1576-1611（2026-12-12 16:20–12-13 08:0x · sandbox .75 反复 down/partial · survey2 codegen 完成 · 均已取代）**→ 要点：.75 从 12-12 16:20 起反复 down/partial recovery；9 模型 codegen 全完成；reeval 全部 infra_fail；orphan batch 063911 清理；tunnel/36.15 可达但 .75 SSH timeout。wake1611 health=000→wake1612 health=200 but run_code still timeout。
 
 > 📦 **wake1489-1502（2026-12-11 16:50-21:08 · heartbeat+survey2启动 · 均已被取代）**→ 要点：infra UP, survey1 闭合, survey2 启动, V1-V4 验证通过, git conflict resolved, all 9 weights confirmed.
 
@@ -93,10 +94,10 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake1610。**🟡 survey2 codegen ALL COMPLETE (8 JSONLs + granite capability fail) · sandbox .75 partial recovery (health OK, run_code 504 TIMEOUT) · reeval BLOCKED · orphan batch 063911 CLEANED · GPU4-5 FREE**。**完整 survey1 结果**：GLM-5.2(cloud)=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(capability) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain step≈469k/700k ETA≈2027-01-04。
-  - 已完成: P0-P3预备✅;R1-R211✅;A0 5-run✅;A1 5-run✅;**survey1 17模型全部闭合✅**;GLM-5.2 4-run✅(73.42%);**HTML 报告 17 模型最终版✅**;**survey2 #1-9 ALL codegen COMPLETE✅** (8 JSONLs ready + granite 0 .py capability fail); 12-09 order 7 models ALL DONE (survey1).
-  - **阻塞**: sandbox .75 code execution broken (health endpoints OK but `POST /v1/run_code` = HTTP 504 timeout on ALL ports; SSH to .75 from 36.15 still times out). Need sysadmin to restore /proj on .75. Reeval script ready (`baize_posttrain_survey2_reeval.sh`, 8 JSONLs hardcoded). When sandbox code execution recovers → `bash baize_posttrain_survey2_reeval.sh`.
-  - 下一步: **1) Check sandbox .75 `POST /v1/run_code` (not just TCP); 2) If works → `bash baize_posttrain_survey2_reeval.sh` (8 models); 3) If still 504 → record infra and wait; 4) 主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-04**。
+- PHASE: posttrain-wake1612。**🟡 survey2 codegen ALL COMPLETE (8 JSONLs + granite capability fail) · sandbox .75 health=200 but run_code=60s proxy_timeout · reeval BLOCKED · GPU4-5 FREE**。**完整 survey1 结果**：GLM-5.2(cloud)=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(capability) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain step≈470k/700k ETA≈2027-01-04。
+  - 已完成: P0-P3预备✅;R1-R211✅;A0 5-run✅;A1 5-run✅;**survey1 17模型全部闭合✅**;GLM-5.2 4-run✅(73.42%);**HTML 报告 17 模型最终版✅**;**survey2 #1-9 ALL codegen COMPLETE✅** (8 JSONLs in ~/eda_code_eval/ + granite 0 .py capability fail); 12-09 order 7 models ALL DONE (survey1).
+  - **阻塞**: sandbox .75 code execution broken (health=200 on ALL ports but `POST /v1/run_code` = 60s proxy_timeout; SSH to .75 from 36.15 still times out). Need sysadmin to restore .75 network. Reeval script ready (`baize_posttrain_survey2_reeval.sh`, 8 JSONLs hardcoded). When sandbox code execution recovers → `bash baize_posttrain_survey2_reeval.sh`.
+  - 下一步: **1) Check sandbox .75 `POST /v1/run_code` (not just /health); 2) If works → `bash baize_posttrain_survey2_reeval.sh` (8 models); 3) If still proxy_timeout → record infra and wait; 4) 主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-04**。
   - GPU 现状: GPU0-3=root SGLang(Qwen3.8-27B TP4 ~44GB/卡) / GPU4=FREE / GPU5=FREE / GPU6-7=vision。
 - 阻塞: R0=诚实负结果(proxy reward 无方向信号);R2 5-run mean≈0.475% decisively负;RL 基座=MiniCPM5-2B/SFT step105。verl 0.4.0 GRPO 结论性 BLOCKED(自写单进程 GRPO loop 替代)。**正式 SFT/RL 阻塞于 pretrain ckpt ETA≈2027-01-03**。
 - 未完成指令: **wake1440 用户令**（survey 复测+infra 清零+补充5模型）**全部闭合✅**。A=GLM-5.2 rerun4✅73.42%; B=17模型 trace 审查+infra 清零（3个0%模型=parser不兼容/服务器崩溃，无法清零，如实标注infra）; C=补充5模型全部完成（Qwen3.5-2B✅3.80%/MiniCPM5-2B✅39.87%/MiniCPM5-1B✅72.15%/MiniCPM5-15B-A2.5B SKIP(MoE)/Ministral-3-8B✅39.24%）+Llama-3.2-3B✅0%(infra)+Phi-4-mini✅0%(infra)+Granite✅0%(infra)。**1209 用户令 7 模型全部完成**。
