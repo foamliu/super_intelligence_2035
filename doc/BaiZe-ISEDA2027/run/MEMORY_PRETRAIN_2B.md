@@ -1,10 +1,10 @@
-WAITING: 0 — **🟢 训练健康(iter=480009/700k·16GPU全活·0NaN·0skip·loss avg20=1.4948·grad-norm avg20=0.1854·480k ckpt✅·L1 autoqueue 480k eval RUNNING·L2 autoqueue 等待480k·470k L1 ✅Avg=61.50%·470k L2 ✅Avg=20.50%·MiniCPM5-2B参照✅L1=66.12%/L2=58.50%·next ckpt=482k(ETA~04:27)·ETA~2027-01-03**
+WAITING: 0 — **🟢 训练健康(iter=480050/700k·16GPU全活·0NaN·0skip·loss avg20=1.5000·grad-norm avg20=0.0849·480k ckpt✅·L1 autoqueue 480k eval RUNNING(eval[5/6])·L2 autoqueue 480k eval RUNNING(gsm8k 1/100)·470k L1 ✅Avg=61.50%·470k L2 ✅Avg=20.50%·MiniCPM5-2B参照✅L1=66.12%/L2=58.50%·next ckpt=482k(ETA~08:26)·ETA~2027-01-03**
 
 > MiniCPM5-2B 参照 L1 Avg=66.12% / L2 Avg=58.50%（llama.cpp, limit=100）
 
-> 📋 **心跳（04:01·12-14）· ✅ 训练健康·iter=480009/700k(loss avg20=1.4948·grad-norm avg20=0.1854·max20=1.32·0NaN·0skip)**·.12 8×91-100%/75GB + .29 8×90-100%/75GB·pretrain_launcher(PID2183974 alive)·**480k ckpt✅**(04:00落盘)·L1 autoqueue(PID3110126 alive·**480k eval RUNNING**·GGUF✅04:01:49·eval[5/6])·L2 autoqueue(PID2611414 alive·sleeping~04:03→检测480k)·报告含MiniCPM5-2B参照线✅·所有用户令已完成·ETA~2027-01-03(剩余~219991步×8.0s≈20.4天)·**下轮**:监控L1+L2 480k eval完成+482k ckpt落盘
+> 📋 **心跳（04:07·12-14）· ✅ 训练健康·iter=480050/700k(loss avg20=1.5000·grad-norm avg20=0.0849·max20=0.0923·0NaN·76043步0NaN)**·.12 8×76-100%/75GB + .29 8×94-100%/75GB·pretrain_launcher(PID2183974 alive)·**480k ckpt✅**(04:00落盘)·L1 autoqueue(PID3110126 alive·**480k eval RUNNING**·GGUF✅04:01:49·eval[5/6])·L2 autoqueue(PID2611414 alive·**480k eval RUNNING**·gsm8k 1/100 started 04:03)·报告含MiniCPM5-2B参照线✅(03:55刷新)·所有用户令已完成·ETA~2027-01-03(剩余~219950步×8.0s≈20.4天)·**下轮**:监控L1+L2 480k eval完成+482k ckpt落盘(ETA~08:26)
 
-> 📦 12-13 13:08~03:57 12-14 心跳已归档（~50轮监控心跳 iter 473183→479983·step~7.5-8.6s·0NaN·ckpt 472k→478k·470k L1+L2 ✅COMPLETE·两autoqueue存活等480k·报告含MiniCPM5-2B参照线✅）
+> 📦 12-13 13:08~04:01 12-14 心跳已归档（~50轮监控心跳 iter 473183→480009·step~7.5-8.6s·0NaN·ckpt 472k→480k·470k L1+L2 ✅COMPLETE·两autoqueue存活·480k eval启动·报告含MiniCPM5-2B参照线✅）
 
 > 📦 03:03~08:18 12-13 心跳已归档（~30轮监控心跳 iter 468655→470900·step~7.8-8.0s·0NaN·ckpt 468000→470000·460k L1+L2 ✅COMPLETE·470k L1 eval 完成 Avg=61.50%·eval未拖训练）
 
