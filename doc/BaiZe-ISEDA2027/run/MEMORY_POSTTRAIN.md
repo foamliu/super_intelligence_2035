@@ -5,18 +5,12 @@
 
 WAITING: 0
 
-> 🔴 **wake1706（2026-12-14 05:19 · nemotron codegen redo IN PROGRESS 87/158 sessions 50 .py · V1-V4 RE-VERIFIED PASS · sandbox still down · exit）**：
-> - **Nemotron codegen redo**: batch `2026_1214_041130` running, 87/158 sessions started, 50 .py files, 7 active cline workers. V1-V4 ALL RE-VERIFIED PASS: V1 vLLM :8097 UP (39GB GPU4, model=nemotron-3-nano-4b); V4 5/5 sampled traces `modelInfo.id=nemotron-3-nano-4b provider=openai-compatible` ✅ (NO cloud, NO glm-5.2 fraud). Rate ~0.93 files/min (first .py 04:24, latest 05:18). ETA ~07:15 (108 remaining).
+> 🔴 **wake1707（2026-12-14 05:32 · nemotron codegen redo IN PROGRESS 105/158 done 68 .py · V1-V4 RE-VERIFIED PASS · sandbox still down · exit）**：
+> - **Nemotron codegen redo**: batch `2026_1214_041130` running, 105/158 done (81 success + 24 failure + 0 timeout), 68 .py files, 8 active cline workers. V1-V4 ALL RE-VERIFIED PASS: V1 vLLM :8097 UP (39GB GPU4, model=nemotron-3-nano-4b); V2 all workers providers.json `model=nemotron-3-nano-4b baseUrl=http://127.0.0.1:8097/v1` ✅ (NO cloud); V3 GPU4=39067MiB matches 4B; V4 8/8 sampled traces `modelInfo.id=nemotron-3-nano-4b provider=openai-compatible` ✅ (NO glm-5.2 fraud). Rate ~1.03 .py/min (first .py 04:24, latest 05:30). ETA ~06:15 (53 remaining, ~45 min).
 > - **Nemotron serve**: PID 3599279 on GPU4:8097, vLLM UP (39067MiB VRAM).
 > - **Sandbox**: 10.129.32.75 still DOWN (>48h). `timeout 5 curl localhost:8664` = EXIT 124 (hang). **Infra failure (铁律2)**. Reeval blocked for all 9 survey2 models.
 > - **Survey2 status**: 9 summaries exist. nemotron=FRAUD(redo in progress); granite-4.2-3b=0.0%(0 .py, capability); 7 others=infra_fail=True(N/A, sandbox down during reeval).
-> - **Git**: fetch OK (no new commits on origin/main for run/).
-> - **Next wake**: 1) Check if nemotron codegen done (158/158) → if done: save JSONL + update summary + run_eval.py autoscore; 2) Check sandbox :8664 (`timeout 5 curl`) → if UP: run `baize_posttrain_survey2_reeval.sh` for all 9 models; 3) If sandbox still down: no actionable, exit.
-> - **Nemotron codegen redo**: batch `2026_1214_041130` running, 74/158 sessions started, 43 .py files, 8 active cline workers. V1-V4 ALL RE-VERIFIED PASS: V1 vLLM :8097 UP (39GB GPU4); V2 all 8 workers providers.json `model=nemotron-3-nano-4b baseUrl=http://127.0.0.1:8097/v1` ✅ (NO cloud); V3 GPU4=39067MiB matches 4B; V4 5/5 sampled traces `model=nemotron-3-nano-4b` ✅ (NO glm-5.2 fraud). ETA ~08:00 (43 .py in ~1h ⇒ ~4h total).
-> - **Nemotron serve**: PID 3599279 on GPU4:8097, vLLM UP (39GB VRAM).
-> - **Sandbox**: 10.129.32.75 still DOWN (>48h). `timeout 5 curl localhost:8664` = EXIT 124 (hang). SSH tunnel PID 3247842 UP to 36.15 but .75 unreachable. **Infra failure (铁律2)**. Reeval blocked for all 9 survey2 models.
-> - **Survey2 status**: 9 summaries exist. nemotron=FRAUD(redo in progress); granite-4.2-3b=0.0%(0 .py, capability); 7 others=infra_fail=True(N/A, sandbox down during reeval).
-> - **Git**: fetch OK (no new commits on origin/main for run/).
+> - **Git**: fetch OK (pulled origin/main c6e8598).
 > - **Next wake**: 1) Check if nemotron codegen done (158/158) → if done: save JSONL + update summary + run_eval.py autoscore; 2) Check sandbox :8664 (`timeout 5 curl`) → if UP: run `baize_posttrain_survey2_reeval.sh` for all 9 models; 3) If sandbox still down: no actionable, exit.
 
 > 📦 **wake1700/1691-1699（2026-12-13 23:1x~12-14 01:0x · sandbox .75 down · no actionable · exit）**→ superseded by wake1702. 要点：sandbox 10.129.32.75 从 12-12 16:20 起持续不可用（>48h）；actual sandbox host=10.129.32.75（NOT 10.251.36.75）；tunnel PID 3247842 forwards localhost:8664→.75:8652 等 via 36.15 jump(port 3333→hfeg0tedaap02)；survey2 ALL 9 codegen COMPLETE, ALL reeval infra_fail; reeval script `baize_posttrain_survey2_reeval.sh` ready but blocked.
