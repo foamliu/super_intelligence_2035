@@ -12496,3 +12496,120 @@
 | X 账号 | 未找到 X（`@ddc` 为他人〔Diederik Decraene〕，非本人；不猜） |
 | 状态 | **已发信（#338 · 2026-12-13）** |
 | 备注 | 价值点：**端到端论证 / 互联网架构 / 系统设计原则** → serves **harness / data / zhulong**。 |
+
+### 918. James C. Corbett（待跟踪 · 只建档）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | James C. Corbett（`语言=英文(判据=英语姓名族属 + 美国 Google)`） |
+| 机构 | **Google**（Spanner 一作；论文时为 Google Systems Infrastructure） |
+| 代表论文 | Spanner（**#828**，TOCS 31(3):1–22，2013 / OSDI 2012） |
+| 邮箱 | 未找到 A 级明文邮箱（Google 员工无公开个人邮箱；不猜） |
+| 主页 | 未核到本人独立主页 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**全球分布式数据库 / TrueTime 外部一致性** → serves **data / harness / zhulong**。 |
+
+### 919. Jeffrey Dean（待跟踪 · X 已核）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jeffrey Dean（`语言=英文(判据=英语姓名族属 + 美国 Google)`） |
+| 机构 | **Google**（Spanner 作者之一；MapReduce/BigTable 等系统工作著名） |
+| 代表论文 | Spanner（**#828**）· MapReduce（**#814**） |
+| 邮箱 | 未找到 A 级明文邮箱（Google 员工无公开个人邮箱；不猜） |
+| 主页 | 未核到本人独立主页 |
+| X 账号 | **`@JeffDean`**（`HTTP 200`，2026-12-13；账号公认属本人，未逐字核 bio） |
+| 状态 | **待跟踪（X 已核，A 级邮箱缺 ⇒ 暂不发信）** |
+| 备注 | 价值点：**分布式系统 / 大规模 ML 基础设施** → serves **data / harness / pretrain**。 |
+
+### 920. Sanjay Ghemawat（待跟踪 · 只建档）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sanjay Ghemawat（`语言=英文(判据=英语姓名族属 + 美国 Google)`） |
+| 机构 | **Google**（Spanner / GFS / MapReduce / BigTable 核心作者） |
+| 代表论文 | Spanner（**#828**）· GFS（**#817**）· MapReduce（**#814**） |
+| 邮箱 | 未找到 A 级明文邮箱（不猜） |
+| 主页 | 未核到本人独立主页 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**分布式存储/计算系统** → serves **data / harness**。 |
+
+### 921. Peter J. Denning（待跟踪 · 只建档）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Peter J. Denning（`语言=英文(判据=英语姓名族属 + 美国)`） |
+| 机构 | **Naval Postgraduate School**（论文时为 MIT Project MAC） |
+| 代表论文 | The Working Set Model for Program Behavior（**#829**，CACM 11(5):323–333，1968） |
+| 邮箱 | 未找到 A 级明文邮箱（NPS 主页 `faculty.nps.edu/pjdenning/` 返回 `404`、denninginstitute `403`；不猜） |
+| 主页 | 未核到可用现行主页（上述两址本轮均不可达） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**工作集/局部性/虚拟内存** → serves **pretrain / data / harness**。 |
+
+### 922. C. Mohan（待跟踪 · X 已核）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | C. Mohan（`语言=英文(判据=印度姓名族属 + 美国 IBM；母语另计)`） |
+| 机构 | **IBM Almaden 研究中心**（IBM Fellow，ARIES 一作） |
+| 代表论文 | ARIES（**#830**，TODS 17(1):94–162，1992） |
+| 邮箱 | 未找到 A 级明文现行邮箱（`cwmohan.com` 本轮 `000`/`502` 不可达；不猜） |
+| 主页 | <https://cwmohan.com/>（本轮 `000`/`502` 不可达，未能核明文邮箱） |
+| X 账号 | **`@cmohan`**（`HTTP 200`，2026-12-13；bio 未逐字核，暂记待跟踪不 follow） |
+| 状态 | **待跟踪（X 已核，A 级邮箱缺 ⇒ 暂不发信）** |
+| 备注 | 价值点：**WAL 崩溃恢复 / 数据库系统** → serves **data / harness / zhulong**。 |
+
+### 923. Don Haderle（待跟踪 · 只建档）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Don Haderle（`语言=英文(判据=英语姓名族属 + 美国 IBM)`） |
+| 机构 | **IBM**（ARIES 作者之一；DB2 相关） |
+| 代表论文 | ARIES（**#830**） |
+| 邮箱 | 未找到 A 级明文邮箱（不猜） |
+| 主页 | 未核到本人独立主页 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**数据库恢复/事务** → serves **data / harness**。 |
+
+### 924. Bruce Lindsay（待跟踪 · 只建档）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Bruce Lindsay（`语言=英文(判据=英语姓名族属 + 美国 IBM)`） |
+| 机构 | **IBM Almaden**（ARIES 作者之一） |
+| 代表论文 | ARIES（**#830**） |
+| 邮箱 | 未找到 A 级明文邮箱（不猜） |
+| 主页 | 未核到本人独立主页 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**数据库系统/复制** → serves **data / harness**。 |
+
+### 925. Hamid Pirahesh（待跟踪 · 只建档）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hamid Pirahesh（`语言=英文(判据=伊朗姓名族属 + 美国 IBM)`） |
+| 机构 | **IBM Almaden**（ARIES 作者之一；查询优化） |
+| 代表论文 | ARIES（**#830**） |
+| 邮箱 | 未找到 A 级明文邮箱（不猜） |
+| 主页 | 未核到本人独立主页 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**查询优化/数据库系统** → serves **data / harness**。 |
+
+### 926. Peter Schwarz（待跟踪 · 只建档）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Peter Schwarz（`语言=英文(判据=英语姓名族属 + 美国 IBM)`） |
+| 机构 | **IBM Almaden**（ARIES 作者之一） |
+| 代表论文 | ARIES（**#830**） |
+| 邮箱 | 未找到 A 级明文邮箱（不猜） |
+| 主页 | 未核到本人独立主页 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**数据库恢复/事务** → serves **data / harness**。 |

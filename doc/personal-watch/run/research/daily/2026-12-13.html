@@ -45,9 +45,9 @@
 <div class="wrap">
 <header class="hero">
   <h1>论文观察日报 · 2026-12-13</h1>
-  <div class="sub">research 线 · 双轨（A 最新论文 50% / B 经典论文 50%）· <b>00:00 早报（r406）+ 03:00 补更（r407）+ 06:00 补更（r408）</b> · 新日额度重置，A 轨一次收满 5/5</div>
-  <div class="meta">今日进度：A 轨 <b>5 / 5</b> ｜ B 轨 +9 → 827（r406 +3 / r407 +3 / r408 +3）｜ 发信 3（r407 #336 Karger / r408 #337 Adve · #338 Clark）｜ 回信 0 新</div>
-  <div class="meta">数据源：arXiv API（<code>export.arxiv.org</code>）+ OpenAlex / Crossref · 生成时间：2026-12-13 06:0x CST ｜ 共 5 篇 A 轨推荐 + 9 篇 B 轨经典（r406 + r407 + r408）</div>
+  <div class="sub">research 线 · 双轨（A 最新论文 50% / B 经典论文 50%）· <b>00:00 早报（r406）+ 03:00 补更（r407）+ 06:00 补更（r408）+ 09:00 补更（r409）</b> · 新日额度重置，A 轨一次收满 5/5</div>
+  <div class="meta">今日进度：A 轨 <b>5 / 5</b> ｜ B 轨 +12 → 830（r406 +3 / r407 +3 / r408 +3 / r409 +3）｜ 发信 3（r407 #336 Karger / r408 #337 Adve · #338 Clark）｜ 回信 0 新</div>
+  <div class="meta">数据源：arXiv API（<code>export.arxiv.org</code>）+ OpenAlex / Crossref · 生成时间：2026-12-13 09:0x CST ｜ 共 5 篇 A 轨推荐 + 12 篇 B 轨经典（r406 + r407 + r408 + r409）</div>
 </header>
 <div class="note">⚠️ <b>推荐 = 待读线索，非结论</b>。所有论文数字均为<b>作者自报</b>，本线<b>未复现</b>；A 轨每条 abs 均实测 <code>HTTP 200</code> + <code>Content-Type: application/atom+xml</code> + 有真实 <code>published</code>（铁律「200 ≠ 有料」）；PDF 仅给链接、未逐篇落盘。B 轨被引数 OpenAlex + Crossref 双源核验并标注查询日。</div>
 
@@ -284,6 +284,57 @@
 </table>
 </div>
 
+<h3 class="sec">B 轨 · 经典论文（r409 · +3 → 830）</h3>
+
+<div class="card">
+  <h2><span class="tag b">B</span> #828 Spanner: Google's Globally-Distributed Database（全球分布式数据库 · TrueTime 外部一致性）</h2>
+  <table class="kv">
+    <tr><th>作者 / 年份</th><td>J. C. Corbett · J. Dean · M. Epstein · A. Fikes · C. Frost · J. J. Furman · S. Ghemawat · A. Gubarev 等（Google）· <b>2012</b>（OSDI）/ <b>2013</b>（TOCS）</td></tr>
+    <tr><th>出处</th><td>OSDI 2012 pp.251–264｜ACM TOCS 31(3):1–22（2013-08）｜DOI <a href="https://doi.org/10.1145/2491245">10.1145/2491245</a></td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>1392</b>（TOCS 版；OSDI 版另计 980）/ Crossref 1170（查询日 2026-12-13）— ≥500</td></tr>
+    <tr><th>一句话贡献</th><td>跨地域、多数据中心可扩展的<b>同步复制</b>分布式数据库：分片副本用 <b>Paxos 组</b>、跨分片事务用<b>两阶段提交</b>，并引入 <b>TrueTime</b>（GPS + 原子钟给出的<b>有界</b>时钟不确定性 <code>[earliest, latest]</code>，误差 ε 已知）——提交时<b>等待 ε 过去</b>再分配全局单调时间戳，从而提供<b>外部一致性（跨数据中心 linearizability）</b>。核心洞见：<b>把「时钟不确定性有界且可查询」当系统原语，用少量等待换可证的全局顺序</b>。</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>data（主 · 分布式实验/数据台账的外部一致性：跨机记录用全局单调时间戳定序，避免墙钟漂移乱序）/ harness（次 · 分布式评测多 worker 结果合并与去重需确定性全局顺序）/ zhulong（次 · 体温计多轮 run / ledger 跨机一致记账）</b>。动作：跨机记台账不只信墙钟，以单调计数器 + 可证误差界（或中心化序号）定序并写清时间同步假设；需要外部一致时优先用少量等待换可证全局顺序，别用乐观时间戳却不声明误差界；多机结果合并把「时间戳误差界」写进口径（铁律 2）。</td></tr>
+    <tr><th>核验</th><td>OpenAlex 200（1392；TOCS）+ Crossref 200（1170；TOCS 31(3):1–22，2013-08）+ DOI；OSDI 版 OpenAlex 200（980，无 DOI）；无 arXiv；PDF 未逐篇落盘（贡献据摘要 + 公认表述）；条目级查重 0。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2><span class="tag b">B</span> #829 The Working Set Model for Program Behavior（工作集模型 · 局部性与虚拟内存奠基）</h2>
+  <table class="kv">
+    <tr><th>作者 / 年份</th><td>Peter J. Denning（MIT Project MAC〔论文时〕；后 Naval Postgraduate School）· <b>1968</b></td></tr>
+    <tr><th>出处</th><td>Communications of the ACM 11(5):323–333｜DOI <a href="https://doi.org/10.1145/363095.363141">10.1145/363095.363141</a></td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>1018</b> / Crossref 635（查询日 2026-12-13）— ≥500</td></tr>
+    <tr><th>一句话贡献</th><td>定义程序在时刻 t 的<b>工作集 <code>W(t, τ)</code></b> = <b>最近 τ 时间窗口内被访问的页面集合</b>，用<b>局部性（locality）</b>刻画程序内存需求随时间滑动的规律；据此给出<b>需求分页（demand paging）</b>下避免<b>抖动（thrashing）</b>的判据（多道程序度超过可用页框 ⇒ 抖动），把「程序行为」与「分配/置换策略」分离建模。虚拟内存与缓存局部性理论奠基。</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>pretrain（主 · GPU 显存层级与 KV cache 的「工作集」= 活跃张量/页的滑窗局部性；换出 vs 重算按 working set 估算，避免 working set &gt; 容量导致抖动）/ data（次 · 预取/缓存 working set 估计与批内局部性）/ harness（次 · 显存/缓存驻留预算与 recompute 判据）</b>。动作：调 batch/序列长/并行切分前先估活跃工作集（激活 + KV cache 滑窗）是否超显存，超了就是抖动而非能力问题；用 working set 而非「平均占用」解释吞吐骤降。</td></tr>
+    <tr><th>核验</th><td>OpenAlex 200（1018；1 作者）+ Crossref 200（635；CACM 11(5):323–333，1968-05）+ DOI；无 arXiv；PDF 未取（贡献据摘要/题名 + 公认表述）；条目级查重 0。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2><span class="tag b">B</span> #830 ARIES: A Transaction Recovery Method… Using Write-Ahead Logging（WAL 崩溃恢复 · redo/undo 与补偿日志）</h2>
+  <table class="kv">
+    <tr><th>作者 / 年份</th><td>C. Mohan · Don Haderle · Bruce Lindsay · Hamid Pirahesh · Peter Schwarz（IBM Almaden）· <b>1992</b></td></tr>
+    <tr><th>出处</th><td>ACM Transactions on Database Systems 17(1):94–162｜DOI <a href="https://doi.org/10.1145/128765.128770">10.1145/128765.128770</a></td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>1247</b> / Crossref 733（查询日 2026-12-13）— ≥500</td></tr>
+    <tr><th>一句话贡献</th><td>基于<b>预写日志（WAL）+ 日志序号（LSN）</b>的恢复算法：<b>analysis / redo / undo 三遍</b>——redo 从最早未完成事务的 LSN 起「<b>重复历史</b>」重建崩溃前状态，undo 用<b>补偿日志记录（CLR）</b>做<b>可重入的部分回滚</b>；支持<b>细粒度锁 + 部分回滚</b>，且恢复本身可再次崩溃（幂等）。现代数据库/存储<b>崩溃一致性与 checkpoint 恢复</b>的奠基算法。</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>data（主 · 实验/数据管线崩溃一致性：checkpoint + WAL，崩溃后重复历史再补偿，避免重跑全量）/ harness（次 · 长评测中断后的可恢复执行：记录 LSN/进度、部分回滚失败子任务而不整批重来）/ zhulong（次 · 长时评测多轮/多 worker 可恢复记账）</b>。动作：长评测/训练 checkpoint 用 append-only 日志 + 单调 LSN/step，恢复时 redo 到最新已提交 + 补偿未提交，不靠覆盖写；失败子任务做部分回滚；恢复路径须可重入（恢复中途再崩溃也不出错），把「恢复幂等性」当可验证判据。</td></tr>
+    <tr><th>核验</th><td>OpenAlex 200（1247；5 作者）+ Crossref 200（733；TODS 17(1):94–162，1992-03）+ DOI；无 arXiv；PDF 未取（贡献据摘要/题名 + 公认表述）；条目级查重 0（ARIES 仅 ProGen2 正文提及）。</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">对各线的可执行建议（r409 · B 轨补充）</h3>
+<div class="card">
+<table class="lines">
+<tr><th>线</th><th>可执行建议（本轮 B 轨 #828/#829/#830 相关）</th></tr>
+<tr><td><b>pretrain</b></td><td>① 用<b>工作集</b>（激活 + KV cache 滑窗）而非平均占用估显存（#829），working set &gt; 容量即抖动而非能力问题；② 训练 checkpoint 用 append-only + 单调 step，恢复走 redo/补偿（#830），别覆盖写。</td></tr>
+<tr><td><b>vision</b></td><td>① WaveView 多分辨率特征/缓存按<b>工作集滑窗</b>估驻留（#829），换出 vs 重算给判据；② 视觉评测多 worker 结果合并用确定性全局顺序/序号（#828），别靠墙钟。</td></tr>
+<tr><td><b>harness</b></td><td>① 长评测中断后用<b>可恢复执行</b>：记录进度 LSN、部分回滚失败子任务、恢复幂等（#830）；② 分布式评测合并结果用单调序号 + 有证误差界定序（#828），防跨机乱序误判。</td></tr>
+<tr><td><b>data</b></td><td>① 数据管线崩溃一致性：checkpoint + WAL + redo/补偿（#830），恢复「重复历史」再撤销未提交；② 跨机数据台账用全局单调时间戳 + 误差界（#828）；③ 预取/缓存按 working set 估（#829）。</td></tr>
+<tr><td><b>zhulong</b></td><td>① 体温计多轮 run / ledger 跨机记账参照 TrueTime「不确定性上界 + 等待」换可证顺序（#828）；② 长时评测支持断点续跑与部分回滚（#830），不整批重来。</td></tr>
+<tr><td><b>designflow</b></td><td>① 造题/判分的批处理中断后可恢复（#830 的 redo/undo 思路），部分失败不拖垮整批；② 跨 shard 去重/合并用确定性全局序号（#828），防跨机乱序导致「一料多题」漏判。</td></tr>
+</table>
+</div>
+
 <h3 class="sec">附录 · 检索式与命中数（可核验）</h3>
 <div class="card small">
 <p>窗口：<code>window_hours=120</code>（<code>weekend_batch</code>，含周末公告批次）；<code>sortBy=submittedDate&sortOrder=descending</code>；限速 ≥3s。共 15 条查询，全部 <code>HTTP 200</code> + <code>application/atom+xml</code>。本轮 kept <b>266</b> 条，已按 SEEN 去重后从 kept 中精选 5 篇入日报。</p>
@@ -303,7 +354,7 @@
 
 <footer>
 <p>research 线 · 观察哨（personal-watch）｜ 本页自包含、零外链依赖（arXiv / DOI 链接除外）｜ 推荐 = 待读线索，非结论；数字均为作者自报、本线未复现。</p>
-<p>口径：A 轨「借鉴」看与 BaiZe/ZhuLong 在研工作相关性，「科普」看大众可否一句话接住；B 轨经典被引数 OpenAlex + Crossref 双源、标注查询日，禁止跨源比较。news_ready 1 条 / voice_ready 0 条。r407 B 轨 +3（#822 一致性哈希 / #823 逻辑时钟 / #824 布谷鸟哈希）+ r408 B 轨 +3（#825 LLVM / #826 BLAS / #827 端到端论证），累计 827 篇；发信 r408 #337（Vikram Adve，LLVM）+ #338（David D. Clark，端到端论证）共 2 封（均 A 级明文邮箱）。</p>
+<p>口径：A 轨「借鉴」看与 BaiZe/ZhuLong 在研工作相关性，「科普」看大众可否一句话接住；B 轨经典被引数 OpenAlex + Crossref 双源、标注查询日，禁止跨源比较。news_ready 1 条 / voice_ready 0 条。B 轨累计 830 篇（r407 +3 一致性哈希/逻辑时钟/布谷鸟哈希 · r408 +3 LLVM/BLAS/端到端论证 · r409 +3 Spanner/工作集/ARIES）；发信 3 封（r407 #336 Karger / r408 #337 Adve · #338 Clark，均 A 级明文邮箱）；r409 新经典作者无 A 级明文现行邮箱 ⇒ 只建档不发、不猜地址。</p>
 </footer>
 </div>
 </body>
