@@ -1,9 +1,12 @@
 WAITING: 0
 
-> 🚀 wake#39400 2026-12-13 19:4x · **P14 心跳 · step 150/4305 · loss=0.0084 avg10=0.1276 · ~7.11s/step · ETA ~04:00 · 报告 v412**：
-> P14 Hard-Skill SFT 训练正常推进（GPU6 · PID 3263571 · 35% util · 18.2GB mem）· pipeline `run_p14_pipeline.sh` 自动 SFT → VQA server(GPU7 :30016) → 3-run eval → McNemar vs P13。
-> **infra**：36.15 不可达=infra（19:09 验证 :22 CLOSED · :3333 timeout）· 方案 A/F 仍阻塞。
+> 🚀 wake#39600 2026-12-13 19:5x · **P14 心跳 · step 300+/4305 · loss=0.0053 avg10=0.0445 · ~7.09s/step · ETA ~03:30 · 报告 v415**：
+> P14 Hard-Skill SFT 训练正常推进（GPU6 · PID 3263571 · 35% util · 19.9GB mem）· pipeline `run_p14_pipeline.sh` 自动 SFT → VQA server(GPU7 :30016) → 3-run eval → McNemar vs P13。
+> loss avg10 从 0.4100(step50) 下降至 0.0445(step300)，收敛趋势良好。
+> **infra**：36.15 不可达=infra（19:58 验证 :22 CLOSED · :3333 timeout）· 方案 A/F 仍阻塞。
 > **下一步**：① 监控 P14 训练（`/tmp/p14_pipeline.log`）；② P14 eval 完成后更新报告 + 论文；③ 方案 A/F（待 .75 恢复）。**WAITING: 0**。
+
+> 📦 wake#39400（2026-12-13 19:4x · P14 step 150 · 报告 v412）已降级至下方历史区。
 > **P14 预注册**（stage3_p14_hardskill.py 脚本内）：从 P13 adapter 继续训练，针对 4 个硬骨头技能（protocol_ack 45% / glitch_position 50% / amplitude_pp 52% / duty_cycle 57%）生成 4305 条带详细 CoT 的训练数据。
 > **臂**：A=P0(20.34% V2) B=P7(67.41% V2) C=P13(72.84% V2) D=P14(THIS RUN)。
 > **判据**：McNemar vs P13 on V2（313 题）p<0.05 AND delta>0 ⇒ P14 wins。cheat_rate=0（train seed 8000 ≠ eval seed 42）。
