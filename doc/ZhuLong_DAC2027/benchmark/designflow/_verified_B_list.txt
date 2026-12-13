@@ -24,6 +24,7 @@ AutoDebugTraceOtherSideProduce-001
 AvaMcMomentsExtractProduce-001
 BankLogicCellMapAnalyze-001
 BatchFinesimRunner-001
+BatchPexHspiceGuiGen-001
 BiasOpAnalysis-001
 BiasTrimSubcktFilter-001
 BinCountBusStimGen-001
@@ -32,7 +33,10 @@ BisecMt0SmCalc-001
 BisectionOptConfigValidatorProduce-001
 BndGaussPwlGen-001
 ButterflyCurve-001
+C2cCornerAmplifierAudit-001
 CabufPvtDatAudit-001
+CaSkewEdgeStat-001
+CbrForceMechanismExplain-001
 CcompBiasInterfaceProduce-001
 CdfPdkDiffCompareProduce-001
 CdlInstReportGen-001
@@ -44,6 +48,7 @@ CmpStg1CapAdd-001
 CornerCharSimProduce-001
 DelvtoSkewNetlistProduce-001
 DlyCellParalMeasDeckGen-001
+FinesimConvCompare-001
 FinesimSimDeckAssembleProduce-001
 HspicePvtOrchestrProduce-001
 IbiasPrePostSimDiagnoseProduce-001
@@ -60,5 +65,3 @@ TocDvblSubmitProduce-001
 TspcPvtCollectProduce-001
 VcoRingPvtComplianceProduce-001
 WtmWriteArrayScope-001
-FinesimConvCompare-001
-CbrForceMechanismExplain-001
