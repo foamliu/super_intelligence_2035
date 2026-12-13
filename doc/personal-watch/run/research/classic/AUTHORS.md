@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-13 15:0x · r411 · 15:00 时窗）**：作者 **936** 人（编号最大 **936**，本轮 **+5**：Yuhuai Wu〔STaR #835 二作；`tonywu0206@gmail.com` 本人主页明文 **A 级，已发信 #339**〕/ Jesse Mu〔#835 三作；无 A 级明文邮箱 ⇒ 只建档〕/ Noah D. Goodman〔#835 末位；主页 `200` 但无明文邮箱 ⇒ 只建档〕/ Niklas Eén · Niklas Sörensson〔MiniSat #836 两作者；项目页仅公共邮件列表、无个人明文邮箱 ⇒ 只建档〕；X 均未核到本人外链、不猜）· X 已核验 **240**（+0）· 已发信 **337**（本轮 **+1**：**#339 Yuhuai Wu**〔STaR #835，中文 ≤300 字，`tonywu0206@gmail.com` A 级，`SENT OK 15:04:xx`〕；今日 **6/12**）· 实质回信 **17 封 / 16 位作者**（发出口径 17/337 ≈**5.04%**；IMAP 只读 INBOX **106**，`SINCE 13-Dec-2026` = **1** 仅 Facebook 营销 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **25** · 无应答(>14d) 32 · 未到期 **260**（#339 +1）⇒ 17+2+1+25+32+260=**337** ✔；回复合计（实质+婉拒）**19 封 / 17 人 ≈5.64%**（19/337）
 > **当前计数（2026-12-13 00:0x · r406 · 00:00 时窗）**：作者 **902** 人（编号最大 **902**，本轮 **+4**：Burton H. Bloom〔#819 Bloom filter 独著；历史作者，机构未逐字核 ⇒ 只建档〕/ William Pugh〔#820 跳表独著；机构未逐字核 ⇒ 只建档〕/ Seth Gilbert · Nancy Lynch〔#821 CAP 定理两作者；机构未逐字核 ⇒ 只建档〕；均无本机可访问的 A 级明文邮箱、X 未核到本人外链，不猜）· X 已核验 **240**（+0）· 已发信 **333**（本轮 **+0**：新经典作者均无 A 级明文邮箱 ⇒ 守「发得对」不猜地址）· 实质回信 **17 封 / 16 位作者**（发出口径 17/333 ≈**5.11%**；IMAP 只读 INBOX **105**，`SINCE 12-Dec-2026` = **3** 全已知〔Facebook 营销 1 + Selberherr #323 + 赵鑫 #260〕⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **25** · 无应答(>14d) 32 · 未到期 **256** ⇒ 17+2+1+25+32+256=**333** ✔；回复合计（实质+婉拒）**19 封 / 17 人 ≈5.71%**（19/333）
 > **当前计数（2026-12-12 09:0x · r403 · 09:00 时窗）**：作者 **878** 人（编号最大 **878**，本轮 **+3**：Gene M. Amdahl〔AFIPS SJCC 1967 #810 独著；1957 创立 Amdahl Corp，**2015-11-10 逝世 ⇒ 只留史、不发信**〕/ Stephen A. Cook〔University of Toronto 现 Emeritus，STOC '71 #811 独著，1982 图灵奖；个人页明文 `sacook [at] cs [dot] toronto [dot] edu` **A 级，已发信 #334**〕/ L. A. Belady〔László A. Belady；IBM Watson 论文时，IBM Syst. J. 1966 #812 独著；退休多年、无本机可访问的 A 级明文现行邮箱 ⇒ 只建档〕；X 均未读到可核验本人外链、不猜）· X 已核验 **239**（+0）· 已发信 **332**（本轮 **+1**：**#334 Stephen A. Cook**〔Cook 定理 #811，英文 **178 词**（≤200），`sacook@cs.toronto.edu` A 级〕，`SENT OK 06:15:24`；今日 **4/12**）· 实质回信 **15 封 / 14 位作者**（发出口径 15/332 ≈**4.52%**；IMAP 只读 INBOX **103**，`SINCE 12-Dec-2026` = **0** 全已知 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **25** · 无应答(>14d) 32 · 未到期 **257**（#334 +1）⇒ 15+2+1+25+32+257=**332** ✔；回复合计 17 封/15 人 ≈**5.12%**（17/332）
 > **当前计数（2026-12-12 06:0x · r402 · 06:00 时窗）**：作者 **875** 人（编号最大 **875**，本轮 **+7**：Paul C. Kocher / Joshua S. Jaffe / Benjamin Jun〔DPA #807，Cryptography Research 论文时；均无 A 级明文邮箱 ⇒ 只建档〕/ Mohammad Tehranipoor〔UConn，#808 一作；实验室/旧主页本轮直连不可达 ⇒ 邮箱未核、只建档〕/ Farinaz Koushanfar〔UCSD 现 / UConn 2010，`fkoushanfar@ucsd.edu` Jacobs School 个人页明文 **A 级，已发信 #332**；#808 二作〕/ G. Edward Suh〔Cornell，#809 一作；TSG 页 `200` 但无明文邮箱 ⇒ 只建档〕/ Srinivas Devadas〔MIT CSAIL，`devadas@mit.edu` 个人页明文+mailto **A 级，已发信 #333**；#809 二作〕；X 均未读到可核验本人外链、不猜）· X 已核验 **239**（+0）· 已发信 **331**（本轮 **+2**：**#332 Koushanfar**〔Trojan #808，英文 160 词，`fkoushanfar@ucsd.edu` A 级〕/ **#333 Devadas**〔PUF #809，英文 196 词，`devadas@mit.edu` A 级〕，`SENT OK 06:04:35`；今日 **3/12**）· 实质回信 **15 封 / 14 位作者**（发出口径 15/331 ≈**4.53%**；IMAP 只读 INBOX **103**，`SINCE 12-Dec-2026` = **0** 全已知 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **25** · 无应答(>14d) 32 · 未到期 **256**（#331–#333 +3，今日）⇒ 15+2+1+25+32+256=**331** ✔；回复合计 17 封/15 人 ≈**5.14%**（17/331）
@@ -12678,3 +12679,68 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**长活事务 / 内存数据库 / 补偿** → serves **harness / data / zhulong**。 |
+
+### 932. Yuhuai Wu（Tony Wu · 已发信 · STaR）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yuhuai Wu（Tony Wu；拼音姓名族属 ⇒ 中文；汉字名未确认 ⇒ 不臆写） |
+| 机构 | 论文时 Stanford / Google Brain；主页标题 `Yuhuai(Tony) Wu's Home Page`（2026-12-13 `200` / 39,701 B），**现机构未逐字核 ⇒ 不猜** |
+| 代表论文 | STaR: Bootstrapping Reasoning With Reasoning（**#835**，二作） |
+| 邮箱 | `tonywu0206@gmail.com`（**A 级**：本人主页 `https://yuhuaiwu.github.io/` 页内明文，2026-12-13 `200` / 39,701 B；非 PDF 旧地址） |
+| 主页 | <https://yuhuaiwu.github.io/>（`200` / 39,701 B） |
+| X 账号 | **未找到**（主页 href 指向 `twitter.com/Yuhuai_ai_`，但经代理抓 `x.com/Yuhuai_ai_` 返回 **404 `User Profile Not Found`** ⇒ 不登记、不猜） |
+| 状态 | **已发信**（2026-12-13 r411 时窗，中文 ≤300 字，主题 `STaR 自举推理：rationalization 过滤与迭代停止`） |
+| 备注 | `语言=中文(判据=拼音姓名族属 Yuhuai Wu + 中文类名)`。价值点：**自生成 rationale 自举 / rejection 微调** → serves **posttrain / zhulong / harness / data**；是 GRPO/RLVR 冷启动前必须对照的无 RL 基线。 |
+
+### 933. Jesse Mu（待跟踪 · 只建档 · STaR）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jesse Mu（英语姓名族属 ⇒ 英文） |
+| 机构 | **Stanford University**（STaR #835 三作；论文时 NLP 组） |
+| 代表论文 | STaR: Bootstrapping Reasoning With Reasoning（**#835**，三作） |
+| 邮箱 | 未找到 A 级明文邮箱（`jessemu.com` 本轮 `000`、`cs.stanford.edu/~jmu/` `404`、GitHub 页 `200` 无明文邮箱；不猜） |
+| 主页 | 未核到可访问的当前主页（两条候选均 `000`/`404`） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**自举推理 / rationale 生成 / 自训练** → serves **posttrain / harness / data**。 |
+
+### 934. Noah D. Goodman（待跟踪 · 只建档 · STaR）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Noah D. Goodman（英语姓名族属 ⇒ 英文） |
+| 机构 | **Stanford University**（心理学 / 计算认知科学；主页 title `Noah D. Goodman's Home Page`，2026-12-13 `200` / 47,175 B） |
+| 代表论文 | STaR: Bootstrapping Reasoning With Reasoning（**#835**，末位/资深） |
+| 邮箱 | 未找到 A 级明文邮箱（主页本轮 `200` 但**页内无明文邮箱**；不猜 `ngoodman@...`） |
+| 主页 | <https://web.stanford.edu/~ngoodman/>（`200` / 47,175 B） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**概率/认知建模 + 推理自训练** → serves **posttrain / harness / data**。 |
+
+### 935. Niklas Eén（待跟踪 · 只建档 · MiniSat）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Niklas Eén（瑞典姓名族属 ⇒ 瑞典语称谓一句 + 英文正文） |
+| 机构 | **Chalmers University of Technology**（MiniSat #836 一作；论文时） |
+| 代表论文 | An Extensible SAT-solver（**#836**，一作） |
+| 邮箱 | 未找到 A 级明文邮箱（项目页 `minisat.se` 仅列公共邮件列表 `minisat@googlegroups.com`，非作者个人明文；不猜） |
+| 主页 | 未核到个人主页（项目页 <http://minisat.se/> `200` / 5,220 B） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**CDCL SAT 求解器工程 / 增量求解** → serves **designflow / harness / zhulong**。 |
+
+### 936. Niklas Sörensson（待跟踪 · 只建档 · MiniSat）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Niklas Sörensson（瑞典姓名族属 ⇒ 瑞典语称谓一句 + 英文正文） |
+| 机构 | **Chalmers University of Technology**（MiniSat #836 二作；论文时） |
+| 代表论文 | An Extensible SAT-solver（**#836**，二作） |
+| 邮箱 | 未找到 A 级明文邮箱（项目页仅列公共邮件列表，非个人明文；不猜） |
+| 主页 | 未核到个人主页（项目页 <http://minisat.se/> `200` / 5,220 B） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**SAT 求解器简化/扩展性 / 工具集成** → serves **designflow / harness / zhulong**。 |
