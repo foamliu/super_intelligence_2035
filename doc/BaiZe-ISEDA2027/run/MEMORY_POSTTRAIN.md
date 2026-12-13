@@ -5,11 +5,11 @@
 
 WAITING: 0
 
-> 🟡 **wake1689（2026-12-13 23:5x · sandbox 10.129.32.75 still 100% packet loss from 36.15 · no actionable work · exit）**：
-> - Sandbox 10.129.32.75: From 36.15 (via ssh -p3333): `ping -c2` = **100% packet loss**; SSH :22 timeout. Tunnel ports 8664/8653 `curl run_code` = **timeout (exit 28)**. **Infra failure (铁律2)**. >48h since 12-12 16:20.
-> - Note: `10.251.36.75` (different IP!) is pingable from .17 but is NOT the sandbox — sandbox is `10.129.32.75` behind 36.15.
+> 🟡 **wake1690（2026-12-14 00:0x · sandbox .75 still 100% packet loss · no actionable work · exit）**：
+> - Sandbox 10.129.32.75: From 36.15 (via ssh -p3333): `ping -c2` = **100% packet loss**; `.75:8652` HTTP=000; `.75:22`=000. Tunnel ports 8664/8653/8669 TCP-OPEN on localhost but HTTP=000 (backend dead). **Infra failure (铁律2)**. >48h since 12-12 16:20.
 > - RAG :9003=healthy (404). MCP :18888=UP (404). GPU4-5 FREE, GPU6=20GB(vision), GPU0-3=root SGLang Qwen3.8-27B.
-> - **Survey2 codegen COMPLETE**: 8 models × 158 entries; granite-4.2-3b=0 .py (capability). Reeval script `baize_posttrain_survey2_reeval.sh` ready, blocked only on sandbox.
+> - **Survey2 codegen COMPLETE** (9 models): llama-3.2-3b/minicpm5-1b/minicpm5-2b all 158 .py; lfm2.5-2.6b 158 .py; lfm2.5-8b-a1b 57 .py; gemma-4-e2b 25 .py; nemotron-3-nano-4b 158 .py; qwen4-35b-a3b 108 .py; granite-4.2-3b 0 .py (capability). Reeval script `baize_posttrain_survey2_reeval.sh` ready, blocked only on sandbox.
+> - 12-09 令全闭合: GLM-5.2 rerun4=73.42%✅; survey1 17模型全闭合✅.
 > - Pretrain iter~478k/700k, ETA≈2027-01-03. git: synced to origin/main (no new posttrain orders since 12-11).
 > - **No actionable work**: sandbox down (can't restart remotely), survey2 reeval blocked, main SFT/RL blocked pretrain ckpt. **Exit.**
 
@@ -87,7 +87,7 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake1688。**🟡 sandbox .75 still down >48h (100% packet loss from 36.15; all service ports closed; HTTP run_code=000 timeout on all tunnel ports; all prior survey2 eval exec_results verified = http_error infra_fail) · GPU4-5 FREE**。**完整 survey1 结果**：GLM-5.2(cloud)=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(capability) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain step≈478k/700k ETA≈2027-01-03。
+- PHASE: posttrain-wake1690。**🟡 sandbox .75 still down >48h (100% packet loss from 36.15; all service ports closed; HTTP run_code=000 timeout on all tunnel ports; all prior survey2 eval exec_results verified = http_error infra_fail) · GPU4-5 FREE**。**完整 survey1 结果**：GLM-5.2(cloud)=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(capability) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain step≈478k/700k ETA≈2027-01-03。
   - 已完成: P0-P3预备✅;R1-R211✅;A0 5-run✅;A1 5-run✅;**survey1 17模型全部闭合✅**;GLM-5.2 4-run✅(73.42%);**HTML 报告 17 模型最终版✅**;**survey2 #1-9 ALL codegen COMPLETE✅** (8 JSONLs 158-each verified; granite=0 .py capability fail); reeval script verified ready.
   - **阻塞**: sandbox .75 100% packet loss from 36.15 >48h (since 12-12 16:20). All service ports (:22/:8652/:8668) CLOSED. Tunnel ports show OPEN (nc -z) but HTTP requests timeout. **Infra failure (铁律2)**, not capability. Can't restart remotely (host/network down).
   - 下一步: **1) Recheck .75 — if HTTP responds → `bash baize_posttrain_survey2_reeval.sh`; 2) If still 100% packet loss → no actionable work, exit; 3) 主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-03**。
