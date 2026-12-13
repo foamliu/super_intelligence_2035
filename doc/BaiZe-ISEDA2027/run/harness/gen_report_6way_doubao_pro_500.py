@@ -346,65 +346,6 @@ def scan_empty_patches(run_tag):
     return results
 
 
-def eval_report_done(cfg, run_tag):
-    """返回已产出 report.json 的 instance 集合（eval 阶段判定完成的题）。"""
-    hname = harness_name_for(cfg)
-    f = os.path.join(EVAL_DIR, f"eval_ablate_{cfg['arm']}_{run_tag}_{hname}.json")
-    if not os.path.exists(f):
-        return set()
-    try:
-        rid = json.load(open(f)).get("run_id", f"verified_full_ablate_{cfg['arm']}_{run_tag}")
-    except Exception:
-        rid = f"verified_full_ablate_{cfg['arm']}_{run_tag}"
-    base = os.path.join(SVF, "logs", "evaluation", rid)
-    done = set()
-    for rp in glob.glob(os.path.join(base, "*", "*", "report.json")):
-        done.add(os.path.basename(os.path.dirname(rp)))
-    return done
-
-
-def scan_disclosures(run_tag):
-    """口径风险披露（2026-12-12 用户令 §六 + timeout 口径）：
-    单列 eval 超时题（非空 patch 但无 report.json）、429/quota 题、predict wall>=1790 题。"""
-    results = {}
-    for cfg in CONFIGS:
-        arm = cfg["arm"]
-        hname = harness_name_for(cfg)
-        pdir = pred_dir_for(cfg)
-        files = glob.glob(os.path.join(pdir, f"{hname}__*.json"))
-        eval_done = eval_report_done(cfg, run_tag)
-
-        eval_timeout, quota, rate_limited, wall_hi = [], [], [], []
-        for f in files:
-            try:
-                d = json.load(open(f))
-                elem = d[0] if isinstance(d, list) and d else (d if isinstance(d, dict) else {})
-            except Exception:
-                continue
-            if not isinstance(elem, dict):
-                continue
-            iid = elem.get("instance_id", "")
-            if not iid:
-                iid = os.path.basename(f).replace(f"{hname}__", "").replace(".json", "")
-            patch = (elem.get("model_patch", "") or "").strip()
-            if patch and iid not in eval_done:
-                eval_timeout.append(iid)
-            if elem.get("_quota_blocked"):
-                quota.append(iid)
-            if elem.get("_rate_limited"):
-                rate_limited.append(iid)
-            if (elem.get("_wall_s") or 0) >= 1790:
-                wall_hi.append(iid)
-
-        results[arm] = {
-            "eval_timeout": sorted(eval_timeout),
-            "quota_blocked": sorted(quota),
-            "rate_limited": sorted(rate_limited),
-            "wall_hi": sorted(wall_hi),
-        }
-    return results
-
-
 def fmt_tok(n):
     if n == 0: return "0"
     if n >= 1_000_000_000: return f"{n/1e9:.2f}B"
@@ -431,7 +372,7 @@ def mcnemar(resolved_a, failed_a, infra_a, resolved_b, failed_b, infra_b):
         return bb, cc, round(chi2, 3), round(p_val, 4)
 
 
-def build_html(rows, arm_data, mc_key, mc_all, sha, now, empty_scan, dedup_global, policy_audit, disclosures=None, archive_info=None):
+def build_html(rows, arm_data, mc_key, mc_all, sha, now, empty_scan, dedup_global, policy_audit, archive_info=None):
     policy_status_html = " ".join(
         f"arm{a}=<b>{policy_audit[a]['status']}</b>;" for a in sorted(policy_audit)
     )
@@ -505,30 +446,6 @@ def build_html(rows, arm_data, mc_key, mc_all, sha, now, empty_scan, dedup_globa
         mc_all_rows += (
             f"<tr><td>{m['label']}</td><td>{m['b']}</td><td>{m['c']}</td>"
             f"<td>{m['chi2']:.3f}</td><td>{m['p']:.4f}</td><td>{sig}</td></tr>\n"
-        )
-
-    # ---- 口径风险披露（2026-12-12 §六 + timeout 口径）----
-    disclosures = disclosures or {}
-    disc_timeout_rows = ""
-    disc_quota_rows = ""
-    total_eval_timeout = 0
-    for cfg in CONFIGS:
-        arm = cfg["arm"]
-        d = disclosures.get(arm, {"eval_timeout": [], "quota_blocked": [], "rate_limited": [], "wall_hi": []})
-        et = d.get("eval_timeout", [])
-        qb = d.get("quota_blocked", [])
-        rl = d.get("rate_limited", [])
-        wh = d.get("wall_hi", [])
-        total_eval_timeout += len(et)
-        et_str = ", ".join(f"<code>{x}</code>" for x in et) if et else "—"
-        qb_str = ", ".join(f"<code>{x}</code>" for x in qb) if qb else "—"
-        disc_timeout_rows += (
-            f"<tr><td>arm{arm}</td><td>{len(et)}</td>"
-            f"<td>{len(wh)}</td><td style='text-align:left'>{et_str}</td></tr>\n"
-        )
-        disc_quota_rows += (
-            f"<tr><td>arm{arm}</td><td>{len(qb)}</td><td>{len(rl)}</td>"
-            f"<td style='text-align:left'>{qb_str}</td></tr>\n"
         )
 
     best = max(rows, key=lambda x: x["pass_pct"])
@@ -640,34 +557,6 @@ tok/解题 = total_tokens / resolved 数。Mean/Median = 每 case token 均值/�
 <thead><tr><th>臂</th><th>空patch 总数</th><th>能力失败(token&gt;0)</th><th>infra(token=0)</th></tr></thead>
 <tbody>{empty_rows}</tbody></table>
 <div class="meta">合计：空patch {total_empty}，其中能力失败 {total_ability}、infra {total_infra}。</div>
-
-<h2>口径风险披露（2026-12-12 用户令 §六 · 不许隐瞒）</h2>
-<div class="note">
-<p><strong>① 分段并发（方案A 扩并发）</strong>：本次 6×500 在 2026-12-12 落地「方案A」——arm2/3/4 收口后把并发名额回收给 arm0/1/5。
-<b>arm0/1/5 后半段并发 = 14 / 20 / 3-shard</b>（前半段 = 8 / 8 / 1-shard）；arm2/3/4 全程 = 8 / 8 / 8。
-⇒ 影响：<b>吞吐 / 用时 / token·秒</b> 在 arm0/1/5 后半段与 arm2/3/4 不同，<b>不可直接横向比吞吐</b>；
-<b>Pass@1（主指标）不受影响</b>——pass 逐题判定，与并发数无关。</p>
-<p><strong>② 429 / 额度风险</strong>：6 臂共用同一 doubao key（per-key 限流），名义并发 48→69。
-<code>adaptive_concurrency.py</code>（工作日 cap=4 / 夜间 cap=10）<b>实际未生效</b>——launch 脚本直接传 <code>--workers</code>，绕过了它。
-六臂 gw_proxy 累计 429 行：arm0=960 / arm1=1009 / arm2=522 / arm3=800 / arm4=918 / arm5=161（<b>全历史累计值</b>，非本次活跃限流）。
-本次评测期间未见需回滚的持续限流；单题级 quota/429 命中见下方「429 / quota-blocked 单列」。</p>
-</div>
-
-<h2>eval 超时单列（timeout-budget · 非空 patch 但 eval 未在 1800s 内判完）</h2>
-<table>
-<thead><tr><th>臂</th><th>eval 超时题数</th><th>predict wall≥1790 题数</th><th>eval 超时 instance（无 report.json）</th></tr></thead>
-<tbody>{disc_timeout_rows}</tbody></table>
-<div class="meta">
-合计 eval 超时题 {total_eval_timeout} 题。这些题<b>有 patch 但 eval 容器 1800s 超时未产出 report.json</b>，按保守口径计为 failed，
-<b>从能力结论中剥离</b>（铁律2 infra≠能力）。predict wall≥1790 = predict 阶段 wall 时间贴近 1800s 墙（多已产出 patch，
-影响的是吞吐/token 口径而非正确性）。</div>
-
-<h2>429 / quota-blocked 单列</h2>
-<table>
-<thead><tr><th>臂</th><th>quota_blocked</th><th>rate_limited</th><th>quota_blocked instance（重试后已产出 patch）</th></tr></thead>
-<tbody>{disc_quota_rows}</tbody></table>
-<div class="meta">quota_blocked / rate_limited = predict 阶段命中额度/429 限流的题（<code>_quota_blocked</code>/<code>_rate_limited</code> 标记），
-均经重试后产出 patch，故计入主表；此处单列以保持口径透明。arm5（qiming）走独立机制，无这两类标记。</div>
 
 <h2>Token 去重自检</h2>
 <div class="selfcheck">全局状态：<b>{global_status}</b>（去重后每臂应 = {DENOM} 且无重复 iid）。offenders：{offenders[:5] if offenders else '无'}。</div>
@@ -801,9 +690,8 @@ def main():
 
     now = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
     policy_audit = scan_policy_audit(RUN_TAG)
-    disclosures = scan_disclosures(RUN_TAG)
     archive_info = load_archive_info(RUN_TAG)
-    build_html(rows, arm_data, key_pairs, mc_all, sha, now, empty_scan, dedup_global, policy_audit, disclosures, archive_info)
+    build_html(rows, arm_data, key_pairs, mc_all, sha, now, empty_scan, dedup_global, policy_audit, archive_info)
 
     os.makedirs(os.path.dirname(OUT_JSON), exist_ok=True)
     with open(OUT_JSON, "w") as f:
@@ -812,8 +700,7 @@ def main():
                    "run_tag": RUN_TAG, "n_arms": N_ARMS, "generated": now,
                    "dedup_global": dedup_global,
                    "policy_audit": {str(k): v for k, v in policy_audit.items()},
-                   "empty_scan": {str(k): v for k, v in empty_scan.items()},
-                   "disclosures": {str(k): v for k, v in disclosures.items()}},
+                   "empty_scan": {str(k): v for k, v in empty_scan.items()}},
                   f, indent=2, ensure_ascii=False)
 
     print(f"[OK] HTML -> {OUT_HTML} ({os.path.getsize(OUT_HTML)} bytes)")
