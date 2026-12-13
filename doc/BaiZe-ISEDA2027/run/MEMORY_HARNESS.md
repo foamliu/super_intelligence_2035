@@ -1,6 +1,7 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
+<!-- ✅ 2026-12-13 08:48 wake1843：例行巡检(无新令)。eval 健康推进中——arm0(zhulong none low) 容器判题 8 workers 并行，docker ps 见 8 个 sweb.eval.django__* 容器活跃(django-10097 已 2min，其余刚起)，run_evaluation(2850776, max_workers=8, timeout=1800) 正在跑 500 题。predict 进程全退(3000/3000 已收口)。429 无新增：proxy 960/1009/522/800/918/161 未变(mtime 全 12-11/12-12 历史值)。CPU/内存：eval 侧 docker 低占用无失控；高 CPU/RSS 全 pretrain 非本线。git behind/ahead=0/0。ERROR=0。下一步：eval 3-5h 异步，等 arm0→1→2→3→4→5 依次判题完 → gen_report_6way_doubao_pro_500 + archive。WAITING:1（eval running）。 -->
 <!-- 🔴 2026-12-13 08:45 wake1842：里程碑——6 臂 predict 全部收口(3000/3000) + 启动 eval 被 preflight 拦下(arm2/3 astropy-12907 缺 policy audit) + 已定位并重跑。
      done arm0/1/2/3/4/5 = 500/500/500/500/500/500（arm1 最后 3 题 django 已收口，进程 3820843 已退出）。predict 进程已全退(predict×0)。
      启动 eval_doubao_6x500.sh → preflight ABORT：arm2/arm3 plugin.ready=499 < case_count=500（各缺 1 题 policy audit）。
