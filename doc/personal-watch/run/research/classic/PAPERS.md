@@ -9,6 +9,7 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
+**本轮快照（r411）**：累计 **836** 条（**r411 · 2026-12-13 15:0x +3 → 836**（承接 r410 的 #831–#833 = 833；B 轨补「对比自监督视觉表征 / 自举推理 / 可扩展 CDCL SAT 求解器」三处真空白）：SimCLR: A Simple Framework for Contrastive Learning of Visual Representations〔Chen-Kornblith-Norouzi-Hinton〕`10.48550/arxiv.2002.05709`（**17560**，ICML 2020；强增强组合 + 投影头 `g(·)` + NT-Xent 对比、大 batch 长训练，≥500，vision/data/harness）/ STaR: Bootstrapping Reasoning With Reasoning〔Zelikman-Wu-Mu-Goodman〕`10.48550/arxiv.2203.14465`（**2429**/CR107，NeurIPS 2022；少量 rationale prompt → 答对保留 / 答错给答案重生成（rationalization）→ 微调循环；GSM8K 5.8→10.1/10.7、CommonsenseQA 60.0→68.8/72.5，≥500，posttrain/harness/zhulong/data）/ An Extensible SAT-solver〔Eén-Sörensson，MiniSat〕`10.1007/978-3-540-24605-3_37`（**2694**/CR1173，SAT 2003 LNCS 2919:502–518，Springer；极简可扩展 CDCL SAT + 增量 + 非子句约束，EDA 形式验证/等价检查底座，≥500，designflow/harness/zhulong/data）；本轮归属：vision +1 · data +3 · harness +3 · posttrain +1 · zhulong +2 · designflow +1 · pretrain +0）
 **本轮快照（r406）**：累计 **821** 条（**r406 · 2026-12-13 00:0x +3 → 821**（承接 r405 的 #816–#818 = 818；B 轨补「概率型集合成员判定 / 概率平衡有序索引 / 分布式一致性-可用性权衡」三处真空白，均非 arXiv、OpenAlex + Crossref 双源被引 + DOI，条目级查重 0 命中）：Space/Time Trade-offs in Hash Coding with Allowable Errors〔Bloom filter〕`10.1145/362686.362692`（**8782**/CR5788，CACM 13(7):422–426，1970；m 位位数组 + k 个哈希，ALLOWABLE false positive 下 O(1) 成员判定，内存/误报率权衡，≥500，data/harness/zhulong）/ Skip Lists: A Probabilistic Alternative to Balanced Trees〔Pugh〕`10.1145/78973.78977`（**1400**/CR788，CACM 33(6):668–676，1990；随机提升多层索引 + 无再平衡的期望 O(log n) 查找/插入/删除，有序索引与 MemTable 思想，≥500，data/harness/zhulong）/ Brewer's Conjecture and the Feasibility of Consistent, Available, Partition-Tolerant Web Services〔Gilbert-Lynch，CAP〕`10.1145/564585.564601`（**2552**/CR1181，ACM SIGACT News 33(2):51–59，2002；形式化证明分区发生时无法同时保证 C/A，至多三者取二（CAP 定理），≥500，data/harness/zhulong）；本轮归属：data +3 · harness +3 · zhulong +3 · pretrain/posttrain/vision/designflow/SLM 各 +0）
 **本轮快照**：累计 **812** 条（**r403 · 2026-12-12 09:0x +3 → 812**（承接 r402 的 #807–#809 = 809；B 轨补「并行加速上限 / 计算复杂度 / 页替换」三处真空白，均非 arXiv、OpenAlex + Crossref 双源被引 + DOI，条目级查重 0 命中）：Validity of the Single Processor Approach to Achieving Large Scale Computing Capabilities〔Amdahl〕`10.1145/1465482.1465560`（**5711**/CR2260，AFIPS SJCC 1967 pp.483–485，IBM；Amdahl 定律 `S=1/((1−f)+f/s)`，串行分数决定并行加速天花板，并行/分布式性能建模经典，≥500，pretrain/harness/zhulong）/ The Complexity of Theorem-Proving Procedures〔Cook〕`10.1145/800157.805047`（**8588**/CR3329，STOC '71 pp.151–158，University of Toronto；NP 类 + 多项式归约 + SAT 是 NP-完全（Cook 定理），EDA 等价检查/ATPG/形式验证难度的理论锚点，≥500，designflow/harness/zhulong）/ A Study of Replacement Algorithms for a Virtual-Storage Computer〔Belady〕`10.1147/sj.52.0078`（**2081**/CR1191，IBM Systems Journal 5(2):78–101，1966，IBM Watson；MIN/OPT 最优页替换算法 + trace 驱动命中率评测方法学，缓存/KV-cache 淘汰策略源头，≥500，data/harness/zhulong）；本轮归属：designflow +1 · harness +3 · data +1 · pretrain +1 · zhulong +3 · posttrain/vision/SLM 各 +0）
 **本轮快照（前一）**：累计 **809** 条（**r402 · 2026-12-12 06:0x +3 → 809**（承接 r401 的 #804–#806 = 806；B 轨补「硬件安全」三处真空白，均非 arXiv、OpenAlex + S2 + Crossref 三源被引 + DOI，条目级查重 0 命中）：Differential Power Analysis〔Kocher-Jaffe-Jun〕`10.1007/3-540-48405-1_25`（**7831**/CR4570/S2 19〔S2 低引重复条目，已标注〕，CRYPTO '99 LNCS pp.388–397；功耗差分统计恢复密钥，DPA/CPA 侧信道攻击奠基，≥500，designflow/data/harness/zhulong）/ A Survey of Hardware Trojan Taxonomy and Detection〔Tehranipoor-Koushanfar〕`10.1109/mdt.2010.7`（**1561**/S2 1412/CR1193，IEEE D&T 27(1):10–25，2010，UConn；触发/载荷/插入阶段分类 + 侧信道/逻辑/逆向检测综述，供应链可信权威，≥500，designflow/harness/data/zhulong）/ Physical Unclonable Functions for Device Authentication and Secret Key Generation〔Suh-Devadas〕`10.1145/1278480.1278484`（**2262**/S2 2645/CR744，DAC '07 pp.9–14，2007，Cornell/MIT；Arbiter PUF 不持久存密钥、上电重建，硬件信任根奠基，≥500，designflow/harness/data/zhulong）；本轮归属：designflow +3 · harness +3 · data +3 · zhulong +3 · pretrain/posttrain/vision/SLM 各 +0）
@@ -13672,3 +13673,48 @@
 | 与我们工作的关系 | **harness（主 · 长评测/多步 agent 任务建模为 saga：每步记补偿动作，失败逆序补偿已完成步骤而不整批重跑；与 ARIES #830 的 undo/部分回滚互补）/ data（次 · 长数据管线部分失败只补偿受影响步骤）/ zhulong（次 · 长时评测多轮/多 worker 部分回滚，避免整批作废）**。<b>动作</b>：① 把长评测/agent 多步执行拆成**显式步骤**，每步定义**补偿（撤销/清理）**动作，失败按**逆序补偿**；② 与 #830 ARIES **区分**：ARIES 是**崩溃恢复**（WAL redo/undo），saga 是**业务级长事务补偿**；③ 补偿动作要**幂等**并能记录已完成步骤（否则补偿会重复/漏）；④ 与 **ARIES(#830)/ 端到端论证(#827)/ 工作集(#829)** 合成「可恢复/可回退的长流程」工程判据。 |
 | 首次收录 | **2026-12-13**（r410 · 12:0x） |
 | 核验状态 | OpenAlex **`200`**（736；2 作者）+ Crossref **`200`**（432；SIGMOD '87 pp.249–259，1987）+ DOI `10.1145/38713.38742`；无 arXiv；PDF 因 ACM 付费墙**未取**（贡献据摘要/题名 + 领域公认表述，未逐字核原文）；条目级查重 0（Sagas 0 / `10.1145/38713.38742` 0）。 |
+
+## 834. A Simple Framework for Contrastive Learning of Visual Representations（SimCLR · 对比自监督表征学习）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | A Simple Framework for Contrastive Learning of Visual Representations |
+| 作者（前 3） | Ting Chen · Simon Kornblith · Mohammad Norouzi · Geoffrey Hinton（**Google Research / Google Brain**） |
+| 年份 | **2020** |
+| 会议 / 期刊 | **ICML 2020**（PMLR 119） |
+| 被引数 | **17560**（OpenAlex `10.48550/arxiv.2002.05709`，查询日 **2026-12-13**）— ≥500；Crossref 未收录（ICML/PMLR 无 DOI 登记，非「未查」） |
+| arXiv / DOI | **arXiv:2002.05709** ｜ abs <https://arxiv.org/abs/2002.05709> |
+| 一句话贡献 | 提出 **SimCLR**：不用专用架构与 memory bank 的**对比自监督学习**框架。对同一图做**强增强组合**（随机裁剪 + 颜色扰动等）得两张视图，经共享编码器 `f(·)` 与**可学习非线性投影头 `g(·)`**（representation `h=f(x)` → `z=g(h)`）后在 `z` 上用 **NT-Xent（归一化温度 softmax 对比损失）** 拉近正对、推远批内负对；系统消融表明 **①增强组合是定义有效预测任务的关键、②投影头显著提升表征质量、③对比学习比监督更吃大 batch 与更长训练**。线性探针随之大幅超越此前自监督方法。 |
+| 与我们工作的关系 | **vision（主 · 视觉编码器自监督预训练：增强配方（裁剪+颜色扰动）决定表征、`h`/`z` 投影头分离、大 batch 对比、linear-probe 评估协议；WaveView 视觉塔预训练可直接对照）/ data（次 · 把「增强」当数据信号：增强强度/组合即隐式数据配比；大 batch 与长训练的数据效率口径）/ harness（次 · linear-probe / 冻结表征评测，与全量微调分开报）**。<b>动作</b>：① 视觉塔自监督基线先复现「强增强组合 + 投影头 + NT-Xent」，别用单一增强；② 表征评测同时报 **linear probe** 与微调，区分「表征好」与「任务适配好」；③ 与 MAE / DINOv2 对照（生成式 vs 对比式），明确选型判据。 |
+| 首次收录 | **2026-12-13**（r411 · 15:0x） |
+| 核验状态 | arXiv `id_list` **`200`** + `application/atom+xml`（`published` 2020-02-13 / `updated` 2020-07-01，primary cs.LG，`comment` = ICML'2020）+ abs 页 **`200`**（44,465 B，`citation_title` 逐字核）；OpenAlex **`200`**（17,560；4 作者）；Crossref 无此条（PMLR 无 DOI）；PDF **未逐篇落盘**（贡献据 arXiv 官方摘要 + 公认表述）；条目级查重 0（SimCLR 标题 0 / `2002.05709` 0〔仅在他人条目被提及〕）。 |
+
+## 835. STaR: Bootstrapping Reasoning With Reasoning（自举推理 · 用自生成 rationale 反复微调）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | STaR: Bootstrapping Reasoning With Reasoning |
+| 作者（前 3） | Eric Zelikman · Yuhuai Wu · Jesse Mu · Noah D. Goodman（**Stanford University**） |
+| 年份 | **2022** |
+| 会议 / 期刊 | **NeurIPS 2022** |
+| 被引数 | **2429**（OpenAlex `10.48550/arxiv.2203.14465`，查询日 **2026-12-13**；Crossref 107〔DOI `10.52202/068431-1126` 会议论文集版〕）— ≥500 |
+| arXiv / DOI | **arXiv:2203.14465** ｜ abs <https://arxiv.org/abs/2203.14465> ｜ Crossref <https://doi.org/10.52202/068431-1126> |
+| 一句话贡献 | 提出 **STaR（Self-Taught Reasoner）**：只用**少量带 rationale 的样例** prompt 模型，对**大量无标注题**生成 step-by-step 推理；答对则保留、答错则**在给定正确答案（hint）下重生成 rationale（rationalization）**；再**在所有最终答对的 rationale 上微调**、循环迭代。无需构造大规模 rationale 数据集，即可让模型**从自己生成的推理中变强**；论文表 2 实测 GSM8K **5.8%（直接微调）→ 10.1%（无 rationalization）/ 10.7%（有 rationalization）**、CommonsenseQA **60.0% → 68.8% / 72.5%**，并在 CommonsenseQA 上接近微调一个 **30× 更大**的 SOTA 模型。 |
+| 与我们工作的关系 | **posttrain（主 · 自举推理 / 自生成轨迹训练，是「self-play RL + 拒绝采样微调」的前身：答对样本回灌、rationalization 补难例；可直接对照 RLVR/GRPO 的冷启动）/ harness（次 · 推理评测与「答对才留」过滤口径）/ zhulong（次 · 推理型任务的采样-过滤-微调循环与成本口径）/ data（次 · 少量种子 rationale + 大量无标注题的半监督扩数）**。<b>动作</b>：① 小模型（~2B）做 reasoning 自举时，先跑「STaR 式答对样本 rejection 微调」当**无 RL 的冷启动基线**，再上 GRPO，才能分离「自举」与「RL」的增益；② 明确 **rationalization 的过滤判据**（防倒推答案的伪 rationale）；③ 记录每轮**答对率/样本量/迭代数**，与 RL 的 rollout 预算对齐。 |
+| 首次收录 | **2026-12-13**（r411 · 15:0x） |
+| 核验状态 | arXiv `id_list` **`200`** + atom（`published` 2022-03-28 / `updated` 2022-05-20，primary cs.LG）+ abs 页 **`200`**（42,488 B）；OpenAlex **`200`**（2,429；4 作者，source = NeurIPS）；Crossref **`200`**（107；DOI `10.52202/068431-1126`）；数字 5.8→10.1/10.7 与 60.0→68.8/72.5 取自 **ar5iv HTML `200`（2,005,939 B）表 2** 逐字核；条目级查重 0（`2203.14465` 0）。 |
+
+## 836. An Extensible SAT-solver（MiniSat · 极简可扩展的 CDCL SAT 求解器）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | An Extensible SAT-solver |
+| 作者（前 3） | Niklas Eén · Niklas Sörensson（**Chalmers University of Technology**〔论文时〕） |
+| 年份 | **2004**（SAT 2003 会议论文集） |
+| 会议 / 期刊 | **Theory and Applications of Satisfiability Testing（SAT 2003）**，LNCS 2919, pp.502–518，Springer |
+| 被引数 | **2694**（OpenAlex `10.1007/978-3-540-24605-3_37`，查询日 **2026-12-13**；Crossref 1173）— ≥500 |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1007/978-3-540-24605-3_37> |
+| 一句话贡献 | 提出 **MiniSat**：一个**极简、可扩展、开源（MIT）**的 **CDCL SAT 求解器**。核心小而清晰、**易改**，定位为「研究与应用起点 / 嵌入其他工具的 SAT 后端」；**高度高效**（与 CNF 预处理器 SatELite 一起拿下 SAT 2005 竞赛全部工业组），并**原生支持增量 SAT 与非子句约束**，因此常被**模型检查器 / 通用约束求解器**当作后端。它把现代 CDCL 的关键工程（冲突分析 + 子句学习、基于活跃度的分支、重启、watched literals）收敛成一个可改造的最小基线，成为 EDA **形式验证 / 等价检查 / 约束求解**的常用底座。 |
+| 与我们工作的关系 | **designflow（主 · 造题/判分里的 SAT 约束求解：生成约束是否可满足、等价/形式检查、把 SAT 当可验证判分后端；确定性 + 超时口径）/ harness（次 · agent 工具链里的 SAT 求解步骤：可复现、超时归 infra、增量调用）/ zhulong（次 · 形式类任务评测的求解预算与判分口径）/ data（次 · 约束/规格数据生成时的可满足性过滤）**。<b>动作</b>：① 造题若含 SAT/等价类判分，用**固定版本 + 固定随机种子**的 MiniSat，记录确定性；② 求解超时**归 infra**（铁律 2），不当能力失败；③ 需要多次增量查询时用其**增量接口 + assumptions**，避免每次重建。 |
+| 首次收录 | **2026-12-13**（r411 · 15:0x） |
+| 核验状态 | OpenAlex **`200`**（2,694；2 作者）+ Crossref **`200`**（1,173；LNCS「Theory and Applications of Satisfiability Testing」pp.502–518，Springer，2004）+ DOI；无 arXiv；**特性据官方 `minisat.se` 页 `200`**（minimalistic / easy to modify / highly efficient / designed for integration / incremental SAT + non-clausal constraints），**论文 PDF 未取**（Springer 付费墙）；条目级查重 0（`An Extensible SAT-solver` 0 / DOI 0）。 |
