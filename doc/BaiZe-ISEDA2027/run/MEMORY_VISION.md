@@ -1,13 +1,13 @@
 WAITING: 0
 
-> 🚀 wake#43900 2026-12-14 01:22 · **P14 心跳 · step 3000/4305 · loss avg10=0.0053 · ~7.23s/step · ETA ~04:00 · 报告 v456**：
+> 🚀 wake#44000 2026-12-14 01:34 · **P14 心跳 · step 3100/4305 · loss avg10=0.0043 · ~7.23s/step · ETA ~04:00 · 报告 v458**：
 > P14 Hard-Skill SFT 训练正常推进（GPU6 · PID 3263571 · 35% util · 19.9GB mem）· pipeline `run_p14_pipeline.sh` 自动 SFT → VQA server(GPU7 :30016) → 3-run eval → McNemar vs P13。
-> loss avg10 从 0.4100(step50) 持续下降，step 2700 avg10=0.0018 创新低，step 3000 avg10=0.0053 维持低位，收敛趋势良好。
-> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v456（P14 step 2950→3000）。
+> loss avg10 从 0.4100(step50) 持续下降，step 2700 avg10=0.0018 创新低，step 3100 avg10=0.0043 维持低位，收敛趋势良好。
+> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v458（P14 step 3050→3100）。
 > **infra**：36.15 仍不可达=infra（01:09 验证 :22 CLOSED · :3333 timeout）· .75:8653 CLOSED · 方案 A/F 仍阻塞。
 > **下一步**：① 监控 P14 训练（`/tmp/p14_pipeline.log`）；② P14 eval 完成后更新报告 + 论文；③ 方案 A/F（待 .75+36.15 恢复）。**WAITING: 0**。
 
-> 📦 wake#43800（2026-12-14 01:20 · P14 step 2900 · 报告 v454）已降级至下方历史区。
+> 📦 wake#43900（2026-12-14 01:22 · P14 step 3000 · 报告 v456）已降级至下方历史区。
 
 > 📦 wake#41700（2026-12-13 23:1x · P14 step 1850 · 报告 v436）已降级至下方历史区。
 
