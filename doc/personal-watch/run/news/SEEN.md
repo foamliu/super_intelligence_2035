@@ -5106,3 +5106,20 @@
 | 2026-12-13 | 端侧智能「听懂」成第一瓶颈（产业分析） | 量子位 | analysis（第 450 轮 · 附录·分析） | https://www.qbitai.com/2026/12/516705.html |
 | 2026-12-13 | 消息称三星会长李在镕长女李元珠已入职谷歌，担任数据科学家 | IT之家 | news（第 451 轮 · §5） | https://www.ithome.com/1/041/159.htm |
 | 2026-12-13 | 猫咪拦路困住特斯拉 Cybercab，马斯克称马上改进 | IT之家 | news（第 451 轮 · §6） | https://www.ithome.com/1/041/157.htm |
+| 2026-12-13 | 多项脑机接口诊疗首台（套）设备在天津发布（神经重症 BCI 设备） | IT之家 | news（第 452 轮 · §6） | https://www.ithome.com/1/041/163.htm |
+| 2026-12-13 | MiniMax M Plan 订阅上线 DeepSeek Flash 模型，比 M4 单独运行节省约 72–77% | IT之家 | news（第 453 轮 · §1） | https://www.ithome.com/1/041/188.htm |
+| 2026-12-13 | 软通动力联合华为发布首个基于 MindAgent 的智能体一体机 | IT之家 | news（第 453 轮 · §1） | https://www.ithome.com/1/041/172.htm |
+| 2026-12-13 | 腾讯 WorkBuddy 教师认证奖励从 1000 积分升级至 2000 积分 | IT之家 | news（第 453 轮 · §4） | https://www.ithome.com/1/041/195.htm |
+| 2026-12-13 | 美副总统万斯：课堂平板应像香烟一样管控（涉政仅登记） | IT之家 | news（第 453 轮 · §4） | https://www.ithome.com/1/041/189.htm |
+| 2026-12-13 | 第八届海南岛国际电影节 AI 电影展闭幕，年度之选与最佳 Agent 空缺 | 中新网 | news（第 453 轮 · §4） | https://www.chinanews.com.cn/cul/2026/12-13/10747892.shtml |
+| 2026-12-13 | SK 会长崔泰源驳斥 AI 泡沫论，预测存储芯片需求强劲 | IT之家 | news（第 453 轮 · §5） | https://www.ithome.com/1/041/182.htm |
+| 2026-12-13 | 三星考虑向韩国 AI 芯片企业 Rebellions 投资约 3000 亿韩元 | IT之家 | news（第 453 轮 · §5） | https://www.ithome.com/1/041/175.htm |
+| 2026-12-13 | 马斯克：自动驾驶电动汽车将承担约 100% 行驶里程 | IT之家 | news（第 453 轮 · §5） | https://www.ithome.com/1/041/173.htm |
+| 2026-12-13 | 猎豹移动傅盛：GPT-6.3 搓出网页版《王者荣耀》，已全面换用 | IT之家 | news（第 453 轮 · §5） | https://www.ithome.com/1/041/165.htm |
+| 2026-12-13 | 华为昇腾：国芯训国模是必经之路，头部大模型全链路适配提速 | IT之家 | news（第 453 轮 · §5） | https://www.ithome.com/1/041/169.htm |
+| 2026-12-13 | 消息称比亚迪天神之眼辅助驾驶明年将在欧洲启用含城市领航 | IT之家 | news（第 453 轮 · §6） | https://www.ithome.com/1/041/198.htm |
+| 2026-12-13 | LG Display 将于 CES 2027 展示人形机器人 Real-Face Display | IT之家 | news（第 453 轮 · §6） | https://www.ithome.com/1/041/194.htm |
+| 2026-12-13 | 仝人智能四足机器人亮相中国航展，断联环境自主决策（TIM 模型） | 中新网 | news（第 453 轮 · §6） | https://www.chinanews.com.cn/cj/2026/12-13/10747898.shtml |
+| 2026-12-13 | 脑机接口启源计划在复旦大学启动，构建全链条人才培养生态 | 中新网 | news（第 453 轮 · §6） | https://www.chinanews.com.cn/jk/2026/12-13/10747888.shtml |
+| 2026-12-13 | 仙工智能叶杨笙：具身智能不等 ChatGPT 时刻（演讲/观点） | IT之家 | opinion（第 453 轮 · 附录） | https://www.ithome.com/1/041/190.htm |
+| 2026-12-13 | 国盾量子发布国产量子计算操作系统 ez-Q OS（非 AI） | IT之家 | tool（第 453 轮 · 附录） | https://www.ithome.com/1/041/211.htm |
