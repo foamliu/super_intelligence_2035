@@ -5,13 +5,14 @@
 
 WAITING: 0
 
-> 🔴 **wake1730（2026-12-14 10:00 · sandbox .75 STILL DOWN · no actionable · exit）**：
-> - **Sandbox .75**: `ping` from 36.15 = **100% packet loss** (unchanged since wake1729). `curl -m 15` to :8664 = timeout. **Host fully unreachable >48h** (down since ~12-12 16:20). Infra failure (铁律2), cannot fix without console/physical access.
-> - **Tunnel**: PID 3247842 alive (~15h19m, ppid=1, all 4 ports bound). Forwarded ports OPEN on .17 (TCP) but HTTP hangs (backend .75 unreachable).
-> - **RAG :9003** = UP (health ok, 11744 docs). **MCP :18888** = listening (POST / = 404, normal). **GPU 0-3** = root SGLang Qwen3.8-27B (~44GB/卡). **GPU 4-6** = ALL FREE. **GPU 7** = 6.2GB (vision).
-> - **Survey2**: all 9 codegen done. 8 `infra_fail=True` (blocked sandbox), 1 `capability_fail` (granite=0 .py). Reeval script `baize_posttrain_survey2_reeval.sh` ready. **Blocked on sandbox.**
-> - **Git**: unmerged files from other lines (UU MEMORY_DATA.md / MEMORY_HARNESS.md / daily-memories-harness/2026-12-14.md) — not touched. Using object-library method for posttrain-only commit.
-> - **Next wake**: `ssh -p 3333 app.e0031982@localhost 'ping -c 2 -W 3 10.129.32.75'` — if 0% loss → `curl -m 15 -X POST http://127.0.0.1:8664/v1/run_code -d '{"code":"print(2+2)"}'`; if HTTP responds → run `baize_posttrain_survey2_reeval.sh`; else exit.
+> 🔴 **wake1731（2026-12-14 10:07 · sandbox .75 STILL DOWN · no actionable · exit）**：
+> - **Sandbox .75**: `ping` from 36.15 = **100% packet loss** (unchanged). `curl -m 15` to :8664 = timeout. **Host down >48h** (since ~12-12 16:20). Infra failure (铁律2).
+> - **Tunnel**: PID 3247842 alive (~15.4h, ppid=1). Forwarded ports TCP-open on .17 but HTTP hangs.
+> - **RAG :9003** = UP (11744 docs). **MCP :18888** = listening. **GPU 0-3** = root SGLang Qwen3.8-27B. **GPU 4-6** = ALL FREE. **GPU 7** = 6.2GB (vision).
+> - **Survey2**: all 9 codegen done. 8 `infra_fail=True` (blocked sandbox), 1 `capability_fail` (granite=0 .py). Reeval script ready. **Blocked on sandbox.**
+> - **Next wake**: `curl -m 15 -X POST http://127.0.0.1:8664/v1/run_code -d '{"code":"print(2+2)"}'`; if HTTP responds → run `baize_posttrain_survey2_reeval.sh`; else exit.
+
+> 📦 **wake1726-1730（2026-12-14 04:50-10:00 · sandbox .75 down · no actionable · all exit）**→ superseded by wake1731. 要点：same state throughout, .75 host unreachable, all survey2 codegen done, reeval blocked.
 
 > 📦 **wake1728（2026-12-14 09:35 · sandbox .75 ports LISTENING but service hung · no actionable · exit）**→ superseded by wake1729.
 > - **Sandbox .75**: `ping` from .17 = 0% loss (0.3ms). SSH to 36.15 (port 3333) works; from 36.15, `ss -tlnp` on .75 shows ports **8652+8668 LISTENING** (previously reported "all closed" was inaccurate — ports are open but service is hung). Direct `curl -m 10 http://10.129.32.75:8652/v1/run_code` from 36.15 = **timeout** (0 bytes). SSH to .75:22 from 36.15 = **timeout**. **Infra failure (铁律2)** — service behind ports is hung, cannot restart without .75 access.
