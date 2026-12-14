@@ -1779,3 +1779,7 @@ WAITING: 0（r2279: infra×44 P0 DEFER 续·0 新 case·GET /api/fixing HTTP200 
 ### 归档块 · 2026-12-15 r2389 瘦身 · A
 
 → r2388 详块(已闭合·infra×152 P0 DEFER 心跳轮·0 改动·同签名 :8670 timeout): 开工 GET /api/fixing(fetch Bearer forge-agent-2026)→ `{"cases":[]}` shard A=0 确认 P0 A 全 CLEARED（连续）。.75 fresh 探针(open_session reachA_r2388 → error_log "timeout (600s) talking to sandbox at http://10.129.32.75:8670/v1/open_session", 同签名 r2232→r2388 ~152 轮)→ 造题+scansync+fullscan(11-28用户令)三 BLOCKED(铁律2 降级跳过 🚫能力结论)。paper compile PASS(pdflatex exit0 12p 234468B 0 undef 0 err 同 r2374)。离线工作全 COMPLETE 无 drift(ledger stats covered755/35345 2.1%, 已动过1221=case755+parked463+claimed3, 3 claimed 无 deepread, 0 parked-with-deepread, 709 deepreads exhausted)。本轮 0 改动 case, 仅 MEMORY+daily 心跳。原文见 daily_A_2026-12-15.md r2388 节·r2387 详块同签名已折叠入 ARCHIVE
+
+## 归档块 · 2026-12-15 r2390 瘦身 · A
+
+→ r2389 详块(已闭合·infra×153 P0 DEFER 心跳轮·0 改动·同签名 :8670 timeout): 开工 GET /api/fixing(fetch Bearer forge-agent-2026)→ `{"cases":[]}` shard A=0 确认 P0 A 全 CLEARED（连续）。.75 fresh 探针(open_session reachA_r2389 → error_log "timeout (600s) talking to sandbox at http://10.129.32.75:8670/v1/open_session", 同签名 r2232→r2389 ~153 轮)→ 造题+scansync+fullscan(11-28用户令)三 BLOCKED(铁律2 降级跳过 🚫能力结论)。paper compile PASS(pdflatex exit0 12p 234468B 0 undef 同 r2374)。离线工作全 COMPLETE 无 drift(ledger stats covered755/35345 2.1%, 已动过1221=case755+parked463+claimed3, 3 claimed 无 deepread, 0 parked-with-deepread, 709 deepreads exhausted)。本轮 0 改动 case, 仅 MEMORY+daily 心跳。原文见 daily_A_2026-12-15.md r2389 节·r2388 详块同签名已折叠入 ARCHIVE
