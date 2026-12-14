@@ -24,7 +24,7 @@ import json, glob, os, sys
 from math import comb
 
 run_tag, model, jobs_root, here = sys.argv[1:5]
-arms = ["zhulong","zhulong","zhulong-policy","zhulong-policy","cline-patched","qiming"]
+# arm key = 唯一臂名（arm_disp），jobs dir 按 arm 下标 jobs_arm<i>_<run_tag>（launch 脚本写入）
 arm_disp = ["zhulong-none-low","zhulong-none-medium","zhulong-policy-low","zhulong-policy-medium","cline-patched-medium","qiming"]
 arm_meta = ["无policy/low","无policy/medium","policy/low","policy/medium","无policy/medium","N/A"]
 
@@ -33,10 +33,11 @@ official = sorted(d for d in os.listdir(TB_DIR)
                   if os.path.isdir(os.path.join(TB_DIR, d)) and not d.startswith("."))
 N_OFF = len(official)  # 89
 
-matrix = {}; errstat = {}; total_trials = {}
-for h in arms:
+matrix = {}; errstat = {}; cover = {}
+for i, h in enumerate(arm_disp):
     errstat[h] = {}
-    jd = f"{jobs_root}/jobs_{h}_{run_tag}"
+    jd = f"{jobs_root}/jobs_arm{i}_{run_tag}"
+    cover[h] = len(glob.glob(f"{jd}/*/result.json"))
     for rf in glob.glob(f"{jd}/*/result.json"):
         r = json.load(open(rf))
         for ev in r.get("stats", {}).get("evals", {}).values():
@@ -59,13 +60,6 @@ for t in official:
     matrix.setdefault(t, {})
 
 def rate(h): return sum(1 for t in tasks if matrix[t].get(h) == 1)
-
-# 每臂 result.json 覆盖题数（防未收口就出分）
-cover = {}
-for h in arms:
-    jd = f"{jobs_root}/jobs_{h}_{run_tag}"
-    n = len(glob.glob(f"{jd}/*/result.json"))
-    cover[h] = n
 
 def mcnemar(a, b):
     n01 = sum(1 for t in tasks if matrix[t].get(a) == 0 and matrix[t].get(b) == 1)
@@ -104,7 +98,7 @@ H.append(f'<div class="tldr"><h3>6 臂与 SWE-bench 6×500 一致：</h3><ul>'
 H.append('<h2>一、结果总表（分母 = 官方 89 题）</h2><div class="card"><table>')
 H.append('<tr><th>arm</th><th>harness</th><th>policy/thinking</th><th>Pass@1</th><th>通过率</th><th>result.json 覆盖</th><th>异常数</th></tr>')
 rows = []
-for i, h in enumerate(arms):
+for i, h in enumerate(arm_disp):
     r = rate(h)
     pct = r / N_OFF * 100
     rows.append((r, i, h))
@@ -117,13 +111,13 @@ H.append('<h2>二、逐题配对 McNemar（可评测子集）</h2><div class="ca
 H.append('<tr><th class="l">A</th><th class="l">B</th><th>A失B过</th><th>A过B失</th><th>p</th></tr>')
 for i in range(6):
     for j in range(i + 1, 6):
-        p, n01, n10 = mcnemar(arms[i], arms[j])
+        p, n01, n10 = mcnemar(arm_disp[i], arm_disp[j])
         H.append(f'<tr><td class="l">{arm_disp[i]}</td><td class="l">{arm_disp[j]}</td><td>{n01}</td><td>{n10}</td><td>{sig(p)}</td></tr>')
 H.append('</table></div>')
 
 H.append('<h2>三、异常（infra）归因</h2><div class="card"><table>')
 H.append('<tr><th class="l">harness</th><th class="l">异常类型</th><th>数量</th></tr>')
-for h in arms:
+for h in arm_disp:
     for et, cnt in sorted(errstat[h].items(), key=lambda x: -x[1]):
         H.append(f'<tr><td class="l">{h}</td><td class="l">{et}</td><td>{cnt}</td></tr>')
 H.append('</table><p>infra 异常（429/quota/timeout/env）不计入 Pass@1（铁律 2）。</p></div>')
@@ -138,7 +132,7 @@ print(f"WROTE {out} ({len(html)} bytes)")
 
 # 控制台 summary
 print(f"\n=== TerminalBench 6x89 summary ({run_tag}) ===")
-for i, h in enumerate(arms):
+for i, h in enumerate(arm_disp):
     r = rate(h)
     print(f"  arm{i} {arm_disp[i]:22s} {r}/{N_OFF} ({r/N_OFF*100:.1f}%)  cover={cover[h]}  err={sum(errstat[h].values())}")
 PYEOF
