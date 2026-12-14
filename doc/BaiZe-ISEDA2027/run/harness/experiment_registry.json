@@ -51,15 +51,15 @@
       "launcher": "launch_swebench_6x500_any_model.sh"
     },
     {
-      "id": "doubao_terminalbench_6x82",
+      "id": "doubao_terminalbench_6x89",
       "model": "doubao-seed-2.0-pro-cloud",
       "benchmark": "terminalbench_2_1",
       "n_arms": 6,
-      "n_cases": 82,
+      "n_cases": 89,
       "port_base": 9150,
-      "run_tag": "1214_doubao_tb6x82",
-      "launcher": "TODO: terminalbench 用单独 launcher（评测集不是 SWE-bench，见 terminalbench/ 目录）",
-      "note": "TerminalBench2.1 评测集已在 terminalbench/ 目录，需要单独的 launch/eval 流程"
+      "run_tag": "1214_doubao_tb6x89",
+      "launcher": "launch_terminalbench_6x89_any_model.sh",
+      "note": "TerminalBench 2.1 = 89 题（用户 2026-12-14 定稿，82 记错）。6 臂与 SWE-bench 6x500 一致：arm0/1 zhulong 无policy low/medium、arm2/3 zhulong-policy low/medium、arm4 cline-patched medium、arm5 qiming N/A。数据 ~/terminal-bench/（89 task dirs，task-name__随机后缀）+ jobs 落 run/harness/terminalbench/jobs_*。docker/trial 框架（harbor），不复用 run_verified_full.py。"
     }
   ]
 }
