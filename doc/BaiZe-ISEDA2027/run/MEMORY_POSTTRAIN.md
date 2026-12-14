@@ -5,13 +5,15 @@
 
 WAITING: 0
 
-> 🔴 **wake1727（2026-12-14 09:28 · sandbox .75 still all TCP ports closed · no actionable · exit）**：
-> - **Sandbox .75**: curl `http://127.0.0.1:8664/v1/run_code` timeout (exit=28). `ping 10.129.32.75` from .17 = 0% packet loss (0.4ms) but ALL TCP ports (22/8652/8664/8665/8668/8669) CLOSED. **Infra failure (铁律2)**.
-> - **RAG :9003** = UP (health ok, 11744 docs). **MCP :18888** = UP. **GPU 0-3** = root SGLang (~44GB/卡). **GPU 4-6** = ALL FREE (0-4 MiB). **GPU 7** = 6.2GB (vision). **Tunnel PID 3247842** alive. **git** = synced (2e5692b9e0, cleared stale rebase-apply + index.lock).
-> - **Survey2**: all 9 codegen done. 8 `infra_fail=True` (blocked sandbox), 1 `capability_fail` (granite-4.2-3b=0%, 0 .py files, model too weak). All models downloaded (no downloads in progress). Reeval script `baize_posttrain_survey2_reeval.sh` ready. **Blocked on sandbox.**
-> - **Next wake**: same curl canary. If HTTP responds → run `baize_posttrain_survey2_reeval.sh`; else exit.
+> 🔴 **wake1728（2026-12-14 09:35 · sandbox .75 ports LISTENING but service hung · no actionable · exit）**：
+> - **Sandbox .75**: `ping` from .17 = 0% loss (0.3ms). SSH to 36.15 (port 3333) works; from 36.15, `ss -tlnp` on .75 shows ports **8652+8668 LISTENING** (previously reported "all closed" was inaccurate — ports are open but service is hung). Direct `curl -m 10 http://10.129.32.75:8652/v1/run_code` from 36.15 = **timeout** (0 bytes). SSH to .75:22 from 36.15 = **timeout**. **Infra failure (铁律2)** — service behind ports is hung, cannot restart without .75 access.
+> - **Tunnel PID 3247842** alive (14:54h). Forwards: :8664→.75:8652 / :8665→.75:8668 / :8653→.75:8652 / :8669→.75:8668. All 4 forwarded ports OPEN on .17 (TCP probe OK) but HTTP hangs.
+> - **RAG :9003** = UP (health ok, 11744 docs). **MCP :18888** = listening (PID 3205280), POST / = 404 (wrong endpoint path, not an error). **GPU 0-3** = root SGLang Qwen3.8-27B (~44GB/卡). **GPU 4-6** = ALL FREE. **GPU 7** = 6.2GB (vision).
+> - **Git**: fetched new commits from other lines (77e70c2fce data, bc2390c941 pretrain, 64724b2e2a news, 40114717ac harness). Working tree has other-line changes (data/harness/pretrain/vision) — not touched.
+> - **Survey2**: all 9 codegen done. 8 `infra_fail=True` (blocked sandbox), 1 `capability_fail` (granite-4.2-3b=0%, 0 .py files). Reeval script `baize_posttrain_survey2_reeval.sh` ready. **Blocked on sandbox.**
+> - **Next wake**: `curl -m 15 -X POST http://127.0.0.1:8664/v1/run_code -d '{"code":"print(2+2)"}'` — if HTTP responds → run `baize_posttrain_survey2_reeval.sh`; else exit.
 
-> 📦 **wake1713-1726（2026-12-14 07:0x-15:0x · sandbox .75 down · repeated curl canary timeout · no actionable · all exit）**→ superseded by wake1727. 要点：same state throughout, .75 host pingable from .17 since wake1726 but TCP still closed, nemotron rerun V1-V5 PASS, reeval script ready but blocked.
+> 📦 **wake1713-1727（2026-12-14 07:0x-09:28 · sandbox .75 down · repeated curl canary timeout · no actionable · all exit）**→ superseded by wake1728. 要点：same state throughout, .75 host pingable from .17, nemotron rerun V1-V5 PASS, reeval script ready but blocked. wake1728 correction: .75 ports 8652+8668 ARE listening (not "all closed"), but service behind them is hung.
 
 > 📦 **wake1710（2026-12-14 06:25 · nemotron codegen redo COMPLETE V1-V4 PASS · eval BLOCKED sandbox down · vLLM killed GPU4 free · exit）**→ superseded by wake1711. 要点：nemotron codegen redo batch `2026_1214_041130` 79/158 codegen success, V1-V4 PASS, eval BLOCKED sandbox .75 down, summary+pertask saved, GPU4 freed.
 
@@ -89,9 +91,9 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake1727。**🟡 sandbox 10.129.32.75 host pingable from .17 but ALL TCP ports closed · all 9 survey2 codegen done · blocked on sandbox**。**完整 survey1 结果**：GLM-5.2(cloud)=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(capability) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain iter≈481k/700k ETA≈2027-01-03。
+- PHASE: posttrain-wake1728。**🟡 sandbox 10.129.32.75 ports 8652+8668 LISTENING but service hung (HTTP timeout) · all 9 survey2 codegen done · blocked on sandbox**。**完整 survey1 结果**：GLM-5.2(cloud)=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(capability) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain iter≈482k/700k ETA≈2027-01-03。
   - 已完成: P0-P3预备✅;R1-R211✅;A0 5-run✅;A1 5-run✅;**survey1 17模型全部闭合✅**;GLM-5.2 4-run✅(73.42%);**HTML 报告 17 模型最终版✅**;**survey2 codegen: 8 CLEAN(nemotron redo COMPLETE V1-V4 PASS, 79/158 codegen) + 1 capability(granite=0.py)**; V1-V4 audit done for all 9 models; reeval script ready.
-  - **阻塞**: sandbox 10.129.32.75 host NOT pingable from 36.15, ports 22/8652/8668 CLOSED. 10.251.36.75:22 open but no sandbox ports + SSH denied. Tunnel ports TCP-open on .17 but HTTP times out (stale SSH tunnel false positive). **Infra failure (铁律2)**. Reeval blocked for ALL 9 survey2 models.
+  - **阻塞**: sandbox 10.129.32.75 ports 8652+8668 LISTENING but service hung (HTTP timeout even from 36.15 direct curl). SSH to .75:22 from 36.15 = timeout (cannot restart service). **Infra failure (铁律2)**. Reeval blocked for ALL 9 survey2 models.
   - 下一步: **1) `curl -m 15 -X POST http://127.0.0.1:8664/v1/run_code` — if HTTP responds (not timeout): run `baize_posttrain_survey2_reeval.sh`; 2) 主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-03**。
   - GPU 現状: GPU0-3=root SGLang(Qwen3.8-27B TP4 ~44GB/卡) / GPU4-7=ALL FREE(0-4MiB)。
 - 阻塞: R0=诚实负结果(proxy reward 无方向信号);R2 5-run mean≈0.475% decisively负;RL 基座=MiniCPM5-2B/SFT step105。verl 0.4.0 GRPO 结论性 BLOCKED(自写单进程 GRPO loop 替代)。**正式 SFT/RL 阻塞于 pretrain ckpt ETA≈2027-01-03**。
