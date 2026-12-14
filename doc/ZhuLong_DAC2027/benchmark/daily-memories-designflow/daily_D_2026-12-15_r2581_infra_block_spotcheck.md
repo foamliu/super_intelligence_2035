@@ -41,3 +41,17 @@
 
 ## WAITING
 - WAITING: 0（下一轮 60s 后立即开下一条 case；真外部阻塞=.75 infra-block 已记 infra，非 WAITING）。
+
+## r2582 (2026-12-15 00:2x) — infra-block 心跳轮 + §4.4 WaveCompDivergenceExtractProduce-001 spot-check
+
+- P0 GET /api/fixing → cases=[] 全清, shard D=0 维持(自 r2449).
+- .75 infra-block r121: eda_flow open_session 135084ms→error_log "timeout (600s) talking to sandbox at http://10.129.32.75:8670/v1/open_session". 铁律 2 记 infra, 非能力结论, 自 r2462 起持续.
+- §4.4 offline spot-check WaveCompDivergenceExtractProduce-001(waveform, k_check/k_rationale/check_sha256/check_size None):
+  - check.py 17 substantive independent assertions (script present / py_compile / 11 B-conds fail_corner..cone_depths_traced / 4 anti-hardcode A-conds error_count/primary_net/t_div/cone_depths), k_check=17=k_rationale 对齐 test_rationale k=17.
+  - A/B 结构性不相交: A=dq0<0>/7err/835.017ns/5depth/SS0.88v-40c vs B=dqs0<2>/4err/1247.5ns/4depth/TT0.9v85c, 信号集/corner/温度/电压全异.
+  - negative_selftest 4 neg(core_deleted/naive_stub/print_only/hardcode_a)全 FAIL distinct{③B fail_corner got None / ③got SS0.0v0c / ⑭anti-hardcode A error_count 7≠4 / ③got SS0.88v-40c}+gold PASS. §4.9 三假全挡. print_only 击穿@⑭ A-run cross-input guard(脚本无视输入恒输出 B 值→A 拿到 B 的 4≠7).
+  - metadata-fix: k_check/k_rationale None->17, check_sha256/check_size None->595c150e/16346. additive only, check.py 零改 sha 595c150e 无 drift.
+  - SKIP_RUN deploy workdir clean 无 leak(attachments=['artifacts_A'], hidden B 不进 workdir), PreToolUse hook blocks=0.
+- EDA-Flow-Bench commit 1fe847742.
+- 全 D 工作线 CLOSED[DEDUP/anti-hardcode GAP=0(696,REVIEW 0 open)/CONTRACT P1+P2+P3/LIVE-NL 570/570 仅 WaveCmosAvg45-001 待.75 waveview/AUDIT-SELF 121/121].
+- 体积归档: r2579/r2580/r2581 full-text 搬 ARCHIVE「归档批次 r2582-释体积」+ r2576/r2577 pointer 精简, MEMORY 35142→32706 字节(31.9KB)达标.
