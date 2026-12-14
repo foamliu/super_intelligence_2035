@@ -1,6 +1,7 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
 WAITING: 1
+<!-- ✅ 2026-12-14 09:30 wake2025：例行巡检(无新令，续 wake2024)。✅ 6 predict driver 全活(ppid=1，etime~2h20m：5 run_verified_full workers=8 + 1 run_qiming_predict shard0 num-shards=1)+6 gw_proxy 全 UP。✅ bun cline 26 进程全 -m deepseek-v4-pro-cloud(0 回退 doubao/glm)。✅ 预测计数 arm0-4 total/real(>800B)=200/122、164/102、206/126、195/113、191/82，arm5=24 文件/5 real(wake2024 200/122、165/102、203/126、195/113、185/78、arm5 23/5)。✅ arm5 qiming 已越过 astropy 大 token 段 → 现 django-10554 [7/483] 推进中(此前卡 astropy 429 已缓解，最近 mtime 09:27 django-10097)。⚠️ RPM 429 持续：gw_proxy 429 log 行 arm0-5=2354/2271/2420/1701/2579/401(新增 ~60/52/52/50/60/11)，gw_proxy retry 自愈，非 quota 耗尽。✅ config hash model=deepseek-v4-pro-cloud run_tag=1213_deepseek6x500 ✓。✅ inbox 无本线新令(RUN366=posttrain/.17、RUN365=.29 均非本线)。✅ git fetch 后 ahead/behind=0/0，本线 0 自身改动。✅ 无 runaway。下一步：监控 6 臂收口(arm5 最慢)→eval_deepseek_6x500.sh(剥离 429 伪 patch)→gen_report(含模型身份核验节)→trace 归档。BLOCKED=无(arm5 astropy 已越过)。ERROR=0。WAITING=1(predict running)。 -->
 <!-- ✅ 2026-12-14 09:24 wake2024：例行巡检(无新令，续 wake2023)。✅ 6 predict driver 全活(ppid=1，etime~2h16m：5 run_verified_full workers=8 + 1 run_qiming_predict shard0 num-shards=1)+6 gw_proxy 全 UP(9100-9105)。✅ bun cline 27 进程全 -m deepseek-v4-pro-cloud(0 回退 doubao/glm)。✅ 预测计数 arm0-4 total/real(>800B)=200/122、165/102、203/126、195/113、185/78，arm5=23/5(wake2023 193/118、161/101、199/124、191/111、184/77、arm5 23/5；~6min 净 +7/+4/+4/+4/+1、real +4/+1/+2/+2/+1)。✅ quota_quarantine_1213_deepseek6x500 活跃(arm0-5=56/56/62/68/49/19，与 wake2023 持平)，0-token 空 patch 剥离落地执行中。⚠️ RPM 429 持续：gw_proxy 429 log 行 arm0-5=2294/2219/2368/1651/2519/390(新增 ~97/64/61/66/100/14)，gw_proxy retry 自愈，非 quota 耗尽。⚠️ arm5 qiming 仍卡 astropy 大 token 配额 429(23 case 仅 5 real>800B)，记 infra(铁律2)。✅ config hash model=deepseek-v4-pro-cloud run_tag=1213_deepseek6x500 ✓。✅ inbox 无本线新令(RUN366=posttrain/.17、RUN365=.29 traces 均非本线)。✅ git behind/ahead=0/0，本线 0 自身改动。✅ 无 runaway。下一步：监控 6 臂收口(arm5 最慢)→eval_deepseek_6x500.sh(剥离 429 伪 patch)→gen_report(含模型身份核验节)→trace 归档。BLOCKED=无(arm5 astropy 429 记 infra)。ERROR=0。WAITING=1(predict running)。 -->
 <!-- 📦 wake2023 例行巡检心跳原文 → daily-memories-harness/2026-12-14.md -->
 <!-- 📦 wake2022 例行巡检心跳原文 → daily-memories-harness/2026-12-14.md -->
@@ -119,9 +120,9 @@ WAITING: 1
 ```
 PHASE:        Phase 9 · 换模型复跑 SWE-bench Verified 6×500（run_tag=1213_deepseek6x500 · deepseek-v4-pro-cloud · 2026-12-13 用户令）
              已完成:       1211_doubao6x500 保全核验 PRESERVED(修 verify 脚本 qiming 计数 bug) · providers.json 加 deepseek provider(同 key 同网关) · canary 6 臂各 1 题全过(身份核验全 deepseek-v4-pro-cloud) · policy audit arm2 deny=1/arm3 deny=4/arm4=0 · preflight ALL PASS · config hash manifest(model=deepseek-v4-pro-cloud) · 全量 6×500 起跑(16:35 arm0-4 workers=8 + arm5 qiming) · gen_report 新增「模型身份核验」节 · quota 枯竭(19:36)后 209 空答隔离 · helper 自动重启 6 臂 resume(21:03:35) · quota 二次枯竭(00:17)后 ep2 隔离 106 空答/gitlink stub · restart helper(00:45) · quota 重置(≈02:03)后 helper attempt9 02:06:08 LAUNCH OK → 6 臂 checkpoint resume(arm0-4 loaded 131/100/110/117/112)
-                        当前动作:   wake2022 09:15 例行巡检：6 driver + 6 gw_proxy 全活(etime~2h06m)，done arm0-4=191/160/199/190/184(real 116/100/124/110/77)+arm5 22/4(卡 astropy 大 token 配额 429)，26 bun 全 deepseek-v4-pro-cloud 无回退，429 RPM 限流自愈(arm0-5 累计 2104/2105/2240/1524/2313/364)。
-                          下一步:     监控 6 臂收口(arm5 最慢，卡 astropy 大 token) → eval_deepseek_6x500.sh(剥离 429 伪 patch) → gen_report(含模型身份核验节) → trace 归档。
-                         阻塞:         无。历史 quota 已于 07:07 重置；arm5 qiming astropy 逐题 token 配额 429 记 infra 非能力。
+                        当前动作:   wake2025 09:30 例行巡检：6 driver + 6 gw_proxy 全活(etime~2h20m)，done arm0-4=200/164/206/195/191(real 122/102/126/113/82)+arm5 24 文件/5 real(已越过 astropy，现 django-10554 [7/483])，26 bun 全 deepseek-v4-pro-cloud 无回退，429 RPM 限流自愈(arm0-5 累计 2354/2271/2420/1701/2579/401)。
+                          下一步:     监控 6 臂收口(arm5 最慢) → eval_deepseek_6x500.sh(剥离 429 伪 patch) → gen_report(含模型身份核验节) → trace 归档。
+                         阻塞:         无。arm5 qiming 已越过 astropy 大 token 段，逐题 token 配额 429 记 infra 非能力。
            ERROR_COUNT:  0
 ```
 
