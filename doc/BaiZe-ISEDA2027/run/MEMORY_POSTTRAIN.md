@@ -5,13 +5,15 @@
 
 WAITING: 0
 
-> 🔴 **wake1719（2026-12-14 10:0x · sandbox .75 STILL down ~76h+ · curl timeout exit=28 · no actionable · exit）**：
-> - **Sandbox .75**: curl `http://127.0.0.1:8664/v1/run_code` timeout (exit=28, 0 bytes). Same state as wake1718. **Infra failure (铁律2)**.
-> - **All 9 survey2 models**: codegen done. Reeval script ready. **Blocked on sandbox.**
+> 🔴 **wake1720（2026-12-14 10:1x · sandbox .75 STILL down ~80h · curl timeout exit=28 · 10.251.36.75 SSH open but no sandbox ports · no actionable · exit）**：
+> - **Sandbox .75**: curl `http://127.0.0.1:8664/v1/run_code` timeout (exit=28). From 36.15: 10.129.32.75 ports 22+8652 CLOSED (100% packet loss). 10.251.36.75:22 OPEN but all sandbox ports (8652/8653/8664/8665/8668/8669) CLOSED, SSH denied (not our account). **Infra failure (铁律2)**.
+> - **All 9 survey2 models**: codegen done (8 with codegen + granite=0.py capability). Reeval script `baize_posttrain_survey2_reeval.sh` ready. **Blocked on sandbox.**
+> - **nemotron rerun1**: V1-V5 PASS, 79/158 codegen, infra_fail (sandbox down). Original survey2_run1 was FRAUD (providers.json→glm-5.2 cloud).
+> - **GPU**: GPU4=FREE(0MiB) / GPU5=FREE(4MiB) / GPU6-7=FREE(0MiB) / GPU0-3=root SGLang.
 > - **Next wake**: same curl canary. If HTTP responds → run `baize_posttrain_survey2_reeval.sh`; else exit. Main SFT/RL blocked pretrain ckpt ETA≈2027-01-03.
 > - **git note**: unmerged `MEMORY_PRETRAIN_2B.md` (pretrain line conflict) — NOT posttrain file, left untouched.
 
-> 📦 **wake1718（2026-12-14 09:3x · sandbox .75 ALL ports CLOSED incl SSH 22 · ~72h+ · no actionable · exit）**→ superseded by wake1719. 要点：same state, sandbox still down, no actionable.
+> 📦 **wake1718（2026-12-14 09:3x · sandbox .75 ALL ports CLOSED incl SSH 22 · ~72h+ · no actionable · exit）**→ superseded by wake1720. 要点：same state, sandbox still down, no actionable.
 
 > 📦 **wake1717（2026-12-14 07:46 · sandbox .75 STILL down ~72h+ · curl timeout exit=28 · no actionable · exit）**→ superseded by wake1718. 要点：same state, sandbox still down, no actionable.
 
@@ -97,11 +99,11 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake1719。**🟡 sandbox 10.129.32.75 STILL down ~76h+ · curl timeout exit=28 · all 9 survey2 codegen done · blocked on sandbox**。**完整 survey1 结果**：GLM-5.2(cloud)=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(capability) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain iter≈481k/700k ETA≈2027-01-03。
+- PHASE: posttrain-wake1720。**🟡 sandbox 10.129.32.75 STILL down ~80h · curl timeout exit=28 · all 9 survey2 codegen done · blocked on sandbox**。**完整 survey1 结果**：GLM-5.2(cloud)=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite=0%(capability) > Phi-4-mini=0%(infra) > Llama-3.2-3B=0%(infra)。pretrain iter≈481k/700k ETA≈2027-01-03。
   - 已完成: P0-P3预备✅;R1-R211✅;A0 5-run✅;A1 5-run✅;**survey1 17模型全部闭合✅**;GLM-5.2 4-run✅(73.42%);**HTML 报告 17 模型最终版✅**;**survey2 codegen: 8 CLEAN(nemotron redo COMPLETE V1-V4 PASS, 79/158 codegen) + 1 capability(granite=0.py)**; V1-V4 audit done for all 9 models; reeval script ready.
-  - **阻塞**: sandbox 10.129.32.75 host NOT pingable from 36.15, ports 22/8652/8668 CLOSED. Tunnel ports appear TCP-open on .17 but HTTP times out (stale SSH tunnel false positive). **Infra failure (铁律2)**. Reeval blocked for ALL 9 survey2 models.
+  - **阻塞**: sandbox 10.129.32.75 host NOT pingable from 36.15, ports 22/8652/8668 CLOSED. 10.251.36.75:22 open but no sandbox ports + SSH denied. Tunnel ports TCP-open on .17 but HTTP times out (stale SSH tunnel false positive). **Infra failure (铁律2)**. Reeval blocked for ALL 9 survey2 models.
   - 下一步: **1) `curl -m 15 -X POST http://127.0.0.1:8664/v1/run_code` — if HTTP responds (not timeout): run `baize_posttrain_survey2_reeval.sh`; 2) 主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-03**。
-  - GPU 現状: GPU0-3=root SGLang(Qwen3.8-27B TP4 ~44GB/卡) / GPU4=FREE(0MiB) / GPU5=FREE(4MiB) / GPU6=5GB(vision) / GPU7=FREE。
+  - GPU 現状: GPU0-3=root SGLang(Qwen3.8-27B TP4 ~44GB/卡) / GPU4-7=FREE(0-4MiB)。
 - 阻塞: R0=诚实负结果(proxy reward 无方向信号);R2 5-run mean≈0.475% decisively负;RL 基座=MiniCPM5-2B/SFT step105。verl 0.4.0 GRPO 结论性 BLOCKED(自写单进程 GRPO loop 替代)。**正式 SFT/RL 阻塞于 pretrain ckpt ETA≈2027-01-03**。
 - 未完成指令: **wake1440 用户令**（survey 复测+infra 清零+补充5模型）**全部闭合✅**。A=GLM-5.2 rerun4✅73.42%; B=17模型 trace 审查+infra 清零（3个0%模型=parser不兼容/服务器崩溃，无法清零，如实标注infra）; C=补充5模型全部完成（Qwen3.5-2B✅3.80%/MiniCPM5-2B✅39.87%/MiniCPM5-1B✅72.15%/MiniCPM5-15B-A2.5B SKIP(MoE)/Ministral-3-8B✅39.24%）+Llama-3.2-3B✅0%(infra)+Phi-4-mini✅0%(infra)+Granite✅0%(infra)。**1209 用户令 7 模型全部完成**。
 - git 铁律(condensed):⚠ NFS stale-ref:`git fetch`后**绝不用符号 ref `origin/main` read-tree**,改用**显式 hash**(`git rev-parse FETCH_HEAD`),read-tree 带 `--reset <hash>`+verify `diff --cached <hash>` 为空;⚠ 工作树在 NFS 巨大,`pull --rebase`/`reset --mixed` hang D-state⇒**纯对象库提交法**:temp-index(`GIT_INDEX_FILE=/tmp/idx git read-tree --reset <显式hash>`→`hash-object -w`+`update-index --add --cacheinfo` 仅本线文件→`write-tree`→`commit-tree -p <显式hash>`→`update-ref`→`git push`)+verify diff 只含本线文件否则 abort;⚠ push 前重 fetch+用最新 origin 重建 tree(wake687 force-push 教训)。提交前缀 posttrain;不用 -A,用 `git add -- <本线路径>`。
@@ -116,10 +118,10 @@ WAITING: 0
 | GPU | 端口 | served-model-name | 用途 | VRAM | 状态 |
 |:--:|:--:|:--|:--|:--:|:--|
 | 0-3 | 8099 | qwen3.8-27b | root SGLang Qwen3.8-27B TP4 | ~44GB/卡 | ✅ root 占用 |
-| 4 | — | — | FREE (nemotron vLLM killed) | 0 | ✅ 空闲 |
+| 4 | — | — | FREE | 0 | ✅ 空闲 |
 | 5 | — | — | 空闲 | 4 | ✅ 空闲 |
 | 6 | — | — | 空闲 (0MiB) | 0 | ✅ 空闲 |
-| 7 | — | — | vision (12593MB, 35% util) | 12593 | 🚫 不碰 |
+| 7 | — | — | 空闲 (0MiB) | 0 | ✅ 空闲 |
 
 > **GLM-4-9B-Chat**：`/nas_data/app.e0031982/models/glm-4-9b-chat`（model_type=chatglm, vLLM 0.33.0 原生支持）。⚠ vLLM serve 用 `--tool-call-parser glm45`（应为 `glm4`）⇒ **全 158 题 0 py files=INFRA(parser mismatch)**, 非能力结论。batch 113123 providers.json 正确(glm-4-9b-chat@:8096), 但 parser 错误致 tool call 不工作。
 > **Mistral-Small-3.1-24B-Instruct**：48GB bf16 > A40 46GB 单卡 ⇒ **--quantization fp8**（≈24GB，可装下）。下载 COMPLETE。multimodal(Mistral3ForConditionalGeneration+Pixtral vision)，text-only 评测。
