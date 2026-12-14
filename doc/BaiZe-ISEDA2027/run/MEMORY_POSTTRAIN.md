@@ -5,7 +5,15 @@
 
 WAITING: 0
 
-> 🔴 **wake1728（2026-12-14 09:35 · sandbox .75 ports LISTENING but service hung · no actionable · exit）**：
+> 🔴 **wake1729（2026-12-14 09:43 · sandbox .75 HOST DOWN · no actionable · exit）**：
+> - **Sandbox .75 DEGRADED FURTHER**: `ping` from 36.15 = **100% packet loss** (was 0% loss at wake1728). SSH to .75:22 from 36.15 = timeout. `curl` from 36.15 to `10.129.32.75:8652` = timeout. **Host is now fully unreachable, not just service hung.** Infra failure (铁律2), cannot fix without console/physical access.
+> - **Tunnel**: PID 3247842 alive (~15h, ppid=1, has all 4 ports :8664/:8665/:8653/:8669 bound). Killed stale duplicate PID 3249219 (ppid=1, same forwarding, couldn't bind ports). All forwarded ports OPEN on .17 (TCP probe OK) but HTTP hangs (backend .75 unreachable).
+> - **RAG :9003** = UP (health ok, 11744 docs). **MCP :18888** = "Not Found" on POST / (listening, normal). **GPU 0-3** = root SGLang Qwen3.8-27B (~44GB/卡). **GPU 4-6** = ALL FREE. **GPU 7** = 6.2GB (vision).
+> - **Survey2**: all 9 codegen done. All 4 downloaded models (Nemotron/granite-4.2-3b/LFM2.5-8B-A1B/LFM2.5-2.6B) confirmed in `/nas_data/app.e0031982/models/`. 8 infra_fail (blocked sandbox), 1 capability_fail (granite=0%). Reeval script `baize_posttrain_survey2_reeval.sh` (191 lines) ready. **Blocked on sandbox.**
+> - **Git**: latest origin/main = 223dfe98bc (pretrain heartbeat). No new user orders in ops/inbox. Working tree clean for posttrain files.
+> - **Next wake**: `ssh -p 3333 app.e0031982@localhost 'ping -c 2 -W 3 10.129.32.75'` — if 0% loss → sandbox host back, then `curl -m 15 -X POST http://127.0.0.1:8664/v1/run_code -d '{"code":"print(2+2)"}'` to test service; if HTTP responds → run `baize_posttrain_survey2_reeval.sh`; else exit.
+
+> 📦 **wake1728（2026-12-14 09:35 · sandbox .75 ports LISTENING but service hung · no actionable · exit）**→ superseded by wake1729.
 > - **Sandbox .75**: `ping` from .17 = 0% loss (0.3ms). SSH to 36.15 (port 3333) works; from 36.15, `ss -tlnp` on .75 shows ports **8652+8668 LISTENING** (previously reported "all closed" was inaccurate — ports are open but service is hung). Direct `curl -m 10 http://10.129.32.75:8652/v1/run_code` from 36.15 = **timeout** (0 bytes). SSH to .75:22 from 36.15 = **timeout**. **Infra failure (铁律2)** — service behind ports is hung, cannot restart without .75 access.
 > - **Tunnel PID 3247842** alive (14:54h). Forwards: :8664→.75:8652 / :8665→.75:8668 / :8653→.75:8652 / :8669→.75:8668. All 4 forwarded ports OPEN on .17 (TCP probe OK) but HTTP hangs.
 > - **RAG :9003** = UP (health ok, 11744 docs). **MCP :18888** = listening (PID 3205280), POST / = 404 (wrong endpoint path, not an error). **GPU 0-3** = root SGLang Qwen3.8-27B (~44GB/卡). **GPU 4-6** = ALL FREE. **GPU 7** = 6.2GB (vision).
