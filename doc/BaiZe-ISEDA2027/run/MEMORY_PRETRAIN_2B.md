@@ -1,10 +1,10 @@
-WAITING: 0 — **🟢 训练健康(iter=483912/700k@12:43·step~8s·loss avg5=1.510·grad-norm avg5=0.092·lr=1e-3·loss-scale=1.0·0NaN·0OOM·16GPU全活(.12 8×83-100%/75GB + .29 8×100%/75GB)·482k ckpt✅(08:27落盘)·L1 480k ✅Avg=60.75%·L2 480k ✅Avg=22.67%·MiniCPM5-2B参照✅L1=66.12%/L2=58.50%·next ckpt=484k(~88步×8s≈12min)·next eval=490k·ETA~2027-01-03**
+WAITING: 0 — **🟢 训练健康(iter=483945/700k@12:50·step~8s·loss avg20=1.4807·grad-norm avg5=0.0886·lr=1e-3·loss-scale=1.0·0NaN·0OOM·16GPU全活(.12 8×90-100%/75GB + .29 8×95-100%/75GB)·482k ckpt✅·L1 480k ✅Avg=60.75%·L2 480k ✅Avg=22.67%·MiniCPM5-2B参照✅L1=66.12%/L2=58.50%·next ckpt=484k(~55步×8s≈7min)·next eval=490k·ETA~2027-01-03**
 
 > MiniCPM5-2B 参照 L1 Avg=66.12% / L2 Avg=58.50%（llama.cpp, limit=100）
 
-> 📋 **心跳（12:43·12-14）· ✅ 训练健康·iter=483912/700k(TB step=483912@12:43·loss avg5=1.5098·grad-norm avg5=0.0920·lr=0.001000·loss-scale=1.0·0NaN·0OOM)·pretrain_launcher alive(.12 PID2003902 torchrun + .29 workers·master_addr=10.239.2.12·rank0=.12/rank1=.29·blockwise FP8·flash)·.12 GPU 8×83-100%/75GB + .29 GPU 8×100%/75GB·TB events active(modified 12:43)·482k ckpt✅(08:27落盘·save-interval=2000)·next ckpt=484k(ETA~12:55·~88步×8s≈12min from 12:43)·L1 480k ✅COMPLETE Avg=60.75%·L2 480k ✅COMPLETE Avg=22.67%·L1 autoqueue(PID3110126 alive·sleeping等490k)·L2 autoqueue(PID2611414 alive·sleeping等490k)·报告已刷新(含480k L1+L2+MiniCPM5-2B参照线✅)·所有用户令已完成·无新ops令(ops inbox RUN366=posttrain非本线)·ETA~2027-01-03(剩余~216088步×8s≈20.0天)·**下轮**:等484k ckpt落盘→等490k ckpt触发L1+L2 eval
+> 📋 **心跳（12:50·12-14）· ✅ 训练健康·iter=483945/700k(TB step=483945@12:50·loss avg20=1.4807·grad-norm avg5=0.0886·lr=0.001000·loss-scale=1.0·0NaN·0OOM)·pretrain_launcher alive(.12 PID2003902 torchrun + .29 workers·master_addr=10.239.2.12·rank0=.12/rank1=.29·blockwise FP8·flash)·.12 GPU 8×90-100%/75GB + .29 GPU 8×95-100%/75GB·TB events active·482k ckpt✅(save-interval=2000)·next ckpt=484k(ETA~12:57·~55步×8s≈7min from 12:50)·L1 480k ✅COMPLETE Avg=60.75%·L2 480k ✅COMPLETE Avg=22.67%·L1 autoqueue(PID3110126 alive·sleeping等490k)·L2 autoqueue(PID2611414 alive·sleeping等490k)·报告已刷新(含480k L1+L2+MiniCPM5-2B参照线✅)·所有用户令已完成·无新ops令(ops inbox RUN366=posttrain非本线)·ETA~2027-01-03(剩余~216055步×8s≈20.0天)·**下轮**:等484k ckpt落盘→等490k ckpt触发L1+L2 eval
 
-> 📦 08:00~12:28 12-14 心跳已归档（iter 481762→483799·step~8s·0NaN·L2 480k ✅COMPLETE·所有用户令已完成·无新ops令）
+> 📦 08:00~12:43 12-14 心跳已归档（iter 481762→483912·step~8s·0NaN·L2 480k ✅COMPLETE·所有用户令已完成·无新ops令）
 
 > 📋 **心跳（08:00·12-14）· ✅ 训练健康·iter=481762/700k(loss=1.5498·0NaN·16GPU全活)·L2 480k humaneval 29/100 pass@1=44.8% → 已归档
 > 📋 **心跳（08:10·12-14）· ✅ 训练健康·iter≈481875/700k(step~8.0s·0NaN·0OOM·16GPU全活·.12 8×88-100%/75GB + .29 8×94-100%/75GB)·L2 480k humaneval 52/100 pass@1=44.2% → 已归档
@@ -84,4 +84,4 @@ WAITING: 0 — **🟢 训练健康(iter=483912/700k@12:43·step~8s·loss avg5=1.
 
 **当前数据口径**: TSV=`configs/blend_s2_preblend.tsv`(9src) · cursor=`cursor_offsets_350k_120shard.json` · 9src/120shard/web40/code40/math20
 
-**下一步**: 等484k ckpt落盘(~12:55)→等490k ckpt(ETA~02:00 Dec15)触发L1+L2 eval → 当前12:33
+**下一步**: 等484k ckpt落盘(~12:57)→等490k ckpt(ETA~02:00 Dec15)触发L1+L2 eval → 当前12:50
