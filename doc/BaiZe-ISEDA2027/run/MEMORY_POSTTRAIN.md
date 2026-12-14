@@ -5,14 +5,15 @@
 
 WAITING: 0
 
-> 🔴 **wake1731（2026-12-14 10:07 · sandbox .75 STILL DOWN · no actionable · exit）**：
-> - **Sandbox .75**: `ping` from 36.15 = **100% packet loss** (unchanged). `curl -m 15` to :8664 = timeout. **Host down >48h** (since ~12-12 16:20). Infra failure (铁律2).
-> - **Tunnel**: PID 3247842 alive (~15.4h, ppid=1). Forwarded ports TCP-open on .17 but HTTP hangs.
+> 🔴 **wake1732（2026-12-14 10:30 · sandbox .75 host UP but service HUNG · no actionable · exit）**：
+> - **Sandbox .75**: `ping` from .17 = **0% loss (0.3ms)** — host recovered at network layer. But `curl -m 10` to :8652 direct = **timeout**. SSH :22 from .17, jump host, and direct = **timeout**. **Service hung, not host down.** Infra failure (铁律2). Down since ~12-12 16:20 (>48h).
+> - **Tunnel**: PID 3247842 alive. Jump host (36.15 via localhost:3333) = SSH OK. But curl to .75:8652 from jump host = timeout.
 > - **RAG :9003** = UP (11744 docs). **MCP :18888** = listening. **GPU 0-3** = root SGLang Qwen3.8-27B. **GPU 4-6** = ALL FREE. **GPU 7** = 6.2GB (vision).
-> - **Survey2**: all 9 codegen done. 8 `infra_fail=True` (blocked sandbox), 1 `capability_fail` (granite=0 .py). Reeval script ready. **Blocked on sandbox.**
+> - **Survey2**: all 9 codegen done. 8 `infra_fail=True` (blocked sandbox), 1 `capability_fail` (granite=0 .py). Reeval script `baize_posttrain_survey2_reeval.sh` ready. **Blocked on sandbox.**
+> - **2026-12-09 survey models**: all 6 downloaded (Qwen3.5-4B/9B, gemma-4-E4B, Phi-4-mini, granite-4.2-8b, Ministral-3-8B). Not yet codegen'd — blocked on sandbox (沙盒 MCP is part of口径).
 > - **Next wake**: `curl -m 15 -X POST http://127.0.0.1:8664/v1/run_code -d '{"code":"print(2+2)"}'`; if HTTP responds → run `baize_posttrain_survey2_reeval.sh`; else exit.
 
-> 📦 **wake1726-1730（2026-12-14 04:50-10:00 · sandbox .75 down · no actionable · all exit）**→ superseded by wake1731. 要点：same state throughout, .75 host unreachable, all survey2 codegen done, reeval blocked.
+> 📦 **wake1726-1731（2026-12-14 04:50-10:07 · sandbox .75 down→host recovering · no actionable · all exit）**→ superseded by wake1732. 要点：.75 went from 100% packet loss (wake1731) to 0% loss (wake1732) but service still hung; all survey2 codegen done, reeval blocked.
 
 > 📦 **wake1728（2026-12-14 09:35 · sandbox .75 ports LISTENING but service hung · no actionable · exit）**→ superseded by wake1729.
 > - **Sandbox .75**: `ping` from .17 = 0% loss (0.3ms). SSH to 36.15 (port 3333) works; from 36.15, `ss -tlnp` on .75 shows ports **8652+8668 LISTENING** (previously reported "all closed" was inaccurate — ports are open but service is hung). Direct `curl -m 10 http://10.129.32.75:8652/v1/run_code` from 36.15 = **timeout** (0 bytes). SSH to .75:22 from 36.15 = **timeout**. **Infra failure (铁律2)** — service behind ports is hung, cannot restart without .75 access.
