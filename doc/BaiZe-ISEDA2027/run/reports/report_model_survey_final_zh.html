@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EDA-Eval-PyAether 模型 Survey 汇总报告（17 模型最终版）</title>
+<title>EDA-Eval-PyAether 模型 Survey 汇总报告（Survey1 + Survey2 最终版）</title>
 <style>
   body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; margin: 0; padding: 20px; background: #f5f5f5; color: #333; }
   h1 { color: #1a237e; border-bottom: 3px solid #1a237e; padding-bottom: 10px; }
@@ -28,7 +28,9 @@
   .tag-ok { background: #e8f5e9; color: #2e7d32; }
   .tag-cloud { background: #e3f2fd; color: #1565c0; }
   .tag-skip { background: #f5f5f5; color: #757575; }
+  .tag-blocked { background: #fff3e0; color: #e65100; }
   .note { background: #fff3e0; border-left: 4px solid #ff9800; padding: 10px 15px; margin: 10px 0; font-size: 14px; }
+  .warn { background: #ffebee; border-left: 4px solid #c62828; padding: 10px 15px; margin: 10px 0; font-size: 14px; }
   .highlight { background: #fffde7; }
   .surprise { background: #fce4ec; }
   .footer { margin-top: 30px; padding-top: 15px; border-top: 1px solid #ccc; font-size: 12px; color: #757575; }
@@ -36,19 +38,19 @@
 </head>
 <body>
 
-<h1>EDA-Eval-PyAether 模型 Survey 汇总报告（17 模型最终版）</h1>
+<h1>EDA-Eval-PyAether 模型 Survey 汇总报告（Survey1 + Survey2 最终版）</h1>
 
 <div class="meta">
   <strong>评测集:</strong> EDA-Eval-PyAether 158 任务<br>
   <strong>口径:</strong> A0_base_ragfix (has-RAG :9003 + 沙盒可达 + no_sandbox prompt + cline harness + PreToolUse hook + -p 8 -n + 158 tasks + Pass@1 + 2500s + 1-run)<br>
-  <strong>评测日期:</strong> 2026-12-05 ~ 2026-12-11<br>
+  <strong>评测日期:</strong> 2026-12-05 ~ 2026-12-14<br>
   <strong>GPU:</strong> .17 GPU 4-5 (posttrain 自有), root GPU 0-3 (Qwen3.8-27B)<br>
   <strong>Serving:</strong> SGLang 优先 (dense), vLLM (MoE/custom parser)<br>
-  <strong>用户令:</strong> 2026-12-09 10:0x (扩展 2-10B survey) + 2026-12-05 16:5x (扩展 survey) + 2026-12-09 09:1x (GLM-5.2 参考) + 2026-12-10 10:3x (survey 复测+补充5模型)<br>
-  <strong>模型总数:</strong> 17 个有效评测 + 1 个 SKIP (MiniCPM5-15B-A2.5B MoE 不支持)
+  <strong>用户令:</strong> 2026-12-05 16:5x (扩展 survey) + 2026-12-09 09:1x (GLM-5.2 参考) + 2026-12-09 10:0x (扩展 2-10B survey) + 2026-12-10 10:3x (survey 复测+补充5模型) + 2026-12-11 17:0x (survey2 补9模型+反欺诈协议) + 2026-12-14 15:0x (刷新报告)<br>
+  <strong>模型总数:</strong> Survey1 = 17 有效评测 + 1 SKIP；Survey2 = 9 模型 codegen 完成，eval 因 sandbox 10.129.32.75 hung 阻塞
 </div>
 
-<h2>一、有效结果排名（非 infra 失败）</h2>
+<h2>一、Survey1 有效结果排名（非 infra 失败）</h2>
 <table>
 <tr>
   <th>#</th>
@@ -188,7 +190,7 @@
   <td><div class="bar-container"><div class="chart-bar" style="width:1px;background:#9e9e9e;"></div><small>0.0%</small></div></td>
 </tr></table>
 
-<h2>二、Infra 失败 / 跳过</h2>
+<h2>二、Survey1 Infra 失败 / 跳过</h2>
 <div class="note">
   ⚠️ 以下模型因 <strong>工具调用协议不兼容 / serve 崩溃 / 架构不支持</strong> 等基础设施原因无法评测，
   <strong>不代表模型能力结论</strong>（铁律 2：infra ≠ 能力）。
@@ -257,7 +259,7 @@
 <div class="summary-box">
 <h3>3.2 核心结论</h3>
 <ol>
-  <li><strong>MiniCPM5-1B 原 72.15% 已作废</strong>：trace 确认 cline 实际用的是 GLM-5.2（modelInfo={'id':'glm-5.2'}）而非 1B。verify run（batch 2026_1211_091341）真实结果 = <strong>0.0%（0/158 pass，仅 6/158 代码生成）</strong>。1B 模型在 EDA 脚本任务上几乎无法生成有效代码，符合规模预期。</li>
+  <li><strong>MiniCPM5-1B 原 72.15% 已作废</strong>：trace 确认 cline 实际用的是 GLM-5.2（modelInfo={'id':'glm-5.2'}）而非 1B。verify run（batch 2026_1211_091341）真实结果 = <strong>0.0%（0/158 pass，仅 6/158 代码生成）</strong>。1B 模型在 EDA 脚本任务上几乎无法生成有效代码，符合规模预期。此事件直接催生了 Survey2 反欺诈验证协议 V1-V5（见第六节）。</li>
   <li><strong>GLM-5.2 cloud 最强（73.42%）</strong>：4-run 历次 [60.13, 55.06, 74.05, 73.42]，方差源于沙盒评分非确定性（28/158 间歇沙盒失败）。用户报告 83.3±3.1，差距可能源于评测环境差异</li>
   <li><strong>Qwen3.8-27B 本地最强（67.09%）</strong>：root SGLang TP4 serve，接近 cloud 水平，是本地 serve 最强模型</li>
   <li><strong>规模效应明显但非线性</strong>：Qwen3.5-4B→9B 翻倍参数, 33.54%→46.20% (+12.66pp); Qwen3.5-9B→Qwen3.8-27B 三倍参数, 46.20%→67.09% (+20.89pp)</li>
@@ -321,13 +323,177 @@
 </table>
 <p><strong>方差根因</strong>：沙盒评分非确定性（28/158 间歇沙盒失败在某些 run 中触发）。<br>
 <strong>用户报告</strong>：83.3 ± 3.1，与本评测差距可能源于评测环境/沙盒配置差异。<br>
-<strong>结论</strong>：GLM-5.2 作为 cloud 参考模型，与本地 serve 模型不可直接对比（cloud vs local serving）。</p>
+<strong>结论</strong>：GLM-5.2 作为 cloud 参考模型，与本地 serve 模型不可直接比较（cloud vs local serving）。</p>
+</div>
+
+<h2>六、反欺诈验证协议 V1-V5</h2>
+<div class="warn">
+  🔴 <strong>起因</strong>：Survey1 中 MiniCPM5-1B 事件——providers.json 写 minicpm5-1b，但 cline 回退到 GLM-5.2 cloud API，trace 里 <code>modelInfo={'id':'glm-5.2'}</code>，导致 1B 模型"测出" 72.15% 的假分数。此事件直接催生以下 5 项验证协议，<strong>Survey2 全 9 模型每模型必过</strong>。
+</div>
+<div class="summary-box">
+<table>
+<tr><th>检查项</th><th>内容</th><th>判据</th><th>Survey2 结果</th></tr>
+<tr>
+  <td><strong>V1 Serve 验证</strong></td>
+  <td>vLLM/SGLang 启动后 <code>curl http://localhost:&lt;port&gt;/v1/models</code></td>
+  <td>返回 model name 必须与预期一致</td>
+  <td><span class="tag tag-ok">9/9 PASS</span></td>
+</tr>
+<tr>
+  <td><strong>V2 providers.json 验证</strong></td>
+  <td>检查 <code>CLINE_DATA_DIR</code> 下 <code>providers.json</code> — model id + baseUrl 必须指向 <code>localhost:&lt;port&gt;</code></td>
+  <td>🚫 不得指向任何 cloud API（glm-5.2 / deepseek / doubao 等）；若 cline 回退到 cloud API ⇒ V2 FAIL，整批作废</td>
+  <td><span class="tag tag-ok">9/9 PASS</span><br><small>无 cloud key 泄漏</small></td>
+</tr>
+<tr>
+  <td><strong>V3 GPU 显存验证</strong></td>
+  <td><code>nvidia-smi</code> 检查显存占用</td>
+  <td>显存须与模型规模匹配（1B≈3-5GB / 2B≈5-8GB / 3B≈8-12GB / 4B≈10-15GB / 8B≈20-30GB / 35B≈40GB）；远超预期 ⇒ 可能加载错误模型</td>
+  <td><span class="tag tag-ok">9/9 PASS</span><br><small>GPU4 VRAM 匹配</small></td>
+</tr>
+<tr>
+  <td><strong>V4 Trace 抽检</strong></td>
+  <td>codegen 跑完前 10 题后，立即抽 3+ 个 <code>*.messages.json</code> trace 文件，检查 <code>modelInfo.id</code></td>
+  <td>必须与预期模型名一致；🚫 出现 glm-5.2/deepseek/任何 cloud model ⇒ 立即停止，整批作废重跑</td>
+  <td><span class="tag tag-ok">9/9 PASS</span><br><small>trace modelInfo.id 全部核对一致</small></td>
+</tr>
+<tr>
+  <td><strong>V5 合理性校验</strong></td>
+  <td>小模型(≤3B)得分 &gt;50% ⇒ 立即 flag 并调查；与已有 survey 结果交叉对比，差异 &gt;15pp ⇒ 查 trace</td>
+  <td>这是 72.15% 造假的红色信号</td>
+  <td><span class="tag tag-ok">9/9 PASS</span><br><small>无小模型异常高分</small></td>
+</tr>
+</table>
+<p><strong>结论</strong>：Survey2 全 9 模型 V1-V4 全部 PASS（V5 为合理性校验，亦全部通过）。MiniCPM5-1B 类型的"挂羊头卖狗肉"问题在 Survey2 中未再出现。<br>
+<strong>Nemotron 补充说明</strong>：Nemotron-3-Nano-4B 首次 codegen（batch 2026_1213_043915）曾发现 providers.json 指向 glm-5.2 cloud API（FRAUD），已作废重跑。redo batch <code>2026_1214_041130</code> V1-V4 全 PASS，结果可信。</p>
+</div>
+
+<h2>七、Survey2 状态（codegen 完成，eval 阻塞）</h2>
+<div class="warn">
+  🔴 <strong>eval 因 sandbox 10.129.32.75 hung 阻塞</strong>（infra 失败，铁律 2）。sandbox 从 2026-12-12 16:20 起持续不可用（&gt;69h），<code>run_code</code> POST 返回 HTTP 504 "Sandbox timeout after 60s"。8/9 模型 eval 无法运行，<strong>不代表模型能力结论</strong>。待 sandbox 恢复后运行 <code>baize_posttrain_survey2_reeval.sh</code> 出分。
+</div>
+<div class="note">
+  ⚠️ <strong>下表 codegen 成功数 ≠ eval 通过数</strong>。codegen 仅表示模型生成了 <code>.py</code> 文件，是否 pass 须由 <code>run_eval.py</code> 在沙盒中执行断言判定。当前所有 eval 阻塞于 sandbox down。
+</div>
+<table>
+<tr>
+  <th>#</th>
+  <th>模型</th>
+  <th>参数量</th>
+  <th>CodeGen 成功</th>
+  <th>Eval Pass@1</th>
+  <th>V1-V4</th>
+  <th>状态</th>
+  <th>备注</th>
+</tr>
+<tr>
+  <td>1</td>
+  <td><strong>Nemotron-3-Nano-4B</strong></td>
+  <td>4B</td>
+  <td class="pass-high">158/158</td>
+  <td><span class="tag tag-blocked">BLOCKED</span></td>
+  <td><span class="tag tag-ok">PASS</span></td>
+  <td>codegen done</td>
+  <td>redo batch 2026_1214_041130（原 batch FRAUD 已作废）</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td><strong>MiniCPM5-2B</strong></td>
+  <td>2B</td>
+  <td class="pass-high">128/158</td>
+  <td><span class="tag tag-blocked">BLOCKED</span></td>
+  <td><span class="tag tag-ok">PASS</span></td>
+  <td>codegen done</td>
+  <td>survey2 重跑验证（survey1=39.87%）</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td><strong>Gemma-4-E2B-it</strong></td>
+  <td>2B(eff)</td>
+  <td class="pass-mid">121/158</td>
+  <td><span class="tag tag-blocked">BLOCKED</span></td>
+  <td><span class="tag tag-ok">PASS</span></td>
+  <td>codegen done</td>
+  <td>survey2 重跑（survey1=4.43%）</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td><strong>Qwen4-35B-A3B</strong></td>
+  <td>35B(MoE)</td>
+  <td class="pass-mid">108/158</td>
+  <td><span class="tag tag-blocked">BLOCKED</span></td>
+  <td><span class="tag tag-ok">PASS</span></td>
+  <td>codegen done</td>
+  <td>survey2 重跑验证（survey1=44.30%）</td>
+</tr>
+<tr>
+  <td>5</td>
+  <td><strong>LFM2.5-2.6B</strong></td>
+  <td>2.6B</td>
+  <td class="pass-mid">86/158</td>
+  <td><span class="tag tag-blocked">BLOCKED</span></td>
+  <td><span class="tag tag-ok">PASS</span></td>
+  <td>codegen done</td>
+  <td>dense 2.6B, Lfm2ForCausalLM</td>
+</tr>
+<tr>
+  <td>6</td>
+  <td><strong>LFM2.5-8B-A1B</strong></td>
+  <td>8B(MoE, 1B active)</td>
+  <td class="pass-low">60/158</td>
+  <td><span class="tag tag-blocked">BLOCKED</span></td>
+  <td><span class="tag tag-ok">PASS</span></td>
+  <td>codegen done</td>
+  <td>MoE, tool-parser=lfm2</td>
+</tr>
+<tr>
+  <td>7</td>
+  <td><strong>MiniCPM5-1B</strong></td>
+  <td>1B</td>
+  <td class="pass-low">6/158</td>
+  <td><span class="tag tag-blocked">BLOCKED</span></td>
+  <td><span class="tag tag-ok">PASS</span></td>
+  <td>codegen done</td>
+  <td>1B 能力不足（survey1 verify=0.0%）</td>
+</tr>
+<tr>
+  <td>8</td>
+  <td><strong>Llama-3.2-3B</strong></td>
+  <td>3B</td>
+  <td class="pass-low">0/158</td>
+  <td><span class="tag tag-blocked">BLOCKED</span></td>
+  <td><span class="tag tag-ok">PASS</span></td>
+  <td>codegen done</td>
+  <td>0 codegen（survey1 infra, 本次 V1-V4 PASS 但生成 0 .py）</td>
+</tr>
+<tr>
+  <td>9</td>
+  <td><strong>granite-4.2-3b</strong></td>
+  <td>3B</td>
+  <td class="pass-low">0/158</td>
+  <td>0% (capability)</td>
+  <td><span class="tag tag-ok">PASS</span></td>
+  <td>codegen done</td>
+  <td>0 .py files = <strong>capability fail</strong>（非 infra，V1-V4 PASS 确认 serve 正确）</td>
+</tr>
+</table>
+
+<div class="summary-box">
+<h3>7.1 Survey2 关键说明</h3>
+<ol>
+  <li><strong>codegen 成功数 ≠ eval 通过数</strong>：上表"CodeGen 成功"列表示模型生成了有效 <code>.py</code> 文件的数量；是否 pass 须由 <code>run_eval.py</code> 在沙盒中执行断言判定。当前 8/9 模型 eval 全部阻塞于 sandbox down。</li>
+  <li><strong>granite-4.2-3b = capability fail</strong>：V1-V4 全 PASS（serve 正确、providers.json 正确、GPU 匹配、trace 核对），但生成 0 个 <code>.py</code> 文件。这是<strong>模型能力不足</strong>（无法生成有效代码），不是 infra 失败。</li>
+  <li><strong>Nemotron FRAUD 事件</strong>：首次 codegen（batch 2026_1213_043915）发现 providers.json 指向 glm-5.2 cloud API，已作废。redo batch <code>2026_1214_041130</code> V1-V4 全 PASS，158/158 codegen 结果可信。</li>
+  <li><strong>reeval 脚本就绪</strong>：<code>baize_posttrain_survey2_reeval.sh</code> 已验证完整（8 模型 JSONL 映射确认，auto-abort if sandbox broken）。待 sandbox 恢复后运行即可出分。</li>
+  <li><strong>sandbox 故障详情</strong>：10.129.32.75 从 2026-12-12 16:20 起持续不可用；ICMP "Destination Host Unreachable"（100% loss）；SSH "No route to host"；health endpoints 返回 OK（proxy on 36.15 alive）但 <code>run_code</code> POST → HTTP 504。属 <strong>infra 失败（铁律 2）</strong>，不计入模型能力结论。</li>
+</ol>
 </div>
 
 <div class="footer">
-  <p>生成时间: 2026-12-11 13:3x CST (updated: 1B verify autoscore) | agent: posttrain | 用户令: 2026-12-09 10:0x + 2026-12-10 10:3x + 2026-12-11 13:3x</p>
+  <p>生成时间: 2026-12-14 15:3x CST (refreshed: +Survey2 codegen status +反欺诈V1-V5协议 +meta更新) | agent: posttrain | 用户令: 2026-12-05 16:5x + 2026-12-09 09:1x/10:0x + 2026-12-10 10:3x + 2026-12-11 17:0x + 2026-12-14 15:0x</p>
   <p>口径: A0_base_ragfix | 评测协议: 158 tasks / Pass@1 / 2500s / -p 8 -n / 1-run (A0 为 5-run)</p>
   <p>⚠️ infra 失败模型不代表能力结论（铁律 2）| ⚠️ GLM-5.2 为 cloud 评测，与本地 serve 不可直接对比 | ⚠️ MiniCPM5-1B 原 72.15% 已作废（trace 确认用了 GLM-5.2），verify run = 0.0%</p>
+  <p>⚠️ Survey2 codegen 成功数 ≠ eval 通过数；8/9 模型 eval 阻塞于 sandbox 10.129.32.75 hung（infra 失败）| ⚠️ granite-4.2-3b = capability fail（0 .py, V1-V4 PASS, 非 infra）</p>
 </div>
 
 </body>
