@@ -54,11 +54,12 @@
 
 <h1>BaiZe Vision 线 · 进展 / 卡点 / 计划报告</h1>
 <p class="meta">
-  报告版本：v493 · 生成时间：2026-12-14 08:00<br>
+  报告版本：v494 · 生成时间：2026-12-14 10:30<br>
   目标论文：NeurIPS 2027 · <code>6_domain_rl.tex</code>（Domain Adaptation: Waveform Understanding）<br>
   基座模型：Qwen3.5-2B（1.88B）+ LoRA（r=16, ~10.9M trainable）<br>
   GPU：.17 GPU6-7（vision 线自有）· 不碰 GPU0-3（sglang）<br>
-  评测集：<code>waveform_vqa_bench/</code>（120 题 → V2 扩展 313 题 · 18 技能 · 3 层级）
+  评测集：<code>waveform_vqa_bench/</code>（120 题 → V2 扩展 313 题 → V3 扩展 513 题 · 18+ 技能 · 3 层级）<br>
+  🔴 当前：V3 eval（513 题 × 3-run）运行中 · PID 3964237 · GPU7 :30017 · run 1 进度 138/513
 </p>
 
 <div class="toc">
@@ -72,6 +73,7 @@
     <li><a href="#p14">五b、P14 Hard-Skill SFT — 负结果 · 3-run 完成（71.88% ± 0%）</a></li>
     <li><a href="#p12">六、P12 DPO 最终结果</a></li>
     <li><a href="#v2">七、V2 扩展评测集（313 题）</a></li>
+    <li><a href="#v3">七b、V3 扩展评测集（513 题）— 运行中</a></li>
     <li><a href="#blockers">八、卡点与阻塞</a></li>
     <li><a href="#plan">九、下一步计划</a></li>
     <li><a href="#paper">十、论文回填状态</a></li>
@@ -105,6 +107,10 @@
   <div class="card card-red stat">
     <div class="num red">P14</div>
     <div class="label">Hard-Skill SFT · 负结果 ✅<br>71.88% ± 0%（3-run 完成 · 完全一致）<br>vs P13 72.84% · McNemar p=0.72 NS<br>4 个目标技能全部退化 · 救援—遗忘 trade-off 确认</div>
+  </div>
+  <div class="card card-yellow stat">
+    <div class="num yellow">V3</div>
+    <div class="label">513 题扩展评测集 · 🔴 eval 运行中<br>V2(313) + 200 新硬技能题<br>P13 adapter · 3-run · run 1 进度 ~138/513<br>ETA ~4.25h（~85min/run × 3）</div>
   </div>
 </div>
 
@@ -703,6 +709,34 @@
   </p>
 </div>
 
+<h2 id="v3">七b、V3 扩展评测集（513 题）— 🔴 eval 运行中</h2>
+
+<div class="card card-yellow">
+  <h3>V3 = V2（313 题）+ 200 新硬技能题</h3>
+  <table>
+    <tr><th>项</th><th>详情</th></tr>
+    <tr><td>规模</td><td><strong>513 题</strong>（V2 313 + 200 新题）</td></tr>
+    <tr><td>新增技能</td><td>glitch_position（扩展）/ protocol_ack（扩展）/ amplitude_pp（扩展）/ duty_cycle（扩展）—— 针对 P14 暴露的 4 个硬骨头技能增加题量</td></tr>
+    <tr><td>生成器</td><td><code>vision/waveform_vqa_bench/gen_v3_hardskill.py</code></td></tr>
+    <tr><td>评测集</td><td><code>vision/waveform_vqa_bench/bench_v3.jsonl</code></td></tr>
+    <tr><td>模型</td><td>P13 Balanced SFT adapter（当前 V2 最佳）</td></tr>
+    <tr><td>eval 配置</td><td>3-run · 8 workers · seed=42 · VQA server port :30017 · GPU7（CUDNN disabled）</td></tr>
+    <tr><td>状态</td><td class="yellow">🔴 <strong>运行中</strong> · PID 3964237 · run 1 进度 ~138/513（2026-12-14 10:25）· ~235s/query · ETA ~85min/run × 3 ≈ 4.25h</td></tr>
+    <tr><td>⚠️ infra 注意</td><td>首次 V3 eval 得到 0% = <strong>infra bug</strong>（VQA server 未就绪时 eval 已启动）。已修复并重启。旧 0% 结果<strong>不入统计</strong>。</td></tr>
+  </table>
+</div>
+
+<div class="card card-blue">
+  <h3>V3 的意义</h3>
+  <p>
+    V3 将评测集从 313 题扩展到 513 题，重点增加 4 个硬骨头技能（protocol_ack / glitch_position / amplitude_pp / duty_cycle）的题量。
+    这将提供：<br>
+    ① 更细粒度的硬技能统计（V2 中 protocol_ack 仅 20 题 / amplitude_pp 仅 23 题，统计功效有限）；<br>
+    ② 更大的评测集可能为 RL 提供更多梯度信号方向；<br>
+    ③ 验证 P13 在更大评测集上的泛化性（V3 结果将与 V2 McNemar 对比）。
+  </p>
+</div>
+
 <h2 id="blockers">八、卡点与阻塞</h2>
 
 <div class="card card-red">
@@ -737,7 +771,7 @@
     <tr><td>分类</td><td><strong>infra 失败</strong>（非能力问题，铁律 2）</td></tr>
     <tr><td>影响</td><td>P14 首次 eval 全部 313 题预测为空，浪费约 20 分钟</td></tr>
     <tr><td>修复</td><td>VQA server 重启于 GPU6（空闲），<code>torch.backends.cudnn.enabled = False</code> 绕过 CUDNN · 功能正常但速度降低（~110s/query vs ~14s/query）</td></tr>
-    <tr><td>状态</td><td class="yellow">已绕过 · eval 正常运行 · 但速度较慢（3-run ETA ~3.6h）</td></tr>
+    <tr><td>状态</td><td class="yellow">已绕过 · V3 eval 正在使用（GPU7 :30017 · CUDNN disabled · ~235s/query · 3-run ETA ~4.25h）</td></tr>
   </table>
 </div>
 
@@ -756,11 +790,12 @@
 <h2 id="plan">九、下一步计划</h2>
 
 <div class="card card-red">
-  <h3>当前状态：P14 负结果 · 3-run 完成（71.88% ± 0%）· P0-P14 实验链闭合 · 论文回填 ✅</h3>
+  <h3>当前状态：P0-P14 实验链闭合 · 论文回填 ✅ · V3 eval 运行中</h3>
   <ol>
     <li><strong>P14 Hard-Skill SFT 3-run 完成</strong>：225/313 = 71.88% ± 0%（3-run 完全一致，VQA server 确定性输出）· vs P13 72.84% · McNemar p=0.7201 NS · <strong>预注册判据未满足</strong>。4 个目标技能全部退化（protocol_ack -20pp / glitch_position -16.7pp / amplitude_pp -8.7pp / duty_cycle -2.7pp），部分非目标技能改善（freq_ratio +22.2pp / fall_edge_count +11.1pp）。</li>
     <li><strong>P14 论文回填 ✅</strong>：<code>6_domain_rl.tex</code> 新增 P14 行（V2 313 题 · 71.88% ± 0% · vs P13 p=0.72 NS）+ 「定向硬技能 SFT 确认能力底线」叙事段 + Honest status 更新。Clean compile：0 undefined 0 error ✅。</li>
     <li><strong>结论</strong>：P14 确认了「救援—遗忘」trade-off —— targeted SFT 在提升硬骨头技能的同时导致其他技能退化，净效果为负。P0→P14 实验链闭合：<strong>SFT（P7/P13）是最有效方法，RL（GRPO/DPO/VA-SPO）和 targeted SFT（P14）均未突破天花板</strong>。硬骨头技能（视觉连续值感知 + 多信号关联推理）是 2B 模型的真实能力底线。</li>
+    <li><strong>🔴 V3 eval 运行中</strong>：513 题（V2 313 + 200 新硬技能题）× 3-run · PID 3964237 · GPU7 :30017 · run 1 进度 ~138/513 · ETA ~4.25h。完成后将做 McNemar vs V2（313 共同题）+ 技能级分析。</li>
   </ol>
 </div>
 
@@ -775,9 +810,10 @@
 </div>
 
 <div class="card card-yellow">
-  <h3>中期（评测集升级 + 方法探索）</h3>
+  <h3>中期（V3 eval 完成 + 方法探索）</h3>
   <ol>
-    <li><strong>评测集扩至 300+</strong>：当前 120 题的 ceiling 效应部分来自评测集规模。扩大评测集可提供更细粒度的技能覆盖，也可能为 RL 提供更多梯度信号。</li>
+    <li><strong>V3 eval 完成后的分析</strong>：McNemar vs V2（313 共同题）+ 技能级对比（尤其 4 个硬骨头技能在新题量下的表现）+ 更新报告与论文。</li>
+    <li><strong>评测集继续扩展</strong>：V3（513 题）完成后，可根据硬骨头技能表现决定是否进一步扩大或调整技能分布。</li>
     <li><strong>方案 A/F 启动</strong>（待 .75 + 36.15 恢复）：通过 HSPICE/FineSim 生成真实 SPICE 仿真波形 -> PNG，覆盖模拟信号场景（L1/L2/L3），缩小合成->真实 gap。方法论比较报告已就绪。</li>
     <li><strong>硬骨头技能攻关</strong>：duty_cycle / high_time_fraction / amplitude_read / protocol_ack 是 SFT 也难以覆盖的能力缺口。可探索：
       <ul>
@@ -864,7 +900,7 @@
   <h3>落盘文件索引</h3>
   <table>
     <tr><th>类别</th><th>路径</th></tr>
-    <tr><td>评测集</td><td><code>vision/waveform_vqa_bench/bench.jsonl</code>（120 题）/ <code>bench_v2.jsonl</code>（313 题）/ <code>check.py</code> / <code>gen.py</code> / <code>gen_expand.py</code> / <code>assets/</code></td></tr>
+    <tr><td>评测集</td><td><code>vision/waveform_vqa_bench/bench.jsonl</code>（120 题）/ <code>bench_v2.jsonl</code>（313 题）/ <code>bench_v3.jsonl</code>（513 题）/ <code>check.py</code> / <code>gen.py</code> / <code>gen_expand.py</code> / <code>gen_v3_hardskill.py</code> / <code>assets/</code></td></tr>
     <tr><td>实验脚本</td><td><code>vision/waveform_vqa_bench/stage3_p{0..14}_*.py</code></td></tr>
     <tr><td>评测结果</td><td><code>vision/waveform_vqa_bench/{baseline,p[0-9]*}_*run_summary.json</code></td></tr>
     <tr><td>V2 评测</td><td><code>vision/waveform_vqa_bench/{baseline_v2_full,p7_v2_full,p13_v2_full}_*run_summary.json</code></td></tr>
@@ -883,11 +919,12 @@
 
 <hr style="border:0;border-top:1px solid var(--border);margin:24px 0">
 <p class="dim" style="text-align:center">
-  BaiZe Vision 线 · 2026-12-14 · 报告 v493<br>
+  BaiZe Vision 线 · 2026-12-14 · 报告 v494<br>
   所有数字可追到落盘 JSON / log / 脚本 · cheat_rate=0 · 负结果照写 · infra 失败不计入能力结论<br>
   V2 扩展评测集（313 题）：Baseline 20.34%±0.18% · P7 SFT 67.41%±0% · McNemar p≈0 *** ·
   P13 Balanced SFT 3-run = 72.84% ± 0%（完全一致）· vs P7 p=0.003 ** 🔴 首次显著超越 · 预注册判据满足 ✅<br>
-  P14 Hard-Skill SFT 3-run = 71.88% ± 0%（225/313 × 3 完全一致）· vs P13 p=0.72 NS · Δ=-0.96pp · <strong>预注册判据未满足 ❌</strong> · 4 目标技能全退化 · P0-P14 实验链闭合 ✅
+  P14 Hard-Skill SFT 3-run = 71.88% ± 0%（225/313 × 3 完全一致）· vs P13 p=0.72 NS · Δ=-0.96pp · <strong>预注册判据未满足 ❌</strong> · 4 目标技能全退化 · P0-P14 实验链闭合 ✅<br>
+  🔴 V3 扩展评测集（513 题 = V2 313 + 200 新硬技能题）eval 运行中 · PID 3964237 · GPU7 :30017 · run 1 进度 ~138/513 · ETA ~4.25h
 </p>
 
 </body>
