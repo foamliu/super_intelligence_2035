@@ -14,9 +14,9 @@
 #   arm4 cline-patched  无 policy / thinking medium  -> terminalbench.agents.cline_patched:ClinePatched
 #   arm5 qiming         无 policy / N/A              -> terminalbench.agents.qiming:QimingTB
 #
-# 用法：
+# 用法（子命令也必须带 MODEL，因为它从 model_keys.json 按模型名读 key）：
 #   bash launch_terminalbench_6x89_any_model.sh <MODEL> [PORT_BASE] [RUN_TAG]
-#   bash launch_terminalbench_6x89_any_model.sh {status|stop|preflight|canary} [PORT_BASE] [RUN_TAG]
+#   bash launch_terminalbench_6x89_any_model.sh {status|stop|preflight|canary} <MODEL> [PORT_BASE] [RUN_TAG]
 #
 # key 从 ~/.cline/data/settings/model_keys.json 按模型名读（非 repo、权限 600，绝不入 git）。
 # TB 2.1 数据源 = ~/terminal-bench/（89 task dirs，docker_image=alexgshaw/<t>:20251031）。
@@ -40,7 +40,7 @@ if [ "$CMD" != "status" ] && [ "$CMD" != "stop" ] && [ "$CMD" != "preflight" ] &
 fi
 if [ -z "$MODEL" ]; then
   echo "用法: bash $0 <MODEL> [PORT_BASE] [RUN_TAG]" >&2
-  echo "  或  bash $0 {status|stop|preflight|canary} [PORT_BASE] [RUN_TAG]" >&2
+  echo "  或  bash $0 {status|stop|preflight|canary} <MODEL> [PORT_BASE] [RUN_TAG]" >&2
   exit 1
 fi
 
@@ -211,7 +211,7 @@ for cfg in "${CONFIGS[@]}"; do
 done
 
 echo ""
-echo "All 6 arms launched. Monitor: bash $0 status $PORT_BASE $RUN_TAG"
-echo "Stop: bash $0 stop $PORT_BASE $RUN_TAG"
+echo "All 6 arms launched. Monitor: bash $0 status $MODEL $PORT_BASE $RUN_TAG"
+echo "Stop: bash $0 stop $MODEL $PORT_BASE $RUN_TAG"
 echo "Eval: bash eval_terminalbench_6x89.sh $RUN_TAG"
 echo "Logs: $JOBS_ROOT/manifests_arm*_${RUN_TAG}.log"
