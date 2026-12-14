@@ -9,6 +9,7 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
+**本轮快照（r418）**：累计 **854** 条（**r418 · 2026-12-14 09:0x +3 → 854**（承接 r417 的 #849–#851 = 851；B 轨补「无模型 TD 控制 / 拜占庭容错共识 / 命令式深度学习框架」三处真空白，OpenAlex + Crossref 双源被引（PyTorch 的 arXiv/DataCite DOI Crossref 不收录，已标注）、条目级查重 0 命中）：Q-learning〔Watkins & Dayan〕`10.1007/BF00992698`（**19294**/CR7744，Machine Learning 8(3–4):279–292，1992；`Q(s,a)←Q(s,a)+α[r+γ·max_{a'}Q(s',a')−Q(s,a)]` 无模型离策略 TD 控制，DQN/GRPO 价值基线理论源头，≥500，posttrain/vision/harness）/ The Byzantine Generals Problem〔Lamport-Shostak-Pease〕`10.1145/357172.357176`（**7839**/CR4612，ACM TOPLAS 4(3):382–401，1982；故障模型由 fail-stop 推广到任意作恶、同步下 n≥3f+1，BFT/多 agent 共识理论源头，≥500，data/harness/zhulong）/ PyTorch: An Imperative Style, High-Performance Deep Learning Library〔Paszke-Gross-Massa 等 21 位〕`10.48550/arXiv.1912.01703`（**68947**，NeurIPS 2019；命令式执行 + 动态图 + autograd，研究/工程主流框架，≥500，pretrain/posttrain/harness/vision）；本轮归属：posttrain +2 · harness +3 · data +1 · zhulong +1 · pretrain +1 · vision +2 · designflow +0）
 **本轮快照（r414）**：累计 **842** 条（**r414 · 2026-12-13 21:0x +3 → 842**（承接 r413 的 #837–#839 = 839；B 轨补「随机逼近（SGD 理论基石）/ 动态规划序列解码 / 多模式串匹配」三处真空白，均非 arXiv、OpenAlex + Crossref 双源被引 + DOI，条目级查重 0 命中）：A Stochastic Approximation Method〔Robbins-Monro〕`10.1214/aoms/1177729586`（**13845**/CR7429，Ann. Math. Stat. 22(3):400–407，1951；`x_{n+1}=x_n−a_n·y_n` 带噪求根，步长 Σa_n=∞、Σa_n²<∞ 即几乎必然收敛，SGD/Adam 理论基石，≥500，pretrain/posttrain/data/harness）/ The Viterbi Algorithm〔Forney〕`10.1109/PROC.1973.9030`（**6891**/CR4296，Proc. IEEE 61(3):268–278，1973；把 Viterbi 算法确立为卷积码最大似然序列解码、本质是网格 trellis 上的动态规划 + add-compare-select，并推广到「有限状态马尔可夫过程经无记忆信道观测」的序列估计，≥500，vision/designflow/harness/zhulong）/ Efficient String Matching: An Aid to Bibliographic Search〔Aho-Corasick〕`10.1145/360825.360855`（**3412**/CR2143，CACM 18(6):333–340，1975；trie + 失败指针构成自动机、文本单遍扫描报告所有模式所有出现，O(文本长度+匹配数) 与模式数无关，13-gram 污染黑名单/IDS/词法/日志解析底座，≥500，data/pretrain/harness/designflow）；本轮归属：pretrain +2 · posttrain +1 · data +2 · harness +3 · vision +1 · designflow +2 · zhulong +1 · SLM +0）
 **本轮快照（r411）**：累计 **836** 条（**r411 · 2026-12-13 15:0x +3 → 836**（承接 r410 的 #831–#833 = 833；B 轨补「对比自监督视觉表征 / 自举推理 / 可扩展 CDCL SAT 求解器」三处真空白）：SimCLR: A Simple Framework for Contrastive Learning of Visual Representations〔Chen-Kornblith-Norouzi-Hinton〕`10.48550/arxiv.2002.05709`（**17560**，ICML 2020；强增强组合 + 投影头 `g(·)` + NT-Xent 对比、大 batch 长训练，≥500，vision/data/harness）/ STaR: Bootstrapping Reasoning With Reasoning〔Zelikman-Wu-Mu-Goodman〕`10.48550/arxiv.2203.14465`（**2429**/CR107，NeurIPS 2022；少量 rationale prompt → 答对保留 / 答错给答案重生成（rationalization）→ 微调循环；GSM8K 5.8→10.1/10.7、CommonsenseQA 60.0→68.8/72.5，≥500，posttrain/harness/zhulong/data）/ An Extensible SAT-solver〔Eén-Sörensson，MiniSat〕`10.1007/978-3-540-24605-3_37`（**2694**/CR1173，SAT 2003 LNCS 2919:502–518，Springer；极简可扩展 CDCL SAT + 增量 + 非子句约束，EDA 形式验证/等价检查底座，≥500，designflow/harness/zhulong/data）；本轮归属：vision +1 · data +3 · harness +3 · posttrain +1 · zhulong +2 · designflow +1 · pretrain +0）
 **本轮快照（r406）**：累计 **821** 条（**r406 · 2026-12-13 00:0x +3 → 821**（承接 r405 的 #816–#818 = 818；B 轨补「概率型集合成员判定 / 概率平衡有序索引 / 分布式一致性-可用性权衡」三处真空白，均非 arXiv、OpenAlex + Crossref 双源被引 + DOI，条目级查重 0 命中）：Space/Time Trade-offs in Hash Coding with Allowable Errors〔Bloom filter〕`10.1145/362686.362692`（**8782**/CR5788，CACM 13(7):422–426，1970；m 位位数组 + k 个哈希，ALLOWABLE false positive 下 O(1) 成员判定，内存/误报率权衡，≥500，data/harness/zhulong）/ Skip Lists: A Probabilistic Alternative to Balanced Trees〔Pugh〕`10.1145/78973.78977`（**1400**/CR788，CACM 33(6):668–676，1990；随机提升多层索引 + 无再平衡的期望 O(log n) 查找/插入/删除，有序索引与 MemTable 思想，≥500，data/harness/zhulong）/ Brewer's Conjecture and the Feasibility of Consistent, Available, Partition-Tolerant Web Services〔Gilbert-Lynch，CAP〕`10.1145/564585.564601`（**2552**/CR1181，ACM SIGACT News 33(2):51–59，2002；形式化证明分区发生时无法同时保证 C/A，至多三者取二（CAP 定理），≥500，data/harness/zhulong）；本轮归属：data +3 · harness +3 · zhulong +3 · pretrain/posttrain/vision/designflow/SLM 各 +0）
@@ -13944,3 +13945,48 @@
 | 与我们工作的关系 | **data（主 · 超大规模结构化仓库：训练/评测元数据、样本台账、去重索引的分布式有序存储；row/column/timestamp 三维建模可承载「样本-属性-版本」）/ zhulong（次 · 评测结果/轨迹的规模化存储与按行键范围扫描，成本口径可分片统计）/ harness（次 · 大规模 run 结果与状态的结构化落地）/ 存储领域本体（长鑫存储视角：宽列/有序/SSTable/GFS 分层是理解「存储引擎-分布式表」的经典范本）**。<b>动作</b>：① 设计样本/元数据仓时，明确**行键设计（避免热点）、列族与 locality group、时间戳版本保留策略**，并对「随机读 vs 范围扫」的负载分别报吞吐/延迟口径；② 把 Bigtable（宽列/有序）与 LSM-tree 引擎（#「LSM-tree」条目）并看，区分「分布式表抽象」与「底层写入引擎」两层，不要把被引数当性能指标。 |
 | 首次收录 | **2026-12-14**（r417 · 06:0x） |
 | 核验状态 | OpenAlex **`200`**（3,722；9 作者，source = ACM TOCS，2008）+ Crossref **`200`**（2,251；26(2):1–26，2008-06，DOI `10.1145/1365815.1365816`）+ DOI；无 arXiv；**论文 PDF 未取**（USENIX/ACM 可开放获取，但本轮未逐篇落盘）；条目级查重 0（`1365815` / `Bigtable` 作为条目 / `Fay Chang` 均 0，仅 #「LSM-tree」条目正文一处提及 `Bigtable` 不冲突）。 |
+
+## 852. Q-learning（Watkins & Dayan · 无模型 TD 控制的奠基）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Q-learning |
+| 作者（前 3） | Christopher J. C. H. Watkins · Peter Dayan（共 2 位；据 OpenAlex 著录，论文时 University of Cambridge / University of Edinburgh，现职未逐字核） |
+| 年份 | **1992** |
+| 会议 / 期刊 | **Machine Learning** 8(3–4):279–292 |
+| 被引数 | **19294**（OpenAlex `10.1007/BF00992698`，查询日 **2026-12-14**；Crossref 7744）— ≥500 |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1007/BF00992698> |
+| 一句话贡献 | 提出 **Q-learning**：一种**无模型（model-free）、离策略（off-policy）**的**时序差分（TD）控制**算法——用 `Q(s,a) ← Q(s,a) + α[r + γ·max_{a'} Q(s',a') − Q(s,a)]` 直接逼近最优动作价值 `Q*`，**无需环境模型、无需遵循当前策略**即可收敛（表格情形给收敛性证明）。它是 **DQN → Double/Dueling DQN → 各类 value-based RL** 的算法源头，也是理解 PPO/GRPO 等策略梯度与 actor-critic 中「价值基线」的必备对照。 |
+| 与我们工作的关系 | **posttrain（主 · RLVR/GRPO 的价值基线、on-policy 与 off-policy 取舍、奖励塑形对收敛的影响）/ vision（次 · 合成波形问答的自博弈/强化学习中价值估计）/ harness（次 · agent 决策的离线价值评估）**。<b>动作</b>：① 报 RL 结果时区分 **on-policy（如 GRPO）与 off-policy（如 Q-learning 系）**，并写明 `γ`、步长/学习率、探索策略（ε-greedy vs 采样），否则跨方法不可比；② 把「无模型 + 离策略」当作可复用旧数据/离线轨迹的理论依据，但**离线 RL 的外推误差须单列**，不直接当在线提升证据。 |
+| 首次收录 | **2026-12-14**（r418 · 09:0x） |
+| 核验状态 | OpenAlex **`200`**（19,294；2 作者，source = Machine Learning）+ Crossref **`200`**（7,744；8(3–4):279–292，1992-05，DOI `10.1007/BF00992698`）+ DOI；无 arXiv；**论文 PDF 未取**（Springer 付费墙，贡献据题名/摘要 + 公认表述）；条目级查重 0（`BF00992698` / `Watkins` / `Dayan` 作为条目 / 标题 `Q-learning` 作为条目 均 0，仅 #510 Double Q-learning、#500 CQL 为不同论文）。 |
+
+## 853. The Byzantine Generals Problem（Lamport, Shostak & Pease · 分布式容错共识奠基）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | The Byzantine Generals Problem |
+| 作者（前 3） | Leslie Lamport · Robert E. Shostak · Marshall C. Pease（共 3 位；论文时 SRI International，据 OpenAlex 著录） |
+| 年份 | **1982** |
+| 会议 / 期刊 | **ACM Transactions on Programming Languages and Systems（TOPLAS）** 4(3):382–401 |
+| 被引数 | **7839**（OpenAlex `10.1145/357172.357176`，查询日 **2026-12-14**；Crossref 4612）— ≥500 |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1145/357172.357176> |
+| 一句话贡献 | 提出 **拜占庭将军问题（Byzantine Generals Problem）**：把分布式一致性从「进程崩溃（fail-stop）」推广到**进程可能任意作恶/说谎（Byzantine 故障）**，证明**同步网络**下、**n 个节点最多容忍 f 个叛徒需 n ≥ 3f+1**，并给出口头消息（oral messages）与签名消息（signed messages）两类协议。它确立了「**故障模型**」这一分布式系统设计的核心维度，是 **BFT 共识 / 区块链 / 容错系统** 的理论源头，与 Paxos（#「Part-Time Parliament」条目）共同构成共识理论两大基石。 |
+| 与我们工作的关系 | **data（主 · 多源、可能出错或作恶的 worker 间的数据一致性；去重的多副本投票）/ harness（次 · 多 agent/多进程评测时个别节点给出错误或伪造结果仍要可信聚合；故障模型须显式声明）/ zhulong（次 · 分布式评测容错与可复现，区分 fail-stop 与 Byzantine）**。<b>动作</b>：① 设计多 worker/多 agent 的判定聚合时，先声明**故障模型**（crash vs Byzantine）与容错阈值（Byzantine 需 `n ≥ 3f+1`），再谈「多数投票」是否成立；② 节点错误/作恶当 **infra 变量**（铁律 2）单列，不据此下模型能力结论。 |
+| 首次收录 | **2026-12-14**（r418 · 09:0x） |
+| 核验状态 | OpenAlex **`200`**（7,839；3 作者，source = ACM TOPLAS）+ Crossref **`200`**（4,612；4(3):382–401，1982-07，DOI `10.1145/357172.357176`）+ DOI；无 arXiv；**论文 PDF 未取**（ACM 付费墙，贡献据题名/摘要 + 公认表述）；条目级查重 0（`357172` / `Shostak` / `Pease` / `The Byzantine` 均 0；作者 Leslie Lamport 已于 Paxos/逻辑时钟条目建档 AUTHORS #887）。 |
+
+## 854. PyTorch: An Imperative Style, High-Performance Deep Learning Library（Paszke et al. · 命令式深度学习框架奠基）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | PyTorch: An Imperative Style, High-Performance Deep Learning Library |
+| 作者（前 3） | Adam Paszke · Sam Gross · Francisco Massa（共 21 位，+ Adam K. Lerer · James Bradbury · … · Soumith Chintala；据 OpenAlex 著录） |
+| 年份 | **2019** |
+| 会议 / 期刊 | **NeurIPS 2019**（Advances in Neural Information Processing Systems 32，pp. 8024–8035）｜ arXiv <https://arxiv.org/abs/1912.01703>（2019-12-03 首发） |
+| 被引数 | **68947**（OpenAlex `10.48550/arXiv.1912.01703`，查询日 **2026-12-14**；Crossref 不收录 arXiv/DataCite DOI，已标注）— ≥500（OpenAlex） |
+| arXiv / DOI | arXiv <https://arxiv.org/abs/1912.01703> ｜ DOI <https://doi.org/10.48550/arXiv.1912.01703>（arXiv/DataCite） |
+| 一句话贡献 | 系统阐述 **PyTorch**：以**命令式（define-by-run）执行 + 动态计算图 + 自动微分（autograd）**为核心，用 **Tensor 库 + 基于 tape 的自动求导**同时兼顾**易用性、灵活调试**与**接近手写内核的高性能**，并给出与 **TorchScript / 图模式**、分布式训练的衔接。它让研究级模型迭代从「静态图 + 编译式」转向「可交互调试」，成为**深度学习研究与工程事实上的主流框架**（与 TensorFlow 并列为两大生态）。 |
+| 与我们工作的关系 | **pretrain（主 · 训练框架/自动微分语义、图模式与编译、分布式数据并行口径）/ posttrain（主 · SFT/RL 训练与可复现性）/ harness（主 · 评测框架基于 PyTorch，版本/算子/确定性设置必须进口径）/ vision（次 · 视觉编码器训练）**。<b>动作</b>：① 凡报训练与评测结果，固定记录 **框架版本、CUDA/cuDNN 版本、是否 `torch.use_deterministic_algorithms`、随机种子**，否则跨 run 不可复现；② 区分「动态图（eager）」与「图模式（`torch.compile`/TorchScript）」对**性能与数值确定性**的影响，二者不可混口径。 |
+| 首次收录 | **2026-12-14**（r418 · 09:0x） |
+| 核验状态 | OpenAlex **`200`**（68,947；21 作者，source = NeurIPS）+ **arXiv API `200`**（`Content-Type: application/atom+xml`，`published` 逐字 `2019-12-03T22:06:05Z`，作者逐字起于 Adam Paszke / Sam Gross / Francisco Massa）+ DOI `10.48550/arXiv.1912.01703`；Crossref 对 arXiv DOI **不收录**（DataCite 命名空间，已标注，不作 Crossref 计数）；**论文 PDF 未逐篇落盘**（arXiv 开放但本轮未落盘）；条目级查重 0（`1912.01703` / `Paszke` / `PyTorch` 均 0）。 |
