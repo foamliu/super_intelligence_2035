@@ -241,8 +241,10 @@ def decide(st: dict, dt: datetime) -> tuple[int, str]:
     last_429 = _from_ts(st.get("last_429"))
     last_change = _from_ts(st.get("last_change"))
     sat = st.get("saturation")
-    # 饱和点：试探到"再加就 429"的临界值后，本时段不再越过它（eff_cap = sat-1）
-    eff_cap = max(MIN_N, min(cap, int(sat) - 1)) if sat is not None else cap
+    # 饱和点：试探到"再加就 429"的临界值后，本时段不再越过它（eff_cap = sat-1）。
+    # 但 sat<=MIN_N 是退化值（429 打在 floor 上，属瞬时额度枯竭而非"试探失败点"），
+    # 不构成永久锁，否则并发会被永远钉在 1，违背"找到最优并发、尽快完结"。
+    eff_cap = max(MIN_N, min(cap, int(sat) - 1)) if (sat is not None and int(sat) > MIN_N) else cap
 
     # 1) off→work 切换：压到工作时段上限
     if mode == "work" and cur > cap:
@@ -306,10 +308,14 @@ def record(event: str, dt: datetime | None = None, count: int = 1,
         # 时段切换：条件变了，清空旧饱和点，允许重新探测
         if st.get("mode") and st["mode"] != new_mode:
             st["saturation"] = None
-        # 饱和点 = 触发 429 的并发值（爬坡后立刻 429 即"试探失败点"）
+        # 饱和点 = 触发 429 的并发值（爬坡后立刻 429 即"试探失败点"）。
+        # 429 打在 floor（old<=MIN_N）时是瞬时额度枯竭，不是可锁定的饱和点：
+        # 清掉旧饱和锁，让冷却窗口结束后能重新向上探测。
         sat = st.get("saturation")
-        if sat is None or old < int(sat):
+        if old > MIN_N and (sat is None or old < int(sat)):
             st["saturation"] = old
+        elif old <= MIN_N:
+            st["saturation"] = None
         st["current"] = max(MIN_N, old // 2)
         # 降到 floor 仍 429 ⇒ 进入暂停窗口
         if st["current"] == MIN_N:
@@ -326,6 +332,12 @@ def record(event: str, dt: datetime | None = None, count: int = 1,
                      events_path)
     else:
         st["last_ok"] = _ts(dt)
+        new_mode = mode_of(dt)
+        # 时段切换：条件变了，清空旧饱和点与暂停窗口，允许重新探测
+        if st.get("mode") and st["mode"] != new_mode:
+            st["saturation"] = None
+            st["cooldown_until"] = None
+        st["mode"] = new_mode
         save_state(st, state_path)
         append_event({"ts": _ts(dt), "event": "ok", "note": note}, events_path)
     return st

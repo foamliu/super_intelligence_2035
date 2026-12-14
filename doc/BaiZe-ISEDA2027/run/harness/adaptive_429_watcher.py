@@ -124,7 +124,10 @@ def main() -> int:
     while True:
         delta = poll_once(args.run_tag, log_globs, offs)
         save_offsets(offs_p, offs)
-        st = ac.load_state(ac.state_path_for(args.run_tag))
+        state_path = ac.state_path_for(args.run_tag)
+        # tick 而非 decide：把 clean_ramp 的"升"真正落到状态文件（decide 只读不落盘，
+        # 否则并发只会降（429）不会升，永远被钉在 floor，违背"找到最优并发"用户令）。
+        st = ac.tick(ac.load_state(state_path), ac.now_cst(), state_path=state_path)
         target, reason = ac.decide(st, ac.now_cst())
         print(f"[watcher {time.strftime('%H:%M:%S')}] 新429={delta}  "
               f"current={st.get('current')}  next={target}  ({reason})",
