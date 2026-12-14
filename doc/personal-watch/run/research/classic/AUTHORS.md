@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-15 03:0x · r424 · 03:00 时窗）**：作者 **1017** 人（编号最大 **1017**，本轮 **+7**：#870 LZ77 → Jacob Ziv〔Technion；据 Wikipedia 1931–2023 ⇒ 只留史〕· Abraham Lempel〔Technion；1936–2023 ⇒ 只留史〕/ #871 A* → Peter E. Hart〔SRI 论文时 / Ricoh Innovations；本轮未核到 A 级明文现行邮箱 ⇒ 只建档〕· Nils J. Nilsson〔Stanford；旧路径 `200` 仅通用页、无本人明文邮箱 ⇒ 只建档〕· Bertram Raphael〔SRI；本轮未核到 A 级明文现行邮箱 ⇒ 只建档〕/ #872 UNIX → Dennis M. Ritchie〔Bell Labs；1941–2011 ⇒ 只留史〕· Ken Thompson〔Bell Labs / Google；本轮未核到 A 级明文现行邮箱 ⇒ 只建档〕；另 #1002 Gallager 本轮已发信 #344；X 均未核到本人外链、不猜）· X 已核验 **240**（+0）· 已发信 **342**（本轮 **+1**：**#344 Robert G. Gallager**〔LDPC #866，英文 161 词，`gallager@mit.edu` A 级 MIT RLE 主页明文，`SENT OK 03:04:00`〕；今日 **3/12**）· 实质回信 **17 封 / 16 位作者**（发出口径 17/342 ≈**4.97%**；IMAP 只读 INBOX **107**，`SINCE 13-Dec-2026`=**7** 均非回复〔FB 营销 2 / Medium 1 / MIIT 2 / 腾讯云 2〕、`SINCE 14-Dec-2026`=**5**、`SINCE 15-Dec-2026`=**0** ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **25** · 无应答(>14d) 32 · 未到期 **265**（#344 +1）⇒ 17+2+1+25+32+265=**342** ✔；回复合计（实质+婉拒）**19 封 / 17 人 ≈5.56%**（19/342）
 > **当前计数（2026-12-15 00:1x · r423 · 00:00 时窗）**：作者 **1010** 人（编号最大 **1010**，本轮 **+4**：#867 Quicksort → C. A. R. Hoare〔Oxford 荣休；个人页仅系办 `enquiries@cs.ox.ac.uk`，无个人明文邮箱 ⇒ 只建档〕/ #868 Canny → John Canny〔UC Berkeley EECS；`canny@berkeley.edu` A 级官方教师页 `mailto:` 明文，已发信 #342〕/ #869 LFS → Mendel Rosenblum〔Stanford；主页以图片 alt 给出 `mendel AT stanford DOT edu`，同论文已发 Ousterhout ⇒ 只建档〕· John K. Ousterhout〔Stanford；本人主页明文 `ouster@cs.stanford` + 规则 `Add ".edu"` ⇒ `ouster@cs.stanford.edu` A 级，已发信 #343〕；X 均未核到本人外链、不猜）· X 已核验 **240**（+0）· 已发信 **341**（本轮 **+2**：**#342 John Canny**〔Canny #868，英文 176 词，`canny@berkeley.edu` A 级，`SENT OK 00:10:41`〕/ **#343 John K. Ousterhout**〔LFS #869，英文 179 词，`ouster@cs.stanford.edu` A 级，`SENT OK 00:10:43`〕；今日 **2/12**）· 实质回信 **17 封 / 16 位作者**（发出口径 17/341 ≈**4.99%**；IMAP 只读 INBOX **107**，`SINCE 13-Dec-2026`=**7** 均非回复〔FB 营销 2 / Medium 1 / MIIT 2 / 腾讯云 2〕、`SINCE 14-Dec-2026`=**5**、`SINCE 15-Dec-2026`=**0** ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **25** · 无应答(>14d) 32 · 未到期 **264**（#342–#343 +2）⇒ 17+2+1+25+32+264=**341** ✔；回复合计（实质+婉拒）**19 封 / 17 人 ≈5.57%**（19/341）
 > **当前计数（2026-12-14 21:0x · r422 · 21:00 时窗）**：作者 **1006** 人（编号最大 **1006**，本轮 **+7**：#864 Chord → Ion Stoica · Robert Morris · M. Frans Kaashoek · Hari Balakrishnan（4；David Karger #903 已存不重复；Robert Morris `rtm@csail.mit.edu` A 级已发信 #341〔Chord #864，英文 189 词，`SENT OK 21:02:36`〕；Kaashoek `kaashoek@mit.edu` A 级但同论文 ≤1 只建档）/ #865 RS 码 → Irving S. Reed〔已故 2012〕· Gustave Solomon〔已故 1996〕（只留史）/ #866 LDPC → Robert G. Gallager（MIT 荣休；主页 `https://www.rle.mit.edu/rgallager/` 页内明文 `gallager@mit.edu` A 级；本轮未发，守「发得对」不硬凑））· X 已核验 **240**（+0；另 Hari 主页外链 `@HariBalakrish20` 已记、未登录二次核）· 已发信 **339**（本轮 **+1**：**#341 Robert T. Morris**〔Chord #864，英文 189 词，`rtm@csail.mit.edu` A 级主页明文，`SENT OK 21:02:36`〕；今日 **2/12**）· 实质回信 **17 封 / 16 位作者**（发出口径 17/339 ≈**5.01%**；IMAP 只读 INBOX **108**，`SINCE 13-Dec-2026`=**7** 均非回复〔FB 营销 2 / Medium 1 / MIIT 2 / 腾讯云 2〕、`SINCE 14-Dec-2026`=**5** 同皆非回复 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **25** · 无应答(>14d) 32 · 未到期 **262**（#341 +1）⇒ 17+2+1+25+32+262=**339** ✔；回复合计（实质+婉拒）**19 封 / 17 人 ≈5.60%**（19/339）
 > **当前计数（2026-12-14 12:0x · r419 · 12:00 时窗）**：作者 **991** 人（编号最大 **991**，本轮 **+10**：#855 Shannon → Claude E. Shannon〔已故 2001，只留史、不可互动〕；#856 Anatomy/PageRank → Sergey Brin · Lawrence Page〔无 A 级明文现行邮箱 ⇒ 只建档〕；#857 Dremel → Sergey Melnik · Andrey Gubarev · Jing Jing Long · Geoffrey Romer · Shiva Shivakumar · Matt Tolton · Theo Vassilakis〔均无 A 级明文现行邮箱 ⇒ 只建档〕；X 均未核到本人外链、不猜）· X 已核验 **240**（+0）· 已发信 **338**（本轮 **+0**：新经典作者均无 A 级明文现行邮箱 ⇒ 守「发得对」不猜地址；今日 **1/12**，仅 r417 Blei）· 实质回信 **17 封 / 16 位作者**（发出口径 17/338 ≈**5.03%**；IMAP 只读 INBOX **103**，`SINCE 13-Dec-2026`=**2** 均 Facebook 营销、`SINCE 14-Dec-2026`=**0** ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **25** · 无应答(>14d) 32 · 未到期 **261** ⇒ 17+2+1+25+32+261=**338** ✔；回复合计（实质+婉拒）**19 封 / 17 人 ≈5.62%**（19/338）
@@ -13595,18 +13596,18 @@
 | 状态 | **已故（1996）· 只留史** |
 | 备注 | 价值点：**Reed–Solomon 纠错码 / MDS / 擦除与突发错误纠错** → serves **data / designflow / harness / zhulong**。 |
 
-### 1002. Robert G. Gallager（待跟踪 · A 级明文邮箱已核 · LDPC 独著）
+### 1002. Robert G. Gallager（已发信 2026-12-15 · LDPC 独著）
 
 | 字段 | 内容 |
 |:--|:--|
 | 姓名 | Robert G. Gallager（`语言=英文(判据=英语姓名族属 + 美国 MIT)`） |
 | 机构 | **MIT**（EECS / LIDS / RLE，Professor Emeritus；LDPC #866 独著；论文时 MIT） |
 | 代表论文 | Low-Density Parity-Check Codes（**#866**，IEEE Trans. Info. Theory 1962，独著） |
-| 邮箱 | **`gallager@mit.edu`**（A 级：MIT RLE 个人页 `https://www.rle.mit.edu/rgallager/` 页内明文，`HTTP 200` / 6,541 B，2026-12-14；**本轮未发**：缺与当前在研工作的具体技术问题，守「发得对」不硬凑） |
-| 主页 | <https://www.rle.mit.edu/rgallager/>（`HTTP 200`，2026-12-14） |
+| 邮箱 | **`gallager@mit.edu`**（A 级：MIT RLE 个人页 `https://www.rle.mit.edu/rgallager/` 页内明文，`HTTP 200` / 6,541 B，2026-12-15 复核；已发信 #344） |
+| 主页 | <https://www.rle.mit.edu/rgallager/>（`HTTP 200`，2026-12-15） |
 | X 账号 | 未找到 X（不猜） |
-| 状态 | **待跟踪（A 级明文邮箱已核；本轮不发；同论文 ≤1 待评估）** |
-| 备注 | 价值点：**LDPC / 稀疏校验矩阵 / 迭代置信传播 / 容量逼近** → serves **data（存储 ECC·NAND） / designflow / harness / zhulong**。 |
+| 状态 | **已发信（2026-12-15 r424 · #344 · LDPC #866，英文 161 词，`SENT OK 03:04:00`；待回）** |
+| 备注 | 价值点：**LDPC / 稀疏校验矩阵 / 迭代置信传播 / 容量逼近** → serves **data（存储 ECC·NAND） / designflow / harness / zhulong**；草稿 `mail/drafts/ieeetit1962-ldpc-gallager.md`，正文 `mail/bodies/2026-12-15-r424-gallager.txt`。 |
 
 ### 1003. Ion Stoica（待跟踪 · 只建档 · Chord 一作）
 
@@ -13711,3 +13712,94 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **已发信（2026-12-15 r423 · #343 · LFS #869，英文 179 词，`SENT OK 00:10:43`；待回）** |
 | 备注 | 价值点：**日志结构文件系统 / segment cleaner（成本-收益） / 顺序写 / 崩溃恢复** → serves **data（主 · 存储写放大与 FTL GC 分层） / harness（I/O 成本单列） / zhulong / designflow（存储题可验证断言）**；草稿 `mail/drafts/tocs1992-lfs-ousterhout.md`，正文 `mail/bodies/2026-12-15-r423-ousterhout.txt`。 |
+
+### 1011. Jacob Ziv（已故 · 只留史 · LZ77 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jacob Ziv（`语言=英文(判据=以色列姓名族属 + Technion；无中日韩信号)`） |
+| 机构 | **Technion — Israel Institute of Technology**（论文时；后 Professor Emeritus）· **已故 2023-03-25**（据 Wikipedia） |
+| 代表论文 | A Universal Algorithm for Sequential Data Compression（**#870**，IEEE TIT 23(3):337–343，1977，一作） |
+| 邮箱 | 无（已故，不适用） |
+| 主页 | 不适用 |
+| X 账号 | 不适用 |
+| 状态 | **只建档（已故，不可能互动）** |
+| 备注 | 价值点：**LZ77 / 滑窗字典无损压缩 / universal coding** → serves **data / harness / zhulong / designflow**。 |
+
+### 1012. Abraham Lempel（已故 · 只留史 · LZ77 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Abraham Lempel（`语言=英文(判据=以色列姓名族属 + Technion；无中日韩信号)`） |
+| 机构 | **Technion — Israel Institute of Technology**（论文时；Professor Emeritus）· **已故 2023-02-04**（据 Wikipedia） |
+| 代表论文 | A Universal Algorithm for Sequential Data Compression（**#870**，IEEE TIT 23(3):337–343，1977，二作） |
+| 邮箱 | 无（已故，不适用） |
+| 主页 | 不适用 |
+| X 账号 | 不适用 |
+| 状态 | **只建档（已故，不可能互动）** |
+| 备注 | 价值点：**LZ 家族压缩 / 字典编码 / 无损压缩理论** → serves **data / harness / zhulong / designflow**。 |
+
+### 1013. Peter E. Hart（待跟踪 · 只建档 · A* 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Peter E. Hart（`语言=英文(判据=英语姓名族属 + 美国机构)`） |
+| 机构 | 论文时 **Stanford Research Institute（SRI）AI Center**；后 **Ricoh Innovations**（chairman/president，据 Wikipedia；born 1941） |
+| 代表论文 | A Formal Basis for the Heuristic Determination of Minimum Cost Paths（**#871**，IEEE TSSC 4(2):100–107，1968，一作） |
+| 邮箱 | 未找到 A 级明文现行邮箱（本机未核到可访问的现行个人主页/明文邮箱；不猜） |
+| 主页 | 未找到（`cs.cornell.edu` 旧路径本轮 `403`，不采用） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**A\* / 启发式最短路径搜索 / 可采纳启发式** → serves **designflow（布线/路径搜索基线） / harness（搜索成本与最优性口径） / zhulong / vision**。 |
+
+### 1014. Nils J. Nilsson（待跟踪 · 只建档 · A* 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Nils J. Nilsson（`语言=英文(判据=英语姓名族属 + 美国斯坦福机构)`） |
+| 机构 | **Stanford University**（Computer Science，Kumagai Professor Emeritus；论文时 SRI；born 1933） |
+| 代表论文 | A Formal Basis for the Heuristic Determination of Minimum Cost Paths（**#871**，IEEE TSSC 4(2):100–107，1968，二作） |
+| 邮箱 | 未找到 A 级明文现行邮箱（`cs.stanford.edu/people/nilsson/` 本轮 `200` 仅见通用 webmaster 地址 `jrweb@earthlink.net`，非本人明文，不采用） |
+| 主页 | 未找到可确认的本人现行主页（旧路径 `200` 仅通用页） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**A\* / 启发式搜索 / AI 规划** → serves **designflow / harness / zhulong / vision**。 |
+
+### 1015. Bertram Raphael（待跟踪 · 只建档 · A* 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Bertram Raphael（`语言=英文(判据=英语姓名族属 + 美国机构)`） |
+| 机构 | 论文时 **Stanford Research Institute（SRI）AI Center**（born 1936；现况未逐字核） |
+| 代表论文 | A Formal Basis for the Heuristic Determination of Minimum Cost Paths（**#871**，IEEE TSSC 4(2):100–107，1968，三作） |
+| 邮箱 | 未找到 A 级明文现行邮箱（本机未核到可访问的现行个人主页/明文邮箱；不猜） |
+| 主页 | 未找到（SRI 个人页本轮 `404`，不采用） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**A\* / 启发式搜索 / 问题求解** → serves **designflow / harness / zhulong / vision**。 |
+
+### 1016. Dennis M. Ritchie（已故 · 只留史 · UNIX 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Dennis M. Ritchie（`语言=英文(判据=英语姓名族属 + 美国 Bell Labs)`） |
+| 机构 | **Bell Telephone Laboratories**（Murray Hill, NJ；论文时 / 长期）· **已故 2011-10-12**（据 Wikipedia） |
+| 代表论文 | The UNIX Time-Sharing System（**#872**，CACM 17(7):365–375，1974，一作） |
+| 邮箱 | 无（已故，不适用） |
+| 主页 | 不适用（`bell-labs.com/usr/dmr/www/` 本轮 `403`，不采用） |
+| X 账号 | 不适用 |
+| 状态 | **只建档（已故，不可能互动）** |
+| 备注 | 价值点：**UNIX 文件系统与进程模型 / C 语言 / shell 与工具链** → serves **harness / designflow / data / zhulong**。 |
+
+### 1017. Ken Thompson（待跟踪 · 只建档 · UNIX 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ken Thompson（`语言=英文(判据=英语姓名族属 + 美国 Bell Labs)`） |
+| 机构 | 论文时 **Bell Telephone Laboratories**；后 Google（据公开信息；born 1943） |
+| 代表论文 | The UNIX Time-Sharing System（**#872**，CACM 17(7):365–375，1974，二作） |
+| 邮箱 | 未找到 A 级明文现行邮箱（本机未核到现行个人主页/明文邮箱；不猜） |
+| 主页 | 未找到 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**UNIX / 分时系统 / 文件与管道语义 / 工具链** → serves **harness（CLI agent 底座） / designflow / data / zhulong**。 |

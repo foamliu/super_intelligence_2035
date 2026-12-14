@@ -9,6 +9,8 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
+**本轮快照（r424）**：累计 **872** 条（**r424 · 2026-12-15 03:0x +3 → 872**（承接 r423 的 #867–#869 = 869；B 轨补「无损压缩 / 启发式最短路径搜索 / 分时操作系统」三处真空白，均非 arXiv、Crossref + Semantic Scholar 双源被引 + DOI（OpenAlex 当日配额耗尽 `daily_budget` 未查，已标注）、条目级查重 0 命中）：A Universal Algorithm for Sequential Data Compression〔Ziv & Lempel，LZ77〕`10.1109/TIT.1977.1055714`（CR **3809** / S2 **6169**，IEEE TIT 23(3):337–343，1977；滑窗回指 (offset,length) + 字面量、universal 压缩，LZ 家族与 gzip/ZIP/DEFLATE 源头，≥500，data/harness/zhulong/designflow）/ A Formal Basis for the Heuristic Determination of Minimum Cost Paths〔Hart-Nilsson-Raphael，A*〕`10.1109/TSSC.1968.300136`（CR **10380** / S2 **14506**，IEEE Trans. Systems Science and Cybernetics 4(2):100–107，1968；`f(n)=g(n)+h(n)` 最佳优先搜索，h 可采纳则最优，Dijkstra 为其特例，≥500，designflow/harness/zhulong/vision）/ The UNIX Time-Sharing System〔Ritchie & Thompson〕`10.1145/361011.361061`（CR **750** / S2 **1574**，CACM 17(7):365–375，1974；树状文件系统、设备即文件、fork/exec、shell、管道、分时多用户，≥500，harness/designflow/data/zhulong）；本轮归属：designflow +2 · harness +3 · zhulong +3 · data +2 · vision +1 · pretrain/posttrain +0）
+
 **本轮快照（r422）**：累计 **866** 条（**r422 · 2026-12-14 21:0x +3 → 866**（承接 r421 的 #861–#863 = 863；B 轨补「存储纠错码 / 分布式查找」真空白，均非 arXiv、Crossref + Semantic Scholar 双源被引 + DOI（OpenAlex 当日配额耗尽 `daily_budget` 未查，已标注）、条目级查重 0 命中）：Polynomial Codes Over Certain Finite Fields〔Reed & Solomon，RS 码〕`10.1137/0108018`（CR **2942** / S2 **1632**，J. SIAM 8(2):300–304，1960；有限域多项式求值构造 RS 码，MDS、纠错/擦除，CD/DVD/QR/RAID/Flash ECC 基石，≥500，data/designflow/harness/zhulong）/ Low-Density Parity-Check Codes〔Gallager，LDPC〕`10.1109/TIT.1962.1057683`（CR **5614** / S2 **696**，IEEE TIT 8(1):21–28，1962；稀疏校验矩阵 + 迭代概率解码，逼近 Shannon 限，5G/Wi-Fi/NAND Flash ECC 主流，≥500，data/designflow/harness/zhulong）/ Chord〔Stoica-Morris-Karger-Kaashoek-Balakrishnan〕`10.1145/383059.383071`（CR **3676** / S2 **12036**，SIGCOMM 2001 pp.149–160；一致性哈希环 + finger table `n+2^{i-1}` + successor list 长度 r + stabilize，O(log N) 查找/消息与 O(log N) 状态，≥500，data/harness/zhulong）；本轮归属：data +3 · harness +3 · zhulong +3 · designflow +2 · pretrain/posttrain/vision +0）
 
 **本轮快照（r418）**：累计 **854** 条（**r418 · 2026-12-14 09:0x +3 → 854**（承接 r417 的 #849–#851 = 851；B 轨补「无模型 TD 控制 / 拜占庭容错共识 / 命令式深度学习框架」三处真空白，OpenAlex + Crossref 双源被引（PyTorch 的 arXiv/DataCite DOI Crossref 不收录，已标注）、条目级查重 0 命中）：Q-learning〔Watkins & Dayan〕`10.1007/BF00992698`（**19294**/CR7744，Machine Learning 8(3–4):279–292，1992；`Q(s,a)←Q(s,a)+α[r+γ·max_{a'}Q(s',a')−Q(s,a)]` 无模型离策略 TD 控制，DQN/GRPO 价值基线理论源头，≥500，posttrain/vision/harness）/ The Byzantine Generals Problem〔Lamport-Shostak-Pease〕`10.1145/357172.357176`（**7839**/CR4612，ACM TOPLAS 4(3):382–401，1982；故障模型由 fail-stop 推广到任意作恶、同步下 n≥3f+1，BFT/多 agent 共识理论源头，≥500，data/harness/zhulong）/ PyTorch: An Imperative Style, High-Performance Deep Learning Library〔Paszke-Gross-Massa 等 21 位〕`10.48550/arXiv.1912.01703`（**68947**，NeurIPS 2019；命令式执行 + 动态图 + autograd，研究/工程主流框架，≥500，pretrain/posttrain/harness/vision）；本轮归属：posttrain +2 · harness +3 · data +1 · zhulong +1 · pretrain +1 · vision +2 · designflow +0）
@@ -14217,3 +14219,48 @@
 | 与我们工作的关系 | **data（主 · 存储写路径与写放大口径：顺序日志、段（segment）清理、垃圾回收、崩溃恢复；长鑫存储/SSD FTL 与日志结构存储题源）/ harness（次 · 评测把 I/O 字节/写放大/清理成本与吞吐单列，不仅报端到端时间）/ zhulong（次 · 存储/日志类成本口径与可复现实验设置）/ designflow（次 · 存储系统题的验证断言：段清理、崩溃恢复、数据完整性可独立判分）**。<b>动作</b>：① 报告存储吞吐/写放大须写清 segment 大小、清理策略、有效/无效块比例、空格比例与是否含清理开销；② 区分「设备内 FTL GC」与「文件系统 cleaner」两层写放大，不混计；③ 崩溃恢复实验给检查点间隔与重放范围。 |
 | 首次收录 | **2026-12-15**（r423 · 00:0x） |
 | 核验状态 | OpenAlex **`200`**（1,584；TOCS 10(1):26–52，1992，2 作者）+ Crossref **`200`**（957；1992-02）+ DOI；无 arXiv；**论文 PDF 未取**（ACM 付费墙，贡献据摘要 + 公认表述）；条目级查重 0（`log-structured file` / `Rosenblum` / `Ousterhout` / `146941` / `146943` 均 0）。 |
+
+## 870. A Universal Algorithm for Sequential Data Compression（Ziv & Lempel · LZ77 / 滑窗字典无损压缩奠基）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | A Universal Algorithm for Sequential Data Compression |
+| 作者（前 3） | Jacob Ziv · Abraham Lempel（共 2 位；论文时 Technion — Israel Institute of Technology；Ziv 1931–2023、Lempel 1936–2023（据 Wikipedia）） |
+| 年份 | **1977** |
+| 会议 / 期刊 | **IEEE Transactions on Information Theory** 23(3):337–343（IEEE） |
+| 被引数 | **3809**（Crossref `10.1109/TIT.1977.1055714`，查询日 **2026-12-15**；Semantic Scholar **6169**）— ≥500（⚠️ 两源统计口径不同，禁跨源比较；OpenAlex 当日配额耗尽 `daily_budget` 未查） |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1109/TIT.1977.1055714> |
+| 一句话贡献 | 提出**LZ77 无损压缩算法**：维护一个滑动窗口字典，把当前输入编码为**字面量**或指向窗口内先前出现串的**回指**（偏移量 offset + 长度 length），从而利用重复子串压缩数据；论文给出 **universal**（对平稳遍历信源渐近达到熵率）的算法与分析，是 **LZ 家族**及 gzip / ZIP / PNG(DEFLATE) 等压缩格式的字典编码源头。 |
+| 与我们工作的关系 | **data（主 · 语料/日志/中间产物压缩与落盘体积；报告压缩率时写清窗口大小、字典/分块策略与解压开销）/ harness（主 · 评测产物与轨迹的存储预算、压缩 vs 耗时/随机访问粒度）/ zhulong（次 · 传输/存储成本口径须注明算法与参数）/ designflow（次 · 大文件/附件/日志体积预算）**。<b>动作</b>：① 报压缩比须写清输入规模、窗口/块大小、算法（LZ77/DEFLATE/Zstd）与是否分块、压缩/解压时间；② 区分「无损压缩」与「分词器/BPE 压缩」两层，不混口径；③ 随机访问/流式场景单列解压定位成本。 |
+| 首次收录 | **2026-12-15**（r424 · 03:0x） |
+| 核验状态 | Crossref **`200`**（3,809；23(3):337–343，1977-05，2 作者）+ Semantic Scholar **`200`**（6,169；DOI 同）+ DOI；无 arXiv；**OpenAlex 当日配额耗尽未查（infra）**；**论文 PDF 未取**（IEEE 付费墙，贡献据题名/摘要 + 公认表述）；条目级查重 0（`Lempel` / `Ziv` / `1055714` 均 0）。 |
+
+## 871. A Formal Basis for the Heuristic Determination of Minimum Cost Paths（Hart, Nilsson & Raphael · A* 启发式最短路径搜索奠基）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | A Formal Basis for the Heuristic Determination of Minimum Cost Paths |
+| 作者（前 3） | Peter E. Hart · Nils J. Nilsson · Bertram Raphael（共 3 位；论文时 Stanford Research Institute（SRI）AI Center；Hart 后 Ricoh Innovations，Nilsson Stanford，Raphael SRI） |
+| 年份 | **1968** |
+| 会议 / 期刊 | **IEEE Transactions on Systems Science and Cybernetics** 4(2):100–107（IEEE） |
+| 被引数 | **10380**（Crossref `10.1109/TSSC.1968.300136`，查询日 **2026-12-15**；Semantic Scholar **14506**）— ≥500（⚠️ 两源统计口径不同，禁跨源比较；OpenAlex 当日配额耗尽 `daily_budget` 未查） |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1109/TSSC.1968.300136> |
+| 一句话贡献 | 提出 **A\*（A-star）算法**：把搜索节点的评价函数写成 `f(n)=g(n)+h(n)`（已走代价 + 到目标的启发式估计），以**最佳优先**方式扩展最小 `f` 的节点；论文形式化证明：若 `h` **可采纳（admissible，不高估真实剩余代价）**，A\* 返回**最优路径**；若 `h` 满足一致性/单调性，图搜索在关闭已扩展节点时仍保持最优（无需重开）。它是启发式搜索/路径规划的奠基，Dijkstra 是 `h≡0` 的特例。 |
+| 与我们工作的关系 | **designflow（主 · 布线/迷宫路径/版图与图搜索基线：报 h 的设计与可采纳性、展开节点数、最优性保证）/ harness（主 · agent 规划/搜索成本：展开节点、启发式来源、最优 vs 近最优口径）/ zhulong（次 · 搜索类成本/质量对照列）/ vision（次 · 图像/连通路径搜索的经典基线）**。<b>动作</b>：① 报告 A\* 结果须写清启发式 `h`、是否可采纳/一致、权重（weighted A\* 会失最优性）与展开节点数；② 与 Dijkstra/贪心/学习型策略同题对照，区分「更快找到」与「保证最优」；③ 成本报告把展开节点与内存（open/closed 集）计入，不只报墙钟。 |
+| 首次收录 | **2026-12-15**（r424 · 03:0x） |
+| 核验状态 | Crossref **`200`**（10,380；4(2):100–107，1968，3 作者）+ Semantic Scholar **`200`**（14,506；DOI 同）+ DOI；无 arXiv；**OpenAlex 当日配额耗尽未查（infra）**；**论文 PDF 未取**（IEEE 付费墙，贡献据题名/摘要 + 公认表述）；条目级查重 0（`Heuristic Determination` / `Bertram Raphael` / `300136` 均 0）。 |
+
+## 872. The UNIX Time-Sharing System（Ritchie & Thompson · UNIX / 分时多用户操作系统奠基）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | The UNIX Time-Sharing System |
+| 作者（前 3） | Dennis M. Ritchie · Ken Thompson（共 2 位；论文时 Bell Telephone Laboratories, Murray Hill, NJ；Ritchie 1941–2011） |
+| 年份 | **1974** |
+| 会议 / 期刊 | **Communications of the ACM（CACM）** 17(7):365–375（ACM；另有 1978 Bell System Technical Journal 57(6) 重印版，引用与计数不混口径） |
+| 被引数 | **750**（Crossref `10.1145/361011.361061`，查询日 **2026-12-15**；Semantic Scholar **1574**）— ≥500（⚠️ 两源统计口径不同，禁跨源比较；OpenAlex 当日配额耗尽 `daily_budget` 未查） |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1145/361011.361061> |
+| 一句话贡献 | 系统描述 **UNIX 分时操作系统**：**树状层次文件系统**、统一的文件 I/O 抽象（**设备即文件**）、进程与 **fork/exec** 机制、用户级 **shell** 命令解释器、**管道（pipe）** 组合小工具，以及多用户分时与权限模型（早期在 PDP-11 上实现）。它把「小而可组合的工具 + 统一文件接口」确立为操作系统与软件工程范式。 |
+| 与我们工作的关系 | **harness（主 · CLI/code agent 的底座：进程、管道、退出码、文件系统与权限语义；评测沙盒要固定 shell/用户/umask/环境）/ designflow（主 · EDA 工具链脚本、管道、日志与临时文件约定；可复现运行环境）/ data（次 · 文件/管道/落盘与权限须在数据流程记录）/ zhulong（次 · 运行环境与命令成本口径）**。<b>动作</b>：① 评测/轨迹记录命令的 `cwd`、用户/权限、环境变量、管道与退出码，失败判定看退出码 + stderr 而非只看 stdout；② 可复现实验锁定 shell 版本与文件系统布局；③ 沙盒隔离与权限边界写进协议，不要把环境差异当模型能力。 |
+| 首次收录 | **2026-12-15**（r424 · 03:0x） |
+| 核验状态 | Crossref **`200`**（750；17(7):365–375，1974-07，2 作者）+ Semantic Scholar **`200`**（1,574；DOI 同）+ DOI；无 arXiv；**OpenAlex 当日配额耗尽未查（infra）**；**论文 PDF 未取**（ACM 付费墙，贡献据题名/摘要 + 公认表述）；条目级查重 0（`UNIX Time-Sharing` / `Dennis M. Ritchie` / `361011` 均 0）。 |
