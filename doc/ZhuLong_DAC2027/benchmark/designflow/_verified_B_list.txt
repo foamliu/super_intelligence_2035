@@ -103,3 +103,4 @@ EDA-Eval-DesignFlow-BistOscRccReorder-001	BistOscRccReorder-001	spice_sim	L1,L2.
 EDA-Eval-DesignFlow-C2cRfbCmStab-001	C2cRfbCmStab-001	spice_sim	L1,L2.live	k18	r2403
 EDA-Eval-DesignFlow-BridgeCfgDiag-001	BridgeCfgDiag-001	spice_sim	L1	k13	r2404
 EDA-Eval-DesignFlow-CmlDividerSweepTbGen-001	CmlDividerSweepTbGen-001	spice_sim	L1,L2.live	k14	r2405
+EDA-Eval-DesignFlow-CdlBulkSanitize-001	CdlBulkSanitize-001	spice_sim	L1,L2.live	k12	r2407
