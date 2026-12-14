@@ -54,7 +54,7 @@
 
 <h1>BaiZe Vision 线 · 进展 / 卡点 / 计划报告</h1>
 <p class="meta">
-  报告版本：v503 · 生成时间：2026-12-14 16:30<br>
+  报告版本：v504 · 生成时间：2026-12-14 16:37<br>
   目标论文：NeurIPS 2027 · <code>6_domain_rl.tex</code>（Domain Adaptation: Waveform Understanding）<br>
   基座模型：Qwen3.5-2B（1.88B）+ LoRA（r=16, ~10.9M trainable）<br>
   GPU：.17 GPU6-7（vision 线自有）· 不碰 GPU0-3（sglang）<br>
@@ -110,7 +110,7 @@
   </div>
   <div class="card card-yellow stat">
     <div class="num yellow">V3</div>
-    <div class="label">513 题扩展评测集 · 🔄 <strong>重跑中</strong>（run 1 ✅ 60.62% · run 2 ~357/513 · 0 fail · ETA ~18:40）<br>V2(313) + 200 新硬技能题<br>P13 adapter · 3-run 重跑中（server 已恢复正常）<br>原始 0% = 瞬时 infra 故障（不计入能力结论）</div>
+    <div class="label">513 题扩展评测集 · 🔄 <strong>重跑中</strong>（run 1 ✅ 60.62% · <strong>run 2 ~416/513</strong> · 0 fail · ETA ~18:37）<br>V2(313) + 200 新硬技能题<br>P13 adapter · 3-run 重跑中（server 已恢复正常）<br>原始 0% = 瞬时 infra 故障（不计入能力结论）</div>
   </div>
 </div>
 
@@ -709,7 +709,7 @@
   </p>
 </div>
 
-<h2 id="v3">七b、V3 扩展评测集（513 题）— 🔄 重跑中（run 1 ✅ 60.62% · run 2 ~357/513）</h2>
+<h2 id="v3">七b、V3 扩展评测集（513 题）— 🔄 重跑中（run 1 ✅ 60.62% · run 2 ~416/513）</h2>
 
 <div class="card card-yellow">
   <h3>V3 = V2（313 题）+ 200 新硬技能题 · run 1 完成 60.62% · run 2 进行中（357/513）</h3>
@@ -723,7 +723,7 @@
     <tr><td>eval 配置</td><td>3-run · 8 workers · seed=42 · VQA server port :30017 · GPU7（CUDNN disabled）</td></tr>
     <tr><td>原始状态</td><td class="red">🔴 <strong>infra 失败</strong> · 3-run 全部完成但 0%（1539/1539 查询返回 ERR · 空预测）· <strong>不计入能力结论</strong></td></tr>
     <tr><td>根因诊断（2026-12-14 13:1x）</td><td><strong>瞬时故障</strong>，非永久性 server 损坏。手动验证 VQA server <code>/vqa</code> 端点：<code>image_path</code> 和 <code>image_b64</code> 两种方式均返回 HTTP 200 + 有效答案（10.4s/query）。原始 0% 的根因推测：V3 eval 运行期间 server 处于异常状态（CUDNN disabled 路径在长运行后可能挂起），但 server 后续已自行恢复。</td></tr>
-    <tr><td>重跑状态</td><td class="green">🔄 <strong>重跑中</strong>（PID 4135872 · 2026-12-14 13:12 启动）· <strong>run 1 ✅ 完成：60.62% = 311/513</strong> · run 2 进度 ~357/513 · avg ~95s/query · 0 fail · VQA server 持续 200 响应 · ETA ~18:40（run 2 剩 ~31min + run 3 ~1.7h）</td></tr>
+    <tr><td>重跑状态</td><td class="green">🔄 <strong>重跑中</strong>（PID 4135872 · 2026-12-14 13:12 启动）· <strong>run 1 ✅ 完成：60.62% = 311/513</strong> · <strong>run 2 进度 ~416/513</strong> · avg ~93s/query · 0 fail · VQA server 持续 200 响应 · ETA ~18:37（run 2 剩 ~19min + run 3 ~1.7h）</td></tr>
     <tr><td>run 1 分层结果</td><td><strong>L1: 81.05%</strong>（77/95）· <strong>L2: 53.23%</strong>（107/201）· <strong>L3: 58.53%</strong>（127/217）</td></tr>
     <tr><td>run 1 硬骨头技能</td><td>amplitude_pp: <strong>39.02%</strong>（32/82）· protocol_ack: <strong>28.07%</strong>（16/57）· duty_cycle: <strong>50.00%</strong>（38/76）· glitch_position: <strong>57.75%</strong>（41/71）</td></tr>
     <tr><td>run 1 强项技能</td><td>freq_ratio / period_compare / freq_compare / rise_edge_count / fall_edge_count / glitch_detect: <strong>100%</strong> · period_read: 92.31% · cycle_count: 87.10% · setup_violation: 88.00%</td></tr>
@@ -776,7 +776,7 @@
     <tr><td>server</td><td>PID 3949169 · GPU7 · 6200 MiB · CUDNN disabled · <code>sft_p13_balanced_adapter</code></td></tr>
     <tr><td>诊断（2026-12-14 13:1x）</td><td><strong>瞬时故障</strong>。手动验证 server <code>/vqa</code> 端点恢复正常：image_path 和 image_b64 均返回 HTTP 200 + 有效答案（10.4s）。server 日志确认重跑期间持续 200 响应。</td></tr>
     <tr><td>分类</td><td><strong>infra 失败</strong>（铁律 2 · 非能力问题）· V3 0% <strong>不计入能力结论</strong></td></tr>
-    <tr><td>修复</td><td class="green">✅ <strong>已修复</strong>（server 自行恢复）· V3 eval 重跑中（PID 4135872 · 13:12 启动）· <strong>run 1 ✅ 60.62%（311/513）</strong> · run 2 ~357/513 · 0 fail · VQA server 持续 200 · ETA ~18:40</td></tr>
+    <tr><td>修复</td><td class="green">✅ <strong>已修复</strong>（server 自行恢复）· V3 eval 重跑中（PID 4135872 · 13:12 启动）· <strong>run 1 ✅ 60.62%（311/513）</strong> · <strong>run 2 ~416/513</strong> · 0 fail · VQA server 持续 200 · ETA ~18:37</td></tr>
   </table>
 </div>
 
@@ -831,12 +831,12 @@
 <h2 id="plan">九、下一步计划</h2>
 
 <div class="card card-red">
-  <h3>当前状态：P0-P14 实验链闭合 · 论文回填 ✅ · V3 eval 重跑中（run 1 ✅ 60.62% · run 2 ~357/513）</h3>
+  <h3>当前状态：P0-P14 实验链闭合 · 论文回填 ✅ · V3 eval 重跑中（run 1 ✅ 60.62% · run 2 ~416/513）</h3>
   <ol>
     <li><strong>P14 Hard-Skill SFT 3-run 完成</strong>：225/313 = 71.88% ± 0%（3-run 完全一致，VQA server 确定性输出）· vs P13 72.84% · McNemar p=0.7201 NS · <strong>预注册判据未满足</strong>。4 个目标技能全部退化（protocol_ack -20pp / glitch_position -16.7pp / amplitude_pp -8.7pp / duty_cycle -2.7pp），部分非目标技能改善（freq_ratio +22.2pp / fall_edge_count +11.1pp）。</li>
     <li><strong>P14 论文回填 ✅</strong>：<code>6_domain_rl.tex</code> 新增 P14 行 + 叙事段 + Honest status 更新。Clean compile：0 undefined 0 error ✅。</li>
     <li><strong>结论</strong>：P0→P14 实验链闭合：<strong>SFT（P7/P13）是最有效方法，RL（GRPO/DPO/VA-SPO）和 targeted SFT（P14）均未突破天花板</strong>。硬骨头技能是 2B 模型的真实能力底线。</li>
-    <li><strong>🔄 V3 eval 重跑中</strong>：<strong>run 1 ✅ 完成 60.62%（311/513）</strong> · L1=81.05% / L2=53.23% / L3=58.53% · run 2 进度 ~357/513 · 0 fail · VQA server 正常 · ETA ~18:40（run 2 剩 ~31min + run 3 ~1.7h）。完成后跑 <code>v3_analysis.py</code>（McNemar vs V2 313 共同题 + 技能级分析）+ 更新报告与论文。</li>
+    <li><strong>🔄 V3 eval 重跑中</strong>：<strong>run 1 ✅ 完成 60.62%（311/513）</strong> · L1=81.05% / L2=53.23% / L3=58.53% · <strong>run 2 进度 ~416/513</strong> · 0 fail · VQA server 正常 · ETA ~18:37（run 2 剩 ~19min + run 3 ~1.7h）。完成后跑 <code>v3_analysis.py</code>（McNemar vs V2 313 共同题 + 技能级分析）+ 更新报告与论文。</li>
   </ol>
 </div>
 
@@ -960,12 +960,12 @@
 
 <hr style="border:0;border-top:1px solid var(--border);margin:24px 0">
 <p class="dim" style="text-align:center">
-  BaiZe Vision 线 · 2026-12-14 · 报告 v503<br>
+  BaiZe Vision 线 · 2026-12-14 · 报告 v504<br>
   所有数字可追到落盘 JSON / log / 脚本 · cheat_rate=0 · 负结果照写 · infra 失败不计入能力结论<br>
   V2 扩展评测集（313 题）：Baseline 20.34%±0.18% · P7 SFT 67.41%±0% · McNemar p≈0 *** ·
   P13 Balanced SFT 3-run = 72.84% ± 0%（完全一致）· vs P7 p=0.003 ** 🔴 首次显著超越 · 预注册判据满足 ✅<br>
   P14 Hard-Skill SFT 3-run = 71.88% ± 0%（225/313 × 3 完全一致）· vs P13 p=0.72 NS · Δ=-0.96pp · <strong>预注册判据未满足 ❌</strong> · 4 目标技能全退化 · P0-P14 实验链闭合 ✅<br>
-  🔄 V3 扩展评测集（513 题 = V2 313 + 200 新硬技能题）3-run <strong>重跑中</strong>（run 1 ✅ <strong>60.62%</strong> = 311/513 · L1=81.05% L2=53.23% L3=58.53% · run 2 ~357/513 · ETA ~18:40）
+  🔄 V3 扩展评测集（513 题 = V2 313 + 200 新硬技能题）3-run <strong>重跑中</strong>（run 1 ✅ <strong>60.62%</strong> = 311/513 · L1=81.05% L2=53.23% L3=58.53% · <strong>run 2 ~416/513</strong> · ETA ~18:37）
 </p>
 
 </body>
