@@ -9,6 +9,8 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
+**本轮快照（r422）**：累计 **866** 条（**r422 · 2026-12-14 21:0x +3 → 866**（承接 r421 的 #861–#863 = 863；B 轨补「存储纠错码 / 分布式查找」真空白，均非 arXiv、Crossref + Semantic Scholar 双源被引 + DOI（OpenAlex 当日配额耗尽 `daily_budget` 未查，已标注）、条目级查重 0 命中）：Polynomial Codes Over Certain Finite Fields〔Reed & Solomon，RS 码〕`10.1137/0108018`（CR **2942** / S2 **1632**，J. SIAM 8(2):300–304，1960；有限域多项式求值构造 RS 码，MDS、纠错/擦除，CD/DVD/QR/RAID/Flash ECC 基石，≥500，data/designflow/harness/zhulong）/ Low-Density Parity-Check Codes〔Gallager，LDPC〕`10.1109/TIT.1962.1057683`（CR **5614** / S2 **696**，IEEE TIT 8(1):21–28，1962；稀疏校验矩阵 + 迭代概率解码，逼近 Shannon 限，5G/Wi-Fi/NAND Flash ECC 主流，≥500，data/designflow/harness/zhulong）/ Chord〔Stoica-Morris-Karger-Kaashoek-Balakrishnan〕`10.1145/383059.383071`（CR **3676** / S2 **12036**，SIGCOMM 2001 pp.149–160；一致性哈希环 + finger table `n+2^{i-1}` + successor list 长度 r + stabilize，O(log N) 查找/消息与 O(log N) 状态，≥500，data/harness/zhulong）；本轮归属：data +3 · harness +3 · zhulong +3 · designflow +2 · pretrain/posttrain/vision +0）
+
 **本轮快照（r418）**：累计 **854** 条（**r418 · 2026-12-14 09:0x +3 → 854**（承接 r417 的 #849–#851 = 851；B 轨补「无模型 TD 控制 / 拜占庭容错共识 / 命令式深度学习框架」三处真空白，OpenAlex + Crossref 双源被引（PyTorch 的 arXiv/DataCite DOI Crossref 不收录，已标注）、条目级查重 0 命中）：Q-learning〔Watkins & Dayan〕`10.1007/BF00992698`（**19294**/CR7744，Machine Learning 8(3–4):279–292，1992；`Q(s,a)←Q(s,a)+α[r+γ·max_{a'}Q(s',a')−Q(s,a)]` 无模型离策略 TD 控制，DQN/GRPO 价值基线理论源头，≥500，posttrain/vision/harness）/ The Byzantine Generals Problem〔Lamport-Shostak-Pease〕`10.1145/357172.357176`（**7839**/CR4612，ACM TOPLAS 4(3):382–401，1982；故障模型由 fail-stop 推广到任意作恶、同步下 n≥3f+1，BFT/多 agent 共识理论源头，≥500，data/harness/zhulong）/ PyTorch: An Imperative Style, High-Performance Deep Learning Library〔Paszke-Gross-Massa 等 21 位〕`10.48550/arXiv.1912.01703`（**68947**，NeurIPS 2019；命令式执行 + 动态图 + autograd，研究/工程主流框架，≥500，pretrain/posttrain/harness/vision）；本轮归属：posttrain +2 · harness +3 · data +1 · zhulong +1 · pretrain +1 · vision +2 · designflow +0）
 **本轮快照（r414）**：累计 **842** 条（**r414 · 2026-12-13 21:0x +3 → 842**（承接 r413 的 #837–#839 = 839；B 轨补「随机逼近（SGD 理论基石）/ 动态规划序列解码 / 多模式串匹配」三处真空白，均非 arXiv、OpenAlex + Crossref 双源被引 + DOI，条目级查重 0 命中）：A Stochastic Approximation Method〔Robbins-Monro〕`10.1214/aoms/1177729586`（**13845**/CR7429，Ann. Math. Stat. 22(3):400–407，1951；`x_{n+1}=x_n−a_n·y_n` 带噪求根，步长 Σa_n=∞、Σa_n²<∞ 即几乎必然收敛，SGD/Adam 理论基石，≥500，pretrain/posttrain/data/harness）/ The Viterbi Algorithm〔Forney〕`10.1109/PROC.1973.9030`（**6891**/CR4296，Proc. IEEE 61(3):268–278，1973；把 Viterbi 算法确立为卷积码最大似然序列解码、本质是网格 trellis 上的动态规划 + add-compare-select，并推广到「有限状态马尔可夫过程经无记忆信道观测」的序列估计，≥500，vision/designflow/harness/zhulong）/ Efficient String Matching: An Aid to Bibliographic Search〔Aho-Corasick〕`10.1145/360825.360855`（**3412**/CR2143，CACM 18(6):333–340，1975；trie + 失败指针构成自动机、文本单遍扫描报告所有模式所有出现，O(文本长度+匹配数) 与模式数无关，13-gram 污染黑名单/IDS/词法/日志解析底座，≥500，data/pretrain/harness/designflow）；本轮归属：pretrain +2 · posttrain +1 · data +2 · harness +3 · vision +1 · designflow +2 · zhulong +1 · SLM +0）
 **本轮快照（r411）**：累计 **836** 条（**r411 · 2026-12-13 15:0x +3 → 836**（承接 r410 的 #831–#833 = 833；B 轨补「对比自监督视觉表征 / 自举推理 / 可扩展 CDCL SAT 求解器」三处真空白）：SimCLR: A Simple Framework for Contrastive Learning of Visual Representations〔Chen-Kornblith-Norouzi-Hinton〕`10.48550/arxiv.2002.05709`（**17560**，ICML 2020；强增强组合 + 投影头 `g(·)` + NT-Xent 对比、大 batch 长训练，≥500，vision/data/harness）/ STaR: Bootstrapping Reasoning With Reasoning〔Zelikman-Wu-Mu-Goodman〕`10.48550/arxiv.2203.14465`（**2429**/CR107，NeurIPS 2022；少量 rationale prompt → 答对保留 / 答错给答案重生成（rationalization）→ 微调循环；GSM8K 5.8→10.1/10.7、CommonsenseQA 60.0→68.8/72.5，≥500，posttrain/harness/zhulong/data）/ An Extensible SAT-solver〔Eén-Sörensson，MiniSat〕`10.1007/978-3-540-24605-3_37`（**2694**/CR1173，SAT 2003 LNCS 2919:502–518，Springer；极简可扩展 CDCL SAT + 增量 + 非子句约束，EDA 形式验证/等价检查底座，≥500，designflow/harness/zhulong/data）；本轮归属：vision +1 · data +3 · harness +3 · posttrain +1 · zhulong +2 · designflow +1 · pretrain +0）
@@ -14125,3 +14127,48 @@
 | 与我们工作的关系 | **pretrain（次 · 表征/embedding 分析：方差解释率、白化、有效秩/本征维数，判断表征坍塌或冗余）/ vision（次 · 特征降维/白化/可视化，非自然图像域先去相关再比对）/ data（次 · 降维/去相关/投影近邻去重、方差解释与协线性诊断）/ harness（次 · 本征维数/解释方差作为表征与数据集的诊断口径）**。<b>动作</b>：① 做 embedding 分析时报**方差解释率 + 有效秩/本征维数**，别只画 2D PCA 图就下结论；② PCA/白化预处理须**在训练集拟合、验证/测试集只 `transform`**，防信息泄漏；③ 近重复可用 PCA/随机投影降维后近邻作粗筛，但**最终删除仍以精确/近似匹配为准**并报阈值；降维带来的「看起来分开」不等同模型能力。 |
 | 首次收录 | **2026-12-14**（r421 · 18:0x） |
 | 核验状态 | OpenAlex **`200`**（11,682；1 作者，source = Journal of Educational Psychology）+ Crossref **`200`**（7,357；24(6):417–441，1933-09）+ DOI；无 arXiv；**论文 PDF 未取**（APA 付费墙，贡献据题名/摘要 + 公认表述）；条目级查重 0（`principal component` / `Hotelling` / `h0071325` 均 0）。 |
+
+## 864. Chord: A Scalable Peer-to-peer Lookup Service for Internet Applications（Stoica et al. · 一致性哈希环 + finger table / DHT 奠基）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Chord: A scalable peer-to-peer lookup service for internet applications |
+| 作者（前 3） | Ion Stoica · Robert Morris · David R. Karger（共 5 位，另 M. Frans Kaashoek · Hari Balakrishnan；论文时 UC Berkeley / MIT LCS） |
+| 年份 | **2001** |
+| 会议 / 期刊 | **Proceedings of ACM SIGCOMM 2001**，pp. 149–160（亦见 ACM SIGCOMM Computer Communication Review 31(4)） |
+| 被引数 | **3676**（Crossref `10.1145/383059.383071`，查询日 **2026-12-14**；Semantic Scholar **12036**；OpenAlex 当日配额耗尽 `daily_budget` 未查）— ≥500 |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1145/383059.383071> |
+| 一句话贡献 | 提出 **Chord**：用**一致性哈希**把节点与 key 映射到 `m`-bit 环形标识空间（模 `2^m`），key 由顺时针第一个后继 `successor(key)` 负责；每节点只维护 `O(log N)` 个 **finger table**（第 `i` 项指向 `n + 2^{i-1}` 之后的后继），稳态下查询沿「跳到不超过目标的最大 finger」在 **`O(log N)` 条消息**内完成、每节点状态 `O(log N)`；节点加入/离开用 successor 指针 + 周期性 `stabilize()`/`fix_fingers()` + 长度 `r` 的 **successor list** 维护，路由信息陈旧时性能**优雅退化**——只需后继指针正确即可保证「正确但可能慢」的路由。它是**分布式哈希表（DHT）/ P2P 查找**与一致性哈希工程化的奠基之作。 |
+| 与我们工作的关系 | **data（主 · 分片/去重/缓存键的一致路由：评测用例与语料分片跨 worker，节点增减时最小 key 迁移）/ harness（主 · worker 池伸缩、任务分片与重试：把 churn 作为受控变量，successor list / 超时与重试口径写清）/ zhulong（次 · 多机评测调度与成本：记录节点变更、路由跳数、缓存命中与失败重试）**。<b>动作</b>：① 分片/缓存键一律用一致性哈希并写明**节点 ID 位数、虚拟节点数、复制因子**，做节点增减实验报重分配比例；② 评测 worker 池伸缩时把 **churn 次数/速率**作为变量、记录因路由失效引发的重试；③ 少节点小集群（几十 worker）先测「全量路由表/gossip」对照，再决定是否值得上 finger table 的维护开销。 |
+| 首次收录 | **2026-12-14**（r422 · 21:0x） |
+| 核验状态 | Crossref **`200`**（3,676；SIGCOMM 2001，pp.149–160，5 作者）+ Semantic Scholar **`200`**（12,036；DOI 同）+ DOI；无 arXiv；**OpenAlex 当日配额耗尽（`daily_budget`，未查，不写估算）**；**PDF 已取 MIT 扩展版**（14 页，含 7 作者，标题为 Lookup Protocol——**与 SIGCOMM 正式版 5 作者/Service 标题不同，两版禁混口径**，本条以 Crossref 正式版为准）；条目级查重 0（`Chord` / `383059` / `Stoica` 均 0）。 |
+
+## 865. Polynomial Codes Over Certain Finite Fields（Reed & Solomon · Reed–Solomon 纠错码奠基）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Polynomial Codes Over Certain Finite Fields |
+| 作者（前 3） | Irving S. Reed · Gustave Solomon（共 2 位；论文时 MIT Lincoln Laboratory，据公认履历；PDF 因 SIAM 付费墙未取；Reed 已故 2012、Solomon 已故 1996） |
+| 年份 | **1960** |
+| 会议 / 期刊 | **Journal of the Society for Industrial and Applied Mathematics** 8(2):300–304（SIAM） |
+| 被引数 | **2942**（Crossref `10.1137/0108018`，查询日 **2026-12-14**；Semantic Scholar **1632**；OpenAlex 当日配额耗尽 `daily_budget` 未查）— ≥500 |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1137/0108018> |
+| 一句话贡献 | 提出 **Reed–Solomon（RS）码**：把 `k` 个信息符号编码为有限域上次数 `< k` 的多项式在 `n` 个不同点的取值（得到 `n` 个编码符号）；它是**最大距离可分（MDS）码**，最小距离 `n−k+1`，可纠正 `⌊(n−k)/2⌋` 个符号错误或 `k` 个擦除（后续由 Berlekamp–Massey / 快速解码等工程实现），对**突发错误与擦除**尤强。RS 成为数字通信、光存储（CD/DVD/BD）、QR/条码、**RAID 与 NAND Flash 存储 ECC** 的基石。 |
+| 与我们工作的关系 | **data（主 · 存储/数据传输 ECC 与可靠性口径；长鑫存储领域题源：纠错码、校验冗余、突发错误/擦除）/ designflow（次 · 存储/可靠性题语料与判分：「功能正确」之外把纠错/可靠性单列一层）/ harness（次 · 评测报告把错误率/冗余开销作为独立指标，不只看吞吐/延迟）/ zhulong（次 · 成本/可靠性报告列）**。<b>动作</b>：① 任何「存储/传输可靠性」题必须写清**码率 k/n、最小距离、可纠错误/擦除数、译码失败事件**，不用「高可靠」这类无口径形容；② 评测数据完整性时把 **raw BER vs 纠错后 UBER** 分开报告；③ 存储类题源引用 RS 时给 DOI/原文，不外推现代码参数。 |
+| 首次收录 | **2026-12-14**（r422 · 21:0x） |
+| 核验状态 | Crossref **`200`**（2,942；8(2):300–304，1960-06，2 作者）+ Semantic Scholar **`200`**（1,632；DOI 同）+ DOI；无 arXiv；**OpenAlex 当日配额耗尽（`daily_budget`，未查）**；**论文 PDF 未取**（SIAM 付费墙 `403`，贡献据题名/摘要 + 公认表述）；条目级查重 0（`Polynomial Codes` / `Reed`+`Solomon` / `0108018` 均 0）。 |
+
+## 866. Low-Density Parity-Check Codes（Gallager · LDPC 码 / 迭代置信传播奠基）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Low-density parity-check codes |
+| 作者（前 3） | Robert G. Gallager（独著；MIT，论文时 MIT；本人现 MIT 荣休） |
+| 年份 | **1962** |
+| 会议 / 期刊 | **IEEE Transactions on Information Theory** 8(1):21–28（IEEE） |
+| 被引数 | **5614**（Crossref `10.1109/TIT.1962.1057683`，查询日 **2026-12-14**；Semantic Scholar **696**；OpenAlex 当日配额耗尽 `daily_budget` 未查）— ≥500 |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1109/TIT.1962.1057683> |
+| 一句话贡献 | 提出 **低密度奇偶校验（LDPC）码**：用**稀疏校验矩阵 `H`**（每行/列 1 的个数很少，如正则 `(d_v, d_c)` 码）定义线性码，并给出**迭代概率消息传递解码**（Gallager 的 sum-product / 置信传播 BP 方法与密度进化/性能分析）；大码长下可**逼近 Shannon 容量限**，且稀疏性使编解码复杂度随码长近线性。1990 年代经 MacKay–Neal 等重新发现后，成为 **5G / Wi-Fi / 卫星 / NAND Flash 与 SSD 存储 ECC** 的主流码族，也是现代迭代译码/因子图消息传递的理论源头。 |
+| 与我们工作的关系 | **data（主 · 存储 ECC / NAND Flash 可靠性口径：软判决、迭代次数、错误平层；长鑫存储领域题源）/ designflow（次 · 存储/可靠性题材：以校验矩阵/迭代解码为背景，判分需独立 checker）/ harness（次 · 报告错误率 + 译码迭代/延迟/冗余开销，不只看功能通过）/ zhulong（次 · 多机/长任务可靠性指标与成本口径）**。<b>动作</b>：① 涉及 ECC 的题/报告写清**码率、码长、迭代上限、是否软判决、目标错误率**；② 报告「可靠性」时区分**未纠正错误率/纠后失效率/译码失败**，并把复杂度（迭代数）计入延迟成本；③ 与 #865 RS 同属存储 ECC 谱系，引用时按码族区分、不混口径。 |
+| 首次收录 | **2026-12-14**（r422 · 21:0x） |
+| 核验状态 | Crossref **`200`**（5,614；8(1):21–28，1962-01，1 作者）+ Semantic Scholar **`200`**（696；DOI 同）+ DOI；无 arXiv；**OpenAlex 当日配额耗尽（`daily_budget`，未查）**；**论文 PDF 未取**（IEEE 付费墙 `202/0`，贡献据题名/摘要 + 公认表述）；条目级查重 0（`Low-Density Parity` / `Gallager` / `1057683` 均 0）。 |

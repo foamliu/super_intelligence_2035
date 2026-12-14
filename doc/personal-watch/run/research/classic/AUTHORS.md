@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-14 21:0x · r422 · 21:00 时窗）**：作者 **1006** 人（编号最大 **1006**，本轮 **+7**：#864 Chord → Ion Stoica · Robert Morris · M. Frans Kaashoek · Hari Balakrishnan（4；David Karger #903 已存不重复；Robert Morris `rtm@csail.mit.edu` A 级已发信 #341〔Chord #864，英文 189 词，`SENT OK 21:02:36`〕；Kaashoek `kaashoek@mit.edu` A 级但同论文 ≤1 只建档）/ #865 RS 码 → Irving S. Reed〔已故 2012〕· Gustave Solomon〔已故 1996〕（只留史）/ #866 LDPC → Robert G. Gallager（MIT 荣休；主页 `https://www.rle.mit.edu/rgallager/` 页内明文 `gallager@mit.edu` A 级；本轮未发，守「发得对」不硬凑））· X 已核验 **240**（+0；另 Hari 主页外链 `@HariBalakrish20` 已记、未登录二次核）· 已发信 **339**（本轮 **+1**：**#341 Robert T. Morris**〔Chord #864，英文 189 词，`rtm@csail.mit.edu` A 级主页明文，`SENT OK 21:02:36`〕；今日 **2/12**）· 实质回信 **17 封 / 16 位作者**（发出口径 17/339 ≈**5.01%**；IMAP 只读 INBOX **108**，`SINCE 13-Dec-2026`=**7** 均非回复〔FB 营销 2 / Medium 1 / MIIT 2 / 腾讯云 2〕、`SINCE 14-Dec-2026`=**5** 同皆非回复 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **25** · 无应答(>14d) 32 · 未到期 **262**（#341 +1）⇒ 17+2+1+25+32+262=**339** ✔；回复合计（实质+婉拒）**19 封 / 17 人 ≈5.60%**（19/339）
 > **当前计数（2026-12-14 12:0x · r419 · 12:00 时窗）**：作者 **991** 人（编号最大 **991**，本轮 **+10**：#855 Shannon → Claude E. Shannon〔已故 2001，只留史、不可互动〕；#856 Anatomy/PageRank → Sergey Brin · Lawrence Page〔无 A 级明文现行邮箱 ⇒ 只建档〕；#857 Dremel → Sergey Melnik · Andrey Gubarev · Jing Jing Long · Geoffrey Romer · Shiva Shivakumar · Matt Tolton · Theo Vassilakis〔均无 A 级明文现行邮箱 ⇒ 只建档〕；X 均未核到本人外链、不猜）· X 已核验 **240**（+0）· 已发信 **338**（本轮 **+0**：新经典作者均无 A 级明文现行邮箱 ⇒ 守「发得对」不猜地址；今日 **1/12**，仅 r417 Blei）· 实质回信 **17 封 / 16 位作者**（发出口径 17/338 ≈**5.03%**；IMAP 只读 INBOX **103**，`SINCE 13-Dec-2026`=**2** 均 Facebook 营销、`SINCE 14-Dec-2026`=**0** ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **25** · 无应答(>14d) 32 · 未到期 **261** ⇒ 17+2+1+25+32+261=**338** ✔；回复合计（实质+婉拒）**19 封 / 17 人 ≈5.62%**（19/338）
 > **当前计数（2026-12-14 00:0x · r415 · 00:00 时窗）**：作者 **954** 人（编号最大 **954**，本轮 **+9**：Levente Kocsis · Csaba Szepesvári〔Bandit Based Monte-Carlo Planning #843 两作者；据 OpenAlex 均 HUN-REN / Hungarian Academy of Sciences，论文时机构未逐字核；无 A 级明文邮箱 ⇒ 只建档〕/ Daniel Russo〔#844 一作；Columbia〕· Benjamin Van Roy〔Stanford〕· Abbas Kazerouni〔Bentley+Stanford〕· Ian Osband〔Google DeepMind〕· Zheng Wen〔Adobe〕〔#844 五作者；均无 A 级明文邮箱 ⇒ 只建档〕/ Graham Cormode〔#845 一作；Rutgers/DIMACS/AT&T→Warwick 主页 `200` 但邮箱 JS 混淆无明文 ⇒ 只建档〕· S. Muthukrishnan〔#845 二作；Rutgers/AT&T ⇒ 只建档〕；X 均未核到本人外链、不猜）· X 已核验 **240**（+0）· 已发信 **337**（本轮 **+0**：新经典作者均无 A 级明文现行邮箱 ⇒ 守「发得对」不猜地址；今日 **0/12**）· 实质回信 **17 封 / 16 位作者**（发出口径 17/337 ≈**5.04%**；IMAP 只读 INBOX **103**，`SINCE 13-Dec-2026` = **2** 均 Facebook 营销、`SINCE 14-Dec-2026` = **0** ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **25** · 无应答(>14d) 32 · 未到期 **260** ⇒ 17+2+1+25+32+260=**337** ✔；回复合计（实质+婉拒）**19 封 / 17 人 ≈5.64%**（19/337）
 > **当前计数（2026-12-13 21:0x · r414 · 21:00 时窗）**：作者 **945** 人（编号最大 **945**，本轮 **+5**：Herbert Robbins〔随机逼近 #840 一作；据公开记录 1915–2001，已故 ⇒ 只留史〕/ Sutton Monro〔#840 二作；历史作者，现况未逐字核 ⇒ 只建档、不发信〕/ G. David Forney, Jr.〔Viterbi #841 独著；Codex Corporation〔论文时〕→ MIT Emeritus；MIT 旧页 `404`、无 A 级明文邮箱 ⇒ 只建档〕/ Alfred V. Aho〔Aho-Corasick #842 一作；Columbia 荣誉教授，个人页 `200` 但无明文邮箱 ⇒ 只建档〕/ Margaret J. Corasick〔#842 二作；Bell Labs〔论文时〕历史作者 ⇒ 只建档〕；均无 A 级明文现行邮箱、X 未核到本人外链，不猜）· X 已核验 **240**（+0）· 已发信 **337**（本轮 **+0**：新经典作者历史/无 A 级明文邮箱 ⇒ 守「发得对」不猜地址；今日 **6/12**）· 实质回信 **17 封 / 16 位作者**（发出口径 17/337 ≈**5.04%**；IMAP 只读 INBOX **107**，`SINCE 13-Dec-2026` = **2** 均 Facebook 营销 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **25** · 无应答(>14d) 32 · 未到期 **260** ⇒ 17+2+1+25+32+260=**337** ✔；回复合计（实质+婉拒）**19 封 / 17 人 ≈5.64%**（19/337）
@@ -13566,3 +13567,94 @@
 | X 账号 | 不适用 |
 | 状态 | **已故（1973-12-26）· 只留史** |
 | 备注 | 价值点：**PCA / 主成分降维** → serves **pretrain（表征分析） / vision（降维/白化） / data（去相关/投影去重） / harness（本征维数诊断）**。 |
+
+### 1000. Irving S. Reed（已故 2012 · 只留史 · RS 码）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Irving S. Reed（`语言=不适用(已故 2012；生前美国，英文)`） |
+| 机构 | 论文时 **MIT Lincoln Laboratory**（据公认履历；OpenAlex 未著录机构、PDF 因 SIAM 付费墙未取；本人 1923–2012） |
+| 代表论文 | Polynomial Codes Over Certain Finite Fields（**#864**，J. SIAM 1960，一作） |
+| 邮箱 | 不适用（已故，不发信） |
+| 主页 | 不适用 |
+| X 账号 | 不适用 |
+| 状态 | **已故（2012）· 只留史** |
+| 备注 | 价值点：**Reed–Solomon 纠错码 / 有限域多项式编码 / 存储与通信 ECC** → serves **data（存储可靠性·长鑫领域题源） / designflow / harness / zhulong**。 |
+
+### 1001. Gustave Solomon（已故 1996 · 只留史 · RS 码）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Gustave Solomon（`语言=不适用(已故 1996；生前美国，英文)`） |
+| 机构 | 论文时 **MIT Lincoln Laboratory**（据公认履历；OpenAlex 未著录机构、PDF 未取；本人 1930–1996） |
+| 代表论文 | Polynomial Codes Over Certain Finite Fields（**#864**，J. SIAM 1960，二作） |
+| 邮箱 | 不适用（已故，不发信） |
+| 主页 | 不适用 |
+| X 账号 | 不适用 |
+| 状态 | **已故（1996）· 只留史** |
+| 备注 | 价值点：**Reed–Solomon 纠错码 / MDS / 擦除与突发错误纠错** → serves **data / designflow / harness / zhulong**。 |
+
+### 1002. Robert G. Gallager（待跟踪 · A 级明文邮箱已核 · LDPC 独著）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Robert G. Gallager（`语言=英文(判据=英语姓名族属 + 美国 MIT)`） |
+| 机构 | **MIT**（EECS / LIDS / RLE，Professor Emeritus；LDPC #866 独著；论文时 MIT） |
+| 代表论文 | Low-Density Parity-Check Codes（**#866**，IEEE Trans. Info. Theory 1962，独著） |
+| 邮箱 | **`gallager@mit.edu`**（A 级：MIT RLE 个人页 `https://www.rle.mit.edu/rgallager/` 页内明文，`HTTP 200` / 6,541 B，2026-12-14；**本轮未发**：缺与当前在研工作的具体技术问题，守「发得对」不硬凑） |
+| 主页 | <https://www.rle.mit.edu/rgallager/>（`HTTP 200`，2026-12-14） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（A 级明文邮箱已核；本轮不发；同论文 ≤1 待评估）** |
+| 备注 | 价值点：**LDPC / 稀疏校验矩阵 / 迭代置信传播 / 容量逼近** → serves **data（存储 ECC·NAND） / designflow / harness / zhulong**。 |
+
+### 1003. Ion Stoica（待跟踪 · 只建档 · Chord 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ion Stoica（`语言=英文(判据=罗马尼亚裔姓名 + 美国 UC Berkeley 机构；正式书信按英文兜底)`） |
+| 机构 | **UC Berkeley EECS**（论文时 UC Berkeley；Chord #864 一作） |
+| 代表论文 | Chord: A Scalable Peer-to-peer Lookup Service for Internet Applications（**#864**，SIGCOMM 2001，一作） |
+| 邮箱 | 未找到 A 级明文现行邮箱（个人主页 `https://people.eecs.berkeley.edu/~istoica/` `HTTP 200` / 196,712 B，但页内未检到明文邮箱；不猜） |
+| 主页 | <https://people.eecs.berkeley.edu/~istoica/>（`HTTP 200`，2026-12-14） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档；同论文已发 Morris，守「同论文 ≤1」）** |
+| 备注 | 价值点：**DHT / 一致性哈希 / 集群分片与调度** → serves **data / harness / zhulong**。 |
+
+### 1004. Robert T. Morris（已发信 2026-12-14 · Chord 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Robert T. Morris（`语言=英文(判据=英语姓名族属 + 美国 MIT)`） |
+| 机构 | **MIT CSAIL / PDOS**（Chord #864 二作；论文时 MIT LCS） |
+| 代表论文 | Chord: A Scalable Peer-to-peer Lookup Service for Internet Applications（**#864**，SIGCOMM 2001，二作） |
+| 邮箱 | **`rtm@csail.mit.edu`**（A 级：MIT PDOS 个人页 `https://pdos.csail.mit.edu/~rtm/` 页内明文，`HTTP 200` / 2,026 B，2026-12-14） |
+| 主页 | <https://pdos.csail.mit.edu/~rtm/>（`HTTP 200`，2026-12-14） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **已发信（2026-12-14 r422 · #341 · Chord #864，英文 189 词，`SENT OK 21:02:36`；待回）** |
+| 备注 | 价值点：**Chord / 一致性哈希 / churn 下的路由维护** → serves **data / harness / zhulong**；草稿 `mail/drafts/sigcomm2001-chord-morris.md`，正文 `mail/bodies/2026-12-14-r422-morris.txt`。 |
+
+### 1005. M. Frans Kaashoek（待跟踪 · A 级明文邮箱已核 · Chord 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | M. Frans Kaashoek（`语言=英文(判据=荷兰姓名族属 + 美国 MIT；按英文兜底)`） |
+| 机构 | **MIT CSAIL / PDOS**（Chord #864 四作；论文时 MIT LCS） |
+| 代表论文 | Chord: A Scalable Peer-to-peer Lookup Service for Internet Applications（**#864**，SIGCOMM 2001，四作） |
+| 邮箱 | **`kaashoek@mit.edu`**（A 级：MIT PDOS 个人页 `https://pdos.csail.mit.edu/~kaashoek/` 页内明文，`HTTP 200` / 4,311 B，2026-12-14；**同论文已发 Morris ⇒ 按「同论文 ≤1」只建档不发**） |
+| 主页 | <https://pdos.csail.mit.edu/~kaashoek/>（`HTTP 200`，2026-12-14） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档；同论文 ≤1）** |
+| 备注 | 价值点：**系统软件 / DHT / 分布式系统** → serves **data / harness / zhulong**。 |
+
+### 1006. Hari Balakrishnan（待跟踪 · 只建档 · Chord 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hari Balakrishnan（`语言=英文(判据=印度姓名族属 + 美国 MIT；按英文兜底)`） |
+| 机构 | **MIT CSAIL**（Chord #864 五作；论文时 MIT LCS） |
+| 代表论文 | Chord: A Scalable Peer-to-peer Lookup Service for Internet Applications（**#864**，SIGCOMM 2001，五作） |
+| 邮箱 | 未找到 A 级明文现行邮箱（个人主页 `https://people.csail.mit.edu/hari/` `HTTP 200` / 24,238 B，页内未检到明文邮箱；不猜） |
+| 主页 | <https://people.csail.mit.edu/hari/>（`HTTP 200`，2026-12-14） |
+| X 账号 | `@HariBalakrish20`（来源：本人主页外链 <https://x.com/HariBalakrish20>；本轮未登录取证，不写「已核」） |
+| 状态 | **待跟踪（只建档；同论文已发 Morris，守「同论文 ≤1」）** |
+| 备注 | 价值点：**分布式系统 / 网络 / 一致性与路由** → serves **data / harness / zhulong**。 |
