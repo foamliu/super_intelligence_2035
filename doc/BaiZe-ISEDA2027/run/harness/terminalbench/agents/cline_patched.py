@@ -159,7 +159,7 @@ class ClinePatched(TBBaseAgent):
         and result, which we capture into the trajectory.
         """
         _task_cfg = getattr(environment, "task_env_config", None)
-        cwd = str(getattr(_task_cfg, "workdir", None) or "/root")
+        cwd = str(getattr(_task_cfg, "workdir", None) or "/app")
 
         # Configure the openai-compatible provider with baseUrl via `cline auth`.
         # Cline does NOT read OPENAI_BASE_URL from env (0 occurrences in source),

@@ -104,7 +104,7 @@ class ZhulongPolicy(Zhulong):
         context: AgentContext,
     ) -> None:
         _task_cfg = getattr(environment, "task_env_config", None)
-        cwd = str(getattr(_task_cfg, "workdir", None) or "/root")
+        cwd = str(getattr(_task_cfg, "workdir", None) or "/app")
         audit_path = "/tmp/zhulong_policy_audit.ndjson"
         policy_path = "/tmp/agent-policy.json"
 

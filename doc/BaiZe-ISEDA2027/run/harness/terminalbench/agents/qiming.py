@@ -86,7 +86,7 @@ class QimingTB(TBBaseAgent):
         context: AgentContext,
     ) -> None:
         _task_cfg = getattr(environment, "task_env_config", None)
-        cwd = str(getattr(_task_cfg, "workdir", None) or "/root")
+        cwd = str(getattr(_task_cfg, "workdir", None) or "/app")
 
         # Write qiming.json config into the workdir (mirrors run_qiming_predict.py).
         cfg = {

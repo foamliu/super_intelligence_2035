@@ -72,8 +72,9 @@ TB_GW_PROXY_BASE = os.environ.get("TB_GW_PROXY_BASE", "http://127.0.0.1:9090")
 #: gateway rejects, and caps max_tokens at 8192.
 TB_GW_DSH_URL = os.environ.get("TB_GW_DSH_URL", "http://127.0.0.1:9091/v1")
 
-#: Harbor agent working directory inside the container (where the task repo lives).
-TB_AGENT_CWD = PurePosixPath("/root")
+#: Harbor agent working directory inside the container (where the task lives).
+#: TB convention: container WORKDIR is /app (90/96 tasks); deliverable goes there.
+TB_AGENT_CWD = PurePosixPath("/app")
 
 #: Node.js version for harnesses that need it (cline, pi, claude-code, opencode).
 TB_NODE_VERSION = "22"
