@@ -14035,3 +14035,48 @@
 | 与我们工作的关系 | **data（主 · 训练/评测数据、trace、JSONL 嵌套元数据用列式 + 重复/定义层级存储，支持按列投影与过滤下推；去重/复用查询的成本口径）/ harness（主 · 大规模 run 结果/轨迹的交互式查询与聚合，成本以「扫描列/字节」计）/ zhulong（次 · 评测日志与逐域统计的列式存储与查询成本单列）/ designflow（次 · 题面/资产/断言等嵌套台账的高效检索）**。<b>动作</b>：① 存嵌套 trace/result 时，明确 schema 的**重复字段（repeated）**与**可选字段（optional）**，用逐列投影而非 `SELECT *`，报「扫描字节数」而非只报墙钟；② 去重/统计口径区分「行数」与「逻辑记录数」（嵌套展开会放大行数），避免基数误算；③ 列式带来的压缩比与查询延迟分开报，不把「存储省」当「查询快」。 |
 | 首次收录 | **2026-12-14**（r419 · 12:0x） |
 | 核验状态 | OpenAlex **`200`**（913；7 作者，source = PVLDB）+ Crossref **`200`**（509；3(1–2):330–339，2010-09，DOI `10.14778/1920841.1920886`，publisher 记 ACM）+ DOI；无 arXiv；**论文 PDF 未取**（ACM/PVLDB 可开放获取但本轮未落盘，贡献据题名/摘要 + 公认表述）；条目级查重 0（`Dremel` / `Melnik` / `1920886` 均 0）。 |
+
+## 858. Computing Machinery and Intelligence（Turing · 图灵测试 / 机器智能的可操作定义）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Computing Machinery and Intelligence |
+| 作者（前 3） | Alan M. Turing（独著；论文时 The University of Manchester / National Physical Laboratory，据 OpenAlex 著录） |
+| 年份 | **1950** |
+| 会议 / 期刊 | **Mind** 59(236):433–460（Oxford University Press） |
+| 被引数 | **19074**（OpenAlex `10.1093/mind/LIX.236.433`，查询日 **2026-12-14**；Crossref 9550）— ≥500 |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1093/mind/LIX.236.433> |
+| 一句话贡献 | 把「机器能否思考」这一含混问题替换为可操作的**模仿游戏（imitation game，即图灵测试）**：若人类审问者在文字通道下无法区分机器与人的回答，则在**行为**层面视机器为「会思考」。进而讨论**数字计算机**的可行性、**「儿童机器」（child machine）** 式的**学习**路径（与其编程，不如教育），并逐一反驳九类反对意见（神学、数学（哥德尔）、意识、洛芙莱斯「机器只能做被指令之事」等）。它奠定了「**以行为任务定义与测量智能**」的评价观。 |
+| 与我们工作的关系 | **harness（主 · 评测哲学：能力应以「端到端行为/任务」度量，而非模型自陈或单一内在指标；与我们「agent 当 SUT、任务级 Pass@1」的口径同源）/ posttrain（次 · 「child machine」= 先给通用学习机制再以经验（数据/反馈）塑造，正是预训练 + 微调/RL 的思想雏形；负结果也属「行为证据」）/ pretrain（次 · 「教育而非编程」对应数据/课程与规模化训练而非手工规则）**。<b>动作</b>：① 能力评测坚持**任务级、可比行为**（明确审计者/判据/随机化），不把内在困惑度/loss 直接当能力结论；② 报告 agent 结果时区分「**能被文字通道通过的表面像**」与「**真实可验证完成**」（防「模仿游戏作弊」= 过拟合评测而非真解决）；③ 把评测视为「**审问设计**」：题目/协议一旦公开即可能被针对性拟合，需保留 held-out 与反作弊钩子。 |
+| 首次收录 | **2026-12-14**（r420 · 15:0x） |
+| 核验状态 | OpenAlex **`200`**（19,074；1 作者，source = Mind）+ Crossref **`200`**（9,550；59(236):433–460，1950-10-01）+ DOI；无 arXiv；**论文 PDF 未取**（Oxford/Mind 版权页，贡献据题名/摘要 + 公认表述）；条目级查重 0（`Computing Machinery and Intelligence` / `LIX.236` / `h0042519` 无关 / `Turing` 仅他处「Turing machine / Turing Award / Turing Institute」提及、无同名条目）。 |
+
+## 859. The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain（Rosenblatt · 可训练神经元 / 连接主义起源）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | The perceptron: A probabilistic model for information storage and organization in the brain |
+| 作者（前 3） | Frank Rosenblatt（独著；论文时 Cornell Aeronautical Laboratory，据 OpenAlex 著录） |
+| 年份 | **1958** |
+| 会议 / 期刊 | **Psychological Review** 65(6):386–408（American Psychological Association） |
+| 被引数 | **19428**（OpenAlex `10.1037/h0042519`，查询日 **2026-12-14**；Crossref 9411）— ≥500 |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1037/h0042519> |
+| 一句话贡献 | 提出 **感知机（perceptron）**：一种**能从数据中学习权重**的线性阈值单元/概率模型——输入经（可学习的）连接权重加权求和、过阈值即激活，并用**误差修正规则**（错分则按输入方向调整权重）迭代更新。它是**第一个可训练的神经网络模型 / 线性分类器**，把「学习 = 依经验调整连接强度」形式化，是**连接主义**与现代**线性层 + 感知机更新**的直接源头；其**线性可分**局限（无法表达 XOR）后来直接催生**多层网络 + 反向传播**。 |
+| 与我们工作的关系 | **pretrain（次 · 线性层/线性探针的本质；「学习权重」是所有可训练模型的最小单元）/ posttrain（次 · 误差修正/感知机更新是梯度下降与「预测—反馈—修正」循环的极简原型；收敛须线性可分，类比 loss 的可分性与数据质量）/ vision（次 · 模式识别的起点）/ harness（次 · 线性可分性/线性探针作为「表征是否含该信息」的诊断口径）**。<b>动作</b>：① 若用**线性探针**评估表征，写明可分性假设与正则/样本量，别把「线性探针可解」等同于「模型因果地用它」；② 把「误差修正」这一最小学习环与我们的 SFT/RL「反馈—更新」对齐，但区分**单层线性可分**与**多层非线性**能力边界（XOR 类反例）；③ 报「学到的权重」时可解释性结论须限定为**线性范围**内成立。 |
+| 首次收录 | **2026-12-14**（r420 · 15:0x） |
+| 核验状态 | OpenAlex **`200`**（19,428；1 作者，source = Psychological Review）+ Crossref **`200`**（9,411；65(6):386–408，1958）+ DOI；无 arXiv；**论文 PDF 未取**（APA 付费墙，贡献据题名/摘要 + 公认表述）；条目级查重 0（`Perceptron` / `Rosenblatt` / `h0042519` 均 0）。 |
+
+## 860. Gradient-based Learning Applied to Document Recognition（LeCun et al. · LeNet / 端到端可训练卷积网络奠基）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Gradient-based learning applied to document recognition |
+| 作者（前 3） | Yann LeCun · Léon Bottou · Yoshua Bengio（共 4 位，+ Patrick Haffner；论文时 AT&T Labs–Research，据 OpenAlex 著录） |
+| 年份 | **1998** |
+| 会议 / 期刊 | **Proceedings of the IEEE** 86(11):2278–2324 |
+| 被引数 | **75837**（OpenAlex `10.1109/5.726791`，查询日 **2026-12-14**；Crossref 49498）— ≥500 |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1109/5.726791> |
+| 一句话贡献 | 系统提出并工程化 **LeNet-5** 卷积神经网络用于**手写数字/文档识别**：以**卷积层（局部感受野 + 权重共享）→ 子采样（池化）→ 全连接**堆叠，配合**端到端梯度下降（反向传播）**同时学习所有层，取代此前的「手工特征 + 独立分类器」流水线。它把「**表示与分类联合、从原始像素端到端训练**」确立为范式，是**现代 CNN / 文档图像识别（MNIST 谱系）**的直接奠基，并详述了数据增广、损失（如 MLE/判别式）与系统级部署（支票识别）等工程细节。 |
+| 与我们工作的关系 | **vision（主 · 卷积/权重共享/子采样是最小可复用视觉骨架；文档/版图/波形图像识别的架构母版）/ designflow（主 · 「看图判分」的 IC 版图 / 规格书截图 / 波形图识别可直接借鉴 CNN 流水线与预处理/增广经验，而非把视觉题降级为纯文本）/ harness（次 · 端到端「表示+分类」联合训练对应「agent 端到端完成任务」）/ pretrain（次 · 从原始输入端到端学表示的范式）**。<b>动作</b>：① 视觉编码器/文档识别的复现报告须写明**感受野、权重共享、池化方式、输入预处理（裁剪/去斜/归一化）**——LeNet 的成功含大量预处理工程，别只归因架构；② 在版图/波形等**非自然图像**域，先做**预处理与增广消融**再谈架构增益，并与「传统特征 + 分类器」同题对照；③ 保持「看图」原形态：视觉任务不得为「好跑」而退化为读数值/文本（对齐 designflow 造题红线）。 |
+| 首次收录 | **2026-12-14**（r420 · 15:0x） |
+| 核验状态 | OpenAlex **`200`**（75,837；4 作者，source = Proceedings of the IEEE）+ Crossref **`200`**（49,498；86(11):2278–2324，1998）+ DOI；无 arXiv；**论文 PDF 未取**（IEEE 付费墙 / LeCun 站 PDF 本轮未落盘，贡献据题名/摘要 + 公认表述）；条目级查重 0（`Gradient-based learning applied to document` / `LeNet` / `726791` 均 0；`LeCun` 他处仅作「导师/合作者」提及，无同名条目）。 |

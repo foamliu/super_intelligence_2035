@@ -13462,3 +13462,55 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档；同论文 ≤1 不发）** |
 | 备注 | 价值点：**列式分析引擎** → serves **data / harness**。 |
+
+### 992. Alan M. Turing（已故 · 只留史 · 图灵测试）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alan M. Turing（`语言=不适用(已故 1954；生前英国，英文)`） |
+| 机构 | 1950 论文时 **National Physical Laboratory / The University of Manchester**（后均更迭；本人 1954 逝世） |
+| 代表论文 | Computing Machinery and Intelligence（**#858**，Mind 1950）· 相关：On Computable Numbers（1936，图灵机） |
+| 邮箱 | 不适用（已故，不发信） |
+| 主页 | 不适用 |
+| X 账号 | 不适用 |
+| 状态 | **已故（1954-06-07）· 只留史** |
+| 备注 | 价值点：**机器智能的可操作定义（模仿游戏/行为化评测）** → serves **harness / posttrain**（评测哲学：任务级行为证据 vs 内在指标）。 |
+
+### 993. Frank Rosenblatt（已故 · 只留史 · 感知机）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Frank Rosenblatt（`语言=不适用(已故 1971；生前美国，英文)`） |
+| 机构 | 论文时 **Cornell Aeronautical Laboratory**（后并入 Cornell University；本人 1971 逝世） |
+| 代表论文 | The Perceptron（**#859**，Psychological Review 1958） |
+| 邮箱 | 不适用（已故，不发信） |
+| 主页 | 不适用 |
+| X 账号 | 不适用 |
+| 状态 | **已故（1971-07-11）· 只留史** |
+| 备注 | 价值点：**可训练神经元 / 误差修正 / 连接主义起源** → serves **pretrain / posttrain / vision**（线性层本质、线性探针诊断）。 |
+
+### 994. Léon Bottou（待跟踪 · 只建档 · LeNet/LeCun 组）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Léon Bottou（`语言=法文(判据=法语姓名族属 + 法国出身；外发应为法语称谓问候 + 英文正文)`） |
+| 机构 | 论文时 **AT&T Labs–Research**；现 **Meta FAIR**（Fundamental AI Research，现职未逐字核） |
+| 代表论文 | Gradient-based Learning Applied to Document Recognition / LeNet（**#860**）· 相关：SGD 大规模学习理论（Bottou & Bousquet 2008） |
+| 邮箱 | 未在本轮核到 A 级明文现行邮箱（`leon.bottou.org` 抓取未取到明文 `mailto`，不猜） |
+| 主页 | `https://leon.bottou.org/`（本轮未检到明文邮箱） |
+| X 账号 | 未核到（不猜） |
+| 状态 | **待跟踪（只建档；同论文 ≤1 不发——LeCun #109 / Bengio #110 已存，同论文不再发）** |
+| 备注 | 价值点：**SGD/优化理论与 LeNet 工程落地** → serves **pretrain / posttrain / vision**（优化器口径、端到端训练）。 |
+
+### 995. Patrick Haffner（待跟踪 · 只建档 · LeNet 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Patrick Haffner（`语言=英文(判据=英语姓名族属 + 美国机构 AT&T Labs)`） |
+| 机构 | 论文时 **AT&T Labs–Research**（现职未逐字核） |
+| 代表论文 | Gradient-based Learning Applied to Document Recognition / LeNet（**#860**） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜） |
+| 主页 | 未核到现行个人主页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档；同论文 ≤1 不发）** |
+| 备注 | 价值点：**文档识别 / 视觉特征工程** → serves **vision / designflow**（版图/规格书/波形图像识别）。 |

@@ -47,7 +47,7 @@
   <h1>论文观察日报 · 2026-12-14</h1>
   <div class="sub">research 线 · 双轨（A 最新论文 50% / B 经典论文 50%）· <b>r415（00:00）+ r416（03:00）+ r417（06:00）+ r418（09:00）+ r419（12:00 时窗）</b> · A 轨新日一次收满 5/5，B 轨本日累计 +15</div>
   <div class="meta">今日进度：A 轨 <b>5 / 5</b> ｜ B 轨 +15 → 857（r415 +3 / r416 +3 / r417 +3 / r418 +3 / r419 +3：Kalman 滤波 · LDA · Bigtable · Q-learning · Byzantine Generals · PyTorch · Shannon 信息论 · PageRank · Dremel）｜ 发信 +1 → 338（#340 David Blei，LDA，A 级主页明文）｜ 回信 0 新（IMAP 只读复核，INBOX 103）</div>
-  <div class="meta">数据源：arXiv API（<code>export.arxiv.org</code>）+ OpenAlex / Crossref · 生成时间：2026-12-14 12:0x CST ｜ 共 5 篇 A 轨推荐 + 15 篇 B 轨经典（r415–r419 各 +3）</div>
+  <div class="meta">数据源：arXiv API（<code>export.arxiv.org</code>）+ OpenAlex / Crossref · 生成时间：2026-12-14 15:0x CST ｜ 共 5 篇 A 轨推荐 + 18 篇 B 轨经典（r415–r420 各 +3）</div>
 </header>
 <div class="note">⚠️ <b>推荐 = 待读线索，非结论</b>。所有论文数字均为<b>作者自报</b>，本线<b>未复现</b>；A 轨每条 abs 均实测 <code>HTTP 200</code> + <code>Content-Type: application/atom+xml</code> + 有真实 <code>published</code>（铁律「200 ≠ 有料」）；PDF 仅给链接、未逐篇落盘。B 轨被引数 OpenAlex + Crossref 双源核验并标注查询日。</div>
 
@@ -140,7 +140,7 @@
 <ul><li><b>本期无</b>：本轮未采集到可核验的顶级研究者 X 原文（须原文 + 链接，未核前不标）。</li></ul>
 </details>
 
-<h3 class="sec">B 轨 · 经典论文（r415 +3 / r416 +3 / r417 +3 / r418 +3 / r419 +3 → 857）</h3>
+<h3 class="sec">B 轨 · 经典论文（r415 +3 / r416 +3 / r417 +3 / r418 +3 / r419 +3 / r420 +3 → 860）</h3>
 
 <div class="card">
   <h2><span class="tag b">B</span> 843. Bandit Based Monte-Carlo Planning（Kocsis &amp; Szepesvári · UCT / MCTS 奠基）</h2>
@@ -322,6 +322,42 @@
   </table>
 </div>
 
+<div class="card">
+  <h2><span class="tag b">B</span> 858. Computing Machinery and Intelligence（Turing · 图灵测试 / 机器智能的可操作定义）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>把「机器能否思考」替换为可操作的<b>模仿游戏（图灵测试）</b>：若审问者在文字通道下无法区分机器与人的回答，就在<b>行为</b>层面视机器「会思考」；进而讨论<b>数字计算机</b>、<b>「儿童机器」(child machine)</b> 式的<b>学习</b>路径（与其编程，不如教育），并逐条反驳神学/数学（哥德尔）/意识/洛芙莱斯等九类反对意见。它奠定「<b>以行为任务定义与测量智能</b>」的评价观。</td></tr>
+    <tr><th>作者/机构</th><td>Alan M. Turing（独著；论文时 National Physical Laboratory / The University of Manchester，据 OpenAlex 著录；本人 1954 逝世）</td></tr>
+    <tr><th>年份 / 出处</th><td><b>1950</b> · Mind 59(236):433–460（Oxford University Press）｜ DOI <a href="https://doi.org/10.1093/mind/LIX.236.433">10.1093/mind/LIX.236.433</a></td></tr>
+    <tr><th>被引数</th><td>OpenAlex <b>19074</b>（查询日 2026-12-14；Crossref 9550）— ≥500</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>harness（主 · 端到端行为/任务级能力度量，与「agent 当 SUT、任务级 Pass@1」同源）/ posttrain（次 · child machine=先给通用学习机制再以经验塑造，预训练+微调/RL 的思想雏形；负结果亦属行为证据）/ pretrain（次 · 「教育而非编程」＝数据/课程与规模化训练而非手工规则）</b>：评测坚持任务级可比行为、不把内在 loss 直接当能力；区分「文字通道的表面像」与「真实可验证完成」（防过拟合评测）；把评测当「审问设计」，保留 held-out 与反作弊钩子。</td></tr>
+    <tr><th>核验状态</th><td>OpenAlex <b>200</b>（19,074；1 作者，source = Mind）+ Crossref <b>200</b>（9,550；59(236):433–460，1950-10-01）+ DOI；无 arXiv；<b>PDF 未取</b>（Oxford/Mind 版权页，贡献据题名/摘要 + 公认表述）；条目级查重 0（<code>Computing Machinery and Intelligence</code> / <code>LIX.236</code> 均 0；<code>Turing</code> 仅他处「Turing machine/Award/Institute」提及）。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2><span class="tag b">B</span> 859. The Perceptron（Rosenblatt · 可训练神经元 / 连接主义起源）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>提出 <b>感知机</b>：一种<b>能从数据中学习权重</b>的线性阈值单元/概率模型——输入经可学习连接权重加权求和、过阈值即激活，并用<b>误差修正规则</b>（错分则按输入方向调权重）迭代更新。它是<b>第一个可训练的神经网络 / 线性分类器</b>，把「学习=依经验调整连接强度」形式化，是<b>连接主义与线性层+感知机更新</b>的直接源头；其<b>线性可分</b>局限（不能表达 XOR）后来直接催生<b>多层网络+反向传播</b>。</td></tr>
+    <tr><th>作者/机构</th><td>Frank Rosenblatt（独著；论文时 Cornell Aeronautical Laboratory，据 OpenAlex 著录；本人 1971 逝世）</td></tr>
+    <tr><th>年份 / 出处</th><td><b>1958</b> · Psychological Review 65(6):386–408（American Psychological Association）｜ DOI <a href="https://doi.org/10.1037/h0042519">10.1037/h0042519</a></td></tr>
+    <tr><th>被引数</th><td>OpenAlex <b>19428</b>（查询日 2026-12-14；Crossref 9411）— ≥500</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>pretrain（次 · 线性层/线性探针的本质；「学习权重」是最小可训练单元）/ posttrain（次 · 误差修正/感知机更新是梯度下降与「预测—反馈—修正」的极简原型；收敛须线性可分，类比 loss 可分性与数据质量）/ vision（次 · 模式识别起点）/ harness（次 · 线性可分性/线性探针作「表征是否含该信息」的诊断口径）</b>：用线性探针评估表征须写可分性假设+正则/样本量，别把「线性探针可解」当「模型因果地用它」；区分单层线性可分与多层非线性能力边界（XOR 反例）；权重可解释性结论限定在线性范围内。</td></tr>
+    <tr><th>核验状态</th><td>OpenAlex <b>200</b>（19,428；1 作者，source = Psychological Review）+ Crossref <b>200</b>（9,411；65(6):386–408，1958）+ DOI；无 arXiv；<b>PDF 未取</b>（APA 付费墙，贡献据题名/摘要 + 公认表述）；条目级查重 0（<code>Perceptron</code> / <code>Rosenblatt</code> / <code>h0042519</code> 均 0）。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2><span class="tag b">B</span> 860. Gradient-based Learning Applied to Document Recognition（LeCun et al. · LeNet / 端到端可训练卷积网络奠基）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>提出并工程化 <b>LeNet-5</b> 卷积网络用于<b>手写数字/文档识别</b>：<b>卷积层（局部感受野+权重共享）→ 子采样（池化）→ 全连接</b>堆叠，配合<b>端到端梯度下降（反向传播）</b>同时学所有层，取代「手工特征+独立分类器」流水线。它把「<b>表示与分类联合、从原始像素端到端训练</b>」确立为范式，是<b>现代 CNN / 文档图像识别（MNIST 谱系）</b>的直接奠基，并详述数据增广、损失与系统级部署（支票识别）。</td></tr>
+    <tr><th>作者/机构</th><td>Yann LeCun · Léon Bottou · Yoshua Bengio（共 4 位，+ Patrick Haffner；论文时 AT&amp;T Labs–Research，据 OpenAlex 著录）</td></tr>
+    <tr><th>年份 / 出处</th><td><b>1998</b> · Proceedings of the IEEE 86(11):2278–2324｜ DOI <a href="https://doi.org/10.1109/5.726791">10.1109/5.726791</a></td></tr>
+    <tr><th>被引数</th><td>OpenAlex <b>75837</b>（查询日 2026-12-14；Crossref 49498）— ≥500</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>vision（主 · 卷积/权重共享/子采样是最小可复用视觉骨架；文档/版图/波形识别的架构母版）/ designflow（主 · 「看图判分」的 IC 版图/规格书截图/波形图识别可借鉴 CNN 流水线与预处理/增广经验，而非把视觉题降级为纯文本）/ harness（次 · 端到端「表示+分类」联合训练对应「agent 端到端完成任务」）/ pretrain（次 · 从原始输入端到端学表示）</b>：复现须写明感受野/权重共享/池化/输入预处理（裁剪·去斜·归一化）——LeNet 成功含大量预处理工程，别只归因架构；非自然图像域先做预处理与增广消融再谈架构增益，与「传统特征+分类器」同题对照；保持「看图」原形态、不为好跑退化为读数值。</td></tr>
+    <tr><th>核验状态</th><td>OpenAlex <b>200</b>（75,837；4 作者，source = Proceedings of the IEEE）+ Crossref <b>200</b>（49,498；86(11):2278–2324，1998）+ DOI；无 arXiv；<b>PDF 未取</b>（IEEE 付费墙 / LeCun 站 PDF 本轮未落盘，贡献据题名/摘要 + 公认表述）；条目级查重 0（<code>Gradient-based learning applied to document</code> / <code>LeNet</code> / <code>726791</code> 均 0；<code>LeCun</code> 他处仅作导师/合作者提及）。</td></tr>
+  </table>
+</div>
+
 <h3 class="sec">对各线的可执行建议（6 线 · 含 r416 B 轨 #846/#847/#848）</h3>
 <div class="card">
 <table class="lines">
@@ -374,6 +410,19 @@
 </table>
 </div>
 
+<h3 class="sec">对各线的可执行建议（r420 · B 轨 #858–#860 补充）</h3>
+<div class="card">
+<table class="lines">
+<tr><th>线</th><th>可执行建议（r420 · B 轨 #858/#859/#860 相关）</th></tr>
+<tr><td><b>pretrain</b></td><td>① 用<b>线性探针</b>（#859）周期性评估各层表征，写明正则/样本量/线性可分性假设，区分「信息存在」与「模型因果地用它」；② 借鉴 <b>child machine</b>「教育而非编程」（#858）把<b>数据排序/课程</b>（由易到难、难度递增）做成预注册消融；③ 端到端从原始输入学表示（#860），避免手工特征成为瓶颈，并记录表示学习相对固定特征的增益。</td></tr>
+<tr><td><b>vision</b></td><td>① 视觉编码器复现须写明 <b>感受野/权重共享/池化/输入预处理（裁剪·去斜·归一化）</b>（#860），先做<b>预处理与增广消融</b>再谈架构增益；② 在版图/波形等<b>非自然图像</b>域，与「传统特征+分类器」同题对照，别只报 CNN 架构提升；③ 用线性探针（#859）测视觉表征含多少版面/OCR/波形信息，作为「看没看懂图」的诊断。</td></tr>
+<tr><td><b>harness</b></td><td>① 把评测协议当<b>「审问设计」</b>（#858）：题库/协议公开即可能被针对性拟合，保留 held-out 轮次与反作弊钩子；② 区分「文字通道的表面像」与「真实可验证完成」，任务级 pass 为准、不把内在指标当能力；③ 报告 agent 结果时写明审计者/判据/随机化，对齐「agent 当 SUT」口径。</td></tr>
+<tr><td><b>data</b></td><td>① 去重/近重复可加<b>线性可分性/最近邻余量</b>信号（#859）作辅助粗筛，最终删除仍以精确/近似匹配为准并报阈值；② 把<b>增广/预处理策略</b>（#860）作为数据侧杠杆，做消融并登记数据版本；③ 课程/难度分层数据（#858 child machine）若要使用，先预注册分层规则与配比，避免事后拟合。</td></tr>
+<tr><td><b>zhulong</b></td><td>① 评测判据坚持<b>行为化、逐域报告</b>（#858），不把内在 perplexity/loss 当能力结论；② 题库/协议公开后防范针对性拟合，保留 held-out 轮次并单列；③ 视觉/图像类评测参照 #860 记录预处理与分辨率口径，避免预处理差异污染跨模型比较。</td></tr>
+<tr><td><b>designflow</b></td><td>① 版图/规格书截图/波形图「<b>看图</b>」题可直接借鉴 LeNet 流线的<b>预处理/增广</b>（去斜、归一化）（#860），但<u>保持看图原形态</u>、不因被测系统 fail 而降级为读数值/文本；② 判分可结合线性探针/相似度作<b>辅助聚合</b>（#859），但不替代可验证断言；③ 视觉题难度分层参照 #858 child-machine 的由易到难，但阈值与判据保持原题形态。</td></tr>
+</table>
+</div>
+
 <h3 class="sec">附录 · 检索式与命中数（可核验）</h3>
 <div class="card small">
 <p>窗口：<code>window_hours=120</code>（<code>weekend_batch</code>，周一早覆盖最近一次公告批次：本轮最新 <code>published</code> 为 2026-12-10）；<code>sortBy=submittedDate&sortOrder=descending</code>；限速 ≥3s。共 15 条查询，全部 <code>HTTP 200</code> + <code>application/atom+xml</code>。本轮 <code>n_kept=231</code>、<code>n_dropped=338</code>（含 already-in-SEEN 与 stale&gt;120h），从 kept 中精选 5 篇入日报。</p>
@@ -388,12 +437,12 @@
 <tr><td>mm-vision-language</td><td>37</td><td>nb-alignment</td><td>34</td></tr>
 <tr><td>mm-multimodal</td><td>24</td><td>—</td><td>—</td></tr>
 </table>
-<p>去重：主键 arXiv ID，已比对 <code>SEEN.md</code> / <code>papers.jsonl</code> / 近 7 天 <code>daily/</code>；B 轨不占 A 轨 5 篇额度、不进 SEEN。生成时间（UTC）：2026-12-13T16:00:30Z（A 轨，r415）；B 轨内容于 r416（03:00）/ r417（06:00）/ r418（09:00）/ r419（12:00）增量追加至 <b>857</b>。</p>
+<p>去重：主键 arXiv ID，已比对 <code>SEEN.md</code> / <code>papers.jsonl</code> / 近 7 天 <code>daily/</code>；B 轨不占 A 轨 5 篇额度、不进 SEEN。生成时间（UTC）：2026-12-13T16:00:30Z（A 轨，r415）；B 轨内容于 r416（03:00）/ r417（06:00）/ r418（09:00）/ r419（12:00）/ r420（15:00）增量追加至 <b>860</b>。</p>
 </div>
 
 <footer>
 <p>research 线 · 观察哨（personal-watch）｜ 本页自包含、零外链依赖（arXiv / DOI 链接除外）｜ 推荐 = 待读线索，非结论；数字均为作者自报、本线未复现。</p>
-<p>口径：A 轨「借鉴」看与 BaiZe/ZhuLong 在研工作相关性，「科普」看大众可否一句话接住；B 轨经典被引数 OpenAlex + Crossref 双源、标注查询日，禁止跨源比较。news_ready 2 条 / voice_ready 0 条。B 轨累计 <b>857</b> 篇（r415 +3 Bandit-MCTS/UCT · Thompson Sampling 教程 · Count-Min Sketch；r416 +3 EM 算法 · HMM 教程 · HyperLogLog；r417 +3 Kalman 滤波 · LDA · Bigtable；r418 +3 Q-learning · 拜占庭将军问题 · PyTorch；r419 +3 Shannon 信息论 · PageRank/Anatomy · Dremel）。发信累计 <b>338</b>（r417 #340 David Blei / LDA #850，英文 197 词，A 级主页明文 <code>david.blei@columbia.edu</code>，<code>SENT OK 06:01:54</code>；r418 +0〔Watkins/Dayan/Shostak/Pease/Paszke 等无 A 级明文现行邮箱〕；r419 +0〔Shannon 已故 / Brin·Page·Dremel 七作者均无 A 级明文现行邮箱 ⇒ 守「发得对」不猜地址〕）。回信 0 新（IMAP 只读，INBOX 103，SINCE 13-Dec=2 均 Facebook 营销、SINCE 14-Dec=0）。累计实质回信 17 封/16 人 ≈5.03% + 婉拒 2 = 19 封/17 人 ≈5.62%（19/338）。作者网 981 → <b>991</b>。</p>
+<p>口径：A 轨「借鉴」看与 BaiZe/ZhuLong 在研工作相关性，「科普」看大众可否一句话接住；B 轨经典被引数 OpenAlex + Crossref 双源、标注查询日，禁止跨源比较。news_ready 2 条 / voice_ready 0 条。B 轨累计 <b>860</b> 篇（r415 +3 Bandit-MCTS/UCT · Thompson Sampling 教程 · Count-Min Sketch；r416 +3 EM 算法 · HMM 教程 · HyperLogLog；r417 +3 Kalman 滤波 · LDA · Bigtable；r418 +3 Q-learning · 拜占庭将军问题 · PyTorch；r419 +3 Shannon 信息论 · PageRank/Anatomy · Dremel；r420 +3 Turing 图灵测试 · Rosenblatt 感知机 · LeCun LeNet）。发信累计 <b>338</b>（r417 #340 David Blei / LDA #850，英文 197 词，A 级主页明文 <code>david.blei@columbia.edu</code>，<code>SENT OK 06:01:54</code>；r418 +0〔Watkins/Dayan/Shostak/Pease/Paszke 等无 A 级明文现行邮箱〕；r419 +0〔Shannon 已故 / Brin·Page·Dremel 七作者均无 A 级明文现行邮箱 ⇒ 守「发得对」不猜地址〕；r420 +0〔Turing/Rosenblatt 已故 · LeCun/Bengio 已存且超高曝光、低回应价值 · Bottou/Haffner 本轮未核到 A 级明文现行邮箱 ⇒ 守「发得对」不猜地址〕）。回信 0 新（IMAP 只读，INBOX 107，SINCE 13-Dec=6 均非回复〔FB 营销 2 / Medium 1 / MIIT 1 / 腾讯云 2〕、SINCE 14-Dec=4 同皆非回复）。累计实质回信 17 封/16 人 ≈5.03% + 婉拒 2 = 19 封/17 人 ≈5.62%（19/338）。作者网 981 → <b>995</b>（r420 +4：Turing / Rosenblatt / Bottou / Haffner；LeCun #109 / Bengio #110 已存不重复）。</p>
 </footer>
 </div>
 </body>
