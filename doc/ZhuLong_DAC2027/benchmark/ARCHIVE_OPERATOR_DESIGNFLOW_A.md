@@ -1747,3 +1747,7 @@ WAITING: 0（r2279: infra×44 P0 DEFER 续·0 新 case·GET /api/fixing HTTP200 
 ## 归档块 · 2026-12-15 r2381 瘦身 · A（r2380 详块原文）
 
 → r2380 详块(已闭合·infra×144 P0 DEFER 心跳轮·0 改动·同签名 :8670 timeout): 开工 GET /api/fixing(curl -H Bearer forge-agent-2026)→ `{"cases":[]}` shard A=0 确认 P0 A 全 CLEARED。.75 fresh 探针(run_code pyAether print probe → timeout 600s talking to http://10.129.32.75:8670/v1/run_code, 134s wall, 同签名 r2232→r2380 ~144 轮)→ 造题+scansync 双 BLOCKED(候选池非空 +62969 fresh traces 但 deepread/scansync 均需 .75, 铁律2 降级跳过)。paper compile PASS(pdflatex exit0 12p 234468B 0 undef 0 err 同 r2374)。离线工作全 COMPLETE 复验无 drift。本轮 0 改动 case, 仅 MEMORY+daily 心跳。原文见 daily_A_2026-12-15.md r2380 节
+
+## 归档块 · 2026-12-15 r2382 瘦身 · A（r2381 详块原文）
+
+→ r2381 详块(已闭合·infra×145 P0 DEFER 心跳轮·0 改动·同签名 :8670 timeout): 开工 GET /api/fixing(curl -H Bearer forge-agent-2026)→ `{"cases":[]}` shard A=0 确认 P0 A 全 CLEARED。.75 fresh 双探针(open_session + run_code pyAether print probe 均 timeout 600s talking to http://10.129.32.75:8670, 133-135s wall, 同签名 r2232→r2381 ~145 轮)→ 造题+scansync 双 BLOCKED(候选池非空 +62969 fresh traces 但 deepread/scansync 均需 .75, 铁律2 降级跳过)。paper compile PASS(pdflatex exit0 12p 234468B 0 undef 0 err 同 r2374)。离线工作全 COMPLETE 复验无 drift(ledger stats covered755/35345 2.1%, 已动过1221=case755+parked463+claimed3, 3 claimed 无 deepread, 0 parked-with-deepread 可离线合成)。本轮 0 改动 case, 仅 MEMORY+daily 心跳。原文见 daily_A_2026-12-15.md r2381 节
