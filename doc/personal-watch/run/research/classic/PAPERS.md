@@ -13990,3 +13990,48 @@
 | 与我们工作的关系 | **pretrain（主 · 训练框架/自动微分语义、图模式与编译、分布式数据并行口径）/ posttrain（主 · SFT/RL 训练与可复现性）/ harness（主 · 评测框架基于 PyTorch，版本/算子/确定性设置必须进口径）/ vision（次 · 视觉编码器训练）**。<b>动作</b>：① 凡报训练与评测结果，固定记录 **框架版本、CUDA/cuDNN 版本、是否 `torch.use_deterministic_algorithms`、随机种子**，否则跨 run 不可复现；② 区分「动态图（eager）」与「图模式（`torch.compile`/TorchScript）」对**性能与数值确定性**的影响，二者不可混口径。 |
 | 首次收录 | **2026-12-14**（r418 · 09:0x） |
 | 核验状态 | OpenAlex **`200`**（68,947；21 作者，source = NeurIPS）+ **arXiv API `200`**（`Content-Type: application/atom+xml`，`published` 逐字 `2019-12-03T22:06:05Z`，作者逐字起于 Adam Paszke / Sam Gross / Francisco Massa）+ DOI `10.48550/arXiv.1912.01703`；Crossref 对 arXiv DOI **不收录**（DataCite 命名空间，已标注，不作 Crossref 计数）；**论文 PDF 未逐篇落盘**（arXiv 开放但本轮未落盘）；条目级查重 0（`1912.01703` / `Paszke` / `PyTorch` 均 0）。 |
+
+## 855. A Mathematical Theory of Communication（Shannon · 信息论奠基）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | A Mathematical Theory of Communication |
+| 作者（前 3） | Claude E. Shannon（独著；论文时 Bell Telephone Laboratories，据 OpenAlex 著录） |
+| 年份 | **1948** |
+| 会议 / 期刊 | **Bell System Technical Journal** 27(3):379–423（Part I）＋ 27(4):623–656（Part II，续篇「The Mathematical Theory of Communication」含 Part II/III） |
+| 被引数 | **100575**（OpenAlex `10.1002/j.1538-7305.1948.tb01338.x`，查询日 **2026-12-14**；Crossref 57344）— ≥500 |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1002/j.1538-7305.1948.tb01338.x> |
+| 一句话贡献 | 创立**信息论**：以**熵** `H(X) = −Σ p(x) log₂ p(x)`（比特）度量随机源的不确定度，给出**无失真信源编码定理（压缩极限 = 熵）**、**有噪信道编码定理（可靠传输速率上限 = 信道容量 C）**与**率失真理论**，把「通信、压缩、纠错」统一为可计算的基本极限。它是**交叉熵/负对数似然损失**、**压缩即预测（compression = prediction）**、**bits-per-byte 评测**与**基于熵的数据筛选**的共同理论源头。 |
+| 与我们工作的关系 | **pretrain（主 · 交叉熵/负对数似然 = 期望码长；perplexity 与压缩率换算；数据熵决定可压缩上限，进而约束 scaling 收益）/ data（主 · 用 token/文档熵与压缩率做质量筛、模板/重复检测的信号源）/ harness（次 · 以 bits-per-byte / 压缩率作跨分词器可比的语言建模评测口径）/ vision（次 · 率失真视角审视视觉 token 压缩与有损重建）**。<b>动作</b>：① 报语言建模指标时显式写明是 **per-token 交叉熵**还是**bits-per-byte**，跨分词器比较只认后者（否则词表不同不可比）；② 把「压缩率」与「下游能力」分开看，不以高压缩率直接推断能力；③ 数据筛选用熵/压缩信号时，报告筛选阈值与保留率，并说明只是**似然性**信号而非质量真值。 |
+| 首次收录 | **2026-12-14**（r419 · 12:0x） |
+| 核验状态 | OpenAlex **`200`**（100,575；1 作者，source = Bell System Technical Journal）+ Crossref **`200`**（57,344；27(3):379–423，1948-07，DOI `10.1002/j.1538-7305.1948.tb01338.x`，publisher 记 IEEE）+ DOI；无 arXiv；**论文 PDF 未取**（Wiley 付费墙，贡献据题名/摘要 + 公认表述）；条目级查重 0（`Mathematical Theory of Communication` / `Shannon` / `tb01338` 均 0）。 |
+
+## 856. The Anatomy of a Large-Scale Hypertextual Web Search Engine（Brin & Page · PageRank / 图排序奠基）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | The anatomy of a large-scale hypertextual Web search engine |
+| 作者（前 3） | Sergey Brin · Lawrence Page（共 2 位；论文时 Stanford University，据 OpenAlex 著录） |
+| 年份 | **1998** |
+| 会议 / 期刊 | **Computer Networks and ISDN Systems** 30(1–7):107–117（WWW7 / Seventh International World-Wide Web Conference，Brisbane） |
+| 被引数 | **18289**（OpenAlex `10.1016/S0169-7552(98)00110-X`，查询日 **2026-12-14**；Crossref 9423）— ≥500 |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1016/S0169-7552(98)00110-X> |
+| 一句话贡献 | 描述早期 **Google** 搜索引擎架构，并系统提出 **PageRank**：把网页重要性定义为**超链接图的平稳分布**（随机冲浪者模型 `PR(u) = (1−d) + d·Σ_{v→u} PR(v)/outdeg(v)`，阻尼 `d≈0.85`；等价于链接矩阵主特征向量的幂迭代），使**全局图结构**而非仅词频决定排序；同时给出抓取、倒排索引、去重（barrels / docID）等工程结构。它是**图排序 / 链接分析的奠基**，也是 **Personalized PageRank、GraphRAG、基于图的相关性传播** 的直接前身。 |
+| 与我们工作的关系 | **data（主 · 对文档/节点/引文建图并按全局中心性排序；RAG 检索种子用 Personalized PageRank 做多跳相关性传播；去重与近重复用图/签名）/ harness（次 · agent 检索证据的排序聚合、按图中心性而非单条相似度排序）/ zhulong（次 · 结果排序与选择的成本/可复现口径）/ vision（次 · 图表/拓扑类数据的结构排序）**。<b>动作</b>：① 若在检索/证据聚合里用图结构，显式写 **阻尼 d、迭代次数/收敛阈值、图规模**，并区分「PageRank 平滑」与「个性化 PageRank（种子集）」；② 报图排序带来的增益时，与纯 BM25/向量检索做**同题同判分**对照，不混口径；③ PageRank 是**全局结构信号**，不与「内容相关性」混为一谈，二者秩融合策略要单列。 |
+| 首次收录 | **2026-12-14**（r419 · 12:0x） |
+| 核验状态 | OpenAlex **`200`**（18,289；2 作者，source = Computer Networks and ISDN Systems）+ Crossref **`200`**（9,423；30(1–7):107–117，1998-04，DOI `10.1016/S0169-7552(98)00110-X`）+ DOI；无 arXiv；**论文 PDF 未取**（Elsevier 付费墙，贡献据题名/摘要 + 公认表述）；条目级查重 0（`anatomy of a large-scale` / `PageRank` / `00110-X` / `Brin` 均 0）。 |
+
+## 857. Dremel: Interactive Analysis of Web-Scale Datasets（Melnik et al. · 嵌套列式存储与查询奠基）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Dremel: Interactive Analysis of Web-Scale Datasets |
+| 作者（前 3） | Sergey Melnik · Andrey Gubarev · Jing Jing Long（共 7 位，+ Geoffrey Romer · Shiva Shivakumar · Matt Tolton · Theo Vassilakis；论文时 Google，据 OpenAlex 著录） |
+| 年份 | **2010** |
+| 会议 / 期刊 | **Proceedings of the VLDB Endowment（PVLDB）** 3(1–2):330–339（VLDB 2010） |
+| 被引数 | **913**（OpenAlex `10.14778/1920841.1920886`，查询日 **2026-12-14**；Crossref 509）— ≥500（OpenAlex/Crossref 均 ≥500） |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.14778/1920841.1920886> |
+| 一句话贡献 | 提出 **Dremel**：面向**只读、高度嵌套、类 JSON/Protobuf 数据**的可扩展交互式查询系统。核心是用 **列式存储 + 重复层级（repetition level）与定义层级（definition level）** 无损地把嵌套结构压成列，配合**多级执行树（multi-level serving tree）** 把查询下推、聚合上卷，从而在**千亿行级**数据上做秒级交互分析。它是 **Parquet / ORC / BigQuery / 现代列式分析引擎** 的直接理论前身，也是「嵌套结构如何列式化并支持投影下推」的经典答案。 |
+| 与我们工作的关系 | **data（主 · 训练/评测数据、trace、JSONL 嵌套元数据用列式 + 重复/定义层级存储，支持按列投影与过滤下推；去重/复用查询的成本口径）/ harness（主 · 大规模 run 结果/轨迹的交互式查询与聚合，成本以「扫描列/字节」计）/ zhulong（次 · 评测日志与逐域统计的列式存储与查询成本单列）/ designflow（次 · 题面/资产/断言等嵌套台账的高效检索）**。<b>动作</b>：① 存嵌套 trace/result 时，明确 schema 的**重复字段（repeated）**与**可选字段（optional）**，用逐列投影而非 `SELECT *`，报「扫描字节数」而非只报墙钟；② 去重/统计口径区分「行数」与「逻辑记录数」（嵌套展开会放大行数），避免基数误算；③ 列式带来的压缩比与查询延迟分开报，不把「存储省」当「查询快」。 |
+| 首次收录 | **2026-12-14**（r419 · 12:0x） |
+| 核验状态 | OpenAlex **`200`**（913；7 作者，source = PVLDB）+ Crossref **`200`**（509；3(1–2):330–339，2010-09，DOI `10.14778/1920841.1920886`，publisher 记 ACM）+ DOI；无 arXiv；**论文 PDF 未取**（ACM/PVLDB 可开放获取但本轮未落盘，贡献据题名/摘要 + 公认表述）；条目级查重 0（`Dremel` / `Melnik` / `1920886` 均 0）。 |
