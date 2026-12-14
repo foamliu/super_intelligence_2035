@@ -1,14 +1,14 @@
 WAITING: 0
 
-> 🚀 wake#47700 2026-12-14 13:5x · **V3 eval 重跑进展更新 · run 1 175/513 · 报告 v498**：
-> V3 eval 重跑正常推进（PID 4135872 · 13:12 启动）：run 1 进度 175/513 · avg 111.5s/query · 8 workers · VQA server :30017 HTTP 200 持续响应。
-> ETA 修正：~19:15（avg 111.5s × 513 / 8 workers × 3 runs ≈ 6h）。
-> 报告 `report_vision_progress_20261208_zh.html` 更新至 v498（V3 进度 175/513 · ETA ~19:15）。
+> 🚀 wake#47800 2026-12-14 14:1x · **V3 eval 重跑进展更新 · run 1 234/513 · 报告 v499 · V3 分析脚本就绪**：
+> V3 eval 重跑正常推进（PID 4135872 · 13:12 启动）：run 1 进度 234/513 · avg ~102s/query · 0 fail · 8 workers · VQA server :30017 HTTP 200 持续响应。
+> ETA 修正：~18:45（avg 102s × 513 / 8 workers × 3 runs ≈ 5.5h）。
+> 报告 `report_vision_progress_20261208_zh.html` 更新至 v499（V3 进度 234/513 · ETA ~18:45）。
+> V3 分析脚本 `v3_analysis.py` 已就绪（McNemar V3 vs V2 on 313 共同题 + 200 新题单独分析 + 4 硬骨头技能 focus）。
 > **infra**：36.15 不可达=infra · .75 全端口 CLOSED=infra · MCP :18888 OPEN · VQA server :30017 正常。
-> **下一步**：① 监控 V3 eval 重跑（ETA ~19:15）；② 完成后更新报告 + McNemar vs V2 + 技能级分析；③ 方案 A/F（待 .75+36.15 恢复）。**WAITING: 0**。
+> **下一步**：① 监控 V3 eval 重跑（ETA ~18:45）；② 完成后跑 `v3_analysis.py` + 更新报告 + McNemar vs V2 + 技能级分析；③ 方案 A/F（待 .75+36.15 恢复）。**WAITING: 0**。
 
-> 📦 wake#47600（2026-12-14 13:2x · V3 eval 重跑启动 · 报告 v497）已降级。
-> 📦 wake#47500（2026-12-14 12:3x · V3 eval infra 失败诊断 · 报告 v496）已降级。
+> 📦 wake#47700（2026-12-14 13:5x · V3 eval run 1 175/513 · 报告 v498）已降级。
 
 > 📦 wake#47110 2026-12-14 07:46 · **P14 3-run 完成 · 论文回填 ✅ · P0-P14 实验链闭合**：
 > P14 Hard-Skill SFT 3-run eval 完成：**71.88% ± 0%**（225/313 × 3 完全一致 · VQA server 确定性输出）。
