@@ -95,3 +95,4 @@ WtmWriteArrayScope-001
 CharRemovalAbort-001
 CircuitIdentPromptGuide-001
 ClkbufL40TpdRetuneProduce-001
+HspiceLisSweepCsvProduce-001
