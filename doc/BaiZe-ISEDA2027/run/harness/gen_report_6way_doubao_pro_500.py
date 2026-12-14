@@ -682,7 +682,7 @@ arm0-3 = zhulong（policy x thinking 2×2=4）；arm4 = cline-patched 基线；a
 <h2>核心结论</h2>
 <div class="obs" style="background:#e6f7ff;border-left-color:#1890ff">
 <p><strong>1. Policy 引擎</strong>：有 policy 评分比无 policy 高 {pol_g['policy']['pass']-pol_g['none']['pass']:+.1f}pp，token 用量省 {100*(pol_g['none']['tok']-pol_g['policy']['tok'])/pol_g['none']['tok']:.1f}%。</p>
-<p><strong>2. Thinking</strong>：medium 评分比 low 高 {think_g['medium']['pass']-think_g['low']['pass']:+.1f}pp，token 用量多 {100*(think_g['medium']['tok']-think_g['low']['tok'])/think_g['low']['tok']:.1f}%。</p>
+<p><strong>2. Thinking</strong>：medium 评分比 low 高 {think_g['medium']['pass']-think_g['low']['pass']:+.1f}pp，token 增 {100*(think_g['medium']['tok']-think_g['low']['tok'])/think_g['low']['tok']:.1f}%。</p>
 <p><strong>3. cline-patched 基线（arm4）</strong>：评分比 zhulong 最强臂 arm3 高 {cline_row['pass_pct']-zhulong_best_row['pass_pct']:+.1f}pp，token 用量省 {100*(zhulong_best_row['total_tokens']-cline_row['total_tokens'])/zhulong_best_row['total_tokens']:.1f}%。</p>
 """ + (f"""<p><strong>4. Qiming 基线（arm5）</strong>：评分比 arm3 低 {zhulong_best_row['pass_pct']-qiming_row['pass_pct']:.1f}pp，token 用量省 {100*(zhulong_best_row['total_tokens']-qiming_row['total_tokens'])/zhulong_best_row['total_tokens']:.1f}%。</p>""" if qiming_row else "") + f"""
 </div>
