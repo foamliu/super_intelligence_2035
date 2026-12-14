@@ -13514,3 +13514,55 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档；同论文 ≤1 不发）** |
 | 备注 | 价值点：**文档识别 / 视觉特征工程** → serves **vision / designflow**（版图/规格书/波形图像识别）。 |
+
+### 996. Corinna Cortes（待跟踪 · 只建档 · SVM 一作 / Google Research）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Corinna Cortes（`语言=英文兜底(判据=丹麦·北欧姓名族属；如发信可加丹麦语称谓问候 + 英文正文)`） |
+| 机构 | 论文时 **AT&T Bell Laboratories**；现 **Google Research**（机器学习，纽约；现职未逐字核） |
+| 代表论文 | Support-Vector Networks（**#861**，Machine Learning 1995）· 相关：大规模 SVM/排序 |
+| 邮箱 | 本轮未核到 A 级明文现行邮箱（`research.google/people/author/CORINNA-CORTES/` 返回 `404`，不猜） |
+| 主页 | 未核到现行明文主页（上页 `404`） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档；同论文 ≤1 不发）** |
+| 备注 | 价值点：**最大间隔分类 / 核方法** → serves **harness（分类基线·间隔） / pretrain（线性探针） / data（支持向量=关键样本）**。 |
+
+### 997. Vladimir N. Vapnik（待跟踪 · 只建档 · SVM 二作 / 统计学习理论）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Vladimir N. Vapnik（`语言=俄文(判据=俄罗斯姓名族属；如发信可加俄语称谓问候 + 英文正文)`） |
+| 机构 | 论文时 **AT&T Bell Laboratories**；现 **Columbia University**（并关联 Meta；现职未逐字核） |
+| 代表论文 | Support-Vector Networks（**#861**，Machine Learning 1995）· 相关：The Nature of Statistical Learning Theory（VC 维 / 结构风险最小化） |
+| 邮箱 | 本轮未核到 A 级明文现行邮箱（`cs.columbia.edu/~vapnik/` 返回 `404`，不猜） |
+| 主页 | 未核到现行明文主页（`404`） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（超高曝光；只建档、冷邮件低回应价值）** |
+| 备注 | 价值点：**VC 维 / 结构风险最小化 / 泛化理论** → serves **pretrain / harness（泛化与误差界口径）**。 |
+
+### 998. Leo Breiman（已故 2005 · 只留史 · 随机森林）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Leo Breiman（`语言=不适用(已故 2005；生前美国，英文)`） |
+| 机构 | 论文时 **University of California, Berkeley**（统计系；本人 2005-07-05 逝世） |
+| 代表论文 | Random Forests（**#862**，Machine Learning 2001）· 相关：Bagging Predictors（1996）· Classification and Regression Trees（CART, 1984） |
+| 邮箱 | 不适用（已故，不发信） |
+| 主页 | `https://www.stat.berkeley.edu/~breiman/`（本轮 `200`，纪念页，无现行邮箱） |
+| X 账号 | 不适用 |
+| 状态 | **已故（2005-07-05）· 只留史** |
+| 备注 | 价值点：**集成学习 / 随机森林 / 特征重要性 / OOB** → serves **data（特征重要性·数据诊断） / harness（表格强基线） / designflow（泄漏特征筛查）**。 |
+
+### 999. Harold Hotelling（已故 1973 · 只留史 · PCA）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Harold Hotelling（`语言=不适用(已故 1973；生前美国，英文)`） |
+| 机构 | 论文时 **Columbia University**（1931 起任教，据公认传记；OpenAlex 未著录机构；本人 1973-12-26 逝世） |
+| 代表论文 | Analysis of a complex of statistical variables into principal components（**#863**，J. Educational Psychology 1933）· 相关：Hotelling's T² |
+| 邮箱 | 不适用（已故，不发信） |
+| 主页 | 不适用 |
+| X 账号 | 不适用 |
+| 状态 | **已故（1973-12-26）· 只留史** |
+| 备注 | 价值点：**PCA / 主成分降维** → serves **pretrain（表征分析） / vision（降维/白化） / data（去相关/投影去重） / harness（本征维数诊断）**。 |

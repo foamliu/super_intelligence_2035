@@ -45,9 +45,9 @@
 <div class="wrap">
 <header class="hero">
   <h1>论文观察日报 · 2026-12-14</h1>
-  <div class="sub">research 线 · 双轨（A 最新论文 50% / B 经典论文 50%）· <b>r415（00:00）+ r416（03:00）+ r417（06:00）+ r418（09:00）+ r419（12:00 时窗）</b> · A 轨新日一次收满 5/5，B 轨本日累计 +15</div>
-  <div class="meta">今日进度：A 轨 <b>5 / 5</b> ｜ B 轨 +15 → 857（r415 +3 / r416 +3 / r417 +3 / r418 +3 / r419 +3：Kalman 滤波 · LDA · Bigtable · Q-learning · Byzantine Generals · PyTorch · Shannon 信息论 · PageRank · Dremel）｜ 发信 +1 → 338（#340 David Blei，LDA，A 级主页明文）｜ 回信 0 新（IMAP 只读复核，INBOX 103）</div>
-  <div class="meta">数据源：arXiv API（<code>export.arxiv.org</code>）+ OpenAlex / Crossref · 生成时间：2026-12-14 15:0x CST ｜ 共 5 篇 A 轨推荐 + 18 篇 B 轨经典（r415–r420 各 +3）</div>
+  <div class="sub">research 线 · 双轨（A 最新论文 50% / B 经典论文 50%）· <b>r415（00:00）+ r416（03:00）+ r417（06:00）+ r418（09:00）+ r419（12:00）+ r420（15:00）+ r421（18:00 时窗）</b> · A 轨新日一次收满 5/5，B 轨本日累计 +21</div>
+  <div class="meta">今日进度：A 轨 <b>5 / 5</b> ｜ B 轨 +21 → 863（r415 +3 … r421 +3：Kalman 滤波 · LDA · Bigtable · Q-learning · Byzantine Generals · PyTorch · Shannon 信息论 · PageRank · Dremel · Turing 图灵测试 · Rosenblatt 感知机 · LeCun LeNet · SVM · Random Forests · PCA）｜ 发信 +1 → 338（#340 David Blei，LDA，A 级主页明文）｜ 回信 0 新（IMAP 只读复核，INBOX 108）</div>
+  <div class="meta">数据源：arXiv API（<code>export.arxiv.org</code>）+ OpenAlex / Crossref · 生成时间：2026-12-14 18:0x CST ｜ 共 5 篇 A 轨推荐 + 21 篇 B 轨经典（r415–r421 各 +3）</div>
 </header>
 <div class="note">⚠️ <b>推荐 = 待读线索，非结论</b>。所有论文数字均为<b>作者自报</b>，本线<b>未复现</b>；A 轨每条 abs 均实测 <code>HTTP 200</code> + <code>Content-Type: application/atom+xml</code> + 有真实 <code>published</code>（铁律「200 ≠ 有料」）；PDF 仅给链接、未逐篇落盘。B 轨被引数 OpenAlex + Crossref 双源核验并标注查询日。</div>
 
@@ -358,6 +358,42 @@
   </table>
 </div>
 
+<div class="card">
+  <h2><span class="tag b">B</span> 861. Support-Vector Networks（Cortes &amp; Vapnik · 最大间隔分类 / 核方法奠基）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>提出 <b>支持向量机（SVM）</b>：在<b>最大间隔</b>准则下找分离超平面，决策只由<b>支持向量</b>（距边界最近的样本）决定，化为<b>凸二次规划</b>（对偶稀疏、可用核）；用<b>软间隔（slack + 惩罚 <code>C</code>）</b>扩展到线性不可分数据，并给出<b>泛化误差界</b>。它把<b>核技巧</b>（只需内积、无需显式高维映射）确立为非线性分类/回归的通用范式，是<b>统计学习理论 + 核方法</b>的奠基之作。</td></tr>
+    <tr><th>作者/机构</th><td>Corinna Cortes · Vladimir N. Vapnik（共 2 位；论文时 AT&amp;T Bell Laboratories，据 OpenAlex 著录为 AT&amp;T, United States）</td></tr>
+    <tr><th>年份 / 出处</th><td><b>1995</b> · Machine Learning 20(3):273–297｜ DOI <a href="https://doi.org/10.1007/BF00994018">10.1007/BF00994018</a></td></tr>
+    <tr><th>被引数</th><td>OpenAlex <b>75638</b>（查询日 2026-12-14；Crossref 31739）— ≥500</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>harness（主 · 分类基线/间隔与泛化；线性/核探针作「表征是否含某信息」的诊断）/ pretrain（次 · 线性探针的可分性与 margin 是表征质量信号）/ posttrain（次 · 判别式分类的间隔视角、支持向量=难例/影响样本）/ data（次 · 支持向量≈关键/边界样本，可作 coreset、数据选择、难度诊断）</b>：用线性/核 SVM 做探针须写清核与超参（<code>C</code>/<code>γ</code>）、软间隔与样本量，并同报<b>间隔与支持向量占比</b>，别把「准确率高」等同「表征好」；跨数据集比较须锁定同一核与 <code>C</code> 网格；支持向量占比/间隔可作数据难度与冗余的诊断指标（比例高⇒边界样本多/分布重叠重）。</td></tr>
+    <tr><th>核验状态</th><td>OpenAlex <b>200</b>（75,638；2 作者，source = Machine Learning）+ Crossref <b>200</b>（31,739；20(3):273–297，1995-09）+ DOI；无 arXiv；<b>PDF 未取</b>（Kluwer/Springer 付费墙，贡献据题名/摘要 + 公认表述）；条目级查重 0（<code>Support-Vector</code> / <code>Cortes</code> / <code>Vapnik</code> / <code>BF00994018</code> 均 0）。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2><span class="tag b">B</span> 862. Random Forests（Breiman · 决策树集成 / 特征重要性奠基）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>提出 <b>随机森林</b>：样本 <b>bootstrap/bagging</b> + 每个节点<b>随机抽特征子集</b>训练大量<b>决策树</b>再投票/平均；两重随机化降低树间相关、压低方差，带来强<b>抗噪/抗过拟合</b>与对缺失值·异构特征·大量特征的鲁棒性，并给出近乎免费的<b>袋外（OOB）误差</b>内部验证估计与<b>变量重要性</b>度量。它是<b>集成学习与表格数据强基线</b>的奠基工作，也是<b>特征重要性/数据诊断</b>最常用手段之一。</td></tr>
+    <tr><th>作者/机构</th><td>Leo Breiman（独著；论文时 University of California, Berkeley，据 OpenAlex 著录；本人 2005 逝世）</td></tr>
+    <tr><th>年份 / 出处</th><td><b>2001</b> · Machine Learning 45(1):5–32｜ DOI <a href="https://doi.org/10.1023/A:1010933404324">10.1023/A:1010933404324</a></td></tr>
+    <tr><th>被引数</th><td>OpenAlex <b>175084</b>（查询日 2026-12-14；Crossref 129179）— ≥500</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>data（主 · 表格化元数据/特征重要性/缺失与异常鲁棒/数据质量与泄漏筛查）/ harness（主 · 强非神经基线、OOB 内部验证、稳健对照）/ designflow（次 · case 元数据分类与「捷径/泄漏特征」检测）/ zhulong（次 · 逐域结果/成本元数据回归-分类诊断）</b>：表格化 run/case 元数据先上 RF 基线，报 <code>n_estimators</code>/<code>max_features</code>/树深/种子并用 <b>OOB</b> 作内部验证；<b>特征重要性只作相关性诊断、非因果</b>，某特征异常主导须先查<b>标签泄漏/捷径</b>；RF 对缺失/异常鲁棒可作清洗前后对照，但不替代精确可验证判分器。</td></tr>
+    <tr><th>核验状态</th><td>OpenAlex <b>200</b>（175,084；1 作者，source = Machine Learning）+ Crossref <b>200</b>（129,179；45(1):5–32，2001-10）+ DOI；无 arXiv；<b>PDF 未取</b>（Springer 付费墙，贡献据题名/摘要 + 公认表述）；条目级查重 0（<code>Random Forests</code> / <code>Breiman</code> / <code>1010933404324</code> 均 0）。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2><span class="tag b">B</span> 863. Analysis of a Complex of Statistical Variables into Principal Components（Hotelling · PCA / 主成分降维奠基）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>提出 <b>主成分分析（PCA）</b>：把一组相关变量线性变换为<b>互不相关</b>的<b>主成分</b>，第一主成分解释<b>最大方差</b>、其后在正交约束下依次解释剩余方差；给出用<b>协方差/相关矩阵特征分解（及迭代 deflation）</b>求主成分的构造，并论证其<b>最小均方重构误差</b>性质。它是<b>降维、去相关、白化、特征提取</b>的奠基石——把高维相关数据压缩到少数正交方向而不丢信息。</td></tr>
+    <tr><th>作者/机构</th><td>Harold Hotelling（独著；论文时 Columbia University — 1931 起任教，据公认传记；OpenAlex 未著录机构；本人 1973 逝世）</td></tr>
+    <tr><th>年份 / 出处</th><td><b>1933</b> · Journal of Educational Psychology 24(6):417–441｜ DOI <a href="https://doi.org/10.1037/h0071325">10.1037/h0071325</a></td></tr>
+    <tr><th>被引数</th><td>OpenAlex <b>11682</b>（查询日 2026-12-14；Crossref 7357）— ≥500</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>pretrain（次 · 表征/embedding 分析：方差解释率、白化、有效秩/本征维数，判断表征坍塌或冗余）/ vision（次 · 特征降维/白化/可视化，非自然图像域先去相关再比对）/ data（次 · 降维/去相关/投影近邻去重、协线性诊断）/ harness（次 · 本征维数/解释方差作表征与数据集诊断口径）</b>：做 embedding 分析须报<b>方差解释率 + 有效秩/本征维数</b>，别只画 2D PCA 图下结论；PCA/白化须<b>训练集拟合、验证/测试集只 transform</b> 防泄漏；近重复可用降维后近邻作粗筛，但<b>最终删除仍以精确/近似匹配为准</b>并报阈值。</td></tr>
+    <tr><th>核验状态</th><td>OpenAlex <b>200</b>（11,682；1 作者，source = Journal of Educational Psychology）+ Crossref <b>200</b>（7,357；24(6):417–441，1933-09）+ DOI；无 arXiv；<b>PDF 未取</b>（APA 付费墙，贡献据题名/摘要 + 公认表述）；条目级查重 0（<code>principal component</code> / <code>Hotelling</code> / <code>h0071325</code> 均 0）。</td></tr>
+  </table>
+</div>
+
 <h3 class="sec">对各线的可执行建议（6 线 · 含 r416 B 轨 #846/#847/#848）</h3>
 <div class="card">
 <table class="lines">
@@ -423,6 +459,19 @@
 </table>
 </div>
 
+<h3 class="sec">对各线的可执行建议（r421 · B 轨 #861–#863 补充）</h3>
+<div class="card">
+<table class="lines">
+<tr><th>线</th><th>可执行建议（r421 · B 轨 #861 SVM / #862 Random Forests / #863 PCA 相关）</th></tr>
+<tr><td><b>pretrain</b></td><td>① 用带 <b>margin</b> 的线性/核探针（#861）周期评估各层表征，同报<b>准确率 + 间隔 + 支持向量占比</b>（锁同一核与 <code>C</code> 网格），区分「信息存在」与「模型因果地用它」；② embedding 分析报<b>方差解释率 + 有效秩/本征维数</b>（#863），别只画 2D 图；③ PCA/白化<b>训练集拟合、验证集只 transform</b> 防泄漏，把「降维后看起来分开」与「真实可分」分开写。</td></tr>
+<tr><td><b>vision</b></td><td>① 视觉特征可先做 <b>PCA/白化</b>降维（#863）再比对，报解释方差与有效秩；② 用<b>线性 SVM 探针</b>（#861）测表征含多少版面/OCR/波形信息，作「看没看懂图」诊断；③ 在版图/波形等非自然图像域，与「传统特征 + 分类器（含 RF #862）」<b>同题对照</b>，别只报 CNN/编码器架构增益。</td></tr>
+<tr><td><b>harness</b></td><td>① 表格化 run 元数据先跑 <b>RF 基线</b>（#862），用 <b>OOB</b> 作内部验证、报超参与种子；② 分类/通过率对比同时给<b>间隔与置信</b>（#861），不只看点估计；③ 特征重要性里某特征异常主导 ⇒ 先查<b>标签泄漏/捷径</b>（#862），别把泄漏当能力（铁律：能力 vs harness 要分开）。</td></tr>
+<tr><td><b>data</b></td><td>① 去重/近重复：<b>RF 特征重要性 + PCA/随机投影近邻</b>（#862/#863）作粗筛，<b>最终删除仍以精确/近似匹配为准</b>并报阈值；② 数据质量/难度用「支持向量比例、OOB 误差」（#861/#862）作诊断，与去重口径分开登记；③ 表格元数据缺失/异常值 RF 比线性更鲁棒，可作数据清洗前后对照，但不替代精确判据。</td></tr>
+<tr><td><b>zhulong</b></td><td>① 逐域结果/成本元数据用 <b>RF 回归/分类</b>（#862）做「哪个特征驱动通过率」的诊断，报 OOB 且声明非因果；② 表格特征先 <b>PCA 降维 + 解释方差</b>（#863）再分析，避免共线；③ 对比同时报<b>间隔/margin</b>（#861）与显著性检验并列、不混口径；异常主导特征先查泄漏。</td></tr>
+<tr><td><b>designflow</b></td><td>① case 元数据可用 <b>RF 特征重要性</b>（#862）找「捷径/泄漏特征」，发现即修题（保持原题形态、不降级）；② 视觉题表征用 <b>PCA 可视化/本征维数</b>（#863）辅助，但不替代可验证断言；③ 表格化难度分层用 <b>OOB/间隔</b>（#861/#862）诊断，阈值与判据保持原题形态。</td></tr>
+</table>
+</div>
+
 <h3 class="sec">附录 · 检索式与命中数（可核验）</h3>
 <div class="card small">
 <p>窗口：<code>window_hours=120</code>（<code>weekend_batch</code>，周一早覆盖最近一次公告批次：本轮最新 <code>published</code> 为 2026-12-10）；<code>sortBy=submittedDate&sortOrder=descending</code>；限速 ≥3s。共 15 条查询，全部 <code>HTTP 200</code> + <code>application/atom+xml</code>。本轮 <code>n_kept=231</code>、<code>n_dropped=338</code>（含 already-in-SEEN 与 stale&gt;120h），从 kept 中精选 5 篇入日报。</p>
@@ -437,12 +486,12 @@
 <tr><td>mm-vision-language</td><td>37</td><td>nb-alignment</td><td>34</td></tr>
 <tr><td>mm-multimodal</td><td>24</td><td>—</td><td>—</td></tr>
 </table>
-<p>去重：主键 arXiv ID，已比对 <code>SEEN.md</code> / <code>papers.jsonl</code> / 近 7 天 <code>daily/</code>；B 轨不占 A 轨 5 篇额度、不进 SEEN。生成时间（UTC）：2026-12-13T16:00:30Z（A 轨，r415）；B 轨内容于 r416（03:00）/ r417（06:00）/ r418（09:00）/ r419（12:00）/ r420（15:00）增量追加至 <b>860</b>。</p>
+<p>去重：主键 arXiv ID，已比对 <code>SEEN.md</code> / <code>papers.jsonl</code> / 近 7 天 <code>daily/</code>；B 轨不占 A 轨 5 篇额度、不进 SEEN。生成时间（UTC）：2026-12-13T16:00:30Z（A 轨，r415）；B 轨内容于 r416（03:00）/ r417（06:00）/ r418（09:00）/ r419（12:00）/ r420（15:00）/ r421（18:00）增量追加至 <b>863</b>。</p>
 </div>
 
 <footer>
 <p>research 线 · 观察哨（personal-watch）｜ 本页自包含、零外链依赖（arXiv / DOI 链接除外）｜ 推荐 = 待读线索，非结论；数字均为作者自报、本线未复现。</p>
-<p>口径：A 轨「借鉴」看与 BaiZe/ZhuLong 在研工作相关性，「科普」看大众可否一句话接住；B 轨经典被引数 OpenAlex + Crossref 双源、标注查询日，禁止跨源比较。news_ready 2 条 / voice_ready 0 条。B 轨累计 <b>860</b> 篇（r415 +3 Bandit-MCTS/UCT · Thompson Sampling 教程 · Count-Min Sketch；r416 +3 EM 算法 · HMM 教程 · HyperLogLog；r417 +3 Kalman 滤波 · LDA · Bigtable；r418 +3 Q-learning · 拜占庭将军问题 · PyTorch；r419 +3 Shannon 信息论 · PageRank/Anatomy · Dremel；r420 +3 Turing 图灵测试 · Rosenblatt 感知机 · LeCun LeNet）。发信累计 <b>338</b>（r417 #340 David Blei / LDA #850，英文 197 词，A 级主页明文 <code>david.blei@columbia.edu</code>，<code>SENT OK 06:01:54</code>；r418 +0〔Watkins/Dayan/Shostak/Pease/Paszke 等无 A 级明文现行邮箱〕；r419 +0〔Shannon 已故 / Brin·Page·Dremel 七作者均无 A 级明文现行邮箱 ⇒ 守「发得对」不猜地址〕；r420 +0〔Turing/Rosenblatt 已故 · LeCun/Bengio 已存且超高曝光、低回应价值 · Bottou/Haffner 本轮未核到 A 级明文现行邮箱 ⇒ 守「发得对」不猜地址〕）。回信 0 新（IMAP 只读，INBOX 107，SINCE 13-Dec=6 均非回复〔FB 营销 2 / Medium 1 / MIIT 1 / 腾讯云 2〕、SINCE 14-Dec=4 同皆非回复）。累计实质回信 17 封/16 人 ≈5.03% + 婉拒 2 = 19 封/17 人 ≈5.62%（19/338）。作者网 981 → <b>995</b>（r420 +4：Turing / Rosenblatt / Bottou / Haffner；LeCun #109 / Bengio #110 已存不重复）。</p>
+<p>口径：A 轨「借鉴」看与 BaiZe/ZhuLong 在研工作相关性，「科普」看大众可否一句话接住；B 轨经典被引数 OpenAlex + Crossref 双源、标注查询日，禁止跨源比较。news_ready 2 条 / voice_ready 0 条。B 轨累计 <b>863</b> 篇（r415 +3 Bandit-MCTS/UCT · Thompson Sampling 教程 · Count-Min Sketch；r416 +3 EM 算法 · HMM 教程 · HyperLogLog；r417 +3 Kalman 滤波 · LDA · Bigtable；r418 +3 Q-learning · 拜占庭将军问题 · PyTorch；r419 +3 Shannon 信息论 · PageRank/Anatomy · Dremel；r420 +3 Turing 图灵测试 · Rosenblatt 感知机 · LeCun LeNet；r421 +3 SVM · Random Forests · PCA）。发信累计 <b>338</b>（r417 #340 David Blei / LDA #850，英文 197 词，A 级主页明文 <code>david.blei@columbia.edu</code>，<code>SENT OK 06:01:54</code>；r418 +0〔Watkins/Dayan/Shostak/Pease/Paszke 等无 A 级明文现行邮箱〕；r419 +0〔Shannon 已故 / Brin·Page·Dremel 七作者均无 A 级明文现行邮箱 ⇒ 守「发得对」不猜地址〕；r420 +0〔Turing/Rosenblatt 已故 · LeCun/Bengio 已存且超高曝光、低回应价值 · Bottou/Haffner 本轮未核到 A 级明文现行邮箱 ⇒ 守「发得对」不猜地址〕；r421 +0〔Breiman 已故 2005 · Hotelling 已故 1973 · Cortes/Vapnik 本轮主页 404 未核到 A 级明文现行邮箱且属超高曝光 ⇒ 守「发得对」不猜地址〕）。回信 0 新（IMAP 只读，INBOX 108，SINCE 13-Dec=7 均非回复〔FB 营销 2 / Medium 1 / MIIT 2 / 腾讯云 2〕、SINCE 14-Dec=5 同皆非回复）。累计实质回信 17 封/16 人 ≈5.03% + 婉拒 2 = 19 封/17 人 ≈5.62%（19/338）。作者网 995 → <b>999</b>（r421 +4：Cortes / Vapnik / Breiman〔已故 2005〕/ Hotelling〔已故 1973〕）。</p>
 </footer>
 </div>
 </body>
