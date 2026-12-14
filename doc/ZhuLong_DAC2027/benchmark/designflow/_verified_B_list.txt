@@ -122,3 +122,4 @@ EDA-Eval-DesignFlow-DcSimSetupFromRef-001	DcSimSetupFromRef-001	spice_sim	L1	k18
 EDA-Eval-DesignFlow-CTLEAC-001	CTLEAC-001	spice_sim	L1+L2.live	k16	r2417
 EDA-Eval-DesignFlow-CmlMirrorSweepAnalysis-001	CmlMirrorSweepAnalysis-001	spice_sim	L1	k13	r2418
 CmLatchNetlistExtract-001
+EDA-Eval-DesignFlow-CmlSweepHeadroomDiag-001	CmlSweepHeadroomDiag-001	spice_sim	L1	k14	r2420
