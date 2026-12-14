@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-15 06:0x · r425 · 06:00 时窗）**：作者 **1026** 人（编号最大 **1026**，本轮 **+9**：#873 Raft → Diego Ongaro〔论文时 Stanford；个人主页 `https://ongardie.net/` `200` / 4,992 B，Contact 明文 `ongardie at gmail dot com` ⇒ `ongardie@gmail.com` A 级，已发信 #345；X `@ongardie` 已核验〕· John Ousterhout #1010 已存不重复 / #874 ZooKeeper → Patrick Hunt〔论文时 Yahoo! Grid；GitHub `phunt` 自述 Cloudera，`x.com/phunt` `200` + title/bio 双源核验 `@phunt`；无 A 级明文邮箱 ⇒ 只建档〕· Mahadev Konar〔论文时 Yahoo! Grid；无 A 级明文邮箱 ⇒ 只建档〕· Flavio P. Junqueira〔论文时 Yahoo! Research；GitHub `fpj` 自述 Qbeast / Barcelona，博客 `fpj.me` 本轮 `000`；无 A 级明文邮箱 ⇒ 只建档〕· Benjamin Reed〔论文时 Yahoo! Research；无 A 级明文邮箱 ⇒ 只建档〕/ #875 BSIM → B. J. Sheu〔论文时 BSIM 团队；未核到 A 级明文现行邮箱 ⇒ 只建档〕· D. L. Scharfetter〔同左〕· P. K. Ko 高秉強〔HKUST ECE Professor Emeritus；HKUST SENG 官方页 `https://seng.hkust.edu.hk/about/people/faculty/ping-keung-ko` `200` / 83,410 B 页内 Email 明文 `pingko@ust.hk` A 级，已发信 #346〕· M. C. Jeng〔论文时 BSIM 团队；未核到 A 级明文现行邮箱 ⇒ 只建档〕；X 已核验 **242**（+2：`@ongardie`、`@phunt`，均 `x.com/<handle>` `200` + title 核验）· 已发信 **344**（本轮 **+2**：**#345 Diego Ongaro**〔Raft #873，英文 160 词，`ongardie@gmail.com` A 级 `ongardie.net` 明文，`SENT OK 06:04:18`〕/ **#346 高秉強 Ping Keung KO**〔BSIM #875，中文 230 汉字，`pingko@ust.hk` A 级 HKUST SENG 官方页明文，`SENT OK 06:04:20`〕；今日 **5/12**）· 实质回信 **17 封 / 16 位作者**（发出口径 17/344 ≈**4.94%**；IMAP 只读 INBOX **107**，`SINCE 13-Dec-2026`=**7** 均非回复〔FB 营销 2 / Medium 1 / MIIT 2 / 腾讯云 2〕、`SINCE 14-Dec-2026`=**5**、`SINCE 15-Dec-2026`=**0** ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **25** · 无应答(>14d) 32 · 未到期 **267**（#345–#346 +2）⇒ 17+2+1+25+32+267=**344** ✔；回复合计（实质+婉拒）**19 封 / 17 人 ≈5.52%**（19/344）
 > **当前计数（2026-12-15 03:0x · r424 · 03:00 时窗）**：作者 **1017** 人（编号最大 **1017**，本轮 **+7**：#870 LZ77 → Jacob Ziv〔Technion；据 Wikipedia 1931–2023 ⇒ 只留史〕· Abraham Lempel〔Technion；1936–2023 ⇒ 只留史〕/ #871 A* → Peter E. Hart〔SRI 论文时 / Ricoh Innovations；本轮未核到 A 级明文现行邮箱 ⇒ 只建档〕· Nils J. Nilsson〔Stanford；旧路径 `200` 仅通用页、无本人明文邮箱 ⇒ 只建档〕· Bertram Raphael〔SRI；本轮未核到 A 级明文现行邮箱 ⇒ 只建档〕/ #872 UNIX → Dennis M. Ritchie〔Bell Labs；1941–2011 ⇒ 只留史〕· Ken Thompson〔Bell Labs / Google；本轮未核到 A 级明文现行邮箱 ⇒ 只建档〕；另 #1002 Gallager 本轮已发信 #344；X 均未核到本人外链、不猜）· X 已核验 **240**（+0）· 已发信 **342**（本轮 **+1**：**#344 Robert G. Gallager**〔LDPC #866，英文 161 词，`gallager@mit.edu` A 级 MIT RLE 主页明文，`SENT OK 03:04:00`〕；今日 **3/12**）· 实质回信 **17 封 / 16 位作者**（发出口径 17/342 ≈**4.97%**；IMAP 只读 INBOX **107**，`SINCE 13-Dec-2026`=**7** 均非回复〔FB 营销 2 / Medium 1 / MIIT 2 / 腾讯云 2〕、`SINCE 14-Dec-2026`=**5**、`SINCE 15-Dec-2026`=**0** ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **25** · 无应答(>14d) 32 · 未到期 **265**（#344 +1）⇒ 17+2+1+25+32+265=**342** ✔；回复合计（实质+婉拒）**19 封 / 17 人 ≈5.56%**（19/342）
 > **当前计数（2026-12-15 00:1x · r423 · 00:00 时窗）**：作者 **1010** 人（编号最大 **1010**，本轮 **+4**：#867 Quicksort → C. A. R. Hoare〔Oxford 荣休；个人页仅系办 `enquiries@cs.ox.ac.uk`，无个人明文邮箱 ⇒ 只建档〕/ #868 Canny → John Canny〔UC Berkeley EECS；`canny@berkeley.edu` A 级官方教师页 `mailto:` 明文，已发信 #342〕/ #869 LFS → Mendel Rosenblum〔Stanford；主页以图片 alt 给出 `mendel AT stanford DOT edu`，同论文已发 Ousterhout ⇒ 只建档〕· John K. Ousterhout〔Stanford；本人主页明文 `ouster@cs.stanford` + 规则 `Add ".edu"` ⇒ `ouster@cs.stanford.edu` A 级，已发信 #343〕；X 均未核到本人外链、不猜）· X 已核验 **240**（+0）· 已发信 **341**（本轮 **+2**：**#342 John Canny**〔Canny #868，英文 176 词，`canny@berkeley.edu` A 级，`SENT OK 00:10:41`〕/ **#343 John K. Ousterhout**〔LFS #869，英文 179 词，`ouster@cs.stanford.edu` A 级，`SENT OK 00:10:43`〕；今日 **2/12**）· 实质回信 **17 封 / 16 位作者**（发出口径 17/341 ≈**4.99%**；IMAP 只读 INBOX **107**，`SINCE 13-Dec-2026`=**7** 均非回复〔FB 营销 2 / Medium 1 / MIIT 2 / 腾讯云 2〕、`SINCE 14-Dec-2026`=**5**、`SINCE 15-Dec-2026`=**0** ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **25** · 无应答(>14d) 32 · 未到期 **264**（#342–#343 +2）⇒ 17+2+1+25+32+264=**341** ✔；回复合计（实质+婉拒）**19 封 / 17 人 ≈5.57%**（19/341）
 > **当前计数（2026-12-14 21:0x · r422 · 21:00 时窗）**：作者 **1006** 人（编号最大 **1006**，本轮 **+7**：#864 Chord → Ion Stoica · Robert Morris · M. Frans Kaashoek · Hari Balakrishnan（4；David Karger #903 已存不重复；Robert Morris `rtm@csail.mit.edu` A 级已发信 #341〔Chord #864，英文 189 词，`SENT OK 21:02:36`〕；Kaashoek `kaashoek@mit.edu` A 级但同论文 ≤1 只建档）/ #865 RS 码 → Irving S. Reed〔已故 2012〕· Gustave Solomon〔已故 1996〕（只留史）/ #866 LDPC → Robert G. Gallager（MIT 荣休；主页 `https://www.rle.mit.edu/rgallager/` 页内明文 `gallager@mit.edu` A 级；本轮未发，守「发得对」不硬凑））· X 已核验 **240**（+0；另 Hari 主页外链 `@HariBalakrish20` 已记、未登录二次核）· 已发信 **339**（本轮 **+1**：**#341 Robert T. Morris**〔Chord #864，英文 189 词，`rtm@csail.mit.edu` A 级主页明文，`SENT OK 21:02:36`〕；今日 **2/12**）· 实质回信 **17 封 / 16 位作者**（发出口径 17/339 ≈**5.01%**；IMAP 只读 INBOX **108**，`SINCE 13-Dec-2026`=**7** 均非回复〔FB 营销 2 / Medium 1 / MIIT 2 / 腾讯云 2〕、`SINCE 14-Dec-2026`=**5** 同皆非回复 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **25** · 无应答(>14d) 32 · 未到期 **262**（#341 +1）⇒ 17+2+1+25+32+262=**339** ✔；回复合计（实质+婉拒）**19 封 / 17 人 ≈5.60%**（19/339）
@@ -13803,3 +13804,120 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**UNIX / 分时系统 / 文件与管道语义 / 工具链** → serves **harness（CLI agent 底座） / designflow / data / zhulong**。 |
+
+### 1018. Diego Ongaro（已发信 2026-12-15 · Raft 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Diego Ongaro（`语言=英文(判据=英语姓名族属 + 美国 Stanford 论文机构；无中日韩信号)`） |
+| 机构 | 论文时 **Stanford University**（PhD）；个人主页自述现居 Seattle，在 stealth startup 做新数据库，曾以 A Log Would Help, LLC 咨询（2026-12-15 主页 `200`） |
+| 代表论文 | In Search of an Understandable Consensus Algorithm（**#873**，USENIX ATC '14 pp. 305–319，2014，一作） |
+| 邮箱 | **`ongardie@gmail.com`**（A 级：本人主页 `https://ongardie.net/` 的 Contact 区块明文 `email ongardie at gmail dot com`，按页面写法还原；`HTTP 200` / 4,992 B，2026-12-15 复核；已发信 #345） |
+| 主页 | <https://ongardie.net/>（`HTTP 200` / 4,992 B，2026-12-15） |
+| X 账号 | **@ongardie**（`https://x.com/ongardie` `200`，title = `Diego Ongaro (@ongardie) / X`；来源：本人主页外链；已核验，待 follow） |
+| 状态 | **已发信（2026-12-15 r425 · #345 · Raft #873，英文 160 词，`SENT OK 06:04:18`；待回）** |
+| 备注 | 价值点：**Raft 共识 / leader 选举 / 日志复制 / 成员变更 / 快照与恢复** → serves **harness（主 · 长时程 agent 容错编排） / zhulong（实验状态复制与复现） / data / designflow**；草稿 `mail/drafts/usenix-atc14-raft-ongaro.md`，正文 `mail/bodies/2026-12-15-r425-ongaro.txt`。 |
+
+### 1019. Patrick Hunt（待跟踪 · 只建档 · ZooKeeper 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Patrick Hunt（`语言=英文(判据=英语姓名族属 + 美国机构)`） |
+| 机构 | 论文时 **Yahoo! Grid**；GitHub 公开资料公司 Cloudera Inc.、地点 Palo Alto, CA（2026-12-15 API 读取；未逐字核本人主页） |
+| 代表论文 | ZooKeeper: Wait-free Coordination for Internet-scale Systems（**#874**，USENIX ATC '10 pp. 145–158，2010，一作） |
+| 邮箱 | 未找到 A 级明文现行邮箱（GitHub `phunt` email 字段为 `null`；不猜） |
+| 主页 | 未找到本人主页（GitHub <https://github.com/phunt> `200`；不采用为个人主页） |
+| X 账号 | **@phunt**（`https://x.com/phunt` `200`，title = `Patrick Hunt (@phunt) / X`，og:description 自述 `Apache ZooKeeper committer, Cloudera Employee, ...`；来源：GitHub 资料 blog 外链；已核验，待 follow） |
+| 状态 | **待跟踪（只建档；无 A 级明文邮箱 ⇒ 不发信）** |
+| 备注 | 价值点：**ZooKeeper / znode / session / watch / 协调内核** → serves **harness / zhulong / data / designflow**。 |
+
+### 1020. Mahadev Konar（待跟踪 · 只建档 · ZooKeeper 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mahadev Konar（`语言=英文(判据=英语姓名族属 + 美国机构)`） |
+| 机构 | 论文时 **Yahoo! Grid**（现况本轮未逐字核） |
+| 代表论文 | ZooKeeper: Wait-free Coordination for Internet-scale Systems（**#874**，USENIX ATC '10 pp. 145–158，2010，二作） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜） |
+| 主页 | 未找到 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**分布式协调 / ZooKeeper 实现 / 大规模服务** → serves **harness / zhulong / data / designflow**。 |
+
+### 1021. Flavio P. Junqueira（待跟踪 · 只建档 · ZooKeeper 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Flavio P. Junqueira（`语言=英文(判据=巴西/葡语姓名族属 + 论文时美国 Yahoo! Research；机构/语族判据冲突 ⇒ 英文兜底)`） |
+| 机构 | 论文时 **Yahoo! Research**；GitHub `fpj` 公开资料自述现公司 Qbeast、地点 Barcelona（曾 Yahoo! Research / Microsoft Research / Confluent / Dell；2026-12-15 API 读取） |
+| 代表论文 | ZooKeeper: Wait-free Coordination for Internet-scale Systems（**#874**，USENIX ATC '10 pp. 145–158，2010，三作） |
+| 邮箱 | 未找到 A 级明文现行邮箱（GitHub `fpj` email 字段为 `null`；不猜） |
+| 主页 | 未找到可确认的现行主页（`https://fjunqueira.github.io/` `200` 仅为静态跳页；GitHub 资料 blog `http://fpj.me` 本轮 `000`；不采用） |
+| X 账号 | 未找到 X（GitHub `twitter_username` 为 `null`；不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**ZooKeeper / BookKeeper / Kafka 分布式协调与日志** → serves **harness / zhulong / data / designflow**。 |
+
+### 1022. Benjamin Reed（待跟踪 · 只建档 · ZooKeeper 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Benjamin Reed（`语言=英文(判据=英语姓名族属 + 美国机构)`） |
+| 机构 | 论文时 **Yahoo! Research**（现况本轮未逐字核） |
+| 代表论文 | ZooKeeper: Wait-free Coordination for Internet-scale Systems（**#874**，USENIX ATC '10 pp. 145–158，2010，四作） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜） |
+| 主页 | 未找到 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**分布式存储与协调 / ZooKeeper** → serves **harness / zhulong / data / designflow**。 |
+
+### 1023. B. J. Sheu（Bing J. Sheu，待跟踪 · 只建档 · BSIM 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | B. J. Sheu（`语言=英文(判据=姓名族属未明 + 英文论文；不猜中文写法)`） |
+| 机构 | 论文时 **UC Berkeley BSIM 团队**（本轮未逐字核署名机构；现况未核） |
+| 代表论文 | BSIM: Berkeley short-channel IGFET model for MOS transistors（**#875**，IEEE JSSC 22(4):558–566，1987，一作） |
+| 邮箱 | 未找到 A 级明文现行邮箱（本机未核到可访问的本人现行主页；不猜） |
+| 主页 | 未找到 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**MOSFET 紧凑模型 / 短沟道效应 / SPICE 仿真** → serves **designflow / data / zhulong / harness**。 |
+
+### 1024. D. L. Scharfetter（待跟踪 · 只建档 · BSIM 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | D. L. Scharfetter（`语言=英文(判据=姓名族属未明 + 英文论文；不猜)`） |
+| 机构 | 论文时 **BSIM 团队**（署名机构本轮未逐字核；历史作者） |
+| 代表论文 | BSIM: Berkeley short-channel IGFET model for MOS transistors（**#875**，IEEE JSSC 22(4):558–566，1987，二作） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜） |
+| 主页 | 未找到 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**半导体器件建模 / 紧凑模型 / 电路仿真** → serves **designflow / data / zhulong / harness**。 |
+
+### 1025. P. K. Ko 高秉強（已发信 2026-12-15 · BSIM 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | P. K. Ko 高秉強（`语言=中文(判据=中文姓名族属「高秉強 / Ping Keung KO」+ 香港 HKUST 机构；按姓名族属优先)`） |
+| 机构 | **HKUST** Department of Electronic and Computer Engineering，Professor Emeritus（HKUST SENG 官方页 2026-12-15 复核；论文时 UC Berkeley / BSIM 团队，据官方履历为 UC Berkeley MS/PhD、1993 赴港科大） |
+| 代表论文 | BSIM: Berkeley short-channel IGFET model for MOS transistors（**#875**，IEEE JSSC 22(4):558–566，1987，三作） |
+| 邮箱 | **`pingko@ust.hk`**（A 级：HKUST SENG 官方教师页 `https://seng.hkust.edu.hk/about/people/faculty/ping-keung-ko` 的 Email 区块明文；`HTTP 200` / 83,410 B，2026-12-15 复核；已发信 #346） |
+| 主页 | <https://seng.hkust.edu.hk/about/people/faculty/ping-keung-ko>（`HTTP 200` / 83,410 B，2026-12-15） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **已发信（2026-12-15 r425 · #346 · BSIM #875，中文 230 汉字，`SENT OK 06:04:20`；待回）** |
+| 备注 | 价值点：**BSIM 紧凑模型 / 短沟道 MOSFET / 阈值电压与迁移率退化 / SPICE 参数提取** → serves **designflow（电路仿真与标准单元表征） / data（模型卡与参数） / zhulong / harness**；草稿 `mail/drafts/jssc1987-bsim-ko.md`，正文 `mail/bodies/2026-12-15-r425-ko.txt`。 |
+
+### 1026. M. C. Jeng（待跟踪 · 只建档 · BSIM 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | M. C. Jeng（`语言=英文(判据=姓名族属未明 + 英文论文；不猜)`） |
+| 机构 | 论文时 **BSIM 团队**（署名机构本轮未逐字核；现况未核） |
+| 代表论文 | BSIM: Berkeley short-channel IGFET model for MOS transistors（**#875**，IEEE JSSC 22(4):558–566，1987，四作） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜） |
+| 主页 | 未找到 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**MOSFET 器件建模 / 紧凑模型 / SPICE** → serves **designflow / data / zhulong / harness**。 |

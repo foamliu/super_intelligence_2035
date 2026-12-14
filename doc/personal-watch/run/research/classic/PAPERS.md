@@ -14264,3 +14264,48 @@
 | 与我们工作的关系 | **harness（主 · CLI/code agent 的底座：进程、管道、退出码、文件系统与权限语义；评测沙盒要固定 shell/用户/umask/环境）/ designflow（主 · EDA 工具链脚本、管道、日志与临时文件约定；可复现运行环境）/ data（次 · 文件/管道/落盘与权限须在数据流程记录）/ zhulong（次 · 运行环境与命令成本口径）**。<b>动作</b>：① 评测/轨迹记录命令的 `cwd`、用户/权限、环境变量、管道与退出码，失败判定看退出码 + stderr 而非只看 stdout；② 可复现实验锁定 shell 版本与文件系统布局；③ 沙盒隔离与权限边界写进协议，不要把环境差异当模型能力。 |
 | 首次收录 | **2026-12-15**（r424 · 03:0x） |
 | 核验状态 | Crossref **`200`**（750；17(7):365–375，1974-07，2 作者）+ Semantic Scholar **`200`**（1,574；DOI 同）+ DOI；无 arXiv；**OpenAlex 当日配额耗尽未查（infra）**；**论文 PDF 未取**（ACM 付费墙，贡献据题名/摘要 + 公认表述）；条目级查重 0（`UNIX Time-Sharing` / `Dennis M. Ritchie` / `361011` 均 0）。 |
+
+## 873. In Search of an Understandable Consensus Algorithm（Ongaro & Ousterhout · Raft / 可理解分布式共识奠基）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | In Search of an Understandable Consensus Algorithm |
+| 作者（前 3） | Diego Ongaro · John Ousterhout（共 2 位；论文时 Stanford University） |
+| 年份 | **2014** |
+| 会议 / 期刊 | **USENIX Annual Technical Conference（USENIX ATC '14）** pp. 305–319（USENIX；开放获取 PDF，无 DOI） |
+| 被引数 | **2998**（Semantic Scholar match `200`，查询日 **2026-12-15**；Crossref 无 DOI 未查；OpenAlex 当日配额耗尽 `daily_budget` 未查）— ≥500（⚠️ 跨源不可比） |
+| arXiv / DOI | 无 arXiv ｜ 无 DOI（USENIX proceedings）｜ PDF <https://www.usenix.org/system/files/conference/atc14/atc14-paper-ongaro.pdf> |
+| 一句话贡献 | 提出 **Raft 共识算法**：把共识分解为**领导选举 / 日志复制 / 安全性**三块以降低理解难度；用**强领导**（日志只从 leader 流向其他服务器）、**随机化选举超时**与 **joint consensus** 成员变更来简化实现；摘要报告 43 名两校学生的用户研究中有 33 人对 Raft 问题的回答优于 Paxos，并给出安全性形式化与开源实现。 |
+| 与我们工作的关系 | **harness（主 · 长时程 agent / 多工评测的容错编排：leader/term、日志复制、故障切换、快照与恢复；把 coordinator 失败记为 infra 而非模型能力）/ zhulong（主 · 实验状态与复现记录的持久化/复制语义，run 身份与日志一致性）/ data（次 · 多副本元数据与配置一致性）/ designflow（次 · 分布式 EDA 任务协调可引作基线）**。<b>动作</b>：① 编排多 worker 长任务须记录 leader/term/日志索引与切换点，失败分类区分 infra/harness/能力；② 成员变更与快照/日志压缩须写清协议与测试场景，不把「高可用」当无口径形容词；③ 与 Paxos/单机检查点对比时锁定同故障模型与恢复时延。 |
+| 首次收录 | **2026-12-15**（r425 · 06:0x） |
+| 核验状态 | Semantic Scholar match **`200`**（2,998；USENIX ATC 2014，DBLP `conf/usenix/OngaroO14`）+ USENIX PDF **`200`** / 609,953 B / 16 页 / `pdftotext` 可解析（摘要与 43 学生 / 33 人数字取自 PDF 正文）；无 DOI、无 arXiv；**OpenAlex 当日配额耗尽未查（infra）**；条目级查重 0（`Understandable Consensus` / `Ongaro` / `USENIX ATC '14` 均 0；`RAFT` 命中 #341 但为 RAG 同名论文，非本篇）。 |
+
+## 874. ZooKeeper: Wait-free Coordination for Internet-scale Systems（Hunt et al. · ZooKeeper / 分布式协调内核）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | ZooKeeper: Wait-free Coordination for Internet-scale Systems |
+| 作者（前 3） | Patrick Hunt · Mahadev Konar · Flavio P. Junqueira（共 4 位：+ Benjamin Reed；论文时 Yahoo! Grid / Yahoo! Research） |
+| 年份 | **2010** |
+| 会议 / 期刊 | **USENIX Annual Technical Conference（USENIX ATC '10）** pp. 145–158（USENIX；开放获取 PDF，无 DOI） |
+| 被引数 | **1944**（Semantic Scholar match `200`，查询日 **2026-12-15**；Crossref 无 DOI 未查；OpenAlex 当日配额耗尽 `daily_budget` 未查）— ≥500（⚠️ 跨源不可比） |
+| arXiv / DOI | 无 arXiv ｜ 无 DOI（USENIX proceedings）｜ PDF <https://www.usenix.org/legacy/event/atc10/tech/full_papers/Hunt.pdf> |
+| 一句话贡献 | 提出 **ZooKeeper 分布式协调服务**：以**层级 znode 命名空间** + **session** + **watch** 提供 wait-free 协调内核；保证 **FIFO 客户端顺序**与**写线性一致**（读本地服务，由基于 leader 的原子广播 **Zab** 排序写），可据此组合锁、leader 选举、组成员等高层原语。 |
+| 与我们工作的关系 | **harness（主 · 长任务评测的协调层：租约/锁/配置/服务发现/watch 语义与 session 超时；把协调失败记 infra）/ zhulong（主 · 多工实验注册与状态元数据协调，记录读写一致性口径）/ data（次 · 配置/元数据注册中心的可复现记录）/ designflow（次 · 分布式 EDA 流程协调基线）**。<b>动作</b>：① 报告协调层行为须标注「写线性一致、读本地 + FIFO 客户端顺序」的口径，不默认所有操作线性一致；② session 超时 / watch 触发 / 重连语义写进 harness 协议并测断连场景；③ 协调层故障与模型能力失败分开统计。 |
+| 首次收录 | **2026-12-15**（r425 · 06:0x） |
+| 核验状态 | Semantic Scholar match **`200`**（1,944；USENIX ATC 2010，DBLP `conf/usenix/HuntKJR10`）+ USENIX PDF **`200`** / 2,368,431 B / 14 页 / `pdftotext` 可解析（摘要与贡献取自 PDF 正文）；无 DOI、无 arXiv；**OpenAlex 当日配额耗尽未查（infra）**；条目级查重 0（`ZooKeeper: Wait-free` / `Junqueira` / `Mahadev` 均 0）。 |
+
+## 875. BSIM: Berkeley Short-Channel IGFET Model for MOS Transistors（Sheu, Scharfetter, Ko & Jeng · BSIM / 工业标准 MOSFET 紧凑模型源头）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | BSIM: Berkeley short-channel IGFET model for MOS transistors |
+| 作者（前 3） | B. J. Sheu · D. L. Scharfetter · P.-K. Ko（共 4 位：+ M.-C. Jeng；P. K. Ko 现 HKUST ECE 荣休教授） |
+| 年份 | **1987** |
+| 会议 / 期刊 | **IEEE Journal of Solid-State Circuits** 22(4):558–566（IEEE；DOI `10.1109/JSSC.1987.1052773`） |
+| 被引数 | **587**（Semantic Scholar DOI lookup `200`，查询日 **2026-12-15**；Crossref **496**）— S2 ≥500；CR 略低于 500，按「**本领域权威 / 方法论常青**」收（BSIM 系列成为工业标准紧凑模型）；⚠️ 两源口径不同，禁跨源比较 |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1109/JSSC.1987.1052773> |
+| 一句话贡献 | 提出 **BSIM（Berkeley Short-channel IGFET Model）**：面向短沟道 MOSFET 的**紧凑器件模型**，用于 SPICE 类电路仿真（阈值电压、漏极电流与电荷/电容等模型），是后续 **BSIM3 / BSIM4 / BSIM-CMG** 工业标准紧凑模型家族的源头。 |
+| 与我们工作的关系 | **designflow（主 · EDA 电路仿真/标准单元表征类题的模型与判分口径：报 BSIM 版本、工艺节点/PDK、温度与 corner、测试电路与容差；数值不收敛单列为 infra/harness 而非模型能力）/ data（次 · 参数提取/模型卡/器件数据记录须可复跑）/ zhulong（次 · SPICE/模拟任务成本与收敛性口径）/ harness（次 · 仿真类判分的容差与收敛判据）**。<b>动作</b>：① 任何「NN 紧凑模型 vs BSIM」比较须固定 BSIM 版本/PDK/corner/温度/测试电路与误差口径；② 收敛失败与精度误差分开统计；③ 模型参数与网表版本纳入可复现清单。 |
+| 首次收录 | **2026-12-15**（r425 · 06:0x） |
+| 核验状态 | Crossref **`200`**（496；22(4):558–566，1987-08，4 作者）+ Semantic Scholar DOI lookup **`200`**（587；DOI 同）+ DOI（解析至 IEEE 页 `202` 无正文）；无 arXiv；**OpenAlex 当日配额耗尽未查（infra）**；**论文 PDF 未取**（IEEE 付费墙，S2 `openAccessPdf.status=CLOSED`，摘要被出版社隐去；贡献据题名/DOI/公认表述）；条目级查重 0（`Berkeley short-channel` / `BSIM` / `Scharfetter` / `Jeng` 均 0）。 |

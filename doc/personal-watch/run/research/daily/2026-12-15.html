@@ -45,11 +45,11 @@
 <div class="wrap">
 <header class="hero">
   <h1>论文观察日报 · 2026-12-15</h1>
-  <div class="sub">research 线 · 双轨（A 最新论文 50% / B 经典论文 50%）· <b>r423（00:00 时窗）+ r424（03:00 时窗）</b> · A 轨新日一次收满 5/5，B 轨补 6 篇</div>
-  <div class="meta">今日进度：A 轨 <b>5 / 5</b> ｜ B 轨 +6 → 872（r423：Quicksort · Canny 边缘检测 · LFS；r424：LZ77 · A* · UNIX 分时系统）｜ 发信 +3 → 342（r423：#342 John Canny · #343 John K. Ousterhout；r424：#344 Robert G. Gallager，均 A 级明文邮箱）｜ 回信 0 新（IMAP 只读复核，INBOX 107）</div>
-  <div class="meta">数据源：arXiv API（<code>export.arxiv.org</code>）+ Crossref / Semantic Scholar（OpenAlex 当日配额耗尽）· 生成时间：2026-12-15 03:0x CST ｜ 共 5 篇 A 轨推荐 + 6 篇 B 轨经典</div>
+  <div class="sub">research 线 · 双轨（A 最新论文 50% / B 经典论文 50%）· <b>r423（00:00 时窗）+ r424（03:00 时窗）+ r425（06:00 时窗）</b> · A 轨新日一次收满 5/5，B 轨补 9 篇</div>
+  <div class="meta">今日进度：A 轨 <b>5 / 5</b> ｜ B 轨 +9 → 875（r423：Quicksort · Canny 边缘检测 · LFS；r424：LZ77 · A* · UNIX 分时系统；r425：Raft · ZooKeeper · BSIM）｜ 发信 +5 → 344（r423：#342 John Canny · #343 John K. Ousterhout；r424：#344 Robert G. Gallager；r425：#345 Diego Ongaro · #346 高秉強 Ping Keung KO，均 A 级明文邮箱）｜ 回信 0 新（IMAP 只读复核，INBOX 107）</div>
+  <div class="meta">数据源：arXiv API（<code>export.arxiv.org</code>）+ Crossref / Semantic Scholar（OpenAlex 当日配额耗尽）· 生成时间：2026-12-15 06:0x CST ｜ 共 5 篇 A 轨推荐 + 9 篇 B 轨经典</div>
 </header>
-<div class="note">⚠️ <b>推荐 = 待读线索，非结论</b>。所有论文数字均为<b>作者自报</b>，本线<b>未复现</b>；A 轨每条 abs 均实测 <code>HTTP 200</code> + <code>Content-Type: application/atom+xml</code> + 有真实 <code>published</code>（铁律「200 ≠ 有料」）；PDF 仅给链接、未逐篇落盘。B 轨被引数 OpenAlex + Crossref 双源、查询日 2026-12-15，禁跨源比较。</div>
+<div class="note">⚠️ <b>推荐 = 待读线索，非结论</b>。所有论文数字均为<b>作者自报</b>，本线<b>未复现</b>；A 轨每条 abs 均实测 <code>HTTP 200</code> + <code>Content-Type: application/atom+xml</code> + 有真实 <code>published</code>（铁律「200 ≠ 有料」）；PDF 仅给链接、未逐篇落盘。B 轨被引数 OpenAlex / Crossref / Semantic Scholar 多源（OpenAlex 当日配额耗尽时改用 Crossref + S2；USENIX 无 DOI 篇用 S2 match + 开放 PDF 核验）、查询日 2026-12-15，禁跨源比较。</div>
 
 <h3 class="sec">A 轨 · 今日推荐（5 / 5）</h3>
 
@@ -242,6 +242,57 @@
 </table>
 </div>
 
+<h3 class="sec">B 轨 · 经典论文（r425 +3 → 875）</h3>
+
+<div class="card">
+  <h2><span class="tag b">B</span> 873. In Search of an Understandable Consensus Algorithm（Ongaro &amp; Ousterhout · Raft / 可理解分布式共识奠基）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>提出 <b>Raft 共识算法</b>：把共识分解为<b>领导选举 / 日志复制 / 安全性</b>三块以降低理解难度；用<b>强领导</b>（日志只从 leader 流向其他服务器）、<b>随机化选举超时</b>与 <b>joint consensus</b> 成员变更来简化实现；摘要报告 43 名两校学生中有 33 人对 Raft 问题的回答优于 Paxos，并给出安全性形式化与开源实现。</td></tr>
+    <tr><th>作者/机构</th><td>Diego Ongaro · John Ousterhout（共 2 位；论文时 Stanford University）</td></tr>
+    <tr><th>年份 / 出处</th><td><b>2014</b> · USENIX Annual Technical Conference（USENIX ATC '14）pp. 305–319（USENIX；开放获取 PDF，无 DOI｜ <a href="https://www.usenix.org/system/files/conference/atc14/atc14-paper-ongaro.pdf">PDF</a>）</td></tr>
+    <tr><th>被引数</th><td>Semantic Scholar <b>2998</b>（查询日 2026-12-15；OpenAlex 当日配额耗尽未查；无 DOI ⇒ 无 Crossref 记录；禁跨源比较）— ≥500</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>harness（主 · 长时程 agent / 多工评测容错编排：leader/term、日志复制、故障切换、快照与恢复；coordinator 失败记 infra）/ zhulong（主 · 实验状态与复现记录的持久化/复制语义）/ data（次 · 多副本元数据与配置一致性）/ designflow（次 · 分布式 EDA 任务协调基线）</b>：记录 leader/term/日志索引与切换点；成员变更与快照写清协议与测试场景；与 Paxos/单机检查点对比锁定同故障模型与恢复时延。</td></tr>
+    <tr><th>核验状态</th><td>Semantic Scholar match <b>200</b>（2,998；USENIX ATC 2014，DBLP <code>conf/usenix/OngaroO14</code>）+ USENIX PDF <b>200</b>（609,953 B / 16 页 / <code>pdftotext</code> 可解析，摘要与 43 学生 / 33 人数字取自 PDF）；无 DOI、无 arXiv；<b>OpenAlex 当日配额耗尽未查（infra）</b>；条目级查重 0（<code>Understandable Consensus</code> / <code>Ongaro</code> 均 0；<code>RAFT</code> 命中 #341 为 RAG 同名论文，非本篇）。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2><span class="tag b">B</span> 874. ZooKeeper: Wait-free Coordination for Internet-scale Systems（Hunt et al. · ZooKeeper / 分布式协调内核）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>提出 <b>ZooKeeper 分布式协调服务</b>：以<b>层级 znode 命名空间</b> + <b>session</b> + <b>watch</b> 提供 wait-free 协调内核；保证 <b>FIFO 客户端顺序</b>与<b>写线性一致</b>（读本地服务，由基于 leader 的原子广播 <b>Zab</b> 排序写），可据此组合锁、leader 选举、组成员等高层原语。</td></tr>
+    <tr><th>作者/机构</th><td>Patrick Hunt · Mahadev Konar · Flavio P. Junqueira · Benjamin Reed（共 4 位；论文时 Yahoo! Grid / Yahoo! Research）</td></tr>
+    <tr><th>年份 / 出处</th><td><b>2010</b> · USENIX Annual Technical Conference（USENIX ATC '10）pp. 145–158（USENIX；开放获取 PDF，无 DOI｜ <a href="https://www.usenix.org/legacy/event/atc10/tech/full_papers/Hunt.pdf">PDF</a>）</td></tr>
+    <tr><th>被引数</th><td>Semantic Scholar <b>1944</b>（查询日 2026-12-15；OpenAlex 当日配额耗尽未查；无 DOI ⇒ 无 Crossref 记录；禁跨源比较）— ≥500</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>harness（主 · 长任务评测协调层：租约/锁/配置/服务发现/watch 语义与 session 超时；协调失败记 infra）/ zhulong（主 · 多工实验注册与状态元数据协调，记录读写一致性口径）/ data（次 · 配置/元数据注册中心可复现记录）/ designflow（次 · 分布式 EDA 流程协调基线）</b>：报告行为标注「写线性一致、读本地 + FIFO 客户端顺序」；session 超时/watch/重连语义写进协议并测断连；协调层故障与模型能力失败分开统计。</td></tr>
+    <tr><th>核验状态</th><td>Semantic Scholar match <b>200</b>（1,944；USENIX ATC 2010，DBLP <code>conf/usenix/HuntKJR10</code>）+ USENIX PDF <b>200</b>（2,368,431 B / 14 页 / <code>pdftotext</code> 可解析，摘要与贡献取自 PDF）；无 DOI、无 arXiv；<b>OpenAlex 当日配额耗尽未查（infra）</b>；条目级查重 0（<code>ZooKeeper: Wait-free</code> / <code>Junqueira</code> / <code>Mahadev</code> 均 0）。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2><span class="tag b">B</span> 875. BSIM: Berkeley Short-Channel IGFET Model for MOS Transistors（Sheu, Scharfetter, Ko &amp; Jeng · BSIM / 工业标准 MOSFET 紧凑模型源头）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>提出 <b>BSIM（Berkeley Short-channel IGFET Model）</b>：面向短沟道 MOSFET 的<b>紧凑器件模型</b>，用于 SPICE 类电路仿真（阈值电压、漏极电流与电荷/电容等模型），是后续 <b>BSIM3 / BSIM4 / BSIM-CMG</b> 工业标准紧凑模型家族的源头。</td></tr>
+    <tr><th>作者/机构</th><td>B. J. Sheu · D. L. Scharfetter · P.-K. Ko · M.-C. Jeng（共 4 位；P. K. Ko 现 HKUST ECE 荣休教授）</td></tr>
+    <tr><th>年份 / 出处</th><td><b>1987</b> · IEEE Journal of Solid-State Circuits 22(4):558–566｜ DOI <a href="https://doi.org/10.1109/JSSC.1987.1052773">10.1109/JSSC.1987.1052773</a></td></tr>
+    <tr><th>被引数</th><td>Semantic Scholar <b>587</b> / Crossref <b>496</b>（查询日 2026-12-15；OpenAlex 当日配额耗尽未查；禁跨源比较）— S2 ≥500；CR 略低，按「本领域权威 / 方法论常青」收（BSIM 系列成为工业标准紧凑模型）</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>designflow（主 · EDA 电路仿真/标准单元表征题的模型与判分口径：BSIM 版本、工艺节点/PDK、温度与 corner、测试电路与容差；数值不收敛单列 infra/harness）/ data（次 · 参数提取/模型卡/器件数据可复跑）/ zhulong（次 · SPICE/模拟任务成本与收敛性口径）/ harness（次 · 仿真判分容差与收敛判据）</b>：NN 紧凑模型 vs BSIM 必须固定版本/PDK/corner/温度/测试电路与误差口径；收敛失败与精度误差分开；模型参数与网表版本纳入可复现清单。</td></tr>
+    <tr><th>核验状态</th><td>Crossref <b>200</b>（496；22(4):558–566，1987-08，4 作者）+ Semantic Scholar DOI lookup <b>200</b>（587；DOI 同）+ DOI（解析至 IEEE 页 202 无正文）；无 arXiv；<b>OpenAlex 当日配额耗尽未查（infra）</b>；<b>论文 PDF 未取</b>（IEEE 付费墙，S2 <code>openAccessPdf.status=CLOSED</code>，摘要被出版社隐去；贡献据题名/DOI/公认表述）；条目级查重 0（<code>Berkeley short-channel</code> / <code>BSIM</code> / <code>Scharfetter</code> / <code>Jeng</code> 均 0）。</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">对各线的可执行建议（r425 · B 轨 #873–#875 补充）</h3>
+<div class="card">
+<table class="lines">
+<tr><th>线</th><th>可执行建议（r425 · B 轨 #873 Raft / #874 ZooKeeper / #875 BSIM 相关）</th></tr>
+<tr><td><b>pretrain</b></td><td>① 若多机训练/评测任务编排依赖 coordinator，按 Raft（#873）/ ZooKeeper（#874）语义记录 leader/term、session 超时、watch 与恢复切换点，协调失败记 infra 不混入模型能力；② BSIM（#875）不直接改预训练配方（显式列无直接改动）。</td></tr>
+<tr><td><b>vision</b></td><td>① 多 worker 并发 VLM 评测若用协调服务，记录 session 超时/watch/重连与读写一致性口径（#874），协调失败记 infra；② BSIM 与 Raft 对视觉模型训练无直接改动（显式列无）。</td></tr>
+<tr><td><b>harness</b></td><td>① 长时程 agent 评测编排按 Raft（#873）记录 leader/term/日志索引/故障切换点与快照恢复，按 ZooKeeper（#874）固定 session/watch 与「写线性一致、读本地 + FIFO 客户端顺序」口径；② 协调层故障与模型失败分开统计；③ 仿真类判分按 BSIM（#875）固定版本/PDK/corner/温度/容差，收敛失败单列 infra/harness。</td></tr>
+<tr><td><b>data</b></td><td>① 多副本元数据/配置协调引用 Raft（#873）或 ZooKeeper（#874）时记录一致性口径与故障切换，配置变更带版本号；② 器件/模型数据（#875）记录 BSIM 版本、PDK/corner/温度、参数提取与验证电路，分离收敛失败与精度误差；③ 参数与网表版本纳入复现清单。</td></tr>
+<tr><td><b>zhulong</b></td><td>① 多工实验注册/状态元数据协调按 #873/#874 口径记录故障切换与 session/watch 成本，恢复/重同步成本单列；② SPICE/模拟任务成本表新增「BSIM 版本/PDK/corner/温度/收敛容差/不收敛次数」列（#875）；③ 跨源被引注明来源与查询日，不混比。</td></tr>
+<tr><td><b>designflow</b></td><td>① 电路仿真/标准单元表征类题按 BSIM（#875）要求题面/判分固定版本/PDK/corner/温度/测试电路与容差，数值不收敛单独判 infra/harness，不因被测系统 fail 而降级题面；② 分布式 EDA 流程若用协调层，按 #873/#874 记录 leader/term/session/watch/一致性口径；③ 可靠性/一致性断言只增不减，保持原题实操形态。</td></tr>
+</table>
+</div>
+
 <h3 class="sec">附录 · 检索式与命中数（可核验）</h3>
 <div class="card small">
 <p>窗口：<code>window_hours=120</code>（<code>weekend_batch</code>，覆盖最近一次公告批次：本轮最新 <code>published</code> 为 2026-12-11T18:59:59Z）；<code>sortBy=submittedDate&sortOrder=descending</code>；限速 ≥3s。共 15 条查询，全部 <code>HTTP 200</code> + <code>application/atom+xml</code>。本轮 <code>n_kept=226</code>、<code>n_dropped=343</code>（含 already-in-SEEN 与 stale&gt;120h），从 kept 中精选 5 篇入日报。</p>
@@ -256,12 +307,12 @@
 <tr><td>mm-vision-language</td><td>34</td><td>nb-alignment</td><td>32</td></tr>
 <tr><td>mm-multimodal</td><td>31</td><td>—</td><td>—</td></tr>
 </table>
-<p>去重：主键 arXiv ID，已比对 <code>SEEN.md</code> / <code>papers.jsonl</code> / 近 7 天 <code>daily/</code>；B 轨不占 A 轨 5 篇额度、不进 SEEN。生成时间（UTC）：2026-12-14T16:03:47Z（A 轨，r423）；B 轨内容于 r423（00:00 时窗）+ r424（03:00 时窗）追加至 <b>872</b>。</p>
+<p>去重：主键 arXiv ID，已比对 <code>SEEN.md</code> / <code>papers.jsonl</code> / 近 7 天 <code>daily/</code>；B 轨不占 A 轨 5 篇额度、不进 SEEN。生成时间（UTC）：2026-12-14T16:03:47Z（A 轨，r423）；B 轨内容于 r423（00:00 时窗）+ r424（03:00 时窗）+ r425（06:00 时窗）追加至 <b>875</b>。</p>
 </div>
 
 <footer>
 <p>research 线 · 观察哨（personal-watch）｜ 本页自包含、零外链依赖（arXiv / DOI 链接除外）｜ 推荐 = 待读线索，非结论；数字均为作者自报、本线未复现。</p>
-<p>口径：A 轨「借鉴」看与 BaiZe/ZhuLong 在研工作相关性，「科普」看大众可否一句话接住；B 轨经典被引数 OpenAlex + Crossref 双源、标注查询日，禁止跨源比较（r424 OpenAlex 配额耗尽，改用 Crossref + Semantic Scholar 双源）。news_ready 2 条 / voice_ready 0 条。B 轨累计 <b>872</b> 篇（r423 +3 Quicksort · Canny 边缘检测 · LFS 日志结构文件系统；r424 +3 LZ77 · A* · UNIX 分时系统）。发信累计 <b>342</b>（r423 <b>#342 John Canny</b> / Canny #868，英文 176 词，<code>canny@berkeley.edu</code>，<code>SENT OK 00:10:41</code>；<b>#343 John K. Ousterhout</b> / LFS #869，英文 179 词，<code>ouster@cs.stanford.edu</code> A 级本人主页（页面明文规则补 <code>.edu</code>），<code>SENT OK 00:10:43</code>；r424 <b>#344 Robert G. Gallager</b> / LDPC #866，英文 161 词，<code>gallager@mit.edu</code> A 级 MIT RLE 主页明文，<code>SENT OK 03:04:00</code>；今日 3/12）。回信 0 新（IMAP 只读，INBOX 107，SINCE 13-Dec=7 均非回复〔FB 营销 2 / Medium 1 / MIIT 2 / 腾讯云 2〕、SINCE 14-Dec=5、SINCE 15-Dec=0）。累计实质回信 17 封/16 人 ≈4.97% + 婉拒 2 = 19 封/17 人 ≈5.56%（19/342）。作者网 1010 → <b>1017</b>（r424 +7：Ziv / Lempel / Hart / Nilsson / Raphael / Ritchie / Thompson）。</p>
+<p>口径：A 轨「借鉴」看与 BaiZe/ZhuLong 在研工作相关性，「科普」看大众可否一句话接住；B 轨经典被引数 OpenAlex + Crossref 双源（r424/r425 OpenAlex 配额耗尽，改用 Crossref + Semantic Scholar；USENIX 无 DOI 篇用 S2 match + 开放 PDF）、标注查询日，禁止跨源比较。news_ready 2 条 / voice_ready 0 条。B 轨累计 <b>875</b> 篇（r423 +3 Quicksort · Canny 边缘检测 · LFS 日志结构文件系统；r424 +3 LZ77 · A* · UNIX 分时系统；r425 +3 Raft · ZooKeeper · BSIM）。发信累计 <b>344</b>（r423 <b>#342 John Canny</b> / Canny #868，英文 176 词，<code>canny@berkeley.edu</code>，<code>SENT OK 00:10:41</code>；<b>#343 John K. Ousterhout</b> / LFS #869，英文 179 词，<code>ouster@cs.stanford.edu</code> A 级本人主页（页面明文规则补 <code>.edu</code>），<code>SENT OK 00:10:43</code>；r424 <b>#344 Robert G. Gallager</b> / LDPC #866，英文 161 词，<code>gallager@mit.edu</code> A 级 MIT RLE 主页明文，<code>SENT OK 03:04:00</code>；r425 <b>#345 Diego Ongaro</b> / Raft #873，英文 160 词，<code>ongardie@gmail.com</code> A 级个人主页明文，<code>SENT OK 06:04:18</code>；<b>#346 高秉強 Ping Keung KO</b> / BSIM #875，中文 230 汉字，<code>pingko@ust.hk</code> A 级 HKUST 官方页明文，<code>SENT OK 06:04:20</code>；今日 5/12）。回信 0 新（IMAP 只读，INBOX 107，SINCE 13-Dec=7 均非回复〔FB 营销 2 / Medium 1 / MIIT 2 / 腾讯云 2〕、SINCE 14-Dec=5、SINCE 15-Dec=0）。累计实质回信 17 封/16 人 ≈4.94% + 婉拒 2 = 19 封/17 人 ≈5.52%（19/344）。作者网 1017 → <b>1026</b>（r425 +9：Ongaro / Hunt / Konar / Junqueira / Reed / Sheu / Scharfetter / Ko / Jeng）。</p>
 </footer>
 </div>
 </body>
