@@ -198,7 +198,7 @@ for cfg in "${CONFIGS[@]}"; do
   echo "Starting [arm$id] $cls pol=$pol think=$think port=$port -> $jobs_dir"
   nice -n 19 setsid harbor run \
     -p "$TB_DIR" \
-    --agent "$imp" \
+    --agent "${imp}:${cls}" \
     --model "$MODEL" \
     "${AK_ARGS[@]}" \
     -k 1 --n-concurrent 1 \
