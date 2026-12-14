@@ -41,6 +41,28 @@ WAITING: 0
 >
 > **WAITING: 0**
 
+> 📦 **wake1745（2026-12-14 16:0x · BaiZe-2B RL training RUNNING step 168/200 · monitoring + report check · exit）**
+> - **PID 4184747 alive**: step 168/200, ~35s/step, ETA ~16:20 (~20 min remaining). Log: `/tmp/baize2b_rl_full.log`.
+> - **cheat_rate = 0/1200 = 0.0** ✅ (anti-cheat hook working).
+> - **Math reward FLAT (likely negative result)**: steps 1-50 mean=0.160 (nz=29/50), 51-100 mean=0.105 (nz=23/50), 101-168 mean=0.141 (nz=37/69). No upward trend — RL not improving math ability.
+> - **Code reward = 0.0 for ALL 168 steps** — model cannot output executable code format. Per user directive: next iteration should prioritize prompt/format investigation, possibly light SFT to teach "code + answer" format before RL.
+> - **Gradient flowing**: gn varies 0.03-1.68 (unlike R0 proxy reward). ratio=1.000 (ppo_epochs=1 structural artifact, same as R0).
+> - **Checkpoints saved**: global_step_{3,50,100,150} in `rl_baize2b_runs/baize2b_grpo_math_code_v1/`.
+> - **Report `report_model_survey_final_zh.html` already fully refreshed** ✅ (timestamp 15:57, all 5 required sections present: Survey1 17 models + Survey2 9 codegen + V1-V5 protocol + updated meta + footer).
+> - **Sandbox .75 still hung** — per 16:0x user directive, STOP probing .75. Infra failure, not actionable.
+> - **Next wake**: PID 4184747 should be done → ① read full metrics + cheat_rate → ② serve post-RL ckpt (global_step_200 or final) → ③ test coding/math baseline (GSM8K/MATH + HumanEval or EDA check.py) pre/post comparison + paired test → ④ if no improvement (expected given flat reward): iterate — fix code format issue (light SFT?), try different reward design / data mix / hyperparams (lr, clip, grpo group size).
+
+> 📦 **wake1745（2026-12-14 16:0x · BaiZe-2B RL training RUNNING step 168/200 · monitoring + report check · exit）**
+> - **PID 4184747 alive**: step 168/200, ~35s/step, ETA ~16:20 (~20 min remaining). Log: `/tmp/baize2b_rl_full.log`.
+> - **cheat_rate = 0/1200 = 0.0** ✅ (anti-cheat hook working).
+> - **Math reward FLAT (likely negative result)**: steps 1-50 mean=0.160 (nz=29/50), 51-100 mean=0.105 (nz=23/50), 101-168 mean=0.141 (nz=37/69). No upward trend — RL not improving math ability.
+> - **Code reward = 0.0 for ALL 168 steps** — model cannot output executable code format. Per user directive: next iteration should prioritize prompt/format investigation, possibly light SFT to teach "code + answer" format before RL.
+> - **Gradient flowing**: gn varies 0.03-1.68 (unlike R0 proxy reward). ratio=1.000 (ppo_epochs=1 structural artifact, same as R0).
+> - **Checkpoints saved**: global_step_{3,50,100,150} in `rl_baize2b_runs/baize2b_grpo_math_code_v1/`.
+> - **Report `report_model_survey_final_zh.html` already fully refreshed** ✅ (timestamp 15:57, all 5 required sections present: Survey1 17 models + Survey2 9 codegen + V1-V5 protocol + updated meta + footer).
+> - **Sandbox .75 still hung** — per 16:0x user directive, STOP probing .75. Infra failure, not actionable.
+> - **Next wake**: PID 4184747 should be done → ① read full metrics + cheat_rate → ② serve post-RL ckpt (global_step_200 or final) → ③ test coding/math baseline (GSM8K/MATH + HumanEval or EDA check.py) pre/post comparison + paired test → ④ if no improvement (expected given flat reward): iterate — fix code format issue (light SFT?), try different reward design / data mix / hyperparams (lr, clip, grpo group size).
+
 > 📦 **wake1744（2026-12-14 14:2x · BaiZe-2B RL training RUNNING on GPU4 · monitoring + commit scripts · exit）**
 > - **BaiZe-2B model**: `/nas_data/app.e0031982/models/baize2b/hf_iter_480000/` (NemotronHForCausalLM, 2.2B params, 4.4GB safetensors). ✅ Verified.
 > - **RL scripts created** (by prior wake ~13:50-14:06):
@@ -145,10 +167,10 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake1744。**🟡 BaiZe-2B RL math+code training RUNNING on GPU4 (PID 4184747, step ~7/200, ~35s/step, ETA ~16:20) · sandbox .75 still hung >69h · EDA baseline skipped per user directive**。**完整 survey1 结果**：GLM-5.2(cloud)=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite-4.2-8B=0%(infra,parser) > Phi-4-mini=0%(infra,parser) > Llama-3.2-3B=0%(infra,sandbox)。pretrain iter≈484k/700k ETA≈2027-01-03。
+- PHASE: posttrain-wake1745。**🟡 BaiZe-2B RL math+code training RUNNING step 168/200 (PID 4184747, ~20min to completion) · math reward FLAT ~0.13 · code reward=0 all steps · cheat_rate=0 · sandbox .75 hung (per 16:0x directive: stop probing)**。**完整 survey1 结果**：GLM-5.2(cloud)=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite-4.2-8B=0%(infra,parser) > Phi-4-mini=0%(infra,parser) > Llama-3.2-3B=0%(infra,sandbox)。pretrain iter≈484k/700k ETA≈2027-01-03。
   - 已完成: P0-P3预备✅;R1-R211✅;A0 5-run✅;A1 5-run✅;**survey1 17模型全部闭合✅**;GLM-5.2 4-run✅(73.42%);**HTML 报告 17 模型最终版✅**;survey2 codegen 9 models done✅; **BaiZe-2B RL smoke test PASSED✅** (3 steps, reward 0→0.375, cheat=0); **BaiZe-2B RL full 200-step training RUNNING** (PID 4184747, GPU4, ~35s/step).
   - **阻塞**: sandbox .75 HTTP :8652 hung (root-owned, kernel hang >69h). **Infra failure (铁律2)**. Reeval blocked for 8 survey2 models.
-  - 下一步: **1) Monitor PID 4184747 — if done: read metrics+cheat_rate, serve post-RL ckpt, compare pre/post; 2) If sandbox recovers: run survey2 reeval + EDA baseline for BaiZe-2B**。
+  - 下一步: **1) Next wake: PID 4184747 done → read metrics+cheat_rate → serve post-RL ckpt → test coding/math pre/post + paired test; 2) If no improvement (expected): iterate — fix code format issue (light SFT?), change reward/data/hyperparams; 3) STOP probing .75 per 16:0x directive**。
   - GPU 現状: GPU0-3=root SGLang(Qwen3.8-27B TP4 ~44GB/卡) / GPU4=BaiZe-2B RL training (30.5GB) / GPU5-6=FREE / GPU7=6.2GB(vision)。
 - 阻塞: R0=诚实负结果(proxy reward 无方向信号);R2 5-run mean≈0.475% decisively负;RL 基座=MiniCPM5-2B/SFT step105。verl 0.4.0 GRPO 结论性 BLOCKED(自写单进程 GRPO loop 替代)。**正式 SFT/RL 阻塞于 pretrain ckpt ETA≈2027-01-03**。
 - 未完成指令: **wake1440 用户令**（survey 复测+infra 清零+补充5模型）**全部闭合✅**。A=GLM-5.2 rerun4✅73.42%; B=17模型 trace 审查+infra 清零（3个0%模型=parser不兼容/服务器崩溃，无法清零，如实标注infra）; C=补充5模型全部完成（Qwen3.5-2B✅3.80%/MiniCPM5-2B✅39.87%/MiniCPM5-1B✅72.15%/MiniCPM5-15B-A2.5B SKIP(MoE)/Ministral-3-8B✅39.24%）+Llama-3.2-3B✅0%(infra)+Phi-4-mini✅0%(infra)+Granite✅0%(infra)。**1209 用户令 7 模型全部完成**。
