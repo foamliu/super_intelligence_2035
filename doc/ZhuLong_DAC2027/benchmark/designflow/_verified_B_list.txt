@@ -107,3 +107,4 @@ EDA-Eval-DesignFlow-CdlBulkSanitize-001	CdlBulkSanitize-001	spice_sim	L1,L2.live
 EDA-Eval-DesignFlow-AcPhaseDerivCompleteProduce-001	AcPhaseDerivCompleteProduce-001	spice_sim	L1	k17	r2408
 EDA-Eval-DesignFlow-CellLeakageIvPlot-001	CellLeakageIvPlot-001	characterization	L1,L2.live	k17	r2409
 EDA-Eval-DesignFlow-AcSimHowtoGuide-001	AcSimHowtoGuide-001	spice_sim	L1	k17	r2410
+EDA-Eval-DesignFlow-CmdEdgeMeasGen-001	CmdEdgeMeasGen-001	spice_sim	L1,L2.live	k17	r2411
