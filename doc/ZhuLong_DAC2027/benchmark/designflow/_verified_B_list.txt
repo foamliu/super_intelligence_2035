@@ -105,3 +105,4 @@ EDA-Eval-DesignFlow-BridgeCfgDiag-001	BridgeCfgDiag-001	spice_sim	L1	k13	r2404
 EDA-Eval-DesignFlow-CmlDividerSweepTbGen-001	CmlDividerSweepTbGen-001	spice_sim	L1,L2.live	k14	r2405
 EDA-Eval-DesignFlow-CdlBulkSanitize-001	CdlBulkSanitize-001	spice_sim	L1,L2.live	k12	r2407
 EDA-Eval-DesignFlow-AcPhaseDerivCompleteProduce-001	AcPhaseDerivCompleteProduce-001	spice_sim	L1	k17	r2408
+EDA-Eval-DesignFlow-CellLeakageIvPlot-001	CellLeakageIvPlot-001	characterization	L1,L2.live	k17	r2409
