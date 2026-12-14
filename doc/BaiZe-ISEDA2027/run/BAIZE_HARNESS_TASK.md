@@ -1,6 +1,38 @@
 # BAIZE_HARNESS_TASK.md
 
-### 🔴 用户令（2026-12-14 · **最新**）· **TerminalBench 三阻塞已拍板，继续推进**
+### 🔴 用户令（2026-12-14 · **最新**）· **报告精简规范：消融报告只保留 4 部分，删除冗余表格**
+
+> **用户原话**：「给 harness 明确指令」（针对 6way 报告表格被反复加回、覆盖的问题）
+
+**要求（常驻，适用于所有 SWE-bench 消融报告，含 6way/10way 及后续任意模型复跑）**：
+
+1. **消融报告（如 `report_harness_*way_*.html`）只保留以下 4 部分，其余表格一律删除：**
+   - ① 标题 + meta 摘要行（生成时间/模型/run_tag/N/清单 sha256/臂构成）
+   - ② Policy 配置动态校验（防再犯机制①，单行 selfcheck，非表格）
+   - ③ 核心结论（每条同时给出评分差 + token 用量对比，如「medium 评分低 3.6pp、token 增 73.1%」）
+   - ④ 主表（各臂 Pass@1 + Token 成本）+ 归档信息
+
+2. **🚫 必须删除的冗余表格/章节**（这些信息仍保留在 summary JSON 里，不丢失，只是不进人读 HTML）：
+   - 模型身份核验表
+   - McNemar 配对检验（关键对比）表
+   - McNemar 全量两两对比表
+   - 空 patch 扫描表
+   - 口径风险披露
+   - eval 超时单列表
+   - 429 / quota-blocked 单列表
+   - Token 去重自检表
+
+3. **核心结论措辞规范**：每条结论必须同时写「评分差（pp）+ token 用量差（省/增 %）」，不能只给评分或只给 token。token 更少说「省 X%」，更多说「增 X%」，不说「差」。
+
+4. **🚫 不要再把这套完整表格加回报告**。之前 `gen_report_6way_doubao_pro_500.py` 的简化改动被 harness 的 commit `499730f0e3` 覆盖回滚了，导致表格又出现。以后**报告脚本只做数据口径修正（如 qiming pred_dir 路径修复），不做「恢复冗余表格」这类反向改动**；若你认为某个被删表格是必要的，先在 MEMORY 记一行理由，不要直接加回。
+
+5. **适用范围**：本条是常驻规范，后续 deepseek/glm/kimi/qwen/TerminalBench 的报告生成脚本一律遵循（脚本可复用 `gen_report_6way_doubao_pro_500.py` 的精简模板）。
+
+**WAITING: 0（立即执行）**。本轮先把 `gen_report_6way_doubao_pro_500.py` 与 `gen_report_10way_doubao_pro_100.py` 都对齐到上面 4 部分精简结构，并 commit+push（用 `git add -- <明确路径>`，只加本线文件）。
+
+---
+
+### 🔴 用户令（2026-12-14 · **次新**）· **TerminalBench 三阻塞已拍板，继续推进**
 
 > **用户原话**（回应 harness 的 TB 三阻塞）：
 > 1. 「terminal bench 2.1 的确是 89 个任务，是我记错了。」（即 82 → 89，n_cases=89）
