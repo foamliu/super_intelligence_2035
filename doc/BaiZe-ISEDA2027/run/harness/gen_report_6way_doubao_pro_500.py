@@ -139,6 +139,8 @@ def harness_name_for(cfg):
 def pred_dir_for(cfg):
     if cfg.get("pred_dir"):
         return os.path.join(SVF, cfg["pred_dir"])
+    if cfg["harness"] == "qiming":
+        return os.path.join(SVF, f"predictions_ablate_arm{cfg['arm']}_{RUN_TAG}")
     return os.path.join(SVF, f"predictions_ablate_{cfg['arm']}_{RUN_TAG}")
 
 
