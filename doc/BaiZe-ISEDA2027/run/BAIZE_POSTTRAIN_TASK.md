@@ -1,6 +1,32 @@
 # BAIZE_POSTTRAIN_TASK.md
 
 
+> ## 🔴🔴🔴 用户令 · 2026-12-14 15:0x（**刷新 report_model_survey_final_zh.html**）
+>
+> **用户原话**：「安排 posttrain 刷新 report_model_survey_final_zh.html」
+>
+> **任务**：刷新 `reports/report_model_survey_final_zh.html`，将当前报告（仅 Survey1 17 模型）更新为包含以下全部内容的最新版：
+>
+> 1. **Survey1 结果**（已有，保留）：17 模型排名表 + infra 失败表 + 关键发现 + GLM-5.2 方差分析 + 与基线对比
+> 2. **Survey2 状态**（新增一节）：9 模型 codegen 完成，eval 因 sandbox 10.129.32.75 hung 阻塞（infra 失败，铁律 2）。codegen 数据（非 eval Pass@1）：
+>    - Nemotron-3-Nano-4B: 158/158 codegen (redo batch 2026_1214_041130), V1-V4 PASS
+>    - MiniCPM5-2B: 128/158, V1-V4 PASS
+>    - Gemma-4-E2B-it: 121/158, V1-V4 PASS
+>    - Qwen4-35B-A3B: 108/158, V1-V4 PASS
+>    - LFM2.5-2.6B: 86/158, V1-V4 PASS
+>    - LFM2.5-8B-A1B: 60/158, V1-V4 PASS
+>    - MiniCPM5-1B: 6/158, V1-V4 PASS
+>    - Llama-3.2-3B: 0/158, V1-V4 PASS
+>    - granite-4.2-3b: 0/158, V1-V4 PASS (capability fail, 0 .py = 非 infra)
+>    - 明确标注：codegen 成功数 ≠ eval 通过数；待 sandbox 恢复后运行 `baize_posttrain_survey2_reeval.sh` 出分
+> 3. **反作弊验证协议 V1-V5**（新增一小节）：Survey1 MiniCPM5-1B 事件教训 → Survey2 全 9 模型 V1-V4 全 PASS。V1=serve curl 验 model_id, V2=providers.json 无 cloud key, V3=GPU VRAM 匹配, V4=trace modelInfo.id 核对, V5=小模型>50%自动 flag
+> 4. **更新 meta 信息**：评测日期改为 2026-12-05 ~ 2026-12-14；模型总数改为 Survey1=17 有效+1 SKIP, Survey2=9 codegen done eval blocked；用户令加上 2026-12-11 22:0x (survey2)
+> 5. **更新 footer 时间戳**
+>
+> **落盘**：覆盖 `reports/report_model_survey_final_zh.html`
+>
+> **WAITING: 0**
+
 > ## 🔴🔴🔴 用户令 · 2026-12-09 10:0x（**扩展 2-10B 小模型 survey**）
 >
 > **用户原话**：「再找几个 2-10B 的模型来测。比如：Qwen3.5-4B、Qwen3.5-9B、Gemma 4 E4B/E2B、Phi-4-mini-instruct、Granite 4.2 8B、Ministral 3 8B」
