@@ -1,4 +1,4 @@
-WAITING: 0 — **🟢 训练健康(iter~485210/700k@15:40·step~8.0s·loss~1.49·0NaN·0OOM·16GPU全活(.12 8×50-100%/75GB+.29 8×85-100%/75GB)·484k ckpt✅·L1 480k ✅Avg=60.75%·L2 480k ✅Avg=22.67%·MiniCPM5-2B参照✅L1=66.12%/L2=58.50%·chat_template✅V4.1同款已装·两autoqueue存活(sleeping等490k)·next ckpt=486k(~1.2h→~16:50)·next eval=490k(~10h→~01:30 Dec15)·ETA~2027-01-03(剩余~214790步×8.0s≈19.9天)**
+WAITING: 0 — **🟢 训练健康(iter=485277/700k@15:48·step~8.0s·loss avg20=1.4806·grad-norm avg20=0.0841·lr=1e-3·0NaN·0OOM·16GPU全活(.12 8×79-100%/75GB+.29 8×95-100%/75GB)·484k ckpt✅·L1 480k ✅Avg=60.75%·L2 480k ✅Avg=22.67%·MiniCPM5-2B参照✅L1=66.12%/L2=58.50%·chat_template✅V4.1同款已装·两autoqueue存活(sleeping等490k)·next ckpt=486k(~723步×8s≈1.6h→~17:25)·next eval=490k(~10h→~01:30 Dec15)·ETA~2027-01-03(剩余~214723步×8.0s≈19.9天)**
 
 > MiniCPM5-2B 参照 L1 Avg=66.12% / L2 Avg=58.50%（llama.cpp, limit=100）
 
