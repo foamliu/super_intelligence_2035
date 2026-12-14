@@ -1,10 +1,10 @@
-WAITING: 0 — **🟢 训练健康(iter=483159/700k@11:00·step~7.9s·loss avg20=1.489·grad-norm avg20=0.148·lr=1e-3·0NaN·0OOM·16GPU全活(.12 8×100%/75GB+.29 pretrain_launcher alive)·482k ckpt✅·L1 480k ✅Avg=60.75%·L2 480k ✅Avg=22.67%·MiniCPM5-2B参照✅L1=66.12%/L2=58.50%·next ckpt=484k(~13:25)·next eval=490k·ETA~2027-01-03**
+WAITING: 0 — **🟢 训练健康(iter=483210/700k@11:10·loss avg20=1.497·grad-norm avg20=0.089·lr=1e-3·0NaN·0OOM·16GPU全活(.12 8×100%/75GB+.29 8×71-100%/75GB)·482k ckpt✅·L1 480k ✅Avg=60.75%·L2 480k ✅Avg=22.67%·MiniCPM5-2B参照✅L1=66.12%/L2=58.50%·next ckpt=484k(~13:00)·next eval=490k·ETA~2027-01-03**
 
 > MiniCPM5-2B 参照 L1 Avg=66.12% / L2 Avg=58.50%（llama.cpp, limit=100）
 
-> 📋 **心跳（11:00·12-14）· ✅ 训练健康·iter=483159/700k(TB step=483159·loss avg20=1.489·grad-norm avg20=0.148·lr=1e-3·0NaN·0OOM·16GPU全活(.12 8×100%/75GB + .29 pretrain_launcher alive 4 procs))·pretrain_launcher alive on .12(master_addr=10.239.2.12·rank0=.12/rank1=.29·blockwise FP8·flash)·482k ckpt✅(08:27落盘)·next ckpt=484k(ETA~13:25·841步×7.9s≈1.8h)·L1 480k ✅COMPLETE Avg=60.75%·L2 480k ✅COMPLETE Avg=22.67%(gsm8k=12%/math=6%/humaneval=28%/mbpp=2%/bbh=60%/mmlu=28%)·L2 autoqueue(PID2611414 alive·sleeping·next eval=490k)·L1 autoqueue(PID3110126 alive·sleeping·next eval=490k)·报告已刷新(10:47·含480k L1+L2+MiniCPM5-2B参照线✅)·所有用户令已完成·无新ops令·ETA~2027-01-03(剩余~216841步×7.9s≈19.8天)·**下轮**:等484k ckpt落盘→等490k ckpt触发L1+L2 eval
+> 📋 **心跳（11:10·12-14）· ✅ 训练健康·iter=483210/700k(TB step=483210·loss avg20=1.497·grad-norm avg20=0.089·lr=1e-3·0NaN·0OOM·16GPU全活(.12 8×100%/75GB + .29 8×71-100%/75GB))·pretrain_launcher alive on .12(master_addr=10.239.2.12·rank0=.12/rank1=.29·blockwise FP8·flash)·482k ckpt✅(08:27落盘)·next ckpt=484k(ETA~13:00·790步×7.9s≈1.7h)·L1 480k ✅COMPLETE Avg=60.75%·L2 480k ✅COMPLETE Avg=22.67%(gsm8k=12%/math=6%/humaneval=28%/mbpp=2%/bbh=60%/mmlu=28%)·L2 autoqueue(PID2611414 alive·sleeping·next eval=490k)·L1 autoqueue(PID3110126 alive·sleeping·next eval=490k)·报告已刷新(含480k L1+L2+MiniCPM5-2B参照线✅)·所有用户令已完成·无新ops令·ETA~2027-01-03(剩余~216790步×7.9s≈19.8天)·**下轮**:等484k ckpt落盘→等490k ckpt触发L1+L2 eval
 
-> 📦 08:00~10:56 12-14 心跳已归档（iter 481762→483108·step~7.9-8.0s·0NaN·L2 480k ✅COMPLETE·所有用户令已完成·无新ops令）
+> 📦 08:00~11:00 12-14 心跳已归档（iter 481762→483210·step~7.9-8.0s·0NaN·L2 480k ✅COMPLETE·所有用户令已完成·无新ops令）
 
 > 📋 **心跳（08:00·12-14）· ✅ 训练健康·iter=481762/700k(loss=1.5498·0NaN·16GPU全活)·L2 480k humaneval 29/100 pass@1=44.8% → 已归档
 > 📋 **心跳（08:10·12-14）· ✅ 训练健康·iter≈481875/700k(step~8.0s·0NaN·0OOM·16GPU全活·.12 8×88-100%/75GB + .29 8×94-100%/75GB)·L2 480k humaneval 52/100 pass@1=44.2% → 已归档
