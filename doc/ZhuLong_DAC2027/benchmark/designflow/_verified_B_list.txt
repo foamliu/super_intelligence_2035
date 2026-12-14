@@ -100,3 +100,4 @@ BmatrixRerunGen-001
 EDA-Eval-DesignFlow-AcGainVarRootCauseProduce-001	AcGainVarRootCauseProduce-001	spice_sim	L1	k15	r2398
 BatchBsubHspice-001
 EDA-Eval-DesignFlow-BistOscRccReorder-001	BistOscRccReorder-001	spice_sim	L1,L2.live	k16	r2402
+EDA-Eval-DesignFlow-C2cRfbCmStab-001	C2cRfbCmStab-001	spice_sim	L1,L2.live	k18	r2403
