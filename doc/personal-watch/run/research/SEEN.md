@@ -5824,3 +5824,8 @@
 | 2026-12-14 | 2612.16368 | ResiSight: Adapting Decoders to Visual Token Compression via On-Policy Self-Distillation | cs.CV | 收录 |
 | 2026-12-14 | 2612.16984 | Can Coding Agents Build Search Engines? | cs.IR | 收录 |
 | 2026-12-14 | 2612.14340 | AgenticVBench Pro: Can AI Agents Deliver Real Post-Production Jobs in Professional Apps? | cs.MM | 收录 |
+| 2026-12-15 | 2612.19037 | SCHetch: Benchmarking VLMs for Verifiable PCB Schematic Reconstruction from Images | cs.CV | 收录 |
+| 2026-12-15 | 2612.18699 | Pretraining Loss Landscape Predicts Downstream Task Performance of Instruction-tuned and Quantized Large Language Models | cs.AI | 收录 |
+| 2026-12-15 | 2612.19018 | HarnessKG: Evolving Hypergraph Memory for LLM Context Engineering | cs.AI | 收录 |
+| 2026-12-15 | 2612.18943 | Qwen-Image-2.1: A General, Fast, and Strong Open Image Generation Foundation Model | cs.CV | 收录 |
+| 2026-12-15 | 2612.17605 | Physics First Exam: Can Frontier Agents Complete Foundational Physics Experiments? | cs.CL | 收录 |

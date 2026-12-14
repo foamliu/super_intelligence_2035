@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>论文观察日报 · 2026-12-15 · research 线</title>
+<style>
+  :root { --primary:#0b3d6e; --accent:#1f6feb; --bg:#f6f8fa; --card:#fff; --border:#d0d7de; --text:#1f2328; --muted:#59636e; --ok:#1a7f37; --warn:#9a6700; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+         color:var(--text); background:var(--bg); line-height:1.72; font-size:15px; }
+  .wrap { max-width:980px; margin:0 auto; padding:30px 20px 80px; }
+  header.hero { background:linear-gradient(135deg,#0b3d6e 0%,#1f6feb 100%); color:#fff; border-radius:14px;
+                padding:26px 30px; margin-bottom:20px; box-shadow:0 8px 24px rgba(11,61,110,.18); }
+  header.hero h1 { margin:0 0 7px; font-size:24px; }
+  header.hero .sub { font-size:14px; opacity:.95; }
+  header.hero .meta { margin-top:10px; font-size:13px; opacity:.92; }
+  .note { background:#fff8ef; border:1px solid #f0d9b5; border-left:4px solid #9a6700; border-radius:8px;
+          padding:10px 16px; font-size:13px; color:#6a4a00; margin-bottom:18px; }
+  h3.sec { color:var(--primary); border-bottom:2px solid #d8e3ef; padding-bottom:6px; margin:30px 0 16px; font-size:18px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px 20px; margin:14px 0;
+          box-shadow:0 1px 3px rgba(0,0,0,.04); }
+  .card h2 { font-size:16.5px; margin:0 0 10px; color:var(--primary); line-height:1.5; }
+  table.kv { border-collapse:collapse; width:100%; font-size:14px; }
+  table.kv th, table.kv td { border:1px solid var(--border); padding:8px 11px; text-align:left; vertical-align:top; }
+  table.kv th { width:112px; background:#eef3f8; color:var(--primary); font-weight:600; white-space:nowrap; }
+  table.lines { border-collapse:collapse; width:100%; font-size:14px; }
+  table.lines th, table.lines td { border:1px solid var(--border); padding:8px 11px; text-align:left; vertical-align:top; }
+  table.lines th { background:#eef3f8; color:var(--primary); font-weight:600; }
+  a { color:var(--accent); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .tag { display:inline-block; padding:1px 8px; border-radius:999px; font-size:12.5px; background:#e8f0fe; color:#1a4d8f; }
+  .tag.sci { background:#eef7ee; color:#1a7f37; }
+  .tag.b { background:#f3eefc; color:#6f42c1; }
+  ul { margin:8px 0 4px 20px; padding:0; }
+  li { margin:4px 0; }
+  .small { font-size:13.5px; color:var(--muted); }
+  code { background:#f0f3f6; padding:1px 5px; border-radius:4px; font-size:13px; }
+  details { border:1px dashed var(--border); border-radius:10px; padding:8px 14px; margin:12px 0; background:#fbfcfe; }
+  details summary { cursor:pointer; font-weight:600; color:var(--primary); }
+  footer { margin-top:36px; padding-top:14px; border-top:1px solid var(--border); color:var(--muted); font-size:12.5px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <h1>论文观察日报 · 2026-12-15</h1>
+  <div class="sub">research 线 · 双轨（A 最新论文 50% / B 经典论文 50%）· <b>r423（00:00 时窗）</b> · A 轨新日一次收满 5/5，B 轨补 3 篇</div>
+  <div class="meta">今日进度：A 轨 <b>5 / 5</b> ｜ B 轨 +3 → 869（Quicksort · Canny 边缘检测 · LFS 日志结构文件系统）｜ 发信 +2 → 341（#342 John Canny · #343 John K. Ousterhout，均 A 级明文邮箱）｜ 回信 0 新（IMAP 只读复核，INBOX 107）</div>
+  <div class="meta">数据源：arXiv API（<code>export.arxiv.org</code>）+ OpenAlex / Crossref · 生成时间：2026-12-15 00:1x CST ｜ 共 5 篇 A 轨推荐 + 3 篇 B 轨经典</div>
+</header>
+<div class="note">⚠️ <b>推荐 = 待读线索，非结论</b>。所有论文数字均为<b>作者自报</b>，本线<b>未复现</b>；A 轨每条 abs 均实测 <code>HTTP 200</code> + <code>Content-Type: application/atom+xml</code> + 有真实 <code>published</code>（铁律「200 ≠ 有料」）；PDF 仅给链接、未逐篇落盘。B 轨被引数 OpenAlex + Crossref 双源、查询日 2026-12-15，禁跨源比较。</div>
+
+<h3 class="sec">A 轨 · 今日推荐（5 / 5）</h3>
+
+<div class="card">
+  <h2>1. SCHetch: Benchmarking VLMs for Verifiable PCB Schematic Reconstruction from Images</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>提出 <b>SCHetch</b>：从图像重建<b>可验证 PCB 原理图</b>的基准，含 <b>2171</b> 个来自真实硬件设计的样本。模型需先识别参考图中的数百个视觉元素（<b>电路符号、网络标签、连线</b>），再推理元素关系，最后生成结构化 Python 代码产出<b>原生 KiCad 原理图</b>，完成端到端工程流程。作者评 13 个代表性 VLM 的<b>符号检索、电气规则合规、版图重叠、网表准确率</b>：即使最强模型也难以忠实还原电路连通性，最佳 GPT-6-Astra 在检索式重建下平均 <b>netlist Jaccard 仅 51.9%</b>，错误横跨重建流程多个环节。</td></tr>
+    <tr><th>作者/机构</th><td>Qinpei Luo · Ruichun Ma · Xinyu Zhang · Lili Qiu（机构以论文为准）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-11（v1）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.CV</code> · <span class="tag">借鉴</span> · PCB 原理图 / VLM 工程理解 / 可验证基准 / KiCad</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.19037v1">arxiv.org/abs/2612.19037</a></td></tr>
+    <tr><th>推荐理由</th><td>直接服务 <b>designflow / vision / harness</b>：① 「看图→符号/连线→结构化代码→原生 KiCad 产物→netlist/ERC/重叠判分」是设计类视觉题该有的<b>可验证端到端形态</b>，可直接借鉴其分层指标；② 2171 样本 + 13 VLM 的实测提醒「连图连线」是当前瓶颈，不应把视觉题降级为纯文本；③ 注意作者自报、未复现；KiCad 依赖与复跑成本需评估。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>2. Pretraining Loss Landscape Predicts Downstream Task Performance of Instruction-tuned and Quantized Large Language Models</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>Scaling law 能预测预训练 loss，但部署前的<b>后训练对齐与量化</b>会引入参数漂移，使下游任务表现波动且与漂移后的预训练 loss 不相关，实务上常退回反复试错。作者系统实证：<b>预训练 loss 数值本身不能解释下游表现</b>，但同一模型族内<b>预训练 loss 的局部 landscape</b>（易测的高阶特征）能在相当高程度上<b>预测</b>经过后训练优化与量化的 LLM 的下游任务性能。</td></tr>
+    <tr><th>作者/机构</th><td>Gennaro Gala · Johannes C. Thiele · Xin Wang（机构以论文为准）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-11（v1）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.AI</code> · <span class="tag">借鉴</span> · scaling law / loss landscape / 后训练·量化 / 下游预测</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.18699v1">arxiv.org/abs/2612.18699</a></td></tr>
+    <tr><th>推荐理由</th><td>服务 <b>pretrain / posttrain / harness</b>：① 我们常只看 loss 与 scaling law——本文提醒「loss 值 ≠ 下游能力」，可把局部 landscape 特征作为<b>部署/量化前的同族预测器</b>做小规模预注册验证；② 结论限定在<b>同一 model family</b>，跨族不可外推；③ 作者自报、未复现，具体特征定义以原文为准。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>3. HarnessKG: Evolving Hypergraph Memory for LLM Context Engineering</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>LLM 无持久记忆、推理难审计；harness 决定存/取/呈现什么。作者提出 <b>HarnessKG</b>：把外部记忆组织为<b>知识超图</b>，用<b>进化循环</b>——修改候选记忆 → 模型在验证数据上自评 → <b>仅在有经验证据表明提升时保留</b>——让记忆的<b>结构与内容本身成为搜索与优化对象</b>。在医疗、化学、法律基准上优于无记忆冻结模型，在所评检索方法中取得每项基准最高准确率、在共享协议下的 harness 优化方法中取得最高平均准确率；选出的超图原样迁移到第二个冻结模型也能提升平均准确率。</td></tr>
+    <tr><th>作者/机构</th><td>João Viterbo Vieira · José P. Carvalho · A. Pedro Aguiar（机构以论文为准）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-11（v1）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.AI</code> · <span class="tag">借鉴</span> · 上下文工程 / 超图记忆 / 自演化 harness / 可审计</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.19018v1">arxiv.org/abs/2612.19018</a></td></tr>
+    <tr><th>推荐理由</th><td>服务 <b>harness / posttrain / zhulong</b>：① 「候选改动 + 验证集自评 + 有提升才接收」可映射到我们的 agent harness 自改进，须预注册『改动前后同题同判分』；② 可检查/可迁移的记忆结构有利于审计与跨模型复用；③ 注意验证集自评有过拟合风险，需要 held-out 与反作弊；作者自报、未复现。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>4. Qwen-Image-2.1: A General, Fast, and Strong Open Image Generation Foundation Model</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>提出开放图像生成基础模型 <b>Qwen-Image-2.1</b>：在单框架统一<b>文生图、单/多图编辑、透明图生成</b>；用 <b>latent-aligned RGB 与 RGBA VAE</b> 让 RGBA 空间训练的模型无需重训即可接入 RGBA 解码器；提出<b>解耦 RGB–RGBA 后训练</b>（栅格中心 RL 与透明感知继续训练分别进行，on-policy 蒸馏统一能力）；为快速推理设计<b>混合粒度因果注意力</b>（文本 token 级因果掩码、图像 token 块级因果掩码，输入图与编辑指令可预计算为静态 KV cache 跨去噪步复用），在 1024×1024 + <b>8 张</b>同分辨率参考图下相对全注意力基线端到端加速 <b>6.70×</b>；LMArena 开源模型文生图与单图编辑排名第一。</td></tr>
+    <tr><th>作者/机构</th><td>Shengming Yin · Zhening Liu · Ningyuan Tang et al.（作者名单较长，机构以论文为准）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-11（v1）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.CV</code> · <span class="tag sci">科普</span> · 图像生成 / 编辑 / 透明图 / 推理加速</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.18943v1">arxiv.org/abs/2612.18943</a></td></tr>
+    <tr><th>推荐理由</th><td>服务 <b>vision / video</b>（科普为主）：① 「文本 token 级 + 图像 token 块级」混合掩码与静态 KV cache 复用，对多参考图编辑的推理延迟是可借鉴的工程点；② 大众关心「开源文生图/改图 + 透明图 + 加速 6.7×」；③ LMArena 排名为作者自报、未复现，具体权重/许可/评测细节以原文为准。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>5. Physics First Exam: Can Frontier Agents Complete Foundational Physics Experiments?</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>现有物理 AI 评测偏理论或理想化模拟器；作者提出 <b>Physics First Exam（PFE）</b>：<b>110</b> 个基础物理实验（5 学科）重建为代码驱动的<b>交互式 3D 实验室</b>，具备视觉、物理、交互保真与真实测量误差，<b>只给实验目标</b>且仅通过统一视觉界面操作、无特权访问；部分实验室改动已知物理常数，使目标量必须实测而非背书本。在 9 个前沿 model-harness 组合中，最强 GPT-6-Astra + Codex 仅完成 <b>50%</b>，所有开放权重模型 <b>&lt;12%</b>；失败归因：较弱模型主要卡<b>视觉感知与具身控制</b>，较强模型主要卡<b>实验实践</b>（最常见是未校正测量误差）。</td></tr>
+    <tr><th>作者/机构</th><td>Zhengzhou Cai · Yuxin Chen · Jiazhou Xu et al.（共 10 位；机构以论文为准）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-10（v1）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.CL</code> · <span class="tag sci">科普</span> · agent 评测 / 3D 视觉实验室 / 物理实验</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.17605v1">arxiv.org/abs/2612.17605</a></td></tr>
+    <tr><th>推荐理由</th><td>直接服务 <b>harness / vision</b>：① 「只给目标 + 统一视觉接口 + 无特权访问 + 改常数防记忆」是 agent 当 SUT 的端到端评测样板；② 失败归因把<b>视觉感知 vs 实验实践</b>分开，可借鉴到我们的看图+实操+纠错判分；③ 大众可懂（AI 做物理实验）；④ 模拟器保真与算力成本需评估，作者自报、未复现。</td></tr>
+  </table>
+</div>
+
+<details class="news-ready">
+<summary>📰 news_ready · 可发头条（2 条）</summary>
+<ul>
+  <li><b>大众标题</b>：开源文生图/改图模型 Qwen-Image-2.1 发布：透明图也能生成，8 张参考图编辑加速 6.7 倍</li>
+  <li><b>一句话事实</b>：Qwen-Image-2.1 在单一框架统一文生图、单/多图编辑和透明图生成，用 RGB/RGBA VAE 对齐与混合粒度注意力，使 1024×1024 加 8 张参考图的端到端推理相对全注意力基线加速 6.70×。</li>
+  <li><b>可用数字</b>：6.70× 加速（1024×1024 + 8 张同分辨率参考图 vs 全注意力基线）→ arXiv 2612.18943 摘要；LMArena 开源模型文生图与单图编辑第一 → 摘要（作者自报）。<i>（论文作者自报，未复现）</i></li>
+  <li><b>配图</b>：论文含多张生成/编辑示例；具体 Figure 号与 PDF 页码<b>待核</b>（本轮未逐页下载 PDF）。</li>
+  <li><b>一手信源</b>：Qwen-Image-2.1 团队（机构以论文为准）+ arXiv <a href="https://arxiv.org/abs/2612.18943v1">2612.18943</a></li>
+  <li><b>话题点</b>：开源图像模型追平/超过闭源、还能做透明图与多图编辑，是大众和创作者都会关心的事件点。</li>
+  <li><b>不适合发的理由</b>：排名/加速比均为作者自报且未复现；需等第三方复测或官方权重/许可信息再发更稳。</li>
+</ul>
+<ul>
+  <li><b>大众标题</b>：AI 做物理实验能及格吗？110 个 3D 实验室考下来，最强组合只完成一半</li>
+  <li><b>一句话事实</b>：PFE 把 110 个基础物理实验做成只靠视觉界面操作的 3D 实验室，最强 GPT-6-Astra + Codex 只完成 50%，开放权重模型全部低于 12%，且强模型常见失误是没校正测量误差。</li>
+  <li><b>可用数字</b>：110 个实验 / 5 学科 / 9 个 model-harness 组合 / 最强 50% / 开放权重 &lt;12% → arXiv 2612.17605 摘要。<i>（论文作者自报，未复现）</i></li>
+  <li><b>配图</b>：3D 实验室界面截图；具体 Figure 号与 PDF 页码<b>待核</b>（本轮未逐页下载 PDF）。</li>
+  <li><b>一手信源</b>：PFE 团队（机构以论文为准）+ arXiv <a href="https://arxiv.org/abs/2612.17605v1">2612.17605</a></li>
+  <li><b>话题点</b>：「AI 能不能自己做实验」比做题更接近科学发现，数字（50% vs &lt;12%）对比有传播力。</li>
+  <li><b>不适合发的理由</b>：模拟器保真度与评测成本未核；结论属基准工作，非产品发布。</li>
+</ul>
+</details>
+
+<details class="voice-ready">
+<summary>🗣 voice_ready · 研究者言论（可发头条）</summary>
+<ul><li><b>本期无</b>：本轮未采集到可核验的顶级研究者 X 原文（须原文 + 链接，未核前不标）。</li></ul>
+</details>
+
+<h3 class="sec">B 轨 · 经典论文（r423 +3 → 869）</h3>
+
+<div class="card">
+  <h2><span class="tag b">B</span> 867. Quicksort（Hoare · 原地划分排序 / 分治排序奠基）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>提出 <b>quicksort</b>：选 pivot 将待排序列<b>原地划分</b>为「≤ pivot」和「≥ pivot」两段再递归排序；平均 <b>O(n log n)</b>、期望栈空间 O(log n)，最坏 <b>O(n²)</b>（pivot 极偏或有序输入），性能取决于 pivot 选择与划分/内循环实现。它是分治原地排序的奠基，也是 quickselect、库排序与「平均 vs 最坏」算法分析的标准样例。</td></tr>
+    <tr><th>作者/机构</th><td>C. A. R. Hoare（Tony Hoare，独著；论文时机构未逐字核，后为 Oxford / Cambridge 教授）</td></tr>
+    <tr><th>年份 / 出处</th><td><b>1962</b> · The Computer Journal 5(1):10–16（Oxford University Press）｜ DOI <a href="https://doi.org/10.1093/comjnl/5.1.10">10.1093/comjnl/5.1.10</a></td></tr>
+    <tr><th>被引数</th><td>OpenAlex <b>1291</b>（查询日 2026-12-15；Crossref 766）— ≥500（两源统计口径不同，禁跨源比较）</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>data（主 · 语料/ID 排序、去重前分组、词表与索引预处理；外部排序基线）/ harness（主 · 报成本须写输入分布、pivot 策略、最坏用例与稳定性）/ zhulong（次 · 耗时基线对照）/ pretrain（次 · 数据管线排序/采样成本）</b>：报排序/匹配性能给 n、输入分布、pivot 规则与最坏用例；别把平均复杂度当最坏承诺。</td></tr>
+    <tr><th>核验状态</th><td>OpenAlex <b>200</b>（1,291；5(1):10–16，1962，1 作者）+ Crossref <b>200</b>（766；1962-01）+ DOI；无 arXiv；<b>PDF 未取</b>（OUP 付费墙）；条目级查重 0（<code>Quicksort</code> / <code>Hoare</code> / <code>5.1.10</code> 均 0）。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2><span class="tag b">B</span> 868. A Computational Approach to Edge Detection（Canny · 最优边缘检测 / Canny 算子奠基）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>提出边缘检测的计算框架与<b>三条准则</b>：<b>好检测</b>（detection，信噪比）、<b>好定位</b>（localization）、<b>单响应</b>（对单条边只响应一次），写成算子冲激响应的泛函并数值优化；对阶跃边导出<b>检测—定位不确定性原理</b>，最优算子可近似为<b>高斯平滑图像的梯度极大值</b>，再用<b>多宽度算子 + feature synthesis</b> 适应不同 SNR，并以双阈值/连接得到完整边缘。它是 Canny 算子与「先定量定义目标再优化检测器」的方法论源头。</td></tr>
+    <tr><th>作者/机构</th><td>John Canny（独著；UC Berkeley EECS，论文时 MIT）</td></tr>
+    <tr><th>年份 / 出处</th><td><b>1986</b> · IEEE TPAMI PAMI-8(6):679–698｜ DOI <a href="https://doi.org/10.1109/TPAMI.1986.4767851">10.1109/TPAMI.1986.4767851</a></td></tr>
+    <tr><th>被引数</th><td>OpenAlex <b>35621</b>（查询日 2026-12-15；Crossref 24100）— ≥500（两源统计口径不同，禁跨源比较）</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>vision（主 · 波形图/版图/晶圆图/原理图边缘与结构提取基线）/ designflow（主 · 视觉题保持原形态，边缘/连通性分析可作独立 checker 辅助，不降级为纯文本）/ harness（次 · 基线写明平滑尺度、算子宽度、双阈值与连接规则；区分「检测到边」与「理解连接关系」）/ zhulong（次 · 传统 CV 基线成本口径）</b>：不把「边缘检测 good」等同「电路连通性正确」，两者分开判分。</td></tr>
+    <tr><th>核验状态</th><td>OpenAlex <b>200</b>（35,621；PAMI-8(6):679–698，1986，1 作者）+ Crossref <b>200</b>（24,100；1986-11）+ DOI；无 arXiv；<b>PDF 未取</b>（IEEE 付费墙）；条目级查重 0（<code>Canny</code> / <code>edge detection</code> / <code>4767851</code> 均 0）。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2><span class="tag b">B</span> 869. The Design and Implementation of a Log-Structured File System（Rosenblum &amp; Ousterhout · LFS / 日志结构文件系统奠基）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>提出<b>日志结构文件系统（LFS）</b>：把所有修改<b>顺序追加</b>到磁盘上的日志（log 是磁盘上唯一结构，内含索引以便读回），加速写与崩溃恢复；为保持大块空闲区把日志切成 <b>segment</b>，用基于<b>成本-收益</b>的 <b>segment cleaner</b> 压缩碎片段中的有效数据。Sprite LFS 原型小文件写比 Unix 快<b>一个数量级</b>；包含清理开销仍可用约 <b>70%</b> 磁盘带宽写入（Unix 典型 5–10%），并给出清理策略仿真。它是日志结构存储/顺序写/写放大一脉的直接源头。</td></tr>
+    <tr><th>作者/机构</th><td>Mendel Rosenblum · John K. Ousterhout（共 2 位；论文时 UC Berkeley；现均 Stanford）</td></tr>
+    <tr><th>年份 / 出处</th><td><b>1992</b> · ACM TOCS 10(1):26–52（OSDI 1991 有早期版本，计数不混口径）｜ DOI <a href="https://doi.org/10.1145/146941.146943">10.1145/146941.146943</a></td></tr>
+    <tr><th>被引数</th><td>OpenAlex <b>1584</b>（查询日 2026-12-15；Crossref 957）— ≥500（两源统计口径不同，禁跨源比较）</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>data（主 · 存储写路径与写放大：顺序日志、segment 清理、垃圾回收、崩溃恢复；长鑫存储/SSD FTL 题源）/ harness（次 · I/O 字节/写放大/清理成本与吞吐单列）/ zhulong（次 · 存储/日志成本口径）/ designflow（次 · 存储系统题可独立判分段清理/崩溃恢复/数据完整性）</b>：区分设备内 FTL GC 与文件系统 cleaner 两层写放大，不混计；崩溃恢复实验给检查点间隔与重放范围。</td></tr>
+    <tr><th>核验状态</th><td>OpenAlex <b>200</b>（1,584；TOCS 10(1):26–52，1992，2 作者）+ Crossref <b>200</b>（957；1992-02）+ DOI；无 arXiv；<b>PDF 未取</b>（ACM 付费墙）；条目级查重 0（<code>log-structured file</code> / <code>Rosenblum</code> / <code>Ousterhout</code> / <code>146943</code> 均 0）。</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">对各线的可执行建议（6 线 · r423 · 含 A 轨 5 篇 + B 轨 #867–#869）</h3>
+<div class="card">
+<table class="lines">
+<tr><th>线</th><th>可执行建议（r423）</th></tr>
+<tr><td><b>pretrain</b></td><td>① #868 之外的 A 轨 #2：把「预训练 loss 值 ≠ 下游表现」写进 ckpt/量化筛选口径，可在同族小规模预注册局部 loss-landscape 特征作诊断（跨族不外推）；② B 轨 Quicksort（#867）提醒数据管线排序成本须报输入分布与最坏用例；③ 无其他直接改动（Canny/LFS 不涉预训练配方）。</td></tr>
+<tr><td><b>vision</b></td><td>① 直接借鉴 SCHetch（#1）：对波形图/版图/原理图等视觉题，用「分层可验证指标」而非只评图片描述；保持原图形态、不降级为纯文本；② 用 Canny 1986（#868）作经典边缘基线：报平滑尺度 σ、算子宽度、双阈值与连接规则，并与学习型检测器同题对照；③ 把「检测到边」与「理解连接关系/连通性」分成两层指标；④ Qwen-Image-2.1（#4）的混合粒度注意力+静态 KV cache 复用可作为多参考图编辑推理加速参考。</td></tr>
+<tr><td><b>harness</b></td><td>① HarnessKG（#3）的「候选记忆改动→验证集自评→有提升才保留」可借用到 harness 自改进，但必须先定 held-out 与反作弊，且报改动前后同题同判分；② PFE（#5）示范「只给目标 + 统一视觉接口 + 无特权访问 + 改常数防记忆」，可作端到端评测模板，并做视觉感知 vs 实践错误的失败归因；③ 报排序/存储基线成本时用 #867/#869 口径：写输入分布/最坏用例、I/O 写放大/清理成本单列，不只报墙钟。</td></tr>
+<tr><td><b>data</b></td><td>① 语料/ID 排序与去重前分组引用 Quicksort（#867）时写明 n、输入分布、pivot 与最坏用例，稳定性与内存模型单列；② 存储/长鑫方向：用 LFS（#869）口径报告写放大，区分「文件系统 segment cleaner」与「SSD FTL GC」两层成本，记 segment 大小/清理策略/有效-无效比例；③ 存储/日志题的数据完整性检查与崩溃恢复分开登记，不以「高可靠」无口径形容词代替。</td></tr>
+<tr><td><b>zhulong</b></td><td>① 成本/耗时表新增「输入规模+分布、最坏用例、I/O 写放大/清理成本、CV 基线时间」列（#867/#868/#869）；② 逐域结果里若用经典 CV/检索/排序作对照，锁定同一超参（σ/阈值/pivot/segment 策略）并报查询日与来源；③ 跨源被引/成本数字不混口径，注明作者自报、未复现。</td></tr>
+<tr><td><b>designflow</b></td><td>① SCHetch（#1）提示视觉工程题应走「看图→结构化产物→可验证判分（netlist/ERC/重叠/符号检索）」端到端形态，断言可分层、只增不减；② Canny（#868）可作视觉题的独立辅助 checker（边缘/连通性证据），但不得替代可验证断言，也不得因被测系统 fail 而降级为纯文本；③ 存储/可靠性题借鉴 LFS（#869）做可独立判分的崩溃恢复/段清理/完整性断言，题面给出可验证参数。</td></tr>
+</table>
+</div>
+
+<h3 class="sec">附录 · 检索式与命中数（可核验）</h3>
+<div class="card small">
+<p>窗口：<code>window_hours=120</code>（<code>weekend_batch</code>，覆盖最近一次公告批次：本轮最新 <code>published</code> 为 2026-12-11T18:59:59Z）；<code>sortBy=submittedDate&sortOrder=descending</code>；限速 ≥3s。共 15 条查询，全部 <code>HTTP 200</code> + <code>application/atom+xml</code>。本轮 <code>n_kept=226</code>、<code>n_dropped=343</code>（含 already-in-SEEN 与 stale&gt;120h），从 kept 中精选 5 篇入日报。</p>
+<table class="lines">
+<tr><th>查询</th><th>命中(kept)</th><th>查询</th><th>命中(kept)</th></tr>
+<tr><td>sweep-cs-5cats</td><td>40</td><td>mm-csmm</td><td>5</td></tr>
+<tr><td>llm-large-language-model</td><td>37</td><td>agent-harness-title</td><td>0</td></tr>
+<tr><td>llm-long-context</td><td>4</td><td>agent-swe-bench</td><td>1</td></tr>
+<tr><td>llm-scaling-law</td><td>7</td><td>agent-tool-use</td><td>4</td></tr>
+<tr><td>slm-small-language-model</td><td>5</td><td>agent-csma-multiagent</td><td>11</td></tr>
+<tr><td>slm-on-device</td><td>14</td><td>nb-retrieval-augmented</td><td>1</td></tr>
+<tr><td>mm-vision-language</td><td>34</td><td>nb-alignment</td><td>32</td></tr>
+<tr><td>mm-multimodal</td><td>31</td><td>—</td><td>—</td></tr>
+</table>
+<p>去重：主键 arXiv ID，已比对 <code>SEEN.md</code> / <code>papers.jsonl</code> / 近 7 天 <code>daily/</code>；B 轨不占 A 轨 5 篇额度、不进 SEEN。生成时间（UTC）：2026-12-14T16:03:47Z（A 轨，r423）；B 轨内容于 r423（00:00 时窗）追加至 <b>869</b>。</p>
+</div>
+
+<footer>
+<p>research 线 · 观察哨（personal-watch）｜ 本页自包含、零外链依赖（arXiv / DOI 链接除外）｜ 推荐 = 待读线索，非结论；数字均为作者自报、本线未复现。</p>
+<p>口径：A 轨「借鉴」看与 BaiZe/ZhuLong 在研工作相关性，「科普」看大众可否一句话接住；B 轨经典被引数 OpenAlex + Crossref 双源、标注查询日，禁止跨源比较。news_ready 2 条 / voice_ready 0 条。B 轨累计 <b>869</b> 篇（r423 +3 Quicksort · Canny 边缘检测 · LFS 日志结构文件系统）。发信累计 <b>341</b>（r423 <b>#342 John Canny</b> / Canny #868，英文 176 词，<code>canny@berkeley.edu</code>，<code>SENT OK 00:10:41</code>；<b>#343 John K. Ousterhout</b> / LFS #869，英文 179 词，<code>ouster@cs.stanford.edu</code> A 级本人主页（页面明文规则补 <code>.edu</code>），<code>SENT OK 00:10:43</code>；今日 2/12）。回信 0 新（IMAP 只读，INBOX 107，SINCE 13-Dec=7 均非回复〔FB 营销 2 / Medium 1 / MIIT 2 / 腾讯云 2〕、SINCE 14-Dec=5、SINCE 15-Dec=0）。累计实质回信 17 封/16 人 ≈4.99% + 婉拒 2 = 19 封/17 人 ≈5.57%（19/341）。作者网 1006 → <b>1010</b>（r423 +4：Hoare / Canny / Rosenblum / Ousterhout）。</p>
+</footer>
+</div>
+</body>
+</html>

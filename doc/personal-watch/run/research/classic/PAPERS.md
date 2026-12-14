@@ -14172,3 +14172,48 @@
 | 与我们工作的关系 | **data（主 · 存储 ECC / NAND Flash 可靠性口径：软判决、迭代次数、错误平层；长鑫存储领域题源）/ designflow（次 · 存储/可靠性题材：以校验矩阵/迭代解码为背景，判分需独立 checker）/ harness（次 · 报告错误率 + 译码迭代/延迟/冗余开销，不只看功能通过）/ zhulong（次 · 多机/长任务可靠性指标与成本口径）**。<b>动作</b>：① 涉及 ECC 的题/报告写清**码率、码长、迭代上限、是否软判决、目标错误率**；② 报告「可靠性」时区分**未纠正错误率/纠后失效率/译码失败**，并把复杂度（迭代数）计入延迟成本；③ 与 #865 RS 同属存储 ECC 谱系，引用时按码族区分、不混口径。 |
 | 首次收录 | **2026-12-14**（r422 · 21:0x） |
 | 核验状态 | Crossref **`200`**（5,614；8(1):21–28，1962-01，1 作者）+ Semantic Scholar **`200`**（696；DOI 同）+ DOI；无 arXiv；**OpenAlex 当日配额耗尽（`daily_budget`，未查）**；**论文 PDF 未取**（IEEE 付费墙 `202/0`，贡献据题名/摘要 + 公认表述）；条目级查重 0（`Low-Density Parity` / `Gallager` / `1057683` 均 0）。 |
+
+## 867. Quicksort（Hoare · 原地划分排序 / 分治排序奠基）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Quicksort |
+| 作者（前 3） | C. A. R. Hoare（Tony Hoare，独著；论文时机构未逐字核，后为 Oxford / Cambridge 教授） |
+| 年份 | **1962** |
+| 会议 / 期刊 | **The Computer Journal** 5(1):10–16（Oxford University Press） |
+| 被引数 | **1291**（OpenAlex `10.1093/comjnl/5.1.10`，查询日 **2026-12-15**；Crossref **766**）— ≥500（⚠️ 两源统计口径不同，禁跨源比较） |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1093/comjnl/5.1.10> |
+| 一句话贡献 | 提出 **quicksort**：选一个 pivot 把待排序列**原地划分**为「≤ pivot」与「≥ pivot」两段，再对两段递归排序；平均时间 **O(n log n)**、期望栈空间 O(log n)，最坏 **O(n²)**（pivot 极偏或有序输入），性能取决于 pivot 选择与划分/内循环实现（论文第二部专门讨论内循环优化）。它是**分治原地排序**的奠基，也是 quickselect、库排序与「平均 vs 最坏」算法分析的标准样例。 |
+| 与我们工作的关系 | **data（主 · 语料/ID 排序、去重前的排序分组、词表与索引预处理；外部排序基线）/ harness（主 · 报算法成本时须写输入分布、pivot 策略、最坏用例与稳定性；区分平均与最坏，不只报均值）/ zhulong（次 · 评测/处理耗时基线与之对照，注明规模与分布）/ pretrain（次 · 数据管线排序/采样成本口径）**。<b>动作</b>：① 任何「排序/匹配」性能数字须写明数据规模 n、输入分布（随机/已排序/重复键）、pivot 规则与最坏用例；② 与 Timsort/基数排序等对照时统一内存模型与稳定性口径；③ 不把平均复杂度当最坏承诺。 |
+| 首次收录 | **2026-12-15**（r423 · 00:0x） |
+| 核验状态 | OpenAlex **`200`**（1,291；5(1):10–16，1962，1 作者）+ Crossref **`200`**（766；1962-01，10–16）+ DOI；无 arXiv；**论文 PDF 未取**（OUP 付费墙，贡献据摘要 + 公认表述）；条目级查重 0（`Quicksort` / `Hoare` / `5.1.10` 均 0）。 |
+
+## 868. A Computational Approach to Edge Detection（Canny · 最优边缘检测 / Canny 算子奠基）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | A computational approach to edge detection |
+| 作者（前 3） | John Canny（独著；UC Berkeley EECS，论文时 MIT） |
+| 年份 | **1986** |
+| 会议 / 期刊 | **IEEE Transactions on Pattern Analysis and Machine Intelligence（TPAMI）** PAMI-8(6):679–698（IEEE） |
+| 被引数 | **35621**（OpenAlex `10.1109/TPAMI.1986.4767851`，查询日 **2026-12-15**；Crossref **24100**）— ≥500（⚠️ 两源统计口径不同，禁跨源比较） |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1109/TPAMI.1986.4767851> |
+| 一句话贡献 | 提出**边缘检测的计算框架与三条准则**：好检测（detection，信噪比）、好定位（localization）、单响应（single response，对单条边只给一次响应），把它们写成算子冲激响应的泛函并数值优化；对阶跃边导出**检测—定位不确定性原理**，最优算子可近似为**高斯平滑图像的梯度极大值**（高斯的导数），再用**多宽度算子 + feature synthesis** 适应不同 SNR，并用阈值/连接得到完整边缘。它是 **Canny 算子**与「先定量定义目标再优化检测器」的方法论源头。 |
+| 与我们工作的关系 | **vision（主 · 波形图/版图/晶圆图/原理图截图的边缘与结构提取基线；测 VLM「看不看得见图」时用经典 CV 作对照）/ designflow（主 · PCB 原理图/版图/规格书截图等视觉题保持原形态，边缘/连通性分析可作独立 checker 的辅助证据，不降级为纯文本）/ harness（次 · 经典基线必须写明平滑尺度、算子宽度、双阈值与连接规则；区分「检测到边」与「理解连接关系」）/ zhulong（次 · 传统 CV 基线的时间/成本口径）**。<b>动作</b>：① 视觉题报告经典边缘基线时报 σ/算子宽度/阈值/连接规则与输入分辨率；② 不把「边缘检测 good」等同于「电路连通性正确」，两者分开判分；③ 在 EDA 图像域与学习型检测器同题对照。 |
+| 首次收录 | **2026-12-15**（r423 · 00:0x） |
+| 核验状态 | OpenAlex **`200`**（35,621；PAMI-8(6):679–698，1986，1 作者）+ Crossref **`200`**（24,100；1986-11）+ DOI；无 arXiv；**论文 PDF 未取**（IEEE 付费墙，贡献据摘要 + 公认表述）；条目级查重 0（`Canny` / `edge detection` / `4767851` 均 0）。 |
+
+## 869. The Design and Implementation of a Log-Structured File System（Rosenblum & Ousterhout · LFS / 日志结构文件系统奠基）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | The design and implementation of a log-structured file system |
+| 作者（前 3） | Mendel Rosenblum · John K. Ousterhout（共 2 位；论文时 UC Berkeley；Rosenblum 现 Stanford，Ousterhout 现 Stanford） |
+| 年份 | **1992** |
+| 会议 / 期刊 | **ACM Transactions on Computer Systems（TOCS）** 10(1):26–52（ACM；OSDI 1991 有早期版本，引用与计数不混口径） |
+| 被引数 | **1584**（OpenAlex `10.1145/146941.146943`，查询日 **2026-12-15**；Crossref **957**）— ≥500（⚠️ 两源统计口径不同，禁跨源比较） |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1145/146941.146943> |
+| 一句话贡献 | 提出**日志结构文件系统（LFS）**：把所有修改**顺序追加**到磁盘上的日志（log 是磁盘上唯一结构，内含索引以便读回），从而加速写与崩溃恢复；为保持大块空闲区把日志切成 **segment**，用基于成本-收益（cost-benefit）的 **segment cleaner** 压缩碎片段中的有效数据。Sprite LFS 原型在小文件写上比 Unix 快**一个数量级**，包含清理开销仍可用约 **70%** 磁盘带宽写入（Unix 典型 5–10%），并给出清理策略仿真。它是**日志结构存储/顺序写/段清理/写放大**这一脉的直接源头。 |
+| 与我们工作的关系 | **data（主 · 存储写路径与写放大口径：顺序日志、段（segment）清理、垃圾回收、崩溃恢复；长鑫存储/SSD FTL 与日志结构存储题源）/ harness（次 · 评测把 I/O 字节/写放大/清理成本与吞吐单列，不仅报端到端时间）/ zhulong（次 · 存储/日志类成本口径与可复现实验设置）/ designflow（次 · 存储系统题的验证断言：段清理、崩溃恢复、数据完整性可独立判分）**。<b>动作</b>：① 报告存储吞吐/写放大须写清 segment 大小、清理策略、有效/无效块比例、空格比例与是否含清理开销；② 区分「设备内 FTL GC」与「文件系统 cleaner」两层写放大，不混计；③ 崩溃恢复实验给检查点间隔与重放范围。 |
+| 首次收录 | **2026-12-15**（r423 · 00:0x） |
+| 核验状态 | OpenAlex **`200`**（1,584；TOCS 10(1):26–52，1992，2 作者）+ Crossref **`200`**（957；1992-02）+ DOI；无 arXiv；**论文 PDF 未取**（ACM 付费墙，贡献据摘要 + 公认表述）；条目级查重 0（`log-structured file` / `Rosenblum` / `Ousterhout` / `146941` / `146943` 均 0）。 |

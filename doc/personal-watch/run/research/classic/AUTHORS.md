@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-15 00:1x · r423 · 00:00 时窗）**：作者 **1010** 人（编号最大 **1010**，本轮 **+4**：#867 Quicksort → C. A. R. Hoare〔Oxford 荣休；个人页仅系办 `enquiries@cs.ox.ac.uk`，无个人明文邮箱 ⇒ 只建档〕/ #868 Canny → John Canny〔UC Berkeley EECS；`canny@berkeley.edu` A 级官方教师页 `mailto:` 明文，已发信 #342〕/ #869 LFS → Mendel Rosenblum〔Stanford；主页以图片 alt 给出 `mendel AT stanford DOT edu`，同论文已发 Ousterhout ⇒ 只建档〕· John K. Ousterhout〔Stanford；本人主页明文 `ouster@cs.stanford` + 规则 `Add ".edu"` ⇒ `ouster@cs.stanford.edu` A 级，已发信 #343〕；X 均未核到本人外链、不猜）· X 已核验 **240**（+0）· 已发信 **341**（本轮 **+2**：**#342 John Canny**〔Canny #868，英文 176 词，`canny@berkeley.edu` A 级，`SENT OK 00:10:41`〕/ **#343 John K. Ousterhout**〔LFS #869，英文 179 词，`ouster@cs.stanford.edu` A 级，`SENT OK 00:10:43`〕；今日 **2/12**）· 实质回信 **17 封 / 16 位作者**（发出口径 17/341 ≈**4.99%**；IMAP 只读 INBOX **107**，`SINCE 13-Dec-2026`=**7** 均非回复〔FB 营销 2 / Medium 1 / MIIT 2 / 腾讯云 2〕、`SINCE 14-Dec-2026`=**5**、`SINCE 15-Dec-2026`=**0** ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **25** · 无应答(>14d) 32 · 未到期 **264**（#342–#343 +2）⇒ 17+2+1+25+32+264=**341** ✔；回复合计（实质+婉拒）**19 封 / 17 人 ≈5.57%**（19/341）
 > **当前计数（2026-12-14 21:0x · r422 · 21:00 时窗）**：作者 **1006** 人（编号最大 **1006**，本轮 **+7**：#864 Chord → Ion Stoica · Robert Morris · M. Frans Kaashoek · Hari Balakrishnan（4；David Karger #903 已存不重复；Robert Morris `rtm@csail.mit.edu` A 级已发信 #341〔Chord #864，英文 189 词，`SENT OK 21:02:36`〕；Kaashoek `kaashoek@mit.edu` A 级但同论文 ≤1 只建档）/ #865 RS 码 → Irving S. Reed〔已故 2012〕· Gustave Solomon〔已故 1996〕（只留史）/ #866 LDPC → Robert G. Gallager（MIT 荣休；主页 `https://www.rle.mit.edu/rgallager/` 页内明文 `gallager@mit.edu` A 级；本轮未发，守「发得对」不硬凑））· X 已核验 **240**（+0；另 Hari 主页外链 `@HariBalakrish20` 已记、未登录二次核）· 已发信 **339**（本轮 **+1**：**#341 Robert T. Morris**〔Chord #864，英文 189 词，`rtm@csail.mit.edu` A 级主页明文，`SENT OK 21:02:36`〕；今日 **2/12**）· 实质回信 **17 封 / 16 位作者**（发出口径 17/339 ≈**5.01%**；IMAP 只读 INBOX **108**，`SINCE 13-Dec-2026`=**7** 均非回复〔FB 营销 2 / Medium 1 / MIIT 2 / 腾讯云 2〕、`SINCE 14-Dec-2026`=**5** 同皆非回复 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **25** · 无应答(>14d) 32 · 未到期 **262**（#341 +1）⇒ 17+2+1+25+32+262=**339** ✔；回复合计（实质+婉拒）**19 封 / 17 人 ≈5.60%**（19/339）
 > **当前计数（2026-12-14 12:0x · r419 · 12:00 时窗）**：作者 **991** 人（编号最大 **991**，本轮 **+10**：#855 Shannon → Claude E. Shannon〔已故 2001，只留史、不可互动〕；#856 Anatomy/PageRank → Sergey Brin · Lawrence Page〔无 A 级明文现行邮箱 ⇒ 只建档〕；#857 Dremel → Sergey Melnik · Andrey Gubarev · Jing Jing Long · Geoffrey Romer · Shiva Shivakumar · Matt Tolton · Theo Vassilakis〔均无 A 级明文现行邮箱 ⇒ 只建档〕；X 均未核到本人外链、不猜）· X 已核验 **240**（+0）· 已发信 **338**（本轮 **+0**：新经典作者均无 A 级明文现行邮箱 ⇒ 守「发得对」不猜地址；今日 **1/12**，仅 r417 Blei）· 实质回信 **17 封 / 16 位作者**（发出口径 17/338 ≈**5.03%**；IMAP 只读 INBOX **103**，`SINCE 13-Dec-2026`=**2** 均 Facebook 营销、`SINCE 14-Dec-2026`=**0** ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **25** · 无应答(>14d) 32 · 未到期 **261** ⇒ 17+2+1+25+32+261=**338** ✔；回复合计（实质+婉拒）**19 封 / 17 人 ≈5.62%**（19/338）
 > **当前计数（2026-12-14 00:0x · r415 · 00:00 时窗）**：作者 **954** 人（编号最大 **954**，本轮 **+9**：Levente Kocsis · Csaba Szepesvári〔Bandit Based Monte-Carlo Planning #843 两作者；据 OpenAlex 均 HUN-REN / Hungarian Academy of Sciences，论文时机构未逐字核；无 A 级明文邮箱 ⇒ 只建档〕/ Daniel Russo〔#844 一作；Columbia〕· Benjamin Van Roy〔Stanford〕· Abbas Kazerouni〔Bentley+Stanford〕· Ian Osband〔Google DeepMind〕· Zheng Wen〔Adobe〕〔#844 五作者；均无 A 级明文邮箱 ⇒ 只建档〕/ Graham Cormode〔#845 一作；Rutgers/DIMACS/AT&T→Warwick 主页 `200` 但邮箱 JS 混淆无明文 ⇒ 只建档〕· S. Muthukrishnan〔#845 二作；Rutgers/AT&T ⇒ 只建档〕；X 均未核到本人外链、不猜）· X 已核验 **240**（+0）· 已发信 **337**（本轮 **+0**：新经典作者均无 A 级明文现行邮箱 ⇒ 守「发得对」不猜地址；今日 **0/12**）· 实质回信 **17 封 / 16 位作者**（发出口径 17/337 ≈**5.04%**；IMAP 只读 INBOX **103**，`SINCE 13-Dec-2026` = **2** 均 Facebook 营销、`SINCE 14-Dec-2026` = **0** ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **25** · 无应答(>14d) 32 · 未到期 **260** ⇒ 17+2+1+25+32+260=**337** ✔；回复合计（实质+婉拒）**19 封 / 17 人 ≈5.64%**（19/337）
@@ -13658,3 +13659,55 @@
 | X 账号 | `@HariBalakrish20`（来源：本人主页外链 <https://x.com/HariBalakrish20>；本轮未登录取证，不写「已核」） |
 | 状态 | **待跟踪（只建档；同论文已发 Morris，守「同论文 ≤1」）** |
 | 备注 | 价值点：**分布式系统 / 网络 / 一致性与路由** → serves **data / harness / zhulong**。 |
+
+### 1007. C. A. R. Hoare（待跟踪 · 只建档 · Quicksort 独著）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | C. A. R. Hoare（Tony Hoare；`语言=英文(判据=英语姓名族属 + 英国机构)`） |
+| 机构 | **University of Oxford**（Emeritus Professor of Computing；另与 Cambridge / Microsoft Research 有历史关联，履历未逐字核；Quicksort #867 独著） |
+| 代表论文 | Quicksort（**#867**，The Computer Journal 5(1):10–16，1962，独著） |
+| 邮箱 | 未找到 A 级明文现行个人邮箱（Oxford 个人页 `https://www.cs.ox.ac.uk/people/tony.hoare/` `HTTP 200` / 41,534 B，仅见系办 `enquiries@cs.ox.ac.uk`，无本人明文地址；不猜） |
+| 主页 | <https://www.cs.ox.ac.uk/people/tony.hoare/>（`HTTP 200`，2026-12-15） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档；无 A 级明文个人邮箱）** |
+| 备注 | 价值点：**分治排序 / 原地划分 / 最坏情况与正确性分析** → serves **data（排序/去重预处理、索引） / harness（成本口径报最坏） / zhulong（耗时基线）**。 |
+
+### 1008. John Canny（已发信 2026-12-15 · Canny 算子独著）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | John Canny（`语言=英文(判据=英语姓名族属 + 美国 UC Berkeley 机构)`） |
+| 机构 | **UC Berkeley EECS**（Professor；论文时 MIT；Canny #868 独著） |
+| 代表论文 | A Computational Approach to Edge Detection（**#868**，IEEE TPAMI 8(6):679–698，1986，独著） |
+| 邮箱 | **`canny@berkeley.edu`**（A 级：UC Berkeley EECS 官方教师页 `https://www2.eecs.berkeley.edu/Faculty/Homepages/canny.html` 页内 `<a href="mailto:canny@berkeley.edu">` 明文，`HTTP 200` / 215,153 B，2026-12-15） |
+| 主页 | <https://www2.eecs.berkeley.edu/Faculty/Homepages/canny.html>（`HTTP 200`，2026-12-15） |
+| X 账号 | 未找到 X（页面仅有机构账号 `@Berkeley_EECS` 外链，不猜个人 handle） |
+| 状态 | **已发信（2026-12-15 r423 · #342 · Canny #868，英文 176 词，`SENT OK 00:10:41`；待回）** |
+| 备注 | 价值点：**边缘检测三准则 / 检测—定位不确定性原理 / 多尺度特征合成 / 双阈值连接** → serves **vision（主 · 波形/版图/晶圆图经典基线） / designflow（视觉题保持原形态、边缘作独立 checker 辅助） / harness（基线阈值与尺度口径） / zhulong（CV 基线成本）**；草稿 `mail/drafts/tpami1986-canny-edge-detection.md`，正文 `mail/bodies/2026-12-15-r423-canny.txt`。 |
+
+### 1009. Mendel Rosenblum（待跟踪 · 只建档 · LFS 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mendel Rosenblum（`语言=英文(判据=英语姓名族属 + 美国 Stanford 机构)`） |
+| 机构 | **Stanford University**（Cheriton Family Professor, CS/EE；论文时 UC Berkeley；LFS #869 一作） |
+| 代表论文 | The Design and Implementation of a Log-Structured File System（**#869**，ACM TOCS 10(1):26–52，1992，一作） |
+| 邮箱 | 主页以图片 alt 给出 `mendel AT stanford DOT edu`（非 `mailto:` 明文；**同论文已发 Ousterhout ⇒ 按「同论文 ≤1」只建档不发**） |
+| 主页 | <https://cs.stanford.edu/~mendel/>（`HTTP 200` / 1,992 B，2026-12-15） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档；同论文 ≤1）** |
+| 备注 | 价值点：**日志结构文件系统 / 段清理 / 崩溃恢复 / 存储系统** → serves **data（存储写路径/写放大） / harness / zhulong**。 |
+
+### 1010. John K. Ousterhout（已发信 2026-12-15 · LFS 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | John K. Ousterhout（`语言=英文(判据=英语姓名族属 + 美国 Stanford 机构)`） |
+| 机构 | **Stanford University**（Professor, Computer Science；论文时 UC Berkeley；LFS #869 二作） |
+| 代表论文 | The Design and Implementation of a Log-Structured File System（**#869**，ACM TOCS 10(1):26–52，1992，二作） |
+| 邮箱 | **`ouster@cs.stanford.edu`**（A 级：本人主页 `https://web.stanford.edu/~ouster/cgi-bin/home.php` 页内显示 `ouster@cs.stanford` 并明文说明 `Add ".edu" to all e-mail addresses above.`，按页面规则还原；`HTTP 200` / 13,138 B，2026-12-15） |
+| 主页 | <https://web.stanford.edu/~ouster/cgi-bin/home.php>（`HTTP 200`，2026-12-15） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **已发信（2026-12-15 r423 · #343 · LFS #869，英文 179 词，`SENT OK 00:10:43`；待回）** |
+| 备注 | 价值点：**日志结构文件系统 / segment cleaner（成本-收益） / 顺序写 / 崩溃恢复** → serves **data（主 · 存储写放大与 FTL GC 分层） / harness（I/O 成本单列） / zhulong / designflow（存储题可验证断言）**；草稿 `mail/drafts/tocs1992-lfs-ousterhout.md`，正文 `mail/bodies/2026-12-15-r423-ousterhout.txt`。 |
