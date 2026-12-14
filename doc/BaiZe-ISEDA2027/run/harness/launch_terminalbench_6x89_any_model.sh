@@ -35,9 +35,16 @@ MODEL="${2:-}"
 PORT_BASE="${3:-9150}"
 RUN_TAG="${4:-}"
 
-if [ "$CMD" != "status" ] && [ "$CMD" != "stop" ] && [ "$CMD" != "preflight" ] && [ "$CMD" != "canary" ]; then
-  MODEL="$CMD"
-fi
+case "$CMD" in
+  status|stop|preflight|canary)
+    ;;  # 子命令：$2=MODEL $3=PORT_BASE $4=RUN_TAG（已按位置解析）
+  *)
+    # 无子命令（放全量）：$1=MODEL $2=PORT_BASE $3=RUN_TAG
+    MODEL="$CMD"
+    PORT_BASE="${2:-9150}"
+    RUN_TAG="${3:-}"
+    ;;
+esac
 if [ -z "$MODEL" ]; then
   echo "用法: bash $0 <MODEL> [PORT_BASE] [RUN_TAG]" >&2
   echo "  或  bash $0 {status|stop|preflight|canary} <MODEL> [PORT_BASE] [RUN_TAG]" >&2
