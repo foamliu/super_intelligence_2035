@@ -30,6 +30,11 @@ swebench_verified_full/*.tar.sha256
 manifests/adaptive_concurrency_state.json
 manifests/adaptive_concurrency_events.jsonl
 manifests/adaptive_state_test.json
+# 2026-12-14 per-run_tag 状态/事件 + 429 watcher offset + infra 重跑队列（机器态）
+manifests/adaptive_concurrency_*.json
+manifests/adaptive_concurrency_*_events.jsonl
+manifests/adaptive_429_watcher_offsets_*.json
+manifests/rerun_queue_*.json
 
 # ── SWE-bench Multimodal 下载中间产物（可复现，不入库）──────────────────
 swebench_mm/*.parquet

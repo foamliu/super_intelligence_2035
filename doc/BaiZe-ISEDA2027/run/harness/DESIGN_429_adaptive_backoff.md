@@ -66,10 +66,10 @@
 
 | 组件 | 动作 | 状态 |
 |:--|:--|:--|
-| `adaptive_concurrency.py` | 升级：`--run-tag` per-state 文件 + saturation/probe 状态机 + pause 窗口 | 本轮 |
-| watcher（launch 脚本旁挂） | 轮询 `/tmp/gw_proxy_<run_tag>_arm*.log` 的 429 计数 → `adaptive_concurrency.py record --run-tag` | 下一轮 |
-| `run_verified_full.py` | 进程内 `AdaptiveConcurrency.floor` 2→1、读 per-run_tag 起始值 | 下一轮 |
-| `scan_rerun_queue.py` | 生成 infra 重跑队列 | 下一轮 |
+| `adaptive_concurrency.py` | 升级：`--run-tag` per-state 文件 + saturation/probe 状态机 + pause 窗口 | ✅ 已完成 |
+| watcher（launch 脚本旁挂） | 轮询 `/tmp/gw_proxy_<run_tag>_arm*.log` 的 429 计数 → `adaptive_concurrency.py record --run-tag` | ✅ `adaptive_429_watcher.py` |
+| `run_verified_full.py` | 进程内 `AdaptiveConcurrency.floor` 2→1、读 per-run_tag 起始值 | ✅ floor=1 + `adaptive_starting_n()` |
+| `scan_rerun_queue.py` | 生成 infra 重跑队列 | ✅ 通用化 delete_quota_blocked 逻辑 |
 
 ## 7. 验证对象
 

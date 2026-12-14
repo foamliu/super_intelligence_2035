@@ -80,13 +80,43 @@ def _get_repo_lock(repo: str) -> threading.Lock:
         return lk
 
 
+# 2026-12-14 用户令「429 自适应回退」§D：慢决策（per-run_tag 持久并发）落地入口 ——
+# 不再盲目用 launch 传的 --workers，而是读 adaptive_concurrency.py 的 per-run_tag 状态
+# 文件的 current（已含饱和点/冷却/时段约束）作为本轮起始并发。
+ADAPTIVE_STATE_DIR = HARNESS_DIR / "manifests"
+RUN_TAG = (os.environ.get("HARNESS_RUN_TAG") or os.environ.get("RUN_TAG") or "").strip()
+
+
+def _safe_slug(s: str) -> str:
+    """与 adaptive_concurrency.py 的 _safe_slug 保持一致，确保命中同一个状态文件。"""
+    s = __import__("re").sub(r"[^A-Za-z0-9_.-]+", "_", s.strip())
+    return s.strip("._") or "default"
+
+
+def adaptive_starting_n(fallback: int) -> int:
+    """读 per-run_tag 持久并发状态；不存在则退回 launch 传的 --workers。"""
+    if not RUN_TAG:
+        return fallback
+    p = ADAPTIVE_STATE_DIR / f"adaptive_concurrency_{_safe_slug(RUN_TAG)}.json"
+    if not p.exists():
+        return fallback
+    try:
+        st = json.loads(p.read_text(encoding="utf-8"))
+        cur = int(st.get("current", fallback))
+    except Exception:
+        return fallback
+    cur = max(1, cur)
+    log(f"adaptive concurrency: run_tag={RUN_TAG} 起始并发={cur} (launch --workers={fallback})")
+    return cur
+
+
 class AdaptiveConcurrency:
     """429-aware slot limiter: start at cap, halve on 429 (floor), ramp +1 per clean window.
 
-    Ladder per user directive (2026-11-24): 8 -> 4 -> 2 on 429; recover +1 after a
+    Ladder per user directive (2026-11-24): 8 -> 4 -> 2 -> 1 on 429; recover +1 after a
     clean window (default 15 min) up to cap.
     """
-    def __init__(self, cap: int, floor: int = 2, ramp_clean_s: float = 900.0):
+    def __init__(self, cap: int, floor: int = 1, ramp_clean_s: float = 900.0):
         self.cap = max(floor, cap)
         self.floor = floor
         self.limit = self.cap
@@ -653,9 +683,10 @@ def main():
     max_n = args.max or (10 if args.phase == "gate" else None)
     ids = load_ids(max_n, args.offset, ids_file)
     insts = load_instances()
+    workers = adaptive_starting_n(args.workers)
 
     if args.phase in ("predict", "gate", "all"):
-        phase_predict(args.harness, ids, insts, workers=args.workers)
+        phase_predict(args.harness, ids, insts, workers=workers)
     if args.phase in ("eval", "gate", "all"):
         phase_eval(args.harness, ids)
     if args.phase in ("report", "gate"):
