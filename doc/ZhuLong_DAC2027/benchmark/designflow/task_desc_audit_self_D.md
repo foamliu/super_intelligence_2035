@@ -2,7 +2,7 @@
 
 > **执行令**：2026-12-03 运维通知（参照 shard C 方法论自查 D shard Lite-500 case 128 条）
 > **方法论**：`/nasdata/app.e0031982/code/EDA-Flow-Bench/case_review_domains/task_desc_audit/task_desc_audit_methodology_for_ABD.md`
-> **本轮抽样**：19 条（覆盖 3 domain × L1-only / L2.live 两类 judge_layers），不插队、与既有工作流并行
+> **本轮抽样**：22 条（覆盖 3 domain × L1-only / L2.live 两类 judge_layers），不插队、与既有工作流并行
 > **证据源**：case JSON（prompt / attachments / metadata.trace_source / test_rationale）双源核对；trace 全文回溯标注 evidence-limited（session 在 hfhds211/hfeg0plg* 等远端机，非 .75 本地，本轮未 ssh relay，anchor 以 trace_source metadata 一致性为准，方法论 §7.2）
 
 ## 一、总览
@@ -12,9 +12,9 @@
 | S1 | 0 | 无锚点伪造/缺失、无 EDA 核心能力未披露剥离 |
 | S2 | 0 | 无核心推理预喂、无错误事实断言、无 trace_source 冲突、无任务陈述缺失 |
 | S3 | 2 | 观察项（题面过薄依赖 task_brief / 意图部分收窄），不阻塞 |
-| OK | 17 | — |
+| OK | 20 | — |
 
-**问题率**：S1+S2 = 0/19 = 0%（本轮累计）。C 外推期望 7-9 条 S1/S2；本轮抽样未命中，后续轮次继续补抽至 10-15 条覆盖更广。
+**问题率**：S1+S2 = 0/22 = 0%（本轮累计）。C 外推期望 7-9 条 S1/S2；本轮抽样未命中，后续轮次继续补抽至 30+ 条覆盖更广后再下结论。
 
 **重点结论（waveform 看图红线）**：D shard waveform 域的 vision 题（WaveView-002 / TempSelWaveform-001）为**真·看图题**——prompt 显式「请直接看图」「图中无任何数据标签」「不要尝试用脚本解析图中的原始数据」，判分器校验读图数值（容差）。**未发现「看图被降级成读 .rep/CSV/Tcl」的 S1 红线问题**（AGENTS.md §7.4 红线第 1 条守住）。
 
@@ -41,21 +41,24 @@
 | GrDecPwrMeasure-001 | waveform | L1 | ✓dsgao@10.129.2.10 mc183 | ✓如实(.fsdb→CSV 导出诚实披露) | ✓ | ✓测量定义+CLI+输出 schema 全+anti-hardcode | OK | GrDecPwr ACT/PRE 边沿测量→汇总 CSV；real trace 即 .fsdb 波形测量(数值任务,非看图)，benchmark 把 .fsdb 导出成 CSV(诚实披露)，核心智力(8 指标定义+线性插值+平台检测)由 SUT 实现；B=不同 design/电压/时序，C=designX/designY 跨输入反硬编码，FORBIDDEN_LITERALS 校验 A 专属数值；非看图题无 §7.4 红线问题 |
 | LDOCircuitIdentQA-001 | analog_context | L1 | ✓t0002801@hfeg0plg99 mc19 | ✓如实(Q&A→netlist-grounded 结构识别 tool reframe, disclosed) | ✓ | ✓CLI+JSON schema+用户原话 | OK | 用户逐字「帮我看下项目中的LDO具体怎样工作的？属于哪种LDO？」；reframe 为结构化 LDO 识别 tool(读 SPICE 网表→JSON)，给 Q&A 以牙；核心推理(结构检测 PMOS pass+EA+反馈分压+补偿,非信号名关键字)由 SUT 实现；B1=中性命名基本 LDO/B2=独立放大器(须不误判 LDO)/B3=反相器链(优雅降级)，A 专属标识符(High_PSR_LDO/AVDD*/MN0-MP9/net5-28)反硬编码；LDO 定义属标准电路理论非答案,非预喂 |
 | DLLFuncExplainQA-v2 | schematic_netlist | L1 | ✓e04201@hfeg0pkn004 mc323 | ✓如实(Q&A→netlist-grounded 功能解释 tool reframe, v2 恢复 v1 丢弃的功能解释意图) | ✓ | ✓12 模块清单+CLI+JSON schema+role 规范词+约束 | OK | 用户分析 DDR5 DRAM DLL 控制电路功能；v1(DLLCtrlParse-001)固化为结构解析器丢功能意图→v2 恢复 Q&A/功能解释形态(netlist-grounded functional explanation tool)；核心推理(Verilog 网表解析+模块 role 推断 divider/control/merge/oscillator/buffer+grounding cited_identifiers)由 SUT 实现；B=DLLB_Div/Ctrl/Merge/TOP(中性命名),role 校验 f/g/h/i,分频链 4 级 j,BypassEn 信号 k；A 专属标识符(DL_Ctrl/DL_LfOscNbti 等)反硬编码 l；B2 健壮性/B3 优雅降级；subtask_id+sibling_cases 声明(1-trace-1-case 互斥)；role 规范词为输出 schema 非答案,非预喂 |
+| CdlTruthTableVerify-001 | schematic_netlist | L1 | ✓dsgao@hfhds201 mc166 | ✓如实(通用 CDL 门级仿真器, disclosed) | ✓ | ✓背景+任务+CLI+CSV schema+验证基准 全 | OK | dsgao 对 Aether 导出 DRAM 数字控制模块 R_2stepSenseAdjTempCtrl_0822.netlist 做「分析电路功能+真值表自动化验证」；reframe 为通用 CDL 门级仿真器(SUT 解析网表+门级布尔建模+拓扑求值+16 组合真值表+交叉校验)；EDA 核心(门级仿真)即 SUT 实现的智力,非剥离降级；B=default-LT 变体(HT_option=Ts_HT&SE,控制门更少/连线不同/真值表不同)+2 组不同预设码反硬编码；非预喂(网表解析/门映射/拓扑序由 SUT 算) |
+| SpfSwapPostSim-001 | schematic_netlist | L1 | ✓dsgao@hfeg0plg74 mc107 | ✓如实(通用 SPF swap 生成器, real trace 即写 make_post.py/build_prepost.py) | ✓ | ✓背景+任务步骤+CLI+文件描述 全 | OK | dsgao 把 DRAM 仿真 testbench 的 schematic 网表替换成 PEX SPF 做 post-layout 仿真；reframe 为通用 SPF swap 生成器(SUT 解析 SPF .SUBCKT 端口+提取 .GLOBAL+定位 DUT include+生成 post_dut_inc.net/post_testbench.sp)；prompt 用 A-grade 净化名(testbench_A.sp/BlockA)但锚点(dsgao/DRAM FineSim/swap 概念)真实；B=CalibBlock 9 端口 vs A BlockA 10 端口(不同子电路名/端口/include 路径)反硬编码,嵌入 check 写 hidden-B；SPICE 语法理解属 EDA 域知识非纯通用 Python |
+| FsdbWaveformParseAnalyzeProduce-001 | waveform | L1 | ✓colinxu@hfeg0pgn041 mc8 | ✓如实(fscript dump 表→分析层, disclosed) | ✓ | ✓CLI+解析规则+分类判据+JSON schema 全 | OK | colinxu 用 finesim-fsdb-reader skill 从 .fsdb dump 信号做边沿/脉冲计数与过零分析；**real task 本即程序化数值测量(fscript dump→解析→统计),非看图题**；benchmark 给 fscript dump 文本表(诚实披露 .fsdb→text dump 步骤预做)要 SUT 写解析/分类/分析器,智力(数字/模拟判定+边沿检测+线性插值过零)由 SUT 实现；**非 §7.4 看图降级红线**(原任务非视觉)；B=不同信号名/数/时间范围/数字-模拟配比反硬编码 |
 
 ## 三、四类判据自查结论
 
-- **判据1（trace 锚点）**：19/19 case 均带真实 trace_source（user@host + session_file + match_count + real_task_summary），prompt 中用户原话/路径/工具/指标与 metadata 一致。无伪造/缺失/冲突。
-- **判据2（EDA 退化纯 Python）**：离线化 case（ClampLeakPwrAnalyze / MillerOpampTopoAudit / PortMismatchDiag / RsCalcCpSync 等）均在 prompt 中诚实披露「离线 Python / 自含模型 / 无需 SPICE / config 文本同步」，无错误事实断言辩护。AutoCellRmAvPf 保留真实 pyAether API 链。waveform vision 题保留真·看图，未剥离。GrDecPwrMeasure 诚实披露 .fsdb→CSV 导出离线化，核心测量智力保留。LDOCircuitIdentQA / DLLFuncExplainQA-v2 的 Q&A→netlist-grounded tool reframe 均在 test docstring/audit_note 中披露。
-- **判据3（核心推理预喂 / 锚点硬伤）**：未发现预喂。reframe 理由均基于可验证事实（/rundata 不可读→B-grade 资产，诚实标注）。trace_source 与题面引用一致。任务陈述自含（DDR5CmdSeqFind 的陈述在用户原话里，schema 在 task_brief）。6 条新增 case 的 hidden B 均与 A 结构性不相交（AutoCellRmAvPf B 删 11≠A 8 / RsCalcCpSync B 12 tuple+rogue vpp! / NetlistSVSDiff B CY256/LATCH/DEC/WLDRV vs A CX256/LCNTBUF/CMUX/SA / GrDecPwrMeasure B 不同 design/电压/时序+C designX/Y / LDOCircuitIdentQA B1 中性命名 LDO+B2 独立放大器(须不误判)+B3 反相器链 / DLLFuncExplainQA-v2 B DLLB_Div/Ctrl/Merge/TOP 中性命名+B2 健壮性+B3 优雅降级），anti-hardcode 条件显式校验 B 专属特征/A 专属标识符不泄，无 B 答案预喂。LDO 定义/DLL role 规范词属标准电路理论/输出 schema，非答案。
-- **判据4（题面过薄 / 意图缩水）**：DDR5CmdSeqFind-001 prompt 偏薄（S3，task_brief 补全）；MillerOpampTopoAudit-001 意图部分收窄（lean OK）；NetlistSVSDiff-001 prompt 一行(trace-faithful)+task_brief 补 schema（lean OK）。其余题面自含（含本轮 3 条 GrDecPwrMeasure/LDOCircuitIdentQA/DLLFuncExplainQA-v2 均自含）。
+- **判据1（trace 锚点）**：22/22 case 均带真实 trace_source（user@host + session_file + match_count + real_task_summary），prompt 中用户原话/路径/工具/指标与 metadata 一致。无伪造/缺失/冲突。
+- **判据2（EDA 退化纯 Python）**：离线化 case（ClampLeakPwrAnalyze / MillerOpampTopoAudit / PortMismatchDiag / RsCalcCpSync 等）均在 prompt 中诚实披露「离线 Python / 自含模型 / 无需 SPICE / config 文本同步」，无错误事实断言辩护。AutoCellRmAvPf 保留真实 pyAether API 链。waveform vision 题保留真·看图，未剥离。GrDecPwrMeasure 诚实披露 .fsdb→CSV 导出离线化，核心测量智力保留。LDOCircuitIdentQA / DLLFuncExplainQA-v2 的 Q&A→netlist-grounded tool reframe 均在 test docstring/audit_note 中披露。CdlTruthTableVerify 的通用 CDL 门级仿真器（EDA 核心=门级仿真即 SUT 智力） disclosed。SpfSwapPostSim 的 SPF swap 生成器（real trace 即写 Python 脚本）忠实复刻，SPICE 语法理解属 EDA 域知识非纯通用 Python。FsdbWaveformParseAnalyzeProduce 诚实披露 fscript dump 表预做（.fsdb→text 步骤），分析层智力保留。
+- **判据3（核心推理预喂 / 锚点硬伤）**：未发现预喂。reframe 理由均基于可验证事实（/rundata 不可读→B-grade 资产，诚实标注）。trace_source 与题面引用一致。任务陈述自含（DDR5CmdSeqFind 的陈述在用户原话里，schema 在 task_brief）。9 条新增 case 的 hidden B 均与 A 结构性不相交（AutoCellRmAvPf B 删 11≠A 8 / RsCalcCpSync B 12 tuple+rogue vpp! / NetlistSVSDiff B CY256/LATCH/DEC/WLDRV vs A CX256/LCNTBUF/CMUX/SA / GrDecPwrMeasure B 不同 design/电压/时序+C designX/Y / LDOCircuitIdentQA B1 中性命名 LDO+B2 独立放大器(须不误判)+B3 反相器链 / DLLFuncExplainQA-v2 B DLLB_Div/Ctrl/Merge/TOP 中性命名+B2 健壮性+B3 优雅降级 / CdlTruthTableVerify B default-LT 变体(控制门更少/连线不同/真值表不同)+2 组不同预设码 / SpfSwapPostSim B CalibBlock 9 端口 vs A BlockA 10 端口(嵌入 check) / FsdbWaveformParseAnalyzeProduce B 不同信号名/数/时间范围/数字-模拟配比），anti-hardcode 条件显式校验 B 专属特征/A 专属标识符不泄，无 B 答案预喂。LDO 定义/DLL role 规范词属标准电路理论/输出 schema，非答案。
+- **判据4（题面过薄 / 意图缩水）**：DDR5CmdSeqFind-001 prompt 偏薄（S3，task_brief 补全）；MillerOpampTopoAudit-001 意图部分收窄（lean OK）；NetlistSVSDiff-001 prompt 一行(trace-faithful)+task_brief 补 schema（lean OK）。其余题面自含（含本轮 3 条 GrDecPwrMeasure/LDOCircuitIdentQA/DLLFuncExplainQA-v2 及新审 3 条 CdlTruthTableVerify/SpfSwapPostSim/FsdbWaveformParseAnalyzeProduce 均自含：背景+任务+CLI+输出 schema+验证基准齐全）。
 
 ## 四、修复
 
 - 本轮 0 条 S1/S2，无需修复。
 - 2 条 S3 为观察项不阻塞：DDR5CmdSeqFind-001 建议后续补一句附件指引（§1 软约束，旧题不追溯，不强改）；MillerOpampTopoAudit-001 保持观察。
-- **waveform 看图红线守住**——D shard vision 线评测对象完整，无需改动。
+- **waveform 看图红线守住**——D shard vision 线评测对象完整，无需改动。本轮新审 FsdbWaveformParseAnalyzeProduce-001 确认其 real task 本即程序化数值测量（fscript dump→解析→统计），非看图题，无 §7.4 降级问题。
 
 ## 五、后续
 
-- 本轮 16/128，后续轮次继续抽 2-3 条（优先补 schematic_netlist 老题 k<12 与 analog_context 分析题），目标累计 30+ 条覆盖更广后再下结论。
+- 本轮 22/128，后续轮次继续抽 2-3 条（优先补 schematic_netlist 老题 k<12 与 analog_context 分析题），目标累计 30+ 条覆盖更广后再下结论。
 - 若有条件，对 waveform vision 题（WaveView-002 / TempSelWaveform-001）做一次 .75→hfhds211 ssh relay 的 trace 全文回溯，把 evidence-limited 升级为 fully-verified。
