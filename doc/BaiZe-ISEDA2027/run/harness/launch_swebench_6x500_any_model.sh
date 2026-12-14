@@ -152,13 +152,15 @@ print(len(r), sum(1 for x in r if x.get('model_patch_len',0)>0), sum(1 for x in 
       "$id" "$h" "$pol" "$think" "$done_n" "$patch_n" "$infra_n" "$running"
   done
   QIMING_DIR="$VF_DIR/predictions_ablate_arm5_${RUN_TAG}"
-  q_done=$(ls "$QIMING_DIR"/*.json 2>/dev/null | wc -l || echo 0)
+  # 去重计数：只数逐 instance 文件（qiming__repo__inst.json），🚫 不数 merged 汇总 predictions_*.json
+  # （2026-12-14 用户令：修复「多文件重复计数」——merged 文件 + 重复 instance 都不得计入完成数）
+  q_done=$(ls "$QIMING_DIR"/*__*__*.json 2>/dev/null | wc -l || echo 0)
   printf '  [5] %-14s %-22s  %3s/500 done | %s\n' "qiming" "" "$q_done" "idle"
   echo ""
   echo "Per-arm gw_proxy status:"
   for i in $(seq 0 5); do
     p=$((PORT_BASE + i))
-    echo "  arm$i gw_proxy:$p $(ss -tlnp 2>/dev/null | grep -q \":${p} \" && echo UP || echo DOWN)"
+    echo "  arm$i gw_proxy:$p $(ss -tln 2>/dev/null | grep -q ":${p} " && echo UP || echo DOWN)"
   done
   exit 0
 fi
@@ -219,7 +221,7 @@ echo ""
 echo "=== Proxy status ==="
 for i in $(seq 0 5); do
   port=$((PORT_BASE + i))
-  echo "  arm$i port=$port $(ss -tlnp 2>/dev/null | grep -q \":${port} \" && echo UP || echo DOWN)"
+  echo "  arm$i port=$port $(ss -tln 2>/dev/null | grep -q ":${port} " && echo UP || echo DOWN)"
 done
 
 cd "$HERE"

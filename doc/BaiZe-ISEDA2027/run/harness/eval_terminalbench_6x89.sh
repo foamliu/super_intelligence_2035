@@ -37,22 +37,39 @@ matrix = {}; errstat = {}; cover = {}
 for i, h in enumerate(arm_disp):
     errstat[h] = {}
     jd = f"{jobs_root}/jobs_arm{i}_{run_tag}"
-    cover[h] = len(glob.glob(f"{jd}/*/result.json"))
-    for rf in glob.glob(f"{jd}/*/result.json"):
-        r = json.load(open(rf))
-        for ev in r.get("stats", {}).get("evals", {}).values():
-            rs = ev.get("reward_stats", {}).get("reward", {})
-            allt = set()
-            for rew, ts in rs.items():
-                for t in ts:
-                    b = t.split("__")[0]; allt.add(b)
-                    if rew == "1.0":
-                        matrix.setdefault(b, {})[h] = 1
-            for et, ts in ev.get("exception_stats", {}).items():
+    # 去重计数（2026-12-14 用户令）：只认「全量轮（最新 job 目录）」，跨轮/多 json 不重复叠加。
+    # 每臂 job 目录下有 3 个子目录（canary 11-40 / canary 12-07 / 全量 13-44），取最新一个 = 全量轮。
+    rounds = sorted(d for d in glob.glob(f"{jd}/*") if os.path.isdir(d))
+    full_round = rounds[-1] if rounds else None
+    cover[h] = 0
+    if full_round:
+        # 全量轮内的 task 目录（`*__*`）按 task_name 去重 = 完成数
+        task_dirs = [d for d in os.listdir(full_round)
+                     if "__" in d and os.path.isdir(os.path.join(full_round, d))]
+        cover[h] = len(task_dirs)
+        for td in task_dirs:
+            rf = os.path.join(full_round, td, "result.json")
+            if not os.path.exists(rf):
+                continue
+            r = json.load(open(rf))
+            b = r.get("task_name") or td.split("__")[0]
+            exc = r.get("exception_info")
+            vr = r.get("verifier_result")
+            if exc is not None:
+                # infra：异常不计入能力 Pass@1，单列（铁律 2）
+                et = exc.get("exception_type") if isinstance(exc, dict) else (
+                    exc if isinstance(exc, str) else "AgentError")
                 errstat[h][et] = errstat[h].get(et, 0) + 1
-                for t in ts: allt.add(t.split("__")[0])
-            for t in allt:
-                matrix.setdefault(t, {}).setdefault(h, 0)
+                matrix.setdefault(b, {}).setdefault(h, 0)
+                continue
+            if vr is None:
+                matrix.setdefault(b, {}).setdefault(h, 0)
+                continue
+            rew = vr.get("rewards", {}).get("reward")
+            if rew == 1.0:
+                matrix.setdefault(b, {})[h] = 1
+            else:
+                matrix.setdefault(b, {}).setdefault(h, 0)
 tasks = sorted(matrix.keys())
 N_EVAL = len(tasks)
 MISSING = sorted(set(official) - set(tasks))

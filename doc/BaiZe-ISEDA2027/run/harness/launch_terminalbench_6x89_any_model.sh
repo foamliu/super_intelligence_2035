@@ -117,19 +117,21 @@ fi
 # ── status ──
 if [ "$CMD" = "status" ]; then
   echo "=== TerminalBench 2.1 · ${MODEL} 6×89 status (${RUN_TAG}) ==="
+  # 去重计数：只认全量轮（最新 job 目录）的 task 目录，按 task_name 去重，🚫 不数 json 文件
+  # （2026-12-14 用户令：修复「141 虚高」——find -name result.json 会把 3 轮 + 多 json 重复叠加）
+  python3 "$HERE/count_tb_progress.py" --run-tag "$RUN_TAG" --jobs-root "$JOBS_ROOT"
   for cfg in "${CONFIGS[@]}"; do
     IFS=':' read -r id imp cls pol think <<< "$cfg"
     jd="$JOBS_ROOT/jobs_arm${id}_${RUN_TAG}"
-    done_n=$(find "$jd" -name result.json 2>/dev/null | wc -l)
     run_n=$(pgrep -fc "harbor.*jobs_arm${id}_${RUN_TAG}" 2>/dev/null || echo 0)
-    printf '  [%s] %-16s pol=%-6s think=%-6s  %3s/89 result.json | harbor_procs=%s\n' \
-      "$id" "$cls" "$pol" "$think" "$done_n" "$run_n"
+    printf '  [%s] %-16s pol=%-6s think=%-6s  harbor_procs=%s\n' \
+      "$id" "$cls" "$pol" "$think" "$run_n"
   done
   echo ""
   echo "Per-arm gw_proxy:"
   for i in $(seq 0 5); do
     p=$((PORT_BASE + i))
-    echo "  arm$i gw_proxy:$p $(ss -tlnp 2>/dev/null | grep -q \":${p} \" && echo UP || echo DOWN)"
+    echo "  arm$i gw_proxy:$p $(ss -tln 2>/dev/null | grep -q ":${p} " && echo UP || echo DOWN)"
   done
   exit 0
 fi
