@@ -45,9 +45,9 @@
 <div class="wrap">
 <header class="hero">
   <h1>论文观察日报 · 2026-12-14</h1>
-  <div class="sub">research 线 · 双轨（A 最新论文 50% / B 经典论文 50%）· <b>r415（00:00）+ r416（03:00）+ r417（06:00）+ r418（09:00 时窗）</b> · A 轨新日一次收满 5/5，B 轨本日累计 +12</div>
-  <div class="meta">今日进度：A 轨 <b>5 / 5</b> ｜ B 轨 +12 → 854（r415 +3 / r416 +3 / r417 +3 / r418 +3：Kalman 滤波 · LDA · Bigtable · Q-learning · Byzantine Generals · PyTorch）｜ 发信 +1 → 338（#340 David Blei，LDA，A 级主页明文）｜ 回信 0 新（IMAP 只读复核，INBOX 103）</div>
-  <div class="meta">数据源：arXiv API（<code>export.arxiv.org</code>）+ OpenAlex / Crossref · 生成时间：2026-12-14 09:0x CST ｜ 共 5 篇 A 轨推荐 + 12 篇 B 轨经典（r415–r418 各 +3）</div>
+  <div class="sub">research 线 · 双轨（A 最新论文 50% / B 经典论文 50%）· <b>r415（00:00）+ r416（03:00）+ r417（06:00）+ r418（09:00）+ r419（12:00 时窗）</b> · A 轨新日一次收满 5/5，B 轨本日累计 +15</div>
+  <div class="meta">今日进度：A 轨 <b>5 / 5</b> ｜ B 轨 +15 → 857（r415 +3 / r416 +3 / r417 +3 / r418 +3 / r419 +3：Kalman 滤波 · LDA · Bigtable · Q-learning · Byzantine Generals · PyTorch · Shannon 信息论 · PageRank · Dremel）｜ 发信 +1 → 338（#340 David Blei，LDA，A 级主页明文）｜ 回信 0 新（IMAP 只读复核，INBOX 103）</div>
+  <div class="meta">数据源：arXiv API（<code>export.arxiv.org</code>）+ OpenAlex / Crossref · 生成时间：2026-12-14 12:0x CST ｜ 共 5 篇 A 轨推荐 + 15 篇 B 轨经典（r415–r419 各 +3）</div>
 </header>
 <div class="note">⚠️ <b>推荐 = 待读线索，非结论</b>。所有论文数字均为<b>作者自报</b>，本线<b>未复现</b>；A 轨每条 abs 均实测 <code>HTTP 200</code> + <code>Content-Type: application/atom+xml</code> + 有真实 <code>published</code>（铁律「200 ≠ 有料」）；PDF 仅给链接、未逐篇落盘。B 轨被引数 OpenAlex + Crossref 双源核验并标注查询日。</div>
 
@@ -140,7 +140,7 @@
 <ul><li><b>本期无</b>：本轮未采集到可核验的顶级研究者 X 原文（须原文 + 链接，未核前不标）。</li></ul>
 </details>
 
-<h3 class="sec">B 轨 · 经典论文（r415 +3 / r416 +3 / r417 +3 / r418 +3 → 854）</h3>
+<h3 class="sec">B 轨 · 经典论文（r415 +3 / r416 +3 / r417 +3 / r418 +3 / r419 +3 → 857）</h3>
 
 <div class="card">
   <h2><span class="tag b">B</span> 843. Bandit Based Monte-Carlo Planning（Kocsis &amp; Szepesvári · UCT / MCTS 奠基）</h2>
@@ -286,6 +286,42 @@
   </table>
 </div>
 
+<div class="card">
+  <h2><span class="tag b">B</span> 855. A Mathematical Theory of Communication（Shannon · 信息论奠基）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>创立<b>信息论</b>：以<b>熵</b> <code>H(X) = −Σ p(x) log₂ p(x)</code>（比特）度量信源不确定度，给出<b>无失真信源编码定理（压缩极限 = 熵）</b>、<b>有噪信道编码定理（可靠传输上限 = 信道容量 C）</b>与率失真理论，把通信/压缩/纠错统一为可计算的基本极限。它是<b>交叉熵/负对数似然损失</b>、<b>压缩即预测</b>、<b>bits-per-byte 评测</b>与<b>基于熵的数据筛选</b>的共同理论源头。</td></tr>
+    <tr><th>作者/机构</th><td>Claude E. Shannon（独著；论文时 Bell Telephone Laboratories，据 OpenAlex 著录）</td></tr>
+    <tr><th>年份 / 出处</th><td><b>1948</b> · Bell System Technical Journal 27(3):379–423（Part I）＋ 27(4):623–656（Part II）｜ DOI <a href="https://doi.org/10.1002/j.1538-7305.1948.tb01338.x">10.1002/j.1538-7305.1948.tb01338.x</a></td></tr>
+    <tr><th>被引数</th><td>OpenAlex <b>100575</b>（查询日 2026-12-14；Crossref 57344）— ≥500</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>pretrain（主 · 交叉熵=期望码长、perplexity↔压缩率、数据熵约束 scaling 上限）/ data（主 · 用 token/文档熵与压缩率做质量筛、模板/重复检测）/ harness（次 · bits-per-byte 作跨分词器可比评测口径）/ vision（次 · 率失真视角看视觉 token 压缩）</b>：报语言建模指标须写明是 per-token 交叉熵还是 bits-per-byte，跨分词器比较只认后者；压缩率与下游能力分开看；熵/压缩信号筛选要报阈值与保留率，且只是似然性信号、非质量真值。</td></tr>
+    <tr><th>核验状态</th><td>OpenAlex <b>200</b>（100,575；1 作者，source = BSTJ）+ Crossref <b>200</b>（57,344；27(3):379–423，1948-07）+ DOI；无 arXiv；<b>PDF 未取</b>（Wiley 付费墙，贡献据题名/摘要 + 公认表述）；条目级查重 0（<code>Mathematical Theory of Communication</code> / <code>Shannon</code> / <code>tb01338</code> 均 0）。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2><span class="tag b">B</span> 856. The Anatomy of a Large-Scale Hypertextual Web Search Engine（Brin &amp; Page · PageRank 奠基）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>描述早期 <b>Google</b> 架构并提出 <b>PageRank</b>：把网页重要性定义为<b>超链接图的平稳分布</b>（随机冲浪者 <code>PR(u) = (1−d) + d·Σ_{v→u} PR(v)/outdeg(v)</code>，<code>d≈0.85</code>；等价于链接矩阵主特征向量的幂迭代），使<b>全局图结构</b>而非仅词频决定排序；并给出抓取、倒排索引、去重（barrels/docID）等工程结构。它是<b>图排序/链接分析的奠基</b>，也是 <b>Personalized PageRank、GraphRAG、基于图的相关性传播</b> 的直接前身。</td></tr>
+    <tr><th>作者/机构</th><td>Sergey Brin · Lawrence Page（共 2 位；论文时 Stanford University，据 OpenAlex 著录）</td></tr>
+    <tr><th>年份 / 出处</th><td><b>1998</b> · Computer Networks and ISDN Systems 30(1–7):107–117（WWW7）｜ DOI <a href="https://doi.org/10.1016/S0169-7552(98)00110-X">10.1016/S0169-7552(98)00110-X</a></td></tr>
+    <tr><th>被引数</th><td>OpenAlex <b>18289</b>（查询日 2026-12-14；Crossref 9423）— ≥500</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>data（主 · 文档/节点/引文建图并按全局中心性排序；RAG 检索种子用 Personalized PageRank 做多跳传播）/ harness（次 · 证据排序聚合按图中心性而非单条相似度）/ zhulong（次 · 结果排序/选择的成本与可复现口径）/ vision（次 · 拓扑类数据结构排序）</b>：用图结构时显式写阻尼 d、迭代次数/收敛阈值、图规模，并区分「全局 PageRank」与「个性化 PageRank（种子集）」；报增益须与纯 BM25/向量检索同题同判分对照；图结构信号与内容相关性不混为一谈，秩融合策略单列。</td></tr>
+    <tr><th>核验状态</th><td>OpenAlex <b>200</b>（18,289；2 作者，source = Computer Networks and ISDN Systems）+ Crossref <b>200</b>（9,423；30(1–7):107–117，1998-04）+ DOI；无 arXiv；<b>PDF 未取</b>（Elsevier 付费墙，贡献据题名/摘要 + 公认表述）；条目级查重 0（<code>anatomy of a large-scale</code> / <code>PageRank</code> / <code>00110-X</code> / <code>Brin</code> 均 0）。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2><span class="tag b">B</span> 857. Dremel: Interactive Analysis of Web-Scale Datasets（Melnik et al. · 嵌套列式存储奠基）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>提出 <b>Dremel</b>：面向<b>只读、高度嵌套、类 JSON/Protobuf 数据</b>的可扩展交互式查询。核心是<b>列式存储 + 重复层级（repetition level）+ 定义层级（definition level）</b>无损把嵌套结构压成列，配合<b>多级执行树</b>把查询下推、聚合上卷，在<b>千亿行级</b>做秒级交互分析。它是 <b>Parquet / ORC / BigQuery</b> 等现代列式引擎的直接理论前身。</td></tr>
+    <tr><th>作者/机构</th><td>Sergey Melnik · Andrey Gubarev · Jing Jing Long（共 7 位，+ Geoffrey Romer · Shiva Shivakumar · Matt Tolton · Theo Vassilakis；论文时 Google，据 OpenAlex 著录）</td></tr>
+    <tr><th>年份 / 出处</th><td><b>2010</b> · Proceedings of the VLDB Endowment（PVLDB）3(1–2):330–339（VLDB 2010）｜ DOI <a href="https://doi.org/10.14778/1920841.1920886">10.14778/1920841.1920886</a></td></tr>
+    <tr><th>被引数</th><td>OpenAlex <b>913</b>（查询日 2026-12-14；Crossref 509）— OpenAlex/Crossref 均 ≥500</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>data（主 · trace/JSONL 嵌套元数据列式存储，按列投影 + 过滤下推；去重/复用查询成本口径）/ harness（主 · 大规模 run 结果与轨迹的交互式查询聚合，成本以扫描列/字节计）/ zhulong（次 · 评测日志逐域统计的列式存储与查询成本单列）/ designflow（次 · 题面/资产/断言嵌套台账高效检索）</b>：存嵌套 trace 须明确 repeated/optional 字段，用逐列投影而非 SELECT *，报「扫描字节数」而非只报墙钟；区分「行数」与「逻辑记录数」（嵌套展开会放大行数）；压缩比与查询延迟分开报。</td></tr>
+    <tr><th>核验状态</th><td>OpenAlex <b>200</b>（913；7 作者，source = PVLDB）+ Crossref <b>200</b>（509；3(1–2):330–339，2010-09）+ DOI；无 arXiv；<b>PDF 未取</b>（PVLDB 可开放获取但本轮未落盘，贡献据题名/摘要 + 公认表述）；条目级查重 0（<code>Dremel</code> / <code>Melnik</code> / <code>1920886</code> 均 0）。</td></tr>
+  </table>
+</div>
+
 <h3 class="sec">对各线的可执行建议（6 线 · 含 r416 B 轨 #846/#847/#848）</h3>
 <div class="card">
 <table class="lines">
@@ -325,6 +361,19 @@
 </table>
 </div>
 
+<h3 class="sec">对各线的可执行建议（r419 · B 轨 #855–#857 补充）</h3>
+<div class="card">
+<table class="lines">
+<tr><th>线</th><th>可执行建议（r419 · B 轨 #855/#856/#857 相关）</th></tr>
+<tr><td><b>pretrain</b></td><td>① 语言建模指标统一口径：同时报 <b>per-token 交叉熵</b> 与 <b>bits-per-byte</b>（#855），跨分词器/跨词表比较只认后者，否则「perplexity 更低」可能只是词表更细；② 由熵上限理解 scaling 收益递减：语料可压缩性（熵）决定 loss 的理论下界邻域，把「数据质量」与「数据熵」分开评估；③ 报训练 loss 时注明是<b>期望码长</b>（nats vs bits）换算，避免 1/ln2 ≈ 1.4427 的常数口径混用。</td></tr>
+<tr><td><b>vision</b></td><td>① 视觉 token 压缩用<b>率失真</b>视角（#855）：在「保留率 × 重建/下游误差」曲线上预注册工作点，而不只报压缩比；② 若用图结构组织多视图/场景元素，可参照 <b>PageRank 平稳分布</b>（#856）做全局重要性排序，写清阻尼 d 与收敛阈值；③ 视觉数据筛选可用熵/压缩率作辅助信号，但须与人工/下游核验对齐，单列误删。</td></tr>
+<tr><td><b>harness</b></td><td>① 采用 <b>bits-per-byte</b>（#855）作为跨模型、跨分词器的可比语言建模分数，写进评测协议；② 证据/检索结果聚合若引入图中心性（#856），须与「单条相似度排序」做同题同判分对照，并报图构建与幂迭代成本；③ 大规模 run 结果/trace 用<b>列式 + 重复/定义层级</b>（#857）落地，报「扫描字节数」与「逻辑记录数」，避免把嵌套行数当记录数。</td></tr>
+<tr><td><b>data</b></td><td>① 去重/去污染增加<b>熵与压缩率</b>信号（#855）作粗筛：低熵（高重复/模板化）文档优先复核，但最终删除仍以精确/近似匹配为准，报阈值与保留率；② RAG/语料组织可用<b>个人化 PageRank</b>（#856）从种子文档做多跳相关性传播，写清种子集、阻尼与迭代数；③ JSONL/trace 台账改列式存储（#857），明确 repeated/optional，区分行数与逻辑记录数，按列投影降扫描量。</td></tr>
+<tr><td><b>zhulong</b></td><td>① 评测日志/逐域统计用<b>列式嵌套存储</b>（#857）承载，成本口径从「墙钟」细化为「扫描列/字节 + 查询延迟」，便于跨轮比较；② 结果排序/选择若用图结构（#856），把阻尼/迭代/图规模并入评测参数，节点异常归 infra（铁律 2）；③ 跨模型比较统一 bits-per-byte（#855），避免分词器差异污染结论。</td></tr>
+<tr><td><b>designflow</b></td><td>① 题面/资产/断言等嵌套台账用列式结构（#857）存放，检索按列投影，绝不因此把「看图判分」降级为纯数值；② 若判分涉及多证据排序，图中心性（#856）只能作为<b>辅助聚合</b>，须与可验证断言分开、不替代硬判据；③ 数字/波形压缩类题可用熵/率失真（#855）描述保真度要求，但阈值与判据保持原题形态。</td></tr>
+</table>
+</div>
+
 <h3 class="sec">附录 · 检索式与命中数（可核验）</h3>
 <div class="card small">
 <p>窗口：<code>window_hours=120</code>（<code>weekend_batch</code>，周一早覆盖最近一次公告批次：本轮最新 <code>published</code> 为 2026-12-10）；<code>sortBy=submittedDate&sortOrder=descending</code>；限速 ≥3s。共 15 条查询，全部 <code>HTTP 200</code> + <code>application/atom+xml</code>。本轮 <code>n_kept=231</code>、<code>n_dropped=338</code>（含 already-in-SEEN 与 stale&gt;120h），从 kept 中精选 5 篇入日报。</p>
@@ -339,12 +388,12 @@
 <tr><td>mm-vision-language</td><td>37</td><td>nb-alignment</td><td>34</td></tr>
 <tr><td>mm-multimodal</td><td>24</td><td>—</td><td>—</td></tr>
 </table>
-<p>去重：主键 arXiv ID，已比对 <code>SEEN.md</code> / <code>papers.jsonl</code> / 近 7 天 <code>daily/</code>；B 轨不占 A 轨 5 篇额度、不进 SEEN。生成时间（UTC）：2026-12-13T16:00:30Z（A 轨，r415）；B 轨内容于 r416（03:00）/ r417（06:00）/ r418（09:00）增量追加至 <b>854</b>。</p>
+<p>去重：主键 arXiv ID，已比对 <code>SEEN.md</code> / <code>papers.jsonl</code> / 近 7 天 <code>daily/</code>；B 轨不占 A 轨 5 篇额度、不进 SEEN。生成时间（UTC）：2026-12-13T16:00:30Z（A 轨，r415）；B 轨内容于 r416（03:00）/ r417（06:00）/ r418（09:00）/ r419（12:00）增量追加至 <b>857</b>。</p>
 </div>
 
 <footer>
 <p>research 线 · 观察哨（personal-watch）｜ 本页自包含、零外链依赖（arXiv / DOI 链接除外）｜ 推荐 = 待读线索，非结论；数字均为作者自报、本线未复现。</p>
-<p>口径：A 轨「借鉴」看与 BaiZe/ZhuLong 在研工作相关性，「科普」看大众可否一句话接住；B 轨经典被引数 OpenAlex + Crossref 双源、标注查询日，禁止跨源比较。news_ready 2 条 / voice_ready 0 条。B 轨累计 <b>854</b> 篇（r415 +3 Bandit-MCTS/UCT · Thompson Sampling 教程 · Count-Min Sketch；r416 +3 EM 算法 · HMM 教程 · HyperLogLog；r417 +3 Kalman 滤波 · LDA · Bigtable；r418 +3 Q-learning · 拜占庭将军问题 · PyTorch）。发信累计 <b>338</b>（r417 #340 David Blei / LDA #850，英文 197 词，A 级主页明文 <code>david.blei@columbia.edu</code>，<code>SENT OK 06:01:54</code>；r418 +0〔新经典作者 Watkins/Dayan/Shostak/Pease/Paszke 等均无 A 级明文现行邮箱 ⇒ 守「发得对」不猜地址〕）。回信 0 新（IMAP 只读，INBOX 103，SINCE 13-Dec=2 均 Facebook 营销、SINCE 14-Dec=0）。累计实质回信 17 封/16 人 ≈5.03% + 婉拒 2 = 19 封/17 人 ≈5.62%（19/338）。作者网 973 → <b>981</b>。</p>
+<p>口径：A 轨「借鉴」看与 BaiZe/ZhuLong 在研工作相关性，「科普」看大众可否一句话接住；B 轨经典被引数 OpenAlex + Crossref 双源、标注查询日，禁止跨源比较。news_ready 2 条 / voice_ready 0 条。B 轨累计 <b>857</b> 篇（r415 +3 Bandit-MCTS/UCT · Thompson Sampling 教程 · Count-Min Sketch；r416 +3 EM 算法 · HMM 教程 · HyperLogLog；r417 +3 Kalman 滤波 · LDA · Bigtable；r418 +3 Q-learning · 拜占庭将军问题 · PyTorch；r419 +3 Shannon 信息论 · PageRank/Anatomy · Dremel）。发信累计 <b>338</b>（r417 #340 David Blei / LDA #850，英文 197 词，A 级主页明文 <code>david.blei@columbia.edu</code>，<code>SENT OK 06:01:54</code>；r418 +0〔Watkins/Dayan/Shostak/Pease/Paszke 等无 A 级明文现行邮箱〕；r419 +0〔Shannon 已故 / Brin·Page·Dremel 七作者均无 A 级明文现行邮箱 ⇒ 守「发得对」不猜地址〕）。回信 0 新（IMAP 只读，INBOX 103，SINCE 13-Dec=2 均 Facebook 营销、SINCE 14-Dec=0）。累计实质回信 17 封/16 人 ≈5.03% + 婉拒 2 = 19 封/17 人 ≈5.62%（19/338）。作者网 981 → <b>991</b>。</p>
 </footer>
 </div>
 </body>
