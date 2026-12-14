@@ -459,6 +459,8 @@ tr:nth-child(even) {{ background: #f4f7fa; }}
 arm0-7 = zhulong（policy x compaction x thinking 2^3=8）；arm8 = cline-patched；arm9 = Qiming。唯一自变量 = harness。
 </div>
 
+<div class="selfcheck"><strong>Policy 配置动态校验（防再犯机制①）</strong>：{policy_status_html}</div>
+
 <h2>核心结论</h2>
 <div class="obs" style="background:#e6f7ff;border-left-color:#1890ff">
 <p><strong>1. Policy 引擎对评分无显著提升（{pol_g['policy']['pass']:.1f}% vs {pol_g['none']['pass']:.1f}%），token 省 {100*(pol_g['none']['tok']-pol_g['policy']['tok'])/pol_g['none']['tok']:.1f}%</strong>：有 policy 均值 {pol_g['policy']['pass']:.1f}% / {fmt_tok(int(pol_g['policy']['tok']))}，无 policy 均值 {pol_g['none']['pass']:.1f}% / {fmt_tok(int(pol_g['none']['tok']))}。</p>

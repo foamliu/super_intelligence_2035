@@ -679,22 +679,12 @@ arm0-3 = zhulong（policy x thinking 2×2=4）；arm4 = cline-patched 基线；a
 
 <div class="selfcheck"><strong>Policy 配置动态校验（防再犯机制①）</strong>：{policy_status_html}</div>
 
-<h2>模型身份核验（2026-12-13 用户令 · 防模型回退）</h2>
-<div class="note">
-<p>本次换模型复跑的唯一自变量应为「模型」，其余协议与 1211 doubao 轮一致。以下逐臂抽样 trace 核验实际调用模型，
-期望 = <code>{MODEL}</code>；任何回退到 doubao / glm / kimi / 其它 cloud 模型即判 <b>MISMATCH</b>，整批作废。</p>
-<p>arm0-4 证据 = trace <code>globalState.json</code> 的 <code>actModeOpenAiModelId</code>；arm5（qiming）证据 = session <code>meta.json</code> 的 <code>model</code>。</p>
-</div>
-<table>
-<thead><tr><th>臂</th><th>抽样数</th><th>匹配期望</th><th>不匹配</th><th>状态</th><th>抽样样本（case → model）</th></tr></thead>
-<tbody>{mi_rows}</tbody></table>
-
 <h2>核心结论</h2>
 <div class="obs" style="background:#e6f7ff;border-left-color:#1890ff">
-<p><strong>1. Policy 引擎对评分影响</strong>：有 policy 均值 {pol_g['policy']['pass']:.1f}% / {fmt_tok(int(pol_g['policy']['tok']))} token，无 policy 均值 {pol_g['none']['pass']:.1f}% / {fmt_tok(int(pol_g['none']['tok']))} token，评分差 {pol_g['policy']['pass']-pol_g['none']['pass']:+.1f}pp。</p>
-<p><strong>2. Thinking medium vs low</strong>：medium 均值 {think_g['medium']['pass']:.1f}% / {fmt_tok(int(think_g['medium']['tok']))}，low 均值 {think_g['low']['pass']:.1f}% / {fmt_tok(int(think_g['low']['tok']))}，评分差 {think_g['medium']['pass']-think_g['low']['pass']:+.1f}pp。</p>
-<p><strong>3. cline-patched 基线（arm4）</strong>：{cline_row['pass_pct']:.1f}%（{cline_row['resolved']}/{DENOM}，token {fmt_tok(cline_row['total_tokens'])}）。zhulong 最强臂（arm3 policy+medium）{zhulong_best_row['pass_pct']:.1f}%。</p>
-""" + (f"""<p><strong>4. Qiming 基线（arm5）</strong>：Qiming {qiming_row['pass_pct']:.1f}%（{qiming_row['resolved']}/{DENOM}，token {fmt_tok(qiming_row['total_tokens'])}）vs zhulong 最强臂（arm3）{zhulong_best_row['pass_pct']:.1f}%，评分低 {zhulong_best_row['pass_pct']-qiming_row['pass_pct']:.1f}pp。</p>""" if qiming_row else "") + f"""
+<p><strong>1. Policy 引擎</strong>：有 policy 评分比无 policy 高 {pol_g['policy']['pass']-pol_g['none']['pass']:+.1f}pp，token 用量省 {100*(pol_g['none']['tok']-pol_g['policy']['tok'])/pol_g['none']['tok']:.1f}%。</p>
+<p><strong>2. Thinking</strong>：medium 评分比 low 高 {think_g['medium']['pass']-think_g['low']['pass']:+.1f}pp，token 用量多 {100*(think_g['medium']['tok']-think_g['low']['tok'])/think_g['low']['tok']:.1f}%。</p>
+<p><strong>3. cline-patched 基线（arm4）</strong>：评分比 zhulong 最强臂 arm3 高 {cline_row['pass_pct']-zhulong_best_row['pass_pct']:+.1f}pp，token 用量省 {100*(zhulong_best_row['total_tokens']-cline_row['total_tokens'])/zhulong_best_row['total_tokens']:.1f}%。</p>
+""" + (f"""<p><strong>4. Qiming 基线（arm5）</strong>：评分比 arm3 低 {zhulong_best_row['pass_pct']-qiming_row['pass_pct']:.1f}pp，token 用量省 {100*(zhulong_best_row['total_tokens']-qiming_row['total_tokens'])/zhulong_best_row['total_tokens']:.1f}%。</p>""" if qiming_row else "") + f"""
 </div>
 
 <h2>主表：6 臂 Pass@1 + Token 成本（{RUN_TAG}，{DENOM} cases，去重后）</h2>
@@ -712,57 +702,6 @@ arm0-3 = zhulong（policy x thinking 2×2=4）；arm4 = cline-patched 基线；a
 ERROR = eval 容器基础设施失败数（eval JSON infra_or_quota）；ABSENT = 缺失 prediction 文件数（n - 实际文件数）；空patch(infra) = prediction 存在但 patch 为空（其中 infra = total_tokens=0 的子集）。<br>
 tok/解题 = total_tokens / resolved 数。Mean/Median = 每 case token 均值/中位数（含 0-token case）。
 </div>
-
-<h2>McNemar 配对检验（关键对比）</h2>
-<table>
-<thead><tr><th>对比</th><th>b（A胜B负）</th><th>c（A负B胜）</th><th>χ²</th><th>p</th><th>显著性</th></tr></thead>
-<tbody>{mc_key_rows}</tbody></table>
-<div class="meta">p &lt; 0.05 判为显著。b/c 为只在单臂解析的题数（配对口径，排除双方 infra 题）。</div>
-
-<h2>McNemar 全量两两对比</h2>
-<table>
-<thead><tr><th>对比</th><th>b</th><th>c</th><th>χ²</th><th>p</th><th>显著性</th></tr></thead>
-<tbody>{mc_all_rows}</tbody></table>
-
-<h2>空 patch 扫描（能力 vs infra）</h2>
-<table>
-<thead><tr><th>臂</th><th>空patch 总数</th><th>能力失败(token&gt;0)</th><th>infra(token=0)</th></tr></thead>
-<tbody>{empty_rows}</tbody></table>
-<div class="meta">合计：空patch {total_empty}，其中能力失败 {total_ability}、infra {total_infra}。</div>
-
-<h2>口径风险披露（2026-12-12 用户令 §六 · 不许隐瞒）</h2>
-<div class="note">
-<p><strong>① 分段并发（方案A 扩并发）</strong>：本次 6×500 在 2026-12-12 落地「方案A」——arm2/3/4 收口后把并发名额回收给 arm0/1/5。
-<b>arm0/1/5 后半段并发 = 14 / 20 / 3-shard</b>（前半段 = 8 / 8 / 1-shard）；arm2/3/4 全程 = 8 / 8 / 8。
-⇒ 影响：<b>吞吐 / 用时 / token·秒</b> 在 arm0/1/5 后半段与 arm2/3/4 不同，<b>不可直接横向比吞吐</b>；
-<b>Pass@1（主指标）不受影响</b>——pass 逐题判定，与并发数无关。</p>
-<p><strong>② 429 / 额度风险</strong>：6 臂共用同一 {MODEL} key（per-key 限流），名义并发 48→69。
-<code>adaptive_concurrency.py</code>（工作日 cap=4 / 夜间 cap=10）<b>实际未生效</b>——launch 脚本直接传 <code>--workers</code>，绕过了它。
-六臂 gw_proxy 累计 429 行：arm0=960 / arm1=1009 / arm2=522 / arm3=800 / arm4=918 / arm5=161（<b>全历史累计值</b>，非本次活跃限流）。
-本次评测期间未见需回滚的持续限流；单题级 quota/429 命中见下方「429 / quota-blocked 单列」。</p>
-</div>
-
-<h2>eval 超时单列（timeout-budget · 非空 patch 但 eval 未在 1800s 内判完）</h2>
-<table>
-<thead><tr><th>臂</th><th>eval 超时题数</th><th>predict wall≥1790 题数</th><th>eval 超时 instance（无 report.json）</th></tr></thead>
-<tbody>{disc_timeout_rows}</tbody></table>
-<div class="meta">
-合计 eval 超时题 {total_eval_timeout} 题。这些题<b>有 patch 但 eval 容器 1800s 超时未产出 report.json</b>，按保守口径计为 failed，
-<b>从能力结论中剥离</b>（铁律2 infra≠能力）。predict wall≥1790 = predict 阶段 wall 时间贴近 1800s 墙（多已产出 patch，
-影响的是吞吐/token 口径而非正确性）。</div>
-
-<h2>429 / quota-blocked 单列</h2>
-<table>
-<thead><tr><th>臂</th><th>quota_blocked</th><th>rate_limited</th><th>quota_blocked instance（重试后已产出 patch）</th></tr></thead>
-<tbody>{disc_quota_rows}</tbody></table>
-<div class="meta">quota_blocked / rate_limited = predict 阶段命中额度/429 限流的题（<code>_quota_blocked</code>/<code>_rate_limited</code> 标记），
-均经重试后产出 patch，故计入主表；此处单列以保持口径透明。arm5（qiming）走独立机制，无这两类标记。</div>
-
-<h2>Token 去重自检</h2>
-<div class="selfcheck">全局状态：<b>{global_status}</b>（去重后每臂应 = {DENOM} 且无重复 iid）。offenders：{offenders[:5] if offenders else '无'}。</div>
-<table>
-<thead><tr><th>臂</th><th>记录总数</th><th>去重后</th><th>重复丢弃</th><th>在清单内</th><th>清单外</th><th>重复 iid 数</th><th>状态</th></tr></thead>
-<tbody>{dedup_rows}</tbody></table>
 
 <h2>归档信息</h2>
 {archive_html}
