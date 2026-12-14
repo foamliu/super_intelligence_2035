@@ -37,8 +37,31 @@ from pathlib import Path
 
 CST = timezone(timedelta(hours=8))          # 中国无夏令时，固定 +08:00
 HERE = Path(__file__).resolve().parent      # run/harness
-DEFAULT_STATE = HERE / "manifests" / "adaptive_concurrency_state.json"
-DEFAULT_EVENTS = HERE / "manifests" / "adaptive_concurrency_events.jsonl"
+MANIFEST_DIR = HERE / "manifests"
+DEFAULT_STATE = MANIFEST_DIR / "adaptive_concurrency_state.json"
+DEFAULT_EVENTS = MANIFEST_DIR / "adaptive_concurrency_events.jsonl"
+
+# 2026-12-14 用户令：429 回退按「模型组」独立 —— 每组（run_tag）一个状态文件，
+# 不互相污染。run_tag 从 --run-tag 或 HARNESS_RUN_TAG / RUN_TAG 环境变量取。
+DEFAULT_RUN_TAG = (os.environ.get("HARNESS_RUN_TAG") or os.environ.get("RUN_TAG") or "").strip()
+
+
+def _safe_slug(s: str) -> str:
+    """run_tag 转成安全文件名片段（避免路径分隔符/空白）。"""
+    s = re.sub(r"[^A-Za-z0-9_.-]+", "_", s.strip())
+    return s.strip("._") or "default"
+
+
+def state_path_for(run_tag: str) -> Path:
+    if not run_tag:
+        return DEFAULT_STATE
+    return MANIFEST_DIR / f"adaptive_concurrency_{_safe_slug(run_tag)}.json"
+
+
+def events_path_for(run_tag: str) -> Path:
+    if not run_tag:
+        return DEFAULT_EVENTS
+    return MANIFEST_DIR / f"adaptive_concurrency_{_safe_slug(run_tag)}_events.jsonl"
 
 
 def _env_int(name: str, default: int) -> int:
@@ -67,6 +90,8 @@ WEEKEND_START_N = _env_int("HARNESS_WEEKEND_START_N", 8)  # 周末起步（用�
 CLEAN_MIN = _env_float("HARNESS_CLEAN_MIN", 20.0)    # 无 429 多久才允许 +1
 COOLDOWN_MIN = _env_float("HARNESS_COOLDOWN_MIN", 20.0)  # 429 后多久内禁止加
 DWELL_MIN = _env_float("HARNESS_DWELL_MIN", 10.0)    # 两次调整最小间隔
+PROBE_CONFIRM_MIN = _env_float("HARNESS_PROBE_CONFIRM_MIN", 5.0)  # 试探 +1 后需观察多久无 429 才采纳
+PAUSE_MIN = _env_float("HARNESS_PAUSE_MIN", 5.0)     # 连续 429 的暂停窗口（降到底后冷却）
 
 QUOTA_RE = re.compile(
     r"(\b429\b|too\s*many\s*requests|rate[\s_-]?limit|额度已用完|Token额度|quota[ _-]?exhausted)",
@@ -138,12 +163,16 @@ def _from_ts(value) -> datetime | None:
 def new_state(dt: datetime, mode: str) -> dict:
     n = max(MIN_N, min(start_n_of(dt, mode), cap_of(mode)))
     return {
-        "version": 1,
+        "version": 2,
         "current": n,
         "mode": mode,
         "last_change": _ts(dt),
         "last_429": None,
         "last_ok": None,
+        "last_probe": None,          # 上次主动探测时间
+        "saturation": None,          # 本时段饱和点（"再加就 429"的临界值）
+        "probe_history": [],         # [{ts,from,to,result}] 主动探测审计
+        "cooldown_until": None,      # 连续 429 暂停窗口截止时间
         "429_total": 0,
         "updated": _ts(dt),
     }
@@ -167,6 +196,10 @@ def load_state(path: Path | str | None = None, dt: datetime | None = None) -> di
             st.setdefault("last_change", _ts(dt))
             st.setdefault("last_429", None)
             st.setdefault("last_ok", None)
+            st.setdefault("last_probe", None)
+            st.setdefault("saturation", None)
+            st.setdefault("probe_history", [])
+            st.setdefault("cooldown_until", None)
             st.setdefault("429_total", 0)
             return st
         st = new_state(dt, mode_of(dt))
@@ -207,35 +240,50 @@ def decide(st: dict, dt: datetime) -> tuple[int, str]:
     cur = int(st.get("current", MIN_N))
     last_429 = _from_ts(st.get("last_429"))
     last_change = _from_ts(st.get("last_change"))
+    sat = st.get("saturation")
+    # 饱和点：试探到"再加就 429"的临界值后，本时段不再越过它（eff_cap = sat-1）
+    eff_cap = max(MIN_N, min(cap, int(sat) - 1)) if sat is not None else cap
 
     # 1) off→work 切换：压到工作时段上限
     if mode == "work" and cur > cap:
         return cap, f"clamp_to_work_cap({cur}->{cap})"
 
-    # 2) 429 冷却期内只降不升
+    # 2) 连续 429 暂停窗口内：保持低位
+    cdu = _from_ts(st.get("cooldown_until"))
+    if cdu and dt < cdu:
+        left = (cdu - dt).total_seconds() / 60.0
+        return max(MIN_N, min(cur, eff_cap)), f"pause_after_429({left:.0f}m_left)"
+
+    # 3) 429 冷却期内只降不升
     if last_429 and (dt - last_429) < timedelta(minutes=COOLDOWN_MIN):
         left = COOLDOWN_MIN - (dt - last_429).total_seconds() / 60.0
-        return max(MIN_N, min(cur, cap)), f"cooldown_after_429({left:.0f}m_left)"
+        return max(MIN_N, min(cur, eff_cap)), f"cooldown_after_429({left:.0f}m_left)"
 
-    # 3) 两次调整最小间隔（防抖）
+    # 4) 两次调整最小间隔（防抖）
     if last_change and (dt - last_change) < timedelta(minutes=DWELL_MIN):
         left = DWELL_MIN - (dt - last_change).total_seconds() / 60.0
-        return max(MIN_N, min(cur, cap)), f"dwell({left:.0f}m_left)"
+        return max(MIN_N, min(cur, eff_cap)), f"dwell({left:.0f}m_left)"
 
-    # 4) 连续 CLEAN_MIN 无 429 ⇒ 升一级
+    # 5) 连续 CLEAN_MIN 无 429 ⇒ 升一级（含主动探测；不越过饱和点 eff_cap）
     ref = last_429 or last_change
     quiet_min = (dt - ref).total_seconds() / 60.0 if ref else 1e9
-    if cur < cap and quiet_min >= CLEAN_MIN:
-        return min(cap, cur + 1), f"clean_ramp(quiet={quiet_min:.0f}m)"
+    if cur < eff_cap and quiet_min >= CLEAN_MIN:
+        return min(eff_cap, cur + 1), f"clean_ramp(quiet={quiet_min:.0f}m,effcap={eff_cap})"
 
-    return max(MIN_N, min(cur, cap)), f"hold(quiet={quiet_min:.0f}m,cap={cap})"
+    return max(MIN_N, min(cur, eff_cap)), f"hold(quiet={quiet_min:.0f}m,cap={eff_cap})"
 
 
 def tick(st: dict, dt: datetime | None = None, state_path=None, quiet: bool = False) -> dict:
     """按策略推进：必要时写入新 current；返回更新后的 state。"""
     dt = dt or now_cst()
+    prev_mode = st.get("mode")
+    new_mode = mode_of(dt)
+    # 时段切换：条件变了，清空旧饱和点与暂停窗口，允许重新探测
+    if prev_mode and prev_mode != new_mode:
+        st["saturation"] = None
+        st["cooldown_until"] = None
     target, reason = decide(st, dt)
-    st["mode"] = mode_of(dt)
+    st["mode"] = new_mode
     if target != int(st.get("current", MIN_N)):
         if not quiet:
             print(f"[adaptive] {st['current']} -> {target}  ({reason})", file=sys.stderr)
@@ -254,12 +302,28 @@ def record(event: str, dt: datetime | None = None, count: int = 1,
         st["last_429"] = _ts(dt)
         st["429_total"] = int(st.get("429_total", 0)) + max(1, count)
         old = int(st.get("current", MIN_N))
+        new_mode = mode_of(dt)
+        # 时段切换：条件变了，清空旧饱和点，允许重新探测
+        if st.get("mode") and st["mode"] != new_mode:
+            st["saturation"] = None
+        # 饱和点 = 触发 429 的并发值（爬坡后立刻 429 即"试探失败点"）
+        sat = st.get("saturation")
+        if sat is None or old < int(sat):
+            st["saturation"] = old
         st["current"] = max(MIN_N, old // 2)
+        # 降到 floor 仍 429 ⇒ 进入暂停窗口
+        if st["current"] == MIN_N:
+            st["cooldown_until"] = _ts(dt + timedelta(minutes=PAUSE_MIN))
         st["last_change"] = _ts(dt)
-        st["mode"] = mode_of(dt)
+        st["mode"] = new_mode
+        hist = list(st.get("probe_history") or [])
+        hist.append({"ts": _ts(dt), "from": old, "to": st["current"],
+                     "result": "429", "saturation": st["saturation"]})
+        st["probe_history"] = hist[-50:]
         save_state(st, state_path)
         append_event({"ts": _ts(dt), "event": "429", "count": count, "old": old,
-                      "new": st["current"], "note": note}, events_path)
+                      "new": st["current"], "saturation": st["saturation"], "note": note},
+                     events_path)
     else:
         st["last_ok"] = _ts(dt)
         save_state(st, state_path)
@@ -306,9 +370,11 @@ def record_from_text(text: str, state_path=None, events_path=None,
 # ---- CLI ------------------------------------------------------------------
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description="评测并发自适应升降（429 + 长鑫工作时段）")
-    ap.add_argument("--state", default=str(DEFAULT_STATE), help="状态文件路径")
-    ap.add_argument("--events", default=str(DEFAULT_EVENTS), help="事件 JSONL 路径")
+    ap = argparse.ArgumentParser(description="评测并发自适应升降（429 + 长鑫工作时段 + 按 run_tag 分状态）")
+    ap.add_argument("--state", default=None, help="状态文件路径（默认按 --run-tag 派生）")
+    ap.add_argument("--events", default=None, help="事件 JSONL 路径（默认按 --run-tag 派生）")
+    ap.add_argument("--run-tag", default=DEFAULT_RUN_TAG,
+                    help="实验组 tag（每组独立状态，默认取 HARNESS_RUN_TAG/RUN_TAG）")
     ap.add_argument("--now", default=None, help="注入当前时间（ISO8601，测试用）")
     sub = ap.add_subparsers(dest="cmd")
 
@@ -338,8 +404,8 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
     dt = parse_dt(args.now)
     cmd = args.cmd or "status"
-    state_path = Path(args.state)
-    events_path = Path(args.events)
+    state_path = Path(args.state) if args.state else state_path_for(args.run_tag)
+    events_path = Path(args.events) if args.events else events_path_for(args.run_tag)
 
     if cmd == "status":
         st = ensure_state(state_path, dt)
@@ -349,6 +415,9 @@ def main(argv=None) -> int:
             "now": _ts(dt), "mode": mode, "current": st["current"],
             "cap": cap_of(mode), "next_target": target, "reason": reason,
             "last_429": st.get("last_429"), "429_total": st.get("429_total", 0),
+            "saturation": st.get("saturation"),
+            "cooldown_until": st.get("cooldown_until"),
+            "run_tag": args.run_tag,
             "work_window": f"{WORK_START}-{WORK_END} Mon-Fri",
             "caps": {"work": WORK_CAP, "off": OFF_CAP},
             "state_file": str(state_path),
@@ -356,9 +425,10 @@ def main(argv=None) -> int:
         if args.json:
             print(json.dumps(payload, ensure_ascii=False, indent=2))
         else:
-            print(f"now={payload['now']}  mode={mode}  current={st['current']}/{cap_of(mode)}"
-                  f"  next={target}  ({reason})")
-            print(f"最后 429: {st.get('last_429') or '无'}   累计 429={payload['429_total']}")
+            print(f"run_tag={args.run_tag or '(default)'}  now={payload['now']}  mode={mode}"
+                  f"  current={st['current']}/{cap_of(mode)}  next={target}  ({reason})")
+            print(f"最后 429: {st.get('last_429') or '无'}   累计 429={payload['429_total']}"
+                  f"   饱和点={st.get('saturation')}")
             print(f"策略: work {WORK_CAP} / off {OFF_CAP}; clean={CLEAN_MIN:.0f}m; "
                   f"cooldown={COOLDOWN_MIN:.0f}m; dwell={DWELL_MIN:.0f}m")
         return 0
