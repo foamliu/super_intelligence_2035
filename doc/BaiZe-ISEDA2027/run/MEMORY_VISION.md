@@ -1,13 +1,12 @@
 WAITING: 1
 
-> 🚀 wake#47200 2026-12-14 09:1x · **V3 评测集扩展 eval 进行中**：
-> 发现上轮 V3 eval（513 题）结果 0% 是 **infra bug**——VQA server 未就绪时 eval 已启动。
-> VQA server（P13 adapter, port :30017, GPU7）现已正常运行（手动验证 5 题均 ok=True, ~10.5s/题）。
-> V3 eval 已重新启动（PID 3964237, `run_eval_v2.py --bench bench_v3.jsonl --server :30017 --out-prefix p13_v3_full --n-runs 3 --n-workers 8`）。
-> V3 = V2(313) + 200 新硬技能题（glitch_position/protocol_ack/amplitude_pp/duty_cycle），共 513 题。
-> ETA：~85min/run × 3 ≈ 4.25h（VQA server 单卡串行处理）。
-> **infra**：36.15 仍不可达=infra · .75 全端口 CLOSED · 方案 A/F 仍阻塞 · MCP :18888 OPEN。
+> 🚀 wake#47300 2026-12-14 10:5x · **V3 eval 进度更新 · 报告 v495**：
+> V3 eval run 1 进度 197/513 · ~234s/query · 8 workers · 实测速率 ~2 query/min · 修正 ETA：run 1 剩余 ~2.6h + run 2-3 ~8.5h ≈ **~11h 总计**（旧估 4.25h 有误）。
+> 报告 `report_vision_progress_20261208_zh.html` 更新至 v495（V3 进度 138→197、ETA 修正）。
+> **infra**：36.15 :22 CLOSED · .75 :22 CLOSED · MCP :18888 OPEN · 方案 A/F 仍阻塞。
 > **下一步**：① 监控 V3 eval（检查 `p13_v3_full_*` 输出文件）；② V3 完成后更新报告 + McNemar vs V2；③ 方案 A/F（待 .75+36.15 恢复）。**WAITING: 1**（V3 eval running）。
+
+> 📦 wake#47200（2026-12-14 09:1x · V3 eval 启动 · 旧 ETA 4.25h 有误）已降级。
 
 > 📦 wake#47110 2026-12-14 07:46 · **P14 3-run 完成 · 论文回填 ✅ · P0-P14 实验链闭合**：
 > P14 Hard-Skill SFT 3-run eval 完成：**71.88% ± 0%**（225/313 × 3 完全一致 · VQA server 确定性输出）。
