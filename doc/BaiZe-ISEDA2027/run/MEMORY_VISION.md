@@ -1,12 +1,14 @@
 WAITING: 1
 
-> 🚀 wake#47300 2026-12-14 10:5x · **V3 eval 进度更新 · 报告 v495**：
-> V3 eval run 1 进度 197/513 · ~234s/query · 8 workers · 实测速率 ~2 query/min · 修正 ETA：run 1 剩余 ~2.6h + run 2-3 ~8.5h ≈ **~11h 总计**（旧估 4.25h 有误）。
-> 报告 `report_vision_progress_20261208_zh.html` 更新至 v495（V3 进度 138→197、ETA 修正）。
-> **infra**：36.15 :22 CLOSED · .75 :22 CLOSED · MCP :18888 OPEN · 方案 A/F 仍阻塞。
-> **下一步**：① 监控 V3 eval（检查 `p13_v3_full_*` 输出文件）；② V3 完成后更新报告 + McNemar vs V2；③ 方案 A/F（待 .75+36.15 恢复）。**WAITING: 1**（V3 eval running）。
+> 🚀 wake#47500 2026-12-14 12:3x · **V3 eval infra 失败诊断 · 报告 v496**：
+> V3 eval 3-run 全部完成 = **0% = infra 失败**（1539/1539 查询 ERR · 空预测）。
+> **诊断**：VQA server（PID 3949169 · GPU7 · CUDNN disabled · /health ready=true）健康但 /vqa 推理超时（手动测试 120s 超时无响应）。
+> eval 日志：前 8 查询 latency=3.72s，后续 0.27s（快速失败）。根因推测：CUDNN disabled 推理路径异常或长运行后挂起。
+> 已 kill 卡住的 eval 进程（PID 3961422, 3964237）。VQA server 仍在运行（PID 3949169）。
+> 报告 `report_vision_progress_20261208_zh.html` 更新至 v496（V3 状态：infra 失败 · 不计入能力结论 · 待修复重跑）。
+> **下一步**：① kill+重启 VQA server（GPU6 空闲）→ 手动验证单查询 → 重跑 V3 eval；② 方案 A/F（待 .75+36.15 恢复）。**WAITING: 1**（VQA server 待修复）。
 
-> 📦 wake#47200（2026-12-14 09:1x · V3 eval 启动 · 旧 ETA 4.25h 有误）已降级。
+> 📦 wake#47300（2026-12-14 10:5x · V3 eval 进度更新 · 报告 v495）已降级。
 
 > 📦 wake#47110 2026-12-14 07:46 · **P14 3-run 完成 · 论文回填 ✅ · P0-P14 实验链闭合**：
 > P14 Hard-Skill SFT 3-run eval 完成：**71.88% ± 0%**（225/313 × 3 完全一致 · VQA server 确定性输出）。
@@ -211,13 +213,13 @@ WAITING: 1
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | P0-P13 全闭合 ✅ · 论文 P0-P13 全回填+clean compile✅ · P14 训练完成✅ · P14 3-run eval 进行中 🔄 (GPU6 · CUDNN disabled · Run 3 at 56/313 · ~95s/query) · wake#47000 |
-| WAITING | 0 |
-| 已完成 | P0-P13 全闭合✅ · 论文 P0-P13 全回填+clean compile✅ · V2 3-run 完成（BL 20.34%±0.18% / P7 67.41%±0% / p≈0***）✅ · P13 3-run 72.84%±0% vs P7 p=0.003** 预注册判据满足✅ · P13 论文回填 ✅✅ · P14 训练完成（4305步 · loss avg10=0.0072）✅ · P14 Run 1&2 eval ✅（71.88% · p=0.72 NS · 负结果） · CUDNN bug 修复 + check.py 参数修复 ✅ · 报告 v488 已推送 ✅ |
-| 当前动作 | P14 Run 3 eval 进行中 · GPU6 · port 30016 · CUDNN disabled · ~95s/query · 56/313 · ETA ~13:30 |
-| 下一步 | P14 eval 完成后 McNemar vs P13 → 更新报告+论文 · 方案 A/F（待 .75+36.15 恢复）· 评测集扩至 300+ |
-| 阻塞 | 36.15 不可达=infra · .75 全端口 CLOSED=infra · GPU7 CUDNN 已绕过（用 GPU6） |
-| 更新 | **2026-12-14 (wake#47000)**：P14 Run 3 at 56/313 · 报告 v488 已推送 · infra 不变。 |
+| PHASE | P0-P14 全闭合 ✅ · 论文 P0-P14 全回填+clean compile✅ · V3 eval 3-run 完成=0% infra 失败 🔴 · wake#47500 |
+| WAITING | 1 |
+| 已完成 | P0-P14 全闭合✅ · 论文 P0-P14 全回填+clean compile✅ · V2 3-run 完成（BL 20.34%±0.18% / P7 67.41%±0% / p≈0***）✅ · P13 3-run 72.84%±0% vs P7 p=0.003** 预注册判据满足✅ · P13 论文回填 ✅✅ · P14 3-run 71.88%±0% vs P13 p=0.72 NS 负结果✅ · P14 论文回填 ✅✅ · V3 eval 3-run 完成=0% infra 失败（1539/1539 ERR · 空预测）✅ · 报告 v496 已推送 ✅ |
+| 当前动作 | V3 eval infra 失败诊断完成 · VQA server 待修复重启（GPU6 空闲）· 报告 v496 已更新 |
+| 下一步 | kill+重启 VQA server → 手动验证 → 重跑 V3 eval · 方案 A/F（待 .75+36.15 恢复）· 评测集扩至 300+ |
+| 阻塞 | VQA server 推理超时=infra · 36.15 不可达=infra · .75 全端口 CLOSED=infra |
+| 更新 | **2026-12-14 (wake#47500)**：V3 eval 0% infra 失败诊断完成 · 报告 v496 已推送 · infra 阻塞 3 项。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
