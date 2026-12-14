@@ -1,5 +1,30 @@
 # BAIZE_PRETRAIN_2B_TASK.md
 
+> ## 🔴 用户令 · 2026-12-14 · **给 HF 检查点配置 DeepSeek-V4.1-Flash 同款 chat template（与 tokenizer 一致）**
+>
+> **背景**：`nemo_experiments/baize2b/hf_iter_<iter>/tokenizer_config.json` 目前**没有 `chat_template` 字段**（已核实 hf_iter_480000），`apply_chat_template` 用不了。用户要求：给 HF 检查点装上 **DeepSeek-V4.1-Flash 同款 chat template**，且**必须与 BaiZe 自己的 tokenizer 保持一致**（模板里引用的 special token 必须是本 tokenizer 里真实存在的 id）。
+>
+> **已探明（运维已核对 hf_iter_480000 的 `added_tokens_decoder`，供你直接用，但要你再复核一遍）**：BaiZe tokenizer 是 **DeepSeek V4 谱系**，已存在以下 special tokens（`|` 为全角 U+FF5C，`▁` 为 U+2581）：
+> - `<|begin▁of▁sentence|>`（id 0，BOS）、`<|end▁of▁sentence|>`（id 1，EOS）、`<|▁pad▁|>`（id 2，PAD）
+> - `<｜User｜>`（128803）、`<｜Assistant｜>`（128804）、`<｜System｜>`、``/`</think>`（128821/128822）、`｜DSML｜`
+> - **缺失**：`<|latest_reminder|>`、`<|deepseek▁image|>`（V4.1 的 reminder / 多模态边缘 token）
+>
+> **任务**：
+> 1. **取官方模板做蓝本**：以 DeepSeek-V4.1-Flash 官方 `chat_template.jinja`（从 `encoding/encoding.py` 移植的版本）为蓝本，**离线保存一份到 `run/pretrain/chat_template_deepseek_v41.jinja`**（附来源 URL + 取自哪个 commit）。
+> 2. **按 tokenizer 适配**：模板里凡是引用 tokenizer 缺失的 token（`<|latest_reminder|>`、`<|deepseek▁image|>`）的**分支直接去掉/降级**（纯文本多轮对话不需要这两类）；只保留 tokenizer 里确实存在的 token（`<|begin▁of▁sentence|>`、`<｜System｜>`、`<｜User｜>`、`<｜Assistant｜>`、``、`</think>`、`｜DSML｜`）。**不许自造 token、不许用 ASCII `|`/`_` 代替全角 `｜`/`▁`**（会变成未训练过的普通字节）。
+> 3. **写入 checkpoint**：把最终 Jinja 串写进 `hf_iter_<iter>/tokenizer_config.json` 的 `chat_template` 字段；同时改**转换脚本**（生成 hf_iter 的那个脚本），保证以后每个新 ckpt 都带这个 template（不是只改现有目录）。
+> 4. **顺带核对 special-token id 错位**：`config.json` 里 `bos_token_id=1 / eos_token_id=2 / pad_token_id=0`，但 `added_tokens_decoder` 是 `0=BOS / 1=EOS / 2=PAD` —— 两者错位。请在报告里写清实际正确映射，并修正 `config.json`/`special_tokens_map.json` 使 `{{ bos_token }}/{{ eos_token }}` 在模板里渲染出正确的 `<|begin▁of▁sentence|>`/`<|end▁of▁sentence|>`（或改为模板里直接硬写这两个字面量 token，避免依赖错位的 bos/eos 字段）。
+>
+> **验证（硬判据，全部要亮证据）**：
+> 1. `tok.apply_chat_template([{"role":"system","content":"..."},{"role":"user","content":"hi"}], tokenize=False, add_generation_prompt=True)` 能正常渲染、不抛异常。
+> 2. 渲染串 `encode(..., add_special_tokens=False)` 后，每个 role 标记（`<｜User｜>`/`<｜Assistant｜>`/`<｜System｜>`/`<|begin▁of▁sentence|>`）都解析为**单个 id**，且 `UNK=0`、无 byte-level 拆分。
+> 3. round-trip：`decode(encode(rendered))` 与 rendered 逐字符一致。
+> 4. 给一个 system+user+assistant+第二轮 user 的完整样例，打印逐 token id 核对（落 `run/pretrain/chat_template_check_<iter>.log`）。
+>
+> **交付**：① 更新后的 `tokenizer_config.json`（含 `chat_template`）+ 转换脚本改动 diff；② `run/pretrain/chat_template_deepseek_v41.jinja` + 验证 log；③ MEMORY 一行：`HF ckpt chat_template 已装（V4.1 同款，tokenizer 一致，UNK=0，round-trip OK）`。
+>
+> **WAITING=0**：立即执行；纯 CPU 文本处理，不碰训练、不碰 GPU。
+
 > ## 🔴 用户令 · 2026-12-11 · **报告已改版（L1+L2 精简版）+ 补 MiniCPM5-2B 参照线**
 >
 > **背景（已由运维改版，勿回滚、勿加回已删章节）**：`run/gen_llamacpp_scaling_report.py` 已重写，`run/reports/report_pretrain_llamacpp_scaling_zh.html`（由 `baize_l1_autoqueue_continuous.sh` 自动刷新）现为「L1+L2 精简报告」，只保留三块：
