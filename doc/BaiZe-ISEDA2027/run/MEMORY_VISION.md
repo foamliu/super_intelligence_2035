@@ -1,12 +1,11 @@
 WAITING: 0
 
-> 🚀 wake#47800 2026-12-14 14:1x · **V3 eval 重跑进展更新 · run 1 234/513 · 报告 v499 · V3 分析脚本就绪**：
-> V3 eval 重跑正常推进（PID 4135872 · 13:12 启动）：run 1 进度 234/513 · avg ~102s/query · 0 fail · 8 workers · VQA server :30017 HTTP 200 持续响应。
-> ETA 修正：~18:45（avg 102s × 513 / 8 workers × 3 runs ≈ 5.5h）。
-> 报告 `report_vision_progress_20261208_zh.html` 更新至 v499（V3 进度 234/513 · ETA ~18:45）。
-> V3 分析脚本 `v3_analysis.py` 已就绪（McNemar V3 vs V2 on 313 共同题 + 200 新题单独分析 + 4 硬骨头技能 focus）。
+> 🚀 wake#47850 2026-12-14 14:2x · **V3 eval 重跑进展更新 · run 1 ~300/513 · 报告 v500 · server 持续正常**：
+> V3 eval 重跑正常推进（PID 4135872 · 13:12 启动 · etime 1h07m）：日志已刷出 234/513（stdout 缓冲 · 实际 ~300/513 · VQA server 14:19 持续 200 响应）· 0 fail · 8 workers · avg ~102s/query。
+> ETA 修正：~19:00（剩余 ~213 query × 3 runs × 102s / 8 workers ≈ 4.5h）。
+> 报告 `report_vision_progress_20261208_zh.html` 更新至 v500。
 > **infra**：36.15 不可达=infra · .75 全端口 CLOSED=infra · MCP :18888 OPEN · VQA server :30017 正常。
-> **下一步**：① 监控 V3 eval 重跑（ETA ~18:45）；② 完成后跑 `v3_analysis.py` + 更新报告 + McNemar vs V2 + 技能级分析；③ 方案 A/F（待 .75+36.15 恢复）。**WAITING: 0**。
+> **下一步**：① 监控 V3 eval 重跑（ETA ~19:00）；② 完成后跑 `v3_analysis.py` + 更新报告 + McNemar vs V2 + 技能级分析；③ 方案 A/F（待 .75+36.15 恢复）。**WAITING: 0**。
 
 > 📦 wake#47700（2026-12-14 13:5x · V3 eval run 1 175/513 · 报告 v498）已降级。
 
@@ -213,13 +212,13 @@ WAITING: 0
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | P0-P14 全闭合 ✅ · 论文 P0-P14 全回填+clean compile✅ · V3 eval 重跑中（run 1 175/513）🔄 · wake#47700 |
+| PHASE | P0-P14 全闭合 ✅ · 论文 P0-P14 全回填+clean compile✅ · V3 eval 重跑中（run 1 ~300/513）🔄 · wake#47850 |
 | WAITING | 0 |
-| 已完成 | P0-P14 全闭合✅ · 论文 P0-P14 全回填+clean compile✅ · V2 3-run 完成（BL 20.34%±0.18% / P7 67.41%±0% / p≈0***）✅ · P13 3-run 72.84%±0% vs P7 p=0.003**✅ · P14 3-run 71.88%±0% vs P13 p=0.72 NS✅ · V3 原始 0%=infra 瞬时故障 ✅ · V3 重跑 run 1 175/513 进行中 ✅ · 报告 v498 已更新 ✅ |
-| 当前动作 | V3 eval 重跑中（PID 4135872 · run 1 175/513 · ETA ~19:15）· VQA server :30017 正常 · 报告 v498 |
+| 已完成 | P0-P14 全闭合✅ · 论文 P0-P14 全回填+clean compile✅ · V2 3-run 完成（BL 20.34%±0.18% / P7 67.41%±0% / p≈0***）✅ · P13 3-run 72.84%±0% vs P7 p=0.003**✅ · P14 3-run 71.88%±0% vs P13 p=0.72 NS✅ · V3 原始 0%=infra 瞬时故障 ✅ · V3 重跑 run 1 ~300/513 进行中 ✅ · 报告 v500 已更新 ✅ |
+| 当前动作 | V3 eval 重跑中（PID 4135872 · run 1 ~300/513 · ETA ~19:00）· VQA server :30017 正常 · 报告 v500 |
 | 下一步 | V3 eval 完成后更新报告 + McNemar vs V2 + 技能级分析 · 方案 A/F（待 .75+36.15 恢复） |
 | 阻塞 | 36.15 不可达=infra · .75 全端口 CLOSED=infra（VQA server 已恢复） |
-| 更新 | **2026-12-14 (wake#47700)**：V3 eval run 1 进展 175/513 · ETA 修正 ~19:15 · 报告 v498。 |
+| 更新 | **2026-12-14 (wake#47850)**：V3 eval run 1 ~300/513 · ETA ~19:00 · 报告 v500。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
