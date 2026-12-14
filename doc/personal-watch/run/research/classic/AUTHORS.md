@@ -13227,3 +13227,107 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档；无 A 级明文现行邮箱 ⇒ 暂不发信）** |
 | 备注 | 价值点：**分布式存储 / 系统** → serves **data**。 |
+
+### 974. Christopher J. C. H. Watkins（待跟踪 · 只建档 · Q-learning）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Christopher J. C. H. Watkins（姓名族属属英文 ⇒ 英文） |
+| 机构 | 论文时 **University of Cambridge**（据 OpenAlex #852 著录；现职未逐字核） |
+| 代表论文 | Q-learning（**#852**） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜） |
+| 主页 | 未核到现行个人主页 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档；无 A 级明文现行邮箱 ⇒ 暂不发信）** |
+| 备注 | 价值点：**强化学习 / TD 控制** → serves **posttrain / vision / harness**。 |
+
+### 975. Peter Dayan（待跟踪 · 只建档 · Q-learning）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Peter Dayan（姓名族属属英文 ⇒ 英文） |
+| 机构 | 论文时 **University of Edinburgh**（据 OpenAlex #852 著录）；现 **Max Planck Institute for Biological Cybernetics**（其旧 Gatsby/UCL 页 2026-12-14 重定向至 MPI 员工页，HTTP 200） |
+| 代表论文 | Q-learning（**#852**） |
+| 邮箱 | 未找到 A 级明文现行邮箱（MPI 员工页仅检到其他员工明文邮箱，本人邮箱未以明文出现 ⇒ 不猜） |
+| 主页 | <https://www.kyb.tuebingen.mpg.de/nc/employee/details/dayan.html>（HTTP 200，2026-12-14） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档；无 A 级明文邮箱 ⇒ 暂不发信）** |
+| 备注 | 价值点：**强化学习 / 计算神经科学** → serves **posttrain / vision**。 |
+
+### 976. Robert E. Shostak（待跟踪 · 只建档 · Byzantine Generals）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Robert E. Shostak（姓名族属属英文 ⇒ 英文） |
+| 机构 | 论文时 **SRI International**（据 OpenAlex #853 著录；现职未逐字核） |
+| 代表论文 | The Byzantine Generals Problem（**#853**） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜） |
+| 主页 | 未核到现行个人主页 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档；无 A 级明文现行邮箱 ⇒ 暂不发信）** |
+| 备注 | 价值点：**分布式容错 / 共识** → serves **data / harness / zhulong**。 |
+
+### 977. Marshall C. Pease（待跟踪 · 只建档 · Byzantine Generals）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Marshall C. Pease（姓名族属属英文 ⇒ 英文） |
+| 机构 | 论文时 **SRI International**（据 OpenAlex #853 著录；现职未逐字核） |
+| 代表论文 | The Byzantine Generals Problem（**#853**） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜） |
+| 主页 | 未核到现行个人主页 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档；无 A 级明文现行邮箱 ⇒ 暂不发信）** |
+| 备注 | 价值点：**分布式容错 / 共识** → serves **data / harness / zhulong**。 |
+
+### 978. Adam Paszke（待跟踪 · 只建档 · PyTorch）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Adam Paszke（姓名族属属英文/波兰 ⇒ 英文） |
+| 机构 | 据公开信息 **Google / University of Warsaw**（现职未逐字核）；个人页 `paszke.github.io` 2026-12-14 返回 `404` |
+| 代表论文 | PyTorch（**#854**） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜） |
+| 主页 | 未核到可访问现行个人主页（`paszke.github.io` 404） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档；无 A 级明文现行邮箱 ⇒ 暂不发信）** |
+| 备注 | 价值点：**深度学习框架 / 自动微分** → serves **pretrain / posttrain / harness**。 |
+
+### 979. Sam Gross（待跟踪 · 只建档 · PyTorch）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sam Gross（姓名族属属英文 ⇒ 英文） |
+| 机构 | 据公开信息 **Meta AI（FAIR）**（现职未逐字核） |
+| 代表论文 | PyTorch（**#854**） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜） |
+| 主页 | 未核到现行个人主页 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档；无 A 级明文现行邮箱 ⇒ 暂不发信）** |
+| 备注 | 价值点：**深度学习框架 / 自动微分** → serves **pretrain / posttrain / harness**。 |
+
+### 980. Francisco Massa（待跟踪 · 只建档 · PyTorch）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Francisco Massa（姓名族属属葡/英 ⇒ 英文） |
+| 机构 | 据公开信息 **Meta AI（FAIR）**（现职未逐字核） |
+| 代表论文 | PyTorch（**#854**） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜） |
+| 主页 | 未核到现行个人主页 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档；无 A 级明文现行邮箱 ⇒ 暂不发信）** |
+| 备注 | 价值点：**深度学习框架 / 视觉工程** → serves **pretrain / vision / harness**。 |
+
+### 981. Soumith Chintala（待跟踪 · 只建档 · PyTorch）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Soumith Chintala（姓名族属属印度/英 ⇒ 英文） |
+| 机构 | 据公开信息 **Meta AI（FAIR）**（PyTorch 联合作者/维护者；现职未逐字核） |
+| 代表论文 | PyTorch（**#854**） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜） |
+| 主页 | 未核到现行个人主页 |
+| X 账号 | 未找到 X（本轮未核，不猜） |
+| 状态 | **待跟踪（只建档；无 A 级明文现行邮箱 ⇒ 暂不发信）** |
+| 备注 | 价值点：**深度学习框架 / 开源工程** → serves **pretrain / posttrain / harness**。 |
