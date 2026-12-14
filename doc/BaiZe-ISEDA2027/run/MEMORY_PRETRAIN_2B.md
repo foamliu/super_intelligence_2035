@@ -1,4 +1,4 @@
-WAITING: 0 — **🟢 训练健康(iter=485587/700k@16:33·step~8.0s·loss avg20=1.4829·last=1.5151·grad-norm avg20=0.0837·last=0.0820·lr=1e-3·0NaN·0OOM·16GPU全活(.12 8×100%/75GB)·484k ckpt✅·L1 480k ✅Avg=60.75%·L2 480k ✅Avg=22.67%·MiniCPM5-2B参照✅L1=66.12%/L2=58.50%·chat_template✅V4.1同款已装·两autoqueue存活(L1 PID3110126·L2 PID2611414·sleeping等490k)·next ckpt=486k(~413步×8s≈55min→~17:28)·next eval=490k(~9.8h→~02:15 Dec15)·ETA~2027-01-03(剩余~214413步×8s≈19.9天)**
+WAITING: 0 — **🟢 训练健康(iter=485636/700k@16:37·TB step=485636·loss last=1.4660·avg20=1.7442·grad-norm last=0.0885·avg20=0.1265·lr=0.001·0NaN·0OOM·16GPU全活(.12 8×91-100%/75GB)·pretrain_launcher alive(PID2011681-84·.12 rank0 + .29 rank1·master_addr=10.239.2.12·blockwise FP8·flash)·484k ckpt✅(latest=iter_0484000)·L1 480k ✅Avg=60.75%·L2 480k ✅Avg=22.67%·MiniCPM5-2B参照✅L1=66.12%/L2=58.50%·chat_template✅V4.1同款已装·两autoqueue存活(L1 PID3110126·L2 PID2611414·sleeping等490k)·所有用户令已完成·无新ops令(ops inbox RUN366=posttrain非本线)·next ckpt=486k(~364步×8s≈49min→~17:26)·next eval=490k(~9.6h→~02:10 Dec15)·ETA~2027-01-03(剩余~214364步×8s≈19.8天)·**下轮**:监控训练+等490k ckpt触发L1+L2 eval**
 
 > MiniCPM5-2B 参照 L1 Avg=66.12% / L2 Avg=58.50%（llama.cpp, limit=100）
 
