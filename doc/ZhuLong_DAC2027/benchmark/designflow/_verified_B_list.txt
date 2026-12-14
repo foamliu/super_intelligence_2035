@@ -141,3 +141,4 @@ CmlTuneRegressionAuditProduce-001
 DOERankBuild-001
 EDA-Eval-DesignFlow-CosimRunBlockOpt-001	CosimRunBlockOpt-001	spice_sim	L1	k13	r2430
 EDA-Eval-DesignFlow-CTLESpec-001	CTLESpec-001	spice_sim	L1+L2.live	k16	r2431
+EDA-Eval-DesignFlow-CornerBlockGenProduce-001	CornerBlockGenProduce-001	spice_sim	L1	k13	r2432
