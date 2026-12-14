@@ -1,11 +1,12 @@
 WAITING: 0
 
-> 🚀 wake#47910 2026-12-14 16:08 · **V3 eval run 2 ~298/513 · 全部 [ok] · ETA ~18:40**：
-> V3 eval 重跑进展：run 1 ✅ 60.62%（311/513）· run 2 ~298/513 · 0 fail · VQA server :30017 正常（HTTP 200 · ~93s/query）·
-> v3_analysis.py 就绪（待 3-run 完成后执行）·
-> **infra**：36.15 :22/:3333 CLOSED=infra · .75 不可达=infra · MCP :18888 OPEN。
-> **下一步**：① 等 V3 3-run 完成（ETA ~18:40）；② 跑 `v3_analysis.py` + 更新报告 + McNemar vs V2 + 技能级分析；③ 方案 A/F（待 .75+36.15 恢复）。**WAITING: 0**。
+> 🚀 wake#47960 2026-12-14 16:20 · **V3 eval run 2 ~357/513 · 全部 [ok] · ETA ~18:30**：
+> V3 eval 重跑进展：run 1 ✅ 60.62%（311/513）· run 2 ~357/513 · 0 fail · VQA server :30017 正常（~92s/query · GPU7 36% util）·
+> v3_analysis.py 就绪（待 3-run 完成后执行）· V2 scored 文件齐全（p13_v2_full_run{1,2,3}_scored.json）·
+> **infra**：36.15 :22 CLOSED=infra · .75 :22 CLOSED=infra · MCP :18888 OPEN · 方案 A/F 仍阻塞。
+> **下一步**：① 等 V3 3-run 完成（ETA ~18:30）；② 跑 `v3_analysis.py` + 更新报告 + McNemar vs V2 + 技能级分析；③ 方案 A/F（待 .75+36.15 恢复）。**WAITING: 0**。
 
+> 📦 wake#47910（2026-12-14 16:08 · V3 eval run 2 ~298/513 · ETA ~18:40）已降级。
 > 📦 wake#47900（2026-12-14 16:0x · V3 eval run 1 ✅ 60.62% · run 2 ~238/513 · 报告 v502）已降级。
 > V3 eval 重跑进展：**run 1 ✅ 完成 60.62%（311/513）** · L1=81.05% L2=53.23% L3=58.53% ·
 > 硬骨头：amplitude_pp=39.02% protocol_ack=28.07% duty_cycle=50% glitch_position=57.75% ·
