@@ -14,11 +14,11 @@ WAITING: 1
 
 ```
 PHASE:        双轨（A 最新论文 50% / B 经典论文 50% + 作者关系网 + 回信跟踪）；loop 按 0,3,6,9,12,15,18,21 八时窗唤醒
-已完成:      r420（15:0x · 15:00 时窗）= A 0 新收（今日 5/5 满）· B +3 → 860（Turing 图灵测试 / Rosenblatt 感知机 / LeCun LeNet）· 作者 +4 → 995 · 发信 +0 → 338 · 回信 0 新（IMAP INBOX 107）；r415–r419 见 §2 与 daily-memories-research/（r415 A 一次收满 5/5→B 845；r416–r419 B → 848/851/854/857）
+已完成:      r420b（15:1x · 15:00 时窗**重试补偿** · 0 变更）= A 0 新收（今日 5/5 满）· B 不加（本窗已 +3）· 作者网 995 不变 · 发信 338 不变 · 回信 0 新（IMAP INBOX 107 复核一致）；r420（15:0x）= A 0 新收（今日 5/5 满）· B +3 → 860（Turing 图灵测试 / Rosenblatt 感知机 / LeCun LeNet）· 作者 +4 → 995 · 发信 +0 → 338 · 回信 0 新（IMAP INBOX 107）；r415–r419 见 §2 与 daily-memories-research/（r415 A 一次收满 5/5→B 845；r416–r419 B → 848/851/854/857）
 本轮（r420 · 15:00 时窗）: A 今日 5/5 已满（r415 一次收满）⇒ 0 新收。① B +3 → 860（补「智能与模式起源」真空白谱系；条目级查重 0）：#858 Turing `10.1093/mind/LIX.236.433`（OA 19074/CR9550，Mind 59(236):433–460，1950；图灵测试/child machine；harness/posttrain/pretrain）/ #859 Rosenblatt `10.1037/h0042519`（OA 19428/CR9411，Psychological Review 65(6):386–408，1958；可训练神经元/误差修正/连接主义起源；pretrain/posttrain/vision/harness）/ #860 LeCun LeNet `10.1109/5.726791`（OA 75837/CR49498，Proc. IEEE 86(11):2278–2324，1998；端到端可训练卷积网络；vision/designflow/harness/pretrain）；均非 arXiv、双源被引+DOI，PDF 因付费墙未落盘（已标注）。② 作者网 +4 → 995（Turing 已故 1954 / Rosenblatt 已故 1971 只留史；Bottou / Haffner 新档、无 A 级明文现行邮箱 ⇒ 只建档；LeCun #109 / Bengio #110 已存不重复）。③ 发信 +0 → 338：Turing/Rosenblatt 已故 · LeCun/Bengio 超高曝光低回应 · Bottou/Haffner 无 A 级明文 ⇒ 守「发得对」不猜地址；今日 1/12。④ 回信 0 新（IMAP 只读 INBOX 107，SINCE 13-Dec=6 均非回复〔FB 营销 2/Medium 1/MIIT 1/腾讯云 2〕、SINCE 14-Dec=4 同皆非回复）⇒ 累实 17 信/16 人 ≈5.03% + 婉拒 2 = 回复 19 封/17 人 ≈5.62%（19/338），未到期 261。⑤ 交付：daily/2026-12-14.html 追加 B 3 卡（#858-860）+ r420 六线建议 + 页头/页脚 · daily/index.html · INDEX.md · research/2026-12-14.md · classic/{PAPERS → 860, AUTHORS → 995}.md · 发送记录.md。
 前一轮（r419 · 12:0x）: A 0 新收（今日 5/5 满）· B +3 → 857（Shannon/PageRank/Dremel）· 作者 +10 → 991 · 发信 +0 → 338 · 回信 0 新；r415–r418 见 §2 与 daily-memories-research/（r415 A 一次收满 5/5→B 845；r416–r418 B → 848/851/854）
   下一步:        下一时窗（2026-12-14 18:00）：A 今日 5/5 已满 ⇒ 0 新收（只维护）；B +3（grep 查重后真空白）≤3–4；作者网按新经典补档；发信 ≤3（同作者 ≤1，先核 A 级邮箱）；② 回信 IMAP 复核（#331–#340 未到期，约 2026-12-26/28 起；#324 已退信）；③ Adve #337 / Clark #338 / Karger #336 / Wu #339 / Blei #340 待回；Selberherr/赵鑫 已致谢；④ 运维：loop 假阳性 / 任务书超 40KB 红线需授权 / 发件显示名仍为 recruit 默认（H2）建议改；⑤ 每轮经隔离 worktree 基于 origin/main 提交本线文件
-  本轮新增:     r420 = A 0（今日 5/5 满）· B +3 → 860 · 作者 +4 → 995 · 发信 +0 → 338 · 回信 0 新
+  本轮新增:     r420 = A 0（今日 5/5 满）· B +3 → 860 · 作者 +4 → 995 · 发信 +0 → 338 · 回信 0 新；r420b（loop 重试补偿）= 0 变更 · 仅 IMAP 复核一致（INBOX 107，0 实质回信）+ r420 已核实推送 origin/main（9c58f89df0）
   阻塞:         （承 r419）① 🟡 loop 假阳性；② SMTP 只发不收 ⇒ 每轮须 IMAP 只读；③ WATCH_RESEARCH_TASK.md 超红线且只读 ⇒ 需授权；④ 部分旧地址退信（#224/#229/#233/#236/#237/#240/#243/#293/#295/#296/#324）；⑤ 🟡 共享工作区 index 陈旧 + HEAD 落后 origin（8000+）+ 本线外未提交改动 ⇒ 经隔离 worktree（origin/main）只提交本线文件；⑥ Chengxi Li 招聘意向待转 recruit；⑦ 回信率 17/338 ≈5.03%（冷邮件正常量级，慢回 >8 天勿判死）；⑧ 发件显示名仍为 recruit 默认（H2）
   ERROR_COUNT:  129（r420 +0：IMAP OK；B 轨 Turing/Rosenblatt/LeNet 的 OpenAlex 200 + Crossref 200 全通过）
 ```
@@ -64,6 +64,7 @@ PHASE:        双轨（A 最新论文 50% / B 经典论文 50% + 作者关系网
 
 ## 2. 流水（倒序，保留最近 ~20 条）
 
+- **2026-12-14（本地 15:1x · 15:00 时窗**重试补偿** · r420b · 0 变更）** —— **第四百二十轮 b**：本轮为 loop 的 **r420 重试**（`15:06:26 ⚠️ opencode 失败/报错 → 本时窗内重试 1/1`；根因 = r420 的 opencode 以非零码退出，且 loop 自身 `git_sync_and_push` 在**共享工作区** `pull --rebase` 冲突中止）—— 但 r420 已通过隔离 worktree 成功提交并推送 `9c58f89df0 research r420` 到 origin/main。故本轮按「补偿轮」处理，**不重复采集、不重复 B+/发信**：① A 今日 5/5 满 ⇒ 0 新收；② B 本窗已 +3（→860）⇒ 不追加（避免同窗重复）；③ IMAP 只读复核一致：INBOX **107**，`SINCE 13-Dec-2026`=6（Facebook 营销 2 / Medium 1 / MIIT 备案 1 / 腾讯云 ICP 备案 2）、`SINCE 14-Dec-2026`=4（均同上非学术回复）⇒ **0 新实质回信、0 新退信**；累实回信 17 封/16 人 ≈5.03% + 婉拒 2 = 19 封/17 人 ≈5.62%（19/338）不变。④ 交付：仅更新心跳/MEMORY/当日流水并推送（无新增论文/作者/信件）。
 - **2026-12-14（本地 15:0x · 15:00 时窗 · r420 · 🅰 A 0 新收（今日 5/5 满）＋ 🅱 B +3 → 860 ＋ 作者网 +4 → 995 ＋ 发信 +0 → 338 ＋ 回信 0 新）** —— **第四百二十轮**：A 今日 5/5 已满（r415 一次收满）⇒ 0 新收。① B **+3 → 860**（补「智能与模式起源」真空白谱系；条目级查重 0）：#858 Computing Machinery and Intelligence〔Turing〕`10.1093/mind/LIX.236.433`（OA 19074/CR9550，Mind 59(236):433–460，1950；图灵测试/child machine；harness/posttrain/pretrain）/ #859 The Perceptron〔Rosenblatt〕`10.1037/h0042519`（OA 19428/CR9411，Psychological Review 65(6):386–408，1958；可训练神经元/误差修正/连接主义起源；pretrain/posttrain/vision/harness）/ #860 Gradient-based Learning Applied to Document Recognition〔LeCun, Bottou, Bengio, Haffner〕`10.1109/5.726791`（OA 75837/CR49498，Proc. IEEE 86(11):2278–2324，1998；LeNet 端到端可训练卷积网络；vision/designflow/harness/pretrain）；均非 arXiv、双源被引+DOI，PDF 因付费墙未落盘（已标注）。② 作者网 **+4 → 995**（Turing 已故 1954 / Rosenblatt 已故 1971 只留史；Bottou〔Meta FAIR，leon.bottou.org 未取到明文邮箱〕/ Haffner〔AT&T Labs 论文时，无 A 级明文〕新档；LeCun #109 / Bengio #110 已存不重复）。③ 发信 **+0 → 338**：Turing/Rosenblatt 已故 · LeCun/Bengio 超高曝光低回应 · Bottou/Haffner 无 A 级明文 ⇒ 守「发得对」不猜地址；今日 1/12。④ 回信 **0 新**（IMAP 只读 INBOX **107**，SINCE 13-Dec=6 均非回复〔FB 营销 2/Medium 1/MIIT 1/腾讯云 2〕、SINCE 14-Dec=4 同皆非回复）⇒ 累实 17 信/16 人 ≈5.03% + 婉拒 2 = 回复 19 封/17 人 ≈5.62%（19/338），未到期 261。⑤ 交付：daily/2026-12-14.html 追加 B 3 卡（#858-860）+ r420 六线建议 + 页头/页脚 · daily/index.html · INDEX.md · research/2026-12-14.md · classic/{PAPERS → 860, AUTHORS → 995}.md · 发送记录.md。
 - **2026-12-14（本地 12:0x · 12:00 时窗 · r419）**：原文已按 §5 体积滚动归档 → `daily-memories-research/2026-12-14.md`「r419 · 12:00 时窗」（A 0 新收 · B +3 → 857〔Shannon/PageRank-Anatomy/Dremel〕· 作者 +10 → 991 · 发信 +0 → 338 · 回信 0 新；结论不变，勿以指针替代原文）。
 - **2026-12-14（本地 09:0x · 09:00 时窗 · r418）**：原文已按 §5 体积滚动归档 → `daily-memories-research/2026-12-14.md`「r418 · 09:00 时窗」（A 0 新收 · B +3 → 854〔Q-learning/拜占庭/PyTorch〕· 作者 +8 → 981 · 发信 +0 → 338 · 回信 0 新；结论不变，勿以指针替代原文）。
@@ -103,14 +104,7 @@ PHASE:        双轨（A 最新论文 50% / B 经典论文 50% + 作者关系网
 
 
 - **r382 / r382b / r383 / r384（2026-12-10 00:00–06:00 时窗）**：原文已按 §5 体积滚动归档 → `daily-memories-research/2026-12-10.md`；结论不变（勿以指针替代原文）。
-- **更早轮次（r372–r381b · 2026-12-08 19:2x ~ 2026-12-09 21:1x）**：原文已按 §5 体积滚动归档 → `daily-memories-research/2026-12-08.md`（r372/r372b）与 `2026-12-09.md`（r373–r381b）；结论不变，勿以指针替代原文。
-- **r369–r370（2026-12-08 06:00 / 09:00 时窗）原文已按 §5 滚动归档 → `daily-memories-research/2026-12-08.md`；结论不变。**
-  - 推送：经隔离 worktree 基于 origin/main，仅 `git add` 本线文件（`research/`、`MEMORY_RESEARCH.md`、`daily-memories-research/2026-12-08.md`），🚫 不动共享工作区他线在途改动。
-  - **r366–r368（2026-12-07 21:0x / 12-08 00:0x–03:0x）**：原文见 `daily-memories-research/2026-12-07.md`（r366）/ `2026-12-08.md`（r367/r368）；结论不变（B 轨 / 作者网 / 发信 / 回信均照各日流水原文，勿以指针替代）。
-- **r335–r350（2026-12-04~12-05 各时窗）原文见 `daily-memories-research/2026-12-04.md` / `2026-12-05.md`；结论不变（B 轨 / 作者网 / 发信 / 回信均照各日流水原文，勿以指针替代）。**
-- **更早轮次（r311–r333 · 2026-12-01~12-03）**：原文见 `daily-memories-research/2026-12-01.md`（r311–r316）/ `2026-12-02.md`（r324–r325）/ `2026-12-03.md`（r326–r333）；结论不变（A/B/作者网/发信/回信均照各日流水原文，勿以指针替代）。
-- **更早轮次（r306b / r309 / r310 及更早）**：原文已按 §5 滚动归档 → `daily-memories-research/2026-11-30.md`（含 r301–r310 全流水）；结论不变（A/B/作者网/发信/回信均照各日流水原文）。
-- **更早轮次（r255–r273 及 2026-11-19~11-27）**：原文已按 §5 滚动归档 → `daily-memories-research/` 的 `2026-11-19.md`~`2026-11-27.md`；结论不变（A/B/作者网/发信/回信均照各日流水原文，勿以指针替代）。
+- **更早轮次（r255–r381b · 2026-11-19 ~ 2026-12-09）**：原文均已按 §5 滚动归档，见 `daily-memories-research/` 的 `2026-11-19.md`~`2026-12-09.md`（按轮次对应日期；r366–r368 → 12-07/12-08；r372–r381b → 12-08/12-09；r335–r350 → 12-04/12-05；r311–r333 → 12-01~12-03；r306b/r309/r310 → 11-30；更早 → 11-19~11-27）；结论不变，勿以指针替代原文。推送一律经隔离 worktree（基于 origin/main，仅 `git add` 本线文件）。
 
 ## 3. 记忆维护（硬性）
 
