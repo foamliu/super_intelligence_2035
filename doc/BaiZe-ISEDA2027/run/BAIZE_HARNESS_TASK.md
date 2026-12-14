@@ -1,6 +1,25 @@
 # BAIZE_HARNESS_TASK.md
 
-### 🔴 用户令（2026-12-14 · **最新**）· **设计并落地 429 自适应回退机制：降到最优并发、标记 infra 空 patch 重跑**
+### 🔴 用户令（2026-12-14 · **最新**）· **TerminalBench 三阻塞已拍板，继续推进**
+
+> **用户原话**（回应 harness 的 TB 三阻塞）：
+> 1. 「terminal bench 2.1 的确是 89 个任务，是我记错了。」（即 82 → 89，n_cases=89）
+> 2. 「6 臂跟前面 SWE-bench 保持一致。」（即 zhulong×4 + cline-patched + qiming，共 6 臂，与 6x500 消融同构）
+> 3. 「没写就开始写嘛。」（TB launch/eval 脚本还没落地，直接写，别等）
+
+**要求（更新 TB 方案）**：
+1. **题量**：TerminalBench 2.1 = **89 个任务**（不是 82），n_cases=89。
+2. **6 臂**：与 SWE-bench 6x500 完全一致 —— arm0/1 zhulong 无policy low/medium、arm2/3 zhulong-policy low/medium、arm4 cline-patched medium、arm5 qiming N/A。
+3. **launch/eval 脚本**：立即写，不复用 SWE-bench 的 `run_verified_full.py`（那是 SWE-bench 专用）。TB 有自己的任务形态（task-name__随机后缀，数据在 `terminalbench/jobs_*/` + TB dataset 源 `/nas_train/app.e0031982/code/agent-arena/terminalbench`）。
+4. **模型**：doubao-seed-2.0-pro-cloud（端口段 9150-9155，run_tag 1214_doubao_tb6x89）。
+5. **框架沿用**：key 从 model_keys.json 读、trace 按 run_tag 隔离落 NFS、报告带归档信息节、429 自适应回退（承接上一条令）。
+6. 更新 `experiment_registry.json` 里 TB 那组：n_cases 82→89、去掉 TODO、launcher 指向新的 TB 脚本。
+
+**WAITING: 0（立即执行）**。写 TB launch/eval 脚本 → 更新 registry → 可先 canary（1 题）验证 TB 流程 → 报告可启动状态，等用户确认后放全量（或直接放，若 canary 干净）。
+
+---
+
+### 🔴 用户令（2026-12-14 · **次新**）· **设计并落地 429 自适应回退机制：降到最优并发、标记 infra 空 patch 重跑**
 
 > **用户原话**（三段合并）：
 > 1. 「在白天所有的 key 都可能 429，这就需要 harness 设计一个回退机制：遇到 429 就降低并发甚至暂停一段时间，并且标记这个 case 是 infra 导致的空 patch 需要重跑。」
