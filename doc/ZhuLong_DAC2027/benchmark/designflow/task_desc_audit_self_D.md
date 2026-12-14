@@ -2,7 +2,7 @@
 
 > **执行令**：2026-12-03 运维通知（参照 shard C 方法论自查 D shard Lite-500 case 128 条）
 > **方法论**：`/nasdata/app.e0031982/code/EDA-Flow-Bench/case_review_domains/task_desc_audit/task_desc_audit_methodology_for_ABD.md`
-> **本轮抽样**：13 条（覆盖 3 domain × L1-only / L2.live 两类 judge_layers），不插队、与既有工作流并行
+> **本轮抽样**：16 条（覆盖 3 domain × L1-only / L2.live 两类 judge_layers），不插队、与既有工作流并行
 > **证据源**：case JSON（prompt / attachments / metadata.trace_source / test_rationale）双源核对；trace 全文回溯标注 evidence-limited（session 在 hfhds211/hfeg0plg* 等远端机，非 .75 本地，本轮未 ssh relay，anchor 以 trace_source metadata 一致性为准，方法论 §7.2）
 
 ## 一、总览
@@ -12,9 +12,9 @@
 | S1 | 0 | 无锚点伪造/缺失、无 EDA 核心能力未披露剥离 |
 | S2 | 0 | 无核心推理预喂、无错误事实断言、无 trace_source 冲突、无任务陈述缺失 |
 | S3 | 2 | 观察项（题面过薄依赖 task_brief / 意图部分收窄），不阻塞 |
-| OK | 11 | — |
+| OK | 14 | — |
 
-**问题率**：S1+S2 = 0/13 = 0%（本轮抽样）。C 外推期望 7-9 条 S1/S2；本轮抽样未命中，后续轮次继续补抽至 10-15 条覆盖更广。
+**问题率**：S1+S2 = 0/16 = 0%（本轮累计）。C 外推期望 7-9 条 S1/S2；本轮抽样未命中，后续轮次继续补抽至 10-15 条覆盖更广。
 
 **重点结论（waveform 看图红线）**：D shard waveform 域的 vision 题（WaveView-002 / TempSelWaveform-001）为**真·看图题**——prompt 显式「请直接看图」「图中无任何数据标签」「不要尝试用脚本解析图中的原始数据」，判分器校验读图数值（容差）。**未发现「看图被降级成读 .rep/CSV/Tcl」的 S1 红线问题**（AGENTS.md §7.4 红线第 1 条守住）。
 
@@ -35,13 +35,16 @@
 | RonMismatchMd0-001 | waveform | L1 | ✓clarawu@hfeg0pkn004 mc839 | ✓如实(.md0 解析) | ✓ | ✓ | OK | RON mismatch 从 FineSim 蒙卡 .md0 计算；anchor(/proj 路径+定义)忠实 |
 | WvDispCfg-001 | waveform | L1 | ✓jackjia@hfeg0pkn003 mc385 | ✓如实(配置生成) | ✓ | ✓三件套 schema 全 | OK | WaveView 信号显示配置生成器；jackjia 两痛点原话引用 |
 | DDR5CmdSeqFind-001 | analog_context | L1 | ✓t0002470@hfeg0pkn004 mc379 | ✓如实(pattern 解析) | ✓任务陈述在(找 VrefCS→MRR) | △prompt 仅 103 字符 | S3 | prompt=用户原话一句+引用 /proj 生产路径，未在 prompt 内指引附件位置(§1 软约束，旧题不追溯)；deliverable schema 在 task_brief.md(随附件给 SUT)。任务陈述本身存在，非 S2 缺失。建议后续补一句附件指引 |
+| AutoCellRmAvPf-001 | analog_context | L1 | ✓e0014566@hfeg0pkn005 mc328 | ✓(pyAether API 链,非剥离) | ✓ | ✓6 要求+陷阱 cell+输出 schema | OK | autovia/powerfill cell 清理；真实 pyAether 链(aeOpenDesign/emyGetAllInstHeaders/dbDelete/dbSaveCV)；B=BCenterDQ 期望删 11≠A 的 8，anti-hardcode (k) 显式校验 ≠8，智力核心(名规则区分陷阱 cell)未预喂 |
+| RsCalcCpSync-001 | analog_context | L1 | ✓e0014566@hfeg0pkn001 mc334 | ✓如实(config 文本同步) | ✓ | ✓多约束+输出格式+edge case | OK | rscalc.config checkPoints source→target 同步；纯文本处理但忠实真实工程意图(rscalc 流程踩坑)；B=12 tuple+rogue net vpp!≠A，anti-hardcode ③⑩ 校验 B 计数+rogue 告警 |
+| NetlistSVSDiff-001 | schematic_netlist | L1 | ✓shanliny@hfeg0plg53 mc262(112 msgs) | ✓如实(网表结构 diff) | ✓ | △prompt 一行+task_brief schema | OK(lean) | CDL↔netlist 结构对比(SVS)；prompt=用户原话一行(trace-faithful)，task_brief+attachment desc 补 schema；B=CY256X288/LATCH/DEC/WLDRV 与 A 的 CX256X288/LCNTBUF/CMUX/SA 结构不相交，anti-hardcode ⑩ 校验 B 名在/A 名不在；附件 desc 描述 A 结构(SUT 可独立读文件验证)，非 B 答案预喂 |
 
 ## 三、四类判据自查结论
 
-- **判据1（trace 锚点）**：13/13 case 均带真实 trace_source（user@host + session_file + match_count + real_task_summary），prompt 中用户原话/路径/工具/指标与 metadata 一致。无伪造/缺失/冲突。
-- **判据2（EDA 退化纯 Python）**：离线化 case（ClampLeakPwrAnalyze / MillerOpampTopoAudit / PortMismatchDiag 等）均在 prompt 中诚实披露「离线 Python / 自含模型 / 无需 SPICE」，无错误事实断言辩护。waveform vision 题保留真·看图，未剥离。
-- **判据3（核心推理预喂 / 锚点硬伤）**：未发现预喂。reframe 理由均基于可验证事实（/rundata 不可读→B-grade 资产，诚实标注）。trace_source 与题面引用一致。任务陈述自含（DDR5CmdSeqFind 的陈述在用户原话里，schema 在 task_brief）。
-- **判据4（题面过薄 / 意图缩水）**：DDR5CmdSeqFind-001 prompt 偏薄（S3，task_brief 补全）；MillerOpampTopoAudit-001 意图部分收窄（lean OK）。其余题面自含。
+- **判据1（trace 锚点）**：16/16 case 均带真实 trace_source（user@host + session_file + match_count + real_task_summary），prompt 中用户原话/路径/工具/指标与 metadata 一致。无伪造/缺失/冲突。
+- **判据2（EDA 退化纯 Python）**：离线化 case（ClampLeakPwrAnalyze / MillerOpampTopoAudit / PortMismatchDiag / RsCalcCpSync 等）均在 prompt 中诚实披露「离线 Python / 自含模型 / 无需 SPICE / config 文本同步」，无错误事实断言辩护。AutoCellRmAvPf 保留真实 pyAether API 链。waveform vision 题保留真·看图，未剥离。
+- **判据3（核心推理预喂 / 锚点硬伤）**：未发现预喂。reframe 理由均基于可验证事实（/rundata 不可读→B-grade 资产，诚实标注）。trace_source 与题面引用一致。任务陈述自含（DDR5CmdSeqFind 的陈述在用户原话里，schema 在 task_brief）。3 条新增 case 的 hidden B 均与 A 结构性不相交（AutoCellRmAvPf B 删 11≠A 8 / RsCalcCpSync B 12 tuple+rogue vpp! / NetlistSVSDiff B CY256/LATCH/DEC/WLDRV vs A CX256/LCNTBUF/CMUX/SA），anti-hardcode 条件显式校验 B 专属特征，无 B 答案预喂。
+- **判据4（题面过薄 / 意图缩水）**：DDR5CmdSeqFind-001 prompt 偏薄（S3，task_brief 补全）；MillerOpampTopoAudit-001 意图部分收窄（lean OK）；NetlistSVSDiff-001 prompt 一行(trace-faithful)+task_brief 补 schema（lean OK）。其余题面自含。
 
 ## 四、修复
 
@@ -51,5 +54,5 @@
 
 ## 五、后续
 
-- 本轮 13/128，后续轮次继续抽 2-3 条（优先补 schematic_netlist 老题 k<12 与 analog_context 分析题），目标累计 30+ 条覆盖更广后再下结论。
+- 本轮 16/128，后续轮次继续抽 2-3 条（优先补 schematic_netlist 老题 k<12 与 analog_context 分析题），目标累计 30+ 条覆盖更广后再下结论。
 - 若有条件，对 waveform vision 题（WaveView-002 / TempSelWaveform-001）做一次 .75→hfhds211 ssh relay 的 trace 全文回溯，把 evidence-limited 升级为 fully-verified。
