@@ -18,9 +18,28 @@ RUN_TAG = "1213_deepseek6x500"
 BASE = os.path.dirname(os.path.abspath(__file__))
 VF = os.path.join(BASE, "swebench_verified_full")
 
+def _no_usage_tokens(o: dict) -> bool:
+    """True if the prediction consumed zero tokens (API never returned a real
+    completion) => infra (quota/rate-limit before any generation)."""
+    u = o.get("usage")
+    if not isinstance(u, dict):
+        return True
+    for k in ("total_tokens", "input_tokens", "output_tokens",
+              "prompt_tokens", "completion_tokens"):
+        if (u.get(k) or 0) > 0:
+            return False
+    return True
+
+
 def main():
     targets = []
-    # arm0-4 (run_verified_full.py): _quota_blocked=True + empty patch + _rerun_done
+    # arm0-4 (run_verified_full.py): delete empty-patch predictions that are
+    # clearly infra so is_predicted() re-runs them on resume:
+    #   1. _quota_blocked==True (429/quota leaked into stdout)
+    #   2. empty patch + zero usage tokens (gw_proxy swallowed the 429 -> the
+    #      harness never saw "429", so _quota_blocked stays False, but no tokens
+    #      were consumed = the model never actually ran). wall>10 marks these as
+    #      predicted-permanently (data loss) unless deleted here.
     for arm in range(5):
         d = os.path.join(VF, f"predictions_ablate_{arm}_{RUN_TAG}")
         for f in sorted(glob.glob(os.path.join(d, "*.json"))):
@@ -31,7 +50,13 @@ def main():
             if not isinstance(a, list):
                 a = [a]
             for o in a:
-                if o.get("_quota_blocked") and not (o.get("model_patch") or ""):
+                patch = (o.get("model_patch") or "").strip()
+                if patch:
+                    continue
+                if o.get("_quota_blocked"):
+                    targets.append(f)
+                    break
+                if _no_usage_tokens(o):
                     targets.append(f)
                     break
 
