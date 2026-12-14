@@ -133,3 +133,4 @@ DcSimSetupFromRef-001
 CfgMemNetlistExplain-001
 EDA-Eval-DesignFlow-CmlTuneRegressionAuditProduce-001	CmlTuneRegressionAuditProduce-001	characterization	L1	k11	r2423
 EDA-Eval-DesignFlow-CmlWckTopTunerProduce-001	CmlWckTopTunerProduce-001	spice_sim	L1	k10	r2424
+EDA-Eval-DesignFlow-CmpLogReportMod-001	CmpLogReportMod-001	characterization	L1	k15	r2425
