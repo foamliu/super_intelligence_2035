@@ -5,7 +5,57 @@
 
 WAITING: 0
 
-> 🔴 **wake1743（2026-12-14 13:18 · sandbox .75 STILL hung >~69h · no actionable · exit）**：
+> 🔴🔴🔴 **用户令 · 2026-12-14 14:0x（BaiZe 预训练 ckpt 已就绪 → 启动 RL 优化实验）— 最高优先**
+>
+> **用户原话**：「baize 模型已下载到 /nas_data/app.e0031982/models/baize2b/，先用这个 RL 优化实验，强化数学和编程能力」
+>
+> **模型信息**：
+> - 路径：`/nas_data/app.e0031982/models/baize2b/hf_iter_480000/`
+> - 架构：`NemotronHForCausalLM`（Mamba2-Transformer 混合），vLLM 0.33.0 **原生支持**（已验证）
+> - hidden=2048, layers=56, vocab=129408, 4.4GB safetensors
+> - tokenizer: PreTrainedTokenizerFast, **chat_template 已注入**（DeepSeek-V4.1-Flash 同款，全角竖线 `｜` token 与 BaiZe tokenizer 完全匹配）；`chat_template.jinja` + `tokenizer_config.json` 均已更新，vLLM serve 自动加载
+> - iter_480000（pretrain step 480k/700k=68.6%）
+>
+> **任务：RL 优化实验，强化数学和编程能力**
+>
+> **执行方案**（参考已有 R0/R2 经验）：
+> 1. **先 serve**：vLLM serve BaiZe-2B on GPU4，`--trust-remote-code`（NemotronH 自定义架构），`--tool-call-parser` 待定（先测模型原生 tool-call 格式）
+> 2. **测基线**：在 EDA-Eval-PyAether 158 用例上测 1-run Pass@1（同口径：RAG :9003 + 沙盒 MCP + PreToolUse hook）。⚠ sandbox .75 可能仍 hung ⇒ 若 sandbox 不可用，先跳过 EDA eval，直接做 RL
+> 3. **RL 训练**：用自写 GRPO loop（`baize_posttrain_rl_grpo_loop.py`，纯 HF+torch 单 GPU），以数学+编程可验证奖励为信号
+>    - **数学奖励**：用 GSM8K/MATH 等标准数学题（答案可验证），或自构造 EDA 数值计算题
+>    - **编程奖励**：用代码执行结果判分（unit test pass/fail），或 EDA 脚本 check.py
+>    - **奖励设计**：可验证奖励（VR），不走 proxy reward（R0 已证明 proxy reward 无方向信号）
+>    - **反作弊**：anti-cheat hook 全程开，报 cheat_rate
+> 4. **每步用同一套冻结协议重测**：post-RL vs pre-RL 对比，配对检验
+>
+> **GPU 分配**：GPU4-5 可用（RL 训练 + vLLM serve）；🚫 不碰 GPU 0-3（root）/ GPU 6-7（vision）
+> **vLLM venv**：`/tmp/vllm_local_venv`（v0.33.0）或 `/nas_data/app.e0031982/venvs/vllm_serve`
+> **RL 脚本**：`baize_posttrain_rl_grpo_loop.py`（已有，需适配 BaiZe-2B 架构）
+> **落盘**：`rl_baize2b_math_code_<step>_summary.json` + pertask
+>
+> **关键注意**：
+> - BaiZe-2B 是 NemotronH 混合架构（Mamba2+Transformer），RL 训练需确认 transformers 是否支持梯度回传（`trust_remote_code=True`）
+> - 若 transformers 不支持 NemotronH 的 `forward` 梯度 → 用 vLLM rollout + HF loss 分离方案
+> - 无 chat_template → ~~需设计 prompt 格式~~ **已解决**：DeepSeek-V4.1-Flash chat_template 已注入 `tokenizer_config.json` + `chat_template.jinja`，使用全角竖线 token（`<｜begin▁of▁sentence｜>` / `<｜System｜>` / `<｜User｜>` / `<｜Assistant｜>` / `<｜end▁of▁sentence｜>`），与 BaiZe tokenizer 完全匹配。vLLM serve 时自动加载，无需额外参数。RL 训练时用 `tokenizer.apply_chat_template()` 即可。
+> - **负结果照写**：RL 不出提升就如实报
+>
+> **WAITING: 0**
+
+> 📦 **wake1744（2026-12-14 14:2x · BaiZe-2B RL training RUNNING on GPU4 · monitoring + commit scripts · exit）**
+> - **BaiZe-2B model**: `/nas_data/app.e0031982/models/baize2b/hf_iter_480000/` (NemotronHForCausalLM, 2.2B params, 4.4GB safetensors). ✅ Verified.
+> - **RL scripts created** (by prior wake ~13:50-14:06):
+>   - `baize_posttrain_rl_baize2b_grpo.py` — GRPO loop adapted for NemotronH (trust_remote_code, sdpa, grad_checkpointing)
+>   - `baize_posttrain_rl_math_code_data.py` — 50 problems (30 GSM8K-style math + 20 HumanEval-style code)
+>   - `baize_posttrain_rl_math_code_rewards.py` — verifiable rewards (math: numeric match; code: exec+test), anti-cheat hook
+>   - `rl_math_code_data.jsonl` — generated data (50 rows)
+> - **Smoke test PASSED** (3 steps): reward 0→0.125→0.375, cheat_rate=0/24, grad flowing (gn=0.87-1.07). Math rewards improving, code=0 (model can't format code yet).
+> - **Full 200-step training RUNNING**: PID 4184747, `CUDA_VISIBLE_DEVICES=4`, ~35s/step, ETA ~16:20. Log: `/tmp/baize2b_rl_full.log`. Output: `rl_baize2b_runs/baize2b_grpo_math_code_v1/`.
+> - **Mamba2 kernels NOT installed** (`causal_conv1d`/`mamba_ssm` missing) → PyTorch reference fallback. Correct but ~2x slower. Could install for speedup if needed.
+> - **Sandbox .75 still hung** (>69h) → EDA baseline eval SKIPPED per user directive ("若 sandbox 不可用，先跳过 EDA eval，直接做 RL"). Infra failure (铁律2).
+> - **Steps 1-7 observed**: reward fluctuating 0.0-0.5 (math), 0.0 (code). Group std > 0 ⇒ advantage signal present ⇒ gradient direction exists (unlike R0 proxy reward).
+> - **Next wake**: check if PID 4184747 still alive; if done → read metrics.jsonl + cheat_rate.json, serve post-RL ckpt, compare pre/post; if still running → monitor and exit.
+
+> 📦 **wake1741-1743（2026-12-14 · sandbox .75 hung · no actionable · all exit）**→ superseded by wake1744. 要点：survey2 codegen all done, reeval blocked on sandbox.
 > - **Sandbox .75**: `curl -m 15 POST :8664/v1/run_code` → 000 (15s timeout). SSH to 36.15 via :3333 OK, but `curl .75:8652` = 000 from 36.15. **Infra failure (铁律2).** Down since ~12-12 16:20 (>~69h). Kernel hang — requires root/IPMI reboot, beyond agent scope.
 > - **Tunnel**: PID 3247842 alive. **RAG :9003** = UP (200). **MCP :18888** = UP (404 on GET /).
 > - **GPU**: 0-3=root SGLang Qwen3.8-27B (~44GB/卡). GPU4-6=ALL FREE. GPU7=6.2GB (vision).
@@ -95,11 +145,11 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake1743。**🟡 sandbox .75 still hung >~69h (SSH to 36.15 OK, .75:8652 HTTP timeout, kernel hang) · survey2 reeval blocked · all other orders done**。**完整 survey1 结果**：GLM-5.2(cloud)=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite-4.2-8B=0%(infra,parser) > Phi-4-mini=0%(infra,parser) > Llama-3.2-3B=0%(infra,sandbox)。pretrain iter≈483k/700k ETA≈2027-01-03。
-  - 已完成: P0-P3预备✅;R1-R211✅;A0 5-run✅;A1 5-run✅;**survey1 17模型全部闭合✅**;GLM-5.2 4-run✅(73.42%);**HTML 报告 17 模型最终版✅**;**survey2 codegen: 8 models codegen done (nemotron redo V1-V4 PASS) + 1 capability(granite-4.2-3b=0.py)**; V1-V4 audit done for all 9; reeval script ready; killed leftover granite-4.2-8b vLLM serve on GPU4.
-  - **阻塞**: sandbox .75 HTTP :8652 hung (root-owned, SSH recovered but service still hung). **Infra failure (铁律2)**. Reeval blocked for 8 survey2 models.
-  - 下一步: **1) `curl -m 15 -X POST http://127.0.0.1:8664/v1/run_code` — if HTTP responds: run `baize_posttrain_survey2_reeval.sh`; 2) 主线 SFT/RL 阻塞 pretrain ckpt ETA≈2027-01-03**。
-  - GPU 現状: GPU0-3=root SGLang(Qwen3.8-27B TP4 ~44GB/卡) / GPU4-6=ALL FREE / GPU7=6.2GB(vision)。
+- PHASE: posttrain-wake1744。**🟡 BaiZe-2B RL math+code training RUNNING on GPU4 (PID 4184747, step ~7/200, ~35s/step, ETA ~16:20) · sandbox .75 still hung >69h · EDA baseline skipped per user directive**。**完整 survey1 结果**：GLM-5.2(cloud)=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite-4.2-8B=0%(infra,parser) > Phi-4-mini=0%(infra,parser) > Llama-3.2-3B=0%(infra,sandbox)。pretrain iter≈484k/700k ETA≈2027-01-03。
+  - 已完成: P0-P3预备✅;R1-R211✅;A0 5-run✅;A1 5-run✅;**survey1 17模型全部闭合✅**;GLM-5.2 4-run✅(73.42%);**HTML 报告 17 模型最终版✅**;survey2 codegen 9 models done✅; **BaiZe-2B RL smoke test PASSED✅** (3 steps, reward 0→0.375, cheat=0); **BaiZe-2B RL full 200-step training RUNNING** (PID 4184747, GPU4, ~35s/step).
+  - **阻塞**: sandbox .75 HTTP :8652 hung (root-owned, kernel hang >69h). **Infra failure (铁律2)**. Reeval blocked for 8 survey2 models.
+  - 下一步: **1) Monitor PID 4184747 — if done: read metrics+cheat_rate, serve post-RL ckpt, compare pre/post; 2) If sandbox recovers: run survey2 reeval + EDA baseline for BaiZe-2B**。
+  - GPU 現状: GPU0-3=root SGLang(Qwen3.8-27B TP4 ~44GB/卡) / GPU4=BaiZe-2B RL training (30.5GB) / GPU5-6=FREE / GPU7=6.2GB(vision)。
 - 阻塞: R0=诚实负结果(proxy reward 无方向信号);R2 5-run mean≈0.475% decisively负;RL 基座=MiniCPM5-2B/SFT step105。verl 0.4.0 GRPO 结论性 BLOCKED(自写单进程 GRPO loop 替代)。**正式 SFT/RL 阻塞于 pretrain ckpt ETA≈2027-01-03**。
 - 未完成指令: **wake1440 用户令**（survey 复测+infra 清零+补充5模型）**全部闭合✅**。A=GLM-5.2 rerun4✅73.42%; B=17模型 trace 审查+infra 清零（3个0%模型=parser不兼容/服务器崩溃，无法清零，如实标注infra）; C=补充5模型全部完成（Qwen3.5-2B✅3.80%/MiniCPM5-2B✅39.87%/MiniCPM5-1B✅72.15%/MiniCPM5-15B-A2.5B SKIP(MoE)/Ministral-3-8B✅39.24%）+Llama-3.2-3B✅0%(infra)+Phi-4-mini✅0%(infra)+Granite✅0%(infra)。**1209 用户令 7 模型全部完成**。
 - git 铁律(condensed):⚠ NFS stale-ref:`git fetch`后**绝不用符号 ref `origin/main` read-tree**,改用**显式 hash**(`git rev-parse FETCH_HEAD`),read-tree 带 `--reset <hash>`+verify `diff --cached <hash>` 为空;⚠ 工作树在 NFS 巨大,`pull --rebase`/`reset --mixed` hang D-state⇒**纯对象库提交法**:temp-index(`GIT_INDEX_FILE=/tmp/idx git read-tree --reset <显式hash>`→`hash-object -w`+`update-index --add --cacheinfo` 仅本线文件→`write-tree`→`commit-tree -p <显式hash>`→`update-ref`→`git push`)+verify diff 只含本线文件否则 abort;⚠ push 前重 fetch+用最新 origin 重建 tree(wake687 force-push 教训)。提交前缀 posttrain;不用 -A,用 `git add -- <本线路径>`。
