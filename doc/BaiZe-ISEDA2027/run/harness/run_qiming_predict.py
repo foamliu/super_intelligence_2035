@@ -249,10 +249,14 @@ def predict_one(inst: dict, out_dir: Path, timeout: int) -> dict:
         ok, msg = git_clone_or_fetch(repo, bc, workdir)
     except subprocess.TimeoutExpired:
         return {"instance_id": iid, "blocked": "git-fetch-timeout",
-                "classification": "infra", "model_patch_len": 0, "returncode": -1}
+                "classification": "infra", "model_patch_len": 0, "returncode": -1,
+                "wall_s": 0, "timeout": False, "rate_limited": False,
+                "quota_blocked": False, "input_tokens": None}
     if not ok:
         return {"instance_id": iid, "blocked": msg,
-                "classification": "blocked", "model_patch_len": 0, "returncode": -1}
+                "classification": "blocked", "model_patch_len": 0, "returncode": -1,
+                "wall_s": 0, "timeout": False, "rate_limited": False,
+                "quota_blocked": False, "input_tokens": None}
 
     reset_workdir(workdir, bc)
     write_qiming_config(workdir)
@@ -417,11 +421,11 @@ def main():
 
         patch_status = "PATCH" if r["model_patch_len"] > 0 else "EMPTY"
         tok = r.get("input_tokens") or 0
-        log(f"  -> {patch_status} patch={r['model_patch_len']}B wall={r['wall_s']}s "
-            f"rc={r['returncode']} tok_in={tok} "
+        log(f"  -> {patch_status} patch={r['model_patch_len']}B wall={r.get('wall_s', 0)}s "
+            f"rc={r.get('returncode', -1)} tok_in={tok} "
             f"{'TIMEOUT' if r.get('timeout') else ''} "
             f"{'429' if r.get('rate_limited') else ''}")
-        if r['returncode'] != 0 or r['model_patch_len'] == 0 or not tok:
+        if r.get('returncode', -1) != 0 or r['model_patch_len'] == 0 or not tok:
             log(f"  STDERR: {r.get('stderr_tail', '')[:500]}")
             log(f"  STDOUT: {r.get('stdout_tail', '')[:500]}")
 
