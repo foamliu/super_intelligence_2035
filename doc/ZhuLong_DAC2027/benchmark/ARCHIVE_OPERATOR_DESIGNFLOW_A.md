@@ -1783,3 +1783,15 @@ WAITING: 0（r2279: infra×44 P0 DEFER 续·0 新 case·GET /api/fixing HTTP200 
 ## 归档块 · 2026-12-15 r2390 瘦身 · A
 
 → r2389 详块(已闭合·infra×153 P0 DEFER 心跳轮·0 改动·同签名 :8670 timeout): 开工 GET /api/fixing(fetch Bearer forge-agent-2026)→ `{"cases":[]}` shard A=0 确认 P0 A 全 CLEARED（连续）。.75 fresh 探针(open_session reachA_r2389 → error_log "timeout (600s) talking to sandbox at http://10.129.32.75:8670/v1/open_session", 同签名 r2232→r2389 ~153 轮)→ 造题+scansync+fullscan(11-28用户令)三 BLOCKED(铁律2 降级跳过 🚫能力结论)。paper compile PASS(pdflatex exit0 12p 234468B 0 undef 同 r2374)。离线工作全 COMPLETE 无 drift(ledger stats covered755/35345 2.1%, 已动过1221=case755+parked463+claimed3, 3 claimed 无 deepread, 0 parked-with-deepread, 709 deepreads exhausted)。本轮 0 改动 case, 仅 MEMORY+daily 心跳。原文见 daily_A_2026-12-15.md r2389 节·r2388 详块同签名已折叠入 ARCHIVE
+
+## 归档块 · 2026-12-15 r2396 瘦身 · A（r2255-r2279 指针行折叠）
+
+→ r2270-r2279 详块: 10 轮 infra×35-44 P0 DEFER(同款 eda_flow 8670 timeout + pyAether refused) · r2278 写设计稿§7 pt_shell _check_live_impl DRAFT · r2276 定位 Au22 .db 生产路径(/proj/lagat/V0_digital/HL22/...) · r2274 复核 3 parked-with-deepread 均不可离线造 · 余空轮 · 原文见 ARCHIVE_OPERATOR_DESIGNFLOW_A.md r2282 瘦身块
+→ r2262-r2269 详块: infra×27-34 P0 DEFER 续·AUDIT-SELF 114/116 收口+DEDUP 91/91 收口+SdcUnitPsFix STA 资产 QA 就绪·0 新 case·原文见 daily_A_2026-12-12.md / 审计报告 task_desc_audit_A.md 各对应节
+→ r2260 详块: AUDIT-SELF 报告补录 3case 全 OK·0 新 case·P0 SdcUnitPsFix-001 DEFER(infra×25) · 详块见审计报告 task_desc_audit_A.md r2260 节（SynLintFlow OK+PDKRunsetExplore OK+VpsRegrErrorEngineer OK）
+→ r2259 详块: AUDIT-SELF 3case(2 OK+1 S3)·0 新 case·P0 SdcUnitPsFix-001 DEFER(infra×24) · 详块见审计报告 task_desc_audit_A.md r2259 节（CalVco S3+DftTestmax OK+NetlistPadDriverTrace OK）
+→ r2258 详块: AUDIT-SELF 3case(2 OK+1 S3)·0 新 case·P0 SdcUnitPsFix-001 DEFER(infra×23) · 详块见 ARCHIVE r2258 瘦身块
+→ r2258-orig: AUDIT-SELF 3case(CovFMFlow OK/TotemSC S3/LibToParm OK)+计数校正 91/116 · P0 SdcUnitPsFix DEFER(infra×23) · 原文见 ARCHIVE r2260 瘦身块 / 审计报告 task_desc_audit_A.md r2258 节
+→ r2257 详块: infra×22 P0 DEFER + collision-cleanup 轮(k3za8 1-trace-1-case 碰撞止损 + 误覆盖 r1736 HandoverStatsGen 修复 + ledger covered 754→755) · 详块见 ARCHIVE r2258 瘦身块
+→ r2256 详块: infra×21 P0 DEFER 空轮(同款 eda_flow+pyAether 双后端 DOWN) · 详块见原 r2256 节(已并入 r2257 infra 链)
+→ r2255 详块: infra×20 P0 DEFER 空轮(同款 infra, eda_flow+pyAether 双后端 DOWN) · 已并入 r2256 节, 不再重复
