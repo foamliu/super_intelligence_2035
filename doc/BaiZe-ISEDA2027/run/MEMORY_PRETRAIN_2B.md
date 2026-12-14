@@ -1,10 +1,10 @@
-WAITING: 0 — **🟢 训练健康(iter=481895/700k@08:13·step~8.0s·loss=1.593·grad-norm=0.141·lr=1e-3·0NaN·0OOM·16GPU全活·480k ckpt✅·L1 480k ✅Avg=60.75%·L2 480k RUNNING(gsm8k ✅12.0%·math ✅6.0%·humaneval RUNNING 67/100 pass@1=41.8%·~16min剩·后续mbpp/bbh/mmlu)·MiniCPM5-2B参照✅L1=66.12%/L2=58.50%·next ckpt=482k(ETA~08:27)·ETA~2027-01-03**
+WAITING: 0 — **🟢 训练健康(iter=481947/700k@08:18·step~8.05s·loss avg20=1.523·grad-norm avg20=0.106·lr=1e-3·0NaN·0OOM·16GPU全活·480k ckpt✅·L1 480k ✅Avg=60.75%·L2 480k RUNNING(gsm8k ✅12.0%·math ✅6.0%·humaneval RUNNING 80/100 pass@1=35.0%·~9min剩·后续mbpp/bbh/mmlu)·MiniCPM5-2B参照✅L1=66.12%/L2=58.50%·next ckpt=482k(ETA~08:28)·ETA~2027-01-03**
 
 > MiniCPM5-2B 参照 L1 Avg=66.12% / L2 Avg=58.50%（llama.cpp, limit=100）
 
-> 📋 **心跳（08:13·12-14）· ✅ 训练健康·iter=481895/700k(TB step=481895·loss=1.593·grad-norm=0.141·lr=1e-3·step~8.0s·0NaN·0OOM·16GPU全活·.12 8×95-100%/75GB + .29 8×95-100%/75GB)**·pretrain_launcher alive(PID2183975等workers)·**480k ckpt✅(04:00落盘)**·**L1 480k ✅COMPLETE Avg=60.75%**·L2 autoqueue(PID2611414 alive·**480k eval RUNNING**·gsm8k ✅12.0%·math ✅6.0%·humaneval RUNNING 67/100 pass@1=41.8%(PID2191906·~29s/prob·ETA~08:30·后续mbpp/bbh/mmlu)·L1 autoqueue(PID3110126 alive·sleeping 300s等482k)·报告含MiniCPM5-2B参照线✅·OPS RUN366=posttrain·SKIP·ETA~2027-01-03(剩余~218105步×8.0s≈20.2天)·**下轮**:监控L2 480k humaneval完成+后续mbpp/bbh/mmlu+482k ckpt落盘(ETA~08:27)→L1 482k eval
+> 📋 **心跳（08:18·12-14）· ✅ 训练健康·iter=481947/700k(TB step=481947·loss avg20=1.523·grad-norm avg20=0.106·lr=1e-3·step~8.05s·0NaN·0OOM·16GPU全活·.12 8×100%/75GB + .29 8×96-100%/75GB)**·pretrain_launcher alive(PID2011680等workers)·**480k ckpt✅(04:00落盘)**·**L1 480k ✅COMPLETE Avg=60.75%**·L2 autoqueue(PID2611414 alive·**480k eval RUNNING**·gsm8k ✅12.0%·math ✅6.0%·humaneval RUNNING 80/100 pass@1=35.0%(PID2191906·~28s/prob·ETA~08:27·后续mbpp/bbh/mmlu)·L1 autoqueue(PID3110126 alive·sleeping 300s等482k)·报告含MiniCPM5-2B参照线✅·所有用户令已完成·无新ops令(RUN366=posttrain·SKIP)·ETA~2027-01-03(剩余~218053步×8.05s≈20.3天)·**下轮**:监控L2 480k humaneval完成+后续mbpp/bbh/mmlu+482k ckpt落盘(ETA~08:28)→L1 482k eval
 
-> 📋 **心跳（08:12·12-14）· ✅ 训练健康·iter=481866/700k(TB step=481866·loss=1.487·grad-norm=0.092·lr=1e-3·step~8.0s·0NaN·0OOM·16GPU全活·.12 8×95-100%/75GB + .29 8×97-100%/75GB)**·pretrain_launcher alive(PID2183975等workers)·**480k ckpt✅(04:00落盘)**·**L1 480k ✅COMPLETE Avg=60.75%**·L2 autoqueue(PID2611414 alive·**480k eval RUNNING**·gsm8k ✅12.0%·math ✅6.0%(6/100)·humaneval RUNNING 58/100 pass@1=44.8%(PID2191906·~28s/prob·ETA~08:35·后续mbpp/bbh/mmlu)·L1 autoqueue(PID3110126 alive·sleeping 300s等482k)·报告含MiniCPM5-2B参照线✅·所有用户令已完成·无新ops令(RUN366=posttrain·SKIP)·ETA~2027-01-03(剩余~218134步×8.0s≈20.2天)·**下轮**:监控L2 480k humaneval完成+后续mbpp/bbh/mmlu+482k ckpt落盘(ETA~08:40)→L1 482k eval
+> 📦 08:00~08:13 12-14 心跳已归档（iter 481762→481895·step~8.0s·0NaN·L2 480k humaneval 29→67/100·所有用户令已完成·无新ops令）
 
 > 📋 **心跳（08:00·12-14）· ✅ 训练健康·iter=481762/700k(loss=1.5498·0NaN·16GPU全活)·L2 480k humaneval 29/100 pass@1=44.8% → 已归档
 > 📋 **心跳（08:10·12-14）· ✅ 训练健康·iter≈481875/700k(step~8.0s·0NaN·0OOM·16GPU全活·.12 8×88-100%/75GB + .29 8×94-100%/75GB)·L2 480k humaneval 52/100 pass@1=44.2% → 已归档
@@ -78,10 +78,10 @@ WAITING: 0 — **🟢 训练健康(iter=481895/700k@08:13·step~8.0s·loss=1.593
 - **@450k ✅ COMPLETE**: Avg=16.67% · gsm8k=2.0%·math=5.0%·humaneval=24.0%·mbpp=0.0%·bbh=41.0%·mmlu=28.0%
 - **@460k ✅ COMPLETE**: Avg=21.0% · gsm8k=7.0%·math=4.0%·humaneval=26.0%·mbpp=2.0%·bbh=60.0%·mmlu=27.0%
 - **@470k ✅ COMPLETE**: Avg=20.50% · gsm8k=4.0%·math=7.0%·humaneval=21.0%·mbpp=3.0%·bbh=60.0%·mmlu=28.0%
-- **@480k RUNNING**: gsm8k ✅12.0%·math ✅6.0%·humaneval RUNNING 58/100 pass@1=44.8%(PID2191906·~28s/prob)·后续mbpp/bbh/mmlu
+- **@480k RUNNING**: gsm8k ✅12.0%·math ✅6.0%·humaneval RUNNING 80/100 pass@1=35.0%(PID2191906·~28s/prob·ETA~08:27)·后续mbpp/bbh/mmlu
 
 **MiniCPM5-2B 参照线**（12-11令·llama.cpp·limit=100）：L1 Avg=66.12% / L2 Avg=58.50% · 交付: pretrain/minicpm5_2b_l1_l2_reference.json · 报告已含参照线虚线
 
 **当前数据口径**: TSV=`configs/blend_s2_preblend.tsv`(9src) · cursor=`cursor_offsets_350k_120shard.json` · 9src/120shard/web40/code40/math20
 
-**下一步**: 监控L2 480k humaneval完成+后续mbpp/bbh/mmlu+482k ckpt落盘(ETA~08:40)→L1 482k eval → 当前08:12
+**下一步**: 监控L2 480k humaneval完成(ETA~08:27)+后续mbpp/bbh/mmlu+482k ckpt落盘(ETA~08:28)→L1 482k eval → 当前08:18
