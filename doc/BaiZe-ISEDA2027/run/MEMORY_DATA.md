@@ -4,7 +4,7 @@ WAITING: 1
 
 > 🔴 **用户令 2026-12-09 · 放行 S3 数据下载 → /nas_inference**（本轮最高优先）：
 > **🔴 S3 分词已暂停（R3340, Dec9 17:55）· avg10=8.0s ≥8.0s 阈值 → 按用户令暂停 → 等待 S2 训练完成后恢复**：
-> - **Dec14 14:06 复验**（本轮）：状态无变化。pretrain MEMORY 心跳 iter=484497/700k@14:06·step~8.21s·loss avg20=1.4911·0NaN·0OOM·16GPU全活·484k ckpt✅·L1 480k Avg=60.75%·L2 480k Avg=22.67%·ETA~2027-01-03(剩余~215503步×8.21s≈20.5天). 0 S3分词进程(pgrep .12+.29确认,仅pretrain procs). S3 4源完整性通过(fineweb_edu 93/93/93 + ifm_code_no_thinking 24/24/24 + ifm_code_thinking_v0 20/20/20 + ifm_math_dialogue 48/48/48 = 185 bin/idx/json✅ + UFW-L3 154idx✅). S3 parquet源2435全在盘(FineWeb-Edu 590+code-no-thinking 309+code-thinking-v0 352+math-dialogue 1184✅). S3_RESUME_PLAN.md✅. ops inbox RUN_ID366=posttrain(无data新令). disk /nas_inference 45T/18T(40%) /nas_user 113T/91T(81%) /nas_train 207T/185T(90%). **用户令"等S2训练完成后再恢复"→ 继续暂停，WAITING:1**。
+> - **Dec14 14:14 复验**（本轮）：状态无变化。pretrain MEMORY 心跳 iter=484497/700k@14:06·step~8.21s·loss avg20=1.4911·0NaN·0OOM·16GPU全活(.12 8×90-100%/75GB + .29 8×73-100%/75GB)·484k ckpt✅·L1 480k Avg=60.75%·L2 480k Avg=22.67%·ETA~2027-01-03(剩余~215503步×8.21s≈20.5天). 0 S3分词进程(pgrep .12+.29确认,仅pretrain_launcher procs). S3 4源完整性通过(fineweb_edu 93/93/93 + ifm_code_no_thinking 24/24/24 + ifm_code_thinking_v0 20/20/20 + ifm_math_dialogue 48/48/48 = 185 bin/idx/json✅ + UFW-L3 154idx✅). S3 parquet源2435全在盘✅. S3_RESUME_PLAN.md✅. ops inbox RUN_ID366=posttrain(无data新令). disk /nas_inference 45T/18T(40%) /nas_user 113T/91T(81%) /nas_train 207T/185T(90%). **step~8.21s仍≥8.0s阈值→用户令"等S2训练完成后再恢复"→ 继续暂停，WAITING:1**。
 > - **Dec14 全天多次复验**：状态均无变化，已归档。
 > - **暂停原因**：两轮限流（8w→4w, 4w→2w）后 avg10 仍 ≥8.0s（8.001s→8.029s）。用户令明确：「如限流后 step 仍 ≥8.0s：暂停 S3 分词（kill 进程，保留已有产物），等 S2 训练完成后再恢复」。S3 不急（ETA ~2027-01-02 + S3 需求在 1 月中旬后）。**当前无 S3 负载时 step 在 7.7-8.3s 间波动，用户令明确"等 S2 训练完成后再恢复"**。
 > - **已 kill 全部 4 源分词进程**（.12 + .29），已分词产物保留不动。0 实际分词进程。
@@ -71,7 +71,7 @@ WAITING: 1
 ```
 PHASE:        S3 分词已暂停（按用户令，等 S2 训练完成后恢复）
 已完成:       S3 调研报告 · D1+D2全部完成 · S3部分分词(4源~473.3B/1.5T=31.5%) · UFW-L3(264B) · partial清理 · S3_RESUME_PLAN.md · S3 parquet源2435全在盘 · S3 4源数据完整性验证通过
-当前动作:     Dec14 14:06 复验：状态无变化。S2训练健康(pretrain MEMORY iter=484497/700k@14:06·step~8.21s·loss avg20=1.4911·0NaN·0OOM·16GPU全活·484k ckpt✅·L1 480k Avg=60.75%·L2 480k Avg=22.67%·ETA~2027-01-03). 0 S3分词进程(pgrep .12+.29确认). S3 4源完整性通过(185 bin/idx/json✅ + UFW-L3 154idx✅). S3 parquet源2435全在盘✅. ops inbox RUN_ID366=posttrain(无data新令). disk /nas_inference 45T/18T(40%) /nas_user 113T/91T(81%) /nas_train 207T/185T(90%). 继续暂停，WAITING:1。
+当前动作:     Dec14 14:14 复验：状态无变化。S2训练健康(pretrain MEMORY iter=484497/700k@14:06·step~8.21s·loss avg20=1.4911·0NaN·0OOM·16GPU全活·484k ckpt✅·L1 480k Avg=60.75%·L2 480k Avg=22.67%·ETA~2027-01-03). 0 S3分词进程(pgrep .12+.29确认). S3 4源完整性通过(185 bin/idx/json✅ + UFW-L3 154idx✅). S3 parquet源2435全在盘✅. ops inbox RUN_ID366=posttrain(无data新令). disk /nas_inference 45T/18T(40%) /nas_user 113T/91T(81%) /nas_train 207T/185T(90%). step~8.21s仍≥8.0s阈值→继续暂停，WAITING:1。
 下一步:       等S2训练完成(~2027-01-03)后恢复S3分词，从低并发(2w/source)开始，逐步加并发并监控 step time。
 阻塞:         用户令"等S2训练完成后再恢复S3分词"=真外部阻塞，ETA~2027-01-03。无其它阻塞。
 ERROR_COUNT:  0
