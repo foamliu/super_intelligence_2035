@@ -131,3 +131,4 @@ CmlSweepHeadroomDiag-001
 CTLEAC-001
 DcSimSetupFromRef-001
 CfgMemNetlistExplain-001
+EDA-Eval-DesignFlow-CmlTuneRegressionAuditProduce-001	CmlTuneRegressionAuditProduce-001	characterization	L1	k11	r2423
