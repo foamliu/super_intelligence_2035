@@ -1,6 +1,83 @@
 # BAIZE_HARNESS_TASK.md
 
-### 🔴🔴 用户令（2026-12-13 · **最高优先 · 立即执行**）· **换模型复跑：SWE-bench Verified 6×500 → DeepSeek-V4-Pro-Cloud**
+### 🔴 用户令（2026-12-14 · **最新**）· **设计并落地 429 自适应回退机制：降到最优并发、标记 infra 空 patch 重跑**
+
+> **用户原话**（三段合并）：
+> 1. 「在白天所有的 key 都可能 429，这就需要 harness 设计一个回退机制：遇到 429 就降低并发甚至暂停一段时间，并且标记这个 case 是 infra 导致的空 patch 需要重跑。」
+> 2. 「同时，如果 429 一段时间不出现，就加大并发，直到找到一个最后的并发配置。」
+> 3. 「直到找到一个最优（而非最后）的并发配置。总归目标是这组实验尽快成功完结。」
+
+**需求（硬性）**：
+
+**A. 429 回退（降 + 暂停）**：
+1. 遇到 429 ⇒ **立即降并发**（减半，最低 1）；若降完仍持续 429，**暂停一段时间**（如 5-10 分钟冷却，期间不升、甚至降到 0 等重试）。
+2. 回退要**按模型组独立**——不同模型 key 的 429 是独立的（deepseek 系列最重、doubao 最轻），不能用一个全局状态互相污染。每组（run_tag）一个独立的并发状态文件。
+
+**B. 标记 infra 空 patch 需重跑**：
+3. 429 / quota 导致的空 patch，必须标记为 `infra`（非能力），并进**重跑队列**。现有 `_rate_limited` / `_quota_blocked` 标记 + `scan_empty_patches` 已有雏形，但要确保：429 命中的 case 在报告里单列为 infra、且被重跑，🚫 不当成能力失败。
+
+**C. 429 消失 → 加大并发，直到找到【最优】并发**：
+4. 连续一段时间无 429（clean 窗口）⇒ **逐步 +1 爬坡**。
+5. **「最优」而非「最后」**：不能简单地在「429 就降、不 429 就升」之间震荡停在某个值。要有**主动探测**：稳定在当前并发一段时间后，试探 +1；若 clean 则保持并继续爬，若立刻 429 则**回落并把这个点记为「本时段饱和点」**，锁住不再盲目试探，直到时段/条件变化。目标是找到「再加就 429、减了浪费吞吐」的临界稳定点。
+6. 时段自适应：白天（工作时段）key 被同事抢、429 多，上限要保守；夜间/周末可激进。沿用 `adaptive_concurrency.py` 的 work/off 时段框架，但要把「全局单状态」改成「按 run_tag 分状态」。
+
+**D. 目标**：每组实验**尽快成功完结**——不是"省 token"，是"吞吐最大且不翻车"。判据：一组 500 题在最优并发下的墙钟时间最短，且 infra 空 patch（429 污染）占比可控、能全部重跑补齐。
+
+**E. 防伪 / 防误伤**：
+- 🚫 不把 429 污染的空 patch 当能力失败写进 Pass@1 结论；必须 infra 单列 + 重跑。
+- 🚫 状态文件、429 计数、并发调整历史都要落盘（manifests/ 或 NFS），可追溯，不许"凭感觉"调并发。
+- ✅ 允许实现方式自主（爬山探测 / 二分 / 探针），但要能证明「找到的是最优，不是震荡后的偶然值」——即给出「在当前并发下 clean 持续 X 分钟、+1 立刻 429、-1 浪费」的观测记录。
+
+**WAITING: 0（立即执行）**。先设计策略（写进 MEMORY），再改脚本落地，用当前 deepseek-v4-pro 组（1213 正在跑、429 最重）作为验证对象。
+
+---
+
+### 🔴 用户令（2026-12-14 · **次新**）· **并发多组评测框架（已搭好，harness 按注册表看护/启动）**
+
+> **用户原话**：「好的 搭建并发多组评测框架」
+
+**框架已由运维搭好，harness 按以下机制使用（不要另起炉灶）**：
+
+**1. key 存储（已就绪）**：
+- `~/.cline/data/settings/model_keys.json`（非 repo，权限 600），含 5 个模型的 key + upstream：
+  doubao-seed-2.0-pro-cloud / deepseek-v4-flash / glm-5.2 / kimi-k2.6-cloud / qwen3.8-27b。
+- 🚫 key 绝不入 git / 任务书 / MEMORY / 报告。launch 脚本自动从这里按模型名读 key。
+
+**2. 通用 launch 脚本（已就绪）**：
+- `run/harness/launch_swebench_6x500_any_model.sh <MODEL> [PORT_BASE] [RUN_TAG]`
+- 一套脚本跑「任意模型 × SWE-bench 500 × 6 臂」，参数化端口段 + run_tag + trace 隔离。
+- 子命令：`status` / `stop` / `preflight`（后接 PORT_BASE RUN_TAG）。
+- 6 臂配置固定：arm0/1 zhulong 无policy low/medium、arm2/3 zhulong-policy low/medium、arm4 cline-patched medium、arm5 qiming。
+
+**3. 端口段规划（多组并发隔离，见 experiment_registry.json）**：
+- 9100-9105：deepseek-v4-pro（1213 在跑，跑完释放）
+- 9110-9115：qwen3.8-27b
+- 9120-9125：kimi-k2.6-cloud
+- 9130-9135：glm-5.2
+- 9140-9145：deepseek-v4-flash（429 最严重，放最后/错峰）
+- 9150-9155：doubao（TerminalBench 2.1）
+- 注册表：`run/harness/experiment_registry.json`（单一事实源）。
+
+**4. 待启动的 5 组实验（用户 2026-12-14 已给 key，全部验证 HTTP 200）**：
+1. SWE-bench 6×500 + deepseek-v4-flash（端口 9140，run_tag 1214_deepseekv4flash6x500）
+2. SWE-bench 6×500 + glm-5.2（端口 9130，1214_glm526x500）
+3. SWE-bench 6×500 + kimi-k2.6-cloud（端口 9120，1214_kimik266x500）
+4. SWE-bench 6×500 + qwen3.8-27b（端口 9110，1214_qwen3827b6x500）
+5. TerminalBench2.1 6×82 + doubao-pro（端口 9150，1214_doubao_tb6x82）—— 评测集不同，需单独 launcher/eval 流程。
+
+**5. 内存约束**：可用内存 441G 偏紧。不建议 5 组同时全开，分 2 批错峰（每批 2-3 组）。deepseek 系列 429 最重，放最后。
+
+**harness 本轮动作**：
+1. 先读 `experiment_registry.json` + `launch_swebench_6x500_any_model.sh`，确认理解框架。
+2. 当前 deepseek-v4-pro（1213）仍在跑，**不要停它**（等它收口）。
+3. TerminalBench 那组需要你先评估现有 `terminalbench/` 目录的评测流程，确认 6×82 怎么接（它不走 SWE-bench 的 run_verified_full.py）。
+4. 给用户一个「分批启动建议」+ TerminalBench 组的启动方案，等用户拍板后再实际启动（本轮先不要擅自启动，避免内存/端口冲突）。
+
+**WAITING: 0（立即执行）**。
+
+---
+
+### 🔴🔴 用户令（2026-12-13 · **次高优先 · 立即执行**）· **换模型复跑：SWE-bench Verified 6×500 → DeepSeek-V4-Pro-Cloud**
 
 > **用户原话**：「harness：1.确保前一个实验的数据已经妥善保存。2.开启新实验，仍然是 SWE-bench Verified 6×500，但模型换成 DeepSeek-V4-Pro-Cloud.」
 
