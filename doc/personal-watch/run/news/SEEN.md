@@ -5129,3 +5129,10 @@
 | 2026-12-14 | OpenAI 称内部模型以 21 页证明 π 与 e 代数独立（先证沙努埃尔猜想；与 R449 同批，待学术复核） | 量子位 | news（第 456 轮 · §1） | https://www.qbitai.com/2026/12/516837.html |
 | 2026-12-14 | Search-Engine Bench：47 个真实搜索任务评测 coding agent 自建/优化搜索引擎（arXiv 2612.16984，research news_ready） | arXiv / research 日报 | news（第 456 轮 · §1） | https://arxiv.org/abs/2612.16984 |
 | 2026-12-14 | AgenticVBench Pro：53 个真实后期任务评 12 个 agent，最佳均分 0.39 / Spearman 0.97（arXiv 2612.14340，research news_ready） | arXiv / research 日报 | news（第 456 轮 · §1） | https://arxiv.org/abs/2612.14340 |
+| 2026-12-14 | Anthropic CEO 阿莫迪（《60 分钟》专访）：研发 AI 模型时不清楚其运行机理，培育像栽种植物而非设计桥梁 | IT之家 | news（第 457 轮 · §2） | https://www.ithome.com/1/041/338.htm |
+| 2026-12-14 | 微软总裁史密斯呼吁美国国会加快 AI 监管步伐（Fox News 周日简报，「完美风暴」，2027 新国会是契机） | IT之家 | news（第 457 轮 · §3） | https://www.ithome.com/1/041/278.htm |
+| 2026-12-14 | AI 筛查发现 500 篇论文涉嫌用随机数冒充实验数据，含诺奖得主 David Baker 相关《自然》论文（Blacklight 调查） | IT之家 | news（第 457 轮 · §4） | https://www.ithome.com/1/041/280.htm |
+| 2026-12-14 | Anthropic 调查 49 万 Claude 用户：21 万主动提 AI 依赖，62% 观察到过度依赖，最怕丧失独立思考能力 | IT之家 | news（第 457 轮 · §4） | https://www.ithome.com/1/041/275.htm |
+| 2026-12-14 | 陶哲轩：AI 让人类智能「退位」，认知领域哥白尼式革命，瓶颈从「解决问题」变「理解解决方案」 | IT之家 | news（第 457 轮 · §5） | https://www.ithome.com/1/041/269.htm |
+| 2026-12-14 | 特斯拉 FSD 落地南美四国（阿根廷/智利/哥伦比亚/乌拉圭），全球覆盖增至 23 国；12-15 欧盟投票 | IT之家 | news（第 457 轮 · §6） | https://www.ithome.com/1/041/295.htm |
+| 2026-12-14 | 法拉第未来宣布正式退出整车制造，聚焦机器人产业链 AI 技术与 Physical AI 投资控股 | IT之家 | news（第 457 轮 · §6） | https://www.ithome.com/1/041/334.htm |
