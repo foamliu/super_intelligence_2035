@@ -1,6 +1,86 @@
 # BAIZE_POSTTRAIN_TASK.md
 
 
+> ## 🔴🔴🔴 用户令 · 2026-12-14 16:5x（**先 SFT 冷启动，再 RL**）— 最高优先
+>
+> **用户原话**：「因为 baize-2b 是预训练模型，可能需要先 SFT 使其具备初步能力」
+>
+> **判断（正确）**：GRPO v1 结果已经印证——BaiZe-2B 是 **base 预训练中间 ckpt**（iter_480000），**没学过指令遵循 / 代码输出格式**，直接 RL 必然 reward 崩（实测 code 全程 0、math 偶 0.25-0.5）。业界标准路线是 **base → SFT 冷启动 → RL**（DeepSeek-R1 同款）。DAPO 原论文能 base 直接 RL，是因为 Qwen2.5-32B base 本身数学/代码能力已经很强；BaiZe-2B 是 2.2B 中间 ckpt，不适用，必须 SFT 冷启动。
+>
+> **路线调整**：
+> 1. **先做轻量 SFT 冷启动**（教格式 + 初步能力，不是刷分）：
+>    - **数学**：GSM8K + MATH，用 chat_template（`apply_chat_template`，已注入）格式，教"推理过程 + `\boxed{答案}`"输出格式
+>    - **代码**：HumanEval + 自造简单代码题，教 ```` ```python ... ``` ```` 输出可执行代码格式（这是 GRPO v1 code=0 的根因——base 不会输出代码块）
+>    - 规模轻量即可（几千~几万条），单卡 GPU5 可跑（HF transformers + `trust_remote_code`，NemotronH 混合架构，sdpa + grad_checkpointing）
+>    - 落盘 `rl_baize2b_runs/baize2b_sft_coldstart/`
+> 2. **SFT 后测基线**：GSM8K/MATH 数学分 + 代码 pass@1（用规则 verifier），确认"能输出可执行代码 + 能做基本数学"后，再进入 RL
+> 3. **SFT 冷启动 ckpt 上再跑 RL**（GRPO 及 DAPO 4 项改进），这才有梯度信号可学
+>
+> **GPU 分配**：GPU5（或 6）跑 SFT 冷启动；GPU4 继续现有 eval；DAPO 指令（16:3x）继续保留，但**执行顺序改为 SFT 冷启动之后**（RL 基模 = SFT ckpt，不再是裸 base）。
+>
+> **落盘**：`rl_baize2b_runs/baize2b_sft_coldstart/` + `rl_baize2b_sft_coldstart_summary.json`（含 SFT 前后 GSM8K/MATH + 代码 pass@1 对比）
+>
+> **纪律**：负结果照写（SFT 冷启动后 RL 仍可能不提升，如实报）；代码 SFT 数据与 EDA-Eval-PyAether 158 题隔离（红线）；cheat_rate=0
+>
+> **WAITING: 0**
+
+> ## 🔴🔴🔴 用户令 · 2026-12-14 16:3x（**复现字节 DAPO，基模 BaiZe-2B**）— 最高优先
+>
+> **用户原话**：「posttrain 可否复现一下字节的 DAPO，用我们的基模 baize-2b」
+>
+> **任务**：在现有 GRPO 自写 loop 上复现 DAPO 算法，用 BaiZe-2B（iter_480000）作基模，强化 math/coding。
+>
+> **DAPO 是什么**：Decoupled Clip and Dynamic sAmpling Policy Optimization，字节 Seed × 清华 AIR（arXiv:2503.14476，开源 BytedTsinghua-SIA/DAPO，基于 verl）。**GRPO 的 4 项改进**，纯 base RL（无需 SFT），规则 verifier 可验证奖励——正好契合当前设定。原结果：Qwen2.5-32B → AIME 2024 50 分，超 DeepSeek-R1-Zero 的 47 分，步数减半。
+>
+> **4 项核心改进**（全是 loss/采样层改动，不涉架构，直接在现有 `baize_posttrain_rl_baize2b_grpo.py` 上改，🚫 不必装 verl——verl 不支持 NemotronH 混合架构且太重）：
+> 1. **Clip-Higher**：clip 上下界解耦，`ε_low=0.2` 不变、`ε_high=0.28`（原对称 `[0.8,1.2]` → 非对称 `[0.8,1.28]`）→ 给低概率探索 token 更大上升空间，破熵坍缩
+> 2. **Dynamic Sampling**：过采样 + 过滤掉组内**全对(acc=1)或全错(acc=0)**的 prompt，保持 batch 内都是 `0<acc<G` 的有效梯度组
+> 3. **Token-level PG Loss**：所有 token 一起平均（`L = Σ_t ℓ_t / Σ_i |o_i|`），而非原 GRPO 的先样本内平均再样本间平均
+> 4. **Overlong Reward Shaping**：被 max_len 截断的样本直接从 loss 屏蔽（overlong filtering）；可加 soft overlong punishment（软阈值后线性扣分）
+>
+> **超参参考**（原论文，小模型可等比缩）：AdamW `lr=1e-6` + 线性预热、每 prompt 采样 `G=16`（BaiZe-2B 小模型可试 G=8~16）、`batch=512` prompt（可缩）、**无 KL 散度**、规则 verifier（数学数值匹配 / 代码 exec+test）。
+>
+> **数据**：现有 50 题（30 math + 20 code）**太小，Dynamic Sampling 会过滤掉太多组** → 扩到 **GSM8K 完整集 + MATH**（HF 可下，答案可验证），数学为主、代码为辅。
+>
+> **执行方式**（与现有 GRPO 臂做对照，GPU5-6 空闲）：
+> - GPU4：现有 GRPO v1 继续（作 baseline 对照）
+> - GPU5（或 6）：起 **DAPO 臂**，同一数学/代码数据集 + 同一 verifier，唯一变量 = 算法（GRPO vs DAPO 4 项改进）
+> - **预注册**：DAPO vs GRPO 对比判据先写 MEMORY 再跑（同数据/同 verifier/同 G/同 step 数，报 reward 曲线 + GSM8K/MATH 下游分 + cheat_rate=0）
+> - **消融**：有条件时按 4 项改进逐项加（GRPO → +overlong → +clip-higher → +token-level → +dynamic sampling），记录每项增量（原论文逐项消融：30→36→38→41→42→50）
+>
+> **落盘**：`rl_baize2b_runs/baize2b_dapo_math_code/` 下 metrics/cheat_rate/ckpt + `rl_baize2b_dapo_summary.json`（含 GRPO vs DAPO 对比 + 消融表）
+>
+> **纪律**：负结果照写（DAPO 不一定比 GRPO 提升，2.2B 小模型可能与 32B 结论不同，如实报）；cheat_rate=0 才能当主结果；不碰 GPU0-3/GPU7
+>
+> **WAITING: 0**
+
+> ## 🔴🔴🔴 用户令 · 2026-12-14 16:0x（**停止纠结 .75 hung → 专注 RL 提升 BaiZe-2B coding/math**）— 最高优先
+>
+> **用户原话**：「posttrain 不要再纠结 .75 hung，这个问题短期不可解。既然 baize-2b 的检查点（中间，非最终）已经给到，请 posttrain 专注通过 RL 等方法提升这个模型的 coding/math 能力」
+>
+> **任务**：
+> 1. **立即停止对 sandbox .75 的一切探测/纠结**：🚫 不再每轮唤醒 curl 探测 .75 / 不再把 survey2 reeval 当待办 / 不再因 .75 hung 记"no actionable"。`.75 hung = infra 失败（铁律 2），短期不可解`，Survey2 reeval **冻结**，除非用户另有令否则不再触碰。报告里保持现状标注即可。
+> 2. **专注 RL 提升 BaiZe-2B（中间 ckpt）coding/math 能力**：
+>    - 基模：`/nas_data/app.e0031982/models/baize2b/hf_iter_480000/`（iter 480k/700k=68.6%，**中间检查点，非最终**，能提前给 RL 探方法）
+>    - 已在跑的 GRPO 训练（PID 4184747，200-step，math+code 可验证奖励）继续推进；唤醒时：
+>      - 训练还在跑 → 监控（读 `metrics.jsonl` / `cheat_rate.json`，看 reward 曲线 / cheat_rate=0 / 梯度是否流动），记一行后退出
+>      - 训练跑完 → serve post-RL ckpt，测 coding/math 基准（GSM8K/MATH 数学题 + HumanEval 代码题，或 EDA 脚本 check.py），pre/post 对比 + 配对检验，落盘 `rl_baize2b_math_code_<step>_summary.json`
+>    - **RL 没有提升就如实报负结果**，然后继续迭代：换奖励设计 / 换数据配比 / 调超参（lr、clip、grpo group size）—— 目标是探出对 BaiZe-2B 有效的后训练方法，不是只跑一轮
+>    - 若 coding 奖励始终为 0（模型不会输出可执行代码格式）→ 优先排查 prompt/格式问题（chat_template 已注入，用 `apply_chat_template`），必要时先做一轮轻量 SFT 教模型输出"代码 + 答案"格式再 RL
+> 3. **sandbox 可用时的降级路径**：只有当 .75 意外恢复时，才顺带跑 `baize_posttrain_survey2_reeval.sh`（不改主线优先级，主线是 RL）。
+>
+> **GPU 利用（2026-12-14 16:2x 用户令补充）**：**GPU5-6 空着，posttrain 可用，别只挤 GPU4 单卡**。
+> 用法建议（按需自主选，不强制）：
+> - **并行多个 RL 臂**：GPU4 跑 v1（math+code 奖励），GPU5 起 v2（换奖励设计/数据配比/超参），GPU6 起 v3（如先 SFT 教格式再 RL）—— 三臂并行探"对 BaiZe-2B 有效的方法"，比串行单臂快 3 倍
+> - 或 **GPU5 起 vLLM serve post-RL ckpt 做评测**（pre/post 对比），与 GPU4 训练并行
+> - 或 **多卡数据并行**（accelerate / DeepSpeed）加速单次大 group GRPO
+> - 🚫 不碰 GPU0-3（root SGLang）/ GPU7（vision 在用）；GPU4-6 归 posttrain 本轮 RL 专线
+> - 起新臂前先 `nvidia-smi` 确认目标卡空闲，避免抢卡
+>
+> **落盘**：`rl_baize2b_runs/` 下的 metrics/cheat_rate/ckpt + `rl_baize2b_math_code_<step>_summary.json`
+>
+> **WAITING: 0**
+
 > ## 🔴🔴🔴 用户令 · 2026-12-14 15:0x（**刷新 report_model_survey_final_zh.html**）
 >
 > **用户原话**：「安排 posttrain 刷新 report_model_survey_final_zh.html」
