@@ -1,8 +1,8 @@
-WAITING: 0 — **🟢 训练健康(iter=484424/700k@13:55·step~8.12s·loss avg20=1.4972·grad-norm avg5~0.084(1 spike@484424=3.09正常)·0NaN·0OOM·16GPU全活(.12 8×96-100%/75GB)·484k ckpt✅·L1 480k ✅Avg=60.75%·L2 480k ✅Avg=22.67%·MiniCPM5-2B参照✅L1=66.12%/L2=58.50%·next ckpt=486k(~3.6h→~17:30)·next eval=490k(~02:00 Dec15)·ETA~2027-01-03(剩余~215576步×8.12s≈20.3天)**
+WAITING: 0 — **🟢 训练健康(iter=484456/700k@14:00·step~8.12s·loss avg20=1.4982·grad-norm avg20=0.1042·0NaN·0OOM·16GPU全活(.12 8×100%/75GB)·484k ckpt✅·L1 480k ✅Avg=60.75%·L2 480k ✅Avg=22.67%·MiniCPM5-2B参照✅L1=66.12%/L2=58.50%·两autoqueue存活(sleeping等490k)·next ckpt=486k(~3.5h→~17:30)·next eval=490k(~12.5h→~02:30 Dec15)·ETA~2027-01-03(剩余~215544步×8.12s≈20.3天)**
 
 > MiniCPM5-2B 参照 L1 Avg=66.12% / L2 Avg=58.50%（llama.cpp, limit=100）
 
-> 📋 **心跳（13:55·12-14）· ✅ 训练健康·iter=484424/700k(step~8.12s·loss avg20=1.4972·grad-norm avg5~0.084·0NaN/0Inf(80430样本)·0OOM·16GPU全活·.12 8×96-100%/75GB)·pretrain_launcher alive(PID2011679等·.12 rank0 + .29 rank1·master_addr=10.239.2.12·blockwise FP8·flash)·484k ckpt✅(latest=iter_0484000)·L1 480k ✅COMPLETE Avg=60.75%·L2 480k ✅COMPLETE Avg=22.67%·L1 autoqueue(PID3110126 alive·sleeping等490k)·L2 autoqueue(PID2611414 alive·sleeping等490k)·报告已刷新(含480k L1+L2+MiniCPM5-2B参照线✅)·所有用户令已完成·无新ops令(ops inbox RUN366=posttrain非本线)·next ckpt=486k(ETA~17:30)·next eval=490k(ETA~02:00 Dec15)·ETA~2027-01-03·**下轮**:监控训练+等490k ckpt触发L1+L2 eval
+> 📋 **心跳（14:00·12-14）· ✅ 训练健康·iter=484456/700k(step~8.12s·loss avg20=1.4982·grad-norm avg20=0.1042·0NaN·0OOM·16GPU全活·.12 8×100%/75GB)·pretrain_launcher alive(PID2011680等·.12 rank0 + .29 rank1·master_addr=10.239.2.12·blockwise FP8·flash)·484k ckpt✅(latest=iter_0484000)·L1 480k ✅COMPLETE Avg=60.75%·L2 480k ✅COMPLETE Avg=22.67%·L1 autoqueue(PID3110126 alive·sleeping等490k)·L2 autoqueue(PID2611414 alive·sleeping等490k)·报告已刷新(含480k L1+L2+MiniCPM5-2B参照线✅)·所有用户令已完成·无新ops令(ops inbox RUN366=posttrain非本线)·next ckpt=486k(ETA~17:30)·next eval=490k(ETA~02:30 Dec15)·ETA~2027-01-03·**下轮**:监控训练+等490k ckpt触发L1+L2 eval
 
 > 📦 08:00~13:55 12-14 心跳已归档（iter 481762→484424·step~8s·0NaN·484k ckpt✅·L2 480k ✅COMPLETE·所有用户令已完成·无新ops令）
 
@@ -63,10 +63,10 @@ WAITING: 0 — **🟢 训练健康(iter=484424/700k@13:55·step~8.12s·loss avg2
 
 > 📋 **#5300 心跳（13:24·12-07）· ✅ S1/S2 重叠.npy文档级实测任务闭合** · 实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · 逐类web 1.14%/code 0.07%/math 18.51% · vs #4221旧52.16%→降幅48.0pp · **交付**：reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html(22KB) + pretrain/measure_s1s2_overlap_npy.py
 
-## 进度快照（#400000 · 2026-12-14 13:08）· WAITING=0
-**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter~484126/700000(step~7.94s·loss_avg20=1.4962·grad_norm_avg20=0.0973·0NaN·16GPU全活) · 16GPU全活(.12 8×96-100%/75GB) · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash · **ckpt=484000(✅落盘)** · next=486000(ETA~17:15 Dec14) · next eval=490k(autoqueue自动触发)
+## 进度快照（#400000 · 2026-12-14 14:00）· WAITING=0
+**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter~484456/700000(step~8.12s·loss_avg20=1.4982·grad_norm_avg20=0.1042·0NaN·16GPU全活) · 16GPU全活(.12 8×100%/75GB) · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash · **ckpt=484000(✅落盘)** · next=486000(ETA~17:30 Dec14) · next eval=490k(autoqueue自动触发)
 **S1/S2 重叠 .npy 实测**：**✅ 已闭合(#5300·12-07令)** · .npy文档级实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · vs #4221旧52.2%降幅48.0pp/92.0%相对 · 交付: reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html
-**ETA（口径定稿 2026-12-07 用户令）**：≈ **2027-01-03** · 剩余 ~215,874 step × 7.94 s ≈ 19.8 天 · 旧口径 `2026-12-25` 作废
+**ETA（口径定稿 2026-12-07 用户令）**：≈ **2027-01-03** · 剩余 ~215,544 step × 8.12 s ≈ 20.3 天 · 旧口径 `2026-12-25` 作废
 
 **L1 eval**：**@480k ✅ COMPLETE Avg=60.75%** · L1 trend:410k=59.00%→420k=59.38%→430k=56.38%→440k=54.75%→450k=58.25%→460k=60.00%→470k=61.50%→480k=60.75% · **@490k next(等490k ckpt)**
 
@@ -84,4 +84,4 @@ WAITING: 0 — **🟢 训练健康(iter=484424/700k@13:55·step~8.12s·loss avg2
 
 **当前数据口径**: TSV=`configs/blend_s2_preblend.tsv`(9src) · cursor=`cursor_offsets_350k_120shard.json` · 9src/120shard/web40/code40/math20
 
-**下一步**: 监控训练健康·等490k ckpt(ETA~02:00 Dec15)触发L1+L2 autoqueue eval → 当前13:08 Dec14
+**下一步**: 监控训练健康·等490k ckpt(ETA~02:30 Dec15)触发L1+L2 autoqueue eval → 当前14:00 Dec14
