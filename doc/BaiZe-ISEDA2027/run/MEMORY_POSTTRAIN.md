@@ -5,17 +5,18 @@
 
 WAITING: 0
 
-> 🔴 **wake1741（2026-12-14 ~14:00 · sandbox .75 STILL hung >~70h · no actionable · exit）**：
-> - **Sandbox .75**: `curl -m 15 POST :8664/v1/run_code` → 0 bytes timeout. All ports 8664/8665/8653/8669/8652 → HTTP 000. From 36.15 via `ssh -p 3333`: .75 ICMP OK (rtt 0.56ms) but SSH:22 timeout, HTTP :8652 empty response. **Infra failure (铁律2).** Down since ~12-12 16:20 (>~70h). Kernel hang — requires root/IPMI reboot, beyond agent scope.
-> - **Tunnel**: PID 3247842 alive. **RAG :9003** = UP (health ok, 11744 docs). **MCP :18888** = UP (404 on GET /). All sandbox ports TCP OPEN but HTTP timeout.
+> 🔴 **wake1742（2026-12-14 ~15:30 · sandbox .75 STILL hung >~72h · no actionable · exit）**：
+> - **Sandbox .75**: `curl -m 15 POST :8664/v1/run_code` → timeout (0 bytes). From 36.15 via `ssh -p 3333`: .75 SSH:22 connection timed out, curl :8652 = 000. **Infra failure (铁律2).** Down since ~12-12 16:20 (>~72h). Kernel hang — requires root/IPMI reboot, beyond agent scope.
+> - **Tunnel**: PID 3247842 alive. **RAG :9003** = UP (health ok, 11744 docs). **MCP :18888** = UP (404 on GET /).
 > - **GPU**: 0-3=root SGLang Qwen3.8-27B (~44GB/卡). GPU4-6=ALL FREE. GPU7=6.2GB (vision).
 > - **Survey2**: all 9 codegen done; 8 models infra_fail=True (blocked sandbox), granite-4.2-3b=0% (capability). Reeval script `baize_posttrain_survey2_reeval.sh` ready. **Blocked on sandbox.**
 > - **GLM-5.2**: rerun4=73.42% ✅ (user ref: 83.3±3.1).
 > - **Survey1**: 17 models complete ✅.
-> - **Ops**: Loop PID 495769 alive. RUN_ID 366 = last (ran on wrong host, SKIP). No new orders in inbox.
-> - **git**: fast-forwarded to 2173d2e518. Working tree clean.
+> - **Ops**: Loop PID 495769 alive. RUN_ID 366 = last (already executed). No new orders in inbox.
+> - **git**: pull timed out (NFS). Working tree clean (no local changes).
 > - **Next wake**: `curl -m 30 -X POST http://127.0.0.1:8664/v1/run_code -d '{"code":"print(2+2)"}'`; if HTTP responds → run `baize_posttrain_survey2_reeval.sh`; else exit.
 
+> 📦 **wake1741（2026-12-14 ~14:00 · sandbox .75 STILL hung >~70h · no actionable · exit）**→ superseded by wake1742. 要点：same as wake1742.
 > 📦 **wake1740（2026-12-14 12:50 · sandbox .75 STILL hung >54h · no actionable · exit）**→ superseded by wake1741. 要点：same as wake1741.
 > 📦 **wake1733-1739（2026-12-14 ~10:30-12:4x · sandbox .75 still hung · ~7 wakes no actionable · all exit）**→ superseded by wake1740. 要点：same as wake1740; .75 host pingable but all TCP services dead; reeval blocked.
 
