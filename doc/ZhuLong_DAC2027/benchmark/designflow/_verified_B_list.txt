@@ -152,3 +152,4 @@ EDA-Eval-DesignFlow-AcCapToxiExtractProduce-001	AcCapToxiExtractProduce-001	char
 EDA-Eval-DesignFlow-DatatPrintOrderDiag-001	DatatPrintOrderDiag-001	spice_sim	L1	k14	r2443
 EDA-Eval-DesignFlow-CrcAlertPulseCheck-001	CrcAlertPulseCheck-001	spice_sim	L1	k15	r2444
 CmlWckTopTunerProduce-001
+EDA-Eval-DesignFlow-CrcAlertPulseJudgeProduce-001	CrcAlertPulseJudgeProduce-001	spice_sim	L1	k14	r2446
