@@ -1,5 +1,41 @@
 # BAIZE_HARNESS_TASK.md
 
+### 🔴 运维指令（2026-12-15 · **最新·最高优先**）· **TB 2.1 `zhulong-none` 4.5%/5.6% 低分可疑 → 必须先 RCA 确认是否真能力失败**
+
+> 来源：用户质疑「TB 6×89 的 zhulong-none 分数太低不正常，failure 是否确定是能力不足而非 infra/429？」运维已做初步核查（下方），**结论 = 不能认定是能力失败**，要求 harness 逐题排查确认。
+
+**一、已核实的部分（不要再重复这些）**
+1. **429 可排除**：TB 6×89 的 92 个 infra 异常 = `AgentTimeoutError(900s)=51` + `VerifierTimeoutError=21` + `RuntimeError=20`（arm0-5 分布 19/18/8/11/16/20），**无任何 429/quota/rate-limit**；TB 用 doubao key，`adaptive current=3 clean, 429total=0`。429 风暴在 1213 组 deepseek 与其他 SWE-bench 组，与 TB 无关。
+2. **`cap_fail` 的判据很弱**（`count_tb_progress.py`）：`exception_info is None` 且 `verifier_result.reward == 0.0`。它只证明「判分 0 分且未抛异常」，**不能证明「模型能力不行」** —— agent 没干有效活 / CLI 静默失败 / auth 未生效 / 工具没调起 都会落在 cap_fail。
+3. **跨 benchmark 对照显示异常**（同一 6 臂、同一模型 doubao-seed-2.0-pro-cloud）：
+   - SWE-bench Verified 500（`reports/ablation_6way_doubao_pro_500_1211_doubao6x500_summary.json`）：`zhulong-none-low` **58.0%**、`zhulong-none-medium` **62.8%**，与 `zhulong-policy`（61.0% / 63.4%）、`cline-patched` 65.2% 基本同档。
+   - TB 2.1 89（`reports/report_terminalbench_6x89_1214_doubao_tb6x89_zh.html`）：`none-low` **4.5%**、`none-medium` **5.6%**，policy 19.1% / 23.6%，cline-patched 25.8%，qiming 25.8%。none 掉 53–57pp（其余臂掉 21–42pp）。
+   - McNemar：`none-low vs policy-low b=14 c=1 p=0.0010`；`none-medium vs policy-medium b=16 c=0 p<0.0001`（policy 对、none 错 14–16 题，反向 0–1 题）。
+   - 注意 `policy` 臂（`zhulong_policy.py`）= agent-policy-engine **fail-closed 限制插件**（tool 白名单 + 仅允许 WORKDIR 下 `.sh` 的 bash-runner），**是加限制不是加能力** —— 受限臂反而高 4–5 倍，方向上更像 none 臂在 TB 容器里被某个配置/环境差异绊住。
+4. **报告口径问题**：`eval_terminalbench_6x89.sh` 里 `exc` 仍写入 `matrix=0`、分母固定 89 ⇒ 报告写的 4.5%/5.6% 是 `4/89`、`5/89`（含 infra），但 tldr 文案写「infra 单列不计入 Pass@1」，**文案与实现不一致**。按非 infra 分母：4/70=5.7%、5/71=7.0%、17/81=21.0%、21/78=26.9%、23/73=31.5%、23/69=33.3%。
+
+**二、要求 harness 排查（逐题、拿证据，不要猜）**
+1. **抽查 arm0/arm1 的 cap_fail（arm0=66 / arm1=66）**：逐题读 `result.json` + trial log / agent stdout+stderr（`terminalbench/jobs_arm*_1214_doubao_tb6x89/<full_round>/<task>/`），统计「有 `run_result` 事件 / 有 tool calls / stdout 为空 / 无模型调用 / auth 或 CLI 报错」的分布。若成批出现「0 工具调用 / 静默失败 / rc=0 无动作」⇒ 判 **harness 问题**（修后重跑），不得计入能力。
+2. **同题对照**：取 McNemar 里「none 错、policy 对」的那 14–16 题，对比两侧 agent log（tool 调用数、耗时、token、报错、是否真在容器里执行过命令）。
+3. **查 `verifier_result is None` 的题**：eval 脚本把它们记 0 但不入异常表（`count_tb_progress.py` 归 infra）；确认这部分是不是被错记成 cap_fail。
+4. **对照 TB 适配器 vs SWE-bench 两条 none 路径的差异**（看到的风险点，需逐条验证）：
+   - SWE-bench `run_single.py: run_zhulong` 会 `_seed_cline_data_dir(data_dir)` 并重写 `globalState.json` / `settings/providers.json` / `settings/models.json` 指向 per-arm gw_proxy（持久 data_dir 已有 settings）；
+   - TB `terminalbench/agents/zhulong.py` 用容器内 **`/tmp/zhulong_tb_data` 全新 data-dir**，只跑一次 `zhulong auth -p openai-compatible -k … -m … -b <per-arm gw_proxy>`，之后直接 `bun run … --data-dir …`，**无播种、无 settings 校验**；
+   - policy 臂额外设 `CLINE_DIR=/opt/cline_policy_home` + `CLINE_REQUIRED_PLUGINS=agent-policy-engine` + `CLINE_AGENT_POLICY_PATH`（`zhulong_policy.py` L131-135）—— 该挂载目录除插件外是否还带 settings/skills/配置 = 潜在混淆变量；
+   - 需查：`zhulong auth` 写的配置是否被 CLI 实际读到（provider 名 `openai-compatible` 与 providers.json 是否一致）；`/tmp/zhulong_tb_data` 是否跨 trial 隔离/可写；`--thinking low/medium` 是否真生效。
+5. **修 `eval_terminalbench_6x89.sh` 口径**：同时输出 `pass/89` 与 `pass/(89−infra)`，文案与实现对齐；重出报告。
+6. **定 92 道 `AgentTimeoutError(900s)` 的超时口径**（能力 vs infra）—— 在 RCA 结论里一并给出。
+7. **回写**：排查结论（修/不修、改了什么、是否重跑）写进 `daily-memories-harness/<date>.md` + `MEMORY_HARNESS.md` 心跳。
+
+**三、判据与处置**
+- 结论必须带**逐题证据**（日志路径 / 命令输出 / 统计数字），不能只给推断；
+- **RCA 结论出来前**，报告里 `zhulong-none-low` / `zhulong-none-medium` 的 TB 数字标 **`suspect / pending RCA`**，**不得**用于「有/无 policy 的消融结论」或「模型能力」结论；
+- 若查实为 harness 问题 ⇒ 修复后重跑再出数；若查实确为（对比 policy 臂同一题的 agent 行为）能力差异 ⇒ 在报告里写明判定依据。
+
+**WAITING: 0（立即执行——先做本 RCA，再继续 1213/4 组常规巡检）**。
+
+---
+
 ### 🔴 用户令（2026-12-15 · **最新**）· **deepseek-v4-pro 换新 key，恢复 1213 组**
 
 > **用户原话**：「key 不对的话应该修改：... -k 02_...e13f4f37-836a-48a5-b149-044c8aa0785e ... -m deepseek-v4-pro-cloud」
@@ -145,22 +181,7 @@
 
 ---
 
-### 🔴 用户令（2026-12-14 · **次新**）· **TerminalBench 三阻塞已拍板，继续推进**
-
-> **用户原话**（回应 harness 的 TB 三阻塞）：
-> 1. 「terminal bench 2.1 的确是 89 个任务，是我记错了。」（即 82 → 89，n_cases=89）
-> 2. 「6 臂跟前面 SWE-bench 保持一致。」（即 zhulong×4 + cline-patched + qiming，共 6 臂，与 6x500 消融同构）
-> 3. 「没写就开始写嘛。」（TB launch/eval 脚本还没落地，直接写，别等）
-
-**要求（更新 TB 方案）**：
-1. **题量**：TerminalBench 2.1 = **89 个任务**（不是 82），n_cases=89。
-2. **6 臂**：与 SWE-bench 6x500 完全一致 —— arm0/1 zhulong 无policy low/medium、arm2/3 zhulong-policy low/medium、arm4 cline-patched medium、arm5 qiming N/A。
-3. **launch/eval 脚本**：立即写，不复用 SWE-bench 的 `run_verified_full.py`（那是 SWE-bench 专用）。TB 有自己的任务形态（task-name__随机后缀，数据在 `terminalbench/jobs_*/` + TB dataset 源 `/nas_train/app.e0031982/code/agent-arena/terminalbench`）。
-4. **模型**：doubao-seed-2.0-pro-cloud（端口段 9150-9155，run_tag 1214_doubao_tb6x89）。
-5. **框架沿用**：key 从 model_keys.json 读、trace 按 run_tag 隔离落 NFS、报告带归档信息节、429 自适应回退（承接上一条令）。
-6. 更新 `experiment_registry.json` 里 TB 那组：n_cases 82→89、去掉 TODO、launcher 指向新的 TB 脚本。
-
-**WAITING: 0（立即执行）**。写 TB launch/eval 脚本 → 更新 registry → 可先 canary（1 题）验证 TB 流程 → 报告可启动状态，等用户确认后放全量（或直接放，若 canary 干净）。
+> 📦 用户令（2026-12-14 · TerminalBench 三阻塞已拍板：TB=89 题 / 6 臂同构 / 立即写脚本）· ✅ 已交付（TB 全量已收口并出报告）→ 原文见 ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-15」节（原文未改）
 
 ---
 
@@ -311,169 +332,7 @@ bash eval_deepseek_6x500.sh
 
 ---
 
-### 🔴🔴 用户令（2026-12-12 · **最高优先 · 已批准 · 立即执行**）· **把 arm2/3/4 的并发回收给 arm0/1/5（方案 A）**
-
-> **用户原话**：「跟 harness 协商，既然 arm2/3/4 已经结束，又没有 429，可否扩大 arm0/1/5 并发数，把原属 arm2/3/4 的并发数适当分配给它们？」
-> **随后确认**：「按方案 A 执行」→「通过任务书跟 harness agent 沟通协商，由 harness 执行」。
-
-**批准参数（方案 A 定稿，不得自行调整数值）**
-
-| arm | 当前剩余 | 原 workers | **新 workers（批准值）** |
-|:--|--:|--:|--:|
-| arm1（zhulong none medium · 最慢） | ~198 | 8 | **20** |
-| arm0（zhulong none low） | ~125 | 8 | **14** |
-| arm5（qiming） | ~28 | 3 | **6** |
-| arm2/3/4 | 已收口（501/501/500） | — | 释放 24 名额 |
-
-名义总并发：**48 → 约 69**。
-
----
-
-#### 一、执行前必须先做的两件事（缺一不可）
-
-**1. 确认 429 真的是 0（这是扩并发的前提，**不许**跳过）**
-```bash
-for i in 0 1 2 3 4 5; do
-  echo "arm$i 429_lines=$(grep -c '429' /tmp/gw_proxy_arm${i}.log 2>/dev/null || echo 0)"
-done
-```
-🚫 **不许**用 `grep '"429"' predictions_*.json` 判断 —— 成功请求不写 proxy 日志、只写 429；且 429 重试成功后在 predictions 里**看不到**（12-06 重试成功率 67.3%）。
-⚠️ 前科：2026-12-06 报「0 429」实为查错日志（9090 而非 9100），真实首次 429 率 **8.7%**（详见 `daily-memories-harness/2026-12-08.md` §429 矛盾排查）。
-**判据**：六臂 `429_lines` 全为 0 ⇒ 放行。任一臂 >0 ⇒ **先查清再决定**，并在心跳里如实记录。
-
-**2. 记录重启前进度快照**
-```bash
-for i in 0 1 5; do
-  echo "arm$i done=$(ls /nas_train/app.e0031982/harness_work/swebench_verified_full/predictions_ablate_${i}_1211_doubao6x500/*__*__*.json 2>/dev/null | wc -l)"
-done
-```
-
-#### 二、技术约束（已核实本仓源码，**这些决定了为什么只能这么做**）
-
-| # | 约束 | 证据 | 后果 |
-|:--|:--|:--|:--|
-| 1 | `--workers` 是**进程启动参数**，无法热改 | `run_verified_full.py` L647-648、L568 | 必须**重启进程** |
-| 2 | 无 `--shard-id`（仅 qiming 脚本有） | 参数表 L647-676 | 不能简单分片 |
-| 3 | **repo 锁是 `threading.Lock`（进程内）** | L69 `_repo_locks`、L553 | 🚫 **跨进程无效** |
-| 4 | 同 repo 共用 workdir | L555 `WORKDIRS/harness/repo` | 🚫 **同臂起第二进程会撞 git checkout，产出脏 patch** |
-| 5 | 有 checkpoint resume | L348-353 `is_predicted()` | ✅ **重启安全，已完成题不重跑** |
-| 6 | `AdaptiveConcurrency(cap=workers)` | L547、L558-564 | ✅ 单进程内自动防 429 |
-
-> 🚫 **明确禁止**：为了「加快」而对同一 arm 起第二个 predict 进程 —— 会因约束 3+4 破坏 git workdir，且错误不报出来。**唯一批准做法 = 单进程重启并放大 `--workers`。**
-
-#### 三、执行（逐臂，**一次一臂**，每臂后观察 10 分钟再下一臂）
-
-**顺序建议：arm5（剩 28，最快收口）→ arm0（剩 125）→ arm1（剩 198）** —— 先把快收口的处理掉，再动最慢的。
-
-⚠️ **必须复用原 `PRED_SUBDIR / WORKDIR_TAG / EVAL_TAG / RUN_ID_PREFIX`**，否则 checkpoint resume 认不到已完成的题，会从头重跑。
-
-🔴 **arm5 与 arm0/1 是两套不同机制，脚本不同，不许混用**（已核实）：
-- arm0/arm1：`run_verified_full.py`，有 `--workers`，**单进程重启放大 workers**；
-- **arm5：`run_qiming_predict.py`，🚫 没有 `--workers` 参数**（launch 里的「workers=3」只是日志文案）；它的并发靠 **`--shard-id/--num-shards` 起多进程**。
-  ⇒ arm5 扩并发 = **起 2 个 `/ 3 个分片进程**（`--num-shards 3`，shard 0/1/2），每个 shard 独立跑一部分题。
-
-```bash
-set -u
-# ⚠️ 路径必须与 launch_doubao_6x500.sh 一致：HERE = 脚本所在目录（run/harness），VF_DIR = $HERE/swebench_verified_full
-#    不确定时：find / -name launch_doubao_6x500.sh 2>/dev/null —— 它所在目录就是 HERE
-HERE=/nas_train/app.e0031982/harness_work/run/harness   # ← 若与实际不同，按上面的 find 结果修正
-VF_DIR="$HERE/swebench_verified_full"
-LOGDIR="$HERE/logs_doubao_pro"
-RUN_TAG=1211_doubao6x500
-IDS=$VF_DIR/verified_500_ids.txt
-DOUBAO_MODEL=doubao-seed-2.0-pro-cloud
-DOUBAO_KEY=$(python3 -c "
-import json,os,pathlib
-p=pathlib.Path(os.path.expanduser('~/.cline/data/settings/providers.json'))
-d=json.loads(p.read_text())
-for s in d.get('providers',d if isinstance(d,list) else []):
-    if s.get('model')=='$DOUBAO_MODEL': print(s.get('apiKey','')); break
-")
-[ -n "$DOUBAO_KEY" ] || { echo "ERROR: doubao key not found"; exit 1; }
-[ -f "$VF_DIR/run_verified_full.py" ] || { echo "ERROR: VF_DIR 不对，找不到 run_verified_full.py -> $VF_DIR"; exit 1; }
-[ -f "$HERE/run_qiming_predict.py" ] || { echo "ERROR: HERE 不对，找不到 run_qiming_predict.py -> $HERE"; exit 1; }
-mkdir -p "$LOGDIR"
-export HARNESS_MODEL="$DOUBAO_MODEL"
-export PATH="$HOME/.bun/bin:$PATH"
-cd "$HERE"
-
-### ---------- A. arm5（qiming）：改成分片并发 ----------
-echo "=== BOOST arm5 (qiming) -> 3 shards ==="
-export GW_PROXY_PORT=9105                             # arm5 固定 9105
-export GW_USAGE_LOG=/tmp/gw_proxy_usage_arm5.jsonl
-# 注意：arm5 的 kill 用 launch 脚本自己的 pattern（run_qiming_predict.*arm5_<tag>）
-pkill -f "run_qiming_predict.*arm5_${RUN_TAG}" || true
-sleep 5
-export QIMING_HOME_ROOT="/nas_inference/app.e0031982/harness_traces/qiming_arm5_sessions_${RUN_TAG}"
-for sh in 0 1 2; do
-  nice -n 19 setsid python3 "$HERE/run_qiming_predict.py" \
-    --ids-file "$IDS" \
-    --out-dir "$VF_DIR/predictions_ablate_arm5_${RUN_TAG}" \
-    --timeout 1800 \
-    --shard-id "$sh" --num-shards 3 \
-    --run-tag "$RUN_TAG" \
-    > "$LOGDIR/boost_arm5_shard${sh}_$(date +%H%M).log" 2>&1 &
-  echo "  arm5 shard$sh PID=$!"
-done
-sleep 600      # 观察 10min
-
-### ---------- B. arm0 / arm1（zhulong）：单进程放大 workers ----------
-boost_one() {   # $1=arm id  $2=new workers  $3=thinking(low|medium)
-  id=$1; w=$2; th=$3
-  echo "=== BOOST arm$id (zhulong) -> workers=$w thinking=$th ==="
-  pkill -f "predictions_ablate_${id}_${RUN_TAG}" || true
-  sleep 5
-  export HARNESS_MODEL="$DOUBAO_MODEL"
-  export ZHULONG_THINKING="$th"
-  export CLINE_THINKING="$th"
-  export GW_PROXY_PORT=$((9100 + id))
-  export GW_USAGE_LOG="/tmp/gw_proxy_usage_arm${id}.jsonl"
-  export PRED_SUBDIR="predictions_ablate_${id}_${RUN_TAG}"
-  export WORKDIR_TAG="_ablate_${id}_${RUN_TAG}"
-  export EVAL_TAG="ablate_${id}_${RUN_TAG}_"
-  export RUN_ID_PREFIX="verified_full_ablate_${id}_${RUN_TAG}"
-  setsid python3 "$VF_DIR/run_verified_full.py" predict \
-    --harness zhulong --workers "$w" --ids-file "$IDS" \
-    > "$LOGDIR/boost_arm${id}_$(date +%H%M).log" 2>&1 &
-  echo "  PID=$! -> watch: tail -f $LOGDIR/boost_arm${id}_*.log"
-}
-
-boost_one 0 14 low      # arm0 = zhulong none low
-sleep 600
-boost_one 1 20 medium   # arm1 = zhulong none medium
-```
-
-#### 四、验收判据（每臂重启后 10 分钟内必须看到）
-
-1. 日志出现 `resume: loaded N existing results`，且 **N ≈ 该臂已完成数** ⇒ 证明没有从头跑；
-2. `grep -c 429 /tmp/gw_proxy_arm<id>.log` **仍为 0**；
-3. 单题平均墙钟**未明显恶化**（若变慢 ⇒ 上游限流已开始，立即回滚）；
-4. `done` 计数在增长（`progress_ablate_<id>_<tag>_<hn>.json`）。
-
-#### 五、回滚（任一判据不过）
-
-```bash
-pkill -f "predictions_ablate_<id>_1211_doubao6x500"
-# 用原 workers 重启（arm0/1 用 8，arm5 用 3），其余环境变量同上
-```
-checkpoint 会接着已完成的题继续，不会重跑。
-
-#### 六、必须写进报告的口径风险（🚫 不许隐瞒）
-
-| 项 | 影响 |
-|:--|:--|
-| **Pass@1（主指标）** | ✅ **不受影响** —— pass 逐题判定，与并发数无关 |
-| **吞吐 / 用时 / token·秒** | ⚠️ **受影响** —— arm0/1/5 后半段 workers（14/20/6）与 arm2/3/4（8/8/8）不同，**必须注明「分段并发」** |
-| **429 风险** | ⚠️ 上升 —— 名义并发 48→69，**6 臂共用同一 doubao key**（per-key 限流） |
-| **`adaptive_concurrency.py`** | ⚠️ 该策略（工作日 cap=4 / 夜间 cap=10）**实际未生效** —— launch 脚本直接传 `--workers`，绕过了它。🚫 不要以为有自动保护 |
-
-#### 七、执行后
-
-- 心跳与 `daily-memories-harness/2026-12-12.md` 记录：每臂新 workers、resume N 值、429 计数、观察窗内速率变化；
-- 在 `MEMORY_HARNESS.md` 顶部写一行「⚡ 2026-12-12 xx:xx 扩并发完成：arm1=20/arm0=14/arm5=6（方案 A）」；
-- 若某臂回滚，**如实写回滚原因**，不许静默。
-
-**WAITING: 0（立即执行）**。前置只卡一件事：六臂 429 必须全 0。
+> 📦 用户令（2026-12-12 · 方案 A：把 arm2/3/4 的并发回收给 arm0/1/5）· ✅ 已交付 → 原文见 ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-15」节（原文未改）
 
 ---
 
