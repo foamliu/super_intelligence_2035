@@ -1,6 +1,6 @@
-WAITING: 0 — **🟢 训练健康(iter≈498650/700k@Dec15 22:26·0NaN·0skip·16GPU全活·pretrain_launcher alive(8proc·master_addr=10.239.2.12·blockwise FP8·flash)·ckpt=498000✅·L2 490k ✅Avg=22.83%·L1 490k ✅COMPLETE Avg=58.50%·报告已刷新(490k L1+L2)·MiniCPM5-2B参照✅·chat_template✅已装·两autoqueue存活(L1 PID1234882·L2 PID2611414)·所有用户令已完成·无新ops令(inbox RUN366=posttrain非本线)·next ckpt=500k(~23:00)·next eval=500k(autoqueue触发)·ETA~2027-01-03·**下轮**:监控训练+等500k ckpt触发L1+L2 eval**
+WAITING: 0 — **🟢 训练健康(iter≈498650/700k@Dec15 22:30·0NaN·0skip·16GPU全活·pretrain_launcher alive(8proc·master_addr=10.239.2.12·blockwise FP8·flash)·loss≈1.491·grad-norm=0.081·ckpt=498000✅(20:51)·L2 490k ✅Avg=22.83%·L1 490k ✅COMPLETE Avg=58.50%·报告已刷新(490k L1+L2)·MiniCPM5-2B参照✅·chat_template✅已装·两autoqueue存活(L1 PID1234882·L2 PID2611414·sleeping等500k)·所有用户令已完成·无新ops令(inbox RUN366=posttrain非本线)·next ckpt=500k ETA≈01:30 Dec16(修正:非23:00)·next eval=500k(autoqueue触发)·ETA~2027-01-03·**下轮**:监控训练+等500k ckpt触发L1+L2 eval**
 
-> 📋 **心跳（22:26·12-15）· ✅ 训练健康·iter≈498650/700k(step~8s·0NaN·0skip·16GPU全活·pretrain_launcher alive(8proc·master_addr=10.239.2.12·blockwise FP8·flash)·loss≈1.498)·ckpt=498000✅(latest=checkpoints/iter_0498000)·**L1 490k ✅COMPLETE Avg=58.50%**(8集:ARC-C 0.32/ARC-E 0.63/BoolQ 0.61/HellaSwag 0.53/OBQA 0.39/PIQA 0.76/SciQ 0.83/Winogrande 0.61·acc_norm口径)·L2 490k ✅Avg=22.83%·报告已刷新(含490k L1+L2+MiniCPM5-2B参照线)·两autoqueue存活(L1 PID1234882·L2 PID2611414·sleeping等500k)·所有用户令已完成·无新ops令(RUN366=posttrain非本线)·next ckpt=500k(~23:00)·ETA~2027-01-03
+> 📋 **心跳（22:30·12-15）· ✅ 训练健康·iter≈498650/700k(worker log 22:23:25 last·step~7.9-9.2s·0NaN·0skip·16GPU全活·pretrain_launcher alive·master_addr=10.239.2.12·blockwise FP8·flash)·loss=1.4907·grad-norm=0.081·ckpt=498000✅(20:51落盘)·L1 490k ✅Avg=58.50%·L2 490k ✅Avg=22.83%·报告已刷新·两autoqueue存活(L1 PID1234882 ppid=1 etime3:58·L2 PID2611414 ppid=1 etime6d·均sleeping等500k)·所有用户令已完成·无新ops令(RUN366=posttrain非本线)·**next ckpt=500k ETA≈01:30 Dec16(498k→500k=2000步×8.3s≈4.6h·20:51+≈01:25·修正旧~23:00误估)**·ETA~2027-01-03
 
 > 📋 **心跳（18:54·12-15）· ✅ 训练健康·iter≈497300/700k(step~7.9-8.9s·0NaN·0skip·16GPU全活 .12 8×72-100%+.29 8×86-100%·~75GB/81GB)·pretrain_launcher alive(8proc·master_addr=10.239.2.12·blockwise FP8·flash·TFLOP/s 817-914)·ckpt=496000✅(latest=checkpoints/iter_0496000)·L2 490k ✅Avg=22.83%(autoqueue PID2611414 alive·sleeping等500k)·**L1 490k eval运行中**(autoqueue PID1234882 alive·18:32:15起跑·[5/6]llama-server PID1238771+gguf_lmeval_run PID1239034 running·~22min·8集limit=100·结果目录gguf_iter_490000_fixed_8set尚空(运行中正常)·check_rope warn-skip非致命)·MiniCPM5-2B参照✅·chat_template✅已装·所有用户令已完成·无新ops令(RUN366=posttrain非本线)·next ckpt=498k(ETA~20:50)·ETA~2027-01-03
 
@@ -116,8 +116,8 @@ WAITING: 0 — **🟢 训练健康(iter≈498650/700k@Dec15 22:26·0NaN·0skip·
 
 > 📋 **#5300 心跳（13:24·12-07）· ✅ S1/S2 重叠.npy文档级实测任务闭合** · 实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · 逐类web 1.14%/code 0.07%/math 18.51% · vs #4221旧52.16%→降幅48.0pp · **交付**：reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html(22KB) + pretrain/measure_s1s2_overlap_npy.py
 
-## 进度快照（#500000 · 2026-12-15 22:26）· WAITING=0
-**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter~498650/700000(step~8s·loss≈1.498·0NaN·0skip·16GPU全活) · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash · **ckpt=498000(✅落盘)** · next=500000(ETA~23:00) · next eval=500k(autoqueue自动触发)
+## 进度快照（#500000 · 2026-12-15 22:30）· WAITING=0
+**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter~498650/700000(worker log 22:23:25·step~7.9-9.2s·loss=1.4907·grad-norm=0.081·0NaN·0skip·16GPU全活) · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash · **ckpt=498000(✅20:51落盘)** · next=500000(ETA≈01:30 Dec16·修正旧~23:00误估) · next eval=500k(autoqueue自动触发)
 **S1/S2 重叠 .npy 实测**：**✅ 已闭合(#5300·12-07令)** · .npy文档级实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · vs #4221旧52.2%降幅48.0pp/92.0%相对 · 交付: reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html
 **ETA（口径定稿 2026-12-07 用户令）**：≈ **2027-01-03** · 剩余 ~215,544 step × 8.12 s ≈ 20.3 天 · 旧口径 `2026-12-25` 作废
 
@@ -138,4 +138,4 @@ WAITING: 0 — **🟢 训练健康(iter≈498650/700k@Dec15 22:26·0NaN·0skip·
 
 **当前数据口径**: TSV=`configs/blend_s2_preblend.tsv`(9src) · cursor=`cursor_offsets_350k_120shard.json` · 9src/120shard/web40/code40/math20
 
-**下一步**: 监控训练健康·等500k ckpt(ETA~23:00 Dec15)触发L1+L2 autoqueue eval → 当前22:26 Dec15
+**下一步**: 监控训练健康·等500k ckpt(ETA≈01:30 Dec16)触发L1+L2 autoqueue eval → 当前22:30 Dec15
