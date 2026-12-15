@@ -9,6 +9,8 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
+**本轮快照（r430）**：累计 **890** 条（**r430 · 2026-12-15 21:0x +3 → 890**（承接 r429 的 #885–#887 = 887；B 轨补「局域网分布式分组交换以太网 / 编译器与工具链信任（特洛伊木马）/ 模块分解与信息隐藏」三处真空白，均非 arXiv、OpenAlex + Semantic Scholar 双源被引 + DOI（Crossref 本轮 `429` 记 infra，未查）、条目级查重 0 命中）：Ethernet: distributed packet switching for local computer networks〔Metcalfe & Boggs〕`10.1145/360248.360253`（OA **1815** / S2 **874**〔S2 记年 1988 异常，已标〕，CACM 19(7):395–404，1976-07；被动广播介质 Ether 无中心控制 + 受控统计仲裁 + 接收端地址识别；100 节点 / 1 km 同轴电缆实测 + 重负载性能模型 + 差错控制协议；≥500，harness/data/zhulong/designflow） / Reflections on Trusting Trust〔Ken Thompson〕`10.1145/358198.358210`（OA **883** / S2 **791**，CACM 27(8):761–763，1984-08；1983 ACM 图灵奖演讲：自举编译器后门思想实验，源码可读仍可能藏木马，信任必须落到写软件的人/工具链供应链；≥500，harness/designflow/data/zhulong） / On the criteria to be used in decomposing systems into modules〔David Lorge Parnas〕`10.1145/361598.361623`（OA **5682** / S2 **5203**，CACM 15(12):1053–1058，1972-12；以一个系统设计问题对比常规/非常规分解，按『信息隐藏』（把可能变化的设计决策封在模块内）划分模块，提升灵活性与可理解性，指出常规子程序式实现会低效并给替代方案；≥500，harness/designflow/data/zhulong）；本轮归属：harness +3 · data +3 · zhulong +3 · designflow +3 · pretrain/posttrain/vision +0）
+
 **本轮快照（r429）**：累计 **887** 条（**r429 · 2026-12-15 18:0x +3 → 887**（承接 r428 的 #882–#884 = 884；B 轨补「大规模集群管理 / 分布式全局状态快照 / 云服务系统基准」三处真空白，均非 arXiv、OpenAlex + Crossref + Semantic Scholar 三源被引 + DOI，条目级查重 0 命中）：Large-scale cluster management at Google with Borg〔Verma-Pedrosa-Korupolu-Oppenheimer-Tune-Wilkes〕`10.1145/2741948.2741964`（OA **2203** / CR **1137** / S2 **1873**，EuroSys '15 pp. 1–17，2015-04-17；admission control + task packing + over-commitment + 带进程级性能隔离的 machine sharing；高可用运行时缩短恢复、调度策略降低相关故障；声明式 job spec / name service / 实时监控与模拟工具；十年运维经验；≥500，harness/zhulong/data/designflow） / Distributed snapshots: determining global states of distributed systems〔Chandy & Lamport〕`10.1145/214451.214456`（OA **2958** / CR **1789** / S2 **2640**，ACM TOCS 3(1):63–75，1985-02；运行中确定分布式全局状态；stable property detection（终止/死锁/token ring 令牌消失）；global state detection 用于 checkpointing；≥500，harness/zhulong/data/designflow） / Benchmarking cloud serving systems with YCSB〔Cooper-Silberstein-Tam-Ramakrishnan-Sears〕`10.1145/1807128.1807152`（OA **4668** / CR **3063** / S2 **4462**，SoCC '10 pp. 143–154，2010-06-10；YCSB 框架、core set of benchmarks、四系统 Cassandra/HBase/PNUTS/sharded MySQL 同口径对比；≥500，harness/zhulong/data/designflow）；本轮归属：harness +3 · zhulong +3 · data +3 · designflow +3 · pretrain/posttrain/vision +0）
 
 **本轮快照（r424）**：累计 **872** 条（**r424 · 2026-12-15 03:0x +3 → 872**（承接 r423 的 #867–#869 = 869；B 轨补「无损压缩 / 启发式最短路径搜索 / 分时操作系统」三处真空白，均非 arXiv、Crossref + Semantic Scholar 双源被引 + DOI（OpenAlex 当日配额耗尽 `daily_budget` 未查，已标注）、条目级查重 0 命中）：A Universal Algorithm for Sequential Data Compression〔Ziv & Lempel，LZ77〕`10.1109/TIT.1977.1055714`（CR **3809** / S2 **6169**，IEEE TIT 23(3):337–343，1977；滑窗回指 (offset,length) + 字面量、universal 压缩，LZ 家族与 gzip/ZIP/DEFLATE 源头，≥500，data/harness/zhulong/designflow）/ A Formal Basis for the Heuristic Determination of Minimum Cost Paths〔Hart-Nilsson-Raphael，A*〕`10.1109/TSSC.1968.300136`（CR **10380** / S2 **14506**，IEEE Trans. Systems Science and Cybernetics 4(2):100–107，1968；`f(n)=g(n)+h(n)` 最佳优先搜索，h 可采纳则最优，Dijkstra 为其特例，≥500，designflow/harness/zhulong/vision）/ The UNIX Time-Sharing System〔Ritchie & Thompson〕`10.1145/361011.361061`（CR **750** / S2 **1574**，CACM 17(7):365–375，1974；树状文件系统、设备即文件、fork/exec、shell、管道、分时多用户，≥500，harness/designflow/data/zhulong）；本轮归属：designflow +2 · harness +3 · zhulong +3 · data +2 · vision +1 · pretrain/posttrain +0）
@@ -14491,3 +14493,48 @@
 | 与我们工作的关系 | **harness（主 · 评测基准套件设计：预定义 core set、固定比较对象与 apples-to-apples 口径，避免负载/任务分布漂移）/ zhulong（主 · 多系统横评与成本/性能口径；固定输入与判据）/ data（主 · 云数据服务/存储负载的读写混合评测与跨系统可比性）/ designflow（次 · 造题/判分基准设计与可复现对照）**。<b>动作</b>：① 评测/横评先固定 core workload 集合与逐项指标，再比较系统；② 报告每个 workload 的结果与分布，不只报跨 workload 平均值；③ 比较不同 harness/模型时先核对任务定义与基线是否真正 apples-to-apples，缺失项显式标出；④ 区分吞吐/延迟类数据服务指标与 pass/fail 类任务指标（不可混表）。 |
 | 首次收录 | **2026-12-15**（r429 · 18:0x） |
 | 核验状态 | OpenAlex **`200`**（4,668；W1985229168；SoCC pp. 143–154；5 作者；摘要据 OpenAlex）+ Crossref **`200`**（3,063；pp. 143–154；2010-06-10；5 作者）+ Semantic Scholar DOI lookup **`200`**（4,462；DBLP `conf/cloud/CooperSTRS10`）；无 arXiv；**PDF 未取**（S2 `openAccessPdf.status=CLOSED`；ACM 付费墙）；条目级查重 0（`Benchmarking cloud serving` / `YCSB` 论文层级 0；YCSB 仅作为 #874 ZooKeeper 作者备注提过，无本条论文）。 |
+
+## 888. Ethernet: Distributed Packet Switching for Local Computer Networks（Metcalfe & Boggs · 以太网 / 分布式分组交换局域网奠基）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Ethernet: distributed packet switching for local computer networks |
+| 作者（前 3） | Robert M. Metcalfe · David R. Boggs（共 **2** 位；论文时 Xerox Palo Alto Research Center〔PARC〕） |
+| 年份 | **1976** |
+| 会议 / 期刊 | **Communications of the ACM（CACM）** 19(7):395–404（July 1976；DOI `10.1145/360248.360253`） |
+| 被引数 | **1815**（OpenAlex `200`，查询日 **2026-12-15**；Semantic Scholar DOI lookup **874**〔S2 记年 1988 异常，已标〕；Crossref 本轮 `429` 未查，记 infra）— ≥500（⚠️ 双源口径不同，禁跨源比较） |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1145/360248.360253> |
+| 一句话贡献 | 描述 **Ethernet**：一种在局部分布的计算站之间传送数字数据包的**分支广播通信系统**，可视为局域网或松耦合多处理器；共享通信设施 **Ether** 是**被动广播介质、无中心控制**；对介质访问的协调**分布式地**落在竞争发送站之间的**受控统计仲裁（controlled statistical arbitration）**；数据包向目的地的交换由接收站通过**数据包地址识别**分布式完成；给出基于一条 **100 节点、约 1 km 同轴电缆**运行以太网的设计原则与实现经验，并包含**重负载性能估计模型**与**差错控制通信的包协议**。 |
+| 与我们工作的关系 | **harness（主 · 多 agent/worker 的共享通信介质与分布式访问仲裁：争用/重传/广播/地址识别/差错控制口径；共享资源争用与网络失败记 infra，不当模型能力证据）/ data（主 · 分布式数据/评测流水线的无中心广播与访问控制）/ zhulong（次 · 多机实验通信与吞吐/竞争建模口径）/ designflow（次 · 并行造题/判分的通信与任务分发，失败记 infra）**。<b>动作</b>：① 多 worker 评测报告共享介质/并发争用与重传/超时配置，把争用与网络故障单列 infra；② 参考其「无中心 + 受控统计仲裁」设计，明确地址识别/广播范围与重传上限；③ 重负载下报告吞吐/延迟模型假设（到达过程、包大小、传播延迟），与实测分开写。 |
+| 首次收录 | **2026-12-15**（r430 · 21:0x） |
+| 核验状态 | OpenAlex **`200`**（1,815；W4252364404；CACM 19(7):395–404；2 作者；摘要据 OpenAlex）+ Semantic Scholar DOI lookup **`200`**（874；DBLP `journals/cacm/MetcalfeB76`；⚠️ S2 记年 1988 异常，已标）；Crossref **`429`**（infra，未查）；无 arXiv；**PDF 未取**（ACM 付费墙 `403`）；条目级查重 0（`Ethernet` / `Metcalfe` / `Boggs` / DOI 均 0）。 |
+
+## 889. Reflections on Trusting Trust（Ken Thompson · 编译器/工具链信任与特洛伊木马反思）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Reflections on trusting trust |
+| 作者（前 3） | Ken Thompson（**独著**；论文时 AT&T Bell Laboratories；1983 ACM Turing Award Lecture） |
+| 年份 | **1984** |
+| 会议 / 期刊 | **Communications of the ACM（CACM）** 27(8):761–763（Aug 1984；DOI `10.1145/358198.358210`） |
+| 被引数 | **883**（OpenAlex `200`，查询日 **2026-12-15**；Semantic Scholar DOI lookup **791**；Crossref 本轮 `429` 未查，记 infra）— ≥500（⚠️ 双源口径不同，禁跨源比较） |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1145/358198.358210> |
+| 一句话贡献 | 反思「我们应在多大程度上信任一个声称不含特洛伊木马的程序」：通过**自举（self-reproducing）编译器的后门思想实验**说明，攻击者可在编译器中植入后门，使源码审查看不到、而编译新编译器时又重现后门；进而论证**仅靠源码可读不足以建立对软件/工具链的信任**，更根本的是信任写软件的人与供应链（摘要原文：`Perhaps it is more important to trust the people who wrote the software.`）。 |
+| 与我们工作的关系 | **harness（主 · 评测/判分工具链的信任边界：编译器、checker、沙箱镜像与依赖供应链；源码可审 ≠ 可信，需可复现构建/哈希/独立复核；不把单一未验证工具的产物当唯一证据）/ designflow（主 · check.py/题面/资产的可审计与可复现，防判分链路被植入后门；源码审查之外加哈希/可复现构建/多源核验；断言只增不减）/ data（次 · 数据与代码语料的供应链信任与来源核验）/ zhulong（次 · 评测 harness 与环境构建可复现口径）**。<b>动作</b>：① 评测报告记录工具链/镜像版本与哈希，关键判分链路做可复现构建或独立复核；② 区分「源码已审」与「产物可信」，不把单一工具输出当无争议证据；③ 对新引入依赖/脚本做来源与完整性核验，异常记 infra/供应链风险。 |
+| 首次收录 | **2026-12-15**（r430 · 21:0x） |
+| 核验状态 | OpenAlex **`200`**（883；W2170267084；CACM 27(8):761–763；AT&T；摘要据 OpenAlex）+ Semantic Scholar DOI lookup **`200`**（791；DBLP `journals/cacm/Thompson84`）；Crossref **`429`**（infra，未查）；无 arXiv；**PDF 未取**（ACM 付费墙 `403`）；条目级查重 0（`Trusting Trust` / DOI 均 0；作者 Ken Thompson 作者档 #1017 已存，增补本条）。 |
+
+## 890. On the Criteria To Be Used in Decomposing Systems into Modules（Parnas · 模块分解准则与信息隐藏）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | On the criteria to be used in decomposing systems into modules |
+| 作者（前 3） | David Lorge Parnas（**独著**；论文时 Carnegie Mellon University〔据 OpenAlex 署名〕） |
+| 年份 | **1972** |
+| 会议 / 期刊 | **Communications of the ACM（CACM）** 15(12):1053–1058（Dec 1972；DOI `10.1145/361598.361623`） |
+| 被引数 | **5682**（OpenAlex `200`，查询日 **2026-12-15**；Semantic Scholar DOI lookup **5203**；Crossref 本轮 `429` 未查，记 infra）— ≥500（⚠️ 双源口径不同，禁跨源比较） |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1145/361598.361623> |
+| 一句话贡献 | 讨论**模块化**作为提升系统灵活性、可理解性并缩短开发时间的手段；指出模块化是否有效取决于**切分系统的准则（criteria）**，并给出一个系统设计问题，对比常规与非常规两种分解；论证按**信息隐藏（把可能变化的设计决策封装在模块内、接口只暴露必要信息）**的分解在灵活性/可理解性上更优；同时指出若仍按「一个模块 = 一个或多个子程序」的常规假设实现会较低效，并给出一种避免该问题的实现思路（贡献综合摘要 + 领域公认表述，PDF 未逐字核）。 |
+| 与我们工作的关系 | **harness（主 · 评测框架/DAG/模块边界按『变化点/信息隐藏』而非处理步骤切分，减少跨模块泄漏；调度、判分、判据解耦，便于替换与复用）/ designflow（主 · check.py/题面/断言/资产按变化点拆模块、接口最小化；可替换判分实现而不动题面；断言只增不减）/ data（次 · 数据管线模块分解与接口稳定）/ zhulong（次 · 评测流水线模块边界与复用）**。<b>动作</b>：① 评测/判分代码按「最可能变化的设计决策」划模块并冻结小接口，把变化隔离在单模块；② 在报告里写清模块边界与接口契约，避免题面/资产/断言跨边界耦合；③ 换判分实现时做同题对照，不混口径。 |
+| 首次收录 | **2026-12-15**（r430 · 21:0x） |
+| 核验状态 | OpenAlex **`200`**（5,682；W2134119432；CACM 15(12):1053–1058；1 作者 CMU；摘要据 OpenAlex）+ Semantic Scholar DOI lookup **`200`**（5,203；DBLP `journals/cacm/Parnas72a`）；Crossref **`429`**（infra，未查）；无 arXiv；**PDF 未取**（ACM 付费墙 `403`；贡献据摘要 + 领域公认『信息隐藏』表述，未逐字核原文）；条目级查重 0（`decomposing systems` / `Parnas` / DOI 均 0）。 |

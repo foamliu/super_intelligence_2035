@@ -6,6 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-15 21:0x · r430 · 21:00 时窗）**：作者 **1074** 人（编号最大 **1074**，本轮 **+3**：#888 Ethernet → Robert M. Metcalfe〔UT Austin ECE 官方页 `https://www.ece.utexas.edu/people/faculty/robert-metcalfe` `200` / 27,130 B 页内 `mailto:Bob.Metcalfe@UTexas.edu` ⇒ A 级；X `@RobertMMetcalfe` 经 Wikipedia 外链 + `x.com/RobertMMetcalfe` `200` / 158,457 B title=`Bob Metcalfe (@RobertMMetcalfe) / X` 双源核验；**已发信 #352**〕· David R. Boggs〔1950–2022（Wikipedia）⇒ 只留史〕/ #889 Reflections on Trusting Trust → Ken Thompson（#1017 已存不重复，增补 #889；无 A 级明文现行邮箱 ⇒ 只建档）/ #890 On the Criteria… → David Lorge Parnas〔McMaster / Limerick Emeritus（OpenAlex）；`https://www.cas.mcmaster.ca/~parnas/` `200` 仅 12 B 纯文本 `Dave Parnas`、无明文邮箱 ⇒ 只建档〕；X 已核验 **245 → 246**（+1：`@RobertMMetcalfe`））· 已发信 **350**（本轮 **+1**：**#352 Robert M. Metcalfe**〔Ethernet #888，英文 170 词，`Bob.Metcalfe@UTexas.edu` A 级，`SENT OK 21:03:49`〕；今日 **11/12**）· 实质回信 **18 封 / 17 位作者**（发出口径 18/350 ≈**5.14%**；IMAP 只读 INBOX **110**，与 r429 一致、无增 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **26** · 无应答(>14d) 32 · 未到期 **271**（#352 +1）⇒ 18+2+1+26+32+271=**350** ✔；回复合计（实质+婉拒）**20 封 / 18 人 ≈5.71%**（20/350）
+
 > **当前计数（2026-12-15 18:0x · r429 · 18:00 时窗）**：作者 **1071** 人（编号最大 **1071**，本轮 **+12**：#885 Borg → Abhishek Verma · Luis D. Pedrosa · Madhukar R. Korupolu · David Oppenheimer · Eric Tune · John Wilkes〔论文时 Google Inc.；John Wilkes Google Research 人物页 `200` / 247,463 B，无明文邮箱；其余未获个人页/明文邮箱 ⇒ 只建档〕/ #886 Distributed snapshots → K. Mani Chandy〔Caltech Emeritus；个人页 `200` / 189,588 B 无明文邮箱 ⇒ 只建档；Leslie Lamport #887 已存不重复〔增补 #886，明示不回答论文提问 ⇒ 不发信〕〕/ #887 YCSB → Brian F. Cooper · Adam Silberstein · Erwin Tam · Raghu Ramakrishnan〔UW-Madison 主页 `200` / 11,883 B 明文 `first-name AT microsoft DOT com` ⇒ `raghu@microsoft.com` A 级；MSR 人物页 `200` / 177,448 B；X `@raghurwi` 经 MSR 外链 + `x.com/raghurwi` `200` / 159,435 B title 双源核验；**已发信 #351**〕· Russell Sears〔论文时 Yahoo!（据 OA/CR 署名）；其余 4 位无 A 级明文现行邮箱 ⇒ 只建档〕；X 已核验 **245**（+1：`@raghurwi`））· 已发信 **349**（本轮 **+1**：**#351 Raghu Ramakrishnan**〔YCSB #887，英文 196 词，`raghu@microsoft.com` A 级，`SENT OK 18:07:15`〕；今日 **10/12**）· 实质回信 **18 封 / 17 位作者**（发出口径 18/349 ≈**5.16%**；IMAP 只读 INBOX **110**，无新信 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **26** · 无应答(>14d) 32 · 未到期 **270**（#351 +1）⇒ 18+2+1+26+32+270=**349** ✔；回复合计（实质+婉拒）**20 封 / 18 人 ≈5.73%**（20/349）
 
 > **当前计数（2026-12-15 15:0x · r428 · 15:00 时窗）**：作者 **1059** 人（编号最大 **1059**，本轮 **+8**：#882 A Neural Probabilistic Language Model → Réjean Ducharme · Pascal Vincent · Christian Jauvin〔论文时 Université de Montréal；PDF 内有旧邮箱但本人主页反爬/无 A 级明文现行页 ⇒ 只建档〕；Yoshua Bengio #110 已存不重复（增补 #882）/ #883 Dryad → Michael Isard · Mihai Budiu · Yuan Yu · Andrew Birrell · Dennis Fetterly〔论文时 Microsoft Research；MSR 人页/PDF 直连 `403`/超时，无 A 级明文现行邮箱 ⇒ 只建档〕；Mike Burrows #970 已存不重复（增补 Chubby #884）· X 已核验 **244**（+0）· 已发信 **348**（本轮 **+0**：本轮新经典作者均无 A 级明文现行邮箱，守「发得对」不猜地址；今日仍 9/12）· 实质回信 **18 封 / 17 位作者**（发出口径 18/348 ≈**5.17%**；IMAP 只读 INBOX **110**，新增 [108] 退信 #320、[109] Medium 营销、[110] **John Ousterhout 实质回信 #343**）· 婉拒 **2** · 自动 1 · 退信 **26**（🆕 #320 Pedram 5 天后永久失败）· 无应答(>14d) 32 · 未到期 **269** ⇒ 18+2+1+26+32+269=**348** ✔；回复合计（实质+婉拒）**20 封 / 18 人 ≈5.75%**（20/348）
@@ -13798,18 +13800,18 @@
 | 状态 | **只建档（已故，不可能互动）** |
 | 备注 | 价值点：**UNIX 文件系统与进程模型 / C 语言 / shell 与工具链** → serves **harness / designflow / data / zhulong**。 |
 
-### 1017. Ken Thompson（待跟踪 · 只建档 · UNIX 二作）
+### 1017. Ken Thompson（待跟踪 · 只建档 · UNIX 二作 · Reflections on Trusting Trust 独著）
 
 | 字段 | 内容 |
 |:--|:--|
 | 姓名 | Ken Thompson（`语言=英文(判据=英语姓名族属 + 美国 Bell Labs)`） |
 | 机构 | 论文时 **Bell Telephone Laboratories**；后 Google（据公开信息；born 1943） |
-| 代表论文 | The UNIX Time-Sharing System（**#872**，CACM 17(7):365–375，1974，二作） |
+| 代表论文 | The UNIX Time-Sharing System（**#872**，CACM 17(7):365–375，1974，二作）；Reflections on Trusting Trust（**#889**，CACM 27(8):761–763，1984，独著） |
 | 邮箱 | 未找到 A 级明文现行邮箱（本机未核到现行个人主页/明文邮箱；不猜） |
 | 主页 | 未找到 |
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
-| 备注 | 价值点：**UNIX / 分时系统 / 文件与管道语义 / 工具链** → serves **harness（CLI agent 底座） / designflow / data / zhulong**。 |
+| 备注 | 价值点：**UNIX / 分时系统 / 文件与管道语义 / 工具链 / 编译器与源码信任** → serves **harness（CLI agent 底座 + 工具链信任） / designflow / data / zhulong**。 |
 
 ### 1018. Diego Ongaro（已发信 2026-12-15 · Raft 一作）
 
@@ -14511,3 +14513,42 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**存储系统 / 云数据服务评测** → serves **data / harness / zhulong**。 |
+
+### 1072. Robert M. Metcalfe（已发信 #352 · Ethernet 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Robert M. "Bob" Metcalfe（`语言=英文(判据=英语姓名族属 + 美国机构 UT Austin；已发信 #352)`） |
+| 机构 | **The University of Texas at Austin**，Cockrell School of Engineering — retired Professor of Innovation and Entrepreneurship and Murchison Fellow of Free Enterprise（UT ECE 官方个人页 2026-12-15；Wikipedia：professor 2011–2021，2023 ACM Turing Award）；论文时 **Xerox PARC** |
+| 代表论文 | Ethernet: distributed packet switching for local computer networks（**#888**，CACM 19(7):395–404，1976，一作） |
+| 邮箱 | **`Bob.Metcalfe@UTexas.edu`**（A 级：UT Austin ECE 官方个人页 `https://www.ece.utexas.edu/people/faculty/robert-metcalfe` `HTTP 200` / 27,130 B 页内 `mailto:Bob.Metcalfe@UTexas.edu` 明文；2026-12-15 复核；已发信 #352） |
+| 主页 | <https://www.ece.utexas.edu/people/faculty/robert-metcalfe>（`HTTP 200` / 27,130 B，2026-12-15） |
+| X 账号 | **`@RobertMMetcalfe`**（Wikipedia 条目外链 `x.com/RobertMMetcalfe` + `https://x.com/RobertMMetcalfe` `200` / 158,457 B，title=`Bob Metcalfe (@RobertMMetcalfe) / X`，双源核验，2026-12-15；⚠️ 非本人主页外链） |
+| 状态 | **已发信（2026-12-15 r430 · #352 · Ethernet #888，英文 170 词，`SENT OK 21:03:49`；待回）** |
+| 备注 | 价值点：**局域网/分组交换/共享介质访问仲裁 / 互联网架构** → serves **harness / data / zhulong / designflow**；草稿 `mail/drafts/cacm1976-ethernet-metcalfe.md`，正文 `mail/bodies/2026-12-15-r430-metcalfe.txt`。 |
+
+### 1073. David R. Boggs（只留史 · Ethernet 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | David Reeves Boggs（`语言=英文(判据=英语姓名族属 + 美国 Xerox PARC)`） |
+| 机构 | 论文时 **Xerox Palo Alto Research Center（PARC）**；据 Wikipedia **1950-06-17 – 2022-02-19**（已故） |
+| 代表论文 | Ethernet: distributed packet switching for local computer networks（**#888**，CACM 19(7):395–404，1976，二作） |
+| 邮箱 | —（已故，不可互动） |
+| 主页 | — |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **只留史（已故 2022）** |
+| 备注 | 价值点：**以太网共同发明人 / 局域网分组交换** → serves **harness / data / zhulong / designflow**。 |
+
+### 1074. David Lorge Parnas（待跟踪 · 只建档 · On the Criteria… 独著）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | David Lorge Parnas（`语言=英文(判据=英语姓名族属 + 加拿大/爱尔兰机构；未发信)`） |
+| 机构 | **McMaster University / University of Limerick**，Emeritus（OpenAlex 最近机构 2026-12-15）；论文时 **Carnegie Mellon University**（OpenAlex 署名） |
+| 代表论文 | On the criteria to be used in decomposing systems into modules（**#890**，CACM 15(12):1053–1058，1972，独著） |
+| 邮箱 | 未核（`https://www.cas.mcmaster.ca/~parnas/` `HTTP 200` 仅返回 12 B 纯文本 `Dave Parnas`，无明文邮箱；不猜地址） |
+| 主页 | <https://www.cas.mcmaster.ca/~parnas/>（`HTTP 200` / 12 B 纯文本占位，2026-12-15；`/parnas.html`、`/parnas0.html` `404`） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**模块分解 / 信息隐藏 / 软件架构与可维护性** → serves **harness / designflow / data / zhulong**。 |

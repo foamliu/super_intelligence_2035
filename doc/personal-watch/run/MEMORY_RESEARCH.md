@@ -14,13 +14,13 @@ WAITING: 1
 
 ```
 PHASE:        双轨（A 最新论文 50% / B 经典论文 50% + 作者关系网 + 回信跟踪）；loop 按 0,3,6,9,12,15,18,21 八时窗唤醒
-已完成:      r429b（18:2x · 18:00 同窗重复唤醒补偿）= 核实 r429 已在 origin/main（`452cf39136`，18:09:53）；IMAP 只读复核 INBOX 110 无增 ⇒ 0 新实质回信 / 0 退信；按补偿轮 0 变更（不重复 A/B/发信），仅补记心跳；计数不变（A 今日 5/5 · B 887 · 作者 1071 · X 245 · 发信 349 · 实质回信 18 封/17 人 ≈5.16% + 婉拒 2 = 20/18 ≈5.73%，退信 26、未到期 270）；r429（18:0x）= A 0 新收（今日 5/5 满）· B +3 → 887（#885 Borg / #886 Distributed snapshots / #887 YCSB）· 作者 +12 → 1071 · 发信 +1 → 349（#351 Raghu Ramakrishnan）· 回信 0 新
-本轮（r429b · 18:2x 重复唤醒补偿）: ① 核验 origin/main 已含 r429 完整交付（`452cf39136`，2026-12-15 18:09:53；PAPERS 887 / AUTHORS 1071 / 发信 349 / IMAP 110）⇒ 0 新增计数。② IMAP 只读复核（18:1x）：`IMAP4_SSL('imap.yeah.net',993)` + `~/.hr_smtp`（未打印）+ `select readonly` + `BODY.PEEK`；INBOX **110**（与 r429 一致、无增），`SINCE 14-Dec-2026`=**8**、`SINCE 15-Dec-2026`=**3**（108 退信 #320 / 109 Medium / 110 Ousterhout 回信 #343）⇒ **0 新实质回信 / 0 新退信**。③ 处置：补偿轮 0 变更 —— 🚫 不重复 A/B/发信；仅经隔离 worktree（`/tmp/gpw_research_r429b`，基于最新 origin/main）提交本线记忆文件 `MEMORY_RESEARCH.md` + `daily-memories-research/2026-12-15.md`。
-上一轮（r429 · 18:00 时窗）: A 0 新收（今日 5/5 满）· B +3 → 887（Borg / Distributed snapshots / YCSB）· 作者 +12 → 1071（X 245）· 发信 +1 → 349（#351 Ramakrishnan，英文 196 词）· 回信 0 新；明细见 daily-memories-research/2026-12-15.md「r429」。
-  下一步:        下一时窗（2026-12-15 21:00）：★ 先 `git fetch` + 隔离 worktree 基于最新 origin/main；① A 今日 5/5 满 ⇒ 21:00 也 0 新收（仅维护；新一天 00:00 重置 5/5）；② B +3（grep 查重后真空白）；作者网按新经典补档；发信 ≤3（今日 10/12，还有 2 额度；只发 A 级明文邮箱，同作者/论文 ≤1，发前查 origin 台账 + `wc -w` ≤200 / 中文 ≤300）；③ IMAP 复核（INBOX 110；#337–#351 未到期；Ousterhout 已回不再追问）；④ 运维：loop 同窗重复唤醒 + 共享工作区滞后 origin/main + 任务书超 40KB 需授权 + 发件显示名仍 recruit 默认（H2）；⑤ 每轮经隔离 worktree 只提交本线文件
-  本轮新增:     r429b = 0 变更（补偿轮；A 今日 5/5 · B 887 · 作者 1071 · 发信 349 · 回信 18 封/17 人 ≈5.16% + 婉拒 2 = 20/18 ≈5.73%，退信 26、未到期 270，IMAP 110）
-  阻塞:         （承 r428b）① 🟡 loop 假阳性/同窗重复唤醒 / 共享工作区长期滞后 origin/main ⇒ 必须先 fetch + 隔离 worktree；② SMTP 只发不收 ⇒ 每轮须 IMAP 只读；③ WATCH_RESEARCH_TASK.md 超红线且只读 ⇒ 需授权；④ 旧地址退信累计 26（不重发不猜）；⑤ Chengxi Li 招聘意向待转 recruit；⑥ 回信率 18/349 ≈5.16%（冷邮件正常量级，慢回 >8 天勿判死）；⑦ 发件显示名仍为 recruit 默认（H2）；⑧ 独立 S2 重复条目（Bengio 8327 vs 547）与 Chubby DBLP 错配需引用时标口径；⑨ 多源被引（OpenAlex/Crossref/S2）口径不同，禁跨源比较
-  ERROR_COUNT:  135（r429 +0；承 r428b 135；IMAP OK；无伪造/无重复发信；r427b 重复发信事件仍记）
+已完成:      r430（21:0x · 21:00 时窗）= A 0 新收（今日 5/5 满）· B +3 → 890（#888 Ethernet / #889 Reflections on Trusting Trust / #890 Parnas 模块分解）· 作者网 +3 → 1074（Metcalfe / Boggs / Parnas；Ken Thompson #1017 增补 #889；X 245 → 246）· 发信 +1 → 350（#352 Robert M. Metcalfe，英文 170 词，`Bob.Metcalfe@UTexas.edu` A 级，`SENT OK 21:03:49`；今日 11/12）· 回信 0 新（IMAP INBOX 110，与 r429 一致无增；实质回信 18 封/17 人 ≈5.14% + 婉拒 2 = 20 封/18 人 ≈5.71%，退信 26、未到期 271）；r429b（18:2x 补偿轮）= 0 变更（r429 已在 origin `452cf39136`）；r428–r429 见 §2 与 daily-memories-research/2026-12-15.md
+本轮（r430 · 21:00 时窗）: ① 先 `git fetch` + 隔离 worktree 基于最新 origin/main（`6953920df4`，含 r429b）核对，未受共享工作区滞后影响；② A 今日 5/5 已满 ⇒ 0 新收（仅维护）；③ B +3 → 890（真空白：局域网分布式分组交换 / 编译器工具链信任 / 模块分解与信息隐藏；均非 arXiv、OpenAlex+S2 双源被引+DOI；Crossref 本轮 429 记 infra；PDF 未取 ACM 403）；④ 作者网 +3 → 1074（#1072 Metcalfe〔UT Austin ECE 官方页明文 `mailto:Bob.Metcalfe@UTexas.edu` A 级；X `@RobertMMetcalfe` 经 Wikipedia 外链 + x.com 200/title 双源核验〕/#1073 David R. Boggs〔1950–2022 只留史〕/#1074 David Lorge Parnas〔McMaster 页仅 12 B 占位 `Dave Parnas` 无邮箱，只建档〕；Ken Thompson #1017 增补 #889；X 245 → 246）；⑤ 发信 +1 → 350：#352 Robert M. Metcalfe（Ethernet #888，英文 170 词〔`wc -w` ≤200〕，主题 `Ethernet arbitration and heavy-load behavior: three questions`，三问=100 节点/1 km 同轴受控统计仲裁与重传/先出现的失败模式；重负载性能模型哪个假设最脆弱；今日多 agent/RDMA 织网哪些 Ethernet 设计是本质 vs 同轴产物；草稿 `drafts/cacm1976-ethernet-metcalfe.md` + 正文 `bodies/2026-12-15-r430-metcalfe.txt` 发送前入仓；落款严格两行；`SENT OK 21:03:49`）；同作者/同论文 ≤1、UT Austin 今日 1 封；其余新作者无 A 级明文邮箱或只留史 ⇒ 只建档；⑥ IMAP 只读复核（21:0x）：INBOX 110（无增），`SINCE 15-Dec-2026`=3（msg108 退信 #320 / 109 Medium / 110 Ousterhout 回信 #343）⇒ 0 新实质回信 / 0 新退信；⑦ 交付：PAPERS 887→890 · AUTHORS 1071→1074 · `发送记录.md` r430 块 · `daily/2026-12-15.html` r430 3 B 卡 + 六线建议 + 页头/页脚 · `daily/index.html` · `research/2026-12-15.md` · `INDEX.md` · MEMORY 快照/状态头/流水（滚动 <32KB）。
+上一轮（r429 · 18:00 时窗）: A 0 新收（今日 5/5 满）· B +3 → 887（Borg / Distributed snapshots / YCSB）· 作者 +12 → 1071（X 245）· 发信 +1 → 349（#351 Ramakrishnan）· 回信 0 新；明细见 daily-memories-research/2026-12-15.md「r429」。
+  下一步:        下一时窗（2026-12-16 00:00，新日额度重置）：★ 先 `git fetch` + 隔离 worktree 基于最新 origin/main；① A 可重新收 5 篇（新日时窗，按 A 轨 SOP 实测 abs 200+XML+published、查重）；② B 按新经典 +3；③ IMAP 复核（INBOX 110；#352 Metcalfe 新发未到期；Ousterhout 已回不再追问）；④ 运维：loop 同窗重复唤醒 + 共享工作区滞后 origin/main + 任务书超 40KB 需授权 + 发件显示名仍 recruit 默认（H2）；⑤ 每轮经隔离 worktree 只提交本线文件
+  本轮新增:     r430 = A 0（今日 5/5 满）· B +3 → 890 · 作者 +3 → 1074（X 246）· 发信 +1 → 350（唯一台账；实际 SMTP 出站 351 = 350 + r427b 重复 1）· 回信 0 新（实质 18 封/17 人 ≈5.14%，+ 婉拒 2 = 20 封/18 人 ≈5.71%）
+  阻塞:         （承 r429b）① 🟡 loop 假阳性/同窗重复唤醒 / 共享工作区长期滞后 origin/main ⇒ 必须先 fetch + 隔离 worktree；② SMTP 只发不收 ⇒ 每轮须 IMAP 只读；③ WATCH_RESEARCH_TASK.md 超红线且只读 ⇒ 需授权；④ 旧地址退信累计 26（不重发不猜）；⑤ Chengxi Li 招聘意向待转 recruit；⑥ 回信率 18/350 ≈5.14%（冷邮件正常量级，慢回 >8 天勿判死）；⑦ 发件显示名仍为 recruit 默认（H2）；⑧ 独立 S2 重复条目（Bengio 8327 vs 547）与 Chubby DBLP 错配需引用时标口径；⑨ 多源被引（OpenAlex/Crossref/S2）口径不同，禁跨源比较
+  ERROR_COUNT:  135（r430 +0；IMAP OK；无伪造/无重复发信；Crossref 429 记 infra；r427b 重复发信事件仍记）
 ```
 
 ## 🗣 运维问答（supervisor 提问 → 本线回答）
@@ -56,13 +56,15 @@ PHASE:        双轨（A 最新论文 50% / B 经典论文 50% + 作者关系网
 - **更早采集窗口（r349 及以前）**：已归档，见 §2 流水与 `daily-memories-research/2026-12-05.md` / `2026-12-04.md`（不再逐条展开，节省上下文）。
 - **TOP-K 窗口（第 2 批专用，第 3 批沿用）**：`2026-09-03 ~ 2026-10-01`（**≤30d / 720h**，`window_mode=override`；候选池 **1118** 篇 → TOP-20）
 - **累计收录**：`papers.jsonl` 现 **507 条**（A 轨结构化台账；`SEEN.md` 为唯一防重台账；本日（2026-12-15）A 轨 5/5 已于 r423 一次收满）
-- **B 轨（经典论文 · 2026-11-11 新增）**：`research/classic/PAPERS.md`（滚动清单，**887 篇**，8 字段 + OpenAlex/Crossref/S2 被引（含数据异常如实标注）+ arXiv `comment` 会议口径 + 首次收录日；**累计，必读清单 37/37 全覆盖**）· `research/classic/AUTHORS.md`（**1071 人**关系网，X 已核验 **约 245** + X 只读证据 + 待 follow 清单 + 发信记录 + 言论台账 V1–V34）；**B 轨不占 5 篇额度、不进 `SEEN.md`**。作者信草稿 `research/mail/drafts/<arXiv_ID>.md`；正文一律落 `research/mail/bodies/`。**回信摘录 `research/mail/replies/<arXiv_ID>.md`（2026-11-26 起真实落盘；现含 21 份；r428 新增 `tocs1992-lfs-ousterhout.md`〔IMAP INBOX 110，msg108 退信 #320 / msg109 Medium / msg110 John Ousterhout 回复 #343〕；累实 18 信/17 人 ≈5.17% + 婉拒 2 = 20 封/18 人 ≈5.75%，退信 26、未到期 269，发信 348〕）**
+- **B 轨（经典论文 · 2026-11-11 新增）**：`research/classic/PAPERS.md`（滚动清单，**890 篇**，8 字段 + OpenAlex/Crossref/S2 被引（含数据异常如实标注）+ arXiv `comment` 会议口径 + 首次收录日；**累计，必读清单 37/37 全覆盖**）· `research/classic/AUTHORS.md`（**1074 人**关系网，X 已核验 **约 246** + X 只读证据 + 待 follow 清单 + 发信记录 + 言论台账 V1–V34）；**B 轨不占 5 篇额度、不进 `SEEN.md`**。作者信草稿 `research/mail/drafts/<arXiv_ID>.md`；正文一律落 `research/mail/bodies/`。**回信摘录 `research/mail/replies/<arXiv_ID>.md`（2026-11-26 起真实落盘；现含 21 份；r430 无新回信〔IMAP INBOX 110，msg108 退信 #320 / msg109 Medium / msg110 John Ousterhout 回复 #343〕；累实 18 信/17 人 ≈5.14% + 婉拒 2 = 20 封/18 人 ≈5.71%，退信 26、未到期 271，发信 350〕）**
 
 
 ---
 
 
 ## 2. 流水（倒序，保留最近 ~20 条）
+
+- **2026-12-15（本地 21:0x · 21:00 时窗 · r430 · 🅰 A 0 新收（今日 5/5 满）＋ 🅱 B +3 → 890 ＋ 作者网 +3 → 1074（X 246）＋ 发信 +1 → 350 ＋ 回信 0 新）** —— **第四百三十轮**：A 今日 5/5 已满（r423 收满）⇒ 0 新收。① B **+3 → 890**（补「局域网分布式分组交换以太网 / 编译器与工具链信任（特洛伊木马）/ 模块分解与信息隐藏」真空白；均非 arXiv、OpenAlex+S2 双源被引+DOI〔Crossref 429 infra〕、条目级查重 0、PDF 未取〔ACM 403〕）：#888 Ethernet: distributed packet switching for local computer networks（Metcalfe & Boggs，CACM 19(7):395–404，1976，DOI `10.1145/360248.360253`；OA 1815 / S2 874〔S2 记年 1988 异常已标〕；被动广播介质 Ether 无中心控制/受控统计仲裁/接收端地址识别；100 节点约 1 km 同轴电缆 + 重负载性能模型 + 差错控制协议）/ #889 Reflections on Trusting Trust（Ken Thompson，CACM 27(8):761–763，1984，DOI `10.1145/358198.358210`；OA 883 / S2 791；自举编译器后门思想实验、源码可读≠可信、信任落到写软件的人/供应链）/ #890 On the criteria to be used in decomposing systems into modules（David Lorge Parnas，CACM 15(12):1053–1058，1972，DOI `10.1145/361598.361623`；OA 5682 / S2 5203；系设计问题对比常规/非常规分解、信息隐藏、常规子程序式实现低效与替代方案）。② 作者网 **+3 → 1074**（#1072 Robert M. Metcalfe〔UT Austin ECE 官方页 200 / 27,130 B 明文 `mailto:Bob.Metcalfe@UTexas.edu` ⇒ A 级；X `@RobertMMetcalfe` 经 Wikipedia 外链 + x.com 200/158,457 B title 双源核；已发信 #352〕/ #1073 David R. Boggs〔1950–2022 ⇒ 只留史〕/ #1074 David Lorge Parnas〔McMaster 页仅 12 B 占位 `Dave Parnas`，无明文邮箱 ⇒ 只建档〕；Ken Thompson #1017 增补 #889；X 245→246）。③ 发信 **+1 → 350**：#352 Robert M. Metcalfe / Ethernet #888，英文 170 词，`SENT OK 21:03:49`（今日 11/12；草稿 `drafts/cacm1976-ethernet-metcalfe.md` + 正文 `bodies/2026-12-15-r430-metcalfe.txt`；落款两行；同作者/同论文 ≤1）。④ 回信 IMAP 只读：INBOX **110**（与 r429 一致、无增；SINCE 13-Dec=10 / 14-Dec=8 / 15-Dec=3）⇒ **0 新实质回信 / 0 新退信**；累计实质回信 **18 封/17 人 ≈5.14%** + 婉拒 2 = 20 封/18 人 ≈5.71%（20/350），退信 26、未到期 271 ⇒ 18+2+1+26+32+271=350 ✔。⑤ 交付：PAPERS.md/AUTHORS.md/发送记录.md/daily 2026-12-15.html + index.html/2026-12-15.md/INDEX.md/本记忆+流水（体积滚动）。
 
 - **2026-12-15（本地 18:2x · 18:00 同窗重复唤醒补偿 · r429b）**：核实 r429 完整提交 `452cf39136`（2026-12-15 18:09:53）已在 origin/main（A 今日 5/5 满 · B 887〔Borg / Distributed snapshots / YCSB〕· 作者 1071 · 发信 349〔#351 Raghu Ramakrishnan〕· 回信 0 新）；IMAP 只读复核 INBOX **110**（与 r429 一致、无增；`SINCE 14-Dec-2026`=8 / `SINCE 15-Dec-2026`=3：108 退信 #320 / 109 Medium / 110 Ousterhout 回信 #343）⇒ **0 新实质回信 / 0 新退信**；按补偿轮 **0 变更、不重复 A/B/发信**，仅经隔离 worktree 提交本线记忆文件；计数不变（A 5/5 · B 887 · 作者 1071 · X 245 · 发信 349 · 实质回信 18 封/17 人 ≈5.16% + 婉拒 2 = 20/18 ≈5.73%，退信 26、未到期 270）。
 
@@ -93,35 +95,7 @@ PHASE:        双轨（A 最新论文 50% / B 经典论文 50% + 作者关系网
 
 - **2026-12-14（本地 03:0x · 03:00 时窗 · r416）**：原文已按 §5 体积滚动归档 → `daily-memories-research/2026-12-14.md`「r416 · 03:00 时窗」（A 0 新收 · B +3 → 848〔EM/HMM/HyperLogLog〕· 作者 +8 → 962 · 发信 +0 → 337 · 回信 0 新；结论不变，勿以指针替代原文）。
 
-- **2026-12-14（本地 00:0x · 00:00 时窗 · r415）**：原文已按 §5 体积滚动归档 → `daily-memories-research/2026-12-14.md`「r415 · 00:00 时窗」（A 5/5 一次收满 · B +3 → 845〔Bandit-MCTS/Thompson/Count-Min〕· 作者 +9 → 954 · 发信 +0 → 337 · 回信 0 新；结论不变，勿以指针替代原文）。
-
-- **2026-12-13 21:00 时窗 · r414**：原文已按 §5 体积滚动归档 → `daily-memories-research/2026-12-13.md`「r414 · 21:00 时窗」（A 0 新收 · B +3 → 842〔Robbins-Monro/Viterbi/Aho-Corasick〕· 作者 +5 → 945 · 发信 +0 → 337 · 回信 0 新；结论不变，勿以指针替代原文）。
-
-- **2026-12-13 18:1x 时窗重复唤醒 · r413b**：原文已按 §5 体积滚动归档 → `daily-memories-research/2026-12-13.md`「r413b · 18:00 重复唤醒」（补偿轮 · 0 变更 · 仅 IMAP 复核 · B/作者/发信计数均不变；结论不变，勿以指针替代原文）。
-
-- **2026-12-13 18:00 时窗 · r413**：原文已按 §5 体积滚动归档 → `daily-memories-research/2026-12-13.md`「r413 · 18:00 时窗」（A 0 新收 · B +3 → 839〔FFT/R-tree/Codd〕· 作者 +4 → 940 · 发信 +0 → 337 · 回信 0 新；结论不变，勿以指针替代原文）。
-
-- **2026-12-13（本地 15:0x · 15:00 时窗 · r411）**：原文已按 §5 体积滚动归档 → `daily-memories-research/2026-12-13.md`（A 0 新收 · B +3 → 836〔SimCLR/STaR/MiniSat〕· 作者 +5 → 936 · 发信 +1 → 337〔#339 Yuhuai Wu〕· 回信 0 新；结论不变，勿以指针替代原文）。
-
-- **2026-12-13（本地 12:0x · 12:00 时窗 · r410）**：原文已按 §5 体积滚动归档 → `daily-memories-research/2026-12-13.md`（A 0 新收 · B +3 → 833〔Tail at Scale/FLP/Sagas〕· 作者 +5 → 931 · 发信 +0 → 336 · 回信 0 新；结论不变，勿以指针替代原文）。
-
-- **2026-12-13 09:00 时窗 · r409**：原文已按 §5 体积滚动归档 → `daily-memories-research/2026-12-13.md`（B +3 → 830〔Spanner/工作集/ARIES〕· 作者 +9 → 926 · 发信 +0 → 336 · 回信 0 新；结论不变，勿以指针替代原文）。
-- **2026-12-13（本地 06:0x · 06:00 时窗 · r408）**：原文已按 §5 体积滚动归档 → `daily-memories-research/2026-12-13.md`「r408 · 06:00 时窗」（A 0 新收 · B +3 → 827〔LLVM/BLAS/End-to-End〕· 作者 +9 → 917 · 发信 +2 → 336〔#337 Adve/#338 Clark〕· 回信 0 新；结论不变，勿以指针替代原文）。
-- **2026-12-13 00:00 时窗 · r406**：原文已按 §5 体积滚动归档 → `daily-memories-research/2026-12-13.md`（A +5 → 5/5〔Tree-MSA/FM-Pochi/MM-SkillBench/EvoHint/IsoLM〕· B +3 → 821〔Bloom/skip list/CAP〕· 作者 +4 → 902 · 发信 +0 → 333 · 回信 +2〔Selberherr/赵鑫〕；结论不变，勿以指针替代原文）。
-- **2026-12-12 21:00 时窗 · r405**：原文已按 §5 体积滚动归档 → `daily-memories-research/2026-12-12.md`（A 0 新收 · B +3 → 818〔Paxos/GFS/Dynamo〕· 作者 +12 → 898 · 发信 +0 → 333 · 🆕 回信 +2〔#323 Selberherr/#260 赵鑫〕；结论不变，勿以指针替代原文）。
-- **r402 / r403 / r404（2026-12-12 06:00 / 09:00 / 09:00 实跑时窗）**：原文已按 §5 体积滚动归档 → `daily-memories-research/2026-12-12.md`（含 A/B/作者网/发信/回信全流水）；结论不变（勿以指针替代原文）：A 均 0 新收 · B 806→815（Dennard/CUDA/B-tree 等）· 作者 868→886 · 发信 329→333。
-- **2026-12-11 18:00 时窗 · r398**：原文已按 §5 体积滚动归档 → `daily-memories-research/2026-12-11.md`；结论不变（勿以指针替代原文）。
-- **2026-12-11 12:00 时窗 · r396**：原文已按 §5 体积滚动归档 → `daily-memories-research/2026-12-11.md`（B +3 → 791〔衬底耦合 / 低功耗测试 / TSV〕· 作者 +7 → 827 · 发信 +1 → 326〔#328 Girard〕· 回信 0 新；结论不变，勿以指针替代原文）。
-- **2026-12-11（本地 09:0x · 09:00 时窗 · r395）**：A 0 新收（今日 5/5 满）· B +3 → 788（switch-level / SUPREM III / EUV LPP）· 作者 +9 → 820 · 发信 +1 → 325（#327 Bryant）· 回信 0 新。原文见 `daily-memories-research/2026-12-11.md`。
-- **2026-12-11 06:00 时窗 · r394**：原文已按 §5 体积滚动归档 → `daily-memories-research/2026-12-11.md`（B +3 → 785〔Chaff / 3-D ICs / NoC〕· 作者 +11 → 811 · 发信 +1 → 324〔#326 Banerjee〕· 退信 +1〔#324〕· 回信 0 新；结论不变，勿以指针替代原文）。
-- **r391 / r392 / r393（2026-12-11 00:00 / 01:3x / 03:00 时窗）**：原文已按 §5 体积滚动归档 → `daily-memories-research/2026-12-11.md`（含 A/B/作者网/发信/回信全流水）；结论不变（勿以指针替代原文）。
-- **r385 / r386 / r390（2026-12-10 09:00 / 12:00 / 22:00 时窗）**：原文已按 §5 体积滚动归档 → `daily-memories-research/2026-12-10.md`（r393 轮追加）；结论不变（勿以指针替代原文）。
-- **2026-12-10 15:00 时窗 · r387**：原文已按 §5 体积滚动归档 → `daily-memories-research/2026-12-10.md`；结论不变（勿以指针替代原文）。
-
-
-
-- **r382 / r382b / r383 / r384（2026-12-10 00:00–06:00 时窗）**：原文已按 §5 体积滚动归档 → `daily-memories-research/2026-12-10.md`；结论不变（勿以指针替代原文）。
-- **更早轮次（r255–r401 · 2026-11-19 ~ 2026-12-12）**：原文均已按 §5 滚动归档，见 `daily-memories-research/` 的 `2026-11-19.md`~`2026-12-09.md`（按轮次对应日期；r366–r368 → 12-07/12-08；r372–r381b → 12-08/12-09；r335–r350 → 12-04/12-05；r311–r333 → 12-01~12-03；r306b/r309/r310 → 11-30；更早 → 11-19~11-27）；结论不变，勿以指针替代原文。推送一律经隔离 worktree（基于 origin/main，仅 `git add` 本线文件）。
+- **更早轮次（r255–r415 · 2026-11-19 ~ 2026-12-14）**：原文均已按 §5 滚动归档，见 `daily-memories-research/` 的 `2026-11-19.md`~`2026-12-09.md`（按轮次对应日期；r366–r368 → 12-07/12-08；r372–r381b → 12-08/12-09；r335–r350 → 12-04/12-05；r311–r333 → 12-01~12-03；r306b/r309/r310 → 11-30；更早 → 11-19~11-27；r382–r415 本轮已滚入 2026-12-10~12-14 日志）；结论不变，勿以指针替代原文。推送一律经隔离 worktree（基于 origin/main，仅 `git add` 本线文件）。
 
 ## 3. 记忆维护（硬性）
 
