@@ -78,6 +78,11 @@ for t in official:
 
 def rate(h): return sum(1 for t in tasks if matrix[t].get(h) == 1)
 
+# 2026-12-15 RCA：zhulong-none 臂（arm0/1）无命令执行工具（run_approved_command 仅由
+# agent-policy-engine 插件提供），agent 的 shell 调用被逐条拒绝（unavailable tool）。
+# 该臂数字标 suspect，不得用于 policy 消融 / 能力结论，修复重跑后再出数。
+SUSPECT = {"zhulong-none-low", "zhulong-none-medium"}
+
 def mcnemar(a, b):
     n01 = sum(1 for t in tasks if matrix[t].get(a) == 0 and matrix[t].get(b) == 1)
     n10 = sum(1 for t in tasks if matrix[t].get(a) == 1 and matrix[t].get(b) == 0)
@@ -110,18 +115,25 @@ H.append(f'<h1>Terminal-Bench 2.1 · 6 臂横评报告</h1>')
 H.append(f'<div class="card">生成时间：{run_tag} · 模型：{model} · 评测集：Terminal-Bench 2.1 官方 {N_OFF} 题（可评测 {N_EVAL}，缺镜像 {MISSING if MISSING else "无"}）</div>')
 H.append(f'<div class="tldr"><h3>6 臂与 SWE-bench 6×500 一致：</h3><ul>'
         f'<li>zhulong ×4（无 policy low/medium + policy low/medium）+ cline-patched + qiming</li>'
-        f'<li>判分：harbor verifier reward["1.0"]（task_name 去 __hash），infra（429/quota/超时）单列不计入 Pass@1</li></ul></div>')
+        f'<li>判分：harbor verifier reward["1.0"]（task_name 去 __hash），infra（429/quota/超时）单列不计入能力 Pass@1</li>'
+        f'<li>⚠️ <b>zhulong-none-low / zhulong-none-medium 标记 suspect（pending RCA）</b>：'
+        f'RCA（2026-12-15）证实该两臂无命令执行工具（<code>run_approved_command</code> 仅由 agent-policy-engine 插件提供），'
+        f'agent 的 shell 调用被逐条拒绝（unavailable tool，arm0=98 次 / arm1=93 次），无法在容器内执行任何命令。'
+        f'故其 Pass@1 属 harness 配置缺陷，非能力差异，<b>不得</b>用于「有无 policy」消融或模型能力结论，修复重跑后再出数。</li></ul></div>')
 
-H.append('<h2>一、结果总表（分母 = 官方 89 题）</h2><div class="card"><table>')
-H.append('<tr><th>arm</th><th>harness</th><th>policy/thinking</th><th>Pass@1</th><th>通过率</th><th>result.json 覆盖</th><th>异常数</th></tr>')
+H.append('<h2>一、结果总表（分母 = 官方 89 题；非infra口径 = 89−infra）</h2><div class="card"><table>')
+H.append('<tr><th>arm</th><th>harness</th><th>policy/thinking</th><th>Pass@1 (89)</th><th>通过率</th><th>Pass@1 (非infra)</th><th>通过率(非infra)</th><th>异常数</th><th>标注</th></tr>')
 rows = []
 for i, h in enumerate(arm_disp):
     r = rate(h)
-    pct = r / N_OFF * 100
     rows.append((r, i, h))
 for r, i, h in sorted(rows, reverse=True):
     es = sum(errstat[h].values())
-    H.append(f'<tr><td>{i}</td><td class="l">{h}</td><td class="l">{arm_meta[i]}</td><td class="pass">{r}/{N_OFF}</td><td>{r/N_OFF*100:.1f}%</td><td>{cover[h]}</td><td>{es}</td></tr>')
+    dn = N_OFF - es
+    flag = '<span style="color:#b7791f;font-weight:700">suspect/RCA</span>' if h in SUSPECT else ''
+    H.append(f'<tr><td>{i}</td><td class="l">{h}</td><td class="l">{arm_meta[i]}</td>'
+             f'<td class="pass">{r}/{N_OFF}</td><td>{r/N_OFF*100:.1f}%</td>'
+             f'<td>{r}/{dn}</td><td>{r/dn*100:.1f}%</td><td>{es}</td><td>{flag}</td></tr>')
 H.append('</table></div>')
 
 H.append('<h2>二、逐题配对 McNemar（可评测子集）</h2><div class="card"><table>')
@@ -151,5 +163,8 @@ print(f"WROTE {out} ({len(html)} bytes)")
 print(f"\n=== TerminalBench 6x89 summary ({run_tag}) ===")
 for i, h in enumerate(arm_disp):
     r = rate(h)
-    print(f"  arm{i} {arm_disp[i]:22s} {r}/{N_OFF} ({r/N_OFF*100:.1f}%)  cover={cover[h]}  err={sum(errstat[h].values())}")
+    es = sum(errstat[h].values())
+    dn = N_OFF - es
+    flag = ' [SUSPECT]' if h in SUSPECT else ''
+    print(f"  arm{i} {arm_disp[i]:22s} {r}/{N_OFF} ({r/N_OFF*100:.1f}%)  非infra {r}/{dn} ({r/dn*100:.1f}%)  err={es}{flag}")
 PYEOF
