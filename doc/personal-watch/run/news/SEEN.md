@@ -5205,3 +5205,23 @@
 | 2026-12-15 | 甲骨文：微软退租的 GPU 集群快速售出，还多赚了 12% | IT之家 `1/041/942` | news（第 464 轮 · §5） | https://www.ithome.com/1/041/942.htm |
 | 2026-12-15 | 台积电：目标 2029 年实现最高 830 倍 AI 内存带宽跃升，采用 3D 堆叠 SRAM | IT之家 `1/041/970` | news（第 464 轮 · §5） | https://www.ithome.com/1/041/970.htm |
 | 2026-12-15 | 11 月我国工业机器人产量同比增长 17.2%，3D 打印设备产量大增 75.3% | IT之家 `1/041/916` | news（第 464 轮 · §6） | https://www.ithome.com/1/041/916.htm |
+| 2026-12-15 | Cloudflare 发布 Clef 2 决策模型：基于 Qwen4 构建，权重 Apache 2.0 开放，典型请求响应约 100ms | IT之家 `1/041/981` | news（第 465 轮 · §1） | https://www.ithome.com/1/041/981.htm |
+| 2026-12-15 | 腾讯 WorkBuddy 接入近 50 款 AI 创作工具：覆盖漫剧、短视频、有声播客、音乐等近 20 个品类 | IT之家 `1/041/982` | news（第 465 轮 · §1） | https://www.ithome.com/1/041/982.htm |
+| 2026-12-15 | 爱诗科技发布新一代旗舰视频模型 PixVerse V7：支持 60 秒长镜头 Beta、100 毫秒级时间戳编排，登顶 Artificial Analysis 双榜 | 雷峰网 | news（第 465 轮 · §1） | https://www.leiphone.com/category/industrynews/goQtpZFHRVAwdb7j.html |
+| 2026-12-15 | 开源项目 llm.asm：16GB 优盘直启 Qwen3.5-9B，RTX 3090 单卡实现 105.4 tok/s 吞吐 | IT之家 `1/042/067` | news（第 465 轮 · §1） | https://www.ithome.com/1/042/067.htm |
+| 2026-12-15 | 【引用 research】开源文生图/改图模型 Qwen-Image-2.1 发布：统一文生图、单/多图编辑与透明图生成，8 张参考图编辑加速 6.7 倍 | arXiv `2612.18943`（research 日报 news_ready · 作者自报未复现） | news·来源 research（第 465 轮 · §1） | https://arxiv.org/abs/2612.18943 |
+| 2026-12-15 | 【引用 research】AI 做物理实验能及格吗？Physics First Exam：110 个 3D 视觉实验，最强组合只完成 50% | arXiv `2612.17605`（research 日报 news_ready · 作者自报未复现） | news·来源 research（第 465 轮 · §1） | https://arxiv.org/abs/2612.17605 |
+| 2026-12-15 | Hotd0g 沙盒逃逸漏洞披露：影响 iOS 15 至 iOS 27.3 RC，恶意 App 可窃取/修改其他应用文件与图片 | IT之家 `1/042/029` | news（第 465 轮 · §2） | https://www.ithome.com/1/042/029.htm |
+| 2026-12-15 | 佛罗里达州对 Meta 启动调查：AI 智能体 Muse 涉嫌未经许可访问用户短信 | IT之家 `1/042/002` | news（第 465 轮 · §3） | https://www.ithome.com/1/042/002.htm |
+| 2026-12-15 | 《我爱我家》AI 续集被指侵权：版权方发维权声明要求即刻下架涉案视频 | IT之家 `1/041/997` | news（第 465 轮 · §3） | https://www.ithome.com/1/041/997.htm |
+| 2026-12-15 | 加拿大推出免费国民 AI「通识课」：6 章英法双语、1300 万加元联邦资金支持 | IT之家 `1/041/978` | news（第 465 轮 · §4） | https://www.ithome.com/1/041/978.htm |
+| 2026-12-15 | 海光深算四号（DCU-4G）加速器正式发布：7.2TB/s 带宽、288GB 显存，同场发布 HySwitch 2.0 与 C86-4G/H | IT之家 `1/042/043` | news（第 465 轮 · §5） | https://www.ithome.com/1/042/043.htm |
+| 2026-12-15 | 豆包手机系统级智能体服务下线原因曝光：消息称中兴与字节费用没谈拢，三代机型「估计难有」 | IT之家 `1/042/003` | news（第 465 轮 · §5） | https://www.ithome.com/1/042/003.htm |
+| 2026-12-15 | 曝英伟达罕见允许亚马逊采购 AI 芯片推迟一年付款，并允许 Meta 推迟 90 天付款 | IT之家 `1/041/988` | news（第 465 轮 · §5） | https://www.ithome.com/1/041/988.htm |
+| 2026-12-15 | 消息称三星有望包揽谷歌 Axion 3-LPU 芯片设计与制造，采用二代 2nm GAA 工艺 | IT之家 `1/042/000` | news（第 465 轮 · §5） | https://www.ithome.com/1/042/000.htm |
+| 2026-12-15 | 消息称东丽工程为英特尔开发定制键合设备，支持其提升 2.5D 先进封装（EMIB）产能 | IT之家 `1/042/026` | news（第 465 轮 · §5） | https://www.ithome.com/1/042/026.htm |
+| 2026-12-15 | 钻石散热初创 Kara 完成 820 万美元种子轮融资：把芯片周围铜部件换成钻石薄片 | IT之家 `1/041/977` | news（第 465 轮 · §5） | https://www.ithome.com/1/041/977.htm |
+| 2026-12-15 | 极米记得 AI 眼镜 MemoMind One 中框版发售：无摄像头设计，2999 元 | IT之家 `1/042/025` | news（第 465 轮 · §5） | https://www.ithome.com/1/042/025.htm |
+| 2026-12-15 | 联想 AI 主机 P7 明日正式首发：此芯 P1 SoC + 后摩 M50 dNPU，支持 100B 模型本地运行 | IT之家 `1/041/973` | news（第 465 轮 · §5） | https://www.ithome.com/1/041/973.htm |
+| 2026-12-15 | 比亚迪天神之眼辅助驾驶车型保有量突破 441 万辆，日生成数据超 2.7 亿公里 | IT之家 `1/042/044` | news（第 465 轮 · §6） | https://www.ithome.com/1/042/044.htm |
+| 2026-12-15 | 赛力斯张正萍：鸿蒙智行问界汽车辅助驾驶里程突破 123 亿公里，辅助泊车次数超 7 亿 | IT之家 `1/042/058` | news（第 465 轮 · §6） | https://www.ithome.com/1/042/058.htm |
