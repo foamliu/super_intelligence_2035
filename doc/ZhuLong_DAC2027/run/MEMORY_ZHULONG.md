@@ -61,7 +61,9 @@ CLEAN判据(Lite-only 口径·2026-11-30 用户令·单轮状态标签·非论�
 
 ✅ **r19 STARTED (2026-12-02 10:43 wake#2259·名册锁定令落实·BLOCKED 解除)**：roster 锁定 sha=11a4e1d14f51·start_commit c02b9eec91·canary PASS·r18 收口 18.75% MIXED·r17 收口 CLEAN 19.10%·r19 起跑后正常推进。详条见 `daily-memories/2026-12-02.md`§[wake#2259 r19 STARTED 原文滚出]。原文不改。
 
-WAITING: 1（**2026-12-15 11:53 wake#2710：第113次复检·delta vs wake#2709(11:15)**=🟢.75 :22 **回升 OPEN**(2709 3/3 closed→2710 OPEN·SSH-2.0-OpenSSH_7.4·振荡·主机层 up 不变·:22非硬条件)·:8670 仍 **Connection refused**(daemon仍宕~94h·无进程监听·与2709一致·未重跑open_session省600s)·判「.75真恢复」硬条件[=open_session 返回 workdir 非 timeout]**仍未满足**·hub localhost:25463 /v1/models http=404(进程在·第一环通·持平)·/home avail **13G**(97%·持平·稳定·脱离<100M触发线)·r44 327/500 frozen(52P/268F/7E·last write 12-11 15:28·~94h无新写入·198269B·持平)·loop PID 2959231健康(etime 12:22:54·驱动session)·EDA-Flow-Bench HEAD 877d22f11(冻结期漂移·非判分实质)·roster_sha=11a4e1d14f519f89 锁定✓·cline 3.0.76·MCP=eda_flow(启用)/pyAether_MCP_server+qwen35_vqa(disabled)·无 research server·baseline 正确·**providers.json 复核稳定**(结构=providers.openai-compatible.settings嵌套)：model=doubao-seed-2.0-pro-cloud·key末8=25cdc15f·baseUrl=http://agi-gateway.cxmt.com/cloud/v1·reasoning.enabled=false·maxTokens=16384·updatedAt 12-14T19:34:52Z=2697修复时点·本轮无新漂移·身份四证就绪待 r44 resume·**infra 失败(铁律2·保持循环)**·**🔴 用户令纠正（2026-12-15）：r44 不 VOID，断点续跑**（覆盖 wake#2687 自行 VOID 决定·用户原话「跑一半不断点续跑，不 VOID」+「case 是个不可分原子」）。**r44 恢复后处置**：用 `--skip-done`（跳过327已判 case·PASS/FAIL/ERROR/ABSENT 都保留）断点续跑剩余173 case·r44 窗口内 ReleaseNoteEmptyFix-001 check.py 变化 ⇒ r44 轮级标签 = **MIXED**。恢复序列：✅hub(localhost) → ✅主机(.75 ping 0% loss·:22 本轮OPEN振荡但主机层up) → ✅providers.json预对齐doubao(稳定) → ❌沙盒daemon(.75 :8670 refused) → 待恢复·待 open_session 返回 workdir 后：4w canary→**resume r44(--skip-done 跳 327·跑 173·workers=4)**→收口判 MIXED→起 r45·git共享树 unstaged 全 designflow/他线在途文件·🚫不stash/reset/clean·本轮有本线改动(更新本WAITING行+daily wake#2710)⇒只 `git add -- MEMORY_ZHULONG.md daily-memories/2026-12-15.md` commit+push·详见 `daily-memories/2026-12-15.md`§[wake#2710 opencode 11:53]·原文不改。
+WAITING: 1（**2026-12-15 12:29 wake#2711：第114次复检·delta vs wake#2710(11:53)**=⚠️.75 :22 **回退 closed**(2710 OPEN→2711 3/3 closed/timeout·振荡·主机层 up 不变·:22非硬条件·wake#2688~2711 多次反复)·:8670 仍 **closed/refused**(daemon仍宕~95h·无进程监听·与2710一致·未重跑open_session省600s)·判「.75真恢复」硬条件[=open_session 返回 workdir 非 timeout]**仍未满足**·hub localhost:25463 /v1/models http=404(进程在·第一环通·持平)·/home avail **12G**(98%·-1G微降·仍脱离<100M触发线·压力源自他线/系统)·r44 327/500 frozen(52P/268F/7E·last write 12-11 15:28·~95h无新写入·198269B·持平)·loop PID 2959231健康(etime 13:00:38·驱动session)·EDA-Flow-Bench HEAD a0bf5b2f4(冻结期漂移·非判分实质)·roster_sha=11a4e1d14f519f89 锁定✓·cline 3.0.76·MCP=eda_flow(启用)/pyAether_MCP_server+qwen35_vqa(disabled)·无 research server·baseline 正确·**providers.json 复核稳定**(结构=providers.openai-compatible.settings嵌套)：model=doubao-seed-2.0-pro-cloud·key末8=25cdc15f·baseUrl=http://agi-gateway.cxmt.com/cloud/v1·reasoning.enabled=false·maxTokens=16384·updatedAt 12-14T19:34:52Z=2697修复时点·本轮无新漂移·身份四证就绪待 r44 resume·**infra 失败(铁律2·保持循环)**·**🔴 用户令纠正（2026-12-15）：r44 不 VOID，断点续跑**（覆盖 wake#2687 自行 VOID 决定·用户原话「跑一半不断点续跑，不 VOID」+「case 是个不可分原子」）。**r44 恢复后处置**：用 `--skip-done`（跳过327已判 case·PASS/FAIL/ERROR/ABSENT 都保留）断点续跑剩余173 case·r44 窗口内 ReleaseNoteEmptyFix-001 check.py 变化 ⇒ r44 轮级标签 = **MIXED**。恢复序列：✅hub(localhost) → ✅主机(.75 ping 0% loss·:22 本轮closed振荡但主机层up) → ✅providers.json预对齐doubao(稳定) → ❌沙盒daemon(.75 :8670 refused) → 待恢复·待 open_session 返回 workdir 后：4w canary→**resume r44(--skip-done 跳 327·跑 173·workers=4)**→收口判 MIXED→起 r45·git共享树 unstaged 全 designflow/他线在途文件·🚫不stash/reset/clean·本轮有本线改动(更新本WAITING行+daily wake#2711)⇒只 `git add -- MEMORY_ZHULONG.md daily-memories/2026-12-15.md` commit+push·详见 `daily-memories/2026-12-15.md`§[wake#2711 opencode 12:29]·原文不改。
+
+- [wake#2711 🔴.75 daemon仍宕·第114次复检·delta vs wake#2710(11:53)=⚠️:22 **回退closed**(2710 OPEN→2711 3/3 closed/timeout·振荡·主机层up不变·:22非硬条件·wake#2688~2711多次反复)·:8670仍closed/refused(daemon宕~95h·3/3 refused=无进程监听·与2710一致·未重跑open_session省600s)·判「.75真恢复」硬条件[=open_session返回workdir非timeout]**仍未满足**·hub localhost /v1/models http=404·/home avail **12G**(98%·-1G微降·仍脱离<100M触发线)·r44 frozen 327/500(52P/268F/7E·last write 12-11 15:28·~95h·198269B·持平)·loop 2959231健康(etime 13:00:38)·EDA-Flow-Bench HEAD 877d22f11→a0bf5b2f4(冻结期漂移·非判分实质)·**复核providers.json稳定**(model=doubao·key末8=25cdc15f·baseUrl cloud/v1·reasoning disabled·maxTokens 16384·updatedAt 12-14T19:34:52Z=2697修复时点·本轮无新漂移·结构=providers.openai-compatible.settings嵌套)·roster_sha 11a4e1d14f519f89 锁定·cline 3.0.76·MCP=eda_flow(启用)/pyAether_MCP_server+qwen35_vqa(disabled)·无 research server(baseline 正确)·**🔴 r44决定=不VOID·断点续跑**(用户令纠正2026-12-15·覆盖wake#2687自行VOID决定·恢复后resume r44 with --skip-done 跳327已判·跑173未判·workers=4·收口后判MIXED→起r45)·infra失败(铁律2)·保持循环·2026-12-15 12:29·opencode直接调用] 详见 `daily-memories/2026-12-15.md`§[wake#2711 opencode 12:29]。原文不改。
 
 - [wake#2710 🔴.75 daemon仍宕·第113次复检·delta vs wake#2709(11:15)=🟢:22 **回升OPEN**(2709 3/3 closed→2710 OPEN·SSH-2.0-OpenSSH_7.4·振荡·主机层up不变·:22非硬条件)·:8670仍**Connection refused**(daemon宕~94h·无进程监听·与2709一致·未重跑open_session省600s)·判「.75真恢复」硬条件[=open_session返回workdir非timeout]**仍未满足**·hub localhost /v1/models http=404(进程在·第一环通)·/home avail **13G**(97%·持平·稳定)·r44 frozen 327/500(52P/268F/7E·last write 12-11 15:28·~94h·198269B·持平)·loop 2959231健康(etime 12:22:54)·EDA-Flow-Bench HEAD 877d22f11(冻结期漂移·非判分实质)·**复核providers.json稳定**(model=doubao·key末8=25cdc15f·baseUrl cloud/v1·reasoning disabled·maxTokens 16384·updatedAt 12-14T19:34:52Z=2697修复时点·本轮无新漂移·结构=providers.openai-compatible.settings嵌套)·roster_sha 11a4e1d14f519f89 锁定·cline 3.0.76·MCP=eda_flow(启用)/pyAether_MCP_server+qwen35_vqa(disabled)·无 research server(baseline 正确)·**🔴 r44决定=不VOID·断点续跑**(用户令纠正2026-12-15·覆盖wake#2687自行VOID决定·恢复后resume r44 with --skip-done 跳327已判·跑173未判·workers=4·收口后判MIXED→起r45)·infra失败(铁律2)·保持循环·2026-12-15 11:53·opencode直接调用] 详见 `daily-memories/2026-12-15.md`§[wake#2710 opencode 11:53]。原文不改。
 
@@ -117,74 +119,6 @@ WAITING: 1（**2026-12-15 11:53 wake#2710：第113次复检·delta vs wake#2709(
 
 - [wake#2651 + wake#2637~2650 + wake#2635/2636 沙盒主机仍宕·第40~55次常规TCP复检·均整机宕·hub daemon 死 exit7·/home 100%·r44 327/500 frozen·不 resume r44·infra 失败(铁律2)·wake#2636 主动清 zhulong 自有 6.6G stale 日志·继续等·2026-12-13 04:51~15:00·opencode 直接调用] 各条原文见 `daily-memories/2026-12-13.md`§滚出[wake#2635/#2636/#2637~2638/#2640/#2642/#2643~2646/#2647/#2648/#2649/#2650/#2651]。原文不改。
 
-- [wake#2628~2622 沙盒主机仍宕·第21~31次常规TCP复检·均整机宕·hub daemon 死 exit7·不 resume r44·infra 失败(铁律2)·继续等·2026-12-12 05:27~14:13·opencode 直接调用] 详见 `daily-memories/2026-12-12.md`§滚出[wake#2622/#2624/#2625/#2627/#2628]。原文不改。
-
-- [wake#2634~2631 沙盒主机仍宕·第37~40次常规TCP复检·均整机宕·hub daemon 死·/home 100%·r44 frozen·infra 失败(铁律2)·继续等·2026-12-13 02:40~04:17·opencode 直接调用] 详见 `daily-memories/2026-12-13.md`§滚出[wake#2634/#2633/#2632/#2631]。原文不改。
-
-- [wake#2621 沙盒主机仍宕·第20次复检·hub daemon 新死 exit7·不 resume r44·继续等·2026-12-12 04:50 原文滚出·superseded by wake#2622] 详见 `daily-memories/2026-12-12.md`§滚出[wake#2621]。原文不改。
-
-- [wake#2597 chat 额度再次 429·roster 锁已恢复·继续等·2026-12-11 14:0x 原文滚出·superseded by wake#2598] 详见 `daily-memories/2026-12-11.md`§滚出[wake#2597]。原文不改。
-
-- [wake#2598 chat 恢复 PONG 但 1w agentic canary 仍 FUSE·2026-12-11 14:3x 原文滚出·superseded by wake#2600] chat 200 PONG 但 1w canary FUSE 16s(stderr「额度已用完请等待15秒」)·roster 锁已恢复(ops 504 改动被 designflow 回退)·详见 `daily-memories/2026-12-11.md`§滚出[wake#2598]。原文不改。
-
-- [wake#2595 额度仍全面耗尽·继续等·2026-12-11 12:37 原文滚出·superseded by wake#2597] 详见 `daily-memories/2026-12-11.md`§滚出[wake#2595]。原文不改。
-
-- [wake#2596 chat 恢复但 agentic 仍 FUSE·2026-12-11 13:17 原文滚出·superseded by wake#2597] 详见 `daily-memories/2026-12-11.md`§滚出[wake#2596]。原文不改。
-
-- [wake#2593 r44 resume FUSE 再失败+额度探测·2026-12-11 11:15 原文滚出·superseded by wake#2597] 详见 `daily-memories/2026-12-11.md`§滚出[wake#2593]。原文不改。
-
-- [wake#2594 额度全面耗尽+roster 锁被 ops 打破·2026-12-11 11:56 原文滚出·superseded by wake#2596] 3w/1w canary 全 FUSE+chat 429(全面耗尽)·roster 锁被 ops(paul.liu)commit 458a6f15c@11:15 打破 500→504(sha c15657d3·删2重名D+重命名2+恢复SubcktExtract-001 check·parent sha=11a4e1d14f51 精确匹配锁值)·327 已判不含4改动case⇒--skip-done 可干净跳过·r44 将成 MIXED(roster 过渡)·12-02令「roster 仅用户令改」冲突⇒待用户裁定。原文见 `daily-memories/2026-12-11.md`§滚出[wake#2594]。原文不改。
-
-- [wake#2585 r43 收口(MIXED 17.31%)+r44 起跑·2026-12-11 06:31 原文滚出·superseded by wake#2592 FUSE/wake#2596] r43 500/500 Pass@1=17.31% MIXED(8 commit 触 Lite-500·r42 vs r43 McNemar p=1.0 无漂移)·r44 起跑(start_commit a58f657f26de·roster_sha 11a4e1d14f51·PID 3008059)。原文见 `daily-memories/2026-12-11.md`§滚出[wake#2585]。原文不改。
-
-- [wake#2586 r44 mid-run 监控·2026-12-11 07:06 原文滚出·superseded by wake#2592 FUSE] r44 mid-run 58/500·0 FUSE·不干预。原文见 `daily-memories/2026-12-11.md`§滚出[wake#2586]。原文不改。
-
-- [wake#2592 r44 触发 FUSE(额度耗尽熔断)·2026-12-11 10:33 原文滚出·superseded by wake#2600] r44 跑至 323/500(52P/264F/7E)时 10:05 触发 FUSE·chat canary PONG 但 1w agentic canary FUSE·轮级状态=VOID(额度耗尽·非连续3轮VOID)·详见 `daily-memories/2026-12-11.md`§滚出[wake#2592]。原文不改。
-
-- [wake#2591 r44 mid-run 监控·2026-12-11 09:55 原文滚出·superseded by wake#2592 FUSE] r44 mid-run 302/500·0 FUSE·repo HEAD 漂移 a58f657f→9b73ccaa·不干预。原文见 `daily-memories/2026-12-11.md`§滚出[wake#2591]。原文不改。
-
-- [wake#2589 r44 mid-run 监控·2026-12-11 08:44 原文滚出·superseded by wake#2592 FUSE] r44 mid-run 107/500·0 FUSE·repo HEAD 漂移 a58f657f→643edf5b·不干预。原文见 `daily-memories/2026-12-11.md`§滚出[wake#2589]。原文不改。
-
-- [wake#2576 r42 收口(CLEAN)+r43 起跑 / wake#2582-2584 r43 mid-run 原文滚出·2026-12-11 wake#2585 superseded] 详见 `daily-memories/2026-12-11.md`§滚出[wake#2576/2582/2583/2584]。原文不改。
-
-- [wake#2573 r42 mid-run 监控·2026-12-10 23:27 原文滚出·2026-12-11 wake#2580 维护] r42 mid-run 监控(351/500·已被收口轮 wake#2576 superseded)。原文见 `daily-memories/2026-12-10.md`§滚出[wake#2573]。原文不改。
-
-- [wake#2572 r42 mid-run 监控·2026-12-10 22:55 原文滚出·superseded by r42 收口 wake#2576] r42 mid-run 300/500·0 FUSE·repo_commit 漂移 51b2a224e→2a83b4575·不干预。原文见 `daily-memories/2026-12-11.md`§滚出[wake#2572]。原文不改。
-
-- [wake#2567/2569/2570/2571 r42 early-mid 监控·2026-12-10 20:13~22:23 原文滚出·2026-12-11 wake#2575 维护] thermo r42 early-mid 健康监控（54→246/500·mid 24.5→17.5%·0 FUSE·不干预·数字已被 wake#2574/2575 superseded）。原文见 `daily-memories/2026-12-10.md`§滚出[wake#2567/2570/2571]。原文不改。
-
-- [wake#2566 r42 起跑(额度恢复)·2026-12-10 19:37 原文滚出·superseded by r42 收口 wake#2576] r42 起跑(额度恢复后·canary 两证+身份四证·start_commit 51b2a224e·roster_sha 11a4e1d14f51·PID 2124493·setsid nohup)。原文见 `daily-memories/2026-12-11.md`§滚出[wake#2566]。原文不改。
-
-- [wake#2565 r42 仍未起(额度对真实请求未恢复)·2026-12-10 18:56] + [wake#2564 r41 VOID(FUSE 额度耗尽/熔断)·2026-12-10 18:12] 原文滚出·2026-12-10 wake#2566 维护（r42 已起跑·r41 VOID 章节闭合）。原文见 `daily-memories/2026-12-10.md`§滚出[wake#2564 + wake#2565]。原文不改。
-
-- [wake#2563 ... 原文滚出·2026-12-10 wake#2565 维护] wake#2563 r40 收口(16.70% MIXED) + r41 起跑。r41 后续 VOID（见 wake#2564）。原文见 `daily-memories/2026-12-10.md`§滚出[wake#2563]。原文不改。
-
-- [wake#2562 ... 原文滚出·2026-12-10 wake#2564 维护] wake#2562 r40 mid-run 监控。数字已被收口轮 superseded。原文见 `daily-memories/2026-12-10.md`§滚出[wake#2562]。原文不改。
-
-- [wake#2561 ... 原文滚出·2026-12-10 wake#2564 维护] wake#2561 r40 mid-run 监控。数字已被收口轮 superseded。原文见 `daily-memories/2026-12-10.md`§滚出[wake#2561]。原文不改。
-
-- [wake#2560 r40 mid-run 监控·2026-12-10 14:22 原文滚出·2026-12-10 wake#2561 维护] thermo r40 mid-run（302/500·mid 16.89%·0 FUSE·不干预·数字已被 wake#2561 superseded）。原文见 `daily-memories/2026-12-10.md`§滚出[wake#2560]。原文不改。
-
-- [wake#2559 r40 mid-run 监控·2026-12-10 13:48 原文滚出·2026-12-10 wake#2561 维护] thermo r40 mid-run（255/500·mid 16.40%·0 FUSE·不干预·数字已被 wake#2561 superseded）。原文见 `daily-memories/2026-12-10.md`§滚出[wake#2559]。原文不改。
-
-- [wake#2558 ... 原文滚出·2026-12-10 wake#2564 维护] wake#2558 r40 mid-run 监控。数字已被收口轮 superseded。原文见 `daily-memories/2026-12-10.md`§滚出[wake#2558]。原文不改。
-
-- [wake#2555 ... 原文滚出·2026-12-10 wake#2564 维护] wake#2555 r39 收口 + r40 起跑。数字已被收口轮 superseded。原文见 `daily-memories/2026-12-10.md`§滚出[wake#2555]。原文不改。
-
-- [wake#2538~2557 r38/r39/r40 mid-run 监控块·2026-12-09 22:05~12-10 12:38 原文滚出·2026-12-13 wake#2650 维护] thermo r38/r39/r40 正常温度计循环 mid-run 健康监控（数字已被 wake#2546 r38 收口 18.70% / wake#2555 r39 收口 / wake#2563 r40 收口 16.70% superseded）。含 wake#2557 research 日报 2026-12-10 zhulong 建议审阅（2026-12-02 用户令已收窄职责为「只维护温度计」·未 actioned·除非用户令不自行扩）。各条原文见 `daily-memories/2026-12-10.md`§滚出[wake#2538~2557]。原文不改。
-
-- [wake#2536 r36b 收口+r38 STARTED·2026-12-09 20:36 原文滚出·2026-12-11 wake#2590 维护] thermo r36b 干预臂 B 重跑收口（500/500·Pass@1=16.94%(83/490)·cheat-excluded 17.18%·MIXED·ABA: r35 vs r36b p=0.28 / r37 vs r36b p=0.45 / r35 vs r37 p=0.79·**cimi_search 联网检索无显著增益**·7 case 判 CHEAT·MCP config rollback）+ r38 正常温度计循环起跑。原文见 `daily-memories/2026-12-09.md`§[MEMORY rollout · wake#2590 维护]。原文不改。
-
-- [wake#2521~2535 r36b/r37 mid-run 监控块·2026-12-09 11:18~19:50 原文滚出·2026-12-13 wake#2650 维护] thermo r36b 干预臂 B 重跑 + r37 A'回基线 mid-run 健康监控（数字已被 wake#2526 r37 收口 18.16% + wake#2536 r36b 收口 16.94% superseded）。各条原文见 `daily-memories/2026-12-09.md`§滚出[wake#2521~2535]。原文不改。
-
-- [wake#2518~wake#2472 原文滚出·2026-12-09 wake#2532 维护] thermo r36-old 收口(18.40%·cimi 失效·B 臂无效)+r35(19.06%)+r33 监控历史指针块。各条原文见 `daily-memories/2026-12-09.md`§[MEMORY rollout · wake#2532 维护]（含 wake#2518 r36 收口+r37 STARTED / wake#2512 r36 cimi 失效诊断 / wake#2507 r36 三次启动+bug fix / wake#2493~2506 r35 监控 / wake#2472~2488 r33 监控）。原文不改。
-
-- [wake#2532+2533 r36b mid-run 监控·2026-12-09 18:02~18:40 原文滚出·2026-12-11 wake#2575 维护] thermo r36b 干预臂 B 重跑 mid-run（288→348/500·mid 16.07→16.22%·0 FUSE·不干预·数字已被 wake#2536 r36b 收口 16.94% superseded）。原文见 `daily-memories/2026-12-10.md`§滚出[wake#2532/2533]。原文不改。
-
-**r23 收口（2026-12-04 17:54 wake#2351·Pass@1=20.49%·MIXED·净 −1 题·模型 variance 主导）+ r24/r25 全部中段监控历史**：原文已滚出至 `daily-memories/2026-12-06.md`§[wake#2396 滚出]（wake#2351~wake#2383 收口/起跑全文 + wake#2332~wake#2382 中段监控指针）。原文不改。
-- [monitor·2026-12-02 09:52 原文滚出·2026-12-02 wake#2272 维护] build_lite.py 修复(HEAD ef96f62da)→r19 gate 转绿·详条见 `daily-memories/2026-12-02.md`§[rollout from MEMORY wake#2272]。原文不改。
-> [wake#2484 维护·2026-12-08 08:01] r14/r15/r16 中段监控 pointer 块（wake#2192~wake#2216·共 16 行）已滚出至各自 `daily-memories/2026-11-30.md` 与 `daily-memories/2026-12-01.md`（原文未改·仅 MEMORY 内 pointer 行合并）。r14 收口 MIXED / r15 收口 MIXED + r16 起跑 / r16 中段监控（CLEAN→MIXED 候选复算纠正）历史可查 `daily-memories/2026-11-30.md`§[wake#2192~wake#2209] + `daily-memories/2026-12-01.md`§[wake#2211~wake#2216]。原文不改。
-
-> [wake#2305 维护·2026-12-03 15:10] MEMORY 超 40KB 硬限，wake#2187 及更早 pointer 行已滚入 `daily-memories/2026-12-03.md`§[MEMORY rollout · wake#2305 维护]。原文不改。
+- [wake#2472~wake#2634 历史指针块·原文滚出·2026-12-15 wake#2711 维护] 沙盒宕机期(wake#2621~2634·第20~40次·整机宕·hub daemon 死 exit7·/home 100%·infra 失败铁律2·保持循环) + r43 收口 17.31% MIXED(wake#2585·r42 vs r43 McNemar p=1.0 无漂移) + r44 起跑(start_commit a58f657f·roster_sha 11a4e1d14f51) + r44 跑至 323/500 触发 FUSE(wake#2592·额度耗尽·VOID) + r42 收口 CLEAN + r40 收口 16.70% MIXED / r39 收口 / r38 收口 18.70% / r36b 收口 16.94%(ABA: r35 vs r36b p=0.28 / r37 vs r36b p=0.45 / **cimi_search 联网检索无显著增益**·7 case CHEAT·MCP config rollback) + wake#2594 roster 锁被 ops(paul.liu)commit 458a6f15c 504 打破(parent sha=11a4e1d14f51 锁值精确匹配·327 已判不含 4 改动 case·--skip-done 可干净跳过·r44 将成 MIXED·roster 过渡) + r23 收口 20.49% MIXED(2026-12-04 wake#2351) + 更早(wake#2472 及之前·含 r14/r15/r16 中段监控·build_lite.py 修复→r19 gate 转绿)。各条原文未改·可在 `daily-memories/2026-12-{02,03,06,09,10,11,12,13}.md` §滚出 节按 wake# 编号查回；本块合并备份见 `daily-memories/2026-12-15.md`§[MEMORY rollout · wake#2711 维护]。原文不改。
 
 - [wake#2554 r39 mid-run 监控·2026-12-10 09:10 原文滚出·2026-12-11 wake#2575 维护] thermo r39 mid-run（423/500·mid 17.14%·0 FUSE·不干预·数字已被 wake#2555 r39 收口 superseded）。原文见 `daily-memories/2026-12-10.md`§滚出[wake#2554]。原文不改。
