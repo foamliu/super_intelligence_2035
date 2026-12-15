@@ -1808,3 +1808,7 @@ WAITING: 0（r2279: infra×44 P0 DEFER 续·0 新 case·GET /api/fixing HTTP200 
 → r2411 详块(已闭合·infra×174 P0 DEFER 心跳轮·0 改动·同签名 :8670 timeout): GET /api/fixing 2 case 全 shard B → A=0 P0 CLEARED; TSV 6 条系 cron 滞后快照以 API 为准; .75 :8670 timeout 同签名 r2232→r2411 ~174 轮 → 造题/scansync/fullscan 三 BLOCKED(铁律2); ledger covered755/35345 2.1% 709 deepreads exhausted; discuss BLOCKED 豁免; paper PAPER_SKIP(no latexmk) N=931 不变; 0 改动 case。原文见 daily_A_2026-12-15.md r2411 节
 
 → r2410 详块(已闭合·P0 forge-fix 4 case·0 新 case): 4 shard A fixing 逐条修: ①SdcUnitPsFix test_rationale 去⑭/⑯内联圈号修网页15条显"-"错乱 k16不变 ②StaFlowScaffold 单行25拆多行+去㉕内联⑧⑪㉒+修stale test_sha8 k25不变 ③SvPackedFlatten 单行拆18+typo鲜棒→鲁棒+docstring 14→18(test_md5同步) k18不变 ④SynLintFlow 合并w/x/y/z→1 AND(neg全FAIL+refPASS) k31→28。4 case SKIP_RUN clean。fix_note POST→pending, A=0 P0 CLEARED。⚠4 case 被 B commit 56400e4e0 误带提交 push(内容终版正确)。.75仍DOWN造题三BLOCKED。原文见 daily_A_2026-12-15.md r2410 节
+
+→ r2415 详块(已闭合·infra×178 P0 DEFER+AUDIT-SELF 3 条·1 题面 fix): [r2416 瘦身搬入]  pdflatex 1-pass PASS 0err/12p/234468B(同基线), N=931 不变(本轮仅题面 fix 无 case 增减)。本轮 1 题面 fix(AccAutoConnectAuditProduce-001), 无新 case。原文见 daily_A_2026-12-15.md r2415 节
+
+→ r2414 详块(已闭合·infra×177 P0 DEFER+AUDIT-SELF 3 条·0 case 改动): [r2416 瘦身搬入]  pdflatex 1-pass PASS 0err/12p/234468B(同 r2404 基线, latexmk 缺用 pdflatex), 0 case 改动 N=931 不变。本轮 0 改动 case, 仅 MEMORY+daily 心跳+AUDIT-SELF 记录。原文见 daily_A_2026-12-15.md r2414 节
