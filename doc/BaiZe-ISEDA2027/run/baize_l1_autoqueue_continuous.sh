@@ -50,7 +50,7 @@ pkill_server() {
 
 start_server() {
   pkill_server
-  setsid nice -n 19 "$SERVER" -m "$1" -t 4 -c 4096 --parallel 2 --host 127.0.0.1 --port "$PORT" --no-warmup --temp 0 --top-k 1 --seed 1234 > /tmp/baize_server_continuous.log 2>&1 < /dev/null &
+  setsid nice -n 19 "$SERVER" -m "$1" -t 4 -c 4096 --parallel 2 --host 127.0.0.1 --port "$PORT" --no-warmup --temp 0 --top-k 1 --seed 1234 --no-jinja --chat-template chatml > /tmp/baize_server_continuous.log 2>&1 < /dev/null &
   local i=0
   while [ $i -lt 60 ]; do curl -s -m 2 "http://127.0.0.1:$PORT/health" 2>/dev/null | grep -q '"ok"' && return 0; sleep 2; i=$((i+1)); done
   echo "$(ts) [FAIL] server timeout" | tee -a "$LOG"; return 1
