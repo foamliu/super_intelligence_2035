@@ -14585,3 +14585,48 @@
 | 与我们工作的关系 | **designflow（主 · check.py/题面/生成器的控制流结构化、可读可审、避免 spaghetti 式特判跳转；生成代码与判分逻辑保持可推理）/ harness（主 · 评测/agent 轨迹的控制流与循环终止：限制跳转式绕行、保证可审计；终止/重试/回滚路径显式化）/ data（次 · 代码语料质量筛：结构化控制流与可维护性信号）/ zhulong（次 · 生成代码质量与失败归因维度）**。<b>动作</b>：① 判分/生成脚本避免深层 goto/异常跳转式补丁，控制流扁平化并写清终止条件；② agent harness 的循环/重试/退出条件显式化并记录，防不可审的跳转；③ 代码语料质量筛可把结构化控制流与跳转复杂度作为可量化维度。 |
 | 首次收录 | **2026-12-16**（r431 · 00:0x） |
 | 核验状态 | OpenAlex **`200`**（1,398；CACM 11(3):147–148；1968；1 作者）+ Crossref **`200`**（775；1968-03）+ DOI；Semantic Scholar **`429`**（infra，未查）；无 arXiv；**PDF 未取**（ACM 付费墙）；条目级查重 0（`go to statement` / `considered harmful` / `362947` 均 0；作者 Dijkstra 已存 #854，增补本条）。 |
+
+## 894. New Directions in Cryptography（Diffie & Hellman · 公钥密码与 Diffie–Hellman 密钥交换奠基）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | New Directions in Cryptography |
+| 作者（前 3） | Whitfield Diffie · Martin E. Hellman（**共 2 位**；论文时 Department of Electrical Engineering, Stanford University〔OpenAlex/Crossref 署名〕） |
+| 年份 | **1976** |
+| 会议 / 期刊 | **IEEE Transactions on Information Theory** 22(6):644–654（Nov 1976；DOI `10.1109/TIT.1976.1055638`） |
+| 被引数 | **17767**（OpenAlex `200`，查询日 **2026-12-16**；Crossref **10211**；Semantic Scholar 按 DOI `not found`〔本轮实测，未索引〕）— ≥500（⚠️ 双源口径不同，禁跨源比较） |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1109/TIT.1976.1055638> |
+| 一句话贡献 | 提出**公开密钥密码学（public-key cryptography）**的新方向：把密钥分发从「事先共享秘密」解放出来，给出 **Diffie–Hellman 密钥交换**——在公开参数下双方各取秘密指数并交换模幂结果，即可在公开信道协商共享密钥；并区分**公钥加密**与**公钥分发/数字签名**两类问题，开启现代公钥密码体系（PDF 未逐字核，贡献据摘要 + 领域公认表述）。 |
+| 与我们工作的关系 | **harness（主 · 工具沙箱/凭证与跨节点安全协商的协议边界；区分密钥交换 vs 签名认证）/ data（主 · 数据来源传输与交接的认证/来源链路；与 #879 RSA 签名配套）/ designflow（次 · 安全类题的公开参数、密钥生命周期与中间人风险须写清判分口径）/ zhulong（次 · 安全轴消融与失败归因）/ pretrain（次 · 多机/多租户凭据分发）**。<b>动作</b>：① 安全/溯源题判分先写清威胁模型（是否有中间人、密钥是否预共享）；② 给产物/日志做不可否认签名时引 #879 RSA，不要把 Diffie–Hellman 说成加密算法本身；③ 评测沙箱的凭证轮换与公开参数记录进可复现清单。 |
+| 首次收录 | **2026-12-16**（r432 · 03:0x） |
+| 核验状态 | OpenAlex **`200`**（17,767；IEEE Trans. Inf. Theory 22(6):644–654；1976；2 作者）+ Crossref **`200`**（10,211；1976-11）+ DOI；Semantic Scholar 按 DOI **`not found`**（未索引，非 429）；无 arXiv；**PDF 未取**（IEEE 付费墙）；条目级查重 0（`New directions` / `1055638` / `Diffie` 均 0）。 |
+
+## 895. A Method for the Construction of Minimum-Redundancy Codes（Huffman · Huffman 编码 / 最优前缀码奠基）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | A Method for the Construction of Minimum-Redundancy Codes |
+| 作者（前 3） | David A. Huffman（**独著**；论文时 Massachusetts Institute of Technology〔OpenAlex/Crossref 署名〕；据 Wikipedia **1925–1999** 已故） |
+| 年份 | **1952** |
+| 会议 / 期刊 | **Proceedings of the IRE** 40(9):1098–1101（Sept 1952；DOI `10.1109/JRPROC.1952.273898`） |
+| 被引数 | **8072**（OpenAlex `200`，查询日 **2026-12-16**；Crossref **4296**；Semantic Scholar 按 DOI `not found`〔本轮实测，未索引〕）— ≥500（⚠️ 双源口径不同，禁跨源比较） |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1109/JRPROC.1952.273898> |
+| 一句话贡献 | 提出按符号出现概率构造**最优前缀码**的 **Huffman 编码**：把每个符号视为一棵树，反复合并概率最小的两棵树，得到平均码长最小的二叉前缀码；是熵编码/无损压缩与「贪心 + 优先队列」的经典范例（PDF 未逐字核，贡献据题名/摘要 + 领域公认表述）。 |
+| 与我们工作的关系 | **data（主 · 语料/索引/日志无损压缩基线与存储传输预算；与 #855 香农信息论配套）/ pretrain（次 · 数据集/ckpt 压缩存储与 IO 口径）/ harness（次 · 产物与日志压缩、benchmark 复现资产）/ designflow（次 · 判分资产压缩与编码类题）/ zhulong（次 · 成本口径中的压缩收益）**。<b>动作</b>：① 报告数据集/日志/ckpt 体积优化时给出 Shannon 熵与 Huffman 码长作绝对下界/基线；② 区分 Huffman 静态前缀码与 LZ 字典压缩（见 #870 LZ77），不可混谈；③ 压缩类题判分固定码表/解码正确性断言，并区分压缩收益与计算开销。 |
+| 首次收录 | **2026-12-16**（r432 · 03:0x） |
+| 核验状态 | OpenAlex **`200`**（8,072；Proc. IRE 40(9):1098–1101；1952；1 作者）+ Crossref **`200`**（4,296；1952-09）+ DOI；Semantic Scholar 按 DOI **`not found`**（未索引，非 429）；无 arXiv；**PDF 未取**（IEEE 付费墙）；条目级查重 0（`Minimum-Redundancy` / `273898` 均 0；⚠️ `Huffman` 在 #474 Deep Compression 等处出现但非同一文，本条独立）。 |
+
+## 896. A Protocol for Packet Network Intercommunication（Cerf & Kahn · TCP / 网络互联协议奠基）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | A Protocol for Packet Network Intercommunication |
+| 作者（前 3） | Vinton G. Cerf · Robert E. Kahn（**共 2 位**；论文时 Stanford University / DARPA IPTO〔OpenAlex/Crossref 署名〕） |
+| 年份 | **1974** |
+| 会议 / 期刊 | **IEEE Transactions on Communications** 22(5):637–648（May 1974；DOI `10.1109/TCOM.1974.1092259`） |
+| 被引数 | **1271**（OpenAlex `200`，查询日 **2026-12-16**；Crossref **553**；Semantic Scholar 按 DOI `not found`〔本轮实测，未索引〕）— ≥500（⚠️ 双源口径不同，禁跨源比较） |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1109/TCOM.1974.1092259> |
+| 一句话贡献 | 提出跨异构分组网络的**互连协议架构**：用网关（gateway）连接不同网络，在源与目的主机间以统一协议完成**分段、寻址、流控与按序重组**，不要求各子网内部可靠；奠定「网络互联 + 端到端协议」思想，是 TCP/IP 体系结构的奠基文献（PDF 未逐字核，贡献据题名/摘要 + 领域公认表述）。 |
+| 与我们工作的关系 | **harness（主 · 分布式工具调用/沙箱的端到端协议、重传/流控与超时语义；与 #827 端到端论证配套）/ data（主 · 跨节点数据分片、重组与搬运口径）/ zhulong（次 · 分布式评测通信成本与失败分类 infra vs 能力）/ designflow（次 · 多节点判分环境的网络假设要写清）/ pretrain（次 · 多机训练通信的端到端语义）**。<b>动作</b>：① 把「网络内不可靠、端到端按序交付」写进 harness 故障模型，区分 infra 失败与模型能力；② 分布式评测的重跑/超时/重传参数固定并记录；③ 与 #827 端到端论证、#888 Ethernet 组成「链路 → 网络互联 → 端到端语义」轴。 |
+| 首次收录 | **2026-12-16**（r432 · 03:0x） |
+| 核验状态 | OpenAlex **`200`**（1,271；IEEE Trans. Commun. 22(5):637–648；1974；2 作者）+ Crossref **`200`**（553；1974-05）+ DOI；Semantic Scholar 按 DOI **`not found`**（未索引，非 429）；无 arXiv；**PDF 未取**（IEEE 付费墙）；条目级查重 0（`Packet Network Intercommunication` / `1092259` / `Cerf` 均 0；`Kahn` 在别处为 Kahneman 等，不冲突）。 |

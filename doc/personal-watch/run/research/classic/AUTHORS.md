@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-16 03:0x · r432 · 03:00 时窗）**：作者 **1080** 人（编号最大 **1080**，本轮 **+5**：#894 New Directions in Cryptography → Whitfield Diffie（论文时 Stanford University；据 Wikipedia 历任 Sun Microsystems / ICANN / Zhejiang University 等，现况本轮未逐字核；X `@WhitfieldDiffie` 已核 `x.com/WhitfieldDiffie` `200` / 108,401 B，title=`Whitfield Diffie (@WhitfieldDiffie) / X`，og:description=`I invented key distribution, and won the Turing Award 2015...`；无 A 级明文现行邮箱 ⇒ 只建档）· Martin E. Hellman（Stanford University Professor Emeritus of Electrical Engineering，本人主页 `https://ee.stanford.edu/~hellman/` `200` / 9,426 B 无明文邮箱；候选 `@MartinHellman` 的 bio 为 `Single father of three...` ⇒ 非本人，不登记）/#895 Huffman → David A. Huffman（论文时 MIT；据 Wikipedia 1925–1999 已故 ⇒ 只留史）/#896 TCP → Vinton G. Cerf（现 Google〔Wikipedia 记 Google 员工、互联网先驱〕；X `@vgcerf` 已核 `x.com/vgcerf` `200` / 171,481 B，title=`vinton g cerf (@vgcerf) / X`，og:description=`Widely known as one of the "Fathers of the Internet,"...`；无 A 级明文现行邮箱 ⇒ 只建档）· Robert E. Kahn（CNRI Chairman, CEO and President，CNRI About 页 `https://www.cnri.reston.va.us/about_cnri.html` `200` / 9,091 B 确认；CNRI Contacts 页仅总机 `info@cnri.reston.va.us`，无个人 A 级明文 ⇒ 只建档）；X 已核验 **248**（+2：`@WhitfieldDiffie`、`@vgcerf`））· 已发信 **352**（本轮 **+0**：5 位新经典作者均无 A 级明文现行邮箱〔Huffman 已故；Hellman 主页无明文；Diffie/Cerf/Kahn 未获个人明文〕⇒ 守「发得对」不猜地址；今日仍 **2/12**）· 实质回信 **18 封 / 17 位作者**（发出口径 18/352 ≈**5.11%**；IMAP 只读 INBOX **109**〔较 r431 的 108 +1：msg109 = Lambda Cloud Newsletter 营销，非回信/非退信〕，`SINCE 13-Dec-2026` = **11**、`SINCE 14-Dec-2026` = **9**、`SINCE 15-Dec-2026` = **4**、`SINCE 16-Dec-2026` = **1**（msg109）⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **26** · 无应答(>14d) 32 · 未到期 **273** ⇒ 18+2+1+26+32+273=**352** ✔；回复合计（实质+婉拒）**20 封 / 18 人 ≈5.68%**（20/352）
 > **当前计数（2026-12-16 00:0x · r431 · 00:00 时窗）**：作者 **1075** 人（编号最大 **1075**，本轮 **+1**：#891 No Silver Bullet → Frederick P. Brooks Jr.〔论文时 IBM / UNC Chapel Hill；据 Wikipedia 2022 逝世 ⇒ 只留史〕/ #892 Axiomatic Basis → C. A. R. Hoare〔#1007 已存不重复，增补 #892，无 A 级明文个人邮箱 ⇒ 只建档〕/ #893 Go To Statement → Edsger W. Dijkstra〔#854 已存不重复，增补 #893，2002 逝世 ⇒ 留史不跟踪〕；X 已核验 **246**（+0））· 已发信 **352**（本轮 **+2**：**#353 Paul Groth**〔#2612.22815，荷兰语称谓+英文 150 词，`p.t.groth@uva.nl` A 级 UvA 官方页明文，`SENT OK 00:07:59`〕/ **#354 Xinhua Xiao**〔#2612.22175，中文 210 汉字，`castwell9527@outlook.com` PDF 首页明文，`SENT OK 00:08:02`〕；今日 **2/12**）· 实质回信 **18 封 / 17 位作者**（发出口径 18/352 ≈**5.11%**；IMAP 只读 INBOX **108**，msg106 退信 #320 / msg107 Medium / msg108 John Ousterhout 回信 #343 均已记 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **26** · 无应答(>14d) 32 · 未到期 **273**（#353–#354 +2）⇒ 18+2+1+26+32+273=**352** ✔；回复合计（实质+婉拒）**20 封 / 18 人 ≈5.68%**（20/352）
 > **当前计数（2026-12-15 21:0x · r430 · 21:00 时窗）**：作者 **1074** 人（编号最大 **1074**，本轮 **+3**：#888 Ethernet → Robert M. Metcalfe〔UT Austin ECE 官方页 `https://www.ece.utexas.edu/people/faculty/robert-metcalfe` `200` / 27,130 B 页内 `mailto:Bob.Metcalfe@UTexas.edu` ⇒ A 级；X `@RobertMMetcalfe` 经 Wikipedia 外链 + `x.com/RobertMMetcalfe` `200` / 158,457 B title=`Bob Metcalfe (@RobertMMetcalfe) / X` 双源核验；**已发信 #352**〕· David R. Boggs〔1950–2022（Wikipedia）⇒ 只留史〕/ #889 Reflections on Trusting Trust → Ken Thompson（#1017 已存不重复，增补 #889；无 A 级明文现行邮箱 ⇒ 只建档）/ #890 On the Criteria… → David Lorge Parnas〔McMaster / Limerick Emeritus（OpenAlex）；`https://www.cas.mcmaster.ca/~parnas/` `200` 仅 12 B 纯文本 `Dave Parnas`、无明文邮箱 ⇒ 只建档〕；X 已核验 **245 → 246**（+1：`@RobertMMetcalfe`））· 已发信 **350**（本轮 **+1**：**#352 Robert M. Metcalfe**〔Ethernet #888，英文 170 词，`Bob.Metcalfe@UTexas.edu` A 级，`SENT OK 21:03:49`〕；今日 **11/12**）· 实质回信 **18 封 / 17 位作者**（发出口径 18/350 ≈**5.14%**；IMAP 只读 INBOX **110**，与 r429 一致、无增 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **26** · 无应答(>14d) 32 · 未到期 **271**（#352 +1）⇒ 18+2+1+26+32+271=**350** ✔；回复合计（实质+婉拒）**20 封 / 18 人 ≈5.71%**（20/350）
 
@@ -14566,3 +14567,68 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **只留史（已故）** |
 | 备注 | 价值点：**软件工程本质/偶然困难、增量开发与原型、需求精化** → serves **harness / designflow / zhulong / data**。 |
+
+### 1076. Whitfield Diffie（待跟踪 · 只建档 · New Directions in Cryptography 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Whitfield "Whit" Diffie（`语言=英文(判据=英语姓名族属 + 美国机构；未发信)`） |
+| 机构 | 论文时 **Stanford University**（Department of Electrical Engineering，OpenAlex/Crossref 署名）；据 Wikipedia 历任 **Sun Microsystems / ICANN / Zhejiang University** 等（现况本轮未逐字核；2015 图灵奖） |
+| 代表论文 | New Directions in Cryptography（**#894**，IEEE Trans. Inf. Theory 22(6):644–654，1976，一作） |
+| 邮箱 | 未核（未获 A 级明文现行邮箱；不猜） |
+| 主页 | 未找到（本轮探测未命中个人页；不猜） |
+| X 账号 | **`@WhitfieldDiffie`**（`https://x.com/WhitfieldDiffie` `200` / 108,401 B，title=`Whitfield Diffie (@WhitfieldDiffie) / X`，og:description=`I invented key distribution, and won the Turing Award 2015, the most prestigious award in the field of computer science.`，2026-12-16 核验） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**公钥密码 / 密钥交换 / 公钥基础设施** → serves **harness / data / designflow / zhulong / pretrain**。 |
+
+### 1077. Martin E. Hellman（待跟踪 · 只建档 · New Directions in Cryptography 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Martin Edward Hellman（`语言=英文(判据=英语姓名族属 + 美国机构 Stanford；未发信)`） |
+| 机构 | **Stanford University**，Professor Emeritus of Electrical Engineering（本人主页 `https://ee.stanford.edu/~hellman/` `200` / 9,426 B；Stanford Profiles `https://profiles.stanford.edu/martin-hellman` `200` / 43,918 B，2026-12-16）；论文时 Stanford University（OpenAlex/Crossref 署名） |
+| 代表论文 | New Directions in Cryptography（**#894**，IEEE Trans. Inf. Theory 22(6):644–654，1976，二作） |
+| 邮箱 | 未核（本人主页与 Stanford Profiles 均无明文邮箱；不猜） |
+| 主页 | <https://ee.stanford.edu/~hellman/>（`200` / 9,426 B，2026-12-16）· <https://profiles.stanford.edu/martin-hellman>（`200` / 43,918 B，2026-12-16） |
+| X 账号 | 未找到 X（候选 `x.com/MartinHellman` 实测 `200` / 92,594 B，title=`martin hellman (@MartinHellman) / X`，但 og:description=`Single father of three, trying to do the best he can and provide my kids with a spring-board...` ⇒ 与本人无关，**不登记、不猜**） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**公钥密码 / 密码学 / 技术伦理与风险分析** → serves **harness / data / designflow / zhulong / pretrain**。 |
+
+### 1078. David A. Huffman（只留史 · Huffman 编码独著）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | David Albert Huffman（`语言=英文(已故不可互动)`） |
+| 机构 | 论文时 **Massachusetts Institute of Technology**（OpenAlex/Crossref 署名）；据 Wikipedia **1925–1999**（已故） |
+| 代表论文 | A Method for the Construction of Minimum-Redundancy Codes（**#895**，Proc. IRE 40(9):1098–1101，1952，独著） |
+| 邮箱 | —（已故，不可互动） |
+| 主页 | — |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **只留史（已故 1999）** |
+| 备注 | 价值点：**Huffman 编码 / 最优前缀码 / 无损压缩** → serves **data / pretrain / harness / designflow / zhulong**。 |
+
+### 1079. Vinton G. Cerf（待跟踪 · 只建档 · TCP 互连协议一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Vinton Gray "Vint" Cerf（`语言=英文(判据=英语姓名族属 + 美国机构；未发信)`） |
+| 机构 | 现 **Google**（Wikipedia 记 Google 员工、互联网先驱 / TCP/IP 共同设计者；本轮未在 Google 官方页逐字核）；论文时 **Stanford University**（OpenAlex/Crossref 署名） |
+| 代表论文 | A Protocol for Packet Network Intercommunication（**#896**，IEEE Trans. Commun. 22(5):637–648，1974，一作） |
+| 邮箱 | 未核（本轮未获个人 A 级明文现行邮箱；不猜） |
+| 主页 | 未找到（`https://www.vintcerf.net/` 返回 `200` 仅 114 B 占位/跳转；不猜） |
+| X 账号 | **`@vgcerf`**（`https://x.com/vgcerf` `200` / 171,481 B，title=`vinton g cerf (@vgcerf) / X`，og:description=`Widely known as one of the "Fathers of the Internet," Vint Cerf is the co-designer of the TCP/IP protocols and the architecture of the Internet.`，2026-12-16 核验） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**TCP/IP / 网络互联 / 互联网架构** → serves **harness / data / zhulong / designflow / pretrain**。 |
+
+### 1080. Robert E. Kahn（待跟踪 · 只建档 · TCP 互连协议二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Robert Elliot "Bob" Kahn（`语言=英文(判据=英语姓名族属 + 美国机构；未发信)`） |
+| 机构 | 现 **Corporation for National Research Initiatives（CNRI）** Chairman, CEO and President（CNRI About 页 `https://www.cnri.reston.va.us/about_cnri.html` `200` / 9,091 B，2026-12-16 复核）；论文时 **DARPA IPTO**（OpenAlex/Crossref 署名） |
+| 代表论文 | A Protocol for Packet Network Intercommunication（**#896**，IEEE Trans. Commun. 22(5):637–648，1974，二作） |
+| 邮箱 | 未核（CNRI Contacts 页 `https://www.cnri.reston.va.us/contacts.html` `200` / 4,993 B 仅总机 `info@cnri.reston.va.us`；无个人 A 级明文，不用总机代发；不猜） |
+| 主页 | <https://www.cnri.reston.va.us/>（`200` / 8,120 B，2026-12-16） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**TCP/IP / 网络互联 / 信息基础设施** → serves **harness / data / zhulong / designflow / pretrain**。 |

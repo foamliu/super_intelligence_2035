@@ -45,9 +45,9 @@
 <div class="wrap">
 <header class="hero">
   <h1>论文观察日报 · 2026-12-16</h1>
-  <div class="sub">research 线 · 双轨（A 最新论文 50% / B 经典论文 50%）· <b>r431（00:00 时窗）</b> · A 轨新日一次收满 5/5，B 轨补 3 篇</div>
-  <div class="meta">今日进度：A 轨 <b>5 / 5</b> ｜ B 轨 +3 → <b>893</b>（No Silver Bullet · An Axiomatic Basis for Computer Programming · Go To Statement Considered Harmful）｜ 发信 +2 → <b>352</b>（#353 Paul Groth · #354 Xinhua Xiao；今日 2/12）｜ 回信 0 新（IMAP INBOX 108）｜ 作者网 <b>1075</b>（X 246）</div>
-  <div class="meta">数据源：arXiv API（<code>export.arxiv.org</code>）+ OpenAlex / Crossref（S2 本轮 429 记 infra）· 生成时间：2026-12-16 00:0x CST ｜ 共 5 篇 A 轨推荐 + 3 篇 B 轨经典</div>
+  <div class="sub">research 线 · 双轨（A 最新论文 50% / B 经典论文 50%）· <b>r431（00:00 时窗）→ r432（03:00 时窗）</b> · A 轨新日一次收满 5/5，B 轨累计补 6 篇（r431 +3、r432 +3）</div>
+  <div class="meta">今日进度：A 轨 <b>5 / 5</b> ｜ B 轨 <b>+6 → 896</b>（r431 #891–893 · r432 #894–896）｜ 发信 <b>352</b>（r432 +0；今日 2/12）｜ 回信 0 新（IMAP INBOX 109）｜ 作者网 <b>1080</b>（X 248）</div>
+  <div class="meta">数据源：arXiv API（<code>export.arxiv.org</code>）+ OpenAlex / Crossref（S2 按 DOI not found，未索引）· 生成时间：2026-12-16 03:0x CST ｜ 共 5 篇 A 轨推荐 + 6 篇 B 轨经典</div>
 </header>
 <div class="note">⚠️ <b>推荐 = 待读线索，非结论</b>。所有论文数字均为<b>作者自报</b>，本线<b>未复现</b>；A 轨每条 abs 均实测 <code>HTTP 200</code> + 真实 <code>published</code>（铁律「200 ≠ 有料」）；PDF 仅给链接、未逐篇落盘。B 轨被引数 OpenAlex / Crossref 双源（S2 本轮 429 记 infra），查询日 2026-12-16，禁跨源比较。</div>
 
@@ -190,6 +190,57 @@
 </div>
 
 
+<h3 class="sec">B 轨 · 经典论文（r432 +3 → 896）</h3>
+
+<div class="card">
+  <h2><span class="tag b">B</span> 894. New Directions in Cryptography（Diffie &amp; Hellman · 公钥密码与 Diffie–Hellman 密钥交换奠基）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>提出<b>公开密钥密码学</b>的新方向：给出 <b>Diffie–Hellman 密钥交换</b>（公开参数下双方各取秘密指数并交换模幂结果，即可在公开信道协商共享密钥），并区分公钥加密与公钥分发/数字签名两类问题（PDF 未逐字核，贡献据摘要 + 领域公认表述）。</td></tr>
+    <tr><th>作者/机构</th><td>Whitfield Diffie · Martin E. Hellman（论文时 Stanford University）</td></tr>
+    <tr><th>年份 / 出处</th><td><b>1976</b> · IEEE Transactions on Information Theory 22(6):644–654（Nov 1976）｜ DOI <a href="https://doi.org/10.1109/TIT.1976.1055638">10.1109/TIT.1976.1055638</a></td></tr>
+    <tr><th>被引数</th><td>OpenAlex <b>17767</b> / Crossref <b>10211</b>（查询日 2026-12-16；S2 按 DOI not found，未索引）— ≥500（禁跨源比较）</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>harness（主 · 沙箱/凭证与跨节点安全协商协议边界；区分密钥交换 vs 签名认证）/ data（主 · 数据来源传输与认证/来源链路；与 #879 RSA 配套）/ designflow（次 · 安全题公开参数/密钥生命周期/中间人威胁模型须写清）/ zhulong（次 · 安全轴消融与失败归因）/ pretrain（次 · 多机/多租户凭据分发）</b>：安全/溯源题先写威胁模型；给产物/日志签名引 #879 RSA 而非本文；凭证轮换与公开参数记录进可复现清单。</td></tr>
+    <tr><th>核验状态</th><td>OpenAlex <b>200</b>（17,767；IEEE Trans. Inf. Theory 22(6):644–654；1976；2 作者）+ Crossref <b>200</b>（10,211；1976-11）+ DOI；S2 按 DOI <b>not found</b>（未索引）；无 arXiv；<b>PDF 未取</b>；条目级查重 0。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2><span class="tag b">B</span> 895. A Method for the Construction of Minimum-Redundancy Codes（Huffman · Huffman 编码 / 最优前缀码奠基）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>提出按符号出现概率构造<b>最优前缀码</b>的 <b>Huffman 编码</b>：把每个符号视为一棵树，反复合并概率最小的两棵树，得到平均码长最小的二叉前缀码；是熵编码/无损压缩与「贪心 + 优先队列」的经典范例（PDF 未逐字核，贡献据题名/摘要 + 领域公认表述）。</td></tr>
+    <tr><th>作者/机构</th><td>David A. Huffman（独著；论文时 Massachusetts Institute of Technology；据 Wikipedia 1925–1999 已故）</td></tr>
+    <tr><th>年份 / 出处</th><td><b>1952</b> · Proceedings of the IRE 40(9):1098–1101（Sept 1952）｜ DOI <a href="https://doi.org/10.1109/JRPROC.1952.273898">10.1109/JRPROC.1952.273898</a></td></tr>
+    <tr><th>被引数</th><td>OpenAlex <b>8072</b> / Crossref <b>4296</b>（查询日 2026-12-16；S2 按 DOI not found，未索引）— ≥500（禁跨源比较）</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>data（主 · 语料/索引/日志无损压缩基线与存储传输预算；与 #855 香农信息论配套）/ pretrain（次 · 数据集/ckpt 压缩存储与 IO 口径）/ harness（次 · 产物与日志压缩、benchmark 复现资产）/ designflow（次 · 判分资产压缩与编码类题）/ zhulong（次 · 成本口径中的压缩收益）</b>：体积优化报告给 Shannon 熵与 Huffman 码长作下界/基线；区分 Huffman 静态前缀码与 LZ 字典压缩（#870 LZ77）；压缩类题判分固定码表/解码正确性断言，压缩收益与计算开销分开记。</td></tr>
+    <tr><th>核验状态</th><td>OpenAlex <b>200</b>（8,072；Proc. IRE 40(9):1098–1101；1952；1 作者）+ Crossref <b>200</b>（4,296；1952-09）+ DOI；S2 按 DOI <b>not found</b>（未索引）；无 arXiv；<b>PDF 未取</b>；条目级查重 0（⚠️ `Huffman` 在 #474 Deep Compression 等处出现但非同一文）。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2><span class="tag b">B</span> 896. A Protocol for Packet Network Intercommunication（Cerf &amp; Kahn · TCP / 网络互联协议奠基）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>提出跨异构分组网络的<b>互连协议架构</b>：用网关连接不同网络，在源与目的主机间以统一协议完成<b>分段、寻址、流控与按序重组</b>，不要求各子网内部可靠；奠定「网络互联 + 端到端协议」思想，是 TCP/IP 体系结构的奠基文献（PDF 未逐字核，贡献据题名/摘要 + 领域公认表述）。</td></tr>
+    <tr><th>作者/机构</th><td>Vinton G. Cerf · Robert E. Kahn（论文时 Stanford University / DARPA IPTO）</td></tr>
+    <tr><th>年份 / 出处</th><td><b>1974</b> · IEEE Transactions on Communications 22(5):637–648（May 1974）｜ DOI <a href="https://doi.org/10.1109/TCOM.1974.1092259">10.1109/TCOM.1974.1092259</a></td></tr>
+    <tr><th>被引数</th><td>OpenAlex <b>1271</b> / Crossref <b>553</b>（查询日 2026-12-16；S2 按 DOI not found，未索引）— ≥500（禁跨源比较）</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>harness（主 · 分布式工具调用/沙箱的端到端协议、重传/流控与超时语义；与 #827 端到端论证配套）/ data（主 · 跨节点数据分片、重组与搬运口径）/ zhulong（次 · 分布式评测通信成本与失败分类 infra vs 能力）/ designflow（次 · 多节点判分环境的网络假设要写清）/ pretrain（次 · 多机训练通信的端到端语义）</b>：把「网络内不可靠、端到端按序交付」写进 harness 故障模型，区分 infra 失败与模型能力；分布式评测重跑/超时/重传参数固定并记录；与 #827、#888 组成「链路 → 网络互联 → 端到端语义」轴。</td></tr>
+    <tr><th>核验状态</th><td>OpenAlex <b>200</b>（1,271；IEEE Trans. Commun. 22(5):637–648；1974；2 作者）+ Crossref <b>200</b>（553；1974-05）+ DOI；S2 按 DOI <b>not found</b>（未索引）；无 arXiv；<b>PDF 未取</b>；条目级查重 0。</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">对各线的可执行建议（r432 · B 轨 #894–#896 补充）</h3>
+<div class="card">
+<table class="lines">
+<tr><th>线</th><th>可执行建议（r432）</th></tr>
+<tr><td><b>pretrain</b></td><td>① B 轨 #895 Huffman 编码可作数据集/ckpt 压缩存储与 IO 预算的绝对基线（与 #855 香农熵配套，区分静态前缀码与 LZ77 #870）；② #896 提醒多机训练通信把「子网不可靠、端到端按序交付」写入故障模型，失败分类区分 infra 与能力；③ #894 多租户/多机凭据分发区分密钥交换与签名认证，不在训练脚本硬编码共享密钥。</td></tr>
+<tr><td><b>vision</b></td><td>无（r432 三篇经典不直接涉视觉编码器、图文对或视觉 RL 配方；显式列无，不凑数）。</td></tr>
+<tr><td><b>harness</b></td><td>① #894：沙箱凭证/多节点安全协商写清威胁模型（是否预共享、有无中间人）；给产物/日志做签名用 #879 RSA，密钥交换才是 #894；② #896：分布式工具调用/沙箱把端到端按序交付、重传/流控/超时语义显式化，评测重跑参数固定；③ #895：产物/日志压缩基线与解码正确性断言。</td></tr>
+<tr><td><b>data</b></td><td>① #895：报告数据集/索引/日志体积优化时给 Shannon 熵 + Huffman 码长下界/基线；② #894/#896：数据来源传输/跨节点搬运的认证与分片-重组口径入账（与 #827 配套）；③ 压缩收益与计算开销分开记，不混谈。</td></tr>
+<tr><td><b>zhulong</b></td><td>① #895：压缩收益纳入成本口径（区分压缩 vs 计算开销）；② #896：分布式评测的网络/超时/重传失败分类为 infra 而非能力；③ #894：安全轴消融写清威胁模型与密钥生命周期，避免把「有加密」当「有安全」。</td></tr>
+<tr><td><b>designflow</b></td><td>① 安全/来源类题判分写清公开参数、密钥生命周期与中间人威胁模型（#894）；② 多节点判分环境网络假设写清（#896，与 #827 End-to-End 配套）；③ 判分资产/生成编码的压缩用 Huffman 码长作基线（#895，解码正确性断言只增不减）。</td></tr>
+</table>
+</div>
+
 <h3 class="sec">附录 · 检索式与命中数（可核验）</h3>
 <div class="card small">
 <p>窗口：最近 72h（本轮条目 <code>published</code> 均为 2026-12-14 UTC；abs 页 <code>citation_date=2026/12/14</code>，实测 5/5 <code>HTTP 200</code> + <code>text/html</code>）；arXiv API 实测 <code>HTTP 200</code> + <code>application/atom+xml; charset=utf-8</code>。查询：① <code>cat:cs.CL OR cat:cs.CV OR cat:cs.SE OR cat:cs.AI OR cat:cs.LG</code>（100 条，fresh 100）；② <code>cat:cs.CL AND all:"large language model"</code>（40 条，fresh 33）；③ <code>cat:cs.AI AND (all:"agent" OR all:"harness")</code>（40 条，fresh 40）⇒ fresh 去重后未见 151 条，精选 5 篇入日报。限速 ≥3s。</p>
@@ -198,7 +249,7 @@
 
 <footer>
 <p>research 线 · 观察哨（personal-watch）｜ 本页自包含、零外链资源（arXiv / DOI 链接除外）｜ 推荐 = 待读线索，非结论；数字均为作者自报、本线未复现。</p>
-<p>口径：A 轨「借鉴」看与 BaiZe/ZhuLong 在研工作相关性，「科普」看大众可否一句话接住；B 轨经典被引数 OpenAlex + Crossref 双源（S2 本轮 429 记 infra）、标注查询日 2026-12-16，禁止跨源比较。news_ready 2 条 / voice_ready 0 条。B 轨累计 <b>893</b> 篇（r431 +3 No Silver Bullet · An Axiomatic Basis for Computer Programming · Go To Statement Considered Harmful）。发信累计 <b>352</b>（r431 <b>#353 Paul Groth</b> / #2612.22815，荷兰语称谓+英文 150 词，<code>p.t.groth@uva.nl</code> A 级 UvA 官方页明文，<code>SENT OK 00:07:59</code>；<b>#354 Xinhua Xiao</b> / #2612.22175，中文 210 汉字，<code>castwell9527@outlook.com</code> PDF 首页明文，<code>SENT OK 00:08:02</code>；今日 2/12）。回信 0 新（IMAP 只读 INBOX 108）⇒ 累计实质回信 <b>18 封/17 人 ≈5.11%</b> + 婉拒 2 = <b>20 封/18 人 ≈5.68%</b>（20/352），退信 26、未到期 273。作者网 1074 → <b>1075</b>（r431 +1：Frederick P. Brooks Jr.〔只留史〕；Hoare #1007 增补 #892、Dijkstra #854 增补 #893；X 246）。</p>
+<p>口径：A 轨「借鉴」看与 BaiZe/ZhuLong 在研工作相关性，「科普」看大众可否一句话接住；B 轨经典被引数 OpenAlex + Crossref 双源（S2 本轮按 DOI not found，未索引；非 429）、标注查询日 2026-12-16，禁止跨源比较。news_ready 2 条 / voice_ready 0 条。B 轨累计 <b>896</b> 篇（r431 +3 #891–#893〔No Silver Bullet · An Axiomatic Basis for Computer Programming · Go To Statement Considered Harmful〕；r432 +3 #894–#896〔New Directions in Cryptography · Huffman 编码 · A Protocol for Packet Network Intercommunication〕）。发信累计 <b>352</b>（r432 +0，今日 2/12；r431 <b>#353 Paul Groth</b> / #2612.22815，荷兰语称谓+英文 150 词，<code>p.t.groth@uva.nl</code> A 级 UvA 官方页明文，<code>SENT OK 00:07:59</code>；<b>#354 Xinhua Xiao</b> / #2612.22175，中文 210 汉字，<code>castwell9527@outlook.com</code> PDF 首页明文，<code>SENT OK 00:08:02</code>）。回信 0 新（r432 IMAP 只读 INBOX 109；msg109=Lambda Cloud Newsletter 营销）⇒ 累计实质回信 <b>18 封/17 人 ≈5.11%</b> + 婉拒 2 = <b>20 封/18 人 ≈5.68%</b>（20/352），退信 26、未到期 273。作者网 1075 → <b>1080</b>（r432 +5：Whitfield Diffie · Martin E. Hellman · David A. Huffman〔只留史〕· Vinton G. Cerf · Robert E. Kahn；X 246 → 248，+`@WhitfieldDiffie` `@vgcerf`）。</p>
 </footer>
 </div>
 </body>
