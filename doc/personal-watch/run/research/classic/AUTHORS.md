@@ -6,6 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-15 18:0x · r429 · 18:00 时窗）**：作者 **1071** 人（编号最大 **1071**，本轮 **+12**：#885 Borg → Abhishek Verma · Luis D. Pedrosa · Madhukar R. Korupolu · David Oppenheimer · Eric Tune · John Wilkes〔论文时 Google Inc.；John Wilkes Google Research 人物页 `200` / 247,463 B，无明文邮箱；其余未获个人页/明文邮箱 ⇒ 只建档〕/ #886 Distributed snapshots → K. Mani Chandy〔Caltech Emeritus；个人页 `200` / 189,588 B 无明文邮箱 ⇒ 只建档；Leslie Lamport #887 已存不重复〔增补 #886，明示不回答论文提问 ⇒ 不发信〕〕/ #887 YCSB → Brian F. Cooper · Adam Silberstein · Erwin Tam · Raghu Ramakrishnan〔UW-Madison 主页 `200` / 11,883 B 明文 `first-name AT microsoft DOT com` ⇒ `raghu@microsoft.com` A 级；MSR 人物页 `200` / 177,448 B；X `@raghurwi` 经 MSR 外链 + `x.com/raghurwi` `200` / 159,435 B title 双源核验；**已发信 #351**〕· Russell Sears〔论文时 Yahoo!（据 OA/CR 署名）；其余 4 位无 A 级明文现行邮箱 ⇒ 只建档〕；X 已核验 **245**（+1：`@raghurwi`））· 已发信 **349**（本轮 **+1**：**#351 Raghu Ramakrishnan**〔YCSB #887，英文 196 词，`raghu@microsoft.com` A 级，`SENT OK 18:07:15`〕；今日 **10/12**）· 实质回信 **18 封 / 17 位作者**（发出口径 18/349 ≈**5.16%**；IMAP 只读 INBOX **110**，无新信 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **26** · 无应答(>14d) 32 · 未到期 **270**（#351 +1）⇒ 18+2+1+26+32+270=**349** ✔；回复合计（实质+婉拒）**20 封 / 18 人 ≈5.73%**（20/349）
+
 > **当前计数（2026-12-15 15:0x · r428 · 15:00 时窗）**：作者 **1059** 人（编号最大 **1059**，本轮 **+8**：#882 A Neural Probabilistic Language Model → Réjean Ducharme · Pascal Vincent · Christian Jauvin〔论文时 Université de Montréal；PDF 内有旧邮箱但本人主页反爬/无 A 级明文现行页 ⇒ 只建档〕；Yoshua Bengio #110 已存不重复（增补 #882）/ #883 Dryad → Michael Isard · Mihai Budiu · Yuan Yu · Andrew Birrell · Dennis Fetterly〔论文时 Microsoft Research；MSR 人页/PDF 直连 `403`/超时，无 A 级明文现行邮箱 ⇒ 只建档〕；Mike Burrows #970 已存不重复（增补 Chubby #884）· X 已核验 **244**（+0）· 已发信 **348**（本轮 **+0**：本轮新经典作者均无 A 级明文现行邮箱，守「发得对」不猜地址；今日仍 9/12）· 实质回信 **18 封 / 17 位作者**（发出口径 18/348 ≈**5.17%**；IMAP 只读 INBOX **110**，新增 [108] 退信 #320、[109] Medium 营销、[110] **John Ousterhout 实质回信 #343**）· 婉拒 **2** · 自动 1 · 退信 **26**（🆕 #320 Pedram 5 天后永久失败）· 无应答(>14d) 32 · 未到期 **269** ⇒ 18+2+1+26+32+269=**348** ✔；回复合计（实质+婉拒）**20 封 / 18 人 ≈5.75%**（20/348）
 
 > **当前计数（2026-12-15 12:0x · r427 · 12:00 时窗）**：作者 **1051** 人（编号最大 **1051**，本轮 **+9**：#879 RSA → Ronald L. Rivest〔MIT；本人 contact 页明文 `rivest AT mit.edu` ⇒ `rivest@mit.edu` A 级，同论文已发 Adleman ⇒ 只建档〕· Adi Shamir〔Weizmann；旧主页 SSL `000` / 新路径 `404`，无 A 级明文邮箱 ⇒ 只建档〕· Leonard M. Adleman〔USC；`adleman.usc.edu/contact/` `200` / 70,524 B 页内 Email 明文 `adleman@usc.edu` A 级，**已发信 #349**〕/ #880 System R 访问路径 → Patricia Griffiths Selinger · Morton M. Astrahan · Donald D. Chamberlin · Raymond A. Lorie · Tom Price（论文时 IBM San Jose Research Laboratory；均无 A 级明文现行邮箱 ⇒ 只建档）/ #881 The Protection of Information → Michael D. Schroeder（论文时 MIT；Microsoft Research 人页 `403`、Stanford 旧页 `404`，同论文已发 Saltzer ⇒ 只建档）；Jerome H. Saltzer #915 已存〔增补 #881，**已发信 #350**〕；X 已核验 **244**（+0））· 已发信 **348**（本轮 **+2**：**#349 Leonard M. Adleman**〔RSA #879，英文 166 词，`adleman@usc.edu` A 级明文，`SENT OK 12:03:32`〕/ **#350 Jerome H. Saltzer**〔Protection #881，英文 174 词，`Saltzer@mit.edu` A 级明文，`SENT OK 12:03:32`〕；今日 **9/12**）· 实质回信 **17 封 / 16 位作者**（发出口径 17/348 ≈**4.89%**；IMAP 只读 INBOX **107**，`SINCE 13-Dec-2026`=**7** 均非回复〔FB 营销 2 / Medium 1 / MIIT 2 / 腾讯云 2〕、`SINCE 14-Dec-2026`=**5**、`SINCE 15-Dec-2026`=**0** ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **25** · 无应答(>14d) 32 · 未到期 **271**（#349–#350 +2）⇒ 17+2+1+25+32+271=**348** ✔；回复合计（实质+婉拒）**19 封 / 17 人 ≈5.46%**（19/348）
@@ -12112,7 +12114,7 @@
 |:--|:--|
 | 姓名 | Leslie Lamport（`语言=英文(判据=英语姓名族属+美国机构)`） |
 | 机构 | **DEC Systems Research Center**（论文时）→ **Microsoft Research**（已退休） |
-| 代表论文 | The Part-Time Parliament（ACM TOCS 1998，**#816**，Paxos 原始论文）；Time, Clocks, and the Ordering of Events in a Distributed System（CACM 1978） |
+| 代表论文 | The Part-Time Parliament（ACM TOCS 1998，**#816**，Paxos 原始论文）；Time, Clocks, and the Ordering of Events in a Distributed System（CACM 1978）；Distributed snapshots: determining global states of distributed systems（ACM TOCS 3(1):63–75，1985，**#886**，二作） |
 | 邮箱 | **不收录 / 不发信**（个人主页明确声明：不回答关于其论文的提问、不提供建议、不读「描述你的工作」的邮件） |
 | 主页 | <https://lamport.azurewebsites.net/>（`HTTP 200`，2026-12-12） |
 | X 账号 | 未找到 X（不猜） |
@@ -14353,3 +14355,159 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**大规模系统 / 数据并行** → serves **data / harness / zhulong / designflow**。 |
+
+### 1060. Abhishek Verma（待跟踪 · 只建档 · Borg 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Abhishek Verma（`语言=英文(判据=印度裔姓名族属 + 美国 Google 机构；未发信)`） |
+| 机构 | **Google Inc.**（论文时；OpenAlex/Crossref 署名；现况本轮未逐字核） |
+| 代表论文 | Large-scale cluster management at Google with Borg（**#885**，EuroSys '15 pp. 1–17，2015，一作） |
+| 邮箱 | 未核（未获 A 级明文现行邮箱；不猜地址） |
+| 主页 | 未找到有效个人页（Google Research 人员页探测未命中个人页；不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**大规模集群管理 / 调度与资源隔离** → serves **harness / zhulong / data / designflow**。 |
+
+### 1061. Luis D. Pedrosa（待跟踪 · 只建档 · Borg 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Luis D. Pedrosa（`语言=英文(判据=姓名族属未明 + 美国 Google 机构；未发信)`） |
+| 机构 | **Google Inc.**（论文时；现况本轮未逐字核） |
+| 代表论文 | Large-scale cluster management at Google with Borg（**#885**，EuroSys '15 pp. 1–17，2015，二作） |
+| 邮箱 | 未核（未获 A 级明文现行邮箱；不猜） |
+| 主页 | 未找到（Google Research 个人页 `404`；不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**集群调度与资源管理** → serves **harness / zhulong / data**。 |
+
+### 1062. Madhukar R. Korupolu（待跟踪 · 只建档 · Borg 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Madhukar R. Korupolu（`语言=英文(判据=印度裔姓名族属 + 美国 Google 机构；未发信)`） |
+| 机构 | **Google Inc.**（论文时；现况本轮未逐字核） |
+| 代表论文 | Large-scale cluster management at Google with Borg（**#885**，EuroSys '15 pp. 1–17，2015，三作） |
+| 邮箱 | 未核（未获 A 级明文现行邮箱；不猜） |
+| 主页 | 未找到（Google Research 人员页探测未命中；不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**集群调度 / 装箱与性能隔离** → serves **harness / zhulong / data**。 |
+
+### 1063. David Oppenheimer（待跟踪 · 只建档 · Borg 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | David Oppenheimer（`语言=英文(判据=英语姓名族属 + 美国 Google 机构；未发信)`） |
+| 机构 | **Google Inc.**（论文时；现况本轮未逐字核） |
+| 代表论文 | Large-scale cluster management at Google with Borg（**#885**，EuroSys '15 pp. 1–17，2015，四作） |
+| 邮箱 | 未核（未获 A 级明文现行邮箱；不猜） |
+| 主页 | 未找到（Google Research 个人页 `404`；不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**集群管理 / 高可用与故障恢复** → serves **harness / zhulong / data**。 |
+
+### 1064. Eric Tune（待跟踪 · 只建档 · Borg 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Eric Tune（`语言=英文(判据=英语姓名族属 + 美国 Google 机构；未发信)`） |
+| 机构 | **Google Inc.**（论文时；现况本轮未逐字核） |
+| 代表论文 | Large-scale cluster management at Google with Borg（**#885**，EuroSys '15 pp. 1–17，2015，五作） |
+| 邮箱 | 未核（未获 A 级明文现行邮箱；不猜） |
+| 主页 | 未找到（Google Research 个人页 `404`；不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**集群调度 / 工作负载管理** → serves **harness / zhulong / data**。 |
+
+### 1065. John Wilkes（待跟踪 · 只建档 · Borg 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | John Wilkes（`语言=英文(判据=英语姓名族属 + 美国 Google 机构；未发信)`） |
+| 机构 | **Google Inc.**（论文时；Google Research 人物页 `https://research.google/people/johnwilkes/` `HTTP 200` / 247,463 B，2026-12-15） |
+| 代表论文 | Large-scale cluster management at Google with Borg（**#885**，EuroSys '15 pp. 1–17，2015，六作） |
+| 邮箱 | 未核（Google Research 人物页无明文邮箱；不猜地址） |
+| 主页 | <https://research.google/people/johnwilkes/>（`HTTP 200` / 247,463 B，2026-12-15；页面仅机构外链 `x.com/GoogleResearch`） |
+| X 账号 | 未找到 X（页面仅机构账号 `@GoogleResearch`，非本人；不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**集群管理 / 存储系统 / 资源调度** → serves **harness / zhulong / data / designflow**。 |
+
+### 1066. K. Mani Chandy（待跟踪 · 只建档 · Distributed snapshots 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | K. Mani Chandy（`语言=英文(判据=印度裔姓名族属 + 美国 Caltech 机构；未发信)`） |
+| 机构 | **California Institute of Technology（Caltech）**，Simon Ramo Professor of Computer Science, Emeritus（个人页 2026-12-15；论文时 The University of Texas at Austin〔OpenAlex 署名〕） |
+| 代表论文 | Distributed snapshots: determining global states of distributed systems（**#886**，ACM TOCS 3(1):63–75，1985，一作） |
+| 邮箱 | 未核（Caltech 个人页 `https://www.cms.caltech.edu/people/mani` `200` / 189,588 B 页内无明文邮箱；不猜地址） |
+| 主页 | <https://www.cms.caltech.edu/people/mani>（`HTTP 200` / 189,588 B，2026-12-15） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**分布式快照 / 稳定性质检测 / 全局状态与 checkpointing** → serves **harness / zhulong / data / designflow**。 |
+
+### 1067. Brian F. Cooper（待跟踪 · 只建档 · YCSB 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Brian F. Cooper（`语言=英文(判据=英语姓名族属 + 美国 Yahoo/Google 机构；未发信)`） |
+| 机构 | **Yahoo!**（论文时；据 OpenAlex/Crossref 署名 Yahoo (United States)；现况本轮未逐字核） |
+| 代表论文 | Benchmarking cloud serving systems with YCSB（**#887**，SoCC '10 pp. 143–154，2010，一作） |
+| 邮箱 | 未核（未获 A 级明文现行邮箱；不猜） |
+| 主页 | 未找到（本轮探测未命中个人页；不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**云服务基准 / 系统性能比较方法学** → serves **harness / zhulong / data / designflow**。 |
+
+### 1068. Adam Silberstein（待跟踪 · 只建档 · YCSB 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Adam Silberstein（`语言=英文(判据=英语姓名族属 + 美国 Yahoo 机构；未发信)`） |
+| 机构 | **Yahoo!**（论文时；据 OpenAlex/Crossref 署名 Yahoo (United States)；现况本轮未逐字核） |
+| 代表论文 | Benchmarking cloud serving systems with YCSB（**#887**，SoCC '10 pp. 143–154，2010，二作） |
+| 邮箱 | 未核（未获 A 级明文现行邮箱；不猜） |
+| 主页 | 未找到（本轮探测未命中个人页；不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**云数据服务与 benchmark** → serves **data / harness / zhulong**。 |
+
+### 1069. Erwin Tam（待跟踪 · 只建档 · YCSB 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Erwin Tam（`语言=英文(判据=英语姓名族属 + 美国 Yahoo 机构；未发信)`） |
+| 机构 | **Yahoo!**（论文时；据 OpenAlex/Crossref 署名 Yahoo (United States)；现况本轮未逐字核） |
+| 代表论文 | Benchmarking cloud serving systems with YCSB（**#887**，SoCC '10 pp. 143–154，2010，三作） |
+| 邮箱 | 未核（未获 A 级明文现行邮箱；不猜） |
+| 主页 | 未找到（本轮探测未命中个人页；不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**云服务系统评测** → serves **data / harness / zhulong**。 |
+
+### 1070. Raghu Ramakrishnan（已发信 #351 · YCSB 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Raghu Ramakrishnan（`语言=英文(判据=印度裔姓名族属 + 美国机构 Microsoft/UW-Madison；已发信 #351)`） |
+| 机构 | 论文时 **Yahoo!**（据 OpenAlex/Crossref 署名 Yahoo (United States)）→ 现 **Microsoft**，CTO for Data（MSR 人物页 2026-12-15：`Raghu Ramakrishnan, CTO for Data, Microsoft`）；UW-Madison 旧主页仍载明联系方式 |
+| 代表论文 | Benchmarking cloud serving systems with YCSB（**#887**，SoCC '10 pp. 143–154，2010，四作） |
+| 邮箱 | **`raghu@microsoft.com`**（A 级：本人 UW-Madison 主页 `https://pages.cs.wisc.edu/~raghu/` `HTTP 200` / 11,883 B 页内明文 `The best way to reach me is to send email to first-name AT microsoft DOT com`；MSR 人物页 `https://www.microsoft.com/en-us/research/people/raghu/` `200` / 177,448 B 确认现职；已发信 #351） |
+| 主页 | <https://pages.cs.wisc.edu/~raghu/>（`HTTP 200` / 11,883 B，2026-12-15）· <https://www.microsoft.com/en-us/research/people/raghu/>（`HTTP 200` / 177,448 B，2026-12-15） |
+| X 账号 | **`@raghurwi`**（MSR 人物页外链 `https://x.com/raghurwi`；`https://x.com/raghurwi` `200` / 159,435 B，title=`Raghu Ramakrishnan (@raghurwi) / X`，双源核验，2026-12-15） |
+| 状态 | **已发信（2026-12-15 r429 · #351 · YCSB #887，英文 196 词，`SENT OK 18:07:15`；待回）** |
+| 备注 | 价值点：**数据库与云数据服务 / benchmark 方法学 / 大规模数据管理** → serves **data / harness / zhulong / designflow**；草稿 `mail/drafts/socc2010-ycsb-ramakrishnan.md`，正文 `mail/bodies/2026-12-15-r429-ramakrishnan.txt`。 |
+
+### 1071. Russell Sears（待跟踪 · 只建档 · YCSB 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Russell Sears（`语言=英文(判据=英语姓名族属 + 美国 Yahoo 机构；未发信)`） |
+| 机构 | **Yahoo!**（论文时；据 OpenAlex/Crossref 署名 Yahoo (United States)；现况本轮未逐字核） |
+| 代表论文 | Benchmarking cloud serving systems with YCSB（**#887**，SoCC '10 pp. 143–154，2010，五作） |
+| 邮箱 | 未核（未获 A 级明文现行邮箱；不猜） |
+| 主页 | 未找到（本轮探测未命中个人页；不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**存储系统 / 云数据服务评测** → serves **data / harness / zhulong**。 |

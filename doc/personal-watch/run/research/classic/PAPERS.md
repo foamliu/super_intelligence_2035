@@ -9,6 +9,8 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
+**本轮快照（r429）**：累计 **887** 条（**r429 · 2026-12-15 18:0x +3 → 887**（承接 r428 的 #882–#884 = 884；B 轨补「大规模集群管理 / 分布式全局状态快照 / 云服务系统基准」三处真空白，均非 arXiv、OpenAlex + Crossref + Semantic Scholar 三源被引 + DOI，条目级查重 0 命中）：Large-scale cluster management at Google with Borg〔Verma-Pedrosa-Korupolu-Oppenheimer-Tune-Wilkes〕`10.1145/2741948.2741964`（OA **2203** / CR **1137** / S2 **1873**，EuroSys '15 pp. 1–17，2015-04-17；admission control + task packing + over-commitment + 带进程级性能隔离的 machine sharing；高可用运行时缩短恢复、调度策略降低相关故障；声明式 job spec / name service / 实时监控与模拟工具；十年运维经验；≥500，harness/zhulong/data/designflow） / Distributed snapshots: determining global states of distributed systems〔Chandy & Lamport〕`10.1145/214451.214456`（OA **2958** / CR **1789** / S2 **2640**，ACM TOCS 3(1):63–75，1985-02；运行中确定分布式全局状态；stable property detection（终止/死锁/token ring 令牌消失）；global state detection 用于 checkpointing；≥500，harness/zhulong/data/designflow） / Benchmarking cloud serving systems with YCSB〔Cooper-Silberstein-Tam-Ramakrishnan-Sears〕`10.1145/1807128.1807152`（OA **4668** / CR **3063** / S2 **4462**，SoCC '10 pp. 143–154，2010-06-10；YCSB 框架、core set of benchmarks、四系统 Cassandra/HBase/PNUTS/sharded MySQL 同口径对比；≥500，harness/zhulong/data/designflow）；本轮归属：harness +3 · zhulong +3 · data +3 · designflow +3 · pretrain/posttrain/vision +0）
+
 **本轮快照（r424）**：累计 **872** 条（**r424 · 2026-12-15 03:0x +3 → 872**（承接 r423 的 #867–#869 = 869；B 轨补「无损压缩 / 启发式最短路径搜索 / 分时操作系统」三处真空白，均非 arXiv、Crossref + Semantic Scholar 双源被引 + DOI（OpenAlex 当日配额耗尽 `daily_budget` 未查，已标注）、条目级查重 0 命中）：A Universal Algorithm for Sequential Data Compression〔Ziv & Lempel，LZ77〕`10.1109/TIT.1977.1055714`（CR **3809** / S2 **6169**，IEEE TIT 23(3):337–343，1977；滑窗回指 (offset,length) + 字面量、universal 压缩，LZ 家族与 gzip/ZIP/DEFLATE 源头，≥500，data/harness/zhulong/designflow）/ A Formal Basis for the Heuristic Determination of Minimum Cost Paths〔Hart-Nilsson-Raphael，A*〕`10.1109/TSSC.1968.300136`（CR **10380** / S2 **14506**，IEEE Trans. Systems Science and Cybernetics 4(2):100–107，1968；`f(n)=g(n)+h(n)` 最佳优先搜索，h 可采纳则最优，Dijkstra 为其特例，≥500，designflow/harness/zhulong/vision）/ The UNIX Time-Sharing System〔Ritchie & Thompson〕`10.1145/361011.361061`（CR **750** / S2 **1574**，CACM 17(7):365–375，1974；树状文件系统、设备即文件、fork/exec、shell、管道、分时多用户，≥500，harness/designflow/data/zhulong）；本轮归属：designflow +2 · harness +3 · zhulong +3 · data +2 · vision +1 · pretrain/posttrain +0）
 
 **本轮快照（r422）**：累计 **866** 条（**r422 · 2026-12-14 21:0x +3 → 866**（承接 r421 的 #861–#863 = 863；B 轨补「存储纠错码 / 分布式查找」真空白，均非 arXiv、Crossref + Semantic Scholar 双源被引 + DOI（OpenAlex 当日配额耗尽 `daily_budget` 未查，已标注）、条目级查重 0 命中）：Polynomial Codes Over Certain Finite Fields〔Reed & Solomon，RS 码〕`10.1137/0108018`（CR **2942** / S2 **1632**，J. SIAM 8(2):300–304，1960；有限域多项式求值构造 RS 码，MDS、纠错/擦除，CD/DVD/QR/RAID/Flash ECC 基石，≥500，data/designflow/harness/zhulong）/ Low-Density Parity-Check Codes〔Gallager，LDPC〕`10.1109/TIT.1962.1057683`（CR **5614** / S2 **696**，IEEE TIT 8(1):21–28，1962；稀疏校验矩阵 + 迭代概率解码，逼近 Shannon 限，5G/Wi-Fi/NAND Flash ECC 主流，≥500，data/designflow/harness/zhulong）/ Chord〔Stoica-Morris-Karger-Kaashoek-Balakrishnan〕`10.1145/383059.383071`（CR **3676** / S2 **12036**，SIGCOMM 2001 pp.149–160；一致性哈希环 + finger table `n+2^{i-1}` + successor list 长度 r + stabilize，O(log N) 查找/消息与 O(log N) 状态，≥500，data/harness/zhulong）；本轮归属：data +3 · harness +3 · zhulong +3 · designflow +2 · pretrain/posttrain/vision +0）
@@ -14444,3 +14446,48 @@
 | 与我们工作的关系 | **harness（主 · 多 worker/多 agent 评测环境的粗粒度锁与协调服务、session/lease 语义、协调失败与模型能力失败分开统计）/ zhulong（主 · 多工实验的任务协调、排他与租约/超时口径）/ designflow（次 · 并行造题/判分资源协调与可用性优先的取舍）/ data（次 · 分布式数据管线的协调与低吞吐元数据存储）**。<b>动作</b>：① 评测/实验的锁与租约参数（session 超时、故障转移）写进运行配置与报告；② 协调服务不可用/超时记 infra，不计入模型能力；③ 区分「吞吐优先」与「可用性/可靠性优先」的设计取舍，别把 Chubby 当高性能锁基线。 |
 | 首次收录 | **2026-12-15**（r428 · 15:0x） |
 | 核验状态 | USENIX OSDI '06 官方页 **`200`**（标题/作者 Mike Burrows/机构 Google Inc./会议元数据）+ USENIX 开放 PDF **`200`** / 176,288 B / 16 页 / `pdftotext` 可解析（摘要、pp. 335–350 页码与尾页 350 逐字核）；Semantic Scholar `search/match` **`200`**（1,105；年份 2006，OSDI；⚠️ externalIds DBLP `conf/icdcs/Fleisch84` 疑似错配，已标）；无 DOI、无 arXiv；OpenAlex **`429`**（infra）；条目级查重 0（`Chubby` / 标题级 0）。 |
+
+## 885. Large-scale Cluster Management at Google with Borg（Verma et al. · 大规模集群管理与调度）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Large-scale cluster management at Google with Borg |
+| 作者（前 3） | Abhishek Verma · Luis D. Pedrosa · Madhukar R. Korupolu（共 **6** 位：+ David Oppenheimer, Eric Tune, John Wilkes；论文时 Google Inc.） |
+| 年份 | **2015** |
+| 会议 / 期刊 | **Proceedings of the Tenth European Conference on Computer Systems（EuroSys '15）** pp. 1–17（2015-04-17；DOI `10.1145/2741948.2741964`） |
+| 被引数 | **2203**（OpenAlex `200`，查询日 **2026-12-15**；Crossref **1137**；Semantic Scholar **1873**）— ≥500（⚠️ 三源口径不同，禁跨源比较） |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1145/2741948.2741964> |
+| 一句话贡献 | 描述 Google 的集群管理器 **Borg**：在多个集群（每集群可达数万台机器）上运行数十万 job；通过 admission control、任务装箱、超卖（over-commitment）与带进程级性能隔离的机器共享提高利用率；用缩短故障恢复时间的运行时特性与降低相关故障概率的调度策略支持高可用应用；提供声明式 job 规格语言、名字服务集成、实时监控与分析/模拟工具；总结系统架构、关键设计决策、部分策略的定量分析及十年运维经验。 |
+| 与我们工作的关系 | **harness（主 · 多机评测/训练任务调度的 admission control、task packing、over-commitment 与性能隔离；故障恢复时间与相关故障；声明式 job spec 便于复现）/ zhulong（主 · 多工实验调度与资源利用率/失败恢复成本口径）/ data（主 · 大规模数据/评测流水线的资源分配与隔离；把调度/集群失败记为 infra）/ designflow（次 · 并行造题/判分的任务调度与资源隔离）**。<b>动作</b>：① 报告调度策略、隔离/超卖配置与利用率，区分集群/调度故障（infra）与模型能力失败；② 用声明式 job 规格 + 监控/日志记录任务参数，便于复现；③ 在实验报告中显式讨论相关故障与恢复时间，不只报单任务耗时。 |
+| 首次收录 | **2026-12-15**（r429 · 18:0x） |
+| 核验状态 | OpenAlex **`200`**（2,203；W2141992894；6 作者；EuroSys；摘要据 OpenAlex）+ Crossref **`200`**（1,137；pp. 1–17，2015-04-17，6 作者）+ Semantic Scholar DOI lookup **`200`**（1,873；DBLP `conf/eurosys/VermaPKOTW15`）；无 arXiv；**PDF 未取**（ACM 付费墙/未下载）；条目级查重 0（`Large-scale cluster management` / Borg 论文层级 0）。 |
+
+## 886. Distributed Snapshots: Determining Global States of Distributed Systems（Chandy & Lamport · 分布式全局状态快照与稳定性质检测）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Distributed snapshots: determining global states of distributed systems |
+| 作者（前 3） | K. Mani Chandy · Leslie Lamport（共 **2** 位；论文时 K. Mani Chandy 在 The University of Texas at Austin，Leslie Lamport 在 SRI International） |
+| 年份 | **1985** |
+| 会议 / 期刊 | **ACM Transactions on Computer Systems（TOCS）** 3(1):63–75（Feb 1985；DOI `10.1145/214451.214456`） |
+| 被引数 | **2958**（OpenAlex `200`，查询日 **2026-12-15**；Crossref **1789**；Semantic Scholar **2640**）— ≥500（⚠️ 三源口径不同，禁跨源比较） |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1145/214451.214456> |
+| 一句话贡献 | 提出一种算法，使分布式系统中的一个进程能在计算过程中确定系统的**全局状态**；许多分布式问题可化为全局状态检测问题，例如**稳定性质（stable property）检测**——性质一旦为真便保持为真（如「计算已终止」「系统死锁」「令牌环中所有令牌消失」）；全局状态检测也可用于 **checkpointing**。 |
+| 与我们工作的关系 | **harness（主 · 长任务评测的全局一致快照/检查点、终止与死锁等稳定性质检测、恢复与重放口径）/ zhulong（主 · 多 worker 实验的全局状态判定与一致性快照口径）/ data（次 · 分布式数据/日志管线快照一致性）/ designflow（次 · 并行造题/判分的全局状态与可复现恢复）**。<b>动作</b>：① 明确「全局状态」定义与快照边界（含通道状态/一致割假设），写入 harness 设计文档；② 用稳定性质检测区分真死锁/终止与瞬时基础设施超时（infra 单列）；③ 为长任务评测预注册 checkpoint 频率与恢复/重放口径，报告恢复时间上界与不变量。 |
+| 首次收录 | **2026-12-15**（r429 · 18:0x） |
+| 核验状态 | OpenAlex **`200`**（2,958；W2131053137；ACM TOCS 3(1):63–75；2 作者；摘要重建自 OpenAlex）+ Crossref **`200`**（1,789；pp. 63–75；2 作者；含摘要）+ Semantic Scholar DOI lookup **`200`**（2,640；DBLP `journals/tocs/ChandyL85`）；无 arXiv；**PDF 未取**（ACM 付费墙）；条目级查重 0（`Distributed snapshots` / Chandy 论文层级 0；Leslie Lamport 作者档 #887 已存，增补本条）。 |
+
+## 887. Benchmarking Cloud Serving Systems with YCSB（Cooper et al. · 云服务系统基准 YCSB）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Benchmarking cloud serving systems with YCSB |
+| 作者（前 3） | Brian F. Cooper · Adam Silberstein · Erwin Tam（共 **5** 位：+ Raghu Ramakrishnan, Russell Sears；论文时 Yahoo!〔据 OpenAlex/Crossref 署名 Yahoo (United States)〕） |
+| 年份 | **2010** |
+| 会议 / 期刊 | **Proceedings of the 1st ACM Symposium on Cloud Computing（SoCC '10）** pp. 143–154（2010-06-10；DOI `10.1145/1807128.1807152`） |
+| 被引数 | **4668**（OpenAlex `200`，查询日 **2026-12-15**；Crossref **3063**；Semantic Scholar **4462**）— ≥500（⚠️ 三源口径不同，禁跨源比较） |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1145/1807128.1807152> |
+| 一句话贡献 | 提出 **Yahoo! Cloud Serving Benchmark（YCSB）** 框架，用于对新一代云数据服务系统做可比的性能比较：指出云 OLTP 系统（如 BigTable、PNUTS、Cassandra、HBase、Azure、CouchDB、SimpleDB、Voldemort 等）通常不支持 ACID，且缺少 apples-to-apples 比较；论文定义一组**核心基准（core set of benchmarks）**，并对四个系统（Cassandra、HBase、Yahoo! 的 PNUTS、一个简单分片 MySQL）报告结果。 |
+| 与我们工作的关系 | **harness（主 · 评测基准套件设计：预定义 core set、固定比较对象与 apples-to-apples 口径，避免负载/任务分布漂移）/ zhulong（主 · 多系统横评与成本/性能口径；固定输入与判据）/ data（主 · 云数据服务/存储负载的读写混合评测与跨系统可比性）/ designflow（次 · 造题/判分基准设计与可复现对照）**。<b>动作</b>：① 评测/横评先固定 core workload 集合与逐项指标，再比较系统；② 报告每个 workload 的结果与分布，不只报跨 workload 平均值；③ 比较不同 harness/模型时先核对任务定义与基线是否真正 apples-to-apples，缺失项显式标出；④ 区分吞吐/延迟类数据服务指标与 pass/fail 类任务指标（不可混表）。 |
+| 首次收录 | **2026-12-15**（r429 · 18:0x） |
+| 核验状态 | OpenAlex **`200`**（4,668；W1985229168；SoCC pp. 143–154；5 作者；摘要据 OpenAlex）+ Crossref **`200`**（3,063；pp. 143–154；2010-06-10；5 作者）+ Semantic Scholar DOI lookup **`200`**（4,462；DBLP `conf/cloud/CooperSTRS10`）；无 arXiv；**PDF 未取**（S2 `openAccessPdf.status=CLOSED`；ACM 付费墙）；条目级查重 0（`Benchmarking cloud serving` / `YCSB` 论文层级 0；YCSB 仅作为 #874 ZooKeeper 作者备注提过，无本条论文）。 |
