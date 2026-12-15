@@ -14354,3 +14354,48 @@
 | 与我们工作的关系 | **data（主 · 大规模数据处理/迭代训练数据管线：粗粒度变换、分区与 lineage 重算口径）/ harness（主 · 长任务评测的 DAG 调度、失败分区重算 vs 持久化、straggler/推测执行；框架失败记 infra）/ zhulong（主 · 多工实验并行与中间结果复用/checkpoint 成本、失败重算成本口径）/ designflow（次 · 分布式 EDA/基准任务的 DAG 编排基线）**。<b>动作</b>：① 评测/数据任务报告 DAG 深度、持久化 RDD/中间结果与 lineage 重算的比例；② 丢失分区重算、慢节点推测执行与真实模型失败分开统计；③ 与 MapReduce/落盘方案对比时固定集群、存储介质与成功判据。 |
 | 首次收录 | **2026-12-15**（r426 · 09:0x） |
 | 核验状态 | OpenAlex **`200`**（4,589；W2131975293，NSDI 2012，9 作者）+ USENIX 官方页 **`200`**（pp. 15–28）+ USENIX PDF **`200`** / 886,315 B / 14 页 / `pdftotext` 可解析（摘要与 coarse-grained/lineage/PageRank/K-means 取自 PDF 正文）；无 DOI、无 arXiv；Semantic Scholar `429`（未查，记 infra）；条目级查重 0（`Resilient Distributed Datasets` 标题级 0）。 |
+
+## 879. A Method for Obtaining Digital Signatures and Public-Key Cryptosystems（Rivest, Shamir & Adleman · RSA / 公钥密码与数字签名奠基）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | A Method for Obtaining Digital Signatures and Public-Key Cryptosystems |
+| 作者（前 3） | Ronald L. Rivest · Adi Shamir · Leonard M. Adleman（共 3 位；论文时 Massachusetts Institute of Technology） |
+| 年份 | **1978** |
+| 会议 / 期刊 | **Communications of the ACM** 21(2):120–126（Feb 1978；DOI `10.1145/359340.359342`） |
+| 被引数 | **18755**（OpenAlex `200`，查询日 **2026-12-15**；Crossref **12330**；Semantic Scholar **16077**）— ≥500（⚠️ 三源口径不同，禁跨源比较） |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1145/359340.359342> |
+| 一句话贡献 | 提出 **RSA 公钥密码与数字签名方案**：公开加密指数 `e` 不泄露对应私钥 `d`；把消息表示成数 `M`，加密为 `M^e mod n`（`n` 为两个大素数的积 `p·q`），解密用满足 `e*d ≡ 1 (mod (p−1)(q−1))` 的私钥指数 `d`；公开密钥可让任何人加密或验证签名，而私钥可签名（不可伪造、签名者不可抵赖）；安全性部分建立在分解公开的 `n` 的困难性上。 |
+| 与我们工作的关系 | **data（主 · 数据/模型/评测产物的来源溯源与完整性签名；数据集许可证与版本清单的不可抵赖记录）/ harness（主 · 评测产物防篡改、判分结果与 trace 的签名/验证、沙箱内验证密钥与签名私钥隔离；反作弊与审计日志）/ zhulong（次 · 实验产物与脚本可验证性、复现清单校验）/ designflow（次 · 生成脚本/判分产物的完整性校验）**。<b>动作</b>：① 区分「哈希」与「签名」：只有带私钥签名的 manifest 才可谈来源与不可抵赖；② 签名覆盖清单/根哈希并记录密钥轮换与信任根；③ 沙箱内只放验证公钥，签名私钥留在受控域外，并记录被验对象与失败分类。 |
+| 首次收录 | **2026-12-15**（r427 · 12:0x） |
+| 核验状态 | OpenAlex **`200`**（18,755；W4232836212，CACM 21(2):120–126，1978-02，3 作者）+ Crossref **`200`**（12,330；CACM 21(2):120–126，1978-02，3 作者）+ Semantic Scholar DOI lookup **`200`**（16,077；摘要与 `M^e mod n` / `e*d ≡ 1 (mod (p−1)(q−1))` 取自 OpenAlex 摘要重建与 S2 摘要）；无 arXiv；**PDF 未取**（ACM PDF `403`；MIT DSpace TM-082 链接 `405` 且为早期技术报告，禁与 CACM 正式版混口径）；条目级查重 0（`A Method for Obtaining` / `Rivest` / `Shamir` / `Adleman` 均 0）。 |
+
+## 880. Access Path Selection in a Relational Database Management System（Selinger et al. · System R 访问路径与代价优化）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Access path selection in a relational database management system |
+| 作者（前 3） | Patricia Griffiths Selinger · Morton M. Astrahan · Donald D. Chamberlin（共 5 位：+ Raymond A. Lorie, Tom Price；论文时 IBM San Jose Research Laboratory） |
+| 年份 | **1979** |
+| 会议 / 期刊 | **ACM SIGMOD '79**（Proceedings of the 1979 ACM SIGMOD International Conference on Management of Data，Boston, MA；DOI `10.1145/582095.582099`；Crossref 起页 23，末页未核） |
+| 被引数 | **2584**（OpenAlex `200`，查询日 **2026-12-15**；Crossref **1294**；Semantic Scholar **2575**）— ≥500（⚠️ 三源口径不同，禁跨源比较） |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1145/582095.582099> |
+| 一句话贡献 | 描述 **System R** 如何在给定 SQL 这类非过程化请求（布尔谓词表达的期望数据）下，为**简单（单关系）查询与复杂（含 join）查询**选择**访问路径（access paths）**：不指定过程、由系统基于谓词选择访问路径；System R 是 IBM San Jose Research Laboratory 为关系数据模型研究而构建的实验数据库管理系统。 |
+| 与我们工作的关系 | **data（主 · 查询计划/谓词选择性与访问路径代价模型 → 评测数据筛选、索引/缓存与数据管线成本口径）/ harness（主 · 评测任务调度与缓存/复用代价：对同一数据集的重复查询、计划缓存与执行成本记录）/ zhulong（主 · 多工实验的查询/依赖调度与成本口径）/ designflow（次 · 图搜索与访问路径规划的代价模型类比）**。<b>动作</b>：① 数据/评测管线报告谓词选择性、访问路径、行数估计与代价模型，不只报端到端时间；② 规则式 vs 代价式/学习式访问路径对比须锁定统计信息与数据分布；③ 缓存/复用决策与真实模型失败分开统计。 |
+| 首次收录 | **2026-12-15**（r427 · 12:0x） |
+| 核验状态 | OpenAlex **`200`**（2,584；W2153329411，SIGMOD 1979，5 作者，IBM）+ Crossref **`200`**（1,294；SIGMOD '79，Boston，5 作者；`page` 仅记起页 23，末页未核，不猜）+ Semantic Scholar DOI lookup **`200`**（2,575；DBLP `conf/sigmod/SelingerACLP79`；摘要取自 OpenAlex 摘要重建）；无 arXiv；**PDF 未取**（ACM 付费墙 `is_oa=false`；S2 指向 UBC 的教学 PDF 链接本轮 `404`）；条目级查重 0（`Access Path Selection` / `System R` / `Selinger` / `Astrahan` / `Chamberlin` / `Lorie` 均 0）。 |
+
+## 881. The Protection of Information in Computer Systems（Saltzer & Schroeder · 信息安全保护原则与能力/ACL 架构）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | The protection of information in computer systems |
+| 作者（前 3） | Jerome H. Saltzer · Michael D. Schroeder（共 2 位；论文时 Massachusetts Institute of Technology） |
+| 年份 | **1975** |
+| 会议 / 期刊 | **Proceedings of the IEEE** 63(9):1278–1308（Sep 1975；DOI `10.1109/PROC.1975.9939`） |
+| 被引数 | **3319**（OpenAlex `200`，查询日 **2026-12-15**；Crossref **1504**；Semantic Scholar **3292**）— ≥500（⚠️ 三源口径不同，禁跨源比较） |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1109/PROC.1975.9939> |
+| 一句话贡献 | 系统梳理**计算机存储信息保护**的机制：第一部分给出期望功能、**设计原则**与基础保护/认证机制例；第二部分讨论基于描述符的保护架构，深入比较**能力（capability）系统与访问控制列表（ACL）系统**，并分析**受保护子系统与受保护对象**；第三部分综述研究现状与进一步阅读。 |
+| 与我们工作的关系 | **harness（主 · 评测沙箱/防作弊 hook 的设计原则：最小权限、失败安全默认、完全仲裁、权限分离、最小公共机制、心理可接受性；agent 工具白名单与审计）/ designflow（主 · PreToolUse 白名单、工具与判分隔离、受保护子系统边界）/ data（次 · 数据访问最小暴露、去污染/最小共享、审计记录）/ zhulong（次 · 公平评测与防泄漏隔离）**。<b>动作</b>：① 每次新增工具/权限按设计原则逐条审计并在报告写明违反项；② 判分器与解题器（以及答案文件）视为不同保护域，能隔离就隔离；③ capability 与中央 ACL 的取舍（撤销难度 vs 更新成本）写成显式配置并测试越权路径。 |
+| 首次收录 | **2026-12-15**（r427 · 12:0x） |
+| 核验状态 | OpenAlex **`200`**（3,319；W2095881341，Proc. IEEE 63(9):1278–1308，1975，2 作者）+ Crossref **`200`**（1,504；Proc. IEEE 63(9):1278–1308，1975，2 作者）+ Semantic Scholar DOI lookup **`200`**（3,292；DBLP `journals/pieee/SaltzerS75`；摘要与 Section I/II/III、capability/ACL、protected subsystems 取自 OpenAlex 摘要重建）；无 arXiv；**PDF 未取**（IEEE 付费墙，S2 `openAccessPdf.status=CLOSED`）；条目级查重 0（`Protection of Information` / `Saltzer` 仅 #915 作者档、无本条论文；`Schroeder` 命中的是 Bianca Schroeder（同名不同人，非本篇作者））。 |

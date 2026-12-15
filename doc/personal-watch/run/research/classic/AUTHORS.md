@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-15 12:0x · r427 · 12:00 时窗）**：作者 **1051** 人（编号最大 **1051**，本轮 **+9**：#879 RSA → Ronald L. Rivest〔MIT；本人 contact 页明文 `rivest AT mit.edu` ⇒ `rivest@mit.edu` A 级，同论文已发 Adleman ⇒ 只建档〕· Adi Shamir〔Weizmann；旧主页 SSL `000` / 新路径 `404`，无 A 级明文邮箱 ⇒ 只建档〕· Leonard M. Adleman〔USC；`adleman.usc.edu/contact/` `200` / 70,524 B 页内 Email 明文 `adleman@usc.edu` A 级，**已发信 #349**〕/ #880 System R 访问路径 → Patricia Griffiths Selinger · Morton M. Astrahan · Donald D. Chamberlin · Raymond A. Lorie · Tom Price（论文时 IBM San Jose Research Laboratory；均无 A 级明文现行邮箱 ⇒ 只建档）/ #881 The Protection of Information → Michael D. Schroeder（论文时 MIT；Microsoft Research 人页 `403`、Stanford 旧页 `404`，同论文已发 Saltzer ⇒ 只建档）；Jerome H. Saltzer #915 已存〔增补 #881，**已发信 #350**〕；X 已核验 **244**（+0））· 已发信 **348**（本轮 **+2**：**#349 Leonard M. Adleman**〔RSA #879，英文 166 词，`adleman@usc.edu` A 级明文，`SENT OK 12:03:32`〕/ **#350 Jerome H. Saltzer**〔Protection #881，英文 174 词，`Saltzer@mit.edu` A 级明文，`SENT OK 12:03:32`〕；今日 **9/12**）· 实质回信 **17 封 / 16 位作者**（发出口径 17/348 ≈**4.89%**；IMAP 只读 INBOX **107**，`SINCE 13-Dec-2026`=**7** 均非回复〔FB 营销 2 / Medium 1 / MIIT 2 / 腾讯云 2〕、`SINCE 14-Dec-2026`=**5**、`SINCE 15-Dec-2026`=**0** ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **25** · 无应答(>14d) 32 · 未到期 **271**（#349–#350 +2）⇒ 17+2+1+25+32+271=**348** ✔；回复合计（实质+婉拒）**19 封 / 17 人 ≈5.46%**（19/348）
 > **当前计数（2026-12-15 09:0x · r426 · 09:00 时窗）**：作者 **1042** 人（编号最大 **1042**，本轮 **+16**：#876 GloVe → Jeffrey Pennington〔Stanford；论文 PDF 首页明文 `jpennin@stanford.edu`，本人主页本轮 `000` 未复核 ⇒ 只建档、不以 PDF 邮箱发送〕· Richard Socher〔`https://www.socher.org/` `200` / 294,143 B 页内明文 `richard@socher.org` ⇒ A 级，已发信 #348；X `@RichardSocher` 已核验〕；Christopher D. Manning #459 已存不重复〔增补 GloVe #876〕/ #877 Pregel → Grzegorz Malewicz · Matthew H. Austern · Aart J. C. Bik · James C. Dehnert · Ilan Horn · Naty Leiser · Grzegorz Czajkowski〔论文时 Google；7 人；无 A 级明文现行邮箱核实 ⇒ 只建档〕/ #878 RDD/Spark → Mosharaf Chowdhury · Tathagata Das · Ankur Dave · Justin Ma · Murphy McCauley · Michael J. Franklin · Scott Shenker〔论文时 UC Berkeley；7 人；同论文已发 Zaharia ⇒ 只建档〕；Matei Zaharia #346 已存〔增补 RDD #878，本轮发信 #347；X `@matei_zaharia` 已核验〕/ Ion Stoica #1003 已存〔增补 RDD #878〕；X 已核验 **244**（+2：`@matei_zaharia`、`@RichardSocher`，均 `x.com/<handle>` `200` + title 核验）· 已发信 **346**（本轮 **+2**：**#347 Matei Zaharia**〔RDD #878，英文 167 词，`matei@berkeley.edu` A 级本人主页明文，`SENT OK 09:06:58`〕/ **#348 Richard Socher**〔GloVe #876，英文 183 词，`richard@socher.org` A 级本人主页明文，`SENT OK 09:06:58`〕；今日 **7/12**）· 实质回信 **17 封 / 16 位作者**（发出口径 17/346 ≈**4.91%**；IMAP 只读 INBOX **107**，`SINCE 13-Dec-2026`=**7** 均非回复〔FB 营销 2 / Medium 1 / MIIT 2 / 腾讯云 2〕、`SINCE 14-Dec-2026`=**5**、`SINCE 15-Dec-2026`=**0** ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **25** · 无应答(>14d) 32 · 未到期 **269**（#347–#348 +2）⇒ 17+2+1+25+32+269=**346** ✔；回复合计（实质+婉拒）**19 封 / 17 人 ≈5.49%**（19/346）
 > **当前计数（2026-12-15 06:0x · r425 · 06:00 时窗）**：作者 **1026** 人（编号最大 **1026**，本轮 **+9**：#873 Raft → Diego Ongaro〔论文时 Stanford；个人主页 `https://ongardie.net/` `200` / 4,992 B，Contact 明文 `ongardie at gmail dot com` ⇒ `ongardie@gmail.com` A 级，已发信 #345；X `@ongardie` 已核验〕· John Ousterhout #1010 已存不重复 / #874 ZooKeeper → Patrick Hunt〔论文时 Yahoo! Grid；GitHub `phunt` 自述 Cloudera，`x.com/phunt` `200` + title/bio 双源核验 `@phunt`；无 A 级明文邮箱 ⇒ 只建档〕· Mahadev Konar〔论文时 Yahoo! Grid；无 A 级明文邮箱 ⇒ 只建档〕· Flavio P. Junqueira〔论文时 Yahoo! Research；GitHub `fpj` 自述 Qbeast / Barcelona，博客 `fpj.me` 本轮 `000`；无 A 级明文邮箱 ⇒ 只建档〕· Benjamin Reed〔论文时 Yahoo! Research；无 A 级明文邮箱 ⇒ 只建档〕/ #875 BSIM → B. J. Sheu〔论文时 BSIM 团队；未核到 A 级明文现行邮箱 ⇒ 只建档〕· D. L. Scharfetter〔同左〕· P. K. Ko 高秉強〔HKUST ECE Professor Emeritus；HKUST SENG 官方页 `https://seng.hkust.edu.hk/about/people/faculty/ping-keung-ko` `200` / 83,410 B 页内 Email 明文 `pingko@ust.hk` A 级，已发信 #346〕· M. C. Jeng〔论文时 BSIM 团队；未核到 A 级明文现行邮箱 ⇒ 只建档〕；X 已核验 **242**（+2：`@ongardie`、`@phunt`，均 `x.com/<handle>` `200` + title 核验）· 已发信 **344**（本轮 **+2**：**#345 Diego Ongaro**〔Raft #873，英文 160 词，`ongardie@gmail.com` A 级 `ongardie.net` 明文，`SENT OK 06:04:18`〕/ **#346 高秉強 Ping Keung KO**〔BSIM #875，中文 230 汉字，`pingko@ust.hk` A 级 HKUST SENG 官方页明文，`SENT OK 06:04:20`〕；今日 **5/12**）· 实质回信 **17 封 / 16 位作者**（发出口径 17/344 ≈**4.94%**；IMAP 只读 INBOX **107**，`SINCE 13-Dec-2026`=**7** 均非回复〔FB 营销 2 / Medium 1 / MIIT 2 / 腾讯云 2〕、`SINCE 14-Dec-2026`=**5**、`SINCE 15-Dec-2026`=**0** ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **25** · 无应答(>14d) 32 · 未到期 **267**（#345–#346 +2）⇒ 17+2+1+25+32+267=**344** ✔；回复合计（实质+婉拒）**19 封 / 17 人 ≈5.52%**（19/344）
 > **当前计数（2026-12-15 03:0x · r424 · 03:00 时窗）**：作者 **1017** 人（编号最大 **1017**，本轮 **+7**：#870 LZ77 → Jacob Ziv〔Technion；据 Wikipedia 1931–2023 ⇒ 只留史〕· Abraham Lempel〔Technion；1936–2023 ⇒ 只留史〕/ #871 A* → Peter E. Hart〔SRI 论文时 / Ricoh Innovations；本轮未核到 A 级明文现行邮箱 ⇒ 只建档〕· Nils J. Nilsson〔Stanford；旧路径 `200` 仅通用页、无本人明文邮箱 ⇒ 只建档〕· Bertram Raphael〔SRI；本轮未核到 A 级明文现行邮箱 ⇒ 只建档〕/ #872 UNIX → Dennis M. Ritchie〔Bell Labs；1941–2011 ⇒ 只留史〕· Ken Thompson〔Bell Labs / Google；本轮未核到 A 级明文现行邮箱 ⇒ 只建档〕；另 #1002 Gallager 本轮已发信 #344；X 均未核到本人外链、不猜）· X 已核验 **240**（+0）· 已发信 **342**（本轮 **+1**：**#344 Robert G. Gallager**〔LDPC #866，英文 161 词，`gallager@mit.edu` A 级 MIT RLE 主页明文，`SENT OK 03:04:00`〕；今日 **3/12**）· 实质回信 **17 封 / 16 位作者**（发出口径 17/342 ≈**4.97%**；IMAP 只读 INBOX **107**，`SINCE 13-Dec-2026`=**7** 均非回复〔FB 营销 2 / Medium 1 / MIIT 2 / 腾讯云 2〕、`SINCE 14-Dec-2026`=**5**、`SINCE 15-Dec-2026`=**0** ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **25** · 无应答(>14d) 32 · 未到期 **265**（#344 +1）⇒ 17+2+1+25+32+265=**342** ✔；回复合计（实质+婉拒）**19 封 / 17 人 ≈5.56%**（19/342）
@@ -12467,18 +12468,18 @@
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**常微分方程数值解 / BLAS** → serves **pretrain / data**。 |
 
-### 915. Jerome H. Saltzer（待跟踪（只建档））
+### 915. Jerome H. Saltzer（已发信 #350 · The Protection of Information #881）
 
 | 字段 | 内容 |
 |:--|:--|
 | 姓名 | Jerome H. Saltzer（`语言=英文(判据=英语姓名族属 + 美国 MIT)`） |
 | 机构 | **MIT**（Emeritus；论文时 MIT） |
-| 代表论文 | End-to-End Arguments（**#827**，TOCS 2(4):277–288，1984） |
-| 邮箱 | **`Saltzer@mit.edu`**（MIT 个人主页 `mailto:` 明文 **A 级**，`HTTP 200`，2026-12-13；已荣休，回信率未定） |
-| 主页 | <http://web.mit.edu/Saltzer/www/>（`HTTP 200`，2,239 B，2026-12-13） |
+| 代表论文 | End-to-End Arguments（**#827**，TOCS 2(4):277–288，1984）· The Protection of Information in Computer Systems（**#881**，Proc. IEEE 63(9):1278–1308，1975，一作） |
+| 邮箱 | **`Saltzer@mit.edu`**（MIT 个人主页 `mailto:` 明文 **A 级**，`HTTP 200`，2026-12-15 复核 2,255 B；已荣休，回信率未定） |
+| 主页 | <http://web.mit.edu/Saltzer/www/>（`HTTP 200`，2,255 B，2026-12-15；last revised 01/29/2026） |
 | X 账号 | 未找到 X（不猜） |
-| 状态 | **待跟踪（只建档；有 A 级邮箱，本轮同论文已发 Clark，不重复发）** |
-| 备注 | 价值点：**端到端论证 / 系统分层 / 安全设计** → serves **harness / data / zhulong**。 |
+| 状态 | **已发信 #350（2026-12-15 r427 · The Protection of Information #881，英文 174 词，`SENT OK 12:03:32`；未到期）**；另一论文 End-to-End #827 曾因同论文 ≤1 由 Clark #338 代表 |
+| 备注 | 价值点：**端到端论证 / 系统分层 / 安全设计 / 保护原则与能力-ACL 架构** → serves **harness / designflow / data / zhulong**。 |
 
 ### 916. David P. Reed（待跟踪（只建档））
 
@@ -14130,3 +14131,120 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档；同论文已发 Zaharia #347）** |
 | 备注 | 价值点：**分布式系统 / 网络 / 集群计算** → serves **data / harness / zhulong / designflow**。 |
+
+### 1043. Ronald L. Rivest（待跟踪 · 只建档 · RSA 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ronald L. Rivest（`语言=英文(判据=英语姓名族属 + 美国 MIT 机构；未发信)`） |
+| 机构 | **MIT**（Institute Professor；论文时 MIT） |
+| 代表论文 | A Method for Obtaining Digital Signatures and Public-Key Cryptosystems（**#879**，CACM 21(2):120–126，1978，一作） |
+| 邮箱 | **`rivest@mit.edu`**（本人主页 contact 页 `https://people.csail.mit.edu/rivest/contact.html` `200` / 1,677 B 明文 `rivest AT mit.edu (change "AT" to an "at" sign)` ⇒ A 级，2026-12-15 复核；页面自述 retired、邮件过多） |
+| 主页 | <https://people.csail.mit.edu/rivest/>（`200` / 2,685 B，2026-12-15） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档；同论文已发 Adleman #349，同论文 ≤1 ⇒ 本轮不发）** |
+| 备注 | 价值点：**公钥密码 / 数字签名 / 算法** → serves **data / harness / zhulong / designflow**。 |
+
+### 1044. Adi Shamir（待跟踪 · 只建档 · RSA 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Adi Shamir（`语言=英文(判据=英语姓名族属 + 以色列 Weizmann 机构；未发信)`） |
+| 机构 | **Weizmann Institute of Science**（论文时 MIT；现况从公开资料，未逐字核） |
+| 代表论文 | A Method for Obtaining Digital Signatures and Public-Key Cryptosystems（**#879**，CACM 21(2):120–126，1978，二作） |
+| 邮箱 | 未核（`wisdom.weizmann.ac.il` 本轮 SSL `000`、`weizmann.ac.il/FACULTY/adi-shamir` `404`；不猜地址） |
+| 主页 | 本轮未取到有效个人页（旧路径 `502`/`404`） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档；同论文已发 Adleman #349，同论文 ≤1 ⇒ 本轮不发）** |
+| 备注 | 价值点：**密码学 / 公钥密码 / 侧信道** → serves **data / harness / zhulong / designflow**。 |
+
+### 1045. Leonard M. Adleman（已发信 #349 · RSA 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Leonard M. Adleman（`语言=英文(判据=英语姓名族属 + 美国 USC 机构)`） |
+| 机构 | **University of Southern California**（Henry Salvatori Chair in Computer Science and Distinguished Professor；论文时 MIT） |
+| 代表论文 | A Method for Obtaining Digital Signatures and Public-Key Cryptosystems（**#879**，CACM 21(2):120–126，1978，三作） |
+| 邮箱 | **`adleman@usc.edu`**（本人 USC 站点 contact 页 `https://adleman.usc.edu/contact/` `200` / 70,524 B 页内 Email 明文 **A 级**，2026-12-15 复核） |
+| 主页 | <https://adleman.usc.edu/>（`200` / 83,628 B，2026-12-15） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **已发信 #349（2026-12-15 r427 · RSA #879，英文 166 词，`SENT OK 12:03:32`；未到期）** |
+| 备注 | 价值点：**公钥密码 / 数字签名 / 分子计算** → serves **data / harness / zhulong / designflow**。 |
+
+### 1046. Patricia Griffiths Selinger（待跟踪 · 只建档 · System R 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Patricia Griffiths Selinger（`语言=英文(判据=英语姓名族属 + 美国 IBM 机构；未发信)`） |
+| 机构 | **IBM San Jose Research Laboratory**（论文时；现况本轮未逐字核） |
+| 代表论文 | Access Path Selection in a Relational Database Management System（**#880**，ACM SIGMOD '79，1979，一作） |
+| 邮箱 | 未核（IBM 人页本轮 `404`；不猜地址） |
+| 主页 | 未找到 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档；本论文无 A 级明文现行邮箱，不猜地址）** |
+| 备注 | 价值点：**数据库查询优化 / 访问路径 / 代价模型** → serves **data / harness / zhulong / designflow**。 |
+
+### 1047. Morton M. Astrahan（待跟踪 · 只建档 · System R 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Morton M. Astrahan（`语言=英文(判据=英语姓名族属 + 美国 IBM 机构；未发信)`） |
+| 机构 | **IBM San Jose Research Laboratory**（论文时；现况本轮未逐字核） |
+| 代表论文 | Access Path Selection in a Relational Database Management System（**#880**，ACM SIGMOD '79，1979，二作） |
+| 邮箱 | 未核（无本机可访问 A 级明文现行邮箱；不猜） |
+| 主页 | 未找到 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**关系数据库系统 / System R** → serves **data / harness / zhulong**。 |
+
+### 1048. Donald D. Chamberlin（待跟踪 · 只建档 · System R 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Donald D. Chamberlin（`语言=英文(判据=英语姓名族属 + 美国 IBM 机构；未发信)`） |
+| 机构 | **IBM San Jose Research Laboratory**（论文时；现况本轮未逐字核） |
+| 代表论文 | Access Path Selection in a Relational Database Management System（**#880**，ACM SIGMOD '79，1979，三作） |
+| 邮箱 | 未核（IBM 人页本轮 `404`；不猜地址） |
+| 主页 | 未找到 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**SQL / 关系数据库 / 查询语言** → serves **data / harness / zhulong**。 |
+
+### 1049. Raymond A. Lorie（待跟踪 · 只建档 · System R 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Raymond A. Lorie（`语言=英文(判据=英语姓名族属 + 美国 IBM 机构；未发信)`） |
+| 机构 | **IBM San Jose Research Laboratory**（论文时；现况本轮未逐字核） |
+| 代表论文 | Access Path Selection in a Relational Database Management System（**#880**，ACM SIGMOD '79，1979，四作） |
+| 邮箱 | 未核（无本机可访问 A 级明文现行邮箱；不猜） |
+| 主页 | 未找到 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**关系数据库 / 存储与查询处理** → serves **data / harness / zhulong**。 |
+
+### 1050. Tom Price（待跟踪 · 只建档 · System R 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tom Price（`语言=英文(判据=英语姓名族属 + 美国 IBM 机构；未发信)`） |
+| 机构 | **IBM San Jose Research Laboratory**（论文时；现况本轮未逐字核） |
+| 代表论文 | Access Path Selection in a Relational Database Management System（**#880**，ACM SIGMOD '79，1979，五作） |
+| 邮箱 | 未核（无本机可访问 A 级明文现行邮箱；不猜） |
+| 主页 | 未找到 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**数据库查询优化 / 访问路径** → serves **data / harness / zhulong**。 |
+
+### 1051. Michael D. Schroeder（待跟踪 · 只建档 · Protection 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Michael D. Schroeder（`语言=英文(判据=英语姓名族属 + 美国 MIT 机构；未发信)`） |
+| 机构 | **MIT**（论文时；现况本轮未逐字核） |
+| 代表论文 | The Protection of Information in Computer Systems（**#881**，Proc. IEEE 63(9):1278–1308，1975，二作） |
+| 邮箱 | 未核（Microsoft Research 人页 `403`、Stanford 旧页 `404`；不猜地址） |
+| 主页 | 未找到有效页（本轮探测 `403`/`404`） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档；同论文已发 Saltzer #349，同论文 ≤1）** |
+| 备注 | 价值点：**信息安全 / 保护架构 / capability 与 ACL** → serves **harness / designflow / data / zhulong**。 |

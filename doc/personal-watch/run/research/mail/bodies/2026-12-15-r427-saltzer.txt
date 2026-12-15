@@ -1,0 +1,13 @@
+My name is Yang Liu, and I work on LLM agent evaluation and the sandboxes that run it; my page is https://foamliu.github.io/.
+
+The design principles in Section I and the capability-versus-access-list discussion in Section II have been a useful lens for our PreToolUse whitelist, where an otherwise open shell is filtered by a small allowlist before each tool call.
+
+I have three questions:
+1. When new tools are added to such a whitelist, which of the classic principles (least privilege, fail-safe defaults, complete mediation, separation of privilege) is most often violated in practice, and how would you audit for it?
+2. For short-lived per-task sandboxes, would you pass capability tokens to child processes, accepting revocation difficulty, or keep a central ACL service that is easier to update?
+3. The paper separates protected subsystems and protected objects. If the protected object is an intermediate answer file, should solver and judge always run in separate protection domains even at the cost of copying?
+
+Thank you for the framework; it remains remarkably current.
+
+Best regards,
+Yang Liu
