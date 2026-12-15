@@ -41,14 +41,7 @@ WAITING: 0
 >
 > **WAITING: 0**
 
-> 📦 **wake1760（2026-12-15 13:4x · 写 RL 方法探索中文 HTML 报告 + 双臂监控 · exit）**
-> - **双臂监控（仍健康运行）**：GRPO-G8 medium（GPU6, PID 1022447）step ~104/200（~42s/step, ETA ~14:55），cheat=0/800 已记，reward 0-1 震荡、gn 多 0.05-0.11 偶 spike 5.31/15.62（medium 数据仍偏边缘，部分组全对/全错无梯度）。DAPO medium（GPU5, PID 1083378, `--logits-chunk 1`）step ~3/200（含 2 次 degenerate skip），~73-83s/step real，ETA ~18:00+。
-> - **写 `reports/report_baize2b_rl_math_code_zh.html`**：三档配对正结果（base 0.22→SFT 0.52→postRL 0.62，p=0.0059/0.0625）+ GRPO v1 负根因（base 无格式→code=0）+ SFT 冷启动（24%→52% p=0.0125, code 5%→85%）+ GRPO v2 无持续梯度如实标注 + 双臂 medium 进行中 + 纪律声明（**方法探索口径 ≠ 论文 §5 EDA-Eval-PyAether 158 题冻结协议主结果**，该主结果仍等 pretrain ckpt ETA≈2027-01）。cheat=0 全程。
-> - **下一步不变**：双臂 medium 200 step 收口 → DAPO vs GRPO-G8 medium 对比（唯一变量=算法）→ 4 项消融（若有提升）。Sandbox .75 不探测。
-
-> 📦 **wake1761（2026-12-15 13:5x · 双臂 medium 监控 · exit）**
-> - **双臂监控（健康运行，无干预）**：GRPO-G8 medium（GPU6, PID 1022447）step 117/200（~42s/step, ETA ~14:53），cheat=0/800，reward 0-1 震荡、math 0.125-1.0、code=0（medium=3000 math+20 code，采样多为 math prompt）、gn 0.07-7.56 梯度流动，偶 expandable_segments OOM warning（非致命，训练继续）。DAPO medium（GPU5, PID 1083378, `--logits-chunk 1`）step ~8/200（含 ~6 次 degenerate skip，dynamic sampling 过滤全对/全错组预期），~73-83s/step，ETA ~17:50，cheat=0，reward 0.125-0.75。
-> - **下一步不变**：双臂 medium 200 step 收口（GRPO ~14:53 / DAPO ~17:50）→ DAPO vs GRPO-G8 medium 对比（唯一变量=算法，同数据/同 verifier/同 G=8/同 200 step）→ 4 项消融（若有提升）。Sandbox .75 不探测。
+> 📦 **wake1760–1761（2026-12-15 13:4x-13:5x · 写 RL 方法探索中文 HTML 报告 + 双臂 medium 监控 · 已被 wake1762 取代）**→ 要点：写 `reports/report_baize2b_rl_math_code_zh.html`（三档配对正结果 base 0.22→SFT 0.52→postRL 0.62 p=0.0059/0.0625 + GRPO v1 负根因 + SFT 冷启动 24%→52% code 5%→85% + 双臂 medium 进行中 + 纪律声明：方法探索口径 ≠ 论文 §5 EDA-Eval-PyAether 158 冻结协议主结果）。双臂 medium 监控健康（GRPO GPU6 PID 1022447 step 104→117/200；DAPO GPU5 PID 1083378 chunk=1 step 3→8/200，dynamic sampling 过滤全对/全错组）。原文迁 `daily-memories-posttrain/2026-12-15.md`。
 
 > 📦 **wake1762（2026-12-15 17:2x · 🎉 双臂 medium 均 DONE + 起下游 held-out eval（SFT/GRPO/DAPO 三路）· exit）**
 > - **双臂 medium 均收口**：GRPO-G8 medium（GPU6）**200 step DONE**（cheat=0/1600，ckpt global_step_200）；DAPO medium（GPU5, chunk=1）**DONE**（200 总步=134 更新 + 66 degenerate skip，cheat=0/2512，last ckpt global_step_100）。
