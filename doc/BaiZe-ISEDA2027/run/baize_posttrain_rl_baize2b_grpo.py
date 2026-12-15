@@ -165,7 +165,8 @@ def run_smoke_or_train(cfg: Cfg) -> None:
     logger.info("loading tokenizer from %s", cfg.model_path)
     tokenizer = AutoTokenizer.from_pretrained(
         cfg.model_path, trust_remote_code=True)
-    tokenizer.chat_template = CHAT_TEMPLATE
+    if not tokenizer.chat_template:
+        tokenizer.chat_template = CHAT_TEMPLATE
     if tokenizer.pad_token_id is None:
         tokenizer.pad_token = tokenizer.eos_token
     pad_id = tokenizer.pad_token_id

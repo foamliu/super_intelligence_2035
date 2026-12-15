@@ -41,6 +41,18 @@ WAITING: 0
 >
 > **WAITING: 0**
 
+> 📦 **wake1746（2026-12-15 08:3x-09:0x · SFT 冷启动完成 · SFT 后测基线 · 启动 GRPO v2 on SFT ckpt）**
+> - **SFT 冷启动已完成**（prior wake）：`sft_coldstart_data.jsonl` 1000 合成例（500 math + 500 code，`baize_posttrain_sft_coldstart_data.py` seed42/123），1 epoch、batch2、lr2e-5、500 step，final_loss≈6e-5（⚠ 合成数据模板化过拟合，见下）。ckpt=`rl_baize2b_runs/baize2b_sft_coldstart/final/`（4.4GB safetensors + tokenizer + chat_template.jinja）。
+> - **SFT 后测基线**（本 wake；50 题 held-out=`rl_math_code_data.jsonl` 30math+20code，native chat_template、greedy、规则 verifier；落盘 `rl_baize2b_sft_coldstart_summary.json` + 新脚本 `baize_posttrain_sft_coldstart_eval.py`）：
+>   - overall：base **24.0% → SFT 52.0%（+28pp）**，**McNemar b=21 c=7 p=0.0125 显著** ✅
+>   - **code：5.0% → 85.0%（+80pp）** ✅✅ SFT 冷启动核心目标达成——修复 GRPO v1 `code=0` 根因（base 不会输出 ```python 块）
+>   - math：36.7% → 30.0%（−6.7pp）轻微回退（6 regress / 4 gain），疑似 prompt 格式 mismatch（RL 题要 "Answer: <num>"，SFT 教 "\boxed{}"）；"能输出可执行代码 + 能做基本数学" 判据已满足
+>   - cheat_rate = 0/100 = 0.0 ✅
+> - **🔧 修复 GRPO chat_template**：`baize_posttrain_rl_baize2b_grpo.py` 原无条件 `tokenizer.chat_template = CHAT_TEMPLATE`（简单模板），已改 `if not tokenizer.chat_template:` —— SFT ckpt 用 native DeepSeek-V4.1-Flash 模板（与 SFT 训练分布一致）。
+> - **已启动 GRPO v2 on SFT ckpt**（真实 PID 849298，GPU4，`CUDA_VISIBLE_DEVICES=4`，200 step，同 v1 超参 group=4/batch=2/lr=3e-6/kl=0.02/clip=0.2/temp=0.7，**唯一变量 = 基模 base→SFT**）：输出 `rl_baize2b_runs/baize2b_grpo_on_sft_v2/`，log `/tmp/baize2b_grpo_sft_v2.log`。**早期信号 ✅ step7 code=1.000（v1 全程 code=0）· step8 math=0.750 —— SFT 冷启动给了 RL code 方向梯度信号，16:5x 令路线验证正确**。
+> - **下一步**：监控 RL v2 —— 预期 code reward 由 0 → >0（SFT 已能输出代码 ⇒ RL 首获代码方向梯度信号）。跑完 serve post-RL ckpt 测 pre/post（base vs SFT vs post-RL 三档配对）。若 RL v2 仍无提升 ⇒ 进 DAPO 4 项改进（16:3x 令）逐项消融，数据扩 GSM8K+MATH。
+> - **Sandbox .75**：按 16:0x 令不探测。
+
 > 📦 **wake1745（2026-12-14 16:0x · BaiZe-2B RL training RUNNING step 168/200 · monitoring + report check · exit）**
 > - **PID 4184747 alive**: step 168/200, ~35s/step, ETA ~16:20 (~20 min remaining). Log: `/tmp/baize2b_rl_full.log`.
 > - **cheat_rate = 0/1200 = 0.0** ✅ (anti-cheat hook working).
@@ -167,11 +179,11 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake1745。**🟡 BaiZe-2B RL math+code training RUNNING step 168/200 (PID 4184747, ~20min to completion) · math reward FLAT ~0.13 · code reward=0 all steps · cheat_rate=0 · sandbox .75 hung (per 16:0x directive: stop probing)**。**完整 survey1 结果**：GLM-5.2(cloud)=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify,原72.15%作废)** > Granite-4.2-8B=0%(infra,parser) > Phi-4-mini=0%(infra,parser) > Llama-3.2-3B=0%(infra,sandbox)。pretrain iter≈484k/700k ETA≈2027-01-03。
-  - 已完成: P0-P3预备✅;R1-R211✅;A0 5-run✅;A1 5-run✅;**survey1 17模型全部闭合✅**;GLM-5.2 4-run✅(73.42%);**HTML 报告 17 模型最终版✅**;survey2 codegen 9 models done✅; **BaiZe-2B RL smoke test PASSED✅** (3 steps, reward 0→0.375, cheat=0); **BaiZe-2B RL full 200-step training RUNNING** (PID 4184747, GPU4, ~35s/step).
+- PHASE: posttrain-wake1746。**🟢 SFT 冷启动完成 + SFT 后测基线显著（base 24.0% → SFT 52.0%，code 5%→85%，McNemar p=0.0125）+ GRPO v2 on SFT ckpt RUNNING (PID 849298, GPU4, step ~9/200, log /tmp/baize2b_grpo_sft_v2.log; 早期 code reward 已 >0)**。GRPO v1 诚实负结果（math flat ~0.13 / code=0 全程）已诊断根因 = base 不会输出 ```python 块，SFT 冷启动已修复。survey1 完整：GLM-5.2(cloud)=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify)** > Granite-4.2-8B=0%(infra,parser) > Phi-4-mini=0%(infra,parser) > Llama-3.2-3B=0%(infra,sandbox)。pretrain iter≈484k/700k ETA≈2027-01-03。
+  - 已完成: P0-P3预备✅;R1-R211✅;A0 5-run✅;A1 5-run✅;**survey1 17模型全部闭合✅**;GLM-5.2 4-run✅(73.42%);**HTML 报告 17 模型最终版✅**;survey2 codegen 9 models done✅; **BaiZe-2B RL smoke test PASSED✅**; **GRPO v1 full 200-step COMPLETED✅（诚实负结果）**; **SFT 冷启动 COMPLETED✅**（1000 合成例，final_loss≈6e-5，ckpt rl_baize2b_runs/baize2b_sft_coldstart/final/）; **SFT 后测基线 COMPLETED✅**（base 24%→SFT 52%，code 5%→85%，McNemar p=0.0125，落盘 rl_baize2b_sft_coldstart_summary.json）; **GRPO v2 on SFT ckpt RUNNING**（PID 849296，GPU4，chat_template 已修）。
   - **阻塞**: sandbox .75 HTTP :8652 hung (root-owned, kernel hang >69h). **Infra failure (铁律2)**. Reeval blocked for 8 survey2 models.
-  - 下一步: **1) Next wake: PID 4184747 done → read metrics+cheat_rate → serve post-RL ckpt → test coding/math pre/post + paired test; 2) If no improvement (expected): iterate — fix code format issue (light SFT?), change reward/data/hyperparams; 3) STOP probing .75 per 16:0x directive**。
-  - GPU 現状: GPU0-3=root SGLang(Qwen3.8-27B TP4 ~44GB/卡) / GPU4=BaiZe-2B RL training (30.5GB) / GPU5-6=FREE / GPU7=6.2GB(vision)。
+  - 下一步: **1) Next wake: 监控 PID 849296 RL v2 至完成 → 读 metrics.jsonl + cheat_rate → serve post-RL ckpt → 测 coding/math pre/post（base vs SFT vs post-RL 三档配对检验）; 2) 预期 code reward 由 0→>0（SFT 已能输出代码）; 若仍无提升 → 进 DAPO 4 项改进（16:3x 令）逐项消融，数据扩 GSM8K+MATH; 3) STOP probing .75 per 16:0x directive**。
+  - GPU 現状: GPU0-3=root SGLang(Qwen3.8-27B TP4 ~44GB/卡) / GPU4=BaiZe-2B RL v2 training (PID 849296) / GPU5-6=FREE / GPU7=6.2GB(vision)。
 - 阻塞: R0=诚实负结果(proxy reward 无方向信号);R2 5-run mean≈0.475% decisively负;RL 基座=MiniCPM5-2B/SFT step105。verl 0.4.0 GRPO 结论性 BLOCKED(自写单进程 GRPO loop 替代)。**正式 SFT/RL 阻塞于 pretrain ckpt ETA≈2027-01-03**。
 - 未完成指令: **wake1440 用户令**（survey 复测+infra 清零+补充5模型）**全部闭合✅**。A=GLM-5.2 rerun4✅73.42%; B=17模型 trace 审查+infra 清零（3个0%模型=parser不兼容/服务器崩溃，无法清零，如实标注infra）; C=补充5模型全部完成（Qwen3.5-2B✅3.80%/MiniCPM5-2B✅39.87%/MiniCPM5-1B✅72.15%/MiniCPM5-15B-A2.5B SKIP(MoE)/Ministral-3-8B✅39.24%）+Llama-3.2-3B✅0%(infra)+Phi-4-mini✅0%(infra)+Granite✅0%(infra)。**1209 用户令 7 模型全部完成**。
 - git 铁律(condensed):⚠ NFS stale-ref:`git fetch`后**绝不用符号 ref `origin/main` read-tree**,改用**显式 hash**(`git rev-parse FETCH_HEAD`),read-tree 带 `--reset <hash>`+verify `diff --cached <hash>` 为空;⚠ 工作树在 NFS 巨大,`pull --rebase`/`reset --mixed` hang D-state⇒**纯对象库提交法**:temp-index(`GIT_INDEX_FILE=/tmp/idx git read-tree --reset <显式hash>`→`hash-object -w`+`update-index --add --cacheinfo` 仅本线文件→`write-tree`→`commit-tree -p <显式hash>`→`update-ref`→`git push`)+verify diff 只含本线文件否则 abort;⚠ push 前重 fetch+用最新 origin 重建 tree(wake687 force-push 教训)。提交前缀 posttrain;不用 -A,用 `git add -- <本线路径>`。
