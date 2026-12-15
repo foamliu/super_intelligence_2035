@@ -213,11 +213,13 @@ def main():
     }
 
     if len(all_results) >= 2:
-        base_label, base_res = all_results[0]
-        for label, res in all_results[1:]:
-            pre = [r["score"] > 0 for r in base_res]
-            post = [r["score"] > 0 for r in res]
-            summary[f"mcnemar_{base_label}_vs_{label}"] = mcnemar(pre, post)
+        for i in range(len(all_results)):
+            for j in range(i + 1, len(all_results)):
+                la, ra = all_results[i]
+                lb, rb = all_results[j]
+                pre = [r["score"] > 0 for r in ra]
+                post = [r["score"] > 0 for r in rb]
+                summary[f"mcnemar_{la}_vs_{lb}"] = mcnemar(pre, post)
 
     summary["cheat_rate_report"] = rmod.get_cheat_rate_report()
     summary["note"] = ("Held-out medium math (2-3 step, fresh seed) greedy eval with reward v2. "
@@ -227,6 +229,15 @@ def main():
     with open(args.output, "w", encoding="utf-8") as f:
         json.dump(summary, f, ensure_ascii=False, indent=2)
     logger.info("saved %s", args.output)
+
+    pertask_path = args.output.replace("_summary.json", "_pertask.jsonl")
+    with open(pertask_path, "w", encoding="utf-8") as f:
+        for label, res in all_results:
+            for r in res:
+                f.write(json.dumps({"label": label, "idx": r["idx"],
+                                    "task_type": r["task_type"], "pass": r["score"] > 0,
+                                    "score": r["score"]}, ensure_ascii=False) + "\n")
+    logger.info("saved %s", pertask_path)
     for label, res in all_results:
         a = agg(data, res, label)
         logger.info("FINAL %s overall=%.4f math=%.4f code=%.4f",
