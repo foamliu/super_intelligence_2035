@@ -1795,3 +1795,6 @@ WAITING: 0（r2279: infra×44 P0 DEFER 续·0 新 case·GET /api/fixing HTTP200 
 → r2257 详块: infra×22 P0 DEFER + collision-cleanup 轮(k3za8 1-trace-1-case 碰撞止损 + 误覆盖 r1736 HandoverStatsGen 修复 + ledger covered 754→755) · 详块见 ARCHIVE r2258 瘦身块
 → r2256 详块: infra×21 P0 DEFER 空轮(同款 eda_flow+pyAether 双后端 DOWN) · 详块见原 r2256 节(已并入 r2257 infra 链)
 → r2255 详块: infra×20 P0 DEFER 空轮(同款 infra, eda_flow+pyAether 双后端 DOWN) · 已并入 r2256 节, 不再重复
+
+→ r2390 详块(已闭合·infra×154 P0 DEFER 心跳轮·0 改动·同签名 :8670 timeout): 原文见 daily_A_2026-12-15.md r2390 节·r2389 详块同签名已折叠入 ARCHIVE · [r2399 瘦身搬入]
+→ r2392-r2393 详块(已闭合·infra×156-157 P0 DEFER 心跳轮·0 改动·同签名 :8670 timeout): 原文见 daily_A_2026-12-15.md r2392/r2393 节·r2391 详块同签名已折叠 · [r2399 瘦身搬入]
