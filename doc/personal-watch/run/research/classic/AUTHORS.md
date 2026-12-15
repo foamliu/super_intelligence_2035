@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-16 06:0x · r433 · 06:00 时窗）**：作者 **1085** 人（编号最大 **1085**，本轮 **+5**：#897 AdaBoost → Yoav Freund（UC San Diego CSE，主页 `https://cseweb.ucsd.edu/~yfreund/` `200` / 7,815 B，无 A 级明文邮箱 ⇒ 只建档）· Robert E. Schapire（Princeton CS 官方人物页 `https://www.cs.princeton.edu/people/profile/schapire` `200` / 122,268 B 页内 `mailto:schapire@princeton.edu` ⇒ A 级；本轮只建档未发信）/ #898 DFS → Robert Endre Tarjan（Princeton CS；个人页 `https://www.cs.princeton.edu/~ret/` `200` / 1,269 B 明文 `ret@cs.princeton.edu` + 官方人物页 `200` / 134,318 B `mailto:` 双源 ⇒ A 级，**已发信 #355**）/ #899 Suffix Arrays → Udi Manber（论文时 University of Arizona〔OpenAlex 署名〕；无 A 级明文现行邮箱 ⇒ 只建档）· Eugene W. Myers（论文时 University of Arizona〔OpenAlex 署名〕；无 A 级明文现行邮箱 ⇒ 只建档）；X 已核验 **248**（+0））· 已发信 **353**（本轮 **+1**：**#355 Robert Endre Tarjan**〔DFS #898，英文 172 词，`ret@cs.princeton.edu` A 级，`SENT OK 06:11:49`〕；今日 **3/12**）· 实质回信 **18 封 / 17 位作者**（发出口径 18/353 ≈**5.10%**；IMAP 只读 INBOX **110**〔较 r432 的 109 +1：msg110 = Facebook 营销〕，`SINCE 13-Dec-2026` = **12**、`SINCE 14-Dec-2026` = **10**、`SINCE 15-Dec-2026` = **5**、`SINCE 16-Dec-2026` = **2**（msg109 Lambda 营销、msg110 Facebook 营销）⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **26** · 无应答(>14d) 32 · 未到期 **274** ⇒ 18+2+1+26+32+274=**353** ✔；回复合计（实质+婉拒）**20 封 / 18 人 ≈5.67%**（20/353）
 > **当前计数（2026-12-16 03:0x · r432 · 03:00 时窗）**：作者 **1080** 人（编号最大 **1080**，本轮 **+5**：#894 New Directions in Cryptography → Whitfield Diffie（论文时 Stanford University；据 Wikipedia 历任 Sun Microsystems / ICANN / Zhejiang University 等，现况本轮未逐字核；X `@WhitfieldDiffie` 已核 `x.com/WhitfieldDiffie` `200` / 108,401 B，title=`Whitfield Diffie (@WhitfieldDiffie) / X`，og:description=`I invented key distribution, and won the Turing Award 2015...`；无 A 级明文现行邮箱 ⇒ 只建档）· Martin E. Hellman（Stanford University Professor Emeritus of Electrical Engineering，本人主页 `https://ee.stanford.edu/~hellman/` `200` / 9,426 B 无明文邮箱；候选 `@MartinHellman` 的 bio 为 `Single father of three...` ⇒ 非本人，不登记）/#895 Huffman → David A. Huffman（论文时 MIT；据 Wikipedia 1925–1999 已故 ⇒ 只留史）/#896 TCP → Vinton G. Cerf（现 Google〔Wikipedia 记 Google 员工、互联网先驱〕；X `@vgcerf` 已核 `x.com/vgcerf` `200` / 171,481 B，title=`vinton g cerf (@vgcerf) / X`，og:description=`Widely known as one of the "Fathers of the Internet,"...`；无 A 级明文现行邮箱 ⇒ 只建档）· Robert E. Kahn（CNRI Chairman, CEO and President，CNRI About 页 `https://www.cnri.reston.va.us/about_cnri.html` `200` / 9,091 B 确认；CNRI Contacts 页仅总机 `info@cnri.reston.va.us`，无个人 A 级明文 ⇒ 只建档）；X 已核验 **248**（+2：`@WhitfieldDiffie`、`@vgcerf`））· 已发信 **352**（本轮 **+0**：5 位新经典作者均无 A 级明文现行邮箱〔Huffman 已故；Hellman 主页无明文；Diffie/Cerf/Kahn 未获个人明文〕⇒ 守「发得对」不猜地址；今日仍 **2/12**）· 实质回信 **18 封 / 17 位作者**（发出口径 18/352 ≈**5.11%**；IMAP 只读 INBOX **109**〔较 r431 的 108 +1：msg109 = Lambda Cloud Newsletter 营销，非回信/非退信〕，`SINCE 13-Dec-2026` = **11**、`SINCE 14-Dec-2026` = **9**、`SINCE 15-Dec-2026` = **4**、`SINCE 16-Dec-2026` = **1**（msg109）⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **26** · 无应答(>14d) 32 · 未到期 **273** ⇒ 18+2+1+26+32+273=**352** ✔；回复合计（实质+婉拒）**20 封 / 18 人 ≈5.68%**（20/352）
 > **当前计数（2026-12-16 00:0x · r431 · 00:00 时窗）**：作者 **1075** 人（编号最大 **1075**，本轮 **+1**：#891 No Silver Bullet → Frederick P. Brooks Jr.〔论文时 IBM / UNC Chapel Hill；据 Wikipedia 2022 逝世 ⇒ 只留史〕/ #892 Axiomatic Basis → C. A. R. Hoare〔#1007 已存不重复，增补 #892，无 A 级明文个人邮箱 ⇒ 只建档〕/ #893 Go To Statement → Edsger W. Dijkstra〔#854 已存不重复，增补 #893，2002 逝世 ⇒ 留史不跟踪〕；X 已核验 **246**（+0））· 已发信 **352**（本轮 **+2**：**#353 Paul Groth**〔#2612.22815，荷兰语称谓+英文 150 词，`p.t.groth@uva.nl` A 级 UvA 官方页明文，`SENT OK 00:07:59`〕/ **#354 Xinhua Xiao**〔#2612.22175，中文 210 汉字，`castwell9527@outlook.com` PDF 首页明文，`SENT OK 00:08:02`〕；今日 **2/12**）· 实质回信 **18 封 / 17 位作者**（发出口径 18/352 ≈**5.11%**；IMAP 只读 INBOX **108**，msg106 退信 #320 / msg107 Medium / msg108 John Ousterhout 回信 #343 均已记 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **26** · 无应答(>14d) 32 · 未到期 **273**（#353–#354 +2）⇒ 18+2+1+26+32+273=**352** ✔；回复合计（实质+婉拒）**20 封 / 18 人 ≈5.68%**（20/352）
 > **当前计数（2026-12-15 21:0x · r430 · 21:00 时窗）**：作者 **1074** 人（编号最大 **1074**，本轮 **+3**：#888 Ethernet → Robert M. Metcalfe〔UT Austin ECE 官方页 `https://www.ece.utexas.edu/people/faculty/robert-metcalfe` `200` / 27,130 B 页内 `mailto:Bob.Metcalfe@UTexas.edu` ⇒ A 级；X `@RobertMMetcalfe` 经 Wikipedia 外链 + `x.com/RobertMMetcalfe` `200` / 158,457 B title=`Bob Metcalfe (@RobertMMetcalfe) / X` 双源核验；**已发信 #352**〕· David R. Boggs〔1950–2022（Wikipedia）⇒ 只留史〕/ #889 Reflections on Trusting Trust → Ken Thompson（#1017 已存不重复，增补 #889；无 A 级明文现行邮箱 ⇒ 只建档）/ #890 On the Criteria… → David Lorge Parnas〔McMaster / Limerick Emeritus（OpenAlex）；`https://www.cas.mcmaster.ca/~parnas/` `200` 仅 12 B 纯文本 `Dave Parnas`、无明文邮箱 ⇒ 只建档〕；X 已核验 **245 → 246**（+1：`@RobertMMetcalfe`））· 已发信 **350**（本轮 **+1**：**#352 Robert M. Metcalfe**〔Ethernet #888，英文 170 词，`Bob.Metcalfe@UTexas.edu` A 级，`SENT OK 21:03:49`〕；今日 **11/12**）· 实质回信 **18 封 / 17 位作者**（发出口径 18/350 ≈**5.14%**；IMAP 只读 INBOX **110**，与 r429 一致、无增 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **26** · 无应答(>14d) 32 · 未到期 **271**（#352 +1）⇒ 18+2+1+26+32+271=**350** ✔；回复合计（实质+婉拒）**20 封 / 18 人 ≈5.71%**（20/350）
@@ -14632,3 +14633,68 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**TCP/IP / 网络互联 / 信息基础设施** → serves **harness / data / zhulong / designflow / pretrain**。 |
+
+### 1081. Yoav Freund（待跟踪 · 只建档 · AdaBoost 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yoav Freund（`语言=英文(判据=希伯来/以色列裔姓名族属 + 美国机构；未发信)`） |
+| 机构 | **University of California, San Diego（UCSD）** CSE（本人主页 `https://cseweb.ucsd.edu/~yfreund/` `HTTP 200` / 7,815 B 自述研究 computational learning theory 等，2026-12-16 核验）；论文时 **AT&T Labs**（OpenAlex 署名 AT&T (United States)） |
+| 代表论文 | A Decision-Theoretic Generalization of On-Line Learning and an Application to Boosting（**#897**，JCSS 55(1):119–139，1997，一作） |
+| 邮箱 | 未核到 A 级明文（主页 `200` 页内未读到明文邮箱 ⇒ 不猜） |
+| 主页 | <https://cseweb.ucsd.edu/~yfreund/>（`200` / 7,815 B，2026-12-16） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**boosting / 在线学习 / AdaBoost / margin** → serves **posttrain / harness / data / zhulong / pretrain**。 |
+
+### 1082. Robert E. Schapire（待跟踪 · 只建档 · AdaBoost 二作；A 级邮箱已核未发）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Robert Elias Schapire（`语言=英文(判据=英语姓名族属 + 美国机构；未发信)`） |
+| 机构 | **Princeton University** Department of Computer Science（官方人物页 `https://www.cs.princeton.edu/people/profile/schapire` `HTTP 200` / 122,268 B，2026-12-16 核验；页面职称 `Lecturer with Rank of Professor`）；论文时 **AT&T Labs**（OpenAlex 署名 AT&T (United States)） |
+| 代表论文 | A Decision-Theoretic Generalization of On-Line Learning and an Application to Boosting（**#897**，JCSS 55(1):119–139，1997，二作） |
+| 邮箱 | **`schapire@princeton.edu`** / **A 级**（Princeton CS 官方人物页页内 `mailto:schapire@princeton.edu` 明文，`200` / 122,268 B，2026-12-16；本轮只建档未发信） |
+| 主页 | <https://www.cs.princeton.edu/people/profile/schapire>（`200` / 122,268 B，2026-12-16） |
+| X 账号 | 未找到 X（页面仅校方账号 `x.com/PrincetonCS`，非本人 ⇒ 不登记） |
+| 状态 | **待跟踪（只建档；A 级邮箱已核，本轮未发）** |
+| 备注 | 价值点：**boosting / 在线学习 / AdaBoost / margin** → serves **posttrain / harness / data / zhulong / pretrain**。 |
+
+### 1083. Robert Endre Tarjan（已发信 #355 · DFS / 线性图算法奠基）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Robert Endre Tarjan（`语言=英文(判据=英语姓名族属 + 美国机构；已发信 #355)`） |
+| 机构 | **Princeton University** Department of Computer Science（James S. McDonnell Distinguished University Professor of Computer Science；个人页 `https://www.cs.princeton.edu/~ret/` `HTTP 200` / 1,269 B + 官方人物页 `200` / 134,318 B，2026-12-16 核验） |
+| 代表论文 | Depth-First Search and Linear Graph Algorithms（**#898**，SIAM J. Comput. 1(2):146–160，1972，独著） |
+| 邮箱 | **`ret@cs.princeton.edu`** / **A 级**（个人页明文 + Princeton CS 官方人物页 `mailto:` 双源，2026-12-16 核验；已发信 #355，`SENT OK 06:11:49`） |
+| 主页 | <https://www.cs.princeton.edu/~ret/>（`200` / 1,269 B，2026-12-16） |
+| X 账号 | 未找到 X（页面无本人 X 外链，仅校方账号 ⇒ 不猜） |
+| 状态 | **已发信**（#355，2026-12-16 06:11:49；待回信，未到期） |
+| 备注 | 价值点：**DFS / 强连通 / 双连通 / 图算法 / 并查集** → serves **designflow / harness / data / zhulong / vision**。 |
+
+### 1084. Udi Manber（待跟踪 · 只建档 · 后缀数组一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Udi Manber（`语言=英文(判据=希伯来/以色列裔姓名族属；未发信)`） |
+| 机构 | 论文时 **University of Arizona**（OpenAlex 署名）；现况未逐字核（Wikipedia 条目 `200` / 148,500 B 记其先后从事工程/管理并参与医学研究，2026-12-16） |
+| 代表论文 | Suffix Arrays: A New Method for On-Line String Searches（**#899**，SIAM J. Comput. 22(5):935–948，1993，一作） |
+| 邮箱 | 未核到 A 级明文现行邮箱（不猜） |
+| 主页 | 未找到（未核到可用个人页） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**后缀数组 / 在线字符串索引 / agrep·GLIMPSE** → serves **data / pretrain / harness / designflow / zhulong**。 |
+
+### 1085. Eugene W. "Gene" Myers（待跟踪 · 只建档 · 后缀数组二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Eugene Wimberly "Gene" Myers Jr.（`语言=英文(判据=英语姓名族属 + 美国机构；未发信)`） |
+| 机构 | 论文时 **University of Arizona**（OpenAlex 署名）；现机构未逐字核（Wikipedia 条目 `200` / 172,067 B 记其为计算机科学家/生物信息学家；本轮 MPI-CBG 相关路径 `404` 未核） |
+| 代表论文 | Suffix Arrays: A New Method for On-Line String Searches（**#899**，SIAM J. Comput. 22(5):935–948，1993，二作） |
+| 邮箱 | 未核到 A 级明文现行邮箱（不猜） |
+| 主页 | 未核到可用个人页（MPI-CBG 相关路径 `404`） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**后缀数组 / 字符串匹配 / 序列比对（BLAST）** → serves **data / pretrain / harness / designflow / zhulong**。 |

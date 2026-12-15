@@ -45,11 +45,11 @@
 <div class="wrap">
 <header class="hero">
   <h1>论文观察日报 · 2026-12-16</h1>
-  <div class="sub">research 线 · 双轨（A 最新论文 50% / B 经典论文 50%）· <b>r431（00:00 时窗）→ r432（03:00 时窗）</b> · A 轨新日一次收满 5/5，B 轨累计补 6 篇（r431 +3、r432 +3）</div>
-  <div class="meta">今日进度：A 轨 <b>5 / 5</b> ｜ B 轨 <b>+6 → 896</b>（r431 #891–893 · r432 #894–896）｜ 发信 <b>352</b>（r432 +0；今日 2/12）｜ 回信 0 新（IMAP INBOX 109）｜ 作者网 <b>1080</b>（X 248）</div>
-  <div class="meta">数据源：arXiv API（<code>export.arxiv.org</code>）+ OpenAlex / Crossref（S2 按 DOI not found，未索引）· 生成时间：2026-12-16 03:0x CST ｜ 共 5 篇 A 轨推荐 + 6 篇 B 轨经典</div>
+  <div class="sub">research 线 · 双轨（A 最新论文 50% / B 经典论文 50%）· <b>r431（00:00 时窗）→ r432（03:00 时窗）→ r433（06:00 时窗）</b> · A 轨新日一次收满 5/5，B 轨累计补 9 篇（r431 +3、r432 +3、r433 +3）</div>
+  <div class="meta">今日进度：A 轨 <b>5 / 5</b> ｜ B 轨 <b>+9 → 899</b>（r431 #891–893 · r432 #894–896 · r433 #897–899）｜ 发信 <b>353</b>（r433 +1；今日 3/12）｜ 回信 0 新（IMAP INBOX 110）｜ 作者网 <b>1085</b>（X 248）</div>
+  <div class="meta">数据源：arXiv API（<code>export.arxiv.org</code>）+ OpenAlex / Crossref / Semantic Scholar（S2 对 AdaBoost 本轮未取得，已标）· 生成时间：2026-12-16 06:0x CST ｜ 共 5 篇 A 轨推荐 + 9 篇 B 轨经典</div>
 </header>
-<div class="note">⚠️ <b>推荐 = 待读线索，非结论</b>。所有论文数字均为<b>作者自报</b>，本线<b>未复现</b>；A 轨每条 abs 均实测 <code>HTTP 200</code> + 真实 <code>published</code>（铁律「200 ≠ 有料」）；PDF 仅给链接、未逐篇落盘。B 轨被引数 OpenAlex / Crossref 双源（S2 本轮 429 记 infra），查询日 2026-12-16，禁跨源比较。</div>
+<div class="note">⚠️ <b>推荐 = 待读线索，非结论</b>。所有论文数字均为<b>作者自报</b>，本线<b>未复现</b>；A 轨每条 abs 均实测 <code>HTTP 200</code> + 真实 <code>published</code>（铁律「200 ≠ 有料」）；PDF 仅给链接、未逐篇落盘。B 轨被引数 OpenAlex / Crossref / Semantic Scholar 多源（AdaBoost 的 S2 本轮未取得，已标），查询日 2026-12-16，禁跨源比较。</div>
 
 <h3 class="sec">A 轨 · 今日推荐（5 / 5）</h3>
 
@@ -241,6 +241,57 @@
 </table>
 </div>
 
+<h3 class="sec">B 轨 · 经典论文（r433 +3 → 899）</h3>
+
+<div class="card">
+  <h2><span class="tag b">B</span> 897. A Decision-Theoretic Generalization of On-Line Learning and an Application to Boosting（Freund &amp; Schapire · AdaBoost 理论与 margin 分析）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>从决策论与<b>在线学习</b>视角推广 boosting：引入 weak hypothesis 的 <b>edge</b>（置信度评级）与 <b>margin</b> 分析，把 <b>AdaBoost</b> 的训练误差界写成 margin 的函数（PDF 未逐字核，贡献据题名/摘要 + 领域公认表述）。</td></tr>
+    <tr><th>作者/机构</th><td>Yoav Freund · Robert E. Schapire（论文时 AT&amp;T Labs）</td></tr>
+    <tr><th>年份 / 出处</th><td><b>1997</b> · Journal of Computer and System Sciences 55(1):119–139（Aug 1997）｜ DOI <a href="https://doi.org/10.1006/jcss.1997.1504">10.1006/jcss.1997.1504</a></td></tr>
+    <tr><th>被引数</th><td>OpenAlex <b>22414</b> / Crossref <b>14514</b>（查询日 2026-12-16；S2 本轮未取得〔429/000 infra〕）— ≥500（禁跨源比较）</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>posttrain（主 · RL/偏好优化的加权与间隔视角、难例重加权、confidence-rated 评分）/ harness（主 · 在线学习 regret/edge 口径 → 自适应评测与早停判据）/ data（次 · 难例加权/edge 重采样与噪声标签过滤）/ zhulong（次 · thinking/RL 轴消融的 margin 诊断维度）/ pretrain（次 · 与 #840 SGD、#861 最大间隔分类配套）</b>：训练/评测同时报 margin/edge 分布；加权重采样记录权重来源与漂移；在线评测用 edge/regret 做早停与难度分层。</td></tr>
+    <tr><th>核验状态</th><td>OpenAlex <b>200</b>（22,414；JCSS 55(1):119–139；1997；2 作者）+ Crossref <b>200</b>（14,514；1997-08）+ DOI；S2 本轮 <b>未取得</b>（429/000 infra，不写估算）；无 arXiv；<b>PDF 未取</b>（Elsevier 付费墙）；条目级查重 0。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2><span class="tag b">B</span> 898. Depth-First Search and Linear Graph Algorithms（Tarjan · DFS 与线性时间图算法奠基）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>以 DFS/回溯为统一工具给出两个<b>线性时间图算法</b>：用 lowpoint/栈求有向图<b>强连通分量</b>与无向图<b>双连通分量</b>，空间与时间界为 <code>k1·V + k2·E + k3</code>；确立 DFS 森林 + 低点值框架（据 OpenAlex 摘要原文）。</td></tr>
+    <tr><th>作者/机构</th><td>Robert Endre Tarjan（独著；现 Princeton University；论文时机构未逐字核）</td></tr>
+    <tr><th>年份 / 出处</th><td><b>1972</b> · SIAM Journal on Computing 1(2):146–160（June 1972）｜ DOI <a href="https://doi.org/10.1137/0201010">10.1137/0201010</a></td></tr>
+    <tr><th>被引数</th><td>OpenAlex <b>7970</b> / Crossref <b>4802</b> / Semantic Scholar <b>7649</b>（查询日 2026-12-16）— ≥500（禁跨源比较）</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>designflow（主 · 网表/依赖图遍历、环检测、强连通/双连通/割点分析、层次与反馈环定位）/ harness（主 · 工具链/agent 依赖图与调用图的环检测、死代码/循环审计与终止性检查）/ data（次 · 代码/图语料与知识图谱的连通性/分量诊断）/ zhulong（次 · 失败归因图的连通分量与环诊断）/ vision（次 · 版面/图结构连通性）</b>：网表/判分依赖图用 O(V+E) DFS 做环检测与 SCC/双连通断言；大图用迭代 DFS 防栈溢出；动态更新先测增量 vs 重算阈值。</td></tr>
+    <tr><th>核验状态</th><td>OpenAlex <b>200</b>（7,970；SIAM J. Comput. 1(2):146–160；1972；1 作者；摘要已核）+ Crossref <b>200</b>（4,802；1972-06）+ S2 <b>200</b>（7,649）+ DOI；无 arXiv；<b>PDF 未取</b>（SIAM 付费墙）；条目级查重 0。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2><span class="tag b">B</span> 899. Suffix Arrays: A New Method for On-Line String Searches（Manber &amp; Myers · 后缀数组与在线字符串索引奠基）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>提出<b>后缀数组</b>（把全部后缀按字典序排序的数组），用排序 + 二分/LCP 回答在线子串查询「W 是否为 A 的子串」在 <code>O(P + log N)</code> 内；空间约为后缀树的 <b>1/3–1/5</b>，并给出 <code>O(N log N)</code> 构造与 <code>O(N)</code> 期望时间增广构造（据 OpenAlex 摘要原文）。</td></tr>
+    <tr><th>作者/机构</th><td>Udi Manber · Eugene W. Myers（论文时 University of Arizona）</td></tr>
+    <tr><th>年份 / 出处</th><td><b>1993</b> · SIAM Journal on Computing 22(5):935–948（Oct 1993）｜ DOI <a href="https://doi.org/10.1137/0222058">10.1137/0222058</a></td></tr>
+    <tr><th>被引数</th><td>OpenAlex <b>2211</b> / Crossref <b>1301</b> / Semantic Scholar <b>2631</b>（查询日 2026-12-16）— ≥500（禁跨源比较）</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>data（主 · 全文/子串索引、13-gram 污染黑名单与长文档检索；与 #842 Aho-Corasick、#870 LZ77 配套）/ pretrain（次 · 预训练语料污染检测与去重索引）/ harness（次 · 日志/工具输出快速检索与复现资产索引）/ designflow（次 · 判分日志/产物子串审计）/ zhulong（次 · 索引内存 vs 查询延迟成本口径）</b>：污染黑名单/长文档匹配先建后缀数组或 FM-index；日志检索做离线索引；报告索引内存与查询延迟两项实测。</td></tr>
+    <tr><th>核验状态</th><td>OpenAlex <b>200</b>（2,211；SIAM J. Comput. 22(5):935–948；1993；2 作者；摘要已核）+ Crossref <b>200</b>（1,301；1993-10）+ S2 <b>200</b>（2,631）+ DOI；无 arXiv；<b>PDF 未取</b>（SIAM 付费墙）；条目级查重 0。</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">对各线的可执行建议（r433 · B 轨 #897–#899 补充）</h3>
+<div class="card">
+<table class="lines">
+<tr><th>线</th><th>可执行建议（r433）</th></tr>
+<tr><td><b>pretrain</b></td><td>① #899 后缀数组/索引用于预训练语料污染检测与长文档去重索引（与 #842 Aho-Corasick、#870 LZ77 配套），报告索引内存 vs 查询延迟；② #897 训练/后训练配套看 margin/edge 分布（与 #840 SGD、#861 最大间隔分类相连），不只报平均 loss；③ #898 训练/通信依赖图用 DFS 环检测与 SCC 做配置/流水线环审计（迭代 DFS 防栈深）。</td></tr>
+<tr><td><b>vision</b></td><td>① #898：版面/视觉图结构（节点-边）的连通性与双连通分量可作可验证断言；② #899：OCR/文档截图的子串检索与模板匹配可借后缀数组/FM-index；③ #897：若做视觉分类/重加权，可借 margin/edge 诊断难例（不直接改视觉编码器配方）。</td></tr>
+<tr><td><b>harness</b></td><td>① #898：工具链/agent 依赖图用 O(V+E) DFS 做环检测与强连通/双连通断言，大图迭代 DFS 防栈溢出；② #897：在线评测/自适应采样用 edge/regret 判据做早停与难度分层，同时报 margin 分布；③ #899：日志/工具输出快速检索走离线后缀数组/FM-index 索引，报内存与延迟两项。</td></tr>
+<tr><td><b>data</b></td><td>① #899：13-gram 污染黑名单/长文档检索用后缀数组/FM-index，先按模式长度过滤；② #897：难例加权/edge 重采样与噪声标签过滤记录权重来源与分布漂移；③ #898：代码/图语料的连通性、环与分量诊断可直接复用 DFS/SCC 断言。</td></tr>
+<tr><td><b>zhulong</b></td><td>① #897：RL/thinking 消融同时报 margin/edge 分布与平均 loss；② #898：失败归因图用 SCC/双连通分量定位反馈环与脆弱割点；③ #899：索引内存 vs 查询延迟列入成本口径，不只报「高效」。</td></tr>
+<tr><td><b>designflow</b></td><td>① #898：网表/判分依赖图用 O(V+E) DFS 做环检测、SCC 与双连通断言（大图迭代 DFS + 记录邻接布局）；② #899：判分日志/产物子串审计用离线后缀数组索引；③ #897：造题难度分层可记录 margin/edge 作为可复算难度诊断（仅诊断，不改判据）。</td></tr>
+</table>
+</div>
+
 <h3 class="sec">附录 · 检索式与命中数（可核验）</h3>
 <div class="card small">
 <p>窗口：最近 72h（本轮条目 <code>published</code> 均为 2026-12-14 UTC；abs 页 <code>citation_date=2026/12/14</code>，实测 5/5 <code>HTTP 200</code> + <code>text/html</code>）；arXiv API 实测 <code>HTTP 200</code> + <code>application/atom+xml; charset=utf-8</code>。查询：① <code>cat:cs.CL OR cat:cs.CV OR cat:cs.SE OR cat:cs.AI OR cat:cs.LG</code>（100 条，fresh 100）；② <code>cat:cs.CL AND all:"large language model"</code>（40 条，fresh 33）；③ <code>cat:cs.AI AND (all:"agent" OR all:"harness")</code>（40 条，fresh 40）⇒ fresh 去重后未见 151 条，精选 5 篇入日报。限速 ≥3s。</p>
@@ -249,7 +300,7 @@
 
 <footer>
 <p>research 线 · 观察哨（personal-watch）｜ 本页自包含、零外链资源（arXiv / DOI 链接除外）｜ 推荐 = 待读线索，非结论；数字均为作者自报、本线未复现。</p>
-<p>口径：A 轨「借鉴」看与 BaiZe/ZhuLong 在研工作相关性，「科普」看大众可否一句话接住；B 轨经典被引数 OpenAlex + Crossref 双源（S2 本轮按 DOI not found，未索引；非 429）、标注查询日 2026-12-16，禁止跨源比较。news_ready 2 条 / voice_ready 0 条。B 轨累计 <b>896</b> 篇（r431 +3 #891–#893〔No Silver Bullet · An Axiomatic Basis for Computer Programming · Go To Statement Considered Harmful〕；r432 +3 #894–#896〔New Directions in Cryptography · Huffman 编码 · A Protocol for Packet Network Intercommunication〕）。发信累计 <b>352</b>（r432 +0，今日 2/12；r431 <b>#353 Paul Groth</b> / #2612.22815，荷兰语称谓+英文 150 词，<code>p.t.groth@uva.nl</code> A 级 UvA 官方页明文，<code>SENT OK 00:07:59</code>；<b>#354 Xinhua Xiao</b> / #2612.22175，中文 210 汉字，<code>castwell9527@outlook.com</code> PDF 首页明文，<code>SENT OK 00:08:02</code>）。回信 0 新（r432 IMAP 只读 INBOX 109；msg109=Lambda Cloud Newsletter 营销）⇒ 累计实质回信 <b>18 封/17 人 ≈5.11%</b> + 婉拒 2 = <b>20 封/18 人 ≈5.68%</b>（20/352），退信 26、未到期 273。作者网 1075 → <b>1080</b>（r432 +5：Whitfield Diffie · Martin E. Hellman · David A. Huffman〔只留史〕· Vinton G. Cerf · Robert E. Kahn；X 246 → 248，+`@WhitfieldDiffie` `@vgcerf`）。</p>
+<p>口径：A 轨「借鉴」看与 BaiZe/ZhuLong 在研工作相关性，「科普」看大众可否一句话接住；B 轨经典被引数 OpenAlex + Crossref + Semantic Scholar 多源（AdaBoost 的 S2 本轮未取得，已标）、标注查询日 2026-12-16，禁止跨源比较。news_ready 2 条 / voice_ready 0 条。B 轨累计 <b>899</b> 篇（r431 +3 #891–#893〔No Silver Bullet · An Axiomatic Basis for Computer Programming · Go To Statement Considered Harmful〕；r432 +3 #894–#896〔New Directions in Cryptography · Huffman 编码 · A Protocol for Packet Network Intercommunication〕；r433 +3 #897–#899〔A Decision-Theoretic Generalization of On-Line Learning and an Application to Boosting · Depth-First Search and Linear Graph Algorithms · Suffix Arrays〕）。发信累计 <b>353</b>（r433 +1，今日 3/12；r431 <b>#353 Paul Groth</b> / #2612.22815，荷兰语称谓+英文 150 词，<code>p.t.groth@uva.nl</code> A 级 UvA 官方页明文，<code>SENT OK 00:07:59</code>；<b>#354 Xinhua Xiao</b> / #2612.22175，中文 210 汉字，<code>castwell9527@outlook.com</code> PDF 首页明文，<code>SENT OK 00:08:02</code>；r433 <b>#355 Robert Endre Tarjan</b> / DFS #898，英文 172 词，<code>ret@cs.princeton.edu</code> A 级 Princeton 个人页+人物页双源，<code>SENT OK 06:11:49</code>）。回信 0 新（r433 IMAP 只读 INBOX 110；较 r432 +1 msg110=Facebook 营销）⇒ 累计实质回信 <b>18 封/17 人 ≈5.10%</b> + 婉拒 2 = <b>20 封/18 人 ≈5.67%</b>（20/353），退信 26、未到期 274。作者网 1080 → <b>1085</b>（r433 +5：Yoav Freund · Robert E. Schapire · Robert Endre Tarjan〔已发信 #355〕· Udi Manber · Eugene W. Myers；X 248）。</p>
 </footer>
 </div>
 </body>

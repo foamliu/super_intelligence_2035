@@ -9,6 +9,8 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
+**本轮快照（r433）**：累计 **899** 条（**r433 · 2026-12-16 06:0x +3 → 899**（承接 r432 的 #894–#896 = 896；B 轨补「boosting / 集成学习理论 / 深度优先搜索与线性图算法 / 后缀数组与在线字符串索引」三处真空白，均非 arXiv、OpenAlex + Crossref + Semantic Scholar 三源被引 + DOI〔AdaBoost 的 S2 本轮未取得，已标〕、条目级查重 0 命中）：#897 A Decision-Theoretic Generalization of On-Line Learning and an Application to Boosting〔Freund & Schapire〕`10.1006/jcss.1997.1504`（OA **22414** / CR **14514**，JCSS 55(1):119–139，1997；boosting 的决策论/在线学习推广 + margin 分析）· #898 Depth-First Search and Linear Graph Algorithms〔Tarjan〕`10.1137/0201010`（OA **7970** / CR **4802** / S2 **7649**，SIAM J. Comput. 1(2):146–160，1972；DFS + O(V+E) 线性时间求 SCC/双连通分量）· #899 Suffix Arrays: A New Method for On-Line String Searches〔Manber & Myers〕`10.1137/0222058`（OA **2211** / CR **1301** / S2 **2631**，SIAM J. Comput. 22(5):935–948，1993；后缀数组 + O(P+log N) 在线子串查询，空间约为后缀树 1/3–1/5））
+
 **本轮快照（r431）**：累计 **893** 条（**r431 · 2026-12-16 00:0x +3 → 893**（承接 r430 的 #888–#890 = 890；B 轨补「软件工程本质困难 / 程序公理语义与 Hoare 逻辑 / goto 与结构化控制流」三处真空白，均非 arXiv、OpenAlex + Crossref 双源被引 + DOI（Semantic Scholar 本轮 `429` 记 infra，未查）、条目级查重 0 命中）：No Silver Bullet — Essence and Accidents of Software Engineering〔Frederick P. Brooks Jr.〕`10.1109/MC.1987.1663532`（OA **4024** / CR **1838**，IEEE Computer 20(4):10–19，1987-04；区分软件开发的本质困难（complexity/conformity/changeability/invisibility）与偶然困难，论证不存在单一「银弹」，并列出 buy vs build、需求精化、快速原型、增量开发等有希望的攻击方向；≥500，harness/designflow/zhulong/data） / An Axiomatic Basis for Computer Programming〔C. A. R. Hoare〕`10.1145/363235.363259`（OA **6688** / CR **3925**，CACM 12(10):576–580，1969-10；以公理化方法给赋值/迭代/推论等程序构造定义公理与推理规则 `{P}C{Q}`，把程序正确性化为可推演规格，Hoare 逻辑奠基；≥500，harness/designflow/zhulong） / Letters to the editor: go to statement considered harmful〔Edsger W. Dijkstra〕`10.1145/362929.362947`（OA **1398** / CR **775**，CACM 11(3):147–148，1968-03；主张 goto 破坏程序文本与动态执行过程之间的坐标对应、增加正确性推理难度，倡导结构化控制流；≥500，designflow/harness/data/zhulong）；本轮归属：harness +3 · designflow +3 · zhulong +3 · data +2 · pretrain/posttrain/vision +0）
 
 **本轮快照（r430）**：累计 **890** 条（**r430 · 2026-12-15 21:0x +3 → 890**（承接 r429 的 #885–#887 = 887；B 轨补「局域网分布式分组交换以太网 / 编译器与工具链信任（特洛伊木马）/ 模块分解与信息隐藏」三处真空白，均非 arXiv、OpenAlex + Semantic Scholar 双源被引 + DOI（Crossref 本轮 `429` 记 infra，未查）、条目级查重 0 命中）：Ethernet: distributed packet switching for local computer networks〔Metcalfe & Boggs〕`10.1145/360248.360253`（OA **1815** / S2 **874**〔S2 记年 1988 异常，已标〕，CACM 19(7):395–404，1976-07；被动广播介质 Ether 无中心控制 + 受控统计仲裁 + 接收端地址识别；100 节点 / 1 km 同轴电缆实测 + 重负载性能模型 + 差错控制协议；≥500，harness/data/zhulong/designflow） / Reflections on Trusting Trust〔Ken Thompson〕`10.1145/358198.358210`（OA **883** / S2 **791**，CACM 27(8):761–763，1984-08；1983 ACM 图灵奖演讲：自举编译器后门思想实验，源码可读仍可能藏木马，信任必须落到写软件的人/工具链供应链；≥500，harness/designflow/data/zhulong） / On the criteria to be used in decomposing systems into modules〔David Lorge Parnas〕`10.1145/361598.361623`（OA **5682** / S2 **5203**，CACM 15(12):1053–1058，1972-12；以一个系统设计问题对比常规/非常规分解，按『信息隐藏』（把可能变化的设计决策封在模块内）划分模块，提升灵活性与可理解性，指出常规子程序式实现会低效并给替代方案；≥500，harness/designflow/data/zhulong）；本轮归属：harness +3 · data +3 · zhulong +3 · designflow +3 · pretrain/posttrain/vision +0）
@@ -14630,3 +14632,48 @@
 | 与我们工作的关系 | **harness（主 · 分布式工具调用/沙箱的端到端协议、重传/流控与超时语义；与 #827 端到端论证配套）/ data（主 · 跨节点数据分片、重组与搬运口径）/ zhulong（次 · 分布式评测通信成本与失败分类 infra vs 能力）/ designflow（次 · 多节点判分环境的网络假设要写清）/ pretrain（次 · 多机训练通信的端到端语义）**。<b>动作</b>：① 把「网络内不可靠、端到端按序交付」写进 harness 故障模型，区分 infra 失败与模型能力；② 分布式评测的重跑/超时/重传参数固定并记录；③ 与 #827 端到端论证、#888 Ethernet 组成「链路 → 网络互联 → 端到端语义」轴。 |
 | 首次收录 | **2026-12-16**（r432 · 03:0x） |
 | 核验状态 | OpenAlex **`200`**（1,271；IEEE Trans. Commun. 22(5):637–648；1974；2 作者）+ Crossref **`200`**（553；1974-05）+ DOI；Semantic Scholar 按 DOI **`not found`**（未索引，非 429）；无 arXiv；**PDF 未取**（IEEE 付费墙）；条目级查重 0（`Packet Network Intercommunication` / `1092259` / `Cerf` 均 0；`Kahn` 在别处为 Kahneman 等，不冲突）。 |
+
+## 897. A Decision-Theoretic Generalization of On-Line Learning and an Application to Boosting（Freund & Schapire · AdaBoost 理论与 margin 分析）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | A Decision-Theoretic Generalization of On-Line Learning and an Application to Boosting |
+| 作者（前 3） | Yoav Freund · Robert E. Schapire（**共 2 位**；论文时 **AT&T Labs**〔OpenAlex 署名 AT&T (United States)〕） |
+| 年份 | **1997** |
+| 会议 / 期刊 | **Journal of Computer and System Sciences（JCSS）** 55(1):119–139（Aug 1997；DOI `10.1006/jcss.1997.1504`） |
+| 被引数 | **22414**（OpenAlex `200`，查询日 **2026-12-16**；Crossref **14514**；Semantic Scholar 本轮未取得〔429/000 infra，不写估算〕）— ≥500（⚠️ 双源口径不同，禁跨源比较） |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1006/jcss.1997.1504> |
+| 一句话贡献 | 从决策论与**在线学习**视角推广 boosting：引入 weak hypothesis 的 **edge**（置信度评级）与 **margin** 分析，把 **AdaBoost** 的训练误差界写成 margin 的函数，说明只要弱学习器略优于随机猜测（edge 为正）即可持续改善；成为提升方法与 margin 理论的源头之一（PDF 未逐字核，贡献据题名/摘要 + 领域公认表述）。 |
+| 与我们工作的关系 | **posttrain（主 · RL/偏好优化的加权与间隔视角、难例重加权、confidence-rated 评分）/ harness（主 · 在线学习 regret/edge 口径 → 自适应评测与早停判据）/ data（次 · 难例加权/edge 重采样与噪声标签过滤）/ zhulong（次 · thinking/RL 轴消融的 margin 诊断维度）/ pretrain（次 · 与 #840 SGD、#861 最大间隔分类配套）**。<b>动作</b>：① 报告 RL/偏好训练时同时给 margin/edge 分布，不只报平均 loss；② 加权重采样记录权重来源与分布漂移；③ 在线评测/训练用 edge/regret 判据做早停与难度分层。 |
+| 首次收录 | **2026-12-16**（r433 · 06:0x） |
+| 核验状态 | OpenAlex **`200`**（22,414；JCSS 55(1):119–139；1997；2 作者）+ Crossref **`200`**（14,514；1997-08）+ DOI；Semantic Scholar 本轮**未取得**（429/000 infra，不写估算）；无 arXiv；**PDF 未取**（Elsevier 付费墙）；条目级查重 0（`Decision-Theoretic` / `jcss.1997.1504` / `Freund` 均 0）。 |
+
+## 898. Depth-First Search and Linear Graph Algorithms（Tarjan · DFS 与线性时间图算法奠基）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Depth-First Search and Linear Graph Algorithms |
+| 作者（前 3） | Robert Endre Tarjan（**独著**；论文时机构未逐字核〔OpenAlex 空〕；现 Princeton University 作者档 #1083） |
+| 年份 | **1972** |
+| 会议 / 期刊 | **SIAM Journal on Computing** 1(2):146–160（June 1972；DOI `10.1137/0201010`） |
+| 被引数 | **7970**（OpenAlex `200`，查询日 **2026-12-16**；Crossref **4802**；Semantic Scholar **7649**）— ≥500（⚠️ 三源口径不同，禁跨源比较） |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1137/0201010> |
+| 一句话贡献 | 以 DFS/回溯为统一工具给出两个**线性时间图算法**：用 lowpoint/栈求有向图**强连通分量**与无向图**双连通分量**，空间与时间界为 `k1·V + k2·E + k3`；确立 DFS 森林 + 低点值作为图算法的基本框架（据 OpenAlex 摘要原文）。 |
+| 与我们工作的关系 | **designflow（主 · 网表/依赖图遍历、环检测、强连通/双连通/割点分析、层次与反馈环定位）/ harness（主 · 工具链/agent 依赖图与调用图的环检测、死代码/循环审计与终止性检查）/ data（次 · 代码/图语料与知识图谱的连通性/分量诊断）/ zhulong（次 · 失败归因图的连通分量与环诊断）/ vision（次 · 版面/图结构连通性）**。<b>动作</b>：① 网表/判分依赖图用 O(V+E) DFS 做环检测与强连通/双连通断言；② 大型图用迭代 DFS 防递归栈溢出并记录邻接表布局；③ 动态图更新时先测「增量维护 vs 全量重算」阈值再选方案。 |
+| 首次收录 | **2026-12-16**（r433 · 06:0x） |
+| 核验状态 | OpenAlex **`200`**（7,970；SIAM J. Comput. 1(2):146–160；1972；1 作者；**摘要已核**）+ Crossref **`200`**（4,802；1972-06）+ Semantic Scholar **`200`**（7,649）+ DOI；无 arXiv；**PDF 未取**（SIAM 付费墙）；条目级查重 0（`Depth-First Search` / `0201010` / `Tarjan` 均 0）。 |
+
+## 899. Suffix Arrays: A New Method for On-Line String Searches（Manber & Myers · 后缀数组与在线字符串索引奠基）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Suffix Arrays: A New Method for On-Line String Searches |
+| 作者（前 3） | Udi Manber · Eugene W. Myers（Gene Myers；**共 2 位**；论文时 **University of Arizona**〔OpenAlex 署名〕） |
+| 年份 | **1993** |
+| 会议 / 期刊 | **SIAM Journal on Computing** 22(5):935–948（Oct 1993；DOI `10.1137/0222058`） |
+| 被引数 | **2211**（OpenAlex `200`，查询日 **2026-12-16**；Crossref **1301**；Semantic Scholar **2631**）— ≥500（⚠️ 三源口径不同，禁跨源比较） |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1137/0222058> |
+| 一句话贡献 | 提出**后缀数组**（把全部后缀按字典序排序的数组），用排序 + 二分/LCP 回答在线子串查询「W 是否为 A 的子串」在 `O(P + log N)` 内；空间约为后缀树的 **1/3–1/5**，并给出 `O(N log N)` 构造与 `O(N)` 期望时间增广构造（据 OpenAlex 摘要原文）。 |
+| 与我们工作的关系 | **data（主 · 全文/子串索引、13-gram 污染黑名单与长文档检索；与 #842 Aho-Corasick、#870 LZ77 配套）/ pretrain（次 · 预训练语料污染检测与去重索引）/ harness（次 · 日志/工具输出快速检索与复现资产索引）/ designflow（次 · 判分日志/产物子串审计）/ zhulong（次 · 索引内存 vs 查询延迟成本口径）**。<b>动作</b>：① 污染黑名单/长文档匹配先建后缀数组（或 FM-index）再按模式长度过滤；② 日志检索/失败归因做离线索引，避免每轮全扫；③ 报告索引内存与查询延迟两项实测，不用定性「高效」代替数字。 |
+| 首次收录 | **2026-12-16**（r433 · 06:0x） |
+| 核验状态 | OpenAlex **`200`**（2,211；SIAM J. Comput. 22(5):935–948；1993；2 作者；**摘要已核**）+ Crossref **`200`**（1,301；1993-10）+ Semantic Scholar **`200`**（2,631）+ DOI；无 arXiv；**PDF 未取**（SIAM 付费墙）；条目级查重 0（`Suffix Arrays` / `0222058` / `Manber` 均 0）。 |
