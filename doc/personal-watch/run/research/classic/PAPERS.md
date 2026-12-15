@@ -14399,3 +14399,48 @@
 | 与我们工作的关系 | **harness（主 · 评测沙箱/防作弊 hook 的设计原则：最小权限、失败安全默认、完全仲裁、权限分离、最小公共机制、心理可接受性；agent 工具白名单与审计）/ designflow（主 · PreToolUse 白名单、工具与判分隔离、受保护子系统边界）/ data（次 · 数据访问最小暴露、去污染/最小共享、审计记录）/ zhulong（次 · 公平评测与防泄漏隔离）**。<b>动作</b>：① 每次新增工具/权限按设计原则逐条审计并在报告写明违反项；② 判分器与解题器（以及答案文件）视为不同保护域，能隔离就隔离；③ capability 与中央 ACL 的取舍（撤销难度 vs 更新成本）写成显式配置并测试越权路径。 |
 | 首次收录 | **2026-12-15**（r427 · 12:0x） |
 | 核验状态 | OpenAlex **`200`**（3,319；W2095881341，Proc. IEEE 63(9):1278–1308，1975，2 作者）+ Crossref **`200`**（1,504；Proc. IEEE 63(9):1278–1308，1975，2 作者）+ Semantic Scholar DOI lookup **`200`**（3,292；DBLP `journals/pieee/SaltzerS75`；摘要与 Section I/II/III、capability/ACL、protected subsystems 取自 OpenAlex 摘要重建）；无 arXiv；**PDF 未取**（IEEE 付费墙，S2 `openAccessPdf.status=CLOSED`）；条目级查重 0（`Protection of Information` / `Saltzer` 仅 #915 作者档、无本条论文；`Schroeder` 命中的是 Bianca Schroeder（同名不同人，非本篇作者））。 |
+
+## 882. A Neural Probabilistic Language Model（Bengio et al. · 神经语言模型 / 分布式词表示源头）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | A Neural Probabilistic Language Model |
+| 作者（前 3） | Yoshua Bengio · Réjean Ducharme · Pascal Vincent（共 4 位：+ Christian Jauvin；论文时 Université de Montréal，Département d’Informatique et Recherche Opérationnelle） |
+| 年份 | **2003** |
+| 会议 / 期刊 | **Journal of Machine Learning Research** 3:1137–1155（Feb 2003；DOI `10.1162/153244303322533223`） |
+| 被引数 | **8327**（Semantic Scholar `search/match`，DBLP `journals/jmlr/BengioDVJ03`，查询日 **2026-12-15**；⚠️ 同 DOI 的 S2 DOI lookup 记录为重复条目、显示 547；Crossref DOI 记录元数据异常〔标题即 DOI、无作者、issued 2000、被引 316〕⇒ 不作被引依据；OpenAlex 当日配额耗尽 `429` 未查，记 infra）— ≥500（⚠️ 跨源不可比） |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1162/153244303322533223> ｜ 开放 PDF <https://www.jmlr.org/papers/volume3/bengio03a/bengio03a.pdf> |
+| 一句话贡献 | 针对语言建模的**维度灾难（curse of dimensionality）**，提出同时学习**词的分布式表示（distributed representation）**与**基于这些表示的词序列概率函数**：每个训练句子可对指数级语义邻近句子产生泛化，未见序列若由与已见句子相似的词组成也可获得高概率；在两份文本语料上显著优于当时最好的 n-gram 模型并利用更长上下文；关键词：统计语言建模、人工神经网络、分布式表示、维数灾难。 |
+| 与我们工作的关系 | **pretrain（主 · 神经语言模型 / 分布式词表示的源头：词表示与序列概率联合学习、长度上下文与泛化的关系；n-gram 对照口径）/ data（主 · 语料共现统计、词表/上下文窗口、嵌入初始化与 n-gram 平滑基线；语料规模对泛化的作用）/ zhulong（次 · 语言建模基线口径：n-gram vs neural 必须固定词表/上下文/语料）/ harness（次 · 复现时记录模型参数量与语料两源评测）**。<b>动作</b>：① 语言建模基线必须写清 n-gram 阶数/平滑/词表/上下文长度，再与神经模型比较；② 报告嵌入维度、上下文窗口、语料大小与参数量（摘要称百万级参数），不把 2003 年结果当现代规模结论；③ 若借用其「分布式表示 + 概率函数联合学习」表述，引原文并注明本线未复现。 |
+| 首次收录 | **2026-12-15**（r428 · 15:0x） |
+| 核验状态 | JMLR PDF **`200`** / 140,095 B / `pdftotext` 可解析（JMLR 3(2003) 1137–1155、Submitted 4/02、Published 2/03、4 作者、摘要与关键词逐字核）；Semantic Scholar `search/match` **`200`**（8,327；DBLP `journals/jmlr/BengioDVJ03`，JMLR，2003）+ S2 DOI lookup **`200`**（547，重复条目；同一 DOI，如实标注分裂）；Crossref DOI **`200`** 但元数据异常（标题为 DOI 串、无作者、issued 2000、被引 316 ⇒ 不作被引依据）；OpenAlex **`429`**（当日配额耗尽，infra）⇒ 三源被引未齐；无 arXiv；条目级查重 0（`Neural Probabilistic` / 标题级 0；PDF 内旧邮箱 `bengioy@iro.umontreal.ca` 等仅作参考，本人主页反爬/无明文，不作 A 级发信地址）。 |
+
+## 883. Dryad: Distributed Data-Parallel Programs from Sequential Building Blocks（Isard et al. · Dryad 粗粒度数据并行执行引擎）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Dryad: distributed data-parallel programs from sequential building blocks |
+| 作者（前 3） | Michael Isard · Mihai Budiu · Yuan Yu（共 5 位：+ Andrew Birrell, Dennis Fetterly；论文时 Microsoft Research） |
+| 年份 | **2007** |
+| 会议 / 期刊 | **ACM SIGOPS/EuroSys European Conference on Computer Systems 2007（EuroSys '07）** pp. 59–72（March 2007；DOI `10.1145/1272996.1273005`） |
+| 被引数 | **1210**（Crossref `200`，查询日 **2026-12-15**；Semantic Scholar DOI lookup **1352**）— ≥500（⚠️ 跨源不可比；OpenAlex 当日配额耗尽 `429` 未查，记 infra） |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1145/1272996.1273005> |
+| 一句话贡献 | 提出 **Dryad**：面向粗粒度数据并行应用的通用分布式执行引擎。应用把计算**顶点（vertices）**与通信**通道（channels）**组合成**数据流图（dataflow graph）**；Dryad 在可用机器集合上执行顶点，按需经文件、TCP 管道、共享内存 FIFO 通信。开发者提供的顶点通常是无缝建线程/无锁的**顺序程序**；并发来自 Dryad 把顶点调度到多机或多核同时运行；应用可在运行时发现数据规模与放置并修改图以利用资源；设计从强大多核单机、到小集群、到数千台机器的数据中心均可扩展。 |
+| 与我们工作的关系 | **data（主 · 大规模数据/评测管线的数据流 DAG 编排：顶点-通道、运行时数据发现与图改写、从单机到集群的扩展口径）/ harness（主 · 长任务评测的并行调度、顶点级执行边界、并发与真实模型失败分开）/ zhulong（主 · 多工实验的 DAG 任务编排与资源/成本口径）/ designflow（次 · 并行造题/判分流程的 DAG 编排参考）**。<b>动作</b>：① 报告任务 DAG（顶点/边/依赖）与运行时是否动态改图；② 顺序程序顶点与共享状态边界要写清，框架调度失败单列 infra；③ 对比并行方案时固定输入、机器数、核数与成功判据，不只报 wall-clock。 |
+| 首次收录 | **2026-12-15**（r428 · 15:0x） |
+| 核验状态 | Crossref **`200`**（1,210；DOI `10.1145/1272996.1273005`，pp. 59–72，2007-03-21，5 作者）+ Semantic Scholar DOI lookup **`200`**（1,352；DBLP `conf/eurosys/IsardBYBF07`）+ Microsoft Research 出版物页经只读镜像 `r.jina.ai` **`200`**（作者 5 人、EuroSys March 2007、完整摘要；直连 MSR `403`）；OpenAlex **`429`**（infra）；无 arXiv；**PDF 未取**（ACM `403`；MSR PDF 直连 `403`；S2 `openAccessPdf.status=CLOSED`）；条目级查重 0（`Dryad` / 标题级 0）。 |
+
+## 884. The Chubby Lock Service for Loosely-Coupled Distributed Systems（Burrows · Chubby 粗粒度分布式锁与协调服务）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | The Chubby lock service for loosely-coupled distributed systems |
+| 作者（前 3） | Mike Burrows（独著；论文时 Google Inc.） |
+| 年份 | **2006** |
+| 会议 / 期刊 | **7th USENIX Symposium on Operating Systems Design and Implementation（OSDI '06）** pp. 335–350（USENIX Association；无 DOI） |
+| 被引数 | **1105**（Semantic Scholar `search/match`，查询日 **2026-12-15**；⚠️ 该记录 `externalIds` 标注 `DBLP: conf/icdcs/Fleisch84` 疑似错配，被引数仅作参考；无 DOI ⇒ Crossref 无记录；OpenAlex 当日配额耗尽 `429` 未查，记 infra）— ≥500（⚠️ 未复核） |
+| arXiv / DOI | 无 arXiv ｜ 无 DOI ｜ 开放 PDF <https://www.usenix.org/legacy/events/osdi06/tech/full_papers/burrows/burrows.pdf> |
+| 一句话贡献 | 描述 **Chubby 锁服务**的设计与一年多的实际运维经验：为松耦合分布式系统提供**粗粒度锁（coarse-grained locking）**与可靠（低吞吐）存储；接口类似**带 advisory locks 的分布式文件系统**，但设计重点是**可用性与可靠性**而非高性能；多个实例运行超过一年、单个实例可服务数万并发客户端；论文比较初始设计与预期用法 vs 实际用法，并说明为适配差异所做的设计修改。 |
+| 与我们工作的关系 | **harness（主 · 多 worker/多 agent 评测环境的粗粒度锁与协调服务、session/lease 语义、协调失败与模型能力失败分开统计）/ zhulong（主 · 多工实验的任务协调、排他与租约/超时口径）/ designflow（次 · 并行造题/判分资源协调与可用性优先的取舍）/ data（次 · 分布式数据管线的协调与低吞吐元数据存储）**。<b>动作</b>：① 评测/实验的锁与租约参数（session 超时、故障转移）写进运行配置与报告；② 协调服务不可用/超时记 infra，不计入模型能力；③ 区分「吞吐优先」与「可用性/可靠性优先」的设计取舍，别把 Chubby 当高性能锁基线。 |
+| 首次收录 | **2026-12-15**（r428 · 15:0x） |
+| 核验状态 | USENIX OSDI '06 官方页 **`200`**（标题/作者 Mike Burrows/机构 Google Inc./会议元数据）+ USENIX 开放 PDF **`200`** / 176,288 B / 16 页 / `pdftotext` 可解析（摘要、pp. 335–350 页码与尾页 350 逐字核）；Semantic Scholar `search/match` **`200`**（1,105；年份 2006，OSDI；⚠️ externalIds DBLP `conf/icdcs/Fleisch84` 疑似错配，已标）；无 DOI、无 arXiv；OpenAlex **`429`**（infra）；条目级查重 0（`Chubby` / 标题级 0）。 |

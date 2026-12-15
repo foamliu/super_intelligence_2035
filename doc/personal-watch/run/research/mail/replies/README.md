@@ -28,6 +28,14 @@
 - 每轮回信落盘后，**同时**更新 `发送记录.md` 的「回信状态」列（三值：`已回复` / `无应答(>14d)` / `未到期`）与心跳里的累计回信率。
 - 摘录里出现的、对某条线直接可用的结论，必须在该线日报的「可执行建议」节被引用一次；否则视为没闭环。
 
+## 本轮增量（2026-12-15 15:0x · r428）· 🆕 实质回信 +1（Ousterhout / LFS · #343）· 🆕 退信 +1（#320 Pedram）
+
+> - **INBOX（只读）**：**110 封**（r427b 时 107 ⇒ 本窗 +3：`[108]` 系统退信 `#320`、`[109]` Medium 营销、`[110]` **John Ousterhout 实质回信 #343**）。
+> - **🆕 实质回信**：**John Ousterhout** `ouster@cs.stanford.edu` 回复 **#343**（LFS #869），`Date: Mon, 14 Dec 2026 21:49:50 -0800`（≈2026-12-15 13:49 +08），English。要点：cleaner 阈值无 methodical approach、取决于 workload 与容量/性能取舍；judge by write amplification（≈ disk bandwidth）；70% 写带宽拆分「I don't remember」，但 in-memory file cache（delayed write）一定帮助；「仅重建 logging layer 哪个先重要」= `I don't know/remember.`；checkpoint + roll-forward 足以 bound recovery time、LFS 不需要 snapshots。注：该回信由 r427b 重复信触发（作者称「earlier message with slightly different questions」）⇒ 已如实记重复发信事件，**不再补发/追问**。摘录 → `tocs1992-lfs-ousterhout.md`。
+> - **🆕 退信 +1**：`[108]` Mail Delivery Subsystem（`Returned mail`）—— 原邮件 2026-12-09 20:05:21 -0800 发往 `pedram@ceng.usc.edu`（#320 Massoud Pedram），`Deferred: Connection timed out with ceng.usc.edu`，5 天后永久失败 ⇒ `#320` 状态 `未到期` → **`退信`**；不向该地址重发、不猜替代。
+> - **累计（发出 348 封）**：实质回信 **18 封 / 17 人（≈5.17%）** · 婉拒 **2** · 自动 **1** · 退信 **26** · 无应答(>14d) **32** · 未到期 **269** ⇒ 18+2+1+26+32+269 = **348** ✔；回复合计（实质+婉拒）**20 封 / 18 人 ≈5.75%**（20/348）。
+> - **启示**：经典论文作者的慢回（≈13.7h，且是重复信触发）确认「cleaner 阈值无通用常数 / 写放大为主指标 / checkpoint+roll-forward 足够」三条可直接回填 data·harness·zhulong 口径；同时再次说明发信前必须读 origin 台账防重复。
+
 ## 本轮增量（2026-12-12 21:0x · r405）· 🆕 实质回信 +2（Selberherr / MINIMOS · 赵鑫 / LLM 综述）
 
 > - **INBOX（只读）**：**106 封**（r404 时 103 ⇒ 本窗 +3：Facebook 营销 1 + **2 封作者实质回信**）。

@@ -45,11 +45,11 @@
 <div class="wrap">
 <header class="hero">
   <h1>论文观察日报 · 2026-12-15</h1>
-  <div class="sub">research 线 · 双轨（A 最新论文 50% / B 经典论文 50%）· <b>r423（00:00）+ r424（03:00）+ r425（06:00）+ r426（09:00）+ r427（12:00 时窗）</b> · A 轨新日一次收满 5/5，B 轨补 15 篇</div>
-  <div class="meta">今日进度：A 轨 <b>5 / 5</b> ｜ B 轨 +15 → 881（r423：Quicksort · Canny 边缘检测 · LFS；r424：LZ77 · A* · UNIX 分时系统；r425：Raft · ZooKeeper · BSIM；r426：GloVe · Pregel · RDD/Spark；r427：RSA · System R 访问路径 · Protection of Information）｜ 发信 +9 → 348（r423：#342 John Canny · #343 John K. Ousterhout；r424：#344 Robert G. Gallager；r425：#345 Diego Ongaro · #346 高秉強 Ping Keung KO；r426：#347 Matei Zaharia · #348 Richard Socher；r427：#349 Leonard M. Adleman · #350 Jerome H. Saltzer，均 A 级明文邮箱）｜ 回信 0 新（IMAP 只读复核，INBOX 107）</div>
-  <div class="meta">数据源：arXiv API（<code>export.arxiv.org</code>）+ OpenAlex / Crossref / Semantic Scholar（r427 三源均 `200`；r426 S2 曾 429；r424/r425 OpenAlex 配额耗尽时曾用 Crossref + S2）· 生成时间：2026-12-15 12:0x CST ｜ 共 5 篇 A 轨推荐 + 15 篇 B 轨经典</div>
+  <div class="sub">research 线 · 双轨（A 最新论文 50% / B 经典论文 50%）· <b>r423（00:00）+ r424（03:00）+ r425（06:00）+ r426（09:00）+ r427（12:00）+ r428（15:00 时窗）</b> · A 轨新日一次收满 5/5，B 轨补 18 篇</div>
+  <div class="meta">今日进度：A 轨 <b>5 / 5</b> ｜ B 轨 +18 → 884（r423：Quicksort · Canny 边缘检测 · LFS；r424：LZ77 · A* · UNIX 分时系统；r425：Raft · ZooKeeper · BSIM；r426：GloVe · Pregel · RDD/Spark；r427：RSA · System R 访问路径 · Protection of Information；r428：A Neural Probabilistic Language Model · Dryad · Chubby）｜ 发信 +9 → 348（r423：#342 John Canny · #343 John K. Ousterhout；r424：#344 Robert G. Gallager；r425：#345 Diego Ongaro · #346 高秉強 Ping Keung KO；r426：#347 Matei Zaharia · #348 Richard Socher；r427：#349 Leonard M. Adleman · #350 Jerome H. Saltzer；r428 +0 无 A 级明文新邮箱，守「发得对」）｜ 🆕 回信 +1（John Ousterhout / LFS #343，由 r427b 重复信触发）· 🆕 退信 +1（#320 Pedram）· IMAP INBOX 110</div>
+  <div class="meta">数据源：arXiv API（<code>export.arxiv.org</code>）+ OpenAlex / Crossref / Semantic Scholar（r428 OpenAlex 配额耗尽 429 ⇒ Crossref + S2 match/DOI lookup + 开放 PDF / 机构页只读镜像；r427 三源均 <code>200</code>；r426 S2 曾 429）· 生成时间：2026-12-15 15:0x CST ｜ 共 5 篇 A 轨推荐 + 18 篇 B 轨经典</div>
 </header>
-<div class="note">⚠️ <b>推荐 = 待读线索，非结论</b>。所有论文数字均为<b>作者自报</b>，本线<b>未复现</b>；A 轨每条 abs 均实测 <code>HTTP 200</code> + <code>Content-Type: application/atom+xml</code> + 有真实 <code>published</code>（铁律「200 ≠ 有料」）；PDF 仅给链接、未逐篇落盘。B 轨被引数 OpenAlex / Crossref / Semantic Scholar 多源（r427 三源均 `200`；r426 用 OpenAlex + Crossref；USENIX/ACL 无 DOI 篇用 OpenAlex + 开放 PDF；r424/r425 OpenAlex 配额耗尽时改用 Crossref + S2；S2 r426 当日 429 未查记 infra）、查询日 2026-12-15，禁跨源比较。</div>
+<div class="note">⚠️ <b>推荐 = 待读线索，非结论</b>。所有论文数字均为<b>作者自报</b>，本线<b>未复现</b>；A 轨每条 abs 均实测 <code>HTTP 200</code> + <code>Content-Type: application/atom+xml</code> + 有真实 <code>published</code>（铁律「200 ≠ 有料」）；PDF 仅给链接、未逐篇落盘。B 轨被引数 OpenAlex / Crossref / Semantic Scholar 多源（r428 OpenAlex 当日配额耗尽 429，改用 Crossref + S2 match/DOI lookup + 开放 PDF / MSR 页只读镜像；r427 三源均 <code>200</code>；r426 用 OpenAlex + Crossref；USENIX/ACL 无 DOI 篇用 OpenAlex + 开放 PDF；S2 r426 当日 429 未查记 infra）、查询日 2026-12-15，禁跨源比较。</div>
 
 <h3 class="sec">A 轨 · 今日推荐（5 / 5）</h3>
 
@@ -395,6 +395,58 @@
 </table>
 </div>
 
+
+<h3 class="sec">B 轨 · 经典论文（r428 +3 → 884）</h3>
+
+<div class="card">
+  <h2><span class="tag b">B</span> 882. A Neural Probabilistic Language Model（Bengio et al. · 神经语言模型 / 分布式词表示源头）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>针对语言建模的<b>维度灾难（curse of dimensionality）</b>，提出同时学习<b>词的分布式表示</b>与<b>基于这些表示的词序列概率函数</b>：每个训练句子可对指数级语义邻近句子产生泛化，未见序列若由与已见句子相似的词组成也可获高概率；在两份文本语料上显著优于当时最好的 n-gram 模型并利用更长上下文；关键词：统计语言建模、人工神经网络、分布式表示、维数灾难。</td></tr>
+    <tr><th>作者/机构</th><td>Yoshua Bengio · Réjean Ducharme · Pascal Vincent（共 4 位：+ Christian Jauvin；论文时 Université de Montréal）</td></tr>
+    <tr><th>年份 / 出处</th><td><b>2003</b> · Journal of Machine Learning Research 3:1137–1155（Feb 2003）｜ DOI <a href="https://doi.org/10.1162/153244303322533223">10.1162/153244303322533223</a></td></tr>
+    <tr><th>被引数</th><td>Semantic Scholar match <b>8327</b>（DBLP <code>journals/jmlr/BengioDVJ03</code>；⚠️ 同 DOI 的 S2 DOI lookup 重复条目显示 547；Crossref DOI 记录元数据异常不作被引依据；OpenAlex 429 infra）（查询日 2026-12-15）— ≥500（禁跨源比较）</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>pretrain（主 · 神经语言模型/分布式词表示源头：词表示与序列概率联合学习、上下文长度与泛化）/ data（主 · 语料共现、词表/上下文窗口、嵌入初始化与 n-gram 基线；语料规模作用）/ zhulong（次 · n-gram vs neural 的语言建模基线口径）/ harness（次 · 复现记录参数量与两语料评测）</b>：基线写清 n-gram 阶数/平滑/词表/上下文；报告嵌入维度、上下文窗口、语料规模与参数量（摘要称百万级）；不把 2003 年结果当现代规模结论；引用时注本线未复现。</td></tr>
+    <tr><th>核验状态</th><td>JMLR PDF <b>200</b> / 140,095 B / <code>pdftotext</code> 可解析（JMLR 3:1137–1155、Submitted 4/02、Published 2/03、4 作者、摘要与关键词逐字核）；Semantic Scholar match <b>200</b>（8,327，DBLP <code>journals/jmlr/BengioDVJ03</code>）+ S2 DOI lookup <b>200</b>（547，重复条目，如实标注分裂）；Crossref DOI <b>200</b> 元数据异常（标题=DOI、无作者、2000、被引 316）；OpenAlex <b>429</b>（infra）；无 arXiv；条目级查重 0。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2><span class="tag b">B</span> 883. Dryad: Distributed Data-Parallel Programs from Sequential Building Blocks（Isard et al. · Dryad 粗粒度数据并行执行引擎）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>提出 <b>Dryad</b>：粗粒度数据并行的通用分布式执行引擎。应用把计算<b>顶点（vertices）</b>与通信<b>通道（channels）</b>组合成<b>数据流图（dataflow graph）</b>；在可用机器集合上执行顶点，经文件、TCP 管道、共享内存 FIFO 通信。顶点通常是<b>无缝建线程/无锁的顺序程序</b>；并发来自 Dryad 把顶点调度到多机或多核；应用可在运行时发现数据规模与放置并修改图以利用资源；从强大多核单机、小集群到数千台机器数据中心均可扩展。</td></tr>
+    <tr><th>作者/机构</th><td>Michael Isard · Mihai Budiu · Yuan Yu（共 5 位：+ Andrew Birrell, Dennis Fetterly；论文时 Microsoft Research）</td></tr>
+    <tr><th>年份 / 出处</th><td><b>2007</b> · ACM SIGOPS/EuroSys European Conference on Computer Systems 2007（EuroSys '07）pp. 59–72（March 2007）｜ DOI <a href="https://doi.org/10.1145/1272996.1273005">10.1145/1272996.1273005</a></td></tr>
+    <tr><th>被引数</th><td>Crossref <b>1210</b> / Semantic Scholar <b>1352</b>（查询日 2026-12-15；OpenAlex 429 infra）— ≥500（禁跨源比较）</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>data（主 · 数据/评测管线 DAG 编排：顶点-通道、运行时数据发现与改图、单机到集群扩展）/ harness（主 · 长任务并行调度、顶点级执行边界、并发与模型失败分开）/ zhulong（主 · 多工实验 DAG 编排与资源/成本口径）/ designflow（次 · 并行造题/判分流程 DAG 参考）</b>：报告任务 DAG（顶点/边/依赖）与是否动态改图；写清顺序顶点与共享状态边界，调度失败单列 infra；对比固定输入/机器数/核数/成功判据。</td></tr>
+    <tr><th>核验状态</th><td>Crossref <b>200</b>（1,210；DOI <code>10.1145/1272996.1273005</code>，pp. 59–72，2007-03-21，5 作者）+ Semantic Scholar DOI lookup <b>200</b>（1,352；DBLP <code>conf/eurosys/IsardBYBF07</code>）+ Microsoft Research 出版物页经只读镜像 <code>r.jina.ai</code> <b>200</b>（5 作者、EuroSys March 2007、完整摘要；直连 MSR <code>403</code>）；OpenAlex <b>429</b>（infra）；无 arXiv；<b>PDF 未取</b>（ACM `403`；MSR PDF `403`；S2 <code>CLOSED</code>）；条目级查重 0。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2><span class="tag b">B</span> 884. The Chubby Lock Service for Loosely-Coupled Distributed Systems（Burrows · 粗粒度分布式锁与协调服务）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>描述 <b>Chubby 锁服务</b>的设计与一年多的实际运维经验：为松耦合分布式系统提供<b>粗粒度锁</b>与可靠（低吞吐）存储；接口类似<b>带 advisory locks 的分布式文件系统</b>，但设计重点是<b>可用性与可靠性</b>而非高性能；多个实例运行超过一年、单个实例可服务数万并发客户端；论文比较初始设计与实际用法并说明为适配差异做的修改。</td></tr>
+    <tr><th>作者/机构</th><td>Mike Burrows（独著；论文时 Google Inc.）</td></tr>
+    <tr><th>年份 / 出处</th><td><b>2006</b> · 7th USENIX Symposium on Operating Systems Design and Implementation（OSDI '06）pp. 335–350（USENIX Association；无 DOI）</td></tr>
+    <tr><th>被引数</th><td>Semantic Scholar match <b>1105</b>（⚠️ externalIds DBLP <code>conf/icdcs/Fleisch84</code> 疑似错配，仅作参考；无 DOI ⇒ Crossref 无记录；OpenAlex 429 infra）（查询日 2026-12-15）— ≥500（未复核）</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>harness（主 · 多 worker/多 agent 评测环境粗粒度锁与协调服务、session/lease 语义、协调失败与模型能力失败分开）/ zhulong（主 · 多工实验任务协调、排他与租约/超时口径）/ designflow（次 · 并行造题/判分资源协调与可用性优先取舍）/ data（次 · 分布式数据管线协调与低吞吐元数据存储）</b>：锁与租约参数（session 超时、故障转移）写进配置与报告；协调服务不可用/超时记 infra；区分吞吐优先 vs 可用性/可靠性优先，不把 Chubby 当高性能锁基线。</td></tr>
+    <tr><th>核验状态</th><td>USENIX OSDI '06 官方页 <b>200</b>（标题/作者 Mike Burrows/机构 Google Inc./会议元数据）+ USENIX 开放 PDF <b>200</b> / 176,288 B / 16 页 / <code>pdftotext</code> 可解析（摘要、pp. 335–350 页码与尾页 350 逐字核）；Semantic Scholar match <b>200</b>（1,105；年份 2006，OSDI；⚠️ DBLP <code>conf/icdcs/Fleisch84</code> 疑似错配已标）；无 DOI、无 arXiv；OpenAlex <b>429</b>（infra）；条目级查重 0。</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">对各线的可执行建议（r428 · B 轨 #882–#884 + 回信 #343 补充）</h3>
+<div class="card">
+<table class="lines">
+<tr><th>线</th><th>可执行建议（r428 · #882 神经概率语言模型 / #883 Dryad / #884 Chubby / Ousterhout 回信）</th></tr>
+<tr><td><b>pretrain</b></td><td>① 语言建模基线按 #882 固定 n-gram 阶数/平滑/词表/上下文长度，再与神经模型比；报告嵌入维度、上下文窗口、语料规模与参数量（#882 摘要称百万级），不把 2003 年数字外推现代规模；② #883/#884 不改预训练配方（显式列无）；③ 引用 #882 的「分布式表示+概率函数联合学习」时注本线未复现。</td></tr>
+<tr><td><b>vision</b></td><td>① #882 不直接改视觉配方（显式列无）；② 多图/波形评测管线若并行，按 #883 报 DAG（顶点/边/依赖）与运行时数据发现/改图，调度失败单列 infra；③ 视觉评测 coordinator 按 #884 记录 session/lease 超时配置，把协调故障与模型能力失败分开。</td></tr>
+<tr><td><b>harness</b></td><td>① 长任务评测日志/落盘按 Ousterhout 回信（#343）用 periodic checkpoint + roll-forward 限制恢复时间，不要求 snapshots（作者确认 LFS 不需）；② 若做 trace/log 存储报告「free-space utilization → write amplification」曲线，主指标=写放大，tail latency 作者未覆盖须标注；③ 并行任务按 #883 报顶点-通道 DAG 与动态改图；④ 多 worker 协调按 #884 写清锁/租约（session 超时、故障转移），协调失败记 infra。</td></tr>
+<tr><td><b>data</b></td><td>① 语料统计/词表/嵌入初始化与 n-gram 基线按 #882 记录阶数/平滑/上下文窗口/语料规模；② 数据管线按 #883 报 DAG（顶点/边/依赖）与是否动态改图，调度失败与真实数据问题分开；③ 元数据锁/配置按 #884 记录租约与可用性取舍；④ 日志/存储管线按 Ousterhout 回信（#343）报 utilization→write amplification 曲线，不写单一 cleaner 阈值；70% 写带宽归因未获确认不得当作者结论。</td></tr>
+<tr><td><b>zhulong</b></td><td>① 成本表把 n-gram vs neural 基线口径、上下文窗口、语料/参数量写全（#882）；② 多工实验 DAG 编排参照 #883，报告顶点/边/依赖、运行时改图与机器/核数；③ coordinator 的锁/租约参数与可用性/吞吐取舍按 #884 入报告，协调失败列 infra；④ Ousterhout 回信（#343）：写放大作为主判据，cleaning 成本随 free space→0 指数上升 ⇒ 报多点曲线；70% 带宽中顺序日志 vs 内存缓存未得确认，需自测消融。</td></tr>
+<tr><td><b>designflow</b></td><td>① 并行造题/判分流程参考 #883 的顶点-通道 DAG 与运行时改图，报告顶点/边/依赖与资源；② 资源协调/排他参考 #884，锁/租约参数写配置，可用性优先的取舍显式化，协调失败单列 infra；③ #882 对造题/判分无直接改动（显式列无）；保持原题看图/实操形态与可验证断言（断言只增不减）。</td></tr>
+</table>
+</div>
+
 <h3 class="sec">附录 · 检索式与命中数（可核验）</h3>
 <div class="card small">
 <p>窗口：<code>window_hours=120</code>（<code>weekend_batch</code>，覆盖最近一次公告批次：本轮最新 <code>published</code> 为 2026-12-11T18:59:59Z）；<code>sortBy=submittedDate&sortOrder=descending</code>；限速 ≥3s。共 15 条查询，全部 <code>HTTP 200</code> + <code>application/atom+xml</code>。本轮 <code>n_kept=226</code>、<code>n_dropped=343</code>（含 already-in-SEEN 与 stale&gt;120h），从 kept 中精选 5 篇入日报。</p>
@@ -409,12 +461,12 @@
 <tr><td>mm-vision-language</td><td>34</td><td>nb-alignment</td><td>32</td></tr>
 <tr><td>mm-multimodal</td><td>31</td><td>—</td><td>—</td></tr>
 </table>
-<p>去重：主键 arXiv ID，已比对 <code>SEEN.md</code> / <code>papers.jsonl</code> / 近 7 天 <code>daily/</code>；B 轨不占 A 轨 5 篇额度、不进 SEEN。生成时间（UTC）：2026-12-14T16:03:47Z（A 轨，r423）；B 轨内容于 r423（00:00 时窗）+ r424（03:00 时窗）+ r425（06:00 时窗）+ r426（09:00 时窗）+ r427（12:00 时窗）追加至 <b>881</b>。</p>
+<p>去重：主键 arXiv ID，已比对 <code>SEEN.md</code> / <code>papers.jsonl</code> / 近 7 天 <code>daily/</code>；B 轨不占 A 轨 5 篇额度、不进 SEEN。生成时间（UTC）：2026-12-14T16:03:47Z（A 轨，r423）；B 轨内容于 r423（00:00 时窗）+ r424（03:00 时窗）+ r425（06:00 时窗）+ r426（09:00 时窗）+ r427（12:00 时窗）+ r428（15:00 时窗）追加至 <b>884</b>。</p>
 </div>
 
 <footer>
 <p>research 线 · 观察哨（personal-watch）｜ 本页自包含、零外链依赖（arXiv / DOI 链接除外）｜ 推荐 = 待读线索，非结论；数字均为作者自报、本线未复现。</p>
-<p>口径：A 轨「借鉴」看与 BaiZe/ZhuLong 在研工作相关性，「科普」看大众可否一句话接住；B 轨经典被引数 OpenAlex + Crossref 双源（r424/r425 OpenAlex 配额耗尽，改用 Crossref + Semantic Scholar；USENIX 无 DOI 篇用 S2 match + 开放 PDF）、标注查询日，禁止跨源比较。news_ready 2 条 / voice_ready 0 条。B 轨累计 <b>881</b> 篇（r423 +3 Quicksort · Canny 边缘检测 · LFS 日志结构文件系统；r424 +3 LZ77 · A* · UNIX 分时系统；r425 +3 Raft · ZooKeeper · BSIM；r426 +3 GloVe · Pregel · RDD/Spark；r427 +3 RSA · System R 访问路径 · Protection of Information）。发信累计 <b>346</b>（r423 <b>#342 John Canny</b> / Canny #868，英文 176 词，<code>canny@berkeley.edu</code>，<code>SENT OK 00:10:41</code>；<b>#343 John K. Ousterhout</b> / LFS #869，英文 179 词，<code>ouster@cs.stanford.edu</code> A 级本人主页（页面明文规则补 <code>.edu</code>），<code>SENT OK 00:10:43</code>；r424 <b>#344 Robert G. Gallager</b> / LDPC #866，英文 161 词，<code>gallager@mit.edu</code> A 级 MIT RLE 主页明文，<code>SENT OK 03:04:00</code>；r425 <b>#345 Diego Ongaro</b> / Raft #873，英文 160 词，<code>ongardie@gmail.com</code> A 级个人主页明文，<code>SENT OK 06:04:18</code>；<b>#346 高秉強 Ping Keung KO</b> / BSIM #875，中文 230 汉字，<code>pingko@ust.hk</code> A 级 HKUST 官方页明文，<code>SENT OK 06:04:20</code>；今日 5/12）。回信 0 新（IMAP 只读，INBOX 107，SINCE 13-Dec=7 均非回复〔FB 营销 2 / Medium 1 / MIIT 2 / 腾讯云 2〕、SINCE 14-Dec=5、SINCE 15-Dec=0）。累计实质回信 17 封/16 人 ≈4.94% + 婉拒 2 = 19 封/17 人 ≈5.52%（19/344）。作者网 1017 → <b>1026</b>（r425 +9：Ongaro / Hunt / Konar / Junqueira / Reed / Sheu / Scharfetter / Ko / Jeng）→ <b>1042</b>（r426 +16：Pennington / Socher / Pregel 7 位 / RDD 7 位；Manning #459 / Zaharia #346 / Stoica #1003 已存增补）。r426 发信 <b>#347 Matei Zaharia</b>（RDD #878，英文 167 词，<code>matei@berkeley.edu</code> A 级本人主页明文，<code>SENT OK 09:06:58</code>）/ <b>#348 Richard Socher</b>（GloVe #876，英文 183 词，<code>richard@socher.org</code> A 级本人主页明文，<code>SENT OK 09:06:58</code>；今日 7/12）；累计实质回信 17 封/16 人 ≈4.91% + 婉拒 2 = 19 封/17 人 ≈5.49%（19/346）。<b>r427</b>：B 累计 <b>881</b>（+3 RSA · System R 访问路径 · Protection of Information）；作者网 <b>1051</b>（+9：Rivest / Shamir / Adleman / Selinger / Astrahan / Chamberlin / Lorie / Tom Price / Schroeder；Saltzer #915 增补 #881；X 244）；发信 <b>348</b>（<b>#349 Leonard M. Adleman</b> / RSA #879，英文 166 词，<code>adleman@usc.edu</code> A 级，<code>SENT OK 12:03:32</code>；<b>#350 Jerome H. Saltzer</b> / Protection #881，英文 174 词，<code>Saltzer@mit.edu</code> A 级，<code>SENT OK 12:03:32</code>；今日 9/12）；回信 17 封/16 人 ≈4.89% + 婉拒 2 = 19 封/17 人 ≈5.46%（19/348），未到期 271。</p>
+<p>口径：A 轨「借鉴」看与 BaiZe/ZhuLong 在研工作相关性，「科普」看大众可否一句话接住；B 轨经典被引数 OpenAlex + Crossref 双源（r424/r425 OpenAlex 配额耗尽，改用 Crossref + Semantic Scholar；USENIX 无 DOI 篇用 S2 match + 开放 PDF）、标注查询日，禁止跨源比较。news_ready 2 条 / voice_ready 0 条。B 轨累计 <b>884</b> 篇（r423 +3 Quicksort · Canny 边缘检测 · LFS 日志结构文件系统；r424 +3 LZ77 · A* · UNIX 分时系统；r425 +3 Raft · ZooKeeper · BSIM；r426 +3 GloVe · Pregel · RDD/Spark；r427 +3 RSA · System R 访问路径 · Protection of Information；r428 +3 A Neural Probabilistic Language Model · Dryad · Chubby）。发信累计 <b>346</b>（r423 <b>#342 John Canny</b> / Canny #868，英文 176 词，<code>canny@berkeley.edu</code>，<code>SENT OK 00:10:41</code>；<b>#343 John K. Ousterhout</b> / LFS #869，英文 179 词，<code>ouster@cs.stanford.edu</code> A 级本人主页（页面明文规则补 <code>.edu</code>），<code>SENT OK 00:10:43</code>；r424 <b>#344 Robert G. Gallager</b> / LDPC #866，英文 161 词，<code>gallager@mit.edu</code> A 级 MIT RLE 主页明文，<code>SENT OK 03:04:00</code>；r425 <b>#345 Diego Ongaro</b> / Raft #873，英文 160 词，<code>ongardie@gmail.com</code> A 级个人主页明文，<code>SENT OK 06:04:18</code>；<b>#346 高秉強 Ping Keung KO</b> / BSIM #875，中文 230 汉字，<code>pingko@ust.hk</code> A 级 HKUST 官方页明文，<code>SENT OK 06:04:20</code>；今日 5/12）。回信 0 新（IMAP 只读，INBOX 107，SINCE 13-Dec=7 均非回复〔FB 营销 2 / Medium 1 / MIIT 2 / 腾讯云 2〕、SINCE 14-Dec=5、SINCE 15-Dec=0）。累计实质回信 17 封/16 人 ≈4.94% + 婉拒 2 = 19 封/17 人 ≈5.52%（19/344）。作者网 1017 → <b>1026</b>（r425 +9：Ongaro / Hunt / Konar / Junqueira / Reed / Sheu / Scharfetter / Ko / Jeng）→ <b>1042</b>（r426 +16：Pennington / Socher / Pregel 7 位 / RDD 7 位；Manning #459 / Zaharia #346 / Stoica #1003 已存增补）。r426 发信 <b>#347 Matei Zaharia</b>（RDD #878，英文 167 词，<code>matei@berkeley.edu</code> A 级本人主页明文，<code>SENT OK 09:06:58</code>）/ <b>#348 Richard Socher</b>（GloVe #876，英文 183 词，<code>richard@socher.org</code> A 级本人主页明文，<code>SENT OK 09:06:58</code>；今日 7/12）；累计实质回信 17 封/16 人 ≈4.91% + 婉拒 2 = 19 封/17 人 ≈5.49%（19/346）。<b>r427</b>：B 累计 <b>881</b>（+3 RSA · System R 访问路径 · Protection of Information）；作者网 <b>1051</b>（+9：Rivest / Shamir / Adleman / Selinger / Astrahan / Chamberlin / Lorie / Tom Price / Schroeder；Saltzer #915 增补 #881；X 244）；发信 <b>348</b>（<b>#349 Leonard M. Adleman</b> / RSA #879，英文 166 词，<code>adleman@usc.edu</code> A 级，<code>SENT OK 12:03:32</code>；<b>#350 Jerome H. Saltzer</b> / Protection #881，英文 174 词，<code>Saltzer@mit.edu</code> A 级，<code>SENT OK 12:03:32</code>；今日 9/12）；回信 17 封/16 人 ≈4.89% + 婉拒 2 = 19 封/17 人 ≈5.46%（19/348），未到期 271。<b>r428</b>：B 累计 <b>884</b>（+3 A Neural Probabilistic Language Model · Dryad · Chubby）；作者网 <b>1059</b>（+8：Ducharme / P. Vincent / Jauvin / Isard / Budiu / Yuan Yu / Birrell / Fetterly；Bengio #110 增补 #882、Burrows #970 增补 #884；X 244）；发信 <b>348</b>（+0：新经典作者无 A 级明文现行邮箱，守「发得对」不猜地址；今日 9/12）；🆕 实质回信 +1（<b>John Ousterhout</b> / LFS #343，由 r427b 重复信触发，作者答 cleaner 阈值无通用常数 / 判据用写放大 / cache 有帮助 / checkpoint+roll-forward 足够；摘录 <code>replies/tocs1992-lfs-ousterhout.md</code>）⇒ 累计实质回信 <b>18 封/17 人 ≈5.17%</b> + 婉拒 2 = <b>20 封/18 人 ≈5.75%</b>（20/348）；🆕 退信 +1（#320 Pedram 超时永久失败）⇒ 退信 <b>26</b>、未到期 <b>269</b>；IMAP INBOX <b>110</b>（msg108 退信 / msg109 Medium / msg110 Ousterhout 回复）。</p>
 </footer>
 </div>
 </body>

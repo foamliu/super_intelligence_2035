@@ -6,6 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-15 15:0x · r428 · 15:00 时窗）**：作者 **1059** 人（编号最大 **1059**，本轮 **+8**：#882 A Neural Probabilistic Language Model → Réjean Ducharme · Pascal Vincent · Christian Jauvin〔论文时 Université de Montréal；PDF 内有旧邮箱但本人主页反爬/无 A 级明文现行页 ⇒ 只建档〕；Yoshua Bengio #110 已存不重复（增补 #882）/ #883 Dryad → Michael Isard · Mihai Budiu · Yuan Yu · Andrew Birrell · Dennis Fetterly〔论文时 Microsoft Research；MSR 人页/PDF 直连 `403`/超时，无 A 级明文现行邮箱 ⇒ 只建档〕；Mike Burrows #970 已存不重复（增补 Chubby #884）· X 已核验 **244**（+0）· 已发信 **348**（本轮 **+0**：本轮新经典作者均无 A 级明文现行邮箱，守「发得对」不猜地址；今日仍 9/12）· 实质回信 **18 封 / 17 位作者**（发出口径 18/348 ≈**5.17%**；IMAP 只读 INBOX **110**，新增 [108] 退信 #320、[109] Medium 营销、[110] **John Ousterhout 实质回信 #343**）· 婉拒 **2** · 自动 1 · 退信 **26**（🆕 #320 Pedram 5 天后永久失败）· 无应答(>14d) 32 · 未到期 **269** ⇒ 18+2+1+26+32+269=**348** ✔；回复合计（实质+婉拒）**20 封 / 18 人 ≈5.75%**（20/348）
+
 > **当前计数（2026-12-15 12:0x · r427 · 12:00 时窗）**：作者 **1051** 人（编号最大 **1051**，本轮 **+9**：#879 RSA → Ronald L. Rivest〔MIT；本人 contact 页明文 `rivest AT mit.edu` ⇒ `rivest@mit.edu` A 级，同论文已发 Adleman ⇒ 只建档〕· Adi Shamir〔Weizmann；旧主页 SSL `000` / 新路径 `404`，无 A 级明文邮箱 ⇒ 只建档〕· Leonard M. Adleman〔USC；`adleman.usc.edu/contact/` `200` / 70,524 B 页内 Email 明文 `adleman@usc.edu` A 级，**已发信 #349**〕/ #880 System R 访问路径 → Patricia Griffiths Selinger · Morton M. Astrahan · Donald D. Chamberlin · Raymond A. Lorie · Tom Price（论文时 IBM San Jose Research Laboratory；均无 A 级明文现行邮箱 ⇒ 只建档）/ #881 The Protection of Information → Michael D. Schroeder（论文时 MIT；Microsoft Research 人页 `403`、Stanford 旧页 `404`，同论文已发 Saltzer ⇒ 只建档）；Jerome H. Saltzer #915 已存〔增补 #881，**已发信 #350**〕；X 已核验 **244**（+0））· 已发信 **348**（本轮 **+2**：**#349 Leonard M. Adleman**〔RSA #879，英文 166 词，`adleman@usc.edu` A 级明文，`SENT OK 12:03:32`〕/ **#350 Jerome H. Saltzer**〔Protection #881，英文 174 词，`Saltzer@mit.edu` A 级明文，`SENT OK 12:03:32`〕；今日 **9/12**）· 实质回信 **17 封 / 16 位作者**（发出口径 17/348 ≈**4.89%**；IMAP 只读 INBOX **107**，`SINCE 13-Dec-2026`=**7** 均非回复〔FB 营销 2 / Medium 1 / MIIT 2 / 腾讯云 2〕、`SINCE 14-Dec-2026`=**5**、`SINCE 15-Dec-2026`=**0** ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **25** · 无应答(>14d) 32 · 未到期 **271**（#349–#350 +2）⇒ 17+2+1+25+32+271=**348** ✔；回复合计（实质+婉拒）**19 封 / 17 人 ≈5.46%**（19/348）
 > **当前计数（2026-12-15 09:0x · r426 · 09:00 时窗）**：作者 **1042** 人（编号最大 **1042**，本轮 **+16**：#876 GloVe → Jeffrey Pennington〔Stanford；论文 PDF 首页明文 `jpennin@stanford.edu`，本人主页本轮 `000` 未复核 ⇒ 只建档、不以 PDF 邮箱发送〕· Richard Socher〔`https://www.socher.org/` `200` / 294,143 B 页内明文 `richard@socher.org` ⇒ A 级，已发信 #348；X `@RichardSocher` 已核验〕；Christopher D. Manning #459 已存不重复〔增补 GloVe #876〕/ #877 Pregel → Grzegorz Malewicz · Matthew H. Austern · Aart J. C. Bik · James C. Dehnert · Ilan Horn · Naty Leiser · Grzegorz Czajkowski〔论文时 Google；7 人；无 A 级明文现行邮箱核实 ⇒ 只建档〕/ #878 RDD/Spark → Mosharaf Chowdhury · Tathagata Das · Ankur Dave · Justin Ma · Murphy McCauley · Michael J. Franklin · Scott Shenker〔论文时 UC Berkeley；7 人；同论文已发 Zaharia ⇒ 只建档〕；Matei Zaharia #346 已存〔增补 RDD #878，本轮发信 #347；X `@matei_zaharia` 已核验〕/ Ion Stoica #1003 已存〔增补 RDD #878〕；X 已核验 **244**（+2：`@matei_zaharia`、`@RichardSocher`，均 `x.com/<handle>` `200` + title 核验）· 已发信 **346**（本轮 **+2**：**#347 Matei Zaharia**〔RDD #878，英文 167 词，`matei@berkeley.edu` A 级本人主页明文，`SENT OK 09:06:58`〕/ **#348 Richard Socher**〔GloVe #876，英文 183 词，`richard@socher.org` A 级本人主页明文，`SENT OK 09:06:58`〕；今日 **7/12**）· 实质回信 **17 封 / 16 位作者**（发出口径 17/346 ≈**4.91%**；IMAP 只读 INBOX **107**，`SINCE 13-Dec-2026`=**7** 均非回复〔FB 营销 2 / Medium 1 / MIIT 2 / 腾讯云 2〕、`SINCE 14-Dec-2026`=**5**、`SINCE 15-Dec-2026`=**0** ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **25** · 无应答(>14d) 32 · 未到期 **269**（#347–#348 +2）⇒ 17+2+1+25+32+269=**346** ✔；回复合计（实质+婉拒）**19 封 / 17 人 ≈5.49%**（19/346）
 > **当前计数（2026-12-15 06:0x · r425 · 06:00 时窗）**：作者 **1026** 人（编号最大 **1026**，本轮 **+9**：#873 Raft → Diego Ongaro〔论文时 Stanford；个人主页 `https://ongardie.net/` `200` / 4,992 B，Contact 明文 `ongardie at gmail dot com` ⇒ `ongardie@gmail.com` A 级，已发信 #345；X `@ongardie` 已核验〕· John Ousterhout #1010 已存不重复 / #874 ZooKeeper → Patrick Hunt〔论文时 Yahoo! Grid；GitHub `phunt` 自述 Cloudera，`x.com/phunt` `200` + title/bio 双源核验 `@phunt`；无 A 级明文邮箱 ⇒ 只建档〕· Mahadev Konar〔论文时 Yahoo! Grid；无 A 级明文邮箱 ⇒ 只建档〕· Flavio P. Junqueira〔论文时 Yahoo! Research；GitHub `fpj` 自述 Qbeast / Barcelona，博客 `fpj.me` 本轮 `000`；无 A 级明文邮箱 ⇒ 只建档〕· Benjamin Reed〔论文时 Yahoo! Research；无 A 级明文邮箱 ⇒ 只建档〕/ #875 BSIM → B. J. Sheu〔论文时 BSIM 团队；未核到 A 级明文现行邮箱 ⇒ 只建档〕· D. L. Scharfetter〔同左〕· P. K. Ko 高秉強〔HKUST ECE Professor Emeritus；HKUST SENG 官方页 `https://seng.hkust.edu.hk/about/people/faculty/ping-keung-ko` `200` / 83,410 B 页内 Email 明文 `pingko@ust.hk` A 级，已发信 #346〕· M. C. Jeng〔论文时 BSIM 团队；未核到 A 级明文现行邮箱 ⇒ 只建档〕；X 已核验 **242**（+2：`@ongardie`、`@phunt`，均 `x.com/<handle>` `200` + title 核验）· 已发信 **344**（本轮 **+2**：**#345 Diego Ongaro**〔Raft #873，英文 160 词，`ongardie@gmail.com` A 级 `ongardie.net` 明文，`SENT OK 06:04:18`〕/ **#346 高秉強 Ping Keung KO**〔BSIM #875，中文 230 汉字，`pingko@ust.hk` A 级 HKUST SENG 官方页明文，`SENT OK 06:04:20`〕；今日 **5/12**）· 实质回信 **17 封 / 16 位作者**（发出口径 17/344 ≈**4.94%**；IMAP 只读 INBOX **107**，`SINCE 13-Dec-2026`=**7** 均非回复〔FB 营销 2 / Medium 1 / MIIT 2 / 腾讯云 2〕、`SINCE 14-Dec-2026`=**5**、`SINCE 15-Dec-2026`=**0** ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **25** · 无应答(>14d) 32 · 未到期 **267**（#345–#346 +2）⇒ 17+2+1+25+32+267=**344** ✔；回复合计（实质+婉拒）**19 封 / 17 人 ≈5.52%**（19/344）
@@ -1768,7 +1770,7 @@
 |:--|:--|
 | 姓名 | Yoshua Bengio |
 | 机构 | Université de Montréal · Mila（科学总监）· LawZero（据本人 X bio） |
-| 代表论文 | Deep Learning（Nature 2015，B 轨 #110，二作）· 注意力 / 神经概率语言模型系列（本表未单收） |
+| 代表论文 | Deep Learning（Nature 2015，B 轨 #110，二作）· A Neural Probabilistic Language Model（**#882**，JMLR 2003，一作）· 注意力 / 神经概率语言模型系列 |
 | 邮箱 | **未找到**（`iro.umontreal.ca/~bengioy/` 返回 **反爬挑战页**（Anubis，`HTTP 200` 但正文是 challenge）；`mila.quebec/en/directory/yoshua-bengio` `200` / 209,040 B 只有**媒体联系人** `medias@mila.quebec`，**非本人邮箱**）⇒ **不猜、不发信** |
 | 主页 | <https://yoshuabengio.org/>（`200` / 48,108 B）· Mila 目录页（`200`） |
 | X 账号 | **@Yoshua_Bengio**（核验：Mila 目录页 `href="https://x.com/yoshua_bengio?lang=en"` + `x.com/Yoshua_Bengio` 页面 `og:title` = `Yoshua Bengio (@Yoshua_Bengio) on X`、bio 自述 `Turing Award recipient ... @UMontreal, @LawZero_ & @Mila_Quebec`） |
@@ -13189,12 +13191,12 @@
 |:--|:--|
 | 姓名 | Mike Burrows（姓名族属属英文 ⇒ 英文） |
 | 机构 | 论文时 **Google**（据 OpenAlex #851 作者） |
-| 代表论文 | Bigtable（**#851**）；Chubby 锁服务 |
+| 代表论文 | Bigtable（**#851**）；The Chubby lock service for loosely-coupled distributed systems（**#884**，OSDI '06，2006，独著） |
 | 邮箱 | 未找到 A 级明文现行邮箱（不猜） |
 | 主页 | 未核到现行个人主页 |
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档；无 A 级明文现行邮箱 ⇒ 暂不发信）** |
-| 备注 | 价值点：**分布式锁 / 存储系统** → serves **data / harness**。 |
+| 备注 | 价值点：**分布式锁 / 存储系统 / 粗粒度协调** → serves **data / harness / zhulong**。 |
 
 ### 971. Tushar Chandra（待跟踪 · 只建档 · Bigtable）
 
@@ -14248,3 +14250,106 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档；同论文已发 Saltzer #349，同论文 ≤1）** |
 | 备注 | 价值点：**信息安全 / 保护架构 / capability 与 ACL** → serves **harness / designflow / data / zhulong**。 |
+### 1052. Réjean Ducharme（待跟踪 · 只建档 · 神经概率语言模型二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Réjean Ducharme（`语言=法文称谓+英文正文(判据=法语姓名族属 + 加拿大法语机构；未发信)`） |
+| 机构 | **Université de Montréal**（Département d’Informatique et Recherche Opérationnelle；论文时） |
+| 代表论文 | A Neural Probabilistic Language Model（**#882**，JMLR 3:1137–1155，2003，二作） |
+| 邮箱 | 未核（本人旧页 `https://www.iro.umontreal.ca/~ducharme/` 返回 Anubis 反爬挑战页，无 A 级明文现行邮箱；论文 PDF 内 `ducharme@iro.umontreal.ca` 为旧地址，**不据 PDF 邮箱发送**） |
+| 主页 | 未取到可读个人页（`iro.umontreal.ca/~ducharme/` 反爬 challenge） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**神经语言模型 / 分布式词表示** → serves **pretrain / data**。 |
+
+### 1053. Pascal Vincent（待跟踪 · 只建档 · 神经概率语言模型三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Pascal Vincent（`语言=法文称谓+英文正文(判据=法语姓名族属 + 加拿大法语机构；未发信)`） |
+| 机构 | **Université de Montréal**（论文时；现况本轮未逐字核） |
+| 代表论文 | A Neural Probabilistic Language Model（**#882**，JMLR 3:1137–1155，2003，三作） |
+| 邮箱 | 未核（本人旧页 `https://www.iro.umontreal.ca/~vincentp/` 返回 Anubis 反爬挑战页，无 A 级明文现行邮箱；论文 PDF 内 `vincentp@iro.umontreal.ca` 为旧地址，**不据 PDF 邮箱发送**） |
+| 主页 | 未取到可读个人页（反爬 challenge） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**神经语言模型 / 表示学习** → serves **pretrain / data**。 |
+
+### 1054. Christian Jauvin（待跟踪 · 只建档 · 神经概率语言模型四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Christian Jauvin（`语言=法文称谓+英文正文(判据=法语姓名族属 + 加拿大法语机构；未发信)`） |
+| 机构 | **Université de Montréal**（论文时；现况本轮未逐字核） |
+| 代表论文 | A Neural Probabilistic Language Model（**#882**，JMLR 3:1137–1155，2003，四作） |
+| 邮箱 | 未核（论文 PDF 内 `jauvinc@iro.umontreal.ca` 为旧地址；无 A 级明文现行页，**不据 PDF 邮箱发送**） |
+| 主页 | 未找到有效个人页 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**统计语言建模 / 语料统计** → serves **pretrain / data**。 |
+
+### 1055. Michael Isard（待跟踪 · 只建档 · Dryad 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Michael Isard（`语言=英文(判据=英语姓名族属 + 美国 Microsoft Research 机构；未发信)`） |
+| 机构 | **Microsoft Research**（论文时；现况本轮未逐字核） |
+| 代表论文 | Dryad: distributed data-parallel programs from sequential building blocks（**#883**，EuroSys '07 pp. 59–72，2007，一作） |
+| 邮箱 | 未核（MSR 人页直连 `403`，无 A 级明文现行邮箱；不猜地址） |
+| 主页 | 未取到有效页（MSR `403`） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**数据并行执行引擎 / 分布式数据流** → serves **data / harness / zhulong / designflow**。 |
+
+### 1056. Mihai Budiu（待跟踪 · 只建档 · Dryad 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mihai Budiu（`语言=英文(判据=罗马尼亚/英语姓名族属 + 美国 Microsoft Research 机构；未发信)`） |
+| 机构 | **Microsoft Research**（论文时；现况本轮未逐字核） |
+| 代表论文 | Dryad: distributed data-parallel programs from sequential building blocks（**#883**，EuroSys '07 pp. 59–72，2007，二作） |
+| 邮箱 | 未核（`mbudiu.github.io` `404`；无 A 级明文现行页；不猜地址） |
+| 主页 | 未找到有效个人页（`mbudiu.github.io` `404`） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**数据流图执行 / 编译与系统** → serves **data / harness / zhulong / designflow**。 |
+
+### 1057. Yuan Yu（待跟踪 · 只建档 · Dryad 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yuan Yu（`语言=英文(判据=拼音姓名族属 + 华人在美机构；未发信)`） |
+| 机构 | **Microsoft Research**（论文时；现况本轮未逐字核） |
+| 代表论文 | Dryad: distributed data-parallel programs from sequential building blocks（**#883**，EuroSys '07 pp. 59–72，2007，三作） |
+| 邮箱 | 未核（MSR 人页本轮超时，无 A 级明文现行邮箱；不猜地址） |
+| 主页 | 未取到有效页（MSR 超时） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**分布式数据并行 / 大规模系统** → serves **data / harness / zhulong / designflow**。 |
+
+### 1058. Andrew Birrell（待跟踪 · 只建档 · Dryad 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Andrew Birrell（`语言=英文(判据=英语姓名族属 + 美国 Microsoft Research 机构；未发信)`） |
+| 机构 | **Microsoft Research**（论文时；现况本轮未逐字核） |
+| 代表论文 | Dryad: distributed data-parallel programs from sequential building blocks（**#883**，EuroSys '07 pp. 59–72，2007，四作） |
+| 邮箱 | 未核（MSR 人页本轮超时，无 A 级明文现行邮箱；不猜地址） |
+| 主页 | 未取到有效页（MSR 超时） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**分布式系统 / 远程过程调用与存储** → serves **data / harness / zhulong**。 |
+
+### 1059. Dennis Fetterly（待跟踪 · 只建档 · Dryad 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Dennis Fetterly（`语言=英文(判据=英语姓名族属 + 美国 Microsoft Research 机构；未发信)`） |
+| 机构 | **Microsoft Research**（论文时；现况本轮未逐字核） |
+| 代表论文 | Dryad: distributed data-parallel programs from sequential building blocks（**#883**，EuroSys '07 pp. 59–72，2007，五作） |
+| 邮箱 | 未核（MSR 人页直连 `403`，无 A 级明文现行邮箱；不猜地址） |
+| 主页 | 未取到有效页（MSR `403`） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**大规模系统 / 数据并行** → serves **data / harness / zhulong / designflow**。 |
