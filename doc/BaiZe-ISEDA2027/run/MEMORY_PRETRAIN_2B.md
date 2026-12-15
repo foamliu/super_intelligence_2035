@@ -1,4 +1,6 @@
-WAITING: 1 — **🟢 训练健康(iter≈503k·Dec16 03:26·master .12 rank0·blockwise FP8·flash·WSD lr=1e-3·0NaN·0skip)·16卡全活(.12 8×61-100%均~75GB·.29 TB events 03:26仍写)·ckpt=500000✅(latest_checkpointed_iteration.txt=500000·hf_iter_500000✅)·L1 500k ✅Avg=60.25%(arc_c35/arc_e71/boolq63/hellaswag55/obqa37/piqa73/sciq90/wino58)·L2 500k 🔄RUNNING(gsm8k 84/100 acc~4.8%·后续math/humaneval/mbpp/bbh/mmlu)·两autoqueue存活(L1 PID1234882/L2 PID2611414)·pretrain loop alive PID3829701·所有用户令已完成·无新ops令(RUN365=harness/RUN366=posttrain非本线)·git behind=0 ahead=0✅·next ckpt=502000·next eval=510k(autoqueue触发)·ETA~2027-01-03·**下轮**:监控L2 500k完成+训练健康**
+WAITING: 1 — **🟢 训练健康(iter=500810@03:25:28·master .12 rank0·blockwise FP8·flash·WSD lr=1e-3·lm loss=1.515·grad-norm=0.089·loss-scale=1.0·0NaN·0skip)·ckpt=500000✅(latest_checkpointed_iteration.txt=500000·hf_iter_500000✅)·L1 500k ✅Avg=60.25%(arc_c35/arc_e71/boolq63/hellaswag55/obqa37/piqa73/sciq90/wino58)·L2 500k 🔄RUNNING(gsm8k 91/100 acc~4.4%·后续math/humaneval/mbpp/bbh/mmlu)·两autoqueue存活(L1 PID1234882/L2 PID2611414)·pretrain loop alive PID3829701·所有用户令已完成·无新ops令(RUN365=harness/RUN366=posttrain非本线)·git synced✅·next ckpt=502000·next eval=510k(autoqueue触发)·ETA~2027-01-03·**下轮**:监控L2 500k完成+训练健康**
+
+> 📋 **心跳（03:34·12-16）· ✅ 训练健康·iter=500810/700k(03:25:28·lm loss=1.515·grad-norm=0.089·lr=1e-3·loss-scale=1.0·0NaN·0skip·step~8.0s·blockwise FP8·flash·master .12 rank0·16卡全活)·ckpt=500000✅(latest_checkpointed_iteration.txt=500000·hf_iter_500000✅)·L1 500k ✅Avg=60.25%·L2 500k 🔄RUNNING(gsm8k 91/100 acc~4.4%·~70s/prob·后续math/humaneval/mbpp/bbh/mmlu)·两autoqueue存活(L1 PID1234882/L2 PID2611414)·pretrain loop alive PID3829701·所有用户令已完成·无新ops令·git synced✅·next ckpt=502000·next eval=510k·ETA~2027-01-03
 
 > 📋 **心跳（03:26·12-16）· ✅ 训练健康·iter≈503k(500k ckpt已落盘·latest_checkpointed_iteration=500000·TB events 03:26仍写)·master .12 rank0·blockwise FP8·flash·16卡全活(.12 8×61-100%均~75GB·.29 TB活跃)·L1 500k ✅COMPLETE Avg=60.25%(arc_c=35/arc_e=71/boolq=63/hellaswag=55/obqa=37/piqa=73/sciq=90/wino=58)·L2 500k 🔄RUNNING(gsm8k 84/100 acc~4.8%·~70s/prob·后续math/humaneval/mbpp/bbh/mmlu)·两autoqueue存活(L1 PID1234882/L2 PID2611414)·pretrain loop alive PID3829701·所有用户令已完成·无新ops令·git behind=0 ahead=0✅·next ckpt=502000·next eval=510k(autoqueue触发)·ETA~2027-01-03
 
@@ -63,8 +65,8 @@ WAITING: 1 — **🟢 训练健康(iter≈503k·Dec16 03:26·master .12 rank0·b
 
 > 📋 **#5300 心跳（13:24·12-07）· ✅ S1/S2 重叠.npy文档级实测任务闭合** · 实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · 逐类web 1.14%/code 0.07%/math 18.51% · vs #4221旧52.16%→降幅48.0pp · **交付**：reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html(22KB) + pretrain/measure_s1s2_overlap_npy.py
 
-## 进度快照（#500000 · 2026-12-16 03:26）· WAITING=1
-**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter≈503k/700000 · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash·WSD lr=1e-3·0NaN·0skip · **ckpt=500000(✅落盘·latest_checkpointed_iteration.txt=500000·hf_iter_500000✅)** · next=502000 · next eval=510k(autoqueue自动触发)
+## 进度快照（#500810 · 2026-12-16 03:34）· WAITING=1
+**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter=500810/700000(03:25:28) · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash·WSD lr=1e-3·lm loss=1.515·grad-norm=0.089·0NaN·0skip · **ckpt=500000(✅落盘·latest_checkpointed_iteration.txt=500000·hf_iter_500000✅)** · next=502000 · next eval=510k(autoqueue自动触发)
 **S1/S2 重叠 .npy 实测**：**✅ 已闭合(#5300·12-07令)** · .npy文档级实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · vs #4221旧52.2%降幅48.0pp/92.0%相对 · 交付: reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html
 **ETA（口径定稿 2026-12-07 用户令）**：≈ **2027-01-03** · 剩余 ~215,544 step × 8.12 s ≈ 20.3 天 · 旧口径 `2026-12-25` 作废
 
@@ -80,7 +82,7 @@ WAITING: 1 — **🟢 训练健康(iter≈503k·Dec16 03:26·master .12 rank0·b
 - **@470k ✅ COMPLETE**: Avg=20.50% · gsm8k=4.0%·math=7.0%·humaneval=21.0%·mbpp=3.0%·bbh=60.0%·mmlu=28.0%
 - **@480k ✅ COMPLETE**: Avg=22.67% · gsm8k=12.0%·math=6.0%·humaneval=28.0%·mbpp=2.0%·bbh=60.0%·mmlu=28.0%
 - **@490k ✅ COMPLETE**: Avg=22.83% · gsm8k=8.0%·math=4.0%·humaneval=27.0%·mbpp=0.0%·bbh=70.0%·mmlu=28.0%
-- **@500k 🔄 RUNNING**: gsm8k 84/100 acc~4.8%(进行中)·后续 math/humaneval/mbpp/bbh/mmlu 未跑
+- **@500k 🔄 RUNNING**: gsm8k 91/100 acc~4.4%(进行中)·后续 math/humaneval/mbpp/bbh/mmlu 未跑
 
 **MiniCPM5-2B 参照线**（12-11令·llama.cpp·limit=100）：L1 Avg=66.12% / L2 Avg=58.50% · 交付: pretrain/minicpm5_2b_l1_l2_reference.json · 报告已含参照线虚线
 
