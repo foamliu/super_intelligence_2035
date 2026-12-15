@@ -14309,3 +14309,48 @@
 | 与我们工作的关系 | **designflow（主 · EDA 电路仿真/标准单元表征类题的模型与判分口径：报 BSIM 版本、工艺节点/PDK、温度与 corner、测试电路与容差；数值不收敛单列为 infra/harness 而非模型能力）/ data（次 · 参数提取/模型卡/器件数据记录须可复跑）/ zhulong（次 · SPICE/模拟任务成本与收敛性口径）/ harness（次 · 仿真类判分的容差与收敛判据）**。<b>动作</b>：① 任何「NN 紧凑模型 vs BSIM」比较须固定 BSIM 版本/PDK/corner/温度/测试电路与误差口径；② 收敛失败与精度误差分开统计；③ 模型参数与网表版本纳入可复现清单。 |
 | 首次收录 | **2026-12-15**（r425 · 06:0x） |
 | 核验状态 | Crossref **`200`**（496；22(4):558–566，1987-08，4 作者）+ Semantic Scholar DOI lookup **`200`**（587；DOI 同）+ DOI（解析至 IEEE 页 `202` 无正文）；无 arXiv；**OpenAlex 当日配额耗尽未查（infra）**；**论文 PDF 未取**（IEEE 付费墙，S2 `openAccessPdf.status=CLOSED`，摘要被出版社隐去；贡献据题名/DOI/公认表述）；条目级查重 0（`Berkeley short-channel` / `BSIM` / `Scharfetter` / `Jeng` 均 0）。 |
+
+## 876. GloVe: Global Vectors for Word Representation（Pennington, Socher & Manning · GloVe / 全局共现词向量奠基）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | GloVe: Global Vectors for Word Representation |
+| 作者（前 3） | Jeffrey Pennington · Richard Socher · Christopher D. Manning（共 3 位；Stanford University） |
+| 年份 | **2014** |
+| 会议 / 期刊 | **EMNLP 2014** pp. 1532–1543（ACL Anthology `D14-1162`；DOI `10.3115/v1/D14-1162`） |
+| 被引数 | **43264**（OpenAlex `200`，查询日 **2026-12-15**；Crossref **19258**；Semantic Scholar 当日 `429` 未查，记 infra）— ≥500（⚠️ 两源口径不同，禁跨源比较） |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.3115/v1/D14-1162> ｜ PDF <https://aclanthology.org/D14-1162.pdf> |
+| 一句话贡献 | 提出 **GloVe**：全局**对数双线性回归**模型，把词-词共现矩阵的比值关系写成 `w_i^T \tilde{w}_j + b_i + \tilde{b}_j = log X_ij` 的加权最小二乘；只训练共现矩阵**非零元**、权重 `f(X_ij)`（`x_max=100`、`α=3/4`），结合全局矩阵分解与局部上下文窗口两类方法；在词类比任务上达 **75%**。 |
+| 与我们工作的关系 | **pretrain（主 · 词/子词嵌入初始化、语料共现统计与嵌入质量评测：词类比 / 相似度 / NER）/ data（主 · 语料预处理、词表与共现矩阵规模、近邻去重与去污染统计）/ zhulong（次 · 语料统计与训练成本口径）**。<b>动作</b>：① 报告嵌入/初始化时写清语料 token 数、词表大小、窗口与共现矩阵非零元规模；② 领域小语料上 `x_max/α` 与词表变化须单独消融，不只报类比分数；③ 词向量近邻去重须与精确匹配交叉验证，不把「相似」当「重复」。 |
+| 首次收录 | **2026-12-15**（r426 · 09:0x） |
+| 核验状态 | OpenAlex **`200`**（43,264；W2250539671，2014）+ Crossref **`200`**（19,258；EMNLP 2014 pp.1532–1543，3 作者）+ ACL Anthology PDF **`200`** / 2,661,778 B / 6 页 / `pdftotext` 可解析（摘要、`x_max=100`、`α=3/4`、75% 类比取自 PDF 正文）；Semantic Scholar `429`（未查，记 infra）；条目级查重 0（`GloVe` / `Global Vectors` 标题级 0，先前仅在其他条目关系说明中提及）。 |
+
+## 877. Pregel: A System for Large-Scale Graph Processing（Malewicz et al. · Pregel / 点中心 BSP 图计算框架）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Pregel: a system for large-scale graph processing |
+| 作者（前 3） | Grzegorz Malewicz · Matthew H. Austern · Aart J. C. Bik（共 7 位：+ James C. Dehnert, Ilan Horn, Naty Leiser, Grzegorz Czajkowski；论文时 Google） |
+| 年份 | **2010** |
+| 会议 / 期刊 | **ACM SIGMOD 2010**（Proceedings of the 2010 ACM SIGMOD International Conference on Management of Data）pp. 135–146（DOI `10.1145/1807167.1807184`） |
+| 被引数 | **4213**（OpenAlex `200`，查询日 **2026-12-15**；Crossref **2565**；Semantic Scholar 当日 `429` 未查，记 infra）— ≥500（⚠️ 两源口径不同，禁跨源比较） |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1145/1807167.1807184> |
+| 一句话贡献 | 提出 **Pregel**：面向超大规模图（可达十亿级顶点、万亿级边）的**点中心（vertex-centric）** 迭代计算模型；每一**超步**（superstep）中顶点接收上一轮消息、向其他顶点发送消息并修改自身/出边状态或拓扑；同步语义便于推理程序，模型设计面向数千台商用机集群的高效、可扩展、**容错**实现。 |
+| 与我们工作的关系 | **data（主 · 大规模图/关系数据处理管线的点中心迭代与消息聚合口径）/ harness（主 · 多轮迭代任务的同步屏障、消息聚合与容错恢复；框架/节点失败记 infra）/ zhulong（主 · 多工实验/依赖图调度与超步成本、checkpoint 与重算口径）/ designflow（次 · 图类 EDA 任务与划分/布线图迭代的分布式执行基线）**。<b>动作</b>：① 迭代式评测/数据任务报告超步数、消息量、聚合口径与 checkpoint 间隔；② 同步屏障与恢复成本单列，不混入模型能力失败；③ 与 BSP/MapReduce/RDD 对比时锁定同图规模与集群配置。 |
+| 首次收录 | **2026-12-15**（r426 · 09:0x） |
+| 核验状态 | OpenAlex **`200`**（4,213；W2170616854，2010，pp.135–146）+ Crossref **`200`**（2,565；SIGMOD 2010，7 作者）+ OpenAlex 摘要重建（vertex-centric / supersteps / fault-tolerant 取自摘要）；无 arXiv、DOI 解析到 ACM 页；**PDF 未取**（ACM 付费墙，`open_access.is_oa=false`；贡献据题名/摘要 + 公认表述）；Semantic Scholar `429`（未查，记 infra）；条目级查重 0（`Pregel` 标题级 0）。 |
+
+## 878. Resilient Distributed Datasets: A Fault-Tolerant Abstraction for In-Memory Cluster Computing（Zaharia et al. · RDD / Spark 内存集群计算与血统容错）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Resilient Distributed Datasets: A Fault-Tolerant Abstraction for In-Memory Cluster Computing |
+| 作者（前 3） | Matei Zaharia · Mosharaf Chowdhury · Tathagata Das（共 9 位：+ Ankur Dave, Justin Ma, Murphy McCauley, Michael J. Franklin, Scott Shenker, Ion Stoica；论文时 University of California, Berkeley） |
+| 年份 | **2012** |
+| 会议 / 期刊 | **USENIX NSDI '12**（9th USENIX Symposium on Networked Systems Design and Implementation）pp. 15–28（USENIX；开放获取 PDF，无 DOI；另有 UCB/EECS-2011-82 技术报告） |
+| 被引数 | **4589**（OpenAlex `200`，查询日 **2026-12-15**；无 DOI ⇒ 无 Crossref 记录；Semantic Scholar 当日 `429` 未查，记 infra）— ≥500（⚠️ 跨源不可比） |
+| arXiv / DOI | 无 arXiv ｜ 无 DOI（USENIX proceedings）｜ PDF <https://www.usenix.org/system/files/conference/nsdi12/nsdi12-final138.pdf> |
+| 一句话贡献 | 提出 **RDD（Resilient Distributed Datasets）**：只读、分区的分布式内存抽象，只允许**粗粒度变换**（如 map/filter/join），通过记录数据如何由其他数据集派生（**lineage 血统**）而非复制每份中间结果来实现高效容错；可显式 `persist` 中间结果、控制分区；在 **Spark** 中实现，面向迭代算法（PageRank、K-means 等）与交互式数据挖掘，摘要称内存保留数据可将性能提高约一个数量级。 |
+| 与我们工作的关系 | **data（主 · 大规模数据处理/迭代训练数据管线：粗粒度变换、分区与 lineage 重算口径）/ harness（主 · 长任务评测的 DAG 调度、失败分区重算 vs 持久化、straggler/推测执行；框架失败记 infra）/ zhulong（主 · 多工实验并行与中间结果复用/checkpoint 成本、失败重算成本口径）/ designflow（次 · 分布式 EDA/基准任务的 DAG 编排基线）**。<b>动作</b>：① 评测/数据任务报告 DAG 深度、持久化 RDD/中间结果与 lineage 重算的比例；② 丢失分区重算、慢节点推测执行与真实模型失败分开统计；③ 与 MapReduce/落盘方案对比时固定集群、存储介质与成功判据。 |
+| 首次收录 | **2026-12-15**（r426 · 09:0x） |
+| 核验状态 | OpenAlex **`200`**（4,589；W2131975293，NSDI 2012，9 作者）+ USENIX 官方页 **`200`**（pp. 15–28）+ USENIX PDF **`200`** / 886,315 B / 14 页 / `pdftotext` 可解析（摘要与 coarse-grained/lineage/PageRank/K-means 取自 PDF 正文）；无 DOI、无 arXiv；Semantic Scholar `429`（未查，记 infra）；条目级查重 0（`Resilient Distributed Datasets` 标题级 0）。 |

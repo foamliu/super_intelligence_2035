@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-15 09:0x · r426 · 09:00 时窗）**：作者 **1042** 人（编号最大 **1042**，本轮 **+16**：#876 GloVe → Jeffrey Pennington〔Stanford；论文 PDF 首页明文 `jpennin@stanford.edu`，本人主页本轮 `000` 未复核 ⇒ 只建档、不以 PDF 邮箱发送〕· Richard Socher〔`https://www.socher.org/` `200` / 294,143 B 页内明文 `richard@socher.org` ⇒ A 级，已发信 #348；X `@RichardSocher` 已核验〕；Christopher D. Manning #459 已存不重复〔增补 GloVe #876〕/ #877 Pregel → Grzegorz Malewicz · Matthew H. Austern · Aart J. C. Bik · James C. Dehnert · Ilan Horn · Naty Leiser · Grzegorz Czajkowski〔论文时 Google；7 人；无 A 级明文现行邮箱核实 ⇒ 只建档〕/ #878 RDD/Spark → Mosharaf Chowdhury · Tathagata Das · Ankur Dave · Justin Ma · Murphy McCauley · Michael J. Franklin · Scott Shenker〔论文时 UC Berkeley；7 人；同论文已发 Zaharia ⇒ 只建档〕；Matei Zaharia #346 已存〔增补 RDD #878，本轮发信 #347；X `@matei_zaharia` 已核验〕/ Ion Stoica #1003 已存〔增补 RDD #878〕；X 已核验 **244**（+2：`@matei_zaharia`、`@RichardSocher`，均 `x.com/<handle>` `200` + title 核验）· 已发信 **346**（本轮 **+2**：**#347 Matei Zaharia**〔RDD #878，英文 167 词，`matei@berkeley.edu` A 级本人主页明文，`SENT OK 09:06:58`〕/ **#348 Richard Socher**〔GloVe #876，英文 183 词，`richard@socher.org` A 级本人主页明文，`SENT OK 09:06:58`〕；今日 **7/12**）· 实质回信 **17 封 / 16 位作者**（发出口径 17/346 ≈**4.91%**；IMAP 只读 INBOX **107**，`SINCE 13-Dec-2026`=**7** 均非回复〔FB 营销 2 / Medium 1 / MIIT 2 / 腾讯云 2〕、`SINCE 14-Dec-2026`=**5**、`SINCE 15-Dec-2026`=**0** ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **25** · 无应答(>14d) 32 · 未到期 **269**（#347–#348 +2）⇒ 17+2+1+25+32+269=**346** ✔；回复合计（实质+婉拒）**19 封 / 17 人 ≈5.49%**（19/346）
 > **当前计数（2026-12-15 06:0x · r425 · 06:00 时窗）**：作者 **1026** 人（编号最大 **1026**，本轮 **+9**：#873 Raft → Diego Ongaro〔论文时 Stanford；个人主页 `https://ongardie.net/` `200` / 4,992 B，Contact 明文 `ongardie at gmail dot com` ⇒ `ongardie@gmail.com` A 级，已发信 #345；X `@ongardie` 已核验〕· John Ousterhout #1010 已存不重复 / #874 ZooKeeper → Patrick Hunt〔论文时 Yahoo! Grid；GitHub `phunt` 自述 Cloudera，`x.com/phunt` `200` + title/bio 双源核验 `@phunt`；无 A 级明文邮箱 ⇒ 只建档〕· Mahadev Konar〔论文时 Yahoo! Grid；无 A 级明文邮箱 ⇒ 只建档〕· Flavio P. Junqueira〔论文时 Yahoo! Research；GitHub `fpj` 自述 Qbeast / Barcelona，博客 `fpj.me` 本轮 `000`；无 A 级明文邮箱 ⇒ 只建档〕· Benjamin Reed〔论文时 Yahoo! Research；无 A 级明文邮箱 ⇒ 只建档〕/ #875 BSIM → B. J. Sheu〔论文时 BSIM 团队；未核到 A 级明文现行邮箱 ⇒ 只建档〕· D. L. Scharfetter〔同左〕· P. K. Ko 高秉強〔HKUST ECE Professor Emeritus；HKUST SENG 官方页 `https://seng.hkust.edu.hk/about/people/faculty/ping-keung-ko` `200` / 83,410 B 页内 Email 明文 `pingko@ust.hk` A 级，已发信 #346〕· M. C. Jeng〔论文时 BSIM 团队；未核到 A 级明文现行邮箱 ⇒ 只建档〕；X 已核验 **242**（+2：`@ongardie`、`@phunt`，均 `x.com/<handle>` `200` + title 核验）· 已发信 **344**（本轮 **+2**：**#345 Diego Ongaro**〔Raft #873，英文 160 词，`ongardie@gmail.com` A 级 `ongardie.net` 明文，`SENT OK 06:04:18`〕/ **#346 高秉強 Ping Keung KO**〔BSIM #875，中文 230 汉字，`pingko@ust.hk` A 级 HKUST SENG 官方页明文，`SENT OK 06:04:20`〕；今日 **5/12**）· 实质回信 **17 封 / 16 位作者**（发出口径 17/344 ≈**4.94%**；IMAP 只读 INBOX **107**，`SINCE 13-Dec-2026`=**7** 均非回复〔FB 营销 2 / Medium 1 / MIIT 2 / 腾讯云 2〕、`SINCE 14-Dec-2026`=**5**、`SINCE 15-Dec-2026`=**0** ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **25** · 无应答(>14d) 32 · 未到期 **267**（#345–#346 +2）⇒ 17+2+1+25+32+267=**344** ✔；回复合计（实质+婉拒）**19 封 / 17 人 ≈5.52%**（19/344）
 > **当前计数（2026-12-15 03:0x · r424 · 03:00 时窗）**：作者 **1017** 人（编号最大 **1017**，本轮 **+7**：#870 LZ77 → Jacob Ziv〔Technion；据 Wikipedia 1931–2023 ⇒ 只留史〕· Abraham Lempel〔Technion；1936–2023 ⇒ 只留史〕/ #871 A* → Peter E. Hart〔SRI 论文时 / Ricoh Innovations；本轮未核到 A 级明文现行邮箱 ⇒ 只建档〕· Nils J. Nilsson〔Stanford；旧路径 `200` 仅通用页、无本人明文邮箱 ⇒ 只建档〕· Bertram Raphael〔SRI；本轮未核到 A 级明文现行邮箱 ⇒ 只建档〕/ #872 UNIX → Dennis M. Ritchie〔Bell Labs；1941–2011 ⇒ 只留史〕· Ken Thompson〔Bell Labs / Google；本轮未核到 A 级明文现行邮箱 ⇒ 只建档〕；另 #1002 Gallager 本轮已发信 #344；X 均未核到本人外链、不猜）· X 已核验 **240**（+0）· 已发信 **342**（本轮 **+1**：**#344 Robert G. Gallager**〔LDPC #866，英文 161 词，`gallager@mit.edu` A 级 MIT RLE 主页明文，`SENT OK 03:04:00`〕；今日 **3/12**）· 实质回信 **17 封 / 16 位作者**（发出口径 17/342 ≈**4.97%**；IMAP 只读 INBOX **107**，`SINCE 13-Dec-2026`=**7** 均非回复〔FB 营销 2 / Medium 1 / MIIT 2 / 腾讯云 2〕、`SINCE 14-Dec-2026`=**5**、`SINCE 15-Dec-2026`=**0** ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **25** · 无应答(>14d) 32 · 未到期 **265**（#344 +1）⇒ 17+2+1+25+32+265=**342** ✔；回复合计（实质+婉拒）**19 封 / 17 人 ≈5.56%**（19/342）
 > **当前计数（2026-12-15 00:1x · r423 · 00:00 时窗）**：作者 **1010** 人（编号最大 **1010**，本轮 **+4**：#867 Quicksort → C. A. R. Hoare〔Oxford 荣休；个人页仅系办 `enquiries@cs.ox.ac.uk`，无个人明文邮箱 ⇒ 只建档〕/ #868 Canny → John Canny〔UC Berkeley EECS；`canny@berkeley.edu` A 级官方教师页 `mailto:` 明文，已发信 #342〕/ #869 LFS → Mendel Rosenblum〔Stanford；主页以图片 alt 给出 `mendel AT stanford DOT edu`，同论文已发 Ousterhout ⇒ 只建档〕· John K. Ousterhout〔Stanford；本人主页明文 `ouster@cs.stanford` + 规则 `Add ".edu"` ⇒ `ouster@cs.stanford.edu` A 级，已发信 #343〕；X 均未核到本人外链、不猜）· X 已核验 **240**（+0）· 已发信 **341**（本轮 **+2**：**#342 John Canny**〔Canny #868，英文 176 词，`canny@berkeley.edu` A 级，`SENT OK 00:10:41`〕/ **#343 John K. Ousterhout**〔LFS #869，英文 179 词，`ouster@cs.stanford.edu` A 级，`SENT OK 00:10:43`〕；今日 **2/12**）· 实质回信 **17 封 / 16 位作者**（发出口径 17/341 ≈**4.99%**；IMAP 只读 INBOX **107**，`SINCE 13-Dec-2026`=**7** 均非回复〔FB 营销 2 / Medium 1 / MIIT 2 / 腾讯云 2〕、`SINCE 14-Dec-2026`=**5**、`SINCE 15-Dec-2026`=**0** ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **25** · 无应答(>14d) 32 · 未到期 **264**（#342–#343 +2）⇒ 17+2+1+25+32+264=**341** ✔；回复合计（实质+婉拒）**19 封 / 17 人 ≈5.57%**（19/341）
@@ -5064,12 +5065,12 @@
 |:--|:--|
 | 姓名 | Matei Zaharia（`语言=英文(判据=罗马尼亚姓名族属不在中/日/韩/德法西意葡荷北欧俄；机构美国 ⇒ 英文兜底)`） |
 | 机构 | **UC Berkeley**（Professor of EECS；Databricks co-founder & CTO；主页 `people.eecs.berkeley.edu/~matei/` `200` / 57,922 B 页内自述） |
-| 代表论文 | **ColBERT**（`2004.12832`，B 轨 #380，二作）· 另 Apache Spark / MLflow 等项目作者 |
+| 代表论文 | **ColBERT**（`2004.12832`，B 轨 #380，二作）· **RDD / Spark**（**#878**，USENIX NSDI '12 pp. 15–28，2012，一作）· 另 MLflow 等项目作者 |
 | 邮箱 | **matei@berkeley.edu**（本人主页 `https://people.eecs.berkeley.edu/~matei/` `200` / 57,922 B 页内明文，**当前地址，2026-11-24 06:0x 复核**；未用论文页 2020 旧地址 `matei@cs.stanford.edu`） |
 | 主页 | <https://people.eecs.berkeley.edu/~matei/>（`HTTP 200` / 57,922 B） |
-| X 账号 | **未找到**（主页无 x.com / twitter.com 外链；不猜 handle） |
-| 状态 | **待跟踪**（本窗不发：与 #345 同一论文，遵守「同一论文 ≤1 封」） |
-| 备注 | 后续问题候选（只对 ColBERT 成立）：① 端到端向量索引与「BM25 先召回再重排」两段式在生产负载下的延迟分解；② 索引更新（文档增删）是否触发全量重编码；③ 逐 token 向量的存储成本在 Databricks 类系统里如何做分层。 |
+| X 账号 | **`@matei_zaharia`**（本人主页外链 `https://twitter.com/matei_zaharia`；`https://x.com/matei_zaharia` `200` / 192,728 B，title=`Matei Zaharia (@matei_zaharia) / X`，双源核验，2026-12-15） |
+| 状态 | **已发信（2026-12-15 r426 · #347 · RDD #878，英文 167 词，`SENT OK 09:06:58`；待回）** |
+| 备注 | 2026-12-15 r426：以 RDD/Spark #878 发信 #347（A 级主页明文 `matei@berkeley.edu` 复核 `HTTP 200` / 57,922 B；草稿 `mail/drafts/nsdi2012-rdd-zaharia.md`、正文 `mail/bodies/2026-12-15-r426-zaharia.txt`）；同论文其余作者不再发（同论文 ≤1）。ColBERT 后续问题候选（只对 ColBERT 成立）：① 端到端向量索引与「BM25 先召回再重排」两段式在生产负载下的延迟分解；② 索引更新（文档增删）是否触发全量重编码；③ 逐 token 向量的存储成本在 Databricks 类系统里如何做分层。 |
 
 ### 347. Mathilde Caron
 
@@ -6538,12 +6539,12 @@
 |:--|:--|
 | 姓名 | Christopher D. Manning（英语姓名族属 ⇒ 英文） |
 | 机构 | **Stanford University**（CS & Linguistics；X 页 bio 逐字 `Founder @stanfordnlp, cs224n NLP & @StanfordHAI—Prof. Emer. CS & Linguistics @Stanford`） |
-| 代表论文 | **RAPTOR**（2024，B 轨 **#493**，arXiv `2401.18059`，末位资深作者；ICLR 2024） |
+| 代表论文 | **RAPTOR**（2024，B 轨 **#493**，arXiv `2401.18059`，末位资深作者；ICLR 2024）· **GloVe**（**#876**，EMNLP 2014 pp. 1532–1543，末位作者） |
 | 邮箱 | **B 级** `manning@cs.stanford.edu`（<https://web.stanford.edu/~manning/> `200` / 1,177 B 明文；**页面页脚 `Last modified: Wed Sep 6 11:14:13 PDT 2000` ⇒ 时效存疑，记为 B 级、本轮不发信**；其现行主页 `nlp.stanford.edu/~manning/` 经代理 `000` / 直连 `502`，未能取到现行明文地址） |
 | 主页 | 现行主页未取到（`https://nlp.stanford.edu/~manning/` 代理 `000` / 直连 `502`）；仅旧「ex home page」<https://web.stanford.edu/~manning/> `200` / 1,177 B |
 | X 账号 | **`@chrmanning`（单源待核，不计入已核验）**：代理抓 `x.com/chrmanning` `200` / 194,803 B，`og:title` = `Christopher Manning (@chrmanning) / X`、bio = `Founder @stanfordnlp, cs224n NLP & @StanfordHAI—Prof. Emer. CS & Linguistics @Stanford—GP @aixventureshq—p/t MTS @moonlake—Australian 🇦🇺—Do #NLProc & #AI` ⇒ 与本人身份强匹配，但缺「本人主页外链」第二源 ⇒ 按铁律记待核 |
 | 状态 | **仅建档**（旧地址时效存疑 + X 单源 ⇒ 本轮不发信、不计入 X 已核验） |
-| 备注 | 语言=英文(判据=英语姓名族属 + 美国机构)。NLP 奠基级学者（cs224n / Stanford NLP 创始人），RAPTOR 的「分层摘要检索」与 data 线多粒度索引、harness 的 RAG 分层评测直接相关。下次若能从 ACL Anthology / 其实验室页取到现行邮箱，再评估发信。 |
+| 备注 | 语言=英文(判据=英语姓名族属 + 美国机构)。NLP 奠基级学者（cs224n / Stanford NLP 创始人）；2026-12-15 r426 增补 GloVe #876（ACL PDF 首页给出 `manning@stanford.edu`，但本人现行主页本轮仍 `000`，不作 A 级发送依据、只建档）。RAPTOR 的「分层摘要检索」与 data 线多粒度索引、harness 的 RAG 分层评测直接相关。下次若能从 ACL Anthology / 其实验室页取到现行邮箱，再评估发信。 |
 
 ### 460. Parth Sarthi
 
@@ -13616,11 +13617,11 @@
 |:--|:--|
 | 姓名 | Ion Stoica（`语言=英文(判据=罗马尼亚裔姓名 + 美国 UC Berkeley 机构；正式书信按英文兜底)`） |
 | 机构 | **UC Berkeley EECS**（论文时 UC Berkeley；Chord #864 一作） |
-| 代表论文 | Chord: A Scalable Peer-to-peer Lookup Service for Internet Applications（**#864**，SIGCOMM 2001，一作） |
+| 代表论文 | Chord: A Scalable Peer-to-peer Lookup Service for Internet Applications（**#864**，SIGCOMM 2001，一作）· **RDD / Spark**（**#878**，USENIX NSDI '12 pp. 15–28，2012，末位作者） |
 | 邮箱 | 未找到 A 级明文现行邮箱（个人主页 `https://people.eecs.berkeley.edu/~istoica/` `HTTP 200` / 196,712 B，但页内未检到明文邮箱；不猜） |
 | 主页 | <https://people.eecs.berkeley.edu/~istoica/>（`HTTP 200`，2026-12-14） |
 | X 账号 | 未找到 X（不猜） |
-| 状态 | **待跟踪（只建档；同论文已发 Morris，守「同论文 ≤1」）** |
+| 状态 | **待跟踪（只建档；Chord 同论文已发 Morris、RDD 同论文已发 Zaharia，守「同论文 ≤1」）** |
 | 备注 | 价值点：**DHT / 一致性哈希 / 集群分片与调度** → serves **data / harness / zhulong**。 |
 
 ### 1004. Robert T. Morris（已发信 2026-12-14 · Chord 二作）
@@ -13921,3 +13922,211 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**MOSFET 器件建模 / 紧凑模型 / SPICE** → serves **designflow / data / zhulong / harness**。 |
+
+### 1027. Jeffrey Pennington（待跟踪 · 只建档 · GloVe 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jeffrey Pennington（`语言=英文(判据=英语姓名族属 + 美国 Stanford；未发信)`） |
+| 机构 | 论文时 **Stanford University** Computer Science（据论文 PDF 首页与 OpenAlex 机构字段；现况本轮未逐字核） |
+| 代表论文 | GloVe: Global Vectors for Word Representation（**#876**，EMNLP 2014 pp. 1532–1543，一作） |
+| 邮箱 | 论文 PDF 首页明文 `jpennin@stanford.edu`（非本轮主页复核；本人主页本轮 `000` ⇒ 不作 A 级发送依据、不猜） |
+| 主页 | 未取到（`https://nlp.stanford.edu/~jpenning/` 本轮 `000`） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档；同论文已发 Socher #348，守「同论文 ≤1」）** |
+| 备注 | 价值点：**词向量 / 全局共现矩阵分解 / 表示学习** → serves **pretrain / data / zhulong**。 |
+
+### 1028. Richard Socher（已发信 2026-12-15 · GloVe 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Richard Socher（`语言=英文(判据=德语姓名族属但现机构美国 / 论文 Stanford 属美国机构；判据冲突按英文兜底)`） |
+| 机构 | 论文时 **Stanford University**；现 you.com；个人主页 `socher.org`（2026-12-15 `HTTP 200`） |
+| 代表论文 | GloVe: Global Vectors for Word Representation（**#876**，EMNLP 2014 pp. 1532–1543，二作） |
+| 邮箱 | **`richard@socher.org`**（A 级：本人主页 `https://www.socher.org/` 页内明文；`HTTP 200` / 294,143 B，2026-12-15 复核；已发信 #348） |
+| 主页 | <https://www.socher.org/>（`HTTP 200` / 294,143 B，2026-12-15） |
+| X 账号 | **`@RichardSocher`**（本人主页外链 `https://twitter.com/RichardSocher`；`https://x.com/RichardSocher` `200` / 188,424 B，title=`Richard Socher (@RichardSocher) / X`，双源核验，2026-12-15） |
+| 状态 | **已发信（2026-12-15 r426 · #348 · GloVe #876，英文 183 词，`SENT OK 09:06:58`；待回）** |
+| 备注 | 价值点：**词向量 / GloVe / 表示学习与语义相似度** → serves **pretrain / data / zhulong**；草稿 `mail/drafts/emnlp2014-glove-socher.md`，正文 `mail/bodies/2026-12-15-r426-socher.txt`。 |
+
+### 1029. Grzegorz Malewicz（待跟踪 · 只建档 · Pregel 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Grzegorz Malewicz（`语言=英文(判据=英文论文 + 论文时美国 Google 机构；未发信)`） |
+| 机构 | 论文时 **Google, Inc.**（Mountain View, CA，据 OpenAlex 署名；现况未逐字核） |
+| 代表论文 | Pregel: a system for large-scale graph processing（**#877**，ACM SIGMOD 2010 pp. 135–146，一作） |
+| 邮箱 | 未找到 A 级明文现行邮箱（工业界；本轮未逐位核现行主页，不猜） |
+| 主页 | 未找到 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**大规模图计算 / 点中心 BSP 模型 / 分布式系统** → serves **data / harness / zhulong / designflow**。 |
+
+### 1030. Matthew H. Austern（待跟踪 · 只建档 · Pregel 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Matthew H. Austern（`语言=英文(判据=英文论文 + 论文时美国 Google 机构；未发信)`） |
+| 机构 | 论文时 **Google, Inc.**（Mountain View, CA） |
+| 代表论文 | Pregel: a system for large-scale graph processing（**#877**，ACM SIGMOD 2010 pp. 135–146，二作） |
+| 邮箱 | 未找到 A 级明文现行邮箱（工业界；不猜） |
+| 主页 | 未找到 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**大规模图计算 / 分布式运行时 / C++ 泛型库** → serves **data / harness / zhulong / designflow**。 |
+
+### 1031. Aart J. C. Bik（待跟踪 · 只建档 · Pregel 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Aart J. C. Bik（`语言=英文(判据=英文论文 + 论文时美国 Google 机构；未发信)`） |
+| 机构 | 论文时 **Google, Inc.**（Mountain View, CA；ORCID `0000-0002-0333-7413`） |
+| 代表论文 | Pregel: a system for large-scale graph processing（**#877**，ACM SIGMOD 2010 pp. 135–146，三作） |
+| 邮箱 | 未找到 A 级明文现行邮箱（工业界；不猜） |
+| 主页 | 未找到 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**图计算 / 编译器与向量化 / JVM 运行时** → serves **data / harness / zhulong / designflow**。 |
+
+### 1032. James C. Dehnert（待跟踪 · 只建档 · Pregel 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | James C. Dehnert（`语言=英文(判据=英文论文 + 论文时美国 Google 机构；未发信)`） |
+| 机构 | 论文时 **Google, Inc.**（Mountain View, CA） |
+| 代表论文 | Pregel: a system for large-scale graph processing（**#877**，ACM SIGMOD 2010 pp. 135–146，四作） |
+| 邮箱 | 未找到 A 级明文现行邮箱（工业界；不猜） |
+| 主页 | 未找到 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**图计算 / 分布式运行时 / 并行编程模型** → serves **data / harness / zhulong / designflow**。 |
+
+### 1033. Ilan Horn（待跟踪 · 只建档 · Pregel 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ilan Horn（`语言=英文(判据=英文论文 + 论文时美国 Google 机构；未发信)`） |
+| 机构 | 论文时 **Google, Inc.**（Mountain View, CA） |
+| 代表论文 | Pregel: a system for large-scale graph processing（**#877**，ACM SIGMOD 2010 pp. 135–146，五作） |
+| 邮箱 | 未找到 A 级明文现行邮箱（工业界；不猜） |
+| 主页 | 未找到 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**大规模图系统 / 分布式计算** → serves **data / harness / zhulong / designflow**。 |
+
+### 1034. Naty Leiser（待跟踪 · 只建档 · Pregel 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Naty Leiser（`语言=英文(判据=英文论文 + 论文时美国 Google 机构；未发信)`） |
+| 机构 | 论文时 **Google, Inc.**（Mountain View, CA） |
+| 代表论文 | Pregel: a system for large-scale graph processing（**#877**，ACM SIGMOD 2010 pp. 135–146，六作） |
+| 邮箱 | 未找到 A 级明文现行邮箱（工业界；不猜） |
+| 主页 | 未找到 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**图计算系统 / 分布式数据处理** → serves **data / harness / zhulong / designflow**。 |
+
+### 1035. Grzegorz Czajkowski（待跟踪 · 只建档 · Pregel 末位作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Grzegorz Czajkowski（`语言=英文(判据=英文论文 + 论文时美国 Google 机构；未发信)`） |
+| 机构 | 论文时 **Google, Inc.**（Mountain View, CA） |
+| 代表论文 | Pregel: a system for large-scale graph processing（**#877**，ACM SIGMOD 2010 pp. 135–146，七作/末位） |
+| 邮箱 | 未找到 A 级明文现行邮箱（工业界；不猜） |
+| 主页 | 未找到 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**分布式系统运行时 / 资源隔离 / 大规模数据处理** → serves **data / harness / zhulong / designflow**。 |
+
+### 1036. Mosharaf Chowdhury（待跟踪 · 只建档 · RDD 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mosharaf Chowdhury（`语言=英文(判据=英文论文 + 美国 UC Berkeley 机构；未发信)`） |
+| 机构 | 论文时 **University of California, Berkeley**（现况本轮未逐字核） |
+| 代表论文 | Resilient Distributed Datasets: A Fault-Tolerant Abstraction for In-Memory Cluster Computing（**#878**，USENIX NSDI '12 pp. 15–28，2012，二作） |
+| 邮箱 | 未核（同论文已发 Zaharia #347，守「同论文 ≤1」⇒ 只建档、不猜） |
+| 主页 | 未找到 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档；同论文已发 Zaharia #347）** |
+| 备注 | 价值点：**集群计算 / 内存抽象 / 数据中心网络** → serves **data / harness / zhulong / designflow**。 |
+
+### 1037. Tathagata Das（待跟踪 · 只建档 · RDD 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tathagata Das（`语言=英文(判据=英文论文 + 美国 UC Berkeley 机构；未发信)`） |
+| 机构 | 论文时 **University of California, Berkeley**（现况本轮未逐字核） |
+| 代表论文 | Resilient Distributed Datasets: A Fault-Tolerant Abstraction for In-Memory Cluster Computing（**#878**，USENIX NSDI '12 pp. 15–28，2012，三作） |
+| 邮箱 | 未核（同论文已发 Zaharia #347，同论文 ≤1 ⇒ 只建档） |
+| 主页 | 未找到 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档；同论文已发 Zaharia #347）** |
+| 备注 | 价值点：**Spark Streaming / 流式与内存集群计算** → serves **data / harness / zhulong / designflow**。 |
+
+### 1038. Ankur Dave（待跟踪 · 只建档 · RDD 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ankur Dave（`语言=英文(判据=英文论文 + 美国 UC Berkeley 机构；未发信)`） |
+| 机构 | 论文时 **University of California, Berkeley**（现况本轮未逐字核） |
+| 代表论文 | Resilient Distributed Datasets: A Fault-Tolerant Abstraction for In-Memory Cluster Computing（**#878**，USENIX NSDI '12 pp. 15–28，2012，四作） |
+| 邮箱 | 未核（同论文已发 Zaharia #347，同论文 ≤1 ⇒ 只建档） |
+| 主页 | 未找到 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档；同论文已发 Zaharia #347）** |
+| 备注 | 价值点：**GraphX / 分布式图处理 / 内存集群计算** → serves **data / harness / zhulong / designflow**。 |
+
+### 1039. Justin Ma（待跟踪 · 只建档 · RDD 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Justin Ma（`语言=英文(判据=英文论文 + 美国 UC Berkeley 机构；未发信)`） |
+| 机构 | 论文时 **University of California, Berkeley**（现况本轮未逐字核） |
+| 代表论文 | Resilient Distributed Datasets: A Fault-Tolerant Abstraction for In-Memory Cluster Computing（**#878**，USENIX NSDI '12 pp. 15–28，2012，五作） |
+| 邮箱 | 未核（同论文已发 Zaharia #347，同论文 ≤1 ⇒ 只建档） |
+| 主页 | 未找到 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档；同论文已发 Zaharia #347）** |
+| 备注 | 价值点：**内存集群计算 / 分布式数据抽象** → serves **data / harness / zhulong / designflow**。 |
+
+### 1040. Murphy McCauley（待跟踪 · 只建档 · RDD 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Murphy McCauley（`语言=英文(判据=英文论文 + 美国 UC Berkeley 机构；未发信)`） |
+| 机构 | 论文时 **University of California, Berkeley**（现况本轮未逐字核） |
+| 代表论文 | Resilient Distributed Datasets: A Fault-Tolerant Abstraction for In-Memory Cluster Computing（**#878**，USENIX NSDI '12 pp. 15–28，2012，六作） |
+| 邮箱 | 未核（同论文已发 Zaharia #347，同论文 ≤1 ⇒ 只建档） |
+| 主页 | 未找到 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档；同论文已发 Zaharia #347）** |
+| 备注 | 价值点：**集群计算 / 内存计算系统** → serves **data / harness / zhulong / designflow**。 |
+
+### 1041. Michael J. Franklin（待跟踪 · 只建档 · RDD 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Michael J. Franklin（`语言=英文(判据=英语姓名族属 + 美国 UC Berkeley 机构；未发信)`） |
+| 机构 | 论文时 **University of California, Berkeley**（现况本轮未逐字核） |
+| 代表论文 | Resilient Distributed Datasets: A Fault-Tolerant Abstraction for In-Memory Cluster Computing（**#878**，USENIX NSDI '12 pp. 15–28，2012，七作） |
+| 邮箱 | 未核（同论文已发 Zaharia #347，同论文 ≤1 ⇒ 只建档） |
+| 主页 | 未找到 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档；同论文已发 Zaharia #347）** |
+| 备注 | 价值点：**数据管理 / 分布式系统 / 大规模数据流** → serves **data / harness / zhulong / designflow**。 |
+
+### 1042. Scott Shenker（待跟踪 · 只建档 · RDD 八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Scott Shenker（`语言=英文(判据=英语姓名族属 + 美国 UC Berkeley 机构；未发信)`） |
+| 机构 | 论文时 **University of California, Berkeley**（ICSI；现况本轮未逐字核） |
+| 代表论文 | Resilient Distributed Datasets: A Fault-Tolerant Abstraction for In-Memory Cluster Computing（**#878**，USENIX NSDI '12 pp. 15–28，2012，八作） |
+| 邮箱 | 未核（同论文已发 Zaharia #347，同论文 ≤1 ⇒ 只建档） |
+| 主页 | 未找到 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档；同论文已发 Zaharia #347）** |
+| 备注 | 价值点：**分布式系统 / 网络 / 集群计算** → serves **data / harness / zhulong / designflow**。 |
