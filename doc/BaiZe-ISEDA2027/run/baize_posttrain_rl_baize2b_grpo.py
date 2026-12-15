@@ -1,16 +1,29 @@
 #!/usr/bin/env python3
 """baize_posttrain_rl_baize2b_grpo.py — GRPO RL loop for BaiZe-2B (NemotronH)
-to strengthen math + coding abilities.
+to strengthen math + coding abilities. Also implements the DAPO 4 improvements
+(arXiv:2503.14476) as opt-in flags for the 2026-12-14 16:3x user directive.
 
 Based on baize_posttrain_rl_grpo_loop.py, adapted for:
   - BaiZe-2B base model (NemotronHForCausalLM, Mamba2-Transformer hybrid)
   - Math + coding verifiable rewards (not EDA proxy rewards)
   - JSONL data format (not parquet)
-  - Simple chat template (model has no chat_template)
+  - chat template (from tokenizer_config.json / injected chat_template.jinja)
+
+DAPO 4 improvements (all loss/sampling-layer, no architecture change):
+  1. Clip-Higher:    --clip-high 0.28  -> asymmetric clamp [1-0.2, 1+0.28]
+  2. Dynamic Sampl.: --dynamic-sampling [--oversample-factor 2.0] -> drop
+                     groups with acc==0 or acc==1 (no-gradient groups)
+  3. Token-level PG: already the default (masked_mean over all tokens)
+  4. Overlong ReSh.: --overlong-filter (drop truncated samples) and/or
+                     --overlong-punish <x> (soft linear deduction)
 
 Usage:
   python baize_posttrain_rl_baize2b_grpo.py --smoke
   python baize_posttrain_rl_baize2b_grpo.py --total-steps 200
+  # full DAPO arm (also pass --kl-coef 0.0 --lr 1e-6 from launch):
+  python baize_posttrain_rl_baize2b_grpo.py --dapo --group-size 16 \
+      --rl-data rl_math_code_data_gsm8k.jsonl \
+      --reward-fn-path baize_posttrain_rl_math_code_rewards_v2.py
 """
 from __future__ import annotations
 
@@ -57,6 +70,7 @@ class Cfg:
     lr: float = 3.0e-6
     kl_coef: float = 0.02
     clip_ratio: float = 0.2
+    clip_high: float = 0.0
     temperature: float = 0.7
     top_p: float = 0.95
     max_prompt_len: int = 512
@@ -69,6 +83,18 @@ class Cfg:
     max_grad_norm: float = 1.0
     bf16: bool = True
     device: str = "cuda:0"
+    dapo: bool = False
+    dynamic_sampling: bool = False
+    oversample_factor: float = 2.0
+    overlong_filter: bool = False
+    overlong_punish: float = 0.0
+
+    def dapo_defaults(self) -> None:
+        if self.dapo:
+            if self.clip_high <= 0.0:
+                self.clip_high = 0.28
+            self.dynamic_sampling = True
+            self.overlong_filter = True
 
     def smoke_defaults(self) -> None:
         if self.smoke:
@@ -214,7 +240,12 @@ def run_smoke_or_train(cfg: Cfg) -> None:
 
     for step in range(1, cfg.total_steps + 1):
         t0 = time.time()
-        prompts = sample_prompts(cfg.batch_prompts)
+        if cfg.dynamic_sampling:
+            n_sample = max(cfg.batch_prompts,
+                           int(cfg.batch_prompts * cfg.oversample_factor))
+            prompts = sample_prompts(n_sample)
+        else:
+            prompts = sample_prompts(cfg.batch_prompts)
         prompt_ids_list = [build_prompt_ids(tokenizer, pr["prompt"],
                                             cfg.max_prompt_len) for pr in prompts]
         prompt_lens = [p.numel() for p in prompt_ids_list]
@@ -223,6 +254,7 @@ def run_smoke_or_train(cfg: Cfg) -> None:
         all_rewards: List[float] = []
         group_ids: List[int] = []
         group_task_types: List[str] = []
+        all_overlong: List[bool] = []
         for pi, (pr, pids) in enumerate(zip(prompts, prompt_ids_list)):
             full = generate_group(policy, tokenizer, pids, cfg.group_size,
                                   cfg.max_response_len, cfg.temperature,
@@ -233,18 +265,50 @@ def run_smoke_or_train(cfg: Cfg) -> None:
                 resp = full[gi, pids.numel():]
                 t_ids = resp.tolist()
                 stop = len(t_ids)
+                found_stop = False
                 for k, tk in enumerate(t_ids):
                     if tk == pad_id or tk in eos_ids:
                         stop = k + 1
+                        found_stop = True
                         break
+                overlong = not found_stop
                 text = tokenizer.decode(t_ids[:stop], skip_special_tokens=True)
                 score = compute_score(
                     "math_code", text, rm.get("answer", ""), rm,
                     arm="math_code", step=global_step)
+                if cfg.overlong_punish > 0.0 and overlong:
+                    score = max(0.0, float(score) - cfg.overlong_punish)
                 all_full.append(full[gi].clone())
                 all_rewards.append(float(score))
                 group_ids.append(pi)
                 group_task_types.append(task_type)
+                all_overlong.append(overlong)
+
+        keep = [True] * len(all_full)
+        if cfg.dynamic_sampling:
+            for g in range(len(prompts)):
+                idx = [i for i, gid in enumerate(group_ids) if gid == g]
+                if not idx:
+                    continue
+                acc = sum(all_rewards[i] for i in idx) / len(idx)
+                if acc <= 0.0 or acc >= 1.0:
+                    for i in idx:
+                        keep[i] = False
+        if cfg.overlong_filter:
+            for i in range(len(all_full)):
+                if all_overlong[i]:
+                    keep[i] = False
+
+        if not any(keep):
+            logger.info("step %d/%d: all groups degenerate after DAPO filter, "
+                        "skip update", step, cfg.total_steps)
+            continue
+
+        all_full = [x for x, k in zip(all_full, keep) if k]
+        all_rewards = [x for x, k in zip(all_rewards, keep) if k]
+        group_ids = [x for x, k in zip(group_ids, keep) if k]
+        group_task_types = [x for x, k in zip(group_task_types, keep) if k]
+        all_overlong = [x for x, k in zip(all_overlong, keep) if k]
 
         Gtot = len(all_full)
         L = max(t.numel() for t in all_full)
@@ -298,9 +362,10 @@ def run_smoke_or_train(cfg: Cfg) -> None:
             new_logp = new_tok * m
             ratio = torch.exp(new_logp - old_logp)
             adv_b = adv.unsqueeze(1).expand_as(new_logp)
+            clip_hi = cfg.clip_high if cfg.clip_high > 0.0 else cfg.clip_ratio
             surr1 = ratio * adv_b
             surr2 = torch.clamp(ratio, 1.0 - cfg.clip_ratio,
-                                1.0 + cfg.clip_ratio) * adv_b
+                                1.0 + clip_hi) * adv_b
             policy_loss = -masked_mean(torch.min(surr1, surr2), m)
             kl_loss = masked_mean(new_logp - ref_logp, m)
             loss = policy_loss + cfg.kl_coef * kl_loss
@@ -392,6 +457,18 @@ def parse_args() -> Cfg:
     ap.add_argument("--lr", type=float, default=3.0e-6)
     ap.add_argument("--kl-coef", type=float, default=0.02)
     ap.add_argument("--clip-ratio", type=float, default=0.2)
+    ap.add_argument("--clip-high", type=float, default=0.0,
+                    help="DAPO Clip-Higher upper bound (1+clip_high); 0 = symmetric")
+    ap.add_argument("--dapo", action="store_true",
+                    help="enable DAPO 4 improvements (clip-high 0.28 + dynamic sampling + overlong filter)")
+    ap.add_argument("--dynamic-sampling", action="store_true",
+                    help="DAPO #2: drop groups with acc==0 or acc==1")
+    ap.add_argument("--oversample-factor", type=float, default=2.0,
+                    help="DAPO #2: oversample prompts by this factor")
+    ap.add_argument("--overlong-filter", action="store_true",
+                    help="DAPO #4: drop truncated (overlong) samples from loss")
+    ap.add_argument("--overlong-punish", type=float, default=0.0,
+                    help="DAPO #4: soft linear punishment per overlong sample")
     ap.add_argument("--temperature", type=float, default=0.7)
     ap.add_argument("--top-p", type=float, default=0.95)
     ap.add_argument("--max-prompt-len", type=int, default=512)
@@ -414,6 +491,13 @@ def parse_args() -> Cfg:
         max_response_len=args.max_response_len, ppo_epochs=args.ppo_epochs,
         grad_checkpointing=not args.no_grad_checkpointing, seed=args.seed,
         smoke=args.smoke, dry_run=args.dry_run, device=args.device)
+    cfg.clip_high = args.clip_high
+    cfg.dapo = args.dapo
+    cfg.dynamic_sampling = args.dynamic_sampling
+    cfg.oversample_factor = args.oversample_factor
+    cfg.overlong_filter = args.overlong_filter
+    cfg.overlong_punish = args.overlong_punish
+    cfg.dapo_defaults()
     cfg.smoke_defaults()
     return cfg
 

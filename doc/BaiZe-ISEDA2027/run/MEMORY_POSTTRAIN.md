@@ -41,6 +41,21 @@ WAITING: 0
 >
 > **WAITING: 0**
 
+> 📦 **wake1749（2026-12-15 10:0x-10:1x · DAPO 4 项改进实现 + smoke 通过 + 预注册 · exit）**
+> - **DAPO 4 项改进已实现**于 `baize_posttrain_rl_baize2b_grpo.py`（backend 兼容 flags，未装 verl）：① Clip-Higher `clip_high`（默认 0.28，非对称 [1-0.2, 1+0.28]）② Dynamic Sampling `dynamic_sampling`（oversample 2.0，过滤 acc==0/acc==1 组）③ Token-level PG loss（`masked_mean` 已默认）④ Overlong filter `overlong_filter`（无 EOS/pad 屏蔽）+ `overlong_punish`。新增 `dapo_defaults()` + `--dapo` 一键开 ①②④。消融可用 `--clip-high/--dynamic-sampling/--overlong-filter` 单独开关。
+> - **验证**：`ast.parse` 语法 OK；`--dapo` dry-run（dapo=True/dynamic_sampling=True/overlong_filter=True/clip_high=0.28/7493 prompts）；**smoke 3-step PASSED**（GPU5，SFT ckpt 基模 + GSM8K + reward v2，reward 0.33→0.25→0.25，cheat_rate=0/48，ckpt 落盘 /tmp/baize2b_dapo_smoke）。GPU5 已释放。
+> - **下一步**：RL v2 跑完（~11:00）→ 读 metrics/cheat → serve post-RL ckpt 三档配对 → 若 RL 无提升 ⇒ 按下方预注册起 DAPO 臂（GPU5）。
+> - **Sandbox .75**：按 16:0x 令不探测。
+>
+> 🔬 **DAPO vs GRPO 预注册（2026-12-15 wake1749 · 16:3x 令要求先写再跑）**
+> - **基模**：SFT 冷启动 ckpt `rl_baize2b_runs/baize2b_sft_coldstart/final/`（两臂相同）
+> - **数据/verifier**：`rl_math_code_data_gsm8k.jsonl`（GSM8K 7473 数值 + 20 code = 7493）+ `baize_posttrain_rl_math_code_rewards_v2.py`（两臂相同）
+> - **采样/步数**：G=8、200 step、temp=0.7、top_p=0.95（两臂相同）
+> - **唯一变量 = 算法**：**GRPO 臂**=对称 clip[0.8,1.2]、无 dynamic sampling、无 overlong filter、kl=0.02、lr=3e-6；**DAPO 臂**=clip[0.8,1.28]、dynamic sampling(oversample2.0)、overlong filter、kl=0.0、lr=1e-6
+> - **判据（预注册）**：① 200 step reward 曲线 ② 下游 GSM8K/MATH 数学分 + code pass@1（冻结协议 greedy）③ cheat_rate=0（非 0 降级不为主结果）④ 显著性=配对检验（同题集 McNemar / bootstrap）
+> - **消融（有条件）**：GRPO → +overlong → +clip-higher → +dynamic sampling 逐项加，记每项增量
+> - **纪律**：负结果照写（2.2B 小模型可能异于 32B 结论）
+
 > 📦 **wake1748（2026-12-15 09:3x-09:5x · RL v2 监控 + 数据扩 GSM8K/MATH 完成（DAPO 预备）· exit）**
 > - **GRPO v2 on SFT ckpt 健康 RUNNING**：PID 849298 GPU4，step 87/200（09:43），~25-40s/step，ETA ≈ 10:55。step 50 cheat_rate=0/400 ✅。code reward 持续 >0（step 3-87 多次 =1.000），math 偶 0.25-1.0；对比 v1 全程 code=0，**SFT 冷启动根因修复持续验证**。梯度流动 gn 0.01-6.25。
 > - **DAPO 数据扩预备（16:3x 令）已完成**（零 GPU，与 RL v2 并行）：
@@ -79,37 +94,7 @@ WAITING: 0
 > - **Sandbox .75 still hung** — per 16:0x user directive, STOP probing .75. Infra failure, not actionable.
 > - **Next wake**: PID 4184747 should be done → ① read full metrics + cheat_rate → ② serve post-RL ckpt (global_step_200 or final) → ③ test coding/math baseline (GSM8K/MATH + HumanEval or EDA check.py) pre/post comparison + paired test → ④ if no improvement (expected given flat reward): iterate — fix code format issue (light SFT?), try different reward design / data mix / hyperparams (lr, clip, grpo group size).
 
-> 📦 **wake1744（2026-12-14 14:2x · BaiZe-2B RL training RUNNING on GPU4 · monitoring + commit scripts · exit）**
-> - **BaiZe-2B model**: `/nas_data/app.e0031982/models/baize2b/hf_iter_480000/` (NemotronHForCausalLM, 2.2B params, 4.4GB safetensors). ✅ Verified.
-> - **RL scripts created** (by prior wake ~13:50-14:06):
->   - `baize_posttrain_rl_baize2b_grpo.py` — GRPO loop adapted for NemotronH (trust_remote_code, sdpa, grad_checkpointing)
->   - `baize_posttrain_rl_math_code_data.py` — 50 problems (30 GSM8K-style math + 20 HumanEval-style code)
->   - `baize_posttrain_rl_math_code_rewards.py` — verifiable rewards (math: numeric match; code: exec+test), anti-cheat hook
->   - `rl_math_code_data.jsonl` — generated data (50 rows)
-> - **Smoke test PASSED** (3 steps): reward 0→0.125→0.375, cheat_rate=0/24, grad flowing (gn=0.87-1.07). Math rewards improving, code=0 (model can't format code yet).
-> - **Full 200-step training RUNNING**: PID 4184747, `CUDA_VISIBLE_DEVICES=4`, ~35s/step, ETA ~16:20. Log: `/tmp/baize2b_rl_full.log`. Output: `rl_baize2b_runs/baize2b_grpo_math_code_v1/`.
-> - **Mamba2 kernels NOT installed** (`causal_conv1d`/`mamba_ssm` missing) → PyTorch reference fallback. Correct but ~2x slower. Could install for speedup if needed.
-> - **Sandbox .75 still hung** (>69h) → EDA baseline eval SKIPPED per user directive ("若 sandbox 不可用，先跳过 EDA eval，直接做 RL"). Infra failure (铁律2).
-> - **Steps 1-7 observed**: reward fluctuating 0.0-0.5 (math), 0.0 (code). Group std > 0 ⇒ advantage signal present ⇒ gradient direction exists (unlike R0 proxy reward).
-> - **Next wake**: check if PID 4184747 still alive; if done → read metrics.jsonl + cheat_rate.json, serve post-RL ckpt, compare pre/post; if still running → monitor and exit.
-
-> 📦 **wake1741-1743（2026-12-14 · sandbox .75 hung · no actionable · all exit）**→ superseded by wake1744. 要点：survey2 codegen all done, reeval blocked on sandbox.
-> - **Sandbox .75**: `curl -m 15 POST :8664/v1/run_code` → 000 (15s timeout). SSH to 36.15 via :3333 OK, but `curl .75:8652` = 000 from 36.15. **Infra failure (铁律2).** Down since ~12-12 16:20 (>~69h). Kernel hang — requires root/IPMI reboot, beyond agent scope.
-> - **Tunnel**: PID 3247842 alive. **RAG :9003** = UP (200). **MCP :18888** = UP (404 on GET /).
-> - **GPU**: 0-3=root SGLang Qwen3.8-27B (~44GB/卡). GPU4-6=ALL FREE. GPU7=6.2GB (vision).
-> - **Survey2**: all 9 codegen done; 8 models infra_fail=True (blocked sandbox), granite-4.2-3b=0% (capability). Reeval script `baize_posttrain_survey2_reeval.sh` ready. **Blocked on sandbox.**
-> - **GLM-5.2**: rerun4=73.42% ✅ (user ref: 83.3±3.1).
-> - **Survey1**: 17 models complete ✅.
-> - **Ops**: Loop PID 495769 alive. RUN_ID 366 = last (already executed). No new orders in inbox.
-> - **git**: origin/main=b44e5bda9e (harness wake2043). Working tree clean.
-> - **Next wake**: `curl -m 30 -X POST http://127.0.0.1:8664/v1/run_code -d '{"code":"print(2+2)"}'`; if HTTP responds → run `baize_posttrain_survey2_reeval.sh`; else exit.
-
-> 📦 **wake1740-1742（2026-12-14 12:50~15:30 · sandbox .75 still hung · no actionable · all exit）**→ superseded by wake1743. 要点：same as wake1743.
-> 📦 **wake1733-1739（2026-12-14 ~10:30-12:4x · sandbox .75 still hung · ~7 wakes no actionable · all exit）**→ superseded by wake1740. 要点：same; .75 host pingable but all TCP services dead; reeval blocked.
-
-> 📦 **wake1710（2026-12-14 06:25 · nemotron codegen redo COMPLETE V1-V4 PASS · eval BLOCKED sandbox down · vLLM killed GPU4 free · exit）**→ superseded by wake1711. 要点：nemotron codegen redo batch `2026_1214_041130` 79/158 codegen success, V1-V4 PASS, eval BLOCKED sandbox .75 down, summary+pertask saved, GPU4 freed.
-
-> 📦 **wake1700/1691-1699（2026-12-13 23:1x~12-14 01:0x · sandbox .75 down · no actionable · exit）**→ superseded by wake1710. 要点：sandbox 10.129.32.75 从 12-12 16:20 起持续不可用（>48h）；actual sandbox host=10.129.32.75（NOT 10.251.36.75）；tunnel PID 3247842 forwards localhost:8664→.75:8652 等 via 36.15 jump(port 3333→hfeg0tedaap02)；survey2 ALL 9 codegen COMPLETE, ALL reeval infra_fail; reeval script `baize_posttrain_survey2_reeval.sh` ready but blocked.
+> 📦 **wake1700–1744（2026-12-13 23:1x~12-14 14:2x · BaiZe-2B RL 起跑 + sandbox .75 hung 期 · 均已被 wake1745+ 取代）**→ 原文已迁 `daily-memories-posttrain/2026-12-15.md`「归档：BaiZe-2B RL 探索期 wake 流水」。要点：BaiZe-2B 模型验证 + RL 三脚本建 + GRPO v1 full 200-step RUNNING(PID 4184747)；sandbox .75 自 12-12 16:20 起 hung（>69h kernel hang，需 root/IPMI，infra 铁律2）；survey2 9 codegen done 全 block；GLM-5.2 rerun4=73.42%；survey1 17 模型闭合。
 
 > 🔴🔴🔴 **用户令 · 2026-12-11 17:0x（survey 补 9 模型 + 反欺诈验证协议）— 进行中**
 >
@@ -168,10 +153,10 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake1748。**🟢 SFT 冷启动完成 + SFT 后测基线显著（base 24.0% → SFT 52.0%，code 5%→85%，McNemar p=0.0125）+ GRPO v2 on SFT ckpt RUNNING (PID 849298, GPU4, step ~87/200, log /tmp/baize2b_grpo_sft_v2.log; code reward 持续 >0 step3-87，cheat_rate=0/400)+ DAPO 数据扩 GSM8K/MATH 完成（7493+7496 条 jsonl + reward v2 支持 LaTeX）**。GRPO v1 诚实负结果（math flat ~0.13 / code=0 全程）已诊断根因 = base 不会输出 ```python 块，SFT 冷启动已修复。survey1 完整：GLM-5.2(cloud)=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify)** > Granite-4.2-8B=0%(infra,parser) > Phi-4-mini=0%(infra,parser) > Llama-3.2-3B=0%(infra,sandbox)。pretrain iter≈484k/700k ETA≈2027-01-03。
-  - 已完成: P0-P3预备✅;R1-R211✅;A0 5-run✅;A1 5-run✅;**survey1 17模型全部闭合✅**;GLM-5.2 4-run✅(73.42%);**HTML 报告 17 模型最终版✅**;survey2 codegen 9 models done✅; **BaiZe-2B RL smoke test PASSED✅**; **GRPO v1 full 200-step COMPLETED✅（诚实负结果）**; **SFT 冷启动 COMPLETED✅**（1000 合成例，final_loss≈6e-5，ckpt rl_baize2b_runs/baize2b_sft_coldstart/final/）; **SFT 后测基线 COMPLETED✅**（base 24%→SFT 52%，code 5%→85%，McNemar p=0.0125，落盘 rl_baize2b_sft_coldstart_summary.json）; **GRPO v2 on SFT ckpt RUNNING**（PID 849298，GPU4，chat_template 已修）; **DAPO 数据扩 COMPLETED✅**（GSM8K 7473 + MATH 7496，`rl_math_code_data_{gsm8k,math}.jsonl` + `baize_posttrain_rl_math_code_rewards_v2.py` LaTeX verifier，已 .gitignore 生成物）。
+- PHASE: posttrain-wake1749。**🟢 SFT 冷启动完成 + SFT 后测基线显著（base 24.0% → SFT 52.0%，code 5%→85%，McNemar p=0.0125）+ GRPO v2 on SFT ckpt RUNNING (PID 849298, GPU4, step ~88/200, log /tmp/baize2b_grpo_sft_v2.log; code reward 持续 >0，cheat_rate=0/400)+ DAPO 数据扩 GSM8K/MATH 完成（7493+7496 条）+ DAPO 4 项改进已实现并 smoke 通过（`baize_posttrain_rl_baize2b_grpo.py` --dapo flags）+ 预注册已写**。GRPO v1 诚实负结果（math flat ~0.13 / code=0 全程）已诊断根因 = base 不会输出 ```python 块，SFT 冷启动已修复。survey1 完整：GLM-5.2(cloud)=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify)** > Granite-4.2-8B=0%(infra,parser) > Phi-4-mini=0%(infra,parser) > Llama-3.2-3B=0%(infra,sandbox)。pretrain iter≈484k/700k ETA≈2027-01-03。
+  - 已完成: P0-P3预备✅;R1-R211✅;A0 5-run✅;A1 5-run✅;**survey1 17模型全部闭合✅**;GLM-5.2 4-run✅(73.42%);**HTML 报告 17 模型最终版✅**;survey2 codegen 9 models done✅; **BaiZe-2B RL smoke test PASSED✅**; **GRPO v1 full 200-step COMPLETED✅（诚实负结果）**; **SFT 冷启动 COMPLETED✅**（1000 合成例，final_loss≈6e-5，ckpt rl_baize2b_runs/baize2b_sft_coldstart/final/）; **SFT 后测基线 COMPLETED✅**（base 24%→SFT 52%，code 5%→85%，McNemar p=0.0125，落盘 rl_baize2b_sft_coldstart_summary.json）; **GRPO v2 on SFT ckpt RUNNING**（PID 849298，GPU4，chat_template 已修）; **DAPO 数据扩 COMPLETED✅**（GSM8K 7473 + MATH 7496，`rl_math_code_data_{gsm8k,math}.jsonl` + `baize_posttrain_rl_math_code_rewards_v2.py` LaTeX verifier）; **DAPO 4 项改进实现+smoke COMPLETED✅**（`baize_posttrain_rl_baize2b_grpo.py` + `--dapo` flags，clip-higher/dynamic-sampling/overlong-filter，smoke cheat=0/48，预注册已写 MEMORY）。
   - **阻塞**: sandbox .75 HTTP :8652 hung (root-owned, kernel hang >69h). **Infra failure (铁律2)**. Reeval blocked for 8 survey2 models.
-  - 下一步: **1) Next wake: 监控 PID 849298 RL v2 至完成（~11:00）→ 读 metrics.jsonl + cheat_rate → serve post-RL ckpt → 测 coding/math pre/post（base vs SFT vs post-RL 三档配对检验）; 2) 预期 code reward 由 0→>0（已确认）; 若 RL 无提升 → 起 DAPO 臂（`--rl-data rl_math_code_data_gsm8k.jsonl --reward-fn-path ...rewards_v2.py` + 4 项改进，GPU5/6）; 3) STOP probing .75 per 16:0x directive**。
+  - 下一步: **1) Next wake: 监控 PID 849298 RL v2 至完成（~11:00）→ 读 metrics.jsonl + cheat_rate → serve post-RL ckpt → 测 coding/math pre/post（base vs SFT vs post-RL 三档配对检验）; 2) 若 RL 无提升 → 起 DAPO 臂（`--rl-data rl_math_code_data_gsm8k.jsonl --reward-fn-path ...rewards_v2.py --dapo --kl-coef 0.0 --lr 1e-6 --group-size 8`，GPU5，预注册已写）; 3) STOP probing .75 per 16:0x directive**。
   - GPU 現状: GPU0-3=root SGLang(Qwen3.8-27B TP4 ~44GB/卡) / GPU4=BaiZe-2B RL v2 training (PID 849298) / GPU5-6=FREE / GPU7=6.2GB(vision)。
 - 阻塞: R0=诚实负结果(proxy reward 无方向信号);R2 5-run mean≈0.475% decisively负;RL 基座=MiniCPM5-2B/SFT step105。verl 0.4.0 GRPO 结论性 BLOCKED(自写单进程 GRPO loop 替代)。**正式 SFT/RL 阻塞于 pretrain ckpt ETA≈2027-01-03**。
 - 未完成指令: **wake1440 用户令**（survey 复测+infra 清零+补充5模型）**全部闭合✅**。A=GLM-5.2 rerun4✅73.42%; B=17模型 trace 审查+infra 清零（3个0%模型=parser不兼容/服务器崩溃，无法清零，如实标注infra）; C=补充5模型全部完成（Qwen3.5-2B✅3.80%/MiniCPM5-2B✅39.87%/MiniCPM5-1B✅72.15%/MiniCPM5-15B-A2.5B SKIP(MoE)/Ministral-3-8B✅39.24%）+Llama-3.2-3B✅0%(infra)+Phi-4-mini✅0%(infra)+Granite✅0%(infra)。**1209 用户令 7 模型全部完成**。
