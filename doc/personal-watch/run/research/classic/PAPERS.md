@@ -9,6 +9,8 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
+**本轮快照（r431）**：累计 **893** 条（**r431 · 2026-12-16 00:0x +3 → 893**（承接 r430 的 #888–#890 = 890；B 轨补「软件工程本质困难 / 程序公理语义与 Hoare 逻辑 / goto 与结构化控制流」三处真空白，均非 arXiv、OpenAlex + Crossref 双源被引 + DOI（Semantic Scholar 本轮 `429` 记 infra，未查）、条目级查重 0 命中）：No Silver Bullet — Essence and Accidents of Software Engineering〔Frederick P. Brooks Jr.〕`10.1109/MC.1987.1663532`（OA **4024** / CR **1838**，IEEE Computer 20(4):10–19，1987-04；区分软件开发的本质困难（complexity/conformity/changeability/invisibility）与偶然困难，论证不存在单一「银弹」，并列出 buy vs build、需求精化、快速原型、增量开发等有希望的攻击方向；≥500，harness/designflow/zhulong/data） / An Axiomatic Basis for Computer Programming〔C. A. R. Hoare〕`10.1145/363235.363259`（OA **6688** / CR **3925**，CACM 12(10):576–580，1969-10；以公理化方法给赋值/迭代/推论等程序构造定义公理与推理规则 `{P}C{Q}`，把程序正确性化为可推演规格，Hoare 逻辑奠基；≥500，harness/designflow/zhulong） / Letters to the editor: go to statement considered harmful〔Edsger W. Dijkstra〕`10.1145/362929.362947`（OA **1398** / CR **775**，CACM 11(3):147–148，1968-03；主张 goto 破坏程序文本与动态执行过程之间的坐标对应、增加正确性推理难度，倡导结构化控制流；≥500，designflow/harness/data/zhulong）；本轮归属：harness +3 · designflow +3 · zhulong +3 · data +2 · pretrain/posttrain/vision +0）
+
 **本轮快照（r430）**：累计 **890** 条（**r430 · 2026-12-15 21:0x +3 → 890**（承接 r429 的 #885–#887 = 887；B 轨补「局域网分布式分组交换以太网 / 编译器与工具链信任（特洛伊木马）/ 模块分解与信息隐藏」三处真空白，均非 arXiv、OpenAlex + Semantic Scholar 双源被引 + DOI（Crossref 本轮 `429` 记 infra，未查）、条目级查重 0 命中）：Ethernet: distributed packet switching for local computer networks〔Metcalfe & Boggs〕`10.1145/360248.360253`（OA **1815** / S2 **874**〔S2 记年 1988 异常，已标〕，CACM 19(7):395–404，1976-07；被动广播介质 Ether 无中心控制 + 受控统计仲裁 + 接收端地址识别；100 节点 / 1 km 同轴电缆实测 + 重负载性能模型 + 差错控制协议；≥500，harness/data/zhulong/designflow） / Reflections on Trusting Trust〔Ken Thompson〕`10.1145/358198.358210`（OA **883** / S2 **791**，CACM 27(8):761–763，1984-08；1983 ACM 图灵奖演讲：自举编译器后门思想实验，源码可读仍可能藏木马，信任必须落到写软件的人/工具链供应链；≥500，harness/designflow/data/zhulong） / On the criteria to be used in decomposing systems into modules〔David Lorge Parnas〕`10.1145/361598.361623`（OA **5682** / S2 **5203**，CACM 15(12):1053–1058，1972-12；以一个系统设计问题对比常规/非常规分解，按『信息隐藏』（把可能变化的设计决策封在模块内）划分模块，提升灵活性与可理解性，指出常规子程序式实现会低效并给替代方案；≥500，harness/designflow/data/zhulong）；本轮归属：harness +3 · data +3 · zhulong +3 · designflow +3 · pretrain/posttrain/vision +0）
 
 **本轮快照（r429）**：累计 **887** 条（**r429 · 2026-12-15 18:0x +3 → 887**（承接 r428 的 #882–#884 = 884；B 轨补「大规模集群管理 / 分布式全局状态快照 / 云服务系统基准」三处真空白，均非 arXiv、OpenAlex + Crossref + Semantic Scholar 三源被引 + DOI，条目级查重 0 命中）：Large-scale cluster management at Google with Borg〔Verma-Pedrosa-Korupolu-Oppenheimer-Tune-Wilkes〕`10.1145/2741948.2741964`（OA **2203** / CR **1137** / S2 **1873**，EuroSys '15 pp. 1–17，2015-04-17；admission control + task packing + over-commitment + 带进程级性能隔离的 machine sharing；高可用运行时缩短恢复、调度策略降低相关故障；声明式 job spec / name service / 实时监控与模拟工具；十年运维经验；≥500，harness/zhulong/data/designflow） / Distributed snapshots: determining global states of distributed systems〔Chandy & Lamport〕`10.1145/214451.214456`（OA **2958** / CR **1789** / S2 **2640**，ACM TOCS 3(1):63–75，1985-02；运行中确定分布式全局状态；stable property detection（终止/死锁/token ring 令牌消失）；global state detection 用于 checkpointing；≥500，harness/zhulong/data/designflow） / Benchmarking cloud serving systems with YCSB〔Cooper-Silberstein-Tam-Ramakrishnan-Sears〕`10.1145/1807128.1807152`（OA **4668** / CR **3063** / S2 **4462**，SoCC '10 pp. 143–154，2010-06-10；YCSB 框架、core set of benchmarks、四系统 Cassandra/HBase/PNUTS/sharded MySQL 同口径对比；≥500，harness/zhulong/data/designflow）；本轮归属：harness +3 · zhulong +3 · data +3 · designflow +3 · pretrain/posttrain/vision +0）
@@ -14538,3 +14540,48 @@
 | 与我们工作的关系 | **harness（主 · 评测框架/DAG/模块边界按『变化点/信息隐藏』而非处理步骤切分，减少跨模块泄漏；调度、判分、判据解耦，便于替换与复用）/ designflow（主 · check.py/题面/断言/资产按变化点拆模块、接口最小化；可替换判分实现而不动题面；断言只增不减）/ data（次 · 数据管线模块分解与接口稳定）/ zhulong（次 · 评测流水线模块边界与复用）**。<b>动作</b>：① 评测/判分代码按「最可能变化的设计决策」划模块并冻结小接口，把变化隔离在单模块；② 在报告里写清模块边界与接口契约，避免题面/资产/断言跨边界耦合；③ 换判分实现时做同题对照，不混口径。 |
 | 首次收录 | **2026-12-15**（r430 · 21:0x） |
 | 核验状态 | OpenAlex **`200`**（5,682；W2134119432；CACM 15(12):1053–1058；1 作者 CMU；摘要据 OpenAlex）+ Semantic Scholar DOI lookup **`200`**（5,203；DBLP `journals/cacm/Parnas72a`）；Crossref **`429`**（infra，未查）；无 arXiv；**PDF 未取**（ACM 付费墙 `403`；贡献据摘要 + 领域公认『信息隐藏』表述，未逐字核原文）；条目级查重 0（`decomposing systems` / `Parnas` / DOI 均 0）。 |
+
+## 891. No Silver Bullet — Essence and Accidents of Software Engineering（Brooks · 软件工程本质困难与「没有银弹」）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | No Silver Bullet — Essence and Accidents of Software Engineering |
+| 作者（前 3） | Frederick P. Brooks Jr.（**独著**；论文时 IBM / UNC Chapel Hill；据 Wikipedia 2022 逝世） |
+| 年份 | **1987** |
+| 会议 / 期刊 | **IEEE Computer** 20(4):10–19（April 1987；DOI `10.1109/MC.1987.1663532`） |
+| 被引数 | **4024**（OpenAlex `200`，查询日 **2026-12-16**；Crossref **1838**；Semantic Scholar 本轮 `429` 记 infra）— ≥500（⚠️ 双源口径不同，禁跨源比较） |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1109/MC.1987.1663532> |
+| 一句话贡献 | 区分软件开发的**本质困难（essence）**与**偶然困难（accident）**：本质困难来自复杂度、一致性、可变性与不可见性，无法靠工具/方法一次性消除；因此不存在「银弹」能在十年内把生产率/可靠性/简洁性提升一个数量级，并列出**买而非造（buy vs build）**、需求精化、快速原型、增量开发等有希望的攻击方向（PDF 未逐字核，贡献据摘要 + 领域公认表述）。 |
+| 与我们工作的关系 | **harness（主 · 评测/判分框架与 agent harness 的复杂度控制：别指望单一框架解决全部问题；用增量验证、原型与明确接口降低偶然困难）/ designflow（主 · 造题/判分链路的本质复杂度与需求精化：先把可验证判据与失败模式定清，再加速造题；避免「堆工具=提质量」幻觉）/ zhulong（次 · 评测设计与成本改进的收益上限口径）/ data（次 · 数据/语料工程的复杂性与需求变更管理）**。<b>动作</b>：① 报告任何「生产力/可靠性大提升」前后既报绝对数字也写清改的是哪类困难（本质 vs 偶然）；② 评测/harness 改动先做需求精化与原型、小步增量，分开记录工具/流程改动的收益；③ 明确单点方案无法解决本质复杂度，方案评估写边界与适用前提。 |
+| 首次收录 | **2026-12-16**（r431 · 00:0x） |
+| 核验状态 | OpenAlex **`200`**（4,024；IEEE Computer 20(4):10–19；1987；1 作者 Brooks）+ Crossref **`200`**（1,838；1987-04）+ DOI；Semantic Scholar **`429`**（infra，未查）；无 arXiv；**PDF 未取**（IEEE 付费墙 / 未抓）；条目级查重 0（`Silver Bullet` / `Brooks` / `1663532` 均 0）。 |
+
+## 892. An Axiomatic Basis for Computer Programming（Hoare · 公理语义与 Hoare 逻辑奠基）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | An axiomatic basis for computer programming |
+| 作者（前 3） | C. A. R. Hoare（Tony Hoare；**独著**；论文时 Queen's University of Belfast〔Crossref 署名〕，后 Oxford / Cambridge 教授） |
+| 年份 | **1969** |
+| 会议 / 期刊 | **Communications of the ACM（CACM）** 12(10):576–580（Oct 1969；DOI `10.1145/363235.363259`） |
+| 被引数 | **6688**（OpenAlex `200`，查询日 **2026-12-16**；Crossref **3925**；Semantic Scholar 本轮 `429` 记 infra）— ≥500（⚠️ 双源口径不同，禁跨源比较） |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1145/363235.363259> |
+| 一句话贡献 | 为计算机程序建立**公理化基础**：把程序构造视为可公理化、可证明的数学对象，给出赋值、迭代、推论等公理与推理规则，并以 `{P}C{Q}` 形式把程序正确性化为规格可推演命题（Hoare 逻辑奠基）；为后来的契约式设计、程序验证与形式化规格提供语言（PDF 未逐字核，贡献据摘要 + 领域公认表述）。 |
+| 与我们工作的关系 | **harness（主 · 评测/判分规格 `{P}C{Q}`：输入前提与输出断言先写清、可组合可检验；判分断言即契约，避免隐含条件）/ designflow（主 · check.py 断言与题面规格化、可验证性、前置条件/不变量；断言只增不减、不靠后处理特判）/ zhulong（次 · 评测指标/不变量口径与消融的可证伪性）/ posttrain（次 · 可验证奖励的规格来源与正确性契约）**。<b>动作</b>：① 给判分/造题写清前置条件、后置断言与不变量，并让断言可独立复跑；② 把 `check.py` 的关键判据组织为可组合契约，改实现不改规格；③ 对 RL/评测的 verifiable reward 先定规格与边界条件，避免奖励瞄准漏洞。 |
+| 首次收录 | **2026-12-16**（r431 · 00:0x） |
+| 核验状态 | OpenAlex **`200`**（6,688；CACM 12(10):576–580；1969；1 作者）+ Crossref **`200`**（3,925；1969-10；Queen's Univ. Belfast）+ DOI；Semantic Scholar **`429`**（infra，未查）；无 arXiv；**PDF 未取**（ACM 付费墙）；条目级查重 0（`axiomatic basis` / `Hoare` / `363259` 均 0；作者 Hoare 已存 #1007，增补本条）。 |
+
+## 893. Go To Statement Considered Harmful（Dijkstra · 结构化控制流与 goto 之弊）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Letters to the editor: go to statement considered harmful（通称 Go To Statement Considered Harmful） |
+| 作者（前 3） | Edsger W. Dijkstra（**独著**；论文时 Mathematical Center, Amsterdam〔今 CWI〕，后期 UT Austin〔作者档 #854〕） |
+| 年份 | **1968** |
+| 会议 / 期刊 | **Communications of the ACM（CACM）** 11(3):147–148（March 1968；DOI `10.1145/362929.362947`） |
+| 被引数 | **1398**（OpenAlex `200`，查询日 **2026-12-16**；Crossref **775**；Semantic Scholar 本轮 `429` 记 infra）— ≥500（⚠️ 双源口径不同，禁跨源比较） |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1145/362929.362947> |
+| 一句话贡献 | 以「程序文本的静态坐标（下标）应能对应动态执行过程」为论证核心，指出 `goto` 使程序坐标与控制流状态不再一一对应、破坏对程序进展与正确性的可推理性与结构化表达；倡导用结构化控制流组织程序，成为结构化程序设计运动与方法论的标志文献（PDF 未逐字核，贡献据摘要 + 领域公认表述）。 |
+| 与我们工作的关系 | **designflow（主 · check.py/题面/生成器的控制流结构化、可读可审、避免 spaghetti 式特判跳转；生成代码与判分逻辑保持可推理）/ harness（主 · 评测/agent 轨迹的控制流与循环终止：限制跳转式绕行、保证可审计；终止/重试/回滚路径显式化）/ data（次 · 代码语料质量筛：结构化控制流与可维护性信号）/ zhulong（次 · 生成代码质量与失败归因维度）**。<b>动作</b>：① 判分/生成脚本避免深层 goto/异常跳转式补丁，控制流扁平化并写清终止条件；② agent harness 的循环/重试/退出条件显式化并记录，防不可审的跳转；③ 代码语料质量筛可把结构化控制流与跳转复杂度作为可量化维度。 |
+| 首次收录 | **2026-12-16**（r431 · 00:0x） |
+| 核验状态 | OpenAlex **`200`**（1,398；CACM 11(3):147–148；1968；1 作者）+ Crossref **`200`**（775；1968-03）+ DOI；Semantic Scholar **`429`**（infra，未查）；无 arXiv；**PDF 未取**（ACM 付费墙）；条目级查重 0（`go to statement` / `considered harmful` / `362947` 均 0；作者 Dijkstra 已存 #854，增补本条）。 |

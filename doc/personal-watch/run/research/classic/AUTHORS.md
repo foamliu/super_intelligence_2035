@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-16 00:0x · r431 · 00:00 时窗）**：作者 **1075** 人（编号最大 **1075**，本轮 **+1**：#891 No Silver Bullet → Frederick P. Brooks Jr.〔论文时 IBM / UNC Chapel Hill；据 Wikipedia 2022 逝世 ⇒ 只留史〕/ #892 Axiomatic Basis → C. A. R. Hoare〔#1007 已存不重复，增补 #892，无 A 级明文个人邮箱 ⇒ 只建档〕/ #893 Go To Statement → Edsger W. Dijkstra〔#854 已存不重复，增补 #893，2002 逝世 ⇒ 留史不跟踪〕；X 已核验 **246**（+0））· 已发信 **352**（本轮 **+2**：**#353 Paul Groth**〔#2612.22815，荷兰语称谓+英文 150 词，`p.t.groth@uva.nl` A 级 UvA 官方页明文，`SENT OK 00:07:59`〕/ **#354 Xinhua Xiao**〔#2612.22175，中文 210 汉字，`castwell9527@outlook.com` PDF 首页明文，`SENT OK 00:08:02`〕；今日 **2/12**）· 实质回信 **18 封 / 17 位作者**（发出口径 18/352 ≈**5.11%**；IMAP 只读 INBOX **108**，msg106 退信 #320 / msg107 Medium / msg108 John Ousterhout 回信 #343 均已记 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **26** · 无应答(>14d) 32 · 未到期 **273**（#353–#354 +2）⇒ 18+2+1+26+32+273=**352** ✔；回复合计（实质+婉拒）**20 封 / 18 人 ≈5.68%**（20/352）
 > **当前计数（2026-12-15 21:0x · r430 · 21:00 时窗）**：作者 **1074** 人（编号最大 **1074**，本轮 **+3**：#888 Ethernet → Robert M. Metcalfe〔UT Austin ECE 官方页 `https://www.ece.utexas.edu/people/faculty/robert-metcalfe` `200` / 27,130 B 页内 `mailto:Bob.Metcalfe@UTexas.edu` ⇒ A 级；X `@RobertMMetcalfe` 经 Wikipedia 外链 + `x.com/RobertMMetcalfe` `200` / 158,457 B title=`Bob Metcalfe (@RobertMMetcalfe) / X` 双源核验；**已发信 #352**〕· David R. Boggs〔1950–2022（Wikipedia）⇒ 只留史〕/ #889 Reflections on Trusting Trust → Ken Thompson（#1017 已存不重复，增补 #889；无 A 级明文现行邮箱 ⇒ 只建档）/ #890 On the Criteria… → David Lorge Parnas〔McMaster / Limerick Emeritus（OpenAlex）；`https://www.cas.mcmaster.ca/~parnas/` `200` 仅 12 B 纯文本 `Dave Parnas`、无明文邮箱 ⇒ 只建档〕；X 已核验 **245 → 246**（+1：`@RobertMMetcalfe`））· 已发信 **350**（本轮 **+1**：**#352 Robert M. Metcalfe**〔Ethernet #888，英文 170 词，`Bob.Metcalfe@UTexas.edu` A 级，`SENT OK 21:03:49`〕；今日 **11/12**）· 实质回信 **18 封 / 17 位作者**（发出口径 18/350 ≈**5.14%**；IMAP 只读 INBOX **110**，与 r429 一致、无增 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **26** · 无应答(>14d) 32 · 未到期 **271**（#352 +1）⇒ 18+2+1+26+32+271=**350** ✔；回复合计（实质+婉拒）**20 封 / 18 人 ≈5.71%**（20/350）
 
 > **当前计数（2026-12-15 18:0x · r429 · 18:00 时窗）**：作者 **1071** 人（编号最大 **1071**，本轮 **+12**：#885 Borg → Abhishek Verma · Luis D. Pedrosa · Madhukar R. Korupolu · David Oppenheimer · Eric Tune · John Wilkes〔论文时 Google Inc.；John Wilkes Google Research 人物页 `200` / 247,463 B，无明文邮箱；其余未获个人页/明文邮箱 ⇒ 只建档〕/ #886 Distributed snapshots → K. Mani Chandy〔Caltech Emeritus；个人页 `200` / 189,588 B 无明文邮箱 ⇒ 只建档；Leslie Lamport #887 已存不重复〔增补 #886，明示不回答论文提问 ⇒ 不发信〕〕/ #887 YCSB → Brian F. Cooper · Adam Silberstein · Erwin Tam · Raghu Ramakrishnan〔UW-Madison 主页 `200` / 11,883 B 明文 `first-name AT microsoft DOT com` ⇒ `raghu@microsoft.com` A 级；MSR 人物页 `200` / 177,448 B；X `@raghurwi` 经 MSR 外链 + `x.com/raghurwi` `200` / 159,435 B title 双源核验；**已发信 #351**〕· Russell Sears〔论文时 Yahoo!（据 OA/CR 署名）；其余 4 位无 A 级明文现行邮箱 ⇒ 只建档〕；X 已核验 **245**（+1：`@raghurwi`））· 已发信 **349**（本轮 **+1**：**#351 Raghu Ramakrishnan**〔YCSB #887，英文 196 词，`raghu@microsoft.com` A 级，`SENT OK 18:07:15`〕；今日 **10/12**）· 实质回信 **18 封 / 17 位作者**（发出口径 18/349 ≈**5.16%**；IMAP 只读 INBOX **110**，无新信 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **26** · 无应答(>14d) 32 · 未到期 **270**（#351 +1）⇒ 18+2+1+26+32+270=**349** ✔；回复合计（实质+婉拒）**20 封 / 18 人 ≈5.73%**（20/349）
@@ -11687,12 +11688,12 @@
 |:--|:--|
 | 姓名 | Edsger W. Dijkstra（`语言=英文(判据=荷兰姓名族属 + 欧美机构)`） |
 | 机构 | Mathematical Center, Amsterdam（今 CWI，论文时）→ University of Texas at Austin（后期） |
-| 代表论文 | A Note on Two Problems in Connexion with Graphs（Numerische Mathematik 1959，**#801**，独著）；(1972) Turing Award |
+| 代表论文 | A Note on Two Problems in Connexion with Graphs（Numerische Mathematik 1959，**#801**，独著）；Letters to the editor: go to statement considered harmful（**#893**，CACM 11(3):147–148，1968，独著）；(1972) Turing Award |
 | 邮箱 | 未找到（2002 逝世 ⇒ 不联系） |
 | 主页 | 未找到（不猜） |
 | X 账号 | 未找到 X（不猜） |
 | 状态 | 留史（不跟踪） |
-| 备注 | 价值点：**最短路 / 最小生成树 / 图算法** → serves **designflow / harness / zhulong**。 |
+| 备注 | 价值点：**最短路 / 最小生成树 / 图算法**；**结构化控制流 / goto 之弊 / 程序可推理性** → serves **designflow（控制流结构化、可审生成/判分代码） / harness（循环终止与可审计轨迹） / data（代码语料质量筛） / zhulong**。 |
 
 ### 855. Scott Kirkpatrick（待跟踪（只建档））
 
@@ -13676,12 +13677,12 @@
 |:--|:--|
 | 姓名 | C. A. R. Hoare（Tony Hoare；`语言=英文(判据=英语姓名族属 + 英国机构)`） |
 | 机构 | **University of Oxford**（Emeritus Professor of Computing；另与 Cambridge / Microsoft Research 有历史关联，履历未逐字核；Quicksort #867 独著） |
-| 代表论文 | Quicksort（**#867**，The Computer Journal 5(1):10–16，1962，独著） |
+| 代表论文 | Quicksort（**#867**，The Computer Journal 5(1):10–16，1962，独著）；An axiomatic basis for computer programming（**#892**，CACM 12(10):576–580，1969，独著） |
 | 邮箱 | 未找到 A 级明文现行个人邮箱（Oxford 个人页 `https://www.cs.ox.ac.uk/people/tony.hoare/` `HTTP 200` / 41,534 B，仅见系办 `enquiries@cs.ox.ac.uk`，无本人明文地址；不猜） |
 | 主页 | <https://www.cs.ox.ac.uk/people/tony.hoare/>（`HTTP 200`，2026-12-15） |
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档；无 A 级明文个人邮箱）** |
-| 备注 | 价值点：**分治排序 / 原地划分 / 最坏情况与正确性分析** → serves **data（排序/去重预处理、索引） / harness（成本口径报最坏） / zhulong（耗时基线）**。 |
+| 备注 | 价值点：**分治排序 / 原地划分 / 最坏情况与正确性分析**；**程序公理语义 / Hoare 逻辑 / 规格与正确性** → serves **data（排序/去重预处理、索引） / harness（成本口径报最坏；评测与判分契约 `{P}C{Q}`） / designflow（断言/规格可验证） / zhulong（耗时基线） / posttrain（可验证奖励规格）**。 |
 
 ### 1008. John Canny（已发信 2026-12-15 · Canny 算子独著）
 
@@ -14552,3 +14553,16 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**模块分解 / 信息隐藏 / 软件架构与可维护性** → serves **harness / designflow / data / zhulong**。 |
+
+### 1075. Frederick P. Brooks Jr.（只留史 · No Silver Bullet 独著）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Frederick Phillips Brooks Jr.（`语言=英文(判据=英语姓名族属 + 美国机构；已故不可互动)`） |
+| 机构 | 论文时 **IBM**（System/360 项目）/ **University of North Carolina at Chapel Hill**（Kenan Professor Emeritus）；据 Wikipedia **2022 逝世**（已故，只留史） |
+| 代表论文 | No Silver Bullet — Essence and Accidents of Software Engineering（**#891**，IEEE Computer 20(4):10–19，1987，独著） |
+| 邮箱 | —（已故，不可互动） |
+| 主页 | — |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **只留史（已故）** |
+| 备注 | 价值点：**软件工程本质/偶然困难、增量开发与原型、需求精化** → serves **harness / designflow / zhulong / data**。 |

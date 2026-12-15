@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>论文观察日报 · 2026-12-16 · research 线</title>
+<style>
+  :root { --primary:#0b3d6e; --accent:#1f6feb; --bg:#f6f8fa; --card:#fff; --border:#d0d7de; --text:#1f2328; --muted:#59636e; --ok:#1a7f37; --warn:#9a6700; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+         color:var(--text); background:var(--bg); line-height:1.72; font-size:15px; }
+  .wrap { max-width:980px; margin:0 auto; padding:30px 20px 80px; }
+  header.hero { background:linear-gradient(135deg,#0b3d6e 0%,#1f6feb 100%); color:#fff; border-radius:14px;
+                padding:26px 30px; margin-bottom:20px; box-shadow:0 8px 24px rgba(11,61,110,.18); }
+  header.hero h1 { margin:0 0 7px; font-size:24px; }
+  header.hero .sub { font-size:14px; opacity:.95; }
+  header.hero .meta { margin-top:10px; font-size:13px; opacity:.92; }
+  .note { background:#fff8ef; border:1px solid #f0d9b5; border-left:4px solid #9a6700; border-radius:8px;
+          padding:10px 16px; font-size:13px; color:#6a4a00; margin-bottom:18px; }
+  h3.sec { color:var(--primary); border-bottom:2px solid #d8e3ef; padding-bottom:6px; margin:30px 0 16px; font-size:18px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px 20px; margin:14px 0;
+          box-shadow:0 1px 3px rgba(0,0,0,.04); }
+  .card h2 { font-size:16.5px; margin:0 0 10px; color:var(--primary); line-height:1.5; }
+  table.kv { border-collapse:collapse; width:100%; font-size:14px; }
+  table.kv th, table.kv td { border:1px solid var(--border); padding:8px 11px; text-align:left; vertical-align:top; }
+  table.kv th { width:112px; background:#eef3f8; color:var(--primary); font-weight:600; white-space:nowrap; }
+  table.lines { border-collapse:collapse; width:100%; font-size:14px; }
+  table.lines th, table.lines td { border:1px solid var(--border); padding:8px 11px; text-align:left; vertical-align:top; }
+  table.lines th { background:#eef3f8; color:var(--primary); font-weight:600; }
+  a { color:var(--accent); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .tag { display:inline-block; padding:1px 8px; border-radius:999px; font-size:12.5px; background:#e8f0fe; color:#1a4d8f; }
+  .tag.sci { background:#eef7ee; color:#1a7f37; }
+  .tag.b { background:#f3eefc; color:#6f42c1; }
+  ul { margin:8px 0 4px 20px; padding:0; }
+  li { margin:4px 0; }
+  .small { font-size:13.5px; color:var(--muted); }
+  code { background:#f0f3f6; padding:1px 5px; border-radius:4px; font-size:13px; }
+  details { border:1px dashed var(--border); border-radius:10px; padding:8px 14px; margin:12px 0; background:#fbfcfe; }
+  details summary { cursor:pointer; font-weight:600; color:var(--primary); }
+  footer { margin-top:36px; padding-top:14px; border-top:1px solid var(--border); color:var(--muted); font-size:12.5px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <h1>论文观察日报 · 2026-12-16</h1>
+  <div class="sub">research 线 · 双轨（A 最新论文 50% / B 经典论文 50%）· <b>r431（00:00 时窗）</b> · A 轨新日一次收满 5/5，B 轨补 3 篇</div>
+  <div class="meta">今日进度：A 轨 <b>5 / 5</b> ｜ B 轨 +3 → <b>893</b>（No Silver Bullet · An Axiomatic Basis for Computer Programming · Go To Statement Considered Harmful）｜ 发信 +2 → <b>352</b>（#353 Paul Groth · #354 Xinhua Xiao；今日 2/12）｜ 回信 0 新（IMAP INBOX 108）｜ 作者网 <b>1075</b>（X 246）</div>
+  <div class="meta">数据源：arXiv API（<code>export.arxiv.org</code>）+ OpenAlex / Crossref（S2 本轮 429 记 infra）· 生成时间：2026-12-16 00:0x CST ｜ 共 5 篇 A 轨推荐 + 3 篇 B 轨经典</div>
+</header>
+<div class="note">⚠️ <b>推荐 = 待读线索，非结论</b>。所有论文数字均为<b>作者自报</b>，本线<b>未复现</b>；A 轨每条 abs 均实测 <code>HTTP 200</code> + 真实 <code>published</code>（铁律「200 ≠ 有料」）；PDF 仅给链接、未逐篇落盘。B 轨被引数 OpenAlex / Crossref 双源（S2 本轮 429 记 infra），查询日 2026-12-16，禁跨源比较。</div>
+
+<h3 class="sec">A 轨 · 今日推荐（5 / 5）</h3>
+
+<div class="card">
+  <h2>1. DeepPCB: Can AI Models Function as Practical PCB Co-Designers?</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>提出 <b>DeepPCB</b>：14 个 PCB 布局任务（来自 11 个开源硬件设计），由电气工程师定义 <b>107 条</b>布局/布线准则。6 个模型各跑 8 次，共 <b>672</b> 个布局：<b>652 (97%)</b> 连通并通过 KiCad 自动 DRC，但只有 <b>206 (31%)</b> 满足全部适用工程准则；即使最佳模型也只有 <b>44%</b> 的尝试全满足。典型失败：去耦电容远离其服务引脚、内存走线长度不匹配、散热过孔放在焊盘外。</td></tr>
+    <tr><th>作者/机构</th><td>Loren Ashfield · Daniel Rupawalla（机构以论文为准）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-14（v1）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.AI</code> · <span class="tag">借鉴</span> <span class="tag sci">科普</span> · PCB 布局 / EDA / 可验证基准 / KiCad</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.22897v1">arxiv.org/abs/2612.22897</a></td></tr>
+    <tr><th>推荐理由</th><td>直接服务 <b>designflow / vision / harness / zhulong</b>：① 「DRC 过 ≠ 工程准则过」是极好的可验证判分教训，造题应把自动规则与工程准则分层判分；② 典型失败（去耦电容/走线长度/散热过孔）具体可作 EDA 视觉题断言来源；③ 作者自报、未复现。</td></tr>
+  </table>
+  <details class="news-ready">
+    <summary>📰 news_ready · 可发头条</summary>
+    <ul>
+      <li><b>大众标题</b>：AI 画的电路板 97% 能过机器检查，却只有 31% 真合格</li>
+      <li><b>一句话事实</b>：研究用 672 个 PCB 布局测试 6 个模型，97% 通过 KiCad 自动检查，但仅 31% 满足工程师定义的 107 条工程准则。</li>
+      <li><b>可用数字</b>：14 个布局任务 → 论文摘要；11 个开源硬件设计 → 论文摘要；107 条准则 → 论文摘要；672 布局 / 652 (97%) 过 DRC / 206 (31%) 全准则 / 最佳 44% → 论文摘要（作者自报，未复现）</li>
+      <li><b>配图</b>：论文内可用图 1 张（Figure N + 说明 + 原 PDF 页码；本轮未逐页核，标待核）</li>
+      <li><b>一手信源</b>：arXiv:2612.22897（Ashfield &amp; Rupawalla）https://arxiv.org/abs/2612.22897</li>
+      <li><b>话题点</b>：AI 进入硬件设计，为何「机器检查通过」离真正可制造还很远</li>
+      <li><b>不适合发的理由</b>：若无法核对论文配图，可只发文字</li>
+    </ul>
+  </details>
+</div>
+
+<div class="card">
+  <h2>2. Who Guards the Guard? Measuring and Enforcing Execution Integrity of AI Coding-Agent Security Controls</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>提出 <b>AEIF</b>：逐调用分别评估 guard 的效果、host 中介与工具实际效果，并给出 Linux oracle <b>aeif_tracer</b>，覆盖不足时报告 INCONCLUSIVE。扫描 7 个生态 <b>2,639</b> 个公开 hook 脚本，发现 <b>10</b> 个源级确认 hook-time injection（9 个仓库）与 <b>422</b> 个静态 fail-open（<b>16.0%</b>）；19 个跨适配器案例中 3 个基线把 <b>6/6</b> Strict DEI 误判为 DEFENDED；126 次活体运行中裸会话 canary 出现 <b>24/27</b>，wrap 会话 <b>0/27</b>。</td></tr>
+    <tr><th>作者/机构</th><td>Xinhua Xiao（独著；Dalian Maritime University）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-14（v1）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.CR</code> · <span class="tag">借鉴</span> · agent 安全 / PreToolUse / guard 完整性</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.22175v1">arxiv.org/abs/2612.22175</a></td></tr>
+    <tr><th>推荐理由</th><td>服务 <b>harness / designflow</b>：① 「guard 拒绝 ≠ 改动没发生」直击 PreToolUse 白名单的可信边界，建议把决策-效果一致性纳入反作弊审计；② 16.0% 静态 fail-open 与逐调用归因方法可落到我们沙箱/判分工具链；③ 作者自报、未复现。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>3. Provenance Tracing for World Models: Was This Agent Trained in My World Model?</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>提出 <b>DreamPrint</b>：首个把部署 agent 溯源到其训练世界模型的方法。世界模型拥有者用密钥选 <b>anchor latents</b> 并配 <b>anchor actions</b>，世界模型在附近轻微偏置；agent 经普通 RL 吸收该偏好，之后只查询 agent 即可恢复水印。作者在 5 个 SOTA 世界模型上报告低假阳性率下高检测率，同时保持 agent 任务性能。</td></tr>
+    <tr><th>作者/机构</th><td>Bihe Zhao · Xun Wang · Franziska Boenisch · Adam Dziedzic</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-14（v1）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.LG</code> · <span class="tag">借鉴</span> · 世界模型 / 溯源水印 / agent 训练</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.22953v1">arxiv.org/abs/2612.22953</a></td></tr>
+    <tr><th>推荐理由</th><td>服务 <b>data / harness / posttrain</b>：① 评测环境/合成世界若用于训练，可用「环境水印」做 provenance/反作弊审计；② 提醒把「训练环境来源」纳入数据与评测可追溯账本；③ 作者自报、未复现，需核查水印对任务性能与误报的具体曲线。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>4. Nanbeige4.3-3B: Effective On-Policy Distillation for Strong Compact Agents</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>提出 <b>Nanbeige4.3-3B</b>：Looped Transformer、<b>3B 非嵌入参数</b>，以 Nanbeige4.3-33B 为教师；在 SFT 与 RL 之间引入 <b>On-Policy Distillation (OPD)</b>，对学生生成 turn 做稠密 token 监督 + response 级 reward 加权，并上采样关键决策/难 turn/学生错误、过滤不可靠教师监督；在 41 个基准上超过所有 ≤4B 基线并领先部分 9B/15B，9 个 benchmark-harness 组合全领先。</td></tr>
+    <tr><th>作者/机构</th><td>Nanbeige Lab · Chen Yang · Chengrui Huang · et al.（共 28 位署名）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-14（v1）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.CL</code> · <span class="tag">借鉴</span> <span class="tag sci">科普</span> · SLM / on-policy distillation / compact agent</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.22025v1">arxiv.org/abs/2612.22025</a></td></tr>
+    <tr><th>推荐理由</th><td>服务 <b>posttrain / pretrain / harness / zhulong</b>：① 3B 规模把「SFT → OPD → RL」接起来，是 2B 后训练方法探索的可对照配方（数据筛选/难例上采样/教师监督可靠性过滤）；② 强调跨 9 个 benchmark-harness 组合一致领先，提示 harness 泛化需要单独报；③ 作者自报、未复现，细节以原文为准。</td></tr>
+  </table>
+  <details class="news-ready">
+    <summary>📰 news_ready · 可发头条</summary>
+    <ul>
+      <li><b>大众标题</b>：3B 小模型靠「边做边学」蒸馏，追上更大模型</li>
+      <li><b>一句话事实</b>：Nanbeige4.3-3B 在 SFT 与 RL 之间加入 On-Policy Distillation，41 个基准上超过所有 ≤4B 基线并领先部分 9B/15B 模型。</li>
+      <li><b>可用数字</b>：3B 非嵌入参数 → 论文摘要；41 个基准 → 论文摘要；9 个 benchmark-harness 组合 → 论文摘要（作者自报，未复现）</li>
+      <li><b>配图</b>：论文内可用图 1 张（Figure N + 说明 + 原 PDF 页码；本轮未逐页核，标待核）</li>
+      <li><b>一手信源</b>：arXiv:2612.22025（Nanbeige Lab 等）https://arxiv.org/abs/2612.22025</li>
+      <li><b>话题点</b>：手机上能跑的小模型，能否胜任复杂 agent 任务</li>
+      <li><b>不适合发的理由</b>：若无法核对具体榜单口径，建议只发方法不写排名</li>
+    </ul>
+  </details>
+</div>
+
+<div class="card">
+  <h2>5. An Interactive Simulation Benchmark for Sequential Diagnosis of Engineered Systems</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>提出面向<b>顺序诊断</b>的交互式仿真基准：基于 AI 与维护工程文献的难度因子分析，含 <b>5 个工程系统</b>、<b>135 个带标注诊断场景</b>，显式建模 <b>action-observation loop</b> 并支持全程序化执行；提供成功率、时间成本、稳定性与诊断质量指标，并评测知识图谱神经符号助手与多模型 LLM 助手，显示两类范式的互补困难。</td></tr>
+    <tr><th>作者/机构</th><td>Francesco Compagno · Daira Pinto Prieto · Jan-Christoph Kalo · Paul Groth</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-14（v1）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.AI</code> · <span class="tag">借鉴</span> · 顺序诊断 / 工程系统 / 交互仿真基准</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.22815v1">arxiv.org/abs/2612.22815</a></td></tr>
+    <tr><th>推荐理由</th><td>服务 <b>harness / designflow / zhulong</b>：① 每次探测改变信息状态，正是 EDA/设备诊断可复用的交互评测形态；② 难度因子 + 成功率/时间/稳定性/诊断质量四类指标可直接借作 designflow 诊断题判分骨架；③ 作者自报、未复现。</td></tr>
+  </table>
+</div>
+
+
+<h3 class="sec">B 轨 · 经典论文（r431 +3 → 893）</h3>
+
+<div class="card">
+  <h2><span class="tag b">B</span> 891. No Silver Bullet — Essence and Accidents of Software Engineering（Brooks · 软件工程本质困难与「没有银弹」）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>区分软件开发的<b>本质困难</b>（复杂度、一致性、可变性、不可见性）与<b>偶然困难</b>；论证不存在单一「银弹」能在十年内把生产率/可靠性/简洁性提升一个数量级，并列出 buy vs build、需求精化、快速原型、增量开发等有希望的方向（PDF 未逐字核，贡献据摘要 + 领域公认表述）。</td></tr>
+    <tr><th>作者/机构</th><td>Frederick P. Brooks Jr.（独著；论文时 IBM / UNC Chapel Hill；据 Wikipedia 2022 逝世）</td></tr>
+    <tr><th>年份 / 出处</th><td><b>1987</b> · IEEE Computer 20(4):10–19（April 1987）｜ DOI <a href="https://doi.org/10.1109/MC.1987.1663532">10.1109/MC.1987.1663532</a></td></tr>
+    <tr><th>被引数</th><td>OpenAlex <b>4024</b> / Crossref <b>1838</b>（查询日 2026-12-16；S2 429 infra）— ≥500（禁跨源比较）</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>harness（主 · 评测/判分框架复杂度控制；增量验证与原型）/ designflow（主 · 造题/判分需求精化、先定可验证判据再加速）/ zhulong（次 · 评测与成本改进的收益上限口径）/ data（次 · 数据工程复杂性与需求变更管理）</b>：报告「大提升」分清改的是本质还是偶然困难；评测改动小步增量、分开记录工具收益；写清单点方案的边界与前提。</td></tr>
+    <tr><th>核验状态</th><td>OpenAlex <b>200</b>（4,024；IEEE Computer 20(4):10–19；1987；1 作者）+ Crossref <b>200</b>（1,838；1987-04）+ DOI；S2 <b>429</b>（infra）；无 arXiv；<b>PDF 未取</b>；条目级查重 0。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2><span class="tag b">B</span> 892. An Axiomatic Basis for Computer Programming（Hoare · 公理语义与 Hoare 逻辑奠基）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>为程序建立<b>公理化基础</b>：给出赋值、迭代、推论等公理与推理规则，以 <code>{P}C{Q}</code> 把程序正确性化为规格可推演命题（Hoare 逻辑奠基），为契约式设计、程序验证与形式化规格提供语言（PDF 未逐字核，贡献据摘要 + 领域公认表述）。</td></tr>
+    <tr><th>作者/机构</th><td>C. A. R. Hoare（Tony Hoare，独著；论文时 Queen's University of Belfast〔Crossref 署名〕，后 Oxford / Cambridge 教授）</td></tr>
+    <tr><th>年份 / 出处</th><td><b>1969</b> · Communications of the ACM 12(10):576–580（Oct 1969）｜ DOI <a href="https://doi.org/10.1145/363235.363259">10.1145/363235.363259</a></td></tr>
+    <tr><th>被引数</th><td>OpenAlex <b>6688</b> / Crossref <b>3925</b>（查询日 2026-12-16；S2 429 infra）— ≥500（禁跨源比较）</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>harness（主 · 评测/判分契约：前置条件与输出断言可组合可检验）/ designflow（主 · check.py 断言与题面规格化、可验证性、不变量；断言只增不减）/ zhulong（次 · 指标/不变量口径与可证伪性）/ posttrain（次 · 可验证奖励的规格来源与正确性契约）</b>：写清前置条件、后置断言与不变量并独立复跑；判据组织为可组合契约；verifiable reward 先定规格与边界，防奖励瞄准漏洞。</td></tr>
+    <tr><th>核验状态</th><td>OpenAlex <b>200</b>（6,688；CACM 12(10):576–580；1969；1 作者）+ Crossref <b>200</b>（3,925；1969-10）+ DOI；S2 <b>429</b>（infra）；无 arXiv；<b>PDF 未取</b>；条目级查重 0（作者 Hoare #1007 已存，增补本条）。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2><span class="tag b">B</span> 893. Go To Statement Considered Harmful（Dijkstra · 结构化控制流与 goto 之弊）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>以「程序文本静态坐标应能对应动态执行过程」为核心，指出 <code>goto</code> 破坏程序坐标与控制流状态的一一对应、增加正确性推理难度；倡导结构化控制流，成为结构化程序设计运动与方法论的标志文献（PDF 未逐字核，贡献据摘要 + 领域公认表述）。</td></tr>
+    <tr><th>作者/机构</th><td>Edsger W. Dijkstra（独著；论文时 Mathematical Center, Amsterdam〔今 CWI〕，后期 UT Austin）</td></tr>
+    <tr><th>年份 / 出处</th><td><b>1968</b> · Communications of the ACM 11(3):147–148（March 1968）｜ DOI <a href="https://doi.org/10.1145/362929.362947">10.1145/362929.362947</a></td></tr>
+    <tr><th>被引数</th><td>OpenAlex <b>1398</b> / Crossref <b>775</b>（查询日 2026-12-16；S2 429 infra）— ≥500（禁跨源比较）</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>designflow（主 · check.py/题面/生成器控制流结构化、可读可审、避免跳转式特判）/ harness（主 · 评测/agent 轨迹控制流与循环终止、重试/回滚路径显式化）/ data（次 · 代码语料质量筛：结构化控制流与跳转复杂度信号）/ zhulong（次 · 生成代码质量与失败归因维度）</b>：判分/生成脚本控制流扁平化并写清终止条件；harness 循环/重试/退出条件显式化并记录；代码语料质量筛把跳转复杂度作为量化维度。</td></tr>
+    <tr><th>核验状态</th><td>OpenAlex <b>200</b>（1,398；CACM 11(3):147–148；1968；1 作者）+ Crossref <b>200</b>（775；1968-03）+ DOI；S2 <b>429</b>（infra）；无 arXiv；<b>PDF 未取</b>；条目级查重 0（作者 Dijkstra #854 已存，增补本条）。</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">对各线的可执行建议（6 线 · r431 · A 轨 5 篇 + B 轨 #891–#893）</h3>
+<div class="card">
+<table class="lines">
+<tr><th>线</th><th>可执行建议（r431）</th></tr>
+<tr><td><b>pretrain</b></td><td>① A 轨 #4 Nanbeige4.3-3B 的「SFT → OPD → RL」配方与数据筛选（关键决策/难 turn/学生错误上采样、过滤不可靠教师监督）可作为预训练到后训练衔接的对照（不直接改预训练配方）；② B 轨三篇不涉预训练配方（显式列无）；③ 若引用 #891，训练基础设施的复杂度改进需区分本质/偶然困难，不把单工具收益外推为通用加速。</td></tr>
+<tr><td><b>vision</b></td><td>① A 轨 #1 DeepPCB 直接是视觉工程题样板：保持「看图→布局/走线→KiCad 产物→DRC/工程准则分层判分」原形态，不降级为纯文本；② 其典型失败可转为图形/版图题断言（去耦电容距离、走线长度匹配、散热过孔位置）；③ 其余 A/B 篇不直接改视觉编码器配方（显式列无）。</td></tr>
+<tr><td><b>harness</b></td><td>① A 轨 #2 AEIF：把「guard 决策 ≠ 效果已阻止」写进 PreToolUse/沙箱审计，逐调用核对决策-效果一致性，覆盖不足报 INCONCLUSIVE 而非通过；② A 轨 #5 顺序诊断基准的 action-observation loop + 成功率/时间/稳定性/质量四类指标可作交互式评测骨架；③ #3 DreamPrint 可作训练环境 provenance/反作弊思路；④ B 轨 #892/#893：判分规格用前置/后置契约，控制流显式终止与重试路径；#891 提醒框架复杂度别只堆工具。</td></tr>
+<tr><td><b>data</b></td><td>① A 轨 #3 DreamPrint：合成/仿真环境用于训练时记录环境来源与版本，必要时做环境水印以便审计（先预注册误报率指标）；② B 轨 #893 goto 之弊可作代码语料质量筛的结构化控制流/跳转复杂度信号；③ #891 提醒数据工程改进先定需求与失败模式，分开记偶然困难收益；④ #892 把数据/判分不变量写成可复核断言（只增不减）。</td></tr>
+<tr><td><b>zhulong</b></td><td>① A 轨 #1/#2/#5 均提醒「自动检查通过 ≠ 真正合格」：评测报告分层报被动指标（DRC/连通）与严格指标（工程准则/效果一致性/诊断质量），并注明作者自报未复现；② A 轨 #4 的「跨 harness 组合一致领先」提示 harness 泛化单独列矩阵；③ B 轨 #891/#892/#893 成本/不变量/控制流质量口径可加入失败归因表。</td></tr>
+<tr><td><b>designflow</b></td><td>① A 轨 #1 DeepPCB 的 107 条准则与 14 任务可直接借作分层判分/PCB 类题资产，断言只增不减且保持需看图/工具操作形态；② A 轨 #5 的难度因子与交互场景可用于诊断类题构造，但须防题目降级为「读文件即得答案」；③ B 轨 #892：check.py 断言写成前置/后置契约并独立复跑；#893：判分/生成代码控制流结构化、避免跳转式特判；#891：造题优先需求精化与可验证判据，不迷信单工具。</td></tr>
+</table>
+</div>
+
+
+<h3 class="sec">附录 · 检索式与命中数（可核验）</h3>
+<div class="card small">
+<p>窗口：最近 72h（本轮条目 <code>published</code> 均为 2026-12-14 UTC；abs 页 <code>citation_date=2026/12/14</code>，实测 5/5 <code>HTTP 200</code> + <code>text/html</code>）；arXiv API 实测 <code>HTTP 200</code> + <code>application/atom+xml; charset=utf-8</code>。查询：① <code>cat:cs.CL OR cat:cs.CV OR cat:cs.SE OR cat:cs.AI OR cat:cs.LG</code>（100 条，fresh 100）；② <code>cat:cs.CL AND all:"large language model"</code>（40 条，fresh 33）；③ <code>cat:cs.AI AND (all:"agent" OR all:"harness")</code>（40 条，fresh 40）⇒ fresh 去重后未见 151 条，精选 5 篇入日报。限速 ≥3s。</p>
+<p>去重：主键 arXiv ID，已比对 <code>SEEN.md</code> / <code>papers.jsonl</code> / 近 7 天 <code>daily/</code>；B 轨不占 A 轨额度、不进 SEEN。生成时间：2026-12-16 00:0x CST（r431 · 00:00 时窗）。</p>
+</div>
+
+<footer>
+<p>research 线 · 观察哨（personal-watch）｜ 本页自包含、零外链资源（arXiv / DOI 链接除外）｜ 推荐 = 待读线索，非结论；数字均为作者自报、本线未复现。</p>
+<p>口径：A 轨「借鉴」看与 BaiZe/ZhuLong 在研工作相关性，「科普」看大众可否一句话接住；B 轨经典被引数 OpenAlex + Crossref 双源（S2 本轮 429 记 infra）、标注查询日 2026-12-16，禁止跨源比较。news_ready 2 条 / voice_ready 0 条。B 轨累计 <b>893</b> 篇（r431 +3 No Silver Bullet · An Axiomatic Basis for Computer Programming · Go To Statement Considered Harmful）。发信累计 <b>352</b>（r431 <b>#353 Paul Groth</b> / #2612.22815，荷兰语称谓+英文 150 词，<code>p.t.groth@uva.nl</code> A 级 UvA 官方页明文，<code>SENT OK 00:07:59</code>；<b>#354 Xinhua Xiao</b> / #2612.22175，中文 210 汉字，<code>castwell9527@outlook.com</code> PDF 首页明文，<code>SENT OK 00:08:02</code>；今日 2/12）。回信 0 新（IMAP 只读 INBOX 108）⇒ 累计实质回信 <b>18 封/17 人 ≈5.11%</b> + 婉拒 2 = <b>20 封/18 人 ≈5.68%</b>（20/352），退信 26、未到期 273。作者网 1074 → <b>1075</b>（r431 +1：Frederick P. Brooks Jr.〔只留史〕；Hoare #1007 增补 #892、Dijkstra #854 增补 #893；X 246）。</p>
+</footer>
+</div>
+</body>
+</html>
+

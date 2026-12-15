@@ -5829,3 +5829,8 @@
 | 2026-12-15 | 2612.19018 | HarnessKG: Evolving Hypergraph Memory for LLM Context Engineering | cs.AI | 收录 |
 | 2026-12-15 | 2612.18943 | Qwen-Image-2.1: A General, Fast, and Strong Open Image Generation Foundation Model | cs.CV | 收录 |
 | 2026-12-15 | 2612.17605 | Physics First Exam: Can Frontier Agents Complete Foundational Physics Experiments? | cs.CL | 收录 |
+| 2026-12-16 | 2612.22897 | DeepPCB: Can AI Models Function as Practical PCB Co-Designers? | cs.AI | 收录 |
+| 2026-12-16 | 2612.22175 | Who Guards the Guard? Measuring and Enforcing Execution Integrity of AI Coding-Agent Security Controls | cs.CR | 收录 |
+| 2026-12-16 | 2612.22953 | Provenance Tracing for World Models: Was This Agent Trained in My World Model? | cs.LG | 收录 |
+| 2026-12-16 | 2612.22025 | Nanbeige4.3-3B: Effective On-Policy Distillation for Strong Compact Agents | cs.CL | 收录 |
+| 2026-12-16 | 2612.22815 | An Interactive Simulation Benchmark for Sequential Diagnosis of Engineered Systems | cs.AI | 收录 |
