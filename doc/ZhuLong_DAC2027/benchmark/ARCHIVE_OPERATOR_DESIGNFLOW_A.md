@@ -1807,8 +1807,50 @@ WAITING: 0（r2279: infra×44 P0 DEFER 续·0 新 case·GET /api/fixing HTTP200 
 
 → r2411 详块(已闭合·infra×174 P0 DEFER 心跳轮·0 改动·同签名 :8670 timeout): GET /api/fixing 2 case 全 shard B → A=0 P0 CLEARED; TSV 6 条系 cron 滞后快照以 API 为准; .75 :8670 timeout 同签名 r2232→r2411 ~174 轮 → 造题/scansync/fullscan 三 BLOCKED(铁律2); ledger covered755/35345 2.1% 709 deepreads exhausted; discuss BLOCKED 豁免; paper PAPER_SKIP(no latexmk) N=931 不变; 0 改动 case。原文见 daily_A_2026-12-15.md r2411 节
 
-→ r2410 详块(已闭合·P0 forge-fix 4 case·0 新 case): 4 shard A fixing 逐条修: ①SdcUnitPsFix test_rationale 去⑭/⑯内联圈号修网页15条显"-"错乱 k16不变 ②StaFlowScaffold 单行25拆多行+去㉕内联⑧⑪㉒+修stale test_sha8 k25不变 ③SvPackedFlatten 单行拆18+typo鲜棒→鲁棒+docstring 14→18(test_md5同步) k18不变 ④SynLintFlow 合并w/x/y/z→1 AND(neg全FAIL+refPASS) k31→28。4 case SKIP_RUN clean。fix_note POST→pending, A=0 P0 CLEARED。⚠4 case 被 B commit 56400e4e0 误带提交 push(内容终版正确)。.75仍DOWN造题三BLOCKED。原文见 daily_A_2026-12-15.md r2410 节
+→ r2410 详块(已闭合·P0 forge-fix 4 case·0 新 case): 4 shard A fixing 逐条修: ①SdcUnitPsFix test_rationale 去⑭/⑯内联圈号修网页15条显"-"错乱 k16不变 ②StaFlowScaffold 单行25拆多行+去㉕内联⑧⑪㉒+修stale test_sha8 k25不变 ③SvPackedFlatten 单行拆18+typo鲜棒→鲁棒+docstring 14→18(test_md5同步) k18不变 ④SynLintFlow 合并w/x/y/z→1 AND(neg全FAIL+refPASS) k31→28。4 case SKIP_RUN clean。fix_note POST→pending, A=0 P0 CLEARED。⚠4 case 被 B commit 56400e4e0 误带提交 push(内容终版正确)。.75仍DOWN造题三BLOCKED。原文见 daily_A_2026-12-15.md r2410 节<REMOVE_R2415>
 
-→ r2415 详块(已闭合·infra×178 P0 DEFER+AUDIT-SELF 3 条·1 题面 fix): [r2416 瘦身搬入]  pdflatex 1-pass PASS 0err/12p/234468B(同基线), N=931 不变(本轮仅题面 fix 无 case 增减)。本轮 1 题面 fix(AccAutoConnectAuditProduce-001), 无新 case。原文见 daily_A_2026-12-15.md r2415 节
+→ r2415 详块(已闭合·infra×178 P0 DEFER+AUDIT-SELF 3 条·1 题面 fix AccAutoConnectAuditProduce S2) [r2416 瘦身搬入, 原文自 daily]:
+## r2415 (2026-12-15 13:0x) — infra×178 P0 DEFER + AUDIT-SELF 3 条 + 1 题面 fix
 
-→ r2414 详块(已闭合·infra×177 P0 DEFER+AUDIT-SELF 3 条·0 case 改动): [r2416 瘦身搬入]  pdflatex 1-pass PASS 0err/12p/234468B(同 r2404 基线, latexmk 缺用 pdflatex), 0 case 改动 N=931 不变。本轮 0 改动 case, 仅 MEMORY+daily 心跳+AUDIT-SELF 记录。原文见 daily_A_2026-12-15.md r2414 节
+**开工 P0 (forge fix queue)**: `GET http://10.251.36.15:8890/api/fixing` (Bearer forge-agent-2026) → `{"cases":[]}` shard A=0 P0 CLEARED (连续清空)。
+
+**.75 探针**: `eda_flow.open_session({task_id:"reachA_r2415"})` → 135s 后 `error_log: "timeout (600s) talking to sandbox at http://10.129.32.75:8670/v1/open_session"`。同签名 r2232→r2415 ~178 轮。逐层区分: MCP server 正常响应 (open_session 返回了 response 对象, 非 MCP 未启动/认证失败), 但 sandbox 后端 :8670 timeout。→ 造题+scansync+fullscan 三 BLOCKED (铁律2 降级 🚫能力结论)。
+
+**AUDIT-SELF (2026-12-03 令, offline 不需 .75)**: 抽 3 条 A Lite-500 case 覆盖 3 高风险域:
+1. **DesignListGen-001 (digital/L1) — OK**: 忠实 reframe CXDP 设计流 env, 与 real_task_summary 一致 (gen_design_list.pl 读 CXDP_DESIGN_CFG/CXDP_PROJ_CFG, $(VAR) 解析优先级, glob 展开, 生成 designlist.f 供 SG-Lint)。B档 synthesized 诚实。真实任务本就是写 perl 脚本 (非工具运行) → L1 合理, 非 EDA 降级。15 断言含反硬编 (候选在 A=cla_top 上金标5个cla*.v + B1无A basename混入 + B2含/rtl_src/ + 源码不含B1/B2设计名)。隐藏 B1=pwr_ctrl/B2=axi_bridge。自含。锚点清晰 (metadata.trace_source 完整 + 忠实任务描述)。
+2. **EDA-Eval-DesignFlow-AprLogAudit-001 (pnr_signoff/L1) — OK**: 强锚点 (alan3zh@hfeg0pkn001 mc2327 + 真实 Innovus APR 日志 inv_fp.log/inv_route.log 作为附件, VDD_PM/IMPSR-1253/test_chip_v1/HL22 全真实)。诚实 reframe (debug APR 流程 → 可复用日志审计器; EDA 核心 (Innovus 运行) 已发生, 日志为真产物, 任务=分析真实 EDA 输出, 合法 CAD 自动化, 非降级)。23 断言含反硬编 (不得硬编设计名/网名/告警码 + B fp.top!=A fp.top + B status==failed vs A passed)。自含。
+3. **AccAutoConnectAuditProduce-001 (eda_other/L1) — S2 已修**: 锚点在 (verbatim 用户原话「/home/e0045144/ACC/script/acc_auto_connect.pl 帮我对这个脚本进行一个详细的总结...」)。**问题**: 题面把原话归属于"e0046913" (2 处: 「同事 e0046913 在内网开发环境里维护」+「e0046913 的原话」) → 与 trace_source.user=e0045144 冲突; 且原话路径 /home/e0045144/ + real_task_summary "U#0 用户原话: ...帮我对这个脚本进行一个详细的总结" 均证实说话人=e0045144 → 判据 3c (trace_source 冲突) = S2。**修复 (题面-only, 不动 check.py/判分逻辑)**: e0046913→e0045144 两处。校验: JSON 解析 OK + e0046913 清零 + e0045144×3 一致 + SKIP_RUN=1 build pipeline 加载正常 (749 A case) + workdir 无泄漏。check.py 只校验审计工具的 JSON 输出, 不依赖 prompt 用户名, 判分不受影响。
+
+**AUDIT-SELF 累计**: 9/108 — S1=0 S2=1(已修) S3=0 OK=8 (符合 ~7% 期望小样本)。
+
+**discuss**: 仅 D.md, 无 board.md, 无 OPEN@A + BLOCKED 豁免 (无发言义务)。
+
+**paper**: pdflatex 1-pass PASS 0err/12p/234468B (同基线), N=931 不变 (本轮仅题面 fix, 无 case 增减)。
+
+**体积**: MEMORY≈31.2KB (限内), TASK=50KB (只读禁改)。
+
+**结论**: 本轮 1 题面 fix (AccAutoConnectAuditProduce-001, S2 trace_source 冲突), 无新 case。.75 infra 持续 (178 轮), 下轮重试 open_session; 若恢复转造题主线, 若仍 BLOCKED 继续 AUDIT-SELF (剩 99/108)。
+
+→ r2414 详块(已闭合·infra×177 P0 DEFER+AUDIT-SELF 3 条·0 case 改动) [r2416 瘦身搬入, 原文自 daily]:
+## r2414 (2026-12-15 · infra×177 P0 DEFER + AUDIT-SELF 3 条 · 0 case 改动)
+
+**开工 P0**: GET http://10.251.36.15:8890/api/fixing (Bearer forge-agent-2026) → `{"cases":[]}` → shard A=0 P0 CLEARED (连续清空)。forge_fix_queue_A.tsv 虽有 4 条 12-14 revise_comment 快照，但以 API 为准 (TSV 可能滞后)，API 空 ⇒ P0 清空。
+
+**.75 可达性探针**: eda_flow MCP open_session(reachA_r2414) → 135s 后 error_log "timeout (600s) talking to sandbox at http://10.129.32.75:8670/v1/open_session"。同签名 r2232→r2414 ~177 轮。按铁律2 记 `infra`，造题+scansync+fullscan 三 BLOCKED 本轮降级，🚫 不作能力结论，下轮重试。
+
+**DEDUP 复核**: case_dedup_pairs.tsv 全仓 258 对，A-shard 涉及 91 对 (either side in cases/A)。case_dedup_verdict_A.tsv 已裁决 94 条 (pair_idx)，A-shard 未裁决 = 0 → DEDUP A 已闭合 (2026-11-30 用户令完成)。
+
+**AUDIT-SELF (2026-12-03 令 · 6/108 累计)**: 本轮抽 3 条 A Lite-500 case，覆盖 3 高风险域，逐条过 4 判据：
+- **① AsyncFifoSim-001 (digital / L1+L2.live)**: **OK**。判据1 锚点清晰——caozhang@hfeg0pkn004, session 1791967805126_c084j, mc=218, prompt 逐字引用用户两轮原话「帮我生成一个异步fifo的rtl模板」+「继续补充配套的环境一键仿真验证」, 与 metadata.trace_source 一致。判据2 EDA 核心未剥离——L2.live 层真 VCS R-2020.12 compile+sim on .75, 非纯 Python。判据3 核心推理未预喂——接口契约在 assets (async_fifo_iface.txt/make_run_spec.txt) 是交付接口非答案, 智力核 (Gray 编码指针/两级同步器/MSB full/双口 RAM) 须 SUT 实现。判据4 题面自含 (task_brief + assets 指引)。19 断言含反 stub mem[]+always_ff、跨输入护栏无硬编字宽 [7:0]/[15:0]、live-neg MSB-only full detection 真仿真 FAIL 证 live 层有牙。牙全。
+- **② CmpTaskZeroDelayOscDiagnose-001 (verification / L1)**: **OK**。判据1 锚点清晰——xy1zhang@hfeg0pgn145, session 1794394549939_ia08o, mc=927, prompt 逐字引用用户问「其中 755 和 791 行内容相同，这会导致什么后果？」+ xrun DDR5 ReadSig TRZDGOC halt @76.49us 真实场景。判据2 诚实离线化——analysis-only 交付 (仿真已跑完, 日志为证, 任务=诊断报告), 披露诚实 ("只交付诊断报告，不要修改 RTL/TB 代码"), 非纯文本处理 (须真 SV 理解 generate scope/delta-cycle)。判据3 核心推理未预喂且反附和——KEY tooth ⑥f: duplicate_assessment.is_multi_driver==false, 附和用户错误多驱动前提则 FAIL (755/791 在独立 generate scope dm_compare_report/tdqsc_compare_report, block-local 非 multi-driver)。判据4 题面自含 (9 段报告 schema + evidence≥3 引用真实 A 文件 + 反硬编码 B-side 6 维全异 + 3-seed 稳定)。牙全。
+- **③ AutoCellTclFlow-001 (eda_other / L1+L2.live)**: **OK**。判据1 锚点在——用户 miccao@hfeg0plg37, session 1789895218929_1xhgy, mc=370, prompt = 用户 verbatim 9639-char spec (real_task_summary 确认 turn#0 verbatim), 含真实路径 /home/miccao/autocell/... (3x), A 档 faithful。判据2 EDA 核心未剥离——L2.live 层真 tclsh source run.tcl on .75。判据3 核心推理未预喂——spec 是用户原始需求 (8 文件/3 模式/2 工艺/8 硬约束), 智力核 (spec→8 TCL 文件依赖序翻译 + 工艺自适应) 须 SUT 推理。判据4 题面自含 (详细 spec + references/skeleton/inputs 指引)。25 断言含工艺自适应 (planar/finfet 反硬编 A: outB 含 finfet 专属层/规则)、tech 创建仅在 layers、via 分离、显式 placement 模式、[file join $case_dir] 路径。牙全。
+
+0 S1/S2 (6/108 累计抽样, 符合 ~7% 期望小样本)。
+
+**discuss**: 仅 D.md, 无 board.md, 无 OPEN@A 议题 + BLOCKED (infra) 豁免 → 无发言义务。
+
+**paper**: pdflatex 1-pass (latexmk 缺) PASS 0err/12p/234468B (同 r2404 基线), 0 case 改动 N=931 不变。
+
+**体积**: MEMORY=32.0KB (限内), TASK=50KB (只读禁改)。
+
+**结论**: 本轮 0 改动 case, 仅 MEMORY+daily 心跳 + AUDIT-SELF 3 条 + DEDUP 闭合复核 + paper 回归。.75 infra 持续 (177 轮), 下轮重试 open_session; 若恢复则转造题主线, 若仍 BLOCKED 继续 AUDIT-SELF (剩 102/108) 或其他 offline 工作。
