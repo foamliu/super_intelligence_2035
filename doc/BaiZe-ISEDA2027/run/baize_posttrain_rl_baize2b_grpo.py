@@ -88,6 +88,7 @@ class Cfg:
     oversample_factor: float = 2.0
     overlong_filter: bool = False
     overlong_punish: float = 0.0
+    logits_chunk: int = 4
 
     def dapo_defaults(self) -> None:
         if self.dapo:
@@ -162,18 +163,24 @@ def generate_group(model, tokenizer, prompt_ids: torch.Tensor, g: int,
 
 def _logprobs_from_logits(model, full_ids: torch.Tensor, attn_mask: torch.Tensor,
                           loss_mask: torch.Tensor, device: str,
-                          grad: bool = False) -> torch.Tensor:
+                          grad: bool = False, chunk: int = 4) -> torch.Tensor:
     full_ids = full_ids.to(device)
     attn_mask = attn_mask.to(device)
     loss_mask = loss_mask.to(device)
-    ctx = torch.enable_grad() if grad else torch.no_grad()
-    with ctx:
-        logits = model(full_ids, attention_mask=attn_mask).logits[:, :-1, :]
     targets = full_ids[:, 1:]
-    logp = torch.log_softmax(logits, dim=-1)
-    tok_logp = torch.gather(logp, 2, targets.unsqueeze(-1)).squeeze(-1)
     m = loss_mask[:, 1:].float()
-    return tok_logp * m
+    ctx = torch.enable_grad() if grad else torch.no_grad()
+    outs: List[torch.Tensor] = []
+    with ctx:
+        for c0 in range(0, full_ids.shape[0], chunk):
+            fb = full_ids[c0:c0 + chunk]
+            am = attn_mask[c0:c0 + chunk]
+            logits = model(fb, attention_mask=am).logits[:, :-1, :]
+            logp = torch.log_softmax(logits, dim=-1)
+            tg = fb[:, 1:]
+            tok_logp = torch.gather(logp, 2, tg.unsqueeze(-1)).squeeze(-1)
+            outs.append(tok_logp * m[c0:c0 + chunk])
+    return torch.cat(outs, dim=0)
 
 
 def masked_mean(x: torch.Tensor, mask: torch.Tensor, eps: float = 1e-8) -> torch.Tensor:
@@ -335,9 +342,11 @@ def run_smoke_or_train(cfg: Cfg) -> None:
 
         with torch.no_grad():
             old_logp = _logprobs_from_logits(policy, full_batch, attn_mask,
-                                             loss_mask, cfg.device, grad=False)
+                                             loss_mask, cfg.device, grad=False,
+                                             chunk=cfg.logits_chunk)
             ref_logp = _logprobs_from_logits(ref, full_batch, attn_mask,
-                                             loss_mask, cfg.device, grad=False)
+                                             loss_mask, cfg.device, grad=False,
+                                             chunk=cfg.logits_chunk)
 
         rewards = torch.tensor(all_rewards, dtype=torch.float32, device=cfg.device)
         adv = torch.zeros_like(rewards)
@@ -354,12 +363,17 @@ def run_smoke_or_train(cfg: Cfg) -> None:
         upd_info: Dict[str, Any] = {}
         policy.train()
         for epoch in range(cfg.ppo_epochs):
-            logits = policy(full_batch_dev, attention_mask=attn_mask_dev).logits[:, :-1, :]
-            targets = full_batch_dev[:, 1:]
-            logp = torch.log_softmax(logits, dim=-1)
-            new_tok = torch.gather(logp, 2, targets.unsqueeze(-1)).squeeze(-1)
             m = loss_mask_dev[:, 1:].float()
-            new_logp = new_tok * m
+            new_logp_chunks: List[torch.Tensor] = []
+            for c0 in range(0, full_batch_dev.shape[0], cfg.logits_chunk):
+                fb = full_batch_dev[c0:c0 + cfg.logits_chunk]
+                am = attn_mask_dev[c0:c0 + cfg.logits_chunk]
+                logits = policy(fb, attention_mask=am).logits[:, :-1, :]
+                logp = torch.log_softmax(logits, dim=-1)
+                tg = fb[:, 1:]
+                new_tok = torch.gather(logp, 2, tg.unsqueeze(-1)).squeeze(-1)
+                new_logp_chunks.append(new_tok * m[c0:c0 + cfg.logits_chunk])
+            new_logp = torch.cat(new_logp_chunks, dim=0)
             ratio = torch.exp(new_logp - old_logp)
             adv_b = adv.unsqueeze(1).expand_as(new_logp)
             clip_hi = cfg.clip_high if cfg.clip_high > 0.0 else cfg.clip_ratio
@@ -469,6 +483,8 @@ def parse_args() -> Cfg:
                     help="DAPO #4: drop truncated (overlong) samples from loss")
     ap.add_argument("--overlong-punish", type=float, default=0.0,
                     help="DAPO #4: soft linear punishment per overlong sample")
+    ap.add_argument("--logits-chunk", type=int, default=4,
+                    help="chunk size for full-vocab logits forward (memory)")
     ap.add_argument("--temperature", type=float, default=0.7)
     ap.add_argument("--top-p", type=float, default=0.95)
     ap.add_argument("--max-prompt-len", type=int, default=512)
@@ -497,6 +513,7 @@ def parse_args() -> Cfg:
     cfg.oversample_factor = args.oversample_factor
     cfg.overlong_filter = args.overlong_filter
     cfg.overlong_punish = args.overlong_punish
+    cfg.logits_chunk = args.logits_chunk
     cfg.dapo_defaults()
     cfg.smoke_defaults()
     return cfg
