@@ -52,6 +52,9 @@ attribution_3615_run*/
 # ---- 5) 训练语料派生物（可再生成；源脚本 gen_* / build_* 保留）----
 *.parquet
 sft_mixed_output.jsonl
+# DAPO/RL math expansion（由 baize_posttrain_rl_math_data_expand.py 从 GSM8K/MATH 生成）
+rl_math_code_data_gsm8k.jsonl
+rl_math_code_data_math.jsonl
 
 # ---- 6) vision 侧实验产物（wave_rl 大 jsonl 由 run_*.sh 生成）----
 vision/wave_rl/sft_pilot_*.jsonl

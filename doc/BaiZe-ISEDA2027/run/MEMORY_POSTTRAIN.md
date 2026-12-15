@@ -41,6 +41,15 @@ WAITING: 0
 >
 > **WAITING: 0**
 
+> 📦 **wake1748（2026-12-15 09:3x-09:5x · RL v2 监控 + 数据扩 GSM8K/MATH 完成（DAPO 预备）· exit）**
+> - **GRPO v2 on SFT ckpt 健康 RUNNING**：PID 849298 GPU4，step 87/200（09:43），~25-40s/step，ETA ≈ 10:55。step 50 cheat_rate=0/400 ✅。code reward 持续 >0（step 3-87 多次 =1.000），math 偶 0.25-1.0；对比 v1 全程 code=0，**SFT 冷启动根因修复持续验证**。梯度流动 gn 0.01-6.25。
+> - **DAPO 数据扩预备（16:3x 令）已完成**（零 GPU，与 RL v2 并行）：
+>   - 下载 **GSM8K**（`openai/gsm8k` train 7473）+ **MATH**（`EleutherAI/hendrycks_math` 7 configs train 7500；`hendrycks/competition_math` 已下架）经 hf-mirror + 代理 `172.19.92.25:13128`（`HF_ENDPOINT=https://hf-mirror.com`）。
+>   - 新脚本 `baize_posttrain_rl_math_data_expand.py` → 生成 `rl_math_code_data_gsm8k.jsonl`（7473 math 数值答案 + 20 code = 7493）+ `rl_math_code_data_math.jsonl`（7496 math，`\boxed{}` LaTeX 答案）。两 jsonl 已加 `.gitignore`（可再生成，不 track；源脚本保留）。
+>   - 新 reward fn `baize_posttrain_rl_math_code_rewards_v2.py`：新增 `answer_format=latex` 路径——`\boxed{}` 提取 + sympy 数值/frac/sqrt 等价 + 归一化字符串回退（tuple/interval/多答案）。冒烟 ✅（numeric/latex/frac/sqrt 全对，code good=1.0 bad=0.0，cheat 检测正常）。
+> - **下一步**：RL v2 跑完（~11:00）→ 读 metrics/cheat → serve post-RL ckpt → base vs SFT vs post-RL 三档 coding/math 配对（`baize_posttrain_sft_coldstart_eval.py` 可复用）→ 落盘 `rl_baize2b_math_code_200_summary.json`。若 RL 无提升 ⇒ **起 DAPO 臂**（`--rl-data rl_math_code_data_gsm8k.jsonl` + `--reward-fn-path baize_posttrain_rl_math_code_rewards_v2.py` + 4 项改进，先 GSM8K 数值为主，MATH LaTeX 后续）。GPU5/6 空闲可用。
+> - **Sandbox .75**：按 16:0x 令不探测。
+
 > 📦 **wake1746（2026-12-15 08:3x-09:0x · SFT 冷启动完成 · SFT 后测基线 · 启动 GRPO v2 on SFT ckpt）**
 > - **SFT 冷启动已完成**（prior wake）：`sft_coldstart_data.jsonl` 1000 合成例（500 math + 500 code，`baize_posttrain_sft_coldstart_data.py` seed42/123），1 epoch、batch2、lr2e-5、500 step，final_loss≈6e-5（⚠ 合成数据模板化过拟合，见下）。ckpt=`rl_baize2b_runs/baize2b_sft_coldstart/final/`（4.4GB safetensors + tokenizer + chat_template.jinja）。
 > - **SFT 后测基线**（本 wake；50 题 held-out=`rl_math_code_data.jsonl` 30math+20code，native chat_template、greedy、规则 verifier；落盘 `rl_baize2b_sft_coldstart_summary.json` + 新脚本 `baize_posttrain_sft_coldstart_eval.py`）：
@@ -144,22 +153,7 @@ WAITING: 0
 >
 > **WAITING: 0**
 
-> 📦 **wake1480-1488（2026-12-11 15:46-16:45 · heartbeat · 均已被取代）**→ 要点：infra UP, GPU4-6 全空, survey 闭合, standby。
-
-> 📦 **wake1470-1480（2026-12-11 13:3x-15:4x · 紧急干预+heartbeat · 已归档）**→ 要点：granite parser 循环已停；MiniCPM5-1B verify=0.0%(原72.15%造假确认); 全线 standby.
->
-> 📦 **wake1450-1469（2026-12-10 10:4x–12-11 15:0x · 多轮 heartbeat+survey收口+1B verify+parser 修复 · 均已被取代）**→ 要点：survey 17 模型全闭合; MiniCPM5-1B verify=0.0%(原72.15%造假,trace modelInfo={'id':'glm-5.2'}); GLM-5.2 rerun4=73.42%(方差根因=沙盒评分非确定性); Ministral vLLM mistral parser bug 修复; granite/phi4 parser 不兼容(0% infra,如实标注); HTML 报告 17 模型最终版交付。
-
-> 📦 **wake1440（2026-12-10 · 🔴 用户令：survey 复测+infra 清零+补充5模型）— ✅ 全部闭合** → 详见 daily-memories-posttrain/2026-12-10.md。**合并结论**：A=GLM-5.2 rerun4=73.42%（方差根因=沙盒评分非确定性）；B=17模型 trace 审查（3个0%模型=parser/服务器崩溃，如实标注infra）；C=补充5模型全部完成（Qwen3.5-2B✅3.80%/MiniCPM5-2B✅39.87%/MiniCPM5-1B✅verify0.0%原72.15%作废/MiniCPM5-15B-A2.5B SKIP MoE/Ministral-3-8B✅39.24%）+Llama-3.2-3B✅0%(infra)。HTML 报告 17 模型最终版交付。
->
-> 📦 **wake1383-1445（2026-12-10 00:3x–12:2x · 多轮心跳+survey并行+vLLM bug 修复 · 均已被 wake1446 取代）**→ 要点：GPU4-5 serving; tunnel/RAG/MCP UP; pretrain iter~438k; 2-10B survey 闭合(wake1358); Ministral vLLM mistral parser bug 修复; MiniCPM5-1B kill(GPU6违规); GLM-5.2 rerun4 codegen done.
-> 📦 **wake1283-1378（2026-12-08 23:10~12-10 00:2x · HTML报告/Mistral rerun/GLM-5.2方差/2-10B survey收口 · 均已归档）**→ 详 daily-memories-posttrain/2026-12-{08,09,10}.md。要点：GLM-5.2 沙盒评分非确定性(波动17pp); survey 汇总报告交付; 14模型survey完成。
-
-> 📦 **wake912-913（2026-12-05 16:1x-3x · 小模型 survey 盘点+Phi-4-mini parser 修复受阻 · 均已归档）**→ 原文见 daily-memories-posttrain/2026-12-05.md。**要点**：Qwen3-4B=15.82%✅ / Phi-4-mini=0%❌(parser 不兼容) / Granite=0%❌ / LFM2=SKIP；A0 新框架 5-run=39.37%±4.33%(wake911 收口)；A1=2.15%±1.06%；配对 Δ=−37.22pp p=0。汇总报告 `reports/report_small_model_survey_zh.html` 已交付。
-
-> 📦 **wake879–913（2026-11-29~12-01 · A1 5run收口/A0新框架5run/小模型survey · 均已归档）**→ 原文见 daily-memories-posttrain/2026-11-{29,30}.md + 2026-12-01.md。**关键结论**：wake879 A1=2.15%±1.06%+配对Δ=−42.91pp(旧A0)；wake909 A0新框架5run=39.37%±4.33%(权威A0)+配对Δ=−37.22pp p=0；wake911 小模型survey收口(Qwen3-4B=15.82%✅/Phi-4-mini=0%❌/Granite=0%❌/LFM2=SKIP)+`reports/report_small_model_survey_zh.html`交付。需要时再读各 daily。
-
-> 📦 **wake882–908（2026-11-29~30 · skip_special_tokens fix/持久venv/A0校准/standby · 均已归档）**→ 原文见 daily-memories-posttrain/2026-11-{29,30}.md。**关键结论**：wake882 🔴MiniCPM5 `<function>/<param>`是special token→vLLM默认skip剥光→加`--override-generation-config skip_special_tokens=false`修复；wake880持久NFS venv`/nas_data/.../venvs/vllm_serve`重建(vLLM0.33.0+torch2.14+cu130)。需要时再读各 daily。
+> 📦 **survey 期 wake 流水（wake882–1488 · 均已被取代）**→ 原文已迁 `daily-memories-posttrain/2026-12-15.md`（含 A0/A1 收口、skip_special_tokens fix、survey 17+14 模型、GLM-5.2 方差根因、MiniCPM5-1B 造假 verify）。需要时读该 daily 或各 12-{05..10}.md。
 
 > 🔴 **2026-11-28 09:0x 用户令定案接收（最高优先 · 覆盖此前所有 A0/A5 口径表述）**：
 > - **A0 = A0_base_ragfix**（有 RAG :9003 + 沙盒可达 + no_sandbox prompt + cline harness + PreToolUse hook）= **45.06%±3.89%**（5-run，权威；落盘 `baseline_A0_base_ragfix_5run_summary.json`）。任务书「A0=无 RAG/无沙盒 MCP」**作废**。
@@ -174,10 +168,10 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake1747。**🟢 SFT 冷启动完成 + SFT 后测基线显著（base 24.0% → SFT 52.0%，code 5%→85%，McNemar p=0.0125）+ GRPO v2 on SFT ckpt RUNNING (PID 849298, GPU4, step ~31/200, log /tmp/baize2b_grpo_sft_v2.log; code reward 持续 >0，step3-31 多次 code=1.0，对比 v1 全程 code=0)**。GRPO v1 诚实负结果（math flat ~0.13 / code=0 全程）已诊断根因 = base 不会输出 ```python 块，SFT 冷启动已修复。survey1 完整：GLM-5.2(cloud)=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify)** > Granite-4.2-8B=0%(infra,parser) > Phi-4-mini=0%(infra,parser) > Llama-3.2-3B=0%(infra,sandbox)。pretrain iter≈484k/700k ETA≈2027-01-03。
-  - 已完成: P0-P3预备✅;R1-R211✅;A0 5-run✅;A1 5-run✅;**survey1 17模型全部闭合✅**;GLM-5.2 4-run✅(73.42%);**HTML 报告 17 模型最终版✅**;survey2 codegen 9 models done✅; **BaiZe-2B RL smoke test PASSED✅**; **GRPO v1 full 200-step COMPLETED✅（诚实负结果）**; **SFT 冷启动 COMPLETED✅**（1000 合成例，final_loss≈6e-5，ckpt rl_baize2b_runs/baize2b_sft_coldstart/final/）; **SFT 后测基线 COMPLETED✅**（base 24%→SFT 52%，code 5%→85%，McNemar p=0.0125，落盘 rl_baize2b_sft_coldstart_summary.json）; **GRPO v2 on SFT ckpt RUNNING**（PID 849298，GPU4，chat_template 已修）。
+- PHASE: posttrain-wake1748。**🟢 SFT 冷启动完成 + SFT 后测基线显著（base 24.0% → SFT 52.0%，code 5%→85%，McNemar p=0.0125）+ GRPO v2 on SFT ckpt RUNNING (PID 849298, GPU4, step ~87/200, log /tmp/baize2b_grpo_sft_v2.log; code reward 持续 >0 step3-87，cheat_rate=0/400)+ DAPO 数据扩 GSM8K/MATH 完成（7493+7496 条 jsonl + reward v2 支持 LaTeX）**。GRPO v1 诚实负结果（math flat ~0.13 / code=0 全程）已诊断根因 = base 不会输出 ```python 块，SFT 冷启动已修复。survey1 完整：GLM-5.2(cloud)=74.05% > Qwen3.8-27B=67.09% > Qwen3.5-9B=46.20% > Qwen4-35B=44.30% > MiniCPM5-2B=39.87% > Ministral-3-8B=39.24% > Gemma-4-E4B=34.18% > Qwen3.5-4B=33.54% > Qwen3-4B=15.82% > Mistral-24B=7.0% > Gemma-4-E2B=4.43% > Qwen3.5-2B=3.80% > **MiniCPM5-1B=0.0%(verify)** > Granite-4.2-8B=0%(infra,parser) > Phi-4-mini=0%(infra,parser) > Llama-3.2-3B=0%(infra,sandbox)。pretrain iter≈484k/700k ETA≈2027-01-03。
+  - 已完成: P0-P3预备✅;R1-R211✅;A0 5-run✅;A1 5-run✅;**survey1 17模型全部闭合✅**;GLM-5.2 4-run✅(73.42%);**HTML 报告 17 模型最终版✅**;survey2 codegen 9 models done✅; **BaiZe-2B RL smoke test PASSED✅**; **GRPO v1 full 200-step COMPLETED✅（诚实负结果）**; **SFT 冷启动 COMPLETED✅**（1000 合成例，final_loss≈6e-5，ckpt rl_baize2b_runs/baize2b_sft_coldstart/final/）; **SFT 后测基线 COMPLETED✅**（base 24%→SFT 52%，code 5%→85%，McNemar p=0.0125，落盘 rl_baize2b_sft_coldstart_summary.json）; **GRPO v2 on SFT ckpt RUNNING**（PID 849298，GPU4，chat_template 已修）; **DAPO 数据扩 COMPLETED✅**（GSM8K 7473 + MATH 7496，`rl_math_code_data_{gsm8k,math}.jsonl` + `baize_posttrain_rl_math_code_rewards_v2.py` LaTeX verifier，已 .gitignore 生成物）。
   - **阻塞**: sandbox .75 HTTP :8652 hung (root-owned, kernel hang >69h). **Infra failure (铁律2)**. Reeval blocked for 8 survey2 models.
-  - 下一步: **1) Next wake: 监控 PID 849298 RL v2 至完成 → 读 metrics.jsonl + cheat_rate → serve post-RL ckpt → 测 coding/math pre/post（base vs SFT vs post-RL 三档配对检验）; 2) 预期 code reward 由 0→>0（SFT 已能输出代码）; 若仍无提升 → 进 DAPO 4 项改进（16:3x 令）逐项消融，数据扩 GSM8K+MATH; 3) STOP probing .75 per 16:0x directive**。
+  - 下一步: **1) Next wake: 监控 PID 849298 RL v2 至完成（~11:00）→ 读 metrics.jsonl + cheat_rate → serve post-RL ckpt → 测 coding/math pre/post（base vs SFT vs post-RL 三档配对检验）; 2) 预期 code reward 由 0→>0（已确认）; 若 RL 无提升 → 起 DAPO 臂（`--rl-data rl_math_code_data_gsm8k.jsonl --reward-fn-path ...rewards_v2.py` + 4 项改进，GPU5/6）; 3) STOP probing .75 per 16:0x directive**。
   - GPU 現状: GPU0-3=root SGLang(Qwen3.8-27B TP4 ~44GB/卡) / GPU4=BaiZe-2B RL v2 training (PID 849298) / GPU5-6=FREE / GPU7=6.2GB(vision)。
 - 阻塞: R0=诚实负结果(proxy reward 无方向信号);R2 5-run mean≈0.475% decisively负;RL 基座=MiniCPM5-2B/SFT step105。verl 0.4.0 GRPO 结论性 BLOCKED(自写单进程 GRPO loop 替代)。**正式 SFT/RL 阻塞于 pretrain ckpt ETA≈2027-01-03**。
 - 未完成指令: **wake1440 用户令**（survey 复测+infra 清零+补充5模型）**全部闭合✅**。A=GLM-5.2 rerun4✅73.42%; B=17模型 trace 审查+infra 清零（3个0%模型=parser不兼容/服务器崩溃，无法清零，如实标注infra）; C=补充5模型全部完成（Qwen3.5-2B✅3.80%/MiniCPM5-2B✅39.87%/MiniCPM5-1B✅72.15%/MiniCPM5-15B-A2.5B SKIP(MoE)/Ministral-3-8B✅39.24%）+Llama-3.2-3B✅0%(infra)+Phi-4-mini✅0%(infra)+Granite✅0%(infra)。**1209 用户令 7 模型全部完成**。
