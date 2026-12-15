@@ -5260,3 +5260,17 @@
 | 2026-12-15 | 苹果宣布 Mac mini 首次在美国休斯顿启动最终组装，首批下周交付 | IT之家 `1/042/449` | news（第 467 轮 · §5） | https://www.ithome.com/1/042/449.htm |
 | 2026-12-15 | 吉利千里浩瀚 G-ASD 官宣开启主驾无人公开道路测试 | IT之家 `1/042/459` | news（第 467 轮 · §6） | https://www.ithome.com/1/042/459.htm |
 | 2026-12-15 | 特斯拉 TAD 辅助驾驶系统通过欧盟投票支持，正式推广时间待定 | IT之家 `1/042/391` | news（第 467 轮 · §6） | https://www.ithome.com/1/042/391.htm |
+| 2026-12-16 | 谷歌 macOS 版 Gemini 应用向用户免费开放电脑操作功能 | IT之家 `1/042/527` | news（第 469 轮 · §1 · 正文全文已读） | https://www.ithome.com/1/042/527.htm |
+| 2026-12-16 | Meta 为 AI 智能体 Muse 推出 Windows 原生客户端，支持 x64 和 ARM64 | IT之家 `1/042/526` | news（第 469 轮 · §1 · 正文全文已读） | https://www.ithome.com/1/042/526.htm |
+| 2026-12-16 | 谷歌发布 Lyria 4 音乐生成模型：可生成长达 5 分钟音频，支持定向编辑 | IT之家 `1/042/525` | news（第 469 轮 · §1 · 正文全文已读） | https://www.ithome.com/1/042/525.htm |
+| 2026-12-16 | 谷歌向全球免费用户开放 Gemini Live 高级 AI 智能体功能：支持多任务并行执行，结束对话后仍可后台工作 | IT之家 `1/042/492` | news（第 469 轮 · §1 · 正文全文已读） | https://www.ithome.com/1/042/492.htm |
+| 2026-12-16 | 正行创新开源 Lento 1.0，真机端到端闭环决策比 GPT-6 Astra 快 12.5 倍 | 量子位 `517336` | news（第 469 轮 · §1 · 厂商口径） | https://www.qbitai.com/2026/12/517336.html |
+| 2026-12-16 | 清华、北大、同济、UNSW、厦大、自动化所联合发布 Param3DBench 参数化三维资产评测榜单 | 量子位 `517293` | news（第 469 轮 · §1） | https://www.qbitai.com/2026/12/517293.html |
+| 2026-12-16 | 谷歌分析 6000 万次 AI 交互：年轻人引领全球 AI 普及，AI 已渗透多数职业 | IT之家 `1/042/513` | news（第 469 轮 · §4 · 正文全文已读） | https://www.ithome.com/1/042/513.htm |
+| 2026-12-16 | QuestMobile：Personal Agent 正成 AI 应用下一站，灵光 2.0 入选国内代表案例 | 雷峰网 `NXjnNZcAEYvzBc8F` | news（第 469 轮 · §4） | https://www.leiphone.com/category/industrynews/NXjnNZcAEYvzBc8F.html |
+| 2026-12-16 | OpenAI：2027 年将成为智能体企业元年 | IT之家 `1/042/501` | news（第 469 轮 · §5 · 正文全文已读） | https://www.ithome.com/1/042/501.htm |
+| 2026-12-16 | 甲骨文：提前交付 OpenAI 超级数据中心，预计 2028 财年下半年现金流转正 | IT之家 `1/042/490` | news（第 469 轮 · §5 · 正文全文已读） | https://www.ithome.com/1/042/490.htm |
+| 2026-12-16 | 850 亿日元成交：瑞萨官宣收购夏普三重龟山二厂，将改建为半导体工厂 | IT之家 `1/042/470` | news（第 469 轮 · §5 · 正文全文已读） | https://www.ithome.com/1/042/470.htm |
+| 2026-12-16 | LG Innotek 宣布向半导体基板领域投资 3 万亿韩元，提升 FC-BGA 基板产能 | IT之家 `1/042/487` | news（第 469 轮 · §5 · 正文全文已读） | https://www.ithome.com/1/042/487.htm |
+| 2026-12-16 | Omdia：通用 DRAM 内存价格将在 2028 年转跌 12%，2029 年再跌 30% | IT之家 `1/042/512` | news（第 469 轮 · §5 · 正文全文已读） | https://www.ithome.com/1/042/512.htm |
+| 2026-12-16 | 群核科技发布 SpatialVerse 物理 AI 训练解决方案：称高质量训练数据缺口至少 1000 倍 | 量子位 `517395` | news（第 469 轮 · §6 · 厂商口径） | https://www.qbitai.com/2026/12/517395.html |
