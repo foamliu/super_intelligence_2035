@@ -5177,3 +5177,17 @@
 | 2026-12-15 | SpaceX 宣布 Starbase 超算园区场地清理完成：投资超 240 亿美元，自建燃气发电、不依赖公共电网 | IT之家 `1/041/798` | news（第 462 轮 · §5） | https://www.ithome.com/1/041/798.htm |
 | 2026-12-15 | 曝 OpenAI 计划在美国得州新建数据中心，地已经租到 | IT之家 `1/041/779` | news（第 462 轮 · §5） | https://www.ithome.com/1/041/779.htm |
 | 2026-12-15 | 华为云：中国 TOP30 车企中已有 95% 选择华为云，承载联网车辆数超 7000 万 | IT之家 `1/041/784` | news（第 462 轮 · §6） | https://www.ithome.com/1/041/784.htm |
+| 2026-12-15 | OpenAI 推出 Skydive：语音操控电脑，速度比现有语音功能快 17 倍 | IT之家 `1/041/825` | news（第 463 轮 · §1） | https://www.ithome.com/1/041/825.htm |
+| 2026-12-15 | 谷歌发布全新 AI 智能体 Gemini Agent，可代打电话、通过 UCP 下单（美加澳韩开放） | IT之家 `1/041/827` | news（第 463 轮 · §1） | https://www.ithome.com/1/041/827.htm |
+| 2026-12-15 | 微软医疗 AI 语音模型 MAI Transcribe 全面上线 Dragon Copilot：术语准确率 +20%、成本降约 83% | IT之家 `1/041/813` | news（第 463 轮 · §1） | https://www.ithome.com/1/041/813.htm |
+| 2026-12-15 | 苹果推迟 Apple Watch 的 Siri Recap / Live Rewind，27.3 版 Siri AI 扩展 4 种语言与多应用操作 | IT之家 `1/041/826` | news（第 463 轮 · §1） | https://www.ithome.com/1/041/826.htm |
+| 2026-12-15 | 英特尔 CTO 示警：AI 或比量子计算机更早削弱现有加密体系，PQC 迁移节奏应由 AI 研究进展主导 | IT之家 `1/041/815` | news（第 463 轮 · §2） | https://www.ithome.com/1/041/815.htm |
+| 2026-12-15 | 微软 IIS 漏洞后美国约 80 个各级政府机构遭新一轮 AI 黑客攻击（潜在受害机构或超 300 家） | IT之家 `1/041/828` | news（第 463 轮 · §2） | https://www.ithome.com/1/041/828.htm |
+| 2026-12-15 | 韩国总统李在明官宣「全民 AI」今日正式上线（SK 电讯/KT/Kakao 承建，承接 R459） | IT之家 `1/041/841` | news（第 463 轮 · §3） | https://www.ithome.com/1/041/841.htm |
+| 2026-12-15 | Epic Games COO 称 GPT-6.3 Astra 数月就能做出媲美《GTA 6》规模的游戏，言论引争议 | IT之家 `1/041/836` | news（第 463 轮 · §4） | https://www.ithome.com/1/041/836.htm |
+| 2026-12-15 | 曝 Meta「Vellum 项目」曾计划购入并扫描 2000 万册图书训练 AI，或导致珍稀书籍被毁 | IT之家 `1/041/830` | news（第 463 轮 · §4） | https://www.ithome.com/1/041/830.htm |
+| 2026-12-15 | Cloudflare 宣布与美国头部 AI 企业达成超 86 亿美元 7 年期 CPU 算力交易 | IT之家 `1/041/852` | news（第 463 轮 · §5） | https://www.ithome.com/1/041/852.htm |
+| 2026-12-15 | Oracle 官宣得州阿比林 GW 级 AI 数据中心园区竣工，IaaS 收入同比增 146% 至 100 亿美元 | IT之家 `1/041/843` | news（第 463 轮 · §5） | https://www.ithome.com/1/041/843.htm |
+| 2026-12-15 | 甲骨文试图驳斥「AI 悲观论」：2027 至 2030 财年投资资金已全部落实（RPO 6380 亿美元） | IT之家 `1/041/857` | news（第 463 轮 · §5） | https://www.ithome.com/1/041/857.htm |
+| 2026-12-15 | Omdia 预测：2026 年全球半导体收入达 1.9 万亿美元，存储器集成电路破万亿美元大关 | IT之家 `1/041/848` | news（第 463 轮 · §5） | https://www.ithome.com/1/041/848.htm |
+| 2026-12-15 | 斥资数千亿日元，消息称 SK 海力士拟在日本建设其首座晶圆厂（并拟设东京研发中心） | IT之家 `1/041/849` | news（第 463 轮 · §5） | https://www.ithome.com/1/041/849.htm |
