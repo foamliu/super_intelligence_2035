@@ -170,7 +170,7 @@ def _logprobs_from_logits(model, full_ids: torch.Tensor, attn_mask: torch.Tensor
     with ctx:
         logits = model(full_ids, attention_mask=attn_mask).logits[:, :-1, :]
     targets = full_ids[:, 1:]
-    logp = torch.log_softmax(logits.float(), dim=-1)
+    logp = torch.log_softmax(logits, dim=-1)
     tok_logp = torch.gather(logp, 2, targets.unsqueeze(-1)).squeeze(-1)
     m = loss_mask[:, 1:].float()
     return tok_logp * m
@@ -356,7 +356,7 @@ def run_smoke_or_train(cfg: Cfg) -> None:
         for epoch in range(cfg.ppo_epochs):
             logits = policy(full_batch_dev, attention_mask=attn_mask_dev).logits[:, :-1, :]
             targets = full_batch_dev[:, 1:]
-            logp = torch.log_softmax(logits.float(), dim=-1)
+            logp = torch.log_softmax(logits, dim=-1)
             new_tok = torch.gather(logp, 2, targets.unsqueeze(-1)).squeeze(-1)
             m = loss_mask_dev[:, 1:].float()
             new_logp = new_tok * m
