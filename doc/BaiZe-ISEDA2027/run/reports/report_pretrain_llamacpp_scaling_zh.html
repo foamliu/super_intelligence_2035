@@ -20,7 +20,7 @@ code{background:#f1f5f9;padding:1px 5px;border-radius:3px;font-size:12px}
 .foot{margin-top:30px;padding-top:12px;border-top:1px solid #e2e8f0;font-size:11px;color:#94a3b8;text-align:center}
 </style></head><body>
 <h1>BaiZe-2B 预训练 L1+L2 能力评测</h1>
-<p class='small'>生成时间：2026-12-15 08:39:48　|　L1 72 ckpt（10000~480000）　|　L2 9 ckpt（410000, 420000, 430000, 440000, 450000, 460000, 470000, 480000, 490000）　|　zero-shot <code>limit=100</code></p>
+<p class='small'>生成时间：2026-12-15 19:56:15　|　L1 73 ckpt（10000~490000）　|　L2 9 ckpt（410000, 420000, 430000, 440000, 450000, 460000, 470000, 480000, 490000）　|　zero-shot <code>limit=100</code></p>
 <div class='card'><h2>① 评测配置</h2><table>
 <tr><th>项目</th><th>说明</th></tr>
 <tr><td>模型</td><td>BaiZe-2B（Mamba2-hybrid，2.22B 参数）</td></tr>
@@ -64,7 +64,7 @@ code{background:#f1f5f9;padding:1px 5px;border-radius:3px;font-size:12px}
 <line x1="70" y1="500" x2="750" y2="500" stroke="#334155" stroke-width="1.5"/>
 <text x="410" y="542" font-size="11" fill="#334155" text-anchor="middle">训练步数 iter（线性轴）</text>
 <text x="18" y="270" font-size="11" fill="#334155" text-anchor="middle" transform="rotate(-90 18 270)">Avg acc（%）</text>
-<polyline points="83.4,188.5 96.7,185.4 110.1,179.4 123.4,166.5 136.8,171.8 150.1,171.8 163.5,161.2 176.8,155.2 190.2,149.9 203.5,150.7 216.9,149.1 230.3,156.7 243.6,149.1 257.0,165.8 270.3,154.4 283.7,148.4 297.0,150.7 310.4,153.7 323.7,148.4 337.1,136.3 350.4,146.1 363.8,150.7 377.1,143.9 390.5,149.9 403.9,152.2 417.2,143.1 430.6,138.6 433.2,156.7 435.9,137.1 438.6,148.4 441.2,152.9 443.9,146.9 446.6,145.4 449.3,147.6 451.9,137.8 454.6,146.1 457.3,165.8 459.9,133.3 462.6,143.1 465.3,142.3 468.0,150.7 470.6,156.0 473.3,142.3 476.0,143.1 478.6,141.6 481.3,146.9 484.0,156.0 486.7,163.5 489.3,159.7 492.0,152.9 494.7,159.7 497.3,169.6 500.0,156.0 502.7,167.3 505.3,143.9 508.0,146.9 510.7,152.2 524.0,136.3 537.4,147.6 550.8,149.1 564.1,134.8 577.5,146.9 590.8,133.3 604.2,134.0 617.5,143.1 630.9,140.8 644.2,159.0 657.6,168.8 670.9,147.6 684.3,137.1 697.7,128.0 711.0,132.5" fill="none" stroke="#1d4ed8" stroke-width="2.5"/>
+<polyline points="83.4,188.5 96.7,185.4 110.1,179.4 123.4,166.5 136.8,171.8 150.1,171.8 163.5,161.2 176.8,155.2 190.2,149.9 203.5,150.7 216.9,149.1 230.3,156.7 243.6,149.1 257.0,165.8 270.3,154.4 283.7,148.4 297.0,150.7 310.4,153.7 323.7,148.4 337.1,136.3 350.4,146.1 363.8,150.7 377.1,143.9 390.5,149.9 403.9,152.2 417.2,143.1 430.6,138.6 433.2,156.7 435.9,137.1 438.6,148.4 441.2,152.9 443.9,146.9 446.6,145.4 449.3,147.6 451.9,137.8 454.6,146.1 457.3,165.8 459.9,133.3 462.6,143.1 465.3,142.3 468.0,150.7 470.6,156.0 473.3,142.3 476.0,143.1 478.6,141.6 481.3,146.9 484.0,156.0 486.7,163.5 489.3,159.7 492.0,152.9 494.7,159.7 497.3,169.6 500.0,156.0 502.7,167.3 505.3,143.9 508.0,146.9 510.7,152.2 524.0,136.3 537.4,147.6 550.8,149.1 564.1,134.8 577.5,146.9 590.8,133.3 604.2,134.0 617.5,143.1 630.9,140.8 644.2,159.0 657.6,168.8 670.9,147.6 684.3,137.1 697.7,128.0 711.0,132.5 724.4,146.1" fill="none" stroke="#1d4ed8" stroke-width="2.5"/>
 <circle cx="83.4" cy="188.5" r="3" fill="#1d4ed8"/>
 <circle cx="96.7" cy="185.4" r="3" fill="#1d4ed8"/>
 <circle cx="110.1" cy="179.4" r="3" fill="#1d4ed8"/>
@@ -137,6 +137,7 @@ code{background:#f1f5f9;padding:1px 5px;border-radius:3px;font-size:12px}
 <circle cx="684.3" cy="137.1" r="3" fill="#1d4ed8"/>
 <circle cx="697.7" cy="128.0" r="3" fill="#1d4ed8"/>
 <circle cx="711.0" cy="132.5" r="3" fill="#1d4ed8"/>
+<circle cx="724.4" cy="146.1" r="3" fill="#1d4ed8"/>
 <polyline points="617.5,390.1 630.9,373.0 644.2,390.1 657.6,378.0 670.9,399.2 684.3,373.0 697.7,376.0 711.0,362.9 724.4,361.9" fill="none" stroke="#ea580c" stroke-width="2.5"/>
 <circle cx="617.5" cy="390.1" r="4" fill="#ea580c"/>
 <text x="617.5" y="382.1" font-size="10" fill="#ea580c" text-anchor="middle">18.2%</text>
@@ -328,8 +329,25 @@ code{background:#f1f5f9;padding:1px 5px;border-radius:3px;font-size:12px}
 <td>60.0</td>
 <td>28.0</td>
 <td class='avg'>22.67</td></tr>
+<tr><td><strong>iter_490000</strong></td>
+<td>32.0</td>
+<td>63.0</td>
+<td>61.0</td>
+<td>53.0</td>
+<td>39.0</td>
+<td>76.0</td>
+<td>83.0</td>
+<td>61.0</td>
+<td class='avg'>58.50</td>
+<td>8.0</td>
+<td>4.0</td>
+<td>27.0</td>
+<td>0.0</td>
+<td>70.0</td>
+<td>28.0</td>
+<td class='avg'>22.83</td></tr>
 </table>
-<p class='small'>注：L1 取 harness-standard 口径（ARC-C/E/HellaSwag/OBQA/PIQA/SciQ 取 acc_norm，BoolQ/Winogrande 取 acc）；L2 取 acc。均为 <code>limit=100</code>。L1 有 72 个检查点（10k–480k），本表仅列出与 L2 对齐的整万检查点。</p>
+<p class='small'>注：L1 取 harness-standard 口径（ARC-C/E/HellaSwag/OBQA/PIQA/SciQ 取 acc_norm，BoolQ/Winogrande 取 acc）；L2 取 acc。均为 <code>limit=100</code>。L1 有 73 个检查点（10k–490k），本表仅列出与 L2 对齐的整万检查点。</p>
 </div>
-<div class='foot'>报告生成器：<code>run/gen_llamacpp_scaling_report.py</code>（幂等，可随评测进度反复刷新）　|　L1 数据源：<code>gguf_iter_*_fixed_8set/results.json</code>　|　L2 数据源：<code>hf_iter_*_l2/l2_summary.json</code>　|　2026-12-15 08:39:48</div>
+<div class='foot'>报告生成器：<code>run/gen_llamacpp_scaling_report.py</code>（幂等，可随评测进度反复刷新）　|　L1 数据源：<code>gguf_iter_*_fixed_8set/results.json</code>　|　L2 数据源：<code>hf_iter_*_l2/l2_summary.json</code>　|　2026-12-15 19:56:15</div>
 </body></html>
