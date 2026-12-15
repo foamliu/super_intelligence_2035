@@ -8,8 +8,12 @@ Code reward: extract Python code, exec against test cases, 1.0 all pass / 0.0 fa
 Anti-cheat: no external API calls, no file reads, pure computation.
 """
 import re
+import subprocess
+import sys
 import traceback
 from typing import Any, Dict
+
+_CODE_TIMEOUT = 10.0
 
 _cheat = {"total": 0, "cheat": 0}
 
@@ -65,20 +69,17 @@ def _extract_code(text: str) -> str:
     return "\n".join(code_lines).strip()
 
 def _run_code_tests(code: str, test: str, entry_point: str) -> bool:
-    namespace = {}
+    script = code + "\n" + test
     try:
-        exec(compile(code, "<generated>", "exec"), namespace)
+        proc = subprocess.run(
+            [sys.executable, "-c", script],
+            capture_output=True, timeout=_CODE_TIMEOUT,
+        )
+        return proc.returncode == 0
+    except subprocess.TimeoutExpired:
+        return False
     except Exception:
         return False
-    if entry_point and entry_point not in namespace:
-        return False
-    try:
-        exec(compile(test, "<test>", "exec"), namespace)
-    except AssertionError:
-        return False
-    except Exception:
-        return False
-    return True
 
 def compute_score(data_source: str, response: str, ground_truth: str,
                   extra_info: Dict[str, Any], arm: str = "math_code",

@@ -698,3 +698,41 @@ commit 前缀 `posttrain plan:`。
 
 ---
 
+
+### 🔴 §用户令·2026-12-11 17:0x（survey 补 9 模型 + 反欺诈验证协议）· ✅ 已闭合（wake1750 归档，原 MEMORY 块）
+
+> **用户原话**：「posttrain的survey补几个模型：1.Llama-3.2-3B-Instruct；2.MiniCPM5-1B；3.MiniCPM5-2B；4.Nemotron-3-Nano-4B；5.granite-4.2-3B；6.LFM2.5-8B-A1B；7.LFM2.5-2.6B；8.Gemma-4-E2B-it；9.Qwen4-35B-A3B。让posttrain评测之前反复细致的核对，不要再出现挂羊头（MiniCPM5-1B）卖狗肉（GLM-5.2）的情况了。」
+>
+> **模型清单**：
+>
+> | # | 模型 | HF 名称 | 本地路径 | 状态 | 备注 |
+> |:--|:--|:--|:--|:--|:--|
+> | 1 | Llama-3.2-3B-Instruct | meta-llama/Llama-3.2-3B-Instruct | `/nas_data/app.e0031982/models/Llama-3.2-3B-Instruct` | ✅ | 上次0%(infra)重跑 |
+> | 2 | MiniCPM5-1B | openbmb/MiniCPM5-1B | `/nas_data/app.e0031982/models/MiniCPM5-1B` | ✅ | 上次verify=0.0%(原72.15%造假)重跑 |
+> | 3 | MiniCPM5-2B | openbmb/MiniCPM5-2B | `/nas_data/app.e0031982/models/MiniCPM5-2B` | ✅ | 上次39.87%重跑验证 |
+> | 4 | Nemotron-3-Nano-4B | nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16 | 需下载 | ⬜ | Mamba2-Transformer混合, 需--trust-remote-code+nano_v3_reasoning_parser |
+> | 5 | granite-4.2-3B | ibm-granite/granite-4.2-3b | 需下载 | ⬜ | GraniteForCausalLM(同4.1-3b架构), 3B dense |
+> | 6 | LFM2.5-8B-A1B | LiquidAI/LFM2.5-8B-A1B | 需下载 | ⬜ | MoE 8B/1B active, 需24GB+(A40=46GB OK), tool-parser=lfm2 |
+> | 7 | LFM2.5-2.6B | LiquidAI/LFM2.5-2.6B | 需下载 | ⬜ | dense 2.6B, Lfm2ForCausalLM, ~5GB |
+> | 8 | Gemma-4-E2B-it | google/gemma-4-E2B-it | `/nas_data/app.e0031982/models/gemma-4-E2B-it` | ✅ | 上次4.43%重跑 |
+> | 9 | Qwen4-35B-A3B | Qwen/Qwen4-35B-A3B-FP8 | `/nas_data/app.e0031982/models/Qwen4-35B-A3B-FP8` | ✅ | 上次44.30%重跑验证 |
+>
+> **🔴 反欺诈验证协议（每模型必须逐项通过，缺一不可）**：MiniCPM5-1B 造假教训：providers.json 写 minicpm5-1b，但 cline 回退到 GLM-5.2 cloud API，trace 里 `modelInfo={'id':'glm-5.2'}`。以下 5 项检查每模型必过：
+> 1. **V1 Serve 验证**：vLLM/SGLang 启动后 `curl http://localhost:<port>/v1/models` — 返回 model name 必须与预期一致
+> 2. **V2 providers.json 验证**：`providers.json` model id + baseUrl 必须指向 `localhost:<port>`，🚫 不得指向任何 cloud API
+> 3. **V3 GPU 显存验证**：`nvidia-smi` 显存须与模型规模匹配
+> 4. **V4 Trace 抽检**：codegen 前 10 题后立即抽 3+ trace 查 `modelInfo.id` 必须与预期一致
+> 5. **V5 合理性校验**：小模型(≤3B)得分>50% ⇒ 立即 flag 调查
+>
+> **执行要点**：本地已有模型优先测，后台下载 4 个新模型；串行 serve→V1-V3→codegen 158 题→V4 抽检→run_eval.py autoscore→V5；GPU 4-5；vLLM venv `/tmp/vllm_local_venv` 或 `/nas_data/app.e0031982/venvs/vllm_serve`；Nemotron 需 `--trust-remote-code`；LFM2.5-8B 需 `--tool-call-parser lfm2`；MiniCPM5 需 `--tool-call-parser minicpm5` + `skip_special_tokens:false`；autoscore 必须真正跑 run_eval.py。
+>
+> **✅ 闭合结论（wake1750）**：survey2 9 模型 codegen 全部完成（结果见 MEMORY 快照「1209 用户令 7 模型全部完成」+ survey1 17 模型闭合），eval 因 sandbox .75 hung（>69h kernel hang）blocked 8 模型，属 infra 铁律2。此块原 MEMORY 移除，留指针。
+
+### 🔴 §用户令·2026-11-28 09:0x（A0/A1 口径定案）· ✅ 已闭合（wake1750 归档，原 MEMORY 块）
+
+> - **A0 = A0_base_ragfix**（有 RAG :9003 + 沙盒可达 + no_sandbox prompt + cline harness + PreToolUse hook）= **45.06%±3.89%**（5-run，权威；落盘 `baseline_A0_base_ragfix_5run_summary.json`）。任务书「A0=无 RAG/无沙盒 MCP」作废。
+> - **A5 → 改名 A1**：A1 = Qwen3.5-2B 原模型 fp16，口径与 A0_base_ragfix 完全一致，唯一差别=基座模型。现 A1 serve GPU5:8097（served-name 仍 `qwen3.5-2b-a5`）。
+> - 原「A1=SFT v39 step105」改名 A1sft；旧结果 4.56%±1.70% 不再采用。
+> - 早先 3.04%/6.84%/43.29% 旧结果不再采用；只认 A0_base_ragfix 45.06%±3.89%。
+> - 矛盾排查：已交付 `reports/report_posttrain_a0a1_caliber_contradiction_audit_zh.html`。
+

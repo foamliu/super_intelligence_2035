@@ -10,8 +10,12 @@ Same as baize_posttrain_rl_math_code_rewards.py, plus MATH support:
 Anti-cheat: no external API, no file read, pure computation.
 """
 import re
+import subprocess
+import sys
 import traceback
 from typing import Any, Dict
+
+_CODE_TIMEOUT = 10.0
 
 try:
     import sympy
@@ -71,18 +75,17 @@ def _extract_code(text: str) -> str:
 
 
 def _run_code_tests(code: str, test: str, entry_point: str) -> bool:
-    namespace = {}
+    script = code + "\n" + test
     try:
-        exec(compile(code, "<generated>", "exec"), namespace)
+        proc = subprocess.run(
+            [sys.executable, "-c", script],
+            capture_output=True, timeout=_CODE_TIMEOUT,
+        )
+        return proc.returncode == 0
+    except subprocess.TimeoutExpired:
+        return False
     except Exception:
         return False
-    if entry_point and entry_point not in namespace:
-        return False
-    try:
-        exec(compile(test, "<test>", "exec"), namespace)
-    except Exception:
-        return False
-    return True
 
 
 def _extract_boxed(text: str) -> str:

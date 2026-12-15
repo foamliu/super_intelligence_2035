@@ -6,6 +6,10 @@ sft_surrogate_data/*_smoke*/
 # small JSON artifacts under rl_surrogate_runs/<run>/ ARE tracked: metrics.jsonl,
 # cheat_rate.json, *_training_dynamics.json)
 rl_surrogate_runs/*/global_step_*/
+# BaiZe-2B RL/SFT runs (large checkpoint dirs not for git; small JSON artifacts
+# under rl_baize2b_runs/<run>/ ARE tracked: metrics.jsonl, cheat_rate.json, sft_metrics.jsonl)
+rl_baize2b_runs/*/global_step_*/
+rl_baize2b_runs/*/final/
 
 # ============================================================================
 # 2026-11-20 用户令：清理 run/ ——「判断哪些不该被 track，该移除的移除，该删除的删除」
