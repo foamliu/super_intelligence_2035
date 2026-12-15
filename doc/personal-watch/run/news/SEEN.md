@@ -5244,3 +5244,19 @@
 | 2026-12-15 | 海光信息与松应科技签约：推动具身智能仿真训练平台运行于国产算力底座 | IT之家 `1/042/201` | news（第 466 轮 · §6） | https://www.ithome.com/1/042/201.htm |
 | 2026-12-15 | 蔚来 ES9 获批上海、合肥两地 L3 级自动驾驶道路测试牌照，测试速度可达 120km/h | IT之家 `1/042/135` | news（第 466 轮 · §6） | https://www.ithome.com/1/042/135.htm |
 | 2026-12-15 | 百度萝卜快跑在迪拜增时扩区：运营范围达 200 平方公里、时间延至 7:00–23:00 | IT之家 `1/042/215` | news（第 466 轮 · §6） | https://www.ithome.com/1/042/215.htm |
+| 2026-12-15 | 商汤发布 SenseNova 6.9 Flash：主打三维空间构建与代码生成视频，目标 2027 年国产芯片承载八成推理 | IT之家 `1/042/374` | news（第 467 轮 · §1） | https://www.ithome.com/1/042/374.htm |
+| 2026-12-15 | GPT-6.3 Astra 被网友直呼「恐怖如斯」，可通过分析声音或动作轨迹判断用户写的字 | IT之家 `1/042/380` | news（第 467 轮 · §1） | https://www.ithome.com/1/042/380.htm |
+| 2026-12-15 | 国家超算互联网发布国内首个面向第五代科研范式的人机共研平台 SCNet 科学智能体 | IT之家 `1/042/454` | news（第 467 轮 · §1） | https://www.ithome.com/1/042/454.htm |
+| 2026-12-15 | 百川智能联手中再寿险发布个体保险风险预测大模型及「先见-智能体」 | 雷峰网 `V5jshch7g8z93TGR` | news（第 467 轮 · §1） | https://www.leiphone.com/category/industrynews/V5jshch7g8z93TGR.html |
+| 2026-12-15 | 阿里视频大模型 HappyWan 将于 12 月 16 日上线 4K 与 4K HDR 模式 | 雷峰网 `AiipYUUPW8u7oEQg` | news（第 467 轮 · §1） | https://www.leiphone.com/category/industrynews/AiipYUUPW8u7oEQg.html |
+| 2026-12-15 | 模思智能升级全双工实时交互系统 MOSS-Live 1.1，API 限时免费开放 | 雷峰网 `LaXTY414FNBasGsY` | news（第 467 轮 · §1） | https://www.leiphone.com/category/industrynews/LaXTY414FNBasGsY.html |
+| 2026-12-15 | 深圳公布《深圳市电动自行车管理规定》：交警将用 AI 识别、取证和查处交通违法，个人非法改装最高罚 5000 元 | IT之家 `1/042/447` | news（第 467 轮 · §3） | https://www.ithome.com/1/042/447.htm |
+| 2026-12-15 | 央视《新闻联播》：我国加速推进人工智能赋能科学研究 | 中新网/央视网 `10749311` | news（第 467 轮 · §3） | https://www.chinanews.com.cn/gn/2026/12-15/10749311.shtml |
+| 2026-12-15 | Quantinuum 向 Monarch Quantum 投资 4000 万美元，加码美国光子技术供应链 | IT之家 `1/042/465` | news（第 467 轮 · §5） | https://www.ithome.com/1/042/465.htm |
+| 2026-12-15 | 郭明錤预测 OpenAI 首款消费级 AI 硬件 2027 年 Q2 量产，全年出货 600~700 万台 | IT之家 `1/042/393` | news（第 467 轮 · §5） | https://www.ithome.com/1/042/393.htm |
+| 2026-12-15 | Gartner 预测：2027 年全球智能机器人收入将达 540 亿美元 | IT之家 `1/042/392` | news（第 467 轮 · §5） | https://www.ithome.com/1/042/392.htm |
+| 2026-12-15 | 地平线余凯：已确认星空芯片 S6P 在美国 BIS 新规之下不受影响，可正常生产和发货 | IT之家 `1/042/390` | news（第 467 轮 · §5） | https://www.ithome.com/1/042/390.htm |
+| 2026-12-15 | HTC AI 吊坠现身美国 FCC 数据库，外观曝光 | IT之家 `1/042/375` | news（第 467 轮 · §5） | https://www.ithome.com/1/042/375.htm |
+| 2026-12-15 | 苹果宣布 Mac mini 首次在美国休斯顿启动最终组装，首批下周交付 | IT之家 `1/042/449` | news（第 467 轮 · §5） | https://www.ithome.com/1/042/449.htm |
+| 2026-12-15 | 吉利千里浩瀚 G-ASD 官宣开启主驾无人公开道路测试 | IT之家 `1/042/459` | news（第 467 轮 · §6） | https://www.ithome.com/1/042/459.htm |
+| 2026-12-15 | 特斯拉 TAD 辅助驾驶系统通过欧盟投票支持，正式推广时间待定 | IT之家 `1/042/391` | news（第 467 轮 · §6） | https://www.ithome.com/1/042/391.htm |
