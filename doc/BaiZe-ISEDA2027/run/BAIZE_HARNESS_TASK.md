@@ -1,6 +1,26 @@
 # BAIZE_HARNESS_TASK.md
 
-### 🔴 用户令（2026-12-14 · **最新**）· **修复 TB 组完成数计数 bug（141 是虚高，实际只有 27 task）**
+### 🔴 用户令（2026-12-15 · **最新**）· **deepseek-v4-pro 换新 key，恢复 1213 组**
+
+> **用户原话**：「key 不对的话应该修改：... -k 02_...e13f4f37-836a-48a5-b149-044c8aa0785e ... -m deepseek-v4-pro-cloud」
+
+**情况说明（运维已定位 + 已修）**：
+1. 之前 1213 组的 deepseek-v4-pro 用错了 key（`...3dd97aea...`，那是 doubao 的 key，被 `cline auth` 覆盖到 deepseek 条目上），导致空 body 403、卡了 >20h。
+2. **已修正**：
+   - `~/.cline/data/settings/providers.json` 里 deepseek 的 apiKey 已改为 `...e13f4f37-836a-48a5-b149-044c8aa0785e`（实测 HTTP 200，模型 `deepseek-v4-pro-260813`）。
+   - `~/.cline/data/settings/model_keys.json` 已新增 `deepseek-v4-pro-cloud` 条目（同 key）。
+
+**要求 harness**：
+1. 确认 deepseek-v4-pro 新 key 已生效（`python3 -c` 读 model_keys.json / providers.json 核对，再 curl 探 HTTP 200）。
+2. **恢复 1213 组**：arm0-4 之前因 quota 403 已退出、剩 ~70-90 题（arm5 qiming 已收口 500）。用新 key 重跑这些 pending 题（checkpoint resume 补跑，不重跑已完成的）。
+3. 1213 组用新 key 后，429 自适应回退重新按 run_tag=1213 的状态跑（之前 current 停在 1，换 key 后可适当恢复）。
+4. 完成后照常 eval → gen_report（4 部分精简 + 有效口径）。
+
+**WAITING: 0（立即执行）**。先验证新 key 200，再补跑 1213 pending，其余 5 组（TB/qwen/kimi/glm/flash）不受影响继续。
+
+---
+
+### 🔴 用户令（2026-12-14 · **次新**）· **修复 TB 组完成数计数 bug（141 是虚高，实际只有 27 task）**
 
 > **用户原话**：「把发现的问题传达给 harness，请他想办法解决」
 
