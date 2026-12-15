@@ -1,4 +1,6 @@
-WAITING: 1 — **🟢 训练健康(worker log=501130@04:09:01·master Step Time 7.90-8.28s·GPU util~876-918TFLOP/s·lr=1e-3·0NaN·0skip·blockwise FP8·flash·master .12 rank0·8卡83-100%均~75GB)·ckpt=500000✅(latest_checkpointed_iteration.txt=500000·hf_iter_500000✅)·L1 500k ✅Avg=60.25%·L2 500k 🔄RUNNING(gsm8k ✅5/100=5.0%·math 🔄RUNNING 39/100 acc=2.6%·~42s/prob·后续humaneval/mbpp/bbh/mmlu)·两autoqueue存活(L1 PID1234882/L2 PID2611414)·pretrain loop alive(PID3829701)·所有用户令已完成·无新ops令(RUN365=harness/RUN366=posttrain非本线)·git synced✅(behind=0)·next ckpt=502000(~06:05)·next eval=510k(autoqueue触发)·ETA~2027-01-03·**下轮**:监控L2 500k完成+训练健康**
+WAITING: 1 — **🟢 训练健康(worker log=501130@04:09:01·master Step Time 7.89-8.28s·GPU util~876-918TFLOP/s·lr=1e-3·0NaN·0skip·blockwise FP8·flash·master .12 rank0)·ckpt=500000✅·L1 500k ✅Avg=60.25%·L2 500k 🔄RUNNING(gsm8k ✅5/100=5.0%·math 🔄RUNNING 49/100 acc=2.0%·~42s/prob·后续humaneval/mbpp/bbh/mmlu)·两autoqueue存活(L1 PID1234882/L2 PID2611414)·pretrain loop alive(PID3829701)·所有用户令已完成·无新ops令(RUN365=harness/RUN366=posttrain非本线)·git synced✅(behind=0)·next ckpt=502000(~06:05)·next eval=510k(autoqueue触发)·ETA~2027-01-03·**下轮**:监控L2 500k完成+训练健康**
+
+> 📋 **心跳（04:21·12-16）· ✅ 训练健康·iter≈501200/700k(worker log最后=501130@04:09:01·step 8188.5ms·master Step Time 04:21仍每步写·step 7.89-8.28s·GPU util 876-918TFLOP/s·lr=1e-3·0NaN·0skip·blockwise FP8·flash·master .12 rank0)·ckpt=500000✅(hf_iter_500000✅)·L1 500k ✅Avg=60.25%·L2 500k 🔄RUNNING(gsm8k ✅5/100=5.0%·math 🔄RUNNING 49/100 acc=2.0%·~42s/prob·后续humaneval/mbpp/bbh/mmlu)·两autoqueue存活(L1 PID1234882/L2 PID2611414)·pretrain loop alive PID3829701·所有用户令已完成·无新ops令(RUN365=harness/RUN366=posttrain非本线)·git synced✅·next ckpt=502000(~06:05)·next eval=510k·ETA~2027-01-03
 
 > 📋 **心跳（04:14·12-16）· ✅ 训练健康·iter≈501170/700k(worker log最后=501130@04:09:01·step 8188.5ms·master Step Time 04:14仍每步写·step 7.90-8.28s·GPU util 876-918TFLOP/s·lr=1e-3·0NaN·0skip·blockwise FP8·flash·master .12 rank0·.12 8卡83-100%均~75GB)·ckpt=500000✅(latest_checkpointed_iteration.txt=500000·hf_iter_500000✅)·L1 500k ✅Avg=60.25%·L2 500k 🔄RUNNING(gsm8k ✅5/100=5.0%·math 🔄RUNNING 39/100 acc=2.6%·~42s/prob·后续humaneval/mbpp/bbh/mmlu)·两autoqueue存活(L1 PID1234882/L2 PID2611414)·pretrain loop alive PID3829701·所有用户令已完成·无新ops令(RUN365=harness/RUN366=posttrain非本线)·git synced✅·next ckpt=502000(~06:05)·next eval=510k·ETA~2027-01-03
 
@@ -90,7 +92,7 @@ WAITING: 1 — **🟢 训练健康(worker log=501130@04:09:01·master Step Time 
 - **@470k ✅ COMPLETE**: Avg=20.50% · gsm8k=4.0%·math=7.0%·humaneval=21.0%·mbpp=3.0%·bbh=60.0%·mmlu=28.0%
 - **@480k ✅ COMPLETE**: Avg=22.67% · gsm8k=12.0%·math=6.0%·humaneval=28.0%·mbpp=2.0%·bbh=60.0%·mmlu=28.0%
 - **@490k ✅ COMPLETE**: Avg=22.83% · gsm8k=8.0%·math=4.0%·humaneval=27.0%·mbpp=0.0%·bbh=70.0%·mmlu=28.0%
-- **@500k 🔄 RUNNING**: gsm8k ✅5.0%(5/100)·math 🔄 RUNNING(24/100 acc=4.2%·~45s/prob·03:45起)·后续 humaneval/mbpp/bbh/mmlu 未跑
+- **@500k 🔄 RUNNING**: gsm8k ✅5.0%(5/100)·math 🔄 RUNNING(49/100 acc=2.0%·~42s/prob)·后续 humaneval/mbpp/bbh/mmlu 未跑
 
 **MiniCPM5-2B 参照线**（12-11令·llama.cpp·limit=100）：L1 Avg=66.12% / L2 Avg=58.50% · 交付: pretrain/minicpm5_2b_l1_l2_reference.json · 报告已含参照线虚线
 
