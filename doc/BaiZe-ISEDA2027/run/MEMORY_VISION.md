@@ -1,4 +1,7 @@
-WAITING: 0
+ WAITING: 0
+
+> 🚀 wake#52100 2026-12-17 00:3x · **心跳 · 无新令 · clean 复测仍被 posttrain L2 阻塞**：
+> load avg ~186（posttrain L2 两战役仍跑：sixset `run_l2_sixset.sh` PID 1931952 — grpo_g8 math 进行中（`baize_l2_hf_math_direct.py` PID 2813848 cpu 111min）；new_ckpts `run_l2_new_ckpts.sh` PID 2499036 — sft_real_math mbpp 进行中（`baize_l2_hf_mbpp_direct.py` PID 2807183 cpu 275min））⇒ `t32/t56/t112/lazy-off` clean 复测仍不可做（load ~186 污染测速）。ops inbox 无 vision 新令（RUN 366=posttrain 沙盒探测 / 365=harness）。git fetch：HEAD==origin/main `22273a2894`，无新 vision 提交；TASK/MEMORY 无需刷新。1-bit 5 shard 232.98GB 在盘 ✅。17:0x/17:3x 令已交付 ✅。**WAITING: 0**（下轮仍查 load，posttrain L2 结束即 clean 复测）。
 
 > 🚀 wake#52000 2026-12-17 00:2x · **心跳 · 无新令 · clean 复测仍被 posttrain L2 阻塞**：
 > load avg ~187（unchanged · posttrain L2 两战役仍跑：sixset `run_l2_sixset.sh` PID 1931952 — grpo_g8 math 进行中（`baize_l2_hf_math_direct.py` PID 2813848）；new_ckpts `run_l2_new_ckpts.sh` PID 2499036 — sft_real_math mbpp 进行中（`baize_l2_hf_mbpp_direct.py` PID 2807183））⇒ `t32/t56/t112/lazy-off` clean 复测仍不可做（load ~187 会污染测速）。ops inbox 无 vision 新令（RUN 366=posttrain 沙盒探测 / 365=harness）。MCP 健康 ✅（:8092 pid 2908318 · curl 406 · :18888 pid 3205280 · curl 404）。git fetch：origin/main 自 wake#51900 新增 research r439b（`c5bcc3683b`）/ data wake94（`0f914f45fd`）/ posttrain auto-commit（`e4785a512d`），均不涉 vision；TASK/MEMORY 已 `checkout origin/main` 刷新。1-bit 5 shard 232.98GB 在盘 ✅。17:0x/17:3x 令已交付 ✅。**WAITING: 0**（下轮仍查 load，posttrain L2 结束即 clean 复测）。
