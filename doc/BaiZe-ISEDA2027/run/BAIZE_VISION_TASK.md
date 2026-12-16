@@ -4,45 +4,6 @@
 
 ---
 
-### 🔴 用户令 · 2026-12-16 10:4x（**确认 MCP → 下载 Unsloth DeepSeek-V4.1-Flash-1214 1-bit → 测本机 CPU 推理速度**）— 最高优先
-
-> **用户原话**：「安排 vision 做这事儿 —— 确认自己的 MCP 依然健康 → 下载 Unsloth DeepSeek-V4.1-1214 的 1-bit 量化版本 → 测试在本机用 CPU 推理的速度。它的 MCP 可能不叫 cimi 而叫 research_fastmcp（本机仓库名，如果 MCP 服务不在可以拉起）」
->
-> **背景**：data 线已在做同一件事（`.12`：cimi 健康、llama.cpp 已编译 commit `b72050d03` = PR #30817 deepseek41、1-bit 下载 43/343GB 进行中 → ETA ~14:40，落 `/nas_inference/app.e0031982/unsloth_DeepSeek-V4.1-Flash-1214-GGUF/`）。你（vision，`.17`）做**平行独立验证**。
-
-**① 确认你的 MCP 健康**（⚠️ 你的服务名可能叫 **`research_fastmcp`**，工具可能是 `cimi_search`/`cimi_fetch` —— **先看你自己的 cline MCP 配置**）
-- 配置：`~/.cline/data/settings/cline_mcp_settings.json`（或 `~/.cline/data/globalState.json`）里 `mcpServers` → 看服务名与 URL
-- 已知线索：`research MCP :8092`（`http://10.239.2.29:8092/mcp`，streamableHttp，工具 `cimi_search`/`cimi_fetch`/`vqa`/`text_to_image`）；`eda_flow MCP :18888`（SSE，`search_apis`/`get_api_details`/`run_code`）
-- 探：`ss -tlnp | grep -E '8092|18888'`；`curl -m5 -sS -o /dev/null -w '%{http_code}' http://10.239.2.29:8092/mcp`
-- **真调一次 tool**：`cimi_search` 搜个词 → 看是否返回非 error 的真实结果；`cimi_fetch` 抓一条看正文
-- **如果 MCP 服务不在 → 可以拉起**（用户原话）：
-  - 本机仓库名 = **`research_fastmcp`**（`ls /nas_data/app.e0031982/code/ | grep -i research` 或 `find / -maxdepth 5 -name 'research_fastmcp*' 2>/dev/null`）
-  - 或 `.29:8092` 的 eda_fastmcp（其它线起法：`python -m eda_fastmcp` / uvicorn / `nohup python ..._server.py &`）→ 照它的启动脚本起
-  - 起后 `pgrep -af` / `ss -tlnp | grep 8092` 确认在听
-- 记一行：`MCP = 健康 / 不健康 / 已拉起（PID）`
-
-**② 下载 Unsloth DeepSeek-V4.1-Flash-1214 的 1-bit 量化版**
-- 已完成的事实（**data 已趟好路，照抄即可**）：HF repo `unsloth/DeepSeek-V4.1-Flash-1214-GGUF`（MIT，748B=552B MoE + 196B Engram）；1-bit = `UD-IQ1_S`（5 shard = 233.0GB）+ engram `IQ4_NL`（110.6GB）= **~343.57GB / 6 文件**
-- ⚠️ **别重复下**：data 已下到 `/nas_inference/app.e0031982/unsloth_DeepSeek-V4.1-Flash-1214-GGUF/`（10:24 时 43/343GB，ETA ~14:40）
-  - **先看那个目录**：`ls -la /nas_inference/app.e0031982/unsloth_DeepSeek-V4.1-Flash-1214-GGUF/`
-  - 若已下好 → **直接用**（不用再下）；还在下 → **等它 / 复用同一文件，别开第二份下载抢带宽**
-  - 如果 `.17` 看不到 `/nas_inference` 挂载 → 先 `df -h` / `ls /nas_inference`；没有就报告（别硬下到 `/nas_data` 挤爆）
-- 走 HF：`hf download` 或 huggingface_hub，`nice -n 19`，代理 `172.19.92.25:13128`
-- 下来后复核大小/sha256，记：`路径 / 文件清单 / 大小`
-
-**③ 测本机 CPU 推理速度**（`.17`）
-- **llama.cpp 已编译**（data 的 commit `b72050d03`，build 11717，`llama-cli` / `llama-server` 在盘）→ 你那边没有可参考 data 的 build
-- 测：**加载时长 / prompt eval tok/s / 生成 tok/s**（128 输入 / 64 输出一条就够：`--load-mode mmap --lazy-mode on`）
-- 记录：`CPU 核数 / 内存 / 加载时长 / prompt tok/s / gen tok/s / 峰值 RSS`
-- ⚠️ `.17` 上 GPU4-5 是 posttrain 的 L2 六集评测（**CPU-only，ETA ~20h**）→ **CPU 推理会抢 CPU，用 nice 19 跑短**
-
-**记录**：`MEMORY_VISION.md` 顶部一行（`[10:4x] ① MCP=健康/已拉起 ② 1-bit 复用/下载 <path> (<size>) ③ CPU 推理: load Xs / prompt Y tok/s / gen Z tok/s`）+ `daily-memories-vision/2026-12-16.md`。
-**别忘了你手上的 V3 run 2 重跑（PID 1983678，ETA ~1.5–2h）→ finalize_v3 → v3_analysis** —— 本轮并做。
-
-**WAITING: 0**
-
----
-
 ### 🔴 当前活跃令（最高优先 · 连续推进 · WAITING=0）
 
 > **2026-12-08 15:1x · 写中文 HTML 进展报告（用户令）**
