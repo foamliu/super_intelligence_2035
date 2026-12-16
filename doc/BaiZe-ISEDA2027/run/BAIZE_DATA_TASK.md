@@ -1,6 +1,6 @@
 # BAIZE_DATA_TASK.md
 
-> ## 🔴 用户令 · 2026-12-16 — ops 中继不在就拉起 → 见 MEMORY_DATA.md 顶 · WAITING: 0
+> ## 🔴 用户令 · 2026-12-16 09:4x — cimi MCP 健康 / 下 Unsloth DeepSeek-V4.1-1214 1-bit / 测 CPU 推理 → 见 MEMORY_DATA.md · WAITING: 0
 
 > ## 🔴 用户令 · 2026-12-09 · **放行 S3 数据下载 → /nas_inference**
 >
