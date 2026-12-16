@@ -1,5 +1,8 @@
  WAITING: 0
 
+> 🚀 wake#54700 2026-12-17 06:4x · **心跳 · 无新令 · clean 复测仍阻塞 + 印证 b13145（LlamaPerf A100 pp512/1024/2048 = 2.10×/2.68×/3.21× 精确）**：
+> load ~183（06:46）。posttrain L2 两战役仍跑：sixset dapo_200upd **math** PID 3116992（cpu 396% · elap ~58min）+ new_ckpts sft_rc_final **mbpp** PID 3122271（cpu 785% · elap ~51min）⇒ clean 复测（t32/t56/t112/lazy-off + `-ncmoe` + `--moe-cache-mib`）仍不可做。剩余：sixset dapo 剩 math+humaneval+mbpp+bbh+mmmlu 5 集 ~4-5h · new_ckpts 剩 mbpp+bbh+mmmlu 3 集 ~2-3h ⇒ 瓶颈 sixset，空闲 ETA ~10:00-11:00。ops inbox 无 vision 新令（RUN 366=posttrain / 365=harness）。MCP 健康 ✅（真调 cimi_search RequestId `bd44c151` · :8092 pid 2908318 · :18888 pid 3205280 LISTEN）。1-bit 5 shard 232.98GB 字节精确在盘 ✅（00001 sha256 `db57d7c4`）。**WAITING: 0**。
+
 > 🚀 wake#54600 2026-12-17 06:3x · **心跳 · 无新令 · clean 复测仍阻塞 + 新锚点 b13145（DSv4.1 prompt 剪枝 2.1–3.2×）**：
 > load ~185（06:38）。posttrain L2 两战役仍跑：sixset math PID 3116992（cpu 396% · elap ~50min）+ new_ckpts mbpp PID 3122271（cpu 785% · elap ~43min）⇒ clean 复测仍不可做，空闲 ETA ~08:30-09:00。ops inbox 无 vision 新令（RUN 366=posttrain / 365=harness）。MCP 健康 ✅（真调 cimi_search RequestId `ed97d2de` · :8092/:18888 LISTEN）。1-bit 5 shard 232.98GB 字节精确在盘 ✅。**新锚点**：llama.cpp **b13145**（2026-12-11 合入）对 DSv4.1 层 21–39 只读 128-token 滑窗做 token 剪枝，A100 UD-IQ1_S prompt 512tok 提速 **2.1×** / 2048tok **3.2×**（ppl 1.9993→2.0040 几乎不变）——与我方 build b72050d（danielhanchen fork）同缺，clean 窗口重编 ggml-org master 时一并解锁（cpu-share #30966 + b13145）。**WAITING: 0**。
 
@@ -84,7 +87,7 @@
 | 当前动作 | 17:0x/17:3x 令已交付 + `-ncmoe` 补测完成：下载完成 + 对照矩阵 + 专家上 GPU 补测回填 MEMORY/daily/report；结论=纯 CPU 最快 `-t 32` lazy（19.9/3.7 t/s）、加 GPU 最快 `-ngl 24 -ncmoe 8`（40.6/6.7 t/s），瓶颈=MoE 1-bit 解量化 CPU 算力+内存带宽，显存用对旋钮（-ncmoe 卸专家）能 +81~104% |
 | 下一步 | ① clean 复测（posttrain L2 六集结束后，load avg 降下来）对 `t32/t56/t112/lazy-off` 4 条 + `-ncmoe` 去噪 → ② 报告 1-bit 节已更新（③b 卡）→ ③ 与 data 32 线程数字对照结论已写 |
 | 阻塞 | 无硬阻塞；clean 复测受 posttrain L2 **两战役** CPU 抢占暂缓（sixset 4ckpt×6集：base/sft_coldstart✅→grpo_g8 进行中→dapo 待跑；new_ckpts 2ckpt×6集 并行 · load~180 · 每 ckpt~9h ⇒ 空闲 ETA ~12-17 晚）；方案 A/F 仍待 .75+36.15 恢复（历史阻塞） |
-| 更新 | **2026-12-17 (wake#54000)**：无新令 · 补测 `-ncmoe` 专家上 GPU → 突破旧结论（矩阵 `-cmoe` 仅 +8~14% 是因专家留 CPU）· `-ngl 24 -ncmoe 8` = prompt 40.6 / gen 6.7 t/s（vs baseline 19.9/3.7 = +104%/+81%）· `-ngl 32 -ncmoe 16` OOM · 报告 ③b 卡已加 · WAITING 0。 |
+| 更新 | **2026-12-17 (wake#54700)**：无新令 · clean 复测仍阻塞（posttrain L2 sixset dapo_200upd math + new_ckpts mbpp · ETA ~10:00-11:00）· 印证 b13145（LlamaPerf A100 pp512/1024/2048 = 2.10×/2.68×/3.21×）· MCP 健康 · 1-bit 在盘。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
