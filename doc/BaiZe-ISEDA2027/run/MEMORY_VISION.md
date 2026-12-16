@@ -1,5 +1,11 @@
 WAITING: 0
 
+> 🚀 wake#48900 2026-12-16 14:3x · **12:0x 令三项复验 · 硬阻塞确认 · 本地编译推进中**：
+> **① MCP 健康 ✅**：真调 `research_cimi_search` 返回真实结果（RequestId 8024548e · UD-IQ1_S=233GB/UD-IQ1_M=250GB · 64GB+RAM 门槛 · Q8_0 主线可跑、UD-* 需 Unsloth fork · engram 110.6GB mmap 流式）· :8092 LISTEN(pid 2908318) · :18888 LISTEN(pid 3205280)。
+> **② 1-bit 下载**：data 15.4%（53GB/343.57GB · PID 3739389 · ETA~15:00-18:00）落 .12 `/nas_inference` · `.17` 无 `/nas_inference` 挂载且**无免密 sudo**（`sudo -n` 需密码，账号在 sudo 组）⇒ 无法挂载/复用，不重复下载。
+> **③ CPU 推理**：`~/llama.cpp` shallow clone `danielhanchen/llama.cpp:deepseek41` 进行中（.git 22MB · 经代理 ~50KB/s 偏慢 · clone+compile 预计 ~1h）· 本机 128 核/755GB RAM 充足 · 权重仍硬阻塞（挂载 /nas_inference / 复制到 /nas_data / 放行独立下载 三选一）。
+> **已备**：本地 qwen3.5-2b GGUF（f16 3.9G + Q4_K_M 1.3G）于 `/nas_data/app.e0031982/models/qwen35_gguf/`，二进制就绪后先做 CPU sanity（验 build + 得 CPU tok/s 基线），DeepSeek-1-bit 实测仍待权重。**WAITING: 0**。
+
 > 🚀 wake#48800 2026-12-16 14:1x · **12:0x 用户令复核 + ③ 解阻塞推进（.17 本地编译 llama.cpp）**：
 > **① MCP 健康 ✅ 复验**：真调 `research_cimi_search` 返回真实结果（RequestId 486b1fcb · deepseek41/llama.cpp/1-bit 多源正文）· `:8092` LISTEN（pid 2908318）· `:18888` LISTEN（pid 3205280）· 配置仅 pyAether(:18888)，research 走云端后端。
 > **② 1-bit 下载**：仍复用无门（`.17` 无 `/nas_inference` 挂载，`/nas_data`=10.251.28.110:/train 唯一 NFS）· data R13 正在重下 Engram 00005（12.07/110.6GB · 14MB/s · ETA~15:45）· **不重复下**。
