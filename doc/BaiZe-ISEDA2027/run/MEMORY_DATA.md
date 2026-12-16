@@ -97,10 +97,10 @@ WAITING: 1
 > 📦 旧心跳 R1893~R2130 已归档 `ARCHIVE_OPERATOR_DATA.md`「归档 2026-12-07 22:2x」与 `daily-memories-data/2026-12-{03,04,05,06}.md`。
 
 ```
-PHASE:        用户令 09:4x 执行中（cimi 健康✅ / 下 1-bit 进行中 ~48/343.57GB=13.9% / llama.cpp✅ / 待下载完成后测 CPU 推理）；S3 分词仍暂停
-已完成:       cimi MCP 健康确认(4轮) · 1-bit 模型定位(unsloth/DeepSeek-V4.1-Flash-1214-GGUF·UD-IQ1_S 233GB 自含 engram+独立 engram 110.6GB=343.57GB 6文件) · 1-bit 下载已启动(后台 hf download PID 3739389) · llama.cpp PR#30817(deepseek41) CPU-only 编译 DONE(/nas_inference/app.e0031982/llama.cpp·commit b72050d03·build 11717·-nr flag 可用) · S3 调研报告 · D1+D2全部完成 · S3部分分词(4源~473.3B/1.5T=31.5%) · 本线模型切 deepseek-v4-pro-cloud · ops relay v2 恢复健康
-当前动作:     Dec16 10:26 复验用户令 09:4x：①cimi MCP 健康✅(cimi_search 真实搜索返回 unsloth 官方/TPS/AICrier/网易等多源正文，确认 748B=552B MoE+196B Engram·MIT·1-bit=UD-IQ1_S 233GB·engram IQ4_NL 110.6GB mmap SSD·官方"64GB+RAM 跑最小 1-bit"·动态量化 1-bit 保 ~91.2% 精度) ②1-bit 下载运行中(实测 .cache 47.69GB = 4×UD-IQ1_S 各 ~9-10G/46G + engram ~10G/110.6G + 00001 shard 5.8MB 已完成 / 343.57GB=13.9%·~1.2GB/min·ETA~14:30·PID 3739389 存活·5 个 .incomplete 文件在途) ③ops relay v2 健康(PID 1993530·ppid=1·etime 10d)。⚠️RAM available 仅 ~276GB(pretrain 占用 ~1536GB/2015GB total)，CPU 短测须 mmap+lazy-on+-nr。S2训练健康(torchrun PID 2003902 + 4× pretrain_launcher)。disk /nas_inference 40%(28T free)。
-下一步:       下轮唤醒继续检查下载进度；下载完成(ETA~14:30)后跑 128in/64out CPU 短测(llama-cli --load-mode mmap --lazy-mode on -nr，先探峰值 RSS 再定 context)。
-阻塞:         1-bit 下载(~343GB·已~48GB·ETA~4h)为异步任务 running（真外部阻塞）。S3 分词等 S2 完成(~2027-01-03)。
+PHASE:        用户令 09:4x 执行中（cimi 健康✅ / 下 1-bit 进行中 ~53/343.57GB=15.4% / llama.cpp✅ / 待下载完成后测 CPU 推理）；S3 分词仍暂停
+已完成:       cimi MCP 健康确认(5轮) · 1-bit 模型定位(unsloth/DeepSeek-V4.1-Flash-1214-GGUF·UD-IQ1_S 233GB 自含 engram+独立 engram 110.6GB=343.57GB 6文件) · 1-bit 下载已启动(后台 hf download PID 3739389) · llama.cpp PR#30817(deepseek41) CPU-only 编译 DONE(/nas_inference/app.e0031982/llama.cpp·commit b72050d03·build 11717·-nr flag 可用) · S3 调研报告 · D1+D2全部完成 · S3部分分词(4源~473.3B/1.5T=31.5%) · 本线模型切 deepseek-v4-pro-cloud · ops relay v2 恢复健康
+当前动作:     Dec16 10:32 复验用户令 09:4x：①cimi MCP 健康✅(第5轮，cimi_search 真实返回 unsloth 官方/TPS/新浪财经/AICrier 多源正文，再确认 UD-IQ1_S=233GB·engram IQ4_NL=110.6GB mmap SSD·MIT·748B=552B MoE+196B Engram) ②1-bit 下载运行中(实测 .cache 53GB = 4×UD-IQ1_S 各 ~10.6-11.7G/46G + engram ~12G/110.6G + 00001 shard 5.8MB 已完成 / 343.57GB=15.4%·速率 ~0.7-1.2GB/min 波动·ETA~15:00-18:00·PID 3739389 存活·5 个 .incomplete 在途) ③ops relay v2 健康(PID 1993530·ppid=1·etime 10d19h)。⚠️RAM available 仅 ~278GB(pretrain 占用 ~1533GB/2015GB total·224核)，CPU 短测须 mmap+lazy-on+-nr+短context。S2训练健康(torchrun PID 2003902 + 4× pretrain_launcher PID 2011681-684·ckpt iter≈502k)。disk /nas_inference 40%(28T free)。inbox RUN_ID 366(posttrain 沙盒探测·无 data 新令)。
+下一步:       下轮唤醒继续检查下载进度；下载完成(ETA~15:00-18:00)后跑 128in/64out CPU 短测(llama-cli --load-mode mmap --lazy-mode on -nr，先探峰值 RSS 再定 context)。
+阻塞:         1-bit 下载(~343GB·已~53GB)为异步任务 running（真外部阻塞）。S3 分词等 S2 完成(~2027-01-03)。
 ERROR_COUNT:  0
 ```
