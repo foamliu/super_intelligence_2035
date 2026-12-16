@@ -4,7 +4,7 @@
 
 WAITING: 1
 
-> 🔴 **用户令 12-16 09:1x 已处理（本轮 R09:13）**：① 本线模型已切 `deepseek-v4-pro-cloud`——`baize_data_loop.sh` 的 glm-5.2→deepseek 改动此前**未提交**（pretrain 代改），本轮已 commit+push 落库，防他线 `--autostash` 把未提交改动 stash 掉致 loop 重启回退 glm-5.2（Forbidden 无产出）。loop 现以 deepseek 运行中（opencode PID 1334779）。② ops relay v2 在跑（PID 1993530·ppid=1）但 `/tmp/baize_ops_relay.12.log` 连续刷 `git pull --rebase failed (rc=128/1)`——根因=共享工作树脏（harness 子模块 modified/untracked + 他线未提交文件）破 `--autostash`；`git ls-files -u` 空、ahead=0/behind=0（无 UU），relay push 修复已由 pretrain 承接（commits 790beaaec5/0a86dc37b9），data 只记不越界。③ S2 健康：4×pretrain_launcher 活（PID 2011679-682，9d+），iter≈503k/700k，ETA~2027-01-03。④ S3 仍暂停（用户令 Dec9），0 分词进程，产物保留 ~473.3B/1.5T(31.5%)。⑤ inbox 无 data 新令（.last_run_id=366 自 Dec12）。详见 daily-memories-data/2026-12-16.md。
+> 🔴 **用户令 12-16 09:1x 已处理（R09:13）+ R09:24 复验**：① 本线模型已切 `deepseek-v4-pro-cloud`——loop 脚本 glm-5.2→deepseek 改动已 commit+push 落库；loop 现以 deepseek 运行中（opencode PID 1334779）。② **ops relay v2 已恢复健康（R09:24 复验）**：relay v2（PID 1993530·ppid=1·循环 sleep 20）在跑；pretrain 修复（commit 4b7271a0be merge origin/main）后 **behind=0/ahead=0、无 index.lock、`git pull --rebase` 自 09:07 起不再刷失败**，4 天无回执的根因（共享工作树脏破 `--autostash`）已解除。data 只记不越界。③ S2 健康：torchrun PID 3337202 + 4× pretrain_launcher（etime 9.2d），iter≈502k/700k（最新 ckpt iter_0502000 @ 06:07），ETA~2027-01-03。④ S3 仍暂停（用户令 Dec9），0 分词进程，产物保留 ~473.3B/1.5T(31.5%)。⑤ inbox 无 data 新令（.last_run_id=366 自 Dec12）。详见 daily-memories-data/2026-12-16.md。
 
 > 🔴 **用户令 2026-12-09 · 放行 S3 数据下载 → /nas_inference**（本轮最高优先）：
 > **🔴 S3 分词已暂停（R3340, Dec9 17:55）· avg10=8.0s ≥8.0s 阈值 → 按用户令暂停 → 等待 S2 训练完成后恢复**：
@@ -73,8 +73,8 @@ WAITING: 1
 
 ```
 PHASE:        S3 分词已暂停（按用户令，等 S2 训练完成后恢复）
-已完成:       S3 调研报告 · D1+D2全部完成 · S3部分分词(4源~473.3B/1.5T=31.5%) · UFW-L3(264B) · partial清理 · S3_RESUME_PLAN.md · S3 parquet源9765全在盘 · S3 4源数据完整性验证通过 · 本线模型切换 deepseek-v4-pro-cloud(loop 脚本改动已落库)
-当前动作:     Dec16 09:13 复验：S2训练健康(4×pretrain_launcher PID2011679-682 9d+·iter≈503k/700k·ETA~2027-01-03). 0 S3分词进程(暂停). ops relay v2 在跑但 git pull --rebase 连续失败(pretrain 已承接修复). inbox 无 data 新令. disk /nas_inference 40%(28T) /nas_user 81%(22T) /nas_train 89%(25T). 本轮把 loop 脚本 glm-5.2→deepseek 未提交改动 commit+push 落库。
+已完成:       S3 调研报告 · D1+D2全部完成 · S3部分分词(4源~473.3B/1.5T=31.5%) · UFW-L3(264B) · partial清理 · S3_RESUME_PLAN.md · S3 parquet源全在盘 · S3 4源完整性验证通过 · 本线模型切 deepseek-v4-pro-cloud(loop 改动已落库) · ops relay v2 恢复健康(pretrain 修复)
+当前动作:     Dec16 09:24 复验：S2训练健康(torchrun PID3337202+4×launcher·etime9.2d·iter≈502k/700k·ckpt iter_0502000@06:07·ETA~2027-01-03). 0 S3分词进程(暂停). ops relay v2 健康(behind=0, git pull 不再失败). inbox 无 data 新令. disk /nas_inference 40%(28T) /nas_user 81%(22T) /nas_train 89%(25T).
 下一步:       等S2训练完成(~2027-01-03)后恢复S3分词，从低并发(2w/source)开始，逐步加并发并监控 step time。
 阻塞:         用户令"等S2训练完成后再恢复S3分词"=真外部阻塞，ETA~2027-01-03。无其它阻塞。
 ERROR_COUNT:  0
