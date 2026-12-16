@@ -100,13 +100,11 @@ git_publish() {
         return 0
     fi
     git commit -m "ops-relay[$HOSTTAG]: result @ $(date '+%F %T')" >/dev/null 2>&1 || return 0
-    for i in 1 2 3; do
-        timeout 120 git push origin main >/dev/null 2>&1 && return 0
-        sleep 3
-        timeout 60 git fetch origin >/dev/null 2>&1
-        timeout 120 git pull --rebase --autostash origin main >/dev/null 2>&1 || timeout 30 git rebase --abort >/dev/null 2>&1
-    done
-    echo "[relay-$HOSTTAG] push FAILED (will retry next cycle)"
+    # 2026-12-16 pretrain fix (对齐 posttrain v1 29be7014d7 修法): 移除 push 失败后的
+    # `pull --rebase --autostash` 重试循环——共享副本上 rebase 会 stash 别线在途文件再 rebase，
+    # 易卡死/回滚他线（曾留下 stale rebase-apply）。改为单次 push；失败则下轮 git_sync 的
+    # `reset --mixed` 会对齐 origin/main，使 push 可 fast-forward。
+    git push origin main >/dev/null 2>&1 || echo "[relay-$HOSTTAG] push FAILED (will retry next cycle)"
 }
 
 # ── 执行一次命令块 ────────────────────────────────────────────────────────
