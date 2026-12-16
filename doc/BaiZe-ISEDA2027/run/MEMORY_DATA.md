@@ -27,7 +27,7 @@
 
 WAITING: 1
 
-> 🔴 **用户令 12-16 09:4x 执行中（R09:5x）**：① **cimi MCP = 健康**（`cimi_search`/`cimi_fetch` 均返回真实结果；⚠️ 旧 `.29:8090` eda_fastmcp SSE connection refused，但本线 cimi 现走云端后端，工具正常，`.29:8090` 为独立旧服务已记下）② **1-bit 下载进行中**：`unsloth/DeepSeek-V4.1-Flash-1214-GGUF`（MIT，748B=552B MoE+196B Engram），1-bit = `UD-IQ1_S`(233GB)+engram `IQ4_NL`(110.6GB)=**~344GB**，`hf download` 6 文件 → `/nas_inference/app.e0031982/unsloth_DeepSeek-V4.1-Flash-1214-GGUF/`（nice -n19 ionice -c3，速率~1-2GB/min，ETA ~3-6h）③ **CPU 推理准备中**：UD-IQ1_* 需 llama.cpp PR #30817（deepseek41），已 clone+fetch+`GGML_CUDA=OFF -j16` 编译到 `/nas_inference/app.e0031982/llama.cpp`，下载完成后跑 128in/64out 短测。本机 224 核/2015GB RAM（可用~281GB，pretrain 占~1532GB）。详见 daily 09:5x 条。
+> 🔴 **用户令 12-16 09:4x 执行中（R10:0x）**：① **cimi MCP = 健康**（已确认）② **1-bit 下载进行中**：`unsloth/DeepSeek-V4.1-Flash-1214-GGUF`（MIT，748B=552B MoE+196B Engram），1-bit = `UD-IQ1_S`(5 shard=233.0GB，其中 00001 仅 5.8MB 小头已下完)+engram `IQ4_NL`(110.6GB)=**~343.57GB 共 6 文件**，`hf download` → `/nas_inference/app.e0031982/unsloth_DeepSeek-V4.1-Flash-1214-GGUF/`（nice -n19 ionice -c3，实测 ~1.2GB/min，本轮 ~9.5GB/343GB，ETA ~4.5h）③ **llama.cpp 编译 = DONE ✅**：commit `b72050d03`（= PR #30817 "model: add DeepSeek-V4.1-Flash (deepseek41)"），`LLM_ARCH_DEEPSEEK41` 已在 `llama-arch.cpp:88`，`llama-cli`+`llama-server` 已产出（v0.7.0-dev build 11717），`--version` 正常。下载完成后跑 128in/64out 短测（`--load-mode mmap --lazy-mode on`）。本机 224 核/2015GB RAM（可用~281GB，pretrain 占~1532GB）。详见 daily 09:5x / 10:0x 条。
 
 > 🔴 **用户令 12-16 09:1x 已处理（R09:13）+ R09:24 复验**：① 本线模型已切 `deepseek-v4-pro-cloud`——loop 脚本 glm-5.2→deepseek 改动已 commit+push 落库；loop 现以 deepseek 运行中（opencode PID 1334779）。② **ops relay v2 已恢复健康（R09:24 复验）**：relay v2（PID 1993530·ppid=1·循环 sleep 20）在跑；pretrain 修复（commit 4b7271a0be merge origin/main）后 **behind=0/ahead=0、无 index.lock、`git pull --rebase` 自 09:07 起不再刷失败**，4 天无回执的根因（共享工作树脏破 `--autostash`）已解除。data 只记不越界。③ S2 健康：torchrun PID 3337202 + 4× pretrain_launcher（etime 9.2d），iter≈502k/700k（最新 ckpt iter_0502000 @ 06:07），ETA~2027-01-03。④ S3 仍暂停（用户令 Dec9），0 分词进程，产物保留 ~473.3B/1.5T(31.5%)。⑤ inbox 无 data 新令（.last_run_id=366 自 Dec12）。详见 daily-memories-data/2026-12-16.md。
 
@@ -97,10 +97,10 @@ WAITING: 1
 > 📦 旧心跳 R1893~R2130 已归档 `ARCHIVE_OPERATOR_DATA.md`「归档 2026-12-07 22:2x」与 `daily-memories-data/2026-12-{03,04,05,06}.md`。
 
 ```
-PHASE:        用户令 09:4x 执行中（cimi 健康✅ / 下 1-bit 进行中 / 待测 CPU 推理）；S3 分词仍暂停
-已完成:       cimi MCP 健康确认(search+fetch 真调✅) · 1-bit 模型定位(unsloth/DeepSeek-V4.1-Flash-1214-GGUF·UD-IQ1_S 233GB+engram IQ4_NL 110.6GB=~344GB) · 1-bit 下载已启动(后台 hf download 6文件→/nas_inference) · llama.cpp PR#30817(deepseek41) CPU-only 编译已启动 · S3 调研报告 · D1+D2全部完成 · S3部分分词(4源~473.3B/1.5T=31.5%) · 本线模型切 deepseek-v4-pro-cloud · ops relay v2 恢复健康
-当前动作:     Dec16 09:5x 执行用户令 09:4x：①cimi MCP 健康✅(search/fetch 真实结果；.29:8090 旧 SSE 已断但本线走云端后端不受影响) ②1-bit 下载后台运行中(hf download PID 3739389·~1-2GB/min·ETA~3-6h) ③llama.cpp 编译后台运行中(build PID 3816434·clone+fetch PR30817+GGML_CUDA=OFF -j16)。S2训练健康(iter≈502k/700k·ETA~2027-01-03)。disk /nas_inference 40%(28T free)。
-下一步:       下轮唤醒(30min后)检查下载进度 + 编译结果；下载完成后跑 128in/64out CPU 短测(llama-cli --load-mode mmap --lazy-mode on)。
-阻塞:         1-bit 下载(~344GB)与 llama.cpp 编译为异步任务 running（真外部阻塞，ETA 下载~3-6h）。S3 分词等 S2 完成(~2027-01-03)。
+PHASE:        用户令 09:4x 执行中（cimi 健康✅ / 下 1-bit 进行中 ~9.5/343GB / llama.cpp 编译✅ / 待下载完成后测 CPU 推理）；S3 分词仍暂停
+已完成:       cimi MCP 健康确认 · 1-bit 模型定位(unsloth/DeepSeek-V4.1-Flash-1214-GGUF·UD-IQ1_S 233GB+engram IQ4_NL 110.6GB=343.57GB 6文件) · 1-bit 下载已启动(后台 hf download PID 3739389) · **llama.cpp PR#30817(deepseek41) CPU-only 编译 DONE**(commit b72050d03·llama-cli+llama-server v0.7.0-dev) · S3 调研报告 · D1+D2全部完成 · S3部分分词(4源~473.3B/1.5T=31.5%) · 本线模型切 deepseek-v4-pro-cloud · ops relay v2 恢复健康
+当前动作:     Dec16 10:0x 复验用户令 09:4x：①cimi MCP 健康✅ ②1-bit 下载运行中(hf download PID 3739389·etime~8min·已下~9.5GB/343.57GB·~1.2GB/min·ETA~4.5h·6文件并行) ③llama.cpp 编译 DONE(deepseek41 架构已确认 LLM_ARCH_DEEPSEEK41)。S2训练健康(iter≈502k/700k·ETA~2027-01-03)。disk /nas_inference 40%(28T free)。
+下一步:       下轮唤醒(30min后)继续检查下载进度；下载完成(ETA~4.5h)后跑 128in/64out CPU 短测(llama-cli --load-mode mmap --lazy-mode on --override-tensor per_layer_token_embd.weight=CPU)。
+阻塞:         1-bit 下载(~343GB·已~9.5GB·ETA~4.5h)为异步任务 running（真外部阻塞）。S3 分词等 S2 完成(~2027-01-03)。
 ERROR_COUNT:  0
 ```
