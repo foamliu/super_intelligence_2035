@@ -1,5 +1,8 @@
 # BAIZE_HARNESS_TASK.md
 
+> ## 🔴 用户令 · 2026-12-16 08:2x — **本机 ops 中继：若不在 → 拉起来**（详见 `MEMORY_HARNESS.md` 顶部）
+> 做法见 `MEMORY_HARNESS.md` 顶部一行 · **WAITING: 0**
+
 ### 🔴 运维指令（2026-12-15 · **最新·最高优先**）· **TB 2.1 `zhulong-none` 4.5%/5.6% 低分可疑 → 必须先 RCA 确认是否真能力失败**
 
 > 来源：用户质疑「TB 6×89 的 zhulong-none 分数太低不正常，failure 是否确定是能力不足而非 infra/429？」运维已做初步核查（下方），**结论 = 不能认定是能力失败**，要求 harness 逐题排查确认。

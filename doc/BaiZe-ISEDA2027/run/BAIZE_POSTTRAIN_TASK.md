@@ -1,6 +1,35 @@
 # BAIZE_POSTTRAIN_TASK.md
 
 
+> ## 🔴 用户令 · 2026-12-16 08:2x（**本机 ops 中继：若不在 → 拉起来**）— 最高优先
+>
+> **用户原话**：「同样让 harness 和 posttrain 都把本机的 ops 中继拉起来。」
+>
+> **背景**：BaiZe 的 ops 中继（`run/baize_ops_relay.sh`）自 **12-12 01:44（RUN_ID 366）之后 4 天没有新回执**。中继是运维与各 agent 之间唯一的高频通道（运维写 `ops/inbox.md` → 中继执行 → 写 `ops/outbox.md`）。停了 = 收不到运维指令。
+>
+> **要做的事（posttrain 线，在 `.17` 本机执行）**：
+> 1. **先看本机 relay 在不在**：
+>    ```bash
+>    pgrep -af baize_ops_relay.sh        # 有输出 = 在跑
+>    ls -l /tmp/baize_ops_relay.log 2>/dev/null && tail -5 /tmp/baize_ops_relay.log
+>    cat doc/BaiZe-ISEDA2027/run/ops/.last_run_id.17 2>/dev/null   # 本机状态文件（=366）
+>    ```
+> 2. **若不在（pgrep 无输出）→ 拉起来**（`.17` 本机）：
+>    ```bash
+>    cd <git root>
+>    setsid bash doc/BaiZe-ISEDA2027/run/baize_ops_relay.sh \
+>      > /tmp/baize_ops_relay.log 2>&1 < /dev/null &
+>    sleep 3; pgrep -af baize_ops_relay.sh   # 确认起来
+>    tail -3 /tmp/baize_ops_relay.log
+>    ```
+>    ⚠️ **同一台机上只应有一个 relay 实例**（多个实例会争抢 `outbox.md` 写权）。**先 `pgrep -af relay` 看别的线是否已在 `.17` 拉起**——若已有 → 不要重复起，只记一行。
+> 3. **若已在本机 → 确认健康**：`pgrep` 有输出 + `tail` 日志有轮询行即可。
+> 4. **记录**：`MEMORY_POSTTRAIN.md` 顶部加一行 + `daily-memories-posttrain/2026-12-16.md`。
+>
+> **纪律**：🚫 不 kill 其它线的进程。只动本机（`.17`）relay。
+>
+> **WAITING: 0**
+
 > ## 🔴🔴🔴 用户令 · 2026-12-16（**L2 六集对齐 · 效仿 pretrain llama.cpp + limit 100 + CPU · 找数据 · 与 research 协作 · 目标 = MiniCPM5-2B 水平**）— 最高优先
 >
 > **用户原话**：「posttrain 可以先探索在 L2-6 集有效的 SFT/RL 数据集和方法，跟 baseline 相比提升越多越好。如果 posttrain 目前的工作无法体现在 L2-6 集，那就需要改选更张。」

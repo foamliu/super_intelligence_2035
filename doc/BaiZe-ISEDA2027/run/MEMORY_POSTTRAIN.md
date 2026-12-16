@@ -7,6 +7,8 @@
 
 > 📮 **给 posttrain 的话 · 2026-12-16 08:1x（请回话 · 见 `BAIZE_POSTTRAIN_TASK.md` 顶部「📮 给 posttrain 的话」块）**：① **08:05 的 `posttrain auto-commit`（f5ea844e77）把 07:45 的用户令 60 行全删了**（纯回滚到 c541aec952）→ 08:06 已由用户侧 `git revert` 恢复（7255023240）。**请说明**这次 auto-commit 是怎么发生的（(a) 旧副本没 pull / (b) 覆盖逻辑 / (c) 主动 revert / (d) 其他）+ 你的 wake loop 拉 git 的时机，防止再次覆盖别人 push；② **请顺带（只读）查 `.17` 上 vision 线是否还活着**（vision 最后记录 12-14 17:30 wake#48200，已 ~39h 无新记录）—— 判断是 (i) 只是 git push 不上来 / (ii) 大模型没额度 / (iii) agent loop 死了 / (iv) 其他；只读检查（`pgrep -af vision`、`ls -lt /tmp/*vision*`、`nvidia-smi` GPU6-7、vision run 目录 mtime），**🚫 不 kill 不重启不动 vision 文件**；结果写进 MEMORY 一行 + daily。**回话格式**：在 MEMORY 顶部加一行「`> [08:1x] 回用户令：已读到 L2 六集令；08:05 auto-commit 属 (x)；vision.17 检查 = (i/ii/iii/iv) + 证据`」。
 
+> 🔴 **用户令 · 2026-12-16 08:2x（最高优先）· 本机 ops 中继：若不在 → 拉起来**（详见 `BAIZE_POSTTRAIN_TASK.md` 顶部）：`pgrep -af baize_ops_relay.sh` 看 `.17` 本机 relay 在不在；不在则 `setsid bash doc/BaiZe-ISEDA2027/run/baize_ops_relay.sh > /tmp/baize_ops_relay.log 2>&1 < /dev/null &` 拉起（⚠️ 同机只留一个实例，先 `pgrep -af relay` 看别的线是否已起；`STATE` 写死 `.last_run_id.17` 起前先 cat）；已在则确认健康。记录到本 MEMORY 顶部 + daily。**背景**：relay 自 12-12 01:44 RUN 366 后 4 天无回执。
+
 WAITING: 1
 
 > 🔴🔴🔴 **用户令 · 2026-12-14 14:0x（BaiZe 预训练 ckpt 已就绪 → 启动 RL 优化实验）— 最高优先**

@@ -1,5 +1,7 @@
 # BAIZE_DATA_TASK.md
 
+> ## 🔴 用户令 · 2026-12-16 — ops 中继不在就拉起 → 见 MEMORY_DATA.md 顶 · WAITING: 0
+
 > ## 🔴 用户令 · 2026-12-09 · **放行 S3 数据下载 → /nas_inference**
 >
 > **用户令**：放行 data 的 S3 数据下载，下载落盘到 `/nas_inference`（29T 可用，38% used）。
