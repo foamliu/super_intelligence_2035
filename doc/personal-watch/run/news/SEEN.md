@@ -5302,3 +5302,15 @@
 | 2026-12-16 | 英伟达股价 49 个交易日自历史高位腰斩，市值蒸发 2.9 万亿美元 | IT之家 `1/042/615` | news（第 471 轮 · §5 · 正文全文已读） | https://www.ithome.com/1/042/615.htm |
 | 2026-12-16 | 百度文心智能体平台宣布 12 月 31 日停运，插件、工作流等将无法使用 | IT之家 `1/042/616` | news（第 471 轮 · §5 · 正文全文已读） | https://www.ithome.com/1/042/616.htm |
 | 2026-12-16 | 4.3 万个！Anthropic 内部 AI 智能体数量达员工数 8 倍 | IT之家 `1/042/572` | news（第 471 轮 · §6 · 正文全文已读 · 与 R470 `555` 同一 12-15 报告后续） | https://www.ithome.com/1/042/572.htm |
+| 2026-12-16 | OpenAI 最强 AI 模型再秀惊人能力，GPT-6.3 Astra 实测 20 分钟还原碎纸文件 | IT之家 | news | https://www.ithome.com/1/042/665.htm |
+| 2026-12-16 | 字节跳动发布豆包世界模型 Seed-World 1.0 Preview，支持单图构建可交互场景 | IT之家 | news | https://www.ithome.com/1/042/670.htm |
+| 2026-12-16 | 字节跳动发布 Seedance 2.6 视频生成模型，号称能力覆盖最全面、表现最均衡新一代 SOTA | IT之家 | news | https://www.ithome.com/1/042/676.htm |
+| 2026-12-16 | 华为鸿蒙 HarmonyOS 7.0.0.130 推送：AI 快捷栏上线、2D 壁纸转 3D | IT之家 | news | https://www.ithome.com/1/042/673.htm |
+| 2026-12-16 | 英国首相伯纳姆警告：AI 网络攻击恐将导致银行瘫痪 | IT之家 | news | https://www.ithome.com/1/042/766.htm |
+| 2026-12-16 | 微信上线"声音清晰度增强"功能，听障人群迎来"掌上助听器" | IT之家 | news | https://www.ithome.com/1/042/660.htm |
+| 2026-12-16 | 曝劲牌公司拟用 AI 降低员工工作时长：不降薪不减员，鼓励大家少工作多旅游 | IT之家 | news | https://www.ithome.com/1/042/683.htm |
+| 2026-12-16 | 米哈游联创蔡浩宇主导 AI 游戏《星之低语》官宣 12 月 24 日停服，上线约 16 个月 | IT之家 | news | https://www.ithome.com/1/042/749.htm |
+| 2026-12-16 | 字节：大模型业务 ARR 突破 500 亿元，豆包大模型日均 Token 调用量超 400 万亿同比增长 6 倍 | IT之家 | news | https://www.ithome.com/1/042/722.htm |
+| 2026-12-16 | 交出亮眼财报后，甲骨文股价大涨近 10% | IT之家 | news | https://www.ithome.com/1/042/679.htm |
+| 2026-12-16 | 国产 GPU 训练性能逼近国际主流：天数智芯完成具身智能模型 2 万步零中断训练 | IT之家 | news | https://www.ithome.com/1/042/751.htm |
+| 2026-12-16 | 首款"纯血豆包汽车"：赛豆 AIVA ME7 内饰公布，首发豆包座舱助手双擎版 | IT之家 | news | https://www.ithome.com/1/042/703.htm |
