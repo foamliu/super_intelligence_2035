@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-16 15:0x · r436 · 15:00 时窗）**：作者 **1106** 人（编号最大 **1106**，本轮 **+6**：#906 Adaptive Mixtures of Local Experts → Robert A. Jacobs（University of Rochester 现 / MIT 论文时〔OpenAlex〕；官方院系页 `https://www.sas.rochester.edu/bcs/people/faculty/jacobs_robert/index.html` `200` / 50,001 B 页内明文 `Rjacobs@ur.rochester.edu` + `mailto:` ⇒ A 级，**已发信 #360**）· Steven J. Nowlan（论文时 University of Toronto〔OpenAlex〕；未核到 A 级明文现行个人页 ⇒ 只建档）/ #907 Abstract Interpretation → Patrick Cousot（NYU Courant Silver Professor / 论文时 Laboratoire d'Informatique de Grenoble〔OpenAlex〕；NYU Contact 页 `https://cs.nyu.edu/~pcousot/contact.html` `200` / 6,882 B despam spans 还原 `pcousot@cs.nyu.edu` ⇒ A 级，**已发信 #361**；主页外链 `@AbsInterpret` 已核但为领域账号、bio 非个人自述 ⇒ 记链接不计个人 X）· Radhia Cousot（论文时 Laboratoire d'Informatique de Grenoble；据 Wikipedia 1947–2014、2014-05-01 逝世 ⇒ 只留史）/ #908 Z3 → Leonardo de Moura（现 AWS Distinguished Scientist / Lean FRO 首席架构师兼联合创始人〔本人主页〕；论文时 Microsoft Research〔OpenAlex〕；本人主页 `https://leodemoura.github.io/` `200` / 35,854 B 明文 `leodemoura0@gmail.com` ⇒ A 级，**已发信 #362**；X `@Leonard41111588` 已核 `x.com/Leonard41111588` `200` / 167,727 B，title=`Leonardo de Moura (@Leonard41111588) / X`，bio=`Distinguished Scientist at AWS, and Chief Architect and co-founder of the Lean FRO`）· Nikolaj Bjørner（Microsoft Research〔OpenAlex〕；MSR 人物页 `200` / 227,006 B HTML 实体编码 `mailto:` 解码 `nbjorner@microsoft.com` ⇒ A 级，同论文已发 de Moura ⇒ 只建档）；Michael I. Jordan #966 增补 #906 并补记 `jordan@cs.berkeley.edu` A 级；Geoffrey E. Hinton #859 增补 #906；X 已核验 **248 → 249**（+1：`@Leonard41111588`；Cousot 主页外链 `@AbsInterpret` 为领域账号、bio 非个人自述，记录但不计））· 已发信 **360**（本轮 **+3**：**#360 Robert A. Jacobs**〔#906 Adaptive Mixtures，英文 179 词，`Rjacobs@ur.rochester.edu` A 级，`SENT OK 15:07:13`〕/ **#361 Patrick Cousot**〔#907 Abstract Interpretation，法文称谓+英文 173 词，`pcousot@cs.nyu.edu` A 级，`SENT OK 15:07:14`〕/ **#362 Leonardo de Moura**〔#908 Z3，葡语称谓+英文 177 词，`leodemoura0@gmail.com` A 级，`SENT OK 15:07:15`〕；今日 **10/12**）· 实质回信 **19 封 / 18 位作者**（发出口径 19/360 ≈**5.28%**；IMAP 只读 INBOX **114**〔较 r435 的 112 +2：msg113 Xinhua Xiao 实质回信 #354（`2612.22175`，中文，≈12.8h）· msg114 Medium 营销；msg109–112 已知营销/OAuth〕，`SINCE 16-Dec-2026` = **6** ⇒ **1 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **26** · 无应答(>14d) 32 · 未到期 **280**（#354 −1；#360–#362 +3）⇒ 19+2+1+26+32+280=**360** ✔；回复合计（实质+婉拒）**21 封 / 19 人 ≈5.83%**（21/360）
 > **当前计数（2026-12-16 12:0x · r435 · 12:00 时窗）**：作者 **1100** 人（编号最大 **1100**，本轮 **+6**：#903 Fibonacci heaps → Michael L. Fredman（Rutgers, The State University of New Jersey〔OpenAlex〕；官方个人页 `https://www.cs.rutgers.edu/~fredman/` `200` / 49 B 页内明文 `my email address: fredman@cs.rutgers.edu` ⇒ A 级，**已发信 #358**）/ #904 Arithmetic Coding → Ian H. Witten（University of Waikato〔OpenAlex〕；staff profile `https://www.waikato.ac.nz/staff-profiles/people/ihw` `200` / 4,238 B 无个人明文邮箱、旧主页 `410` ⇒ 只建档）· Radford M. Neal（University of Toronto〔OpenAlex〕；本人主页 `https://www.cs.utoronto.ca/~radford/` `200` / 2,191 B → Contact 页 `200` / 458 B 明文 `radford@utstat.utoronto.ca` + `radfordneal@gmail.com` ⇒ A 级，**已发信 #359**）· John G. Cleary（University of Waikato〔OpenAlex〕；无 A 级明文现行页 ⇒ 只建档）/ #905 Dichromatic Framework → Leo J. Guibas（现 Stanford / 论文时 Xerox PARC〔OpenAlex〕；个人页 `200` / 404 B 重定向页、无明文邮箱 ⇒ 只建档）· Robert Sedgewick（Princeton Emeritus / 论文时 Brown〔OpenAlex〕；个人页 `200` / 200,585 B 无明文邮箱、且 Princeton 今日已 2 封 ⇒ 只建档）；Robert Endre Tarjan #1083 增补 #903；X 已核验 **248**（+0））· 已发信 **357**（本轮 **+2**：**#358 Michael L. Fredman**〔#903 Fibonacci heaps，英文 185 词，`fredman@cs.rutgers.edu` A 级，`SENT OK 12:03:09`〕/ **#359 Radford M. Neal**〔#904 Arithmetic Coding，英文 186 词，`radford@utstat.utoronto.ca` A 级，`SENT OK 12:03:09`〕；今日 **7/12**）· 实质回信 **18 封 / 17 位作者**（发出口径 18/357 ≈**5.04%**；IMAP 只读 INBOX **112**〔较 r434 的 110 +2：msg111 Ollama 营销、msg112 GitHub OAuth 通知，均非回信/非退信〕，`SINCE 16-Dec-2026` = **4**（msg109 Lambda 营销、msg110 Facebook 营销、msg111 Ollama 营销、msg112 GitHub OAuth）⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **26** · 无应答(>14d) 32 · 未到期 **278**（#358–#359 +2）⇒ 18+2+1+26+32+278=**357** ✔；回复合计（实质+婉拒）**20 封 / 18 人 ≈5.60%**（20/357）
 > **当前计数（2026-12-16 09:0x · r434 · 09:00 时窗）**：作者 **1094** 人（编号最大 **1094**，本轮 **+9**：#900 Notions of Consistency → Kapali P. Eswaran（论文时 IBM Research〔OpenAlex〕；据 Wikipedia CEO of Integrated Informatics；无 A 级明文现行邮箱 ⇒ 只建档）· Jim Gray（论文时 IBM Research；据 Wikipedia 1944–2007 失踪、2012 宣告死亡 ⇒ 只留史）· Irving L. Traiger（论文时 IBM Research；无 A 级明文现行页 ⇒ 只建档）/ #901 Unified Approach → Gary A. Kildall（论文时 Naval Postgraduate School〔OpenAlex〕；据 Wikipedia 1942–1994 已故 ⇒ 只留史）/ #902 SSA Form → Ron K. Cytron（Washington University in St. Louis CSE Professor；主页 `https://www.cse.wustl.edu/~cytron/` `200` / 8,677 B 明文 `cytron@wustl.edu` + `mailto:` ⇒ A 级，**已发信 #356**）· Jeanne Ferrante（UC San Diego CSE Professor Emerita；主页 `https://cseweb.ucsd.edu/~ferrante/` `200` / 2,825 B 明文 `jferrante@ucsd.edu` ⇒ A 级，同论文已发 Cytron ⇒ 只建档未发）· Barry K. Rosen（论文时 IBM Research；无 A 级明文现行邮箱 ⇒ 只建档）· Mark N. Wegman（IBM Fellow/Chief Scientist Software Technology, IBM Research Yorktown Heights；IBM Research 人物页 `https://researcher.watson.ibm.com/researcher/view.php?person=us-wegman` `200` / 83,934 B，`encodedIbmEmail=null`、`twitter=null` ⇒ 无 A 级明文 ⇒ 只建档）· F. Kenneth Zadeck（论文时 Brown University〔OpenAlex〕；现况/无 A 级明文现行邮箱 ⇒ 只建档）；Raymond A. Lorie #1049 已存（增补 #900）；X 已核验 **248**（+0））· 已发信 **355**（本轮 **+2**：**#356 Ron K. Cytron**〔#902 SSA，英文 182 词，`cytron@wustl.edu` A 级，`SENT OK 09:03:28`〕/ **#357 Robert E. Schapire**〔#897 AdaBoost，英文 170 词，`schapire@princeton.edu` A 级，`SENT OK 09:03:31`〕；今日 **5/12**）· 实质回信 **18 封 / 17 位作者**（发出口径 18/355 ≈**5.07%**；IMAP 只读 INBOX **110**〔与 r433 一致、无增〕，`SINCE 13-Dec-2026` = **12**、`SINCE 14-Dec-2026` = **10**、`SINCE 15-Dec-2026` = **5**、`SINCE 16-Dec-2026` = **2**（msg109 Lambda 营销、msg110 Facebook 营销）⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **26** · 无应答(>14d) 32 · 未到期 **276** ⇒ 18+2+1+26+32+276=**355** ✔；回复合计（实质+婉拒）**20 封 / 18 人 ≈5.63%**（20/355）
 > **当前计数（2026-12-16 06:0x · r433 · 06:00 时窗）**：作者 **1085** 人（编号最大 **1085**，本轮 **+5**：#897 AdaBoost → Yoav Freund（UC San Diego CSE，主页 `https://cseweb.ucsd.edu/~yfreund/` `200` / 7,815 B，无 A 级明文邮箱 ⇒ 只建档）· Robert E. Schapire（Princeton CS 官方人物页 `https://www.cs.princeton.edu/people/profile/schapire` `200` / 122,268 B 页内 `mailto:schapire@princeton.edu` ⇒ A 级；本轮只建档未发信）/ #898 DFS → Robert Endre Tarjan（Princeton CS；个人页 `https://www.cs.princeton.edu/~ret/` `200` / 1,269 B 明文 `ret@cs.princeton.edu` + 官方人物页 `200` / 134,318 B `mailto:` 双源 ⇒ A 级，**已发信 #355**）/ #899 Suffix Arrays → Udi Manber（论文时 University of Arizona〔OpenAlex 署名〕；无 A 级明文现行邮箱 ⇒ 只建档）· Eugene W. Myers（论文时 University of Arizona〔OpenAlex 署名〕；无 A 级明文现行邮箱 ⇒ 只建档）；X 已核验 **248**（+0））· 已发信 **353**（本轮 **+1**：**#355 Robert Endre Tarjan**〔DFS #898，英文 172 词，`ret@cs.princeton.edu` A 级，`SENT OK 06:11:49`〕；今日 **3/12**）· 实质回信 **18 封 / 17 位作者**（发出口径 18/353 ≈**5.10%**；IMAP 只读 INBOX **110**〔较 r432 的 109 +1：msg110 = Facebook 营销〕，`SINCE 13-Dec-2026` = **12**、`SINCE 14-Dec-2026` = **10**、`SINCE 15-Dec-2026` = **5**、`SINCE 16-Dec-2026` = **2**（msg109 Lambda 营销、msg110 Facebook 营销）⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **26** · 无应答(>14d) 32 · 未到期 **274** ⇒ 18+2+1+26+32+274=**353** ✔；回复合计（实质+婉拒）**20 封 / 18 人 ≈5.67%**（20/353）
@@ -11757,12 +11758,12 @@
 |:--|:--|
 | 姓名 | Geoffrey E. Hinton（`语言=英文(判据=英美姓名族属 + Toronto)`） |
 | 机构 | Carnegie Mellon University（论文时）→ University of Toronto（现） |
-| 代表论文 | Learning Representations by Back-Propagating Errors（Nature 1986，**#803**，二作）；(2018) Turing Award / (2024) Nobel Physics |
-| 邮箱 | 未逐字核（不猜；官方页本轮未取） |
-| 主页 | 未找到（不猜） |
-| X 账号 | 未逐字核（不猜） |
-| 状态 | 待跟踪（只建档） |
-| 备注 | 价值点：**反向传播 / 深度学习** → serves **pretrain / posttrain / vision**。 |
+| 代表论文 | Learning Representations by Back-Propagating Errors（Nature 1986，**#803**，二作）；Adaptive Mixtures of Local Experts（**#906**，Neural Computation 1991，四作）；(2018) Turing Award / (2024) Nobel Physics |
+| 邮箱 | 见 #91 旧档（`geoffrey.hinton@gmail.com`，主页规则还原）；本轮同论文 #906 已发一作 Jacobs ⇒ 不重复发 |
+| 主页 | 见 #91（<https://www.cs.toronto.edu/~hinton/>） |
+| X 账号 | 见 #91（`@geoffreyhinton`，已核） |
+| 状态 | 待跟踪（只建档；同论文 #906 已发一作 Jacobs ⇒ 不重复发） |
+| 备注 | 价值点：**反向传播 / 深度学习 / 混合专家** → serves **pretrain / posttrain / vision**。 |
 
 ### 860. Ronald J. Williams（待跟踪（只建档））
 
@@ -13148,12 +13149,12 @@
 |:--|:--|
 | 姓名 | Michael I. Jordan（姓名族属属英文 ⇒ 英文） |
 | 机构 | **UC Berkeley**（EECS / Statistics；据 OpenAlex #850 三作） |
-| 代表论文 | Latent Dirichlet Allocation（**#850**，三作）；variational methods 等 |
-| 邮箱 | 主页 `people.eecs.berkeley.edu/~jordan/` 本轮 `200`，未检到 A 级明文邮箱 ⇒ 不猜、暂不发信 |
-| 主页 | <https://people.eecs.berkeley.edu/~jordan/>（`200`） |
-| X 账号 | 未找到 X（不猜） |
-| 状态 | **待跟踪（只建档；无 A 级明文现行邮箱 ⇒ 暂不发信）** |
-| 备注 | 价值点：**统计机器学习 / 变分推断 / 优化** → serves **posttrain / data**。 |
+| 代表论文 | Latent Dirichlet Allocation（**#850**，三作）；Adaptive Mixtures of Local Experts（**#906**，Neural Computation 1991，二作）；variational methods 等 |
+| 邮箱 | **`jordan@cs.berkeley.edu`** / **A 级**（本人主页 `https://people.eecs.berkeley.edu/~jordan/` `HTTP 200` / 26,922 B，页内明文 `Email : jordan@cs.berkeley.edu`，2026-12-16 复核；同论文 #906 已发一作 Jacobs ⇒ 本轮只更新档案、不重复发） |
+| 主页 | <https://people.eecs.berkeley.edu/~jordan/>（`200` / 26,922 B，2026-12-16） |
+| X 账号 | 未找到 X（页面无本人 X 外链 ⇒ 不猜） |
+| 状态 | **待跟踪（已建档；同论文 #906 已发一作 Jacobs ⇒ 不重复发）** |
+| 备注 | 价值点：**统计机器学习 / 变分推断 / 优化 / 混合专家门控** → serves **posttrain / data / pretrain**。 |
 
 ### 967. Fay Chang（待跟踪 · 只建档 · Bigtable）
 
@@ -14895,3 +14896,81 @@
 | X 账号 | 未找到 X（页面仅 twitter:card meta，无个人 handle ⇒ 不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**平衡树 / 算法 / 红黑树 / 教材** → serves **data / designflow / harness / zhulong**。 |
+
+### 1101. Robert A. Jacobs（已发信 #360 · Adaptive Mixtures 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Robert A. Jacobs（`语言=英文(判据=英语姓名族属 + 美国机构 University of Rochester；已发信 #360)`） |
+| 机构 | **University of Rochester**（Brain and Cognitive Sciences；官方院系页 `https://www.sas.rochester.edu/bcs/people/faculty/jacobs_robert/index.html` `HTTP 200` / 50,001 B，title=`Robert A. Jacobs : Primary Faculty : Brain and Cognitive Sciences : University of Rochester`, 2026-12-16 核验）；论文时 **MIT**（OpenAlex 署名） |
+| 代表论文 | Adaptive Mixtures of Local Experts（**#906**，Neural Computation 3(1):79–87，1991，一作） |
+| 邮箱 | **`Rjacobs@ur.rochester.edu`** / **A 级**（官方院系页页内明文 `Rjacobs@ur.rochester.edu` + `mailto:Rjacobs@ur.rochester.edu`，`200` / 50,001 B，2026-12-16 核验；已发信 #360，`SENT OK 15:07:13`） |
+| 主页 | <https://www.sas.rochester.edu/bcs/people/faculty/jacobs_robert/index.html>（`200` / 50,001 B，2026-12-16） |
+| X 账号 | 未找到 X（页面无本人 X 外链 ⇒ 不猜） |
+| 状态 | **已发信**（#360，2026-12-16 15:07:13；待回信，未到期） |
+| 备注 | 价值点：**混合专家 / 门控路由 / 误差加权责任 / 竞争学习** → serves **pretrain / posttrain / harness / data / zhulong**。 |
+
+### 1102. Steven J. Nowlan（待跟踪 · 只建档 · Adaptive Mixtures 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Steven J. Nowlan（`语言=英文(判据=英语姓名族属；未发信)`） |
+| 机构 | 论文时 **University of Toronto**（OpenAlex 署名）；未核到 A 级明文现行个人页 |
+| 代表论文 | Adaptive Mixtures of Local Experts（**#906**，Neural Computation 3(1):79–87，1991，三作） |
+| 邮箱 | 未核到 A 级明文现行邮箱（不猜） |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**混合专家 / 模块化监督学习** → serves **pretrain / posttrain / data**。 |
+
+### 1103. Patrick Cousot（已发信 #361 · Abstract Interpretation 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Patrick Cousot（`语言=法文称谓问候+英文正文(判据=法语姓名族属 + 法国学者 Patrick Cousot〔Wikipedia: French computer scientist〕；现 NYU、曾任 ENS/CNRS/Grenoble；已发信 #361)`） |
+| 机构 | **New York University**（Courant Institute of Mathematical Sciences；Silver Professor of Computer Science〔Wikipedia/NYU 主页〕，主页 `https://cs.nyu.edu/~pcousot/` `HTTP 200` / 54,198 B，2026-12-16 核验）；论文时 **Laboratoire d'Informatique de Grenoble**（OpenAlex 署名） |
+| 代表论文 | Abstract interpretation: a unified lattice model for static analysis of programs by construction or approximation of fixpoints（**#907**，POPL '77 pp.238–252，1977，一作） |
+| 邮箱 | **`pcousot@cs.nyu.edu`** / **A 级（JS 反爬还原）**：NYU 官方 Contact 页 `https://cs.nyu.edu/~pcousot/contact.html` `HTTP 200` / 6,882 B，despam spans 还原 `p c o u s o t` + `[commercial-at]` + `cs` + `[full-stop]` + `nyu` + `[full-stop]` + `edu`（2026-12-16 核验；已发信 #361，`SENT OK 15:07:14`） |
+| 主页 | <https://cs.nyu.edu/~pcousot/>（`200` / 54,198 B，2026-12-16） |
+| X 账号 | 主页外链 **@AbsInterpret**：`twitter.com/@AbsInterpret`；`x.com/AbsInterpret` `200` / 144,139 B，title=`AbsInterpretation (@AbsInterpret) / X`，bio=`News from the amazing abstract interpretation field!`（2026-12-16；⚠️ 领域账号、bio 非个人自述 ⇒ 仅登记链接，不计个人 X 核验） |
+| 状态 | **已发信**（#361，2026-12-16 15:07:14；待回信，未到期） |
+| 备注 | 价值点：**抽象解释 / 格与不动点 / 程序静态分析与 soundness** → serves **designflow / harness / data / pretrain / posttrain / zhulong**。 |
+
+### 1104. Radhia Cousot（只留史 · Abstract Interpretation 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Radhia Cousot（`语言=法文姓名族属；未发信`） |
+| 机构 | 论文时 **Laboratoire d'Informatique de Grenoble**（OpenAlex 署名）；据 Wikipedia **1947–2014，2014-05-01 逝世** ⇒ 只留史 |
+| 代表论文 | Abstract interpretation: a unified lattice model for static analysis of programs by construction or approximation of fixpoints（**#907**，POPL '77 pp.238–252，1977，二作） |
+| 邮箱 | —（已故，不发信） |
+| 主页 | — |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **只留史**（不可互动） |
+| 备注 | 价值点：**抽象解释 / 并发程序语义与静态分析奠基** → serves **designflow / harness / data**。 |
+
+### 1105. Leonardo de Moura（已发信 #362 · Z3 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Leonardo de Moura（`语言=葡语称谓问候+英文正文(判据=葡萄牙语姓名族属、巴西裔〔Wikipedia: Brazilian computer scientist〕+ 现 AWS/Lean FRO 在美；已发信 #362)`） |
+| 机构 | **AWS / Lean FRO**（本人主页自述 `Distinguished Scientist at AWS`, `Chief Architect and co-founder of the Lean FRO`；主页 `https://leodemoura.github.io/` `HTTP 200` / 35,854 B，2026-12-16 核验）；论文时 **Microsoft Research**（OpenAlex 署名） |
+| 代表论文 | Z3: An Efficient SMT Solver（**#908**，TACAS 2008 LNCS 4963:337–340，2008，一作） |
+| 邮箱 | **`leodemoura0@gmail.com`** / **A 级**（本人主页页内明文 `leodemoura0@gmail.com`，`200` / 35,854 B，2026-12-16 核验；已发信 #362，`SENT OK 15:07:15`） |
+| 主页 | <https://leodemoura.github.io/>（`200` / 35,854 B，2026-12-16） |
+| X 账号 | **@Leonard41111588**（核验：本人主页链接 + `x.com/Leonard41111588` `200` / 167,727 B，title=`Leonardo de Moura (@Leonard41111588) / X`，bio=`Distinguished Scientist at AWS, and Chief Architect and co-founder of the Lean FRO`，2026-12-16） |
+| 状态 | **已发信**（#362，2026-12-16 15:07:15；待回信，未到期） |
+| 备注 | 价值点：**SMT 求解器 / 定理证明 / Lean / 程序验证工具链** → serves **harness / designflow / data / zhulong / posttrain / pretrain**。 |
+
+### 1106. Nikolaj Bjørner（待跟踪 · 只建档 · Z3 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Nikolaj Bjørner（`语言=英文(判据=丹麦语姓名族属 + 美国机构 Microsoft Research；冲突按英文兜底；未发信)`） |
+| 机构 | **Microsoft Research**（OpenAlex 作者机构；MSR 人物页 `https://www.microsoft.com/en-us/research/people/nbjorner/` 本轮 `200` / 227,006 B（另一次重试 `403`，记为瞬时）；2026-12-16） |
+| 代表论文 | Z3: An Efficient SMT Solver（**#908**，TACAS 2008 LNCS 4963:337–340，2008，二作） |
+| 邮箱 | `nbjorner@microsoft.com` / **A 级**（MSR 人物页 HTML 实体编码 `mailto:` 解码，`200` / 227,006 B；同论文 #908 已发一作 de Moura ⇒ 本轮只建档、不重复发） |
+| 主页 | <https://www.microsoft.com/en-us/research/people/nbjorner/>（`200` / 227,006 B，2026-12-16） |
+| X 账号 | 未找到 X（页面无本人 handle ⇒ 不猜） |
+| 状态 | **待跟踪（只建档；同论文已发 de Moura）** |
+| 备注 | 价值点：**SMT / 程序验证 / 理论求解器** → serves **harness / designflow / posttrain / zhulong**。 |

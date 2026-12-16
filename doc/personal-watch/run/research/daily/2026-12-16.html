@@ -45,11 +45,11 @@
 <div class="wrap">
 <header class="hero">
   <h1>论文观察日报 · 2026-12-16</h1>
-  <div class="sub">research 线 · 双轨（A 最新论文 50% / B 经典论文 50%）· <b>r431（00:00 时窗）→ r432（03:00 时窗）→ r433（06:00 时窗）→ r434（09:00 时窗）→ r435（12:00 时窗）</b> · A 轨新日一次收满 5/5，B 轨累计补 15 篇（r431 +3、r432 +3、r433 +3、r434 +3、r435 +3）</div>
-  <div class="meta">今日进度：A 轨 <b>5 / 5</b> ｜ B 轨 <b>+15 → 905</b>（r431 #891–893 · r432 #894–896 · r433 #897–899 · r434 #900–902 · r435 #903–905）｜ 发信 <b>357</b>（r435 +2；今日 7/12）｜ 回信 0 新（IMAP INBOX 112）｜ 作者网 <b>1100</b>（X 248）</div>
-  <div class="meta">数据源：arXiv API（<code>export.arxiv.org</code>）+ OpenAlex / Crossref / Semantic Scholar（r435 三篇三源均 `200`；r434 三篇三源均 `200`；r433 AdaBoost 的 S2 未取得，已标）· 生成时间：2026-12-16 12:0x CST ｜ 共 5 篇 A 轨推荐 + 15 篇 B 轨经典</div>
+  <div class="sub">research 线 · 双轨（A 最新论文 50% / B 经典论文 50%）· <b>r431（00:00 时窗）→ r432（03:00 时窗）→ r433（06:00 时窗）→ r434（09:00 时窗）→ r435（12:00 时窗）→ r436（15:00 时窗）</b> · A 轨新日一次收满 5/5，B 轨累计补 18 篇（r431 +3、r432 +3、r433 +3、r434 +3、r435 +3、r436 +3）</div>
+  <div class="meta">今日进度：A 轨 <b>5 / 5</b> ｜ B 轨 <b>+18 → 908</b>（r431 #891–893 · r432 #894–896 · r433 #897–899 · r434 #900–902 · r435 #903–905 · r436 #906–908）｜ 发信 <b>360</b>（r436 +3；今日 10/12）｜ 回信 +1 新（IMAP INBOX 114；#354 肖新华）｜ 作者网 <b>1106</b>（X 249）</div>
+  <div class="meta">数据源：arXiv API（<code>export.arxiv.org</code>）+ OpenAlex / Crossref / Semantic Scholar（r436 三篇三源均 `200`；r435 三篇三源均 `200`；r434 三篇三源均 `200`；r433 AdaBoost 的 S2 未取得，已标）· 生成时间：2026-12-16 15:0x CST ｜ 共 5 篇 A 轨推荐 + 18 篇 B 轨经典</div>
 </header>
-<div class="note">⚠️ <b>推荐 = 待读线索，非结论</b>。所有论文数字均为<b>作者自报</b>，本线<b>未复现</b>；A 轨每条 abs 均实测 <code>HTTP 200</code> + 真实 <code>published</code>（铁律「200 ≠ 有料」）；PDF 仅给链接、未逐篇落盘。B 轨被引数 OpenAlex / Crossref / Semantic Scholar 多源（r435 三篇三源均 `200`；AdaBoost 的 S2 未取得，已标），查询日 2026-12-16，禁跨源比较。</div>
+<div class="note">⚠️ <b>推荐 = 待读线索，非结论</b>。所有论文数字均为<b>作者自报</b>，本线<b>未复现</b>；A 轨每条 abs 均实测 <code>HTTP 200</code> + 真实 <code>published</code>（铁律「200 ≠ 有料」）；PDF 仅给链接、未逐篇落盘。B 轨被引数 OpenAlex / Crossref / Semantic Scholar 多源（r436 三篇三源均 `200`；r435 三篇三源均 `200`；AdaBoost 的 S2 未取得，已标），查询日 2026-12-16，禁跨源比较。</div>
 
 <h3 class="sec">A 轨 · 今日推荐（5 / 5）</h3>
 
@@ -395,15 +395,79 @@
 </table>
 </div>
 
+
+<h3 class="sec">B 轨 · 经典论文（r436 +3 → 908）</h3>
+
+<div class="card">
+  <h2><span class="tag b">B</span> 906. Adaptive Mixtures of Local Experts（Jacobs, Jordan, Nowlan &amp; Hinton · 混合专家 / 门控与误差加权责任）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>给系统由<b>多个独立网络</b>组成的监督学习提出新过程：每个网络学训练集的一个子集；既可看作<b>多层监督网络的模块化版本</b>，也可看作<b>竞争学习的关联版本</b>，在元音辨别任务上把任务分解为多个可由简单 expert 解决的子任务（据 OpenAlex 摘要原文；PDF 未逐字核）。</td></tr>
+    <tr><th>作者/机构</th><td>Robert A. Jacobs · Michael I. Jordan · Steven J. Nowlan · Geoffrey E. Hinton（论文时 MIT / University of Toronto；Jacobs 现 University of Rochester）</td></tr>
+    <tr><th>年份 / 出处</th><td><b>1991</b> · Neural Computation 3(1):79–87（Feb 1991）｜ DOI <a href="https://doi.org/10.1162/neco.1991.3.1.79">10.1162/neco.1991.3.1.79</a></td></tr>
+    <tr><th>被引数</th><td>OpenAlex <b>8206</b> / Crossref <b>4501</b> / Semantic Scholar <b>7717</b>（查询日 2026-12-16）— ≥500（禁跨源比较）</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>pretrain（主 · MoE / 稀疏专家路由与门控起源；expert specialization、router collapse、soft responsibility vs hard top-k/load balance 的历史依据）/ posttrain（主 · 任务/领域专家化与 adapter 分工判断）/ harness（次 · gate entropy / expert assignment overlap 等诊断指标与对照基线）/ data（次 · 异构任务子集划分与 expert 数据分配）/ zhulong（次 · 专家化评测轴与成本口径）</b>：MoE/专家化实验先报 gating 设计（单/多 gate、soft vs hard top-k）与负载均衡开关；用 gate entropy、per-expert assignment overlap、held-out gain 三件诊断判断是否真专门化；异构负载先跑单 dense 对照。</td></tr>
+    <tr><th>核验状态</th><td>OpenAlex <b>200</b>（8,206；Neural Computation 3(1):79–87；1991；4 作者；摘要已核）+ Crossref <b>200</b>（4,501；1991-02）+ Semantic Scholar <b>200</b>（7,717）+ DOI；无 arXiv；<b>PDF 未取</b>（MIT Press 付费墙）；条目级查重 0。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2><span class="tag b">B</span> 907. Abstract interpretation: a unified lattice model for static analysis of programs by construction or approximation of fixpoints（Cousot &amp; Cousot · 抽象解释 / 格与不动点静态分析）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>提出<b>抽象解释</b>的统一格模型：程序在抽象宇宙中的指称/抽象执行给出实际计算的信息；用<b>构造或逼近不动点</b>在格上做静态分析——摘要用 <code>-1515 * 17</code> 在符号格 <code>{+, -, ±}</code> 上的 rule of signs 说明抽象执行如何证明结果为负（据 OpenAlex 摘要原文；PDF 未逐字核）。</td></tr>
+    <tr><th>作者/机构</th><td>Patrick Cousot · Radhia Cousot（论文时 Laboratoire d'Informatique de Grenoble；Patrick 现 NYU Courant Silver Professor；Radhia 1947–2014）</td></tr>
+    <tr><th>年份 / 出处</th><td><b>1977</b> · POPL '77 pp. 238–252（1977）｜ DOI <a href="https://doi.org/10.1145/512950.512973">10.1145/512950.512973</a></td></tr>
+    <tr><th>被引数</th><td>OpenAlex <b>7934</b> / Crossref <b>4145</b> / Semantic Scholar <b>6920</b>（查询日 2026-12-16）— ≥500（禁跨源比较；OpenAlex <code>type=conference-abstract</code> 如实记）</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>designflow（主 · 形式验证/静态检查类 EDA 题的语义与 soundness 口径）/ harness（主 · agent guard/代码静态检查器、三值判定与「宁报未决不误报通过」）/ pretrain（次 · 训练/评测代码的静态不变式检查）/ posttrain（次 · 可验证奖励与 verifier 设计）/ data（次 · 生成代码/语料的结构检查）/ zhulong（次 · 静态检查基线与口径）</b>：静态 checker 先声明抽象域与收敛纪律（有限高度/限制展开/widening）；判分采用三值：可证通过/可证失败/未决（未决不得记 pass）；评测抽象解释器须用独立 witness programs + 期望抽象结果。</td></tr>
+    <tr><th>核验状态</th><td>OpenAlex <b>200</b>（7,934；POPL '77 pp.238–252；1977；2 作者；摘要已核）+ Crossref <b>200</b>（4,145；1977）+ Semantic Scholar <b>200</b>（6,920）+ DOI；无 arXiv；<b>PDF 未取</b>（ACM 付费墙）；条目级查重 0。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2><span class="tag b">B</span> 908. Z3: An Efficient SMT Solver（de Moura &amp; Bjørner · SMT 求解器与可验证判定）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>提出 <b>Z3</b>：一个高效 SMT（Satisfiability Modulo Theories）求解器，面向程序分析/验证/测试生成的约束求解需求（<b>贡献据题名 + 领域公认表述</b>；PDF 未取、摘要未逐字核，如实标）。</td></tr>
+    <tr><th>作者/机构</th><td>Leonardo de Moura · Nikolaj Bjørner（论文时 Microsoft Research；de Moura 现 AWS Distinguished Scientist / Lean FRO 首席架构师兼联合创始人）</td></tr>
+    <tr><th>年份 / 出处</th><td><b>2008</b> · TACAS 2008, LNCS 4963 pp. 337–340（2008）｜ DOI <a href="https://doi.org/10.1007/978-3-540-78800-3_24">10.1007/978-3-540-78800-3_24</a></td></tr>
+    <tr><th>被引数</th><td>OpenAlex <b>10606</b> / Crossref <b>4886</b> / Semantic Scholar <b>9401</b>（查询日 2026-12-16）— ≥500（禁跨源比较）</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>harness（主 · 判分/验证 oracle 调用 SMT 时区分 sat/unsat/unknown 与超时；证据链与资源限制口径）/ designflow（主 · 形式等价/属性检查/约束生成类 EDA 题的求解器侧 ground truth）/ posttrain（次 · verifier/约束奖励；LLM 生成规格的可满足性检查）/ pretrain（次 · 配置/约束一致性检查）/ data（次 · 约束/测试数据生成）/ zhulong（次 · 求解器成本与超时口径）</b>：harness 把 unknown/timeout 与 unsat 严格分开，接受判定前要求可核证据（unsat core / proof log / model check / 明确资源限制）；EDA 形式题固定求解器版本/超时/逻辑片段，报三值分布；SMT 找反例、证明内核验证明。</td></tr>
+    <tr><th>核验状态</th><td>OpenAlex <b>200</b>（10,606；TACAS 2008 LNCS 4963:337–340；2008；2 作者）+ Crossref <b>200</b>（4,886；2008）+ Semantic Scholar <b>200</b>（9,401）+ DOI；无 arXiv；<b>PDF 未取</b>（Springer 返回 HTML / MSR 403 / 旧路径 404）；摘要未取 ⇒ 贡献据题名+领域公认表述；条目级查重 0。</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">对各线的可执行建议（r436 · B 轨 #906–#908 + 回信 #354 补充）</h3>
+<div class="card">
+<table class="lines">
+<tr><th>线</th><th>可执行建议（r436）</th></tr>
+<tr><td><b>pretrain</b></td><td>① #906 MoE/专家化实验先报 gating 设计（单/多 gate、soft vs hard top-k）与 load-balance 开关，用 gate entropy / per-expert assignment overlap / held-out gain 三件诊断判断是否真专门化，并先跑单 dense 对照；② #907 训练/数据处理脚本用抽象解释思路做静态不变式与边界检查，输出三值（可证通过/可证失败/未决）；③ #908 用 SMT 检查配置/并行约束一致性时把 unknown/timeout 单列，不计通过。</td></tr>
+<tr><td><b>vision</b></td><td>无（r436 三篇经典不直接涉视觉编码器、图文对或视觉 RL 配方；显式列无，不凑数）。</td></tr>
+<tr><td><b>harness</b></td><td>① #907 静态 checker 须声明抽象域与收敛纪律（有限高度/限制展开/widening），并配独立 witness programs + 期望抽象结果；② #908 SMT oracle 严格分 sat/unsat/unknown，接受判定前要 unsat core / proof log / model check / 资源限制策略；③ #906 多专家路由/工具选择也报 gate entropy 与 assignment overlap，作为 collapse 诊断。</td></tr>
+<tr><td><b>data</b></td><td>① #906 异构语料按 expert/任务分配时记录 assignment overlap 与 gate entropy，判断是否真分工；② #907 对生成代码/语料做抽象解释式静态不变式检查，三值输出；③ #908 约束/测试数据生成用 SMT 时固定逻辑片段、版本、超时并报三值。</td></tr>
+<tr><td><b>zhulong</b></td><td>① #906 成本/评测口径区分 dense 与 sparse/mixture 专家设置，报告专门化诊断；② #907 静态检查作为可验证评测基线，报三值分布；③ #908 求解器成本口径把 sat/unsat/unknown/timeout 分开统计。</td></tr>
+<tr><td><b>designflow</b></td><td>① #907 判分采用三值：可证通过 / 可证失败 / 未决（未决不得记 pass）；静态检查器须声明抽象域与 soundness 见证；② #908 形式等价/属性题固定求解器版本+超时，unknown/timeout 记 infra/harness（≠ 能力失败），接受判定前要求 unsat core / proof log / model check；③ #906 多域 EDA 任务可做 expert 分工对照，但先跑 dense 对照并报 gate entropy / assignment overlap。</td></tr>
+</table>
+</div>
+
+<h3 class="sec">作者回信可执行结论（r436 · #354 Who Guards the Guard? · Xinhua Xiao 肖新华）</h3>
+<div class="card">
+<p><b>来源</b>：作者回信（中文，`Date: Wed, 16 Dec 2026 04:53:45 +0000`，≈发信后 12.8h；作者自称大四在校生；摘录 <code>research/mail/replies/2612.22175.md</code>，原文逐字未改）。</p>
+<ul>
+  <li><b>fail-open 根因 = <code>catch → exit 0</code></b>：JSON 解析失败只是触发路径；静态审计应直接查异常分支是否静默返回 0，而不是只查“解析嵌套 JSON”。</li>
+  <li><b>hook-time injection 与 guard 权限过大是一体两面</b>：防御 = 阻止不可信数据进入可执行上下文 + 限制 guard 自身特权；现有 SAST 对这类缺陷全盲。</li>
+  <li><b>归因难点是“判定依据的信息”而非观测</b>：错误/正确请求分布不可分时错误拦截与正确拦截按 1:1 兑换；guard 对正常输入静默返回成功对外部 wrapper 无解，只能改 guard 源码。</li>
+  <li><b>加固顺序：先统一宿主中介、再降 guard 权限</b>；中介不改第三方源码、一次覆盖多类故障，short-lived sandbox 下成本可摊薄；但中介有“静默返回 0”盲区。</li>
+  <li><b>三值判定策略</b>：只有覆盖完整且无见证才放 0（通过）；未覆盖通道必须声明、不得默认 0；其余一律 Indeterminate/Inconclusive，宁可报未决。⇒ 可直接用于 harness guard / designflow 判分。</li>
+</ul>
+</div>
+
 <h3 class="sec">附录 · 检索式与命中数（可核验）</h3>
 <div class="card small">
 <p>窗口：最近 72h（本轮条目 <code>published</code> 均为 2026-12-14 UTC；abs 页 <code>citation_date=2026/12/14</code>，实测 5/5 <code>HTTP 200</code> + <code>text/html</code>）；arXiv API 实测 <code>HTTP 200</code> + <code>application/atom+xml; charset=utf-8</code>。查询：① <code>cat:cs.CL OR cat:cs.CV OR cat:cs.SE OR cat:cs.AI OR cat:cs.LG</code>（100 条，fresh 100）；② <code>cat:cs.CL AND all:"large language model"</code>（40 条，fresh 33）；③ <code>cat:cs.AI AND (all:"agent" OR all:"harness")</code>（40 条，fresh 40）⇒ fresh 去重后未见 151 条，精选 5 篇入日报。限速 ≥3s。</p>
-<p>去重：主键 arXiv ID，已比对 <code>SEEN.md</code> / <code>papers.jsonl</code> / 近 7 天 <code>daily/</code>；B 轨不占 A 轨额度、不进 SEEN。生成时间：2026-12-16 09:0x CST（r431 初版 → r432 / r433 / r434 续补）。</p>
+<p>去重：主键 arXiv ID，已比对 <code>SEEN.md</code> / <code>papers.jsonl</code> / 近 7 天 <code>daily/</code>；B 轨不占 A 轨额度、不进 SEEN。生成时间：2026-12-16 15:0x CST（r431 初版 → r432 / r433 / r434 / r435 / r436 续补）。</p>
 </div>
 
 <footer>
 <p>research 线 · 观察哨（personal-watch）｜ 本页自包含、零外链资源（arXiv / DOI 链接除外）｜ 推荐 = 待读线索，非结论；数字均为作者自报、本线未复现。</p>
-<p>口径：A 轨「借鉴」看与 BaiZe/ZhuLong 在研工作相关性，「科普」看大众可否一句话接住；B 轨经典被引数 OpenAlex + Crossref + Semantic Scholar 多源（r435 三篇三源均 `200`；r434 三篇三源均 `200`；r433 AdaBoost 的 S2 本轮未取得，已标）、标注查询日 2026-12-16，禁止跨源比较。news_ready 2 条 / voice_ready 0 条。B 轨累计 <b>905</b> 篇（r435 +3 #903–#905〔Fibonacci Heaps and Their Uses in Improved Network Optimization Algorithms · Arithmetic Coding for Data Compression · A Dichromatic Framework for Balanced Trees〕；r431 +3 #891–#893〔No Silver Bullet · An Axiomatic Basis for Computer Programming · Go To Statement Considered Harmful〕；r432 +3 #894–#896〔New Directions in Cryptography · Huffman 编码 · A Protocol for Packet Network Intercommunication〕；r433 +3 #897–#899〔A Decision-Theoretic Generalization…Boosting · Depth-First Search… · Suffix Arrays〕；r434 +3 #900–#902〔The Notions of Consistency and Predicate Locks… · A Unified Approach to Global Program Optimization · Efficiently Computing Static Single Assignment Form and the Control Dependence Graph〕）。发信累计 <b>357</b>（r435 +2，今日 7/12；r435 <b>#358 Michael L. Fredman</b> / Fibonacci heaps #903，英文 185 词，<code>fredman@cs.rutgers.edu</code> A 级 Rutgers 官方个人页明文，<code>SENT OK 12:03:09</code>；<b>#359 Radford M. Neal</b> / Arithmetic Coding #904，英文 186 词，<code>radford@utstat.utoronto.ca</code> A 级 U Toronto Contact 页明文，<code>SENT OK 12:03:09</code>；r434 +2，今日 5/12；r431 <b>#353 Paul Groth</b> / #2612.22815，荷兰语称谓+英文 150 词，<code>p.t.groth@uva.nl</code> A 级，<code>SENT OK 00:07:59</code>；<b>#354 Xinhua Xiao</b> / #2612.22175，中文 210 汉字，<code>castwell9527@outlook.com</code> PDF 首页明文，<code>SENT OK 00:08:02</code>；r433 <b>#355 Robert Endre Tarjan</b> / DFS #898，英文 172 词，<code>ret@cs.princeton.edu</code> A 级，<code>SENT OK 06:11:49</code>；r434 <b>#356 Ron K. Cytron</b> / SSA #902，英文 182 词，<code>cytron@wustl.edu</code> A 级 WUSTL 个人页明文，<code>SENT OK 09:03:28</code>；<b>#357 Robert E. Schapire</b> / AdaBoost #897，英文 170 词，<code>schapire@princeton.edu</code> A 级 Princeton 人物页 <code>mailto:</code>，<code>SENT OK 09:03:31</code>）。回信 0 新（r435 IMAP 只读 INBOX 112，较 r434 +2：msg111 Ollama 营销、msg112 GitHub OAuth，均非回信/非退信）⇒ 累计实质回信 <b>18 封/17 人 ≈5.04%</b> + 婉拒 2 = <b>20 封/18 人 ≈5.60%</b>（20/357），退信 26、未到期 278。作者网 1094 → <b>1100</b>（r435 +6：Michael L. Fredman〔已发信 #358〕· Ian H. Witten · Radford M. Neal〔已发信 #359〕· John G. Cleary · Leo J. Guibas · Robert Sedgewick；Robert Endre Tarjan #1083 增补 #903；X 248；r434 +9：Kapali P. Eswaran · Jim Gray〔只留史〕· Irving L. Traiger · Gary A. Kildall〔只留史〕· Ron K. Cytron〔已发信 #356〕· Jeanne Ferrante · Barry K. Rosen · Mark N. Wegman · F. Kenneth Zadeck；Raymond A. Lorie #1049 增补 #900；X 248）。</p>
+<p>口径：A 轨「借鉴」看与 BaiZe/ZhuLong 在研工作相关性，「科普」看大众可否一句话接住；B 轨经典被引数 OpenAlex + Crossref + Semantic Scholar 多源（r435 三篇三源均 `200`；r434 三篇三源均 `200`；r433 AdaBoost 的 S2 本轮未取得，已标）、标注查询日 2026-12-16，禁止跨源比较。news_ready 2 条 / voice_ready 0 条。B 轨累计 <b>908</b> 篇（r436 +3 #906–#908〔Adaptive Mixtures of Local Experts · Abstract interpretation: a unified lattice model… · Z3: An Efficient SMT Solver〕；r435 +3 #903–#905〔Fibonacci Heaps and Their Uses in Improved Network Optimization Algorithms · Arithmetic Coding for Data Compression · A Dichromatic Framework for Balanced Trees〕；r431 +3 #891–#893〔No Silver Bullet · An Axiomatic Basis for Computer Programming · Go To Statement Considered Harmful〕；r432 +3 #894–#896〔New Directions in Cryptography · Huffman 编码 · A Protocol for Packet Network Intercommunication〕；r433 +3 #897–#899〔A Decision-Theoretic Generalization…Boosting · Depth-First Search… · Suffix Arrays〕；r434 +3 #900–#902〔The Notions of Consistency and Predicate Locks… · A Unified Approach to Global Program Optimization · Efficiently Computing Static Single Assignment Form and the Control Dependence Graph〕）。发信累计 <b>360</b>（r436 +3，今日 10/12；r436 <b>#360 Robert A. Jacobs</b> / Adaptive Mixtures #906，英文 179 词，<code>Rjacobs@ur.rochester.edu</code> A 级 Rochester 官方院系页明文，<code>SENT OK 15:07:13</code>；<b>#361 Patrick Cousot</b> / Abstract Interpretation #907，法文称谓+英文 173 词，<code>pcousot@cs.nyu.edu</code> A 级 NYU Contact 页反爬还原，<code>SENT OK 15:07:14</code>；<b>#362 Leonardo de Moura</b> / Z3 #908，葡语称谓+英文 177 词，<code>leodemoura0@gmail.com</code> A 级本人主页明文，<code>SENT OK 15:07:15</code>；r435 +2，今日 7/12；r434 +2；r431 <b>#353 Paul Groth</b> / <b>#354 Xinhua Xiao</b>；r433 <b>#355 Robert Endre Tarjan</b>；r434 <b>#356 Ron K. Cytron</b> / <b>#357 Robert E. Schapire</b>；r435 <b>#358 Michael L. Fredman</b> / <b>#359 Radford M. Neal</b>）。回信 +1（r436 IMAP 只读 INBOX 114，较 r435 +2：msg113 <b>Xinhua Xiao 肖新华</b> 实质回信 #354〔<code>2612.22175</code>，中文，≈12.8h；摘录 <code>replies/2612.22175.md</code>〕· msg114 Medium 营销）⇒ 累计实质回信 <b>19 封/18 人 ≈5.28%</b> + 婉拒 2 = <b>21 封/19 人 ≈5.83%</b>（21/360），退信 26、未到期 280。作者网 1100 → <b>1106</b>（r436 +6：Robert A. Jacobs〔已发信 #360〕· Steven J. Nowlan · Patrick Cousot〔已发信 #361〕· Radhia Cousot〔只留史〕· Leonardo de Moura〔已发信 #362〕· Nikolaj Bjørner；Michael I. Jordan #966 / Geoffrey E. Hinton #859 增补 #906；X 249；r435 +6；X 248）。</p>
 </footer>
 </div>
 </body>

@@ -9,6 +9,8 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
+**本轮快照（r436）**：累计 **908** 条（**r436 · 2026-12-16 15:0x +3 → 908**（承接 r435 的 #903–#905 = 905；B 轨补「混合专家与门控路由起源 / 抽象解释与格不动点静态分析 / SMT 求解器与可验证判定」三处真空白，均非 arXiv、OpenAlex + Crossref + Semantic Scholar 三源被引 + DOI、条目级查重 0 命中）：#906 Adaptive Mixtures of Local Experts〔Jacobs, Jordan, Nowlan & Hinton〕`10.1162/neco.1991.3.1.79`（OA **8206** / CR **4501** / S2 **7717**，Neural Computation 3(1):79–87，1991；多网络系统 + 每个网络学训练集子集 + 门控/误差加权责任；模块化监督网络 / 竞争学习关联版本；元音辨别任务分解；≥500，pretrain/posttrain/harness/data/zhulong）· #907 Abstract interpretation: a unified lattice model for static analysis of programs by construction or approximation of fixpoints〔Cousot & Cousot〕`10.1145/512950.512973`（OA **7934** / CR **4145** / S2 **6920**，POPL '77 pp.238–252，1977；格的抽象语义 + 由构造/逼近不动点做静态分析；`-1515 * 17` 符号域 `{+,-,±}` 示例；≥500，designflow/harness/data/pretrain/posttrain/zhulong）· #908 Z3: An Efficient SMT Solver〔de Moura & Bjørner〕`10.1007/978-3-540-78800-3_24`（OA **10606** / CR **4886** / S2 **9401**，TACAS 2008 LNCS 4963:337–340，2008；高效 SMT 求解器〔贡献据题名/领域公认表述，PDF 未取〕；≥500，harness/designflow/data/zhulong/posttrain/pretrain））
+
 **本轮快照（r435）**：累计 **905** 条（**r435 · 2026-12-16 12:0x +3 → 905**（承接 r434 的 #900–#902 = 902；B 轨补「Fibonacci 堆与摊还分析 / 算术编码与模型-信道分离 / 二分色平衡树统一框架」三处真空白，均非 arXiv、OpenAlex + Crossref + Semantic Scholar 三源被引 + DOI、条目级查重 0 命中）：#903 Fibonacci Heaps and Their Uses in Improved Network Optimization Algorithms〔Fredman & Tarjan〕`10.1145/28869.28874`（OA **3190** / CR **1872** / S2 **3292**〔S2 记年 1984 异常，已标〕，JACM 34(3):596–615，1987；Fibonacci 堆 F-heaps：任意 delete 摊还 O(log n)、其余堆操作摊还 O(1)，非负边 SSSP O(n log n + m) 等；≥500，designflow/harness/data/zhulong/pretrain）· #904 Arithmetic Coding for Data Compression〔Witten, Neal & Cleary〕`10.1145/214762.214771`（OA **3426** / CR **2057** / S2 **3617**，CACM 30(6):520–540，1987；算术编码优于 Huffman：更高压缩、自适应模型更快、模型与信道编码分离；≥500，data/pretrain/harness/designflow/zhulong）· #905 A Dichromatic Framework for Balanced Trees〔Guibas & Sedgewick〕`10.1109/SFCS.1978.3`（OA **847** / CR **332** / S2 **787**，FOCS 1978 pp. 8–21，1978；平衡树统一框架 + 嵌入已知技术 + 自顶向下一趟更新再平衡 + 并发更新；≥500，data/designflow/harness/pretrain/zhulong））
 
 **本轮快照（r433）**：累计 **899** 条（**r433 · 2026-12-16 06:0x +3 → 899**（承接 r432 的 #894–#896 = 896；B 轨补「boosting / 集成学习理论 / 深度优先搜索与线性图算法 / 后缀数组与在线字符串索引」三处真空白，均非 arXiv、OpenAlex + Crossref + Semantic Scholar 三源被引 + DOI〔AdaBoost 的 S2 本轮未取得，已标〕、条目级查重 0 命中）：#897 A Decision-Theoretic Generalization of On-Line Learning and an Application to Boosting〔Freund & Schapire〕`10.1006/jcss.1997.1504`（OA **22414** / CR **14514**，JCSS 55(1):119–139，1997；boosting 的决策论/在线学习推广 + margin 分析）· #898 Depth-First Search and Linear Graph Algorithms〔Tarjan〕`10.1137/0201010`（OA **7970** / CR **4802** / S2 **7649**，SIAM J. Comput. 1(2):146–160，1972；DFS + O(V+E) 线性时间求 SCC/双连通分量）· #899 Suffix Arrays: A New Method for On-Line String Searches〔Manber & Myers〕`10.1137/0222058`（OA **2211** / CR **1301** / S2 **2631**，SIAM J. Comput. 22(5):935–948，1993；后缀数组 + O(P+log N) 在线子串查询，空间约为后缀树 1/3–1/5））
@@ -14769,3 +14771,48 @@
 | 与我们工作的关系 | **data（主 · 有序索引/区间映射/内存结构平衡树选型；与 #898 DFS、#899 后缀数组配套）/ designflow（主 · 生成器/判分器的有序数据结构与确定性遍历断言）/ harness（次 · 工具链状态/符号表/调度队列的有序结构实现与并发审计）/ pretrain（次 · 词表/前缀索引的平衡结构）/ zhulong（次 · 成本口径与数据结构基准）**。<b>动作</b>：① 有序索引先写清平衡树/哈希/trie 选型与基准；② 并发更新的重启/锁语义纳入失败分类（infra/竞态 vs 能力）；③ 数据结构基准报操作分布与实测延迟，不只报复杂度。 |
 | 首次收录 | **2026-12-16**（r435 · 12:0x） |
 | 核验状态 | OpenAlex **`200`**（847；FOCS 1978 pp.8–21；1978；2 作者；**摘要已核**）+ Crossref **`200`**（332；1978-10）+ Semantic Scholar **`200`**（787）+ DOI；无 arXiv；**PDF 未取**（IEEE 付费墙）；条目级查重 0（`dichromatic` / `red-black` / `Sedgewick` / `Guibas` / `SFCS.1978.3` 均 0；注 Guibas 仅以 PointNet 四作在 PAPERS 出现，无本条目）。 |
+
+## 906. Adaptive Mixtures of Local Experts（Jacobs, Jordan, Nowlan & Hinton · 混合专家 / 门控与误差加权责任）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Adaptive mixtures of local experts |
+| 作者（前 3） | Robert A. Jacobs · Michael I. Jordan · Steven J. Nowlan（共 **4** 位，另 Geoffrey E. Hinton；论文时 Jacobs/Jordan = **MIT**、Nowlan/Hinton = **University of Toronto**〔OpenAlex 署名〕；Jacobs 现 University of Rochester） |
+| 年份 | **1991** |
+| 会议 / 期刊 | **Neural Computation** 3(1):79–87（Feb 1991；DOI `10.1162/neco.1991.3.1.79`） |
+| 被引数 | **8206**（OpenAlex `200`，查询日 **2026-12-16**；Crossref **4501**；Semantic Scholar **7717**）— ≥500（⚠️ 三源口径不同，禁跨源比较） |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1162/neco.1991.3.1.79> |
+| 一句话贡献 | 给系统由**多个独立网络**组成的监督学习提出新过程：每个网络学训练集的一个子集；既可看作**多层监督网络的模块化版本**，也可看作**竞争学习的关联版本**，在元音辨别任务上把任务分解为多个可由简单 expert 解决的子任务（据 OpenAlex 摘要原文；PDF 未逐字核）。 |
+| 与我们工作的关系 | **pretrain（主 · MoE / 稀疏专家路由与门控的起源；expert specialization、router collapse、soft responsibility vs hard top-k / load balance 的历史依据）/ posttrain（主 · 任务/领域专家化与 adapter 分工的判断）/ harness（次 · gate entropy / expert assignment overlap 等诊断指标与对照基线）/ data（次 · 异构任务子集划分与 expert 数据分配）/ zhulong（次 · 专家化评测轴与成本口径）**。<b>动作</b>：① MoE/专家化实验先报 gating 设计（单/多 gate、soft vs hard top-k）与负载均衡开关，避免把 collapse 归因为数据；② 以 gate entropy、per-expert assignment overlap、held-out gain 作为「是否真专门化」的三件诊断；③ 异构负载下先跑单 dense 对照，再决定是否引入多 expert。 |
+| 首次收录 | **2026-12-16**（r436 · 15:0x） |
+| 核验状态 | OpenAlex **`200`**（8,206；Neural Computation 3(1):79–87；1991；4 作者；**摘要已核**）+ Crossref **`200`**（4,501；1991-02）+ Semantic Scholar **`200`**（7,717）+ DOI；无 arXiv；**PDF 未取**（MIT Press 付费墙）；条目级查重 0（`Adaptive Mixtures of Local Experts` / `10.1162/neco.1991.3.1.79` / `Robert A. Jacobs` 均 0）。 |
+
+## 907. Abstract interpretation: a unified lattice model for static analysis of programs by construction or approximation of fixpoints（Cousot & Cousot · 抽象解释 / 格与不动点静态分析）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Abstract interpretation: a unified lattice model for static analysis of programs by construction or approximation of fixpoints |
+| 作者（前 3） | Patrick Cousot · Radhia Cousot（共 **2** 位；论文时 **Laboratoire d'Informatique de Grenoble**〔OpenAlex 署名〕；Patrick 现 NYU Courant Silver Professor〔Wikipedia〕；Radhia 1947–2014〔Wikipedia〕） |
+| 年份 | **1977** |
+| 会议 / 期刊 | **Proceedings of the 4th ACM SIGACT-SIGPLAN Symposium on Principles of Programming Languages（POPL '77）** pp. 238–252（1977；DOI `10.1145/512950.512973`） |
+| 被引数 | **7934**（OpenAlex `200`，查询日 **2026-12-16**；Crossref **4145**；Semantic Scholar **6920**）— ≥500（⚠️ 三源口径不同，禁跨源比较；OpenAlex `type=conference-abstract` 如实记） |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1145/512950.512973> |
+| 一句话贡献 | 提出**抽象解释**的统一格模型：程序在抽象宇宙中的指称/抽象执行给出实际计算的信息；用**构造或逼近不动点**在格上做静态分析——摘要用 `-1515 * 17` 在符号格 `{+, -, ±}` 上的 rule of signs 说明抽象执行如何证明结果为负（据 OpenAlex 摘要原文；PDF 未逐字核）。 |
+| 与我们工作的关系 | **designflow（主 · 形式验证/静态检查类 EDA 题的语义与 soundness 口径）/ harness（主 · agent guard/代码静态检查器、三值判定与「宁报未决不误报通过」/ pretrain（次 · 训练/评测代码的静态不变式检查）/ posttrain（次 · 可验证奖励与 verifier 设计）/ data（次 · 生成代码/语料的结构检查）/ zhulong（次 · 静态检查基线与口径）**。<b>动作</b>：① 静态 checker 先声明抽象域与收敛纪律（有限高度 / 限制展开 / widening），并报 soundness 推断；② 判分采用三值策略：可证通过 / 可证失败 / 未决（未决不得记 pass）；③ 评测抽象解释器须用独立 witness programs + 期望抽象结果，不依赖实现细节。 |
+| 首次收录 | **2026-12-16**（r436 · 15:0x） |
+| 核验状态 | OpenAlex **`200`**（7,934；POPL '77 pp.238–252；1977；2 作者；**摘要已核**）+ Crossref **`200`**（4,145；1977）+ Semantic Scholar **`200`**（6,920）+ DOI；无 arXiv；**PDF 未取**（ACM 付费墙）；条目级查重 0（`512950.512973` / `Abstract interpretation: a unified lattice` / `Patrick Cousot` / `Radhia Cousot` 均 0）。 |
+
+## 908. Z3: An Efficient SMT Solver（de Moura & Bjørner · SMT 求解器与可验证判定）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Z3: An Efficient SMT Solver |
+| 作者（前 3） | Leonardo de Moura · Nikolaj Bjørner（共 **2** 位；论文时 **Microsoft Research**〔OpenAlex 署名〕；de Moura 现 AWS Distinguished Scientist / Lean FRO 首席架构师兼联合创始人〔本人主页〕） |
+| 年份 | **2008** |
+| 会议 / 期刊 | **TACAS 2008（Tools and Algorithms for the Construction and Analysis of Systems）**，LNCS 4963 pp. 337–340（2008；DOI `10.1007/978-3-540-78800-3_24`） |
+| 被引数 | **10606**（OpenAlex `200`，查询日 **2026-12-16**；Crossref **4886**；Semantic Scholar **9401**）— ≥500（⚠️ 三源口径不同，禁跨源比较） |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1007/978-3-540-78800-3_24> |
+| 一句话贡献 | 提出 **Z3**：一个高效 SMT（Satisfiability Modulo Theories）求解器，面向程序分析/验证/测试生成的约束求解需求（**贡献据题名 + 领域公认表述**；PDF 未取、摘要未逐字核，如实标）。 |
+| 与我们工作的关系 | **harness（主 · 判分/验证 oracle 调用 SMT 时区分 sat/unsat/unknown 与超时；证据链与资源限制口径）/ designflow（主 · 形式等价/属性检查/约束生成类 EDA 题的求解器侧 ground truth）/ posttrain（次 · verifier/约束奖励；LLM 生成规格的可满足性检查）/ pretrain（次 · 配置/约束一致性检查）/ data（次 · 约束/测试数据生成）/ zhulong（次 · 求解器成本与超时口径）**。<b>动作</b>：① harness 把 `unknown/timeout` 与 `unsat` 严格分开；接受判定前要求可核证据（unsat core / proof log / model check / 明确资源限制）；② EDA 形式题固定求解器版本、超时与逻辑片段，报 sat/unsat/unknown 三值分布；③ 与 Lean/Isabelle 等证明内核分工：SMT 找反例/快速判定、内核验证明。 |
+| 首次收录 | **2026-12-16**（r436 · 15:0x） |
+| 核验状态 | OpenAlex **`200`**（10,606；TACAS 2008 LNCS 4963:337–340；2008；2 作者）+ Crossref **`200`**（4,886；2008）+ Semantic Scholar **`200`**（9,401）+ DOI；无 arXiv；**PDF 未取**（Springer 下载返回 HTML；MSR `403`；旧路径 `404`）；摘要未取（OpenAlex/S2 无 abstract）⇒ 贡献仅据题名 + 领域公认表述，未逐字核原文；条目级查重 0（`10.1007/978-3-540-78800-3_24` / `Z3: An Efficient SMT Solver` / `Leonardo de Moura` / `Nikolaj Bjørner` 均 0）。 |
