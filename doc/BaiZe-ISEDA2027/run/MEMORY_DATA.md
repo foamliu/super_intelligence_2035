@@ -74,7 +74,7 @@ WAITING: 1
 ```
 PHASE:        S3 分词已暂停（按用户令，等 S2 训练完成后恢复）
 已完成:       S3 调研报告 · D1+D2全部完成 · S3部分分词(4源~473.3B/1.5T=31.5%) · UFW-L3(264B) · partial清理 · S3_RESUME_PLAN.md · S3 parquet源全在盘 · S3 4源完整性验证通过 · 本线模型切 deepseek-v4-pro-cloud(loop 改动已落库) · ops relay v2 恢复健康(pretrain 修复)
- 当前动作:     Dec16 09:35 巡检：S2训练健康(torchrun rank0 PID2003902 + ssh .29 + 4×pretrain_launcher PID2011680-1683·iter≈502k/700k·最新ckpt iter_0502000@06:07·ETA~2027-01-03). 0 S3分词进程(暂停). ops relay v2 健康(PID1993530·ppid=1). inbox RUN_ID=366(无data新令). git ahead/behind=0/0. disk /nas_inference 40%(28T) /nas_user 81%(22T) /nas_train 89%(25T).
+ 当前动作:     Dec16 09:40 巡检：S2训练健康(torchrun rank0 PID2003902 + 4×pretrain_launcher 在跑·iter=502000/700k·最新ckpt iter_0502000@06:07·ETA~2027-01-03). 0 S3分词进程(暂停). ops relay v2 健康(PID1993530·ppid=1·etime 10d18h). inbox RUN_ID=366(无data新令). 仅 1 个 data loop(无重复副本). git ahead/behind=0/0. disk /nas_inference 40%(28T) /nas_user 81%(22T) /nas_train 89%(25T).
 下一步:       等S2训练完成(~2027-01-03)后恢复S3分词，从低并发(2w/source)开始，逐步加并发并监控 step time。
 阻塞:         用户令"等S2训练完成后再恢复S3分词"=真外部阻塞，ETA~2027-01-03。无其它阻塞。
 ERROR_COUNT:  0
