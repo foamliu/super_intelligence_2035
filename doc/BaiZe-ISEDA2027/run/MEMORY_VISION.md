@@ -1,5 +1,10 @@
 WAITING: 0
 
+> 🚀 wake#50300 2026-12-16 17:5x · **下载健康推进 @ ~24.5% + CPU watchdog 轮询中（17:0x 令）**：
+> **① MCP 健康 ✅（真调）**：`research_cimi_search` 返回真实结果（本轮 RequestId ba268fa4 · UD-IQ1_S=233GB/88.51% 逐词一致 · 1-bit 需 64GB+RAM · Engram 110.6GB SSD mmap 流式 · 748B=552B MoE+196B Engram 多源正文）。MCP=健康。
+> **② 1-bit 下载健康推进**（wget 通道 · master PID 2410180 · 4×wget 2410192-2410195 全活 · `--tries=0 -c` 自愈 · 本轮实测 **@ ~20.9 MB/s · 57.0GB/232.98GB（~24.5%）· ETA ~20:15**）。shard：00001✅5.78MB(sha256 `db57d7c4` ✅) / 00002=17.0G/49.1G(34.5%) / 00003=10.4G/48.9G(21.4%) / 00004=14.0G/24.4G(57.6%) / 00005=15.5G/110.6G(14.0%)。无 .part 停滞（mtimes 17:51:47 全新鲜）。
+> **③ CPU 推理**：watchdog PID 2438016（elapsed ~14min · 轮询 5 shard 落盘→验精确字节→sha256 00001→llama-cli `--threads 32` nice19 短跑→`/usr/bin/time -v` 采 peak RSS），下完自动触发无需盯。**WAITING: 0**（下载 ~2.3h，下个 wake 查进度 + CPU 测试结果）。
+
 > 🚀 wake#50200 2026-12-16 17:4x · **下载健康推进 @ ~21% + CPU 测试 watchdog 轮询中（17:0x 令）**：
 > **① MCP 健康 ✅（真调）**：`research_cimi_search` 返回真实结果（本轮 RequestId 7b397575 · IQ1_S=1.5625bpw·256-block·格点码本多源正文）。`:8092` LISTEN（pid 2908318）· `:18888` LISTEN（pid 3205280）。MCP=健康。
 > **② 1-bit 下载健康推进**（wget 通道 · master PID 2410180 · 4×wget 2410192-2410195 全活 · `--tries=0 -c` 自愈 · 本轮实测 **@ ~20.4 MB/s · 49.7GB/232.98GB（~21%）· ETA ~2.5h（~20:20）**）。shard：00001✅5.78MB / 00002=15.1G/49.1G / 00003=8.6G/48.9G / 00004=12.2G/24.4G / 00005=13.7G/110.6G。日志 `/tmp/opencode/dsv41_dl_{00002..00005}.log` 里的 "Terminated"/"[FAIL]" 为 17:01 旧 run 残留（wake#50000 kill 的那个），当前 17:04 新 run 的 wget 全活、`.part` 持续增长，无异常。
