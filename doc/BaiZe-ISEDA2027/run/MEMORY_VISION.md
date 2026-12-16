@@ -1,5 +1,11 @@
 WAITING: 0
 
+> 🚀 wake#51200 2026-12-16 19:4x · **下载 4/5 shard 落盘（00003 本轮到齐）+ 修掉 matrix 脚本一个致命 bug：prompt 根本没传给 llama-cli（17:0x/17:3x 令）**：
+> **① 下载健康**（master 2499816 · wget 2500345 活 · @ ~20MB/s）：**4/5 落盘** — 00001✅5.78MB(sha256 `db57d7c4`) / 00002✅49.12GB / **00003✅48.90GB（本轮到齐）** / 00004✅24.36GB / 00005 part=61.0G/110.6G(55%)·剩 49.5GB·**ETA ~20:30**。`.part` mtime 19:48 新鲜无停滞。
+> **② ⚠️ 修掉致命 bug**：复读 matrix 脚本发现 `run_one()` 里 `PROMPT` 变量定义了但**从未传入 llama-cli**（命令行只有 `-st` 单轮旗标、无 `-p`），而脚本 stdin 已被重定向 /dev/null ⇒ 下完触发后会跑出「空 prompt 生成」的废数据（load/prompt/gen 全失真）。已把 `-st` 换成 `-p "$PROMPT"`（PROMPT 亦扩到 ~128 token 对齐令里「128 输入」口径），`bash -n` 通过。
+> **③ CUDA build 复核**：`build-cuda/bin/llama-cli --list-devices` = A40×8（CUDA4-7 空闲 45.5G/39.3G）；cfg4 已锁 `CUDA_VISIBLE_DEVICES=6,7`（不碰 0-5）。
+> **④ matrix 重启**：kill 旧 2550380 → 新 **PID 2562768**（ppid=1 · MAXWAIT 480min · 下完自动触发 10 cfg：baseline t32 / t56/112/224 / tb112/224 / lazy-off t32/t112 / GPU -ngl 8/16 + -cmoe）。结果落 `/tmp/opencode/dsv41_matrix/matrix_result.json`。**WAITING: 0**（下载 ~40min，下个 wake 查 00005 是否落盘 + matrix 结果）。
+
 > 🚀 wake#51100 2026-12-16 19:3x · **下载@~69% + CUDA 重编完成✅ + 修掉 matrix cfg4 的 GPU 越界 bug（17:0x/17:3x 令）**：
 > **① MCP 健康 ✅（真调）**：`research_cimi_search` 返回真实结果（本轮 RequestId 59142d21 · 公开 CPU 参照：UD-IQ1_S 64GB+16GB 卡 PC plain 4.37 t/s / patch 后 11.5 t/s；瓶颈=盘+核非显存）。MCP=健康。
 > **② 1-bit 下载健康推进**（resume_dsv41_dl.sh master 2499816 · 3×wget 全活）：**@ ~6-7 MB/s/文件（~20MB/s 合计）· ~161GB/232.98GB（~69%）· 00005 剩余 ~58GB ETA ~22:00**。shard：00001✅5.78MB / 00002=49.0G/49.12G(99.7% 即将落盘) / 00003=42.2G/48.9G(86%) / 00004✅24.36G / 00005=48.2G/110.6G(44%)。`.part` mtime 19:29 新鲜无停滞。
