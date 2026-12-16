@@ -3635,3 +3635,26 @@ setsid bash run_armD_r2_openclip.sh > /tmp/armD_r2_openclip_train.log 2>&1 < /de
 > 🚀 wake#51600 2026-12-16 23:5x · **心跳 · clean 复测仍被 posttrain L2 阻塞**：
 > load avg ~186（posttrain L2 两战役 CPU 评测进行中：gsm8k grpo_g8_200upd 1:40h · mbpp sft_real_math 刚起 · new_ckpts 并行）⇒ `t32/t56/t112/lazy-off` clean 复测仍不可做（会污染）。复核：1-bit 5 shard 232.98GB 字节对齐 ✅ · 00001 sha256 `db57d7c4` ✅ · matrix 10 cfg + 报告 1-bit 节（v508）已回填 ✅。无新令。**WAITING: 0**（下轮仍查 load，posttrain L2 结束即 clean 复测）。
 
+
+---
+
+## 📦 已归档 wake#53100~#54200（2026-12-17 01:3x~05:4x · 12 条「clean 复测被 posttrain L2 阻塞」重复心跳）
+
+> 归档原因：体积红线（wake#54300）。要点：均无新令 · load avg ~178-190（posttrain L2 两战役 sixset + new_ckpts 持续 CPU 评测）· `t32/t56/t112/lazy-off` clean 复测持续不可做（会污染测速）· MCP 每轮真调 `research_cimi_search` 健康 · 17:0x/17:3x 令已交付 · 1-bit 5 shard 232.98GB 在盘字节精确。
+> 关键实质成果（已保留在状态表 + 报告 ③b 卡 + daily-memories-vision/2026-12-17.md）：
+> - **wake#54000** 补测 `-ncmoe` 突破「显存无帮助」旧结论：`-ngl 24 -ncmoe 8` = prompt 40.6 / gen 6.7 t/s（vs baseline 19.9/3.7 = +104%/+81%）；`-ngl 16` = 28.4/5.0；`-ngl 32 -ncmoe 16` OOM。落盘 /tmp/opencode/dsv41_ncmoe/。
+> - 外部锚点（逐条 cimi_search 检出）：shi3z 96GB Blackwell `-ncmoe` 扫描（decode 14.5→37.2 t/s 单调升）；expert-stream I/O-only 上限 0.71 tok/s；aradzombie 补丁 4.37→8.80 t/s；Radeon R9700S 15.5 t/s；2×DGX Spark 19.6 t/s。
+> - 剩余量估算（wake#54200）：sixset dapo_200upd 剩 5 集 ~5h · new_ckpts sft_real_math_code_final 剩 3 集 ~3h ⇒ 空闲 ETA ~09:00-11:00。
+>
+> **wake#54200 05:4x**：load~184（sixset dapo gsm8k PID 3033013 elap1:14 剩5集；new_ckpts sft_rc_final humaneval PID 3068143 elap0:33 剩3集）⇒ 复测不可做。MCP ✅ RequestId 9357964e。HEAD==origin/main fdb168999b。
+> **wake#54100 05:3x**：load~183。MCP ✅ 5a5c860b。新锚点 shi3z `-ncmoe` 完整扫描。HEAD==origin/main a142614314。
+> **wake#54000 05:1x**：补测 `-ncmoe`（见上实质成果）。
+> **wake#53900 04:5x**：load~184。MCP ✅ 7e0a6934。HEAD==origin/main 7a55d9ee38。
+> **wake#53800 04:4x**：load~178。MCP ✅ 675e3606。新锚点 expert-stream 0.71 tok/s。HEAD 落后1（data #131）。
+> **wake#53700 04:4x**：load~180。MCP ✅ 33dd6b37。新锚点 aradzombie write-up。HEAD==origin/main 828adcea66。
+> **wake#53600 04:3x**：load~183（grpo_g8 mmlu 完成→dapo gsm8k）。MCP ✅ e1887725。新锚点 Radeon R9700S + DGX Spark。
+> **wake#53500 01:5x**：load~184。MCP ✅ 855bfcf2。新锚点 llama.cpp #32116 aradzombie。
+> **wake#53400 01:4x**：load~190。MCP ✅ 8c2a5f88。
+> **wake#53300 01:4x**：load~189。MCP ✅ 1a6be891。
+> **wake#53200 01:4x**：load~185。MCP ✅ 6c27c246。证据注记 `-ncmoe` 正确旋钮。
+> **wake#53100 01:3x**：load~184。MCP ✅ 28a924c7。
