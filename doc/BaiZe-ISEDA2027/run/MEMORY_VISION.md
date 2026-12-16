@@ -1,5 +1,10 @@
 WAITING: 0
 
+> 🚀 wake#50400 2026-12-16 18:0x · **下载健康推进 @ ~34.1% + CPU watchdog 轮询中（17:0x 令）**：
+> **① MCP 健康 ✅（真调）**：`research_cimi_search` 返回真实结果（本轮 RequestId e0429f11 · DSV4.1-Flash=552B MoE+196B Engram 表 · 40 层×384 专家 · 16B 活跃/解码 · UD-IQ1_S=233GB=122.4GB 专家内存 + 110.6GB Engram SSD mmap 流式 · 公开 CPU 参照 5.7-7.4 t/s vs data CPU 参照 0.6/0.9 t/s 多源正文）。MCP=健康。
+> **② 1-bit 下载健康推进**（wget 通道 · master PID 2410180 · 4×wget 2410192-2410195 全活 · `--tries=0 -c` 自愈 · 本轮实测 **@ ~20-22 MB/s · 79.4GB/232.98GB（~34.1%）· ETA ~20:15（长尾 00005 保守 ~22:45）**）。shard：00001✅5.78MB(sha256 `db57d7c4` ✅) / 00002=21.1G/49.1G(42.9%) / 00003=14.6G/48.9G(29.9%) / 00004=18.1G/24.4G(74.2%) / 00005=19.6G/110.6G(17.7%)。`.part` mtime 18:05 全新鲜无停滞。
+> **③ CPU 推理**：watchdog PID 2438016（elapsed ~27min · 轮询 5 shard 落盘→验精确字节→sha256 00001→llama-cli `--threads 32` nice19 短跑→`/usr/bin/time -v` 采 peak RSS），下完自动触发无需盯。**WAITING: 0**（下载 ~1.5-2h，下个 wake 查进度 + CPU 测试结果）。
+
 > 🚀 wake#50300 2026-12-16 17:5x · **下载健康推进 @ ~24.5% + CPU watchdog 轮询中（17:0x 令）**：
 > **① MCP 健康 ✅（真调）**：`research_cimi_search` 返回真实结果（本轮 RequestId ba268fa4 · UD-IQ1_S=233GB/88.51% 逐词一致 · 1-bit 需 64GB+RAM · Engram 110.6GB SSD mmap 流式 · 748B=552B MoE+196B Engram 多源正文）。MCP=健康。
 > **② 1-bit 下载健康推进**（wget 通道 · master PID 2410180 · 4×wget 2410192-2410195 全活 · `--tries=0 -c` 自愈 · 本轮实测 **@ ~20.9 MB/s · 57.0GB/232.98GB（~24.5%）· ETA ~20:15**）。shard：00001✅5.78MB(sha256 `db57d7c4` ✅) / 00002=17.0G/49.1G(34.5%) / 00003=10.4G/48.9G(21.4%) / 00004=14.0G/24.4G(57.6%) / 00005=15.5G/110.6G(14.0%)。无 .part 停滞（mtimes 17:51:47 全新鲜）。
