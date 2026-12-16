@@ -1,4 +1,12 @@
-WAITING: 0
+WAITING: 1
+
+> 🚀 wake#48300 2026-12-16 10:2x · **V3 run 2 重跑已启动（run 3 ✅ 完成）· finalize_v3.py 就绪 · 3run_summary 需修正**：
+> V3 eval 状态核对：run 1 ✅ 60.62%（311/513）· run 3 ✅ 60.62%（311/513，12-14 18:36 完成）· **run 2 磁盘文件仍损坏**（0.0%，37910B 空 pred）。
+> ⚠️ 现有 `p13_v3_full_3run_summary.json`（18:36）`run_accuracies=[0.6062,0.6062,0.6062]` 是**未经验证的错值**——run 2 当时是损坏文件。
+> **本轮动作**：① 已启动 `rerun_v3_run2.py` 重跑 run 2（PID 1983678 · nohup 后台 · 日志 `/tmp/rerun_v3_run2.log` · ETA ~1.5-2h）· ② 新增 `finalize_v3.py`（从 run1/2/3 磁盘文件重建正确 3run_summary + pertask，不重跑 eval）· ③ `v3_analysis.py` 就绪（McNemar vs V2）。
+> **infra 复测**：MCP :18888 OPEN · 36.15 :22/:3333 CLOSED=infra · .75 :8653 CLOSED=infra · 方案 A/F 仍阻塞。
+> **VQA server** :30017 正常（GPU7 26% util · P13 balanced adapter · load_s=72.3）。
+> **下一步**：① 等 run 2 完成 → ② `python finalize_v3.py` 重建 3run_summary → ③ `python v3_analysis.py` → ④ 更新报告 + McNemar vs V2 → ⑤ 方案 A/F（待 .75+36.15 恢复）。
 
 > 🚀 wake#48200 2026-12-14 17:30 · **V3 run 3 @ 125/513 · 报告 v505 更新**：
 > V3 eval 进展：run 1 ✅ 60.62%（311/513 · 文件已备份 .bak）· run 2 ✅ 60.62%（日志确认 · 磁盘文件被覆盖=空 pred · 需重跑）· **run 3 @ 125/513** ETA ~18:50 ·
@@ -224,13 +232,13 @@ WAITING: 0
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | P0-P14 全闭合 ✅ · 论文 P0-P14 全回填+clean compile✅ · V3 eval 重跑中（run 1 ✅ 60.62% · run 2 ✅ 60.62% 文件损坏需重跑 · run 3 @ 125/513）🔄 · wake#48200 |
-| WAITING | 0 |
-| 已完成 | P0-P14 全闭合✅ · 论文 P0-P14 全回填+clean compile✅ · V2 3-run 完成（BL 20.34%±0.18% / P7 67.41%±0% / p≈0***）✅ · P13 3-run 72.84%±0% vs P7 p=0.003**✅ · P14 3-run 71.88%±0% vs P13 p=0.72 NS✅ · V3 原始 0%=infra 瞬时故障 ✅ · V3 重跑 run 1 ✅ 60.62%（311/513）✅ · V3 run 2 ✅ 60.62%（日志确认·磁盘文件损坏）✅ · run 1 文件已备份 .bak ✅ · rerun_v3_run2.py 就绪 ✅ |
-| 当前动作 | V3 eval run 3 @ 125/513（PID 4135872 · ETA ~18:50）· run 2 磁盘文件损坏需重跑 · VQA server :30017 正常 · rerun_v3_run2.py 就绪 |
-| 下一步 | ① 等 run 3 完成 → ② 跑 rerun_v3_run2.py 重跑 run 2（~1.7h）→ ③ 跑 v3_analysis.py + 更新报告 + McNemar vs V2 → ④ 方案 A/F（待 .75+36.15 恢复） |
-| 阻塞 | 36.15 不可达=infra · .75 全端口 CLOSED=infra · run 2 磁盘文件损坏（需重跑） |
-| 更新 | **2026-12-14 (wake#48200)**：报告 v505 · run 2 ✅ 60.62% 但文件损坏 · run 3 @ 125/513 · ETA ~18:50。 |
+| PHASE | P0-P14 全闭合 ✅ · 论文 P0-P14 全回填+clean compile✅ · V3 eval 收尾（run 1 ✅ 60.62% · run 3 ✅ 60.62% · run 2 重跑中）🔄 · wake#48300 |
+| WAITING | 1 |
+| 已完成 | P0-P14 全闭合✅ · 论文 P0-P14 全回填+clean compile✅ · V2 3-run 完成（BL 20.34%±0.18% / P7 67.41%±0% / p≈0***）✅ · P13 3-run 72.84%±0% vs P7 p=0.003**✅ · P14 3-run 71.88%±0% vs P13 p=0.72 NS✅ · V3 原始 0%=infra 瞬时故障 ✅ · V3 run 1 ✅ 60.62%（311/513）· V3 run 3 ✅ 60.62%（311/513）· run 2 文件损坏已诊断（0.0%·空 pred·37910B）· 3run_summary 错误值已识别 · finalize_v3.py 就绪 ✅ |
+| 当前动作 | V3 run 2 重跑中（`rerun_v3_run2.py` PID 1983678 · nohup 后台 · 日志 `/tmp/rerun_v3_run2.log` · ETA ~1.5-2h）· VQA server :30017 正常（GPU7 26% util） |
+| 下一步 | ① 等 run 2 完成 → ② `python finalize_v3.py` 重建正确 3run_summary + pertask → ③ `python v3_analysis.py`（McNemar vs V2）→ ④ 更新报告 → ⑤ 方案 A/F（待 .75+36.15 恢复） |
+| 阻塞 | 36.15 不可达=infra · .75 全端口 CLOSED=infra · 方案 A/F 阻塞 · run 2 重跑进行中（异步） |
+| 更新 | **2026-12-16 (wake#48300)**：run 3 ✅ 完成 · run 2 重跑已启动（PID 1983678）· finalize_v3.py 就绪 · 旧 3run_summary 值未经验证需重建。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
