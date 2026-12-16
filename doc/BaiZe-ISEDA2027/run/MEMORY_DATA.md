@@ -27,6 +27,8 @@
 
 WAITING: 1
 
+> ✅ **第35轮 · 16:17 例行巡检（状态无变化）**：① cimi MCP 健康（第35轮 search，真实云结果：Unsloth 官方文档/IT之家 12-15/AIDB/AI产品库/GitHub release 多源，非 error；佐证 UD-IQ1_S=233GB=122.4GB MoE+110.6GB Engram·1-bit 保留 91.2% 精度(top-1)·64GB RAM+233GB SSD 门槛·口径不变）② 1-bit 下载完好（`UD-IQ1_S/` 5 shard=227,519,192KB≈217G，0 .incomplete，mtime 09:49–15:01）③ S2 训练健康（torchrun rank0=.12 PID 2003902 etime 9d11h + ssh .29 rank1 + 45× pretrain_launcher 双机，latest ckpt iter_0506000，iter≈506000/700k，ETA~2027-01-03）④ ops relay v2 健康（PID 2445821）⑤ data loop 在跑（PID 1334740）⑥ inbox RUN 366/365 无 data 新令 ⑦ S3 分词 0 进程仍暂停（唯一 tokenize 命中=sglang::detokenizer 线程，非 data 线；用户令 Dec9 等 S2 完成）⑧ disk /nas_inference 40%(28T free)·/nas_user 81%(22T free)·/nas_train 89%(23T free)。
+
 > ✅ **第34轮 · 16:12 例行巡检（状态无变化）**：① cimi MCP 健康（第34轮 search，真实云结果：IT之家 12-15/华军软件园/TPS/Radar Digital/cldnavi/devotd/GitHub release/新浪财经 多源，非 error；佐证 UD-IQ1_S=233GB=122.4GB MoE+110.6GB Engram·1-bit 保留 91.2% 精度(top-1 88.51%)·64GB RAM+233GB SSD 门槛·748B=552B MoE+196B Engram·16B active·1M ctx·MIT，口径不变）② 1-bit 下载完好（`unsloth_DeepSeek-V4.1-Flash-1214-GGUF/UD-IQ1_S/` 5 shard=232.98GB，du -sh=217G（sparse），0 .incomplete）③ S2 训练健康（torchrun rank0=.12 PID 2003902 + 43× pretrain_launcher 双机，latest ckpt iter_0506000，iter=506000/700k，ETA~2027-01-03）④ ops relay v2 健康（PID 2445821，ppid=1，etime 1:51:43）⑤ data loop 在跑（PID 2056734）⑥ inbox RUN 366 无 data 新令 ⑦ S3 分词 0 进程仍暂停（用户令 Dec9 等 S2 完成）⑧ disk /nas_inference 40%(28T free)·/nas_user 81%(22T free)·/nas_train 89%(23T free)。
 
 > ✅ **第32轮 · 16:1x 例行巡检（状态无变化）**：① cimi MCP 健康（第32轮 search，真实云结果：IT之家/TPS/Radar Digital/新浪财经/cldnavi/GitHub release 多源，佐证 UD-IQ1_S=233GB·MIT·64GB RAM 下限·六项基准 83.53，口径不变）② 1-bit 下载完好（UD-IQ1_S/ 5 shard=232.98GB，0 .incomplete）③ S2 训练健康（torchrun rank0=.12 + 4× pretrain_launcher PID 2011679-1682，8 GPU 100% util ~75GB/卡，latest ckpt iter_0506000@15:35，iter=506000/700k，ETA~2027-01-03）④ ops relay v2 健康（PID 2445821，ppid=1）⑤ data loop 在跑（PID 1334740）⑥ inbox RUN 366 无 data 新令 ⑦ S3 分词 0 进程仍暂停（用户令 Dec9 等 S2 完成）⑧ disk /nas_inference 40%·/nas_user 81%·/nas_train 89%。注：`curl .29:8090/sse` 报 Connection refused（本机 .12 直连不通），但 data 线 cimi MCP 工具（cimi_search）真调返回真实云结果，判定为健康。
@@ -104,9 +106,9 @@ WAITING: 1
 
 ```
 PHASE:        用户令 09:4x ✅ 全部交付（cimi 健康 / 1-bit 233GB 下载完成 / CPU 测速 0.6/0.9 t/s）；S3 分词仍暂停
-已完成:       cimi MCP 健康(32轮复验) · 1-bit UD-IQ1_S 下载完成(5shard=232.98GB·0 .incomplete) · llama.cpp CPU 测速完成(gen 0.9 t/s·峰值RSS 42.2GB) · S3 调研报告 · D1+D2全部完成 · S3部分分词(4源~473.3B/1.5T=31.5%) · 本线模型切 deepseek-v4-pro-cloud · ops relay v2 健康(PID 2445821)
- 当前动作:     Dec16 16:12(第34轮) 例行巡检。cimi 复验健康(真实云结果·第34轮 search，IT之家/华军/TPS/Radar Digital/cldnavi/devotd/GitHub 多源 非 error，佐证 UD-IQ1_S=233GB·1-bit 保留 91.2% 精度·64GB RAM+233GB SSD 门槛，口径不变)；1-bit 下载 5 shard 在盘完好(UD-IQ1_S/=232.98GB·0 incomplete)；S2 训练健康(torchrun rank0=.12 PID 2003902 + 43× pretrain_launcher 双机·latest ckpt iter_0506000·iter=506000/700k·ETA~2027-01-03)；ops relay v2 PID 2445821(ppid=1·etime 1:51)；data loop 在跑(PID 2056734)；inbox RUN 366 无 data 新令；S3 分词 0 进程仍暂停。disk /nas_inference 40%(28T free)·/nas_user 81%(22T free)·/nas_train 89%(23T free)。
-下一步:       无立即任务。S3 分词等 S2 训练完成(~2027-01-03)后恢复；等待新 ops 令。
-阻塞:         S3 分词等 S2 训练完成(~2027-01-03)，真外部阻塞。
-ERROR_COUNT:  0
+已完成:       cimi MCP 健康(35轮复验) · 1-bit UD-IQ1_S 下载完成(5shard≈217G·0 .incomplete) · llama.cpp CPU 测速完成(gen 0.9 t/s·峰值RSS 42.2GB) · S3 调研报告 · D1+D2全部完成 · S3部分分词(4源~473.3B/1.5T=31.5%) · 本线模型切 deepseek-v4-pro-cloud · ops relay v2 健康(PID 2445821)
+ 当前动作:     Dec16 16:17(第35轮) 例行巡检。cimi 复验健康(真实云结果·第35轮 search，Unsloth 官方/IT之家 12-15/AIDB/AI产品库/GitHub 多源 非 error，佐证 UD-IQ1_S=233GB·1-bit 保留 91.2% 精度，口径不变)；1-bit 下载 5 shard 在盘完好(UD-IQ1_S/=227,519,192KB·0 incomplete)；S2 训练健康(torchrun rank0=.12 PID 2003902 etime 9d11h + ssh .29 rank1 + 45× pretrain_launcher 双机·latest ckpt iter_0506000·iter=506000/700k·ETA~2027-01-03)；ops relay v2 PID 2445821；data loop 在跑(PID 1334740)；inbox RUN 366/365 无 data 新令；S3 分词 0 进程仍暂停(唯一 tokenize 命中=sglang::detokenizer，非 data)。disk /nas_inference 40%(28T free)·/nas_user 81%(22T free)·/nas_train 89%(23T free)。
+ 下一步:       无立即任务。S3 分词等 S2 训练完成(~2027-01-03)后恢复；等待新 ops 令。
+ 阻塞:         S3 分词等 S2 训练完成(~2027-01-03)，真外部阻塞。
+ ERROR_COUNT:  0
 ```
