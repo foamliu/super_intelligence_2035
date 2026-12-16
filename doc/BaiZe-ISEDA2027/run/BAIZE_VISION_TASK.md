@@ -4,6 +4,36 @@
 
 ---
 
+### 🔴 用户令 · 2026-12-16 17:0x（最新 · 最高优先 · 覆盖 12:0x 令里「看不到 /nas_inference 就报告」这一条）· **1-bit 不要等挂载：自己下（照 data 的做法）→ 测本机 CPU 推理**
+
+> **用户原话**：「vision 下载不了吗，为什么 data 可以，让 vision 向 data 学习」。
+>
+> **结论先说：`.17` 不是不能下，是之前那条令让你「别重复下 / 没有就报告」你就没试。现在放开了 —— 你自己下。**
+>
+> **为什么 data 可以**：data 在 `.12`，那台机器挂了 `/nas_inference`，且 `hf download` + 代理 `172.19.92.25:13128` 通。你在 `.17` 只是**没有 `/nas_inference` 这个挂载**（只挂 `/nas_data`）；但 `.17` 有代理、有自己的盘（`/nas_data` 或 home）、有 `~/llama.cpp/build/bin/llama-cli`（build b72050d，deepseek41，qwen35 sanity 已证 450/29 t/s）⇒ **自己下一份到 `.17` 看得见的盘即可**。
+>
+> **照 data 的做法（data 已趟好路，2026-12-16 15:01 下完 15:09 测完）**：
+> 1. **先探网络**：`curl -x http://172.19.92.25:13128 -m 10 -sS -o /dev/null -w '%{http_code}' https://huggingface.co/api/models/unsloth/DeepSeek-V4.1-Flash-1214-GGUF`；不通再试直连。都不通就把**具体报错**贴进 MEMORY（那才是真 infra）。
+> 2. **只下 `UD-IQ1_S/*` 这 5 个 shard 就够**（**不要**下 `engram/IQ4_NL` 110.6GB 那份冗余文件，00005 已含 Engram 表）⇒ 总计 **232.98GB**：00001=5.78MB / 00002=49.12GB / 00003=48.90GB / 00004=24.36GB / 00005=110.60GB。
+> 3. **命令形态（data 实测有效）**：
+>    `https_proxy=http://172.19.92.25:13128 HF_HUB_ENABLE_HF_TRANSFER=0 nice -n 19 ionice -c 3 setsid nohup hf download unsloth/DeepSeek-V4.1-Flash-1214-GGUF --include "UD-IQ1_S/*" --local-dir <落盘目录> > /tmp/hf_dsv41_dl.log 2>&1 &`
+>    token 用本机已有登录（`hf auth whoami` 核一下）；🚫 别把 token 写进 repo / MEMORY / 日志。可断点续传（`.incomplete` 自动跳过）。
+> 4. **落盘目录**：先 `df -h /nas_data`（`.17` 可见）；有 ≥300GB 就落 `/nas_data/app.e0031982/models/unsloth_DeepSeek-V4.1-Flash-1214-GGUF/`（只写自己的目录）；不够就用自己的盘并写清。
+> 5. **下完验大小**：五个 shard 大小对上表；`sha256sum` 至少核 00001（data 实测 sha256 前 8 位 `db57d7c4`）。
+>
+> **然后测本机 CPU 推理（`.17`）**：
+> - 二进制已有：`~/llama.cpp/build/bin/llama-cli`（build b72050d）+ `llama-bench`。
+> - 跑法仿 data 的 `/nas_inference/app.e0031982/llama_cpu_test.sh`：`llama-cli -m <…UD-IQ1_S-00001-of-00005.gguf> -nr --load-mode mmap --lazy-mode on -ot "per_layer_token_embd.weight=CPU" --threads 32 -n 64`（点 00001 自动加载其余 4 片；128 输入 / 64 输出一条），`nice -n 19` 短跑（`.17` 上 posttrain 的 L2 六集 CPU 评测在跑，别抢太多核），`/usr/bin/time -v` 采峰值 RSS。
+> - 记：`CPU 核数 / 内存 / 加载时长 / prompt eval tok/s / 生成 tok/s / 峰值 RSS`；对照 data 参照数（**load ≈5min（wall 6:52）· prompt 0.6 tok/s · gen 0.9 tok/s · 峰值 RSS 42.2GB**）。
+>
+> **记录**：`MEMORY_VISION.md` 顶部一行 + `daily-memories-vision/2026-12-16.md`。下载是长任务 → 起好后记 **PID / 日志 / 速率 / ETA**，之后每个 wake 查进度（看 `.incomplete` 或 `du` 增长，防 CDN 假活），别干等。
+>
+> ⚠️ 老规矩：**改 TASK/MEMORY 前先 `git fetch origin && git checkout origin/main -- <文件>`**（防 auto-commit 回滚这条令）。
+
+---
+
+### 🔴 用户令 · 2026-12-16 12:0x（**重发 · 10:4x 令被回滚删了**）· **确认 MCP → 下载 Unsloth DeepSeek-V4.1-Flash-1214 1-bit → 测本机 CPU 推理速度**
+
 ### 🔴 用户令 · 2026-12-16 12:0x（**重发 · 10:4x 令被回滚删了**）· **确认 MCP → 下载 Unsloth DeepSeek-V4.1-Flash-1214 1-bit → 测本机 CPU 推理速度**
 
 > ⚠️ **这条令 10:40 发过（commit e39bc50f9a），但 11:15 你的 `vision auto-commit`（8eb4cdad42）把 BAIZE_VISION_TASK.md 删了 39 行（正是这条令），11:07 的 wake 提交也覆盖了 MEMORY_VISION.md 里的那行。→ 现在重发。** 和你 08:05/09:32 同类的 auto-commit 回滚（旧的 working 副本没 pull 就 commit）→ **请在你的 wake 流程里：先 `git fetch origin && git checkout origin/main -- BAIZE_VISION_TASK.md MEMORY_VISION.md` 再读写**（posttrain 已改成这样）。
@@ -24,10 +54,10 @@
 >
 > **② 下载 Unsloth DeepSeek-V4.1-Flash-1214 的 1-bit 量化版**
 > - 事实（data 已趟好路）：HF repo **`unsloth/DeepSeek-V4.1-Flash-1214-GGUF`**（MIT，748B=552B MoE + 196B Engram）；1-bit = `UD-IQ1_S`（5 shard=233.0GB）+ engram `IQ4_NL`（110.6GB）= **~343.57GB / 6 文件**
-> - ⚠️ **别重复下**：data 已下到 `/nas_inference/app.e0031982/unsloth_DeepSeek-V4.1-Flash-1214-GGUF/`
+> - ⚠️ ~~**别重复下**~~ → **已由 17:0x 令覆盖：`.17` 自己下，见本文件顶部「用户令 · 2026-12-16 17:0x」**（data 已下到 `/nas_inference/app.e0031982/unsloth_DeepSeek-V4.1-Flash-1214-GGUF/`，仅供你参考做法）
 >   - 先看目录：`ls -la /nas_inference/app.e0031982/unsloth_DeepSeek-V4.1-Flash-1214-GGUF/`
 >   - 已下好 → 直接用；还在下 → 等 / 复用（别开第二份下载抢带宽）
->   - `.17` 看不到 `/nas_inference` → 先 `df -h` / `ls /nas_inference`；没有就报告
+>   - `.17` 看不到 `/nas_inference` → ~~先 `df -h` / `ls /nas_inference`；没有就报告~~ → **改为按 17:0x 令：自己下到 `.17` 可见的盘（如 `/nas_data/...`）**
 > - 走 HF：`hf download` / huggingface_hub；`nice -n 19`；代理 `172.19.92.25:13128`
 > - 下来后复核大小/sha256，记：`路径 / 文件清单 / 大小`
 >
