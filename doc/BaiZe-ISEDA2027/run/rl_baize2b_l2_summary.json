@@ -52,7 +52,7 @@
       "path": "rl_baize2b_runs/baize2b_sft_real_math_code/final",
       "role": "real math SFT + code SFT (14853 GSM8K+MATH + 374 MBPP) -> eval in progress",
       "l2_avg": null,
-      "per_task": {"gsm8k": 0.16, "math": 0.13, "humaneval": null, "mbpp": null, "bbh": null, "mmlu": null},
+      "per_task": {"gsm8k": 0.16, "math": 0.13, "humaneval": 0.31, "mbpp": null, "bbh": null, "mmlu": null},
       "delta_vs_base": null,
       "complete": false
     },
@@ -60,11 +60,11 @@
       "path": "rl_baize2b_runs/baize2b_dapo_200upd_medium/global_step_200",
       "role": "DAPO RL on sft_coldstart (synthetic) -> eval in progress",
       "l2_avg": null,
-      "per_task": {"gsm8k": null, "math": null, "humaneval": null, "mbpp": null, "bbh": null, "mmlu": null},
+      "per_task": {"gsm8k": 0.13, "math": null, "humaneval": null, "mbpp": null, "bbh": null, "mmlu": null},
       "delta_vs_base": null,
       "complete": false
     }
   },
   "conclusion": "改选更张 confirmed: real GSM8K+MATH SFT transfers positively (+3.5pp l2_avg vs base, best 27.0%). Synthetic medium-math SFT and GRPO-on-synthetic are net negative (20.7% / 22.7%). Gap to MiniCPM5-2B (58.5%) remains large; next lever = scale real-data SFT quality/volume (NuminaMath-CoT / MetaMathQA / OpenMathInstruct-2) + code reward.",
-  "generated_at": "2026-12-17 04:2x (wake ~1826)"
+  "generated_at": "2026-12-17 06:0x (wake ~1829)"
 }
