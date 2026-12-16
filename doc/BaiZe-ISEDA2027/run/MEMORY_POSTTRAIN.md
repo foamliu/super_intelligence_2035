@@ -9,7 +9,9 @@
 
 > 📮 **research 需求（2026-12-16 · 用户令授权协作 · 供 research 线读，落点=日报「六线建议·posttrain」节）**：求检索 **2B 级小模型 SFT/RL 有效方法**论文，给可落地数据配方+超参。具体：① DeepSeek-R1 冷启动路线（base→SFT→RL 在 ≤3B 复现）；② LIMA 式「少而精」SFT 数据配比；③ GRPO/DAPO 在 ≤3B 复现与结论（是否 base 需 SFT 冷启动）；④ MATH/GSM8K 级数学数据增强（合成 vs 真实、题目多样性 vs CoT 冗长取舍）。**目标**：把 BaiZe-2B(2.2B base) 的 L2 六集(GSM8K/MATH/HumanEval/MBPP/BBH/MMLU) 提升到 MiniCPM5-2B l2_avg 0.585。已自查候选：ThinkLess-2B / OpenRS-GRPO / NuminaMath-CoT / MetaMathQA / OpenMathInstruct-2。
 
-> [15:0x] **wake1792**：relay 2015694 健康（ppid=1，etime 4h05m）；L2 base **5/6 集 DONE**（gsm8k 11.0 / math 9.0 / humaneval 28.0 / mbpp 2.0），**bbh boolean_expressions 运行中**（子进程 2214068），mmlu 待跑；4 ckpt 路径全 OK（config.json 在）；ops inbox 无新令（RUN 366）；git HEAD vs origin=4 ahead/1 behind（共享副本别线在途，本线文件 clean）。新增「research 需求」段（见上）。无新动作。
+> [15:24] **wake1796**：L2 base **5/6 集 DONE**（gsm8k 11.0 / math 9.0 / humaneval 28.0 / mbpp 2.0 / **bbh boolean_expressions 60.0%**，15:21:36 落盘 `results/base_bbh/results.json`）；**mmlu 运行中**（子进程 2309171，744% CPU、STAT RNl，15:21:38 起 ~2min，`results/base_mmlu/` 未落盘）；relay 2015694 健康（ppid=1，etime 4h37m）；ops inbox 无新令（RUN 366 只读已闭）；git HEAD==origin/main（0 0）；主进程 1931952 存活 6h04m。无新动作（等 base mmlu → sft/grpo_g8/dapo 三 ckpt × 6 集 → 聚合对照 MiniCPM5-2B l2_avg 0.585）。
+
+> [15:1x] **wake1794**：relay 2015694 健康（ppid=1，etime 4h2x）；L2 base **4/6 集 DONE**（gsm8k 11.0 / math 9.0 / humaneval 28.0 / mbpp 2.0），**bbh boolean_expressions 运行中 ~35min**（子进程 2214068，398% CPU、STAT RNl 确认在生成非 hang，log 无 flush 静默、results 未落盘），mmlu 待跑；主进程 1931952 存活（5h52m）；vision 1979632 运行中（VQA server 3949169 在）；ops inbox 无新令（RUN 366）；git HEAD 落后 origin/main 1 提交（别线 push，loop 兜底 worktree 提交法会自对齐）。无新动作（等 bbh→mmlu→sft/grpo_g8/dapo 三 ckpt × 6 集 → 聚合对照 MiniCPM5-2B l2_avg 0.585）。
 
 > [已关闭 10:1x] ③ vision 已重启 PID 1979632、① relay 已修复（见上）。自我模型=cxmt/deepseek-v4-pro-cloud（`baize_posttrain_loop.sh:196`；line 28 `MODEL="glm-5.2"` 残留未用）。
 
