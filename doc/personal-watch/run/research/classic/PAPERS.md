@@ -9,6 +9,8 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
+**本轮快照（r437）**：累计 **911** 条（**r437 · 2026-12-16 18:0x +3 → 911**（承接 r436 的 #906–#908 = 908；B 轨补「点对点分布式哈希与 XOR 度量路由 / 可扩展动态哈希文件索引 / 暗硅与功耗受限多核缩放上限」三处真空白，均非 arXiv、OpenAlex + Crossref + Semantic Scholar 三源被引 + DOI、条目级查重 0 命中；Kademlia PDF 已取核摘要）：#909 Kademlia: A Peer-to-Peer Information System Based on the XOR Metric〔Maymounkov & Mazières〕`10.1007/3-540-45748-8_5`（OA **3507** / CR **1431** / S2 **3772**，IPTPS 2002 pp. 53–65，2002；160-bit 键空间 + XOR 距离对称度量 + k-buckets + 并行异步查询容错；PDF `kpos.pdf` 200/81,047 B 摘要已核；≥500，harness/data/zhulong/pretrain/designflow）· #910 Extendible hashing—a fast access method for dynamic files〔Fagin, Nievergelt, Pippenger & Strong〕`10.1145/320083.320092`（OA **758** / CR **463** / S2 **787**，ACM TODS 4(3):315–344，1979；至多两次页错误 + 动态扩展收缩 + 统一可扩展哈希表与平衡 radix 搜索树；CR 略低按开创范式收；data/designflow/harness/zhulong/pretrain）· #911 Dark silicon and the end of multicore scaling〔Esmaeilzadeh, Blem, St. Amant, Sankaralingam & Burger〕`10.1145/2000064.2000108`（OA **1809** / CR **584** / S2 **2265**，ISCA 2011 pp. 365–376，2011；ITRS+保守器件缩放 + 150+ 处理器 Pareto 前沿；22 nm 21% / 8 nm >50% dark silicon、到 2024 平均加速比仅 7.9×；≥500，designflow/zhulong/pretrain/harness/data/vision））
+
 **本轮快照（r436）**：累计 **908** 条（**r436 · 2026-12-16 15:0x +3 → 908**（承接 r435 的 #903–#905 = 905；B 轨补「混合专家与门控路由起源 / 抽象解释与格不动点静态分析 / SMT 求解器与可验证判定」三处真空白，均非 arXiv、OpenAlex + Crossref + Semantic Scholar 三源被引 + DOI、条目级查重 0 命中）：#906 Adaptive Mixtures of Local Experts〔Jacobs, Jordan, Nowlan & Hinton〕`10.1162/neco.1991.3.1.79`（OA **8206** / CR **4501** / S2 **7717**，Neural Computation 3(1):79–87，1991；多网络系统 + 每个网络学训练集子集 + 门控/误差加权责任；模块化监督网络 / 竞争学习关联版本；元音辨别任务分解；≥500，pretrain/posttrain/harness/data/zhulong）· #907 Abstract interpretation: a unified lattice model for static analysis of programs by construction or approximation of fixpoints〔Cousot & Cousot〕`10.1145/512950.512973`（OA **7934** / CR **4145** / S2 **6920**，POPL '77 pp.238–252，1977；格的抽象语义 + 由构造/逼近不动点做静态分析；`-1515 * 17` 符号域 `{+,-,±}` 示例；≥500，designflow/harness/data/pretrain/posttrain/zhulong）· #908 Z3: An Efficient SMT Solver〔de Moura & Bjørner〕`10.1007/978-3-540-78800-3_24`（OA **10606** / CR **4886** / S2 **9401**，TACAS 2008 LNCS 4963:337–340，2008；高效 SMT 求解器〔贡献据题名/领域公认表述，PDF 未取〕；≥500，harness/designflow/data/zhulong/posttrain/pretrain））
 
 **本轮快照（r435）**：累计 **905** 条（**r435 · 2026-12-16 12:0x +3 → 905**（承接 r434 的 #900–#902 = 902；B 轨补「Fibonacci 堆与摊还分析 / 算术编码与模型-信道分离 / 二分色平衡树统一框架」三处真空白，均非 arXiv、OpenAlex + Crossref + Semantic Scholar 三源被引 + DOI、条目级查重 0 命中）：#903 Fibonacci Heaps and Their Uses in Improved Network Optimization Algorithms〔Fredman & Tarjan〕`10.1145/28869.28874`（OA **3190** / CR **1872** / S2 **3292**〔S2 记年 1984 异常，已标〕，JACM 34(3):596–615，1987；Fibonacci 堆 F-heaps：任意 delete 摊还 O(log n)、其余堆操作摊还 O(1)，非负边 SSSP O(n log n + m) 等；≥500，designflow/harness/data/zhulong/pretrain）· #904 Arithmetic Coding for Data Compression〔Witten, Neal & Cleary〕`10.1145/214762.214771`（OA **3426** / CR **2057** / S2 **3617**，CACM 30(6):520–540，1987；算术编码优于 Huffman：更高压缩、自适应模型更快、模型与信道编码分离；≥500，data/pretrain/harness/designflow/zhulong）· #905 A Dichromatic Framework for Balanced Trees〔Guibas & Sedgewick〕`10.1109/SFCS.1978.3`（OA **847** / CR **332** / S2 **787**，FOCS 1978 pp. 8–21，1978；平衡树统一框架 + 嵌入已知技术 + 自顶向下一趟更新再平衡 + 并发更新；≥500，data/designflow/harness/pretrain/zhulong））
@@ -14816,3 +14818,48 @@
 | 与我们工作的关系 | **harness（主 · 判分/验证 oracle 调用 SMT 时区分 sat/unsat/unknown 与超时；证据链与资源限制口径）/ designflow（主 · 形式等价/属性检查/约束生成类 EDA 题的求解器侧 ground truth）/ posttrain（次 · verifier/约束奖励；LLM 生成规格的可满足性检查）/ pretrain（次 · 配置/约束一致性检查）/ data（次 · 约束/测试数据生成）/ zhulong（次 · 求解器成本与超时口径）**。<b>动作</b>：① harness 把 `unknown/timeout` 与 `unsat` 严格分开；接受判定前要求可核证据（unsat core / proof log / model check / 明确资源限制）；② EDA 形式题固定求解器版本、超时与逻辑片段，报 sat/unsat/unknown 三值分布；③ 与 Lean/Isabelle 等证明内核分工：SMT 找反例/快速判定、内核验证明。 |
 | 首次收录 | **2026-12-16**（r436 · 15:0x） |
 | 核验状态 | OpenAlex **`200`**（10,606；TACAS 2008 LNCS 4963:337–340；2008；2 作者）+ Crossref **`200`**（4,886；2008）+ Semantic Scholar **`200`**（9,401）+ DOI；无 arXiv；**PDF 未取**（Springer 下载返回 HTML；MSR `403`；旧路径 `404`）；摘要未取（OpenAlex/S2 无 abstract）⇒ 贡献仅据题名 + 领域公认表述，未逐字核原文；条目级查重 0（`10.1007/978-3-540-78800-3_24` / `Z3: An Efficient SMT Solver` / `Leonardo de Moura` / `Nikolaj Bjørner` 均 0）。 |
+
+## 909. Kademlia: A Peer-to-Peer Information System Based on the XOR Metric（Maymounkov & Mazières · 分布式哈希表 / XOR 度量路由）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Kademlia: A Peer-to-Peer Information System Based on the XOR Metric |
+| 作者（前 3） | Petar Maymounkov · David Mazières（共 2 位；论文时 **New York University**〔OpenAlex 署名〕） |
+| 年份 | **2002** |
+| 会议 / 期刊 | **IPTPS 2002（First International Workshop on Peer-to-Peer Systems）** pp. 53–65（2002；DOI `10.1007/3-540-45748-8_5`） |
+| 被引数 | **3507**（OpenAlex `200`，查询日 **2026-12-16**；Crossref **1431**；Semantic Scholar **3772**）— ≥500（⚠️ 三源口径不同，禁跨源比较） |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1007/3-540-45748-8_5> |
+| 一句话贡献 | 提出 **Kademlia** 点对点分布式哈希表（DHT）：在 160-bit 节点/键空间用 **XOR 距离**定义对称度量，节点以 **k-buckets** 维护路由表，用**并行异步查询**容忍节点故障并定位节点 / 路由与存储 `<key,value>`；论文声称在故障多发环境下具有可证明的一致性与性能（据论文 PDF 摘要原文；PDF 已取 `https://www.scs.stanford.edu/~dm/home/papers/kpos.pdf`，`HTTP 200` / 81,047 B，`%PDF-` 头 + `pdftotext` 可解析） |
+| 与我们工作的关系 | **harness（主 · 分布式任务/节点发现、去中心化路由、故障容错与并行查询语义；评测集群/worker 发现与重试治理）/ data（主 · 分片键空间、节点/键映射与分布式索引；与 #864 Chord 对照）/ zhulong（次 · 分布式评测调度与成本口径）/ pretrain（次 · 分布式训练 worker/参数分片路由的容错对照）/ designflow（次 · 多 shard 分布式判分时的任务路由与故障转移）**。<b>动作</b>：① 分布式 harness 的节点发现/路由报 `O(log n)` 跳数与并行度、故障节点超时策略；② 与 Chord（#864）同轴对比度量对称性与路由表维护成本；③ 故障节点记 infra 并按失败分类统计，不误记为模型能力。 |
+| 首次收录 | **2026-12-16**（r437 · 18:0x） |
+| 核验状态 | OpenAlex **`200`**（3,507；2002；2 作者）+ Crossref **`200`**（1,431；2002；pp. 53–65）+ Semantic Scholar **`200`**（3,772；IPTPS 2002）+ DOI；无 arXiv；PDF **已取**（`kpos.pdf` 81,047 B，`%PDF-` 头，`pdftotext` 可解析；作者旧页/PDF 邮箱 `{petar,dm}@cs.nyu.edu` 未用作现行联系方式）；条目级查重 0（`Kademlia` / `45748-8_5` / `Maymounkov` / `Mazières` 均 0）。 |
+
+## 910. Extendible hashing—a fast access method for dynamic files（Fagin, Nievergelt, Pippenger & Strong · 可扩展哈希 / 动态文件索引）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Extendible hashing—a fast access method for dynamic files |
+| 作者（前 3） | Ronald Fagin · Jürg Nievergelt · Nicholas J. Pippenger（共 **4** 位，另 H. Raymond Strong；论文时 Ronald Fagin / H. Raymond Strong = IBM Research Lab, San Jose；Jürg Nievergelt = Institut Informatik, Zürich；Nicholas J. Pippenger = IBM T. J. Watson Research Center〔OpenAlex 署名〕） |
+| 年份 | **1979** |
+| 会议 / 期刊 | **ACM Transactions on Database Systems（TODS）** 4(3):315–344（Sep 1979；DOI `10.1145/320083.320092`） |
+| 被引数 | **758**（OpenAlex `200`，查询日 **2026-12-16**；Crossref **463**；Semantic Scholar **787**）— OpenAlex / S2 ≥500；Crossref 463 略低，按「**开创范式 / 方法论常青**」（动态哈希索引经典）收（⚠️ 三源口径不同，禁跨源比较） |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1145/320083.320092> |
+| 一句话贡献 | 提出 **extendible hashing**：一种动态文件访问方法，定位任意唯一键对应数据**至多两次页错误（no more than two page faults）**；结构随数据库增长/收缩而动态扩展与收缩，同时解决「可扩展哈希表」与「平衡 radix 搜索树」两个问题；分析与模拟表明它是平衡树等访问方法的有吸引力的替代（据 OpenAlex 摘要原文；PDF 未取） |
+| 与我们工作的关系 | **data（主 · 动态文件/索引结构、页错误与负载因子口径；与 #895 Huffman、#899 后缀数组、#903 F-heap 等数据结构选型配套）/ designflow（主 · 判分器/台账的确定性动态索引与分桶断言；读放大与页错误可解释）/ harness（主 · 评测状态/工具链缓存与可预测访问代价；把 I/O 放大纳入成本口径）/ zhulong（次 · 存储/索引成本口径与可复现基准）/ pretrain（次 · 大规模语料分片/动态索引的 I/O 成本模型）**。<b>动作</b>：① 动态索引基准同时报页错误/读放大、空间利用率与负载分布，不只报平均查找复杂度；② 判分器/台账使用动态哈希或平衡树需固定桶容量与扩展触发条件，并写成可复跑断言；③ 与 LSM-tree（#698）等写优化结构对比时注明读写负载假设。 |
+| 首次收录 | **2026-12-16**（r437 · 18:0x） |
+| 核验状态 | OpenAlex **`200`**（758；TODS 4(3):315–344；1979；4 作者；**摘要已核**）+ Crossref **`200`**（463；1979-09；4(3):315–344）+ Semantic Scholar **`200`**（787；TODS 1979）+ DOI；无 arXiv；**PDF 未取**（ACM 付费墙）；条目级查重 0（`Extendible hashing` / `320083.320092` / `Fagin` / `Nievergelt` / `Pippenger` 均 0）。 |
+
+## 911. Dark silicon and the end of multicore scaling（Esmaeilzadeh, Blem, St. Amant, Sankaralingam & Burger · 暗硅 / 功耗受限的多核缩放上限）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Dark silicon and the end of multicore scaling |
+| 作者（前 3） | Hadi Esmaeilzadeh · Emily Blem · Renée St. Amant（共 **5** 位，另 Karthikeyan Sankaralingam、Doug Burger；论文时 Esmaeilzadeh = University of Washington；Blem / Sankaralingam = University of Wisconsin-Madison；St. Amant = The University of Texas at Austin；Burger = Microsoft Research〔OpenAlex 署名〕） |
+| 年份 | **2011** |
+| 会议 / 期刊 | **ISCA 2011（Proceedings of the 38th Annual International Symposium on Computer Architecture）** pp. 365–376（2011；DOI `10.1145/2000064.2000108`） |
+| 被引数 | **1809**（OpenAlex `200`，查询日 **2026-12-16**；Crossref **584**；Semantic Scholar **2265**）— ≥500（⚠️ 三源口径不同，另有 IEEE Micro 2012 版 DOI `10.1109/mm.2012.17` 被引 231，不叠计） |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1145/2000064.2000108> |
+| 一句话贡献 | 结合器件缩放（ITRS 投影 + 更保守参数）、单核缩放（150+ 处理器实测的 area/performance 与 power/performance Pareto 前沿）与多核缩放性能模型，建模未来五代工艺下并行负载的加速潜力；结论：无论芯片组织与拓扑（单线程 CPU 式 / 大规模线程 GPU 式，symmetric / asymmetric / dynamic / composed），多核缩放都**受功耗严格限制**——22 nm 已有 **21%** 固定面积芯片必须断电，8 nm 超过 **50%**，到 2024 年平均加速比仅 **7.9×**（据 OpenAlex 摘要原文；PDF 未取） |
+| 与我们工作的关系 | **designflow（主 · 功耗/面积/性能（PPA）上限与硬件成本建模；给 EDA/加速器评测设定合理加速与功耗预算）/ zhulong（主 · 实验硬件与能耗成本口径，避免跨工艺比较绝对加速比）/ pretrain（次 · 训练/推理硬件功耗与吞吐规划、dark-silicon 约束下的加速器选型）/ harness（次 · 工具链/评测集群容量与功耗成本口径）/ data（次 · 大规模数据处理硬件预算）/ vision（次 · 视觉推理加速的功耗/面积预算参照）**。<b>动作</b>：① 加速报告同时报性能、功耗与面积及假设，不只报峰值吞吐；② 容量规划引用功耗受限模型（22 nm 21% / 8 nm >50% dark silicon、7.9× 平均上限），并写清工艺与拓扑假设；③ 不把跨年代/跨工艺绝对加速比直接比较。 |
+| 首次收录 | **2026-12-16**（r437 · 18:0x） |
+| 核验状态 | OpenAlex **`200`**（1,809；ISCA 2011 pp. 365–376；2011；5 作者；**摘要已核**）+ Crossref **`200`**（584；2011-06-04；pp. 365–376）+ Semantic Scholar **`200`**（2,265；ISCA 2011）+ DOI；无 arXiv；**PDF 未取**（ACM 付费墙）；条目级查重 0（`Dark silicon` / `2000064.2000108` / `Esmaeilzadeh` / `Blem` / `St. Amant` / `Sankaralingam` 均 0）。 |

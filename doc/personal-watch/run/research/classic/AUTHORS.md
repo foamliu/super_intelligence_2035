@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-16 18:0x · r437 · 18:00 时窗）**：作者 **1117** 人（编号最大 **1117**，本轮 **+11**：#909 Kademlia → Petar Maymounkov（论文时 New York University〔OpenAlex〕；MIT PDOS 旧页 `https://pdos.csail.mit.edu/~petar/` `200` / 4,853 B 自述 PhD candidate at MIT CSAIL、主页迁 `maymounkov.org`〔本轮 `000` 不可达〕；X `@maymounkov` 已核 `x.com/maymounkov` `200` / 175,467 B，title=`Petar Maymounkov (@maymounkov) / X`；旧页明文 `first name at csail dot mit dot edu` 页面陈旧 ⇒ 只建档、不猜现行地址）· David Mazières（Stanford University 教授；主页 `https://www.scs.stanford.edu/~dm/` `200` / 4,059 B；邮箱仅提供 `addr/` 临时地址反查流程，页面明示 gmail 地址为冒充 ⇒ 无 A 级明文，只建档；主页无 X 外链 ⇒ 不猜）/ #910 Extendible hashing → Ronald Fagin（据 Wikipedia retired IBM Fellow；无 A 级明文现行页 ⇒ 只建档）· Jürg Nievergelt（ETH Zurich〔OpenAlex last known〕；`people.inf.ethz.ch/nievergelt/` 本轮 `404` 页面，无 A 级明文现行邮箱 ⇒ 只建档）· Nicholas J. Pippenger（Harvey Mudd College〔OpenAlex last known；Wikipedia 记 2006 起任教〕；HMC CS 官方 faculty/emeritus 页本轮未检索到其条目，无 A 级明文邮箱 ⇒ 只建档）· H. Raymond Strong（论文时 IBM Research Lab, San Jose〔OpenAlex 署名〕；无 A 级明文现行页 ⇒ 只建档）/ #911 Dark silicon → Hadi Esmaeilzadeh（UC San Diego CSE Associate Professor；官方页 `https://cseweb.ucsd.edu/~hadi/` `200` / 127,625 B，页内明文 `hadi [AT] eng [DOT] ucsd [DOT] edu` 还原 `hadi@eng.ucsd.edu` ⇒ A 级，**已发信 #363**）· Emily Blem（论文时 University of Wisconsin-Madison〔OpenAlex 署名〕；无 A 级明文现行页 ⇒ 只建档）· Renée St. Amant（论文时 The University of Texas at Austin〔OpenAlex 署名〕；无 A 级明文现行页 ⇒ 只建档）· Karthikeyan Sankaralingam（University of Wisconsin-Madison, Mark D. Hill and David A. Wood Professor；官方页 `https://karu.sites.cs.wisc.edu/wiki/` `200` / 24,064 B 页内明文 `karu@cs.wisc.edu` ⇒ A 级，同论文已发 Hadi ⇒ 只建档未发）· Doug Burger（论文时 Microsoft Research〔OpenAlex 署名〕；无 A 级明文现行页 ⇒ 只建档）；X 已核验 **249 → 250**（+1：`@maymounkov`））· 已发信 **361**（本轮 **+1**：**#363 Hadi Esmaeilzadeh**〔#911 Dark silicon，英文 189 词，`hadi@eng.ucsd.edu` A 级，`SENT OK 18:07:33`〕；今日 **11/12**）· 实质回信 **19 封 / 18 位作者**（发出口径 19/361 ≈**5.26%**；IMAP 只读 INBOX **115**〔较 r436 的 114 +1；新增为营销〔高德地图流量预警通知、Facebook 营销〕，非回信/非退信〕，`SINCE 16-Dec-2026` = **8** ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **26** · 无应答(>14d) 32 · 未到期 **281**（#363 +1）⇒ 19+2+1+26+32+281=**361** ✔；回复合计（实质+婉拒）**21 封 / 19 人 ≈5.82%**（21/361）
 > **当前计数（2026-12-16 15:0x · r436 · 15:00 时窗）**：作者 **1106** 人（编号最大 **1106**，本轮 **+6**：#906 Adaptive Mixtures of Local Experts → Robert A. Jacobs（University of Rochester 现 / MIT 论文时〔OpenAlex〕；官方院系页 `https://www.sas.rochester.edu/bcs/people/faculty/jacobs_robert/index.html` `200` / 50,001 B 页内明文 `Rjacobs@ur.rochester.edu` + `mailto:` ⇒ A 级，**已发信 #360**）· Steven J. Nowlan（论文时 University of Toronto〔OpenAlex〕；未核到 A 级明文现行个人页 ⇒ 只建档）/ #907 Abstract Interpretation → Patrick Cousot（NYU Courant Silver Professor / 论文时 Laboratoire d'Informatique de Grenoble〔OpenAlex〕；NYU Contact 页 `https://cs.nyu.edu/~pcousot/contact.html` `200` / 6,882 B despam spans 还原 `pcousot@cs.nyu.edu` ⇒ A 级，**已发信 #361**；主页外链 `@AbsInterpret` 已核但为领域账号、bio 非个人自述 ⇒ 记链接不计个人 X）· Radhia Cousot（论文时 Laboratoire d'Informatique de Grenoble；据 Wikipedia 1947–2014、2014-05-01 逝世 ⇒ 只留史）/ #908 Z3 → Leonardo de Moura（现 AWS Distinguished Scientist / Lean FRO 首席架构师兼联合创始人〔本人主页〕；论文时 Microsoft Research〔OpenAlex〕；本人主页 `https://leodemoura.github.io/` `200` / 35,854 B 明文 `leodemoura0@gmail.com` ⇒ A 级，**已发信 #362**；X `@Leonard41111588` 已核 `x.com/Leonard41111588` `200` / 167,727 B，title=`Leonardo de Moura (@Leonard41111588) / X`，bio=`Distinguished Scientist at AWS, and Chief Architect and co-founder of the Lean FRO`）· Nikolaj Bjørner（Microsoft Research〔OpenAlex〕；MSR 人物页 `200` / 227,006 B HTML 实体编码 `mailto:` 解码 `nbjorner@microsoft.com` ⇒ A 级，同论文已发 de Moura ⇒ 只建档）；Michael I. Jordan #966 增补 #906 并补记 `jordan@cs.berkeley.edu` A 级；Geoffrey E. Hinton #859 增补 #906；X 已核验 **248 → 249**（+1：`@Leonard41111588`；Cousot 主页外链 `@AbsInterpret` 为领域账号、bio 非个人自述，记录但不计））· 已发信 **360**（本轮 **+3**：**#360 Robert A. Jacobs**〔#906 Adaptive Mixtures，英文 179 词，`Rjacobs@ur.rochester.edu` A 级，`SENT OK 15:07:13`〕/ **#361 Patrick Cousot**〔#907 Abstract Interpretation，法文称谓+英文 173 词，`pcousot@cs.nyu.edu` A 级，`SENT OK 15:07:14`〕/ **#362 Leonardo de Moura**〔#908 Z3，葡语称谓+英文 177 词，`leodemoura0@gmail.com` A 级，`SENT OK 15:07:15`〕；今日 **10/12**）· 实质回信 **19 封 / 18 位作者**（发出口径 19/360 ≈**5.28%**；IMAP 只读 INBOX **114**〔较 r435 的 112 +2：msg113 Xinhua Xiao 实质回信 #354（`2612.22175`，中文，≈12.8h）· msg114 Medium 营销；msg109–112 已知营销/OAuth〕，`SINCE 16-Dec-2026` = **6** ⇒ **1 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **26** · 无应答(>14d) 32 · 未到期 **280**（#354 −1；#360–#362 +3）⇒ 19+2+1+26+32+280=**360** ✔；回复合计（实质+婉拒）**21 封 / 19 人 ≈5.83%**（21/360）
 > **当前计数（2026-12-16 12:0x · r435 · 12:00 时窗）**：作者 **1100** 人（编号最大 **1100**，本轮 **+6**：#903 Fibonacci heaps → Michael L. Fredman（Rutgers, The State University of New Jersey〔OpenAlex〕；官方个人页 `https://www.cs.rutgers.edu/~fredman/` `200` / 49 B 页内明文 `my email address: fredman@cs.rutgers.edu` ⇒ A 级，**已发信 #358**）/ #904 Arithmetic Coding → Ian H. Witten（University of Waikato〔OpenAlex〕；staff profile `https://www.waikato.ac.nz/staff-profiles/people/ihw` `200` / 4,238 B 无个人明文邮箱、旧主页 `410` ⇒ 只建档）· Radford M. Neal（University of Toronto〔OpenAlex〕；本人主页 `https://www.cs.utoronto.ca/~radford/` `200` / 2,191 B → Contact 页 `200` / 458 B 明文 `radford@utstat.utoronto.ca` + `radfordneal@gmail.com` ⇒ A 级，**已发信 #359**）· John G. Cleary（University of Waikato〔OpenAlex〕；无 A 级明文现行页 ⇒ 只建档）/ #905 Dichromatic Framework → Leo J. Guibas（现 Stanford / 论文时 Xerox PARC〔OpenAlex〕；个人页 `200` / 404 B 重定向页、无明文邮箱 ⇒ 只建档）· Robert Sedgewick（Princeton Emeritus / 论文时 Brown〔OpenAlex〕；个人页 `200` / 200,585 B 无明文邮箱、且 Princeton 今日已 2 封 ⇒ 只建档）；Robert Endre Tarjan #1083 增补 #903；X 已核验 **248**（+0））· 已发信 **357**（本轮 **+2**：**#358 Michael L. Fredman**〔#903 Fibonacci heaps，英文 185 词，`fredman@cs.rutgers.edu` A 级，`SENT OK 12:03:09`〕/ **#359 Radford M. Neal**〔#904 Arithmetic Coding，英文 186 词，`radford@utstat.utoronto.ca` A 级，`SENT OK 12:03:09`〕；今日 **7/12**）· 实质回信 **18 封 / 17 位作者**（发出口径 18/357 ≈**5.04%**；IMAP 只读 INBOX **112**〔较 r434 的 110 +2：msg111 Ollama 营销、msg112 GitHub OAuth 通知，均非回信/非退信〕，`SINCE 16-Dec-2026` = **4**（msg109 Lambda 营销、msg110 Facebook 营销、msg111 Ollama 营销、msg112 GitHub OAuth）⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **26** · 无应答(>14d) 32 · 未到期 **278**（#358–#359 +2）⇒ 18+2+1+26+32+278=**357** ✔；回复合计（实质+婉拒）**20 封 / 18 人 ≈5.60%**（20/357）
 > **当前计数（2026-12-16 09:0x · r434 · 09:00 时窗）**：作者 **1094** 人（编号最大 **1094**，本轮 **+9**：#900 Notions of Consistency → Kapali P. Eswaran（论文时 IBM Research〔OpenAlex〕；据 Wikipedia CEO of Integrated Informatics；无 A 级明文现行邮箱 ⇒ 只建档）· Jim Gray（论文时 IBM Research；据 Wikipedia 1944–2007 失踪、2012 宣告死亡 ⇒ 只留史）· Irving L. Traiger（论文时 IBM Research；无 A 级明文现行页 ⇒ 只建档）/ #901 Unified Approach → Gary A. Kildall（论文时 Naval Postgraduate School〔OpenAlex〕；据 Wikipedia 1942–1994 已故 ⇒ 只留史）/ #902 SSA Form → Ron K. Cytron（Washington University in St. Louis CSE Professor；主页 `https://www.cse.wustl.edu/~cytron/` `200` / 8,677 B 明文 `cytron@wustl.edu` + `mailto:` ⇒ A 级，**已发信 #356**）· Jeanne Ferrante（UC San Diego CSE Professor Emerita；主页 `https://cseweb.ucsd.edu/~ferrante/` `200` / 2,825 B 明文 `jferrante@ucsd.edu` ⇒ A 级，同论文已发 Cytron ⇒ 只建档未发）· Barry K. Rosen（论文时 IBM Research；无 A 级明文现行邮箱 ⇒ 只建档）· Mark N. Wegman（IBM Fellow/Chief Scientist Software Technology, IBM Research Yorktown Heights；IBM Research 人物页 `https://researcher.watson.ibm.com/researcher/view.php?person=us-wegman` `200` / 83,934 B，`encodedIbmEmail=null`、`twitter=null` ⇒ 无 A 级明文 ⇒ 只建档）· F. Kenneth Zadeck（论文时 Brown University〔OpenAlex〕；现况/无 A 级明文现行邮箱 ⇒ 只建档）；Raymond A. Lorie #1049 已存（增补 #900）；X 已核验 **248**（+0））· 已发信 **355**（本轮 **+2**：**#356 Ron K. Cytron**〔#902 SSA，英文 182 词，`cytron@wustl.edu` A 级，`SENT OK 09:03:28`〕/ **#357 Robert E. Schapire**〔#897 AdaBoost，英文 170 词，`schapire@princeton.edu` A 级，`SENT OK 09:03:31`〕；今日 **5/12**）· 实质回信 **18 封 / 17 位作者**（发出口径 18/355 ≈**5.07%**；IMAP 只读 INBOX **110**〔与 r433 一致、无增〕，`SINCE 13-Dec-2026` = **12**、`SINCE 14-Dec-2026` = **10**、`SINCE 15-Dec-2026` = **5**、`SINCE 16-Dec-2026` = **2**（msg109 Lambda 营销、msg110 Facebook 营销）⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **26** · 无应答(>14d) 32 · 未到期 **276** ⇒ 18+2+1+26+32+276=**355** ✔；回复合计（实质+婉拒）**20 封 / 18 人 ≈5.63%**（20/355）
@@ -14974,3 +14975,146 @@
 | X 账号 | 未找到 X（页面无本人 handle ⇒ 不猜） |
 | 状态 | **待跟踪（只建档；同论文已发 de Moura）** |
 | 备注 | 价值点：**SMT / 程序验证 / 理论求解器** → serves **harness / designflow / posttrain / zhulong**。 |
+
+### 1107. Petar Maymounkov（待跟踪 · 只建档 · Kademlia 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Petar Maymounkov（`语言=英文(判据=姓名族属未命中母语表 + 美国机构 MIT；英文兜底；未发信)`） |
+| 机构 | **MIT CSAIL**（旧页自述 PhD candidate at MIT CSAIL，导师 Jonathan Kelner / Frans Kaashoek；OpenAlex last known MIT）；论文时 **New York University**（OpenAlex 署名） |
+| 代表论文 | Kademlia: A Peer-to-Peer Information System Based on the XOR Metric（**#909**，IPTPS 2002 pp. 53–65，2002，一作） |
+| 邮箱 | 未核到 A 级明文**现行**邮箱（MIT PDOS 旧页 `https://pdos.csail.mit.edu/~petar/` 虽写 `first name at csail dot mit dot edu`，但页面陈旧且主页已迁 `maymounkov.org`〔本轮 `000` 不可达〕⇒ 只建档、不发信） |
+| 主页 | <https://pdos.csail.mit.edu/~petar/>（`200` / 4,853 B，旧页；`http://maymounkov.org` 本轮 `000` 不可达，2026-12-16） |
+| X 账号 | **@maymounkov**（核验：旧页外链 `twitter.com/maymounkov` + `x.com/maymounkov` `200` / 175,467 B，title=`Petar Maymounkov (@maymounkov) / X`，2026-12-16） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**分布式哈希表 / XOR 度量路由 / 故障容错 / 并行异步查询** → serves **harness / data / zhulong / pretrain / designflow**。 |
+
+### 1108. David Mazières（待跟踪 · 只建档 · Kademlia 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | David Mazières（`语言=英文(判据=法语姓名族属 + 美国机构 Stanford；冲突按英文兜底；未发信)`） |
+| 机构 | **Stanford University**（Computer Science 教授；主页 `https://www.scs.stanford.edu/~dm/` `200` / 4,059 B，2026-12-16）；论文时 **New York University**（OpenAlex 署名） |
+| 代表论文 | Kademlia: A Peer-to-Peer Information System Based on the XOR Metric（**#909**，IPTPS 2002 pp. 53–65，2002，二作） |
+| 邮箱 | 无 A 级明文（主页仅提供 `https://www.scs.stanford.edu/~dm/addr/` 提交自己地址换取临时联系地址的流程；页面明示 `prof.davidmazieres@gmail.com` / `hello@davidmazieres.com` 为冒充假地址 ⇒ 不猜、不发） |
+| 主页 | <https://www.scs.stanford.edu/~dm/>（`200` / 4,059 B，2026-12-16） |
+| X 账号 | 未找到 X（主页无 X 外链；不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**分布式系统 / 安全 / 点对点 / 存储** → serves **harness / data / zhulong / designflow**。 |
+
+### 1109. Ronald Fagin（待跟踪 · 只建档 · Extendible hashing 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ronald Fagin（`语言=英文(判据=英语姓名族属 + 美国 IBM 机构；未发信)`） |
+| 机构 | **IBM Research - Almaden**（OpenAlex last known；据 Wikipedia 为 retired IBM Fellow）；论文时 **IBM Research Lab, San Jose**（OpenAlex 署名） |
+| 代表论文 | Extendible hashing—a fast access method for dynamic files（**#910**，ACM TODS 4(3):315–344，1979，一作） |
+| 邮箱 | 未核到 A 级明文现行邮箱（不猜） |
+| 主页 | 未找到 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**动态哈希 / 数据库理论 / 有限模型论 / 知识推理** → serves **data / harness / designflow / zhulong / pretrain**。 |
+
+### 1110. Jürg Nievergelt（待跟踪 · 只建档 · Extendible hashing 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jürg Nievergelt（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + 瑞士机构 ETH Zurich；未发信)`） |
+| 机构 | **ETH Zurich**（OpenAlex last known）；论文时 **Institut Informatik, Zürich**（OpenAlex 署名） |
+| 代表论文 | Extendible hashing—a fast access method for dynamic files（**#910**，ACM TODS 4(3):315–344，1979，二作） |
+| 邮箱 | 未核到 A 级明文现行邮箱（`https://people.inf.ethz.ch/nievergelt/` 本轮 `404` 页面；不猜） |
+| 主页 | 未找到（`people.inf.ethz.ch/nievergelt/` 本轮 404，2026-12-16） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**数据结构 / 算法 / 动态文件索引 / 人机交互** → serves **data / harness / designflow / zhulong**。 |
+
+### 1111. Nicholas J. Pippenger（待跟踪 · 只建档 · Extendible hashing 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Nicholas J. Pippenger（Nick Pippenger；`语言=英文(判据=英语姓名族属 + 美国 Harvey Mudd College；未发信)`） |
+| 机构 | **Harvey Mudd College**（OpenAlex last known；据 Wikipedia 2006 年秋起任教）；论文时 **IBM T. J. Watson Research Center**（OpenAlex 署名） |
+| 代表论文 | Extendible hashing—a fast access method for dynamic files（**#910**，ACM TODS 4(3):315–344，1979，三作） |
+| 邮箱 | 未核到 A 级明文现行邮箱（HMC CS 官方 faculty / emeritus 页本轮未检索到其条目；不猜） |
+| 主页 | 未找到 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**哈希 / 理论计算机科学 / 数据库处理 / 编译器优化** → serves **data / harness / designflow / zhulong / pretrain**。 |
+
+### 1112. H. Raymond Strong（待跟踪 · 只建档 · Extendible hashing 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | H. Raymond Strong（`语言=英文(判据=英语姓名族属 + 美国机构 IBM；未发信)`） |
+| 机构 | 论文时 **IBM Research Lab, San Jose**（OpenAlex 署名）；现况未核到现行个人页 |
+| 代表论文 | Extendible hashing—a fast access method for dynamic files（**#910**，ACM TODS 4(3):315–344，1979，四作） |
+| 邮箱 | 未核到 A 级明文现行邮箱（不猜） |
+| 主页 | 未找到 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**动态文件访问方法 / 存储与数据库** → serves **data / harness / designflow / zhulong**。 |
+
+### 1113. Hadi Esmaeilzadeh（已发信 #363 · Dark silicon 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hadi Esmaeilzadeh（Hadi S. Esmaeilzadeh；`语言=英文(判据=姓名族属未命中母语表 + 美国机构 UCSD；英文兜底；已发信 #363)`） |
+| 机构 | **University of California, San Diego**（CSE Associate Professor；官方页自述 `Halicioğlu Chair in Computer Architecture`；`https://cseweb.ucsd.edu/~hadi/` `HTTP 200` / 127,625 B，2026-12-16）；论文时 **University of Washington**（OpenAlex 署名） |
+| 代表论文 | Dark silicon and the end of multicore scaling（**#911**，ISCA 2011 pp. 365–376，2011，一作） |
+| 邮箱 | **`hadi@eng.ucsd.edu`** / **A 级（despam 还原）**：UC San Diego 本人官方页 `https://cseweb.ucsd.edu/~hadi/` `HTTP 200` / 127,625 B，页内明文 `hadi [AT] eng [DOT] ucsd [DOT] edu`（2026-12-16 核验；已发信 #363，`SENT OK 18:07:33`） |
+| 主页 | <https://cseweb.ucsd.edu/~hadi/>（`200` / 127,625 B，2026-12-16） |
+| X 账号 | 未找到 X（页面无本人 X 外链；不猜） |
+| 状态 | **已发信**（#363，2026-12-16 18:07:33；待回信，未到期） |
+| 备注 | 价值点：**暗硅 / 功耗受限缩放 / 计算机体系结构 / ML 加速器** → serves **designflow / zhulong / pretrain / harness / data / vision**。 |
+
+### 1114. Emily Blem（待跟踪 · 只建档 · Dark silicon 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Emily Blem（`语言=英文(判据=英语姓名族属 + 美国机构 University of Wisconsin-Madison；未发信)`） |
+| 机构 | 论文时 **University of Wisconsin-Madison**（OpenAlex 署名）；未核到 A 级明文现行个人页 |
+| 代表论文 | Dark silicon and the end of multicore scaling（**#911**，ISCA 2011 pp. 365–376，2011，二作） |
+| 邮箱 | 未核到 A 级明文现行邮箱（不猜） |
+| 主页 | 未找到 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**体系结构 / 功耗性能建模 / 暗硅** → serves **designflow / zhulong / pretrain / harness**。 |
+
+### 1115. Renée St. Amant（待跟踪 · 只建档 · Dark silicon 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Renée St. Amant（`语言=英文(判据=姓名族属冲突 + 美国机构 UT Austin；英文兜底；未发信)`） |
+| 机构 | 论文时 **The University of Texas at Austin**（OpenAlex 署名）；未核到 A 级明文现行个人页 |
+| 代表论文 | Dark silicon and the end of multicore scaling（**#911**，ISCA 2011 pp. 365–376，2011，三作） |
+| 邮箱 | 未核到 A 级明文现行邮箱（不猜） |
+| 主页 | 未找到 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**体系结构 / 暗硅 / 硬件设计** → serves **designflow / zhulong / pretrain / harness**。 |
+
+### 1116. Karthikeyan Sankaralingam（待跟踪 · 只建档 · Dark silicon 四作；A 级邮箱已核未发）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Karthikeyan Sankaralingam（Karu Sankaralingam；`语言=英文(判据=姓名族属未命中母语表 + 美国机构 UW-Madison；英文兜底；未发信)`） |
+| 机构 | **University of Wisconsin-Madison**（Mark D. Hill and David A. Wood Professor, Computer Sciences；官方页 `https://karu.sites.cs.wisc.edu/wiki/` `HTTP 200` / 24,064 B，2026-12-16 核验） |
+| 代表论文 | Dark silicon and the end of multicore scaling（**#911**，ISCA 2011 pp. 365–376，2011，四作） |
+| 邮箱 | **`karu@cs.wisc.edu`** / **A 级**（官方页页内明文 `karu@cs.wisc.edu`，`200` / 24,064 B；同论文 #911 已发一作 Hadi Esmaeilzadeh #363 ⇒ 只建档、不重复发） |
+| 主页 | <https://karu.sites.cs.wisc.edu/wiki/>（`200` / 24,064 B，2026-12-16） |
+| X 账号 | 未找到 X（官方页无 X 外链；不猜） |
+| 状态 | **待跟踪（只建档；同论文已发 Hadi #363）** |
+| 备注 | 价值点：**体系结构 / 加速器 / VLSI / 暗硅** → serves **designflow / zhulong / pretrain / harness / data / vision**。 |
+
+### 1117. Doug Burger（待跟踪 · 只建档 · Dark silicon 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Doug Burger（`语言=英文(判据=英语姓名族属 + 美国机构 Microsoft Research；未发信)`） |
+| 机构 | 论文时 **Microsoft Research**（OpenAlex 署名）；未核到 A 级明文现行个人页 |
+| 代表论文 | Dark silicon and the end of multicore scaling（**#911**，ISCA 2011 pp. 365–376，2011，五作） |
+| 邮箱 | 未核到 A 级明文现行邮箱（不猜） |
+| 主页 | 未找到 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**体系结构 / 数据中心硬件 / 加速器 / 暗硅** → serves **designflow / zhulong / pretrain / harness / data / vision**。 |

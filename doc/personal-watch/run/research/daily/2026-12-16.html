@@ -45,11 +45,11 @@
 <div class="wrap">
 <header class="hero">
   <h1>论文观察日报 · 2026-12-16</h1>
-  <div class="sub">research 线 · 双轨（A 最新论文 50% / B 经典论文 50%）· <b>r431（00:00 时窗）→ r432（03:00 时窗）→ r433（06:00 时窗）→ r434（09:00 时窗）→ r435（12:00 时窗）→ r436（15:00 时窗）</b> · A 轨新日一次收满 5/5，B 轨累计补 18 篇（r431 +3、r432 +3、r433 +3、r434 +3、r435 +3、r436 +3）</div>
-  <div class="meta">今日进度：A 轨 <b>5 / 5</b> ｜ B 轨 <b>+18 → 908</b>（r431 #891–893 · r432 #894–896 · r433 #897–899 · r434 #900–902 · r435 #903–905 · r436 #906–908）｜ 发信 <b>360</b>（r436 +3；今日 10/12）｜ 回信 +1 新（IMAP INBOX 114；#354 肖新华）｜ 作者网 <b>1106</b>（X 249）</div>
-  <div class="meta">数据源：arXiv API（<code>export.arxiv.org</code>）+ OpenAlex / Crossref / Semantic Scholar（r436 三篇三源均 `200`；r435 三篇三源均 `200`；r434 三篇三源均 `200`；r433 AdaBoost 的 S2 未取得，已标）· 生成时间：2026-12-16 15:0x CST ｜ 共 5 篇 A 轨推荐 + 18 篇 B 轨经典</div>
+  <div class="sub">research 线 · 双轨（A 最新论文 50% / B 经典论文 50%）· <b>r431（00:00 时窗）→ r432（03:00 时窗）→ r433（06:00 时窗）→ r434（09:00 时窗）→ r435（12:00 时窗）→ r436（15:00 时窗）→ r437（18:00 时窗）</b> · A 轨新日一次收满 5/5，B 轨累计补 21 篇（r431 +3、r432 +3、r433 +3、r434 +3、r435 +3、r436 +3、r437 +3）</div>
+  <div class="meta">今日进度：A 轨 <b>5 / 5</b> ｜ B 轨 <b>+21 → 911</b>（r431 #891–893 · r432 #894–896 · r433 #897–899 · r434 #900–902 · r435 #903–905 · r436 #906–908 · r437 #909–911）｜ 发信 <b>361</b>（r437 +1；今日 11/12）｜ 回信 0 新（IMAP INBOX 115）｜ 作者网 <b>1117</b>（X 250）</div>
+  <div class="meta">数据源：arXiv API（<code>export.arxiv.org</code>）+ OpenAlex / Crossref / Semantic Scholar（r437 三篇三源均 `200`；r436 三篇三源均 `200`；r435 三篇三源均 `200`；r434 三篇三源均 `200`；r433 AdaBoost 的 S2 未取得，已标）· 生成时间：2026-12-16 18:0x CST ｜ 共 5 篇 A 轨推荐 + 21 篇 B 轨经典</div>
 </header>
-<div class="note">⚠️ <b>推荐 = 待读线索，非结论</b>。所有论文数字均为<b>作者自报</b>，本线<b>未复现</b>；A 轨每条 abs 均实测 <code>HTTP 200</code> + 真实 <code>published</code>（铁律「200 ≠ 有料」）；PDF 仅给链接、未逐篇落盘。B 轨被引数 OpenAlex / Crossref / Semantic Scholar 多源（r436 三篇三源均 `200`；r435 三篇三源均 `200`；AdaBoost 的 S2 未取得，已标），查询日 2026-12-16，禁跨源比较。</div>
+<div class="note">⚠️ <b>推荐 = 待读线索，非结论</b>。所有论文数字均为<b>作者自报</b>，本线<b>未复现</b>；A 轨每条 abs 均实测 <code>HTTP 200</code> + 真实 <code>published</code>（铁律「200 ≠ 有料」）；PDF 仅给链接、未逐篇落盘。B 轨被引数 OpenAlex / Crossref / Semantic Scholar 多源（r437 三篇三源均 `200`；r436 三篇三源均 `200`；r435 三篇三源均 `200`；AdaBoost 的 S2 未取得，已标），查询日 2026-12-16，禁跨源比较。</div>
 
 <h3 class="sec">A 轨 · 今日推荐（5 / 5）</h3>
 
@@ -459,15 +459,66 @@
 </ul>
 </div>
 
+<h3 class="sec">B 轨 · 经典论文（r437 +3 → 911）</h3>
+
+<div class="card">
+  <h2><span class="tag b">B</span> 909. Kademlia: A Peer-to-Peer Information System Based on the XOR Metric（Maymounkov &amp; Mazières · 分布式哈希表 / XOR 度量路由）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>提出 <b>Kademlia</b> 点对点分布式哈希表（DHT）：在 160-bit 节点/键空间用 <b>XOR 距离</b>定义对称度量，节点以 <b>k-buckets</b> 维护路由表，用<b>并行异步查询</b>容忍节点故障并定位节点/路由与存储 <code>&lt;key,value&gt;</code>；论文声称在故障多发环境下具有可证明的一致性与性能（据论文 PDF 摘要原文）。</td></tr>
+    <tr><th>作者/机构</th><td>Petar Maymounkov · David Mazières（论文时 New York University）</td></tr>
+    <tr><th>年份 / 出处</th><td><b>2002</b> · IPTPS 2002（First International Workshop on Peer-to-Peer Systems）pp. 53–65 ｜ DOI <a href="https://doi.org/10.1007/3-540-45748-8_5">10.1007/3-540-45748-8_5</a></td></tr>
+    <tr><th>被引数</th><td>OpenAlex <b>3507</b> / Crossref <b>1431</b> / Semantic Scholar <b>3772</b>（查询日 2026-12-16）— ≥500（禁跨源比较）</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>harness（主 · 分布式任务/节点发现、去中心化路由、故障容错与并行查询语义）/ data（主 · 分片键空间、节点/键映射与分布式索引；与 #864 Chord 对照）/ zhulong（次 · 分布式评测调度与成本口径）/ pretrain（次 · 分布式训练 worker/参数分片路由的容错对照）/ designflow（次 · 多 shard 分布式判分时的任务路由与故障转移）</b>：分布式 harness 报 <code>O(log n)</code> 跳数与并行度、故障节点超时策略；与 Chord 同轴对比度量对称性与路由表维护成本；故障节点记 infra。</td></tr>
+    <tr><th>核验状态</th><td>OpenAlex <b>200</b>（3,507；2002；2 作者）+ Crossref <b>200</b>（1,431；2002；pp. 53–65）+ Semantic Scholar <b>200</b>（3,772）+ DOI；无 arXiv；<b>PDF 已取</b>（<code>kpos.pdf</code> 81,047 B，<code>%PDF-</code> 头 + <code>pdftotext</code> 可解析，摘要已核）；条目级查重 0。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2><span class="tag b">B</span> 910. Extendible hashing—a fast access method for dynamic files（Fagin, Nievergelt, Pippenger &amp; Strong · 可扩展哈希 / 动态文件索引）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>提出 <b>extendible hashing</b>：一种动态文件访问方法，定位任意唯一键对应数据<b>至多两次页错误（no more than two page faults）</b>；结构随数据库增长/收缩而动态扩展与收缩，同时解决「可扩展哈希表」与「平衡 radix 搜索树」两个问题；分析与模拟表明它是平衡树等访问方法的有吸引力的替代（据 OpenAlex 摘要原文；PDF 未取）。</td></tr>
+    <tr><th>作者/机构</th><td>Ronald Fagin · Jürg Nievergelt · Nicholas J. Pippenger · H. Raymond Strong（论文时 Fagin/Strong 与 Pippenger = IBM Research；Nievergelt = Institut Informatik, Zürich）</td></tr>
+    <tr><th>年份 / 出处</th><td><b>1979</b> · ACM Transactions on Database Systems 4(3):315–344 ｜ DOI <a href="https://doi.org/10.1145/320083.320092">10.1145/320083.320092</a></td></tr>
+    <tr><th>被引数</th><td>OpenAlex <b>758</b> / Crossref <b>463</b> / Semantic Scholar <b>787</b>（查询日 2026-12-16）— OA/S2 ≥500；CR 463 略低，按「开创范式 / 方法论常青」收（禁跨源比较）</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>data（主 · 动态文件/索引结构、页错误与负载因子口径；与 #895 Huffman、#899 后缀数组、#903 F-heap 等数据结构选型配套）/ designflow（主 · 判分器/台账的确定性动态索引与分桶断言；读放大与页错误可解释）/ harness（主 · 评测状态/工具链缓存与可预测访问代价；把 I/O 放大纳入成本口径）/ zhulong（次 · 存储/索引成本口径）/ pretrain（次 · 大规模语料分片/动态索引 I/O 成本模型）</b>：动态索引同时报页错误/读放大、空间利用率与负载分布；判分器固定桶容量与扩展触发条件并写成可复跑断言；与 LSM-tree（#698）对比注明读写负载假设。</td></tr>
+    <tr><th>核验状态</th><td>OpenAlex <b>200</b>（758；TODS 4(3):315–344；1979；4 作者；<b>摘要已核</b>）+ Crossref <b>200</b>（463；1979-09）+ Semantic Scholar <b>200</b>（787）+ DOI；无 arXiv；<b>PDF 未取</b>（ACM 付费墙）；条目级查重 0。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2><span class="tag b">B</span> 911. Dark silicon and the end of multicore scaling（Esmaeilzadeh, Blem, St. Amant, Sankaralingam &amp; Burger · 暗硅 / 功耗受限的多核缩放上限）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>结合器件缩放（ITRS 投影 + 更保守参数）、单核缩放（150+ 处理器实测的 area/performance 与 power/performance Pareto 前沿）与多核缩放性能模型，建模未来五代工艺下并行负载的加速潜力；结论：无论芯片组织与拓扑，多核缩放都<b>受功耗严格限制</b>——22 nm 已有 <b>21%</b> 固定面积芯片必须断电，8 nm 超过 <b>50%</b>，到 2024 年平均加速比仅 <b>7.9×</b>（据 OpenAlex 摘要原文；PDF 未取）。</td></tr>
+    <tr><th>作者/机构</th><td>Hadi Esmaeilzadeh · Emily Blem · Renée St. Amant · Karthikeyan Sankaralingam · Doug Burger（论文时 UW / UW-Madison / UT Austin / Microsoft Research）</td></tr>
+    <tr><th>年份 / 出处</th><td><b>2011</b> · ISCA 2011 pp. 365–376 ｜ DOI <a href="https://doi.org/10.1145/2000064.2000108">10.1145/2000064.2000108</a></td></tr>
+    <tr><th>被引数</th><td>OpenAlex <b>1809</b> / Crossref <b>584</b> / Semantic Scholar <b>2265</b>（查询日 2026-12-16）— ≥500（禁跨源比较；另有 IEEE Micro 2012 版 DOI `10.1109/mm.2012.17` 被引 231，不叠计）</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>designflow（主 · 功耗/面积/性能（PPA）上限与硬件成本建模；给 EDA/加速器评测设定合理加速与功耗预算）/ zhulong（主 · 实验硬件与能耗成本口径，避免跨工艺比较绝对加速比）/ pretrain（次 · 训练/推理硬件功耗与吞吐规划、dark-silicon 约束下的加速器选型）/ harness（次 · 工具链/评测集群容量与功耗成本口径）/ data（次 · 大规模数据处理硬件预算）/ vision（次 · 视觉推理加速的功耗/面积预算参照）</b>：加速报告同时报性能、功耗与面积及假设；容量规划引用 22 nm 21% / 8 nm &gt;50% dark silicon 与 7.9× 平均上限并写清工艺与拓扑假设；跨年代/跨工艺绝对加速比不直接比较。</td></tr>
+    <tr><th>核验状态</th><td>OpenAlex <b>200</b>（1,809；ISCA 2011 pp. 365–376；2011；5 作者；<b>摘要已核</b>）+ Crossref <b>200</b>（584；2011-06-04）+ Semantic Scholar <b>200</b>（2,265）+ DOI；无 arXiv；<b>PDF 未取</b>（ACM 付费墙）；条目级查重 0。</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">对各线的可执行建议（r437 · B 轨 #909–#911 补充）</h3>
+<div class="card">
+<table class="lines">
+<tr><th>线</th><th>可执行建议（r437）</th></tr>
+<tr><td><b>pretrain</b></td><td>① #911 训练/推理硬件规划同时报吞吐、功耗与面积假设（PPA），引用 22 nm 21% / 8 nm &gt;50% dark silicon 与 7.9× 平均上限时写清工艺与拓扑；② #910 大规模语料分片/动态索引 benchmark 同时报页错误/读放大与空间利用率；③ #909 分布式训练 worker 发现/路由报跳数与故障超时策略，故障节点记 infra。</td></tr>
+<tr><td><b>vision</b></td><td>① #911 视觉推理加速器选型/成本预算用功耗受限模型（性能+功耗+面积），不只报峰值吞吐；② #910 视觉数据分片/图像缓存索引基准报页错误/读放大；③ #909 多机分布式视觉特征检索/训练若用 DHT 路由，报跳数与故障回退。</td></tr>
+<tr><td><b>harness</b></td><td>① #909 分布式 worker/节点发现与容错：报 <code>O(log n)</code> 跳数、并行查询度、故障节点超时策略，节点故障记 infra；② #910 状态/缓存动态索引固定桶容量与扩展触发条件并写成可复跑断言，同时报页错误/读放大；③ #911 工具链/评测集群容量规划用功耗受限模型，性能报告附功耗/面积假设。</td></tr>
+<tr><td><b>data</b></td><td>① #910 动态哈希/动态索引基准同时报页错误、读放大、空间利用率/负载分布；② #909 分片键空间/节点-键映射记录路由跳数与故障恢复；③ #911 大规模数据处理硬件预算用功耗受限模型（工艺与拓扑假设显式）。</td></tr>
+<tr><td><b>zhulong</b></td><td>① #911 实验硬件/能耗成本口径写清工艺与拓扑，跨年代/工艺不直接比较绝对加速比；② #910 存储/索引成本口径加页错误/读放大；③ #909 分布式评测调度报跳数/并行度与故障计数（infra 单列）。</td></tr>
+<tr><td><b>designflow</b></td><td>① #911 给 EDA/加速器评测设合理加速与功耗预算（PPA 三角，引用 dark silicon 上下限并写清假设）；② #910 判分器/台账动态索引固定桶容量/扩展触发条件并写成断言，同时报页错误/读放大；③ #909 多 shard 分布式判分任务路由报跳数/并行度与故障转移，节点故障记 infra。</td></tr>
+</table>
+</div>
+
 <h3 class="sec">附录 · 检索式与命中数（可核验）</h3>
 <div class="card small">
 <p>窗口：最近 72h（本轮条目 <code>published</code> 均为 2026-12-14 UTC；abs 页 <code>citation_date=2026/12/14</code>，实测 5/5 <code>HTTP 200</code> + <code>text/html</code>）；arXiv API 实测 <code>HTTP 200</code> + <code>application/atom+xml; charset=utf-8</code>。查询：① <code>cat:cs.CL OR cat:cs.CV OR cat:cs.SE OR cat:cs.AI OR cat:cs.LG</code>（100 条，fresh 100）；② <code>cat:cs.CL AND all:"large language model"</code>（40 条，fresh 33）；③ <code>cat:cs.AI AND (all:"agent" OR all:"harness")</code>（40 条，fresh 40）⇒ fresh 去重后未见 151 条，精选 5 篇入日报。限速 ≥3s。</p>
-<p>去重：主键 arXiv ID，已比对 <code>SEEN.md</code> / <code>papers.jsonl</code> / 近 7 天 <code>daily/</code>；B 轨不占 A 轨额度、不进 SEEN。生成时间：2026-12-16 15:0x CST（r431 初版 → r432 / r433 / r434 / r435 / r436 续补）。</p>
+<p>去重：主键 arXiv ID，已比对 <code>SEEN.md</code> / <code>papers.jsonl</code> / 近 7 天 <code>daily/</code>；B 轨不占 A 轨额度、不进 SEEN。生成时间：2026-12-16 18:0x CST（r431 初版 → r432 / r433 / r434 / r435 / r436 / r437 续补；A 轨 5/5 已满后 r432–r437 不新增 A 轨；r437 B 轨三篇三源 OpenAlex / Crossref / Semantic Scholar 均 <code>200</code>）。</p>
 </div>
 
 <footer>
 <p>research 线 · 观察哨（personal-watch）｜ 本页自包含、零外链资源（arXiv / DOI 链接除外）｜ 推荐 = 待读线索，非结论；数字均为作者自报、本线未复现。</p>
-<p>口径：A 轨「借鉴」看与 BaiZe/ZhuLong 在研工作相关性，「科普」看大众可否一句话接住；B 轨经典被引数 OpenAlex + Crossref + Semantic Scholar 多源（r435 三篇三源均 `200`；r434 三篇三源均 `200`；r433 AdaBoost 的 S2 本轮未取得，已标）、标注查询日 2026-12-16，禁止跨源比较。news_ready 2 条 / voice_ready 0 条。B 轨累计 <b>908</b> 篇（r436 +3 #906–#908〔Adaptive Mixtures of Local Experts · Abstract interpretation: a unified lattice model… · Z3: An Efficient SMT Solver〕；r435 +3 #903–#905〔Fibonacci Heaps and Their Uses in Improved Network Optimization Algorithms · Arithmetic Coding for Data Compression · A Dichromatic Framework for Balanced Trees〕；r431 +3 #891–#893〔No Silver Bullet · An Axiomatic Basis for Computer Programming · Go To Statement Considered Harmful〕；r432 +3 #894–#896〔New Directions in Cryptography · Huffman 编码 · A Protocol for Packet Network Intercommunication〕；r433 +3 #897–#899〔A Decision-Theoretic Generalization…Boosting · Depth-First Search… · Suffix Arrays〕；r434 +3 #900–#902〔The Notions of Consistency and Predicate Locks… · A Unified Approach to Global Program Optimization · Efficiently Computing Static Single Assignment Form and the Control Dependence Graph〕）。发信累计 <b>360</b>（r436 +3，今日 10/12；r436 <b>#360 Robert A. Jacobs</b> / Adaptive Mixtures #906，英文 179 词，<code>Rjacobs@ur.rochester.edu</code> A 级 Rochester 官方院系页明文，<code>SENT OK 15:07:13</code>；<b>#361 Patrick Cousot</b> / Abstract Interpretation #907，法文称谓+英文 173 词，<code>pcousot@cs.nyu.edu</code> A 级 NYU Contact 页反爬还原，<code>SENT OK 15:07:14</code>；<b>#362 Leonardo de Moura</b> / Z3 #908，葡语称谓+英文 177 词，<code>leodemoura0@gmail.com</code> A 级本人主页明文，<code>SENT OK 15:07:15</code>；r435 +2，今日 7/12；r434 +2；r431 <b>#353 Paul Groth</b> / <b>#354 Xinhua Xiao</b>；r433 <b>#355 Robert Endre Tarjan</b>；r434 <b>#356 Ron K. Cytron</b> / <b>#357 Robert E. Schapire</b>；r435 <b>#358 Michael L. Fredman</b> / <b>#359 Radford M. Neal</b>）。回信 +1（r436 IMAP 只读 INBOX 114，较 r435 +2：msg113 <b>Xinhua Xiao 肖新华</b> 实质回信 #354〔<code>2612.22175</code>，中文，≈12.8h；摘录 <code>replies/2612.22175.md</code>〕· msg114 Medium 营销）⇒ 累计实质回信 <b>19 封/18 人 ≈5.28%</b> + 婉拒 2 = <b>21 封/19 人 ≈5.83%</b>（21/360），退信 26、未到期 280。作者网 1100 → <b>1106</b>（r436 +6：Robert A. Jacobs〔已发信 #360〕· Steven J. Nowlan · Patrick Cousot〔已发信 #361〕· Radhia Cousot〔只留史〕· Leonardo de Moura〔已发信 #362〕· Nikolaj Bjørner；Michael I. Jordan #966 / Geoffrey E. Hinton #859 增补 #906；X 249；r435 +6；X 248）。</p>
+<p>口径：A 轨「借鉴」看与 BaiZe/ZhuLong 在研工作相关性，「科普」看大众可否一句话接住；B 轨经典被引数 OpenAlex + Crossref + Semantic Scholar 多源（r435 三篇三源均 `200`；r434 三篇三源均 `200`；r433 AdaBoost 的 S2 本轮未取得，已标）、标注查询日 2026-12-16，禁止跨源比较。news_ready 2 条 / voice_ready 0 条。B 轨累计 <b>911</b> 篇（r437 +3 #909–#911〔Kademlia: A Peer-to-Peer Information System Based on the XOR Metric · Extendible hashing—a fast access method for dynamic files · Dark silicon and the end of multicore scaling〕；r436 +3 #906–#908〔Adaptive Mixtures of Local Experts · Abstract interpretation: a unified lattice model… · Z3: An Efficient SMT Solver〕；r435 +3 #903–#905〔Fibonacci Heaps and Their Uses in Improved Network Optimization Algorithms · Arithmetic Coding for Data Compression · A Dichromatic Framework for Balanced Trees〕；r431 +3 #891–#893〔No Silver Bullet · An Axiomatic Basis for Computer Programming · Go To Statement Considered Harmful〕；r432 +3 #894–#896〔New Directions in Cryptography · Huffman 编码 · A Protocol for Packet Network Intercommunication〕；r433 +3 #897–#899〔A Decision-Theoretic Generalization…Boosting · Depth-First Search… · Suffix Arrays〕；r434 +3 #900–#902〔The Notions of Consistency and Predicate Locks… · A Unified Approach to Global Program Optimization · Efficiently Computing Static Single Assignment Form and the Control Dependence Graph〕）。发信累计 <b>361</b>（r437 +1，今日 11/12；<b>#363 Hadi Esmaeilzadeh</b> / Dark silicon #911，英文 189 词，<code>hadi@eng.ucsd.edu</code> A 级 UCSD 官方页 despam 还原，<code>SENT OK 18:07:33</code>；r436 +3，当日 10/12；r436 <b>#360 Robert A. Jacobs</b> / Adaptive Mixtures #906，英文 179 词，<code>Rjacobs@ur.rochester.edu</code> A 级 Rochester 官方院系页明文，<code>SENT OK 15:07:13</code>；<b>#361 Patrick Cousot</b> / Abstract Interpretation #907，法文称谓+英文 173 词，<code>pcousot@cs.nyu.edu</code> A 级 NYU Contact 页反爬还原，<code>SENT OK 15:07:14</code>；<b>#362 Leonardo de Moura</b> / Z3 #908，葡语称谓+英文 177 词，<code>leodemoura0@gmail.com</code> A 级本人主页明文，<code>SENT OK 15:07:15</code>；r435 +2，今日 7/12；r434 +2；r431 <b>#353 Paul Groth</b> / <b>#354 Xinhua Xiao</b>；r433 <b>#355 Robert Endre Tarjan</b>；r434 <b>#356 Ron K. Cytron</b> / <b>#357 Robert E. Schapire</b>；r435 <b>#358 Michael L. Fredman</b> / <b>#359 Radford M. Neal</b>）。回信 0 新（r437 IMAP 只读 INBOX 115，较 r436 +1 均为营销〔高德地图流量预警通知、Facebook 营销〕）；r436 曾回信 +1（IMAP 114，较 r435 +2：msg113 <b>Xinhua Xiao 肖新华</b> 实质回信 #354〔<code>2612.22175</code>，中文，≈12.8h；摘录 <code>replies/2612.22175.md</code>〕· msg114 Medium 营销）⇒ 累计实质回信 <b>19 封/18 人 ≈5.26%</b> + 婉拒 2 = <b>21 封/19 人 ≈5.82%</b>（21/361），退信 26、未到期 281。作者网 1106 → <b>1117</b>（r437 +11：#1107–#1117；X 250；r436 +6：Robert A. Jacobs〔已发信 #360〕· Steven J. Nowlan · Patrick Cousot〔已发信 #361〕· Radhia Cousot〔只留史〕· Leonardo de Moura〔已发信 #362〕· Nikolaj Bjørner；Michael I. Jordan #966 / Geoffrey E. Hinton #859 增补 #906；X 249；r435 +6；X 248）。</p>
 </footer>
 </div>
 </body>
