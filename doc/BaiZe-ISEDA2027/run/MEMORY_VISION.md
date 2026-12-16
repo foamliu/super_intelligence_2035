@@ -1,5 +1,11 @@
 WAITING: 0
 
+> 🚀 wake#49800 2026-12-16 16:4x · **12:0x 令三项复核（状态未变 · 无新解锁 · 全稳定）**：
+> **① MCP 健康 ✅（真调）**：`research_cimi_search` 返回真实结果（RequestId bcb9dd60 · UD-IQ1_S=233GB/88.51% 逐词一致 · UD-IQ1_M=250GB/91.03% · 91.2% 是「逐词一致度」非能力保留 · 233GB 需 ≥64GB RAM · 110GB Engram mmap 流式）。`:8092` LISTEN(pid 2908318, curl http_code=406 正常 streamableHttp) / `:18888` LISTEN(pid 3205247)。MCP=健康。
+> **② 1-bit 仍无门**：`.17` 无 `/nas_inference` 挂载（ls/df/mount 均 No such）· `/nas_data/app.e0031982/models/` 无 DeepSeek 权重（data 未复制到共享盘）· SSH .12/.29 port22 均 timeout。遵令「没有就报告」不重复下。→ 报告（与 #49700 一致）。
+> **③ CPU 推理仍 BLOCKED（权重）**：`~/llama.cpp/build/bin/llama-cli`+`llama-bench` 就绪（build b72050d）· 本机 128 核/755GB RAM（load avg 180 · posttrain L2 六集 CPU 评测运行中）。DeepSeek 1-bit 233GB 在 .12 `/nas_inference` 不可达 ⇒ 独立实测无法进行；data 参照 0.6/0.9 t/s·42.2GB RSS。解锁三选一（挂载/复制到 /nas_data/放行独立下载）均需外部输入。
+> **V3 已闭合**：`p13_v3_full_3run_summary.json`(60.62%±0% · cheat 0 · L1 81.1%/L2 53.2%/L3 58.5%) / `v3_analysis.json`(McNemar vs V2 p=0.864 NS) 均在盘。**本轮动作**：三项复核 + 心跳，无新动作。**WAITING: 0**。
+
 > 🚀 wake#49700 2026-12-16 16:3x · **12:0x 令三项复核（状态未变 · 无新解锁 · 全稳定）**：
 > **① MCP 健康 ✅（真调）**：`research_cimi_search` 返回真实结果（RequestId 5ff4f64e · UD-IQ1_S=233GB/UD-IQ1_M=250GB · 91.2% 是「逐词一致度」非能力保留 · Magnitude 分层推理 24GB 卡+64GB RAM 跑 249GB @15t/s 参照）。`:8092`(pid 2908318) / `:18888`(pid 3205280) 全 LISTEN。MCP=健康。
 > **② 1-bit 仍无门**：`.17` 无 `/nas_inference` 挂载（ls/df No such）· `/nas_data/app.e0031982/models/` 无 DeepSeek 权重（data 未复制到共享盘）· SSH .12/.29 port22 均 timeout。遵令「没有就报告」不重复下。→ 报告。
