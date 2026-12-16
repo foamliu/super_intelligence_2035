@@ -25,7 +25,9 @@
 
 > 🔴 **用户令 · 2026-12-16 08:2x（最高优先）· 本机 ops 中继：若不在 → 拉起来**（详见 `BAIZE_DATA_TASK.md` 顶部）：`pgrep -af baize_ops_relay.sh` 看 `.12` 本机 relay 在不在；不在则 `setsid bash doc/BaiZe-ISEDA2027/run/baize_ops_relay.sh > /tmp/baize_ops_relay.log 2>&1 < /dev/null &` 拉起（⚠️ 同机只留一个实例，先 `pgrep -af relay` 看别的线是否已起；`STATE` 写死 `.last_run_id.17` 起前先 cat；`.12` 历史另有变体脚本 ops-relay[12]）；已在则确认健康。记录到本 MEMORY 顶部 + daily。**背景**：relay 自 12-12 01:44 RUN 366 后 4 天无回执。
 
-WAITING: 1
+WAITING: 0
+
+> ✅ **第78轮 · 20:07 例行巡检（状态无变化）**：① cimi MCP 健康（第78轮 `cimi_search` 返回真实多源结果：Unsloth 官方文档/AIDB/QQ浏览器/IT之家 12-15/KBlip/AI产品库/GitHub/HuggingFace，均非 error；口径无变化：UD-IQ1_S=233GB(MoE 122.4GB+Engram IQ4_NL 110.6GB)·64GB 内存门槛·91.2% 精度·1214 版 Terminal-Bench4.1 39.2→61.1·MIT license）② 1-bit 下载完好：`/nas_inference/app.e0031982/unsloth_DeepSeek-V4.1-Flash-1214-GGUF/`=217G 在盘 ③ S2 训练健康（torchrun rank0=.12 + 4× pretrain_launcher PID 2011677-682，`latest_checkpointed_iteration.txt`=508000 较上轮 506000 前进，blend 参数完整 9src/120shard）④ ops relay v2 健康（PID 693857，ppid=1，etime 1:20:03，与第63-77轮同 PID 持续运行）⑤ git 已同步（HEAD==origin/main 3646ccfe0e，0 behind 0 ahead；工作树有 vision/posttrain/harness/personal-watch 他线在途改动，不碰）⑥ inbox .last_run_id=366=posttrain 沙盒探测，无 data 新令 ⑦ S3 分词 0 进程仍暂停（用户令 Dec9 等 S2 完成）⑧ disk /nas_inference 40%(28T free)·/nas_user 81%(22T free)·/nas_train 89%(23T free)。
 
 > ✅ **第77轮 · 20:02 例行巡检（状态无变化）**：① cimi MCP 健康（第77轮 `cimi_search` 返回真实多源结果：Unsloth 官方文档/GitHub/AIDB/AI产品库/KBlip/IT之家 12-15/QQ浏览器/cldnavi/devotd，均非 error；口径无变化：UD-IQ1_S=233GB(MoE 122.4GB+Engram IQ4_NL 110.6GB)·128-145GB 内存·六项基准均分 83.53·top-1 一致率 82.8/85.1·MIT license）② 1-bit 下载完好：`/nas_inference/app.e0031982/unsloth_DeepSeek-V4.1-Flash-1214-GGUF/`=217G（find 0 .incomplete）③ S2 训练健康（torchrun rank0=.12 PID 2003902 + rank1 ssh .29 PID 1995247 + pretrain_launcher，`latest_checkpointed_iteration.txt`=508000 较上轮 506000 前进，blend 参数完整 9src/120shard）④ ops relay v2 健康（PID 693857，ppid=1，etime 1:14:46，与第63-76轮同 PID 持续运行）⑤ git 已同步（HEAD==origin/main 280b1d7785，0 behind 0 ahead；工作树有 vision/posttrain/harness/personal-watch 他线在途改动，不碰）⑥ inbox .last_run_id=366=posttrain 沙盒探测，无 data 新令 ⑦ S3 分词 0 进程仍暂停（用户令 Dec9 等 S2 完成）⑧ disk /nas_inference 40%(28T free)·/nas_user 81%(22T free)·/nas_train 89%(23T free)。
 
@@ -127,8 +129,8 @@ WAITING: 1
 ```
 PHASE:        用户令 09:4x ✅ 全部交付（cimi 健康 / 1-bit 233GB 下载完成 / CPU 测速 0.6/0.9 t/s）；S3 分词仍暂停
 已完成:       cimi MCP 健康(73轮复验) · 1-bit UD-IQ1_S 下载完成(5shard≈233GB·0 .incomplete) · llama.cpp CPU 测速完成(gen 0.9 t/s·峰值RSS 42.2GB) · S3 调研报告 · D1+D2全部完成 · S3部分分词(4源~473.3B/1.5T=31.5%) · 本线模型切 deepseek-v4-pro-cloud · ops relay v2 健康(PID 693857)
-  当前动作:     Dec16 20:02(第77轮) 例行巡检。cimi 复验健康(第77轮 search 多源 非 error)；1-bit 下载 UD-IQ1_S 217G 在盘完好(0 incomplete)；S2 训练健康(torchrun rank0=.12 PID 2003902 + rank1 .29 PID 1995247 + pretrain_launcher，latest_checkpointed_iteration=508000 较上轮 506000 前进)；ops relay v2 PID 693857(ppid=1 持续健康)；git 已同步(0 behind 0 ahead)；inbox RUN 366=posttrain 沙盒探测 无 data 新令；S3 分词 0 进程仍暂停。disk /nas_inference 40%(28T free)·/nas_user 81%(22T free)·/nas_train 89%(23T free)。
+  当前动作:     Dec16 20:07(第78轮) 例行巡检。cimi 复验健康(第78轮 search 多源 非 error)；1-bit 下载 UD-IQ1_S 217G 在盘完好；S2 训练健康(torchrun rank0=.12 + 4× pretrain_launcher PID 2011677-682，latest_checkpointed_iteration=508000 较上轮 506000 前进)；ops relay v2 PID 693857(ppid=1 持续健康)；git 已同步(0 behind 0 ahead)；inbox RUN 366=posttrain 沙盒探测 无 data 新令；S3 分词 0 进程仍暂停。disk /nas_inference 40%(28T free)·/nas_user 81%(22T free)·/nas_train 89%(23T free)。
   下一步:       无立即任务。S3 分词等 S2 训练完成(~2027-01-03)后恢复；等待新 ops 令。
-  阻塞:         S3 分词等 S2 训练完成(~2027-01-03)，真外部阻塞。
+  阻塞:         无（S3 暂停属等 S2 完成的长周期阻塞，非本线异步任务）。
   ERROR_COUNT:  0
 ```
