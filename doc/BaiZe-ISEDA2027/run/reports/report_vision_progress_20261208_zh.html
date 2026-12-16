@@ -54,12 +54,12 @@
 
 <h1>BaiZe Vision 线 · 进展 / 卡点 / 计划报告</h1>
 <p class="meta">
-  报告版本：v505 · 生成时间：2026-12-14 17:30<br>
+  报告版本：v506 · 生成时间：2026-12-16 13:30<br>
   目标论文：NeurIPS 2027 · <code>6_domain_rl.tex</code>（Domain Adaptation: Waveform Understanding）<br>
   基座模型：Qwen3.5-2B（1.88B）+ LoRA（r=16, ~10.9M trainable）<br>
   GPU：.17 GPU6-7（vision 线自有）· 不碰 GPU0-3（sglang）<br>
   评测集：<code>waveform_vqa_bench/</code>（120 题 → V2 扩展 313 题 → V3 扩展 513 题 · 18+ 技能 · 3 层级）<br>
-  🔄 当前：V3 eval（513 题 × 3-run）<strong>重跑中</strong>（run 1 ✅ 60.62% · run 2 ✅ 60.62%（日志确认 · 磁盘文件被覆盖需重跑）· run 3 @ 125/513 · ETA ~18:50）· 原始 0% 诊断为<strong>瞬时故障</strong>（server 现已恢复正常）
+  ✅ 当前：V3 eval（513 题 × 3-run）<strong>已完成</strong>（3-run 全部 60.62% = 311/513 完全一致 · run 2 磁盘损坏已重跑修复）· McNemar vs V2（313 共同题）p=0.864 NS Δ=0.00pp · 原始 0% 诊断为<strong>瞬时故障</strong>（不计入能力结论）
 </p>
 
 <div class="toc">
@@ -73,7 +73,7 @@
     <li><a href="#p14">五b、P14 Hard-Skill SFT — 负结果 · 3-run 完成（71.88% ± 0%）</a></li>
     <li><a href="#p12">六、P12 DPO 最终结果</a></li>
     <li><a href="#v2">七、V2 扩展评测集（313 题）</a></li>
-    <li><a href="#v3">七b、V3 扩展评测集（513 题）— infra 失败 · 待修复重跑</a></li>
+    <li><a href="#v3">七b、V3 扩展评测集（513 题）— ✅ 3-run 完成（60.62% ± 0% · McNemar vs V2 p=0.86 NS）</a></li>
     <li><a href="#blockers">八、卡点与阻塞</a></li>
     <li><a href="#plan">九、下一步计划</a></li>
     <li><a href="#paper">十、论文回填状态</a></li>
@@ -98,7 +98,7 @@
   </div>
   <div class="card card-red stat">
     <div class="num red">2</div>
-    <div class="label">infra 阻塞（.75 + 36.15 不可达）<br>VQA server 正常 · V3 eval run 3 @ 125/513</div>
+    <div class="label">infra 阻塞（.75 + 36.15 不可达）<br>VQA server 正常 · V3 eval 已完成 ✅</div>
   </div>
   <div class="card card-purple stat">
     <div class="num" style="color:var(--purple)">313</div>
@@ -108,9 +108,9 @@
     <div class="num red">P14</div>
     <div class="label">Hard-Skill SFT · 负结果 ✅<br>71.88% ± 0%（3-run 完成 · 完全一致）<br>vs P13 72.84% · McNemar p=0.72 NS<br>4 个目标技能全部退化 · 救援—遗忘 trade-off 确认</div>
   </div>
-  <div class="card card-yellow stat">
-    <div class="num yellow">V3</div>
-    <div class="label">513 题扩展评测集 · 🔄 <strong>重跑中</strong>（run 1 ✅ 60.62% · <strong>run 2 ~416/513</strong> · 0 fail · ETA ~18:37）<br>V2(313) + 200 新硬技能题<br>P13 adapter · 3-run 重跑中（server 已恢复正常）<br>原始 0% = 瞬时 infra 故障（不计入能力结论）</div>
+  <div class="card card-green stat">
+    <div class="num green">60.62%</div>
+    <div class="label">V3 513 题扩展评测集 · ✅ <strong>3-run 完成</strong><br>60.62% ± 0%（311/513 × 3 完全一致）<br>McNemar vs V2（313 共同题）p=0.864 NS Δ=0.00pp<br>200 新硬技能题仅 41.50% · 硬骨头确认能力底线</div>
   </div>
 </div>
 
@@ -709,10 +709,10 @@
   </p>
 </div>
 
-<h2 id="v3">七b、V3 扩展评测集（513 题）— 🔄 重跑中（run 1 ✅ 60.62% · run 2 ~416/513）</h2>
+<h2 id="v3">七b、V3 扩展评测集（513 题）— ✅ 3-run 完成（60.62% ± 0% · McNemar vs V2 p=0.86 NS）</h2>
 
-<div class="card card-yellow">
-  <h3>V3 = V2（313 题）+ 200 新硬技能题 · run 1 完成 60.62% · run 2 进行中（357/513）</h3>
+<div class="card card-green">
+  <h3>V3 = V2（313 题）+ 200 新硬技能题 · 3-run 全部完成 60.62% · 泛化性验证通过</h3>
   <table>
     <tr><th>项</th><th>详情</th></tr>
     <tr><td>规模</td><td><strong>513 题</strong>（V2 313 + 200 新题）</td></tr>
@@ -723,25 +723,30 @@
     <tr><td>eval 配置</td><td>3-run · 8 workers · seed=42 · VQA server port :30017 · GPU7（CUDNN disabled）</td></tr>
     <tr><td>原始状态</td><td class="red">🔴 <strong>infra 失败</strong> · 3-run 全部完成但 0%（1539/1539 查询返回 ERR · 空预测）· <strong>不计入能力结论</strong></td></tr>
     <tr><td>根因诊断（2026-12-14 13:1x）</td><td><strong>瞬时故障</strong>，非永久性 server 损坏。手动验证 VQA server <code>/vqa</code> 端点：<code>image_path</code> 和 <code>image_b64</code> 两种方式均返回 HTTP 200 + 有效答案（10.4s/query）。原始 0% 的根因推测：V3 eval 运行期间 server 处于异常状态（CUDNN disabled 路径在长运行后可能挂起），但 server 后续已自行恢复。</td></tr>
-    <tr><td>重跑状态</td><td class="green">🔄 <strong>重跑中</strong>（PID 4135872 · 2026-12-14 13:12 启动）· <strong>run 1 ✅ 完成：60.62% = 311/513</strong>（文件已备份 .bak）· <strong>run 2 ✅ 完成：60.62% = 311/513</strong>（日志确认 · ⚠️ 磁盘文件被覆盖为空 pred · 需重跑）· <strong>run 3 @ 125/513</strong> · avg ~95s/query · 0 fail · VQA server 持续 200 · ETA ~18:50（run 3 剩 ~1h）</td></tr>
+    <tr><td>重跑状态</td><td class="green">✅ <strong>3-run 全部完成</strong>：run 1 = <strong>60.62%</strong>（311/513 · 12-14 15:09）· run 3 = <strong>60.62%</strong>（311/513 · 12-14 18:36）· run 2 = <strong>60.62%</strong>（311/513 · 12-16 12:08 重跑修复磁盘损坏）· 3-run 完全一致（VQA server 确定性输出）· cheat_rate=0</td></tr>
+    <tr><td>最终 3-run</td><td><strong>60.62% ± 0%</strong>（run_accuracies = [0.6062, 0.6062, 0.6062] · <code>finalize_v3.py</code> 重建）</td></tr>
+    <tr><td>McNemar vs V2</td><td><strong>313 共同题 · p=0.8638 NS · Δ=0.00pp</strong>（b=17 V2 fail→V3 pass · c=17 V2 pass→V3 fail · 完全对称）· <strong>P13 在 V2 313 题上无任何退化</strong>（72.84% → 72.84%）</td></tr>
+    <tr><td>V3-only 新题</td><td><strong>200 新硬技能题 · 41.50%</strong>（83/200）· 显著低于 V2 原题的 72.84% · 证实新题刻意命中了 P13 的弱项</td></tr>
     <tr><td>run 1 分层结果</td><td><strong>L1: 81.05%</strong>（77/95）· <strong>L2: 53.23%</strong>（107/201）· <strong>L3: 58.53%</strong>（127/217）</td></tr>
     <tr><td>run 1 硬骨头技能</td><td>amplitude_pp: <strong>39.02%</strong>（32/82）· protocol_ack: <strong>28.07%</strong>（16/57）· duty_cycle: <strong>50.00%</strong>（38/76）· glitch_position: <strong>57.75%</strong>（41/71）</td></tr>
     <tr><td>run 1 强项技能</td><td>freq_ratio / period_compare / freq_compare / rise_edge_count / fall_edge_count / glitch_detect: <strong>100%</strong> · period_read: 92.31% · cycle_count: 87.10% · setup_violation: 88.00%</td></tr>
-    <tr><td>落盘</td><td>run 1 结果已落盘：<code>p13_v3_full_run1_{pertask,scored,summary}.json</code>（已备份 .bak）· run 2 磁盘文件被覆盖为空 pred（<code>rerun_v3_run2.py</code> 就绪 · run 3 完成后重跑）· run 3 进行中</td></tr>
+    <tr><td>落盘</td><td><code>p13_v3_full_run{1,2,3}_{pertask,scored,summary}.json</code>（3-run 完整）· <code>p13_v3_full_3run_{summary,pertask}.json</code>（<code>finalize_v3.py</code> 重建）· <code>v3_analysis.json</code>（<code>v3_analysis.py</code>）· <code>rerun_v3_run2.py</code></td></tr>
   </table>
 </div>
 
 <div class="card card-green">
-  <h3>run 1 初步分析</h3>
+  <h3>最终分析（3-run 完成 · McNemar vs V2）</h3>
   <p>
-    V3 扩展到 513 题后，P13 adapter 在 run 1 取得 <strong>60.62%</strong>（311/513）。与 V2（313 题）的 72.84% 相比，整体准确率下降是预期行为——V3 新增的 200 题针对 4 个硬骨头技能（amplitude_pp / protocol_ack / duty_cycle / glitch_position），这些技能本身就是 P13 的弱项。<br><br>
+    V3 扩展到 513 题后，P13 adapter 取得 <strong>60.62% ± 0%</strong>（311/513 × 3 完全一致）。与 V2（313 题）的 72.84% 相比，整体准确率下降是预期行为——V3 新增的 200 题针对 4 个硬骨头技能（amplitude_pp / protocol_ack / duty_cycle / glitch_position），这些技能本身就是 P13 的弱项。<br><br>
     <strong>关键观察</strong>：<br>
-    ① L1（识别类）81.05% 仍然强健，说明基础波形识读能力扎实；<br>
-    ② L2（测量类）53.23% 最低，主要被 amplitude_pp（39.02%）和 duty_cycle（50%）拖低——这些需要精确连续值感知，是 2B 模型的真实能力缺口；<br>
-    ③ L3（推理类）58.53% 中等，protocol_ack（28.07%）是最大短板——需要多信号协议推理；<br>
-    ④ 6 个技能维持 100%（freq_ratio / period_compare / freq_compare / rise/fall_edge_count / glitch_detect），说明 SFT 在这些技能上的学习是稳健的；<br>
-    ⑤ amplitude_read 82.61%（19/23）vs amplitude_pp 39.02%（32/82）——读单点振幅可以，但峰峰值测量困难，印证了「连续值精确感知」是能力底线。<br><br>
-    <strong>结论</strong>：run 1 结果符合预期，硬骨头技能在更大题量下暴露出更稳定的能力画像。等待 3-run 完成后做正式 McNemar vs V2 + 技能级对比分析。
+    ① <strong>泛化性验证通过</strong>：McNemar 在 313 共同题上 p=0.8638 NS，Δ=0.00pp（b=17, c=17 完全对称）——P13 在 V2 原题上表现完全不变（72.84%），3-run 确定性输出确认了稳定性，无任何回归；<br>
+    ② <strong>200 新硬技能题仅 41.50%</strong>（83/200），显著低于原题的 72.84%，证明新题精确命中了 P13 的能力短板（protocol_ack 新题 24.32% / amplitude_pp 新题 32.20% / duty_cycle 新题 46.15%）；<br>
+    ③ L1（识别类）81.05% 仍然强健，说明基础波形识读能力扎实；<br>
+    ④ L2（测量类）53.23% 最低，主要被 amplitude_pp（39.02%）和 duty_cycle（50%）拖低——这些需要精确连续值感知，是 2B 模型的真实能力缺口；<br>
+    ⑤ L3（推理类）58.53% 中等，protocol_ack（28.07%）是最大短板——需要多信号协议推理；<br>
+    ⑥ 6 个技能维持 100%（freq_ratio / period_compare / freq_compare / rise/fall_edge_count / glitch_detect），说明 SFT 在这些技能上的学习是稳健的；<br>
+    ⑦ amplitude_read 82.61%（19/23）vs amplitude_pp 39.02%（32/82）——读单点振幅可以，但峰峰值测量困难，印证了「连续值精确感知」是能力底线。<br><br>
+    <strong>结论</strong>：V3 513 题 3-run 完成，<strong>60.62% ± 0%</strong>。核心结论有二：(1) P13 的泛化性稳健——在 313 原题上零退化（p=0.86 NS）；(2) 硬骨头技能（protocol_ack / amplitude_pp / duty_cycle）在更大题量下暴露出更稳定的能力画像，进一步确认这是 2B 模型的真实能力底线而非统计噪声。
 
 <div class="card card-green">
   <h3>修复确认</h3>
@@ -769,14 +774,14 @@
 <h2 id="blockers">八、卡点与阻塞</h2>
 
 <div class="card card-yellow">
-  <h3>Infra 阻塞 0：VQA server 推理超时（已诊断 · 🔄 重跑中）</h3>
+  <h3>Infra 阻塞 0：VQA server 推理超时（已修复 ✅）</h3>
   <table>
     <tr><th>项</th><th>详情</th></tr>
     <tr><td>现象</td><td>V3 eval 3-run 全部 0%（1539/1539 查询 ERR · 空预测）· VQA server /health 返回 ready=true 但 /vqa 推理无响应</td></tr>
     <tr><td>server</td><td>PID 3949169 · GPU7 · 6200 MiB · CUDNN disabled · <code>sft_p13_balanced_adapter</code></td></tr>
     <tr><td>诊断（2026-12-14 13:1x）</td><td><strong>瞬时故障</strong>。手动验证 server <code>/vqa</code> 端点恢复正常：image_path 和 image_b64 均返回 HTTP 200 + 有效答案（10.4s）。server 日志确认重跑期间持续 200 响应。</td></tr>
     <tr><td>分类</td><td><strong>infra 失败</strong>（铁律 2 · 非能力问题）· V3 0% <strong>不计入能力结论</strong></td></tr>
-    <tr><td>修复</td><td class="green">✅ <strong>已修复</strong>（server 自行恢复）· V3 eval 重跑中（PID 4135872 · 13:12 启动）· <strong>run 1 ✅ 60.62%（311/513）</strong> · <strong>run 2 ✅ 60.62%</strong>（日志确认 · 磁盘文件损坏需重跑）· <strong>run 3 @ 125/513</strong> · 0 fail · VQA server 持续 200 · ETA ~18:50</td></tr>
+    <tr><td>修复</td><td class="green">✅ <strong>已修复并完成重跑</strong>：run 1 ✅ 60.62%（311/513）· run 3 ✅ 60.62%（311/513）· run 2 磁盘文件损坏后 12-16 重跑 ✅ 60.62%（311/513）· 3-run 完全一致 · <code>finalize_v3.py</code> + <code>v3_analysis.py</code> 已完成</td></tr>
   </table>
 </div>
 
@@ -830,13 +835,13 @@
 
 <h2 id="plan">九、下一步计划</h2>
 
-<div class="card card-red">
-  <h3>当前状态：P0-P14 实验链闭合 · 论文回填 ✅ · V3 eval 重跑中（run 1 ✅ 60.62% · run 2 ✅ 60.62% 文件损坏需重跑 · run 3 @ 125/513）</h3>
+<div class="card card-green">
+  <h3>当前状态：P0-P14 实验链闭合 · 论文回填 ✅ · V3 扩展评测集 3-run 完成（60.62% ± 0% · McNemar vs V2 p=0.86 NS）</h3>
   <ol>
     <li><strong>P14 Hard-Skill SFT 3-run 完成</strong>：225/313 = 71.88% ± 0%（3-run 完全一致，VQA server 确定性输出）· vs P13 72.84% · McNemar p=0.7201 NS · <strong>预注册判据未满足</strong>。4 个目标技能全部退化（protocol_ack -20pp / glitch_position -16.7pp / amplitude_pp -8.7pp / duty_cycle -2.7pp），部分非目标技能改善（freq_ratio +22.2pp / fall_edge_count +11.1pp）。</li>
     <li><strong>P14 论文回填 ✅</strong>：<code>6_domain_rl.tex</code> 新增 P14 行 + 叙事段 + Honest status 更新。Clean compile：0 undefined 0 error ✅。</li>
     <li><strong>结论</strong>：P0→P14 实验链闭合：<strong>SFT（P7/P13）是最有效方法，RL（GRPO/DPO/VA-SPO）和 targeted SFT（P14）均未突破天花板</strong>。硬骨头技能是 2B 模型的真实能力底线。</li>
-    <li><strong>🔄 V3 eval 重跑中</strong>：<strong>run 1 ✅ 完成 60.62%（311/513）</strong> · L1=81.05% / L2=53.23% / L3=58.53% · <strong>run 2 ✅ 完成 60.62%</strong>（日志确认 · ⚠️ 磁盘文件被覆盖需重跑）· <strong>run 3 @ 125/513</strong> · 0 fail · VQA server 正常 · ETA ~18:50。run 3 完成后：① 跑 <code>rerun_v3_run2.py</code> 重跑 run 2（~1.7h）→ ② 跑 <code>v3_analysis.py</code>（McNemar vs V2 313 共同题 + 技能级分析）→ ③ 更新报告与论文。</li>
+    <li><strong>✅ V3 eval 3-run 完成</strong>：<strong>60.62% ± 0%</strong>（311/513 × 3 完全一致）· L1=81.05% / L2=53.23% / L3=58.53% · McNemar vs V2（313 共同题）p=0.8638 NS Δ=0.00pp · 200 新硬技能题 41.50% · cheat_rate=0。run 2 磁盘损坏已重跑修复，<code>finalize_v3.py</code> + <code>v3_analysis.py</code> 已完成。</li>
   </ol>
 </div>
 
@@ -851,12 +856,12 @@
 </div>
 
 <div class="card card-yellow">
-  <h3>中期（V3 eval 修复重跑 + 方法探索）</h3>
+  <h3>中期（V3 eval 已完成 ✅ + 方法探索）</h3>
   <ol>
-    <li><strong>🔴 修复 VQA server 并重跑 V3 eval</strong>：kill 当前故障 server → GPU6 重启 → 手动验证单查询 → 重跑 513 题 × 3-run。完成后做 McNemar vs V2（313 共同题）+ 技能级分析（尤其 4 个硬骨头技能在新题量下的表现）+ 更新报告与论文。</li>
-    <li><strong>评测集继续扩展</strong>：V3（513 题）完成后，可根据硬骨头技能表现决定是否进一步扩大或调整技能分布。</li>
+    <li><strong>✅ V3 eval 已完成</strong>：513 题 × 3-run = 60.62% ± 0% · McNemar vs V2（313 共同题）p=0.86 NS Δ=0.00pp（无退化）· 200 新硬技能题 41.50%。<code>finalize_v3.py</code> + <code>v3_analysis.py</code> 已跑，<code>v3_analysis.json</code> 落盘。</li>
+    <li><strong>评测集继续扩展</strong>：V3（513 题）已完成。可进一步扩大或调整技能分布（当前硬骨头技能 protocol_ack 57 题 / amplitude_pp 82 题 / duty_cycle 76 题已较充足）。</li>
     <li><strong>方案 A/F 启动</strong>（待 .75 + 36.15 恢复）：通过 HSPICE/FineSim 生成真实 SPICE 仿真波形 -> PNG，覆盖模拟信号场景（L1/L2/L3），缩小合成->真实 gap。方法论比较报告已就绪。</li>
-    <li><strong>硬骨头技能攻关</strong>：duty_cycle / high_time_fraction / amplitude_read / protocol_ack 是 SFT 也难以覆盖的能力缺口。可探索：
+    <li><strong>硬骨头技能攻关</strong>：protocol_ack（28.07%）/ amplitude_pp（39.02%）/ duty_cycle（50%）是 SFT 也难以覆盖的能力缺口。可探索：
       <ul>
         <li>针对性合成更多此类技能的训练数据</li>
         <li>工具增强路径（让模型调用波形分析工具辅助测量）</li>
@@ -922,6 +927,8 @@
     <tr><td>P13 vs P7 p=0.003</td><td>313 共同题 / McNemar exact binomial</td><td><code>p13_mcnemar_analysis.json</code></td><td><code>p13_mcnemar_analysis.py</code></td></tr>
     <tr><td>P14 V2 71.88%</td><td>P14 adapter / 313 题 / 3-run 完全一致 / port 30016</td><td><code>p14_v2_full_3run_summary.json</code></td><td><code>stage3_p14_hardskill.py</code></td></tr>
     <tr><td>P14 vs P13 p=0.72</td><td>313 共同题 / McNemar exact binomial</td><td><code>p14_vs_p13_comparison.json</code></td><td><code>stage3_p14_hardskill.py</code> 内嵌</td></tr>
+    <tr><td>P13 V3 60.62%</td><td>P13 adapter / 513 题 / 3-run 完全一致 / port 30017</td><td><code>p13_v3_full_3run_summary.json</code></td><td><code>finalize_v3.py</code></td></tr>
+    <tr><td>P13 V3 vs V2 p=0.864</td><td>313 共同题 / McNemar exact binomial</td><td><code>v3_analysis.json</code></td><td><code>v3_analysis.py</code></td></tr>
   </table>
 </div>
 
@@ -960,12 +967,12 @@
 
 <hr style="border:0;border-top:1px solid var(--border);margin:24px 0">
 <p class="dim" style="text-align:center">
-  BaiZe Vision 线 · 2026-12-14 · 报告 v505<br>
+  BaiZe Vision 线 · 2026-12-16 · 报告 v506<br>
   所有数字可追到落盘 JSON / log / 脚本 · cheat_rate=0 · 负结果照写 · infra 失败不计入能力结论<br>
   V2 扩展评测集（313 题）：Baseline 20.34%±0.18% · P7 SFT 67.41%±0% · McNemar p≈0 *** ·
   P13 Balanced SFT 3-run = 72.84% ± 0%（完全一致）· vs P7 p=0.003 ** 🔴 首次显著超越 · 预注册判据满足 ✅<br>
   P14 Hard-Skill SFT 3-run = 71.88% ± 0%（225/313 × 3 完全一致）· vs P13 p=0.72 NS · Δ=-0.96pp · <strong>预注册判据未满足 ❌</strong> · 4 目标技能全退化 · P0-P14 实验链闭合 ✅<br>
-  🔄 V3 扩展评测集（513 题 = V2 313 + 200 新硬技能题）3-run <strong>重跑中</strong>（run 1 ✅ <strong>60.62%</strong> = 311/513 · run 2 ✅ <strong>60.62%</strong>（磁盘文件损坏需重跑）· run 3 @ 125/513 · ETA ~18:50）
+  ✅ V3 扩展评测集（513 题 = V2 313 + 200 新硬技能题）3-run <strong>完成</strong>：<strong>60.62% ± 0%</strong>（311/513 × 3 完全一致）· McNemar vs V2（313 共同题）p=0.864 NS Δ=0.00pp（无退化）· 200 新硬技能题 41.50% · 硬骨头技能确认能力底线
 </p>
 
 </body>

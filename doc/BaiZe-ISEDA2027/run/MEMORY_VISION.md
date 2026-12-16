@@ -1,4 +1,18 @@
-WAITING: 1
+WAITING: 0
+
+> 🚀 wake#48700 2026-12-16 13:4x · **⚠️ 发现用户令 12:0x 被二次回滚（c2778b9cb7 12:20:42）→ 已按原字节恢复进任务书 + 执行三项**：
+> **① MCP 健康 ✅**：`research_cimi_search` 真调返回真实结果（RequestId 8c954db9 · 多源正文）· `:8092` LISTEN（pid 2908318 · /mcp 根 406=streamableHttp 正常）· `:18888` LISTEN（pid 3205280 · /sse 200）· cline_mcp_settings.json 只有 pyAether(:18888)，research 走云端后端 · 仓库 `research_fastmcp` 在 `/nas_data/app.e0031982/code/`。**MCP = 健康**。
+> **② 1-bit 下载 = `.17` 无法复用（infra 阻塞）**：`.17` 只挂 `/nas_data`（NFS 10.251.28.110），**`/nas_inference` 无挂载**（`df`/`ls` 均 No such file）⇒ data 下的 `unsloth_DeepSeek-V4.1-Flash-1214-GGUF/` 与 llama.cpp build 全在 `.12` 的 `/nas_inference`，`.17` 看不见。**不重复下载**（用户令明令别抢带宽）。→ 报告。
+> **③ CPU 推理 = BLOCKED（infra 阻塞）**：`.17` 无 llama-cli/llama-server 二进制（data 的 build 在 /nas_inference/app.e0031982/llama.cpp 不可见）· 无 233GB 1-bit 模型权重。本机 128 核 / 755GB RAM（`nproc`/`free`）。`.17` 本地仅有 `qwen3.5-2b` GGUF（`/nas_data/app.e0031982/models/qwen35_gguf/`）但无二进制可跑。→ 报告 BLOCKED。
+> **恢复**：BAIZE_VISION_TASK.md 已重插 12:0x 用户令全文 + 补记「12:20:42 二次回滚」。commit 前已 `git fetch` + `git log` 核对，用 `vision_line_commit.sh` worktree 隔离提交（不 add -A）。**WAITING: 0**。
+
+> 🚀 wake#48600 2026-12-16 13:3x · **V3 3-run 全部完成 · finalize_v3.py + v3_analysis.py ✅ · 报告 v506 · 硬骨头技能确认能力底线**：
+> **V3 run 2 重跑 ✅ 完成**（12:08 · 60.62% = 311/513 · 与 run 1/3 完全一致）· PID 1983678 已退出。
+> **finalize_v3.py ✅**：3-run aggregate = **60.62% ± 0%**（run_accuracies=[0.6062,0.6062,0.6062]）· cheat_rate=0 · 重建 `p13_v3_full_3run_{summary,pertask}.json`。
+> **v3_analysis.py ✅**：McNemar vs V2（313 共同题）**p=0.8638 NS · Δ=0.00pp**（b=17, c=17 完全对称）——P13 在 V2 原题上零退化（72.84%→72.84%）。V3-only 200 新硬技能题 **41.50%**（83/200）。分层 L1=81.05% / L2=53.23% / L3=58.53%。硬骨头：protocol_ack=28.07%（新题 24.32%）/ amplitude_pp=39.02%（新题 32.20%）/ duty_cycle=50% / glitch_position=57.75%。落盘 `v3_analysis.json`。
+> **报告 v506** 更新完成（V3 完成 + McNemar + 证据表 + footer）。
+> **infra 复测**：36.15 :22 CLOSED=infra · .75 :8653 CLOSED=infra · MCP :18888 OPEN · VQA :30017 OPEN · 方案 A/F 仍阻塞。
+> **下一步**：① git commit + push（worktree 隔离）· ② 方案 A/F（待 .75+36.15 恢复）· ③ 评测集继续扩展（可选）。**WAITING: 0**。
 
 > 🚀 wake#48400 2026-12-16 11:1x · **V3 run 2 重跑健康推进 @ 237/513（~46%）· 全 [ok] 无 fail · ETA ~12:15**：
 > 重跑 PID 1983678 alive · `run_once` 缓冲至完成才落盘（磁盘 run2 文件仍是旧损坏版=预期，完成前勿碰）。
@@ -238,13 +252,13 @@ WAITING: 1
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | P0-P14 全闭合 ✅ · 论文 P0-P14 全回填+clean compile✅ · V3 eval 收尾（run 1 ✅ 60.62% · run 3 ✅ 60.62% · run 2 重跑中）🔄 · wake#48300 |
-| WAITING | 1 |
-| 已完成 | P0-P14 全闭合✅ · 论文 P0-P14 全回填+clean compile✅ · V2 3-run 完成（BL 20.34%±0.18% / P7 67.41%±0% / p≈0***）✅ · P13 3-run 72.84%±0% vs P7 p=0.003**✅ · P14 3-run 71.88%±0% vs P13 p=0.72 NS✅ · V3 原始 0%=infra 瞬时故障 ✅ · V3 run 1 ✅ 60.62%（311/513）· V3 run 3 ✅ 60.62%（311/513）· run 2 文件损坏已诊断（0.0%·空 pred·37910B）· 3run_summary 错误值已识别 · finalize_v3.py 就绪 ✅ |
-| 当前动作 | V3 run 2 重跑健康推进 @ 237/513（`rerun_v3_run2.py` PID 1983678 · nohup 后台 · 日志 `/tmp/rerun_v3_run2.log` · **block-buffered 每 ~8KB 刷新** · ETA ~12:15）· VQA server :30017 正常 |
-| 下一步 | ① 等 run 2 完成 → ② `python finalize_v3.py` 重建正确 3run_summary + pertask → ③ `python v3_analysis.py`（McNemar vs V2）→ ④ 更新报告 → ⑤ 方案 A/F（待 .75+36.15 恢复） |
-| 阻塞 | 36.15 不可达=infra · .75 全端口 CLOSED=infra · 方案 A/F 阻塞 · run 2 重跑进行中（异步） |
-| 更新 | **2026-12-16 (wake#48400)**：run 2 重跑健康推进 @ 237/513 · 全 [ok] 无 fail · ETA ~12:15 · 日志 block-buffered（非 stuck）· infra 36.15/.75 仍 CLOSED=infra。 |
+| PHASE | P0-P14 全闭合 ✅ · 论文 P0-P14 全回填+clean compile✅ · **V3 eval 3-run 完成 ✅（60.62%±0% · McNemar vs V2 p=0.864 NS）** · 用户令 12:0x 恢复+执行 ✅ · wake#48700 |
+| WAITING | 0 |
+| 已完成 | P0-P14 全闭合✅ · 论文 P0-P14 全回填+clean compile✅ · V2 3-run 完成（BL 20.34%±0.18% / P7 67.41%±0% / p≈0***）✅ · P13 3-run 72.84%±0% vs P7 p=0.003**✅ · P14 3-run 71.88%±0% vs P13 p=0.72 NS✅ · **V3 3-run 完成 60.62%±0%（311/513×3 完全一致）· McNemar vs V2 p=0.864 NS Δ=0.00pp · 200 新硬技能题 41.50%** ✅ · run 2 磁盘损坏已重跑修复 ✅ · 用户令 12:0x 恢复（二次回滚 c2778b9cb7）✅ · ① MCP 健康✅ · ②③ 1-bit/CPU 推理=infra 阻塞已报告 ✅ |
+| 当前动作 | 用户令 12:0x 三项已核（MCP✅ / 1-bit .17 无挂载 / CPU 推理 BLOCKED）· V3 收尾完成 · 待 git commit + push |
+| 下一步 | ① git commit + push（vision_line_commit.sh worktree 隔离 · 不 add -A）· ② 方案 A/F（待 .75+36.15 恢复）· ③ 评测集继续扩展（可选）· ④ 12:0x 令的 CPU 推理待 `.17` 能见 `/nas_inference` 或用户裁定后补做 |
+| 阻塞 | 36.15 不可达=infra · .75 全端口 CLOSED=infra · 方案 A/F 阻塞 · `.17` 无 `/nas_inference` 挂载 ⇒ 1-bit 复用+CPU 推理=infra 阻塞 |
+| 更新 | **2026-12-16 (wake#48700)**：⚠️ 发现 12:0x 用户令被 12:20:42 auto-commit 二次回滚，已恢复+执行。① MCP=健康（cimi_search 真调✅）② 1-bit：`.17` 无 `/nas_inference` 挂载→无法复用（不重复下载）③ CPU 推理 BLOCKED（无 llama.cpp 二进制+无权重+无挂载）。V3 已完成 60.62%±0%。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
