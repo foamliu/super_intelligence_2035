@@ -9,6 +9,8 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
+**本轮快照（r439）**：累计 **917** 条（**r439 · 2026-12-17 00:0x +3 → 917**（承接 r438 的 #912–#914 = 914；B 轨补「乱序执行/Tomasulo 算法 / LZW 自适应字典无损压缩 / Halide 算法-调度分离」三处真空白，均非 arXiv、OpenAlex + Crossref + Semantic Scholar 三源被引 + DOI、条目级查重 0 命中）：#915 An Efficient Algorithm for Exploiting Multiple Arithmetic Units〔R. M. Tomasulo〕`10.1147/rd.111.0025`（OA **1109** / CR **628** / S2 **1057**〔S2 记年 1995 异常已标〕，IBM JRD 11(1):25–33，1967；common data bus + register tagging + 硬件前瞻约 8 条指令，System/360 Model 91 浮点部件乱序执行/Tomasulo 算法；designflow/pretrain/harness/data/zhulong）· #916 A Technique for High-Performance Data Compression〔T. A. Welch〕`10.1109/MC.1984.1659158`（OA **2689** / CR **1491** / S2 **2537**，Computer 17(6):8–19，1984；LZW 自适应字典无损压缩，摘要未取得据题名/领域公认；data/pretrain/harness/designflow/zhulong）· #917 Halide: A Language and Compiler for Optimizing Parallelism, Locality, and Recomputation in Image Processing Pipelines〔Ragan-Kelley 等 6 人〕`10.1145/2491956.2462176`（OA **1304** / CR **566** / S2 **1546**，PLDI 2013 pp.519–530，2013；算法/调度分离 + stencil 流水线权衡空间 + schedule representation + 优化编译器；designflow/pretrain/harness/vision/data/zhulong）；本轮归属：designflow +3 · harness +3 · zhulong +3 · data +3 · pretrain +3 · vision +1）
+
 **本轮快照（r438）**：累计 **914** 条（**r438 · 2026-12-16 21:0x +3 → 914**（承接 r437 的 #909–#911 = 911；B 轨补「摩尔定律与集成电路复杂度预测 / FinFET 自对准双栅 MOSFET / Viewstamped Replication 主副本复制」三处真空白，均非 arXiv、OpenAlex + Crossref + Semantic Scholar 三源被引 + DOI、条目级查重 0 命中）：#912 Cramming More Components onto Integrated Circuits〔Gordon E. Moore〕`10.1109/JPROC.1998.658762`（OA **5511** / CR **2350** / S2 **12203**，Electronics 38(8):114–117，1965-04-19；1998 Proc. IEEE 86(1):82–85 重印版 DOI；讨论集成电路将推动电子学各领域并提出复杂度增长预测（Moore's law 来源）；designflow/zhulong/pretrain/harness/data/vision）· #913 FinFET—A Self-Aligned Double-Gate MOSFET Scalable to 20 nm〔Hisamoto, Lee, Kedzierski 等 10 人〕`10.1109/16.887014`（OA **1927** / CR **1439** / S2 **1711**，IEEE TED 47(12):2320–2325，2000；自对准双栅 FinFET + 硼掺杂 Si0.4Ge0.6 栅调阈值 + 栅长至 17 nm；designflow/zhulong/pretrain/data/harness）· #914 Viewstamped Replication: A New Primary Copy Method to Support Highly-Available Distributed Systems〔Oki & Liskov〕`10.1145/62546.62549`（OA **447** / CR **201** / S2 **58**〔S2 记录异常偏低，按开创范式收〕，PODC '88 pp. 8–17，1988；以 view 编号组织主副本复制以支持高可用分布式系统；harness/data/zhulong/designflow/pretrain）；本轮归属：designflow +3 · harness +3 · zhulong +3 · data +2 · pretrain +2 · vision +2）
 
 **本轮快照（r437）**：累计 **911** 条（**r437 · 2026-12-16 18:0x +3 → 911**（承接 r436 的 #906–#908 = 908；B 轨补「点对点分布式哈希与 XOR 度量路由 / 可扩展动态哈希文件索引 / 暗硅与功耗受限多核缩放上限」三处真空白，均非 arXiv、OpenAlex + Crossref + Semantic Scholar 三源被引 + DOI、条目级查重 0 命中；Kademlia PDF 已取核摘要）：#909 Kademlia: A Peer-to-Peer Information System Based on the XOR Metric〔Maymounkov & Mazières〕`10.1007/3-540-45748-8_5`（OA **3507** / CR **1431** / S2 **3772**，IPTPS 2002 pp. 53–65，2002；160-bit 键空间 + XOR 距离对称度量 + k-buckets + 并行异步查询容错；PDF `kpos.pdf` 200/81,047 B 摘要已核；≥500，harness/data/zhulong/pretrain/designflow）· #910 Extendible hashing—a fast access method for dynamic files〔Fagin, Nievergelt, Pippenger & Strong〕`10.1145/320083.320092`（OA **758** / CR **463** / S2 **787**，ACM TODS 4(3):315–344，1979；至多两次页错误 + 动态扩展收缩 + 统一可扩展哈希表与平衡 radix 搜索树；CR 略低按开创范式收；data/designflow/harness/zhulong/pretrain）· #911 Dark silicon and the end of multicore scaling〔Esmaeilzadeh, Blem, St. Amant, Sankaralingam & Burger〕`10.1145/2000064.2000108`（OA **1809** / CR **584** / S2 **2265**，ISCA 2011 pp. 365–376，2011；ITRS+保守器件缩放 + 150+ 处理器 Pareto 前沿；22 nm 21% / 8 nm >50% dark silicon、到 2024 平均加速比仅 7.9×；≥500，designflow/zhulong/pretrain/harness/data/vision））
@@ -14910,3 +14912,48 @@
 | 与我们工作的关系 | **harness（主 · 多 worker/多 agent 评测的协调与主副本故障转移；view/term 编号、日志复制与恢复断言、client table/reply cache 的幂等判分）/ data（主 · 复制日志/状态机持久化与崩溃恢复口径）/ zhulong（主 · 多工实验协调与故障恢复成本口径）/ designflow（次 · 并行造题/判分任务的协调与故障切换）/ pretrain（次 · 分布式训练/checkpoint 主副本协调对照）**。<b>动作</b>：① 评测/实验的协调配置写清主副本、view/term 编号、日志追赶与故障转移超时，协调故障记 infra；② 崩溃恢复判分/验收检查最小持久状态（view、日志、client table/reply cache）与重放幂等；③ 与 Raft（#873）/ Paxos（#805）同轴对照，引用时注明本条为早期 PR 协议、摘要未逐字核。 |
 | 首次收录 | **2026-12-16**（r438 · 21:0x） |
 | 核验状态 | OpenAlex **`200`**（447；PODC '88 pp. 8–17；1988；2 作者；标题变体已记；摘要页为 ACM 页面文本、未见技术摘要）+ Crossref **`200`**（201；PODC '88 pp. 8–17）+ Semantic Scholar **`200`**（58；异常偏低已标）+ DOI；无 arXiv；**PDF 未取**（ACM 付费墙）；条目级查重 0（`Viewstamped` / `62546.62549` / `Liskov` / `Oki` 均 0）。 |
+
+## 915. An Efficient Algorithm for Exploiting Multiple Arithmetic Units（Tomasulo · 乱序执行与 Tomasulo 算法）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | An Efficient Algorithm for Exploiting Multiple Arithmetic Units |
+| 作者（前 3） | R. M. Tomasulo（**独著**；论文时 IBM〔System/360 Model 91〕〔OpenAlex 未标机构，摘要明确 Model 91〕） |
+| 年份 | **1967** |
+| 会议 / 期刊 | **IBM Journal of Research and Development** 11(1):25–33（Jan 1967；DOI `10.1147/rd.111.0025`） |
+| 被引数 | **1109**（OpenAlex `200`，查询日 **2026-12-17**；Crossref **628**；Semantic Scholar **1057**〔S2 记年 1995 异常已标〕）— ≥500（禁跨源比较） |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1147/rd.111.0025> |
+| 一句话贡献 | 据 OpenAlex 摘要：描述 IBM System/360 Model 91 浮点部件如何利用**多个执行单元**——公共数据总线（common data bus）+ 寄存器标记（register tagging）在保持指令流本质先后约束的同时允许独立指令并行执行；硬件前瞻约 **8** 条指令即可局部自动优化执行，无需专门优化代码，且不限于浮点/System/360 架构（即 Tomasulo 算法）。 |
+| 与我们工作的关系 | **designflow（主 · 依赖感知调度与资源分配、保留站/记分牌式冲突建模，可作 EDA 调度题结构化基线）/ pretrain（主 · 流水并行与数据流调度的乱序/前瞻思想，依赖追踪与重排对照）/ harness（主 · 多工具/多 agent 任务动态调度、寄存器标记式 provenance 与去重）/ data（次 · 任务/依赖重排与乱序执行日志可复现）/ zhulong（次 · 调度对成本/时延的口径）**。<b>动作</b>：① 调度/流水类评测写清依赖关系、资源冲突与重排窗口（对照「前瞻 ~8 指令」启发式）；② 工具/agent 调度记录 tag/provenance 防重放/乱序重复副作用；③ 引用区分 1967 概念提出与后续 ROB/物理寄存器重命名工程化。 |
+| 首次收录 | **2026-12-17**（r439 · 00:0x） |
+| 核验状态 | OpenAlex **`200`**（1,109；IBM JRD 11(1):25–33；1967；1 作者；摘要已核）+ Crossref **`200`**（628；1967-01）+ Semantic Scholar **`200`**（1,057；记年 1995 异常已标）+ DOI；无 arXiv；**PDF 未取**；条目级查重 0（`Tomasulo` 0 命中）。 |
+
+## 916. A Technique for High-Performance Data Compression（Welch · LZW 自适应字典无损压缩）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | A Technique for High-Performance Data Compression |
+| 作者（前 3） | T. A. Welch（Terry A. Welch；OpenAlex / Crossref / Semantic Scholar 作者字段均记 `Welch`；论文时机构 OpenAlex 未标） |
+| 年份 | **1984** |
+| 会议 / 期刊 | **Computer** 17(6):8–19（June 1984；DOI `10.1109/MC.1984.1659158`） |
+| 被引数 | **2689**（OpenAlex `200`，查询日 **2026-12-17**；Crossref **1491**；Semantic Scholar **2537**）— ≥500（禁跨源比较） |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1109/MC.1984.1659158> |
+| 一句话贡献 | 提出 **LZW（Lempel–Ziv–Welch）**自适应字典无损压缩：编码器从输入逐步建立字符串表、用变长码表示已见字符串，无需单独传输字典；被 GIF/TIFF/PDF 及 Unix `compress` 等广泛采用（OpenAlex 摘要字段为空，贡献据题名 + 领域公认表述；PDF 未取）。 |
+| 与我们工作的关系 | **data（主 · 语料/日志/索引无损压缩基线与存储传输预算；与 #870 LZ77、#895 Huffman 组成压缩轴）/ pretrain（次 · 数据集/ckpt 压缩与 IO 口径）/ harness（次 · 工具输出/产物日志压缩与跨节点传输）/ designflow（次 · 判分资产压缩、编码类题基线校验）/ zhulong（次 · 成本口径中的压缩收益与开销分账）**。<b>动作</b>：① 体积优化报告区分 LZW 字典式自适应压缩、静态前缀码（#895）与滑窗字典（#870），报压缩比 + 解压正确性断言；② 解压正确性与内存上限（字典大小）独立断言，压缩收益与计算开销分账；③ 引用具体实现时核标准/年份口径，不把 LZW 与 LZ77 混称。 |
+| 首次收录 | **2026-12-17**（r439 · 00:0x） |
+| 核验状态 | OpenAlex **`200`**（2,689；Computer 17(6):8–19；1984；1 作者；摘要为空）+ Crossref **`200`**（1,491；1984-06；作者字段 `Welch`）+ Semantic Scholar **`200`**（2,537；作者字段 `Welch`）+ DOI；无 arXiv；**PDF 未取**；条目级查重 0（`Welch` 仅命中 HMM 教程 Baum–Welch，#870 LZ77 为同族不同文）。 |
+
+## 917. Halide: A Language and Compiler for Optimizing Parallelism, Locality, and Recomputation in Image Processing Pipelines（Ragan-Kelley 等 · 算法/调度分离与 stencil 流水线优化）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Halide: A Language and Compiler for Optimizing Parallelism, Locality, and Recomputation in Image Processing Pipelines（Crossref 题名简写 `Halide`） |
+| 作者（前 3） | Jonathan Ragan-Kelley · Connelly Barnes · Andrew Adams（共 **6** 位：+ Sylvain Paris · Frédo Durand · Saman P. Amarasinghe；Crossref 署名 MIT / Adobe） |
+| 年份 | **2013** |
+| 会议 / 期刊 | **PLDI 2013（Proceedings of the 34th ACM SIGPLAN Conference on Programming Language Design and Implementation）** pp. 519–530（2013-06-16；DOI `10.1145/2491956.2462176`） |
+| 被引数 | **1304**（OpenAlex `200`，查询日 **2026-12-17**；Crossref **566**；Semantic Scholar **1546**）— ≥500（禁跨源比较） |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1145/2491956.2462176> |
+| 一句话贡献 | 据 OpenAlex 摘要：图像处理流水线兼具 stencil 与流程序挑战（不同 stencil stage 的图、复杂归约、全局/数据相关访问），朴素与优化实现常差一个数量级；并行度、局部性与重算共享值之间根本张力。给出权衡空间系统模型、描述各 stage 调度点的 **schedule representation**、以及 Halide 的优化编译器——核心是**算法（做什么）与调度（怎样并行/分块/复用/重算）分离**。 |
+| 与我们工作的关系 | **designflow（主 · 题面/判分「算法与调度分离」、checker 与 schedule 分离、pass 流水线组织）/ pretrain（主 · 算子融合/分块/重算等调度搜索与编译优化对照）/ harness（主 · 编译/代码生成流水线中间表示与调度验证、自优化编译器式 harness）/ vision（次 · 图像/波形处理流水线的并行与局部性优化）/ data（次 · 数据处理管道调度与重算权衡）/ zhulong（次 · 性能-成本权衡报告口径）**。<b>动作</b>：① 评测/造题把「正确性（算法）」与「性能调度（并行/局部性/重算）」分开判分，避免把调度收益算作算法能力；② 生成 kernel/算子代码先验功能等价与边界/别名，再信 autotune 性能；③ 调度搜索成本与部署性能分列。 |
+| 首次收录 | **2026-12-17**（r439 · 00:0x） |
+| 核验状态 | OpenAlex **`200`**（1,304；PLDI 2013 pp. 519–530；2013；6 作者；摘要已核）+ Crossref **`200`**（566；题名简写 `Halide`；2013-06-16；pp. 519–530；6 作者）+ Semantic Scholar **`200`**（1,546；2013）+ DOI；无 arXiv；**PDF 未取**（ACM 付费墙）；条目级查重 0（`Halide` / `Ragan-Kelley` 0 命中）。 |

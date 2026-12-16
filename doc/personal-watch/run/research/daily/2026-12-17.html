@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>论文观察日报 · 2026-12-17 · research 线</title>
+<style>
+  :root { --primary:#0b3d6e; --accent:#1f6feb; --bg:#f6f8fa; --card:#fff; --border:#d0d7de; --text:#1f2328; --muted:#59636e; --ok:#1a7f37; --warn:#9a6700; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+         color:var(--text); background:var(--bg); line-height:1.72; font-size:15px; }
+  .wrap { max-width:980px; margin:0 auto; padding:30px 20px 80px; }
+  header.hero { background:linear-gradient(135deg,#0b3d6e 0%,#1f6feb 100%); color:#fff; border-radius:14px;
+                padding:26px 30px; margin-bottom:20px; box-shadow:0 8px 24px rgba(11,61,110,.18); }
+  header.hero h1 { margin:0 0 7px; font-size:24px; }
+  header.hero .sub { font-size:14px; opacity:.95; }
+  header.hero .meta { margin-top:10px; font-size:13px; opacity:.92; }
+  .note { background:#fff8ef; border:1px solid #f0d9b5; border-left:4px solid #9a6700; border-radius:8px;
+          padding:10px 16px; font-size:13px; color:#6a4a00; margin-bottom:18px; }
+  h3.sec { color:var(--primary); border-bottom:2px solid #d8e3ef; padding-bottom:6px; margin:30px 0 16px; font-size:18px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px 20px; margin:14px 0;
+          box-shadow:0 1px 3px rgba(0,0,0,.04); }
+  .card h2 { font-size:16.5px; margin:0 0 10px; color:var(--primary); line-height:1.5; }
+  table.kv { border-collapse:collapse; width:100%; font-size:14px; }
+  table.kv th, table.kv td { border:1px solid var(--border); padding:8px 11px; text-align:left; vertical-align:top; }
+  table.kv th { width:112px; background:#eef3f8; color:var(--primary); font-weight:600; white-space:nowrap; }
+  table.lines { border-collapse:collapse; width:100%; font-size:14px; }
+  table.lines th, table.lines td { border:1px solid var(--border); padding:8px 11px; text-align:left; vertical-align:top; }
+  table.lines th { background:#eef3f8; color:var(--primary); font-weight:600; }
+  a { color:var(--accent); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .tag { display:inline-block; padding:1px 8px; border-radius:999px; font-size:12.5px; background:#e8f0fe; color:#1a4d8f; }
+  .tag.sci { background:#eef7ee; color:#1a7f37; }
+  .tag.b { background:#f3eefc; color:#6f42c1; }
+  ul { margin:8px 0 4px 20px; padding:0; }
+  li { margin:4px 0; }
+  .small { font-size:13.5px; color:var(--muted); }
+  code { background:#f0f3f6; padding:1px 5px; border-radius:4px; font-size:13px; }
+  details { border:1px dashed var(--border); border-radius:10px; padding:8px 14px; margin:12px 0; background:#fbfcfe; }
+  details summary { cursor:pointer; font-weight:600; color:var(--primary); }
+  footer { margin-top:36px; padding-top:14px; border-top:1px solid var(--border); color:var(--muted); font-size:12.5px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <h1>论文观察日报 · 2026-12-17</h1>
+  <div class="sub">research 线 · 双轨（A 最新论文 50% / B 经典论文 50%）· <b>r439（00:00 时窗 · 新日额度重置）</b> · A 轨一次收满 5/5，B 轨 +3 → 917</div>
+  <div class="meta">今日进度：A 轨 <b>5 / 5</b> ｜ B 轨 <b>+3 → 917</b>（#915–#917）｜ 发信 <b>363</b>（r439 +1；今日 1/12）｜ 回信 <b>0 新</b>（IMAP INBOX 112）｜ 作者网 <b>1138</b>（X 250）</div>
+  <div class="meta">数据源：arXiv API（<code>export.arxiv.org</code>，15/15 查询 <code>HTTP 200</code> + XML + 真实 <code>published</code>；window 72h，kept 248 / dropped 327）+ OpenAlex / Crossref / Semantic Scholar（r439 三篇三源均 <code>200</code>）· 生成时间：2026-12-17 00:0x CST ｜ 共 5 篇 A 轨推荐 + 3 篇 B 轨经典</div>
+</header>
+<div class="note">⚠️ <b>推荐 = 待读线索，非结论</b>。所有论文数字均为<b>作者自报</b>，本线<b>未复现</b>；A 轨每条 abs 均实测 <code>HTTP 200</code> + 真实 <code>published</code>（铁律「200 ≠ 有料」）；PDF 仅给链接、未逐篇落盘。B 轨被引数 OpenAlex / Crossref / Semantic Scholar 三源（r439 三篇三源均 <code>200</code>），查询日 2026-12-17，禁跨源比较。</div>
+
+<h3 class="sec">A 轨 · 今日推荐（5 / 5）</h3>
+
+<div class="card">
+  <h2>1. AnalogTriage: Repair-Routing Orchestration for Analog Circuit Generation with LLM Agents</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>提出 <b>AnalogTriage</b>：checker-aligned 修复路由框架。verified numerical-repair 路径在固定拓扑下搜索连续器件值，且只有官方 checker 复评 materialized circuit 后才接受修复；ProbGen 把 checker 语义翻译为分级功能测量并结合 operating-point facts 引导生成回退；router 把 proxy-feasible miss 送局部 netlist 编辑、其余送 bias 或拓扑修复。在 60 个 candidate-paired PhyChip 起点通过 <b>38</b> 个电路（AnalogPro 18）；8-family AnalogCoder headroom slice 官方 checker pass <b>100%</b>（direct Codex 66.3%）；strict PhyChip Pass@1 <b>100%</b>（81.3%）；两套 matched-backbone 中 provider tokens 不到 direct Codex 的 1/10。</td></tr>
+    <tr><th>作者/机构</th><td>Yundeng Li · Yuxin Zhao · Zhiqin Zhang · Zhuoyi Lin · Zhiguang Cao（机构以论文为准）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-15（v1；AAAI 2027 Main Technical Track accepted；19 页含附录）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.AR</code>（cs.AR / cs.AI）· <span class="tag">借鉴</span> · 模拟电路 / LLM agent / repair routing / 可验证 checker</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.23942v1">arxiv.org/abs/2612.23942</a>（代码：<a href="https://github.com/jellyfish-caption/AnalogTriage">jellyfish-caption/AnalogTriage</a>）</td></tr>
+    <tr><th>推荐理由</th><td>直接服务 <b>designflow / zhulong / harness</b>：①「verified numerical repair 须官方 checker 复评 materialized circuit」是防止判分被代理指标绕过的直接样板；② 将失败按「数值修复 / 局部 netlist 编辑 / bias 或拓扑修复」路由，对应 designflow 分层判分与失败归因；③ pass 与 token 成本分开报（两套 campaign）；④ 作者自报、未复现，复现需对齐 official checker 版本与环境。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>2. Harness Matters: Code Execution versus Analytical Tools for Agentic Root Cause Analysis</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>在 <b>47</b> 个故障注入案例（3 个 RCAEval 微服务系统）比较三种 telemetry 访问模式：无 telemetry、持久化 Python sandbox 读原始数据、只读分析工具（暴露 BARO 统计 RCA 的 metric ranking 但隐藏其最终决策）；评测 <b>17</b> 个本地模型（7 族）与 <b>13</b> 个 hosted 模型（OpenAI/Mistral），并做轨迹级工具调用、代码执行与决策分析。结论：agent 表现不能只归因于模型能力；分析工作如何在模型与 harness 之间分配，是构建与评测 agentic 软件工程系统时必须评估的设计选择。</td></tr>
+    <tr><th>作者/机构</th><td>Erik Johannes Husom · Arda Goknil · Merve Astekin · Hui Song（机构以论文为准）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-15（v1；12 页 3 图）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.SE</code>（cs.SE / cs.AI）· <span class="tag">借鉴</span> · agent harness / 根因分析 / 工具分工 / 评测</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.24182v1">arxiv.org/abs/2612.24182</a></td></tr>
+    <tr><th>推荐理由</th><td>服务 <b>harness / zhulong / designflow</b>：① 「同一模型换 harness 结果变」直击我们评测口径——必须固定并报告 harness 版本与工具分工；② 只读分析工具（给 ranking、不给 final decision）是防「答案泄漏」的中间形态，可借鉴到 EDA/故障诊断题；③ 提醒报告轨迹级工具使用与代码执行统计，而非只看最终准确率；④ 作者自报、未复现。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>3. AnchorOpt: Structured Runtime Optimization in Agent Harnesses</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>提出 <b>AnchorOpt</b>：在固定 agent loop 内把耦合的 runtime-control 优化分解为可解局部决策。① backward localization 从 residual failures 识别关键决策，runtime boundaries 约束可观测信号与可行干预；② 在可用信号下搜索局部策略，搜索停滞时扩展信号表示；③ 接受的 controllers 顺序安装，重新挖掘 residual，并按下游任务价值对演化中的 incumbent 评估候选。在 BFCL Agent Memory 与 AppWorld 上跨多 host 模型与环境提升；与 GEPA 全局 prompt 优化组合可获额外增益；并评估优化/部署成本、跨 host 迁移、重复执行可靠性与约束缓解权衡。</td></tr>
+    <tr><th>作者/机构</th><td>Wei Sun · Tenzin Gyaltsen · Ruofeng Liu · Linh Tran（机构以论文为准）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-15（v1）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.AI</code>（cs.AI / cs.CL / cs.LG）· <span class="tag">借鉴</span> · agent harness / runtime optimization / 错误恢复</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.25069v1">arxiv.org/abs/2612.25069</a></td></tr>
+    <tr><th>推荐理由</th><td>服务 <b>harness / zhulong / designflow</b>：① 把 harness 的 tool invocation、persistent-state modification、error recovery 作为可局部优化的决策点，与我们「改 harness 不改模型」路线同轴；② 强调 controllers 的显式 runtime activation/execution semantics，便于判分审计与复现；③ 要求报告成本、跨 host 迁移、重复执行可靠性，可直接借作 harness 改动验收表；④ 作者自报、未复现。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>4. LLM Tool Use over MCP: Tool-Level Experience and Cross-Server Interoperability in Engineering Design</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>构建 <b>Pallas14</b>：agent 通过 Model Context Protocol（MCP）驱动五个工程软件（<b>KiCad、ngspice、FreeCAD、Elmer、openEMS</b>）。测试两个想法：① 工具级 experience（每次运行后记录规则/笔记，下次运行前读取）——15 块训练板后，对 15 块未见板各跑两次，带 experience <b>16/30</b> 通过全部必需检查 vs 无 experience <b>8/30</b>（paired two-sided exact Wilcoxon p=0.035）；experience 消除大部分设计规则违规，但看不见 agent 自身检查不到的 unconnected pads；② 程序间直接传递设计文件——一个请求无人工串起五个程序，修好 4 个环境缺陷后 <b>12/16</b> 任务通过。</td></tr>
+    <tr><th>作者/机构</th><td>Amir Behbahanian · Kyungjin Moon（机构以论文为准）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-15（v1；27 页 14 图 1 表）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.SE</code>（cs.SE / cs.AI）· <span class="tag">借鉴</span> <span class="tag sci">科普</span> · MCP / 工程软件 / 工具经验 / 端到端设计链路</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.23474v1">arxiv.org/abs/2612.23474</a>（代码/数据：<a href="https://github.com/amirbehbahanian/MyChipAgent-Paper">amirbehbahanian/MyChipAgent-Paper</a>）</td></tr>
+    <tr><th>推荐理由</th><td>服务 <b>designflow / harness / zhulong / vision</b>：① 五个真实工程软件经 MCP 串成端到端任务，与 designflow「真实工具链 + 可验证产物」同形态；② 工具级 experience 的成功与失败边界（能修工具报出的错误，修不了工具看不见的 unconnected pads）可直接转成造题断言分层；③ 修 4 个环境缺陷后 12/16——再次说明环境缺陷属 infra，需先修再谈能力；④ 作者自报、未复现。</td></tr>
+  </table>
+  <details class="news-ready">
+    <summary>📰 news_ready · 可发头条</summary>
+    <ul>
+      <li><b>大众标题</b>：AI 靠 MCP 串起五款工程软件，把电路板从设计做到仿真</li>
+      <li><b>一句话事实</b>：研究用 Pallas14 让 agent 通过 MCP 驱动 KiCad、ngspice、FreeCAD、Elmer、openEMS；工具经验使 16/30 次通过全部检查（无经验 8/30），修 4 个环境缺陷后 12/16 个端到端任务通过。</li>
+      <li><b>可用数字</b>：五个工程软件 → 论文摘要；15 块训练板 + 15 块未见板各跑 2 次 → 论文摘要；16/30 vs 8/30、p=0.035 → 论文摘要；4 个环境缺陷、12/16 任务 → 论文摘要（均为作者自报，未复现）</li>
+      <li><b>配图</b>：论文内可用图 1 张（Figure N + 说明 + 原 PDF 页码；本轮未逐页核，标待核）</li>
+      <li><b>一手信源</b>：arXiv:2612.23474（Behbahanian &amp; Moon）<a href="https://arxiv.org/abs/2612.23474">https://arxiv.org/abs/2612.23474</a></li>
+      <li><b>话题点</b>：AI 能不能像工程师一样，在多个专业软件间把设计完整做完</li>
+      <li><b>不适合发的理由</b>：若无法核对论文配图，可只发文字</li>
+    </ul>
+  </details>
+</div>
+
+<div class="card">
+  <h2>5. Graph-Looped Transformer</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>提出 <b>Graph-Looped Transformer（GLT）</b>：面向 data-constrained、compute-abundant 的数据最优区间，指出 compute-optimal 架构未必最优。GLT 不把 decoder blocks 线性堆叠，而排成 complete graph——每个 block 对每个 block（含自身）有 learned residual connection——相同 blocks 与连接复用多个 cycles。在固定 token budget 与匹配参数上限下，各规模 validation loss 降低约 <b>0.14–0.16 nats</b>；<b>180M</b> GLT 得分低于 <b>1.11B</b> sequential baseline，并在各规模低于 recurrent-depth baseline。</td></tr>
+    <tr><th>作者/机构</th><td>Michael K. Chen · Samip Dahal · Akshay Vegesna（机构以论文为准）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-15（v1）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.LG</code>（cs.LG / cs.AI / cs.CL）· <span class="tag">借鉴</span> <span class="tag sci">科普</span> · 模型架构 / 循环深度 / 缩放 / 数据最优</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.23876v1">arxiv.org/abs/2612.23876</a></td></tr>
+    <tr><th>推荐理由</th><td>服务 <b>pretrain / zhulong / harness</b>：① 数据受限场景下的架构搜索方向（looped/recurrent-depth + complete-graph residual），与现有 compute-optimal  scalability 口径形成对照；② 固定 token budget 与参数上限、报 nats 差值与跨规模基线，是较规范的预注册式比较写法，可借作架构消融报告模板；③ 180M 胜 1.11B 属作者自报、预印本未复现，引用需注明口径；④ 不直接影响当前 2B 训练配方（显式列无）。</td></tr>
+  </table>
+  <details class="news-ready">
+    <summary>📰 news_ready · 可发头条</summary>
+    <ul>
+      <li><b>大众标题</b>：让 Transformer 循环复用：180M 小模型得分压过 1.11B</li>
+      <li><b>一句话事实</b>：Graph-Looped Transformer 把解码块连成完全图并循环复用，固定 token 预算下验证损失降约 0.14–0.16 nats，180M 模型得分低于 1.11B 顺序基线。</li>
+      <li><b>可用数字</b>：验证损失降低约 0.14–0.16 nats → 论文摘要；180M vs 1.11B → 论文摘要；相同 blocks 与连接复用多个 cycles → 论文摘要（均为作者自报，未复现）</li>
+      <li><b>配图</b>：论文内可用图 1 张（Figure N + 说明 + 原 PDF 页码；本轮未逐页核，标待核）</li>
+      <li><b>一手信源</b>：arXiv:2612.23876（Chen · Dahal · Vegesna）<a href="https://arxiv.org/abs/2612.23876">https://arxiv.org/abs/2612.23876</a></li>
+      <li><b>话题点</b>：高质量数据快用完时，小模型能否靠架构设计逆袭</li>
+      <li><b>不适合发的理由</b>：预印本、未经同行评审且未复现，建议只讲思路不写排名</li>
+    </ul>
+  </details>
+</div>
+
+<h3 class="sec">B 轨 · 经典论文（r439 +3 → 917）</h3>
+
+<div class="card">
+  <h2><span class="tag b">B</span> 915. An Efficient Algorithm for Exploiting Multiple Arithmetic Units（Tomasulo · 乱序执行与保留站/Tomasulo 算法）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>据 OpenAlex 摘要：描述 IBM System/360 Model 91 浮点部件如何利用多个执行单元——核心是公共数据总线（common data bus）与寄存器标记（register tagging），在保持指令流本质先后约束的同时允许独立指令并行执行；硬件前瞻约 <b>8</b> 条指令即可局部自动优化程序执行，无需专门优化代码，且不限于浮点或 System/360 架构（即 Tomasulo 算法）。</td></tr>
+    <tr><th>作者/机构</th><td>R. M. Tomasulo（独著；论文时 IBM〔System/360 Model 91〕）</td></tr>
+    <tr><th>年份 / 出处</th><td><b>1967</b> · IBM Journal of Research and Development 11(1):25–33（Jan 1967）｜ DOI <a href="https://doi.org/10.1147/rd.111.0025">10.1147/rd.111.0025</a></td></tr>
+    <tr><th>被引数</th><td>OpenAlex <b>1109</b> / Crossref <b>628</b> / Semantic Scholar <b>1057</b>（查询日 2026-12-17；S2 记年 1995 异常已标）— ≥500（禁跨源比较）</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>designflow（主 · 依赖感知调度与资源分配、记分牌/保留站式冲突建模；可作 EDA 调度题的结构化基线）/ pretrain（主 · 流水并行与数据流调度的乱序/前瞻思想；依赖追踪与重排对照）/ harness（主 · 多工具/多 agent 任务动态调度、寄存器标记式 provenance 与去重）/ data（次 · 任务/依赖重排与乱序执行的可复现日志）/ zhulong（次 · 调度对成本/时延的口径）</b>。<b>动作</b>：① 调度/流水类评测写清依赖关系、资源冲突与重排窗口（对照「前瞻 ~8 指令」的启发式）；② 工具/agent 调度记录 tag/provenance，防止重放/乱序导致重复副作用；③ 引用时区分概念提出（1967 IBM JRD）与后续 ROB/物理寄存器重命名工程化。</td></tr>
+    <tr><th>首次收录</th><td><b>2026-12-17</b>（r439 · 00:0x）</td></tr>
+    <tr><th>核验状态</th><td>OpenAlex <b>200</b>（1,109；IBM JRD 11(1):25–33；1967；1 作者；摘要已核）+ Crossref <b>200</b>（628；1967-01）+ Semantic Scholar <b>200</b>（1,057；记年 1995 异常已标）+ DOI；无 arXiv；<b>PDF 未取</b>；条目级查重 0（`Tomasulo` 0 命中）。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2><span class="tag b">B</span> 916. A Technique for High-Performance Data Compression（Welch · LZW 自适应字典压缩）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>提出 <b>LZW（Lempel–Ziv–Welch）</b>自适应字典无损压缩：编码器从输入中逐步建立字符串表、用变长码表示已见字符串，无需单独传输字典；后续被广泛用于 GIF/TIFF/PDF 及 Unix <code>compress</code> 等（摘要未取得，贡献据题名 + 领域公认表述；PDF 未取）。</td></tr>
+    <tr><th>作者/机构</th><td>T. A. Welch（Terry A. Welch；OpenAlex/Crossref/S2 作者字段均记 `Welch`；论文时机构 OpenAlex 未标）</td></tr>
+    <tr><th>年份 / 出处</th><td><b>1984</b> · Computer 17(6):8–19（June 1984）｜ DOI <a href="https://doi.org/10.1109/MC.1984.1659158">10.1109/MC.1984.1659158</a></td></tr>
+    <tr><th>被引数</th><td>OpenAlex <b>2689</b> / Crossref <b>1491</b> / Semantic Scholar <b>2537</b>（查询日 2026-12-17）— ≥500（禁跨源比较）</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>data（主 · 语料/日志/索引无损压缩基线与存储传输预算；与 #870 LZ77、#895 Huffman 组成压缩轴）/ pretrain（次 · 数据集/ckpt 压缩与 IO 口径）/ harness（次 · 工具输出/产物日志压缩与跨节点传输）/ designflow（次 · 判分资产压缩、编码类题基线校验）/ zhulong（次 · 成本口径中的压缩收益与开销分账）</b>。<b>动作</b>：① 体积优化报告区分 LZW 字典式自适应压缩与静态前缀码（#895）/ 滑窗字典（#870），报压缩比 + 解压正确性断言；② 解压正确性/内存上限（字典大小）作独立断言，压缩收益与计算开销分开记；③ 引用具体实现（GIF/TIFF/compress）时核标准/年份口径，不把 LZW 与 LZ77 混称。</td></tr>
+    <tr><th>首次收录</th><td><b>2026-12-17</b>（r439 · 00:0x）</td></tr>
+    <tr><th>核验状态</th><td>OpenAlex <b>200</b>（2,689；Computer 17(6):8–19；1984；1 作者；摘要字段为空）+ Crossref <b>200</b>（1,491；1984-06；作者字段 `Welch`）+ Semantic Scholar <b>200</b>（2,537；作者字段 `Welch`）+ DOI；无 arXiv；<b>PDF 未取</b>；条目级查重 0（`Welch` 仅命中 HMM 教程的 Baum–Welch，#872 LZ77 为同族不同文）。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2><span class="tag b">B</span> 917. Halide: A Language and Compiler for Optimizing Parallelism, Locality, and Recomputation in Image Processing Pipelines（Ragan-Kelley 等 · 算法/调度分离与 stencil 流水线优化）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>据 OpenAlex 摘要：图像处理流水线兼具 stencil 计算与流程序的挑战（大量不同 stencil stage 的图、复杂归约、全局或数据相关访问），朴素实现与优化实现常差一个数量级；并行度、局部性与重算共享值之间存在根本张力。论文给出 stencil 流水线权衡空间的系统模型、描述各 stage 具体调度点的 <b>schedule representation</b>，以及 Halide 语言的优化编译器；核心是把 <b>算法（做什么）与调度（怎样并行/分块/复用/重算）分离</b>（PLDI 2013，pp. 519–530）。</td></tr>
+    <tr><th>作者/机构</th><td>Jonathan Ragan-Kelley · Connelly Barnes · Andrew Adams · Sylvain Paris · Frédo Durand · Saman P. Amarasinghe（MIT / Adobe；Crossref 署名）</td></tr>
+    <tr><th>年份 / 出处</th><td><b>2013</b> · PLDI 2013（Proceedings of the 34th ACM SIGPLAN Conference on Programming Language Design and Implementation）pp. 519–530（2013-06-16）｜ DOI <a href="https://doi.org/10.1145/2491956.2462176">10.1145/2491956.2462176</a></td></tr>
+    <tr><th>被引数</th><td>OpenAlex <b>1304</b> / Crossref <b>566</b> / Semantic Scholar <b>1546</b>（查询日 2026-12-17）— ≥500（禁跨源比较）</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>designflow（主 · 题目/判分「算法与调度分离」、checker 与 schedule 分离、pass 流水线组织）/ pretrain（主 · 算子融合/分块/重算等调度搜索与编译优化对照；训练/推理 kernel 调度口径）/ harness（主 · 编译/代码生成流水线的中间表示与调度验证；自优化编译器式 harness）/ vision（次 · 图像/波形处理流水线的并行与局部性优化）/ data（次 · 数据处理管道调度与重算权衡）/ zhulong（次 · 性能-成本权衡报告口径）</b>。<b>动作</b>：① 评测/造题把「正确性（算法）」与「性能调度（并行/局部性/重算）」分开判分，避免把调度收益算作算法能力；② 生成 kernel/算子代码时先验功能等价与边界/别名，再信 autotune 性能；③ 报告调度搜索成本与部署性能分开（对应 Halide 的 schedule 空间搜索开销）。</td></tr>
+    <tr><th>首次收录</th><td><b>2026-12-17</b>（r439 · 00:0x）</td></tr>
+    <tr><th>核验状态</th><td>OpenAlex <b>200</b>（1,304；PLDI 2013 pp. 519–530；2013；6 作者；摘要已核）+ Crossref <b>200</b>（566；题名简写 `Halide`；2013-06-16；pp. 519–530；6 作者）+ Semantic Scholar <b>200</b>（1,546；2013）+ DOI；无 arXiv；<b>PDF 未取</b>（ACM 付费墙）；条目级查重 0（`Halide` / `Ragan-Kelley` 0 命中）。</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">对各线的可执行建议（6 线 · r439 · A 轨 5 篇 + B 轨 #915–#917）</h3>
+<div class="card">
+<table class="lines">
+<tr><th>线</th><th>可执行建议（r439）</th></tr>
+<tr><td><b>pretrain</b></td><td>① A 轨 #5 Graph-Looped Transformer 把 looped/recurrent-depth + complete-graph residual 作为 data-optimal 区间候选；若要试，先在固定 token budget 与匹配参数上限下做同口径消融（报 nats 差值与 180M vs 基线），不与当前 2B 主线混淆（主配方不变，作者自报未复现）；② B 轨 #915 Tomasulo 的「硬件前瞻约 8 条指令」可作流水并行/数据流调度的启发式对照（写清依赖/重排窗口）；③ #917 Halide 的算法/调度分离可借作训练/推理 kernel 调度搜索的术语与报告口径（调度成本与性能分开）；④ #916 LZW 可作数据/ckpt 压缩的基线对照（与 LZW77/Huffman 区分）。</td></tr>
+<tr><td><b>vision</b></td><td>① 无直接涉及视觉编码器/图文对/视觉 RL 配方的论文（显式列无，不凑数）；② 间接：#917 Halide 是图像处理流水线算法/调度分离的经典，若 WaveView/视觉预处理引入 stencil/流水线优化可借其「正确性 vs 调度收益分开」判分口径；其余 A/B 篇不直接改视觉线配方。</td></tr>
+<tr><td><b>harness</b></td><td>① A 轨 #2 Harness Matters：评测必须固定并报告 harness 版本与工具分工（无 telemetry / sandbox / 只读分析工具），把模型能力与 harness 贡献分开；轨迹级统计工具调用与代码执行；② A 轨 #3 AnchorOpt：把 tool invocation / persistent-state / error recovery 作为局部决策点记录 activation 与 execution semantics，验收表加「优化成本 / 跨 host 迁移 / 重复执行可靠性」；③ A 轨 #4 MCP：工具级 experience 入仓，但须补 agent 自检看不到的断言（如 unconnected pads），并先修环境缺陷（否则记 infra）；④ B 轨 #915 调度写清依赖/重排窗口与 provenance tag；#917 正确性先于调度性能、调度成本单列。</td></tr>
+<tr><td><b>data</b></td><td>① A 轨 #4 工具级 experience（每次运行后记录规则/笔记、下次前读取）可作为数据资产规范化的参考：记录时间戳/环境/工具版本，区分「工具能报的错误」与「工具看不到的缺陷」；② B 轨 #916 LZW 可作语料/日志/索引压缩基线（与 #870 LZ77、#895 Huffman 组成对照轴，报压缩比与解压正确性），压缩收益与计算开销分账；③ #917 Halide 的调度/重算权衡可借作数据流水线重算成本口径；④ #915 依赖/乱序日志记 provenance 防重放重复。</td></tr>
+<tr><td><b>zhulong</b></td><td>① A 轨 #1 AnalogTriage 提醒评测要报「分层通过（数值修复 / 局部编辑 / 拓扑修复）+ provider token 成本」，verified 修复必须官方 checker 复评 materialized 产物；② A 轨 #2 把 harness 作为自变量单列（同一模型不同 harness 结果不同），跨 harness 数字不可混表；③ A 轨 #3 报告优化/部署成本与约束缓解权衡，不只报最终分；④ A 轨 #5 的固定 token budget + 匹配参数上限 + nats 差值可借作跨规模对比口径（注明作者自报）；⑤ B 轨 #915/#916/#917 成本/调度/压缩口径进失败归因表。</td></tr>
+<tr><td><b>designflow</b></td><td>① A 轨 #1 AnalogTriage 直接可借：把失败路由分层（数值修复 / 局部 netlist 编辑 / bias 或拓扑修复），verified 路径必须官方 checker 复评 materialized circuit（防代理指标绕过），pass 与 token 成本分列；② A 轨 #4 Pallas14 的五工具 MCP 链路（KiCad/ngspice/FreeCAD/Elmer/openEMS）+ 4 个环境缺陷修复案例可作造题环境清单，断言覆盖工具看不见的 unconnected pads 类缺陷；③ A 轨 #2 只读分析工具（给 ranking 不给 final decision）可作防泄题工具形态；④ B 轨 #917 算法与调度分离 → 题面/判分把正确性与性能调度分开，先验功能与边界再信性能；⑤ #916 压缩/解压正确性断言只增不减；#915 调度依赖建模写清。</td></tr>
+</table>
+</div>
+
+<h3 class="sec">附录 · 检索式与命中数（可核验）</h3>
+<div class="card">
+<table class="lines">
+<tr><th>项</th><th>详情</th></tr>
+<tr><td><b>采集命令</b></td><td><code>python3 research/arxiv_fetch.py --fetch --json --seen research/SEEN.md --out research/raw/2026-12-17-fetch-r439.json</code></td></tr>
+<tr><td><b>查询统计</b></td><td>15/15 查询 ok（均 <code>HTTP 200</code> + XML + 可解析 entry）；window=72h（daily）；<b>kept 248 / dropped 327</b>；条目 <code>published</code> 范围 2026-12-13T16:48:36Z ~ 2026-12-15T18:59:39Z（实测 2026-12-16T16:03:21Z 生成）</td></tr>
+<tr><td><b>去重</b></td><td>fetch 已用 <code>--seen research/SEEN.md</code> 过滤；选定 5 篇条目级查重 0；均 <code>published</code> 在 72h 内</td></tr>
+<tr><td><b>选定 5 篇</b></td><td>A 轨：2612.23942 / 2612.24182 / 2612.25069 / 2612.23474 / 2612.23876（均 <code>published=2026-12-15T..Z</code>，<code>v1</code>，abs <code>https://arxiv.org/abs/&lt;id&gt;v1</code>；PDF 仅链接未落盘）</td></tr>
+<tr><td><b>B 轨核验</b></td><td>三篇均非 arXiv；OpenAlex / Crossref / Semantic Scholar 三源均 <code>HTTP 200</code>（查询日 2026-12-17）；DOI 直达端点核验；被引口径不同禁跨源比较；PDF 未取</td></tr>
+<tr><td><b>news_ready / voice_ready</b></td><td>📰 news_ready <b>2</b>（#4 Pallas14 MCP / #5 Graph-Looped Transformer）；🗣 voice_ready <b>0</b>（本轮未抓 X 言论，不硬凑）</td></tr>
+</table>
+</div>
+
+<footer>
+  research 线 · <code>research/daily/2026-12-17.html</code> ｜ 2026-12-17 00:0x CST（r439 · 00:00 时窗）｜ A 轨 5/5 · B 轨 +3 → 917 · 作者网 1138（X 250）· 发信 363（#365 Jonathan Ragan-Kelley；今日 1/12）· 回信 0 新（IMAP INBOX 112）｜ 推荐 = 待读线索，非结论；所有数字为作者自报，未复现。
+</footer>
+</div>
+</body>
+</html>

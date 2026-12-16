@@ -5834,3 +5834,8 @@
 | 2026-12-16 | 2612.22953 | Provenance Tracing for World Models: Was This Agent Trained in My World Model? | cs.LG | 收录 |
 | 2026-12-16 | 2612.22025 | Nanbeige4.3-3B: Effective On-Policy Distillation for Strong Compact Agents | cs.CL | 收录 |
 | 2026-12-16 | 2612.22815 | An Interactive Simulation Benchmark for Sequential Diagnosis of Engineered Systems | cs.AI | 收录 |
+| 2026-12-17 | 2612.23942 | AnalogTriage: Repair-Routing Orchestration for Analog Circuit Generation with LLM Agents | cs.AR | 收录 |
+| 2026-12-17 | 2612.24182 | Harness Matters: Code Execution versus Analytical Tools for Agentic Root Cause Analysis | cs.SE | 收录 |
+| 2026-12-17 | 2612.25069 | AnchorOpt: Structured Runtime Optimization in Agent Harnesses | cs.AI | 收录 |
+| 2026-12-17 | 2612.23474 | LLM Tool Use over MCP: Tool-Level Experience and Cross-Server Interoperability in Engineering Design | cs.SE | 收录 |
+| 2026-12-17 | 2612.23876 | Graph-Looped Transformer | cs.LG | 收录 |
