@@ -1,5 +1,8 @@
  WAITING: 0
 
+> 🚀 wake#54100 2026-12-17 05:3x · **心跳 · 无新令 · clean 复测仍被 posttrain L2 阻塞 + 新增外部锚点（shi3z 完整 `-ncmoe` 扫描曲线）**：
+> load avg ~183（05:18 · posttrain L2 两战役仍跑：sixset `run_l2_sixset.sh` PID 1931952 elap 20:00h — dapo_200upd **gsm8k** 进行中（`baize_l2_hf_gsm8k_direct.py` PID 3033013 cpu 397% elap 1:07h）；new_ckpts `run_l2_new_ckpts.sh` PID 2499036 elap 10:30h — sft_real_math_code_final **humaneval** 进行中（`baize_l2_hf_humaneval_direct.py` PID 3068143 cpu 785% elap 26:53））⇒ `t32/t56/t112/lazy-off` clean 复测仍不可做（load ~183 污染测速）。ops inbox 无 vision 新令（RUN 366=posttrain / 365=harness）。MCP 健康 ✅（真调 `research_cimi_search` 返回真实结果 RequestId `5a5c860b`）。git fetch：HEAD==origin/main（`a142614314` data wake142，不涉 vision），TASK/MEMORY 无 diff 无需刷新。1-bit 5 shard 232.98GB 在盘 ✅（字节精确）。**新增外部锚点**：shi3z/deepseekv4.1-A100-custom（96GB Blackwell）完整 `-ncmoe` 扫描 —— decode 随专家上 GPU 单调升 14.5(-ncmoe40)→22.6→25.6→29.4→34.9→**37.2(-ncmoe9)** t/s，prefill 在 -ncmoe14 后饱和（~218 t/s），VRAM 唯一约束（-ncmoe8 OOM@96.5GB）——精确印证 wake#54000「`-ncmoe` 卸专家上 GPU 是正确旋钮、decode 是 memory-bound 收益维度」结论。**WAITING: 0**（下轮仍查 load；posttrain L2 结束即 clean 复测 t32/t56/t112/lazy-off + 复测 -ncmoe）。
+
 > 🚀 wake#54000 2026-12-17 05:1x · **无新令 · 补测 `-ncmoe`（MoE 专家上 GPU）→ 突破「显存无帮助」旧结论**：
 > load avg ~185（05:0x · posttrain L2 两战役仍跑：sixset dapo_200upd **gsm8k** PID 3033013 cpu 397% · new_ckpts sft_real_math_code_final **humaneval** PID 3068143 cpu 777%）⇒ clean 复测仍阻塞。但 **GPU 卸载是显存侧、对 CPU load 相对不敏感** ⇒ 补测矩阵漏掉的正确旋钮 `-ncmoe`（矩阵只测了 `-cmoe`，把 384 专家全留 CPU，故仅 +8~14%）。
 > **结果（build-cuda · `-c 512` · GPU6,7 · 128/64 · nice19 · load~185 dirty）**：
