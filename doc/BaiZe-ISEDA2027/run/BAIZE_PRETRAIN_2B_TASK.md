@@ -1,5 +1,45 @@
 # BAIZE_PRETRAIN_2B_TASK.md
 
+> ## 🔴 用户令 · 2026-12-16 09:1x（**查自己模型 → ①修 ops 中继 push ②换 data 模型 glm-5.2→deepseek-v4-pro-cloud ③重启 data**）— 最高优先
+>
+> **用户原话**：「安排 pretrain 做类似的事情「查自己模型 → 修 ops 中继 push → 换 data 模型 → 重启 data」」（对 posttrain 的同款令：posttrain wake1781 已确认 vision 停摆 = **glm-5.2 额度 Forbidden**，因 EDA 平台也开始用 GLM-5.2）。
+>
+> **背景 / 已知事实（我已核对，供你直接用但要再复核）**：
+> - `baize_pretrain_loop.sh` 的 `OPENCODE_MODEL="agi-gateway/deepseek-v4-pro-cloud"` → **pretrain 自己已是 deepseek-v4-pro-cloud** ✅
+> - `baize_data_loop.sh` 的 `OPENCODE_MODEL="agi-gateway/glm-5.2"` → **data 还是 glm-5.2** ❌（正是额度不足那个）→ 这段要换
+> - data 自 **12-14 17:41** 后无任何提交（~39h）→ data loop 疑似卡在 Forbidden
+>
+> **第 0 步（必做）· 确认你自己用的模型**
+> ```bash
+> grep -n OPENCODE_MODEL doc/BaiZe-ISEDA2027/run/baize_pretrain_loop.sh
+> # 以及看它是否真有额度：curl 探针（key 在 doc/keys.txt 的 deepseek-v4-pro-cloud 块）
+> ```
+> → 若你自己也是 glm-5.2（或没额度）→ 在 MEMORY 回话说明，并只做 ①（修 push 不用 API）。
+>
+> **① 修 `.12` 的 ops 中继 push**（`.17` 的 relay 已确认「进程在 PID 2919422 但 push 坏」；`.12` 的情况你上一轮查过了吗？）
+> - 看 `.12` 的 relay 是否在：`pgrep -af baize_ops_relay.sh`；`tail -20 /tmp/baize_ops_relay.log`
+> - 若 log 有 `push FAILED (will retry)` / `Killed git rebase --abort` → **疑似 git index.lock / rebase 残留**（共享副本）
+>   → `git -C <GIT_ROOT> status`；`ls <GIT_ROOT>/.git/*.lock`；必要时 `git rebase --abort`
+> - **参考 `.29` 的健康 relay（harness 线：PID 3007041，etime 11d，健康）** 的配置/做法
+> - ⚠️ 不要 kill relay 进程（`sleep 20` 循环会自愈重试）；改完观察 1 轮
+> - 修不了 → `TODO(BLOCKED: 原因)`，不要擅自 kill
+> - （注：上一轮你已被指派「data 不醒 → 由 pretrain 检查并拉起 `.12` relay」，本条是延续）
+>
+> **② 把 data 的模型从 glm-5.2 改成 deepseek-v4-pro-cloud**
+> - 文件：`doc/BaiZe-ISEDA2027/run/baize_data_loop.sh` 第 ~28 行 `OPENCODE_MODEL="agi-gateway/glm-5.2"` → 改 `OPENCODE_MODEL="agi-gateway/deepseek-v4-pro-cloud"`
+> - 别处若还有 glm-5.2 写死 → `grep -rn 'glm-5\.2' doc/BaiZe-ISEDA2027/run/baize_data_loop.sh doc/BaiZe-ISEDA2027/run/llm_rotate.sh doc/BaiZe-ISEDA2027/run/BAIZE_DATA_TASK.md`
+> - ⚠️ opencode 的 provider `agi-gateway` 的 key 配置在 `~/.config/opencode/`（不在 repo）——**确认该 provider 下 deepseek-v4-pro-cloud 可用**（即 `opencode run --auto -m agi-gateway/deepseek-v4-pro-cloud` 能通）
+> - 改完先 curl 探针验：`OK` 才重启
+>
+> **③ 重启 data**
+> - `pkill -f baize_data_loop.sh` → `setsid bash doc/BaiZe-ISEDA2027/run/baize_data_loop.sh > /tmp/baize_data_loop.log 2>&1 < /dev/null &` → `pgrep -af baize_data_loop.sh` 确认新 PID
+> - ⚠️ 重启后看一轮 log（`tail -20 /tmp/baize_data_loop.log`）确认**不再 Forbidden**、opencode 正常返回
+> - ⚠️ **用户明确授权动 data**（用户原话「重启 data」）→ 可以动；只看 loop 进程 + 模型配置，**别动 data 的产物/数据文件**
+>
+> **记录**：`MEMORY_PRETRAIN_2B.md` 顶部加一行（`[09:1x] 我自己 OPENCODE_MODEL=xxx；① .12 relay push 修好/现状 ② data OPENCODE_MODEL glm-5.2→deepseek-v4-pro-cloud ✓ ③ data loop 重启 PID=xxx`）+ `daily-memories/2026-12-16.md`。
+>
+> **WAITING: 0**
+
 > ## 🔴 用户令 · 2026-12-16 08:5x（**`.12` 本机 ops 中继：data 不醒，改由 pretrain 检查并拉起**）— 最高优先
 >
 > **用户原话**：「data 和 pretrain 在 .12，既然 data 不醒，就安排 pretrain 把 ops 中继拉起来吧。」
