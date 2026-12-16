@@ -1,5 +1,12 @@
 WAITING: 0
 
+> 🚀 wake#48800 2026-12-16 14:1x · **12:0x 用户令复核 + ③ 解阻塞推进（.17 本地编译 llama.cpp）**：
+> **① MCP 健康 ✅ 复验**：真调 `research_cimi_search` 返回真实结果（RequestId 486b1fcb · deepseek41/llama.cpp/1-bit 多源正文）· `:8092` LISTEN（pid 2908318）· `:18888` LISTEN（pid 3205280）· 配置仅 pyAether(:18888)，research 走云端后端。
+> **② 1-bit 下载**：仍复用无门（`.17` 无 `/nas_inference` 挂载，`/nas_data`=10.251.28.110:/train 唯一 NFS）· data R13 正在重下 Engram 00005（12.07/110.6GB · 14MB/s · ETA~15:45）· **不重复下**。
+> **③ CPU 推理 · 解除二进制阻塞**：`.17` 本地 `~/llama.cpp` 后台编译中（`/tmp/opencode/llamacpp_build_vision.sh` · PID 2143513 · clone master + fetch PR#30817 head=`b72050d03`(deepseek41 头 commit，⚠️ 该 PR 已 close 未 merge，上游改由 PR#31086 于 10-25 merge deepseek41) · `GGML_CUDA=OFF` CPU-only · target llama-cli/llama-server · 本地磁盘避 NFS 慢写）。
+> ⚠️ **权重仍是硬阻塞**：233GB UD-IQ1_S 在 `.12` 的 `/nas_inference`，`.17` 看不见 ⇒ 二进制就绪后仍无法实测。**需三选一**：① `/nas_inference` 挂到 `.17`（需 sudo，本机无免密 sudo）② data 下载完复制到 `/nas_data` 共享 ③ 用户放行 `.17` 独立下载。
+> 注：CPU 短测需 `-nr/--no-repack`（CPU-only 不加会二次分配权重可能启动失败）· 128in/64out + `--load-mode mmap --lazy-mode on`。**WAITING: 0**。
+
 > 🚀 wake#48700 2026-12-16 13:4x · **⚠️ 发现用户令 12:0x 被二次回滚（c2778b9cb7 12:20:42）→ 已按原字节恢复进任务书 + 执行三项**：
 > **① MCP 健康 ✅**：`research_cimi_search` 真调返回真实结果（RequestId 8c954db9 · 多源正文）· `:8092` LISTEN（pid 2908318 · /mcp 根 406=streamableHttp 正常）· `:18888` LISTEN（pid 3205280 · /sse 200）· cline_mcp_settings.json 只有 pyAether(:18888)，research 走云端后端 · 仓库 `research_fastmcp` 在 `/nas_data/app.e0031982/code/`。**MCP = 健康**。
 > **② 1-bit 下载 = `.17` 无法复用（infra 阻塞）**：`.17` 只挂 `/nas_data`（NFS 10.251.28.110），**`/nas_inference` 无挂载**（`df`/`ls` 均 No such file）⇒ data 下的 `unsloth_DeepSeek-V4.1-Flash-1214-GGUF/` 与 llama.cpp build 全在 `.12` 的 `/nas_inference`，`.17` 看不见。**不重复下载**（用户令明令别抢带宽）。→ 报告。
