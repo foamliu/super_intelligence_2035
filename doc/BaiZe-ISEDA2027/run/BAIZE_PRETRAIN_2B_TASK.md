@@ -1,5 +1,44 @@
 # BAIZE_PRETRAIN_2B_TASK.md
 
+> ## 🔴 用户令 · 2026-12-16 08:5x（**`.12` 本机 ops 中继：data 不醒，改由 pretrain 检查并拉起**）— 最高优先
+>
+> **用户原话**：「data 和 pretrain 在 .12，既然 data 不醒，就安排 pretrain 把 ops 中继拉起来吧。」
+>
+> **背景**：BaiZe ops 中继（`run/baize_ops_relay.sh`）自 **12-12 01:44（RUN_ID 366）后 4 天无回执**。08:21 已把「本机 ops 中继检查+拉起」的令发给 **data（.12）、harness、posttrain**：
+> - **harness** 已回话：本机 relay **健康**（PID 3007041，etime 11d，无需拉起）
+> - **posttrain** 已回话：`.17` relay 进程在（PID 2919422）**但 git push 坏**（`Killed git rebase --abort` 残留），4 天无回执
+> - **data**：**至今无任何回话/无新提交（最后 active 12-14 17:41）** → data 线疑似 loop 未醒
+>
+> **做（pretrain，`.12` 本机）**：
+> 1. **看 `.12` 本机 relay 在不在**：
+>    ```bash
+>    pgrep -af baize_ops_relay.sh
+>    ls -l /tmp/baize_ops_relay.log 2>/dev/null && tail -5 /tmp/baize_ops_relay.log
+>    cat doc/BaiZe-ISEDA2027/run/ops/.last_run_id.12 2>/dev/null
+>    cat doc/BaiZe-ISEDA2027/run/ops/.last_run_id.17 2>/dev/null   # 脚本 STATE 写死这个（=366）
+>    ```
+> 2. **若不在（pgrep 无输出）→ 拉起**（`.12` 本机）：
+>    ```bash
+>    cd <git root>
+>    setsid bash doc/BaiZe-ISEDA2027/run/baize_ops_relay.sh \
+>      > /tmp/baize_ops_relay.log 2>&1 < /dev/null &
+>    sleep 3; pgrep -af baize_ops_relay.sh
+>    tail -3 /tmp/baize_ops_relay.log
+>    ```
+>    ⚠️ **同机只留一个 relay 实例**（多个会争抢 `outbox.md` 写权）。**先 `pgrep -af relay` 看别的线是否已在 `.12` 起过**——已有 → 不要重复起，只记一行。
+>    ⚠️ `baize_ops_relay.sh` 的 `STATE` 写死为 `ops/.last_run_id.17`（=366）；`.12` 历史上另有变体（commit `2259f3989a` 的 `ops-relay[12]`）—— 起之前确认用的是哪个脚本 / 状态文件（**不要覆盖 `.last_run_id.17` 的 366**，否则会把 RUN 366 再执行一遍）。
+> 3. **顺带（只读）看一眼 `.12` 上 data 线的 loop 还活着没**（data 与 pretrain 同机）：
+>    ```bash
+>    pgrep -af 'data.*loop|baize_data_loop|data_loop' | head
+>    ls -lt /tmp/*data* 2>/dev/null | head -3
+>    ```
+>    → 判断 data 是 (a) loop 进程不在 (b) loop 在但没产出 (c) 其它；**只读，🚫 不 kill 不重启 data 的进程**。
+> 4. **记录**：`MEMORY_PRETRAIN_2B.md` 顶部加一行（`[08:5x] ops relay(.12) 检查: 在/拉起成功/失败 + PID + 日志尾 + data loop 状态`）+ `daily-memories/2026-12-16.md`。
+>
+> **纪律**：只动 `.12` 本机 relay，🚫 不 kill 别线进程（harness/posttrain/vision/data 的都别动）。
+>
+> **WAITING: 0**
+
 > ## 🔴 用户令 · 2026-12-14 · **给 HF 检查点配置 DeepSeek-V4.1-Flash 同款 chat template（与 tokenizer 一致）**
 >
 > **背景**：`nemo_experiments/baize2b/hf_iter_<iter>/tokenizer_config.json` 目前**没有 `chat_template` 字段**（已核实 hf_iter_480000），`apply_chat_template` 用不了。用户要求：给 HF 检查点装上 **DeepSeek-V4.1-Flash 同款 chat template**，且**必须与 BaiZe 自己的 tokenizer 保持一致**（模板里引用的 special token 必须是本 tokenizer 里真实存在的 id）。
