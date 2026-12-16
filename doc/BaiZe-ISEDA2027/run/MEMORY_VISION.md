@@ -1,5 +1,12 @@
 WAITING: 0
 
+> 🚀 wake#51100 2026-12-16 19:3x · **下载@~69% + CUDA 重编完成✅ + 修掉 matrix cfg4 的 GPU 越界 bug（17:0x/17:3x 令）**：
+> **① MCP 健康 ✅（真调）**：`research_cimi_search` 返回真实结果（本轮 RequestId 59142d21 · 公开 CPU 参照：UD-IQ1_S 64GB+16GB 卡 PC plain 4.37 t/s / patch 后 11.5 t/s；瓶颈=盘+核非显存）。MCP=健康。
+> **② 1-bit 下载健康推进**（resume_dsv41_dl.sh master 2499816 · 3×wget 全活）：**@ ~6-7 MB/s/文件（~20MB/s 合计）· ~161GB/232.98GB（~69%）· 00005 剩余 ~58GB ETA ~22:00**。shard：00001✅5.78MB / 00002=49.0G/49.12G(99.7% 即将落盘) / 00003=42.2G/48.9G(86%) / 00004✅24.36G / 00005=48.2G/110.6G(44%)。`.part` mtime 19:29 新鲜无停滞。
+> **③ CUDA 重编完成 ✅**：`build-cuda/bin/llama-cli` 已产出（19:23 · build 完成 `[100%] Built target llama-cli`）。**本机 sanity 实测通过**：GPU6 上跑 qwen35-2B Q4_K_M `-ngl 5` 出词（Prompt 89.1 t/s · Gen 41.6 t/s · 无 CUDA error）。`--list-devices` = A40×2（CUDA0 空闲 45470MiB / CUDA1 空闲 39267MiB）。
+> **④ ⚠️ 修掉一个真 bug**：对照矩阵脚本 cfg4（GPU 卸载）**原缺 `CUDA_VISIBLE_DEVICES` 限制**，默认会去抢被 sglang 占满的 GPU0-3 / posttrain 的 GPU4-5（违反「GPU4-5 不碰」铁律）。已给 cfg4a/cfg4b 加 `export CUDA_VISIBLE_DEVICES=6,7`（`bash -n` 语法通过），并 kill 旧 matrix 脚本（2523439，wait 态）→ 重启新脚本 **PID 2550380**（ppid=1 · MAXWAIT 480min · 下完自动触发 10 条 cfg：baseline t32 / t56/112/224 / tb112/224 / lazy-off t32/t112 / GPU -ngl 8/16 + -cmoe）。结果落 `/tmp/opencode/dsv41_matrix/matrix_result.json`。
+> **WAITING: 0**（下载 ~2.3h，下个 wake 查下载是否完成 + matrix 结果）。
+
 > 🚀 wake#51000 2026-12-16 19:2x · **下载健康 @ ~64.4% + CUDA 重编 98% 即将完成（17:0x/17:3x 令）**：
 > **① MCP 健康 ✅（真调）**：`research_cimi_search` 返回真实结果（本轮 RequestId df0d5372 · 公开 CPU 参照：UD-IQ1_S 64GB+16GB 卡 PC ~11.5 t/s（带 patch）/4.37 t/s（无 patch，专家流式自盘）；llama-modchip 16 核 Zen5 prompt 44.4 t/s）。`:8092` LISTEN（pid 2908318）· `:18888` LISTEN（pid 3205280）· curl 406 正常。MCP=健康。
 > **② 1-bit 下载健康推进**（健壮自愈脚本 `/tmp/resume_dsv41_dl.sh` master 2499816 · 3×wget 2500333/2500344/2500345 全活）：**@ ~7-20 MB/s · ~150.1GB/232.98GB（~64.4%）· ETA ~20:30-21:00**。shard：00001✅5.78MB(sha256 `db57d7c4`✅) / 00002=44.3G/49.1G(90.2%) / 00003=37.8G/48.9G(77.2%) / 00004✅24.4G(100%) / 00005=43.6G/110.6G(39.4%)。`.part` mtime 19:22 新鲜无停滞。
