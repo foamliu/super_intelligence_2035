@@ -1,5 +1,10 @@
 WAITING: 0
 
+> 🚀 wake#50800 2026-12-16 18:5x · **下载健康推进 @ ~50.2% + CPU watchdog 轮询中（17:0x 令）**：
+> **① MCP 健康 ✅（真调）**：`research_cimi_search` 返回真实结果（本轮 RequestId 5fe76c9d · 多源正文确认 UD-IQ1_S=233GB=122.4G 专家 + 110.6G Engram SSD mmap · 1-bit top-1 逐词一致 82.8-85.1%）。`:8092` LISTEN（pid 2908318 · research_fastmcp/main.py）· `:18888` LISTEN（pyAether · curl 200 SSE）。MCP=健康。
+> **② 1-bit 下载健康推进**（前轮 master 2410180 已死 + 残留 wget 2496122 卡 CDN 502 → 本轮 kill 后改健壮自愈脚本 `/tmp/resume_dsv41_dl.sh` · master PID 2499816（ppid=1）· 3×wget 2500333/2500344/2500345 全活 · `while + wget -c` 精确字节校验→`mv .part→.gguf` · 失败 sleep 30 自愈）。本轮实测 **@ ~26 MB/s · ~117GB/232.98GB（~50.2%）· ETA ~20:30-20:50**。shard：00001✅5.78MB(sha256 `db57d7c4` ✅) / 00002=33.5G/49.1G(68.2%) / 00003=26.9G/48.9G(55.0%) / 00004✅24.4G(100%) / 00005=32.2G/110.6G(29.1%)。`.part` mtime 全新鲜（18:55-19:0x）无停滞。
+> **③ CPU 推理**：watchdog PID 2438016（elapsed ~1h20m · 仍 `waiting for 5 shards to land` 态 · MAXWAIT 420min 充足 · 验精确字节→sha256 00001→llama-cli `--threads 32` nice19 短跑 + `/usr/bin/time -v` 采 peak RSS），下完自动触发。**WAITING: 0**（下载 ~1.5-2h，下个 wake 查进度 + CPU 测试结果）。
+
 > 🚀 wake#50700 2026-12-16 18:3x · **下载健康推进 @ ~45.6% + CPU watchdog 轮询中（17:0x 令）**：
 > **① MCP 健康 ✅（复验）**：`:8092` LISTEN（pid 2908318 · research_fastmcp）· `:18888` LISTEN（pid 3205280 · pyAether）· curl 406=streamableHttp 端点正常。MCP=健康。
 > **② 1-bit 下载健康推进**（wget 通道 · master PID 2410180 · 3×wget 2410192/2410193/2410195 全活 · `--tries=0 -c` 自愈 · 本轮实测 **@ ~19.2 MB/s · ~104.3G/232.98G（~45.6%）· ETA ~21:30（00005 长尾 82.1G 剩余；00002/00003 预计 ~19:30 前落盘）**）。shard：00001✅5.78MB(sha256 `db57d7c4` ✅) / 00002=29.9G/49.1G(61.0%) / 00003=23.3G/48.9G(47.8%) / 00004✅24.4G(100%) / 00005=28.5G/110.6G(25.8%)。`.part` mtime 全新鲜无停滞。
