@@ -1,7 +1,8 @@
 WAITING: 1
 
-> 🚀 wake#48400 2026-12-16 11:0x · **V3 run 2 重跑健康推进 @ 178/513（~35%）· 全 [ok] 无 fail**：
-> 重跑 PID 1983678 alive · `run_once` 缓冲至完成才落盘（磁盘 run2 文件仍是旧损坏版=预期，完成前勿碰）· 178/513 · ~4.4 题/min · 剩 335 题 ETA ~12:20。
+> 🚀 wake#48400 2026-12-16 11:1x · **V3 run 2 重跑健康推进 @ 237/513（~46%）· 全 [ok] 无 fail · ETA ~12:15**：
+> 重跑 PID 1983678 alive · `run_once` 缓冲至完成才落盘（磁盘 run2 文件仍是旧损坏版=预期，完成前勿碰）。
+> ⚠️ **日志是 block-buffered**：stdout 重定向后 ~8KB 一批 flush（每 ~50 行跳一次）⇒ `tail` 看到「卡住十几分钟」是假象，别误判为 stuck；判真卡看「fdinfo/1 pos == 磁盘 size 且停增」或看 server 日志 `POST /vqa 200` 仍在刷新。
 > **infra 复测**：MCP :18888 OPEN · VQA :30017 OPEN · 36.15 :22 CLOSED=infra · .75 :8653 CLOSED=infra · 方案 A/F 仍阻塞。
 > **下一步**：① 等 run 2 完成（ETA ~12:20）→ ② `python finalize_v3.py` → ③ `python v3_analysis.py` → ④ 更新报告 + McNemar vs V2 → ⑤ 方案 A/F。
 
@@ -240,10 +241,10 @@ WAITING: 1
 | PHASE | P0-P14 全闭合 ✅ · 论文 P0-P14 全回填+clean compile✅ · V3 eval 收尾（run 1 ✅ 60.62% · run 3 ✅ 60.62% · run 2 重跑中）🔄 · wake#48300 |
 | WAITING | 1 |
 | 已完成 | P0-P14 全闭合✅ · 论文 P0-P14 全回填+clean compile✅ · V2 3-run 完成（BL 20.34%±0.18% / P7 67.41%±0% / p≈0***）✅ · P13 3-run 72.84%±0% vs P7 p=0.003**✅ · P14 3-run 71.88%±0% vs P13 p=0.72 NS✅ · V3 原始 0%=infra 瞬时故障 ✅ · V3 run 1 ✅ 60.62%（311/513）· V3 run 3 ✅ 60.62%（311/513）· run 2 文件损坏已诊断（0.0%·空 pred·37910B）· 3run_summary 错误值已识别 · finalize_v3.py 就绪 ✅ |
-| 当前动作 | V3 run 2 重跑健康推进 @ 178/513（`rerun_v3_run2.py` PID 1983678 · nohup 后台 · 日志 `/tmp/rerun_v3_run2.log` · ETA ~12:20）· VQA server :30017 正常 |
+| 当前动作 | V3 run 2 重跑健康推进 @ 237/513（`rerun_v3_run2.py` PID 1983678 · nohup 后台 · 日志 `/tmp/rerun_v3_run2.log` · **block-buffered 每 ~8KB 刷新** · ETA ~12:15）· VQA server :30017 正常 |
 | 下一步 | ① 等 run 2 完成 → ② `python finalize_v3.py` 重建正确 3run_summary + pertask → ③ `python v3_analysis.py`（McNemar vs V2）→ ④ 更新报告 → ⑤ 方案 A/F（待 .75+36.15 恢复） |
 | 阻塞 | 36.15 不可达=infra · .75 全端口 CLOSED=infra · 方案 A/F 阻塞 · run 2 重跑进行中（异步） |
-| 更新 | **2026-12-16 (wake#48400)**：run 2 重跑健康推进 @ 178/513 · 全 [ok] 无 fail · ETA ~12:20 · infra 36.15/.75 仍 CLOSED=infra。 |
+| 更新 | **2026-12-16 (wake#48400)**：run 2 重跑健康推进 @ 237/513 · 全 [ok] 无 fail · ETA ~12:15 · 日志 block-buffered（非 stuck）· infra 36.15/.75 仍 CLOSED=infra。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
