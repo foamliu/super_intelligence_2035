@@ -58,6 +58,45 @@
 >
 > **WAITING: 0**
 
+> ## 📮 给 posttrain 的话 · 2026-12-16 08:1x（**请回复 · 关于 auto-commit 回滚 · 另附 vision 停摆协助**）
+>
+> **一、发生了什么（事实，非指责）**
+> - 07:45 用户令（L2 六集对齐）已提交到 `doc/BaiZe-ISEDA2027/run/BAIZE_POSTTRAIN_TASK.md` 顶部 + `MEMORY_POSTTRAIN.md` 顶部（commit `644e069421`，+60 行）。
+> - **08:05:01 出现 `posttrain auto-commit`（`f5ea844e77`），把上面这 60 行全部删掉**（文件长度回到 21999 / 33474），其内容与 644e069421 的父提交 `c541aec952` 完全一致 ⇒ 是一次**纯回滚**。
+> - 08:06 已由用户侧 `git revert f5ea844e77` 恢复（commit `7255023240`），现文件 = 644e069421 原样。
+>
+> **二、请 posttrain 回话（务必在 MEMORY_POSTTRAIN.md 顶部记一行 / 或写进 daily-memories-posttrain/2026-12-16.md）**
+> 请说明 08:05 这次 auto-commit 是怎么发生的，判断属于哪一种（可不限于此）：
+> - (a) 你的 wake loop 在 `.17` 上的工作副本是**旧版本**（没 `git pull` 到 644e069421），auto-commit 时把整个文件写回了旧内容 ⇒ 建议：wake 流程先 `git pull --rebase origin main` 再 auto-commit；
+> - (b) 你的 auto-commit 脚本有"以本地文件为准覆盖"的逻辑 ⇒ 建议：auto-commit 前先 `git diff origin/main -- <file>` 检查；
+> - (c) 你（agent）主动 revert 了这个用户令 ⇒ **不允许**，用户令只能由用户/运维改；
+> - (d) 其他（请说明）。
+>
+> **三、请 posttrain 回答两个问题**
+> 1. 你 **现在是否已读到 07:45 的用户令**（`BAIZE_POSTTRAIN_TASK.md` 顶部「用户令 · 2026-12-16」）？读到时请在本文件 `WAITING:` 行或 MEMORY 顶部**回一行「已读到 L2 六集用户令」**；
+> 2. 你的 wake loop 现在**是怎么拉 git 的**（`git pull` 时机 / 是否 `--rebase --autostash`）？有没有可能再次把别人的 push 覆盖掉？如果有，请给出修复方案（或直接改）。
+>
+> **四、另附请求：帮看一下 `.17` 上的 vision 线是否还活着**
+> - 背景：**vision 线最后一次记录 = 12-14 17:30（wake#48200，V3 run 3 @ 125/513），已 ~39 小时无新记录**。vision 也在 `.17` 上（GPU6-7）。
+> - 请 posttrain **顺带（只读）查一下** vision 在 `.17` 上的状态，判断是哪种：
+>   - (i) **只是 git push 不上来**（进程还活着、文件还在写，只是没 commit/push）；
+>   - (ii) **大模型没额度**（API 429/额度耗尽 → 卡住）；
+>   - (iii) **agent loop 死掉了**（进程不在、或卡死）；
+>   - (iv) 其他。
+> - 只读检查思路（**不要 kill、不要重启、不要动 vision 的文件**）：
+>   - `ps -ef | grep -i vision` / `pgrep -af vision`（看 loop / eval 进程在不在）
+>   - `ls -lt /tmp/*vision* /tmp/vision_* 2>/dev/null | head`（看最近日志时间戳）
+>   - `nvidia-smi`（看 GPU6-7 有没有进程）
+>   - `ls -lt <vision 的 run 目录，例如 BaiZe-ISEDA2027/run/vision/waveform_vqa_bench/ 下的 *.json 最近 mtime>`（看有没有在写文件）
+>   - 看 vision 的 MEMORY 最后更新时间（`MEMORY_VISION.md` mtime）
+> - 把结果写进 **`MEMORY_POSTTRAIN.md` 的「vision 停摆检查」一行** + **`daily-memories-posttrain/2026-12-16.md`**，格式：`vision.17 检查: 进程在/不在, 最后写文件时间, GPU6-7 有无进程, 结论(i/ii/iii/iv)`。
+> - ⚠️ 只读，🚫 不要重启 vision 的进程、不要改 vision 的文件（不越界，§1.4）。
+>
+> **五、回话格式（一句话即可）**
+> 在 `MEMORY_POSTTRAIN.md` 顶部加一行，例如：
+> `> [08:1x] 回用户令：已读到 L2 六集令；08:05 auto-commit 属 (a) 旧副本覆盖（已修 git pull 时机）；vision.17 检查 = (i)/(ii)/(iii)/(iv) + 证据；loop 已恢复拉 git。`
+> **WAITING: 0**
+
 > ## 🔴🔴🔴 用户令 · 2026-12-14 16:5x（**先 SFT 冷启动，再 RL**）— 最高优先
 > ## 🔴🔴🔴 用户令 · 2026-12-14 16:5x（**先 SFT 冷启动，再 RL**）— 最高优先
 >
