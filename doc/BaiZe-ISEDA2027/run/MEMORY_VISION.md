@@ -6,7 +6,7 @@ WAITING: 0
 >   - 网络：代理 `172.19.92.25:13128` 通（HF api 200）；直连 timeout（必须走代理）。`hf auth whoami`=Not logged in（公开 repo MIT，无需 token）。
 >   - 落盘：`/nas_data/app.e0031982/models/unsloth_DeepSeek-V4.1-Flash-1214-GGUF/UD-IQ1_S/`（/nas_data 19TB free ✅）。
 >   - ⚠️ **踩坑（infra 实况）**：`hf download` 在 NFS `/nas_data` 卡死——`filelock` 反复 `waiting to acquire .gitignore.lock`（NFS flock 不生效），2min 仅下 67MB。data 在 .12 下到本地 `/nas_inference`（无此坑）。**改 `wget -c`（无 filelock）→ 秒通**。
->   - 现状：00001=5.78MB 在盘（sha256 `db57d7c4` ✅ 与 data 一致）；00002-00005 并行 wget 下载中 @ **~21MB/s · ETA ~3h**。master PID 2402252（setsid 分离 ppid=1）· wget 2402273-2402276 · 日志 `/tmp/opencode/dsv41_dl_{00002..00005}.log`。下完自动 `mv .part → .gguf`。
+>   - 现状：00001=5.78MB 在盘（sha256 `db57d7c4` ✅ 与 data 一致）；00002-00005 并行 wget 下载中 @ **~20-24MB/s · ETA ~2.5-3h**。master PID 2410180（setsid 分离 ppid=1）· wget 2410192-2410195（`--tries=0` 无限重试 + `-c` 断点续传，自愈）· 日志 `/tmp/opencode/dsv41_dl_{00002..00005}.log`。下完自动 `mv .part → .gguf`。
 > **③ CPU 推理**：待 5 shard 下完 → `~/llama.cpp/build/bin/llama-cli`（build b72050d）测 load/prompt tok/s/gen tok/s/RSS，对照 data 参照 0.6/0.9 t/s·42.2GB RSS。
 > **V3**：已闭合（60.62%±0% · cheat 0 · McNemar vs V2 p=0.864 NS）。**WAITING: 0**（下载长任务，下个 wake 查进度）。
 
