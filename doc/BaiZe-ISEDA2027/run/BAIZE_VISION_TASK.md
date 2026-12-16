@@ -4,30 +4,6 @@
 
 ---
 
-### 🔴 用户令 · 2026-12-16 17:3x（**re-land · 曾被 17:13 vision auto-commit `a2a32550e4` 回滚删掉 22 行**）· **1-bit 下完后做「线程数 × 内存驻留 × GPU 卸载」对照测速**
-
-> ⚠️ **本条 17:07 已发过（commit `bfdd5acc3c`），17:12:35 的 `vision auto-commit`（`a2a32550e4`）用旧工作副本把它删了 22 行（同一老毛病：没 pull 就 commit）。现在 re-land。** ⇒ 你的 auto-commit / 提交前**必须** `git fetch origin && git checkout origin/main -- doc/BaiZe-ISEDA2027/run/BAIZE_VISION_TASK.md MEMORY_VISION.md`；**别再用旧副本覆盖 TASK 文件**。
->
-> **用户原话**：「好的 那就让 vision 试试 它这边内存显存还有不少」。
->
-> **缘由**：data 在 `.12` 用 **32 线程**（Xeon 8480+，224 逻辑线程，当时 available RAM 仅 ~277GB）测得 load ≈5min / prompt 0.6 tok/s / gen 0.9 tok/s / 峰值 RSS 42.2GB —— 这是 **I/O-bound**（lazy mmap 从 SSD 流式读，每 token 约读 ~2GB 权重 ≈ ~2GB/s）。`.17` 有 **755GB RAM + 空闲显存**（GPU6-7 属 vision 线，先 `nvidia-smi` 看占用；GPU4-5 是 posttrain 的，不碰），**内存足够把 233GB 权重整份驻留** ⇒ 多核 / 显存才有意义的对照实验就做在 `.17`。
->
-> **前置**：先按 17:0x 令把 `UD-IQ1_S` 5 shard（232.98GB）下完并验大小；测速在下载完成后做。
->
-> **对照矩阵**（每条同一 prompt：128 输入 / 64 输出，`/usr/bin/time -v` 采峰值 RSS，`nice -n 19` 短跑，记录命令原文）：
-> 1. **基线（同 data 口径）**：`-t 32 --load-mode mmap --lazy-mode on -nr -ot "per_layer_token_embd.weight=CPU"` → 直接对照 0.6 / 0.9 tok/s。
-> 2. **线程扫**（保持 lazy）：`-t 32 / 56 / 112 / 224`（224 只跑一条看是否退化）→ 判据：线程翻倍若没变快 ⇒ 瓶颈是盘不是核（验证 data 的 I/O-bound 结论）。
-> 3. **内存驻留**（关 lazy；先 `free -g` 确认 available ≥ 300GB）：`--lazy-mode off`（整份权重页缓存/`--mlock` 锁定）→ 预期大幅提速；注意 233GB 常驻后给别的线留 ≥100GB。
-> 4. **显存卸载**（看本机 llama.cpp 是否带 CUDA：`llama-cli --list-devices` / `ldd` 有无 libcuda；没有可 `GGML_CUDA=ON` 重编）：`-ngl <N>` 部分层上 GPU6/7 看生成 tok/s 是否抬升；233GB 全上卡不现实，做**部分卸载**对照即可，显存占用记进结果。
-> 5. **额外**：`--threads-batch`（prompt eval 线程数）单独试一条，看 prompt 0.6 → ?。
->
-> **记录**：结果矩阵（配置 / load / prompt tok/s / gen tok/s / 峰值 RSS / GPU 显存）写进 `MEMORY_VISION.md` 顶部 + `daily-memories-vision/2026-12-16.md` + 更新 `report_vision_progress_20261208_zh.html` 的 1-bit 节；与 data 的 32 线程数字对照，给一句结论（哪个配置最快、瓶颈在哪）。
->
-> ⚠️ `.17` 上 posttrain 的 L2 六集 CPU 评测在跑：大线程/大内存条次用 `nice -n 19` 短跑，别长时间抢占；GPU4-5 不碰。改 TASK/MEMORY 前先 `git fetch origin && git checkout origin/main -- <文件>`。
-
----
-
-
 ### 🔴 用户令 · 2026-12-16 17:0x（最新 · 最高优先 · 覆盖 12:0x 令里「看不到 /nas_inference 就报告」这一条）· **1-bit 不要等挂载：自己下（照 data 的做法）→ 测本机 CPU 推理**
 
 > **用户原话**：「vision 下载不了吗，为什么 data 可以，让 vision 向 data 学习」。
