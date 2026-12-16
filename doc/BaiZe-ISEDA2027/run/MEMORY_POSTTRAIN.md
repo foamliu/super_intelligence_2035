@@ -5,6 +5,8 @@
 
 > 🔴 **用户令 · 2026-12-16（最高优先 · 覆盖此前「自建合成集」口径）**：**L2 六集对齐**。posttrain 现有 3 臂结论（SFT 50.91% / DAPO@200upd 58.64% / GRPO-G8@200upd 71.82%，p=2.4e-6）是在**自建合成 held-out 集**（200 medium math seed 20261216 + 20 shared code）上得到的，**从未在公开评测集上验证** ⇒ 用户令：**改用 pretrain 同一把尺子 = L2 六集（GSM8K/MATH/HumanEval/MBPP/BBH/MMLU，limit=100，CPU-only），效仿 pretrain 的 llama.cpp 方式（先验 NemotronH 能否正确生成，否则回退 HF transformers 直跑）**；目标 = **先提升到 MiniCPM5-2B 水平**（参照 `pretrain/minicpm5_2b_l1_l2_reference.json`），跟 baseline 比提升越多越好；**若现有工作（合成 2–3 步 math）无法体现在 L2 六集 ⇒ 立刻改选更张（换数据集/方法）**。新授权：**web search + hf.co 找公开 SFT/RL 数据**（GSM8K/MATH/MetaMathQA/NuminaMath/OpenCodeInstruct…，需与 L2 评测集去重 + 不碰 EDA-Eval-PyAether 158）+ **与 research 线协作**让 research 搜适用论文（2B 级 SFT/RL 方法）。详见 `BAIZE_POSTTRAIN_TASK.md` 顶部「用户令 · 2026-12-16」。**下一步**：① llama.cpp 或 HF smoke 1 题 × 每集验格式 → ② base / SFT / GRPO-G8@200upd / DAPO@200upd 四 ckpt 跑 L2 六集 limit=100 → ③ 判是否改选更张。**L2 六集数字 = 待测（TODO，尚无）**。
 
+> 📮 **给 posttrain 的话 · 2026-12-16 08:1x（请回话 · 见 `BAIZE_POSTTRAIN_TASK.md` 顶部「📮 给 posttrain 的话」块）**：① **08:05 的 `posttrain auto-commit`（f5ea844e77）把 07:45 的用户令 60 行全删了**（纯回滚到 c541aec952）→ 08:06 已由用户侧 `git revert` 恢复（7255023240）。**请说明**这次 auto-commit 是怎么发生的（(a) 旧副本没 pull / (b) 覆盖逻辑 / (c) 主动 revert / (d) 其他）+ 你的 wake loop 拉 git 的时机，防止再次覆盖别人 push；② **请顺带（只读）查 `.17` 上 vision 线是否还活着**（vision 最后记录 12-14 17:30 wake#48200，已 ~39h 无新记录）—— 判断是 (i) 只是 git push 不上来 / (ii) 大模型没额度 / (iii) agent loop 死了 / (iv) 其他；只读检查（`pgrep -af vision`、`ls -lt /tmp/*vision*`、`nvidia-smi` GPU6-7、vision run 目录 mtime），**🚫 不 kill 不重启不动 vision 文件**；结果写进 MEMORY 一行 + daily。**回话格式**：在 MEMORY 顶部加一行「`> [08:1x] 回用户令：已读到 L2 六集令；08:05 auto-commit 属 (x)；vision.17 检查 = (i/ii/iii/iv) + 证据`」。
+
 WAITING: 1
 
 > 🔴🔴🔴 **用户令 · 2026-12-14 14:0x（BaiZe 预训练 ckpt 已就绪 → 启动 RL 优化实验）— 最高优先**
