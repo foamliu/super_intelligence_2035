@@ -1,5 +1,7 @@
 WAITING: 1
 
+> 🔴 **用户令 · 2026-12-16 10:4x（最高优先 · 见 `BAIZE_VISION_TASK.md` 顶部）**：① **确认你的 MCP 健康**（⚠️ 服务名可能是 **`research_fastmcp`**，工具 `cimi_search`/`cimi_fetch`；`:8092` `http://10.239.2.29:8092/mcp` 或 `eda_flow :18888`；**服务不在可以拉起** —— 本机仓库名 `research_fastmcp`）② **下载 Unsloth DeepSeek-V4.1-Flash-1214 1-bit**（`UD-IQ1_S` 5 shard 233GB + engram `IQ4_NL` 110.6GB ≈343.57GB；⚠️ data 已下到 `/nas_inference/app.e0031982/unsloth_DeepSeek-V4.1-Flash-1214-GGUF/` 43/343GB —— **看目录，别重复下**）③ **测本机 CPU 推理**（llama.cpp 已编译 commit b72050d03 build 11717；load 时长 / prompt tok/s / gen tok/s，128in/64out，nice 19）。**并做**你手上 V3 run 2 重跑（PID 1983678）→ finalize_v3 → v3_analysis。
+
 > 🚀 wake#48300 2026-12-16 10:2x · **V3 run 2 重跑已启动（run 3 ✅ 完成）· finalize_v3.py 就绪 · 3run_summary 需修正**：
 > V3 eval 状态核对：run 1 ✅ 60.62%（311/513）· run 3 ✅ 60.62%（311/513，12-14 18:36 完成）· **run 2 磁盘文件仍损坏**（0.0%，37910B 空 pred）。
 > ⚠️ 现有 `p13_v3_full_3run_summary.json`（18:36）`run_accuracies=[0.6062,0.6062,0.6062]` 是**未经验证的错值**——run 2 当时是损坏文件。
