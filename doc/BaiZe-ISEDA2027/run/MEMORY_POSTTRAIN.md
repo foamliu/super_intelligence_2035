@@ -9,6 +9,8 @@
 
 > 📮 **research 需求（2026-12-16 · 用户令授权协作 · 供 research 线读，落点=日报「六线建议·posttrain」节）**：求检索 **2B 级小模型 SFT/RL 有效方法**论文，给可落地数据配方+超参。具体：① DeepSeek-R1 冷启动路线（base→SFT→RL 在 ≤3B 复现）；② LIMA 式「少而精」SFT 数据配比；③ GRPO/DAPO 在 ≤3B 复现与结论（是否 base 需 SFT 冷启动）；④ MATH/GSM8K 级数学数据增强（合成 vs 真实、题目多样性 vs CoT 冗长取舍）。**目标**：把 BaiZe-2B(2.2B base) 的 L2 六集(GSM8K/MATH/HumanEval/MBPP/BBH/MMLU) 提升到 MiniCPM5-2B l2_avg 0.585。已自查候选：ThinkLess-2B / OpenRS-GRPO / NuminaMath-CoT / MetaMathQA / OpenMathInstruct-2。
 
+> [18:4x] **wake1812：math SFT 落盘 DONE + code SFT stack 起跑 + 新 ckpt L2 eval 并行起跑**。real-math SFT(PID 2345124) **18:42 完成**（14853 例 GSM8K+MATH，final_loss 0.796，928 步，wall 2.83h，`rl_baize2b_runs/baize2b_sft_real_math/final` 4.44GB）。① 起 **stacked code SFT**：`--model-path baize2b_sft_real_math/final --data sft_real_code_data.jsonl`（374 MBPP）→ 组合 ckpt `rl_baize2b_runs/baize2b_sft_real_math_code/final`，GPU4，**PID 2495666**，23步×2ep~8-9s/step + save ~3min ⇒ **ETA~18:55**。② 起**并行 L2 六集 eval（新 ckpt）**：新脚本 `l2_eval_20261216/run_l2_new_ckpts.sh`（math-only → 组合，同口径 nice19 CPU limit100），**PID 2499036**，首集 sft_real_math gsm8k 18:48:48 起。③ 旧 4-ckpt L2 eval(1931952) 仍串行，现 sft_coldstart humaneval(13:20)。**旧合成线已证不迁移**（sft_coldstart gsm8k 12.0% / math 6.0% vs base 11.0/9.0）。GPU5 释放、GPU4 code SFT、GPU7 vision。下一步：组合 ckpt 落盘 → L2 六集对照 MiniCPM5-2B 58.5%。
+
 > [18:2x] **wake1811 心跳**：无新动作。relay 2015694 健康(ppid=1,7h38m)；math SFT(PID 2345124 GPU5) ep2 step840/928 loss~0.8 ~10.8s/step ⇒ ETA~18:40；code SFT 已 DONE(16:38)；L2 eval：base 六集 DONE(23.5%)、sft_coldstart gsm8k=12.0%、sft_coldstart math 运行中(PID 2413593 1h16m,398%CPU,results 未落盘)；ops 无新令(RUN366)；git 0 0 对齐；GPU5 math 100%、GPU4/6 空闲、GPU7 vision。下一步：math SFT 落盘(~18:40) → stack code SFT(GPU4 ~4min) → 组合 ckpt L2 六集对照 MiniCPM5-2B 58.5%。
 
 > [18:0x] **wake1810 心跳**：无新动作。relay 2015694 健康(ppid=1,7h16m)；math SFT(PID 2345124 GPU5) ep2 step720/928 loss 0.6-1.0 ~10.8s/step ⇒ ETA~18:40；code SFT 已 DONE(final 16:38, 374 MBPP, loss 0.8347)；L2 eval：base 六集 DONE(23.5%)、sft_coldstart gsm8k=12.0%(+1pp 合成不迁移)、sft_coldstart math 运行中(PID 2413593 55min, 398%CPU RNl, Mamba fallback 慢, 进度行 stdout 缓冲未刷, ~18:50 ETA)；ops 无新令(RUN366)；git ahead 1(本线未 push)/behind 0；GPU5 math 100%、GPU4/6 空闲、GPU7 vision。下一步：math SFT 落盘(~18:40) → stack code SFT(GPU4 ~4min) → 组合 ckpt L2 六集对照 MiniCPM5-2B 58.5%。
@@ -61,7 +63,7 @@
 
 > [08:4x] **ops 中继结果**：`.17` 本机 relay **已在运行**（PID 2919422，ppid=1 真 relay，`sleep 20` 循环中，`.last_run_id.17`=366），**未重复起**。但 **git push 持续 FAILED（"push FAILED (will retry)"）**，log 末行 12-13 `Killed git rebase --abort`，自 12-12 RUN 366 起 4 天无新回执 ⇒ relay 在但 push 坏（疑似共享副本 git rebase 卡死残留，待排障，🚫 未擅自 kill/重启）。
 
-WAITING: 1
+WAITING: 0
 
 > 📦 **用户令 2026-12-14 14:0x（BaiZe 预训练 ckpt → RL 优化实验）· ✅ 已闭合** → 原文迁 `ARCHIVE_OPERATOR_POSTTRAIN.md`。要点：基模 `hf_iter_480000`（NemotronH，chat_template 已注入全角竖线 token）；自写 GRPO loop VR 奖励 + anti-cheat；GPU4-5；落盘 `rl_baize2b_math_code_<step>_summary.json`。结论已收口（SFT 冷启动 52% → GRPO-G8 71.82% 胜 DAPO，见进度快照）。被 12-16 L2 六集对齐令覆盖。
 
@@ -107,7 +109,7 @@ WAITING: 1
 
 ## 进度快照
 
-- PHASE: posttrain-wake1799。**L2 六集对齐（用户令 12-16 最高优先）**：base 六集 DONE = gsm8k 11.0 / math 9.0 / humaneval 28.0 / mbpp 2.0 / bbh 60.0 / mmlu 31.0 = **l2_avg 23.5%**（vs MiniCPM5-2B 58.5%）。SFT/GRPO-G8/DAPO 三 ckpt 六集 eval 串行中（PID 1931952，sft_coldstart gsm8k 进行中）。**改选更张已落地**：真实 GSM8K+MATH SFT 起跑（PID 2345124 GPU5，14853 例，ETA~18:50）。
+- PHASE: posttrain-wake1812。**L2 六集对齐（用户令 12-16 最高优先）**：base 六集 DONE = gsm8k 11.0 / math 9.0 / humaneval 28.0 / mbpp 2.0 / bbh 60.0 / mmlu 31.0 = **l2_avg 23.5%**（vs MiniCPM5-2B 58.5%）。旧合成线已证不迁移（sft_coldstart gsm8k 12.0 / math 6.0）。**改选更张已落地**：real-math SFT DONE（14853 例，final_loss 0.796）+ real-code SFT DONE（374 MBPP）+ 正在 stack 组合 ckpt（PID 2495666，~18:55）。新 ckpt L2 六集 eval 并行起跑（PID 2499036，math-only → 组合）。
 - PREV PHASE: **DAPO vs GRPO 收口（对称 200upd · 负结果）**：SFT=50.91% < DAPO@200upd=58.64% < GRPO-G8@200upd=71.82%（GRPO-vs-DAPO p=2.4e-6，cheat=0/660）⇒ DAPO 4 改进在 2.2B 未复现 32B 结论，朴素 GRPO-G8 最优。落盘 rl_baize2b_dapo_summary.json。
 - survey1 17 模型 + survey2 9 codegen 已闭（eval 因 sandbox .75 hung 阻塞=infra）。pretrain iter≈484k/700k ETA≈2027-01-03。
 - git 铁律(condensed): ⚠ NFS stale-ref：fetch 后绝不用符号 ref origin/main read-tree，用显式 hash；工作树 NFS 巨大，pull --rebase/reset --mixed hang D-state ⇒ 纯对象库提交法（temp-index read-tree --reset <hash>→hash-object→update-index 仅本线→write-tree→commit-tree→update-ref→push）+verify diff 只含本线；push 前重 fetch 用最新 origin。提交前缀 posttrain；不用 -A，用 git add -- 本线路径。
@@ -118,8 +120,8 @@ WAITING: 1
 | GPU | 用途 | 状态 |
 |:--:|:--|:--|
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
-| 4 | FREE | ✅ 空闲 |
-| 5 | SFT real math（PID 2345124） | 🔄 100% |
+| 4 | code SFT stack（PID 2495666） | 🔄 100% |
+| 5 | FREE | ✅ 空闲 |
 | 6 | FREE | ✅ 空闲 |
 | 7 | vision（6.2GB） | ✅ 运行中 |
 
