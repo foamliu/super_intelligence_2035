@@ -802,10 +802,23 @@
     <tr><td><strong>baseline <code>-t 32</code> lazy</strong>（同 data 口径）</td><td><strong>19.9</strong></td><td><strong>3.7</strong></td><td>117.6 GiB</td><td>8:23（冷载自 NFS）</td></tr>
     <tr><td>线程扫 <code>-t 56 / 112 / 224</code>（lazy）</td><td>11.9 / 2.3 / 15.3</td><td>3.9 / 0.0 / 0.7</td><td>~117.6 GiB</td><td>0:47 / 31:28 / 2:00</td></tr>
     <tr><td>内存驻留 lazy-off <code>-t 32 / 112</code></td><td>7.9 / 2.6</td><td>3.3 / 0.0</td><td>213 / 220 GiB</td><td>7:59 / 26:35</td></tr>
-    <tr><td>显存卸载 <code>-ngl 8 / 16</code> +cmoe（GPU6,7）</td><td>18.1 / 20.2</td><td>3.9 / <strong>4.2</strong></td><td>120.1 GiB</td><td>1:02 / 0:41</td></tr>
+    <tr><td>显存卸载 <code>-ngl 8 / 16</code> +<code>-cmoe</code>（专家留 CPU）</td><td>18.1 / 20.2</td><td>3.9 / <strong>4.2</strong></td><td>120.1 GiB</td><td>1:02 / 0:41</td></tr>
     <tr><td>threads-batch <code>-t 32 --tb 112/224</code></td><td>2.5 / 15.6</td><td>3.9 / 3.8</td><td>~117.6 GiB</td><td>2:35 / 0:46</td></tr>
   </table>
   <p>GPU 显存（重测 <code>-ngl 16</code>）：GPU6 13.6 GB · GPU7 12.5 GB（净，总 18.8 GB 含 VQA 6.2）。</p>
+</div>
+
+<div class="card card-green">
+  <h3>③b、补测：MoE 专家上 GPU（<code>-ncmoe</code> 正确旋钮 · 2026-12-17 wake#54000）</h3>
+  <p>矩阵里 <code>-ngl 16 -cmoe</code> 只 +8~14% 的原因是 <code>-cmoe</code> 把 384 专家矩阵<strong>全部留在 CPU</strong>，GPU 只算 attention/FFN。而本模型（deepseek41 · 40 层 · 384 专家 × 6 激活）计算大头在专家 matmul ⇒ 正确旋钮是 <code>-ncmoe &lt;K&gt;</code>（前 K 层专家留 CPU、其余上 GPU）。补测 <code>build-cuda</code> · <code>-c 512</code> · <code>CUDA_VISIBLE_DEVICES=6,7</code> · 128 输入/64 输出 · nice19：</p>
+  <table>
+    <tr><th>配置</th><th>prompt t/s</th><th>gen t/s</th><th>峰值 RSS</th><th>VRAM（GPU6/7）</th><th>wall</th></tr>
+    <tr><td>baseline <code>-t 32</code> lazy（纯 CPU）</td><td>19.9</td><td>3.7</td><td>117.6 GiB</td><td>—</td><td>—</td></tr>
+    <tr><td><code>-ngl 16</code>（16 层全上 GPU，含专家）</td><td>28.4</td><td>5.0</td><td>120.0 GiB</td><td>30.2 / 26.5 GB</td><td>0:39</td></tr>
+    <tr><td><strong><code>-ngl 24 -ncmoe 8</code></strong>（24 层注意 + 16 层专家上 GPU）</td><td><strong>40.6</strong></td><td><strong>6.7</strong></td><td>120.0 GiB</td><td>38.9 / 40.4 GB</td><td>0:35</td></tr>
+    <tr><td><code>-ngl 32 -ncmoe 16</code></td><td colspan="5">OOM（GPU7 差 ~1.8GB · 需 41.8GB vs 余 40GB）· 233GB 全上卡不现实</td></tr>
+  </table>
+  <p><strong>结论</strong>：专家上 GPU 后 gen <strong>3.7 → 6.7 t/s（+81%）</strong>、prompt <strong>19.9 → 40.6 t/s（+104%）</strong>，远胜矩阵里 <code>-cmoe</code> 的 +8~14%。瓶颈仍是 MoE 1-bit 解量化 CPU 算力+内存带宽，但<strong>显存能显著帮忙，前提是用对旋钮（<code>-ncmoe</code> 卸专家，而非 <code>-cmoe</code> 留专家）</strong>；上限受 VRAM 约束（GPU6+7 仅 ~86GB free，最多装 ~16-18 层专家）。⚠️ 本组跑于 load ~185（posttrain L2 未结束），为 dirty 数，待 clean 复测复核。</p>
 </div>
 
 <div class="card card-blue">
@@ -816,7 +829,7 @@
     <tr><td>vision 实测（同口径）</td><td>.17（128 核 · 640GB avail）</td><td><strong>19.9</strong></td><td><strong>3.7</strong></td><td>117.6 GiB</td></tr>
     <tr><td>倍数</td><td>—</td><td class="green">~33×</td><td class="green">~4×</td><td>—</td></tr>
   </table>
-  <p><strong>结论</strong>：最快的实测配置 = <code>-t 32 --lazy-mode on</code>（prompt 19.9 · gen 3.7 t/s）。data 的「I/O-bound 0.6 t/s」不通用——<code>.17</code> 从 NFS 读同一模型也能 19.9 t/s。瓶颈<strong>不是盘</strong>（NFS 也可 19.9）、<strong>不是 RAM</strong>（640GB avail）、<strong>不是线程</strong>（&gt;32 无增益反而退化）、<strong>不是显存</strong>（ngl16 仅 gen +14%），而是 <strong>MoE 1-bit 解量化的 CPU 算力 + 内存带宽</strong>。</p>
+  <p><strong>结论</strong>：纯 CPU 最快 = <code>-t 32 --lazy-mode on</code>（prompt 19.9 · gen 3.7 t/s）；加 GPU 最快 = <code>-ngl 24 -ncmoe 8</code>（prompt 40.6 · gen 6.7 t/s，见 ③b）。data 的「I/O-bound 0.6 t/s」不通用——<code>.17</code> 从 NFS 读同一模型也能 19.9 t/s。瓶颈<strong>不是盘</strong>（NFS 也可 19.9）、<strong>不是 RAM</strong>（640GB avail）、<strong>不是线程</strong>（&gt;32 无增益反而退化），而是 <strong>MoE 1-bit 解量化的 CPU 算力 + 内存带宽</strong>；<strong>显存能帮上忙但要用对旋钮</strong>——矩阵里 <code>-cmoe</code> 把专家留 CPU 所以只 +14%，改用 <code>-ncmoe</code> 把专家上 GPU 后 gen +81% / prompt +104%（③b）。</p>
   <p><strong>⚠️ 噪声注记</strong>：跑时 load avg ~178（posttrain L2 六集 CPU 评测 + sglang + evalscope 并存），高线程 cfg 的 <code>gen 0.0</code> 为 CPU 饥饿假象；lazy-off / threads-batch 未见预期收益可能受此污染，待 posttrain L2 结束后做 clean 复测。</p>
 </div>
 

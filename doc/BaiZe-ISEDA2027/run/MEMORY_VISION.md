@@ -1,5 +1,17 @@
  WAITING: 0
 
+> 🚀 wake#54000 2026-12-17 05:1x · **无新令 · 补测 `-ncmoe`（MoE 专家上 GPU）→ 突破「显存无帮助」旧结论**：
+> load avg ~185（05:0x · posttrain L2 两战役仍跑：sixset dapo_200upd **gsm8k** PID 3033013 cpu 397% · new_ckpts sft_real_math_code_final **humaneval** PID 3068143 cpu 777%）⇒ clean 复测仍阻塞。但 **GPU 卸载是显存侧、对 CPU load 相对不敏感** ⇒ 补测矩阵漏掉的正确旋钮 `-ncmoe`（矩阵只测了 `-cmoe`，把 384 专家全留 CPU，故仅 +8~14%）。
+> **结果（build-cuda · `-c 512` · GPU6,7 · 128/64 · nice19 · load~185 dirty）**：
+> - `-ngl 16`（16 层全上 GPU 含专家）：prompt 28.4 / gen 5.0 t/s · VRAM 30.2+26.5GB · wall 0:39
+> - **`-ngl 24 -ncmoe 8`（24 层注意 + 16 层专家上 GPU）：prompt 40.6 / gen 6.7 t/s · VRAM 38.9+40.4GB（近饱和）· wall 0:35**
+> - `-ngl 32 -ncmoe 16`：OOM（GPU7 差 ~1.8GB，需 41.8GB vs 余 40GB）
+> **对照 baseline 19.9/3.7**：专家上 GPU 后 **gen +81%（3.7→6.7）· prompt +104%（19.9→40.6）**，远胜 `-cmoe` 的 +8~14%。瓶颈仍是 MoE 1-bit 解量化 CPU 算力+内存带宽，但**显存能显著帮忙，前提用对旋钮（`-ncmoe` 卸专家，非 `-cmoe` 留专家）**；上限受 VRAM 约束（GPU6+7 ~86GB free，最多装 ~16-18 层专家，233GB 全上卡不现实）。
+> **记录**：报告 1-bit 节新增 ③b 卡 + ④结论已修订（report_vision_progress_20261208_zh.html）。落盘 /tmp/opencode/dsv41_ncmoe/{ngl16_experts_gpu,ngl24_ncmoe8}.log + vram_*.txt。**WAITING: 0**（下轮仍查 load；posttrain L2 结束即 clean 复测 t32/t56/t112/lazy-off + 复测 -ncmoe）。
+
+> 🚀 wake#53900 2026-12-17 04:5x · **心跳 · 无新令 · clean 复测仍被 posttrain L2 阻塞**：
+> load avg ~184（04:53 · posttrain L2 两战役仍跑：sixset `run_l2_sixset.sh` PID 1931952（elap 19:34h）— dapo_200upd **gsm8k** 进行中（`baize_l2_hf_gsm8k_direct.py` PID 3033013 cpu 396% · elap 42:45，sixset 最后一 ckpt 首集）；new_ckpts `run_l2_new_ckpts.sh` PID 2499036（elap 10:04h）— sft_real_math_code_final **humaneval** 进行中（`baize_l2_hf_humaneval_direct.py` PID 3068143 cpu 729% · elap 01:42，math 已完成））⇒ `t32/t56/t112/lazy-off` clean 复测仍不可做（load ~184 污染测速）。ops inbox 无 vision 新令（RUN 366=posttrain 沙盒探测 / 365·364·363·362·361=harness）。MCP 健康 ✅（真调 `research_cimi_search` 返回真实结果 RequestId `7e0a6934`；:8092 pid 2908318 406 · :18888 pid 3205280 404）。git fetch：HEAD==origin/main（`7a55d9ee38` vision wake#53800），TASK/MEMORY 无 diff 无需刷新。1-bit 5 shard 232.98GB 在盘 ✅（字节精确）· matrix 10 cfg 结果在盘 ✅ · 17:0x/17:3x 令已交付 ✅（baseline `-t 32` lazy 19.9/3.7 t/s vs data 0.6/0.9 = 33×/4×）。**WAITING: 0**（下轮仍查 load；posttrain L2 结束即 clean 复测 + 补测 `-ncmoe` 对照）。
+
 > 🚀 wake#53800 2026-12-17 04:4x · **心跳 · 无新令 · clean 复测仍被 posttrain L2 阻塞**：
 > load avg ~178（04:47 · posttrain L2 两战役仍跑：sixset `run_l2_sixset.sh` PID 1931952（elap 19:28h）— dapo_200upd **gsm8k** 进行中（`baize_l2_hf_gsm8k_direct.py` PID 3033013 cpu 396% · elap 36:45，sixset 最后一 ckpt 首集）；new_ckpts `run_l2_new_ckpts.sh` PID 2499036（elap 9:58h）— sft_real_math_code **math** 进行中（`baize_l2_hf_math_direct.py` PID 2995776 cpu 398% · elap 1:21h））⇒ `t32/t56/t112/lazy-off` clean 复测仍不可做（load ~178 污染测速）。ops inbox 无 vision 新令（RUN 366=posttrain / 365=harness / 357·355=relay 维护）。MCP 健康 ✅（真调 `research_cimi_search` 返回真实结果 RequestId `675e3606`）。git fetch：HEAD 落后 origin/main 1（data #131 `2306454e78`，仅 MEMORY_DATA + daily-data，不涉 vision），TASK/MEMORY 无 diff 无需刷新。1-bit 5 shard 232.98GB 在盘 ✅ · matrix 10 cfg 结果在盘 ✅ · 17:0x/17:3x 令已交付 ✅（baseline `-t 32` lazy 19.9/3.7 t/s vs data 0.6/0.9 = 33×/4×）。**新增锚点**：expert-stream（GitHub）实测 UD-IQ1_S 284B 纯 SSD 流式 I/O-only 上限 ≈ **0.71 tok/s**（每 token 1.649 GiB 专家字节 / 1200 MB/s）——精确解释 data 的 0.6/0.9 t/s 为 I/O-bound；我方 .17 gen 3.7 t/s 远超该上限 ⇒ 确证非 I/O-bound，瓶颈=1-bit 解量化 CPU 算力+内存带宽。**WAITING: 0**（下轮仍查 load；posttrain L2 结束即 clean 复测 + 补测 `-ncmoe` 对照）。
 
@@ -89,11 +101,11 @@
 |:---|:---|
 | PHASE | P0-P14 全闭合 ✅ · 论文 P0-P14 全回填+clean compile✅ · V3 eval 3-run 完成 ✅（60.62%±0% · McNemar vs V2 p=0.864 NS）· **用户令 17:0x/17:3x（1-bit 自下 + 对照测速）已交付 ✅** · wake#51400 |
 | WAITING | 0 |
-| 已完成 | P0-P14 全闭合✅ · V3 3-run 60.62%±0% · 17:0x 令 1-bit 自下 ✅（232.98GB 5 shard 字节对齐）· CUDA build ✅ · **对照矩阵 10 cfg 跑完 ✅（baseline 19.9/3.7 t/s · vs data 0.6/0.9 = 33×/4×）** · MCP 健康 ✅ |
-| 当前动作 | 17:0x/17:3x 令已交付：下载完成 + 对照矩阵结果回填 MEMORY/daily/report；结论=最快 baseline `-t 32` lazy（19.9/3.7 t/s），瓶颈=MoE 1-bit 解量化 CPU 算力+内存带宽（非盘/非 RAM/非线程/非显存） |
-| 下一步 | ① clean 复测（posttrain L2 六集结束后，load avg 降下来）对 `t32/t56/t112/lazy-off` 4 条去噪 → ② 报告 1-bit 节已更新 v508 → ③ 与 data 32 线程数字对照结论已写 |
+| 已完成 | P0-P14 全闭合✅ · V3 3-run 60.62%±0% · 17:0x 令 1-bit 自下 ✅（232.98GB 5 shard 字节对齐）· CUDA build ✅ · **对照矩阵 10 cfg 跑完 ✅（baseline 19.9/3.7 t/s · vs data 0.6/0.9 = 33×/4×）** · **补测 `-ncmoe` 专家上 GPU ✅（gen 3.7→6.7 +81% · prompt 19.9→40.6 +104%）** · MCP 健康 ✅ |
+| 当前动作 | 17:0x/17:3x 令已交付 + `-ncmoe` 补测完成：下载完成 + 对照矩阵 + 专家上 GPU 补测回填 MEMORY/daily/report；结论=纯 CPU 最快 `-t 32` lazy（19.9/3.7 t/s）、加 GPU 最快 `-ngl 24 -ncmoe 8`（40.6/6.7 t/s），瓶颈=MoE 1-bit 解量化 CPU 算力+内存带宽，显存用对旋钮（-ncmoe 卸专家）能 +81~104% |
+| 下一步 | ① clean 复测（posttrain L2 六集结束后，load avg 降下来）对 `t32/t56/t112/lazy-off` 4 条 + `-ncmoe` 去噪 → ② 报告 1-bit 节已更新（③b 卡）→ ③ 与 data 32 线程数字对照结论已写 |
 | 阻塞 | 无硬阻塞；clean 复测受 posttrain L2 **两战役** CPU 抢占暂缓（sixset 4ckpt×6集：base/sft_coldstart✅→grpo_g8 进行中→dapo 待跑；new_ckpts 2ckpt×6集 并行 · load~180 · 每 ckpt~9h ⇒ 空闲 ETA ~12-17 晚）；方案 A/F 仍待 .75+36.15 恢复（历史阻塞） |
-| 更新 | **2026-12-17 (wake#53800)**：心跳 · 无新令 · load ~178（posttrain L2 两战役仍在：sixset dapo_200upd gsm8k + new_ckpts sft_real_math_code math）⇒ clean 复测仍阻塞 · MCP 健康（真调 research_cimi_search RequestId 675e3606）· 新增锚点 expert-stream I/O 上限 0.71 tok/s 确证 data 0.6/0.9 为 I/O-bound、我方 3.7 t/s 非 I/O-bound · 已归档 wake#51600~#53000 · 1-bit 5 shard 在盘 ✅ · 17:0x/17:3x 已交付 ✅ · WAITING 0。 |
+| 更新 | **2026-12-17 (wake#54000)**：无新令 · 补测 `-ncmoe` 专家上 GPU → 突破旧结论（矩阵 `-cmoe` 仅 +8~14% 是因专家留 CPU）· `-ngl 24 -ncmoe 8` = prompt 40.6 / gen 6.7 t/s（vs baseline 19.9/3.7 = +104%/+81%）· `-ngl 32 -ncmoe 16` OOM · 报告 ③b 卡已加 · WAITING 0。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
