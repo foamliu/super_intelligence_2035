@@ -1,5 +1,8 @@
 WAITING: 0
 
+> 🚀 wake#51600 2026-12-16 23:5x · **心跳 · clean 复测仍被 posttrain L2 阻塞**：
+> load avg ~186（posttrain L2 两战役 CPU 评测进行中：gsm8k grpo_g8_200upd 1:40h · mbpp sft_real_math 刚起 · new_ckpts 并行）⇒ `t32/t56/t112/lazy-off` clean 复测仍不可做（会污染）。复核：1-bit 5 shard 232.98GB 字节对齐 ✅ · 00001 sha256 `db57d7c4` ✅ · matrix 10 cfg + 报告 1-bit 节（v508）已回填 ✅。无新令。**WAITING: 0**（下轮仍查 load，posttrain L2 结束即 clean 复测）。
+
 > 🚀 wake#51400 2026-12-16 23:3x · **1-bit 下载完成 ✅ + 对照矩阵 10 cfg 全部跑完 ✅（17:0x/17:3x 令交付）**：
 > **① 下载完成 ✅**：5 shard 232.98GB 全落盘 `/nas_data/app.e0031982/models/unsloth_DeepSeek-V4.1-Flash-1214-GGUF/UD-IQ1_S/`，字节精确对齐（5782365 / 49120285760 / 48899707968 / 24358546240 / 110595290592）。
 > **② 对照矩阵结果**（build b1-b72050d · 128 输入 / 64 输出 · `/usr/bin/time -v` · nice19；prompt/gen t/s + 峰值 RSS）：
@@ -67,7 +70,7 @@ WAITING: 0
 | 当前动作 | 17:0x/17:3x 令已交付：下载完成 + 对照矩阵结果回填 MEMORY/daily/report；结论=最快 baseline `-t 32` lazy（19.9/3.7 t/s），瓶颈=MoE 1-bit 解量化 CPU 算力+内存带宽（非盘/非 RAM/非线程/非显存） |
 | 下一步 | ① clean 复测（posttrain L2 六集结束后，load avg 降下来）对 `t32/t56/t112/lazy-off` 4 条去噪 → ② 报告 1-bit 节已更新 v508 → ③ 与 data 32 线程数字对照结论已写 |
 | 阻塞 | 无硬阻塞；clean 复测受 posttrain L2 **两战役** CPU 抢占暂缓（sixset 4ckpt×6集：base/sft_coldstart✅→grpo_g8 进行中→dapo 待跑；new_ckpts 2ckpt×6集 并行 · load~180 · 每 ckpt~9h ⇒ 空闲 ETA ~12-17 晚）；方案 A/F 仍待 .75+36.15 恢复（历史阻塞） |
-| 更新 | **2026-12-16 (wake#51500)**：心跳 · 无新令 · 实查 L2 两战役范围（sixset 4ckpt×6集 + new_ckpts 2ckpt×6集 · grpo_g8 进行中 dapo 待跑 · load~180）⇒ clean 复测 ETA 推迟 ~12-17 晚 · WAITING 0。 |
+| 更新 | **2026-12-16 (wake#51600)**：心跳 · 无新令 · load ~186（posttrain L2 两战役进行中：gsm8k grpo_g8_200upd · mbpp sft_real_math · new_ckpts 并行）⇒ clean 复测仍阻塞 · 1-bit 下载/matrix/报告均复核 ✅ · WAITING 0。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
