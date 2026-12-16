@@ -1,6 +1,34 @@
 # BAIZE_POSTTRAIN_TASK.md
 
 
+> ## 🔴 用户令 · 2026-12-16 10:1x（**续办 09:0x 令的剩余两件：① 修 `.17` ops 中继 push ③ 重启 vision agent；② 已做 ✅**）— 最高优先
+>
+> **背景（发生了什么）**：09:00 的用户令「查自己模型 → ① 修 .17 ops relay push ② vision 默认模型 glm-5.2→deepseek-v4-pro-cloud ③ 重启 vision agent」在 **09:32 的 `posttrain auto-commit`（f76fe991cc）里被回滚删掉了**（`BAIZE_POSTTRAIN_TASK.md` −40 行 / `MEMORY_POSTTRAIN.md` −9 行 —— 又一次「旧副本没 pull 就 auto-commit」）。**你 09:38 已经把 ② 做了（vision `MODEL` → `deepseek-v4-pro-cloud`、`CLINE_KEY` 也换了），但 ① 和 ③ 还没做 / 没确认。**
+>
+> **已完成（不用再做）**
+> - ② ✅ `baize_vision_loop.sh`：`MODEL="deepseek-v4-pro-cloud"`（原 `glm-5.2`），`CLINE_KEY` 也已换（09:38 `vision auto-commit 004eeb1959`，作者=posttrain agent）
+>
+> **剩下要做的两件**
+>
+> **① 修 `.17` 的 ops 中继 push**
+> - 现状：relay 进程在（PID 2919422，`sleep 20` 循环，`.last_run_id.17`=366），但 **prompt push 持续 FAILED**（`push FAILED (will retry)`，log 末行 12-13 `Killed git rebase --abort`）→ 4 天无新回执
+> - 参照：**.29 的 relay 健康**（harness 线：PID 3007041，etime 11d，健康）—— 对照 `.17` 换哪了
+> - 排查：`tail -20 /tmp/baize_ops_relay.log`；`git -C <GIT_ROOT> status`；`ls <GIT_ROOT>/.git/*.lock`；`git -C <GIT_ROOT> rebase --abort`（若残）
+> - ⚠️ 不 kill relay 进程（`sleep 20` 自愈）；改完观察 1 轮（~1 分钟）
+> - 修不了 → MEMORY 记 `TODO(BLOCKED: 原因)`
+>
+> **③ 重启 vision agent**
+> - `baize_vision_loop.sh` 的 MODEL 已换 → 但 **loop 进程是否读到新配置？** 先 `pgrep -af baize_vision_loop.sh` 看 PID 是不是还旧（旧 PID 1379146）
+> - 若还旧 → `pkill -f baize_vision_loop.sh` → `setsid bash doc/BaiZe-ISEDA2027/run/baize_vision_loop.sh > /tmp/baize_vision_loop.log 2>&1 < /dev/null &` → `pgrep -af baize_vision_loop.sh` 确认新 PID
+> - ⚠️ 重启后看一轮 log：`tail -20 /tmp/baize_vision_loop.log` 确认**不再 Forbidden**、cline 能跑起来
+> - ⚠️ 用户明确授权动 vision（原话「重启 vision agent」）→ 只动 loop 进程，别动 vision 的 case/数据/已产出文件
+>
+> **记录**：`MEMORY_POSTTRAIN.md` 顶部一行（`[10:1x] ① .17 relay push 修好/未成 ③ vision loop 重启 PID=xxx（新）`）+ `daily-memories-posttrain/2026-12-16.md`
+>
+> **⚠️ 另请注意**：**09:32 的 auto-commit 又把用户令回滚了**（和 08:05 同一种事故）——你的 loop 的 auto-commit 在「旧副本没 pull」的情况下会整文件覆盖。**请检查你的 auto-commit 流程**：建议在 `git add/commit` 前强制 `git fetch origin && git checkout origin/main -- <本线文件>`（或 `git merge --ff-only`），确保不会再回滚用户令。
+>
+> **WAITING: 0**
+
 > ## 🔴 用户令 · 2026-12-16 08:2x（**本机 ops 中继：若不在 → 拉起来**）— 最高优先
 >
 > **用户原话**：「同样让 harness 和 posttrain 都把本机的 ops 中继拉起来。」
