@@ -1,5 +1,11 @@
 WAITING: 0
 
+> 🚀 wake#50000 2026-12-16 17:2x · **下载健康推进（27GB/233GB）+ CPU 测试脚本就绪（17:0x 令）**：
+> **① MCP 健康 ✅**：`research_cimi_search` 真调返回真实结果（RequestId 241799e3）。MCP=健康。
+> **② 1-bit 下载健康**（wake#49900 起的 wget 通道 · master PID 2410180 · 4×wget 2410192-2410195）：@ **~21MB/s · 27.2GB/232.98GB（~12%）· ETA ~2.5h**。核对 HF API 精确字节（00001=5782365 / 00002=49120285760 / 00003=48899707968 / 00004=24358546240 / 00005=110595290592）。**本轮复测 `hf download` 仍卡 NFS filelock → kill 重复进程 2422662 + 清 `.cache`，不抢 wget 带宽。**
+> **③ CPU 推理**：测试脚本已备 `/tmp/opencode/vision_cpu_dsv41_1bit_test.sh`（轮询等 5 shard → 验精确字节 → sha256 00001 → `llama-cli -nr --load-mode mmap --lazy-mode on -ot per_layer_token_embd.weight=CPU --threads 32 -n 64` + `/usr/bin/time -v` 采 peak RSS，对照 data 参照 0.6/0.9 t/s·42.2GB）。下完直接跑。
+> **V3**：已闭合（60.62%±0% · cheat 0 · McNemar vs V2 p=0.864 NS）。**WAITING: 0**（下载 ~2.5h，下个 wake 查进度）。
+
 > 🚀 wake#49900 2026-12-16 16:5x · **17:0x 令执行（覆盖「没有就报告」）· 1-bit 已开下（wget 通道）**：
 > **① MCP 健康 ✅（真调）**：`research_cimi_search` 返回真实结果（RequestId 0176d88b）· `:8092` LISTEN（pid 2908318 · `research_fastmcp/main.py`）· `:18888` LISTEN（pid 3205280 · pyAether）。MCP=健康。
 > **② 1-bit 自下中**（17:0x 令放开「向 data 学习自己下」）：
