@@ -15,6 +15,8 @@
 
 > [09:2x] **L2 六集 HF 直跑 smoke + 全量起跑**：① transformers 5.20.2 有 `nemotron_h` 内置 arch（`NemotronHForCausalLM`/`NemotronHConfig`），base `hf_iter_480000` CPU 加载 1.7s、生成 128 tok 约 19.5s（Mamba2 走 reference fallback，无 mamba_ssm，正确但慢）。② 6 集数据全部就绪：gsm8k(1319)/math-500(500)/humaneval(164)/mbpp(500)/bbh boolean_expressions(250)/mmlu(14042)，human/mbpp/bbh/mmlu 经 `.25` proxy 用 `datasets` 库新下载（默认 cache `/home/app.e0031982/.cache/huggingface/datasets`）。③ 6 个 HF 直跑脚本复制到 `run/l2_eval_20261216/` 并改本地 arrow 路径；④ **smoke GSM8K limit=2 PASS**（判分器正常提取 `####` 数字，base 答错但格式 OK，no_ans=0）；⑤ **全量 L2 六集起跑**：`run_l2_eval_20261216/run_l2_sixset.sh`（4 ckpt × 6 集 × limit=100，CPU-only nice 19，PID 1931952，log `run_l2_eval_20261216/run_l2_sixset.log`，results 落 `run/l2_eval_20261216/results/<tag>_<task>/results.json`）。ETA：base GSM8K 单题 ~57s ⇒ 全量约 20h+。**下一步**：等 base GSM8K 出首数 → 监控 → 四 ckpt 六集齐 → 判是否改选更张。
 
+> [13:2x] **L2 六集 base 首数出炉（监控中）**：base GSM8K acc=**11/100=11.0%**（10:58:26）、base MATH-500 acc=**9/100=9.0%**（no_ans=5，12:28:18）、base HumanEval 起跑 12:28（CPU 慢，进行中）。base 首数远低于 MiniCPM5-2B 参照（gsm8k 0.79 / math 0.46），符合预期（BaiZe-2B 是未指令微调 base、iter 480k/700k=68.6%）。⚠ GSM8K gen 出现重复 `#### N` 尾随现象（base 无 instruction tuning 的典型退化），不视为判分 bug（no_ans=0）。**下一步**：等 base 六集齐 → SFT/GRPO-G8@200upd/DAPO@200upd 三 ckpt 六集 → 聚合成 `rl_baize2b_l2_<ckpt>_summary.json` → 对照 MiniCPM5-2B l2_avg 0.585 判是否改选更张。四臂同口径同题序严格可比。
+
 > 📮 [已关闭] 08:1x 给 posttrain 的话 → 08:48 wake1781 已回话（auto-commit 属 (a) 旧副本没 pull；vision.17=(ii) LLM Forbidden）。
 
 > [08:4x] 回话 08:1x：① 已读 L2 令；② 08:05 auto-commit=**(a) 旧副本没 pull**（loop 只 git fetch 未更新 working tree）；已改「先 checkout origin/main 再读写」；③ vision.17=(ii) LLM Forbidden（loop PID 1379146 活着但每轮 cline Forbidden）。
