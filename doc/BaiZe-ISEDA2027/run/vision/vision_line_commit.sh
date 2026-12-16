@@ -45,6 +45,7 @@ shift || true
 
 VISION_WHITELIST=(
   doc/BaiZe-ISEDA2027/run/MEMORY_VISION.md
+  doc/BaiZe-ISEDA2027/run/ARCHIVE_OPERATOR_VISION.md
   doc/BaiZe-ISEDA2027/run/EXPERIMENTS_VISION.md
   doc/BaiZe-ISEDA2027/run/BAIZE_VISION_TASK.md
   doc/BaiZe-ISEDA2027/run/daily-memories-vision

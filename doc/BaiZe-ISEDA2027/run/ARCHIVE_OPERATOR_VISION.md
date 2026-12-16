@@ -3216,3 +3216,185 @@ setsid bash run_armD_r2_openclip.sh > /tmp/armD_r2_openclip_train.log 2>&1 < /de
 - 🚫 不编造数字，每个数字可追到落盘文件（附路径 + 复算命令）。
 
 ---
+
+---
+## 归档 2026-12-16（wake#49300 · MEMORY_VISION.md 42KB>40KB 红线 · 搬入 P0-P14 已闭合实验历史 wake#46600~#8400）
+
+> 📦 wake#46600（2026-12-14 06:43 · P14 Run 1&2 完成 71.88% · 报告 v487）已降级至下方历史区。
+
+> 📦 wake#41700（2026-12-13 23:1x · P14 step 1850 · 报告 v436）已降级至下方历史区。
+
+> 📦 wake#41600（2026-12-13 23:0x · P14 step 1800 · 报告 v435）已降级至下方历史区。
+> P14 Hard-Skill SFT 训练正常推进（GPU6 · PID 3263571 · 35% util · 19.9GB mem）· pipeline `run_p14_pipeline.sh` 自动 SFT → VQA server(GPU7 :30016) → 3-run eval → McNemar vs P13。
+> loss avg10 从 0.4100(step50) 下降至 0.0445(step300)，收敛趋势良好。
+> **infra**：36.15 不可达=infra（19:58 验证 :22 CLOSED · :3333 timeout）· 方案 A/F 仍阻塞。
+> **下一步**：① 监控 P14 训练（`/tmp/p14_pipeline.log`）；② P14 eval 完成后更新报告 + 论文；③ 方案 A/F（待 .75 恢复）。**WAITING: 0**。
+
+> 📦 wake#39400（2026-12-13 19:4x · P14 step 150 · 报告 v412）已降级至下方历史区。
+> **P14 预注册**（stage3_p14_hardskill.py 脚本内）：从 P13 adapter 继续训练，针对 4 个硬骨头技能（protocol_ack 45% / glitch_position 50% / amplitude_pp 52% / duty_cycle 57%）生成 4305 条带详细 CoT 的训练数据。
+> **臂**：A=P0(20.34% V2) B=P7(67.41% V2) C=P13(72.84% V2) D=P14(THIS RUN)。
+> **判据**：McNemar vs P13 on V2（313 题）p<0.05 AND delta>0 ⇒ P14 wins。cheat_rate=0（train seed 8000 ≠ eval seed 42）。
+> **训练**：PID 3263571 · GPU6（18.2GB mem · 35% util）· 4305 步 · ~7.17s/step · ETA ~8.6h（约 04:00 完成）· step 50 loss=0.0012 avg10=0.4100。
+> **pipeline**：`run_p14_pipeline.sh` 自动 SFT → 启动 VQA server(GPU7 :30016) → 3-run eval → McNemar vs P13。
+> **infra**：36.15 不可达=infra（19:09 验证 :22 CLOSED · :3333 timeout）· 方案 A/F 仍阻塞。
+> **下一步**：① 监控 P14 训练（`/tmp/p14_pipeline.log`）；② P14 eval 完成后更新报告 + 论文；③ 方案 A/F（待 .75 恢复）。**WAITING: 0**。
+
+> 📦 wake#39000（2026-12-13 18:0x · P13 论文回填 ✅ · clean compile · 报告 v410）已降级至下方历史区。
+> `6_domain_rl.tex` 新增：① tab:waveform-vqa-gpu P13 行（V2 313 题 · 72.84%±0% · vs P7 p=0.003 **）+ V2 Baseline/P7 参考行；② 新叙事段「Breaking the SFT ceiling via data-quality correction」（P13 方法 + 答案分布偏差根因 + 预注册判据满足 + 技能级修复 + 核心洞察）；③ Honest status 更新（P0→P13 完整进程 · 天花板部分源于数据质量而非纯能力极限）。
+> 修复 pivot2026 bib 条目缺失（P12 回填时遗漏，arXiv:2510.16333, ICLR 2026）。
+> Clean compile：rm aux/bbl/blg/log → pdflatex×2 + bibtex + pdflatex → round 3: **0 undefined, 0 error** ✅（main.pdf 10 pages 248KB）。
+> 报告 `report_vision_progress_20261208_zh.html` v410 已更新（P13 论文回填状态 → green）。
+> git: 待 commit + push（worktree 隔离）。
+> **下一步**：① 方案 A/F（待 .75 恢复）；② 评测集扩至 300+（当前 313，可进一步扩大）；③ 硬骨头技能攻关（protocol_ack 45% / amplitude_pp 52% / glitch_position 50%）。**WAITING: 0**。
+
+> 📦 wake#38800（2026-12-13 17:15 · P13 eval run 3 进行中 238/313）已降级至下方历史区。
+
+> 📦 wake#38600（2026-12-13 17:00 · P13 eval run 3 168/313 · 报告 v394）已降级至下方历史区。
+
+> 📦 wake#38100（2026-12-13 16:33 · P13 run3 ~41/313 · 报告 v391）已降级至下方历史区。
+
+> 📦 wake#36300（2026-12-13 13:15 · P13 step 2550 · 报告 v378）已降级至下方历史区。
+
+> 📦 wake#31600（2026-12-13 08:25 · P13 step 150 · 报告 v338）已降级至下方历史区。
+
+> 📦 wake#29800（2026-12-13 06:16 · 报告 v328 · V2 eval run 2 ~80%）已降级至下方历史区。
+
+> 📦 wake#28800（2026-12-13 01:2x · P12 DPO 全闭合 · 报告 v318）已降级至下方历史区。
+> **P12 DPO 3-run eval**：80.0%±0%（96/120 × 3 完全一致）· cheat_rate=0（train seed 5000 ≠ eval seed 42）。
+> **McNemar**（113 共同题，majority vote）：vs P7 b=5 c=8 **p=0.581 NS**（Δ=−2.65pp，预注册判据未满足）；vs P8 b=11 c=0 **p=0.001 ***（Δ=+9.73pp，DPO 显著优于缺陷 GRPO）；vs P0 NS（+2.65pp）；vs P9 p=1.0 完全一致；vs P10/P11 NS（+2.65pp）。
+> **技能级**：duty_cycle/high_time_fraction +12.5pp（25%→37.5%）· counter_hex +12.5pp（87.5%→100%）· ⚠️ amplitude_read/amplitude_pp −50pp（50%→0%）· protocol_ack −28.6pp（42.9%→14.3%）—— 与 GRPO 相同退化模式。
+> **训练稀疏信号**：30 步采样仅 2 步 pairs>0，28 步 loss=0 无梯度。total_time=26799s ≈ 7h27m。
+> **论文回填**：`6_domain_rl.tex` 新增 P12 行（tab:waveform-vqa-gpu）+ P12 叙事段 + Honest status 更新（P0→P12 · 四种 RL 方法均未超越 SFT 天花板 82.5%）+ reference.bib 新增 pivot2026。Clean compile：0 undefined 0 error ✅。
+> **落盘**：`p12_dpo_3run_summary.json` / `p12_mcnemar_final.json` / `p12_dpo_3run_pertask.json` / `sft_p12_dpo_adapter/`。
+> **GPU**：GPU6-7 已释放（watcher + VQA server 已 kill）。
+> **infra**：.75+36.15 仍不可达=infra。
+> **结论**：P0-P12 全闭合。SFT 是最有效后训练方法（P7=82.5%）。四种 RL（GRPO 缺陷/修复/VA-SPO/DPO）均未超越 SFT 天花板。RL 天花板 = 能力极限非优化伪影。
+> **下一步**：① 方案 A/F（36.15+.75 待恢复）；② 评测集扩至 300+；③ 硬骨头技能攻关。**WAITING: 0**。
+
+> 📦 wake#28500（2026-12-12 22:46 · 心跳 · 报告 v310 · P12 DPO step 250/300）已降级至下方历史区。
+
+> 📦 wake#27900（2026-12-12 22:10 · 报告 v307 · P12 DPO step 230/300）已降级至下方历史区。
+
+> 📦 wake#25900（2026-12-12 19:2x · 报告 v292 · P12 DPO step 110/300）已降级至下方历史区。
+
+> 📦 wake#25100（2026-12-12 18:19 · 报告 v287 · P12 DPO step 70/300）已降级至下方历史区。
+
+> 📦 wake#24800（2026-12-12 17:5x · 报告 v285 · P12 DPO step 50/300）已降级至下方历史区。
+> **P12 DPO**：基于 PIVOT（arXiv:2510.16333, ICLR 2026）DPO > SFT for vision VQA + VLAA-Thinker（arXiv:2504.11468）SFT 可损害后续 GRPO。DPO logistic loss on preference pairs（beta=0.1）。预注册判据：McNemar vs P7 p<0.05 AND delta>0 ⇒ P12 wins。
+> **infra**：.75+36.15 仍不可达=infra（36.15:22 + :3333 均 timeout）· MCP :18888 OPEN · GPU6 P12 训练中（32% util · 21.5GB mem）· watcher PID 1566248 alive。
+> **下一步**：① P12 DPO eval 完成后更新报告 + McNemar + 论文回填（如显著）；② 方案 A/F（待 .75 恢复）。**WAITING: 0**。
+
+> 📦 wake#24200（2026-12-12 17:25 · 报告 v283 · P12 DPO step 30/300）已降级至下方历史区。
+
+> 📦 wake#23500（2026-12-12 16:35 · 报告 v278 · P12 DPO step 1/300）已降级至下方历史区。
+
+> 📦 wake#22600（2026-12-12 13:20 · 心跳 · P11 step 260 · 报告 v272）已降级至下方历史区。
+
+> 📦 wake#22500（2026-12-12 13:09 · 心跳 · P11 step 250 · 报告 v271）已降级至下方历史区。
+
+> 📦 wake#21700（2026-12-12 12:20 · 心跳 · P11 step 230 · 报告 v266）已降级至下方历史区。
+
+> 📦 wake#21300（2026-12-12 11:42 · 心跳 · P11 step 210 · 报告 v265）已降级至下方历史区。
+
+> 📦 wake#20800（2026-12-12 10:53 · 心跳 · P11 step 180 · 报告 v262）已降级至下方历史区。
+
+> 📦 wake#20500（2026-12-12 10:09 · 报告 v260 · P11 step 160/300）已降级至下方历史区。
+> 🚀 wake#20500 2026-12-12 10:09 · **报告 v260 更新 · P11 step 160/300 日志已刷出（reward=0.600 · exact=0.500 · ratio=0.000 · sig_r=0.000 · elapsed=16891s · ~105.6s/step · ETA ~4.1h 约 14:15）**：
+> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v260：P11 step 160/300 日志已刷出（reward=0.600 · exact=0.500 · ratio=0.000 · clip=0.0% · sig_r=0.000 · elapsed=16891s · adapter@50/100/150 saved）· reward 序列：1.0→0.887→0.487→0.350→0.300→1.0→0.550→0.550→1.0→1.0→0.550→1.0→1.0→0.938→1.0→0.150→0.600（step 50/80/90/110/120/140 六次回弹至 1.0，step 150 骤降至 0.150 但 sig_r=0.208 创新高，step 160 回弹至 0.600 但 sig_r=0.000）· **P12 DPO watcher 已就绪**（PID 1566248 · 待 P11 eval 完成后自动启动训练+eval · port 30015）· P12 DPO 脚本 `stage3_p12_dpo.py`（728 行）编译通过 ✅。
+> **infra**：.75+36.15 仍不可达=infra · MCP :18888 OPEN · GPU6 P11 训练中（31% util · 24GB mem）。
+> **下一步**：① 监控 P11 训练（`/tmp/p11_grpo_train.log`）；② P11 eval 完成后 P12 DPO 自动启动（watcher 就绪）；③ 方案 A/F 升级（待 .75 恢复）。**WAITING: 0**。
+
+> 📦 wake#20400（2026-12-12 10:06 · 报告 v259 · P11 step 150/300 reward=0.150 sig_r=0.208新高）已降级至下方历史区。
+> **P11 预注册**：P10 GRPO fixed 77.5% vs P7 82.5% NS（p=0.180）——GRPO 天花板效应持续，SFT 已捕获大部分可学信号。P11 尝试 VA-SPO（arXiv:2612.14253）动态非对称 clipping：σ_r 自适应——正 advantage 扩展上界（保留稀有正确路径）、负 advantage 压缩下界（过滤错误推理）。
+> **臂**：A=P0(71.94%) B=P7(82.5%) C=P8(70.83% flawed) D=P10(77.5% fixed) E=P11(THIS RUN, VA-SPO)
+> **判据**：McNemar vs P7 p<0.05 AND delta>0 ⇒ P11 wins；也报 vs P0/P8/P10。cheat_rate=0（train seed 5000 ≠ eval seed 42）。
+> **脚本**：`stage3_p11_vaspo.py`（778 行，编译通过 ✅）· 基于 P10（独立冻结参考模型）+ VA-SPO 动态非对称 clipping（alpha=0.5, beta=0.5）· 同 P8/P10 数据/超参/reward · 输出 `sft_p11_vaspo_adapter/` · eval port 30014。
+> **训练**：PID 1379143 · GPU6 · 300 steps · ~123s/step · ETA ~9h（约 15:00 完成）· watcher PID 1382873 就绪（自动 eval 3-run + McNemar vs P7/P0/P8/P10）。
+> **research 日报 2026-12-12 vision 建议**：① MI-MMSearch 多图 VQA（#2612.17347）——波形/版图判读按图数分层评测；② VeriTune（#2612.15841）——综合 pass/fail 做可验证 oracle，可借鉴到 RTL/脚本题 reward。
+> **infra**：.75+36.15 仍不可达=infra · MCP :18888 OPEN · GPU6-7 空闲。
+> **下一步**：① 监控 P11 训练（`/tmp/p11_grpo_train.log`）；② P11 eval 完成后更新报告 + 论文；③ 方案 A/F 升级（待 .75 恢复）。**WAITING: 0**。
+
+> 📦 wake#18600（2026-12-12 05:1x·P10 论文回填 ✅ · clean compile）已降级至下方历史区。
+> **回填内容**：tab:waveform-vqa-gpu 新增 P10 行（77.50%±0%, Δ=+5.6, p=3.6e-4, Sig. vs P0; NS vs P7）· 新增 P10 叙事段（fixed frozen ref → PPO ratio 正常 → GRPO 从有害转中性但未超越 SFT 天花板）· Honest status 更新（P0→P6→P7→P8→P9→P10 进程 · RL flawed=harmful / fixed=neutral · amplitude_read/pp 硬能力底线）· 表 caption 注明 P10 fixes P8's reference-model flaw。
+> **Clean compile**：rm aux/bbl/blg/log/out → pdflatex×2 + bibtex + pdflatex → round 3: 0 undefined, 0 error ✅。
+> **.75/36.15 连通性**：36.15:22 CLOSED, SSH -p 3333 timeout → 仍不可达 = infra 失败 · 方案 A/F 仍阻塞。
+> **落盘**：`BaiZe-NeurIPS2027/NeurIPS2027/6_domain_rl.tex`（105 行 → 107 行）· `BaiZe-NeurIPS2027/main.pdf`（222KB）。
+> **下一步**：① P11 VA-SPO 可选启动（脚本就绪 stage3_p11_vaspo.py · P10 vs P7 NS 非显著负 · 可试非对称 clipping）；② 方案 A/F 升级（待 .75 恢复）；③ 报告 v241 更新。**WAITING: 0**。
+
+> 📦 wake#18500（2026-12-12 04:35·P10 GRPO fixed 3-run eval 77.5% · 报告 v240）已降级至下方历史区。
+> **P10 3-run eval**：77.50%±0%（93/120 × 3 完全一致）· cheat_rate=0（train seed 5000 ≠ eval seed 42）。
+> **McNemar**（113 共同题，majority vote）：vs P0 b=41 c=14 **p=0.0004 显著正 ✅**（Δ=+5.56pp）；vs P8 b=9 c=1 **p=0.022 显著正 ✅**（Δ=+6.67pp, fix 生效）；vs P7 b=4 c=10 **p=0.180 NS**（Δ=−5.0pp, GRPO 仍不敌 SFT）。
+> **技能级**：duty_cycle/high_time_fraction 37.5%（P7=25%, +12.5pp P9 rescue 效果保留）· glitch_position 恢复 100%（P8=0%）· amplitude_read/pp=0%（P7→P8→P10 持续硬骨）· protocol_ack 14.3%（持续退化）。
+> **结论**：P8 实现缺陷修复确认有效（P10 vs P8 显著正），但 GRPO 天花板效应持续——SFT 已捕获大部分可学信号，RL 难以进一步突破。P7 targeted SFT 82.5% 仍为最佳。
+> **落盘**：`p10_grpo_fixed_3run_summary.json` / `p10_mcnemar_final.json` / `p10_vs_p{0,7,8}_comparison.json` / `sft_p10_grpo_fixed_adapter/`。
+> **下一步**：① P10 论文回填（6_domain_rl.tex 新增 P10 行）；② P11 VA-SPO 可选启动（P10 vs P7 NS 非显著负）；③ 方案 A/F 升级（HSPICE/FineSim 真实 SPICE 波形 · 待 .75 恢复）。**WAITING: 0**。
+
+> 📦 wake#17900（2026-12-12 01:35·P10 step 250·报告 v238）已降级至 `daily-memories-vision/2026-12-10.md`。
+
+> 📦 wake#17000（2026-12-11 23:5x·报告 v232·P10 step 190 部分恢复 reward=0.550）已降级至 `daily-memories-vision/2026-12-10.md`。
+
+> 🚀 wake#15300 2026-12-11 19:2x · **P10 GRPO 训练中 ~step 42/300 · ⚠️ reward 趋降 · ratio fix 确认生效 · 报告 v216**：
+> **P10 训练**：PID 847792 · GPU6 · `stage3_p10_grpo_fixed.py` · ~step 42/300（日志缓冲，最新已刷出=step 30） · ~118.5s/step · ETA ~8.5h · **ratio fix 确认生效**（0.0→0.501→0.200→0.401，非恒=1.0） · **⚠️ reward 趋降**（1.0→0.662→0.600→0.350, exact=0@step30） · watcher PID 853638 自动 eval（3-run, port 30013, McNemar vs P7/P0/P8）。
+> **P11 VA-SPO 脚本就绪**：`stage3_p11_vaspo.py`（778 行，编译通过 ✅）——基于 arXiv:2612.14253 动态非对称 clipping。**若 P10 仍负 ⇒ P11 立即启动**。
+> **下一步**：① 监控 P10 训练（`/tmp/p10_grpo_train.log`）；② P10 eval 完成后更新报告 + 论文；③ P10 负则启动 P11。**WAITING: 0**。
+
+> 📦 wake#15100（2026-12-11 17:3x·P10 GRPO 预注册 + 训练启动·报告 v213）已降级至 `daily-memories-vision/2026-12-10.md`。
+> **P10 预注册**：P8 GRPO 负结果已知缺陷（ref_log_probs=log_probs.detach() → ratio 恒=1.0）。P10 修复：独立冻结参考模型。臂 A=P0(71.94%) B=P7(82.5%) C=P8(70.83%) D=P10。判据 McNemar vs P7 p<005 AND delta>0。
+> **P10 预注册**：P8 GRPO 负结果（70.83%, p=0.0026 显著负）有已知实现缺陷——`ref_log_probs = log_probs.detach()` 导致 ratio 恒=1.0，PPO clipping 完全失效，退化为 REINFORCE。P10 修复：加载独立冻结参考模型计算 ref_log_probs，使 ratio 真正变化、PPO clipping 生效。
+> **臂**：A=P0(71.94%) B=P7(82.5%) C=P8(70.83% flawed) D=P10(THIS RUN, proper frozen ref)
+> **判据**：McNemar vs P7 p<0.05 AND delta>0 ⇒ P10 wins；也报 vs P0/P8。cheat_rate=0（train seed 5000 ≠ eval seed 42）。
+> **脚本**：`stage3_p10_grpo_fixed.py`（736 行，编译通过）· 同 P8 数据/超参/reward · 输出 `sft_p10_grpo_fixed_adapter/` · eval port 30013。
+> **research 日报 2026-12-11 vision 建议**：① VA-SPO（arXiv:2612.14253）σ_r 动态 clipping——若 P10 仍负可试非对称 clipping；② MIRA 连续视觉 token+IRPO——token 预算方向。
+> **下一步**：P10 训练完成后自动 eval 3-run + McNemar vs P7/P0/P8 → 更新报告 + 论文。.75+36.15 不可达=infra。**WAITING: 0**。
+
+> 📦 wake#15000（2026-12-11 17:10·P9 rescue SFT 3-run eval ✅ 80.0%±0% · McNemar done · 论文 P9 回填 + clean compile ✅）已降级至 `daily-memories-vision/2026-12-10.md`。
+> **P9 rescue SFT 3-run eval**：80.0%±0%（96/120 × 3 完全一致）· cheat_rate=0。
+> **McNemar**（113 共同题，majority vote）：vs P0（SFT）b=14 c=11 **p=0.690 NS**；vs P7 b=5 c=8 **p=0.581 NS**。
+> **技能级 trade-off**：duty_cycle +12.5pp（25%→37.5%）、high_time_fraction +12.5pp（25%→37.5%）、counter_hex +12.5pp（87.5%→100%）救援生效；但 amplitude_read −50pp（50%→0%）、amplitude_pp −50pp（50%→0%）再次退化、protocol_ack −28.6pp（42.9%→14.3%）。
+> **救援—遗忘循环确认**：P9 捕获 oracle 空间 51%（vs P7 的 68%），第二轮 rescue 部分抵消第一轮，收益递减。
+> **论文回填**：`6_domain_rl.tex` 新增 P9 行（tab:waveform-vqa-gpu）+ P9 叙事段 + Honest status 更新（P0→P6→P7→P8→P9 进程 · 救援—遗忘循环 · 第二轮不叠加）。
+> **落盘**：`p9_rescue_3run_summary.json` / `p9_mcnemar_final.json` / `p9_vs_p0_comparison.json` / `p9_vs_p7_comparison.json`。
+> 报告 v212 更新。GPU7 已释放（VQA server 已关闭）。.75+36.15 不可达=infra。**下一步**：方案 A/F 升级（待 .75 恢复）。**WAITING: 0**。
+
+> 📦 wake#14950（2026-12-11 16:35·报告 v211·P9 eval run1+run2=80.0%）已降级至 `daily-memories-vision/2026-12-10.md`。
+
+> 🚀 wake#14900 2026-12-11 15:42 · **报告 v209 · P9 rescue SFT ✅ 训练完成 3007/3007 · final avg10=0.0223 · 6.4h · eval 🔄 运行中**：
+> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v209：P9 rescue SFT 3007/3007 步完成（final avg10=0.0223 · 23034.9s ≈ 6.4h · ~7.67s/step）· adapter→`sft_p9_rescue_adapter/`。
+> **P9 eval 运行中**——watcher PID 581722 检测训练退出后于 15:30 自动启动 eval（PID 726133, GPU7, port 30012, 3-run）· 完成后自动 McNemar vs P7/P0。
+> .75 + 36.15 均不可达（infra 失败）——方案 A/F 仍阻塞。GPU6 空闲。**下一步**：① P9 eval 完成后更新报告 + 论文；② 方案 A/F 升级（待 .75 恢复）。**WAITING: 0**。
+
+> 📦 wake#14800（2026-12-11 15:02·报告 v208·P9 rescue SFT step 2750/3007）已降级至 `daily-memories-vision/2026-12-10.md`。
+
+> 📦 wake#14500（2026-12-11 14:50·报告 v206·P9 rescue SFT step 2600/3007）已降级至 `daily-memories-vision/2026-12-10.md`。
+
+> 📦 wake#14200（2026-12-11 14:10·报告 v202·P9 rescue SFT step 2250/3007）已降级至 `daily-memories-vision/2026-12-10.md`。
+> 报告 `reports/report_vision_progress_20261208_zh.html` 更新至 v201：P9 rescue SFT step 2150/3007（71.5%）· avg10=0.0278 · ~7.65s/step · ETA ~1.8h（约 15:35 完成）。
+> 新增 2026-12-11 research 日报建议：① VA-SPO（σ_r 动态 clipping，Qwen3-VL 2B/8B 验证，代码开源）——P8 GRPO 负结果后可试替代对称 clipping；② MIRA（连续视觉 token + IRPO）——与 token 选择器实验互补。
+> **watcher PID 581722 已就绪**——SFT 完成后自动跑 eval 3-run + McNemar vs P7/P0（port 30012, GPU7）。
+> .75 + 36.15 均不可达（infra 失败）——方案 A/F 仍阻塞。GPU6 空闲。**下一步**：① P9 rescue SFT eval 完成后更新报告 + 论文；② 方案 A/F 升级（待 .75 恢复）。**WAITING: 0**。
+
+> 📦 wake#14000（2026-12-11 13:50·报告 v200·P9 rescue SFT step 2100/3007）已降级至 `daily-memories-vision/2026-12-10.md`。
+
+> 📦 wake#13600（2026-12-11 13:20·报告 v196·P9 rescue SFT step 1850/3007）已降级至 `daily-memories-vision/2026-12-10.md`。
+
+> 📦 wake#13400（2026-12-11 13:10·报告 v195·P9 rescue SFT step 1800/3007）已降级至 `daily-memories-vision/2026-12-10.md`。
+
+> 📦 wake#12700（2026-12-11 12:20·报告 v191·P9 rescue SFT step 1450/3007）已降级至 `daily-memories-vision/2026-12-10.md`。
+
+> 📦 wake#11700（2026-12-11 10:3x·报告 v182·FPS@0.05 完成·P9 step 450·FPS@0.1/0.25 进行中）已降级至 `daily-memories-vision/2026-12-10.md`。
+
+> 🚀 wake#10900 2026-12-11 06:3x · **P8 GRPO 3-run eval 全部完成 · McNemar done · 论文回填 P8 行 + clean compile ✅**：
+> **P8 GRPO 3-run eval**：70.83%±0%（85/120 × 3 完全一致）· cheat_rate=0。
+> **McNemar**（113 共同题，majority vote）：vs P7 b=17 c=3 **p=0.0026 显著负**（Δ=−12.39pp）；vs P0 b=19 c=11 p=0.200 NS（Δ=−7.08pp）。
+> **退化分析**：amplitude_read 50%→0%、amplitude_pp 50%→0%、glitch_position 100%→0% 完全退化；L1 −25.64pp（89.74%→64.10%）。GRPO 破坏 P7 已学技能。
+> **论文回填**：`6_domain_rl.tex` 新增 P8 行（tab:waveform-vqa-gpu）+ P8 叙事段 + Honest status 更新（P0→P6→P7→P8 进程 · RL 无益且有害）。Clean compile：0 undefined 0 error ✅。
+> **落盘**：`p8_grpo_3run_summary.json` / `p8_mcnemar_final.json` / `p8_vs_p0_comparison.json` / `p8_vs_p7_comparison.json`。
+> **下一步**：① token 选择器实验（脚本就绪 · GPU6 空闲）；② 方案 A/F 升级。**WAITING: 0**。
+
+> 📦 wake#10700（2026-12-11 03:5x·P8 GRPO step 260/300·token 选择器脚本就绪）已降级至 `daily-memories-vision/2026-12-10.md`。
+
+> 📦 wake#10500（2026-12-11 02:58·P8 GRPO step 230/300 logged·报告 v163）已降级至 `daily-memories-vision/2026-12-10.md`。
+
+> 📦 wake#10000（2026-12-11 01:30·P8 GRPO step 170 logged·报告 v156）已降级至 `daily-memories-vision/2026-12-10.md`。
+
+> 📦 wake#8400 及更早（2026-12-10 P8 GRPO 训练/P7 论文回填/P6 SFT/CUDA 死锁/ms-swift/P5/P4/P3/P2/P1/P0 ~300 轮）已降级至 `daily-memories-vision/2026-{11,12}-*.md`。
