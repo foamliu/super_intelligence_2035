@@ -27,7 +27,7 @@
 
 WAITING: 1
 
-> ✅ **第60轮 · 18:31 例行巡检（状态无变化）**：① cimi MCP 健康（第60轮 search 真实云结果多源：IT之家 12-15/新浪财经/腾讯新闻 12-16/Unsloth 官方文档/DEV Community 12-16，非 error；新增实测口径 dev.to 12-16：UD-IQ1_S=217GiB=114GiB MoE+110.6GB Engram·763.2B 总参·40 层·384 routed experts·6 激活/token·1M ctx·MIT，口径不变）② 1-bit 下载完好：UD-IQ1_S 5 shard 在盘（00001=5.78MB/00002=49.12GB/00003=48.90GB/00004=24.36GB/00005 Engram=110.60GB，0 .incomplete）③ S2 训练健康（torchrun rank0=.12 PID 2003902 etime 9d13h + pretrain_launcher workers 2011677-1682，blend 参数完整，latest ckpt iter_0506000）④ ops relay v2 健康（PID 2445821，ppid=1，etime 04:11:46，ops_relay_v2.sh）⑤ git 已同步（HEAD==origin/main af9bb50657，0 ahead 0 behind；工作树有 vision/posttrain/harness/personal-watch 他线在途改动，不碰）⑥ inbox .last_run_id=366=posttrain 沙盒探测，无 data 新令 ⑦ S3 分词 0 进程仍暂停（用户令 Dec9 等 S2 完成）⑧ disk /nas_inference 40%(28T free)·/nas_user 81%(22T free)·/nas_train 89%(23T free)。
+> ✅ **第61轮 · 18:40 例行巡检（状态无变化）**：① cimi MCP 健康（第61轮 search 真实云结果多源：Unsloth 官方文档/AIDB/IT之家 12-15/AI产品库/GitHub/HF，非 error）② 1-bit 下载完好：`/nas_inference/app.e0031982/unsloth_DeepSeek-V4.1-Flash-1214-GGUF/`=217G（UD-IQ1_S+engram+.cache，0 .incomplete）③ S2 训练健康（torchrun rank0=.12 PID 2003902 + rank1 ssh .29 PID 1995247 + pretrain_launcher 2011680，blend 参数完整，latest ckpt iter_0506000@15:35）④ ops relay v2 健康（PID 2445821，ppid=1，etime 04:19:54）⑤ git 已同步（HEAD==origin/main 68b9c9678d，0 ahead 0 behind；工作树有 vision/posttrain/harness/personal-watch 他线在途改动，不碰）⑥ inbox .last_run_id=366=posttrain 沙盒探测，无 data 新令 ⑦ S3 分词 0 进程仍暂停（用户令 Dec9 等 S2 完成）⑧ disk /nas_inference 40%(28T free)·/nas_user 81%(22T free)·/nas_train 89%(23T free)。
 
 > 📦 第45–59轮例行巡检（状态均无变化）已归档 `daily-memories-data/2026-12-16.md`。
 
@@ -103,7 +103,7 @@ WAITING: 1
 ```
 PHASE:        用户令 09:4x ✅ 全部交付（cimi 健康 / 1-bit 233GB 下载完成 / CPU 测速 0.6/0.9 t/s）；S3 分词仍暂停
 已完成:       cimi MCP 健康(60轮复验) · 1-bit UD-IQ1_S 下载完成(5shard≈233GB·0 .incomplete) · llama.cpp CPU 测速完成(gen 0.9 t/s·峰值RSS 42.2GB) · S3 调研报告 · D1+D2全部完成 · S3部分分词(4源~473.3B/1.5T=31.5%) · 本线模型切 deepseek-v4-pro-cloud · ops relay v2 健康(PID 2445821)
-  当前动作:     Dec16 18:31(第60轮) 例行巡检。cimi 复验健康(第60轮 search 多源 非 error，UD-IQ1_S=217GiB·91.2% 口径不变)；1-bit 下载 UD-IQ1_S 5shard 在盘完好(0 incomplete)；S2 训练健康(torchrun rank0=.12 PID 2003902 etime 9d13h + pretrain_launcher workers 2011677-1682，latest ckpt iter_0506000)；ops relay v2 PID 2445821(ppid=1,etime 04:11:46)；git 已同步(HEAD==origin/main af9bb50657·0 ahead 0 behind)；inbox RUN 366=posttrain 沙盒探测 无 data 新令；S3 分词 0 进程仍暂停。disk /nas_inference 40%(28T free)·/nas_user 81%(22T free)·/nas_train 89%(23T free)。
+  当前动作:     Dec16 18:40(第61轮) 例行巡检。cimi 复验健康(第61轮 search 多源 非 error)；1-bit 下载 UD-IQ1_S 217G 在盘完好(0 incomplete)；S2 训练健康(torchrun rank0=.12 PID 2003902 + rank1 ssh .29 PID 1995247 + pretrain_launcher 2011680，latest ckpt iter_0506000)；ops relay v2 PID 2445821(ppid=1,etime 04:19:54)；git 已同步(HEAD==origin/main 68b9c9678d·0 ahead 0 behind)；inbox RUN 366=posttrain 沙盒探测 无 data 新令；S3 分词 0 进程仍暂停。disk /nas_inference 40%(28T free)·/nas_user 81%(22T free)·/nas_train 89%(23T free)。
   下一步:       无立即任务。S3 分词等 S2 训练完成(~2027-01-03)后恢复；等待新 ops 令。
   阻塞:         S3 分词等 S2 训练完成(~2027-01-03)，真外部阻塞。
   ERROR_COUNT:  0
