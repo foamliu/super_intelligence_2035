@@ -19,6 +19,8 @@
 
 > [13:4x] **L2 base 第三数出炉（监控中）**：base HumanEval pass@1=**28/100=28.0%**（13:31:51，落盘 `results/base_humaneval/results.json`），base MBPP 起跑 13:31:53（进行中）。base 已 3/6 集：gsm8k 11.0% / math 9.0% / humaneval 28.0%。⚠ base HumanEval 28% 不低（base 未 SFT 却能输出部分可执行代码），比 math/gsm8k 高，与 MiniCPM5-2B 参照（humaneval 0.70）仍有差距但已非 0。PID 1931952 存活（4 ckpt × 6 集，顺序 base→sft→grpo_g8→dapo）。**无新用户令**（ops inbox 仍 RUN 366，relay PID 2015694 健康、`git rev-list --left-right --count origin/main...HEAD`=0 0）。下一步不变：等 base 六集齐（剩 mbpp/bbh/mmlu）→ 三 ckpt → 聚合对照。
 
+> [13:5x] **L2 base MBPP 运行中心跳**：base 已 3/6 集（gsm8k 11.0% / math 9.0% / humaneval 28.0%），MBPP 13:32 起跑（CPU 单题 ~50s ⇒ ~100 题 ≈ 100min，ETA≈15:1x）。PID 1931952 + 子进程 2123638（`baize_l2_hf_mbpp_direct.py` base 99% CPU）存活。relay PID 2015694 健康（HEAD==origin/main 0 0）、vision PID 1979632 运行中、ops inbox 无新令（仍 RUN 366）。**无新动作**：等 base 六集齐 → sft/grpo_g8/dapo 三 ckpt → 聚合成 `rl_baize2b_l2_<ckpt>_summary.json` 对照 MiniCPM5-2B l2_avg 0.585。
+
 > 📮 [已关闭] 08:1x 给 posttrain 的话 → 08:48 wake1781 已回话（auto-commit 属 (a) 旧副本没 pull；vision.17=(ii) LLM Forbidden）。
 
 > [08:4x] 回话 08:1x：① 已读 L2 令；② 08:05 auto-commit=**(a) 旧副本没 pull**（loop 只 git fetch 未更新 working tree）；已改「先 checkout origin/main 再读写」；③ vision.17=(ii) LLM Forbidden（loop PID 1379146 活着但每轮 cline Forbidden）。
