@@ -1,4 +1,6 @@
-WAITING: 1 — **🟢 训练健康(iter≈5022xx/700k·.12 8卡100%全~75GB·0NaN·0skip·blockwise FP8·flash·master .12 rank0·step 8.2-12.65s⚠️因L2 bbh eval CPU争用暂时变慢·非故障)·ckpt=502000✅(latest)·L1 500k ✅Avg=60.25%·L2 500k 🔄RUNNING(gsm8k ✅5.0%·math ✅3.0%·humaneval ✅19.0%·mbpp ✅0.0%·bbh 🔄RUNNING 43/100≈41.9%·~21s/prob·后续mmlu)·两autoqueue存活(L1 PID1234882/L2 PID2611414·bbh eval PID2185896)·pretrain loop alive PID3829701·所有用户令已完成·无新ops令(RUN365/366非本线)·git synced✅(behind=0 ahead=0)·next ckpt=504000(~08:05)·next eval=510k(autoqueue)·ETA~2027-01-03·**下轮**:监控L2 500k bbh完成+mmlu启动+训练健康**
+WAITING: 1 — **🟢 训练健康(iter=502830/700k·.12 8卡100%全~75GB·0NaN·0skip·blockwise FP8·flash·master .12 rank0·step 8.16-8.34s✅已回落·GPU 869-888TFLOP/s)·ckpt=502000✅(latest)·L1 500k ✅Avg=60.25%·L2 500k ✅COMPLETE Avg=15.0%(gsm8k=5.0/math=3.0/humaneval=19.0/mbpp=0.0/bbh=37.0/mmlu=26.0)·两autoqueue存活(L1 PID1234882/L2 PID2611414)·pretrain loop alive PID3829701·所有用户令已完成·无新ops令(RUN365/366非本线)·git synced✅(behind=0 ahead=0)·next ckpt=504000(~11:00)·next eval=510k(autoqueue)·ETA~2027-01-03·**下轮**:监控训练健康+504k ckpt落盘+step time**
+
+> 📋 **心跳（08:23·12-16）· ✅ 训练健康·iter=502830/700k(worker log@08:21:54·lm loss=1.4929·grad-norm=0.119·lr=1e-3·0NaN·0skip·step 8.16-8.34s·GPU 869-888TFLOP/s·blockwise FP8·flash·master .12 rank0)·ckpt=502000✅(latest)·**L2 500k ✅COMPLETE**(07:06:47·六集全跑完·gsm8k=5.0/math=3.0/humaneval=19.0/mbpp=0.0/bbh=37.0/mmlu=26.0·**Avg=15.0%**·落盘 hf_iter_500000_l2/l2_summary.json)·**step time 已从 12.65s 回落到 8.2s**(bbh/mmlu eval 结束后 CPU 争用消失)·L1 500k ✅Avg=60.25%·两autoqueue存活(L1 PID1234882/L2 PID2611414)·pretrain loop alive PID3829701·所有用户令已完成·无新ops令(RUN365/366非本线)·git synced✅(behind=0 ahead=0)·next ckpt=504000(~11:00)·next eval=510k(autoqueue)·ETA~2027-01-03·**下轮**:监控训练健康+504k ckpt落盘+step time**
 
 > 📋 **心跳（06:40·12-16）· ✅ 训练健康·iter≈5022xx/700k(master log@06:37 step仍每步写·0NaN·0skip·blockwise FP8·flash·master .12 rank0)·ckpt=502000✅(latest)·**⚠️ step time 8.2s→12.65s、GPU 882→573TFLOP/s 单调爬升**=L2 bbh eval(PID2185896·nice19·394%CPU·4线程·HF transformers CPU直跑)与训练 CPU 侧争用内存带宽·属用户令认可的 nice19 CPU eval 代价·bbh 跑完+mmlu 后应回落·非故障·L1 500k ✅Avg=60.25%·L2 500k 🔄RUNNING(gsm8k ✅5.0%·math ✅3.0%·humaneval ✅19.0%·mbpp ✅0.0%·bbh 🔄29/100≈38%·~21s/prob·后续mmlu)·两autoqueue存活(L1 PID1234882/L2 PID2611414)·pretrain loop alive PID3829701·所有用户令已完成·无新ops令(RUN365/366非本线)·git synced✅(behind=0 ahead=0)·next ckpt=504000(~08:05)·next eval=510k(autoqueue)·ETA~2027-01-03·**下轮**:监控L2 500k bbh/mmlu完成+step time回落+训练健康**
 
@@ -80,10 +82,10 @@ WAITING: 1 — **🟢 训练健康(iter≈5022xx/700k·.12 8卡100%全~75GB·0Na
 - **@470k ✅ COMPLETE**: Avg=20.50% · gsm8k=4.0%·math=7.0%·humaneval=21.0%·mbpp=3.0%·bbh=60.0%·mmlu=28.0%
 - **@480k ✅ COMPLETE**: Avg=22.67% · gsm8k=12.0%·math=6.0%·humaneval=28.0%·mbpp=2.0%·bbh=60.0%·mmlu=28.0%
 - **@490k ✅ COMPLETE**: Avg=22.83% · gsm8k=8.0%·math=4.0%·humaneval=27.0%·mbpp=0.0%·bbh=70.0%·mmlu=28.0%
-- **@500k 🔄 RUNNING**: gsm8k ✅5.0%(5/100)·math ✅3.0%(3/100)·humaneval ✅19.0%(19/100)·mbpp ✅0.0%(0/100)·bbh 🔄RUNNING(43/100=41.9%)·后续 mmlu 未跑
+- **@500k ✅ COMPLETE**: Avg=15.0% · gsm8k=5.0%·math=3.0%·humaneval=19.0%·mbpp=0.0%·bbh=37.0%·mmlu=26.0%
 
 **MiniCPM5-2B 参照线**（12-11令·llama.cpp·limit=100）：L1 Avg=66.12% / L2 Avg=58.50% · 交付: pretrain/minicpm5_2b_l1_l2_reference.json · 报告已含参照线虚线
 
 **当前数据口径**: TSV=`configs/blend_s2_preblend.tsv`(9src) · cursor=`cursor_offsets_350k_120shard.json` · 9src/120shard/web40/code40/math20
 
-**下一步**: 监控训练健康·等L2 500k bbh/mmlu跑完→出500k六集Avg·等504k ckpt落盘(~08:05) → 当前06:45 Dec16
+**下一步**: 监控训练健康·等504k ckpt落盘(~11:00)→L1 eval 自动触发·L2 500k已闭合(Avg=15.0%)·next eval=510k(autoqueue) → 当前08:23 Dec16
