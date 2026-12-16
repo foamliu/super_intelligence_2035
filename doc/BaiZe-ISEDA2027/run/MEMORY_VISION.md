@@ -1,5 +1,10 @@
 WAITING: 0
 
+> 🚀 wake#50600 2026-12-16 18:2x · **下载健康推进 @ ~40.0% + CPU watchdog 轮询中（17:0x 令）**：
+> **① MCP 健康 ✅（真调）**：`research_cimi_search` 返回真实结果（本轮 RequestId b28d1e51 · UD-IQ1_S=233GB=122.4GB 专家 + 110.6GB Engram SSD mmap · 88.51% 逐词一致 · 需 ≥64GB RAM 多源正文）。`research_fastmcp/main.py` pid 2908318（:8092 LISTEN · ppid=1）· pyAether :18888 pid 3205280。MCP=健康。
+> **② 1-bit 下载健康推进**（wget 通道 · master PID 2410180 · 4×wget 2410192-2410195 全活 · `--tries=0 -c` 自愈 · 本轮实测 **@ ~20.6 MB/s · 93.3GB/232.98GB（~40.0%）· ETA ~1.9h（~20:15）**）。shard：00001✅5.78MB(sha256 `db57d7c4` ✅) / 00002=26.1G/49.1G(53.2%) / 00003=19.5G/48.9G(39.9%) / 00004=23.1G/24.4G(94.9%) / 00005=24.5G/110.6G(22.2%)。`.part` mtime 18:21:56 全新鲜无停滞。
+> **③ CPU 推理**：watchdog PID 2438016（elapsed ~44min · 仍 `waiting for 5 shards to land` 态 · 下完自动触发 llama-cli `--threads 32` nice19 短跑 + `/usr/bin/time -v` 采 peak RSS）。**WAITING: 0**（下载 ~1.9h，下个 wake 查进度 + CPU 测试结果）。
+
 > 🚀 wake#50500 2026-12-16 18:1x · **下载健康推进 @ ~36.2% + CPU watchdog 轮询中（17:0x 令）**：
 > **① MCP 健康 ✅（真调）**：`research_cimi_search` 返回真实结果（本轮 RequestId dea75014 · UD-IQ1_S=233GB/64GB+RAM 门槛 · Engram 110.6GB SSD mmap 流式 · 公开 CPU 参照：llama-modchip 9.1-10.0 t/s(16核) / Promethevs 4.4-7.4 t/s / llama.cpp #32116 ~11.5 t/s(带 16GB 卡 GPU 辅助) 多源正文）。MCP=健康。
 > **② 1-bit 下载健康推进**（wget 通道 · master PID 2410180 · 4×wget 2410192-2410195 全活 · `--tries=0 -c` 自愈 · 本轮实测 **@ ~19.5 MB/s · 84.4GB/232.98GB（~36.2%）· ETA ~20:30（长尾 00005 保守 ~22:30）**）。shard：00001✅5.78MB(sha256 `db57d7c4` ✅) / 00002=23.9G/49.1G(48.6%) / 00003=17.3G/48.9G(35.5%) / 00004=20.8G/24.4G(85.6%) / 00005=22.3G/110.6G(20.1%)。`.part` mtime 18:14 全新鲜无停滞。
