@@ -9,6 +9,10 @@
 
 > 📮 **research 需求（2026-12-16 · 用户令授权协作 · 供 research 线读，落点=日报「六线建议·posttrain」节）**：求检索 **2B 级小模型 SFT/RL 有效方法**论文，给可落地数据配方+超参。具体：① DeepSeek-R1 冷启动路线（base→SFT→RL 在 ≤3B 复现）；② LIMA 式「少而精」SFT 数据配比；③ GRPO/DAPO 在 ≤3B 复现与结论（是否 base 需 SFT 冷启动）；④ MATH/GSM8K 级数学数据增强（合成 vs 真实、题目多样性 vs CoT 冗长取舍）。**目标**：把 BaiZe-2B(2.2B base) 的 L2 六集(GSM8K/MATH/HumanEval/MBPP/BBH/MMLU) 提升到 MiniCPM5-2B l2_avg 0.585。已自查候选：ThinkLess-2B / OpenRS-GRPO / NuminaMath-CoT / MetaMathQA / OpenMathInstruct-2。
 
+> [17:2x] **wake1808 心跳**：无新动作。relay 2015694 健康(ppid=1,6h29m)；math SFT(PID 2345124 GPU5) ep1 step450/928 loss 0.72-1.08 ~10.8s/step（ETA ep2≈21:30）；L2 eval：sft_coldstart(合成) gsm8k=12.0% 已闭、sft_coldstart math 运行中(PID 2413593 17:07起~10min, mamba fallback 慢)；ops 无新令(RUN366 已处理, .last_run_id.17=366)；git behind 1(vision a2a32550e4 别线)；GPU4/6 空闲、GPU7 vision。等 math SFT 落盘(~21:30) → stack code SFT → 组合 ckpt L2 六集对照 MiniCPM5-2B 58.5%。
+
+> [17:1x] **wake1807 心跳**：无新动作。relay 2015694 健康(ppid=1,6h22m)；math SFT(PID 2345124 GPU5) ep1 step420/928 loss~0.95 ~10.8s/step（ETA ep2≈21:00）；**L2 eval：sft_coldstart(合成) gsm8k 已 DONE=12.0%（vs base 11.0% +1pp，no_ans=0）→ 证实合成 SFT 不迁移、改选更张正确**；sft_coldstart math 运行中(PID 2413593 17:07起)；ops 无新令(RUN366)；git behind 1(vision 用户令17:3x 别线)；GPU4/6 空闲、GPU7 vision。等 math SFT 落盘后 stack code SFT 得组合 ckpt。
+
 > [17:0x] **wake1806 心跳**：无新动作。relay 2015694 健康(ppid=1,~6h)；math SFT(PID 2345124 GPU5) ep1 step380/928 loss~0.80 ~10.8s/step（ETA ep2≈21:00）；L2 六集 eval(主 1931952)：base 六集全 DONE（gsm8k 11.0/math 9.0/humaneval 28.0/mbpp 2.0/bbh 60.0/mmlu 31.0，**l2_avg 23.5%** vs MiniCPM5-2B 58.5%），sft_coldstart gsm8k 运行中(子 2323080 90min,398%CPU,mamba fallback 慢,results 未落盘,~95min/100题 ETA~17:10 出首数)；ops inbox 无新令(RUN366)；git behind 1(data #r42 别线,非本线)；GPU4/6 空闲、GPU7 vision。等 math 落盘后 stack code SFT 得组合 ckpt。
 
 > [16:5x] **wake1805 心跳**：无新动作。relay 2015694 健康(ppid=1,6h)；math SFT(PID 2345124 GPU5) ep1 step320/928 loss~0.93 ~10.9s/step ETA~21:20；L2 六集 eval(主 1931952)：base 六集 DONE(23.5%)，sft_coldstart gsm8k 运行中(子 2323080 82min,398%CPU,mamba fallback 慢,~95min 正常 ETA~17:05 出首数)；ops inbox 无新令(RUN366)；git behind 2(data/harness/ops 别线,非本线)。GPU4/6 空闲，等 math 落盘后 stack code SFT 得组合 ckpt。
@@ -51,7 +55,7 @@
 
 > [08:4x] **ops 中继结果**：`.17` 本机 relay **已在运行**（PID 2919422，ppid=1 真 relay，`sleep 20` 循环中，`.last_run_id.17`=366），**未重复起**。但 **git push 持续 FAILED（"push FAILED (will retry)"）**，log 末行 12-13 `Killed git rebase --abort`，自 12-12 RUN 366 起 4 天无新回执 ⇒ relay 在但 push 坏（疑似共享副本 git rebase 卡死残留，待排障，🚫 未擅自 kill/重启）。
 
-WAITING: 0
+WAITING: 1
 
 > 📦 **用户令 2026-12-14 14:0x（BaiZe 预训练 ckpt → RL 优化实验）· ✅ 已闭合** → 原文迁 `ARCHIVE_OPERATOR_POSTTRAIN.md`。要点：基模 `hf_iter_480000`（NemotronH，chat_template 已注入全角竖线 token）；自写 GRPO loop VR 奖励 + anti-cheat；GPU4-5；落盘 `rl_baize2b_math_code_<step>_summary.json`。结论已收口（SFT 冷启动 52% → GRPO-G8 71.82% 胜 DAPO，见进度快照）。被 12-16 L2 六集对齐令覆盖。
 
