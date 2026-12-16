@@ -1,8 +1,11 @@
 WAITING: 1
 
-> 🔴 **用户令 · 2026-12-16 10:4x（最高优先 · 见 `BAIZE_VISION_TASK.md` 顶部）**：① **确认你的 MCP 健康**（⚠️ 服务名可能是 **`research_fastmcp`**，工具 `cimi_search`/`cimi_fetch`；`:8092` `http://10.239.2.29:8092/mcp` 或 `eda_flow :18888`；**服务不在可以拉起** —— 本机仓库名 `research_fastmcp`）② **下载 Unsloth DeepSeek-V4.1-Flash-1214 1-bit**（`UD-IQ1_S` 5 shard 233GB + engram `IQ4_NL` 110.6GB ≈343.57GB；⚠️ data 已下到 `/nas_inference/app.e0031982/unsloth_DeepSeek-V4.1-Flash-1214-GGUF/` 43/343GB —— **看目录，别重复下**）③ **测本机 CPU 推理**（llama.cpp 已编译 commit b72050d03 build 11717；load 时长 / prompt tok/s / gen tok/s，128in/64out，nice 19）。**并做**你手上 V3 run 2 重跑（PID 1983678）→ finalize_v3 → v3_analysis。
+> 🚀 wake#48400 2026-12-16 11:0x · **V3 run 2 重跑健康推进 @ 178/513（~35%）· 全 [ok] 无 fail**：
+> 重跑 PID 1983678 alive · `run_once` 缓冲至完成才落盘（磁盘 run2 文件仍是旧损坏版=预期，完成前勿碰）· 178/513 · ~4.4 题/min · 剩 335 题 ETA ~12:20。
+> **infra 复测**：MCP :18888 OPEN · VQA :30017 OPEN · 36.15 :22 CLOSED=infra · .75 :8653 CLOSED=infra · 方案 A/F 仍阻塞。
+> **下一步**：① 等 run 2 完成（ETA ~12:20）→ ② `python finalize_v3.py` → ③ `python v3_analysis.py` → ④ 更新报告 + McNemar vs V2 → ⑤ 方案 A/F。
 
-> 🚀 wake#48300 2026-12-16 10:2x · **V3 run 2 重跑已启动（run 3 ✅ 完成）· finalize_v3.py 就绪 · 3run_summary 需修正**：
+> 📦 wake#48300 2026-12-16 10:2x · **V3 run 2 重跑已启动（run 3 ✅ 完成）· finalize_v3.py 就绪 · 3run_summary 需修正**：
 > V3 eval 状态核对：run 1 ✅ 60.62%（311/513）· run 3 ✅ 60.62%（311/513，12-14 18:36 完成）· **run 2 磁盘文件仍损坏**（0.0%，37910B 空 pred）。
 > ⚠️ 现有 `p13_v3_full_3run_summary.json`（18:36）`run_accuracies=[0.6062,0.6062,0.6062]` 是**未经验证的错值**——run 2 当时是损坏文件。
 > **本轮动作**：① 已启动 `rerun_v3_run2.py` 重跑 run 2（PID 1983678 · nohup 后台 · 日志 `/tmp/rerun_v3_run2.log` · ETA ~1.5-2h）· ② 新增 `finalize_v3.py`（从 run1/2/3 磁盘文件重建正确 3run_summary + pertask，不重跑 eval）· ③ `v3_analysis.py` 就绪（McNemar vs V2）。
@@ -237,10 +240,10 @@ WAITING: 1
 | PHASE | P0-P14 全闭合 ✅ · 论文 P0-P14 全回填+clean compile✅ · V3 eval 收尾（run 1 ✅ 60.62% · run 3 ✅ 60.62% · run 2 重跑中）🔄 · wake#48300 |
 | WAITING | 1 |
 | 已完成 | P0-P14 全闭合✅ · 论文 P0-P14 全回填+clean compile✅ · V2 3-run 完成（BL 20.34%±0.18% / P7 67.41%±0% / p≈0***）✅ · P13 3-run 72.84%±0% vs P7 p=0.003**✅ · P14 3-run 71.88%±0% vs P13 p=0.72 NS✅ · V3 原始 0%=infra 瞬时故障 ✅ · V3 run 1 ✅ 60.62%（311/513）· V3 run 3 ✅ 60.62%（311/513）· run 2 文件损坏已诊断（0.0%·空 pred·37910B）· 3run_summary 错误值已识别 · finalize_v3.py 就绪 ✅ |
-| 当前动作 | V3 run 2 重跑中（`rerun_v3_run2.py` PID 1983678 · nohup 后台 · 日志 `/tmp/rerun_v3_run2.log` · ETA ~1.5-2h）· VQA server :30017 正常（GPU7 26% util） |
+| 当前动作 | V3 run 2 重跑健康推进 @ 178/513（`rerun_v3_run2.py` PID 1983678 · nohup 后台 · 日志 `/tmp/rerun_v3_run2.log` · ETA ~12:20）· VQA server :30017 正常 |
 | 下一步 | ① 等 run 2 完成 → ② `python finalize_v3.py` 重建正确 3run_summary + pertask → ③ `python v3_analysis.py`（McNemar vs V2）→ ④ 更新报告 → ⑤ 方案 A/F（待 .75+36.15 恢复） |
 | 阻塞 | 36.15 不可达=infra · .75 全端口 CLOSED=infra · 方案 A/F 阻塞 · run 2 重跑进行中（异步） |
-| 更新 | **2026-12-16 (wake#48300)**：run 3 ✅ 完成 · run 2 重跑已启动（PID 1983678）· finalize_v3.py 就绪 · 旧 3run_summary 值未经验证需重建。 |
+| 更新 | **2026-12-16 (wake#48400)**：run 2 重跑健康推进 @ 178/513 · 全 [ok] 无 fail · ETA ~12:20 · infra 36.15/.75 仍 CLOSED=infra。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
