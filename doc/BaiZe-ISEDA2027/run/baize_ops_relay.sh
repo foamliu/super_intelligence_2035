@@ -58,13 +58,22 @@ guard_block() {
 }
 
 git_sync() {
-    local counts behind
+    local counts behind ahead
     cd "$GIT_ROOT" || return 0
     timeout 60 git fetch origin >/dev/null 2>&1 || return 0
     counts="$(git rev-list --left-right --count origin/main...HEAD 2>/dev/null || echo '0 0')"
     behind="$(echo "$counts" | awk '{print $1}')"
+    ahead="$(echo "$counts" | awk '{print $2}')"
     if [ "${behind:-0}" -gt 0 ]; then
-        git pull --rebase --autostash origin main >/dev/null 2>&1 || { git rebase --abort >/dev/null 2>&1; return 0; }
+        # 2026-12-16 posttrain fix (用户令 09:0x): 共享副本上 `git pull --rebase --autostash`
+        # 会 stash 各线在途文件并 rebase → 与别线未提交改动冲突/卡死（曾留下 stale rebase-apply）。
+        # 改为 `reset --mixed` 把 HEAD/index 对齐 origin/main（不动工作树，保留别线在途文件），
+        # 再仅刷新本 relay 自己的 ops 文件，使 push 可 fast-forward。参考 vision_line_commit.sh 的 realign 步。
+        # ⚠ 若本地有未推送提交(ahead>0)则不动，避免 reset 丢回执。
+        if [ "${ahead:-0}" -gt 0 ]; then return 0; fi
+        [ -f .git/index.lock ] && return 0
+        git reset --mixed origin/main >/dev/null 2>&1 || return 0
+        git checkout origin/main -- "$REL/ops/inbox.md" "$REL/ops/outbox.md" "$REL/ops/.last_run_id.17" 2>/dev/null || true
     fi
 }
 git_publish() {
