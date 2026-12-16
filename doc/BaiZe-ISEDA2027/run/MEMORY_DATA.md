@@ -4,6 +4,8 @@
 
 WAITING: 1
 
+> 🔴 **用户令 12-16 09:1x 已处理（R09:13）+ R09:24 复验**：① 本线模型已切 `deepseek-v4-pro-cloud`——loop 脚本 glm-5.2→deepseek 改动已 commit+push 落库；loop 现以 deepseek 运行中（opencode PID 1334779）。② **ops relay v2 已恢复健康（R09:24 复验）**：relay v2（PID 1993530·ppid=1·循环 sleep 20）在跑；pretrain 修复（commit 4b7271a0be merge origin/main）后 **behind=0/ahead=0、无 index.lock、`git pull --rebase` 自 09:07 起不再刷失败**，4 天无回执的根因（共享工作树脏破 `--autostash`）已解除。data 只记不越界。③ S2 健康：torchrun PID 3337202 + 4× pretrain_launcher（etime 9.2d），iter≈502k/700k（最新 ckpt iter_0502000 @ 06:07），ETA~2027-01-03。④ S3 仍暂停（用户令 Dec9），0 分词进程，产物保留 ~473.3B/1.5T(31.5%)。⑤ inbox 无 data 新令（.last_run_id=366 自 Dec12）。详见 daily-memories-data/2026-12-16.md。
+
 > 🔴 **用户令 2026-12-09 · 放行 S3 数据下载 → /nas_inference**（本轮最高优先）：
 > **🔴 S3 分词已暂停（R3340, Dec9 17:55）· avg10=8.0s ≥8.0s 阈值 → 按用户令暂停 → 等待 S2 训练完成后恢复**：
 > - **Dec14 17:40 复验**（本轮）：状态无变化。pretrain iter≈486000/700k(latest ckpt=iter_0486000 saved Dec14 17:27✅·path=/nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_experiments/baize2b/checkpoints/)·16GPU全活(.12 8卡 util 76-100% ~75GB/卡; .29 8卡 via ssh)·torchrun PID2003902 master_addr=.12 + 4×pretrain_launcher PID2011677-679 on .12. 0 S3分词进程(pgrep confirmed). S3 4源完整性通过(fineweb_edu 93 json✅ + ifm_code_no_thinking 24 json✅ + ifm_code_thinking_v0 20 json✅ + ifm_math_dialogue 48 json✅ + UFW-L3 symlink 154idx✅). S3 tokenized产物783G在盘(/nas_inference). ops inbox RUN_ID366=posttrain沙盒探测(无data新令). disk /nas_inference 40%(28T free) /nas_user 81%(22T free) /nas_train 89%(24T free). ETA: (700000-486000)×8.1s≈20.1d→~2027-01-03. **用户令"等S2训练完成后再恢复"→ 继续暂停，WAITING:1**。
@@ -71,9 +73,9 @@ WAITING: 1
 
 ```
 PHASE:        S3 分词已暂停（按用户令，等 S2 训练完成后恢复）
-已完成:       S3 调研报告 · D1+D2全部完成 · S3部分分词(4源~473.3B/1.5T=31.5%) · UFW-L3(264B) · partial清理 · S3_RESUME_PLAN.md · S3 parquet源9765全在盘 · S3 4源数据完整性验证通过
-当前动作:     Dec14 17:40 复验：状态无变化。S2训练健康(iter≈486000/700k·ckpt=iter_0486000 Dec14 17:27✅·16GPU全活·torchrun PID2003902+4×pretrain_launcher on .12+.29 8GPU). 0 S3分词进程. S3 4源完整性通过(93+24+20+48 json✅+UFW-L3 154idx✅). S3 tokenized 783G在盘. disk /nas_inference 40%(28T) /nas_user 81%(22T) /nas_train 89%(24T). 用户令"等S2训练完成后再恢复"→继续暂停，WAITING:1。
-下一步:       等S2训练完成(~2027-01-03, 剩余~214000步×8.1s≈20.1天)后恢复S3分词，从低并发(2w/source)开始，逐步加并发并监控 step time。
+已完成:       S3 调研报告 · D1+D2全部完成 · S3部分分词(4源~473.3B/1.5T=31.5%) · UFW-L3(264B) · partial清理 · S3_RESUME_PLAN.md · S3 parquet源全在盘 · S3 4源完整性验证通过 · 本线模型切 deepseek-v4-pro-cloud(loop 改动已落库) · ops relay v2 恢复健康(pretrain 修复)
+当前动作:     Dec16 09:24 复验：S2训练健康(torchrun PID3337202+4×launcher·etime9.2d·iter≈502k/700k·ckpt iter_0502000@06:07·ETA~2027-01-03). 0 S3分词进程(暂停). ops relay v2 健康(behind=0, git pull 不再失败). inbox 无 data 新令. disk /nas_inference 40%(28T) /nas_user 81%(22T) /nas_train 89%(25T).
+下一步:       等S2训练完成(~2027-01-03)后恢复S3分词，从低并发(2w/source)开始，逐步加并发并监控 step time。
 阻塞:         用户令"等S2训练完成后再恢复S3分词"=真外部阻塞，ETA~2027-01-03。无其它阻塞。
 ERROR_COUNT:  0
 ```
