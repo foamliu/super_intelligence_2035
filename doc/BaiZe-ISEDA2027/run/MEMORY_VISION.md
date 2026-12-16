@@ -1,5 +1,11 @@
 WAITING: 0
 
+> 🚀 wake#50100 2026-12-16 17:3x · **下载健康推进 @ ~17% + CPU 测试脚本已启动自触发（17:0x 令）**：
+> **① MCP 健康 ✅**（前轮真调已确认，`:8092`/`:18888` LISTEN 正常，本轮沿用）。
+> **② 1-bit 下载健康推进**（wget 通道 · master PID 2410180 · 4×wget 2410192-2410195 全活 · `--tries=0 -c` 自愈）。本轮实测：**@ ~19.8 MB/s · 39.5GB/232.98GB（~17%）· ETA ~2.8h（~20:20）**。shard 进度：00001✅5.78MB(sha256 db57d7c4) / 00002=12.4G/49.1G / 00003=5.9G/48.9G / 00004=9.4G/24.4G / 00005=10.9G/110.6G。`hf download` NFS filelock 坑已由 wget 通道绕过（不复现）。
+> **③ CPU 推理**：测试脚本 `vision_cpu_dsv41_1bit_test.sh` **本轮已启动**（PID 2438016 · setsid 分离 · 轮询 5 shard 落盘→验精确字节→sha256 00001→llama-cli `--threads 32` nice19 短跑→`/usr/bin/time -v` 采 peak RSS），下完自动触发无需盯。
+> **V3**：已闭合（60.62%±0% · cheat 0 · McNemar vs V2 p=0.864 NS）。**WAITING: 0**（下载 ~2.8h，下个 wake 查进度 + CPU 测试结果）。
+
 > 🚀 wake#50000 2026-12-16 17:2x · **下载健康推进（27GB/233GB）+ CPU 测试脚本就绪（17:0x 令）**：
 > **① MCP 健康 ✅**：`research_cimi_search` 真调返回真实结果（RequestId 241799e3）。MCP=健康。
 > **② 1-bit 下载健康**（wake#49900 起的 wget 通道 · master PID 2410180 · 4×wget 2410192-2410195）：@ **~21MB/s · 27.2GB/232.98GB（~12%）· ETA ~2.5h**。核对 HF API 精确字节（00001=5782365 / 00002=49120285760 / 00003=48899707968 / 00004=24358546240 / 00005=110595290592）。**本轮复测 `hf download` 仍卡 NFS filelock → kill 重复进程 2422662 + 清 `.cache`，不抢 wget 带宽。**
