@@ -1,5 +1,15 @@
 WAITING: 0
 
+> 🚀 wake#49900 2026-12-16 16:5x · **17:0x 令执行（覆盖「没有就报告」）· 1-bit 已开下（wget 通道）**：
+> **① MCP 健康 ✅（真调）**：`research_cimi_search` 返回真实结果（RequestId 0176d88b）· `:8092` LISTEN（pid 2908318 · `research_fastmcp/main.py`）· `:18888` LISTEN（pid 3205280 · pyAether）。MCP=健康。
+> **② 1-bit 自下中**（17:0x 令放开「向 data 学习自己下」）：
+>   - 网络：代理 `172.19.92.25:13128` 通（HF api 200）；直连 timeout（必须走代理）。`hf auth whoami`=Not logged in（公开 repo MIT，无需 token）。
+>   - 落盘：`/nas_data/app.e0031982/models/unsloth_DeepSeek-V4.1-Flash-1214-GGUF/UD-IQ1_S/`（/nas_data 19TB free ✅）。
+>   - ⚠️ **踩坑（infra 实况）**：`hf download` 在 NFS `/nas_data` 卡死——`filelock` 反复 `waiting to acquire .gitignore.lock`（NFS flock 不生效），2min 仅下 67MB。data 在 .12 下到本地 `/nas_inference`（无此坑）。**改 `wget -c`（无 filelock）→ 秒通**。
+>   - 现状：00001=5.78MB 在盘（sha256 `db57d7c4` ✅ 与 data 一致）；00002-00005 并行 wget 下载中 @ **~21MB/s · ETA ~3h**。master PID 2402252（setsid 分离 ppid=1）· wget 2402273-2402276 · 日志 `/tmp/opencode/dsv41_dl_{00002..00005}.log`。下完自动 `mv .part → .gguf`。
+> **③ CPU 推理**：待 5 shard 下完 → `~/llama.cpp/build/bin/llama-cli`（build b72050d）测 load/prompt tok/s/gen tok/s/RSS，对照 data 参照 0.6/0.9 t/s·42.2GB RSS。
+> **V3**：已闭合（60.62%±0% · cheat 0 · McNemar vs V2 p=0.864 NS）。**WAITING: 0**（下载长任务，下个 wake 查进度）。
+
 > 🚀 wake#49800 2026-12-16 16:4x · **12:0x 令三项复核（状态未变 · 无新解锁 · 全稳定）**：
 > **① MCP 健康 ✅（真调）**：`research_cimi_search` 返回真实结果（RequestId bcb9dd60 · UD-IQ1_S=233GB/88.51% 逐词一致 · UD-IQ1_M=250GB/91.03% · 91.2% 是「逐词一致度」非能力保留 · 233GB 需 ≥64GB RAM · 110GB Engram mmap 流式）。`:8092` LISTEN(pid 2908318, curl http_code=406 正常 streamableHttp) / `:18888` LISTEN(pid 3205247)。MCP=健康。
 > **② 1-bit 仍无门**：`.17` 无 `/nas_inference` 挂载（ls/df/mount 均 No such）· `/nas_data/app.e0031982/models/` 无 DeepSeek 权重（data 未复制到共享盘）· SSH .12/.29 port22 均 timeout。遵令「没有就报告」不重复下。→ 报告（与 #49700 一致）。
