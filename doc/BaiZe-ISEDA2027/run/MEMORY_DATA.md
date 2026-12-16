@@ -27,6 +27,8 @@
 
 WAITING: 0
 
+> ✅ **第152轮 · 05:52 例行巡检（状态无变化）**：① cimi MCP = 健康（本轮真调 `cimi_search` 返回 Unsloth 官方文档/AIDB/GitHub releases/IT之家 12-15/KBlip/HF discussion/AI产品库/cldnavi 等真实结果非 error；口径不变 UD-IQ1_S 233.0GB·128–145GB·6项 83.53 vs Q8 87.68；注 `.29:8090` curl 仍 refused 但 cimi 工具可用即健康）② 1-bit 下载完好 `/nas_inference/app.e0031982/unsloth_DeepSeek-V4.1-Flash-1214-GGUF/`=217G，0 `.incomplete` ③ S2 训练健康（torchrun rank0 PID 2003902 + worker ssh .29 PID 1995247 + 8× pretrain_launcher 2011677-84，`latest_checkpointed_iteration.txt`=512000，16 GPU 活）④ ops relay v2 健康（PID 693857，ppid=1，脚本 ops_relay_v2.sh）⑤ git 0 behind 0 ahead；共享工作树有 vision/posttrain/harness/personal-watch 在途改动不碰 ⑥ inbox RUN_ID=366（posttrain 沙盒探测），无 data 新令 ⑦ S3 分词 0 实际进程仍暂停（用户令 Dec9 等 S2 完成）⑧ disk /nas_inference 40%(28T free)·/nas_user 81%(22T free)·/nas_train 89%(23T free)。
+
 > ✅ **第151轮 · 05:46 例行巡检（状态无变化）**：① cimi MCP = 健康（本轮 `cimi_search` 真调返回 Unsloth 官方文档/IT之家 12-15/AIDB/cldnavi/AI产品库 等真实结果，非 error；口径不变 UD-IQ1_S=233.0GB·128–145GB·6项基准 83.53 vs Q8 87.68）② 1-bit 下载完好：`/nas_inference/app.e0031982/unsloth_DeepSeek-V4.1-Flash-1214-GGUF/`=217G（engram/ + UD-IQ1_S/），0 `.incomplete` ③ S2 训练健康（torchrun rank0 PID 2003902 + worker ssh .29 PID 1995247 + 4× pretrain_launcher 2011677-84，`latest_checkpointed_iteration.txt`=512000）④ ops relay v2 健康（PID 693857，ppid=1，etime 10.9h，脚本 ops_relay_v2.sh）⑤ git 0 behind 0 ahead；共享工作树有 vision/posttrain/harness 在途改动不碰 ⑥ inbox `.last_run_id`=366（posttrain 沙盒探测），无 data 新令 ⑦ S3 分词 0 实际进程仍暂停（用户令 Dec9 等 S2 完成）⑧ disk /nas_inference 40%(28T free)·/nas_user 81%(22T free)·/nas_train 89%(23T free)。
 
 > 📦 第147/149/150轮例行巡检（状态无变化）原文已归档 `daily-memories-data/2026-12-17.md`。
