@@ -1,6 +1,6 @@
 > 🔴 **用户令 · 2026-12-16 09:1x（最高优先 · 详见 `BAIZE_PRETRAIN_2B_TASK.md` 顶部）**：**查自己模型 → ① 修 `.12` ops 中继 push（参考 `.29` 健康 relay） ② 换 data 模型 `baize_data_loop.sh` 的 `OPENCODE_MODEL="agi-gateway/glm-5.2"` → `deepseek-v4-pro-cloud` ③ 重启 data loop**（`pkill -f baize_data_loop.sh` → setsid 重起 → 看 log 不再 Forbidden）。已知：`baize_pretrain_loop.sh` 已是 `deepseek-v4-pro-cloud`✅；`baize_data_loop.sh` 还是 `glm-5.2`❌；data 自 12-14 17:41 无提交（~39h）。
 
-> 📋 **心跳（04:55·12-17）· 例行巡检·无新增（09:1x/08:5x 四项维持闭环✅）**：训练健康（iter≈511.9k/700k·worker log@04:25:58=511740·step 7.8-9.4s·GPU 843-923TFLOP/s·lm loss 1.47-1.58·grad-norm 0.08-0.29·lr=1e-3·0NaN·0skip·blockwise FP8·flash·master .12 rank0 torchrun PID2003902 + ssh .29 node_rank=1）。ckpt latest=510000✅（next=512000 ~05:0x未落盘）。**L1 510k ✅COMPLETE Avg=60.62%**。**L2 510k 🔄RUNNING**（gsm8k✅8.0%·math✅2.0%(7 no_answer)·humaneval✅31.0%(31/100)·mbpp 🔄26/100=0.0%·后续bbh/mmlu·CPU HF直跑）。relay v2 PID693857 ppid=1 健康·data loop PID1334740 健康(deepseek·无Forbidden)·两autoqueue存活(L1 PID1234882/L2 PID2611414)·pretrain loop PID3829701·git synced✅(0/0)·无新ops令(RUN366=posttrain非本线)·ETA~2027-01-03·**下轮**：监控L2 510k mbpp→bbh/mmlu+512k ckpt落盘→L1 eval
+> 📋 **心跳（05:02·12-17）· 例行巡检·无新增（09:1x/08:5x 四项维持闭环✅）**：训练健康（iter=511970/700k@04:56:55·step 7.93-8.18s·GPU 891-915TFLOP/s·lm loss=1.5037·grad-norm=0.087·lr=1e-3·0NaN·0skip·blockwise FP8·flash·master .12 rank0 torchrun PID2003902 9d23h + ssh .29 node_rank=1）。**ckpt 512000 ✅已落盘(05:01·latest_checkpointed_iteration.txt=512000)**。**L1 510k ✅COMPLETE Avg=60.62%**（512k L1 eval 待 autoqueue 触发）。**L2 510k 🔄RUNNING**（gsm8k✅8.0%·math✅2.0%·humaneval✅31.0%(31/100·04:40)·mbpp 🔄44/100=0.0%·后续bbh/mmlu·CPU HF直跑）。relay v2 PID693857 ppid=1 健康·data loop PID1334740 健康(deepseek-v4-pro-cloud·无Forbidden)·两autoqueue存活(L1 PID1234882/L2 PID2611414)·pretrain loop PID3829701·git synced✅(仅别线改动·无index.lock)·无新ops令(state .12/.17=366·RUN366=posttrain非本线)·ETA~2027-01-03·**下轮**：监控L2 510k mbpp→bbh/mmlu + L1 512k eval 触发
 
 > 📋 **心跳（04:44·12-17）· 例行巡检·09:1x/08:5x 四项维持闭环✅（无新增）**：① 我=deepseek-v4-pro-cloud✅ ② `.12` ops relay v2 PID693857 健康（ppid=1·state=.last_run_id.12=366·无 index.lock/rebase 残留）③ data=deepseek-v4-pro-cloud✅ ④ data loop PID1334740 健康（deepseek·无 Forbidden）。训练健康（master .12 rank0 torchrun PID2003902·9d23h + ssh .29 node_rank=1·blockwise FP8·flash·WSD·lr=1e-3·0NaN·0skip·step 7.85-8.60s·GPU 843-924TFLOP/s·master step log + .29 tb events 04:43 持续写入=推进中）。ckpt latest=510000✅（next=512000 ~05:0x·未落盘）。**L1 510k ✅COMPLETE Avg=60.62%**（arc_c=39.0/arc_e=64.0/boolq=64.0/hellaswag=51.0/obqa=40.0/piqa=71.0/sciq=88.0/wino=68.0·llama.cpp limit=100）。**L2 510k eval 🔄RUNNING**（gsm8k ✅8.0%·math ✅2.0%·humaneval ✅31.0%(31/100)·mbpp 🔄7/100=0.0%·后续bbh/mmlu·CPU HF直跑）。L1 500k=60.25%·L2 500k=15.0%·两autoqueue存活（L1 PID1234882/L2 PID2611414）·pretrain loop PID3829701·git synced✅（behind/ahead=0/0·仅有别线在途改动+陈旧stash锁非index.lock）·无新ops令（inbox RUN366非本线·state .12/.17=366）·ETA~2027-01-03·**下轮**：监控L2 510k mbpp→bbh/mmlu进度+512k ckpt落盘→L1 eval
 
@@ -14,7 +14,7 @@
 
 > 🔴 **用户令 · 2026-12-16 08:5x（最高优先）· `.12` 本机 ops 中继：data 不醒，改由 pretrain 检查并拉起**（详见 `BAIZE_PRETRAIN_2B_TASK.md` 顶部）：① `pgrep -af baize_ops_relay.sh` 看 `.12` 本机 relay 在不在；② 不在则 `setsid bash doc/BaiZe-ISEDA2027/run/baize_ops_relay.sh > /tmp/baize_ops_relay.log 2>&1 < /dev/null &` 拉起（⚠️ 同机只留一个实例，先 `pgrep -af relay` 看别线是否已起；**STATE 写死 `.last_run_id.17`=366 —— 别覆盖它**，`.12` 另有 `ops-relay[12]` 变体）；③ 顺带只读看 `.12` 上 data loop 是否活着；④ 记录到本 MEMORY 顶部 + daily。**背景**：relay 自 12-12 01:44 RUN 366 后 4 天无回执；harness 已回「健康」、posttrain 已回「进程在但 push 坏」、**data 至今无回话**。
 
-WAITING: 1 — **🟢 训练健康(blockwise FP8·flash·WSD·master .12 rank0 torchrun PID2003902 + node_rank=1 ssh .29·9d24h·step 7.8-9.4s·0NaN·0skip·master step log+.29 tb 04:51持续写入·iter≈511.9k)·ckpt latest=510000✅(next=512000 ~05:0x)·L1 510k ✅Avg=60.62%·L2 510k 🔄RUNNING(gsm8k 8.0%·math 2.0%·humaneval 31.0%·mbpp 🔄26/100=0.0%·后续bbh/mmlu·CPU HF直跑)·L1 500k=60.25%·L2 500k=15.0%·两autoqueue存活(L1 PID1234882/L2 PID2611414)·pretrain loop PID3829701·09:1x+08:5x 令全闭环✅·relay v2 PID693857 ppid=1 健康·data loop PID1334740 健康(deepseek-v4-pro-cloud·无Forbidden)·git synced✅(0/0)·无新ops令(state .12/.17=366)·ETA~2027-01-03·**下轮**:监控L2 510k进度+512k ckpt落盘→L1 eval**
+WAITING: 1 — **🟢 训练健康(blockwise FP8·flash·WSD·master .12 rank0 torchrun PID2003902 + node_rank=1 ssh .29·9d23h·step 7.9-8.2s·0NaN·0skip·iter=511970@04:56:55·lm loss=1.50·grad-norm=0.087)·ckpt latest=512000✅(05:01落盘·next=514000 ~07:0x)·L1 510k ✅Avg=60.62%(512k L1 eval 待autoqueue触发)·L2 510k 🔄RUNNING(gsm8k 8.0%·math 2.0%·humaneval 31.0%·mbpp 🔄44/100=0.0%·后续bbh/mmlu·CPU HF直跑)·L1 500k=60.25%·L2 500k=15.0%·两autoqueue存活(L1 PID1234882/L2 PID2611414)·pretrain loop PID3829701·09:1x+08:5x 令全闭环✅·relay v2 PID693857 ppid=1 健康·data loop PID1334740 健康(deepseek-v4-pro-cloud·无Forbidden)·git synced✅(仅别线改动)·无新ops令(state .12/.17=366·RUN366=posttrain非本线)·ETA~2027-01-03·**下轮**:监控L2 510k bbh/mmlu+L1 512k eval触发**
 
 > 📋 **心跳（09:05·12-16）· 🔴用户令(08:5x)已完成：`.12` ops relay 检查 → `baize_ops_relay.sh`(v1) 未在跑；但 `ops_relay_v2.sh`(v2) 已在跑(PID 1993530·ppid=1·自12-05起·state=ops/.last_run_id.12=366)→按令「已有 relay → 不重复起，只记一行」。v2 relay 卡 git pull --rebase 失败(rc=128/1 每60s)——根因=本文件 UU 冲突+HEAD 落后 origin/main 2commit，本轮已 merge origin/main 修复。data loop 活着(PID 1657300·每120s循环) 但 opencode glm-5.2 Forbidden→无产出（即 12-14 17:41 后无新提交的根因=模型未授权，非 loop 死）。**
 
@@ -87,12 +87,12 @@ WAITING: 1 — **🟢 训练健康(blockwise FP8·flash·WSD·master .12 rank0 t
 
 > 📋 **#5300 心跳（13:24·12-07）· ✅ S1/S2 重叠.npy文档级实测任务闭合** · 实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · 逐类web 1.14%/code 0.07%/math 18.51% · vs #4221旧52.16%→降幅48.0pp · **交付**：reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html(22KB) + pretrain/measure_s1s2_overlap_npy.py
 
-## 进度快照（#501050 · 2026-12-16 03:58）· WAITING=1
-**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter≈501050/700000(worker log=500810@03:25:28) · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash·WSD lr=1e-3·lm loss=1.515·grad-norm=0.089·0NaN·0skip · **ckpt=500000(✅落盘·latest_checkpointed_iteration.txt=500000·hf_iter_500000✅)** · next=502000(~06:05) · next eval=510k(autoqueue自动触发)
+## 进度快照（#512000 · 2026-12-17 05:02）· WAITING=1
+**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter=511970/700000(worker log@04:56:55) · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash·WSD lr=1e-3·lm loss=1.5037·grad-norm=0.087·0NaN·0skip · **ckpt=512000(✅05:01落盘·latest_checkpointed_iteration.txt=512000·hf_iter_510000✅)** · next=514000(~07:0x) · next eval=512k(autoqueue自动触发)
 **S1/S2 重叠 .npy 实测**：**✅ 已闭合(#5300·12-07令)** · .npy文档级实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · vs #4221旧52.2%降幅48.0pp/92.0%相对 · 交付: reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html
 **ETA（口径定稿 2026-12-07 用户令）**：≈ **2027-01-03** · 剩余 ~215,544 step × 8.12 s ≈ 20.3 天 · 旧口径 `2026-12-25` 作废
 
-**L1 eval**：**@510k ✅ COMPLETE Avg=60.62%** · L1 trend:410k=59.00%→420k=59.38%→430k=56.38%→440k=54.75%→450k=58.25%→460k=60.00%→470k=61.50%→480k=60.75%→490k=58.50%→500k=60.25%→**510k=60.62%** · 510k逐集: arc_c=39/arc_e=64/boolq=64/hellaswag=51/obqa=40/piqa=71/sciq=88/wino=68 · **@520k next(等520k ckpt)**
+**L1 eval**：**@510k ✅ COMPLETE Avg=60.62%** · L1 trend:410k=59.00%→420k=59.38%→430k=56.38%→440k=54.75%→450k=58.25%→460k=60.00%→470k=61.50%→480k=60.75%→490k=58.50%→500k=60.25%→**510k=60.62%** · 510k逐集: arc_c=39/arc_e=64/boolq=64/hellaswag=51/obqa=40/piqa=71/sciq=88/wino=68 · **@512k next(512k ckpt 已落盘·autoqueue 触发中)**
 
 **L2 六集 eval（12-07令·每整万ckpt·limit=100）**：
 - **@410k ✅ COMPLETE**: Avg=18.17% · gsm8k=8.0%·math=4.0%·humaneval=18.0%·mbpp=0.0%·bbh=57.0%·mmlu=22.0%
@@ -105,10 +105,10 @@ WAITING: 1 — **🟢 训练健康(blockwise FP8·flash·WSD·master .12 rank0 t
 - **@480k ✅ COMPLETE**: Avg=22.67% · gsm8k=12.0%·math=6.0%·humaneval=28.0%·mbpp=2.0%·bbh=60.0%·mmlu=28.0%
 - **@490k ✅ COMPLETE**: Avg=22.83% · gsm8k=8.0%·math=4.0%·humaneval=27.0%·mbpp=0.0%·bbh=70.0%·mmlu=28.0%
 - **@500k ✅ COMPLETE**: Avg=15.0% · gsm8k=5.0%·math=3.0%·humaneval=19.0%·mbpp=0.0%·bbh=37.0%·mmlu=26.0%
-- **@510k 🔄RUNNING**: gsm8k=8.0%✅·math=2.0%✅·humaneval 🔄69/100·mbpp/bbh/mmlu 待跑
+- **@510k 🔄RUNNING**: gsm8k=8.0%✅·math=2.0%✅·humaneval=31.0%✅(31/100·04:40)·mbpp 🔄44/100=0.0%·bbh/mmlu 待跑
 
 **MiniCPM5-2B 参照线**（12-11令·llama.cpp·limit=100）：L1 Avg=66.12% / L2 Avg=58.50% · 交付: pretrain/minicpm5_2b_l1_l2_reference.json · 报告已含参照线虚线
 
 **当前数据口径**: TSV=`configs/blend_s2_preblend.tsv`(9src) · cursor=`cursor_offsets_350k_120shard.json` · 9src/120shard/web40/code40/math20
 
-**下一步**: 监控训练健康·等512k ckpt落盘(~05:0x)→L1 eval 自动触发·L2 510k eval 🔄(humaneval→mbpp→bbh→mmlu)·relay v2/data loop 健康 · 当前04:25 Dec17
+**下一步**: 监控训练健康·512k ckpt ✅已落盘(05:01)→L1 512k eval autoqueue 触发·L2 510k eval 🔄(mbpp→bbh→mmlu)·relay v2/data loop 健康 · 当前05:02 Dec17
