@@ -1,5 +1,26 @@
 # BAIZE_HARNESS_TASK.md
 
+### 🔴 用户令 · 2026-12-16 21:0x（**re-land · 曾被 20:55 harness auto-commit `9abd933182` 回滚删掉 19 行**）· **TB 6×89 zhulong-none 是配置错误：应可用 cline 默认命令工具 `run_commands` → 排查并修复 TB 评测脚本 + 重跑**
+
+> ⚠️ **本条 20:47 已发过（commit `58bd67c314`），20:55:07 的 `harness auto-commit`（`9abd933182`）用旧工作副本把它整段删了（19 行）——和 vision 线同一老毛病（没 `git fetch` / 没 `checkout origin/main` 就 auto-commit）。现在 re-land。** ⇒ 以后 commit 前**必须**先 `git fetch origin && git checkout origin/main -- doc/BaiZe-ISEDA2027/run/BAIZE_HARNESS_TASK.md MEMORY_HARNESS.md`；auto-commit 不许覆盖 `BAIZE_HARNESS_TASK.md`。
+>
+> **用户原话**：「TB 6×89（doubao）结果不对 zhulong none 应该是policy不生效，可以使用cline默认的命令执行工具 run_commands，怎么会没有工具呢？可见是配置错误。要求harness去排查修复评测脚本。」
+>
+> **依据（你 12-15 的 RCA `manifests/tb_zhulong_none_rca_20261215.json` 已证）**：
+> - **arm4 cline-patched**：`run_commands` 调 921 次正常 → **cline 默认命令执行工具就是 `run_commands`**；
+> - **arm0/arm1（zhulong-none）**：`run_approved_command`×97/90 全被拒「unavailable tool」；可用工具仅 {read_files, search_codebase, editor, ask_question, spawn_agent, team_*}；你此前归因 = `eda_platform` fork 的 `ToolPresets.act` 设 `enableBash=false`（fork commit 04ab4771, 2026-11-06），命令工具只由 yolo 预设或 policy 插件提供。
+> - **但这与臂定义不符**：**zhulong-none = 只让 policy 引擎不生效，其余应是 cline 默认工具集（含 `run_commands`）** —— 「没有命令工具」不是 none 臂应有形态，是 **TB 评测脚本/配置错误**。⇒ 当前 4.5%/5.6% 不能当结论。
+>
+> **要求（逐条做、用证据回话）**：
+> 1. **重新排查 TB 评测链**：为什么 TB 的 zhulong-none 拿不到默认命令工具，而同容器的 arm4 cline-patched 能拿到 `run_commands`？逐项核：`terminalbench/agents/zhulong.py` 的 CLI 参数（`-c cwd --data-dir /tmp/zhulong_tb_data -P openai-compatible -m … --auto-approve true --compaction basic --thinking … --json …`）+ 只跑了 `auth` 写 provider，**是否缺 default data-dir 设置/全局状态**（对照 SWE-bench `run_single.py: run_zhulong` 的 data-dir seeding：globalState/settings/providers/models）；`eda_platform` fork 的 `ToolPresets.act`（enableBash=false）与 cline 官方默认的差异；harbor overlay 挂的是哪个 fork 版本；`--auto-approve true` 与工具审批的关系。
+> 2. **修复（目标：zhulong-none 拿到 cline 默认工具集，含 `run_commands`）**：改 TB 评测脚本/适配器/预设（如 fork act 预设 `enableBash→true`，或让 TB 的 zhulong 走与 cline 相同的默认工具配置）。🚫 不能靠 `--yolo` 改语义糊弄；🚫 不能把 policy 插件工具 `run_approved_command` 当成 none 臂的替代——none 臂本来就**不该**带 policy 插件。
+> 3. **先 canary 验证再重跑**：修复后先跑 1 个 TB 任务，确认 trace 里 **`run_commands` 被实际调用且执行成功**（不是 unavailable tool）；再重跑 **TB 6×89 全 6 臂**（至少 none 臂 arm0/arm1 必须重跑），按双分母（pass/89 与 pass/(89−infra)）重出 `reports/report_terminalbench_6x89_1214_doubao_tb6x89_zh.html`。
+> 4. **影响与隔离**：SWE-bench 1213/1214 的 none 臂（arm0/arm1）也是同 bug 得出的（58%/62.8% editor-only）→ 同样标「待重跑」，修后重跑。⚠️ 若改 fork 会污染正在跑的 1213 resume：在隔离副本/分支（或 TB 专用 overlay）里改，现跑臂照旧收口后再翻；**别动正在写的 run_tag 目录**。
+> 5. **记录**：改了哪些文件（路径+commit+开关）、canary 证据（trace 里 `run_commands` 行）、6 臂重跑进度与新旧数字对比、报告更新 → 写进 `MEMORY_HARNESS.md` 顶部 + `daily-memories-harness/2026-12-16.md`。
+
+---
+
+
 > ## 🔴 用户令 · 2026-12-16 08:2x — **本机 ops 中继：若不在 → 拉起来**（详见 `MEMORY_HARNESS.md` 顶部）
 > 做法见 `MEMORY_HARNESS.md` 顶部一行 · **WAITING: 0**
 
