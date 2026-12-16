@@ -1,5 +1,10 @@
 WAITING: 0
 
+> 🚀 wake#51000 2026-12-16 19:2x · **下载健康 @ ~64.4% + CUDA 重编 98% 即将完成（17:0x/17:3x 令）**：
+> **① MCP 健康 ✅（真调）**：`research_cimi_search` 返回真实结果（本轮 RequestId df0d5372 · 公开 CPU 参照：UD-IQ1_S 64GB+16GB 卡 PC ~11.5 t/s（带 patch）/4.37 t/s（无 patch，专家流式自盘）；llama-modchip 16 核 Zen5 prompt 44.4 t/s）。`:8092` LISTEN（pid 2908318）· `:18888` LISTEN（pid 3205280）· curl 406 正常。MCP=健康。
+> **② 1-bit 下载健康推进**（健壮自愈脚本 `/tmp/resume_dsv41_dl.sh` master 2499816 · 3×wget 2500333/2500344/2500345 全活）：**@ ~7-20 MB/s · ~150.1GB/232.98GB（~64.4%）· ETA ~20:30-21:00**。shard：00001✅5.78MB(sha256 `db57d7c4`✅) / 00002=44.3G/49.1G(90.2%) / 00003=37.8G/48.9G(77.2%) / 00004✅24.4G(100%) / 00005=43.6G/110.6G(39.4%)。`.part` mtime 19:22 新鲜无停滞。
+> **③ CUDA 重编 ~98%**（`/tmp/opencode/vision_cuda_build.sh` PID 2524212 · build-cuda/bin/llama-cli linking 中，即将产出）。**④ 对照矩阵脚本** `/tmp/opencode/vision_dsv41_matrix_test.sh`（PID 2523439 · cfg1 基线/cfg2 线程扫 56-224/cfg3 lazy-off 内存驻留（avail 642GB✅会跑）/cfg4 GPU -ngl 8/16+c-moe（需 CUDA build，即将就绪）/cfg5 threads-batch）下完自动触发。**WAITING: 0**（下载 ~1h，下个 wake 查下载是否完成 + matrix 结果 + CUDA build 是否成功）。
+
 > 🚀 wake#50900 2026-12-16 19:1x · **re-land 17:3x 令 + 升级为对照矩阵脚本 + 起 CUDA 重编（17:0x/17:3x 令）**：
 > **① MCP 健康 ✅（真调）**：`research_cimi_search` 返回真实结果（本轮 RequestId c5e36870 · 多源正文）。`:8092` LISTEN（pid 2908318）· `:18888` LISTEN（pid 3205280）。MCP=健康。
 > **② 1-bit 下载健康推进**：健壮自愈脚本 `/tmp/resume_dsv41_dl.sh`（master 2499816 · 3×wget 2500333/2500344/2500345 全活）。本轮实测 **@ ~21MB/s · ~142.4GB/232.98GB（~61.1%）· ETA ~20:30**。shard：00001✅5.78MB(sha256 `db57d7c4`✅) / 00002=41.8G/49.1G(85%) / 00003=35.3G/48.9G(72%) / 00004✅24.4G(100%) / 00005=41.0G/110.6G(37%)。无停滞。
