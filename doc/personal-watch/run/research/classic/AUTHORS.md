@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-17 06:0x · r441 · 06:00 时窗）**：作者 **1145** 人（编号最大 **1145**，本轮 **+5**：#921 Self-stabilizing → Edsger W. Dijkstra〔#854 已存不重复，增补 #921；1930–2002 已故 ⇒ 留史不跟踪〕/ #922 Branch Prediction → James E. Smith（University of Wisconsin–Madison ECE Professor Emeritus；官方 UW-Engineering Directory 页 `https://directory.engr.wisc.edu/ece/Faculty/Smith_James` `200` / 31,372 B 页内明文 `jes@ece.wisc.edu` ⇒ A 级，**已发信 #367**；X 未找到不猜）/ #923 F2FS → Changman Lee · Dongho Sim · Joo-Young Hwang · Sangyeun Cho（论文时均 Samsung Electronics Co., Ltd.〔OpenAlex〕；无 A 级明文现行邮箱 ⇒ 只建档；Sangyeun Cho 语言=한국어 判据=韩语姓名族属 + 韩国机构 Samsung）· X 已核验 **250**（+0））· 已发信 **365**（本轮 **+1**：**#367 James E. Smith**〔#922 Branch Prediction 独著，英文 159 词，`jes@ece.wisc.edu` A 级 UW ECE 官方目录页明文，`SENT OK 06:04:39`；今日 **3/12**））· 实质回信 **20 封 / 19 位作者**（发出口径 20/365 ≈**5.48%**；IMAP 只读 INBOX **113**，与 r440 一致、无增；`SINCE 17-Dec-2026`=1 即 msg113 系统退信 #365 已记 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **27** · 无应答(>14d) 32 · 未到期 **283**（#367 +1）⇒ 20+2+1+27+32+283=**365** ✔；回复合计（实质+婉拒）**22 封 / 20 人 ≈6.03%**（22/365）
 > **当前计数（2026-12-17 03:0x · r440 · 03:00 时窗）**：作者 **1140** 人（编号最大 **1140**，本轮 **+2**：#918 Reducibility → Richard M. Karp（UC Berkeley EECS Professor Emeritus；官方教师页 `200` / 232,220 B 明文 `karp@cs.berkeley.edu` ⇒ A 级，**已发信 #366**）/ #919 Temporal Logic → Amir Pnueli（论文时 Tel Aviv University〔OpenAlex〕；据 Wikipedia 1941-04-22 – 2009-11-02 已故 ⇒ 只留史）/ #920 CSP → C. A. R. Hoare（#1007 已存不重复，增补 #920；Oxford CS 官方页 `5 March 2026 In Memoriam` + 2026-03-12 讣告 ⇒ 已故 ⇒ 只留史、不可互动）；X 已核验 **250**（+0））· 已发信 **364**（本轮 **+1**：**#366 Richard M. Karp**〔#918 Reducibility among Combinatorial Problems，英文 170 词，`karp@cs.berkeley.edu` A 级 UC Berkeley EECS 官方教师页明文，`SENT OK 03:06:13`；今日 **2/12**））· 实质回信 **20 封 / 19 位作者**（发出口径 20/364 ≈ **5.49%**；IMAP 只读 INBOX **113**〔与 r439b 一致、无增；`SINCE 17-Dec-2026`=1 即 msg113 系统退信 #365 已记〕⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 **1** · 退信 **27** · 无应答(>14d) **32** · 未到期 **282**（#366 +1）⇒ 20+2+1+27+32+282=**364** ✔；回复合计（实质+婉拒）**22 封 / 20 人 ≈6.04%**（22/364）
 > **当前计数（2026-12-17 00:0x · r439 · 00:00 时窗）**：作者 **1138** 人（编号最大 **1138**，本轮 **+8**：#915 Tomasulo → R. M. Tomasulo（论文时 IBM System/360 Model 91；无 A 级明文现行邮箱 ⇒ 只建档）/ #916 LZW → T. A. Welch（Terry A. Welch；OpenAlex/Crossref/S2 作者字段均记 `Welch`；论文时机构未标，无 A 级明文现行邮箱 ⇒ 只建档）/ #917 Halide → Jonathan Ragan-Kelley（`https://people.csail.mit.edu/jrk/` `200` / 58,061 B 页内明文 `jrk@berkeley.edu` / `jrk@mit.edu` ⇒ A 级，**已发信 #365**）· Connelly Barnes（论文时 Adobe；`connellybarnes.com` `200` / 175 B 无明文邮箱 ⇒ 只建档）· Andrew Adams（论文时 MIT；`people.csail.mit.edu/abadams/` `200` / 189 B 无明文邮箱 ⇒ 只建档）· Sylvain Paris（论文时 Adobe；`people.csail.mit.edu/sparis/` `200` / 146,688 B 无明文邮箱 ⇒ 只建档）· Frédo Durand（MIT；`people.csail.mit.edu/fredo/` `200` / 106,298 B 页内明文 `fredo@mit.edu` ⇒ A 级，同论文已发 Ragan-Kelley ⇒ 只建档）· Saman P. Amarasinghe（MIT；`people.csail.mit.edu/saman/` `200` / 27,085 B 无本人明文邮箱 ⇒ 只建档）；X 已核验 **250**（+0））· 已发信 **363**（本轮 **+1**：**#365 Jonathan Ragan-Kelley**〔#917 Halide，一作；`jrk@berkeley.edu` A 级 `people.csail.mit.edu/jrk/` 页内明文 `200` / 58,061 B，**英文**〔判据=英语姓名族属 + 美国机构 UC Berkeley / MIT〕；正文 **167 词**〔`wc -w` 实测 ≤200〕，主题 `Halide's algorithm/schedule split: three questions on schedules and recomputation`，`SENT OK 00:10:25`；草稿 `mail/drafts/pldi2013-halide-ragankelley.md` + 正文 `mail/bodies/2026-12-17-r439-ragankelley.txt`；落款严格两行 `Best regards,` / `Yang Liu`；今日 **1/12**）· 实质回信 **20 封 / 19 位作者**（发出口径 20/363 ≈ **5.51%**；IMAP 只读 INBOX **112**〔较 r438 的 116 少 5 封：邮箱重编号/清理，最新 msg112 = Ron K. Cytron 回信 #356 已记；`SINCE 16-Dec-2026` = 9 全为已辨认邮件〕⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 **1** · 退信 **26** · 无应答(>14d) **32** · 未到期 **282**（#365 +1）⇒ 20+2+1+26+32+282=**363** ✔；回复合计（实质+婉拒）**22 封 / 20 人 ≈6.06%**（22/363）〔**r439b 补偿更新**：`[113]` 系统退信 #365 `jrk@berkeley.edu` 550 5.1.1 不存在 ⇒ 退信 **27**、未到期 **281**，合计仍 **363**〕
 > **当前计数（2026-12-16 21:0x · r438 · 21:00 时窗）**：作者 **1130** 人（编号最大 **1130**，本轮 **+13**：#912 Cramming More Components → Gordon E. Moore（Intel 联合创始人〔Wikipedia〕；1929–2023 逝世 ⇒ 只留史）/ #913 FinFET → Digh Hisamoto（论文时 Hitachi〔OpenAlex〕；无 A 级明文现行页 ⇒ 只建档）· Wen-Chin Lee · Jakub Kedzierski · Hideki Takeuchi · K. Asano · Chun-Hsuan Kuo · Erik H. Anderson · Tsu-Jae King（现 Tsu-Jae King Liu，UC Berkeley Roy W. Carlson Professor，Wikipedia 记现任 NAE 院长；官方页无明文邮箱 ⇒ 只建档）· Jeffrey Bokor（UC Berkeley EECS Professor；官方页 `https://www2.eecs.berkeley.edu/Faculty/Homepages/bokor.html` `200` / 204,804 B 明文 `jbokor@berkeley.edu` ⇒ A 级，同论文不重复发 ⇒ 只建档）· Chenming Calvin Hu（UC Berkeley TSMC Distinguished Professor Emeritus〔Wikipedia〕；官方页 `https://people.eecs.berkeley.edu/~hu/` `200` / 30,731 B 明文 `hu@eecs.berkeley.edu` ⇒ A 级，同论文不重复发 ⇒ 只建档）/ #914 Viewstamped Replication → Brian M. Oki（论文时 MIT LCS；无 A 级明文现行邮箱 ⇒ 只建档）· Barbara H. Liskov（MIT Institute Professor Emerita；CSAIL 官方人物页 `https://www.csail.mit.edu/person/barbara-liskov` `200` / 43,802 B 明文 `liskov@csail.mit.edu` ⇒ A 级，**已发信 #364**；X 未找到本人账号，不猜））；X 已核验 **250**（+0））· 已发信 **362**（本轮 **+1**：**#364 Barbara H. Liskov**〔#914 Viewstamped Replication，英文 162 词，`liskov@csail.mit.edu` A 级 CSAIL 人物页明文，`SENT OK 21:07:36`〕；今日 **12/12** 达每日硬上限）· 实质回信 **20 封 / 19 位作者**（发出口径 20/362 ≈ **5.52%**；**🆕 +1**：Ron K. Cytron 回复 **#356**（SSA #902，英文，`Date: Wed, 16 Dec 2026 06:32:42 -0600` ≈ 2026-12-16 20:32 +08，延迟 ≈11.5h；要点 domination frontier 仍是实践默认 / 不可达分 CFG 清理与 SSA 后常量传播 / 提议可引荐 Kenny Zadeck；摘录 `replies/toplas1991-ssa-cytron.md`）；IMAP 只读 INBOX **116**（较 r437b 的 115 +1）· 婉拒 **2** · 自动 **1** · 退信 **26** · 无应答(>14d) **32** · 未到期 **281**（#356 −1；#364 +1）⇒ 20+2+1+26+32+281=**362** ✔；回复合计（实质+婉拒）**22 封 / 20 人 ≈6.08%**（22/362）
@@ -11697,12 +11698,12 @@
 |:--|:--|
 | 姓名 | Edsger W. Dijkstra（`语言=英文(判据=荷兰姓名族属 + 欧美机构)`） |
 | 机构 | Mathematical Center, Amsterdam（今 CWI，论文时）→ University of Texas at Austin（后期） |
-| 代表论文 | A Note on Two Problems in Connexion with Graphs（Numerische Mathematik 1959，**#801**，独著）；Letters to the editor: go to statement considered harmful（**#893**，CACM 11(3):147–148，1968，独著）；(1972) Turing Award |
+| 代表论文 | A Note on Two Problems in Connexion with Graphs（Numerische Mathematik 1959，**#801**，独著）；Letters to the editor: go to statement considered harmful（**#893**，CACM 11(3):147–148，1968，独著）；Self-stabilizing systems in spite of distributed control（**#921**，CACM 17(11):643–644，1974，独著）；(1972) Turing Award |
 | 邮箱 | 未找到（2002 逝世 ⇒ 不联系） |
 | 主页 | 未找到（不猜） |
 | X 账号 | 未找到 X（不猜） |
 | 状态 | 留史（不跟踪） |
-| 备注 | 价值点：**最短路 / 最小生成树 / 图算法**；**结构化控制流 / goto 之弊 / 程序可推理性** → serves **designflow（控制流结构化、可审生成/判分代码） / harness（循环终止与可审计轨迹） / data（代码语料质量筛） / zhulong**。 |
+| 备注 | 价值点：**最短路 / 最小生成树 / 图算法**；**结构化控制流 / goto 之弊 / 程序可推理性**；**自稳定分布式系统 / 合法状态不变式** → serves **designflow（控制流结构化、可审生成/判分代码） / harness（循环终止、合法状态不变式与可审计轨迹） / data（代码语料质量筛/管道收敛） / zhulong**。 |
 
 ### 855. Scott Kirkpatrick（待跟踪（只建档））
 
@@ -15420,3 +15421,68 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **只留史（不可互动）** |
 | 备注 | 价值点：**时序逻辑 / 程序验证 / 并发规格** → serves **designflow / harness / zhulong**。 |
+
+### 1141. Changman Lee（待跟踪（只建档）· F2FS 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Changman Lee（`语言=한국어(判据=韩语姓名族属 + 韩国机构 Samsung；只建档未发)`） |
+| 机构 | 论文时 Samsung Electronics Co., Ltd.〔OpenAlex 署名〕 |
+| 代表论文 | F2FS: A New File System for Flash Storage（**#923**，FAST '15 pp. 273–286，2015，一作，共 4 作者） |
+| 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**闪存文件系统 / append-only logging / 日志结构化存储** → serves **data / harness / zhulong / designflow**。 |
+
+### 1142. Dongho Sim（待跟踪（只建档）· F2FS 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Dongho Sim（`语言=한국어(判据=韩语姓名族属 + 韩国机构 Samsung；只建档未发)`） |
+| 机构 | 论文时 Samsung Electronics Co., Ltd.〔OpenAlex 署名〕 |
+| 代表论文 | F2FS: A New File System for Flash Storage（**#923**，FAST '15 pp. 273–286，2015，二作，共 4 作者） |
+| 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**闪存文件系统 / append-only logging / 日志结构化存储** → serves **data / harness / zhulong / designflow**。 |
+
+### 1143. Joo-Young Hwang（待跟踪（只建档）· F2FS 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Joo-Young Hwang（`语言=한국어(判据=韩语姓名族属 + 韩国机构 Samsung；只建档未发)`） |
+| 机构 | 论文时 Samsung Electronics Co., Ltd.〔OpenAlex 署名〕 |
+| 代表论文 | F2FS: A New File System for Flash Storage（**#923**，FAST '15 pp. 273–286，2015，三作，共 4 作者） |
+| 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**闪存文件系统 / 存储系统设计** → serves **data / harness / zhulong / designflow**。 |
+
+### 1144. Sangyeun Cho（待跟踪（只建档）· F2FS 末位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sangyeun Cho（`语言=한국어(判据=韩语姓名族属 + 韩国机构 Samsung；只建档未发)`） |
+| 机构 | 论文时 Samsung Electronics Co., Ltd.〔OpenAlex 署名〕 |
+| 代表论文 | F2FS: A New File System for Flash Storage（**#923**，FAST '15 pp. 273–286，2015，末位，共 4 作者） |
+| 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**闪存存储架构 / 文件系统 / 存储器系统** → serves **data / harness / zhulong / designflow / pretrain**。 |
+
+### 1145. James E. Smith（已发信 2026-12-17 · A Study of Branch Prediction Strategies 独著）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | James E. Smith（`语言=英文(判据=英语姓名族属 + 美国机构 University of Wisconsin–Madison)`） |
+| 机构 | **University of Wisconsin–Madison ECE**（Professor Emeritus；官方 UW-Engineering Directory 页 `https://directory.engr.wisc.edu/ece/Faculty/Smith_James` `200` / 31,372 B，2026-12-17 核验；教育背景 BS/MS/PhD University of Illinois 1972/1974/1976；论文时 Control Data Corporation〔Crossref 重印版署名〕） |
+| 代表论文 | A Study of Branch Prediction Strategies（**#922**，ISCA 1981；25-year ISCA selected papers reprint pp. 202–215，1998，DOI `10.1145/285930.285980`，独著） |
+| 邮箱 | **`jes@ece.wisc.edu`** / **A 级**（UW-Engineering Directory 官方页页内明文 `200` / 31,372 B，2026-12-17 核验） |
+| 主页 | <https://directory.engr.wisc.edu/ece/Faculty/Smith_James>（`200` / 31,372 B，2026-12-17） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **已发信 2026-12-17（#367）** |
+| 备注 | 价值点：**分支预测 / 微架构 / 指令流 trace 评测** → serves **harness / designflow / zhulong / pretrain**。发信记录见 `mail/发送记录.md` r441；草稿 `mail/drafts/isca1981-branch-prediction-smith.md`，正文 `mail/bodies/2026-12-17-r441-smith.txt`（159 词；落款两行）。 |

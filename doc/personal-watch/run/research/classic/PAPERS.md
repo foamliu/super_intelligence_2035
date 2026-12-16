@@ -9,6 +9,8 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
+**本轮快照（r441）**：累计 **923** 条（**r441 · 2026-12-17 06:0x +3 → 923**（承接 r440 的 #918–#920 = 920；B 轨补「自稳定分布式系统 / 分支预测策略 / 面向闪存的日志结构文件系统 F2FS」三处真空白，均非 arXiv、条目级查重 0 命中）：#921 Self-stabilizing systems in spite of distributed control〔Edsger W. Dijkstra〕`10.1145/361179.361202`（OA **2393** / CR **1604** / S2 **2338**，CACM 17(11):643–644，1974；松散耦合循环顺序进程 + 保持「系统处于合法状态」不变式 + 违规前测试允许/延迟 + 公共存储互斥访问记录当前系统状态；摘要已核；harness/designflow/zhulong/data）· #922 A Study of Branch Prediction Strategies〔James E. Smith〕`10.1145/285930.285980`（OA **409** / CR **170** / S2 **24**〔均为 1998 25-year ISCA selected papers 重印版记录，原 ISCA 1981；按开创范式/方法论常青收〕，重印版 pp. 202–215，1998；条件分支指令造成性能损失 + 在实际结果已知前预测分支结果并预取/译码/发射后续指令 + 用指令 trace 数据分析既有策略并提出低成本更准更灵活新方法；摘要已核；harness/designflow/zhulong/pretrain）· #923 F2FS: A New File System for Flash Storage〔Changman Lee · Dongho Sim · Joo-Young Hwang · Sangyeun Cho〕`USENIX FAST '15 pp. 273–286`（OA **555** / CR 未收录〔USENIX 无 DOI〕/ S2 未取得〔429〕，2015；构建于 append-only logging 的 Linux 闪存文件系统 + 数据结构/算法/性能 + 移动端较 EXT4 合成负载最高 3.1×〔iozone〕/2×〔SQLite〕、真实负载最多 −40% 时间、服务器端 SATA SSD 最高 2.5× / PCIe SSD 1.8×；PDF 已取核摘要；data/harness/zhulong/designflow/pretrain）；本轮归属：harness +3 · designflow +3 · zhulong +3 · data +3 · pretrain +2 · posttrain +0 · vision +0）
+
 **本轮快照（r440）**：累计 **920** 条（**r440 · 2026-12-17 03:0x +3 → 920**（承接 r439 的 #915–#917 = 917；B 轨补「组合问题归约与 NP-完全性 / 程序验证时序逻辑 / 通信顺序进程 CSP」三处真空白，均非 arXiv、OpenAlex + Crossref 双源被引 + DOI（Karp/CSP 的 S2 DOI 直达 404；Karp 搜索 429，如实标）、条目级查重 0 命中）：#918 Reducibility among Combinatorial Problems〔Richard M. Karp〕`10.1007/978-1-4684-2001-2_9`（OA **15637** / CR **6783** / S2 未取得，Complexity of Computer Computations pp. 85–103，1972；覆盖/匹配/装箱/路由/指派/排序等问题在多项式归约下等价——要么都有多项式界算法要么都没有；Springer 摘要已核；designflow/harness/zhulong/data/pretrain）· #919 The Temporal Logic of Programs〔Amir Pnueli〕`10.1109/SFCS.1977.32`（OA **7618** / CR **3475** / S2 **1527**，FOCS 1977 pp. 46–57，1977；顺序与并行程序的统一验证方法 + 时间推理两套形式系统〔间歇断言 / 改造 tense logic Kb〕；摘要已核；designflow/harness/zhulong）· #920 Communicating Sequential Processes〔C. A. R. Hoare〕`10.1145/359576.359585`（OA **5312** / CR **3577** / S2 未取得，CACM 21(8):666–677，1978；输入/输出为基本原语 + 并行组合的通信顺序进程 + Dijkstra guarded command；摘要已核；harness/designflow/zhulong/data）；本轮归属：designflow +3 · harness +3 · zhulong +3 · data +2 · pretrain +1 · posttrain +0 · vision +0）
 
 **本轮快照（r439）**：累计 **917** 条（**r439 · 2026-12-17 00:0x +3 → 917**（承接 r438 的 #912–#914 = 914；B 轨补「乱序执行/Tomasulo 算法 / LZW 自适应字典无损压缩 / Halide 算法-调度分离」三处真空白，均非 arXiv、OpenAlex + Crossref + Semantic Scholar 三源被引 + DOI、条目级查重 0 命中）：#915 An Efficient Algorithm for Exploiting Multiple Arithmetic Units〔R. M. Tomasulo〕`10.1147/rd.111.0025`（OA **1109** / CR **628** / S2 **1057**〔S2 记年 1995 异常已标〕，IBM JRD 11(1):25–33，1967；common data bus + register tagging + 硬件前瞻约 8 条指令，System/360 Model 91 浮点部件乱序执行/Tomasulo 算法；designflow/pretrain/harness/data/zhulong）· #916 A Technique for High-Performance Data Compression〔T. A. Welch〕`10.1109/MC.1984.1659158`（OA **2689** / CR **1491** / S2 **2537**，Computer 17(6):8–19，1984；LZW 自适应字典无损压缩，摘要未取得据题名/领域公认；data/pretrain/harness/designflow/zhulong）· #917 Halide: A Language and Compiler for Optimizing Parallelism, Locality, and Recomputation in Image Processing Pipelines〔Ragan-Kelley 等 6 人〕`10.1145/2491956.2462176`（OA **1304** / CR **566** / S2 **1546**，PLDI 2013 pp.519–530，2013；算法/调度分离 + stencil 流水线权衡空间 + schedule representation + 优化编译器；designflow/pretrain/harness/vision/data/zhulong）；本轮归属：designflow +3 · harness +3 · zhulong +3 · data +3 · pretrain +3 · vision +1）
@@ -15004,3 +15006,48 @@
 | 与我们工作的关系 | **harness（主 · 多 agent/多工具并发时把每个 agent 看作顺序进程，以消息传递/通道做交互与死锁检查；轨迹判分按 CSP 事件序与同步语义）/ designflow（主 · 并发造题/判分任务的同步与通信建模，避免共享状态竞态；题面把 I/O 原语与组合方式写清）/ zhulong（主 · 并行评测任务的协调/超时/死锁归因口径）/ data（次 · 分布式采集与去重管道的消息语义与重放确定性）**。<b>动作</b>：① 多 agent/工具 harness 把并发交互写成显式通道与同步事件，检查死锁/活锁并记 infra；② 判分契约区分「消息未发」「消息已发未收」「收到但顺序错」三类失败；③ 与 #919 时序逻辑、#873 Raft、#864 Chord 同轴对照时注明本条为并发编程模型而非共识协议。 |
 | 首次收录 | **2026-12-17**（r440 · 03:0x） |
 | 核验状态 | OpenAlex **`200`**（5,312；CACM 21(8):666–677；1978；1 作者；摘要已核）+ Crossref **`200`**（3,577；1978-08；pp. 666–677；1 作者；JATS 摘要已核）+ Semantic Scholar DOI 直达 **404** / 搜索 **429**（未取得，如实标）+ DOI；无 arXiv；**PDF 未取**（ACM 付费墙）；条目级查重 0（`Communicating sequential` / `CSP` / `359576` 均 0 命中）；Hoare 本人早已存 #1007（增补 #920；Oxford CS 官方页 `5 March 2026 In Memoriam` + 2026-03-12 讣告 ⇒ 已故，只留史）。 |
+
+## 921. Self-stabilizing systems in spite of distributed control（Dijkstra · 自稳定分布式系统奠基）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Self-stabilizing systems in spite of distributed control |
+| 作者（前 3） | Edsger W. Dijkstra（**独著**；Crossref 署名 Burroughs Corp., Nuenen, The Netherlands；据 Wikipedia 1930–2002 已故） |
+| 年份 | **1974** |
+| 会议 / 期刊 | **Communications of the ACM** 17(11):643–644（Nov 1974；DOI `10.1145/361179.361202`） |
+| 被引数 | **2393**（OpenAlex `200`，查询日 **2026-12-17**；Crossref **1604**；Semantic Scholar **2338**）— ≥500（禁跨源比较） |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1145/361179.361202> |
+| 一句话贡献 | 据 OpenAlex 摘要：松散耦合的循环顺序进程（如操作系统中的进程）之间的同步任务可视为保持关系「系统处于合法状态（legitimate state）」不变；因此每个可能破坏该关系的进程步必须前置一次测试以决定允许继续还是延迟；若各进程能互斥访问记录「当前系统状态」的公共存储，该设计可系统化实现（自稳定/self-stabilization 范式源头；摘要已核；PDF 未取）。 |
+| 与我们工作的关系 | **harness（主 · 长时 agent/工具任务定义「合法状态」不变式、每个可能破坏不变式的状态改变先测试；从任意中间状态自恢复而无需全量重置）/ designflow（主 · checker/spec 的不变式断言与自稳定判据；失败后恢复路径可验证）/ zhulong（主 · 评测协议状态机与卡死/收敛归因口径，基础设施恢复与能力失败分开）/ data（次 · 采集/去重管道收敛与崩溃恢复）**。<b>动作</b>：① 长时 harness 显式定义合法状态不变式，在任何副作用步前检查是否允许继续；② 评测/判分记录「从任意脏状态恢复」路径，自稳定失败单列 infra 或协议缺陷；③ 报告收敛条件与公平性假设，不把最终稳定当默认前提。 |
+| 首次收录 | **2026-12-17**（r441 · 06:0x） |
+| 核验状态 | OpenAlex **`200`**（2,393；CACM 17(11):643–644；1974；1 作者；摘要已核）+ Crossref **`200`**（1,604；1974-11；1 作者）+ Semantic Scholar **`200`**（2,338；1974）+ DOI；无 arXiv；**PDF 未取**；条目级查重 0（`Self-stabilizing` 0 命中；Dijkstra 已存 #854/#893，增补本条）。 |
+
+## 922. A Study of Branch Prediction Strategies（Smith · 分支预测策略系统性研究）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | A Study of Branch Prediction Strategies |
+| 作者（前 3） | James E. Smith（**独著**；Crossref 重印版署名 Control Data Corporation, Arden Hills, Minnesota；现 University of Wisconsin–Madison ECE Professor Emeritus） |
+| 年份 | **1981**（原会议 ISCA 1981；DOI 记录为 1998 重印版） |
+| 会议 / 期刊 | **ISCA 1981**（原会议；原页码本轮未核）｜ DOI `10.1145/285930.285980` 指向 **25 years of the International Symposia on Computer Architecture (selected papers)** pp. 202–215（1998-08 重印版；Crossref/OpenAlex 记年 1998，不混口径） |
+| 被引数 | **409**（OpenAlex `200`，查询日 **2026-12-17**；Crossref **170**；Semantic Scholar **24**）— 均按 1998 重印版 DOI 记录，原 1981 会议版被引数本轮未取得；按开创范式/方法论常青收（禁跨源比较） |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1145/285930.285980> |
+| 一句话贡献 | 据 OpenAlex 摘要：高性能系统中条件分支指令造成的性能损失可通过在实际结果已知前预测分支结果并预取、译码和/或发射后续指令来最小化；本文研究以最大化预测准确度为目标的预测策略——先用指令 trace 数据分析已有技术，再提出在低开销下提供更高准确度与更多灵活性的新方法（分支预测研究脉络源头；摘要已核；PDF 未取）。 |
+| 与我们工作的关系 | **harness（主 · agent 在决策未定前预取数据/启动工具调用的「预测-回滚」：准确度与误预测恢复代价（外部工具延迟、副作用回滚）分开报告）/ designflow（主 · 控制流密集 RTL/汇编改写与验证，报告分支密度与目标可预测性；检查 speculative 变换前后等价）/ zhulong（主 · 评测成本口径区分 prediction accuracy 与 misprediction-recovery cost，不混为净收益）/ pretrain（次 · 训练管线预取/流水线调度中的预测-恢复权衡评估）**。<b>动作</b>：① harness 做 speculative prefetch/预启动时单独报命中率与撤销/恢复成本（外部延迟而非流水线冲刷）；② 控制流改写任务先统计分支密度与目标可预测性再信 speedup；③ 评测报告明确 trace 口径与策略代价/灵活度，避免只报 accuracy。 |
+| 首次收录 | **2026-12-17**（r441 · 06:0x） |
+| 核验状态 | OpenAlex **`200`**（409；1998 重印版 pp. 202–215；摘要已核）+ Crossref **`200`**（170；1998-08；pp. 202–215；作者 `Smith, James E.`）+ Semantic Scholar DOI 直达 **`200`**（24；venue 记 ISCA 1981）+ DOI 解析 **`403`**（ACM 付费墙）；无 arXiv；**PDF 未取**；条目级查重 0（`Branch Prediction` 0 命中）。 |
+
+## 923. F2FS: A New File System for Flash Storage（Lee 等 · 面向闪存的日志结构文件系统）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | F2FS: A New File System for Flash Storage（OpenAlex 题名小写 `F2FS: a new file system for flash storage`） |
+| 作者（前 3） | Changman Lee · Dongho Sim · Joo-Young Hwang（共 **4** 位：+ Sangyeun Cho；均 Samsung Electronics Co., Ltd.） |
+| 年份 | **2015** |
+| 会议 / 期刊 | **13th USENIX Conference on File and Storage Technologies (FAST '15)** pp. 273–286（2015-02-16–19，Santa Clara, CA, USA；USENIX；无 DOI） |
+| 被引数 | **555**（OpenAlex `200`，查询日 **2026-12-17**；Crossref 未收录〔USENIX 无 DOI〕；Semantic Scholar **429 未取得**）— ≥500（禁跨源比较） |
+| arXiv / DOI | 无 arXiv ｜ 无 DOI（USENIX 开放 PDF <https://www.usenix.org/system/files/conference/fast15/fast15-paper-lee.pdf>） |
+| 一句话贡献 | 据论文 PDF 摘要（已取核）：F2FS 是面向现代闪存设备性能设计的 Linux 文件系统，构建于 append-only logging，关键设计决策针对闪存特性；论文给出主要设计思想、数据结构、算法与性能结果——移动系统上合成负载较 EXT4 最高 **3.1×**（iozone）与 **2×**（SQLite），多个真实负载总耗时最多降低 **40%**；服务器系统上 SATA SSD 最高 **2.5×**、PCIe SSD **1.8×**。 |
+| 与我们工作的关系 | **data（主 · 采集/缓存/日志的日志结构化存储与闪存寿命/写放大口径）/ harness（主 · 长时 agent 轨迹与产物 append-only 持久化、checkpoint 与恢复；日志落盘成本单列）/ zhulong（主 · 成本报告把写放大/GC/持久化开销与有效工作分开）/ designflow（次 · 涉及文件系统/日志/持久化的题，断言 durability 与 append-only 语义）/ pretrain（次 · checkpoint/数据集 IO 与写带宽预算）**。<b>动作</b>：① 落盘/存储类评测报写放大与 GC 开销，不只报吞吐；② 长时 harness 采用 append-only 日志 + checkpoint，验证崩溃恢复；③ 引用 F2FS 时注明 v1/FAST '15 结果与具体基线（EXT4、iozone/SQLite、移动/服务器配置）。 |
+| 首次收录 | **2026-12-17**（r441 · 06:0x） |
+| 核验状态 | OpenAlex **`200`**（555；FAST '15 pp. 273–286；2015；4 作者；摘要已核）+ Crossref 无匹配 DOI（USENIX 会议论文集未以 DOI 索引）+ Semantic Scholar **`429`**（未取得，如实标）+ USENIX PDF **`200`** / 1,137,980 B / 15 页 / `%PDF-1.6` / `pdftotext` 可解析（摘要与 3.1×/2×/40%/2.5×/1.8× 已核）；无 arXiv；条目级查重 0（`F2FS` / `Flash Storage` 均 0 命中）。 |

@@ -45,9 +45,9 @@
 <div class="wrap">
 <header class="hero">
   <h1>论文观察日报 · 2026-12-17</h1>
-  <div class="sub">research 线 · 双轨（A 最新论文 50% / B 经典论文 50%）· <b>r439（00:00 时窗 · 新日额度重置）</b> · A 轨一次收满 5/5；<b>r440（03:00 时窗）</b> · A 今日 5/5 满不新收，B 轨 +3 → 920（#918–#920）</div>
-  <div class="meta">今日进度：A 轨 <b>5 / 5</b> ｜ B 轨 <b>+3 → 917</b>（r439 #915–#917）→ <b>920</b>（r440 #918–#920）｜ 发信 <b>364</b>（r439 +1 #365；r440 +1 #366；今日 2/12）｜ 回信 <b>0 新</b>（IMAP INBOX 113；r439b 退信 +1 → 27）｜ 作者网 <b>1140</b>（X 250）</div>
-  <div class="meta">数据源：arXiv API（<code>export.arxiv.org</code>，r439 15/15 查询 <code>HTTP 200</code> + XML + 真实 <code>published</code>；window 72h，kept 248 / dropped 327）+ OpenAlex / Crossref（r440 三篇双源 <code>200</code> + Pnueli S2 <code>200</code> 1527；Karp/CSP S2 DOI 直达 <code>404</code>/搜索 <code>429</code> 如实标）· 生成时间：2026-12-17 00:0x / 03:0x CST ｜ 共 5 篇 A 轨推荐 + 6 篇 B 轨经典</div>
+  <div class="sub">research 线 · 双轨（A 最新论文 50% / B 经典论文 50%）· <b>r439（00:00 时窗 · 新日额度重置）</b> · A 轨一次收满 5/5；<b>r440（03:00 时窗）</b> · A 今日 5/5 满不新收，B 轨 +3 → 920（#918–#920）；<b>r441（06:00 时窗）</b> · A 今日 5/5 满不新收，B 轨 +3 → 923（#921–#923）</div>
+  <div class="meta">今日进度：A 轨 <b>5 / 5</b> ｜ B 轨 <b>+3 → 917</b>（r439 #915–#917）→ <b>920</b>（r440 #918–#920）→ <b>923</b>（r441 #921–#923）｜ 发信 <b>365</b>（r439 +1 #365〔退信〕；r440 +1 #366；r441 +1 #367 James E. Smith；今日 3/12）｜ 回信 <b>0 新</b>（IMAP INBOX 113；r439b 退信 +1 → 27）｜ 作者网 <b>1145</b>（X 250）</div>
+  <div class="meta">数据源：arXiv API（<code>export.arxiv.org</code>，r439 15/15 查询 <code>HTTP 200</code> + XML + 真实 <code>published</code>；window 72h，kept 248 / dropped 327）+ OpenAlex / Crossref（r440 三篇双源 <code>200</code> + Pnueli S2 <code>200</code> 1527；Karp/CSP S2 DOI 直达 <code>404</code>/搜索 <code>429</code> 如实标；r441 Dijkstra OA/CR/S2 三源 <code>200</code>、Smith OA/CR/S2 三源 <code>200</code>〔S2 24 为 1998 重印版 DOI〕、F2FS OA <code>200</code> + USENIX PDF <code>200</code> + S2 <code>429</code> 如实标）· 生成时间：2026-12-17 00:0x / 03:0x / 06:0x CST ｜ 共 5 篇 A 轨推荐 + 9 篇 B 轨经典</div>
 </header>
 <div class="note">⚠️ <b>推荐 = 待读线索，非结论</b>。所有论文数字均为<b>作者自报</b>，本线<b>未复现</b>；A 轨每条 abs 均实测 <code>HTTP 200</code> + 真实 <code>published</code>（铁律「200 ≠ 有料」）；PDF 仅给链接、未逐篇落盘。B 轨被引数 OpenAlex / Crossref / Semantic Scholar 三源（r439 三篇三源均 <code>200</code>；r440 的 Karp / CSP 的 S2 DOI 直达 404 / 搜索 429 未取得，如实标；Pnueli S2 1527），查询日 2026-12-17，禁跨源比较。</div>
 
@@ -270,8 +270,75 @@
 </table>
 </div>
 
+
+<h3 class="sec">B 轨 · 经典论文（r441 +3 → 923）</h3>
+
+<div class="card">
+  <h2><span class="tag b">B</span> 921. Self-stabilizing systems in spite of distributed control（Dijkstra · 自稳定分布式系统奠基）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>据 OpenAlex 摘要：松散耦合的循环顺序进程之间的同步任务可视为保持关系「系统处于合法状态（legitimate state）」不变；每个可能破坏该关系的进程步必须前置测试以决定允许继续还是延迟；若各进程能互斥访问记录「当前系统状态」的公共存储，该设计可系统化实现（自稳定/self-stabilization 范式源头；摘要已核；PDF 未取）。</td></tr>
+    <tr><th>作者/机构</th><td>Edsger W. Dijkstra（独著；Crossref 署名 Burroughs Corp., Nuenen, The Netherlands；据 Wikipedia 1930–2002 已故）</td></tr>
+    <tr><th>年份 / 出处</th><td><b>1974</b> · Communications of the ACM 17(11):643–644（Nov 1974）｜ DOI <a href="https://doi.org/10.1145/361179.361202">10.1145/361179.361202</a></td></tr>
+    <tr><th>被引数</th><td>OpenAlex <b>2393</b> / Crossref <b>1604</b> / Semantic Scholar <b>2338</b>（查询日 2026-12-17）— ≥500（禁跨源比较）</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>harness（主 · 长时 agent/工具任务定义「合法状态」不变式、每个可能破坏不变式的状态改变先测试；从任意中间状态自恢复而无需全量重置）/ designflow（主 · checker/spec 的不变式断言与自稳定判据）/ zhulong（主 · 状态机卡死/收敛归因口径，基础设施恢复与能力失败分开）/ data（次 · 采集/去重管道收敛与崩溃恢复）</b>。<b>动作</b>：① 长时 harness 显式定义合法状态不变式，在任何副作用步前检查是否允许继续；② 评测记录「从任意脏状态恢复」路径，自稳定失败单列 infra 或协议缺陷；③ 报告收敛条件与公平性假设，不把最终稳定当默认前提。</td></tr>
+    <tr><th>首次收录</th><td><b>2026-12-17</b>（r441 · 06:0x）</td></tr>
+    <tr><th>核验状态</th><td>OpenAlex <b>200</b>（2,393；CACM 17(11):643–644；1974；1 作者；摘要已核）+ Crossref <b>200</b>（1,604；1974-11；1 作者）+ Semantic Scholar <b>200</b>（2,338；1974）+ DOI；无 arXiv；<b>PDF 未取</b>；条目级查重 0（`Self-stabilizing` 0 命中；Dijkstra 已存 #854/#893，增补本条）。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2><span class="tag b">B</span> 922. A Study of Branch Prediction Strategies（Smith · 分支预测策略系统性研究）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>据 OpenAlex 摘要：高性能系统中条件分支指令造成的性能损失可通过在实际结果已知前预测分支结果并预取/译码/发射后续指令来最小化；本文研究以最大化预测准确度为目标的预测策略——先用指令 trace 数据分析已有技术，再提出在低开销下提供更高准确度与更多灵活性的新方法（分支预测研究脉络源头；摘要已核；PDF 未取）。</td></tr>
+    <tr><th>作者/机构</th><td>James E. Smith（独著；Crossref 重印版署名 Control Data Corporation, Arden Hills, Minnesota；现 University of Wisconsin–Madison ECE Professor Emeritus）</td></tr>
+    <tr><th>年份 / 出处</th><td><b>1981</b>（原会议 ISCA 1981；原页码本轮未核）· DOI <a href="https://doi.org/10.1145/285930.285980">10.1145/285930.285980</a> 指向 25 years of the International Symposia on Computer Architecture (selected papers) pp. 202–215（1998-08 重印版）</td></tr>
+    <tr><th>被引数</th><td>OpenAlex <b>409</b> / Crossref <b>170</b> / Semantic Scholar <b>24</b>（均为 1998 重印版 DOI 记录；原 1981 会议版被引本轮未取得；按开创范式/方法论常青收）（查询日 2026-12-17；禁跨源比较）</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>harness（主 · agent 在决策未定前预取数据/启动工具调用的「预测-回滚」：准确度与误预测恢复代价（外部工具延迟、副作用回滚）分开报告）/ designflow（主 · 控制流密集 RTL/汇编改写与验证，报告分支密度与目标可预测性；检查 speculative 变换前后等价）/ zhulong（主 · 评测成本区分 prediction accuracy 与 misprediction-recovery cost，不混为净收益）/ pretrain（次 · 训练管线预取/流水线调度中的预测-恢复权衡）</b>。<b>动作</b>：① harness 做 speculative prefetch/预启动时单独报命中率与撤销/恢复成本；② 控制流改写任务先统计分支密度与目标可预测性再信 speedup；③ 评测报告明确 trace 口径与策略代价/灵活度，避免只报 accuracy。</td></tr>
+    <tr><th>首次收录</th><td><b>2026-12-17</b>（r441 · 06:0x）</td></tr>
+    <tr><th>核验状态</th><td>OpenAlex <b>200</b>（409；1998 重印版 pp. 202–215；摘要已核）+ Crossref <b>200</b>（170；1998-08；pp. 202–215）+ Semantic Scholar DOI 直达 <b>200</b>（24；venue 记 ISCA 1981）+ DOI 解析 <b>403</b>（ACM 付费墙）；无 arXiv；<b>PDF 未取</b>；条目级查重 0（`Branch Prediction` 0 命中）。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2><span class="tag b">B</span> 923. F2FS: A New File System for Flash Storage（Lee 等 · 面向闪存的日志结构文件系统）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>据论文 PDF 摘要（已取核）：F2FS 是面向现代闪存设备性能设计的 Linux 文件系统，构建于 append-only logging，关键设计决策针对闪存特性；论文给出主要设计思想、数据结构、算法与性能结果——移动系统合成负载较 EXT4 最高 <b>3.1×</b>（iozone）与 <b>2×</b>（SQLite），多个真实负载总耗时最多降低 <b>40%</b>；服务器系统 SATA SSD 最高 <b>2.5×</b>、PCIe SSD <b>1.8×</b>。</td></tr>
+    <tr><th>作者/机构</th><td>Changman Lee · Dongho Sim · Joo-Young Hwang · Sangyeun Cho（均 Samsung Electronics Co., Ltd.〔OpenAlex 署名〕）</td></tr>
+    <tr><th>年份 / 出处</th><td><b>2015</b> · 13th USENIX Conference on File and Storage Technologies (FAST '15) pp. 273–286（2015-02-16–19，Santa Clara, CA；USENIX；无 DOI）｜ 开放 PDF：<a href="https://www.usenix.org/system/files/conference/fast15/fast15-paper-lee.pdf">usenix.org/.../fast15-paper-lee.pdf</a></td></tr>
+    <tr><th>被引数</th><td>OpenAlex <b>555</b> / Crossref 未收录（USENIX 无 DOI）/ Semantic Scholar <b>429 未取得</b>（查询日 2026-12-17）— ≥500（禁跨源比较）</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>data（主 · 采集/缓存/日志的日志结构化存储与闪存寿命/写放大口径）/ harness（主 · 长时 agent 轨迹与产物 append-only 持久化、checkpoint 与恢复；日志落盘成本单列）/ zhulong（主 · 成本报告把写放大/GC/持久化开销与有效工作分开）/ designflow（次 · 文件系统/日志/持久化题断言 durability 与 append-only 语义）/ pretrain（次 · checkpoint/数据集 IO 与写带宽预算）</b>。<b>动作</b>：① 存储/落盘类评测报写放大与 GC 开销，不只报吞吐；② 长时 harness 采用 append-only 日志 + checkpoint，验证崩溃恢复；③ 引用 F2FS 时注明 FAST '15 结果与具体基线（EXT4、iozone/SQLite、移动/服务器配置）。</td></tr>
+    <tr><th>首次收录</th><td><b>2026-12-17</b>（r441 · 06:0x）</td></tr>
+    <tr><th>核验状态</th><td>OpenAlex <b>200</b>（555；FAST '15 pp. 273–286；2015；4 作者；摘要已核）+ Crossref 无匹配 DOI + Semantic Scholar <b>429</b>（未取得，如实标）+ USENIX PDF <b>200</b> / 1,137,980 B / 15 页 / <code>%PDF-1.6</code> / <code>pdftotext</code> 可解析（摘要与 3.1×/2×/40%/2.5×/1.8× 已核）；无 arXiv；条目级查重 0（`F2FS` / `Flash Storage` 均 0 命中）。</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">对各线的可执行建议（6 线 · r441 · B 轨 #921–#923；A 轨今日 5/5 满不新收）</h3>
+<div class="card">
+<table class="lines">
+<tr><th>线</th><th>可执行建议（r441）</th></tr>
+<tr><td><b>pretrain</b></td><td>① #922 Branch Prediction：对训练管线预取/流水线调度做 speculative 决策时，单独报准确度与误预测恢复代价（外部 IO/等待，而非硬件冲刷），不把预测命中当净收益；② #923 F2FS：checkpoint/数据集落盘用 append-only 日志时，单列写放大/GC 与有效 IO 预算（脚注标 FAST '15 移动/服务器基线）；③ #921 Self-stabilizing：显式定义训练/恢复状态机的「合法状态」不变式，从任意脏状态恢复的路径单列 infra，不写入训练配方结论。</td></tr>
+<tr><td><b>vision</b></td><td>① 无直接涉及视觉编码器/图文对/视觉 RL 的论文（显式列无，不凑数）；② 间接：#921 自稳定不变式可用于波形/时序评测的状态收敛断言，#922 的分支预测/控制流仅在视觉 pipeline 调度时作参照，不改现有视觉配方。</td></tr>
+<tr><td><b>harness</b></td><td>① #921：长时 agent/工具 harness 显式定义「合法状态」不变式，任何可能破坏不变式的副作用步前先测试；记录从任意脏状态自恢复路径，自稳定失败记 infra/协议缺陷；② #922：agent 在决策未定前预取/启动工具调用（speculative）时，分别报预测准确度与误预测恢复代价（外部工具延迟+副作用回滚），不把二者混为净收益；③ #923：轨迹/产物用 append-only 日志 + checkpoint，验证崩溃恢复与 durability，写放大/GC 开销单列。</td></tr>
+<tr><td><b>data</b></td><td>① #923 F2FS：采集/缓存/日志面向闪存时采用 append-only logging 与日志结构化布局，报告写放大/GC 与吞吐分开；② #921：采集/去重管道定义合法状态不变式与从任意中间状态恢复路径，收敛/卡死归因可查；③ #922：用 trace 数据评测决策预测/分支行为时，准确度与代价（恢复/回滚）分列，不把命中率当端到端收益。</td></tr>
+<tr><td><b>zhulong</b></td><td>① #922：控制流密集任务的评测报告分支密度与目标可预测性，prediction accuracy 与 misprediction-recovery cost 分列（恢复代价可能是外部工具延迟）；② #923：成本口径把写放大/GC/持久化开销与有效工作分账，不混吞吐与存储代价；③ #921：状态机评测区分「收敛到合法状态」与「长期卡死」，基础设施恢复不计能力结论。</td></tr>
+<tr><td><b>designflow</b></td><td>① #921：checker/spec 写显式合法状态不变式与自稳定恢复判据（任意中间状态→合法），失败归因可区分协议缺陷 vs 能力不足；② #922：控制流密集 RTL/汇编题先报分支密度与目标可预测性；speculative 变换前后做等价/安全断言，不只看 speedup；③ #923：文件系统/日志/持久化题断言 durability 与 append-only 语义，并把写放大/GC 开销纳入判分口径。</td></tr>
+</table>
+</div>
+
+<h3 class="sec">附 · r441 增量摘要（06:00 时窗）</h3>
+<div class="card">
+<table class="lines">
+<tr><th>项</th><th>详情</th></tr>
+<tr><td><b>A 轨</b></td><td>今日 5/5 已满（r439 一次收满）⇒ 0 新收（不重复采集）</td></tr>
+<tr><td><b>B 轨</b></td><td>+3 → <b>923</b>：#921 Dijkstra self-stabilizing（OA 2393 / CR 1604 / S2 2338）· #922 Smith branch prediction（OA 409 / CR 170 / S2 24〔1998 重印版 DOI〕）· #923 F2FS（OA 555 / CR 无 DOI / S2 429 未取得；USENIX PDF 已取核）；均非 arXiv、条目级查重 0</td></tr>
+<tr><td><b>作者网</b></td><td>+5 → <b>1145</b>（#1141–#1144 F2FS 四位作者〔Samsung；只建档〕· #1145 James E. Smith〔UW-Madison ECE Emeritus，官方目录页明文 `jes@ece.wisc.edu` A 级，已发信 #367〕；#854 Dijkstra 增补 #921 并留史〔2002 已故〕；X 250）</td></tr>
+<tr><td><b>发信</b></td><td>+1 → <b>365</b>（#367 James E. Smith / #922，英文 159 词，`SENT OK 06:04:39`；今日 3/12）</td></tr>
+<tr><td><b>回信</b></td><td>0 新（IMAP 只读 INBOX <b>113</b>，与 r440 一致、无增；`SINCE 17-Dec-2026`=1 即 msg113 系统退信 #365 已记）⇒ 累实 20 封/19 人 ≈5.48% + 婉拒 2 = 22/20 ≈6.03%（22/365）；退信 27、无应答 32、未到期 283（#367 +1）</td></tr>
+</table>
+</div>
+
 <footer>
-  research 线 · <code>research/daily/2026-12-17.html</code> ｜ 2026-12-17 00:0x CST（r439 · 00:00 时窗）+ 03:0x CST（r440 · 03:00 时窗）｜ A 轨 5/5 · B 轨 +6 → 920（#915–#920）· 作者网 1140（X 250）· 发信 364（#365 Ragan-Kelley 退信 / #366 Richard M. Karp；今日 2/12）· 回信 0 新（IMAP INBOX 113；退信 27）｜ 推荐 = 待读线索，非结论；所有数字为作者自报，未复现。
+  research 线 · <code>research/daily/2026-12-17.html</code> ｜ 2026-12-17 00:0x CST（r439 · 00:00 时窗）+ 03:0x CST（r440 · 03:00 时窗）+ 06:0x CST（r441 · 06:00 时窗）｜ A 轨 5/5 · B 轨 +9 → 923（#915–#923）· 作者网 1145（X 250）· 发信 365（#365 Ragan-Kelley 退信 / #366 Richard M. Karp / #367 James E. Smith；今日 3/12）· 回信 0 新（IMAP INBOX 113；退信 27）｜ 推荐 = 待读线索，非结论；所有数字为作者自报，未复现。
 </footer>
 </div>
 </body>
