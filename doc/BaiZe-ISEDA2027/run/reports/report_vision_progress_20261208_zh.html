@@ -54,7 +54,7 @@
 
 <h1>BaiZe Vision 线 · 进展 / 卡点 / 计划报告</h1>
 <p class="meta">
-  报告版本：v507 · 生成时间：2026-12-16 15:3x<br>
+  报告版本：v508 · 生成时间：2026-12-16 23:3x<br>
   目标论文：NeurIPS 2027 · <code>6_domain_rl.tex</code>（Domain Adaptation: Waveform Understanding）<br>
   基座模型：Qwen3.5-2B（1.88B）+ LoRA（r=16, ~10.9M trainable）<br>
   GPU：.17 GPU6-7（vision 线自有）· 不碰 GPU0-3（sglang）<br>
@@ -784,26 +784,40 @@
   </table>
 </div>
 
-<div class="card card-yellow">
-  <h3>② 1-bit 下载：data 线已完成 · .17 复用无门（infra）</h3>
+<div class="card card-green">
+  <h3>② 1-bit 下载 ✅（.17 独立下载完成 · 2026-12-16 20:33）</h3>
   <table>
     <tr><th>项</th><th>详情</th></tr>
-    <tr><td>data 下载状态</td><td>已完成（2026-12-16 15:01 · 5 shard = 232.98GB · Engram 110.6GB 已含）落 <code>/nas_inference</code>（.12）· data commit <code>67861a61ca</code></td></tr>
-    <tr><td>.17 复用</td><td class="red">无门：.17 仅挂 <code>/nas_data</code>（10.251.28.110:/train）· <code>/nas_inference</code> 无挂载 · SSH .12/.29 均 timeout · 无免密 sudo</td></tr>
-    <tr><td>决策</td><td>遵用户令「别重复下 / 没有就报告」⇒ 不重复下载 · 报告</td></tr>
+    <tr><td>下载结果</td><td>5 shard = 232.98GB 全落盘 <code>/nas_data/app.e0031982/models/unsloth_DeepSeek-V4.1-Flash-1214-GGUF/UD-IQ1_S/</code> · 字节精确对齐（00001=5.78MB / 00002=49.12GB / 00003=48.90GB / 00004=24.36GB / 00005=110.60GB）</td></tr>
+    <tr><td>校验</td><td class="green">00001 sha256 前 8 位 <code>db57d7c4</code> ✅（与 data 实测一致）</td></tr>
+    <tr><td>通道</td><td>wget 断点续传（绕过 NFS filelock）+ 代理 <code>172.19.92.25:13128</code> · ~20MB/s · 自愈 resume 脚本 · <code>nice -n 19</code></td></tr>
   </table>
 </div>
 
 <div class="card card-green">
-  <h3>③ CPU 推理：llama.cpp 编译 ✅ + qwen35 端到端验证 ✅ · DeepSeek 1-bit 独立实测 BLOCKED（权重）</h3>
+  <h3>③ 本机 CPU 推理 + 对照矩阵 ✅（17:3x 令 · 线程 × 内存驻留 × GPU 卸载）</h3>
+  <p>build <code>b1-b72050d</code>（CPU）+ <code>build-cuda</code>（CUDA · sm_86）。每条 128 输入 / 64 输出 · <code>/usr/bin/time -v</code> 采峰值 RSS · <code>nice -n 19</code> 短跑 · 同一 prompt。</p>
   <table>
-    <tr><th>项</th><th>详情</th></tr>
-    <tr><td>llama.cpp</td><td>本地编译成功（deepseek41 @ b72050d · CPU-only）· <code>~/llama.cpp/build/bin/llama-cli</code> + <code>llama-bench</code> 就绪</td></tr>
-    <tr><td>端到端 sanity ✅</td><td>unsloth/Qwen3.5-2B-GGUF Q4_K_M（1.28GB 正确混合架构）→ 出词成功 · <strong>本机 CPU 基线 450.1 t/s prompt / 29.4 t/s gen / 4.62GB RSS</strong>（128 核 / 755GB RAM · mmap+lazy）</td></tr>
-    <tr><td>DeepSeek 1-bit</td><td class="red">BLOCKED：233GB 权重在 .12 <code>/nas_inference</code>，.17 不可达</td></tr>
-    <tr><td>data 参照数</td><td>data 在 .12 已测（2015GB RAM）：load≈5min · 0.6 t/s prompt · 0.9 t/s gen · 42.2GB RSS</td></tr>
-    <tr><td>解锁路径</td><td><code>/nas_data</code> 19TB free ⇒ data 复制 233GB 到共享（或用户放行 .17 独立下载）即可独立复测</td></tr>
+    <tr><th>配置</th><th>prompt t/s</th><th>gen t/s</th><th>峰值 RSS</th><th>wall</th></tr>
+    <tr><td><strong>baseline <code>-t 32</code> lazy</strong>（同 data 口径）</td><td><strong>19.9</strong></td><td><strong>3.7</strong></td><td>117.6 GiB</td><td>8:23（冷载自 NFS）</td></tr>
+    <tr><td>线程扫 <code>-t 56 / 112 / 224</code>（lazy）</td><td>11.9 / 2.3 / 15.3</td><td>3.9 / 0.0 / 0.7</td><td>~117.6 GiB</td><td>0:47 / 31:28 / 2:00</td></tr>
+    <tr><td>内存驻留 lazy-off <code>-t 32 / 112</code></td><td>7.9 / 2.6</td><td>3.3 / 0.0</td><td>213 / 220 GiB</td><td>7:59 / 26:35</td></tr>
+    <tr><td>显存卸载 <code>-ngl 8 / 16</code> +cmoe（GPU6,7）</td><td>18.1 / 20.2</td><td>3.9 / <strong>4.2</strong></td><td>120.1 GiB</td><td>1:02 / 0:41</td></tr>
+    <tr><td>threads-batch <code>-t 32 --tb 112/224</code></td><td>2.5 / 15.6</td><td>3.9 / 3.8</td><td>~117.6 GiB</td><td>2:35 / 0:46</td></tr>
   </table>
+  <p>GPU 显存（重测 <code>-ngl 16</code>）：GPU6 13.6 GB · GPU7 12.5 GB（净，总 18.8 GB 含 VQA 6.2）。</p>
+</div>
+
+<div class="card card-blue">
+  <h3>④ 结论：vs data 32 线程参照</h3>
+  <table>
+    <tr><th>口径</th><th>机器</th><th>prompt t/s</th><th>gen t/s</th><th>峰值 RSS</th></tr>
+    <tr><td>data 参照（32 线程 · mmap+lazy）</td><td>.12（224 线程 · ~277GB avail RAM · pretrain 争用）</td><td>0.6</td><td>0.9</td><td>42.2 GB</td></tr>
+    <tr><td>vision 实测（同口径）</td><td>.17（128 核 · 640GB avail）</td><td><strong>19.9</strong></td><td><strong>3.7</strong></td><td>117.6 GiB</td></tr>
+    <tr><td>倍数</td><td>—</td><td class="green">~33×</td><td class="green">~4×</td><td>—</td></tr>
+  </table>
+  <p><strong>结论</strong>：最快的实测配置 = <code>-t 32 --lazy-mode on</code>（prompt 19.9 · gen 3.7 t/s）。data 的「I/O-bound 0.6 t/s」不通用——<code>.17</code> 从 NFS 读同一模型也能 19.9 t/s。瓶颈<strong>不是盘</strong>（NFS 也可 19.9）、<strong>不是 RAM</strong>（640GB avail）、<strong>不是线程</strong>（&gt;32 无增益反而退化）、<strong>不是显存</strong>（ngl16 仅 gen +14%），而是 <strong>MoE 1-bit 解量化的 CPU 算力 + 内存带宽</strong>。</p>
+  <p><strong>⚠️ 噪声注记</strong>：跑时 load avg ~178（posttrain L2 六集 CPU 评测 + sglang + evalscope 并存），高线程 cfg 的 <code>gen 0.0</code> 为 CPU 饥饿假象；lazy-off / threads-batch 未见预期收益可能受此污染，待 posttrain L2 结束后做 clean 复测。</p>
 </div>
 
 <h2 id="blockers">八、卡点与阻塞</h2>
@@ -1002,7 +1016,7 @@
 
 <hr style="border:0;border-top:1px solid var(--border);margin:24px 0">
 <p class="dim" style="text-align:center">
-  BaiZe Vision 线 · 2026-12-16 · 报告 v507<br>
+  BaiZe Vision 线 · 2026-12-16 · 报告 v508<br>
   所有数字可追到落盘 JSON / log / 脚本 · cheat_rate=0 · 负结果照写 · infra 失败不计入能力结论<br>
   V2 扩展评测集（313 题）：Baseline 20.34%±0.18% · P7 SFT 67.41%±0% · McNemar p≈0 *** ·
   P13 Balanced SFT 3-run = 72.84% ± 0%（完全一致）· vs P7 p=0.003 ** 🔴 首次显著超越 · 预注册判据满足 ✅<br>

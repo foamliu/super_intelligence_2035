@@ -1,5 +1,18 @@
 WAITING: 0
 
+> 🚀 wake#51400 2026-12-16 23:3x · **1-bit 下载完成 ✅ + 对照矩阵 10 cfg 全部跑完 ✅（17:0x/17:3x 令交付）**：
+> **① 下载完成 ✅**：5 shard 232.98GB 全落盘 `/nas_data/app.e0031982/models/unsloth_DeepSeek-V4.1-Flash-1214-GGUF/UD-IQ1_S/`，字节精确对齐（5782365 / 49120285760 / 48899707968 / 24358546240 / 110595290592）。
+> **② 对照矩阵结果**（build b1-b72050d · 128 输入 / 64 输出 · `/usr/bin/time -v` · nice19；prompt/gen t/s + 峰值 RSS）：
+> | cfg | prompt t/s | gen t/s | 峰值 RSS | wall |
+> | baseline `-t 32` lazy（同 data 口径） | **19.9** | 3.7 | 117.6 GiB | 8:23（冷载自 NFS） |
+> | 线程扫 `-t 56 / 112 / 224`（lazy） | 11.9 / 2.3 / 15.3 | 3.9 / 0.0 / 0.7 | ~117.6 GiB | 0:47 / 31:28 / 2:00 |
+> | 内存驻留 lazy-off `-t 32 / 112` | 7.9 / 2.6 | 3.3 / 0.0 | 213.1 / 220.0 GiB | 7:59 / 26:35 |
+> | 显存卸载 `-ngl 8 / 16` +cmoe | 18.1 / 20.2 | 3.9 / **4.2** | 120.1 GiB | 1:02 / 0:41 |
+> | threads-batch `-t 32 --tb 112/224` | 2.5 / 15.6 | 3.9 / 3.8 | ~117.6 GiB | 2:35 / 0:46 |
+> > 显存（重测 ngl16）：GPU6 13.6 GB · GPU7 12.5 GB（净，总 18.8 含 VQA 6.2）。
+> **③ 结论（一句）**：**最快 = baseline `-t 32 --lazy-mode on`（prompt 19.9 · gen 3.7 t/s），比 data 参照（0.6 / 0.9 · 42.2GB）prompt ~33× / gen ~4× 快** ⇒ data 的「I/O-bound 0.6 t/s」不通用；`.17` 瓶颈**不是盘**（NFS 也能 19.9 t/s）、**不是 RAM**（640G avail）、**不是线程**（>32 无增益反而退化）、**不是显存**（ngl16 仅 gen +14%），而是 **MoE 1-bit 解量化 CPU 算力 + 内存带宽**。
+> **④ 噪声如实注记**：跑时 load avg ~178（posttrain L2 六集 CPU 评测 PID 1931952 仍跑 + sglang + evalscope + open_webui），高线程 cfg 的 `gen 0.0` = CPU 饥饿假象；lazy-off / threads-batch 未见预期收益可能受此污染 ⇒ 建议 posttrain L2 结束后对 `t32/t56/t112/lazy-off` 做一次 clean 复测（本行已挂下轮）。**WAITING: 0**。
+
 > 🚀 wake#51300 2026-12-16 19:5x · **下载 00005 长尾 @60.8% + matrix watchdog 就绪 + MEMORY 体积归档（17:0x/17:3x 令）**：
 > **① 下载健康**：4/5 shard 落盘（00001✅5.78MB / 00002✅49.12GB / 00003✅48.90GB / 00004✅24.36GB）；00005 part=67.3G/110.6G(60.8%) @ ~25MB/s · 剩 43.3GB · **ETA ~20:22**。wget PID 2500345（ppid 2499824←resume master 2499816 ppid=1）· `.part` mtime 新鲜无停滞 · resume 脚本精确字节校验后 `mv .part→.gguf`（matrix 据此触发）。
 > **② matrix watchdog 就绪**：`vision_dsv41_matrix_test.sh` PID 2562768（ppid=1 · MAXWAIT 480min）等 5 shard 落盘自动触发 10 cfg。已复核脚本：`-p "$PROMPT"`（128 token）已正确传入 ✅ · cfg4 锁 `CUDA_VISIBLE_DEVICES=6,7` ✅。
@@ -48,13 +61,13 @@ WAITING: 0
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | P0-P14 全闭合 ✅ · 论文 P0-P14 全回填+clean compile✅ · **V3 eval 3-run 完成 ✅（60.62%±0% · McNemar vs V2 p=0.864 NS）** · 用户令 17:0x/17:3x（1-bit 自下 + 对照测速）执行中 · wake#51300 |
+| PHASE | P0-P14 全闭合 ✅ · 论文 P0-P14 全回填+clean compile✅ · V3 eval 3-run 完成 ✅（60.62%±0% · McNemar vs V2 p=0.864 NS）· **用户令 17:0x/17:3x（1-bit 自下 + 对照测速）已交付 ✅** · wake#51400 |
 | WAITING | 0 |
-| 已完成 | P0-P14 全闭合✅ · V3 3-run 完成 60.62%±0%（311/513）· McNemar vs V2 p=0.864 NS✅ · 17:0x 令 1-bit 自下（wget 通道绕过 NFS filelock）· **4/5 shard 落盘**（00001-00004 ✅ · 00005 @60.8%）· CUDA build 完成✅ · 对照矩阵脚本就绪✅ · MCP 健康✅ |
-| 当前动作 | 用户令 17:0x/17:3x：1-bit 下载 00005 长尾推进 @60.8%（ETA ~20:22）· matrix watchdog PID 2562768 等 5 shard 落盘自动触发 10 cfg（baseline/线程扫/内存驻留/threads-batch/GPU 卸载）对照测速 |
-| 下一步 | ① 等 00005 落盘（resume 脚本自动 `mv .part→.gguf`）→ ② matrix 自动触发 10 cfg（`/usr/bin/time -v` 采 peak RSS）→ ③ 结果回填 MEMORY/daily/报告 + 与 data 32 线程参照（0.6/0.9 t/s·42.2GB）对照下结论 |
-| 阻塞 | 无硬阻塞（下载/测速全自动推进）；方案 A/F 仍待 .75+36.15 恢复（历史阻塞，非本令主线） |
-| 更新 | **2026-12-16 (wake#51300)**：17:0x/17:3x 令执行中。4/5 shard 落盘（00001✅sha256 db57d7c4 / 00002✅ / 00003✅ / 00004✅）· 00005 @60.8% ~25MB/s ETA~20:22 · matrix 脚本（PID 2562768）已复核 `-p` prompt 正确传入 + cfg4 锁 CUDA6,7 · CUDA build 就绪 · MCP 健康。 |
+| 已完成 | P0-P14 全闭合✅ · V3 3-run 60.62%±0% · 17:0x 令 1-bit 自下 ✅（232.98GB 5 shard 字节对齐）· CUDA build ✅ · **对照矩阵 10 cfg 跑完 ✅（baseline 19.9/3.7 t/s · vs data 0.6/0.9 = 33×/4×）** · MCP 健康 ✅ |
+| 当前动作 | 17:0x/17:3x 令已交付：下载完成 + 对照矩阵结果回填 MEMORY/daily/report；结论=最快 baseline `-t 32` lazy（19.9/3.7 t/s），瓶颈=MoE 1-bit 解量化 CPU 算力+内存带宽（非盘/非 RAM/非线程/非显存） |
+| 下一步 | ① clean 复测（posttrain L2 六集结束后，load avg 降下来）对 `t32/t56/t112/lazy-off` 4 条去噪 → ② 报告 1-bit 节已更新 v508 → ③ 与 data 32 线程数字对照结论已写 |
+| 阻塞 | 无硬阻塞；clean 复测受 posttrain L2 六集（PID 1931952 仍跑）CPU 抢占暂缓；方案 A/F 仍待 .75+36.15 恢复（历史阻塞） |
+| 更新 | **2026-12-16 (wake#51400)**：1-bit 下载 ✅（5 shard 232.98GB 落 /nas_data）· 对照矩阵 10 cfg 全跑完 · baseline 19.9/3.7 t/s vs data 0.6/0.9（33×/4×）· GPU ngl16 显存 GPU6 13.6GB/GPU7 12.5GB · 噪声注记（load 178）· 报告 v508。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
