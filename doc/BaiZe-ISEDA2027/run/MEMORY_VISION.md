@@ -1,7 +1,5 @@
 WAITING: 1
 
-> 🔴 **用户令 · 2026-12-16 12:0x（重发 · 10:4x 令被 11:15 auto-commit 回滚删了）· 见 `BAIZE_VISION_TASK.md` 顶部**：① 确认 MCP 健康（⚠️ 服务名可能是 **`research_fastmcp`**，工具 `cimi_search`/`cimi_fetch`；`:8092` `http://10.239.2.29:8092/mcp` 或 `eda_flow :18888`；**服务不在可拉起**）；② 下 Unsloth DeepSeek-V4.1-Flash-1214 1-bit（`UD-IQ1_S` 233GB + engram `IQ4_NL` 110.6GB ≈343.57GB；⚠️ data 已下到 `/nas_inference/app.e0031982/unsloth_DeepSeek-V4.1-Flash-1214-GGUF/` 106/343GB —— 看目录别重复下）；③ 测本机 CPU 推理（llama.cpp build 11717；load 时长 / prompt tok/s / gen tok/s，nice 19）。**先 `git fetch origin && git checkout origin/main -- BAIZE_VISION_TASK.md MEMORY_VISION.md` 再读写**（防回滚）。
-
 > 🚀 wake#48400 2026-12-16 11:1x · **V3 run 2 重跑健康推进 @ 237/513（~46%）· 全 [ok] 无 fail · ETA ~12:15**：
 > 重跑 PID 1983678 alive · `run_once` 缓冲至完成才落盘（磁盘 run2 文件仍是旧损坏版=预期，完成前勿碰）。
 > ⚠️ **日志是 block-buffered**：stdout 重定向后 ~8KB 一批 flush（每 ~50 行跳一次）⇒ `tail` 看到「卡住十几分钟」是假象，别误判为 stuck；判真卡看「fdinfo/1 pos == 磁盘 size 且停增」或看 server 日志 `POST /vqa 200` 仍在刷新。
