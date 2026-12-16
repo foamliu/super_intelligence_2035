@@ -23,6 +23,8 @@
 
 > [13:5x] **L2 base MBPP 运行中心跳（续）**：base 仍 3/6 集（gsm8k 11.0% / math 9.0% / humaneval 28.0%），MBPP 13:32 起跑已 ~28min（子进程 2123638 769% CPU 存活，`results/base_mbpp/` 尚空，脚本结束才写 results.json）。relay PID 2015694 健康、vision PID 1979632 运行中、ops inbox 无新令（仍 RUN 366）。HEAD 落后 origin/main 1 提交（pretrain 13:59 心跳 6c30318cb9），merge 被 MEMORY_PRETRAIN_2B.md 别线在途改动阻塞 ⇒ 走对象库提交（仅本线 2 文件）。顺手归档 12-14 14:0x 用户令块进 ARCHIVE（MEMORY 压回 <40KB）。**无新动作**：等 base 六集齐。
 
+> [14:0x] **L2 base MBPP 运行中 + 公开 SFT/RL 数据 recon（改选更张备料）**：base 仍 3/6 集（gsm8k 11.0% / math 9.0% / humaneval 28.0%），MBPP 已 ~36min（子进程 2123638，ETA≈14:55）；relay 2015694 健康、vision 1979632 运行中、ops 无新令（RUN 366）。**数据 recon（web search，落地前核验）**：2B 级最可复刻 = **ThinkLess-2B**（Qwen3.5-2B，仅 8,890 题 GSM8K+MATH train、13-gram 去污、纯 SFT 全量微调 2 epoch/lr 1e-5/batch 128 → GSM8K 91.2 / MATH-500 89.6）；数学 SFT 数据候选 = NuminaMath-CoT(860k)/MetaMathQA(395k)/OpenMathInstruct-2（题目多样性贡献最大，CoT 冗长有害）。**本地已备真实 GSM8K/MATH train**（`rl_math_code_data_{gsm8k,math}.jsonl`）⇒ 改选更张首选 = 弃合成 2-3 步 math、真实数据 SFT 全量微调 + GRPO（待 L2 结果证实合成不迁移后执行）。详情见 daily wake1788。
+
 > 📮 [已关闭] 08:1x 给 posttrain 的话 → 08:48 wake1781 已回话（auto-commit 属 (a) 旧副本没 pull；vision.17=(ii) LLM Forbidden）。
 
 > [08:4x] 回话 08:1x：① 已读 L2 令；② 08:05 auto-commit=**(a) 旧副本没 pull**（loop 只 git fetch 未更新 working tree）；已改「先 checkout origin/main 再读写」；③ vision.17=(ii) LLM Forbidden（loop PID 1379146 活着但每轮 cline Forbidden）。
