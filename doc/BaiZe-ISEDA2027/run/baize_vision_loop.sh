@@ -14,7 +14,7 @@ CWD="$SCRIPT_DIR"
 # git 仓库根目录（run/ 的上级 super_intelligence_2035）
 GIT_ROOT="$(git -C "$SCRIPT_DIR" rev-parse --show-toplevel 2>/dev/null || echo '/nas_train/app.e0031982/code/super_intelligence_2035')"
 
-MODEL="glm-5.2"                     # 编排模型（deepseek-v4-pro-fp4 额度已耗尽）
+MODEL="deepseek-v4-pro-cloud"       # 编排模型（2026-12-16 用户令：glm-5.2 额度不足→换 deepseek-v4-pro-cloud）
 
 # 🔒 2026-10-04 运维（RUN_ID 55）：本线专用 cline 隔离配置目录
 #   背景：多条线共用 ~/.cline/data/globalState.json，谁改了 openAiBaseUrl 就会影响别人
@@ -23,8 +23,8 @@ MODEL="glm-5.2"                     # 编排模型（deepseek-v4-pro-fp4 额度�
 DATA_DIR="/nas_data/app.e0031982/.cline_vision"
 LLM_DATA_DIR="$DATA_DIR"            # 让 llm_rotate.sh 把 openAiBaseUrl 写进【本线隔离目录】
 
-# 🔑 glm-5.2 key
-CLINE_KEY="02_088EE9051AAE4BF0ABFC7130331BF697_c2759d74-49f1-410a-89ea-2cf188ea2f23"
+# 🔑 deepseek-v4-pro-cloud key（2026-12-16 用户令：glm-5.2→deepseek-v4-pro-cloud）
+CLINE_KEY="02_088EE9051AAE4BF0ABFC7130331BF697_e13f4f37-836a-48a5-b149-044c8aa0785e"
 
 CLINE_TIMEOUT=2400              # 单次 opencode 最多 40 分钟（与 designflow/SWE-bench 一致，外部 timeout -k 15 硬杀）
 PUSH_INTERVAL=1800              # 每 30 分钟兜底同步一次（=SLEEP_WAIT；2026-10-06 由 5h 缩短：心跳 >30min 即按卡死处理）
@@ -76,7 +76,7 @@ while true; do
           if llm_pick "$LLM_STATE" "$KEYS_TXT"; then
         env -u http_proxy -u https_proxy -u HTTP_PROXY -u HTTPS_PROXY -u all_proxy -u ALL_PROXY -u ftp_proxy -u FTP_PROXY \
             -u OPENAI_API_KEY -u OPENAI_API_URL -u API_TYPE \
-          timeout -k 15 "$CLINE_TIMEOUT" opencode run --auto -m cxmt/glm-5.2 --dir "$CWD" "$prompt" < /dev/null
+          timeout -k 15 "$CLINE_TIMEOUT" opencode run --auto -m cxmt/deepseek-v4-pro-cloud --dir "$CWD" "$prompt" < /dev/null
           else
             echo "[loop] $(date '+%F %T') !!! 无可用 LLM 候选 → 跳过本轮 cline"
           fi
