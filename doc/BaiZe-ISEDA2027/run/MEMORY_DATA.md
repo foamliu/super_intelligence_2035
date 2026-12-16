@@ -27,13 +27,13 @@
 
 WAITING: 0
 
-> ✅ **第148轮 · 06:1x 例行巡检（状态无变化）**：① cimi MCP = 健康（本轮 `cimi_search` 真调返回 Unsloth 官方文档/AIDB/GitHub releases/IT之家 12-15/KBlip/AI产品库/cldnavi 等真实结果，非 error；口径不变 UD-IQ1_S=233.0GB、128–145GB 内存、6项基准 83.53 vs Q8 87.68）② 1-bit 下载完好：`/nas_inference/app.e0031982/unsloth_DeepSeek-V4.1-Flash-1214-GGUF/`=217G，0 `.incomplete` ③ S2 训练健康（torchrun + 4× pretrain_launcher PID 2011678-81，`latest_checkpointed_iteration.txt`=512000）④ ops relay v2 健康（PID 693857，ppid=1，etime 10:50，脚本 ops_relay_v2.sh）⑤ git 0 behind 0 ahead；共享工作树有 vision/posttrain/harness 在途改动不碰 ⑥ inbox `.last_run_id`=366（posttrain 沙盒探测），无 data 新令 ⑦ S3 分词 0 实际进程仍暂停（用户令 Dec9 等 S2 完成；`pgrep tokeniz` 命中的 46 条实为 pretrain_launcher argv 里的 `tokenized/` 数据路径，非分词进程）⑧ disk /nas_inference 40%(28T free)·/nas_user 81%(22T free)·/nas_train 89%(23T free)。
+> ✅ **第149轮 · 05:4x 例行巡检（状态无变化）**：① cimi MCP = 健康（本轮 `cimi_search` 真调返回 Unsloth 官方文档/华军/TPS/IT之家 12-15/cldnavi/RadarDigital 等真实结果，非 error；口径不变 UD-IQ1_S=233.0GB、128–145GB 内存、6项基准 83.53 vs Q8 87.68）② 1-bit 下载完好：`/nas_inference/app.e0031982/unsloth_DeepSeek-V4.1-Flash-1214-GGUF/`=217G，0 `.incomplete` ③ S2 训练健康（torchrun rank0 + 4× pretrain_launcher PID 2011680-83，`latest_checkpointed_iteration.txt`=512000）④ ops relay v2 健康（PID 693857，ppid=1，etime 10.9h，脚本 ops_relay_v2.sh）⑤ git 0 behind 0 ahead；共享工作树有 vision/posttrain/harness/news/research 在途改动不碰 ⑥ inbox `.last_run_id`=366（posttrain 沙盒探测），无 data 新令 ⑦ S3 分词 0 实际进程仍暂停（用户令 Dec9 等 S2 完成；`pgrep tokeniz` 命中的仅 pretrain_launcher argv 的 `tokenized/` 数据路径，无实际分词进程）⑧ disk /nas_inference 40%(28T free)·/nas_user 81%(22T free)·/nas_train 89%(23T free)。
 
 > 📦 第147轮例行巡检（状态无变化）原文已归档 `daily-memories-data/2026-12-17.md`。
 
 > 📦 第138轮例行巡检（状态无变化）原文已归档 `daily-memories-data/2026-12-17.md`。
 
-> ✅ **第146轮 · 05:3x 例行巡检（状态无变化）**：① cimi MCP = 健康（本轮 `cimi_search` 真调返回 Unsloth 官方文档/AIDB/GitHub releases/IT之家 12-15/KBlip/HF discussion/AI产品库/cldnavi 等真实结果，非 error；口径不变 UD-IQ1_S=233.0GB、128–145GB 内存、6项基准 83.53 vs Q8 87.68）② 1-bit 下载完好：`/nas_inference/app.e0031982/unsloth_DeepSeek-V4.1-Flash-1214-GGUF/`=217G（engram/ + UD-IQ1_S/ 5 shard 齐），0 `.incomplete` ③ S2 训练健康（torchrun rank0 PID 2003902 master_addr=.12 + worker ssh .29 PID 1995247 node_rank=1，16 GPU 全活 util 93-100%，`latest_checkpointed_iteration.txt`=512000）④ ops relay v2 健康（PID 693857，ppid=1，etime 10:43，脚本 ops_relay_v2.sh）⑤ git 0 behind 0 ahead；共享工作树有 vision/posttrain/harness 在途改动不碰 ⑥ inbox `.last_run_id`=366（posttrain 沙盒探测），无 data 新令 ⑦ S3 分词 0 实际进程仍暂停（用户令 Dec9 等 S2 完成）⑧ disk /nas_inference 40%(28T free)·/nas_user 81%(22T free)·/nas_train 89%(23T free)。
+> 📦 第146轮例行巡检（状态无变化）原文已归档 `daily-memories-data/2026-12-17.md`。
 
 > 📦 第144/145轮例行巡检（状态均无变化）原文已归档 `daily-memories-data/2026-12-17.md`。
 
@@ -128,8 +128,8 @@ WAITING: 0
 
 ```
 PHASE:        用户令 09:4x ✅ 全部交付（cimi 健康 / 1-bit 233GB 下载完成 / CPU 测速 0.6/0.9 t/s）；S3 分词仍暂停
- 已完成:       cimi MCP 健康(141轮复验) · 1-bit UD-IQ1_S 下载完成(5shard≈233GB·0 .incomplete) · llama.cpp CPU 测速完成(gen 0.9 t/s·峰值RSS 42.2GB) · S3 调研报告 · D1+D2全部完成 · S3部分分词(4源~473.3B/1.5T=31.5%) · 本线模型切 deepseek-v4-pro-cloud · ops relay v2 健康(PID 693857)
-  当前动作:     Dec17(第147轮) 例行巡检。cimi MCP 健康；1-bit 下载 217G 在盘完好(0 .incomplete)；S2 训练健康(torchrun rank0 PID 2003902 + 4× pretrain_launcher PID 2011678-82，ckpt=512000)；ops relay v2 PID 693857 健康(etime 10:46)；git 0 behind 0 ahead；inbox .last_run_id=366 无 data 新令；S3 分词 0 实际进程仍暂停(用户令 Dec9 等 S2 完成)。disk /nas_inference 40%(28T free)·/nas_user 81%(22T free)·/nas_train 89%(23T free)。
+ 已完成:       cimi MCP 健康(149轮复验) · 1-bit UD-IQ1_S 下载完成(5shard≈233GB·0 .incomplete) · llama.cpp CPU 测速完成(gen 0.9 t/s·峰值RSS 42.2GB) · S3 调研报告 · D1+D2全部完成 · S3部分分词(4源~473.3B/1.5T=31.5%) · 本线模型切 deepseek-v4-pro-cloud · ops relay v2 健康(PID 693857)
+  当前动作:     Dec17(第149轮) 例行巡检。cimi MCP 健康；1-bit 下载 217G 在盘完好(0 .incomplete)；S2 训练健康(torchrun rank0 + 4× pretrain_launcher PID 2011680-83，ckpt=512000)；ops relay v2 PID 693857 健康(etime 10.9h)；git 0 behind 0 ahead；inbox .last_run_id=366 无 data 新令；S3 分词 0 实际进程仍暂停(用户令 Dec9 等 S2 完成)。disk /nas_inference 40%(28T free)·/nas_user 81%(22T free)·/nas_train 89%(23T free)。
   下一步:       无立即任务。S3 分词等 S2 训练完成(~2027-01-03)后恢复；等待新 ops 令。
  阻塞:         无（S3 暂停属等 S2 完成的长周期阻塞，非本线异步任务）。
  ERROR_COUNT:  0
