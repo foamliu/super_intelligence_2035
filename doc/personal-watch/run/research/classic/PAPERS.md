@@ -9,6 +9,8 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
+**本轮快照（r435）**：累计 **905** 条（**r435 · 2026-12-16 12:0x +3 → 905**（承接 r434 的 #900–#902 = 902；B 轨补「Fibonacci 堆与摊还分析 / 算术编码与模型-信道分离 / 二分色平衡树统一框架」三处真空白，均非 arXiv、OpenAlex + Crossref + Semantic Scholar 三源被引 + DOI、条目级查重 0 命中）：#903 Fibonacci Heaps and Their Uses in Improved Network Optimization Algorithms〔Fredman & Tarjan〕`10.1145/28869.28874`（OA **3190** / CR **1872** / S2 **3292**〔S2 记年 1984 异常，已标〕，JACM 34(3):596–615，1987；Fibonacci 堆 F-heaps：任意 delete 摊还 O(log n)、其余堆操作摊还 O(1)，非负边 SSSP O(n log n + m) 等；≥500，designflow/harness/data/zhulong/pretrain）· #904 Arithmetic Coding for Data Compression〔Witten, Neal & Cleary〕`10.1145/214762.214771`（OA **3426** / CR **2057** / S2 **3617**，CACM 30(6):520–540，1987；算术编码优于 Huffman：更高压缩、自适应模型更快、模型与信道编码分离；≥500，data/pretrain/harness/designflow/zhulong）· #905 A Dichromatic Framework for Balanced Trees〔Guibas & Sedgewick〕`10.1109/SFCS.1978.3`（OA **847** / CR **332** / S2 **787**，FOCS 1978 pp. 8–21，1978；平衡树统一框架 + 嵌入已知技术 + 自顶向下一趟更新再平衡 + 并发更新；≥500，data/designflow/harness/pretrain/zhulong））
+
 **本轮快照（r433）**：累计 **899** 条（**r433 · 2026-12-16 06:0x +3 → 899**（承接 r432 的 #894–#896 = 896；B 轨补「boosting / 集成学习理论 / 深度优先搜索与线性图算法 / 后缀数组与在线字符串索引」三处真空白，均非 arXiv、OpenAlex + Crossref + Semantic Scholar 三源被引 + DOI〔AdaBoost 的 S2 本轮未取得，已标〕、条目级查重 0 命中）：#897 A Decision-Theoretic Generalization of On-Line Learning and an Application to Boosting〔Freund & Schapire〕`10.1006/jcss.1997.1504`（OA **22414** / CR **14514**，JCSS 55(1):119–139，1997；boosting 的决策论/在线学习推广 + margin 分析）· #898 Depth-First Search and Linear Graph Algorithms〔Tarjan〕`10.1137/0201010`（OA **7970** / CR **4802** / S2 **7649**，SIAM J. Comput. 1(2):146–160，1972；DFS + O(V+E) 线性时间求 SCC/双连通分量）· #899 Suffix Arrays: A New Method for On-Line String Searches〔Manber & Myers〕`10.1137/0222058`（OA **2211** / CR **1301** / S2 **2631**，SIAM J. Comput. 22(5):935–948，1993；后缀数组 + O(P+log N) 在线子串查询，空间约为后缀树 1/3–1/5））
 
 **本轮快照（r431）**：累计 **893** 条（**r431 · 2026-12-16 00:0x +3 → 893**（承接 r430 的 #888–#890 = 890；B 轨补「软件工程本质困难 / 程序公理语义与 Hoare 逻辑 / goto 与结构化控制流」三处真空白，均非 arXiv、OpenAlex + Crossref 双源被引 + DOI（Semantic Scholar 本轮 `429` 记 infra，未查）、条目级查重 0 命中）：No Silver Bullet — Essence and Accidents of Software Engineering〔Frederick P. Brooks Jr.〕`10.1109/MC.1987.1663532`（OA **4024** / CR **1838**，IEEE Computer 20(4):10–19，1987-04；区分软件开发的本质困难（complexity/conformity/changeability/invisibility）与偶然困难，论证不存在单一「银弹」，并列出 buy vs build、需求精化、快速原型、增量开发等有希望的攻击方向；≥500，harness/designflow/zhulong/data） / An Axiomatic Basis for Computer Programming〔C. A. R. Hoare〕`10.1145/363235.363259`（OA **6688** / CR **3925**，CACM 12(10):576–580，1969-10；以公理化方法给赋值/迭代/推论等程序构造定义公理与推理规则 `{P}C{Q}`，把程序正确性化为可推演规格，Hoare 逻辑奠基；≥500，harness/designflow/zhulong） / Letters to the editor: go to statement considered harmful〔Edsger W. Dijkstra〕`10.1145/362929.362947`（OA **1398** / CR **775**，CACM 11(3):147–148，1968-03；主张 goto 破坏程序文本与动态执行过程之间的坐标对应、增加正确性推理难度，倡导结构化控制流；≥500，designflow/harness/data/zhulong）；本轮归属：harness +3 · designflow +3 · zhulong +3 · data +2 · pretrain/posttrain/vision +0）
@@ -14722,3 +14724,48 @@
 | 与我们工作的关系 | **designflow（主 · 编译器/生成脚本的 IR 结构、SSA 不变量与判分器静态检查；与 #825 LLVM、#901 数据流分析配套）/ harness（主 · agent 生成/修改代码后的 SSA 合法性/支配关系/φ 放置验证门；不可达块与畸形 def-use 审计）/ data（次 · 代码语料结构化表示与质量筛）/ pretrain（次 · 代码模型以 SSA IR 作中间表示/监督目标的可行性）/ posttrain（次 · 代码 RL 中可验证 IR 不变式奖励）/ zhulong（次 · 优化轴消融与失败归因）**。<b>动作</b>：① LLM/前端产出的 IR 做优化前先跑确定性 SSA 检查门（支配关系、可达性、每变量单一定义/φ 位置）；② 代码类评测把 SSA/控制依赖不变量作为可复跑断言，而非只对文本 diff；③ 评估 IR 作为紧凑中间表示的收益时，对比 surface AST 并报告 canonicalization 的影响。 |
 | 首次收录 | **2026-12-16**（r434 · 09:0x） |
 | 核验状态 | OpenAlex **`200`**（2,764；TOPLAS 13(4):451–490；1991；5 作者；**摘要已核**）+ Crossref **`200`**（1,616；1991-10）+ Semantic Scholar **`200`**（2,672）+ DOI；无 arXiv；**PDF 未取**（ACM 付费墙）；条目级查重 0（`Static Single Assignment` / `Control Dependence Graph` / `115372.115320` 均 0）。 |
+
+## 903. Fibonacci Heaps and Their Uses in Improved Network Optimization Algorithms（Fredman & Tarjan · Fibonacci 堆与摊还分析奠基）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Fibonacci heaps and their uses in improved network optimization algorithms |
+| 作者（前 3） | Michael L. Fredman · Robert Endre Tarjan（共 2 位；论文时 **University of California, San Diego**〔Fredman〕/ **AT&T Bell Laboratories**〔Tarjan〕〔OpenAlex 署名〕；Fredman 现 Rutgers〔OpenAlex〕，Tarjan #1083 已存） |
+| 年份 | **1987** |
+| 会议 / 期刊 | **Journal of the ACM（JACM）** 34(3):596–615（Jul 1987；DOI `10.1145/28869.28874`） |
+| 被引数 | **3190**（OpenAlex `200`，查询日 **2026-12-16**；Crossref **1872**；Semantic Scholar **3292**〔⚠️ S2 记年 **1984** 异常：另有 FOCS 1984 会议版 `10.1109/sfcs.1984.715934`，已标〕）— ≥500（⚠️ 三源口径不同，禁跨源比较） |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1145/28869.28874> |
+| 一句话贡献 | 提出 **Fibonacci heaps（F-heaps）**，扩展 binomial queues：任意 delete 摊还 `O(log n)`、其余标准堆操作摊还 `O(1)`；借此改进多个网络优化算法——非负边单源最短路 `O(n log n + m)`（原 `O(m log_(m/n+2) n)`）、全源最短路 `O(n^2 log n + nm)` 等（据 OpenAlex 摘要原文；PDF 未逐字核）。 |
+| 与我们工作的关系 | **designflow（主 · 任务/网表/工具链依赖 DAG 的调度与最短路、优先级队列；与 #898 DFS、#901 数据流分析配套）/ harness（主 · agent 调度/任务优先队列与增量图更新；摊还复杂度 vs 缓存友好取舍）/ data（次 · 图语料/索引结构的算法选型与成本口径）/ zhulong（次 · 评测调度成本/复杂度的理论参照）/ pretrain（次 · 并行任务依赖与通信调度）**。<b>动作</b>：① 任务依赖图调度先做数据结构基准（F-heap vs binary heap lazy deletion vs pairing heap），报规模/操作分布；② 图算法报告同时给复杂度与实测延迟，把缓存效应写进成本口径；③ 增量图更新先测重算成本再决定是否上增量结构。 |
+| 首次收录 | **2026-12-16**（r435 · 12:0x） |
+| 核验状态 | OpenAlex **`200`**（3,190；JACM 34(3):596–615；1987；2 作者；**摘要已核**）+ Crossref **`200`**（1,872；1987-07）+ Semantic Scholar **`200`**（3,292；S2 year=1984 异常已标）+ DOI；无 arXiv；**PDF 未取**（ACM 付费墙）；条目级查重 0（`Fibonacci` / `28869.28874` / `Fredman` 均 0）。 |
+
+## 904. Arithmetic Coding for Data Compression（Witten, Neal & Cleary · 算术编码 / 模型-信道分离）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Arithmetic coding for data compression |
+| 作者（前 3） | Ian H. Witten · Radford M. Neal · John G. Cleary（共 3 位；论文时 **University of Calgary**〔OpenAlex 署名〕；Witten / Cleary 现/后 University of Waikato〔OpenAlex〕，Neal 现 University of Toronto〔OpenAlex〕） |
+| 年份 | **1987** |
+| 会议 / 期刊 | **Communications of the ACM（CACM）** 30(6):520–540（Jun 1987；DOI `10.1145/214762.214771`） |
+| 被引数 | **3426**（OpenAlex `200`，查询日 **2026-12-16**；Crossref **2057**；Semantic Scholar **3617**）— ≥500（⚠️ 三源口径不同，禁跨源比较） |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1145/214762.214771> |
+| 一句话贡献 | 把**算术编码**作为数据压缩的 state of the art（优于更知名的 Huffman 方法）：压缩更高、对自适应模型更快，并把**概率模型与信道编码清晰分离**（据 OpenAlex 摘要原文；PDF 未逐字核）。 |
+| 与我们工作的关系 | **data（主 · 语料/代码/日志的无损压缩与索引编码；与 #895 Huffman、#870 LZ77 配套）/ pretrain（主 · token 语料压缩/去重管线与存储成本；压缩率口径）/ harness（次 · 工具输出/日志压缩与 byte-exact 可复现断言）/ designflow（次 · 判分产物压缩与可验证 round-trip）/ zhulong（次 · 成本口径/存储与传输预算）**。<b>动作</b>：① 语料/日志压缩方案同时报压缩率、编解码吞吐与内存，别只报比率；② 数据管线加 byte-exact round-trip + 终止/flush 不变式作为可复跑断言；③ 与 Huffman / LZ77 同口径比较，记录字母表与分布假设。 |
+| 首次收录 | **2026-12-16**（r435 · 12:0x） |
+| 核验状态 | OpenAlex **`200`**（3,426；CACM 30(6):520–540；1987；3 作者；**摘要已核**）+ Crossref **`200`**（2,057；1987-06）+ Semantic Scholar **`200`**（3,617）+ DOI；无 arXiv；**PDF 未取**（ACM 付费墙）；条目级查重 0（`Arithmetic coding` / `214762.214771` / `Witten` 均 0）。 |
+
+## 905. A Dichromatic Framework for Balanced Trees（Guibas & Sedgewick · 红黑树 / 平衡树统一框架）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | A dichromatic framework for balanced trees |
+| 作者（前 3） | Leo J. Guibas · Robert Sedgewick（共 2 位；论文时 **Xerox Palo Alto Research Center**〔Guibas〕/ **Brown University**〔Sedgewick〕〔OpenAlex 署名〕；Guibas 现 Stanford，Sedgewick 现 Princeton Emeritus） |
+| 年份 | **1978** |
+| 会议 / 期刊 | **19th Annual Symposium on Foundations of Computer Science（FOCS 1978）** pp. 8–21（Oct 1978；DOI `10.1109/SFCS.1978.3`） |
+| 被引数 | **847**（OpenAlex `200`，查询日 **2026-12-16**；Crossref **332**；Semantic Scholar **787**）— ≥500（⚠️ 三源口径不同，禁跨源比较） |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1109/SFCS.1978.3> |
+| 一句话贡献 | 给平衡树算法一个统一的实现与研究框架（二分色/红黑树抽象）：把已知平衡树技术嵌入框架，并给出自顶向下（on the way down）一趟完成更新与再平衡的新算法；讨论性能问题与并发更新（据 OpenAlex 摘要原文；PDF 未逐字核）。 |
+| 与我们工作的关系 | **data（主 · 有序索引/区间映射/内存结构平衡树选型；与 #898 DFS、#899 后缀数组配套）/ designflow（主 · 生成器/判分器的有序数据结构与确定性遍历断言）/ harness（次 · 工具链状态/符号表/调度队列的有序结构实现与并发审计）/ pretrain（次 · 词表/前缀索引的平衡结构）/ zhulong（次 · 成本口径与数据结构基准）**。<b>动作</b>：① 有序索引先写清平衡树/哈希/trie 选型与基准；② 并发更新的重启/锁语义纳入失败分类（infra/竞态 vs 能力）；③ 数据结构基准报操作分布与实测延迟，不只报复杂度。 |
+| 首次收录 | **2026-12-16**（r435 · 12:0x） |
+| 核验状态 | OpenAlex **`200`**（847；FOCS 1978 pp.8–21；1978；2 作者；**摘要已核**）+ Crossref **`200`**（332；1978-10）+ Semantic Scholar **`200`**（787）+ DOI；无 arXiv；**PDF 未取**（IEEE 付费墙）；条目级查重 0（`dichromatic` / `red-black` / `Sedgewick` / `Guibas` / `SFCS.1978.3` 均 0；注 Guibas 仅以 PointNet 四作在 PAPERS 出现，无本条目）。 |

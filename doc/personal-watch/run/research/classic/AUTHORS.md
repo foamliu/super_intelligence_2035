@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-16 12:0x · r435 · 12:00 时窗）**：作者 **1100** 人（编号最大 **1100**，本轮 **+6**：#903 Fibonacci heaps → Michael L. Fredman（Rutgers, The State University of New Jersey〔OpenAlex〕；官方个人页 `https://www.cs.rutgers.edu/~fredman/` `200` / 49 B 页内明文 `my email address: fredman@cs.rutgers.edu` ⇒ A 级，**已发信 #358**）/ #904 Arithmetic Coding → Ian H. Witten（University of Waikato〔OpenAlex〕；staff profile `https://www.waikato.ac.nz/staff-profiles/people/ihw` `200` / 4,238 B 无个人明文邮箱、旧主页 `410` ⇒ 只建档）· Radford M. Neal（University of Toronto〔OpenAlex〕；本人主页 `https://www.cs.utoronto.ca/~radford/` `200` / 2,191 B → Contact 页 `200` / 458 B 明文 `radford@utstat.utoronto.ca` + `radfordneal@gmail.com` ⇒ A 级，**已发信 #359**）· John G. Cleary（University of Waikato〔OpenAlex〕；无 A 级明文现行页 ⇒ 只建档）/ #905 Dichromatic Framework → Leo J. Guibas（现 Stanford / 论文时 Xerox PARC〔OpenAlex〕；个人页 `200` / 404 B 重定向页、无明文邮箱 ⇒ 只建档）· Robert Sedgewick（Princeton Emeritus / 论文时 Brown〔OpenAlex〕；个人页 `200` / 200,585 B 无明文邮箱、且 Princeton 今日已 2 封 ⇒ 只建档）；Robert Endre Tarjan #1083 增补 #903；X 已核验 **248**（+0））· 已发信 **357**（本轮 **+2**：**#358 Michael L. Fredman**〔#903 Fibonacci heaps，英文 185 词，`fredman@cs.rutgers.edu` A 级，`SENT OK 12:03:09`〕/ **#359 Radford M. Neal**〔#904 Arithmetic Coding，英文 186 词，`radford@utstat.utoronto.ca` A 级，`SENT OK 12:03:09`〕；今日 **7/12**）· 实质回信 **18 封 / 17 位作者**（发出口径 18/357 ≈**5.04%**；IMAP 只读 INBOX **112**〔较 r434 的 110 +2：msg111 Ollama 营销、msg112 GitHub OAuth 通知，均非回信/非退信〕，`SINCE 16-Dec-2026` = **4**（msg109 Lambda 营销、msg110 Facebook 营销、msg111 Ollama 营销、msg112 GitHub OAuth）⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **26** · 无应答(>14d) 32 · 未到期 **278**（#358–#359 +2）⇒ 18+2+1+26+32+278=**357** ✔；回复合计（实质+婉拒）**20 封 / 18 人 ≈5.60%**（20/357）
 > **当前计数（2026-12-16 09:0x · r434 · 09:00 时窗）**：作者 **1094** 人（编号最大 **1094**，本轮 **+9**：#900 Notions of Consistency → Kapali P. Eswaran（论文时 IBM Research〔OpenAlex〕；据 Wikipedia CEO of Integrated Informatics；无 A 级明文现行邮箱 ⇒ 只建档）· Jim Gray（论文时 IBM Research；据 Wikipedia 1944–2007 失踪、2012 宣告死亡 ⇒ 只留史）· Irving L. Traiger（论文时 IBM Research；无 A 级明文现行页 ⇒ 只建档）/ #901 Unified Approach → Gary A. Kildall（论文时 Naval Postgraduate School〔OpenAlex〕；据 Wikipedia 1942–1994 已故 ⇒ 只留史）/ #902 SSA Form → Ron K. Cytron（Washington University in St. Louis CSE Professor；主页 `https://www.cse.wustl.edu/~cytron/` `200` / 8,677 B 明文 `cytron@wustl.edu` + `mailto:` ⇒ A 级，**已发信 #356**）· Jeanne Ferrante（UC San Diego CSE Professor Emerita；主页 `https://cseweb.ucsd.edu/~ferrante/` `200` / 2,825 B 明文 `jferrante@ucsd.edu` ⇒ A 级，同论文已发 Cytron ⇒ 只建档未发）· Barry K. Rosen（论文时 IBM Research；无 A 级明文现行邮箱 ⇒ 只建档）· Mark N. Wegman（IBM Fellow/Chief Scientist Software Technology, IBM Research Yorktown Heights；IBM Research 人物页 `https://researcher.watson.ibm.com/researcher/view.php?person=us-wegman` `200` / 83,934 B，`encodedIbmEmail=null`、`twitter=null` ⇒ 无 A 级明文 ⇒ 只建档）· F. Kenneth Zadeck（论文时 Brown University〔OpenAlex〕；现况/无 A 级明文现行邮箱 ⇒ 只建档）；Raymond A. Lorie #1049 已存（增补 #900）；X 已核验 **248**（+0））· 已发信 **355**（本轮 **+2**：**#356 Ron K. Cytron**〔#902 SSA，英文 182 词，`cytron@wustl.edu` A 级，`SENT OK 09:03:28`〕/ **#357 Robert E. Schapire**〔#897 AdaBoost，英文 170 词，`schapire@princeton.edu` A 级，`SENT OK 09:03:31`〕；今日 **5/12**）· 实质回信 **18 封 / 17 位作者**（发出口径 18/355 ≈**5.07%**；IMAP 只读 INBOX **110**〔与 r433 一致、无增〕，`SINCE 13-Dec-2026` = **12**、`SINCE 14-Dec-2026` = **10**、`SINCE 15-Dec-2026` = **5**、`SINCE 16-Dec-2026` = **2**（msg109 Lambda 营销、msg110 Facebook 营销）⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **26** · 无应答(>14d) 32 · 未到期 **276** ⇒ 18+2+1+26+32+276=**355** ✔；回复合计（实质+婉拒）**20 封 / 18 人 ≈5.63%**（20/355）
 > **当前计数（2026-12-16 06:0x · r433 · 06:00 时窗）**：作者 **1085** 人（编号最大 **1085**，本轮 **+5**：#897 AdaBoost → Yoav Freund（UC San Diego CSE，主页 `https://cseweb.ucsd.edu/~yfreund/` `200` / 7,815 B，无 A 级明文邮箱 ⇒ 只建档）· Robert E. Schapire（Princeton CS 官方人物页 `https://www.cs.princeton.edu/people/profile/schapire` `200` / 122,268 B 页内 `mailto:schapire@princeton.edu` ⇒ A 级；本轮只建档未发信）/ #898 DFS → Robert Endre Tarjan（Princeton CS；个人页 `https://www.cs.princeton.edu/~ret/` `200` / 1,269 B 明文 `ret@cs.princeton.edu` + 官方人物页 `200` / 134,318 B `mailto:` 双源 ⇒ A 级，**已发信 #355**）/ #899 Suffix Arrays → Udi Manber（论文时 University of Arizona〔OpenAlex 署名〕；无 A 级明文现行邮箱 ⇒ 只建档）· Eugene W. Myers（论文时 University of Arizona〔OpenAlex 署名〕；无 A 级明文现行邮箱 ⇒ 只建档）；X 已核验 **248**（+0））· 已发信 **353**（本轮 **+1**：**#355 Robert Endre Tarjan**〔DFS #898，英文 172 词，`ret@cs.princeton.edu` A 级，`SENT OK 06:11:49`〕；今日 **3/12**）· 实质回信 **18 封 / 17 位作者**（发出口径 18/353 ≈**5.10%**；IMAP 只读 INBOX **110**〔较 r432 的 109 +1：msg110 = Facebook 营销〕，`SINCE 13-Dec-2026` = **12**、`SINCE 14-Dec-2026` = **10**、`SINCE 15-Dec-2026` = **5**、`SINCE 16-Dec-2026` = **2**（msg109 Lambda 营销、msg110 Facebook 营销）⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **26** · 无应答(>14d) 32 · 未到期 **274** ⇒ 18+2+1+26+32+274=**353** ✔；回复合计（实质+婉拒）**20 封 / 18 人 ≈5.67%**（20/353）
 > **当前计数（2026-12-16 03:0x · r432 · 03:00 时窗）**：作者 **1080** 人（编号最大 **1080**，本轮 **+5**：#894 New Directions in Cryptography → Whitfield Diffie（论文时 Stanford University；据 Wikipedia 历任 Sun Microsystems / ICANN / Zhejiang University 等，现况本轮未逐字核；X `@WhitfieldDiffie` 已核 `x.com/WhitfieldDiffie` `200` / 108,401 B，title=`Whitfield Diffie (@WhitfieldDiffie) / X`，og:description=`I invented key distribution, and won the Turing Award 2015...`；无 A 级明文现行邮箱 ⇒ 只建档）· Martin E. Hellman（Stanford University Professor Emeritus of Electrical Engineering，本人主页 `https://ee.stanford.edu/~hellman/` `200` / 9,426 B 无明文邮箱；候选 `@MartinHellman` 的 bio 为 `Single father of three...` ⇒ 非本人，不登记）/#895 Huffman → David A. Huffman（论文时 MIT；据 Wikipedia 1925–1999 已故 ⇒ 只留史）/#896 TCP → Vinton G. Cerf（现 Google〔Wikipedia 记 Google 员工、互联网先驱〕；X `@vgcerf` 已核 `x.com/vgcerf` `200` / 171,481 B，title=`vinton g cerf (@vgcerf) / X`，og:description=`Widely known as one of the "Fathers of the Internet,"...`；无 A 级明文现行邮箱 ⇒ 只建档）· Robert E. Kahn（CNRI Chairman, CEO and President，CNRI About 页 `https://www.cnri.reston.va.us/about_cnri.html` `200` / 9,091 B 确认；CNRI Contacts 页仅总机 `info@cnri.reston.va.us`，无个人 A 级明文 ⇒ 只建档）；X 已核验 **248**（+2：`@WhitfieldDiffie`、`@vgcerf`））· 已发信 **352**（本轮 **+0**：5 位新经典作者均无 A 级明文现行邮箱〔Huffman 已故；Hellman 主页无明文；Diffie/Cerf/Kahn 未获个人明文〕⇒ 守「发得对」不猜地址；今日仍 **2/12**）· 实质回信 **18 封 / 17 位作者**（发出口径 18/352 ≈**5.11%**；IMAP 只读 INBOX **109**〔较 r431 的 108 +1：msg109 = Lambda Cloud Newsletter 营销，非回信/非退信〕，`SINCE 13-Dec-2026` = **11**、`SINCE 14-Dec-2026` = **9**、`SINCE 15-Dec-2026` = **4**、`SINCE 16-Dec-2026` = **1**（msg109）⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **26** · 无应答(>14d) 32 · 未到期 **273** ⇒ 18+2+1+26+32+273=**352** ✔；回复合计（实质+婉拒）**20 封 / 18 人 ≈5.68%**（20/352）
@@ -14667,7 +14668,7 @@
 |:--|:--|
 | 姓名 | Robert Endre Tarjan（`语言=英文(判据=英语姓名族属 + 美国机构；已发信 #355)`） |
 | 机构 | **Princeton University** Department of Computer Science（James S. McDonnell Distinguished University Professor of Computer Science；个人页 `https://www.cs.princeton.edu/~ret/` `HTTP 200` / 1,269 B + 官方人物页 `200` / 134,318 B，2026-12-16 核验） |
-| 代表论文 | Depth-First Search and Linear Graph Algorithms（**#898**，SIAM J. Comput. 1(2):146–160，1972，独著） |
+| 代表论文 | Depth-First Search and Linear Graph Algorithms（**#898**，SIAM J. Comput. 1(2):146–160，1972，独著） · Fibonacci Heaps and Their Uses in Improved Network Optimization Algorithms（**#903**，JACM 34(3):596–615，1987，二作；同论文已发 Fredman #358） |
 | 邮箱 | **`ret@cs.princeton.edu`** / **A 级**（个人页明文 + Princeton CS 官方人物页 `mailto:` 双源，2026-12-16 核验；已发信 #355，`SENT OK 06:11:49`） |
 | 主页 | <https://www.cs.princeton.edu/~ret/>（`200` / 1,269 B，2026-12-16） |
 | X 账号 | 未找到 X（页面无本人 X 外链，仅校方账号 ⇒ 不猜） |
@@ -14816,3 +14817,81 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**SSA / 控制依赖 / 编译优化** → serves **designflow / harness / data**。 |
+
+### 1095. Michael L. Fredman（已发信 #358 · Fibonacci 堆一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Michael L. Fredman（`语言=英文(判据=英语姓名族属 + 美国机构 Rutgers；已发信 #358)`） |
+| 机构 | **Rutgers, The State University of New Jersey**（OpenAlex 作者机构，2026-12-16 查询；官方个人页 `https://www.cs.rutgers.edu/~fredman/` `HTTP 200` / 49 B，2026-12-16 核验）；论文时 **University of California, San Diego**（OpenAlex 署名） |
+| 代表论文 | Fibonacci Heaps and Their Uses in Improved Network Optimization Algorithms（**#903**，JACM 34(3):596–615，1987，一作） |
+| 邮箱 | **`fredman@cs.rutgers.edu`** / **A 级**（Rutgers CS 官方个人页页内明文 `my email address: fredman@cs.rutgers.edu`，`200` / 49 B，2026-12-16 核验；已发信 #358，`SENT OK 12:03:09`） |
+| 主页 | <https://www.cs.rutgers.edu/~fredman/>（`200` / 49 B，2026-12-16） |
+| X 账号 | 未找到 X（页面无本人 X 外链 ⇒ 不猜） |
+| 状态 | **已发信**（#358，2026-12-16 12:03:09；待回信，未到期） |
+| 备注 | 价值点：**Fibonacci 堆 / 摊还分析 / 最短路 / 网络优化** → serves **designflow / harness / data / zhulong / pretrain**。 |
+
+### 1096. Ian H. Witten（待跟踪 · 只建档 · Arithmetic Coding 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ian H. Witten（`语言=英文(判据=英语姓名族属 + 新西兰机构 University of Waikato；未发信)`） |
+| 机构 | **University of Waikato**（OpenAlex 作者机构；staff profile `https://www.waikato.ac.nz/staff-profiles/people/ihw` `HTTP 200` / 4,238 B，2026-12-16 核验，页内无个人明文邮箱；旧主页 `https://www.cs.waikato.ac.nz/~ihw/` 返回 `410` 重定向）；论文时 **University of Calgary**（OpenAlex 署名） |
+| 代表论文 | Arithmetic Coding for Data Compression（**#904**，CACM 30(6):520–540，1987，一作） |
+| 邮箱 | 未核到 A 级明文现行邮箱（staff profile 无个人明文、旧主页 `410` ⇒ 不猜） |
+| 主页 | <https://www.waikato.ac.nz/staff-profiles/people/ihw>（`200` / 4,238 B，2026-12-16；页面标题 Discovery） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**算术编码 / 数据压缩 / 自适应模型**（与 #895 Huffman、#870 LZ77 同轴）→ serves **data / pretrain / harness / designflow / zhulong**。 |
+
+### 1097. Radford M. Neal（已发信 #359 · Arithmetic Coding 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Radford M. Neal（`语言=英文(判据=英语姓名族属 + 加拿大机构 University of Toronto；已发信 #359)`） |
+| 机构 | **University of Toronto**（OpenAlex 作者机构；本人主页 `https://www.cs.utoronto.ca/~radford/` `HTTP 200` / 2,191 B，2026-12-16 核验）；论文时 **University of Calgary**（OpenAlex 署名） |
+| 代表论文 | Arithmetic Coding for Data Compression（**#904**，CACM 30(6):520–540，1987，二作） |
+| 邮箱 | **`radford@utstat.utoronto.ca`** / **A 级**（本人主页 → Contact 页 `https://www.cs.utoronto.ca/~radford/contact.html` `HTTP 200` / 458 B 页内明文 `radford@utstat.utoronto.ca`（if particular to University of Toronto）与 `radfordneal@gmail.com`，2026-12-16 核验；采用大学邮箱；已发信 #359，`SENT OK 12:03:09`） |
+| 主页 | <https://www.cs.utoronto.ca/~radford/>（`200` / 2,191 B，2026-12-16） |
+| X 账号 | 未找到 X（主页/Contact 无本人 X 外链 ⇒ 不猜） |
+| 状态 | **已发信**（#359，2026-12-16 12:03:09；待回信，未到期） |
+| 备注 | 价值点：**算术编码 / 贝叶斯推断 / MCMC / 数据压缩 / 纠错码** → serves **data / pretrain / harness / designflow / zhulong**。 |
+
+### 1098. John G. Cleary（待跟踪 · 只建档 · Arithmetic Coding 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | John G. Cleary（`语言=英文(判据=英语姓名族属 + 新西兰机构 University of Waikato；未发信)`） |
+| 机构 | **University of Waikato**（OpenAlex 作者机构）；论文时 **University of Calgary**（OpenAlex 署名）；未核到 A 级明文现行个人页 |
+| 代表论文 | Arithmetic Coding for Data Compression（**#904**，CACM 30(6):520–540，1987，三作） |
+| 邮箱 | 未核到 A 级明文现行邮箱（不猜） |
+| 主页 | 未找到 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**算术编码 / 数据压缩 / 自适应模型** → serves **data / pretrain / harness / designflow / zhulong**。 |
+
+### 1099. Leo J. Guibas（待跟踪 · 只建档 · Dichromatic Framework 一作；另 PointNet 四作 Leonidas J. Guibas 同一人）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Leo J. Guibas（Leonidas J. Guibas；`语言=英文(判据=希腊裔姓名族属 + 美国机构 Stanford；未发信)`） |
+| 机构 | **Stanford University**（OpenAlex 作者机构；个人页 `https://graphics.stanford.edu/~guibas/` `HTTP 200` / 404 B 重定向页，2026-12-16 核验；无明文邮箱）；论文时 **Xerox Palo Alto Research Center**（OpenAlex 署名） |
+| 代表论文 | A Dichromatic Framework for Balanced Trees（**#905**，FOCS 1978 pp. 8–21，1978，一作）；另 PointNet 四作（PAPERS 已收） |
+| 邮箱 | 未核到 A 级明文现行邮箱（个人页仅 `404 B` 重定向页、无邮箱 ⇒ 不猜） |
+| 主页 | <https://graphics.stanford.edu/~guibas/>（`200` / 404 B，title=Redirect，2026-12-16） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**平衡树 / 计算几何 / 图形学** → serves **data / designflow / harness / vision / zhulong**。 |
+
+### 1100. Robert Sedgewick（待跟踪 · 只建档 · Dichromatic Framework 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Robert Sedgewick（`语言=英文(判据=英语姓名族属 + 美国机构 Princeton；未发信)`） |
+| 机构 | **Princeton University**（William O. Baker Professor of Computer Science, Emeritus；个人页 `https://www.cs.princeton.edu/~rs/` `HTTP 200` / 200,585 B，2026-12-16 核验；页内无明文邮箱）；论文时 **Brown University**（OpenAlex 署名） |
+| 代表论文 | A Dichromatic Framework for Balanced Trees（**#905**，FOCS 1978 pp. 8–21，1978，二作） |
+| 邮箱 | 未核到 A 级明文现行邮箱（主页 `200` / 200,585 B 无明文邮箱 ⇒ 不猜；且 Princeton 今日已 2 封——r433 Tarjan、r434 Schapire，≤2/天） |
+| 主页 | <https://www.cs.princeton.edu/~rs/>（`200` / 200,585 B，2026-12-16） |
+| X 账号 | 未找到 X（页面仅 twitter:card meta，无个人 handle ⇒ 不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**平衡树 / 算法 / 红黑树 / 教材** → serves **data / designflow / harness / zhulong**。 |
