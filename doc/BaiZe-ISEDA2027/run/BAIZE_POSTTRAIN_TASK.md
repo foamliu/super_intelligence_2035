@@ -1,64 +1,6 @@
 # BAIZE_POSTTRAIN_TASK.md
 
 
-> ## 🔴🔴🔴 用户令 · 2026-12-16（**L2 六集对齐 · 效仿 pretrain llama.cpp + limit 100 + CPU · 找数据 · 与 research 协作 · 目标 = MiniCPM5-2B 水平**）— 最高优先
->
-> **用户原话**：「posttrain 可以先探索在 L2-6 集有效的 SFT/RL 数据集和方法，跟 baseline 相比提升越多越好。如果 posttrain 目前的工作无法体现在 L2-6 集，那就需要改选更张。」
-> 「posttrain 可以效仿 pretrain，用 llama.cpp + limit 100 + CPU 的方式测 L2-6 集，同时通过 web search + hf.co 找数据，也可以跟 research 沟通，让 research 搜寻适用论文，目标先是提升 L2-6 集达到 MiniCPM5-2B 水平。」
->
-> **背景（为什么改）**：posttrain 现有 3 臂对比（SFT 50.91% / DAPO@200upd 58.64% / GRPO-G8@200upd 71.82%，McNemar p=2.4e-6，cheat=0/660）全部是在**自建合成 held-out 集**（200 medium math，seed 20261216 + 20 shared code）上得到的，**从未在任何公开评测集上验证过**。训练数据是 `baize_posttrain_rl_medium_math_data.py` 生成的 2–3 步合成算术题，与 GSM8K / MATH / HumanEval 等分布不一致 ⇒ 这些提升**不能声称可迁移**。用户令：**把评测尺子换成 L2 六集**（与 pretrain 同一把尺子），并以此为目标重新选数据集和方法。
->
-> **一、评测口径（冻结，效仿 pretrain）**
-> - **L2 六集**：GSM8K / MATH / HumanEval / MBPP / BBH(boolean_expressions) / MMLU，**limit=100**，**CPU-only**（`CUDA_VISIBLE_DEVICES=""` nice 19）。
-> - **评测路径效仿 pretrain 的 llama.cpp 版**：
->   - 参考脚本：`run/pretrain/run_minicpm5_2b_l2_llamacpp.sh` + `run/pretrain/minicpm5_2b_l2_llamacpp.py`（llama-server 起在 127.0.0.1:8193，`-t 8 -c 8192 --parallel 2 --temp 0 --top-k 1 --seed 1234`；llama-server 二进制 `/nas_train/app.e0031982/code/llama.cpp/build/bin/llama-server`）。
->   - **⚠️ 已知坑**：pretrain 早期发现 **llama.cpp 的 SSM/Mamba 生成有 bug → 全 0%**，后改用 HF transformers 直跑（`baize_l2_hf_*_direct.py`）。BaiZe-2B 是 **NemotronH（Mamba2-Transformer 混合）架构**，**llama.cpp 能不能正确跑 NemotronH 必须先验证**（最小 smoke：1 题 GSM8K 看输出是否为正常文本）。若 llama.cpp 不行 → **回退 HF transformers 直跑**（与 pretrain L2 同口径，见 `baize_l2_autoqueue_continuous.sh`）。
->   - 评测脚本位置：`BAIZE-ISEDA2027/run/baize_l2_hf_{gsm8k,math,humaneval,mbpp,bbh_direct,mmlu_direct}.py`（**注意**：当前 doc 工作副本里只有 `baize_l2_hf_mmlu_direct.py`，其余 5 个在 `.12`/`.29` 的 `RUN_DIR` 上）。
-> - **判分口径必须与 posttrain 输出的格式对齐**：MATH 期望 `\boxed{}`、GSM8K 期望 `#### N`、HumanEval/MBPP 期望 ```` ```python ```` 代码块。**先跑 1 题 smoke 确认格式能被 L2 判分器接受**，否则会出现"答对了但判 0"。
-> - **每个数字必须带六元组口径**：模型 / harness（llama.cpp 或 HF）/ limit=100 / 是否 thinking / 时间戳 / 落盘路径。
->
-> **二、要测的模型（至少 3 个 ckpt + 1 个参照）**
-> | 模型 | 路径 | 作用 |
-> |:--|:--|:--|
-> | **base** `hf_iter_480000` | `/nas_data/app.e0031982/models/baize2b/hf_iter_480000/` | baseline |
-> | **SFT coldstart final** | `rl_baize2b_runs/baize2b_sft_coldstart/final/` | 冷启动 |
-> | **GRPO-G8@200upd** | `rl_baize2b_runs/baize2b_grpo_g8_medium/global_step_200/` | 当前最优 RL |
-> | **DAPO@200upd** | `rl_baize2b_runs/baize2b_dapo_200upd_medium/global_step_200/` | 对照 |
-> | **MiniCPM5-2B（目标线）** | `/nas_train/app.e0031982/models/MiniCPM5-2B`（或 `pretrain/minicpm5_2b_l1_l2_reference.json` 里的参照值） | **目标水平** |
->
-> **三、目标（用户令逐字）**
-> - **目标先是：把 BaiZe-2B 的 L2 六集提升到 MiniCPM5-2B 水平**（参照 `run/pretrain/minicpm5_2b_l1_l2_reference.json`）。
-> - **跟 baseline 相比提升越多越好**；**如果 posttrain 目前的工作（合成 2–3 步 math）无法体现在 L2 六集 ⇒ 立刻改选更张（换数据集 / 换方法）**，不要继续在自建合成集上刷分。
->
-> **四、找数据（新授权）**
-> - **可以用 web search**（MCP web 搜索）**+ hf.co**（HuggingFace）找适合 SFT/RL 的**公开数据集**：
->   - 数学：GSM8K、MATH、MetaMathQA、NuminaMath、OpenMathInstruct 等
->   - 代码：HumanEval / MBPP / APPS / CodeContests / OpenCodeInstruct 等
->   - 通用推理：BBH 子集、MMLU 相关指令数据
-> - **可以用 `datasets` 库下载**（HF cache 在 `/nas_train/app.e0031982/hf_cache`）；下载前先查本地是否已有。
-> - **污染红线不变**：不能碰 EDA-Eval-PyAether 158 题（`--contam-check` 门禁）；新数据与 L2 评测集之间**要去重**（n-gram 黑名单口径，见 `baize_posttrain_build_eval_ngrams.py`）。
->
-> **五、与 research 线协作**
-> - 可以**给 research 线发需求**：让 research 搜寻**小模型（2B 级）SFT/RL 有效方法**的适用论文（如 DeepSeek-R1 冷启动路线、LIMA 式 SFT 数据配比、GRPO/DAPO 在小模型上的复现、MATH 级数据增强等），获取**可落地的数据配方与超参建议**。
-> - 协作方式：写入 `MEMORY_POSTTRAIN.md` 的「research 需求」段 + 通过 research 线的 inbox 或直接记入其任务书（按各自 AGENTS.md 的交接约定），**不越界改 research 的稿**。
->
-> **六、执行顺序（建议）**
-> 1. **先 smoke**：llama.cpp 能否正确生成 NemotronH（否则用 HF transformers 直跑）+ 1 题每集确认判分格式。
-> 2. **测 baseline 三 ckpt**：base / SFT / GRPO-G8@200upd 在 L2 六集（limit=100）各一遍 → 得到 posttrain 的第一份 L2 六集数字。
-> 3. **判断是否改选更张**：若 SFT/GRPO 在 L2 六集上相对 base **无显著提升** ⇒ **按用户令改数据/方法**（换真实数学数据、补 code reward、补 BBH/MMLU 相关数据等）。
-> 4. **找数据 + research 协作**并行推进（第四、五条）。
-> 5. 每轮唤醒：更新 `MEMORY_POSTTRAIN.md` 顶部状态 + `daily-memories-posttrain/`，落盘 `rl_baize2b_l2_<ckpt>_summary.json`。
->
-> **七、纪律**
-> - **负结果照写**：L2 六集不涨就写不涨。
-> - **口径完整**：每个数字带「模型 / harness / limit / 是否 thinking / 时间戳」。
-> - **cheat_rate=0** 才能当主结果。
-> - **不越界**：不碰 GPU0-3（root）/ GPU6-7（vision）；GPU4-5 归 posttrain；不 kill pretrain。
-> - **不编数据/不估数**：没跑就写 `TODO(BLOCKED: 原因)`。
->
-> **WAITING: 0**
-
-> ## 🔴🔴🔴 用户令 · 2026-12-14 16:5x（**先 SFT 冷启动，再 RL**）— 最高优先
 > ## 🔴🔴🔴 用户令 · 2026-12-14 16:5x（**先 SFT 冷启动，再 RL**）— 最高优先
 >
 > **用户原话**：「因为 baize-2b 是预训练模型，可能需要先 SFT 使其具备初步能力」
