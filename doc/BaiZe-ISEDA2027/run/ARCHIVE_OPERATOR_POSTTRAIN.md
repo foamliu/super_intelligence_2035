@@ -736,3 +736,29 @@ commit 前缀 `posttrain plan:`。
 > - 早先 3.04%/6.84%/43.29% 旧结果不再采用；只认 A0_base_ragfix 45.06%±3.89%。
 > - 矛盾排查：已交付 `reports/report_posttrain_a0a1_caliber_contradiction_audit_zh.html`。
 
+---
+
+### 🔴 §用户令·2026-12-14 14:0x（BaiZe 预训练 ckpt 已就绪 → 启动 RL 优化实验）· 最高优先 · ✅ 已闭合（RL 方法探索主线完成，被 12-16 L2 六集对齐令覆盖）
+
+> **用户原话**：「baize 模型已下载到 /nas_data/app.e0031982/models/baize2b/，先用这个 RL 优化实验，强化数学和编程能力」
+
+> **模型信息**：
+> - 路径：`/nas_data/app.e0031982/models/baize2b/hf_iter_480000/`
+> - 架构：`NemotronHForCausalLM`（Mamba2-Transformer 混合），vLLM 0.33.0 **原生支持**（已验证）
+> - hidden=2048, layers=56, vocab=129408, 4.4GB safetensors
+> - tokenizer: PreTrainedTokenizerFast, **chat_template 已注入**（DeepSeek-V4.1-Flash 同款，全角竖线 `｜` token 与 BaiZe tokenizer 完全匹配）；`chat_template.jinja` + `tokenizer_config.json` 均已更新，vLLM serve 自动加载
+> - iter_480000（pretrain step 480k/700k=68.6%）
+
+> **任务：RL 优化实验，强化数学和编程能力**
+
+> **执行方案**（参考已有 R0/R2 经验）：
+> 1. **先 serve**：vLLM serve BaiZe-2B on GPU4，`--trust-remote-code`（NemotronH 自定义架构）
+> 2. **测基线**：在 EDA-Eval-PyAether 158 用例上测 1-run Pass@1（同口径）。⚠ sandbox .75 可能仍 hung ⇒ 若 sandbox 不可用，先跳过 EDA eval，直接做 RL
+> 3. **RL 训练**：用自写 GRPO loop（`baize_posttrain_rl_grpo_loop.py`，纯 HF+torch 单 GPU），以数学+编程可验证奖励为信号（可验证奖励 VR，不走 proxy reward；anti-cheat 全程开报 cheat_rate）
+> 4. **每步用同一套冻结协议重测**：post-RL vs pre-RL 对比，配对检验
+
+> **GPU 分配**：GPU4-5 可用；🚫 不碰 GPU 0-3（root）/ GPU 6-7（vision）
+> **vLLM venv**：`/tmp/vllm_local_venv`（v0.33.0）或 `/nas_data/app.e0031982/venvs/vllm_serve`
+> **落盘**：`rl_baize2b_math_code_<step>_summary.json` + pertask
+> **关键注意**：NemotronH 混合架构需确认 transformers 梯度回传；chat_template 已注入（全角竖线 token 与 BaiZe tokenizer 完全匹配，`apply_chat_template()` 即可）；负结果照写。
+

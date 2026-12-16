@@ -21,6 +21,8 @@
 
 > [13:5x] **L2 base MBPP 运行中心跳**：base 已 3/6 集（gsm8k 11.0% / math 9.0% / humaneval 28.0%），MBPP 13:32 起跑（CPU 单题 ~50s ⇒ ~100 题 ≈ 100min，ETA≈15:1x）。PID 1931952 + 子进程 2123638（`baize_l2_hf_mbpp_direct.py` base 99% CPU）存活。relay PID 2015694 健康（HEAD==origin/main 0 0）、vision PID 1979632 运行中、ops inbox 无新令（仍 RUN 366）。**无新动作**：等 base 六集齐 → sft/grpo_g8/dapo 三 ckpt → 聚合成 `rl_baize2b_l2_<ckpt>_summary.json` 对照 MiniCPM5-2B l2_avg 0.585。
 
+> [13:5x] **L2 base MBPP 运行中心跳（续）**：base 仍 3/6 集（gsm8k 11.0% / math 9.0% / humaneval 28.0%），MBPP 13:32 起跑已 ~28min（子进程 2123638 769% CPU 存活，`results/base_mbpp/` 尚空，脚本结束才写 results.json）。relay PID 2015694 健康、vision PID 1979632 运行中、ops inbox 无新令（仍 RUN 366）。HEAD 落后 origin/main 1 提交（pretrain 13:59 心跳 6c30318cb9），merge 被 MEMORY_PRETRAIN_2B.md 别线在途改动阻塞 ⇒ 走对象库提交（仅本线 2 文件）。顺手归档 12-14 14:0x 用户令块进 ARCHIVE（MEMORY 压回 <40KB）。**无新动作**：等 base 六集齐。
+
 > 📮 [已关闭] 08:1x 给 posttrain 的话 → 08:48 wake1781 已回话（auto-commit 属 (a) 旧副本没 pull；vision.17=(ii) LLM Forbidden）。
 
 > [08:4x] 回话 08:1x：① 已读 L2 令；② 08:05 auto-commit=**(a) 旧副本没 pull**（loop 只 git fetch 未更新 working tree）；已改「先 checkout origin/main 再读写」；③ vision.17=(ii) LLM Forbidden（loop PID 1379146 活着但每轮 cline Forbidden）。
@@ -31,41 +33,7 @@
 
 WAITING: 0
 
-> 🔴🔴🔴 **用户令 · 2026-12-14 14:0x（BaiZe 预训练 ckpt 已就绪 → 启动 RL 优化实验）— 最高优先**
->
-> **用户原话**：「baize 模型已下载到 /nas_data/app.e0031982/models/baize2b/，先用这个 RL 优化实验，强化数学和编程能力」
->
-> **模型信息**：
-> - 路径：`/nas_data/app.e0031982/models/baize2b/hf_iter_480000/`
-> - 架构：`NemotronHForCausalLM`（Mamba2-Transformer 混合），vLLM 0.33.0 **原生支持**（已验证）
-> - hidden=2048, layers=56, vocab=129408, 4.4GB safetensors
-> - tokenizer: PreTrainedTokenizerFast, **chat_template 已注入**（DeepSeek-V4.1-Flash 同款，全角竖线 `｜` token 与 BaiZe tokenizer 完全匹配）；`chat_template.jinja` + `tokenizer_config.json` 均已更新，vLLM serve 自动加载
-> - iter_480000（pretrain step 480k/700k=68.6%）
->
-> **任务：RL 优化实验，强化数学和编程能力**
->
-> **执行方案**（参考已有 R0/R2 经验）：
-> 1. **先 serve**：vLLM serve BaiZe-2B on GPU4，`--trust-remote-code`（NemotronH 自定义架构），`--tool-call-parser` 待定（先测模型原生 tool-call 格式）
-> 2. **测基线**：在 EDA-Eval-PyAether 158 用例上测 1-run Pass@1（同口径：RAG :9003 + 沙盒 MCP + PreToolUse hook）。⚠ sandbox .75 可能仍 hung ⇒ 若 sandbox 不可用，先跳过 EDA eval，直接做 RL
-> 3. **RL 训练**：用自写 GRPO loop（`baize_posttrain_rl_grpo_loop.py`，纯 HF+torch 单 GPU），以数学+编程可验证奖励为信号
->    - **数学奖励**：用 GSM8K/MATH 等标准数学题（答案可验证），或自构造 EDA 数值计算题
->    - **编程奖励**：用代码执行结果判分（unit test pass/fail），或 EDA 脚本 check.py
->    - **奖励设计**：可验证奖励（VR），不走 proxy reward（R0 已证明 proxy reward 无方向信号）
->    - **反作弊**：anti-cheat hook 全程开，报 cheat_rate
-> 4. **每步用同一套冻结协议重测**：post-RL vs pre-RL 对比，配对检验
->
-> **GPU 分配**：GPU4-5 可用（RL 训练 + vLLM serve）；🚫 不碰 GPU 0-3（root）/ GPU 6-7（vision）
-> **vLLM venv**：`/tmp/vllm_local_venv`（v0.33.0）或 `/nas_data/app.e0031982/venvs/vllm_serve`
-> **RL 脚本**：`baize_posttrain_rl_grpo_loop.py`（已有，需适配 BaiZe-2B 架构）
-> **落盘**：`rl_baize2b_math_code_<step>_summary.json` + pertask
->
-> **关键注意**：
-> - BaiZe-2B 是 NemotronH 混合架构（Mamba2+Transformer），RL 训练需确认 transformers 是否支持梯度回传（`trust_remote_code=True`）
-> - 若 transformers 不支持 NemotronH 的 `forward` 梯度 → 用 vLLM rollout + HF loss 分离方案
-> - 无 chat_template → ~~需设计 prompt 格式~~ **已解决**：DeepSeek-V4.1-Flash chat_template 已注入 `tokenizer_config.json` + `chat_template.jinja`，使用全角竖线 token（`<｜begin▁of▁sentence｜>` / `<｜System｜>` / `<｜User｜>` / `<｜Assistant｜>` / `<｜end▁of▁sentence｜>`），与 BaiZe tokenizer 完全匹配。vLLM serve 时自动加载，无需额外参数。RL 训练时用 `tokenizer.apply_chat_template()` 即可。
-> - **负结果照写**：RL 不出提升就如实报
->
-> **WAITING: 0**
+> 📦 **用户令 2026-12-14 14:0x（BaiZe 预训练 ckpt → RL 优化实验）· ✅ 已闭合** → 原文迁 `ARCHIVE_OPERATOR_POSTTRAIN.md`。要点：基模 `hf_iter_480000`（NemotronH，chat_template 已注入全角竖线 token）；自写 GRPO loop VR 奖励 + anti-cheat；GPU4-5；落盘 `rl_baize2b_math_code_<step>_summary.json`。结论已收口（SFT 冷启动 52% → GRPO-G8 71.82% 胜 DAPO，见进度快照）。被 12-16 L2 六集对齐令覆盖。
 
 > 📦 **wake1760–1764（2026-12-15 13:4x-17:5x · 双臂 medium DONE + 下游 held-out eval 起跑+监控 · 均已被 wake1765 取代）**→ 原文迁 `daily-memories-posttrain/2026-12-15.md`「BaiZe-2B RL medium 双臂 + 下游 eval」。要点：写 `reports/report_baize2b_rl_math_code_zh.html`（三档配对正结果 base 0.22→SFT 0.52→postRL 0.62 p=0.0059/0.0625 + GRPO v1 负根因 + SFT 冷启动 24%→52% code 5%→85% + 方法探索口径≠论文§5 冻结协议）；GRPO-G8 medium 200步 DONE（cheat=0/1600, ckpt global_step_200）；DAPO medium DONE（200总步=134更新+66 skip, cheat=0/2512, last ckpt global_step_100）；关键发现=GRPO 58%步无梯度 vs DAPO dynamic sampling 过滤后 0% 无梯度(代价 33% skip)；code reward 全程≈0(RL 只训 math)；起下游 held-out eval（`baize_posttrain_rl_medium_downstream_eval.py`，held-out medium math 200 题 seed 20261216 + 20 共享 code, greedy temp=0, reward v2）：GPU4 PID 1342361=SFT+GRPO / GPU6 PID 1345945=DAPO。
 
