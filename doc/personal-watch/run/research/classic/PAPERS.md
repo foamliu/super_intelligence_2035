@@ -14677,3 +14677,48 @@
 | 与我们工作的关系 | **data（主 · 全文/子串索引、13-gram 污染黑名单与长文档检索；与 #842 Aho-Corasick、#870 LZ77 配套）/ pretrain（次 · 预训练语料污染检测与去重索引）/ harness（次 · 日志/工具输出快速检索与复现资产索引）/ designflow（次 · 判分日志/产物子串审计）/ zhulong（次 · 索引内存 vs 查询延迟成本口径）**。<b>动作</b>：① 污染黑名单/长文档匹配先建后缀数组（或 FM-index）再按模式长度过滤；② 日志检索/失败归因做离线索引，避免每轮全扫；③ 报告索引内存与查询延迟两项实测，不用定性「高效」代替数字。 |
 | 首次收录 | **2026-12-16**（r433 · 06:0x） |
 | 核验状态 | OpenAlex **`200`**（2,211；SIAM J. Comput. 22(5):935–948；1993；2 作者；**摘要已核**）+ Crossref **`200`**（1,301；1993-10）+ Semantic Scholar **`200`**（2,631）+ DOI；无 arXiv；**PDF 未取**（SIAM 付费墙）；条目级查重 0（`Suffix Arrays` / `0222058` / `Manber` 均 0）。 |
+
+## 900. The Notions of Consistency and Predicate Locks in a Database System（Eswaran, Gray, Lorie & Traiger · 事务一致性与谓词锁 / 严格 2PL 奠基）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | The notions of consistency and predicate locks in a database system |
+| 作者（前 3） | Kapali P. Eswaran · Jim Gray · Raymond A. Lorie（另 Irving L. Traiger，共 4 位；论文时 **IBM Research**〔OpenAlex 署名 IBM (United States)〕） |
+| 年份 | **1976** |
+| 会议 / 期刊 | **Communications of the ACM（CACM）** 19(11):624–633（Nov 1976；DOI `10.1145/360363.360369`） |
+| 被引数 | **2211**（OpenAlex `200`，查询日 **2026-12-16**；Crossref **1301**；Semantic Scholar **2124**）— ≥500（⚠️ 三源口径不同，禁跨源比较） |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1145/360363.360369> |
+| 一句话贡献 | 在数据库系统中定义**事务、一致性与调度**，证明一致性要求「事务释放某个锁后不得再请求新锁」（strict two-phase locking 的语义约束），并主张事务应锁逻辑子集而非物理子集——提出**谓词锁**（predicate locks）及其实用实现（据 OpenAlex 摘要原文；PDF 未逐字核）。 |
+| 与我们工作的关系 | **data（主 · 事务/并发控制与可串行化口径、数据一致性/隔离级别基准；与 #880 System R、#830 ARIES 配套）/ harness（主 · 并发工具调用/共享状态锁协议与「释放后不得再加锁」约束、死锁与可重入审计）/ designflow（次 · 多进程判分/共享资源的隔离与锁顺序断言）/ zhulong（次 · 并发评测/成本口径的一致性假设）/ posttrain（次 · 多 agent 共享环境的事务语义 checklist）**。<b>动作</b>：① 并发评测/数据管线写清隔离级别与「释放后不再取锁」约束，避免隐式竞态；② 共享文件/缓存/DB 的锁协议按逻辑谓词而非物理块声明，并审计锁顺序防死锁；③ 把并发一致性纳入失败分类（infra/竞态 vs 能力），与 #830 ARIES 恢复口径对齐。 |
+| 首次收录 | **2026-12-16**（r434 · 09:0x） |
+| 核验状态 | OpenAlex **`200`**（2,211；CACM 19(11):624–633；1976；4 作者；**摘要已核**）+ Crossref **`200`**（1,301；1976-11）+ Semantic Scholar **`200`**（2,124）+ DOI；无 arXiv；**PDF 未取**（ACM 付费墙）；条目级查重 0（`Notions of Consistency` / `Predicate Locks` / `360363.360369` 均 0）。 |
+
+## 901. A Unified Approach to Global Program Optimization（Kildall · 全局数据流分析 / 优化框架奠基）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | A unified approach to global program optimization |
+| 作者（前 3） | Gary A. Kildall（**独著**；论文时 **Naval Postgraduate School**〔OpenAlex 署名〕；据 Wikipedia 1942–1994 已故） |
+| 年份 | **1973** |
+| 会议 / 期刊 | **Proceedings of the 1st Annual ACM SIGACT-SIGPLAN Symposium on Principles of Programming Languages（POPL '73）** pp. 194–206（DOI `10.1145/512927.512945`） |
+| 被引数 | **1173**（OpenAlex `200`，查询日 **2026-12-16**；Crossref **571**；Semantic Scholar **1053**）— ≥500（⚠️ 三源口径不同，禁跨源比较） |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1145/512927.512945> |
+| 一句话贡献 | 提出统一的**全局程序分析/优化框架**：把常量传播、公共子表达式消除、冗余寄存器载入消除、活跃表达式分析等统一为在程序流图上求不动点，只要给定「optimizing function」即可迭代求解（数据流分析/格上不动点方法的奠基工作，据 OpenAlex 摘要原文；PDF 未逐字核）。 |
+| 与我们工作的关系 | **designflow（主 · 生成器/判分脚本的编译期检查、常量传播与死代码审计；与 #825 LLVM SSA、#902 SSA 配套）/ harness（主 · agent 工具链/编译器型检查的静态分析、不可达/不可终止代码检测）/ data（次 · 代码语料流分析特征与代码质量筛）/ pretrain（次 · 代码模型 IR/静态分析监督信号）/ zhulong（次 · 编译优化轴消融与失败归因）**。<b>动作</b>：① 生成代码/判分器先跑统一数据流分析（常量传播/活跃变量/死代码）再做断言，避免隐含常量分支；② 静态检查结果写入失败归因，区分编译期/工具链问题与模型能力；③ 与 #825 LLVM、#902 SSA 组成「数据流分析 → SSA IR → 优化 pass」轴。 |
+| 首次收录 | **2026-12-16**（r434 · 09:0x） |
+| 核验状态 | OpenAlex **`200`**（1,173；POPL '73 pp.194–206；1973；1 作者；**摘要已核**）+ Crossref **`200`**（571；1973）+ Semantic Scholar **`200`**（1,053）+ DOI；无 arXiv；**PDF 未取**（ACM 付费墙）；条目级查重 0（`Unified Approach to Global` / `512927.512945` / `Kildall` 均 0）；Kildall 据 Wikipedia（`200` / 419,626 B）1942–1994 已故。 |
+
+## 902. Efficiently Computing Static Single Assignment Form and the Control Dependence Graph（Cytron, Ferrante, Rosen, Wegman & Zadeck · SSA 形式与控制依赖图的高效构造）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Efficiently computing static single assignment form and the control dependence graph |
+| 作者（前 3） | Ron K. Cytron · Jeanne Ferrante · Barry K. Rosen（另 Mark N. Wegman · F. Kenneth Zadeck，共 5 位；论文时 **IBM Research - Thomas J. Watson Research Center**〔前四位〕/ **Brown University**〔Zadeck〕〔OpenAlex 署名〕） |
+| 年份 | **1991** |
+| 会议 / 期刊 | **ACM Transactions on Programming Languages and Systems（TOPLAS）** 13(4):451–490（Oct 1991；DOI `10.1145/115372.115320`） |
+| 被引数 | **2764**（OpenAlex `200`，查询日 **2026-12-16**；Crossref **1616**；Semantic Scholar **2672**）— ≥500（⚠️ 三源口径不同，禁跨源比较） |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1145/115372.115320> |
+| 一句话贡献 | 把**静态单赋值（SSA）形式**与**控制依赖图**（control dependence graph）作为数据流/控制流表示，并给出高效构造算法（支配边界放置 φ 节点 + 重命名等），直接影响现代优化编译器 IR 与优化 pass 设计（据 OpenAlex 摘要原文；PDF 未逐字核）。 |
+| 与我们工作的关系 | **designflow（主 · 编译器/生成脚本的 IR 结构、SSA 不变量与判分器静态检查；与 #825 LLVM、#901 数据流分析配套）/ harness（主 · agent 生成/修改代码后的 SSA 合法性/支配关系/φ 放置验证门；不可达块与畸形 def-use 审计）/ data（次 · 代码语料结构化表示与质量筛）/ pretrain（次 · 代码模型以 SSA IR 作中间表示/监督目标的可行性）/ posttrain（次 · 代码 RL 中可验证 IR 不变式奖励）/ zhulong（次 · 优化轴消融与失败归因）**。<b>动作</b>：① LLM/前端产出的 IR 做优化前先跑确定性 SSA 检查门（支配关系、可达性、每变量单一定义/φ 位置）；② 代码类评测把 SSA/控制依赖不变量作为可复跑断言，而非只对文本 diff；③ 评估 IR 作为紧凑中间表示的收益时，对比 surface AST 并报告 canonicalization 的影响。 |
+| 首次收录 | **2026-12-16**（r434 · 09:0x） |
+| 核验状态 | OpenAlex **`200`**（2,764；TOPLAS 13(4):451–490；1991；5 作者；**摘要已核**）+ Crossref **`200`**（1,616；1991-10）+ Semantic Scholar **`200`**（2,672）+ DOI；无 arXiv；**PDF 未取**（ACM 付费墙）；条目级查重 0（`Static Single Assignment` / `Control Dependence Graph` / `115372.115320` 均 0）。 |

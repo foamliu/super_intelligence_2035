@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-16 09:0x · r434 · 09:00 时窗）**：作者 **1094** 人（编号最大 **1094**，本轮 **+9**：#900 Notions of Consistency → Kapali P. Eswaran（论文时 IBM Research〔OpenAlex〕；据 Wikipedia CEO of Integrated Informatics；无 A 级明文现行邮箱 ⇒ 只建档）· Jim Gray（论文时 IBM Research；据 Wikipedia 1944–2007 失踪、2012 宣告死亡 ⇒ 只留史）· Irving L. Traiger（论文时 IBM Research；无 A 级明文现行页 ⇒ 只建档）/ #901 Unified Approach → Gary A. Kildall（论文时 Naval Postgraduate School〔OpenAlex〕；据 Wikipedia 1942–1994 已故 ⇒ 只留史）/ #902 SSA Form → Ron K. Cytron（Washington University in St. Louis CSE Professor；主页 `https://www.cse.wustl.edu/~cytron/` `200` / 8,677 B 明文 `cytron@wustl.edu` + `mailto:` ⇒ A 级，**已发信 #356**）· Jeanne Ferrante（UC San Diego CSE Professor Emerita；主页 `https://cseweb.ucsd.edu/~ferrante/` `200` / 2,825 B 明文 `jferrante@ucsd.edu` ⇒ A 级，同论文已发 Cytron ⇒ 只建档未发）· Barry K. Rosen（论文时 IBM Research；无 A 级明文现行邮箱 ⇒ 只建档）· Mark N. Wegman（IBM Fellow/Chief Scientist Software Technology, IBM Research Yorktown Heights；IBM Research 人物页 `https://researcher.watson.ibm.com/researcher/view.php?person=us-wegman` `200` / 83,934 B，`encodedIbmEmail=null`、`twitter=null` ⇒ 无 A 级明文 ⇒ 只建档）· F. Kenneth Zadeck（论文时 Brown University〔OpenAlex〕；现况/无 A 级明文现行邮箱 ⇒ 只建档）；Raymond A. Lorie #1049 已存（增补 #900）；X 已核验 **248**（+0））· 已发信 **355**（本轮 **+2**：**#356 Ron K. Cytron**〔#902 SSA，英文 182 词，`cytron@wustl.edu` A 级，`SENT OK 09:03:28`〕/ **#357 Robert E. Schapire**〔#897 AdaBoost，英文 170 词，`schapire@princeton.edu` A 级，`SENT OK 09:03:31`〕；今日 **5/12**）· 实质回信 **18 封 / 17 位作者**（发出口径 18/355 ≈**5.07%**；IMAP 只读 INBOX **110**〔与 r433 一致、无增〕，`SINCE 13-Dec-2026` = **12**、`SINCE 14-Dec-2026` = **10**、`SINCE 15-Dec-2026` = **5**、`SINCE 16-Dec-2026` = **2**（msg109 Lambda 营销、msg110 Facebook 营销）⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **26** · 无应答(>14d) 32 · 未到期 **276** ⇒ 18+2+1+26+32+276=**355** ✔；回复合计（实质+婉拒）**20 封 / 18 人 ≈5.63%**（20/355）
 > **当前计数（2026-12-16 06:0x · r433 · 06:00 时窗）**：作者 **1085** 人（编号最大 **1085**，本轮 **+5**：#897 AdaBoost → Yoav Freund（UC San Diego CSE，主页 `https://cseweb.ucsd.edu/~yfreund/` `200` / 7,815 B，无 A 级明文邮箱 ⇒ 只建档）· Robert E. Schapire（Princeton CS 官方人物页 `https://www.cs.princeton.edu/people/profile/schapire` `200` / 122,268 B 页内 `mailto:schapire@princeton.edu` ⇒ A 级；本轮只建档未发信）/ #898 DFS → Robert Endre Tarjan（Princeton CS；个人页 `https://www.cs.princeton.edu/~ret/` `200` / 1,269 B 明文 `ret@cs.princeton.edu` + 官方人物页 `200` / 134,318 B `mailto:` 双源 ⇒ A 级，**已发信 #355**）/ #899 Suffix Arrays → Udi Manber（论文时 University of Arizona〔OpenAlex 署名〕；无 A 级明文现行邮箱 ⇒ 只建档）· Eugene W. Myers（论文时 University of Arizona〔OpenAlex 署名〕；无 A 级明文现行邮箱 ⇒ 只建档）；X 已核验 **248**（+0））· 已发信 **353**（本轮 **+1**：**#355 Robert Endre Tarjan**〔DFS #898，英文 172 词，`ret@cs.princeton.edu` A 级，`SENT OK 06:11:49`〕；今日 **3/12**）· 实质回信 **18 封 / 17 位作者**（发出口径 18/353 ≈**5.10%**；IMAP 只读 INBOX **110**〔较 r432 的 109 +1：msg110 = Facebook 营销〕，`SINCE 13-Dec-2026` = **12**、`SINCE 14-Dec-2026` = **10**、`SINCE 15-Dec-2026` = **5**、`SINCE 16-Dec-2026` = **2**（msg109 Lambda 营销、msg110 Facebook 营销）⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **26** · 无应答(>14d) 32 · 未到期 **274** ⇒ 18+2+1+26+32+274=**353** ✔；回复合计（实质+婉拒）**20 封 / 18 人 ≈5.67%**（20/353）
 > **当前计数（2026-12-16 03:0x · r432 · 03:00 时窗）**：作者 **1080** 人（编号最大 **1080**，本轮 **+5**：#894 New Directions in Cryptography → Whitfield Diffie（论文时 Stanford University；据 Wikipedia 历任 Sun Microsystems / ICANN / Zhejiang University 等，现况本轮未逐字核；X `@WhitfieldDiffie` 已核 `x.com/WhitfieldDiffie` `200` / 108,401 B，title=`Whitfield Diffie (@WhitfieldDiffie) / X`，og:description=`I invented key distribution, and won the Turing Award 2015...`；无 A 级明文现行邮箱 ⇒ 只建档）· Martin E. Hellman（Stanford University Professor Emeritus of Electrical Engineering，本人主页 `https://ee.stanford.edu/~hellman/` `200` / 9,426 B 无明文邮箱；候选 `@MartinHellman` 的 bio 为 `Single father of three...` ⇒ 非本人，不登记）/#895 Huffman → David A. Huffman（论文时 MIT；据 Wikipedia 1925–1999 已故 ⇒ 只留史）/#896 TCP → Vinton G. Cerf（现 Google〔Wikipedia 记 Google 员工、互联网先驱〕；X `@vgcerf` 已核 `x.com/vgcerf` `200` / 171,481 B，title=`vinton g cerf (@vgcerf) / X`，og:description=`Widely known as one of the "Fathers of the Internet,"...`；无 A 级明文现行邮箱 ⇒ 只建档）· Robert E. Kahn（CNRI Chairman, CEO and President，CNRI About 页 `https://www.cnri.reston.va.us/about_cnri.html` `200` / 9,091 B 确认；CNRI Contacts 页仅总机 `info@cnri.reston.va.us`，无个人 A 级明文 ⇒ 只建档）；X 已核验 **248**（+2：`@WhitfieldDiffie`、`@vgcerf`））· 已发信 **352**（本轮 **+0**：5 位新经典作者均无 A 级明文现行邮箱〔Huffman 已故；Hellman 主页无明文；Diffie/Cerf/Kahn 未获个人明文〕⇒ 守「发得对」不猜地址；今日仍 **2/12**）· 实质回信 **18 封 / 17 位作者**（发出口径 18/352 ≈**5.11%**；IMAP 只读 INBOX **109**〔较 r431 的 108 +1：msg109 = Lambda Cloud Newsletter 营销，非回信/非退信〕，`SINCE 13-Dec-2026` = **11**、`SINCE 14-Dec-2026` = **9**、`SINCE 15-Dec-2026` = **4**、`SINCE 16-Dec-2026` = **1**（msg109）⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **26** · 无应答(>14d) 32 · 未到期 **273** ⇒ 18+2+1+26+32+273=**352** ✔；回复合计（实质+婉拒）**20 封 / 18 人 ≈5.68%**（20/352）
 > **当前计数（2026-12-16 00:0x · r431 · 00:00 时窗）**：作者 **1075** 人（编号最大 **1075**，本轮 **+1**：#891 No Silver Bullet → Frederick P. Brooks Jr.〔论文时 IBM / UNC Chapel Hill；据 Wikipedia 2022 逝世 ⇒ 只留史〕/ #892 Axiomatic Basis → C. A. R. Hoare〔#1007 已存不重复，增补 #892，无 A 级明文个人邮箱 ⇒ 只建档〕/ #893 Go To Statement → Edsger W. Dijkstra〔#854 已存不重复，增补 #893，2002 逝世 ⇒ 留史不跟踪〕；X 已核验 **246**（+0））· 已发信 **352**（本轮 **+2**：**#353 Paul Groth**〔#2612.22815，荷兰语称谓+英文 150 词，`p.t.groth@uva.nl` A 级 UvA 官方页明文，`SENT OK 00:07:59`〕/ **#354 Xinhua Xiao**〔#2612.22175，中文 210 汉字，`castwell9527@outlook.com` PDF 首页明文，`SENT OK 00:08:02`〕；今日 **2/12**）· 实质回信 **18 封 / 17 位作者**（发出口径 18/352 ≈**5.11%**；IMAP 只读 INBOX **108**，msg106 退信 #320 / msg107 Medium / msg108 John Ousterhout 回信 #343 均已记 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **26** · 无应答(>14d) 32 · 未到期 **273**（#353–#354 +2）⇒ 18+2+1+26+32+273=**352** ✔；回复合计（实质+婉拒）**20 封 / 18 人 ≈5.68%**（20/352）
@@ -14225,7 +14226,7 @@
 |:--|:--|
 | 姓名 | Raymond A. Lorie（`语言=英文(判据=英语姓名族属 + 美国 IBM 机构；未发信)`） |
 | 机构 | **IBM San Jose Research Laboratory**（论文时；现况本轮未逐字核） |
-| 代表论文 | Access Path Selection in a Relational Database Management System（**#880**，ACM SIGMOD '79，1979，四作） |
+| 代表论文 | Access Path Selection in a Relational Database Management System（**#880**，ACM SIGMOD '79，1979，四作）· The Notions of Consistency and Predicate Locks in a Database System（**#900**，CACM 19(11):624–633，1976，三作） |
 | 邮箱 | 未核（无本机可访问 A 级明文现行邮箱；不猜） |
 | 主页 | 未找到 |
 | X 账号 | 未找到 X（不猜） |
@@ -14647,17 +14648,17 @@
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**boosting / 在线学习 / AdaBoost / margin** → serves **posttrain / harness / data / zhulong / pretrain**。 |
 
-### 1082. Robert E. Schapire（待跟踪 · 只建档 · AdaBoost 二作；A 级邮箱已核未发）
+### 1082. Robert E. Schapire（已发信 #357 · AdaBoost 二作）
 
 | 字段 | 内容 |
 |:--|:--|
-| 姓名 | Robert Elias Schapire（`语言=英文(判据=英语姓名族属 + 美国机构；未发信)`） |
-| 机构 | **Princeton University** Department of Computer Science（官方人物页 `https://www.cs.princeton.edu/people/profile/schapire` `HTTP 200` / 122,268 B，2026-12-16 核验；页面职称 `Lecturer with Rank of Professor`）；论文时 **AT&T Labs**（OpenAlex 署名 AT&T (United States)） |
+| 姓名 | Robert Elias Schapire（`语言=英文(判据=英语姓名族属 + 美国机构；已发信 #357)`） |
+| 机构 | **Princeton University** Department of Computer Science（官方人物页 `https://www.cs.princeton.edu/people/profile/schapire` `HTTP 200` / 122,268 B，2026-12-16 复核；页面职称 `Lecturer with Rank of Professor`）；论文时 **AT&T Labs**（OpenAlex 署名 AT&T (United States)） |
 | 代表论文 | A Decision-Theoretic Generalization of On-Line Learning and an Application to Boosting（**#897**，JCSS 55(1):119–139，1997，二作） |
-| 邮箱 | **`schapire@princeton.edu`** / **A 级**（Princeton CS 官方人物页页内 `mailto:schapire@princeton.edu` 明文，`200` / 122,268 B，2026-12-16；本轮只建档未发信） |
+| 邮箱 | **`schapire@princeton.edu`** / **A 级**（Princeton CS 官方人物页页内 `mailto:schapire@princeton.edu` 明文，`200` / 122,268 B，2026-12-16 复核；已发信 #357，`SENT OK 09:03:31`） |
 | 主页 | <https://www.cs.princeton.edu/people/profile/schapire>（`200` / 122,268 B，2026-12-16） |
 | X 账号 | 未找到 X（页面仅校方账号 `x.com/PrincetonCS`，非本人 ⇒ 不登记） |
-| 状态 | **待跟踪（只建档；A 级邮箱已核，本轮未发）** |
+| 状态 | **已发信**（#357，2026-12-16 09:03:31；待回信，未到期） |
 | 备注 | 价值点：**boosting / 在线学习 / AdaBoost / margin** → serves **posttrain / harness / data / zhulong / pretrain**。 |
 
 ### 1083. Robert Endre Tarjan（已发信 #355 · DFS / 线性图算法奠基）
@@ -14698,3 +14699,120 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**后缀数组 / 字符串匹配 / 序列比对（BLAST）** → serves **data / pretrain / harness / designflow / zhulong**。 |
+
+### 1086. Kapali P. Eswaran（待跟踪 · 只建档 · Notions of Consistency 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kapali P. Eswaran（`语言=英文(判据=南亚/印度裔姓名族属 + 美国机构 IBM；未发信)`） |
+| 机构 | 论文时 **IBM Research**（OpenAlex 署名 IBM (United States)）；据 Wikipedia（`200` / 86,871 B）现任 Integrated Informatics Inc. CEO，为 IBM System R 创始成员之一 |
+| 代表论文 | The Notions of Consistency and Predicate Locks in a Database System（**#900**，CACM 19(11):624–633，1976，一作） |
+| 邮箱 | 未核到 A 级明文现行邮箱（不猜） |
+| 主页 | 未找到（未获得可核验本人页） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**事务 / 一致性 / 谓词锁 / System R** → serves **data / harness / designflow / zhulong**。 |
+
+### 1087. Jim Gray（只留史 · Notions of Consistency 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | James Nicholas Gray（Jim Gray；`语言=英文(判据=英语姓名族属 + 美国机构；只留史)`） |
+| 机构 | 论文时 **IBM Research**（OpenAlex 署名 IBM (United States)）；后 Tandem / DEC / Microsoft；1998 图灵奖 |
+| 代表论文 | The Notions of Consistency and Predicate Locks in a Database System（**#900**，CACM 19(11):624–633，1976，二作） |
+| 邮箱 | 不适用（据 Wikipedia `200` / 242,336 B：1944-01-12 生，2007-01-28 失踪，2012-01-28 宣告死亡 ⇒ 只留史） |
+| 主页 | 不适用 |
+| X 账号 | 不适用 |
+| 状态 | **只留史** |
+| 备注 | 价值点：**数据库事务处理 / 一致性** → serves **data / harness / zhulong**。 |
+
+### 1088. Irving L. Traiger（待跟踪 · 只建档 · Notions of Consistency 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Irving L. Traiger（`语言=英文(判据=英语姓名族属 + 美国机构 IBM；未发信)`） |
+| 机构 | 论文时 **IBM Research**（OpenAlex 署名 IBM (United States)）；本轮 IBM Research 现员页未找到其独立人物页（`us-traiger` 404） |
+| 代表论文 | The Notions of Consistency and Predicate Locks in a Database System（**#900**，CACM 19(11):624–633，1976，四作） |
+| 邮箱 | 未核到 A 级明文现行邮箱（不猜） |
+| 主页 | 未找到 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**事务 / 锁 / 谓词锁 / 存储系统** → serves **data / harness / designflow**。 |
+
+### 1089. Gary A. Kildall（只留史 · Unified Approach 独著）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Gary Arlen Kildall（`语言=英文(判据=英语姓名族属 + 美国机构；只留史)`） |
+| 机构 | 论文时 **Naval Postgraduate School**（OpenAlex 署名）；后 Digital Research 创始人（CP/M 作者）；据 Wikipedia（`200` / 419,626 B）1942-05-19 – 1994-07-11 已故 |
+| 代表论文 | A Unified Approach to Global Program Optimization（**#901**，POPL '73 pp.194–206，1973，独著） |
+| 邮箱 | 不适用（已故 ⇒ 只留史） |
+| 主页 | 不适用 |
+| X 账号 | 不适用 |
+| 状态 | **只留史** |
+| 备注 | 价值点：**数据流分析 / 全局程序优化 / 编译器** → serves **designflow / harness / data / pretrain / zhulong**。 |
+
+### 1090. Ron K. Cytron（已发信 #356 · SSA Form 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ron K. Cytron（`语言=英文(判据=英语姓名族属 + 美国机构 WUSTL；已发信 #356)`） |
+| 机构 | **Washington University in St. Louis** Department of Computer Science and Engineering（Professor；主页 `https://www.cse.wustl.edu/~cytron/` `HTTP 200` / 8,677 B，2026-12-16 核验）；论文时 **IBM Research - Thomas J. Watson Research Center**（OpenAlex 署名） |
+| 代表论文 | Efficiently Computing Static Single Assignment Form and the Control Dependence Graph（**#902**，ACM TOPLAS 13(4):451–490，1991，一作） |
+| 邮箱 | **`cytron@wustl.edu`** / **A 级**（本人 WUSTL CSE 主页页内明文 + `mailto:cytron@wustl.edu`，`200` / 8,677 B，2026-12-16 核验；已发信 #356，`SENT OK 09:03:28`） |
+| 主页 | <https://www.cse.wustl.edu/~cytron/>（`200` / 8,677 B，2026-12-16） |
+| X 账号 | 未找到 X（主页无本人 X 外链 ⇒ 不猜） |
+| 状态 | **已发信**（#356，2026-12-16 09:03:28；待回信，未到期） |
+| 备注 | 价值点：**SSA / 控制依赖图 / 编译器 IR / program analysis** → serves **designflow / harness / data / pretrain / posttrain / zhulong**。 |
+
+### 1091. Jeanne Ferrante（待跟踪 · 只建档 · SSA Form 二作；A 级邮箱已核未发）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jeanne Ferrante（`语言=英文(判据=英语姓名族属 + 美国机构 UCSD；未发信)`） |
+| 机构 | **University of California, San Diego（UCSD）** Department of Computer Science and Engineering（Professor Emerita；主页 `https://cseweb.ucsd.edu/~ferrante/` `HTTP 200` / 2,825 B，2026-12-16 核验）；论文时 **IBM Research**（OpenAlex 署名） |
+| 代表论文 | Efficiently Computing Static Single Assignment Form and the Control Dependence Graph（**#902**，ACM TOPLAS 13(4):451–490，1991，二作） |
+| 邮箱 | **`jferrante@ucsd.edu`** / **A 级**（本人 UCSD 主页页内明文 `jferrante@ucsd.edu` 两处，`200` / 2,825 B，2026-12-16 核验；同论文已发 Cytron #356 ⇒ 本轮只建档未发） |
+| 主页 | <https://cseweb.ucsd.edu/~ferrante/>（`200` / 2,825 B，2026-12-16） |
+| X 账号 | 未找到 X（主页无本人 X 外链 ⇒ 不猜） |
+| 状态 | **待跟踪（只建档；A 级邮箱已核，同论文已发 #356）** |
+| 备注 | 价值点：**SSA / 控制依赖图 / 编译优化 / 并行化** → serves **designflow / harness / data / zhulong**。 |
+
+### 1092. Barry K. Rosen（待跟踪 · 只建档 · SSA Form 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Barry K. Rosen（`语言=英文(判据=英语姓名族属 + 美国机构 IBM；未发信)`） |
+| 机构 | 论文时 **IBM Research**（OpenAlex 署名 IBM Research - Thomas J. Watson Research Center）；IBM 现员页 `us-rosen` 404，未核到个人现行页 |
+| 代表论文 | Efficiently Computing Static Single Assignment Form and the Control Dependence Graph（**#902**，ACM TOPLAS 13(4):451–490，1991，三作） |
+| 邮箱 | 未核到 A 级明文现行邮箱（不猜） |
+| 主页 | 未找到 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**编译器优化 / 数据流 / SSA** → serves **designflow / harness / data**。 |
+
+### 1093. Mark N. Wegman（待跟踪 · 只建档 · SSA Form 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mark N. Wegman（`语言=英文(判据=英语姓名族属 + 美国机构 IBM；未发信)`） |
+| 机构 | **IBM Research - Yorktown Heights**（IBM Fellow / Chief Scientist Software Technology；IBM Research 人物页 `https://researcher.watson.ibm.com/researcher/view.php?person=us-wegman` `HTTP 200` / 83,934 B，2026-12-16 核验；页面 `encodedIbmEmail: null`、`twitter: null`）；论文时 IBM Research |
+| 代表论文 | Efficiently Computing Static Single Assignment Form and the Control Dependence Graph（**#902**，ACM TOPLAS 13(4):451–490，1991，四作） |
+| 邮箱 | 未核到 A 级明文（IBM 人物页无明文邮箱，`encodedIbmEmail=null` ⇒ 不猜） |
+| 主页 | <https://researcher.watson.ibm.com/researcher/view.php?person=us-wegman>（`200` / 83,934 B，2026-12-16） |
+| X 账号 | 未找到 X（页面 `twitter: null` ⇒ 不登记） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**SSA / 编译器 / 通用哈希 / 数据压缩** → serves **designflow / harness / data / pretrain / posttrain**。 |
+
+### 1094. F. Kenneth Zadeck（待跟踪 · 只建档 · SSA Form 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Frank Kenneth Zadeck（F. Kenneth Zadeck；`语言=英文(判据=英语姓名族属 + 美国机构 Brown；未发信)`） |
+| 机构 | 论文时 **Brown University**（OpenAlex 署名）；现况未逐字核（Brown CS 个人页本轮 404） |
+| 代表论文 | Efficiently Computing Static Single Assignment Form and the Control Dependence Graph（**#902**，ACM TOPLAS 13(4):451–490，1991，五作） |
+| 邮箱 | 未核到 A 级明文现行邮箱（不猜） |
+| 主页 | 未找到（Brown 旧路径 404） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**SSA / 控制依赖 / 编译优化** → serves **designflow / harness / data**。 |

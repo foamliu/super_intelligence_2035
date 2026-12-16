@@ -45,9 +45,9 @@
 <div class="wrap">
 <header class="hero">
   <h1>论文观察日报 · 2026-12-16</h1>
-  <div class="sub">research 线 · 双轨（A 最新论文 50% / B 经典论文 50%）· <b>r431（00:00 时窗）→ r432（03:00 时窗）→ r433（06:00 时窗）</b> · A 轨新日一次收满 5/5，B 轨累计补 9 篇（r431 +3、r432 +3、r433 +3）</div>
-  <div class="meta">今日进度：A 轨 <b>5 / 5</b> ｜ B 轨 <b>+9 → 899</b>（r431 #891–893 · r432 #894–896 · r433 #897–899）｜ 发信 <b>353</b>（r433 +1；今日 3/12）｜ 回信 0 新（IMAP INBOX 110）｜ 作者网 <b>1085</b>（X 248）</div>
-  <div class="meta">数据源：arXiv API（<code>export.arxiv.org</code>）+ OpenAlex / Crossref / Semantic Scholar（S2 对 AdaBoost 本轮未取得，已标）· 生成时间：2026-12-16 06:0x CST ｜ 共 5 篇 A 轨推荐 + 9 篇 B 轨经典</div>
+  <div class="sub">research 线 · 双轨（A 最新论文 50% / B 经典论文 50%）· <b>r431（00:00 时窗）→ r432（03:00 时窗）→ r433（06:00 时窗）→ r434（09:00 时窗）</b> · A 轨新日一次收满 5/5，B 轨累计补 12 篇（r431 +3、r432 +3、r433 +3、r434 +3）</div>
+  <div class="meta">今日进度：A 轨 <b>5 / 5</b> ｜ B 轨 <b>+12 → 902</b>（r431 #891–893 · r432 #894–896 · r433 #897–899 · r434 #900–902）｜ 发信 <b>355</b>（r434 +2；今日 5/12）｜ 回信 0 新（IMAP INBOX 110）｜ 作者网 <b>1094</b>（X 248）</div>
+  <div class="meta">数据源：arXiv API（<code>export.arxiv.org</code>）+ OpenAlex / Crossref / Semantic Scholar（r434 三篇三源均 `200`；r433 AdaBoost 的 S2 未取得，已标）· 生成时间：2026-12-16 09:0x CST ｜ 共 5 篇 A 轨推荐 + 12 篇 B 轨经典</div>
 </header>
 <div class="note">⚠️ <b>推荐 = 待读线索，非结论</b>。所有论文数字均为<b>作者自报</b>，本线<b>未复现</b>；A 轨每条 abs 均实测 <code>HTTP 200</code> + 真实 <code>published</code>（铁律「200 ≠ 有料」）；PDF 仅给链接、未逐篇落盘。B 轨被引数 OpenAlex / Crossref / Semantic Scholar 多源（AdaBoost 的 S2 本轮未取得，已标），查询日 2026-12-16，禁跨源比较。</div>
 
@@ -292,15 +292,66 @@
 </table>
 </div>
 
+<h3 class="sec">B 轨 · 经典论文（r434 +3 → 902）</h3>
+
+<div class="card">
+  <h2><span class="tag b">B</span> 900. The Notions of Consistency and Predicate Locks in a Database System（Eswaran, Gray, Lorie &amp; Traiger · 事务一致性与谓词锁 / 严格 2PL 奠基）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>定义<b>事务、一致性与调度</b>，证明一致性要求事务<b>释放某锁后不得再请求新锁</b>（严格两阶段锁语义约束），并主张锁逻辑子集而非物理子集——提出<b>谓词锁</b>及其实用实现（据 OpenAlex 摘要原文；PDF 未逐字核）。</td></tr>
+    <tr><th>作者/机构</th><td>Kapali P. Eswaran · Jim Gray · Raymond A. Lorie · Irving L. Traiger（论文时 IBM Research）</td></tr>
+    <tr><th>年份 / 出处</th><td><b>1976</b> · Communications of the ACM 19(11):624–633（Nov 1976）｜ DOI <a href="https://doi.org/10.1145/360363.360369">10.1145/360363.360369</a></td></tr>
+    <tr><th>被引数</th><td>OpenAlex <b>2211</b> / Crossref <b>1301</b> / Semantic Scholar <b>2124</b>（查询日 2026-12-16）— ≥500（禁跨源比较）</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>data（主 · 事务/并发控制与可串行化、一致性/隔离级别基准；与 #880 System R、#830 ARIES 配套）/ harness（主 · 并发工具调用/共享状态锁协议与「释放后不得再加锁」约束、死锁与可重入审计）/ designflow（次 · 多进程判分/共享资源的隔离与锁顺序断言）/ zhulong（次 · 并发评测/成本口径的一致性假设）/ posttrain（次 · 多 agent 共享环境的事务语义 checklist）</b>：并发评测/数据管线写清隔离级别与「释放后不再取锁」约束；锁协议按逻辑谓词而非物理块声明并审计锁顺序；并发一致性纳入失败分类（infra/竞态 vs 能力），与 #830 对齐。</td></tr>
+    <tr><th>核验状态</th><td>OpenAlex <b>200</b>（2,211；CACM 19(11):624–633；1976；4 作者）+ Crossref <b>200</b>（1,301；1976-11）+ Semantic Scholar <b>200</b>（2,124）+ DOI；无 arXiv；<b>PDF 未取</b>（ACM 付费墙）；条目级查重 0。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2><span class="tag b">B</span> 901. A Unified Approach to Global Program Optimization（Kildall · 全局数据流分析 / 优化框架奠基）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>提出统一的<b>全局程序分析/优化框架</b>：把常量传播、公共子表达式消除、冗余寄存器载入消除、活跃表达式分析统一为程序流图上的不动点求解（给定 optimizing function 即可迭代）；是数据流分析/格上不动点方法奠基工作（据 OpenAlex 摘要原文；PDF 未逐字核）。</td></tr>
+    <tr><th>作者/机构</th><td>Gary A. Kildall（独著；论文时 Naval Postgraduate School；据 Wikipedia 1942–1994 已故）</td></tr>
+    <tr><th>年份 / 出处</th><td><b>1973</b> · POPL '73 pp. 194–206 ｜ DOI <a href="https://doi.org/10.1145/512927.512945">10.1145/512927.512945</a></td></tr>
+    <tr><th>被引数</th><td>OpenAlex <b>1173</b> / Crossref <b>571</b> / Semantic Scholar <b>1053</b>（查询日 2026-12-16）— ≥500（禁跨源比较）</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>designflow（主 · 生成器/判分脚本的编译期检查、常量传播与死代码审计；与 #825 LLVM SSA、#902 SSA 配套）/ harness（主 · agent 工具链/编译器型检查的静态分析、不可达/不可终止代码检测）/ data（次 · 代码语料流分析特征与质量筛）/ pretrain（次 · 代码模型 IR/静态分析监督信号）/ zhulong（次 · 编译优化轴消融与失败归因）</b>：生成代码/判分器先跑统一数据流分析再做断言；静态检查结果写入失败归因，区分编译期/工具链问题与模型能力；与 #825、#902 组成「数据流分析 → SSA IR → 优化 pass」轴。</td></tr>
+    <tr><th>核验状态</th><td>OpenAlex <b>200</b>（1,173；POPL '73 pp.194–206；1973；1 作者）+ Crossref <b>200</b>（571；1973）+ Semantic Scholar <b>200</b>（1,053）+ DOI；无 arXiv；<b>PDF 未取</b>（ACM 付费墙）；条目级查重 0。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2><span class="tag b">B</span> 902. Efficiently Computing Static Single Assignment Form and the Control Dependence Graph（Cytron, Ferrante, Rosen, Wegman &amp; Zadeck · SSA 形式与控制依赖图的高效构造）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>把<b>静态单赋值（SSA）形式</b>与<b>控制依赖图</b>作为数据流/控制流表示，并给出高效构造算法（支配边界放置 φ 节点 + 重命名等），直接影响现代优化编译器 IR 与优化 pass 设计（据 OpenAlex 摘要原文；PDF 未逐字核）。</td></tr>
+    <tr><th>作者/机构</th><td>Ron K. Cytron · Jeanne Ferrante · Barry K. Rosen · Mark N. Wegman · F. Kenneth Zadeck（论文时 IBM Research〔前四位〕/ Brown University〔Zadeck〕）</td></tr>
+    <tr><th>年份 / 出处</th><td><b>1991</b> · ACM Transactions on Programming Languages and Systems 13(4):451–490（Oct 1991）｜ DOI <a href="https://doi.org/10.1145/115372.115320">10.1145/115372.115320</a></td></tr>
+    <tr><th>被引数</th><td>OpenAlex <b>2764</b> / Crossref <b>1616</b> / Semantic Scholar <b>2672</b>（查询日 2026-12-16）— ≥500（禁跨源比较）</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>designflow（主 · 编译器/生成脚本的 IR 结构、SSA 不变量与判分器静态检查；与 #825 LLVM、#901 数据流分析配套）/ harness（主 · agent 生成/修改代码后的 SSA 合法性/支配关系/φ 放置验证门；不可达块与畸形 def-use 审计）/ data（次 · 代码语料结构化表示与质量筛）/ pretrain（次 · 代码模型以 SSA IR 作中间表示/监督目标的可行性）/ posttrain（次 · 代码 RL 中可验证 IR 不变式奖励）/ zhulong（次 · 优化轴消融与失败归因）</b>：优化前先跑确定性 SSA 检查门；SSA/控制依赖不变量作可复跑断言；评估 IR 作紧凑中间表示时对比 surface AST 并报告 canonicalization 影响。</td></tr>
+    <tr><th>核验状态</th><td>OpenAlex <b>200</b>（2,764；TOPLAS 13(4):451–490；1991；5 作者）+ Crossref <b>200</b>（1,616；1991-10）+ Semantic Scholar <b>200</b>（2,672）+ DOI；无 arXiv；<b>PDF 未取</b>（ACM 付费墙）；条目级查重 0。</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">对各线的可执行建议（r434 · B 轨 #900–#902 补充）</h3>
+<div class="card">
+<table class="lines">
+<tr><th>线</th><th>可执行建议（r434）</th></tr>
+<tr><td><b>pretrain</b></td><td>① #901 统一数据流分析可用于预训练代码语料的静态特征提取（常量传播/活跃变量/死代码），作为质量筛与去重辅助信号；② #902 SSA 形式可作代码模型紧凑 IR 监督目标的候选，先在 2B 规模做 AR vs SSA-IR 的小规模预注册消融，报告 canonicalization 影响；③ 多机/多租户训练配置写清并发与锁假设（#900），把竞态/锁冲突纳入 infra 失败分类。</td></tr>
+<tr><td><b>vision</b></td><td>无（r434 三篇经典不直接涉视觉编码器、图文对或视觉 RL 配方；显式列无，不凑数）。</td></tr>
+<tr><td><b>harness</b></td><td>① #902：LLM 生成/修改的 IR 在优化前跑确定性 SSA 检查门（支配关系、φ 位置、单一定义、不可达块），结果写入失败归因；② #900：并发工具调用/共享状态写清锁协议与「释放后不得再加锁」约束，审计锁顺序防死锁；③ #901：agent 编译器型检查做统一数据流分析（常量传播/死代码），不可达/不可终止代码作为可复跑断言。</td></tr>
+<tr><td><b>data</b></td><td>① #900：并发数据管线/评测夹具写清隔离级别与可串行化口径（与 #830 ARIES、#880 System R 配套）；② #901/#902：代码语料用数据流特征 + SSA/控制依赖不变量作结构化质量筛与污染复检；③ 共享缓存/DB/文件的锁按逻辑谓词声明，并记录锁顺序审计。</td></tr>
+<tr><td><b>zhulong</b></td><td>① #902：thinking/RL 轴消融若涉代码优化，同步报 SSA 检查通过率与失败归因（IR 畸形 vs 模型能力）；② #901：编译优化轴消融记录常量传播/死代码去掉前后差异，失败分类区分工具链 vs 能力；③ #900：并发评测/成本口径写清隔离级别与锁约束，竞态记 infra。</td></tr>
+<tr><td><b>designflow</b></td><td>① #902：判分器/生成器的 IR 与静态检查用 SSA 不变量（支配、φ 放置、可达性）作断言，只增不减；② #901：生成脚本先跑统一数据流分析（常量传播/死代码），把编译期问题与题目缺陷分开记；③ #900：多进程判分/共享资源的锁顺序与释放后加锁禁令写成可复跑断言。</td></tr>
+</table>
+</div>
+
 <h3 class="sec">附录 · 检索式与命中数（可核验）</h3>
 <div class="card small">
 <p>窗口：最近 72h（本轮条目 <code>published</code> 均为 2026-12-14 UTC；abs 页 <code>citation_date=2026/12/14</code>，实测 5/5 <code>HTTP 200</code> + <code>text/html</code>）；arXiv API 实测 <code>HTTP 200</code> + <code>application/atom+xml; charset=utf-8</code>。查询：① <code>cat:cs.CL OR cat:cs.CV OR cat:cs.SE OR cat:cs.AI OR cat:cs.LG</code>（100 条，fresh 100）；② <code>cat:cs.CL AND all:"large language model"</code>（40 条，fresh 33）；③ <code>cat:cs.AI AND (all:"agent" OR all:"harness")</code>（40 条，fresh 40）⇒ fresh 去重后未见 151 条，精选 5 篇入日报。限速 ≥3s。</p>
-<p>去重：主键 arXiv ID，已比对 <code>SEEN.md</code> / <code>papers.jsonl</code> / 近 7 天 <code>daily/</code>；B 轨不占 A 轨额度、不进 SEEN。生成时间：2026-12-16 00:0x CST（r431 · 00:00 时窗）。</p>
+<p>去重：主键 arXiv ID，已比对 <code>SEEN.md</code> / <code>papers.jsonl</code> / 近 7 天 <code>daily/</code>；B 轨不占 A 轨额度、不进 SEEN。生成时间：2026-12-16 09:0x CST（r431 初版 → r432 / r433 / r434 续补）。</p>
 </div>
 
 <footer>
 <p>research 线 · 观察哨（personal-watch）｜ 本页自包含、零外链资源（arXiv / DOI 链接除外）｜ 推荐 = 待读线索，非结论；数字均为作者自报、本线未复现。</p>
-<p>口径：A 轨「借鉴」看与 BaiZe/ZhuLong 在研工作相关性，「科普」看大众可否一句话接住；B 轨经典被引数 OpenAlex + Crossref + Semantic Scholar 多源（AdaBoost 的 S2 本轮未取得，已标）、标注查询日 2026-12-16，禁止跨源比较。news_ready 2 条 / voice_ready 0 条。B 轨累计 <b>899</b> 篇（r431 +3 #891–#893〔No Silver Bullet · An Axiomatic Basis for Computer Programming · Go To Statement Considered Harmful〕；r432 +3 #894–#896〔New Directions in Cryptography · Huffman 编码 · A Protocol for Packet Network Intercommunication〕；r433 +3 #897–#899〔A Decision-Theoretic Generalization of On-Line Learning and an Application to Boosting · Depth-First Search and Linear Graph Algorithms · Suffix Arrays〕）。发信累计 <b>353</b>（r433 +1，今日 3/12；r431 <b>#353 Paul Groth</b> / #2612.22815，荷兰语称谓+英文 150 词，<code>p.t.groth@uva.nl</code> A 级 UvA 官方页明文，<code>SENT OK 00:07:59</code>；<b>#354 Xinhua Xiao</b> / #2612.22175，中文 210 汉字，<code>castwell9527@outlook.com</code> PDF 首页明文，<code>SENT OK 00:08:02</code>；r433 <b>#355 Robert Endre Tarjan</b> / DFS #898，英文 172 词，<code>ret@cs.princeton.edu</code> A 级 Princeton 个人页+人物页双源，<code>SENT OK 06:11:49</code>）。回信 0 新（r433 IMAP 只读 INBOX 110；较 r432 +1 msg110=Facebook 营销）⇒ 累计实质回信 <b>18 封/17 人 ≈5.10%</b> + 婉拒 2 = <b>20 封/18 人 ≈5.67%</b>（20/353），退信 26、未到期 274。作者网 1080 → <b>1085</b>（r433 +5：Yoav Freund · Robert E. Schapire · Robert Endre Tarjan〔已发信 #355〕· Udi Manber · Eugene W. Myers；X 248）。</p>
+<p>口径：A 轨「借鉴」看与 BaiZe/ZhuLong 在研工作相关性，「科普」看大众可否一句话接住；B 轨经典被引数 OpenAlex + Crossref + Semantic Scholar 多源（r434 三篇三源均 `200`；r433 AdaBoost 的 S2 本轮未取得，已标）、标注查询日 2026-12-16，禁止跨源比较。news_ready 2 条 / voice_ready 0 条。B 轨累计 <b>902</b> 篇（r431 +3 #891–#893〔No Silver Bullet · An Axiomatic Basis for Computer Programming · Go To Statement Considered Harmful〕；r432 +3 #894–#896〔New Directions in Cryptography · Huffman 编码 · A Protocol for Packet Network Intercommunication〕；r433 +3 #897–#899〔A Decision-Theoretic Generalization…Boosting · Depth-First Search… · Suffix Arrays〕；r434 +3 #900–#902〔The Notions of Consistency and Predicate Locks… · A Unified Approach to Global Program Optimization · Efficiently Computing Static Single Assignment Form and the Control Dependence Graph〕）。发信累计 <b>355</b>（r434 +2，今日 5/12；r431 <b>#353 Paul Groth</b> / #2612.22815，荷兰语称谓+英文 150 词，<code>p.t.groth@uva.nl</code> A 级，<code>SENT OK 00:07:59</code>；<b>#354 Xinhua Xiao</b> / #2612.22175，中文 210 汉字，<code>castwell9527@outlook.com</code> PDF 首页明文，<code>SENT OK 00:08:02</code>；r433 <b>#355 Robert Endre Tarjan</b> / DFS #898，英文 172 词，<code>ret@cs.princeton.edu</code> A 级，<code>SENT OK 06:11:49</code>；r434 <b>#356 Ron K. Cytron</b> / SSA #902，英文 182 词，<code>cytron@wustl.edu</code> A 级 WUSTL 个人页明文，<code>SENT OK 09:03:28</code>；<b>#357 Robert E. Schapire</b> / AdaBoost #897，英文 170 词，<code>schapire@princeton.edu</code> A 级 Princeton 人物页 <code>mailto:</code>，<code>SENT OK 09:03:31</code>）。回信 0 新（r434 IMAP 只读 INBOX 110，无增）⇒ 累计实质回信 <b>18 封/17 人 ≈5.07%</b> + 婉拒 2 = <b>20 封/18 人 ≈5.63%</b>（20/355），退信 26、未到期 276。作者网 1085 → <b>1094</b>（r434 +9：Kapali P. Eswaran · Jim Gray〔只留史〕· Irving L. Traiger · Gary A. Kildall〔只留史〕· Ron K. Cytron〔已发信 #356〕· Jeanne Ferrante · Barry K. Rosen · Mark N. Wegman · F. Kenneth Zadeck；Raymond A. Lorie #1049 增补 #900；X 248）。</p>
 </footer>
 </div>
 </body>
