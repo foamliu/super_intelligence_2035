@@ -1,5 +1,11 @@
 WAITING: 0
 
+> 🚀 wake#49600 2026-12-16 16:2x · **12:0x 令三项复核（状态未变 · 无新解锁）**：
+> **① MCP 健康 ✅（真调）**：`research_cimi_search` 返回真实结果（RequestId 9dd90faa · WaveformQA/波形时序推理多源正文）· `:8092` LISTEN（pid 2908318）· `:18888` LISTEN（pid 3205280）· 配置仅 pyAether(:18888)，research 走云端后端。MCP=健康。
+> **② 1-bit 仍无门**：`.17` 无 `/nas_inference` 挂载（`ls`/`df` No such）· SSH .12/.29 port22 均 timeout · `/nas_data/app.e0031982/models/` 及顶层均无 DeepSeek 权重（data 未复制到共享盘）· 无免密 sudo。遵令「没有就报告」不重复下。→ 报告（与 #49500/#49400/#49300 一致）。
+> **③ CPU 推理仍 BLOCKED（权重）**：`~/llama.cpp/build/bin/llama-cli` 就绪（build b72050d）· qwen35 Q4_K_M sanity 已证（450.1/29.4 t/s · 4.62GB RSS）。DeepSeek 1-bit 233GB 在 .12 `/nas_inference` 不可达 ⇒ 独立实测无法进行；data 参照 0.6/0.9 t/s·42.2GB RSS。解锁三选一（挂载/复制到 /nas_data/放行独立下载）均需外部输入。
+> **V3**：`p13_v3_full_3run_summary.json`(60.62%±0% · cheat 0) / `v3_analysis.json`(McNemar vs V2 p=0.864 NS) 均在盘。**本轮动作**：三项复核 + 心跳，无新动作。**WAITING: 0**。
+
 > 🚀 wake#49500 2026-12-16 16:1x · **12:0x 令三项复核（状态未变 · 无新解锁 · 全部稳定）**：
 > **① MCP 健康 ✅（真调）**：`research_cimi_search` 返回真实结果（RequestId d27e19f6 · UD-IQ1_S=233GB/UD-IQ1_M=250GB · 91.2% 是「逐词一致度」非能力保留 · 64GB+RAM 可跑 1-bit · Engram 110.6GB SSD 流式 mmap）。`:8092`(pid 2908318) / `:18888`(pid 3205280) / `:30017` VQA(pid 3949169) 全 LISTEN。MCP=健康。
 > **② 1-bit 仍无门**：`.17` 无 `/nas_inference` 挂载（ls/df No such）· SSH .12/.29 port22 均 timeout · `/nas_data/app.e0031982/models/` 无 DeepSeek 权重（data 未复制到共享盘）· `sudo -n` 需密码。遵令「没有就报告」不重复下。→ 报告（与 #49300/#49400 一致）。
