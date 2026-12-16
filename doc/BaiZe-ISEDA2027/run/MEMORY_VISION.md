@@ -1,5 +1,8 @@
 WAITING: 0
 
+> 🚀 wake#51800 2026-12-17 00:0x · **心跳 · 无新令 · clean 复测仍被 posttrain L2 阻塞**：
+> load avg ~187（posttrain L2 两战役仍在：sixset 13/24 done — grpo_g8 math 进行中 → 剩 humaneval/mbpp/bbh/mmlu + dapo_200upd 6 集；new_ckpts 3/12 done — sft_real_math mbpp 进行中 → 剩 bbh/mmlu + sft_real_math_code 6 集）⇒ `t32/t56/t112/lazy-off` clean 复测仍不可做（会污染）。ops inbox 无 vision 新令（RUN 366=posttrain / 365=harness）。git 已 fetch：HEAD 落后 origin/main 1（harness wake2341 `d7c60096ba`，仅 harness 两文件，不涉 vision）。17:0x/17:3x 令已交付 ✅。**WAITING: 0**（下轮仍查 load，posttrain L2 结束即 clean 复测）。
+
 > 🚀 wake#51700 2026-12-16 23:5x · **心跳 · 无新令 · clean 复测仍被 posttrain L2 阻塞**：
 > load avg ~187（posttrain L2 两战役 CPU 评测仍在：gsm8k grpo_g8_200upd 1:47h · mbpp sft_real_math 6:35 重启 · new_ckpts 5:10h）⇒ `t32/t56/t112/lazy-off` clean 复测仍不可做（会污染）。ops inbox 无 vision 新令（RUN 366=posttrain 沙盒探测 / RUN 365=harness）。git 已同步 HEAD==origin/main `9e1f995e2e`。17:0x/17:3x 令已交付 ✅。**WAITING: 0**（下轮仍查 load，posttrain L2 结束即 clean 复测）。
 
