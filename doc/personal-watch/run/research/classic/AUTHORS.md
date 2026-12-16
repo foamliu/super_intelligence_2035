@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-16 21:0x · r438 · 21:00 时窗）**：作者 **1130** 人（编号最大 **1130**，本轮 **+13**：#912 Cramming More Components → Gordon E. Moore（Intel 联合创始人〔Wikipedia〕；1929–2023 逝世 ⇒ 只留史）/ #913 FinFET → Digh Hisamoto（论文时 Hitachi〔OpenAlex〕；无 A 级明文现行页 ⇒ 只建档）· Wen-Chin Lee · Jakub Kedzierski · Hideki Takeuchi · K. Asano · Chun-Hsuan Kuo · Erik H. Anderson · Tsu-Jae King（现 Tsu-Jae King Liu，UC Berkeley Roy W. Carlson Professor，Wikipedia 记现任 NAE 院长；官方页无明文邮箱 ⇒ 只建档）· Jeffrey Bokor（UC Berkeley EECS Professor；官方页 `https://www2.eecs.berkeley.edu/Faculty/Homepages/bokor.html` `200` / 204,804 B 明文 `jbokor@berkeley.edu` ⇒ A 级，同论文不重复发 ⇒ 只建档）· Chenming Calvin Hu（UC Berkeley TSMC Distinguished Professor Emeritus〔Wikipedia〕；官方页 `https://people.eecs.berkeley.edu/~hu/` `200` / 30,731 B 明文 `hu@eecs.berkeley.edu` ⇒ A 级，同论文不重复发 ⇒ 只建档）/ #914 Viewstamped Replication → Brian M. Oki（论文时 MIT LCS；无 A 级明文现行邮箱 ⇒ 只建档）· Barbara H. Liskov（MIT Institute Professor Emerita；CSAIL 官方人物页 `https://www.csail.mit.edu/person/barbara-liskov` `200` / 43,802 B 明文 `liskov@csail.mit.edu` ⇒ A 级，**已发信 #364**；X 未找到本人账号，不猜））；X 已核验 **250**（+0））· 已发信 **362**（本轮 **+1**：**#364 Barbara H. Liskov**〔#914 Viewstamped Replication，英文 162 词，`liskov@csail.mit.edu` A 级 CSAIL 人物页明文，`SENT OK 21:07:36`〕；今日 **12/12** 达每日硬上限）· 实质回信 **20 封 / 19 位作者**（发出口径 20/362 ≈ **5.52%**；**🆕 +1**：Ron K. Cytron 回复 **#356**（SSA #902，英文，`Date: Wed, 16 Dec 2026 06:32:42 -0600` ≈ 2026-12-16 20:32 +08，延迟 ≈11.5h；要点 domination frontier 仍是实践默认 / 不可达分 CFG 清理与 SSA 后常量传播 / 提议可引荐 Kenny Zadeck；摘录 `replies/toplas1991-ssa-cytron.md`）；IMAP 只读 INBOX **116**（较 r437b 的 115 +1）· 婉拒 **2** · 自动 **1** · 退信 **26** · 无应答(>14d) **32** · 未到期 **281**（#356 −1；#364 +1）⇒ 20+2+1+26+32+281=**362** ✔；回复合计（实质+婉拒）**22 封 / 20 人 ≈6.08%**（22/362）
 > **当前计数（2026-12-16 18:0x · r437 · 18:00 时窗）**：作者 **1117** 人（编号最大 **1117**，本轮 **+11**：#909 Kademlia → Petar Maymounkov（论文时 New York University〔OpenAlex〕；MIT PDOS 旧页 `https://pdos.csail.mit.edu/~petar/` `200` / 4,853 B 自述 PhD candidate at MIT CSAIL、主页迁 `maymounkov.org`〔本轮 `000` 不可达〕；X `@maymounkov` 已核 `x.com/maymounkov` `200` / 175,467 B，title=`Petar Maymounkov (@maymounkov) / X`；旧页明文 `first name at csail dot mit dot edu` 页面陈旧 ⇒ 只建档、不猜现行地址）· David Mazières（Stanford University 教授；主页 `https://www.scs.stanford.edu/~dm/` `200` / 4,059 B；邮箱仅提供 `addr/` 临时地址反查流程，页面明示 gmail 地址为冒充 ⇒ 无 A 级明文，只建档；主页无 X 外链 ⇒ 不猜）/ #910 Extendible hashing → Ronald Fagin（据 Wikipedia retired IBM Fellow；无 A 级明文现行页 ⇒ 只建档）· Jürg Nievergelt（ETH Zurich〔OpenAlex last known〕；`people.inf.ethz.ch/nievergelt/` 本轮 `404` 页面，无 A 级明文现行邮箱 ⇒ 只建档）· Nicholas J. Pippenger（Harvey Mudd College〔OpenAlex last known；Wikipedia 记 2006 起任教〕；HMC CS 官方 faculty/emeritus 页本轮未检索到其条目，无 A 级明文邮箱 ⇒ 只建档）· H. Raymond Strong（论文时 IBM Research Lab, San Jose〔OpenAlex 署名〕；无 A 级明文现行页 ⇒ 只建档）/ #911 Dark silicon → Hadi Esmaeilzadeh（UC San Diego CSE Associate Professor；官方页 `https://cseweb.ucsd.edu/~hadi/` `200` / 127,625 B，页内明文 `hadi [AT] eng [DOT] ucsd [DOT] edu` 还原 `hadi@eng.ucsd.edu` ⇒ A 级，**已发信 #363**）· Emily Blem（论文时 University of Wisconsin-Madison〔OpenAlex 署名〕；无 A 级明文现行页 ⇒ 只建档）· Renée St. Amant（论文时 The University of Texas at Austin〔OpenAlex 署名〕；无 A 级明文现行页 ⇒ 只建档）· Karthikeyan Sankaralingam（University of Wisconsin-Madison, Mark D. Hill and David A. Wood Professor；官方页 `https://karu.sites.cs.wisc.edu/wiki/` `200` / 24,064 B 页内明文 `karu@cs.wisc.edu` ⇒ A 级，同论文已发 Hadi ⇒ 只建档未发）· Doug Burger（论文时 Microsoft Research〔OpenAlex 署名〕；无 A 级明文现行页 ⇒ 只建档）；X 已核验 **249 → 250**（+1：`@maymounkov`））· 已发信 **361**（本轮 **+1**：**#363 Hadi Esmaeilzadeh**〔#911 Dark silicon，英文 189 词，`hadi@eng.ucsd.edu` A 级，`SENT OK 18:07:33`〕；今日 **11/12**）· 实质回信 **19 封 / 18 位作者**（发出口径 19/361 ≈**5.26%**；IMAP 只读 INBOX **115**〔较 r436 的 114 +1；新增为营销〔高德地图流量预警通知、Facebook 营销〕，非回信/非退信〕，`SINCE 16-Dec-2026` = **8** ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **26** · 无应答(>14d) 32 · 未到期 **281**（#363 +1）⇒ 19+2+1+26+32+281=**361** ✔；回复合计（实质+婉拒）**21 封 / 19 人 ≈5.82%**（21/361）
 > **当前计数（2026-12-16 15:0x · r436 · 15:00 时窗）**：作者 **1106** 人（编号最大 **1106**，本轮 **+6**：#906 Adaptive Mixtures of Local Experts → Robert A. Jacobs（University of Rochester 现 / MIT 论文时〔OpenAlex〕；官方院系页 `https://www.sas.rochester.edu/bcs/people/faculty/jacobs_robert/index.html` `200` / 50,001 B 页内明文 `Rjacobs@ur.rochester.edu` + `mailto:` ⇒ A 级，**已发信 #360**）· Steven J. Nowlan（论文时 University of Toronto〔OpenAlex〕；未核到 A 级明文现行个人页 ⇒ 只建档）/ #907 Abstract Interpretation → Patrick Cousot（NYU Courant Silver Professor / 论文时 Laboratoire d'Informatique de Grenoble〔OpenAlex〕；NYU Contact 页 `https://cs.nyu.edu/~pcousot/contact.html` `200` / 6,882 B despam spans 还原 `pcousot@cs.nyu.edu` ⇒ A 级，**已发信 #361**；主页外链 `@AbsInterpret` 已核但为领域账号、bio 非个人自述 ⇒ 记链接不计个人 X）· Radhia Cousot（论文时 Laboratoire d'Informatique de Grenoble；据 Wikipedia 1947–2014、2014-05-01 逝世 ⇒ 只留史）/ #908 Z3 → Leonardo de Moura（现 AWS Distinguished Scientist / Lean FRO 首席架构师兼联合创始人〔本人主页〕；论文时 Microsoft Research〔OpenAlex〕；本人主页 `https://leodemoura.github.io/` `200` / 35,854 B 明文 `leodemoura0@gmail.com` ⇒ A 级，**已发信 #362**；X `@Leonard41111588` 已核 `x.com/Leonard41111588` `200` / 167,727 B，title=`Leonardo de Moura (@Leonard41111588) / X`，bio=`Distinguished Scientist at AWS, and Chief Architect and co-founder of the Lean FRO`）· Nikolaj Bjørner（Microsoft Research〔OpenAlex〕；MSR 人物页 `200` / 227,006 B HTML 实体编码 `mailto:` 解码 `nbjorner@microsoft.com` ⇒ A 级，同论文已发 de Moura ⇒ 只建档）；Michael I. Jordan #966 增补 #906 并补记 `jordan@cs.berkeley.edu` A 级；Geoffrey E. Hinton #859 增补 #906；X 已核验 **248 → 249**（+1：`@Leonard41111588`；Cousot 主页外链 `@AbsInterpret` 为领域账号、bio 非个人自述，记录但不计））· 已发信 **360**（本轮 **+3**：**#360 Robert A. Jacobs**〔#906 Adaptive Mixtures，英文 179 词，`Rjacobs@ur.rochester.edu` A 级，`SENT OK 15:07:13`〕/ **#361 Patrick Cousot**〔#907 Abstract Interpretation，法文称谓+英文 173 词，`pcousot@cs.nyu.edu` A 级，`SENT OK 15:07:14`〕/ **#362 Leonardo de Moura**〔#908 Z3，葡语称谓+英文 177 词，`leodemoura0@gmail.com` A 级，`SENT OK 15:07:15`〕；今日 **10/12**）· 实质回信 **19 封 / 18 位作者**（发出口径 19/360 ≈**5.28%**；IMAP 只读 INBOX **114**〔较 r435 的 112 +2：msg113 Xinhua Xiao 实质回信 #354（`2612.22175`，中文，≈12.8h）· msg114 Medium 营销；msg109–112 已知营销/OAuth〕，`SINCE 16-Dec-2026` = **6** ⇒ **1 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **26** · 无应答(>14d) 32 · 未到期 **280**（#354 −1；#360–#362 +3）⇒ 19+2+1+26+32+280=**360** ✔；回复合计（实质+婉拒）**21 封 / 19 人 ≈5.83%**（21/360）
 > **当前计数（2026-12-16 12:0x · r435 · 12:00 时窗）**：作者 **1100** 人（编号最大 **1100**，本轮 **+6**：#903 Fibonacci heaps → Michael L. Fredman（Rutgers, The State University of New Jersey〔OpenAlex〕；官方个人页 `https://www.cs.rutgers.edu/~fredman/` `200` / 49 B 页内明文 `my email address: fredman@cs.rutgers.edu` ⇒ A 级，**已发信 #358**）/ #904 Arithmetic Coding → Ian H. Witten（University of Waikato〔OpenAlex〕；staff profile `https://www.waikato.ac.nz/staff-profiles/people/ihw` `200` / 4,238 B 无个人明文邮箱、旧主页 `410` ⇒ 只建档）· Radford M. Neal（University of Toronto〔OpenAlex〕；本人主页 `https://www.cs.utoronto.ca/~radford/` `200` / 2,191 B → Contact 页 `200` / 458 B 明文 `radford@utstat.utoronto.ca` + `radfordneal@gmail.com` ⇒ A 级，**已发信 #359**）· John G. Cleary（University of Waikato〔OpenAlex〕；无 A 级明文现行页 ⇒ 只建档）/ #905 Dichromatic Framework → Leo J. Guibas（现 Stanford / 论文时 Xerox PARC〔OpenAlex〕；个人页 `200` / 404 B 重定向页、无明文邮箱 ⇒ 只建档）· Robert Sedgewick（Princeton Emeritus / 论文时 Brown〔OpenAlex〕；个人页 `200` / 200,585 B 无明文邮箱、且 Princeton 今日已 2 封 ⇒ 只建档）；Robert Endre Tarjan #1083 增补 #903；X 已核验 **248**（+0））· 已发信 **357**（本轮 **+2**：**#358 Michael L. Fredman**〔#903 Fibonacci heaps，英文 185 词，`fredman@cs.rutgers.edu` A 级，`SENT OK 12:03:09`〕/ **#359 Radford M. Neal**〔#904 Arithmetic Coding，英文 186 词，`radford@utstat.utoronto.ca` A 级，`SENT OK 12:03:09`〕；今日 **7/12**）· 实质回信 **18 封 / 17 位作者**（发出口径 18/357 ≈**5.04%**；IMAP 只读 INBOX **112**〔较 r434 的 110 +2：msg111 Ollama 营销、msg112 GitHub OAuth 通知，均非回信/非退信〕，`SINCE 16-Dec-2026` = **4**（msg109 Lambda 营销、msg110 Facebook 营销、msg111 Ollama 营销、msg112 GitHub OAuth）⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **26** · 无应答(>14d) 32 · 未到期 **278**（#358–#359 +2）⇒ 18+2+1+26+32+278=**357** ✔；回复合计（实质+婉拒）**20 封 / 18 人 ≈5.60%**（20/357）
@@ -14755,7 +14756,7 @@
 | 状态 | **只留史** |
 | 备注 | 价值点：**数据流分析 / 全局程序优化 / 编译器** → serves **designflow / harness / data / pretrain / zhulong**。 |
 
-### 1090. Ron K. Cytron（已发信 #356 · SSA Form 一作）
+### 1090. Ron K. Cytron（已回复 #356 · SSA Form 一作）
 
 | 字段 | 内容 |
 |:--|:--|
@@ -14765,7 +14766,7 @@
 | 邮箱 | **`cytron@wustl.edu`** / **A 级**（本人 WUSTL CSE 主页页内明文 + `mailto:cytron@wustl.edu`，`200` / 8,677 B，2026-12-16 核验；已发信 #356，`SENT OK 09:03:28`） |
 | 主页 | <https://www.cse.wustl.edu/~cytron/>（`200` / 8,677 B，2026-12-16） |
 | X 账号 | 未找到 X（主页无本人 X 外链 ⇒ 不猜） |
-| 状态 | **已发信**（#356，2026-12-16 09:03:28；待回信，未到期） |
+| 状态 | **已回复**（#356，2026-12-16 09:03:28 发信；2026-12-16 20:32 +08 回信，延迟 ≈11.5h；摘录 `research/mail/replies/toplas1991-ssa-cytron.md`） |
 | 备注 | 价值点：**SSA / 控制依赖图 / 编译器 IR / program analysis** → serves **designflow / harness / data / pretrain / posttrain / zhulong**。 |
 
 ### 1091. Jeanne Ferrante（待跟踪 · 只建档 · SSA Form 二作；A 级邮箱已核未发）
@@ -15118,3 +15119,172 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**体系结构 / 数据中心硬件 / 加速器 / 暗硅** → serves **designflow / zhulong / pretrain / harness / data / vision**。 |
+
+### 1118. Gordon E. Moore（只留史 · Cramming More Components #912）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Gordon E. Moore（`语言=英文(判据=英语姓名族属 + 美国机构 Intel；未发信)`） |
+| 机构 | Intel Corporation 联合创始人、荣休主席（Wikipedia）；1929–2023，2023-03-24 逝世（Wikipedia）⇒ 只留史、不互动；论文时 Fairchild Semiconductor〔1965 原文，未逐字核〕 |
+| 代表论文 | Cramming More Components onto Integrated Circuits（**#912**，Electronics 38(8):114–117，1965；1998 Proc. IEEE 重印版 DOI `10.1109/JPROC.1998.658762`，独著） |
+| 邮箱 | 不适用（已故） |
+| 主页 | 不适用 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **只留史（已故）** |
+| 备注 | 价值点：**集成电路复杂度增长 / Moore's law / 硬件代际与成本缩放** → serves **designflow / zhulong / pretrain / harness / data / vision**。 |
+
+### 1119. Digh Hisamoto（待跟踪 · 只建档 · FinFET 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Digh Hisamoto（`语言=英文(判据=日本姓名族属 + 日本机构 Hitachi；未发信)`） |
+| 机构 | 论文时 **Hitachi, Ltd.**（OpenAlex 署名）；未核到 A 级明文现行个人页 |
+| 代表论文 | FinFET-a self-aligned double-gate MOSFET scalable to 20 nm（**#913**，IEEE TED 47(12):2320–2325，2000，一作，共 10 作者） |
+| 邮箱 | 未核到 A 级明文现行邮箱（不猜） |
+| 主页 | 未找到 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**FinFET / 双栅器件 / 短沟道效应 / 工艺缩放** → serves **designflow / zhulong / pretrain / data / harness**。 |
+
+### 1120. Wen-Chin Lee（待跟踪 · 只建档 · FinFET 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Wen-Chin Lee（`语言=英文(判据=英语姓名族属 + 美国机构 UC Berkeley；未发信)`） |
+| 机构 | 论文时 **University of California, Berkeley**（OpenAlex 署名）；未核到 A 级明文现行个人页 |
+| 代表论文 | FinFET-a self-aligned double-gate MOSFET scalable to 20 nm（**#913**，IEEE TED 47(12):2320–2325，2000，二作，共 10 作者） |
+| 邮箱 | 未核到 A 级明文现行邮箱（不猜） |
+| 主页 | 未找到 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**FinFET / 双栅器件 / 器件建模** → serves **designflow / zhulong / pretrain / data / harness**。 |
+
+### 1121. Jakub Kedzierski（待跟踪 · 只建档 · FinFET 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jakub T. Kedzierski（`语言=英文(判据=波兰裔姓名族属 + 美国机构 UC Berkeley；未发信)`） |
+| 机构 | 论文时 **University of California, Berkeley**（OpenAlex 署名）；未核到 A 级明文现行个人页 |
+| 代表论文 | FinFET-a self-aligned double-gate MOSFET scalable to 20 nm（**#913**，IEEE TED 47(12):2320–2325，2000，三作，共 10 作者） |
+| 邮箱 | 未核到 A 级明文现行邮箱（不猜） |
+| 主页 | 未找到 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**FinFET / 双栅器件 / 纳米器件工艺** → serves **designflow / zhulong / pretrain / data / harness**。 |
+
+### 1122. Hideki Takeuchi（待跟踪 · 只建档 · FinFET 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hideki Takeuchi（`语言=英文(判据=日本姓名族属 + 美国机构 UC Berkeley；未发信)`） |
+| 机构 | 论文时 **University of California, Berkeley**（OpenAlex 署名）；未核到 A 级明文现行个人页 |
+| 代表论文 | FinFET-a self-aligned double-gate MOSFET scalable to 20 nm（**#913**，IEEE TED 47(12):2320–2325，2000，四作，共 10 作者） |
+| 邮箱 | 未核到 A 级明文现行邮箱（不猜） |
+| 主页 | 未找到 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**FinFET / 器件工艺集成** → serves **designflow / zhulong / pretrain / data / harness**。 |
+
+### 1123. K. Asano（待跟踪 · 只建档 · FinFET 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | K. Asano（`语言=英文(判据=日本姓名族属 + 论文时 UC Berkeley/Hitachi 机构；未发信)`） |
+| 机构 | 论文时 **University of California, Berkeley**（OpenAlex 署名）；未核到 A 级明文现行个人页 |
+| 代表论文 | FinFET-a self-aligned double-gate MOSFET scalable to 20 nm（**#913**，IEEE TED 47(12):2320–2325，2000，五作，共 10 作者） |
+| 邮箱 | 未核到 A 级明文现行邮箱（不猜） |
+| 主页 | 未找到 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**FinFET / 器件仿真与工艺** → serves **designflow / zhulong / pretrain / data / harness**。 |
+
+### 1124. Chun-Hsuan Kuo（待跟踪 · 只建档 · FinFET 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chun-Hsuan Kuo（`语言=英文(判据=拼音姓名族属 + 美国机构 UC Berkeley；未发信)`） |
+| 机构 | 论文时 **University of California, Berkeley**（OpenAlex 署名）；未核到 A 级明文现行个人页 |
+| 代表论文 | FinFET-a self-aligned double-gate MOSFET scalable to 20 nm（**#913**，IEEE TED 47(12):2320–2325，2000，六作，共 10 作者） |
+| 邮箱 | 未核到 A 级明文现行邮箱（不猜） |
+| 主页 | 未找到 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**FinFET / 双栅器件** → serves **designflow / zhulong / pretrain / data / harness**。 |
+
+### 1125. Erik H. Anderson（待跟踪 · 只建档 · FinFET 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Erik H. Anderson（`语言=英文(判据=英语姓名族属 + 美国机构 LBNL；未发信)`） |
+| 机构 | 论文时 **Lawrence Berkeley National Laboratory**（OpenAlex 署名）；未核到 A 级明文现行个人页 |
+| 代表论文 | FinFET-a self-aligned double-gate MOSFET scalable to 20 nm（**#913**，IEEE TED 47(12):2320–2325，2000，七作，共 10 作者） |
+| 邮箱 | 未核到 A 级明文现行邮箱（不猜） |
+| 主页 | 未找到 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**FinFET / 纳米加工与器件表征** → serves **designflow / zhulong / pretrain / data / harness**。 |
+
+### 1126. Tsu-Jae King Liu（待跟踪 · 只建档 · FinFET 八作（现名 Tsu-Jae King Liu））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tsu-Jae King（现 **Tsu-Jae King Liu**，`语言=英文(判据=姓名未能无歧义还原中文名 + 美国机构 UC Berkeley；未发信)`） |
+| 机构 | **University of California, Berkeley** Roy W. Carlson Professor of Engineering（Wikipedia 记曾任 UC Berkeley 工程学院院长、现任 National Academy of Engineering 院长）；论文时 UC Berkeley〔OpenAlex 署名〕；官方页未见明文邮箱 ⇒ 只建档 |
+| 代表论文 | FinFET-a self-aligned double-gate MOSFET scalable to 20 nm（**#913**，IEEE TED 47(12):2320–2325，2000，八作，共 10 作者） |
+| 邮箱 | 未核到 A 级明文现行邮箱（不猜） |
+| 主页 | 未找到（官方页本轮未见明文邮箱） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**FinFET / 先进器件与工艺缩放** → serves **designflow / zhulong / pretrain / data / harness / vision**。 |
+
+### 1127. Jeffrey Bokor（待跟踪 · 只建档 · FinFET 九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jeffrey Bokor（`语言=英文(判据=英语姓名族属 + 美国机构 UC Berkeley；未发信)`） |
+| 机构 | **University of California, Berkeley** EECS Professor（官方页 `https://www2.eecs.berkeley.edu/Faculty/Homepages/bokor.html` `HTTP 200` / 204,804 B，2026-12-16 核验）；论文时 UC Berkeley〔OpenAlex 署名〕 |
+| 代表论文 | FinFET-a self-aligned double-gate MOSFET scalable to 20 nm（**#913**，IEEE TED 47(12):2320–2325，2000，九作，共 10 作者） |
+| 邮箱 | **`jbokor@berkeley.edu`** / **A 级**（官方页页内明文，`200` / 204,804 B；同论文 #913 本轮未发信，本轮仅发 1 封给 #914 Liskov） |
+| 主页 | **<https://www2.eecs.berkeley.edu/Faculty/Homepages/bokor.html>**（`200` / 204,804 B，2026-12-16） |
+| X 账号 | 未找到 X（官方页仅有院系组织账号 `@Berkeley_EECS`，不登记为本人） |
+| 状态 | **待跟踪（只建档；A 级邮箱已核，本轮未发）** |
+| 备注 | 价值点：**FinFET / 纳米器件 / 光刻与器件物理** → serves **designflow / zhulong / pretrain / data / harness**。 |
+
+### 1128. Chenming Calvin Hu（待跟踪 · 只建档 · FinFET 十作（通讯/资深））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chenming Hu / Chenming Calvin Hu（胡正明，`语言=英文(判据=华人姓名族属 + 美国机构 UC Berkeley；未发信)`） |
+| 机构 | **University of California, Berkeley** TSMC Distinguished Professor Emeritus of EECS（Wikipedia）；官方页 `https://people.eecs.berkeley.edu/~hu/` `HTTP 200` / 30,731 B，2026-12-16 核验；论文时 UC Berkeley |
+| 代表论文 | FinFET-a self-aligned double-gate MOSFET scalable to 20 nm（**#913**，IEEE TED 47(12):2320–2325，2000，十作/末位，共 10 作者） |
+| 邮箱 | **`hu@eecs.berkeley.edu`** / **A 级**（官方页页内明文，`200` / 30,731 B，2026-12-16 核验；本轮未发信） |
+| 主页 | **<https://people.eecs.berkeley.edu/~hu/>**（`200` / 30,731 B，2026-12-16） |
+| X 账号 | 未找到 X（官方页未见本人 X 外链，不猜） |
+| 状态 | **待跟踪（只建档；A 级邮箱已核，本轮未发）** |
+| 备注 | 价值点：**FinFET / 先进 MOSFET / 半导体器件与工艺缩放** → serves **designflow / zhulong / pretrain / data / harness / vision**。 |
+
+### 1129. Brian M. Oki（待跟踪 · 只建档 · Viewstamped Replication 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Brian M. Oki（`语言=英文(判据=英语姓名族属 + 美国机构 MIT；未发信)`） |
+| 机构 | 论文时 **Massachusetts Institute of Technology, Laboratory for Computer Science**（OpenAlex 署名）；未核到 A 级明文现行个人页 |
+| 代表论文 | Viewstamped Replication: A New Primary Copy Method to Support Highly-Available Distributed Systems（**#914**，PODC '88 pp. 8–17，1988，一作，共 2 作者） |
+| 邮箱 | 未核到 A 级明文现行邮箱（不猜） |
+| 主页 | 未找到 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**主副本复制 / viewstamped replication / 高可用分布式系统** → serves **harness / data / zhulong / designflow / pretrain**。 |
+
+### 1130. Barbara H. Liskov（已发信 #364 · 待回信 · Viewstamped Replication 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Barbara H. Liskov（`语言=英文(判据=英语姓名族属 + 美国机构 MIT；已发信 #364)`） |
+| 机构 | **Massachusetts Institute of Technology** Institute Professor and head of the Programming Methodology Group（CSAIL 官方人物页 `https://www.csail.mit.edu/person/barbara-liskov` `HTTP 200` / 43,802 B，2026-12-16 核验）；论文时 MIT Laboratory for Computer Science〔OpenAlex 署名〕 |
+| 代表论文 | Viewstamped Replication: A New Primary Copy Method to Support Highly-Available Distributed Systems（**#914**，PODC '88 pp. 8–17，1988，二作，共 2 作者） |
+| 邮箱 | **`liskov@csail.mit.edu`** / **A 级**（MIT CSAIL 官方人物页页内明文，`200` / 43,802 B，2026-12-16 核验；**已发信 #364**，`SENT OK 21:07:36`） |
+| 主页 | **<https://www.csail.mit.edu/person/barbara-liskov>**（`200` / 43,802 B，2026-12-16） |
+| X 账号 | 未找到 X（页面仅见组织账号 `twitter.com/MIT_CSAIL`，不登记为本人账号；不猜） |
+| 状态 | **已发信**（#364，2026-12-16 21:07:36；待回信，未到期） |
+| 备注 | 价值点：**分布式计算 / 复制协议 / 编程方法学** → serves **harness / data / zhulong / designflow / pretrain**。 |

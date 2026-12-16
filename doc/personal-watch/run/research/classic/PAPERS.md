@@ -9,6 +9,8 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
+**本轮快照（r438）**：累计 **914** 条（**r438 · 2026-12-16 21:0x +3 → 914**（承接 r437 的 #909–#911 = 911；B 轨补「摩尔定律与集成电路复杂度预测 / FinFET 自对准双栅 MOSFET / Viewstamped Replication 主副本复制」三处真空白，均非 arXiv、OpenAlex + Crossref + Semantic Scholar 三源被引 + DOI、条目级查重 0 命中）：#912 Cramming More Components onto Integrated Circuits〔Gordon E. Moore〕`10.1109/JPROC.1998.658762`（OA **5511** / CR **2350** / S2 **12203**，Electronics 38(8):114–117，1965-04-19；1998 Proc. IEEE 86(1):82–85 重印版 DOI；讨论集成电路将推动电子学各领域并提出复杂度增长预测（Moore's law 来源）；designflow/zhulong/pretrain/harness/data/vision）· #913 FinFET—A Self-Aligned Double-Gate MOSFET Scalable to 20 nm〔Hisamoto, Lee, Kedzierski 等 10 人〕`10.1109/16.887014`（OA **1927** / CR **1439** / S2 **1711**，IEEE TED 47(12):2320–2325，2000；自对准双栅 FinFET + 硼掺杂 Si0.4Ge0.6 栅调阈值 + 栅长至 17 nm；designflow/zhulong/pretrain/data/harness）· #914 Viewstamped Replication: A New Primary Copy Method to Support Highly-Available Distributed Systems〔Oki & Liskov〕`10.1145/62546.62549`（OA **447** / CR **201** / S2 **58**〔S2 记录异常偏低，按开创范式收〕，PODC '88 pp. 8–17，1988；以 view 编号组织主副本复制以支持高可用分布式系统；harness/data/zhulong/designflow/pretrain）；本轮归属：designflow +3 · harness +3 · zhulong +3 · data +2 · pretrain +2 · vision +2）
+
 **本轮快照（r437）**：累计 **911** 条（**r437 · 2026-12-16 18:0x +3 → 911**（承接 r436 的 #906–#908 = 908；B 轨补「点对点分布式哈希与 XOR 度量路由 / 可扩展动态哈希文件索引 / 暗硅与功耗受限多核缩放上限」三处真空白，均非 arXiv、OpenAlex + Crossref + Semantic Scholar 三源被引 + DOI、条目级查重 0 命中；Kademlia PDF 已取核摘要）：#909 Kademlia: A Peer-to-Peer Information System Based on the XOR Metric〔Maymounkov & Mazières〕`10.1007/3-540-45748-8_5`（OA **3507** / CR **1431** / S2 **3772**，IPTPS 2002 pp. 53–65，2002；160-bit 键空间 + XOR 距离对称度量 + k-buckets + 并行异步查询容错；PDF `kpos.pdf` 200/81,047 B 摘要已核；≥500，harness/data/zhulong/pretrain/designflow）· #910 Extendible hashing—a fast access method for dynamic files〔Fagin, Nievergelt, Pippenger & Strong〕`10.1145/320083.320092`（OA **758** / CR **463** / S2 **787**，ACM TODS 4(3):315–344，1979；至多两次页错误 + 动态扩展收缩 + 统一可扩展哈希表与平衡 radix 搜索树；CR 略低按开创范式收；data/designflow/harness/zhulong/pretrain）· #911 Dark silicon and the end of multicore scaling〔Esmaeilzadeh, Blem, St. Amant, Sankaralingam & Burger〕`10.1145/2000064.2000108`（OA **1809** / CR **584** / S2 **2265**，ISCA 2011 pp. 365–376，2011；ITRS+保守器件缩放 + 150+ 处理器 Pareto 前沿；22 nm 21% / 8 nm >50% dark silicon、到 2024 平均加速比仅 7.9×；≥500，designflow/zhulong/pretrain/harness/data/vision））
 
 **本轮快照（r436）**：累计 **908** 条（**r436 · 2026-12-16 15:0x +3 → 908**（承接 r435 的 #903–#905 = 905；B 轨补「混合专家与门控路由起源 / 抽象解释与格不动点静态分析 / SMT 求解器与可验证判定」三处真空白，均非 arXiv、OpenAlex + Crossref + Semantic Scholar 三源被引 + DOI、条目级查重 0 命中）：#906 Adaptive Mixtures of Local Experts〔Jacobs, Jordan, Nowlan & Hinton〕`10.1162/neco.1991.3.1.79`（OA **8206** / CR **4501** / S2 **7717**，Neural Computation 3(1):79–87，1991；多网络系统 + 每个网络学训练集子集 + 门控/误差加权责任；模块化监督网络 / 竞争学习关联版本；元音辨别任务分解；≥500，pretrain/posttrain/harness/data/zhulong）· #907 Abstract interpretation: a unified lattice model for static analysis of programs by construction or approximation of fixpoints〔Cousot & Cousot〕`10.1145/512950.512973`（OA **7934** / CR **4145** / S2 **6920**，POPL '77 pp.238–252，1977；格的抽象语义 + 由构造/逼近不动点做静态分析；`-1515 * 17` 符号域 `{+,-,±}` 示例；≥500，designflow/harness/data/pretrain/posttrain/zhulong）· #908 Z3: An Efficient SMT Solver〔de Moura & Bjørner〕`10.1007/978-3-540-78800-3_24`（OA **10606** / CR **4886** / S2 **9401**，TACAS 2008 LNCS 4963:337–340，2008；高效 SMT 求解器〔贡献据题名/领域公认表述，PDF 未取〕；≥500，harness/designflow/data/zhulong/posttrain/pretrain））
@@ -14863,3 +14865,48 @@
 | 与我们工作的关系 | **designflow（主 · 功耗/面积/性能（PPA）上限与硬件成本建模；给 EDA/加速器评测设定合理加速与功耗预算）/ zhulong（主 · 实验硬件与能耗成本口径，避免跨工艺比较绝对加速比）/ pretrain（次 · 训练/推理硬件功耗与吞吐规划、dark-silicon 约束下的加速器选型）/ harness（次 · 工具链/评测集群容量与功耗成本口径）/ data（次 · 大规模数据处理硬件预算）/ vision（次 · 视觉推理加速的功耗/面积预算参照）**。<b>动作</b>：① 加速报告同时报性能、功耗与面积及假设，不只报峰值吞吐；② 容量规划引用功耗受限模型（22 nm 21% / 8 nm >50% dark silicon、7.9× 平均上限），并写清工艺与拓扑假设；③ 不把跨年代/跨工艺绝对加速比直接比较。 |
 | 首次收录 | **2026-12-16**（r437 · 18:0x） |
 | 核验状态 | OpenAlex **`200`**（1,809；ISCA 2011 pp. 365–376；2011；5 作者；**摘要已核**）+ Crossref **`200`**（584；2011-06-04；pp. 365–376）+ Semantic Scholar **`200`**（2,265；ISCA 2011）+ DOI；无 arXiv；**PDF 未取**（ACM 付费墙）；条目级查重 0（`Dark silicon` / `2000064.2000108` / `Esmaeilzadeh` / `Blem` / `St. Amant` / `Sankaralingam` 均 0）。 |
+
+## 912. Cramming More Components onto Integrated Circuits（Moore · 集成电路复杂度增长 / Moore's law 源头）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Cramming More Components onto Integrated Circuits |
+| 作者（前 3） | Gordon E. Moore（**独著**；Intel 联合创始人〔Wikipedia〕；1929–2023，2023-03-24 逝世〔Wikipedia〕⇒ 只留史） |
+| 年份 | **1965**（原文 Electronics 38(8):114–117，1965-04-19）；本条目被引/DOI 取自 **1998 Proceedings of the IEEE 86(1):82–85 重印版** |
+| 会议 / 期刊 | **Electronics 38(8):114–117（1965）**；重印 **Proceedings of the IEEE 86(1):82–85（Jan 1998）**（DOI `10.1109/JPROC.1998.658762`） |
+| 被引数 | **5511**（OpenAlex `200`，查询日 **2026-12-16**；Crossref **2350**；Semantic Scholar **12203**）— ≥500（⚠️ 三源计数对应 1998 重印版 DOI，原文 1965 Electronics 无 DOI；三源口径不同，禁跨源比较） |
+| arXiv / DOI | 无 arXiv ｜ 重印版 DOI <https://doi.org/10.1109/JPROC.1998.658762> |
+| 一句话贡献 | 讨论集成电路（IC）将推动电子学各领域（家用计算机/中央终端、汽车自动控制、便携通信、电话交换与数字滤波、分布式存储等），并预测集成电路复杂度将按规律快速增长（即后来所称 **Moore's law** 的来源文章；摘要据 OpenAlex 收录的重印版摘要，**PDF 未取**，未逐字核对 1965 原文的翻倍周期表述） |
+| 与我们工作的关系 | **designflow（主 · 工艺节点/复杂度与硬件成本随时间的缩放假设；评测/加速器报告中显式写工艺年代与规模假设）/ zhulong（主 · 成本与硬件代际口径，跨年代不直接比较）/ pretrain（次 · 训练/推理硬件复杂度与规模规划的历史基线）/ harness（次 · 评测集群代际与规模假设）/ data（次 · 数据/存储规模增长假设）/ vision（次 · 视觉模型推理硬件预算参照）**。<b>动作</b>：① 引用 Moore's law 时写清是「预测性观察」而非物理常数、注明 1965 原文与 1998 重印版口径；② 硬件/成本表显式标注工艺节点与年代，跨代不直接比较绝对数字；③ 规模律/成本外推区分「历史经验增长率」与「本实验实测」。 |
+| 首次收录 | **2026-12-16**（r438 · 21:0x） |
+| 核验状态 | OpenAlex **`200`**（5,511；Proc. IEEE 86(1):82–85；1998；1 作者；**摘要已核**）+ Crossref **`200`**（2,350；1998-01；86(1):82–85）+ Semantic Scholar **`200`**（12,203；Proc. IEEE 1998）+ DOI；无 arXiv；**PDF 未取**；条目级查重 0（`Cramming More Components` / `658762` / `Gordon E. Moore` / `Moore's law` 标题级均 0，仅他条正文提及 Moore's law）。 |
+
+## 913. FinFET—A Self-Aligned Double-Gate MOSFET Scalable to 20 nm（Hisamoto et al. · FinFET / 自对准双栅 MOSFET）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | FinFET-a self-aligned double-gate MOSFET scalable to 20 nm |
+| 作者（前 3） | Digh Hisamoto · Wen-Chin Lee · Jakub Kedzierski（共 **10** 位，另 Hideki Takeuchi、K. Asano、Chun-Hsuan Kuo、Erik H. Anderson、Tsu-Jae King、Jeffrey Bokor、Chenming Hu；论文署名机构：Hitachi / UC Berkeley / Lawrence Berkeley National Laboratory〔OpenAlex 机构核〕） |
+| 年份 | **2000** |
+| 会议 / 期刊 | **IEEE Transactions on Electron Devices（TED）** 47(12):2320–2325（Dec 2000；DOI `10.1109/16.887014`） |
+| 被引数 | **1927**（OpenAlex `200`，查询日 **2026-12-16**；Crossref **1439**；Semantic Scholar **1711**）— ≥500（⚠️ 三源口径不同，禁跨源比较） |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1109/16.887014> |
+| 一句话贡献 | 报道栅长缩至 **17 nm** 的 MOSFET，并提出新型**自对准双栅 MOSFET——FinFET**：用硼掺杂 **Si0.4Ge0.6** 作为栅材料为超薄体器件实现所需阈值电压，以抑制短沟道效应；该垂直双栅变体的准平面特性使其可用常规平面 MOSFET 工艺较容易地制造（据 OpenAlex 摘要原文；PDF 未取） |
+| 与我们工作的关系 | **designflow（主 · 器件/工艺紧耦合建模、3D 器件仿真与 PPA 缩放假设；给 EDA/加速器任务设合理器件与工艺边界）/ zhulong（主 · 硬件代际/工艺节点与成本口径，跨工艺不直接比较绝对数）/ pretrain（次 · 先进节点训练/推理硬件的工艺与功耗预算）/ data（次 · 大规模数据处理的存储/工艺代际假设）/ harness（次 · 评测硬件工艺与可靠性假设）/ vision（次 · 视觉推理加速器的器件/工艺预算）**。<b>动作</b>：① 器件/工艺类评测写清栅长、沟道/栅材料、短沟道效应与工艺假设（如 17 nm 报道值 vs 目标节点 20 nm）；② 跨工艺/跨代性能功耗不直接比较，报告同时给假设与缩放口径；③ 引用 FinFET 历史贡献时区分「概念提出/演示（2000 TED）」与后续量产/节点演进。 |
+| 首次收录 | **2026-12-16**（r438 · 21:0x） |
+| 核验状态 | OpenAlex **`200`**（1,927；IEEE TED 47(12):2320–2325；2000；10 作者；**摘要已核**）+ Crossref **`200`**（1,439；2000-12；47(12):2320–2325）+ Semantic Scholar **`200`**（1,711；2000）+ DOI；无 arXiv；**PDF 未取**；条目级查重 0（`FinFET` / `887014` / `Hisamoto` / `Bokor` 均 0）。 |
+
+## 914. Viewstamped Replication: A New Primary Copy Method to Support Highly-Available Distributed Systems（Oki & Liskov · Viewstamped Replication 主副本复制）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Viewstamped Replication: A New Primary Copy Method to Support Highly-Available Distributed Systems（OpenAlex/Crossref 记录标题变体：`Viewstamped replication: a general primary copy`） |
+| 作者（前 3） | Brian M. Oki · Barbara H. Liskov（**共 2 位**；论文时 Massachusetts Institute of Technology, Laboratory for Computer Science〔OpenAlex 署名〕） |
+| 年份 | **1988** |
+| 会议 / 期刊 | **PODC '88（Proceedings of the seventh annual ACM Symposium on Principles of Distributed Computing）** pp. 8–17（1988；DOI `10.1145/62546.62549`） |
+| 被引数 | **447**（OpenAlex `200`，查询日 **2026-12-16**；Crossref **201**；Semantic Scholar **58**〔S2 记录/计数异常偏低，如实标〕）— OA <500，按「**开创范式**」（viewstamped 主副本复制、现代 VR/Raft 共识谱系源头之一）收（⚠️ 三源口径不同，禁跨源比较） |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1145/62546.62549> |
+| 一句话贡献 | 提出 **viewstamped replication（viewstamped 主副本复制）**：以 view 编号组织主副本与副本组的主副本复制协议，用于支持高可用分布式系统（据论文标题与 DOI 记录；摘要全文未取得、PDF 未取，贡献表述为标题/领域公认口径，已标） |
+| 与我们工作的关系 | **harness（主 · 多 worker/多 agent 评测的协调与主副本故障转移；view/term 编号、日志复制与恢复断言、client table/reply cache 的幂等判分）/ data（主 · 复制日志/状态机持久化与崩溃恢复口径）/ zhulong（主 · 多工实验协调与故障恢复成本口径）/ designflow（次 · 并行造题/判分任务的协调与故障切换）/ pretrain（次 · 分布式训练/checkpoint 主副本协调对照）**。<b>动作</b>：① 评测/实验的协调配置写清主副本、view/term 编号、日志追赶与故障转移超时，协调故障记 infra；② 崩溃恢复判分/验收检查最小持久状态（view、日志、client table/reply cache）与重放幂等；③ 与 Raft（#873）/ Paxos（#805）同轴对照，引用时注明本条为早期 PR 协议、摘要未逐字核。 |
+| 首次收录 | **2026-12-16**（r438 · 21:0x） |
+| 核验状态 | OpenAlex **`200`**（447；PODC '88 pp. 8–17；1988；2 作者；标题变体已记；摘要页为 ACM 页面文本、未见技术摘要）+ Crossref **`200`**（201；PODC '88 pp. 8–17）+ Semantic Scholar **`200`**（58；异常偏低已标）+ DOI；无 arXiv；**PDF 未取**（ACM 付费墙）；条目级查重 0（`Viewstamped` / `62546.62549` / `Liskov` / `Oki` 均 0）。 |
