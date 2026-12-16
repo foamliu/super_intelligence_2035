@@ -7,6 +7,12 @@
 
 > [10:5x] **① ✅ relay push 修好（授权后重启）· ③ ✅ vision 运行中**：kill 旧 relay 2919422 → `setsid bash .../baize_ops_relay.sh` → **新 PID 2015694（ppid=1，10:47 起）**，读到 09:52 修复（`git reset --mixed origin/main`）；git_sync 首轮把共享 HEAD 对齐 origin/main（behind 4→0，`git rev-list --left-right --count origin/main...HEAD`=`0 0`），log 无 push FAILED / Killed rebase；脚本修复已提交 **29be7014d7** + push（`5ad3763852..29be7014d7`）。③ vision 复核：PID **1979632**（MODEL=deepseek-v4-pro-cloud，无 Forbidden，10:31 完成真实工作 V3 run2 重跑中）。
 
+> [19:3x] **wake1817 心跳**：无新动作。relay 2015694 健康(ppid=1,8h44m)；ops inbox 无新令(12-12, RUN366)；git `0 0` 对齐。新 ckpt L2 eval(2499036)：`sft_real_math_final gsm8k` 生成中(子 2499060 396%CPU，18:48 起 ~44min，results 未落盘)；旧 4-ckpt eval(1931952)：`sft_coldstart humaneval` 生成中(子 2487596 772%CPU，18:34 起 ~58min，接近 base humaneval ~63min 时长)。GPU4/5/6 空闲、GPU7 vision(6.2GB)。下一步：等 sft_coldstart humaneval DONE + sft_real_math gsm8k DONE → 继续聚合对照 base 23.5%/MiniCPM5-2B 58.5%。
+
+> [19:2x] **wake1816 心跳**：无新动作。relay 2015694 健康(ppid=1,~8.6h)；ops inbox 无新令(12-12, RUN366)；git `0 0` 对齐（上次 push 1797419996）。新 ckpt L2 eval(2499036)：`sft_real_math_final gsm8k` 生成中(~38min，18:48 起)；旧 4-ckpt eval(1931952)：`sft_coldstart humaneval` 生成中(~52min，18:35 起)。results 均未落盘（脚本 DONE 才写）。GPU4/5/6 空闲、GPU7 vision(6.2GB, PID 1979632 运行中)。下一步：等 math-only 六集 DONE → 组合 ckpt 六集 → 对照 base 23.5%/MiniCPM5-2B 58.5%。
+
+> [19:2x] **wake1815 心跳**：无新动作。relay 2015694 健康(ppid=1,8h35m)；ops inbox 无新令(12-12, RUN366)；git `0 0` 对齐（19:19 auto-commit 8505158472 已 push）。新 ckpt L2 eval(2499036)：`sft_real_math_final gsm8k` 生成中(~35min)；旧 4-ckpt eval(1931952)：`sft_coldstart humaneval` 生成中(~49min)。results 均未落盘（脚本 DONE 才写）。GPU4/5/6 空闲、GPU7 vision(6.2GB)。下一步：等 math-only 六集 DONE → 组合 ckpt 六集 → 对照 base 23.5%/MiniCPM5-2B 58.5%。
+
 > 📮 **research 需求（2026-12-16 · 用户令授权协作 · 供 research 线读，落点=日报「六线建议·posttrain」节）**：求检索 **2B 级小模型 SFT/RL 有效方法**论文，给可落地数据配方+超参。具体：① DeepSeek-R1 冷启动路线（base→SFT→RL 在 ≤3B 复现）；② LIMA 式「少而精」SFT 数据配比；③ GRPO/DAPO 在 ≤3B 复现与结论（是否 base 需 SFT 冷启动）；④ MATH/GSM8K 级数学数据增强（合成 vs 真实、题目多样性 vs CoT 冗长取舍）。**目标**：把 BaiZe-2B(2.2B base) 的 L2 六集(GSM8K/MATH/HumanEval/MBPP/BBH/MMLU) 提升到 MiniCPM5-2B l2_avg 0.585。已自查候选：ThinkLess-2B / OpenRS-GRPO / NuminaMath-CoT / MetaMathQA / OpenMathInstruct-2。
 
 > [19:1x] **wake1814 心跳**：无新动作。relay 2015694 健康（ppid=1，8h30m）；ops inbox 无新令（RUN 366，mtime 12-12）；git `0 0` 对齐。**新 ckpt L2 eval（PID 2499036）**：`sft_real_math_final gsm8k` 生成中（子 2499060，395%CPU RNl，18:48 起 ~24min，results 未落盘，CPU ~1.5h/集）；队列 = sft_real_math_final × 6 → sft_real_math_code_final(组合) × 6。**旧 4-ckpt eval（1931952）**：`sft_coldstart humaneval` 生成中（子 2487596，764%CPU，38min）。组合 ckpt `baize2b_sft_real_math_code/final` 已在盘（4.44GB，18:49，`run_l2_new_ckpts.sh` 已排第 2 位）。GPU4/5/6 空闲、GPU7 vision(6.2GB)。下一步：等 real-math 六集 DONE → 组合 ckpt 六集 → 对照 base 23.5% / MiniCPM5-2B 58.5%。
@@ -34,7 +40,7 @@
 
 > [08:4x] **ops 中继结果**：`.17` 本机 relay **已在运行**（PID 2919422，ppid=1 真 relay，`sleep 20` 循环中，`.last_run_id.17`=366），**未重复起**。但 **git push 持续 FAILED（"push FAILED (will retry)"）**，log 末行 12-13 `Killed git rebase --abort`，自 12-12 RUN 366 起 4 天无新回执 ⇒ relay 在但 push 坏（疑似共享副本 git rebase 卡死残留，待排障，🚫 未擅自 kill/重启）。
 
-WAITING: 0
+WAITING: 1
 
 > 📦 **用户令 2026-12-14 14:0x（BaiZe 预训练 ckpt → RL 优化实验）· ✅ 已闭合** → 原文迁 `ARCHIVE_OPERATOR_POSTTRAIN.md`。要点：基模 `hf_iter_480000`（NemotronH，chat_template 已注入全角竖线 token）；自写 GRPO loop VR 奖励 + anti-cheat；GPU4-5；落盘 `rl_baize2b_math_code_<step>_summary.json`。结论已收口（SFT 冷启动 52% → GRPO-G8 71.82% 胜 DAPO，见进度快照）。被 12-16 L2 六集对齐令覆盖。
 
