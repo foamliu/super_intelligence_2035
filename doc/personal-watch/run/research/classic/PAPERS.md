@@ -9,6 +9,8 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
+**本轮快照（r440）**：累计 **920** 条（**r440 · 2026-12-17 03:0x +3 → 920**（承接 r439 的 #915–#917 = 917；B 轨补「组合问题归约与 NP-完全性 / 程序验证时序逻辑 / 通信顺序进程 CSP」三处真空白，均非 arXiv、OpenAlex + Crossref 双源被引 + DOI（Karp/CSP 的 S2 DOI 直达 404；Karp 搜索 429，如实标）、条目级查重 0 命中）：#918 Reducibility among Combinatorial Problems〔Richard M. Karp〕`10.1007/978-1-4684-2001-2_9`（OA **15637** / CR **6783** / S2 未取得，Complexity of Computer Computations pp. 85–103，1972；覆盖/匹配/装箱/路由/指派/排序等问题在多项式归约下等价——要么都有多项式界算法要么都没有；Springer 摘要已核；designflow/harness/zhulong/data/pretrain）· #919 The Temporal Logic of Programs〔Amir Pnueli〕`10.1109/SFCS.1977.32`（OA **7618** / CR **3475** / S2 **1527**，FOCS 1977 pp. 46–57，1977；顺序与并行程序的统一验证方法 + 时间推理两套形式系统〔间歇断言 / 改造 tense logic Kb〕；摘要已核；designflow/harness/zhulong）· #920 Communicating Sequential Processes〔C. A. R. Hoare〕`10.1145/359576.359585`（OA **5312** / CR **3577** / S2 未取得，CACM 21(8):666–677，1978；输入/输出为基本原语 + 并行组合的通信顺序进程 + Dijkstra guarded command；摘要已核；harness/designflow/zhulong/data）；本轮归属：designflow +3 · harness +3 · zhulong +3 · data +2 · pretrain +1 · posttrain +0 · vision +0）
+
 **本轮快照（r439）**：累计 **917** 条（**r439 · 2026-12-17 00:0x +3 → 917**（承接 r438 的 #912–#914 = 914；B 轨补「乱序执行/Tomasulo 算法 / LZW 自适应字典无损压缩 / Halide 算法-调度分离」三处真空白，均非 arXiv、OpenAlex + Crossref + Semantic Scholar 三源被引 + DOI、条目级查重 0 命中）：#915 An Efficient Algorithm for Exploiting Multiple Arithmetic Units〔R. M. Tomasulo〕`10.1147/rd.111.0025`（OA **1109** / CR **628** / S2 **1057**〔S2 记年 1995 异常已标〕，IBM JRD 11(1):25–33，1967；common data bus + register tagging + 硬件前瞻约 8 条指令，System/360 Model 91 浮点部件乱序执行/Tomasulo 算法；designflow/pretrain/harness/data/zhulong）· #916 A Technique for High-Performance Data Compression〔T. A. Welch〕`10.1109/MC.1984.1659158`（OA **2689** / CR **1491** / S2 **2537**，Computer 17(6):8–19，1984；LZW 自适应字典无损压缩，摘要未取得据题名/领域公认；data/pretrain/harness/designflow/zhulong）· #917 Halide: A Language and Compiler for Optimizing Parallelism, Locality, and Recomputation in Image Processing Pipelines〔Ragan-Kelley 等 6 人〕`10.1145/2491956.2462176`（OA **1304** / CR **566** / S2 **1546**，PLDI 2013 pp.519–530，2013；算法/调度分离 + stencil 流水线权衡空间 + schedule representation + 优化编译器；designflow/pretrain/harness/vision/data/zhulong）；本轮归属：designflow +3 · harness +3 · zhulong +3 · data +3 · pretrain +3 · vision +1）
 
 **本轮快照（r438）**：累计 **914** 条（**r438 · 2026-12-16 21:0x +3 → 914**（承接 r437 的 #909–#911 = 911；B 轨补「摩尔定律与集成电路复杂度预测 / FinFET 自对准双栅 MOSFET / Viewstamped Replication 主副本复制」三处真空白，均非 arXiv、OpenAlex + Crossref + Semantic Scholar 三源被引 + DOI、条目级查重 0 命中）：#912 Cramming More Components onto Integrated Circuits〔Gordon E. Moore〕`10.1109/JPROC.1998.658762`（OA **5511** / CR **2350** / S2 **12203**，Electronics 38(8):114–117，1965-04-19；1998 Proc. IEEE 86(1):82–85 重印版 DOI；讨论集成电路将推动电子学各领域并提出复杂度增长预测（Moore's law 来源）；designflow/zhulong/pretrain/harness/data/vision）· #913 FinFET—A Self-Aligned Double-Gate MOSFET Scalable to 20 nm〔Hisamoto, Lee, Kedzierski 等 10 人〕`10.1109/16.887014`（OA **1927** / CR **1439** / S2 **1711**，IEEE TED 47(12):2320–2325，2000；自对准双栅 FinFET + 硼掺杂 Si0.4Ge0.6 栅调阈值 + 栅长至 17 nm；designflow/zhulong/pretrain/data/harness）· #914 Viewstamped Replication: A New Primary Copy Method to Support Highly-Available Distributed Systems〔Oki & Liskov〕`10.1145/62546.62549`（OA **447** / CR **201** / S2 **58**〔S2 记录异常偏低，按开创范式收〕，PODC '88 pp. 8–17，1988；以 view 编号组织主副本复制以支持高可用分布式系统；harness/data/zhulong/designflow/pretrain）；本轮归属：designflow +3 · harness +3 · zhulong +3 · data +2 · pretrain +2 · vision +2）
@@ -14957,3 +14959,48 @@
 | 与我们工作的关系 | **designflow（主 · 题面/判分「算法与调度分离」、checker 与 schedule 分离、pass 流水线组织）/ pretrain（主 · 算子融合/分块/重算等调度搜索与编译优化对照）/ harness（主 · 编译/代码生成流水线中间表示与调度验证、自优化编译器式 harness）/ vision（次 · 图像/波形处理流水线的并行与局部性优化）/ data（次 · 数据处理管道调度与重算权衡）/ zhulong（次 · 性能-成本权衡报告口径）**。<b>动作</b>：① 评测/造题把「正确性（算法）」与「性能调度（并行/局部性/重算）」分开判分，避免把调度收益算作算法能力；② 生成 kernel/算子代码先验功能等价与边界/别名，再信 autotune 性能；③ 调度搜索成本与部署性能分列。 |
 | 首次收录 | **2026-12-17**（r439 · 00:0x） |
 | 核验状态 | OpenAlex **`200`**（1,304；PLDI 2013 pp. 519–530；2013；6 作者；摘要已核）+ Crossref **`200`**（566；题名简写 `Halide`；2013-06-16；pp. 519–530；6 作者）+ Semantic Scholar **`200`**（1,546；2013）+ DOI；无 arXiv；**PDF 未取**（ACM 付费墙）；条目级查重 0（`Halide` / `Ragan-Kelley` 0 命中）。 |
+
+## 918. Reducibility among Combinatorial Problems（Karp · 组合问题归约与 NP-完全性）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Reducibility among Combinatorial Problems |
+| 作者（前 3） | Richard M. Karp（**独著**；论文时 University of California, Berkeley〔OpenAlex 署名〕） |
+| 年份 | **1972** |
+| 会议 / 期刊 | **Complexity of Computer Computations**（Plenum Press, New York）pp. 85–103（1972；book chapter；DOI `10.1007/978-1-4684-2001-2_9`） |
+| 被引数 | **15637**（OpenAlex `200`，查询日 **2026-12-17**；Crossref **6783**；Semantic Scholar DOI 直达 **404** + 搜索 `429`（未取得，如实标））— ≥500（禁跨源比较） |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1007/978-1-4684-2001-2_9> |
+| 一句话贡献 | 据 Springer 章节摘要：把覆盖、匹配、装箱、路由、指派与排序等大量经典未解问题通过简单编码化为语言识别问题，并证明它们在多项式归约下等价——要么各自都有多项式界算法，要么都没有（即 21 个组合问题的 NP-完全性/归约链；摘要已核；PDF 未取）。 |
+| 与我们工作的关系 | **designflow（主 · 任务难度归类、归约链把 EDA 路由/指派/排序问题映射到已知难问题，避免把「难问题」误判为模型能力不足）/ harness（主 · 评测题难度分层与「多项式可解特例 vs 难一般情形」口径）/ zhulong（主 · 评测成本与规模假设、复杂度边界写清）/ data（次 · 数据划分/排序/打包等固有问题难度标注）/ pretrain（次 · scaling/成本外推须区分经验难度与复杂度下界）**。<b>动作</b>：① 造题/评测若声称某 EDA 问题「难」，须给出归约来源与实例规模假设（不因 asymptotic 难就忽略小实例的实测难度）；② 评测报告同时列「归约得到的复杂度上界/下界」与「实测通过率/耗时」，禁止把 asymptotic 结论冒充实验结论；③ 引用 Cook 定理（#811）与 Karp 21 问题（#918）作为复杂度口径的双源。 |
+| 首次收录 | **2026-12-17**（r440 · 03:0x） |
+| 核验状态 | OpenAlex **`200`**（15,637；Complexity of Computer Computations pp. 85–103；1972；1 作者；摘要字段为空）+ Crossref **`200`**（6,783；1972；pp. 85–103；1 作者）+ Springer 章节页 **`200`**（摘要已核）+ Semantic Scholar DOI 直达 **404** / 搜索 **429**（未取得，如实标）；无 arXiv；**PDF 未取**；条目级查重 0（`Reducibility` / `Karp` 均 0 命中；`Karpukhin` 为另一位作者）。 |
+
+## 919. The Temporal Logic of Programs（Pnueli · 程序验证时序逻辑奠基）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | The temporal logic of programs |
+| 作者（前 3） | Amir Pnueli（**独著**；论文时 Tel Aviv University〔OpenAlex 署名〕） |
+| 年份 | **1977** |
+| 会议 / 期刊 | **18th Annual Symposium on Foundations of Computer Science（FOCS 1977）** pp. 46–57（1977-09；DOI `10.1109/SFCS.1977.32`） |
+| 被引数 | **7618**（OpenAlex `200`，查询日 **2026-12-17**；Crossref **3475**；Semantic Scholar **1527**）— ≥500（禁跨源比较） |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1109/SFCS.1977.32> |
+| 一句话贡献 | 据 OpenAlex 摘要：提出统一的程序验证方法（同时适用于顺序与并行程序），核心是**时间推理**——把事件的时间依赖作为基本概念；给出两套形式系统作基础：一套形式化间歇断言方法（intermittent assertions），另一套改造 tense logic 系统 Kb，尤其适合并发程序的推理（时序逻辑/LTL 与模型检测谱系源头；摘要已核；PDF 未取）。 |
+| 与我们工作的关系 | **designflow（主 · 硬件/协议属性用 temporal property 形式化，等价检查/模型检查的规格口径；与 #780 符号模型检查、#763 IC3/PDR 同轴）/ harness（主 · 长时 agent/工具执行轨迹的时序断言（liveness/safety）与判分；事件顺序与超时语义）/ zhulong（主 · 评测协议中的先后/超时/终止判据写清，失败归因分安全/活性）/ data（次 · 日志/轨迹的事件时间语义与因果序标注）**。<b>动作</b>：① 造题/判分把安全（safety）与活性（liveness）属性分开写，给可检查的时序断言（不写「最终应该对」这类不可判定的空话）；② agent trace 判分引入单调事件序与超时/兜底边界，区分「未发生」与「未观察到」；③ 引用时序逻辑时注明 Pnueli 1977 的间歇断言 vs Kb 两套系统，不混称 LTL。 |
+| 首次收录 | **2026-12-17**（r440 · 03:0x） |
+| 核验状态 | OpenAlex **`200`**（7,618；FOCS 1977 pp. 46–57；1977；1 作者；摘要已核）+ Crossref **`200`**（3,475；1977-09；pp. 46–57）+ Semantic Scholar **`200`**（1,527；1977）+ DOI；无 arXiv；**PDF 未取**；条目级查重 0（`Temporal Logic` / `Pnueli` 均 0 命中）；作者据 Wikipedia 1941-04-22 – 2009-11-02 已故（只留史）。 |
+
+## 920. Communicating Sequential Processes（Hoare · CSP 通信顺序进程）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Communicating sequential processes |
+| 作者（前 3） | C. A. R. Hoare（Tony Hoare；**独著**；论文时 Queen's University Belfast〔OpenAlex 署名〕） |
+| 年份 | **1978** |
+| 会议 / 期刊 | **Communications of the ACM** 21(8):666–677（Aug 1978；DOI `10.1145/359576.359585`） |
+| 被引数 | **5312**（OpenAlex `200`，查询日 **2026-12-17**；Crossref **3577**；Semantic Scholar DOI 直达 **404** + 搜索 `429`（未取得，如实标））— ≥500（禁跨源比较） |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1145/359576.359585> |
+| 一句话贡献 | 据 OpenAlex/Crossref 摘要：提出**输入与输出是编程基本原语**、**通信顺序进程的并行组合是基本程序结构方法**；与 Dijkstra 的 guarded command 结合后出人意料地通用，并用若干经典编程练习的样例解展示（CSP 及其并发/消息传递语义的源头；摘要已核；PDF 未取）。 |
+| 与我们工作的关系 | **harness（主 · 多 agent/多工具并发时把每个 agent 看作顺序进程，以消息传递/通道做交互与死锁检查；轨迹判分按 CSP 事件序与同步语义）/ designflow（主 · 并发造题/判分任务的同步与通信建模，避免共享状态竞态；题面把 I/O 原语与组合方式写清）/ zhulong（主 · 并行评测任务的协调/超时/死锁归因口径）/ data（次 · 分布式采集与去重管道的消息语义与重放确定性）**。<b>动作</b>：① 多 agent/工具 harness 把并发交互写成显式通道与同步事件，检查死锁/活锁并记 infra；② 判分契约区分「消息未发」「消息已发未收」「收到但顺序错」三类失败；③ 与 #919 时序逻辑、#873 Raft、#864 Chord 同轴对照时注明本条为并发编程模型而非共识协议。 |
+| 首次收录 | **2026-12-17**（r440 · 03:0x） |
+| 核验状态 | OpenAlex **`200`**（5,312；CACM 21(8):666–677；1978；1 作者；摘要已核）+ Crossref **`200`**（3,577；1978-08；pp. 666–677；1 作者；JATS 摘要已核）+ Semantic Scholar DOI 直达 **404** / 搜索 **429**（未取得，如实标）+ DOI；无 arXiv；**PDF 未取**（ACM 付费墙）；条目级查重 0（`Communicating sequential` / `CSP` / `359576` 均 0 命中）；Hoare 本人早已存 #1007（增补 #920；Oxford CS 官方页 `5 March 2026 In Memoriam` + 2026-03-12 讣告 ⇒ 已故，只留史）。 |

@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-17 03:0x · r440 · 03:00 时窗）**：作者 **1140** 人（编号最大 **1140**，本轮 **+2**：#918 Reducibility → Richard M. Karp（UC Berkeley EECS Professor Emeritus；官方教师页 `200` / 232,220 B 明文 `karp@cs.berkeley.edu` ⇒ A 级，**已发信 #366**）/ #919 Temporal Logic → Amir Pnueli（论文时 Tel Aviv University〔OpenAlex〕；据 Wikipedia 1941-04-22 – 2009-11-02 已故 ⇒ 只留史）/ #920 CSP → C. A. R. Hoare（#1007 已存不重复，增补 #920；Oxford CS 官方页 `5 March 2026 In Memoriam` + 2026-03-12 讣告 ⇒ 已故 ⇒ 只留史、不可互动）；X 已核验 **250**（+0））· 已发信 **364**（本轮 **+1**：**#366 Richard M. Karp**〔#918 Reducibility among Combinatorial Problems，英文 170 词，`karp@cs.berkeley.edu` A 级 UC Berkeley EECS 官方教师页明文，`SENT OK 03:06:13`；今日 **2/12**））· 实质回信 **20 封 / 19 位作者**（发出口径 20/364 ≈ **5.49%**；IMAP 只读 INBOX **113**〔与 r439b 一致、无增；`SINCE 17-Dec-2026`=1 即 msg113 系统退信 #365 已记〕⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 **1** · 退信 **27** · 无应答(>14d) **32** · 未到期 **282**（#366 +1）⇒ 20+2+1+27+32+282=**364** ✔；回复合计（实质+婉拒）**22 封 / 20 人 ≈6.04%**（22/364）
 > **当前计数（2026-12-17 00:0x · r439 · 00:00 时窗）**：作者 **1138** 人（编号最大 **1138**，本轮 **+8**：#915 Tomasulo → R. M. Tomasulo（论文时 IBM System/360 Model 91；无 A 级明文现行邮箱 ⇒ 只建档）/ #916 LZW → T. A. Welch（Terry A. Welch；OpenAlex/Crossref/S2 作者字段均记 `Welch`；论文时机构未标，无 A 级明文现行邮箱 ⇒ 只建档）/ #917 Halide → Jonathan Ragan-Kelley（`https://people.csail.mit.edu/jrk/` `200` / 58,061 B 页内明文 `jrk@berkeley.edu` / `jrk@mit.edu` ⇒ A 级，**已发信 #365**）· Connelly Barnes（论文时 Adobe；`connellybarnes.com` `200` / 175 B 无明文邮箱 ⇒ 只建档）· Andrew Adams（论文时 MIT；`people.csail.mit.edu/abadams/` `200` / 189 B 无明文邮箱 ⇒ 只建档）· Sylvain Paris（论文时 Adobe；`people.csail.mit.edu/sparis/` `200` / 146,688 B 无明文邮箱 ⇒ 只建档）· Frédo Durand（MIT；`people.csail.mit.edu/fredo/` `200` / 106,298 B 页内明文 `fredo@mit.edu` ⇒ A 级，同论文已发 Ragan-Kelley ⇒ 只建档）· Saman P. Amarasinghe（MIT；`people.csail.mit.edu/saman/` `200` / 27,085 B 无本人明文邮箱 ⇒ 只建档）；X 已核验 **250**（+0））· 已发信 **363**（本轮 **+1**：**#365 Jonathan Ragan-Kelley**〔#917 Halide，一作；`jrk@berkeley.edu` A 级 `people.csail.mit.edu/jrk/` 页内明文 `200` / 58,061 B，**英文**〔判据=英语姓名族属 + 美国机构 UC Berkeley / MIT〕；正文 **167 词**〔`wc -w` 实测 ≤200〕，主题 `Halide's algorithm/schedule split: three questions on schedules and recomputation`，`SENT OK 00:10:25`；草稿 `mail/drafts/pldi2013-halide-ragankelley.md` + 正文 `mail/bodies/2026-12-17-r439-ragankelley.txt`；落款严格两行 `Best regards,` / `Yang Liu`；今日 **1/12**）· 实质回信 **20 封 / 19 位作者**（发出口径 20/363 ≈ **5.51%**；IMAP 只读 INBOX **112**〔较 r438 的 116 少 5 封：邮箱重编号/清理，最新 msg112 = Ron K. Cytron 回信 #356 已记；`SINCE 16-Dec-2026` = 9 全为已辨认邮件〕⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 **1** · 退信 **26** · 无应答(>14d) **32** · 未到期 **282**（#365 +1）⇒ 20+2+1+26+32+282=**363** ✔；回复合计（实质+婉拒）**22 封 / 20 人 ≈6.06%**（22/363）〔**r439b 补偿更新**：`[113]` 系统退信 #365 `jrk@berkeley.edu` 550 5.1.1 不存在 ⇒ 退信 **27**、未到期 **281**，合计仍 **363**〕
 > **当前计数（2026-12-16 21:0x · r438 · 21:00 时窗）**：作者 **1130** 人（编号最大 **1130**，本轮 **+13**：#912 Cramming More Components → Gordon E. Moore（Intel 联合创始人〔Wikipedia〕；1929–2023 逝世 ⇒ 只留史）/ #913 FinFET → Digh Hisamoto（论文时 Hitachi〔OpenAlex〕；无 A 级明文现行页 ⇒ 只建档）· Wen-Chin Lee · Jakub Kedzierski · Hideki Takeuchi · K. Asano · Chun-Hsuan Kuo · Erik H. Anderson · Tsu-Jae King（现 Tsu-Jae King Liu，UC Berkeley Roy W. Carlson Professor，Wikipedia 记现任 NAE 院长；官方页无明文邮箱 ⇒ 只建档）· Jeffrey Bokor（UC Berkeley EECS Professor；官方页 `https://www2.eecs.berkeley.edu/Faculty/Homepages/bokor.html` `200` / 204,804 B 明文 `jbokor@berkeley.edu` ⇒ A 级，同论文不重复发 ⇒ 只建档）· Chenming Calvin Hu（UC Berkeley TSMC Distinguished Professor Emeritus〔Wikipedia〕；官方页 `https://people.eecs.berkeley.edu/~hu/` `200` / 30,731 B 明文 `hu@eecs.berkeley.edu` ⇒ A 级，同论文不重复发 ⇒ 只建档）/ #914 Viewstamped Replication → Brian M. Oki（论文时 MIT LCS；无 A 级明文现行邮箱 ⇒ 只建档）· Barbara H. Liskov（MIT Institute Professor Emerita；CSAIL 官方人物页 `https://www.csail.mit.edu/person/barbara-liskov` `200` / 43,802 B 明文 `liskov@csail.mit.edu` ⇒ A 级，**已发信 #364**；X 未找到本人账号，不猜））；X 已核验 **250**（+0））· 已发信 **362**（本轮 **+1**：**#364 Barbara H. Liskov**〔#914 Viewstamped Replication，英文 162 词，`liskov@csail.mit.edu` A 级 CSAIL 人物页明文，`SENT OK 21:07:36`〕；今日 **12/12** 达每日硬上限）· 实质回信 **20 封 / 19 位作者**（发出口径 20/362 ≈ **5.52%**；**🆕 +1**：Ron K. Cytron 回复 **#356**（SSA #902，英文，`Date: Wed, 16 Dec 2026 06:32:42 -0600` ≈ 2026-12-16 20:32 +08，延迟 ≈11.5h；要点 domination frontier 仍是实践默认 / 不可达分 CFG 清理与 SSA 后常量传播 / 提议可引荐 Kenny Zadeck；摘录 `replies/toplas1991-ssa-cytron.md`）；IMAP 只读 INBOX **116**（较 r437b 的 115 +1）· 婉拒 **2** · 自动 **1** · 退信 **26** · 无应答(>14d) **32** · 未到期 **281**（#356 −1；#364 +1）⇒ 20+2+1+26+32+281=**362** ✔；回复合计（实质+婉拒）**22 封 / 20 人 ≈6.08%**（22/362）
 > **当前计数（2026-12-16 18:0x · r437 · 18:00 时窗）**：作者 **1117** 人（编号最大 **1117**，本轮 **+11**：#909 Kademlia → Petar Maymounkov（论文时 New York University〔OpenAlex〕；MIT PDOS 旧页 `https://pdos.csail.mit.edu/~petar/` `200` / 4,853 B 自述 PhD candidate at MIT CSAIL、主页迁 `maymounkov.org`〔本轮 `000` 不可达〕；X `@maymounkov` 已核 `x.com/maymounkov` `200` / 175,467 B，title=`Petar Maymounkov (@maymounkov) / X`；旧页明文 `first name at csail dot mit dot edu` 页面陈旧 ⇒ 只建档、不猜现行地址）· David Mazières（Stanford University 教授；主页 `https://www.scs.stanford.edu/~dm/` `200` / 4,059 B；邮箱仅提供 `addr/` 临时地址反查流程，页面明示 gmail 地址为冒充 ⇒ 无 A 级明文，只建档；主页无 X 外链 ⇒ 不猜）/ #910 Extendible hashing → Ronald Fagin（据 Wikipedia retired IBM Fellow；无 A 级明文现行页 ⇒ 只建档）· Jürg Nievergelt（ETH Zurich〔OpenAlex last known〕；`people.inf.ethz.ch/nievergelt/` 本轮 `404` 页面，无 A 级明文现行邮箱 ⇒ 只建档）· Nicholas J. Pippenger（Harvey Mudd College〔OpenAlex last known；Wikipedia 记 2006 起任教〕；HMC CS 官方 faculty/emeritus 页本轮未检索到其条目，无 A 级明文邮箱 ⇒ 只建档）· H. Raymond Strong（论文时 IBM Research Lab, San Jose〔OpenAlex 署名〕；无 A 级明文现行页 ⇒ 只建档）/ #911 Dark silicon → Hadi Esmaeilzadeh（UC San Diego CSE Associate Professor；官方页 `https://cseweb.ucsd.edu/~hadi/` `200` / 127,625 B，页内明文 `hadi [AT] eng [DOT] ucsd [DOT] edu` 还原 `hadi@eng.ucsd.edu` ⇒ A 级，**已发信 #363**）· Emily Blem（论文时 University of Wisconsin-Madison〔OpenAlex 署名〕；无 A 级明文现行页 ⇒ 只建档）· Renée St. Amant（论文时 The University of Texas at Austin〔OpenAlex 署名〕；无 A 级明文现行页 ⇒ 只建档）· Karthikeyan Sankaralingam（University of Wisconsin-Madison, Mark D. Hill and David A. Wood Professor；官方页 `https://karu.sites.cs.wisc.edu/wiki/` `200` / 24,064 B 页内明文 `karu@cs.wisc.edu` ⇒ A 级，同论文已发 Hadi ⇒ 只建档未发）· Doug Burger（论文时 Microsoft Research〔OpenAlex 署名〕；无 A 级明文现行页 ⇒ 只建档）；X 已核验 **249 → 250**（+1：`@maymounkov`））· 已发信 **361**（本轮 **+1**：**#363 Hadi Esmaeilzadeh**〔#911 Dark silicon，英文 189 词，`hadi@eng.ucsd.edu` A 级，`SENT OK 18:07:33`〕；今日 **11/12**）· 实质回信 **19 封 / 18 位作者**（发出口径 19/361 ≈**5.26%**；IMAP 只读 INBOX **115**〔较 r436 的 114 +1；新增为营销〔高德地图流量预警通知、Facebook 营销〕，非回信/非退信〕，`SINCE 16-Dec-2026` = **8** ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **26** · 无应答(>14d) 32 · 未到期 **281**（#363 +1）⇒ 19+2+1+26+32+281=**361** ✔；回复合计（实质+婉拒）**21 封 / 19 人 ≈5.82%**（21/361）
@@ -13679,18 +13680,18 @@
 | 状态 | **待跟踪（只建档；同论文已发 Morris，守「同论文 ≤1」）** |
 | 备注 | 价值点：**分布式系统 / 网络 / 一致性与路由** → serves **data / harness / zhulong**。 |
 
-### 1007. C. A. R. Hoare（待跟踪 · 只建档 · Quicksort 独著）
+### 1007. C. A. R. Hoare（只留史 · 已故 2026-03 · Quicksort / Hoare 逻辑 / CSP 独著）
 
 | 字段 | 内容 |
 |:--|:--|
 | 姓名 | C. A. R. Hoare（Tony Hoare；`语言=英文(判据=英语姓名族属 + 英国机构)`） |
 | 机构 | **University of Oxford**（Emeritus Professor of Computing；另与 Cambridge / Microsoft Research 有历史关联，履历未逐字核；Quicksort #867 独著） |
-| 代表论文 | Quicksort（**#867**，The Computer Journal 5(1):10–16，1962，独著）；An axiomatic basis for computer programming（**#892**，CACM 12(10):576–580，1969，独著） |
+| 代表论文 | Quicksort（**#867**，The Computer Journal 5(1):10–16，1962，独著）；An axiomatic basis for computer programming（**#892**，CACM 12(10):576–580，1969，独著）；Communicating sequential processes（**#920**，CACM 21(8):666–677，1978，独著） |
 | 邮箱 | 未找到 A 级明文现行个人邮箱（Oxford 个人页 `https://www.cs.ox.ac.uk/people/tony.hoare/` `HTTP 200` / 41,534 B，仅见系办 `enquiries@cs.ox.ac.uk`，无本人明文地址；不猜） |
 | 主页 | <https://www.cs.ox.ac.uk/people/tony.hoare/>（`HTTP 200`，2026-12-15） |
 | X 账号 | 未找到 X（不猜） |
-| 状态 | **待跟踪（只建档；无 A 级明文个人邮箱）** |
-| 备注 | 价值点：**分治排序 / 原地划分 / 最坏情况与正确性分析**；**程序公理语义 / Hoare 逻辑 / 规格与正确性** → serves **data（排序/去重预处理、索引） / harness（成本口径报最坏；评测与判分契约 `{P}C{Q}`） / designflow（断言/规格可验证） / zhulong（耗时基线） / posttrain（可验证奖励规格）**。 |
+| 状态 | **只留史（已故 2026-03；不可互动）** |
+| 备注 | 价值点：**分治排序 / 原地划分 / 最坏情况与正确性分析**；**程序公理语义 / Hoare 逻辑 / 规格与正确性**；**CSP 通信顺序进程** → serves **data（排序/去重预处理、索引） / harness（成本口径报最坏；评测与判分契约 `{P}C{Q}`；并发通道/死锁语义） / designflow（断言/规格可验证） / zhulong（耗时基线；并发协调口径） / posttrain（可验证奖励规格）**。⚠️ Oxford CS 官方个人页标记 `5 March 2026 In Memoriam` + 2026-03-12 讣告（`https://www.cs.ox.ac.uk/news/2516-full.html`）⇒ 已故（2026-03），2026-12-17 核验，只留史、不可互动。 |
 
 ### 1008. John Canny（已发信 2026-12-15 · Canny 算子独著）
 
@@ -15393,3 +15394,29 @@
 | X 账号 | 未找到本人 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**编译器 / 程序分析 / 调度优化** → serves **designflow / pretrain / harness / data**。 |
+
+### 1139. Richard M. Karp（已发信 2026-12-17 · Reducibility among Combinatorial Problems 独著）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Richard M. Karp（`语言=英文(判据=英语姓名族属 + 美国机构 UC Berkeley)`） |
+| 机构 | **UC Berkeley EECS**（Professor Emeritus；官方教师页 `https://www2.eecs.berkeley.edu/Faculty/Homepages/karp.html` `200` / 232,220 B，2026-12-17 核验；Turing Award 1985） |
+| 代表论文 | Reducibility among Combinatorial Problems（**#918**，Complexity of Computer Computations pp. 85–103，1972，独著） |
+| 邮箱 | **`karp@cs.berkeley.edu`** / **A 级**（UC Berkeley EECS 官方教师页页内明文 `200` / 232,220 B，2026-12-17 核验） |
+| 主页 | <https://www2.eecs.berkeley.edu/Faculty/Homepages/karp.html>（`200` / 232,220 B，2026-12-17） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **已发信 2026-12-17（#366）** |
+| 备注 | 价值点：**组合优化 / 多项式归约 / NP-完全性** → serves **designflow / harness / zhulong / data / pretrain**。发信记录见 `mail/发送记录.md` r440；草稿 `mail/drafts/reducibility-karp-1972.md`，正文 `mail/bodies/2026-12-17-r440-karp.txt`（170 词；落款两行）。 |
+
+### 1140. Amir Pnueli（只留史 · 已故 2009-11-02 · The Temporal Logic of Programs 独著）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Amir Pnueli（`语言=英文(判据=英语/以色列姓名族属 + 以色列机构；仅留史)`） |
+| 机构 | 论文时 **Tel Aviv University**〔OpenAlex 署名〕；据 Wikipedia **1941-04-22 – 2009-11-02**（脑出血）⇒ 已故；Turing Award 1996 |
+| 代表论文 | The Temporal Logic of Programs（**#919**，FOCS 1977 pp. 46–57，1977，独著） |
+| 邮箱 | 不适用（已故；不猜） |
+| 主页 | 未核（已故；不跟踪） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **只留史（不可互动）** |
+| 备注 | 价值点：**时序逻辑 / 程序验证 / 并发规格** → serves **designflow / harness / zhulong**。 |
