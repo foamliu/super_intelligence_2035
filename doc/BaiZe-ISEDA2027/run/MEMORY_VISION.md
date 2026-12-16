@@ -1,5 +1,11 @@
 WAITING: 0
 
+> 🚀 wake#49400 2026-12-16 16:0x · **12:0x 令三项复核（状态未变 · 全部稳定）**：
+> **① MCP 健康 ✅（复验）**：`research_cimi_search` 真调返回真实结果（本轮 RequestId 9ab271cf）· `:8092` LISTEN（pid 2908318 ppid=1）· `:18888` LISTEN（pid 3205280）· 仓库 `research_fastmcp` 在 `/nas_data/app.e0031982/code/`。MCP=健康。
+> **② 1-bit 复用仍无门**：`.17` 无 `/nas_inference` 挂载（`ls`/`df` No such）+ SSH .12/.29 port22 均 timeout + `/nas_data/app.e0031982/models/` 无 DeepSeek 权重（data 未复制到共享盘）。遵令「没有就报告」不重复下。→ 报告（与 #49300 一致）。
+> **③ CPU 推理**：`~/llama.cpp/build/bin/llama-cli` 复验就绪（`version: 0.7.0-dev build 1 commit b72050d`）+ `llama-bench` 就绪。qwen35 sanity 已证（450.1/29.4 t/s）。DeepSeek 1-bit 独立实测仍 BLOCKED（233GB 权重 .12 `/nas_inference` 不可达）；data 参照 0.6/0.9 t/s·42.2GB RSS。解锁三选一（挂载 /nas_inference / data 复制到 /nas_data / 放行独立下载）均需外部输入。
+> **V3 run2 + finalize_v3 + v3_analysis 已闭合**（wake#48600）：产物 `vision/waveform_vqa_bench/{p13_v3_full_3run_summary.json,v3_analysis.json,finalize_v3.py,v3_analysis.py}` 均在盘。**本轮动作**：仅复核+心跳，无新动作。**WAITING: 0**。
+
 > 🚀 wake#49300 2026-12-16 15:4x · **12:0x 令复核（状态未变）+ MEMORY 体积归档**：
 > **① MCP 健康 ✅（复验）**：`research_cimi_search` 真调返回真实结果（RequestId 9b29cb0b）· `:8092` LISTEN（pid 2908318）· `:18888` LISTEN（pid 3205280）· 仓库 `research_fastmcp` 在 `/nas_data/app.e0031982/code/`。MCP=健康。
 > **② 1-bit**：data 已完成下载（232.98GB/5shard @ .12 `/nas_inference`）。`.17` 无 `/nas_inference` 挂载（`ls`/`df` No such）+ SSH .12/.29 均 timeout + 无免密 sudo ⇒ 复用无门，遵令「别重复下/没有就报告」不重复下。`/nas_data/models/` 无 DeepSeek 权重（data 未复制到共享盘）。→ 报告。
