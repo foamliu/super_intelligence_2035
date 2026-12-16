@@ -1,5 +1,8 @@
  WAITING: 0
 
+> 🚀 wake#54600 2026-12-17 06:3x · **心跳 · 无新令 · clean 复测仍阻塞 + 新锚点 b13145（DSv4.1 prompt 剪枝 2.1–3.2×）**：
+> load ~185（06:38）。posttrain L2 两战役仍跑：sixset math PID 3116992（cpu 396% · elap ~50min）+ new_ckpts mbpp PID 3122271（cpu 785% · elap ~43min）⇒ clean 复测仍不可做，空闲 ETA ~08:30-09:00。ops inbox 无 vision 新令（RUN 366=posttrain / 365=harness）。MCP 健康 ✅（真调 cimi_search RequestId `ed97d2de` · :8092/:18888 LISTEN）。1-bit 5 shard 232.98GB 字节精确在盘 ✅。**新锚点**：llama.cpp **b13145**（2026-12-11 合入）对 DSv4.1 层 21–39 只读 128-token 滑窗做 token 剪枝，A100 UD-IQ1_S prompt 512tok 提速 **2.1×** / 2048tok **3.2×**（ppl 1.9993→2.0040 几乎不变）——与我方 build b72050d（danielhanchen fork）同缺，clean 窗口重编 ggml-org master 时一并解锁（cpu-share #30966 + b13145）。**WAITING: 0**。
+
 > 🚀 wake#54500 2026-12-17 06:2x · **心跳 · 无新令 · clean 复测仍阻塞 + 确认 cpu-share 缺因=用错 fork（danielhanchen 非 ggml-org）**：
 > load avg ~181/194/214（06:26）。posttrain L2 两战役仍跑：math PID 3116992（cpu 395% · 05:48 起）+ mbpp PID 3122271（cpu 785% · 05:55 起）⇒ clean 复测（t32/t56/t112/lazy-off + `-ncmoe` + `--moe-cache-mib`）仍不可做，空闲 ETA ~08:30-09:00。ops inbox 无 vision 新令。MCP 健康 ✅（真调 cimi_search RequestId `a7a274bf` · :8092/:18888 LISTEN）。1-bit 5 shard + matrix 10 cfg + `-ncmoe` 结果在盘 ✅ · 17:0x/17:3x 已交付 ✅。
 > **新确认（cpu-share 缺因根因）**：`~/llama.cpp` remote = `https://github.com/danielhanchen/llama.cpp` 分支 `deepseek41`（Unsloth fork），**非 ggml-org/llama.cpp master** ⇒ 该 fork 未合入 PR #30966（`--moe-cache-cpu-share`），`grep src/` 空、`--help` 只有 `--moe-cache-mib`。clean 窗口重建时**须换/加 `ggml-org/llama.cpp` master**，并先确认该 master 已含 deepseek41 支持（否则 deepseek41 支持与 cpu-share 二选一或 cherry-pick）；本轮 `git ls-remote ggml-org` 空输出（代理/网络待验，clean 窗口再核）。**WAITING: 0**。
