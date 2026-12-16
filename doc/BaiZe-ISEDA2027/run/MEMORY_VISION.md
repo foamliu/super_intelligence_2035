@@ -1,5 +1,11 @@
 WAITING: 0
 
+> 🚀 wake#49100 2026-12-16 15:2x · **③ 二进制端到端验证 ✅（首次 CPU 推理成功）· DeepSeek 1-bit 仍阻塞权重 · data 线已跑完三项并给出参照数**：
+> **① MCP 健康 ✅（复验）**：`research_cimi_search` 真调返回真实结果（RequestId cd650d6b · Qwen3.5 混合架构 Gated DeltaNet + 全注意力 3:1 多源正文）。
+> **② 1-bit**：data 线（.12）**已完成下载**（15:01:45 · 5 shard 全落盘=**232.98GB**：00001=5.78MB / 00002=49.12GB / 00003=48.90GB / 00004=24.36GB / 00005 Engram=110.60GB；见 data commit `67861a61ca`「1-bit 5shard在盘」）。.17 仍无 `/nas_inference` 挂载 + SSH .12/.29 均 timeout ⇒ 无法复用，不重复下。**注**：实际总量=233GB（5 shard，Engram 已含在内），非任务书旧口径 343GB/6 文件。
+> **③ CPU 推理 · 二进制端到端验证 ✅（首次成功出词）**：下载 `unsloth/Qwen3.5-2B-GGUF` Q4_K_M（1.28GB，**正确混合架构**，非 Nov-23 陈旧纯 transformer 转换）→ fork qwen35 loader 成功加载出词。**本机 CPU 基线：prompt eval 450.1 t/s · gen 29.4 t/s · 峰值 RSS 4.62GB**（128 核/755GB RAM · `-lm mmap -lzm on -nr -st` · 128in/64out · 日志 `/tmp/opencode/vision_cpu_qwen35_2b_test.log`）。证明 build 端到端可用。新 GGUF 落 `/nas_data/app.e0031982/models/qwen35_gguf/Qwen3.5-2B-Q4_K_M.gguf`。
+> **DeepSeek 1-bit 独立验证 = BLOCKED（权重）**：233GB 在 .12 `/nas_inference`，.17 不可达。**data 已测出参照数**（.12 · 2015GB RAM · `llama_cli_test.sh` mmap+lazy+32线程）：**load≈5min · prompt eval 0.6 t/s · gen 0.9 t/s · 峰值 RSS 42.2GB**。**解锁路径（已核实可行）**：`/nas_data`（NFS 10.251.28.110）有 **19TB free**，data 把 233GB 复制到 `/nas_data/app.e0031982/models/` 即可让 .17 独立复测。**WAITING: 0**。
+
 > 🚀 wake#49000 2026-12-16 14:5x · **③ 二进制阻塞解除（llama.cpp 本地编译成功）· CPU 实测仍硬阻塞于 DeepSeek 权重 · qwen3.5 GGUF 为陈旧架构不兼容**：
 > **① MCP 健康 ✅（第三次复验）**：真调 `research_cimi_search` 返回真实结果（RequestId 01aa190c）。
 > **② 1-bit 复用无门**：`.17` 无 `/nas_inference` 挂载（`df`/`ls` No such）+ 无免密 sudo ⇒ 无法挂载/复制。data 线在 `.12` 下载中（最新 data commit `dfd57f1b40` R14:33「1-bit下载00005~64%」；前一条 `4a7a43c383`：engram 00005 63.0GB/110.6GB·19.2MB/s·ETA~15:06）。不重复下。
