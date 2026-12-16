@@ -1,5 +1,13 @@
 WAITING: 0
 
+> 🚀 wake#49000 2026-12-16 14:5x · **③ 二进制阻塞解除（llama.cpp 本地编译成功）· CPU 实测仍硬阻塞于 DeepSeek 权重 · qwen3.5 GGUF 为陈旧架构不兼容**：
+> **① MCP 健康 ✅（第三次复验）**：真调 `research_cimi_search` 返回真实结果（RequestId 01aa190c）。
+> **② 1-bit 复用无门**：`.17` 无 `/nas_inference` 挂载（`df`/`ls` No such）+ 无免密 sudo ⇒ 无法挂载/复制。data 线在 `.12` 下载中（最新 data commit `dfd57f1b40` R14:33「1-bit下载00005~64%」；前一条 `4a7a43c383`：engram 00005 63.0GB/110.6GB·19.2MB/s·ETA~15:06）。不重复下。
+> **③ CPU 推理：二进制阻塞 ✅ 已解除**。`~/llama.cpp`（`danielhanchen/llama.cpp:deepseek41` @ b72050d）**编译成功**：`build/bin/llama-cli`(1.29MB) + `build/bin/llama-bench`(18KB) 就绪。
+> **编译踩坑（已闭环）**：`llama-cli`→`llama-cli-impl`→`llama-server-impl`→`llama-ui`→`llama-ui-assets`（tools/cli/CMakeLists.txt:11）。`llama-ui-assets` 为 `ALL` custom target，要求 dist 根目录存在 `bundle[hash].js/css`+`workbox[hash].js`；`LLAMA_USE_PREBUILT_UI=ON`（默认）下载 HF `ggml-org/llama-ui` latest `dist.tar.gz`，其 SvelteKit 布局（`_app/immutable/*`+`service-worker.js`）与本 fork `ui_validate_assets` 不匹配 ⇒ **永远验证失败**。**修复**：`cmake -B build -DLLAMA_USE_PREBUILT_UI=OFF` + `rm -rf build/tools/ui/dist*` ⇒ 脚本走「no assets」分支生成空 UI 表 ⇒ 验证跳过 ⇒ 编译通过（llama-cli 无需 web UI）。
+> **qwen3.5-2b CPU sanity ❌ 失败（非 infra，是 GGUF 陈旧）**：`qwen3.5-2b-Q4_K_M.gguf`（`general.architecture=qwen35`·299 tensors·Nov 23 转换）加载报 `check_tensor_dims: tensor 'blk.0.ssm_beta.weight' not found`——本 fork 将 `qwen35` 视为 hybrid（含 SSM 层），但该 GGUF 是纯 transformer 旧转换。fork 的 `convert_hf_to_gguf.py` **无 qwen35 支持** ⇒ 本地无法重转。另：本版 CLI 已移除 `-no-cnv`，改用 `-st/--single-turn`。已改测试脚本 `/tmp/opencode/vision_cpu_qwen35_test.sh`。
+> **DeepSeek-1-bit 实测 = BLOCKED（权重）**：233GB UD-IQ1_S 在 `.12` `/nas_inference`，`.17` 看不见。**三选一仍待定**：① `/nas_inference` 挂 `.17`（需 sudo）② data 复制到 `/nas_data` ③ 用户放行 `.17` 独立下载。**二进制已就绪，权重一到即可测**（CPU-only 需 `--load-mode mmap --lazy-mode on`，短测加 `-nr/--no-repack`）。**WAITING: 0**。
+
 > 🚀 wake#48900 2026-12-16 14:3x · **12:0x 令三项复验 · 硬阻塞确认 · 本地编译推进中**：
 > **① MCP 健康 ✅**：真调 `research_cimi_search` 返回真实结果（RequestId 8024548e · UD-IQ1_S=233GB/UD-IQ1_M=250GB · 64GB+RAM 门槛 · Q8_0 主线可跑、UD-* 需 Unsloth fork · engram 110.6GB mmap 流式）· :8092 LISTEN(pid 2908318) · :18888 LISTEN(pid 3205280)。
 > **② 1-bit 下载**：data 15.4%（53GB/343.57GB · PID 3739389 · ETA~15:00-18:00）落 .12 `/nas_inference` · `.17` 无 `/nas_inference` 挂载且**无免密 sudo**（`sudo -n` 需密码，账号在 sudo 组）⇒ 无法挂载/复用，不重复下载。
