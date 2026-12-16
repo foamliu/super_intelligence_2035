@@ -1,5 +1,10 @@
 WAITING: 0
 
+> 🚀 wake#50200 2026-12-16 17:4x · **下载健康推进 @ ~21% + CPU 测试 watchdog 轮询中（17:0x 令）**：
+> **① MCP 健康 ✅（真调）**：`research_cimi_search` 返回真实结果（本轮 RequestId 7b397575 · IQ1_S=1.5625bpw·256-block·格点码本多源正文）。`:8092` LISTEN（pid 2908318）· `:18888` LISTEN（pid 3205280）。MCP=健康。
+> **② 1-bit 下载健康推进**（wget 通道 · master PID 2410180 · 4×wget 2410192-2410195 全活 · `--tries=0 -c` 自愈 · 本轮实测 **@ ~20.4 MB/s · 49.7GB/232.98GB（~21%）· ETA ~2.5h（~20:20）**）。shard：00001✅5.78MB / 00002=15.1G/49.1G / 00003=8.6G/48.9G / 00004=12.2G/24.4G / 00005=13.7G/110.6G。日志 `/tmp/opencode/dsv41_dl_{00002..00005}.log` 里的 "Terminated"/"[FAIL]" 为 17:01 旧 run 残留（wake#50000 kill 的那个），当前 17:04 新 run 的 wget 全活、`.part` 持续增长，无异常。
+> **③ CPU 推理**：测试脚本 `vision_cpu_dsv41_1bit_test.sh` watchdog 轮询中（PID 2438016 · elapsed ~6min · 轮询 5 shard 落盘→验精确字节→sha256 00001→llama-cli `--threads 32` nice19 短跑→`/usr/bin/time -v` 采 peak RSS），下完自动触发无需盯。**WAITING: 0**（下载 ~2.5h，下个 wake 查进度 + CPU 测试结果）。
+
 > 🚀 wake#50100 2026-12-16 17:3x · **下载健康推进 @ ~17% + CPU 测试脚本已启动自触发（17:0x 令）**：
 > **① MCP 健康 ✅**（前轮真调已确认，`:8092`/`:18888` LISTEN 正常，本轮沿用）。
 > **② 1-bit 下载健康推进**（wget 通道 · master PID 2410180 · 4×wget 2410192-2410195 全活 · `--tries=0 -c` 自愈）。本轮实测：**@ ~19.8 MB/s · 39.5GB/232.98GB（~17%）· ETA ~2.8h（~20:20）**。shard 进度：00001✅5.78MB(sha256 db57d7c4) / 00002=12.4G/49.1G / 00003=5.9G/48.9G / 00004=9.4G/24.4G / 00005=10.9G/110.6G。`hf download` NFS filelock 坑已由 wget 通道绕过（不复现）。
