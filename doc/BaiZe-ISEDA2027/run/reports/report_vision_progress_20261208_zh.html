@@ -54,7 +54,7 @@
 
 <h1>BaiZe Vision 线 · 进展 / 卡点 / 计划报告</h1>
 <p class="meta">
-  报告版本：v506 · 生成时间：2026-12-16 13:30<br>
+  报告版本：v507 · 生成时间：2026-12-16 15:3x<br>
   目标论文：NeurIPS 2027 · <code>6_domain_rl.tex</code>（Domain Adaptation: Waveform Understanding）<br>
   基座模型：Qwen3.5-2B（1.88B）+ LoRA（r=16, ~10.9M trainable）<br>
   GPU：.17 GPU6-7（vision 线自有）· 不碰 GPU0-3（sglang）<br>
@@ -74,6 +74,7 @@
     <li><a href="#p12">六、P12 DPO 最终结果</a></li>
     <li><a href="#v2">七、V2 扩展评测集（313 题）</a></li>
     <li><a href="#v3">七b、V3 扩展评测集（513 题）— ✅ 3-run 完成（60.62% ± 0% · McNemar vs V2 p=0.86 NS）</a></li>
+    <li><a href="#deepseek">七c、DeepSeek-V4.1-Flash 1-bit 本地 CPU 推理（12:0x 用户令）</a></li>
     <li><a href="#blockers">八、卡点与阻塞</a></li>
     <li><a href="#plan">九、下一步计划</a></li>
     <li><a href="#paper">十、论文回填状态</a></li>
@@ -771,6 +772,40 @@
   </p>
 </div>
 
+<h2 id="deepseek">七c、DeepSeek-V4.1-Flash-1214 1-bit 本地 CPU 推理（2026-12-16 12:0x 用户令）</h2>
+
+<div class="card card-green">
+  <h3>① MCP 健康 ✅（research_fastmcp · 真调通过）</h3>
+  <table>
+    <tr><th>项</th><th>详情</th></tr>
+    <tr><td>research MCP</td><td><code>research_fastmcp</code> 服务 <code>:8092</code> LISTEN（PID 2908318 · ppid=1）· 真调 <code>cimi_search</code> 返回真实结果（非 error 多源正文）</td></tr>
+    <tr><td>eda_flow MCP</td><td><code>:18888</code> LISTEN（PID 3205280 · /sse）· cline 配置含 <code>pyAether_MCP_server</code></td></tr>
+    <tr><td>结论</td><td class="green">MCP = 健康（无需拉起）</td></tr>
+  </table>
+</div>
+
+<div class="card card-yellow">
+  <h3>② 1-bit 下载：data 线已完成 · .17 复用无门（infra）</h3>
+  <table>
+    <tr><th>项</th><th>详情</th></tr>
+    <tr><td>data 下载状态</td><td>已完成（2026-12-16 15:01 · 5 shard = 232.98GB · Engram 110.6GB 已含）落 <code>/nas_inference</code>（.12）· data commit <code>67861a61ca</code></td></tr>
+    <tr><td>.17 复用</td><td class="red">无门：.17 仅挂 <code>/nas_data</code>（10.251.28.110:/train）· <code>/nas_inference</code> 无挂载 · SSH .12/.29 均 timeout · 无免密 sudo</td></tr>
+    <tr><td>决策</td><td>遵用户令「别重复下 / 没有就报告」⇒ 不重复下载 · 报告</td></tr>
+  </table>
+</div>
+
+<div class="card card-green">
+  <h3>③ CPU 推理：llama.cpp 编译 ✅ + qwen35 端到端验证 ✅ · DeepSeek 1-bit 独立实测 BLOCKED（权重）</h3>
+  <table>
+    <tr><th>项</th><th>详情</th></tr>
+    <tr><td>llama.cpp</td><td>本地编译成功（deepseek41 @ b72050d · CPU-only）· <code>~/llama.cpp/build/bin/llama-cli</code> + <code>llama-bench</code> 就绪</td></tr>
+    <tr><td>端到端 sanity ✅</td><td>unsloth/Qwen3.5-2B-GGUF Q4_K_M（1.28GB 正确混合架构）→ 出词成功 · <strong>本机 CPU 基线 450.1 t/s prompt / 29.4 t/s gen / 4.62GB RSS</strong>（128 核 / 755GB RAM · mmap+lazy）</td></tr>
+    <tr><td>DeepSeek 1-bit</td><td class="red">BLOCKED：233GB 权重在 .12 <code>/nas_inference</code>，.17 不可达</td></tr>
+    <tr><td>data 参照数</td><td>data 在 .12 已测（2015GB RAM）：load≈5min · 0.6 t/s prompt · 0.9 t/s gen · 42.2GB RSS</td></tr>
+    <tr><td>解锁路径</td><td><code>/nas_data</code> 19TB free ⇒ data 复制 233GB 到共享（或用户放行 .17 独立下载）即可独立复测</td></tr>
+  </table>
+</div>
+
 <h2 id="blockers">八、卡点与阻塞</h2>
 
 <div class="card card-yellow">
@@ -967,7 +1002,7 @@
 
 <hr style="border:0;border-top:1px solid var(--border);margin:24px 0">
 <p class="dim" style="text-align:center">
-  BaiZe Vision 线 · 2026-12-16 · 报告 v506<br>
+  BaiZe Vision 线 · 2026-12-16 · 报告 v507<br>
   所有数字可追到落盘 JSON / log / 脚本 · cheat_rate=0 · 负结果照写 · infra 失败不计入能力结论<br>
   V2 扩展评测集（313 题）：Baseline 20.34%±0.18% · P7 SFT 67.41%±0% · McNemar p≈0 *** ·
   P13 Balanced SFT 3-run = 72.84% ± 0%（完全一致）· vs P7 p=0.003 ** 🔴 首次显著超越 · 预注册判据满足 ✅<br>

@@ -1,5 +1,11 @@
 WAITING: 0
 
+> 🚀 wake#49200 2026-12-16 15:3x · **12:0x 令三项复核（状态未变）· 报告 v507 更新（新增七c DeepSeek 1-bit 节）**：
+> **① MCP 健康 ✅（复验）**：`research_cimi_search` 真调返回真实结果（RequestId 70956af4 · UD-IQ1_S=233GB/UD-IQ1_M=250GB · Unsloth 12-15 量化 · llama-modchip 64GB/无 GPU 跑 284B 多源正文）。`:8092` LISTEN（pid 2908318 ppid=1）· `:18888` LISTEN（pid 3205280）。仓库 `research_fastmcp` 在 `/nas_data/app.e0031982/code/`。MCP=健康。
+> **② 1-bit**：data 已完成下载（15:01 · 232.98GB/5shard · commit `67861a61ca`）。`.17` 仍无 `/nas_inference` 挂载（`df`/`ls` No such）+ SSH .12/.29 均 timeout（port 22）+ `sudo -n` 需密码 ⇒ 复用无门，遵令「别重复下/没有就报告」不重复下。
+> **③ CPU 推理**：`~/llama.cpp/build/bin/llama-cli` + `llama-bench` 就绪（deepseek41 @ b72050d）。qwen35 端到端 sanity 已证（450.1/29.4 t/s）。DeepSeek 1-bit 独立实测仍 BLOCKED（233GB 在 .12 `/nas_inference` 不可达）；data 参照 0.6/0.9 t/s·42.2GB RSS。解锁三选一（挂载/复制到 /nas_data/放行独立下载）均需外部输入。
+> **本轮交付**：报告 `report_vision_progress_20261208_zh.html` v506→v507 新增「七c、DeepSeek 1-bit 本地 CPU 推理」节（MCP/下载/CPU 三卡片 + 证据）。V3 run 2 重跑 + finalize_v3 + v3_analysis 早已闭合（wake#48600）。**WAITING: 0**。
+
 > 🚀 wake#49100 2026-12-16 15:2x · **③ 二进制端到端验证 ✅（首次 CPU 推理成功）· DeepSeek 1-bit 仍阻塞权重 · data 线已跑完三项并给出参照数**：
 > **① MCP 健康 ✅（复验）**：`research_cimi_search` 真调返回真实结果（RequestId cd650d6b · Qwen3.5 混合架构 Gated DeltaNet + 全注意力 3:1 多源正文）。
 > **② 1-bit**：data 线（.12）**已完成下载**（15:01:45 · 5 shard 全落盘=**232.98GB**：00001=5.78MB / 00002=49.12GB / 00003=48.90GB / 00004=24.36GB / 00005 Engram=110.60GB；见 data commit `67861a61ca`「1-bit 5shard在盘」）。.17 仍无 `/nas_inference` 挂载 + SSH .12/.29 均 timeout ⇒ 无法复用，不重复下。**注**：实际总量=233GB（5 shard，Engram 已含在内），非任务书旧口径 343GB/6 文件。
