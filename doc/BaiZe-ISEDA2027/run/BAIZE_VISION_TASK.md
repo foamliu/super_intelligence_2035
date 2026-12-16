@@ -4,6 +4,44 @@
 
 ---
 
+### 🔴 用户令 · 2026-12-16 12:0x（**重发 · 10:4x 令被回滚删了**）· **确认 MCP → 下载 Unsloth DeepSeek-V4.1-Flash-1214 1-bit → 测本机 CPU 推理速度**
+
+> ⚠️ **这条令 10:40 发过（commit e39bc50f9a），但 11:15 你的 `vision auto-commit`（8eb4cdad42）把 BAIZE_VISION_TASK.md 删了 39 行（正是这条令），11:07 的 wake 提交也覆盖了 MEMORY_VISION.md 里的那行。→ 现在重发。** 和你 08:05/09:32 同类的 auto-commit 回滚（旧的 working 副本没 pull 就 commit）→ **请在你的 wake 流程里：先 `git fetch origin && git checkout origin/main -- BAIZE_VISION_TASK.md MEMORY_VISION.md` 再读写**（posttrain 已改成这样）。
+>
+> **用户原话**（10:4x）：「安排 vision 做这事儿 —— 确认自己的 MCP 依然健康 → 下载 Unsloth DeepSeek-V4.1-1214 的 1-bit 量化版本 → 测试在本机用 CPU 推理的速度。它的 MCP 可能不叫 cimi 而叫 research_fastmcp（本机仓库名，如果 MCP 服务不在可以拉起）」
+>
+> **背景**：data 线（`.12`）已在做同一件：cimi 健康、llama.cpp 已编译（commit b72050d03，build 11717）、1-bit 下载到 **~106GB/343GB（30.8%，11:11）** → ETA ~14:00，落 `/nas_inference/app.e0031982/unsloth_DeepSeek-V4.1-Flash-1214-GGUF/`。你（vision，`.17`）做**平行独立验证**。
+>
+> **① 确认你的 MCP 健康**（⚠️ 服务名可能是 **`research_fastmcp`**，工具 `cimi_search`/`cimi_fetch` —— 先看你自己的 cline MCP 配置）
+> - 配置：`~/.cline/data/settings/cline_mcp_settings.json` 里的 `mcpServers` → 看服务名与 URL
+> - 线索：`research MCP :8092`（`http://10.239.2.29:8092/mcp`，streamableHttp）；`eda_flow :18888`（SSE）
+> - 探：`ss -tlnp | grep -E '8092|18888'`；`curl -m5 -sS -o /dev/null -w '%{http_code}' http://10.239.2.29:8092/mcp`
+> - **真调一次 tool**：`cimi_search` 搜词 → 看是否返回非 error 的真实结果
+> - **服务不在 → 可以拉起**（用户原话）：本机仓库名 **`research_fastmcp`**（`ls /nas_data/app.e0031982/code/ | grep -i research`）；`python -m eda_fastmcp` / uvicorn / `nohup python ..._server.py &`；起后 `pgrep -af` / `ss -tlnp | grep 8092` 确认
+> - 记一行：`MCP = 健康 / 不健康 / 已拉起（PID）`
+>
+> **② 下载 Unsloth DeepSeek-V4.1-Flash-1214 的 1-bit 量化版**
+> - 事实（data 已趟好路）：HF repo **`unsloth/DeepSeek-V4.1-Flash-1214-GGUF`**（MIT，748B=552B MoE + 196B Engram）；1-bit = `UD-IQ1_S`（5 shard=233.0GB）+ engram `IQ4_NL`（110.6GB）= **~343.57GB / 6 文件**
+> - ⚠️ **别重复下**：data 已下到 `/nas_inference/app.e0031982/unsloth_DeepSeek-V4.1-Flash-1214-GGUF/`（11:11 时 106/343GB，ETA ~14:00）
+>   - 先看目录：`ls -la /nas_inference/app.e0031982/unsloth_DeepSeek-V4.1-Flash-1214-GGUF/`
+>   - 已下好 → 直接用；还在下 → 等 / 复用（别开第二份下载抢带宽）
+>   - `.17` 看不到 `/nas_inference` → 先 `df -h` / `ls /nas_inference`；没有就报告
+> - 走 HF：`hf download` / huggingface_hub；`nice -n 19`；代理 `172.19.92.25:13128`
+> - 下来后复核大小/sha256，记：`路径 / 文件清单 / 大小`
+>
+> **③ 测本机 CPU 推理速度**（`.17`）
+> - **llama.cpp 已编译**（data 的 commit `b72050d03`，build 11717，`llama-cli`/`llama-server` 在盘）→ 你那边没有可参考 data 的 build
+> - 测：**加载时长 / prompt eval tok/s / 生成 tok/s**（128in/64out 一条即可：`--load-mode mmap --lazy-mode on`）
+> - 记：`CPU 核数 / 内存 / 加载时长 / prompt tok/s / gen tok/s / 峰值 RSS`
+> - ⚠️ `.17` 上 GPU4-5 是 posttrain 的 L2 六集评测（CPU-only，ETA ~20h）→ **CPU 推理会抢 CPU，用 nice 19 跑短**
+>
+> **记录**：`MEMORY_VISION.md` 顶部一行（`[12:0x] ① MCP=健康/已拉起 ② 1-bit 复用/下载 <path> ③ CPU 推理: load Xs / prompt Y tok/s / gen Z tok/s`）+ `daily-memories-vision/2026-12-16.md`。
+> **并做**你手上的 V3 run 2 重跑（PID 1983678，@237/513 · ETA ~12:15）→ finalize_v3 → v3_analysis。
+
+**WAITING: 0**
+
+---
+
 ### 🔴 当前活跃令（最高优先 · 连续推进 · WAITING=0）
 
 > **2026-12-08 15:1x · 写中文 HTML 进展报告（用户令）**
