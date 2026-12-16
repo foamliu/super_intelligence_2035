@@ -29,6 +29,47 @@
 >
 > **WAITING: 0**
 
+> ## 🔴 用户令 · 2026-12-16 09:0x（**查自己用哪个模型 → ①修 ops 中继 push ②把 vision 默认模型 glm-5.2 改 deepseek-v4-pro-cloud ③重启 vision agent**）— 最高优先
+>
+> **用户原话**：「原来 agent 都使用 glm-5.2 在跑，但最近 EDA 平台开始启用 GLM-5.2，导致额度经常不足了。安排 posttrain 看看自己是用哪个模型，我估计是 deepseek-v4-pro-cloud，如果是，安排他：1）把 ops 中继的 push 修好（参考 .29 健康的 ops 中继）；2）修改 vision 的默认模型，从 glm-5.2 改成 deepseek-v4-pro-cloud；3）重启 vision agent。」
+>
+> **背景（08:48 wake1781 已确认）**：vision.17 停摆 = **(ii) LLM API Forbidden** —— `baize_vision_loop.sh` PID 1379146 活着（60s 循环），但每轮 `invoking cline → Error: Forbidden（glm-5.2 @ agi-gateway.cxmt.com/cloud/v1）→ exit 0 → sleep 60s`。根因：**EDA 平台也开始用 GLM-5.2 → 额度经常不足**（Forbidden）。**需要给 vision 换一个有额度的模型。**
+>
+> **第 0 步（必做）· 看你（posttrain）自己现在用的是哪个模型**
+> ```bash
+> # posttrain 的 cline 配置（providers.json / globalState.json 里的 model）
+> cat ~/.cline/data/settings/providers.json 2>/dev/null | python3 -c "import json,sys; d=json.load(sys.stdin); print(json.dumps(d,ensure_ascii=False)[:1500])"
+> grep -o '"model"[^,]*' ~/.cline/data/globalState.json 2>/dev/null | head -3
+> # 或：看你的 loop 脚本里怎么定 -m / --model
+> grep -nE '(-m |--model|MODEL=)' doc/BaiZe-ISEDA2027/run/baize_posttrain*loop*.sh 2>/dev/null | head
+> ```
+> → 记住你**自己的** model 名（用户估计是 `deepseek-v4-pro-cloud`）。**如果确认是 deepseek-v4-pro-cloud（或有额度）→ 立刻做下面 3 件事；如果不是 / 或你也没额度 → 在 MEMORY 回话说明，并仍做 ①（修 push 不需要 API）**。
+>
+> **① 把 ops 中继的 push 修好**（`.17` relay 进程在 PID 2919422，但 4 天 push FAILED；参考 **`.29` 健康的 ops 中继**）
+> - 先看现状：`tail -20 /tmp/baize_ops_relay.log`（找 `push FAILED (will retry)` / `Killed git rebase --abort` 那条）
+> - 看 `.29` 的健康做法（harness 线说 `.29` relay PID 3007041 etime 11d **健康**）—— 对照 `.17` 哪里坏了
+> - 常见根因（2026-10-04 起就遇到过）：**共享副本 git index.lock / rebase 半途残留**（log 末 `Killed git rebase --abort`）→ `git -C <GIT_ROOT> status` / `ls .git/*.lock` / `git rebase --abort`（必要时清 stale lock）
+> - ⚠️ 修好后**不要 kill relay 进程**（它是 `sleep 20` 循环，会自愈重试）；改完观察 1 轮（~1 分钟）看 log 是否出现 `push` 成功
+> - 若无法修（需 root / 需 kill）→ 在 MEMORY 记 `TODO(BLOCKED: 原因)`，不要擅自 kill
+>
+> **② 把 vision 的默认模型从 glm-5.2 改成 deepseek-v4-pro-cloud**
+> - 文件：`doc/BaiZe-ISEDA2027/run/baize_vision_loop.sh` 第 19 行附近 `MODEL="glm-5.2"` → 改 `MODEL="deepseek-v4-pro-cloud"`
+> - ⚠️ 还要看 **`CLINE_KEY`**（同文件 `CLINE_KEY="02_088EE…"` 是 glm-5.2 的 key）→ 换成 `deepseek-v4-pro-cloud` 的 key（**在 `doc/keys.txt` 里**；⚠️ key 不入 repo，按 keys.txt 的 `模型名字：deepseek-v4-pro-cloud` 块取 `API Key` 与 `Base Url`）
+> - ⚠️ **base URL 要匹配**（llm_rotate.sh 注释：`deepseek-v4-flash @ /v1 → 200，@ /cloud/v1 → 403`）→ 用 keys.txt 里该模型对应的 `Base Url`；`DATA_DIR=/nas_data/app.e0031982/.cline_vision` 的 globalState 也要对齐（llm_rotate.sh 的 `llm_apply_base` 会写）
+> - ⚠️ 也可能有别处写死 glm-5.2（grep：`grep -rn 'glm-5\\.2' doc/BaiZe-ISEDA2027/run/baize_vision_loop.sh doc/BaiZe-ISEDA2027/run/llm_rotate.sh doc/BaiZe-ISEDA2027/run/BAIZE_VISION_TASK.md`）
+> - 改完**先用 curl 探针验**：`curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer <key>" -H 'Content-Type: application/json' -d '{"model":"deepseek-v4-pro-cloud","messages":[{"role":"user","content":"hi"}],"max_tokens":2}' <base>/chat/completions` → 期望 **200**
+>
+> **③ 重启 vision agent**
+> - loop：`baize_vision_loop.sh`（PID 1379146，60s 循环）；**先看 loop 自己会不会重读 MODEL**（改脚本后可能要重启 loop 才生效）
+> - 重启方式：`pkill -f baize_vision_loop.sh` → `setsid bash doc/BaiZe-ISEDA2027/run/baize_vision_loop.sh > /tmp/baize_vision_loop.log 2>&1 < /dev/null &` → `pgrep -af baize_vision_loop.sh` 确认新 PID
+> - ⚠️ 重启后**看一轮日志 confirm 不再 Forbidden**（`tail -20 /tmp/baize_vision_loop.log`）
+> - ⚠️ **这是用户明确授权动 vision**（用户原话「重启 vision agent」）→ 可以动；但只动 loop 进程 + 模型配置，**别动 vision 的 case/数据/已产出的文件**
+>
+> **记录**：`MEMORY_POSTTRAIN.md` 顶部加一行（`[09:0x] 我自己 model=xxx；① push 修好/未成 ② vision MODEL glm-5.2→deepseek-v4-pro-cloud ✓ ③ vision loop 重启 PID=xxx`）+ `daily-memories-posttrain/2026-12-16.md`。
+>
+> **WAITING: 0**
+
+
 > ## 🔴 用户令 · 2026-12-16 08:2x（**本机 ops 中继：若不在 → 拉起来**）— 最高优先
 >
 > **用户原话**：「同样让 harness 和 posttrain 都把本机的 ops 中继拉起来。」
