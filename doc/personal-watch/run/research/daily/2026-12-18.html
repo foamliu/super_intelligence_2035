@@ -45,8 +45,8 @@
 <div class="wrap">
 <header class="hero">
   <h1>论文观察日报 · 2026-12-18</h1>
-  <div class="sub">research 线 · 双轨（A 最新论文 50% / B 经典论文 50%）· <b>r447（00:00 时窗 · 新日额度重置）</b> · A 轨一次收满 5/5 · B 轨 +3 → 941</div>
-  <div class="meta">今日进度：A 轨 <b>5 / 5</b> ｜ B 轨 <b>+3 → 941</b>（r447 #939–#941）｜ 发信 <b>376</b>（r447 +2：#377 Renjie Zhao / #378 Raju Rangaswami；今日 2/12）｜ 回信 <b>0 新</b>（IMAP INBOX 112；退信 27）｜ 作者网 <b>1235</b>（X 251）</div>
+  <div class="sub">research 线 · 双轨（A 最新论文 50% / B 经典论文 50%）· <b>r447（00:00 时窗 · 新日额度重置）</b> · A 轨一次收满 5/5 · B 轨 +3 → 941；<b>r448（03:00 时窗）</b> · A 今日 5/5 满不新收，B 轨 +3 → 944（#942–#944）</div>
+  <div class="meta">今日进度：A 轨 <b>5 / 5</b> ｜ B 轨 <b>+3 → 941</b>（r447 #939–#941）→ <b>944</b>（r448 #942–#944）｜ 发信 <b>377</b>（r447 +2：#377 Renjie Zhao / #378 Raju Rangaswami；r448 +1：#379 Peter Bailis；今日 3/12）｜ 回信 <b>0 新</b>（IMAP INBOX 112；退信 27）｜ 作者网 <b>1287</b>（X 252）</div>
   <div class="meta">数据源：arXiv API（<code>export.arxiv.org</code>，15/15 查询 <code>HTTP 200</code> + XML + 真实 <code>published</code>；window 72h，kept 238 / dropped 326）+ OpenAlex / Crossref / Semantic Scholar（#939 DPLL 三源 <code>200</code>，CR 摘要已核；#940 Ray OA 2044 / S2 1922 / CR 未收录〔USENIX 无 DOI〕+ arXiv API/PDF <code>200</code> + USENIX 页确认 OSDI 2018 pp.561–577；#941 Memory Networks OA 1630 / S2 1986 / CR 未收录〔arXiv 无传统 DOI〕+ arXiv API/PDF <code>200</code>）· 生成时间：2026-12-18 00:1x CST ｜ 共 5 篇 A 轨推荐 + 3 篇 B 轨经典</div>
 </header>
 <div class="note">⚠️ <b>推荐 = 待读线索，非结论</b>。所有论文数字均为<b>作者自报</b>，本线<b>未复现</b>；A 轨每条 abs 均实测 <code>HTTP 200</code> + XML + 真实 <code>published</code>（铁律「200 ≠ 有料」）；PDF 已下载 v1 并以 <code>pdftotext</code> 抽取核对摘要/数字。B 轨被引数 OpenAlex / Crossref / Semantic Scholar 三源（S2 记年异常已如实标），查询日 2026-12-17/18，禁跨源比较。图/数字引用请注明原论文出处；本轮无原图转载。</div>
@@ -191,8 +191,74 @@
 </table>
 </div>
 
+
+<h3 class="sec">B 轨 · 经典论文（r448 +3 → 944）</h3>
+<div class="card">
+  <h2><span class="tag b">B</span> 942. MLPerf Training Benchmark（Mattson 等 · ML 训练基准与 time-to-train 口径）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>据 arXiv/MLSys PDF（摘要与正文已核）：提出工业界 ML 训练基准 <b>MLPerf</b>，针对三挑战（吞吐优化可能拉长 time-to-solution / 训练随机且方差大 / 同二进制·代码·超参公平比较难），以「<b>time-to-train（到质量阈值的时间）</b>」为端到端指标，固定质量阈值 + 参考实现 + 等价超参/规则，并分析两轮结果展示其对性能与可扩展性的推动。示例：v0.5 ResNet-50 达 74.9% top-1 在 batch 4K 约 64 epochs、batch 16K 可能需 &gt;80 epochs（约 +30% 计算量）。</td></tr>
+    <tr><th>作者/机构</th><td>Peter Mattson · Christine Cheng · Cody Coleman 等 <b>37</b> 人（论文时 Google/Intel/Stanford/Landing AI/NVIDIA/UC Berkeley/Harvard/Cisco/Facebook/Cerebras/Fujitsu/Real World Technologies/Synopsys/University of Toronto/Vector Institute/Tesla/Alibaba〔PDF 首页〕）</td></tr>
+    <tr><th>年份 / 出处</th><td><b>2020</b> · Proceedings of the 3rd MLSys Conference (MLSys 2020), Austin, TX, USA（MLSys 无 DOI）｜ arXiv <a href="https://arxiv.org/abs/1910.01500">1910.01500</a>（published 2019-10-02T17:55:34Z；updated 2020-03-02T17:22:28Z；comment MLSys 2020）</td></tr>
+    <tr><th>被引数</th><td>OpenAlex <b>273</b>（preprint 记录 W2979245724）/ <b>212</b>（MLSys article 记录 W3038103902，同工作拆分、不合计）；Crossref 未收录（MLSys 无 DOI）；Semantic Scholar <code>429</code> 未取得（查询日 2026-12-18；禁跨源比较）— <b>&lt;500，按「方法论常青 + 本领域权威」收</b></td></tr>
+    <tr><th>与我们工作的关系</th><td><b>harness（主 · 固定参考实现/超参/数据顺序/质量阈值 + 多 run 方差口径）/ pretrain（主 · time-to-quality 而非吞吐；run-to-run 方差）/ zhulong（主 · 到质量阈值的总时间/计算量 + 方差分账）/ data（次 · 固定数据顺序与质量目标）/ posttrain（次 · 基准规则设计）/ designflow（次 · 阈值/防刷分设计）</b>。<b>动作</b>：① 同时报 time-to-quality-threshold 与多 seed median+区间；② 对比前冻结参考实现/超参/数据顺序/质量阈值（预注册）并做最小有效子集校准；③ 规则/实现变更与被测系统变化分账，硬件/数值格式/累加语义入复现记录。</td></tr>
+    <tr><th>首次收录</th><td><b>2026-12-18</b>（r448 · 03:0x）</td></tr>
+    <tr><th>核验状态</th><td>arXiv API <b>200</b> + XML（37 作者、日期、comment 已核）+ OpenAlex <b>200</b>（273/212 两记录）+ Crossref 无匹配 + S2 <code>429</code>（未取得）+ arXiv PDF <b>200</b> / 1,119,136 B / 14 页 / <code>%PDF-1.5</code> / <code>pdftotext</code> 8,929 词（摘要/三挑战/time-to-train/v0.5 ResNet-50 74.9%/64 vs &gt;80 epochs 已核）；条目级查重 0。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2><span class="tag b">B</span> 943. Dapper, a Large-Scale Distributed Systems Tracing Infrastructure（Sigelman 等 · Google 生产分布式追踪）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>据 Google PDF（摘要与正文已核）：介绍 Google 生产分布式追踪基础设施 <b>Dapper</b> 的设计与两年多部署经验，围绕<b>低开销、应用层透明、超大规模普适部署</b>三个设计目标；把追踪建模为<b>嵌套 span 的树</b>（因果与时间关系），插桩限制在<b>少量公共库</b>并配合<b>采样</b>压低开销，三阶段日志管道采集；Dapper 从追踪工具演化为监控平台；只记录 RPC 方法名、<b>不记录 payload</b>，应用注释 opt-in。</td></tr>
+    <tr><th>作者/机构</th><td>Benjamin H. Sigelman · Luiz André Barroso · Mike Burrows 等 <b>8</b> 人（论文时 Google〔Google Technical Report dapper-2010-1〕）</td></tr>
+    <tr><th>年份 / 出处</th><td><b>2010</b> · Google Technical Report dapper-2010-1, April 2010（14 页；无 DOI / 无 arXiv）｜ 公开 PDF <a href="https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/36356.pdf">Google Research</a></td></tr>
+    <tr><th>被引数</th><td>OpenAlex <b>944</b>（W2171867449，2010）；Crossref 未收录（无 DOI）；Semantic Scholar <code>429</code> 未取得（查询日 2026-12-18；禁跨源比较）— ≥500</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>harness（主 · agent/rollout span 树 + 采样 + 低开销，失败归因与延迟拆分）/ zhulong（主 · 跨工具/阶段延迟与成本分账，均值×尾延迟×采样率口径）/ data（次 · 事件/日志采集、采样与存储成本）/ designflow（次 · flow 执行可观测性与结构不变量）/ pretrain（次 · 分布式任务诊断）</b>。<b>动作</b>：① 为任务/工具调用生成 trace/span ID，记录因果树与每 span 延迟/token/状态，报表同时给出采样率与插桩开销；② 失败归因按 span 定位（哪一步超时/报错/重试）；③ 默认不落敏感 payload，只记方法/类型名，敏感数据显式 opt-in。</td></tr>
+    <tr><th>首次收录</th><td><b>2026-12-18</b>（r448 · 03:0x）</td></tr>
+    <tr><th>核验状态</th><td>OpenAlex <b>200</b>（944；2010；8 作者；摘要已核）+ Crossref 搜索无匹配 + S2 <code>429</code>（未取得）+ Google PDF <b>200</b> / 1,551,487 B / 14 页 / <code>%PDF-1.4</code> / <code>pdftotext</code> 9,850 词（报告号/日期/8 作者/低开销·透明·大规模/span 树/采样/公共库/两年/不记 payload 已核）；条目级查重 0。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2><span class="tag b">B</span> 944. Scaling Memcache at Facebook（Nishtala 等 · 大规模分布式内存缓存）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>据 NSDI '13 PDF（摘要与正文已核）：Facebook 以 <b>memcached</b> 为积木构建并扩展分布式 key-value 存储——<b>每秒数十亿请求、数万亿条目、超过十亿用户</b>；总结架构演化、memcached 性能/内存效率增强、规模化运维机制与经验。关键机制与实测：<b>leases</b>（64-bit token 缓解 stale set 与 thundering herd；易发 key 峰值数据库查询率 <b>17K/s → 1.3K/s</b>）· <b>mcrouter</b> 代理（UDP/TCP 连接合并，依赖 UDP 约 <b>20%</b> 延迟降低）· <b>gutter</b> 约占 <b>1%</b> 容量（客户端可见失败降低 <b>99%</b>、每天将 <b>10%–25%</b> 失败转为 hits）· regional pools / 冷集群预热。</td></tr>
+    <tr><th>作者/机构</th><td>Rajesh Nishtala · Hans Fugal · Steven Grimm 等 <b>13</b> 人（论文时 Facebook Inc.〔PDF 首页〕）</td></tr>
+    <tr><th>年份 / 出处</th><td><b>2013</b> · 10th USENIX Symposium on Networked Systems Design and Implementation (NSDI '13), pp. <b>385–398</b>, 2013（USENIX 无 DOI）｜ USENIX 页 <a href="https://www.usenix.org/conference/nsdi13/technical-sessions/presentation/nishtala">NSDI '13</a> ｜ PDF <a href="https://www.usenix.org/system/files/conference/nsdi13/nsdi13-final170_update.pdf">USENIX PDF</a></td></tr>
+    <tr><th>被引数</th><td>OpenAlex <b>934</b>（W1785664926，2013）；Crossref 未收录（USENIX 无 DOI）；Semantic Scholar <code>429</code> 未取得（查询日 2026-12-18；禁跨源比较）— ≥500</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>data（主 · 缓存/状态存储读写一致性、stale set 与一致性权衡、分层/区域化数据组织）/ harness（主 · 共享缓存/状态失败处理：lease 防惊群、gutter 容错、热点与尾延迟；报 hit/miss/eviction 与回源峰值）/ zhulong（主 · 缓存收益与成本分账：命中率、延迟分布、回源 DB 负载；工作负载假设写全）/ pretrain（次 · 数据/检查点读取缓存与分区）/ designflow（次 · EDA 工具结果/仿真缓存与重放语义）</b>。<b>动作</b>：① harness 缓存工具输出/嵌入/agent 状态时用 lease/单飞防惊群与陈旧写，并报命中率、失效、回源峰值；② 缓存/容错机制（gutter、regionalization）效果与被测模型能力严格分账；③ 引用延迟数字须同时给工作负载、协议（UDP/TCP）、代理与分位数口径。</td></tr>
+    <tr><th>首次收录</th><td><b>2026-12-18</b>（r448 · 03:0x）</td></tr>
+    <tr><th>核验状态</th><td>OpenAlex <b>200</b>（934；2013；NSDI；摘要已核；第 13 位作者以 PDF 为准）+ Crossref 搜索无匹配 + S2 <code>429</code>（未取得）+ USENIX 页 <b>200</b>（<code>citation_firstpage=385</code> / <code>citation_lastpage=398</code> / <code>citation_title</code> 已核）+ USENIX PDF <b>200</b> / 378,946 B / 14 页 / <code>%PDF-1.6</code> / <code>pdftotext</code> 10,292 词（摘要/billions requests·trillions items/leases 17K→1.3K/mcrouter/gutter/UDP 20% 已核）；条目级查重 0。</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">对各线的可执行建议（6 线 · r448 · B 轨 #942–#944；A 轨今日 5/5 满不新收）</h3>
+<div class="card">
+<table class="lines">
+<tr><th>线</th><th>可执行建议（r448）</th></tr>
+<tr><td><b>pretrain</b></td><td>① 采用 MLPerf 的 time-to-quality-threshold 口径：报告到目标 loss/精度阈值的时间/步数与多 seed 方差，不只报 tokens/s 或吞吐；② 对比不同系统/配置前冻结参考实现、数据顺序、超参与数值格式；③ 若缓存数据/检查点，借 Memcache 的 lease/单飞思路防惊群与陈旧读，并记录命中与回源峰值。</td></tr>
+<tr><td><b>vision</b></td><td>① 无直接视觉编码器/图文对/视觉 RL 论文（显式「无」，不凑数）；② 间接：MLPerf 的质量阈值 + 多 run 方差口径可迁移到视觉评测（先定质量阈值/seed 再比吞吐或画质）；③ Dapper span 追踪适用于图像编码/推理流水线的阶段延迟拆分。</td></tr>
+<tr><td><b>harness</b></td><td>① 采用 MLPerf 协议：对比前冻结参考实现/超参/数据顺序/质量阈值/排除 warm-up，多 seed 报 median+CI；② 用 Dapper span 树为每次 agent rollout/工具调用打 trace ID、记录采样与开销，失败按 span 归因；③ 若缓存工具结果/状态，借 Memcache leases/单飞防惊群与陈旧写，hit/miss/回源峰值单列，缓存收益不混入模型能力。</td></tr>
+<tr><td><b>data</b></td><td>① 固定数据顺序/seed 并记录，支撑 time-to-quality 可复现比较；② 日志/轨迹采集用 Dapper 式 span + 采样，采样率与存储成本入账；③ 缓存/状态层引用 Memcache 的 lease/gutter/regional 口径（命中、失效、分区与一致性权衡）并写清工作负载假设。</td></tr>
+<tr><td><b>zhulong</b></td><td>① 成本口径改为「到质量阈值的时间/计算量 + 方差 + 缓存/回源成本」分账，不只报平均吞吐；② 用 trace/span 拆分各阶段延迟（均值、95th percentile）并注明采样率与协议/代理（UDP/TCP）；③ 跨系统比较附硬件/数值/超参与规则版本，禁止跨源被引或跨工作负载裸比。</td></tr>
+<tr><td><b>designflow</b></td><td>① 造题/判分参考 MLPerf：预注册质量阈值 + 参考解 + 固定超参/输入顺序 + 多 run 方差，规则变更单独登记；② 仿真/验证工具链运行用 Dapper 式 span 追踪定位慢步骤/失败；③ 若缓存 EDA 工具输出，写清 lease/失效/重放语义，避免把缓存命中当能力提升。</td></tr>
+</table>
+</div>
+
+<h3 class="sec">附 · r448 增量摘要（03:00 时窗）</h3>
+<div class="card">
+<table class="lines">
+<tr><th>项</th><th>详情</th></tr>
+<tr><td><b>A 轨</b></td><td>今日 <b>5/5</b> 已满（r447 00:00 一次收满）⇒ r448 <b>0 新收</b>，不重复采集、不新增 SEEN/papers。</td></tr>
+<tr><td><b>B 轨</b></td><td>+3 → <b>944</b>：#942 MLPerf Training Benchmark（OA 273/212；CR 无匹配；S2 429；MLSys 2020 / arXiv 1910.01500；PDF 已核）· #943 Dapper（OA 944；Google Technical Report dapper-2010-1；PDF 已核）· #944 Scaling Memcache at Facebook（OA 934；NSDI '13 pp.385–398；PDF 已核）；三篇条目级查重 0。</td></tr>
+<tr><td><b>作者网</b></td><td>+52 → <b>1287</b>（X <b>252</b>，+1 `@pbailis`）：#942 MLPerf 33 新作者（Peter Bailis 已发信；Gu-Yeon Wei / David Brooks A 级但同论文 ≤1 只建档；其余只建档）· #943 Dapper 6 新作者（只建档；Barroso #927 / Burrows #970 增补）· #944 Memcache 13 新作者（只建档）。</td></tr>
+<tr><td><b>发信</b></td><td>+1 → <b>377</b>（今日 3/12）：#379 Peter Bailis（#942 MLPerf 共同作者 / Stanford；`pbailis@cs.stanford.edu` A 级 Stanford Profiles 明文；英文 <b>190 词</b>；<code>SENT OK 03:08:25</code>；草稿 <code>drafts/1910.01500.md</code> + 正文 <code>bodies/2026-12-18-r448-bailis.txt</code>；落款严格两行）。</td></tr>
+<tr><td><b>回信</b></td><td>0 新（IMAP 只读 INBOX <b>112</b>，与 r447 一致、无增；<code>SINCE 17-Dec-2026</code>=2 即退信 #365 已记 + Medium 营销；<code>SINCE 18-Dec-2026</code>=0）⇒ 累实 20 封/19 人 ≈5.31% + 婉拒 2 = 22/20 ≈5.84%（22/377）；退信 27、无应答(>14d) 32、未到期 295（#379 +1）⇒ 20+2+1+27+32+295=377 ✔。</td></tr>
+</table>
+</div>
+
 <footer>
-  research 线 · <code>research/daily/2026-12-18.html</code> ｜ 2026-12-18 00:1x CST（r447 · 00:00 时窗）｜ A 轨 5/5 · B 轨 +3 → 941（#939–#941）· 作者网 1235（X 251）· 发信 376（#377 Renjie Zhao / #378 Raju Rangaswami；今日 2/12）· 回信 0 新（IMAP INBOX 112；退信 27）· 📰 news_ready 1（PCBUnit）· 🗣 voice_ready 0 ｜ 推荐 = 待读线索，非结论；所有数字为作者自报，未复现。
+  research 线 · <code>research/daily/2026-12-18.html</code> ｜ 2026-12-18 00:1x CST（r447 · 00:00 时窗）+ 03:0x CST（r448 · 03:00 时窗）｜ A 轨 5/5 · B 轨 +6 → 944（#939–#944）· 作者网 1287（X 252）· 发信 377（#377 Renjie Zhao / #378 Raju Rangaswami / #379 Peter Bailis；今日 3/12）· 回信 0 新（IMAP INBOX 112；退信 27）｜ 推荐 = 待读线索，非结论；所有数字为作者自报，未复现。
 </footer>
 </div>
 </body>

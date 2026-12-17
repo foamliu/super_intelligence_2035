@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-18 03:0x · r448 · 03:00 时窗）**：作者 **1287** 人（编号最大 **1287**，本轮 **+52**：#942 MLPerf Training Benchmark → 33 位新作者（Peter Mattson〔Google；一作/通讯〕· Christine Cheng〔Intel〕· Cody Coleman〔Stanford University〕· Greg Diamos〔Landing AI〕· Hanlin Tang〔Intel〕· Gu-Yeon Wei〔Harvard University；`guyeon@seas.harvard.edu` A 级 Harvard SEAS 官方页 `200` / 139,139 B，同论文 ≤1 只建档〕· **Peter Bailis**〔Stanford University；`pbailis@cs.stanford.edu` A 级 Stanford Profiles 官方页 `200` / 18,353 B 明文+`mailto:`；X `@pbailis` 已核；**已发信 #379**〕· Victor Bittorf〔Google〕· David Brooks〔Harvard University；`dbrooks@seas.harvard.edu` A 级 Harvard SEAS 官方页 `200` / 137,244 B，同论文 ≤1 只建档〕· Dehao Chen〔Google〕· Debojyoti Dutta〔Cisco〕· Udit Gupta〔Harvard〕· Kim Hazelwood〔Facebook〕· Andrew Hock〔Cerebras〕· Xinyuan Huang〔Cisco〕· Atsushi Ike〔Fujitsu〕· Bill Jia〔Facebook〕· Daniel Kang〔Stanford〕· David Kanter〔Real World Technologies〕· Naveen Kumar〔Google〕· Jeffery Liao〔Synopsys〕· Guokai Ma〔Intel〕· Tayo Oguntebi〔Google〕· Gennady Pekhimenko〔University of Toronto / Vector Institute〕· Lillian Pentecost〔Harvard〕· Vijay Janapa Reddi〔Harvard〕· Taylor Robie〔Google〕· Tom St. John〔Tesla〕· Tsuguchika Tabaru〔Fujitsu〕· Carole-Jean Wu〔Facebook〕· Lingjie Xu〔Alibaba〕· Masafumi Yamazaki〔Fujitsu〕· Cliff Young〔Google〕；其余只建档/未获 A 级现行明文页；既有 Paulius Micikevicius #209 / David A. Patterson #81 / Deepak Narayanan #281 / Matei Zaharia #346 已存不重复）/ #943 Dapper → 6 位新作者（Benjamin H. Sigelman · Pat Stephenson · Manoj Plakal · Donald Beaver · Saul Jaspan · Chandan Shanbhag，论文时 Google；均只建档；既有 Luiz André Barroso #927 / Mike Burrows #970 增补 #943）/ #944 Scaling Memcache at Facebook → 13 位新作者（Rajesh Nishtala 等，论文时 Facebook Inc.；PDF 仅旧 `@fb.com` 地址、未检索 A 级现行明文页 ⇒ 只建档））· X 已核验 **252**（+1：`@pbailis`〔`x.com/pbailis` `200` / 156,760 B，`og:title` = `Peter Bailis (@pbailis) on X`；个人主页 `https://www.bailis.org/` 链 `twitter.com/pbailis`〕）· 已发信 **377**（本轮 **+1**：**#379 Peter Bailis**〔#942 MLPerf；`pbailis@cs.stanford.edu` A 级 Stanford Profiles `200` / 18,353 B 明文 + `mailto:`；英文 **190 词**（≤200）；`SENT OK 03:08:25`；今日 **3/12**〕）· 实质回信 **20 封 / 19 人**（20/377 ≈**5.31%**；IMAP 只读 INBOX **112**，`SINCE 17-Dec-2026`=2 已记、`SINCE 18-Dec-2026`=0）· 婉拒 **2** · 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **295**（#379 +1）⇒ 20+2+1+27+32+295=**377** ✔；回复合计（实质+婉拒）**22 封 / 20 人 ≈5.84%**（22/377）
 > **当前计数（2026-12-18 00:0x · r447 · 00:00 时窗）**：作者 **1235** 人（编号最大 **1235**，本轮 **+15**：#939 A Machine Program for Theorem-Proving → **Martin D. Davis**（论文时 Institute of Mathematical Sciences, New York University〔OpenAlex〕；据 Wikipedia 1928-03-08 – 2023-01-01 已故 ⇒ 只留史）· **George W. Logemann**（论文时 Institute of Mathematical Sciences, NYU〔OpenAlex〕；无 A 级明文现行页 ⇒ 只建档）· **Donald W. Loveland**（Duke University Professor Emeritus〔Wikipedia / Scholars@Duke〕；Scholars@Duke 页 `https://scholars.duke.edu/person/donald.loveland` `200` / 66,371 B 无明文邮箱 ⇒ 只建档；同论文 ≤1）/ #940 Ray → **Philipp Moritz · Robert Nishihara · Stephanie Wang · Alexey Tumanov · Richard Liaw · Eric Liang · Melih Elibol · Zongheng Yang · William Paul**（9；论文时均 UC Berkeley〔PDF 首页/OpenAlex〕；本轮未检索 A 级明文现行页 ⇒ 只建档；Michael I. Jordan #966 / Ion Stoica #1003 已存不重复，增补 #940）/ #941 Memory Networks → **Jason Weston · Sumit Chopra · Antoine Bordes**（3；Facebook AI Research, New York〔PDF 首页〕；PDF 首页仅旧 `@fb.com` 地址〔2014〕未核现行 ⇒ 只建档）；X 已核验 **251**（+0））· 已发信 **376**（本轮 **+2**：**#377 Renjie Zhao**〔A 轨 #1 PCBUnit，中文 162 汉字，`rjzhao@jhu.edu` A 级本人主页明文，`SENT OK 00:11:39`〕/ **#378 Raju Rangaswami**〔A 轨 #2 NLSB，英文 152 词，`raju@cis.fiu.edu` A 级 FIU 官方页明文，`SENT OK 00:11:42`〕；今日 **2/12**）· 实质回信 **20 封 / 19 位作者**（发出口径 20/376 ≈**5.32%**；IMAP 只读 INBOX **112**〔较 r446 的 114 少 2 封：服务端重编号/清理；最新 msg111 系统退信 #365 已记、msg112 Medium 营销；`SINCE 17-Dec-2026`=2 均已知、`SINCE 18-Dec-2026`=0〕⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **27** · 无应答(>14d) 32 · 未到期 **294**（#377–#378 +2）⇒ 20+2+1+27+32+294=**376** ✔；回复合计（实质+婉拒）**22 封 / 20 人 ≈5.85%**（22/376）
 > **当前计数（2026-12-17 21:0x · r446 · 21:00 时窗）**：作者 **1220** 人（编号最大 **1220**，本轮 **+4**：#936 Kogge-Stone 递推 → **Peter M. Kogge**（University of Notre Dame 现 / 论文时 IBM and Stanford University〔OpenAlex〕；官方 College of Engineering 人物页 `https://engineering.nd.edu/faculty/peter-kogge/` `200` / 59,662 B 页内 `mailto:kogge@nd.edu` 明文 ⇒ A 级，**已发信 #374**）· **Harold S. Stone**（论文时 Stanford University〔OpenAlex〕；无 A 级明文现行页 ⇒ 只建档；同论文已发 Kogge ⇒ 不重复）/ #937 A Bridging Model for Parallel Computation → **Leslie G. Valiant**（Harvard SEAS，T. Jefferson Coolidge Professor of Computer Science and Applied Mathematics；官方页 `https://seas.harvard.edu/person/leslie-valiant` `200` / 129,587 B 页内 `mailto:valiant@seas.harvard.edu` 明文 + 个人页 `https://people.seas.harvard.edu/~valiant/` `200` / 49,321 B 写 `Email: valiant seas harvard edu` ⇒ A 级，**已发信 #375**）/ #938 Channel Polarization → **Erdal Arıkan**（Bilkent University，Professor, Dept of Electrical and Electronics Engineering；官方个人页 `http://www.ee.bilkent.edu.tr/~arikan/` `200` / 2,216 B 页内明文 `Email: arikan at ee bilkent edu tr` 逐词还原 ⇒ A 级，**已发信 #376**；X 未找到（页面无本人外链），不猜）；X 已核验 **251**（+0，Kogge/Valiant 页面仅院系/学校账号，不猜））· 已发信 **374**（本轮 **+3**：**#374 Peter M. Kogge**〔#936 Kogge-Stone，英文 172 词，`kogge@nd.edu` A 级，`SENT OK 21:04:43`〕/ **#375 Leslie G. Valiant**〔#937 BSP，英文 171 词，`valiant@seas.harvard.edu` A 级，`SENT OK 21:04:43`〕/ **#376 Erdal Arıkan**〔#938 极码，英文 183 词，`arikan@ee.bilkent.edu.tr` A 级，`SENT OK 21:04:43`〕；今日 **12/12** 满）· 实质回信 **20 封 / 19 位作者**（发出口径 20/374 ≈**5.35%**；IMAP 只读 INBOX **114**，与 r445 一致、无增；`SINCE 17-Dec-2026`=2 即 [113] 系统退信 #365 已记 + [114] Medium 营销，`SINCE 18-Dec-2026`=0 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **27** · 无应答(>14d) 32 · 未到期 **292**（#374–#376 +3）⇒ 20+2+1+27+32+292=**374** ✔；回复合计（实质+婉拒）**22 封 / 20 人 ≈5.88%**（22/374）
 > **当前计数（2026-12-17 18:0x · r445 · 18:00 时窗）**：作者 **1216** 人（编号最大 **1216**，本轮 **+7**：#933 KLEE → Cristian Cadar · Daniel Dunbar · Dawson Engler（3；论文时均 Stanford University〔OpenAlex/PDF 首页〕；**Cristian Cadar** Imperial College London 官方 profile 页 `https://profiles.imperial.ac.uk/c.cadar` `200` / 121,650 B 页内明文 `c.cadar@imperial.ac.uk` ⇒ A 级，**已发信 #372**；Daniel Dunbar 无 A 级明文现行页 ⇒ 只建档；Dawson Engler 个人页 `https://web.stanford.edu/~engler/` `200` / 26,485 B 列出 `engler@lcs.mit.edu`〔旧域/非现行核验〕且同论文 ≤1 ⇒ 只建档）/ #934 BPE → Barry Haddow · Alexandra Birch（2；论文时均 University of Edinburgh〔OpenAlex/PDF 首页〕；`bhaddow@inf.ed.ac.uk` / `a.birch@ed.ac.uk` 仅见论文 PDF 旧地址，官方 profile 页无明文现行邮箱 ⇒ 只建档）；Rico Sennrich #333 已存不重复（增补 #934，同作者已由 #163 于 2026-11-24 发过 `1910.07467` ⇒ 本轮不重复发信）/ #935 VPR → Vaughn Betz · Jonathan Rose（2；University of Toronto ECE〔OpenAlex/PDF 首页〕；**Vaughn Betz** 官方 ECE 人物页 `https://www.ece.utoronto.ca/people/betz-v/` `200` / 88,502 B 页内明文 `vaughn@eecg.toronto.edu` ⇒ A 级，**已发信 #373**；**Jonathan Rose** 官方 ECE 人物页 `https://www.ece.utoronto.ca/people/rose-j/` 重定向 `people/rose-j-s/` `200` / 89,595 B 页内明文 `jonathan.rose@utoronto.ca` ⇒ A 级但同论文 ≤1 ⇒ 只建档；X 未找到个人账号（仅院系 x.com/eceuoft，不猜））；X 已核验 **251**（+0，Sennrich #333 已计 `@RicoSennrich`））· 已发信 **371**（本轮 **+2**：**#372 Cristian Cadar**〔#933 KLEE，英文 174 词，`c.cadar@imperial.ac.uk` A 级，`SENT OK 18:08:28`〕/ **#373 Vaughn Betz**〔#935 VPR，英文 155 词，`vaughn@eecg.toronto.edu` A 级，`SENT OK 18:08:30`〕；今日 **9/12**）· 实质回信 **20 封 / 19 位作者**（发出口径 20/371 ≈**5.39%**；IMAP 只读 INBOX **114**，与 r444 一致、无增 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **27** · 无应答(>14d) 32 · 未到期 **289**（#372–#373 +2）⇒ 20+2+1+27+32+289=**371** ✔；回复合计（实质+婉拒）**22 封 / 20 人 ≈5.93%**（22/371）
@@ -16662,3 +16663,679 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**记忆网络 / 表示学习 / QA** → serves **harness / designflow / data**。 |
+
+### 1236. Peter Mattson（待跟踪（只建档）· MLPerf Training Benchmark 一作/通讯）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Peter Mattson（`语言=英文(判据=英语姓名族属 + 美国机构 Google；未发信)`） |
+| 机构 | 论文时 **Google**（PDF 首页 / arXiv 1910.01500） |
+| 代表论文 | MLPerf Training Benchmark（**#942**，MLSys 2020，一作/通讯） |
+| 邮箱 | petermattson@google.com（PDF 首页通讯地址，论文内地址，未在现行官方页二次核验）⇒ 不据此发信 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**ML 训练基准 / time-to-train 与评测协议** → serves **harness / pretrain / zhulong / data**。 |
+
+### 1237. Christine Cheng（待跟踪（只建档）· MLPerf Training Benchmark 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Christine Cheng（`语言=待核(判据=姓名族属 + 美国机构 Intel；未发信)`） |
+| 机构 | 论文时 **Intel**（PDF 首页 / arXiv 1910.01500） |
+| 代表论文 | MLPerf Training Benchmark（**#942**，MLSys 2020，二作） |
+| 邮箱 | 本轮未检索 A 级明文现行页 ⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（`x.com/cchristinecheng` 404，不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**ML 训练基准 / 基准套件与系统评测** → serves **harness / pretrain / zhulong**。 |
+
+### 1238. Cody Coleman（待跟踪（只建档）· MLPerf Training Benchmark 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Cody Coleman（`语言=英文(判据=英语姓名族属 + 美国机构 Stanford University；未发信)`） |
+| 机构 | 论文时 **Stanford University**（PDF 首页 / arXiv 1910.01500） |
+| 代表论文 | MLPerf Training Benchmark（**#942**，MLSys 2020，三作） |
+| 邮箱 | 本轮未检索 A 级明文现行页 ⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（`@CodyColeman` 经核为同名他人〔bio 自述 Farmer/MSU〕，不登记） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**ML 训练基准 / 评测与数据系统** → serves **harness / data / zhulong**。 |
+
+### 1239. Greg Diamos（待跟踪（只建档）· MLPerf Training Benchmark 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Greg Diamos（`语言=英文(判据=英语姓名族属 + 美国机构 Landing AI；未发信)`） |
+| 机构 | 论文时 **Landing AI**（PDF 首页 / arXiv 1910.01500） |
+| 代表论文 | MLPerf Training Benchmark（**#942**，MLSys 2020，四作） |
+| 邮箱 | 本轮未检索 A 级明文现行页 ⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**ML 系统性能 / 训练基准** → serves **pretrain / harness / zhulong**。 |
+
+### 1240. Hanlin Tang（待跟踪（只建档）· MLPerf Training Benchmark 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hanlin Tang（`语言=待核(判据=姓名族属 + 美国机构 Intel；未发信)`） |
+| 机构 | 论文时 **Intel**（PDF 首页 / arXiv 1910.01500） |
+| 代表论文 | MLPerf Training Benchmark（**#942**，MLSys 2020，七作） |
+| 邮箱 | 本轮未检索 A 级明文现行页 ⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**ML 训练基准 / 硬件与系统评测** → serves **pretrain / harness / zhulong**。 |
+
+### 1241. Gu-Yeon Wei（待跟踪（只建档）· MLPerf Training Benchmark 八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Gu-Yeon Wei（`语言=待核(判据=姓名族属 + 美国机构 Harvard University；未发信)`） |
+| 机构 | 论文时 **Harvard University**（PDF 首页 / arXiv 1910.01500） |
+| 代表论文 | MLPerf Training Benchmark（**#942**，MLSys 2020，八作） |
+| 邮箱 | `guyeon@seas.harvard.edu`（**A 级**：Harvard SEAS 官方页 `https://seas.harvard.edu/person/gu-yeon-wei` `200` / 139,139 B 明文 + `mailto:`，2026-12-18 核验；同论文已发 Bailis #379 ⇒ 只建档） |
+| 主页 | https://seas.harvard.edu/person/gu-yeon-wei（`200` / 139,139 B） |
+| X 账号 | 未找到 X（`x.com/gu_yeonwei` 404，不猜） |
+| 状态 | **待跟踪（只建档；同论文 ≤1）** |
+| 备注 | 价值点：**ML 基准 / 硬件与体系结构** → serves **pretrain / harness / zhulong**。 |
+
+### 1242. Peter Bailis（已发信· MLPerf Training Benchmark 九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Peter Bailis（`语言=英文(判据=英语姓名族属 + 美国机构 Stanford University)`） |
+| 机构 | 论文时 **Stanford University**（PDF 首页 / arXiv 1910.01500） |
+| 代表论文 | MLPerf Training Benchmark（**#942**，MLSys 2020，九作） |
+| 邮箱 | `pbailis@cs.stanford.edu`（**A 级**：Stanford Profiles 官方页 `https://profiles.stanford.edu/peter-bailis` `200` / 18,353 B 明文 + `mailto:`，2026-12-18 03:0x 核验） |
+| 主页 | https://www.bailis.org/（`200` / 36,163 B） |
+| X 账号 | `@pbailis`（已核验：`x.com/pbailis` `200` / 156,760 B，`og:title` = `Peter Bailis (@pbailis) on X`；个人页链 `twitter.com/pbailis`） |
+| 状态 | **已发信（#379 · 2026-12-18 03:08:25 · 未到期）** |
+| 备注 | 价值点：**ML 训练基准 / 数据与 ML 系统** → serves **harness / pretrain / zhulong / data**。 |
+
+### 1243. Victor Bittorf（待跟踪（只建档）· MLPerf Training Benchmark 十作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Victor Bittorf（`语言=英文(判据=英语姓名族属 + 美国机构 Google；未发信)`） |
+| 机构 | 论文时 **Google**（PDF 首页 / arXiv 1910.01500） |
+| 代表论文 | MLPerf Training Benchmark（**#942**，MLSys 2020，十作） |
+| 邮箱 | 本轮未检索 A 级明文现行页 ⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**ML 训练基准 / 系统评测** → serves **pretrain / harness / zhulong**。 |
+
+### 1244. David Brooks（待跟踪（只建档）· MLPerf Training Benchmark 十一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | David Brooks（`语言=英文(判据=英语姓名族属 + 美国机构 Harvard University；未发信)`） |
+| 机构 | 论文时 **Harvard University**（PDF 首页 / arXiv 1910.01500） |
+| 代表论文 | MLPerf Training Benchmark（**#942**，MLSys 2020，十一作） |
+| 邮箱 | `dbrooks@seas.harvard.edu`（**A 级**：Harvard SEAS 官方页 `https://seas.harvard.edu/person/david-brooks` `200` / 137,244 B 明文 + `mailto:`，2026-12-18 核验；同论文 ≤1 ⇒ 只建档） |
+| 主页 | https://seas.harvard.edu/person/david-brooks（`200` / 137,244 B） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档；同论文 ≤1）** |
+| 备注 | 价值点：**ML 基准 / 计算机体系结构** → serves **pretrain / harness / zhulong**。 |
+
+### 1245. Dehao Chen（待跟踪（只建档）· MLPerf Training Benchmark 十二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Dehao Chen（`语言=待核(判据=拼音姓名族属 + 美国机构 Google；未发信)`） |
+| 机构 | 论文时 **Google**（PDF 首页 / arXiv 1910.01500） |
+| 代表论文 | MLPerf Training Benchmark（**#942**，MLSys 2020，十二作） |
+| 邮箱 | 本轮未检索 A 级明文现行页 ⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**ML 编译器 / 训练基准** → serves **pretrain / harness / zhulong**。 |
+
+### 1246. Debojyoti Dutta（待跟踪（只建档）· MLPerf Training Benchmark 十三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Debojyoti Dutta（`语言=英文(判据=印度姓名族属 + 美国机构 Cisco；未发信)`） |
+| 机构 | 论文时 **Cisco**（PDF 首页 / arXiv 1910.01500） |
+| 代表论文 | MLPerf Training Benchmark（**#942**，MLSys 2020，十三作） |
+| 邮箱 | 本轮未检索 A 级明文现行页 ⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**网络/系统基础设施与基准** → serves **harness / zhulong / pretrain**。 |
+
+### 1247. Udit Gupta（待跟踪（只建档）· MLPerf Training Benchmark 十四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Udit Gupta（`语言=英文(判据=印度姓名族属 + 美国机构 Harvard University；未发信)`） |
+| 机构 | 论文时 **Harvard University**（PDF 首页 / arXiv 1910.01500） |
+| 代表论文 | MLPerf Training Benchmark（**#942**，MLSys 2020，十四作） |
+| 邮箱 | 本轮未检索 A 级明文现行页 ⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**ML 系统与硬件评测** → serves **pretrain / harness / zhulong**。 |
+
+### 1248. Kim Hazelwood（待跟踪（只建档）· MLPerf Training Benchmark 十五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kim Hazelwood（`语言=英文(判据=英语姓名族属 + 美国机构 Facebook；未发信)`） |
+| 机构 | 论文时 **Facebook**（PDF 首页 / arXiv 1910.01500） |
+| 代表论文 | MLPerf Training Benchmark（**#942**，MLSys 2020，十五作） |
+| 邮箱 | 本轮未检索 A 级明文现行页 ⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**ML 系统与基准** → serves **pretrain / harness / zhulong**。 |
+
+### 1249. Andrew Hock（待跟踪（只建档）· MLPerf Training Benchmark 十六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Andrew Hock（`语言=英文(判据=英语姓名族属 + 美国机构 Cerebras；未发信)`） |
+| 机构 | 论文时 **Cerebras**（PDF 首页 / arXiv 1910.01500） |
+| 代表论文 | MLPerf Training Benchmark（**#942**，MLSys 2020，十六作） |
+| 邮箱 | 本轮未检索 A 级明文现行页 ⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**AI 硬件与训练基准** → serves **pretrain / harness / zhulong**。 |
+
+### 1250. Xinyuan Huang（待跟踪（只建档）· MLPerf Training Benchmark 十七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xinyuan Huang（`语言=待核(判据=拼音姓名族属 + 美国机构 Cisco；未发信)`） |
+| 机构 | 论文时 **Cisco**（PDF 首页 / arXiv 1910.01500） |
+| 代表论文 | MLPerf Training Benchmark（**#942**，MLSys 2020，十七作） |
+| 邮箱 | 本轮未检索 A 级明文现行页 ⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**系统基础设施与基准** → serves **harness / zhulong**。 |
+
+### 1251. Atsushi Ike（待跟踪（只建档）· MLPerf Training Benchmark 十八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Atsushi Ike（`语言=日本語(判据=日文姓名族属 + 日本机构 Fujitsu；未发信)`） |
+| 机构 | 论文时 **Fujitsu**（PDF 首页 / arXiv 1910.01500） |
+| 代表论文 | MLPerf Training Benchmark（**#942**，MLSys 2020，十八作） |
+| 邮箱 | 本轮未检索 A 级明文现行页 ⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**HPC/ML 硬件与训练基准** → serves **pretrain / harness / zhulong**。 |
+
+### 1252. Bill Jia（待跟踪（只建档）· MLPerf Training Benchmark 十九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Bill Jia（`语言=待核(判据=拼音姓名族属 + 美国机构 Facebook；未发信)`） |
+| 机构 | 论文时 **Facebook**（PDF 首页 / arXiv 1910.01500） |
+| 代表论文 | MLPerf Training Benchmark（**#942**，MLSys 2020，十九作） |
+| 邮箱 | 本轮未检索 A 级明文现行页 ⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**ML 系统与训练基础设施** → serves **pretrain / harness / zhulong**。 |
+
+### 1253. Daniel Kang（待跟踪（只建档）· MLPerf Training Benchmark 二十作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Daniel Kang（`语言=待核(判据=姓名族属 + 美国机构 Stanford University；未发信)`） |
+| 机构 | 论文时 **Stanford University**（PDF 首页 / arXiv 1910.01500） |
+| 代表论文 | MLPerf Training Benchmark（**#942**，MLSys 2020，二十作） |
+| 邮箱 | 本轮未检索 A 级明文现行页 ⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**ML 系统 / 数据与基准** → serves **harness / data / zhulong**。 |
+
+### 1254. David Kanter（待跟踪（只建档）· MLPerf Training Benchmark 二十一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | David Kanter（`语言=英文(判据=英语姓名族属 + 美国机构 Real World Technologies；未发信)`） |
+| 机构 | 论文时 **Real World Technologies**（PDF 首页 / arXiv 1910.01500） |
+| 代表论文 | MLPerf Training Benchmark（**#942**，MLSys 2020，二十一作） |
+| 邮箱 | 本轮未检索 A 级明文现行页 ⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**微架构与 ML 硬件评测** → serves **pretrain / harness / zhulong**。 |
+
+### 1255. Naveen Kumar（待跟踪（只建档）· MLPerf Training Benchmark 二十二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Naveen Kumar（`语言=英文(判据=印度姓名族属 + 美国机构 Google；未发信)`） |
+| 机构 | 论文时 **Google**（PDF 首页 / arXiv 1910.01500） |
+| 代表论文 | MLPerf Training Benchmark（**#942**，MLSys 2020，二十二作） |
+| 邮箱 | 本轮未检索 A 级明文现行页 ⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**ML 训练基准 / 系统** → serves **pretrain / harness / zhulong**。 |
+
+### 1256. Jeffery Liao（待跟踪（只建档）· MLPerf Training Benchmark 二十三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jeffery Liao（`语言=待核(判据=拼音姓名族属 + 美国机构 Synopsys；未发信)`） |
+| 机构 | 论文时 **Synopsys**（PDF 首页 / arXiv 1910.01500） |
+| 代表论文 | MLPerf Training Benchmark（**#942**，MLSys 2020，二十三作） |
+| 邮箱 | 本轮未检索 A 级明文现行页 ⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**EDA/芯片与 ML 基准交叉** → serves **designflow / harness / pretrain / zhulong**。 |
+
+### 1257. Guokai Ma（待跟踪（只建档）· MLPerf Training Benchmark 二十四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Guokai Ma（`语言=待核(判据=拼音姓名族属 + 美国机构 Intel；未发信)`） |
+| 机构 | 论文时 **Intel**（PDF 首页 / arXiv 1910.01500） |
+| 代表论文 | MLPerf Training Benchmark（**#942**，MLSys 2020，二十四作） |
+| 邮箱 | 本轮未检索 A 级明文现行页 ⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**ML 训练基准 / 硬件系统** → serves **pretrain / harness / zhulong**。 |
+
+### 1258. Tayo Oguntebi（待跟踪（只建档）· MLPerf Training Benchmark 二十六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tayo Oguntebi（`语言=英文(判据=英语姓名族属 + 美国机构 Google；未发信)`） |
+| 机构 | 论文时 **Google**（PDF 首页 / arXiv 1910.01500） |
+| 代表论文 | MLPerf Training Benchmark（**#942**，MLSys 2020，二十六作） |
+| 邮箱 | 本轮未检索 A 级明文现行页 ⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**ML 安全/硬件与基准** → serves **pretrain / harness / zhulong**。 |
+
+### 1259. Gennady Pekhimenko（待跟踪（只建档）· MLPerf Training Benchmark 二十七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Gennady Pekhimenko（`语言=待核(判据=东欧姓名族属 + 加拿大机构 University of Toronto；未发信)`） |
+| 机构 | 论文时 **University of Toronto / Vector Institute**（PDF 首页 / arXiv 1910.01500） |
+| 代表论文 | MLPerf Training Benchmark（**#942**，MLSys 2020，二十七作） |
+| 邮箱 | 本轮未检索 A 级明文现行页 ⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**计算机体系结构 / ML 系统与基准** → serves **pretrain / harness / zhulong**。 |
+
+### 1260. Lillian Pentecost（待跟踪（只建档）· MLPerf Training Benchmark 二十八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Lillian Pentecost（`语言=英文(判据=英语姓名族属 + 美国机构 Harvard University；未发信)`） |
+| 机构 | 论文时 **Harvard University**（PDF 首页 / arXiv 1910.01500） |
+| 代表论文 | MLPerf Training Benchmark（**#942**，MLSys 2020，二十八作） |
+| 邮箱 | 本轮未检索 A 级明文现行页 ⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**ML 系统与基准** → serves **pretrain / harness / zhulong**。 |
+
+### 1261. Vijay Janapa Reddi（待跟踪（只建档）· MLPerf Training Benchmark 二十九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Vijay Janapa Reddi（`语言=英文(判据=印度姓名族属 + 美国机构 Harvard University；未发信)`） |
+| 机构 | 论文时 **Harvard University**（PDF 首页 / arXiv 1910.01500） |
+| 代表论文 | MLPerf Training Benchmark（**#942**，MLSys 2020，二十九作） |
+| 邮箱 | 本轮未检索 A 级明文现行页 ⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**ML 系统、基准与边缘部署** → serves **pretrain / harness / zhulong / vision**。 |
+
+### 1262. Taylor Robie（待跟踪（只建档）· MLPerf Training Benchmark 三十作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Taylor Robie（`语言=英文(判据=英语姓名族属 + 美国机构 Google；未发信)`） |
+| 机构 | 论文时 **Google**（PDF 首页 / arXiv 1910.01500） |
+| 代表论文 | MLPerf Training Benchmark（**#942**，MLSys 2020，三十作） |
+| 邮箱 | 本轮未检索 A 级明文现行页 ⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**ML 训练基准 / 系统性能** → serves **pretrain / harness / zhulong**。 |
+
+### 1263. Tom St. John（待跟踪（只建档）· MLPerf Training Benchmark 三十一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tom St. John（`语言=英文(判据=英语姓名族属 + 美国机构 Tesla；未发信)`） |
+| 机构 | 论文时 **Tesla**（PDF 首页 / arXiv 1910.01500） |
+| 代表论文 | MLPerf Training Benchmark（**#942**，MLSys 2020，三十一作） |
+| 邮箱 | 本轮未检索 A 级明文现行页 ⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**ML 训练基础设施与基准** → serves **pretrain / harness / zhulong**。 |
+
+### 1264. Tsuguchika Tabaru（待跟踪（只建档）· MLPerf Training Benchmark 三十二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tsuguchika Tabaru（`语言=日本語(判据=日文姓名族属 + 日本机构 Fujitsu；未发信)`） |
+| 机构 | 论文时 **Fujitsu**（PDF 首页 / arXiv 1910.01500） |
+| 代表论文 | MLPerf Training Benchmark（**#942**，MLSys 2020，三十二作） |
+| 邮箱 | 本轮未检索 A 级明文现行页 ⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**HPC/ML 硬件与训练基准** → serves **pretrain / harness / zhulong**。 |
+
+### 1265. Carole-Jean Wu（待跟踪（只建档）· MLPerf Training Benchmark 三十三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Carole-Jean Wu（`语言=待核(判据=姓名族属 + 美国机构 Facebook；未发信)`） |
+| 机构 | 论文时 **Facebook**（PDF 首页 / arXiv 1910.01500） |
+| 代表论文 | MLPerf Training Benchmark（**#942**，MLSys 2020，三十三作） |
+| 邮箱 | 本轮未检索 A 级明文现行页 ⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**ML 系统与可持续计算 / 基准** → serves **pretrain / harness / zhulong**。 |
+
+### 1266. Lingjie Xu（待跟踪（只建档）· MLPerf Training Benchmark 三十四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Lingjie Xu（`语言=待核(判据=拼音姓名族属 + 中国机构 Alibaba；未发信)`） |
+| 机构 | 论文时 **Alibaba**（PDF 首页 / arXiv 1910.01500） |
+| 代表论文 | MLPerf Training Benchmark（**#942**，MLSys 2020，三十四作） |
+| 邮箱 | 本轮未检索 A 级明文现行页 ⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**ML 训练基准 / 系统** → serves **pretrain / harness / zhulong**。 |
+
+### 1267. Masafumi Yamazaki（待跟踪（只建档）· MLPerf Training Benchmark 三十五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Masafumi Yamazaki（`语言=日本語(判据=日文姓名族属 + 日本机构 Fujitsu；未发信)`） |
+| 机构 | 论文时 **Fujitsu**（PDF 首页 / arXiv 1910.01500） |
+| 代表论文 | MLPerf Training Benchmark（**#942**，MLSys 2020，三十五作） |
+| 邮箱 | 本轮未检索 A 级明文现行页 ⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**HPC/ML 硬件与训练基准** → serves **pretrain / harness / zhulong**。 |
+
+### 1268. Cliff Young（待跟踪（只建档）· MLPerf Training Benchmark 三十六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Cliff Young（`语言=英文(判据=英语姓名族属 + 美国机构 Google；未发信)`） |
+| 机构 | 论文时 **Google**（PDF 首页 / arXiv 1910.01500） |
+| 代表论文 | MLPerf Training Benchmark（**#942**，MLSys 2020，三十六作） |
+| 邮箱 | 本轮未检索 A 级明文现行页 ⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**ML 硬件/TPU 与训练基准** → serves **pretrain / harness / zhulong**。 |
+
+### 1269. Benjamin H. Sigelman（待跟踪（只建档）· Dapper 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Benjamin H. Sigelman（`语言=英文(判据=英语姓名族属 + 美国机构 Google；未发信)`） |
+| 机构 | 论文时 **Google**（Google Technical Report dapper-2010-1；PDF 首页） |
+| 代表论文 | Dapper, a Large-Scale Distributed Systems Tracing Infrastructure（**#943**，Google Technical Report dapper-2010-1，一作） |
+| 邮箱 | 本轮未检索 A 级明文现行页 ⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**分布式追踪 / 可观测性与延迟归因** → serves **harness / zhulong / data / designflow**。 |
+
+### 1270. Pat Stephenson（待跟踪（只建档）· Dapper 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Pat Stephenson（`语言=英文(判据=英语姓名族属 + 美国机构 Google；未发信)`） |
+| 机构 | 论文时 **Google**（Google Technical Report dapper-2010-1；PDF 首页） |
+| 代表论文 | Dapper, a Large-Scale Distributed Systems Tracing Infrastructure（**#943**，Google Technical Report dapper-2010-1，四作） |
+| 邮箱 | 本轮未检索 A 级明文现行页 ⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**分布式追踪 / 可观测性与延迟归因** → serves **harness / zhulong / data / designflow**。 |
+
+### 1271. Manoj Plakal（待跟踪（只建档）· Dapper 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Manoj Plakal（`语言=英文(判据=印度姓名族属 + 美国机构 Google；未发信)`） |
+| 机构 | 论文时 **Google**（Google Technical Report dapper-2010-1；PDF 首页） |
+| 代表论文 | Dapper, a Large-Scale Distributed Systems Tracing Infrastructure（**#943**，Google Technical Report dapper-2010-1，五作） |
+| 邮箱 | 本轮未检索 A 级明文现行页 ⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**分布式追踪 / 可观测性与延迟归因** → serves **harness / zhulong / data / designflow**。 |
+
+### 1272. Donald Beaver（待跟踪（只建档）· Dapper 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Donald Beaver（`语言=英文(判据=英语姓名族属 + 美国机构 Google；未发信)`） |
+| 机构 | 论文时 **Google**（Google Technical Report dapper-2010-1；PDF 首页） |
+| 代表论文 | Dapper, a Large-Scale Distributed Systems Tracing Infrastructure（**#943**，Google Technical Report dapper-2010-1，六作） |
+| 邮箱 | 本轮未检索 A 级明文现行页 ⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**分布式追踪 / 可观测性与延迟归因** → serves **harness / zhulong / data / designflow**。 |
+
+### 1273. Saul Jaspan（待跟踪（只建档）· Dapper 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Saul Jaspan（`语言=英文(判据=英语姓名族属 + 美国机构 Google；未发信)`） |
+| 机构 | 论文时 **Google**（Google Technical Report dapper-2010-1；PDF 首页） |
+| 代表论文 | Dapper, a Large-Scale Distributed Systems Tracing Infrastructure（**#943**，Google Technical Report dapper-2010-1，七作） |
+| 邮箱 | 本轮未检索 A 级明文现行页 ⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**分布式追踪 / 可观测性与延迟归因** → serves **harness / zhulong / data / designflow**。 |
+
+### 1274. Chandan Shanbhag（待跟踪（只建档）· Dapper 八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chandan Shanbhag（`语言=英文(判据=印度姓名族属 + 美国机构 Google；未发信)`） |
+| 机构 | 论文时 **Google**（Google Technical Report dapper-2010-1；PDF 首页） |
+| 代表论文 | Dapper, a Large-Scale Distributed Systems Tracing Infrastructure（**#943**，Google Technical Report dapper-2010-1，八作） |
+| 邮箱 | 本轮未检索 A 级明文现行页 ⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**分布式追踪 / 可观测性与延迟归因** → serves **harness / zhulong / data / designflow**。 |
+
+### 1275. Rajesh Nishtala（待跟踪（只建档）· Scaling Memcache 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Rajesh Nishtala（`语言=英文(判据=印度姓名族属 + 美国机构 Facebook Inc.；未发信)`） |
+| 机构 | 论文时 **Facebook Inc.**（PDF 首页 / NSDI '13） |
+| 代表论文 | Scaling Memcache at Facebook（**#944**，NSDI '13 pp. 385–398，一作） |
+| 邮箱 | 无 A 级明文现行页（PDF 首页仅 `@fb.com` 地址，未核现行）⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**大规模分布式缓存 / leases 与失败处理** → serves **data / harness / zhulong / designflow**。 |
+
+### 1276. Hans Fugal（待跟踪（只建档）· Scaling Memcache 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hans Fugal（`语言=待核(判据=姓名族属 + 美国机构 Facebook Inc.；未发信)`） |
+| 机构 | 论文时 **Facebook Inc.**（PDF 首页 / NSDI '13） |
+| 代表论文 | Scaling Memcache at Facebook（**#944**，NSDI '13 pp. 385–398，二作） |
+| 邮箱 | 无 A 级明文现行页（PDF 首页仅 `@fb.com` 地址，未核现行）⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**大规模分布式缓存 / leases 与失败处理** → serves **data / harness / zhulong / designflow**。 |
+
+### 1277. Steven Grimm（待跟踪（只建档）· Scaling Memcache 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Steven Grimm（`语言=英文(判据=英语姓名族属 + 美国机构 Facebook Inc.；未发信)`） |
+| 机构 | 论文时 **Facebook Inc.**（PDF 首页 / NSDI '13） |
+| 代表论文 | Scaling Memcache at Facebook（**#944**，NSDI '13 pp. 385–398，三作） |
+| 邮箱 | 无 A 级明文现行页（PDF 首页仅 `@fb.com` 地址，未核现行）⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**大规模分布式缓存 / leases 与失败处理** → serves **data / harness / zhulong / designflow**。 |
+
+### 1278. Marc Kwiatkowski（待跟踪（只建档）· Scaling Memcache 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Marc Kwiatkowski（`语言=待核(判据=东欧/波兰姓名族属 + 美国机构 Facebook Inc.；未发信)`） |
+| 机构 | 论文时 **Facebook Inc.**（PDF 首页 / NSDI '13） |
+| 代表论文 | Scaling Memcache at Facebook（**#944**，NSDI '13 pp. 385–398，四作） |
+| 邮箱 | 无 A 级明文现行页（PDF 首页仅 `@fb.com` 地址，未核现行）⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**大规模分布式缓存 / leases 与失败处理** → serves **data / harness / zhulong / designflow**。 |
+
+### 1279. Herman Lee（待跟踪（只建档）· Scaling Memcache 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Herman Lee（`语言=待核(判据=姓名族属 + 美国机构 Facebook Inc.；未发信)`） |
+| 机构 | 论文时 **Facebook Inc.**（PDF 首页 / NSDI '13） |
+| 代表论文 | Scaling Memcache at Facebook（**#944**，NSDI '13 pp. 385–398，五作） |
+| 邮箱 | 无 A 级明文现行页（PDF 首页仅 `@fb.com` 地址，未核现行）⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**大规模分布式缓存 / leases 与失败处理** → serves **data / harness / zhulong / designflow**。 |
+
+### 1280. Harry C. Li（待跟踪（只建档）· Scaling Memcache 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Harry C. Li（`语言=待核(判据=拼音姓名族属 + 美国机构 Facebook Inc.；未发信)`） |
+| 机构 | 论文时 **Facebook Inc.**（PDF 首页 / NSDI '13） |
+| 代表论文 | Scaling Memcache at Facebook（**#944**，NSDI '13 pp. 385–398，六作） |
+| 邮箱 | 无 A 级明文现行页（PDF 首页仅 `@fb.com` 地址，未核现行）⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**大规模分布式缓存 / leases 与失败处理** → serves **data / harness / zhulong / designflow**。 |
+
+### 1281. Ryan McElroy（待跟踪（只建档）· Scaling Memcache 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ryan McElroy（`语言=英文(判据=英语姓名族属 + 美国机构 Facebook Inc.；未发信)`） |
+| 机构 | 论文时 **Facebook Inc.**（PDF 首页 / NSDI '13） |
+| 代表论文 | Scaling Memcache at Facebook（**#944**，NSDI '13 pp. 385–398，七作） |
+| 邮箱 | 无 A 级明文现行页（PDF 首页仅 `@fb.com` 地址，未核现行）⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**大规模分布式缓存 / leases 与失败处理** → serves **data / harness / zhulong / designflow**。 |
+
+### 1282. Mike Paleczny（待跟踪（只建档）· Scaling Memcache 八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mike Paleczny（`语言=待核(判据=姓名族属 + 美国机构 Facebook Inc.；未发信)`） |
+| 机构 | 论文时 **Facebook Inc.**（PDF 首页 / NSDI '13） |
+| 代表论文 | Scaling Memcache at Facebook（**#944**，NSDI '13 pp. 385–398，八作） |
+| 邮箱 | 无 A 级明文现行页（PDF 首页仅 `@fb.com` 地址，未核现行）⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**大规模分布式缓存 / leases 与失败处理** → serves **data / harness / zhulong / designflow**。 |
+
+### 1283. Daniel Peek（待跟踪（只建档）· Scaling Memcache 九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Daniel Peek（`语言=英文(判据=英语姓名族属 + 美国机构 Facebook Inc.；未发信)`） |
+| 机构 | 论文时 **Facebook Inc.**（PDF 首页 / NSDI '13） |
+| 代表论文 | Scaling Memcache at Facebook（**#944**，NSDI '13 pp. 385–398，九作） |
+| 邮箱 | 无 A 级明文现行页（PDF 首页仅 `@fb.com` 地址，未核现行）⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**大规模分布式缓存 / leases 与失败处理** → serves **data / harness / zhulong / designflow**。 |
+
+### 1284. Paul Saab（待跟踪（只建档）· Scaling Memcache 十作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Paul Saab（`语言=待核(判据=姓名族属 + 美国机构 Facebook Inc.；未发信)`） |
+| 机构 | 论文时 **Facebook Inc.**（PDF 首页 / NSDI '13） |
+| 代表论文 | Scaling Memcache at Facebook（**#944**，NSDI '13 pp. 385–398，十作） |
+| 邮箱 | 无 A 级明文现行页（PDF 首页仅 `@fb.com` 地址，未核现行）⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**大规模分布式缓存 / leases 与失败处理** → serves **data / harness / zhulong / designflow**。 |
+
+### 1285. David Stafford（待跟踪（只建档）· Scaling Memcache 十一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | David Stafford（`语言=英文(判据=英语姓名族属 + 美国机构 Facebook Inc.；未发信)`） |
+| 机构 | 论文时 **Facebook Inc.**（PDF 首页 / NSDI '13） |
+| 代表论文 | Scaling Memcache at Facebook（**#944**，NSDI '13 pp. 385–398，十一作） |
+| 邮箱 | 无 A 级明文现行页（PDF 首页仅 `@fb.com` 地址，未核现行）⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**大规模分布式缓存 / leases 与失败处理** → serves **data / harness / zhulong / designflow**。 |
+
+### 1286. Tony Tung（待跟踪（只建档）· Scaling Memcache 十二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tony Tung（`语言=待核(判据=姓名族属 + 美国机构 Facebook Inc.；未发信)`） |
+| 机构 | 论文时 **Facebook Inc.**（PDF 首页 / NSDI '13） |
+| 代表论文 | Scaling Memcache at Facebook（**#944**，NSDI '13 pp. 385–398，十二作） |
+| 邮箱 | 无 A 级明文现行页（PDF 首页仅 `@fb.com` 地址，未核现行）⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**大规模分布式缓存 / leases 与失败处理** → serves **data / harness / zhulong / designflow**。 |
+
+### 1287. Venkateshwaran Venkataramani（待跟踪（只建档）· Scaling Memcache 十三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Venkateshwaran Venkataramani（`语言=英文(判据=印度姓名族属 + 美国机构 Facebook Inc.；未发信)`） |
+| 机构 | 论文时 **Facebook Inc.**（PDF 首页 / NSDI '13） |
+| 代表论文 | Scaling Memcache at Facebook（**#944**，NSDI '13 pp. 385–398，十三作） |
+| 邮箱 | 无 A 级明文现行页（PDF 首页仅 `@fb.com` 地址，未核现行）⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**大规模分布式缓存 / leases 与失败处理** → serves **data / harness / zhulong / designflow**。 |
