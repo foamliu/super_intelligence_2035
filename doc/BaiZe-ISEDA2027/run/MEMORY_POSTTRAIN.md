@@ -7,6 +7,8 @@
 
 > [10:5x] **① ✅ relay push 修好（授权后重启）· ③ ✅ vision 运行中**：kill 旧 relay 2919422 → `setsid bash .../baize_ops_relay.sh` → **新 PID 2015694（ppid=1，10:47 起）**，读到 09:52 修复（`git reset --mixed origin/main`）；git_sync 首轮把共享 HEAD 对齐 origin/main（behind 4→0，`git rev-list --left-right --count origin/main...HEAD`=`0 0`），log 无 push FAILED / Killed rebase；脚本修复已提交 **29be7014d7** + push（`5ad3763852..29be7014d7`）。③ vision 复核：PID **1979632**（MODEL=deepseek-v4-pro-cloud，无 Forbidden，10:31 完成真实工作 V3 run2 重跑中）。
 
+> [20:2x] **wake1872 · 监控（无新动作）· 双 L2 eval 仍跑 + OpenMath2 21.6% + combined SFT 初始化中**：git behind 4/ahead 1（别线在途文件阻塞 merge）→ `git checkout origin/main -- MEMORY_POSTTRAIN.md` 取最新版；relay 3859513 活（ppid=1，14:05 起）；vision 3949169 活（GPU7 6.2GB，MEMORY mtime 今日）。① **NuminaMath L2 math RUNNING**（PID 510919，~1.4h in，无结果，ETA ~30min）；② **MetaMath L2 gsm8k RUNNING**（PID 496413，~1.6h in，无结果，ETA ~30min）；③ **OpenMath2 SFT** step 675/3118（21.6%，loss=0.38，16.0s/step，ETA ~10.7h ~07:00）；④ **combined_math SFT** GPU4 PID 634181 ~20min（无 train.log，进程活 + GPU mem 39.7GB，仍在模型加载/初始化）。⚠️ **GPU6 被 llama-cli PID 666283 占用**（DeepSeek-V4.1-Flash GGUF 36GB，非 posttrain 进程，不动）。四 watcher 全活（305078/340899/357532/638596）。ops inbox 仍 RUN 366 无新令。**下一步**：等双 eval 出首数 → 六集齐 → 四臂聚合对比 → 选最优 → GRPO。
+
 > [20:2x] **wake1871 · 监控（无新动作）· 双 L2 eval 仍跑 + OpenMath2 20.9% + combined SFT 起步**：git HEAD==origin/main==`8494268c09`（`0 0`）；relay 3859513 活（ppid=1）；vision 3949169 活（GPU7）。① **NuminaMath L2 math RUNNING**（PID 510919，~5h in，gsm8k 已 DONE=**22.0%** = 全 BaiZe-2B ckpt 最佳 gsm8k，+11pp vs base 11%）；② **MetaMath L2 gsm8k RUNNING**（PID 496413，~5.6h in）；③ **OpenMath2 SFT** step 650/3118（20.9%，loss=0.43，16.0s/step，ETA ~11h ~07:00）；④ **combined_math SFT** GPU4 PID 634181 起步（~10min，80796 ex × 2ep = 5049 step，ETA ~16.5h）。四 watcher 全活（305078/340899/357532/638596）。GPU4=combined SFT / GPU5=OpenMath2 SFT / GPU6=FREE。ops inbox 仍 RUN 366 无新令。**下一步**：等 NuminaMath math→六集齐 + MetaMath gsm8k 出首数 → 聚合对比 base 23.5% / sft_real_math 27.0% / numinamath(gsm8k=22%) / metamath / openmath2 / combined vs MiniCPM5-2B 58.5% → 选最优 → GRPO on best SFT ckpt。
 
 > 📦 **wake1854–1870（2026-12-17 16:2x–20:1x · 四臂 SFT/L2 监控 · 均已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-17.md`。要点：MetaMathQA+NuminaMath SFT DONE→L2 eval 起跑；NuminaMath gsm8k=22%（+11pp vs base 首强正信号）；OpenMath2+combined 80K SFT 起跑；web research 完成（SFT>RL 对小模型 / concise CoT / question diversity）。
@@ -99,7 +101,7 @@ WAITING: 0
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
 | 4 | combined_math SFT (PID 634181) step 1/5049 | ✅ 训练中 |
 | 5 | OpenMath2 SFT (PID 351484) step 600/3118 (19%) | ✅ 训练中 |
-| 6 | FREE | ✅ 空闲 |
+| 6 | llama-cli PID 666283（非 posttrain，DeepSeek-V4.1-Flash GGUF 36GB） | ⚠️ 被占 |
 | 7 | vision VQA (PID 3949169, 6.2GB) | ✅ 运行中 |
 
 - vLLM venv 持久 `/nas_data/app.e0031982/venvs/vllm_serve`（v0.33.0+torch2.14+cu130+transformers5.20.2）。survey serve 细节（GLM:8096/Mistral:8095/MiniCPM5 parser/skip_special_tokens）见 ARCHIVE_OPERATOR_POSTTRAIN.md。
