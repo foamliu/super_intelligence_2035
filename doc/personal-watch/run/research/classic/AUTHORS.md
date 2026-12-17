@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-17 18:0x · r445 · 18:00 时窗）**：作者 **1216** 人（编号最大 **1216**，本轮 **+7**：#933 KLEE → Cristian Cadar · Daniel Dunbar · Dawson Engler（3；论文时均 Stanford University〔OpenAlex/PDF 首页〕；**Cristian Cadar** Imperial College London 官方 profile 页 `https://profiles.imperial.ac.uk/c.cadar` `200` / 121,650 B 页内明文 `c.cadar@imperial.ac.uk` ⇒ A 级，**已发信 #372**；Daniel Dunbar 无 A 级明文现行页 ⇒ 只建档；Dawson Engler 个人页 `https://web.stanford.edu/~engler/` `200` / 26,485 B 列出 `engler@lcs.mit.edu`〔旧域/非现行核验〕且同论文 ≤1 ⇒ 只建档）/ #934 BPE → Barry Haddow · Alexandra Birch（2；论文时均 University of Edinburgh〔OpenAlex/PDF 首页〕；`bhaddow@inf.ed.ac.uk` / `a.birch@ed.ac.uk` 仅见论文 PDF 旧地址，官方 profile 页无明文现行邮箱 ⇒ 只建档）；Rico Sennrich #333 已存不重复（增补 #934，同作者已由 #163 于 2026-11-24 发过 `1910.07467` ⇒ 本轮不重复发信）/ #935 VPR → Vaughn Betz · Jonathan Rose（2；University of Toronto ECE〔OpenAlex/PDF 首页〕；**Vaughn Betz** 官方 ECE 人物页 `https://www.ece.utoronto.ca/people/betz-v/` `200` / 88,502 B 页内明文 `vaughn@eecg.toronto.edu` ⇒ A 级，**已发信 #373**；**Jonathan Rose** 官方 ECE 人物页 `https://www.ece.utoronto.ca/people/rose-j/` 重定向 `people/rose-j-s/` `200` / 89,595 B 页内明文 `jonathan.rose@utoronto.ca` ⇒ A 级但同论文 ≤1 ⇒ 只建档；X 未找到个人账号（仅院系 x.com/eceuoft，不猜））；X 已核验 **251**（+0，Sennrich #333 已计 `@RicoSennrich`））· 已发信 **371**（本轮 **+2**：**#372 Cristian Cadar**〔#933 KLEE，英文 174 词，`c.cadar@imperial.ac.uk` A 级，`SENT OK 18:08:28`〕/ **#373 Vaughn Betz**〔#935 VPR，英文 155 词，`vaughn@eecg.toronto.edu` A 级，`SENT OK 18:08:30`〕；今日 **9/12**）· 实质回信 **20 封 / 19 位作者**（发出口径 20/371 ≈**5.39%**；IMAP 只读 INBOX **114**，与 r444 一致、无增 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **27** · 无应答(>14d) 32 · 未到期 **289**（#372–#373 +2）⇒ 20+2+1+27+32+289=**371** ✔；回复合计（实质+婉拒）**22 封 / 20 人 ≈5.93%**（22/371）
 > **当前计数（2026-12-17 15:0x · r444 · 15:00 时窗）**：作者 **1209** 人（编号最大 **1209**，本轮 **+22**：#930 seL4 → Gerwin Klein · Kevin J. Elphinstone · Gernot A. Heiser · June Andronick · David Cock · Philip Derrin · Dhammika Elkaduwe · Kai Engelhardt · Rafal Kolanski · Michael Norrish · Thomas Sewell · Harvey Tuch · Simon Winwood（13；OpenAlex 机构 UNSW Sydney / Data61 + ANU / Data61；Gernot Heiser 主页 `https://gernot-heiser.org/` `200` / 10,064 B 页内 `mailto:gernot@unsw.edu.au` ⇒ A 级，**已发信 #370**；X `@GernotHeiser` 经主页外链 + `x.com/GernotHeiser` `200` title/bio 双源核验；Kevin Elphinstone 官方 UNSW 页 `200` / 161,276 B 明文 `k.elphinstone@unsw.edu.au` ⇒ A 级但同论文 ≤1 只建档；其余无 A 级明文现行邮箱 ⇒ 只建档）/ #931 Parameter Server → David G. Andersen（CMU；官方页 `https://www.cs.cmu.edu/~dga/` `200` / 13,221 B 明文 `dga@cs.cmu.edu` ⇒ A 级，**已发信 #371**）· Jun Woo Park · Amr Ahmed · Vanja Josifovski · James Long · Eugene J. Shekita · Bor-Yiing Su（6；论文时 CMU/Google；无 A 级明文现行邮箱 ⇒ 只建档）；Mu Li #599 与 Alexander Smola #598 已存不重复（增补 #931，同论文已发 Andersen ⇒ 只增补）/ #932 Naiad → Frank McSherry · Rebecca Isaacs（2；论文时 Microsoft Research〔OpenAlex〕；无 A 级明文现行邮箱 ⇒ 只建档）；Derek G. Murray #1164 · Michael Isard #1055 · Paul Barham #1155 · Martín Abadi #1154 已存不重复（增补 #932）；X 已核验 **250 → 251**（+1：`@GernotHeiser`））· 已发信 **369**（本轮 **+2**：**#370 Gernot Heiser**〔#930 seL4，德语称谓问候 + 英文正文 168 词，`gernot@unsw.edu.au` A 级，`SENT OK 15:05:16`〕/ **#371 David G. Andersen**〔#931 Parameter Server，英文 184 词，`dga@cs.cmu.edu` A 级，`SENT OK 15:05:19`〕；今日 **7/12**）· 实质回信 **20 封 / 19 位作者**（发出口径 20/369 ≈**5.42%**；IMAP 只读 INBOX **114**〔+1：msg114 Medium 营销〕⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **27** · 无应答(>14d) 32 · 未到期 **287**（#370–#371 +2）⇒ 20+2+1+27+32+287=**369** ✔；回复合计（实质+婉拒）**22 封 / 20 人 ≈5.96%**（22/369）
 > **当前计数（2026-12-17 12:0x · r443 · 12:00 时窗）**：作者 **1187** 人（编号最大 **1187**，本轮 **+17**：#927 Xen → Boris Dragovic · Keir A. Fraser · Steven Hand · Tim Harris · Alex C. Ho · Rolf Neugebauer · Ian Pratt · Andrew Warfield（8；论文时 7 位 University of Cambridge + Neugebauer Intel (UK)〔OpenAlex〕；Warfield 现 UBC CS Adjunct Professor，官方页 `https://www.cs.ubc.ca/people/andrew-warfield` `200` / 124,185 B 页内 `mailto:andy@cs.ubc.ca` ⇒ A 级，**已发信 #369**；其余无 A 级明文现行邮箱 ⇒ 只建档）；Paul Barham #1155 增补 #927 / #928 Ceph → Sage A. Weil · Scott Brandt · Ethan L. Miller · Darrell D. E. Long · Carlos Maltzahn（5；论文时均 University of California, Santa Cruz〔OpenAlex〕；UCSC people 页 `200` 但无本人明文邮箱 ⇒ 只建档）/ #929 Mesos → Benjamin Hindman · Andy Konwinski · Ali Ghodsi · Anthony D. Joseph（4；论文时 UC Berkeley〔OpenAlex〕；Joseph 官方 Berkeley EECS 页 `https://www2.eecs.berkeley.edu/Faculty/Homepages/joseph.html` `200` / 204,496 B `mailto:adj@cs.berkeley.edu` ⇒ A 级，但 UC Berkeley 今日已 2 封〔#365 退信 + #366〕⇒ 只建档、本轮不发；Hindman/Konwinski/Ghodsi 无 A 级明文 ⇒ 只建档）；Matei Zaharia #346 · Randy H. Katz #697 · Ion Stoica #1003 · Scott Shenker #1042 增补 #929；X 已核验 **250**（+0））· 已发信 **367**（本轮 **+1**：**#369 Andrew Warfield**〔#927 Xen and the Art of Virtualization，英文 178 词，`andy@cs.ubc.ca` A 级 UBC CS 官方人物页 `mailto:` 明文，`SENT OK 12:20:44`；今日 **5/12**〕）· 实质回信 **20 封 / 19 位作者**（发出口径 20/367 ≈**5.45%**；IMAP 只读 INBOX **113**，与 r442 一致、无增 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **27** · 无应答(>14d) 32 · 未到期 **285**（#369 +1）⇒ 20+2+1+27+32+285=**367** ✔；回复合计（实质+婉拒）**22 封 / 20 人 ≈5.99%**（22/367）
 > **当前计数（2026-12-17 09:0x · r442 · 09:00 时窗）**：作者 **1170** 人（编号最大 **1170**，本轮 **+25**：#924 A Fast File System → Marshall Kirk McKusick · William N. Joy · Samuel J. Leffler · Robert S. Fabry（4；论文时 UC Berkeley CSRG〔未逐字核〕；均无 A 级明文现行邮箱 ⇒ 只建档；McKusick 个人页 `https://www.mckusick.com/~mckusick/` `200` / 8,775 B 但无明文邮箱）/ #925 The missing memristor found → Dmitri B. Strukov（UC Santa Barbara ECE Professor；官方页 `https://www.ece.ucsb.edu/people/faculty/dmitri-strukov` `200` / 18,323 B 页内明文 `strukov@ece.ucsb.edu` ⇒ A 级，**已发信 #368**；语言=俄语(判据=俄语姓名族属 + 美国机构 UC Santa Barbara)）· Gregory S. Snider · Duncan R. Stewart · R. Stanley Williams（论文时 HP Labs；无 A 级明文现行邮箱 ⇒ 只建档；Williams 现机构页本轮未核到、TAMU 路径 `404`）/ #926 TensorFlow → 17 位新作者（Martín Abadi · Paul Barham · Jianmin Chen · Zhifeng Chen · Andy Davis · Matthieu Devin · Manjunath Kudlur · Josh Levenberg · Rajat Monga · Sherry Moore · Derek G. Murray · Benoit Steiner · Paul Tucker · Vijay Vasudevan · Pete Warden · Martin Wicke · Xiaoqiang Zheng；论文时 Google Brain；无 A 级明文现行邮箱 ⇒ 只建档；已有 Jeffrey Dean #883/#919 · Sanjay Ghemawat #884/#920 · Geoffrey Irving #484 · Michael Isard #1055 · Yuan Yu #1057 不重复）；X 已核验 **250**（+0））· 已发信 **366**（本轮 **+1**：**#368 Dmitri B. Strukov**〔#925 The missing memristor found，俄语称谓问候 + 英文正文 133 词，`strukov@ece.ucsb.edu` A 级 UCSB ECE 官方页明文，`SENT OK 09:05:21`；今日 **4/12**））· 实质回信 **20 封 / 19 位作者**（发出口径 20/366 ≈**5.46%**；IMAP 只读 INBOX **113**，与 r441 一致、无增；`SINCE 17-Dec-2026`=1 即 msg113 系统退信 #365 已记 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **27** · 无应答(>14d) 32 · 未到期 **284**（#368 +1）⇒ 20+2+1+27+32+284=**366** ✔；回复合计（实质+婉拒）**22 封 / 20 人 ≈6.01%**（22/366）
@@ -4915,12 +4916,12 @@
 |:--|:--|
 | 姓名 | Rico Sennrich（`语言=英文(判据=姓名族属德语区、机构为瑞士 UZH；按「德/法/西… 姓名 + 对应国家机构」规则本应母语称谓问候 + 英文正文，但 152 封台账从未发过德文，且论文与主页全英文 ⇒ 本轮按英文草拟，待回信语言确认后再调)`） |
 | 机构 | **University of Zurich**（Institute of Computational Linguistics；UZH 官方人员页 `200` / 65,239 B） |
-| 代表论文 | **Root Mean Square Layer Normalization**（`1910.07467`，B 轨 #366，共同作者）· 另：Subword Regularization / BPE-dropout（NMT 方向） |
+| 代表论文 | **Root Mean Square Layer Normalization**（`1910.07467`，B 轨 #366，共同作者）· 另：#934 Neural Machine Translation of Rare Words with Subword Units（ACL 2016，一作；BPE）· Subword Regularization / BPE-dropout（NMT 方向） |
 | 邮箱 | **rico.sennrich@uzh.ch**（来源：UZH 官方人员页 <https://www.cl.uzh.ch/en/research-groups/texttechnologies/Team/Current-Members/sennrich.html> `200` / 65,239 B 页内 `mailto:` 明文；**当前机构地址**，未用论文 PDF 上的旧写法 `sennrich@cl.uzh.ch`） |
 | 主页 | <https://www.cl.uzh.ch/en/about-us/people/team/compling/sennrich.html>（UZH 团队页，`200`） |
 | X 账号 | **@RicoSennrich**（核验：`x.com/RicoSennrich` 经代理 `200` / 160,280 B，`og:title` = `Rico Sennrich (@RicoSennrich) on X`，`og:description` = `SNSF Professor at University of Zurich`） |
-| 状态 | **待跟踪**（今日 **12/12** 已达每日硬上限 ⇒ 不发信；下一自然日候选） |
-| 备注 | `语言=英文(判据=姓名族属德语区+UZH；未用德文正文，理由见上行)`。发信问题候选（只对 RMSNorm 成立）：① pRMSNorm 用 p% 输入估 RMS 时，p 的选择如何影响统计量方差与可用最大学习率，论文里有没有 p 的敏感性表；② 「re-centering 可丢」的结论在 **pre-LN + 长序列 packing** 下是否仍成立（论文是 2019 年 RNN/Transformer 口径）；③ 7%~64% 的运行时间差里，有多少来自减均值、多少来自算子融合实现（答复会影响我们是否把 norm 当独立成本项）。 |
+| 状态 | **已发信 #163**（2026-11-24，RMSNorm `1910.07467`；r445 增补 #934 BPE 同作者 ≤1 ⇒ 本轮不重复发信） |
+| 备注 | **r445 增补**：#934 Neural Machine Translation of Rare Words with Subword Units（ACL 2016，一作；BPE）——同作者已由 #163 于 2026-11-24 发过 `1910.07467`，按同作者 ≤1 原则本轮不再发信。`语言=英文(判据=姓名族属德语区+UZH；未用德文正文，理由见上行)`。发信问题候选（只对 RMSNorm 成立）：① pRMSNorm 用 p% 输入估 RMS 时，p 的选择如何影响统计量方差与可用最大学习率，论文里有没有 p 的敏感性表；② 「re-centering 可丢」的结论在 **pre-LN + 长序列 packing** 下是否仍成立（论文是 2019 年 RNN/Transformer 口径）；③ 7%~64% 的运行时间差里，有多少来自减均值、多少来自算子融合实现（答复会影响我们是否把 norm 当独立成本项）。 |
 
 
 
@@ -16321,4 +16322,95 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**分布式系统 / 数据流协调** → serves **harness / zhulong / data**。 |
+
+### 1210. Cristian Cadar（已发信 #372 · KLEE 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Cristian Cadar（`语言=英文(判据=罗马尼亚/东欧姓名族属 + 英国机构 Imperial College London；SPEC §2 未列罗马尼亚语、以英语为工作语言 ⇒ 英文兜底)`） |
+| 机构 | Imperial College London（Professor of Software Reliability, Department of Computing — Faculty of Engineering；官方 profile 页 `https://profiles.imperial.ac.uk/c.cadar` `200` / 121,650 B，2026-12-17） |
+| 代表论文 | KLEE: Unassisted and Automatic Generation of High-Coverage Tests for Complex Systems Programs（**#933**，OSDI '08 pp. 209–224，2008，一作） |
+| 邮箱 | **c.cadar@imperial.ac.uk**（来源：Imperial 官方 profile 页页内明文，`200` / 121,650 B，2026-12-17 核验 ⇒ A 级） |
+| 主页 | <https://profiles.imperial.ac.uk/c.cadar>（`200` / 121,650 B，2026-12-17） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **已发信 #372**（2026-12-17 18:08:28 `SENT OK`；英文 174 词） |
+| 备注 | 价值点：**符号执行 / 自动测试生成 / 软件可靠性** → serves **designflow / harness / zhulong / data / pretrain**。已发信 #372：主题 `KLEE path exploration and environment modeling: three questions`；三问=① 452 应用（>430K 行）高覆盖中 search heuristic / state-forking policy / constraint-solver query rate 哪个最关键、如何测；② 不改被测程序下如何界定 environment problem（文件系统/时钟/外部工具）；③ LLM 生成代码何时 coverage-guided symbolic execution 优于定向 bug finding、什么失败模式会漏掉。草稿 `mail/drafts/osdi2008-klee-cadar.md` + 正文 `mail/bodies/2026-12-17-r445-cadar.txt` 发送前入仓；落款严格两行 `Best regards,` / `Yang Liu`。 |
+
+### 1211. Daniel Dunbar（待跟踪（只建档）· KLEE 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Daniel Dunbar（`语言=英文(判据=英语姓名族属 + 美国机构 Stanford；未发信)`） |
+| 机构 | 论文时 Stanford University（OpenAlex / PDF 首页；PDF 脚注：`Daniel Dunbar is the main author of the KLEE system`） |
+| 代表论文 | KLEE: Unassisted and Automatic Generation of High-Coverage Tests for Complex Systems Programs（**#933**，OSDI '08，二作） |
+| 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**符号执行 / LLVM 与编译器工具链** → serves **designflow / harness / zhulong**；同论文已发 Cadar #372（同论文 ≤1）。 |
+
+### 1212. Dawson Engler（待跟踪（只建档）· KLEE 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Dawson Engler（`语言=英文(判据=英语姓名族属 + 美国机构 Stanford；未发信)`） |
+| 机构 | Stanford University（论文时；OpenAlex / PDF 首页） |
+| 代表论文 | KLEE: Unassisted and Automatic Generation of High-Coverage Tests for Complex Systems Programs（**#933**，OSDI '08，三作） |
+| 邮箱 | 个人页 `https://web.stanford.edu/~engler/` `200` / 26,485 B 列出 `engler@lcs.mit.edu`（旧域、未核现行）⇒ 无 A 级现行明文 ⇒ 不猜、不发信 |
+| 主页 | <https://web.stanford.edu/~engler/>（`200` / 26,485 B，2026-12-17） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**系统软件 / 静态分析 / 可靠性** → serves **designflow / harness / zhulong / data**；同论文已发 Cadar #372。 |
+
+### 1213. Barry Haddow（待跟踪（只建档）· BPE 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Barry Haddow（`语言=英文(判据=英语姓名族属 + 英国机构 University of Edinburgh；未发信)`） |
+| 机构 | University of Edinburgh（School of Informatics；论文时〔OpenAlex / PDF 首页〕；官方 profile 页 `https://www.ed.ac.uk/profile/barry-haddow` 重定向通用 profile 页、无明文现行邮箱；旧 `homepages.inf.ed.ac.uk/bhaddow/` `404`） |
+| 代表论文 | Neural Machine Translation of Rare Words with Subword Units（**#934**，ACL 2016，二作；BPE） |
+| 邮箱 | 仅论文 PDF 旧地址 `bhaddow@inf.ed.ac.uk`（未核现行）⇒ 不猜、不发信 |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**NMT / 子词分词 / 低资源语言** → serves **data / pretrain / zhulong**；同论文作者 Sennrich #333 已由 #163 发过其他论文 ⇒ 本轮不重复发信。 |
+
+### 1214. Alexandra Birch（待跟踪（只建档）· BPE 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alexandra Birch（`语言=英文(判据=英语姓名族属 + 英国机构 University of Edinburgh；未发信)`） |
+| 机构 | University of Edinburgh（School of Informatics；论文时〔OpenAlex / PDF 首页〕；官方 profile 页无明文现行邮箱；旧 `homepages.inf.ed.ac.uk/abirch/` `404`） |
+| 代表论文 | Neural Machine Translation of Rare Words with Subword Units（**#934**，ACL 2016，三作；BPE） |
+| 邮箱 | 仅论文 PDF 旧地址 `a.birch@ed.ac.uk`（未核现行）⇒ 不猜、不发信 |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**NMT / 子词分词 / 低资源语言** → serves **data / pretrain / zhulong**；同论文不重复发。 |
+
+### 1215. Vaughn Betz（已发信 #373 · VPR 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Vaughn Betz（`语言=英文(判据=英语姓名族属 + 加拿大机构 University of Toronto)`） |
+| 机构 | University of Toronto（Professor, Edward S. Rogers Sr. Department of Electrical & Computer Engineering；官方页 `https://www.ece.utoronto.ca/people/betz-v/` `200` / 88,502 B，2026-12-17；页面自述 VPR 原始开发者、VTR lead） |
+| 代表论文 | VPR: A New Packing, Placement and Routing Tool for FPGA Research（**#935**，FPL 1997 LNCS 1304 pp. 213–222，一作） |
+| 邮箱 | **vaughn@eecg.toronto.edu**（来源：官方 ECE 人物页页内明文，`200` / 88,502 B，2026-12-17；论文 PDF 首页同址 ⇒ A 级） |
+| 主页 | <https://www.ece.utoronto.ca/people/betz-v/>（`200` / 88,502 B，2026-12-17） |
+| X 账号 | 未找到 X（不猜；页面仅院系账号 `x.com/eceuoft`） |
+| 状态 | **已发信 #373**（2026-12-17 18:08:30 `SENT OK`；英文 155 词） |
+| 备注 | 价值点：**FPGA CAD / 布局布线 / 架构评估** → serves **designflow / zhulong / harness / pretrain / data**。已发信 #373：主题 `VPR placement, routing and architecture evaluation: three questions`；三问=① VPR 哪项增强在 routed area/runtime 上每行代码收益最大、跨架构最难鲁棒；② 架构描述变化时评测 harness 至少检查哪些不变量；③ LLM 生成 placement/routing 在声称优于基线前应跑哪些廉价 feasibility/timing 检查。草稿 `mail/drafts/fpl1997-vpr-betz.md` + 正文 `mail/bodies/2026-12-17-r445-betz.txt` 发送前入仓；落款严格两行 `Best regards,` / `Yang Liu`。 |
+
+### 1216. Jonathan Rose（待跟踪（只建档）· VPR 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jonathan Rose（`语言=英文(判据=英语姓名族属 + 加拿大机构 University of Toronto；未发信)`） |
+| 机构 | University of Toronto（Professor, Department of Electrical & Computer Engineering；官方页 `https://www.ece.utoronto.ca/people/rose-j/` 重定向 `people/rose-j-s/` `200` / 89,595 B，2026-12-17） |
+| 代表论文 | VPR: A New Packing, Placement and Routing Tool for FPGA Research（**#935**，FPL 1997，二作） |
+| 邮箱 | **jonathan.rose@utoronto.ca**（来源：官方 ECE 人物页页内明文，`200` / 89,595 B，2026-12-17 ⇒ A 级；同论文 ≤1 ⇒ 本轮不发信） |
+| 主页 | <https://www.ece.utoronto.ca/people/rose-j-s/>（`200` / 89,595 B，2026-12-17） |
+| X 账号 | 未找到 X（不猜；页面仅院系账号） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**FPGA CAD / 可重构计算 / 架构** → serves **designflow / zhulong / harness / pretrain / data**；同论文已发 Betz #373。 |
 
