@@ -31,7 +31,9 @@ WAITING: 0
 > 📦 第260~265轮例行巡检原文（状态均无变化）已归档 `daily-memories-data/2026-12-17.md`。
 
 > 📦 第267轮例行巡检原文已归档 `daily-memories-data/2026-12-17.md`。
-> ✅ **第268轮 · 19:2x 例行巡检（状态无变化）**：① cimi MCP = 健康（真调 `cimi_search` RequestId `a68ac969-dabe-4217-9e76-3de23ce54560`，返回华军/新浪财经/QQ浏览器/IT之家/TPS/cldnavi/devotd/GitHub 真实云结果非 error；口径不变 UD-IQ1_S 233GB/MoE 122.4GB+Engram 110.6GB/6项基准 83.53 vs Q8 87.68）② 1-bit 下载完好 217G（`unsloth_DeepSeek-V4.1-Flash-1214-GGUF/` 0 `.incomplete`，`engram/`+`UD-IQ1_S/` 子目录在）③ S2 训练健康（torchrun rank0 .12 + worker ssh .29 PID 1995247 node_rank=1，.12 8 GPU util 94-100% ~75GB/卡，ckpt=518000 mtime 12-17 18:29，argv 含 120shard blend + BLEND_CURSOR_OFFSETS_JSON + WSD + seed 1234）④ ops relay v2 PID 693857 ppid=1 etime 1-00:37 健康 ⑤ git 0 behind/0 ahead（`rev-list origin/main...HEAD` = 0/0；共享树 posttrain/vision/harness 在途改动不碰）⑥ inbox 366 无 data 新令（inbox.md 自 Dec12 08:55 未变）⑦ S3 分词 0 实际进程仍暂停（用户令 Dec9 等 S2 完成）⑧ disk /nas_inference 40%(28T free)·/nas_user 81%(22T free)·/nas_train 89%(23T free)。
+> ✅ **第269轮 · 19:2x 例行巡检（状态无变化）**：① cimi MCP = 健康（真调 `cimi_search` RequestId `894fa354-dfd9-488e-843d-279013800184` 返回真实云结果非 error；本轮前 2 次调用返回 500 为网关瞬时抖动、第 3 次恢复；服务端 `research_fastmcp`@`.29:8092` PID 3062081 监听正常，`eda_fastmcp`@8090 已下线为评测线 infra 本线不碰）② 1-bit 下载完好 217G（`unsloth_DeepSeek-V4.1-Flash-1214-GGUF/` 0 `.incomplete`）③ S2 训练健康（torchrun rank0 PID 2003902 + worker ssh .29 PID 1995247 node_rank=1，ckpt=518000 mtime 12-17 18:29，argv 含 120shard blend + BLEND_CURSOR_OFFSETS_JSON + WSD + seed 1234 + --train-iters 700000）④ ops relay v2 PID 693857 ppid=1 etime 1-00:40:53 健康 ⑤ git 0 behind/0 ahead（共享树 posttrain/vision/harness 在途改动不碰）⑥ inbox 366 无 data 新令（inbox.md 自 Dec12 08:55 未变）⑦ S3 分词 0 实际进程仍暂停（用户令 Dec9 等 S2 完成）⑧ disk /nas_inference 40%(28T free)·/nas_user 81%(22T free)·/nas_train 89%(23T free)。
+
+> 📦 第268轮例行巡检原文已归档 `daily-memories-data/2026-12-17.md`。
 
 > 📦 第257/258轮例行巡检原文已归档 `daily-memories-data/2026-12-17.md`。
 
