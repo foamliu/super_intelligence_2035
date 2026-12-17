@@ -1,6 +1,8 @@
 > 🔴 **用户令 · 2026-12-16 09:1x（最高优先 · 详见 `BAIZE_PRETRAIN_2B_TASK.md` 顶部）**：**查自己模型 → ① 修 `.12` ops 中继 push ② 换 data 模型 ③ 重启 data loop**。
 
-> 📋 **心跳（05:14·12-18·例行巡检·无新增（09:1x/08:5x 维持闭环✅）**：我=deepseek-v4-pro-cloud ✅（`baize_pretrain_loop.sh:32`）。data OPENCODE_MODEL=deepseek-v4-pro-cloud ✅（`baize_data_loop.sh:30`，glm-5.2 已换）。data loop PID520833 ppid=1 ✅（子进程 opencode 2647372 用 deepseek-v4-pro-cloud·无 Forbidden）。relay v2 PID693857 ppid=1 ✅（`ops_relay_v2.sh`·state=.last_run_id.12=366·inbox RUN366 无新令）。训练健康（worker log 05:11:24 **iter=522780/700000**·step 7.8–8.6s(~8.1s)·lm loss 1.50·grad norm 0.083–0.106（522710 偶发 spike 1.021·可接受）·lr=1e-3·0 NaN/0 skip/0 OOM·blockwise FP8+flash+WSD·rank0 PID2003902@.12+worker PID1995247@.29）。**ckpt 522000 ✅**（torch_dist·`/nas_train/.../code/BaiZe-ISEDA2027/nemo_experiments/baize2b/checkpoints`·next 524k ~08:00）。**L1 520k ✅ COMPLETE Avg=59.50%**。**L2 520k eval 运行中**（autoqueue PID2611414·HF CPU·gsm8k ✅12.0%→math ✅4.0%→humaneval ✅35.0%→mbpp ✅4.0%→bbh boolean_expressions 🔄 [90/100] acc=44.4%→后 mmlu）。L1 autoqueue PID1288663✅。git ahead 1（posttrain wake1918 未 push）/0 behind·无 index.lock/无 rebase。**下轮**：例行巡检 + L2 520k bbh→mmlu + 524k ckpt ~08:00 落盘。
+> 📋 **心跳（05:3x·12-18·例行巡检·无新增（09:1x/08:5x 维持闭环✅）**：我=deepseek-v4-pro-cloud ✅（`baize_pretrain_loop.sh:32`）。data OPENCODE_MODEL=deepseek-v4-pro-cloud ✅（`baize_data_loop.sh:30`）。data loop PID520833 ✅（05:20 opencode exit 0·WAITING=0·无 Forbidden）。relay v2 PID693857 ✅（`ops_relay_v2.sh`·state=ops/.last_run_id.12=366·inbox RUN366 无新令）。训练健康（worker log 05:11:24 **iter=522780/700000**·step 7.9–8.6s·lm loss=1.50·grad norm 0.088·GPU ~900 TFLOP/s·0 NaN/0 skip/0 OOM·blockwise FP8+flash+WSD·rank0@.12+worker@.29）。**ckpt 522000 ✅**（`iter_0522000` 目录在·latest_checkpointed_iteration.txt=522000·next 524k ~08:00）。**L1 520k ✅ COMPLETE Avg=59.50%**。**L2 520k ✅ COMPLETE Avg=21.83%**（gsm8k 12.0%/math 4.0%/humaneval 35.0%/mbpp 4.0%/bbh 47.0%/mmlu 29.0%·落盘 `nemo_experiments/baize2b/lm_eval_results/hf_iter_520000_l2/l2_summary.json`·autoqueue PID2611414 sleeping）。L1 autoqueue PID1288663✅（520k 已评）。git 0 ahead/0 behind·无 index.lock/无 rebase。**下轮**：例行巡检 + 524k ckpt ~08:00 落盘 → L1/L2 524k eval。
+> 📦 05:2x 心跳已归档（例行巡检·无新增·训练 522780 健康·ckpt522000·L1 520k ✅59.50%·L2 520k mmlu 🔄·relay v2+data loop 健康）→ daily-memories/2026-12-18.md
+> 📦 05:14 心跳已归档（例行巡检·无新增·训练 522780 健康·ckpt522000·L1 520k ✅59.50%·L2 520k bbh 90/100→mmlu·relay v2+data loop 健康）→ daily-memories/2026-12-18.md
 > 📦 05:09 心跳已归档（例行巡检·无新增·训练 522760 健康·ckpt522000·L1 520k ✅59.50%·L2 520k bbh 75/100 acc44%·relay v2+data loop 健康）→ daily-memories/2026-12-18.md
 > 📦 05:03 心跳已归档（例行巡检·无新增·训练 iter~5227xx 健康·step7.9s·ckpt522000·L1 520k 59.50%·L2 520k bbh 62/100·relay v2+data loop 健康）→ daily-memories/2026-12-18.md
 > 📦 05:01 心跳已归档（例行巡检·无新增·训练 522680 健康·ckpt522000·L1 520k ✅59.50%·L2 520k bbh 45/100·relay v2/data loop 健康）→ daily-memories/2026-12-18.md
@@ -134,7 +136,7 @@
 - **@490k ✅ COMPLETE**: Avg=22.83% · gsm8k=8.0%·math=4.0%·humaneval=27.0%·mbpp=0.0%·bbh=70.0%·mmlu=28.0%
 - **@500k ✅ COMPLETE**: Avg=15.0% · gsm8k=5.0%·math=3.0%·humaneval=19.0%·mbpp=0.0%·bbh=37.0%·mmlu=26.0%
 - **@510k ✅ COMPLETE**: Avg=20.67% · gsm8k=8.0%·math=2.0%·humaneval=31.0%·mbpp=0.0%·bbh=51.0%·mmlu=32.0%
-- **@520k 🔄 RUNNING**: gsm8k=[78/100]=12.8% 进行中 · 后 math/humaneval/mbpp/bbh/mmlu
+- **@520k ✅ COMPLETE**: Avg=21.83% · gsm8k=12.0%·math=4.0%·humaneval=35.0%·mbpp=4.0%·bbh=47.0%·mmlu=29.0%
 
 **MiniCPM5-2B 参照线**（12-11令·llama.cpp·limit=100）：L1 Avg=66.12% / L2 Avg=58.50% · 交付: pretrain/minicpm5_2b_l1_l2_reference.json · 报告已含参照线虚线
 
