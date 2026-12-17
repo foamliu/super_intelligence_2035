@@ -1,5 +1,8 @@
  WAITING: 0
 
+> 🚀 wake#54900 2026-12-17 09:3x · **心跳 · 无新令 · clean 复测仍阻塞（load ~175 · bbh 尾段）**：
+> load ~175（09:36）。posttrain L2 sixset `run_l2_sixset.sh` PID 1931952 仍跑 — dapo_200upd **bbh** 进行中（`baize_l2_hf_bbh_direct.py` PID 3295530 cpu ~396% · elap ~28min）→ 剩 bbh+mmmlu ~1.5h ⇒ 空闲 ETA ~11:00-11:30。ops inbox 无 vision 新令（RUN 366=posttrain / 365=harness）。MCP 健康 ✅（真调 research_cimi_search RequestId `a198fb79` 返回真实结果 · :8092/:18888 LISTEN）。1-bit 5 shard 232.98GB 字节精确在盘 ✅（00001 sha256 `db57d7c4`）。17:0x/17:3x 已交付 ✅（baseline 19.9/3.7 t/s · vs data 33×/4×）。clean 复测清单挂下轮：t32/t56/t112/lazy-off + `-ncmoe` + `--moe-cache-mib`，空闲窗口一并重编 ggml-org master 解锁 `--moe-cache-cpu-share`/b13145/deepseek41。**WAITING: 0**。
+
 > 🚀 wake#54800 2026-12-17 09:2x · **心跳 · 无新令 · clean 复测仍阻塞 + 确认 ggml-org 主链已含 deepseek41（无需 fork）**：
 > load ~171（09:26）。posttrain L2：**new_ckpts ✅ 已结束**；sixset `run_l2_sixset.sh` PID 1931952 仍跑 — dapo_200upd **bbh** 进行中（`baize_l2_hf_bbh_direct.py` PID 3295530 cpu 396% · elap ~18min）→ 剩 bbh+mmmlu 2 集 ~1.5-2h ⇒ 空闲 ETA ~11:00-11:30。ops inbox 无 vision 新令（RUN 366=posttrain / 365=harness）。MCP 健康 ✅（真调 cimi_search RequestId `d9b769f7` · :8092 pid 2908318 · :18888 pid 3205280 LISTEN）。1-bit 5 shard 232.98GB 字节精确在盘 ✅。
 > **新确认（解决 wake#54500 顾虑）**：ggml-org/llama.cpp **主链已内置 deepseek41** 架构 + engram 表 + DSpark draft + 专用 KV cache（`src/llama-kv-cache-dsv4.h`），**无需 fork**（shi3z GitHub README 明示）⇒ clean 窗口重建 ggml-org master 可**同时解锁** deepseek41 + `--moe-cache-cpu-share`（PR#30966）+ b13145 prompt 剪枝，一次到位。另：NJannasch 现报 **35.5 tok/s**（+5060Ti helper 卡）；mainline 自带 `scripts/moe-cache-tune.py` 自动选 cache/分享比例。**WAITING: 0**。
