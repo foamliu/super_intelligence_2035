@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-17 21:0x · r446 · 21:00 时窗）**：作者 **1220** 人（编号最大 **1220**，本轮 **+4**：#936 Kogge-Stone 递推 → **Peter M. Kogge**（University of Notre Dame 现 / 论文时 IBM and Stanford University〔OpenAlex〕；官方 College of Engineering 人物页 `https://engineering.nd.edu/faculty/peter-kogge/` `200` / 59,662 B 页内 `mailto:kogge@nd.edu` 明文 ⇒ A 级，**已发信 #374**）· **Harold S. Stone**（论文时 Stanford University〔OpenAlex〕；无 A 级明文现行页 ⇒ 只建档；同论文已发 Kogge ⇒ 不重复）/ #937 A Bridging Model for Parallel Computation → **Leslie G. Valiant**（Harvard SEAS，T. Jefferson Coolidge Professor of Computer Science and Applied Mathematics；官方页 `https://seas.harvard.edu/person/leslie-valiant` `200` / 129,587 B 页内 `mailto:valiant@seas.harvard.edu` 明文 + 个人页 `https://people.seas.harvard.edu/~valiant/` `200` / 49,321 B 写 `Email: valiant seas harvard edu` ⇒ A 级，**已发信 #375**）/ #938 Channel Polarization → **Erdal Arıkan**（Bilkent University，Professor, Dept of Electrical and Electronics Engineering；官方个人页 `http://www.ee.bilkent.edu.tr/~arikan/` `200` / 2,216 B 页内明文 `Email: arikan at ee bilkent edu tr` 逐词还原 ⇒ A 级，**已发信 #376**；X 未找到（页面无本人外链），不猜）；X 已核验 **251**（+0，Kogge/Valiant 页面仅院系/学校账号，不猜））· 已发信 **374**（本轮 **+3**：**#374 Peter M. Kogge**〔#936 Kogge-Stone，英文 172 词，`kogge@nd.edu` A 级，`SENT OK 21:04:43`〕/ **#375 Leslie G. Valiant**〔#937 BSP，英文 171 词，`valiant@seas.harvard.edu` A 级，`SENT OK 21:04:43`〕/ **#376 Erdal Arıkan**〔#938 极码，英文 183 词，`arikan@ee.bilkent.edu.tr` A 级，`SENT OK 21:04:43`〕；今日 **12/12** 满）· 实质回信 **20 封 / 19 位作者**（发出口径 20/374 ≈**5.35%**；IMAP 只读 INBOX **114**，与 r445 一致、无增；`SINCE 17-Dec-2026`=2 即 [113] 系统退信 #365 已记 + [114] Medium 营销，`SINCE 18-Dec-2026`=0 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **27** · 无应答(>14d) 32 · 未到期 **292**（#374–#376 +3）⇒ 20+2+1+27+32+292=**374** ✔；回复合计（实质+婉拒）**22 封 / 20 人 ≈5.88%**（22/374）
 > **当前计数（2026-12-17 18:0x · r445 · 18:00 时窗）**：作者 **1216** 人（编号最大 **1216**，本轮 **+7**：#933 KLEE → Cristian Cadar · Daniel Dunbar · Dawson Engler（3；论文时均 Stanford University〔OpenAlex/PDF 首页〕；**Cristian Cadar** Imperial College London 官方 profile 页 `https://profiles.imperial.ac.uk/c.cadar` `200` / 121,650 B 页内明文 `c.cadar@imperial.ac.uk` ⇒ A 级，**已发信 #372**；Daniel Dunbar 无 A 级明文现行页 ⇒ 只建档；Dawson Engler 个人页 `https://web.stanford.edu/~engler/` `200` / 26,485 B 列出 `engler@lcs.mit.edu`〔旧域/非现行核验〕且同论文 ≤1 ⇒ 只建档）/ #934 BPE → Barry Haddow · Alexandra Birch（2；论文时均 University of Edinburgh〔OpenAlex/PDF 首页〕；`bhaddow@inf.ed.ac.uk` / `a.birch@ed.ac.uk` 仅见论文 PDF 旧地址，官方 profile 页无明文现行邮箱 ⇒ 只建档）；Rico Sennrich #333 已存不重复（增补 #934，同作者已由 #163 于 2026-11-24 发过 `1910.07467` ⇒ 本轮不重复发信）/ #935 VPR → Vaughn Betz · Jonathan Rose（2；University of Toronto ECE〔OpenAlex/PDF 首页〕；**Vaughn Betz** 官方 ECE 人物页 `https://www.ece.utoronto.ca/people/betz-v/` `200` / 88,502 B 页内明文 `vaughn@eecg.toronto.edu` ⇒ A 级，**已发信 #373**；**Jonathan Rose** 官方 ECE 人物页 `https://www.ece.utoronto.ca/people/rose-j/` 重定向 `people/rose-j-s/` `200` / 89,595 B 页内明文 `jonathan.rose@utoronto.ca` ⇒ A 级但同论文 ≤1 ⇒ 只建档；X 未找到个人账号（仅院系 x.com/eceuoft，不猜））；X 已核验 **251**（+0，Sennrich #333 已计 `@RicoSennrich`））· 已发信 **371**（本轮 **+2**：**#372 Cristian Cadar**〔#933 KLEE，英文 174 词，`c.cadar@imperial.ac.uk` A 级，`SENT OK 18:08:28`〕/ **#373 Vaughn Betz**〔#935 VPR，英文 155 词，`vaughn@eecg.toronto.edu` A 级，`SENT OK 18:08:30`〕；今日 **9/12**）· 实质回信 **20 封 / 19 位作者**（发出口径 20/371 ≈**5.39%**；IMAP 只读 INBOX **114**，与 r444 一致、无增 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **27** · 无应答(>14d) 32 · 未到期 **289**（#372–#373 +2）⇒ 20+2+1+27+32+289=**371** ✔；回复合计（实质+婉拒）**22 封 / 20 人 ≈5.93%**（22/371）
 > **当前计数（2026-12-17 15:0x · r444 · 15:00 时窗）**：作者 **1209** 人（编号最大 **1209**，本轮 **+22**：#930 seL4 → Gerwin Klein · Kevin J. Elphinstone · Gernot A. Heiser · June Andronick · David Cock · Philip Derrin · Dhammika Elkaduwe · Kai Engelhardt · Rafal Kolanski · Michael Norrish · Thomas Sewell · Harvey Tuch · Simon Winwood（13；OpenAlex 机构 UNSW Sydney / Data61 + ANU / Data61；Gernot Heiser 主页 `https://gernot-heiser.org/` `200` / 10,064 B 页内 `mailto:gernot@unsw.edu.au` ⇒ A 级，**已发信 #370**；X `@GernotHeiser` 经主页外链 + `x.com/GernotHeiser` `200` title/bio 双源核验；Kevin Elphinstone 官方 UNSW 页 `200` / 161,276 B 明文 `k.elphinstone@unsw.edu.au` ⇒ A 级但同论文 ≤1 只建档；其余无 A 级明文现行邮箱 ⇒ 只建档）/ #931 Parameter Server → David G. Andersen（CMU；官方页 `https://www.cs.cmu.edu/~dga/` `200` / 13,221 B 明文 `dga@cs.cmu.edu` ⇒ A 级，**已发信 #371**）· Jun Woo Park · Amr Ahmed · Vanja Josifovski · James Long · Eugene J. Shekita · Bor-Yiing Su（6；论文时 CMU/Google；无 A 级明文现行邮箱 ⇒ 只建档）；Mu Li #599 与 Alexander Smola #598 已存不重复（增补 #931，同论文已发 Andersen ⇒ 只增补）/ #932 Naiad → Frank McSherry · Rebecca Isaacs（2；论文时 Microsoft Research〔OpenAlex〕；无 A 级明文现行邮箱 ⇒ 只建档）；Derek G. Murray #1164 · Michael Isard #1055 · Paul Barham #1155 · Martín Abadi #1154 已存不重复（增补 #932）；X 已核验 **250 → 251**（+1：`@GernotHeiser`））· 已发信 **369**（本轮 **+2**：**#370 Gernot Heiser**〔#930 seL4，德语称谓问候 + 英文正文 168 词，`gernot@unsw.edu.au` A 级，`SENT OK 15:05:16`〕/ **#371 David G. Andersen**〔#931 Parameter Server，英文 184 词，`dga@cs.cmu.edu` A 级，`SENT OK 15:05:19`〕；今日 **7/12**）· 实质回信 **20 封 / 19 位作者**（发出口径 20/369 ≈**5.42%**；IMAP 只读 INBOX **114**〔+1：msg114 Medium 营销〕⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **27** · 无应答(>14d) 32 · 未到期 **287**（#370–#371 +2）⇒ 20+2+1+27+32+287=**369** ✔；回复合计（实质+婉拒）**22 封 / 20 人 ≈5.96%**（22/369）
 > **当前计数（2026-12-17 12:0x · r443 · 12:00 时窗）**：作者 **1187** 人（编号最大 **1187**，本轮 **+17**：#927 Xen → Boris Dragovic · Keir A. Fraser · Steven Hand · Tim Harris · Alex C. Ho · Rolf Neugebauer · Ian Pratt · Andrew Warfield（8；论文时 7 位 University of Cambridge + Neugebauer Intel (UK)〔OpenAlex〕；Warfield 现 UBC CS Adjunct Professor，官方页 `https://www.cs.ubc.ca/people/andrew-warfield` `200` / 124,185 B 页内 `mailto:andy@cs.ubc.ca` ⇒ A 级，**已发信 #369**；其余无 A 级明文现行邮箱 ⇒ 只建档）；Paul Barham #1155 增补 #927 / #928 Ceph → Sage A. Weil · Scott Brandt · Ethan L. Miller · Darrell D. E. Long · Carlos Maltzahn（5；论文时均 University of California, Santa Cruz〔OpenAlex〕；UCSC people 页 `200` 但无本人明文邮箱 ⇒ 只建档）/ #929 Mesos → Benjamin Hindman · Andy Konwinski · Ali Ghodsi · Anthony D. Joseph（4；论文时 UC Berkeley〔OpenAlex〕；Joseph 官方 Berkeley EECS 页 `https://www2.eecs.berkeley.edu/Faculty/Homepages/joseph.html` `200` / 204,496 B `mailto:adj@cs.berkeley.edu` ⇒ A 级，但 UC Berkeley 今日已 2 封〔#365 退信 + #366〕⇒ 只建档、本轮不发；Hindman/Konwinski/Ghodsi 无 A 级明文 ⇒ 只建档）；Matei Zaharia #346 · Randy H. Katz #697 · Ion Stoica #1003 · Scott Shenker #1042 增补 #929；X 已核验 **250**（+0））· 已发信 **367**（本轮 **+1**：**#369 Andrew Warfield**〔#927 Xen and the Art of Virtualization，英文 178 词，`andy@cs.ubc.ca` A 级 UBC CS 官方人物页 `mailto:` 明文，`SENT OK 12:20:44`；今日 **5/12**〕）· 实质回信 **20 封 / 19 位作者**（发出口径 20/367 ≈**5.45%**；IMAP 只读 INBOX **113**，与 r442 一致、无增 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **27** · 无应答(>14d) 32 · 未到期 **285**（#369 +1）⇒ 20+2+1+27+32+285=**367** ✔；回复合计（实质+婉拒）**22 封 / 20 人 ≈5.99%**（22/367）
@@ -16414,3 +16415,54 @@
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**FPGA CAD / 可重构计算 / 架构** → serves **designflow / zhulong / harness / pretrain / data**；同论文已发 Betz #373。 |
 
+### 1217. Peter M. Kogge（已发信 #374 · Kogge-Stone 递推一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Peter M. Kogge（`语言=英文(判据=英语姓名族属 + 美国机构 University of Notre Dame)`） |
+| 机构 | **University of Notre Dame**（Ted H. McCourtney Professor of Computer Science and Engineering；官方 College of Engineering 人物页 `https://engineering.nd.edu/faculty/peter-kogge/` `200` / 59,662 B，2026-12-17；论文时 IBM (United States) and Stanford University〔OpenAlex〕） |
+| 代表论文 | A Parallel Algorithm for the Efficient Solution of a General Class of Recurrence Equations（**#936**，IEEE TC C-22(8):786–793，1973，一作） |
+| 邮箱 | **`kogge@nd.edu`**（**A 级**：Notre Dame College of Engineering 官方人物页页内 `mailto:kogge@nd.edu` 明文，`200` / 59,662 B，2026-12-17） |
+| 主页 | <https://engineering.nd.edu/faculty/peter-kogge/>（`200` / 59,662 B，2026-12-17；旧 `www3.nd.edu/~kogge/` 重定向 `academicweb.nd.edu` 本轮 `403`） |
+| X 账号 | 未找到 X（不猜；页面仅院系/学校账号 `@ndengineering` / `@NotreDame`） |
+| 状态 | **已发信 #374**（2026-12-17 21:04:43 `SENT OK`；英文 172 词） |
+| 备注 | 价值点：**并行前缀 / 加法器与递推电路 / 递归倍增** → serves **designflow / zhulong / harness / pretrain / data**。已发信 #374：主题 `Recursive doubling and parallel prefix: three questions on recurrence circuits`；三问=① 现代前缀结构中 fan-out/wiring-track 成本何时压过 Kogge-Stone 深度优势、以何指标判定；② 接受并行改写为等价前，checker 应检验 f/g 哪些分配律/类结合最小代数条件；③ 论文中哪个应用（三对角/最大最小/多项式求值）在 ILLIAC IV 类硬件上 ⌈log2 N⌉ 界与实测加速差距最大、原因是什么。草稿 `mail/drafts/ieeetc1973-parallel-prefix-kogge.md` + 正文 `mail/bodies/2026-12-17-r446-kogge.txt` 发送前入仓；落款严格两行 `Best regards,` / `Yang Liu`。 |
+
+### 1218. Harold S. Stone（待跟踪（只建档）· Kogge-Stone 递推二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Harold S. Stone（`语言=英文(判据=英语姓名族属 + 美国机构 Stanford；未发信)`） |
+| 机构 | 论文时 **Stanford University**（OpenAlex；现况本轮未核） |
+| 代表论文 | A Parallel Algorithm for the Efficient Solution of a General Class of Recurrence Equations（**#936**，IEEE TC 1973，二作） |
+| 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**并行算法 / 递推与数据流** → serves **designflow / harness / zhulong**；同论文已发 Kogge #374（同论文 ≤1）。 |
+
+### 1219. Leslie G. Valiant（已发信 #375 · BSP 桥接模型独著）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Leslie G. Valiant（`语言=英文(判据=英语姓名族属 + 美国机构 Harvard University)`） |
+| 机构 | **Harvard University**（T. Jefferson Coolidge Professor of Computer Science and Applied Mathematics, Harvard John A. Paulson School of Engineering and Applied Sciences；官方人物页 `https://seas.harvard.edu/person/leslie-valiant` `200` / 129,587 B + 个人页 `https://people.seas.harvard.edu/~valiant/` `200` / 49,321 B，2026-12-17） |
+| 代表论文 | A Bridging Model for Parallel Computation（**#937**，CACM 33(8):103–111，1990，独著；BSP 模型） |
+| 邮箱 | **`valiant@seas.harvard.edu`**（**A 级**：Harvard SEAS 官方人物页页内 `mailto:valiant@seas.harvard.edu` 明文 + 个人页写 `Email: valiant seas harvard edu`，双源） |
+| 主页 | <https://seas.harvard.edu/person/leslie-valiant> ｜ <https://people.seas.harvard.edu/~valiant/> |
+| X 账号 | 未找到 X（不猜；Harvard 页面仅学校账号 `@hseas`） |
+| 状态 | **已发信 #375**（2026-12-17 21:04:43 `SENT OK`；英文 171 词） |
+| 备注 | 价值点：**并行计算模型 / 通信与同步成本 / BSP** → serves **pretrain / harness / zhulong / data / designflow**。已发信 #375：主题 `BSP as a bridging model: three questions on superstep cost and modern hardware`；三问=① 用何测量协议拟合 g、L 最能预测真实机器、现代 GPU 互连应如何拟合；② BSP 成本模型何时仍是算法选择（如稀疏 vs 稠密线性代数）的安全指南、假设首先在哪失效；③ harness 应验证哪些不变量确保并行实现遵守 BSP 超步屏障与消息上界、而非仅最终输出一致。草稿 `mail/drafts/cacm1990-bsp-valiant.md` + 正文 `mail/bodies/2026-12-17-r446-valiant.txt` 发送前入仓；落款严格两行 `Best regards,` / `Yang Liu`。 |
+
+### 1220. Erdal Arıkan（已发信 #376 · 信道极化与极码独著）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Erdal Arıkan（`语言=英文(判据=土耳其姓名族属 + 土耳其机构 Bilkent University；SPEC §2 未列土耳其语 ⇒ 英文兜底)`） |
+| 机构 | **Bilkent University**（Professor, Department of Electrical and Electronics Engineering, Bilkent University, Ankara, Turkey；官方个人页 `http://www.ee.bilkent.edu.tr/~arikan/` `200` / 2,216 B，2026-12-17） |
+| 代表论文 | Channel Polarization: A Method for Constructing Capacity-Achieving Codes for Symmetric Binary-Input Memoryless Channels（**#938**，IEEE TIT 55(7):3051–3073，2009，独著；arXiv 0807.3917） |
+| 邮箱 | **`arikan@ee.bilkent.edu.tr`**（**A 级**：Bilkent EE 官方个人页页内明文 `Email: arikan at ee bilkent edu tr` 逐词还原，`200` / 2,216 B） |
+| 主页 | <http://www.ee.bilkent.edu.tr/~arikan/>（`200` / 2,216 B，2026-12-17） |
+| X 账号 | 未找到 X（不猜；页面无本人外链） |
+| 状态 | **已发信 #376**（2026-12-17 21:04:43 `SENT OK`；英文 183 词） |
+| 备注 | 价值点：**信道极化 / 极码 / 短块纠错码（存储 ECC）** → serves **data / designflow / harness / zhulong / pretrain**。已发信 #376：主题 `Polar codes at short block lengths: three questions on frozen sets and decoder checks`；三问=① 512–4096 bit 短块下 CRC-aided list decoding / frozen-set 构造 / list size scaling 哪个最主导 error-floor 与延迟权衡；② 信道模型仅近似已知（retention noise、cell-to-cell variation）时，frozen bits 与可靠性排序如何在线适配而非按固定模型重算；③ 评估生成的极码译码器实现时应先检查哪些结构不变量（butterfly scheduling、memory access order）再信其延迟/吞吐声明。草稿 `mail/drafts/ieeetit2009-polar-codes-arikan.md` + 正文 `mail/bodies/2026-12-17-r446-arikan.txt` 发送前入仓；落款严格两行 `Best regards,` / `Yang Liu`。 |
