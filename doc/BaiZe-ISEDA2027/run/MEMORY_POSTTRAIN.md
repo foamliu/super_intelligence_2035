@@ -7,9 +7,9 @@
 
 > [10:5x] **① ✅ relay push 修好（授权后重启）· ③ ✅ vision 运行中**：kill 旧 relay 2919422 → `setsid bash .../baize_ops_relay.sh` → **新 PID 2015694（ppid=1，10:47 起）**，读到 09:52 修复（`git reset --mixed origin/main`）；git_sync 首轮把共享 HEAD 对齐 origin/main（behind 4→0，`git rev-list --left-right --count origin/main...HEAD`=`0 0`），log 无 push FAILED / Killed rebase；脚本修复已提交 **29be7014d7** + push（`5ad3763852..29be7014d7`）。③ vision 复核：PID **1979632**（MODEL=deepseek-v4-pro-cloud，无 Forbidden，10:31 完成真实工作 V3 run2 重跑中）。
 
-> [21:1x] **wake1876 · 监控心跳：四臂均推进中**：git `0 0` 对齐；relay 3859513 活；vision 活（VQA 3949169 GPU7）；ops inbox 仍 RUN 366 无新令。① **NuminaMath L2**：gsm8k=22.0% · math=13.0% · **humaneval RUNNING**（PID 689321，~30min，CPU 629%）→ mbpp/bbh/mmlu 待跑；② **MetaMath L2**：gsm8k=22.0% · **math RUNNING**（PID 699418，~25min，CPU 363%）→ humaneval/mbpp/bbh/mmlu 待跑；③ **OpenMath2 SFT** step 825/3118（26.4%，loss=0.40，16s/step，ETA ~10h ~07:00）；④ **combined_math SFT** step 300/5049（5.9%，loss=0.36，10.6s/step，ETA ~14h ~11:00）。**下一步**：等双 eval 出更多集 → 四臂聚合 → 选最优 SFT → GRPO。
+> [21:2x] **wake1877 · 监控心跳：四臂均推进中**：git `0 0` 对齐；relay 3859513 活；vision 活（VQA 3949169 GPU7）；ops inbox 仍 RUN 366 无新令；**GPU6 已释放**（llama-cli 666283 退，4MiB）。① **NuminaMath L2**：gsm8k=22.0% · math=13.0% · **humaneval RUNNING**（PID 689321，~39min，CPU 626%，results dir 仍空）→ mbpp/bbh/mmlu 待跑；② **MetaMath L2**：gsm8k=22.0% · **math RUNNING**（PID 699418，~34min，CPU 342%，results dir 仍空）→ humaneval/mbpp/bbh/mmlu 待跑；③ **OpenMath2 SFT** step 850/3118（27.3%，loss=0.31，16s/step，ETA ~10h ~07:00）；④ **combined_math SFT** step 375/5049（7.4%，loss=0.55，10.6s/step，ETA ~13.5h ~10:30）。**下一步**：等双 eval 出更多集 → 四臂聚合 → 选最优 SFT → GRPO。
 
-> 📦 **wake1874–1875（2026-12-17 20:5x~21:0x · 监控心跳 · 已归档）**→ 要点同上（NuminaMath humaneval + MetaMath math 起跑；OpenMath2 800→825 / combined 275→300）。
+> 📦 **wake1874–1876（2026-12-17 20:5x~21:1x · 监控心跳 · 已归档）**→ 要点同上（NuminaMath humaneval + MetaMath math 起跑；OpenMath2 800→850 / combined 275→375）。
 
 > 📦 **wake1859–1872（2026-12-17 17:1x–20:3x · 四臂 SFT/L2 监控 · 均已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-17.md`。要点：NuminaMath SFT DONE→L2 gsm8k=22%（+11pp vs base 首强正信号）→ math=13% DONE；MetaMath SFT DONE→L2 gsm8k=22% DONE；OpenMath2+combined 80K SFT 起跑；web research 完成（SFT>RL 对小模型 / concise CoT / question diversity）。
 
