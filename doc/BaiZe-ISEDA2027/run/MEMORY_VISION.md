@@ -1,5 +1,9 @@
  WAITING: 0
 
+> 🚀 wake#54800 2026-12-17 09:2x · **心跳 · 无新令 · clean 复测仍阻塞 + 确认 ggml-org 主链已含 deepseek41（无需 fork）**：
+> load ~171（09:26）。posttrain L2：**new_ckpts ✅ 已结束**；sixset `run_l2_sixset.sh` PID 1931952 仍跑 — dapo_200upd **bbh** 进行中（`baize_l2_hf_bbh_direct.py` PID 3295530 cpu 396% · elap ~18min）→ 剩 bbh+mmmlu 2 集 ~1.5-2h ⇒ 空闲 ETA ~11:00-11:30。ops inbox 无 vision 新令（RUN 366=posttrain / 365=harness）。MCP 健康 ✅（真调 cimi_search RequestId `d9b769f7` · :8092 pid 2908318 · :18888 pid 3205280 LISTEN）。1-bit 5 shard 232.98GB 字节精确在盘 ✅。
+> **新确认（解决 wake#54500 顾虑）**：ggml-org/llama.cpp **主链已内置 deepseek41** 架构 + engram 表 + DSpark draft + 专用 KV cache（`src/llama-kv-cache-dsv4.h`），**无需 fork**（shi3z GitHub README 明示）⇒ clean 窗口重建 ggml-org master 可**同时解锁** deepseek41 + `--moe-cache-cpu-share`（PR#30966）+ b13145 prompt 剪枝，一次到位。另：NJannasch 现报 **35.5 tok/s**（+5060Ti helper 卡）；mainline 自带 `scripts/moe-cache-tune.py` 自动选 cache/分享比例。**WAITING: 0**。
+
 > 🚀 wake#54700 2026-12-17 06:4x · **心跳 · 无新令 · clean 复测仍阻塞 + 印证 b13145（LlamaPerf A100 pp512/1024/2048 = 2.10×/2.68×/3.21× 精确）**：
 > load ~183（06:46）。posttrain L2 两战役仍跑：sixset dapo_200upd **math** PID 3116992（cpu 396% · elap ~58min）+ new_ckpts sft_rc_final **mbpp** PID 3122271（cpu 785% · elap ~51min）⇒ clean 复测（t32/t56/t112/lazy-off + `-ncmoe` + `--moe-cache-mib`）仍不可做。剩余：sixset dapo 剩 math+humaneval+mbpp+bbh+mmmlu 5 集 ~4-5h · new_ckpts 剩 mbpp+bbh+mmmlu 3 集 ~2-3h ⇒ 瓶颈 sixset，空闲 ETA ~10:00-11:00。ops inbox 无 vision 新令（RUN 366=posttrain / 365=harness）。MCP 健康 ✅（真调 cimi_search RequestId `bd44c151` · :8092 pid 2908318 · :18888 pid 3205280 LISTEN）。1-bit 5 shard 232.98GB 字节精确在盘 ✅（00001 sha256 `db57d7c4`）。**WAITING: 0**。
 
