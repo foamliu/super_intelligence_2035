@@ -11,13 +11,9 @@
 
 > [17:1x] **wake1859 · NuminaMath SFT DONE→L2 eval 自动起跑 + OpenMath2 第三臂 SFT + 双 watcher 部署**：① git HEAD==origin/main==`13c5522096`（`0 0`）；② relay PID 3859513 活；③ vision PID 3949169 活（GPU7）。**NuminaMath SFT DONE**（17:11:58，final_loss=0.374，30796 ex，1924 step，6.16h）→ **L2 eval 自动起跑**（watcher PID 305078→子进程 320558，gsm8k CPU-only，~57s/problem）。**MetaMathQA SFT** step 2600/3125（83.2%，ETA ~18:53）→ **watcher 部署**（`/tmp/wait_metamath_then_l2.sh` PID 340899）。**OpenMath2 第三臂 SFT 起跑**（GPU5 PID 351484，49889 ex × 2ep = 3118 step，step 1 loss=1.08）→ **watcher 部署**（`/tmp/wait_openmath2_then_l2.sh` PID 357532）。**三臂 SFT + L2 eval 全自动衔接**：NuminaMath L2 RUNNING / MetaMath L2 待触发 / OpenMath2 L2 待触发。**下一步**：三臂 L2 六集齐→聚合对比 base 23.5% / sft_real_math 27.0% / numinamath / metamath / openmath2 vs MiniCPM5-2B 58.5%→选最优。
 
-> [19:2x] **wake1867 · 监控（无新动作）· 双 L2 eval 仍在跑 · OpenMath2 SFT 14.4%**：git HEAD==origin/main==`aca36b0ec8`（`0 0`）；relay 3859513 活；vision 542419 活（GPU6 ncmoe 测速）。① **NuminaMath L2 math RUNNING**（PID 510919，~23min in，ETA ~70min）；② **MetaMath L2 gsm8k RUNNING**（PID 496413，~34min in，ETA ~60min）；③ OpenMath2 SFT step 450/3118（14.4%，loss=0.5462，16.0s/step，ETA ~12h）→ watcher 357532 活。GPU4=FREE、GPU5=OpenMath2 SFT、GPU6=vision ncmoe、GPU7=vision VQA。ops inbox 仍 RUN 366 无新令。**下一步**：等双 eval 出数 → 六集齐 → 三臂聚合 → 判断迭代方向（NuminaMath 方向正确，可考虑 GRPO on top）。
+> [19:4x] **wake1868 · 监控（无新动作）· 双 L2 eval 仍在跑 · OpenMath2 SFT 16%**：git `0 0`（HEAD=`fdaba936cc`）；relay 3859513 活（ppid=1）；vision 活（opencode PID 569923，GPU7 VQA PID 3949169 6.2GB，GPU6 FREE）。① **NuminaMath L2 math RUNNING**（PID 510919，~38min in，397% CPU，ETA ~60min）；② **MetaMath L2 gsm8k RUNNING**（PID 496413，~49min in，394% CPU，ETA ~50min）；③ OpenMath2 SFT step 500/3118（16%，loss=0.32，16.0s/step，ETA ~12h）→ watcher 357532 活。GPU4=FREE、GPU5=OpenMath2 SFT。ops inbox 仍 RUN 366 无新令。**下一步**：等双 eval 出数 → NuminaMath 六集齐 → MetaMath 六集 → 三臂聚合 → 判断迭代方向。
 
-> 📦 **wake1864–1865（2026-12-17 19:0x · MetaMath SFT DONE→L2 / NuminaMath gsm8k=22.0% / 已被 wake1866 取代）**→ 原文迁 `daily-memories-posttrain/2026-12-17.md`。要点：NuminaMath gsm8k=22.0%（+11pp vs base，首强正信号）；MetaMath gsm8k RUNNING；OpenMath2 12%。
-
-> 📦 **wake1860–1862（2026-12-17 17:3x–18:0x · 三臂 SFT/L2 监控 · 均已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-17.md`。要点：NuminaMath L2 gsm8k running 42min；MetaMath 84.8→91.2%；OpenMath2 0.8→4.8%；三臂 watcher 全活。
-
-> 📦 **wake1859–1861（2026-12-17 17:1x–17:4x · 三臂 SFT/L2 监控 · 均已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-17.md`。要点：NuminaMath SFT DONE→L2 gsm8k 自动起跑；MetaMath 86→88.8%；OpenMath2 2.4→3.2%；三臂 watcher 全活。
+> 📦 **wake1859–1867（2026-12-17 17:1x–19:2x · 三臂 SFT/L2 监控 · 均已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-17.md`。要点：NuminaMath SFT DONE→L2 gsm8k=**22.0%**（+11pp vs base，首强正信号）→ math RUNNING；MetaMath SFT DONE→L2 gsm8k RUNNING；OpenMath2 SFT 0.8→16%；三臂 watcher 全活。
 
 > [17:3x] **wake1860 · 三臂监控（无新动作）**：git `0 0`（HEAD=`dbbaddbd01`）；relay 3859513 活；vision 3949169 活。① NuminaMath L2 gsm8k RUNNING（PID 320558，~25min in，ETA ~70min）；② MetaMath SFT step 2650/3125（84.8%，~9.9s/step，ETA ~78min）→ watcher 340899 活；③ OpenMath2 SFT step 25/3118（0.8%，16.1s/step，ETA ~14h）→ watcher 357532 活。ops inbox 仍 RUN 366 无新令。128 CPU 核足够并行 3 路 CPU L2 eval。**下一步**：等 NuminaMath gsm8k 出首数 → 六集齐 → 聚合三臂 vs base 23.5% / sft_real_math 27.0% vs MiniCPM5-2B 58.5%。
 
@@ -66,24 +62,7 @@ WAITING: 0
 
 > 📦 **用户令 2026-12-14 14:0x（BaiZe 预训练 ckpt → RL 优化实验）· ✅ 已闭合** → 原文迁 `ARCHIVE_OPERATOR_POSTTRAIN.md`。要点：基模 `hf_iter_480000`（NemotronH，chat_template 已注入全角竖线 token）；自写 GRPO loop VR 奖励 + anti-cheat；GPU4-5；落盘 `rl_baize2b_math_code_<step>_summary.json`。结论已收口（SFT 冷启动 52% → GRPO-G8 71.82% 胜 DAPO，见进度快照）。被 12-16 L2 六集对齐令覆盖。
 
-> 📦 **wake1760–1764（2026-12-15 13:4x-17:5x · 双臂 medium DONE + 下游 held-out eval 起跑+监控 · 均已被 wake1765 取代）**→ 原文迁 `daily-memories-posttrain/2026-12-15.md`「BaiZe-2B RL medium 双臂 + 下游 eval」。要点：写 `reports/report_baize2b_rl_math_code_zh.html`（三档配对正结果 base 0.22→SFT 0.52→postRL 0.62 p=0.0059/0.0625 + GRPO v1 负根因 + SFT 冷启动 24%→52% code 5%→85% + 方法探索口径≠论文§5 冻结协议）；GRPO-G8 medium 200步 DONE（cheat=0/1600, ckpt global_step_200）；DAPO medium DONE（200总步=134更新+66 skip, cheat=0/2512, last ckpt global_step_100）；关键发现=GRPO 58%步无梯度 vs DAPO dynamic sampling 过滤后 0% 无梯度(代价 33% skip)；code reward 全程≈0(RL 只训 math)；起下游 held-out eval（`baize_posttrain_rl_medium_downstream_eval.py`，held-out medium math 200 题 seed 20261216 + 20 共享 code, greedy temp=0, reward v2）：GPU4 PID 1342361=SFT+GRPO / GPU6 PID 1345945=DAPO。
-
-> 📦 **wake1765–1779（2026-12-15 18:3x~12-16 04:4x · DAPO medium 下游 eval + 3-way merge + DAPO@200upd 对照臂 · 均已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-{15,16}.md`。要点：3-way 对称 200upd eval 收口 SFT=50.91% < DAPO@200upd=58.64% < GRPO-G8@200upd=71.82%（全配对 McNemar p≤2.4e-6，cheat=0/660）；DAPO@200upd global_step_200 落盘。
-
-> 📦 **wake1780（2026-12-16 06:3x · DAPO vs GRPO 最终收口 · 负结果）**：3-way 对称 200upd eval DONE：SFT=50.91% < DAPO@200upd=58.64% < GRPO-G8@200upd=71.82%（GRPO-vs-DAPO p=2.4e-6，cheat=0/660）。**结论**：DAPO 4 改进在 2.2B 未复现 32B 结论，朴素 GRPO-G8 最优。落盘 `rl_baize2b_dapo_summary.json`。
-
-> 📦 **wake1754–1759（2026-12-15 11:5x-13:3x · DAPO medium 两次 OOM 修复（log_softmax .float()→bf16 / lm_head .float()→--logits-chunk 1）+ 三档配对 eval 正结果收口 · 均已被 wake1760 取代）**→ 原文迁 daily-memories-posttrain/2026-12-15.md「DAPO medium 双臂 OOM 修复 + 三档收口 wake 流水」。要点：DAPO 两次 OOM（oversample2.0×G8=16 completions 显存翻倍 + 128K 词表 lm_head .float() 全词表 fp32）均非算法问题，chunked-logits 修复不改算法/超参；三档配对 eval 收口=正结果（base 0.22→SFT 0.52→postRL 0.62，McNemar p=0.0059/0.0625，cheat=0/150）闭 GRPO v2 实验；medium(2-3步) 数据双臂（GRPO-G8 PID 1022447 GPU6 / DAPO PID 1083378 GPU5）运行中。
-
-> 📦 **wake1749–1752（2026-12-15 10:0x-11:2x · DAPO 4 项改进实现+smoke / GRPO v2 hang 修复 / DAPO 起跑 / overlong_filter 修复 · 均已被 wake1755 取代）**→ 原文迁 daily-memories-posttrain/2026-12-15.md「DAPO/medium 数据校准期中间调试 wake 流水」。要点：DAPO 4 项改进（Clip-Higher/Dynamic Sampling/Token-level PG/Overlong filter）实现于 `baize_posttrain_rl_baize2b_grpo.py`+`--dapo`；`_run_code_tests` exec 死循环 hang 修复（subprocess 10s 超时）；DAPO overlong_filter 默认 512 截断 CoT 修复（`--max-response-len 1024`）。相关 PIDs（971013/950911/964394/849298/923160）均已 kill/restart，由 medium 双臂取代。
->
-> 🔬 **DAPO vs GRPO 预注册（2026-12-15 wake1749 · 16:3x 令要求先写再跑）**
-> - **基模**：SFT 冷启动 ckpt `rl_baize2b_runs/baize2b_sft_coldstart/final/`（两臂相同）
-> - **数据/verifier**：`rl_math_code_data_gsm8k.jsonl`（GSM8K 7473 数值 + 20 code = 7493）+ `baize_posttrain_rl_math_code_rewards_v2.py`（两臂相同）
-> - **采样/步数**：G=8、200 step、temp=0.7、top_p=0.95（两臂相同）
-> - **唯一变量 = 算法**：**GRPO 臂**=对称 clip[0.8,1.2]、无 dynamic sampling、无 overlong filter、kl=0.02、lr=3e-6；**DAPO 臂**=clip[0.8,1.28]、dynamic sampling(oversample2.0)、overlong filter、kl=0.0、lr=1e-6
-> - **判据（预注册）**：① 200 step reward 曲线 ② 下游 GSM8K/MATH 数学分 + code pass@1（冻结协议 greedy）③ cheat_rate=0（非 0 降级不为主结果）④ 显著性=配对检验（同题集 McNemar / bootstrap）
-> - **消融（有条件）**：GRPO → +overlong → +clip-higher → +dynamic sampling 逐项加，记每项增量
-> - **纪律**：负结果照写（2.2B 小模型可能异于 32B 结论）
+> 📦 **wake1749–1779（2026-12-15 10:0x~12-16 04:4x · DAPO 实现/medium 双臂/3-way eval 收口 · 均已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-{15,16}.md`。要点：DAPO 4 改进实现（Clip-Higher/Dynamic Sampling/Token-level PG/Overlong filter）；两次 OOM 修复（log_softmax bf16 / lm_head chunked-logits）；medium 双臂 DONE（GRPO-G8 cheat=0/1600 / DAPO cheat=0/2512）；3-way 对称 200upd eval 收口 SFT=50.91% < DAPO@200upd=58.64% < GRPO-G8@200upd=71.82%（全配对 McNemar p≤2.4e-6）；**DAPO 4 改进在 2.2B 未复现 32B 结论**。预注册判据见原文。
 
 > 📦 **wake1745–1748（2026-12-14 16:0x~12-15 09:5x · SFT 冷启动完成+后测基线+GRPO v2 起跑+数据扩 GSM8K/MATH · 均已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-15.md`「归档：BaiZe-2B RL 冷启动期 wake 流水」。要点：SFT 冷启动完成（base 24.0%→SFT 52.0% McNemar p=0.0125，code 5%→85%，cheat=0/100）；GRPO v2 on SFT ckpt 起跑（code reward 持续=1.0，修复 v1 code=0 根因）；DAPO 数据扩 GSM8K(7473)+MATH(7496)+reward_fn v2（LaTeX 路径）。GSM8K 数据后续发现对 2.2B 太难（solve≈8.3%）→ wake1755 改用可解合成数学。
 
@@ -101,7 +80,7 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake1867。**L2 六集对齐（用户令 12-16 最高优先）**：**六 ckpt 全闭**（l2_avg）：base **23.5** / sft_coldstart(合成) **20.7**(-2.8) / grpo_g8(合成RL) **22.7**(-0.8) / dapo_200upd(合成RL) **21.0**(-2.5) / **sft_real_math(真实 GSM8K+MATH 14853) 27.0**(+3.5,最佳) / sft_real_math_code(+374 MBPP) 27.0(+3.5,code中性)（vs MiniCPM5-2B 58.5%）。**改选更张坐实：真实 math SFT 唯一正杠杆；合成数据/RL 全负**。**三臂 SFT 并行**：① **NuminaMath 30K SFT DONE** → gsm8k=**22.0%**(+11pp!) · math RUNNING(PID 510919)；② **MetaMathQA 50K SFT DONE**(loss=0.158) → gsm8k RUNNING(PID 496413)；③ **OpenMath2 50K SFT** step 450/3118(14.4%,ETA ~12h)。**三臂 L2 eval 全自动衔接**。GPU4=FREE。落盘 `rl_baize2b_l2_summary.json`。
+- PHASE: posttrain-wake1868。**L2 六集对齐（用户令 12-16 最高优先）**：**六 ckpt 全闭**（l2_avg）：base **23.5** / sft_coldstart(合成) **20.7**(-2.8) / grpo_g8(合成RL) **22.7**(-0.8) / dapo_200upd(合成RL) **21.0**(-2.5) / **sft_real_math(真实 GSM8K+MATH 14853) 27.0**(+3.5,最佳) / sft_real_math_code(+374 MBPP) 27.0(+3.5,code中性)（vs MiniCPM5-2B 58.5%）。**改选更张坐实：真实 math SFT 唯一正杠杆；合成数据/RL 全负**。**三臂 SFT 并行**：① **NuminaMath 30K SFT DONE** → gsm8k=**22.0%**(+11pp vs base!) · math RUNNING(PID 510919,ETA~60min)；② **MetaMathQA 50K SFT DONE**(loss=0.158) → gsm8k RUNNING(PID 496413,ETA~50min)；③ **OpenMath2 50K SFT** step 500/3118(16%,ETA ~12h)。GPU4=FREE。落盘 `rl_baize2b_l2_summary.json`。
 - PREV PHASE: **DAPO vs GRPO 收口（对称 200upd · 负结果）**：SFT=50.91% < DAPO@200upd=58.64% < GRPO-G8@200upd=71.82%（GRPO-vs-DAPO p=2.4e-6，cheat=0/660）⇒ DAPO 4 改进在 2.2B 未复现 32B 结论，朴素 GRPO-G8 最优。落盘 rl_baize2b_dapo_summary.json。
 - survey1 17 模型 + survey2 9 codegen 已闭（eval 因 sandbox .75 hung 阻塞=infra）。pretrain iter≈484k/700k ETA≈2027-01-03。
 - git 铁律(condensed): ⚠ NFS stale-ref：fetch 后绝不用符号 ref origin/main read-tree，用显式 hash；工作树 NFS 巨大，pull --rebase/reset --mixed hang D-state ⇒ 纯对象库提交法（temp-index read-tree --reset <hash>→hash-object→update-index 仅本线→write-tree→commit-tree→update-ref→push）+verify diff 只含本线；push 前重 fetch 用最新 origin。提交前缀 posttrain；不用 -A，用 git add -- 本线路径。
@@ -113,9 +92,9 @@ WAITING: 0
 |:--:|:--|:--|
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
 | 4 | FREE | ✅ 空闲 |
-| 5 | OpenMath2 SFT (PID 351484) step 450/3118 (14.4%) | ✅ 训练中 |
-| 6 | vision ncmoe 测速 (PID 542419) | ✅ 运行中 |
-| 7 | vision VQA (PID 529174, 6.2GB) | ✅ 运行中 |
+| 5 | OpenMath2 SFT (PID 351484) step 500/3118 (16%) | ✅ 训练中 |
+| 6 | FREE | ✅ 空闲 |
+| 7 | vision VQA (PID 3949169, 6.2GB) | ✅ 运行中 |
 
 - vLLM venv 持久 `/nas_data/app.e0031982/venvs/vllm_serve`（v0.33.0+torch2.14+cu130+transformers5.20.2）。survey serve 细节（GLM:8096/Mistral:8095/MiniCPM5 parser/skip_special_tokens）见 ARCHIVE_OPERATOR_POSTTRAIN.md。
 
