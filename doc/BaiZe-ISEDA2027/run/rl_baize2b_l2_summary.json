@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-18 01:37:00",
+  "timestamp": "2026-12-18 01:42:00",
   "eval_config": "HF transformers direct, CPU-only, nice 19, limit=100, OMP_NUM_THREADS=4",
   "tasks": [
     "gsm8k",
@@ -51,12 +51,9 @@
       "humaneval": 0.36,
       "math": 0.08,
       "mbpp": 0.09,
-      "l2_avg": null,
-      "_missing": [
-        "bbh",
-        "mmlu"
-      ],
-      "bbh": 0.61
+      "l2_avg": 26.8,
+      "bbh": 0.61,
+      "mmlu": 0.25
     },
     "sft_numinamath_final": {
       "gsm8k": 0.22,
@@ -95,9 +92,7 @@
       "l2_avg": 58.5
     }
   },
-  "running": {
-    "sft_metamath_final_mmlu": "PID 340899 (wait script), started 01:35 Dec18, MMLU logit-lens ~10-15min"
-  },
+  "running": {},
   "sft_training": {
     "openmath2_50k": "step 1800/3118 (57.7%), ~16s/step, ETA ~5.7h, GPU4 PID 351484",
     "combined_math_80k": "step 1800/5049 (35.7%), ~10.6s/step, ETA ~9.5h, GPU5 PID 634181"
@@ -119,8 +114,9 @@
     "humaneval": 0.36,
     "mbpp": 0.09,
     "bbh": 0.61,
-    "mmlu": "QUEUED",
-    "status": "5/6 (mmlu running PID 340899)",
-    "timestamp": "2026-12-18 01:35"
+    "mmlu": 0.25,
+    "status": "6/6 DONE",
+    "timestamp": "2026-12-18 01:42",
+    "l2_avg": 26.8
   }
 }
