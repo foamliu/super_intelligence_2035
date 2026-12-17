@@ -1,0 +1,15 @@
+Dear Professor Kogge,
+
+I am Yang Liu, building checkers for LLM-proposed circuit transformations; my site is https://foamliu.github.io/.
+
+I have been re-reading your 1973 IEEE Transactions on Computers paper, where recursive doubling solves recurrences xi = f(bi, g(ai, xi-1)) on N-fold parallelism in time proportional to ceil(log2 N), covering linear recurrences, polynomial evaluation, max/min, and tridiagonal systems. That closure condition on f and g is exactly what I try to verify when a generated rewrite claims to be an equivalent parallel form.
+
+Three questions:
+1. In modern prefix structures, at what fan-out or wiring-track cost does the Kogge-Stone depth advantage stop paying off against a Brent-Kung-like tree, and which metric should decide it?
+2. What minimal algebraic conditions on f and g (distributivity, associativity-like properties) should a checker test before accepting a parallel reformulation as equivalent?
+3. Among the applications in the paper, which showed the largest gap between the ceil(log2 N) bound and measured speedup on ILLIAC IV-class hardware, and what caused it?
+
+Thank you for any comments.
+
+Best regards,
+Yang Liu
