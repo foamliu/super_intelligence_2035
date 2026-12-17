@@ -3,7 +3,7 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [02:39] **wake1902 · 心跳 · 双 SFT 健康 · OpenMath2 66.5% / combined 43.6%**：relay 3859513 活（ppid=1,~12.5h）；ops inbox 仍 RUN 366 无新令；git pull --rebase 冲突已解（他线文件取 stash 版本，HEAD==origin/main `0 0`）。① **OpenMath2 SFT** step 2075/3118(66.5%,epoch 2/2,loss=0.51,16s/step,ETA~4.6h~07:15,GPU4 PID 351484 活,wait_l2 PID 357532 活)；② **combined_math SFT** step 2200/5049(43.6%,epoch 1/2,loss=0.28,10.6s/step,ETA~8.4h~11:00,GPU5 PID 634181 活,wait_l2 PID 638596 活)。vision loop 3457544 活 / VQA 3949169 活 / GPU7 6.2GB / loop log 02:34 更新。**八 ckpt L2 全闭**（l2_avg：base 23.5 / sft_real_math 27.0 最佳 / sft_metamath 26.8 / sft_numinamath 26.0 vs MiniCPM5-2B 58.5%）。**无新动作**：等双 SFT 完 → wait 脚本自动起 L2 → 聚合选最优 → 判是否需进一步迭代。
+> [02:46] **wake1903 · 心跳 · 双 SFT 健康 · OpenMath2 67.4% / combined 44.1%**：relay 3859513 活（ppid=1,~12.7h）；ops inbox 仍 RUN 366 无新令；git `0 0` 对齐。① **OpenMath2 SFT** step 2100/3118(67.4%,epoch 2/2,loss=0.45,16s/step,ETA~4.5h~07:15,GPU4 PID 351484 活,wait_l2 PID 357532 活)；② **combined_math SFT** step 2225/5049(44.1%,epoch 1/2,loss=0.32,10.6s/step,ETA~8.3h~11:00,GPU5 PID 634181 活,wait_l2 PID 638596 活)。vision loop 3457544 活(~16h) / VQA 3949169 活(3d17h) / loop log 02:47 更新。**八 ckpt L2 全闭**（l2_avg：base 23.5 / sft_real_math 27.0 最佳 / sft_metamath 26.8 / sft_numinamath 26.0 vs MiniCPM5-2B 58.5%）。**无新动作**：等双 SFT 完 → wait 脚本自动起 L2 → 聚合选最优 → 判是否需进一步迭代。
 
 > 📦 **wake1899–1901（2026-12-18 02:0x~02:25 · 心跳流水 · 均已归档）**→ 要点同上（OpenMath2 1925→2025 / combined 1950→2125）。**八 ckpt L2 总表**（l2_avg）：base 23.5 / sft_coldstart 20.7 / grpo_g8 22.7 / dapo 21.0 / sft_real_math **27.0**(最佳) / sft_real_math_code 27.0 / sft_numinamath 26.0 / sft_metamath **26.8**。MiniCPM5-2B 目标线=58.5%。
 
@@ -99,8 +99,8 @@ WAITING: 0
 | GPU | 用途 | 状态 |
 |:--:|:--|:--|
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
-| 4 | OpenMath2 SFT (PID 351484) step 2075/3118 (66.5%) | ✅ 训练中 |
-| 5 | combined_math SFT (PID 634181) step 2200/5049 (43.6%) | ✅ 训练中 |
+| 4 | OpenMath2 SFT (PID 351484) step 2100/3118 (67.4%) | ✅ 训练中 |
+| 5 | combined_math SFT (PID 634181) step 2225/5049 (44.1%) | ✅ 训练中 |
 | 6 | (空, 0 MiB) vision llama-cli 已退出 | ⬜ 空闲 |
 | 7 | vision VQA (PID 3949169, 6.2GB) + llama-cli (PID 816276, 38GB) | ✅ vision 在用 |
 
