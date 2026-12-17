@@ -7,9 +7,9 @@
 
 > [10:5x] **① ✅ relay push 修好（授权后重启）· ③ ✅ vision 运行中**：kill 旧 relay 2919422 → `setsid bash .../baize_ops_relay.sh` → **新 PID 2015694（ppid=1，10:47 起）**，读到 09:52 修复（`git reset --mixed origin/main`）；git_sync 首轮把共享 HEAD 对齐 origin/main（behind 4→0，`git rev-list --left-right --count origin/main...HEAD`=`0 0`），log 无 push FAILED / Killed rebase；脚本修复已提交 **29be7014d7** + push（`5ad3763852..29be7014d7`）。③ vision 复核：PID **1979632**（MODEL=deepseek-v4-pro-cloud，无 Forbidden，10:31 完成真实工作 V3 run2 重跑中）。
 
-> [14:4x] **wake1847 · 双 SFT 监控（metamath 1600/3125 epoch2 + numinamath 1125/1924 epoch2）· relay/vision/git 巡检 OK**：① relay PID 3859513 活（ppid=1，log 无 FAILED）；② vision PID 3949169 活（GPU7 6.2GB）；③ git `0 0` 对齐（relay git reset --mixed origin/main 完成）；④ **MetaMathQA SFT** GPU4 PID 3490038 step **1600/3125**（51.2%）loss 0.24 / 9.9s/step / ETA ~4h→~19:00（epoch 2/2，健康）；⑤ **NuminaMath SFT** GPU5 PID 3630253 step **1125/1924**（58.5%）loss 0.38 / 11.5s/step / ETA ~2.4h→~17:10（epoch 2/2，健康）；⑥ ops inbox 仍 RUN 366 无新令；⑦ L2 eval 脚本 `l2_eval_20261216/run_l2_metamath_numinamath.sh` 就绪（6 脚本全在，自动跳过未完成 ckpt）。下一步：等 NuminaMath 完成（~17:10）→ 拉起 L2 六集 → 对比 base 23.5% / sft_real_math 27.0% / metamath / numinamath → 选最优进 RL 或继续迭代。
+> [14:5x] **wake1848 · 双 SFT 监控（metamath 1675/3125 epoch2 + numinamath 1200/1924 epoch2）· relay/vision/git 巡检 OK**：① relay PID 3859513 活（14:05 起，log 无 FAILED）；② vision loop PID 3457544 + VQA server 3949169 活（GPU7 6.2GB，MEMORY_VISION mtime 14:52）；③ git HEAD==origin/main（`0 0`，本机 working tree 有 vision 未提交改动但与 posttrain 无关）；④ **MetaMathQA SFT** GPU4 PID 3490038 step **1675/3125**（53.6%）loss 0.25 / 9.9s/step / ETA ~4h→~19:00（epoch 2/2，健康）；⑤ **NuminaMath SFT** GPU5 PID 3630253 step **1200/1924**（62.4%）loss 0.29 / 11.5s/step / ETA ~2.2h→~17:05（epoch 2/2，健康）；⑥ ops inbox 仍 RUN 366 无新令（mtime 12-12 09:36）；⑦ GPU6 空闲可用。下一步：等 NuminaMath 完成（~17:05）→ 拉起 `run_l2_metamath_numinamath.sh` L2 六集 → 聚合对比 base 23.5% / sft_real_math 27.0% / metamath / numinamath → 选最优进 RL 或继续迭代。
 
-> 📦 **wake1843–1846（14:0x–14:4x · 双 SFT 监控 metamath 1350→1600 + numinamath 925→1125 · 均已归档）**
+> 📦 **wake1843–1847（14:0x–14:4x · 双 SFT 监控 metamath 1350→1675 + numinamath 925→1200 · 均已归档）**
 
 > 📦 **wake1842（12:3x · 双 SFT 监控 metamath 800 + numinamath 450 · 已被 wake1843 取代）**
 
