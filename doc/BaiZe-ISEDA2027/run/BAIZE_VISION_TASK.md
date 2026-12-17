@@ -4,6 +4,28 @@
 
 ---
 
+### 🔴 用户令 · 2026-12-17 16:0x（最高优先）· **单卡填满显存测 ncmoe 扩展：GPU6 单卡 ncmoe{8,10,12,14} 对照**
+
+> **用户原话**：「GPU 占用这么少的话，合并到一张卡，把显存占满，可否推理更快一些」「安排 vision 来测吧」。
+>
+> **缘由**：当前双卡（GPU6+GPU7）`-ngl 24 -ncmoe 8` 最快 = prompt 48.6 / gen 7.4 tok/s，但双卡净显存仅 ~26GB（GPU6 13.6GB + GPU7 12.5GB），A40 单卡 46GB 大量闲置。单卡省去 split 开销 + 可把更多 MoE 专家卸载到 GPU（`-ncmoe` 从 8 提到 10/12/14），有望进一步提升 decode 速度。外部锚点（shi3z / RTX PRO 6000 98GB）显示 ncmoe 8→14 gen 持续上升。
+>
+> **测法**（沿用 17:0x/17:3x 令的对照矩阵口径：128 输入 / 64 输出、`/usr/bin/time -v` 采峰值 RSS、`nice -n 19`、ggml-org build-ggml + `--moe-cache-cpu-share 0.95`）：
+>
+> 1. **基线（单卡 ncmoe 8）**：`CUDA_VISIBLE_DEVICES=6` + `-ngl 24 -ncmoe 8 --moe-cache-cpu-share 0.95` → 对照双卡 ncmoe 8 的 48.6/7.4，看单卡 vs 双卡差异。
+> 2. **单卡 ncmoe 10**：同上 `-ncmoe 10` → 记显存占用，看 gen 是否抬升。
+> 3. **单卡 ncmoe 12**：同上 `-ncmoe 12` → 同上。
+> 4. **单卡 ncmoe 14**：同上 `-ncmoe 14` → 看是否 OOM 或继续提升；若 OOM 则回退到不 OOM 的最大值。
+> 5. **（可选）单卡 ngl 全卸载**：若 ncmoe 14 仍不 OOM，试 `-ngl 99 -ncmoe 14` 看全层卸载效果。
+>
+> **判据**：每条记 `配置 / prompt tok/s / gen tok/s / 峰值 RSS / GPU6 显存占用 / wall`；找到**单卡最优 ncmoe 值**；与双卡最优（48.6/7.4）对比给一句结论（单卡是否更快、瓶颈是否转移）。
+>
+> **记录**：结果写进 `MEMORY_VISION.md` 顶部 + `daily-memories-vision/2026-12-17.md` + 更新报告 1-bit 节。⚠️ GPU4-5 不碰（posttrain SFT 训练中）；只用 GPU6（GPU7 留给 VQA :30017）。
+>
+> ⚠️ 改 TASK/MEMORY 前先 `git fetch origin && git checkout origin/main -- <文件>`（防 auto-commit 回滚）。
+
+---
+
 ### 🔴 用户令 · 2026-12-16 17:3x（**re-land · 曾被 17:13 / 19:02 两次 `vision auto-commit`（`a2a32550e4` / `fe237d46eb`）回滚删掉**）· **1-bit 下完后做「线程数 × 内存驻留 × GPU 卸载」对照测速**
 
 > ⚠️ **本条 17:07 已发过（commit `bfdd5acc3c`），17:12:35 的 `vision auto-commit`（`a2a32550e4`）用旧工作副本删了 22 行，18:44 ops re-land（`af59692f29`），19:02 的 `vision auto-commit`（`fe237d46eb`）又删了一次（同一老毛病：没 pull 就 commit）。现在第二次 re-land。** ⇒ auto-commit / 提交前**必须** `git fetch origin && git checkout origin/main -- doc/BaiZe-ISEDA2027/run/BAIZE_VISION_TASK.md MEMORY_VISION.md`；**别再用旧副本覆盖 TASK 文件**。
