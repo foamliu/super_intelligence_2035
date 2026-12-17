@@ -33,7 +33,7 @@ WAITING: 0
 
 
 
-> ✅ **第284轮 · 20:2x 例行巡检（状态无变化）**：① cimi MCP = 健康（真调 `cimi_search` RequestId `c1a547f4-4a43-483d-8911-8d6a7121e447` 返回 AIDB/KBlip/IT之家/AI产品库/cldnavi/GitHub/HF 真实云结果非 error；口径不变 UD-IQ1_S 233GB/保留91.2%/6项基准 83.53 vs Q8 87.68）② 1-bit 下载完好 217G（`unsloth_DeepSeek-V4.1-Flash-1214-GGUF/` 0 `.incomplete`）③ S2 训练健康（torchrun rank0 PID 2003902 node_rank=0@.12 + worker ssh .29 PID 1995247 node_rank=1，ckpt=518000 mtime 12-17 18:29，argv 含 120shard pre-blend + BLEND_CURSOR_OFFSETS_JSON + WSD + seed 1234 + --train-iters 700000 + fp8 blockwise + flash）④ ops relay v2 PID 693857 ppid=1 etime 1-01:31:59 健康 ⑤ git 0 behind/0 ahead（共享树 posttrain/vision/harness 在途改动不碰）⑥ inbox 366 无 data 新令（inbox.md 自 Dec12 08:55 未变）⑦ S3 分词 0 实际进程仍暂停（用户令 Dec9 等 S2 完成；产物 783G 在盘）⑧ disk /nas_inference 40%(28T free)·/nas_user 81%(22T free)·/nas_train 89%(23T free)。
+> ✅ **第285轮 · 20:2x 例行巡检（状态无变化）**：① cimi MCP = 健康（真调 `cimi_search` RequestId `1a4d1a41-f63d-402e-9137-efefb0820feb` 返回 AIDB/KBlip/IT之家/AI产品库/cldnavi/GitHub/HF 真实云结果非 error；口径不变 UD-IQ1_S 233GB/保留91.2%/6项基准 83.53 vs Q8 87.68）② 1-bit 下载完好 217G（`unsloth_DeepSeek-V4.1-Flash-1214-GGUF/` 0 `.incomplete`）③ S2 训练健康（torchrun rank0 PID 2003902 node_rank=0@.12 etime 10-15:13:42 + worker ssh .29 PID 1995247 node_rank=1 etime 10-15:13:52，4× pretrain_launcher PID 2184513/2184692/2185234/2185749，ckpt=518000 mtime 12-17 18:29，argv 含 120shard pre-blend + BLEND_CURSOR_OFFSETS_JSON + WSD + seed 1234 + --train-iters 700000 + fp8 blockwise + flash）④ ops relay v2 PID 693857 ppid=1 etime 1-01:36:30 健康 ⑤ git 0 behind/0 ahead（共享树 posttrain/vision/harness 在途改动不碰）⑥ inbox 366 无 data 新令（inbox.md 自 Dec12 08:55 未变）⑦ S3 分词 0 实际进程仍暂停（用户令 Dec9 等 S2 完成；产物 783G 在盘）⑧ disk /nas_inference 40%(28T free)·/nas_user 81%(22T free)·/nas_train 89%(23T free)。
 
 > 📦 第279~283轮例行巡检原文（状态均无变化）已归档 `daily-memories-data/2026-12-17.md`。
 
@@ -183,8 +183,8 @@ WAITING: 0
 ```
 PHASE:        用户令 09:4x ✅ 全部交付（cimi 健康 / 1-bit 233GB 下载完成 / CPU 测速 0.6/0.9 t/s）；S3 分词仍暂停
   已完成:       cimi MCP 健康(284轮复验) · 1-bit UD-IQ1_S 下载完成(≈233GB·0 .incomplete) · llama.cpp CPU 测速完成(gen 0.9 t/s·峰值RSS 42.2GB) · S3 调研报告 · D1+D2全部完成 · S3部分分词(4源~473.3B/1.5T=31.5%) · 本线模型切 deepseek-v4-pro-cloud · ops relay v2 健康(PID 693857) · 修复共享树 autostash 冲突
-      当前动作:     Dec17(第284轮) 例行巡检。cimi MCP 健康(RequestId c1a547f4)；1-bit 下载完好(217G，0 .incomplete)；S2 训练健康(torchrun rank0 PID 2003902 node_rank=0@.12 + worker ssh .29 PID 1995247 node_rank=1，ckpt=518000 mtime 12-17 18:29)；ops relay v2 PID 693857 ppid=1 etime 1-01:31:59 健康；inbox=366 无 data 新令；S3 分词 0 实际进程仍暂停(用户令 Dec9 等 S2 完成)。disk /nas_inference 40%(28T free)·/nas_user 81%(22T free)·/nas_train 89%(23T free)。
-     下一步:       无立即任务。S3 分词等 S2 训练完成(~2027-01-03)后恢复；等待新 ops 令。
-  阻塞:         无（S3 暂停属等 S2 完成的长周期阻塞，非本线异步任务）。
+      当前动作:     Dec17(第285轮) 例行巡检。cimi MCP 健康(RequestId 1a4d1a41)；1-bit 下载完好(217G，0 .incomplete)；S2 训练健康(torchrun rank0 PID 2003902 node_rank=0@.12 + worker ssh .29 PID 1995247 node_rank=1，ckpt=518000 mtime 12-17 18:29)；ops relay v2 PID 693857 ppid=1 etime 1-01:36:30 健康；inbox=366 无 data 新令；S3 分词 0 实际进程仍暂停(用户令 Dec9 等 S2 完成)。disk /nas_inference 40%(28T free)·/nas_user 81%(22T free)·/nas_train 89%(23T free)。
+      下一步:       无立即任务。S3 分词等 S2 训练完成(~2027-01-03)后恢复；等待新 ops 令。
+   阻塞:         无（S3 暂停属等 S2 完成的长周期阻塞，非本线异步任务）。
   ERROR_COUNT:  0
 ```
