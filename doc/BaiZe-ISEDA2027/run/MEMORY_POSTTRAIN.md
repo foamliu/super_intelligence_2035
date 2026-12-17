@@ -5,7 +5,9 @@
 
 > 🔴 **用户令 · 2026-12-16 10:5x（最高优先）· 允许重启 `.17` ops relay → 修好 push**（用户原话「修好 .17 ops 中继就好，kill不kill有啥关系」）：**授权 kill 旧 relay（PID 2919422 / `pkill -f baize_ops_relay.sh`）→ 拉起新 relay**（`setsid bash doc/BaiZe-ISEDA2027/run/baize_ops_relay.sh > /tmp/baize_ops_relay.log 2>&1 < /dev/null &`）→ 确认新 PID（读到了 09:52 的 `git reset --mixed origin/main` 修复）→ 观察一轮 push 成功（不再 FAILED）。⚠️ `.17` 只起一个 relay（先 `pgrep -af relay` 看有无别线的）。记 MEMORY 顶一行 + daily。
 
-> [00:51] **wake1892 · 心跳监控 · MetaMath 4/6（mbpp 出→bbh 起跑）**：relay 3859513 活（ppid=1，log 仅 start 行 12-17 14:05，~11h 无新日志但进程在）；ops inbox 仍 RUN 366 无新令；git `0 0` 对齐。① **NuminaMath L2 6/6 DONE**（l2_avg=26.0%）；② **MetaMath L2 4/6**：gsm8k=22%/math=8%/humaneval=36%/mbpp=9%，**BBH running**(PID 1074091,00:49 起)→MMLU 排队（wait_metamath PID 340899 活）；③ **OpenMath2 SFT** step 1675/3118(53.7%,epoch 2/2,loss~0.39,16s/step,ETA~6.4h,GPU4 PID 351484)；④ **combined_math SFT** step 1575/5049(31.2%,epoch 1/2,loss~0.41,10.6s/step,ETA~10.2h,GPU5 PID 634181)。vision loop PID 3457544 活 + VQA server 3949169 + GPU6-7 PID 1077003。**无新动作**：等 MetaMath bbh→mmlu → 六集全闭 → 聚合选最优 → 等 OpenMath2/combined SFT 完 → L2。
+> [01:0x] **wake1893 · 心跳监控 · NuminaMath 6/6 闭 + MetaMath BBH running**：relay 3859513 活；ops inbox 仍 RUN 366 无新令；git `0 0` 对齐。① **NuminaMath L2 6/6 DONE**（gsm8k=22/math=13/humaneval=31/mbpp=5/bbh=55/mmlu=30 ⇒ **l2_avg=26.0%**，已更新 `rl_baize2b_l2_summary.json`）；② **MetaMath L2 4/6**：gsm8k=22/math=8/humaneval=36/mbpp=9，**BBH running**(PID 1074091,~13min in,~35s/题⇒~45min remaining)→MMLU 排队（wait PID 340899 活）；③ **OpenMath2 SFT** step 1700/3118(54.5%,epoch 2/2,loss=0.40,16s/step,ETA~6.3h,GPU4 PID 351484)；④ **combined_math SFT** step 1650/5049(32.7%,epoch 1/2,loss=0.26,10.6s/step,ETA~10h,GPU5 PID 634181)。vision PID 3457544 活 + speed_exp4 PID 1073633。**无新动作**：等 MetaMath bbh→mmlu → 六集全闭 → 聚合选最优 → 等 OpenMath2/combined SFT 完 → L2。
+
+> 📦 **wake1886–1892（2026-12-18 00:0x~00:51 · 心跳流水 · 均已归档）**→ 要点同上（NuminaMath 逐步收口 6/6 + MetaMath 3/6→4/6 + OpenMath2 1475→1700 / combined 1275→1650）。
 
 > 📦 **wake1886–1891（2026-12-18 00:0x~00:45 · 心跳流水 · 均已归档）**→ 要点同上（NuminaMath 逐步收口 6/6 + MetaMath 3/6 MBPP running + OpenMath2 1475→1650 / combined 1275→1550）。
 
