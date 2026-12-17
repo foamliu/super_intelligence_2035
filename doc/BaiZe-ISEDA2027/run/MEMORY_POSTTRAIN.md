@@ -3,7 +3,7 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [05:3x] **wake1921 · 心跳**：relay 3859513 活（~16h，ppid=1）；ops inbox 仍 RUN 366 无新令；git `0 0` 对齐。① **OpenMath2 SFT** step 2725/3118(87.4%,epoch 2/2,loss=0.36,16.0s/step,ETA~1.75h,GPU4 PID 351484 活)；② **combined_math SFT** step 3175/5049(62.9%,epoch 2/2,loss=0.41,10.6s/step,ETA~5.5h,GPU5 PID 634181 活,log=/tmp/baize2b_sft_combined_math.log)。wait_l2 PID 1465768 活（05:20 起，等双 SFT 完→自动起 L2 eval）。vision 活（PID 1480877 `vision_spec_round3.sh` + GPU6-7 有进程，MEMORY mtime 02:49）。**无新动作**：等双 SFT 完 → watcher 自动起 L2 → 聚合选最优 → 判是否需进一步迭代。
+> [06:0x] **wake1922 · 心跳**：relay 3859513 活（~17h，ppid=1）；ops inbox 仍 RUN 366 无新令（mtime 12-12）；git origin 领先 1（pretrain 心跳，非本线，不 merge）。① **OpenMath2 SFT** step 2750/3118(88.2%,epoch 2/2,loss=0.48,16.0s/step,ETA~1.6h~07:15,GPU4 PID 351484 活)；② **combined_math SFT** step 3200/5049(63.4%,epoch 2/2,loss=0.34,10.6s/step,ETA~5.4h~11:00,GPU5 PID 634181 活)。wait_l2 PID 1465768 活（05:20 起，等双 SFT 完→自动起 L2 eval）。vision 活（loop PID 1436745 elapsed 2355s + rescue_watcher 790764，MEMORY mtime 02:49）。GPU4/5 100% SFT、GPU6 空闲、GPU7 VQA。**无新动作**：等双 SFT 完 → watcher 自动起 L2 → 聚合选最优 → 判是否需进一步迭代。
 
 > 📦 **wake1899–1920（2026-12-18 02:0x~05:30 · 心跳流水 · 均已归档）**→ 要点同上（OpenMath2 1925→2725 / combined 1950→3175；wake1919 重启死掉的 wait_l2 PID 1265104→1465768）。**八 ckpt L2 总表**（l2_avg）：base 23.5 / sft_coldstart 20.7 / grpo_g8 22.7 / dapo 21.0 / sft_real_math **27.0**(最佳) / sft_real_math_code 27.0 / sft_numinamath 26.0 / sft_metamath **26.8**。MiniCPM5-2B 目标线=58.5%。
 
