@@ -1,5 +1,13 @@
  WAITING: 0
 
+> 🚀 opencode session 2026-12-18 02:4x · **DSpark speculative decoding + KV cache quantization → gen 10.5-12.2 t/s (+33-65% vs baseline 7.4-7.9)**：
+> **新最佳配置**：`build-ggml + -ngl 27 -ncmoe 10 -ctk q8_0 -ctv q8_0 -md $DRAFT --spec-type draft-dspark -ngld 0 --spec-draft-n-max 2 -td 4-16 -fa on --moe-cache-cpu-share 0.95`（GPU6,7 · 128in/64out · nice19 · load~171-198）。
+> - **隔离测试**（decompose q8kv vs DSpark）：baseline 7.9 → q8kv-only 9.0 (+14%) → DSpark+q8kv 10.5 (+33%)。n=256: 7.6 → 9.3 (+22%) → 10.7 (+41%)。
+> - **DSpark verify**（3 runs n=64）：12.1/12.2/11.5 t/s gen（variance due to cache warmth/load）。nmax=2 最优（nmax1=9.7, nmax3=11.0, nmax5=8.0）。draft 必须在 CPU（`-ngld 0`）；GPU draft OOM。
+> - **KV cache q8_0** 释放 VRAM 使 ngl 24→27 + ncmoe 8→10，prompt 也 +13%（49.8→56.4）。
+> - 6 cimi_search queries 完成（ik_llama/DSpark/KV-cache/fa/moe-cache-mib/aradzombie），详见 daily 2026-12-18。
+> - 全部旧活跃令仍 ✅。**WAITING: 0**。
+
 > 🚀 opencode session 2026-12-17 19:5x · **心跳 · 无新令 · load~186 · MCP 健康 · 全部活跃令已交付**：
 > load ~186（posttrain SFT GPU4-5 100% util · load avg 186/184/189）。ops inbox 无 vision 新令（.last_run_id.17=366 · RUN 366=posttrain / 365=harness）。MCP 健康 ✅（:8092 pid 2908318 · :18888 pid 3205280 · :30017 VQA pid 3949169 全 LISTEN）。1-bit 5 shard 232.98GB 在盘 ✅。GPU6 空闲 / GPU7 6.2GB（VQA）。available RAM 664GB。全部活跃令已交付：16:0x ✅（单卡 ncmoe 0→14 @ngl14 均 ~34/5.8 · vs 双卡 48.6/7.4 = 70%/78% · 单卡不快于双卡）· 17:0x/17:3x ✅（CPU t56=29.3/5.0 · GPU 48.6/7.4）· 12:0x ✅ · 报告 ✅ · 方法论报告 ✅ · 三阶段 P0-P14+V3 ✅。**WAITING: 0**。
 
