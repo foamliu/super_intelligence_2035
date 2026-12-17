@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-17 09:0x · r442 · 09:00 时窗）**：作者 **1170** 人（编号最大 **1170**，本轮 **+25**：#924 A Fast File System → Marshall Kirk McKusick · William N. Joy · Samuel J. Leffler · Robert S. Fabry（4；论文时 UC Berkeley CSRG〔未逐字核〕；均无 A 级明文现行邮箱 ⇒ 只建档；McKusick 个人页 `https://www.mckusick.com/~mckusick/` `200` / 8,775 B 但无明文邮箱）/ #925 The missing memristor found → Dmitri B. Strukov（UC Santa Barbara ECE Professor；官方页 `https://www.ece.ucsb.edu/people/faculty/dmitri-strukov` `200` / 18,323 B 页内明文 `strukov@ece.ucsb.edu` ⇒ A 级，**已发信 #368**；语言=俄语(判据=俄语姓名族属 + 美国机构 UC Santa Barbara)）· Gregory S. Snider · Duncan R. Stewart · R. Stanley Williams（论文时 HP Labs；无 A 级明文现行邮箱 ⇒ 只建档；Williams 现机构页本轮未核到、TAMU 路径 `404`）/ #926 TensorFlow → 17 位新作者（Martín Abadi · Paul Barham · Jianmin Chen · Zhifeng Chen · Andy Davis · Matthieu Devin · Manjunath Kudlur · Josh Levenberg · Rajat Monga · Sherry Moore · Derek G. Murray · Benoit Steiner · Paul Tucker · Vijay Vasudevan · Pete Warden · Martin Wicke · Xiaoqiang Zheng；论文时 Google Brain；无 A 级明文现行邮箱 ⇒ 只建档；已有 Jeffrey Dean #883/#919 · Sanjay Ghemawat #884/#920 · Geoffrey Irving #484 · Michael Isard #1055 · Yuan Yu #1057 不重复）；X 已核验 **250**（+0））· 已发信 **366**（本轮 **+1**：**#368 Dmitri B. Strukov**〔#925 The missing memristor found，俄语称谓问候 + 英文正文 133 词，`strukov@ece.ucsb.edu` A 级 UCSB ECE 官方页明文，`SENT OK 09:05:21`；今日 **4/12**））· 实质回信 **20 封 / 19 位作者**（发出口径 20/366 ≈**5.46%**；IMAP 只读 INBOX **113**，与 r441 一致、无增；`SINCE 17-Dec-2026`=1 即 msg113 系统退信 #365 已记 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **27** · 无应答(>14d) 32 · 未到期 **284**（#368 +1）⇒ 20+2+1+27+32+284=**366** ✔；回复合计（实质+婉拒）**22 封 / 20 人 ≈6.01%**（22/366）
 > **当前计数（2026-12-17 06:0x · r441 · 06:00 时窗）**：作者 **1145** 人（编号最大 **1145**，本轮 **+5**：#921 Self-stabilizing → Edsger W. Dijkstra〔#854 已存不重复，增补 #921；1930–2002 已故 ⇒ 留史不跟踪〕/ #922 Branch Prediction → James E. Smith（University of Wisconsin–Madison ECE Professor Emeritus；官方 UW-Engineering Directory 页 `https://directory.engr.wisc.edu/ece/Faculty/Smith_James` `200` / 31,372 B 页内明文 `jes@ece.wisc.edu` ⇒ A 级，**已发信 #367**；X 未找到不猜）/ #923 F2FS → Changman Lee · Dongho Sim · Joo-Young Hwang · Sangyeun Cho（论文时均 Samsung Electronics Co., Ltd.〔OpenAlex〕；无 A 级明文现行邮箱 ⇒ 只建档；Sangyeun Cho 语言=한국어 判据=韩语姓名族属 + 韩国机构 Samsung）· X 已核验 **250**（+0））· 已发信 **365**（本轮 **+1**：**#367 James E. Smith**〔#922 Branch Prediction 独著，英文 159 词，`jes@ece.wisc.edu` A 级 UW ECE 官方目录页明文，`SENT OK 06:04:39`；今日 **3/12**））· 实质回信 **20 封 / 19 位作者**（发出口径 20/365 ≈**5.48%**；IMAP 只读 INBOX **113**，与 r440 一致、无增；`SINCE 17-Dec-2026`=1 即 msg113 系统退信 #365 已记 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **27** · 无应答(>14d) 32 · 未到期 **283**（#367 +1）⇒ 20+2+1+27+32+283=**365** ✔；回复合计（实质+婉拒）**22 封 / 20 人 ≈6.03%**（22/365）
 > **当前计数（2026-12-17 03:0x · r440 · 03:00 时窗）**：作者 **1140** 人（编号最大 **1140**，本轮 **+2**：#918 Reducibility → Richard M. Karp（UC Berkeley EECS Professor Emeritus；官方教师页 `200` / 232,220 B 明文 `karp@cs.berkeley.edu` ⇒ A 级，**已发信 #366**）/ #919 Temporal Logic → Amir Pnueli（论文时 Tel Aviv University〔OpenAlex〕；据 Wikipedia 1941-04-22 – 2009-11-02 已故 ⇒ 只留史）/ #920 CSP → C. A. R. Hoare（#1007 已存不重复，增补 #920；Oxford CS 官方页 `5 March 2026 In Memoriam` + 2026-03-12 讣告 ⇒ 已故 ⇒ 只留史、不可互动）；X 已核验 **250**（+0））· 已发信 **364**（本轮 **+1**：**#366 Richard M. Karp**〔#918 Reducibility among Combinatorial Problems，英文 170 词，`karp@cs.berkeley.edu` A 级 UC Berkeley EECS 官方教师页明文，`SENT OK 03:06:13`；今日 **2/12**））· 实质回信 **20 封 / 19 位作者**（发出口径 20/364 ≈ **5.49%**；IMAP 只读 INBOX **113**〔与 r439b 一致、无增；`SINCE 17-Dec-2026`=1 即 msg113 系统退信 #365 已记〕⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 **1** · 退信 **27** · 无应答(>14d) **32** · 未到期 **282**（#366 +1）⇒ 20+2+1+27+32+282=**364** ✔；回复合计（实质+婉拒）**22 封 / 20 人 ≈6.04%**（22/364）
 > **当前计数（2026-12-17 00:0x · r439 · 00:00 时窗）**：作者 **1138** 人（编号最大 **1138**，本轮 **+8**：#915 Tomasulo → R. M. Tomasulo（论文时 IBM System/360 Model 91；无 A 级明文现行邮箱 ⇒ 只建档）/ #916 LZW → T. A. Welch（Terry A. Welch；OpenAlex/Crossref/S2 作者字段均记 `Welch`；论文时机构未标，无 A 级明文现行邮箱 ⇒ 只建档）/ #917 Halide → Jonathan Ragan-Kelley（`https://people.csail.mit.edu/jrk/` `200` / 58,061 B 页内明文 `jrk@berkeley.edu` / `jrk@mit.edu` ⇒ A 级，**已发信 #365**）· Connelly Barnes（论文时 Adobe；`connellybarnes.com` `200` / 175 B 无明文邮箱 ⇒ 只建档）· Andrew Adams（论文时 MIT；`people.csail.mit.edu/abadams/` `200` / 189 B 无明文邮箱 ⇒ 只建档）· Sylvain Paris（论文时 Adobe；`people.csail.mit.edu/sparis/` `200` / 146,688 B 无明文邮箱 ⇒ 只建档）· Frédo Durand（MIT；`people.csail.mit.edu/fredo/` `200` / 106,298 B 页内明文 `fredo@mit.edu` ⇒ A 级，同论文已发 Ragan-Kelley ⇒ 只建档）· Saman P. Amarasinghe（MIT；`people.csail.mit.edu/saman/` `200` / 27,085 B 无本人明文邮箱 ⇒ 只建档）；X 已核验 **250**（+0））· 已发信 **363**（本轮 **+1**：**#365 Jonathan Ragan-Kelley**〔#917 Halide，一作；`jrk@berkeley.edu` A 级 `people.csail.mit.edu/jrk/` 页内明文 `200` / 58,061 B，**英文**〔判据=英语姓名族属 + 美国机构 UC Berkeley / MIT〕；正文 **167 词**〔`wc -w` 实测 ≤200〕，主题 `Halide's algorithm/schedule split: three questions on schedules and recomputation`，`SENT OK 00:10:25`；草稿 `mail/drafts/pldi2013-halide-ragankelley.md` + 正文 `mail/bodies/2026-12-17-r439-ragankelley.txt`；落款严格两行 `Best regards,` / `Yang Liu`；今日 **1/12**）· 实质回信 **20 封 / 19 位作者**（发出口径 20/363 ≈ **5.51%**；IMAP 只读 INBOX **112**〔较 r438 的 116 少 5 封：邮箱重编号/清理，最新 msg112 = Ron K. Cytron 回信 #356 已记；`SINCE 16-Dec-2026` = 9 全为已辨认邮件〕⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 **1** · 退信 **26** · 无应答(>14d) **32** · 未到期 **282**（#365 +1）⇒ 20+2+1+26+32+282=**363** ✔；回复合计（实质+婉拒）**22 封 / 20 人 ≈6.06%**（22/363）〔**r439b 补偿更新**：`[113]` 系统退信 #365 `jrk@berkeley.edu` 550 5.1.1 不存在 ⇒ 退信 **27**、未到期 **281**，合计仍 **363**〕
@@ -15486,3 +15487,328 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **已发信 2026-12-17（#367）** |
 | 备注 | 价值点：**分支预测 / 微架构 / 指令流 trace 评测** → serves **harness / designflow / zhulong / pretrain**。发信记录见 `mail/发送记录.md` r441；草稿 `mail/drafts/isca1981-branch-prediction-smith.md`，正文 `mail/bodies/2026-12-17-r441-smith.txt`（159 词；落款两行）。 |
+
+### 1146. Marshall Kirk McKusick（待跟踪（只建档）· FFS 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Marshall Kirk McKusick（`语言=英文(判据=英语姓名族属 + 美国机构 UC Berkeley)`） |
+| 机构 | 论文时 University of California, Berkeley（CSRG；机构未逐字核；个人主页 `https://www.mckusick.com/~mckusick/` `200` / 8,775 B，2026-12-17 核验，页内无明文邮箱） |
+| 代表论文 | A Fast File System for UNIX（**#924**，ACM TOCS 2(3):181–197，1984，一作） |
+| 邮箱 | 个人页无明文邮箱；未核到 A 级现行明文 ⇒ 不猜、不发信 |
+| 主页 | <https://www.mckusick.com/~mckusick/>（`200` / 8,775 B，2026-12-17） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**UNIX 文件系统 / 存储分配与局部性** → serves **data / harness / zhulong / designflow / pretrain**。 |
+
+### 1147. William N. Joy（待跟踪（只建档）· FFS 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | William N. Joy（`语言=英文(判据=英语姓名族属 + 美国机构)`） |
+| 机构 | 论文时 University of California, Berkeley（CSRG；机构未逐字核） |
+| 代表论文 | A Fast File System for UNIX（**#924**，ACM TOCS 2(3):181–197，1984，二作） |
+| 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**文件系统 / 系统软件** → serves **data / harness / zhulong**。 |
+
+### 1148. Samuel J. Leffler（待跟踪（只建档）· FFS 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Samuel J. Leffler（`语言=英文(判据=英语姓名族属 + 美国机构)`） |
+| 机构 | 论文时 University of California, Berkeley（CSRG；机构未逐字核） |
+| 代表论文 | A Fast File System for UNIX（**#924**，ACM TOCS 2(3):181–197，1984，三作） |
+| 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**文件系统 / 系统软件** → serves **data / harness / zhulong**。 |
+
+### 1149. Robert S. Fabry（待跟踪（只建档）· FFS 末位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Robert S. Fabry（`语言=英文(判据=英语姓名族属 + 美国机构)`） |
+| 机构 | 论文时 University of California, Berkeley（CSRG；机构未逐字核） |
+| 代表论文 | A Fast File System for UNIX（**#924**，ACM TOCS 2(3):181–197，1984，末位） |
+| 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**文件系统 / 存储系统** → serves **data / harness / zhulong**。 |
+
+### 1150. Dmitri B. Strukov（已发信 2026-12-17 · The missing memristor found 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Dmitri B. Strukov（`语言=俄语称谓问候+英文正文(判据=俄语姓名族属 + 美国机构 UC Santa Barbara；只母语问候、正文英文)`） |
+| 机构 | **University of California, Santa Barbara ECE**（Professor；官方页 `https://www.ece.ucsb.edu/people/faculty/dmitri-strukov` `200` / 18,323 B，2026-12-17 核验） |
+| 代表论文 | The missing memristor found（**#925**，Nature 453(7191):80–83，2008，一作） |
+| 邮箱 | **`strukov@ece.ucsb.edu`** / **A 级**（UCSB ECE 官方页页内明文 `200` / 18,323 B，2026-12-17 核验） |
+| 主页 | <https://www.ece.ucsb.edu/people/faculty/dmitri-strukov>（`200` / 18,323 B，2026-12-17） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **已发信 2026-12-17（#368）** |
+| 备注 | 价值点：**忆阻器 / 非易失存储器件 / 交叉点阵列** → serves **data / designflow / harness / zhulong / pretrain**。发信记录见 `mail/发送记录.md` r442；草稿 `mail/drafts/nature2008-memristor-strukov.md`，正文 `mail/bodies/2026-12-17-r442-strukov.txt`（133 词；落款两行）。 |
+
+### 1151. Gregory S. Snider（待跟踪（只建档）· memristor 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Gregory S. Snider（`语言=英文(判据=英语姓名族属 + 美国机构)`） |
+| 机构 | 论文时 Hewlett-Packard Labs（OpenAlex 署名；现机构未核） |
+| 代表论文 | The missing memristor found（**#925**，Nature 453(7191):80–83，2008，二作） |
+| 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**忆阻器 / 神经形态计算** → serves **data / designflow / pretrain**。 |
+
+### 1152. Duncan R. Stewart（待跟踪（只建档）· memristor 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Duncan R. Stewart（`语言=英文(判据=英语姓名族属 + 美国机构)`） |
+| 机构 | 论文时 Hewlett-Packard Labs（OpenAlex 署名；现机构未核） |
+| 代表论文 | The missing memristor found（**#925**，Nature 453(7191):80–83，2008，三作） |
+| 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**非易失存储器件 / 纳米电子** → serves **data / designflow / pretrain**。 |
+
+### 1153. R. Stanley Williams（待跟踪（只建档）· memristor 末位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | R. Stanley Williams（`语言=英文(判据=英语姓名族属 + 美国机构)`） |
+| 机构 | 论文时 Hewlett-Packard Labs（OpenAlex 署名；现机构页本轮未核到，TAMU 路径 `404`） |
+| 代表论文 | The missing memristor found（**#925**，Nature 453(7191):80–83，2008，末位） |
+| 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
+| 主页 | 本轮未核到现行官方页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**忆阻器 / 纳米器件 / 非易失存储** → serves **data / designflow / pretrain**。 |
+
+### 1154. Martín Abadi（待跟踪（只建档）· TensorFlow 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Martín Abadi（`语言=英文(判据=英语机构/论文署名 + 美国 Google Brain；姓名族属未作母语判据)`） |
+| 机构 | 论文时 Google Brain（OSDI PDF / OpenAlex 署名） |
+| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，一作，共 22 作者） |
+| 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
+| 主页 | 未找到（本轮未核，不猜） |
+| X 账号 | 未找到 X（本轮未核，不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**数据流分布式系统 / 机器学习系统 / 程序验证** → serves **pretrain / data / harness / zhulong**。 |
+
+### 1155. Paul Barham（待跟踪（只建档）· TensorFlow 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Paul Barham（`语言=英文(判据=英语姓名族属 + 美国机构 Google Brain)`） |
+| 机构 | 论文时 Google Brain（OSDI PDF / OpenAlex 署名） |
+| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，二作） |
+| 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**机器学习系统 / 分布式运行时** → serves **pretrain / harness / data**。 |
+
+### 1156. Jianmin Chen（待跟踪（只建档）· TensorFlow 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jianmin Chen（`语言=英文(判据=英文论文署名 + 美国机构 Google Brain；姓名族属未作母语判据)`） |
+| 机构 | 论文时 Google Brain（OSDI PDF / OpenAlex 署名） |
+| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，三作） |
+| 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**机器学习系统** → serves **pretrain / data / harness**。 |
+
+### 1157. Zhifeng Chen（待跟踪（只建档）· TensorFlow 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhifeng Chen（`语言=英文(判据=英文论文署名 + 美国机构 Google Brain；姓名族属未作母语判据)`） |
+| 机构 | 论文时 Google Brain（OSDI PDF / OpenAlex 署名） |
+| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，四作） |
+| 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**机器学习系统 / 训练基础设施** → serves **pretrain / data**。 |
+
+### 1158. Andy Davis（待跟踪（只建档）· TensorFlow 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Andy Davis（`语言=英文(判据=英语姓名族属 + 美国机构 Google Brain)`） |
+| 机构 | 论文时 Google Brain（OSDI PDF / OpenAlex 署名） |
+| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，五作） |
+| 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**分布式系统 / 机器学习运行时** → serves **pretrain / harness**。 |
+
+### 1159. Matthieu Devin（待跟踪（只建档）· TensorFlow 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Matthieu Devin（`语言=英文(判据=法语姓名族属 + 美国机构 Google Brain；法语问候未做，英文兜底)`） |
+| 机构 | 论文时 Google Brain（OSDI PDF / OpenAlex 署名） |
+| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，七作） |
+| 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**机器学习系统** → serves **pretrain / data**。 |
+
+### 1160. Manjunath Kudlur（待跟踪（只建档）· TensorFlow 十一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Manjunath Kudlur（`语言=英文(判据=印度裔姓名族属 + 美国机构 Google Brain)`） |
+| 机构 | 论文时 Google Brain（OSDI PDF / OpenAlex 署名） |
+| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，十一作） |
+| 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**编译器 / 机器学习系统** → serves **pretrain / harness / designflow**。 |
+
+### 1161. Josh Levenberg（待跟踪（只建档）· TensorFlow 十二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Josh Levenberg（`语言=英文(判据=英语姓名族属 + 美国机构 Google Brain)`） |
+| 机构 | 论文时 Google Brain（OSDI PDF / OpenAlex 署名） |
+| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，十二作） |
+| 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**机器学习系统** → serves **pretrain / data**。 |
+
+### 1162. Rajat Monga（待跟踪（只建档）· TensorFlow 十三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Rajat Monga（`语言=英文(判据=印度裔姓名族属 + 美国机构 Google Brain)`） |
+| 机构 | 论文时 Google Brain（OSDI PDF / OpenAlex 署名） |
+| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，十三作） |
+| 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**机器学习系统 / 开源框架** → serves **pretrain / data / harness**。 |
+
+### 1163. Sherry Moore（待跟踪（只建档）· TensorFlow 十四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sherry Moore（`语言=英文(判据=英语姓名族属 + 美国机构 Google Brain)`） |
+| 机构 | 论文时 Google Brain（OSDI PDF / OpenAlex 署名） |
+| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，十四作） |
+| 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**机器学习系统** → serves **pretrain / data**。 |
+
+### 1164. Derek G. Murray（待跟踪（只建档）· TensorFlow 十五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Derek G. Murray（`语言=英文(判据=英语姓名族属 + 美国机构 Google Brain)`） |
+| 机构 | 论文时 Google Brain（OSDI PDF / OpenAlex 署名） |
+| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，十五作） |
+| 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**机器学习系统 / 分布式训练** → serves **pretrain / data / harness**。 |
+
+### 1165. Benoit Steiner（待跟踪（只建档）· TensorFlow 十六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Benoit Steiner（`语言=英文(判据=法语姓名族属 + 美国机构 Google Brain；英文兜底)`） |
+| 机构 | 论文时 Google Brain（OSDI PDF / OpenAlex 署名） |
+| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，十六作） |
+| 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**编译器 / 图执行优化** → serves **pretrain / harness / designflow**。 |
+
+### 1166. Paul Tucker（待跟踪（只建档）· TensorFlow 十七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Paul Tucker（`语言=英文(判据=英语姓名族属 + 美国机构 Google Brain)`） |
+| 机构 | 论文时 Google Brain（OSDI PDF / OpenAlex 署名） |
+| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，十七作） |
+| 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**机器学习系统** → serves **pretrain / data**。 |
+
+### 1167. Vijay Vasudevan（待跟踪（只建档）· TensorFlow 十八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Vijay Vasudevan（`语言=英文(判据=印度裔姓名族属 + 美国机构 Google Brain)`） |
+| 机构 | 论文时 Google Brain（OSDI PDF / OpenAlex 署名） |
+| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，十八作） |
+| 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**分布式训练系统** → serves **pretrain / harness / zhulong**。 |
+
+### 1168. Pete Warden（待跟踪（只建档）· TensorFlow 十九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Pete Warden（`语言=英文(判据=英语姓名族属 + 美国机构 Google Brain)`） |
+| 机构 | 论文时 Google Brain（OSDI PDF / OpenAlex 署名） |
+| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，十九作） |
+| 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**端侧 ML / 高效推理** → serves **pretrain / vision / data**。 |
+
+### 1169. Martin Wicke（待跟踪（只建档）· TensorFlow 二十作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Martin Wicke（`语言=英文(判据=德语姓名族属 + 美国机构 Google Brain；英文兜底)`） |
+| 机构 | 论文时 Google Brain（OSDI PDF / OpenAlex 署名） |
+| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，二十作） |
+| 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**机器学习系统** → serves **pretrain / data**。 |
+
+### 1170. Xiaoqiang Zheng（待跟踪（只建档）· TensorFlow 二十二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xiaoqiang Zheng（`语言=英文(判据=英文论文署名 + 美国机构 Google Brain；姓名族属未作母语判据)`） |
+| 机构 | 论文时 Google Brain（OSDI PDF / OpenAlex 署名） |
+| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，二十二作/末位） |
+| 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**分布式机器学习系统 / 性能** → serves **pretrain / zhulong**。 |

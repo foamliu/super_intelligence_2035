@@ -9,6 +9,8 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
+**本轮快照（r442）**：累计 **926** 条（**r442 · 2026-12-17 09:0x +3 → 926**（承接 r441 的 #921–#923 = 923；B 轨补「UNIX 快速文件系统 / 忆阻器物理实现 / TensorFlow 数据流分布式机器学习系统」三处真空白）：#924 A Fast File System for UNIX〔Marshall Kirk McKusick · William N. Joy · Samuel J. Leffler · Robert S. Fabry〕`10.1145/989.990`（OA **867** / CR **367** / S2 **877**，ACM TOCS 2(3):181–197，1984；更灵活的分配策略 + 顺序访问数据聚集 + 双块大小 + 最高 10× 吞吐；advisory locks / 跨文件系统命名空间 / 长文件名 / 资源管理控制；摘要已核；data/harness/zhulong/designflow/pretrain）· #925 The missing memristor found〔Dmitri B. Strukov · Gregory S. Snider · Duncan R. Stewart · R. Stanley Williams〕`10.1038/nature06932`（OA **13038** / CR **11071** / S2 **10315**，Nature 453(7191):80–83，2008；固体电子与离子输运在外部偏压耦合导致纳米尺度忆阻/忆阻效应 + TiO2 交叉点开关 + 滞回 I–V；PubMed 摘要已核；data/designflow/harness/zhulong/pretrain）· #926 TensorFlow: A system for large-scale machine learning〔Martín Abadi 等 22 人〕`10.48550/arxiv.1605.08695`（OA **23060** / CR 404 未收录 / S2 429 未取得，OSDI '16 pp. 265–283，2016；数据流图表示计算/共享状态/变更操作 + 跨机器跨设备映射含 CPU/GPU/TPU + 相较 parameter server 的灵活性 + 真实应用性能；arXiv + USENIX PDF 摘要已核；pretrain/data/harness/zhulong/designflow/vision）；本轮归属：data +3 · harness +3 · designflow +3 · zhulong +3 · pretrain +3 · vision +1 · posttrain +0）
+
 **本轮快照（r441）**：累计 **923** 条（**r441 · 2026-12-17 06:0x +3 → 923**（承接 r440 的 #918–#920 = 920；B 轨补「自稳定分布式系统 / 分支预测策略 / 面向闪存的日志结构文件系统 F2FS」三处真空白，均非 arXiv、条目级查重 0 命中）：#921 Self-stabilizing systems in spite of distributed control〔Edsger W. Dijkstra〕`10.1145/361179.361202`（OA **2393** / CR **1604** / S2 **2338**，CACM 17(11):643–644，1974；松散耦合循环顺序进程 + 保持「系统处于合法状态」不变式 + 违规前测试允许/延迟 + 公共存储互斥访问记录当前系统状态；摘要已核；harness/designflow/zhulong/data）· #922 A Study of Branch Prediction Strategies〔James E. Smith〕`10.1145/285930.285980`（OA **409** / CR **170** / S2 **24**〔均为 1998 25-year ISCA selected papers 重印版记录，原 ISCA 1981；按开创范式/方法论常青收〕，重印版 pp. 202–215，1998；条件分支指令造成性能损失 + 在实际结果已知前预测分支结果并预取/译码/发射后续指令 + 用指令 trace 数据分析既有策略并提出低成本更准更灵活新方法；摘要已核；harness/designflow/zhulong/pretrain）· #923 F2FS: A New File System for Flash Storage〔Changman Lee · Dongho Sim · Joo-Young Hwang · Sangyeun Cho〕`USENIX FAST '15 pp. 273–286`（OA **555** / CR 未收录〔USENIX 无 DOI〕/ S2 未取得〔429〕，2015；构建于 append-only logging 的 Linux 闪存文件系统 + 数据结构/算法/性能 + 移动端较 EXT4 合成负载最高 3.1×〔iozone〕/2×〔SQLite〕、真实负载最多 −40% 时间、服务器端 SATA SSD 最高 2.5× / PCIe SSD 1.8×；PDF 已取核摘要；data/harness/zhulong/designflow/pretrain）；本轮归属：harness +3 · designflow +3 · zhulong +3 · data +3 · pretrain +2 · posttrain +0 · vision +0）
 
 **本轮快照（r440）**：累计 **920** 条（**r440 · 2026-12-17 03:0x +3 → 920**（承接 r439 的 #915–#917 = 917；B 轨补「组合问题归约与 NP-完全性 / 程序验证时序逻辑 / 通信顺序进程 CSP」三处真空白，均非 arXiv、OpenAlex + Crossref 双源被引 + DOI（Karp/CSP 的 S2 DOI 直达 404；Karp 搜索 429，如实标）、条目级查重 0 命中）：#918 Reducibility among Combinatorial Problems〔Richard M. Karp〕`10.1007/978-1-4684-2001-2_9`（OA **15637** / CR **6783** / S2 未取得，Complexity of Computer Computations pp. 85–103，1972；覆盖/匹配/装箱/路由/指派/排序等问题在多项式归约下等价——要么都有多项式界算法要么都没有；Springer 摘要已核；designflow/harness/zhulong/data/pretrain）· #919 The Temporal Logic of Programs〔Amir Pnueli〕`10.1109/SFCS.1977.32`（OA **7618** / CR **3475** / S2 **1527**，FOCS 1977 pp. 46–57，1977；顺序与并行程序的统一验证方法 + 时间推理两套形式系统〔间歇断言 / 改造 tense logic Kb〕；摘要已核；designflow/harness/zhulong）· #920 Communicating Sequential Processes〔C. A. R. Hoare〕`10.1145/359576.359585`（OA **5312** / CR **3577** / S2 未取得，CACM 21(8):666–677，1978；输入/输出为基本原语 + 并行组合的通信顺序进程 + Dijkstra guarded command；摘要已核；harness/designflow/zhulong/data）；本轮归属：designflow +3 · harness +3 · zhulong +3 · data +2 · pretrain +1 · posttrain +0 · vision +0）
@@ -15051,3 +15053,48 @@
 | 与我们工作的关系 | **data（主 · 采集/缓存/日志的日志结构化存储与闪存寿命/写放大口径）/ harness（主 · 长时 agent 轨迹与产物 append-only 持久化、checkpoint 与恢复；日志落盘成本单列）/ zhulong（主 · 成本报告把写放大/GC/持久化开销与有效工作分开）/ designflow（次 · 涉及文件系统/日志/持久化的题，断言 durability 与 append-only 语义）/ pretrain（次 · checkpoint/数据集 IO 与写带宽预算）**。<b>动作</b>：① 落盘/存储类评测报写放大与 GC 开销，不只报吞吐；② 长时 harness 采用 append-only 日志 + checkpoint，验证崩溃恢复；③ 引用 F2FS 时注明 v1/FAST '15 结果与具体基线（EXT4、iozone/SQLite、移动/服务器配置）。 |
 | 首次收录 | **2026-12-17**（r441 · 06:0x） |
 | 核验状态 | OpenAlex **`200`**（555；FAST '15 pp. 273–286；2015；4 作者；摘要已核）+ Crossref 无匹配 DOI（USENIX 会议论文集未以 DOI 索引）+ Semantic Scholar **`429`**（未取得，如实标）+ USENIX PDF **`200`** / 1,137,980 B / 15 页 / `%PDF-1.6` / `pdftotext` 可解析（摘要与 3.1×/2×/40%/2.5×/1.8× 已核）；无 arXiv；条目级查重 0（`F2FS` / `Flash Storage` 均 0 命中）。 |
+
+## 924. A Fast File System for UNIX（McKusick 等 · UNIX 文件系统分配策略与吞吐重实现）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | A fast file system for UNIX（OpenAlex 题名小写 `A fast file system for UNIX`） |
+| 作者（前 3） | Marshall Kirk McKusick · William N. Joy · Samuel J. Leffler（共 **4** 位：+ Robert S. Fabry；论文时 University of California, Berkeley〔CSRG；机构未逐字核〕） |
+| 年份 | **1984** |
+| 会议 / 期刊 | **ACM Transactions on Computer Systems (TOCS)** 2(3):181–197（1984-08；DOI `10.1145/989.990`） |
+| 被引数 | **867**（OpenAlex `200`，查询日 **2026-12-17**；Crossref **367**；Semantic Scholar **877**）— 按 OpenAlex/S2 ≥500 收录（禁跨源比较） |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1145/989.990> |
+| 一句话贡献 | 据 OpenAlex 摘要（已核）：重实现 UNIX 文件系统，采用更灵活的**分配策略**（更好的引用局部性、可适配多类外设与处理器特性）显著提高吞吐；**顺序访问的数据块聚集存放**并支持**两种块大小**（大文件快、又不浪费小文件空间）；文件访问速率可达传统 UNIX 文件系统的 **10×**；并增加程序员接口增强：文件 **advisory locks**、跨文件系统的命名空间扩展、**长文件名**、资源使用的管理控制。 |
+| 与我们工作的关系 | **data（主 · 存储布局/分配策略与顺序局部性、双块大小权衡；采集缓存与产物落盘的吞吐与空间口径）/ harness（主 · agent 运行轨迹/产物的文件访问模式、advisory locks、长文件名与资源用量控制）/ zhulong（主 · 成本报告把吞吐与空间浪费分开；文件系统基准须写清 block size/layout 与基线）/ designflow（次 · 涉及文件系统/日志/持久化的题，断言接口语义与资源控制）/ pretrain（次 · 数据集/checkpoint IO 与局部性优化）**。<b>动作</b>：① 报告 IO 加速时写明块大小/布局与对照基线（传统 UNIX FS），不只报单一吞吐数字；② 长时 agent 产物存储采用顺序聚集与合适的块大小，同时记录空间放大；③ 文件系统相关题型将 advisory lock、长文件名、跨 FS 命名空间列为显式语义断言。 |
+| 首次收录 | **2026-12-17**（r442 · 09:0x） |
+| 核验状态 | OpenAlex **`200`**（867；ACM TOCS 2(3):181–197；1984-08；4 作者；摘要已核）+ Crossref **`200`**（367；1984-08；pp. 181–197；4 作者）+ Semantic Scholar **`200`**（877；TOCS 1984；摘要被出版方隐去）+ DOI；无 arXiv；**PDF 未取**（ACM 付费墙）；条目级查重 0（`Fast File System` 0 命中；MapReduce/FFS 无重复）。 |
+
+## 925. The missing memristor found（Strukov 等 · 忆阻器物理实现与 TiO2 交叉点开关）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | The missing memristor found |
+| 作者（前 3） | Dmitri B. Strukov · Gregory S. Snider · Duncan R. Stewart（共 **4** 位：+ R. Stanley Williams；论文时均 HP Labs, Palo Alto, California） |
+| 年份 | **2008** |
+| 会议 / 期刊 | **Nature** 453(7191):80–83（2008-05-01；DOI `10.1038/nature06932`） |
+| 被引数 | **13038**（OpenAlex `200`，查询日 **2026-12-17**；Crossref **11071**；Semantic Scholar **10315**）— ≥500（禁跨源比较） |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1038/nature06932> |
+| 一句话贡献 | 据 PubMed 摘要（已核，PMID 18451858）：1971 年 Chua 从对称性论证预言的第四种基本无源元件 memristor（memory resistor）此前无可用物理模型或实例；本文以简单解析例子证明——在**固体电子输运与离子输运在外部偏压下耦合**的纳米尺度系统中，忆阻（memristance）自然出现；这为理解许多涉及带电原子/分子运动的纳米尺度器件的滞回 I–V 行为奠定基础，特别是某些 **TiO2（titanium dioxide）交叉点开关**（另有 2009 年 Erratum `10.1038/nature08166`）。 |
+| 与我们工作的关系 | **data（主 · 新型非易失存储/忆阻器件、状态变量与保持特性；存储评测须列器件表征口径）/ designflow（主 · 紧凑器件模型与电路级验证；滞回 I–V 与混合信号断言；区分解析忆阻耦合与其他滞回/丝状开关）/ harness（次 · 器件模型/仿真结论的证据与不确定性报告）/ zhulong（次 · 成本/能耗主张须绑定器件表征与工作条件）/ pretrain（次 · 存储层级/器件参数假设须可追溯）**。<b>动作</b>：① 任何基于 memristor/RRAM 的存储或存内计算收益，必须同时报告器件表征集（非线性、保持、耐久、sneak-path）而非只报密度；② 引用时区分“解析忆阻耦合”与其它滞回/丝状机制，不混为同一证据；③ 紧凑模型/电路检查至少覆盖状态变量与 `R_on`/`R_off`、边界运动/漂移假设的敏感性。 |
+| 首次收录 | **2026-12-17**（r442 · 09:0x） |
+| 核验状态 | OpenAlex **`200`**（13038；Nature 453(7191):80–83；2008-04-30；4 作者；摘要字段为空）+ Crossref **`200`**（11071；2008-05-01；pp. 80–83）+ Semantic Scholar **`200`**（10315；Nature 2008）+ PubMed **PMID 18451858** 摘要已核 + Nature 页面 meta description 已核；无 arXiv；**PDF 未取**（订阅/闭源）；条目级查重 0（`Memristor` 0 命中）。 |
+
+## 926. TensorFlow: A system for large-scale machine learning（Abadi 等 · 数据流图分布式机器学习系统）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | TensorFlow: A system for large-scale machine learning（arXiv 题名小写 `TensorFlow: A system for large-scale machine learning`；OpenAlex 题名 `TensorFlow: A system for large-scale machine learning`） |
+| 作者（前 3） | Martín Abadi · Paul Barham · Jianmin Chen（共 **22** 位：+ Zhifeng Chen · Andy Davis · Jeffrey Dean · Matthieu Devin · Sanjay Ghemawat · Geoffrey Irving · Michael Isard · Manjunath Kudlur · Josh Levenberg · Rajat Monga · Sherry Moore · Derek G. Murray · Benoit Steiner · Paul Tucker · Vijay Vasudevan · Pete Warden · Martin Wicke · Yuan Yu · Xiaoqiang Zheng；均 Google Brain〔OpenAlex/PDF 署名〕） |
+| 年份 | **2016** |
+| 会议 / 期刊 | **12th USENIX Symposium on Operating Systems Design and Implementation (OSDI '16)** pp. 265–283（2016-11-02–04，Savannah, GA, USA；USENIX；无 OSDI 会议 DOI）｜**arXiv `1605.08695`**（v2，2016-05-31；arXiv DOI `10.48550/arXiv.1605.08695`） |
+| 被引数 | **23060**（OpenAlex `200`，查询日 **2026-12-17**；Crossref **404** 未收录〔arXiv DOI 不在 Crossref〕；Semantic Scholar **429** 未取得）— ≥500（禁跨源比较） |
+| arXiv / DOI | arXiv <https://arxiv.org/abs/1605.08695> ｜ USENIX PDF <https://www.usenix.org/system/files/conference/osdi16/osdi16-abadi.pdf> ｜ DOI <https://doi.org/10.48550/arXiv.1605.08695> |
+| 一句话贡献 | 据 arXiv 摘要与 OSDI PDF（均已核）：TensorFlow 是运行在大规模、异构环境中的机器学习系统；用**数据流图**表示计算、共享状态与变更该状态的操作；把图节点映射到集群多机器、机内多计算设备（多核 CPU、通用 GPU 与定制 ASIC（TPU））；相较此前把共享状态管理内置的 **parameter server** 设计，给开发者更大灵活性以试验新优化与训练算法；支持多种应用（尤其深度神经网络训练与推理），已在 Google 多项服务生产使用、开源并被广泛用于 ML 研究；论文给出数据流模型并与既有系统对比及真实应用性能。 |
+| 与我们工作的关系 | **pretrain（主 · 分布式数据流执行/设备放置、同图训练与推理、吞吐口径）/ data（主 · 输入管线与共享状态变更；数据流可复现性）/ harness（主 · 运行时/工具执行模型与确定性重放；记录图版本与设备放置）/ zhulong（主 · 成本报告区分建图/执行/IO 与设备异构，不能只报 wall-clock）/ designflow（次 · 流程图/工具链编排与执行语义）/ vision（次 · 多设备/大规模多模态训练的执行与放置）**。<b>动作</b>：① 分布式训练/评测基准须报告图/设备放置与共享状态变更是否显式；② 分别计建图、执行、IO 时间，不用总 wall-clock 冒充计算收益；③ 需要确定性重放的 agent harness 记录图版本、设备放置与并发设置；④ 引用时注明 OSDI '16 版与 arXiv 1605.08695 的口径（arXiv comment 18 页 9 图；OSDI PDF 21 页含封面）。 |
+| 首次收录 | **2026-12-17**（r442 · 09:0x） |
+| 核验状态 | OpenAlex **`200`**（23060；2016-05-27；OSDI '16 pp. 265–283；22 作者；摘要已核）+ Crossref **`404`**（arXiv DOI 不在 Crossref；USENIX 无 DOI）+ Semantic Scholar **`429`**（未取得，如实标）+ arXiv API **`200`**（`published` 2016-05-27T15:49:50Z / `updated` 2016-05-31T19:46:10Z；primary cs.DC；comment 18 pages 9 figures）+ USENIX PDF **`200`** / 2,238,795 B / 21 页 / `%PDF-1.6` / `pdftotext` 可解析（摘要与作者/机构已核）；条目级查重 0（`TensorFlow` 仅见于 Horovod 条目正文提及，无独立条目）。 |
