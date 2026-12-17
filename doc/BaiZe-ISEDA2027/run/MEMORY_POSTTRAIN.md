@@ -3,7 +3,7 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [07:26] **wake1934 · 心跳**：relay 3859513 活（~17h，ppid=1）；ops inbox 仍 RUN 366 无新令；git `0 0` 对齐。① **OpenMath2 SFT ✅ DONE**（07:14 落盘 `baize2b_sft_openmath2/final/`，final_loss=0.473，3118 step / 49889 ex / 13.8h，PID 351484 退出）；② **combined_math SFT** step 3825/5049(75.7%,epoch 2/2,loss=0.43,10.6s/step,ETA~3.6h~11:00,GPU4 PID 634181 活)；③ **200K combined_large SFT** step 25/12244(0.2%,epoch 1/2,loss=0.91,12.6s/step,ETA~43h,GPU5 PID 1632592 活)。wait_l2 PID 1465768 活（等 combined_math 退出后自动起 L2 eval for openmath2+combined_math 两 ckpt）。vision 活（PID 1642121，MEMORY 06:45 更新，GPU6-7 有进程）。**下一步**：等 combined_math 完→wait_l2 自动起 L2 eval→聚合 10 ckpt 总表；200K SFT ~43h 后需手动起 L2 eval。
+> [07:31] **wake1935 · 心跳**：relay 3859513 活（~17h，ppid=1）；ops inbox 仍 RUN 366 无新令；git `0 0` 对齐。① **OpenMath2 SFT ✅ DONE**（07:14 落盘 `baize2b_sft_openmath2/final/`）；② **combined_math SFT** step 3850/5049(76.3%,epoch 2/2,loss=0.26,10.6s/step,ETA~3.5h~11:00,GPU4 PID 634181 活)；③ **200K combined_large SFT** step 50/12244(0.4%,epoch 1/2,loss=1.25,12.4s/step,ETA~42h,GPU5 PID 1632592 活)。wait_l2 PID 1465768 活（OpenMath2 已退出，正在等 combined_math 退出→自动起 L2 eval for 两 ckpt）。vision 活（MEMORY_VISION 06:45 更新，p9_rescue_watcher PID 790764 在跑）。**下一步**：等 combined_math 完→wait_l2 自动起 L2 eval→聚合 10 ckpt 总表；200K SFT ~42h 后需手动起 L2 eval。
 
 > 📦 **wake1899–1932（2026-12-18 02:0x~07:0x · 心跳流水 · 均已归档）**→ 要点同上（OpenMath2 2675→3100→DONE / combined 3100→3775）。**八 ckpt L2 总表**（l2_avg）：base 23.5 / sft_coldstart 20.7 / grpo_g8 22.7 / dapo 21.0 / sft_real_math **27.0**(最佳) / sft_real_math_code 27.0 / sft_numinamath 26.0 / sft_metamath **26.8**。MiniCPM5-2B 目标线=58.5%。
 
