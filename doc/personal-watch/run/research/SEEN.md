@@ -5839,3 +5839,8 @@
 | 2026-12-17 | 2612.25069 | AnchorOpt: Structured Runtime Optimization in Agent Harnesses | cs.AI | 收录 |
 | 2026-12-17 | 2612.23474 | LLM Tool Use over MCP: Tool-Level Experience and Cross-Server Interoperability in Engineering Design | cs.SE | 收录 |
 | 2026-12-17 | 2612.23876 | Graph-Looped Transformer | cs.LG | 收录 |
+| 2026-12-18 | 2612.27211 | Unit Tests for Circuit Boards: Closing the Feedback Loop for AI Hardware Design | cs.AI | 收录 |
+| 2026-12-18 | 2612.27088 | Exploring Natural Language Interfaces for Storage Systems | cs.OS | 收录 |
+| 2026-12-18 | 2612.25663 | NavRSI: Navigating Multi-Objective Recursive Self-Improvement of Agent Harnesses | cs.AI | 收录 |
+| 2026-12-18 | 2612.26952 | Not All Dot Products Are Equal: The Hidden MMA Arithmetic Design Space Drives Cross-Architecture LLM Inference Gaps | cs.AR | 收录 |
+| 2026-12-18 | 2612.24687 | Breaking the Orchestration Monoculture: Training Generalizable LLM Agents via Multi-Orchestration RL | cs.LG | 收录 |

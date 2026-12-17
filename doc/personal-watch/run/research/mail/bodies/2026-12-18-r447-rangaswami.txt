@@ -1,0 +1,13 @@
+Dear Professor Rangaswami,
+
+I am Yang Liu, a researcher focused on LLM-agent systems and evaluation; my page is https://foamliu.github.io/.
+
+I read your NLSB paper with interest, especially the implementation-independent conversational protocol over 200 CRUD test cases and its same/fresh-conversation checks. Three questions would help our work on agent memory:
+
+1) How does the protocol distinguish an underspecified natural-language storage request (e.g., ambiguous overwrite or delete) from an implementation failure, and should such cases be scored separately from literal-scoring passes?
+2) In your reference-implementation results, which failure mode dominates: requested state changes not applied, unaffected information lost, or cross-conversation retrieval failure? Is the low Delete pass rate driven mainly by intent ambiguity or stale state?
+3) For an agent-memory benchmark that must be reproducible, what minimal transcript and storage-state snapshot would you require per case beyond the 200 public test cases?
+
+Thank you for any guidance you can share.
+Best regards,
+Yang Liu

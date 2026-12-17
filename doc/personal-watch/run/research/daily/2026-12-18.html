@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>论文观察日报 · 2026-12-18 · research 线</title>
+<style>
+  :root { --primary:#0b3d6e; --accent:#1f6feb; --bg:#f6f8fa; --card:#fff; --border:#d0d7de; --text:#1f2328; --muted:#59636e; --ok:#1a7f37; --warn:#9a6700; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+         color:var(--text); background:var(--bg); line-height:1.72; font-size:15px; }
+  .wrap { max-width:980px; margin:0 auto; padding:30px 20px 80px; }
+  header.hero { background:linear-gradient(135deg,#0b3d6e 0%,#1f6feb 100%); color:#fff; border-radius:14px;
+                padding:26px 30px; margin-bottom:20px; box-shadow:0 8px 24px rgba(11,61,110,.18); }
+  header.hero h1 { margin:0 0 7px; font-size:24px; }
+  header.hero .sub { font-size:14px; opacity:.95; }
+  header.hero .meta { margin-top:10px; font-size:13px; opacity:.92; }
+  .note { background:#fff8ef; border:1px solid #f0d9b5; border-left:4px solid #9a6700; border-radius:8px;
+          padding:10px 16px; font-size:13px; color:#6a4a00; margin-bottom:18px; }
+  h3.sec { color:var(--primary); border-bottom:2px solid #d8e3ef; padding-bottom:6px; margin:30px 0 16px; font-size:18px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px 20px; margin:14px 0;
+          box-shadow:0 1px 3px rgba(0,0,0,.04); }
+  .card h2 { font-size:16.5px; margin:0 0 10px; color:var(--primary); line-height:1.5; }
+  table.kv { border-collapse:collapse; width:100%; font-size:14px; }
+  table.kv th, table.kv td { border:1px solid var(--border); padding:8px 11px; text-align:left; vertical-align:top; }
+  table.kv th { width:112px; background:#eef3f8; color:var(--primary); font-weight:600; white-space:nowrap; }
+  table.lines { border-collapse:collapse; width:100%; font-size:14px; }
+  table.lines th, table.lines td { border:1px solid var(--border); padding:8px 11px; text-align:left; vertical-align:top; }
+  table.lines th { background:#eef3f8; color:var(--primary); font-weight:600; }
+  a { color:var(--accent); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .tag { display:inline-block; padding:1px 8px; border-radius:999px; font-size:12.5px; background:#e8f0fe; color:#1a4d8f; }
+  .tag.sci { background:#eef7ee; color:#1a7f37; }
+  .tag.b { background:#f3eefc; color:#6f42c1; }
+  ul { margin:8px 0 4px 20px; padding:0; }
+  li { margin:4px 0; }
+  .small { font-size:13.5px; color:var(--muted); }
+  code { background:#f0f3f6; padding:1px 5px; border-radius:4px; font-size:13px; }
+  details { border:1px dashed var(--border); border-radius:10px; padding:8px 14px; margin:12px 0; background:#fbfcfe; }
+  details summary { cursor:pointer; font-weight:600; color:var(--primary); }
+  footer { margin-top:36px; padding-top:14px; border-top:1px solid var(--border); color:var(--muted); font-size:12.5px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <h1>论文观察日报 · 2026-12-18</h1>
+  <div class="sub">research 线 · 双轨（A 最新论文 50% / B 经典论文 50%）· <b>r447（00:00 时窗 · 新日额度重置）</b> · A 轨一次收满 5/5 · B 轨 +3 → 941</div>
+  <div class="meta">今日进度：A 轨 <b>5 / 5</b> ｜ B 轨 <b>+3 → 941</b>（r447 #939–#941）｜ 发信 <b>376</b>（r447 +2：#377 Renjie Zhao / #378 Raju Rangaswami；今日 2/12）｜ 回信 <b>0 新</b>（IMAP INBOX 112；退信 27）｜ 作者网 <b>1235</b>（X 251）</div>
+  <div class="meta">数据源：arXiv API（<code>export.arxiv.org</code>，15/15 查询 <code>HTTP 200</code> + XML + 真实 <code>published</code>；window 72h，kept 238 / dropped 326）+ OpenAlex / Crossref / Semantic Scholar（#939 DPLL 三源 <code>200</code>，CR 摘要已核；#940 Ray OA 2044 / S2 1922 / CR 未收录〔USENIX 无 DOI〕+ arXiv API/PDF <code>200</code> + USENIX 页确认 OSDI 2018 pp.561–577；#941 Memory Networks OA 1630 / S2 1986 / CR 未收录〔arXiv 无传统 DOI〕+ arXiv API/PDF <code>200</code>）· 生成时间：2026-12-18 00:1x CST ｜ 共 5 篇 A 轨推荐 + 3 篇 B 轨经典</div>
+</header>
+<div class="note">⚠️ <b>推荐 = 待读线索，非结论</b>。所有论文数字均为<b>作者自报</b>，本线<b>未复现</b>；A 轨每条 abs 均实测 <code>HTTP 200</code> + XML + 真实 <code>published</code>（铁律「200 ≠ 有料」）；PDF 已下载 v1 并以 <code>pdftotext</code> 抽取核对摘要/数字。B 轨被引数 OpenAlex / Crossref / Semantic Scholar 三源（S2 记年异常已如实标），查询日 2026-12-17/18，禁跨源比较。图/数字引用请注明原论文出处；本轮无原图转载。</div>
+
+<h3 class="sec">A 轨 · 今日推荐（5 / 5）</h3>
+
+<div class="card">
+  <h2>1. Unit Tests for Circuit Boards: Closing the Feedback Loop for AI Hardware Design</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>提出 <b>PCBUnit</b>：给电路板设计加单元测试的 harness。把数据手册/标准中的失效模式与限值写成每个器件按 physics category 建的 cell；agent 填失效模式与引用限值，仿真读数携带由 harness 计算的误差带；仿真不能判定的转为安全 bench step；写仿真的 agent 不能自评读数。15 块开源板上检查零件 <b>2.8×</b>（全部 1,440 个）、来自已验证仿真器的 verdict <b>25×</b>、bench plan 剩余风险 <b>0.1%</b>（对比 82%），且无可能损坏板子的步骤。</td></tr>
+    <tr><th>作者/机构</th><td>Ruirong Huang · Zhe Ou · Jienan Chen · Zihan Wang · Renjie Zhao（Johns Hopkins University；Zihan Wang 为 Abaka AI）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-16（v1；17 页）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.AI</code>（cs.AI / cs.AR / cs.SE）· <span class="tag">借鉴</span> <span class="tag sci">科普</span> · PCB 检查 / 误差带 / 独立判分 / agent harness</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.27211v1">arxiv.org/abs/2612.27211</a>（更多信息：<a href="https://hopwinslab.com/project/2027-MobiSys-PCBUnit">hopwinslab.com/project/2027-MobiSys-PCBUnit</a>）</td></tr>
+    <tr><th>推荐理由</th><td>直接服务 <b>designflow / zhulong / harness</b>：①「限值来自 datasheet + 引用页，误差带与 verdict 由 harness 计算、agent 不能自评」是防判分被代理指标绕过的直接样板；② satisfied / violated / <b>not yet known</b> 三态 + 安全 bench step，可借作 EDA 造题中「无法判定不得猜 pass」的断言结构；③ 报告 2.8× parts / 25× validated-simulator verdicts / 风险估计口径，可作为判分覆盖度与风险分账表；④ 作者自报、未复现，复现需对齐 board 集、simulator 与 datasheet 版本。</td></tr>
+  </table>
+  <details class="news-ready">
+    <summary>📰 news_ready · 可发头条</summary>
+    <ul>
+      <li><b>大众标题</b>：AI 自己画电路板，也得先过「单元测试」</li>
+      <li><b>一句话事实</b>：研究提出 PCBUnit，把数据手册限值变成电路板单元测试，由 harness 计算误差带并判分；15 块开源板上检查零件 2.8×、验证仿真器 verdict 25×，bench plan 风险从 82% 降到 0.1%。</li>
+      <li><b>可用数字</b>：2.8× parts → arXiv 摘要；1,440 parts → PDF §1/§?（已核 274–275 行“checked all 1,440 parts”）；25× validated-simulator verdicts → 摘要；0.1% vs 82% → 摘要；15 open-source boards → 摘要（均为作者自报，未复现）</li>
+      <li><b>配图</b>：论文内可用图 1 张（Figure 4：HackRF One 天线误差带示意；原 PDF 页码待逐页核）</li>
+      <li><b>一手信源</b>：arXiv:2612.27211（Huang, Ou, Chen, Wang, Zhao）<a href="https://arxiv.org/abs/2612.27211">https://arxiv.org/abs/2612.27211</a></li>
+      <li><b>话题点</b>：AI 帮人设计硬件，最大担忧之一是「错了但看不出来」；把数据手册变成可执行单元测试是对这个担忧的直接回应。</li>
+      <li><b>不适合发的理由</b>：数字均为小规模开源板基准与作者自报，尚无独立复现。</li>
+    </ul>
+  </details>
+</div>
+
+<div class="card">
+  <h2>2. Exploring Natural Language Interfaces for Storage Systems</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>提出 <b>NLSB</b>（Natural Language Storage Benchmark）：<b>200</b> 个合成 CRUD 测试用例 + 实现无关的会话协议，检查信息创建/检索、请求状态变更，以及会话内（same）与跨会话（fresh）未受影响信息的保留；每个 CRUD 类 50 例。九个 reference configurations 无配置通过全部 200 例：Hermes literal <b>55.5–72.0%</b> / AI review <b>84.8–94.8%</b>；direct LLM 在 AI review <b>46.5–58.7%</b>（AIOS 22.2–42.2%）；Delete 几乎处处最低（Hermes+GPT mini literal 56.0%），direct LLM 与 AIOS 在 fresh-conversation 用例上均 <b>0%</b>。</td></tr>
+    <tr><th>作者/机构</th><td>Yanzhao Wu · Raju Rangaswami（Florida International University）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-16（v1）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.OS</code>（cs.OS / cs.AI / cs.CL）· <span class="tag">借鉴</span> · 自然语言存储接口 / CRUD / 会话协议 / 评测基准</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.27088v1">arxiv.org/abs/2612.27088</a></td></tr>
+    <tr><th>推荐理由</th><td>服务 <b>harness / data / zhulong / designflow</b>：① 给出「意图 → 可观察存储要求」的实现无关断言（same/fresh 会话、create/read/update/delete 分组），可直接借作 agent memory / 持久化类题的判分结构；② Delete 最低、fresh-conversation 0% 说明「不被要求改的信息保留」与跨会话检索是独立失败面；③ literal scoring 与 AI review 两套判分分列，提醒 zhulong 报告口径不要混表；④ 作者自报、未复现。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>3. NavRSI: Navigating Multi-Objective Recursive Self-Improvement of Agent Harnesses</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>提出 <b>NavRSI</b>：面向 LLM agent harness 的多目标递归自改进闭环框架。用不断演化的 <b>Pareto frontier</b> 动态引导搜索（补落后目标 + 探索欠覆盖权衡区），<b>NavSkill</b> 从历史成功/失败蒸馏逐目标经验、指导对 5 个可编程 hook（system-prompt / context / pre-tool / post-tool / final-answer）的定向修改并保持已有增益；在 <b>4</b> 个 agent benchmark × <b>5</b> 个 backbone（Qwen/DeepSeek 等模型族）、匹配优化 token budget 下，best-harness 总分与 Pareto 超体积优于代表基线，并具跨 benchmark 泛化与对 proposer/harness 变化的稳健性。</td></tr>
+    <tr><th>作者/机构</th><td>Chengzhi Liu · Zhuo Liu · Yichen Guo · Yanqing Liu · Yuxiang Lai · Zhen Zhang · Xin Yu · Yuzhe Yang · Xin Eric Wang（UCSB / Emory / UC Santa Cruz / University of Pennsylvania）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-16（v1）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.AI</code>（cs.AI / cs.CL）· <span class="tag">借鉴</span> · agent harness / 递归自改进 / 多目标 Pareto / hook 优化</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.25663v1">arxiv.org/abs/2612.25663</a></td></tr>
+    <tr><th>推荐理由</th><td>服务 <b>harness / zhulong / posttrain / designflow</b>：① 把「改 harness 不改权重」的搜索方向与修改动作分开（Pareto navigation 决定 where，NavSkill 指导 how），可直接对齐我们的 harness 优化实验记录；② 明确 5 个可编程 hook 与多目标（task utility / safety / token consumption / tool-call cost），提醒评测必须报 token 与工具成本；③ 强调 matched optimization token budget、Pareto hypervolume、跨 benchmark 泛化与 proposer/harness 稳健性，可作 zhulong 报告口径；④ 作者自报、未复现。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>4. Not All Dot Products Are Equal: The Hidden MMA Arithmetic Design Space Drives Cross-Architecture LLM Inference Gaps</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>同一 LLM 量化到相同 Microscaling（MX）格式，在 NVIDIA Hopper 与 Blackwell 上产生不同推理结果；跨架构模拟证明仅 <b>MMA 累加微架构</b>（OCP MX 规范留作实现定义）即可造成这些确定性差异，模拟配置与原生 log-probability <b>逐位一致</b>。作者构造 bit-accurate MMA 模拟框架接入 vLLM，扫描 FP8 / MXFP4 / NVFP4 累加设计空间：iso-accuracy 阈值远低于商用精度水平；硬件综合显示 iso-accuracy 内 Pareto 配置相对商用配置面积低 <b>18.6–20.4%</b>、能耗低 <b>16.3–16.7%</b>；代码 <a href="https://github.com/IDSLab-SKKU/NADPE">IDSLab-SKKU/NADPE</a>。</td></tr>
+    <tr><th>作者/机构</th><td>Jongyeop Kim · Chaeyeon Kim · Jeongwoo Park（Sungkyunkwan University；Sookmyung Women’s University）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-16（v1；16 页 11 图；MICRO 2026 pp. 32–47）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.AR</code>（cs.AR / cs.AI）· <span class="tag">借鉴</span> · 低精度推理 / MX 格式 / MMA 累加 / 可复现性</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.26952v1">arxiv.org/abs/2612.26952</a></td></tr>
+    <tr><th>推荐理由</th><td>服务 <b>pretrain / harness / zhulong / data / vision</b>：① 低精度推理结果若不在报告里写清 GPU 型号与 MMA 累加语义，跨硬件比较可能把数值差异误判为模型能力差异；② bit-accurate 模拟 + 接 vLLM 的做法可借作评测 harness 的「可复现硬件配置」检查项；③ iso-accuracy 阈值远低于商用精度、Pareto 配置显著省面积/能耗，给出低精度设计点的具体量化口径；④ 作者自报、未复现。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>5. Breaking the Orchestration Monoculture: Training Generalizable LLM Agents via Multi-Orchestration RL</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>提出 <b>MORL</b>：RL 训练 LLM agent 时不再固定单一 orchestration（如 ReAct），而是对固定池的结构多样 orchestration 用独立 per-orchestration <b>GRPO</b> 组联合训练共享策略；进一步提出 <b>D-MORL</b>，用 Discounted-UCB 选择当前有价值的 orchestration 子集、再分配 rollout 预算并保留探索。7 个 Search QA 基准上 MORL 比匹配 rollout 的单 orchestration 基线平均 <b>+5.3 EM</b>（Bamboogle +7.8、MuSiQue +5.7），在 ALFWorld 与 WebShop 也一致提升。</td></tr>
+    <tr><th>作者/机构</th><td>Zijing Zhang · Xufang Luo · Zhiyuan He · Dongsheng Li · Yuqing Yang（Peking University；Microsoft Research Asia）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-15（v1）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.LG</code>（cs.LG / cs.AI）· <span class="tag">借鉴</span> · agent RL / orchestration / GRPO / 泛化</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.24687v1">arxiv.org/abs/2612.24687</a></td></tr>
+    <tr><th>推荐理由</th><td>服务 <b>posttrain / harness / zhulong</b>：① 把 orchestration 当作非中性的归纳偏置，提示我们 RL 训练/评测不要只固定一个 ReAct 风格 harness；② per-orchestration GRPO 组 + D-UCB 预算分配，是把多 harness 评测与 RL 预算管理的可落地组合；③ 报告 rollout-matched 基线与 OOD 子集（Bamboogle / MuSiQue），可借作 posttrain 的预注册对照表；④ 作者自报、未复现。</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">B 轨 · 经典论文（r447 +3 → 941）</h3>
+
+<div class="card">
+  <h2><span class="tag b">B</span> 939. A Machine Program for Theorem-Proving（Davis, Logemann &amp; Loveland · DPLL SAT 证明程序）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>据 Crossref 摘要（已核）+ 领域公认：论文讨论一个证明程序的编程、试运行与可能改进；该程序即 <b>Davis–Putnam–Logemann–Loveland（DPLL）</b>过程——CNF-SAT 的完备回溯搜索算法（单元传播 + 分裂），是现代 SAT 求解器以及 EDA 形式验证 / 等价检查 / 模型检验的算法底座之一。</td></tr>
+    <tr><th>作者/机构</th><td>Martin D. Davis · George W. Logemann · Donald W. Loveland（论文时均 Institute of Mathematical Sciences, New York University〔OpenAlex〕；Davis 1928–2023 已故〔Wikipedia〕）</td></tr>
+    <tr><th>年份 / 出处</th><td><b>1962</b> · Communications of the ACM, vol. 5, no. 7, pp. 394–397（1962-07）｜ DOI <a href="https://doi.org/10.1145/368273.368557">10.1145/368273.368557</a></td></tr>
+    <tr><th>被引数</th><td>OpenAlex <b>3974</b> / Crossref <b>1972</b> / Semantic Scholar <b>3772</b>（查询日 2026-12-17/18；S2 记年 2011 异常，疑重印/索引记录，已标；禁跨源比较）— ≥500</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>designflow（主 · SAT/等价检查/形式验证 checker 与可验证 oracle；实例难度与参考解口径）/ harness（主 · 验证类任务的结构不变量、timeout/失败归因）/ zhulong（主 · 求解成本、决策/冲突数与分账口径）/ data（次 · CNF 实例生成、难例分布与数据难度标签）/ pretrain（次 · 逻辑/算法背景）</b>。<b>动作</b>：① 验证类题记录求解器版本、CNF 规模、timeout 与「可满足/不可满足 + 证据（赋值/证明）」；② 报告决策数/冲突数/传播数，而非只报 PASS/FAIL；③ 与 #836 MiniSat/CDCL 明确区分：1962 DPLL 原论文 vs 2003 CDCL 实现，不混口径。</td></tr>
+    <tr><th>首次收录</th><td><b>2026-12-18</b>（r447 · 00:0x）</td></tr>
+    <tr><th>核验状态</th><td>OpenAlex <b>200</b>（3974；CACM 5(7):394–397；1962；3 作者；摘要字段为空）+ Crossref <b>200</b>（1972；CACM 5(7):394–397；1962-07；摘要 `The programming of a proof procedure is discussed in connection with trial runs and possible improvements.` 已核）+ Semantic Scholar DOI 直达 <b>200</b>（3772；记年 2011 异常已标）+ DOI；无 arXiv；<b>PDF 未取</b>（ACM `403`；OpenAlex 记录其它 location 亦未取）；条目级查重 0（`Machine Program for Theorem` / `DPLL` / `Loveland` / `Logemann` 0 命中）。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2><span class="tag b">B</span> 940. Ray: A Distributed Framework for Emerging AI Applications（Moritz 等 · 统一 task/actor 的分布式 AI 框架）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>据 arXiv/OSDI PDF（摘要已核）：面向持续与环境交互、学习的 AI 应用，提出 <b>Ray</b>——用统一接口同时表达 task-parallel 与 actor-based 计算，支持单一动态执行引擎；为满足性能需求，使用分布式调度器与分布式、容错的控制状态存储；实验展示超过 <b>1.8M tasks/s</b> 的扩展性，并在若干挑战性 RL 应用上优于已有专用系统。</td></tr>
+    <tr><th>作者/机构</th><td>Philipp Moritz · Robert Nishihara · Stephanie Wang · Alexey Tumanov · Richard Liaw · Eric Liang · Melih Elibol · Zongheng Yang · William Paul · Michael I. Jordan · Ion Stoica（共 11 人；论文时均 University of California, Berkeley〔PDF 首页/OpenAlex〕）</td></tr>
+    <tr><th>年份 / 出处</th><td><b>2018</b> · 13th USENIX Symposium on Operating Systems Design and Implementation (OSDI 2018), pp. 561–577（2018-10；ISBN 978-1-939133-08-3，USENIX 无 DOI）｜ arXiv <a href="https://arxiv.org/abs/1712.05889">1712.05889</a>（<code>published</code> 2017-12-16T01:29:49Z；<code>updated</code> 2018-09-30T03:14:16Z）</td></tr>
+    <tr><th>被引数</th><td>OpenAlex <b>2044</b> / Semantic Scholar <b>1922</b> / Crossref 未收录（USENIX 无 DOI；arXiv DataCite DOI <code>10.48550/arXiv.1712.05889</code> 非 Crossref 记录）（查询日 2026-12-17/18；禁跨源比较）— ≥500</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>pretrain（主 · 大规模训练/评测编排、动态任务图与调度开销口径）/ data（主 · 数据并行管道的任务/actor 模型与容错重放）/ harness（主 · 多工具/多 agent 并发 rollout 的调度、对象存储与失败恢复约束）/ zhulong（主 · 任务吞吐 vs 调度/存储成本分账口径）</b>。<b>动作</b>：① 并行 agent rollout 报告 tasks/s 时同时给出调度器与控制状态存储开销，不只看模型吞吐；② 失败恢复记录控制状态（scheduler/store）的 checkpoint/replay 口径，区分任务级与 actor 级重试；③ 复用 Ray 风格对象存储时记录对象大小/序列化与反序列化成本，不把它算成模型能力。</td></tr>
+    <tr><th>首次收录</th><td><b>2026-12-18</b>（r447 · 00:0x）</td></tr>
+    <tr><th>核验状态</th><td>OpenAlex <b>200</b>（2044；arXiv；2017；11 作者；摘要字段为空）+ Semantic Scholar DOI <b>200</b>（1922；OSDI；2017；摘要已核）+ Crossref 未收录（USENIX 无 DOI，已标注）+ arXiv API <b>200</b>（<code>published</code> 2017-12-16T01:29:49Z；<code>updated</code> 2018-09-30T03:14:16Z；comment = 13th USENIX OSDI 2018）+ USENIX 页面 <b>200</b>（<code>citation_firstpage</code>=561 / <code>citation_lastpage</code>=577）+ arXiv PDF <b>200</b> / 6,844,789 B / 17 页 / <code>%PDF</code> / <code>pdftotext</code> 13,108 词（摘要、>1.8M tasks/s、统一接口 task-parallel/actor、分布式调度器与容错控制状态存储已核）；条目级查重 0（<code>Ray: A Distributed</code> / <code>Moritz</code> / <code>Nishihara</code> 0 命中）。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2><span class="tag b">B</span> 941. Memory Networks（Weston, Chopra &amp; Bordes · 推理组件 + 长期记忆（可读写））</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>据 arXiv/ICLR PDF（摘要已核）：描述一类新的学习模型 <b>memory networks</b>，把推理组件与长期记忆组件结合，学习如何使用二者（长期记忆可读可写、用于预测）；在 QA 中该长期记忆相当于动态知识库、输出文本回答；在大型 QA 任务和模拟世界生成的更复杂 toy task 上评估，后者展示通过串联多个 supporting sentences 完成需要理解动词意图的推理。</td></tr>
+    <tr><th>作者/机构</th><td>Jason Weston · Sumit Chopra · Antoine Bordes（共 3 人；Facebook AI Research, New York〔PDF 首页〕）</td></tr>
+    <tr><th>年份 / 出处</th><td><b>2015</b> · International Conference on Learning Representations (ICLR 2015)（PDF 首页：Published as a conference paper at ICLR 2015）｜ arXiv <a href="https://arxiv.org/abs/1410.3916">1410.3916</a>（<code>published</code> 2014-10-15T03:13:18Z；<code>updated</code> 2015-11-29T07:00:41Z）｜ arXiv DOI <code>10.48550/arXiv.1410.3916</code></td></tr>
+    <tr><th>被引数</th><td>OpenAlex <b>1630</b> / Semantic Scholar <b>1986</b> / Crossref 未收录（arXiv 无传统 DOI；DataCite arXiv DOI 非 Crossref 记录）（查询日 2026-12-17/18；禁跨源比较）— ≥500</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>harness（主 · agent 长期记忆的读写/检索/更新机制；记忆类评测与失败归因）/ designflow（主 · 可读写记忆 + 推理组件的结构不变量、检索证据与回答的一致性断言）/ zhulong（主 · 记忆读写成本与任务收益分账口径）/ data（次 · 长期记忆/知识库的数据组织与更新）/ pretrain（次 · 记忆增强模型架构背景）</b>。<b>动作</b>：① agent memory 评测把 write / read / update / overwrite / delete 分开报，并验证未受影响信息保留（与 #2 NLSB 的 CRUD 协议对齐）；② 记录记忆条目的写入时间/来源与检索命中证据，避免把「答对」误归因于记忆而非上下文；③ 报告记忆模块的额外 token/存储成本，与主模型能力分开。</td></tr>
+    <tr><th>首次收录</th><td><b>2026-12-18</b>（r447 · 00:0x）</td></tr>
+    <tr><th>核验状态</th><td>OpenAlex <b>200</b>（1630；arXiv；2014；3 作者；摘要字段为空）+ Semantic Scholar DOI 直达 <b>200</b>（1986；ICLR；2014；摘要已核）+ Crossref 未收录（arXiv 无传统 DOI，已标注）+ arXiv API <b>200</b>（<code>published</code> 2014-10-15T03:13:18Z；<code>updated</code> 2015-11-29T07:00:41Z；3 作者；title/summary 已核）+ arXiv PDF <b>200</b> / 215,900 B / 15 页 / <code>%PDF</code> / <code>pdftotext</code> 9,335 词（ICLR 2015 页眉、Facebook AI Research、memory networks 读写长期记忆、large-scale QA 与 simulated world toy task 已核）；条目级查重 0（<code>Memory Networks</code> / <code>Jason Weston</code> / <code>Sumit Chopra</code> / <code>Antoine Bordes</code> 0 命中）。</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">对各线的可执行建议（6 线 · r447 · A 轨 5 篇 + B 轨 #939–#941）</h3>
+<div class="card">
+<table class="lines">
+<tr><th>线</th><th>可执行建议（r447）</th></tr>
+<tr><td><b>pretrain</b></td><td>① #4 MMA：低精度推理/评测记录 GPU 型号（Hopper/Blackwell 等）、量化格式（FP8/MXFP4/NVFP4）与累加微架构/版本；跨 GPU 结果不一致先查累加语义，不要当模型能力差异；② #4 的 iso-accuracy / Pareto 面积-能耗口径可作低精度训练/推理设计点报告模板；③ #940 Ray：大规模训练编排可借 Task/Actor 统一执行与分布式调度/容错控制状态存储，报告 tasks/s 时同时给调度与存储开销；④ #939/#941 无直接预训练配方建议，仅作算法/架构背景。</td></tr>
+<tr><td><b>vision</b></td><td>① 无直接视觉编码器/图文对/视觉 RL 论文（显式列无，不凑数）；② 间接：#4 指出视觉-语言模型推理同样受 MMA 累加微架构影响，视觉评测若用低精度推理须报硬件与累加设置，避免把数值差异误判为视觉能力；③ #2 NLSB 的 same/fresh 会话协议可借作多轮视觉对话/长期记忆类评测的断言模板。</td></tr>
+<tr><td><b>harness</b></td><td>① #1 PCBUnit 的「agent 写仿真/候选，harness 独立算误差带与判分、禁止自评」直接落到判分器设计：限值带引用来源、读数带误差带、三态（satisfied/violated/not yet known）单列；② #3 NavRSI 的 5 个可编程 hook（system-prompt/context/pre-tool/post-tool/final-answer）+ Pareto/hypervolume 记录表，可直接用于 harness 优化实验；③ #5 MORL 的 per-orchestration GRPO 组 + D-UCB 子集选择可作多 harness RL 训练配方；④ #2 NLSB 的 200 例 CRUD + same/fresh 协议可作 agent memory 评测与可复现日志/状态快照要求。</td></tr>
+<tr><td><b>data</b></td><td>① #2 NLSB：存储/记忆类数据构建按 CRUD（各 50 例）+ same/fresh 分层，断言「请求的变更」与「未受影响信息保留」；记录失败为 Delete/跨会话检索等分类；② #939 DPLL：CNF 实例记录规模、决策/冲突/传播统计，作为难例分层与数据难度标签；③ #940 Ray：数据管道把 task 与 actor 分开建模，记录对象存储与失败重放；④ #4：低精度评测数据固定硬件/累加语义，避免把数值噪声当数据效应。</td></tr>
+<tr><td><b>zhulong</b></td><td>① #1 PCBUnit：报告 pass 时把「自评」与「独立检查器判分」分开，风险估计（82%→0.1%）与覆盖率（2.8× parts / 25× verdicts）分账；② #3 NavRSI：报告 optimized token budget、best-harness 总分、Pareto hypervolume、跨 benchmark 泛化与 proposer/harness 稳健性；③ #2 NLSB：literal scoring 与 AI review 两套结果分列，CRUD 分组与 same/fresh 分组分别报；④ #4：低精度实验附 hardware/accumulator 设置与 iso-accuracy 区间；#940 报告任务吞吐时单列调度/控制状态存储开销。</td></tr>
+<tr><td><b>designflow</b></td><td>① #1 PCBUnit：把 datasheet/标准限值做成 per-physics-category cell、限值必须引用页、由非 agent 侧 harness 计算误差带与 verdict，无法判定的进「not yet known + 安全 bench step」，防 agent 自评与猜 pass；② #2 NLSB：会话/持久化类题采用实现无关协议，断言创建/检索、请求状态变更、会话内与跨会话 unaffected 信息保留，并按 CRUD × same/fresh 分组；③ #939 DPLL：#836 MiniSat/CDCL 之外的 SAT 理论源头，用于验证类题的 oracle（赋值/证明）、timeout 与实例规模口径；④ #940 Ray：多工具/并行设计 flow 的 task/actor 编排与容错重放参考，记录调度与状态存储成本。</td></tr>
+</table>
+</div>
+
+<h3 class="sec">附 · r447 增量摘要（00:00 时窗）</h3>
+<div class="card">
+<table class="lines">
+<tr><th>项</th><th>详情</th></tr>
+<tr><td><b>A 轨</b></td><td>新日一次收满 <b>5/5</b>：PCBUnit <code>2612.27211</code>（科普 + 借鉴）· NLSB <code>2612.27088</code> · NavRSI <code>2612.25663</code> · MMA arithmetic design space <code>2612.26952</code> · MORL <code>2612.24687</code>（abs 5/5 <code>200</code> + XML + 真实 <code>published</code>，查重 0；PDF 已下 v1 并核对摘要/数字；15/15 查询 ok，kept 238 / dropped 326）</td></tr>
+<tr><td><b>B 轨</b></td><td>+3 → <b>941</b>：#939 A Machine Program for Theorem-Proving（OA 3974 / CR 1972 / S2 3772；DPLL；PDF 未取）· #940 Ray: A Distributed Framework for Emerging AI Applications（OA 2044 / S2 1922 / CR 未收录；OSDI 2018 pp.561–577；arXiv+PDF 已核）· #941 Memory Networks（OA 1630 / S2 1986 / CR 未收录；ICLR 2015；arXiv+PDF 已核）；三篇条目级查重 0</td></tr>
+<tr><td><b>作者网</b></td><td>+15 → <b>1235</b>（#1221–#1223 DPLL 三位：Martin D. Davis〔已故 1928–2023 只留史〕· George W. Logemann〔只建档〕· Donald W. Loveland〔Duke Emeritus；Scholars@Duke 页 <code>200</code> 无明文邮箱 ⇒ 只建档〕；#1224–#1232 Ray 九位新作者〔只建档；Michael I. Jordan #966 / Ion Stoica #1003 已存不重复〕；#1233–#1235 Memory Networks 三位〔只建档，PDF 首页仅旧 <code>@fb.com</code> 地址，不猜〕；X 251 不变）</td></tr>
+<tr><td><b>发信</b></td><td>+2 → <b>376</b>（#377 Renjie Zhao / PCBUnit <code>2612.27211</code>，中文 162 汉字，<code>rjzhao@jhu.edu</code> A 级本人主页明文，<code>SENT OK 00:11:39</code>；#378 Raju Rangaswami / NLSB <code>2612.27088</code>，英文 152 词，<code>raju@cis.fiu.edu</code> A 级 FIU 官方页明文，<code>SENT OK 00:11:42</code>；今日 2/12；草稿+正文发送前入仓；同作者/同论文 ≤1；JHU / FIU 各 1 封）</td></tr>
+<tr><td><b>回信</b></td><td>0 新（IMAP 只读 INBOX <b>112</b>〔较 r446 的 114 少 2，服务端重编号/清理；最新 msg111 退信 #365、msg112 Medium 营销〕；<code>SINCE 17-Dec-2026</code>=2 均已知，<code>SINCE 18-Dec-2026</code>=0）⇒ 累实 <b>20 封/19 人 ≈5.32%</b> + 婉拒 2 = 22 封/20 人 ≈5.85%（22/376）；退信 27、无应答(>14d) 32、未到期 294（#377–#378 +2）</td></tr>
+</table>
+</div>
+
+<footer>
+  research 线 · <code>research/daily/2026-12-18.html</code> ｜ 2026-12-18 00:1x CST（r447 · 00:00 时窗）｜ A 轨 5/5 · B 轨 +3 → 941（#939–#941）· 作者网 1235（X 251）· 发信 376（#377 Renjie Zhao / #378 Raju Rangaswami；今日 2/12）· 回信 0 新（IMAP INBOX 112；退信 27）· 📰 news_ready 1（PCBUnit）· 🗣 voice_ready 0 ｜ 推荐 = 待读线索，非结论；所有数字为作者自报，未复现。
+</footer>
+</div>
+</body>
+</html>

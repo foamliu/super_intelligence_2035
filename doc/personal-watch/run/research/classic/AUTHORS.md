@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-18 00:0x · r447 · 00:00 时窗）**：作者 **1235** 人（编号最大 **1235**，本轮 **+15**：#939 A Machine Program for Theorem-Proving → **Martin D. Davis**（论文时 Institute of Mathematical Sciences, New York University〔OpenAlex〕；据 Wikipedia 1928-03-08 – 2023-01-01 已故 ⇒ 只留史）· **George W. Logemann**（论文时 Institute of Mathematical Sciences, NYU〔OpenAlex〕；无 A 级明文现行页 ⇒ 只建档）· **Donald W. Loveland**（Duke University Professor Emeritus〔Wikipedia / Scholars@Duke〕；Scholars@Duke 页 `https://scholars.duke.edu/person/donald.loveland` `200` / 66,371 B 无明文邮箱 ⇒ 只建档；同论文 ≤1）/ #940 Ray → **Philipp Moritz · Robert Nishihara · Stephanie Wang · Alexey Tumanov · Richard Liaw · Eric Liang · Melih Elibol · Zongheng Yang · William Paul**（9；论文时均 UC Berkeley〔PDF 首页/OpenAlex〕；本轮未检索 A 级明文现行页 ⇒ 只建档；Michael I. Jordan #966 / Ion Stoica #1003 已存不重复，增补 #940）/ #941 Memory Networks → **Jason Weston · Sumit Chopra · Antoine Bordes**（3；Facebook AI Research, New York〔PDF 首页〕；PDF 首页仅旧 `@fb.com` 地址〔2014〕未核现行 ⇒ 只建档）；X 已核验 **251**（+0））· 已发信 **376**（本轮 **+2**：**#377 Renjie Zhao**〔A 轨 #1 PCBUnit，中文 162 汉字，`rjzhao@jhu.edu` A 级本人主页明文，`SENT OK 00:11:39`〕/ **#378 Raju Rangaswami**〔A 轨 #2 NLSB，英文 152 词，`raju@cis.fiu.edu` A 级 FIU 官方页明文，`SENT OK 00:11:42`〕；今日 **2/12**）· 实质回信 **20 封 / 19 位作者**（发出口径 20/376 ≈**5.32%**；IMAP 只读 INBOX **112**〔较 r446 的 114 少 2 封：服务端重编号/清理；最新 msg111 系统退信 #365 已记、msg112 Medium 营销；`SINCE 17-Dec-2026`=2 均已知、`SINCE 18-Dec-2026`=0〕⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **27** · 无应答(>14d) 32 · 未到期 **294**（#377–#378 +2）⇒ 20+2+1+27+32+294=**376** ✔；回复合计（实质+婉拒）**22 封 / 20 人 ≈5.85%**（22/376）
 > **当前计数（2026-12-17 21:0x · r446 · 21:00 时窗）**：作者 **1220** 人（编号最大 **1220**，本轮 **+4**：#936 Kogge-Stone 递推 → **Peter M. Kogge**（University of Notre Dame 现 / 论文时 IBM and Stanford University〔OpenAlex〕；官方 College of Engineering 人物页 `https://engineering.nd.edu/faculty/peter-kogge/` `200` / 59,662 B 页内 `mailto:kogge@nd.edu` 明文 ⇒ A 级，**已发信 #374**）· **Harold S. Stone**（论文时 Stanford University〔OpenAlex〕；无 A 级明文现行页 ⇒ 只建档；同论文已发 Kogge ⇒ 不重复）/ #937 A Bridging Model for Parallel Computation → **Leslie G. Valiant**（Harvard SEAS，T. Jefferson Coolidge Professor of Computer Science and Applied Mathematics；官方页 `https://seas.harvard.edu/person/leslie-valiant` `200` / 129,587 B 页内 `mailto:valiant@seas.harvard.edu` 明文 + 个人页 `https://people.seas.harvard.edu/~valiant/` `200` / 49,321 B 写 `Email: valiant seas harvard edu` ⇒ A 级，**已发信 #375**）/ #938 Channel Polarization → **Erdal Arıkan**（Bilkent University，Professor, Dept of Electrical and Electronics Engineering；官方个人页 `http://www.ee.bilkent.edu.tr/~arikan/` `200` / 2,216 B 页内明文 `Email: arikan at ee bilkent edu tr` 逐词还原 ⇒ A 级，**已发信 #376**；X 未找到（页面无本人外链），不猜）；X 已核验 **251**（+0，Kogge/Valiant 页面仅院系/学校账号，不猜））· 已发信 **374**（本轮 **+3**：**#374 Peter M. Kogge**〔#936 Kogge-Stone，英文 172 词，`kogge@nd.edu` A 级，`SENT OK 21:04:43`〕/ **#375 Leslie G. Valiant**〔#937 BSP，英文 171 词，`valiant@seas.harvard.edu` A 级，`SENT OK 21:04:43`〕/ **#376 Erdal Arıkan**〔#938 极码，英文 183 词，`arikan@ee.bilkent.edu.tr` A 级，`SENT OK 21:04:43`〕；今日 **12/12** 满）· 实质回信 **20 封 / 19 位作者**（发出口径 20/374 ≈**5.35%**；IMAP 只读 INBOX **114**，与 r445 一致、无增；`SINCE 17-Dec-2026`=2 即 [113] 系统退信 #365 已记 + [114] Medium 营销，`SINCE 18-Dec-2026`=0 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **27** · 无应答(>14d) 32 · 未到期 **292**（#374–#376 +3）⇒ 20+2+1+27+32+292=**374** ✔；回复合计（实质+婉拒）**22 封 / 20 人 ≈5.88%**（22/374）
 > **当前计数（2026-12-17 18:0x · r445 · 18:00 时窗）**：作者 **1216** 人（编号最大 **1216**，本轮 **+7**：#933 KLEE → Cristian Cadar · Daniel Dunbar · Dawson Engler（3；论文时均 Stanford University〔OpenAlex/PDF 首页〕；**Cristian Cadar** Imperial College London 官方 profile 页 `https://profiles.imperial.ac.uk/c.cadar` `200` / 121,650 B 页内明文 `c.cadar@imperial.ac.uk` ⇒ A 级，**已发信 #372**；Daniel Dunbar 无 A 级明文现行页 ⇒ 只建档；Dawson Engler 个人页 `https://web.stanford.edu/~engler/` `200` / 26,485 B 列出 `engler@lcs.mit.edu`〔旧域/非现行核验〕且同论文 ≤1 ⇒ 只建档）/ #934 BPE → Barry Haddow · Alexandra Birch（2；论文时均 University of Edinburgh〔OpenAlex/PDF 首页〕；`bhaddow@inf.ed.ac.uk` / `a.birch@ed.ac.uk` 仅见论文 PDF 旧地址，官方 profile 页无明文现行邮箱 ⇒ 只建档）；Rico Sennrich #333 已存不重复（增补 #934，同作者已由 #163 于 2026-11-24 发过 `1910.07467` ⇒ 本轮不重复发信）/ #935 VPR → Vaughn Betz · Jonathan Rose（2；University of Toronto ECE〔OpenAlex/PDF 首页〕；**Vaughn Betz** 官方 ECE 人物页 `https://www.ece.utoronto.ca/people/betz-v/` `200` / 88,502 B 页内明文 `vaughn@eecg.toronto.edu` ⇒ A 级，**已发信 #373**；**Jonathan Rose** 官方 ECE 人物页 `https://www.ece.utoronto.ca/people/rose-j/` 重定向 `people/rose-j-s/` `200` / 89,595 B 页内明文 `jonathan.rose@utoronto.ca` ⇒ A 级但同论文 ≤1 ⇒ 只建档；X 未找到个人账号（仅院系 x.com/eceuoft，不猜））；X 已核验 **251**（+0，Sennrich #333 已计 `@RicoSennrich`））· 已发信 **371**（本轮 **+2**：**#372 Cristian Cadar**〔#933 KLEE，英文 174 词，`c.cadar@imperial.ac.uk` A 级，`SENT OK 18:08:28`〕/ **#373 Vaughn Betz**〔#935 VPR，英文 155 词，`vaughn@eecg.toronto.edu` A 级，`SENT OK 18:08:30`〕；今日 **9/12**）· 实质回信 **20 封 / 19 位作者**（发出口径 20/371 ≈**5.39%**；IMAP 只读 INBOX **114**，与 r444 一致、无增 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **27** · 无应答(>14d) 32 · 未到期 **289**（#372–#373 +2）⇒ 20+2+1+27+32+289=**371** ✔；回复合计（实质+婉拒）**22 封 / 20 人 ≈5.93%**（22/371）
 > **当前计数（2026-12-17 15:0x · r444 · 15:00 时窗）**：作者 **1209** 人（编号最大 **1209**，本轮 **+22**：#930 seL4 → Gerwin Klein · Kevin J. Elphinstone · Gernot A. Heiser · June Andronick · David Cock · Philip Derrin · Dhammika Elkaduwe · Kai Engelhardt · Rafal Kolanski · Michael Norrish · Thomas Sewell · Harvey Tuch · Simon Winwood（13；OpenAlex 机构 UNSW Sydney / Data61 + ANU / Data61；Gernot Heiser 主页 `https://gernot-heiser.org/` `200` / 10,064 B 页内 `mailto:gernot@unsw.edu.au` ⇒ A 级，**已发信 #370**；X `@GernotHeiser` 经主页外链 + `x.com/GernotHeiser` `200` title/bio 双源核验；Kevin Elphinstone 官方 UNSW 页 `200` / 161,276 B 明文 `k.elphinstone@unsw.edu.au` ⇒ A 级但同论文 ≤1 只建档；其余无 A 级明文现行邮箱 ⇒ 只建档）/ #931 Parameter Server → David G. Andersen（CMU；官方页 `https://www.cs.cmu.edu/~dga/` `200` / 13,221 B 明文 `dga@cs.cmu.edu` ⇒ A 级，**已发信 #371**）· Jun Woo Park · Amr Ahmed · Vanja Josifovski · James Long · Eugene J. Shekita · Bor-Yiing Su（6；论文时 CMU/Google；无 A 级明文现行邮箱 ⇒ 只建档）；Mu Li #599 与 Alexander Smola #598 已存不重复（增补 #931，同论文已发 Andersen ⇒ 只增补）/ #932 Naiad → Frank McSherry · Rebecca Isaacs（2；论文时 Microsoft Research〔OpenAlex〕；无 A 级明文现行邮箱 ⇒ 只建档）；Derek G. Murray #1164 · Michael Isard #1055 · Paul Barham #1155 · Martín Abadi #1154 已存不重复（增补 #932）；X 已核验 **250 → 251**（+1：`@GernotHeiser`））· 已发信 **369**（本轮 **+2**：**#370 Gernot Heiser**〔#930 seL4，德语称谓问候 + 英文正文 168 词，`gernot@unsw.edu.au` A 级，`SENT OK 15:05:16`〕/ **#371 David G. Andersen**〔#931 Parameter Server，英文 184 词，`dga@cs.cmu.edu` A 级，`SENT OK 15:05:19`〕；今日 **7/12**）· 实质回信 **20 封 / 19 位作者**（发出口径 20/369 ≈**5.42%**；IMAP 只读 INBOX **114**〔+1：msg114 Medium 营销〕⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **27** · 无应答(>14d) 32 · 未到期 **287**（#370–#371 +2）⇒ 20+2+1+27+32+287=**369** ✔；回复合计（实质+婉拒）**22 封 / 20 人 ≈5.96%**（22/369）
@@ -13159,7 +13160,7 @@
 |:--|:--|
 | 姓名 | Michael I. Jordan（姓名族属属英文 ⇒ 英文） |
 | 机构 | **UC Berkeley**（EECS / Statistics；据 OpenAlex #850 三作） |
-| 代表论文 | Latent Dirichlet Allocation（**#850**，三作）；Adaptive Mixtures of Local Experts（**#906**，Neural Computation 1991，二作）；variational methods 等 |
+| 代表论文 | Latent Dirichlet Allocation（**#850**，三作）；Adaptive Mixtures of Local Experts（**#906**，Neural Computation 1991，二作）；Ray（**#940**，OSDI 2018，十作）；variational methods 等 |
 | 邮箱 | **`jordan@cs.berkeley.edu`** / **A 级**（本人主页 `https://people.eecs.berkeley.edu/~jordan/` `HTTP 200` / 26,922 B，页内明文 `Email : jordan@cs.berkeley.edu`，2026-12-16 复核；同论文 #906 已发一作 Jacobs ⇒ 本轮只更新档案、不重复发） |
 | 主页 | <https://people.eecs.berkeley.edu/~jordan/>（`200` / 26,922 B，2026-12-16） |
 | X 账号 | 未找到 X（页面无本人 X 外链 ⇒ 不猜） |
@@ -13640,7 +13641,7 @@
 |:--|:--|
 | 姓名 | Ion Stoica（`语言=英文(判据=罗马尼亚裔姓名 + 美国 UC Berkeley 机构；正式书信按英文兜底)`） |
 | 机构 | **UC Berkeley EECS**（论文时 UC Berkeley；Chord #864 一作） |
-| 代表论文 | Chord: A Scalable Peer-to-peer Lookup Service for Internet Applications（**#864**，SIGCOMM 2001，一作）· **RDD / Spark**（**#878**，USENIX NSDI '12 pp. 15–28，2012，末位作者）· **Mesos**（**#929**，NSDI '11 pp. 295–308，2011，末位作者） |
+| 代表论文 | Chord: A Scalable Peer-to-peer Lookup Service for Internet Applications（**#864**，SIGCOMM 2001，一作）· **RDD / Spark**（**#878**，USENIX NSDI '12 pp. 15–28，2012，末位作者）· **Mesos**（**#929**，NSDI '11 pp. 295–308，2011，末位作者）· **Ray**（**#940**，OSDI 2018，末位作者） |
 | 邮箱 | 未找到 A 级明文现行邮箱（个人主页 `https://people.eecs.berkeley.edu/~istoica/` `HTTP 200` / 196,712 B，但页内未检到明文邮箱；不猜） |
 | 主页 | <https://people.eecs.berkeley.edu/~istoica/>（`HTTP 200`，2026-12-14） |
 | X 账号 | 未找到 X（不猜） |
@@ -16466,3 +16467,198 @@
 | X 账号 | 未找到 X（不猜；页面无本人外链） |
 | 状态 | **已发信 #376**（2026-12-17 21:04:43 `SENT OK`；英文 183 词） |
 | 备注 | 价值点：**信道极化 / 极码 / 短块纠错码（存储 ECC）** → serves **data / designflow / harness / zhulong / pretrain**。已发信 #376：主题 `Polar codes at short block lengths: three questions on frozen sets and decoder checks`；三问=① 512–4096 bit 短块下 CRC-aided list decoding / frozen-set 构造 / list size scaling 哪个最主导 error-floor 与延迟权衡；② 信道模型仅近似已知（retention noise、cell-to-cell variation）时，frozen bits 与可靠性排序如何在线适配而非按固定模型重算；③ 评估生成的极码译码器实现时应先检查哪些结构不变量（butterfly scheduling、memory access order）再信其延迟/吞吐声明。草稿 `mail/drafts/ieeetit2009-polar-codes-arikan.md` + 正文 `mail/bodies/2026-12-17-r446-arikan.txt` 发送前入仓；落款严格两行 `Best regards,` / `Yang Liu`。 |
+
+### 1221. Martin D. Davis（只留史 · DPLL 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Martin D. Davis（`语言=英文(判据=英语姓名族属 + 美国机构；未发信)`） |
+| 机构 | 论文时 **Institute of Mathematical Sciences, New York University**（OpenAlex raw affiliation）；据 Wikipedia 1928-03-08 – 2023-01-01 已故 |
+| 代表论文 | A Machine Program for Theorem-Proving（**#939**，CACM 5(7):394–397，1962，一作；DPLL） |
+| 邮箱 | 未建档（已故 ⇒ 只留史、不互动） |
+| 主页 | — |
+| X 账号 | — |
+| 状态 | **只留史（1928–2023）** |
+| 备注 | 价值点：**SAT 完备回溯 / 单元传播 / DPLL** → serves **designflow / harness / zhulong / data**。 |
+
+### 1222. George W. Logemann（待跟踪（只建档）· DPLL 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | George W. Logemann（`语言=英文(判据=英语姓名族属 + 美国机构 NYU〔论文时〕；未发信)`） |
+| 机构 | 论文时 **Institute of Mathematical Sciences, New York University**（OpenAlex raw affiliation） |
+| 代表论文 | A Machine Program for Theorem-Proving（**#939**，CACM 1962，二作；DPLL） |
+| 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**SAT 证明程序实现** → serves **designflow / harness / zhulong**；同论文已故一作，本线只建档。 |
+
+### 1223. Donald W. Loveland（待跟踪（只建档）· DPLL 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Donald W. Loveland（`语言=英文(判据=英语姓名族属 + 美国机构 Duke；未发信)`） |
+| 机构 | **Duke University**（Professor Emeritus of Computer Science；论文时 Institute of Mathematical Sciences, NYU〔OpenAlex〕；Wikipedia / Scholars@Duke） |
+| 代表论文 | A Machine Program for Theorem-Proving（**#939**，CACM 1962，三作；DPLL） |
+| 邮箱 | 无 A 级明文现行邮箱（Scholars@Duke 人物页 `https://scholars.duke.edu/person/donald.loveland` `200` / 66,371 B 无明文邮箱）⇒ 不猜、不发信 |
+| 主页 | <https://scholars.duke.edu/person/donald.loveland>（`200` / 66,371 B，2026-12-18） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**自动定理证明 / SAT / 逻辑** → serves **designflow / harness / zhulong / data**。 |
+
+### 1224. Philipp Moritz（待跟踪（只建档）· Ray 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Philipp Moritz（`语言=英文(判据=德语姓名族属 + 美国机构 UC Berkeley；未发信)`；SPEC §2 欧洲语言母语称谓+英文正文兜底，未发） |
+| 机构 | 论文时 **University of California, Berkeley**（PDF 首页 / OpenAlex） |
+| 代表论文 | Ray: A Distributed Framework for Emerging AI Applications（**#940**，OSDI 2018 pp. 561–577，共同一作） |
+| 邮箱 | 本轮未检索 A 级明文现行页 ⇒ 只建档、不猜 |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**分布式执行引擎 / 动态任务图 / RL 系统** → serves **harness / pretrain / data / zhulong**。 |
+
+### 1225. Robert Nishihara（待跟踪（只建档）· Ray 共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Robert Nishihara（`语言=英文(判据=英语姓名族属 + 美国机构 UC Berkeley；未发信)`） |
+| 机构 | 论文时 **University of California, Berkeley**（PDF 首页 / OpenAlex） |
+| 代表论文 | Ray: A Distributed Framework for Emerging AI Applications（**#940**，OSDI 2018，共同一作） |
+| 邮箱 | 本轮未检索 A 级明文现行页 ⇒ 只建档、不猜 |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**分布式系统 / 调度与容错状态** → serves **harness / pretrain / data / zhulong**。 |
+
+### 1226. Stephanie Wang（待跟踪（只建档）· Ray 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Stephanie Wang（`语言=英文(判据=英语姓名族属 + 美国机构 UC Berkeley；未发信)`） |
+| 机构 | 论文时 **University of California, Berkeley**（PDF 首页 / OpenAlex） |
+| 代表论文 | Ray: A Distributed Framework for Emerging AI Applications（**#940**，OSDI 2018，三作） |
+| 邮箱 | 本轮未检索 A 级明文现行页 ⇒ 只建档、不猜 |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**分布式执行 / actor 编程模型** → serves **harness / data / pretrain**。 |
+
+### 1227. Alexey Tumanov（待跟踪（只建档）· Ray 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alexey Tumanov（`语言=英文(判据=俄语姓名族属 + 美国机构 UC Berkeley；未发信)`） |
+| 机构 | 论文时 **University of California, Berkeley**（PDF 首页 / OpenAlex） |
+| 代表论文 | Ray: A Distributed Framework for Emerging AI Applications（**#940**，OSDI 2018，四作） |
+| 邮箱 | 本轮未检索 A 级明文现行页 ⇒ 只建档、不猜 |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**分布式调度 / 系统资源管理** → serves **harness / pretrain / zhulong**。 |
+
+### 1228. Richard Liaw（待跟踪（只建档）· Ray 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Richard Liaw（`语言=英文(判据=英语姓名族属 + 美国机构 UC Berkeley；未发信)`） |
+| 机构 | 论文时 **University of California, Berkeley**（PDF 首页 / OpenAlex） |
+| 代表论文 | Ray: A Distributed Framework for Emerging AI Applications（**#940**，OSDI 2018，五作） |
+| 邮箱 | 本轮未检索 A 级明文现行页 ⇒ 只建档、不猜 |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**分布式超参搜索 / 任务编排** → serves **harness / pretrain / data**。 |
+
+### 1229. Eric Liang（待跟踪（只建档）· Ray 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Eric Liang（`语言=英文(判据=拼音/英语姓名族属 + 美国机构 UC Berkeley；未发信)`） |
+| 机构 | 论文时 **University of California, Berkeley**（PDF 首页 / OpenAlex） |
+| 代表论文 | Ray: A Distributed Framework for Emerging AI Applications（**#940**，OSDI 2018，六作） |
+| 邮箱 | 本轮未检索 A 级明文现行页 ⇒ 只建档、不猜 |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**分布式执行 / 调度器实现** → serves **harness / data / zhulong**。 |
+
+### 1230. Melih Elibol（待跟踪（只建档）· Ray 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Melih Elibol（`语言=英文(判据=土耳其姓名族属 + 美国机构 UC Berkeley；未发信)`） |
+| 机构 | 论文时 **University of California, Berkeley**（PDF 首页 / OpenAlex） |
+| 代表论文 | Ray: A Distributed Framework for Emerging AI Applications（**#940**，OSDI 2018，七作） |
+| 邮箱 | 本轮未检索 A 级明文现行页 ⇒ 只建档、不猜 |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**分布式系统 / 控制状态存储** → serves **harness / data / pretrain**。 |
+
+### 1231. Zongheng Yang（待跟踪（只建档）· Ray 八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zongheng Yang（`语言=英文(判据=拼音姓名族属 + 美国机构 UC Berkeley；未发信)`） |
+| 机构 | 论文时 **University of California, Berkeley**（PDF 首页 / OpenAlex） |
+| 代表论文 | Ray: A Distributed Framework for Emerging AI Applications（**#940**，OSDI 2018，八作） |
+| 邮箱 | 本轮未检索 A 级明文现行页 ⇒ 只建档、不猜 |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**分布式存储与数据库 / 系统** → serves **data / harness / zhulong**。 |
+
+### 1232. William Paul（待跟踪（只建档）· Ray 九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | William Paul（`语言=英文(判据=英语姓名族属 + 美国机构 UC Berkeley；未发信)`） |
+| 机构 | 论文时 **University of California, Berkeley**（PDF 首页 / OpenAlex） |
+| 代表论文 | Ray: A Distributed Framework for Emerging AI Applications（**#940**，OSDI 2018，九作） |
+| 邮箱 | 本轮未检索 A 级明文现行页 ⇒ 只建档、不猜 |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**分布式执行 / RL 系统** → serves **harness / pretrain / data**。 |
+
+### 1233. Jason Weston（待跟踪（只建档）· Memory Networks 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jason Weston（`语言=英文(判据=英语姓名族属 + 美国机构 Facebook AI Research〔论文时〕；未发信)`） |
+| 机构 | 论文时 **Facebook AI Research, New York**（PDF 首页） |
+| 代表论文 | Memory Networks（**#941**，ICLR 2015，一作） |
+| 邮箱 | 无 A 级明文现行邮箱（PDF 首页仅 2014 年 `jase@fb.com` 旧地址，未核现行）⇒ 不猜、不发信 |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**长期记忆 / 问答推理 / 对话学习** → serves **harness / designflow / zhulong / data / pretrain**。 |
+
+### 1234. Sumit Chopra（待跟踪（只建档）· Memory Networks 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sumit Chopra（`语言=英文(判据=印度姓名族属 + 美国机构 Facebook AI Research〔论文时〕；未发信)`） |
+| 机构 | 论文时 **Facebook AI Research, New York**（PDF 首页） |
+| 代表论文 | Memory Networks（**#941**，ICLR 2015，二作） |
+| 邮箱 | 无 A 级明文现行邮箱（PDF 首页仅 2014 年 `spchopra@fb.com` 旧地址，未核现行）⇒ 不猜、不发信 |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**记忆增强模型 / QA** → serves **harness / designflow / data**。 |
+
+### 1235. Antoine Bordes（待跟踪（只建档）· Memory Networks 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Antoine Bordes（`语言=英文(判据=法语姓名族属 + 美国机构 Facebook AI Research〔论文时〕；未发信)`） |
+| 机构 | 论文时 **Facebook AI Research, New York**（PDF 首页） |
+| 代表论文 | Memory Networks（**#941**，ICLR 2015，三作） |
+| 邮箱 | 无 A 级明文现行邮箱（PDF 首页仅 2014 年 `abordes@fb.com` 旧地址，未核现行）⇒ 不猜、不发信 |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**记忆网络 / 表示学习 / QA** → serves **harness / designflow / data**。 |
