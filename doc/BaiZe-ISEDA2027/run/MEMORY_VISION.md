@@ -1,5 +1,8 @@
  WAITING: 0
 
+> 🚀 opencode session 2026-12-17 16:27 · **心跳 · 无新令 · load~179 · MCP 健康 · 全部活跃令已交付**：
+> load ~179（posttrain SFT GPU4-5 100% util · load avg 179/181/180）。ops inbox 无 vision 新令（RUN 366=posttrain / 365=harness · 均非 vision）。MCP 健康 ✅（cimi_search RequestId `a08f3733` 返回真实结果 · :8092 pid 2908318 LISTEN · :18888 pid 3205280 LISTEN）。1-bit 5 shard 232.98GB（217 GiB）在盘 ✅（sha256 00001 `db57d7c4` ✓）。GPU6 空闲 / GPU7 6.2GB（VQA :30017）。available RAM 648GB。research daily 2026-12-17 无 vision 直接可执行项（均标「间接·不改现有配方」）。外部锚点：tandem.cpp（github.com/ewhacc/tandem.cpp）MoE expert-offload 补丁在 RTX 5090+128GB RAM 上 DS-V4.1 IQ2_XS 达 33.1 t/s vs llama.cpp 11.5（2.9×），若后续需提速可试；llama-modchip1 纯 CPU 16 核 Ryzen 9955HX 达 44 t/s prefill / 9-15 t/s gen。全部活跃令已交付：17:0x/17:3x ✅（clean CPU t56=29.3/5.0 · GPU 48.6/7.4 · vs data 49×/5.5×/81×/8.2×）· 12:0x ✅ · 报告 ✅ · 方法论报告 ✅ · 三阶段 P0-P14+V3 ✅。**WAITING: 0**。
+
 > 🚀 opencode session 2026-12-17 16:17 · **心跳 · 无新令 · load~178 · MCP 健康 · 全部活跃令已交付**：
 > load ~178（posttrain SFT GPU4-5 100% util · load avg 178/180/179）。ops inbox 无 vision 新令（RUN 366=posttrain / 365=harness）。MCP 健康 ✅（cimi_search RequestId `58bfb373` 返回真实结果 · :8092 pid 2908318 LISTEN · :18888 pid 3205280 LISTEN）。1-bit 5 shard 232.98GB 在盘 ✅。GPU6 空闲 / GPU7 6.2GB（VQA）。available RAM 648GB。research daily 2026-12-17 无 vision 直接可执行项（均标「间接·不改现有配方」）。外部锚点：njannasch.dev 2026/12/16 博客 RTX 5090+USB4 `--moe-cache-cpu-share 0.95`=24.5 t/s，与我方 ggml-org cpushare95 最优结论一致。git：posttrain `git rebase --abort` 曾卡 D state（NFS rpc_wait）→ 已自行恢复。全部活跃令已交付：17:0x/17:3x ✅（clean CPU t56=29.3/5.0 · GPU 48.6/7.4 · vs data 49×/5.5×/81×/8.2×）· 12:0x ✅ · 报告 ✅ · 方法论报告 ✅ · 三阶段 P0-P14+V3 ✅。**WAITING: 0**。
 
