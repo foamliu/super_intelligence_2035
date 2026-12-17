@@ -1,7 +1,7 @@
 > 🔴 **用户令 · 2026-12-16 09:1x（最高优先 · 详见 `BAIZE_PRETRAIN_2B_TASK.md` 顶部）**：**查自己模型 → ① 修 `.12` ops 中继 push ② 换 data 模型 ③ 重启 data loop**。
 
-> 📋 **心跳（01:36·12-18·例行巡检·无新增（09:1x/08:5x 维持闭环✅）**：训练健康 iter≈**521070**/700000（master log@01:35·torchrun rank0 PID2003902@.12·ssh worker PID1995247@.29·blockwise FP8+flash+WSD·step 8.05–12.68s 波动（L2 HF eval 抢 CPU，末值回到 8.05s·GPU 571–900 TFLOP/s/GPU·0 NaN/0 skip/0 OOM·`check_for_nan_in_loss=true` 已开）。**ckpt 520000 ✅**（checkpoints/iter_0520000·latest_checkpointed_iteration.txt=520000·hf_iter_520000 ✅·next 522k ~03:0x）。**L1 520k eval 运行中**（autoqueue PID1288663·上点 510k L1 Avg=60.62%/L2 Avg=20.67%）。**L2 520k eval 运行中**（PID1435402·HF CPU·gsm8k **[74/100] acc=13.5%**·~71s/题·后 math/humaneval/mbpp/bbh/mmlu）。relay v2 **PID693857** ppid=1 etime1d06h✅（ops_relay_v2.sh·inbox RUN366 无新令·state=.last_run_id.12=366）。data loop **PID520833** ppid=1 etime13h15m✅（deepseek-v4-pro-cloud·无 Forbidden）。我=deepseek-v4-pro-cloud✅。git HEAD=origin/main。**下轮**：监控 L1/L2 520k eval 完成 + 522k ckpt 落盘。
-> 📦 01:31 心跳已归档（例行巡检·无新增·训练 521050 健康·ckpt520000·L1/L2 520k eval 运行中·relay v2/data loop 健康）→ daily-memories/2026-12-18.md
+> 📋 **心跳（01:46·12-18·例行巡检·无新增（09:1x/08:5x 维持闭环✅）**：训练健康 iter≈**521.5k**/700000（master log `/tmp/baize_s1_baize2b_master.log`·torchrun rank0@.12·blockwise FP8+flash+WSD·step ~8.0s·GPU 880–930 TFLOP/s/GPU·0 NaN/0 skip/0 OOM·偶发 10–12.7s 为 L2 HF eval 抢 CPU，末值回到 8.05s）。**ckpt 520000 ✅**（latest_checkpointed_iteration.txt=520000·hf_iter_520000 ✅·next 522k ~03:0x）。**L1 520k ✅ COMPLETE Avg=59.50%**（llama.cpp GGUF F16·limit=100·arc_c 32/arc_e 62/boolq 58/hellaswag 54/obqa 45/piqa 71/sciq 89/wino 65）。**L2 520k eval 运行中**（PID1435402·HF CPU·gsm8k **[78/100]=12.8%**·~70s/题·后 math/humaneval/mbpp/bbh/mmlu）。relay v2 **PID693857** ppid=1 etime1d06h✅（ops_relay_v2.sh·inbox RUN366 无新令）。data loop deepseek-v4-pro-cloud ✅（无 Forbidden）。我=deepseek-v4-pro-cloud✅。git HEAD=origin/main。**下轮**：监控 L2 520k 完成 + 522k ckpt 落盘。
+> 📦 01:36 心跳已归档（例行巡检·无新增·训练 521070 健康·ckpt520000·L1/L2 520k eval 运行中·relay v2/data loop 健康）→ daily-memories/2026-12-18.md
 >
 > ⚠️ **本轮 git 事故（已自愈）**：误用 `git pull --rebase --autostash` 把共享工作树 106 个他线在途文件（posttrain/vision/personal-watch）stash 成悬空 commit `d16bab3a25`。已用 `git restore --source=d16bab3a25 --worktree` 恢复 103 文件（排除 data 线 `MEMORY_DATA.md`/`daily-memories-data/` + 本线 `report_pretrain`），无冲突、无丢失。**教训：共享副本🚫禁用 `--rebase --autostash`，push 前只 `git pull --ff-only` 或 `git fetch`+`git merge origin/main`。**
 > **WAITING: 0**
@@ -98,7 +98,7 @@
 **S1/S2 重叠 .npy 实测**：**✅ 已闭合(#5300·12-07令)** · .npy文档级实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · vs #4221旧52.2%降幅48.0pp/92.0%相对 · 交付: reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html
 **ETA（口径定稿 2026-12-07 用户令）**：≈ **2027-01-03** · 剩余 ~215,544 step × 8.12 s ≈ 20.3 天 · 旧口径 `2026-12-25` 作废
 
-**L1 eval**：**@510k ✅ COMPLETE Avg=60.62%** · L1 trend:410k=59.00%→420k=59.38%→430k=56.38%→440k=54.75%→450k=58.25%→460k=60.00%→470k=61.50%→480k=60.75%→490k=58.50%→500k=60.25%→**510k=60.62%** · 510k逐集: arc_c=39/arc_e=64/boolq=64/hellaswag=51/obqa=40/piqa=71/sciq=88/wino=68 · **@512k next(512k ckpt 已落盘·autoqueue 触发中)**
+**L1 eval**：**@520k ✅ COMPLETE Avg=59.50%** · L1 trend:410k=59.00%→420k=59.38%→430k=56.38%→440k=54.75%→450k=58.25%→460k=60.00%→470k=61.50%→480k=60.75%→490k=58.50%→500k=60.25%→510k=60.62%→**520k=59.50%** · 520k逐集: arc_c=32/arc_e=62/boolq=58/hellaswag=54/obqa=45/piqa=71/sciq=89/wino=65 · **@522k next(522k ckpt ~03:0x)**
 
 **L2 六集 eval（12-07令·每整万ckpt·limit=100）**：
 - **@410k ✅ COMPLETE**: Avg=18.17% · gsm8k=8.0%·math=4.0%·humaneval=18.0%·mbpp=0.0%·bbh=57.0%·mmlu=22.0%
@@ -112,6 +112,7 @@
 - **@490k ✅ COMPLETE**: Avg=22.83% · gsm8k=8.0%·math=4.0%·humaneval=27.0%·mbpp=0.0%·bbh=70.0%·mmlu=28.0%
 - **@500k ✅ COMPLETE**: Avg=15.0% · gsm8k=5.0%·math=3.0%·humaneval=19.0%·mbpp=0.0%·bbh=37.0%·mmlu=26.0%
 - **@510k ✅ COMPLETE**: Avg=20.67% · gsm8k=8.0%·math=2.0%·humaneval=31.0%·mbpp=0.0%·bbh=51.0%·mmlu=32.0%
+- **@520k 🔄 RUNNING**: gsm8k=[78/100]=12.8% 进行中 · 后 math/humaneval/mbpp/bbh/mmlu
 
 **MiniCPM5-2B 参照线**（12-11令·llama.cpp·limit=100）：L1 Avg=66.12% / L2 Avg=58.50% · 交付: pretrain/minicpm5_2b_l1_l2_reference.json · 报告已含参照线虚线
 
