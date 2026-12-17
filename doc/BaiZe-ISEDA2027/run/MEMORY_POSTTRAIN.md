@@ -7,9 +7,9 @@
 
 > [10:5x] **① ✅ relay push 修好（授权后重启）· ③ ✅ vision 运行中**：kill 旧 relay 2919422 → `setsid bash .../baize_ops_relay.sh` → **新 PID 2015694（ppid=1，10:47 起）**，读到 09:52 修复（`git reset --mixed origin/main`）；git_sync 首轮把共享 HEAD 对齐 origin/main（behind 4→0，`git rev-list --left-right --count origin/main...HEAD`=`0 0`），log 无 push FAILED / Killed rebase；脚本修复已提交 **29be7014d7** + push（`5ad3763852..29be7014d7`）。③ vision 复核：PID **1979632**（MODEL=deepseek-v4-pro-cloud，无 Forbidden，10:31 完成真实工作 V3 run2 重跑中）。
 
-> [14:5x] **wake1846 · 双 SFT 监控（metamath 1550/3125 + numinamath 1100/1924 epoch2）· relay/vision/git/loop 巡检 OK**：① relay PID 3859513 活（ppid=1，~2h）；② vision PID 3457544 活（GPU7 6.2GB）；③ posttrain loop PID 3457454 活（ppid=1，~4.5h）；④ git `0 0` 对齐 origin/main；⑤ **MetaMathQA SFT** GPU4 PID 3490038 step **1550/3125**（49.6%）loss ~0.22 / 9.9s/step / ETA ~4.3h→~19:00（健康，epoch 1/2）；⑥ **NuminaMath SFT** GPU5 PID 3630253 step **1100/1924**（57.2%）loss ~0.44 / 11.5s/step / ETA ~2.6h→~17:15（epoch 2/2）。⑦ ops inbox 仍 RUN 366 无新令。下一步：等 SFT 完成 → 拉起 L2 六集（`l2_eval_20261216/run_l2_metamath_numinamath.sh`）→ 对比 base 23.5% / sft_real_math 27.0% / metamath / numinamath → 选最优进 RL 或继续迭代。
+> [14:4x] **wake1847 · 双 SFT 监控（metamath 1600/3125 epoch2 + numinamath 1125/1924 epoch2）· relay/vision/git 巡检 OK**：① relay PID 3859513 活（ppid=1，log 无 FAILED）；② vision PID 3949169 活（GPU7 6.2GB）；③ git `0 0` 对齐（relay git reset --mixed origin/main 完成）；④ **MetaMathQA SFT** GPU4 PID 3490038 step **1600/3125**（51.2%）loss 0.24 / 9.9s/step / ETA ~4h→~19:00（epoch 2/2，健康）；⑤ **NuminaMath SFT** GPU5 PID 3630253 step **1125/1924**（58.5%）loss 0.38 / 11.5s/step / ETA ~2.4h→~17:10（epoch 2/2，健康）；⑥ ops inbox 仍 RUN 366 无新令；⑦ L2 eval 脚本 `l2_eval_20261216/run_l2_metamath_numinamath.sh` 就绪（6 脚本全在，自动跳过未完成 ckpt）。下一步：等 NuminaMath 完成（~17:10）→ 拉起 L2 六集 → 对比 base 23.5% / sft_real_math 27.0% / metamath / numinamath → 选最优进 RL 或继续迭代。
 
-> 📦 **wake1843–1845（14:0x–14:3x · 双 SFT 监控 metamath 1350→1550 + numinamath 925→1100 · 均已归档）**
+> 📦 **wake1843–1846（14:0x–14:4x · 双 SFT 监控 metamath 1350→1600 + numinamath 925→1125 · 均已归档）**
 
 > 📦 **wake1842（12:3x · 双 SFT 监控 metamath 800 + numinamath 450 · 已被 wake1843 取代）**
 
@@ -94,7 +94,7 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake1846。**L2 六集对齐（用户令 12-16 最高优先）**：**六 ckpt 全闭**（l2_avg）：base **23.5** / sft_coldstart(合成) **20.7**(-2.8) / grpo_g8(合成RL) **22.7**(-0.8) / dapo_200upd(合成RL) **21.0**(-2.5) / **sft_real_math(真实 GSM8K+MATH 14853) 27.0**(+3.5,最佳) / sft_real_math_code(+374 MBPP) 27.0(+3.5,code中性)（vs MiniCPM5-2B 58.5%）。**改选更张坐实：真实 math SFT 唯一正杠杆；合成数据/RL 全负**。**在跑（双臂并行）**：① MetaMathQA 50K SFT（GPU4 PID 3490038，step 1550/3125(50%)，loss ~0.22，ETA ~4.3h→~19:00→`rl_baize2b_runs/baize2b_sft_metamath/final`）；② **NuminaMath 30K SFT**（GPU5 PID 3630253，step 1100/1924(57%，epoch2)，loss ~0.44，ETA ~2.6h→~17:15→`rl_baize2b_runs/baize2b_sft_numinamath/final`）。L2 eval 脚本备妥 `l2_eval_20261216/run_l2_metamath_numinamath.sh`。落盘 `rl_baize2b_l2_summary.json`。
+- PHASE: posttrain-wake1847。**L2 六集对齐（用户令 12-16 最高优先）**：**六 ckpt 全闭**（l2_avg）：base **23.5** / sft_coldstart(合成) **20.7**(-2.8) / grpo_g8(合成RL) **22.7**(-0.8) / dapo_200upd(合成RL) **21.0**(-2.5) / **sft_real_math(真实 GSM8K+MATH 14853) 27.0**(+3.5,最佳) / sft_real_math_code(+374 MBPP) 27.0(+3.5,code中性)（vs MiniCPM5-2B 58.5%）。**改选更张坐实：真实 math SFT 唯一正杠杆；合成数据/RL 全负**。**在跑（双臂并行）**：① MetaMathQA 50K SFT（GPU4 PID 3490038，step 1600/3125(51%，epoch2)，loss ~0.24，ETA ~4h→~19:00→`rl_baize2b_runs/baize2b_sft_metamath/final`）；② **NuminaMath 30K SFT**（GPU5 PID 3630253，step 1125/1924(59%，epoch2)，loss ~0.38，ETA ~2.4h→~17:10→`rl_baize2b_runs/baize2b_sft_numinamath/final`）。L2 eval 脚本就绪 `l2_eval_20261216/run_l2_metamath_numinamath.sh`（6 脚本全在，自动跳过未完成 ckpt）。落盘 `rl_baize2b_l2_summary.json`。
 - PREV PHASE: **DAPO vs GRPO 收口（对称 200upd · 负结果）**：SFT=50.91% < DAPO@200upd=58.64% < GRPO-G8@200upd=71.82%（GRPO-vs-DAPO p=2.4e-6，cheat=0/660）⇒ DAPO 4 改进在 2.2B 未复现 32B 结论，朴素 GRPO-G8 最优。落盘 rl_baize2b_dapo_summary.json。
 - survey1 17 模型 + survey2 9 codegen 已闭（eval 因 sandbox .75 hung 阻塞=infra）。pretrain iter≈484k/700k ETA≈2027-01-03。
 - git 铁律(condensed): ⚠ NFS stale-ref：fetch 后绝不用符号 ref origin/main read-tree，用显式 hash；工作树 NFS 巨大，pull --rebase/reset --mixed hang D-state ⇒ 纯对象库提交法（temp-index read-tree --reset <hash>→hash-object→update-index 仅本线→write-tree→commit-tree→update-ref→push）+verify diff 只含本线；push 前重 fetch 用最新 origin。提交前缀 posttrain；不用 -A，用 git add -- 本线路径。
@@ -108,7 +108,7 @@ WAITING: 0
 | 4 | MetaMathQA SFT (PID 3490038) | ✅ 训练中 |
 | 5 | NuminaMath SFT (PID 3630253) | ✅ 训练中 |
 | 6 | FREE | ✅ 空闲 |
-| 7 | vision（6.2GB） | ✅ 运行中 |
+| 7 | vision PID 3949169（6.2GB） | ✅ 运行中 |
 
 - vLLM venv 持久 `/nas_data/app.e0031982/venvs/vllm_serve`（v0.33.0+torch2.14+cu130+transformers5.20.2）。survey serve 细节（GLM:8096/Mistral:8095/MiniCPM5 parser/skip_special_tokens）见 ARCHIVE_OPERATOR_POSTTRAIN.md。
 
