@@ -37,6 +37,7 @@ manifests/adaptive_429_watcher_offsets_*.json
 manifests/rerun_queue_*.json
 manifests/eta_measured_*.json
 manifests/eta_t3_*.json
+manifests/eta_t4_*.json
 
 # ── SWE-bench Multimodal 下载中间产物（可复现，不入库）──────────────────
 swebench_mm/*.parquet
