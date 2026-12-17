@@ -1,5 +1,9 @@
  WAITING: 0
 
+> 🚀 wake#55000 2026-12-17 09:4x · **心跳 · 无新令 · clean 复测仍阻塞（load ~178 · bbh 尾段）**：
+> load ~178（09:42）。posttrain L2 sixset PID 1931952 仍跑 — dapo_200upd **bbh**（`baize_l2_hf_bbh_direct.py` PID 3295530 cpu ~397% · elap ~34min）→ 剩 bbh+mmmlu ~1.2h ⇒ 空闲 ETA ~11:00-11:30。ops inbox 无 vision 新令（RUN 366=posttrain 沙盒探测 / 365=harness）。MCP 健康 ✅（真调 research_cimi_search RequestId `88751e12` 返回真实结果 · :8092/:18888 LISTEN）。1-bit 5 shard 232.98GB 字节精确在盘 ✅。git：HEAD==origin/main，无新 vision 提交。
+> **新锚点（shi3z/deepseekv4.1-A100-custom 官方 `-ncmoe` 扫描表 · RTX PRO 6000 98GB · b0.8.0-dev 主链）**：`-ngl 0` 纯 CPU decode **3.31** t/s（我方 3.7 ✅ 同量级）· `-ncmoe 40`（专家全 CPU）**14.51** · `-ncmoe 24` **22.55** · `-ncmoe 14` **29.37** · `-ncmoe 9`（最紧）**37.20** t/s · prefill 自 `-ncmoe 14` 起饱和 ~213-220 t/s。→ 印证我方 `-ngl 24 -ncmoe 8`=40.6/6.7 方向正确，但 A40 46GB 上限卡在 `-ncmoe 8`（RTX PRO 6000 98GB 能到 9）。clean 复测清单不变：t32/t56/t112/lazy-off + `-ncmoe` + `--moe-cache-mib` + ggml-org master 重编解锁 `--moe-cache-cpu-share`/b13145（主链已含 deepseek41 免 fork）。**WAITING: 0**。
+
 > 🚀 wake#54900 2026-12-17 09:3x · **心跳 · 无新令 · clean 复测仍阻塞（load ~175 · bbh 尾段）**：
 > load ~175（09:36）。posttrain L2 sixset `run_l2_sixset.sh` PID 1931952 仍跑 — dapo_200upd **bbh** 进行中（`baize_l2_hf_bbh_direct.py` PID 3295530 cpu ~396% · elap ~28min）→ 剩 bbh+mmmlu ~1.5h ⇒ 空闲 ETA ~11:00-11:30。ops inbox 无 vision 新令（RUN 366=posttrain / 365=harness）。MCP 健康 ✅（真调 research_cimi_search RequestId `a198fb79` 返回真实结果 · :8092/:18888 LISTEN）。1-bit 5 shard 232.98GB 字节精确在盘 ✅（00001 sha256 `db57d7c4`）。17:0x/17:3x 已交付 ✅（baseline 19.9/3.7 t/s · vs data 33×/4×）。clean 复测清单挂下轮：t32/t56/t112/lazy-off + `-ncmoe` + `--moe-cache-mib`，空闲窗口一并重编 ggml-org master 解锁 `--moe-cache-cpu-share`/b13145/deepseek41。**WAITING: 0**。
 
