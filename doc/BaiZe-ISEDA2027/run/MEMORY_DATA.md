@@ -33,6 +33,8 @@ WAITING: 0
 
 > 📦 第344/345轮例行巡检原文（状态均无变化）已归档 `daily-memories-data/2026-12-18.md`。
 
+> 📦 第378轮例行巡检原文已归档 `daily-memories-data/2026-12-18.md`。
+
 > 📦 第348/350/351/352/353轮例行巡检原文（状态均无变化）已归档 `daily-memories-data/2026-12-18.md`。
 
 > 📦 第354轮例行巡检原文已归档 `daily-memories-data/2026-12-18.md`。
@@ -115,8 +117,8 @@ WAITING: 0
 ```
 PHASE:        用户令 09:4x ✅ 全部交付（cimi 健康 / 1-bit 233GB 下载完成 / CPU 测速 0.6/0.9 t/s）；S3 分词仍暂停
   已完成:       cimi MCP 健康(359轮复验) · 1-bit UD-IQ1_S 下载完成(≈233GB·0 .incomplete) · llama.cpp CPU 测速完成(gen 0.9 t/s·峰值RSS 42.2GB) · S3 调研报告 · D1+D2全部完成 · S3部分分词(4源~473.3B/1.5T=31.5%) · 本线模型切 deepseek-v4-pro-cloud · ops relay v2 健康(PID 693857) · 修复共享树 autostash 冲突
-   当前动作:     Dec18(第377轮) 例行巡检 + 🔧清除共享副本卡死 rebase。cimi MCP 健康(RequestId 75724bfb 返回 AI产品库/AIDB/KBlip/IT之家(1214)/GitHub/HF/cldnavi/VibingTalk 真实云结果)；1-bit 下载完好(du=217G，0 .incomplete)；S2 训练健康(torchrun rank0 2003902 node_rank=0 master_addr=.12 + ssh→.29 rank1, ckpt=520000, 520k/700k)；ops relay v2 PID 693857 健康；inbox=366 无 data 新令(inbox.md mtime Dec12 08:55 未变)；S3 分词 0 实际进程仍暂停(用户令 Dec9 等 S2 完成)。disk /nas_inference 40%(28T free)·/nas_user 81%(22T free)·/nas_train 90%(23T free)。🔧 git：共享副本卡在 `pull --rebase --autostash` 残态(`.git/rebase-merge` 缺 head-name/onto，`rebase --abort` 报 warning 退出1)已手动 `rm -rf .git/rebase-merge` 清除(autostash `d16bab3a25` 已备份 refs/backup/autostash-20261218-0147)；HEAD==origin/main 已同步。
-   下一步:       无立即任务。S3 分词等 S2 训练完成(~2027-01-03)后恢复；等待新 ops 令。git 已清卡死残态。
+   当前动作:     Dec18(第378轮) 例行巡检（状态无变化）。cimi MCP 健康(真调 `cimi_search` RequestId `c93c0abf-26a1-4999-b283-746c1affa787` 返回华军/AI邮报/IT之家/QQ浏览器/什么值得买/TPS/cldnavi 真实云结果非 error)；1-bit 下载完好(du=217G，`UD-IQ1_S`+`engram`，0 .incomplete)；S2 训练健康(torchrun rank0 2003902 master_addr=.12 + 4× pretrain_launcher 2011677-80, argv 9src/120shard+WSD+seed1234+seq16384+iters700000+blockwise+flash, ckpt=520000, 520k/700k)；ops relay v2 PID 693857 ppid=1 etime 1-07:11:33 健康；inbox=366 无 data 新令(inbox.md mtime Dec12 08:55 未变)；S3 分词 0 实际进程仍暂停(用户令 Dec9 等 S2 完成)；git `rev-list --left-right --count`=0 0(HEAD==origin/main，已无 rebase 残态)。disk /nas_inference 40%(28T free)·/nas_user 81%(22T free)·/nas_train 90%(23T free)。
+   下一步:       无立即任务。S3 分词等 S2 训练完成(~2027-01-03)后恢复；等待新 ops 令。
   阻塞:         无（S3 暂停属等 S2 完成的长周期阻塞，非本线异步任务）。
  ERROR_COUNT:  0
 ```
