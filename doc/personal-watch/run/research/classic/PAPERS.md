@@ -9,6 +9,8 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
+**本轮快照（r444）**：累计 **932** 条（**r444 · 2026-12-17 15:0x +3 → 932**（承接 r443 的 #927–#929 = 929；B 轨补「操作系统内核形式化验证 / 分布式机器学习参数服务器 / 及时数据流系统」三处真空白，均非 arXiv、条目级查重 0 命中）：#930 seL4: formal verification of an OS kernel〔Klein, Elphinstone, Heiser 等 13 人〕`10.1145/1629575.1629596`（OA **2366** / CR **1264** / S2 **2120**，SOSP '09 pp. 207–220，2009-10-11；从抽象规约到 C 实现的机器检查功能正确性证明 + 假设编译器/汇编/硬件正确 + 8,700 行 C + 600 行汇编 + 性能可比高性能 L4；摘要已核；designflow/harness/zhulong/data）· #931 Scaling distributed machine learning with the parameter server〔Mu Li, David G. Andersen, Jun Woo Park 等 9 人〕`OSDI '14 pp. 583–598`（OA **1679** / CR OSDI 无 DOI〔同期 BigDataScience '14 一页摘要 DOI 另记，不作主记录〕/ S2 **429 未取得**，2014；worker/server 分离 + 稠密/稀疏向量矩阵全局共享参数 + 异步通信 + 灵活一致性模型 + 弹性扩展 + 持续容错 + 基于范围的稀疏存储/压缩/有界延迟/live replication + 万亿级样本实验；USENIX PDF 已取核摘要；pretrain/data/harness/zhulong/designflow）· #932 Naiad: a timely dataflow system〔Derek G. Murray, Frank McSherry, Rebecca Isaacs 等 6 人〕`10.1145/2517349.2522738`（OA **922** / CR **524** / S2 **907**，SOSP '13 pp. 439–455，2013-11-03；数据并行循环数据流 + 批量吞吐/流式低延迟/迭代增量计算合一 + timely dataflow 时间戳作逻辑点与轻量协调 + 高吞吐流式/迭代 ML/交互图挖掘；摘要已核；harness/zhulong/data/designflow/pretrain）；本轮归属：designflow +3 · harness +3 · zhulong +3 · data +3 · pretrain +2 · posttrain +0 · vision +0）
+
 **本轮快照（r443）**：累计 **929** 条（**r443 · 2026-12-17 12:0x +3 → 929**（承接 r442 的 #924–#926 = 926；B 轨补「x86 虚拟化与资源隔离 VMM / 分布式文件系统 CRUSH 与 OSD / 数据中心两级调度 resource offers」三处真空白，均非 arXiv；条目级查重 0 命中）：#927 Xen and the art of virtualization〔Barham, Dragovic, Fraser 等 9 人〕`10.1145/945445.945462`（OA **4530**〔OSR 重印记录 2994〕 / CR **3158**〔OSR 1287〕 / S2 **1504**〔作者字段异常已标〕，SOSP '03 pp. 164–177，2003-10-19；理想化虚拟机抽象 + Linux/BSD/Windows XP 最小移植 + 单机最多 100 VM + 至多几个百分点开销 + 资源隔离/性能保证 vs best-effort 致 DoS 风险；摘要已核；harness/designflow/data/zhulong/pretrain）· #928 Ceph: a scalable, high-performance distributed file system〔Weil, Brandt, Miller, Long, Maltzahn〕`OSDI '06 pp. 307–320`（OA **2072** / CR 无匹配 DOI（USENIX 无 DOI）/ S2 **2054**，2006；CRUSH 伪随机数据分布替代分配表 + 半自治 OSD 承担复制/故障检测恢复 + 动态分布式元数据集群 + >250,000 metadata ops/s；USENIX PDF 已取核摘要；data/harness/zhulong/designflow/pretrain）· #929 Mesos: a platform for fine-grained resource sharing in the data center〔Hindman, Konwinski, Zaharia 等 8 人〕`NSDI '11 pp. 295–308`（OA **1907** / CR 无匹配 DOI（USENIX 无 DOI）/ S2 未取得〔429〕，2011；多框架共享商品集群 + 细粒度资源 + 分布式两级调度 resource offers + 近优数据局部性 + 50,000 模拟节点扩展 + 故障韧性；USENIX PDF 已取核摘要；harness/zhulong/data/designflow/pretrain/vision）；本轮归属：harness +3 · designflow +3 · data +3 · zhulong +3 · pretrain +3 · vision +1 · posttrain +0）
 
 **本轮快照（r442）**：累计 **926** 条（**r442 · 2026-12-17 09:0x +3 → 926**（承接 r441 的 #921–#923 = 923；B 轨补「UNIX 快速文件系统 / 忆阻器物理实现 / TensorFlow 数据流分布式机器学习系统」三处真空白）：#924 A Fast File System for UNIX〔Marshall Kirk McKusick · William N. Joy · Samuel J. Leffler · Robert S. Fabry〕`10.1145/989.990`（OA **867** / CR **367** / S2 **877**，ACM TOCS 2(3):181–197，1984；更灵活的分配策略 + 顺序访问数据聚集 + 双块大小 + 最高 10× 吞吐；advisory locks / 跨文件系统命名空间 / 长文件名 / 资源管理控制；摘要已核；data/harness/zhulong/designflow/pretrain）· #925 The missing memristor found〔Dmitri B. Strukov · Gregory S. Snider · Duncan R. Stewart · R. Stanley Williams〕`10.1038/nature06932`（OA **13038** / CR **11071** / S2 **10315**，Nature 453(7191):80–83，2008；固体电子与离子输运在外部偏压耦合导致纳米尺度忆阻/忆阻效应 + TiO2 交叉点开关 + 滞回 I–V；PubMed 摘要已核；data/designflow/harness/zhulong/pretrain）· #926 TensorFlow: A system for large-scale machine learning〔Martín Abadi 等 22 人〕`10.48550/arxiv.1605.08695`（OA **23060** / CR 404 未收录 / S2 429 未取得，OSDI '16 pp. 265–283，2016；数据流图表示计算/共享状态/变更操作 + 跨机器跨设备映射含 CPU/GPU/TPU + 相较 parameter server 的灵活性 + 真实应用性能；arXiv + USENIX PDF 摘要已核；pretrain/data/harness/zhulong/designflow/vision）；本轮归属：data +3 · harness +3 · designflow +3 · zhulong +3 · pretrain +3 · vision +1 · posttrain +0）
@@ -15146,3 +15148,48 @@
 | 与我们工作的关系 | **harness（主 · 多框架/多 agent 共享资源池、resource offer 决策与可复现记录、数据局部性与扩展性）/ zhulong（主 · 成本/利用率报告分 scheduler 与 framework 两层决策，单列数据移动）/ data（主 · 共享集群避免每框架数据复制、数据局部性口径）/ designflow（次 · 多任务执行池/工具链编排的公平共享与故障韧性断言）/ pretrain（次 · 多租户训练/评测调度与资源配额）/ vision（次 · 多任务 GPU/资源池共享）**。<b>动作</b>：① 多租户 harness/GPU 池评测同时报利用率、数据局部性与等待时间；② 记录 resource offer 的接受/拒绝决策以便复现；③ 规模结论注明模拟节点与真实集群区别（50,000 emulated）。 |
 | 首次收录 | **2026-12-17**（r443 · 12:0x） |
 | 核验状态 | OpenAlex **`200`**（1907；NSDI '11 pp. 295–308；2011；8 作者；摘要已核）+ Crossref 无匹配 DOI（USENIX 无 DOI）+ Semantic Scholar **`429`**（未取得，如实标）+ USENIX PDF **`200`** / 1,109,994 B / 14 页 / `%PDF-` / `pdftotext` 11,511 词（摘要与 resource offers / 50,000 emulated nodes 已核）；无 arXiv；条目级查重 0（`Mesos` 0 命中）。 |
+
+## 930. seL4: Formal Verification of an OS Kernel（Klein 等 · 操作系统内核机器检查功能正确性证明）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | seL4: formal verification of an OS kernel（OpenAlex/Crossref 题名小写 `seL4`） |
+| 作者（前 3） | Gerwin Klein · Kevin J. Elphinstone · Gernot A. Heiser（共 **13** 位：+ June Andronick · David Cock · Philip Derrin · Dhammika Elkaduwe · Kai Engelhardt · Rafal Kolanski · Michael Norrish · Thomas Sewell · Harvey Tuch · Simon Winwood；机构〔OpenAlex〕：除 Michael Norrish = Australian National University + Data61 外，其余均 UNSW Sydney + Data61（部分仅 Data61）） |
+| 年份 | **2009** |
+| 会议 / 期刊 | **ACM SIGOPS 22nd Symposium on Operating Systems Principles (SOSP '09)** pp. 207–220（2009-10-11；DOI `10.1145/1629575.1629596`） |
+| 被引数 | **2366**（OpenAlex `200`，查询日 **2026-12-17**；Crossref **1264**；Semantic Scholar **2120**）— ≥500（禁跨源比较） |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1145/1629575.1629596> |
+| 一句话贡献 | 据 OpenAlex 摘要（已核）：完整机器检查的功能正确性验证——从高层抽象规约一直到 seL4 微内核的 C 实现，假设编译器、汇编代码与硬件正确；采用融合形式化方法与操作系统技术的独特设计；作者称这是**首个完整通用操作系统内核功能正确性证明**——实现始终严格遵循高层抽象规约（不会崩溃、不会执行不安全操作），且可精确预测内核在每种情况下的行为；seL4 为第三代 L4 系微内核，含 **8,700 行 C 与 600 行汇编**，性能与其他高性能 L4 内核相当。 |
+| 与我们工作的关系 | **designflow（主 · 形式化验证/精化链路/证明工程；给 EDA 工具链输出提供机器可检查证据与可信性边界）/ harness（主 · 沙箱与内核隔离边界的正确性契约；编译器/汇编/硬件假设须显式列出）/ zhulong（次 · 成本报告区分证明工程与运行时验证；复现实验需记录假设与验证对象）/ data（次 · 验证产物/版本与可追溯证据元数据）**。<b>动作</b>：① EDA agent 的判定器/flow checker 若声称「已验证」，须像 seL4 一样写清信任边界（规约、实现、编译器、硬件/工具假设）；② 沙箱评测单列隔离正确性契约与不可验证的部分，不用经验测试冒充证明；③ 引用时注明 SOSP '09 pp. 207–220 与 DOI 口径。 |
+| 首次收录 | **2026-12-17**（r444 · 15:0x） |
+| 核验状态 | OpenAlex **`200`**（2366；SOSP '09 pp. 207–220；2009-10-11；13 作者；摘要已核）+ Crossref **`200`**（1264；SOSP '09；2009-10-11；pp. 207–220；13 作者）+ Semantic Scholar DOI 直达 **`200`**（2120；SOSP 2009）+ DOI；无 arXiv；**PDF 未取**（ACM 付费墙 `403`；`trustworthy.systems` 路径返回 HTML 非 PDF）；条目级查重 0（`seL4` 0 命中）。 |
+
+## 931. Scaling Distributed Machine Learning with the Parameter Server（Li 等 · 分布式机器学习参数服务器）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Scaling distributed machine learning with the parameter server（USENIX PDF 题名标题化 `Scaling Distributed Machine Learning with the Parameter Server`） |
+| 作者（前 3） | Mu Li · David G. Andersen · Jun Woo Park（共 **9** 位：+ Alexander J. Smola · Amr Ahmed · Vanja Josifovski · James Long · Eugene J. Shekita · Bor-Yiing Su；机构〔USENIX PDF 首页/OpenAlex〕：Mu Li = Carnegie Mellon University and Baidu，David G. Andersen / Jun Woo Park = CMU，Alexander J. Smola = CMU and Google，其余 5 位 = Google, Inc.） |
+| 年份 | **2014** |
+| 会议 / 期刊 | **11th USENIX Symposium on Operating Systems Design and Implementation (OSDI '14)** pp. 583–598（2014-10-06–08，Broomfield, CO, USA；USENIX；**OSDI 无 DOI**）｜另有同会议一页摘要 BigDataScience '14（DOI `10.1145/2640087.2644155`，仅 Mu Li 署名，Crossref 578；**与本 OSDI 正式论文分列，不作主记录被引口径**） |
+| 被引数 | **1679**（OpenAlex `200`，查询日 **2026-12-17**；Crossref 无 OSDI DOI〔同题 BigDataScience 一页摘要 578 另计；禁与本条混比〕；Semantic Scholar **`429`** 未取得）— ≥500（禁跨源比较） |
+| arXiv / DOI | 无 arXiv ｜ OSDI 论文无 DOI ｜ 开放 PDF <https://www.usenix.org/system/files/conference/osdi14/osdi14-paper-li_mu.pdf> |
+| 一句话贡献 | 据 OpenAlex 摘要与 OSDI PDF（均已核）：提出面向分布式机器学习的 **parameter server** 框架——数据与工作负载分布在 worker 节点，server 节点维护全局共享参数（稠密或稀疏向量与矩阵）；框架管理节点间**异步数据通信**，支持**灵活一致性模型、弹性可扩展性与持续容错**；论文在 PB 级真实数据、数十亿样本与参数上验证扩展性，覆盖稀疏逻辑回归、LDA 与分布式 sketching。PDF 正文另给出 range push/pull 稀疏存储、server 端压缩、bounded-delay 一致性模型与 live replication 等机制。 |
+| 与我们工作的关系 | **pretrain（主 · 分布式训练参数共享、异步通信、稠密/稀疏参数存储与压缩、弹性扩展、持续容错）/ data（主 · 稀疏向量/矩阵范围存储与压缩、通信/数据量口径）/ harness（主 · 多并行 worker 共享演化状态、bounded-delay 一致性、故障后 checkpoint/replay 与恢复成本）/ zhulong（主 · 成本报告单列一致性/压缩/复制/恢复开销，不混入计算收益）/ designflow（次 · 多 worker 共享状态的可复现记录与失败注入）**。<b>动作</b>：① 多 worker 评测报告一致性模型与延迟上界，并记录压缩策略与稀疏布局；② 分布式训练/评测基准单列通信、压缩、复制与恢复时间；③ 失败注入检查哪些状态必须 checkpoint/replay。 |
+| 首次收录 | **2026-12-17**（r444 · 15:0x） |
+| 核验状态 | OpenAlex **`200`**（1679；OSDI '14 pp. 583–598；2014；9 作者；摘要已核）+ Crossref **无 OSDI DOI**（同题 BigDataScience '14 一页摘要 DOI `10.1145/2640087.2644155`，Crossref 578，仅 Mu Li，已标注不混比）+ Semantic Scholar **`429`**（未取得，如实标）+ USENIX PDF **`200`** / 1,160,723 B / 17 页 / `%PDF-1.6` / `pdftotext` 11,174 词（摘要、作者/机构、range push/pull、server-side compression、bounded delay、live replication、dependency graphs 已核）；无 arXiv；条目级查重 0（`parameter server` 仅见 TensorFlow 条目正文提及，无独立条目）。 |
+
+## 932. Naiad: A Timely Dataflow System（Murray 等 · 及时数据流与迭代/增量计算）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Naiad: a timely dataflow system（OpenAlex/Crossref 题名小写 `Naiad`） |
+| 作者（前 3） | Derek G. Murray · Frank McSherry · Rebecca Isaacs（共 **6** 位：+ Michael Isard · Paul Barham · Martín Abadi；论文时均 Microsoft Research〔OpenAlex〕） |
+| 年份 | **2013** |
+| 会议 / 期刊 | **ACM SIGOPS 24th Symposium on Operating Systems Principles (SOSP '13)** pp. 439–455（2013-11-03；DOI `10.1145/2517349.2522738`） |
+| 被引数 | **922**（OpenAlex `200`，查询日 **2026-12-17**；Crossref **524**；Semantic Scholar **907**）— ≥500（禁跨源比较） |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1145/2517349.2522738> |
+| 一句话贡献 | 据 OpenAlex 摘要（已核）：Naiad 是执行数据并行、**循环数据流**程序的分布式系统，同时提供批量处理的高吞吐、流处理的低延迟以及迭代与增量计算能力；其底层计算模型 **timely dataflow** 用代表计算中逻辑点的时间戳丰富数据流计算，为高效轻量协调机制提供基础；可在 Naiad 原语上构建流式数据分析、迭代机器学习与交互式图挖掘等高层编程模型；在目标应用域优于专用系统，并使新的高性能应用成为可能。 |
+| 与我们工作的关系 | **harness（主 · 循环/迭代数据流执行、时间戳逻辑进度与轻量协调、可复现 progress/重放、流式与批量统一运行时）/ zhulong（主 · 分别报告批量吞吐、流式低延迟与迭代增量成本，记录逻辑时间戳/协调开销）/ data（主 · 循环数据流、增量计算与迭代图挖掘；数据依赖/时间戳记录）/ designflow（主 · EDA 迭代优化/图挖掘 flow 的分阶段执行与进度追踪、增量重算）/ pretrain（次 · 迭代机器学习数据流的统一执行与调度）**。<b>动作</b>：① agent 迭代循环评测记录逻辑进度/时间戳与协调机制，单列增量重算收益；② 批量 vs 流式 vs 迭代成本分账，不混报单一延迟；③ 复杂数据流/EDA 流程的复现实验记录依赖图与时间戳语义。 |
+| 首次收录 | **2026-12-17**（r444 · 15:0x） |
+| 核验状态 | OpenAlex **`200`**（922；SOSP '13 pp. 439–455；2013-11-03；6 作者；摘要已核）+ Crossref **`200`**（524；SOSP '13；2013-11-03；pp. 439–455；6 作者）+ Semantic Scholar DOI 直达 **`200`**（907；SOSP 2013）+ DOI；无 arXiv；**PDF 未取**（ACM `403`；Microsoft Research PDF 超时）；条目级查重 0（`Naiad` 0 命中）。 |

@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-17 15:0x · r444 · 15:00 时窗）**：作者 **1209** 人（编号最大 **1209**，本轮 **+22**：#930 seL4 → Gerwin Klein · Kevin J. Elphinstone · Gernot A. Heiser · June Andronick · David Cock · Philip Derrin · Dhammika Elkaduwe · Kai Engelhardt · Rafal Kolanski · Michael Norrish · Thomas Sewell · Harvey Tuch · Simon Winwood（13；OpenAlex 机构 UNSW Sydney / Data61 + ANU / Data61；Gernot Heiser 主页 `https://gernot-heiser.org/` `200` / 10,064 B 页内 `mailto:gernot@unsw.edu.au` ⇒ A 级，**已发信 #370**；X `@GernotHeiser` 经主页外链 + `x.com/GernotHeiser` `200` title/bio 双源核验；Kevin Elphinstone 官方 UNSW 页 `200` / 161,276 B 明文 `k.elphinstone@unsw.edu.au` ⇒ A 级但同论文 ≤1 只建档；其余无 A 级明文现行邮箱 ⇒ 只建档）/ #931 Parameter Server → David G. Andersen（CMU；官方页 `https://www.cs.cmu.edu/~dga/` `200` / 13,221 B 明文 `dga@cs.cmu.edu` ⇒ A 级，**已发信 #371**）· Jun Woo Park · Amr Ahmed · Vanja Josifovski · James Long · Eugene J. Shekita · Bor-Yiing Su（6；论文时 CMU/Google；无 A 级明文现行邮箱 ⇒ 只建档）；Mu Li #599 与 Alexander Smola #598 已存不重复（增补 #931，同论文已发 Andersen ⇒ 只增补）/ #932 Naiad → Frank McSherry · Rebecca Isaacs（2；论文时 Microsoft Research〔OpenAlex〕；无 A 级明文现行邮箱 ⇒ 只建档）；Derek G. Murray #1164 · Michael Isard #1055 · Paul Barham #1155 · Martín Abadi #1154 已存不重复（增补 #932）；X 已核验 **250 → 251**（+1：`@GernotHeiser`））· 已发信 **369**（本轮 **+2**：**#370 Gernot Heiser**〔#930 seL4，德语称谓问候 + 英文正文 168 词，`gernot@unsw.edu.au` A 级，`SENT OK 15:05:16`〕/ **#371 David G. Andersen**〔#931 Parameter Server，英文 184 词，`dga@cs.cmu.edu` A 级，`SENT OK 15:05:19`〕；今日 **7/12**）· 实质回信 **20 封 / 19 位作者**（发出口径 20/369 ≈**5.42%**；IMAP 只读 INBOX **114**〔+1：msg114 Medium 营销〕⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **27** · 无应答(>14d) 32 · 未到期 **287**（#370–#371 +2）⇒ 20+2+1+27+32+287=**369** ✔；回复合计（实质+婉拒）**22 封 / 20 人 ≈5.96%**（22/369）
 > **当前计数（2026-12-17 12:0x · r443 · 12:00 时窗）**：作者 **1187** 人（编号最大 **1187**，本轮 **+17**：#927 Xen → Boris Dragovic · Keir A. Fraser · Steven Hand · Tim Harris · Alex C. Ho · Rolf Neugebauer · Ian Pratt · Andrew Warfield（8；论文时 7 位 University of Cambridge + Neugebauer Intel (UK)〔OpenAlex〕；Warfield 现 UBC CS Adjunct Professor，官方页 `https://www.cs.ubc.ca/people/andrew-warfield` `200` / 124,185 B 页内 `mailto:andy@cs.ubc.ca` ⇒ A 级，**已发信 #369**；其余无 A 级明文现行邮箱 ⇒ 只建档）；Paul Barham #1155 增补 #927 / #928 Ceph → Sage A. Weil · Scott Brandt · Ethan L. Miller · Darrell D. E. Long · Carlos Maltzahn（5；论文时均 University of California, Santa Cruz〔OpenAlex〕；UCSC people 页 `200` 但无本人明文邮箱 ⇒ 只建档）/ #929 Mesos → Benjamin Hindman · Andy Konwinski · Ali Ghodsi · Anthony D. Joseph（4；论文时 UC Berkeley〔OpenAlex〕；Joseph 官方 Berkeley EECS 页 `https://www2.eecs.berkeley.edu/Faculty/Homepages/joseph.html` `200` / 204,496 B `mailto:adj@cs.berkeley.edu` ⇒ A 级，但 UC Berkeley 今日已 2 封〔#365 退信 + #366〕⇒ 只建档、本轮不发；Hindman/Konwinski/Ghodsi 无 A 级明文 ⇒ 只建档）；Matei Zaharia #346 · Randy H. Katz #697 · Ion Stoica #1003 · Scott Shenker #1042 增补 #929；X 已核验 **250**（+0））· 已发信 **367**（本轮 **+1**：**#369 Andrew Warfield**〔#927 Xen and the Art of Virtualization，英文 178 词，`andy@cs.ubc.ca` A 级 UBC CS 官方人物页 `mailto:` 明文，`SENT OK 12:20:44`；今日 **5/12**〕）· 实质回信 **20 封 / 19 位作者**（发出口径 20/367 ≈**5.45%**；IMAP 只读 INBOX **113**，与 r442 一致、无增 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **27** · 无应答(>14d) 32 · 未到期 **285**（#369 +1）⇒ 20+2+1+27+32+285=**367** ✔；回复合计（实质+婉拒）**22 封 / 20 人 ≈5.99%**（22/367）
 > **当前计数（2026-12-17 09:0x · r442 · 09:00 时窗）**：作者 **1170** 人（编号最大 **1170**，本轮 **+25**：#924 A Fast File System → Marshall Kirk McKusick · William N. Joy · Samuel J. Leffler · Robert S. Fabry（4；论文时 UC Berkeley CSRG〔未逐字核〕；均无 A 级明文现行邮箱 ⇒ 只建档；McKusick 个人页 `https://www.mckusick.com/~mckusick/` `200` / 8,775 B 但无明文邮箱）/ #925 The missing memristor found → Dmitri B. Strukov（UC Santa Barbara ECE Professor；官方页 `https://www.ece.ucsb.edu/people/faculty/dmitri-strukov` `200` / 18,323 B 页内明文 `strukov@ece.ucsb.edu` ⇒ A 级，**已发信 #368**；语言=俄语(判据=俄语姓名族属 + 美国机构 UC Santa Barbara)）· Gregory S. Snider · Duncan R. Stewart · R. Stanley Williams（论文时 HP Labs；无 A 级明文现行邮箱 ⇒ 只建档；Williams 现机构页本轮未核到、TAMU 路径 `404`）/ #926 TensorFlow → 17 位新作者（Martín Abadi · Paul Barham · Jianmin Chen · Zhifeng Chen · Andy Davis · Matthieu Devin · Manjunath Kudlur · Josh Levenberg · Rajat Monga · Sherry Moore · Derek G. Murray · Benoit Steiner · Paul Tucker · Vijay Vasudevan · Pete Warden · Martin Wicke · Xiaoqiang Zheng；论文时 Google Brain；无 A 级明文现行邮箱 ⇒ 只建档；已有 Jeffrey Dean #883/#919 · Sanjay Ghemawat #884/#920 · Geoffrey Irving #484 · Michael Isard #1055 · Yuan Yu #1057 不重复）；X 已核验 **250**（+0））· 已发信 **366**（本轮 **+1**：**#368 Dmitri B. Strukov**〔#925 The missing memristor found，俄语称谓问候 + 英文正文 133 词，`strukov@ece.ucsb.edu` A 级 UCSB ECE 官方页明文，`SENT OK 09:05:21`；今日 **4/12**））· 实质回信 **20 封 / 19 位作者**（发出口径 20/366 ≈**5.46%**；IMAP 只读 INBOX **113**，与 r441 一致、无增；`SINCE 17-Dec-2026`=1 即 msg113 系统退信 #365 已记 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **27** · 无应答(>14d) 32 · 未到期 **284**（#368 +1）⇒ 20+2+1+27+32+284=**366** ✔；回复合计（实质+婉拒）**22 封 / 20 人 ≈6.01%**（22/366）
 > **当前计数（2026-12-17 06:0x · r441 · 06:00 时窗）**：作者 **1145** 人（编号最大 **1145**，本轮 **+5**：#921 Self-stabilizing → Edsger W. Dijkstra〔#854 已存不重复，增补 #921；1930–2002 已故 ⇒ 留史不跟踪〕/ #922 Branch Prediction → James E. Smith（University of Wisconsin–Madison ECE Professor Emeritus；官方 UW-Engineering Directory 页 `https://directory.engr.wisc.edu/ece/Faculty/Smith_James` `200` / 31,372 B 页内明文 `jes@ece.wisc.edu` ⇒ A 级，**已发信 #367**；X 未找到不猜）/ #923 F2FS → Changman Lee · Dongho Sim · Joo-Young Hwang · Sangyeun Cho（论文时均 Samsung Electronics Co., Ltd.〔OpenAlex〕；无 A 级明文现行邮箱 ⇒ 只建档；Sangyeun Cho 语言=한국어 判据=韩语姓名族属 + 韩国机构 Samsung）· X 已核验 **250**（+0））· 已发信 **365**（本轮 **+1**：**#367 James E. Smith**〔#922 Branch Prediction 独著，英文 159 词，`jes@ece.wisc.edu` A 级 UW ECE 官方目录页明文，`SENT OK 06:04:39`；今日 **3/12**））· 实质回信 **20 封 / 19 位作者**（发出口径 20/365 ≈**5.48%**；IMAP 只读 INBOX **113**，与 r440 一致、无增；`SINCE 17-Dec-2026`=1 即 msg113 系统退信 #365 已记 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **27** · 无应答(>14d) 32 · 未到期 **283**（#367 +1）⇒ 20+2+1+27+32+283=**365** ✔；回复合计（实质+婉拒）**22 封 / 20 人 ≈6.03%**（22/365）
@@ -8369,12 +8370,12 @@
 |:--|:--|
 | 姓名 | Alexander Smola（Alex Smola；`语言=德/奥地利姓名族属 + 美国机构 ⇒ 未来发信走「德文问候 + 英文正文」`） |
 | 机构 | **Boson AI**（X bio 自述 `AI for humans`）· Deep Sets 发表时为 Carnegie Mellon University / Google Research |
-| 代表论文 | **Deep Sets**（`1703.06114`，B 轨 **#635**，**末位**，NIPS 2017） |
+| 代表论文 | **Deep Sets**（`1703.06114`，B 轨 **#635**，**末位**，NIPS 2017）· **Scaling Distributed Machine Learning with the Parameter Server**（**#931**，OSDI '14 pp. 583–598，2014，共同作者；论文时 CMU and Google） |
 | 邮箱 | 未找到（`smola.ai` `000`、`cs.cmu.edu/~smola` `404` 均实测 ⇒ 不猜） |
 | 主页 | 未核到（同上） |
 | X 账号 | **@smolix**（`x.com/smolix` 经代理 `200`；`og:title` = `Alex Smola (@smolix) on X`；bio = `AI for humans at ... AutoML at ..., learn ML with ...` ⇒ 姓名 + 领域/履历一致） |
-| 状态 | **待跟踪**（X 已核验；无 A 级可核邮箱 ⇒ 本窗不发信） |
-| 备注 | 集合型机器学习 / 核方法 / 大规模学习。价值点：Deep Sets 的置换不变聚合对 netlist/pin 等集合型输入编码有直接借鉴；serves **harness / designflow / data**。 |
+| 状态 | **待跟踪**（X 已核验；无 A 级可核邮箱 ⇒ 本窗不发信；#931 同论文已发 #371 Andersen，守「同一论文 ≤1」⇒ 不再发） |
+| 备注 | 集合型机器学习 / 核方法 / 大规模学习。价值点：Deep Sets 的置换不变聚合对 netlist/pin 等集合型输入编码有直接借鉴；#931 分布式机器学习参数服务器；serves **harness / designflow / data / pretrain**。 |
 
 ### 599. Mu Li（李沐）
 
@@ -8382,12 +8383,12 @@
 |:--|:--|
 | 姓名 | Mu Li（李沐；中文作者 ⇒ 未来发信走中文） |
 | 机构 | **BosonAI**（联合创始人 / Cofounder；论文发表时为 Amazon Web Services） |
-| 代表论文 | **Bag of Tricks for Image Classification with Convolutional Neural Networks**（`1812.01187`，B 轨 **#636**，末位作者，CVPR 2019） |
+| 代表论文 | **Bag of Tricks for Image Classification with Convolutional Neural Networks**（`1812.01187`，B 轨 **#636**，末位作者，CVPR 2019）· **Scaling Distributed Machine Learning with the Parameter Server**（**#931**，OSDI '14 pp. 583–598，2014，一作；论文时 Carnegie Mellon University and Baidu） |
 | 邮箱 | 未定位 A 级公开邮箱（BosonAI 主页 `200` 未列个人邮箱；不猜旧 `mli@amazon.com`） |
 | 主页 | <https://www.boson.ai/>（`200`）；另为《Dive into Deep Learning》(d2l.ai) 作者 |
 | X 账号 | **@mli65**（`x.com/mli65` 经代理 `200`；`og:title` = `Mu Li (@mli65) on X`；`og:description` = `Cofounder of BosonAI` ⇒ 姓名 + 履历一致） |
-| 状态 | **待跟踪**（X 已核验；无 A 级可核邮箱 ⇒ 本窗不发信） |
-| 备注 | 大规模深度学习 / 分布式训练 / MXNet·d2l 作者。价值点：训练配方与工程落地经验丰富；serves **pretrain / data / vision**。 |
+| 状态 | **待跟踪**（X 已核验；无 A 级可核邮箱 ⇒ 本窗不发信；#931 同论文已发 #371 Andersen，守「同一论文 ≤1」⇒ 不再发） |
+| 备注 | 大规模深度学习 / 分布式训练 / MXNet·d2l 作者。价值点：训练配方与工程落地经验丰富；#931 参数服务器一作；serves **pretrain / data / vision / harness**。 |
 
 ### 600. Yee Whye Teh
 
@@ -14312,7 +14313,7 @@
 |:--|:--|
 | 姓名 | Michael Isard（`语言=英文(判据=英语姓名族属 + 美国 Microsoft Research 机构；未发信)`） |
 | 机构 | **Microsoft Research**（论文时；现况本轮未逐字核） |
-| 代表论文 | Dryad: distributed data-parallel programs from sequential building blocks（**#883**，EuroSys '07 pp. 59–72，2007，一作） |
+| 代表论文 | Dryad: distributed data-parallel programs from sequential building blocks（**#883**，EuroSys '07 pp. 59–72，2007，一作）· **Naiad: A Timely Dataflow System**（**#932**，SOSP '13 pp. 439–455，2013，四作；论文时 Microsoft Research） |
 | 邮箱 | 未核（MSR 人页直连 `403`，无 A 级明文现行邮箱；不猜地址） |
 | 主页 | 未取到有效页（MSR `403`） |
 | X 账号 | 未找到 X（不猜） |
@@ -15599,7 +15600,7 @@
 |:--|:--|
 | 姓名 | Martín Abadi（`语言=英文(判据=英语机构/论文署名 + 美国 Google Brain；姓名族属未作母语判据)`） |
 | 机构 | 论文时 Google Brain（OSDI PDF / OpenAlex 署名） |
-| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，一作，共 22 作者） |
+| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，一作，共 22 作者）· **Naiad: A Timely Dataflow System**（**#932**，SOSP '13 pp. 439–455，2013，末位；论文时 Microsoft Research） |
 | 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
 | 主页 | 未找到（本轮未核，不猜） |
 | X 账号 | 未找到 X（本轮未核，不猜） |
@@ -15612,7 +15613,7 @@
 |:--|:--|
 | 姓名 | Paul Barham（`语言=英文(判据=英语姓名族属 + 美国机构 Google Brain)`） |
 | 机构 | 论文时 Google Brain（OSDI PDF / OpenAlex 署名） |
-| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，二作）· **Xen and the Art of Virtualization**（**#927**，SOSP '03 pp. 164–177，2003，一作；论文时 Microsoft Research (UK)） |
+| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，二作）· **Xen and the Art of Virtualization**（**#927**，SOSP '03 pp. 164–177，2003，一作；论文时 Microsoft Research (UK)）· **Naiad: A Timely Dataflow System**（**#932**，SOSP '13 pp. 439–455，2013，五作；论文时 Microsoft Research） |
 | 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
 | 主页 | 未找到（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -15729,7 +15730,7 @@
 |:--|:--|
 | 姓名 | Derek G. Murray（`语言=英文(判据=英语姓名族属 + 美国机构 Google Brain)`） |
 | 机构 | 论文时 Google Brain（OSDI PDF / OpenAlex 署名） |
-| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，十五作） |
+| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，十五作）· **Naiad: A Timely Dataflow System**（**#932**，SOSP '13 pp. 439–455，2013，一作；论文时 Microsoft Research） |
 | 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
 | 主页 | 未找到（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -16034,4 +16035,290 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档；A 级邮箱已核，本轮因 Berkeley 机构日限 2/2 不发）** |
 | 备注 | 价值点：**分布式系统 / 集群调度 / 安全** → serves **harness / zhulong / data / designflow**。 |
+
+### 1188. Gerwin Klein（待跟踪（只建档）· seL4 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Gerwin Klein（`语言=德语(判据=德语姓名族属 + 澳大利亚机构 UNSW/Data61；未发信)`） |
+| 机构 | UNSW Sydney / Data61（OpenAlex，表 2026-12-17；论文时机构未逐字核） |
+| 代表论文 | seL4: Formal Verification of an OS Kernel（**#930**，SOSP '09 pp. 207–220，2009，一作） |
+| 邮箱 | 无 A 级明文现行邮箱（`cse.unsw.edu.au/~kleing/` `403`、UNSW staff 页 `404`、trustworthy.systems 路径 `404` ⇒ 不猜、不发信） |
+| 主页 | 未找到可核现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**形式化验证 / 内核正确性** → serves **designflow / harness / zhulong**。 |
+
+### 1189. Kevin J. Elphinstone（待跟踪（只建档）· seL4 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kevin J. Elphinstone（`语言=英文(判据=英语姓名族属 + 澳大利亚机构 UNSW；未发信)`） |
+| 机构 | **UNSW Sydney**（Associate Professor；官方页 `https://www.unsw.edu.au/staff/kevin-elphinstone` `200` / 161,276 B，2026-12-17 核验） |
+| 代表论文 | seL4: Formal Verification of an OS Kernel（**#930**，SOSP '09 pp. 207–220，2009，二作） |
+| 邮箱 | **`k.elphinstone@unsw.edu.au`**（**A 级**：UNSW 官方页页内 `mailto:` 明文；🚫 本轮不发：同论文已发 #370 Heiser，守「同一论文 ≤1」） |
+| 主页 | <https://www.unsw.edu.au/staff/kevin-elphinstone>（`200` / 161,276 B） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档；A 级邮箱已核，同论文 ≤1 不发）** |
+| 备注 | 价值点：**微内核 / 系统验证** → serves **designflow / harness**。 |
+
+### 1190. Gernot A. Heiser（已发信 #370 · seL4 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Gernot A. Heiser（Gernot Heiser；`语言=德语称谓问候+英文正文(判据=德语姓名族属 + 澳大利亚机构 UNSW；2026-12-17 已发信)`） |
+| 机构 | **UNSW Sydney / Data61**（OpenAlex；本人主页 `https://gernot-heiser.org/` `200` / 10,064 B，2026-12-17 核验） |
+| 代表论文 | seL4: Formal Verification of an OS Kernel（**#930**，SOSP '09 pp. 207–220，2009，三作） |
+| 邮箱 | **`gernot@unsw.edu.au`**（**A 级**：本人主页 <https://gernot-heiser.org/> `200` / 10,064 B 页内 `mailto:` 明文；旧 UNSW 页 `https://www.cse.unsw.edu.au/~gernot/` `200` 同地址，2026-12-17 核验） |
+| 主页 | <https://gernot-heiser.org/>（`200` / 10,064 B） |
+| X 账号 | **@GernotHeiser**（主页外链 `https://twitter.com/GernotHeiser` + `x.com/GernotHeiser` 经代理 `200` / `og:title`=`Gernot Heiser (@GernotHeiser) on X` / bio `Microkernel dude, UNSW prof...` 双源核验） |
+| 状态 | **已发信**（#370，2026-12-17 15:05:16；草稿 `drafts/sosp2009-sel4-heiser.md` + 正文 `bodies/2026-12-17-r444-heiser.txt`；168 词；`SENT OK 15:05:16`）· X 待 follow（BLOCKED 登录态） |
+| 备注 | 价值点：**seL4 形式化验证 / 微内核** → serves **designflow / harness / zhulong**。 |
+
+### 1191. June Andronick（待跟踪（只建档）· seL4 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | June Andronick（`语言=英文(判据=英语姓名族属 + 澳大利亚机构 UNSW/Data61；未发信)`） |
+| 机构 | UNSW Sydney / Data61（OpenAlex） |
+| 代表论文 | seL4: Formal Verification of an OS Kernel（**#930**，SOSP '09 pp. 207–220，2009，四作） |
+| 邮箱 | 无 A 级明文现行邮箱（UNSW staff 页 `404` ⇒ 不猜、不发信） |
+| 主页 | 未找到可核现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**形式化验证 / 证明工程** → serves **designflow / harness**。 |
+
+### 1192. David Cock（待跟踪（只建档）· seL4 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | David Cock（`语言=英文(判据=英语姓名族属 + 澳大利亚机构 UNSW/Data61；未发信)`） |
+| 机构 | UNSW Sydney / Data61（OpenAlex） |
+| 代表论文 | seL4: Formal Verification of an OS Kernel（**#930**，SOSP '09 pp. 207–220，2009，五作） |
+| 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**形式化验证 / 并发正确性** → serves **designflow / harness**。 |
+
+### 1193. Philip Derrin（待跟踪（只建档）· seL4 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Philip Derrin（`语言=英文(判据=英语姓名族属 + 澳大利亚机构 Data61；未发信)`） |
+| 机构 | Data61（OpenAlex） |
+| 代表论文 | seL4: Formal Verification of an OS Kernel（**#930**，SOSP '09 pp. 207–220，2009，六作） |
+| 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**形式化验证 / 内核实现** → serves **designflow / harness**。 |
+
+### 1194. Dhammika Elkaduwe（待跟踪（只建档）· seL4 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Dhammika Elkaduwe（`语言=英文(判据=僧伽罗/英语姓名族属 + 澳大利亚机构 UNSW/Data61；未发信)`） |
+| 机构 | UNSW Sydney / Data61（OpenAlex） |
+| 代表论文 | seL4: Formal Verification of an OS Kernel（**#930**，SOSP '09 pp. 207–220，2009，七作） |
+| 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**形式化验证 / 微内核** → serves **designflow / harness**。 |
+
+### 1195. Kai Engelhardt（待跟踪（只建档）· seL4 八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kai Engelhardt（`语言=德语(判据=德语姓名族属 + 澳大利亚机构 UNSW/Data61；未发信)`） |
+| 机构 | UNSW Sydney / Data61（OpenAlex） |
+| 代表论文 | seL4: Formal Verification of an OS Kernel（**#930**，SOSP '09 pp. 207–220，2009，八作） |
+| 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**形式化验证 / 系统建模** → serves **designflow / harness**。 |
+
+### 1196. Rafal Kolanski（待跟踪（只建档）· seL4 九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Rafal Kolanski（`语言=波兰语/英文(判据=波兰裔姓名族属 + 澳大利亚机构 UNSW/Data61；未发信)`） |
+| 机构 | UNSW Sydney / Data61（OpenAlex） |
+| 代表论文 | seL4: Formal Verification of an OS Kernel（**#930**，SOSP '09 pp. 207–220，2009，九作） |
+| 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**形式化验证 / 内存模型** → serves **designflow / harness**。 |
+
+### 1197. Michael Norrish（待跟踪（只建档）· seL4 十作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Michael Norrish（`语言=英文(判据=英语姓名族属 + 澳大利亚机构 ANU/Data61；未发信)`） |
+| 机构 | Australian National University / Data61（OpenAlex） |
+| 代表论文 | seL4: Formal Verification of an OS Kernel（**#930**，SOSP '09 pp. 207–220，2009，十作） |
+| 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**定理证明 / 形式化验证工具** → serves **designflow / harness**。 |
+
+### 1198. Thomas Sewell（待跟踪（只建档）· seL4 十一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Thomas Sewell（OpenAlex 全名 Thomas Arthur Leck Sewell；`语言=英文(判据=英语姓名族属 + 澳大利亚机构 Data61；未发信)`） |
+| 机构 | Data61（OpenAlex） |
+| 代表论文 | seL4: Formal Verification of an OS Kernel（**#930**，SOSP '09 pp. 207–220，2009，十一作） |
+| 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**形式化验证 / C 语义** → serves **designflow / harness**。 |
+
+### 1199. Harvey Tuch（待跟踪（只建档）· seL4 十二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Harvey Tuch（`语言=英文(判据=英语姓名族属 + 澳大利亚机构 UNSW/Data61；未发信)`） |
+| 机构 | UNSW Sydney / Data61（OpenAlex） |
+| 代表论文 | seL4: Formal Verification of an OS Kernel（**#930**，SOSP '09 pp. 207–220，2009，十二作） |
+| 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**形式化验证 / 虚拟化** → serves **designflow / harness**。 |
+
+### 1200. Simon Winwood（待跟踪（只建档）· seL4 十三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Simon Winwood（`语言=英文(判据=英语姓名族属 + 澳大利亚机构 UNSW/Data61；未发信)`） |
+| 机构 | UNSW Sydney / Data61（OpenAlex） |
+| 代表论文 | seL4: Formal Verification of an OS Kernel（**#930**，SOSP '09 pp. 207–220，2009，十三作） |
+| 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**形式化验证 / 内核构建** → serves **designflow / harness**。 |
+
+### 1201. David G. Andersen（已发信 #371 · Parameter Server 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | David G. Andersen（`语言=英文(判据=英语姓名族属 + 美国机构 Carnegie Mellon University；2026-12-17 已发信)`） |
+| 机构 | **Carnegie Mellon University**（Computer Science；官方页 `https://www.cs.cmu.edu/~dga/` `200` / 13,221 B，2026-12-17 核验） |
+| 代表论文 | Scaling Distributed Machine Learning with the Parameter Server（**#931**，OSDI '14 pp. 583–598，2014，二作） |
+| 邮箱 | **`dga@cs.cmu.edu`**（**A 级**：CMU 官方页 <https://www.cs.cmu.edu/~dga/> `200` / 13,221 B 页内 `Email: dga@cs.cmu.edu` 明文；页内另提 `dave.andersen at gmail.com`，以官方 CMU 地址为准，2026-12-17 核验） |
+| 主页 | <https://www.cs.cmu.edu/~dga/>（`200` / 13,221 B） |
+| X 账号 | 未找到 X（主页外链 Bluesky `daveandersen.bsky.social`，未读到 X 外链 ⇒ 不猜） |
+| 状态 | **已发信**（#371，2026-12-17 15:05:19；草稿 `drafts/osdi2014-parameter-server-andersen.md` + 正文 `bodies/2026-12-17-r444-andersen.txt`；184 词；`SENT OK 15:05:19`） |
+| 备注 | 价值点：**分布式机器学习 / 参数服务器 / 通信与容错** → serves **pretrain / data / harness / zhulong**。 |
+
+### 1202. Jun Woo Park（待跟踪（只建档）· Parameter Server 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jun Woo Park（`语言=英文/韩语(判据=韩国姓名族属 + 美国机构 Carnegie Mellon University；未发信)`） |
+| 机构 | 论文时 Carnegie Mellon University（OpenAlex） |
+| 代表论文 | Scaling Distributed Machine Learning with the Parameter Server（**#931**，OSDI '14 pp. 583–598，2014，三作） |
+| 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**分布式机器学习系统** → serves **pretrain / data / harness**。 |
+
+### 1203. Amr Ahmed（待跟踪（只建档）· Parameter Server 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Amr Ahmed（OpenAlex 全名 Amr AbdelFatah Ahmed；`语言=英文(判据=阿拉伯语姓名族属 + 美国机构 Google；未发信)`） |
+| 机构 | 论文时 Google, Inc.（OpenAlex / USENIX PDF） |
+| 代表论文 | Scaling Distributed Machine Learning with the Parameter Server（**#931**，OSDI '14 pp. 583–598，2014，五作） |
+| 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**大规模机器学习 / 参数服务器** → serves **pretrain / data / harness**。 |
+
+### 1204. Vanja Josifovski（待跟踪（只建档）· Parameter Server 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Vanja Josifovski（`语言=英文(判据=东南欧姓名族属 + 美国机构 Google；未发信)`） |
+| 机构 | 论文时 Google, Inc.（OpenAlex / USENIX PDF） |
+| 代表论文 | Scaling Distributed Machine Learning with the Parameter Server（**#931**，OSDI '14 pp. 583–598，2014，六作） |
+| 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**机器学习系统 / 工业级部署** → serves **pretrain / data / harness**。 |
+
+### 1205. James Long（待跟踪（只建档）· Parameter Server 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | James Long（OpenAlex 记 James E. Long；`语言=英文(判据=英语姓名族属 + 美国机构 Google；未发信)`） |
+| 机构 | 论文时 Google, Inc.（OpenAlex / USENIX PDF） |
+| 代表论文 | Scaling Distributed Machine Learning with the Parameter Server（**#931**，OSDI '14 pp. 583–598，2014，七作） |
+| 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**分布式系统 / 参数服务器实现** → serves **pretrain / harness**。 |
+
+### 1206. Eugene J. Shekita（待跟踪（只建档）· Parameter Server 八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Eugene J. Shekita（`语言=英文(判据=英语姓名族属 + 美国机构 Google；未发信)`） |
+| 机构 | 论文时 Google, Inc.（OpenAlex / USENIX PDF） |
+| 代表论文 | Scaling Distributed Machine Learning with the Parameter Server（**#931**，OSDI '14 pp. 583–598，2014，八作） |
+| 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**大规模数据系统 / 参数服务器** → serves **pretrain / data / harness**。 |
+
+### 1207. Bor-Yiing Su（待跟踪（只建档）· Parameter Server 九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Bor-Yiing Su（`语言=英文(判据=华人姓名拼音 + 美国机构 Google；未发信)`） |
+| 机构 | 论文时 Google, Inc.（OpenAlex / USENIX PDF） |
+| 代表论文 | Scaling Distributed Machine Learning with the Parameter Server（**#931**，OSDI '14 pp. 583–598，2014，九作） |
+| 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**分布式 ML / 优化与实现** → serves **pretrain / data / harness**。 |
+
+### 1208. Frank McSherry（待跟踪（只建档）· Naiad 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Frank McSherry（`语言=英文(判据=英语姓名族属 + 美国机构 Microsoft Research〔论文时〕；未发信)`） |
+| 机构 | 论文时 Microsoft Research（OpenAlex） |
+| 代表论文 | Naiad: A Timely Dataflow System（**#932**，SOSP '13 pp. 439–455，2013，二作） |
+| 邮箱 | 无 A 级明文现行邮箱（`frankmcsherry.org` 重定向至 GitHub，GitHub 页无公开邮箱 ⇒ 不猜、不发信） |
+| 主页 | <https://github.com/frankmcsherry>（`200` / 177,760 B，2026-12-17） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**及时数据流 / 增量计算 / 差分隐私** → serves **harness / data / zhulong / designflow**。 |
+
+### 1209. Rebecca Isaacs（待跟踪（只建档）· Naiad 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Rebecca Isaacs（`语言=英文(判据=英语姓名族属 + 美国机构 Microsoft Research〔论文时〕；未发信)`） |
+| 机构 | 论文时 Microsoft Research（OpenAlex） |
+| 代表论文 | Naiad: A Timely Dataflow System（**#932**，SOSP '13 pp. 439–455，2013，三作） |
+| 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**分布式系统 / 数据流协调** → serves **harness / zhulong / data**。 |
 
