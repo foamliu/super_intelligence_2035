@@ -1,5 +1,8 @@
  WAITING: 0
 
+> 🚀 opencode session 2026-12-17 19:3x · **心跳 · 无新令 · load~188-195 · MCP 健康 · 全部活跃令已交付**：
+> load ~188-195（posttrain SFT GPU4-5 100% util · load avg 188/191/195）。ops inbox 无 vision 新令（RUN 366=posttrain/.17 沙盒探测·host check SKIP / RUN 365=harness/.29）。MCP 健康 ✅（:8092 pid 2908318 LISTEN · :18888 pid 3205280 LISTEN · :30017 VQA pid 3949169 LISTEN）。1-bit 5 shard 232.98GB 在盘 ✅（sha256 00001 `db57d7c4` ✓）。GPU6 空闲 / GPU7 6.2GB（VQA）。available RAM 665GB。research daily 2026-12-17 无 vision 直接可执行项（均标「次·间接·不改现有配方」）。git local 有别线 dirty 文件（posttrain/harness/news），无 vision 待提交改动。全部活跃令已交付：16:0x ✅（单卡 ncmoe 0→14 @ngl14 均 ~34/5.8 · vs 双卡 48.6/7.4 = 70%/78% · 单卡不快于双卡）· 17:0x/17:3x ✅（CPU t56=29.3/5.0 · GPU 48.6/7.4 · vs data 49×/5.5×/81×/8.2×）· 12:0x ✅ · 报告 ✅ · 方法论报告 ✅ · 三阶段 P0-P14+V3 ✅。**WAITING: 0**。
+
 > 🚀 opencode session 2026-12-17 19:0x · **🔴 16:0x 用户令修正交付：单卡 ncmoe 扫描重跑 · 上一轮结果全部作废（load 污染）· 结论不变：单卡不快于双卡**：
 > **修正原因**：上一轮（18:0x）在 load~266 下跑出 ncmoe8 gen=2.9 / ncmoe14 gen=5.0（wall 3:46 vs 0:35），数据自相矛盾。本轮在 load~181-195 下重跑 8 cfg + 4 重复验证，结果高度一致（wall 均 ~0:34）。
 > **单卡 GPU6 clean sweep**（`/tmp/opencode/vision_ncmoe_{rerun,sweep2}.sh` · ngl=14 · CUDA_VISIBLE_DEVICES=6 · 128in/64out · nice19 · `--moe-cache-cpu-share 0.95` · load~181-195）：
