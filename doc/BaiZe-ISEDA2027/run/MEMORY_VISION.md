@@ -1,5 +1,18 @@
  WAITING: 0
 
+> 🚀 opencode session 2026-12-17 12:2x · **clean CPU 对照测速完成（低 load 窗口）· 补齐 loop 未跑完的 t112 + lazyoff**：
+> 本 session 在 load ~10-24 的低负载窗口跑了 CPU 对照矩阵（`llama-bench -p 128 -n 64 -r 1 -lm mmap -ot per_layer_token_embd.weight=CPU` · nice19 · `/usr/bin/time -v`）：
+> | cfg | pp128 t/s | tg64 t/s | peak RSS | wall | load | 备注 |
+> |---|---|---|---|---|---|---|
+> | t32 lazy-on | **25.66** | **4.71** | 120.3 GB | 31s | ~10 | 模型在 page cache（下载后常驻 648GB available RAM） |
+> | t56 lazy-on | **29.31** | **4.95** | ~120 GB | ~25s | ~10 | **最优 CPU 配置**（pp +14% vs t32） |
+> | t112 lazy-on | **4.42** | N/A(超时) | N/A | >15min | ~24 | **严重 NUMA 退化**（4 NUMA node 跨访存） |
+> | t32 lazy-off | **24.90** | **4.65** | 227.7 GB | 201s | ~24 | 全量加载 233GB → 速度无变化（已在 page cache）· load 182s |
+> | t32 -tb56 | ~11.2* | ~4.4* | 123.8 GB | 40s | ~24 | *被 CUDA 编译污染，不可靠 |
+>
+> **结论**：① `.17` 上 233GB 模型在下载后自然驻留 page cache（648GB available RAM）⇒ **I/O 非瓶颈**，与 data（`.12` 277GB available · I/O-bound 0.6/0.9 t/s）相反。② **t56 最优**（pp 29.31 / tg 4.95），t32 次之（pp 25.66 / tg 4.71），t112 严重退化（NUMA）。③ lazy-off 不提速（模型已缓存），仅增 load time（12s→182s）和 RSS（120→228GB）。④ 与 loop wake#55300 GPU 最优（48.6/7.4 t/s · ngl24_ncmoe8_cpushare95）对比：CPU t56 = 60%/67% of GPU best。⑤ data 参照（0.6/0.9 · 42.2GB · I/O-bound）→ 我方 t56 = **49×/5.5×**。
+> **MCP 健康** ✅（cimi_search RequestId `098c8768` 返回真实结果 · :8092 pid 2908318 · :18888 pid 3205280 LISTEN）。1-bit 5 shard 232.98GB 在盘 ✅（sha256 00001 `db57d7c4` ✓）。CUDA build_cuda 未完成（已 kill 冗余重编 · loop 已有 build-ggml 含 CUDA + moe-cache-cpu-share）。**WAITING: 0**。
+
 > 🚀 wake#55300 2026-12-17 11:4x · **clean GPU 复测 6 cfg 全部跑完 ✅ · ggml-org cpu-share 最快 48.6/7.4 t/s**：
 > **clean GPU 复测完成**（`/tmp/opencode/vision_clean_gpu_retest.sh` · load~173 · 128in/64out · nice19 · GPU6-7 · `/usr/bin/time -v`）：
 > | cfg | prompt t/s | gen t/s | RSS | wall |
