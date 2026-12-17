@@ -1,7 +1,8 @@
 > 🔴 **用户令 · 2026-12-16 09:1x（最高优先 · 详见 `BAIZE_PRETRAIN_2B_TASK.md` 顶部）**：**查自己模型 → ① 修 `.12` ops 中继 push ② 换 data 模型 ③ 重启 data loop**。
 
-> 📋 **心跳（21:06·12-17·例行巡检·无新增（09:1x/08:5x 维持闭环✅）**：训练健康（torchrun rank0 PID2003902 node_rank=0 @.12·worker ssh .29 PID1995247·step 7.7-8.2s·**0 NaN/0 skip**·冻结配置 blockwise FP8/flash/WSD/mamba2/seed1234/--train-iters 700000✅）。ckpt=**518000**✅（`latest_checkpointed_iteration.txt`=518000·520k 未落盘 ~22:00-22:45）。relay v2 **PID693857** ppid=1✅（`ops_relay_v2.sh`·state 366·inbox 顶部仍 RUN 366 无新令）。data loop **PID520833** ppid=1 健康（deepseek✅·非 Forbidden）。L1 autoqueue PID1234882 / L2 autoqueue PID2611414 健康（等520k）。git 0 behind/0 ahead。**下轮**：监控 520k ckpt 落盘 + L1/L2 520k eval 触发。
+> 📋 **心跳（21:1x·12-17·例行巡检·无新增（09:1x/08:5x 维持闭环✅）**：训练健康（torchrun rank0 PID2003902 node_rank=0 @.12·worker ssh .29 PID1995247·step 7.7-8.2s·**0 NaN/0 skip**·冻结配置 blockwise FP8/flash/WSD/mamba2/seed1234/--train-iters 700000✅）。ckpt=**518000**✅（18:29 落盘·`latest_checkpointed_iteration.txt`=518000·520k 未落盘 ~22:5x）。relay v2 **PID693857** ppid=1✅（`ops_relay_v2.sh`·state 366·无新令）。data loop **PID520833** ppid=1 健康（deepseek✅·log尾 `push OK / WAITING=0→sleep 60s`）。L1 autoqueue PID1234882 / L2 autoqueue PID2611414 健康（等520k）。git 0 behind/0 ahead。**下轮**：监控 520k ckpt 落盘 + L1/L2 520k eval 触发。
 > **WAITING: 0**
+> 📦 21:06 心跳已归档（例行巡检·无新增·训练 518k 健康·relay v2/data loop/两 autoqueue 健康）→ daily-memories/2026-12-17.md
 > 📦 20:2x~20:38 心跳已归档（例行巡检·无新增·训练 518k 健康·relay v2/data loop/两 autoqueue 健康）→ daily-memories/2026-12-17.md
 > 📦 17:09~17:58 12-17 心跳已归档（9 轮例行巡检·无新增·训练 516k 健康·relay v2/data loop/两 autoqueue 健康）→ daily-memories/2026-12-17.md
 
