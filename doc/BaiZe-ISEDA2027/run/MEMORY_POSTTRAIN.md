@@ -7,6 +7,8 @@
 
 > [10:5x] **① ✅ relay push 修好（授权后重启）· ③ ✅ vision 运行中**：kill 旧 relay 2919422 → `setsid bash .../baize_ops_relay.sh` → **新 PID 2015694（ppid=1，10:47 起）**，读到 09:52 修复（`git reset --mixed origin/main`）；git_sync 首轮把共享 HEAD 对齐 origin/main（behind 4→0，`git rev-list --left-right --count origin/main...HEAD`=`0 0`），log 无 push FAILED / Killed rebase；脚本修复已提交 **29be7014d7** + push（`5ad3763852..29be7014d7`）。③ vision 复核：PID **1979632**（MODEL=deepseek-v4-pro-cloud，无 Forbidden，10:31 完成真实工作 V3 run2 重跑中）。
 
+> [11:0x] **wake1833 · 双 SFT 并行：MetaMathQA(GPU4) + NuminaMath(GPU5) · NuminaMath-CoT 下载去污**：relay 2015694 健康；vision 3457544 活；git `0 0`。MetaMathQA SFT step 250/3125 loss 0.27 健康。**新：下载 NuminaMath-CoT（859K examples，2.6GB）→ 13-gram 去污 against L2 eval test（GSM8K test 1319 + MATH-500 500 + HumanEval 164）→ removed 299,985（35%）→ 剩 30,796（gsm8k 431/math 908/orca 14276/synth 15181）→ 落盘 `sft_numinamath_50k.jsonl`。起 NuminaMath SFT GPU5 PID 3630253（1924 step / 12.6s/step / ETA ~6.7h / step 1 loss 1.08）。双臂对照：MetaMathQA 50K vs NuminaMath 30K，同基模同超参，唯一变量=数据集。GPU4=MetaMathQA(100%)/GPU5=NuminaMath(100%)/GPU6=free/GPU7=vision。下一步：两 SFT 完成 → 各跑 L2 六集 → 对比选最优。
+
 > [10:1x] **wake1832 · 六 ckpt L2 全闭 + 起 MetaMathQA 50K SFT**：relay 2015694 健康（ppid=1，~24h，log 0 FAILED）；ops inbox 无新令（RUN 366，mtime 12-12）；git `0 0` 对齐。① **dapo_200upd 六集全闭**：bbh=57.0 / mmlu=24.0 ⇒ **l2_avg=21.0%（-2.5pp vs base，净负迁移）**，与 grpo_g8(22.7%) 一致坐实合成 RL 全负。② **六 ckpt L2 六集总表**（l2_avg）：base **23.5** / sft_coldstart(合成) **20.7**(-2.8) / grpo_g8(合成RL) **22.7**(-0.8) / dapo_200upd(合成RL) **21.0**(-2.5) / sft_real_math **27.0**(+3.5,最佳) / sft_real_math_code **27.0**(+3.5,code中性) ⇒ **改选更张坐实**：真实 math SFT 唯一正杠杆，合成数据/RL 全负。③ **起 MetaMathQA 50K SFT**（GPU4 PID 3490038，2 epoch / 3125 step / lr 1e-5 / 10s/step / ETA ~8.8h）：`sft_metamath_50k.jsonl`（395K→50K subset，20-gram 去污 drop 1034，落盘 `sft_metamath_data.jsonl` 全量 393966 条备用），数据格式对齐 L2 eval（GSM→`#### N`/MATH→`\boxed{}`）。落盘 `rl_baize2b_l2_summary.json`（六 ckpt 全闭）。GPU4=SFT 训练中、GPU5/6 空闲、GPU7 vision。
 
 > 📦 **wake1826–1831（2026-12-17 04:2x–09:3x · dapo/sft_real_math_code 六集逐步收口 心跳流水 · 均已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-17.md`。要点：sft_real_math_code 六集=27.0%（code SFT 中性）；dapo 逐步出 bbh57/mmlu24→21.0%（净负）。需要时读 daily。
@@ -82,7 +84,7 @@ WAITING: 1
 
 ## 进度快照
 
-- PHASE: posttrain-wake1832。**L2 六集对齐（用户令 12-16 最高优先）**：**六 ckpt 全闭**（l2_avg）：base **23.5** / sft_coldstart(合成) **20.7**(-2.8) / grpo_g8(合成RL) **22.7**(-0.8) / dapo_200upd(合成RL) **21.0**(-2.5) / **sft_real_math(真实 GSM8K+MATH 14853) 27.0**(+3.5,最佳) / sft_real_math_code(+374 MBPP) 27.0(+3.5,code中性)（vs MiniCPM5-2B 58.5%）。**改选更张坐实：真实 math SFT 唯一正杠杆；合成数据/RL 全负**。**在跑**：MetaMathQA 50K SFT（GPU4 PID 3490038，2ep/3125step/ETA~8.8h→`rl_baize2b_runs/baize2b_sft_metamath/final`）。落盘 `rl_baize2b_l2_summary.json`。
+- PHASE: posttrain-wake1833。**L2 六集对齐（用户令 12-16 最高优先）**：**六 ckpt 全闭**（l2_avg）：base **23.5** / sft_coldstart(合成) **20.7**(-2.8) / grpo_g8(合成RL) **22.7**(-0.8) / dapo_200upd(合成RL) **21.0**(-2.5) / **sft_real_math(真实 GSM8K+MATH 14853) 27.0**(+3.5,最佳) / sft_real_math_code(+374 MBPP) 27.0(+3.5,code中性)（vs MiniCPM5-2B 58.5%）。**改选更张坐实：真实 math SFT 唯一正杠杆；合成数据/RL 全负**。**在跑（双臂并行）**：① MetaMathQA 50K SFT（GPU4 PID 3490038，step 250/3125，loss 0.27，ETA ~8h→`rl_baize2b_runs/baize2b_sft_metamath/final`）；② **NuminaMath 30K SFT**（GPU5 PID 3630253，step 1/1924，loss 1.08，ETA ~6.7h→`rl_baize2b_runs/baize2b_sft_numinamath/final`）。落盘 `rl_baize2b_l2_summary.json`。
 - PREV PHASE: **DAPO vs GRPO 收口（对称 200upd · 负结果）**：SFT=50.91% < DAPO@200upd=58.64% < GRPO-G8@200upd=71.82%（GRPO-vs-DAPO p=2.4e-6，cheat=0/660）⇒ DAPO 4 改进在 2.2B 未复现 32B 结论，朴素 GRPO-G8 最优。落盘 rl_baize2b_dapo_summary.json。
 - survey1 17 模型 + survey2 9 codegen 已闭（eval 因 sandbox .75 hung 阻塞=infra）。pretrain iter≈484k/700k ETA≈2027-01-03。
 - git 铁律(condensed): ⚠ NFS stale-ref：fetch 后绝不用符号 ref origin/main read-tree，用显式 hash；工作树 NFS 巨大，pull --rebase/reset --mixed hang D-state ⇒ 纯对象库提交法（temp-index read-tree --reset <hash>→hash-object→update-index 仅本线→write-tree→commit-tree→update-ref→push）+verify diff 只含本线；push 前重 fetch 用最新 origin。提交前缀 posttrain；不用 -A，用 git add -- 本线路径。
@@ -93,8 +95,8 @@ WAITING: 1
 | GPU | 用途 | 状态 |
 |:--:|:--|:--|
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
-| 4 | FREE | ✅ 空闲 |
-| 5 | FREE | ✅ 空闲 |
+| 4 | MetaMathQA SFT (PID 3490038) | ✅ 训练中 |
+| 5 | NuminaMath SFT (PID 3630253) | ✅ 训练中 |
 | 6 | FREE | ✅ 空闲 |
 | 7 | vision（6.2GB） | ✅ 运行中 |
 
