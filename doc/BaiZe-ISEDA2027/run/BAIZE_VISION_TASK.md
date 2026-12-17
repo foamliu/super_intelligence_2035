@@ -4,6 +4,38 @@
 
 ---
 
+### 🔴 用户令 · 2026-12-17 19:5x（最新 · 最高优先）· **继续想办法提升 DeepSeek-V4.1 1-bit 推理速度（鼓励用 cimi_search 多搜索）**
+
+> **用户原话**：「安排 vision 继续想办法提升 DeepSeek-V4.1 1-bit 推理速度，鼓励使用 cimi search 多搜索」。
+>
+> **当前基线（12-17 已测出，别重复跑已知格）**：
+> - **双卡最优** = ggml-org build-ggml v1.2.0-dev + `--moe-cache-cpu-share 0.95` + `-ngl 24 -ncmoe 8` → **prompt 48.6 / gen 7.4 tok/s**（口径：128 输入 / 64 输出、`/usr/bin/time -v`、`nice -n 19`、load ~173）。
+> - **单卡（GPU6）** = ngl=14 硬上限 → ~34 / 5.8 tok/s（≈ 双卡 70%/78%）；ngl=15 OOM；ngl=14 下 ncmoe 0/8/10/12/14 无差异（cpu-share 0.95 时）。
+> - 参照：CPU t32 = 21.0 / 4.3、t56 = 9.3 / 3.4（t112 在 load 下成垃圾）；data 32 线程旧口径 0.6 / 0.9。
+> - 当前瓶颈判断：**MoE 1-bit 解量化（CPU 算力 + 内存带宽）**，A40 46GB 显存上限卡住 ncmoe / ngl。
+>
+> **任务**：在**同一测量口径**下继续找更快的配置 / 方法，把 gen tok/s（连带 prompt tok/s）抬上去。目标 = 给出「新最优配置」或「已探尽、48.6/7.4 即当前最优」的明确结论。
+>
+> **鼓励多搜（本轮显著加权 · 用 cimi_search / cimi_fetch 搜 web）**：
+> - **先搜再试**：至少 5 条不同 query，建议覆盖：① llama.cpp / ggml-org 针对 DeepSeek-V4.1（deepseek41）/ MoE CPU offload 的最新 PR、flag 与性能讨论（`--moe-cache-cpu-share`、`--moe-cache-mib`、`--n-cpu-moe`、`--flash-attn`、`--no-mmap`/`--mlock` 等）；② 1-bit / IQ1_S / MXFP4 解量化内核优化（AVX-512 / AMX、ik_llama.cpp、其它 fork）；③ speculative decoding（MTP / DSpark / draft model）在 DeepSeek 上的实践；④ 外部锚点（Xolotl fast-mode、InferSSD、4×RTX3090 部署、shi3z ncmoe 表）；⑤ `llama-server` / batch / KV cache 量化 / context 长度等提速手段。
+> - **每条搜索必须记账**：query 原文 + 关键结论 + 来源（标题 + URL）；**不许编造来源**，搜不到就写「搜不到」。
+> - 搜到的**可落地**项 → 直接变成实验（同口径），能测就测；不可落地 / 缺前置的记一行 `TODO(BLOCKED: 原因)`。
+>
+> **建议方向（不限于此，路线你自主决定）**：
+> 1. **升级 / 换 fork**：`git fetch` ggml-org llama.cpp 最新（b13145+ 之后有无新的 MoE offload / dequant / cache 优化），同 harness 对比当前 build-ggml。
+> 2. **参数细扫**（只改一个变量）：`--moe-cache-cpu-share`（0.8 / 0.9 / 0.95 / 1.0）、更大的 `--moe-cache-mib`（70G / 100G —— `.17` 有 755GB RAM）、`--threads` / `--threads-batch`、`-fa on/off`、`--no-mmap`/`--mlock`（233GB 常驻）。
+> 3. **speculative decoding / draft**：找 DeepSeek-V4.1 配套 MTP / DSpark 权重或可用小 draft，试草稿路径；没有权重就记 BLOCKED。
+> 4. **量化口径对照**：同模型更高比特/混合量化（如 UD-Q4_K_XL —— 外部 4×3090+768GB 锚点 20.6 prose / 39.3 code tok/s）能否在本机显存装下；装不下记一行结论即可。
+> 5. **跑前先看 load**：load 高（>200）时结果作废重跑（12-17 18:0x 教训）；每条记 load。
+>
+> **测法（必须沿用，保证与基线可比）**：128 输入 / 64 输出、`/usr/bin/time -v` 采峰值 RSS、`nice -n 19`、记录命令原文；每条记 `配置 / prompt tok/s / gen tok/s / 峰值 RSS / GPU 显存 / wall / load`。负结果（试了没变快）照写。
+>
+> **记录**：`MEMORY_VISION.md` 顶部 + `daily-memories-vision/2026-12-17.md` + 更新 1-bit 节报告；**并把本轮 cimi_search 查询与来源清单记进 daily**（便于复查）。
+>
+> ⚠️ GPU4-5 不碰（posttrain SFT 在训）；GPU7 留给 VQA :30017；改 TASK/MEMORY 前先 `git fetch origin && git checkout origin/main -- <文件>`（防 auto-commit 回滚）。
+
+---
+
 ### 🔴 用户令 · 2026-12-17 16:0x（最高优先）· **单卡填满显存测 ncmoe 扩展：GPU6 单卡 ncmoe{8,10,12,14} 对照**
 
 > **用户原话**：「GPU 占用这么少的话，合并到一张卡，把显存占满，可否推理更快一些」「安排 vision 来测吧」。
