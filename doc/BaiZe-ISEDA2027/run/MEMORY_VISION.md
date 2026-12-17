@@ -1,5 +1,8 @@
  WAITING: 0
 
+> 🚀 opencode session 2026-12-17 19:5x · **心跳 · 无新令 · load~186 · MCP 健康 · 全部活跃令已交付**：
+> load ~186（posttrain SFT GPU4-5 100% util · load avg 186/184/189）。ops inbox 无 vision 新令（.last_run_id.17=366 · RUN 366=posttrain / 365=harness）。MCP 健康 ✅（:8092 pid 2908318 · :18888 pid 3205280 · :30017 VQA pid 3949169 全 LISTEN）。1-bit 5 shard 232.98GB 在盘 ✅。GPU6 空闲 / GPU7 6.2GB（VQA）。available RAM 664GB。全部活跃令已交付：16:0x ✅（单卡 ncmoe 0→14 @ngl14 均 ~34/5.8 · vs 双卡 48.6/7.4 = 70%/78% · 单卡不快于双卡）· 17:0x/17:3x ✅（CPU t56=29.3/5.0 · GPU 48.6/7.4）· 12:0x ✅ · 报告 ✅ · 方法论报告 ✅ · 三阶段 P0-P14+V3 ✅。**WAITING: 0**。
+
 > 🚀 opencode session 2026-12-17 19:4x · **心跳 · 无新令 · load~188 · MCP 健康 · 全部活跃令已交付 · 新外部锚点 Xolotl fast-mode + InferSSD**：
 > load ~188（posttrain SFT GPU4-5 100% util · load avg 188/188/193）。ops inbox 无 vision 新令（RUN 366=posttrain / 365=harness · 均非 vision）。MCP 健康 ✅（cimi_search RequestId `c1a00cf1` 返回真实结果 · :8092 pid 2908318 LISTEN · :18888 pid 3205280 LISTEN · :30017 VQA pid 3949169 LISTEN）。1-bit 5 shard 232.98GB 在盘 ✅（sha256 00001 `db57d7c4` ✓）。GPU6 空闲 / GPU7 6.2GB（VQA）。available RAM 664GB。**新外部锚点**（cimi_search 本轮）：① Xolotl fast-mode（Q2_K shadow of MXFP4+Q3_K experts）RTX4090+80GB RAM DS-V4.1 decode 26.1→33.0 t/s（+27%），top-1 降 <1pt，Gauntlet score 不变 4.99/6 → 有损但实用，后续若需提速可试。② InferSSD（wici-ai 开源，基于 llama.cpp）RTX5090 DS-V4.1-1017 decode 7.27 t/s = 8.39× llama.cpp，从 SSD 流式加载 MoE 专家。③ 4×RTX3090+EPYC9575F+768GB DS-V4.1 UD-Q4_K_XL+DSpark spec-decode 20.6 t/s prose / 39.3 code。→ 均为「后续若需进一步提升 decode t/s 可探索的方向」，当前活跃令无需改动。全部活跃令已交付：16:0x ✅（单卡 ncmoe 0→14 @ngl14 均 ~34/5.8 · vs 双卡 48.6/7.4 = 70%/78% · 单卡不快于双卡）· 17:0x/17:3x ✅（CPU t56=29.3/5.0 · GPU 48.6/7.4 · vs data 49×/5.5×/81×/8.2×）· 12:0x ✅ · 报告 ✅ · 方法论报告 ✅ · 三阶段 P0-P14+V3 ✅。**WAITING: 0**。
 
