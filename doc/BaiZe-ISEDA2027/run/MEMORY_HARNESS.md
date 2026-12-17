@@ -8,10 +8,11 @@ ETA: (实测 2026-12-18 00:13 刷新(T21；T20→T21 同口径无实质变化，
   kimi1214:     收口 8.0h~9.0h(12-18 08:12~09:12) / 报告 12-18 14:12~15:12 · 瓶颈 arm5 qiming(wr46) · arm0-4 已收口
   glm1214:      收口 24.5h~25.3h(12-19 00:42~01:35) / 报告 12-19 06:42~07:35 · 瓶颈 arm5(wr97)+arm4(2pend+67infra)+arm1(44pend) · ✅ arm0(35)/arm2(2) infra 本轮 scan_rerun+重启(689709/689711) · arm4 infra 待(pending 清空)
    flash1214:    收口 68.7h~72.9h(12-20 20:58~12-21 01:09) / 报告 12-21 02:58~07:09 · 瓶颈 arm5(wr153)+arm0(85infra 已重启)+arm1(58pend) · ✅ arm0 85infra 本轮 scan_rerun+重启(689707) · arm2-4 已收口
-   qwen1214:     收口 124.4h~173.7h(12-23 04:36~12-25 05:55) / 报告 12-23 10:36~12-25 11:55 · 瓶颈 arm5 qiming(wr290，串行硬瓶颈≈2.3题/h，最大不确定项) · arm0-4 重跑中(valid 310/298/330/369/405)
+   qwen1214:     收口 128.8h~175.5h(12-23 09:12~12-25 07:55) / 报告 12-23 15:12~12-25 13:55 · 瓶颈 arm5 qiming(wr290，串行硬瓶颈≈2.3题/h，最大不确定项) · arm0-4 重跑中(valid 311/301/330/369/405) · ✅ arm2 本轮修复停滞(21:52 进程退出 92infra+25pend→scan_rerun --apply+重启 1263684 resume 117)
    TB 6x89:      已收口(12-14 报告已出 report_terminalbench_6x89_1214_doubao_tb6x89_zh.html)；enableBash 修复后重跑另计(依赖 SWE 收口)
    区间口径: 最快=T2→now 主窗口题/h / 最慢=T3→now 短窗题/h(短窗噪声大，为0退主窗口)；eval+gen_report 固定≈6h(1211 实测 6 臂 eval 串行 5.7h)。1213 最接近收口→arm5 pending 清空后重启 run_qiming_predict 补 infra→6 臂全收口即触发 eval+gen_report。
           假设(对 ETA 方向): ①白天同事抢 key→429 降并发=延后，夜间爬坡=提前(现全组 adaptive clean，flash 起始 cur=1 爬坡)；②arm5 qiming 串行硬瓶颈=延后(qwen 最重：wr290，实测 2.3题/h，最大不确定项)；③infra 空patch 二次 resume(1213 a5=8 / glm a4=67 / flash a0=85 已清)=延后(已计入 work_remaining)；④key 稳定=提前。逐臂 valid/剩余/速度全表见 manifests/eta_t4_20261217.json。
+                       <!-- 📦 wake2491 心跳原文（例行巡检+修复 qwen arm2 停滞：21:52 进程退出 92infra+25pend→scan_rerun --apply 删92+重启 run_verified_full zhulong-policy:9112 resume 117；ETA 00:25 T22 复测 qwen 128.8~175.5h 同口径无实质变化）→ daily-memories-harness/2026-12-18.md -->
                         <!-- 📦 wake2490 心跳原文（例行巡检+修复 3 残留 infra 臂：flash arm0 85/glm arm0 35/glm arm2 2 均 scan_rerun --apply+重启 run_verified_full resume；1213 arm2 django-16429 补出 1462B patch 全 500 齐；ETA T21 00:13 复测）→ daily-memories-harness/2026-12-18.md -->
                        <!-- 📦 wake2489 心跳原文（例行巡检+修复 1213 arm2 1infra：scan_rerun --apply 删 django-16429 + 重启 run_verified_full zhulong-policy:9102 resume）→ daily-memories-harness/2026-12-18.md -->
                      <!-- 📦 wake2488 心跳原文（例行巡检，ETA 00:02 T20 复测同口径无实质变化）→ daily-memories-harness/2026-12-17.md -->
