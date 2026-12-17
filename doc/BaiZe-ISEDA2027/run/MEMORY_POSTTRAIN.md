@@ -3,7 +3,7 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [04:1x] **wake1912 · 心跳**：relay 3859513 活（~14h，ppid=1）；ops inbox 仍 RUN 366 无新令（mtime 12-12）；git `0 0` 对齐（pull 了 1 commit）。① **OpenMath2 SFT** step 2400/3118(76.9%,epoch 2/2,loss=0.46,16s/step,ETA~3.1h~07:20,GPU4 PID 351484 活 100%util)；② **combined_math SFT** step 2675/5049(53.0%,epoch 2/2,loss=0.44,10.6s/step,ETA~7.0h~11:10,GPU5 PID 634181 活 100%util)。wait_l2 PID 1265104 活（~1h，阻塞等待双 SFT）。**八 ckpt L2 全闭**（l2_avg：base 23.5 / sft_coldstart 20.7 / grpo_g8 22.7 / dapo 21.0 / sft_real_math **27.0**(最佳) / sft_real_math_code 27.0 / sft_metamath 26.8 / sft_numinamath 26.0 vs MiniCPM5-2B 58.5%）。**无新动作**：等双 SFT 完 → wait 脚本自动起 L2 → 聚合选最优 → 判是否需进一步迭代。
+> [04:1x] **wake1913 · 心跳**：relay 3859513 活（~14h，ppid=1）；ops inbox 仍 RUN 366 无新令（mtime 12-12）；git `0 0` 对齐。① **OpenMath2 SFT** step 2425/3118(77.8%,epoch 2/2,loss=0.46,16s/step,ETA~3.0h~07:15,GPU4 PID 351484 活 100%util)；② **combined_math SFT** step 2700/5049(53.5%,epoch 2/2,loss=0.25,10.6s/step,ETA~6.9h~11:05,GPU5 PID 634181 活 100%util)。wait_l2 PID 638596 活（ppid=1,~8h，阻塞等待双 SFT）。**八 ckpt L2 全闭**（l2_avg：base 23.5 / sft_coldstart 20.7 / grpo_g8 22.7 / dapo 21.0 / sft_real_math **27.0**(最佳) / sft_real_math_code 27.0 / sft_metamath 26.8 / sft_numinamath 26.0 vs MiniCPM5-2B 58.5%）。**无新动作**：等双 SFT 完 → wait 脚本自动起 L2 → 聚合选最优 → 判是否需进一步迭代。
 
 > 📦 **wake1899–1911（2026-12-18 02:0x~04:0x · 心跳流水 · 均已归档）**→ 要点同上（OpenMath2 1925→2375 / combined 1950→2650）。**八 ckpt L2 总表**（l2_avg）：base 23.5 / sft_coldstart 20.7 / grpo_g8 22.7 / dapo 21.0 / sft_real_math **27.0**(最佳) / sft_real_math_code 27.0 / sft_numinamath 26.0 / sft_metamath **26.8**。MiniCPM5-2B 目标线=58.5%。
 
