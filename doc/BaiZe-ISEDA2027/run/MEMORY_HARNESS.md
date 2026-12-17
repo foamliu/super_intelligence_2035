@@ -12,6 +12,7 @@ ETA: (实测 2026-12-17 09:52 · 窗口 6h · T1=03:52:18 epoch1797450738 / T2=0
   TB 6x89:     已收口(报告 12-14 已出 report_terminalbench_6x89_1214_doubao_tb6x89_zh.html)；enableBash 修复后重跑另计(依赖 SWE 收口)
   区间口径: 最快=max(6h,12h)题/h / 最慢=min(6h,12h)题/h(为0则退 24h)；eval+gen_report 固定≈6-7h(1211 实测 6 臂 eval 串行 09:48→15:31=5.7h)
         假设(对 ETA 方向): ①白天同事抢 key→429 降并发(1213/flash 最重)=延后，夜间爬坡=提前；②arm5 qiming 串行 1 题/次≈3题/h 是全局硬瓶颈=延后(无并发手段)；③infra 空patch 需二次 resume=延后(已计入 infra 残留)；④key 稳定=提前。逐臂有效数/剩余/速度全表见 manifests JSON。
+         <!-- 📦 wake2447 心跳原文（例行巡检）→ daily-memories-harness/2026-12-17.md -->
          <!-- 📦 wake2446 心跳原文（例行巡检）→ daily-memories-harness/2026-12-17.md -->
          <!-- 📦 wake2444 心跳原文（例行巡检）→ daily-memories-harness/2026-12-17.md -->
          <!-- 📦 wake2445 心跳原文（例行巡检）→ daily-memories-harness/2026-12-17.md -->
@@ -63,9 +64,9 @@ ETA: (实测 2026-12-17 09:52 · 窗口 6h · T1=03:52:18 epoch1797450738 / T2=0
 ```
 PHASE:        Phase 10 · 五组并发评测并行：(A) deepseek-v4-pro SWE-bench 6×500（1213_deepseek6x500 运行中）· (B) qwen3.8-27b / kimi-k2.6 / glm-5.2 / deepseek-v4-flash 4 组 SWE-bench 6×500 已放量 · (C) TB doubao 6×89 已放全量（1214_doubao_tb6x89）
                已完成:       (A) 1211_doubao6x500 保全 PRESERVED · deepseek 6×500 canary/preflight/全量起跑 · gen_report 模型身份核验节 · quota 多轮枯竭+隔离+resume · 429 自适应回退三件套落地(adaptive_429_watcher.py / scan_rerun_queue.py / per-run_tag 状态)。(B) 报告精简规范(6way/10way 4 部分，54b62672a0 + 156272ba0c) · experiment_registry 更新 · 通用 launch_swebench_6x500_any_model.sh + launch/eval_terminalbench 脚本 + 4 harbor adapter 落地 · 修复 launch 脚本 PORT_BASE/RUN_TAG 参数错位 bug · 4 组 SWE-bench canary 全过 + 500 放量 · TB 6×89 全量放行 · 模型身份核验 5 key 全 HTTP 200 无回退。✅ TB 计数 bug 修复(2026-12-14 最新令)：count_tb_progress.py 去重计数(只认全量轮 task_name) + status/eval 脚本只认全量轮 task_name 去重 + SWE-bench arm×case_id 去重复核(文件数==去重 case_id，无虚高)，判据 dedup/valid ≤89、SWE-bench ≤500。
-当前动作:    例行巡检(wake2446)。无新令，续 wake2445。✅ ETA 用户令(12-17)已交付(manifests/eta_measured_20261217.json)、TB zhulong-none RCA 已收口不动。✅ ops relay 健康(4104252 ppid=1)。5 组 predict 全活(10 run_verified_full 含 1213 arm2/3 resume + 5 run_qiming arm5 + 6 adaptive watcher + ~40 gw_proxy，均 ppid=1)、0 runaway(本线无 >50GB RSS / >800%CPU，高RSS ~60G 全 pretrain py310 别线)、内存 ~293G 可用、load ~30(主 pretrain)。adaptive 实测：1213/flash/kimi/qwen cur=10 clean、glm cur=1(429 持续 13:24 起，last_429 18:38:55/last_ok 18:22:52)、TB cur=8。🔧 1213 最接近收口(arm2=496 剩4、arm3=500 收口、arm5=491 剩9，arm0/1/4 收口)。
+当前动作:    例行巡检(wake2447)。无新令，续 wake2446。✅ ETA 用户令(12-17)已交付(manifests/eta_measured_20261217.json)、TB zhulong-none RCA 已收口不动。✅ ops relay 健康(4104252 ppid=1)。5 组 predict 全活(10 run_verified_full 含 1213 arm2/3 resume + 5 run_qiming arm5 + 6 adaptive watcher + ~40 gw_proxy，均 ppid=1)、0 runaway(本线无 >50GB RSS / >800%CPU，高RSS ~60G 全 pretrain py310 别线)、内存 ~298G 可用、load ~27(主 pretrain)。adaptive 实测：1213/flash/kimi/qwen cur=10 clean、glm cur=1(429 自 13:24 持续，last_429 18:44:56/last_ok 18:22:52)、TB cur=8。🔧 1213 最接近收口(arm2=496 剩4 mtime 18:22、arm5=493 剩7 mtime 18:43、arm0/1/3/4 收口)。
 下一步:     任一组 6 臂收口(0 infra 残留)→scan_rerun_queue --apply→resume→eval→gen_report(4 部分精简+有效口径)。1213 最接近：arm2 剩4 + arm5 剩9→全收口即触发该组 eval+gen_report。待自然退出臂 infra 空patch 逐一 --apply+resume(qwen a0-3 110/85/92/102、kimi a5、glm 78/38/24/77/31、flash 85/89/0/0/0)。全部 SWE-bench none 臂收口后 → 翻 fork act enableBash→true → 重跑 TB 6×89 → eval 重出数。TB infra 92 题(超时型)重跑口径待定。
-阻塞:        无硬阻塞。arm5 qiming 各组仍慢(串行硬瓶颈：qwen 剩304/kimi 81/glm 119/flash 123)。glm 429 自 13:24 持续至今(探针连续 429)cur 锁 1 不升(自适应吸收，last_ok 18:22 后 18:38 又 429)。infra 空patch 待重跑：qwen 110/85/92/102/3/12、kimi a5=72、glm 78/38/24/77/31/41、flash 85/89/0/0/0/37(1213 近零 a5=1)。
+阻塞:        无硬阻塞。arm5 qiming 各组仍慢(串行硬瓶颈：qwen 剩304/kimi 80/glm 118/flash 123)。glm 429 自 13:24 持续至今(探针连续 429)cur 锁 1 不升(自适应吸收，last_ok 18:22 后 18:44 又 429)。infra 空patch 待重跑：qwen 110/85/92/102/3/12、kimi a5=80、glm 78/38/24/77/31/41、flash 85/89/0/0/0/37(1213 近零 a5=1)。
             ERROR_COUNT:  0
 ```
 
