@@ -20,7 +20,7 @@ code{background:#f1f5f9;padding:1px 5px;border-radius:3px;font-size:12px}
 .foot{margin-top:30px;padding-top:12px;border-top:1px solid #e2e8f0;font-size:11px;color:#94a3b8;text-align:center}
 </style></head><body>
 <h1>BaiZe-2B 预训练 L1+L2 能力评测</h1>
-<p class='small'>生成时间：2026-12-18 01:32:03　|　L1 76 ckpt（10000~520000）　|　L2 11 ckpt（410000, 420000, 430000, 440000, 450000, 460000, 470000, 480000, 490000, 500000, 510000）　|　zero-shot <code>limit=100</code></p>
+<p class='small'>生成时间：2026-12-18 05:20:11　|　L1 76 ckpt（10000~520000）　|　L2 12 ckpt（410000, 420000, 430000, 440000, 450000, 460000, 470000, 480000, 490000, 500000, 510000, 520000）　|　zero-shot <code>limit=100</code></p>
 <div class='card'><h2>① 评测配置</h2><table>
 <tr><th>项目</th><th>说明</th></tr>
 <tr><td>模型</td><td>BaiZe-2B（Mamba2-hybrid，2.22B 参数）</td></tr>
@@ -141,7 +141,7 @@ code{background:#f1f5f9;padding:1px 5px;border-radius:3px;font-size:12px}
 <circle cx="699.2" cy="135.5" r="3" fill="#1d4ed8"/>
 <circle cx="711.7" cy="133.3" r="3" fill="#1d4ed8"/>
 <circle cx="724.3" cy="140.1" r="3" fill="#1d4ed8"/>
-<polyline points="585.9,390.1 598.5,373.0 611.1,390.1 623.7,378.0 636.2,399.2 648.8,373.0 661.4,376.0 674.0,362.9 686.6,361.9 699.2,409.3 711.7,375.0" fill="none" stroke="#ea580c" stroke-width="2.5"/>
+<polyline points="585.9,390.1 598.5,373.0 611.1,390.1 623.7,378.0 636.2,399.2 648.8,373.0 661.4,376.0 674.0,362.9 686.6,361.9 699.2,409.3 711.7,375.0 724.3,367.9" fill="none" stroke="#ea580c" stroke-width="2.5"/>
 <circle cx="585.9" cy="390.1" r="4" fill="#ea580c"/>
 <text x="585.9" y="382.1" font-size="10" fill="#ea580c" text-anchor="middle">18.2%</text>
 <circle cx="598.5" cy="373.0" r="4" fill="#ea580c"/>
@@ -164,6 +164,8 @@ code{background:#f1f5f9;padding:1px 5px;border-radius:3px;font-size:12px}
 <text x="699.2" y="401.3" font-size="10" fill="#ea580c" text-anchor="middle">15.0%</text>
 <circle cx="711.7" cy="375.0" r="4" fill="#ea580c"/>
 <text x="711.7" y="367.0" font-size="10" fill="#ea580c" text-anchor="middle">20.7%</text>
+<circle cx="724.3" cy="367.9" r="4" fill="#ea580c"/>
+<text x="724.3" y="359.9" font-size="10" fill="#ea580c" text-anchor="middle">21.8%</text>
 <line x1="70" y1="100.0" x2="750" y2="100.0" stroke="#16a34a" stroke-width="1.2" stroke-dasharray="3,3"/>
 <line x1="70" y1="146.1" x2="750" y2="146.1" stroke="#9333ea" stroke-width="1.2" stroke-dasharray="3,3"/>
 <line x1="758" y1="54" x2="774" y2="54" stroke="#1d4ed8" stroke-width="2"/>
@@ -175,7 +177,7 @@ code{background:#f1f5f9;padding:1px 5px;border-radius:3px;font-size:12px}
 <line x1="758" y1="102" x2="774" y2="102" stroke="#9333ea" stroke-width="1.5" stroke-dasharray="3,3"/>
 <text x="778" y="105" font-size="9" fill="#334155">MiniCPM5-2B L2</text>
 </svg></div>
-<p class='small' style='text-align:center'>图1：L1 Avg（8 集常识推理，蓝）与 L2 Avg（6 集复杂推理，橙）随训练步数变化（线性轴）。L2 有 11 个整万检查点（410k–510k）有评测。</p>
+<p class='small' style='text-align:center'>图1：L1 Avg（8 集常识推理，蓝）与 L2 Avg（6 集复杂推理，橙）随训练步数变化（线性轴）。L2 有 12 个整万检查点（410k–520k）有评测。</p>
 </div>
 <div class='card'><h2>③ L1+L2 能力表格</h2>
 <table><tr><th>iter</th>
@@ -387,8 +389,25 @@ code{background:#f1f5f9;padding:1px 5px;border-radius:3px;font-size:12px}
 <td>51.0</td>
 <td>32.0</td>
 <td class='avg'>20.67</td></tr>
+<tr><td><strong>iter_520000</strong></td>
+<td>32.0</td>
+<td>62.0</td>
+<td>58.0</td>
+<td>54.0</td>
+<td>45.0</td>
+<td>71.0</td>
+<td>89.0</td>
+<td>65.0</td>
+<td class='avg'>59.50</td>
+<td>12.0</td>
+<td>4.0</td>
+<td>35.0</td>
+<td>4.0</td>
+<td>47.0</td>
+<td>29.0</td>
+<td class='avg'>21.83</td></tr>
 </table>
 <p class='small'>注：L1 取 harness-standard 口径（ARC-C/E/HellaSwag/OBQA/PIQA/SciQ 取 acc_norm，BoolQ/Winogrande 取 acc）；L2 取 acc。均为 <code>limit=100</code>。L1 有 76 个检查点（10k–520k），本表仅列出与 L2 对齐的整万检查点。</p>
 </div>
-<div class='foot'>报告生成器：<code>run/gen_llamacpp_scaling_report.py</code>（幂等，可随评测进度反复刷新）　|　L1 数据源：<code>gguf_iter_*_fixed_8set/results.json</code>　|　L2 数据源：<code>hf_iter_*_l2/l2_summary.json</code>　|　2026-12-18 01:32:03</div>
+<div class='foot'>报告生成器：<code>run/gen_llamacpp_scaling_report.py</code>（幂等，可随评测进度反复刷新）　|　L1 数据源：<code>gguf_iter_*_fixed_8set/results.json</code>　|　L2 数据源：<code>hf_iter_*_l2/l2_summary.json</code>　|　2026-12-18 05:20:11</div>
 </body></html>
