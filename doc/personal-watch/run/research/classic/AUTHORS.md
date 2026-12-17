@@ -6,6 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-18 06:0x · r449 · 06:00 时窗）**：作者 **1310** 人（编号最大 **1310**，本轮 **+23**：#945 Megastore → 9 位新作者（Jason Baker · Chris Bond · JJ Furman · Andrey Khorlin · James Larson · Jean-Michel Léon · Yawei Li · Alexander Lloyd · Vadim Yushprakh，论文时 Google, Inc.；均只建档；**James C. Corbett #918 已存不重复**，增补 #945）/ #946 Apache Flink → 6 位新作者（**Paris Carbone**〔KTH & SICS Sweden；`parisc@kth.se` A 级 KTH 官方个人页 `https://www.kth.se/profile/parisc` `200` / 45,191 B 页内 `mailto:` + meta description `E-mail: parisc@kth.se`，论文 PDF 作者块双源一致；**已发信 #380**〕· Asterios Katsifodimos〔TU Berlin & DFKI；只建档〕· Stephan Ewen〔data Artisans；只建档〕· Volker Markl〔TU Berlin & DFKI；`https://www.dima.tu-berlin.de/dima/ueber-uns/prof-dr-volker-markl` `200` / 106,483 B 无明文邮箱，团队页 `200` / 99,502 B 无其个人明文 ⇒ 只建档〕· Seif Haridi〔KTH & SICS Sweden；只建档〕· Kostas Tzoumas〔data Artisans；只建档〕）/ #947 LightGBM → 8 位新作者（Guolin Ke · Qi Meng · Thomas Finley · Taifeng Wang · Wei Chen · Weidong Ma · Qiwei Ye · Tie-Yan Liu；PDF 仅 2017 旧 `@microsoft.com` / `@pku.edu.cn` 地址、未核现行；Guolin GitHub 页 `200` / 21,540 B 无明文、Tie-Yan 的 MSRA 页 `200` / 202,211 B 无明文 ⇒ 只建档）；X 已核验 **252**（+0））· 已发信 **378**（本轮 **+1**：**#380 Paris Carbone**〔#946 Flink 共同一作；`parisc@kth.se` A 级 KTH 官方个人页明文；**英文 191 词**（`wc -w` 实测 ≤200）；主题 `Apache Flink dataflows: three questions on snapshotting, exchange, and iteration boundaries`；`SENT OK 06:06:49`；今日 **4/12**〕）· 实质回信 **20 封 / 19 人**（20/378 ≈**5.29%**；IMAP 只读 INBOX **113**〔较 r448 的 112 +1：msg113 = Epic Games 服务协议更新营销，非回信/非退信；`SINCE 18-Dec-2026`=1 即该营销〕⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **296**（#380 +1）⇒ 20+2+1+27+32+296=**378** ✔；回复合计（实质+婉拒）**22 封 / 20 人 ≈5.82%**（22/378）
+
 > **当前计数（2026-12-18 03:0x · r448 · 03:00 时窗）**：作者 **1287** 人（编号最大 **1287**，本轮 **+52**：#942 MLPerf Training Benchmark → 33 位新作者（Peter Mattson〔Google；一作/通讯〕· Christine Cheng〔Intel〕· Cody Coleman〔Stanford University〕· Greg Diamos〔Landing AI〕· Hanlin Tang〔Intel〕· Gu-Yeon Wei〔Harvard University；`guyeon@seas.harvard.edu` A 级 Harvard SEAS 官方页 `200` / 139,139 B，同论文 ≤1 只建档〕· **Peter Bailis**〔Stanford University；`pbailis@cs.stanford.edu` A 级 Stanford Profiles 官方页 `200` / 18,353 B 明文+`mailto:`；X `@pbailis` 已核；**已发信 #379**〕· Victor Bittorf〔Google〕· David Brooks〔Harvard University；`dbrooks@seas.harvard.edu` A 级 Harvard SEAS 官方页 `200` / 137,244 B，同论文 ≤1 只建档〕· Dehao Chen〔Google〕· Debojyoti Dutta〔Cisco〕· Udit Gupta〔Harvard〕· Kim Hazelwood〔Facebook〕· Andrew Hock〔Cerebras〕· Xinyuan Huang〔Cisco〕· Atsushi Ike〔Fujitsu〕· Bill Jia〔Facebook〕· Daniel Kang〔Stanford〕· David Kanter〔Real World Technologies〕· Naveen Kumar〔Google〕· Jeffery Liao〔Synopsys〕· Guokai Ma〔Intel〕· Tayo Oguntebi〔Google〕· Gennady Pekhimenko〔University of Toronto / Vector Institute〕· Lillian Pentecost〔Harvard〕· Vijay Janapa Reddi〔Harvard〕· Taylor Robie〔Google〕· Tom St. John〔Tesla〕· Tsuguchika Tabaru〔Fujitsu〕· Carole-Jean Wu〔Facebook〕· Lingjie Xu〔Alibaba〕· Masafumi Yamazaki〔Fujitsu〕· Cliff Young〔Google〕；其余只建档/未获 A 级现行明文页；既有 Paulius Micikevicius #209 / David A. Patterson #81 / Deepak Narayanan #281 / Matei Zaharia #346 已存不重复）/ #943 Dapper → 6 位新作者（Benjamin H. Sigelman · Pat Stephenson · Manoj Plakal · Donald Beaver · Saul Jaspan · Chandan Shanbhag，论文时 Google；均只建档；既有 Luiz André Barroso #927 / Mike Burrows #970 增补 #943）/ #944 Scaling Memcache at Facebook → 13 位新作者（Rajesh Nishtala 等，论文时 Facebook Inc.；PDF 仅旧 `@fb.com` 地址、未检索 A 级现行明文页 ⇒ 只建档））· X 已核验 **252**（+1：`@pbailis`〔`x.com/pbailis` `200` / 156,760 B，`og:title` = `Peter Bailis (@pbailis) on X`；个人主页 `https://www.bailis.org/` 链 `twitter.com/pbailis`〕）· 已发信 **377**（本轮 **+1**：**#379 Peter Bailis**〔#942 MLPerf；`pbailis@cs.stanford.edu` A 级 Stanford Profiles `200` / 18,353 B 明文 + `mailto:`；英文 **190 词**（≤200）；`SENT OK 03:08:25`；今日 **3/12**〕）· 实质回信 **20 封 / 19 人**（20/377 ≈**5.31%**；IMAP 只读 INBOX **112**，`SINCE 17-Dec-2026`=2 已记、`SINCE 18-Dec-2026`=0）· 婉拒 **2** · 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **295**（#379 +1）⇒ 20+2+1+27+32+295=**377** ✔；回复合计（实质+婉拒）**22 封 / 20 人 ≈5.84%**（22/377）
 > **当前计数（2026-12-18 00:0x · r447 · 00:00 时窗）**：作者 **1235** 人（编号最大 **1235**，本轮 **+15**：#939 A Machine Program for Theorem-Proving → **Martin D. Davis**（论文时 Institute of Mathematical Sciences, New York University〔OpenAlex〕；据 Wikipedia 1928-03-08 – 2023-01-01 已故 ⇒ 只留史）· **George W. Logemann**（论文时 Institute of Mathematical Sciences, NYU〔OpenAlex〕；无 A 级明文现行页 ⇒ 只建档）· **Donald W. Loveland**（Duke University Professor Emeritus〔Wikipedia / Scholars@Duke〕；Scholars@Duke 页 `https://scholars.duke.edu/person/donald.loveland` `200` / 66,371 B 无明文邮箱 ⇒ 只建档；同论文 ≤1）/ #940 Ray → **Philipp Moritz · Robert Nishihara · Stephanie Wang · Alexey Tumanov · Richard Liaw · Eric Liang · Melih Elibol · Zongheng Yang · William Paul**（9；论文时均 UC Berkeley〔PDF 首页/OpenAlex〕；本轮未检索 A 级明文现行页 ⇒ 只建档；Michael I. Jordan #966 / Ion Stoica #1003 已存不重复，增补 #940）/ #941 Memory Networks → **Jason Weston · Sumit Chopra · Antoine Bordes**（3；Facebook AI Research, New York〔PDF 首页〕；PDF 首页仅旧 `@fb.com` 地址〔2014〕未核现行 ⇒ 只建档）；X 已核验 **251**（+0））· 已发信 **376**（本轮 **+2**：**#377 Renjie Zhao**〔A 轨 #1 PCBUnit，中文 162 汉字，`rjzhao@jhu.edu` A 级本人主页明文，`SENT OK 00:11:39`〕/ **#378 Raju Rangaswami**〔A 轨 #2 NLSB，英文 152 词，`raju@cis.fiu.edu` A 级 FIU 官方页明文，`SENT OK 00:11:42`〕；今日 **2/12**）· 实质回信 **20 封 / 19 位作者**（发出口径 20/376 ≈**5.32%**；IMAP 只读 INBOX **112**〔较 r446 的 114 少 2 封：服务端重编号/清理；最新 msg111 系统退信 #365 已记、msg112 Medium 营销；`SINCE 17-Dec-2026`=2 均已知、`SINCE 18-Dec-2026`=0〕⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **27** · 无应答(>14d) 32 · 未到期 **294**（#377–#378 +2）⇒ 20+2+1+27+32+294=**376** ✔；回复合计（实质+婉拒）**22 封 / 20 人 ≈5.85%**（22/376）
 > **当前计数（2026-12-17 21:0x · r446 · 21:00 时窗）**：作者 **1220** 人（编号最大 **1220**，本轮 **+4**：#936 Kogge-Stone 递推 → **Peter M. Kogge**（University of Notre Dame 现 / 论文时 IBM and Stanford University〔OpenAlex〕；官方 College of Engineering 人物页 `https://engineering.nd.edu/faculty/peter-kogge/` `200` / 59,662 B 页内 `mailto:kogge@nd.edu` 明文 ⇒ A 级，**已发信 #374**）· **Harold S. Stone**（论文时 Stanford University〔OpenAlex〕；无 A 级明文现行页 ⇒ 只建档；同论文已发 Kogge ⇒ 不重复）/ #937 A Bridging Model for Parallel Computation → **Leslie G. Valiant**（Harvard SEAS，T. Jefferson Coolidge Professor of Computer Science and Applied Mathematics；官方页 `https://seas.harvard.edu/person/leslie-valiant` `200` / 129,587 B 页内 `mailto:valiant@seas.harvard.edu` 明文 + 个人页 `https://people.seas.harvard.edu/~valiant/` `200` / 49,321 B 写 `Email: valiant seas harvard edu` ⇒ A 级，**已发信 #375**）/ #938 Channel Polarization → **Erdal Arıkan**（Bilkent University，Professor, Dept of Electrical and Electronics Engineering；官方个人页 `http://www.ee.bilkent.edu.tr/~arikan/` `200` / 2,216 B 页内明文 `Email: arikan at ee bilkent edu tr` 逐词还原 ⇒ A 级，**已发信 #376**；X 未找到（页面无本人外链），不猜）；X 已核验 **251**（+0，Kogge/Valiant 页面仅院系/学校账号，不猜））· 已发信 **374**（本轮 **+3**：**#374 Peter M. Kogge**〔#936 Kogge-Stone，英文 172 词，`kogge@nd.edu` A 级，`SENT OK 21:04:43`〕/ **#375 Leslie G. Valiant**〔#937 BSP，英文 171 词，`valiant@seas.harvard.edu` A 级，`SENT OK 21:04:43`〕/ **#376 Erdal Arıkan**〔#938 极码，英文 183 词，`arikan@ee.bilkent.edu.tr` A 级，`SENT OK 21:04:43`〕；今日 **12/12** 满）· 实质回信 **20 封 / 19 位作者**（发出口径 20/374 ≈**5.35%**；IMAP 只读 INBOX **114**，与 r445 一致、无增；`SINCE 17-Dec-2026`=2 即 [113] 系统退信 #365 已记 + [114] Medium 营销，`SINCE 18-Dec-2026`=0 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **27** · 无应答(>14d) 32 · 未到期 **292**（#374–#376 +3）⇒ 20+2+1+27+32+292=**374** ✔；回复合计（实质+婉拒）**22 封 / 20 人 ≈5.88%**（22/374）
@@ -12537,7 +12539,7 @@
 |:--|:--|
 | 姓名 | James C. Corbett（`语言=英文(判据=英语姓名族属 + 美国 Google)`） |
 | 机构 | **Google**（Spanner 一作；论文时为 Google Systems Infrastructure） |
-| 代表论文 | Spanner（**#828**，TOCS 31(3):1–22，2013 / OSDI 2012） |
+| 代表论文 | Spanner（**#828**，TOCS 31(3):1–22，2013 / OSDI 2012）· Megastore（**#945**，CIDR '11 pp. 223–234，三作） |
 | 邮箱 | 未找到 A 级明文邮箱（Google 员工无公开个人邮箱；不猜） |
 | 主页 | 未核到本人独立主页 |
 | X 账号 | 未找到 X（不猜） |
@@ -17339,3 +17341,302 @@
 | X 账号 | 未找到 X（未检索/不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**大规模分布式缓存 / leases 与失败处理** → serves **data / harness / zhulong / designflow**。 |
+
+### 1288. Jason Baker（待跟踪（只建档）· Megastore 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jason Baker（OpenAlex 记 Jason D. Baker；`语言=英文(判据=英语姓名族属 + 美国机构 Google；未发信)`） |
+| 机构 | 论文时 **Google, Inc.**（PDF 首页 / CIDR '11） |
+| 代表论文 | Megastore（**#945**，CIDR '11 pp. 223–234，一作） |
+| 邮箱 | 无 A 级明文现行页（PDF 首页仅旧 `@google.com` 地址，未核现行）⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**细粒度分区 ACID + Paxos 同步复制 + 跨数据中心故障切换** → serves **data / harness / zhulong / pretrain / designflow**。 |
+
+### 1289. Chris Bond（待跟踪（只建档）· Megastore 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chris Bond（OpenAlex 记 Chris T. Bond；`语言=英文(判据=英语姓名族属 + 美国机构 Google；未发信)`） |
+| 机构 | 论文时 **Google, Inc.**（PDF 首页 / CIDR '11） |
+| 代表论文 | Megastore（**#945**，CIDR '11 pp. 223–234，二作） |
+| 邮箱 | 无 A 级明文现行页（PDF 首页仅旧 `@google.com` 地址，未核现行）⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**细粒度分区 ACID + Paxos 同步复制 + 跨数据中心故障切换** → serves **data / harness / zhulong / pretrain / designflow**。 |
+
+### 1290. JJ Furman（待跟踪（只建档）· Megastore 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | JJ Furman（OpenAlex 记 J. J. Furman；`语言=英文(判据=英语姓名族属 + 美国机构 Google；未发信)`） |
+| 机构 | 论文时 **Google, Inc.**（PDF 首页 / CIDR '11） |
+| 代表论文 | Megastore（**#945**，CIDR '11 pp. 223–234，四作） |
+| 邮箱 | 无 A 级明文现行页（PDF 首页仅旧 `@google.com` 地址，未核现行）⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**细粒度分区 ACID + Paxos 同步复制 + 跨数据中心故障切换** → serves **data / harness / zhulong / pretrain / designflow**。 |
+
+### 1291. Andrey Khorlin（待跟踪（只建档）· Megastore 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Andrey Khorlin（`语言=待核(判据=姓名族属 + 美国机构 Google；未发信)`） |
+| 机构 | 论文时 **Google, Inc.**（PDF 首页 / CIDR '11） |
+| 代表论文 | Megastore（**#945**，CIDR '11 pp. 223–234，五作） |
+| 邮箱 | 无 A 级明文现行页（PDF 首页仅旧 `@google.com` 地址，未核现行）⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**细粒度分区 ACID + Paxos 同步复制 + 跨数据中心故障切换** → serves **data / harness / zhulong / pretrain / designflow**。 |
+
+### 1292. James Larson（待跟踪（只建档）· Megastore 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | James Larson（OpenAlex 记 James A. Larson；`语言=英文(判据=英语姓名族属 + 美国机构 Google；未发信)`） |
+| 机构 | 论文时 **Google, Inc.**（PDF 首页 / CIDR '11） |
+| 代表论文 | Megastore（**#945**，CIDR '11 pp. 223–234，六作） |
+| 邮箱 | 无 A 级明文现行页（PDF 首页仅旧 `@google.com` 地址，未核现行）⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**细粒度分区 ACID + Paxos 同步复制 + 跨数据中心故障切换** → serves **data / harness / zhulong / pretrain / designflow**。 |
+
+### 1293. Jean-Michel Léon（待跟踪（只建档）· Megastore 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jean-Michel Léon（`语言=待核(判据=法语姓名族属 + 美国机构 Google；未发信)`） |
+| 机构 | 论文时 **Google, Inc.**（PDF 首页 / CIDR '11） |
+| 代表论文 | Megastore（**#945**，CIDR '11 pp. 223–234，七作） |
+| 邮箱 | 无 A 级明文现行页（PDF 首页仅旧 `@google.com` 地址，未核现行）⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**细粒度分区 ACID + Paxos 同步复制 + 跨数据中心故障切换** → serves **data / harness / zhulong / pretrain / designflow**。 |
+
+### 1294. Yawei Li（待跟踪（只建档）· Megastore 八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yawei Li（`语言=中文/英文待核(判据=拼音姓名族属 + 美国机构 Google；未发信)`） |
+| 机构 | 论文时 **Google, Inc.**（PDF 首页 / CIDR '11） |
+| 代表论文 | Megastore（**#945**，CIDR '11 pp. 223–234，八作） |
+| 邮箱 | 无 A 级明文现行页（PDF 首页仅旧 `@google.com` 地址，未核现行）⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**细粒度分区 ACID + Paxos 同步复制 + 跨数据中心故障切换** → serves **data / harness / zhulong / pretrain / designflow**。 |
+
+### 1295. Alexander Lloyd（待跟踪（只建档）· Megastore 九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alexander Lloyd（`语言=英文(判据=英语姓名族属 + 美国机构 Google；未发信)`） |
+| 机构 | 论文时 **Google, Inc.**（PDF 首页 / CIDR '11） |
+| 代表论文 | Megastore（**#945**，CIDR '11 pp. 223–234，九作） |
+| 邮箱 | 无 A 级明文现行页（PDF 首页仅旧 `@google.com` 地址，未核现行）⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**细粒度分区 ACID + Paxos 同步复制 + 跨数据中心故障切换** → serves **data / harness / zhulong / pretrain / designflow**。 |
+
+### 1296. Vadim Yushprakh（待跟踪（只建档）· Megastore 十作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Vadim Yushprakh（`语言=待核(判据=姓名族属 + 美国机构 Google；未发信)`） |
+| 机构 | 论文时 **Google, Inc.**（PDF 首页 / CIDR '11） |
+| 代表论文 | Megastore（**#945**，CIDR '11 pp. 223–234，十作） |
+| 邮箱 | 无 A 级明文现行页（PDF 首页仅旧 `@google.com` 地址，未核现行）⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**细粒度分区 ACID + Paxos 同步复制 + 跨数据中心故障切换** → serves **data / harness / zhulong / pretrain / designflow**。 |
+
+### 1297. Paris Carbone（已发信 #380 · Apache Flink 共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Paris Carbone（`语言=英文(判据=姓名族属不明确〔Paris 可英语/希腊/法语，Carbone 意大利姓〕+ 瑞典机构 KTH ⇒ 判据冲突，按 SPEC §2 英文兜底；已发信 #380)`） |
+| 机构 | **KTH Royal Institute of Technology & Swedish Institute of Computer Science (SICS)**（论文时；KTH 官方个人页） |
+| 代表论文 | Apache Flink™: Stream and Batch Processing in a Single Engine（**#946**，IEEE Data Engineering Bulletin 36(4):28–38，2015，共同一作） |
+| 邮箱 | **`parisc@kth.se`**（**A 级**：KTH 官方个人页 <https://www.kth.se/profile/parisc> `HTTP 200` / 45,191 B，页内 `mailto:parisc@kth.se` + meta description `E-mail: parisc@kth.se`；论文 PDF 作者块 `parisc,haridi@kth.se` 双源一致，2026-12-18 06:0x 核验） |
+| 主页 | <https://www.kth.se/profile/parisc>（`HTTP 200` / 45,191 B） |
+| X 账号 | 未找到 X（KTH 页未见本人外链，不猜） |
+| 状态 | **已发信（#380 · 2026-12-18）** |
+| 备注 | 价值点：**流批统一 dataflow / checkpoint+ABS / exactly-once / iterative steps** → serves **data / harness / zhulong / designflow / pretrain**。 |
+
+### 1298. Asterios Katsifodimos（待跟踪（只建档）· Apache Flink 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Asterios Katsifodimos（`语言=待核(判据=希腊姓名族属 + 德国机构 TU Berlin；未发信)`） |
+| 机构 | 论文时 **TU Berlin & DFKI**（PDF 首页 / OpenAlex） |
+| 代表论文 | Apache Flink™: Stream and Batch Processing in a Single Engine（**#946**，IEEE Data Engineering Bulletin 36(4):28–38，2015，二作） |
+| 邮箱 | 未核到 A 级明文现行页 ⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**流批统一 dataflow / windowing / query processing** → serves **data / zhulong / designflow**。 |
+
+### 1299. Stephan Ewen（待跟踪（只建档）· Apache Flink 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Stephan Ewen（`语言=待核(判据=德语姓名族属 + data Artisans；未发信)`） |
+| 机构 | 论文时 **data Artisans**（PDF 首页 / OpenAlex） |
+| 代表论文 | Apache Flink™: Stream and Batch Processing in a Single Engine（**#946**，IEEE Data Engineering Bulletin 36(4):28–38，2015，三作） |
+| 邮箱 | 未核到 A 级明文现行页（PDF 仅通用 `first@data-artisans.com`）⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**流批统一 dataflow / 运行时与容错** → serves **data / harness / zhulong**。 |
+
+### 1300. Volker Markl（待跟踪（只建档）· Apache Flink 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Volker Markl（`语言=待核(判据=德语姓名族属 + 德国机构 TU Berlin；未发信)`） |
+| 机构 | 论文时 **TU Berlin & DFKI**（PDF 首页 / OpenAlex；现 TU Berlin DIMA 教授） |
+| 代表论文 | Apache Flink™: Stream and Batch Processing in a Single Engine（**#946**，IEEE Data Engineering Bulletin 36(4):28–38，2015，四作） |
+| 邮箱 | 无 A 级明文现行页（TU Berlin DIMA 个人页 `https://www.dima.tu-berlin.de/dima/ueber-uns/prof-dr-volker-markl` `HTTP 200` / 106,483 B 无明文邮箱；团队页 `200` / 99,502 B 无其个人明文）⇒ 只建档、不猜 |
+| 主页 | <https://www.dima.tu-berlin.de/dima/ueber-uns/prof-dr-volker-markl> |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**数据管理系统 / 流批处理架构 / 可扩展查询优化** → serves **data / zhulong / designflow**。 |
+
+### 1301. Seif Haridi（待跟踪（只建档）· Apache Flink 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Seif Haridi（`语言=待核(判据=姓名族属 + 瑞典机构 KTH；未发信)`） |
+| 机构 | 论文时 **KTH Royal Institute of Technology & SICS Sweden**（PDF 首页 / OpenAlex） |
+| 代表论文 | Apache Flink™: Stream and Batch Processing in a Single Engine（**#946**，IEEE Data Engineering Bulletin 36(4):28–38，2015，五作） |
+| 邮箱 | 未核到 A 级明文现行页（论文 PDF 作者块 `parisc,haridi@kth.se` 为 2015 旧形式）⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**分布式系统 / 流处理 / 容错** → serves **data / harness / zhulong**。 |
+
+### 1302. Kostas Tzoumas（待跟踪（只建档）· Apache Flink 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kostas Tzoumas（`语言=待核(判据=希腊姓名族属 + data Artisans；未发信)`） |
+| 机构 | 论文时 **data Artisans**（PDF 首页 / OpenAlex） |
+| 代表论文 | Apache Flink™: Stream and Batch Processing in a Single Engine（**#946**，IEEE Data Engineering Bulletin 36(4):28–38，2015，六作） |
+| 邮箱 | 未核到 A 级明文现行页（PDF 仅通用 `first@data-artisans.com`）⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**流处理 / 系统架构与产品化** → serves **data / zhulong**。 |
+
+### 1303. Guolin Ke（待跟踪（只建档）· LightGBM 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Guolin Ke（`语言=中文/英文待核(判据=拼音姓名族属 + 论文时 Microsoft Research；未发信)`） |
+| 机构 | 论文时 **Microsoft Research**（PDF 首页脚注 / NIPS 2017） |
+| 代表论文 | LightGBM: A Highly Efficient Gradient Boosting Decision Tree（**#947**，NIPS 2017，一作） |
+| 邮箱 | 无 A 级明文现行页（PDF 首页仅 2017 旧 `guolin.ke@microsoft.com`；GitHub 页 `https://guolinke.github.io/` `200` / 21,540 B 无明文；MSR 人物页 `404`）⇒ 只建档、不猜 |
+| 主页 | <https://guolinke.github.io/>（`HTTP 200` / 21,540 B，无明文邮箱） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**GOSS / EFB / 高效 GBDT 实现** → serves **data / zhulong / harness / pretrain / designflow / posttrain**。 |
+
+### 1304. Qi Meng（待跟踪（只建档）· LightGBM 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Qi Meng（`语言=中文/英文待核(判据=拼音姓名族属 + 论文时 Peking University；未发信)`） |
+| 机构 | 论文时 **Peking University**（PDF 首页脚注 / NIPS 2017） |
+| 代表论文 | LightGBM: A Highly Efficient Gradient Boosting Decision Tree（**#947**，NIPS 2017，二作） |
+| 邮箱 | 无 A 级明文现行页（PDF 首页仅 2017 旧 `qimeng13@pku.edu.cn`）⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**GOSS / EFB / 高效 GBDT** → serves **data / zhulong / harness / pretrain / designflow / posttrain**。 |
+
+### 1305. Thomas Finley（待跟踪（只建档）· LightGBM 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Thomas Finley（`语言=英文(判据=英语姓名族属 + 美国机构 Microsoft Redmond；未发信)`） |
+| 机构 | 论文时 **Microsoft Redmond**（PDF 首页脚注 / NIPS 2017） |
+| 代表论文 | LightGBM: A Highly Efficient Gradient Boosting Decision Tree（**#947**，NIPS 2017，三作） |
+| 邮箱 | 无 A 级明文现行页（PDF 首页仅 2017 旧 `tfinely@microsoft.com`）⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**GOSS / EFB / 高效 GBDT** → serves **data / zhulong / harness / pretrain / designflow / posttrain**。 |
+
+### 1306. Taifeng Wang（待跟踪（只建档）· LightGBM 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Taifeng Wang（`语言=中文/英文待核(判据=拼音姓名族属 + 论文时 Microsoft Research；未发信)`） |
+| 机构 | 论文时 **Microsoft Research**（PDF 首页脚注 / NIPS 2017） |
+| 代表论文 | LightGBM: A Highly Efficient Gradient Boosting Decision Tree（**#947**，NIPS 2017，四作） |
+| 邮箱 | 无 A 级明文现行页（PDF 首页仅 2017 旧 `taifengw@microsoft.com`）⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**GOSS / EFB / 高效 GBDT** → serves **data / zhulong / harness / pretrain / designflow / posttrain**。 |
+
+### 1307. Wei Chen（待跟踪（只建档）· LightGBM 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Wei Chen（`语言=中文/英文待核(判据=拼音姓名族属 + 论文时 Microsoft Research；未发信)`） |
+| 机构 | 论文时 **Microsoft Research**（PDF 首页脚注 / NIPS 2017） |
+| 代表论文 | LightGBM: A Highly Efficient Gradient Boosting Decision Tree（**#947**，NIPS 2017，五作） |
+| 邮箱 | 无 A 级明文现行页（PDF 首页仅 2017 旧 `wche@microsoft.com`）⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**GOSS / EFB / 高效 GBDT** → serves **data / zhulong / harness / pretrain / designflow / posttrain**。 |
+
+### 1308. Weidong Ma（待跟踪（只建档）· LightGBM 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Weidong Ma（`语言=中文/英文待核(判据=拼音姓名族属 + 论文时 Microsoft Research；未发信)`） |
+| 机构 | 论文时 **Microsoft Research**（PDF 首页脚注 / NIPS 2017） |
+| 代表论文 | LightGBM: A Highly Efficient Gradient Boosting Decision Tree（**#947**，NIPS 2017，六作） |
+| 邮箱 | 无 A 级明文现行页（PDF 首页仅 2017 旧 `weima@microsoft.com`）⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**GOSS / EFB / 高效 GBDT** → serves **data / zhulong / harness / pretrain / designflow / posttrain**。 |
+
+### 1309. Qiwei Ye（待跟踪（只建档）· LightGBM 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Qiwei Ye（`语言=中文/英文待核(判据=拼音姓名族属 + 论文时 Microsoft Research；未发信)`） |
+| 机构 | 论文时 **Microsoft Research**（PDF 首页脚注 / NIPS 2017） |
+| 代表论文 | LightGBM: A Highly Efficient Gradient Boosting Decision Tree（**#947**，NIPS 2017，七作） |
+| 邮箱 | 无 A 级明文现行页（PDF 首页仅 2017 旧 `qiwye@microsoft.com`）⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**GOSS / EFB / 高效 GBDT** → serves **data / zhulong / harness / pretrain / designflow / posttrain**。 |
+
+### 1310. Tie-Yan Liu（待跟踪（只建档）· LightGBM 八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tie-Yan Liu（`语言=待核(判据=拼音姓名族属 + 论文时 Microsoft Research；未发信)`） |
+| 机构 | 论文时 **Microsoft Research**（PDF 首页脚注 / NIPS 2017） |
+| 代表论文 | LightGBM: A Highly Efficient Gradient Boosting Decision Tree（**#947**，NIPS 2017，八作） |
+| 邮箱 | 无 A 级明文现行页（PDF 首页仅 2017 旧 `tie-yan.liu@microsoft.com`；MSRA 人物页 `https://www.microsoft.com/en-us/research/people/tyliu/` `HTTP 200` / 202,211 B 无明文邮箱）⇒ 只建档、不猜 |
+| 主页 | <https://www.microsoft.com/en-us/research/people/tyliu/>（`HTTP 200` / 202,211 B，无明文邮箱） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**高效 GBDT / 机器学习系统与算法** → serves **data / zhulong / harness / pretrain / designflow / posttrain**。 |
