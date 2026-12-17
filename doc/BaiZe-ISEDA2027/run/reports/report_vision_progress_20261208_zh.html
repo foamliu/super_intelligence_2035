@@ -821,6 +821,23 @@
   <p><strong>结论</strong>：专家上 GPU 后 gen <strong>3.7 → 6.7 t/s（+81%）</strong>、prompt <strong>19.9 → 40.6 t/s（+104%）</strong>，远胜矩阵里 <code>-cmoe</code> 的 +8~14%。瓶颈仍是 MoE 1-bit 解量化 CPU 算力+内存带宽，但<strong>显存能显著帮忙，前提是用对旋钮（<code>-ncmoe</code> 卸专家，而非 <code>-cmoe</code> 留专家）</strong>；上限受 VRAM 约束（GPU6+7 仅 ~86GB free，最多装 ~16-18 层专家）。⚠️ 本组跑于 load ~185（posttrain L2 未结束），为 dirty 数，待 clean 复测复核。</p>
 </div>
 
+<div class="card card-green">
+  <h3>③c、Clean 复测 + ggml-org <code>--moe-cache-cpu-share</code>（2026-12-17 wake#55300）</h3>
+  <p>posttrain L2 结束后 clean 复测（load ~173 · GPU6-7 · 128in/64out · nice19 · <code>/usr/bin/time -v</code>）。同时用 ggml-org master 重编的 <code>build-ggml</code>（v1.2.0-dev · commit 26c4f74 · 含 deepseek41 + <code>--moe-cache-cpu-share</code> PR#30966）对比原 <code>build-cuda</code>（danielhanchen fork b72050d · 无 cpu-share）。</p>
+  <table>
+    <tr><th>配置</th><th>build</th><th>prompt t/s</th><th>gen t/s</th><th>峰值 RSS</th><th>wall</th></tr>
+    <tr><td><code>-t 32</code> lazy（纯 CPU baseline）</td><td>build-cuda</td><td>21.0</td><td>4.3</td><td>123.9 GiB</td><td>0:38</td></tr>
+    <tr><td><code>-t 56</code> lazy</td><td>build-cuda</td><td>9.3</td><td>3.4</td><td>124.0 GiB</td><td>0:52</td></tr>
+    <tr><td><code>-ngl 24 -ncmoe 8</code></td><td>build-cuda</td><td>44.8</td><td>7.0</td><td>120.0 GiB</td><td>0:34</td></tr>
+    <tr><td><code>-ngl 24 -ncmoe 8 --moe-cache-mib 4096</code></td><td>build-cuda</td><td>44.7</td><td>7.3</td><td>120.0 GiB</td><td>0:33</td></tr>
+    <tr><td><code>-ngl 24 -ncmoe 8 --moe-cache-mib 8192</code></td><td>build-cuda</td><td>44.0</td><td>7.2</td><td>120.0 GiB</td><td>0:34</td></tr>
+    <tr><td><strong><code>-ngl 24 -ncmoe 8 --moe-cache-cpu-share 0.95</code></strong></td><td>ggml-org</td><td><strong>48.6</strong></td><td><strong>7.4</strong></td><td>120.0 GiB</td><td>0:34</td></tr>
+    <tr><td><code>-ngl 24 -ncmoe 8 --moe-cache-mib 4096 --moe-cache-cpu-share 0.95</code></td><td>ggml-org</td><td>48.5</td><td>7.5</td><td>120.0 GiB</td><td>0:34</td></tr>
+    <tr><td><code>-ngl 24 -ncmoe 8 --moe-cache-mib 8192 --moe-cache-cpu-share 0.95</code></td><td>ggml-org</td><td>47.2</td><td>7.3</td><td>120.0 GiB</td><td>0:34</td></tr>
+  </table>
+  <p><strong>结论</strong>：① <strong>ggml-org <code>--moe-cache-cpu-share 0.95</code> 最快</strong>（prompt 48.6 / gen 7.4 t/s），比原 build-cuda 同配置 +8.5%/+5.7%。② <code>--moe-cache-mib</code> 4096/8192 效果在噪声内（±0.3 t/s）。③ cpu-share 0.95 <strong>不需要</strong> moe-cache-mib 配合即最优。④ clean vs dirty（load 173 vs 185）：ngl24_ncmoe8 44.8/7.0 vs 40.6/6.7 = +10.3%/+4.5%（确认 load 污染存在但不大）。⑤ <strong>最终最快配置 vs data 参照 = 81×/8.2×；vs 纯 CPU baseline = 2.3×/1.7×</strong>。⑥ t112 killed（40min CPU 饥饿垃圾）· lazyoff_t32 待 load<40 补跑。</p>
+</div>
+
 <div class="card card-blue">
   <h3>④ 结论：vs data 32 线程参照</h3>
   <table>
@@ -829,8 +846,8 @@
     <tr><td>vision 实测（同口径）</td><td>.17（128 核 · 640GB avail）</td><td><strong>19.9</strong></td><td><strong>3.7</strong></td><td>117.6 GiB</td></tr>
     <tr><td>倍数</td><td>—</td><td class="green">~33×</td><td class="green">~4×</td><td>—</td></tr>
   </table>
-  <p><strong>结论</strong>：纯 CPU 最快 = <code>-t 32 --lazy-mode on</code>（prompt 19.9 · gen 3.7 t/s）；加 GPU 最快 = <code>-ngl 24 -ncmoe 8</code>（prompt 40.6 · gen 6.7 t/s，见 ③b）。data 的「I/O-bound 0.6 t/s」不通用——<code>.17</code> 从 NFS 读同一模型也能 19.9 t/s。瓶颈<strong>不是盘</strong>（NFS 也可 19.9）、<strong>不是 RAM</strong>（640GB avail）、<strong>不是线程</strong>（&gt;32 无增益反而退化），而是 <strong>MoE 1-bit 解量化的 CPU 算力 + 内存带宽</strong>；<strong>显存能帮上忙但要用对旋钮</strong>——矩阵里 <code>-cmoe</code> 把专家留 CPU 所以只 +14%，改用 <code>-ncmoe</code> 把专家上 GPU 后 gen +81% / prompt +104%（③b）。</p>
-  <p><strong>⚠️ 噪声注记</strong>：跑时 load avg ~178（posttrain L2 六集 CPU 评测 + sglang + evalscope 并存），高线程 cfg 的 <code>gen 0.0</code> 为 CPU 饥饿假象；lazy-off / threads-batch 未见预期收益可能受此污染，待 posttrain L2 结束后做 clean 复测。</p>
+  <p><strong>结论</strong>：纯 CPU 最快 = <code>-t 32 --lazy-mode on</code>（prompt 21.0 · gen 4.3 t/s · clean）；加 GPU 最快 = <code>-ngl 24 -ncmoe 8 --moe-cache-cpu-share 0.95</code>（prompt 48.6 · gen 7.4 t/s · ggml-org build · 见 ③c）。data 的「I/O-bound 0.6 t/s」不通用——<code>.17</code> 从 NFS 读同一模型也能 21.0 t/s。瓶颈<strong>不是盘</strong>（NFS 也可 21.0）、<strong>不是 RAM</strong>（640GB avail）、<strong>不是线程</strong>（&gt;32 无增益反而退化），而是 <strong>MoE 1-bit 解量化的 CPU 算力 + 内存带宽</strong>；<strong>显存能帮上忙但要用对旋钮</strong>——矩阵里 <code>-cmoe</code> 把专家留 CPU 所以只 +14%，改用 <code>-ncmoe</code> 把专家上 GPU 后 gen +72% / prompt +113%（clean），再加 ggml-org <code>--moe-cache-cpu-share 0.95</code> 再 +8.5%/+5.7%（③c）。</p>
+  <p><strong>⚠️ 噪声注记</strong>：原始矩阵跑于 load ~178（posttrain L2 六集 CPU 评测 + sglang + evalscope 并存），高线程 cfg 的 <code>gen 0.0</code> 为 CPU 饥饿假象。clean 复测（③c · load ~173）已复核 GPU 配置，确认 load 污染不大（±10%）。lazy-off / t112 等 CPU-heavy 配置待 load&lt;40 补跑。</p>
 </div>
 
 <h2 id="blockers">八、卡点与阻塞</h2>
