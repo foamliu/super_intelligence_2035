@@ -866,6 +866,21 @@
   <p><strong>⚠️ 噪声注记</strong>：原始矩阵跑于 load ~178（posttrain L2 六集 CPU 评测 + sglang + evalscope 并存），高线程 cfg 的 <code>gen 0.0</code> 为 CPU 饥饿假象。clean 复测（③c · load ~173）已复核 GPU 配置，确认 load 污染不大（±10%）。lazy-off / t112 等 CPU-heavy 配置待 load&lt;40 补跑。</p>
 </div>
 
+<div class="card card-green">
+  <h3>⑤ DSpark 投机解码 + KV cache 量化（2026-12-18 · 12-17 19:5x 用户令「探索提速方法」）</h3>
+  <p>基于 6 次 cimi_search 检索（ik_llama.cpp / DSpark / KV cache 量化 / flash-attn / moe-cache-mib / aradzombie AVX-512），发现两条可操作优化路径：<strong>① KV cache q8_0 量化</strong>释放 VRAM 使 ngl 24→27 + ncmoe 8→10；<strong>② DSpark 投机解码</strong>（DeepSeek 官方 MTP drafter · Q8_0 7.5GB · draft 放 CPU）。两者叠加后 gen 从 7.9 → <strong>10.5-12.2 t/s（+33-65%）</strong>。</p>
+  <table>
+    <tr><th>配置</th><th>n=64 gen</th><th>n=256 gen</th><th>n=64 prompt</th><th>vs baseline gen</th><th>备注</th></tr>
+    <tr><td><strong>baseline</strong>（ngl24 ncmoe8 cpushare95）</td><td>7.9</td><td>7.6</td><td>49.8</td><td>—</td><td>原最优（③c）</td></tr>
+    <tr><td><strong>q8kv-only</strong>（ngl27 ncmoe10 ctk/ctv q8_0）</td><td>9.0</td><td>9.3</td><td>56.4</td><td class="green">+14% / +22%</td><td>KV 量化释放 VRAM → 更多层上 GPU</td></tr>
+    <tr><td><strong>DSpark+q8kv</strong>（+dspark nmax2 ngld0）</td><td><strong>10.5-12.2</strong></td><td><strong>10.7</strong></td><td>58.3</td><td class="green"><strong>+33-65% / +41%</strong></td><td>3-run verify: 12.1/12.2/11.5</td></tr>
+  </table>
+  <p><strong>贡献分解</strong>：q8kv（ngl27/ncmoe10）= +14% gen（n=64）；DSpark（叠加于 q8kv）= +17% gen。两者独立可加。</p>
+  <p><strong>DSpark 参数扫描</strong>（n=64 · 3+ runs）：nmax=2 最优（12.1-12.2 t/s）；nmax=1 太保守（9.7）；nmax=3 略低（10.9-11.6）；nmax=5 过头（8.0）。draft 必须在 CPU（<code>-ngld 0</code>）；GPU draft OOM。draft 线程 td=4/8/16/32 无差异。</p>
+  <p><strong>最佳命令</strong>：<code>CUDA_VISIBLE_DEVICES=6,7 llama-cli -m &lt;IQ1_S&gt; -t 32 -fa on --moe-cache-cpu-share 0.95 -ctk q8_0 -ctv q8_0 -ngl 27 -ncmoe 10 -md &lt;dspark-Q8_0&gt; --spec-type draft-dspark -ngld 0 --spec-draft-n-max 2 -td 4</code></p>
+  <p class="dim">测试环境：.17 GPU6+7 A40 46GB ×2 · 755GB RAM · load 171-198 · nice19 · build-ggml v1.2.0-dev。落盘：/tmp/opencode/dsv41_dspark{,_verify,_v2,_isolation}/summary.csv · daily 2026-12-18。</p>
+</div>
+
 <h2 id="blockers">八、卡点与阻塞</h2>
 
 <div class="card card-yellow">
