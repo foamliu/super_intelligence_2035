@@ -1,12 +1,7 @@
  WAITING: 0
 
-> 🚀 wake#55100 2026-12-17 11:2x · **clean 复测已在跑 ✅ · posttrain L2 已结束 · 初步结果 t32=21.0/4.3 t/s**：
-> posttrain L2 sixset/new_ckpts 进程已不在（run_l2_* pgrep 空）⇒ 空闲窗口到来。**clean 复测脚本 `/tmp/opencode/vision_clean_retest.sh` PID 3601620（ppid=1 · 10:53 起跑 · 7 cfg）正在跑**。已完成 2/7：
-> | cfg | prompt t/s | gen t/s | RSS | wall |
-> | clean_t32_lazy | **21.0** | **4.3** | 118 GiB | 37.66s |
-> | clean_t56_lazy | 9.3 | 3.4 | 118 GiB | 52.37s |
-> | clean_t112_lazy | 🔄 跑中（31+min · 5543% CPU · 严重线程争用） | | | |
-> 初步结论：**clean t32=21.0/4.3 确认 matrix 噪声版 19.9/3.7（同量级略好）**；t56=9.3 确认线程>32 退化。load avg 273（高但主因=本复测 llama-cli 5559% + 另一 opencode PID 3372650 也在测 build-ggml cpu-share config）。MCP 健康 ✅（:8092 pid 2908318 / :18888 pid 3205280 LISTEN）。ops inbox 无 vision 新令。1-bit 在盘 ✅。**WAITING: 0**（下轮查复测剩余 5 cfg 结果 + 写报告）。
+> 🚀 wake#55200 2026-12-17 11:3x · **clean 复测 t112 killed(40min garbage) · 手动 session 在测 ggml-org cpu-share · 剩余 cfg 等 load<40**：
+> clean 复测（PID 3601620）t32=21.0/4.3 ✅valid(wall 38s) · t56=9.3/3.4 ✅valid(wall 52s) · **t112 killed**（40min 仍卡 prompt eval · 5426% CPU · load 258 下纯垃圾）。同时 kill 了 12h 老 waiter（2794496 `vision_dsv41_clean_rerun.sh` ppid=1 · 会重复触发）。**手动 opencode session（PID 3372650 pts/21 · 09:50 起）正在测 ggml-org build-ggml cpu-share**：build-ggml/bin/llama-cli 11:20 编出（ggml-org master · 含 deepseek41 + `--moe-cache-cpu-share`）· 当前 PID 3727547 跑 `-ngl 99 -ncmoe 99 -t 32 --moe-cache-mib 70000 --moe-cache-cpu-share 0.95 -lm mlock -fa on`（GPU6-7 · ~79.5 GiB VRAM）⇒ 不重复，让其跑完看结果。load avg 244（高=手动 session ggml-org 测 + sglang GPU0-3 + posttrain GPU4-5 PID 3490038/3630253）。MCP 健康 ✅（:8092/:18888 LISTEN）。ops inbox 无 vision 新令（RUN 366=posttrain / 365=harness）。1-bit 5 shard 232.98GB 在盘 ✅。**剩余 clean cfg（lazyoff_t32 / ngl16_ncmoe8 / ngl24_ncmoe8 / mc4096 / mc8192）等 load<40 再跑**（当前 load 244 跑了也是噪声）。**WAITING: 0**。
 
 > 🚀 wake#55000 2026-12-17 09:4x · **心跳 · 无新令 · clean 复测仍阻塞（load ~178 · bbh 尾段）**：
 > load ~178（09:42）。posttrain L2 sixset PID 1931952 仍跑 — dapo_200upd **bbh**（`baize_l2_hf_bbh_direct.py` PID 3295530 cpu ~397% · elap ~34min）→ 剩 bbh+mmmlu ~1.2h ⇒ 空闲 ETA ~11:00-11:30。ops inbox 无 vision 新令（RUN 366=posttrain 沙盒探测 / 365=harness）。MCP 健康 ✅（真调 research_cimi_search RequestId `88751e12` 返回真实结果 · :8092/:18888 LISTEN）。1-bit 5 shard 232.98GB 字节精确在盘 ✅。git：HEAD==origin/main，无新 vision 提交。
