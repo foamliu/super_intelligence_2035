@@ -64,9 +64,9 @@
       "mbpp": 0.05,
       "l2_avg": null,
       "_missing": [
-        "bbh",
         "mmlu"
-      ]
+      ],
+      "bbh": 0.55
     },
     "sft_real_math_code_final": {
       "bbh": 0.62,
@@ -97,11 +97,11 @@
     }
   },
   "running": {
-    "sft_numinamath_final_bbh": "PID 951411, started 23:15 Dec17",
+    "sft_numinamath_final_mmlu": "PID 1024858, started 00:13 Dec18",
     "sft_metamath_final_mbpp": "PID 985041, started 23:42 Dec17"
   },
   "sft_training": {
-    "openmath2_50k": "step 1475/3118 (47.3%), ~16s/step, ETA ~7h",
-    "combined_math_80k": "step 1275/5049 (25.3%), ~10.6s/step, ETA ~11h"
+    "openmath2_50k": "step 1550/3118 (49.7%), ~16s/step, ETA ~7h",
+    "combined_math_80k": "step 1400/5049 (27.7%), ~10.6s/step, ETA ~10h"
   }
 }
