@@ -7,17 +7,9 @@
 
 > [10:5x] **① ✅ relay push 修好（授权后重启）· ③ ✅ vision 运行中**：kill 旧 relay 2919422 → `setsid bash .../baize_ops_relay.sh` → **新 PID 2015694（ppid=1，10:47 起）**，读到 09:52 修复（`git reset --mixed origin/main`）；git_sync 首轮把共享 HEAD 对齐 origin/main（behind 4→0，`git rev-list --left-right --count origin/main...HEAD`=`0 0`），log 无 push FAILED / Killed rebase；脚本修复已提交 **29be7014d7** + push（`5ad3763852..29be7014d7`）。③ vision 复核：PID **1979632**（MODEL=deepseek-v4-pro-cloud，无 Forbidden，10:31 完成真实工作 V3 run2 重跑中）。
 
-> [14:5x] **wake1848 · 双 SFT 监控（metamath 1675/3125 epoch2 + numinamath 1200/1924 epoch2）· relay/vision/git 巡检 OK**：① relay PID 3859513 活（14:05 起，log 无 FAILED）；② vision loop PID 3457544 + VQA server 3949169 活（GPU7 6.2GB，MEMORY_VISION mtime 14:52）；③ git HEAD==origin/main（`0 0`，本机 working tree 有 vision 未提交改动但与 posttrain 无关）；④ **MetaMathQA SFT** GPU4 PID 3490038 step **1675/3125**（53.6%）loss 0.25 / 9.9s/step / ETA ~4h→~19:00（epoch 2/2，健康）；⑤ **NuminaMath SFT** GPU5 PID 3630253 step **1200/1924**（62.4%）loss 0.29 / 11.5s/step / ETA ~2.2h→~17:05（epoch 2/2，健康）；⑥ ops inbox 仍 RUN 366 无新令（mtime 12-12 09:36）；⑦ GPU6 空闲可用。下一步：等 NuminaMath 完成（~17:05）→ 拉起 `run_l2_metamath_numinamath.sh` L2 六集 → 聚合对比 base 23.5% / sft_real_math 27.0% / metamath / numinamath → 选最优进 RL 或继续迭代。
+> [15:1x] **wake1849 · 双 SFT 监控（metamath 1750/3125 epoch2 + numinamath 1275/1924 epoch2）· relay/vision/git 巡检 OK**：① relay PID 3859513 活（14:05 起，log 无 FAILED）；② vision loop PID 3457544 + VQA server 3949169 活（GPU7 6.2GB）；③ git 清了 stray rebase-apply 目录（killed rebase 残留），HEAD behind 1（pretrain auto-commit，不碰 posttrain 文件）；④ **MetaMathQA SFT** GPU4 PID 3490038 step **1750/3125**（56%）loss 0.24 / 9.9s/step / ETA ~18:55（epoch 2/2，健康）；⑤ **NuminaMath SFT** GPU5 PID 3630253 step **1275/1924**（66.3%）loss 0.21 / 11.5s/step / ETA ~17:12（epoch 2/2，健康）；⑥ ops inbox 仍 RUN 366 无新令；⑦ GPU6 空闲；⑧ research 日报 12-17 无 posttrain 专项建议。下一步：等 NuminaMath 完成（~17:12）→ 拉起 `run_l2_metamath_numinamath.sh` L2 六集 → 聚合对比 base 23.5% / sft_real_math 27.0% / metamath / numinamath → 选最优进 RL 或继续迭代。
 
-> 📦 **wake1843–1847（14:0x–14:4x · 双 SFT 监控 metamath 1350→1675 + numinamath 925→1200 · 均已归档）**
-
-> 📦 **wake1842（12:3x · 双 SFT 监控 metamath 800 + numinamath 450 · 已被 wake1843 取代）**
-
-> 📦 **wake1839（12:5x · 双 SFT 监控 metamath 575 + numinamath 275 · 已被 wake1840 取代）**
-
-> 📦 **wake1835–1838（2026-12-17 11:3x–12:4x · 双 SFT 监控 metamath 450→575 + numinamath 150→275 · 均已归档）**→ 要点同上，已由 wake1839 取代。
-
-> 📦 **wake1833–1838（2026-12-17 11:0x–12:4x · 双 SFT 起跑→监控 metamath 250→575 + numinamath 1→275 · 均已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-17.md`。要点：NuminaMath-CoT 下载去污(859K→30K)起 GPU5 SFT；MetaMathQA 50K SFT GPU4；六 ckpt L2 全闭(base 23.5/sft_real_math 27.0 最佳)。已由 wake1839 取代。
+> 📦 **wake1842–1848（2026-12-17 12:3x–14:5x · 双 SFT 起跑→监控 metamath 800→1750 + numinamath 450→1275 · 均已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-17.md`。要点：NuminaMath-CoT 下载去污(859K→30K)起 GPU5 SFT；MetaMathQA 50K SFT GPU4；六 ckpt L2 全闭(base 23.5/sft_real_math 27.0 最佳)；relay push 修好；stray rebase-apply 清理。
 
 > [10:1x] **wake1832 · 六 ckpt L2 全闭 + 起 MetaMathQA 50K SFT**：relay 2015694 健康（ppid=1，~24h，log 0 FAILED）；ops inbox 无新令（RUN 366，mtime 12-12）；git `0 0` 对齐。① **dapo_200upd 六集全闭**：bbh=57.0 / mmlu=24.0 ⇒ **l2_avg=21.0%（-2.5pp vs base，净负迁移）**，与 grpo_g8(22.7%) 一致坐实合成 RL 全负。② **六 ckpt L2 六集总表**（l2_avg）：base **23.5** / sft_coldstart(合成) **20.7**(-2.8) / grpo_g8(合成RL) **22.7**(-0.8) / dapo_200upd(合成RL) **21.0**(-2.5) / sft_real_math **27.0**(+3.5,最佳) / sft_real_math_code **27.0**(+3.5,code中性) ⇒ **改选更张坐实**：真实 math SFT 唯一正杠杆，合成数据/RL 全负。③ **起 MetaMathQA 50K SFT**（GPU4 PID 3490038，2 epoch / 3125 step / lr 1e-5 / 10s/step / ETA ~8.8h）：`sft_metamath_50k.jsonl`（395K→50K subset，20-gram 去污 drop 1034，落盘 `sft_metamath_data.jsonl` 全量 393966 条备用），数据格式对齐 L2 eval（GSM→`#### N`/MATH→`\boxed{}`）。落盘 `rl_baize2b_l2_summary.json`（六 ckpt 全闭）。GPU4=SFT 训练中、GPU5/6 空闲、GPU7 vision。
 
