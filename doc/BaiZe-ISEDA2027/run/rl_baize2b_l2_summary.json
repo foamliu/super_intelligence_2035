@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-18 01:15:00",
+  "timestamp": "2026-12-18 01:37:00",
   "eval_config": "HF transformers direct, CPU-only, nice 19, limit=100, OMP_NUM_THREADS=4",
   "tasks": [
     "gsm8k",
@@ -55,7 +55,8 @@
       "_missing": [
         "bbh",
         "mmlu"
-      ]
+      ],
+      "bbh": 0.61
     },
     "sft_numinamath_final": {
       "gsm8k": 0.22,
@@ -95,12 +96,11 @@
     }
   },
   "running": {
-    "sft_metamath_final_bbh": "PID 1074091, started 00:49 Dec18, ~22min in, ~35min remaining",
-    "sft_metamath_final_mmlu": "PID 340899 (wait script), queued after bbh"
+    "sft_metamath_final_mmlu": "PID 340899 (wait script), started 01:35 Dec18, MMLU logit-lens ~10-15min"
   },
   "sft_training": {
-    "openmath2_50k": "step 1750/3118 (56.1%), ~16s/step, ETA ~6h, GPU4 PID 351484",
-    "combined_math_80k": "step 1700/5049 (33.7%), ~10.6s/step, ETA ~9.9h, GPU5 PID 634181"
+    "openmath2_50k": "step 1800/3118 (57.7%), ~16s/step, ETA ~5.7h, GPU4 PID 351484",
+    "combined_math_80k": "step 1800/5049 (35.7%), ~10.6s/step, ETA ~9.5h, GPU5 PID 634181"
   },
   "numinamath_30k_l2": {
     "gsm8k": 0.22,
@@ -118,9 +118,9 @@
     "math": 0.08,
     "humaneval": 0.36,
     "mbpp": 0.09,
-    "bbh": "RUNNING",
+    "bbh": 0.61,
     "mmlu": "QUEUED",
-    "status": "4/6 (bbh running PID 1074091, mmlu queued PID 340899)",
-    "timestamp": "2026-12-18 01:15"
+    "status": "5/6 (mmlu running PID 340899)",
+    "timestamp": "2026-12-18 01:35"
   }
 }
