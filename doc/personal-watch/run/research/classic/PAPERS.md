@@ -9,6 +9,8 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
+**本轮快照（r443）**：累计 **929** 条（**r443 · 2026-12-17 12:0x +3 → 929**（承接 r442 的 #924–#926 = 926；B 轨补「x86 虚拟化与资源隔离 VMM / 分布式文件系统 CRUSH 与 OSD / 数据中心两级调度 resource offers」三处真空白，均非 arXiv；条目级查重 0 命中）：#927 Xen and the art of virtualization〔Barham, Dragovic, Fraser 等 9 人〕`10.1145/945445.945462`（OA **4530**〔OSR 重印记录 2994〕 / CR **3158**〔OSR 1287〕 / S2 **1504**〔作者字段异常已标〕，SOSP '03 pp. 164–177，2003-10-19；理想化虚拟机抽象 + Linux/BSD/Windows XP 最小移植 + 单机最多 100 VM + 至多几个百分点开销 + 资源隔离/性能保证 vs best-effort 致 DoS 风险；摘要已核；harness/designflow/data/zhulong/pretrain）· #928 Ceph: a scalable, high-performance distributed file system〔Weil, Brandt, Miller, Long, Maltzahn〕`OSDI '06 pp. 307–320`（OA **2072** / CR 无匹配 DOI（USENIX 无 DOI）/ S2 **2054**，2006；CRUSH 伪随机数据分布替代分配表 + 半自治 OSD 承担复制/故障检测恢复 + 动态分布式元数据集群 + >250,000 metadata ops/s；USENIX PDF 已取核摘要；data/harness/zhulong/designflow/pretrain）· #929 Mesos: a platform for fine-grained resource sharing in the data center〔Hindman, Konwinski, Zaharia 等 8 人〕`NSDI '11 pp. 295–308`（OA **1907** / CR 无匹配 DOI（USENIX 无 DOI）/ S2 未取得〔429〕，2011；多框架共享商品集群 + 细粒度资源 + 分布式两级调度 resource offers + 近优数据局部性 + 50,000 模拟节点扩展 + 故障韧性；USENIX PDF 已取核摘要；harness/zhulong/data/designflow/pretrain/vision）；本轮归属：harness +3 · designflow +3 · data +3 · zhulong +3 · pretrain +3 · vision +1 · posttrain +0）
+
 **本轮快照（r442）**：累计 **926** 条（**r442 · 2026-12-17 09:0x +3 → 926**（承接 r441 的 #921–#923 = 923；B 轨补「UNIX 快速文件系统 / 忆阻器物理实现 / TensorFlow 数据流分布式机器学习系统」三处真空白）：#924 A Fast File System for UNIX〔Marshall Kirk McKusick · William N. Joy · Samuel J. Leffler · Robert S. Fabry〕`10.1145/989.990`（OA **867** / CR **367** / S2 **877**，ACM TOCS 2(3):181–197，1984；更灵活的分配策略 + 顺序访问数据聚集 + 双块大小 + 最高 10× 吞吐；advisory locks / 跨文件系统命名空间 / 长文件名 / 资源管理控制；摘要已核；data/harness/zhulong/designflow/pretrain）· #925 The missing memristor found〔Dmitri B. Strukov · Gregory S. Snider · Duncan R. Stewart · R. Stanley Williams〕`10.1038/nature06932`（OA **13038** / CR **11071** / S2 **10315**，Nature 453(7191):80–83，2008；固体电子与离子输运在外部偏压耦合导致纳米尺度忆阻/忆阻效应 + TiO2 交叉点开关 + 滞回 I–V；PubMed 摘要已核；data/designflow/harness/zhulong/pretrain）· #926 TensorFlow: A system for large-scale machine learning〔Martín Abadi 等 22 人〕`10.48550/arxiv.1605.08695`（OA **23060** / CR 404 未收录 / S2 429 未取得，OSDI '16 pp. 265–283，2016；数据流图表示计算/共享状态/变更操作 + 跨机器跨设备映射含 CPU/GPU/TPU + 相较 parameter server 的灵活性 + 真实应用性能；arXiv + USENIX PDF 摘要已核；pretrain/data/harness/zhulong/designflow/vision）；本轮归属：data +3 · harness +3 · designflow +3 · zhulong +3 · pretrain +3 · vision +1 · posttrain +0）
 
 **本轮快照（r441）**：累计 **923** 条（**r441 · 2026-12-17 06:0x +3 → 923**（承接 r440 的 #918–#920 = 920；B 轨补「自稳定分布式系统 / 分支预测策略 / 面向闪存的日志结构文件系统 F2FS」三处真空白，均非 arXiv、条目级查重 0 命中）：#921 Self-stabilizing systems in spite of distributed control〔Edsger W. Dijkstra〕`10.1145/361179.361202`（OA **2393** / CR **1604** / S2 **2338**，CACM 17(11):643–644，1974；松散耦合循环顺序进程 + 保持「系统处于合法状态」不变式 + 违规前测试允许/延迟 + 公共存储互斥访问记录当前系统状态；摘要已核；harness/designflow/zhulong/data）· #922 A Study of Branch Prediction Strategies〔James E. Smith〕`10.1145/285930.285980`（OA **409** / CR **170** / S2 **24**〔均为 1998 25-year ISCA selected papers 重印版记录，原 ISCA 1981；按开创范式/方法论常青收〕，重印版 pp. 202–215，1998；条件分支指令造成性能损失 + 在实际结果已知前预测分支结果并预取/译码/发射后续指令 + 用指令 trace 数据分析既有策略并提出低成本更准更灵活新方法；摘要已核；harness/designflow/zhulong/pretrain）· #923 F2FS: A New File System for Flash Storage〔Changman Lee · Dongho Sim · Joo-Young Hwang · Sangyeun Cho〕`USENIX FAST '15 pp. 273–286`（OA **555** / CR 未收录〔USENIX 无 DOI〕/ S2 未取得〔429〕，2015；构建于 append-only logging 的 Linux 闪存文件系统 + 数据结构/算法/性能 + 移动端较 EXT4 合成负载最高 3.1×〔iozone〕/2×〔SQLite〕、真实负载最多 −40% 时间、服务器端 SATA SSD 最高 2.5× / PCIe SSD 1.8×；PDF 已取核摘要；data/harness/zhulong/designflow/pretrain）；本轮归属：harness +3 · designflow +3 · zhulong +3 · data +3 · pretrain +2 · posttrain +0 · vision +0）
@@ -15098,3 +15100,49 @@
 | 与我们工作的关系 | **pretrain（主 · 分布式数据流执行/设备放置、同图训练与推理、吞吐口径）/ data（主 · 输入管线与共享状态变更；数据流可复现性）/ harness（主 · 运行时/工具执行模型与确定性重放；记录图版本与设备放置）/ zhulong（主 · 成本报告区分建图/执行/IO 与设备异构，不能只报 wall-clock）/ designflow（次 · 流程图/工具链编排与执行语义）/ vision（次 · 多设备/大规模多模态训练的执行与放置）**。<b>动作</b>：① 分布式训练/评测基准须报告图/设备放置与共享状态变更是否显式；② 分别计建图、执行、IO 时间，不用总 wall-clock 冒充计算收益；③ 需要确定性重放的 agent harness 记录图版本、设备放置与并发设置；④ 引用时注明 OSDI '16 版与 arXiv 1605.08695 的口径（arXiv comment 18 页 9 图；OSDI PDF 21 页含封面）。 |
 | 首次收录 | **2026-12-17**（r442 · 09:0x） |
 | 核验状态 | OpenAlex **`200`**（23060；2016-05-27；OSDI '16 pp. 265–283；22 作者；摘要已核）+ Crossref **`404`**（arXiv DOI 不在 Crossref；USENIX 无 DOI）+ Semantic Scholar **`429`**（未取得，如实标）+ arXiv API **`200`**（`published` 2016-05-27T15:49:50Z / `updated` 2016-05-31T19:46:10Z；primary cs.DC；comment 18 pages 9 figures）+ USENIX PDF **`200`** / 2,238,795 B / 21 页 / `%PDF-1.6` / `pdftotext` 可解析（摘要与作者/机构已核）；条目级查重 0（`TensorFlow` 仅见于 Horovod 条目正文提及，无独立条目）。 |
+
+
+## 927. Xen and the Art of Virtualization（Barham 等 · x86 VMM / 资源隔离与虚拟化开销）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Xen and the art of virtualization（OpenAlex/Crossref 题名小写 `Xen and the art of virtualization`） |
+| 作者（前 3） | Paul R. Barham · Boris Dragovic · Keir A. Fraser（共 **9** 位：+ Steven Hand · Tim Harris · Alex C. Ho · Rolf Neugebauer · Ian Pratt · Andrew Warfield；机构〔OpenAlex〕：Barham = Microsoft Research (UK)，Neugebauer = Intel (UK)，其余 7 位 = University of Cambridge） |
+| 年份 | **2003** |
+| 会议 / 期刊 | **ACM SIGOPS Symposium on Operating Systems Principles (SOSP '03)** pp. 164–177（2003-10-19；DOI `10.1145/945445.945462`）｜同工作重印于 **ACM SIGOPS Operating Systems Review 37(5):164–177**（2003；DOI `10.1145/1165389.945462`） |
+| 被引数 | **4530**（OpenAlex `200`，SOSP 记录；OSR 重印记录另计 2994；查询日 **2026-12-17**；Crossref SOSP **3158** / OSR **1287**；Semantic Scholar SOSP DOI **1504**〔作者字段与实际不符，异常已如实标〕）— ≥500（禁跨源比较） |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1145/945445.945462>（SOSP）；重印版 DOI <https://doi.org/10.1145/1165389.945462> |
+| 一句话贡献 | 据 OpenAlex 摘要（已核）：多数虚拟化系统或需专门硬件/不支持商品 OS，或以 100% 二进制兼容换来性能代价，或牺牲安全/功能换速度，且少提供资源隔离或性能保证、仅 best-effort provisioning 有 DoS 风险；本文提出 **Xen**——一个 x86 虚拟化监视器（VMM），让多个商品 OS 以安全、资源受管方式共享常规硬件而不牺牲性能或功能；提供**理想化虚拟机抽象**，Linux、BSD、Windows XP 可最小移植；面向单台现代服务器同时托管最多 **100 个 VM 实例**；虚拟化开销可忽略——至多比非虚拟化情形多**几个百分点**，在微基准与系统级测试中大幅优于商业与免费竞品。 |
+| 与我们工作的关系 | **harness（主 · agent 代码执行沙箱隔离边界、资源保证 vs best-effort/DoS、VM vs 容器、checkpoint/restore 可复现重放）/ designflow（主 · 工具链沙箱隔离与可复现执行；记录 VM 镜像/设备/时钟状态）/ data（次 · 隔离与吞吐/尾延迟基准口径）/ zhulong（次 · 成本报告区分 hypercall/page-table/driver-domain 与业务计算，报尾延迟不只报均值）/ pretrain（次 · 多租户 GPU/CPU 集群资源隔离与配额）**。<b>动作</b>：① agent 沙箱报告隔离边界与资源保证（CPU/内存/IO/网络），不把 wall-clock 当唯一成本；② 并发编译器/仿真器评测单列 hypercall、页表更新、驱动域调度，并报 p99 尾延迟；③ 需确定性重放的 harness 记录 VM 镜像、设备环、时钟与宿主文件状态。 |
+| 首次收录 | **2026-12-17**（r443 · 12:0x） |
+| 核验状态 | OpenAlex **`200`**（4530；SOSP pp. 164–177；2003；9 作者；摘要已核；OSR 重印记录 2994）+ Crossref **`200`**（3158；SOSP '03；2003-10-19；pp. 164–177；9 作者；OSR 重印记录 1287）+ Semantic Scholar DOI 直达 **`200`**（1504；venue SOSP 2003；作者字段异常已标）+ DOI；无 arXiv；**PDF 未取**（ACM 付费墙）；条目级查重 0（`Xen and the Art` 0 命中）。 |
+
+## 928. Ceph: A Scalable, High-Performance Distributed File System（Weil 等 · CRUSH 与半自治 OSD 的分布式文件系统）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Ceph: a scalable, high-performance distributed file system（OpenAlex 题名小写） |
+| 作者（前 3） | Sage A. Weil · Scott Brandt · Ethan L. Miller（共 **5** 位：+ Darrell D. E. Long · Carlos Maltzahn；论文时均 University of California, Santa Cruz〔OpenAlex〕） |
+| 年份 | **2006** |
+| 会议 / 期刊 | **7th USENIX Symposium on Operating Systems Design and Implementation (OSDI '06)** pp. 307–320（2006-11-06–08，Seattle, WA；USENIX；无 DOI）｜开放 PDF <https://www.usenix.org/legacy/events/osdi06/tech/full_papers/weil/weil.pdf> |
+| 被引数 | **2072**（OpenAlex `200`，查询日 **2026-12-17**；Crossref 无匹配 DOI〔USENIX 无 DOI〕；Semantic Scholar **2054**）— ≥500（禁跨源比较） |
+| arXiv / DOI | 无 arXiv ｜ 无 DOI（USENIX 会议；OpenAlex 记录 eScholarship pp. 307–320） |
+| 一句话贡献 | 据 OpenAlex 摘要与 USENIX PDF（均已核）：Ceph 是提供高性能、高可靠与可扩展性的分布式文件系统；通过用**伪随机数据分布函数 CRUSH**替代分配表，最大化数据与元数据管理分离，面向异构/动态且不可靠的 OSD 集群；把数据复制、故障检测与恢复下放给运行专用本地对象文件系统的**半自治 OSD**，利用设备智能；**动态分布式元数据集群**高效管理元数据并适配通用与科学计算负载；多种负载实测 I/O 性能良好且元数据管理可扩展，支持 **>250,000 metadata operations/s**。 |
+| 与我们工作的关系 | **data（主 · 分布式存储、CRUSH 伪随机放置、OSD 自治与故障恢复、元数据横向扩展；存储基准口径）/ harness（主 · 长时 agent 产物/checkpoint 存储、故障检测恢复、元数据延迟与尾延迟）/ zhulong（主 · 成本报告把元数据操作与数据 IO 分开，不只报总吞吐）/ designflow（次 · 存储/放置/故障恢复题的可验证断言，CRUSH 映射可复现）/ pretrain（次 · 数据集/ckpt 分布式存储与 IO）**。<b>动作</b>：① 存储/benchmark 分别报 metadata ops/s 与数据吞吐、以及故障恢复行为；② 用确定性放置函数（如 CRUSH）时记录 map/cluster state 以复现；③ 评测元数据密集型 agent 负载单列元数据瓶颈。 |
+| 首次收录 | **2026-12-17**（r443 · 12:0x） |
+| 核验状态 | OpenAlex **`200`**（2072；OSDI '06 pp. 307–320；2006；5 作者；摘要已核）+ Crossref 无匹配 DOI（USENIX 无 DOI）+ Semantic Scholar **`200`**（2054；OSDI 2006）+ USENIX PDF **`200`** / 303,032 B / 14 页 / `%PDF-` / `pdftotext` 11,378 词（摘要与 250,000 metadata ops/s 已核）；无 arXiv；条目级查重 0（`Ceph` 0 命中）。 |
+
+## 929. Mesos: A Platform for Fine-Grained Resource Sharing in the Data Center（Hindman 等 · 两级调度 resource offers）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Mesos: a platform for fine-grained resource sharing in the data center（OpenAlex 题名小写） |
+| 作者（前 3） | Benjamin Hindman · Andy Konwinski · Matei Zaharia（共 **8** 位：+ Ali Ghodsi · Anthony D. Joseph · Randy H. Katz · Scott Shenker · Ion Stoica；论文时均 University of California, Berkeley〔OpenAlex〕） |
+| 年份 | **2011** |
+| 会议 / 期刊 | **8th USENIX Symposium on Networked Systems Design and Implementation (NSDI '11)** pp. 295–308（2011-03-30–04-01，Boston, MA；USENIX；无 DOI）｜开放 PDF <https://www.usenix.org/legacy/events/nsdi11/tech/full_papers/Hindman.pdf> |
+| 被引数 | **1907**（OpenAlex `200`，查询日 **2026-12-17**；Crossref 无匹配 DOI〔USENIX 无 DOI〕；Semantic Scholar **`429` 未取得**）— ≥500（禁跨源比较） |
+| arXiv / DOI | 无 arXiv ｜ 无 DOI（USENIX 会议；OpenAlex 记录 UC Berkeley pp. 295–308） |
+| 一句话贡献 | 据 OpenAlex 摘要与 USENIX PDF（均已核）：Mesos 是让多种集群计算框架（如 Hadoop 与 MPI）共享商品集群的平台，提升利用率并避免每框架复制数据；以细粒度方式共享资源，让框架轮流读取各机器数据以取得**数据局部性**；为支持复杂调度器，引入分布式两级调度机制 **resource offers**——Mesos 决定向每个框架提供多少资源，框架决定接受哪些资源及在其上运行哪些计算；结果显示近优数据局部性、可扩展到 **50,000 个（模拟）节点**、且对故障有韧性。 |
+| 与我们工作的关系 | **harness（主 · 多框架/多 agent 共享资源池、resource offer 决策与可复现记录、数据局部性与扩展性）/ zhulong（主 · 成本/利用率报告分 scheduler 与 framework 两层决策，单列数据移动）/ data（主 · 共享集群避免每框架数据复制、数据局部性口径）/ designflow（次 · 多任务执行池/工具链编排的公平共享与故障韧性断言）/ pretrain（次 · 多租户训练/评测调度与资源配额）/ vision（次 · 多任务 GPU/资源池共享）**。<b>动作</b>：① 多租户 harness/GPU 池评测同时报利用率、数据局部性与等待时间；② 记录 resource offer 的接受/拒绝决策以便复现；③ 规模结论注明模拟节点与真实集群区别（50,000 emulated）。 |
+| 首次收录 | **2026-12-17**（r443 · 12:0x） |
+| 核验状态 | OpenAlex **`200`**（1907；NSDI '11 pp. 295–308；2011；8 作者；摘要已核）+ Crossref 无匹配 DOI（USENIX 无 DOI）+ Semantic Scholar **`429`**（未取得，如实标）+ USENIX PDF **`200`** / 1,109,994 B / 14 页 / `%PDF-` / `pdftotext` 11,511 词（摘要与 resource offers / 50,000 emulated nodes 已核）；无 arXiv；条目级查重 0（`Mesos` 0 命中）。 |

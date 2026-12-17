@@ -45,8 +45,8 @@
 <div class="wrap">
 <header class="hero">
   <h1>论文观察日报 · 2026-12-17</h1>
-  <div class="sub">research 线 · 双轨（A 最新论文 50% / B 经典论文 50%）· <b>r439（00:00 时窗 · 新日额度重置）</b> · A 轨一次收满 5/5；<b>r440（03:00 时窗）</b> · A 今日 5/5 满不新收，B 轨 +3 → 920（#918–#920）；<b>r441（06:00 时窗）</b> · A 今日 5/5 满不新收，B 轨 +3 → 923（#921–#923）；<b>r442（09:00 时窗）</b> · A 今日 5/5 满不新收，B 轨 +3 → 926（#924–#926）</div>
-  <div class="meta">今日进度：A 轨 <b>5 / 5</b> ｜ B 轨 <b>+3 → 917</b>（r439 #915–#917）→ <b>920</b>（r440 #918–#920）→ <b>923</b>（r441 #921–#923）→ <b>926</b>（r442 #924–#926）｜ 发信 <b>366</b>（r439 +1 #365〔退信〕；r440 +1 #366；r441 +1 #367 James E. Smith；r442 +1 #368 Dmitri B. Strukov；今日 4/12）｜ 回信 <b>0 新</b>（IMAP INBOX 113 无增；r439b 退信 +1 → 27）｜ 作者网 <b>1170</b>（X 250）</div>
+  <div class="sub">research 线 · 双轨（A 最新论文 50% / B 经典论文 50%）· <b>r439（00:00 时窗 · 新日额度重置）</b> · A 轨一次收满 5/5；<b>r440（03:00 时窗）</b> · A 今日 5/5 满不新收，B 轨 +3 → 920（#918–#920）；<b>r441（06:00 时窗）</b> · A 今日 5/5 满不新收，B 轨 +3 → 923（#921–#923）；<b>r442（09:00 时窗）</b> · A 今日 5/5 满不新收，B 轨 +3 → 926（#924–#926）；<b>r443（12:00 时窗）</b> · A 今日 5/5 满不新收，B 轨 +3 → 929（#927–#929）</div>
+  <div class="meta">今日进度：A 轨 <b>5 / 5</b> ｜ B 轨 <b>+3 → 917</b>（r439 #915–#917）→ <b>920</b>（r440 #918–#920）→ <b>923</b>（r441 #921–#923）→ <b>926</b>（r442 #924–#926）→ <b>929</b>（r443 #927–#929）｜ 发信 <b>367</b>（r439 +1 #365〔退信〕；r440 +1 #366；r441 +1 #367 James E. Smith；r442 +1 #368 Dmitri B. Strukov；r443 +1 #369 Andrew Warfield；今日 5/12）｜ 回信 <b>0 新</b>（IMAP INBOX 113 无增；r439b 退信 +1 → 27）｜ 作者网 <b>1187</b>（X 250）</div>
   <div class="meta">数据源：arXiv API（<code>export.arxiv.org</code>，r439 15/15 查询 <code>HTTP 200</code> + XML + 真实 <code>published</code>；window 72h，kept 248 / dropped 327）+ OpenAlex / Crossref（r440 三篇双源 <code>200</code> + Pnueli S2 <code>200</code> 1527；Karp/CSP S2 DOI 直达 <code>404</code>/搜索 <code>429</code> 如实标；r441 Dijkstra OA/CR/S2 三源 <code>200</code>、Smith OA/CR/S2 三源 <code>200</code>〔S2 24 为 1998 重印版 DOI〕、F2FS OA <code>200</code> + USENIX PDF <code>200</code> + S2 <code>429</code> 如实标；r442 FFS OA/CR/S2 三源 <code>200</code>、Memristor OA/CR/S2 三源 <code>200</code> + PubMed 摘要、TensorFlow OA <code>200</code> + arXiv API <code>200</code> + USENIX PDF <code>200</code> + Crossref <code>404</code>/S2 <code>429</code> 如实标）· 生成时间：2026-12-17 00:0x / 03:0x / 06:0x / 09:0x CST ｜ 共 5 篇 A 轨推荐 + 12 篇 B 轨经典</div>
 </header>
 <div class="note">⚠️ <b>推荐 = 待读线索，非结论</b>。所有论文数字均为<b>作者自报</b>，本线<b>未复现</b>；A 轨每条 abs 均实测 <code>HTTP 200</code> + 真实 <code>published</code>（铁律「200 ≠ 有料」）；PDF 仅给链接、未逐篇落盘。B 轨被引数 OpenAlex / Crossref / Semantic Scholar 三源（r439 三篇三源均 <code>200</code>；r440 的 Karp / CSP 的 S2 DOI 直达 404 / 搜索 429 未取得，如实标；Pnueli S2 1527），查询日 2026-12-17，禁跨源比较。</div>
@@ -403,8 +403,74 @@
 </table>
 </div>
 
+
+<h3 class="sec">B 轨 · 经典论文（r443 +3 → 929）</h3>
+
+<div class="card">
+  <h2><span class="tag b">B</span> 927. Xen and the Art of Virtualization（Barham 等 · x86 VMM / 资源隔离与虚拟化开销）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>据 OpenAlex 摘要：多数虚拟化系统或需专门硬件/不支持商品 OS，或牺牲安全/功能换速度，且少提供资源隔离或性能保证、best-effort provisioning 有 DoS 风险；Xen 是 x86 虚拟化监视器（VMM），让多个商品 OS 安全、资源受管地共享常规硬件而不牺牲性能/功能；提供理想化虚拟机抽象（Linux/BSD/Windows XP 最小移植），面向单机最多 <b>100</b> 个 VM，开销至多<b>几个百分点</b>。</td></tr>
+    <tr><th>作者/机构</th><td>Paul R. Barham · Boris Dragovic · Keir A. Fraser 等 <b>9</b> 人（Barham Microsoft Research (UK)〔OpenAlex〕；Neugebauer Intel (UK)；其余 University of Cambridge）</td></tr>
+    <tr><th>年份 / 出处</th><td><b>2003</b> · SOSP '03 pp. 164–177（2003-10-19）｜ DOI <a href="https://doi.org/10.1145/945445.945462">10.1145/945445.945462</a>（重印 OSR 37(5):164–177，DOI <a href="https://doi.org/10.1145/1165389.945462">10.1145/1165389.945462</a>）</td></tr>
+    <tr><th>被引数</th><td>OpenAlex <b>4530</b>（SOSP 记录；OSR 记录 2994）/ Crossref <b>3158</b>（OSR 1287）/ Semantic Scholar <b>1504</b>〔作者字段异常已标〕（查询日 2026-12-17；禁跨源比较）— ≥500</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>harness（主 · agent 代码执行沙箱隔离边界、资源保证 vs best-effort/DoS、VM vs 容器、checkpoint/restore 可复现重放）/ designflow（主 · 工具链沙箱隔离与可复现执行）/ data / zhulong / pretrain</b>。<b>动作</b>：① agent 沙箱报告隔离边界与资源保证（CPU/内存/IO/网络），不把 wall-clock 当唯一成本；② 并发编译器/仿真器评测单列 hypercall、页表更新、驱动域调度，并报 p99 尾延迟；③ 确定性重放记录 VM 镜像、设备环、时钟与宿主文件状态。</td></tr>
+    <tr><th>首次收录</th><td><b>2026-12-17</b>（r443 · 12:0x）</td></tr>
+    <tr><th>核验状态</th><td>OpenAlex <b>200</b>（4530；SOSP pp.164–177；2003；9 作者；摘要已核；OSR 重印 2994）+ Crossref <b>200</b>（3158；SOSP '03；OSR 1287）+ Semantic Scholar DOI 直达 <b>200</b>（1504；作者字段异常已标）+ DOI；无 arXiv；<b>PDF 未取</b>（ACM 付费墙）；条目级查重 0（<code>Xen and the Art</code> 0 命中）。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2><span class="tag b">B</span> 928. Ceph: A Scalable, High-Performance Distributed File System（Weil 等 · CRUSH 与半自治 OSD）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>据 OpenAlex 摘要与 USENIX PDF：Ceph 用伪随机数据分布函数 <b>CRUSH</b> 替代分配表，最大化数据与元数据管理分离，面向异构/动态且不可靠的 OSD 集群；把数据复制、故障检测与恢复下放给运行专用本地对象文件系统的半自治 OSD；动态分布式元数据集群适配通用与科学计算负载；多种负载实测良好 I/O 与可扩展元数据，支持 <b>&gt;250,000 metadata operations/s</b>。</td></tr>
+    <tr><th>作者/机构</th><td>Sage A. Weil · Scott Brandt · Ethan L. Miller · Darrell D. E. Long · Carlos Maltzahn（论文时均 UC Santa Cruz〔OpenAlex〕）</td></tr>
+    <tr><th>年份 / 出处</th><td><b>2006</b> · OSDI '06 pp. 307–320（2006-11-06–08，Seattle, WA；USENIX；无 DOI）｜ 开放 PDF：<a href="https://www.usenix.org/legacy/events/osdi06/tech/full_papers/weil/weil.pdf">usenix.org/.../weil.pdf</a></td></tr>
+    <tr><th>被引数</th><td>OpenAlex <b>2072</b> / Crossref 无匹配 DOI（USENIX 无 DOI）/ Semantic Scholar <b>2054</b>（查询日 2026-12-17）— ≥500（禁跨源比较）</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>data（主 · 分布式存储、CRUSH 伪随机放置、OSD 自治与故障恢复、元数据横向扩展；存储基准口径）/ harness（主 · 长时 agent 产物/checkpoint 存储、故障检测恢复、元数据延迟与尾延迟）/ zhulong（主 · 成本报告把元数据操作与数据 IO 分开）/ designflow（次 · 存储/放置/故障恢复题的可验证断言，CRUSH 映射可复现）/ pretrain（次 · 数据集/ckpt 分布式存储与 IO）</b>。<b>动作</b>：① 存储/benchmark 分别报 metadata ops/s 与数据吞吐、故障恢复行为；② 确定性放置函数记录 map/cluster state 以复现；③ 元数据密集型 agent 负载单列元数据瓶颈。</td></tr>
+    <tr><th>首次收录</th><td><b>2026-12-17</b>（r443 · 12:0x）</td></tr>
+    <tr><th>核验状态</th><td>OpenAlex <b>200</b>（2072；OSDI '06 pp.307–320；2006；5 作者；摘要已核）+ Crossref 无匹配 DOI + Semantic Scholar <b>200</b>（2054）+ USENIX PDF <b>200</b> / 303,032 B / 14 页 / <code>%PDF-</code> / <code>pdftotext</code> 11,378 词（摘要与 250,000 metadata ops/s 已核）；无 arXiv；条目级查重 0（<code>Ceph</code> 0 命中）。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2><span class="tag b">B</span> 929. Mesos: A Platform for Fine-Grained Resource Sharing in the Data Center（Hindman 等 · 两级调度 resource offers）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>据 OpenAlex 摘要与 USENIX PDF：Mesos 让多种集群计算框架（如 Hadoop、MPI）共享商品集群，提升利用率并避免每框架复制数据；以细粒度方式共享资源，让框架轮流读取各机器数据取得数据局部性；引入分布式两级调度 <b>resource offers</b>（Mesos 决定提供多少资源，框架决定接受哪些与运行什么计算）；结果近优数据局部性、可扩展到 <b>50,000 个（模拟）节点</b>、对故障有韧性。</td></tr>
+    <tr><th>作者/机构</th><td>Benjamin Hindman · Andy Konwinski · Matei Zaharia 等 <b>8</b> 人（+ Ali Ghodsi · Anthony D. Joseph · Randy H. Katz · Scott Shenker · Ion Stoica；论文时均 UC Berkeley〔OpenAlex〕）</td></tr>
+    <tr><th>年份 / 出处</th><td><b>2011</b> · NSDI '11 pp. 295–308（2011-03-30–04-01，Boston, MA；USENIX；无 DOI）｜ 开放 PDF：<a href="https://www.usenix.org/legacy/events/nsdi11/tech/full_papers/Hindman.pdf">usenix.org/.../Hindman.pdf</a></td></tr>
+    <tr><th>被引数</th><td>OpenAlex <b>1907</b> / Crossref 无匹配 DOI（USENIX 无 DOI）/ Semantic Scholar <b>429 未取得</b>（查询日 2026-12-17）— ≥500（禁跨源比较）</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>harness（主 · 多框架/多 agent 共享资源池、resource offer 决策与可复现记录、数据局部性与扩展性）/ zhulong（主 · 成本/利用率报告分 scheduler 与 framework 两层决策，单列数据移动）/ data（主 · 共享集群避免每框架数据复制、数据局部性口径）/ designflow（次 · 多任务执行池/工具链编排的公平共享与故障韧性断言）/ pretrain / vision</b>。<b>动作</b>：① 多租户 harness/GPU 池评测同时报利用率、数据局部性与等待时间；② 记录 resource offer 的接受/拒绝决策以便复现；③ 规模结论注明模拟节点与真实集群区别（50,000 emulated）。</td></tr>
+    <tr><th>首次收录</th><td><b>2026-12-17</b>（r443 · 12:0x）</td></tr>
+    <tr><th>核验状态</th><td>OpenAlex <b>200</b>（1907；NSDI '11 pp.295–308；2011；8 作者；摘要已核）+ Crossref 无匹配 DOI + Semantic Scholar <b>429</b>（未取得，如实标）+ USENIX PDF <b>200</b> / 1,109,994 B / 14 页 / <code>%PDF-</code> / <code>pdftotext</code> 11,511 词（摘要与 resource offers / 50,000 emulated nodes 已核）；无 arXiv；条目级查重 0（<code>Mesos</code> 0 命中）。</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">对各线的可执行建议（6 线 · r443 · B 轨 #927–#929；A 轨今日 5/5 满不新收）</h3>
+<div class="card">
+<table class="lines">
+<tr><th>线</th><th>可执行建议（r443）</th></tr>
+<tr><td><b>pretrain</b></td><td>① #927 Xen：多租户/多任务训练沙箱显式报告隔离边界与资源保证（CPU/内存/IO），不只报 wall-clock；② #928 Ceph：数据集/checkpoint 分布式存储分别报 metadata ops/s 与数据吞吐、记录 CRUSH map 以复现；③ #929 Mesos：多租户训练/评测池记录 resource offer 决策，报利用率与数据局部性；50,000 节点为模拟规模须注明。</td></tr>
+<tr><td><b>vision</b></td><td>① 无直接影响视觉编码器/图文对/视觉 RL 的论文（显式列无，不凑数）；② 间接：#929 的多框架资源 offer/数据局部性可用于多任务 GPU 资源池调度口径，不改现有视觉配方。</td></tr>
+<tr><td><b>harness</b></td><td>① #927 Xen：agent 代码沙箱显式报告隔离边界与资源保证，单列 hypercall/页表更新/驱动域调度成本与 p99 尾延迟；确定性重放记录 VM 镜像/设备环/时钟/宿主文件状态；② #928 Ceph：长时产物/checkpoint 存储单列元数据延迟与故障恢复，记录确定性放置状态；③ #929 Mesos：多 agent 资源池记录 resource offer 接受/拒绝决策，报利用率/数据局部性/故障韧性。</td></tr>
+<tr><td><b>data</b></td><td>① #928 Ceph：存储基准分开报 metadata ops/s 与数据 IO、以及故障检测恢复；用确定性 CRUSH 映射并记录 cluster state；② #929 Mesos：共享集群避免每框架复制数据，报告数据局部性与利用率，区分模拟节点与真实部署；③ #927 Xen：隔离/并发基准报尾延迟与资源保证，不只报均值吞吐。</td></tr>
+<tr><td><b>zhulong</b></td><td>① #927 Xen：成本/性能口径区分 hypercall、page-table updates、device-driver scheduling 与业务计算，并报 p99 尾延迟；② #928 Ceph：成本报告把元数据操作与数据 IO 分账，不只报总吞吐；③ #929 Mesos：分别记录 scheduler 与 framework 两层资源决策，报利用率/数据局部性，规模注明 emulated。</td></tr>
+<tr><td><b>designflow</b></td><td>① #927 Xen：工具链沙箱断言隔离边界/资源配额与可复现重放状态（VM 镜像、设备、时钟、宿主文件）；② #928 Ceph：存储/放置/故障恢复题断言 CRUSH 映射可复现与故障检测恢复语义；③ #929 Mesos：多任务执行池/编排断言 resource offer 决策可记录、故障韧性与数据局部性，区分模拟规模。</td></tr>
+</table>
+</div>
+
+<h3 class="sec">附 · r443 增量摘要（12:00 时窗）</h3>
+<div class="card">
+<table class="lines">
+<tr><th>项</th><th>详情</th></tr>
+<tr><td><b>A 轨</b></td><td>今日 5/5 已满（r439 一次收满）⇒ 0 新收（不重复采集）</td></tr>
+<tr><td><b>B 轨</b></td><td>+3 → <b>929</b>：#927 Xen and the Art of Virtualization（OA 4530 / CR 3158 / S2 1504〔作者字段异常已标〕）· #928 Ceph（OA 2072 / CR 无 DOI / S2 2054；USENIX PDF 已核）· #929 Mesos（OA 1907 / CR 无 DOI / S2 429 未取得；USENIX PDF 已核）；均非 arXiv、条目级查重 0</td></tr>
+<tr><td><b>作者网</b></td><td>+17 → <b>1187</b>（#1171–#1178 Xen 八位新作者〔Warfield UBC 官方页明文 <code>andy@cs.ubc.ca</code> A 级，已发信 #369；其余只建档〕· #1179–#1183 Ceph 五位作者〔只建档〕· #1184–#1187 Mesos 四位新作者〔Joseph Berkeley 官方页 A 级 <code>adj@cs.berkeley.edu</code>，今日 Berkeley 2/2 ⇒ 只建档〕；Paul Barham #1155 增补 #927；Matei Zaharia #346 / Randy Katz #697 / Ion Stoica #1003 / Scott Shenker #1042 增补 #929；X 250）</td></tr>
+<tr><td><b>发信</b></td><td>+1 → <b>367</b>（#369 Andrew Warfield / #927，英文 178 词，<code>SENT OK 12:20:44</code>；今日 5/12；同论文/同作者 ≤1）</td></tr>
+<tr><td><b>回信</b></td><td>0 新（IMAP 只读 INBOX <b>113</b>，与 r442 一致、无增）⇒ 累实 20 封/19 人 ≈5.45% + 婉拒 2 = 22/20 ≈5.99%（22/367）；退信 27、无应答 32、未到期 285（#369 +1）</td></tr>
+</table>
+</div>
 <footer>
-  research 线 · <code>research/daily/2026-12-17.html</code> ｜ 2026-12-17 00:0x CST（r439 · 00:00 时窗）+ 03:0x CST（r440 · 03:00 时窗）+ 06:0x CST（r441 · 06:00 时窗）+ 09:0x CST（r442 · 09:00 时窗）｜ A 轨 5/5 · B 轨 +12 → 926（#915–#926）· 作者网 1170（X 250）· 发信 366（#365 Ragan-Kelley 退信 / #366 Karp / #367 James E. Smith / #368 Dmitri B. Strukov；今日 4/12）· 回信 0 新（IMAP INBOX 113；退信 27）｜ 推荐 = 待读线索，非结论；所有数字为作者自报，未复现。
+  research 线 · <code>research/daily/2026-12-17.html</code> ｜ 2026-12-17 00:0x CST（r439 · 00:00 时窗）+ 03:0x CST（r440 · 03:00 时窗）+ 06:0x CST（r441 · 06:00 时窗）+ 09:0x CST（r442 · 09:00 时窗）+ 12:0x CST（r443 · 12:00 时窗）｜ A 轨 5/5 · B 轨 +15 → 929（#915–#929）· 作者网 1187（X 250）· 发信 367（#365 Ragan-Kelley 退信 / #366 Karp / #367 James E. Smith / #368 Dmitri B. Strukov / #369 Andrew Warfield；今日 5/12）· 回信 0 新（IMAP INBOX 113；退信 27）｜ 推荐 = 待读线索，非结论；所有数字为作者自报，未复现。
 </footer>
 </div>
 </body>

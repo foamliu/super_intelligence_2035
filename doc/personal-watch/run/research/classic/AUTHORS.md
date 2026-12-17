@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-17 12:0x · r443 · 12:00 时窗）**：作者 **1187** 人（编号最大 **1187**，本轮 **+17**：#927 Xen → Boris Dragovic · Keir A. Fraser · Steven Hand · Tim Harris · Alex C. Ho · Rolf Neugebauer · Ian Pratt · Andrew Warfield（8；论文时 7 位 University of Cambridge + Neugebauer Intel (UK)〔OpenAlex〕；Warfield 现 UBC CS Adjunct Professor，官方页 `https://www.cs.ubc.ca/people/andrew-warfield` `200` / 124,185 B 页内 `mailto:andy@cs.ubc.ca` ⇒ A 级，**已发信 #369**；其余无 A 级明文现行邮箱 ⇒ 只建档）；Paul Barham #1155 增补 #927 / #928 Ceph → Sage A. Weil · Scott Brandt · Ethan L. Miller · Darrell D. E. Long · Carlos Maltzahn（5；论文时均 University of California, Santa Cruz〔OpenAlex〕；UCSC people 页 `200` 但无本人明文邮箱 ⇒ 只建档）/ #929 Mesos → Benjamin Hindman · Andy Konwinski · Ali Ghodsi · Anthony D. Joseph（4；论文时 UC Berkeley〔OpenAlex〕；Joseph 官方 Berkeley EECS 页 `https://www2.eecs.berkeley.edu/Faculty/Homepages/joseph.html` `200` / 204,496 B `mailto:adj@cs.berkeley.edu` ⇒ A 级，但 UC Berkeley 今日已 2 封〔#365 退信 + #366〕⇒ 只建档、本轮不发；Hindman/Konwinski/Ghodsi 无 A 级明文 ⇒ 只建档）；Matei Zaharia #346 · Randy H. Katz #697 · Ion Stoica #1003 · Scott Shenker #1042 增补 #929；X 已核验 **250**（+0））· 已发信 **367**（本轮 **+1**：**#369 Andrew Warfield**〔#927 Xen and the Art of Virtualization，英文 178 词，`andy@cs.ubc.ca` A 级 UBC CS 官方人物页 `mailto:` 明文，`SENT OK 12:20:44`；今日 **5/12**〕）· 实质回信 **20 封 / 19 位作者**（发出口径 20/367 ≈**5.45%**；IMAP 只读 INBOX **113**，与 r442 一致、无增 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **27** · 无应答(>14d) 32 · 未到期 **285**（#369 +1）⇒ 20+2+1+27+32+285=**367** ✔；回复合计（实质+婉拒）**22 封 / 20 人 ≈5.99%**（22/367）
 > **当前计数（2026-12-17 09:0x · r442 · 09:00 时窗）**：作者 **1170** 人（编号最大 **1170**，本轮 **+25**：#924 A Fast File System → Marshall Kirk McKusick · William N. Joy · Samuel J. Leffler · Robert S. Fabry（4；论文时 UC Berkeley CSRG〔未逐字核〕；均无 A 级明文现行邮箱 ⇒ 只建档；McKusick 个人页 `https://www.mckusick.com/~mckusick/` `200` / 8,775 B 但无明文邮箱）/ #925 The missing memristor found → Dmitri B. Strukov（UC Santa Barbara ECE Professor；官方页 `https://www.ece.ucsb.edu/people/faculty/dmitri-strukov` `200` / 18,323 B 页内明文 `strukov@ece.ucsb.edu` ⇒ A 级，**已发信 #368**；语言=俄语(判据=俄语姓名族属 + 美国机构 UC Santa Barbara)）· Gregory S. Snider · Duncan R. Stewart · R. Stanley Williams（论文时 HP Labs；无 A 级明文现行邮箱 ⇒ 只建档；Williams 现机构页本轮未核到、TAMU 路径 `404`）/ #926 TensorFlow → 17 位新作者（Martín Abadi · Paul Barham · Jianmin Chen · Zhifeng Chen · Andy Davis · Matthieu Devin · Manjunath Kudlur · Josh Levenberg · Rajat Monga · Sherry Moore · Derek G. Murray · Benoit Steiner · Paul Tucker · Vijay Vasudevan · Pete Warden · Martin Wicke · Xiaoqiang Zheng；论文时 Google Brain；无 A 级明文现行邮箱 ⇒ 只建档；已有 Jeffrey Dean #883/#919 · Sanjay Ghemawat #884/#920 · Geoffrey Irving #484 · Michael Isard #1055 · Yuan Yu #1057 不重复）；X 已核验 **250**（+0））· 已发信 **366**（本轮 **+1**：**#368 Dmitri B. Strukov**〔#925 The missing memristor found，俄语称谓问候 + 英文正文 133 词，`strukov@ece.ucsb.edu` A 级 UCSB ECE 官方页明文，`SENT OK 09:05:21`；今日 **4/12**））· 实质回信 **20 封 / 19 位作者**（发出口径 20/366 ≈**5.46%**；IMAP 只读 INBOX **113**，与 r441 一致、无增；`SINCE 17-Dec-2026`=1 即 msg113 系统退信 #365 已记 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **27** · 无应答(>14d) 32 · 未到期 **284**（#368 +1）⇒ 20+2+1+27+32+284=**366** ✔；回复合计（实质+婉拒）**22 封 / 20 人 ≈6.01%**（22/366）
 > **当前计数（2026-12-17 06:0x · r441 · 06:00 时窗）**：作者 **1145** 人（编号最大 **1145**，本轮 **+5**：#921 Self-stabilizing → Edsger W. Dijkstra〔#854 已存不重复，增补 #921；1930–2002 已故 ⇒ 留史不跟踪〕/ #922 Branch Prediction → James E. Smith（University of Wisconsin–Madison ECE Professor Emeritus；官方 UW-Engineering Directory 页 `https://directory.engr.wisc.edu/ece/Faculty/Smith_James` `200` / 31,372 B 页内明文 `jes@ece.wisc.edu` ⇒ A 级，**已发信 #367**；X 未找到不猜）/ #923 F2FS → Changman Lee · Dongho Sim · Joo-Young Hwang · Sangyeun Cho（论文时均 Samsung Electronics Co., Ltd.〔OpenAlex〕；无 A 级明文现行邮箱 ⇒ 只建档；Sangyeun Cho 语言=한국어 判据=韩语姓名族属 + 韩国机构 Samsung）· X 已核验 **250**（+0））· 已发信 **365**（本轮 **+1**：**#367 James E. Smith**〔#922 Branch Prediction 独著，英文 159 词，`jes@ece.wisc.edu` A 级 UW ECE 官方目录页明文，`SENT OK 06:04:39`；今日 **3/12**））· 实质回信 **20 封 / 19 位作者**（发出口径 20/365 ≈**5.48%**；IMAP 只读 INBOX **113**，与 r440 一致、无增；`SINCE 17-Dec-2026`=1 即 msg113 系统退信 #365 已记 ⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **27** · 无应答(>14d) 32 · 未到期 **283**（#367 +1）⇒ 20+2+1+27+32+283=**365** ✔；回复合计（实质+婉拒）**22 封 / 20 人 ≈6.03%**（22/365）
 > **当前计数（2026-12-17 03:0x · r440 · 03:00 时窗）**：作者 **1140** 人（编号最大 **1140**，本轮 **+2**：#918 Reducibility → Richard M. Karp（UC Berkeley EECS Professor Emeritus；官方教师页 `200` / 232,220 B 明文 `karp@cs.berkeley.edu` ⇒ A 级，**已发信 #366**）/ #919 Temporal Logic → Amir Pnueli（论文时 Tel Aviv University〔OpenAlex〕；据 Wikipedia 1941-04-22 – 2009-11-02 已故 ⇒ 只留史）/ #920 CSP → C. A. R. Hoare（#1007 已存不重复，增补 #920；Oxford CS 官方页 `5 March 2026 In Memoriam` + 2026-03-12 讣告 ⇒ 已故 ⇒ 只留史、不可互动）；X 已核验 **250**（+0））· 已发信 **364**（本轮 **+1**：**#366 Richard M. Karp**〔#918 Reducibility among Combinatorial Problems，英文 170 词，`karp@cs.berkeley.edu` A 级 UC Berkeley EECS 官方教师页明文，`SENT OK 03:06:13`；今日 **2/12**））· 实质回信 **20 封 / 19 位作者**（发出口径 20/364 ≈ **5.49%**；IMAP 只读 INBOX **113**〔与 r439b 一致、无增；`SINCE 17-Dec-2026`=1 即 msg113 系统退信 #365 已记〕⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 **1** · 退信 **27** · 无应答(>14d) **32** · 未到期 **282**（#366 +1）⇒ 20+2+1+27+32+282=**364** ✔；回复合计（实质+婉拒）**22 封 / 20 人 ≈6.04%**（22/364）
@@ -5084,7 +5085,7 @@
 |:--|:--|
 | 姓名 | Matei Zaharia（`语言=英文(判据=罗马尼亚姓名族属不在中/日/韩/德法西意葡荷北欧俄；机构美国 ⇒ 英文兜底)`） |
 | 机构 | **UC Berkeley**（Professor of EECS；Databricks co-founder & CTO；主页 `people.eecs.berkeley.edu/~matei/` `200` / 57,922 B 页内自述） |
-| 代表论文 | **ColBERT**（`2004.12832`，B 轨 #380，二作）· **RDD / Spark**（**#878**，USENIX NSDI '12 pp. 15–28，2012，一作）· 另 MLflow 等项目作者 |
+| 代表论文 | **ColBERT**（`2004.12832`，B 轨 #380，二作）· **RDD / Spark**（**#878**，USENIX NSDI '12 pp. 15–28，2012，一作）· **Mesos**（**#929**，NSDI '11 pp. 295–308，2011，三作）· 另 MLflow 等项目作者 |
 | 邮箱 | **matei@berkeley.edu**（本人主页 `https://people.eecs.berkeley.edu/~matei/` `200` / 57,922 B 页内明文，**当前地址，2026-11-24 06:0x 复核**；未用论文页 2020 旧地址 `matei@cs.stanford.edu`） |
 | 主页 | <https://people.eecs.berkeley.edu/~matei/>（`HTTP 200` / 57,922 B） |
 | X 账号 | **`@matei_zaharia`**（本人主页外链 `https://twitter.com/matei_zaharia`；`https://x.com/matei_zaharia` `200` / 192,728 B，title=`Matei Zaharia (@matei_zaharia) / X`，双源核验，2026-12-15） |
@@ -9657,7 +9658,7 @@
 |:--|:--|
 | 姓名 | Randy H. Katz（`语言=英文(判据=英文姓名族属+美国机构 UC Berkeley)`） |
 | 机构 | University of California, Berkeley, EECS（OpenAlex 机构核） |
-| 代表论文 | A case for RAID（SIGMOD 1988，B 轨 #729，**三作**） |
+| 代表论文 | A case for RAID（SIGMOD 1988，B 轨 #729，**三作**）· **Mesos**（**#929**，NSDI '11 pp. 295–308，2011，六作） |
 | 邮箱 | `randy@cs.berkeley.edu`（**A 级**；Berkeley EECS 官方 faculty 页 `https://www2.eecs.berkeley.edu/Faculty/Homepages/katz.html` 明文，实测 `HTTP 200`，2026-12-09） |
 | 主页 | <https://people.eecs.berkeley.edu/~randy/>（`HTTP 200`） |
 | X 账号 | 未找到 X（不猜） |
@@ -13636,7 +13637,7 @@
 |:--|:--|
 | 姓名 | Ion Stoica（`语言=英文(判据=罗马尼亚裔姓名 + 美国 UC Berkeley 机构；正式书信按英文兜底)`） |
 | 机构 | **UC Berkeley EECS**（论文时 UC Berkeley；Chord #864 一作） |
-| 代表论文 | Chord: A Scalable Peer-to-peer Lookup Service for Internet Applications（**#864**，SIGCOMM 2001，一作）· **RDD / Spark**（**#878**，USENIX NSDI '12 pp. 15–28，2012，末位作者） |
+| 代表论文 | Chord: A Scalable Peer-to-peer Lookup Service for Internet Applications（**#864**，SIGCOMM 2001，一作）· **RDD / Spark**（**#878**，USENIX NSDI '12 pp. 15–28，2012，末位作者）· **Mesos**（**#929**，NSDI '11 pp. 295–308，2011，末位作者） |
 | 邮箱 | 未找到 A 级明文现行邮箱（个人主页 `https://people.eecs.berkeley.edu/~istoica/` `HTTP 200` / 196,712 B，但页内未检到明文邮箱；不猜） |
 | 主页 | <https://people.eecs.berkeley.edu/~istoica/>（`HTTP 200`，2026-12-14） |
 | X 账号 | 未找到 X（不猜） |
@@ -14143,8 +14144,8 @@
 |:--|:--|
 | 姓名 | Scott Shenker（`语言=英文(判据=英语姓名族属 + 美国 UC Berkeley 机构；未发信)`） |
 | 机构 | 论文时 **University of California, Berkeley**（ICSI；现况本轮未逐字核） |
-| 代表论文 | Resilient Distributed Datasets: A Fault-Tolerant Abstraction for In-Memory Cluster Computing（**#878**，USENIX NSDI '12 pp. 15–28，2012，八作） |
-| 邮箱 | 未核（同论文已发 Zaharia #347，同论文 ≤1 ⇒ 只建档） |
+| 代表论文 | Resilient Distributed Datasets: A Fault-Tolerant Abstraction for In-Memory Cluster Computing（**#878**，USENIX NSDI '12 pp. 15–28，2012，八作）· **Mesos**（**#929**，NSDI '11 pp. 295–308，2011，七作） |
+| 邮箱 | **`shenker@icsi.berkeley.edu`**（**A 级**：Berkeley EECS 官方 faculty 页 `https://www2.eecs.berkeley.edu/Faculty/Homepages/shenker.html` `200` / 218,034 B 页内 `mailto:` 明文，2026-12-17 核验；同论文 RDD 已发 Zaharia #347，Mesos 同论文本轮未发 ⇒ 只建档） |
 | 主页 | 未找到 |
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档；同论文已发 Zaharia #347）** |
@@ -15611,7 +15612,7 @@
 |:--|:--|
 | 姓名 | Paul Barham（`语言=英文(判据=英语姓名族属 + 美国机构 Google Brain)`） |
 | 机构 | 论文时 Google Brain（OSDI PDF / OpenAlex 署名） |
-| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，二作） |
+| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，二作）· **Xen and the Art of Virtualization**（**#927**，SOSP '03 pp. 164–177，2003，一作；论文时 Microsoft Research (UK)） |
 | 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
 | 主页 | 未找到（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -15812,3 +15813,225 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**分布式机器学习系统 / 性能** → serves **pretrain / zhulong**。 |
+
+### 1171. Boris Dragovic（待跟踪（只建档）· Xen 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Boris Dragovic（`语言=英文(判据=英语/斯拉夫姓名族属 + 英国机构 University of Cambridge；未发信)`） |
+| 机构 | 论文时 University of Cambridge（OpenAlex 署名；现况未逐字核） |
+| 代表论文 | Xen and the Art of Virtualization（**#927**，SOSP '03 pp. 164–177，2003，二作） |
+| 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**虚拟机监视器 / 资源隔离** → serves **harness / designflow / data / zhulong / pretrain**。 |
+
+### 1172. Keir A. Fraser（待跟踪（只建档）· Xen 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Keir A. Fraser（`语言=英文(判据=英语姓名族属 + 英国机构 University of Cambridge；未发信)`） |
+| 机构 | 论文时 University of Cambridge（OpenAlex 署名；现况未逐字核） |
+| 代表论文 | Xen and the Art of Virtualization（**#927**，SOSP '03 pp. 164–177，2003，三作） |
+| 邮箱 | 无 A 级明文现行邮箱（Cambridge 旧路径 403，不猜） |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**x86 VMM / 虚拟化实现** → serves **harness / designflow / zhulong**。 |
+
+### 1173. Steven Hand（待跟踪（只建档）· Xen 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Steven Hand（`语言=英文(判据=英语姓名族属 + 英国机构 University of Cambridge；未发信)`） |
+| 机构 | 论文时 University of Cambridge（OpenAlex 署名；现况未逐字核） |
+| 代表论文 | Xen and the Art of Virtualization（**#927**，SOSP '03 pp. 164–177，2003，四作） |
+| 邮箱 | 无 A 级明文现行邮箱（Cambridge 旧路径 403，不猜） |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**系统虚拟化 / 安全隔离** → serves **harness / designflow / data**。 |
+
+### 1174. Tim Harris（待跟踪（只建档）· Xen 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tim Harris（`语言=英文(判据=英语姓名族属 + 英国机构 University of Cambridge；未发信)`） |
+| 机构 | 论文时 University of Cambridge（OpenAlex 署名；现况未逐字核） |
+| 代表论文 | Xen and the Art of Virtualization（**#927**，SOSP '03 pp. 164–177，2003，五作） |
+| 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**并发/系统虚拟化** → serves **harness / designflow / zhulong**。 |
+
+### 1175. Alex C. Ho（待跟踪（只建档）· Xen 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alex C. Ho（`语言=英文(判据=英语姓名族属 + 英国机构 University of Cambridge；未发信)`） |
+| 机构 | 论文时 University of Cambridge（OpenAlex 署名；现况未逐字核） |
+| 代表论文 | Xen and the Art of Virtualization（**#927**，SOSP '03 pp. 164–177，2003，六作） |
+| 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**系统虚拟化实现** → serves **harness / designflow**。 |
+
+### 1176. Rolf Neugebauer（待跟踪（只建档）· Xen 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Rolf Neugebauer（`语言=英文(判据=德语姓名族属 + 英国机构 Intel (UK)；未发信)`） |
+| 机构 | 论文时 Intel (UK)（OpenAlex 署名；现况未逐字核） |
+| 代表论文 | Xen and the Art of Virtualization（**#927**，SOSP '03 pp. 164–177，2003，七作） |
+| 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**虚拟化 / 网络设备** → serves **harness / data / zhulong**。 |
+
+### 1177. Ian Pratt（待跟踪（只建档）· Xen 八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ian Pratt（`语言=英文(判据=英语姓名族属 + 英国机构 University of Cambridge；未发信)`） |
+| 机构 | 论文时 University of Cambridge（OpenAlex 署名；现况未逐字核） |
+| 代表论文 | Xen and the Art of Virtualization（**#927**，SOSP '03 pp. 164–177，2003，八作） |
+| 邮箱 | 无 A 级明文现行邮箱（Cambridge 旧路径 403，不猜） |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**虚拟化 / 系统安全** → serves **harness / designflow / data**。 |
+
+### 1178. Andrew Warfield（已发信 2026-12-17 · Xen 末位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Andrew Warfield（`语言=英文(判据=英语姓名族属 + 加拿大机构 University of British Columbia〔英语〕)`） |
+| 机构 | **University of British Columbia CS**（Adjunct Professor；官方页 `https://www.cs.ubc.ca/people/andrew-warfield` `200` / 124,185 B，2026-12-17 核验） |
+| 代表论文 | Xen and the Art of Virtualization（**#927**，SOSP '03 pp. 164–177，2003，末位） |
+| 邮箱 | **`andy@cs.ubc.ca`**（**A 级**：UBC CS 官方人物页页内 `mailto:` 明文 `200` / 124,185 B，2026-12-17 核验） |
+| 主页 | <https://www.cs.ubc.ca/people/andrew-warfield>（`200` / 124,185 B） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **已发信 2026-12-17（#369）** |
+| 备注 | 价值点：**系统虚拟化 / 隔离 / 存储系统** → serves **harness / designflow / data / zhulong / pretrain**。发信记录见 `mail/发送记录.md` r443；草稿 `mail/drafts/sosp2003-xen-warfield.md`，正文 `mail/bodies/2026-12-17-r443-warfield.txt`（178 词；落款两行）。 |
+
+### 1179. Sage A. Weil（待跟踪（只建档）· Ceph 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sage A. Weil（`语言=英文(判据=英语姓名族属 + 美国机构 UC Santa Cruz；未发信)`） |
+| 机构 | 论文时 University of California, Santa Cruz（OpenAlex 署名；现况未逐字核） |
+| 代表论文 | Ceph: A Scalable, High-Performance Distributed File System（**#928**，OSDI '06 pp. 307–320，2006，一作） |
+| 邮箱 | 无 A 级明文现行邮箱（UCSC people 页 `200` 但为通用模板、无本人明文；不猜） |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**分布式文件系统 / CRUSH / 对象存储** → serves **data / harness / zhulong / designflow / pretrain**。 |
+
+### 1180. Scott Brandt（待跟踪（只建档）· Ceph 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Scott Brandt（`语言=英文(判据=英语姓名族属 + 美国机构 UC Santa Cruz；未发信)`） |
+| 机构 | 论文时 University of California, Santa Cruz（OpenAlex 署名；现况未逐字核） |
+| 代表论文 | Ceph: A Scalable, High-Performance Distributed File System（**#928**，OSDI '06 pp. 307–320，2006，二作） |
+| 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**存储系统 / 实时调度** → serves **data / harness / zhulong**。 |
+
+### 1181. Ethan L. Miller（待跟踪（只建档）· Ceph 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ethan L. Miller（`语言=英文(判据=英语姓名族属 + 美国机构 UC Santa Cruz；未发信)`） |
+| 机构 | 论文时 University of California, Santa Cruz（OpenAlex 署名；现况未逐字核） |
+| 代表论文 | Ceph: A Scalable, High-Performance Distributed File System（**#928**，OSDI '06 pp. 307–320，2006，三作） |
+| 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**存储可靠性 / 文件系统** → serves **data / harness / zhulong / designflow**。 |
+
+### 1182. Darrell D. E. Long（待跟踪（只建档）· Ceph 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Darrell D. E. Long（`语言=英文(判据=英语姓名族属 + 美国机构 UC Santa Cruz；未发信)`） |
+| 机构 | 论文时 University of California, Santa Cruz（OpenAlex 署名；现况未逐字核） |
+| 代表论文 | Ceph: A Scalable, High-Performance Distributed File System（**#928**，OSDI '06 pp. 307–320，2006，四作） |
+| 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**存储系统 / 可靠性 / 归档** → serves **data / harness / zhulong**。 |
+
+### 1183. Carlos Maltzahn（待跟踪（只建档）· Ceph 末位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Carlos Maltzahn（`语言=英文(判据=英语/德语姓名族属 + 美国机构 UC Santa Cruz；未发信)`） |
+| 机构 | 论文时 University of California, Santa Cruz（OpenAlex 署名；现况未逐字核） |
+| 代表论文 | Ceph: A Scalable, High-Performance Distributed File System（**#928**，OSDI '06 pp. 307–320，2006，末位） |
+| 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**分布式存储 / 元数据管理** → serves **data / harness / zhulong / designflow**。 |
+
+### 1184. Benjamin Hindman（待跟踪（只建档）· Mesos 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Benjamin Hindman（`语言=英文(判据=英语姓名族属 + 美国机构 UC Berkeley；未发信)`） |
+| 机构 | 论文时 University of California, Berkeley（OpenAlex 署名；现况未逐字核） |
+| 代表论文 | Mesos: A Platform for Fine-Grained Resource Sharing in the Data Center（**#929**，NSDI '11 pp. 295–308，2011，一作） |
+| 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**集群调度 / resource offers / 多框架共享** → serves **harness / zhulong / data / designflow / pretrain / vision**。 |
+
+### 1185. Andy Konwinski（待跟踪（只建档）· Mesos 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Andy Konwinski（`语言=英文(判据=英语姓名族属 + 美国机构 UC Berkeley；未发信)`） |
+| 机构 | 论文时 University of California, Berkeley（OpenAlex 署名；现况未逐字核） |
+| 代表论文 | Mesos: A Platform for Fine-Grained Resource Sharing in the Data Center（**#929**，NSDI '11 pp. 295–308，2011，二作） |
+| 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**集群调度 / 分布式系统** → serves **harness / data / zhulong**。 |
+
+### 1186. Ali Ghodsi（待跟踪（只建档）· Mesos 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ali Ghodsi（`语言=英文(判据=伊朗裔姓名族属 + 美国机构 UC Berkeley；未发信)`） |
+| 机构 | 论文时 University of California, Berkeley（OpenAlex 署名；现况未逐字核；个人页 `https://people.eecs.berkeley.edu/~alig/` `200` / 14,327 B 但无明文邮箱） |
+| 代表论文 | Mesos: A Platform for Fine-Grained Resource Sharing in the Data Center（**#929**，NSDI '11 pp. 295–308，2011，四作） |
+| 邮箱 | 无 A 级明文现行邮箱（个人页 200 但无明文；不猜） |
+| 主页 | <https://people.eecs.berkeley.edu/~alig/>（`200` / 14,327 B，2026-12-17） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**集群调度 / 数据中心资源管理** → serves **harness / zhulong / data / pretrain**。 |
+
+### 1187. Anthony D. Joseph（待跟踪（只建档）· Mesos 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Anthony D. Joseph（`语言=英文(判据=英语姓名族属 + 美国机构 UC Berkeley；未发信)`） |
+| 机构 | **University of California, Berkeley EECS**（Professor；官方页 `https://www2.eecs.berkeley.edu/Faculty/Homepages/joseph.html` `200` / 204,496 B，2026-12-17 核验） |
+| 代表论文 | Mesos: A Platform for Fine-Grained Resource Sharing in the Data Center（**#929**，NSDI '11 pp. 295–308，2011，五作） |
+| 邮箱 | **`adj@cs.berkeley.edu`**（**A 级**：Berkeley EECS 官方 faculty 页页内 `mailto:` 明文 `200` / 204,496 B，2026-12-17 核验；🚫 本轮不发：UC Berkeley 今日已 2 封〔#365 退信 + #366〕，守「同一机构 ≤2 封/天」） |
+| 主页 | <https://www2.eecs.berkeley.edu/Faculty/Homepages/joseph.html>（`200` / 204,496 B） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档；A 级邮箱已核，本轮因 Berkeley 机构日限 2/2 不发）** |
+| 备注 | 价值点：**分布式系统 / 集群调度 / 安全** → serves **harness / zhulong / data / designflow**。 |
+
