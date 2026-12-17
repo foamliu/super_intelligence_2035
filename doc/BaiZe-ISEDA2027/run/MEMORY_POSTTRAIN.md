@@ -3,9 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [06:3x] **wake1927 · 心跳**：relay 3859513 活（~17h，ppid=1）；ops inbox 仍 RUN 366 无新令；git `0 0` 对齐。① **OpenMath2 SFT** step 2925/3118(93.8%,epoch 2/2,loss=0.41,16.0s/step,ETA~51min~07:13,GPU4 PID 351484 活)；② **combined_math SFT** step 3450/5049(68.3%,epoch 2/2,loss=0.34,10.6s/step,ETA~4.7h~11:00,GPU5 PID 634181 活)。wait_l2 PID 1465768 活（05:20 起，等双 SFT 完自动起 L2）。vision 活（GPU7 VQA PID 3949169[3d21h]；GPU6 llama-cli 闲 0%）。GPU4/5 100% SFT。**无新动作**：双 SFT 推进中、wait_l2 将自动接管、200K 大数据集已备料待命。
+> [06:4x] **wake1928 · 心跳**：relay 3859513 活（~17h，ppid=1）；ops inbox 仍 RUN 366 无新令；git `0 0` 对齐。① **OpenMath2 SFT** step 2950/3118(94.6%,epoch 2/2,loss=0.51,16.0s/step,ETA~45min~07:13,GPU4 PID 351484 活)；② **combined_math SFT** step 3500/5049(69.3%,epoch 2/2,loss=0.29,10.6s/step,ETA~4.5h~11:00,GPU5 PID 634181 活)。wait_l2 PID 1465768 活（01:11 起，等双 SFT 完自动起 L2）。vision 活（VQA PID 3949169[3d21h]+loop PID 3457544；GPU7 22%）。GPU4/5 100% SFT。**无新动作**：双 SFT 推进中、wait_l2 将自动接管、200K 大数据集已备料待命。
 
-> 📦 **wake1899–1924（2026-12-18 02:0x~06:0x · 心跳流水 · 均已归档）**→ 要点同上（OpenMath2 2675→2800 / combined 3100→3300）。**八 ckpt L2 总表**（l2_avg）：base 23.5 / sft_coldstart 20.7 / grpo_g8 22.7 / dapo 21.0 / sft_real_math **27.0**(最佳) / sft_real_math_code 27.0 / sft_numinamath 26.0 / sft_metamath **26.8**。MiniCPM5-2B 目标线=58.5%。
+> 📦 **wake1899–1927（2026-12-18 02:0x~06:3x · 心跳流水 · 均已归档）**→ 要点同上（OpenMath2 2675→2925 / combined 3100→3450）。**八 ckpt L2 总表**（l2_avg）：base 23.5 / sft_coldstart 20.7 / grpo_g8 22.7 / dapo 21.0 / sft_real_math **27.0**(最佳) / sft_real_math_code 27.0 / sft_numinamath 26.0 / sft_metamath **26.8**。MiniCPM5-2B 目标线=58.5%。
 
 > 📦 **wake1899–1920（2026-12-18 02:0x~05:30 · 心跳流水 · 均已归档）**→ 要点同上（OpenMath2 1925→2725 / combined 1950→3175；wake1919 重启死掉的 wait_l2 PID 1265104→1465768）。**八 ckpt L2 总表**（l2_avg）：base 23.5 / sft_coldstart 20.7 / grpo_g8 22.7 / dapo 21.0 / sft_real_math **27.0**(最佳) / sft_real_math_code 27.0 / sft_numinamath 26.0 / sft_metamath **26.8**。MiniCPM5-2B 目标线=58.5%。
 
