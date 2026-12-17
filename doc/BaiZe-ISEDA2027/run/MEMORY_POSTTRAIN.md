@@ -5,7 +5,9 @@
 
 > 🔴 **用户令 · 2026-12-16 10:5x（最高优先）· 允许重启 `.17` ops relay → 修好 push**（用户原话「修好 .17 ops 中继就好，kill不kill有啥关系」）：**授权 kill 旧 relay（PID 2919422 / `pkill -f baize_ops_relay.sh`）→ 拉起新 relay**（`setsid bash doc/BaiZe-ISEDA2027/run/baize_ops_relay.sh > /tmp/baize_ops_relay.log 2>&1 < /dev/null &`）→ 确认新 PID（读到了 09:52 的 `git reset --mixed origin/main` 修复）→ 观察一轮 push 成功（不再 FAILED）。⚠️ `.17` 只起一个 relay（先 `pgrep -af relay` 看有无别线的）。记 MEMORY 顶一行 + daily。
 
-> [22:15] **wake1884 · 监控心跳：四臂仍在跑 · 无新 L2 结果落盘**：relay 3859513 活（ppid=1，14:05 起）；vision 活（opencode PID 855058，GPU6-7 有进程）；ops inbox 仍 RUN 366 无新令。① **NuminaMath L2** 3/6 DONE：gsm8k=22% · math=13% · humaneval=31% · **mbpp RUNNING**（PID 836457，21:50 起，22min）→ bbh/mmlu 待跑；② **MetaMath L2** 1/6 DONE：gsm8k=22% · **math RUNNING**（PID 699418，20:41 起，1h32m）→ 待跑 4 集；③ **OpenMath2 SFT** step 1075/3118（34.5%，loss=0.46，15.9s/step，ETA ~9h ~07:00）；④ **combined_math SFT** step 700/5049（13.9%，loss=0.39，10.6s/step，ETA ~12h ~10:00，wait script 自动起 L2）。**对照**：base l2_avg=23.5% / sft_real_math=27.0%(+3.5pp) / MiniCPM5-2B 目标=58.5%。**下一步**：等 NuminaMath mbpp + MetaMath math 出 → 继续收口 → 四臂聚合 → 选最优 SFT → GRPO。
+> [22:28] **wake1885 · 监控心跳：MetaMath math=8% 出 · NuminaMath mbpp+MetaMath humaneval 仍在跑 · 两 SFT 推进中**：relay 3859513 活（ppid=1，14:05 起）；vision GPU6-7 有进程；ops inbox 仍 RUN 366 无新令；git 对齐 origin/main（stash 仅含别线文件已 checkout 丢弃）。① **NuminaMath L2** 3/6 DONE：gsm8k=22% · math=13% · humaneval=31% · **mbpp RUNNING**（PID 836457，34min，CPU 790%，~60% done）→ bbh/mmlu 待跑；② **MetaMath L2** 2/6 DONE：gsm8k=22% · **math=8%**（-1pp vs base 9%，-5pp vs NuminaMath 13%，MetaMath 在 MATH-500 上劣于 NuminaMath）· **humaneval RUNNING**（PID 874381，7min，CPU 773%）→ mbpp/bbh/mmlu 待跑；③ **OpenMath2 SFT** step 1125/3118（36.1%，loss~0.45-0.78，15.9s/step，ETA ~07:00）；④ **combined_math SFT** step 750/5049（14.9%，loss~0.36-0.46，10.6s/step，ETA ~11:00，wait script 自动起 L2）。**对照**：base l2_avg=23.5% / sft_real_math=27.0%(+3.5pp) / NuminaMath(3/6 已知: gsm8k 22+11pp, math 13+4pp, humaneval 31+3pp) / MetaMath(2/6: gsm8k 22+11pp, math 8-1pp) / MiniCPM5-2B 目标=58.5%。**关键发现**：NuminaMath 在 MATH-500 上(13%) 显著优于 MetaMath(8%)，与 research 结论一致（question diversity > rephrasing）；两者 GSM8K 相同(22%)。**下一步**：等 NuminaMath mbpp + MetaMath humaneval → 继续收口 → 四臂聚合 → 选最优 SFT → GRPO。
+
+> 📦 **wake1884（2026-12-17 22:15 · 监控心跳 · 已归档）**→ 要点同上（NuminaMath 3/6 + MetaMath 1/6 + OpenMath2 1075 / combined 700）。
 
 > 📦 **wake1882（2026-12-17 22:0x · 监控心跳 · 已归档）**→ 要点同上（NuminaMath 3/6 + MetaMath 1/6 + OpenMath2 1025 / combined 600）。
 
@@ -82,7 +84,7 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake1882。**L2 六集对齐（用户令 12-16 最高优先）**：**六 ckpt 全闭**（l2_avg）：base **23.5** / sft_coldstart(合成) **20.7**(-2.8) / grpo_g8(合成RL) **22.7**(-0.8) / dapo_200upd(合成RL) **21.0**(-2.5) / **sft_real_math(真实 GSM8K+MATH 14853) 27.0**(+3.5,最佳) / sft_real_math_code(+374 MBPP) 27.0(+3.5,code中性)（vs MiniCPM5-2B 58.5%）。**改选更张坐实：真实 math SFT 唯一正杠杆；合成数据/RL 全负**。**四臂 SFT 并行**：① **NuminaMath 30K SFT DONE** → L2: gsm8k=**22.0%**(+11pp!) · math=**13.0%**(+4pp) · **humaneval=31.0%**(+3pp vs base 28%) · mbpp RUNNING(PID 836457,21:50起) → bbh/mmlu 待跑；② **MetaMathQA 50K SFT DONE** → L2: gsm8k=**22.0%**(+11pp) · math RUNNING(PID 699418,20:41起,~1h20m) → 待跑；③ **OpenMath2 50K SFT** step 1025/3118(32.9%,loss=0.38,15.9s/step,ETA ~07:00)；④ **combined_math 80K SFT** step 600/5049(11.9%,loss=0.43,10.6s/step,ETA ~11:00,wait script 自动起 L2) → 测 question diversity。**关键**：NuminaMath gsm8k=22% = 全 BaiZe-2B ckpt 最佳 gsm8k（+8pp vs sft_real_math 14%）；humaneval=31% 确认 math SFT 正迁移到 code。落盘 `rl_baize2b_l2_summary.json`。
+- PHASE: posttrain-wake1885。**L2 六集对齐（用户令 12-16 最高优先）**：**六 ckpt 全闭**（l2_avg）：base **23.5** / sft_coldstart(合成) **20.7**(-2.8) / grpo_g8(合成RL) **22.7**(-0.8) / dapo_200upd(合成RL) **21.0**(-2.5) / **sft_real_math(真实 GSM8K+MATH 14853) 27.0**(+3.5,最佳) / sft_real_math_code(+374 MBPP) 27.0(+3.5,code中性)（vs MiniCPM5-2B 58.5%）。**改选更张坐实：真实 math SFT 唯一正杠杆；合成数据/RL 全负**。**四臂 SFT 并行**：① **NuminaMath 30K SFT DONE** → L2: gsm8k=**22.0%**(+11pp!) · math=**13.0%**(+4pp) · **humaneval=31.0%**(+3pp vs base 28%) · **mbpp RUNNING**(PID 836457,34min,~60%) → bbh/mmlu 待跑；② **MetaMathQA 50K SFT DONE** → L2: gsm8k=**22.0%**(+11pp) · **math=8.0%**(-1pp vs base,显著劣于 NuminaMath 13%) · **humaneval RUNNING**(PID 874381,7min) → mbpp/bbh/mmlu 待跑；③ **OpenMath2 50K SFT** step 1125/3118(36.1%,loss~0.45-0.78,15.9s/step,ETA ~07:00)；④ **combined_math 80K SFT** step 750/5049(14.9%,loss~0.36-0.46,10.6s/step,ETA ~11:00,wait script 自动起 L2) → 测 question diversity。**关键**：NuminaMath 在 MATH-500 上(13%) 显著优于 MetaMath(8%)，与 research 结论一致（question diversity > rephrasing）；两者 GSM8K 相同(22%)。落盘 `rl_baize2b_l2_summary.json`。
 - PREV PHASE: **DAPO vs GRPO 收口（对称 200upd · 负结果）**：SFT=50.91% < DAPO@200upd=58.64% < GRPO-G8@200upd=71.82%（GRPO-vs-DAPO p=2.4e-6，cheat=0/660）⇒ DAPO 4 改进在 2.2B 未复现 32B 结论，朴素 GRPO-G8 最优。落盘 rl_baize2b_dapo_summary.json。
 - survey1 17 模型 + survey2 9 codegen 已闭（eval 因 sandbox .75 hung 阻塞=infra）。pretrain iter≈484k/700k ETA≈2027-01-03。
 - git 铁律(condensed): ⚠ NFS stale-ref：fetch 后绝不用符号 ref origin/main read-tree，用显式 hash；工作树 NFS 巨大，pull --rebase/reset --mixed hang D-state ⇒ 纯对象库提交法（temp-index read-tree --reset <hash>→hash-object→update-index 仅本线→write-tree→commit-tree→update-ref→push）+verify diff 只含本线；push 前重 fetch 用最新 origin。提交前缀 posttrain；不用 -A，用 git add -- 本线路径。
@@ -93,8 +95,8 @@ WAITING: 0
 | GPU | 用途 | 状态 |
 |:--:|:--|:--|
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
-| 4 | combined_math SFT (PID 634181) step 600/5049 (11.9%) | ✅ 训练中 |
-| 5 | OpenMath2 SFT (PID 351484) step 1025/3118 (32.9%) | ✅ 训练中 |
+| 4 | combined_math SFT (PID 634181) step 750/5049 (14.9%) | ✅ 训练中 |
+| 5 | OpenMath2 SFT (PID 351484) step 1125/3118 (36.1%) | ✅ 训练中 |
 | 6 | vision llama-cli DeepSeek-V4.1-Flash (PID 816276, 42GB) | ✅ vision 在用 |
 | 7 | vision VQA (PID 3949169, 6.2GB) + llama-cli (PID 816276, 38GB) | ✅ vision 在用 |
 
