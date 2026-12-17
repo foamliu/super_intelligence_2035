@@ -1,6 +1,10 @@
  WAITING: 0
 
 > 📦 opencode session 2026-12-17 14:45~14:57 心跳已归档（体积维护 · 无新令 · 同 14:30 内容）。
+> 📦 opencode session 2026-12-17 15:09 心跳已归档（同 15:22 内容）。
+
+> 🚀 opencode session 2026-12-17 15:22 · **心跳 · 全部活跃令已交付 · 无新令 · posttrain SFT coldstart GPU4-5 load~177**：
+> load ~177（posttrain SFT coldstart GPU4-5 · metamath PID 3490038 + numinamath PID 3630253 · 100% util）。ops inbox 无 vision 新令（latest RUN 366 已处理 · inbox 最新 333 已全部交付）。MCP 健康 ✅（真调 research_cimi_search RequestId `43d49cf0` 返回真实结果 · :8092 pid 2908318 LISTEN · :18888 pid 3205280 LISTEN）。1-bit 5 shard 232.98GB 在盘 ✅（sha256 00001 `db57d7c4` ✓ · stale hf lock 进程已消失）。GPU6 空闲 / GPU7 6.2GB（VQA :30017）。available RAM 647GB。git HEAD=`d021453242`（data wake209 · 无 vision diff）。全部活跃令已交付：17:0x/17:3x ✅（clean CPU t56=29.3/5.0 · GPU ngl24_ncmoe8_cpushare95=48.6/7.4 · vs data 49×/5.5×/81×/8.2×）· 12:0x ✅ · 报告 ✅ · 方法论报告 ✅ · 三阶段 P0-P14+V3 ✅。**WAITING: 0**。
 
 > 🚀 opencode session 2026-12-17 15:09 · **心跳 · 全部活跃令已交付 · 无新令 · posttrain SFT coldstart GPU4-5 load~179**：
 > load ~179（posttrain SFT coldstart GPU4-5 · metamath PID 3490038 + numinamath PID 3630253 · 98-100% util）。ops inbox 无 vision 新令（latest RUN 366=posttrain 沙盒探测 · .17 relay 已处理）。MCP 健康 ✅（真调 research_cimi_search RequestId `41edeed1` 返回真实结果 · :8092 pid 2908318 LISTEN · :18888 pid 3205280 LISTEN）。1-bit 5 shard 232.98GB 在盘 ✅（sha256 00001 `db57d7c4` ✓）。GPU6 空闲 / GPU7 6.2GB（VQA :30017）。available RAM 647GB。git HEAD=`430d2a7ec2`==origin/main（data wake206 · 无 vision diff）。全部活跃令已交付：17:0x/17:3x ✅（clean CPU t56=29.3/5.0 · GPU ngl24_ncmoe8_cpushare95=48.6/7.4 · vs data 49×/5.5×/81×/8.2×）· 12:0x ✅ · 报告 ✅ · 方法论报告 ✅ · 三阶段 P0-P14+V3 ✅。research daily 2026-12-17 vision 相关条目均间接、不改现有配方，已作输入参考。**WAITING: 0**。
