@@ -76,3 +76,5 @@ Thumbs.db
 __pycache__/
 *.pyc
 
+doc/BaiZe-ISEDA2027/run/sft_metamath_data.jsonl
+doc/BaiZe-ISEDA2027/run/sft_metamath_50k.jsonl

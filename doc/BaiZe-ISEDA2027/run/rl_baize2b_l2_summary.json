@@ -1,34 +1,69 @@
 {
   "summary": "BaiZe-2B L2 six-set alignment (user order 2026-12-16): baseline + posttrain ckpts vs MiniCPM5-2B target. Synthetic data (SFT coldstart / GRPO on it) = net negative; real math SFT = net positive (best so far).",
   "protocol": {
-    "tasks": ["gsm8k", "math", "humaneval", "mbpp", "bbh", "mmlu"],
+    "tasks": [
+      "gsm8k",
+      "math",
+      "humaneval",
+      "mbpp",
+      "bbh",
+      "mmlu"
+    ],
     "bbh_subtask": "boolean_expressions",
     "limit": 100,
     "harness": "HF transformers direct (NemotronHForCausalLM, trust_remote_code, CPU bf16, CUDA_VISIBLE_DEVICES='' nice 19). llama.cpp/GGUF not available on .17 (no /nas_train mount) -> HF direct per task order fallback.",
     "thinking": false,
     "greedy": "temp=0 / top_k=1 (per pretrain llama.cpp spec; HF direct uses greedy)",
-    "score_key": {"gsm8k": "accuracy", "math": "accuracy", "mmlu": "accuracy", "humaneval": "pass_at_1", "mbpp": "pass_at_1", "bbh": "overall_accuracy"},
+    "score_key": {
+      "gsm8k": "accuracy",
+      "math": "accuracy",
+      "mmlu": "accuracy",
+      "humaneval": "pass_at_1",
+      "mbpp": "pass_at_1",
+      "bbh": "overall_accuracy"
+    },
     "results_dir": "doc/BaiZe-ISEDA2027/run/l2_eval_20261216/results/<tag>_<task>/results.json"
   },
   "target": {
     "model": "MiniCPM5-2B",
     "reference": "pretrain/minicpm5_2b_l1_l2_reference.json",
     "l2_avg": 0.585,
-    "per_task": {"gsm8k": 0.79, "math": 0.46, "humaneval": 0.70, "mbpp": 0.24, "bbh": 0.87, "mmlu": 0.45}
+    "per_task": {
+      "gsm8k": 0.79,
+      "math": 0.46,
+      "humaneval": 0.7,
+      "mbpp": 0.24,
+      "bbh": 0.87,
+      "mmlu": 0.45
+    }
   },
   "ckpts": {
     "base": {
       "path": "/nas_data/app.e0031982/models/baize2b/hf_iter_480000",
       "role": "baseline (pretrain iter 480k intermediate ckpt)",
       "l2_avg": 0.235,
-      "per_task": {"gsm8k": 0.11, "math": 0.09, "humaneval": 0.28, "mbpp": 0.02, "bbh": 0.60, "mmlu": 0.31},
+      "per_task": {
+        "gsm8k": 0.11,
+        "math": 0.09,
+        "humaneval": 0.28,
+        "mbpp": 0.02,
+        "bbh": 0.6,
+        "mmlu": 0.31
+      },
       "complete": true
     },
     "sft_coldstart_final": {
       "path": "rl_baize2b_runs/baize2b_sft_coldstart/final",
       "role": "synthetic SFT coldstart (2-3 step synthetic medium math + shared code)",
       "l2_avg": 0.207,
-      "per_task": {"gsm8k": 0.12, "math": 0.06, "humaneval": 0.19, "mbpp": 0.03, "bbh": 0.56, "mmlu": 0.28},
+      "per_task": {
+        "gsm8k": 0.12,
+        "math": 0.06,
+        "humaneval": 0.19,
+        "mbpp": 0.03,
+        "bbh": 0.56,
+        "mmlu": 0.28
+      },
       "delta_vs_base": -0.028,
       "complete": true
     },
@@ -36,7 +71,14 @@
       "path": "rl_baize2b_runs/baize2b_grpo_g8_medium/global_step_200",
       "role": "GRPO-G8 RL on sft_coldstart (synthetic medium math)",
       "l2_avg": 0.227,
-      "per_task": {"gsm8k": 0.15, "math": 0.05, "humaneval": 0.23, "mbpp": 0.04, "bbh": 0.57, "mmlu": 0.32},
+      "per_task": {
+        "gsm8k": 0.15,
+        "math": 0.05,
+        "humaneval": 0.23,
+        "mbpp": 0.04,
+        "bbh": 0.57,
+        "mmlu": 0.32
+      },
       "delta_vs_base": -0.008,
       "complete": true
     },
@@ -44,7 +86,14 @@
       "path": "rl_baize2b_runs/baize2b_sft_real_math/final",
       "role": "real math SFT (14853 GSM8K+MATH train) -> BEST so far",
       "l2_avg": 0.27,
-      "per_task": {"gsm8k": 0.14, "math": 0.16, "humaneval": 0.32, "mbpp": 0.11, "bbh": 0.59, "mmlu": 0.30},
+      "per_task": {
+        "gsm8k": 0.14,
+        "math": 0.16,
+        "humaneval": 0.32,
+        "mbpp": 0.11,
+        "bbh": 0.59,
+        "mmlu": 0.3
+      },
       "delta_vs_base": 0.035,
       "complete": true
     },
@@ -52,19 +101,33 @@
       "path": "rl_baize2b_runs/baize2b_sft_real_math_code/final",
       "role": "real math SFT + code SFT (14853 GSM8K+MATH + 374 MBPP) -> code SFT mix NEUTRAL vs real-math-only",
       "l2_avg": 0.27,
-      "per_task": {"gsm8k": 0.16, "math": 0.13, "humaneval": 0.31, "mbpp": 0.09, "bbh": 0.62, "mmlu": 0.31},
+      "per_task": {
+        "gsm8k": 0.16,
+        "math": 0.13,
+        "humaneval": 0.31,
+        "mbpp": 0.09,
+        "bbh": 0.62,
+        "mmlu": 0.31
+      },
       "delta_vs_base": 0.035,
       "complete": true
     },
     "dapo_200upd": {
       "path": "rl_baize2b_runs/baize2b_dapo_200upd_medium/global_step_200",
-      "role": "DAPO RL on sft_coldstart (synthetic) -> eval in progress (bbh running, mmlu pending)",
-      "l2_avg": null,
-      "per_task": {"gsm8k": 0.13, "math": 0.05, "humaneval": 0.23, "mbpp": 0.04, "bbh": null, "mmlu": null},
-      "delta_vs_base": null,
-      "complete": false
+      "role": "DAPO RL on sft_coldstart (synthetic) -> net negative (21.0%, -2.5pp vs base)",
+      "l2_avg": 0.21,
+      "per_task": {
+        "gsm8k": 0.13,
+        "math": 0.05,
+        "humaneval": 0.23,
+        "mbpp": 0.04,
+        "bbh": 0.57,
+        "mmlu": 0.24
+      },
+      "delta_vs_base": -0.025,
+      "complete": true
     }
   },
-  "conclusion": "改选更张 confirmed: real GSM8K+MATH SFT transfers positively (+3.5pp l2_avg vs base, best 27.0%). Synthetic medium-math SFT and GRPO-on-synthetic are net negative (20.7% / 22.7%). Adding 374 MBPP code SFT to real-math SFT is NEUTRAL (l2_avg 27.0% == real-math-only 27.0%; math -3 / humaneval -1 / mbpp -2, gsm8k +2 / bbh +3 / mmlu +1) => pure real-math SFT is the efficient lever; code should go via code reward, not SFT mix. DAPO tracks GRPO on synthetic (gsm8k -2, else equal). Gap to MiniCPM5-2B (58.5%) remains large; next lever = scale real-data SFT quality/volume (NuminaMath-CoT / MetaMathQA / OpenMathInstruct-2) + code reward.",
-  "generated_at": "2026-12-17 09:3x (wake ~1831)"
+  "conclusion": "改选更张 confirmed: real GSM8K+MATH SFT transfers positively (+3.5pp l2_avg vs base, best 27.0%). All synthetic arms net negative: sft_coldstart 20.7%(-2.8pp), grpo_g8 22.7%(-0.8pp), dapo_200upd 21.0%(-2.5pp). DAPO confirms GRPO pattern on synthetic (both < base). Code SFT mix neutral. Gap to MiniCPM5-2B (58.5%) = 31.5pp. Next lever = scale real-data SFT (NuminaMath-CoT / MetaMathQA / OpenMathInstruct-2) + code reward.",
+  "generated_at": "2026-12-17 10:0x (wake ~1832)"
 }
