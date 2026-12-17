@@ -1,7 +1,16 @@
  WAITING: 0
 
+> 🚀 opencode session 2026-12-18 05:3x · **`--numa distribute` → gen 12.0-13.7 t/s (+76% vs original 7.4)**：
+> **新最佳配置**：`build-ggml2 + -ngl 27 -ncmoe 10 -ctk q8_0 -ctv q8_0 -md $DRAFT --spec-type draft-dspark -ngld 0 --spec-draft-n-max 3 -td 16 -fa on --moe-cache-cpu-share 0.95 --numa distribute`（GPU6,7 · 128in/128out · nice19 · load~175-190）。
+> - **`--numa distribute` 是本轮最大发现**：gen 11.0→12.0-13.7 t/s（mean ~13.0, +18% over prev best, +76% vs original 7.4）。4-socket NUMA（Xeon 8480+）分布 MoE 计算到本地内存节点。
+> - `-lm none` 无 gen 增益但增 25-30s mlock 开销 → 不用。`numactl --interleave=all` 不叠加增益。
+> - ncmoe 10-12 最优；ngl28+ = VRAM OOM；nmax2≈nmax3（~13 t/s）；nmax5 劣（10.9）。
+> - 长序列验证：n=256 gen 12.3, n=512 gen 12.0 → 改进稳定。
+> - 11 cimi_search queries 完成（6 prior + 5 new: NUMA/ggml-PRs/AMX/draft-alt/mlock），详见 daily 2026-12-18。
+> - 全部旧活跃令仍 ✅。**WAITING: 0**。
+
 > 🚀 opencode session 2026-12-18 02:4x · **DSpark speculative decoding + KV cache quantization → gen 10.5-12.2 t/s (+33-65% vs baseline 7.4-7.9)**：
-> **新最佳配置**：`build-ggml + -ngl 27 -ncmoe 10 -ctk q8_0 -ctv q8_0 -md $DRAFT --spec-type draft-dspark -ngld 0 --spec-draft-n-max 2 -td 4-16 -fa on --moe-cache-cpu-share 0.95`（GPU6,7 · 128in/64out · nice19 · load~171-198）。
+> **旧最佳配置**：`build-ggml + -ngl 27 -ncmoe 10 -ctk q8_0 -ctv q8_0 -md $DRAFT --spec-type draft-dspark -ngld 0 --spec-draft-n-max 2 -td 4-16 -fa on --moe-cache-cpu-share 0.95`（GPU6,7 · 128in/64out · nice19 · load~171-198）。
 > - **隔离测试**（decompose q8kv vs DSpark）：baseline 7.9 → q8kv-only 9.0 (+14%) → DSpark+q8kv 10.5 (+33%)。n=256: 7.6 → 9.3 (+22%) → 10.7 (+41%)。
 > - **DSpark verify**（3 runs n=64）：12.1/12.2/11.5 t/s gen（variance due to cache warmth/load）。nmax=2 最优（nmax1=9.7, nmax3=11.0, nmax5=8.0）。draft 必须在 CPU（`-ngld 0`）；GPU draft OOM。
 > - **KV cache q8_0** 释放 VRAM 使 ngl 24→27 + ncmoe 8→10，prompt 也 +13%（49.8→56.4）。
