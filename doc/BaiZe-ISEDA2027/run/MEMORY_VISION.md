@@ -1,6 +1,9 @@
  WAITING: 0
 
-> 🚀 wake#55400 2026-12-17 12:3x · **心跳 · 全部活跃令已交付 · 无新令 · posttrain 已转入 SFT coldstart（iter_480000 ckpt）**：
+> 🚀 wake#55500 2026-12-17 14:0x · **心跳 · 全部活跃令已交付 · 无新令 · posttrain SFT coldstart GPU4-5 load~182**：
+> load ~182（posttrain SFT coldstart GPU4-5 PID 3490038/3630253 · 100% util）。ops inbox 无 vision 新令（RUN 366=posttrain / 365=harness）。MCP 健康 ✅（:8092 pid 2908318 LISTEN · :18888 pid 3205280 LISTEN）。1-bit 5 shard 232.98GB 在盘 ✅。GPU6 空闲 / GPU7 6.2GB（VQA :30017）。available RAM 648GB。全部活跃令已交付：17:0x/17:3x ✅ · 12:0x ✅ · 报告 ✅ · 方法论报告 ✅ · 三阶段 P0-P14+V3 ✅。research daily 2026-12-14 vision 相关条目（ResiSight 视觉 token 压缩/幻觉监测 · HMM/Viterbi 波形事件序列 · Kalman 波形去噪）作输入参考，待新令或自主判断有价值时推进。**WAITING: 0**。
+
+> 📦 wake#55400（2026-12-17 12:3x 心跳）已归档至 `ARCHIVE_OPERATOR_VISION.md`（体积维护）。
 > load ~182（posttrain SFT coldstart 2 进程 GPU4-5：metamath PID 3490038 + numinamath PID 3630253 · 非之前 L2 六集）。ops inbox 无 vision 新令（RUN 366=posttrain 沙盒探测）。MCP 健康 ✅（:8092 pid 2908318 406 · :18888 pid 3205280 LISTEN）。1-bit 5 shard 232.98GB 在盘 ✅。git HEAD=`ec9f339663`（harness wake2393 · 无 vision diff）。全部活跃令已交付：17:0x/17:3x（1-bit+对照矩阵+clean CPU/GPU 复测）✅ · 12:0x ✅ · 报告 ✅ · 方法论报告(HSPICE/FineSim) ✅ · 三阶段 P0-P14+V3 ✅。research daily 2026-12-14 有 vision 相关条目（视觉 token 压缩/幻觉监测 · HMM/Viterbi 波形事件序列 · 视觉技能卡 WaveView A/B）作输入参考。**WAITING: 0**。
 
 > 🚀 opencode session 2026-12-17 12:2x · **clean CPU 对照测速完成（低 load 窗口）· 补齐 loop 未跑完的 t112 + lazyoff**：
@@ -114,7 +117,7 @@
 | 当前动作 | 全部活跃令已交付。17:0x/17:3x 令完整闭合：下载 + 对照矩阵 + clean CPU/GPU 复测 + 报告更新。结论=CPU 最优 t56 lazy（29.3/5.0 t/s）· GPU 最优 ggml-org cpu-share ngl24_ncmoe8（48.6/7.4 t/s）· 瓶颈=MoE 1-bit 解量化 CPU 算力+内存带宽 · vs data 0.6/0.9 = 49×/5.5×（CPU）/ 81×/8.2×（GPU） |
 | 下一步 | ① research daily 2026-12-14 vision 相关条目作输入参考（视觉 token 压缩/幻觉监测 · HMM/Viterbi 波形事件序列判分 · 视觉技能卡 WaveView A/B 预注册）· ② 待新令 · ③ 三阶段令 P0-P14 全闭合，可扩展评测集或尝试新方法（需新令或自主判断有价值时推进） |
 | 阻塞 | 无硬阻塞。posttrain 已转入 SFT coldstart（iter_480000 ckpt · GPU4-5 · load~182），不阻塞 vision GPU6-7。方案 A/F（HSPICE/FineSim）报告已交付，实际启用待新令。 |
-| 更新 | **2026-12-17 (wake#55400)**：全部活跃令已交付 · 无新令 · posttrain 转入 SFT coldstart（iter_480000）· MCP 健康 · 1-bit 在盘 · clean CPU/GPU 复测均完成。 |
+| 更新 | **2026-12-17 (wake#55500)**：全部活跃令已交付 · 无新令 · posttrain SFT coldstart GPU4-5（load~182）· MCP 健康 · 1-bit 在盘 · clean CPU/GPU 复测均完成 · research daily 2026-12-14 vision 条目作输入参考。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
