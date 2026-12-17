@@ -5,7 +5,9 @@
 
 > 🔴 **用户令 · 2026-12-16 10:5x（最高优先）· 允许重启 `.17` ops relay → 修好 push**（用户原话「修好 .17 ops 中继就好，kill不kill有啥关系」）：**授权 kill 旧 relay（PID 2919422 / `pkill -f baize_ops_relay.sh`）→ 拉起新 relay**（`setsid bash doc/BaiZe-ISEDA2027/run/baize_ops_relay.sh > /tmp/baize_ops_relay.log 2>&1 < /dev/null &`）→ 确认新 PID（读到了 09:52 的 `git reset --mixed origin/main` 修复）→ 观察一轮 push 成功（不再 FAILED）。⚠️ `.17` 只起一个 relay（先 `pgrep -af relay` 看有无别线的）。记 MEMORY 顶一行 + daily。
 
-> [00:37] **wake1890 · 心跳监控 · 四任务运行中无新完成**：relay 3859513 活（ppid=1）；ops inbox 仍 RUN 366 无新令（mtime 12-12 09:36）；git `0 0` 对齐。① **NuminaMath L2 6/6 DONE**（l2_avg=26.0%，MMLU 00:26 落盘 `sft_numinamath_final_mmlu/results.json`=0.30）；② **MetaMath L2 3/6**，**MBPP running**(PID 985041,55min,%CPU 795,无 partial 结果) → bbh/mmlu 自动排队（wait_metamath_then_l2.sh PID 340899 活 7h）；③ **OpenMath2 SFT** step 1600/3118(51.3%,epoch 2/2,loss~0.61,16s/step,ETA~6.7h,GPU4 PID 351484)；④ **combined_math SFT** step 1500/5049(29.7%,epoch 1/2,loss~0.78,10.6s/step,ETA~10.4h,GPU5 PID 634181)。vision PID 3457544 活。**无新动作**：等 MetaMath mbpp→bbh→mmlu → 六集全闭 → 聚合选最优 → 等 OpenMath2/combined SFT 完 → L2。
+> [00:45] **wake1891 · 心跳监控 · 四任务运行中无新完成**：relay 3859513 活（ppid=1）；ops inbox 仍 RUN 366 无新令（mtime 12-12 09:36）；git `0 0` 对齐。① **NuminaMath L2 6/6 DONE**（l2_avg=26.0%）；② **MetaMath L2 3/6**，**MBPP running**(PID 985041,1h03m,%CPU 796) → bbh/mmlu 自动排队（wait_metamath PID 340899 活 7h25m）；③ **OpenMath2 SFT** step 1650/3118(52.9%,epoch 2/2,loss~0.33,16s/step,ETA~6.5h,GPU4 PID 351484)；④ **combined_math SFT** step 1550/5049(30.7%,epoch 1/2,loss~0.42,10.6s/step,ETA~10.3h,GPU5 PID 634181)。vision PID 1055921 活（vision_speed_exp3.sh）。**无新动作**：等 MetaMath mbpp→bbh→mmlu → 六集全闭 → 聚合选最优 → 等 OpenMath2/combined SFT 完 → L2。
+
+> 📦 **wake1890（2026-12-18 00:37 · 心跳监控 · 已归档）**→ 要点同上（NuminaMath 6/6 + MetaMath 3/6 MBPP running + OpenMath2 1600 / combined 1500）。
 
 > 📦 **wake1889（2026-12-18 00:3x · NuminaMath 六集全闭 l2_avg=26.0% · 已归档）**→ 要点同上（NuminaMath 6/6 + MetaMath 3/6 + OpenMath2 1575 / combined 1450）。
 
