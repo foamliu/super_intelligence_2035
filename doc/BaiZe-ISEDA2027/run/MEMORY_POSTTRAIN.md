@@ -11,6 +11,8 @@
 
 > [17:1x] **wake1859 · NuminaMath SFT DONE→L2 eval 自动起跑 + OpenMath2 第三臂 SFT + 双 watcher 部署**：① git HEAD==origin/main==`13c5522096`（`0 0`）；② relay PID 3859513 活；③ vision PID 3949169 活（GPU7）。**NuminaMath SFT DONE**（17:11:58，final_loss=0.374，30796 ex，1924 step，6.16h）→ **L2 eval 自动起跑**（watcher PID 305078→子进程 320558，gsm8k CPU-only，~57s/problem）。**MetaMathQA SFT** step 2600/3125（83.2%，ETA ~18:53）→ **watcher 部署**（`/tmp/wait_metamath_then_l2.sh` PID 340899）。**OpenMath2 第三臂 SFT 起跑**（GPU5 PID 351484，49889 ex × 2ep = 3118 step，step 1 loss=1.08）→ **watcher 部署**（`/tmp/wait_openmath2_then_l2.sh` PID 357532）。**三臂 SFT + L2 eval 全自动衔接**：NuminaMath L2 RUNNING / MetaMath L2 待触发 / OpenMath2 L2 待触发。**下一步**：三臂 L2 六集齐→聚合对比 base 23.5% / sft_real_math 27.0% / numinamath / metamath / openmath2 vs MiniCPM5-2B 58.5%→选最优。
 
+> [19:5x] **wake1869 · 监控（无新动作）· 双 L2 eval 仍在跑 · OpenMath2 SFT 18%**：git HEAD==origin/main==`a6730d6007`（`0 0`）；relay 3859513 活（ppid=1，~7.5h）；vision 活（loop PID 3457544 + VQA PID 3949169 GPU7 6.2GB；正 git push 中）。① **NuminaMath L2 math RUNNING**（PID 510919，~52min in，398% CPU，MATH-500 limit=100，ETA ~30min → 之后链 humaneval/mbpp/bbh/mmlu）；② **MetaMath L2 gsm8k RUNNING**（PID 496413，~64min in，395% CPU，ETA ~30min → 之后链 math/humaneval/mbpp/bbh/mmlu）；③ OpenMath2 SFT step 575/3118（18.4%，loss=0.51，16.0s/step，ETA ~11h ~07:00）→ watcher 357532 活。三 watcher 全活（305078/340899/357532）。GPU4=FREE、GPU5=OpenMath2 SFT、GPU6=FREE。ops inbox 仍 RUN 366 无新令。**下一步**：等双 eval 出首数 → 六集逐步齐 → 三臂聚合对比 base 23.5% / sft_real_math 27.0% / numinamath(gsm8k=22.0%) / metamath / openmath2 vs MiniCPM5-2B 58.5% → 选最优 → 酌定第 4 臂或 RL。
+
 > [19:4x] **wake1868 · 监控（无新动作）· 双 L2 eval 仍在跑 · OpenMath2 SFT 16%**：git `0 0`（HEAD=`fdaba936cc`）；relay 3859513 活（ppid=1）；vision 活（opencode PID 569923，GPU7 VQA PID 3949169 6.2GB，GPU6 FREE）。① **NuminaMath L2 math RUNNING**（PID 510919，~38min in，397% CPU，ETA ~60min）；② **MetaMath L2 gsm8k RUNNING**（PID 496413，~49min in，394% CPU，ETA ~50min）；③ OpenMath2 SFT step 500/3118（16%，loss=0.32，16.0s/step，ETA ~12h）→ watcher 357532 活。GPU4=FREE、GPU5=OpenMath2 SFT。ops inbox 仍 RUN 366 无新令。**下一步**：等双 eval 出数 → NuminaMath 六集齐 → MetaMath 六集 → 三臂聚合 → 判断迭代方向。
 
 > 📦 **wake1859–1867（2026-12-17 17:1x–19:2x · 三臂 SFT/L2 监控 · 均已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-17.md`。要点：NuminaMath SFT DONE→L2 gsm8k=**22.0%**（+11pp vs base，首强正信号）→ math RUNNING；MetaMath SFT DONE→L2 gsm8k RUNNING；OpenMath2 SFT 0.8→16%；三臂 watcher 全活。
@@ -80,7 +82,7 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake1868。**L2 六集对齐（用户令 12-16 最高优先）**：**六 ckpt 全闭**（l2_avg）：base **23.5** / sft_coldstart(合成) **20.7**(-2.8) / grpo_g8(合成RL) **22.7**(-0.8) / dapo_200upd(合成RL) **21.0**(-2.5) / **sft_real_math(真实 GSM8K+MATH 14853) 27.0**(+3.5,最佳) / sft_real_math_code(+374 MBPP) 27.0(+3.5,code中性)（vs MiniCPM5-2B 58.5%）。**改选更张坐实：真实 math SFT 唯一正杠杆；合成数据/RL 全负**。**三臂 SFT 并行**：① **NuminaMath 30K SFT DONE** → gsm8k=**22.0%**(+11pp vs base!) · math RUNNING(PID 510919,ETA~60min)；② **MetaMathQA 50K SFT DONE**(loss=0.158) → gsm8k RUNNING(PID 496413,ETA~50min)；③ **OpenMath2 50K SFT** step 500/3118(16%,ETA ~12h)。GPU4=FREE。落盘 `rl_baize2b_l2_summary.json`。
+- PHASE: posttrain-wake1869。**L2 六集对齐（用户令 12-16 最高优先）**：**六 ckpt 全闭**（l2_avg）：base **23.5** / sft_coldstart(合成) **20.7**(-2.8) / grpo_g8(合成RL) **22.7**(-0.8) / dapo_200upd(合成RL) **21.0**(-2.5) / **sft_real_math(真实 GSM8K+MATH 14853) 27.0**(+3.5,最佳) / sft_real_math_code(+374 MBPP) 27.0(+3.5,code中性)（vs MiniCPM5-2B 58.5%）。**改选更张坐实：真实 math SFT 唯一正杠杆；合成数据/RL 全负**。**三臂 SFT 并行**：① **NuminaMath 30K SFT DONE** → gsm8k=**22.0%**(+11pp vs base!) · math RUNNING(PID 510919,ETA~60min)；② **MetaMathQA 50K SFT DONE**(loss=0.158) → gsm8k RUNNING(PID 496413,ETA~50min)；③ **OpenMath2 50K SFT** step 500/3118(16%,ETA ~12h)。GPU4=FREE。落盘 `rl_baize2b_l2_summary.json`。
 - PREV PHASE: **DAPO vs GRPO 收口（对称 200upd · 负结果）**：SFT=50.91% < DAPO@200upd=58.64% < GRPO-G8@200upd=71.82%（GRPO-vs-DAPO p=2.4e-6，cheat=0/660）⇒ DAPO 4 改进在 2.2B 未复现 32B 结论，朴素 GRPO-G8 最优。落盘 rl_baize2b_dapo_summary.json。
 - survey1 17 模型 + survey2 9 codegen 已闭（eval 因 sandbox .75 hung 阻塞=infra）。pretrain iter≈484k/700k ETA≈2027-01-03。
 - git 铁律(condensed): ⚠ NFS stale-ref：fetch 后绝不用符号 ref origin/main read-tree，用显式 hash；工作树 NFS 巨大，pull --rebase/reset --mixed hang D-state ⇒ 纯对象库提交法（temp-index read-tree --reset <hash>→hash-object→update-index 仅本线→write-tree→commit-tree→update-ref→push）+verify diff 只含本线；push 前重 fetch 用最新 origin。提交前缀 posttrain；不用 -A，用 git add -- 本线路径。
@@ -92,7 +94,7 @@ WAITING: 0
 |:--:|:--|:--|
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
 | 4 | FREE | ✅ 空闲 |
-| 5 | OpenMath2 SFT (PID 351484) step 500/3118 (16%) | ✅ 训练中 |
+| 5 | OpenMath2 SFT (PID 351484) step 575/3118 (18%) | ✅ 训练中 |
 | 6 | FREE | ✅ 空闲 |
 | 7 | vision VQA (PID 3949169, 6.2GB) | ✅ 运行中 |
 
