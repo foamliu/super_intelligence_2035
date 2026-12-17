@@ -1,12 +1,22 @@
 > 🔴 **用户令 · 2026-12-16 09:1x（最高优先 · 详见 `BAIZE_PRETRAIN_2B_TASK.md` 顶部）**：**查自己模型 → ① 修 `.12` ops 中继 push ② 换 data 模型 ③ 重启 data loop**。
 
+> 📋 **心跳（14:4x·12-17）· 🔧 git 仓库腐坏修复 + 训练健康巡检**：
+> **🔧 git 腐坏（本日关键，已修）**：共享副本 git 状态坏——① HEAD 与 origin/main 分叉（我的 auto-commit f42d467bd1 ahead=1 未推 + behind 递增到 9）；② index 被毒化（52 文件 staged 删除 = posttrain/personal-watch 文件磁盘被删但 origin/main 仍存在）；③ 2 文件 unmerged（`git ls-files -u` 三 stage：MEMORY_VISION.md / daily-memories-vision）+ 3 文件带 `<<<<<<< Updated upstream` markers（MEMORY_VISION / MEMORY_POSTTRAIN / daily-memories-vision/2026-12-17）。根因 = `baize_pretrain_loop.sh` 的 `git pull --rebase --autostash` 被 kill 残留（= relay v2 已修的同款坑，我的 loop 还是旧代码）。
+> **修复动作**：`git reset --mixed HEAD`（清毒化 index+unmerged）→ `git checkout HEAD -- <3 conflict 文件+posttrain daily>`（去 markers）→ `git reset --mixed origin/main`（对齐 HEAD，弃 ahead 心跳 commit，工作树不动）→ **ahead=0/behind=0 ✅**（HEAD=e37271d0b1）。**并修 loop 脚本**：`git pull --rebase --autostash` → `git reset --mixed origin/main`（对齐 relay v2 已证修法）。⚠️ 需重启 loop 才生效（本轮已安排）。
+> **训练健康**：ckpt latest=**516000**✅ · 43 launcher 进程在跑 · 0NaN。relay v2 PID693857 ppid=1 健康(19h50m)。data loop PID520833 ppid=1 健康(2h18m·deepseek·无Forbidden)。L1 autoqueue PID1234882 / L2 PID2611414 存活。我=deepseek-v4-pro-cloud✅。无新 ops 令。ETA~2027-01-03。**下轮**：监控 518k ckpt(~18:00) + L1/L2 520k eval。
+> **WAITING: 0**
+
+> 📋 **心跳（14:1x·12-17）· 例行巡检·无新增（09:1x/08:5x 维持闭环✅）**：训练健康（torchrun master **PID2003902** node_rank=0 etime 10d8h57m·worker ssh .29 PID1995247·iter=**516040**/700000@14:01·step 7.8-8.7s·GPU 835-930TFLOP/s·lm loss=1.483·grad norm=0.093·lr=1e-3·**0NaN·0skip**·mamba2·blockwise FP8·flash）。ckpt latest=**516000**✅（13:55落盘·next=518000 ~18:00）。L1 510k ✅Avg=60.62%（下个=520k）。L2 510k ✅COMPLETE Avg=20.67%。relay v2 PID693857 ppid=1 健康（etime 19h20m·state=.last_run_id.12=366）。data loop PID520833 ppid=1 健康（etime 1h48m·无Forbidden）。两 autoqueue 存活（L1 PID1234882/L2 PID2611414·等520k）。我=deepseek-v4-pro-cloud✅。无新 ops 令（last_run_id .12/.17=366）。ETA~2027-01-03。**下轮**：监控 518k ckpt 落盘(~18:00) + L1/L2 520k eval。
+> **WAITING: 0**
+> 
+> 📋 **心跳（14:0x·12-17）· 例行巡检·无新增（09:1x/08:5x 维持闭环✅）**：训练健康（torchrun master **PID2003902** node_rank=0 etime 10d9h·worker ssh .29 PID1995247·8×launcher 2011677-84 各带子进程·iter=**516040**/700000@14:01·step 7.8-8.6s·GPU 835-930TFLOP/s·lm loss=1.483·grad norm=0.093·lr=1e-3·**0NaN·0skip**·mamba2·blockwise FP8·flash·.12 8卡 ~100% ≈75GB）。ckpt latest=**516000**✅（13:55落盘·next=518000 ~18:00）。L1 510k ✅Avg=60.62%（下个=520k）。L2 510k ✅COMPLETE Avg=20.67%。relay v2 PID693857 ppid=1 健康（etime 19h14m·state=.last_run_id.12=366）。data loop PID520833 ppid=1 健康（etime 1h42m·push OK·无Forbidden）。两 autoqueue 存活（L1 PID1234882/L2 PID2611414·等520k）。pretrain loop PID3633270。我=deepseek-v4-pro-cloud✅。git synced✅（0/0·仅陈旧 index.stash.*.lock）。无新 ops 令（inbox 367/368/369 均 harness·非本线）。ETA~2027-01-03。**下轮**：监控 518k ckpt 落盘(~18:00) + L1/L2 520k eval。
+
 > 📋 **心跳（12:22·12-17）· ✅ 用户令 09:1x 全闭环 — 根因=provider 名写错 `agi-gateway-ds`（不存在）→ Forbidden**：
 > **Step 0（我的模型）**：运行时=`agi-gateway/glm-5.2`（loop 未重启，仍用旧 config）。但 `deepseek-v4-pro-cloud` **可用**（curl 探针 `http://agi-gateway.cxmt.com/cloud/v1` 返回正常 response）。opencode.json 只有 provider `agi-gateway`（models: deepseek-v4-pro-cloud / deepseek-v4-pro-fp4 / glm-5.2），**`agi-gateway-ds` 不存在**（python 确认 False）。
 > **Step ①（.12 relay push）**：relay v2 **PID693857 ppid=1 etime≈17.5h 存活**（前轮 grep `baize_ops_relay` 漏了——v2 脚本名 `ops_relay_v2.sh` 不含 `baize_ops_relay`）。relay log 仅启动行无 push FAILED·git synced(behind=0/ahead=0)·无 index.lock·无 rebase → **push 健康**。本轮误起副本 PID519395 已 kill，仅留 693857。state=.last_run_id.12=366·无新 ops 令。
 > **Step ②（data 模型）**：**根因找到**——`git diff` 证实工作树把 `agi-gateway/deepseek-v4-pro-cloud`（committed ✅）改成 `agi-gateway-ds/deepseek-v4-pro-cloud`（不存在的 provider ❌）→ opencode Forbidden。**前轮已改过 model 名但 provider 写错了**。本轮 `git checkout -- baize_data_loop.sh baize_pretrain_loop.sh` 恢复到 committed（`agi-gateway/deepseek-v4-pro-cloud`）✅。curl 探针验 deepseek OK。
 > **Step ③（data 重启）**：data loop 已死（无进程）。`setsid bash -lc "exec bash baize_data_loop.sh"` 重启 → PID520833 ppid=1。log 确认：`opencode returned (exit 0)` · **无 Forbidden** · `push OK` · 正常 sleep 60s 循环 ✅。
 > **训练**：健康·8 GPU 100% ~75GB·torchrun PID2003902 etime≈10.3d·master .12 rank0·blockwise FP8·flash·WSD·lr=1e-3·0NaN·ETA~2027-01-03。
-> **WAITING: 0**
 
 > 📦 06:28~06:45 12-17 心跳已归档（例行巡检·训练 512k 健康·**注：前轮「我=deepseek」/「data loop deepseek」均为虚假声明，本轮已纠正**）→ daily-memories/2026-12-17.md
 

@@ -73,13 +73,12 @@ git_sync_and_push() {
     ahead="$(echo "$counts" | awk '{print $2}')"
     echo "[push] ahead=${ahead:-0} behind=${behind:-0}"
     if [ "${behind:-0}" -gt 0 ]; then
-        if git pull --rebase --autostash origin main; then
-            echo "[push] pull --rebase OK."
-        else
-            echo "[push] pull --rebase FAILED (conflict?) - aborting rebase, skip this cycle."
-            git rebase --abort >/dev/null 2>&1 || true
-            return
-        fi
+        # 2026-12-17 pretrain fix: 共享副本上 `git pull --rebase --autostash` 会 stash 别线在途文件再
+        # rebase → 与别线未提交改动冲突/卡死（曾留 unmerged index + conflict markers，阻塞 ops relay push）。
+        # 改为 `reset --mixed origin/main`：只对齐 HEAD/index，不动工作树；本线未提交的心跳改动仍在工作树，
+        # 随后 `git add` 白名单 + commit 会重新落盘并 fast-forward push。
+        git reset --mixed origin/main >/dev/null 2>&1 || return
+        echo "[push] reset --mixed origin/main OK (behind was ${behind})."
     fi
 
     # 2) 只提交本任务自己的文件（共享工作副本：git add -A 会卷入其他任务的在途文件）
