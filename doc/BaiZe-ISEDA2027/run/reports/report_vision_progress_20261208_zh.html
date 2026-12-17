@@ -838,6 +838,21 @@
   <p><strong>结论</strong>：① <strong>ggml-org <code>--moe-cache-cpu-share 0.95</code> 最快</strong>（prompt 48.6 / gen 7.4 t/s），比原 build-cuda 同配置 +8.5%/+5.7%。② <code>--moe-cache-mib</code> 4096/8192 效果在噪声内（±0.3 t/s）。③ cpu-share 0.95 <strong>不需要</strong> moe-cache-mib 配合即最优。④ clean vs dirty（load 173 vs 185）：ngl24_ncmoe8 44.8/7.0 vs 40.6/6.7 = +10.3%/+4.5%（确认 load 污染存在但不大）。⑤ <strong>最终最快配置 vs data 参照 = 81×/8.2×；vs 纯 CPU baseline = 2.3×/1.7×</strong>。⑥ t112 killed（40min CPU 饥饿垃圾）· lazyoff_t32 待 load<40 补跑。</p>
 </div>
 
+<div class="card card-green">
+  <h3>③d、单卡 GPU6 ncmoe 扫描（2026-12-17 16:0x 用户令 · 「合并一张卡填满显存是否更快」）</h3>
+  <p>用户假设：双卡 GPU6+7 净显存仅 ~26GB（每卡 ~13GB），A40 单卡 46GB 大量闲置 → 合并到一张卡 + 提高 <code>-ncmoe</code> 卸更多专家到 GPU → 是否更快？测法：<code>CUDA_VISIBLE_DEVICES=6</code>（单卡）· ngl=14（单 A40 硬上限 · ngl=24 需 70GB > 46GB OOM）· 128 输入/64 输出 · nice19 · <code>--moe-cache-cpu-share 0.95</code> · ggml-org build-ggml · load~266。</p>
+  <table>
+    <tr><th>ngl</th><th>ncmoe</th><th>prompt t/s</th><th>gen t/s</th><th>GPU6 peak MiB</th><th>wall</th><th>状态</th></tr>
+    <tr><td>14</td><td>8</td><td>27.9</td><td>2.9</td><td>44105</td><td>3:46</td><td class="green">✅</td></tr>
+    <tr><td>14</td><td>10</td><td>28.5</td><td>2.3</td><td>44105</td><td>0:50</td><td class="green">✅</td></tr>
+    <tr><td>14</td><td>12</td><td>25.3</td><td>0.2 ⚠️</td><td>44105</td><td>5:15</td><td class="green">✅ (load 噪声)</td></tr>
+    <tr><td><strong>14</strong></td><td><strong>14</strong></td><td><strong>31.6</strong></td><td><strong>5.0</strong></td><td>44105</td><td>0:35</td><td class="green">✅ 最优</td></tr>
+    <tr><td>15</td><td>14</td><td>—</td><td>—</td><td>45009</td><td>0:16</td><td class="red">OOM (差 1294 MiB)</td></tr>
+    <tr><td>16</td><td>14</td><td>—</td><td>—</td><td>269</td><td>0:11</td><td class="red">OOM (即时)</td></tr>
+  </table>
+  <p><strong>结论</strong>：① <strong>单卡最优 = ngl14_ncmoe14 = 31.6/5.0 t/s</strong>——counterintuitive：ncmoe14 = 全部 MoE 专家卸 CPU，GPU 专注 attention/FFN → gen 最快（vs ncmoe8 的 2.9 t/s）。② <strong>vs 双卡最优（48.6/7.4）= 65%/68%</strong> → <strong>单卡不快于双卡</strong>，用户假设不成立。③ <strong>ngl=15 OOM</strong>（差 1294 MiB）→ ngl=14 是单 A40 硬上限（44105/46068 MiB = 96%）。④ GPU6 显存恒 44105 MiB，ncmoe 不影响显存——瓶颈 = GPU 层数（14/61 vs 双卡 24/61），非显存利用率。⑤ ncmoe12 gen=0.2 为 load 争抢噪声（wall 5:15 vs ncmoe14 的 0:35）。⑥ v1 sweep（ngl=24）全 OOM（70GB > 46GB）。</p>
+</div>
+
 <div class="card card-blue">
   <h3>④ 结论：vs data 32 线程参照</h3>
   <table>
