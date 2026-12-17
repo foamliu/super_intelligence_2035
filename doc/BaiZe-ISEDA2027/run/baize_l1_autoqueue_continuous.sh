@@ -29,6 +29,7 @@ SERVER=/nas_train/app.e0031982/code/llama.cpp/build/bin/llama-server
 TASKS="arc_challenge,arc_easy,boolq,hellaswag,openbookqa,piqa,sciq,winogrande"
 PORT=8191
 TRAIN_LOG=/tmp/baize_s1_baize2b_worker.log
+MASTER_LOG=/tmp/baize_s1_baize2b_master.log
 LOG=/tmp/baize_l1_autoqueue_continuous.log
 
 ts() { date '+%Y-%m-%d %H:%M:%S'; }
@@ -38,6 +39,9 @@ check_train_health() {
   local pid; pid=$(find_train_pid)
   if [ -z "$pid" ]; then echo "$(ts) [WARN] no train PID — deferring" | tee -a "$LOG"; return 1; fi
   local avg_ms; avg_ms=$(tail -50 "$TRAIN_LOG" 2>/dev/null | grep 'elapsed time per iteration' | tail -5 | grep -oP 'elapsed time per iteration \(ms\): \K[0-9.]+' | awk '{s+=$1;n++} END{if(n>0) printf "%.0f", s/n; else print "9999"}')
+  if [ "$avg_ms" = "9999" ]; then
+    avg_ms=$(tail -80 "$MASTER_LOG" 2>/dev/null | grep -oP 'Step Time : \K[0-9.]+' | tail -5 | awk '{s+=$1;n++} END{if(n>0) printf "%.0f", s/n*1000; else print "9999"}')
+  fi
   local avg_int=${avg_ms%.*}
   echo "$(ts) [gate] PID=$pid step_avg5=${avg_ms}ms (gate ${GATE_MS}ms)" | tee -a "$LOG"
   [ "${avg_int:-9999}" -le "$GATE_MS" ] 2>/dev/null
