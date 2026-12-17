@@ -1,5 +1,20 @@
 # BAIZE_HARNESS_TASK.md
 
+> ## 🔴 用户令 · 2026-12-17 — **补一份各评测组收口 ETA（基于实测速度，🚫 不许拍脑袋）**
+>
+> **来源**：用户问「harness 评测有没有 ETA？难道遥遥无期了吗？」——当前 `MEMORY_HARNESS.md` 只有各臂文件数快照、**无 ETA**。要求 harness 本轮补出**可核验 ETA**。
+>
+> **要求（本轮立即执行，结果回写 `MEMORY_HARNESS.md` 顶部，新增 `ETA:` 行）**：
+> 1. **实测速度**：对 5 组 SWE-bench（1213/qwen/kimi/glm/flash）+ TB，取**两个真实时间点**的 `predictions_ablate_*_<run_tag>/` 有效文件数差 ÷ 时间差，算每组每臂**实测题/h**。速度必须来自落盘数据（两个时间戳 + 两个文件数，路径写进心跳），🚫 不许用「经验值/大约」。
+> 2. **逐臂剩余**：`剩余 = 500 − 有效完成数`（有效口径 = 非空 patch 且非 infra；infra 空 patch 按 resume 队列 pending 另算）。逐组逐臂列出剩余，**点名瓶颈臂**（当前 glm arm0/arm3、arm5 qiming 的 qwen 臂）。
+> 3. **给 ETA**：按「剩余 ÷ 实测速度」推每组 6 臂**收口时间点**，再叠加 eval + gen_report 固定耗时 → 每组**出报告 ETA**。给不出精确值就按实测速度给「最快/最慢」区间，区间也要由速度推出来。
+> 4. **标假设**：显式列出影响 ETA 的假设（白天同事抢 key→429 降并发；arm5 qiming 串行硬瓶颈；resume 队列二次拉长等），每条标注对 ETA 的**提前/延后**方向。
+> 5. **回写**：`MEMORY_HARNESS.md` 顶部新增 `ETA:` 行（格式「组名→收口时间→报告时间→瓶颈臂→依据」）+ `daily-memories-harness/2026-12-17.md` 一行。
+>
+> **判据（做完自查）**：① 每个速度能追到两个时间点文件数 + 时间戳（路径写进心跳）；② 瓶颈识别与当前快照一致（glm、arm5 qiming）；③ 🚫 不出现「无法估计 / 遥遥无期」——给不出精确值就给**有依据区间**。
+>
+> **WAITING: 0（立即执行）**。
+
 > ## 🔴 用户令 · 2026-12-16 08:2x — **本机 ops 中继：若不在 → 拉起来**（详见 `MEMORY_HARNESS.md` 顶部）
 > 做法见 `MEMORY_HARNESS.md` 顶部一行 · **WAITING: 0**
 
@@ -339,47 +354,7 @@ bash eval_deepseek_6x500.sh
 
 ---
 
-### 🔴 用户令（2026-12-11 · 次新）· **run_tag 以后必须带日期（如 1211_doubao6x500）**
-
-> **用户原话**：「告诉 harness，以后 run_rag 带上日期，比如 1211_doubao6x500」
-
-**要求**：
-1. **run_tag 命名规范（常驻，后续所有评测）**：必须带日期前缀，格式 `MMDD_<实验名>`，例如 `1211_doubao6x500`（12月11日 + doubao6x500）。🚫 不再用无日期的 `doubao10x500` 这种裸名字。
-2. **本次 6 臂重启的 run_tag 定为 `1211_doubao6x500`**（承接「10 臂→6 臂重启」令，把原建议的 `doubao6x500` 改为 `1211_doubao6x500`）。
-3. 所有派生命名（predictions 目录 `predictions_ablate_<arm>_1211_doubao6x500`、trace 目录、归档 tar、报告文件名、eval JSON、config hash manifest 等）都要带上这个日期前缀，保持可回溯、不同日期的同名实验不冲突。
-
-**WAITING: 0（立即执行）**。与「10 臂→6 臂重启」合并执行。
-
-### 🔴 用户令（2026-12-11 · **次新**）· **修改设定：10 臂 → 6 臂，重启评测**
-
-> **用户原话**：「今天如此，修改设定 10臂->6臂，重启评测」+ 给了 6 臂新配置表。
-
-**新 6 臂配置（替代原 10 臂，去掉 compaction 维度）**：
-
-| # | harness | LLM | policy | thinking |
-|:--|:--|:--|:--|:--|
-| 0 | zhulong | doubao-pro | 无 | low |
-| 1 | zhulong | doubao-pro | 无 | medium |
-| 2 | zhulong | doubao-pro | **有** | low |
-| 3 | zhulong | doubao-pro | **有** | medium |
-| 4 | cline（=cline-patched） | doubao-pro | 无 | medium |
-| 5 | qiming | doubao-pro | 无 | N/A |
-
-**改动要点（承接上一条核验结论）**：
-1. **臂数 10→6**：去掉 compaction 维度（basic/agentic）——核验已证该维度在 SWE-bench 500 上**触发条件从不满足、无观测效应、不该作有效自变量**。故 zhulong 从「policy×compaction×thinking=8 臂」缩为「policy×thinking=4 臂」。
-2. **消融变量只剩**：policy（无/有）× thinking（low/medium）2×2，+ cline 基线 + qiming 基线 = 6 臂。
-3. **题集不变**：完整 SWE-bench Verified 500 题（`verified_500_ids.txt`）。
-4. **模型不变**：doubao-seed-2.0-pro-cloud（key 已配置，🚫 不入库）。
-5. **policy 修复沿用**：arm2/3（有 policy）补 `CLINE_REQUIRED_PLUGINS=agent-policy-engine`；arm0/1/4/5（无 policy）不设。
-6. **trace 隔离 + 归档信息节沿用**：新 run_tag 建议 `doubao6x500`，trace 落 `/nas_inference/app.e0031982/harness_traces/`（按 run_tag 隔离），报告带【归档信息】节。
-
-**实施**：
-- 停掉当前 10×500 predict（`launch_doubao_10x500.sh stop`），旧产物归档（保留只读）。
-- 复制 500 版脚本 → 6 臂版（`launch_doubao_6x500.sh` / `gen_report_6way_doubao_pro_500.py` 等），改 CONFIGS 为上面 6 行、`RUN_TAG=doubao6x500`、`N_ARMS=6`、`DENOM=500`。
-- canary（每臂 1 题）验证 policy 臂 audit 有 deny / 无 policy 臂 0 audit，通过后放 500 全量。
-- 报告：核心结论（policy × thinking 均值对比 + cline/qiming 对比）+ 主表 + 归档信息节。
-
-**WAITING: 0（立即执行）**。顺序：停 10×500 → 改脚本 → commit+push → canary → 放 6×500 全量。
+> 📦 用户令（2026-12-11 · run_tag 带日期 + 10臂→6臂重启）· ✅ 已交付 → 原文见 ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-17」节。**常驻保留**：① run_tag 必须带日期前缀 `MMDD_<实验名>`；② 评测为 6 臂（zhulong policy×thinking 4 + cline-patched + qiming）。
 
 
 > 📦 12-11 已交付令原文（trace 核验 22:35 / ETA 22:15 / trace 核验报告 / 抽样核验 trace / trace 隔离 / 检查 policy / 验证 qiming trace / 启动 10×500 / trace 迁 NFS）· ✅ 均已交付 → ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-12（12-11 已交付令原文）」节。
