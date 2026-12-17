@@ -10,7 +10,7 @@ LOG="$RUN_ROOT/l2_eval_20261216/run_l2_openmath2_combined.log"
 
 MODELS=(
   "sft_openmath2_final|$RUN_ROOT/rl_baize2b_runs/baize2b_sft_openmath2/final"
-  "sft_combined_math_final|$RUN_ROOT/rl_baize2b_runs/baize2b_sft_combined/final"
+  "sft_combined_math_final|$RUN_ROOT/rl_baize2b_runs/baize2b_sft_combined_math/final"
 )
 
 declare -A TASKS
