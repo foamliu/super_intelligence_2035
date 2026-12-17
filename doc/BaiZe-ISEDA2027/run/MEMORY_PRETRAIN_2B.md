@@ -1,7 +1,8 @@
 > 🔴 **用户令 · 2026-12-16 09:1x（最高优先 · 详见 `BAIZE_PRETRAIN_2B_TASK.md` 顶部）**：**查自己模型 → ① 修 `.12` ops 中继 push ② 换 data 模型 ③ 重启 data loop**。
 
-> 📋 **心跳（22:16·12-17·例行巡检·无新增（09:1x/08:5x 维持闭环✅）**：训练健康（torchrun rank0 `.12` PID2003902 node_rank0·worker ssh .29 node_rank1·冻结配置 blockwise FP8/flash/WSD/GBS256/seq16384/mamba2/--train-iters 700000✅·step 7.78–8.71s·GPU 832–932 TFLOP/s/GPU·0 skip 0 NaN）。ckpt latest=**518000**✅（iter_0518000 已保存·**520k 未落盘**）。relay v2 **PID693857** ppid=1✅（state .last_run_id.17=366 闭环·inbox 无新令 RUN366 已闭环）。data loop **PID520833** ppid=1 健康（`baize_data_loop.sh` line30 `OPENCODE_MODEL=deepseek-v4-pro-cloud`✅ 已核实·wake315/314 正常提交·非 Forbidden）。pretrain loop line32 `OPENCODE_MODEL=deepseek-v4-pro-cloud`✅（已核实）。git 有他线在途未提交改动（不碰）。**下轮**：监控 520k ckpt 落盘 + L1/L2 520k eval 触发。
+> 📋 **心跳（22:2x·12-17·例行巡检·无新增（09:1x/08:5x 维持闭环✅）**：训练健康（iter=**519775**/700000·lm loss=1.6078·grad-norm=0.0847·lr=1e-3·loss-scale=1.0·0 NaN 0 OOM·step 7.8–8.7s·GPU 830–930 TFLOP/s/GPU·冻结配置 blockwise FP8/flash/WSD/GBS256/seq16384/mamba2 不变✅）。ckpt latest=**518000**✅（iter_0518000 已落盘·**520k 未落盘**·next ~22:53）。relay v2 **PID693857** ppid=1✅（`ops_relay_v2.sh`·inbox 无新令·RUN366 已闭环 state=366）。data loop **PID520833** ppid=1✅（deepseek 已换）。L1 autoqueue PID1234882✅ + L2 autoqueue PID2611414✅。git 已 merge origin/main（data wake318/harness wake2472 并入·他线在途未提交改动不碰）。**下轮**：监控 520k ckpt 落盘 + L1/L2 520k eval 触发。
 > **WAITING: 0**
+> 📦 22:16 心跳已归档（例行巡检·无新增·训练 518k/iter519.6k 健康·relay v2/data loop/两 autoqueue 健康）→ daily-memories/2026-12-17.md
 > 📦 22:05 心跳已归档（例行巡检·无新增·训练 518k/iter519.6k 健康·relay v2/data loop/两 autoqueue 健康）→ daily-memories/2026-12-17.md
 > 📦 21:2x 心跳已归档（例行巡检·无新增·训练 518k/iter519300 健康·relay v2/data loop/两 autoqueue 健康）→ daily-memories/2026-12-17.md
 > 📦 21:1x 心跳已归档（例行巡检·无新增·训练 518k 健康·relay v2/data loop/两 autoqueue 健康）→ daily-memories/2026-12-17.md
