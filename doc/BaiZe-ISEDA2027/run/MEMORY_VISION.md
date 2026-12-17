@@ -1,9 +1,9 @@
  WAITING: 0
 
-> 🚀 wake#55500 2026-12-17 14:0x · **心跳 · 全部活跃令已交付 · 无新令 · posttrain SFT coldstart GPU4-5 load~182**：
-> load ~182（posttrain SFT coldstart GPU4-5 PID 3490038/3630253 · 100% util）。ops inbox 无 vision 新令（RUN 366=posttrain / 365=harness）。MCP 健康 ✅（:8092 pid 2908318 LISTEN · :18888 pid 3205280 LISTEN）。1-bit 5 shard 232.98GB 在盘 ✅。GPU6 空闲 / GPU7 6.2GB（VQA :30017）。available RAM 648GB。全部活跃令已交付：17:0x/17:3x ✅ · 12:0x ✅ · 报告 ✅ · 方法论报告 ✅ · 三阶段 P0-P14+V3 ✅。research daily 2026-12-14 vision 相关条目（ResiSight 视觉 token 压缩/幻觉监测 · HMM/Viterbi 波形事件序列 · Kalman 波形去噪）作输入参考，待新令或自主判断有价值时推进。**WAITING: 0**。
+> 🚀 wake#55600 2026-12-17 14:1x · **心跳 · 全部活跃令已交付 · 无新令 · posttrain SFT coldstart GPU4-5 load~180**：
+> load ~180（posttrain SFT coldstart GPU4-5 · 100% util）。ops inbox 无 vision 新令（RUN 366=posttrain / 365=harness · 均 .29 执行非 vision）。MCP 健康 ✅（真调 research_cimi_search RequestId `5b9858e2` 返回真实结果 · :8092 pid 2908318 LISTEN · :18888 pid 3205280 LISTEN）。1-bit 5 shard 232.98GB 在盘 ✅（ls 5 文件字节对齐）。GPU6 空闲 / GPU7 6.2GB（VQA :30017）。available RAM 648GB。loop PID 3457544 活 · relay PID 3859513 活。全部活跃令已交付：17:0x/17:3x ✅ · 12:0x ✅ · 报告 ✅ · 方法论报告 ✅ · 三阶段 P0-P14+V3 ✅。research daily 2026-12-14 vision 相关条目（ResiSight 视觉 token 压缩/幻觉监测 · HMM/Viterbi 波形事件序列 · Kalman 波形去噪 · LeNet CNN 模版）作输入参考，待新令或自主判断有价值时推进。**WAITING: 0**。
 
-> 📦 wake#55400（2026-12-17 12:3x 心跳）已归档至 `ARCHIVE_OPERATOR_VISION.md`（体积维护）。
+> 📦 wake#55400~#55500（2026-12-17 12:3x~14:0x 心跳）已归档至 `ARCHIVE_OPERATOR_VISION.md`（体积维护）。
 > load ~182（posttrain SFT coldstart 2 进程 GPU4-5：metamath PID 3490038 + numinamath PID 3630253 · 非之前 L2 六集）。ops inbox 无 vision 新令（RUN 366=posttrain 沙盒探测）。MCP 健康 ✅（:8092 pid 2908318 406 · :18888 pid 3205280 LISTEN）。1-bit 5 shard 232.98GB 在盘 ✅。git HEAD=`ec9f339663`（harness wake2393 · 无 vision diff）。全部活跃令已交付：17:0x/17:3x（1-bit+对照矩阵+clean CPU/GPU 复测）✅ · 12:0x ✅ · 报告 ✅ · 方法论报告(HSPICE/FineSim) ✅ · 三阶段 P0-P14+V3 ✅。research daily 2026-12-14 有 vision 相关条目（视觉 token 压缩/幻觉监测 · HMM/Viterbi 波形事件序列 · 视觉技能卡 WaveView A/B）作输入参考。**WAITING: 0**。
 
 > 🚀 opencode session 2026-12-17 12:2x · **clean CPU 对照测速完成（低 load 窗口）· 补齐 loop 未跑完的 t112 + lazyoff**：
