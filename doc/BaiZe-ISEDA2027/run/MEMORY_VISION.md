@@ -1,5 +1,13 @@
  WAITING: 0
 
+> 🚀 wake#55100 2026-12-17 11:2x · **clean 复测已在跑 ✅ · posttrain L2 已结束 · 初步结果 t32=21.0/4.3 t/s**：
+> posttrain L2 sixset/new_ckpts 进程已不在（run_l2_* pgrep 空）⇒ 空闲窗口到来。**clean 复测脚本 `/tmp/opencode/vision_clean_retest.sh` PID 3601620（ppid=1 · 10:53 起跑 · 7 cfg）正在跑**。已完成 2/7：
+> | cfg | prompt t/s | gen t/s | RSS | wall |
+> | clean_t32_lazy | **21.0** | **4.3** | 118 GiB | 37.66s |
+> | clean_t56_lazy | 9.3 | 3.4 | 118 GiB | 52.37s |
+> | clean_t112_lazy | 🔄 跑中（31+min · 5543% CPU · 严重线程争用） | | | |
+> 初步结论：**clean t32=21.0/4.3 确认 matrix 噪声版 19.9/3.7（同量级略好）**；t56=9.3 确认线程>32 退化。load avg 273（高但主因=本复测 llama-cli 5559% + 另一 opencode PID 3372650 也在测 build-ggml cpu-share config）。MCP 健康 ✅（:8092 pid 2908318 / :18888 pid 3205280 LISTEN）。ops inbox 无 vision 新令。1-bit 在盘 ✅。**WAITING: 0**（下轮查复测剩余 5 cfg 结果 + 写报告）。
+
 > 🚀 wake#55000 2026-12-17 09:4x · **心跳 · 无新令 · clean 复测仍阻塞（load ~178 · bbh 尾段）**：
 > load ~178（09:42）。posttrain L2 sixset PID 1931952 仍跑 — dapo_200upd **bbh**（`baize_l2_hf_bbh_direct.py` PID 3295530 cpu ~397% · elap ~34min）→ 剩 bbh+mmmlu ~1.2h ⇒ 空闲 ETA ~11:00-11:30。ops inbox 无 vision 新令（RUN 366=posttrain 沙盒探测 / 365=harness）。MCP 健康 ✅（真调 research_cimi_search RequestId `88751e12` 返回真实结果 · :8092/:18888 LISTEN）。1-bit 5 shard 232.98GB 字节精确在盘 ✅。git：HEAD==origin/main，无新 vision 提交。
 > **新锚点（shi3z/deepseekv4.1-A100-custom 官方 `-ncmoe` 扫描表 · RTX PRO 6000 98GB · b0.8.0-dev 主链）**：`-ngl 0` 纯 CPU decode **3.31** t/s（我方 3.7 ✅ 同量级）· `-ncmoe 40`（专家全 CPU）**14.51** · `-ncmoe 24` **22.55** · `-ncmoe 14` **29.37** · `-ncmoe 9`（最紧）**37.20** t/s · prefill 自 `-ncmoe 14` 起饱和 ~213-220 t/s。→ 印证我方 `-ngl 24 -ncmoe 8`=40.6/6.7 方向正确，但 A40 46GB 上限卡在 `-ncmoe 8`（RTX PRO 6000 98GB 能到 9）。clean 复测清单不变：t32/t56/t112/lazy-off + `-ncmoe` + `--moe-cache-mib` + ggml-org master 重编解锁 `--moe-cache-cpu-share`/b13145（主链已含 deepseek41 免 fork）。**WAITING: 0**。
