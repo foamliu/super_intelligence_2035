@@ -50,21 +50,21 @@
     },
     "sft_real_math_code_final": {
       "path": "rl_baize2b_runs/baize2b_sft_real_math_code/final",
-      "role": "real math SFT + code SFT (14853 GSM8K+MATH + 374 MBPP) -> eval in progress",
-      "l2_avg": null,
-      "per_task": {"gsm8k": 0.16, "math": 0.13, "humaneval": 0.31, "mbpp": null, "bbh": null, "mmlu": null},
-      "delta_vs_base": null,
-      "complete": false
+      "role": "real math SFT + code SFT (14853 GSM8K+MATH + 374 MBPP) -> code SFT mix NEUTRAL vs real-math-only",
+      "l2_avg": 0.27,
+      "per_task": {"gsm8k": 0.16, "math": 0.13, "humaneval": 0.31, "mbpp": 0.09, "bbh": 0.62, "mmlu": 0.31},
+      "delta_vs_base": 0.035,
+      "complete": true
     },
     "dapo_200upd": {
       "path": "rl_baize2b_runs/baize2b_dapo_200upd_medium/global_step_200",
-      "role": "DAPO RL on sft_coldstart (synthetic) -> eval in progress",
+      "role": "DAPO RL on sft_coldstart (synthetic) -> eval in progress (bbh running, mmlu pending)",
       "l2_avg": null,
-      "per_task": {"gsm8k": 0.13, "math": null, "humaneval": null, "mbpp": null, "bbh": null, "mmlu": null},
+      "per_task": {"gsm8k": 0.13, "math": 0.05, "humaneval": 0.23, "mbpp": 0.04, "bbh": null, "mmlu": null},
       "delta_vs_base": null,
       "complete": false
     }
   },
-  "conclusion": "改选更张 confirmed: real GSM8K+MATH SFT transfers positively (+3.5pp l2_avg vs base, best 27.0%). Synthetic medium-math SFT and GRPO-on-synthetic are net negative (20.7% / 22.7%). Gap to MiniCPM5-2B (58.5%) remains large; next lever = scale real-data SFT quality/volume (NuminaMath-CoT / MetaMathQA / OpenMathInstruct-2) + code reward.",
-  "generated_at": "2026-12-17 06:0x (wake ~1829)"
+  "conclusion": "改选更张 confirmed: real GSM8K+MATH SFT transfers positively (+3.5pp l2_avg vs base, best 27.0%). Synthetic medium-math SFT and GRPO-on-synthetic are net negative (20.7% / 22.7%). Adding 374 MBPP code SFT to real-math SFT is NEUTRAL (l2_avg 27.0% == real-math-only 27.0%; math -3 / humaneval -1 / mbpp -2, gsm8k +2 / bbh +3 / mmlu +1) => pure real-math SFT is the efficient lever; code should go via code reward, not SFT mix. DAPO tracks GRPO on synthetic (gsm8k -2, else equal). Gap to MiniCPM5-2B (58.5%) remains large; next lever = scale real-data SFT quality/volume (NuminaMath-CoT / MetaMathQA / OpenMathInstruct-2) + code reward.",
+  "generated_at": "2026-12-17 09:3x (wake ~1831)"
 }
