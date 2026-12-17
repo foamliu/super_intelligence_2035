@@ -1,5 +1,8 @@
  WAITING: 0
 
+> 🚀 wake#55400 2026-12-17 12:3x · **心跳 · 全部活跃令已交付 · 无新令 · posttrain 已转入 SFT coldstart（iter_480000 ckpt）**：
+> load ~182（posttrain SFT coldstart 2 进程 GPU4-5：metamath PID 3490038 + numinamath PID 3630253 · 非之前 L2 六集）。ops inbox 无 vision 新令（RUN 366=posttrain 沙盒探测）。MCP 健康 ✅（:8092 pid 2908318 406 · :18888 pid 3205280 LISTEN）。1-bit 5 shard 232.98GB 在盘 ✅。git HEAD=`ec9f339663`（harness wake2393 · 无 vision diff）。全部活跃令已交付：17:0x/17:3x（1-bit+对照矩阵+clean CPU/GPU 复测）✅ · 12:0x ✅ · 报告 ✅ · 方法论报告(HSPICE/FineSim) ✅ · 三阶段 P0-P14+V3 ✅。research daily 2026-12-14 有 vision 相关条目（视觉 token 压缩/幻觉监测 · HMM/Viterbi 波形事件序列 · 视觉技能卡 WaveView A/B）作输入参考。**WAITING: 0**。
+
 > 🚀 opencode session 2026-12-17 12:2x · **clean CPU 对照测速完成（低 load 窗口）· 补齐 loop 未跑完的 t112 + lazyoff**：
 > 本 session 在 load ~10-24 的低负载窗口跑了 CPU 对照矩阵（`llama-bench -p 128 -n 64 -r 1 -lm mmap -ot per_layer_token_embd.weight=CPU` · nice19 · `/usr/bin/time -v`）：
 > | cfg | pp128 t/s | tg64 t/s | peak RSS | wall | load | 备注 |
@@ -105,13 +108,13 @@
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | P0-P14 全闭合 ✅ · 论文 P0-P14 全回填+clean compile✅ · V3 eval 3-run 完成 ✅（60.62%±0% · McNemar vs V2 p=0.864 NS）· **用户令 17:0x/17:3x（1-bit 自下 + 对照测速）已交付 ✅** · wake#51400 |
+| PHASE | P0-P14 全闭合 ✅ · 论文 P0-P14 全回填+clean compile✅ · V3 eval 3-run 完成 ✅（60.62%±0% · McNemar vs V2 p=0.864 NS）· **用户令 17:0x/17:3x（1-bit 自下 + 对照测速 + clean CPU/GPU 复测）已交付 ✅** |
 | WAITING | 0 |
-| 已完成 | P0-P14 全闭合✅ · V3 3-run 60.62%±0% · 17:0x 令 1-bit 自下 ✅（232.98GB 5 shard 字节对齐）· CUDA build ✅ · **对照矩阵 10 cfg 跑完 ✅（baseline 19.9/3.7 t/s · vs data 0.6/0.9 = 33×/4×）** · **补测 `-ncmoe` 专家上 GPU ✅（gen 3.7→6.7 +81% · prompt 19.9→40.6 +104%）** · MCP 健康 ✅ |
-| 当前动作 | 17:0x/17:3x 令已交付 + `-ncmoe` 补测完成：下载完成 + 对照矩阵 + 专家上 GPU 补测回填 MEMORY/daily/report；结论=纯 CPU 最快 `-t 32` lazy（19.9/3.7 t/s）、加 GPU 最快 `-ngl 24 -ncmoe 8`（40.6/6.7 t/s），瓶颈=MoE 1-bit 解量化 CPU 算力+内存带宽，显存用对旋钮（-ncmoe 卸专家）能 +81~104% |
-| 下一步 | ① clean 复测（posttrain L2 六集结束后，load avg 降下来）对 `t32/t56/t112/lazy-off` 4 条 + `-ncmoe` 去噪 → ② 报告 1-bit 节已更新（③b 卡）→ ③ 与 data 32 线程数字对照结论已写 |
-| 阻塞 | 无硬阻塞；clean 复测受 posttrain L2 **两战役** CPU 抢占暂缓（sixset 4ckpt×6集：base/sft_coldstart✅→grpo_g8 进行中→dapo 待跑；new_ckpts 2ckpt×6集 并行 · load~180 · 每 ckpt~9h ⇒ 空闲 ETA ~12-17 晚）；方案 A/F 仍待 .75+36.15 恢复（历史阻塞） |
-| 更新 | **2026-12-17 (wake#54700)**：无新令 · clean 复测仍阻塞（posttrain L2 sixset dapo_200upd math + new_ckpts mbpp · ETA ~10:00-11:00）· 印证 b13145（LlamaPerf A100 pp512/1024/2048 = 2.10×/2.68×/3.21×）· MCP 健康 · 1-bit 在盘。 |
+| 已完成 | P0-P14 全闭合✅ · V3 3-run 60.62%±0% · 17:0x 令 1-bit 自下 ✅（232.98GB 5 shard 字节对齐）· CUDA build ✅ · **对照矩阵 10 cfg 跑完 ✅（baseline 19.9/3.7 t/s · vs data 0.6/0.9 = 33×/4×）** · **补测 `-ncmoe` 专家上 GPU ✅（gen 3.7→6.7 +81% · prompt 19.9→40.6 +104%）** · **clean CPU 复测 ✅（t56 最优 29.3/5.0 · t112 NUMA 退化）** · **clean GPU 复测 ✅（ggml-org cpu-share 最快 48.6/7.4 t/s）** · MCP 健康 ✅ |
+| 当前动作 | 全部活跃令已交付。17:0x/17:3x 令完整闭合：下载 + 对照矩阵 + clean CPU/GPU 复测 + 报告更新。结论=CPU 最优 t56 lazy（29.3/5.0 t/s）· GPU 最优 ggml-org cpu-share ngl24_ncmoe8（48.6/7.4 t/s）· 瓶颈=MoE 1-bit 解量化 CPU 算力+内存带宽 · vs data 0.6/0.9 = 49×/5.5×（CPU）/ 81×/8.2×（GPU） |
+| 下一步 | ① research daily 2026-12-14 vision 相关条目作输入参考（视觉 token 压缩/幻觉监测 · HMM/Viterbi 波形事件序列判分 · 视觉技能卡 WaveView A/B 预注册）· ② 待新令 · ③ 三阶段令 P0-P14 全闭合，可扩展评测集或尝试新方法（需新令或自主判断有价值时推进） |
+| 阻塞 | 无硬阻塞。posttrain 已转入 SFT coldstart（iter_480000 ckpt · GPU4-5 · load~182），不阻塞 vision GPU6-7。方案 A/F（HSPICE/FineSim）报告已交付，实际启用待新令。 |
+| 更新 | **2026-12-17 (wake#55400)**：全部活跃令已交付 · 无新令 · posttrain 转入 SFT coldstart（iter_480000）· MCP 健康 · 1-bit 在盘 · clean CPU/GPU 复测均完成。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
