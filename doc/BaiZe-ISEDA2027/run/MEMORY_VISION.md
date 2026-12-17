@@ -3,7 +3,11 @@
 > 🚀 opencode session 2026-12-17 19:5x · **心跳 · 无新令 · load~186 · MCP 健康 · 全部活跃令已交付**：
 > load ~186（posttrain SFT GPU4-5 100% util · load avg 186/184/189）。ops inbox 无 vision 新令（.last_run_id.17=366 · RUN 366=posttrain / 365=harness）。MCP 健康 ✅（:8092 pid 2908318 · :18888 pid 3205280 · :30017 VQA pid 3949169 全 LISTEN）。1-bit 5 shard 232.98GB 在盘 ✅。GPU6 空闲 / GPU7 6.2GB（VQA）。available RAM 664GB。全部活跃令已交付：16:0x ✅（单卡 ncmoe 0→14 @ngl14 均 ~34/5.8 · vs 双卡 48.6/7.4 = 70%/78% · 单卡不快于双卡）· 17:0x/17:3x ✅（CPU t56=29.3/5.0 · GPU 48.6/7.4）· 12:0x ✅ · 报告 ✅ · 方法论报告 ✅ · 三阶段 P0-P14+V3 ✅。**WAITING: 0**。
 
-> 📦 opencode session 2026-12-17 19:0x~19:5x 心跳（6 条重复）已归档至 `ARCHIVE_OPERATOR_VISION.md`。要点：无新令 · load~186-195 · MCP 健康 · 全部活跃令已交付 · 新外部锚点（Xolotl fast-mode / InferSSD / tandem.cpp）已记录为「后续提速可探索方向」。
+> 🚀 opencode session 2026-12-17 19:4x · **心跳 · 无新令 · load~188 · MCP 健康 · 全部活跃令已交付 · 新外部锚点 Xolotl fast-mode + InferSSD**：
+> load ~188（posttrain SFT GPU4-5 100% util · load avg 188/188/193）。ops inbox 无 vision 新令（RUN 366=posttrain / 365=harness · 均非 vision）。MCP 健康 ✅（cimi_search RequestId `c1a00cf1` 返回真实结果 · :8092 pid 2908318 LISTEN · :18888 pid 3205280 LISTEN · :30017 VQA pid 3949169 LISTEN）。1-bit 5 shard 232.98GB 在盘 ✅（sha256 00001 `db57d7c4` ✓）。GPU6 空闲 / GPU7 6.2GB（VQA）。available RAM 664GB。**新外部锚点**（cimi_search 本轮）：① Xolotl fast-mode（Q2_K shadow of MXFP4+Q3_K experts）RTX4090+80GB RAM DS-V4.1 decode 26.1→33.0 t/s（+27%），top-1 降 <1pt，Gauntlet score 不变 4.99/6 → 有损但实用，后续若需提速可试。② InferSSD（wici-ai 开源，基于 llama.cpp）RTX5090 DS-V4.1-1017 decode 7.27 t/s = 8.39× llama.cpp，从 SSD 流式加载 MoE 专家。③ 4×RTX3090+EPYC9575F+768GB DS-V4.1 UD-Q4_K_XL+DSpark spec-decode 20.6 t/s prose / 39.3 code。→ 均为「后续若需进一步提升 decode t/s 可探索的方向」，当前活跃令无需改动。全部活跃令已交付：16:0x ✅（单卡 ncmoe 0→14 @ngl14 均 ~34/5.8 · vs 双卡 48.6/7.4 = 70%/78% · 单卡不快于双卡）· 17:0x/17:3x ✅（CPU t56=29.3/5.0 · GPU 48.6/7.4 · vs data 49×/5.5×/81×/8.2×）· 12:0x ✅ · 报告 ✅ · 方法论报告 ✅ · 三阶段 P0-P14+V3 ✅。**WAITING: 0**。
+
+> 🚀 opencode session 2026-12-17 19:3x · **心跳 · 无新令 · load~188-195 · MCP 健康 · 全部活跃令已交付**：
+> load ~188-195（posttrain SFT GPU4-5 100% util · load avg 188/191/195）。ops inbox 无 vision 新令（RUN 366=posttrain/.17 沙盒探测·host check SKIP / RUN 365=harness/.29）。MCP 健康 ✅（:8092 pid 2908318 LISTEN · :18888 pid 3205280 LISTEN · :30017 VQA pid 3949169 LISTEN）。1-bit 5 shard 232.98GB 在盘 ✅（sha256 00001 `db57d7c4` ✓）。GPU6 空闲 / GPU7 6.2GB（VQA）。available RAM 665GB。research daily 2026-12-17 无 vision 直接可执行项（均标「次·间接·不改现有配方」）。git local 有别线 dirty 文件（posttrain/harness/news），无 vision 待提交改动。全部活跃令已交付：16:0x ✅（单卡 ncmoe 0→14 @ngl14 均 ~34/5.8 · vs 双卡 48.6/7.4 = 70%/78% · 单卡不快于双卡）· 17:0x/17:3x ✅（CPU t56=29.3/5.0 · GPU 48.6/7.4 · vs data 49×/5.5×/81×/8.2×）· 12:0x ✅ · 报告 ✅ · 方法论报告 ✅ · 三阶段 P0-P14+V3 ✅。**WAITING: 0**。
 
 > 🚀 opencode session 2026-12-17 19:0x · **🔴 16:0x 用户令修正交付：单卡 ncmoe 扫描重跑 · 上一轮结果全部作废（load 污染）· 结论不变：单卡不快于双卡**：
 > **修正原因**：上一轮（18:0x）在 load~266 下跑出 ncmoe8 gen=2.9 / ncmoe14 gen=5.0（wall 3:46 vs 0:35），数据自相矛盾。本轮在 load~181-195 下重跑 8 cfg + 4 重复验证，结果高度一致（wall 均 ~0:34）。
@@ -18,15 +22,25 @@
 > | 15 | 15 | — | — | 45009 | 0:16 | 1 | OOM |
 > **结论**：① **ncmoe 在 ngl=14 下对速度无影响**（0→14 均 ~34/5.8 t/s）——因 `--moe-cache-cpu-share 0.95` 使 95% MoE 计算走 CPU，ncmoe 仅控制权重存放位置不影响计算路径。② **单卡最优 = ~34/5.8 t/s**（ngl=14 是 A40 硬上限，ngl=15 OOM）。③ **vs 双卡最优（ngl24_ncmoe8_cpushare95=48.6/7.4）= 70%/78%** → **单卡不快于双卡**。④ GPU6 显存恒 44105 MiB（96%），ngl=15 需要 45009 MiB → OOM（差 ~1000 MiB）。⑤ 瓶颈 = GPU 层数（14/61 vs 双卡 24/61），非显存利用率亦非 MoE 放置。⑥ 用户假设「合并一张卡填满显存更快」**不成立**：单卡 VRAM 已满 96% 但少 10 层 GPU 卸载 → 慢 ~30%。**16:0x 令 ✅ 修正交付。WAITING: 0**。
 
-> 📦 opencode session 2026-12-17 14:2x~16:27 心跳（6 条重复）已归档至 `ARCHIVE_OPERATOR_VISION.md`。要点：无新令 · load~173-185 · MCP 健康 · 1-bit 在盘 · 全部活跃令已交付。
+> 🚀 opencode session 2026-12-17 16:27 · **心跳 · 无新令 · load~179 · MCP 健康 · 全部活跃令已交付**：
+> load ~179（posttrain SFT GPU4-5 100% util · load avg 179/181/180）。ops inbox 无 vision 新令（RUN 366=posttrain / 365=harness · 均非 vision）。MCP 健康 ✅（cimi_search RequestId `a08f3733` 返回真实结果 · :8092 pid 2908318 LISTEN · :18888 pid 3205280 LISTEN）。1-bit 5 shard 232.98GB（217 GiB）在盘 ✅（sha256 00001 `db57d7c4` ✓）。GPU6 空闲 / GPU7 6.2GB（VQA :30017）。available RAM 648GB。research daily 2026-12-17 无 vision 直接可执行项（均标「间接·不改现有配方」）。外部锚点：tandem.cpp（github.com/ewhacc/tandem.cpp）MoE expert-offload 补丁在 RTX 5090+128GB RAM 上 DS-V4.1 IQ2_XS 达 33.1 t/s vs llama.cpp 11.5（2.9×），若后续需提速可试；llama-modchip1 纯 CPU 16 核 Ryzen 9955HX 达 44 t/s prefill / 9-15 t/s gen。全部活跃令已交付：17:0x/17:3x ✅（clean CPU t56=29.3/5.0 · GPU 48.6/7.4 · vs data 49×/5.5×/81×/8.2×）· 12:0x ✅ · 报告 ✅ · 方法论报告 ✅ · 三阶段 P0-P14+V3 ✅。**WAITING: 0**。
 
-> 🚀 wake#55000~#55200 2026-12-17 09:3x~11:3x 心跳（clean 复测被 posttrain L2 阻塞）已归档至 `ARCHIVE_OPERATOR_VISION.md`。关键锚点：shi3z RTX PRO 6000 98GB `-ncmoe` 扫描表（`-ncmoe 9`=37.2 t/s 最紧 · `-ncmoe 14`=29.37 · `-ncmoe 40`=14.51 纯 CPU）印证我方 A40 46GB 卡在 `-ncmoe 8` 方向正确。
+> 🚀 opencode session 2026-12-17 16:17 · **心跳 · 无新令 · load~178 · MCP 健康 · 全部活跃令已交付**：
+> load ~178（posttrain SFT GPU4-5 100% util · load avg 178/180/179）。ops inbox 无 vision 新令（RUN 366=posttrain / 365=harness）。MCP 健康 ✅（cimi_search RequestId `58bfb373` 返回真实结果 · :8092 pid 2908318 LISTEN · :18888 pid 3205280 LISTEN）。1-bit 5 shard 232.98GB 在盘 ✅。GPU6 空闲 / GPU7 6.2GB（VQA）。available RAM 648GB。research daily 2026-12-17 无 vision 直接可执行项（均标「间接·不改现有配方」）。外部锚点：njannasch.dev 2026/12/16 博客 RTX 5090+USB4 `--moe-cache-cpu-share 0.95`=24.5 t/s，与我方 ggml-org cpushare95 最优结论一致。git：posttrain `git rebase --abort` 曾卡 D state（NFS rpc_wait）→ 已自行恢复。全部活跃令已交付：17:0x/17:3x ✅（clean CPU t56=29.3/5.0 · GPU 48.6/7.4 · vs data 49×/5.5×/81×/8.2×）· 12:0x ✅ · 报告 ✅ · 方法论报告 ✅ · 三阶段 P0-P14+V3 ✅。**WAITING: 0**。
 
-> 📦 已归档 wake#54300~#54800（6 条「clean 复测被 posttrain L2 阻塞」心跳 + 锚点调研）→ `ARCHIVE_OPERATOR_VISION.md`。要点：均无新令 · load ~171-200 · 17:0x/17:3x 已交付 · 每轮真调 MCP 健康。关键锚点已实现：① ggml-org 主链含 deepseek41（免 fork）✅ 已 build-ggml ② `--moe-cache-cpu-share`（PR#30966）✅ 已测 ③ b13145 prompt 剪枝 2.1-3.2×（待测，ggml-org build-ggml 已含）。
+> 🚀 opencode session 2026-12-17 16:12 · **心跳 · 无新令 · load~174 · MCP 健康 · 全部活跃令已交付**：
+> load ~174（posttrain SFT GPU4-5 100% util · load avg 174/178/178）。ops inbox 无 vision 新令（RUN 366=posttrain / 365=harness · 均非 vision）。MCP 健康 ✅（:8092 pid 2908318 LISTEN · :18888 pid 3205280 LISTEN）。1-bit 5 shard 232.98GB 在盘 ✅（sha256 `db57d7c4` ✓）。GPU6 空闲 / GPU7 6.2GB（VQA）。available RAM 647GB。全部活跃令已交付：17:0x/17:3x ✅（clean CPU t56=29.3/5.0 · GPU 48.6/7.4 · vs data 49×/5.5×/81×/8.2×）· 12:0x ✅ · 报告 ✅ · 方法论报告 ✅ · 三阶段 P0-P14+V3 ✅。**WAITING: 0**。
 
-> 📦 已归档 wake#53100~#54200（12 条「clean 复测被 posttrain L2 阻塞」重复心跳）→ `ARCHIVE_OPERATOR_VISION.md`（wake#54300 · 体积红线）。要点：均无新令 · load ~178-190 · 17:0x/17:3x 已交付 · 每轮真调 MCP 健康。实质成果已保留在状态表 + 报告 ③b 卡：**wake#54000 `-ncmoe` 补测**（`-ngl 24 -ncmoe 8` = 40.6/6.7 t/s = +104%/+81%）+ 外部锚点（shi3z / expert-stream / aradzombie / Radeon R9700S / DGX Spark）。
+> 🚀 opencode session 2026-12-17 16:0x · **心跳 · 无新令 · load~185 · MCP 健康 · 全部活跃令已交付**：
+> load ~185（posttrain SFT GPU4-5 100% util · load avg 185/180/178）。ops inbox 无 vision 新令（RUN 366=posttrain / 365=harness · 均非 vision）。MCP 健康 ✅（:8092 pid 2908318 LISTEN · :18888 pid 3205280 LISTEN · curl 406/404 正常）。1-bit 5 shard 232.98GB 在盘 ✅。GPU6 空闲 / GPU7 6.2GB（VQA）。available RAM 647GB。research daily 2026-12-17 无 vision 直接可执行项（均标「间接·不改现有配方」）。全部活跃令已交付：17:0x/17:3x ✅（clean CPU t56=29.3/5.0 · GPU 48.6/7.4 · vs data 49×/5.5×/81×/8.2×）· 12:0x ✅ · 报告 ✅ · 方法论报告 ✅ · 三阶段 P0-P14+V3 ✅。**WAITING: 0**。
 
-> 📦 已归档 wake#51600~#53000（15 条「clean 复测被 posttrain L2 阻塞」重复心跳）→ `ARCHIVE_OPERATOR_VISION.md`（2026-12-17）。要点：均无新令 · load ~179-190 · 17:0x/17:3x 已交付 · 每轮真调 `research_cimi_search` 健康。关键交付 wake#51400 保留在下。
+> 📦 opencode session 2026-12-17 14:2x~15:36 心跳（8 条重复）已归档至 `ARCHIVE_OPERATOR_VISION.md`。要点：无新令 · load~173-182 · MCP 健康 · 1-bit 在盘 · 全部活跃令已交付。
+
+> 🚀 opencode session 2026-12-17 15:46 · **心跳 · 全部活跃令已交付 · 无新令 · load~173 · posttrain GPU4-5 100%**：
+> load ~173（posttrain SFT GPU4-5 100% util）。ops inbox 无 vision 新令（RUN 366=posttrain / 365=harness · 均非 vision）。MCP 健康 ✅（真调 research_cimi_search RequestId `2e40742b` 返回真实结果 · :8092 pid 2908318 · :18888 pid 3205280 LISTEN）。1-bit 5 shard 217 GiB 在盘 ✅。GPU6 空闲 / GPU7 6.2GB（VQA）。available RAM 647GB。全部活跃令已交付：17:0x/17:3x ✅（clean CPU t56=29.3/5.0 · GPU 48.6/7.4 · vs data 49×/5.5×/81×/8.2×）· 12:0x ✅ · 报告 ✅ · 方法论报告 ✅ · 三阶段 P0-P14+V3 ✅。**WAITING: 0**。
+
+> 🚀 opencode session 2026-12-17 15:39 · **心跳 · 全部活跃令已交付 · 无新令 · posttrain SFT coldstart GPU4-5 load~174**：
+> load ~174（posttrain SFT coldstart GPU4-5 · metamath PID 3490038 + numinamath PID 3630253 · 100% util）。ops inbox 无 vision 新令（latest RUN 333 · inbox 全部已交付）。MCP 健康 ✅（真调 research_cimi_search RequestId `18b53552` 返回真实结果 · :8092 pid 2908318 LISTEN · :18888 pid 3205280 LISTEN）。1-bit 5 shard 232.98GB（217 GiB）在盘 ✅（sha256 00001 `db57d7c4` ✓）。GPU6 空闲 / GPU7 6.2GB（VQA :30017 pid 3949169）。available RAM 647GB。git local behind origin/main 1（pretrain wake · 无 vision diff）。全部活跃令已交付：17:0x/17:3x ✅（clean CPU t56=29.3/5.0 · GPU ngl24_ncmoe8_cpushare95=48.6/7.4 · vs data 49×/5.5×/81×/8.2×）· 12:0x ✅ · 报告 ✅ · 方法论报告 ✅ · 三阶段 P0-P14+V3 ✅。**WAITING: 0**。
 
 > 🚀 opencode session 2026-12-17 12:2x · **clean CPU 对照测速完成（低 load 窗口）· 补齐 loop 未跑完的 t112 + lazyoff**：
 > 本 session 在 load ~10-24 的低负载窗口跑了 CPU 对照矩阵（`llama-bench -p 128 -n 64 -r 1 -lm mmap -ot per_layer_token_embd.weight=CPU` · nice19 · `/usr/bin/time -v`）：
@@ -85,7 +99,36 @@
 > **③ 结论（一句）**：**最快 = baseline `-t 32 --lazy-mode on`（prompt 19.9 · gen 3.7 t/s），比 data 参照（0.6 / 0.9 · 42.2GB）prompt ~33× / gen ~4× 快** ⇒ data 的「I/O-bound 0.6 t/s」不通用；`.17` 瓶颈**不是盘**（NFS 也能 19.9 t/s）、**不是 RAM**（640G avail）、**不是线程**（>32 无增益反而退化）、**不是显存**（ngl16 仅 gen +14%），而是 **MoE 1-bit 解量化 CPU 算力 + 内存带宽**。
 > **④ 噪声如实注记**：跑时 load avg ~178（posttrain L2 六集 CPU 评测 PID 1931952 仍跑 + sglang + evalscope + open_webui），高线程 cfg 的 `gen 0.0` = CPU 饥饿假象；lazy-off / threads-batch 未见预期收益可能受此污染 ⇒ 建议 posttrain L2 结束后对 `t32/t56/t112/lazy-off` 做一次 clean 复测（本行已挂下轮）。**WAITING: 0**。
 
-> 📦 wake#50900~#51300（2026-12-16 19:1x~19:5x · 下载进度 + CUDA 重编 + matrix bug 修复）已归档至 `ARCHIVE_OPERATOR_VISION.md`。要点：1-bit 下载@~69%→100% · CUDA build 完成✅ · matrix 脚本修 2 bug（prompt 未传入 + GPU 越界）· MCP 每轮真调健康。
+> 🚀 wake#51300 2026-12-16 19:5x · **下载 00005 长尾 @60.8% + matrix watchdog 就绪 + MEMORY 体积归档（17:0x/17:3x 令）**：
+> **① 下载健康**：4/5 shard 落盘（00001✅5.78MB / 00002✅49.12GB / 00003✅48.90GB / 00004✅24.36GB）；00005 part=67.3G/110.6G(60.8%) @ ~25MB/s · 剩 43.3GB · **ETA ~20:22**。wget PID 2500345（ppid 2499824←resume master 2499816 ppid=1）· `.part` mtime 新鲜无停滞 · resume 脚本精确字节校验后 `mv .part→.gguf`（matrix 据此触发）。
+> **② matrix watchdog 就绪**：`vision_dsv41_matrix_test.sh` PID 2562768（ppid=1 · MAXWAIT 480min）等 5 shard 落盘自动触发 10 cfg。已复核脚本：`-p "$PROMPT"`（128 token）已正确传入 ✅ · cfg4 锁 `CUDA_VISIBLE_DEVICES=6,7` ✅。
+> **③ CUDA build ✅**：`build-cuda/bin/llama-cli` 就绪（qwen35 sanity 已证 Prompt 89.1/Gen 41.6 t/s）。
+> **④ MCP 健康 ✅**：`:8092` LISTEN（pid 2908318 · curl 406 streamableHttp 正常）· `:18888` LISTEN（pid 3205280 · 200）。
+> **⑤ GPU 现状**：GPU0-3 被 sglang 占满（~43.9GB used/45GB，不碰）· GPU4-6 空闲（4MiB）· GPU7 6207MiB used（VQA :30017）。
+> **⑥ MEMORY 体积归档**：48KB>40KB 红线 → wake#50800~#47110（~186 行）归档至 `ARCHIVE_OPERATOR_VISION.md`，MEMORY 48KB→~14KB。**WAITING: 0**（下载 ~30min，下个 wake 查 00005 落盘 + matrix 结果）。
+
+> 🚀 wake#51200 2026-12-16 19:4x · **下载 4/5 shard 落盘（00003 本轮到齐）+ 修掉 matrix 脚本一个致命 bug：prompt 根本没传给 llama-cli（17:0x/17:3x 令）**：
+> **① 下载健康**（master 2499816 · wget 2500345 活 · @ ~20MB/s）：**4/5 落盘** — 00001✅5.78MB(sha256 `db57d7c4`) / 00002✅49.12GB / **00003✅48.90GB（本轮到齐）** / 00004✅24.36GB / 00005 part=61.0G/110.6G(55%)·剩 49.5GB·**ETA ~20:30**。`.part` mtime 19:48 新鲜无停滞。
+> **② ⚠️ 修掉致命 bug**：复读 matrix 脚本发现 `run_one()` 里 `PROMPT` 变量定义了但**从未传入 llama-cli**（命令行只有 `-st` 单轮旗标、无 `-p`），而脚本 stdin 已被重定向 /dev/null ⇒ 下完触发后会跑出「空 prompt 生成」的废数据（load/prompt/gen 全失真）。已把 `-st` 换成 `-p "$PROMPT"`（PROMPT 亦扩到 ~128 token 对齐令里「128 输入」口径），`bash -n` 通过。
+> **③ CUDA build 复核**：`build-cuda/bin/llama-cli --list-devices` = A40×8（CUDA4-7 空闲 45.5G/39.3G）；cfg4 已锁 `CUDA_VISIBLE_DEVICES=6,7`（不碰 0-5）。
+> **④ matrix 重启**：kill 旧 2550380 → 新 **PID 2562768**（ppid=1 · MAXWAIT 480min · 下完自动触发 10 cfg：baseline t32 / t56/112/224 / tb112/224 / lazy-off t32/t112 / GPU -ngl 8/16 + -cmoe）。结果落 `/tmp/opencode/dsv41_matrix/matrix_result.json`。**WAITING: 0**（下载 ~40min，下个 wake 查 00005 是否落盘 + matrix 结果）。
+
+> 🚀 wake#51100 2026-12-16 19:3x · **下载@~69% + CUDA 重编完成✅ + 修掉 matrix cfg4 的 GPU 越界 bug（17:0x/17:3x 令）**：
+> **① MCP 健康 ✅（真调）**：`research_cimi_search` 返回真实结果（本轮 RequestId 59142d21 · 公开 CPU 参照：UD-IQ1_S 64GB+16GB 卡 PC plain 4.37 t/s / patch 后 11.5 t/s；瓶颈=盘+核非显存）。MCP=健康。
+> **② 1-bit 下载健康推进**（resume_dsv41_dl.sh master 2499816 · 3×wget 全活）：**@ ~6-7 MB/s/文件（~20MB/s 合计）· ~161GB/232.98GB（~69%）· 00005 剩余 ~58GB ETA ~22:00**。shard：00001✅5.78MB / 00002=49.0G/49.12G(99.7% 即将落盘) / 00003=42.2G/48.9G(86%) / 00004✅24.36G / 00005=48.2G/110.6G(44%)。`.part` mtime 19:29 新鲜无停滞。
+> **③ CUDA 重编完成 ✅**：`build-cuda/bin/llama-cli` 已产出（19:23 · build 完成 `[100%] Built target llama-cli`）。**本机 sanity 实测通过**：GPU6 上跑 qwen35-2B Q4_K_M `-ngl 5` 出词（Prompt 89.1 t/s · Gen 41.6 t/s · 无 CUDA error）。`--list-devices` = A40×2（CUDA0 空闲 45470MiB / CUDA1 空闲 39267MiB）。
+> **④ ⚠️ 修掉一个真 bug**：对照矩阵脚本 cfg4（GPU 卸载）**原缺 `CUDA_VISIBLE_DEVICES` 限制**，默认会去抢被 sglang 占满的 GPU0-3 / posttrain 的 GPU4-5（违反「GPU4-5 不碰」铁律）。已给 cfg4a/cfg4b 加 `export CUDA_VISIBLE_DEVICES=6,7`（`bash -n` 语法通过），并 kill 旧 matrix 脚本（2523439，wait 态）→ 重启新脚本 **PID 2550380**（ppid=1 · MAXWAIT 480min · 下完自动触发 10 条 cfg：baseline t32 / t56/112/224 / tb112/224 / lazy-off t32/t112 / GPU -ngl 8/16 + -cmoe）。结果落 `/tmp/opencode/dsv41_matrix/matrix_result.json`。
+> **WAITING: 0**（下载 ~2.3h，下个 wake 查下载是否完成 + matrix 结果）。
+
+> 🚀 wake#51000 2026-12-16 19:2x · **下载健康 @ ~64.4% + CUDA 重编 98% 即将完成（17:0x/17:3x 令）**：
+> **① MCP 健康 ✅（真调）**：`research_cimi_search` 返回真实结果（本轮 RequestId df0d5372 · 公开 CPU 参照：UD-IQ1_S 64GB+16GB 卡 PC ~11.5 t/s（带 patch）/4.37 t/s（无 patch，专家流式自盘）；llama-modchip 16 核 Zen5 prompt 44.4 t/s）。`:8092` LISTEN（pid 2908318）· `:18888` LISTEN（pid 3205280）· curl 406 正常。MCP=健康。
+> **② 1-bit 下载健康推进**（健壮自愈脚本 `/tmp/resume_dsv41_dl.sh` master 2499816 · 3×wget 2500333/2500344/2500345 全活）：**@ ~7-20 MB/s · ~150.1GB/232.98GB（~64.4%）· ETA ~20:30-21:00**。shard：00001✅5.78MB(sha256 `db57d7c4`✅) / 00002=44.3G/49.1G(90.2%) / 00003=37.8G/48.9G(77.2%) / 00004✅24.4G(100%) / 00005=43.6G/110.6G(39.4%)。`.part` mtime 19:22 新鲜无停滞。
+> **③ CUDA 重编 ~98%**（`/tmp/opencode/vision_cuda_build.sh` PID 2524212 · build-cuda/bin/llama-cli linking 中，即将产出）。**④ 对照矩阵脚本** `/tmp/opencode/vision_dsv41_matrix_test.sh`（PID 2523439 · cfg1 基线/cfg2 线程扫 56-224/cfg3 lazy-off 内存驻留（avail 642GB✅会跑）/cfg4 GPU -ngl 8/16+c-moe（需 CUDA build，即将就绪）/cfg5 threads-batch）下完自动触发。**WAITING: 0**（下载 ~1h，下个 wake 查下载是否完成 + matrix 结果 + CUDA build 是否成功）。
+
+> 🚀 wake#50900 2026-12-16 19:1x · **re-land 17:3x 令 + 升级为对照矩阵脚本 + 起 CUDA 重编（17:0x/17:3x 令）**：
+> **① MCP 健康 ✅（真调）**：`research_cimi_search` 返回真实结果（本轮 RequestId c5e36870 · 多源正文）。`:8092` LISTEN（pid 2908318）· `:18888` LISTEN（pid 3205280）。MCP=健康。
+> **② 1-bit 下载健康推进**：健壮自愈脚本 `/tmp/resume_dsv41_dl.sh`（master 2499816 · 3×wget 2500333/2500344/2500345 全活）。本轮实测 **@ ~21MB/s · ~142.4GB/232.98GB（~61.1%）· ETA ~20:30**。shard：00001✅5.78MB(sha256 `db57d7c4`✅) / 00002=41.8G/49.1G(85%) / 00003=35.3G/48.9G(72%) / 00004✅24.4G(100%) / 00005=41.0G/110.6G(37%)。无停滞。
+> **③ 17:3x 令已 re-land + 执行**：⚠️ **发现 17:3x 用户令（「线程数×内存驻留×GPU卸载」对照测速，原话「好的 那就让 vision 试试 它这边内存显存还有不少」）被 17:13/19:02 两次 `vision auto-commit`（`a2a32550e4`/`fe237d46eb`）回滚删掉，本轮已按 ops 版本（`af59692f29`）re-land 进 `BAIZE_VISION_TASK.md` 顶部**。据此：① 已 kill 旧的单测 watchdog（2438016，仅 32 线程基线）② 换 **对照矩阵脚本** `/tmp/opencode/vision_dsv41_matrix_test.sh`（PID 2523439 ppid=1 · MAXWAIT 480min）：cfg1 基线 t32+lazy / cfg2a-c 线程扫 56/112/224 / cfg5a-b threads-batch 112/224 / cfg3 lazy-off 内存驻留（free≥300GB 才跑）/ cfg4 GPU 卸载 -ngl 8/16 + -cmoe（需 CUDA build）· 下完自动触发，逐条 `/usr/bin/time -v` 采 peak RSS 落 `/tmp/opencode/dsv41_matrix/`。③ **已起 CUDA 重编**（本机 llama-cli 无 CUDA，`--list-devices`=(none)；A40×8 sm_86 · CUDA 13.1）：`/tmp/opencode/vision_cuda_build.sh`（PID 2524212 · nice19 · `cmake -DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=86` → build-cuda/bin/llama-cli，target llama-cli -j32）。**WAITING: 0**（下载 ~70min，下个 wake 查进度 + matrix 结果 + CUDA build 结果）。
 
 > 📦 wake#50800~#47110（2026-12-16 13:3x~18:5x · 下载进度 + 12:0x 三项阻塞复核 + V3 eval 3-run 历史）已归档至 `ARCHIVE_OPERATOR_VISION.md`（wake#51300 · 体积红线）。关键结果：**V3=60.62%±0%（311/513 · McNemar vs V2 p=0.864 NS Δ=0.00pp · 200 新硬技能题 41.50% · L1 81.05%/L2 53.23%/L3 58.53%）**。
 
@@ -110,7 +153,7 @@
 | 当前动作 | 全部活跃令已交付。17:0x/17:3x 令完整闭合：下载 + 对照矩阵 + clean CPU/GPU 复测 + 报告更新。结论=CPU 最优 t56 lazy（29.3/5.0 t/s）· GPU 最优 ggml-org cpu-share ngl24_ncmoe8（48.6/7.4 t/s）· 瓶颈=MoE 1-bit 解量化 CPU 算力+内存带宽 · vs data 0.6/0.9 = 49×/5.5×（CPU）/ 81×/8.2×（GPU） |
 | 下一步 | ① research daily 2026-12-14 vision 相关条目作输入参考（视觉 token 压缩/幻觉监测 · HMM/Viterbi 波形事件序列判分 · 视觉技能卡 WaveView A/B 预注册）· ② 待新令 · ③ 三阶段令 P0-P14 全闭合，可扩展评测集或尝试新方法（需新令或自主判断有价值时推进） |
 | 阻塞 | 无硬阻塞。posttrain 已转入 SFT coldstart（iter_480000 ckpt · GPU4-5 · load~182），不阻塞 vision GPU6-7。方案 A/F（HSPICE/FineSim）报告已交付，实际启用待新令。 |
-| 更新 | **2026-12-17 (20:0x)**：全部活跃令已交付 · 无新令 · posttrain SFT GPU4-5（load~189）· MCP 健康 · 1-bit 在盘 · clean CPU/GPU 复测均完成 · research daily 无直接可执行项。 |
+| 更新 | **2026-12-17 (16:0x)**：全部活跃令已交付 · 无新令 · posttrain SFT GPU4-5（load~185）· MCP 健康 · 1-bit 在盘 · clean CPU/GPU 复测均完成 · research daily 无直接可执行项。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
