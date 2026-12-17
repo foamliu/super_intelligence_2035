@@ -25,10 +25,7 @@ CWD="$SCRIPT_DIR"
 GIT_ROOT="$(git -C "$SCRIPT_DIR" rev-parse --show-toplevel 2>/dev/null || echo '/nas_train/app.e0031982/code/super_intelligence_2035')"
 REL="doc/BaiZe-ISEDA2027/run"
 
-MODEL="glm-5.2"                     # 编排模型（deepseek-v4-pro-fp4 额度已耗尽）
-
-# 🔑 glm-5.2 key（编排模型；deepseek-v4-pro-fp4 额度已耗尽，改用 glm-5.2）
-CLINE_KEY="02_088EE9051AAE4BF0ABFC7130331BF697_c2759d74-49f1-410a-89ea-2cf188ea2f23"
+MODEL="glm-5.2"                     # 编排模型（llm_pick 优先选 glm-5.2；deepseek-v4-pro-cloud 额度耗尽→Forbidden）
 
 CLINE_TIMEOUT=2400              # 单次 opencode 最多 40 分钟（与 designflow/SWE-bench 一致，外部 timeout -k 15 硬杀）
 PUSH_INTERVAL=900               # 每 15 分钟兜底同步一次
@@ -193,7 +190,7 @@ while true; do
         if llm_pick "$LLM_STATE" "$KEYS_TXT"; then
             env -u http_proxy -u https_proxy -u HTTP_PROXY -u HTTPS_PROXY -u all_proxy -u ALL_PROXY -u ftp_proxy -u FTP_PROXY \
                 -u OPENAI_API_KEY -u OPENAI_API_URL -u API_TYPE \
-              timeout -k 15 "$CLINE_TIMEOUT" opencode run --auto -m cxmt/deepseek-v4-pro-cloud --dir "$CWD" "$prompt" < /dev/null
+              timeout -k 15 "$CLINE_TIMEOUT" opencode run --auto -m "cxmt/$LLM_MODEL" --dir "$CWD" "$prompt" < /dev/null
         else
             echo "[loop] $(date '+%F %T') !!! 无可用 LLM 候选 → 跳过本轮 cline"
         fi
