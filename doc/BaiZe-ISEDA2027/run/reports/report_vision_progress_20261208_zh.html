@@ -839,18 +839,19 @@
 </div>
 
 <div class="card card-green">
-  <h3>③d、单卡 GPU6 ncmoe 扫描（2026-12-17 16:0x 用户令 · 「合并一张卡填满显存是否更快」）</h3>
-  <p>用户假设：双卡 GPU6+7 净显存仅 ~26GB（每卡 ~13GB），A40 单卡 46GB 大量闲置 → 合并到一张卡 + 提高 <code>-ncmoe</code> 卸更多专家到 GPU → 是否更快？测法：<code>CUDA_VISIBLE_DEVICES=6</code>（单卡）· ngl=14（单 A40 硬上限 · ngl=24 需 70GB > 46GB OOM）· 128 输入/64 输出 · nice19 · <code>--moe-cache-cpu-share 0.95</code> · ggml-org build-ggml · load~266。</p>
+  <h3>③d、单卡 GPU6 ncmoe 扫描（2026-12-17 16:0x 用户令 · 「合并一张卡填满显存是否更快」· 19:0x 修正重跑）</h3>
+  <p>用户假设：双卡 GPU6+7 净显存仅 ~26GB（每卡 ~13GB），A40 单卡 46GB 大量闲置 → 合并到一张卡 + 提高 <code>-ncmoe</code> 卸更多专家到 GPU → 是否更快？测法：<code>CUDA_VISIBLE_DEVICES=6</code>（单卡）· ngl=14（单 A40 硬上限 · ngl=24 需 70GB > 46GB OOM）· 128 输入/64 输出 · nice19 · <code>--moe-cache-cpu-share 0.95</code> · ggml-org build-ggml · load~181-195。</p>
+  <p><strong>⚠️ 修正说明</strong>：上一轮（18:0x · load~266）跑出 ncmoe8 gen=2.9 / ncmoe14 gen=5.0（wall 3:46 vs 0:35），数据自相矛盾。本轮在 load~181-195 下重跑 8 cfg + 4 重复验证，wall 均 ~0:34，结果高度一致。上一轮数据<strong>全部作废</strong>。</p>
   <table>
-    <tr><th>ngl</th><th>ncmoe</th><th>prompt t/s</th><th>gen t/s</th><th>GPU6 peak MiB</th><th>wall</th><th>状态</th></tr>
-    <tr><td>14</td><td>8</td><td>27.9</td><td>2.9</td><td>44105</td><td>3:46</td><td class="green">✅</td></tr>
-    <tr><td>14</td><td>10</td><td>28.5</td><td>2.3</td><td>44105</td><td>0:50</td><td class="green">✅</td></tr>
-    <tr><td>14</td><td>12</td><td>25.3</td><td>0.2 ⚠️</td><td>44105</td><td>5:15</td><td class="green">✅ (load 噪声)</td></tr>
-    <tr><td><strong>14</strong></td><td><strong>14</strong></td><td><strong>31.6</strong></td><td><strong>5.0</strong></td><td>44105</td><td>0:35</td><td class="green">✅ 最优</td></tr>
-    <tr><td>15</td><td>14</td><td>—</td><td>—</td><td>45009</td><td>0:16</td><td class="red">OOM (差 1294 MiB)</td></tr>
-    <tr><td>16</td><td>14</td><td>—</td><td>—</td><td>269</td><td>0:11</td><td class="red">OOM (即时)</td></tr>
+    <tr><th>ngl</th><th>ncmoe</th><th>prompt t/s</th><th>gen t/s</th><th>GPU6 peak MiB</th><th>wall</th><th>状态</th><th>备注</th></tr>
+    <tr><td>14</td><td>0</td><td>33.4</td><td>5.7</td><td>44105</td><td>0:34</td><td class="green">✅</td><td>all MoE on GPU</td></tr>
+    <tr><td>14</td><td>8</td><td>33.3-34.1</td><td>5.7-5.8</td><td>44105</td><td>0:34</td><td class="green">✅ (2 runs)</td><td>与双卡同 ncmoe</td></tr>
+    <tr><td>14</td><td>10</td><td>34.7</td><td>5.8</td><td>44105</td><td>0:33</td><td class="green">✅</td><td></td></tr>
+    <tr><td>14</td><td>12</td><td>34.6</td><td>5.7</td><td>44105</td><td>0:36</td><td class="green">✅</td><td></td></tr>
+    <tr><td>14</td><td>14</td><td>32.9-33.6</td><td>5.6-5.8</td><td>44105</td><td>0:34</td><td class="green">✅ (2 runs)</td><td>all MoE on CPU</td></tr>
+    <tr><td>15</td><td>15</td><td>—</td><td>—</td><td>45009</td><td>0:16</td><td class="red">OOM</td><td>差 ~1000 MiB</td></tr>
   </table>
-  <p><strong>结论</strong>：① <strong>单卡最优 = ngl14_ncmoe14 = 31.6/5.0 t/s</strong>——counterintuitive：ncmoe14 = 全部 MoE 专家卸 CPU，GPU 专注 attention/FFN → gen 最快（vs ncmoe8 的 2.9 t/s）。② <strong>vs 双卡最优（48.6/7.4）= 65%/68%</strong> → <strong>单卡不快于双卡</strong>，用户假设不成立。③ <strong>ngl=15 OOM</strong>（差 1294 MiB）→ ngl=14 是单 A40 硬上限（44105/46068 MiB = 96%）。④ GPU6 显存恒 44105 MiB，ncmoe 不影响显存——瓶颈 = GPU 层数（14/61 vs 双卡 24/61），非显存利用率。⑤ ncmoe12 gen=0.2 为 load 争抢噪声（wall 5:15 vs ncmoe14 的 0:35）。⑥ v1 sweep（ngl=24）全 OOM（70GB > 46GB）。</p>
+  <p><strong>结论</strong>：① <strong>ncmoe 在 ngl=14 下对速度无影响</strong>（0→14 均 ~34/5.8 t/s）——<code>--moe-cache-cpu-share 0.95</code> 使 95% MoE 计算走 CPU，ncmoe 仅控制权重存放位置不影响计算路径。② <strong>单卡最优 = ~34/5.8 t/s</strong>（ngl=14 是 A40 硬上限，ngl=15 OOM）。③ <strong>vs 双卡最优（48.6/7.4）= 70%/78%</strong> → <strong>单卡不快于双卡</strong>，用户假设不成立。④ GPU6 显存恒 44105 MiB（96%），ngl=15 需要 45009 MiB → OOM。⑤ 瓶颈 = GPU 层数（14/61 vs 双卡 24/61），非显存利用率亦非 MoE 放置。⑥ v1 sweep（ngl=24）全 OOM（70GB > 46GB）。</p>
 </div>
 
 <div class="card card-blue">
