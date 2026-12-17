@@ -3,7 +3,7 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [01:5x] **wake1897 · 心跳 · 双 SFT 健康 · OpenMath2 60.9% / combined 38.1%**：relay 3859513 活；ops inbox 仍 RUN 366 无新令；git `0 0` 对齐。① **OpenMath2 SFT** step 1900/3118(60.9%,epoch 2/2,loss=0.46,16s/step,ETA~5.4h~07:15,GPU4 PID 351484 活)；② **combined_math SFT** step 1925/5049(38.1%,epoch 1/2,loss=0.37,10.6s/step,ETA~9.2h~11:00,GPU5 PID 634181 活)。**无新动作**：等双 SFT 完 → L2 eval → 聚合选最优 → 判是否需进一步迭代。
+> [02:0x] **wake1898 · 心跳 · 双 SFT 健康 · OpenMath2 61.8% / combined 38.6%**：relay 3859513 活；ops inbox 仍 RUN 366 无新令；git `0 0` 对齐。① **OpenMath2 SFT** step 1925/3118(61.8%,epoch 2/2,loss=0.33,16s/step,ETA~5.3h~07:15,GPU4 PID 351484 活)；② **combined_math SFT** step 1950/5049(38.6%,epoch 1/2,loss=0.27,10.6s/step,ETA~9.1h~11:00,GPU5 PID 634181 活)。**无新动作**：等双 SFT 完 → L2 eval → 聚合选最优 → 判是否需进一步迭代。
 
 > 📦 **wake1896（2026-12-18 01:4x · 八 ckpt L2 全闭 · MetaMath l2_avg=26.8% · 已归档）**→ 要点同上（OpenMath2 1800 / combined 1800）。**八 ckpt L2 总表**（l2_avg）：base 23.5 / sft_coldstart 20.7 / grpo_g8 22.7 / dapo 21.0 / sft_real_math **27.0**(最佳) / sft_real_math_code 27.0 / sft_numinamath 26.0 / sft_metamath **26.8**。MiniCPM5-2B 目标线=58.5%。
 
