@@ -1,16 +1,17 @@
  WAITING: 0
 
-> 🚀 opencode session 2026-12-17 18:0x · **🔴 16:0x 用户令交付：单卡 ncmoe 扫描完成 · 结论：单卡不快于双卡**：
-> **单卡 GPU6 ncmoe clean sweep**（`/tmp/opencode/vision_single_gpu_ncmoe_clean.sh` · ngl=14 · CUDA_VISIBLE_DEVICES=6 · 128in/64out · nice19 · `--moe-cache-cpu-share 0.95` · `/usr/bin/time -v` · load~266）：
-> | ngl | ncmoe | prompt t/s | gen t/s | GPU6 peak MiB | wall | rc |
-> |---|---|---|---|---|---|---|
-> | 14 | 8 | 27.9 | 2.9 | 44105 | 3:46 | 0 |
-> | 14 | 10 | 28.5 | 2.3 | 44105 | 0:50 | 0 |
-> | 14 | 12 | 25.3 | **0.2** ⚠️ | 44105 | 5:15 | 0 |
-> | **14** | **14** | **31.6** | **5.0** | 44105 | 0:35 | 0 |
-> | 15 | 14 | — | — | 45009 | 0:16 | 1 (OOM) |
-> | 16 | 14 | — | — | 269 | 0:11 | 1 (OOM) |
-> **结论**：① **单卡最优 = ngl14_ncmoe14 = 31.6/5.0 t/s**（counterintuitive：ncmoe14=全部 MoE 专家卸 CPU，GPU 专注 attention/FFN → gen 最快）。② **vs 双卡最优（ngl24_ncmoe8_cpushare95=48.6/7.4）= 65%/68%** → **单卡不快于双卡**。③ **ngl=15 OOM**（差 1294 MiB）→ ngl=14 是单 A40 硬上限。④ GPU6 显存恒 44105 MiB（96% of 46068），ncmoe 不影响显存——瓶颈 = GPU 层数（14/61 vs 双卡 24/61），非显存利用率。⑤ ncmoe12 gen=0.2 为 load 争抢噪声（wall 5:15 vs ncmoe14 的 0:35）。⑥ 用户假设「合并一张卡填满显存更快」**不成立**：单卡少 10 层 GPU 卸载 → 慢 1/3。⑦ v1 sweep（ngl=24）全部 OOM（70GB > 46GB）。**16:0x 令 ✅ 交付。WAITING: 0**。
+> 🚀 opencode session 2026-12-17 19:0x · **🔴 16:0x 用户令修正交付：单卡 ncmoe 扫描重跑 · 上一轮结果全部作废（load 污染）· 结论不变：单卡不快于双卡**：
+> **修正原因**：上一轮（18:0x）在 load~266 下跑出 ncmoe8 gen=2.9 / ncmoe14 gen=5.0（wall 3:46 vs 0:35），数据自相矛盾。本轮在 load~181-195 下重跑 8 cfg + 4 重复验证，结果高度一致（wall 均 ~0:34）。
+> **单卡 GPU6 clean sweep**（`/tmp/opencode/vision_ncmoe_{rerun,sweep2}.sh` · ngl=14 · CUDA_VISIBLE_DEVICES=6 · 128in/64out · nice19 · `--moe-cache-cpu-share 0.95` · load~181-195）：
+> | ngl | ncmoe | prompt t/s | gen t/s | GPU6 peak MiB | wall | rc | 备注 |
+> |---|---|---|---|---|---|---|---|
+> | 14 | 0 | 33.4 | 5.7 | 44105 | 0:34 | 0 | all MoE on GPU |
+> | 14 | 8 | 33.3-34.1 | 5.7-5.8 | 44105 | 0:34 | 0 | 2 runs |
+> | 14 | 10 | 34.7 | 5.8 | 44105 | 0:33 | 0 | |
+> | 14 | 12 | 34.6 | 5.7 | 44105 | 0:36 | 0 | |
+> | 14 | 14 | 32.9-33.6 | 5.6-5.8 | 44105 | 0:34 | 0 | 2 runs, all MoE on CPU |
+> | 15 | 15 | — | — | 45009 | 0:16 | 1 | OOM |
+> **结论**：① **ncmoe 在 ngl=14 下对速度无影响**（0→14 均 ~34/5.8 t/s）——因 `--moe-cache-cpu-share 0.95` 使 95% MoE 计算走 CPU，ncmoe 仅控制权重存放位置不影响计算路径。② **单卡最优 = ~34/5.8 t/s**（ngl=14 是 A40 硬上限，ngl=15 OOM）。③ **vs 双卡最优（ngl24_ncmoe8_cpushare95=48.6/7.4）= 70%/78%** → **单卡不快于双卡**。④ GPU6 显存恒 44105 MiB（96%），ngl=15 需要 45009 MiB → OOM（差 ~1000 MiB）。⑤ 瓶颈 = GPU 层数（14/61 vs 双卡 24/61），非显存利用率亦非 MoE 放置。⑥ 用户假设「合并一张卡填满显存更快」**不成立**：单卡 VRAM 已满 96% 但少 10 层 GPU 卸载 → 慢 ~30%。**16:0x 令 ✅ 修正交付。WAITING: 0**。
 
 > 🚀 opencode session 2026-12-17 16:27 · **心跳 · 无新令 · load~179 · MCP 健康 · 全部活跃令已交付**：
 > load ~179（posttrain SFT GPU4-5 100% util · load avg 179/181/180）。ops inbox 无 vision 新令（RUN 366=posttrain / 365=harness · 均非 vision）。MCP 健康 ✅（cimi_search RequestId `a08f3733` 返回真实结果 · :8092 pid 2908318 LISTEN · :18888 pid 3205280 LISTEN）。1-bit 5 shard 232.98GB（217 GiB）在盘 ✅（sha256 00001 `db57d7c4` ✓）。GPU6 空闲 / GPU7 6.2GB（VQA :30017）。available RAM 648GB。research daily 2026-12-17 无 vision 直接可执行项（均标「间接·不改现有配方」）。外部锚点：tandem.cpp（github.com/ewhacc/tandem.cpp）MoE expert-offload 补丁在 RTX 5090+128GB RAM 上 DS-V4.1 IQ2_XS 达 33.1 t/s vs llama.cpp 11.5（2.9×），若后续需提速可试；llama-modchip1 纯 CPU 16 核 Ryzen 9955HX 达 44 t/s prefill / 9-15 t/s gen。全部活跃令已交付：17:0x/17:3x ✅（clean CPU t56=29.3/5.0 · GPU 48.6/7.4 · vs data 49×/5.5×/81×/8.2×）· 12:0x ✅ · 报告 ✅ · 方法论报告 ✅ · 三阶段 P0-P14+V3 ✅。**WAITING: 0**。
