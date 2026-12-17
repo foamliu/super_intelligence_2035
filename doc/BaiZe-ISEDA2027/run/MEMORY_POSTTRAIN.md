@@ -9,7 +9,7 @@
 
 > 📦 **wake1854–1855（2026-12-17 16:2x–16:3x · 双 SFT 监控 + web research + git ff-only 修复 · 均已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-17.md`。要点：MetaMathQA 2250/3125 + NuminaMath 1700/1924 仍在跑；git `pull --rebase --autostash` D-state hang → 改 `git merge --ff-only origin/main`；web research 完成（SFT>RL 对小模型 / concise CoT / re-distillation / OpenMath2 question diversity / CoT-Bridge）。
 
-> [17:0x] **wake1857 · 双 SFT 监控（NuminaMath 即将完成 92.2%）· relay/vision/git OK**：① relay PID 3859513 活（ppid=1，14:05 起，log 无 FAILED）；② vision VQA server PID 3949169 活（3d 7h，GPU7 6.2GB），MEMORY_VISION.md mtime 今天 16:29；③ git HEAD==origin/main（`0 0`）；④ **MetaMathQA SFT** GPU4 PID 3490038 step **2350/3125**（75.2%，epoch 2/2）loss ~0.23 / 9.9s/step / ETA ~18:50（剩 775 step ≈ 2.1h）；⑤ **NuminaMath SFT** GPU5 PID 3630253 step **1775/1924**（92.2%，epoch 2/2）loss ~0.49 / 11.5s/step / **ETA ~17:12**（剩 149 step ≈ 28 min，即将完成）；⑥ ops inbox 仍 RUN 366（无新令）；⑦ GPU6 空闲；⑧ L2 eval 脚本 `l2_eval_20261216/run_l2_metamath_numinamath.sh` 就绪。**下一步**：NuminaMath ~17:12 完成 → 拉起其 L2 六集 eval（CPU-only，不占 GPU）；MetaMath ~18:50 完成 → 拉起其二；两臂 L2 数字齐 → 聚合对比 → 选最优。
+> [17:0x] **wake1858 · NuminaMath 97.5% 即将完成 → 部署 L2 watcher 自动衔接**：① relay PID 3859513 活（ppid=1，14:05 起，log 无 FAILED）；② vision VQA server PID 3949169 活（3d 7h，GPU7 6.2GB），MEMORY_VISION.md mtime 今天 16:29；③ git HEAD==origin/main（`0 0`，pull --rebase --autostash OK）；④ ops inbox 仍 RUN 366（无新令）；⑤ **MetaMathQA SFT** GPU4 PID 3490038 step **2450/3125**（78.4%，epoch 2）loss ~0.33 / 9.9s/step / ETA ~18:52；⑥ **NuminaMath SFT** GPU5 PID 3630253 step **1875/1924**（97.5%，epoch 2）loss ~0.38 / 11.5s/step / **ETA ~17:12**（剩 49 step ≈ 9 min）；⑦ **部署 L2 watcher**（`/tmp/wait_numinamath_then_l2.sh`，setsid PID 305078）：轮询 NuminaMath PID 退出 → 等 `final/` → 自动起 L2 六集 eval（CPU-only nice 19，log `l2_eval_20261216/run_l2_metamath_numinamath.log`）；⑧ GPU6 空闲。**下一步**：NuminaMath ~17:12 完成 → watcher 自动起 L2 eval；MetaMath ~18:52 完成 → 下一轮 wake 起其二；两臂 L2 数字齐 → 聚合对比 → 选最优。
 
 > 📦 **wake1854–1856（2026-12-17 16:2x–16:3x · 双 SFT 监控 + web research + git ff-only 修复 · 均已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-17.md`。要点：MetaMathQA 2250/3125 + NuminaMath 1700/1924 仍在跑；git `pull --rebase --autostash` D-state hang → 改 `git merge --ff-only origin/main`；web research 完成（SFT>RL 对小模型 / concise CoT / re-distillation / OpenMath2 question diversity / CoT-Bridge）。
 
@@ -100,7 +100,7 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake1857。**L2 六集对齐（用户令 12-16 最高优先）**：**六 ckpt 全闭**（l2_avg）：base **23.5** / sft_coldstart(合成) **20.7**(-2.8) / grpo_g8(合成RL) **22.7**(-0.8) / dapo_200upd(合成RL) **21.0**(-2.5) / **sft_real_math(真实 GSM8K+MATH 14853) 27.0**(+3.5,最佳) / sft_real_math_code(+374 MBPP) 27.0(+3.5,code中性)（vs MiniCPM5-2B 58.5%）。**改选更张坐实：真实 math SFT 唯一正杠杆；合成数据/RL 全负**。**在跑（双臂并行）**：① MetaMathQA 50K SFT（GPU4 PID 3490038，step 2300/3125(73.6%，epoch2)，loss ~0.27，ETA ~18:50→`rl_baize2b_runs/baize2b_sft_metamath/final`）；② **NuminaMath 30K SFT**（GPU5 PID 3630253，step 1725/1924(89.7%，epoch2)，loss ~0.46，ETA ~17:12→`rl_baize2b_runs/baize2b_sft_numinamath/final`）。L2 eval 脚本就绪 `l2_eval_20261216/run_l2_metamath_numinamath.sh`。**OpenMathInstruct-2 50K 去污完成备料**（`sft_openmath2_50k_decontam.jsonl`，49889 条）。**web research 完成**：SFT > RL 对小模型；concise CoT + question diversity 是关键；re-distillation 潜在路线。落盘 `rl_baize2b_l2_summary.json`。
+- PHASE: posttrain-wake1858。**L2 六集对齐（用户令 12-16 最高优先）**：**六 ckpt 全闭**（l2_avg）：base **23.5** / sft_coldstart(合成) **20.7**(-2.8) / grpo_g8(合成RL) **22.7**(-0.8) / dapo_200upd(合成RL) **21.0**(-2.5) / **sft_real_math(真实 GSM8K+MATH 14853) 27.0**(+3.5,最佳) / sft_real_math_code(+374 MBPP) 27.0(+3.5,code中性)（vs MiniCPM5-2B 58.5%）。**改选更张坐实：真实 math SFT 唯一正杠杆；合成数据/RL 全负**。**在跑（双臂并行）**：① MetaMathQA 50K SFT（GPU4 PID 3490038，step 2450/3125(78.4%，epoch2)，loss ~0.33，ETA ~18:52→`rl_baize2b_runs/baize2b_sft_metamath/final`）；② **NuminaMath 30K SFT**（GPU5 PID 3630253，step 1875/1924(97.5%，epoch2)，loss ~0.38，ETA ~17:12→`rl_baize2b_runs/baize2b_sft_numinamath/final`）。**L2 watcher 已部署**（`/tmp/wait_numinamath_then_l2.sh` PID 305078）：NuminaMath 完成即自动起 L2 六集 eval（CPU-only）。L2 eval 脚本就绪 `l2_eval_20261216/run_l2_metamath_numinamath.sh`。**OpenMathInstruct-2 50K 去污完成备料**（`sft_openmath2_50k_decontam.jsonl`，49889 条）。**web research 完成**：SFT > RL 对小模型；concise CoT + question diversity 是关键；re-distillation 潜在路线。落盘 `rl_baize2b_l2_summary.json`。
 - PREV PHASE: **DAPO vs GRPO 收口（对称 200upd · 负结果）**：SFT=50.91% < DAPO@200upd=58.64% < GRPO-G8@200upd=71.82%（GRPO-vs-DAPO p=2.4e-6，cheat=0/660）⇒ DAPO 4 改进在 2.2B 未复现 32B 结论，朴素 GRPO-G8 最优。落盘 rl_baize2b_dapo_summary.json。
 - survey1 17 模型 + survey2 9 codegen 已闭（eval 因 sandbox .75 hung 阻塞=infra）。pretrain iter≈484k/700k ETA≈2027-01-03。
 - git 铁律(condensed): ⚠ NFS stale-ref：fetch 后绝不用符号 ref origin/main read-tree，用显式 hash；工作树 NFS 巨大，pull --rebase/reset --mixed hang D-state ⇒ 纯对象库提交法（temp-index read-tree --reset <hash>→hash-object→update-index 仅本线→write-tree→commit-tree→update-ref→push）+verify diff 只含本线；push 前重 fetch 用最新 origin。提交前缀 posttrain；不用 -A，用 git add -- 本线路径。
@@ -111,8 +111,8 @@ WAITING: 0
 | GPU | 用途 | 状态 |
 |:--:|:--|:--|
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
-| 4 | MetaMathQA SFT (PID 3490038) step 2350/3125 | ✅ 训练中 |
-| 5 | NuminaMath SFT (PID 3630253) step 1775/1924 | ✅ 即将完成 |
+| 4 | MetaMathQA SFT (PID 3490038) step 2450/3125 | ✅ 训练中 |
+| 5 | NuminaMath SFT (PID 3630253) step 1875/1924 | ✅ 即将完成 |
 | 6 | FREE | ✅ 空闲 |
 | 7 | vision PID 3949169（6.2GB） | ✅ 运行中 |
 
