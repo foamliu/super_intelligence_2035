@@ -4,7 +4,9 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（00:51·12-19·例行巡检·无新令·12-16 令闭环）**：训练健康——tf events 活跃（`.29` 00:51 仍写·launcher PID2183974 etime≈11.8d）·ckpt **530000**✅·`hf_iter_530000`✅（next 532k ~02:0x）·`.12` 8 GPU 95–100% ~75GB。**530k L1 DONE** Avg=**59.50%**。**530k L2**：gsm8k **4/100=4.0%**✅·math **4/100=4.0%**✅（no_answer 11）·**humaneval 运行中 11/100=36.4%**（~25s/题·后续 mbpp/bbh/mmlu）。**12-16 令复核**：我=deepseek-v4-pro-cloud ✅（`baize_pretrain_loop.sh:32`）·data=deepseek ✅（`baize_data_loop.sh:30`·loop PID520833）·relay v2 PID693857 ✅（`ops_relay_v2.sh`）·L1 autoqueue 1288663 ✅·L2 autoqueue 2611414 ✅。inbox RUN_ID=366 mtime 12-12 未变·**无新令**。git：本地有别线（posttrain/vision/harness/data/personal-watch）在途改动·本线白名单只 `MEMORY_PRETRAIN_2B.md`+`daily-memories/2026-12-19.md`。**下轮**：例行巡检 + 530k L2 humaneval→mbpp/bbh/mmlu 收尾。
+> 📋 **心跳（00:55·12-19·例行巡检·无新令·12-16 令闭环）**：训练健康——tf events 活跃（mtime≥00:50 仍写·launcher PID2183974 etime≈11.8d·torchrun rank0=.12 PID2003902 + rank1=.29 PID1995247）·ckpt **530000**✅·`hf_iter_530000`✅（next 532k ~02:0x）·`.12` 8 GPU 92–100% ~75GB。**530k L1 DONE** Avg=**59.50%**。**530k L2**：gsm8k **4/100=4.0%**✅·math **4/100=4.0%**✅·**humaneval 运行中 21/100=33.3%**（~26s/题·后续 mbpp/bbh/mmlu）。**12-16 令复核**：我=deepseek-v4-pro-cloud ✅（`baize_pretrain_loop.sh:32`）·data=deepseek ✅（`baize_data_loop.sh:30`·loop PID520833 活跃无 Forbidden）·relay v2 PID693857 ✅·L1 autoqueue 1288663 ✅·L2 autoqueue 2611414 ✅。inbox RUN_ID=366 mtime 12-12 未变·**无新令**。git：本地有别线在途改动·本线白名单只 `MEMORY_PRETRAIN_2B.md`+`daily-memories/2026-12-19.md`。**下轮**：例行巡检 + 530k L2 humaneval→mbpp/bbh/mmlu 收尾。
+
+> 📦 00:51 心跳已归档（例行巡检·无新令·训练 531420 健康·L1 59.50%·L2 gsm8k/math 4.0%·humaneval 运行中·relay v2/data loop/两 autoqueue 健康·12-16 令闭环）→ daily-memories/2026-12-19.md
 
 > 📦 00:46 心跳已归档（例行巡检·无新令·训练 531420 健康·L1 59.50%·L2 gsm8k 4.0%→math 收尾→humaneval 启动·relay v2/data loop/两 autoqueue 健康·12-16 令闭环）→ daily-memories/2026-12-19.md
 
