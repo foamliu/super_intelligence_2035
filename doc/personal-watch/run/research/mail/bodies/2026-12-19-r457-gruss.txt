@@ -1,0 +1,15 @@
+Sehr geehrter Herr Professor Gruss,
+
+I am Yang Liu, a researcher working on LLM-agent harnesses and their isolation assumptions; https://foamliu.github.io/.
+
+I have been reading your USENIX Security 2018 paper on Meltdown. We run LLM-generated code and tools in evaluation sandboxes, so your finding that out-of-order execution side effects can read arbitrary kernel memory across processes and virtual machines, independent of the operating system, changes what our threat model may claim.
+
+Three questions:
+1. The paper documents CVE-2017-5754 and shows KAISER (built for KASLR) impedes Meltdown. On current cloud CPUs, which residual assumptions remain after KAISER-style mitigations, and what CPU vulnerability and mitigation details should a benchmark record for comparability?
+2. Your end-to-end attack combines transient out-of-order execution with exception handlers or TSX and a Flush+Reload channel. Is there a minimal reproducible diagnostic (for example, leakage rate and transient-window conditions) that a harness security claim should include?
+3. You distinguish Meltdown from Spectre, which KAISER does not mitigate. For untrusted LLM-generated code run inside per-task timeouts, which threat should our sandbox model prioritize, and what software-only isolation beyond OS address spaces is realistic?
+
+Thank you for your time.
+
+Best regards,
+Yang Liu
