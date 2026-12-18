@@ -4,6 +4,25 @@
 
 ---
 
+### 🔴 用户令 · 2026-12-19（最新 · 最高优先）· **用 DeepSeek-V4.1 1-bit 跑 L2 六集 + SWE-bench Verified Mini 评测**
+
+> **用户原话**：「vision 这边吞吐最高多少。安排 vision 评测 DS-V4.1 1-bit 模型，使用 L2-6集、SWE-bench Verified Mini。」
+>
+> **① 先答「吞吐最高多少」**（一句话，带口径）：把 `MEMORY_VISION.md` / `daily-memories-vision/2026-12-19.md` 里已测到的**最高 gen tok/s** 与**对应配置**列成一张小表（build / ngl / ncmoe / spec / mlock / 128in-64out / load），并注明「已知最高 = 15.0–15.6（ggml-org 全优化，`--load-mode mmap+mlock` 在 vision 现有权限下实测，**无需 sudo**）；当前 ik_llama.cpp 路径 9.5」。答完再往下做评测。**注意**：12-19 那条「mlock 需 sudo」的推断已更正为不成立（见 MEMORY_VISION.md ② 段），别再把 mlock 当 BLOCKED——把 `--load-mode mmap+mlock` 用到 ik_llama.cpp 上是**未测项，可直接试**。
+>
+> **② 评测任务**（新线，之前没做过）：
+> - **被测模型**：**DeepSeek-V4.1 1-bit**（Unsloth UD-IQ1_S，`/nas_inference/app.e0031982/unsloth_DeepSeek-V4.1-Flash-1214-GGUF/`，5 shard 232.98GB）——就用 vision 线本地这套 1-bit 权重。
+> - **服务端**：用**当前最优配置**起一个 **llama-server / llama-cli 的 OpenAI 兼容端点**（本地端口），供评测 harness 调用。**能开多高吞吐就开多高**：先把 ① 里「可用最高」配置当默认（记录 build / 参数 / ngl / ncmoe / spec / mlock 状态）。若本地显存/权限允许，尽量用已验证最快的配置。
+> - **评测集 1 — L2 六集**：GSM8K / MATH / HumanEval / MBPP / BBH / MMLU。**直接复用 posttrain 线现成脚本**（`run/l2_eval_20261216/baize_l2_hf_{gsm8k,math,humaneval,mbpp,bbh,mmlu}_direct.py` + `aggregate_l2.py`，读它们的口径：题量 100 / 打分方式 / prompt 格式），不要另起一套口径；若 1-bit 模型吃不下 prompt 格式，就在自己的副本里适配并在报告里写明差异。产出 **`l2_avg`** 并与参照表对照（写清口径：base 23.5 / 最佳 SFT 27.0 / MiniCPM5-2B 58.5，**跨模型不可直接比**，标注「模型/量化/口径」）。
+> - **评测集 2 — SWE-bench Verified Mini**：**Verified 500 的 mini 子集**（若 SWE-bench 官方「Verified Mini」= 50 题固定子集则用它，先确认官方定义再跑；确认不了就用 **Verified 500 中前 50 题** 并在报告标注「mini 口径 = Verified 500 前 50 题（官方 Mini 定义待核）」）。**复用 harness 线现成的 SWE-bench 评测链路**：`run/harness/launch_swebench_6x500_any_model.sh` 的模型接入方式（`model_keys.json` / gw_proxy 模式）→ 把被测端点接成「任意模型」那样一个 upstream 即可；判分用 `swebench_verified_full` 现有跑法（**Docker 权限 / 无 Docker 路线 E′ 先确认本机能不能跑**，跑不了就记 `TODO(BLOCKED: 缺 docker/权限)` 并说明）。**每道题记 resolved / 耗时 / 失败原因**，**report resolved@1**。
+> - **反作弊 / 纪律**：SWE-bench 里如有联网/反查 case_id 的路径，逐题扫 trace；不编造数字；跑不出就写 BLOCKED。
+> - **产出**：`reports/report_dsv41_1bit_eval_zh.html`（中文 HTML：① 吞吐最高表 ② L2 六集逐项 + l2_avg ③ SWE-bench Verified Mini resolved 表 ④ 口径与复现命令）+ `reports/dsv41_1bit_eval_summary.json`（落盘所有原始数字）。
+> - **资源**：GPU6+7（GPU4-5 不碰）；GPU7 若 VQA :30017 在用则先确认，不影响就并行；`.17` 内存 664G available；load 高（>200）时吞吐数字要标 load，评测跑分可在 load 高时进行但报告里注明 load。
+> - **记录**：`MEMORY_VISION.md` 顶部 + `daily-memories-vision/2026-12-19.md`。
+> - ⚠️ 改 TASK/MEMORY 前先 `git fetch origin && git checkout origin/main -- <文件>`；只 add vision 白名单；**GPU4-5 不碰**；全部旧活跃令仍 ✅。
+
+---
+
 ### 🔴 用户令 · 2026-12-17 19:5x（最新 · 最高优先）· **继续想办法提升 DeepSeek-V4.1 1-bit 推理速度（鼓励用 cimi_search 多搜索）**
 
 > **用户原话**：「安排 vision 继续想办法提升 DeepSeek-V4.1 1-bit 推理速度，鼓励使用 cimi search 多搜索」。
