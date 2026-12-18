@@ -4,7 +4,9 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（00:10·12-19·例行巡检·无新令·12-16 令三件套仍闭环）**：训练健康——master log **00:09 仍写**（StepTime 7.67–8.49s·GPU 854–945 TFLOP/s/GPU）；worker log 最新 iter **530770**/700000（23:11:59·lm loss 1.4945·grad norm 0.079·lr 1e-3 WSD stable·**0 NaN/0 skip**）；.12 8×94-100% 各~75GB；ckpt **530000**✅·`hf_iter_530000`✅（next 532k ~01:5x）；torchrun rank0=.12(PID2003902)+rank1=.29(ssh1995247)。**530k L1 DONE**：L1 Avg=**59.50%**。**530k L2**：gsm8k **4/100=4.0%**✅·**math 运行中 49/100 acc 4.1%**（~40s/题·CPU bf16 SSM fallback·后续 humaneval/mbpp/bbh/mmlu）。**12-16 令复核**：我=deepseek-v4-pro-cloud ✅（`baize_pretrain_loop.sh:32`）·data=deepseek ✅（data loop PID520833 无 Forbidden）·① relay v2 PID693857 ✅（ppid=1·`ops_relay_v2.sh`·state=.last_run_id.12=366）·③ data loop ✅。L1 autoqueue 1288663 ✅·L2 autoqueue 2611414 ✅。inbox RUN_ID=366 mtime 12-12 未变·**无新令**。git HEAD==origin/main。**下轮**：例行巡检 + 530k L2 math 收尾 + 剩余 4 集 L2。
+> 📋 **心跳（00:16·12-19·例行巡检·无新令·12-16 令三件套仍闭环）**：训练健康——master log **00:16 仍写**（StepTime 7.77–8.63s·GPU 840–933 TFLOP/s/GPU）；worker log 最新 iter **530770**/700000（23:11:59·lm loss 1.4945·grad norm 0.079·lr 1e-3 WSD stable·**0 NaN/0 skip**）；.12 8×81-100% 各~75GB；ckpt **530000**✅·`hf_iter_530000`✅（next 532k ~01:5x）；torchrun rank0=.12(PID2003902)+rank1=.29(ssh1995247)。**530k L1 DONE**：L1 Avg=**59.50%**。**530k L2**：gsm8k **4/100=4.0%**✅·**math 运行中 57/100 acc 3.5%**（~40s/题·CPU bf16 SSM fallback·后续 humaneval/mbpp/bbh/mmlu）。**12-16 令复核**：我=deepseek-v4-pro-cloud ✅（`baize_pretrain_loop.sh:32`）·data=deepseek ✅（data loop PID520833 WAITING0 无 Forbidden）·① relay v2 PID693857 ✅（ppid=1·`ops_relay_v2.sh`·state=.last_run_id.12=366）·③ data loop ✅。L1 autoqueue 1288663 ✅·L2 autoqueue 2611414 ✅。inbox RUN_ID=366 mtime 12-12 未变·**无新令**。git HEAD==origin/main（9af1c7330）。**下轮**：例行巡检 + 530k L2 math 收尾 + 剩余 4 集 L2。
+
+> 📦 00:10 心跳已归档（例行巡检·无新令·训练 530770 健康·L1 59.50%·L2 gsm8k 4.0%→math 49/100 4.1%·relay v2/data loop/两 autoqueue 健康·12-16 令闭环）→ daily-memories/2026-12-19.md
 
 > 📦 00:03 心跳已归档（例行巡检·无新令·训练 530770 健康·L1 59.50%·L2 gsm8k 4.0%→math 37/100 5.4%·relay v2/data loop/两 autoqueue 健康·12-16 令闭环）→ daily-memories/2026-12-18.md
 
