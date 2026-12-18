@@ -6,6 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-18 15:0x · r452 · 15:00 时窗）**：作者 **1345** 人（编号最大 **1345**，本轮 **+14**：#954 PBFT → **Miguel Castro**（论文时 MIT LCS；OpenAlex 现记 Microsoft (UK)/OpenAI (US)；PDF 仅 1999 旧 `castro@lcs.mit.edu`、无 A 级明文现行页 ⇒ 只建档）/ #955 DP-SGD → **Andy Chu** · **H. Brendan McMahan** · **Ilya Mironov** · **Kunal Talwar** · **Li Zhang**（论文时 Google〔PDF〕；均无 A 级明文现行页 ⇒ 只建档；同名 Li Zhang OpenAlex 合并异常不采信；Abadi #1154 / Goodfellow #98 已存增补）/ #956 WAS 纠删码 → **Cheng Huang** · **Huseyin Simitci** · **Yikang Xu** · **Aaron Ogus** · **Brad Calder** · **Parikshit Gopalan** · **Jin Li** · **Sergey Yekhanin**（论文时 Microsoft Corporation〔PDF〕；均无 A 级明文现行页 ⇒ 只建档；Cheng Huang/Yikang Xu/Jin Li 同名合并异常不采信；Liskov #1130 已存增补 #954）；X 已核验 **252**（+0））· 已发信 **378**（本轮 **+0**；今日 **4/12**；新经典作者无 A 级明文现行页 ⇒ 守「发得对」不猜地址）· 实质回信 **20 封 / 19 人**（发出口径 20/378 ≈**5.29%**；IMAP 只读 INBOX **115**，较 r451 的 114 +1 为 msg115 Medium 营销；`SINCE 18-Dec-2026`=3 均非回复〔113 Epic / 114 Saltzer 已记婉拒 / 115 Medium〕⇒ **0 新实质回信、0 新退信**）· 婉拒 **3** · 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **295** ⇒ 20+3+1+27+32+295=**378** ✔；回复合计（实质+婉拒）**23 封 / 21 人 ≈6.08%**（23/378）
+
 > **当前计数（2026-12-18 12:0x · r451 · 12:00 时窗）**：作者 **1331** 人（编号最大 **1331**，本轮 **+8**：#951 HDFS → 4 位新作者（Konstantin V. Shvachko · Hairong Kuang · Sanjay Radia · Robert Chansler，论文时 Yahoo!；无 A 级明文现行页（PDF 仅 2010 旧 `@Yahoo-Inc.com`；Radia GitHub `https://github.com/sradia` `200` / 143,697 B 无明文）⇒ 只建档）/ #952 SMO → John C. Platt（论文时 Microsoft Research；现 Google〔OpenAlex〕；Google Research profile `https://research.google/people/johnplatt/` `200` / 290,698 B 无明文、`johnplatt.com` `200` / 114 B 无明文，PDF 仅 1998 旧 `jplatt@microsoft.com` ⇒ 只建档）/ #953 Matrix Factorization → Yehuda Koren（论文时 Yahoo Research；现 Google〔OpenAlex〕；旧站点不可读、Google Research profile `404`，PDF 仅 2009 旧 `yehuda@yahoo-inc.com` ⇒ 只建档）· Robert Bell（论文时 AT&T Labs—Research；PDF 无明文；⚠️ OpenAlex 同名 `Robert M. Bell` 为 UCL 学者，不混）· Chris Volinsky（论文时 AT&T Labs—Research；PDF 仅 2009 旧 `volinsky@research.att.com` ⇒ 只建档）；X 已核验 **252**（+0））· 已发信 **378**（本轮 **+0**：新经典作者均无 A 级明文现行页 ⇒ 守「发得对」不猜地址；今日 **4/12**）· 实质回信 **20 封 / 19 人**（20/378 ≈**5.29%**；IMAP 只读 INBOX **114**〔较 r450 的 113 +1：msg114 = Saltzer 回信（#350，**婉拒**）〕⇒ **0 新实质回信、0 新退信；+1 婉拒**）· 婉拒 **3** · 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **295** ⇒ 20+3+1+27+32+295=**378** ✔；回复合计（实质+婉拒）**23 封 / 21 人 ≈6.08%**（23/378）
 
 > **当前计数（2026-12-18 09:0x · r450 · 09:00 时窗）**：作者 **1323** 人（编号最大 **1323**，本轮 **+13**：#948 Hidden Technical Debt → 10 位新作者（D. Sculley · Gary Holt · Daniel Golovin · Eugene Davydov · Todd Phillips · Dietmar Ebner · Vinay Chaudhary · Michael Young · Jean-François Crespo · Dan Dennison，论文时 Google, Inc.；PDF 仅 2015 旧 `@google.com` 地址、未核现行 A 级明文页 ⇒ 只建档）/ #949 On the resemblance and containment of documents → Andrei Z. Broder（论文时 DEC Systems Research Center；现 Google〔Wikipedia〕；Google Research profile `https://www.research.google/people/andreibroder/` `200` / 234,317 B 无明文邮箱，PDF 仅 1997 旧 `broder@pa.dec.com` ⇒ 只建档；X 未找到，不猜）/ #950 共轭梯度 → Magnus R. Hestenes（据 Wikipedia 1906–1991 已故 ⇒ 只留史）· Eduard L. Stiefel（据 Wikipedia 1909–1978 已故 ⇒ 只留史）；X 已核验 **252**（+0））· 已发信 **378**（本轮 **+0**：新经典作者均无 A 级明文现行页 / 已故 ⇒ 守「发得对」不猜地址；今日 **4/12**）· 实质回信 **20 封 / 19 人**（20/378 ≈**5.29%**；IMAP 只读 INBOX **113**〔与 r449 一致、无增；`SINCE 18-Dec-2026`=1 即 msg113 Epic Games 营销〕⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **296** ⇒ 20+2+1+27+32+296=**378** ✔；回复合计（实质+婉拒）**22 封 / 20 人 ≈5.82%**（22/378）
@@ -1626,7 +1628,7 @@
 |:--|:--|
 | 姓名 | Ian J. Goodfellow（英文写信） |
 | 机构 | **Aisle**（AI 安全研究实验室，本人 X bio 自述 `Co-founder of stealth startup`；论文时期为 **Université de Montréal**，OpenAlex authorships） |
-| 代表论文 | Generative Adversarial Networks（arXiv `1406.2661`，**一作**，B 轨 **#102**） |
+| 代表论文 | Generative Adversarial Networks（arXiv `1406.2661`，**一作**，B 轨 **#102**）· Deep Learning with Differential Privacy（**#955**，CCS '16 pp. 308–318，2016，三作，共 7 作者；论文时 Google / 脚注 OpenAI，work done while at Google） |
 | 邮箱 | **未找到**（无公开个人主页 / CV；未擅自用论文 PDF 上的旧地址） |
 | 主页 | **未找到现行个人主页** |
 | X 账号 | **@goodfellow_ian**（核验：`x.com/goodfellow_ian` `HTTP 200`，`og:title` = `Ian Goodfellow (@goodfellow_ian) on X`，bio = `Co-founder of stealth startup. Inventor of GANs…` ⇒ 身份自证） |
@@ -15298,12 +15300,12 @@
 |:--|:--|
 | 姓名 | Barbara H. Liskov（`语言=英文(判据=英语姓名族属 + 美国机构 MIT；已发信 #364)`） |
 | 机构 | **Massachusetts Institute of Technology** Institute Professor and head of the Programming Methodology Group（CSAIL 官方人物页 `https://www.csail.mit.edu/person/barbara-liskov` `HTTP 200` / 43,802 B，2026-12-16 核验）；论文时 MIT Laboratory for Computer Science〔OpenAlex 署名〕 |
-| 代表论文 | Viewstamped Replication: A New Primary Copy Method to Support Highly-Available Distributed Systems（**#914**，PODC '88 pp. 8–17，1988，二作，共 2 作者） |
+| 代表论文 | Viewstamped Replication: A New Primary Copy Method to Support Highly-Available Distributed Systems（**#914**，PODC '88 pp. 8–17，1988，二作，共 2 作者）· Practical Byzantine Fault Tolerance（**#954**，OSDI '99 pp. 173–186，1999，二作，共 2 作者） |
 | 邮箱 | **`liskov@csail.mit.edu`** / **A 级**（MIT CSAIL 官方人物页页内明文，`200` / 43,802 B，2026-12-16 核验；**已发信 #364**，`SENT OK 21:07:36`） |
 | 主页 | **<https://www.csail.mit.edu/person/barbara-liskov>**（`200` / 43,802 B，2026-12-16） |
 | X 账号 | 未找到 X（页面仅见组织账号 `twitter.com/MIT_CSAIL`，不登记为本人账号；不猜） |
 | 状态 | **已发信**（#364，2026-12-16 21:07:36；待回信，未到期） |
-| 备注 | 价值点：**分布式计算 / 复制协议 / 编程方法学** → serves **harness / data / zhulong / designflow / pretrain**。 |
+| 备注 | 价值点：**分布式计算 / 复制协议 / 编程方法学** → serves **harness / data / zhulong / designflow / pretrain**。同作者已发信 #364（Viewstamped Replication）⇒ #954 PBFT 只增补建档、**不重复发信**（同作者 ≤1）。 |
 
 ### 1131. R. M. Tomasulo（待跟踪（只建档）· Tomasulo 算法）
 
@@ -15610,7 +15612,7 @@
 |:--|:--|
 | 姓名 | Martín Abadi（`语言=英文(判据=英语机构/论文署名 + 美国 Google Brain；姓名族属未作母语判据)`） |
 | 机构 | 论文时 Google Brain（OSDI PDF / OpenAlex 署名） |
-| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，一作，共 22 作者）· **Naiad: A Timely Dataflow System**（**#932**，SOSP '13 pp. 439–455，2013，末位；论文时 Microsoft Research） |
+| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，一作，共 22 作者）· **Naiad: A Timely Dataflow System**（**#932**，SOSP '13 pp. 439–455，2013，末位；论文时 Microsoft Research）· Deep Learning with Differential Privacy（**#955**，CCS '16 pp. 308–318，2016，一作，共 7 作者；论文时 Google） |
 | 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
 | 主页 | 未找到（本轮未核，不猜） |
 | X 账号 | 未找到 X（本轮未核，不猜） |
@@ -17917,3 +17919,185 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**推荐系统 / 置信度与时序效应 / 统计建模** → serves **data / harness / zhulong / pretrain / posttrain**。 |
+
+### 1332. Miguel Castro（待跟踪（只建档）· PBFT 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Miguel Castro（`语言=英文(判据=拉丁姓名族属 + 美国/英国机构；未发信)`） |
+| 机构 | 论文时 **MIT Laboratory for Computer Science**〔PDF 首页〕；OpenAlex 现记 Microsoft (United Kingdom) / OpenAI (United States)（未逐字核，仅记录） |
+| 代表论文 | Practical Byzantine Fault Tolerance（**#954**，OSDI '99 pp. 173–186，1999，一作，共 2 作者） |
+| 邮箱 | 无 A 级明文现行页（PDF 首页仅 1999 旧 `castro@lcs.mit.edu`）⇒ 只建档、不猜 |
+| 主页 | 未找到可读现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**Byzantine 容错状态机复制 / 异步网络共识 / view change** → serves **harness / zhulong / data / designflow**。 |
+
+### 1333. Andy Chu（待跟踪（只建档）· DP-SGD 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Andy Chu（`语言=英文(判据=英语姓名族属 + 美国机构 Google；未发信)`） |
+| 机构 | 论文时 **Google**〔PDF 署名〕 |
+| 代表论文 | Deep Learning with Differential Privacy（**#955**，CCS '16 pp. 308–318，2016，二作，共 7 作者） |
+| 邮箱 | 无 A 级明文现行页 ⇒ 只建档、不猜 |
+| 主页 | 未找到可读现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**差分隐私深度学习 / DP-SGD 实现** → serves **data / pretrain / posttrain / harness**。 |
+
+### 1334. H. Brendan McMahan（待跟踪（只建档）· DP-SGD 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | H. Brendan McMahan（`语言=英文(判据=英语姓名族属 + 美国机构 Google；未发信)`） |
+| 机构 | 论文时 **Google**〔PDF 署名〕；OpenAlex 现记 Google (United States) |
+| 代表论文 | Deep Learning with Differential Privacy（**#955**，CCS '16 pp. 308–318，2016，四作，共 7 作者） |
+| 邮箱 | 无 A 级明文现行页 ⇒ 只建档、不猜 |
+| 主页 | 未找到可读现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**差分隐私 / 联邦学习 / 优化** → serves **data / pretrain / posttrain / harness**。 |
+
+### 1335. Ilya Mironov（待跟踪（只建档）· DP-SGD 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ilya Mironov（`语言=英文(判据=机构判据冲突/俄语姓名族属在美机构 ⇒ 英文兜底；未发信)`） |
+| 机构 | 论文时 **Google**〔PDF 署名〕；OpenAlex 现记 Meta (Israel) / Meta (United States)（未逐字核，仅记录） |
+| 代表论文 | Deep Learning with Differential Privacy（**#955**，CCS '16 pp. 308–318，2016，五作，共 7 作者） |
+| 邮箱 | 无 A 级明文现行页 ⇒ 只建档、不猜 |
+| 主页 | 未找到可读现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**差分隐私 / 隐私会计 / 密码学** → serves **data / pretrain / posttrain / harness**。 |
+
+### 1336. Kunal Talwar（待跟踪（只建档）· DP-SGD 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kunal Talwar（`语言=英文(判据=印度姓名族属在美机构 + 论文英文；未发信)`） |
+| 机构 | 论文时 **Google**〔PDF 署名〕；OpenAlex 现记 Apple (United States)（未逐字核，仅记录） |
+| 代表论文 | Deep Learning with Differential Privacy（**#955**，CCS '16 pp. 308–318，2016，六作，共 7 作者） |
+| 邮箱 | 无 A 级明文现行页 ⇒ 只建档、不猜 |
+| 主页 | 未找到可读现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**差分隐私 / 算法与隐私分析** → serves **data / pretrain / posttrain / harness**。 |
+
+### 1337. Li Zhang（待跟踪（只建档）· DP-SGD 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Li Zhang（`语言=英文(判据=论文英文 + 美国机构 Google；中文姓名族属不确定，未发信)`） |
+| 机构 | 论文时 **Google**〔PDF 署名〕（⚠️ OpenAlex 同名 `Li Zhang` 合并到 Beijing University of Posts and Telecommunications 等多机构异常，不采信其现机构） |
+| 代表论文 | Deep Learning with Differential Privacy（**#955**，CCS '16 pp. 308–318，2016，七作/末位，共 7 作者） |
+| 邮箱 | 无 A 级明文现行页 ⇒ 只建档、不猜（同名多，绝不按同名猜邮箱） |
+| 主页 | 未检索（同名多，不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**差分隐私 / 深度学习隐私预算** → serves **data / pretrain / posttrain / harness**。 |
+
+### 1338. Cheng Huang（待跟踪（只建档）· WAS 纠删码一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Cheng Huang（`语言=英文(判据=论文英文 + 美国机构 Microsoft；中文姓名族属不确定，未发信)`） |
+| 机构 | 论文时 **Microsoft Corporation**〔PDF 首页〕（⚠️ OpenAlex 同名合并多机构异常不采信） |
+| 代表论文 | Erasure Coding in Windows Azure Storage（**#956**，USENIX ATC '12 pp. 15–26，2012，一作，共 8 作者） |
+| 邮箱 | 无 A 级明文现行页 ⇒ 只建档、不猜 |
+| 主页 | 未找到可读现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**纠删码 / LRC / 云存储耐久性与成本** → serves **data / zhulong / harness / pretrain**。 |
+
+### 1339. Huseyin Simitci（待跟踪（只建档）· WAS 纠删码二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Huseyin Simitci（`语言=英文(判据=土耳其姓名族属在美机构 + 论文英文；未发信)`） |
+| 机构 | 论文时 **Microsoft Corporation**〔PDF 首页〕；OpenAlex 现记 Microsoft (United States) |
+| 代表论文 | Erasure Coding in Windows Azure Storage（**#956**，USENIX ATC '12 pp. 15–26，2012，二作，共 8 作者） |
+| 邮箱 | 无 A 级明文现行页 ⇒ 只建档、不猜 |
+| 主页 | 未找到可读现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**云存储 / 纠删码 / 分布式存储系统** → serves **data / zhulong / harness / pretrain**。 |
+
+### 1340. Yikang Xu（待跟踪（只建档）· WAS 纠删码三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yikang Xu（`语言=英文(判据=论文英文 + 美国机构 Microsoft；中文姓名族属不确定，未发信)`） |
+| 机构 | 论文时 **Microsoft Corporation**〔PDF 首页〕（⚠️ OpenAlex 同名合并到 Shenyang Medical College 异常不采信） |
+| 代表论文 | Erasure Coding in Windows Azure Storage（**#956**，USENIX ATC '12 pp. 15–26，2012，三作，共 8 作者） |
+| 邮箱 | 无 A 级明文现行页 ⇒ 只建档、不猜 |
+| 主页 | 未找到可读现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**云存储 / 纠删码编码** → serves **data / zhulong / harness**。 |
+
+### 1341. Aaron Ogus（待跟踪（只建档）· WAS 纠删码四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Aaron Ogus（`语言=英文(判据=英语姓名族属 + 美国机构 Microsoft；未发信)`） |
+| 机构 | 论文时 **Microsoft Corporation**〔PDF 首页〕；OpenAlex 现记 Microsoft (United States) |
+| 代表论文 | Erasure Coding in Windows Azure Storage（**#956**，USENIX ATC '12 pp. 15–26，2012，四作，共 8 作者） |
+| 邮箱 | 无 A 级明文现行页 ⇒ 只建档、不猜 |
+| 主页 | 未找到可读现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**云存储 / 纠删码 / 存储系统** → serves **data / zhulong / harness / pretrain**。 |
+
+### 1342. Brad Calder（待跟踪（只建档）· WAS 纠删码五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Brad Calder（`语言=英文(判据=英语姓名族属 + 美国机构；未发信)`） |
+| 机构 | 论文时 **Microsoft Corporation**〔PDF 首页〕；OpenAlex 现记 Google (United States)（未逐字核，仅记录） |
+| 代表论文 | Erasure Coding in Windows Azure Storage（**#956**，USENIX ATC '12 pp. 15–26，2012，五作，共 8 作者） |
+| 邮箱 | 无 A 级明文现行页 ⇒ 只建档、不猜 |
+| 主页 | 未找到可读现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**云存储 / 分布式系统 / 编译器与体系结构** → serves **data / zhulong / harness / pretrain**。 |
+
+### 1343. Parikshit Gopalan（待跟踪（只建档）· WAS 纠删码六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Parikshit Gopalan（`语言=英文(判据=印度姓名族属在美机构 + 论文英文；未发信)`） |
+| 机构 | 论文时 **Microsoft Corporation**〔PDF 首页〕；OpenAlex 现记 Apple (United States)（未逐字核，仅记录） |
+| 代表论文 | Erasure Coding in Windows Azure Storage（**#956**，USENIX ATC '12 pp. 15–26，2012，六作，共 8 作者） |
+| 邮箱 | 无 A 级明文现行页 ⇒ 只建档、不猜 |
+| 主页 | 未找到可读现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**纠删码 / 编码理论 / 容错存储** → serves **data / zhulong / harness**。 |
+
+### 1344. Jin Li（待跟踪（只建档）· WAS 纠删码七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jin Li（`语言=英文(判据=论文英文 + 美国机构 Microsoft；中文姓名族属不确定，未发信)`） |
+| 机构 | 论文时 **Microsoft Corporation**〔PDF 首页〕（⚠️ OpenAlex 同名合并多机构异常不采信） |
+| 代表论文 | Erasure Coding in Windows Azure Storage（**#956**，USENIX ATC '12 pp. 15–26，2012，七作，共 8 作者） |
+| 邮箱 | 无 A 级明文现行页 ⇒ 只建档、不猜（同名多，绝不按同名猜邮箱） |
+| 主页 | 未检索（同名多，不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**纠删码 / 分布式存储 / 编码** → serves **data / zhulong / harness / pretrain**。 |
+
+### 1345. Sergey Yekhanin（待跟踪（只建档）· WAS 纠删码八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sergey Yekhanin（`语言=英文(判据=俄语姓名族属在美机构 ⇒ 英文兜底；未发信)`） |
+| 机构 | 论文时 **Microsoft Corporation**〔PDF 首页〕；OpenAlex 现记 Microsoft (United States) |
+| 代表论文 | Erasure Coding in Windows Azure Storage（**#956**，USENIX ATC '12 pp. 15–26，2012，八作/末位，共 8 作者） |
+| 邮箱 | 无 A 级明文现行页 ⇒ 只建档、不猜 |
+| 主页 | 未找到可读现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**纠删码 / 编码理论 / 局部重建码 LRC** → serves **data / zhulong / harness / pretrain**。 |
