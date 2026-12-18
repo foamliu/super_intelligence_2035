@@ -1,5 +1,27 @@
 # BAIZE_DATA_TASK.md
 
+> ## 🔴 用户令 · 2026-12-19 — **调研「用 CPU 对 Baize-2B 做高效微调」的工具（可用 cimi_search）**
+>
+> **用户原话**：「安排 data 调研一下用 CPU 对 Baize-2B 做高效微调的工具，可以用 cimi search，可以参考但不局限于：Bantam / AuraLite AI / bitsandbytes-CPU / llama.cpp finetune / SLM Forge」。
+>
+> **调研对象**：**Baize-2B**（2.2B 参数，pretrain 主线产物；HF 格式 ckpt 可取自 `/nasdata/.../checkpoints/` 或 `/nas_inference/`，先自查哪个路径可读再说）。**场景 = 纯 CPU 微调**（`.12` 上 GPU 在 pretrain，`.17` GPU 4-5 posttrain / 6-7 vision —— 本调研的目标就是**不占 GPU** 的微调路径）。
+>
+> **候选清单（用户给的，可参考但不限于）**：
+> 1. **Bantam (bantamtrain)** — 轻量、纯 PyTorch 实现 NF4 的 LoRA/QLoRA/DoRA（**无需 bitsandbytes**）；4 核 CPU 实测比 HF Trainer+PEFT 快 ~1.36×、峰值内存低 38%；不支持多卡/RL-DPO。
+> 2. **AuraLite AI** — 桌面 + CLI，明确支持「4 核 CPU 无 GPU 用 QLoRA 微调 Qwen/Llama/Mistral」；内置硬件检测推荐模型与参数。
+> 3. **bitsandbytes-CPU（社区分支）** — 8-bit/4-bit 优化器、3-bit 冻结基座+LoRA；实测 Qwen3.5-0.8B：LoRA 峰值 5.9GB / ~2.65 s/step，全参 10.4GB / 8.8 s/step。
+> 4. **llama.cpp finetune** — 自带 `llama-finetune`，纯 CPU QLoRA，GGUF 模型，命令行控 LoRA rank / batch / ctx；实测 1.5B Q4_K_M 纯 CPU 约 5–10 分钟/epoch（视数据量）。
+> 5. **SLM Forge** — 本地微调工作台，CPU-only；探测硬件推荐最小可行模型，内存 <4GB 直接拒绝；后端 HF Transformers + PEFT + TRL，支持 LoRA/QLoRA/DoRA。
+>
+> **做法**：
+> - **用 cimi_search / cimi_fetch 搜**（≥5 条不同 query，每条记账：query 原文 + 结论 + 来源标题+URL，搜不到就写「搜不到」）。覆盖：① 上述 5 个工具的官方 repo/文档/实测；② 「CPU finetune 2B model LoRA QLoRA 2026」通用方案（HF PEFT + CPU、torch compile、CPU offload 等）；③ 其它 ≤2-3B 纯 CPU 微调可行方案（如 LLaMA-Factory CPU、Unsloth CPU、torchao、ggml 等）。
+> - **每个候选给一张对照表**：仓库/项目（URL+star 数/最近更新）、支持量化（NF4/INT8/GGUF）、是否要 bitsandbytes、CPU 实测数据（tok/s、s/step、峰值内存、模型规模）、对 Baize-2B 的**可行性判断**（装得下吗 / 多久一个 epoch / 需不需要改 format）、风险点、结论（推荐 / 备选 / 不推荐）。
+> - **落盘**：`run/data/cpu_finetune_tools_survey_20261219.md`（或 .json+md）；**更新 `MEMORY_DATA.md` 顶部 + `daily-memories-data/2026-12-19.md`**；给出「最推荐 1-2 个 + 理由 + 下一步实测计划（若跑，先 `nice -n 19` + 小步试）」。
+> - **不许编造**：实测数字必须有出处（URL/日志）；搜不到就写「搜不到」；**不能拿别的模型的数据直接当 Baize-2B 的结论**（标注「参照数据，仅供参考」）。
+> - ⚠️ **本调研只在 `.12`/`.17` 上做（不占 GPU）**；不动 GPU 4-7。`git fetch origin && git checkout origin/main -- <文件>` 后再改 TASK/MEMORY；只 add data 白名单。
+>
+> **WAITING: 0（立即执行）**。
+
 > ## 🔴 用户令 · 2026-12-16 09:4x — cimi MCP 健康 / 下 Unsloth DeepSeek-V4.1-1214 1-bit / 测 CPU 推理 → 见 MEMORY_DATA.md · WAITING: 0
 
 > ## 🔴 用户令 · 2026-12-09 · **放行 S3 数据下载 → /nas_inference**
