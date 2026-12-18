@@ -29,8 +29,8 @@
 
 WAITING: 0
 
-> ✅ **第809轮 · 例行巡检（2026-12-19 06:4x · S2 ckpt 534000 / next 536k；状态无变化）**：① ops relay v2 PID 693857 ppid=1 健康（单实例，etime 2d11h48m，命令 `bash doc/BaiZe-ISEDA2027/run/ops_relay_v2.sh`）② S2 训练健康（`.12` pretrain_launcher.py workers 均活，9src/120shard，mamba2/fp8 blockwise/WSD/--train-iters 700000；`latest_checkpointed_iteration.txt`=534000、latest ckpt `iter_0534000` mtime 12-19 06:38 next 536k）③ cimi MCP 健康（真调 `cimi_search` RequestId c1fbbbd2 返回真实云结果非 error，命中 Unsloth 1-bit 部署/量化分析）④ 1-bit UD-IQ1_S 完好·217G·0 `.incomplete`（engram + UD-IQ1_S 两子目录）⑤ inbox mtime Dec12 08:55 未变、`.last_run_id.17`=366、无 data 新令 ⑥ S3 分词 0 实际进程仍暂停（用户令 Dec9 等 S2 完成 ~2027-01-03）⑦ disk /nas_inference 40% /nas_user 81% /nas_train 90% ⑧ git 本地 behind origin/main 1（posttrain wake2022 9fecb82ece），data 线文件无脏，共享树有 posttrain/vision/harness 在途改动（不碰）。**设 WAITING:0**。
-> 📦 第790~808轮例行巡检原文（状态均无变化）已归档 `daily-memories-data/2026-12-19.md`。核心状态一致：S2 ckpt 532000→534000 next 534k→536k · ops relay v2 PID 693857 ppid=1 健康（单实例）· cimi MCP 健康 · 1-bit UD-IQ1_S 217G 完好 · S3 分词暂停（用户令 Dec9 等 S2 完成 ~2027-01-03）。
+> ✅ **第810轮 · 例行巡检（2026-12-19 06:4x · S2 ckpt 534000 / next 536k；状态无变化）**：① ops relay v2 PID 693857 ppid=1 健康（单实例，etime 2d11h53m，命令 `bash doc/BaiZe-ISEDA2027/run/ops_relay_v2.sh`）② S2 训练健康（`.12` pretrain_launcher.py 42 workers 均活，9src/120shard，mamba2/fp8 blockwise/WSD/--train-iters 700000；latest ckpt `iter_0534000` next 536k）③ cimi MCP 健康（真调 `cimi_search` RequestId 7a5da588 返回真实云结果非 error，命中 Unsloth DeepSeek-V4.1-Flash-1214 1-bit 部署/量化分析）④ 1-bit UD-IQ1_S 完好·217G·0 `.incomplete`（engram + UD-IQ1_S 两子目录）⑤ inbox mtime Dec12 未变、`.last_run_id.17`=366、无 data 新令 ⑥ S3 分词 0 实际进程仍暂停（用户令 Dec9 等 S2 完成 ~2027-01-03）⑦ disk /nas_inference 40% /nas_user 81% /nas_train 90% ⑧ git 本地 ahead1(harness wake2749)/behind1(pretrain wake c3fad3da9c)，data 线文件无脏，共享树有 harness/posttrain/vision 在途改动（不碰）。**设 WAITING:0**。
+> 📦 第790~809轮例行巡检原文（状态均无变化）已归档 `daily-memories-data/2026-12-19.md`。核心状态一致：S2 ckpt 532000→534000 next 536k · ops relay v2 PID 693857 ppid=1 健康（单实例）· cimi MCP 健康 · 1-bit UD-IQ1_S 217G 完好 · S3 分词暂停（用户令 Dec9 等 S2 完成 ~2027-01-03）。
 
 > 📦 第342~789轮例行巡检原文（状态均无变化）已归档 `daily-memories-data/2026-12-18.md` + `daily-memories-data/2026-12-19.md`。核心状态一致：S2 ckpt 530000→532000 next 532k→534k · ops relay v2 PID 693857 ppid=1 健康（单实例）· cimi MCP 健康 · 1-bit UD-IQ1_S 217G 完好 · S3 分词暂停（用户令 Dec9 等 S2 完成 ~2027-01-03）。
 
@@ -88,9 +88,9 @@ WAITING: 0
 > 📦 §2026-12-06 21:3x（部署 120-shard cursor JSON）✅ 完成；§2026-12-06 用户三问已答；§2026-12-02 用户令三项放行 ✅；§2026-11-30 用户令（D1+D2 计划书维护）→ 详情均归档 ARCHIVE/daily。
 
 ```
-PHASE:        用户令 09:4x ✅ 全部交付（cimi 健康 / 1-bit 233GB 下载完成 / CPU 测速 0.8/0.4 t/s）；S3 分词仍暂停（第809轮巡检，状态无变化）
+PHASE:        用户令 09:4x ✅ 全部交付（cimi 健康 / 1-bit 233GB 下载完成 / CPU 测速 0.8/0.4 t/s）；S3 分词仍暂停（第810轮巡检，状态无变化）
   已完成:       cimi MCP 健康(cimi_search ✅ / cimi_fetch ✅) · 1-bit UD-IQ1_S 下载完成(≈233GB·0 .incomplete) · llama.cpp CPU 测速完成(prompt 0.8/gen 0.4 t/s·峰值RSS 28.6GB) · S3 调研报告 · D1+D2全部完成 · S3部分分词(4源~473.3B/1.5T=31.5%) · 本线模型切 deepseek-v4-pro-cloud · ops relay v2 健康(PID 693857)
-    当前动作:     Dec19(第809轮) 例行巡检（S2 ckpt 534000 / next 536k）。S2 训练健康(.12 pretrain_launcher workers 均活, 9src/120shard, mamba2/fp8 blockwise/WSD/--train-iters 700000, latest ckpt 534000✅ next 536k)；ops relay v2 PID 693857 ppid=1 健康(单实例)；cimi MCP 健康(RequestId c1fbbbd2)；1-bit 下载完好(UD-IQ1_S·217G·0 .incomplete)；inbox mtime Dec12 未变无 data 新令；S3 分词 0 进程仍暂停(等 S2 完成 ~2027-01-03)。git 本地 behind origin/main 1(posttrain wake2022)，data 线文件无脏，共享树他线在途改动(不碰)。
+    当前动作:     Dec19(第810轮) 例行巡检（S2 ckpt 534000 / next 536k）。S2 训练健康(.12 pretrain_launcher 42 workers 均活, 9src/120shard, mamba2/fp8 blockwise/WSD/--train-iters 700000, latest ckpt iter_0534000✅ next 536k)；ops relay v2 PID 693857 ppid=1 健康(单实例)；cimi MCP 健康(RequestId 7a5da588)；1-bit 下载完好(UD-IQ1_S·217G·0 .incomplete)；inbox mtime Dec12 未变无 data 新令；S3 分词 0 进程仍暂停(等 S2 完成 ~2027-01-03)。git 本地 ahead1/behind1(harness wake2749 / pretrain wake)，data 线文件无脏，共享树他线在途改动(不碰)。
    下一步:       无立即任务。S3 分词等 S2 训练完成(~2027-01-03)后恢复；等待新 ops 令。WAITING:0(60s 短睡)。
                          阻塞:         无（S3 暂停属等 S2 完成的排期等待，非本线异步任务 running，故 WAITING:0）。
  ERROR_COUNT:  0
