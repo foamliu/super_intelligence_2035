@@ -29,6 +29,8 @@
 
 WAITING: 0
 
+> ✅ **第699轮 · 例行巡检（状态无变化，S2 ckpt 530000，next 532k）**：① ops relay v2 PID 693857 ppid=1 etime 2-04:23 健康（`ops_relay_v2.sh`，无重复副本）② S2 训练健康（8× `pretrain_launcher.py` worker 运行中，`--arch mamba2 --train-iters 700000 --fp8-recipe blockwise --attention-backend flash --lr-decay-style WSD --seed 1234`；最新 ckpt `hf_iter_530000`✅，next 532k）③ cimi MCP = 健康（真调 `cimi_search` 返回 RequestId `cef30352-00d2-4416-914b-8f8176aaa5ec` 真实云结果非 error，佐证 UD-IQ1_S=233GB·Engram 110GB·64GB RAM 门槛与盘上一致）④ 1-bit 下载完好（`/nas_inference/app.e0031982/unsloth_DeepSeek-V4.1-Flash-1214-GGUF/` du=217G，0 `.incomplete`）⑤ inbox RUN_ID=366 无 data 新令（inbox.md mtime Dec12 08:55 未变）⑥ S3 分词 0 实际进程仍暂停（用户令 Dec9 等 S2 完成 ~2027-01-03）⑦ disk /nas_inference 40%(28T free) /nas_user 81%(22T) /nas_train 90%(23T) ⑧ git HEAD==origin/main behind 0/ahead 0（别线在途文件未碰）。**设 WAITING:0**。
+
 > 📦 第686/687/688/689/690/691/694轮例行巡检原文（状态均无变化）已归档 `daily-memories-data/2026-12-18.md`。
 
 > ✅ **第692轮 · 例行巡检（状态无变化，S2 iteration ~530k+/700000，ckpt 530000，next 532k）**：① ops relay v2 PID 693857 ppid=1 etime 2-04:00 健康（`ops_relay_v2.sh`，无重复副本）② S2 训练健康（rank-0 `.12` torchrun PID 2003902 + workers 2011677-2011684 + `.29` rank-1 ssh PID 1995247，`pretrain_launcher.py --arch mamba2 --train-iters 700000 --fp8-recipe blockwise --attention-backend flash --lr-decay-style WSD --seed 1234`；ckpt `iter_0530000`✅ 最新，next 532k）③ cimi MCP = 健康（真调 `cimi_search` 返回 RequestId `aa449386-8c3f-47d0-b319-7a9b07a23588` 真实云结果非 error）④ 1-bit 下载完好（du=217G，0 `.incomplete`）⑤ inbox RUN_ID=366 无 data 新令（inbox.md mtime Dec12 08:55 未变）⑥ S3 分词 0 实际进程仍暂停（用户令 Dec9 等 S2 完成 ~2027-01-03）⑦ disk /nas_inference 40%(28T free) /nas_user 81%(22T) /nas_train 90%(23T) ⑧ git HEAD==origin/main behind 0/ahead 0（别线在途文件未碰）。**设 WAITING:0**。
