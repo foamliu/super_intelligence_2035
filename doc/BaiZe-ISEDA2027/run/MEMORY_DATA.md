@@ -29,7 +29,9 @@
 
 WAITING: 0
 
-> ✅ **第719轮 · 例行巡检（状态无变化，S2 ckpt 530000，next 532k）**：① ops relay v2 PID 693857 ppid=1 etime 2-05:39 健康（`ops_relay_v2.sh`，单实例无重复）② S2 训练健康（rank-0 `.12` `pretrain_launcher.py` PID 2003902，rank-1 `.29` ssh 1995247；`--arch mamba2 --train-iters 700000 --fp8-recipe blockwise --attention-backend flash --lr-decay-style WSD --seed 1234`；`latest_checkpointed_iteration.txt`=530000，`iter_0530000`✅，next 532k）③ cimi MCP = 健康（本轮真调 `cimi_search` 返回真实云结果非 error）④ 1-bit 下载完好（`/nas_inference/app.e0031982/unsloth_DeepSeek-V4.1-Flash-1214-GGUF/` du=217G，0 `.incomplete`）⑤ inbox RUN_ID=366 无 data 新令（inbox.md mtime Dec12 08:55 未变）⑥ S3 分词 0 实际进程仍暂停（4 源目录 + ufw_l3_symlink 保留；用户令 Dec9 等 S2 完成 ~2027-01-03）⑦ disk /nas_inference 40%(28T free) /nas_user 81%(22T) /nas_train 90%(23T) ⑧ git HEAD==origin/main behind 0/ahead 0（别线在途文件未碰）。**设 WAITING:0**。
+> ✅ **第720轮 · 例行巡检（状态无变化，S2 ckpt 530000，next 532k）**：① ops relay v2 PID 693857 ppid=1 etime 2-05:43 健康（`ops_relay_v2.sh`，单实例无重复）② S2 训练健康（`.12` 多 rank `pretrain_launcher.py` PID 2011678-2011683；`--arch mamba2 --train-iters 700000 --fp8-recipe blockwise --attention-backend flash --lr-decay-style WSD --seed 1234`；`latest_checkpointed_iteration.txt`=530000，`iter_0530000`✅，next 532k，pretrain wake 报 iter≈531k 进行中）③ cimi MCP = 健康（本轮真调 `cimi_search` 返回真实云结果非 error）④ 1-bit 下载完好（`/nas_inference/app.e0031982/unsloth_DeepSeek-V4.1-Flash-1214-GGUF/` du=217G，UD-IQ1_S + engram，0 `.incomplete`）⑤ inbox RUN_ID=366 无 data 新令（inbox.md mtime Dec12 08:55 未变）⑥ S3 分词 0 实际进程仍暂停（4 源目录 + ufw_l3_symlink 保留；用户令 Dec9 等 S2 完成 ~2027-01-03）⑦ disk /nas_inference 40%(28T free) /nas_user 81%(22T) /nas_train 90%(23T) ⑧ git HEAD==origin/main behind 0/ahead 0（别线在途文件未碰）。**设 WAITING:0**。
+
+> 📦 第719轮例行巡检原文（状态无变化，核心状态与 720 一致：S2 ckpt 530000 next 532k · relay 693857 健康 · cimi 健康 · 1-bit 217G 完好 · S3 暂停）已归档。
 
 > 📦 第718轮例行巡检原文（状态无变化，核心状态与 719 一致：S2 ckpt 530000 next 532k · relay 693857 健康 · cimi 健康 · 1-bit 217G 完好 · S3 暂停）已归档。
 
