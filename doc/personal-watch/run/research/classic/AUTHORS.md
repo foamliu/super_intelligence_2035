@@ -6,6 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-18 09:0x · r450 · 09:00 时窗）**：作者 **1323** 人（编号最大 **1323**，本轮 **+13**：#948 Hidden Technical Debt → 10 位新作者（D. Sculley · Gary Holt · Daniel Golovin · Eugene Davydov · Todd Phillips · Dietmar Ebner · Vinay Chaudhary · Michael Young · Jean-François Crespo · Dan Dennison，论文时 Google, Inc.；PDF 仅 2015 旧 `@google.com` 地址、未核现行 A 级明文页 ⇒ 只建档）/ #949 On the resemblance and containment of documents → Andrei Z. Broder（论文时 DEC Systems Research Center；现 Google〔Wikipedia〕；Google Research profile `https://www.research.google/people/andreibroder/` `200` / 234,317 B 无明文邮箱，PDF 仅 1997 旧 `broder@pa.dec.com` ⇒ 只建档；X 未找到，不猜）/ #950 共轭梯度 → Magnus R. Hestenes（据 Wikipedia 1906–1991 已故 ⇒ 只留史）· Eduard L. Stiefel（据 Wikipedia 1909–1978 已故 ⇒ 只留史）；X 已核验 **252**（+0））· 已发信 **378**（本轮 **+0**：新经典作者均无 A 级明文现行页 / 已故 ⇒ 守「发得对」不猜地址；今日 **4/12**）· 实质回信 **20 封 / 19 人**（20/378 ≈**5.29%**；IMAP 只读 INBOX **113**〔与 r449 一致、无增；`SINCE 18-Dec-2026`=1 即 msg113 Epic Games 营销〕⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **296** ⇒ 20+2+1+27+32+296=**378** ✔；回复合计（实质+婉拒）**22 封 / 20 人 ≈5.82%**（22/378）
+
 > **当前计数（2026-12-18 06:0x · r449 · 06:00 时窗）**：作者 **1310** 人（编号最大 **1310**，本轮 **+23**：#945 Megastore → 9 位新作者（Jason Baker · Chris Bond · JJ Furman · Andrey Khorlin · James Larson · Jean-Michel Léon · Yawei Li · Alexander Lloyd · Vadim Yushprakh，论文时 Google, Inc.；均只建档；**James C. Corbett #918 已存不重复**，增补 #945）/ #946 Apache Flink → 6 位新作者（**Paris Carbone**〔KTH & SICS Sweden；`parisc@kth.se` A 级 KTH 官方个人页 `https://www.kth.se/profile/parisc` `200` / 45,191 B 页内 `mailto:` + meta description `E-mail: parisc@kth.se`，论文 PDF 作者块双源一致；**已发信 #380**〕· Asterios Katsifodimos〔TU Berlin & DFKI；只建档〕· Stephan Ewen〔data Artisans；只建档〕· Volker Markl〔TU Berlin & DFKI；`https://www.dima.tu-berlin.de/dima/ueber-uns/prof-dr-volker-markl` `200` / 106,483 B 无明文邮箱，团队页 `200` / 99,502 B 无其个人明文 ⇒ 只建档〕· Seif Haridi〔KTH & SICS Sweden；只建档〕· Kostas Tzoumas〔data Artisans；只建档〕）/ #947 LightGBM → 8 位新作者（Guolin Ke · Qi Meng · Thomas Finley · Taifeng Wang · Wei Chen · Weidong Ma · Qiwei Ye · Tie-Yan Liu；PDF 仅 2017 旧 `@microsoft.com` / `@pku.edu.cn` 地址、未核现行；Guolin GitHub 页 `200` / 21,540 B 无明文、Tie-Yan 的 MSRA 页 `200` / 202,211 B 无明文 ⇒ 只建档）；X 已核验 **252**（+0））· 已发信 **378**（本轮 **+1**：**#380 Paris Carbone**〔#946 Flink 共同一作；`parisc@kth.se` A 级 KTH 官方个人页明文；**英文 191 词**（`wc -w` 实测 ≤200）；主题 `Apache Flink dataflows: three questions on snapshotting, exchange, and iteration boundaries`；`SENT OK 06:06:49`；今日 **4/12**〕）· 实质回信 **20 封 / 19 人**（20/378 ≈**5.29%**；IMAP 只读 INBOX **113**〔较 r448 的 112 +1：msg113 = Epic Games 服务协议更新营销，非回信/非退信；`SINCE 18-Dec-2026`=1 即该营销〕⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **296**（#380 +1）⇒ 20+2+1+27+32+296=**378** ✔；回复合计（实质+婉拒）**22 封 / 20 人 ≈5.82%**（22/378）
 
 > **当前计数（2026-12-18 03:0x · r448 · 03:00 时窗）**：作者 **1287** 人（编号最大 **1287**，本轮 **+52**：#942 MLPerf Training Benchmark → 33 位新作者（Peter Mattson〔Google；一作/通讯〕· Christine Cheng〔Intel〕· Cody Coleman〔Stanford University〕· Greg Diamos〔Landing AI〕· Hanlin Tang〔Intel〕· Gu-Yeon Wei〔Harvard University；`guyeon@seas.harvard.edu` A 级 Harvard SEAS 官方页 `200` / 139,139 B，同论文 ≤1 只建档〕· **Peter Bailis**〔Stanford University；`pbailis@cs.stanford.edu` A 级 Stanford Profiles 官方页 `200` / 18,353 B 明文+`mailto:`；X `@pbailis` 已核；**已发信 #379**〕· Victor Bittorf〔Google〕· David Brooks〔Harvard University；`dbrooks@seas.harvard.edu` A 级 Harvard SEAS 官方页 `200` / 137,244 B，同论文 ≤1 只建档〕· Dehao Chen〔Google〕· Debojyoti Dutta〔Cisco〕· Udit Gupta〔Harvard〕· Kim Hazelwood〔Facebook〕· Andrew Hock〔Cerebras〕· Xinyuan Huang〔Cisco〕· Atsushi Ike〔Fujitsu〕· Bill Jia〔Facebook〕· Daniel Kang〔Stanford〕· David Kanter〔Real World Technologies〕· Naveen Kumar〔Google〕· Jeffery Liao〔Synopsys〕· Guokai Ma〔Intel〕· Tayo Oguntebi〔Google〕· Gennady Pekhimenko〔University of Toronto / Vector Institute〕· Lillian Pentecost〔Harvard〕· Vijay Janapa Reddi〔Harvard〕· Taylor Robie〔Google〕· Tom St. John〔Tesla〕· Tsuguchika Tabaru〔Fujitsu〕· Carole-Jean Wu〔Facebook〕· Lingjie Xu〔Alibaba〕· Masafumi Yamazaki〔Fujitsu〕· Cliff Young〔Google〕；其余只建档/未获 A 级现行明文页；既有 Paulius Micikevicius #209 / David A. Patterson #81 / Deepak Narayanan #281 / Matei Zaharia #346 已存不重复）/ #943 Dapper → 6 位新作者（Benjamin H. Sigelman · Pat Stephenson · Manoj Plakal · Donald Beaver · Saul Jaspan · Chandan Shanbhag，论文时 Google；均只建档；既有 Luiz André Barroso #927 / Mike Burrows #970 增补 #943）/ #944 Scaling Memcache at Facebook → 13 位新作者（Rajesh Nishtala 等，论文时 Facebook Inc.；PDF 仅旧 `@fb.com` 地址、未检索 A 级现行明文页 ⇒ 只建档））· X 已核验 **252**（+1：`@pbailis`〔`x.com/pbailis` `200` / 156,760 B，`og:title` = `Peter Bailis (@pbailis) on X`；个人主页 `https://www.bailis.org/` 链 `twitter.com/pbailis`〕）· 已发信 **377**（本轮 **+1**：**#379 Peter Bailis**〔#942 MLPerf；`pbailis@cs.stanford.edu` A 级 Stanford Profiles `200` / 18,353 B 明文 + `mailto:`；英文 **190 词**（≤200）；`SENT OK 03:08:25`；今日 **3/12**〕）· 实质回信 **20 封 / 19 人**（20/377 ≈**5.31%**；IMAP 只读 INBOX **112**，`SINCE 17-Dec-2026`=2 已记、`SINCE 18-Dec-2026`=0）· 婉拒 **2** · 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **295**（#379 +1）⇒ 20+2+1+27+32+295=**377** ✔；回复合计（实质+婉拒）**22 封 / 20 人 ≈5.84%**（22/377）
@@ -17640,3 +17642,172 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**高效 GBDT / 机器学习系统与算法** → serves **data / zhulong / harness / pretrain / designflow / posttrain**。 |
+
+### 1311. D. Sculley（待跟踪（只建档）· Hidden Technical Debt 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | D. Sculley（`语言=英文(判据=英语姓名族属 + 美国机构 Google；未发信)`） |
+| 机构 | 论文时 **Google, Inc.**（PDF 首页 / NIPS 2015） |
+| 代表论文 | Hidden Technical Debt in Machine Learning Systems（**#948**，NIPS 2015 pp. 2503–2511，一作） |
+| 邮箱 | 无 A 级明文现行页（PDF 首页仅 2015 旧 `dsculley@google.com`；`http://www.dsculley.org/` 本轮 `502`；Google Research 页 `404`）⇒ 只建档、不猜 |
+| 主页 | 未检索到可用现行页（不猜） |
+| X 账号 | 未找到 X（未检索到本人外链/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**ML 系统技术债 / 工程与评测治理** → serves **harness / zhulong / data / pretrain / designflow / posttrain / vision**。 |
+
+### 1312. Gary Holt（待跟踪（只建档）· Hidden Technical Debt 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Gary Holt（OpenAlex 记 Gary D. Holt；`语言=英文(判据=英语姓名族属 + 美国机构 Google；未发信)`） |
+| 机构 | 论文时 **Google, Inc.**（PDF 首页 / NIPS 2015） |
+| 代表论文 | Hidden Technical Debt in Machine Learning Systems（**#948**，NIPS 2015 pp. 2503–2511，二作） |
+| 邮箱 | 无 A 级明文现行页（PDF 首页仅 2015 旧 `gholt@google.com`）⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**ML 系统技术债 / 工程与评测治理** → serves **harness / zhulong / data / pretrain / designflow / posttrain / vision**。 |
+
+### 1313. Daniel Golovin（待跟踪（只建档）· Hidden Technical Debt 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Daniel Golovin（`语言=英文(判据=英语姓名族属 + 美国机构 Google；未发信)`） |
+| 机构 | 论文时 **Google, Inc.**（PDF 首页 / NIPS 2015） |
+| 代表论文 | Hidden Technical Debt in Machine Learning Systems（**#948**，NIPS 2015 pp. 2503–2511，三作） |
+| 邮箱 | 无 A 级明文现行页（PDF 首页仅 2015 旧 `dgg@google.com`；`https://golovin.org/` `200` / 114 B 无明文）⇒ 只建档、不猜 |
+| 主页 | 未检索到可用现行页（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**ML 系统技术债 / 工程与评测治理** → serves **harness / zhulong / data / pretrain / designflow / posttrain / vision**。 |
+
+### 1314. Eugene Davydov（待跟踪（只建档）· Hidden Technical Debt 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Eugene Davydov（OpenAlex 记 Eugene V. Davydov；`语言=英文(判据=英语姓名族属 + 美国机构 Google；未发信)`） |
+| 机构 | 论文时 **Google, Inc.**（PDF 首页 / NIPS 2015） |
+| 代表论文 | Hidden Technical Debt in Machine Learning Systems（**#948**，NIPS 2015 pp. 2503–2511，四作） |
+| 邮箱 | 无 A 级明文现行页（PDF 首页仅 2015 旧 `edavydov@google.com`）⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**ML 系统技术债 / 工程与评测治理** → serves **harness / zhulong / data / pretrain / designflow / posttrain / vision**。 |
+
+### 1315. Todd Phillips（待跟踪（只建档）· Hidden Technical Debt 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Todd Phillips（`语言=英文(判据=英语姓名族属 + 美国机构 Google；未发信)`） |
+| 机构 | 论文时 **Google, Inc.**（PDF 首页 / NIPS 2015） |
+| 代表论文 | Hidden Technical Debt in Machine Learning Systems（**#948**，NIPS 2015 pp. 2503–2511，五作） |
+| 邮箱 | 无 A 级明文现行页（PDF 首页仅 2015 旧 `toddphillips@google.com`）⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**ML 系统技术债 / 工程与评测治理** → serves **harness / zhulong / data / pretrain / designflow / posttrain / vision**。 |
+
+### 1316. Dietmar Ebner（待跟踪（只建档）· Hidden Technical Debt 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Dietmar Ebner（`语言=德/英文未定(判据=德语姓名族属 + 美国机构 Google；未发信)`） |
+| 机构 | 论文时 **Google, Inc.**（PDF 首页 / NIPS 2015） |
+| 代表论文 | Hidden Technical Debt in Machine Learning Systems（**#948**，NIPS 2015 pp. 2503–2511，六作） |
+| 邮箱 | 无 A 级明文现行页（PDF 首页仅 2015 旧 `ebner@google.com`；`https://ebner.org/` 为无关家用站点、无本人明文）⇒ 只建档、不猜 |
+| 主页 | 未检索到可用现行页（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**ML 系统技术债 / 工程与评测治理** → serves **harness / zhulong / data / pretrain / designflow / posttrain / vision**。 |
+
+### 1317. Vinay Chaudhary（待跟踪（只建档）· Hidden Technical Debt 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Vinay Chaudhary（`语言=待核(判据=南亚姓名族属 + 美国机构 Google；未发信)`） |
+| 机构 | 论文时 **Google, Inc.**（PDF 首页 / NIPS 2015） |
+| 代表论文 | Hidden Technical Debt in Machine Learning Systems（**#948**，NIPS 2015 pp. 2503–2511，七作） |
+| 邮箱 | 无 A 级明文现行页（PDF 首页仅 2015 旧 `vchaudhary@google.com`）⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**ML 系统技术债 / 工程与评测治理** → serves **harness / zhulong / data / pretrain / designflow / posttrain / vision**。 |
+
+### 1318. Michael Young（待跟踪（只建档）· Hidden Technical Debt 八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Michael Young（`语言=英文(判据=英语姓名族属 + 美国机构 Google；未发信)`） |
+| 机构 | 论文时 **Google, Inc.**（PDF 首页 / NIPS 2015） |
+| 代表论文 | Hidden Technical Debt in Machine Learning Systems（**#948**，NIPS 2015 pp. 2503–2511，八作） |
+| 邮箱 | 无 A 级明文现行页（PDF 首页仅 2015 旧 `mwyoung@google.com`）⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**ML 系统技术债 / 工程与评测治理** → serves **harness / zhulong / data / pretrain / designflow / posttrain / vision**。 |
+
+### 1319. Jean-François Crespo（待跟踪（只建档）· Hidden Technical Debt 九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jean-François Crespo（`语言=法/英文未定(判据=法语姓名族属 + 美国机构 Google；未发信)`） |
+| 机构 | 论文时 **Google, Inc.**（PDF 首页 / NIPS 2015） |
+| 代表论文 | Hidden Technical Debt in Machine Learning Systems（**#948**，NIPS 2015 pp. 2503–2511，九作） |
+| 邮箱 | 无 A 级明文现行页（PDF 首页仅 2015 旧 `jfcrespo@google.com`）⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**ML 系统技术债 / 工程与评测治理** → serves **harness / zhulong / data / pretrain / designflow / posttrain / vision**。 |
+
+### 1320. Dan Dennison（待跟踪（只建档）· Hidden Technical Debt 十作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Dan Dennison（`语言=英文(判据=英语姓名族属 + 美国机构 Google；未发信)`） |
+| 机构 | 论文时 **Google, Inc.**（PDF 首页 / NIPS 2015） |
+| 代表论文 | Hidden Technical Debt in Machine Learning Systems（**#948**，NIPS 2015 pp. 2503–2511，十作） |
+| 邮箱 | 无 A 级明文现行页（PDF 首页仅 2015 旧 `dennison@google.com`）⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（未检索/不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**ML 系统技术债 / 工程与评测治理** → serves **harness / zhulong / data / pretrain / designflow / posttrain / vision**。 |
+
+### 1321. Andrei Z. Broder（待跟踪（只建档）· On the resemblance and containment of documents 独著）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Andrei Z. Broder（`语言=英文(判据=英语姓名族属 + 美国机构 Google / 论文时 DEC SRC；未发信)`） |
+| 机构 | 论文时 **digital Systems Research Center（DEC SRC）**，Palo Alto〔PDF 首页〕；现 Google〔Wikipedia / Google Research profile〕 |
+| 代表论文 | On the resemblance and containment of documents（**#949**，SEQUENCES '97 pp. 21–29，独著） |
+| 邮箱 | 无 A 级明文现行页（PDF 仅 1997 旧 `broder@pa.dec.com`；Google Research profile `https://www.research.google/people/andreibroder/` `200` / 234,317 B 无明文邮箱）⇒ 只建档、不猜 |
+| 主页 | <https://www.research.google/people/andreibroder/>（`HTTP 200` / 234,317 B，无明文邮箱） |
+| X 账号 | 未找到 X（页面仅 GoogleResearch 官方链接，不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**文档相似/包含度、MinHash/shingle 去重、Web 搜索与广告系统** → serves **data / harness / designflow / zhulong / pretrain / posttrain / vision**。 |
+
+### 1322. Magnus R. Hestenes（留史（已故）· 共轭梯度法共同提出者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Magnus R. Hestenes（`语言=英文(判据=英语/挪威姓名族属 + 美国机构 NBS / UCLA；不可互动)`） |
+| 机构 | 论文时 **National Bureau of Standards and University of California at Los Angeles**〔PDF 首页〕 |
+| 代表论文 | Methods of Conjugate Gradients for Solving Linear Systems（**#950**，J. Res. NBS 49(6):409–436，1952，共同一作） |
+| 邮箱 | 已故（Wikipedia：1906–1991）⇒ 无现行地址、不可发信 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **留史（只留史，不可互动）** |
+| 备注 | 价值点：**共轭梯度法 / 数值线性代数 / 优化理论** → serves **designflow / harness / zhulong / pretrain / posttrain / vision**。 |
+
+### 1323. Eduard L. Stiefel（留史（已故）· 共轭梯度法共同提出者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Eduard L. Stiefel（`语言=德/英文未定(判据=德语姓名族属 + 瑞士 ETH Zurich / UCLA；不可互动)`） |
+| 机构 | 论文时 **University of California at Los Angeles and Eidgenössische Technische Hochschule, Zurich**〔PDF 首页〕 |
+| 代表论文 | Methods of Conjugate Gradients for Solving Linear Systems（**#950**，J. Res. NBS 49(6):409–436，1952，共同一作） |
+| 邮箱 | 已故（Wikipedia：1909–1978）⇒ 无现行地址、不可发信 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **留史（只留史，不可互动）** |
+| 备注 | 价值点：**共轭梯度法 / 数值线性代数 / 优化理论** → serves **designflow / harness / zhulong / pretrain / posttrain / vision**。 |
