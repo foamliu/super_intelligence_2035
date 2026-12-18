@@ -6,6 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-18 12:0x · r451 · 12:00 时窗）**：作者 **1331** 人（编号最大 **1331**，本轮 **+8**：#951 HDFS → 4 位新作者（Konstantin V. Shvachko · Hairong Kuang · Sanjay Radia · Robert Chansler，论文时 Yahoo!；无 A 级明文现行页（PDF 仅 2010 旧 `@Yahoo-Inc.com`；Radia GitHub `https://github.com/sradia` `200` / 143,697 B 无明文）⇒ 只建档）/ #952 SMO → John C. Platt（论文时 Microsoft Research；现 Google〔OpenAlex〕；Google Research profile `https://research.google/people/johnplatt/` `200` / 290,698 B 无明文、`johnplatt.com` `200` / 114 B 无明文，PDF 仅 1998 旧 `jplatt@microsoft.com` ⇒ 只建档）/ #953 Matrix Factorization → Yehuda Koren（论文时 Yahoo Research；现 Google〔OpenAlex〕；旧站点不可读、Google Research profile `404`，PDF 仅 2009 旧 `yehuda@yahoo-inc.com` ⇒ 只建档）· Robert Bell（论文时 AT&T Labs—Research；PDF 无明文；⚠️ OpenAlex 同名 `Robert M. Bell` 为 UCL 学者，不混）· Chris Volinsky（论文时 AT&T Labs—Research；PDF 仅 2009 旧 `volinsky@research.att.com` ⇒ 只建档）；X 已核验 **252**（+0））· 已发信 **378**（本轮 **+0**：新经典作者均无 A 级明文现行页 ⇒ 守「发得对」不猜地址；今日 **4/12**）· 实质回信 **20 封 / 19 人**（20/378 ≈**5.29%**；IMAP 只读 INBOX **114**〔较 r450 的 113 +1：msg114 = Saltzer 回信（#350，**婉拒**）〕⇒ **0 新实质回信、0 新退信；+1 婉拒**）· 婉拒 **3** · 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **295** ⇒ 20+3+1+27+32+295=**378** ✔；回复合计（实质+婉拒）**23 封 / 21 人 ≈6.08%**（23/378）
+
 > **当前计数（2026-12-18 09:0x · r450 · 09:00 时窗）**：作者 **1323** 人（编号最大 **1323**，本轮 **+13**：#948 Hidden Technical Debt → 10 位新作者（D. Sculley · Gary Holt · Daniel Golovin · Eugene Davydov · Todd Phillips · Dietmar Ebner · Vinay Chaudhary · Michael Young · Jean-François Crespo · Dan Dennison，论文时 Google, Inc.；PDF 仅 2015 旧 `@google.com` 地址、未核现行 A 级明文页 ⇒ 只建档）/ #949 On the resemblance and containment of documents → Andrei Z. Broder（论文时 DEC Systems Research Center；现 Google〔Wikipedia〕；Google Research profile `https://www.research.google/people/andreibroder/` `200` / 234,317 B 无明文邮箱，PDF 仅 1997 旧 `broder@pa.dec.com` ⇒ 只建档；X 未找到，不猜）/ #950 共轭梯度 → Magnus R. Hestenes（据 Wikipedia 1906–1991 已故 ⇒ 只留史）· Eduard L. Stiefel（据 Wikipedia 1909–1978 已故 ⇒ 只留史）；X 已核验 **252**（+0））· 已发信 **378**（本轮 **+0**：新经典作者均无 A 级明文现行页 / 已故 ⇒ 守「发得对」不猜地址；今日 **4/12**）· 实质回信 **20 封 / 19 人**（20/378 ≈**5.29%**；IMAP 只读 INBOX **113**〔与 r449 一致、无增；`SINCE 18-Dec-2026`=1 即 msg113 Epic Games 营销〕⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **296** ⇒ 20+2+1+27+32+296=**378** ✔；回复合计（实质+婉拒）**22 封 / 20 人 ≈5.82%**（22/378）
 
 > **当前计数（2026-12-18 06:0x · r449 · 06:00 时窗）**：作者 **1310** 人（编号最大 **1310**，本轮 **+23**：#945 Megastore → 9 位新作者（Jason Baker · Chris Bond · JJ Furman · Andrey Khorlin · James Larson · Jean-Michel Léon · Yawei Li · Alexander Lloyd · Vadim Yushprakh，论文时 Google, Inc.；均只建档；**James C. Corbett #918 已存不重复**，增补 #945）/ #946 Apache Flink → 6 位新作者（**Paris Carbone**〔KTH & SICS Sweden；`parisc@kth.se` A 级 KTH 官方个人页 `https://www.kth.se/profile/parisc` `200` / 45,191 B 页内 `mailto:` + meta description `E-mail: parisc@kth.se`，论文 PDF 作者块双源一致；**已发信 #380**〕· Asterios Katsifodimos〔TU Berlin & DFKI；只建档〕· Stephan Ewen〔data Artisans；只建档〕· Volker Markl〔TU Berlin & DFKI；`https://www.dima.tu-berlin.de/dima/ueber-uns/prof-dr-volker-markl` `200` / 106,483 B 无明文邮箱，团队页 `200` / 99,502 B 无其个人明文 ⇒ 只建档〕· Seif Haridi〔KTH & SICS Sweden；只建档〕· Kostas Tzoumas〔data Artisans；只建档〕）/ #947 LightGBM → 8 位新作者（Guolin Ke · Qi Meng · Thomas Finley · Taifeng Wang · Wei Chen · Weidong Ma · Qiwei Ye · Tie-Yan Liu；PDF 仅 2017 旧 `@microsoft.com` / `@pku.edu.cn` 地址、未核现行；Guolin GitHub 页 `200` / 21,540 B 无明文、Tie-Yan 的 MSRA 页 `200` / 202,211 B 无明文 ⇒ 只建档）；X 已核验 **252**（+0））· 已发信 **378**（本轮 **+1**：**#380 Paris Carbone**〔#946 Flink 共同一作；`parisc@kth.se` A 级 KTH 官方个人页明文；**英文 191 词**（`wc -w` 实测 ≤200）；主题 `Apache Flink dataflows: three questions on snapshotting, exchange, and iteration boundaries`；`SENT OK 06:06:49`；今日 **4/12**〕）· 实质回信 **20 封 / 19 人**（20/378 ≈**5.29%**；IMAP 只读 INBOX **113**〔较 r448 的 112 +1：msg113 = Epic Games 服务协议更新营销，非回信/非退信；`SINCE 18-Dec-2026`=1 即该营销〕⇒ **0 新实质回信、0 新退信**）· 婉拒 **2** · 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **296**（#380 +1）⇒ 20+2+1+27+32+296=**378** ✔；回复合计（实质+婉拒）**22 封 / 20 人 ≈5.82%**（22/378）
@@ -12506,7 +12508,7 @@
 | 邮箱 | **`Saltzer@mit.edu`**（MIT 个人主页 `mailto:` 明文 **A 级**，`HTTP 200`，2026-12-15 复核 2,255 B；已荣休，回信率未定） |
 | 主页 | <http://web.mit.edu/Saltzer/www/>（`HTTP 200`，2,255 B，2026-12-15；last revised 01/29/2026） |
 | X 账号 | 未找到 X（不猜） |
-| 状态 | **已发信 #350（2026-12-15 r427 · The Protection of Information #881，英文 174 词，`SENT OK 12:03:32`；未到期）**；另一论文 End-to-End #827 曾因同论文 ≤1 由 Clark #338 代表 |
+| 状态 | **已回复（婉拒）**（#350；2026-12-18 10:45 +08 回信，延迟 ≈2.95 天：作者退休约 20 年、不熟悉 LLM agent/沙箱，明示无法回答三问 ⇒ 婉拒，不视为实质技术回答、不追问；摘录 `research/mail/replies/pieee1975-protection-saltzer.md`）；另一论文 End-to-End #827 曾因同论文 ≤1 由 Clark #338 代表 |
 | 备注 | 价值点：**端到端论证 / 系统分层 / 安全设计 / 保护原则与能力-ACL 架构** → serves **harness / designflow / data / zhulong**。 |
 
 ### 916. David P. Reed（待跟踪（只建档））
@@ -17811,3 +17813,107 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **留史（只留史，不可互动）** |
 | 备注 | 价值点：**共轭梯度法 / 数值线性代数 / 优化理论** → serves **designflow / harness / zhulong / pretrain / posttrain / vision**。 |
+
+### 1324. Konstantin V. Shvachko（待跟踪（只建档）· HDFS 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Konstantin V. Shvachko（`语言=俄/英文(判据=俄语姓名族属 + 美国机构 Yahoo!；未发信)`） |
+| 机构 | 论文时 **Yahoo!, Sunnyvale, California USA**〔PDF 首页〕；OpenAlex 现记 LinkedIn (United States)（仅记录） |
+| 代表论文 | The Hadoop Distributed File System（**#951**，MSST 2010 pp. 1–10，一作） |
+| 邮箱 | 无 A 级明文现行页（PDF 首页仅 2010 旧 `Shv@Yahoo-Inc.com`；未获现行明文页）⇒ 只建档、不猜 |
+| 主页 | 未检索到现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**HDFS / 大规模分布式文件系统 / NameNode–DataNode 架构** → serves **data / harness / zhulong / designflow / pretrain**。 |
+
+### 1325. Hairong Kuang（待跟踪（只建档）· HDFS 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hairong Kuang（`语言=中文(判据=华裔拼音姓名族属 + 美国机构 Yahoo!/Meta；未发信)`） |
+| 机构 | 论文时 **Yahoo!, Sunnyvale, California USA**〔PDF 首页〕；OpenAlex 现记 Meta (United States)（仅记录） |
+| 代表论文 | The Hadoop Distributed File System（**#951**，MSST 2010 pp. 1–10，二作） |
+| 邮箱 | 无 A 级明文现行页（PDF 首页仅 2010 旧 `Hairong@Yahoo-Inc.com`；未获现行明文页）⇒ 只建档、不猜 |
+| 主页 | 未检索到现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**HDFS / 分布式存储数据布局与复制** → serves **data / harness / zhulong / designflow**。 |
+
+### 1326. Sanjay Radia（待跟踪（只建档）· HDFS 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sanjay Radia（`语言=英文(判据=印度裔姓名族属 + 美国机构 Yahoo!/Hortonworks；未发信)`） |
+| 机构 | 论文时 **Yahoo!, Sunnyvale, California USA**〔PDF 首页〕；OpenAlex 现记 Hortonworks (United States)（仅记录） |
+| 代表论文 | The Hadoop Distributed File System（**#951**，MSST 2010 pp. 1–10，三作） |
+| 邮箱 | 无 A 级明文现行页（PDF 首页仅 2010 旧 `SRadia@Yahoo-Inc.com`；GitHub `https://github.com/sradia` `200` / 143,697 B 无明文邮箱）⇒ 只建档、不猜 |
+| 主页 | <https://github.com/sradia>（`HTTP 200` / 143,697 B，无明文邮箱） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**HDFS / NameNode 元数据与块映射** → serves **data / harness / zhulong / designflow**。 |
+
+### 1327. Robert Chansler（待跟踪（只建档）· HDFS 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Robert J. Chansler（`语言=英文(判据=英语姓名族属 + 美国机构 Yahoo!；未发信)`） |
+| 机构 | 论文时 **Yahoo!, Sunnyvale, California USA**〔PDF 首页〕 |
+| 代表论文 | The Hadoop Distributed File System（**#951**，MSST 2010 pp. 1–10，四作） |
+| 邮箱 | 无 A 级明文现行页（PDF 首页仅 2010 旧 `Chansler@Yahoo-Inc.com`）⇒ 只建档、不猜 |
+| 主页 | 未检索到现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**HDFS / 数据块校验与持久化** → serves **data / harness / zhulong / designflow**。 |
+
+### 1328. John C. Platt（待跟踪（只建档）· SMO 独著）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | John C. Platt（`语言=英文(判据=英语姓名族属 + 美国机构 Google / 论文时 Microsoft Research；未发信)`） |
+| 机构 | 论文时 **Microsoft Research**, Redmond, WA〔PDF 首页〕；OpenAlex 现记 Google (United States) |
+| 代表论文 | Fast Training of Support Vector Machines Using Sequential Minimal Optimization（**#952**，Advances in Kernel Methods chapter 12，1998，独著；同工作 MSR-TR-98-14） |
+| 邮箱 | 无 A 级明文现行页（PDF 仅 1998 旧 `jplatt@microsoft.com`；Google Research profile `https://research.google/people/johnplatt/` `200` / 290,698 B 无明文；`johnplatt.com` `200` / 114 B 无明文）⇒ 只建档、不猜 |
+| 主页 | <https://research.google/people/johnplatt/>（`HTTP 200` / 290,698 B，无明文邮箱） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**SMO / SVM 训练 / Platt scaling 校准** → serves **harness / data / designflow / posttrain / pretrain / zhulong / vision**。 |
+
+### 1329. Yehuda Koren（待跟踪（只建档）· 矩阵分解一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yehuda Koren（`语言=英文(判据=希伯来/以色列姓名族属 + 以色列 Google；SPEC §2 未列希伯来语 ⇒ 英文兜底；未发信)`） |
+| 机构 | 论文时 **Yahoo Research**〔PDF 首页〕；OpenAlex 现记 Google (Israel) |
+| 代表论文 | Matrix Factorization Techniques for Recommender Systems（**#953**，IEEE Computer 42(8):42–49，2009，一作） |
+| 邮箱 | 无 A 级明文现行页（PDF 尾部署名仅 2009 旧 `yehuda@yahoo-inc.com`；旧站点 `sites.google.com/site/yehudakoren/` 返回 Google Drive 登录页；Google Research profile `404`）⇒ 只建档、不猜 |
+| 主页 | 未找到可读现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**矩阵分解 / 推荐系统 / 隐式反馈 / 时序与置信度** → serves **data / harness / zhulong / pretrain / posttrain / designflow / vision**。 |
+
+### 1330. Robert Bell（待跟踪（只建档）· 矩阵分解二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Robert Bell（`语言=英文(判据=英语姓名族属 + 美国机构 AT&T Labs—Research；未发信)`） |
+| 机构 | 论文时 **AT&T Labs—Research**〔PDF 首页〕（⚠️ OpenAlex 同名 `Robert M. Bell` 为 UCL 学者，与本论文作者不可混，不采信其机构/主页） |
+| 代表论文 | Matrix Factorization Techniques for Recommender Systems（**#953**，IEEE Computer 42(8):42–49，2009，二作） |
+| 邮箱 | 无 A 级明文现行页（PDF 作者块未给明文邮箱；未获现行明文页）⇒ 只建档、不猜 |
+| 主页 | 未检索到现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**推荐系统 / 隐式反馈 / 矩阵分解** → serves **data / harness / zhulong / pretrain / posttrain**。 |
+
+### 1331. Chris Volinsky（待跟踪（只建档）· 矩阵分解三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chris T. Volinsky（`语言=英文(判据=英语姓名族属 + 美国机构 AT&T Labs—Research；未发信)`） |
+| 机构 | 论文时 **AT&T Labs—Research**〔PDF 首页〕 |
+| 代表论文 | Matrix Factorization Techniques for Recommender Systems（**#953**，IEEE Computer 42(8):42–49，2009，三作） |
+| 邮箱 | 无 A 级明文现行页（PDF 尾部署名仅 2009 旧 `volinsky@research.att.com`）⇒ 只建档、不猜 |
+| 主页 | 未检索到现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**推荐系统 / 置信度与时序效应 / 统计建模** → serves **data / harness / zhulong / pretrain / posttrain**。 |
