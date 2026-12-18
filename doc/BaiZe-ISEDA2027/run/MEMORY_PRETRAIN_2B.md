@@ -4,7 +4,9 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（23:37·12-18·例行巡检·无新令·12-16 令三件套仍闭环）**：训练健康——tb events **23:37:31 仍写**（`events...1796591644` 70MB 活跃）；worker log 23:11:59 iter **530770**/700000（step 8.96s·lm loss 1.4945·grad 0.079·consumed 135877120·**0 NaN/0 skip**）；.12 8卡 95-100%~75GB 全活（blockwise FP8+flash·rank0=.12+rank1=.29 16 卡）。ckpt **530000**✅·`hf_iter_530000`✅（next 532k）。**530k L1 eval DONE**：L1 Avg=**59.50%**（8集 limit=100）。**530k L2**：gsm8k **DONE 4/100=4.0%**（23:36:40）→ **math 运行中**（23:36:52 起·CPU bf16 SSM fallback·后续 humaneval/mbpp/bbh/mmlu）。**12-16 令复核**：我=deepseek-v4-pro-cloud ✅（`baize_pretrain_loop.sh:32`）·data=deepseek-v4-pro-cloud ✅（`baize_data_loop.sh:30`）·① relay v2 PID693857 ✅（ppid=1·etime2d4h·`ops_relay_v2.sh`·state=.last_run_id.12=366）·③ data loop PID520833 ✅。L1 autoqueue 1288663 ✅·L2 autoqueue 2611414 ✅。inbox RUN_ID=366 mtime 12-12 未变·**无新令**。git HEAD==origin/main（28ff26ff05，0/0）。**下轮**：例行巡检 + 530k L2 math 收尾 + 剩余 4 集 L2。
+> 📋 **心跳（23:41·12-18·例行巡检·无新令·12-16 令三件套仍闭环）**：训练健康——tb events **23:41 仍写**（`events...1796591644` 70MB 活跃）；worker log 23:11:59 iter **530770**/700000（step 8.96s·lm loss 1.4945·grad 0.079·lr 1e-3 WSD stable·consumed 135877120·**0 NaN/0 skip**）；torchrun rank0=.12 PID2003902 etime11d + .29 rank1(ssh) 16 卡全活（blockwise FP8+flash·master_addr=10.239.2.12）。ckpt **530000**✅·`hf_iter_530000`✅（next 532k）。**530k L1 DONE**：L1 Avg=**59.50%**。**530k L2**：gsm8k **DONE 4/100=4.0%** → **math 运行中 7/100**（23:41·CPU bf16 SSM fallback·后续 humaneval/mbpp/bbh/mmlu）。**12-16 令复核**：我=deepseek-v4-pro-cloud ✅·data=deepseek-v4-pro-cloud ✅·① relay v2 PID693857 ✅（ppid=1·etime2d4h·`ops_relay_v2.sh`·state=.last_run_id.12=366）·③ data loop PID520833 ✅。L1 autoqueue 1288663 ✅·L2 autoqueue 2611414 ✅。inbox RUN_ID=366 mtime 12-12 未变·**无新令**。git HEAD==origin/main（f5dd624469）。**下轮**：例行巡检 + 530k L2 math 收尾 + 剩余 4 集 L2。
+
+> 📦 23:37 心跳已归档（例行巡检·无新令·训练 530770 健康·L1 59.50%·L2 gsm8k 4.0%→math 运行中·relay v2/data loop/两 autoqueue 健康·12-16 令闭环）→ daily-memories/2026-12-18.md
 
 > 📦 23:32 心跳已归档（例行巡检·无新令·训练 530770 健康·L1 59.50%·L2 gsm8k 95/100 4.2%·relay v2/data loop/两 autoqueue 健康·12-16 令闭环）→ daily-memories/2026-12-18.md
 
