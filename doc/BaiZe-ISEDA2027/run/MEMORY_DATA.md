@@ -29,7 +29,9 @@
 
 WAITING: 1
 
-> ✅ **第574轮 · 例行巡检（状态无变化）**：① cimi MCP = 健康（真调 `cimi_search` RequestId `05b81714-936c-4b8d-9aec-7cd0e9eedfa1` 返回 华军软件园/IT之家/TPS/Radar Digital/新浪财经/GlobalFeed/cldnavi 真实云结果非 error，主题=Unsloth DeepSeek-V4.1 1-bit CPU）② 1-bit 下载完好（`unsloth_DeepSeek-V4.1-Flash-1214-GGUF/` du=217G，0 `.incomplete`）③ S2 训练健康（torchrun rank0 PID 2003902 + 45× pretrain_launcher 两机，latest ckpt `iter_0526000`）④ ops relay v2 PID 693857 ppid=1 etime 1-19:19 健康 ⑤ git `rev-list --left-right --count`=0 0（HEAD==origin/main）⑥ inbox RUN_ID=366（mtime Dec12 08:55 未变）无 data 新令（`.last_run_id`=366）⑦ S3 分词 0 实际进程仍暂停（用户令 Dec9 等 S2 完成）⑧ disk /nas_inference 40%(28T free)·/nas_user 81%(22T free)·/nas_train 90%(23T free)。**设 WAITING:1**（S3 等 S2 训练完成 ~2027-01-03，真外部长阻塞，无本线异步任务在跑）。
+> ✅ **第575轮 · 例行巡检（状态无变化）**：① cimi MCP = 健康（真调 `cimi_search` RequestId `95c2503f-a06a-409a-b6b4-96ba91155bb0` 返回 AIDB/GitHub/AI产品库/IT之家/cldnavi 真实云结果非 error，主题=Unsloth DeepSeek-V4.1 1-bit CPU；口径不变 UD-IQ1_S 233GB/保留91.2%/Engram 110.6GB SSD 流式）② 1-bit 下载完好（`unsloth_DeepSeek-V4.1-Flash-1214-GGUF/` du=217G，0 `.incomplete`）③ S2 训练健康（torchrun rank0 PID 2003902 + 4× pretrain_launcher PID 2011677-80，latest ckpt `iter_0526000`）④ ops relay v2 PID 693857 ppid=1 etime 1-19:24 健康 ⑤ git `rev-list --left-right --count`=0 0（HEAD==origin/main）⑥ inbox RUN_ID=366（mtime Dec12 08:55 未变）无 data 新令（`.last_run_id`=366）⑦ S3 分词 0 实际进程仍暂停（用户令 Dec9 等 S2 完成）⑧ disk /nas_inference 40%(28T free)·/nas_user 81%(22T free)·/nas_train 90%(23T free)。**设 WAITING:1**（S3 等 S2 训练完成 ~2027-01-03，真外部长阻塞，无本线异步任务在跑）。
+
+> 📦 第574轮例行巡检原文已归档 `daily-memories-data/2026-12-18.md`。
 
 > ✅ **第573轮 · 例行巡检（状态无变化）**：① cimi MCP = 健康（真调 `cimi_search` RequestId `29df150b-0f59-4df7-a13f-2d682597050a` 返回 AIDB/GitHub/AI产品库/IT之家/cldnavi 真实云结果非 error，主题=Unsloth DeepSeek-V4.1 1-bit CPU；口径不变 UD-IQ1_S 233GB/保留91.2%/Engram 110.6GB SSD 流式）② 1-bit 下载完好（`unsloth_DeepSeek-V4.1-Flash-1214-GGUF/` du=217G，0 `.incomplete`）③ S2 训练健康（torchrun rank0 PID 2003902 ppid 1987411 + 42× pretrain_launcher 两机 + ssh .29 worker PID 1995247，etime 11-08:52，latest ckpt `iter_0526000`）④ ops relay v2 PID 693857 ppid=1 etime 1-19:15 健康 ⑤ git `rev-list --left-right --count`=0 0（HEAD==origin/main）⑥ inbox RUN_ID=366（mtime Dec12 08:55 未变）无 data 新令（`.last_run_id`=366）⑦ S3 分词 0 实际进程仍暂停（用户令 Dec9 等 S2 完成；仅 sglang::detokenizer 属他线）⑧ disk /nas_inference 40%(28T free)·/nas_user 81%(22T free)·/nas_train 90%(23T free)。**设 WAITING:1**（S3 等 S2 训练完成 ~2027-01-03，真外部长阻塞，无本线异步任务在跑）。
 
@@ -296,9 +298,9 @@ WAITING: 1
 > 📦 旧心跳 R1893~R2130 已归档 `ARCHIVE_OPERATOR_DATA.md`「归档 2026-12-07 22:2x」与 `daily-memories-data/2026-12-{03,04,05,06}.md`。
 
 ```
-PHASE:        用户令 09:4x ✅ 全部交付（cimi 健康 / 1-bit 233GB 下载完成 / CPU 测速 0.8/0.4 t/s）；S3 分词仍暂停（第574轮巡检无变化）
-  已完成:       cimi MCP 健康(574轮复验) · 1-bit UD-IQ1_S 下载完成(≈233GB·0 .incomplete) · llama.cpp CPU 测速完成(prompt 0.8/gen 0.4 t/s·峰值RSS 28.6GB) · S3 调研报告 · D1+D2全部完成 · S3部分分词(4源~473.3B/1.5T=31.5%) · 本线模型切 deepseek-v4-pro-cloud · ops relay v2 健康(PID 693857)
-         当前动作:     Dec18(第574轮) 例行巡检（状态无变化）。cimi MCP 健康(RequestId 05b81714 真实云结果)；1-bit 下载完好(du=217G·0 .incomplete)；S2 训练健康(torchrun rank0 PID 2003902 + 45× pretrain_launcher 两机, latest ckpt iter_0526000)；ops relay v2 PID 693857 ppid=1 健康；inbox=366 无 data 新令；S3 分词 0 实际进程仍暂停(用户令 Dec9 等 S2 完成)；git HEAD==origin/main(0 0)。
+PHASE:        用户令 09:4x ✅ 全部交付（cimi 健康 / 1-bit 233GB 下载完成 / CPU 测速 0.8/0.4 t/s）；S3 分词仍暂停（第575轮巡检无变化）
+  已完成:       cimi MCP 健康(575轮复验) · 1-bit UD-IQ1_S 下载完成(≈233GB·0 .incomplete) · llama.cpp CPU 测速完成(prompt 0.8/gen 0.4 t/s·峰值RSS 28.6GB) · S3 调研报告 · D1+D2全部完成 · S3部分分词(4源~473.3B/1.5T=31.5%) · 本线模型切 deepseek-v4-pro-cloud · ops relay v2 健康(PID 693857)
+         当前动作:     Dec18(第575轮) 例行巡检（状态无变化）。cimi MCP 健康(RequestId 95c2503f 真实云结果)；1-bit 下载完好(du=217G·0 .incomplete)；S2 训练健康(torchrun rank0 PID 2003902 + 4× pretrain_launcher PID 2011677-80, latest ckpt iter_0526000)；ops relay v2 PID 693857 ppid=1 健康；inbox=366 无 data 新令；S3 分词 0 实际进程仍暂停(用户令 Dec9 等 S2 完成)；git HEAD==origin/main(0 0)。
          下一步:       无立即任务。S3 分词等 S2 训练完成(~2027-01-03)后恢复；等待新 ops 令。WAITING:1(30min 长睡)。
      阻塞:         无（S3 暂停属等 S2 完成的长周期外部阻塞，非本线异步任务）。
 ERROR_COUNT:  0
