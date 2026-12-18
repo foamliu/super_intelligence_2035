@@ -3,7 +3,9 @@
 > ⚠️ **git 共享 index UU 残留已清（06:08 复核：`git ls-files -u` 空·无 MERGE_HEAD/rebase-merge/rebase-apply）**：共享工作树可正常 `git commit`。仍只 `git add -- <本线白名单>`（`MEMORY_PRETRAIN_2B.md` + `daily-memories/2026-12-18.md`），🚫 不碰 posttrain/vision/data 文件。若后续再出现 UU 残留，回退 worktree 隔离法（3431e046f7）。
 
 > **WAITING: 0**
-> 📋 **心跳（14:25·12-18·例行巡检·无新令）**：训练健康——worker log 尾 iter **526550/700000**（@13:42:23·loss1.5085·lr 1e-3 WSD stable·0NaN 0skip）；master log 尾步 step 7.80–7.94s·GPU 913–930 TFLOP/s/GPU（`.12` rank0 2003902 + `.29` rank1·blockwise FP8+flash·16 卡全 100%）。ckpt **iter_0526000** ✅（12:30·next 528k~16:5x）。relay v2 PID693857 ppid=1 etime 1-19:36 ✅ · data loop PID520833 ppid=1 ✅（deepseek-v4-pro-cloud·无 Forbidden）· L1 autoqueue PID1288663 ✅ · L2 autoqueue PID2611414 ✅。L1 520k ✅59.50%·L2 520k ✅21.83%。inbox RUN_ID=366 mtime 12-12 未变·**无新令**·12-16 令全闭环。git HEAD==origin/main（0/0）。**下轮**：例行巡检 + 528k ckpt + 530k L1/L2 eval。
+> 📋 **心跳（14:33·12-18·例行巡检·无新令）**：训练健康——worker log 尾 iter **526930/700000**（@14:32:34·loss1.5239·lr 1e-3 WSD stable·grad norm 0.086·0NaN 0skip）；master log 尾步 step 7.80–8.08s·GPU 897–929 TFLOP/s/GPU（blockwise FP8+flash·16 卡全 100%）。ckpt **iter_0526000** ✅（next 528k~16:5x）。relay v2 PID693857 ppid=1 ✅ · data loop PID520833 ppid=1 ✅（deepseek-v4-pro-cloud）· L1 autoqueue PID1288663 ✅ · L2 autoqueue PID2611414 ✅。L1 520k ✅59.50%·L2 520k ✅21.83%。inbox RUN_ID=366 mtime 12-12 未变·**无新令**·12-16 令全闭环。git HEAD==origin/main（0/0）。**下轮**：例行巡检 + 528k ckpt + 530k L1/L2 eval。
+> 📦 14:29 心跳已归档（例行巡检·无新增·训练 526550·relay v2/data loop/两 autoqueue 健康）→ daily-memories/2026-12-18.md
+> 📦 14:25 心跳已归档（例行巡检·无新增·训练 526550·relay v2/data loop/两 autoqueue 健康）→ daily-memories/2026-12-18.md
 > 📦 14:20 心跳已归档（例行巡检·无新增·训练 526550·relay v2/data loop/两 autoqueue 健康）→ daily-memories/2026-12-18.md
 > 📦 14:09 心跳已归档（例行巡检·无新增·训练 526550·relay v2/data loop/两 autoqueue 健康）→ daily-memories/2026-12-18.md
 > 📦 13:58 心跳已归档（例行巡检·无新增·训练 526.7k·relay v2/data loop/两 autoqueue 健康）→ daily-memories/2026-12-18.md
