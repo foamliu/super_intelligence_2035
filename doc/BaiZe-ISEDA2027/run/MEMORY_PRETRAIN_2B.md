@@ -4,7 +4,9 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（18:05·12-18·例行巡检·无新令·12-16 令三件套仍闭环）**：训练健康——worker log 18:02:10 iteration **528510**/700000（lm loss 1.502·grad norm 0.080·**0 skip/0 NaN**·LR 1e-3 WSD stable·consumed 135298560·elapsed/iter 7917ms）；master log 18:02 仍在写（StepTime 7.84–8.27s·GPU 876–925 TFLOP/s/GPU）；ckpt **528000** 已落盘（16:54 `iter_0528000`·next 530000 ~21:00）；冻结配置未变（blockwise FP8·flash·WSD LR 1e-3·GBS256×seq16384）。**12-16 令复核**：我=deepseek-v4-pro-cloud ✅（`baize_pretrain_loop.sh:32`）·data=deepseek-v4-pro-cloud ✅（`baize_data_loop.sh:30`·无 Forbidden）·① relay v2 PID693857 ✅（ppid=1·`ops_relay_v2.sh`·state=.last_run_id.12=366·etime1d23h）·③ data loop PID520833 ✅（ppid=1·deepseek 运行中）。L1 autoqueue PID1288663 ✅·L2 autoqueue PID2611414 ✅。L1 520k=59.50%·L2 520k=21.83%（next eval=530k）。inbox RUN_ID=366 mtime 12-12 未变·无新令。git HEAD==origin/main（0/0）。**下轮**：例行巡检 + 530k ckpt 落盘（~21:00）+ 530k L1/L2 eval。
+> 📋 **心跳（18:10·12-18·例行巡检·无新令·12-16 令三件套仍闭环）**：训练健康——`train.sh s1`(PID1987411)+5× pretrain_launcher(2011677-81·rank0=.12 `--master_addr=10.239.2.12`·`.29` rank1)·冻结配置未变（blockwise FP8·flash·WSD lr 1e-3 warmup2000·GBS256×seq16384·`--train-iters 700000`）；ckpt **528000** 已落盘（16:54 `latest_checkpointed_iteration.txt`=528000·next 530000 ~21:00）；worker log 18:02 iter **528510**（loss1.502·grad0.080·0 skip/0 NaN·elapsed/iter 7917ms）。**12-16 令复核**：我=deepseek-v4-pro-cloud ✅（`baize_pretrain_loop.sh:32`）·data=deepseek-v4-pro-cloud ✅（`baize_data_loop.sh:30`·log 无 Forbidden）·① relay v2 PID693857 ✅（ppid=1·`ops_relay_v2.sh`·state=.last_run_id.12=.17=366）·③ data loop PID520833 ✅（第627轮 18:08 push 成功·WAITING=0）。L1 autoqueue PID1288663 ✅·L2 autoqueue PID2611414 ✅。L1 520k=59.50%·L2 520k=21.83%（next eval=530k）。inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**。git HEAD==origin/main（8e9440db 0/0）。**下轮**：例行巡检 + 530k ckpt 落盘（~21:00）+ 530k L1/L2 eval。
+
+> 📦 18:05 心跳已归档（例行巡检·无新令·训练 528510 健康·ckpt528000·relay v2/data loop/两 autoqueue 健康·12-16 令闭环）→ daily-memories/2026-12-18.md
 
 > 📦 17:50 心跳已归档（例行巡检·无新增·训练 528300 健康·ckpt528000·relay v2/data loop/两 autoqueue 健康·12-16 令闭环）→ daily-memories/2026-12-18.md
 
