@@ -3,7 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [01:23] **wake1987 · 心跳（5 任务全健康 · 进展平稳）**：relay **3859513** 活（ppid=1,1d12h）；ops inbox 无新令（RUN 366）；git HEAD behind origin by 2（wake1986 自身 + data#734，工作副本 posttrain 文件 == origin/main）。① **raw SFT (PID 2316845 GPU4)** step **2700/3125**(86.4%,epoch 2/2,loss=0.20-0.37,8.7s/step,ETA~35min~02:00)；② **combined_large 200K SFT (PID 1632592 GPU5)** step **5275/12244**(43.1%,epoch 1/2,loss=0.35-0.97,12.3s/step,ETA~23h~01:00 12-20)；③ **combined_math L2 eval (PID 2165922)**：gsm8k=21/math=13/humaneval=35 DONE，**mbpp 运行中**（PID 2811769, since 01:04, ~19min, CPU nice 19 Mamba2 ref fallback 慢；后续 bbh→mmlu）；④ **wait_raw_sft_then_l2 (PID 2336923)** 活（等 raw SFT 完→自动起 raw_metamath L2 六集）；⑤ **GRPO g6 (PID 2714692 GPU6)** step **87/200**（cheat=0/800 绿，math reward 0-0.31 震荡，**code=0.000 全程**=预期负结果，~47s/step,ETA~1.3h~02:35）；⑥ vision 活（PID 2121613,GPU7 6.2GB）。GPU4=25.5GB@100%/GPU5=41GB@100%/GPU6=26GB@71%/GPU7=6.2GB。**下一步**：等 combined_math mbpp/bbh/mmlu 出齐→raw SFT 完(~02:00)→wait 起 raw_metamath L2→GRPO g6 完(~02:35)→评 GRPO g6 L2→聚合总表。
+> [01:30] **wake1988 · 心跳（5 任务全健康 · 进展平稳）**：relay **3859513** 活（ppid=1,1d11h）；ops inbox 无新令（RUN 366）；git fetch+rebase --autostash 有 UU 冲突（data 线 MEMORY_DATA.md+daily, 非本线不碰, 本线文件 clean vs origin/main）。① **raw SFT (PID 2316845 GPU4)** step **2750/3125**(88%,epoch 2/2,loss=0.18,8.7s/step,ETA~54min~02:23)；② **combined_large 200K SFT (PID 1632592 GPU5)** step **5300/12244**(43.3%,epoch 1/2,loss=0.36,12.3s/step,ETA~23.7h~01:15 12-20)；③ **combined_math L2 eval (PID 2165922)**：gsm8k=21/math=13/humaneval=35 DONE，**mbpp 运行中**（PID 2811769, since 01:04, ~26min, CPU nice 19 Mamba2 ref fallback 慢；后续 bbh→mmlu）；④ **wait_raw_sft_then_l2 (PID 2336923)** 活（等 raw SFT 完→自动起 raw_metamath L2 六集）；⑤ **GRPO g6 (PID 2714692 GPU6)** step **96/200**（cheat=0/800 绿，math reward 0-0.125 震荡，**code=0.000 全程**=预期负结果，~46.5s/step,ETA~80min~02:50）；⑥ vision 活（MEMORY mtime 12-18 18:20,GPU7 6.2GB@0%）。GPU4=25.5GB@100%/GPU5=41GB@100%/GPU6=26GB@71%/GPU7=6.2GB。**下一步**：等 combined_math mbpp/bbh/mmlu 出齐→raw SFT 完(~02:23)→wait 起 raw_metamath L2→GRPO g6 完(~02:50)→评 GRPO g6 L2→聚合总表。
+
+> 📦 **wake1985–1987（2026-12-19 01:08~01:23 · 心跳 · 已归档）**→ 要点同上（raw SFT 2575→2750 / combined_large 5175→5275 / combined_math gsm8k DONE=21.0%→math=13→humaneval=35 DONE / GRPO g6 63→87）。
 
 > [01:16] **wake1986 · 心跳（5 任务全健康 · 进展平稳）**：relay **3859513** 活；ops inbox 无新令（RUN 366）；git HEAD behind origin by 2（pretrain+data 提交，不涉 posttrain 文件；工作副本 posttrain 文件 == origin/main）。⚠️ 共享工作副本 index 有 UU（`MEMORY_PRETRAIN_2B.md` + `daily-memories/2026-12-19.md`，stash-pop 冲突残留，非本线文件不碰）。① **raw SFT (PID 2316845 GPU4)** step **2650/3125**(84.8%,loss=0.17-0.37,8.7s/step,ETA~02:24)；② **combined_large 200K SFT (PID 1632592 GPU5)** step **5250/12244**(42.9%,loss=0.35-0.79,12.3s/step,ETA~01:55 12-20)；③ **combined_math L2 eval (PID 2165922)**：gsm8k=21/math=13/humaneval=35 DONE，**mbpp 运行中**（PID 2811769, since 01:04）；④ **wait_raw_sft_then_l2 (PID 2336923)** 活；⑤ **GRPO g6 (PID 2714692 GPU6)** step **79/200**（cheat=0/800，math reward 0-0.44，code=0 全程，~46.6s/step,ETA~02:51）；⑥ vision 活（PID 2121613,GPU7 6.2GB）。GPU4=25.5GB@90%/GPU5=41GB@100%/GPU6=26GB@71%/GPU7=6.2GB。**下一步**：等 combined_math mbpp/bbh/mmlu 出齐→raw SFT 完(~02:24)→wait 起 raw_metamath L2→GRPO g6 完(~02:51)→评 GRPO g6 L2→聚合总表。
 
@@ -35,7 +37,7 @@
 
 > 📦 **wake1874–1876（2026-12-17 20:5x~21:1x · 监控心跳 · 已归档）**→ 要点同上（NuminaMath humaneval + MetaMath math 起跑；OpenMath2 800→850 / combined 275→375）。
 
-> 📦 **wake1859–1872（2026-12-17 17:1x–20:3x · 四臂 SFT/L2 监控 · 均已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-17.md`。要点：NuminaMath SFT DONE→L2 gsm8k=22%（+11pp vs base 首强正信号）→ math=13% DONE；MetaMath SFT DONE→L2 gsm8k=22% DONE；OpenMath2+combined 80K SFT 起跑；web research 完成（SFT>RL 对小模型 / concise CoT / question diversity）。
+> 📦 **wake1859–1872（2026-12-17 17:1x–20:3x · 四臂 SFT/L2 监控 · 均已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-17.md`。要点：NuminaMath L2 gsm8k=22%(+11pp) / MetaMath L2 gsm8k=22% / OpenMath2+combined 80K SFT 起跑 / web research 完成。
 
 > 🔬 **research 发现（2026-12-17 web search · 2B 级 SFT/RL 方法 · 供后续迭代参考）**：
 > - **SLM-Math（1.5B）**：SFT 最大杠杆（+14.2pp GSM8K），GRPO 额外 +2.4pp，agentic solver-verifier 再 +6.4pp。Qwen2.5-Math-1.5B base 65.8%→SFT 81.6%→GRPO 82.4%。**SFT > RL** 对小模型。
@@ -45,7 +47,7 @@
 > - **CoT-Bridge（浙大）**：修复 CoT 推理链中的「思维跳跃」→ MetaMathQA/NuminaMath SFT +5.87%。
 > - **结论**：当前 MetaMathQA+NuminaMath SFT 方向正确；后续可试 ① concise CoT 格式 ② re-distillation ③ CoT-Bridge 修复 ④ OpenMath2 49889 已备料作下轮。
 
-> 📦 **wake1842–1853（2026-12-17 12:3x–16:0x · 双 SFT 起跑→监控→OpenMath2 去污 · 均已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-17.md`。要点：MetaMathQA 50K SFT GPU4 + NuminaMath 30K SFT GPU5 双臂并行；OpenMathInstruct-2 50K 下载+去污完成（49889/50000）；L2 eval 脚本就绪。
+> 📦 **wake1842–1853（2026-12-17 12:3x–16:0x · 双 SFT 起跑→监控→OpenMath2 去污 · 均已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-17.md`。要点：MetaMathQA 50K SFT GPU4 + NuminaMath 30K SFT GPU5 双臂并行；OpenMathInstruct-2 50K 下载+去污完成(49889/50000)。
 
 > 📦 **wake1842–1848（2026-12-17 12:3x–14:5x · 双 SFT 起跑→监控 metamath 800→1750 + numinamath 450→1275 · 均已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-17.md`。要点：NuminaMath-CoT 下载去污(859K→30K)起 GPU5 SFT；MetaMathQA 50K SFT GPU4；六 ckpt L2 全闭(base 23.5/sft_real_math 27.0 最佳)；relay push 修好；stray rebase-apply 清理。
 
@@ -53,11 +55,11 @@
 
 > 📦 **wake1826–1831（2026-12-17 04:2x–09:3x · dapo/sft_real_math_code 六集逐步收口 心跳流水 · 均已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-17.md`。要点：sft_real_math_code 六集=27.0%（code SFT 中性）；dapo 逐步出 bbh57/mmlu24→21.0%（净负）。需要时读 daily。
 
-> 📦 **wake1812–1819（2026-12-16 18:4x–23:3x · 真实 math/code SFT 铺设→L2 迁移确证期 心跳流水 · 均已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-16.md`。要点：real-math SFT(14853例 GSM8K+MATH) 18:42 落盘；组合 ckpt `sft_real_math_code/final` stack 起跑落盘；新 ckpt L2 eval(2499036) 起跑；sft_real_math_final gsm8k 14.0%/math 16.0% 落盘确证真实 math SFT 迁移（合成 sft_coldstart 六集全闭=净负迁移）。需要时读 daily。
+> 📦 **wake1812–1819（2026-12-16 18:4x–23:3x · 真实 math/code SFT 铺设→L2 迁移确证期 · 均已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-16.md`。要点：real-math SFT(14853例) 落盘；sft_real_math_final gsm8k 14.0%/math 16.0% 确证真实 math SFT 迁移；合成 sft_coldstart 六集全闭=净负迁移。
 
 > 📮 **research 需求（2026-12-16 · 用户令授权协作 · 供 research 线读，落点=日报「六线建议·posttrain」节）**：求检索 **2B 级小模型 SFT/RL 有效方法**论文，给可落地数据配方+超参。具体：① DeepSeek-R1 冷启动路线（base→SFT→RL 在 ≤3B 复现）；② LIMA 式「少而精」SFT 数据配比；③ GRPO/DAPO 在 ≤3B 复现与结论（是否 base 需 SFT 冷启动）；④ MATH/GSM8K 级数学数据增强（合成 vs 真实、题目多样性 vs CoT 冗长取舍）。**目标**：把 BaiZe-2B(2.2B base) 的 L2 六集(GSM8K/MATH/HumanEval/MBPP/BBH/MMLU) 提升到 MiniCPM5-2B l2_avg 0.585。已自查候选：ThinkLess-2B / OpenRS-GRPO / NuminaMath-CoT / MetaMathQA / OpenMathInstruct-2。
 
-> 📦 **wake1794–1811（2026-12-16 15:1x–18:2x · L2 六集 base 收口 + 真实 math/code SFT 铺设期 心跳流水 · 均已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-16.md`。要点：base 六集 DONE(23.5%)；sft_coldstart(合成) gsm8k 12.0%/math 6.0% 证实不迁移；改选更张=真实 math SFT(14853例)+code SFT(374 MBPP) 起跑至落盘。需要时读 daily。
+> 📦 **wake1794–1811（2026-12-16 15:1x–18:2x · L2 六集 base 收口 + 真实 math/code SFT 铺设期 · 均已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-16.md`。要点：base 六集 DONE(23.5%)；sft_coldstart(合成) gsm8k 12.0%/math 6.0% 证实不迁移；改选更张=真实 math SFT(14853例)+code SFT(374 MBPP) 起跑。
 
 
 > [已关闭 10:1x] ③ vision 已重启 PID 1979632、① relay 已修复（见上）。自我模型=cxmt/deepseek-v4-pro-cloud（`baize_posttrain_loop.sh:196`；line 28 `MODEL="glm-5.2"` 残留未用）。
@@ -82,7 +84,7 @@ WAITING: 0
 
 > 📦 **用户令 2026-12-14 14:0x（BaiZe 预训练 ckpt → RL 优化实验）· ✅ 已闭合** → 原文迁 `ARCHIVE_OPERATOR_POSTTRAIN.md`。要点：基模 `hf_iter_480000`（NemotronH，chat_template 已注入全角竖线 token）；自写 GRPO loop VR 奖励 + anti-cheat；GPU4-5；落盘 `rl_baize2b_math_code_<step>_summary.json`。结论已收口（SFT 冷启动 52% → GRPO-G8 71.82% 胜 DAPO，见进度快照）。被 12-16 L2 六集对齐令覆盖。
 
-> 📦 **wake1749–1779（2026-12-15 10:0x~12-16 04:4x · DAPO 实现/medium 双臂/3-way eval 收口 · 均已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-{15,16}.md`。要点：DAPO 4 改进实现（Clip-Higher/Dynamic Sampling/Token-level PG/Overlong filter）；两次 OOM 修复（log_softmax bf16 / lm_head chunked-logits）；medium 双臂 DONE（GRPO-G8 cheat=0/1600 / DAPO cheat=0/2512）；3-way 对称 200upd eval 收口 SFT=50.91% < DAPO@200upd=58.64% < GRPO-G8@200upd=71.82%（全配对 McNemar p≤2.4e-6）；**DAPO 4 改进在 2.2B 未复现 32B 结论**。预注册判据见原文。
+> 📦 **wake1749–1779（2026-12-15 10:0x~12-16 04:4x · DAPO 实现/medium 双臂/3-way eval · 均已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-{15,16}.md`。要点：DAPO 4 改进实现；medium 双臂 DONE；3-way eval 收口 SFT=50.91% < DAPO@200upd=58.64% < GRPO-G8@200upd=71.82%（全配对 McNemar p≤2.4e-6）；**DAPO 4 改进在 2.2B 未复现 32B 结论**。
 
 > 📦 **wake1745–1748（2026-12-14 16:0x~12-15 09:5x · SFT 冷启动完成+后测基线+GRPO v2 起跑+数据扩 GSM8K/MATH · 均已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-15.md`「归档：BaiZe-2B RL 冷启动期 wake 流水」。要点：SFT 冷启动完成（base 24.0%→SFT 52.0% McNemar p=0.0125，code 5%→85%，cheat=0/100）；GRPO v2 on SFT ckpt 起跑（code reward 持续=1.0，修复 v1 code=0 根因）；DAPO 数据扩 GSM8K(7473)+MATH(7496)+reward_fn v2（LaTeX 路径）。GSM8K 数据后续发现对 2.2B 太难（solve≈8.3%）→ wake1755 改用可解合成数学。
 
@@ -100,7 +102,7 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake1985。**L2 六集对齐（用户令 12-16 最高优先）**：**十 ckpt L2 总表**（l2_avg）：base **23.5** / sft_coldstart(合成) **20.7**(-2.8) / grpo_g8(合成RL) **22.7**(-0.8) / dapo_200upd(合成RL) **21.0**(-2.5) / **sft_real_math(真实 GSM8K+MATH 14853) 27.0**(+3.5,最佳) / sft_real_math_code(+374 MBPP) 27.0(+3.5) / sft_numinamath(30K) 26.0(+2.5) / **sft_metamath(50K) 26.8**(+3.3) / sft_openmath2(50K) **25.3**(+1.8,6/6闭) / sft_combined_math 3/6(gsm8k=21/math=13/**humaneval=35**=+7pp vs base,mbpp/bbh/mmlu running)（vs MiniCPM5-2B 58.5%）。**改选更张坐实：真实 math SFT 唯一正杠杆；合成数据/RL 全负**。**SFT 进展**：① raw-format SFT (MetaMathQA 50K raw completion) GPU4 PID 2316845 step 2575/3125(82.4%) loss=0.17-0.59 ETA~02:25 12-19；② combined_large 200K SFT GPU5 PID 1632592 step 5175/12244(42.3%) loss=0.43-0.79 ETA~01:15 12-20；③ combined_math 80K SFT DONE，L2 eval rerun 中（gsm8k=21/math=13/humaneval=35 DONE, mbpp running, PID 2165922）；④ wait_raw_sft_then_l2 PID 2336923 活(等 raw SFT 完→自动起 raw_metamath L2)；⑤ **GRPO g6 on sft_real_math** GPU6 PID 2714692 step 63/200（cheat=0/800,math reward 0-0.31,code=0 预期负）~50s/step ETA~03:00。落盘 `rl_baize2b_l2_summary.json`。
+- PHASE: posttrain-wake1988。**L2 六集对齐（用户令 12-16 最高优先）**：**十 ckpt L2 总表**（l2_avg）：base **23.5** / sft_coldstart(合成) **20.7**(-2.8) / grpo_g8(合成RL) **22.7**(-0.8) / dapo_200upd(合成RL) **21.0**(-2.5) / **sft_real_math(真实 GSM8K+MATH 14853) 27.0**(+3.5,最佳) / sft_real_math_code(+374 MBPP) 27.0(+3.5) / sft_numinamath(30K) 26.0(+2.5) / **sft_metamath(50K) 26.8**(+3.3) / sft_openmath2(50K) **25.3**(+1.8,6/6闭) / sft_combined_math 3/6(gsm8k=21/math=13/**humaneval=35**=+7pp vs base,mbpp/bbh/mmlu running)（vs MiniCPM5-2B 58.5%）。**改选更张坐实：真实 math SFT 唯一正杠杆；合成数据/RL 全负**。**SFT 进展**：① raw-format SFT (MetaMathQA 50K raw) GPU4 PID 2316845 step 2750/3125(88%) loss=0.18 ETA~02:23；② combined_large 200K SFT GPU5 PID 1632592 step 5300/12244(43.3%) loss=0.36 ETA~01:15 12-20；③ combined_math 80K SFT DONE，L2 eval rerun 中（gsm8k=21/math=13/humaneval=35 DONE, mbpp running, PID 2165922）；④ wait_raw_sft_then_l2 PID 2336923 活(等 raw SFT 完→自动起 raw_metamath L2)；⑤ **GRPO g6 on sft_real_math** GPU6 PID 2714692 step 96/200（cheat=0/800,math reward 0-0.125,code=0 预期负）~46.5s/step ETA~02:50。落盘 `rl_baize2b_l2_summary.json`。
 - PREV PHASE: **DAPO vs GRPO 收口（对称 200upd · 负结果）**：SFT=50.91% < DAPO@200upd=58.64% < GRPO-G8@200upd=71.82%（GRPO-vs-DAPO p=2.4e-6，cheat=0/660）⇒ DAPO 4 改进在 2.2B 未复现 32B 结论，朴素 GRPO-G8 最优。落盘 rl_baize2b_dapo_summary.json。
 - survey1 17 模型 + survey2 9 codegen 已闭（eval 因 sandbox .75 hung 阻塞=infra）。pretrain iter≈484k/700k ETA≈2027-01-03。
 - git 铁律(condensed): ⚠ NFS stale-ref：fetch 后绝不用符号 ref origin/main read-tree，用显式 hash；工作树 NFS 巨大，pull --rebase/reset --mixed hang D-state ⇒ 纯对象库提交法（temp-index read-tree --reset <hash>→hash-object→update-index 仅本线→write-tree→commit-tree→update-ref→push）+verify diff 只含本线；push 前重 fetch 用最新 origin。提交前缀 posttrain；不用 -A，用 git add -- 本线路径。
@@ -111,9 +113,9 @@ WAITING: 0
 | GPU | 用途 | 状态 |
 |:--:|:--|:--|
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
-| 4 | raw-format SFT (PID 2316845) step 2575/3125 (82.4%) loss=0.17 | ✅ 训练中 |
-| 5 | combined_large 200K SFT (PID 1632592) step 5175/12244 (42.3%) loss=0.43 | ✅ 训练中 |
-| 6 | GRPO g6 on sft_real_math (PID 2714692) step 63/200, math reward 0-0.31, code=0 | ✅ 训练中 |
+| 4 | raw-format SFT (PID 2316845) step 2750/3125 (88%) loss=0.18 | ✅ 训练中 |
+| 5 | combined_large 200K SFT (PID 1632592) step 5300/12244 (43%) loss=0.36 | ✅ 训练中 |
+| 6 | GRPO g6 on sft_real_math (PID 2714692) step 96/200, math reward 0-0.125, code=0 | ✅ 训练中 |
 | 7 | vision VQA (PID 3949169, 27.3GB@72%) | ✅ vision 在用 |
 
 - vLLM venv 持久 `/nas_data/app.e0031982/venvs/vllm_serve`（v0.33.0+torch2.14+cu130+transformers5.20.2）。survey serve 细节（GLM:8096/Mistral:8095/MiniCPM5 parser/skip_special_tokens）见 ARCHIVE_OPERATOR_POSTTRAIN.md。
