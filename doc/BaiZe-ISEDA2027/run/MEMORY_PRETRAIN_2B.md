@@ -4,6 +4,8 @@
 
 > **WAITING: 0**
 
+> 📋 **心跳（07:24·12-19·例行巡检·无新令·12-16 令闭环）**：训练健康——master log 07:23 持续写=live·step 7.87–8.36s（GPU 867–921 TFLOP/s/GPU·偶发 9–12.9s 属 mmap 抖动非崩溃）·worker log 最后 iter 534170/700000（07:04·loss 1.4757·grad 0.079·0 NaN·0 skip）·lr 1e-3 WSD。.12 8 卡 util 48–100% ~75GB/卡（GPU2 瞬时 48%）+ .29 worker ssh 1995247 活·双机 16 卡全活。ckpt 534000✅（latest_checkpointed_iteration.txt=534000·iter_0534000 06:38 落盘）·下个 536000（save-interval 2000）·下个评测点 540k。进程全活（train.sh 1987411/torchrun rank0 2003902/relay v2 693857/data loop 520833 deepseek 无 Forbidden（log 07:24 wake·f33a334399 已推）/L1 autoq 1288663/L2 autoq 2611414）。inbox RUN_ID=366 mtime 12-12 未变·无新令·git HEAD==origin/main 0 ahead/behind。
+
 > 📦 06:58/06:48 12-19 心跳已归档 → daily-memories/2026-12-19.md
 
 > 📋 **心跳（07:21·12-19·例行巡检·无新令·12-16 令闭环）**：复核全绿——relay v2 693857 ppid=1 单实例健康（etime 2d12h）·data loop 520833 ppid=1 deepseek 无 Forbidden（data 线 wake818 进行中）·训练 master log 07:20 live·step ~7.9–8.3s（GPU ~880–920 TFLOP/s/GPU，偶发 10–12.9s 属 mmap 抖动非崩溃）·全进程活（train.sh 1987411/torchrun rank0 2003902/.29 ssh 1995247/L1 autoq 1288663/L2 autoq 2611414）。12-16 令三件套复查✅（①我 OPENCODE_MODEL=deepseek-v4-pro-cloud ②data OPENCODE_MODEL=deepseek-v4-pro-cloud ③data loop 无 Forbidden）。inbox RUN 366 mtime 12-12 未变·无新令·git HEAD==origin/main 0 ahead/behind。
