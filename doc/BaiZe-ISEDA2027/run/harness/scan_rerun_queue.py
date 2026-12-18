@@ -10,10 +10,13 @@
     （_quota_blocked=True 或 _rate_limited=True 或 usage 全 0 令牌）
     → 属于「模型从未真正生成」的 infra 空 patch，需重跑。
   * arm5（qiming 产物，无 _quota_blocked/_rate_limited 字段）：
-    - model_patch 为空 且 usage.total_tokens > 0 → astropy 大 token 配额 429 空 patch，需重跑。
-    - 2026-12-18 用户令补漏：model_patch 非空 但 total_tokens=0 ⇒ infra 失败（不是有效、
+    - model_patch 非空 但 total_tokens=0 ⇒ infra 失败（2026-12-18 用户令补漏：不是有效、
       不是能力失败）。根因 = 12-14 deepseek key 错误（空 body 403）→ 模型 API 从未返回
       真实 completion → git_patch 捕获 submodule 占位 / workdir 残留的假 patch，需重跑。
+    - model_patch 为空 且 total_tokens=0 ⇒ infra（12-14 口径「空且 0-token」），需重跑。
+    - model_patch 为空 且 total_tokens>0 但 output_tokens=0 ⇒ 配额 429（输入被计数、无输出），需重跑。
+    - model_patch 为空 且 output_tokens>0 ⇒ 能力失败（模型真跑但没解出），🚫 保留、不重跑
+      （2026-12-18 修正：旧「空+tok>0=astropy配额429」口径过宽，会把 132 例 output>0 的能力失败误删）。
 
 用法：
   python3 scan_rerun_queue.py --run-tag 1213_deepseek6x500
@@ -56,6 +59,13 @@ def _total_tokens(o: dict) -> int:
     return int(u.get("total_tokens") or 0)
 
 
+def _output_tokens(o: dict) -> int:
+    u = o.get("usage")
+    if not isinstance(u, dict):
+        return 0
+    return int(u.get("output_tokens") or 0)
+
+
 def _as_list(a) -> list:
     if isinstance(a, list):
         return a
@@ -94,11 +104,19 @@ def scan_arm(arm: int, run_tag: str) -> list[dict]:
                                      "file": str(Path(f).relative_to(VF))})
                         break
                     continue
-                # 空 patch + total_tokens>0 = astropy 配额 429
-                if _total_tokens(o) > 0:
-                    hits.append({"instance_id": iid, "reason": "qiming_empty+tok>0",
+                # 空 patch：
+                #   total=0 ⇒ API 从未返回 ⇒ infra（12-14 口径「空且 0-token」）
+                #   total>0 且 output=0 ⇒ 配额 429（输入被计数但无输出）⇒ infra
+                #   total>0 且 output>0 ⇒ 模型真跑但没解出 ⇒ 能力失败，保留（🚫 不重跑）
+                if _total_tokens(o) == 0:
+                    hits.append({"instance_id": iid, "reason": "qiming_empty+0tok",
                                  "file": str(Path(f).relative_to(VF))})
                     break
+                if _output_tokens(o) == 0:
+                    hits.append({"instance_id": iid, "reason": "qiming_empty+0out",
+                                 "file": str(Path(f).relative_to(VF))})
+                    break
+                # output_tokens>0 ⇒ 能力失败（12-14 口径），不 flag
             else:
                 if patch:
                     continue
