@@ -3,6 +3,8 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
+> [08:13] **wake1939 · 心跳**：relay **3859513** 活（ppid=1，12-17 14:05 起 ~18h，log 仅 start 行=inbox 自 12-12 无新令故无轮询日志，健康）；ops inbox mtime 12-12 09:36（RUN 366，4+ 天无新令）；**git `9 1`**（origin 领先 9=别线 push，本地领先 1= wake1938 心跳 d86edc9c2f 未推；loop git_sync worktree 隔离法会 fetch+rebase+push 兜底，不需手干预）。① **OpenMath2 SFT ✅ DONE**（07:14，final/ 含 model.safetensors）；② **combined_math 80K SFT** step **4075/5049(80.7%,epoch 2/2,loss=0.27,10.6s/step,ETA~10:40,GPU4 PID 634181 活 12h)**；③ **200K combined_large SFT** step **250/12244(2.0%,epoch 1/2,loss=0.42,12.5s/step,ETA~41h~12-20,GPU5 PID 1632592 活 53min)**。wait_l2(PID 1465768 活 2.9h)已检测 OpenMath2 退出→等 combined_math 退出→自动起 L2 eval for 2 ckpt。vision 活（loop PID 3457544）。**下一步**：等 combined_math 完(~10:40)→wait_l2 自动起 L2 eval→聚合 10 ckpt 总表；200K SFT ~41h 后需手动起 L2 eval。
+
 > [08:05] **wake1938 · 心跳**：relay 3859513 活（~19.5h，ppid=1）；ops inbox 仍 RUN 366 无新令；git fetch 对齐 HEAD=9af26a2d12。① **OpenMath2 SFT ✅ DONE**（07:14，final/ 完整）；② **combined_math SFT** step 4025/5049(79.7%,epoch 2/2,loss=0.34~0.73,10.6s/step,ETA~11:00,GPU4 PID 634181 活)；③ **200K combined_large SFT** step 200/12244(1.6%,epoch 1/2,loss=0.66~1.25,12.4s/step,ETA~41h~12-20 01:30,GPU5 PID 1632592 活)。wait_l2 PID 1465768 活（已检测 OpenMath2 退出→等 combined_math 退出→自动起 L2 eval for 2 ckpt）。vision 活（loop PID 3457544(21.9h) + VQA PID 3949169(95.2h) + MEMORY_VISION 07:59 更新）。**下一步**：等 combined_math 完(~11:00)→wait_l2 自动起 L2 eval→聚合 10 ckpt 总表；200K SFT ~41h 后需手动起 L2 eval。
 
 > 📦 **wake1899–1936（2026-12-18 02:0x~07:45 · 心跳流水 · 均已归档）**→ 要点同上（OpenMath2 2675→3100→DONE / combined 3100→3950）。**八 ckpt L2 总表**（l2_avg）：base 23.5 / sft_coldstart 20.7 / grpo_g8 22.7 / dapo 21.0 / sft_real_math **27.0**(最佳) / sft_real_math_code 27.0 / sft_numinamath 26.0 / sft_metamath **26.8**。MiniCPM5-2B 目标线=58.5%。
@@ -92,7 +94,7 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake1933。**L2 六集对齐（用户令 12-16 最高优先）**：**八 ckpt L2 全闭**（l2_avg）：base **23.5** / sft_coldstart(合成) **20.7**(-2.8) / grpo_g8(合成RL) **22.7**(-0.8) / dapo_200upd(合成RL) **21.0**(-2.5) / **sft_real_math(真实 GSM8K+MATH 14853) 27.0**(+3.5,最佳) / sft_real_math_code(+374 MBPP) 27.0(+3.5,code中性) / sft_numinamath(30K) 26.0(+2.5) / **sft_metamath(50K) 26.8**(+3.3,第二优)（vs MiniCPM5-2B 58.5%）。**改选更张坐实：真实 math SFT 唯一正杠杆；合成数据/RL 全负**。**SFT 进展**：① OpenMath2 50K SFT ✅ DONE（07:14,final_loss=0.473,3118 step,49889 ex,13.8h,GPU5）；② combined_math 80K SFT step 3775/5049(74.8%,~10.6s/step,ETA~11:00,GPU4 PID 634181)；③ **🆕 200K combined_large SFT 起跑**（GPU5 PID 1632592，195912 ex × 2ep / 12244 step / 13.6s/step / ETA~46h，4 源混合测 question diversity 规模假设）。wait_l2(PID 1465768)已检测 OpenMath2 退出→等 combined_math 退出后自动起 L2 eval for 2 ckpt。**关键发现**：MetaMath humaneval=36% > NuminaMath 31%（rephrasing 利 code）；NuminaMath math=13% > MetaMath 8%（diversity 利 math）；MetaMath bbh=61% > NuminaMath 55%；MetaMath mmlu=25% < base 31%（负迁移）。落盘 `rl_baize2b_l2_summary.json`（git 8dd8dc79fe 已推）。
+- PHASE: posttrain-wake1939。**L2 六集对齐（用户令 12-16 最高优先）**：**八 ckpt L2 全闭**（l2_avg）：base **23.5** / sft_coldstart(合成) **20.7**(-2.8) / grpo_g8(合成RL) **22.7**(-0.8) / dapo_200upd(合成RL) **21.0**(-2.5) / **sft_real_math(真实 GSM8K+MATH 14853) 27.0**(+3.5,最佳) / sft_real_math_code(+374 MBPP) 27.0(+3.5,code中性) / sft_numinamath(30K) 26.0(+2.5) / **sft_metamath(50K) 26.8**(+3.3,第二优)（vs MiniCPM5-2B 58.5%）。**改选更张坐实：真实 math SFT 唯一正杠杆；合成数据/RL 全负**。**SFT 进展**：① OpenMath2 50K SFT ✅ DONE（07:14,final_loss=0.473,3118 step,49889 ex,13.8h,GPU5,final/ 含 model.safetensors）；② combined_math 80K SFT step 4075/5049(80.7%,~10.6s/step,ETA~10:40,GPU4 PID 634181)；③ **200K combined_large SFT** 起跑（GPU5 PID 1632592，195912 ex × 2ep / 12244 step / 12.5s/step / ETA~41h，4 源混合测 question diversity 规模假设，step 250/12244）。wait_l2(PID 1465768)已检测 OpenMath2 退出→等 combined_math 退出后自动起 L2 eval for 2 ckpt。**关键发现**：MetaMath humaneval=36% > NuminaMath 31%（rephrasing 利 code）；NuminaMath math=13% > MetaMath 8%（diversity 利 math）；MetaMath bbh=61% > NuminaMath 55%；MetaMath mmlu=25% < base 31%（负迁移）。落盘 `rl_baize2b_l2_summary.json`（git 8dd8dc79fe 已推）。
 - PREV PHASE: **DAPO vs GRPO 收口（对称 200upd · 负结果）**：SFT=50.91% < DAPO@200upd=58.64% < GRPO-G8@200upd=71.82%（GRPO-vs-DAPO p=2.4e-6，cheat=0/660）⇒ DAPO 4 改进在 2.2B 未复现 32B 结论，朴素 GRPO-G8 最优。落盘 rl_baize2b_dapo_summary.json。
 - survey1 17 模型 + survey2 9 codegen 已闭（eval 因 sandbox .75 hung 阻塞=infra）。pretrain iter≈484k/700k ETA≈2027-01-03。
 - git 铁律(condensed): ⚠ NFS stale-ref：fetch 后绝不用符号 ref origin/main read-tree，用显式 hash；工作树 NFS 巨大，pull --rebase/reset --mixed hang D-state ⇒ 纯对象库提交法（temp-index read-tree --reset <hash>→hash-object→update-index 仅本线→write-tree→commit-tree→update-ref→push）+verify diff 只含本线；push 前重 fetch 用最新 origin。提交前缀 posttrain；不用 -A，用 git add -- 本线路径。
@@ -103,8 +105,8 @@ WAITING: 0
 | GPU | 用途 | 状态 |
 |:--:|:--|:--|
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
-| 4 | OpenMath2 SFT (PID 351484) step 3000/3118 (96.2%) | ✅ 训练中 |
-| 5 | combined_math SFT (PID 634181) step 3575/5049 (70.8%) | ✅ 训练中 |
+| 4 | combined_math 80K SFT (PID 634181) step 4075/5049 (80.7%) | ✅ 训练中 |
+| 5 | combined_large 200K SFT (PID 1632592) step 250/12244 (2.0%) | ✅ 训练中 |
 | 6 | vision llama-cli (idle 0%) | ⚠ vision 闲 |
 | 7 | vision VQA (PID 3949169, 6GB) + llama-cli (PID 1507035, 37GB) | ✅ vision 在用 |
 
