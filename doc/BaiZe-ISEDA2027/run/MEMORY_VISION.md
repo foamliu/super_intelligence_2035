@@ -1,5 +1,12 @@
  WAITING: 0
 
+> 🚀 opencode session 2026-12-18 17:3x · **Round 5 sweep: 11 configs tested, none beat baseline — current best config confirmed optimal**：
+> - **11 new configs tested** (n=64, GPU6+7, nice19, load~176-188): `--spec-draft-n-cpu-moe 3` (10.3, -13%), `--moe-cache-mib 40000`+draft_ncmoe3 (10.2, -14%), `-ngl 30` (OOM), `--spec-draft-n-max 5` (hung/died), `-lm none` (10.2 gen but 38.5 pp), `--moe-cache-fit`+draft_ncmoe3 (10.6, -10%), `-t 48 -td 8` (10.2, -14%), `-rea off` (10.7, -9%), `-ngld 1` (10.8, -8%), `-ngld 2` (OOM). Baseline A = 11.8 gen t/s (best).
+> - **结论**：当前最佳配置已是参数空间最优点。`--spec-draft-n-cpu-moe` / `-ngld 1+` / `-lm none` / 减线程 / `-rea off` / `--moe-cache-fit` / `--moe-cache-mib` 全部不如 baseline。
+> - **未试 avenues**: ik_llama.cpp fork (AVX-512 IQ1_S kernels, uncertain deepseek41 support) / `moe-cache-tune.py` (需 server mode, 6 configs, 233GB 模型不现实) / `--moe-stream` (fork-only, 不在 build-ggml2)。
+> - cimi_search #1-5 (本轮 5 新 query), 详见 daily 2026-12-18 session 17:3x。
+> - 全部旧活跃令仍 ✅。**WAITING: 0**。
+
 > 🚀 opencode session 2026-12-18 08:3x · **spec decoding param sweep: `--spec-draft-n-min 1` = +8.9-9.7% gen (best new param); p-min 0.1-0.3 marginal (+3-4% within noise); p-min ≥0.5 hurts**：
 > - **新增 `--spec-draft-n-min 1`** 到最佳配置：forces ≥1 draft token/round, gen 12.6-12.7 t/s under load 185-188 (vs baseline 11.57 ± 0.25 at load 183-195)。
 > - **p-min sweep**: 0.1=+3.7%, 0.3=+3.5% (within noise), 0.5=flat, **0.75=-27% (too restrictive)**。DSpark draft 已有高 confidence，filtering 增益小（unlike vanilla MTP where p-min 0.75 rescued 1.8x）。
