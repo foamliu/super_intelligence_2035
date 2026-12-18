@@ -317,3 +317,9 @@
 - 本轮发信 +3 → **383**（#383 Qimin Xu / A 轨 RTLStrategist，中文 169 汉字，`qiminxu@sjtu.edu.cn` A 级，`SENT OK 00:07:51`；#384 Wenxi Wang / A 轨 CuVerFlo，中文 214 汉字，`wenxiw@virginia.edu` A 级本人主页明文，`SENT OK 00:07:51`；#385 Samuel Madden / B 轨 #965 Column-Oriented DBMS，英文 177 词，`madden@csail.mit.edu` A 级 MIT DB 页明文，`SENT OK 00:07:52`；今日 3/12）。
 - 累计（383）：实质回信 **20 封 / 19 人 ≈5.22%** + 婉拒 **3**（Weinberger · Kernighan · Saltzer）→ 回复合计 **23 封 / 21 人 ≈6.01%**（23/383）；退信 27、无应答(>14d) 32、未到期 **300**（#383–#385 +3）⇒ 20+3+1+27+32+300=383 ✔。
 - 本轮无新增摘录文件。
+
+## r455b 增量（2026-12-19 00:1x · 00:00 同窗重复唤醒补偿 · 回信 0 新）
+
+- IMAP 只读复核：`IMAP4_SSL('imap.yeah.net',993)` + `~/.hr_smtp`（未打印）+ `select readonly` + `BODY.PEEK`；INBOX **115**（与 r455 一致、无增；`SINCE 17-Dec-2026`=6、`SINCE 18-Dec-2026`=4、`SINCE 19-Dec-2026`=0；msg113 Saltzer 婉拒已记、msg114 Medium 营销、msg115 Ultralytics 营销）⇒ **0 新实质回信、0 新退信**。
+- 补偿轮 0 变更，不重复发信；发信仍 **383**（今日 3/12）；累计（383）：实质回信 **20 封 / 19 人 ≈5.22%** + 婉拒 **3**（Weinberger · Kernighan · Saltzer）→ 回复合计 **23 封 / 21 人 ≈6.01%**（23/383）；退信 27、无应答(>14d) 32、未到期 **300** ⇒ 20+3+1+27+32+300=383 ✔。
+- 本轮无新增摘录文件。
