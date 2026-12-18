@@ -6,6 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-19 00:0x · r455 · 00:00 时窗）**：作者 **1378** 人（编号最大 **1378**，本轮 **+11**：#963 Federated Learning → **Eider B. Moore · Daniel Ramage · Seth Hampson · Blaise Agüera y Arcas**（4；论文时 Google, Inc., Seattle〔PDF 首页〕；无 A 级明文现行页 ⇒ 只建档）· 既有 **H. Brendan McMahan**〔#1334，DP-SGD 四作〕增补 #963（联邦学习一作）/ #964 ORAM → **Oded Goldreich**（论文时 Weizmann Institute of Science〔PDF/OpenAlex〕；官方页 `https://www.wisdom.weizmann.ac.il/~oded/` `200` / 16,451 B 仅 webmaster 邮箱、无本人明文现行页 ⇒ 只建档）· **Rafail Ostrovsky**（论文时 Bell Communications Research；现 UCLA；作者页 `https://web.cs.ucla.edu/~rafail/` `200` / 194,466 B 仅助理 mailto `osannak@cs.ucla.edu`、PDF 旧 `rafail@bellcore.com` 不用于联系 ⇒ 只建档）/ #965 Column-Oriented DBMS → **Daniel J. Abadi**（Yale University〔PDF 首页 / OpenAlex〕；无 A 级明文现行页 ⇒ 只建档）· **Peter A. Boncz**（CWI；无 A 级明文现行页 ⇒ 只建档）· **Stavros Harizopoulos**（论文时 Amiato, Inc.；无 A 级明文现行页 ⇒ 只建档）· **Stratos Idreos**（Harvard University；无 A 级明文现行页 ⇒ 只建档）· **Samuel Madden**（MIT CSAIL；MIT DB 官方页 `https://db.csail.mit.edu/madden/` `200` / 13,142 B 明文 `madden AT csail DOT mit DOT edu` + MIT CSAIL 入口 `https://people.csail.mit.edu/madden/` `200` `mailto:madden@csail.mit.edu` 双源 ⇒ A 级，**已发信 #385**）；X 已核验 **252**（+0））· 已发信 **383**（本轮 **+3**：**#383 Qimin Xu**〔A 轨 #3 RTLStrategist 通讯作者；中文 169 汉字；`qiminxu@sjtu.edu.cn` A 级 PDF 首页明文 + 官方 GitHub 仓库；`SENT OK 00:07:51`〕/ **#384 Wenxi Wang**〔A 轨 #4 CuVerFlo 末位；中文 214 汉字；`wenxiw@virginia.edu` A 级本人主页 `https://wenxiwang.github.io/` `200` / 35,237 B 明文；`SENT OK 00:07:51`〕/ **#385 Samuel Madden**〔B 轨 #965 末位；英文 177 词；`madden@csail.mit.edu` A 级 MIT DB 官方页明文 + CSAIL mailto 双源；`SENT OK 00:07:52`〕；今日 **3/12**）· 实质回信 **20 封 / 19 位作者**（发出口径 20/383 ≈**5.22%**；IMAP 只读 INBOX **115**〔较 r454 的 116 少 1 封：服务端重编号/清理；最新 msg115 = Ultralytics 营销 `Keeping up with Ultralytics!`；`SINCE 17-Dec-2026`=6、`SINCE 18-Dec-2026`=4、`SINCE 19-Dec-2026`=0〕⇒ **0 新实质回信、0 新退信**）· 婉拒 **3**（Weinberger · Kernighan · Saltzer）· 自动 1 · 退信 **27** · 无应答(>14d) 32 · 未到期 **300**（#383–#385 +3）⇒ 20+3+1+27+32+300=**383** ✔；回复合计（实质+婉拒）**23 封 / 21 人 ≈6.01%**（23/383）
+
 > **当前计数（2026-12-18 21:0x · r454 · 21:00 时窗）**：作者 **1367** 人（编号最大 **1367**，本轮 **+8**：#960 Linearizability → **Maurice P. Herlihy**（论文时 CMU〔PDF 首页 / OpenAlex〕；现 Brown University〔官方页 `https://cs.brown.edu/~mph/` `200` / 63,950 B 无明文邮箱〕；无 A 级明文现行页 ⇒ 只建档；同论文已发 Wing ⇒ 不重复发信）· **Jeannette M. Wing**（论文时 CMU；现 Columbia University〔EVP for Research / Professor of CS；官方页 `https://www.cs.columbia.edu/~wing/` `200` / 7,891 B 明文 `wing@columbia.edu` + 另列 `wing@cs.cmu.edu` ⇒ A 级，**已发信 #382**〕）/ #961 Visualizing Data using t-SNE → **Laurens J. P. van der Maaten**（论文时 TiCC, Tilburg University〔PDF 首页〕；PDF 2008 旧邮箱 `lvdmaaten@gmail.com` 不核现行 ⇒ 只建档；同论文 Hinton #859 已存增补；Hinton 既往已发信 ⇒ 不重复发信）/ #962 A Critique of ANSI SQL Isolation Levels → **Hal Berenson · Phil Bernstein · Jim Melton · Elizabeth J. O'Neil · Patrick E. O'Neil**（5 新；论文时 Microsoft Corp. / Sybase Corp. / UMass/Boston〔PDF 首页〕；PDF 仅 1995 旧邮箱，无 A 级明文现行页 ⇒ 只建档；Jim Gray #1087 已存增补）；X 已核验 **252**（+0））· 已发信 **380**（本轮 **+1**：**#382 Jeannette M. Wing**〔#960 Linearizability，英文 173 词，`wing@columbia.edu` A 级，`SENT OK 21:03:43`；今日 **6/12**〕）· 实质回信 **20 封 / 19 人**（发出口径 20/380 ≈**5.26%**；IMAP 只读 INBOX **116**，较 r453 的 115 +1 为 msg116 Ultralytics 营销；`SINCE 18-Dec-2026`=4 均非回复〔113 Epic / 114 Saltzer 已记婉拒 / 115 Medium / 116 Ultralytics〕⇒ **0 新实质回信、0 新退信**）· 婉拒 **3** · 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **297**（#382 +1）⇒ 20+3+1+27+32+297=**380** ✔；回复合计（实质+婉拒）**23 封 / 21 人 ≈6.05%**（23/380）
 
 > **当前计数（2026-12-18 18:0x · r453 · 18:00 时窗）**：作者 **1359** 人（编号最大 **1359**，本轮 **+14**：#957 Spectre → **Jann Horn · Anders Fogh · Daniel Genkin · Daniel Gruss · Werner Haas · Mike Hamburg · Moritz Lipp · Stefan Mangard · Thomas Prescher · Michael Schwarz · Yuval Yarom**（11；论文时 Google Project Zero / G DATA / UPenn+UMD / TU Graz / Cyberus / Rambus / U Adelaide+Data61〔PDF 首页〕；无 A 级明文现行页 ⇒ 只建档；Paul C. Kocher #869 已存增补 #957）/ #958 Union-Find → Robert Endre Tarjan #1083 已存增补 #958（同作者已发信 #355 ⇒ 不重复发信；0 新作者）/ #959 Fuzz → **Barton P. Miller**（论文时 UW–Madison；`bart@cs.wisc.edu` A 级：官方 contact 页 `200` / 7,756 B 明文 `send email to "bart" at the cs.wisc.edu server` + PDF 首页 `bart @ cs.wisc.edu` 双源，**已发信 #381**）· **Lars Fredriksen** · **Bryan So**（论文时 UW–Madison；只建档）；X 已核验 **252**（+0））· 已发信 **379**（本轮 **+1**：**#381 Barton P. Miller**〔#959 Fuzz，英文 173 词，`bart@cs.wisc.edu` A 级，`SENT OK 18:04:19`；今日 **5/12**〕）· 实质回信 **20 封 / 19 人**（发出口径 20/379 ≈**5.28%**；IMAP 只读 INBOX **115**，无增；`SINCE 18-Dec-2026`=3 均非回复〔113 Epic / 114 Saltzer 已记婉拒 / 115 Medium〕⇒ **0 新实质回信、0 新退信**）· 婉拒 **3** · 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **296**（#381 +1）⇒ 20+3+1+27+32+296=**379** ✔；回复合计（实质+婉拒）**23 封 / 21 人 ≈6.07%**（23/379）
@@ -17956,12 +17958,12 @@
 |:--|:--|
 | 姓名 | H. Brendan McMahan（`语言=英文(判据=英语姓名族属 + 美国机构 Google；未发信)`） |
 | 机构 | 论文时 **Google**〔PDF 署名〕；OpenAlex 现记 Google (United States) |
-| 代表论文 | Deep Learning with Differential Privacy（**#955**，CCS '16 pp. 308–318，2016，四作，共 7 作者） |
+| 代表论文 | Deep Learning with Differential Privacy（**#955**，CCS '16 pp. 308–318，2016，四作，共 7 作者）；Communication-Efficient Learning of Deep Networks from Decentralized Data（**#963**，AISTATS 2017，PMLR 54:1273–1282，一作，共 5 作者） |
 | 邮箱 | 无 A 级明文现行页 ⇒ 只建档、不猜 |
 | 主页 | 未找到可读现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
-| 备注 | 价值点：**差分隐私 / 联邦学习 / 优化** → serves **data / pretrain / posttrain / harness**。 |
+| 备注 | 价值点：**差分隐私 / 联邦学习 / 优化** → serves **data / pretrain / posttrain / harness**；#963 联邦学习一作（FederatedAveraging）。 |
 
 ### 1335. Ilya Mironov（待跟踪（只建档）· DP-SGD 五作）
 
@@ -18391,3 +18393,146 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**数据库系统 / 事务隔离 / 索引与查询处理** → serves **data / zhulong / harness / designflow**。 |
+
+### 1368. Eider B. Moore（待跟踪（只建档）· 联邦学习 #963 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Eider B. Moore（`语言=英文(判据=英语/巴斯克姓名族属 + 美国机构 Google；未发信)`） |
+| 机构 | 论文时 **Google, Inc., Seattle**〔PDF 首页 / OpenAlex〕 |
+| 代表论文 | Communication-Efficient Learning of Deep Networks from Decentralized Data（**#963**，AISTATS 2017，PMLR 54:1273–1282，二作，共 5 作者） |
+| 邮箱 | 无 A 级明文现行页 ⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**联邦学习 / 去中心化深度学习** → serves **data / pretrain / posttrain**。 |
+
+### 1369. Daniel Ramage（待跟踪（只建档）· 联邦学习 #963 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Daniel Ramage（`语言=英文(判据=英语姓名族属 + 美国机构 Google；未发信)`） |
+| 机构 | 论文时 **Google, Inc., Seattle**〔PDF 首页 / OpenAlex〕 |
+| 代表论文 | Communication-Efficient Learning of Deep Networks from Decentralized Data（**#963**，AISTATS 2017，PMLR 54:1273–1282，三作） |
+| 邮箱 | 无 A 级明文现行页 ⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**联邦学习 / 隐私保护机器学习** → serves **data / pretrain / posttrain**。 |
+
+### 1370. Seth Hampson（待跟踪（只建档）· 联邦学习 #963 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Seth Hampson（`语言=英文(判据=英语姓名族属 + 美国机构 Google；未发信)`） |
+| 机构 | 论文时 **Google, Inc., Seattle**〔PDF 首页 / OpenAlex〕 |
+| 代表论文 | Communication-Efficient Learning of Deep Networks from Decentralized Data（**#963**，AISTATS 2017，PMLR 54:1273–1282，四作） |
+| 邮箱 | 无 A 级明文现行页 ⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**联邦学习 / 优化** → serves **data / pretrain**。 |
+
+### 1371. Blaise Agüera y Arcas（待跟踪（只建档）· 联邦学习 #963 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Blaise Agüera y Arcas（`语言=英文(判据=英语/西班牙语姓名族属在美机构 + Google ⇒ 英文兜底；未发信)`） |
+| 机构 | 论文时 **Google, Inc., Seattle**〔PDF 首页 / OpenAlex〕 |
+| 代表论文 | Communication-Efficient Learning of Deep Networks from Decentralized Data（**#963**，AISTATS 2017，PMLR 54:1273–1282，五作） |
+| 邮箱 | 无 A 级明文现行页 ⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**联邦学习 / 去中心化 AI / 隐私** → serves **data / pretrain / vision**。 |
+
+### 1372. Oded Goldreich（待跟踪（只建档）· Oblivious RAM #964 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Oded Goldreich（`语言=英文(判据=以色列机构 Weizmann + 希伯来姓名族属；SPEC 未列希伯来语 ⇒ 英文兜底；未发信)`） |
+| 机构 | 论文时 **Weizmann Institute of Science**（Rehovot, Israel）〔PDF 首页 / OpenAlex〕 |
+| 代表论文 | Software Protection and Simulation on Oblivious RAMs（**#964**，JACM 43(3):431–473，1996，一作，共 2 作者） |
+| 邮箱 | 官方主页 `https://www.wisdom.weizmann.ac.il/~oded/` `HTTP 200` / 16,451 B 仅 webmaster 邮箱、无本人明文现行页 ⇒ 只建档、不猜；PDF 内 1996 旧邮箱只作历史 |
+| 主页 | <https://www.wisdom.weizmann.ac.il/~oded/>（`200`） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**密码学 / 软件保护 / oblivious RAM / 理论计算机** → serves **storage / data / harness / pretrain**。 |
+
+### 1373. Rafail Ostrovsky（待跟踪（只建档）· Oblivious RAM #964 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Rafail Ostrovsky（`语言=英文(判据=美国机构 UCLA + 俄语/以色列姓名族属；未发信)`） |
+| 机构 | 论文时 **Bell Communications Research**（Morristown, NJ）〔PDF 首页 / OpenAlex〕；现 **UCLA**（作者页 `https://web.cs.ucla.edu/~rafail/` `200`） |
+| 代表论文 | Software Protection and Simulation on Oblivious RAMs（**#964**，JACM 43(3):431–473，1996，二作） |
+| 邮箱 | 作者页仅助理 mailto `osannak@cs.ucla.edu`（非本人明文现行地址）；PDF 旧 `rafail@bellcore.com` 不用于联系 ⇒ 只建档、不猜 |
+| 主页 | <https://web.cs.ucla.edu/~rafail/>（`200` / 194,466 B） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**密码学 / 安全计算 / oblivious RAM / 存储访问模式隐私** → serves **storage / data / harness / pretrain**。 |
+
+### 1374. Daniel J. Abadi（待跟踪（只建档）· 列式数据库 #965 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Daniel J. Abadi（`语言=英文(判据=英语姓名族属 + 美国机构 Yale；未发信)`） |
+| 机构 | 论文时 **Yale University**〔PDF 首页 / OpenAlex〕 |
+| 代表论文 | The Design and Implementation of Modern Column-Oriented Database Systems（**#965**，Found. Trends Databases 5(3):197–280，2013，一作，共 5 作者） |
+| 邮箱 | 无 A 级明文现行页 ⇒ 只建档、不猜（PDF 仅 2012/2013 旧地址） |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**列式数据库 / 查询执行 / 数据系统** → serves **data / zhulong / harness / designflow**。 |
+
+### 1375. Peter A. Boncz（待跟踪（只建档）· 列式数据库 #965 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Peter A. Boncz（`语言=英文(判据=荷兰机构 CWI + 荷兰姓名族属 ⇒ 按兜底英文；未发信)`） |
+| 机构 | 论文时 **CWI**（Centrum Wiskunde & Informatica）〔PDF 首页 / OpenAlex〕 |
+| 代表论文 | The Design and Implementation of Modern Column-Oriented Database Systems（**#965**，Found. Trends Databases 5(3):197–280，2013，二作） |
+| 邮箱 | 无 A 级明文现行页 ⇒ 只建档、不猜（PDF 旧 `P.Boncz@cwi.nl` 未作现行核验） |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**列式数据库 / MonetDB / 向量化执行** → serves **data / zhulong / harness**。 |
+
+### 1376. Stavros Harizopoulos（待跟踪（只建档）· 列式数据库 #965 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Stavros Harizopoulos（`语言=英文(判据=希腊姓名族属 + 美国机构 Amiato；未发信)`） |
+| 机构 | 论文时 **Amiato, Inc.**〔PDF 首页 / OpenAlex〕 |
+| 代表论文 | The Design and Implementation of Modern Column-Oriented Database Systems（**#965**，Found. Trends Databases 5(3):197–280，2013，三作） |
+| 邮箱 | 无 A 级明文现行页 ⇒ 只建档、不猜（PDF 旧地址未作现行核验） |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**列式数据库 / 存储与查询处理** → serves **data / zhulong / harness**。 |
+
+### 1377. Stratos Idreos（待跟踪（只建档）· 列式数据库 #965 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Stratos Idreos（`语言=英文(判据=希腊姓名族属 + 美国机构 Harvard；未发信)`） |
+| 机构 | 论文时 **Harvard University**〔PDF 首页 / OpenAlex〕 |
+| 代表论文 | The Design and Implementation of Modern Column-Oriented Database Systems（**#965**，Found. Trends Databases 5(3):197–280，2013，四作） |
+| 邮箱 | 无 A 级明文现行页（页面本轮 000/不可达）⇒ 只建档、不猜 |
+| 主页 | 未核到可读现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**列式数据库 / 自适应索引 database cracking / 数据系统** → serves **data / zhulong / harness / designflow**。 |
+
+### 1378. Samuel Madden（已发信 · 列式数据库 #965 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Samuel Madden（`语言=英文(判据=英语姓名族属 + 美国机构 MIT；已发信 #385)`） |
+| 机构 | **MIT CSAIL**（Professor）〔PDF 首页 / OpenAlex〕 |
+| 代表论文 | The Design and Implementation of Modern Column-Oriented Database Systems（**#965**，Found. Trends Databases 5(3):197–280，2013，五作/末位，共 5 作者） |
+| 邮箱 | `madden@csail.mit.edu`（**A 级**：MIT DB 官方页 <https://db.csail.mit.edu/madden/> `HTTP 200` / 13,142 B 明文 `madden AT csail DOT mit DOT edu`〔逐词还原〕+ MIT CSAIL 入口 <https://people.csail.mit.edu/madden/> `200` 页内 `mailto:madden@csail.mit.edu` 双源，2026-12-19 00:0x 核验） |
+| 主页 | <https://db.csail.mit.edu/madden/>（`200`） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **已发信（#385，英文 177 词，`SENT OK 00:07:52`）** |
+| 备注 | 价值点：**数据库系统 / 列式存储 / 查询处理 / 数据系统** → serves **data / zhulong / harness / designflow**；#965 末位；草稿 `mail/drafts/ftdb2013-columnstores-madden.md` + 正文 `mail/bodies/2026-12-19-r455-madden.txt`。 |

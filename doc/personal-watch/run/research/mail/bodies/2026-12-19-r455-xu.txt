@@ -1,0 +1,13 @@
+Qimin Xu 老师，您好，
+
+我是刘杨，目前研究 LLM agent 如何做 EDA 任务评测与验证，主页 https://foamliu.github.io/。
+
+读了 RTLStrategist，很欣赏把工作流做成可随 EDA 反馈修订的 Strategy Sketch 与 WorkflowSpec，并用 GRPO-CFA 做字段归因。三个问题：
+
+1）在 VerilogEval-v2-ext 上 94.58% Pass@1 且比最佳外部 MAS 少 60.4% 原始模型 token，消融中 Strategy Sketch 与 outer-loop replanning 各自贡献多少？若只剩编译错误而无仿真/综合/形式反馈，策略修订是否仍成立？
+2）GRPO-CFA 的 field-localized advantage 依赖 matched single-field executions，每条样本大约要跑多少次匹配执行？字段多时成本是否超过收益？
+3）论文的 Pass@1 是功能仿真通过，还是同时包含综合/形式验证？三个 RTL benchmark 的 macro average 是否等权？
+
+谢谢您指点！
+祝好，
+Yang Liu

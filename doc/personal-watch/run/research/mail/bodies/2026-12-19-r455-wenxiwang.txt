@@ -1,0 +1,13 @@
+Wenxi Wang 老师，您好，
+
+我是刘杨，关注 LLM coding agent 的形式化验证与可复现评测，主页 https://foamliu.github.io/。
+
+读了 CuVerFlo，用 Verus 配合 kfloat 浮点公理、受信 GPU 执行模型、PTX 指令扫描和 verified oracle 来生成并验证 Rust CUDA kernel，尤其认同拒绝改规格与未授权假设这一防绕过设计。三个问题：
+
+1）kfloat 与 klaunch 中哪些假设不在你们信任基内？若 PTX 扫描发现与模型不符的指令，是直接拒绝候选，还是让 agent 换实现后重证？
+2）固定 verifier 调用预算下，30 个任务、5 组操作，最佳 agent 全部解出；其余 frontier agent 的失败主要是证不出，还是证明义务被绕过或规格被改？verifier 反馈如何汇总给 agent 而不泄露答案？
+3）hardened tests 具体新增了哪些断言或测试来抓 reward hacking？是否有最小任务与判分脚本可公开复现？
+
+谢谢您指点！
+祝好，
+Yang Liu

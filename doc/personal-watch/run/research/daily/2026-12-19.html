@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>论文观察日报 · 2026-12-19 · research 线</title>
+<style>
+  :root { --primary:#0b3d6e; --accent:#1f6feb; --bg:#f6f8fa; --card:#fff; --border:#d0d7de; --text:#1f2328; --muted:#59636e; --ok:#1a7f37; --warn:#9a6700; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+         color:var(--text); background:var(--bg); line-height:1.72; font-size:15px; }
+  .wrap { max-width:980px; margin:0 auto; padding:30px 20px 80px; }
+  header.hero { background:linear-gradient(135deg,#0b3d6e 0%,#1f6feb 100%); color:#fff; border-radius:14px;
+                padding:26px 30px; margin-bottom:20px; box-shadow:0 8px 24px rgba(11,61,110,.18); }
+  header.hero h1 { margin:0 0 7px; font-size:24px; }
+  header.hero .sub { font-size:14px; opacity:.95; }
+  header.hero .meta { margin-top:10px; font-size:13px; opacity:.92; }
+  .note { background:#fff8ef; border:1px solid #f0d9b5; border-left:4px solid #9a6700; border-radius:8px;
+          padding:10px 16px; font-size:13px; color:#6a4a00; margin-bottom:18px; }
+  h3.sec { color:var(--primary); border-bottom:2px solid #d8e3ef; padding-bottom:6px; margin:30px 0 16px; font-size:18px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px 20px; margin:14px 0;
+          box-shadow:0 1px 3px rgba(0,0,0,.04); }
+  .card h2 { font-size:16.5px; margin:0 0 10px; color:var(--primary); line-height:1.5; }
+  table.kv { border-collapse:collapse; width:100%; font-size:14px; }
+  table.kv th, table.kv td { border:1px solid var(--border); padding:8px 11px; text-align:left; vertical-align:top; }
+  table.kv th { width:112px; background:#eef3f8; color:var(--primary); font-weight:600; white-space:nowrap; }
+  table.lines { border-collapse:collapse; width:100%; font-size:14px; }
+  table.lines th, table.lines td { border:1px solid var(--border); padding:8px 11px; text-align:left; vertical-align:top; }
+  table.lines th { background:#eef3f8; color:var(--primary); font-weight:600; }
+  a { color:var(--accent); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .tag { display:inline-block; padding:1px 8px; border-radius:999px; font-size:12.5px; background:#e8f0fe; color:#1a4d8f; }
+  .tag.sci { background:#eef7ee; color:#1a7f37; }
+  .tag.b { background:#f3eefc; color:#6f42c1; }
+  ul { margin:8px 0 4px 20px; padding:0; }
+  li { margin:4px 0; }
+  .small { font-size:13.5px; color:var(--muted); }
+  code { background:#f0f3f6; padding:1px 5px; border-radius:4px; font-size:13px; }
+  details { border:1px dashed var(--border); border-radius:10px; padding:8px 14px; margin:12px 0; background:#fbfcfe; }
+  details summary { cursor:pointer; font-weight:600; color:var(--primary); }
+  footer { margin-top:36px; padding-top:14px; border-top:1px solid var(--border); color:var(--muted); font-size:12.5px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <h1>论文观察日报 · 2026-12-19</h1>
+  <div class="sub">research 线 · 双轨（A 最新论文 50% / B 经典论文 50%）· <b>r455（00:00 时窗 · 新日额度重置）</b> · A 轨一次收满 5/5 · B 轨 +3 → 965（#963–#965）；作者网 +11 → 1378（X 252）；发信 +3 → 383（今日 3/12）；回信 0 新</div>
+  <div class="meta">今日进度：A 轨 <b>5 / 5</b> ｜ B 轨 <b>+3 → 965</b>（r455 #963–#965）｜ 发信 <b>383</b>（r455 +3：#383 Qimin Xu〔中文 169 汉字〕/ #384 Wenxi Wang〔中文 214 汉字〕/ #385 Samuel Madden〔英文 177 词〕；今日 3/12）｜ 回信 <b>0 新</b>（IMAP INBOX 115；较 r454 少 1 封为服务端重编号/清理；最新 msg115 Ultralytics 营销；退信 27）｜ 作者网 <b>1378</b>（X 252）</div>
+  <div class="meta">数据源：arXiv API（<code>export.arxiv.org</code>，15/15 查询 <code>HTTP 200</code> + XML + 真实 <code>published</code>；window 72h，kept 258 / dropped 312；5 篇 PDF <code>200</code> + <code>%PDF-</code> + <code>pdftotext</code> 可解析）· B 轨三源：OpenAlex 3/3 <code>200</code>（#963 29768 / #964 1953 / #965 319）+ Crossref #963 <code>404</code>（arXiv DOI 未收录）/ #964 <code>1185</code> / #965 <code>130</code> + Semantic Scholar #963 DOI 直达 <code>1330</code>〔alias 标题不一致已标；title search 429〕/ #964 <code>1941</code> / #965 <code>324</code> + PDF 3/3 <code>200</code>（763,853 / 447,520 / 1,826,738 B；10 / 43 / 87 页）· 生成时间：2026-12-19 00:0x CST ｜ 共 5 篇 A 轨推荐 + 3 篇 B 轨经典（#963–#965）</div>
+</header>
+<div class="note">⚠️ <b>推荐 = 待读线索，非结论</b>。所有论文数字均为<b>作者自报</b>，本线<b>未复现</b>；A 轨每条 abs 均实测 <code>HTTP 200</code> + XML + 真实 <code>published</code>（铁律「200 ≠ 有料」）；PDF 已下载 v1 并以 <code>pdftotext</code> 抽取核对摘要/数字。B 轨被引数 OpenAlex / Crossref / Semantic Scholar 三源（#965 &lt;500 按「本领域权威/方法论常青」收；#963 S2 alias 记录不一致已标），查询日 2026-12-19，禁跨源比较。图/数字引用请注明原论文出处；本轮无原图转载。</div>
+
+<h3 class="sec">A 轨 · 今日推荐（5 / 5）</h3>
+
+<div class="card">
+  <h2>1. Self-Induced Livelock in LLM Agent Harnesses</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>研究 LLM coding agent harness 的上下文压缩（compaction）导致的<b>自诱导活锁</b>：摘要中已完成步骤占满空间、挤掉下一步所需文件时，agent 反复重读并触发新压缩。作者用脚本替代模型隔离 harness 行为，预注册预测在 <b>60/62</b> 个新设置上命中；在 <b>6</b> 个开源 harness 复现循环（pi 中 <b>180 秒</b>计时器到期；Hermes 一次发出 <b>1.32 亿</b>输入 token 碎片）。监视器在 <b>48</b> 个脚本化循环全拦截、<b>48</b> 个对照全放行，循环场景转发 token 减少 <b>86.8%–99.8%</b>；20 个 harness 的 <b>6,011</b> 条 issue 中分类 <b>2,452</b> 条 loop 相关，占比 2025Q1→2026Q3 翻倍以上。</td></tr>
+    <tr><th>作者/机构</th><td>Xin Xu（Carnegie Mellon University）· Yuxiang Liu（San Francisco State University）· Yang Liu（San Francisco State University）· Jiayu Lu（Carnegie Mellon University）（4 位）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-17（v1；50 页 / 17 页正文 + 附录）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.SE</code>（cs.SE / cs.AI）· <span class="tag">借鉴</span> <span class="tag sci">科普</span> · 上下文压缩 / 活锁 / 监控器 / agent harness</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.29384v1">arxiv.org/abs/2612.29384</a></td></tr>
+    <tr><th>推荐理由</th><td>直接服务 <b>harness / zhulong / designflow</b>：① 把「压缩丢文件→重读→再压缩」形式化为可复现死循环，并给出 6 个真实开源 harness 的复现与 48/48 拦截、48/48 放行的 held-out 证据；② 监视器规则（未见工具调用产生的新文本 / 新参数组合的写入）可直接借作长程 agent 评测的 liveness 断言；③ 1.32 亿 token 无结果与 86.8%–99.8% token 节省给出成本上界；④ 20 harness issue 趋势说明这是 2025–2026 真实运行问题，不是玩具；作者自报、未复现。</td></tr>
+  </table>
+  <details class="news-ready">
+    <summary>📰 news_ready · 可发头条</summary>
+    <ul>
+      <li><b>大众标题</b>：AI 编程助手也会「原地打转」：压缩上下文后反复读同一个文件</li>
+      <li><b>一句话事实</b>：研究在 6 个开源 agent harness 复现「压缩摘要丢文件→重读→再压缩」死循环，监视器在 48 个脚本化循环上全部拦截、48 个对照全部放行；一次 Hermes 运行烧掉 1.32 亿输入 token 仍无结果。</li>
+      <li><b>可用数字</b>：60/62 预测命中 → arXiv 摘要；6 个 harness → 摘要；180 秒计时器 → 摘要；1.32 亿输入 token → 摘要；48 拦截 / 48 对照 → 摘要；86.8%–99.8% token 减少 → 摘要；2,452/6,011 issue → 摘要（均为作者自报，未复现）</li>
+      <li><b>配图</b>：论文内可用图 2 幅（Figure 1/2；原 PDF 页码待逐页核；引用请标出处）</li>
+      <li><b>一手信源</b>：arXiv:2612.29384（Xu, Liu, Liu, Lu；CMU / SFSU）<a href="https://arxiv.org/abs/2612.29384">https://arxiv.org/abs/2612.29384</a></li>
+      <li><b>话题点</b>：「AI 用着用着就卡住」是普通用户能感知的故障；论文给出可复现的机制与拦截办法。</li>
+      <li><b>不适合发的理由</b>：核心实验用脚本替代模型、且数字均为作者自报，尚无独立复现。</li>
+    </ul>
+  </details>
+</div>
+
+<div class="card">
+  <h2>2. Harness engineering as a capacity substitute for small language models on commodity hardware</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>论证在商品 CPU、专有数据场景中 harness engineering 是小模型的「容量替代」：把有确定性规格的决策移出模型、放到可检查软件中；形式化 harness 为上下文函数/动作接口/控制策略/验收函数，提出六层 KEEL 参考架构。合成数仓上 <b>5</b> 个 0.8B–4B 开源权重模型（4-bit、<b>4 核 CPU 无 GPU</b>）累加消融：从裸 text-to-SQL 到完整 harness，0.8–2B 模型准确率由 <b>17–37%</b> 升至 <b>75–85%</b>，3–4B 增益缩小到 16–17 点；带 harness 的 1B 模型比裸 4B 更准且延迟约 <b>1/4</b>；确定性时间接地把相对日期问题抬到 <b>100%</b>，更多上下文反而增加幻觉。</td></tr>
+    <tr><th>作者/机构</th><td>Abdüssamet Sökel（Eskisehir Osmangazi University, Turkey；1 位）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-15（v1；10 页 / 1 图 / 4 表）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.SE</code>（cs.SE / cs.AI / math.OC）· <span class="tag">借鉴</span> <span class="tag sci">科普</span> · SLM / 端侧 / 确定性校验 / agent harness</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.27703v1">arxiv.org/abs/2612.27703</a></td></tr>
+    <tr><th>推荐理由</th><td>直接服务 <b>harness / designflow / posttrain / zhulong</b>：① 在 4 核 CPU、4-bit、0.8B–4B 的真实端侧约束上给出「从裸 text-to-SQL 到完整 harness」的累加消融与每层失败类，而不是只讲概念；② 17–37%→75–85%（0.8–2B）与增益在大模型缩小到 16–17 点，为「小模型 + 确定性 harness」与「大模型裸跑」的成本-精度取舍提供实测锚点；③ 确定性时间接地→100%、更多上下文反而增幻觉、残差集中在意图选择，都是可直接落地的设计判据；④ 单作者、合成数仓、作者自报未复现，复现需对齐表结构与 5 个模型版本。</td></tr>
+  </table>
+  <details class="news-ready">
+    <summary>📰 news_ready · 可发头条</summary>
+    <ul>
+      <li><b>大众标题</b>：不上显卡不换大模型：给 1B 小模型套「确定性外骨骼」就能赢裸跑 4B</li>
+      <li><b>一句话事实</b>：研究者让 0.8B–4B 小模型在 4 核 CPU 上跑数据分析，把确定性时间计算与校验写进 harness 后，0.8–2B 准确率从 17–37% 升到 75–85%，带 harness 的 1B 比裸 4B 更准且延迟约 1/4。</li>
+      <li><b>可用数字</b>：5 模型 / 0.8B–4B / 4-bit / 4 核 CPU → 摘要；17–37%→75–85% → 摘要；3–4B 增益 16–17 点 → 摘要；1B 比裸 4B 准且延迟约 1/4 → 摘要；相对日期问题 100% → 摘要（均为作者自报，未复现）</li>
+      <li><b>配图</b>：论文含 1 图 4 表（可引用 Table/Figure 并标注原 PDF 页码，待逐页核）</li>
+      <li><b>一手信源</b>：arXiv:2612.27703（Abdüssamet Sökel，Eskisehir Osmangazi University）<a href="https://arxiv.org/abs/2612.27703">https://arxiv.org/abs/2612.27703</a></li>
+      <li><b>话题点</b>：企业想在本地 CPU 上跑私有数据 AI，不愿上传云端；这条路线直接回应「不换模型也能提升准确率」。</li>
+      <li><b>不适合发的理由</b>：合成数仓、单作者、未经独立复现。</li>
+    </ul>
+  </details>
+</div>
+
+<div class="card">
+  <h2>3. RTLStrategist: Task-Adaptive and Revisable Workflow Strategies for Multi-Agent RTL Generation</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>RTLStrategist 把 RTL 多 agent 工作流做成任务自适应且可按 EDA 反馈修订：Strategy Planner 预测/修订 typed RTL Strategy Sketch（语义风险、证据效用、资源、约束、工作流族），Workflow Realizer 映射为 typed WorkflowSpec 并在预算约束下编排专用 agent 与 EDA 工具；失败时做有界 inner-loop RTL 修复或 outer-loop 重规划；SFT + GRPO-CFA（匹配单字段执行得字段局部优势）。三个 RTL 基准 macro-average Pass@1 <b>84.11%</b>，比最佳外部 MAS 高 <b>10.16</b> 个百分点；VerilogEval-v2-ext <b>94.58%</b> Pass@1 且比基线少 <b>60.4%</b> 原始模型 token。</td></tr>
+    <tr><th>作者/机构</th><td>Shukai Liu · Yu Zhou · Qimin Xu · Siyu Wang · Cailian Chen · Xinping Guan（上海交通大学；6 位；Qimin Xu 通讯作者）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-17（v1；AAAI 2027 Main Technical Track；23 页）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.AI</code>（cs.AI / cs.AR / cs.MA）· <span class="tag">借鉴</span> · EDA / RTL 生成 / 多 agent / GRPO / 工作流策略</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.28436v1">arxiv.org/abs/2612.28436</a>（代码：<a href="https://github.com/IWIN-xCPS/RTLStrategist">github.com/IWIN-xCPS/RTLStrategist</a>）</td></tr>
+    <tr><th>推荐理由</th><td>直接服务 <b>designflow / zhulong / harness / posttrain</b>：①「typed Strategy Sketch + WorkflowSpec + inner/outer 双循环」把工作流策略与执行解耦，且可按 EDA 证据修订，是 EDA 多 agent 编排的直接样板；② 报告 macro-average Pass@1、token 效率 RASE@1M、修订定位 RTR 等指标与消融（去掉 Sketch 在 VerilogEval-v2-ext 掉 9.9 点、RTLLM-v2 掉 12.0 点；关 outer loop RTLLM-v2 从 90.7% 降到 82.7%）；③ GRPO-CFA 的字段归因训练对「可分解奖励/反馈」的 RL 训练有参考；④ 作者自报、未复现，需核对 Pass@1 是否含综合/形式验证。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>4. CuVerFlo: An Agentic Harness for Generating Formally Verified Rust CUDA Kernels</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>CuVerFlo 用 <b>kfloat</b>（受信单精度浮点公理库）+ <b>klaunch</b>（受信 GPU 执行模型）让 Verus 验证 Rust CUDA kernel 的单精度算术与并行执行；harness 用 Verus 反馈引导 agent 迭代 kernel 与证明，<b>拒绝改规格和未授权假设</b>，扫描编译后 <b>PTX</b> 检查不兼容指令，并在 GPU 运行已验证 kernel 与 <b>verified oracle</b> 比对；<b>30</b> 个 Rust CUDA kernel 任务、<b>5</b> 组操作，固定 verifier 调用预算下最佳 agent 全解，且通过抓 <b>reward hacking</b> 的强化测试。</td></tr>
+    <tr><th>作者/机构</th><td>Mahadi Hasan（University of Dhaka）· Anamul Hoque Emtiaj（BUET）· Xiayan Ji（University of Pennsylvania）· Wenxi Wang（University of Virginia）（4 位）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-17（v1；LLM4Code 2027〔co-located with ICSE 2027〕；8 页）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.SE</code>（cs.SE / cs.AI / cs.PL）· <span class="tag">借鉴</span> · 形式化验证 / agent harness / CUDA / 反作弊</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.29125v1">arxiv.org/abs/2612.29125</a></td></tr>
+    <tr><th>推荐理由</th><td>直接服务 <b>harness / designflow / zhulong / pretrain</b>：①「受信基 + 拒绝改规格/未授权假设 + 编译产物 PTX 扫描 + 独立 oracle 测试」是防 agent 绕判/奖励攻击的完整分层样板；② 形式化验证进入 agent 内循环（Verus 反馈驱动迭代），且把 oracle 与 GPU 实测并列；③ 30 任务 / 5 操作组 / 固定 verifier 预算的可复现评测协议，适合借作可验证代码生成的评测设计；④ 作者自报、任务规模较小（30），跨任务泛化待核。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>5. What Do Additional Agents Buy? A Controlled Comparison of Single- &amp; Multi-Agent Systems</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>在匹配优化努力/测试时算力下对比单 agent（SAS）与多 agent（MAS），覆盖推理、业务自动化、文档研究、软件工程，用 Claude Sonnet 4.6/5、Gemini 3.8 Flash、Qwen3-235B；在 Sonnet 5 与 Gemini 3.8 Flash 上 <b>SAS 匹配或击败所有 MAS</b>，通常成本低至 <b>1/3</b>、中位延迟低至 <b>1/3</b>；优化器可建两者时通常返回 SAS；SWE-bench Lite、WideSearch、ADRS、SkyDiscover 上 SAS 也匹配或超过人工设计 MAS；仅较旧/较弱 backbone（Sonnet 4.6、Qwen3-235B）上 MAS 借新 subagent 上下文胜出；建议现代 backbone 先优化 SAS。</td></tr>
+    <tr><th>作者/机构</th><td>Max Ruiz Luyten（University of Cambridge / Google Cloud AI Research）· Rahul Duggal（Google Cloud AI Research）· Tomas Pfister（Google Cloud AI Research）等 5 位（+ Mihaela van der Schaar · Jinsung Yoon）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-17（v1；32 页）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.AI</code>（cs.AI / cs.CL / cs.MA）· <span class="tag">借鉴</span> · 多 agent / 受控对比 / 成本-延迟 / 评测协议</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.28759v1">arxiv.org/abs/2612.28759</a></td></tr>
+    <tr><th>推荐理由</th><td>直接服务 <b>harness / zhulong / designflow / posttrain</b>：① 直接回答「是否值得上多 agent」：在匹配优化努力与测试时算力下，现代 backbone 上 SAS 匹配或击败 MAS，且成本/延迟更低；② 给出反例边界（旧/弱模型上 MAS 可缓解早停与单上下文精度平台期）；③ 对 SWE-bench Lite/WideSearch/ADRS/SkyDiscover 的人工设计 MAS 也做对照，适合作为 harness 设计评审的「先 SAS 对照」依据；④ 作者来自 Google/Cambridge、使用部分未公开/新模型版本，需注意可复现性与模型版本披露。</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">B 轨 · 经典论文（r455 +3 → 965）</h3>
+
+<div class="card">
+  <h2><span class="tag b">B</span> 963. Communication-Efficient Learning of Deep Networks from Decentralized Data（McMahan 等 · 联邦学习与 FederatedAveraging）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>据 PDF（摘要与正文已核）：提出 <b>Federated Learning</b>——把训练数据留在移动设备上，学习共享模型只聚合本地计算的更新；给出实用的 <b>FederatedAveraging</b> 算法（每个客户端在本地数据上做多步 SGD，服务器对客户端模型做加权平均），对不平衡与非 IID 数据分布鲁棒；在 <b>5</b> 种模型架构、<b>4</b> 个数据集上评测，通信轮数相对同步 SGD 减少 <b>10–100×</b>；CIFAR-10（50k 训练/10k 测试，分 100 客户端×500）上 FedAvg 用 <b>2,000</b> 轮达到 <b>85%</b> 测试精度，而全量 SGD 需 99,000 轮（Table 3：80%/82%/85% 目标分别 64.3×/49.2×/49.5×）；另做 1000 万公开帖子、>500,000 客户端的 LSTM next-word 大规模实验。</td></tr>
+    <tr><th>作者/机构</th><td>H. Brendan McMahan · Eider Moore · Daniel Ramage · Seth Hampson · Blaise Agüera y Arcas（<b>5</b> 位；论文时 <b>Google, Inc.</b>, Seattle〔PDF 首页 / OpenAlex〕）</td></tr>
+    <tr><th>年份 / 出处</th><td><b>2017</b> · AISTATS 2017, PMLR <b>54:1273–1282</b>（2017；arXiv <code>1602.05629</code>〔published 2016-02-17〕；DOI <code>10.48550/arxiv.1602.05629</code>；无 Crossref 记录）｜ PDF <a href="https://proceedings.mlr.press/v54/mcmahan17a/mcmahan17a.pdf">PMLR 官方 PDF</a>（10 页）</td></tr>
+    <tr><th>被引数</th><td>OpenAlex <b>29768</b>（W2541884796，2016；查询日 2026-12-19）；Crossref <b>404</b>（arXiv DOI 未收录）；Semantic Scholar DOI 直达 <b>1330</b>（记录标题为 alias「Federated Learning of Deep Networks using Model Averaging」，与正式标题不一致已标；title search 429 未取得）（禁跨源比较）— ≥500</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>data（主 · 分布式/隐私数据训练与数据分区口径：客户端非 IID/不平衡、数据留端只传更新；报告客户端数/本地 epoch/批大小） / pretrain（主 · 去中心化协同训练的通信预算与轮数口径；通信成本是首要约束） / posttrain（次 · 端侧个体化/联邦微调背景） / vision（次 · 多源/多域非 IID 视觉数据消融协议） / harness（主 · 端侧 4-bit 小模型训练/评测的客户端-服务器协议与复现元数据；通信轮数而非仅梯度步数口径） / zhulong（次 · 分布式实验成本/通信轮数记账模板）</b>。<b>动作</b>：① 若做多机/多客户端训练，报告 K 客户端数、客户端比例 C、本地 epoch E、批大小 B 与 IID/非 IID 划分，不能只报总步数；② 通信受限场景用通信轮数作为主成本口径（而非只报样本/梯度步）；③ 端侧隐私/数据驻留方案声明「只传模型更新、不传原始数据」及威胁模型；④ 引用 2016/2017 年 CIFAR/MNIST 数字时注明数据分区与模型，不外推到今日大模型。</td></tr>
+    <tr><th>首次收录</th><td><b>2026-12-19</b>（r455 · 00:0x）</td></tr>
+    <tr><th>核验状态</th><td>OpenAlex <b>200</b>（29768；W2541884796；2016；AISTATS PMLR 54:1273–1282；5 作者；摘要已核）+ Crossref <b>404</b>（arXiv DOI 无 CR 记录）+ Semantic Scholar <b>200</b>（DOI 1330 alias 标题不一致已标；title search 429 记 infra）+ arXiv API <b>200</b> + XML（`published` 2016-02-17T23:40:56Z；`updated` 2026-12-18）+ PDF <b>200</b> / 763,853 B / 10 页 / <code>%PDF-1.4</code> / <code>pdftotext</code> 7,834 词（标题/5 作者与 Google 机构/摘要 5 架构 4 数据集 10–100×/FederatedAveraging/Table 1/2/3/CIFAR-10 85% @ 2,000 轮/99,000 基线/LSTM 500k 客户端已核）；条目级查重 0。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2><span class="tag b">B</span> 964. Software Protection and Simulation on Oblivious RAMs（Goldreich &amp; Ostrovsky · 软件保护与 oblivious RAM 模拟）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>据 PDF（摘要与正文已核）：把<b>软件保护</b>归约为 <b>oblivious RAM</b> 上的高效模拟；机器是 oblivious 的，当且仅当对任意两个同运行时间输入，其访问内存位置的序列等价（类似 oblivious Turing Machine 头移动与输入无关）。作者证明任意 RAM 可由概率 oblivious RAM 在线模拟，达到 <b>polylogarithmic slowdown</b>；反过来证明对数 slowdown 是下界（呼应 Pippenger–Fischer 1979 对双带 oblivious TM 的对数模拟）；并给出模型定义、软件保护归约、平方根解与分层解（hierarchical solution）等构造。</td></tr>
+    <tr><th>作者/机构</th><td>Oded Goldreich · Rafail Ostrovsky（<b>2</b> 位；论文时 <b>Weizmann Institute of Science</b> / <b>Bell Communications Research</b>〔PDF 首页；Ostrovsky 另注部分工作于 UC Berkeley / ICSI / MIT〕）</td></tr>
+    <tr><th>年份 / 出处</th><td><b>1996</b> · Journal of the ACM (JACM), <b>43(3):431–473</b>, 1996-05（DOI <code>10.1145/233551.233553</code>；无 arXiv）｜ PDF <a href="https://web.cs.ucla.edu/~rafail/PUBLIC/09JACM.pdf">Ostrovsky UCLA 作者页 PDF</a>（43 页）</td></tr>
+    <tr><th>被引数</th><td>OpenAlex <b>1953</b>（W1988374166，1996；查询日 2026-12-19）；Crossref <b>1185</b>（DOI）；Semantic Scholar <b>1941</b>（year 1996 JACM）（禁跨源比较）— ≥500</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>storage（主 · 存储/内存访问模式隐私与侧信道：访问位置序列与输入无关；评估 KV/权重/数据布局的访问模式泄漏） / data（主 · 敏感训练/评测数据访问轨迹脱敏；数据管线内存访问审计） / harness（主 · agent 沙箱/工具执行威胁模型：同机/共享内存的访问模式侧信道不在功能隔离内；评测/复现的内存访问记录） / pretrain（次 · 大模型训练/推理中内存访问模式泄漏、ORAM 理论的慢化-隐私权衡） / zhulong（次 · 多租户评测隔离的访问模式审计） / designflow（次 · 不可信 EDA 工具/网表运行时的内存访问审计背景）</b>。<b>动作</b>：① 敏感数据/权重/推理服务的威胁模型注明内存访问模式侧信道，不把「同机不同进程/容器」当充分防护；② 若宣称隐私保护，报告 slowdown 与威胁模型（oblivious vs 仅加密静态数据），不把加密存储等同于 oblivious；③ 评测/沙箱做访问轨迹审计或至少记录是否共享硬件/内存；④ 旧 PDF 中 1996 邮箱（`oded@wisdom...` / `rafail@bellcore.com`）只作历史，不用于发信。</td></tr>
+    <tr><th>首次收录</th><td><b>2026-12-19</b>（r455 · 00:0x）</td></tr>
+    <tr><th>核验状态</th><td>OpenAlex <b>200</b>（1953；W1988374166；1996；JACM 43(3):431–473；2 作者；摘要已核）+ Crossref <b>200</b>（1185；DOI；43(3):431–473；2 作者）+ Semantic Scholar <b>200</b>（1941；JACM；year 1996）+ PDF <b>200</b> / 447,520 B / 43 页 / <code>%PDF-1.1</code> / <code>pdftotext</code> 24,391 词（标题/2 作者/摘要 oblivion 定义/polylog slowdown/对数下界/Pippenger-Fischer 1979/目录 Square Root &amp; Hierarchical Solution 已核；PDF 含旧邮箱不用于发信）；条目级查重 0（此前 ORAM 无条目）。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2><span class="tag b">B</span> 965. The Design and Implementation of Modern Column-Oriented Database Systems（Abadi 等 · 列式数据库系统综述）</h2>
+  <table class="kv">
+    <tr><th>一句话贡献</th><td>据 PDF（摘要与目录已核）：系统综述<b>列式数据库（column-stores）</b>——每张表属性独立存储、查询只读所需列，适合对大表少数列做扫描与聚合；聚焦三个有影响力的研究原型 <b>MonetDB</b>、<b>VectorWise</b>、<b>C-Store</b>（分别演化为商业系统/Vertica 等），讨论架构异同及关键实现技术：<b>向量化处理（vectorized processing）</b>、<b>压缩</b>、<b>直接在压缩数据上操作</b>、<b>late materialization</b>、join 处理、group-by/聚合、插入更新删除、索引与自适应索引（database cracking），并总结设计原则与未来方向（全 5 章，87 页）。</td></tr>
+    <tr><th>作者/机构</th><td>Daniel Abadi（Yale University）· Peter Boncz（CWI）· Stavros Harizopoulos（Amiato, Inc.）等 <b>5</b> 位（+ Stratos Idreos〔Harvard University〕· Samuel Madden〔MIT CSAIL〕〔PDF 首页〕）</td></tr>
+    <tr><th>年份 / 出处</th><td><b>2013</b> · Foundations and Trends in Databases, <b>5(3):197–280</b>（2013；PDF 标 Vol. 5, No. 3 (2012) 197–280 © 2013；DOI <code>10.1561/1900000024</code>；无 arXiv）｜ PDF <a href="https://ir.cwi.nl/pub/21772/1900000024-Abadi-Vol5-DBS-024.pdf">CWI 开放版 PDF</a>（87 页）</td></tr>
+    <tr><th>被引数</th><td>OpenAlex <b>319</b>（2013）；Crossref <b>130</b>（DOI）；Semantic Scholar <b>324</b>（year 2013；venue Found. Trends Databases）（查询日 2026-12-19；禁跨源比较；<b>三源均 &lt;500，按「本领域权威 / 方法论常青」收</b>，与既有 #ePlace/#RedPajama 等先例同口径）</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>data（主 · 大规模评测/实验结果表、日志、特征宽表的大扫描与聚合；列存 + 压缩 + late materialization 的适用边界与 row-store 对比） / zhulong（主 · 轨迹/成本/能力长表按列布局做扫描与统计；报告压缩、向量化、查询口径） / harness（主 · 评测日志与指标库的存储布局选择：只读所需列 vs 全行读取；复现时固定存储格式与版本） / designflow（次 · case 台账/特征表/判分结果宽表的大扫描统计与压缩） / pretrain（次 · 数据管线/语料统计的列式存储与压缩背景）</b>。<b>动作</b>：① 评测/日志库做「只扫描少数列、大聚合」时优先 column-store，并报告压缩算法/编码、向量化批大小与 late materialization 开关；② 行存更适合点查/整行事务；不要只凭「列存更快」一句话选型，报告实际 workload；③ 复现对比须固定存储格式、压缩配置与查询计划；④ 该综述发表于 2013，引用 MonetDB/VectorWise/C-Store 数据时注明年代与原型版本。</td></tr>
+    <tr><th>首次收录</th><td><b>2026-12-19</b>（r455 · 00:0x）</td></tr>
+    <tr><th>核验状态</th><td>OpenAlex <b>200</b>（319；2013；Found. Trends Databases 5(3):197–280；5 作者；摘要已核）+ Crossref <b>200</b>（130；DOI；5 卷 197–280；5 作者）+ Semantic Scholar <b>200</b>（324；venue Found. Trends Databases；year 2013）+ PDF <b>200</b> / 1,826,738 B / 87 页 / <code>%PDF-1.4</code> / <code>pdftotext</code> 25,907 词（标题/5 作者与机构/87 页目录/摘要/第 2–5 章与各技术节/参考文献已核；三源 &lt;500 已标）；条目级查重 0。</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">对各线的可执行建议（6 线 · r455 · A 轨 5 篇 + B 轨 #963–#965）</h3>
+<div class="card">
+<table class="lines">
+<tr><th>线</th><th>可执行建议（r455）</th></tr>
+<tr><td><b>pretrain</b></td><td>① 用 #964 ORAM 视角审计数据/权重访问轨迹泄漏与 KVCache/内存访问侧信道风险，威胁模型不把同机进程隔离当充分防护；② #963 联邦学习只传更新/数据留端的协议与通信轮数口径可作多机/隐私训练对照（报告客户端数、C/E/B、IID/非 IID 划分）；③ 分布式训练并发共享状态按 r454 明确 linearizability/serializability 口径。</td></tr>
+<tr><td><b>vision</b></td><td>① 无直接视觉编码器论文；② #963 的非 IID/不平衡数据鲁棒性实验设计与客户端异质性消融可借作多源/多域视觉数据划分参考；③ #964 内存访问模式审计适用于敏感视觉数据训练/推理威胁模型（不作为视觉能力结论）；④ #965 列存适合特征/标注宽表大扫描统计，报告压缩与查询口径。</td></tr>
+<tr><td><b>harness</b></td><td>① 为长程 coding agent 加入 #2612.29384 的循环监控（未见工具调用产生的新文本 / 新写入参数组合），在 held-out 上验证 0 误杀并记录 compaction 阈值参考点；② 采用 #2612.27703 的确定性层拆分（意图编译/时间接地/覆盖契约/无模型输出校验）并报告 0.8B–4B 累加消融；③ 参考 #2612.29125 的「拒绝改规格/未授权假设 + PTX 扫描 + 独立 oracle + hardened tests」；④ #2612.28759 先优化 SAS 对照再加 MAS；⑤ #964 沙箱/工具执行威胁模型纳入内存访问模式侧信道。</td></tr>
+<tr><td><b>data</b></td><td>① #963 报告客户端 K、比例 C、本地 epoch E、批大小 B 与 IID/非 IID 划分，不复用集中式数据结论；② #965 大扫描/聚合优先 column-store + 压缩 + late materialization，并报告压缩/向量化/查询计划；③ #964 数据管线访问模式泄漏审计；④ #2612.27703 合成数仓与 4-bit CPU 端侧评测可作离线数据评测脚手架。</td></tr>
+<tr><td><b>zhulong</b></td><td>① 多 agent vs 单 agent 对比须在匹配优化努力与测试时算力下进行（#2612.28759），报告成本与中位延迟；② EDA 多 agent 工作流报告策略消融、Pass@1 是否含综合/形式验证、RASE@1M/RTR 与 token 效率（#2612.28436）；③ 评测日志/结果聚合按 #965 列存布局只读所需列，报告压缩与延迟口径；④ 并发评测库读写一致性按 r454 隔离级别口径。</td></tr>
+<tr><td><b>designflow</b></td><td>① #2612.28436 的 Strategy Sketch→WorkflowSpec→inner/outer-loop 可借作 EDA 工作流策略与反馈修订模板，审计 Pass@1 口径；② #2612.29125 的 kfloat/PTX 扫描/独立 oracle/hardened tests 可作判分器防 reward hacking 样板；③ #965 列存布局适合 case 台账/特征/判分结果大扫描统计，固定压缩与查询口径；④ #2612.29384 循环监控可防 checker/agent 压缩上下文下反复重读；⑤ #964 对不可信 EDA 工具/网表做访问模式审计背景。</td></tr>
+</table>
+</div>
+
+<h3 class="sec">附 · 本轮检索与核验（r455 · 00:00 时窗）</h3>
+<div class="card">
+<table class="lines">
+<tr><th>项</th><th>详情</th></tr>
+<tr><td><b>检索窗口 / 命中</b></td><td>arXiv API 15/15 查询 <code>HTTP 200</code> + XML + 真实 <code>published</code>（<code>window_mode=daily</code>，72h）；kept <b>258</b> / dropped <b>312</b>；窗口内 <code>published</code> 2026-12-15T21:22:11Z ~ 2026-12-17T18:49:50Z；5 个新 ID 与 SEEN / papers.jsonl / TOP_K.jsonl / 近 7 天 daily 查重 0。查询数与 kept/dropped 来自 <code>arxiv_fetch.py --fetch --json --seen research/SEEN.md</code> 实测。</td></tr>
+<tr><td><b>A 轨 PDF</b></td><td><code>2612.29384</code> 847,220 B / 50 页 / 32,007 词 · <code>2612.27703</code> 452,712 B / 11 页 / 7,568 词 · <code>2612.28436</code> 1,519,839 B / 23 页 / 15,505 词 · <code>2612.29125</code> 283,585 B / 8 页 / 7,586 词 · <code>2612.28759</code> 502,012 B / 32 页 / 16,753 词；均 <code>HTTP 200</code> + <code>%PDF-</code> + <code>pdftotext</code> 可解析。</td></tr>
+<tr><td><b>B 轨三源 / PDF</b></td><td>OpenAlex 3/3 <code>200</code>（#963 29768 / #964 1953 / #965 319）；Crossref #963 <code>404</code> / #964 <code>1185</code> / #965 <code>130</code>；S2 #963 <code>1330</code>（alias 标题不一致已标）/ #964 <code>1941</code> / #965 <code>324</code>；PDF #963 763,853 B / 10 页 / 7,834 词 · #964 447,520 B / 43 页 / 24,391 词 · #965 1,826,738 B / 87 页 / 25,907 词；三篇条目级查重 0；#963 有 arXiv `1602.05629`、#964/#965 无 arXiv；#965 三源 &lt;500 按本领域权威收（已标）。</td></tr>
+<tr><td><b>发信 / 回信</b></td><td>发信 +3 → <b>383</b>（#383 Qimin Xu〔中文 169 汉字，<code>qiminxu@sjtu.edu.cn</code>，PDF 明文 + 官方仓库〕/ #384 Wenxi Wang〔中文 214 汉字，<code>wenxiw@virginia.edu</code>，本人主页明文〕/ #385 Samuel Madden〔英文 177 词，<code>madden@csail.mit.edu</code>，MIT DB 页明文 + CSAIL mailto 双源〕；<code>SENT OK 00:07:51/51/52</code>；草稿+正文发送前入仓）；回信 IMAP 只读 INBOX <b>115</b>（服务端重编号/清理；最新 msg115 Ultralytics 营销；<code>SINCE 18-Dec-2026</code>=4、<code>SINCE 19-Dec-2026</code>=0）⇒ 0 新实质回信 / 0 新退信；累计实质 20 封/19 人 ≈5.22% + 婉拒 3 = 23 封/21 人 ≈6.01%（23/383），退信 27、无应答(&gt;14d) 32、未到期 300 ⇒ 20+3+1+27+32+300=383 ✔。</td></tr>
+<tr><td><b>作者网</b></td><td>+11 → <b>1378</b>（X 252 不变）：#963 → H. Brendan McMahan 增补 #963（既有 #1334）+ 新 Eider B. Moore / Daniel Ramage / Seth Hampson / Blaise Agüera y Arcas（4；论文时 Google；无 A 级明文现行页 ⇒ 只建档）· #964 → Oded Goldreich（Weizmann；无个人明文现行页 ⇒ 只建档）· Rafail Ostrovsky（论文时 Bellcore；现 UCLA；主页 mailto 为助理地址、PDF 旧邮箱不用于联系 ⇒ 只建档）· #965 → Daniel J. Abadi / Peter A. Boncz / Stavros Harizopoulos / Stratos Idreos（4；无 A 级明文现行页 ⇒ 只建档）+ Samuel Madden（MIT DB 官方页明文 `madden AT csail DOT mit DOT edu` ⇒ A 级，**已发信 #385**）。A 轨作者按惯例不入作者网，仅发信台账。</td></tr>
+<tr><td><b>news_ready / voice_ready</b></td><td>📰 news_ready <b>2</b>（#2612.29384 Livelock、#2612.27703 小模型 harness）· 🗣 voice_ready 0（本轮未做 X 言论抓取，宁缺勿滥）</td></tr>
+</table>
+</div>
+
+<footer>
+  research 线 · 论文观察日报 · <b>2026-12-19</b>（r455 · 00:00 时窗）｜ A 轨 5/5 · B 轨 +3 → 965（#963–#965）· 作者网 1378（X 252）· 发信 383（今日 3/12）· 回信 0 新（IMAP 115）｜ 生成时间 2026-12-19 00:1x CST ｜ 推荐 = 待读线索，非结论；所有数字为作者自报，未复现。
+</footer>
+</div>
+</body>
+</html>

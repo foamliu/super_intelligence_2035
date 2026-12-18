@@ -5844,3 +5844,8 @@
 | 2026-12-18 | 2612.25663 | NavRSI: Navigating Multi-Objective Recursive Self-Improvement of Agent Harnesses | cs.AI | 收录 |
 | 2026-12-18 | 2612.26952 | Not All Dot Products Are Equal: The Hidden MMA Arithmetic Design Space Drives Cross-Architecture LLM Inference Gaps | cs.AR | 收录 |
 | 2026-12-18 | 2612.24687 | Breaking the Orchestration Monoculture: Training Generalizable LLM Agents via Multi-Orchestration RL | cs.LG | 收录 |
+| 2026-12-19 | 2612.29384 | Self-Induced Livelock in LLM Agent Harnesses | cs.SE | 收录 |
+| 2026-12-19 | 2612.27703 | Harness engineering as a capacity substitute for small language models on commodity hardware | cs.SE | 收录 |
+| 2026-12-19 | 2612.28436 | RTLStrategist: Task-Adaptive and Revisable Workflow Strategies for Multi-Agent RTL Generation | cs.AI | 收录 |
+| 2026-12-19 | 2612.29125 | CuVerFlo: An Agentic Harness for Generating Formally Verified Rust CUDA Kernels | cs.SE | 收录 |
+| 2026-12-19 | 2612.28759 | What Do Additional Agents Buy? A Controlled Comparison of Single- & Multi-Agent Systems | cs.AI | 收录 |
