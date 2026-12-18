@@ -4,7 +4,9 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（19:00·12-18·例行巡检·无新令·12-16 令三件套仍闭环）**：训练健康——master log 19:00 仍在写（StepTime 7.84–8.64s·GPU 839–925 TFLOP/s/GPU）；worker log 最新 iter **528570**/700000（18:10:09·step 8064.9ms·lm loss 1.4897·grad norm 0.085·lr 1e-3 WSD stable·consumed 135313920·0 NaN·0 skip，iteration 行非固定间隔但三 log mtime=19:00 + tb events 69MB 持续写 = 推进中）；ckpt **528000** 已落盘（`checkpoints/latest_checkpointed_iteration.txt`=528000·next 530000 ~21:00）；torchrun rank0=.12(PID2003902)+.29 rank1(ssh1995247)。**12-16 令复核**：我=deepseek-v4-pro-cloud ✅（`baize_pretrain_loop.sh:32`）· data=deepseek-v4-pro-cloud ✅（`baize_data_loop.sh:30`·第638轮 WAITING:0 无 Forbidden）· ① relay v2 PID693857 ✅（ppid=1·etime2d·`ops_relay_v2.sh`·state=.last_run_id.12=366）· ③ data loop PID520833 ✅（ppid=1·etime1d6h）。L1 autoqueue PID1288663 ✅·L2 autoqueue PID2611414 ✅（next eval=530k）。inbox RUN_ID=366 mtime 12-12 未变·**无新令**。git HEAD==origin/main（a3ea7b0405，0/0）。**下轮**：例行巡检 + 530k ckpt 落盘（~21:00）+ 530k L1/L2 eval。
+> 📦 19:00 心跳已归档（例行巡检·无新令·训练 528570 健康·ckpt528000·relay v2/data loop/两 autoqueue 健康·12-16 令闭环）→ daily-memories/2026-12-18.md
+
+> 📋 **心跳（19:05·12-18·例行巡检·无新令·12-16 令三件套仍闭环）**：训练健康——master log 19:05 仍在写（StepTime 8.07–8.68s·GPU 835–899 TFLOP/s/GPU）；worker log 最新 iter **528570**/700000（18:10:09·step 8064.9ms·lm loss 1.4897·grad norm 0.085·lr 1e-3 WSD stable·consumed 135313920·0 NaN·0 skip）；ckpt **528000** 已落盘（`checkpoints/latest_checkpointed_iteration.txt`=528000·`iter_0528000`·next 530000 ~21:00）；torchrun rank0=.12(PID2003902 etime11.5d)+8×pretrain_launcher+.29 rank1(ssh1995247)。**12-16 令复核**：我=deepseek-v4-pro-cloud ✅（`baize_pretrain_loop.sh:32`）· data=deepseek-v4-pro-cloud ✅（`baize_data_loop.sh:30`·第638轮 WAITING:0 无 Forbidden）· ① relay v2 PID693857 ✅（ppid=1·etime2d·`ops_relay_v2.sh`·state=.last_run_id.12=366）· ③ data loop PID520833 ✅（ppid=1·etime1d6h）。L1 autoqueue PID1288663 ✅·L2 autoqueue PID2611414 ✅（next eval=530k）。inbox RUN_ID=366 mtime 12-12 未变·**无新令**。git HEAD==origin/main（09e7a009fb，0/0）。**下轮**：例行巡检 + 530k ckpt 落盘（~21:00）+ 530k L1/L2 eval。
 
 > 📦 18:32 心跳已归档（例行巡检·无新令·训练 528570 健康·ckpt528000·relay v2/data loop/两 autoqueue 健康·12-16 令闭环）→ daily-memories/2026-12-18.md
 
