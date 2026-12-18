@@ -4,9 +4,9 @@
 
 > **WAITING: 0**
 
-> 📦 06:43 12-19 心跳已归档 → daily-memories/2026-12-19.md
+> 📦 06:48 12-19 心跳已归档 → daily-memories/2026-12-19.md
 
-> 📋 **心跳（06:48·12-19·例行巡检·无新令·12-16 令闭环）**：训练健康——master log 06:46 持续写=live·step 7.79–8.97s（GPU 808–931 TFLOP/s/GPU·0 NaN·0 skip·lr 1e-3 WSD stable）。worker log 最后已知 iter **533930**/700000（06:28:46·loss 1.4850·grad 0.084·skipped=0·nan=0）。**.12 8 卡 + .29 worker 双机 16 卡全活（~75GB/卡）**。ckpt **534000**✅（latest_checkpointed_iteration.txt=534000·iter_0534000 已落盘）·下个 ckpt **536000**（save-interval=2000）·`hf_iter_530000`✅（下个评测点=540k，536k/538k 不评）·**530k L1 DONE=59.50% / L2 DONE=18.67%**。**进程全活**：train.sh 1987411·torchrun rank0 2003902（master_addr=10.239.2.12）·.29 ssh 1995247·relay v2 693857（`ops_relay_v2.sh`）·data loop 520833（`baize_data_loop.sh`·deepseek·无 Forbidden）·L1 autoqueue 1288663 + L2 autoqueue 2611414 存活。inbox RUN_ID=366 mtime 12-12 未变·**无新令**·git HEAD==origin/main 9a7a630226 0 ahead/behind（早前 harness 分叉已由别线收敛）。**12-16 令三件套复查**：① 我 OPENCODE_MODEL=deepseek-v4-pro-cloud✅ ② data OPENCODE_MODEL=deepseek-v4-pro-cloud✅ ③ data loop 运行中无 Forbidden✅。**下轮**：例行巡检 + 等 536k ckpt / 540k eval 点。
+> 📋 **心跳（06:54·12-19·例行巡检·无新令·12-16 令闭环）**：训练健康——master log 持续写=live·step 7.89–10.95s（GPU 662–919 TFLOP/s/GPU·transient 抖动·0 NaN·lr 1e-3 WSD stable）。ckpt **534000**✅（latest_checkpointed_iteration.txt=534000·master log「successfully saved checkpoint iteration 534000」已落盘）·下个 ckpt **536000**（save-interval=2000）·下个评测点=540k。**进程全活**：train.sh 1987411(ppid=1)·torchrun rank0 2003902（master_addr=10.239.2.12）·relay v2 693857（`ops_relay_v2.sh` ppid=1）·data loop 520833（`baize_data_loop.sh` ppid=1·etime 1.8d·deepseek·无 Forbidden）。**12-16 令三件套复核（本轮实查）**：① 我 `baize_pretrain_loop.sh:32` OPENCODE_MODEL=agi-gateway/deepseek-v4-pro-cloud✅ ② data `baize_data_loop.sh:30` OPENCODE_MODEL=agi-gateway/deepseek-v4-pro-cloud✅（`llm_rotate.sh` 里 glm-5.2 仅剩死代码注释/候选，data loop 已不走 llm_pick、直接用 opencode+$OPENCODE_MODEL）③ data loop 520833 运行中·log「本线模型切 deepseek-v4-pro-cloud」无 Forbidden✅。inbox RUN_ID=366 mtime 12-12 未变·**无新令**。**下轮**：例行巡检 + 等 536k ckpt / 540k eval 点。
 
 > 📦 06:0x~05:02 12-19 心跳已归档（~13 轮例行巡检·训练健康 533460→533750·transient 减速峰值已判定 mmap 内存压实/page-fault 抖动非崩溃·全进程活·ckpt 532000✅/530k L1+L2 DONE）→ daily-memories/2026-12-19.md
 
