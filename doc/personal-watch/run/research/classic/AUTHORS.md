@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-19 06:0x · r457 · 06:00 时窗）**：作者 **1389** 人（编号最大 **1389**，本轮 **+6**：#969 AdaGrad → **John C. Duchi**（论文时 University of California, Berkeley〔PDF 首页〕；现 Stanford 域名页 `403` 无 A 级明文 ⇒ 只建档）· **Elad Hazan**（论文时 Technion – Israel Institute of Technology；现 Princeton University，官方页 `https://www.cs.princeton.edu/~ehazan/` `200` / 8,294 B 明文 `ehazan@princeton.edu` ⇒ A 级，**已发信 #388**）· **Yoram Singer**（论文时 Google, Mountain View〔PDF 首页〕；无 A 级明文现行页 ⇒ 只建档）/ #970 SSI → **Michael J. Cahill · Uwe Röhm**（论文时 The University of Sydney〔OpenAlex〕；无 A 级明文现行页 ⇒ 只建档）· **Alan David Fekete**（University of Sydney，官方个人页 `https://www.sydney.edu.au/engineering/about/our-people/academic-staff/alan-fekete.html` `200` / 228,467 B 明文 `alan.fekete@sydney.edu.au` ⇒ A 级，**已发信 #389**）/ #971 Meltdown → 12 位作者均已存在（#869 Paul C. Kocher + #1346–#1356；全部增补代表作 #971；其中 **#1349 Daniel Gruss** `https://gruss.cc/` `200` / 103,412 B 明文 `daniel.gruss&#064;tugraz.at` ⇒ A 级，**已发信 #390**，德语称谓问候 + 英文正文），不新增计数；X 已核验 **252**（+0；Hazan 主页外链 `twitter.com/HazanPrinceton`、Gruss 主页外链 `twitter.com/lavados`，X 页本轮仅返回通用壳、未获 og 元数据 ⇒ 不计入已核验））· 已发信 **388**（本轮 **+3**：**#388 Elad Hazan**〔#969 AdaGrad，英文 183 词，`ehazan@princeton.edu` A 级 Princeton 页明文，`SENT OK 06:07:18`〕/ **#389 Alan Fekete**〔#970 SSI，英文 195 词，`alan.fekete@sydney.edu.au` A 级 U Sydney 页明文，`SENT OK 06:07:18`〕/ **#390 Daniel Gruss**〔#971 Meltdown，德语称谓问候 + 英文 191 词，`daniel.gruss@tugraz.at` A 级主页明文〔`&#064;` 实体解码〕，`SENT OK 06:07:19`〕；今日 **8/12**）· 实质回信 **21 封 / 20 位作者**（发出口径 21/388 ≈**5.41%**；IMAP 只读 INBOX **117**〔较 r456 的 116 +1：msg117 **Nancy Leveson** 回复 #386〔Therac-25〕，`Date: Fri, 18 Dec 2026 12:46:26 -0800` = 2026-12-19 04:46 +08，延迟 ≈1.5 天；`SINCE 17-Dec-2026`=8、`SINCE 18-Dec-2026`=6、`SINCE 19-Dec-2026`=2〕⇒ **+1 婉拒、0 新实质回信、0 新退信**；#386 由 `未到期` → **`已回复（婉拒）`**）· 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）· 自动 1 · 退信 **27** · 无应答(>14d) 32 · 未到期 **303**（#386 −1；#388–#390 +3）⇒ 21+4+1+27+32+303=**388** ✔；回复合计（实质+婉拒）**25 封 / 23 人 ≈6.44%**（25/388）
 > **当前计数（2026-12-19 03:0x · r456 · 03:00 时窗）**：作者 **1383** 人（编号最大 **1383**，本轮 **+5**：#966 confinement → **Butler W. Lampson**（论文时 Palo Alto Research Center〔OpenAlex〕；`people.csail.mit.edu/lampson/` 仅目录索引 `200` / 670 B，无明文邮箱 ⇒ 只建档）/ #967 Therac-25 → **Nancy G. Leveson**（论文时 University of Washington；现 MIT AeroAstro，官方页 `https://aeroastro.mit.edu/people/nancy-leveson/` `200` / 237,542 B 明文 `mailto:leveson@mit.edu` ⇒ A 级，**已发信 #386**）· **Clark Savage Turner**（论文时 University of California, Irvine；无 A 级明文现行页 ⇒ 只建档；同论文已发 Leveson，不重复）/ #968 DP 基础 → **Cynthia Dwork**（论文时 Microsoft Research〔PDF 封面〕；PDF 仅 2014 旧 `dwork@microsoft.com`、`dwork.seas.harvard.edu` 本轮 `403` ⇒ 只建档）· **Aaron Roth**（University of Pennsylvania〔PDF 封面〕；官方页 `https://www.cis.upenn.edu/~aaroth/` `200` / 75,389 B 明文 `aaroth@cis.upenn.edu` ⇒ A 级，**已发信 #387**）；X 已核验 **252**（+0）；#1220 Erdal Arıkan 状态更新为 **已回复**（#376，2026-12-19 01:58 +08 回信 ≈1.2 天；摘录 `mail/replies/0807.3917.md`））· 已发信 **385**（本轮 **+2**：**#386 Nancy G. Leveson**〔#967 Therac-25，英文 198 词，`leveson@mit.edu` A 级 MIT AeroAstro 官方页明文，`SENT OK 03:07:09`〕/ **#387 Aaron Roth**〔#968 DP 基础，英文 190 词，`aaroth@cis.upenn.edu` A 级 UPenn 官方页明文，`SENT OK 03:07:09`〕；今日 **5/12**）· 实质回信 **21 封 / 20 位作者**（发出口径 21/385 ≈**5.45%**；IMAP 只读 INBOX **116**〔较 r455 的 115 +1：msg116 **Erdal Arıkan 实质回信 #376**，`Date: Fri, 18 Dec 2026 20:58:24 +0300` = 2026-12-19 01:58 +08；`SINCE 17-Dec-2026`=7、`SINCE 18-Dec-2026`=5、`SINCE 19-Dec-2026`=1〕⇒ **+1 新实质回信、0 新退信**；#376 由 `未到期` → **`已回复`**）· 婉拒 **3**（Weinberger · Kernighan · Saltzer）· 自动 1 · 退信 **27** · 无应答(>14d) 32 · 未到期 **301**（#376 −1；#386–#387 +2）⇒ 21+3+1+27+32+301=**385** ✔；回复合计（实质+婉拒）**24 封 / 22 人 ≈6.23%**（24/385）
 
 > **当前计数（2026-12-19 00:0x · r455 · 00:00 时窗）**：作者 **1378** 人（编号最大 **1378**，本轮 **+11**：#963 Federated Learning → **Eider B. Moore · Daniel Ramage · Seth Hampson · Blaise Agüera y Arcas**（4；论文时 Google, Inc., Seattle〔PDF 首页〕；无 A 级明文现行页 ⇒ 只建档）· 既有 **H. Brendan McMahan**〔#1334，DP-SGD 四作〕增补 #963（联邦学习一作）/ #964 ORAM → **Oded Goldreich**（论文时 Weizmann Institute of Science〔PDF/OpenAlex〕；官方页 `https://www.wisdom.weizmann.ac.il/~oded/` `200` / 16,451 B 仅 webmaster 邮箱、无本人明文现行页 ⇒ 只建档）· **Rafail Ostrovsky**（论文时 Bell Communications Research；现 UCLA；作者页 `https://web.cs.ucla.edu/~rafail/` `200` / 194,466 B 仅助理 mailto `osannak@cs.ucla.edu`、PDF 旧 `rafail@bellcore.com` 不用于联系 ⇒ 只建档）/ #965 Column-Oriented DBMS → **Daniel J. Abadi**（Yale University〔PDF 首页 / OpenAlex〕；无 A 级明文现行页 ⇒ 只建档）· **Peter A. Boncz**（CWI；无 A 级明文现行页 ⇒ 只建档）· **Stavros Harizopoulos**（论文时 Amiato, Inc.；无 A 级明文现行页 ⇒ 只建档）· **Stratos Idreos**（Harvard University；无 A 级明文现行页 ⇒ 只建档）· **Samuel Madden**（MIT CSAIL；MIT DB 官方页 `https://db.csail.mit.edu/madden/` `200` / 13,142 B 明文 `madden AT csail DOT mit DOT edu` + MIT CSAIL 入口 `https://people.csail.mit.edu/madden/` `200` `mailto:madden@csail.mit.edu` 双源 ⇒ A 级，**已发信 #385**）；X 已核验 **252**（+0））· 已发信 **383**（本轮 **+3**：**#383 Qimin Xu**〔A 轨 #3 RTLStrategist 通讯作者；中文 169 汉字；`qiminxu@sjtu.edu.cn` A 级 PDF 首页明文 + 官方 GitHub 仓库；`SENT OK 00:07:51`〕/ **#384 Wenxi Wang**〔A 轨 #4 CuVerFlo 末位；中文 214 汉字；`wenxiw@virginia.edu` A 级本人主页 `https://wenxiwang.github.io/` `200` / 35,237 B 明文；`SENT OK 00:07:51`〕/ **#385 Samuel Madden**〔B 轨 #965 末位；英文 177 词；`madden@csail.mit.edu` A 级 MIT DB 官方页明文 + CSAIL mailto 双源；`SENT OK 00:07:52`〕；今日 **3/12**）· 实质回信 **20 封 / 19 位作者**（发出口径 20/383 ≈**5.22%**；IMAP 只读 INBOX **115**〔较 r454 的 116 少 1 封：服务端重编号/清理；最新 msg115 = Ultralytics 营销 `Keeping up with Ultralytics!`；`SINCE 17-Dec-2026`=6、`SINCE 18-Dec-2026`=4、`SINCE 19-Dec-2026`=0〕⇒ **0 新实质回信、0 新退信**）· 婉拒 **3**（Weinberger · Kernighan · Saltzer）· 自动 1 · 退信 **27** · 无应答(>14d) 32 · 未到期 **300**（#383–#385 +3）⇒ 20+3+1+27+32+300=**383** ✔；回复合计（实质+婉拒）**23 封 / 21 人 ≈6.01%**（23/383）
@@ -11916,7 +11917,7 @@
 |:--|:--|
 | 姓名 | Paul C. Kocher（`语言=英文(判据=英语姓名族属+美国机构)`） |
 | 机构 | **Cryptography Research**（DPA 论文时；后被 Rambus 收购，现职未逐字核） |
-| 代表论文 | Spectre Attacks: Exploiting Speculative Execution（**#957**，IEEE S&P 2019 pp.1–19，2019，一作，共 12 作者；论文时 Independent） · Differential Power Analysis（CRYPTO '99，**#807**，一作） |
+| 代表论文 | Spectre Attacks: Exploiting Speculative Execution（**#957**，IEEE S&P 2019 pp.1–19，2019，一作，共 12 作者；论文时 Independent） · Differential Power Analysis（CRYPTO '99，**#807**，一作） | · Meltdown: Reading Kernel Memory from User Space（**#971**，USENIX Security 2018 pp.973–990，2018，九作，共 12 作者）
 | 邮箱 | 未找到（无本机可访问的官方明文邮箱 ⇒ 不猜） |
 | 主页 | 未找到（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -18116,7 +18117,7 @@
 |:--|:--|
 | 姓名 | Jann Horn（`语言=英文(判据=姓名族属不明确 + 德国/安全研究机构 ⇒ 英文兜底；未发信)`） |
 | 机构 | 论文时 **Google Project Zero**〔PDF 首页〕 |
-| 代表论文 | Spectre Attacks: Exploiting Speculative Execution（**#957**，IEEE S&P 2019 pp. 1–19，2019，二作，共 12 作者） |
+| 代表论文 | Spectre Attacks: Exploiting Speculative Execution（**#957**，IEEE S&P 2019 pp. 1–19，2019，二作，共 12 作者） | · Meltdown: Reading Kernel Memory from User Space（**#971**，USENIX Security 2018 pp.973–990，2018，七作，共 12 作者）
 | 邮箱 | 无 A 级明文现行页 ⇒ 只建档、不猜 |
 | 主页 | 未检索（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -18129,7 +18130,7 @@
 |:--|:--|
 | 姓名 | Anders Fogh（`语言=英文(判据=姓名族属不明确 + 丹麦/德国安全机构 ⇒ 英文兜底；未发信)`） |
 | 机构 | 论文时 **G DATA Advanced Analytics**〔PDF 首页〕 |
-| 代表论文 | Spectre Attacks: Exploiting Speculative Execution（**#957**，IEEE S&P 2019 pp. 1–19，2019，三作，共 12 作者） |
+| 代表论文 | Spectre Attacks: Exploiting Speculative Execution（**#957**，IEEE S&P 2019 pp. 1–19，2019，三作，共 12 作者） | · Meltdown: Reading Kernel Memory from User Space（**#971**，USENIX Security 2018 pp.973–990，2018，六作，共 12 作者）
 | 邮箱 | 无 A 级明文现行页 ⇒ 只建档、不猜 |
 | 主页 | 未检索（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -18142,25 +18143,25 @@
 |:--|:--|
 | 姓名 | Daniel Genkin（`语言=英文(判据=英语/希伯来姓名族属不明确 + 美国机构 ⇒ 英文兜底；未发信)`） |
 | 机构 | 论文时 **University of Pennsylvania and University of Maryland**〔PDF 首页〕 |
-| 代表论文 | Spectre Attacks: Exploiting Speculative Execution（**#957**，IEEE S&P 2019 pp. 1–19，2019，四作，共 12 作者） |
+| 代表论文 | Spectre Attacks: Exploiting Speculative Execution（**#957**，IEEE S&P 2019 pp. 1–19，2019，四作，共 12 作者） | · Meltdown: Reading Kernel Memory from User Space（**#971**，USENIX Security 2018 pp.973–990，2018，十作，共 12 作者）
 | 邮箱 | 无 A 级明文现行页 ⇒ 只建档、不猜 |
 | 主页 | 未检索（不猜） |
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**侧信道攻击 / 硬件安全 / 密码实现安全** → serves **harness / designflow / pretrain / vision**。 |
 
-### 1349. Daniel Gruss（待跟踪（只建档）· Spectre 五作）
+### 1349. Daniel Gruss（已发信 #390 · Spectre 五作 / Meltdown 三作）
 
 | 字段 | 内容 |
 |:--|:--|
-| 姓名 | Daniel Gruss（`语言=英文(判据=姓名族属不明确 + 奥地利机构 ⇒ 英文兜底；未发信)`） |
-| 机构 | 论文时 **Graz University of Technology**〔PDF 首页〕 |
-| 代表论文 | Spectre Attacks: Exploiting Speculative Execution（**#957**，IEEE S&P 2019 pp. 1–19，2019，五作，共 12 作者） |
-| 邮箱 | 无 A 级明文现行页 ⇒ 只建档、不猜 |
-| 主页 | 未检索（不猜） |
-| X 账号 | 未找到 X（不猜） |
-| 状态 | **待跟踪（只建档）** |
-| 备注 | 价值点：**微架构侧信道 / 推测执行安全 / Meltdown-Spectre** → serves **harness / designflow / pretrain / vision**。 |
+| 姓名 | Daniel Gruss（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + 奥地利机构 TU Graz；已发信 #390)`） |
+| 机构 | 论文时 **Graz University of Technology**〔PDF 首页〕；现主页 `https://gruss.cc/` `HTTP 200` / 103,412 B（2026-12-19 06:0x 核验） |
+| 代表论文 | Spectre Attacks: Exploiting Speculative Execution（**#957**，IEEE S&P 2019 pp. 1–19，2019，五作，共 12 作者） · Meltdown: Reading Kernel Memory from User Space（**#971**，USENIX Security 2018 pp.973–990，2018，三作，共 12 作者） |
+| 邮箱 | `daniel.gruss@tugraz.at`（**A 级**：本人主页 `https://gruss.cc/` `HTTP 200` / 103,412 B，页内 `daniel.gruss&#064;tugraz.at`〔HTML 实体解码为 @〕，2026-12-19 06:0x 核验） |
+| 主页 | <https://gruss.cc/>（`200`） |
+| X 账号 | 主页外链 `https://twitter.com/lavados`（`x.com/lavados` 本轮 `200` 但仅返回通用 X 壳、未获 og:title/bio ⇒ 未计入已核验 252，不猜） |
+| 状态 | **已发信（#390，德语称谓问候 + 英文 191 词，`SENT OK 06:07:19`）** |
+| 备注 | 价值点：**微架构侧信道 / 推测执行安全 / Meltdown-Spectre / 沙箱威胁模型** → serves **harness / designflow / pretrain / vision / data / zhulong**；#971 Meltdown 三作；草稿 `mail/drafts/usenixsec2018-meltdown-gruss.md` + 正文 `mail/bodies/2026-12-19-r457-gruss.txt`。 |
 
 ### 1350. Werner Haas（待跟踪（只建档）· Spectre 六作）
 
@@ -18168,7 +18169,7 @@
 |:--|:--|
 | 姓名 | Werner Haas（`语言=英文(判据=德语姓名族属 + 德国机构 ⇒ 德/英兜底；未发信)`） |
 | 机构 | 论文时 **Cyberus Technology**〔PDF 首页〕 |
-| 代表论文 | Spectre Attacks: Exploiting Speculative Execution（**#957**，IEEE S&P 2019 pp. 1–19，2019，六作，共 12 作者） |
+| 代表论文 | Spectre Attacks: Exploiting Speculative Execution（**#957**，IEEE S&P 2019 pp. 1–19，2019，六作，共 12 作者） | · Meltdown: Reading Kernel Memory from User Space（**#971**，USENIX Security 2018 pp.973–990，2018，五作，共 12 作者）
 | 邮箱 | 无 A 级明文现行页 ⇒ 只建档、不猜 |
 | 主页 | 未检索（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -18181,7 +18182,7 @@
 |:--|:--|
 | 姓名 | Mike Hamburg（`语言=英文(判据=英语姓名族属 + 美国机构 ⇒ 英文；未发信)`） |
 | 机构 | 论文时 **Rambus, Cryptography Research Division**〔PDF 首页〕 |
-| 代表论文 | Spectre Attacks: Exploiting Speculative Execution（**#957**，IEEE S&P 2019 pp. 1–19，2019，七作，共 12 作者） |
+| 代表论文 | Spectre Attacks: Exploiting Speculative Execution（**#957**，IEEE S&P 2019 pp. 1–19，2019，七作，共 12 作者） | · Meltdown: Reading Kernel Memory from User Space（**#971**，USENIX Security 2018 pp.973–990，2018，十二作，共 12 作者）
 | 邮箱 | 无 A 级明文现行页 ⇒ 只建档、不猜 |
 | 主页 | 未检索（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -18194,7 +18195,7 @@
 |:--|:--|
 | 姓名 | Moritz Lipp（`语言=英文(判据=姓名族属不明确 + 奥地利机构 ⇒ 英文兜底；未发信)`） |
 | 机构 | 论文时 **Graz University of Technology**〔PDF 首页〕 |
-| 代表论文 | Spectre Attacks: Exploiting Speculative Execution（**#957**，IEEE S&P 2019 pp. 1–19，2019，八作，共 12 作者） |
+| 代表论文 | Spectre Attacks: Exploiting Speculative Execution（**#957**，IEEE S&P 2019 pp. 1–19，2019，八作，共 12 作者） | · Meltdown: Reading Kernel Memory from User Space（**#971**，USENIX Security 2018 pp.973–990，2018，一作，共 12 作者）
 | 邮箱 | 无 A 级明文现行页 ⇒ 只建档、不猜 |
 | 主页 | 未检索（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -18207,7 +18208,7 @@
 |:--|:--|
 | 姓名 | Stefan Mangard（`语言=英文(判据=姓名族属不明确 + 奥地利机构 ⇒ 英文兜底；未发信)`） |
 | 机构 | 论文时 **Graz University of Technology**〔PDF 首页〕 |
-| 代表论文 | Spectre Attacks: Exploiting Speculative Execution（**#957**，IEEE S&P 2019 pp. 1–19，2019，九作，共 12 作者） |
+| 代表论文 | Spectre Attacks: Exploiting Speculative Execution（**#957**，IEEE S&P 2019 pp. 1–19，2019，九作，共 12 作者） | · Meltdown: Reading Kernel Memory from User Space（**#971**，USENIX Security 2018 pp.973–990，2018，八作，共 12 作者）
 | 邮箱 | 无 A 级明文现行页 ⇒ 只建档、不猜 |
 | 主页 | 未检索（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -18220,7 +18221,7 @@
 |:--|:--|
 | 姓名 | Thomas Prescher（`语言=英文(判据=姓名族属不明确 + 德国机构 ⇒ 英文兜底；未发信)`） |
 | 机构 | 论文时 **Cyberus Technology**〔PDF 首页〕 |
-| 代表论文 | Spectre Attacks: Exploiting Speculative Execution（**#957**，IEEE S&P 2019 pp. 1–19，2019，十作，共 12 作者） |
+| 代表论文 | Spectre Attacks: Exploiting Speculative Execution（**#957**，IEEE S&P 2019 pp. 1–19，2019，十作，共 12 作者） | · Meltdown: Reading Kernel Memory from User Space（**#971**，USENIX Security 2018 pp.973–990，2018，四作，共 12 作者）
 | 邮箱 | 无 A 级明文现行页 ⇒ 只建档、不猜 |
 | 主页 | 未检索（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -18233,7 +18234,7 @@
 |:--|:--|
 | 姓名 | Michael Schwarz（`语言=英文(判据=姓名族属不明确 + 奥地利机构 ⇒ 英文兜底；未发信)`） |
 | 机构 | 论文时 **Graz University of Technology**〔PDF 首页〕 |
-| 代表论文 | Spectre Attacks: Exploiting Speculative Execution（**#957**，IEEE S&P 2019 pp. 1–19，2019，十一作，共 12 作者） |
+| 代表论文 | Spectre Attacks: Exploiting Speculative Execution（**#957**，IEEE S&P 2019 pp. 1–19，2019，十一作，共 12 作者） | · Meltdown: Reading Kernel Memory from User Space（**#971**，USENIX Security 2018 pp.973–990，2018，二作，共 12 作者）
 | 邮箱 | 无 A 级明文现行页 ⇒ 只建档、不猜 |
 | 主页 | 未检索（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -18246,7 +18247,7 @@
 |:--|:--|
 | 姓名 | Yuval Yarom（`语言=英文(判据=希伯来姓名族属不明确 + 澳大利亚机构 ⇒ 英文兜底；未发信)`） |
 | 机构 | 论文时 **University of Adelaide and Data61**〔PDF 首页〕 |
-| 代表论文 | Spectre Attacks: Exploiting Speculative Execution（**#957**，IEEE S&P 2019 pp. 1–19，2019，十二作/末位，共 12 作者） |
+| 代表论文 | Spectre Attacks: Exploiting Speculative Execution（**#957**，IEEE S&P 2019 pp. 1–19，2019，十二作/末位，共 12 作者） | · Meltdown: Reading Kernel Memory from User Space（**#971**，USENIX Security 2018 pp.973–990，2018，十一作，共 12 作者）
 | 邮箱 | 无 A 级明文现行页 ⇒ 只建档、不猜 |
 | 主页 | 未检索（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -18603,3 +18604,81 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **已发信（#387，英文 190 词，`SENT OK 03:07:09`）** |
 | 备注 | 价值点：**差分隐私 / 组合定理与隐私预算 / 机器学习隐私** → serves **data / pretrain / harness / zhulong / vision / designflow / posttrain**；#968 二作；草稿 `mail/drafts/fttcs2014-differentialprivacy-roth.md` + 正文 `mail/bodies/2026-12-19-r456-roth.txt`。 |
+
+### 1384. John C. Duchi（待跟踪（只建档）· AdaGrad 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | John C. Duchi（`语言=英文(判据=英语姓名族属 + 美国机构；未发信)`） |
+| 机构 | 论文时 **Computer Science Division, University of California, Berkeley**〔PDF 首页〕；现况未核（`https://web.stanford.edu/~jduchi/` 本轮 `403`） |
+| 代表论文 | Adaptive Subgradient Methods for Online Learning and Stochastic Optimization（**#969**，JMLR 12:2121–2159，2011，一作） |
+| 邮箱 | 无 A 级明文现行页（PDF 首页旧 `jduchi@cs.berkeley.edu` 不用于联系）⇒ 只建档、不猜（同论文已发 Hazan #388 ⇒ 不重复） |
+| 主页 | 未核到可读现行明文页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**自适应梯度 / 逐特征学习率 / 稀疏重尾特征** → serves **pretrain / posttrain / data / harness / zhulong**；#969 一作。 |
+
+### 1385. Elad Hazan（已发信 #388 · AdaGrad 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Elad Hazan（`语言=英文(判据=希伯来姓名族属 + 美国机构 Princeton；判据冲突按英文兜底；已发信 #388)`） |
+| 机构 | 论文时 **Technion – Israel Institute of Technology**〔PDF 首页〕；现 **Princeton University**（官方页 `https://www.cs.princeton.edu/~ehazan/` `HTTP 200` / 8,294 B，title 标 `professor of computer science at Princeton University`，2026-12-19 06:0x 核验） |
+| 代表论文 | Adaptive Subgradient Methods for Online Learning and Stochastic Optimization（**#969**，JMLR 12:2121–2159，2011，二作） |
+| 邮箱 | `ehazan@princeton.edu`（**A 级**：Princeton CS 官方个人页 `https://www.cs.princeton.edu/~ehazan/` `HTTP 200` / 8,294 B 页内明文，2026-12-19 06:0x 核验） |
+| 主页 | <https://www.cs.princeton.edu/~ehazan/>（`200`） |
+| X 账号 | 主页外链 `https://twitter.com/HazanPrinceton`（`x.com/HazanPrinceton` 本轮 `200` 但仅返回通用 X 壳、未获 og:title/bio ⇒ 未计入已核验 252，不猜） |
+| 状态 | **已发信（#388，英文 183 词，`SENT OK 06:07:18`）** |
+| 备注 | 价值点：**自适应次梯度 / 优化理论 / 学习率自适应** → serves **pretrain / posttrain / data / harness / zhulong**；#969 二作；草稿 `mail/drafts/jmlr2011-adagrad-hazan.md` + 正文 `mail/bodies/2026-12-19-r457-hazan.txt`。 |
+
+### 1386. Yoram Singer（待跟踪（只建档）· AdaGrad 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yoram Singer（`语言=英文(判据=希伯来姓名族属 + 美国机构 Google；判据冲突按英文兜底；未发信)`） |
+| 机构 | 论文时 **Google, Mountain View**〔PDF 首页〕；现况未核 |
+| 代表论文 | Adaptive Subgradient Methods for Online Learning and Stochastic Optimization（**#969**，JMLR 12:2121–2159，2011，三作） |
+| 邮箱 | PDF 首页仅 2011 旧 `singer@google.com`，不用于联系；无 A 级明文现行页 ⇒ 只建档、不猜（同论文已发 Hazan #388 ⇒ 不重复） |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**在线学习 / 自适应优化 / 稀疏特征** → serves **pretrain / posttrain / data**；#969 三作。 |
+
+### 1387. Michael J. Cahill（待跟踪（只建档）· SSI 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Michael J. Cahill（`语言=英文(判据=英语姓名族属 + 澳大利亚机构；未发信)`） |
+| 机构 | 论文时 **The University of Sydney**〔OpenAlex〕；现况未核 |
+| 代表论文 | Serializable isolation for snapshot databases（**#970**，SIGMOD 2008 pp.729–738，2008，一作；TODS 期刊版 2009，一作） |
+| 邮箱 | 无 A 级明文现行页 ⇒ 只建档、不猜（同论文已发 Fekete #389 ⇒ 不重复） |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**数据库并发控制 / SI 异常检测 / SSI** → serves **data / zhulong / harness / designflow / pretrain**；#970 一作。 |
+
+### 1388. Uwe Röhm（待跟踪（只建档）· SSI 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Uwe Röhm（`语言=英文(判据=德语姓名族属 + 澳大利亚机构；判据冲突按英文兜底；未发信)`） |
+| 机构 | 论文时 **The University of Sydney**〔OpenAlex〕；现况未核 |
+| 代表论文 | Serializable isolation for snapshot databases（**#970**，SIGMOD 2008 pp.729–738，2008，二作；TODS 期刊版 2009，二作） |
+| 邮箱 | 无 A 级明文现行页 ⇒ 只建档、不猜（同论文已发 Fekete #389 ⇒ 不重复） |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**数据库隔离级别 / 并发控制 / 数据中心一致性** → serves **data / zhulong / harness / designflow**；#970 二作。 |
+
+### 1389. Alan David Fekete（已发信 #389 · SSI 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alan David Fekete（`语言=英文(判据=英语姓名族属 + 澳大利亚机构 University of Sydney；已发信 #389)`） |
+| 机构 | **The University of Sydney**（Professor；官方个人页 `https://www.sydney.edu.au/engineering/about/our-people/academic-staff/alan-fekete.html` `HTTP 200` / 228,467 B，title `Alan Fekete | About | The University of Sydney`，2026-12-19 06:0x 核验） |
+| 代表论文 | Serializable isolation for snapshot databases（**#970**，SIGMOD 2008 pp.729–738，2008，三作；TODS 期刊版 2009，三作） |
+| 邮箱 | `alan.fekete@sydney.edu.au`（**A 级**：University of Sydney 官方个人页 `https://www.sydney.edu.au/engineering/about/our-people/academic-staff/alan-fekete.html` `HTTP 200` / 228,467 B 页内明文，2026-12-19 06:0x 核验） |
+| 主页 | <https://www.sydney.edu.au/engineering/about/our-people/academic-staff/alan-fekete.html>（`200`） |
+| X 账号 | 未找到 X（官方页无 X 外链；不猜） |
+| 状态 | **已发信（#389，英文 195 词，`SENT OK 06:07:18`）** |
+| 备注 | 价值点：**快照隔离 / SSI / 并发一致性 / 事务隔离级别** → serves **data / zhulong / harness / designflow / pretrain**；#970 三作；草稿 `mail/drafts/sigmod2008-ssi-fekete.md` + 正文 `mail/bodies/2026-12-19-r457-fekete.txt`。 |
