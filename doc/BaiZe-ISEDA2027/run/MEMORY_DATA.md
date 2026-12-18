@@ -29,6 +29,8 @@
 
 WAITING: 0
 
+> ✅ **第759轮 · 例行巡检（S2 ckpt 532000 / next 534k；⚠️ cimi_search 后端 500）**：① ops relay v2 PID 693857 ppid=1 etime 2-08:07 健康（`ops_relay_v2.sh` 单实例无重复）② S2 训练健康（`.12` rank0 torchrun PID 2003902 node_rank=0 + `.29` rank1 ssh PID 1995247 node_rank=1 均活，`--arch mamba2 --train-iters 700000 --fp8-recipe blockwise --attention-backend flash --lr-decay-style WSD --seed 1234`；`BLEND_CURSOR_OFFSETS_JSON=cursor_offsets_350k_120shard.json` 已设；`latest_checkpointed_iteration.txt`=532000 mtime 12-19 01:59 next 534k，iter_0532000✅）③ **⚠️ cimi MCP = 部分健康**：`cimi_fetch` ✅（真抓 HF 返回真实内容）、`cimi_search` ❌ **500**（backend `http://agi-gateway.cxmt.com/agi/tool/cimi_search` 返回 500 Internal Server Error，两次复现 + `.29` research_fastmcp.log 确认；MCP 服务器本体 `research_fastmcp` PID 3062081 监听 8092 存活）——属 agi-gateway 搜索后端 infra 故障，非 MCP 服务器/本线问题，记 infra（铁律2）不误判为能力 ④ 1-bit 下载完好（217G·0 `.incomplete`）⑤ inbox RUN_ID=366 无 data 新令（inbox mtime Dec12 08:55 未变，`.last_run_id.12/.17` 均=366）⑥ S3 分词 0 实际进程仍暂停（用户令 Dec9 等 S2 完成 ~2027-01-03；pgrep 命中为 sglang::detokenizer 误匹配）⑦ disk /nas_inference 40%(28T free) /nas_user 81%(22T) /nas_train 90%(23T) ⑧ git HEAD==origin/main behind 0/ahead 0（data 线文件无脏；别线在途文件未碰）。**设 WAITING:0**。
+
 > ✅ **第758轮 · 例行巡检（状态无变化，S2 ckpt 532000 / next 534k）**：① ops relay v2 PID 693857 ppid=1 etime 2-08:04 健康（`ops_relay_v2.sh` 单实例无重复）② S2 训练健康（`.12` rank0 torchrun PID 2003902 node_rank=0 + `.29` rank1 ssh PID 1995247 node_rank=1 均活，`--arch mamba2 --train-iters 700000 --fp8-recipe blockwise --attention-backend flash --lr-decay-style WSD --seed 1234`；`BLEND_CURSOR_OFFSETS_JSON=cursor_offsets_350k_120shard.json` 已设；`latest_checkpointed_iteration.txt`=532000 mtime 12-19 01:59 next 534k，iter_0532000✅）③ cimi MCP = 健康（真调 `cimi_search` RequestId 86690222-25ef 返回真实云结果非 error；旁见社区 1-bit UD-IQ1_S=233GB 含 Engram 110.6GB、内存 128-145GB、六项基准均分 83.53，与盘上 du=217G 一致）④ 1-bit 下载完好（217G·0 `.incomplete`）⑤ inbox RUN_ID=366 无 data 新令（inbox mtime Dec12 08:55 未变，`.last_run_id.12/.17` 均=366）⑥ S3 分词 0 实际进程仍暂停（用户令 Dec9 等 S2 完成 ~2027-01-03）⑦ disk /nas_inference 40%(28T free) /nas_user 81%(22T) /nas_train 90%(23T) ⑧ git HEAD==origin/main behind 0/ahead 0（data 线文件无脏；别线 posttrain/vision/harness/personal-watch 在途文件未碰）。**设 WAITING:0**。
 
 > 📦 第756/757轮例行巡检原文（状态无变化，与 758 一致：S2 ckpt 532000 next 534k · relay 693857 健康 · cimi 健康 · 1-bit 217G 完好 · S3 暂停）已归档 `daily-memories-data/2026-12-19.md`。
@@ -131,10 +133,10 @@ WAITING: 0
 > 📦 §2026-12-06 21:3x（部署 120-shard cursor JSON）✅ 完成；§2026-12-06 用户三问已答；§2026-12-02 用户令三项放行 ✅；§2026-11-30 用户令（D1+D2 计划书维护）→ 详情均归档 ARCHIVE/daily。
 
 ```
-PHASE:        用户令 09:4x ✅ 全部交付（cimi 健康 / 1-bit 233GB 下载完成 / CPU 测速 0.8/0.4 t/s）；S3 分词仍暂停（第758轮巡检无变化）
-  已完成:       cimi MCP 健康 · 1-bit UD-IQ1_S 下载完成(≈233GB·0 .incomplete) · llama.cpp CPU 测速完成(prompt 0.8/gen 0.4 t/s·峰值RSS 28.6GB) · S3 调研报告 · D1+D2全部完成 · S3部分分词(4源~473.3B/1.5T=31.5%) · 本线模型切 deepseek-v4-pro-cloud · ops relay v2 健康(PID 693857)
-  当前动作:     Dec19(第758轮) 例行巡检（S2 ckpt 532000 / next 534k，无变化）。S2 训练健康(.12 rank0 torchrun PID 2003902 node_rank=0 + .29 rank1 ssh PID 1995247 node_rank=1 均活, mamba2/fp8 blockwise/flash/WSD, ckpt iter_0532000✅ next 534k)；ops relay v2 PID 693857 ppid=1 健康(单实例 etime 2-08:04)；cimi MCP 健康(真调 cimi_search RequestId 86690222-25ef 返回真实云结果非 error)；1-bit 下载完好(217G·0 .incomplete)；inbox RUN_ID=366 无 data 新令；S3 分词 0 实际进程仍暂停(用户令 Dec9 等 S2 完成 ~2027-01-03)。git HEAD==origin/main(8c1e0b3f5f)。
-  下一步:       无立即任务。S3 分词等 S2 训练完成(~2027-01-03)后恢复；等待新 ops 令。WAITING:0(60s 短睡)。
+PHASE:        用户令 09:4x ✅ 全部交付（cimi 健康 / 1-bit 233GB 下载完成 / CPU 测速 0.8/0.4 t/s）；S3 分词仍暂停（第759轮巡检，cimi_search 后端 500）
+  已完成:       cimi MCP 服务器健康(cimi_fetch 真抓 HF ✅ / cimi_search 后端 agi-gateway 500) · 1-bit UD-IQ1_S 下载完成(≈233GB·0 .incomplete) · llama.cpp CPU 测速完成(prompt 0.8/gen 0.4 t/s·峰值RSS 28.6GB) · S3 调研报告 · D1+D2全部完成 · S3部分分词(4源~473.3B/1.5T=31.5%) · 本线模型切 deepseek-v4-pro-cloud · ops relay v2 健康(PID 693857)
+  当前动作:     Dec19(第759轮) 例行巡检（S2 ckpt 532000 / next 534k）。S2 训练健康(.12 rank0 torchrun PID 2003902 node_rank=0 + .29 rank1 ssh PID 1995247 node_rank=1 均活, mamba2/fp8 blockwise/flash/WSD, ckpt iter_0532000✅ next 534k)；ops relay v2 PID 693857 ppid=1 健康(单实例 etime 2-08:07)；⚠️ cimi_search 后端 500(cimi_fetch ✅ 正常，MCP 服务器本体 PID 3062081 监听 8092 存活，属 agi-gateway 搜索后端 infra 故障，记 infra 非能力)；1-bit 下载完好(217G·0 .incomplete)；inbox RUN_ID=366 无 data 新令；S3 分词 0 实际进程仍暂停(用户令 Dec9 等 S2 完成 ~2027-01-03)。git HEAD==origin/main。
+  下一步:       无立即任务。S3 分词等 S2 训练完成(~2027-01-03)后恢复；等待新 ops 令。cimi_search 后端 500 下轮继续观察是否恢复。WAITING:0(60s 短睡)。
                      阻塞:         无（S3 暂停属等 S2 完成的排期等待，非本线异步任务 running，故 WAITING:0）。
 ERROR_COUNT:  0
 ```
