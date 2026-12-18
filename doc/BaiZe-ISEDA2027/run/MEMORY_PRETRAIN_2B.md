@@ -4,15 +4,9 @@
 
 > **WAITING: 0**
 
-> 📦 06:58/06:48 12-19 心跳已归档 → daily-memories/2026-12-19.md
+> 📋 **心跳（07:37·12-19·例行巡检·无新令·12-16 令闭环）**：训练健康——master log 07:36 live·step 7.78–8.89s（GPU 816–931 TFLOP/s/GPU·偶发 10.6–12.9s 属 mmap 抖动非崩溃）·0 NaN·0 skip·lr 1e-3 WSD。worker log 最后 iter **534170**/700000（07:04:00·loss 1.4757·grad 0.079·0 NaN·0 skip·迭代行每 ~10min 落一条非停训）。.12 8 卡 util 100% ~75GB/卡（nvidia-smi 实测 0-7 全 100%）+ .29 worker 8 卡 util 69–92% ~74.8GB/卡（ssh 1995247 node_rank=1 实测）双机 16 卡全活（pretrain_launcher.py 多 worker 活）。ckpt 534000✅（latest_checkpointed_iteration.txt=534000·iter_0534000 已落盘）·下个 536000（save-interval 2000）·下个评测点 540k（536k/538k 不评）·530k L1 59.50%·530k L2 18.67%。进程全活（train.sh 1987411/torchrun rank0 2003902 node_rank=0 master_addr=10.239.2.12/.29 ssh 1995247/relay v2 693857 ppid=1·state=.last_run_id.17=366 未覆盖/data loop 520833 deepseek 无 Forbidden/L1 autoq 1288663/L2 autoq 2611414）。12-16 令三件套复查✅（①我 deepseek-v4-pro-cloud ②data deepseek-v4-pro-cloud ③data loop 无 Forbidden）。inbox RUN_ID=366 mtime 12-12 未变·无新令·git HEAD==origin/main 0 ahead/behind。
 
-> 📋 **心跳（07:12·12-19·例行巡检·无新令·12-16 令闭环）**：训练健康——.12 8 卡全 100% util ~75GB/卡（nvidia-smi 实测）+ .29 worker 活（ssh 1995247，train.sh 1987411/torchrun rank0 2003902 node_rank=0 master_addr=10.239.2.12 双机 16 卡全活）。ckpt 534000✅（checkpoints/latest_checkpointed_iteration.txt=534000·iter_0534000 06:38 落盘）·下个 536000（save-interval 2000）·下个评测点 540k。进程全活：relay v2 693857 ppid=1（ops_relay_v2.sh·etime 2d12h）/ data loop 520833 ppid=1 deepseek 无 Forbidden（log 07:12 持续写·75MB）/ L1 autoq 1288663 / L2 autoq 2611414。12-16 令三件套复查✅（①我 OPENCODE_MODEL=deepseek-v4-pro-cloud ②data OPENCODE_MODEL=deepseek-v4-pro-cloud ③data loop 无 Forbidden）。inbox mtime 12-12 未变·无新令·git HEAD==origin/main eaf1ea345b 0 ahead/behind。
-
-> 📦 06:0x~05:02 12-19 心跳已归档（~13 轮例行巡检·训练健康 533460→533750·transient 减速峰值已判定 mmap 内存压实/page-fault 抖动非崩溃·全进程活·ckpt 532000✅/530k L1+L2 DONE）→ daily-memories/2026-12-19.md
-
-> 📦 04:28~02:33 12-19 心跳已归档（~26 轮例行巡检·训练健康 532140→533010·transient 减速峰值序列已判定 mmap 内存压实/page-fault 抖动非崩溃·全进程活·ckpt 532000✅/530k L1+L2 DONE）→ daily-memories/2026-12-19.md
-
-> 📦 12-16~12-19 全部监控心跳已归档（~130 轮例行巡检·无新令·训练 499k→531k 健康·relay v2 / data loop deepseek / L1+L2 两 autoqueue 均健康·12-16 令三件套已闭环）→ daily-memories/2026-12-{16,17,18,19}.md
+> 📦 07:27~02:33 12-19 心跳已归档（~40 轮例行巡检·无新令·训练 532k→534k 健康·relay v2 / data loop deepseek / L1+L2 两 autoqueue 均健康·12-16 令三件套已闭环）→ daily-memories/2026-12-19.md
 
 > 🔴 **用户令 · 2026-12-16 08:5x（最高优先）· `.12` 本机 ops 中继：data 不醒，改由 pretrain 检查并拉起**（详见 `BAIZE_PRETRAIN_2B_TASK.md` 顶部）：① `pgrep -af baize_ops_relay.sh` 看 `.12` 本机 relay 在不在；② 不在则 `setsid bash doc/BaiZe-ISEDA2027/run/baize_ops_relay.sh > /tmp/baize_ops_relay.log 2>&1 < /dev/null &` 拉起（⚠️ 同机只留一个实例，先 `pgrep -af relay` 看别线是否已起；**STATE 写死 `.last_run_id.17`=366 —— 别覆盖它**，`.12` 另有 `ops-relay[12]` 变体）；③ 顺带只读看 `.12` 上 data loop 是否活着；④ 记录到本 MEMORY 顶部 + daily。**背景**：relay 自 12-12 01:44 RUN 366 后 4 天无回执；harness 已回「健康」、posttrain 已回「进程在但 push 坏」、**data 至今无回话**。
 
