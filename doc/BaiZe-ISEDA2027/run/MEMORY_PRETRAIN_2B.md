@@ -4,7 +4,8 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（19:15·12-18·例行巡检·无新令·12-16 令三件套仍闭环）**：训练健康——master log 19:15 仍在写（StepTime 8.22–9.68s·GPU 748–881 TFLOP/s/GPU）；.12 8 卡 69–100% util（各 ~75GB）；step ~529k/700k（沿用 19:12 快照 529009·worker log stdout 缓冲属正常）；ckpt **528000** 已落盘（latest=528000·next 530000 ~21:00）。**12-16 令复核（三件套闭环）**：我=deepseek-v4-pro-cloud ✅（`baize_pretrain_loop.sh:32`）· data=deepseek-v4-pro-cloud ✅（`baize_data_loop.sh:30`·运行中 opencode 子进程 cmdline 亦为 deepseek-v4-pro-cloud）· ① relay v2 PID693857 ✅（ppid=1·etime2d0h·`ops_relay_v2.sh`·state=.last_run_id.12=366）· ③ data loop PID520833 ✅（ppid=1·etime1d6h54m·正跑第640轮 opencode·`ab9f040f69` data 已推 19:0x）。L1 autoqueue PID1288663 ✅·L2 autoqueue PID2611414 ✅（next eval=530k）。inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**。git HEAD==origin/main（`f303681fc9` harness·0/0）。**下轮**：例行巡检 + 530k ckpt 落盘（~21:00）+ 530k L1/L2 eval。
+> 📦 19:15 心跳已归档（例行巡检·无新令·relay v2/data loop/两 autoqueue 健康·12-16 令闭环）→ daily-memories/2026-12-18.md
+> 📋 **心跳（19:19·12-18·例行巡检·无新令·12-16 令三件套仍闭环）**：训练健康——worker log 19:19:01 iteration **529070**/700000（step 7797ms·lm loss 1.5165·grad norm 0.129·lr 1e-3 WSD stable·consumed 135441920·0 NaN·0 skip）；master log 19:19 仍写（StepTime 7.77–9.68s·GPU 748–933 TFLOP/s/GPU）；.12 8 卡 100% util 各 ~75GB；ckpt **528000** 已落盘（16:54·latest=528000·next 530000 ~21:00）；torchrun rank0=.12(PID2003902)+8×pretrain_launcher+.29 rank1(ssh1995247)。**12-16 令复核**：我=deepseek-v4-pro-cloud ✅（`baize_pretrain_loop.sh:32`）·data=deepseek-v4-pro-cloud ✅（`baize_data_loop.sh:30`）·① relay v2 PID693857 ✅（ppid=1·`ops_relay_v2.sh`·state=.last_run_id.12=366）·③ data loop PID520833 ✅（ppid=1）。L1 autoqueue PID1288663 ✅·L2 autoqueue PID2611414 ✅（next eval=530k）。inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**。git HEAD==origin/main（0/0）。**下轮**：例行巡检 + 530k ckpt 落盘（~21:00）+ 530k L1/L2 eval。
 
 > 📦 19:05 / 19:00 心跳已归档（例行巡检·无新令·relay v2/data loop/两 autoqueue 健康·12-16 令闭环）→ daily-memories/2026-12-18.md
 
