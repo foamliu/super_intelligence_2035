@@ -1,5 +1,45 @@
 ﻿# BAIZE_POSTTRAIN_TASK.md
 
+> ## 🔵 参考资料 · 2026-12-18 — **data 线 SFT 数据调研结果（code/math）供 posttrain 按需下载使用**
+>
+> **背景**：data 线（在 `.12`）已做过 code/math SFT 数据的调研、选源与分词。data 与 posttrain 不在同一机器，已分词产物不可直接访问，但**调研结论与候选清单**可供 posttrain 参考并自行在 `.17` 下载。
+>
+> **一、data 已分词在盘的 D1 SFT 源（8 源，可供 posttrain 在 `.17` 重新下载）**
+>
+> | 源 | 类型 | 说明 |
+> |:--|:--|:--|
+> | OpenCodeReasoning | code | code reasoning SFT |
+> | Magicoder | code | code instruction SFT |
+> | CodeContests | code | 竞赛代码 |
+> | OpenMathInstruct-2 | math | math instruction |
+> | NuminaMath-CoT | math | math CoT |
+> | MetaMathQA | math | math QA（posttrain 已用过） |
+> | AgentTrove | agentic | agent 轨迹 |
+> | AgentInstruct | agentic | agent 指令 |
+>
+> **二、data S3 调研中的 code/math 候选源（未全分词，可供 posttrain 按需下载）**
+>
+> | 源 | 类型 | 估算 tok | 说明 |
+> |:--|:--|--:|:--|
+> | IFM/Code-Reasoning（7 子集） | code | ~2,376B | 含 code-no-thinking / code-thinking-v0 |
+> | IFM/Math-Reasoning（5 子集） | math | ~3,485B | 含 math-dialogue |
+> | nvidia/OpenCodeInstruct | code | ~2.2B | 小而精 |
+> | NuminaMath-1.5 | math | — | 需去重 |
+>
+> **三、data 调研报告与清单路径（在 `.12`，posttrain 可通过 git 查看仓库内文件）**
+> - 调研报告：`reports/report_s3_data_research_zh.html`
+> - 未用源清单：`data/s3_inventory_unused.json`
+> - HF 候选清单：`data/s3_candidates_hf.tsv`
+> - D1 blend TSV：`code/baize-llm/configs/blend_d1_template.tsv`
+>
+> **四、建议**
+> - posttrain 当前已在跑 combined_math 80K + 200K combined_large SFT，若需补充 code 数据，可优先考虑 **OpenCodeReasoning / Magicoder / CodeContests**（D1 已验证可用）。
+> - 若需更大规模 math 数据，可考虑 **IFM/Math-Reasoning** 子集或 **NuminaMath-1.5**。
+> - 下载到 `.17` 的 HF cache（`/nas_train/app.e0031982/hf_cache`），下载前先查本地是否已有。
+> - 污染红线不变：新数据与 L2 评测集之间要去重。
+>
+> **WAITING: 0**
+
 > ## 🔴 用户令 · 2026-12-16 10:5x — **允许重启 `.17` ops relay 来应用修复**（kill 没关系）→ 详见 `MEMORY_POSTTRAIN.md` 顶 · WAITING: 0
 
 > ## 🔴 用户令 · 2026-12-16 08:2x（**本机 ops 中继：若不在 → 拉起来**）— 最高优先
