@@ -29,9 +29,9 @@
 
 WAITING: 0
 
-> ✅ **第688轮 · 例行巡检（状态无变化，S2 iteration ~530420/700000）**：① ops relay v2 PID 693857 ppid=1 健康（`ops_relay_v2.sh`，无重复副本）② S2 训练健康（rank-0 `.12` torchrun PID 2003902 + workers 2011677-2011684 `pretrain_launcher.py --arch mamba2 --train-iters 700000 --fp8-recipe blockwise --attention-backend flash --lr-decay-style WSD --seed 1234`；pretrain wake 22:26 记 iteration **530420**/700000、ckpt **530000**✅ `hf_iter_530000`✅、530k L1/L2 eval 运行中、next 532k）③ cimi MCP = 健康（前轮真调返回真实云结果，本轮无重调必要）④ 1-bit 下载完好（`/nas_inference/app.e0031982/unsloth_DeepSeek-V4.1-Flash-1214-GGUF/` 0 `.incomplete`）⑤ inbox RUN_ID=366 无 data 新令（`.last_run_id`=366，inbox.md mtime 2026-12-12_08:55 未变）⑥ S3 分词 0 实际进程仍暂停（用户令 Dec9 等 S2 完成 ~2027-01-03；`pgrep` 无 tokeniz/build_tokenized 进程）⑦ disk /nas_inference 40%(28T free) /nas_user 81%(22T) /nas_train 90%(23T) ⑧ git HEAD==origin/main behind 0（别线 posttrain/vision/harness 在途文件未碰）。**设 WAITING:0**。
+> ✅ **第689轮 · 例行巡检（状态无变化，S2 iteration ~530k+/700000）**：① ops relay v2 PID 693857 ppid=1 健康（`ops_relay_v2.sh`，无重复副本）② S2 训练健康（rank-0 `.12` torchrun PID 2003902 + workers 2011677-2011684 + `.29` rank-1 经 ssh PID 1995247，`pretrain_launcher.py --arch mamba2 --train-iters 700000 --fp8-recipe blockwise --attention-backend flash --lr-decay-style WSD --seed 1234`；`hf_iter_530000`✅ 最新、next 532k）③ cimi MCP = 健康（本轮真调 `cimi_search` 返回 RequestId `d182ae33-a635-4714-925f-c55a538b8f7d` 真实云结果非 error，命中 AIDB/IT之家/AI邮报/网易等多篇，佐证 UD-IQ1_S=233GB·Engram 110.6GB·1-bit 128GB RAM·91.2% 精度；⚠️ `.29:8090` SSE 端口现 connection refused，但 `.29` 上 MCP 进程已迁 `research_fastmcp/main.py` PID 3062081 ppid=1 etime 13d 在跑，MCP 通道正常）④ 1-bit 下载完好（`/nas_inference/app.e0031982/unsloth_DeepSeek-V4.1-Flash-1214-GGUF/` 0 `.incomplete`）⑤ inbox RUN_ID=366 无 data 新令（`.last_run_id`=366，inbox.md mtime 2026-12-12_08:55 未变）⑥ S3 分词 0 实际进程仍暂停（用户令 Dec9 等 S2 完成 ~2027-01-03；`pgrep` 无 tokeniz/build_tokenized 进程）⑦ disk /nas_inference 40%(28T free) /nas_user 81%(22T) /nas_train 90%(23T) ⑧ git HEAD==origin/main behind 0（别线 posttrain/vision/harness 在途文件未碰）。**设 WAITING:0**。
 
-> 📦 第686/687轮例行巡检原文（状态无变化）已归档 `daily-memories-data/2026-12-18.md`。
+> 📦 第686/687/688轮例行巡检原文（状态无变化）已归档 `daily-memories-data/2026-12-18.md`。
 
 > 📦 第680/681/684轮例行巡检原文（状态均无变化）已归档 `daily-memories-data/2026-12-18.md`。
 
@@ -92,9 +92,9 @@ WAITING: 0
 > 📦 §2026-12-06 21:3x（部署 120-shard cursor JSON）✅ 完成；§2026-12-06 用户三问已答；§2026-12-02 用户令三项放行 ✅；§2026-11-30 用户令（D1+D2 计划书维护）→ 详情均归档 ARCHIVE/daily。
 
 ```
-PHASE:        用户令 09:4x ✅ 全部交付（cimi 健康 / 1-bit 233GB 下载完成 / CPU 测速 0.8/0.4 t/s）；S3 分词仍暂停（第688轮巡检无变化）
+PHASE:        用户令 09:4x ✅ 全部交付（cimi 健康 / 1-bit 233GB 下载完成 / CPU 测速 0.8/0.4 t/s）；S3 分词仍暂停（第689轮巡检无变化）
   已完成:       cimi MCP 健康 · 1-bit UD-IQ1_S 下载完成(≈233GB·0 .incomplete) · llama.cpp CPU 测速完成(prompt 0.8/gen 0.4 t/s·峰值RSS 28.6GB) · S3 调研报告 · D1+D2全部完成 · S3部分分词(4源~473.3B/1.5T=31.5%) · 本线模型切 deepseek-v4-pro-cloud · ops relay v2 健康(PID 693857)
-      当前动作:     Dec18(第688轮) 例行巡检（状态无变化, S2 iteration ~530420/700000）。S2 训练健康(rank-0 .12 torchrun PID 2003902 + workers 2011677-2011684 pretrain_launcher.py --arch mamba2 --train-iters 700000 --fp8-recipe blockwise --lr-decay-style WSD --seed 1234, ckpt 530000✅ hf_iter_530000✅, next 532k)；ops relay v2 PID 693857 健康；1-bit 下载完好(0 .incomplete)；inbox RUN_ID=366 无 data 新令；S3 分词 0 实际进程仍暂停(用户令 Dec9 等 S2 完成)。
+      当前动作:     Dec18(第689轮) 例行巡检（状态无变化, S2 iteration ~530k+/700000）。S2 训练健康(rank-0 .12 torchrun PID 2003902 + workers 2011677-2011684 + .29 rank-1 ssh PID 1995247 pretrain_launcher.py --arch mamba2 --train-iters 700000 --fp8-recipe blockwise --lr-decay-style WSD --seed 1234, hf_iter_530000✅, next 532k)；ops relay v2 PID 693857 健康；1-bit 下载完好(0 .incomplete)；cimi MCP 健康(真调 cimi_search 返回真实云结果；.29:8090 SSE 端口现 refused 但 MCP 进程已迁 research_fastmcp/main.py PID 3062081 13d 在跑)；inbox RUN_ID=366 无 data 新令；S3 分词 0 实际进程仍暂停(用户令 Dec9 等 S2 完成)。
       下一步:       无立即任务。S3 分词等 S2 训练完成(~2027-01-03)后恢复；等待新 ops 令。WAITING:0(60s 短睡)。
          阻塞:         无（S3 暂停属等 S2 完成的排期等待，非本线异步任务 running，故 WAITING:0）。
 ERROR_COUNT:  0
