@@ -1,5 +1,23 @@
 # BAIZE_HARNESS_TASK.md
 
+> ## 🔴 用户令 · 2026-12-19 — **按计划重跑 TerminalBench 2.1（6×89，doubao-pro，enableBash 修复后）**
+>
+> **用户原话**：「安排 harness 按计划重跑」。
+>
+> **背景**：TB 2.1 首轮 6×89 已收口（`1214_doubao_tb6x89`，报告 `run/harness/reports/report_terminalbench_6x89_1214_doubao_tb6x89_zh.html`）。RCA（`ARCHIVE_OPERATOR_HARNESS.md` L7005–7019）结论：**zhulong-none 低分 = harness 缺陷（TB 容器内 zhulong 无命令工具），非能力失败**；`enableBash` 修复后重跑另计（依赖 SWE 收口）。
+> 前序链路（`MEMORY_HARNESS.md` L75）：`全部 SWE-bench 收口 → 翻 fork act enableBash→true → 重跑 TB 6×89 → eval 重出数`。
+>
+> **现在执行**：
+> 1. **翻 enableBash**：从 SWE-bench 收口判据看是否已满足「全部 SWE-bench 收口」；**未满足也要先做 enableBash 修复本身与 canary**，SWE 未收口时按「错峰」并行（不抢 key/内存），SWE 收口后立即放量。翻完把「enableBash 修复 = 已落盘（文件/commit）」写清。
+> 2. **起 TB 2.1 重跑**（新 run_tag，带日期前缀，如 `1219_doubao_tb6x89`；沿用 `launch_terminalbench_6x89_any_model.sh` + `eval_terminalbench_6x89.sh`，端口 9150–9155，**模型 doubao-seed-2.0-pro-cloud**，**6 臂与 SWE-bench 6×500 同构**：arm0/1 zhulong 无policy low/medium、arm2/3 zhulong-policy low/medium、arm4 cline-patched medium、arm5 qiming N/A，**89 题**）。
+>    - **先 canary**（每臂 1 题，确认 TB 容器内 zhulong 有命令工具 / 能跑 bash）→ canary 干净再放全量。
+>    - **首轮产物保全**：`1214_doubao_tb6x89` 保持只读不动；新 run_tag 隔离 trace/predictions。
+> 3. **eval + 出报告**：按 `eval_terminalbench_6x89.sh` 出数，`reports/report_terminalbench_6x89_<new run_tag>_zh.html`（沿用精简模板）；报告列「首轮 4.5%/5.6% → 重跑 X%/Y%」对照，并标注「首轮为 harness 缺陷（RCA 已收口），重跑为修复后口径」。
+> 4. **记录**：`MEMORY_HARNESS.md` 顶部 `TB 6x89:` 行 + `daily-memories-harness/2026-12-19.md` + `experiment_registry.json` 加一条（`run_tag`/`n_cases=89`/`note=enableBash 修复后重跑`）。
+> 5. **判据**：① enableBash 修复有落盘证据；② 新 run_tag 的 canary 证据（每臂 1 题）；③ 89 题全量（dedup/valid ≤ 89）；④ 重跑 Pass@1 有对照表；⑤ 首轮产物未被覆盖。
+>
+> **WAITING: 0（立即执行）**。
+
 > ## 🔴 用户令 · 2026-12-18 — **排查 1213 deepseek qiming 臂(arm5) Pass@1 25.8% 低分根因 + 修口径 + 重跑假 patch**
 >
 > **来源**：用户质疑「1213 qiming arm5 仅 25.8%，远低于 arm0-4 的 61.4~63.6%，是否 infra？」运维已初查（下方线索），**结论=疑似 infra（0-token 假 patch），要求 harness 逐题拿证据确认并处置**。
