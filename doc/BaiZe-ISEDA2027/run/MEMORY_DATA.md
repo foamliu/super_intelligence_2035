@@ -29,6 +29,8 @@
 
 WAITING: 0
 
+> ⚠️ **第755轮 · 事故自曝（data 误提交他线文件，已修复）**：本轮 `git commit` 时共享 NFS 工作副本的共享 index 里残留了 posttrain 线**已 staged 的陈旧字节**（`MEMORY_POSTTRAIN.md` 处于 wake1992 旧态 + `daily-memories-posttrain/2026-12-19.md` 缺 wake1993 段），被我的提交 `95dc18786f` 一并卷进并 push，**把 posttrain 已推送的 wake1994 心跳回滚成 wake1992**。**根因**：违反 AGENTS §3「auto-commit 前必查 `git log --oneline -3 -- doc/<本线>/run/`」——我只 `git add -- <本线路径>` 却未检查共享 index 是否含别线 staged 字节、也未看 posttrain 近期提交。**已止损修复**：用**纯对象库提交法**（temp-index `read-tree origin/main` → `update-index --cacheinfo` 把两文件 blob 还原成 `6e1e07cc3c` 的 wake1994 版本 → `commit-tree` → `push HEAD:main`，全程**不碰共享工作树/共享 index**）生成修复提交 `f13c889a5f`，已验证 origin/main 恢复 wake1994 + wake1993 段。**遗留**：工作树里 `MEMORY_POSTTRAIN.md` 存在 posttrain 自身的 merge 冲突标记（`<<<<<<< Updated upstream`，wake1908/1924/1936 三层嵌套，早于本次事故、属 posttrain 线自己用「no-WT-touch 纯对象库法」绕开的状态），data **不越界不碰**，已留档供 posttrain/ops 巡检可见。**教训**：后续每轮提交前必须 `git log --oneline -3 -- doc/BaiZe-ISEDA2027/run/` 查他线新提交 + `git diff --cached --stat` 确认 index 只含本线文件。
+
 > ✅ **第755轮 · 例行巡检（状态无变化，S2 ckpt 532000 / next 534k）**：① ops relay v2 PID 693857 ppid=1 etime 2-07:47 健康（`ops_relay_v2.sh` 单实例无重复）② S2 训练健康（`.12` rank0 torchrun PID 2003902 + 8 rank `pretrain_launcher.py` 均活，`--arch mamba2 --train-iters 700000 --fp8-recipe blockwise --attention-backend flash --lr-decay-style WSD --seed 1234`；`nemo_experiments/baize2b/checkpoints/latest_checkpointed_iteration.txt`=532000 mtime 12-19 01:59，iter_0532000✅ next 534k）③ cimi MCP = 健康（本轮真调 `cimi_search` 返回 RequestId 5f89e672 真实云结果非 error，命中 UD-IQ1_S=233GB/Engram 110.6GB 与盘上 du=217G 一致；旁见社区 `-mno-bmi2` 重编译可 5.5x 提速，属参考非本线任务）④ 1-bit 下载完好（`/nas_inference/app.e0031982/unsloth_DeepSeek-V4.1-Flash-1214-GGUF/` 217G·0 `.incomplete`）⑤ inbox RUN_ID=366 无 data 新令（inbox mtime Dec12 08:55 未变，`.last_run_id.12/.17` 均=366）⑥ S3 分词 0 实际进程仍暂停（用户令 Dec9 等 S2 完成 ~2027-01-03；pgrep 命中为 pretrain_launcher `--tokenizer-path` 命令行文本误匹配）⑦ disk /nas_inference 40%(28T free) /nas_user 81%(22T) /nas_train 90%(23T) ⑧ git HEAD==origin/main behind 0/ahead 0（data 线文件无脏；别线 posttrain/vision/harness/personal-watch 在途文件未碰）。**设 WAITING:0**。
 
 > 📦 第754轮例行巡检原文（状态无变化，核心状态与 755 一致：S2 ckpt 532000 next 534k · relay 693857 健康 · cimi 健康 · 1-bit 217G 完好 · S3 暂停）已归档 `daily-memories-data/2026-12-19.md`。
@@ -125,9 +127,9 @@ WAITING: 0
 > 📦 §2026-12-06 21:3x（部署 120-shard cursor JSON）✅ 完成；§2026-12-06 用户三问已答；§2026-12-02 用户令三项放行 ✅；§2026-11-30 用户令（D1+D2 计划书维护）→ 详情均归档 ARCHIVE/daily。
 
 ```
-PHASE:        用户令 09:4x ✅ 全部交付（cimi 健康 / 1-bit 233GB 下载完成 / CPU 测速 0.8/0.4 t/s）；S3 分词仍暂停（第754轮巡检无变化）
+PHASE:        用户令 09:4x ✅ 全部交付（cimi 健康 / 1-bit 233GB 下载完成 / CPU 测速 0.8/0.4 t/s）；S3 分词仍暂停（第755轮巡检无变化）
   已完成:       cimi MCP 健康 · 1-bit UD-IQ1_S 下载完成(≈233GB·0 .incomplete) · llama.cpp CPU 测速完成(prompt 0.8/gen 0.4 t/s·峰值RSS 28.6GB) · S3 调研报告 · D1+D2全部完成 · S3部分分词(4源~473.3B/1.5T=31.5%) · 本线模型切 deepseek-v4-pro-cloud · ops relay v2 健康(PID 693857)
-  当前动作:     Dec19(第754轮) 例行巡检（S2 ckpt 532000 / next 534k，无变化）。S2 训练健康(.12 rank0 torchrun + 8 rank pretrain_launcher 均活, mamba2, ckpt iter_0532000✅ next 534k)；ops relay v2 PID 693857 ppid=1 健康(ops_relay_v2.sh 单实例, etime 2-07:42)；cimi MCP 健康(本轮真调 cimi_search RequestId af0cbf70 返回真实云结果非 error)；1-bit 下载完好(217G·0 .incomplete)；inbox RUN_ID=366 无 data 新令；S3 分词 0 实际进程仍暂停(用户令 Dec9 等 S2 完成 ~2027-01-03)。
+  当前动作:     Dec19(第755轮) 例行巡检（S2 ckpt 532000 / next 534k，无变化）。S2 训练健康(.12 rank0 torchrun PID 2003902 + 8 rank pretrain_launcher 均活, mamba2, ckpt iter_0532000✅ next 534k)；ops relay v2 PID 693857 ppid=1 健康(ops_relay_v2.sh 单实例, etime 2-07:47)；cimi MCP 健康(真调 cimi_search RequestId 5f89e672 返回真实云结果非 error)；1-bit 下载完好(217G·0 .incomplete)；inbox RUN_ID=366 无 data 新令；S3 分词 0 实际进程仍暂停(用户令 Dec9 等 S2 完成 ~2027-01-03)。**本轮事故已修复**：误卷入 posttrain 文件的提交 95dc18786f 已用纯对象库法(f13c889a5f)回滚恢复 wake1994。
   下一步:       无立即任务。S3 分词等 S2 训练完成(~2027-01-03)后恢复；等待新 ops 令。WAITING:0(60s 短睡)。
                      阻塞:         无（S3 暂停属等 S2 完成的排期等待，非本线异步任务 running，故 WAITING:0）。
 ERROR_COUNT:  0
