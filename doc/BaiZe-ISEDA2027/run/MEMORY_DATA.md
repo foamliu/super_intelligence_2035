@@ -29,7 +29,7 @@
 
 WAITING: 0
 
-> ✅ **第815轮 · 例行巡检（2026-12-19 07:1x · S2 ckpt 534000 / next 536k；状态无变化）**：① ops relay v2 PID 693857 ppid=1 健康（单实例，`ops_relay_v2.sh`）② S2 训练健康（torchrun rank0 PID 2003902 + rank1 ssh 1995247 + launcher 2011677 均活，9src/120shard，mamba2/fp8 blockwise/WSD/--train-iters 700000；checkpoints/ 270 iter，latest ckpt `iter_0534000` next 536k）③ cimi MCP 健康（本轮真调 `cimi_search` 返回真实云结果非 error，RequestId b88b9a9a，网易/IT之家/AI邮报等）④ 1-bit UD-IQ1_S 完好·217G·0 `.incomplete`（`/nas_inference/app.e0031982/unsloth_DeepSeek-V4.1-Flash-1214-GGUF/`）⑤ inbox mtime Dec12 未变、RUN 366、无 data 新令 ⑥ S3 分词 0 实际进程仍暂停（用户令 Dec9 等 S2 完成 ~2027-01-03）⑦ disk /nas_inference 40%(28T) /nas_user 81%(22T) /nas_train 90%(23T) ⑧ git fetch 后 data 线文件无脏，共享树他线在途改动（不碰）。**设 WAITING:0**。
+> ✅ **第816轮 · 例行巡检（2026-12-19 07:2x · S2 ckpt 534000 / next 536k；状态无变化）**：① ops relay v2 PID 693857 ppid=1 健康（单实例，`ops_relay_v2.sh`）② S2 训练健康（rank0 pt_elastic PID 2003902 + rank1 ssh 1995247 + worker python3.10 2011677 均活 etime 12d，8×GPU 100%/95-96% util·75GB/卡，9src/120shard，latest ckpt `iter_0534000` 267 iter next 536k）③ cimi MCP 健康（本轮真调 `cimi_search` 返回真实云结果非 error，RequestId 07d7b1c0，IT之家/AIDB/GitHub/cldnavi 等）④ 1-bit UD-IQ1_S 完好·217G·0 `.incomplete`（`/nas_inference/app.e0031982/unsloth_DeepSeek-V4.1-Flash-1214-GGUF/`）⑤ inbox mtime Dec12 未变、RUN 366/366、无 data 新令 ⑥ S3 分词 0 实际进程仍暂停（用户令 Dec9 等 S2 完成 ~2027-01-03）⑦ disk /nas_inference 40%(28T) /nas_user 81%(22T) /nas_train 90%(23T) ⑧ git fetch 后 data 线文件无脏，共享树他线在途改动（MEMORY_POSTTRAIN/VISION、harness submodule、l2_eval 删除，均不碰）。**设 WAITING:0**。
 > 📦 第790~814轮例行巡检原文（状态均无变化）已归档 `daily-memories-data/2026-12-19.md`。核心状态一致：S2 ckpt 532000→534000 next 536k · ops relay v2 PID 693857 ppid=1 健康（单实例）· cimi MCP 健康 · 1-bit UD-IQ1_S 217G 完好 · S3 分词暂停（用户令 Dec9 等 S2 完成 ~2027-01-03）。
 
 > 📦 第342~789轮例行巡检原文（状态均无变化）已归档 `daily-memories-data/2026-12-18.md` + `daily-memories-data/2026-12-19.md`。核心状态一致：S2 ckpt 530000→532000 next 532k→534k · ops relay v2 PID 693857 ppid=1 健康（单实例）· cimi MCP 健康 · 1-bit UD-IQ1_S 217G 完好 · S3 分词暂停（用户令 Dec9 等 S2 完成 ~2027-01-03）。
@@ -90,7 +90,7 @@ WAITING: 0
 ```
 PHASE:        用户令 09:4x ✅ 全部交付（cimi 健康 / 1-bit 233GB 下载完成 / CPU 测速 0.8/0.4 t/s）；S3 分词仍暂停（第815轮巡检，状态无变化）
   已完成:       cimi MCP 健康(cimi_search ✅ / cimi_fetch ✅) · 1-bit UD-IQ1_S 下载完成(≈233GB·0 .incomplete) · llama.cpp CPU 测速完成(prompt 0.8/gen 0.4 t/s·峰值RSS 28.6GB) · S3 调研报告 · D1+D2全部完成 · S3部分分词(4源~473.3B/1.5T=31.5%) · 本线模型切 deepseek-v4-pro-cloud · ops relay v2 健康(PID 693857)
-    当前动作:     Dec19(第815轮) 例行巡检（S2 ckpt 534000 / next 536k）。S2 训练健康(.12 torchrun 2003902 rank0 + rank1 ssh 1995247 + launcher 2011677 均活, 9src/120shard, mamba2/fp8 blockwise/WSD/--train-iters 700000, checkpoints/ 270 iter latest iter_0534000✅ next 536k)；ops relay v2 PID 693857 ppid=1 健康(单实例)；cimi MCP 健康(cimi_search RequestId b88b9a9a 真实云结果)；1-bit 下载完好(UD-IQ1_S·217G·0 .incomplete)；inbox mtime Dec12 未变无 data 新令；S3 分词 0 进程仍暂停(等 S2 完成 ~2027-01-03)。git fetch 后 data 线文件无脏，共享树他线在途改动(不碰)。
+    当前动作:     Dec19(第816轮) 例行巡检（S2 ckpt 534000 / next 536k）。S2 训练健康(rank0 pt_elastic 2003902 + rank1 ssh 1995247 + worker 2011677 均活 etime 12d, 8×GPU 100%, latest iter_0534000 267 iter next 536k)；ops relay v2 PID 693857 ppid=1 健康(单实例)；cimi MCP 健康(cimi_search RequestId 07d7b1c0 真实云结果)；1-bit 下载完好(UD-IQ1_S·217G·0 .incomplete)；inbox mtime Dec12 未变无 data 新令；S3 分词 0 进程仍暂停(等 S2 完成 ~2027-01-03)。git fetch 后 data 线文件无脏，共享树他线在途改动(不碰)。
    下一步:       无立即任务。S3 分词等 S2 训练完成(~2027-01-03)后恢复；等待新 ops 令。WAITING:0(60s 短睡)。
                          阻塞:         无（S3 暂停属等 S2 完成的排期等待，非本线异步任务 running，故 WAITING:0）。
  ERROR_COUNT:  0
