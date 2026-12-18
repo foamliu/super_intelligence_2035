@@ -1,5 +1,26 @@
 # BAIZE_HARNESS_TASK.md
 
+> ## 🔴 用户令 · 2026-12-18 — **排查 1213 deepseek qiming 臂(arm5) Pass@1 25.8% 低分根因 + 修口径 + 重跑假 patch**
+>
+> **来源**：用户质疑「1213 qiming arm5 仅 25.8%，远低于 arm0-4 的 61.4~63.6%，是否 infra？」运维已初查（下方线索），**结论=疑似 infra（0-token 假 patch），要求 harness 逐题拿证据确认并处置**。
+>
+> **一、已核实线索（别重复，去验证+补证据）**
+> 1. **319/500(63.8%) case 是 0-token 静默失败**：`input_tokens=0 / n_api_calls=0`（模型 API 完全没被调用）却 `has_patch=true`。
+> 2. **假 patch 形态**：这些 case 的 `model_patch` = `Subproject commit <sha>` 的 git submodule 占位（如 `diff --git a/alibi-detect ... +Subproject commit 98b73a88...`），不是 issue 修复。
+> 3. **时间聚类**：284/319 集中在 **12-14**（deepseek key 错误、空 body 403 期，12-15 才换 key `...785e`）；余 12-15(9)/12-16(18)/12-17(8)。
+> 4. **真实能力**：有 token 的 181 case → resolved 126/181=**69.6%**（与 arm0-4 同档）；0-token 的 319 case 仅 3/319=0.9%。
+> 5. 证据：`run/harness/reports/ablation_6way_deepseek_v4_pro_500_1213_deepseek6x500_summary.json`（usage_info 的 input_tokens=0 项）、`swebench_verified_full/predictions_ablate_arm5_1213_deepseek6x500/qiming__*.json`（Subproject 占位）、`.../logs/evaluation/verified_full_ablate_arm5_1213_deepseek6x500/results.json`。
+>
+> **二、要求 harness 做（逐题拿证据，不猜）**
+> 1. **确认根因**：扫 arm5 全部 500 个 `qiming__*.json`，统计 `input_tokens=0` 且 patch 含 `Subproject commit` 的 case 数（对齐 319/284）；查 `logs_deepseek_pro/arm5_qiming_1213_deepseek6x500.log` 确认这些 case 当时的报错（403/空 body/超时）。
+> 2. **修判定口径**：补一条——`model_patch 非空` 但 `total_tokens=0` ⇒ 判 **infra 失败**（不是有效、不是能力失败）。这是对用户令 12-14「`model_patch 空 且 total_tokens=0 ⇒ infra`」的补漏（现在是「非空但 0-token」漏判）。
+> 3. **重跑 284 个假 patch**（12-14 key 错误期 0-token case）：新 key resume 补跑，不重跑已有效的 181 case；重跑后 qiming 臂重出 Pass@1。
+> 4. **回写**：排查结论 + 口径改动 + 重跑数 + 新 Pass@1 → `daily-memories-harness/2026-12-18.md` + `MEMORY_HARNESS.md` 心跳。
+>
+> **判据**：① 每结论带落盘路径；② 给「重跑前 25.8% → 重跑后 X%」对照；③ 口径改动后 arm0-4 不受影响（若也有 0-token 一并标记）。
+>
+> **WAITING: 0（立即执行）**。
+
 > ## 🔴 用户令 · 2026-12-17 — **补一份各评测组收口 ETA（基于实测速度，🚫 不许拍脑袋）**
 >
 > **来源**：用户问「harness 评测有没有 ETA？难道遥遥无期了吗？」——当前 `MEMORY_HARNESS.md` 只有各臂文件数快照、**无 ETA**。要求 harness 本轮补出**可核验 ETA**。
@@ -18,39 +39,7 @@
 > ## 🔴 用户令 · 2026-12-16 08:2x — **本机 ops 中继：若不在 → 拉起来**（详见 `MEMORY_HARNESS.md` 顶部）
 > 做法见 `MEMORY_HARNESS.md` 顶部一行 · **WAITING: 0**
 
-### 🔴 运维指令（2026-12-15 · **最新·最高优先**）· **TB 2.1 `zhulong-none` 4.5%/5.6% 低分可疑 → 必须先 RCA 确认是否真能力失败**
-
-> 来源：用户质疑「TB 6×89 的 zhulong-none 分数太低不正常，failure 是否确定是能力不足而非 infra/429？」运维已做初步核查（下方），**结论 = 不能认定是能力失败**，要求 harness 逐题排查确认。
-
-**一、已核实的部分（不要再重复这些）**
-1. **429 可排除**：TB 6×89 的 92 个 infra 异常 = `AgentTimeoutError(900s)=51` + `VerifierTimeoutError=21` + `RuntimeError=20`（arm0-5 分布 19/18/8/11/16/20），**无任何 429/quota/rate-limit**；TB 用 doubao key，`adaptive current=3 clean, 429total=0`。429 风暴在 1213 组 deepseek 与其他 SWE-bench 组，与 TB 无关。
-2. **`cap_fail` 的判据很弱**（`count_tb_progress.py`）：`exception_info is None` 且 `verifier_result.reward == 0.0`。它只证明「判分 0 分且未抛异常」，**不能证明「模型能力不行」** —— agent 没干有效活 / CLI 静默失败 / auth 未生效 / 工具没调起 都会落在 cap_fail。
-3. **跨 benchmark 对照显示异常**（同一 6 臂、同一模型 doubao-seed-2.0-pro-cloud）：
-   - SWE-bench Verified 500（`reports/ablation_6way_doubao_pro_500_1211_doubao6x500_summary.json`）：`zhulong-none-low` **58.0%**、`zhulong-none-medium` **62.8%**，与 `zhulong-policy`（61.0% / 63.4%）、`cline-patched` 65.2% 基本同档。
-   - TB 2.1 89（`reports/report_terminalbench_6x89_1214_doubao_tb6x89_zh.html`）：`none-low` **4.5%**、`none-medium` **5.6%**，policy 19.1% / 23.6%，cline-patched 25.8%，qiming 25.8%。none 掉 53–57pp（其余臂掉 21–42pp）。
-   - McNemar：`none-low vs policy-low b=14 c=1 p=0.0010`；`none-medium vs policy-medium b=16 c=0 p<0.0001`（policy 对、none 错 14–16 题，反向 0–1 题）。
-   - 注意 `policy` 臂（`zhulong_policy.py`）= agent-policy-engine **fail-closed 限制插件**（tool 白名单 + 仅允许 WORKDIR 下 `.sh` 的 bash-runner），**是加限制不是加能力** —— 受限臂反而高 4–5 倍，方向上更像 none 臂在 TB 容器里被某个配置/环境差异绊住。
-4. **报告口径问题**：`eval_terminalbench_6x89.sh` 里 `exc` 仍写入 `matrix=0`、分母固定 89 ⇒ 报告写的 4.5%/5.6% 是 `4/89`、`5/89`（含 infra），但 tldr 文案写「infra 单列不计入 Pass@1」，**文案与实现不一致**。按非 infra 分母：4/70=5.7%、5/71=7.0%、17/81=21.0%、21/78=26.9%、23/73=31.5%、23/69=33.3%。
-
-**二、要求 harness 排查（逐题、拿证据，不要猜）**
-1. **抽查 arm0/arm1 的 cap_fail（arm0=66 / arm1=66）**：逐题读 `result.json` + trial log / agent stdout+stderr（`terminalbench/jobs_arm*_1214_doubao_tb6x89/<full_round>/<task>/`），统计「有 `run_result` 事件 / 有 tool calls / stdout 为空 / 无模型调用 / auth 或 CLI 报错」的分布。若成批出现「0 工具调用 / 静默失败 / rc=0 无动作」⇒ 判 **harness 问题**（修后重跑），不得计入能力。
-2. **同题对照**：取 McNemar 里「none 错、policy 对」的那 14–16 题，对比两侧 agent log（tool 调用数、耗时、token、报错、是否真在容器里执行过命令）。
-3. **查 `verifier_result is None` 的题**：eval 脚本把它们记 0 但不入异常表（`count_tb_progress.py` 归 infra）；确认这部分是不是被错记成 cap_fail。
-4. **对照 TB 适配器 vs SWE-bench 两条 none 路径的差异**（看到的风险点，需逐条验证）：
-   - SWE-bench `run_single.py: run_zhulong` 会 `_seed_cline_data_dir(data_dir)` 并重写 `globalState.json` / `settings/providers.json` / `settings/models.json` 指向 per-arm gw_proxy（持久 data_dir 已有 settings）；
-   - TB `terminalbench/agents/zhulong.py` 用容器内 **`/tmp/zhulong_tb_data` 全新 data-dir**，只跑一次 `zhulong auth -p openai-compatible -k … -m … -b <per-arm gw_proxy>`，之后直接 `bun run … --data-dir …`，**无播种、无 settings 校验**；
-   - policy 臂额外设 `CLINE_DIR=/opt/cline_policy_home` + `CLINE_REQUIRED_PLUGINS=agent-policy-engine` + `CLINE_AGENT_POLICY_PATH`（`zhulong_policy.py` L131-135）—— 该挂载目录除插件外是否还带 settings/skills/配置 = 潜在混淆变量；
-   - 需查：`zhulong auth` 写的配置是否被 CLI 实际读到（provider 名 `openai-compatible` 与 providers.json 是否一致）；`/tmp/zhulong_tb_data` 是否跨 trial 隔离/可写；`--thinking low/medium` 是否真生效。
-5. **修 `eval_terminalbench_6x89.sh` 口径**：同时输出 `pass/89` 与 `pass/(89−infra)`，文案与实现对齐；重出报告。
-6. **定 92 道 `AgentTimeoutError(900s)` 的超时口径**（能力 vs infra）—— 在 RCA 结论里一并给出。
-7. **回写**：排查结论（修/不修、改了什么、是否重跑）写进 `daily-memories-harness/<date>.md` + `MEMORY_HARNESS.md` 心跳。
-
-**三、判据与处置**
-- 结论必须带**逐题证据**（日志路径 / 命令输出 / 统计数字），不能只给推断；
-- **RCA 结论出来前**，报告里 `zhulong-none-low` / `zhulong-none-medium` 的 TB 数字标 **`suspect / pending RCA`**，**不得**用于「有/无 policy 的消融结论」或「模型能力」结论；
-- 若查实为 harness 问题 ⇒ 修复后重跑再出数；若查实确为（对比 policy 臂同一题的 agent 行为）能力差异 ⇒ 在报告里写明判定依据。
-
-**WAITING: 0（立即执行——先做本 RCA，再继续 1213/4 组常规巡检）**。
+> 📦 运维指令（2026-12-15 · TB 2.1 zhulong-none RCA）· ✅ 已收口 → 原文见 ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-18」节。**结论保留**：TB zhulong-none 低分 = harness 缺陷（TB 容器内 zhulong 无命令工具），非能力失败；enableBash 修复后重跑另计（依赖 SWE 收口）。
 
 ---
 

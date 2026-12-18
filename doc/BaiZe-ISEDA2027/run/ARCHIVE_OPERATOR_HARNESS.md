@@ -7000,3 +7000,22 @@ checkpoint 会接着已完成的题继续，不会重跑。
 **WAITING: 0（立即执行）**。顺序：停 10×500 → 改脚本 → commit+push → canary → 放 6×500 全量。
 
 ---
+
+
+### [归档 2026-12-18] 运维指令（2026-12-15 · TB 2.1 zhulong-none RCA）· ✅ 已收口（原文搬移，腾任务书体积）
+
+> 来源：用户质疑「TB 6×89 的 zhulong-none 分数太低不正常，failure 是否确定是能力不足而非 infra/429？」运维已做初步核查，**结论 = 不能认定是能力失败**，要求 harness 逐题排查确认。
+
+**一、已核实的部分（不要再重复这些）**
+1. **429 可排除**：TB 6×89 的 92 个 infra 异常 = `AgentTimeoutError(900s)=51` + `VerifierTimeoutError=21` + `RuntimeError=20`（arm0-5 分布 19/18/8/11/16/20），**无任何 429/quota/rate-limit**；TB 用 doubao key，`adaptive current=3 clean, 429total=0`。
+2. **`cap_fail` 判据弱**：`exception_info is None` 且 `verifier_result.reward == 0.0`，只证明「判分 0 分且未抛异常」，不能证明能力不行。
+3. **跨 benchmark 对照异常**（同一 6 臂、同一模型 doubao）：SWE-bench 500 `none-low 58.0% / none-medium 62.8%` 与 policy（61.0/63.4）、cline-patched 65.2 同档；TB 2.1 89 `none-low 4.5% / none-medium 5.6%`，policy 19.1/23.6、cline-patched 25.8、qiming 25.8。McNemar：none vs policy b=14 c=1 p=0.0010（low）、b=16 c=0 p<0.0001（medium）。policy=加限制不加能力，受限臂反而高 4–5 倍 ⇒ 更像 none 臂在 TB 容器里被配置/环境差异绊住。
+4. **报告口径**：`eval_terminalbench_6x89.sh` 里 `exc` 写 `matrix=0`、分母固定 89 ⇒ 4.5%/5.6% 是 4/89、5/89（含 infra），tldr 文案却说「infra 单列不计入」；按非 infra 分母 4/70=5.7%、5/71=7.0%、17/81=21.0%、21/78=26.9%、23/73=31.5%、23/69=33.3%。
+
+**二、要求排查（逐题拿证据）**：抽查 arm0/1 cap_fail、同题对照 none vs policy 的 14–16 题、查 verifier_result is None、对照 TB 适配器 vs SWE-bench 两条 none 路径差异（TB 用 /tmp/zhulong_tb_data 全新 data-dir 无播种无 settings 校验）、修 eval 口径、定 92 道 AgentTimeoutError 口径、回写 daily+MEMORY。
+
+**三、判据**：结论带逐题证据；RCA 出来前 TB none 数字标 suspect/pending RCA；查实 harness 问题⇒修后重跑，能力差异⇒写明依据。
+
+**✅ 最终结论（RCA 已收口）**：TB 6×89 zhulong-none 低分 = **harness 缺陷（TB 容器内 zhulong 无命令工具）**，非能力失败。后续 enableBash 修复后重跑另计（依赖 SWE 收口）。
+
+---
