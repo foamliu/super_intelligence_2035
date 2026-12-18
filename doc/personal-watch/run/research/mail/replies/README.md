@@ -296,3 +296,10 @@
 - IMAP 只读复核：`IMAP4_SSL('imap.yeah.net',993)` + `~/.hr_smtp`（未打印）+ `select readonly` + `BODY.PEEK`；INBOX **115**（与 r452 一致、无增；`SINCE 17-Dec-2026`=5、`SINCE 18-Dec-2026`=3 即 msg113 Epic 营销 + msg114 Saltzer 婉拒已记 + msg115 Medium 营销）⇒ **0 新实质回信、0 新退信**。
 - 补偿轮 0 变更，不重复发信；发信仍 **378**（今日 4/12）；累计（378）：实质回信 **20 封 / 19 人 ≈5.29%** + 婉拒 **3**（Weinberger · Kernighan · Saltzer）→ 回复合计 **23 封 / 21 人 ≈6.08%**（23/378）；退信 27、无应答(>14d) 32、未到期 **295** ⇒ 20+3+1+27+32+295=378 ✔。
 - 本轮无新增摘录文件。
+
+## r453 增量（2026-12-18 18:0x · 18:00 时窗 · 回信 0 新 · 发信 +1 → 379）
+
+- IMAP 只读复核：`IMAP4_SSL('imap.yeah.net',993)` + `~/.hr_smtp`（未打印）+ `select readonly` + `BODY.PEEK`；INBOX **115**（与 r452 一致、无增；`SINCE 17-Dec-2026`=5、`SINCE 18-Dec-2026`=3 即 msg113 Epic 营销 + msg114 Saltzer 婉拒已记 + msg115 Medium 营销）⇒ **0 新实质回信、0 新退信**。
+- 本轮发信 +1 → **379**（#381 Barton P. Miller / 经典 #959 An Empirical Study of the Reliability of UNIX Utilities，英文 173 词，`bart@cs.wisc.edu` A 级，`SENT OK 18:04:19`；今日 5/12）。
+- 累计（379）：实质回信 **20 封 / 19 人 ≈5.28%** + 婉拒 **3**（Weinberger · Kernighan · Saltzer）→ 回复合计 **23 封 / 21 人 ≈6.07%**（23/379）；退信 27、无应答(>14d) 32、未到期 **296**（#381 +1）⇒ 20+3+1+27+32+296=379 ✔。
+- 本轮无新增摘录文件。

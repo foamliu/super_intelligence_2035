@@ -6,6 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-18 18:0x · r453 · 18:00 时窗）**：作者 **1359** 人（编号最大 **1359**，本轮 **+14**：#957 Spectre → **Jann Horn · Anders Fogh · Daniel Genkin · Daniel Gruss · Werner Haas · Mike Hamburg · Moritz Lipp · Stefan Mangard · Thomas Prescher · Michael Schwarz · Yuval Yarom**（11；论文时 Google Project Zero / G DATA / UPenn+UMD / TU Graz / Cyberus / Rambus / U Adelaide+Data61〔PDF 首页〕；无 A 级明文现行页 ⇒ 只建档；Paul C. Kocher #869 已存增补 #957）/ #958 Union-Find → Robert Endre Tarjan #1083 已存增补 #958（同作者已发信 #355 ⇒ 不重复发信；0 新作者）/ #959 Fuzz → **Barton P. Miller**（论文时 UW–Madison；`bart@cs.wisc.edu` A 级：官方 contact 页 `200` / 7,756 B 明文 `send email to "bart" at the cs.wisc.edu server` + PDF 首页 `bart @ cs.wisc.edu` 双源，**已发信 #381**）· **Lars Fredriksen** · **Bryan So**（论文时 UW–Madison；只建档）；X 已核验 **252**（+0））· 已发信 **379**（本轮 **+1**：**#381 Barton P. Miller**〔#959 Fuzz，英文 173 词，`bart@cs.wisc.edu` A 级，`SENT OK 18:04:19`；今日 **5/12**〕）· 实质回信 **20 封 / 19 人**（发出口径 20/379 ≈**5.28%**；IMAP 只读 INBOX **115**，无增；`SINCE 18-Dec-2026`=3 均非回复〔113 Epic / 114 Saltzer 已记婉拒 / 115 Medium〕⇒ **0 新实质回信、0 新退信**）· 婉拒 **3** · 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **296**（#381 +1）⇒ 20+3+1+27+32+296=**379** ✔；回复合计（实质+婉拒）**23 封 / 21 人 ≈6.07%**（23/379）
+
 > **当前计数（2026-12-18 15:0x · r452 · 15:00 时窗）**：作者 **1345** 人（编号最大 **1345**，本轮 **+14**：#954 PBFT → **Miguel Castro**（论文时 MIT LCS；OpenAlex 现记 Microsoft (UK)/OpenAI (US)；PDF 仅 1999 旧 `castro@lcs.mit.edu`、无 A 级明文现行页 ⇒ 只建档）/ #955 DP-SGD → **Andy Chu** · **H. Brendan McMahan** · **Ilya Mironov** · **Kunal Talwar** · **Li Zhang**（论文时 Google〔PDF〕；均无 A 级明文现行页 ⇒ 只建档；同名 Li Zhang OpenAlex 合并异常不采信；Abadi #1154 / Goodfellow #98 已存增补）/ #956 WAS 纠删码 → **Cheng Huang** · **Huseyin Simitci** · **Yikang Xu** · **Aaron Ogus** · **Brad Calder** · **Parikshit Gopalan** · **Jin Li** · **Sergey Yekhanin**（论文时 Microsoft Corporation〔PDF〕；均无 A 级明文现行页 ⇒ 只建档；Cheng Huang/Yikang Xu/Jin Li 同名合并异常不采信；Liskov #1130 已存增补 #954）；X 已核验 **252**（+0））· 已发信 **378**（本轮 **+0**；今日 **4/12**；新经典作者无 A 级明文现行页 ⇒ 守「发得对」不猜地址）· 实质回信 **20 封 / 19 人**（发出口径 20/378 ≈**5.29%**；IMAP 只读 INBOX **115**，较 r451 的 114 +1 为 msg115 Medium 营销；`SINCE 18-Dec-2026`=3 均非回复〔113 Epic / 114 Saltzer 已记婉拒 / 115 Medium〕⇒ **0 新实质回信、0 新退信**）· 婉拒 **3** · 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **295** ⇒ 20+3+1+27+32+295=**378** ✔；回复合计（实质+婉拒）**23 封 / 21 人 ≈6.08%**（23/378）
 
 > **当前计数（2026-12-18 12:0x · r451 · 12:00 时窗）**：作者 **1331** 人（编号最大 **1331**，本轮 **+8**：#951 HDFS → 4 位新作者（Konstantin V. Shvachko · Hairong Kuang · Sanjay Radia · Robert Chansler，论文时 Yahoo!；无 A 级明文现行页（PDF 仅 2010 旧 `@Yahoo-Inc.com`；Radia GitHub `https://github.com/sradia` `200` / 143,697 B 无明文）⇒ 只建档）/ #952 SMO → John C. Platt（论文时 Microsoft Research；现 Google〔OpenAlex〕；Google Research profile `https://research.google/people/johnplatt/` `200` / 290,698 B 无明文、`johnplatt.com` `200` / 114 B 无明文，PDF 仅 1998 旧 `jplatt@microsoft.com` ⇒ 只建档）/ #953 Matrix Factorization → Yehuda Koren（论文时 Yahoo Research；现 Google〔OpenAlex〕；旧站点不可读、Google Research profile `404`，PDF 仅 2009 旧 `yehuda@yahoo-inc.com` ⇒ 只建档）· Robert Bell（论文时 AT&T Labs—Research；PDF 无明文；⚠️ OpenAlex 同名 `Robert M. Bell` 为 UCL 学者，不混）· Chris Volinsky（论文时 AT&T Labs—Research；PDF 仅 2009 旧 `volinsky@research.att.com` ⇒ 只建档）；X 已核验 **252**（+0））· 已发信 **378**（本轮 **+0**：新经典作者均无 A 级明文现行页 ⇒ 守「发得对」不猜地址；今日 **4/12**）· 实质回信 **20 封 / 19 人**（20/378 ≈**5.29%**；IMAP 只读 INBOX **114**〔较 r450 的 113 +1：msg114 = Saltzer 回信（#350，**婉拒**）〕⇒ **0 新实质回信、0 新退信；+1 婉拒**）· 婉拒 **3** · 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **295** ⇒ 20+3+1+27+32+295=**378** ✔；回复合计（实质+婉拒）**23 封 / 21 人 ≈6.08%**（23/378）
@@ -11908,12 +11910,12 @@
 |:--|:--|
 | 姓名 | Paul C. Kocher（`语言=英文(判据=英语姓名族属+美国机构)`） |
 | 机构 | **Cryptography Research**（DPA 论文时；后被 Rambus 收购，现职未逐字核） |
-| 代表论文 | Differential Power Analysis（CRYPTO '99，**#807**，一作） |
+| 代表论文 | Spectre Attacks: Exploiting Speculative Execution（**#957**，IEEE S&P 2019 pp.1–19，2019，一作，共 12 作者；论文时 Independent） · Differential Power Analysis（CRYPTO '99，**#807**，一作） |
 | 邮箱 | 未找到（无本机可访问的官方明文邮箱 ⇒ 不猜） |
 | 主页 | 未找到（不猜） |
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪**（只建档） |
-| 备注 | 价值点：**侧信道攻击 / 密码硬件安全** → serves **designflow / data / harness**。 |
+| 备注 | 价值点：**侧信道攻击 / 密码硬件安全 / 推测执行侧信道（Spectre）** → serves **designflow / data / harness / pretrain / vision**。 |
 
 ### 870. Joshua S. Jaffe（待跟踪（只建档））
 
@@ -14689,7 +14691,7 @@
 |:--|:--|
 | 姓名 | Robert Endre Tarjan（`语言=英文(判据=英语姓名族属 + 美国机构；已发信 #355)`） |
 | 机构 | **Princeton University** Department of Computer Science（James S. McDonnell Distinguished University Professor of Computer Science；个人页 `https://www.cs.princeton.edu/~ret/` `HTTP 200` / 1,269 B + 官方人物页 `200` / 134,318 B，2026-12-16 核验） |
-| 代表论文 | Depth-First Search and Linear Graph Algorithms（**#898**，SIAM J. Comput. 1(2):146–160，1972，独著） · Fibonacci Heaps and Their Uses in Improved Network Optimization Algorithms（**#903**，JACM 34(3):596–615，1987，二作；同论文已发 Fredman #358） |
+| 代表论文 | Depth-First Search and Linear Graph Algorithms（**#898**，SIAM J. Comput. 1(2):146–160，1972，独著） · Fibonacci Heaps and Their Uses in Improved Network Optimization Algorithms（**#903**，JACM 34(3):596–615，1987，二作；同论文已发 Fredman #358） · Efficiency of a Good But Not Linear Set Union Algorithm（**#958**，JACM 22(2):215–225，1975，独著；同作者已发信 #355 ⇒ 不重复发信） |
 | 邮箱 | **`ret@cs.princeton.edu`** / **A 级**（个人页明文 + Princeton CS 官方人物页 `mailto:` 双源，2026-12-16 核验；已发信 #355，`SENT OK 06:11:49`） |
 | 主页 | <https://www.cs.princeton.edu/~ret/>（`200` / 1,269 B，2026-12-16） |
 | X 账号 | 未找到 X（页面无本人 X 外链，仅校方账号 ⇒ 不猜） |
@@ -18101,3 +18103,185 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**纠删码 / 编码理论 / 局部重建码 LRC** → serves **data / zhulong / harness / pretrain**。 |
+
+### 1346. Jann Horn（待跟踪（只建档）· Spectre 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jann Horn（`语言=英文(判据=姓名族属不明确 + 德国/安全研究机构 ⇒ 英文兜底；未发信)`） |
+| 机构 | 论文时 **Google Project Zero**〔PDF 首页〕 |
+| 代表论文 | Spectre Attacks: Exploiting Speculative Execution（**#957**，IEEE S&P 2019 pp. 1–19，2019，二作，共 12 作者） |
+| 邮箱 | 无 A 级明文现行页 ⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**硬件安全 / 漏洞研究 / 推测执行侧信道** → serves **harness / designflow / pretrain / vision**。 |
+
+### 1347. Anders Fogh（待跟踪（只建档）· Spectre 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Anders Fogh（`语言=英文(判据=姓名族属不明确 + 丹麦/德国安全机构 ⇒ 英文兜底；未发信)`） |
+| 机构 | 论文时 **G DATA Advanced Analytics**〔PDF 首页〕 |
+| 代表论文 | Spectre Attacks: Exploiting Speculative Execution（**#957**，IEEE S&P 2019 pp. 1–19，2019，三作，共 12 作者） |
+| 邮箱 | 无 A 级明文现行页 ⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**硬件安全 / 侧信道 / 漏洞分析** → serves **harness / designflow / vision**。 |
+
+### 1348. Daniel Genkin（待跟踪（只建档）· Spectre 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Daniel Genkin（`语言=英文(判据=英语/希伯来姓名族属不明确 + 美国机构 ⇒ 英文兜底；未发信)`） |
+| 机构 | 论文时 **University of Pennsylvania and University of Maryland**〔PDF 首页〕 |
+| 代表论文 | Spectre Attacks: Exploiting Speculative Execution（**#957**，IEEE S&P 2019 pp. 1–19，2019，四作，共 12 作者） |
+| 邮箱 | 无 A 级明文现行页 ⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**侧信道攻击 / 硬件安全 / 密码实现安全** → serves **harness / designflow / pretrain / vision**。 |
+
+### 1349. Daniel Gruss（待跟踪（只建档）· Spectre 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Daniel Gruss（`语言=英文(判据=姓名族属不明确 + 奥地利机构 ⇒ 英文兜底；未发信)`） |
+| 机构 | 论文时 **Graz University of Technology**〔PDF 首页〕 |
+| 代表论文 | Spectre Attacks: Exploiting Speculative Execution（**#957**，IEEE S&P 2019 pp. 1–19，2019，五作，共 12 作者） |
+| 邮箱 | 无 A 级明文现行页 ⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**微架构侧信道 / 推测执行安全 / Meltdown-Spectre** → serves **harness / designflow / pretrain / vision**。 |
+
+### 1350. Werner Haas（待跟踪（只建档）· Spectre 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Werner Haas（`语言=英文(判据=德语姓名族属 + 德国机构 ⇒ 德/英兜底；未发信)`） |
+| 机构 | 论文时 **Cyberus Technology**〔PDF 首页〕 |
+| 代表论文 | Spectre Attacks: Exploiting Speculative Execution（**#957**，IEEE S&P 2019 pp. 1–19，2019，六作，共 12 作者） |
+| 邮箱 | 无 A 级明文现行页 ⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**虚拟化 / 处理器微架构安全** → serves **harness / designflow**。 |
+
+### 1351. Mike Hamburg（待跟踪（只建档）· Spectre 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mike Hamburg（`语言=英文(判据=英语姓名族属 + 美国机构 ⇒ 英文；未发信)`） |
+| 机构 | 论文时 **Rambus, Cryptography Research Division**〔PDF 首页〕 |
+| 代表论文 | Spectre Attacks: Exploiting Speculative Execution（**#957**，IEEE S&P 2019 pp. 1–19，2019，七作，共 12 作者） |
+| 邮箱 | 无 A 级明文现行页 ⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**密码实现 / 侧信道 / 安全工程** → serves **harness / designflow**。 |
+
+### 1352. Moritz Lipp（待跟踪（只建档）· Spectre 八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Moritz Lipp（`语言=英文(判据=姓名族属不明确 + 奥地利机构 ⇒ 英文兜底；未发信)`） |
+| 机构 | 论文时 **Graz University of Technology**〔PDF 首页〕 |
+| 代表论文 | Spectre Attacks: Exploiting Speculative Execution（**#957**，IEEE S&P 2019 pp. 1–19，2019，八作，共 12 作者） |
+| 邮箱 | 无 A 级明文现行页 ⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**微架构侧信道 / 推测执行安全** → serves **harness / designflow / pretrain / vision**。 |
+
+### 1353. Stefan Mangard（待跟踪（只建档）· Spectre 九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Stefan Mangard（`语言=英文(判据=姓名族属不明确 + 奥地利机构 ⇒ 英文兜底；未发信)`） |
+| 机构 | 论文时 **Graz University of Technology**〔PDF 首页〕 |
+| 代表论文 | Spectre Attacks: Exploiting Speculative Execution（**#957**，IEEE S&P 2019 pp. 1–19，2019，九作，共 12 作者） |
+| 邮箱 | 无 A 级明文现行页 ⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**侧信道分析 / 硬件安全 / 密码工程** → serves **harness / designflow / vision**。 |
+
+### 1354. Thomas Prescher（待跟踪（只建档）· Spectre 十作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Thomas Prescher（`语言=英文(判据=姓名族属不明确 + 德国机构 ⇒ 英文兜底；未发信)`） |
+| 机构 | 论文时 **Cyberus Technology**〔PDF 首页〕 |
+| 代表论文 | Spectre Attacks: Exploiting Speculative Execution（**#957**，IEEE S&P 2019 pp. 1–19，2019，十作，共 12 作者） |
+| 邮箱 | 无 A 级明文现行页 ⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**虚拟化 / 处理器微架构安全** → serves **harness / designflow**。 |
+
+### 1355. Michael Schwarz（待跟踪（只建档）· Spectre 十一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Michael Schwarz（`语言=英文(判据=姓名族属不明确 + 奥地利机构 ⇒ 英文兜底；未发信)`） |
+| 机构 | 论文时 **Graz University of Technology**〔PDF 首页〕 |
+| 代表论文 | Spectre Attacks: Exploiting Speculative Execution（**#957**，IEEE S&P 2019 pp. 1–19，2019，十一作，共 12 作者） |
+| 邮箱 | 无 A 级明文现行页 ⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**微架构侧信道 / 浏览器与处理器安全** → serves **harness / designflow / vision**。 |
+
+### 1356. Yuval Yarom（待跟踪（只建档）· Spectre 十二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yuval Yarom（`语言=英文(判据=希伯来姓名族属不明确 + 澳大利亚机构 ⇒ 英文兜底；未发信)`） |
+| 机构 | 论文时 **University of Adelaide and Data61**〔PDF 首页〕 |
+| 代表论文 | Spectre Attacks: Exploiting Speculative Execution（**#957**，IEEE S&P 2019 pp. 1–19，2019，十二作/末位，共 12 作者） |
+| 邮箱 | 无 A 级明文现行页 ⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**缓存侧信道 / 微架构安全** → serves **harness / designflow / vision**。 |
+
+### 1357. Barton P. Miller（已发信 #381 · UNIX 工具随机输入 fuzzing）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Barton P. Miller（`语言=英文(判据=英语姓名族属 + 美国机构；已发信 #381)`） |
+| 机构 | **University of Wisconsin–Madison**〔OpenAlex / 论文时〕 |
+| 代表论文 | An Empirical Study of the Reliability of UNIX Utilities（**#959**，CACM 33(12):32–44，1990-12，一作，共 3 作者） |
+| 邮箱 | **`bart@cs.wisc.edu`** / **A 级**（官方 contact 页 <https://pages.cs.wisc.edu/~bart/includes/contact.html> `HTTP 200` / 7,756 B 明文 `send email to "bart" at the cs.wisc.edu server` + 论文 PDF 首页 `bart @ cs.wisc.edu` 双源，2026-12-18 18:0x 核验；已发信 #381，`SENT OK 18:04:19`） |
+| 主页 | <https://pages.cs.wisc.edu/~bart/>（contact 页 `200` / 7,756 B，2026-12-18） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **已发信**（#381，2026-12-18 18:04:19；待回信，未到期） |
+| 备注 | 价值点：**fuzzing / 软件可靠性与安全 / 随机输入测试 / 失败分类** → serves **harness / designflow / data / zhulong**。 |
+
+### 1358. Lars Fredriksen（待跟踪（只建档）· Fuzz 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Lars Fredriksen（`语言=英文(判据=北欧姓名族属不明确 + 美国机构 ⇒ 英文兜底；未发信)`） |
+| 机构 | 论文时 **University of Wisconsin–Madison**〔OpenAlex〕（PDF 首页联系写作 `L.Fredriksen@att.com`） |
+| 代表论文 | An Empirical Study of the Reliability of UNIX Utilities（**#959**，CACM 33(12):32–44，1990-12，二作，共 3 作者） |
+| 邮箱 | 无 A 级明文现行页 ⇒ 只建档、不猜（PDF 旧 @att.com 不用于联系） |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**软件可靠性 / 自动化测试** → serves **harness / designflow**。 |
+
+### 1359. Bryan So（待跟踪（只建档）· Fuzz 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Bryan So（`语言=英文(判据=姓名族属不明确 + 美国机构 ⇒ 英文兜底；未发信)`） |
+| 机构 | 论文时 **University of Wisconsin–Madison**〔OpenAlex〕（PDF 首页联系写作 `so@cs.wisc.edu`〔1990 旧址，未核现行〕） |
+| 代表论文 | An Empirical Study of the Reliability of UNIX Utilities（**#959**，CACM 33(12):32–44，1990-12，三作/末位，共 3 作者） |
+| 邮箱 | 无 A 级明文现行页 ⇒ 只建档、不猜（PDF 旧 @cs.wisc.edu 不用于联系） |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**软件可靠性 / 随机输入测试** → serves **harness / designflow**。 |
