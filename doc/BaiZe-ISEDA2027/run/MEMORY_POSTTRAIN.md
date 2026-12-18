@@ -3,9 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [04:25] **wake2005 · raw_metamath gsm8k=22.0%(最佳!)· grpo_g6 gsm8k 仍跑· combined_large SFT step6150(50.2%)· GPU4/6 空闲· 无新令**：relay **3859513** 活（~1d16h）；ops inbox mtime 12-12 09:36（RUN 366 未变·无新令）；git `0 0` 对齐。① **raw_metamath gsm8k ✅ DONE=22.0%**(22/100, 04:20 落盘, **十一 ckpt 中最佳 GSM8K**·+11pp vs base 11.0%·raw 格式无 chat_template 对 base ckpt 更友好)；**math 运行中**(PID 3015389, wait_raw_sft_then_l2 PID 2336923 自动起·后续 humaneval→mbpp→bbh→mmlu 串行)；② **grpo_g6 gsm8k** PID 2918143 活（~1h25m·dir 仍空·ETA~1.5h）；wait_grpo_g6_then_l2 PID 2885561 活；③ **combined_large 200K SFT** PID 1632592 GPU5 活（~21h·step **6150/12244**(50.2%,epoch 2/2,loss=0.27-0.59,12.3s/step,ETA~20.8h~01:10 12-20)）；④ vision GPU7 6.2GB 活。GPU0-3=root/GPU4=0/GPU5=41GB@100%/GPU6=0/GPU7=vision。**十一 ckpt L2 总表已闭**（最佳 sft_real_math 27.0 vs MiniCPM5-2B 58.5 目标线·合成 RL 全负迁移·见下快照）。**下一步**：等 raw_metamath 后续 5 集 + grpo_g6 gsm8k 出→聚合 13 ckpt 总表；combined_large 完(~21h)起 L2 eval；GPU4/6 空闲但多臂已证 plateau~27%（瓶颈=base iter480k 中间 ckpt）→待 combined_large L2 出后定下一臂。
+> [04:33] **wake2006 · 心跳·combined_large step6200(50.6%)· 两 L2 eval 仍跑 dir 空· 无新令**：relay **3859513** 活；ops inbox mtime 12-12 09:36（RUN 366·无新令）；git `0 0` 对齐。① **raw_metamath L2 math** PID 3015389 活（04:20 起·13min·dir 空·Mamba2 ref fallback 慢 ETA~4h）；② **grpo_g6 L2 gsm8k** PID 2918143 活（02:55 起·1h38m·dir 空·ETA~1h）；③ **combined_large 200K SFT** PID 1632592 GPU5 step **6200/12244**(50.6%,epoch 2/2,loss=0.33,12.3s/step,ETA~20.6h~01:10 12-20)；④ vision GPU7 6.2GB 活。GPU4=0/GPU5=41GB@100%/GPU6=311MB(空闲)/GPU7=vision。**十一 ckpt L2 总表已闭**（最佳 sft_real_math 27.0 vs MiniCPM5-2B 58.5·合成 RL 全负迁移）。**下一步**：等两 L2 eval 出→聚合 13 ckpt 总表；combined_large 完(~20.6h)起 L2 eval；GPU4/6 空闲但多臂已证 plateau~27%（瓶颈=base iter480k）→待 combined_large L2 出后定下一臂。
 
-> 📦 **wake2002–2004（2026-12-19 03:50~04:05 · 心跳 · 已归档）**→ 要点：combined_large 5950→6050 / 两 gsm8k 仍跑 dir 空 / 无新令。
+> 📦 **wake2002–2005（2026-12-19 03:50~04:25 · 心跳 · 已归档）**→ 要点：combined_large 5950→6150 / raw_metamath gsm8k DONE=22.0% / 两 L2 eval 仍跑 / 无新令。
 
 > [03:16] **wake2000 · combined_math 6/6 闭(l2_avg=26.8)· 两 L2 gsm8k 仍跑· combined_large 5825· GPU4/6 空闲**：relay **3859513** 活；ops inbox 无新令（RUN 366，mtime 12-12）；git `0 0` 对齐。① **combined_math L2 ✅ 6/6 闭**(03:09)：gsm8k=21/math=13/humaneval=35/mbpp=8/bbh=61/mmlu=23 ⇒ **l2_avg=26.8**（+3.3pp vs base，tied 4th，已入 `rl_baize2b_l2_summary.json`）；② **raw_metamath gsm8k** PID 2885650 运行 3h26m（dir 仍空，Mamba2 ref fallback 极慢，gsm8k 100 题 CPU ~4-5h，ETA~30-90min）；③ **grpo_g6 gsm8k** PID 2918143 运行 1h14m（dir 空，ETA~3h）；wait_raw_sft_then_l2 PID 2336923 活 / wait_grpo_g6_then_l2 PID 2885561 活；④ **combined_large 200K SFT (PID 1632592 GPU5)** step **5825/12244**(47.6%,epoch 1/2,loss=0.27-0.60,12.3s/step,ETA~22h~01:15 12-20)；⑤ vision VQA server GPU7 活（6.2GB）。**十一 ckpt L2 总表已闭**（见下快照）：最佳=sft_real_math(_code)=27.0(+3.5pp)，全部远低于 MiniCPM5-2B 58.5 目标线；合成 RL(sft_coldstart/grpo_g8/dapo) 全负迁移。GPU4=0/GPU5=41GB@100%/GPU6=0/GPU7=6.2GB。**下一步**：等 raw_metamath + grpo_g6 L2 gsm8k 出→继续后续 5 集；combined_large SFT 完(~01:15 12-20)起 L2 eval。
 
@@ -118,7 +118,7 @@ WAITING: 0
 |:--:|:--|:--|
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
 | 4 | 空闲（raw SFT DONE；raw_metamath L2 math CPU 运行中 PID 3015389） | ✅ 空闲 |
-| 5 | combined_large 200K SFT (PID 1632592) step 6150/12244 (50.2%, epoch 2/2) | ✅ 训练中 |
+| 5 | combined_large 200K SFT (PID 1632592) step 6200/12244 (50.6%, epoch 2/2) | ✅ 训练中 |
 | 6 | GRPO g6 ✅ DONE (step 200/200) → 已释放；grpo_g6 L2 gsm8k CPU 运行中 PID 2918143 | ✅ 空闲 |
 | 7 | vision VQA (PID 3949169=6.2GB + 2887591=4.5GB) | ✅ vision 在用 |
 
