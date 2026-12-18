@@ -303,3 +303,10 @@
 - 本轮发信 +1 → **379**（#381 Barton P. Miller / 经典 #959 An Empirical Study of the Reliability of UNIX Utilities，英文 173 词，`bart@cs.wisc.edu` A 级，`SENT OK 18:04:19`；今日 5/12）。
 - 累计（379）：实质回信 **20 封 / 19 人 ≈5.28%** + 婉拒 **3**（Weinberger · Kernighan · Saltzer）→ 回复合计 **23 封 / 21 人 ≈6.07%**（23/379）；退信 27、无应答(>14d) 32、未到期 **296**（#381 +1）⇒ 20+3+1+27+32+296=379 ✔。
 - 本轮无新增摘录文件。
+
+## r454 增量（2026-12-18 21:0x · 回信 0 新）
+
+- IMAP 只读复核：`IMAP4_SSL('imap.yeah.net',993)` + `~/.hr_smtp`（未打印）+ `select readonly` + `BODY.PEEK`；INBOX **116**（较 r453 的 115 +1：msg116 = Ultralytics 营销 `Keeping up with Ultralytics!`，`18 Dec 2026 13:02:04 -0000`；`SINCE 17-Dec-2026`=6、`SINCE 18-Dec-2026`=4 即 msg113 Epic 营销 + msg114 Saltzer 婉拒已记 + msg115 Medium 营销 + msg116 Ultralytics 营销）⇒ **0 新实质回信、0 新退信**。
+- 本轮发信 +1 → **380**（#382 Jeannette M. Wing / 经典 #960 Linearizability，英文 173 词，`wing@columbia.edu` A 级 Columbia 官方页明文，`SENT OK 21:03:43`；今日 6/12）。
+- 累计（380）：实质回信 **20 封 / 19 人 ≈5.26%** + 婉拒 **3**（Weinberger · Kernighan · Saltzer）→ 回复合计 **23 封 / 21 人 ≈6.05%**（23/380）；退信 27、无应答(>14d) 32、未到期 **297**（#382 +1）⇒ 20+3+1+27+32+297=380 ✔。
+- 本轮无新增摘录文件。

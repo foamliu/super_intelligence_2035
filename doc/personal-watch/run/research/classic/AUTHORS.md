@@ -6,6 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-18 21:0x · r454 · 21:00 时窗）**：作者 **1367** 人（编号最大 **1367**，本轮 **+8**：#960 Linearizability → **Maurice P. Herlihy**（论文时 CMU〔PDF 首页 / OpenAlex〕；现 Brown University〔官方页 `https://cs.brown.edu/~mph/` `200` / 63,950 B 无明文邮箱〕；无 A 级明文现行页 ⇒ 只建档；同论文已发 Wing ⇒ 不重复发信）· **Jeannette M. Wing**（论文时 CMU；现 Columbia University〔EVP for Research / Professor of CS；官方页 `https://www.cs.columbia.edu/~wing/` `200` / 7,891 B 明文 `wing@columbia.edu` + 另列 `wing@cs.cmu.edu` ⇒ A 级，**已发信 #382**〕）/ #961 Visualizing Data using t-SNE → **Laurens J. P. van der Maaten**（论文时 TiCC, Tilburg University〔PDF 首页〕；PDF 2008 旧邮箱 `lvdmaaten@gmail.com` 不核现行 ⇒ 只建档；同论文 Hinton #859 已存增补；Hinton 既往已发信 ⇒ 不重复发信）/ #962 A Critique of ANSI SQL Isolation Levels → **Hal Berenson · Phil Bernstein · Jim Melton · Elizabeth J. O'Neil · Patrick E. O'Neil**（5 新；论文时 Microsoft Corp. / Sybase Corp. / UMass/Boston〔PDF 首页〕；PDF 仅 1995 旧邮箱，无 A 级明文现行页 ⇒ 只建档；Jim Gray #1087 已存增补）；X 已核验 **252**（+0））· 已发信 **380**（本轮 **+1**：**#382 Jeannette M. Wing**〔#960 Linearizability，英文 173 词，`wing@columbia.edu` A 级，`SENT OK 21:03:43`；今日 **6/12**〕）· 实质回信 **20 封 / 19 人**（发出口径 20/380 ≈**5.26%**；IMAP 只读 INBOX **116**，较 r453 的 115 +1 为 msg116 Ultralytics 营销；`SINCE 18-Dec-2026`=4 均非回复〔113 Epic / 114 Saltzer 已记婉拒 / 115 Medium / 116 Ultralytics〕⇒ **0 新实质回信、0 新退信**）· 婉拒 **3** · 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **297**（#382 +1）⇒ 20+3+1+27+32+297=**380** ✔；回复合计（实质+婉拒）**23 封 / 21 人 ≈6.05%**（23/380）
+
 > **当前计数（2026-12-18 18:0x · r453 · 18:00 时窗）**：作者 **1359** 人（编号最大 **1359**，本轮 **+14**：#957 Spectre → **Jann Horn · Anders Fogh · Daniel Genkin · Daniel Gruss · Werner Haas · Mike Hamburg · Moritz Lipp · Stefan Mangard · Thomas Prescher · Michael Schwarz · Yuval Yarom**（11；论文时 Google Project Zero / G DATA / UPenn+UMD / TU Graz / Cyberus / Rambus / U Adelaide+Data61〔PDF 首页〕；无 A 级明文现行页 ⇒ 只建档；Paul C. Kocher #869 已存增补 #957）/ #958 Union-Find → Robert Endre Tarjan #1083 已存增补 #958（同作者已发信 #355 ⇒ 不重复发信；0 新作者）/ #959 Fuzz → **Barton P. Miller**（论文时 UW–Madison；`bart@cs.wisc.edu` A 级：官方 contact 页 `200` / 7,756 B 明文 `send email to "bart" at the cs.wisc.edu server` + PDF 首页 `bart @ cs.wisc.edu` 双源，**已发信 #381**）· **Lars Fredriksen** · **Bryan So**（论文时 UW–Madison；只建档）；X 已核验 **252**（+0））· 已发信 **379**（本轮 **+1**：**#381 Barton P. Miller**〔#959 Fuzz，英文 173 词，`bart@cs.wisc.edu` A 级，`SENT OK 18:04:19`；今日 **5/12**〕）· 实质回信 **20 封 / 19 人**（发出口径 20/379 ≈**5.28%**；IMAP 只读 INBOX **115**，无增；`SINCE 18-Dec-2026`=3 均非回复〔113 Epic / 114 Saltzer 已记婉拒 / 115 Medium〕⇒ **0 新实质回信、0 新退信**）· 婉拒 **3** · 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **296**（#381 +1）⇒ 20+3+1+27+32+296=**379** ✔；回复合计（实质+婉拒）**23 封 / 21 人 ≈6.07%**（23/379）
 
 > **当前计数（2026-12-18 15:0x · r452 · 15:00 时窗）**：作者 **1345** 人（编号最大 **1345**，本轮 **+14**：#954 PBFT → **Miguel Castro**（论文时 MIT LCS；OpenAlex 现记 Microsoft (UK)/OpenAI (US)；PDF 仅 1999 旧 `castro@lcs.mit.edu`、无 A 级明文现行页 ⇒ 只建档）/ #955 DP-SGD → **Andy Chu** · **H. Brendan McMahan** · **Ilya Mironov** · **Kunal Talwar** · **Li Zhang**（论文时 Google〔PDF〕；均无 A 级明文现行页 ⇒ 只建档；同名 Li Zhang OpenAlex 合并异常不采信；Abadi #1154 / Goodfellow #98 已存增补）/ #956 WAS 纠删码 → **Cheng Huang** · **Huseyin Simitci** · **Yikang Xu** · **Aaron Ogus** · **Brad Calder** · **Parikshit Gopalan** · **Jin Li** · **Sergey Yekhanin**（论文时 Microsoft Corporation〔PDF〕；均无 A 级明文现行页 ⇒ 只建档；Cheng Huang/Yikang Xu/Jin Li 同名合并异常不采信；Liskov #1130 已存增补 #954）；X 已核验 **252**（+0））· 已发信 **378**（本轮 **+0**；今日 **4/12**；新经典作者无 A 级明文现行页 ⇒ 守「发得对」不猜地址）· 实质回信 **20 封 / 19 人**（发出口径 20/378 ≈**5.29%**；IMAP 只读 INBOX **115**，较 r451 的 114 +1 为 msg115 Medium 营销；`SINCE 18-Dec-2026`=3 均非回复〔113 Epic / 114 Saltzer 已记婉拒 / 115 Medium〕⇒ **0 新实质回信、0 新退信**）· 婉拒 **3** · 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **295** ⇒ 20+3+1+27+32+295=**378** ✔；回复合计（实质+婉拒）**23 封 / 21 人 ≈6.08%**（23/378）
@@ -11780,7 +11782,7 @@
 |:--|:--|
 | 姓名 | Geoffrey E. Hinton（`语言=英文(判据=英美姓名族属 + Toronto)`） |
 | 机构 | Carnegie Mellon University（论文时）→ University of Toronto（现） |
-| 代表论文 | Learning Representations by Back-Propagating Errors（Nature 1986，**#803**，二作）；Adaptive Mixtures of Local Experts（**#906**，Neural Computation 1991，四作）；(2018) Turing Award / (2024) Nobel Physics |
+| 代表论文 | Learning Representations by Back-Propagating Errors（Nature 1986，**#803**，二作）；Adaptive Mixtures of Local Experts（**#906**，Neural Computation 1991，四作）；(2018) Turing Award / (2024) Nobel Physics；Visualizing Data using t-SNE（**#961**，JMLR 9:2579–2605，2008，二作/通讯） |
 | 邮箱 | 见 #91 旧档（`geoffrey.hinton@gmail.com`，主页规则还原）；本轮同论文 #906 已发一作 Jacobs ⇒ 不重复发 |
 | 主页 | 见 #91（<https://www.cs.toronto.edu/~hinton/>） |
 | X 账号 | 见 #91（`@geoffreyhinton`，已核） |
@@ -14743,7 +14745,7 @@
 |:--|:--|
 | 姓名 | James Nicholas Gray（Jim Gray；`语言=英文(判据=英语姓名族属 + 美国机构；只留史)`） |
 | 机构 | 论文时 **IBM Research**（OpenAlex 署名 IBM (United States)）；后 Tandem / DEC / Microsoft；1998 图灵奖 |
-| 代表论文 | The Notions of Consistency and Predicate Locks in a Database System（**#900**，CACM 19(11):624–633，1976，二作） |
+| 代表论文 | The Notions of Consistency and Predicate Locks in a Database System（**#900**，CACM 19(11):624–633，1976，二作）；A Critique of ANSI SQL Isolation Levels（**#962**，SIGMOD '95 pp.1–10，1995-06，三作） |
 | 邮箱 | 不适用（据 Wikipedia `200` / 242,336 B：1944-01-12 生，2007-01-28 失踪，2012-01-28 宣告死亡 ⇒ 只留史） |
 | 主页 | 不适用 |
 | X 账号 | 不适用 |
@@ -18285,3 +18287,107 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**软件可靠性 / 随机输入测试** → serves **harness / designflow**。 |
+
+### 1360. Maurice P. Herlihy（待跟踪（只建档）· Linearizability 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Maurice P. Herlihy（`语言=英文(判据=英语姓名族属 + 美国机构；未发信)`） |
+| 机构 | 论文时 **Carnegie Mellon University**〔PDF 首页 / OpenAlex〕；现 **Brown University**（本人页 <https://cs.brown.edu/~mph/> `HTTP 200` / 63,950 B，页内未检出明文邮箱） |
+| 代表论文 | Linearizability: A Correctness Condition for Concurrent Objects（**#960**，ACM TOPLAS 12(3):463–492，1990-07，一作，共 2 作者） |
+| 邮箱 | 无 A 级明文现行页 ⇒ 只建档、不猜（同论文已发二作 Wing #382 ⇒ 同论文 ≤1，不重复发） |
+| 主页 | <https://cs.brown.edu/~mph/>（`200` / 63,950 B，2026-12-18） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档；同论文已发 Wing #382）** |
+| 备注 | 价值点：**并发对象正确性 / linearizability / 局部性与非阻塞 / 多处理器算法** → serves **harness / designflow / zhulong / data**。 |
+
+### 1361. Jeannette M. Wing（已发信 #382 · Linearizability 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jeannette M. Wing（`语言=英文(判据=英语姓名族属 + 美国机构 Columbia；已发信 #382)`） |
+| 机构 | 论文时 **Carnegie Mellon University**〔PDF 首页 / OpenAlex〕；现 **Columbia University**（Executive Vice President for Research；Professor of Computer Science；Adjunct Professor at CMU〔官方页 2026-12-18〕） |
+| 代表论文 | Linearizability: A Correctness Condition for Concurrent Objects（**#960**，ACM TOPLAS 12(3):463–492，1990-07，二作，共 2 作者） |
+| 邮箱 | **`wing@columbia.edu`** / **A 级**（Columbia 官方个人页 <https://www.cs.columbia.edu/~wing/> `HTTP 200` / 7,891 B 明文 `Email: wing@columbia.edu`；另列 `wing@cs.cmu.edu`，2026-12-18 21:0x 核验；已发信 #382，`SENT OK 21:03:43`） |
+| 主页 | <https://www.cs.columbia.edu/~wing/>（`200` / 7,891 B，2026-12-18） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **已发信**（#382，2026-12-18 21:03:43；待回信，未到期） |
+| 备注 | 价值点：**并发正确性 / formal methods / 软件工程 / 可信计算** → serves **harness / designflow / zhulong**。 |
+
+### 1362. Laurens J. P. van der Maaten（待跟踪（只建档）· t-SNE 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Laurens J. P. van der Maaten（`语言=英文(判据=荷兰姓名族属 + 荷兰机构；未发信；若发信应用荷兰语称谓+英文正文)`） |
+| 机构 | 论文时 **TiCC, Tilburg University**（P.O. Box 90153, 5000 LE Tilburg, The Netherlands〔PDF 首页〕） |
+| 代表论文 | Visualizing Data using t-SNE（**#961**，JMLR 9:2579–2605，2008-11，一作，共 2 作者） |
+| 邮箱 | 无 A 级明文现行页 ⇒ 只建档、不猜（PDF 2008 旧 `lvdmaaten@gmail.com` 不用于联系） |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**t-SNE / 降维与可视化 / 表征学习** → serves **vision / zhulong / data / harness**。 |
+
+### 1363. Hal Berenson（待跟踪（只建档）· ANSI SQL 隔离级别批判一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hal Berenson（`语言=英文(判据=英语姓名族属 + 美国机构；未发信)`） |
+| 机构 | 论文时 **Microsoft Corp.**〔PDF 首页〕 |
+| 代表论文 | A Critique of ANSI SQL Isolation Levels（**#962**，SIGMOD '95 pp.1–10，1995-06，一作，共 6 作者） |
+| 邮箱 | 无 A 级明文现行页 ⇒ 只建档、不猜（PDF 1995 旧 `haroldb@microsoft.com` 不用于联系） |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**数据库隔离级别 / Snapshot Isolation / 事务处理** → serves **data / zhulong / harness / designflow**。 |
+
+### 1364. Phil Bernstein（待跟踪（只建档）· ANSI SQL 隔离级别批判二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Philip A. Bernstein / Phil Bernstein（`语言=英文(判据=英语姓名族属 + 美国机构；未发信)`） |
+| 机构 | 论文时 **Microsoft Corp.**〔PDF 首页 / OpenAlex〕 |
+| 代表论文 | A Critique of ANSI SQL Isolation Levels（**#962**，SIGMOD '95 pp.1–10，1995-06，二作，共 6 作者） |
+| 邮箱 | 无 A 级明文现行页 ⇒ 只建档、不猜（PDF 1995 旧 `philbe@microsoft.com` 不用于联系） |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**数据库系统 / 事务隔离 / 数据集成** → serves **data / zhulong / harness / designflow**。 |
+
+### 1365. Jim Melton（待跟踪（只建档）· ANSI SQL 隔离级别批判四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jim Melton（`语言=英文(判据=英语姓名族属 + 美国机构；未发信)`） |
+| 机构 | 论文时 **Sybase Corp.**〔PDF 首页 / arXiv 版〕 |
+| 代表论文 | A Critique of ANSI SQL Isolation Levels（**#962**，SIGMOD '95 pp.1–10，1995-06，四作，共 6 作者） |
+| 邮箱 | 无 A 级明文现行页 ⇒ 只建档、不猜（PDF 1995 旧 `jim.melton@sybase.com` 不用于联系） |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**SQL 标准 / 数据库事务隔离** → serves **data / zhulong / harness**。 |
+
+### 1366. Elizabeth J. O'Neil（待跟踪（只建档）· ANSI SQL 隔离级别批判五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Elizabeth J. O'Neil / Elizabeth O'Neil（`语言=英文(判据=英语姓名族属 + 美国机构；未发信)`） |
+| 机构 | 论文时 **UMass/Boston**〔PDF 首页 / OpenAlex〕 |
+| 代表论文 | A Critique of ANSI SQL Isolation Levels（**#962**，SIGMOD '95 pp.1–10，1995-06，五作，共 6 作者） |
+| 邮箱 | 无 A 级明文现行页 ⇒ 只建档、不猜（PDF 1995 旧 `eoneil@cs.umb.edu` 不用于联系） |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**数据库系统 / 事务隔离 / 数据挖掘** → serves **data / zhulong / designflow**。 |
+
+### 1367. Patrick E. O'Neil（待跟踪（只建档）· ANSI SQL 隔离级别批判六作/末位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Patrick E. O'Neil（`语言=英文(判据=英语姓名族属 + 美国机构；未发信)`） |
+| 机构 | 论文时 **UMass/Boston**〔PDF 首页〕 |
+| 代表论文 | A Critique of ANSI SQL Isolation Levels（**#962**，SIGMOD '95 pp.1–10，1995-06，六作/末位，共 6 作者） |
+| 邮箱 | 无 A 级明文现行页 ⇒ 只建档、不猜（PDF 1995 旧 `poneil@cs.umb.edu` 不用于联系） |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**数据库系统 / 事务隔离 / 索引与查询处理** → serves **data / zhulong / harness / designflow**。 |
