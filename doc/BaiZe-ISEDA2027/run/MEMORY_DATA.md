@@ -29,11 +29,9 @@
 
 WAITING: 0
 
-> ✅ **第660轮 · 例行巡检（状态无变化）**：① cimi MCP = 健康（真调 `cimi_search` 返回 RequestId `f26ff111-c16f-4073-8b03-2fb570586336` 真实云结果非 error，命中 华军/新浪财经/IT之家/QQ浏览器/TPS/cldnavi 等）② 1-bit 下载完好（du=217G，UD-IQ1_S + engram 均在，0 `.incomplete`）③ S2 训练健康（pretrain_launcher PID 2011681-2011684 `--train-iters 700000 --fp8-recipe blockwise`；最新 ckpt `checkpoints/iter_0528000`）④ ops relay v2 PID 693857 ppid=1 etime 2-01:50 健康 ⑤ git 有分叉（local HEAD=harness ca897bcca2 未 push / origin=posttrain e053f0afa0 未 pull，两提交文件不相交；本轮走 worktree 只推本线文件）⑥ inbox RUN_ID=366（posttrain 沙盒探测已 DONE）无 data 新令 ⑦ S3 分词 0 实际进程仍暂停（用户令 Dec9 等 S2 完成 ~2027-01-03）⑧ disk /nas_inference 40%(28T free) /nas_user 81%(22T) /nas_train 90%(23T)。**设 WAITING:0**。
+> ✅ **第661轮 · 例行巡检（状态无变化）**：① cimi MCP = 健康（真调 `cimi_search` 返回 RequestId `15a699be-1d57-4bca-b026-623efa5f576f` 真实云结果非 error；IT之家 12-15 + cldnavi 佐证 UD-IQ1_S=233GB(1-bit·Engram 110GB·128GB RAM)、Q8_0=515GB，与盘上一致）② 1-bit 下载完好（du=217G，UD-IQ1_S + engram 均在，0 `.incomplete`）③ S2 训练健康（pretrain_launcher PID 2011681-2011684 `--train-iters 700000 --fp8-recipe blockwise`；latest_checkpointed_iteration=528000，ckpt `iter_0528000` 已落盘）④ ops relay v2 PID 693857 ppid=1 etime 2-01:54 健康（脚本 `ops_relay_v2.sh`）⑤ git HEAD==origin/main（ahead 0/behind 0，HEAD=`c2e9914d73` harness wake2648；别线在途文件未碰）⑥ inbox RUN_ID=366（posttrain 沙盒探测已 DONE）无 data 新令 ⑦ S3 分词 0 实际进程仍暂停（用户令 Dec9 等 S2 完成 ~2027-01-03）⑧ disk /nas_inference 40%(28T free) /nas_user 81%(22T) /nas_train 90%(23T)。**设 WAITING:0**。
 
-> ✅ **第659轮 · 例行巡检（状态无变化）**：① cimi MCP = 健康（真调 `cimi_search` 返回 RequestId `ef420ee3-e59a-469e-a757-cf9fc7852515` 真实云结果非 error，命中 华军/新浪财经/IT之家/QQ浏览器/TPS/cldnavi 等；TPS 佐证 UD-IQ1_S=233GB(1-bit)、Q8_0=515GB、BF16=699GB、748B 参数 1M context，与盘上一致）② 1-bit 下载完好（`/nas_inference/app.e0031982/unsloth_DeepSeek-V4.1-Flash-1214-GGUF` du=217G，UD-IQ1_S + engram 均在，0 `.incomplete`）③ S2 训练健康且在推进（pretrain_launcher 父 PID 2011677-2011684 + rank0 torchrun 2003902 均 `--train-iters 700000 --fp8-recipe blockwise`；**latest_checkpointed_iteration=528000，ckpt iter_0528000 mtime 12-18 16:54 已落盘，next 530k ~21:00**）④ ops relay v2 PID 693857 ppid=1 etime 2-01:45 健康（脚本 `ops_relay_v2.sh`）⑤ git HEAD==origin/main（ahead 0/behind 0；别线 posttrain/vision/harness 子模块/l2_eval/personal-watch 在途未碰）⑥ inbox RUN_ID=366（posttrain 沙盒探测已 DONE）无 data 新令 ⑦ S3 分词 0 实际进程仍暂停（用户令 Dec9 等 S2 完成 ~2027-01-03）⑧ disk /nas_inference 40%(28T free) /nas_user 81%(22T) /nas_train 90%(23T)。**设 WAITING:0**。
-
-> 📦 第623~656轮例行巡检原文（状态均无变化）已归档 `daily-memories-data/2026-12-18.md`。
+> 📦 第623~660轮例行巡检原文（状态均无变化）已归档 `daily-memories-data/2026-12-18.md`。
 
 > 📦 第342~622轮例行巡检原文（状态均无变化）已归档 `daily-memories-data/2026-12-18.md`。
 
@@ -88,9 +86,9 @@ WAITING: 0
 > 📦 §2026-12-06 21:3x（部署 120-shard cursor JSON）✅ 完成；§2026-12-06 用户三问已答；§2026-12-02 用户令三项放行 ✅；§2026-11-30 用户令（D1+D2 计划书维护）→ 详情均归档 ARCHIVE/daily。
 
 ```
-PHASE:        用户令 09:4x ✅ 全部交付（cimi 健康 / 1-bit 233GB 下载完成 / CPU 测速 0.8/0.4 t/s）；S3 分词仍暂停（第660轮巡检无变化）
+PHASE:        用户令 09:4x ✅ 全部交付（cimi 健康 / 1-bit 233GB 下载完成 / CPU 测速 0.8/0.4 t/s）；S3 分词仍暂停（第661轮巡检无变化）
   已完成:       cimi MCP 健康 · 1-bit UD-IQ1_S 下载完成(≈233GB·0 .incomplete) · llama.cpp CPU 测速完成(prompt 0.8/gen 0.4 t/s·峰值RSS 28.6GB) · S3 调研报告 · D1+D2全部完成 · S3部分分词(4源~473.3B/1.5T=31.5%) · 本线模型切 deepseek-v4-pro-cloud · ops relay v2 健康(PID 693857)
-        当前动作:     Dec18(第660轮) 例行巡检（状态无变化）。cimi MCP 健康(真调 cimi_search 返回真实云结果 RequestId f26ff111-c16f-4073-8b03-2fb570586336)；1-bit 下载完好(217G·0 .incomplete)；S2 训练健康(pretrain_launcher PID 2011681-2011684 --train-iters 700000 --fp8-recipe blockwise, 最新 ckpt checkpoints/iter_0528000)；ops relay v2 PID 693857 ppid=1 etime 2-01:50 健康；git 有分叉(local HEAD=harness ca897bcca2 未 push / origin=posttrain e053f0afa0 未 pull, 两提交文件不相交, 本轮走 worktree 只推本线文件)；inbox RUN_ID=366(posttrain 沙盒探测已 DONE)无 data 新令；S3 分词 0 实际进程仍暂停(用户令 Dec9 等 S2 完成)。
+        当前动作:     Dec18(第661轮) 例行巡检（状态无变化）。cimi MCP 健康(真调 cimi_search 返回真实云结果 RequestId 15a699be-1d57-4bca-b026-623efa5f576f)；1-bit 下载完好(217G·0 .incomplete)；S2 训练健康(pretrain_launcher PID 2011681-2011684 --train-iters 700000 --fp8-recipe blockwise, latest=528000 ckpt iter_0528000)；ops relay v2 PID 693857 ppid=1 etime 2-01:54 健康；git HEAD==origin/main(ahead 0/behind 0, c2e9914d73 harness wake2648, 别线在途未碰)；inbox RUN_ID=366(posttrain 沙盒探测已 DONE)无 data 新令；S3 分词 0 实际进程仍暂停(用户令 Dec9 等 S2 完成)。
        下一步:       无立即任务。S3 分词等 S2 训练完成(~2027-01-03)后恢复；等待新 ops 令。WAITING:0(60s 短睡)。
          阻塞:         无（S3 暂停属等 S2 完成的排期等待，非本线异步任务 running，故 WAITING:0）。
 ERROR_COUNT:  0
