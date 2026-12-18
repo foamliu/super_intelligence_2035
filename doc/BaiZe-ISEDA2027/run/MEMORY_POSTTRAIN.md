@@ -3,7 +3,7 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [18:4x] **wake1955 · 心跳**：relay **3859513** 活；ops inbox 仍 RUN 366（无新令）；git `0 0` 对齐。① **raw-format SFT OOM→修复重启**：旧 PID 2238778 在 step 350 CUDA OOM（AdamW optimizer state 分配失败），进程卡死不退出；kill 旧进程 + wait_raw_l2 screen → 重启 **PID 2316845 GPU4** with `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True` + `bs2/ga16`（原 bs4/ga8），**当前卡在 NFS 模型加载**（D state 6+ min，log 仅 "Loading tokenizer"，NFS 偶发慢，非死锁，等下轮唤醒复查）；② **combined_large 200K SFT (PID 1632592) GPU5 活** step **3325/12244**(27.1%,epoch 1/2,loss~0.41,12.3s/step,ETA~30h~01:00 12-20)；③ **L2 eval rerun (PID 2165922) 活**：OpenMath2 mbpp 运行中（17:52 起跑，Mamba2 ref fallback ~37s/题），后续 bbh→mmlu→combined_math 六集；④ **OpenMath2 L2 已出 3 集**：gsm8k=20%/math=16%/humaneval=30%；⑤ **十 ckpt L2 总表**不变（最佳 sft_real_math 27.0 vs MiniCPM5-2B 58.5，gap 31.5pp）。**下一步**：等 raw SFT NFS 加载完→训练→wait_raw_l2 起步 L2；等 L2 rerun OpenMath2 后 3 集 + combined_math 6 集出齐→聚合。GPU4=0%(raw SFT 加载中)/GPU5=100%/GPU6=0/GPU7=6.2GB(vision)。
+> [18:5x] **wake1955 · 心跳**：relay **3859513** 活；ops inbox 仍 RUN 366（无新令）；git `0 0` 对齐。① **raw-format SFT OOM→修复重启→训练已起步**：旧 PID 2238778 在 step 350 CUDA OOM → kill → 重启 **PID 2316845 GPU4** with `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True` + `bs2/ga16`（原 bs4/ga8）→ NFS 慢加载 ~9min → **训练已起步** step 1/3125 loss=0.87 9.6s/step GPU4=21.9GB/99% ETA~8.3h~03:10 12-19（内存 21.9GB << 旧 30.5GB，expandable_segments 有效）；② **combined_large 200K SFT (PID 1632592) GPU5 活** step **3325/12244**(27.1%,epoch 1/2,loss~0.41,12.3s/step,ETA~30h~01:00 12-20)；③ **L2 eval rerun (PID 2165922) 活**：OpenMath2 mbpp 运行中（17:52 起跑，Mamba2 ref fallback ~37s/题），后续 bbh→mmlu→combined_math 六集；④ **OpenMath2 L2 已出 3 集**：gsm8k=20%/math=16%/humaneval=30%；⑤ **十 ckpt L2 总表**不变（最佳 sft_real_math 27.0 vs MiniCPM5-2B 58.5，gap 31.5pp）。**下一步**：等 raw SFT 完→自动起 L2；等 L2 rerun 出齐→聚合。GPU4=99%/GPU5=100%/GPU6=0/GPU7=6.2GB(vision)。
 
 > 📦 **wake1949–1954（2026-12-18 09:39~17:5x · 心跳流水 · 均已归档）**→ 要点：combined_math 80K DONE；OpenMath2 L2 gsm8k=20%/math=16%/humaneval=30%；发现格式失配（eval=raw completion vs SFT=chat_template）→起 raw-format SFT；combined_large step 2600→3075；raw SFT step 125→350→OOM。
 
@@ -105,7 +105,7 @@ WAITING: 0
 | GPU | 用途 | 状态 |
 |:--:|:--|:--|
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
-| 4 | raw-format SFT (PID 2316845) NFS 加载中 (OOM 重启 bs2/ga16) | ⏳ 启动中 |
+| 4 | raw-format SFT (PID 2316845) step 1/3125 (OOM fix bs2/ga16) | ✅ 训练中 |
 | 5 | combined_large 200K SFT (PID 1632592) step 3325/12244 (27.1%) | ✅ 训练中 |
 | 6 | (空闲, vision 1-bit 测速已完成) | ⬜ 空闲 |
 | 7 | vision VQA (PID 3949169, 6.2GB) | ✅ vision 在用 |
