@@ -4,7 +4,8 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（21:07·12-18·例行巡检·无新令·12-16 令三件套仍闭环）**：训练健康——worker log 21:05:58 最新 iter **529860**/700000（step 8823ms·lm loss 1.5047·grad norm 0.076·lr 1e-3 WSD stable·consumed 135644160·0 NaN·0 skip）；master StepTime 7.86–8.82s·GPU 822–923 TFLOP/s/GPU；.29 八卡 100%~75GB；ckpt **528000** 已落盘（next **530000** ~21:20 未落盘）；torchrun rank0=.12(PID2003902)+.29 rank1(ssh1995247)。**12-16 令复核**：我=deepseek-v4-pro-cloud ✅（pretrain_loop.sh:32）·data=deepseek-v4-pro-cloud ✅（data_loop.sh:30）·① relay v2 PID693857 ✅（ppid=1·etime2d·ops_relay_v2.sh·state=.last_run_id.12=366）·③ data loop PID520833 ✅（ppid=1·etime1d8h）。L1 autoqueue PID1288663 ✅·L2 autoqueue PID2611414 ✅（next eval=530k）。inbox RUN_ID=366 mtime 12-12 未变·**无新令**。git HEAD==origin/main（0/0）。**下轮**：例行巡检 + 530k ckpt 落盘（~21:20）+ 530k L1/L2 eval。
+> 📋 **心跳（21:1x·12-18·例行巡检·无新令·12-16 令三件套仍闭环）**：训练健康——tb events `events.out.tfevents.1796591644.whag0pgpuap29` 21:11:43 仍写（迭代持续推进）；torchrun rank0=.12(PID2003902 node_rank0 master_addr=10.239.2.12)+.29 rank1(ssh1995247)，配置冻结(blockwise FP8·flash·WSD·GBS256·seq16384·lr1e-3)。ckpt **528000**=latest（iter_0528000·next **530000** ~21:20 未落盘）。**12-16 令复核**：我=deepseek-v4-pro-cloud ✅（pretrain_loop.sh:32）·data=deepseek-v4-pro-cloud ✅（data_loop.sh:30·data opencode 运行中无 Forbidden）·① relay v2 PID693857 ✅（ppid=1·etime2d·ops_relay_v2.sh·state=.last_run_id.12=366）·③ data loop ✅。L1 autoqueue PID1288663 ✅·L2 autoqueue PID2611414 ✅（next eval=530k）。inbox RUN_ID=366 mtime 12-12 未变·**无新令**。git HEAD==origin/main（596dd3d899，0/0）。**下轮**：例行巡检 + 530k ckpt 落盘（~21:20）+ 530k L1/L2 eval。
+> 📦 21:07 心跳已归档（例行巡检·无新令·训练 529860 健康·ckpt528000·relay v2/data loop/两 autoqueue 健康·12-16 令闭环）→ daily-memories/2026-12-18.md
 > 📦 20:53 心跳已归档（例行巡检·无新令·训练 529460 健康·ckpt528000·relay v2/data loop/两 autoqueue 健康·12-16 令闭环）→ daily-memories/2026-12-18.md
 
 > 📦 20:01~20:44 心跳已归档（例行巡检·无新令·训练 529460 健康·ckpt528000·relay v2/data loop/两 autoqueue 健康·12-16 令闭环）→ daily-memories/2026-12-18.md
