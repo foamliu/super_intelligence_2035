@@ -4,7 +4,9 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（20:38·12-18·例行巡检·无新令·12-16 令三件套仍闭环）**：训练健康——worker log 最新 **529460**/700000（20:11:54·step 8320ms·lr 1e-3 WSD stable·lm loss 1.5155·grad norm 0.610·0 NaN·0 skip）；master log 20:36 仍在写（StepTime 7.79–7.92s·GPU 915–933 TFLOP/s/GPU）；`.12` nvidia-smi 8 卡 95–100%·~75GB。ckpt **528000**（16:54·`latest_checkpointed_iteration.txt`=528000·`iter_0528000`·next 530000 ~21:00）。**12-16 令复核**：我=deepseek-v4-pro-cloud ✅（`baize_pretrain_loop.sh:32`）·data=deepseek-v4-pro-cloud ✅（`baize_data_loop.sh:30`·log 20:35 无 Forbidden·WAITING=0）·① relay v2 PID693857 ✅（ppid=1·`ops_relay_v2.sh`·state=366）·③ data loop PID520833 ✅。L1 autoqueue PID1288663 ✅·L2 autoqueue PID2611414 ✅（next eval=530k）。inbox RUN_ID=366 mtime 12-12 未变·**无新令**。git HEAD==origin/main（49e0eaa566·0/0·253 个他线在途文件勿碰）。**下轮**：例行巡检 + 530k ckpt 落盘（~21:00）+ 530k L1/L2 eval。
+> 📋 **心跳（20:44·12-18·例行巡检·无新令·12-16 令三件套仍闭环）**：训练健康——worker log 最新 **529460**/700000（20:11:54·step 8320ms·lr 1e-3 WSD stable·lm loss 1.5155·grad norm 0.610·0 NaN·0 skip）；ckpt **528000** 已落盘（next 530000 ~21:00）。**12-16 令复核**：我=deepseek-v4-pro-cloud ✅（`baize_pretrain_loop.sh:32`）·data=deepseek-v4-pro-cloud ✅（`baize_data_loop.sh:30`·log 无 Forbidden·wake658 健康）·① relay v2 PID693857 ✅（ppid=1·`ops_relay_v2.sh`·state=.last_run_id.12=366）·③ data loop PID520833 ✅（ppid=1·etime1d8h）。L1 autoqueue PID1288663 ✅·L2 autoqueue PID2611414 ✅（next eval=530k）。inbox RUN_ID=366 mtime 12-12 未变·**无新令**。git HEAD==origin/main（70e59ba0c2·0/0）。**下轮**：例行巡检 + 530k ckpt 落盘（~21:00）+ 530k L1/L2 eval。
+
+> 📦 20:38 心跳已归档（例行巡检·无新令·训练 529460 健康·ckpt528000·relay v2/data loop/两 autoqueue 健康·12-16 令闭环）→ daily-memories/2026-12-18.md
 
 > 📦 20:27 心跳已归档（例行巡检·无新令·训练 529460 健康·ckpt528000·relay v2/data loop/两 autoqueue 健康·12-16 令闭环）→ daily-memories/2026-12-18.md
 
