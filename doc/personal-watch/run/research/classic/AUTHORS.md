@@ -6,6 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-19 03:0x · r456 · 03:00 时窗）**：作者 **1383** 人（编号最大 **1383**，本轮 **+5**：#966 confinement → **Butler W. Lampson**（论文时 Palo Alto Research Center〔OpenAlex〕；`people.csail.mit.edu/lampson/` 仅目录索引 `200` / 670 B，无明文邮箱 ⇒ 只建档）/ #967 Therac-25 → **Nancy G. Leveson**（论文时 University of Washington；现 MIT AeroAstro，官方页 `https://aeroastro.mit.edu/people/nancy-leveson/` `200` / 237,542 B 明文 `mailto:leveson@mit.edu` ⇒ A 级，**已发信 #386**）· **Clark Savage Turner**（论文时 University of California, Irvine；无 A 级明文现行页 ⇒ 只建档；同论文已发 Leveson，不重复）/ #968 DP 基础 → **Cynthia Dwork**（论文时 Microsoft Research〔PDF 封面〕；PDF 仅 2014 旧 `dwork@microsoft.com`、`dwork.seas.harvard.edu` 本轮 `403` ⇒ 只建档）· **Aaron Roth**（University of Pennsylvania〔PDF 封面〕；官方页 `https://www.cis.upenn.edu/~aaroth/` `200` / 75,389 B 明文 `aaroth@cis.upenn.edu` ⇒ A 级，**已发信 #387**）；X 已核验 **252**（+0）；#1220 Erdal Arıkan 状态更新为 **已回复**（#376，2026-12-19 01:58 +08 回信 ≈1.2 天；摘录 `mail/replies/0807.3917.md`））· 已发信 **385**（本轮 **+2**：**#386 Nancy G. Leveson**〔#967 Therac-25，英文 198 词，`leveson@mit.edu` A 级 MIT AeroAstro 官方页明文，`SENT OK 03:07:09`〕/ **#387 Aaron Roth**〔#968 DP 基础，英文 190 词，`aaroth@cis.upenn.edu` A 级 UPenn 官方页明文，`SENT OK 03:07:09`〕；今日 **5/12**）· 实质回信 **21 封 / 20 位作者**（发出口径 21/385 ≈**5.45%**；IMAP 只读 INBOX **116**〔较 r455 的 115 +1：msg116 **Erdal Arıkan 实质回信 #376**，`Date: Fri, 18 Dec 2026 20:58:24 +0300` = 2026-12-19 01:58 +08；`SINCE 17-Dec-2026`=7、`SINCE 18-Dec-2026`=5、`SINCE 19-Dec-2026`=1〕⇒ **+1 新实质回信、0 新退信**；#376 由 `未到期` → **`已回复`**）· 婉拒 **3**（Weinberger · Kernighan · Saltzer）· 自动 1 · 退信 **27** · 无应答(>14d) 32 · 未到期 **301**（#376 −1；#386–#387 +2）⇒ 21+3+1+27+32+301=**385** ✔；回复合计（实质+婉拒）**24 封 / 22 人 ≈6.23%**（24/385）
+
 > **当前计数（2026-12-19 00:0x · r455 · 00:00 时窗）**：作者 **1378** 人（编号最大 **1378**，本轮 **+11**：#963 Federated Learning → **Eider B. Moore · Daniel Ramage · Seth Hampson · Blaise Agüera y Arcas**（4；论文时 Google, Inc., Seattle〔PDF 首页〕；无 A 级明文现行页 ⇒ 只建档）· 既有 **H. Brendan McMahan**〔#1334，DP-SGD 四作〕增补 #963（联邦学习一作）/ #964 ORAM → **Oded Goldreich**（论文时 Weizmann Institute of Science〔PDF/OpenAlex〕；官方页 `https://www.wisdom.weizmann.ac.il/~oded/` `200` / 16,451 B 仅 webmaster 邮箱、无本人明文现行页 ⇒ 只建档）· **Rafail Ostrovsky**（论文时 Bell Communications Research；现 UCLA；作者页 `https://web.cs.ucla.edu/~rafail/` `200` / 194,466 B 仅助理 mailto `osannak@cs.ucla.edu`、PDF 旧 `rafail@bellcore.com` 不用于联系 ⇒ 只建档）/ #965 Column-Oriented DBMS → **Daniel J. Abadi**（Yale University〔PDF 首页 / OpenAlex〕；无 A 级明文现行页 ⇒ 只建档）· **Peter A. Boncz**（CWI；无 A 级明文现行页 ⇒ 只建档）· **Stavros Harizopoulos**（论文时 Amiato, Inc.；无 A 级明文现行页 ⇒ 只建档）· **Stratos Idreos**（Harvard University；无 A 级明文现行页 ⇒ 只建档）· **Samuel Madden**（MIT CSAIL；MIT DB 官方页 `https://db.csail.mit.edu/madden/` `200` / 13,142 B 明文 `madden AT csail DOT mit DOT edu` + MIT CSAIL 入口 `https://people.csail.mit.edu/madden/` `200` `mailto:madden@csail.mit.edu` 双源 ⇒ A 级，**已发信 #385**）；X 已核验 **252**（+0））· 已发信 **383**（本轮 **+3**：**#383 Qimin Xu**〔A 轨 #3 RTLStrategist 通讯作者；中文 169 汉字；`qiminxu@sjtu.edu.cn` A 级 PDF 首页明文 + 官方 GitHub 仓库；`SENT OK 00:07:51`〕/ **#384 Wenxi Wang**〔A 轨 #4 CuVerFlo 末位；中文 214 汉字；`wenxiw@virginia.edu` A 级本人主页 `https://wenxiwang.github.io/` `200` / 35,237 B 明文；`SENT OK 00:07:51`〕/ **#385 Samuel Madden**〔B 轨 #965 末位；英文 177 词；`madden@csail.mit.edu` A 级 MIT DB 官方页明文 + CSAIL mailto 双源；`SENT OK 00:07:52`〕；今日 **3/12**）· 实质回信 **20 封 / 19 位作者**（发出口径 20/383 ≈**5.22%**；IMAP 只读 INBOX **115**〔较 r454 的 116 少 1 封：服务端重编号/清理；最新 msg115 = Ultralytics 营销 `Keeping up with Ultralytics!`；`SINCE 17-Dec-2026`=6、`SINCE 18-Dec-2026`=4、`SINCE 19-Dec-2026`=0〕⇒ **0 新实质回信、0 新退信**）· 婉拒 **3**（Weinberger · Kernighan · Saltzer）· 自动 1 · 退信 **27** · 无应答(>14d) 32 · 未到期 **300**（#383–#385 +3）⇒ 20+3+1+27+32+300=**383** ✔；回复合计（实质+婉拒）**23 封 / 21 人 ≈6.01%**（23/383）
 
 > **当前计数（2026-12-18 21:0x · r454 · 21:00 时窗）**：作者 **1367** 人（编号最大 **1367**，本轮 **+8**：#960 Linearizability → **Maurice P. Herlihy**（论文时 CMU〔PDF 首页 / OpenAlex〕；现 Brown University〔官方页 `https://cs.brown.edu/~mph/` `200` / 63,950 B 无明文邮箱〕；无 A 级明文现行页 ⇒ 只建档；同论文已发 Wing ⇒ 不重复发信）· **Jeannette M. Wing**（论文时 CMU；现 Columbia University〔EVP for Research / Professor of CS；官方页 `https://www.cs.columbia.edu/~wing/` `200` / 7,891 B 明文 `wing@columbia.edu` + 另列 `wing@cs.cmu.edu` ⇒ A 级，**已发信 #382**〕）/ #961 Visualizing Data using t-SNE → **Laurens J. P. van der Maaten**（论文时 TiCC, Tilburg University〔PDF 首页〕；PDF 2008 旧邮箱 `lvdmaaten@gmail.com` 不核现行 ⇒ 只建档；同论文 Hinton #859 已存增补；Hinton 既往已发信 ⇒ 不重复发信）/ #962 A Critique of ANSI SQL Isolation Levels → **Hal Berenson · Phil Bernstein · Jim Melton · Elizabeth J. O'Neil · Patrick E. O'Neil**（5 新；论文时 Microsoft Corp. / Sybase Corp. / UMass/Boston〔PDF 首页〕；PDF 仅 1995 旧邮箱，无 A 级明文现行页 ⇒ 只建档；Jim Gray #1087 已存增补）；X 已核验 **252**（+0））· 已发信 **380**（本轮 **+1**：**#382 Jeannette M. Wing**〔#960 Linearizability，英文 173 词，`wing@columbia.edu` A 级，`SENT OK 21:03:43`；今日 **6/12**〕）· 实质回信 **20 封 / 19 人**（发出口径 20/380 ≈**5.26%**；IMAP 只读 INBOX **116**，较 r453 的 115 +1 为 msg116 Ultralytics 营销；`SINCE 18-Dec-2026`=4 均非回复〔113 Epic / 114 Saltzer 已记婉拒 / 115 Medium / 116 Ultralytics〕⇒ **0 新实质回信、0 新退信**）· 婉拒 **3** · 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **297**（#382 +1）⇒ 20+3+1+27+32+297=**380** ✔；回复合计（实质+婉拒）**23 封 / 21 人 ≈6.05%**（23/380）
@@ -16480,7 +16482,7 @@
 | 邮箱 | **`arikan@ee.bilkent.edu.tr`**（**A 级**：Bilkent EE 官方个人页页内明文 `Email: arikan at ee bilkent edu tr` 逐词还原，`200` / 2,216 B） |
 | 主页 | <http://www.ee.bilkent.edu.tr/~arikan/>（`200` / 2,216 B，2026-12-17） |
 | X 账号 | 未找到 X（不猜；页面无本人外链） |
-| 状态 | **已发信 #376**（2026-12-17 21:04:43 `SENT OK`；英文 183 词） |
+| 状态 | **已发信 #376**（2026-12-17 21:04:43 `SENT OK`；英文 183 词）· **已回复**（2026-12-19 01:58 +08，≈1.2 天；摘录 `mail/replies/0807.3917.md`） |
 | 备注 | 价值点：**信道极化 / 极码 / 短块纠错码（存储 ECC）** → serves **data / designflow / harness / zhulong / pretrain**。已发信 #376：主题 `Polar codes at short block lengths: three questions on frozen sets and decoder checks`；三问=① 512–4096 bit 短块下 CRC-aided list decoding / frozen-set 构造 / list size scaling 哪个最主导 error-floor 与延迟权衡；② 信道模型仅近似已知（retention noise、cell-to-cell variation）时，frozen bits 与可靠性排序如何在线适配而非按固定模型重算；③ 评估生成的极码译码器实现时应先检查哪些结构不变量（butterfly scheduling、memory access order）再信其延迟/吞吐声明。草稿 `mail/drafts/ieeetit2009-polar-codes-arikan.md` + 正文 `mail/bodies/2026-12-17-r446-arikan.txt` 发送前入仓；落款严格两行 `Best regards,` / `Yang Liu`。 |
 
 ### 1221. Martin D. Davis（只留史 · DPLL 一作）
@@ -18536,3 +18538,68 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **已发信（#385，英文 177 词，`SENT OK 00:07:52`）** |
 | 备注 | 价值点：**数据库系统 / 列式存储 / 查询处理 / 数据系统** → serves **data / zhulong / harness / designflow**；#965 末位；草稿 `mail/drafts/ftdb2013-columnstores-madden.md` + 正文 `mail/bodies/2026-12-19-r455-madden.txt`。 |
+
+### 1379. Butler W. Lampson（待跟踪（只建档）· confinement 问题 #966 独著）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Butler W. Lampson（`语言=英文(判据=英语姓名族属 + 美国机构；未发信)`） |
+| 机构 | 论文时 **Palo Alto Research Center**〔OpenAlex〕；现况未逐字核 |
+| 代表论文 | A Note on the Confinement Problem（**#966**，CACM 16(10):613–615，1973，独著） |
+| 邮箱 | 无 A 级明文现行页（`https://people.csail.mit.edu/lampson/` 仅目录索引 `200` / 670 B，无邮箱；MSR 人页 `403`）⇒ 只建档、不猜 |
+| 主页 | 未核到可读个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**程序限制（confinement）/ 信息隔离 / 安全通道** → serves **harness / designflow / data / zhulong**；#966 独著。 |
+
+### 1380. Nancy G. Leveson（已发信 #386 · Therac-25 事故调查 #967 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Nancy G. Leveson（`语言=英文(判据=英语姓名族属 + 美国机构 MIT；已发信 #386)`） |
+| 机构 | 论文时 **University of Washington**〔OpenAlex〕；现 **MIT AeroAstro**（官方人物页 `https://aeroastro.mit.edu/people/nancy-leveson/` `HTTP 200` / 237,542 B，2026-12-19 03:0x 核验） |
+| 代表论文 | An Investigation of the Therac-25 Accidents（**#967**，Computer 26(7):18–41，1993，一作） |
+| 邮箱 | `leveson@mit.edu`（**A 级**：MIT AeroAstro 官方人物页 `https://aeroastro.mit.edu/people/nancy-leveson/` `HTTP 200` / 237,542 B 页内 `mailto:leveson@mit.edu` 明文，2026-12-19 核验） |
+| 主页 | <https://aeroastro.mit.edu/people/nancy-leveson/>（`200`） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **已发信（#386，英文 198 词，`SENT OK 03:07:09`）** |
+| 备注 | 价值点：**软件安全 / 事故调查 / 安全关键系统工程与监管** → serves **designflow / harness / zhulong / data**；#967 一作；草稿 `mail/drafts/ieeecomputer1993-therac25-leveson.md` + 正文 `mail/bodies/2026-12-19-r456-leveson.txt`。 |
+
+### 1381. Clark Savage Turner（待跟踪（只建档）· Therac-25 事故调查 #967 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Clark Savage Turner（`语言=英文(判据=英语姓名族属 + 美国机构；未发信)`） |
+| 机构 | 论文时 **University of California, Irvine**〔OpenAlex〕；现况未核 |
+| 代表论文 | An Investigation of the Therac-25 Accidents（**#967**，Computer 26(7):18–41，1993，二作） |
+| 邮箱 | 无 A 级明文现行页 ⇒ 只建档、不猜（同论文已发 Leveson ⇒ 不重复） |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**安全关键系统软件事故与监管** → serves **designflow / harness / zhulong / data**；#967 二作。 |
+
+### 1382. Cynthia Dwork（待跟踪（只建档）· 差分隐私基础 #968 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Cynthia Dwork（`语言=英文(判据=英语姓名族属 + 美国机构；未发信)`） |
+| 机构 | 论文时 **Microsoft Research, USA**〔PDF 封面〕；现况未核（`https://dwork.seas.harvard.edu/` 本轮 `403`） |
+| 代表论文 | The Algorithmic Foundations of Differential Privacy（**#968**，Foundations and Trends in Theoretical Computer Science 9(3–4):211–407，2014，一作） |
+| 邮箱 | PDF 封面仅 2014 旧 `dwork@microsoft.com`，不用于联系；无 A 级明文现行页 ⇒ 只建档、不猜（同论文已发 Roth ⇒ 不重复） |
+| 主页 | 未核到可读现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**差分隐私 / 隐私预算 / 数据统计分析** → serves **data / pretrain / harness / zhulong / vision / designflow / posttrain**；#968 一作。 |
+
+### 1383. Aaron Roth（已发信 #387 · 差分隐私基础 #968 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Aaron Roth（`语言=英文(判据=英语姓名族属 + 美国机构 University of Pennsylvania；已发信 #387)`） |
+| 机构 | **University of Pennsylvania**〔PDF 封面〕 |
+| 代表论文 | The Algorithmic Foundations of Differential Privacy（**#968**，Foundations and Trends in Theoretical Computer Science 9(3–4):211–407，2014，二作） |
+| 邮箱 | `aaroth@cis.upenn.edu`（**A 级**：本人 UPenn 官方页 `https://www.cis.upenn.edu/~aaroth/` `HTTP 200` / 75,389 B 页内明文 `aaroth@cis.upenn.edu`，2026-12-19 03:0x 核验） |
+| 主页 | <https://www.cis.upenn.edu/~aaroth/>（`200`） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **已发信（#387，英文 190 词，`SENT OK 03:07:09`）** |
+| 备注 | 价值点：**差分隐私 / 组合定理与隐私预算 / 机器学习隐私** → serves **data / pretrain / harness / zhulong / vision / designflow / posttrain**；#968 二作；草稿 `mail/drafts/fttcs2014-differentialprivacy-roth.md` + 正文 `mail/bodies/2026-12-19-r456-roth.txt`。 |

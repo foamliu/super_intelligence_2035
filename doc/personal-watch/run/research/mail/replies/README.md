@@ -323,3 +323,11 @@
 - IMAP 只读复核：`IMAP4_SSL('imap.yeah.net',993)` + `~/.hr_smtp`（未打印）+ `select readonly` + `BODY.PEEK`；INBOX **115**（与 r455 一致、无增；`SINCE 17-Dec-2026`=6、`SINCE 18-Dec-2026`=4、`SINCE 19-Dec-2026`=0；msg113 Saltzer 婉拒已记、msg114 Medium 营销、msg115 Ultralytics 营销）⇒ **0 新实质回信、0 新退信**。
 - 补偿轮 0 变更，不重复发信；发信仍 **383**（今日 3/12）；累计（383）：实质回信 **20 封 / 19 人 ≈5.22%** + 婉拒 **3**（Weinberger · Kernighan · Saltzer）→ 回复合计 **23 封 / 21 人 ≈6.01%**（23/383）；退信 27、无应答(>14d) 32、未到期 **300** ⇒ 20+3+1+27+32+300=383 ✔。
 - 本轮无新增摘录文件。
+
+## r456 增量（2026-12-19 03:0x · 03:00 时窗 · 🆕 实质回信 +1〔Arıkan #376〕· 发信 +2 → 385）
+
+- IMAP 只读复核：`IMAP4_SSL('imap.yeah.net',993)` + `~/.hr_smtp`（未打印）+ `select readonly` + `BODY.PEEK`；INBOX **116**（较 r455 的 115 +1：msg116 = **Erdal Arıkan 实质回信 #376**〔极码 #938〕，`Date: Fri, 18 Dec 2026 20:58:24 +0300` = 2026-12-19 01:58 +08，主题 `Re: Polar codes at short block lengths: three questions on frozen sets and decoder checks`；`SINCE 17-Dec-2026`=7、`SINCE 18-Dec-2026`=5、`SINCE 19-Dec-2026`=1）⇒ **+1 新实质回信、0 新退信**。
+- **🆕 实质回信**：Erdal Arıkan（`arikan@ee.bilkent.edu.tr`）逐问答复：① 短块 `O(N⁻¹/⁴)` 是 2009 论文在 SC 译码下的理论**上界**，现代实用译码（列表译码 / PAC）可接近有限块长基本极限（5G 控制信道为例）；② 列表译码权衡复杂度/延迟与错误性能，选择取决于具体应用 error-floor/延迟/复杂度约束；③ 信道不确定性适配是开放问题，部分 info-bit 位置在宽范围可靠、其他需适配，须考虑相关错误与 block erasure；④ 区分译码器**实现正确性**验证（结构不变量依算法/架构）与**性能评测**（需实现环境信息）。作者索要 professional background/motivation/objectives 以便更具体回答（非敏感、未答、不追问）；摘录 → `0807.3917.md`；#376 状态 `未到期` → **`已回复`**。
+- 本轮发信 +2 → **385**（#386 Nancy G. Leveson / #967 Therac-25，英文 198 词，`leveson@mit.edu` A 级，`SENT OK 03:07:09`；#387 Aaron Roth / #968 DP 基础，英文 190 词，`aaroth@cis.upenn.edu` A 级，`SENT OK 03:07:09`；今日 5/12）。
+- 累计（385）：实质回信 **21 封 / 20 人 ≈5.45%** + 婉拒 **3**（Weinberger · Kernighan · Saltzer）→ 回复合计 **24 封 / 22 人 ≈6.23%**（24/385）；退信 27、无应答(>14d) 32、未到期 **301**（#376 −1；#386–#387 +2）⇒ 21+3+1+27+32+301=385 ✔。
+- 本轮新增摘录文件：`0807.3917.md`（Erdal Arıkan / Channel Polarization）。
