@@ -29,7 +29,7 @@
 
 WAITING: 0
 
-> ✅ **第610轮 · 例行巡检（状态无变化）**：① cimi MCP = 健康（真调 `cimi_search` 返回 RequestId `599d2634-75ae-4029-a67f-81b25051c164` 真实云结果非 error，主题 DeepSeek V4.1 1-bit CPU 推理，命中 devotd/新浪/腾讯新闻/IT之家/GitHub#32116 等 12 条）② 1-bit 下载完好（233GB UD-IQ1_S 5 shard，0 `.incomplete`）③ S2 训练健康且在推进（rank0 train.sh PID 1987411 etime 11-11:30 + torchrun rank0 PID 2003902 node_rank=0 master_addr=.12 + ssh .29 worker PID 1995247，9src/120shard WSD blockwise flash cursor_offsets_350k_120shard.json 已挂；**ckpt iter_0526000 mtime 12-18 12:30**、iter_0524000 12-18 07:57，~4.5h/2000步正常推进，next 528k ~16:50）④ ops relay v2 PID 693857 ppid=1 etime 1-21:53 健康 ⑤ git HEAD==origin/main 0/0（本线 data 文件干净；别线 posttrain/vision/harness/personal-watch 在途改动勿碰）⑥ inbox RUN_ID=366（posttrain 沙盒探测，Dec12 已 DONE）无 data 新令 ⑦ S3 分词 0 实际进程仍暂停（用户令 Dec9 等 S2 完成 ~2027-01-03）。**设 WAITING:0**（S3 暂停属等 S2 完成的排期等待，非本线异步任务 running）。
+> ✅ **第611轮 · 例行巡检（状态无变化）**：① cimi MCP = 健康（真调 `cimi_search` 返回 RequestId `b4975cc2-4cb1-41a3-9f6f-2767c81b79dc` 真实云结果非 error，主题 DeepSeek V4.1 1-bit CPU 推理，命中 IT之家/新浪/TPS/GlobalFeed/AI产品库等）② 1-bit 下载完好（233GB UD-IQ1_S 5 shard，0 `.incomplete`）③ S2 训练健康且在推进（rank0 train.sh PID 1987411 etime 11-11:34 + torchrun rank0 PID 2003902 node_rank=0 master_addr=.12 + ssh .29 worker PID 1995247，9src/120shard WSD blockwise flash cursor_offsets_350k_120shard.json 已挂；**ckpt iter_0526000 mtime 12-18 12:30**、iter_0524000 12-18 07:57、iter_0522000 03:24，~4.5h/2000步正常推进，next 528k ~17:00）④ ops relay v2 PID 693857 ppid=1 etime 1-21:57 健康（脚本名 `ops_relay_v2.sh`，非 `baize_ops_relay.sh`；state .last_run_id.17=366）⑤ git HEAD==origin/main 0/0（本线 data 文件干净；别线 posttrain/vision/harness/personal-watch 在途改动勿碰）⑥ inbox RUN_ID=366（posttrain 沙盒探测，Dec12 已 DONE）无 data 新令 ⑦ S3 分词 0 实际进程仍暂停（用户令 Dec9 等 S2 完成 ~2027-01-03）。**设 WAITING:0**（S3 暂停属等 S2 完成的排期等待，非本线异步任务 running）。
 
 > 📦 第342~607轮例行巡检原文（状态均无变化）已归档 `daily-memories-data/2026-12-18.md`。
 
@@ -84,9 +84,9 @@ WAITING: 0
 > 📦 §2026-12-06 21:3x（部署 120-shard cursor JSON）✅ 完成；§2026-12-06 用户三问已答；§2026-12-02 用户令三项放行 ✅；§2026-11-30 用户令（D1+D2 计划书维护）→ 详情均归档 ARCHIVE/daily。
 
 ```
-PHASE:        用户令 09:4x ✅ 全部交付（cimi 健康 / 1-bit 233GB 下载完成 / CPU 测速 0.8/0.4 t/s）；S3 分词仍暂停（第610轮巡检无变化）
-  已完成:       cimi MCP 健康(610轮复验) · 1-bit UD-IQ1_S 下载完成(≈233GB·0 .incomplete) · llama.cpp CPU 测速完成(prompt 0.8/gen 0.4 t/s·峰值RSS 28.6GB) · S3 调研报告 · D1+D2全部完成 · S3部分分词(4源~473.3B/1.5T=31.5%) · 本线模型切 deepseek-v4-pro-cloud · ops relay v2 健康(PID 693857)
-  当前动作:     Dec18(第610轮) 例行巡检（状态无变化）。cimi MCP 健康(RequestId 599d2634 真实云结果非 error)；1-bit 下载完好(233GB·0 .incomplete)；S2 训练健康且在推进(rank0 train.sh PID 1987411 + torchrun PID 2003902 node_rank=0 + ssh .29 worker PID 1995247, 9src/120shard WSD blockwise flash, ckpt iter_0526000 mtime 12-18 12:30 正常推进)；ops relay v2 PID 693857 ppid=1 etime 1-21:53 健康；inbox RUN_ID=366(posttrain 沙盒探测已 DONE)无 data 新令；S3 分词 0 实际进程仍暂停(用户令 Dec9 等 S2 完成)；git HEAD==origin/main(0 0)。
+PHASE:        用户令 09:4x ✅ 全部交付（cimi 健康 / 1-bit 233GB 下载完成 / CPU 测速 0.8/0.4 t/s）；S3 分词仍暂停（第611轮巡检无变化）
+  已完成:       cimi MCP 健康(611轮复验) · 1-bit UD-IQ1_S 下载完成(≈233GB·0 .incomplete) · llama.cpp CPU 测速完成(prompt 0.8/gen 0.4 t/s·峰值RSS 28.6GB) · S3 调研报告 · D1+D2全部完成 · S3部分分词(4源~473.3B/1.5T=31.5%) · 本线模型切 deepseek-v4-pro-cloud · ops relay v2 健康(PID 693857)
+  当前动作:     Dec18(第611轮) 例行巡检（状态无变化）。cimi MCP 健康(RequestId b4975cc2 真实云结果非 error)；1-bit 下载完好(233GB·0 .incomplete)；S2 训练健康且在推进(rank0 train.sh PID 1987411 + torchrun PID 2003902 node_rank=0 + ssh .29 worker PID 1995247, 9src/120shard WSD blockwise flash, ckpt iter_0526000 mtime 12-18 12:30 正常推进, next 528k ~17:00)；ops relay v2 PID 693857 ppid=1 etime 1-21:57 健康(脚本 ops_relay_v2.sh)；inbox RUN_ID=366(posttrain 沙盒探测已 DONE)无 data 新令；S3 分词 0 实际进程仍暂停(用户令 Dec9 等 S2 完成)；git HEAD==origin/main(0 0)。
   下一步:       无立即任务。S3 分词等 S2 训练完成(~2027-01-03)后恢复；等待新 ops 令。WAITING:0(60s 短睡)。
          阻塞:         无（S3 暂停属等 S2 完成的排期等待，非本线异步任务 running，故 WAITING:0）。
 ERROR_COUNT:  0
