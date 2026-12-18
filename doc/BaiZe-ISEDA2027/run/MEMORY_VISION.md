@@ -1,5 +1,13 @@
  WAITING: 0
 
+> 🚀 opencode session 2026-12-19 04:1x · **ik_llama.cpp AVX-512 IQ1_S kernels → NEW BEST without spec decoding (+17-28% gen vs ggml-org) · 打破 18:3x「parameter space exhausted」结论**：
+> - **cimi_search 2 query**：① llama.cpp MoE dequant Dec 2026（发现 ai-muninn -mno-bmi2 仅 Zen2 / Xolotl fast-mode / PR #33698 SSD offload 不适用）；② ik_llama.cpp IQ1_S AVX-512（**发现 PR #2714 Oct20: AVX-512 kernels for IQ1_S/IQ1_M TG + README 列 DeepSeek-V4.1-Flash → deepseek41 支持确认**，推翻 18:3x「uncertain support」标注）。
+> - **实测**（ik_llama.cpp build-cuda commit 91c0fc1 · AVX512+VBMI+VNNI+CUDA · Xeon 8358 · GPU6+7 · nice19 · ~65tok in/64out · 无 mlock 无 spec）：ngl24_ncmoe8 = **prompt 67.97 / gen 8.68 t/s**（vs ggml-org 48.6/7.4 = **+40%/+17%**）；ngl27_ncmoe10 = **gen 9.39-9.63 t/s**（2 runs 一致）。load ~186-191（高于基线 173 仍更快）。
+> - **结论**：ik_llama.cpp PR #2714 AVX-512 IQ1_S 解量化内核确实加速 CPU 侧 MoE 1-bit dequant（主瓶颈）。**18:3x「parameter space exhausted」作废** —— ik_llama.cpp 是有效提速路径。
+> - **BLOCKED**：① mlock 需 sudo（`ulimit -l`=64MB，vision 无 sudo）；② DSpark spec decoding 报 `key not found: dflash.attention.indexer.head_count`（Unsloth DSpark draft arch=dflash 的 GGUF schema 与 ik_llama.cpp dflash loader 不兼容，试 dspark/dflash 均失败）→ 无法叠加 spec 增益。
+> - **当前最优对比**：ik ngl27_ncmoe10 无 spec = **9.5 gen t/s**；ggml-org 全优化（spec+mlock+numa）= 15.0-15.6（需 sudo mlock + spec）。要超 15.6 需在 ik_llama.cpp 上解决 spec draft 格式（用 ik converter 重转或 patch metadata）+ mlock 权限。
+> - 详见 daily 2026-12-19 session 04:1x。全部旧活跃令仍 ✅。**WAITING: 0**。
+
 > 🚀 opencode session 2026-12-18 18:3x · **Override-tensor / -cmoe experiments + tandem.cpp research → parameter space exhausted (48+ configs across 7 sessions)**：
 > - **8 new configs tested** (n=64, GPU6+7, nice19, load~184-192): `ngl99 -cmoe` (8.6, -17%), `ngl40 -cmoe` (8.1, -21%), `ngl40 ncmoe40` (8.5, -18%), `ngl35 -cmoe` (6.7, -35%), `ngl99 -cmoe -ot shared_expert=CUDA0` (8.2, -20%), `ngl27 ncmoe10 -ot '.*ffn_.*_exps.*=CPU'` (6.8, -34%). Baseline A=10.3 / H=10.4 gen t/s (best).
 > - **结论**：`-cmoe` (all experts on CPU) consistently -17~35% vs baseline. Having 17 layers' experts directly on GPU is faster than caching all from CPU. `-ot` fine-grained placement also worse. **Parameter space exhausted.**
