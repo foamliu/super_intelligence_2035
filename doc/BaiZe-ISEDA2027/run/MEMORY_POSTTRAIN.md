@@ -3,7 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [02:29] **wake1994 · 心跳（raw SFT DONE→raw_metamath L2 已起 · combined_math bbh running · GRPO g6 step168 · GPU4 已释放）**：relay **3859513** 活；ops inbox 无新令（.last_run_id.17 空）；git `0 0` 对齐。① **raw SFT DONE**（GPU4 已释放 0MiB@0%）；wait_raw_sft_then_l2 (PID 2336923) **已检测到完成→自动起 raw_metamath L2**：GSM8K 运行中（子进程 PID 2885650, `baize_l2_hf_gsm8k_direct.py`）；② **combined_large 200K SFT (PID 1632592 GPU5)** step **5600/12244**(45.7%,epoch 1/2,loss=0.26,12.3s/step,ETA~22h~00:30 12-20)；③ **combined_math L2 eval (PID 2165922)**：gsm8k=21/math=13/humaneval=35/mbpp=8 DONE，**bbh 运行中**，mmlu pending；④ **GRPO g6 (PID 2714692 GPU6)** step **168/200**（cheat=0/2400,math=0-0.31 震荡,code=0 预期负,~49s/step,ETA~02:53~25min；已存 global_step_{50,100,150}）；⑤ **wait_grpo_g6_then_l2 (PID 2885561) 活**（等 GRPO g6 完→自动起 L2 六集 on global_step_200）；⑥ vision GPU7 有进程（PID 3949169=6.2GB + 2887591=4.5GB VQA）。GPU4=0%@0/GPU5=41GB@100%/GPU6=26GB@64%/GPU7=10.7GB。**下一步**：raw_metamath L2 六集出齐→combined_math bbh/mmlu 出齐→GRPO g6 完(~02:53)→wait 起 grpo_g6 L2→聚合 12+ ckpt 总表。
+> [02:37] **wake1995 · 心跳（GRPO g6 step179/~16min 收尾 · combined_math bbh running · raw_metamath gsm8k running · combined_large step5625 · git fetch 后 0/0 对齐）**：relay **3859513** 活（ppid=1，log 无 FAILED）；ops inbox 无新令（RUN 366，mtime 12-12）；git fetch 后 `0 0` 对齐。① **GRPO g6 (PID 2714692 GPU6)** step **179/200**（cheat=0/2400,math=0-0.75 震荡,code=0 预期负,~47s/step,ETA~02:54~16min；已存 global_step_{50,100,150}）；wait_grpo_g6_then_l2 (PID 2885561) 活→完自动起 L2 六集 on global_step_200；② **combined_large 200K SFT (PID 1632592 GPU5)** step **5625/12244**(45.9%,epoch 1/2,loss=0.23,12.3s/step,ETA~22h~00:30 12-20)；③ **combined_math L2 eval (PID 2165922)**：gsm8k=21/math=13/humaneval=35/mbpp=8 DONE，**bbh 运行中**（子进程 PID 2876262，26min），mmlu pending；④ **raw_metamath L2 eval**：gsm8k 运行中（PID 2885650，15min），wait_raw_sft_then_l2 (PID 2336923) 活→串行 6 集；⑤ vision VQA server GPU7 活（PID 3949169）。GPU4=0%@0(已释放)/GPU5=41GB@99%/GPU6=26GB@72%(GRPO)/GPU7=12.7GB。**下一步**：GRPO g6 完(~02:54)→wait 起 grpo_g6 L2→combined_math bbh/mmlu 出齐→raw_metamath 六集出齐→聚合 12+ ckpt L2 总表。
+
+> 📦 **wake1994（2026-12-19 02:29 · 心跳 · 已归档）**→ 要点同上（raw SFT DONE / combined_large 5600 / combined_math 4/6 DONE bbh running / GRPO g6 168）。
 
 > 📦 **wake1985–1993（2026-12-19 01:08~02:22 · 心跳 · 已归档）**→ 要点同上（raw SFT 2575→3125 DONE / combined_large 5175→5600 / combined_math gsm8k=21→math=13→humaneval=35→mbpp=8 DONE bbh running / GRPO g6 63→168）。十 ckpt L2 总表见下快照。
 
@@ -100,7 +102,7 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake1994。**L2 六集对齐（用户令 12-16 最高优先）**：**十 ckpt L2 总表**（l2_avg，6/6 闭）：base **23.5** / sft_coldstart(合成) **20.7**(-2.8) / grpo_g8(合成RL) **22.7**(-0.8) / dapo_200upd(合成RL) **21.0**(-2.5) / **sft_real_math(真实 GSM8K+MATH 14853) 27.0**(+3.5,最佳) / sft_real_math_code(+374 MBPP) 27.0(+3.5) / sft_numinamath(30K) 26.0(+2.5) / **sft_metamath(50K) 26.8**(+3.3) / sft_openmath2(50K) **25.3**(+1.8,6/6闭) / sft_combined_math 4/6 闭(gsm8k=21/math=13/**humaneval=35**/mbpp=8,bbh running+mmlu pending)（vs MiniCPM5-2B 58.5%）。**改选更张坐实：真实 math SFT 唯一正杠杆；合成数据/RL 全负**。**待出**：sft_raw_metamath L2（wait 脚本待 raw SFT 保存完）/ grpo_g6_on_sft_real_math L2（wait 脚本待 GRPO g6 完）。**SFT 进展**：① raw-format SFT (MetaMathQA 50K raw) GPU4 **DONE** step 3125/3125 → **raw_metamath L2 eval 已起**（GSM8K running）; ② combined_large 200K SFT GPU5 PID 1632592 step 5600/12244(45.7%) ETA~22h; ③ combined_math 80K SFT DONE，L2 eval 中（bbh running, mmlu pending, PID 2165922）; ④ wait_raw_sft_then_l2 PID 2336923 活（已触发 raw_metamath L2）; ⑤ **GRPO g6 on sft_real_math** GPU6 PID 2714692 step 168/200 ETA~25min; ⑥ wait_grpo_g6_then_l2 PID 2885561 活。落盘 `rl_baize2b_l2_summary.json`。
+- PHASE: posttrain-wake1995。**L2 六集对齐（用户令 12-16 最高优先）**：**十 ckpt L2 总表**（l2_avg，6/6 闭）：base **23.5** / sft_coldstart(合成) **20.7**(-2.8) / grpo_g8(合成RL) **22.7**(-0.8) / dapo_200upd(合成RL) **21.0**(-2.5) / **sft_real_math(真实 GSM8K+MATH 14853) 27.0**(+3.5,最佳) / sft_real_math_code(+374 MBPP) 27.0(+3.5) / sft_numinamath(30K) 26.0(+2.5) / **sft_metamath(50K) 26.8**(+3.3) / sft_openmath2(50K) **25.3**(+1.8,6/6闭) / sft_combined_math 4/6 闭(gsm8k=21/math=13/**humaneval=35**/mbpp=8,bbh running+mmlu pending)（vs MiniCPM5-2B 58.5%）。**改选更张坐实：真实 math SFT 唯一正杠杆；合成数据/RL 全负**。**待出**：sft_raw_metamath L2（gsm8k running）/ grpo_g6_on_sft_real_math L2（GRPO g6 step179/200 ~16min 收尾后 wait 自动起）/ sft_combined_math bbh+mmlu（bbh running）。**SFT 进展**：① raw-format SFT (MetaMathQA 50K raw) GPU4 **DONE** step 3125/3125 → **raw_metamath L2 eval 已起**（GSM8K running, PID 2885650）; ② combined_large 200K SFT GPU5 PID 1632592 step 5625/12244(45.9%) ETA~22h; ③ combined_math 80K SFT DONE，L2 eval 中（bbh running PID 2876262, mmlu pending, PID 2165922）; ④ wait_raw_sft_then_l2 PID 2336923 活（已触发 raw_metamath L2）; ⑤ **GRPO g6 on sft_real_math** GPU6 PID 2714692 step 179/200 ETA~16min cheat=0/2400 code=0(预期负); ⑥ wait_grpo_g6_then_l2 PID 2885561 活。落盘 `rl_baize2b_l2_summary.json`。
 - PREV PHASE: **DAPO vs GRPO 收口（对称 200upd · 负结果）**：SFT=50.91% < DAPO@200upd=58.64% < GRPO-G8@200upd=71.82%（GRPO-vs-DAPO p=2.4e-6，cheat=0/660）⇒ DAPO 4 改进在 2.2B 未复现 32B 结论，朴素 GRPO-G8 最优。落盘 rl_baize2b_dapo_summary.json。
 - survey1 17 模型 + survey2 9 codegen 已闭（eval 因 sandbox .75 hung 阻塞=infra）。pretrain iter≈484k/700k ETA≈2027-01-03。
 - git 铁律(condensed): ⚠ NFS stale-ref：fetch 后绝不用符号 ref origin/main read-tree，用显式 hash；工作树 NFS 巨大，pull --rebase/reset --mixed hang D-state ⇒ 纯对象库提交法（temp-index read-tree --reset <hash>→hash-object→update-index 仅本线→write-tree→commit-tree→update-ref→push）+verify diff 只含本线；push 前重 fetch 用最新 origin。提交前缀 posttrain；不用 -A，用 git add -- 本线路径。
@@ -111,9 +113,9 @@ WAITING: 0
 | GPU | 用途 | 状态 |
 |:--:|:--|:--|
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
-| 4 | raw SFT DONE → 已释放；raw_metamath L2 eval CPU 运行中 | ✅ 空闲 |
-| 5 | combined_large 200K SFT (PID 1632592) step 5600/12244 (45.7%) | ✅ 训练中 |
-| 6 | GRPO g6 on sft_real_math (PID 2714692) step 168/200, cheat=0, code=0, ckpt@{50,100,150} | ✅ 训练中 |
+| 4 | raw SFT DONE → 已释放；raw_metamath L2 eval CPU 运行中（gsm8k PID 2885650） | ✅ 空闲 |
+| 5 | combined_large 200K SFT (PID 1632592) step 5625/12244 (45.9%) | ✅ 训练中 |
+| 6 | GRPO g6 on sft_real_math (PID 2714692) step 179/200, cheat=0/2400, code=0, ckpt@{50,100,150} | ✅ 训练中 |
 | 7 | vision VQA (PID 3949169=6.2GB + 2887591=4.5GB) | ✅ vision 在用 |
 
 - vLLM venv 持久 `/nas_data/app.e0031982/venvs/vllm_serve`（v0.33.0+torch2.14+cu130+transformers5.20.2）。survey serve 细节（GLM:8096/Mistral:8095/MiniCPM5 parser/skip_special_tokens）见 ARCHIVE_OPERATOR_POSTTRAIN.md。
