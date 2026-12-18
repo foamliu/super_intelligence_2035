@@ -4,7 +4,7 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（22:26·12-18·例行巡检·无新令·12-16 令三件套仍闭环）**：训练健康——worker log 22:23 iteration **530420**/700000（step 9.09s·lm loss 1.4940·grad norm 0.089·lr 1e-3 WSD stable·consumed 135787520·0 NaN/0 skip）；tb events 22:27 仍写；rank0=.12(PID2003902 etime11d17h)+rank1=.29；ckpt **530000**✅·`hf_iter_530000`✅（next 532k）。**530k eval 运行中**：L1 gguf bz2b-530000-f16.gguf eval limit=100 运行中（21:30 起）+ L2 gsm8k **42/100·acc 2.4%**（~71-86s/题·CPU bf16 SSM fallback）。**12-16 令复核**：我/data=deepseek-v4-pro-cloud ✅·① relay v2 PID693857 ✅（ppid=1·etime2d3h·state=.last_run_id.12=366）·③ data loop PID520833 ✅（ppid=1·etime1d10h）。L1 autoqueue PID1288663 ✅·L2 autoqueue PID2611414 ✅。inbox RUN_ID=366 mtime 12-12 未变·**无新令**。git HEAD==origin/main（de82838c65·0/0）。**下轮**：例行巡检 + 530k L1/L2 eval 结果确认。
+> 📋 **心跳（22:32·12-18·例行巡检·无新令·12-16 令三件套仍闭环）**：训练健康——worker log 22:27 iteration **530450**/700000（step 7.98s·lm loss 1.4978·grad norm 0.086·lr 1e-3 WSD stable·consumed 135795200·0 NaN/0 skip）；master log 22:32 仍写（StepTime 7.93–8.57s·GPU 846–914 TFLOP/s）；tb events 22:31 仍写；rank0=.12(PID2003902 etime11d17h)+rank1=.29；ckpt **530000**✅·`hf_iter_530000`✅（next 532k）。**530k eval 运行中**：L1 gguf bz2b-530000-f16.gguf eval limit=100 运行中（21:30 起）+ L2 gsm8k **46/100·acc 2.2%**（~71-82s/题·CPU bf16 SSM fallback）。**12-16 令复核**：我/data=deepseek-v4-pro-cloud ✅·① relay v2 PID693857 ✅（ppid=1·etime2d3h·state=.last_run_id.12=366）·③ data loop PID520833 ✅（ppid=1·etime1d10h）。L1 autoqueue PID1288663 ✅·L2 autoqueue PID2611414 ✅。inbox RUN_ID=366 mtime 12-12 未变·**无新令**。git HEAD==origin/main（e99b739a22·0/0）。**下轮**：例行巡检 + 530k L1/L2 eval 结果确认。
 
 > 📦 22:18 心跳已归档（例行巡检·无新令·训练 530310 健康·ckpt530000·530k L1/L2 eval gsm8k 37/100·relay v2/data loop/两 autoqueue 健康）→ daily-memories/2026-12-18.md
 
