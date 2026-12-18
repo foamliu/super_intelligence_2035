@@ -3,9 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [04:36] **wake2007 · 心跳·combined_large step6225(50.8%)· 两 L2 eval 仍跑 dir 空· 无新令**：relay **3859513** 活；ops inbox mtime 12-12 09:36（RUN 366·无新令）；git `0 0` 对齐。① **raw_metamath L2 math** PID 3015389 活（04:20 起·16min·dir 空·Mamba2 ref fallback 慢 ETA~4h）；② **grpo_g6 L2 gsm8k** PID 2918143 活（02:55 起·1h41m·dir 空·ETA~1h）；③ **combined_large 200K SFT** PID 1632592 GPU5 step **6225/12244**(50.8%,epoch 2/2,loss=0.32,12.3s/step,ETA~20.5h~01:10 12-20)；④ vision GPU7 6.2GB 活。GPU4=0/GPU5=41GB@100%/GPU6=0/GPU7=6.2GB。raw_metamath gsm8k 已 DONE=22.0%（+11pp vs base，最佳 GSM8K）。**十一 ckpt L2 总表已闭**（最佳 sft_real_math 27.0 vs MiniCPM5-2B 58.5·合成 RL 全负迁移）。**下一步**：等两 L2 eval 出→聚合 13 ckpt 总表；combined_large 完(~20.5h)起 L2 eval；GPU4/6 空闲但多臂已证 plateau~27%（瓶颈=base iter480k）→待 combined_large L2 出后定下一臂。
+> [05:0x] **wake2008 · 心跳·combined_large step6275(51.3%)· 两 L2 eval 仍跑 dir 空· 无新令**：relay **3859513** 活；ops inbox mtime 12-12 09:36（RUN 366·无新令）；git `0 0` 对齐。① **raw_metamath L2 math** PID 3015389 活（04:20 起·26min·dir 空·Mamba2 ref fallback 慢 ETA~4h）；② **grpo_g6 L2 gsm8k** PID 2918143 活（02:55 起·1h51m·dir 空·ETA~1h）；③ **combined_large 200K SFT** PID 1632592 GPU5 step **6275/12244**(51.3%,epoch 2/2,loss=0.42,12.3s/step,ETA~20.3h~01:00 12-20)；④ vision GPU7 6.2GB 活。GPU4=0/GPU5=41GB@98%/GPU6=0/GPU7=6.2GB。raw_metamath gsm8k 已 DONE=22.0%（+11pp vs base，最佳 GSM8K）。**十一 ckpt L2 总表已闭**（最佳 sft_real_math 27.0 vs MiniCPM5-2B 58.5·合成 RL 全负迁移）。**下一步**：等两 L2 eval 出→聚合 13 ckpt 总表；combined_large 完(~20.3h)起 L2 eval；GPU4/6 空闲但多臂已证 plateau~27%（瓶颈=base iter480k）→待 combined_large L2 出后定下一臂。
 
-> 📦 **wake1979–2006（2026-12-19 00:12~04:33 · 心跳 · 已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-19.md`。要点：combined_large 4875→6225 / raw SFT DONE→raw_metamath L2 gsm8k=22.0% / combined_math 6/6 闭 l2_avg=26.8 / GRPO g6 DONE step200→L2 gsm8k 起跑 / 两 L2 eval 仍跑。
+> 📦 **wake1979–2007（2026-12-19 00:12~04:36 · 心跳 · 已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-19.md`。要点：combined_large 4875→6275 / raw SFT DONE→raw_metamath L2 gsm8k=22.0% / combined_math 6/6 闭 l2_avg=26.8 / GRPO g6 DONE step200→L2 gsm8k 起跑 / 两 L2 eval 仍跑。
 
 > 📦 **wake1956–1976（2026-12-18 19:0x~22:53 · 心跳 · 已归档）**→ 要点同上（raw SFT 475→1775 / combined_large 3675→4625 / combined_math gsm8k DONE=21.0%→math 运行中）。
 
