@@ -331,3 +331,9 @@
 - 本轮发信 +2 → **385**（#386 Nancy G. Leveson / #967 Therac-25，英文 198 词，`leveson@mit.edu` A 级，`SENT OK 03:07:09`；#387 Aaron Roth / #968 DP 基础，英文 190 词，`aaroth@cis.upenn.edu` A 级，`SENT OK 03:07:09`；今日 5/12）。
 - 累计（385）：实质回信 **21 封 / 20 人 ≈5.45%** + 婉拒 **3**（Weinberger · Kernighan · Saltzer）→ 回复合计 **24 封 / 22 人 ≈6.23%**（24/385）；退信 27、无应答(>14d) 32、未到期 **301**（#376 −1；#386–#387 +2）⇒ 21+3+1+27+32+301=385 ✔。
 - 本轮新增摘录文件：`0807.3917.md`（Erdal Arıkan / Channel Polarization）。
+
+## r456b 增量（2026-12-19 03:1x · 03:00 同窗重复唤醒补偿 · 回信 0 新）
+
+- IMAP 只读复核：`IMAP4_SSL('imap.yeah.net',993)` + `~/.hr_smtp`（未打印）+ `select readonly` + `BODY.PEEK`；INBOX **116**（与 r456 一致、无增；`SINCE 17-Dec-2026`=7、`SINCE 18-Dec-2026`=5、`SINCE 19-Dec-2026`=1〔msg116 Arıkan 已记〕；msg113 Saltzer 婉拒已记、msg114 Medium 营销、msg115 Ultralytics 营销）⇒ **0 新实质回信、0 新退信**。
+- 补偿轮 0 变更，不重复发信；发信仍 **385**（今日 5/12）；累计（385）：实质回信 **21 封 / 20 人 ≈5.45%** + 婉拒 **3**（Weinberger · Kernighan · Saltzer）→ 回复合计 **24 封 / 22 人 ≈6.23%**（24/385）；退信 27、无应答(>14d) 32、未到期 **301** ⇒ 21+3+1+27+32+301=385 ✔。
+- 本轮无新增摘录文件。
