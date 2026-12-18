@@ -3,9 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [19:4x] **wake1959 · 心跳**：relay **3859513** 活（ppid=1,~31h）；ops inbox 仍 RUN 366（无新令）；git `0 0` 对齐。① **raw-format SFT (PID 2316845 GPU4)** step **375/3125**(12.0%,epoch 1/2,loss=0.35,8.4s/step,ETA~6.0h~02:00 12-19)；② **combined_large 200K SFT (PID 1632592) GPU5** step **3625/12244**(29.6%,epoch 1/2,loss=0.36,12.3s/step,ETA~29.5h~01:00 12-20)；③ **L2 eval rerun (PID 2165922)**：OpenMath2 **bbh 运行中**(19:05 起跑,子进程 PID 2333121,Mamba2 ref fallback 慢)→mmlu→combined_math 六集；④ **OpenMath2 L2 4/6**：gsm8k=20%/math=16%/humaneval=30%/mbpp=4.0%（待 bbh+mmlu）；⑤ **wait_raw_sft_then_l2.sh (PID 2336923)** 活（等 raw SFT 完→自动起 L2）；⑥ vision 活（loop PID 2121613 + VQA server PID 3949169 GPU7=6.2GB）。**十 ckpt L2 总表**不变（最佳 sft_real_math 27.0 vs MiniCPM5-2B 58.5，gap 31.5pp）。**下一步**：等 OpenMath2 bbh+mmlu→combined_math 六集→聚合；等 raw SFT 完(~02:00)→自动 L2；等 combined_large 完(~01:00 12-20)→L2。GPU4=23.7GB/GPU5=41.0GB/GPU6=0/GPU7=6.2GB(vision)。
+> [20:0x] **wake1960 · 心跳**：relay **3859513** 活（ppid=1）；ops inbox 仍 RUN 366（无新令,12-12 mtime）；git `0 0` 对齐。① **raw-format SFT (PID 2316845 GPU4)** step **475/3125**(15.2%,epoch 1/2,loss=0.43,8.4s/step,ETA~6.2h~02:10 12-19)；② **combined_large 200K SFT (PID 1632592) GPU5** step **3675/12244**(30.0%,epoch 1/2,loss=0.59,12.3s/step,ETA~26.3h~22:10 12-19)；③ **L2 eval rerun (PID 2165922)**：OpenMath2 **mmlu 运行中**(19:54 起跑,子进程 PID 2393529)→combined_math 六集；④ **OpenMath2 L2 5/6 DONE**：gsm8k=20/math=16/humaneval=30/mbpp=4/bbh=**58.0**/mmlu=running（bbh 19:54 完）；⑤ **wait_raw_sft_then_l2.sh (PID 2336923)** 活（等 raw SFT 完→自动起 L2）；⑥ vision 活（GPU7=6.2GB）。**九 ckpt L2 总表**（l2_avg）：base **23.5** / sft_coldstart 20.7 / grpo_g8 22.7 / dapo 21.0 / sft_real_math **27.0**(最佳) / sft_real_math_code 27.0 / sft_numinamath 26.0 / sft_metamath **26.8** / sft_openmath2 5/6(mmlu running)。**下一步**：等 OpenMath2 mmlu→combined_math 6 集→聚合；等 raw SFT 完(~02:10)→自动 L2；等 combined_large 完(~22:10 12-19)→L2。GPU4=23.7GB/GPU5=41.0GB/GPU6=0/GPU7=6.2GB(vision)。
 
-> 📦 **wake1956–1958（2026-12-18 19:0x · 心跳 · 已归档）**→ 要点同上（raw SFT 50→225→325→375 / combined_large 3400→3500→3575→3625 / OpenMath2 mbpp DONE bbh 起跑）。
+> 📦 **wake1956–1959（2026-12-18 19:0x · 心跳 · 已归档）**→ 要点同上（raw SFT 50→375 / combined_large 3400→3625 / OpenMath2 mbpp DONE→bbh DONE 58.0%）。
 
 > [09:39] **wake1949 · 心跳**：relay **3859513** 活；ops inbox 仍 RUN 366（无新令）；git `0 0` 对齐。① **OpenMath2 L2 gsm8k=20.0%(20/100) ✅ DONE**，**math 运行中**（PID 1764534，~43min，CPU nice 19，Mamba2 ref fallback 慢；后续 humaneval→mbpp→bbh→mmlu 串行，wait_openmath2 PID 357532 管）；② **combined_math 80K SFT** step **4575/5049(90.6%,epoch 2/2,loss=0.35,10.6s/step,ETA~50min~10:30,GPU4 PID 634181 活)**；③ **200K combined_large SFT** step **675/12244(5.5%,epoch 1/2,loss=0.33,12.3s/step,ETA~39.5h~12-21,GPU5 PID 1632592 活)**。wait_combined_math(PID 638596?)等 combined_math 退出→自动起 combined_math L2 eval。vision 活（loop PID 3457544 + VQA server GPU7 6.2GB）。GPU4=100%/GPU5=100%/GPU6=0/GPU7=6.2GB。**下一步**：等 OpenMath2 五集出齐→combined_math 完(~10:30)→wait 起 combined_math L2 eval→聚合 10+ ckpt 总表。
 
@@ -94,7 +94,7 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake1959。**L2 六集对齐（用户令 12-16 最高优先）**：**十 ckpt L2 总表**（l2_avg）：base **23.5** / sft_coldstart(合成) **20.7**(-2.8) / grpo_g8(合成RL) **22.7**(-0.8) / dapo_200upd(合成RL) **21.0**(-2.5) / **sft_real_math(真实 GSM8K+MATH 14853) 27.0**(+3.5,最佳) / sft_real_math_code(+374 MBPP) 27.0(+3.5,code中性) / sft_numinamath(30K) 26.0(+2.5) / **sft_metamath(50K) 26.8**(+3.3,第二优) / sft_openmath2 4/6(gsm8k 20/math 16/humaneval 30/mbpp 4.0, bbh+mmlu running) / sft_combined_math 0.0(6/6 待补)（vs MiniCPM5-2B 58.5%）。**改选更张坐实：真实 math SFT 唯一正杠杆；合成数据/RL 全负**。**SFT 进展**：① raw-format SFT (MetaMathQA 50K raw completion) GPU4 PID 2316845 step 375/3125(12.0%) loss=0.35 ETA~02:00 12-19；② combined_large 200K SFT GPU5 PID 1632592 step 3625/12244(29.6%) loss=0.36 ETA~01:00 12-20；③ combined_math 80K SFT DONE(11:03)，L2 eval 待评（rerun 中）；④ L2 eval rerun PID 2165922 OpenMath2 bbh running→mmlu→combined_math 6 集。落盘 `rl_baize2b_l2_summary.json`（git 8dd8dc79fe 已推）。
+- PHASE: posttrain-wake1960。**L2 六集对齐（用户令 12-16 最高优先）**：**九 ckpt L2 总表**（l2_avg）：base **23.5** / sft_coldstart(合成) **20.7**(-2.8) / grpo_g8(合成RL) **22.7**(-0.8) / dapo_200upd(合成RL) **21.0**(-2.5) / **sft_real_math(真实 GSM8K+MATH 14853) 27.0**(+3.5,最佳) / sft_real_math_code(+374 MBPP) 27.0(+3.5) / sft_numinamath(30K) 26.0(+2.5) / **sft_metamath(50K) 26.8**(+3.3) / sft_openmath2 5/6(gsm8k 20/math 16/humaneval 30/mbpp 4/bbh 58, mmlu running) / sft_combined_math 0/6(queued)（vs MiniCPM5-2B 58.5%）。**改选更张坐实：真实 math SFT 唯一正杠杆；合成数据/RL 全负**。**SFT 进展**：① raw-format SFT (MetaMathQA 50K raw completion) GPU4 PID 2316845 step 475/3125(15.2%) loss=0.43 ETA~02:10 12-19；② combined_large 200K SFT GPU5 PID 1632592 step 3675/12244(30.0%) loss=0.59 ETA~22:10 12-19；③ combined_math 80K SFT DONE(11:03)，L2 eval queued（rerun 中）；④ L2 eval rerun PID 2165922 OpenMath2 mmlu running→combined_math 6 集。落盘 `rl_baize2b_l2_summary.json`（git 8dd8dc79fe 已推）。
 - PREV PHASE: **DAPO vs GRPO 收口（对称 200upd · 负结果）**：SFT=50.91% < DAPO@200upd=58.64% < GRPO-G8@200upd=71.82%（GRPO-vs-DAPO p=2.4e-6，cheat=0/660）⇒ DAPO 4 改进在 2.2B 未复现 32B 结论，朴素 GRPO-G8 最优。落盘 rl_baize2b_dapo_summary.json。
 - survey1 17 模型 + survey2 9 codegen 已闭（eval 因 sandbox .75 hung 阻塞=infra）。pretrain iter≈484k/700k ETA≈2027-01-03。
 - git 铁律(condensed): ⚠ NFS stale-ref：fetch 后绝不用符号 ref origin/main read-tree，用显式 hash；工作树 NFS 巨大，pull --rebase/reset --mixed hang D-state ⇒ 纯对象库提交法（temp-index read-tree --reset <hash>→hash-object→update-index 仅本线→write-tree→commit-tree→update-ref→push）+verify diff 只含本线；push 前重 fetch 用最新 origin。提交前缀 posttrain；不用 -A，用 git add -- 本线路径。
@@ -105,8 +105,8 @@ WAITING: 0
 | GPU | 用途 | 状态 |
 |:--:|:--|:--|
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
-| 4 | raw-format SFT (PID 2316845) step 375/3125 (12.0%) loss=0.35 | ✅ 训练中 |
-| 5 | combined_large 200K SFT (PID 1632592) step 3625/12244 (29.6%) loss=0.36 | ✅ 训练中 |
+| 4 | raw-format SFT (PID 2316845) step 475/3125 (15.2%) loss=0.43 | ✅ 训练中 |
+| 5 | combined_large 200K SFT (PID 1632592) step 3675/12244 (30.0%) loss=0.59 | ✅ 训练中 |
 | 6 | (空闲, vision 1-bit 测速已完成) | ⬜ 空闲 |
 | 7 | vision VQA (PID 3949169, 6.2GB) | ✅ vision 在用 |
 
