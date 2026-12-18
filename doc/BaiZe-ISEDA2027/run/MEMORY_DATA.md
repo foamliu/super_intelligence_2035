@@ -22,10 +22,14 @@
 > - 记：`CPU 核数 / 内存 / 加载时长 / prompt tok/s / gen tok/s / 峰值 RSS`
 >
 > **记录**：`MEMORY_DATA.md` 顶部一行 + `daily-memories-data/2026-12-16.md`。
+>
+> ✅ **三件事全部完成（2026-12-18 13:14 闭合）**：① cimi MCP = 健康（真调 `cimi_search` 返回真实云结果非 error）② 1-bit 已下 `UD-IQ1_S` 5 shard 233GB + engram（du=217G，0 .incomplete）③ **CPU 推理实测完成**：加载 ~505s(8.4min) / prompt 0.8 t/s / gen 0.4 t/s / 峰值 RSS 28.6GB / 224 核 -t32 nice19（与 pretrain 同机争用+Engram 110GB SSD 流式 I/O 瓶颈，0.4 t/s 为真实负载实测，非无负载上限；对照社区无负载 ~8-11 t/s）。结果落 `run/data/cpu_infer_test_ud_iq1s.json`。
 
 > 🔴 **用户令 · 2026-12-16 08:2x（最高优先）· 本机 ops 中继：若不在 → 拉起来**（详见 `BAIZE_DATA_TASK.md` 顶部）：`pgrep -af baize_ops_relay.sh` 看 `.12` 本机 relay 在不在；不在则 `setsid bash doc/BaiZe-ISEDA2027/run/baize_ops_relay.sh > /tmp/baize_ops_relay.log 2>&1 < /dev/null &` 拉起（⚠️ 同机只留一个实例，先 `pgrep -af relay` 看别的线是否已起；`STATE` 写死 `.last_run_id.17` 起前先 cat；`.12` 历史另有变体脚本 ops-relay[12]）；已在则确认健康。记录到本 MEMORY 顶部 + daily。**背景**：relay 自 12-12 01:44 RUN 366 后 4 天无回执。
 
 WAITING: 1
+
+> ✅ **第563轮 · 完成用户令 12-16 ③ CPU 推理实测**：① cimi MCP = 健康（真调 `cimi_search` RequestId `acd1dc44-d9f1-4ede-85e8-7b9748a3191c` 返回网易/IT之家/OceanWay/华军/TPS/smzdm 真实云结果非 error）② 1-bit 下载完好（217G，0 .incomplete）③ **CPU 推理实测 DONE**：llama.cpp build11717 deepseek41 加载 UD-IQ1_S 成功，`[Prompt 0.8 t/s | Generation 0.4 t/s]`，加载 ~505s，峰值 RSS 28.6GB，wall 605s，EXIT=0（详见 `run/data/cpu_infer_test_ud_iq1s.json`；与 pretrain 同机争用，0.4 t/s 为负载下实测非能力上限）④ 测试后训练健康无影响（torchrun rank0 PID 2003902 + worker ssh .29 仍活，RAM avail 235G 恢复，llama-cli 已退出）⑤ S2 训练健康（latest ckpt iter_0526000）⑥ ops relay v2 PID 693857 ppid=1 健康 ⑦ git 0 behind 0 ahead（共享树 posttrain/vision/harness/news/research 在途不碰）⑧ inbox RUN 366 无 data 新令 ⑨ S3 分词 0 进程仍暂停（Dec9 令等 S2 完成）⑩ disk /nas_inference 40%(28T)·/nas_user 81%(22T)·/nas_train 90%(23T)。**设 WAITING:1**（S3 等 S2 训练完成 ~2027-01-03，真外部长阻塞，无本线异步任务在跑）。
 
 > ✅ **第562轮 · 例行巡检（状态无变化）**：① cimi MCP = 健康（真调 `cimi_search` RequestId `9bc44328-1692-4cd2-be1b-22e417f557be` 返回 Unsloth官方文档/新浪财经/QQ浏览器/IT之家/AI邮报/TPS/cldnavi 真实云结果非 error）② 1-bit 下载完好（`unsloth_DeepSeek-V4.1-Flash-1214-GGUF/` du=217G，0 `.incomplete`）③ S2 训练健康（torchrun rank0 PID 2003902 + 4× pretrain_launcher PID 2011677-682，argv 9src/120shard+WSD+seed1234+seq16384+iters700000+blockwise+flash，latest ckpt `iter_0526000`）④ ops relay v2 PID 693857 ppid=1 etime 1-18:04:52 健康 ⑤ git `rev-list --left-right --count`=0 0（HEAD==origin/main；共享树有别线在途改动 posttrain/vision/harness/news/research，不碰）⑥ inbox RUN_ID=366 无 data 新令（mtime Dec12 08:55 未变，`.last_run_id.12`=366）⑦ S3 分词 0 实际进程仍暂停（用户令 Dec9 等 S2 完成）⑧ disk /nas_inference 40%(28T free)·/nas_user 81%(22T free)·/nas_train 90%(23T free)。**设 WAITING:1**（S3 等 S2 训练完成 ~2027-01-03，真外部长阻塞，无本线异步任务在跑）。
 
