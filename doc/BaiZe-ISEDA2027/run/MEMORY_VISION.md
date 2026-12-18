@@ -1,5 +1,13 @@
  WAITING: 0
 
+> 🚀 opencode session 2026-12-18 08:3x · **spec decoding param sweep: `--spec-draft-n-min 1` = +8.9-9.7% gen (best new param); p-min 0.1-0.3 marginal (+3-4% within noise); p-min ≥0.5 hurts**：
+> - **新增 `--spec-draft-n-min 1`** 到最佳配置：forces ≥1 draft token/round, gen 12.6-12.7 t/s under load 185-188 (vs baseline 11.57 ± 0.25 at load 183-195)。
+> - **p-min sweep**: 0.1=+3.7%, 0.3=+3.5% (within noise), 0.5=flat, **0.75=-27% (too restrictive)**。DSpark draft 已有高 confidence，filtering 增益小（unlike vanilla MTP where p-min 0.75 rescued 1.8x）。
+> - **负结果**: draft KV q4_0 -3%（CPU draft dequant overhead）/ Q2K-Q4K draft FAIL（incompatible GGUF）/ p-split=0.0+p-min=0.3 no synergy。
+> - **绝对值低于 session 07:3x**: 11.5-12.7 vs 15.0-15.6 t/s。原因: load 183-195 vs 177（posttrain SFT GPU4-5 + 其他进程竞争）。
+> - cimi_search #19-20 完成（p-min tuning + git fetch），详见 daily 2026-12-18 session 08:3x。
+> - 全部旧活跃令仍 ✅。**WAITING: 0**。
+
 > 🚀 opencode session 2026-12-18 07:3x · **`--load-mode mmap+mlock` → gen 15.0-15.6 t/s (+11% over prev best, +103% vs original 7.4)**：
 > **新最佳配置**：`build-ggml2 + -ngl 27 -ncmoe 10 -ctk q8_0 -ctv q8_0 -md $DRAFT --spec-type draft-dspark -ngld 0 --spec-draft-n-max 3 -td 16 -fa on --moe-cache-cpu-share 0.95 --numa distribute --load-mode mmap+mlock`（GPU6,7 · 128in/64out · nice19 · load~177）。
 > - **`--load-mode mmap+mlock` 是本轮最大发现**：pin 233GB 权重到 RAM，减少 minor page faults → gen avg 13.75→15.3 t/s（+11%）。4 runs 一致（14.3/13.2 baseline vs 15.6/15.0 mlock）。
