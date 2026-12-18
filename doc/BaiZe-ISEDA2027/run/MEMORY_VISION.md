@@ -1,5 +1,15 @@
  WAITING: 0
 
+> 🚀 opencode session 2026-12-18 18:3x · **Override-tensor / -cmoe experiments + tandem.cpp research → parameter space exhausted (48+ configs across 7 sessions)**：
+> - **8 new configs tested** (n=64, GPU6+7, nice19, load~184-192): `ngl99 -cmoe` (8.6, -17%), `ngl40 -cmoe` (8.1, -21%), `ngl40 ncmoe40` (8.5, -18%), `ngl35 -cmoe` (6.7, -35%), `ngl99 -cmoe -ot shared_expert=CUDA0` (8.2, -20%), `ngl27 ncmoe10 -ot '.*ffn_.*_exps.*=CPU'` (6.8, -34%). Baseline A=10.3 / H=10.4 gen t/s (best).
+> - **结论**：`-cmoe` (all experts on CPU) consistently -17~35% vs baseline. Having 17 layers' experts directly on GPU is faster than caching all from CPU. `-ot` fine-grained placement also worse. **Parameter space exhausted.**
+> - **tandem.cpp ruled out**: model fits in RAM (755GB >> 233GB); our build already has `--moe-cache-cpu-share` (same core feature). ReviewRamble: "tandem.cpp earns its place when model is bigger than RAM, much less when it fits."
+> - **Build confirmed current**: commit 6a56d78 (Dec 18) includes PR #33963 (graph-level moe-cache). No update needed.
+> - **Final result**: gen 7.4 → 15.0-15.6 t/s (+107%) at load ~177. Optimizations: numa distribute (+18%) + mmap+mlock (+11%) + DSpark spec (+24%) + q8kv (+14%) + n-min 1 (+9%).
+> - cimi_search #21-25 (本轮 5 新 query: PR #33963 / tandem.cpp / -ot / server-mode / mixed-quant), 详见 daily 2026-12-18 session 18:3x.
+> - **Remaining avenues (not actionable without significant engineering)**: ik_llama.cpp fork (AVX-512 IQ1_S kernels, uncertain deepseek41 support) / llama-modchip (non-temporal streaming, prebuilt has no CUDA) / wait for lower load to re-verify 15+ t/s.
+> - 全部旧活跃令仍 ✅。**WAITING: 0**。
+
 > 🚀 opencode session 2026-12-18 17:3x · **Round 5 sweep: 11 configs tested, none beat baseline — current best config confirmed optimal**：
 > - **11 new configs tested** (n=64, GPU6+7, nice19, load~176-188): `--spec-draft-n-cpu-moe 3` (10.3, -13%), `--moe-cache-mib 40000`+draft_ncmoe3 (10.2, -14%), `-ngl 30` (OOM), `--spec-draft-n-max 5` (hung/died), `-lm none` (10.2 gen but 38.5 pp), `--moe-cache-fit`+draft_ncmoe3 (10.6, -10%), `-t 48 -td 8` (10.2, -14%), `-rea off` (10.7, -9%), `-ngld 1` (10.8, -8%), `-ngld 2` (OOM). Baseline A = 11.8 gen t/s (best).
 > - **结论**：当前最佳配置已是参数空间最优点。`--spec-draft-n-cpu-moe` / `-ngld 1+` / `-lm none` / 减线程 / `-rea off` / `--moe-cache-fit` / `--moe-cache-mib` 全部不如 baseline。
