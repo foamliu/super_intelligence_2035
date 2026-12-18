@@ -1,12 +1,12 @@
  WAITING: 0
 
-> 🚀 opencode session 2026-12-18 05:3x · **`--numa distribute` → gen 12.0-13.7 t/s (+76% vs original 7.4)**：
-> **新最佳配置**：`build-ggml2 + -ngl 27 -ncmoe 10 -ctk q8_0 -ctv q8_0 -md $DRAFT --spec-type draft-dspark -ngld 0 --spec-draft-n-max 3 -td 16 -fa on --moe-cache-cpu-share 0.95 --numa distribute`（GPU6,7 · 128in/128out · nice19 · load~175-190）。
-> - **`--numa distribute` 是本轮最大发现**：gen 11.0→12.0-13.7 t/s（mean ~13.0, +18% over prev best, +76% vs original 7.4）。4-socket NUMA（Xeon 8480+）分布 MoE 计算到本地内存节点。
-> - `-lm none` 无 gen 增益但增 25-30s mlock 开销 → 不用。`numactl --interleave=all` 不叠加增益。
-> - ncmoe 10-12 最优；ngl28+ = VRAM OOM；nmax2≈nmax3（~13 t/s）；nmax5 劣（10.9）。
-> - 长序列验证：n=256 gen 12.3, n=512 gen 12.0 → 改进稳定。
-> - 11 cimi_search queries 完成（6 prior + 5 new: NUMA/ggml-PRs/AMX/draft-alt/mlock），详见 daily 2026-12-18。
+> 🚀 opencode session 2026-12-18 07:3x · **`--load-mode mmap+mlock` → gen 15.0-15.6 t/s (+11% over prev best, +103% vs original 7.4)**：
+> **新最佳配置**：`build-ggml2 + -ngl 27 -ncmoe 10 -ctk q8_0 -ctv q8_0 -md $DRAFT --spec-type draft-dspark -ngld 0 --spec-draft-n-max 3 -td 16 -fa on --moe-cache-cpu-share 0.95 --numa distribute --load-mode mmap+mlock`（GPU6,7 · 128in/64out · nice19 · load~177）。
+> - **`--load-mode mmap+mlock` 是本轮最大发现**：pin 233GB 权重到 RAM，减少 minor page faults → gen avg 13.75→15.3 t/s（+11%）。4 runs 一致（14.3/13.2 baseline vs 15.6/15.0 mlock）。
+> - **CPU = Xeon 8358 Ice Lake**（非 8480+）：2 socket × 2 NUMA = 4 nodes, 128 threads, 有 AVX-512 VBMI+VNNI, **无 AMX**。
+> - 负结果照写：`--poll 0` 14.7（劣）/ cpu-share 1.0 14.7（劣）/ ncmoe 12 14.7（无增益）/ -t 64 14.6（劣）/ -b 4096 -ub 4096 OOM / LLAMA_MOE_CACHE_DIRECT_IO=1 14.7（劣）/ --moe-cache-fit 15.1（持平）/ --numa isolate 0.2（1 node 装不下）/ numactl interleave 15.4（持平）。
+> - **llama-modchip**（synchopate/llama-modchip v4.0.1）：AVX-512 kernel patches +53% decode（non-temporal `_MM_HINT_NTA` + cache tiling），但 prebuilt binary **无 CUDA**（不能 GPU offload）→ 不可直接用。源码 patches 基于 b12981，与最新 CUDA build 合并需大量工作 → TODO(BLOCKED: 工程量大)。
+> - 18 cimi_search queries 完成（prior 16 + new 2: AVX-512 MoE dequant / llama-modchip prebuilt），详见 daily 2026-12-18。
 > - 全部旧活跃令仍 ✅。**WAITING: 0**。
 
 > 🚀 opencode session 2026-12-18 02:4x · **DSpark speculative decoding + KV cache quantization → gen 10.5-12.2 t/s (+33-65% vs baseline 7.4-7.9)**：
