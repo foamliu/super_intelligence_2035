@@ -47,23 +47,28 @@ class SFTDataset(Dataset):
 
     def __getitem__(self, idx):
         record = self.records[idx]
-        messages = record["messages"]
 
-        # Use the tokenizer's chat template (DeepSeek-V4.1-Flash format)
-        # Build full conversation
-        full_text = self.tokenizer.apply_chat_template(
-            messages,
-            tokenize=False,
-            add_generation_prompt=False,
-        )
+        if "text" in record and "prompt_text" in record:
+            full_text = record["text"]
+            prompt_text = record["prompt_text"]
+        else:
+            messages = record["messages"]
 
-        # Build prompt-only text (for masking)
-        prompt_messages = messages[:-1]  # all but assistant
-        prompt_text = self.tokenizer.apply_chat_template(
-            prompt_messages,
-            tokenize=False,
-            add_generation_prompt=True,
-        )
+            # Use the tokenizer's chat template (DeepSeek-V4.1-Flash format)
+            # Build full conversation
+            full_text = self.tokenizer.apply_chat_template(
+                messages,
+                tokenize=False,
+                add_generation_prompt=False,
+            )
+
+            # Build prompt-only text (for masking)
+            prompt_messages = messages[:-1]  # all but assistant
+            prompt_text = self.tokenizer.apply_chat_template(
+                prompt_messages,
+                tokenize=False,
+                add_generation_prompt=True,
+            )
 
         # Tokenize
         full_ids = self.tokenizer(
