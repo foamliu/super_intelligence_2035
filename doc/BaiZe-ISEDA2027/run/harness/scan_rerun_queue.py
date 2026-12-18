@@ -9,8 +9,11 @@
   * arm0-4（run_verified_full.py 产物）：model_patch 为空 且
     （_quota_blocked=True 或 _rate_limited=True 或 usage 全 0 令牌）
     → 属于「模型从未真正生成」的 infra 空 patch，需重跑。
-  * arm5（qiming 产物，无 _quota_blocked/_rate_limited 字段）：model_patch 为空 且
-    usage.total_tokens > 0 → astropy 大 token 配额 429 留下的空 patch，需重跑。
+  * arm5（qiming 产物，无 _quota_blocked/_rate_limited 字段）：
+    - model_patch 为空 且 usage.total_tokens > 0 → astropy 大 token 配额 429 空 patch，需重跑。
+    - 2026-12-18 用户令补漏：model_patch 非空 但 total_tokens=0 ⇒ infra 失败（不是有效、
+      不是能力失败）。根因 = 12-14 deepseek key 错误（空 body 403）→ 模型 API 从未返回
+      真实 completion → git_patch 捕获 submodule 占位 / workdir 残留的假 patch，需重跑。
 
 用法：
   python3 scan_rerun_queue.py --run-tag 1213_deepseek6x500
@@ -80,16 +83,25 @@ def scan_arm(arm: int, run_tag: str) -> list[dict]:
             continue
         for o in _as_list(raw):
             patch = (o.get("model_patch") or "").strip()
-            if patch:
-                continue
             iid = o.get("instance_id") or base
             if arm == 5:
-                # qiming：空 patch + total_tokens>0 = astropy 配额 429
+                # qiming：usage 来自 meta.json / gw log，0-token = 模型 API 从未返回真实 completion。
+                if patch:
+                    # 2026-12-18 用户令补漏：非空 patch 但 total_tokens=0 ⇒ infra 失败
+                    # （12-14 key 错误 → 空 body 403 → git_patch 捕获 submodule 占位 / workdir 残留）
+                    if _total_tokens(o) == 0:
+                        hits.append({"instance_id": iid, "reason": "qiming_patch+0tok",
+                                     "file": str(Path(f).relative_to(VF))})
+                        break
+                    continue
+                # 空 patch + total_tokens>0 = astropy 配额 429
                 if _total_tokens(o) > 0:
                     hits.append({"instance_id": iid, "reason": "qiming_empty+tok>0",
                                  "file": str(Path(f).relative_to(VF))})
                     break
             else:
+                if patch:
+                    continue
                 reasons = []
                 if o.get("_quota_blocked"):
                     reasons.append("quota_blocked")

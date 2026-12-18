@@ -35,6 +35,8 @@ manifests/adaptive_concurrency_*.json
 manifests/adaptive_concurrency_*_events.jsonl
 manifests/adaptive_429_watcher_offsets_*.json
 manifests/rerun_queue_*.json
+manifests/arm5_fakepatch_rca_*.json
+manifests/arm5_0tok_rerun_ids_*.txt
 manifests/eta_measured_*.json
 manifests/eta_t3_*.json
 manifests/eta_t4_*.json
