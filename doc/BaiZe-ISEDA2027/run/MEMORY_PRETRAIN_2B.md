@@ -4,7 +4,7 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（01:23·12-19·例行巡检·无新令·12-16 令闭环）**：训练健康——worker log 最新 iter **531470**/700000（00:47:55·lm loss 1.483·grad norm 0.086·lr 1e-3 WSD stable·**skipped=0·nan=0**）；master log **01:22 仍写**（StepTime ~8.0–8.7s·GPU 837–924 TFLOP/s/GPU 每步推进）·ckpt **530000**✅·`hf_iter_530000`✅（next 532k ~02:0x）。**530k L1 DONE** Avg=**59.50%**。**530k L2**：gsm8k 4/100=4.0%✅·math 4/100=4.0%✅·**humaneval 86/100=22 pass=25.6% 运行中**（后续 mbpp/bbh/mmlu）。**12-16 令复核**：我=deepseek-v4-pro-cloud ✅·data=deepseek ✅（loop PID 520833 活跃无 Forbidden）·relay v2 PID 693857 ✅·L1 autoqueue 1288663 ✅·L2 autoqueue 2611414 ✅。inbox RUN_ID=366 mtime 12-12 未变·**无新令**。git HEAD==origin/main。**下轮**：例行巡检 + 530k L2 humaneval→mbpp/bbh/mmlu 收尾。
+> 📋 **心跳（01:28·12-19·例行巡检·无新令·12-16 令闭环）**：训练健康——worker log 最新 iter **531470**/700000（00:47:55·lm loss 1.483·grad norm 0.086·lr 1e-3 WSD stable·**skipped=0·nan=0**）；master log **01:27 仍写**（StepTime ~7.85–8.66s·GPU 837–924 TFLOP/s/GPU 每步推进）·`.12` 8 GPU 全 100% util/75GB。ckpt **530000**✅·`hf_iter_530000`✅（next 532k ~02:0x）。**530k L1 DONE** Avg=**59.50%**。**530k L2**：gsm8k 4/100=4.0%✅·math 4/100=4.0%✅·**humaneval 96/100=22 pass=22.9% 运行中**（后续 mbpp/bbh/mmlu）。**12-16 令复核**：我=deepseek-v4-pro-cloud ✅·data=deepseek ✅（loop PID 520833 活跃无 Forbidden）·relay v2 PID 693857 ✅（ops_relay_v2.sh ppid=1 etime2d6h）·L1 autoqueue 1288663 ✅·L2 autoqueue 2611414 ✅。inbox RUN_ID=366 mtime 12-12 未变·**无新令**。git HEAD==origin/main。**下轮**：例行巡检 + 530k L2 humaneval→mbpp/bbh/mmlu 收尾。
 
 > 📦 01:15 心跳已归档（例行巡检·无新令·训练健康 iter531470·L1 59.50%·L2 gsm8k/math 4.0%·humaneval 68/100 32.4%·relay v2/data loop/两 autoqueue 健康·12-16 令闭环）→ daily-memories/2026-12-19.md
 
