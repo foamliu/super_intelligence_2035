@@ -4,7 +4,9 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（19:40·12-18·例行巡检·无新令·12-16 令三件套仍闭环）**：训练健康——worker log 19:29:55 iteration **529150**/700000（step 8353.2ms·lm loss 1.4939·grad norm 0.082·lr 1e-3 WSD stable·consumed 135462400·0 NaN·0 skip）；master log 19:33 仍写（StepTime 7.88–8.73s·GPU 830–920 TFLOP/s/GPU）；ckpt **528000** 已落盘（`latest_checkpointed_iteration.txt`=528000·next 530000 ~21:00）；torchrun rank0=.12(PID2003902 etime11d14h)+pretrain_launcher+.29 rank1(ssh1995247)。**12-16 令复核**：我=deepseek-v4-pro-cloud ✅（`baize_pretrain_loop.sh:32`）·data=deepseek-v4-pro-cloud ✅（`baize_data_loop.sh:30`）·① relay v2 PID693857 ✅（ppid=1·etime2d·`ops_relay_v2.sh`·state=.last_run_id.12=366）·③ data loop PID520833 ✅（ppid=1·etime1d7h）。L1 autoqueue PID1288663 ✅·L2 autoqueue PID2611414 ✅（next eval=530k）。inbox RUN_ID=366 mtime 12-12 未变·**无新令**。git HEAD==origin/main（0/0）。**下轮**：例行巡检 + 530k ckpt 落盘（~21:00）+ 530k L1/L2 eval。
+> 📋 **心跳（19:42·12-18·例行巡检·无新令·12-16 令三件套仍闭环）**：训练健康——worker log 19:35:13 iteration **529190**/700000（step 7893.2ms·lm loss 1.4986·lr 1e-3 WSD stable·consumed 135472640·0 NaN·0 skip）；master log 19:41 仍写（StepTime 7.85–8.04s·GPU 902–923 TFLOP/s/GPU）；tb events 19:41:02 仍写；.12 本机 8 卡 93–100%·各 ~75GB；ckpt **528000** 已落盘（`checkpoints/latest_checkpointed_iteration.txt`=528000·next 530000 ~21:00）；pretrain_launcher×8(PID2130368 等 etime11d14h)+rank1(ssh)。**12-16 令复核**：我=deepseek-v4-pro-cloud ✅（`baize_pretrain_loop.sh:32`）·data=deepseek-v4-pro-cloud ✅（`baize_data_loop.sh:30`）·① relay v2 PID693857 ✅（ppid=1·etime2d·`ops_relay_v2.sh`·state=.last_run_id.12=366）·③ data loop PID520833 ✅（ppid=1·etime1d7h）。pretrain loop PID2403755 ✅·L1 autoqueue PID1288663 ✅·L2 autoqueue PID2611414 ✅（next eval=530k）。inbox RUN_ID=366 mtime 12-12 未变·**无新令**。git HEAD==origin/main（0/0）。**下轮**：例行巡检 + 530k ckpt 落盘（~21:00）+ 530k L1/L2 eval。
+
+> 📦 19:40 心跳已归档（例行巡检·无新令·训练 529150 健康·ckpt528000·relay v2/data loop/两 autoqueue 健康·12-16 令闭环）→ daily-memories/2026-12-18.md
 
 > 📦 19:30 心跳已归档（例行巡检·无新令·训练 529150 健康·ckpt528000·relay v2/data loop/两 autoqueue 健康·12-16 令闭环）→ daily-memories/2026-12-18.md
 
