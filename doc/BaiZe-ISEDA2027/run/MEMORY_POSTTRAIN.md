@@ -3,7 +3,7 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [01:47] **wake1989 · 心跳（5 任务全健康 · 进展平稳）**：relay **3859513** 活（ppid=1,2d）；ops inbox 无新令（RUN 366）；git pull --rebase --autostash clean（HEAD==origin/main）。① **raw SFT (PID 2316845 GPU4)** step **2875/3125**(92%,epoch 2/2,loss=0.25-0.47,8.7s/step,ETA~36min~02:23)；② **combined_large 200K SFT (PID 1632592 GPU5)** step **5400/12244**(44.1%,epoch 1/2,loss=0.28-0.69,12.3s/step,ETA~23.5h~01:15 12-20)；③ **combined_math L2 eval (PID 2165922)**：gsm8k=21/math=13/humaneval=35 DONE，**mbpp 运行中**（since 01:04, ~43min, model loaded 01:11, CPU nice 19 Mamba2 ref fallback 慢；后续 bbh→mmlu）；④ **wait_raw_sft_then_l2 (PID 2336923)** 活（等 raw SFT 完→自动起 raw_metamath L2 六集）；⑤ **GRPO g6 (PID 2714692 GPU6)** step **116/200**（cheat=0/1600 绿，math reward 0-0.44 震荡，**code=0.000 全程**=预期负结果，~47s/step,ETA~67min~02:53）；⑥ vision 活（GPU7 8.7GB@0%, PID 3949169+2850457）。GPU4=25.5GB@100%/GPU5=41GB@100%/GPU6=26GB@67%/GPU7=8.7GB。**下一步**：等 combined_math mbpp/bbh/mmlu 出齐→raw SFT 完(~02:23)→wait 起 raw_metamath L2→GRPO g6 完(~02:53)→评 GRPO g6 L2→聚合总表。
+> [01:55] **wake1990 · 心跳（5 任务全健康 · 进展平稳）**：relay **3859513** 活（ppid=1,2d）；ops inbox 无新令（RUN 366）；git checkout origin/main -- MEMORY_POSTTRAIN（origin 已含 wake1989）。① **raw SFT (PID 2316845 GPU4)** step **2925/3125**(93.6%,epoch 2/2,loss=0.25-0.47,8.7s/step,ETA~29min~02:22)；② **combined_large 200K SFT (PID 1632592 GPU5)** step **5425/12244**(44.3%,epoch 1/2,loss=0.50-0.67,12.3s/step,ETA~23h~01:00 12-20)；③ **combined_math L2 eval (PID 2165922)**：gsm8k=21/math=13/humaneval=35 DONE，**mbpp 运行中**（PID 2811769, since 01:04, ~51min, CPU nice 19 Mamba2 ref fallback 慢；后续 bbh→mmlu）；④ **wait_raw_sft_then_l2 (PID 2336923)** 活（等 raw SFT 完→自动起 raw_metamath L2 六集）；⑤ **GRPO g6 (PID 2714692 GPU6)** step **124/200**（cheat=0/1600 绿，math reward 0.06-0.56 震荡，**code=0.000 全程**=预期负结果，~47.5s/step,ETA~60min~02:53）；⑥ vision 活（GPU7 13.2GB@0%, PID 2833037）。GPU4=25.5GB@100%/GPU5=41GB@100%/GPU6=26GB@63%/GPU7=13.2GB。**下一步**：等 combined_math mbpp/bbh/mmlu 出齐→raw SFT 完(~02:22)→wait 起 raw_metamath L2→GRPO g6 完(~02:53)→评 GRPO g6 L2→聚合总表。
 
 > 📦 **wake1985–1987（2026-12-19 01:08~01:23 · 心跳 · 已归档）**→ 要点同上（raw SFT 2575→2750 / combined_large 5175→5275 / combined_math gsm8k DONE=21.0%→math=13→humaneval=35 DONE / GRPO g6 63→87）。
 
@@ -102,7 +102,7 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake1988。**L2 六集对齐（用户令 12-16 最高优先）**：**十 ckpt L2 总表**（l2_avg）：base **23.5** / sft_coldstart(合成) **20.7**(-2.8) / grpo_g8(合成RL) **22.7**(-0.8) / dapo_200upd(合成RL) **21.0**(-2.5) / **sft_real_math(真实 GSM8K+MATH 14853) 27.0**(+3.5,最佳) / sft_real_math_code(+374 MBPP) 27.0(+3.5) / sft_numinamath(30K) 26.0(+2.5) / **sft_metamath(50K) 26.8**(+3.3) / sft_openmath2(50K) **25.3**(+1.8,6/6闭) / sft_combined_math 3/6(gsm8k=21/math=13/**humaneval=35**=+7pp vs base,mbpp/bbh/mmlu running)（vs MiniCPM5-2B 58.5%）。**改选更张坐实：真实 math SFT 唯一正杠杆；合成数据/RL 全负**。**SFT 进展**：① raw-format SFT (MetaMathQA 50K raw) GPU4 PID 2316845 step 2750/3125(88%) loss=0.18 ETA~02:23；② combined_large 200K SFT GPU5 PID 1632592 step 5300/12244(43.3%) loss=0.36 ETA~01:15 12-20；③ combined_math 80K SFT DONE，L2 eval rerun 中（gsm8k=21/math=13/humaneval=35 DONE, mbpp running, PID 2165922）；④ wait_raw_sft_then_l2 PID 2336923 活(等 raw SFT 完→自动起 raw_metamath L2)；⑤ **GRPO g6 on sft_real_math** GPU6 PID 2714692 step 96/200（cheat=0/800,math reward 0-0.125,code=0 预期负）~46.5s/step ETA~02:50。落盘 `rl_baize2b_l2_summary.json`。
+- PHASE: posttrain-wake1990。**L2 六集对齐（用户令 12-16 最高优先）**：**十 ckpt L2 总表**（l2_avg）：base **23.5** / sft_coldstart(合成) **20.7**(-2.8) / grpo_g8(合成RL) **22.7**(-0.8) / dapo_200upd(合成RL) **21.0**(-2.5) / **sft_real_math(真实 GSM8K+MATH 14853) 27.0**(+3.5,最佳) / sft_real_math_code(+374 MBPP) 27.0(+3.5) / sft_numinamath(30K) 26.0(+2.5) / **sft_metamath(50K) 26.8**(+3.3) / sft_openmath2(50K) **25.3**(+1.8,6/6闭) / sft_combined_math 3/6(gsm8k=21/math=13/**humaneval=35**=+7pp vs base,mbpp/bbh/mmlu running)（vs MiniCPM5-2B 58.5%）。**改选更张坐实：真实 math SFT 唯一正杠杆；合成数据/RL 全负**。**SFT 进展**：① raw-format SFT (MetaMathQA 50K raw) GPU4 PID 2316845 step 2925/3125(93.6%) loss=0.25 ETA~02:22；② combined_large 200K SFT GPU5 PID 1632592 step 5425/12244(44.3%) loss=0.50 ETA~01:00 12-20；③ combined_math 80K SFT DONE，L2 eval rerun 中（gsm8k=21/math=13/humaneval=35 DONE, mbpp running, PID 2165922）；④ wait_raw_sft_then_l2 PID 2336923 活(等 raw SFT 完→自动起 raw_metamath L2)；⑤ **GRPO g6 on sft_real_math** GPU6 PID 2714692 step 124/200（cheat=0/1600,math reward 0.06-0.56,code=0 预期负）~47.5s/step ETA~02:53。落盘 `rl_baize2b_l2_summary.json`。
 - PREV PHASE: **DAPO vs GRPO 收口（对称 200upd · 负结果）**：SFT=50.91% < DAPO@200upd=58.64% < GRPO-G8@200upd=71.82%（GRPO-vs-DAPO p=2.4e-6，cheat=0/660）⇒ DAPO 4 改进在 2.2B 未复现 32B 结论，朴素 GRPO-G8 最优。落盘 rl_baize2b_dapo_summary.json。
 - survey1 17 模型 + survey2 9 codegen 已闭（eval 因 sandbox .75 hung 阻塞=infra）。pretrain iter≈484k/700k ETA≈2027-01-03。
 - git 铁律(condensed): ⚠ NFS stale-ref：fetch 后绝不用符号 ref origin/main read-tree，用显式 hash；工作树 NFS 巨大，pull --rebase/reset --mixed hang D-state ⇒ 纯对象库提交法（temp-index read-tree --reset <hash>→hash-object→update-index 仅本线→write-tree→commit-tree→update-ref→push）+verify diff 只含本线；push 前重 fetch 用最新 origin。提交前缀 posttrain；不用 -A，用 git add -- 本线路径。
@@ -113,10 +113,10 @@ WAITING: 0
 | GPU | 用途 | 状态 |
 |:--:|:--|:--|
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
-| 4 | raw-format SFT (PID 2316845) step 2750/3125 (88%) loss=0.18 | ✅ 训练中 |
-| 5 | combined_large 200K SFT (PID 1632592) step 5300/12244 (43%) loss=0.36 | ✅ 训练中 |
-| 6 | GRPO g6 on sft_real_math (PID 2714692) step 96/200, math reward 0-0.125, code=0 | ✅ 训练中 |
-| 7 | vision VQA (PID 3949169, 27.3GB@72%) | ✅ vision 在用 |
+| 4 | raw-format SFT (PID 2316845) step 2925/3125 (94%) loss=0.25 | ✅ 训练中 |
+| 5 | combined_large 200K SFT (PID 1632592) step 5425/12244 (44%) loss=0.50 | ✅ 训练中 |
+| 6 | GRPO g6 on sft_real_math (PID 2714692) step 124/200, math reward 0.06-0.56, code=0 | ✅ 训练中 |
+| 7 | vision VQA (PID 2833037, 13.2GB) | ✅ vision 在用 |
 
 - vLLM venv 持久 `/nas_data/app.e0031982/venvs/vllm_serve`（v0.33.0+torch2.14+cu130+transformers5.20.2）。survey serve 细节（GLM:8096/Mistral:8095/MiniCPM5 parser/skip_special_tokens）见 ARCHIVE_OPERATOR_POSTTRAIN.md。
 
