@@ -2,6 +2,7 @@
 # L2 六集对齐（改选更张 · 新 ckpt）：OpenMath2 SFT / combined_math SFT
 # limit=100, CPU-only, nice 19, HF transformers 直跑。与 run_l2_sixset.sh 同口径。
 set -u
+export PATH="/nas_data/app.e0031982/miniforge3/envs/py310/bin:$PATH"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 RUN_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 OUTBASE="$RUN_ROOT/l2_eval_20261216/results"
@@ -43,6 +44,11 @@ for entry in "${MODELS[@]}"; do
     continue
   fi
   for task in gsm8k math humaneval mbpp bbh mmlu; do
+    outdir="$OUTBASE/${tag}_${task}"
+    if [ -f "$outdir/results.json" ]; then
+      echo "[$(date '+%F %T')] SKIP $tag $task (results.json exists)" >> "$LOG"
+      continue
+    fi
     run_one "$tag" "$mpath" "$task"
   done
 done
