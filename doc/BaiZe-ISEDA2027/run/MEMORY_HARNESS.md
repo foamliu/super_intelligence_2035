@@ -12,6 +12,7 @@ ETA: (实测 2026-12-18 10:27 刷新(T59) · 主窗口 T2=09:52→now + 短窗 T
       TB 6x89:      已收口(12-14 报告已出 report_terminalbench_6x89_1214_doubao_tb6x89_zh.html)；enableBash 修复后重跑另计(依赖 SWE 收口)
        区间口径: 最快=T2→now 主窗口题/h / 最慢=T3→now 短窗题/h(短窗噪声大，为0退主窗口)；eval+gen_report 固定≈6h(1211 实测 5.7h)。1213 报告已出；kimi eval 中；glm/flash/qwen 依次收口后逐组 eval(错峰：避免多组 docker eval 抢内存)。
               假设(对 ETA 方向): ①白天同事抢 key→429 降并发=延后，夜间爬坡=提前；②arm5 qiming 串行硬瓶颈=延后(qwen 最重 wr267，最大不确定项)；③infra 空patch 二次 resume=延后(已计入 wr)；④key 稳定=提前。逐臂 valid/剩余/速度全表见 manifests/eta_t4_20261217.json。
+<!-- 📦 wake2585 心跳原文（例行巡检，无新令，续 wake2584。arm5 1213 resume 18/323 done、文件 195=177 有效+18 真 patch、全量复扫 0 fake 0-token/0 empty、现 case 19/323 django-11179、kimi arm5 421、qwen arm0 收口 500/500、glm arm5 474、其余 arm5 qiming 继续、predict 全活 0 runaway、内存 278G、ERROR=0）→ daily-memories-harness/2026-12-18.md -->
 <!-- 📦 wake2584 心跳原文（例行巡检，无新令，续 wake2583。arm5 1213 resume 18/323 done 全真 patch、现 case 19/323 django-11179、kimi arm5 422、qwen arm0 收口 500/500、glm arm5 473、其余 arm5 qiming 继续、predict 全活 0 runaway、内存 270G、ERROR=0）→ daily-memories-harness/2026-12-18.md -->
 <!-- 📦 wake2583 心跳原文（例行巡检，无新令，续 wake2582。arm5 1213 resume 18/323 done 全真 patch、现 case 19/323 django-11179、kimi arm5 422、qwen arm0 499/500、其余 arm5 qiming 继续、predict 全活 0 runaway、内存 270G、ERROR=0）→ daily-memories-harness/2026-12-18.md -->
 <!-- 📦 wake2582 心跳原文（例行巡检，无新令，续 wake2581。arm5 1213 resume 18/323 done 全真 patch、kimi arm5 422、qwen arm0 499/500、其余 arm5 qiming 继续、predict 全活 0 runaway、内存 270G、ERROR=0）→ daily-memories-harness/2026-12-18.md -->
