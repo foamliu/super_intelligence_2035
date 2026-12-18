@@ -4,6 +4,8 @@
 
 > **WAITING: 0**
 
+> 📋 **心跳（02:49·12-19·例行巡检·无新令·12-16 令闭环）**：训练健康——`.12` 8 卡 util 94–100%（~75GB/卡）·worker log 最新 iteration **532270**/700000（02:36:17·lm loss 1.495·grad norm 0.416·lr 1e-3 WSD stable·**skipped=0·nan=0**·step 7.85s）。**ckpt 532000 ✅**（`latest_checkpointed_iteration.txt`=532000·`iter_0532000` 目录在）·`hf_iter_530000`✅（532k hf 待 autoqueue CONVERTER）。**530k L1 DONE** Avg=**59.50%**（arc_c35/arc_e66/boolq63/hellaswag49/obqa39/piqa74/sciq89/wino61）。**530k L2 DONE** Avg=**18.67%**：gsm8k 4.0%·math 4.0%·humaneval 22.0%·mbpp 2.0%·bbh 58.0%·mmlu 22.0%。**12-16 令复核**：relay v2 PID 693857 ✅·data loop PID 520833 ✅（deepseek-v4-pro-cloud·无 Forbidden）·L1 autoqueue 1288663 ✅·L2 autoqueue 2611414 ✅。inbox RUN_ID=366 mtime 12-12 未变·**无新令**。git HEAD==origin/main（0e40dc1d）。**下轮**：例行巡检 + 532k hf 转换 + 532k L1/L2 autoqueue。
+
 > 📋 **心跳（02:39·12-19·例行巡检·无新令·12-16 令闭环）**：训练健康——`.12` 8 卡 util 57–100%（~75GB/卡）·worker log 最新 iteration **532270**/700000（02:36:17·lm loss 1.495·grad norm 0.416·lr 1e-3 WSD stable·**skipped=0·nan=0**·step 7.85s）。**ckpt 532000 ✅**（`latest_checkpointed_iteration.txt`=532000）·`hf_iter_530000`✅（532k hf 待 autoqueue CONVERTER）。**530k L1 DONE** Avg=**59.50%**。**530k L2**：gsm8k 4.0%✅·math 4.0%✅·humaneval 22.0%✅·mbpp 2.0%✅·**bbh 运行中 81/100=54.3%**（boolean_expressions·~20s/题·后续 mmlu）。**12-16 令复核**：relay v2 PID 693857 ✅（ppid=1）·data loop PID 520833 ✅（`deepseek-v4-pro-cloud`·无 Forbidden）·L1 autoqueue 1288663 ✅·L2 autoqueue 2611414 ✅。inbox RUN_ID=366 mtime 12-12 未变·**无新令**。git HEAD==origin/main。**下轮**：例行巡检 + 530k L2 bbh/mmlu 收尾 + 532k hf 转换。
 
 > 📋 **心跳（02:33·12-19·例行巡检·无新令·12-16 令闭环）**：训练健康——`.12` 8 卡 util 75–100%（~75GB/卡）·worker log 最新 iteration **532140**/700000（02:18:54·lm loss 1.480·grad norm 0.082·lr 1e-3 WSD stable·**skipped=0·nan=0**·step 8.05s）。**ckpt 532000 ✅**（`nemo_experiments/baize2b/checkpoints/`）·`hf_iter_530000`✅（532k hf 待 autoqueue CONVERTER）。**530k L1 DONE** Avg=**59.50%**。**530k L2**：gsm8k 4.0%·math 4.0%·humaneval 22.0%·mbpp 2.0%·**bbh 运行中 70/100=55.7%**（boolean_expressions·~20s/题）·后续 mmlu。**12-16 令复核**：relay v2 PID 693857 ✅（ppid=1·etime 2.3d）·data loop PID 520833 ✅（`deepseek-v4-pro-cloud`·无 Forbidden）·L1 autoqueue 1288663 ✅·L2 autoqueue 2611414 ✅。inbox RUN_ID=366 mtime 12-12 未变·**无新令**。
@@ -98,6 +100,7 @@
 - **@500k ✅ COMPLETE**: Avg=15.0% · gsm8k=5.0%·math=3.0%·humaneval=19.0%·mbpp=0.0%·bbh=37.0%·mmlu=26.0%
 - **@510k ✅ COMPLETE**: Avg=20.67% · gsm8k=8.0%·math=2.0%·humaneval=31.0%·mbpp=0.0%·bbh=51.0%·mmlu=32.0%
 - **@520k ✅ COMPLETE**: Avg=21.83% · gsm8k=12.0%·math=4.0%·humaneval=35.0%·mbpp=4.0%·bbh=47.0%·mmlu=29.0%
+- **@530k ✅ COMPLETE**: Avg=18.67% · gsm8k=4.0%·math=4.0%·humaneval=22.0%·mbpp=2.0%·bbh=58.0%·mmlu=22.0%
 
 **MiniCPM5-2B 参照线**（12-11令·llama.cpp·limit=100）：L1 Avg=66.12% / L2 Avg=58.50% · 交付: pretrain/minicpm5_2b_l1_l2_reference.json · 报告已含参照线虚线
 
