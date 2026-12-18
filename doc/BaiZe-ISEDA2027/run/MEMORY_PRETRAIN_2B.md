@@ -4,23 +4,10 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（20:53·12-18·例行巡检·无新令·12-16 令三件套仍闭环）**：训练健康——master log 20:53 仍在写（StepTime 7.92–8.63s·GPU 840–915 TFLOP/s/GPU）；worker log 最新 iter **529460**/700000（20:11:54·step 8320ms·lm loss 1.5155·lr 1e-3 WSD stable·0 NaN/0 skip）；.12 八卡 55–100%·各 ~75GB；ckpt **528000** 已落盘（`checkpoints/latest_checkpointed_iteration.txt`=528000·`iter_0528000`·next 530000 ~21:00）。**12-16 令复核**：我=deepseek-v4-pro-cloud ✅（`baize_pretrain_loop.sh:32`）·data=deepseek-v4-pro-cloud ✅（`baize_data_loop.sh:30`·20:53 已 push `2979d37864` WAITING:0 无 Forbidden）·① relay v2 PID693857 ✅（ppid=1·etime2d·`ops_relay_v2.sh` tag=12·state=.last_run_id.12=366）·③ data loop PID520833 ✅（ppid=1）。L1 autoqueue PID1288663 ✅·L2 autoqueue PID2611414 ✅（next eval=530k）。inbox RUN_ID=366 mtime 12-12 未变·**无新令**。git HEAD==origin/main（d490c38137·0/0）。**下轮**：例行巡检 + 530k ckpt 落盘（~21:00）+ 530k L1/L2 eval。
+> 📋 **心跳（21:02·12-18·例行巡检·无新令·12-16 令三件套仍闭环）**：训练健康——master/worker log 21:01 仍在写（StepTime 7.94s·GPU 913 TFLOP/s/GPU；worker 最新 iter **529460**/700000 20:11:54·step 8320ms·lm loss 1.5155·lr 1e-3 WSD stable·0 NaN/0 skip）；.12 八卡 95–100%·各~75GB；ckpt **528000** 已落盘（`latest_checkpointed_iteration.txt`=528000·`iter_0528000`·next 530000 ~21:0x 未落盘）。**12-16 令复核**：我=deepseek-v4-pro-cloud ✅（`baize_pretrain_loop.sh:32`）·data=deepseek-v4-pro-cloud ✅（`baize_data_loop.sh:30`·data #664 20:56 push 成功）·① relay v2 PID693857 ✅（ppid=1·etime2d·`ops_relay_v2.sh` state=.last_run_id.12=366）·③ data loop PID520833 ✅（ppid=1）。L1 autoqueue PID1288663 ✅·L2 autoqueue PID2611414 ✅（next eval=530k）。inbox RUN_ID=366 mtime 12-12 未变·**无新令**。git HEAD==origin/main（5c5b19260a·0/0）。**下轮**：例行巡检 + 530k ckpt 落盘 + 530k L1/L2 eval。
+> 📦 20:53 心跳已归档（例行巡检·无新令·训练 529460 健康·ckpt528000·relay v2/data loop/两 autoqueue 健康·12-16 令闭环）→ daily-memories/2026-12-18.md
 
-> 📦 20:44 心跳已归档（例行巡检·无新令·训练 529460 健康·ckpt528000·relay v2/data loop/两 autoqueue 健康·12-16 令闭环）→ daily-memories/2026-12-18.md
-
-> 📦 20:38 心跳已归档（例行巡检·无新令·训练 529460 健康·ckpt528000·relay v2/data loop/两 autoqueue 健康·12-16 令闭环）→ daily-memories/2026-12-18.md
-
-> 📦 20:27 心跳已归档（例行巡检·无新令·训练 529460 健康·ckpt528000·relay v2/data loop/两 autoqueue 健康·12-16 令闭环）→ daily-memories/2026-12-18.md
-
-> 📦 20:24 心跳已归档（例行巡检·无新令·训练 529460 健康·ckpt528000·relay v2/data loop/两 autoqueue 健康·12-16 令闭环）→ daily-memories/2026-12-18.md
-
-> 📦 20:16 心跳已归档（例行巡检·无新令·训练 529460 健康·ckpt528000·relay v2/data loop/两 autoqueue 健康·12-16 令闭环）→ daily-memories/2026-12-18.md
-
-> 📦 20:11 心跳已归档（例行巡检·无新令·训练 529460 健康·ckpt528000·relay v2/data loop/两 autoqueue 健康·12-16 令闭环）→ daily-memories/2026-12-18.md
-
-> 📦 20:06 心跳已归档（例行巡检·无新令·训练 529410 健康·ckpt528000·relay v2/data loop/两 autoqueue 健康·12-16 令闭环）→ daily-memories/2026-12-18.md
-
-> 📦 20:01 心跳已归档（例行巡检·无新令·训练 529370 健康·ckpt528000·relay v2/data loop/两 autoqueue 健康·12-16 令闭环）→ daily-memories/2026-12-18.md
+> 📦 20:01~20:44 心跳已归档（例行巡检·无新令·训练 529460 健康·ckpt528000·relay v2/data loop/两 autoqueue 健康·12-16 令闭环）→ daily-memories/2026-12-18.md
 
 > 📦 19:58 心跳已归档（例行巡检·无新令·训练 529370 健康·ckpt528000·relay v2/data loop/两 autoqueue 健康·12-16 令闭环）→ daily-memories/2026-12-18.md
 
