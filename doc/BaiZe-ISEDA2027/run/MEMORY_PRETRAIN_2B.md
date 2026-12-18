@@ -4,7 +4,9 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（22:41·12-18·例行巡检·无新令·12-16 令三件套仍闭环）**：训练健康——worker log 22:38 iteration **530530**/700000（step 8.14s·lm loss 1.4744·grad norm 0.081·lr 1e-3 WSD stable·consumed 135815680·0 NaN/0 skip）；master log 22:40 仍写（StepTime 8.08–8.58s·GPU 845–898 TFLOP/s）；rank0=.12(PID2003902)+rank1=.29；ckpt **530000**✅·`hf_iter_530000`✅（next 532k）。**530k eval 运行中**：L1 gguf bz2b-530000-f16.gguf 已转好（21:30·4.2G）·8 集 limit=100 eval 运行中（-t4 nice19）；L2 gsm8k **53/100·acc 3.8%**（~71-78s/题·CPU bf16 SSM fallback）。**12-16 令复核**：我/data=deepseek-v4-pro-cloud ✅·① relay v2 PID693857 ✅（ppid=1·`ops_relay_v2.sh`·state=.last_run_id.12=366）·③ data loop PID520833 ✅（ppid=1·deepseek 无 Forbidden）。L1 autoqueue PID1288663 ✅·L2 autoqueue PID2611414 ✅。inbox RUN_ID=366 mtime 12-12 未变·**无新令**。git HEAD==origin/main（0/0）。**下轮**：例行巡检 + 530k L1/L2 eval 结果确认。
+> 📦 22:41 心跳已归档（例行巡检·无新令·训练 530530 健康·ckpt530000·530k L1/L2 eval gsm8k 53/100 acc3.8%·relay v2/data loop/两 autoqueue 健康）→ daily-memories/2026-12-18.md
+
+> 📋 **心跳（22:43·12-18·例行巡检·无新令·12-16 令三件套仍闭环）**：训练健康——tb events 22:44 仍写（lm loss 1.49x·0 NaN/0 skip）；rank0=.12(PID2003902)+rank1=.29(ssh1995247)；.12 8卡94-100%~75GB；ckpt **530000**✅·`hf_iter_530000`✅（next 532k）。**530k eval 运行中**：L1 gguf bz2b-530000-f16.gguf 8集 limit=100 运行中（PID2625275·-t4 nice19·21:30起）；L2 gsm8k **56/100·acc 3.6%**（~72s/题·CPU bf16 SSM fallback）。**12-16 令复核**：我/data=deepseek-v4-pro-cloud ✅·① relay v2 PID693857 ✅（ppid=1·`ops_relay_v2.sh`·state=.last_run_id.12=366）·③ data loop PID520833 ✅（ppid=1·deepseek 无 Forbidden）。L1 autoqueue PID1288663 ✅·L2 autoqueue PID2611414 ✅。inbox RUN_ID=366 mtime 12-12 未变·**无新令**。git HEAD==origin/main（0/0）。**下轮**：例行巡检 + 530k L1/L2 eval 结果确认。
 
 > 📦 22:32 心跳已归档（例行巡检·无新令·训练 530450 健康·ckpt530000·530k L1/L2 eval gsm8k 46/100 acc2.2%·relay v2/data loop/两 autoqueue 健康）→ daily-memories/2026-12-18.md
 
