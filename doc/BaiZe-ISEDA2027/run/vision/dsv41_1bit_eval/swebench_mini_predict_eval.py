@@ -2,6 +2,10 @@
 """
 SWE-bench Verified Mini (50) predict + eval for DS-V4.1 1-bit via llama-server.
 
+Dataset: official SWE-bench Verified Mini (MariusHobbhahn/swe-bench-verified-mini,
+  50 instances from django+sphinx repos, k-means+LP selected; verified identical
+  to HF dataset instance_id set).
+
 Flow per instance:
   1. Clone/checkout repo at base_commit in a workdir
   2. Run cline (pointed at local llama-server :8188) to explore & fix
@@ -300,7 +304,7 @@ def main():
     log(f"  no_patch={no_patch} infra={infra} failed={total-resolved-no_patch-infra}")
 
     summary = {"model": "DeepSeek-V4.1-Flash-1214-UD-IQ1_S",
-               "dataset": "SWE-bench Verified Mini (50)",
+               "dataset": "SWE-bench Verified Mini (official 50, MariusHobbhahn/swe-bench-verified-mini)",
                "resolved": resolved, "total": total,
                "resolved_pct": resolved / total * 100 if total else 0,
                "no_patch": no_patch, "infra": infra,

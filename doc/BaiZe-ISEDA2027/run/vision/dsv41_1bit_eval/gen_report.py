@@ -57,7 +57,7 @@ def load_swebench_results():
         infra = d.get("infra", 0)
         swebench_section += f"""<div class="summary"><p>SWE-bench Verified Mini resolved@1：<span class="metric">{resolved}/{total} ({rate*100:.1f}%)</span></p></div>
 <p class="note">方法：agentic（cline → llama-server :8188），cline 探索代码库并生成 patch<br>
-数据集：SWE-bench Verified Mini = 50 题（Verified 500 前 50 题，官方 Mini 定义待核）<br>
+数据集：SWE-bench Verified Mini = 50 题（官方 Mini 子集，MariusHobbhahn/swe-bench-verified-mini，k-means+LP 选取，仅 django+sphinx 仓库；已核验 50 instance_id 与官方完全一致）<br>
 评测环境：Docker (swebench harness), 本机 .17<br>
 cline 参数：--auto-approve true --compaction basic --thinking low, timeout=1800s<br>
 失败分类：no_patch={no_patch} infra={infra}</p>
@@ -185,17 +185,17 @@ Server: ~/llama.cpp/build-ggml/bin/llama-server
   MATH: 4-shot, max_tokens=512
   HumanEval: 0-shot, max_tokens=512 (subprocess 测试)
   MBPP: 0-shot, max_tokens=512 (subprocess 测试)
-  BBH: 3-shot (boolean_expressions + date_understanding + multistep_arithmetic_two), max_tokens=256
+  BBH: 3-shot (boolean_expressions only, 对齐 posttrain 口径), max_tokens=256
   MMLU: 5-shot generation, max_tokens=32
 参照(跨模型不可直接比): base 23.5 / 最佳SFT 27.0 / MiniCPM5-2B 58.5</pre>
 
 <h3>SWE-bench Verified Mini</h3>
 <pre>脚本: vision/dsv41_1bit_eval/swebench_mini_predict_eval.py
-数据集: SWE-bench Verified Mini = 50 题 (Verified 500 前 50 题)
+数据集: SWE-bench Verified Mini = 50 题 (官方 Mini 子集, MariusHobbhahn/swe-bench-verified-mini)
 方法: agentic (cline → llama-server :8188), cline 探索代码库并生成 patch
   cline 参数: --auto-approve true --compaction basic --thinking low, timeout=1800s
 判分: swebench.harness.run_evaluation (Docker, timeout=900s)
-口径标注: mini = Verified 500 前 50 题 (官方 Mini 定义待核)</pre>
+口径: 官方 SWE-bench Verified Mini (50 instance_id 已核验与 HF 数据集完全一致)</pre>
 
 </body></html>"""
     return html

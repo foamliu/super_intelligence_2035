@@ -315,7 +315,7 @@ def bbh_normalize(ans, subtask):
 
 def eval_bbh(limit, max_tokens=256, subtasks=None):
     import pyarrow.ipc as ipc
-    subtasks = subtasks or ["boolean_expressions", "date_understanding", "multistep_arithmetic_two"]
+    subtasks = subtasks or ["boolean_expressions"]
     all_results = {}
     for subtask in subtasks:
         arrow_path = f"{BBH_BASE}/{subtask}/0.0.0/982bb89fd79532a8ac676a61fc42eb1aeec63f99/bbh-test.arrow"
@@ -359,9 +359,11 @@ def main():
     ap.add_argument("--endpoint", default="http://127.0.0.1:8188")
     ap.add_argument("--model", default="dsv41")
     ap.add_argument("--limit", type=int, default=100)
+    ap.add_argument("--subtasks", default=None, help="comma-separated BBH subtasks (default: boolean_expressions)")
     args = ap.parse_args()
     ENDPOINT = args.endpoint
     MODEL = args.model
+    subtasks = args.subtasks.split(",") if args.subtasks else None
     tasks = list(TASKS.keys()) if args.task == "all" else [args.task]
     for task in tasks:
         fn, mt = TASKS[task]
@@ -369,7 +371,7 @@ def main():
         print(f"[{time.strftime('%H:%M:%S')}] TASK={task} limit={args.limit} max_tokens={mt}")
         print(f"{'='*60}")
         try:
-            summary = fn(args.limit, max_tokens=mt) if task != "bbh" else fn(args.limit, max_tokens=mt)
+            summary = fn(args.limit, max_tokens=mt, subtasks=subtasks) if task == "bbh" else fn(args.limit, max_tokens=mt)
         except Exception as e:
             print(f"  ERROR: {e}")
             import traceback; traceback.print_exc()
