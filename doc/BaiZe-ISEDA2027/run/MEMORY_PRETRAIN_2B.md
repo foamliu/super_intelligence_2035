@@ -6,7 +6,7 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（14:22·12-19·例行巡检·无新令·12-16 令闭环）**：训练健康——worker log 末行 iter **537150/700000**（@13:47:27·step 8.15s·lm loss 1.4886·grad norm 0.107·lr 1e-3 WSD·**0 skip·0 nan**）·master log **14:20 活跃 flush**（Step Time 7.95–8.59s·844–912 TFLOP/s/GPU）。`.12` 8 GPU 全活 95–100%（~75GB/卡）。ckpt **536000**✅（latest_checkpointed_iteration.txt=536000·iter_0536000 在）·下个 538000·评测点 540k。进程全活：pretrain_launcher **2185749**（ppid 2011678·master 10.239.2.12=node_rank0·etime 12d09h·连续跑自 12-07）·relay v2 **693857** ppid=1 健康（ops_relay_v2.sh·etime 2d19h·无 push FAILED）·data loop opencode **596337**（deepseek-v4-pro-cloud·etime ~1min 刚醒·无 Forbidden）·L1 autoq 1288663·L2 autoq 2611414（均 sleep 等 540k）。12-16 令三件套闭环✅（pretrain=deepseek✅·relay v2✅·data 模型已换 deepseek✅）。inbox RUN_ID=366 mtime 12-12 08:55 未变·无新令。
+> 📋 **心跳（14:26·12-19·例行巡检·无新令·12-16 令闭环）**：训练健康——worker log 末行 iter **537150/700000**（@13:47:27·step 8.15s·lm loss 1.4886·grad norm 0.107·lr 1e-3 WSD·**0 skip·0 nan**）·master log **14:26 活跃 flush**（Step Time 8.09–8.48s·854–896 TFLOP/s/GPU）。`.12` 8 GPU 全活 95–100%（~75GB/卡）。ckpt **536000**✅（latest_checkpointed_iteration.txt=536000·iter_0536000 在）·下个 538000≈15:0x·评测点 540k。进程全活：pretrain_launcher **2185749**（ppid 2011678·master 10.239.2.12=node_rank0·etime 12d09h·连续跑自 12-07）·relay v2 **693857** ppid=1 健康（ops_relay_v2.sh·etime 2d19h·无 push FAILED）·data loop **520833** ppid=1 健康（baize_data_loop.sh·deepseek-v4-pro-cloud·etime 2d02h·无 Forbidden）·L1 autoq 1288663·L2 autoq 2611414（均 sleep 等 540k）。12-16 令三件套闭环✅（pretrain=deepseek✅·relay v2✅·data 模型已换 deepseek✅）。inbox RUN_ID=366 mtime 12-12 08:55 未变·无新令。
 
 > 📦 07:27~02:33 12-19 心跳已归档（~40 轮例行巡检·无新令·训练 532k→534k 健康·relay v2 / data loop deepseek / L1+L2 两 autoqueue 均健康·12-16 令三件套已闭环）→ daily-memories/2026-12-19.md
 
