@@ -70,7 +70,7 @@ ETA: (实测 2026-12-18 10:27 刷新(T59) · 主窗口 T2=09:52→now + 短窗 T
   执行动作：报告中把 wall>=1790 的题单列一列（标 timeout-budget），从能力结论中剥离（铁律2 infra≠能力）。下一轮是否改 2400s 由用户令决定。 -->
 ```
         PHASE:        Phase 10 · 五组并发评测并行：(A) deepseek-v4-pro SWE-bench 6×500（1213：arm0-4 报告已出；🔴 arm5 qiming 假 patch 删 323 infra resume 重跑中 [257/323]）· (B) qwen/kimi/glm/flash 4 组 SWE-bench 6×500（✅ glm/kimi/flash 全完成出报告；🔴 qwen arm5 resume 中 [325/441]）· (C) ✅ TB doubao 6×89 首轮已收口(1214) · (D) ✅ TB 2.1 enableBash 修复后重跑已全收口+eval+对照报告(1219)
-          当前动作:    12-20 04:53 例行巡检(无新令)：✅ relay 4104252 ppid=1 健康(单实例)。✅ 两个 qiming arm5 resume 均活跃推进——1213 arm5 PID 3603033 已产出 433 文件(剩 ~67，末题 04:37，~10min +2 题)、qwen arm5 PID 437097 已产出 379 文件(剩 ~121，末题 04:48)，均串行+1800s TIMEOUT 密集但正常推进。✅ 6 个 adaptive_429_watcher 全活(ppid=1)。✅ 0 runaway(高 RSS ~62G 全 pretrain 别线，本线无 >50G/>800%cpu；内存 235G 可用、load ~28 主 pretrain)。ops/inbox.md 无新令(12-12 后未更新)。ERROR=0。
+          当前动作:    12-20 04:57 例行巡检(无新令)：✅ relay 4104252 ppid=1 健康(单实例)。✅ 两个 qiming arm5 resume 均活跃推进——1213 arm5 PID 3603033 已产出 433 文件(剩 ~67，末题 04:37 scikit-learn-14983，state=S 正常 etime 1d17h)、qwen arm5 PID 437097 已产出 379 文件(剩 ~121，末题 04:48 sphinx-10449，state=S 正常 etime 4d19h)，均串行+1800s TIMEOUT 密集但正常推进。✅ 6 个 adaptive_429_watcher 全活(ppid=1)。✅ 0 runaway(高 RSS ~58G 全 pretrain launcher 别线，本线无 >50G/>800%cpu；内存 235G 可用、load ~27 主 pretrain)。ops/inbox.md 无新令(12-12 RUN366 后未更新)。ERROR=0。
           下一步:    ① 1213 arm5 resume 收口(剩 ~67)→ scan 复扫假 patch → arm5 重 eval → 重出 1213 报告(qiming 臂新 Pass@1)。② qwen arm5 resume 收口(剩 ~121)→ scan --apply 清假 patch(arm5 infra=32+arm0 3 zero_usage)→ eval → 报告。③ 巡检 relay+进度+提防别线 `git add -A`。
           阻塞:        无硬阻塞。仅剩 1213 剩 ~66、qwen 剩 ~116 两臂 qiming 串行推进(TIMEOUT 密集，各需数小时)。
         ERROR_COUNT:  0
