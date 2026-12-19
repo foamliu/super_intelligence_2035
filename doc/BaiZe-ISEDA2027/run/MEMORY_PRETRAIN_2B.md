@@ -6,7 +6,7 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（10:08·12-19·例行巡检·无新令）**：训练健康——worker log 末行 09:47:28 iter **535370/700000**·step 7.9–9.45s·lm loss 1.48–1.52·lr 1e-3·**0 skip·0 nan**（stdout 块缓冲致 log 看似停在 09:47，实测确认非停滞：TB events +558B/15s、.29 worker 127–142% CPU 活跃、.12 8 卡 100% util/74945–75479 MiB）。ckpt **534000**✅·hf_iter_530000✅·下个 536000≈11:0x·下个评测点 540k。进程全活：train.sh 1987411·torchrun rank0 2003902(master 10.239.2.12)·ssh worker .29 1995247·relay v2 **693857 ppid=1 etime 2d15h 健康**（ops_relay_v2.sh·state=.last_run_id.12=366·无 push FAILED）·data loop 520833 活跃（deepseek-v4-pro-cloud·无 Forbidden·本轮收尾 WAITING:0）·L1 autoq 1288663·L2 autoq 2611414。12-16 令三件套闭环✅。inbox RUN_ID=366 mtime 12-12 08:55 未变·无新令·git 0 ahead/0 behind。
+> 📋 **心跳（10:15·12-19·例行巡检·无新令）**：训练健康——worker log 末行 iter **535370/700000**（step 7.73–8.22s·lm loss 1.48–1.51·grad 0.074–0.193·lr 1e-3·**0 skip·0 nan**；stdout 块缓冲致 iteration 行滞后，master Step Time 持续写=live）。ckpt **534000**✅·hf_iter_530000✅·下个 536000≈11:0x·下个评测点 540k（532/534k 不评）。进程全活：train.sh 1987411·torchrun rank0 2003902(master 10.239.2.12)·ssh worker .29 1995247·relay v2 **693857 ppid=1 etime 2d15h 健康**（ops_relay_v2.sh·state=.last_run_id.12=366·无 push FAILED/rebase 残留）·data loop **3418681** 活跃（deepseek-v4-pro-cloud·wake847·12-19 CPU 微调调研令执行中·无 Forbidden）·L1 autoq 1288663（sleeping 等 540k）·L2 autoq 2611414（530k 已评 18.67%·sleeping 等 540k）。530k L1 59.50% / L2 18.67%。12-16 令三件套闭环✅。inbox RUN_ID=366 mtime 12-12 08:55 未变·无新令·git HEAD==origin/main（dad1b0a0cd）0 ahead/behind。🚫只 add 本线白名单（MEMORY_PRETRAIN_2B.md + daily-memories/2026-12-19.md）。
 
 > 📦 07:27~02:33 12-19 心跳已归档（~40 轮例行巡检·无新令·训练 532k→534k 健康·relay v2 / data loop deepseek / L1+L2 两 autoqueue 均健康·12-16 令三件套已闭环）→ daily-memories/2026-12-19.md
 
