@@ -6,6 +6,8 @@
 
 > **WAITING: 0**
 
+> 📋 **心跳（00:20·12-20·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——TB 末点 **iter 541799/700000**（lm loss 1.4909·grad-norm 0.0848·lr 1e-3 WSD·loss-scale 1.0=无 FP8 溢出·step ~7.96s·tb wall 00:20:30 实时写）。ckpt **540000 ✅**（下个 542000 ~00:46）。**L1 540k ✅ Avg=60.50%**·**L2 540k gsm8k ✅3.0%·math ✅3.0%·humaneval 跑中 69/100 pass@1=37.7%**（后续 mbpp/bbh/mmlu）。进程全活：train.sh 1987411·torchrun rank0 2003902(.12=node_rank0)·.29 ssh worker 1995247(node_rank1)·relay v2 **693857 ppid=1**(ops_relay_v2.sh·3d5h·仅 NFS git fetch/reset 偶发 Bus error 被兜住·核心 poll/push 正常)·data loop **520833 ppid=1**(deepseek✅)·L1 autoq 1288663·L2 autoq 2611414。inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**。git HEAD==origin/main 0 ahead/0 behind·无 index.lock/MERGE/rebase。
+
 > 📋 **心跳（00:13·12-20·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——master log step **~7.8–8.1s**（~900 TFLOP/s/GPU）·末 ckpt **iter 540000 ✅ 已保存**（`successfully saved checkpoint from iteration 540000` 落盘）·下个 542000 ~00:50。**L2 540k humaneval 跑中 24/56=42.9%**（后续 mbpp/bbh/mmlu）。进程全活：train.sh 1987411·torchrun rank0 2003902(.12)·.29 ssh worker 1995247·relay v2 **693857 ppid=1**(ops_relay_v2.sh·3d5h)·data loop **520833 ppid=1**(deepseek✅ 跑 CPU 微调工具调研)·L1 autoq 1288663(睡等550k)·L2 autoq 2611414。inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**。git HEAD==origin/main 0 ahead/0 behind·无 index.lock/MERGE/rebase。
 
 > 📋 **心跳（00:1x·12-20·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——`pretrain_launcher.py` 多进程活（mamba2·blockwise FP8·flash·`--train-iters 700000`），master log step **~7.8–8.0s**（924 TFLOP/s/GPU），末 ckpt **iter 540000 ✅ 已保存**（下个 542000 ~00:50）。`.12` 8 卡 58–100%/~75G 全活。**进程全活**：relay v2 **693857 ppid=1**(ops_relay_v2.sh·3d5h)·data loop **520833 ppid=1**(deepseek✅·2d11h)·L1 autoq **1288663**·L2 autoq **2611414**。**12-16 令三件套闭环**：我 OPENCODE_MODEL=deepseek-v4-pro-cloud ✅·data OPENCODE_MODEL=deepseek-v4-pro-cloud ✅（`baize_data_loop.sh:30`）·relay 健康 push 正常 ✅。inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**。git HEAD==origin/main==**65a54d04b1bf**（0 ahead/0 behind）·无 index.lock/MERGE/rebase·`git ls-files -u` 空（仅旧 `.git/index.stash.*.lock` 空文件·无害）。
@@ -94,8 +96,8 @@
 
 > 📋 **#5300 心跳（13:24·12-07）· ✅ S1/S2 重叠.npy文档级实测任务闭合** · 实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · 逐类web 1.14%/code 0.07%/math 18.51% · vs #4221旧52.16%→降幅48.0pp · **交付**：reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html(22KB) + pretrain/measure_s1s2_overlap_npy.py
 
-## 进度快照（#541680 · 2026-12-20 00:04）· WAITING=0
-**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter≈541680/700000（worker 末点 541630@23:58:07·loss 1.494·grad 0.082·0NaN·0skip·loss-scale 1.0·step~7.8s） · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash·WSD lr=1e-3 · **ckpt=540000(✅已落盘·hf_iter_540000✅)** · next=542000(~00:50) · eval@540k: L1 ✅60.50% · L2 gsm8k ✅3.0% · math ✅3.0% · humaneval 跑中 40/100 pass@1=47.5%
+## 进度快照（#541799 · 2026-12-20 00:20）· WAITING=0
+**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter≈541799/700000（TB 末点 541799@00:20:30·loss 1.4909·grad-norm 0.0848·lr 1e-3·loss-scale 1.0·step~7.96s） · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash·WSD lr=1e-3 · **ckpt=540000(✅已落盘·hf_iter_540000✅)** · next=542000(~00:46) · eval@540k: L1 ✅60.50% · L2 gsm8k ✅3.0% · math ✅3.0% · humaneval 跑中 69/100 pass@1=37.7%
 **S1/S2 重叠 .npy 实测**：**✅ 已闭合(#5300·12-07令)** · .npy文档级实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · vs #4221旧52.2%降幅48.0pp/92.0%相对 · 交付: reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html
 **ETA（口径定稿 2026-12-07 用户令）**：≈ **2027-01-03** · 剩余 ~160,000 step × 7.9 s ≈ 14.6 天 · 旧口径 `2026-12-25` 作废
 
