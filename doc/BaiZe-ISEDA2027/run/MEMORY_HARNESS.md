@@ -70,9 +70,9 @@ ETA: (实测 2026-12-18 10:27 刷新(T59) · 主窗口 T2=09:52→now + 短窗 T
   执行动作：报告中把 wall>=1790 的题单列一列（标 timeout-budget），从能力结论中剥离（铁律2 infra≠能力）。下一轮是否改 2400s 由用户令决定。 -->
 ```
         PHASE:        Phase 10 · 五组并发评测并行：(A) deepseek-v4-pro SWE-bench 6×500（1213：arm0-4 报告已出；🔴 arm5 qiming 假 patch 删 323 infra resume 重跑中）· (B) qwen/kimi/glm/flash 4 组 SWE-bench 6×500（✅ glm/kimi 全完成出报告；🔴 flash 收口+eval 跑中；qwen arm5 resume 中）· (C) ✅ TB doubao 6×89 首轮已收口(1214) · (D) ✅ TB 2.1 enableBash 修复后重跑已全收口+eval+对照报告(1219)
-        当前动作:    12-20 01:39 例行巡检(无新令)：✅ relay 4104252 ppid=1 健康(单实例)。✅ TB 1219 已闭环 commit+push 完成。✅ flash eval 跑中(141679 ppid=1)：arm0 done=323/500(64.6%)、arm1=307/500(61.4%)、arm2 done、**arm3 zhulong-policy 跑中(01:28 起 ~11min)**、arm4 cline-patched/arm5 qiming 待。✅ 1213 arm5 resume **246/323**(01:27 末题 pytest-7490 慢题)。✅ qwen arm5 resume **[317/441]**(01:31 末题 scikit-learn-25747，串行硬瓶颈)。✅ 0 runaway(mem avail ~235G、load ~37)。ERROR=0。
-        下一步:    ① flash eval 继续(arm3 跑中→arm4→arm5 逐臂 ~1h)→收口后 gen_report(4 部分精简，报告 ETA ~05:00~06:30)。② 1213/qwen arm5 resume 继续，收口后 scan --apply 清假 patch→eval(错峰)。③ 巡检 relay+进度+提防别线 `git add -A`。
-        阻塞:        无硬阻塞。flash eval arm3 跑中；arm5 qiming 串行瓶颈(1213 [246/323] 剩77、qwen [317/441] 剩124)。
+        当前动作:    12-20 01:47 例行巡检(无新令)：✅ relay 4104252 ppid=1 健康(单实例)。✅ flash eval 跑中(141679 ppid=1)：arm0 done=323/500(64.6%)、arm1=307/500(61.4%)、arm2 done、**arm3 zhulong-policy 跑中 257/500(01:28 起 ~19min)**、arm4 cline-patched/arm5 qiming 待。✅ 1213 arm5 resume **422 文件**(PID 3603033 跑中，末题 pytest-7490 慢题)。✅ qwen arm5 resume **370 文件**(PID 437097 跑中，串行硬瓶颈)。✅ 0 runaway(mem avail ~239G)。ERROR=0。
+        下一步:    ① flash eval 继续(arm3 257/500→arm4→arm5 逐臂 ~1h)→收口后 gen_report(4 部分精简，报告 ETA ~05:00~06:30)。② 1213/qwen arm5 resume 继续，收口后 scan --apply 清假 patch→eval(错峰)。③ 巡检 relay+进度+提防别线 `git add -A`。
+        阻塞:        无硬阻塞。flash eval arm3 跑中；arm5 qiming 串行瓶颈(1213 剩 ~78、qwen 剩 ~130)。
         ERROR_COUNT:  0
 ```
 
