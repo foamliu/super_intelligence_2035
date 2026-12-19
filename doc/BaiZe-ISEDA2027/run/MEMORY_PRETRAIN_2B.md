@@ -6,6 +6,8 @@
 
 > **WAITING: 0**
 
+> 📋 **心跳（02:10·12-20·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——ckpt **542000 ✅**（`latest_checkpointed_iteration.txt`=542000·latest_train_state.pt 00:49·下个 544000）·launcher 双机活（torchrun rank0 **2003902**·`.29` worker ssh **1995247**·mamba2·blockwise FP8·flash·700000 iters·.12=node_rank0 master_addr=10.239.2.12）·`.12` 8 GPU **92–100%/~75G** 全活。**L1 540k ✅60.50%**（autoq sleeping 等 550k）·**L2 540k ✅COMPLETE Avg=22.67%**（gsm8k 3.0%·math 3.0%·humaneval 26.0%·mbpp 3.0%·bbh 71.0%·mmlu 30.0%·`l2_summary.json` 02:10:45 落盘·autoq 已 DONE sleeping 300s 等 550k）。进程全活 ppid=1：relay v2 **693857**·data loop **520833**(deepseek✅·push OK)·L1 autoq **1288663**·L2 autoq **2611414**。inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**。git 0 ahead/0 behind·工作树仅别线文件 modified/deleted·我未触碰。
+
 > 📋 **心跳（02:05·12-20·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——ckpt **542000 ✅**（`latest_checkpointed_iteration.txt`=542000·latest_train_state.pt 00:49·下个 544000）·launcher 双机活（pretrain_launcher·mamba2·blockwise FP8·flash·700000 iters·.12=node_rank0·torchrun rank0 pt_elastic **2003902**·.29 worker ssh **1995247**）·`.12` 8 GPU **93–100%/~75G** 全活。**L1 540k ✅60.50%**（autoq sleeping 等 550k）·**L2 540k gsm8k 3.0%·math 3.0%·humaneval 26.0%·mbpp 2.3%·bbh boolean 跑中 94/100 acc=72.3%**（后续 mmlu）。进程全活 ppid=1：relay v2 **693857**·data loop **520833**(deepseek✅·现跑 opencode 1583448)·L1 autoq **1288663**·L2 autoq **2611414**。inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**。git 0 ahead/0 behind·工作树仅别线文件 modified/deleted·我未触碰。
 
 > 📋 **心跳（02:02·12-20·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——ckpt **542000 ✅**（iter_0542000 00:49 落盘·`latest_checkpointed_iteration.txt`=542000·下个 544000）·launcher 双机活（pretrain_launcher.py·mamba2·blockwise FP8·flash·`--train-iters 700000`·.12=node_rank0）·`.12` 8 GPU **65–100%/~75G** 全活。**L1 540k ✅60.50%**（autoq sleeping 等 550k）·**L2 540k gsm8k 3.0%·math 3.0%·humaneval 26.0%·mbpp 2.3%·bbh boolean 跑中 86/100 acc=73.3%**（后续 mmlu）。进程全活 ppid=1：relay v2 **693857**(ops_relay_v2.sh)·data loop **520833**(deepseek✅)·L1 autoq **1288663**·L2 autoq **2611414**。inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**。git 0 ahead/0 behind·工作树仅别线文件 modified/deleted·我未触碰。
@@ -18,13 +20,7 @@
 
 > 📋 **心跳（01:47·12-20·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——ckpt **542000 ✅**（`latest_train_state.pt` 00:49·下个 544000）·launcher 16 进程活（mamba2·blockwise FP8·flash·700000 iters·.12=node_rank0·etime 12d）·`.12` 8 GPU **94–100%/~75G** 全活。**L1 540k ✅60.50%**·**L2 540k gsm8k 3.0%·math 3.0%·humaneval 26.0%·mbpp 2.3%·bbh boolean 跑中 48/100 acc=75.0%**（后续 mmlu）。进程全活 ppid=1：relay v2 **693857**(3d6h·poll/push 正常)·data loop **520833**(deepseek✅·现跑 opencode 43458)·L1 autoq **1288663**·L2 autoq **2611414**。inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**。git ahead 1(陈旧 3c9db58ed6)/behind 7·工作树本线文件=origin/main·无 index.lock/UU·本线 reset --mixed 对齐后重推。
 
-> 📋 **心跳（01:40·12-20·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——ckpt **542000 ✅**（`checkpoints/latest_checkpointed_iteration.txt`=542000·iter_0542000 已落盘·latest_train_state.pt 00:49·下个 544000）·launcher 双机活（pretrain_launcher.py·mamba2·blockwise FP8·flash·700000 iters·.12=node_rank0）·`.12` 8 GPU **83–100%/~75G** 全活·**TB events 01:40 仍在写（77MB）**。**L1 540k ✅60.50%**（autoq sleeping 等 550k）·**L2 540k gsm8k 3.0%·math 3.0%·humaneval 26.0%·mbpp 2.3%·bbh boolean 跑中 32/100 acc=71.9%**（后续 mmlu）。进程全活 ppid=1：relay v2 **693857**(3d6h)·data loop **520833**(deepseek✅·现跑 opencode 3777332)·L1 autoq **1288663**·L2 autoq **2611414**。inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**。git ahead 1(3c9db58ed6)/behind 3·merge 被别线未提交文件挡（MEMORY_DATA/POSTTRAIN）·本线走 worktree 隔离推。
-
-> 📋 **心跳（01:36·12-20·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——ckpt **542000 ✅**（`latest_checkpointed_iteration.txt`=542000·latest_train_state.pt mtime 00:49·下个 544000）·launcher 双机活（mamba2·blockwise FP8·flash·700000 iters·.12=node_rank0）·`.12` 8 GPU **79–100%/~75G** 全活·**TB events 01:35 仍在写（77MB）**。**L1 540k ✅60.50%**（autoq sleeping 等 550k）·**L2 540k gsm8k 3.0%·math 3.0%·humaneval 26.0%·mbpp 2.3%·bbh boolean 跑中 ~20/100**（后续 mmlu）。进程全活 ppid=1：relay v2 **693857**·data loop **520833**(deepseek✅)·L1 autoq **1288663**·L2 autoq **2611414**。inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**。git HEAD==origin/main（c73813db69·0 ahead/0 behind）·无 UU/MERGE/rebase·工作树仅别线文件 modified·我未触碰。
-
-> 📋 **心跳（01:28·12-20·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——ckpt **542000 ✅**（`latest_checkpointed_iteration.txt`=542000·iter_0542000 已落盘·下个 544000）·launcher 双机活（mamba2·blockwise FP8·flash·700000 iters·.12=node_rank0）·`.12` 8 GPU **55–100%/~75G** 全活。**L1 540k ✅60.50%**·**L2 540k gsm8k ✅3.0%·math ✅3.0%·humaneval ✅26.0%(26/100)·mbpp 跑中 94/100**（后续 bbh/mmlu）。进程全活 ppid=1：relay v2 **693857**(ops_relay_v2.sh·3d6h·poll/push 正常)·data loop **520833**(deepseek✅)·L1 autoq **1288663**·L2 autoq **2611414**。inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**。git HEAD==origin/main==939c6117ec（0 ahead/0 behind）·无 UU/MERGE/rebase·工作树仅别线文件 modified·我未触碰。
-
-> 📋 **心跳（01:24·12-20·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——ckpt **542000 ✅**（`latest_checkpointed_iteration.txt`=542000·iter_0542000 已落盘·下个 544000）·launcher 双机活（mamba2·blockwise FP8·flash·700000 iters·.12=node_rank0）·`.12` 8 GPU **68–100%/~75G** 全活。**L1 540k ✅60.50%**·**L2 540k gsm8k ✅3.0%·math ✅3.0%·humaneval ✅26.0%(26/100)·mbpp 跑中 94/100 pass@1=3.2%**（后续 bbh/mmlu）。进程全活 ppid=1：train.sh **1987411**·relay v2 **693857**(ops_relay_v2.sh·3d6h·仅 2 条 git fetch/reset Bus error 被 `|| return 0` 兜住·poll/push 正常)·data loop **520833**(deepseek✅)·L1 autoq **1288663**·L2 autoq **2611414**。inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**。git **0 ahead/0 behind**·工作树仅 posttrain/vision/harness 别线文件 modified·我未触碰。
+> 📦 01:24~01:40 12-20 四连心跳已归档（例行巡检·无新令·训练 542k 健康·L2 540k gsm8k/math/humaneval ✅·mbpp/bbh 跑中·relay v2/data loop deepseek/L1+L2 autoq 健康·12-16 令三件套闭环）→ daily-memories/2026-12-20.md
 > 📦 01:19~00:04 12-20 + 23:3x 12-19 未归档心跳已归档（例行巡检·无新令·训练 540k→542k 健康·ckpt 540000→542000·L1 540k 60.50%·L2 540k gsm8k/math/humaneval ✅·mbpp 跑中·relay v2/data loop deepseek/L1+L2 autoq 健康·12-16 令三件套闭环）→ daily-memories/2026-12-{19,20}.md
 
 
@@ -103,7 +99,7 @@
 > 📋 **#5300 心跳（13:24·12-07）· ✅ S1/S2 重叠.npy文档级实测任务闭合** · 实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · 逐类web 1.14%/code 0.07%/math 18.51% · vs #4221旧52.16%→降幅48.0pp · **交付**：reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html(22KB) + pretrain/measure_s1s2_overlap_npy.py
 
 ## 进度快照（#542000 · 2026-12-20 01:55）· WAITING=0
-**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter≈542000/700000（latest_checkpointed_iteration=542000·下个 544000） · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash·WSD lr=1e-3 · **ckpt=542000(✅已落盘)** · next=544000 · eval@540k: L1 ✅60.50% · L2 gsm8k ✅3.0% · math ✅3.0% · humaneval ✅DONE 26.0%(26/100) · mbpp 跑中 94/100 pass@1=3.2% → 已完成 2.3% · bbh boolean 跑中 68/100 acc=70.6%
+**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter≈542000/700000（latest_checkpointed_iteration=542000·下个 544000） · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash·WSD lr=1e-3 · **ckpt=542000(✅已落盘)** · next=544000 · eval@540k: L1 ✅60.50% · **L2 ✅COMPLETE Avg=22.67%**（gsm8k 3.0%·math 3.0%·humaneval 26.0%·mbpp 3.0%·bbh 71.0%·mmlu 30.0%）
 **S1/S2 重叠 .npy 实测**：**✅ 已闭合(#5300·12-07令)** · .npy文档级实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · vs #4221旧52.2%降幅48.0pp/92.0%相对 · 交付: reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html
 **ETA（口径定稿 2026-12-07 用户令）**：≈ **2027-01-03** · 剩余 ~160,000 step × 7.9 s ≈ 14.6 天 · 旧口径 `2026-12-25` 作废
 
@@ -123,6 +119,7 @@
 - **@510k ✅ COMPLETE**: Avg=20.67% · gsm8k=8.0%·math=2.0%·humaneval=31.0%·mbpp=0.0%·bbh=51.0%·mmlu=32.0%
 - **@520k ✅ COMPLETE**: Avg=21.83% · gsm8k=12.0%·math=4.0%·humaneval=35.0%·mbpp=4.0%·bbh=47.0%·mmlu=29.0%
 - **@530k ✅ COMPLETE**: Avg=18.67% · gsm8k=4.0%·math=4.0%·humaneval=22.0%·mbpp=2.0%·bbh=58.0%·mmlu=22.0%
+- **@540k ✅ COMPLETE**: Avg=22.67% · gsm8k=3.0%·math=3.0%·humaneval=26.0%·mbpp=3.0%·bbh=71.0%·mmlu=30.0%
 
 **MiniCPM5-2B 参照线**（12-11令·llama.cpp·limit=100）：L1 Avg=66.12% / L2 Avg=58.50% · 交付: pretrain/minicpm5_2b_l1_l2_reference.json · 报告已含参照线虚线
 
