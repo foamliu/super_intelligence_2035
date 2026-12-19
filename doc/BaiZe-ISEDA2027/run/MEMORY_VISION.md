@@ -1,6 +1,6 @@
  WAITING: 0
 
-> 🚀 opencode session 2026-12-20 01:28 · **SWE-bench Mini v4 · 33/50 done (28 RESOLVED ✅) · instance 34 (sphinx-doc__sphinx-7985) predict 进行中 · 自治编排健康**：
+> 🚀 opencode session 2026-12-20 01:32 · **SWE-bench Mini v4 · 33/50 done (28 RESOLVED ✅) · instance 34 (sphinx-doc__sphinx-7985) predict 进行中 (~10min in) · 自治编排健康**：
 > **进度**（33/50 done · 28 RESOLVED）：28 resolved + 5 not resolved（11885 no_patch 875s / 12262 no_patch 3.3s **infra** 待补跑 / 10435 failed patch=1589B 能力 / 10673 failed timeout 能力 / 7590 no_patch timeout 能力）。当前 resolve rate 28/33 = 84.8%（后期 sphinx 题继续拉低中）。
 > **健康**：orchestrator PID 3681796 (etime 9h45m, STAT=Ss) + server PID 3652757 (etime 10h11m) port 8188 health=ok（64K ctx,1 slot,全优化: ngl27 ncmoe10 + DSpark spec + q8kv + numa + mmap+mlock）· 0 context errors。编排脚本 `/tmp/opencode/vision_dsv41_swebench_v4.sh` 跑完 50 题自动调 `gen_report.py` 出最终报告。
 > **清理**：移除 28 个 stale Docker 容器（sandbox-* from v1/v2 failed runs, 2-3 days old）。
