@@ -1,8 +1,8 @@
 # MEMORY_DATA.md — BaiZe 正式训练数据准备 · 运行时状态
 
-> ✅ **第1086轮 · 例行巡检（2026-12-20 05:0x · 状态无变化）**：① ops relay v2 PID 693857 ppid=1 健康（单实例 `ops_relay_v2.sh`，etime 295804s≈3-10:07）② S2 训练健康（`pretrain_launcher.py --arch mamba2` 双机活，latest ckpt `iter_0542000`=542k）③ 1-bit UD-IQ1_S 完好（217G·0 `.incomplete`，5 shard）④ inbox mtime Dec12 08:55 未变、无 data 新令（RUN_ID=366）⑤ S3 分词 0 实际进程仍暂停（等 S2 完成 ~2027-01-03）⑥ disk /nas_inference 40% /nas_user 81% /nas_train 90% ⑦ git HEAD==origin/main，本线 MEMORY_DATA 无脏（别线在途改动不碰）。**设 WAITING:0**。
+> ✅ **第1087轮 · 例行巡检（2026-12-20 05:0x · 状态无变化）**：① ops relay v2 PID 693857 ppid=1 健康（单实例 `ops_relay_v2.sh`，etime 296113s≈3-10:16）② S2 训练健康（`pretrain_launcher.py --arch mamba2` 双机活，latest ckpt `iter_0542000`=542k，checkpoints 目录实测）③ 1-bit UD-IQ1_S 完好（217G·0 `.incomplete`，5 shard；盘上 monet/Ultra-FineWeb 的 .incomplete 属别集 cache，非本模型）④ inbox mtime Dec12 08:55 未变、无 data 新令（.last_run_id.12=366）⑤ S3 分词 0 实际进程仍暂停（等 S2 完成 ~2027-01-03）⑥ disk /nas_inference 40% /nas_user 81% /nas_train 90% ⑦ git HEAD==origin/main（已 pull 无更新），本线无脏。**设 WAITING:0**。
 
-> 📦 第1070~1072、1077~1085轮例行巡检原文已归档 `daily-memories-data/2026-12-20.md`（状态无变化：S2 ckpt 542k · relay v2 PID 693857 ppid=1 健康（单实例）· 1-bit UD-IQ1_S 217G 完好 · inbox Dec12 未变（RUN_ID 366）· S3 分词暂停（等 S2 完成 ~2027-01-03）· disk 40/81/90）。
+> 📦 第1070~1072、1077~1086轮例行巡检原文已归档 `daily-memories-data/2026-12-20.md`（状态无变化：S2 ckpt 542k · relay v2 PID 693857 ppid=1 健康（单实例）· 1-bit UD-IQ1_S 217G 完好 · inbox Dec12 未变（RUN_ID 366）· S3 分词暂停（等 S2 完成 ~2027-01-03）· disk 40/81/90）。
 
 > 📦 第1049~1069轮例行巡检原文已归档 `daily-memories-data/2026-12-20.md`（状态均无变化：S2 ckpt 542k · relay v2 PID 693857 ppid=1 健康（单实例）· 1-bit UD-IQ1_S 217G 完好 · inbox Dec12 未变（RUN_ID 366）· S3 分词暂停（等 S2 完成 ~2027-01-03）· disk 40/81/90）。
 
