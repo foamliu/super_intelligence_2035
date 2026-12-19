@@ -6,7 +6,7 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（08:59·12-19·例行巡检·无新令·12-16 令闭环）**：训练健康——master log 实时 `Step Time 7.74–8.31s·GPU 872–937 TFLOP/s/GPU`（持续产出到 08:59）·worker log 08:47:09 iter **534930/700000**·lm loss 1.469–1.480·grad 0.075–0.239(瞬时 0.239 正常波动)·lr 1e-3·**0 skip·0 nan**。两机 16 卡全活（.12 8×65–100%/75GB + .29 8×75–100%/74.8GB nvidia-smi 实测）。ckpt 534000✅·下个 536000≈11:0x·下个评测点 540k·530k L1 59.50%·530k L2 18.67%。进程全活：train.sh s1 1987411·torchrun node_rank0 2003902·ssh worker .29 1995247·**relay v2 693857 ppid=1 etime 2d14h 健康**（ops_relay_v2.sh·state=.last_run_id.12=366·无 push FAILED/rebase 残留）·**data loop 520833 活跃**（deepseek-v4-pro-cloud·无 Forbidden·log 08:59 持续写）·**L1 autoq 1288663**·**L2 autoq 2611414** 均活（530k 已评，sleeping 等 540k）。12-16 令三件套复查✅（①我 deepseek ②data deepseek ③data loop 无 Forbidden）。inbox RUN_ID=366 mtime 12-12 未变·无新令·git HEAD==origin/main 0 ahead/behind。🚫只 add 本线白名单。
+> 📋 **心跳（09:06·12-19·例行巡检·无新令·12-16 令闭环）**：训练健康——master log 实时 `Step Time 7.74–9.89s·GPU 732–937 TFLOP/s/GPU`（持续产出到 09:05；尾段 8.5–9.9s 略升属正常波动）·worker log 08:47:09 iter **534930/700000**·lm loss 1.469–1.480·grad 0.075–0.239·lr 1e-3·**0 skip·0 nan**。两机 16 卡全活。ckpt 534000✅·下个 536000≈11:0x·下个评测点 540k·530k L1 59.50%·530k L2 18.67%。进程全活：train.sh 1987411·torchrun node_rank0 2003902·ssh worker .29 1995247·**relay v2 693857 ppid=1 健康**·**data loop 520833 活跃**（deepseek-v4-pro-cloud·无 Forbidden·log 09:06 持续写）·**L1 autoq 1288663**·**L2 autoq 2611414** 均活。12-16 令三件套复查✅（①我 deepseek ②data deepseek ③data loop 无 Forbidden）。inbox RUN_ID=366 mtime 12-12 未变·无新令·git HEAD==origin/main 0/0。🚫只 add 本线白名单。
 
 > 📦 07:27~02:33 12-19 心跳已归档（~40 轮例行巡检·无新令·训练 532k→534k 健康·relay v2 / data loop deepseek / L1+L2 两 autoqueue 均健康·12-16 令三件套已闭环）→ daily-memories/2026-12-19.md
 
