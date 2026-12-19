@@ -3,7 +3,7 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [17:01] **wake2091 · 心跳 · combined_large 9850/12244(80.4%) 跑中 · wait 活 · 无新令 · ETA~01:12 12-20**：relay **3859513** 活（ppid=1，12-17 14:05 起）；ops inbox RUN 366（无新令，inbox mtime 12-12）；git 对齐（HEAD=6af4535b9a merge，behind=0）。**combined_large 200K SFT** PID 1632592 GPU5 step **9850/12244**(80.4%,epoch 2/2,loss=0.66,12.3s/step,17:00:47 末行,剩2394step×12.3s≈8.2h~01:12 12-20)；wait_combined_large PID **3502773** 活（4h19m，等 SFT 完自动起 L2 六集）；posttrain loop PID 2121250 活。GPU4 空/GPU5 100%(41GB)/GPU6-7 vision（loop PID 2121613 活，VQA server 3949169 活，DS-V4.1 1-bit swebench eval）。**13 ckpt L2 总表全闭**（base 23.5 / sft_real_math 27.0 最佳 / grpo_g6 25.7 RL净负 / MiniCPM5-2B 目标 58.5）。**下一步**：等 combined_large 完(~8.2h)→wait 自动起 L2→14 ckpt 总表；无新用户令 ⇒ 心跳退出。
+> [17:08] **wake2092 · 心跳 · combined_large 9875/12244(80.7%) 跑中 · wait 活 · 无新令 · ETA~01:12 12-20**：relay **3859513** 活（ppid=1，12-17 14:05 起，2d04h）；ops inbox RUN 366（无新令，inbox mtime 12-12）；git 对齐（behind=0/ahead=0）。**combined_large 200K SFT** PID 1632592 GPU5 step **9875/12244**(80.7%,epoch 2/2,loss=0.36,12.3s/step,17:05:57 末行,剩2369step×12.3s≈8.1h~01:12 12-20)；wait_combined_large PID **3502773** 活（4h24m，等 SFT 完自动起 L2 六集）；posttrain loop PID 2121250 活。GPU4 空/GPU5 100%(41GB)/GPU6-7 vision。**13 ckpt L2 总表全闭**（base 23.5 / sft_real_math 27.0 最佳 / grpo_g6 25.7 RL净负 / MiniCPM5-2B 目标 58.5）。**下一步**：等 combined_large 完(~8.1h)→wait 自动起 L2→14 ckpt 总表；无新用户令 ⇒ 心跳退出。
 
 > 📦 **wake2087–2090（2026-12-19 16:39~16:56 · 心跳 · 已归档）**：combined_large 9725→9800(79.4→80.0%)；余同上。
 
