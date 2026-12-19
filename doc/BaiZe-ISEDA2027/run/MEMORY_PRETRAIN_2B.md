@@ -6,7 +6,7 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（13:00·12-19·例行巡检·无新令·12-16 令闭环）**：训练健康——train.sh 1987411 + torchrun rank0 2003902(master 10.239.2.12=node_rank0) + .29 ssh 1995247(node_rank1) 16 卡全活（.12 8 卡 util 86–93%/~75GB 实测）。ckpt 536000✅（latest_checkpointed_iteration.txt=536000·iter_0536000 在）·上轮 iter 536680/700000@12:43:47·lm loss 1.489·0 NaN·0 skip（仅配置串含 nan/skip 字样，无实际事件）·step 7.79–8.92s（813–931 TFLOP/s/GPU）。下个 ckpt 538000≈15:3x（save-interval 2000·536680→538000=1320 步×~8s≈2.9h）·评测点 540k·530k L1 59.50%/L2 18.67%。进程全活：relay v2 693857 ppid=1 etime 2d18h 健康（ops_relay_v2.sh·无 push FAILED）·data loop 520833 ppid=1 etime 2d 活跃（deepseek-v4-pro-cloud·无 Forbidden）·L1 autoq 1288663·L2 autoq 2611414（sleep 等 540k）。inbox RUN_ID=366 mtime 12-12 08:55 未变·无新令。git HEAD==origin/main 0 ahead/0 behind。
+> 📋 **心跳（13:05·12-19·例行巡检·无新令·12-16 令闭环）**：训练健康——train.sh 1987411 + torchrun rank0 2003902(master 10.239.2.12=node_rank0) + .29 ssh 1995247(node_rank1) 16 卡全活（.12 8 卡 util 100%/~75GB、.29 8 卡 util 94–100%/~75GB 实测）。ckpt 536000✅（latest_checkpointed_iteration.txt=536000·iter_0536000 在）·iter ≈536850/700000（536680@12:43:47 + ~170 步推算）·lm loss 1.489·0 NaN·0 skip（nan/skip/OOM 匹配全为配置串 + NCCL NVLS 启动警告，无实际事件）·step 7.83–8.92s（813–931 TFLOP/s/GPU）。下个 ckpt 538000≈15:3x（save-interval 2000）·评测点 540k·530k L1 59.50%/L2 18.67%。进程全活：relay v2 693857 ppid=1 etime 2d18h 健康（ops_relay_v2.sh·无 push FAILED）·data loop 520833 ppid=1 etime 2d 活跃（deepseek-v4-pro-cloud·无 Forbidden）·L1 autoq 1288663·L2 autoq 2611414（均 sleep 等 540k）。inbox RUN_ID=366 mtime 12-12 08:55 未变·无新令。git HEAD==origin/main 0 ahead/0 behind。
 
 > 📦 07:27~02:33 12-19 心跳已归档（~40 轮例行巡检·无新令·训练 532k→534k 健康·relay v2 / data loop deepseek / L1+L2 两 autoqueue 均健康·12-16 令三件套已闭环）→ daily-memories/2026-12-19.md
 
