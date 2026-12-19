@@ -1,5 +1,12 @@
  WAITING: 0
 
+> 🚀 opencode session 2026-12-19 16:3x · **SWE-bench Mini v4 · 4/50 RESOLVED ✅ · instance 5/50 (django__django-11885) cline 启动中**：
+> **进度**：1/50 django__django-11790 ✅ (783s,1875B) · 2/50 django__django-11815 ✅ (808s,5365B) · 3/50 django__django-11848 ✅ (665s,3195B) · 4/50 django__django-11880 ✅ (353s,446B — `Field.__deepcopy__` 补 `error_messages.copy()`) · 5/50 django__django-11885 cline 启动。
+> **健康**：orchestrator PID 3681796 + python 3681813（etime ~51min）+ server PID 3652757 port 8188 health=ok（64K ctx,1 slot,全优化: ngl27 ncmoe10+DSpark spec+q8kv+numa+mmap+mlock）· 0 context errors · 全 4 题 Docker eval 通过。
+> **L2 六集 ✅ 不变**（l2_avg=61.2%）：gsm8k=90 · math=5 · humaneval=71 · mbpp=48 · bbh=94 · mmlu=59。
+> **吞吐最高（答用户①）**：ggml-org 全优化 = **15.0–15.6 gen tok/s**（vision 现有权限实测，无需 sudo）；ik_llama.cpp = 9.5。
+> **环境**：load ~194 · GPU6+7=44GB（llama-server）· GPU5=posttrain SFT 100%（不碰）· GPU4=0（不碰）· available RAM ~675GB · MCP 健康 ✅。ETA ~10h（4/50 done @ ~50min，剩余 46 × ~13min）。全部旧活跃令仍 ✅。**WAITING: 0**。
+
 > 🚀 opencode session 2026-12-19 16:2x · **SWE-bench Mini v4 · 3/50 RESOLVED ✅ · instance 4/50 cline 运行中（django__django-11880, __deepcopy__ error_messages）**：
 > **进度**：1/50 django__django-11790 RESOLVED ✅ (783s, 1875B) · 2/50 django__django-11815 RESOLVED ✅ (808s, 5365B, Enum migration bug) · 3/50 django__django-11848 RESOLVED ✅ (665s, 3195B, parse_http_date 2-digit year RFC 7231) · 4/50 django__django-11880 cline 运行中（PID 3730070, etime ~2min）。
 > **健康**：orchestrator PID 3681796 + python PID 3681813（etime ~45min）+ server PID 3652757 port 8188 health=ok（64K ctx, 1 slot, 全优化配置: ngl27 ncmoe10 + DSpark spec + q8kv + numa + mmap+mlock）· 0 context errors。
