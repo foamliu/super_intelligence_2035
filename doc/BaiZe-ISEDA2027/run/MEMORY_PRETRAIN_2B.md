@@ -6,7 +6,7 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（22:25·12-19·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——worker 末行 **iter 540370/700000 @21:05:28**（lm loss 1.511·grad 0.084·lr 1e-3 WSD·0 skip·0 nan·7858ms/iter）·master log **22:22 活跃**（Step 7.72–8.36s·867–939 TFLOP/s/GPU）·**0 NaN/0 skip**·ckpt **540000 ✅**（iter_0540000 + hf_iter_540000·下个 542000 ~00:4x·当前≈540950 估）。**L1 540k ✅ Avg=60.50%**·**L2 540k HF gsm8k 91/100 跑中 acc 2/91=2.2%**（与历史 1–4% 一致）。.12 8×GPU 活（77–100%·~75G/卡）。进程全活：train.sh 1987411·torchrun rank0 2003902（.12=node_rank0·blockwise FP8·flash）·.29 ssh 1995247（node_rank1）·relay v2 693857 ppid=1（ops_relay_v2.sh·3d3h）·data loop 520833 ppid=1（deepseek✅·2d10h）·L1 autoq 1288663（睡等 550k）·L2 autoq 2611414。inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**。git behind=0·无 index.lock/MERGE/rebase·commit 用 `--only` 收窄本线白名单。
+> 📋 **心跳（22:29·12-19·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——master log **22:29 活跃**（Step 7.72–8.21s·883–939 TFLOP/s/GPU，末几行 9.77/9.87/13.26s 属 ckpt save 窗口后回落 7.91s）·**0 NaN/0 skip**·ckpt **540000 ✅ 成功保存**（iter_0540000 + hf_iter_540000·下个 542000 ~00:4x·当前≈541k 估）。**L1 540k ✅ Avg=60.50%**·**L2 540k HF gsm8k 96/100 跑中 acc 3/96=3.1%**（与历史 1–4% 一致）。进程全活：pretrain_launcher.py 2011680(.12 rank0·blockwise FP8·flash·GBS256×seq16384·WSD lr1e-3)·relay v2 693857 ppid=1(ops_relay_v2.sh)·data loop 520833 ppid=1(deepseek✅)·L1 autoq 1288663(睡等 550k)·L2 autoq 2611414。inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**。git behind=0/ahead=0·无 index.lock/MERGE/rebase·共享树有 posttrain/vision/harness 在途脏文件不碰·commit 用 `--only` 收窄本线白名单。
 
 > 📦 22:00~22:16 12-19 四连心跳已归档（例行巡检·无新令·训练 540k 健康·ckpt 540000✅·L1 540k 60.50%·L2 540k gsm8k 跑中 1.2%→2.2%·relay v2/data loop deepseek/L1+L2 autoq 均健康·12-16 令三件套闭环）→ daily-memories/2026-12-19.md
 
