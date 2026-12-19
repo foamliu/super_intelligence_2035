@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-19 20:0x · r469 · 20:00 时窗）**：作者 **1479** 人（编号最大 **1479**，本轮 **+9**：#1005 RAGAS → **Shahul Es**（Exploding Gradients；`shahules786@gmail.com` A 级：论文 PDF 首页明文；**已发信 #411**）· **Jithin James**（`jamesjithin97@gmail.com`，A 级 PDF 明文；同论文已发 Shahul，不再发）· **Luis Espinosa-Anke**（CardiffNLP / AMPLYFI；`espinosa-ankel@cardiff.ac.uk` A 级 PDF 明文；同论文 ≤1）· **Steven Schockaert**（CardiffNLP；`schockaerts1@cardiff.ac.uk` A 级 PDF 明文；同论文 ≤1）；#1006 CLAP → **Benjamin Elizalde · Soham Deshmukh · Mahmoud Al Ismail · Huaming Wang**（4；Microsoft；`{benjaminm, sdeshmukh, malismail, huawang}@microsoft.com` A 级 PDF 首页明文；未发信：无 xianlun 中文版）；#1007 Dropout（JMLR）→ **Nitish Srivastava**（论文时 University of Toronto；PDF 2014 旧邮箱不用于联系 ⇒ 只建档）；既有 **#25 Ilya Sutskever / #91 & #859 Geoffrey Hinton / #113 Alex Krizhevsky / #311 Ruslan Salakhutdinov** 增补 #1007（Hinton 已发信 #31，同作者 ≤1 不重发）；X 已核验 **252**（+0））· 已发信 **409**（本轮 **+1**：**#411 Shahul Es**〔`shahules786@gmail.com`，#1005 RAGAS 一作，英文 187 词，先核 `xianlun.cn/abs/2309.15217v1` 200 + DO_NOT_EMAIL 0 命中，`SENT OK 20:23:19`；今日 **29/36**〕）· 实质回信 **21 封 / 20 位作者**（21/409 ≈ **5.13%**；IMAP 只读 INBOX **118**〔无增〕⇒ 0 新实质 / 0 新婉拒 / 0 新退信）· 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）· 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **324**（323 + 本轮 1 封）⇒ 21+4+1+27+32+324 = **409** ✔；回复合计 **25 封 / 23 人 ≈6.11%**（25/409）
 > **当前计数（2026-12-19 19:0x · r468 · 19:00 时窗）**：作者 **1470** 人（编号最大 **1470**，本轮 **+5**：#1002 Omega → **Malte Schwarzkopf**（现 Brown University CS Associate Professor，Systems and Data Group Leader；`https://cs.brown.edu/people/malte` `200` / 29,169 B 明文 `malte@cs.brown.edu` ⇒ **A 级**；主页外链 `twitter.com/ms705` 但 X 页本轮仅通用壳未获 og ⇒ 不计入已核验；未发信：无 xianlun 中文版）· **Michael Abd-El-Malek**（论文时 Google, Inc.；只建档）；既有 **#1185 Andy Konwinski**（Omega 二作）/ **#1065 John Wilkes**（Omega 四作）增补代表作；#1003 Fast R-CNN → 既有 **#271 Ross Girshick**（一作）增补代表作（已发信 #204，同作者 ≤1，不重发）；#1004 SEDA → **Matt Welsh**（论文时 UC Berkeley；个人主页 `https://www.mdw.la/` `200` / 17,308 B 明文 `mdw@mdw.la` ⇒ **A 级**；主页外链 `twitter.com/mdwelsh` 单源未核验；未发信：无 xianlun 中文版）· **David Culler**（现 UC Berkeley；官方页 `https://people.eecs.berkeley.edu/~culler/` `200` / 14,558 B 明文 `culler -AT- cs.berkeley.edu` 还原 ⇒ **A 级** `culler@cs.berkeley.edu`；未发信：无 xianlun 中文版）· **Eric Brewer**（现 UC Berkeley；官方页 `https://people.eecs.berkeley.edu/~brewer/` `200` / 7,414 B 明文 `mailto:brewer@cs.berkeley.edu` ⇒ **A 级**；未发信：无 xianlun 中文版））；X 已核验 **252**（+0））
 > **当前计数（2026-12-19 18:0x · r467 · 18:00 时窗）**：作者 **1465** 人（编号最大 **1465**，本轮 **+8**：#999 → **James C. King**（论文时 IBM Thomas J. Watson Research Center；无 A 级明文现行页 ⇒ 只建档）；#1000 NSGA-II → **Kalyanmoy Deb**（论文时 IIT Kanpur, Kanpur Genetic Algorithms Laboratory；现 Michigan State University；MSU 官方托管 CV `https://www.egr.msu.edu/~kdeb/kdebCV_Nov16.pdf` `200` / 329,472 B 明文 `Email: kdeb@egr.msu.edu` ⇒ **A 级**；未发信：无 xianlun 中文版）· **Amrit Pratap**（论文时 IIT Kanpur；只建档）· **Sameer Agarwal**（论文时 IIT Kanpur；只建档）· **T. Meyarivan**（论文时 IIT Kanpur；只建档）；#1001 Kafka → **Jay Kreps**（论文时 LinkedIn Corp.；只建档；PDF 旧 2011 邮箱不用于联系）· **Neha Narkhede**（论文时 LinkedIn Corp.；只建档）· **Jun Rao**（论文时 LinkedIn Corp.；只建档））；X 已核验 **252**（+0）。
 > **当前计数（2026-12-19 17:0x · r466 · 17:00 时窗）**：作者 **1457** 人（编号最大 **1457**，本轮 **+11**：#996 Transactional Memory → **J. Eliot B. Moss**（论文时/现 University of Massachusetts Amherst；官方页 `https://people.cs.umass.edu/~moss/` `200` / 3,373 B 明文 `Email: moss at cs.umass.edu` 还原 ⇒ **A 级**；未发信：无 xianlun 中文版）· 既有 **Maurice P. Herlihy #1360** 增补 #996；#997 Pin → **Chi-Keung Luk · Robert Cohn · Robert Muth · Harish Patil · Artur Klauser · Geoff Lowney · Steven Wallace**（7；论文时 Intel Corporation〔OpenAlex〕；无 A 级明文现行页 ⇒ 只建档）· 既有 **Kim Hazelwood #1248**（#997 九作）/ **Vijay Janapa Reddi #1261**（#997 八作）增补；#998 DART → **Patrice Godefroid**（论文时 Bell Laboratories, Lucent Technologies；现 Microsoft Research〔本人主页〕；主页 `https://patricegodefroid.github.io/` `200` / 48,761 B 明文 `firstnamelastname AT hotmail.com` 还原 `patricegodefroid@hotmail.com` ⇒ **A 级**；未发信：无 xianlun 中文版）· **Nils Klarlund**（论文时 Bell Laboratories, Lucent Technologies；无 A 级明文现行页 ⇒ 只建档）· **Koushik Sen**（论文时 UIUC；现 UC Berkeley EECS；官方个人页 `https://people.eecs.berkeley.edu/~ksen/` `200` / 114,792 B 明文 `ksen@cs.berkeley.edu` ⇒ **A 级**；未发信：无 xianlun 中文版））；X 已核验 **252**（+0）。
@@ -19749,3 +19750,120 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**互联网服务架构 / 可扩展系统（CAP 相关）** → serves **harness / zhulong / designflow / data**；#1004 三作。未发信：无 xianlun 中文版。 |
+
+### 1471. Shahul Es（已发信 #411 · A 级明文邮箱 · RAGAS 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Shahul Es（`语言=英文(判据=印度姓名族属 + 无对应母语清单；已发信 #411)`） |
+| 机构 | Exploding Gradients（论文时）〔论文 PDF 首页〕 |
+| 代表论文 | Ragas: Automated Evaluation of Retrieval Augmented Generation（**#1005**，arXiv:2309.15217v1，EACL 2024 Demo，一作） |
+| 邮箱 | `shahules786@gmail.com`（**A 级**：论文 PDF 首页明文） |
+| 主页 | 未找到可访问现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **已发信**（#411，2026-12-19 20:23:19；英文 187 词） |
+| 备注 | 价值点：**RAG 评估 / 无参考指标** → serves **harness / zhulong / designflow / data**；#1005 一作。发信前置 xianlun 中文版 `/abs/2309.15217v1` 200 + DO_NOT_EMAIL 0 命中。同论文其他作者不再发（≤1）。 |
+
+### 1472. Jithin James（待跟踪（只建档）· RAGAS 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jithin James（`语言=英文(判据=印度姓名族属 + Exploding Gradients；未发信)`） |
+| 机构 | Exploding Gradients（论文时）〔论文 PDF 首页〕 |
+| 代表论文 | Ragas: Automated Evaluation of Retrieval Augmented Generation（**#1005**，arXiv:2309.15217v1，EACL 2024 Demo，二作） |
+| 邮箱 | `jamesjithin97@gmail.com`（**A 级**：论文 PDF 首页明文；同论文已发 Shahul Es，不再发） |
+| 主页 | 未找到可访问现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**RAG 评估** → serves **harness / zhulong / designflow / data**；#1005 二作。同论文已发 Shahul Es（≤1），不重复发。 |
+
+### 1473. Luis Espinosa-Anke（待跟踪（只建档）· RAGAS 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Luis Espinosa-Anke（`语言=英文(判据=西班牙姓名族属 + 英国机构 Cardiff；SPEC §2 兜底英文；未发信)`） |
+| 机构 | CardiffNLP, Cardiff University, United Kingdom；AMPLYFI, United Kingdom（论文时）〔论文 PDF 首页〕 |
+| 代表论文 | Ragas: Automated Evaluation of Retrieval Augmented Generation（**#1005**，arXiv:2309.15217v1，EACL 2024 Demo，三作） |
+| 邮箱 | `espinosa-ankel@cardiff.ac.uk`（**A 级**：论文 PDF 首页明文；同论文已发 Shahul Es，不再发） |
+| 主页 | 未找到可访问现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**RAG 评估 / 信息抽取** → serves **harness / zhulong / designflow / data**；#1005 三作。同论文已发 Shahul Es（≤1），不重复发。 |
+
+### 1474. Steven Schockaert（待跟踪（只建档）· RAGAS 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Steven Schockaert（`语言=英文(判据=欧洲姓名族属 + 英国机构 Cardiff；兜底英文；未发信)`） |
+| 机构 | CardiffNLP, Cardiff University, United Kingdom（论文时）〔论文 PDF 首页〕 |
+| 代表论文 | Ragas: Automated Evaluation of Retrieval Augmented Generation（**#1005**，arXiv:2309.15217v1，EACL 2024 Demo，四作） |
+| 邮箱 | `schockaerts1@cardiff.ac.uk`（**A 级**：论文 PDF 首页明文；同论文已发 Shahul Es，不再发） |
+| 主页 | 未找到可访问现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**RAG 评估 / 知识表示** → serves **harness / zhulong / designflow / data**；#1005 四作。同论文已发 Shahul Es（≤1），不重复发。 |
+
+### 1475. Benjamin Elizalde（待跟踪（只建档）· A 级明文邮箱 · CLAP 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Benjamin Elizalde（`语言=英文(判据=拉丁姓名族属 + 美国机构 Microsoft；未发信)`） |
+| 机构 | Microsoft（论文时）〔论文 PDF 首页〕 |
+| 代表论文 | CLAP: Learning Audio Concepts From Natural Language Supervision（**#1006**，arXiv:2206.04769v1，ICASSP 2023，一作） |
+| 邮箱 | `benjaminm@microsoft.com`（**A 级**：论文 PDF 首页明文 `{benjaminm, sdeshmukh, malismail, huawang}@microsoft.com`） |
+| 主页 | 未找到可访问现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**音频-语言对比表征 / 零样本音频评测** → serves **vision / data / harness / zhulong / designflow**；#1006 一作。未发信：无 xianlun 中文版。 |
+
+### 1476. Soham Deshmukh（待跟踪（只建档）· A 级明文邮箱 · CLAP 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Soham Deshmukh（`语言=英文(判据=印度姓名族属 + 美国机构 Microsoft；未发信)`） |
+| 机构 | Microsoft（论文时）〔论文 PDF 首页〕 |
+| 代表论文 | CLAP: Learning Audio Concepts From Natural Language Supervision（**#1006**，arXiv:2206.04769v1，ICASSP 2023，二作） |
+| 邮箱 | `sdeshmukh@microsoft.com`（**A 级**：论文 PDF 首页明文） |
+| 主页 | 未找到可访问现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**音频-语言对比表征** → serves **vision / data / harness / zhulong / designflow**；#1006 二作。未发信：无 xianlun 中文版。 |
+
+### 1477. Mahmoud Al Ismail（待跟踪（只建档）· A 级明文邮箱 · CLAP 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mahmoud Al Ismail（`语言=英文(判据=阿拉伯姓名族属 + 美国机构 Microsoft；未发信)`） |
+| 机构 | Microsoft（论文时）〔论文 PDF 首页〕 |
+| 代表论文 | CLAP: Learning Audio Concepts From Natural Language Supervision（**#1006**，arXiv:2206.04769v1，ICASSP 2023，三作） |
+| 邮箱 | `malismail@microsoft.com`（**A 级**：论文 PDF 首页明文） |
+| 主页 | 未找到可访问现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**音频-语言对比表征** → serves **vision / data / harness / zhulong / designflow**；#1006 三作。未发信：无 xianlun 中文版。 |
+
+### 1478. Huaming Wang（待跟踪（只建档）· A 级明文邮箱 · CLAP 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Huaming Wang（`语言=英文(判据=华人拼音姓名族属 + 美国机构 Microsoft；SPEC §2 本应中文，但同论文已发/无 xianlun 中文版 ⇒ 未发信登记；若后续发信按中文)`） |
+| 机构 | Microsoft（论文时）〔论文 PDF 首页〕 |
+| 代表论文 | CLAP: Learning Audio Concepts From Natural Language Supervision（**#1006**，arXiv:2206.04769v1，ICASSP 2023，四作） |
+| 邮箱 | `huawang@microsoft.com`（**A 级**：论文 PDF 首页明文） |
+| 主页 | 未找到可访问现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**音频-语言对比表征** → serves **vision / data / harness / zhulong / designflow**；#1006 四作。未发信：无 xianlun 中文版（后续若发信按华人母语中文）。 |
+
+### 1479. Nitish Srivastava（待跟踪（只建档）· Dropout 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Nitish Srivastava（`语言=英文(判据=印度姓名族属 + 加拿大多伦多大学；未发信)`） |
+| 机构 | Department of Computer Science, University of Toronto（论文时）〔论文 PDF 首页〕 |
+| 代表论文 | Dropout: A Simple Way to Prevent Neural Networks from Overfitting（**#1007**，JMLR 15(56):1929–1958，2014，一作） |
+| 邮箱 | PDF 2014 旧邮箱 `nitish@cs.toronto.edu` 不用于联系；未找到 A 级明文现行页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**正则化 / dropout / 深度学习** → serves **pretrain / posttrain / vision / harness / data / zhulong**；#1007 一作。未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
