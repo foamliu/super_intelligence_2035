@@ -1,6 +1,6 @@
 # MEMORY_DATA.md — BaiZe 正式训练数据准备 · 运行时状态
 
-> ✅ **第974轮 · 例行巡检（2026-12-19 20:3x · 状态无变化）**：① ops relay v2 PID 693857 ppid=1 健康（单实例 `ops_relay_v2.sh`）② S2 训练健康（`pretrain_launcher.py --arch mamba2` ×43 活，latest ckpt `iter_0538000`=538k 无新增，临近 ckpt 540k）③ 1-bit UD-IQ1_S 完好（`unsloth_DeepSeek-V4.1-Flash-1214-GGUF/UD-IQ1_S` 217G·0 `.incomplete`）④ inbox mtime Dec12 08:55 未变、无 data 新令 ⑤ S3 分词 0 实际进程仍暂停（等 S2 完成 ~2027-01-03）⑥ disk /nas_inference 40% /nas_user 81% /nas_train 90% ⑦ git HEAD==origin/main（ahead/behind 0/0），data 线文件无脏（脏文件均别线在途不碰）。12-19 调研令已闭环（HF+PEFT+TRL 纯CPU fp32 LoRA，R841/842/843 已实证）。**设 WAITING:0**。
+> ✅ **第975轮 · 例行巡检（2026-12-19 20:1x · 状态无变化）**：① ops relay v2 PID 693857 ppid=1 健康（单实例 `ops_relay_v2.sh`，etime 264516s）② S2 训练健康（`pretrain_launcher.py --arch mamba2` ×43 活，latest ckpt `iter_0538000`=538k 无新增，临近 540k）③ 1-bit UD-IQ1_S 完好（217G·0 `.incomplete`）④ inbox mtime Dec12 08:55 未变、无 data 新令（.last_run_id.12/.17 均=366）⑤ S3 分词 0 实际进程仍暂停（等 S2 完成 ~2027-01-03；grep 命中的 49/2 均为本命令自匹配，非真实进程）⑥ disk /nas_inference 40% /nas_user 81% /nas_train 90% ⑦ git HEAD==origin/main（ahead/behind 0/0），data 线文件无脏（脏文件均别线在途不碰）。12-19 调研令已闭环（HF+PEFT+TRL 纯CPU fp32 LoRA 实证可行）。**设 WAITING:0**。
 
 > 📦 第909~950轮例行巡检原文（状态均无变化）已归档 `daily-memories-data/2026-12-19.md`。核心状态一致：S2 ckpt 536000→538000 · relay v2 PID 693857 ppid=1 健康（单实例）· 1-bit UD-IQ1_S 217G 完好 · inbox Dec12 未变 · S3 分词暂停（等 S2 完成 ~2027-01-03）· disk 40/81/90。
 
