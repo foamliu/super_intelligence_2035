@@ -1,6 +1,6 @@
  WAITING: 0
 
-> 🚀 opencode session 2026-12-19 20:5x · **SWE-bench Mini v4 · 20/50 done · 18 RESOLVED ✅ · 2 NO PATCH · instance 21/50 (django__django-12406) cline PID 4020278 进行中（RadioSelect blank option bug）· 自治编排健康**：
+> 🚀 opencode session 2026-12-19 21:0x · **SWE-bench Mini v4 · 20/50 done · 18 RESOLVED ✅ · 2 NO PATCH · instance 21/50 (django__django-12406) Docker eval 进行中 · 自治编排健康**：
 > **进度**（20/50 done）：11790=783s ✅ · 11815=808s ✅ · 11848=665s ✅ · 11880=353s ✅ · 11885=876s **NO PATCH**（能力限制）· 11951=652s ✅ · 11964=876s ✅ · 11999=492s ✅ · 12039=842s ✅ · 12050=434s ✅ · 12143=754s ✅ · 12155=1066s ✅ · 12193=825s ✅ · 12209=1616s ✅ · 12262=3.3s **NO PATCH（infra 异常：空退出，跑完补跑）** · 12273=1576s ✅ · 12276=518s ✅ · 12304=689s ✅ · 12308=1057s ✅ · 12325=1252s ✅ · 21/50 (django__django-12406) cline PID 4020278 进行中。
 > **当前 resolve rate**：18/20 = 90.0%（前 20 题，含易题偏置 + 1 infra 误判；后期难题会拉低）。
 > **健康**：orchestrator PID 3681796（etime ~5.2h）+ server PID 3652757 port 8188 health=ok（64K ctx,1 slot,全优化: ngl27 ncmoe10 + DSpark spec + q8kv + numa + mmap+mlock）· 0 context errors · 全 18 题 Docker eval 通过。编排脚本 `/tmp/opencode/vision_dsv41_swebench_v4.sh` 跑完 50 题自动调 `gen_report.py` 出最终报告。
