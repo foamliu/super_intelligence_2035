@@ -5,6 +5,8 @@
 > ✅ **12-19 调研已交付（R827, 12-19 12:0x）**：落盘 `run/data/cpu_finetune_tools_survey_20261219.md`。5 条 cimi_search query 全部记账（Bantam/AuraLite/bnb-CPU/llama.cpp finetune/SLM Forge）。**核心结论**：① **Baize-2B = Nemotron-H 混合 SSM**（`model_type=nemotron_h`，`architectures=NemotronHForCausalLM`，56 层/hidden 2048/vocab 129408/bf16，非标准 dense transformer）→ 是头号可行性约束；② ~~**llama.cpp finetune 不可行**~~ ⚠️ **已更正（12-19 用户指正）**：llama.cpp 是 MIT 开源，**「现状无 nemotron_h 支持」≠「不可行」** —— 要改的三层（GGUF 张量映射 + `llm_build_nemotron_h` 图构建里的 LoRA 挂点 + `llama-finetune` init_lora/target 层）见报告 §3.1；另需先定位已测的「SSM 生成全 0%」bug。**定位=待验证/需改代码（数天~一周工程），不是已排除**；③ **AuraLite 是 Windows-only，不可用**；④ **最推荐 = HF Transformers+PEFT+TRL 纯 CPU LoRA**（本机已装 transformers 4.56.1/peft 0.18.0/trl 0.24.0），配套 **bitsandbytes-CPU fork**（8-bit/4-bit 优化器、3-bit 冻结基座）省内存；⑤ **第 0 步硬闸门**：先验证 HF 能否加载 `NemotronHForCausalLM` + PEFT 能否注入 LoRA（若 HF 路线被架构挡住 → 再回头评估改 llama.cpp）。本机实测：torch 2.8.0+cu129 / 224 核 / 2015GB(可用~210GB)。
 >
 > ✅ **R828（12-19 08:1x）补齐缺口**：① 报告 §6 加「每条 query 记账」表（7 条 cimi_search：query 原文+结论+来源+URL，RequestId 留痕）② §3.2 补范围③工具（LLaMA-Factory CPU / Unsloth CPU / torchao / ggml / intel-extension CPU-QLoRA / LoFT CLI）③ 两条 CPU 必知修正：**x86 CPU 无 bf16 → 纯 CPU 训练须 fp32**；**bitsandbytes NF4 在 CPU 精度崩**（juejin 实测 0.6B fp32 87.5% vs 4bit 25%）→ 最推荐改为「纯 CPU fp32 LoRA（非 QLoRA）」+ bnb-CPU fork 配套；另记录上游 bnb 0.50+ 已原生支持 CPU 的 LLM.int8/QLoRA-4bit（8-bit 优化器仍 ❌ CPU，fork 差异化在此）。**llama.cpp 结论以 ops 已更正口径（§3.1）为准，未回退**。
+>
+> ✅ **R829（12-19 例行巡检，状态无变化）**：① ops relay v2 PID 693857 ppid=1 健康（单实例，etime 2-13:28）② S2 训练健康（`pretrain_launcher.py` ×43 活）③ 1-bit UD-IQ1_S 完好（217G，0 `.incomplete`）④ inbox mtime Dec12 08:55 未变、无 data 新令（.last_run_id.12=366）⑤ S3 分词 0 进程仍暂停（等 S2 完成 ~2027-01-03）⑥ disk /nas_inference 40% /nas_user 81% /nas_train 90% ⑦ git HEAD==origin/main（0786c4b354），data 线文件无脏（另见 `data/agent-data-protocol/` 为 11-15 起未跟踪目录、非本轮产物、不碰）。12-19 调研令已交付（R827+R828）。**设 WAITING:0**。
 
 > 🔴 **用户令 · 2026-12-16 09:4x（最高优先）**：「安排 data：1）确认自己的 MCP cimi 依然健康；2）下载 Unsloth DeepSeek-V4.1-1214 的 1-bit 量化版本；3）测试在本机用 CPU 推理的速度。」
 >
@@ -98,9 +100,9 @@ WAITING: 0
 > 📦 §2026-12-06 21:3x（部署 120-shard cursor JSON）✅ 完成；§2026-12-06 用户三问已答；§2026-12-02 用户令三项放行 ✅；§2026-11-30 用户令（D1+D2 计划书维护）→ 详情均归档 ARCHIVE/daily。
 
 ```
-PHASE:        用户令 12-19 ✅ 已交付（R827）+ R828 补齐（query 记账表/范围③/bf16·NF4 修正）；S3 分词仍暂停
+PHASE:        用户令 12-19 ✅ 已交付（R827 首版 + R828 补齐 + R829 巡检）；S3 分词仍暂停
   已完成:       cimi MCP 健康 · 1-bit UD-IQ1_S 下载完成(≈233GB·0 .incomplete) · llama.cpp CPU 测速完成(0.8/0.4 t/s) · S3 调研报告 · D1+D2全部完成 · S3部分分词(4源~473.3B/1.5T=31.5%) · 模型切 deepseek-v4-pro-cloud · **CPU 微调 Baize-2B 工具调研 12-19 交付(R827)+R828 补齐(7 query 记账/范围③/bf16→fp32/NF4-CPU 崩)** · ops relay v2 健康(PID 693857)
-    当前动作:     Dec19(第828轮) 补齐 12-19 用户令调研缺口（报告 §6 每条 query 记账表 + §3.2 范围③工具 + bf16/NF4 CPU 修正；llama.cpp 结论保持 ops 已更正口径 §3.1 未回退）。例行巡检：S2 ckpt 534000 / next 536k 训练健康(pretrain_launcher ×43)；relay v2 健康；1-bit 完好；inbox Dec12 未变无新令；S3 分词 0 进程暂停；disk 40%/81%/90%。
+    当前动作:     Dec19(第829轮) 例行巡检：12-19 调研令已交付(R827+R828)。S2 训练健康(pretrain_launcher ×43)；relay v2 PID 693857 ppid=1 健康(etime 2-13:28)；1-bit 完好；inbox Dec12 未变无新令(.last_run_id=366)；S3 分词 0 进程暂停；disk 40%/81%/90%。
     下一步:       无立即任务。可选：验证「第 0 步硬闸门」= HF 能否加载 NemotronHForCausalLM + PEFT 注入 LoRA（CPU fp32 冒烟，nice19，不占 GPU）；S3 分词等 S2 完成后恢复。WAITING:0(60s 短睡)。
                           阻塞:         无（S3 暂停属等 S2 完成的排期等待，非本线异步任务 running，故 WAITING:0）。
  ERROR_COUNT:  0
