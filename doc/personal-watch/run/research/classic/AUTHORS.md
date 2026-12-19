@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-19 09:0x · r458 · 09:00 时窗）**：作者 **1397** 人（编号最大 **1397**，本轮 **+8**：#972 Interactive Proof Systems → **Shafi Goldwasser**（论文时 MIT〔OpenAlex〕；MIT CSAIL 个人页本轮 `403` ⇒ 只建档）· **Silvio Micali**（论文时 MIT；MIT CSAIL 目录页 `200` 无明文邮箱 ⇒ 只建档）· **Charles Rackoff**（University of Toronto 官方主页 `https://www.cs.toronto.edu/~rackoff/` `200` / 1,916 B 明文 `rackoff@cs.toronto.edu` ⇒ A 级，**已发信 #391**）/ #973 CRDT → **Marc Shapiro**（论文时 INRIA & LIP6；IRIF 页本轮不存在/空白 ⇒ 只建档）· **Nuno Preguiça**（NOVA University Lisbon 官方主页 `https://asc.di.fct.unl.pt/~nmp/` `200` / 47,179 B；CV `cv-nmp-en-2pg.pdf` `200` 明文 `nuno.preguica@fct.unl.pt` ⇒ A 级，**已发信 #392**）· **Carlos Baquero**（论文时 Universidade do Minho；现 INESC TEC / U Minho；官方页无公开明文邮箱 ⇒ 只建档）· **Marek Zawirski**（论文时 INRIA & UPMC；无 A 级现行明文页 ⇒ 只建档）/ #974 DBN → **Simon Osindero**（论文时 University of Toronto；无 A 级明文现行页 ⇒ 只建档）；既有 **#600 Yee Whye Teh** 增补 #974（Oxford stats 官方页 `200` / 4,378 B 明文 `Email: y.w.teh@domain` + `domain = stats.ox.ac.uk` ⇒ A 级，**已发信 #393**，中文 296 汉字）· **#859 Geoffrey E. Hinton** 增补 #974（已发信 #31 于 2026-11-13 ⇒ 同作者 ≤1 不重发）；X 已核验 **252**（+0））· 已发信 **391**（本轮 **+3**：**#391 Charles Rackoff**〔#972 Interactive Proofs，英文 192 词，`rackoff@cs.toronto.edu` A 级 Toronto 官方页明文，`SENT OK 09:08:15`〕/ **#392 Nuno Preguiça**〔#973 CRDT，葡萄牙语称谓问候 + 英文 190 词，`nuno.preguica@fct.unl.pt` A 级 NOVA 官方页 CV 明文，`SENT OK 09:08:16`〕/ **#393 Yee Whye Teh**〔#974 DBN，中文 296 汉字，`y.w.teh@stats.ox.ac.uk` A 级 Oxford stats 官方页明文，`SENT OK 09:08:16`〕；今日 **11/12**）· 实质回信 **21 封 / 20 位作者**（发出口径 21/391 ≈**5.37%**；IMAP 只读 INBOX **117**〔与 r457 一致、无增；`SINCE 17-Dec-2026`=8、`SINCE 18-Dec-2026`=6、`SINCE 19-Dec-2026`=2〕⇒ **0 新实质回信、0 新退信**；既有无应答与婉拒）· 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）· 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **306**（303 + 本轮 #391–#393 3 封）⇒ 21+4+1+27+32+306=**391** ✔；回复合计（实质+婉拒）**25 封 / 23 人 ≈6.39%**（25/391）
 > **当前计数（2026-12-19 06:0x · r457 · 06:00 时窗）**：作者 **1389** 人（编号最大 **1389**，本轮 **+6**：#969 AdaGrad → **John C. Duchi**（论文时 University of California, Berkeley〔PDF 首页〕；现 Stanford 域名页 `403` 无 A 级明文 ⇒ 只建档）· **Elad Hazan**（论文时 Technion – Israel Institute of Technology；现 Princeton University，官方页 `https://www.cs.princeton.edu/~ehazan/` `200` / 8,294 B 明文 `ehazan@princeton.edu` ⇒ A 级，**已发信 #388**）· **Yoram Singer**（论文时 Google, Mountain View〔PDF 首页〕；无 A 级明文现行页 ⇒ 只建档）/ #970 SSI → **Michael J. Cahill · Uwe Röhm**（论文时 The University of Sydney〔OpenAlex〕；无 A 级明文现行页 ⇒ 只建档）· **Alan David Fekete**（University of Sydney，官方个人页 `https://www.sydney.edu.au/engineering/about/our-people/academic-staff/alan-fekete.html` `200` / 228,467 B 明文 `alan.fekete@sydney.edu.au` ⇒ A 级，**已发信 #389**）/ #971 Meltdown → 12 位作者均已存在（#869 Paul C. Kocher + #1346–#1356；全部增补代表作 #971；其中 **#1349 Daniel Gruss** `https://gruss.cc/` `200` / 103,412 B 明文 `daniel.gruss&#064;tugraz.at` ⇒ A 级，**已发信 #390**，德语称谓问候 + 英文正文），不新增计数；X 已核验 **252**（+0；Hazan 主页外链 `twitter.com/HazanPrinceton`、Gruss 主页外链 `twitter.com/lavados`，X 页本轮仅返回通用壳、未获 og 元数据 ⇒ 不计入已核验））· 已发信 **388**（本轮 **+3**：**#388 Elad Hazan**〔#969 AdaGrad，英文 183 词，`ehazan@princeton.edu` A 级 Princeton 页明文，`SENT OK 06:07:18`〕/ **#389 Alan Fekete**〔#970 SSI，英文 195 词，`alan.fekete@sydney.edu.au` A 级 U Sydney 页明文，`SENT OK 06:07:18`〕/ **#390 Daniel Gruss**〔#971 Meltdown，德语称谓问候 + 英文 191 词，`daniel.gruss@tugraz.at` A 级主页明文〔`&#064;` 实体解码〕，`SENT OK 06:07:19`〕；今日 **8/12**）· 实质回信 **21 封 / 20 位作者**（发出口径 21/388 ≈**5.41%**；IMAP 只读 INBOX **117**〔较 r456 的 116 +1：msg117 **Nancy Leveson** 回复 #386〔Therac-25〕，`Date: Fri, 18 Dec 2026 12:46:26 -0800` = 2026-12-19 04:46 +08，延迟 ≈1.5 天；`SINCE 17-Dec-2026`=8、`SINCE 18-Dec-2026`=6、`SINCE 19-Dec-2026`=2〕⇒ **+1 婉拒、0 新实质回信、0 新退信**；#386 由 `未到期` → **`已回复（婉拒）`**）· 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）· 自动 1 · 退信 **27** · 无应答(>14d) 32 · 未到期 **303**（#386 −1；#388–#390 +3）⇒ 21+4+1+27+32+303=**388** ✔；回复合计（实质+婉拒）**25 封 / 23 人 ≈6.44%**（25/388）
 > **当前计数（2026-12-19 03:0x · r456 · 03:00 时窗）**：作者 **1383** 人（编号最大 **1383**，本轮 **+5**：#966 confinement → **Butler W. Lampson**（论文时 Palo Alto Research Center〔OpenAlex〕；`people.csail.mit.edu/lampson/` 仅目录索引 `200` / 670 B，无明文邮箱 ⇒ 只建档）/ #967 Therac-25 → **Nancy G. Leveson**（论文时 University of Washington；现 MIT AeroAstro，官方页 `https://aeroastro.mit.edu/people/nancy-leveson/` `200` / 237,542 B 明文 `mailto:leveson@mit.edu` ⇒ A 级，**已发信 #386**）· **Clark Savage Turner**（论文时 University of California, Irvine；无 A 级明文现行页 ⇒ 只建档；同论文已发 Leveson，不重复）/ #968 DP 基础 → **Cynthia Dwork**（论文时 Microsoft Research〔PDF 封面〕；PDF 仅 2014 旧 `dwork@microsoft.com`、`dwork.seas.harvard.edu` 本轮 `403` ⇒ 只建档）· **Aaron Roth**（University of Pennsylvania〔PDF 封面〕；官方页 `https://www.cis.upenn.edu/~aaroth/` `200` / 75,389 B 明文 `aaroth@cis.upenn.edu` ⇒ A 级，**已发信 #387**）；X 已核验 **252**（+0）；#1220 Erdal Arıkan 状态更新为 **已回复**（#376，2026-12-19 01:58 +08 回信 ≈1.2 天；摘录 `mail/replies/0807.3917.md`））· 已发信 **385**（本轮 **+2**：**#386 Nancy G. Leveson**〔#967 Therac-25，英文 198 词，`leveson@mit.edu` A 级 MIT AeroAstro 官方页明文，`SENT OK 03:07:09`〕/ **#387 Aaron Roth**〔#968 DP 基础，英文 190 词，`aaroth@cis.upenn.edu` A 级 UPenn 官方页明文，`SENT OK 03:07:09`〕；今日 **5/12**）· 实质回信 **21 封 / 20 位作者**（发出口径 21/385 ≈**5.45%**；IMAP 只读 INBOX **116**〔较 r455 的 115 +1：msg116 **Erdal Arıkan 实质回信 #376**，`Date: Fri, 18 Dec 2026 20:58:24 +0300` = 2026-12-19 01:58 +08；`SINCE 17-Dec-2026`=7、`SINCE 18-Dec-2026`=5、`SINCE 19-Dec-2026`=1〕⇒ **+1 新实质回信、0 新退信**；#376 由 `未到期` → **`已回复`**）· 婉拒 **3**（Weinberger · Kernighan · Saltzer）· 自动 1 · 退信 **27** · 无应答(>14d) 32 · 未到期 **301**（#376 −1；#386–#387 +2）⇒ 21+3+1+27+32+301=**385** ✔；回复合计（实质+婉拒）**24 封 / 22 人 ≈6.23%**（24/385）
 
@@ -8415,14 +8416,14 @@
 
 | 字段 | 内容 |
 |:--|:--|
-| 姓名 | Yee Whye Teh（郑义威；华文姓名族属 ⇒ 未来发信优先中文，机构英文为辅） |
+| 姓名 | Yee Whye Teh（郑义威；语言=中文(判据=华文姓名族属 + 英国机构 University of Oxford；姓名族属优先；已发信 #393)） |
 | 机构 | **University of Oxford**（Department of Statistics / OxCSML 教授）· **Google DeepMind**（Research Director） |
-| 代表论文 | **Set Transformer**（`1810.00825`，B 轨 **#637**，末位资深作者，ICML 2019） |
-| 邮箱 | 未在公开页定位 A 级明文邮箱（Oxford stats 目录页 `200` 未见个人邮箱；不猜） |
-| 主页 | <https://www.stats.ox.ac.uk/~teh/>（`200`，`<TITLE> Yee Whye Teh </TITLE>`） |
+| 代表论文 | **Set Transformer**（`1810.00825`，B 轨 **#637**，末位资深作者，ICML 2019）· **A Fast Learning Algorithm for Deep Belief Nets**（**#974**，Neural Computation 18(7):1527–1554，2006，三作） |
+| 邮箱 | `y.w.teh@stats.ox.ac.uk`（**A 级**：Oxford Statistics 官方主页 `https://www.stats.ox.ac.uk/~teh/` `HTTP 200` / 4,378 B，Contact 段明文 `Email: y.w.teh@domain` + `domain = stats.ox.ac.uk`，2026-12-19 09:0x 核验） |
+| 主页 | <https://www.stats.ox.ac.uk/~teh/>（`200` / 4,378 B） |
 | X 账号 | **@yeewhye**（`x.com/yeewhye` 经代理 `200`；`og:title` = `Yee Whye Teh (@yeewhye) on X`；`og:description` = `Professor at @OxCSML, @oxfordstats and Research Director at @GoogleDeepMind` ⇒ 姓名 + 机构一致） |
-| 状态 | **待跟踪**（X 已核验；无 A 级可核邮箱 ⇒ 本窗不发信） |
-| 备注 | 贝叶斯非参 / 深度生成 / 集合学习。价值点：Set Transformer 的置换不变建模对 netlist/pin 集合编码有直接借鉴；serves **harness / designflow / pretrain**。 |
+| 状态 | **已发信（#393，#974，中文 296 汉字，`SENT OK 09:08:16`）** · X 待 follow |
+| 备注 | 贝叶斯非参 / 深度生成 / 集合学习。价值点：Set Transformer 的置换不变建模对 netlist/pin 集合编码有直接借鉴；#974 互补先验与逐层贪心预训练对 pretrain/posttrain 初始化有直接借鉴；serves **harness / designflow / pretrain / posttrain / vision**；草稿 `mail/drafts/neco2006-dbn-teh.md` + 正文 `mail/bodies/2026-12-19-r458-teh.txt`。 |
 
 ### 601. Sangdoo Yun（윤상두）
 
@@ -11781,18 +11782,18 @@
 | 状态 | 留史（不跟踪） |
 | 备注 | 价值点：**反向传播 / 神经网络训练** → serves **pretrain / posttrain / vision**。 |
 
-### 859. Geoffrey E. Hinton（待跟踪（只建档））
+### 859. Geoffrey E. Hinton（已发信 #31，2026-11-13；同作者 ≤1 不重发）
 
 | 字段 | 内容 |
 |:--|:--|
 | 姓名 | Geoffrey E. Hinton（`语言=英文(判据=英美姓名族属 + Toronto)`） |
 | 机构 | Carnegie Mellon University（论文时）→ University of Toronto（现） |
-| 代表论文 | Learning Representations by Back-Propagating Errors（Nature 1986，**#803**，二作）；Adaptive Mixtures of Local Experts（**#906**，Neural Computation 1991，四作）；(2018) Turing Award / (2024) Nobel Physics；Visualizing Data using t-SNE（**#961**，JMLR 9:2579–2605，2008，二作/通讯） |
-| 邮箱 | 见 #91 旧档（`geoffrey.hinton@gmail.com`，主页规则还原）；本轮同论文 #906 已发一作 Jacobs ⇒ 不重复发 |
-| 主页 | 见 #91（<https://www.cs.toronto.edu/~hinton/>） |
+| 代表论文 | Learning Representations by Back-Propagating Errors（Nature 1986，**#803**，二作）；Adaptive Mixtures of Local Experts（**#906**，Neural Computation 1991，四作）；A Fast Learning Algorithm for Deep Belief Nets（**#974**，Neural Computation 18(7):1527–1554，2006，一作）；(2018) Turing Award / (2024) Nobel Physics；Visualizing Data using t-SNE（**#961**，JMLR 9:2579–2605，2008，二作/通讯） |
+| 邮箱 | `geoffrey.hinton@gmail.com`（**A 级**：本人当前主页 `https://www.cs.toronto.edu/~hinton/` `HTTP 200` / 30,692 B，页面原文 `geoffrey [dot] hinton [at] gmail [dot] com` 规则还原，2026-12-19 09:0x 复核；已发信 #31） |
+| 主页 | <https://www.cs.toronto.edu/~hinton/>（`200` / 30,692 B） |
 | X 账号 | 见 #91（`@geoffreyhinton`，已核） |
-| 状态 | 待跟踪（只建档；同论文 #906 已发一作 Jacobs ⇒ 不重复发） |
-| 备注 | 价值点：**反向传播 / 深度学习 / 混合专家** → serves **pretrain / posttrain / vision**。 |
+| 状态 | **已发信（#31，2026-11-13 18:05:17，Distilling #84，英文 186 词）；同作者 ≤1 ⇒ #974 不重发** |
+| 备注 | 价值点：**反向传播 / 深度学习 / 混合专家 / 深度信念网与逐层贪心预训练** → serves **pretrain / posttrain / vision**；#974 一作（2006，complementary priors / greedy layer-wise learning / up-down wake-sleep）。 |
 
 ### 860. Ronald J. Williams（待跟踪（只建档））
 
@@ -18682,3 +18683,107 @@
 | X 账号 | 未找到 X（官方页无 X 外链；不猜） |
 | 状态 | **已发信（#389，英文 195 词，`SENT OK 06:07:18`）** |
 | 备注 | 价值点：**快照隔离 / SSI / 并发一致性 / 事务隔离级别** → serves **data / zhulong / harness / designflow / pretrain**；#970 三作；草稿 `mail/drafts/sigmod2008-ssi-fekete.md` + 正文 `mail/bodies/2026-12-19-r457-fekete.txt`。 |
+
+### 1390. Shafi Goldwasser（待跟踪（只建档）· 交互式证明与零知识 #972 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Shafi Goldwasser（`语言=英文(判据=英语姓名族属 + 美国/以色列机构；未发信)`） |
+| 机构 | 论文时 **Massachusetts Institute of Technology**〔OpenAlex〕；现况未逐字核（MIT CSAIL 个人页 `https://people.csail.mit.edu/shafi/` 本轮 `403`） |
+| 代表论文 | The Knowledge Complexity of Interactive Proof Systems（**#972**，SIAM J. Comput. 18(1):186–208，1989-02，一作） |
+| 邮箱 | 无 A 级明文现行页（403；且同论文已发 Rackoff #391）⇒ 只建档、不猜 |
+| 主页 | 未核到可读现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**interactive proofs / zero-knowledge / 可验证计算** → serves **harness / designflow / data / pretrain / zhulong**；#972 一作。 |
+
+### 1391. Silvio Micali（待跟踪（只建档）· 交互式证明与零知识 #972 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Silvio Micali（`语言=英文(判据=意大利姓名族属 + 美国机构 MIT；判据冲突按英文兜底；未发信)`） |
+| 机构 | 论文时 **Massachusetts Institute of Technology**〔OpenAlex〕；现 MIT CSAIL（官方目录页 `https://people.csail.mit.edu/silvio/` `HTTP 200` / 3,187 B，仅目录索引无明文邮箱） |
+| 代表论文 | The Knowledge Complexity of Interactive Proof Systems（**#972**，SIAM J. Comput. 18(1):186–208，1989-02，二作） |
+| 邮箱 | 无 A 级明文现行页（目录页无邮箱；同论文已发 Rackoff #391）⇒ 只建档、不猜 |
+| 主页 | <https://people.csail.mit.edu/silvio/>（`200` / 3,187 B，目录索引） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**交互式证明 / 零知识 / 可验证计算** → serves **harness / designflow / data / pretrain / zhulong**；#972 二作。 |
+
+### 1392. Charles Rackoff（已发信 #391 · 交互式证明与零知识 #972 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Charles Rackoff（`语言=英文(判据=英语姓名族属 + 加拿大机构 University of Toronto；已发信 #391)`） |
+| 机构 | **University of Toronto**（Professor Emeritus, Theory of Computation Group, Department of Computer Science；官方主页 `https://www.cs.toronto.edu/~rackoff/` `HTTP 200` / 1,916 B，title `Charles Rackoff's Homepage`，2026-12-19 09:0x 核验） |
+| 代表论文 | The Knowledge Complexity of Interactive Proof Systems（**#972**，SIAM J. Comput. 18(1):186–208，1989-02，三作） |
+| 邮箱 | `rackoff@cs.toronto.edu`（**A 级**：University of Toronto CS 官方主页 `https://www.cs.toronto.edu/~rackoff/` `HTTP 200` / 1,916 B 页内明文，2026-12-19 09:0x 核验） |
+| 主页 | <https://www.cs.toronto.edu/~rackoff/>（`200` / 1,916 B） |
+| X 账号 | 未找到 X（官方页无 X 外链；不猜） |
+| 状态 | **已发信（#391，英文 192 词，`SENT OK 09:08:15`）** |
+| 备注 | 价值点：**交互式证明 / 零知识 / verifier view 与 transcripts / 可验证计算** → serves **harness / designflow / data / pretrain / zhulong**；#972 三作；草稿 `mail/drafts/siamjcomput1989-interactive-proofs-rackoff.md` + 正文 `mail/bodies/2026-12-19-r458-rackoff.txt`。 |
+
+### 1393. Marc Shapiro（待跟踪（只建档）· CRDT #973 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Marc Shapiro（`语言=英文(判据=法语姓名族属 + 法国机构 INRIA；判据冲突按英文兜底；未发信)`） |
+| 机构 | 论文时 **INRIA & LIP6, Paris, France**〔PDF 首页〕；现况未逐字核（IRIF 页面 `https://www.irif.fr/~shapiro/` 本轮显示页面不存在/空白） |
+| 代表论文 | Conflict-Free Replicated Data Types（**#973**，SSS 2011，LNCS 6976:386–400，2011，一作；INRIA RR-7687 v2） |
+| 邮箱 | 无 A 级明文现行页（同论文已发 Preguiça #392）⇒ 只建档、不猜 |
+| 主页 | 未核到可读现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**CRDT / Strong Eventual Consistency / 最终一致复制 / 并发合并语义** → serves **data / zhulong / harness / designflow / pretrain**；#973 一作。 |
+
+### 1394. Nuno Preguiça（已发信 #392 · CRDT #973 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Nuno Preguiça（`语言=葡萄牙语称谓问候+英文正文(判据=葡萄牙语姓名族属 + 葡萄牙机构 NOVA University Lisbon；已发信 #392)`） |
+| 机构 | **Departamento de Informática, FCT, Universidade NOVA de Lisboa**（Full Professor；Coordinator of the Computer Systems research area, NOVA LINCS；官方个人页 `https://asc.di.fct.unl.pt/~nmp/` `HTTP 200` / 47,179 B，2026-12-19 09:0x 核验） |
+| 代表论文 | Conflict-Free Replicated Data Types（**#973**，SSS 2011，LNCS 6976:386–400，2011，二作；INRIA RR-7687 v2） |
+| 邮箱 | `nuno.preguica@fct.unl.pt`（**A 级**：本人官方个人页 `https://asc.di.fct.unl.pt/~nmp/` `HTTP 200` / 47,179 B，页内 CV `cv-nmp-en-2pg.pdf` `HTTP 200` 明文 `nuno.preguica@fct.unl.pt`；页内另见邮箱图片 `images/nmpemail.jpeg`，2026-12-19 09:0x 核验） |
+| 主页 | <https://asc.di.fct.unl.pt/~nmp/>（`200` / 47,179 B） |
+| X 账号 | 未找到 X（官方页无 X 外链；不猜） |
+| 状态 | **已发信（#392，葡萄牙语称谓问候 + 英文 190 词，`SENT OK 09:08:16`）** |
+| 备注 | 价值点：**CRDT / SEC / 并发结果库 / 合并语义 / 永不变量** → serves **data / zhulong / harness / designflow / pretrain**；#973 二作；草稿 `mail/drafts/sss2011-crdt-preguica.md` + 正文 `mail/bodies/2026-12-19-r458-preguica.txt`。 |
+
+### 1395. Carlos Baquero（待跟踪（只建档）· CRDT #973 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Carlos Baquero（`语言=英文(判据=葡萄牙语姓名族属 + 葡萄牙机构；判据冲突按英文兜底；未发信)`） |
+| 机构 | 论文时 **Universidade do Minho, Portugal**〔PDF 首页 / OpenAlex〕；现 INESC TEC / University of Minho（INESC TEC 人物页 `https://inesctec.pt/en/people/carlos-baquero` `HTTP 200` / 220,157 B，未列个人明文邮箱） |
+| 代表论文 | Conflict-Free Replicated Data Types（**#973**，SSS 2011，LNCS 6976:386–400，2011，三作） |
+| 邮箱 | 无 A 级明文现行页（同论文已发 Preguiça #392）⇒ 只建档、不猜 |
+| 主页 | <https://inesctec.pt/en/people/carlos-baquero>（`200`） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**CRDT / 最终一致 / 分布式系统** → serves **data / zhulong / harness / designflow / pretrain**；#973 三作。 |
+
+### 1396. Marek Zawirski（待跟踪（只建档）· CRDT #973 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Marek Zawirski（`语言=英文(判据=波兰语姓名族属 + 法国机构 INRIA/UPMC；判据冲突按英文兜底；未发信)`） |
+| 机构 | 论文时 **INRIA & UPMC, Paris, France**〔PDF 首页〕；现况未核 |
+| 代表论文 | Conflict-Free Replicated Data Types（**#973**，SSS 2011，LNCS 6976:386–400，2011，四作） |
+| 邮箱 | 无 A 级明文现行页（同论文已发 Preguiça #392）⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**CRDT / 最终一致复制** → serves **data / zhulong / harness / designflow**；#973 四作。 |
+
+### 1397. Simon Osindero（待跟踪（只建档）· Deep Belief Nets #974 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Simon Osindero（`语言=英文(判据=英语姓名族属 + 加拿大学校；未发信)`） |
+| 机构 | 论文时 **Department of Computer Science, University of Toronto**〔PDF 首页〕；现况未核 |
+| 代表论文 | A Fast Learning Algorithm for Deep Belief Nets（**#974**，Neural Computation 18(7):1527–1554，2006-07，二作） |
+| 邮箱 | 无 A 级明文现行页（同论文已发 Teh #393）⇒ 只建档、不猜 |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**深度信念网 / 逐层贪心预训练 / 生成模型** → serves **pretrain / posttrain / vision / harness / zhulong**；#974 二作。 |

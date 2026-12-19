@@ -345,3 +345,10 @@
 - 本轮发信 +3 → **388**（#388 Elad Hazan / #969 AdaGrad，英文 183 词，`ehazan@princeton.edu` A 级 Princeton 页明文，`SENT OK 06:07:18`；#389 Alan Fekete / #970 SSI，英文 195 词，`alan.fekete@sydney.edu.au` A 级 U Sydney 页明文，`SENT OK 06:07:18`；#390 Daniel Gruss / #971 Meltdown，德语称谓问候 + 英文 191 词，`daniel.gruss@tugraz.at` A 级主页明文，`SENT OK 06:07:19`；今日 8/12）。
 - 累计（388）：实质回信 **21 封 / 20 人 ≈5.41%** + 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）→ 回复合计 **25 封 / 23 人 ≈6.44%**（25/388）；退信 27、无应答(>14d) 32、未到期 **303**（#386 −1；#388–#390 +3）⇒ 21+4+1+27+32+303=388 ✔。
 - 本轮新增摘录文件：`ieeecomputer1993-therac25-leveson.md`。
+
+## r458 增量（2026-12-19 09:0x · 09:00 时窗 · 回信 0 新 · 发信 +3 → 391）
+
+- IMAP 只读复核：`IMAP4_SSL('imap.yeah.net',993)` + `~/.hr_smtp`（未打印）+ `select readonly` + `BODY.PEEK`；INBOX **117**（与 r457 一致、无增；`SINCE 17-Dec-2026`=8、`SINCE 18-Dec-2026`=6、`SINCE 19-Dec-2026`=2 均已知〔msg116 Arıkan 实质回信已记；msg117 Leveson 婉拒已记；msg113 Saltzer 婉拒、msg114 Medium 营销、msg115 Ultralytics 营销〕）⇒ **0 新实质回信、0 新退信**。
+- 本轮发信 +3 → **391**（#391 Charles Rackoff / #972 Interactive Proof Systems，英文 192 词，`rackoff@cs.toronto.edu` A 级 Toronto 官方页明文，`SENT OK 09:08:15`；#392 Nuno Preguiça / #973 CRDT，葡萄牙语称谓问候 + 英文 190 词，`nuno.preguica@fct.unl.pt` A 级 NOVA 官方页 CV 明文，`SENT OK 09:08:16`；#393 Yee Whye Teh / #974 Deep Belief Nets，中文 296 汉字，`y.w.teh@stats.ox.ac.uk` A 级 Oxford stats 官方页明文，`SENT OK 09:08:16`；今日 11/12）。
+- 累计（391）：实质回信 **21 封 / 20 人 ≈5.37%** + 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）→ 回复合计 **25 封 / 23 人 ≈6.39%**（25/391）；退信 27、无应答(>14d) 32、未到期 **306**（303 + 3）⇒ 21+4+1+27+32+306=391 ✔。
+- 本轮无新增摘录文件。
