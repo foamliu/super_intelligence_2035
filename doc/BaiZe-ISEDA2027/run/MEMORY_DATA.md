@@ -1,5 +1,7 @@
 # MEMORY_DATA.md — BaiZe 正式训练数据准备 · 运行时状态
 
+> 🔴 **用户令 · 2026-12-19（最新 · 最高优先）· 调研「用 CPU 对 Baize-2B 做高效微调」的工具**（详见 `BAIZE_DATA_TASK.md` 顶部）：用 cimi_search 搜（≥5 query 记账）→ 候选 **Bantam / AuraLite AI / bitsandbytes-CPU / llama.cpp finetune / SLM Forge**（可参考不限于）+ 其它 CPU 微调方案；每候选一张对照表（仓库/量化/是否要 bitsandbytes/CPU 实测/对 Baize-2B 可行性/风险/结论）；落盘 `run/data/cpu_finetune_tools_survey_20261219.md`；最推荐 1-2 个 + 下一步实测计划；**纯 CPU 不占 GPU**；不许编造数字、参照数据要标注。**WAITING: 0**。
+
 > 🔴 **用户令 · 2026-12-16 09:4x（最高优先）**：「安排 data：1）确认自己的 MCP cimi 依然健康；2）下载 Unsloth DeepSeek-V4.1-1214 的 1-bit 量化版本；3）测试在本机用 CPU 推理的速度。」
 >
 > **① 确认 MCP cimi 健康**（工具 = `cimi_search` / `cimi_fetch`，属于 eda_fastmcp SSE MCP）
