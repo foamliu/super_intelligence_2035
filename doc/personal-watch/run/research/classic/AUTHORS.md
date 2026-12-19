@@ -6,6 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-19 11:0x · r460 · 11:00 时窗）**：作者 **1404** 人（编号最大 **1404**，本轮 **+3**：#978 Recursive Functions… → **John McCarthy**（论文时 MIT〔PDF 首页〕；据公开资料 2011 年逝世 ⇒ 只留史、不联系）/ #979 Reducing the bandwidth… → **Elizabeth Cuthill**（无 A 级明文现行页 ⇒ 只建档）· **J. McKee**（无 A 级明文现行页 ⇒ 只建档）/ #980 THE → 既有 **#854 Edsger W. Dijkstra** 增补 #980（2002 逝世 ⇒ 只留史，不重发）；X 已核验 **252**（+0））· 已发信 **397**（本轮 **+3**：**#397 Zhuoyi Lin**〔`Lin_Zhuoyi@a-star.edu.sg`，#2603.23910 AnalogAgent 通讯，中文 277 汉字，PDF 首页明文，`SENT OK 11:08:50`〕/ **#398 Md Tahmid Rahman Laskar**〔`tahmid.rahman@dialpad.com`，#2609.17848 一作，英文 181 词，PDF 首页明文，`SENT OK 11:08:53`〕/ **#399 Jiahe Jin**〔`jjiahe@andrew.cmu.edu`，#2510.06534 一作，中文 290 汉字，PDF 首页明文，`SENT OK 11:08:55`〕；今日 **17/36**）· 实质回信 **21 封 / 20 位作者**（发出口径 21/397 ≈**5.29%**；IMAP 只读 INBOX **118**〔与 r459 一致、无增；`SINCE 17-Dec-2026`=9 / `18-Dec`=7 / `19-Dec`=3 均已知/营销〕⇒ **0 新实质回信、0 新退信**）· 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）· 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **312**（309 + 本轮 #397–#399 3 封）⇒ 21+4+1+27+32+312=**397** ✔；回复合计（实质+婉拒）**25 封 / 23 人 ≈6.30%**（25/397）
+
 > **当前计数（2026-12-19 10:0x · r459 · 10:00 时窗）**：作者 **1401** 人（编号最大 **1401**，本轮 **+4**：#975 CompCert → **Xavier Leroy**（论文时 INRIA Paris-Rocquencourt；主页 `https://xavierleroy.org/` `200` / 12,199 B，页面未读到明文邮箱 ⇒ 只建档；PDF 仅 2009 旧地址不采用）/ #976 The Unreasonable Effectiveness of Data → **Alon Halevy**（论文时 Google；旧 UW 目录页 `https://homes.cs.washington.edu/~alon/` `200` / 673 B 仅索引、无明文邮箱 ⇒ 只建档）· **Peter Norvig**（论文时 Google；个人主页 `https://norvig.com/` `200` / 16,197 B 明文 `peter@norvig.com` ⇒ A 级；本轮未发信：发信前置 `xianlun.cn` 中文版未满足）· **Fernando Pereira**（论文时 Google；UPenn 旧页 `404`、无 A 级明文现行页 ⇒ 只建档）/ #977 A Theory of the Learnable → 既有 **#1219 Leslie G. Valiant** 增补 #977（已发信 #375 ⇒ 同作者 ≤1 不重发）；X 已核验 **252**（+0））· 已发信 **394**（本轮 **+3**：**#394 Jihua Zhu**〔`zhujh@xjtu.edu.cn`，#2612.02442 Freehand 通讯，中文 299 汉字，PDF 首页明文，`SENT OK 10:20:33`〕/ **#395 Gennaro Gala**〔`gennaro.gala@axelera.ai`，#2612.18699 一作，意大利语称谓问候 + 英文 188 词，PDF 首页明文，`SENT OK 10:20:34`〕/ **#396 Ping Luo**〔`pluo@cs.hku.hk`，#2508.02518 AnalogCoder-Pro 末位，中文 293 汉字，主页 `http://luoping.me/` 明文，`SENT OK 10:20:35`〕；今日 **14/36**）· 实质回信 **21 封 / 20 位作者**（发出口径 21/394 ≈**5.33%**；IMAP 只读 INBOX **118**〔较 r458 的 117 +1：msg118 为营销邮件，非回复〕⇒ **0 新实质回信、0 新退信**）· 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）· 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **309**（306 + 本轮 #394–#396 3 封）⇒ 21+4+1+27+32+309=**394** ✔；回复合计（实质+婉拒）**25 封 / 23 人 ≈6.35%**（25/394）
 
 > **当前计数（2026-12-19 09:0x · r458 · 09:00 时窗）**：作者 **1397** 人（编号最大 **1397**，本轮 **+8**：#972 Interactive Proof Systems → **Shafi Goldwasser**（论文时 MIT〔OpenAlex〕；MIT CSAIL 个人页本轮 `403` ⇒ 只建档）· **Silvio Micali**（论文时 MIT；MIT CSAIL 目录页 `200` 无明文邮箱 ⇒ 只建档）· **Charles Rackoff**（University of Toronto 官方主页 `https://www.cs.toronto.edu/~rackoff/` `200` / 1,916 B 明文 `rackoff@cs.toronto.edu` ⇒ A 级，**已发信 #391**）/ #973 CRDT → **Marc Shapiro**（论文时 INRIA & LIP6；IRIF 页本轮不存在/空白 ⇒ 只建档）· **Nuno Preguiça**（NOVA University Lisbon 官方主页 `https://asc.di.fct.unl.pt/~nmp/` `200` / 47,179 B；CV `cv-nmp-en-2pg.pdf` `200` 明文 `nuno.preguica@fct.unl.pt` ⇒ A 级，**已发信 #392**）· **Carlos Baquero**（论文时 Universidade do Minho；现 INESC TEC / U Minho；官方页无公开明文邮箱 ⇒ 只建档）· **Marek Zawirski**（论文时 INRIA & UPMC；无 A 级现行明文页 ⇒ 只建档）/ #974 DBN → **Simon Osindero**（论文时 University of Toronto；无 A 级明文现行页 ⇒ 只建档）；既有 **#600 Yee Whye Teh** 增补 #974（Oxford stats 官方页 `200` / 4,378 B 明文 `Email: y.w.teh@domain` + `domain = stats.ox.ac.uk` ⇒ A 级，**已发信 #393**，中文 296 汉字）· **#859 Geoffrey E. Hinton** 增补 #974（已发信 #31 于 2026-11-13 ⇒ 同作者 ≤1 不重发）；X 已核验 **252**（+0））· 已发信 **391**（本轮 **+3**：**#391 Charles Rackoff**〔#972 Interactive Proofs，英文 192 词，`rackoff@cs.toronto.edu` A 级 Toronto 官方页明文，`SENT OK 09:08:15`〕/ **#392 Nuno Preguiça**〔#973 CRDT，葡萄牙语称谓问候 + 英文 190 词，`nuno.preguica@fct.unl.pt` A 级 NOVA 官方页 CV 明文，`SENT OK 09:08:16`〕/ **#393 Yee Whye Teh**〔#974 DBN，中文 296 汉字，`y.w.teh@stats.ox.ac.uk` A 级 Oxford stats 官方页明文，`SENT OK 09:08:16`〕；今日 **11/12**）· 实质回信 **21 封 / 20 位作者**（发出口径 21/391 ≈**5.37%**；IMAP 只读 INBOX **117**〔与 r457 一致、无增；`SINCE 17-Dec-2026`=8、`SINCE 18-Dec-2026`=6、`SINCE 19-Dec-2026`=2〕⇒ **0 新实质回信、0 新退信**；既有无应答与婉拒）· 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）· 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **306**（303 + 本轮 #391–#393 3 封）⇒ 21+4+1+27+32+306=**391** ✔；回复合计（实质+婉拒）**25 封 / 23 人 ≈6.39%**（25/391）
@@ -11725,7 +11727,7 @@
 |:--|:--|
 | 姓名 | Edsger W. Dijkstra（`语言=英文(判据=荷兰姓名族属 + 欧美机构)`） |
 | 机构 | Mathematical Center, Amsterdam（今 CWI，论文时）→ University of Texas at Austin（后期） |
-| 代表论文 | A Note on Two Problems in Connexion with Graphs（Numerische Mathematik 1959，**#801**，独著）；Letters to the editor: go to statement considered harmful（**#893**，CACM 11(3):147–148，1968，独著）；Self-stabilizing systems in spite of distributed control（**#921**，CACM 17(11):643–644，1974，独著）；(1972) Turing Award |
+| 代表论文 | A Note on Two Problems in Connexion with Graphs（Numerische Mathematik 1959，**#801**，独著）；The structure of the "THE"-multiprogramming system（**#980**，CACM 11(5):341–346，1968，独著）；Letters to the editor: go to statement considered harmful（**#893**，CACM 11(3):147–148，1968，独著）；Self-stabilizing systems in spite of distributed control（**#921**，CACM 17(11):643–644，1974，独著）；(1972) Turing Award |
 | 邮箱 | 未找到（2002 逝世 ⇒ 不联系） |
 | 主页 | 未找到（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -18841,3 +18843,42 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**自然语言处理 / 数据规模 / 统计机器翻译与语义解释** → serves **data / pretrain / zhulong / designflow**；#976 三作。 |
+
+### 1402. John McCarthy（留史（不跟踪）· Recursive Functions of Symbolic Expressions #978 独著）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | John McCarthy（`语言=英文(判据=英语姓名族属 + 美国机构 MIT)`） |
+| 机构 | Massachusetts Institute of Technology（论文时，1960）→ Stanford University（后期） |
+| 代表论文 | Recursive Functions of Symbolic Expressions and Their Computation by Machine, Part I（**#978**，CACM 3(4):184–195，1960-04，独著）；LISP / S-expressions / garbage collection 源头；(1971) Turing Award |
+| 邮箱 | 未联系（据公开资料 2011 年逝世 ⇒ 只留史；不采用 PDF 旧地址） |
+| 主页 | 未检索（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **留史（不跟踪）** |
+| 备注 | 价值点：**LISP / S-表达式 / 条件表达式 / 递归函数形式化 / apply 通用函数 / garbage collection 源头** → serves **pretrain / posttrain / harness / data / zhulong / designflow**；#978 独著。 |
+
+### 1403. Elizabeth Cuthill（待跟踪（只建档）· Reducing the bandwidth of sparse symmetric matrices #979 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Elizabeth Cuthill（`语言=英文(判据=英语姓名族属；机构未在可核元数据记)`） |
+| 机构 | 论文时（1969）机构未在 OpenAlex/Crossref 元数据记；PDF 未取 |
+| 代表论文 | Reducing the bandwidth of sparse symmetric matrices（**#979**，ACM '69 pp.157–172，1969-08，一作） |
+| 邮箱 | 无 A 级明文现行页 ⇒ 只建档、不猜 |
+| 主页 | 未检索到现行个人主页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**稀疏矩阵带宽最小化 / Cuthill–McKee 节点重编号（有限元刚度矩阵）** → serves **data / designflow / zhulong / harness**；#979 一作。 |
+
+### 1404. J. McKee（待跟踪（只建档）· Reducing the bandwidth of sparse symmetric matrices #979 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | J. McKee（`语言=英文(判据=英语姓名族属；机构未在可核元数据记)`） |
+| 机构 | 论文时（1969）机构未在 OpenAlex/Crossref 元数据记；PDF 未取 |
+| 代表论文 | Reducing the bandwidth of sparse symmetric matrices（**#979**，ACM '69 pp.157–172，1969-08，二作） |
+| 邮箱 | 无 A 级明文现行页 ⇒ 只建档、不猜 |
+| 主页 | 未检索到现行个人主页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**稀疏对称矩阵带宽最小化 / 直接重编号方法** → serves **data / designflow / zhulong / harness**；#979 二作。 |
