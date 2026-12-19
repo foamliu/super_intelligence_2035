@@ -1,12 +1,12 @@
  WAITING: 0
 
-> 🚀 opencode session 2026-12-19 21:07 · **SWE-bench Mini v4 · 21/50 done · 19 RESOLVED ✅ · 2 NO PATCH · instance 22/50 (django__django-12708) cline 进行中 · 自治编排健康**：
-> **进度**（21/50 done）：11790=783s ✅ · 11815=808s ✅ · 11848=665s ✅ · 11880=353s ✅ · 11885=876s **NO PATCH**（能力限制）· 11951=652s ✅ · 11964=876s ✅ · 11999=492s ✅ · 12039=842s ✅ · 12050=434s ✅ · 12143=754s ✅ · 12155=1066s ✅ · 12193=825s ✅ · 12209=1616s ✅ · 12262=3.3s **NO PATCH（infra 异常：空退出，跑完补跑）** · 12273=1576s ✅ · 12276=518s ✅ · 12304=689s ✅ · 12308=1057s ✅ · 12325=1252s ✅ · 12406=892s ✅（刚完成）· 22/50 (django__django-12708) cline PID 4039729 进行中。
-> **当前 resolve rate**：19/21 = 90.5%（前 21 题，含易题偏置 + 1 infra 误判；后期难题会拉低）。
-> **健康**：orchestrator PID 3681796（etime ~5.4h）+ server PID 3652757 port 8188 health=ok（64K ctx,1 slot,全优化: ngl27 ncmoe10 + DSpark spec + q8kv + numa + mmap+mlock）· 0 context errors · 全 19 题 Docker eval 通过。编排脚本 `/tmp/opencode/vision_dsv41_swebench_v4.sh` 跑完 50 题自动调 `gen_report.py` 出最终报告。
+> 🚀 opencode session 2026-12-19 21:22 · **SWE-bench Mini v4 · 22/50 done · 20 RESOLVED ✅ · 2 NO PATCH · instance 23/50 (django__django-12713) cline PID 4061433 进行中 · 自治编排健康**：
+> **进度**（22/50 done）：11790=783s ✅ · 11815=808s ✅ · 11848=665s ✅ · 11880=353s ✅ · 11885=876s **NO PATCH**（能力限制）· 11951=652s ✅ · 11964=876s ✅ · 11999=492s ✅ · 12039=842s ✅ · 12050=434s ✅ · 12143=754s ✅ · 12155=1066s ✅ · 12193=825s ✅ · 12209=1616s ✅ · 12262=3.3s **NO PATCH（infra 异常：空退出，跑完补跑）** · 12273=1576s ✅ · 12276=518s ✅ · 12304=689s ✅ · 12308=1057s ✅ · 12325=1252s ✅ · 12406=892s ✅ · 12708=1043s ✅（刚完成）· 23/50 (django__django-12713) cline PID 4061433 进行中（formfield_for_manytomany widget override）。
+> **当前 resolve rate**：20/22 = 90.9%（前 22 题，含易题偏置 + 1 infra 误判；后期难题会拉低）。
+> **健康**：orchestrator PID 3681796（etime ~5.7h）+ server PID 3652757 port 8188 health=ok（64K ctx,1 slot,全优化: ngl27 ncmoe10 + DSpark spec + q8kv + numa + mmap+mlock）· 0 context errors · 全 20 题 Docker eval 通过。编排脚本 `/tmp/opencode/vision_dsv41_swebench_v4.sh` 跑完 50 题自动调 `gen_report.py` 出最终报告。
 > **L2 六集 ✅ 不变**（l2_avg=61.2%）：gsm8k=90 · math=5 · humaneval=71 · mbpp=48 · bbh=94 · mmlu=59。
 > **吞吐最高（答用户①）**：ggml-org 全优化 = **15.0–15.6 gen tok/s**（vision 现有权限实测，无需 sudo）；ik_llama.cpp = 9.5。
-> **环境**：load ~191 · GPU6+7=44GB（llama-server）· GPU5=posttrain SFT 100%（不碰）· GPU4=0（不碰）· available RAM ~671GB · MCP 健康 ✅。ETA ~7h（21/50 done @ ~5.4h，~15min/instance，剩余 29 → ~04:00 完成）。全部旧活跃令仍 ✅。**WAITING: 0**。
+> **环境**：load ~188 · GPU6+7=44GB（llama-server）· GPU5=posttrain SFT 100%（不碰）· GPU4=0（不碰）· available RAM ~671GB · MCP 健康 ✅。ETA ~6h（22/50 done @ ~5.7h，~15min/instance，剩余 28 → ~04:30 完成）。全部旧活跃令仍 ✅。**WAITING: 0**。
 
 > 📦 12-19 16:0x–20:18 的逐次心跳已归档至 `daily-memories-vision/2026-12-19.md`（session 16:0x–20:18，8+ 条）。MEMORY 仅保留最新一条。
 
@@ -28,10 +28,10 @@
 | PHASE | **SWE-bench Mini v4 进行中（64K ctx, full clone 修复）** · L2 ✅ (l2_avg=61.2%) · SWE-bench 21/50 done · 19 RESOLVED ✅ · 吞吐优化已闭合（最高 15.0-15.6 gen t/s） · P0-P14+V3 全闭合 ✅ |
 | WAITING | 0 |
 | 已完成 | **L2 六集 ✅**：gsm8k=90% · math=5% · humaneval=71% · mbpp=48% · bbh=94% · mmlu=59% · l2_avg=61.2% · **吞吐优化 ✅**：ggml-org 全优化=15.0-15.6 t/s（最高）· ik_llama.cpp=9.5 t/s · **报告 ✅**：report_dsv41_1bit_eval_zh.html + summary JSON · P0-P14+V3 全闭合 · 1-bit 下载 ✅ · CUDA build ✅ · 对照矩阵 ✅ · MCP 健康 ✅ |
-| 当前动作 | SWE-bench Mini v4（64K ctx, full clone 修复）：21/50 done · 19 RESOLVED ✅ · 2 NO PATCH（11885 能力 + 12262 infra 异常）· 22/50 (django__django-12708) cline PID 4039729 进行中. 编排 PID 3681796. Server PID 3652757 (-c 65536 -np 1). ETA ~7h. |
+| 当前动作 | SWE-bench Mini v4（64K ctx, full clone 修复）：22/50 done · 20 RESOLVED ✅ · 2 NO PATCH（11885 能力 + 12262 infra 异常）· 23/50 (django__django-12713) cline PID 4061433 进行中. 编排 PID 3681796. Server PID 3652757 (-c 65536 -np 1). ETA ~6h. |
 | 下一步 | ① SWE-bench Mini 跑完后自动重生成 final report（resolved@1 + 逐题表）· ② 补跑 12262（infra 异常，3.3s 空退出）· ③ 反作弊逐题扫 trace · ④ 全部旧活跃令仍 ✅ |
-| 阻塞 | 无硬阻塞。12262 NO PATCH 3.3s 空退出 = infra 异常（编排跑完后补跑）。stale swebench_mini_summary.json（11:4x broken run, 0/3）将在 v4 完成时被 predict_eval line 314-321 覆写。load ~191（posttrain SFT GPU5），评测可在高 load 下进行但报告标注 load。 |
-| 更新 | **2026-12-19 (21:07)**：SWE-bench v4 进度 21/50 done · 19 RESOLVED ✅（新增 12406=892s ✅）· 2 NO PATCH（11885 能力 + 12262 infra 3.3s 空退出）· 22/50 (django__django-12708) cline PID 4039729 进行中 · L2 ✅ l2_avg=61.2% 不变 · load~191 · 0 context errors · MCP 健康 · 全部旧活跃令仍 ✅。 |
+| 阻塞 | 无硬阻塞。12262 NO PATCH 3.3s 空退出 = infra 异常（编排跑完后补跑）。stale swebench_mini_summary.json（11:4x broken run, 0/3）将在 v4 完成时被 predict_eval line 314-321 覆写。load ~188（posttrain SFT GPU5），评测可在高 load 下进行但报告标注 load。 |
+| 更新 | **2026-12-19 (21:22)**：SWE-bench v4 进度 22/50 done · 20 RESOLVED ✅（新增 12708=1043s ✅）· 2 NO PATCH（11885 能力 + 12262 infra 3.3s 空退出）· 23/50 (django__django-12713) cline PID 4061433 进行中 · L2 ✅ l2_avg=61.2% 不变 · load~188 · 0 context errors · MCP 健康 · 全部旧活跃令仍 ✅。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
