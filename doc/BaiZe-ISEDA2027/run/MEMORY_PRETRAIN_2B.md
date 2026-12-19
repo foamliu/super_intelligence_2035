@@ -6,7 +6,7 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（14:39·12-19·例行巡检·无新令·12-16 令闭环）**：训练健康——worker log 末行 iter **537150/700000**（@13:47:27·step 8.15s·lm loss 1.4886·grad norm 0.107·lr 1e-3 WSD·**0 skip·0 nan**·consumed 137,510,400·下次 iteration 行约 14:5x flush）·master log **14:39 活跃 flush**（Step Time 8.02–8.73s·831–904 TFLOP/s/GPU）。`.12` 8 GPU 全活 **100%**·`.29` 8 GPU 全活 95–100%（均 ~75GB/卡）。ckpt **536000**✅（master log 已确认 saved·hf_iter 最新 530000）·下个 538000≈15:0x·评测点 540k。进程全活：launcher **2003902**（train.sh PID 1987411·master 10.239.2.12=node_rank0）·relay v2 **693857** ppid=1 健康（etime 2d19h）·data loop **520833** ppid=1（deepseek-v4-pro-cloud）·L1 autoq **1288663**·L2 autoq **2611414**（均 sleep 等 540k）。git ahead/behind=0/0·无 staged 文件。12-16 令三件套闭环✅。inbox RUN_ID=366 mtime 12-12 08:55 未变·无新令。
+> 📋 **心跳（14:46·12-19·例行巡检·无新令·12-16 令闭环）**：训练健康——worker log 末行 iter **537150/700000**（@13:47:27·step 8.15s·lm loss 1.4886·grad norm 0.107·lr 1e-3 WSD·**0 skip·0 nan**·consumed 137,510,400·下次 iteration 行约 14:5x flush）。`.12` 8 GPU 全活 **100%** ~75GB/卡。ckpt **536000**✅（hf_iter 最新 530000）·下个 538000≈15:0x·评测点 540k。进程全活：relay v2 **693857** ppid=1 健康（etime 2d19h·注：14:28 见一次 git fetch `Bus error` 瞬时错误、poll 20s 自愈、git ahead/behind=0/0）·data loop **520833** ppid=1 健康（本 wake 14:41 新起 opencode 子进程 **2198116**·`-m agi-gateway/deepseek-v4-pro-cloud` ✅ 非 glm-5.2）·L1 autoq / L2 autoq 均 sleep 等 540k。git ahead/behind=0/0·无 staged 文件。12-16 令三件套（修 relay/换 data 模型/重启 data）闭环✅。inbox RUN_ID=366 mtime 12-12 08:55 未变·无新令。
 
 > 📦 07:27~02:33 12-19 心跳已归档（~40 轮例行巡检·无新令·训练 532k→534k 健康·relay v2 / data loop deepseek / L1+L2 两 autoqueue 均健康·12-16 令三件套已闭环）→ daily-memories/2026-12-19.md
 
