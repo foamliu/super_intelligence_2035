@@ -6,7 +6,7 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（20:24·12-19·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——master log **20:24 活跃**（Step 7.78–8.52s·851–932 TFLOP/s/GPU）·**0 NaN**（尾 4000 行 nan|inf=0）·**ckpt 540000 ✅ 落盘**（latest_checkpointed_iteration.txt=540000·20:16 successfully saved·下个 542000）·save-interval 2000。进程全活：train.sh s1 **1987411** ppid=1 etime 12d15h·torchrun rank0 **2003902** ppid=1987411（.12=node_rank0·master 10.239.2.12·blockwise FP8·flash·9src/120shard）·.29 worker ssh **1995247**（node_rank1）·relay v2 **693857** ppid=1 etime 3d（ops_relay_v2.sh·state=.last_run_id.12=366）·data loop **520833** ppid=1 etime 2d8h（deepseek-v4-pro-cloud✅）·L1 autoq **1288663**·L2 autoq **2611414**（540k eval 将触发）。L1/L2 最近：510k **60.62/20.67**·520k **59.50/21.83**·530k **59.50/18.67**。git HEAD==origin/main==d5ceb3baf9（behind=0/ahead=0）·无 index.lock/MERGE_HEAD/rebase-merge（仅 3 个 stale index.stash.*.lock·无害）·未提交改动均他线（不碰）。inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**。
+> 📋 **心跳（20:28·12-19·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——master log **20:28 活跃**（Step 7.78–8.52s·851–932 TFLOP/s/GPU）·**0 NaN**（尾 4000 行 nan|inf=0）·**ckpt 540000 ✅ 落盘**（latest_checkpointed_iteration.txt=540000·20:16 successfully saved·下个 542000）·save-interval 2000。进程全活：train.sh s1 **1987411** ppid=1 etime 12d15h·torchrun rank0 **2003902** ppid=1987411（.12=node_rank0·master 10.239.2.12·blockwise FP8·flash·9src/120shard）·.29 worker ssh **1995247**（node_rank1）·relay v2 **693857** ppid=1 etime 3d（ops_relay_v2.sh·state=.last_run_id.12=366）·data loop **520833** ppid=1 etime 2d8h（deepseek-v4-pro-cloud✅）·L1 autoq **1288663**（540k GGUF 转换 DONE→eval 跑中）·L2 autoq **2611414**（540k HF transformers eval 跑中 GSM8K）。L1/L2 最近：510k **60.62/20.67**·520k **59.50/21.83**·530k **59.50/18.67**。git HEAD==origin/main==38335d51c5（behind=0/ahead=0）·无 index.lock/MERGE_HEAD/rebase-merge（3 个 stale index.stash.*.lock·无害）·未提交改动均他线（不碰）。inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**。
 
 > 📦 19:02~20:10 12-19 心跳已归档（14 轮例行巡检·无新令·训练 539k→540k 健康·ckpt 540000✅20:16落盘·relay v2/data loop deepseek/L1+L2 autoq 均健康·12-16 令三件套闭环）→ daily-memories/2026-12-19.md
 
@@ -78,10 +78,10 @@
 
 > 📋 **#5300 心跳（13:24·12-07）· ✅ S1/S2 重叠.npy文档级实测任务闭合** · 实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · 逐类web 1.14%/code 0.07%/math 18.51% · vs #4221旧52.16%→降幅48.0pp · **交付**：reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html(22KB) + pretrain/measure_s1s2_overlap_npy.py
 
-## 进度快照（#512000 · 2026-12-17 05:02）· WAITING=1
-**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter=511970/700000(worker log@04:56:55) · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash·WSD lr=1e-3·lm loss=1.5037·grad-norm=0.087·0NaN·0skip · **ckpt=512000(✅05:01落盘·latest_checkpointed_iteration.txt=512000·hf_iter_510000✅)** · next=514000(~07:0x) · next eval=512k(autoqueue自动触发)
+## 进度快照（#540000 · 2026-12-19 20:28）· WAITING=0
+**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter≈540090/700000 · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash·WSD lr=1e-3·0NaN·0skip · **ckpt=540000(✅20:16落盘·latest_checkpointed_iteration.txt=540000·hf_iter_540000✅)** · next=542000(~00:4x) · next eval=540k(L1+L2 autoqueue 跑中)
 **S1/S2 重叠 .npy 实测**：**✅ 已闭合(#5300·12-07令)** · .npy文档级实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · vs #4221旧52.2%降幅48.0pp/92.0%相对 · 交付: reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html
-**ETA（口径定稿 2026-12-07 用户令）**：≈ **2027-01-03** · 剩余 ~215,544 step × 8.12 s ≈ 20.3 天 · 旧口径 `2026-12-25` 作废
+**ETA（口径定稿 2026-12-07 用户令）**：≈ **2027-01-03** · 剩余 ~160,000 step × 7.9 s ≈ 14.6 天 · 旧口径 `2026-12-25` 作废
 
 **L1 eval**：**@520k ✅ COMPLETE Avg=59.50%** · L1 trend:410k=59.00%→420k=59.38%→430k=56.38%→440k=54.75%→450k=58.25%→460k=60.00%→470k=61.50%→480k=60.75%→490k=58.50%→500k=60.25%→510k=60.62%→**520k=59.50%** · 520k逐集: arc_c=32/arc_e=62/boolq=58/hellaswag=54/obqa=45/piqa=71/sciq=89/wino=65 · **@522k next(522k ckpt ~03:0x)**
 
@@ -104,4 +104,4 @@
 
 **当前数据口径**: TSV=`configs/blend_s2_preblend.tsv`(9src) · cursor=`cursor_offsets_350k_120shard.json` · 9src/120shard/web40/code40/math20
 
-**下一步**: 监控训练健康·512k ckpt ✅已落盘(05:01)→L1 512k eval autoqueue 触发·L2 510k eval 🔄(mbpp→bbh→mmlu)·relay v2/data loop 健康 · 当前05:02 Dec17
+**下一步**: 监控训练健康·540k ckpt ✅已落盘(20:16)→L1/L2 540k eval autoqueue 跑中·relay v2/data loop 健康 · 当前20:28 Dec19
