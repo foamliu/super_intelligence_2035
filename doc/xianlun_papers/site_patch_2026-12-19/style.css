@@ -470,3 +470,20 @@ table.admin td.title-cell a { color: var(--ink); font-weight: 500; }
 @media (max-width: 1080px) {
   .pdf-with-notes.has-notes { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* ---------------- 摘要页右栏 · 讨论（旁注） ---------------- */
+.side-notes .note-item { border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-soft); margin-bottom: 8px; }
+.side-notes .note-item > summary {
+  cursor: pointer; list-style: none; display: flex; gap: 6px; align-items: baseline;
+  padding: 8px 10px; font-weight: 600; font-size: 13px; color: var(--ink);
+}
+.side-notes .note-item > summary::-webkit-details-marker { display: none; }
+.side-notes .note-item > summary::before { content: "▸"; color: var(--accent); font-size: 11px; transform: translateY(-1px); }
+.side-notes .note-item[open] > summary::before { content: "▾"; }
+.side-notes .note-item > summary .note-title { min-width: 0; line-height: 1.45; }
+.side-notes .note-item > .note-body { padding: 0 10px 10px 22px; font-size: 13px; line-height: 1.6; color: var(--ink-soft); }
+.note-bullets { margin: 0; padding-left: 16px; }
+.note-bullets li { margin: 3px 0; }
+.side-notes .note-author { margin-top: 6px; }
+
+.side-notes .note-footnote { margin: 6px 0 0; font-size: 12px; }

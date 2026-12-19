@@ -1,31 +1,46 @@
-﻿# xianlun.cn（wenyuan）站点补丁 · 2026-12-19（更正版）
+﻿# xianlun.cn（wenyuan）站点补丁 · 2026-12-19（最终版）
 
-> 目的：**在摘要页 `/abs/<identifier>` 的「在线预览」PDF 右侧，加一个可折叠的「中文旁注」面板**。
-> ⚠️ **注意**：`/pdf/<identifier>` **保持原样直接返回 PDF**（浏览器原生查看器），**不做任何 HTML 包装**。
-> 部署位置：服务器 `liuyang@106.54.228.191:/home/liuyang/wenyuan/`（不在 git 仓库，故在本目录留档）。
+> 需求（2026-12-19 用户令）：在**摘要页 `/abs/<identifier>`** 上，把「中文的问题 + 作者的回复」
+> 以**折叠「讨论」**形式放到**右栏**（sidebar）——「本页操作」下、「同分类最新」上。
+> ⚠️ `/pdf/<identifier>` **保持原样直接返回 PDF**（Chrome 原生查看器），**不改**。
+> 部署位置：`liuyang@106.54.228.191:/home/liuyang/wenyuan/`（不在 git 仓库，故在本目录留档）。
 
-## 背景（2026-12-19 一次返工）
+## 最终形态
 
-- 第一版误把 `/pdf/<identifier>` 改成 HTML 阅读页（iframe 包 PDF + 旁注），偏离用户原意。
-- 用户更正：**「`/pdf/...` 原来应该打开 PDF，旁注放在已经打开的 PDF 右边」**。
-- 已按此更正：`/pdf/<id>` **回滚**为原 `send_file`（`Content-Type: application/pdf`），
-  旁注改放到 `/abs/<identifier>` 的「在线预览」那个 PDF iframe 的**右侧**。
+在 `/abs/<identifier>` 右栏渲染一块：
 
-## 改动（最终版）
+```
+<h3>讨论</h3>
+<details class="note-item note-question" open>   <-- 标题固定「问题」
+   <ul class="note-bullets"><li>…</li>…</ul>
+</details>
+<details class="note-item note-reply">            <-- 标题 = 作者回复（姓名，机构）
+   <ul class="note-bullets">…</ul>
+   <p class="note-footnote">（以上…）</p>       <-- 以「（以上」开头的行放到 bullet 外
+   <div class="note-author muted small">— 姓名</div>
+</details>
+```
+
+- 标题：`讨论`（不是「中文旁注 2」）
+- 去掉了「定位：§4」/「来源：research/mail/replies/….md」
+- 问题/回复的 `① ② ③` 编号行 → bullet（模板 filter `strip_enum`）
+- 回复条目的 title 为「作者回复（Petar Veličković，Google DeepMind，一作）」
+
+## 改动清单
 
 | 文件 | 改动 |
 |:--|:--|
-| `app.py` | ① 新增常量 `PAPER_NOTES_SCHEMA` + `init_db()` 里 `executescript` 建表 `paper_notes`（CREATE TABLE IF NOT EXISTS）<br>② 新增 `get_paper_notes(identifier)`（旧库无表时容错返回 []）<br>③ `abstract_page()` 传 `notes=get_paper_notes(...)` 给 `abs.html`<br>**（不改 `/pdf/<identifier>`：仍是 send_file 返回 PDF）** |
-| `templates/abs.html` | 「在线预览」里的 `.pdf-placeholder` 外面包一层 `.pdf-with-notes`（两栏 grid）：左 PDF 占位/iframe，右 `<aside class="notes-panel">`（`<details class="note-item">` 折叠；`kind=question` 蓝、`kind=reply` 红；首条默认展开） |
-| `static/style.css` | 追加 `.pdf-with-notes` / `.notes-panel` / `.note-item` / `.note-kind` / `.note-count` 等样式（≤1080px 时改单栏） |
+| `app.py` | ① `PAPER_NOTES_SCHEMA` + `init_db()` 建表 `paper_notes`<br>② `get_paper_notes(identifier)`（旧库容错 []）<br>③ `abstract_page()` 传 `notes=` 给 `abs.html`<br>④ 新 Jinja filter `strip_enum(text)`（①②③…→纯文本行列表）+ 注册到 `app.jinja_env.filters`<br>**（`/pdf/<id>` 保持 send_file 返回 PDF，未改）** |
+| `templates/abs.html` | 右栏 `aside.sidebar` 中、「本页操作」之后、「同分类最新」之前，插入 `{% if notes %}<div class="side-block side-notes" id="discussion">…{% endif %}`；main 里的 PDF 预览恢复原样（`.pdf-placeholder`，无 notes） |
+| `static/style.css` | `.side-notes .note-item` / `.note-bullets` / `.note-footnote` 等样式（sidebar 专用，字号 13px） |
 
 ## 新表 `paper_notes`
 
 ```sql
 CREATE TABLE IF NOT EXISTS paper_notes (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    identifier TEXT NOT NULL,      -- 对应 papers.identifier，如 1710.10903v1
-    kind TEXT NOT NULL DEFAULT 'note',  -- reply | question | note
+    identifier TEXT NOT NULL,
+    kind TEXT NOT NULL DEFAULT 'note',   -- reply | question | note
     lang TEXT NOT NULL DEFAULT 'zh',
     anchor TEXT NOT NULL DEFAULT '',
     title TEXT NOT NULL DEFAULT '',
@@ -40,16 +55,19 @@ CREATE INDEX IF NOT EXISTS idx_notes_identifier ON paper_notes(identifier, sort_
 
 ## 部署（已执行）
 
-1. 备份（`.bak.20261219-085457` 等）
+1. 备份（`*.bak.20261219-*`）
 2. 上传 `app.py` / `templates/abs.html` / `static/style.css`
 3. `sudo cp static/style.css /var/www/wenyuan-static/style.css`
 4. `sudo systemctl restart wenyuan.service`
-5. 校验：`/pdf/1710.10903v1` → `Content-Type: application/pdf`；`/abs/1710.10903v1` → 含 `notes-panel` + `note-item`×2
+5. 校验（Playwright 实测）：`/abs/1710.10903v1` 右栏「讨论」→ ▾ 问题（3 条 bullet）；▸ 作者回复（…）点击展开；非旁注论文 `/abs/2612.27211v1` 无「讨论」块；`/pdf/<id>` -> `application/pdf`
 
-## 旁注数据写入
+## 旁注数据示例（1710.10903v1）
 
 ```sql
-INSERT INTO paper_notes(identifier,kind,lang,anchor,title,body,author,source,sort_order,created_at)
-VALUES ('1710.10903v1','question','zh','§4','我们的三个问题','…','','research/mail/replies/1710.10903.md',10,'…'),
-       ('1710.10903v1','reply','zh','§4','作者回复（Petar Veličković）','…','Petar Veličković','research/mail/replies/1710.10903.md',20,'…');
+INSERT INTO paper_notes(identifier,kind,lang,anchor,title,body,author,source,sort_order,created_at) VALUES
+ ('1710.10903v1','question','zh','§4','我们的三个问题',
+  '① …\n② …\n③ …','','research/mail/replies/1710.10903.md',10,'…'),
+ ('1710.10903v1','reply','zh','§4','作者回复（Petar Veličković，Google DeepMind，一作）',
+  '① …\n② …\n③ …\n（以上为作者邮件自述，本线未复现。）',
+  'Petar Veličković','research/mail/replies/1710.10903.md',20,'…');
 ```

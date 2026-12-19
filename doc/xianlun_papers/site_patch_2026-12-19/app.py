@@ -222,6 +222,20 @@ def highlight(text: str, terms: list[str], limit: int | None = None) -> Markup:
     return Markup(safe)
 
 
+def strip_enum(text):
+    """把 ①②③ 编号的行拆成纯文本 bullet 列表（去掉行首 ①②③…/•/- 标记，丢弃空行）。"""
+    out = []
+    for line in (text or "").splitlines():
+        line = line.strip()
+        while line[:1] in ("①", "②", "③", "④", "⑤", "⑥", "⑦", "⑧", "⑨", "⑩", "⑪", "⑫"):
+            line = line[1:].strip()
+        if line[:2] in ("- ", "• ", "* "):
+            line = line[2:].strip()
+        if line:
+            out.append(line)
+    return out
+
+
 def fmt_date(iso: str, with_time: bool = False) -> str:
     try:
         dt = datetime.fromisoformat(iso).astimezone(CST)
@@ -278,7 +292,7 @@ app.json.ensure_ascii = False
 app.teardown_appcontext(close_db)
 app.jinja_env.filters.update(
     fmt_date=fmt_date, human_size=human_size, authors=split_authors, keywords=split_keywords,
-    hl=highlight,
+    hl=highlight, strip_enum=strip_enum,
 )
 
 
@@ -1150,4 +1164,3 @@ init_db()
 
 if __name__ == "__main__":
     app.run(host="127.0.0.1", port=int(os.environ.get("WY_PORT", "8501")), debug=False)
-

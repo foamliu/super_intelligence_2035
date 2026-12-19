@@ -70,42 +70,14 @@
         <h2>在线预览</h2>
         <a class="more" href="{{ url_for('pdf_view', identifier=paper.identifier) }}" target="_blank" rel="noopener">在新标签页查看 →</a>
       </div>
-      <div class="pdf-with-notes{% if notes %} has-notes{% endif %}">
-        <div class="pdf-with-notes-main">
-          <div class="pdf-placeholder" data-pdf-src="{{ url_for('pdf_view', identifier=paper.identifier) }}#view=FitH">
-            <p>PDF 共 {{ paper.page_count or '—' }} 页、{{ paper.pdf_size|human_size }}。为避免一次性加载大文件，
-              点击下方按钮后再载入内嵌预览。</p>
-            <button class="btn btn-primary" type="button" data-load-pdf>加载在线预览</button>
-          </div>
-          <p class="small muted" style="margin-top:8px">
-            若预览无法显示，请点击上方「下载 PDF」或「新窗口打开 PDF」。
-          </p>
-        </div>
-        {% if notes %}
-        <aside class="notes-panel" aria-label="中文旁注">
-          <div class="notes-panel-head">
-            <h3>中文旁注 <span class="note-count">{{ notes|length }}</span></h3>
-            <p class="muted small">问题与作者回复的中文整理（点击展开/收起）</p>
-          </div>
-          <div class="notes-panel-list">
-          {% for n in notes %}
-            <details class="note-item note-{{ n.kind }}"{% if loop.first %} open{% endif %}>
-              <summary>
-                <span class="note-kind">{{ '作者回复' if n.kind == 'reply' else ('我们的问题' if n.kind == 'question' else '旁注') }}</span>
-                <span class="note-title">{{ n.title or ('旁注 ' ~ loop.index) }}</span>
-              </summary>
-              <div class="note-body">
-                {% if n.anchor %}<div class="note-anchor muted small">定位：{{ n.anchor }}</div>{% endif %}
-                <div class="note-text">{{ n.body }}</div>
-                {% if n.author %}<div class="note-author muted small">— {{ n.author }}</div>{% endif %}
-                {% if n.source %}<div class="note-source muted small">来源：{{ n.source }}</div>{% endif %}
-              </div>
-            </details>
-          {% endfor %}
-          </div>
-        </aside>
-        {% endif %}
+      <div class="pdf-placeholder" data-pdf-src="{{ url_for('pdf_view', identifier=paper.identifier) }}#view=FitH">
+        <p>PDF 共 {{ paper.page_count or '—' }} 页、{{ paper.pdf_size|human_size }}。为避免一次性加载大文件，
+          点击下方按钮后再载入内嵌预览。</p>
+        <button class="btn btn-primary" type="button" data-load-pdf>加载在线预览</button>
       </div>
+      <p class="small muted" style="margin-top:8px">
+        若预览无法显示，请点击上方「下载 PDF」或「新窗口打开 PDF」。
+      </p>
     </div>
   </div>
 
@@ -119,6 +91,30 @@
         <li><a href="{{ url_for('search', q=paper.keywords.split(',')[0].strip() if paper.keywords else paper.title[:12]) }}"><span>检索相关</span></a></li>
       </ul>
     </div>
+
+    {% if notes %}
+    <div class="side-block side-notes" id="discussion">
+      <h3>讨论</h3>
+      {% for n in notes %}
+      <details class="note-item note-{{ n.kind }}"{% if loop.first %} open{% endif %}>
+        <summary>
+          <span class="note-title">{% if n.kind == 'question' %}问题{% else %}{{ n.title or '作者回复' }}{% endif %}</span>
+        </summary>
+        <div class="note-body">
+          <ul class="note-bullets">
+          {% for line in n.body|strip_enum %}
+            {% if not line.startswith('（以上') %}<li>{{ line }}</li>{% endif %}
+          {% endfor %}
+          </ul>
+          {% for line in n.body|strip_enum %}
+            {% if line.startswith('（以上') %}<p class="note-footnote muted small">{{ line }}</p>{% endif %}
+          {% endfor %}
+          {% if n.kind == 'reply' and n.author %}<div class="note-author muted small">— {{ n.author }}</div>{% endif %}
+        </div>
+      </details>
+      {% endfor %}
+    </div>
+    {% endif %}
 
     <div class="side-block">
       <h3>同分类最新</h3>
