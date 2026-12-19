@@ -1,0 +1,13 @@
+{
+  "arm_a": "P0 r=16 alpha=32",
+  "arm_b": "P2 r=64 alpha=128",
+  "n_common_questions": 113,
+  "p0_mean_pass_rate": 0.7021,
+  "p2_mean_pass_rate": 0.6165,
+  "delta": -0.0856,
+  "mcnemar_b": 10,
+  "mcnemar_c": 40,
+  "mcnemar_p": 2.4e-05,
+  "significant": true,
+  "p2_wins": false
+}

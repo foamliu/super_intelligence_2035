@@ -1,0 +1,35 @@
+{
+  "p10_vs_p7": {
+    "p7_mean": 0.825,
+    "p10_mean": 0.775,
+    "delta": -0.05,
+    "mcnemar_b": 4,
+    "mcnemar_c": 10,
+    "mcnemar_p": 0.179565,
+    "significant": false,
+    "common_questions": 113,
+    "cheat_rate": 0.0
+  },
+  "p10_vs_p0": {
+    "p0_mean": 0.7194,
+    "p10_mean": 0.775,
+    "delta": 0.0556,
+    "mcnemar_b": 41,
+    "mcnemar_c": 14,
+    "mcnemar_p": 0.000355,
+    "significant": true,
+    "common_questions": 113,
+    "cheat_rate": 0.0
+  },
+  "p10_vs_p8": {
+    "p8_mean": 0.7083,
+    "p10_mean": 0.775,
+    "delta": 0.0667,
+    "mcnemar_b": 9,
+    "mcnemar_c": 1,
+    "mcnemar_p": 0.021484,
+    "significant": true,
+    "common_questions": 113,
+    "cheat_rate": 0.0
+  }
+}

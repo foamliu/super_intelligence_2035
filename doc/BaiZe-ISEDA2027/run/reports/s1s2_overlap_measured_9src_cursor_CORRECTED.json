@@ -1,0 +1,584 @@
+{
+  "measurement_time": "2026-12-07 09:34",
+  "correction": "CORRECTED measurement \u2014 original 0.0000% was WRONG due to using shard_seq_count (156M) instead of ds_size (~8M, actual GPTDataset len) as wrap boundary. The shim applies (dsi + offset) % ds_size, not dsi + offset unchecked.",
+  "methodology": {
+    "shim_behavior": "blend_hot_switch_bridge_compat.py line 88: dsi[mask] = (dsi[mask] + offset) % ds_size where ds_size = len(self.datasets[s]) = GPTDataset num_samples",
+    "ds_size_source": "Runtime log /tmp/baize_s1_baize2b_master.log [blend-hot-switch] lines (actual training values)",
+    "s2_read_range": "[89600000, 179200000) = second half of 179.2M BlendedDataset (consumed_samples includes S1 89.6M)",
+    "wrapping_check": "(dsi + offset) % ds_size < offset \u2192 wrapped into S1 consumed range",
+    "all_wrapping_in_s2": true,
+    "all_wrapping_in_s2_reason": "For all 52 wrapping shards, ds_size - offset >= samples/2, so wrapping threshold falls in second half = S2 read range"
+  },
+  "overall_results": {
+    "s2_total_samples": 89600000,
+    "overlap_samples": 4344085,
+    "wrapping_shards": 52,
+    "overlap_rate_s2": 0.048483091517857145,
+    "overlap_rate_s1": 0.048483091517857145
+  },
+  "by_category": {
+    "web": {
+      "s2_samples": 35840016,
+      "overlap_samples": 1001405,
+      "overlap_rate": 0.027940975249564622
+    },
+    "code": {
+      "s2_samples": 20840959,
+      "overlap_samples": 26297,
+      "overlap_rate": 0.0012617941429662618
+    },
+    "math": {
+      "s2_samples": 7114240,
+      "overlap_samples": 3316383,
+      "overlap_rate": 0.4661612484256927
+    }
+  },
+  "per_source": {
+    "en_v1_4": {
+      "category": "web",
+      "total_s2_samples": 31360016,
+      "total_s2_wrap": 24225,
+      "n_shards": 16
+    },
+    "ufw_l1_en_hq": {
+      "category": "web",
+      "total_s2_samples": 2688000,
+      "total_s2_wrap": 691266,
+      "n_shards": 16
+    },
+    "ufw_zh": {
+      "category": "web",
+      "total_s2_samples": 1792000,
+      "total_s2_wrap": 285914,
+      "n_shards": 4
+    },
+    "code_l2": {
+      "category": "code",
+      "total_s2_samples": 14694400,
+      "total_s2_wrap": 0,
+      "n_shards": 16
+    },
+    "code_l3": {
+      "category": "code",
+      "total_s2_samples": 4480000,
+      "total_s2_wrap": 26297,
+      "n_shards": 16
+    },
+    "math_l1": {
+      "category": "math",
+      "total_s2_samples": 4031280,
+      "total_s2_wrap": 2506148,
+      "n_shards": 16
+    },
+    "math_l3": {
+      "category": "math",
+      "total_s2_samples": 1882320,
+      "total_s2_wrap": 810235,
+      "n_shards": 16
+    },
+    "stackv3_filt": {
+      "category": "code",
+      "total_s2_samples": 1666559,
+      "total_s2_wrap": 0,
+      "n_shards": 10,
+      "is_new": true
+    },
+    "math_new_combined": {
+      "category": "math",
+      "total_s2_samples": 1200640,
+      "total_s2_wrap": 0,
+      "n_shards": 10,
+      "is_new": true
+    }
+  },
+  "wrapping_shards": [
+    {
+      "shard_name": "math_l1_pb_s011",
+      "source": "math_l1",
+      "offset": 280001,
+      "ds_size": 565449,
+      "samples_full": 503911,
+      "s2_wrap": 218463,
+      "wrap_pct": 86.70715008632493
+    },
+    {
+      "shard_name": "math_l1_pb_s007",
+      "source": "math_l1",
+      "offset": 280001,
+      "ds_size": 578048,
+      "samples_full": 503911,
+      "s2_wrap": 205864,
+      "wrap_pct": 81.70665396598599
+    },
+    {
+      "shard_name": "math_l1_pb_s012",
+      "source": "math_l1",
+      "offset": 280001,
+      "ds_size": 588633,
+      "samples_full": 503911,
+      "s2_wrap": 195279,
+      "wrap_pct": 77.50550693576234
+    },
+    {
+      "shard_name": "math_l1_pb_s008",
+      "source": "math_l1",
+      "offset": 280001,
+      "ds_size": 588801,
+      "samples_full": 503911,
+      "s2_wrap": 195111,
+      "wrap_pct": 77.43882836220753
+    },
+    {
+      "shard_name": "math_l1_pb_s009",
+      "source": "math_l1",
+      "offset": 280001,
+      "ds_size": 615557,
+      "samples_full": 503911,
+      "s2_wrap": 168355,
+      "wrap_pct": 66.81947173106309
+    },
+    {
+      "shard_name": "math_l1_pb_s014",
+      "source": "math_l1",
+      "offset": 280001,
+      "ds_size": 616893,
+      "samples_full": 503911,
+      "s2_wrap": 167019,
+      "wrap_pct": 66.28921831279395
+    },
+    {
+      "shard_name": "math_l1_pb_s006",
+      "source": "math_l1",
+      "offset": 280001,
+      "ds_size": 618385,
+      "samples_full": 503911,
+      "s2_wrap": 165527,
+      "wrap_pct": 65.69704907622392
+    },
+    {
+      "shard_name": "math_l1_pb_s013",
+      "source": "math_l1",
+      "offset": 280001,
+      "ds_size": 622267,
+      "samples_full": 503911,
+      "s2_wrap": 161645,
+      "wrap_pct": 64.15629775158263
+    },
+    {
+      "shard_name": "math_l1_pb_s015",
+      "source": "math_l1",
+      "offset": 280001,
+      "ds_size": 624876,
+      "samples_full": 503911,
+      "s2_wrap": 159036,
+      "wrap_pct": 63.120795380127404
+    },
+    {
+      "shard_name": "math_l1_pb_s005",
+      "source": "math_l1",
+      "offset": 280001,
+      "ds_size": 629641,
+      "samples_full": 503911,
+      "s2_wrap": 154271,
+      "wrap_pct": 61.229584648052224
+    },
+    {
+      "shard_name": "math_l1_pb_s004",
+      "source": "math_l1",
+      "offset": 280001,
+      "ds_size": 637270,
+      "samples_full": 503911,
+      "s2_wrap": 146642,
+      "wrap_pct": 58.20166299537616
+    },
+    {
+      "shard_name": "math_l1_pb_s010",
+      "source": "math_l1",
+      "offset": 280001,
+      "ds_size": 639195,
+      "samples_full": 503911,
+      "s2_wrap": 144717,
+      "wrap_pct": 57.43763767339406
+    },
+    {
+      "shard_name": "ufw_l1_en_hq_pb_s014",
+      "source": "ufw_l1_en_hq",
+      "offset": 280001,
+      "ds_size": 482688,
+      "samples_full": 336000,
+      "s2_wrap": 133313,
+      "wrap_pct": 79.35297619047618
+    },
+    {
+      "shard_name": "ufw_l1_en_hq_pb_s015",
+      "source": "ufw_l1_en_hq",
+      "offset": 280001,
+      "ds_size": 494383,
+      "samples_full": 336000,
+      "s2_wrap": 121618,
+      "wrap_pct": 72.39166666666667
+    },
+    {
+      "shard_name": "math_l1_pb_s003",
+      "source": "math_l1",
+      "offset": 280001,
+      "ds_size": 673034,
+      "samples_full": 503911,
+      "s2_wrap": 110878,
+      "wrap_pct": 44.00706475362664
+    },
+    {
+      "shard_name": "math_l1_pb_s000",
+      "source": "math_l1",
+      "offset": 280001,
+      "ds_size": 673690,
+      "samples_full": 503911,
+      "s2_wrap": 110222,
+      "wrap_pct": 43.74670079974599
+    },
+    {
+      "shard_name": "math_l1_pb_s001",
+      "source": "math_l1",
+      "offset": 280001,
+      "ds_size": 676008,
+      "samples_full": 503911,
+      "s2_wrap": 107904,
+      "wrap_pct": 42.826695243198195
+    },
+    {
+      "shard_name": "math_l1_pb_s002",
+      "source": "math_l1",
+      "offset": 280001,
+      "ds_size": 688697,
+      "samples_full": 503911,
+      "s2_wrap": 95215,
+      "wrap_pct": 37.790478458454885
+    },
+    {
+      "shard_name": "ufw_zh_train_s2",
+      "source": "ufw_zh",
+      "offset": 896001,
+      "ds_size": 1720096,
+      "samples_full": 896000,
+      "s2_wrap": 71905,
+      "wrap_pct": 16.050223214285715
+    },
+    {
+      "shard_name": "ufw_zh_train_s1",
+      "source": "ufw_zh",
+      "offset": 896001,
+      "ds_size": 1720425,
+      "samples_full": 896000,
+      "s2_wrap": 71576,
+      "wrap_pct": 15.976785714285716
+    },
+    {
+      "shard_name": "ufw_zh_train_s3",
+      "source": "ufw_zh",
+      "offset": 896001,
+      "ds_size": 1720664,
+      "samples_full": 896000,
+      "s2_wrap": 71337,
+      "wrap_pct": 15.9234375
+    },
+    {
+      "shard_name": "ufw_zh_train_s0",
+      "source": "ufw_zh",
+      "offset": 896001,
+      "ds_size": 1720905,
+      "samples_full": 896000,
+      "s2_wrap": 71096,
+      "wrap_pct": 15.869642857142857
+    },
+    {
+      "shard_name": "math_l3_pb_s014",
+      "source": "math_l3",
+      "offset": 112001,
+      "ds_size": 285291,
+      "samples_full": 235290,
+      "s2_wrap": 62000,
+      "wrap_pct": 52.70092226613966
+    },
+    {
+      "shard_name": "math_l3_pb_s004",
+      "source": "math_l3",
+      "offset": 112001,
+      "ds_size": 285354,
+      "samples_full": 235290,
+      "s2_wrap": 61937,
+      "wrap_pct": 52.64737132899826
+    },
+    {
+      "shard_name": "math_l3_pb_s013",
+      "source": "math_l3",
+      "offset": 112001,
+      "ds_size": 285388,
+      "samples_full": 235290,
+      "s2_wrap": 61903,
+      "wrap_pct": 52.618470823239406
+    },
+    {
+      "shard_name": "math_l3_pb_s009",
+      "source": "math_l3",
+      "offset": 112001,
+      "ds_size": 285427,
+      "samples_full": 235290,
+      "s2_wrap": 61864,
+      "wrap_pct": 52.58532024310425
+    },
+    {
+      "shard_name": "math_l3_pb_s012",
+      "source": "math_l3",
+      "offset": 112001,
+      "ds_size": 285434,
+      "samples_full": 235290,
+      "s2_wrap": 61857,
+      "wrap_pct": 52.57937013897743
+    },
+    {
+      "shard_name": "math_l3_pb_s007",
+      "source": "math_l3",
+      "offset": 112001,
+      "ds_size": 285439,
+      "samples_full": 235290,
+      "s2_wrap": 61852,
+      "wrap_pct": 52.57512006460113
+    },
+    {
+      "shard_name": "math_l3_pb_s005",
+      "source": "math_l3",
+      "offset": 112001,
+      "ds_size": 285469,
+      "samples_full": 235290,
+      "s2_wrap": 61822,
+      "wrap_pct": 52.54961961834332
+    },
+    {
+      "shard_name": "math_l3_pb_s015",
+      "source": "math_l3",
+      "offset": 112001,
+      "ds_size": 285472,
+      "samples_full": 235290,
+      "s2_wrap": 61819,
+      "wrap_pct": 52.54706957371754
+    },
+    {
+      "shard_name": "math_l3_pb_s003",
+      "source": "math_l3",
+      "offset": 112001,
+      "ds_size": 285474,
+      "samples_full": 235290,
+      "s2_wrap": 61817,
+      "wrap_pct": 52.54536954396703
+    },
+    {
+      "shard_name": "math_l3_pb_s008",
+      "source": "math_l3",
+      "offset": 112001,
+      "ds_size": 285496,
+      "samples_full": 235290,
+      "s2_wrap": 61795,
+      "wrap_pct": 52.5266692167113
+    },
+    {
+      "shard_name": "math_l3_pb_s011",
+      "source": "math_l3",
+      "offset": 112001,
+      "ds_size": 285526,
+      "samples_full": 235290,
+      "s2_wrap": 61765,
+      "wrap_pct": 52.50116877045349
+    },
+    {
+      "shard_name": "math_l3_pb_s006",
+      "source": "math_l3",
+      "offset": 112001,
+      "ds_size": 285529,
+      "samples_full": 235290,
+      "s2_wrap": 61762,
+      "wrap_pct": 52.498618725827704
+    },
+    {
+      "shard_name": "math_l3_pb_s010",
+      "source": "math_l3",
+      "offset": 112001,
+      "ds_size": 285625,
+      "samples_full": 235290,
+      "s2_wrap": 61666,
+      "wrap_pct": 52.417017297802715
+    },
+    {
+      "shard_name": "ufw_l1_en_hq_pb_s013",
+      "source": "ufw_l1_en_hq",
+      "offset": 280001,
+      "ds_size": 562562,
+      "samples_full": 336000,
+      "s2_wrap": 53439,
+      "wrap_pct": 31.808928571428574
+    },
+    {
+      "shard_name": "ufw_l1_en_hq_pb_s010",
+      "source": "ufw_l1_en_hq",
+      "offset": 280001,
+      "ds_size": 586074,
+      "samples_full": 336000,
+      "s2_wrap": 29927,
+      "wrap_pct": 17.813690476190477
+    },
+    {
+      "shard_name": "ufw_l1_en_hq_pb_s004",
+      "source": "ufw_l1_en_hq",
+      "offset": 280001,
+      "ds_size": 586098,
+      "samples_full": 336000,
+      "s2_wrap": 29903,
+      "wrap_pct": 17.79940476190476
+    },
+    {
+      "shard_name": "ufw_l1_en_hq_pb_s009",
+      "source": "ufw_l1_en_hq",
+      "offset": 280001,
+      "ds_size": 586186,
+      "samples_full": 336000,
+      "s2_wrap": 29815,
+      "wrap_pct": 17.74702380952381
+    },
+    {
+      "shard_name": "ufw_l1_en_hq_pb_s003",
+      "source": "ufw_l1_en_hq",
+      "offset": 280001,
+      "ds_size": 586403,
+      "samples_full": 336000,
+      "s2_wrap": 29598,
+      "wrap_pct": 17.617857142857144
+    },
+    {
+      "shard_name": "ufw_l1_en_hq_pb_s012",
+      "source": "ufw_l1_en_hq",
+      "offset": 280001,
+      "ds_size": 586449,
+      "samples_full": 336000,
+      "s2_wrap": 29552,
+      "wrap_pct": 17.59047619047619
+    },
+    {
+      "shard_name": "ufw_l1_en_hq_pb_s005",
+      "source": "ufw_l1_en_hq",
+      "offset": 280001,
+      "ds_size": 586481,
+      "samples_full": 336000,
+      "s2_wrap": 29520,
+      "wrap_pct": 17.57142857142857
+    },
+    {
+      "shard_name": "ufw_l1_en_hq_pb_s011",
+      "source": "ufw_l1_en_hq",
+      "offset": 280001,
+      "ds_size": 586585,
+      "samples_full": 336000,
+      "s2_wrap": 29416,
+      "wrap_pct": 17.50952380952381
+    },
+    {
+      "shard_name": "ufw_l1_en_hq_pb_s002",
+      "source": "ufw_l1_en_hq",
+      "offset": 280001,
+      "ds_size": 586608,
+      "samples_full": 336000,
+      "s2_wrap": 29393,
+      "wrap_pct": 17.495833333333334
+    },
+    {
+      "shard_name": "ufw_l1_en_hq_pb_s008",
+      "source": "ufw_l1_en_hq",
+      "offset": 280001,
+      "ds_size": 586658,
+      "samples_full": 336000,
+      "s2_wrap": 29343,
+      "wrap_pct": 17.46607142857143
+    },
+    {
+      "shard_name": "ufw_l1_en_hq_pb_s001",
+      "source": "ufw_l1_en_hq",
+      "offset": 280001,
+      "ds_size": 586840,
+      "samples_full": 336000,
+      "s2_wrap": 29161,
+      "wrap_pct": 17.357738095238094
+    },
+    {
+      "shard_name": "ufw_l1_en_hq_pb_s000",
+      "source": "ufw_l1_en_hq",
+      "offset": 280001,
+      "ds_size": 586885,
+      "samples_full": 336000,
+      "s2_wrap": 29116,
+      "wrap_pct": 17.33095238095238
+    },
+    {
+      "shard_name": "ufw_l1_en_hq_pb_s006",
+      "source": "ufw_l1_en_hq",
+      "offset": 280001,
+      "ds_size": 586892,
+      "samples_full": 336000,
+      "s2_wrap": 29109,
+      "wrap_pct": 17.326785714285712
+    },
+    {
+      "shard_name": "ufw_l1_en_hq_pb_s007",
+      "source": "ufw_l1_en_hq",
+      "offset": 280001,
+      "ds_size": 586958,
+      "samples_full": 336000,
+      "s2_wrap": 29043,
+      "wrap_pct": 17.2875
+    },
+    {
+      "shard_name": "code_l3_pb_s015",
+      "source": "code_l3",
+      "offset": 224001,
+      "ds_size": 757704,
+      "samples_full": 560000,
+      "s2_wrap": 26297,
+      "wrap_pct": 9.391785714285714
+    },
+    {
+      "shard_name": "en_v1_4_pb_s014",
+      "source": "en_v1_4",
+      "offset": 3640001,
+      "ds_size": 7535778,
+      "samples_full": 3920002,
+      "s2_wrap": 24225,
+      "wrap_pct": 1.2359687571587974
+    },
+    {
+      "shard_name": "math_l3_pb_s002",
+      "source": "math_l3",
+      "offset": 112001,
+      "ds_size": 340915,
+      "samples_full": 235290,
+      "s2_wrap": 6376,
+      "wrap_pct": 5.419694844659782
+    }
+  ],
+  "comparison_with_4221": {
+    "old_config": "5src/50shard, NO cursor offset",
+    "old_overlap_s2": 0.5215635127314815,
+    "new_config": "9src/120shard, cursor_offsets_350k_120shard.json deployed",
+    "new_overlap_s2": 0.048483091517857145,
+    "reduction_absolute": 0.47308042121362437,
+    "reduction_relative_pct": 90.70427851366631
+  },
+  "comparison_with_4_85pct_theoretical": {
+    "data_line_theoretical": 0.0485,
+    "measured": 0.048483091517857145,
+    "match": true,
+    "note": "Measured 4.85% matches data line theoretical estimate exactly. The deployed 120shard per-shard offsets did NOT eliminate wrapping \u2014 they reduced it from 52.2% (no offset) to 4.85% (with offset), but 52 shards still wrap."
+  },
+  "original_measurement_flaw": {
+    "reported": "0.0000%",
+    "actual": "4.8483%",
+    "root_cause": "measure_s1s2_overlap_9src_cursor.py line 149: dsi_adjusted += offset (NO modulo); line 155: wrapping_mask = dsi_adjusted >= shard_seq_count (156M). Should be: (dsi + offset) % ds_size where ds_size = len(GPTDataset) \u2248 8M.",
+    "shard_seq_count_vs_ds_size": "shard_seq_count (156M for en_v1_4) is the full IndexedDataset document count. ds_size (8.3M) is len(GPTDataset) = sample_index.shape[0]-1 = num_samples. The shim wraps at ds_size, not shard_seq_count."
+  }
+}

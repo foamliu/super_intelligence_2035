@@ -1,0 +1,27 @@
+[
+  {
+    "instance_id": "django__django-11790",
+    "patch": "<｜DSML｜ calls>\n<｜DSML｜ invoke name=\"bash\">\n<｜DSML｜ parameter name=\"command\" string=\"true\">cd /repo 2>/dev/null || cd .; pwd; git log --oneline -5; grep -R \"class AuthenticationForm\" -n django | head; ",
+    "patch_len": 318,
+    "wall": 30.5,
+    "finish": "stop",
+    "tokens": {
+      "completion_tokens": 155,
+      "prompt_tokens": 1439,
+      "total_tokens": 1594,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "resolved": false
+  },
+  {
+    "instance_id": "django__django-11815",
+    "resolved": false,
+    "error": "api: timed out",
+    "patch": "",
+    "patch_len": 0,
+    "wall": 0,
+    "tokens": {}
+  }
+]

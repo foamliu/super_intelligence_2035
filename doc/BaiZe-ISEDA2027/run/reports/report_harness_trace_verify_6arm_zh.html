@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>trace 核验简报 · 6 臂 · 1211_doubao6x500</title>
+<style>
+  body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; margin: 2em auto; max-width: 1080px; line-height: 1.6; color: #222; padding: 0 1em; }
+  h1 { border-bottom: 3px solid #2c3e50; padding-bottom: .4em; }
+  h2 { color: #2c3e50; margin-top: 2em; border-left: 5px solid #2c3e50; padding-left: .5em; }
+  table { border-collapse: collapse; width: 100%; margin: 1em 0; font-size: .92em; }
+  th, td { border: 1px solid #ccc; padding: .4em .6em; text-align: center; }
+  th { background: #eef3f7; }
+  .ok { color: #0a7a2e; font-weight: bold; }
+  .fail { color: #c0392b; font-weight: bold; }
+  .warn { color: #b8860b; font-weight: bold; }
+  .box { background: #f8f9fa; border: 1px solid #ddd; border-radius: 6px; padding: .8em 1em; margin: 1em 0; }
+  code, .mono { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: .88em; background: #f0f2f4; padding: 0 .25em; border-radius: 3px; }
+  .small { font-size: .82em; color: #555; }
+  .verdict { font-size: 1.05em; }
+</style>
+</head>
+<body>
+
+<h1>trace 核验简报 · policy 与 thinking level（6 臂 · run_tag=1211_doubao6x500）</h1>
+<p class="small">生成：2026-12-11 22:4x（wake1480）· 只读核验，不打断 predict · 目标 = 从落盘 trace 反证「policy 修复是否真生效 + thinking low/medium 是否真生效」</p>
+
+<div class="box verdict">
+<b>一句话结论：</b>
+<ul>
+<li><b>policy（6/6 OK）</b>：arm2/arm3（应开）trace 里只有 <code>run_approved_command</code>、audit 有 <code>plugin.ready</code> + deny；arm0/1/4/5（应关）trace 里是原生 shell 工具、audit 为 0。双向可证伪，<b>本次 6 臂的 policy 配置正确</b>。</li>
+<li><b>thinking（配置接线正确，但观测效应弱）</b>：<code>reasoning_effort</code> 已真实写入每个 API 请求（low/medium 两种值都存在），进程 <code>--thinking</code> 逐臂正确；<b>但</b>落盘 reasoning 字符数没有出现「medium 明显长于 low」的清晰分层 —— 这是「模型行为」层面的弱效应，<b>不是</b>上次 policy 那种「配置根本没生效」的 bug。</li>
+<li><b>arm5(qiming) thinking = BLOCKED(未记录)</b>：transcript/meta 只记录 reasoning 内容（reasoningTokens=810），未记录 thinking level 配置。</li>
+</ul>
+</div>
+
+<h2>一、怎么核验的（方法）</h2>
+<div class="box">
+<p><b>原则</b>：全部从落盘 trace 反证，不看脚本/配置声明。抽样 + 全量扫描 + 审计文件归属三重证据。</p>
+<ul>
+<li><b>抽样</b>：每臂取「最新完成的 3 个 case」的 <code>*.messages.json</code>（cline/zhulong 系）或 <code>transcript.json</code>（qiming），6 臂全覆盖。逐 case 记录 <code>case_id</code> + trace 绝对路径。</li>
+<li><b>policy 证据一（trace 侧）</b>：解析每个 session 的 <code>messages[*].content[].type=="tool_use"</code> 的 <code>name</code> 字段，统计 <code>run_approved_command</code>（policy 注册工具）与原生 shell 工具（<code>run_commands</code>/<code>run_command</code>/<code>run_shell_command</code>）的出现次数。</li>
+<li><b>policy 证据二（audit 侧）</b>：读 <code>/tmp/{zhulong,cline}_policy_*/agent-policy.json</code>，用其中 workdir 字符串 <code>harness_verified_full_ablate_&lt;arm&gt;_1211_doubao6x500</code> 把每个 audit 文件归到 arm（排除 Dec5–10 历史残留），再统计 <code>policy_audit.ndjson</code> 的 <code>plugin.ready</code> / <code>decision=="deny"</code> / <code>toolName=="run_approved_command"</code> 计数。</li>
+<li><b>反向对照（可证伪）</b>：同一套解析函数同时跑「应开」臂与「应关」臂 —— 必须能在无 policy 臂上看到 <code>run_approved_command=0</code> 且 audit 命中 0，否则判方法无效重做。</li>
+<li><b>thinking</b>：① 进程命令行 <code>--thinking low/medium</code>；② <code>/tmp/gw_proxy_debug.log</code>（每个 /v1/chat/completions 请求体的前 5KB）里的 <code>reasoning_effort</code> 字段；③ 每臂 reasoning（thinking block）字符数中位数。</li>
+</ul>
+</div>
+
+<h2>二、是否扎实（样本量 + 可证伪性）</h2>
+<table>
+<tr><th>维度</th><th>抽样</th><th>全量扫描</th><th>是否可证伪</th></tr>
+<tr><td>policy 工具名</td><td>每臂 3 case</td><td>每臂 200 个 messages.json 全扫</td><td>是（同函数打应开/应关）</td></tr>
+<tr><td>policy audit</td><td>—</td><td>全部 <code>/tmp/*policy*</code> 目录按 workdir 归 arm（arm2=343 / arm3=351 / 其余 0）</td><td>是（应关臂必须为 0）</td></tr>
+<tr><td>thinking 参数</td><td>—</td><td>全量 gw_proxy 请求体（21363 low / 34325 medium）</td><td>是（两种值都必须出现）</td></tr>
+<tr><td>thinking 观测效应</td><td>每臂 19–40 case 的 reasoning 字符</td><td>—</td><td>部分（见盲区）</td></tr>
+</table>
+<div class="box"><b>自评</b>：policy 的样本量与可证伪性都扎实（trace + audit 双证据，且反向对照成立）。thinking 的「参数是否传输」扎实；但「参数是否真的改变模型推理深度」这一层，单靠落盘 reasoning 字符数无法干净分离（受题难度 / 轮次数混淆），详见第四节盲区。</div>
+
+<h2>三、结果如何（逐臂）</h2>
+
+<h3>3.1 policy 核验</h3>
+<table>
+<tr><th>arm</th><th>harness</th><th>宣称 policy</th><th>trace：run_approved_command</th><th>trace：原生 shell</th><th>audit 文件数</th><th>plugin.ready</th><th>rac deny</th><th>判定</th></tr>
+<tr><td>0</td><td>zhulong</td><td>无</td><td>0</td><td>run_commands=3 / run_command=3 / run_shell_command=1</td><td>0</td><td>0</td><td>0</td><td class="ok">OK（关）</td></tr>
+<tr><td>1</td><td>zhulong</td><td>无</td><td>0</td><td>run_command=2 / run_shell_command=6</td><td>0</td><td>0</td><td>0</td><td class="ok">OK（关）</td></tr>
+<tr><td>2</td><td>zhulong-policy</td><td><b>有</b></td><td class="ok">424</td><td class="ok">全 0</td><td>343</td><td>343</td><td>337</td><td class="ok">OK（开）</td></tr>
+<tr><td>3</td><td>zhulong-policy</td><td><b>有</b></td><td class="ok">520</td><td class="ok">全 0</td><td>351</td><td>351</td><td>405</td><td class="ok">OK（开）</td></tr>
+<tr><td>4</td><td>cline-patched</td><td>无</td><td>0</td><td>run_commands=1409 / submit_and_exit=199</td><td>0</td><td>0</td><td>0</td><td class="ok">OK（关）</td></tr>
+<tr><td>5</td><td>qiming</td><td>无</td><td>—（transcript 格式）</td><td>—</td><td>0</td><td>0</td><td>0</td><td class="ok">OK（关）</td></tr>
+</table>
+<p class="small">注：zhulong 的裸 shell 工具名实为 <code>run_command</code>/<code>run_shell_command</code>（部分会话亦有 <code>run_commands</code>），policy 引擎将其统一替换为 <code>run_approved_command</code>；deny 记录落在 <code>run_approved_command</code>（reason 如 "filePath must end with one of: .sh" / "filePath is not a regular file"），即「真在拦」。审计按 workdir 的 <code>ablate_&lt;arm&gt;_1211_doubao6x500</code> 归属，已排除 Dec5–10 历史残留。</p>
+
+<h3>3.2 thinking 核验</h3>
+<table>
+<tr><th>arm</th><th>harness</th><th>宣称</th><th>进程 --thinking</th><th>请求 reasoning_effort</th><th>reasoning 字符中位数(每 block)</th><th>判定</th></tr>
+<tr><td>0</td><td>zhulong</td><td>low</td><td class="ok">low</td><td class="ok">low（已入请求）</td><td>555</td><td class="ok">参数 OK</td></tr>
+<tr><td>1</td><td>zhulong</td><td>medium</td><td class="ok">medium</td><td class="ok">medium（已入请求）</td><td>514</td><td class="ok">参数 OK</td></tr>
+<tr><td>2</td><td>zhulong-policy</td><td>low</td><td class="ok">low</td><td class="ok">low（已入请求）</td><td>247</td><td class="ok">参数 OK</td></tr>
+<tr><td>3</td><td>zhulong-policy</td><td>medium</td><td class="ok">medium</td><td class="ok">medium（已入请求）</td><td>358</td><td class="ok">参数 OK</td></tr>
+<tr><td>4</td><td>cline-patched</td><td>medium</td><td class="ok">medium</td><td class="ok">medium（已入请求）</td><td>261</td><td class="ok">参数 OK</td></tr>
+<tr><td>5</td><td>qiming</td><td>N/A</td><td>—</td><td>—</td><td>reasoning 内容存在，level 未记录</td><td class="warn">BLOCKED(未记录)</td></tr>
+</table>
+<div class="box">
+<b>关键发现（如实写）</b>：<code>reasoning_effort</code> 确实写进了每个请求（gw_proxy 请求体里 <code>"reasoning_effort":"low"</code> 21363 次、<code>"medium"</code> 34325 次，且 rewrite 后仍保留并送上游 doubao）。<b>配置接线正确，不是上次 policy 那种「变量没进 plugin 加载开关」的静默失效</b>。<br>
+<b>但</b> reasoning 字符中位数没出现「medium 明显 &gt; low」的分层：arm0(low)=555 vs arm1(medium)=514 几乎相同，arm2(low)=247 vs arm3(medium)=358 差距很小。这可能是 (a) doubao-seed-2.0-pro-cloud 对 low/medium 档位的推理深度差异本身不大，或 (b) 落盘的 thinking block 是「summary」而非完整推理、无法体现档位差异。结论：<b>thinking 档位「参数层面已生效」，但「行为层面」观测效应弱，不能声称已验证 low/medium 带来明显推理差异</b>。
+</div>
+
+<h2>四、严谨性自评与盲区</h2>
+<div class="box">
+<b>做得扎实的部分</b>：policy 是 trace + audit 双证据、且做了可证伪的反向对照（应开臂有 rac/deny、应关臂 rac=0 且 audit=0），这套判定是「若配错一定会被发现」的，不是「看起来像」。
+</div>
+<div class="box">
+<b>盲区 / 不够严谨的地方（如实列出）</b>：
+<ol>
+<li><b>thinking 档位的「行为效应」无法用落盘字符数干净验证</b>：reasoning 字符数受题难度、会话轮次数、是否 spawn_agent 强烈混淆；arm0 vs arm1 的 block 字符中位数几乎相等，无法据此判定 low/medium 是否真的改变了模型推理深度。<b>要更严谨，下一步应补</b>：拿同一 case 分别用 low/medium 各跑一遍（同题双档对照），对比 reasoning 字符数与最终通过率。</li>
+<li><b>reasoning_effort 无法逐臂精确归因</b>：gw_proxy_debug.log 是 6 个代理共享、不写端口/arm 标识；时间戳关联因「usage 记录在请求末尾、debug 记录在请求开头」而不可靠。我是靠「进程命令行 <code>--thinking</code> 逐臂正确」+「请求里两种值都大量存在」间接闭合，而非把每条请求精确归到 arm。</li>
+<li><b>每臂仅抽样 3 个最新 case</b>：对 policy 判断足够（工具名是确定性的），但对「thinking 行为效应」样本偏少，且只取最新 case（可能偏向近期负载/难度分布）。</li>
+<li><b>arm5(qiming) thinking 档位无法核验</b>：transcript/meta 未记录 level，只能标 BLOCKED，未猜。</li>
+<li><b>抽样偏向已完成会话</b>：最慢臂（arm1）当时只完成 ~100/500，样本代表性有限。</li>
+</ol>
+</div>
+
+<div class="box">
+<b>证据落盘</b>：机器证据 <code>/tmp/opencode/trace_verify_6arm_result.json</code>、<code>/tmp/opencode/policy_scan.json</code>（本机临时，不入库）；审计归属脚本 <code>/tmp/opencode/trace_verify_6arm.py</code>。采样 trace 根：<code>/nas_inference/app.e0031982/harness_traces/cline_data_ablate_{0..4}_1211_doubao6x500/</code>、<code>qiming_arm5_sessions_1211_doubao6x500/</code>；audit：<code>/tmp/zhulong_policy_*/policy_audit.ndjson</code>。
+</div>
+
+</body>
+</html>

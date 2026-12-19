@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>harness · trace 核验方法严谨性评估报告</title>
+<style>
+body{font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;max-width:1080px;margin:24px auto;padding:0 20px;color:#1a1a1a;line-height:1.6;}
+h1{font-size:23px;border-bottom:3px solid #2c3e50;padding-bottom:8px;}
+h2{font-size:17px;margin-top:32px;color:#2c3e50;border-left:4px solid #2c3e50;padding-left:8px;}
+h3{font-size:15px;margin-top:20px;color:#34495e;}
+.ok{color:#1a7f37;font-weight:700;} .fail{color:#c0392b;font-weight:700;} .warn{color:#b9770e;font-weight:700;} .weak{color:#8e44ad;font-weight:700;}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:13px;}
+th,td{border:1px solid #ccc;padding:6px 8px;text-align:left;vertical-align:top;}
+th{background:#f0f3f7;}
+code{background:#f4f6f8;padding:1px 5px;border-radius:3px;font-size:12px;}
+.evidence{background:#f8f9fa;border-left:3px solid #888;padding:6px 10px;margin:6px 0;font-size:12.5px;font-family:ui-monospace,Consolas,monospace;white-space:pre-wrap;word-break:break-all;}
+.verdict{border:1px solid #ccc;border-radius:6px;padding:10px 14px;margin:10px 0;}
+.verdict.ok{border-color:#1a7f37;background:#f0f9f0;}
+.verdict.warn{border-color:#b9770e;background:#fff8e6;}
+.verdict.fail{border-color:#c0392b;background:#fdf0f0;}
+.verdict.weak{border-color:#8e44ad;background:#f6f0fb;}
+.mono{font-family:ui-monospace,Consolas,monospace;}
+.tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;font-weight:600;}
+.tag.ok{background:#d4edd8;color:#1a7f37;} .tag.fail{background:#f8d7da;color:#c0392b;}
+.tag.warn{background:#fff3cd;color:#8a6d1a;} .tag.weak{background:#e8d9f5;color:#8e44ad;}
+.note{background:#eef4fb;border-left:3px solid #2c7fb8;padding:8px 12px;margin:8px 0;font-size:13px;}
+.risk{background:#fdeeee;border-left:3px solid #c0392b;padding:8px 12px;margin:8px 0;font-size:13px;}
+</style>
+</head>
+<body>
+
+<h1>trace 核验方法严谨性评估报告（中文）</h1>
+
+<div class="note">
+<strong>报告对象</strong>：回答用户四个问题 —— <b>①怎么核验的 ②是否扎实 ③结果如何 ④是否足够严谨</b>。<br>
+<strong>背景</strong>：2026-12-10 周会事故后（arm8 应无 policy 却见 policy、arm5 应有 policy 却能跑 <code>run_commands</code>），用户令「抽样核验 trace」，本报告是对那次核验工作本身的<b>方法论复盘与严谨性自评</b>。<br>
+<strong>run_tag</strong> = <code>doubao10x500</code>（完整 SWE-bench Verified 500 题，10 臂，模型 doubao-seed-2.0-pro-cloud）。核验期间 predict 持续运行，全部只读、未打断。<br>
+<strong>证据链</strong>：本报告所有数字追到两处 —— 机器证据 <code>run/harness/trace_verify_policy_think_compaction_10x500.json</code> 与逐题 trace / audit 落盘文件（路径见正文）。底层的逐臂明细见 <code>reports/report_harness_trace_verify_policy_think_compaction_zh.html</code>。
+</div>
+
+<h2>结论速览</h2>
+<table>
+<tr><th>维度</th><th>结论</th><th>证据强度自评</th></tr>
+<tr><td>A. policy 修复（arm4-7 开 / arm0-3·8 关）</td><td class="ok">OK（三重证据互证）</td><td>强（trace + audit + 元数据三源独立）</td></tr>
+<tr><td>B. thinking low/medium</td><td class="ok">OK（行为双峰，但未读到字面 reasoning_effort 参数）</td><td>中强（行为反证 + 源码流，缺请求参数直读）</td></tr>
+<tr><td>C. compaction basic/agentic</td><td class="warn">配置已传，但<b>无观测效应</b>（该维度从未触发）</td><td>弱（只能证明「传了配置」，无法证明「行为有差异」）</td></tr>
+</table>
+
+<h2>① 怎么核验的</h2>
+
+<h3>A. policy 修复核验（arm4-7 应开，arm0-3/8 应关）</h3>
+<p>方法：<b>不只抽样 3-5 个 case</b>，而是对每臂<b>全量 trace 做工具名直方图 + 全量 audit 计数 + 抽样单题手工逐行核对</b>，三层互证：</p>
+<table>
+<tr><th>层</th><th>来源</th><th>看什么</th><th>判据</th></tr>
+<tr><td>L1 行为层（唯一事实源）</td><td>每臂全部 case 的 <code>sessions/*.messages.json</code> 里 <code>content[].type="tool_use"</code> 的 <code>name</code></td><td>shell 工具名到底是 <code>run_approved_command</code> 还是裸 <code>run_commands</code></td><td>policy 臂（4-7）应 0 裸 <code>run_commands</code>；arm8/0-3 应大量 <code>run_commands</code>、0 <code>run_approved_command</code></td></tr>
+<tr><td>L2 审计层</td><td><code>/tmp/zhulong_policy_*/policy_audit.ndjson</code>、<code>/tmp/cline_policy_*/policy_audit.ndjson</code></td><td><code>plugin.ready</code> 次数、<code>run_approved_command.deny/allow</code>、非白名单工具 <code>deny</code></td><td>policy 臂 <code>plugin.ready ≥ done 数</code> 且 <code>deny &gt; 0</code>；arm8/0-3 audit 为 0</td></tr>
+<tr><td>L3 元数据层</td><td>每 case 的 <code>*.json</code>（非 messages）</td><td><code>metadata.pluginRuntimeStatuses</code> 是否含 <code>agent-policy-engine</code> 且 <code>state="enforcing"</code></td><td>policy 臂应有 <code>enforcing</code>；arm8 无该字段</td></tr>
+</table>
+
+<p><b>arm8 排除 Dec5-10 历史残留的过滤方法</b>（关键，容易误判）：</p>
+<div class="evidence">
+# 方法一（弱）：按字符串过滤 —— 有局限（见 ④ 的盲点说明）
+grep -rl "doubao10x500"       /tmp/cline_policy_*/policy_audit.ndjson | wc -l   # = 0
+grep -rl "ablate_8_doubao10x500" /tmp/cline_policy_*/policy_audit.ndjson | wc -l  # = 0
+# 方法二（强，本次真正兜底）：按文件 mtime 区分新旧
+# cline_policy_*/policy_audit.ndjson 最新 mtime = 2026-12-07 08:09（全部 ≤ Dec 7，为 run1/run2 历史残留）
+# 本次 10×500 起跑 = 2026-12-11；Dec 11 当天 cline_policy audit 文件数 = 0
+ls -l --time-style=+%Y-%m-%d /tmp/cline_policy_*/policy_audit.ndjson | grep 2026-12-11 | wc -l  # = 0
+# 393 个 cline_policy audit 目录全部是 Dec5-7 历史残留，sessionId 形如 1796463585763_*（12-05 时间戳）
+</div>
+
+<h3>B. thinking low/medium 核验（arm0/2/4/6=low，arm1/3/5/7=medium）</h3>
+<p>方法：看<b>两个行为字段</b>，并逐臂比对：</p>
+<table>
+<tr><th>字段</th><th>位置</th><th>含义</th></tr>
+<tr><td><code>metrics.reasoningDurationMs</code></td><td>trace assistant 消息的 <code>metrics</code> 字段</td><td>服务端上报的 reasoning（思考）耗时，medium 应显著更长</td></tr>
+<tr><td><code>content[].type="thinking"</code> 文本长度</td><td>trace assistant 消息 content 数组</td><td>思考文本块的字数，medium 应更长</td></tr>
+</table>
+<p>「生效」的判据 = <b>low 臂与 medium 臂两组分布无重叠（双峰）</b>。同时核对源码里配置如何流动：<code>run_single.py:252-258</code> 读 env <code>ZHULONG_THINKING</code>/<code>ZHULONG_COMPACTION</code> → 转 <code>--thinking</code>/<code>--compaction</code> 传给 CLI 子进程（<code>launch_doubao_10x500.sh:258-261</code> 设这些 env）。</p>
+
+<h3>C. compaction basic/agentic 核验（arm0/1/4/5=basic，arm2/3/6/7=agentic）</h3>
+<p>方法（按任务书判据）：对比 basic 臂 vs agentic 臂的<b>子 agent 会话数</b>（<code>agent_*.messages.json</code> 文件数），判据「agentic 臂子 agent 数 &gt; basic 臂」。</p>
+<div class="note">
+核验过程中发现该判据<b>本身测错了对象</b>：本 harness 的 <code>--compaction basic|agentic</code> 是「上下文压缩策略」（basic=截断 / agentic=LLM 摘要），<b>不是 spawn 子 agent</b>；子 agent 由独立开关 <code>enableSpawnAgent</code> 控制（恒开，与 compaction 无关，源码 <code>main.ts:1052-1054</code>）。因此本次改用两条独立证据：① 子 agent 文件数对比；② compaction 触发事件计数。
+</div>
+
+<h2>② 是否扎实</h2>
+
+<h3>样本量与覆盖</h3>
+<table>
+<tr><th>核验项</th><th>实际样本量</th><th>覆盖臂</th><th>是否漏臂</th></tr>
+<tr><td>policy（正例）</td><td>arm4-7 全量：trace 工具直方图覆盖全部 done case（~300/262/282/284）+ audit 全量计数 + 单题手工逐行（astropy-13033）</td><td>4/5/6/7 全</td><td>无</td></tr>
+<tr><td>policy（反例·应无）</td><td>arm8 全量 274 case + arm0-3 全量</td><td>0-3、8 全</td><td>无</td></tr>
+<tr><td>thinking</td><td>每臂 1003–3646 个 thinking 块（全量）</td><td>0-8 全（8 为 cline-patched 不参与 low/medium）</td><td>无</td></tr>
+<tr><td>compaction</td><td>每臂子 agent 文件全量计数 + compaction 事件全量=0</td><td>0-8 全</td><td>无</td></tr>
+</table>
+<p>结论：<b>抽样被升格为「全臂聚合 + 点抽查」</b>，覆盖面超出任务书「3-5 case」要求，10 臂中 9 臂（arm0-8）均有对应核验；arm9（qiming）不属于这三个维度（qiming 无 policy/thinking/compaction 概念），故不在本次核验范围。</p>
+
+<h3>判据是否可证伪（配置错了一定能发现吗）</h3>
+<table>
+<tr><th>项</th><th>可证伪性</th></tr>
+<tr><td>policy 正例</td><td class="ok">可证伪</td><td>若 policy 没加载：trace 里会出裸 <code>run_commands</code> 而非 <code>run_approved_command</code>，audit 无 <code>plugin.ready</code>，元数据无 <code>enforcing</code> —— 三路都会亮红灯，不会「看起来像生效」。</td></tr>
+<tr><td>policy 反例（arm8/0-3）</td><td class="ok">可证伪</td><td>若误带 policy：trace 出 <code>run_approved_command</code> 或 audit 出现 Dec11 新文件 —— 会直接暴露。</td></tr>
+<tr><td>thinking</td><td class="warn">中等</td><td>若配置错（low/medium 反了），reasoning 时长/文本长度双峰方向会反——能被发现。但若 thinking 参数根本没传（既不 low 也不 medium），两组可能都退化成同一档，双峰消失——也能发现。故可证伪。</td></tr>
+<tr><td>compaction</td><td class="fail">不可证伪（本数据集上）</td><td>该维度触发条件（上下文 ≥ 0.9×窗口）在 500 题上从不满足 ⇒ 无论配置对错，观测结果都是「无效应」。这意味着<b>这个维度在此数据集上根本测不出配置是否生效</b>。</td></tr>
+</table>
+
+<h3>反向样本（故意找「不该生效」的臂，确认它确实没生效）</h3>
+<ul>
+<li><span class="ok">policy 有真反向样本</span>：arm8 与 arm0-3 是「应无 policy」的臂，核验确认它们 trace 用原生 <code>run_commands</code>、0 条 policy audit、元数据无 <code>pluginRuntimeStatuses</code> —— 反向成立。</li>
+<li><span class="ok">policy 内还有一条「永真性」负例</span>：arm4 有 1 条 <code>spawn_agent</code> 被 policy 显式 <code>deny</code>（reason=“Tool spawn_agent is not in policy.allowedTools”），证明 policy 引擎不是「有就放行」的摆设，对非白名单工具真的在拒。</li>
+<li><span class="warn">thinking / compaction 无反向样本</span>：这两维没有「应关闭」的臂——每臂都必然取 low 或 medium 之一、basic 或 agentic 之一，<b>不存在「不该生效」的对照</b>。这是设计缺位（见 ④）。</li>
+</ul>
+
+<h2>③ 结果如何</h2>
+
+<h3>A. policy 修复 —— <span class="ok">OK（逐臂）</span></h3>
+<table>
+<tr><th>臂</th><th>宣称配置</th><th>trace 工具（行为）</th><th>audit（plugin.ready / approve.allow / approve.deny）</th><th>判定</th></tr>
+<tr><td>arm4</td><td>policy</td><td><code>run_approved_command</code>×632，裸 run_commands=0</td><td>361 / 412 / 337（+spawn_agent.deny=1）</td><td class="ok">OK</td></tr>
+<tr><td>arm5</td><td>policy</td><td><code>run_approved_command</code>×683，裸 run_commands=0</td><td>295 / 430 / 346</td><td class="ok">OK</td></tr>
+<tr><td>arm6</td><td>policy</td><td><code>run_approved_command</code>×575，裸 run_commands=0</td><td>340 / 365 / 330</td><td class="ok">OK</td></tr>
+<tr><td>arm7</td><td>policy</td><td><code>run_approved_command</code>×721，裸 run_commands=0</td><td>319 / 450 / 371</td><td class="ok">OK</td></tr>
+<tr><td>arm8</td><td>无 policy</td><td><code>run_commands</code>×1796，run_approved_command=0</td><td>引用 doubao10x500 的 audit=0；Dec11 新 audit=0</td><td class="ok">OK</td></tr>
+<tr><td>arm0-3</td><td>无 policy</td><td>原生 <code>run_commands</code>/<code>spawn_agent</code></td><td>0 audit</td><td class="ok">OK</td></tr>
+</table>
+<div class="evidence">
+# 关键证据样本（arm4 astropy-13033，session 1796958437328_fvs8n）
+trace 工具序列：search_codebase → read_files → read_files → editor → editor → run_approved_command → editor → run_approved_command → read_files
+audit deny 样本：{"decision":"deny","action":"tool.before","reason":"filePath is not a regular file: -m pylint test_verbose.py -v","toolName":"run_approved_command",...}
+元数据：pluginRuntimeStatuses[0] = {"pluginName":"agent-policy-engine","state":"enforcing","summary":"Policy and audit enforcement are active"}
+# arm8 astropy-13033（session 1796958458541_tozh2）：trace 用 run_commands×7，无 run_approved_command；.json 无 pluginRuntimeStatuses 字段
+</div>
+
+<h3>B. thinking low/medium —— <span class="ok">OK（行为双峰）</span></h3>
+<table>
+<tr><th>臂</th><th>配置</th><th>reasoning 平均时长(ms)</th><th>thinking 文本平均长度(字符)</th></tr>
+<tr><td>arm0</td><td>low</td><td>1897</td><td>777</td></tr>
+<tr><td>arm1</td><td>medium</td><td>3353</td><td>1105</td></tr>
+<tr><td>arm2</td><td>low</td><td>1865</td><td>750</td></tr>
+<tr><td>arm3</td><td>medium</td><td>2785</td><td>986</td></tr>
+<tr><td>arm4</td><td>low</td><td>1737</td><td>678</td></tr>
+<tr><td>arm5</td><td>medium</td><td>2486</td><td>849</td></tr>
+<tr><td>arm6</td><td>low</td><td>1731</td><td>682</td></tr>
+<tr><td>arm7</td><td>medium</td><td>2441</td><td>847</td></tr>
+</table>
+<p>low 臂：1731–1897ms / 678–777 字符；medium 臂：2441–3353ms / 847–1105 字符。<b>两档零重叠，方向一致（medium 全高于 low）</b> ⇒ 配置真实生效。</p>
+
+<h3>C. compaction basic/agentic —— <span class="warn">配置已传，无观测效应</span></h3>
+<table>
+<tr><th></th><th>basic 臂子 agent 文件数</th><th>agentic 臂子 agent 文件数</th></tr>
+<tr><td>非 policy 臂</td><td>arm0=895, arm1=902</td><td>arm2=935, arm3=798</td></tr>
+<tr><td>policy 臂</td><td>arm4=0, arm5=0</td><td>arm6=0, arm7=0（policy 拒 spawn_agent）</td></tr>
+</table>
+<p>basic={895,902} vs agentic={935,798} <b>无方向性差异</b>（arm1 basic 902 反而 &gt; arm3 agentic 798）。compaction 触发事件全 9 臂 = <b>0</b>（实测单轮最大 inputTokens 51k–94k，远低于 0.9×窗口阈值）。<b>结论：配置参数确实逐臂传对（源码 env→CLI 流确认），但该维度在 SWE-bench Verified 500 上从不触发，故不存在可观测的行为差异。</b></p>
+
+<h2>④ 是否足够严谨（自评，如实）</h2>
+
+<div class="note">
+总评：<b>policy 核验严谨度足够；thinking 核验基本成立但有盲区；compaction 核验严谨度不足（该维度在本数据集上不可测）。</b>以下是逐条薄弱点，不粉饰。
+</div>
+
+<h3>4.1 policy 的盲点与已补救</h3>
+<div class="risk">
+<b>盲点 1（已补救）</b>：早期「arm8 无 policy」只用 <code>grep -rl "doubao10x500"</code> 字符串过滤——这是<b>弱判据</b>：audit 里 sessionId 是数字时间戳（如 <code>1796463585763_4xx48</code>），audit 文件路径 <code>/tmp/cline_policy_&lt;pid&gt;/</code> 也不含 run_tag。理论上 arm8 若真的误带 policy，其 audit 内容里<b>不会出现</b>「doubao10x500」字样 ⇒ grep=0 可能是假阴性。<br>
+<b>补救</b>：改用文件 <code>mtime</code> 兜底——全部 cline_policy audit 最新 mtime ≤ 2026-12-07（历史 run1/run2 残留），Dec11（本次起跑日）新增 cline_policy audit = 0；再叠加 arm8 trace 用原生 run_commands + 元数据无 pluginRuntimeStatuses。三路合证，结论成立。<b>但必须承认：单纯 grep 字符串那条判据本身是脆的，报告里应改用 mtime 判据为主。</b>
+</div>
+<div class="risk">
+<b>盲点 2（未完全闭合）</b>：<code>plugin.ready</code> 次数（361/295/340/319）与 done 数（300/262/282/284）并非逐 case 1:1 映射核对的。当前只证明了「plugin.ready 总数 ≥ done 总数」，<b>没有证明每一个 case 都各自触发过 plugin.ready</b>。极端情况下（例如某几个 case 因进程重启丢了 policy，但其它 case 多次 ready 把总数补回来），这种错配会被总量掩盖。<br>
+<b>若要更严谨</b>：按 sessionId 把 audit 逐条回连到每个 case，统计「有 plugin.ready 的 case 数 == 总 case 数」，并列出任何缺失的 case_id。
+</div>
+
+<h3>4.2 thinking 的盲点</h3>
+<div class="risk">
+<b>盲点 3（未闭合）</b>：本次「生效」判据用的是<b>行为代理指标</b>（<code>metrics.reasoningDurationMs</code> + thinking 文本长度），<b>没有直接读到请求体里的字面 <code>reasoning_effort</code> / <code>thinking</code> 参数值</b>。也就是说，「low vs medium 双峰成立」是强证据，但严格讲它证明的是「两组行为确实不同」，而非「请求参数就是 low 和 medium 这两个字面值」。如果 trace 恰好没记录 provider 请求体的 <code>reasoning_effort</code> 字段，这一步就永远是间接推断。<br>
+<b>若要更严谨</b>：确认 trace 是否记录了 provider 请求参数；若记录了，直接抽 1 个 low 臂 + 1 个 medium 臂 case，把请求体里的 <code>reasoning_effort</code>/<code>reasoning</code> 字段原文贴出来对齐；若没记录，则明确标注「thinking 生效为行为层推断，非参数字面直读」。
+</div>
+
+<h3>4.3 compaction 的盲点（最严重）</h3>
+<div class="risk">
+<b>盲点 4（未闭合，且结论性）</b>：compaction basic/agentic 维度在 500 题上<b>触发条件从未满足（0 次）</b>，所以：<br>
+① 我们只能证明「配置参数传对了」（源码 env→CLI 流 + 命令行），<b>无法证明 basic 与 agentic 行为上有任何区别</b>——因为压根没发生；<br>
+② 更严格说，<b>连「配置传对」也只有源码级证据、没有行为级证据</b>（行为上这个开关是「哑的」）。<br>
+③ 任务书原始判据「agentic 臂子 agent 文件数 &gt; basic 臂」本身也<b>测错了对象</b>（compaction 与 spawn 子 agent 是两个独立开关）。<br>
+<b>结论</b>：这条核验对「compaction 是否真生效」<b>无法给出 OK/FAIL 的行为级判定</b>，只能给「配置已传 + 本数据集无触发」的诚实标注。若报告要把 arm0/1/4/5 vs arm2/3/6/7 当作 compaction 效应分析，<b>必须改为「该维度实测无效应、不作为有效自变量」</b>，或把消融变量换成真正影响行为的 <code>enableSpawnAgent</code> 开/关。
+</div>
+
+<h3>4.4 通用盲点</h3>
+<div class="risk">
+<b>盲点 5（设计缺位）</b>：thinking / compaction 两维<b>没有「应关闭」的反向对照臂</b>（每臂必取 low 或 medium、basic 或 agentic），导致「反向样本验证」对这两维天然做不了——这是消融设计本身缺的，不是核验偷懒。<br>
+<b>盲点 6</b>：单题手工逐行核对只做了 1 题/臂（astropy-13033 等），其余靠全量直方图聚合。直方图能抓「系统性用错工具」，但抓不住「个别 case 被错标到别的臂」（比如某个 arm4 的 case 其实跑在了 arm5 配置下）。若要完全排除错标，需要按 sessionId 回连每个 case 的 launch 参数。
+</div>
+
+<h3>4.5 若要更严谨，下一步补什么（按优先级）</h3>
+<table>
+<tr><th>优先级</th><th>动作</th><th>成本</th></tr>
+<tr><td>高</td><td>compaction 维度明确降级：报告/论文里把 basic/agentic 标为「本数据集无效应」，不作为有效自变量出结论；或改消融变量。</td><td>低（改结论口径）</td></tr>
+<tr><td>高</td><td>policy 逐 case 回连：按 sessionId 统计「有 plugin.ready 的 case 数 == 总 case 数」，列出缺失 case_id。</td><td>中（一次脚本）</td></tr>
+<tr><td>中</td><td>thinking 参数直读：确认 trace 是否记录 <code>reasoning_effort</code> 请求参数，若有则贴 low/medium 各 1 条原文对齐。</td><td>低</td></tr>
+<tr><td>中</td><td>给 thinking/compaction 补反向臂（若后续还有消融轮次）：加「thinking=off」或「compaction=off」对照，让这两维也可证伪。</td><td>高（需新跑）</td></tr>
+<tr><td>低</td><td>arm8 无 policy 判据固化：把「mtime 判据 + trace 工具名」写进 preflight，替代脆弱的 grep 字符串判据。</td><td>低</td></tr>
+</table>
+
+<h2>⑤ 复核命令（同事可当场复现）</h2>
+<div class="evidence">
+# 1. policy 臂无裸 run_commands（应 0）
+grep -rlo '"name": "run_commands"' /nas_inference/app.e0031982/harness_traces/cline_data_ablate_4_doubao10x500/ | wc -l
+# 2. policy 臂 audit 有 run_approved_command 的 deny（应 >0）
+grep -h '"toolName":"run_approved_command"' /tmp/zhulong_policy_*/policy_audit.ndjson | grep -c '"decision":"deny"'
+# 3. arm8 无 policy：Dec11 新建的 cline_policy audit 数（应 0，比 grep 字符串更可靠）
+ls -l --time-style=+%Y-%m-%d /tmp/cline_policy_*/policy_audit.ndjson 2>/dev/null | grep -c 2026-12-11
+# 4. thinking 双峰：reasoningDurationMs 按臂均值见 run/harness/trace_verify_policy_think_compaction_10x500.json 的 B_thinking.per_arm
+</div>
+
+<div class="note">
+<strong>落盘与状态</strong>：机器证据 <code>run/harness/trace_verify_policy_think_compaction_10x500.json</code>；底层逐臂明细 <code>reports/report_harness_trace_verify_policy_think_compaction_zh.html</code>；本严谨性自评 <code>reports/report_harness_trace_verify_rigor_zh.html</code>。生成时间 2026-12-11，predict 仍在运行（未打断），ERROR=0，429=0。
+</div>
+
+</body>
+</html>
