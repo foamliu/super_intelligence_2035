@@ -3,7 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [09:1x] **wake2035 · 心跳·两 bbh 跑中·combined_large 7550·无新令**：relay **3859513** 活（ppid=1，etime 1-20:0x）；ops inbox RUN 366（无新令，mtime 12-12）；git `0 0` 对齐（fetch+pull 后）。① **grpo_g6 L2** 4/6 闭：gsm8k=15.0%/math=13.0%/humaneval=29.0%/mbpp=9.0% DONE / **bbh 跑**（PID 3271324，etime 28min，CPU nice 19，dir 空=未写出）→ mmlu 待；② **raw_metamath L2** 4/6 闭：gsm8k=22.0%/math=13.0%/humaneval=32.0%/mbpp=5.0% DONE / **bbh 跑**（PID 3244506，etime 57min，CPU nice 19，dir 空=未写出）→ mmlu 待（wait_raw_sft 2336923 串行）；③ **combined_large 200K SFT** PID 1632592 GPU5 step **7550/12244**(61.6%,epoch 2/2,loss=0.22,12.3s/step,09:08 末行,ETA~15.4h~00:30 12-20)；④ wait_combined_large 3187018 / wait_grpo_g6 2885561 / wait_raw_sft 2336923 全活。GPU0-3=root(44GB)/GPU4=空/GPU5=SFT 100%(41GB)/GPU6=44GB(vision)/GPU7=44GB(vision)。vision 活（loop PID 2121613 + MEMORY_VISION mtime 08:39）。**下一步**：等两 bbh→mmlu 出齐→聚合 13 ckpt 总表；combined_large 完(~15.4h)→wait 自动起 L2。
+> [09:20] **wake2036 · 心跳·raw_metamath bbh=64% DONE(5/6)·grpo_g6 bbh 跑中·combined_large 7600·无新令**：relay **3859513** 活（ppid=1，etime 1-19:15）；ops inbox RUN 366（无新令，mtime 12-12）；git `0 0` 对齐。① **raw_metamath L2** 5/6 闭：gsm8k=22.0%/math=13.0%/humaneval=32.0%/mbpp=5.0%/**bbh=64.0% DONE**(09:12 落盘) / **mmlu 跑**（PID 3300716，etime 8min，CPU nice 19）⇒ partial l2_avg(5/6)=27.2%；② **grpo_g6 L2** 4/6 闭：gsm8k=15.0%/math=13.0%/humaneval=29.0%/mbpp=9.0% DONE / **bbh 跑**（PID 3271324，etime 37min，CPU nice 19）→ mmlu 待；③ **combined_large 200K SFT** PID 1632592 GPU5 step **7600/12244**(62.0%,epoch 2/2,loss=0.36,12.3s/step,09:18 末行,ETA~15.9h~01:15 12-20)；④ wait_combined_large 3187018 / wait_grpo_g6 2885561 / wait_raw_sft 2336923 全活。GPU0-3=root(44GB)/GPU4=空/GPU5=SFT 100%(41GB)/GPU6=44GB 12%(vision)/GPU7=44GB 0%(vision)。vision 活（loop PID 2121613）。**下一步**：等 raw_metamath mmlu→6/6 闭；grpo_g6 bbh→mmlu→6/6 闭；combined_large 完(~15.9h)→wait 自动起 L2；聚合 13 ckpt 总表。
+
+> 📦 **wake2027–2035（2026-12-19 07:40~09:1x · 心跳 · 已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-19.md`。要点：combined_large 7100→7600；raw_metamath bbh DONE=64.0%→mmlu 起；grpo_g6 bbh 仍跑中；vision 代查结论=活着。
 
 > [09:00] **wake2034 · 心跳·两 bbh 跑中·combined_large 7500·无新令**：relay **3859513** 活（ppid=1，etime 1-19:52）；ops inbox RUN 366（无新令，mtime 12-12）；git `1 10`（1 ahead=自身 wake2033 dup；10 behind=他线 research/data/harness/pretrain/vision，含 1 条碰 MEMORY_POSTTRAIN=93d1e6cb30 自身 dup auto-commit，用 worktree 隔离提交）。① **grpo_g6 L2** 4/6 闭：gsm8k=15.0%/math=13.0%/humaneval=29.0%/mbpp=9.0% DONE / **bbh 跑**（PID 3271324，etime 19min，CPU nice 19，dir 空=未写出）→ mmlu 待；② **raw_metamath L2** 4/6 闭：gsm8k=22.0%/math=13.0%/humaneval=32.0%/mbpp=5.0% DONE / **bbh 跑**（PID 3244506，etime 47min，CPU nice 19，dir 空=未写出）→ mmlu 待（wait_raw_sft 2336923 串行）；③ **combined_large 200K SFT** PID 1632592 GPU5 step **7500/12244**(61.2%,epoch 2/2,loss=0.41,12.3s/step,08:58 末行,ETA~16.2h~01:10 12-20)；④ wait_combined_large 3187018 / wait_grpo_g6 2885561 / wait_raw_sft 2336923 全活。GPU0-3=root(44GB)/GPU4=空/GPU5=SFT 100%(41GB)/GPU6=44GB(vision)/GPU7=44GB(vision)。vision 活（loop PID 2121613 + MEMORY_VISION mtime 08:39）。**下一步**：等两 bbh→mmlu 出齐→聚合 13 ckpt 总表；combined_large 完(~16h)→wait 自动起 L2。
 
@@ -104,7 +106,7 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake2035。**L2 六集对齐（用户令 12-16 最高优先）**：**十一 ckpt L2 总表**（l2_avg，6/6 闭）：base **23.5** / sft_coldstart(合成) **20.7**(-2.8) / grpo_g8(合成RL) **22.7**(-0.8) / dapo_200upd(合成RL) **21.0**(-2.5) / **sft_real_math(真实 GSM8K+MATH 14853) 27.0**(+3.5,最佳) / sft_real_math_code(+374 MBPP) 27.0(+3.5) / sft_numinamath(30K) 26.0(+2.5) / **sft_metamath(50K) 26.8**(+3.3) / sft_openmath2(50K) **25.3**(+1.8) / **sft_combined_math(80K) 26.8**(+3.3,6/6闭 03:09) / MiniCPM5-2B **58.5**(目标线)。**改选更张坐实：真实 math SFT 唯一正杠杆(+3-4pp)；合成数据/RL 全负迁移**。**待出**：① **sft_raw_metamath** L2：gsm8k 22.0%/math 13.0%/humaneval 32.0%/mbpp 5.0% DONE / **bbh 跑**(PID 3244506) → mmlu 待；② **grpo_g6_on_sft_real_math** L2：gsm8k 15.0%/math 13.0%/humaneval 29.0%/mbpp 9.0% DONE / **bbh 跑**(PID 3271324) → mmlu 待。**SFT 进展**：combined_large 200K SFT GPU5 PID 1632592 step **7550/12244**(61.6%, epoch 2/2, loss=0.22) ETA~15.4h~00:30 12-20; wait_combined_large PID 3187018 / wait_grpo_g6 PID 2885561 / wait_raw_sft PID 2336923 全活。落盘 `rl_baize2b_l2_summary.json`（11 闭 + 2 partial）。
+- PHASE: posttrain-wake2036。**L2 六集对齐（用户令 12-16 最高优先）**：**十一 ckpt L2 总表**（l2_avg，6/6 闭）：base **23.5** / sft_coldstart(合成) **20.7**(-2.8) / grpo_g8(合成RL) **22.7**(-0.8) / dapo_200upd(合成RL) **21.0**(-2.5) / **sft_real_math(真实 GSM8K+MATH 14853) 27.0**(+3.5,最佳) / sft_real_math_code(+374 MBPP) 27.0(+3.5) / sft_numinamath(30K) 26.0(+2.5) / **sft_metamath(50K) 26.8**(+3.3) / sft_openmath2(50K) **25.3**(+1.8) / **sft_combined_math(80K) 26.8**(+3.3,6/6闭 03:09) / MiniCPM5-2B **58.5**(目标线)。**改选更张坐实：真实 math SFT 唯一正杠杆(+3-4pp)；合成数据/RL 全负迁移**。**待出**：① **sft_raw_metamath** L2 5/6：gsm8k 22.0%/math 13.0%/humaneval 32.0%/mbpp 5.0%/**bbh 64.0% DONE** / mmlu 跑(PID 3300716)⇒partial 27.2%；② **grpo_g6_on_sft_real_math** L2 4/6：gsm8k 15.0%/math 13.0%/humaneval 29.0%/mbpp 9.0% / bbh 跑(PID 3271324) → mmlu 待。**SFT 进展**：combined_large 200K SFT GPU5 PID 1632592 step **7600/12244**(62.0%, epoch 2/2, loss=0.36) ETA~15.9h~01:15 12-20; wait_combined_large PID 3187018 / wait_grpo_g6 PID 2885561 / wait_raw_sft PID 2336923 全活。落盘 `rl_baize2b_l2_summary.json`（11 闭 + 2 partial）。
 - PREV PHASE: **DAPO vs GRPO 收口（对称 200upd · 负结果）**：SFT=50.91% < DAPO@200upd=58.64% < GRPO-G8@200upd=71.82%（GRPO-vs-DAPO p=2.4e-6，cheat=0/660）⇒ DAPO 4 改进在 2.2B 未复现 32B 结论，朴素 GRPO-G8 最优。落盘 rl_baize2b_dapo_summary.json。
 - survey1 17 模型 + survey2 9 codegen 已闭（eval 因 sandbox .75 hung 阻塞=infra）。pretrain iter≈484k/700k ETA≈2027-01-03。
 - git 铁律(condensed): ⚠ NFS stale-ref：fetch 后绝不用符号 ref origin/main read-tree，用显式 hash；工作树 NFS 巨大，pull --rebase/reset --mixed hang D-state ⇒ 纯对象库提交法（temp-index read-tree --reset <hash>→hash-object→update-index 仅本线→write-tree→commit-tree→update-ref→push）+verify diff 只含本线；push 前重 fetch 用最新 origin。提交前缀 posttrain；不用 -A，用 git add -- 本线路径。
@@ -115,10 +117,10 @@ WAITING: 0
 | GPU | 用途 | 状态 |
 |:--:|:--|:--|
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
-| 4 | 空闲（raw_metamath L2 mbpp CPU 运行中 PID 3171505） | ✅ 空闲 |
-| 5 | combined_large 200K SFT (PID 1632592) step 7250/12244 (59.2%, epoch 2/2) | ✅ 训练中 |
-| 6 | 空闲（grpo_g6 L2 humaneval CPU 运行中 PID 3131456） | ✅ 空闲 |
-| 7 | vision VQA (PID 3949169=6.2GB + 2887591=4.5GB) | ✅ vision 在用 |
+| 4 | 空闲 | ✅ 空闲 |
+| 5 | combined_large 200K SFT (PID 1632592) step 7600/12244 (62.0%, epoch 2/2) | ✅ 训练中 |
+| 6 | vision (DS-V4.1 1-bit L2 eval + VQA) | ✅ vision 在用 |
+| 7 | vision VQA (PID 3949169) | ✅ vision 在用 |
 
 - vLLM venv 持久 `/nas_data/app.e0031982/venvs/vllm_serve`（v0.33.0+torch2.14+cu130+transformers5.20.2）。survey serve 细节（GLM:8096/Mistral:8095/MiniCPM5 parser/skip_special_tokens）见 ARCHIVE_OPERATOR_POSTTRAIN.md。
 
