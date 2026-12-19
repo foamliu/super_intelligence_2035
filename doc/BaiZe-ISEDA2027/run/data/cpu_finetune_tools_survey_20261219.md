@@ -141,3 +141,19 @@
 7. **Q**: "LLaMA-Factory CPU finetune Unsloth CPU torchao quantization small model"
    **结论**: LLaMA-Factory 25k★、100+ 模型、LoRA/QLoRA/GaLore/DoRA 等，arXiv 明确「float32 for non-CUDA devices」⇒ CPU 可兜底跑但面向 GPU、架构白名单无 nemotron_h；Unsloth 训练需 GPU/Mac；torchao 是量化原语库（torchtune 用其 NF4），非完整 CPU 训练栈。
    **来源**: "Welcome to LLaMA Factory!" https://llamafactory.readthedocs.io/ ；"LLAMAFACTORY: Unified Efficient Fine-Tuning" https://arxiv.org/pdf/2403.13372v1
+
+## 7. 第 0 步实测结果（R841，2026-12-19 09:2x · 本机命令实测，可复现）
+
+> 「下一步实测计划」第 0 步（硬闸门）本轮已实际执行。结论：**当前环境 FAIL（版本问题，非架构不可行）**，且有额外 config-schema 疑点。此节是 §4 的实证落地。
+
+1. **实测命令**：`CUDA_VISIBLE_DEVICES="" python -c "from transformers import AutoConfig; AutoConfig.from_pretrained('<hf_iter_530000>')"` → **`ValueError: The checkpoint you are trying to load has model type nemotron_h but Transformers does not recognize this architecture`**。
+2. **根因（实测确认）**：本机 `transformers 4.56.1` 无 `nemotron_h` 模型 —— `importlib.util.find_spec('transformers.models.nemotron_h')` = `None`；`MODEL_MAPPING_NAMES` 只注册 `nemotron`（dense），无 `nemotron_h`。`models/` 目录下有 `nemotron`，但**无 `nemotron_h`**。
+3. **解法（有出处）**：`nemotron_h` 于 **2026-03-02/03 并入 HF Transformers**（官方 model_doc「added to Hugging Face Transformers on 2026-03-02」）⇒ 需 **transformers ≥ 4.57.0**。config.json 的 `transformers_version: "4.57.1"` 正是导出时版本；PyPI 现有 4.57.1–4.57.6 与最新 5.20.2。**必须在独立 venv / `--target` 装，🚫 不碰共享 py310 env**（§运维口径·2026-10-05）。
+4. **⚠️ 新增 config-schema 疑点（升级后仍需验证，本轮新发现）**：Baize-2B 的 config.json 用 **`hybrid_override_pattern`**（实测 56 字符 = 28 `-` attention + 24 `M` mamba + 4 `*` mlp）+ `num_hidden_layers:56`；而 HF `NemotronHConfig` 用 **`layers_block_type`**（list，逐层 `mamba`/`attention`/`moe`/`mlp`），且 `num_hidden_layers` 已废弃（仅向后兼容）。本机 4.56.1 里 `hybrid_override_pattern` 全文搜索 **0 命中**（同架构的 bamba/falcon_h1/jamba/zamba2 一律用 `layers_block_type`）。⇒ 升级 transformers 后 `hybrid_override_pattern` 可能被当未知 kwarg（忽略或报错），需做 **pattern → layers_block_type 映射**（`-`→attention、`M`→mamba、`*`→mlp，注意 `*` 的语义需与 NeMo 转换器核对），或**用 4.57+ 的 NeMo→HF 转换器重新导出 ckpt**。
+5. **对「最推荐路线」的影响**：HF+PEFT 仍是首选，但第 0 步从「待验证」升级为「**已知需先升 transformers + 处理 config 映射**」；这仍比「改 llama.cpp（数天~一周）」便宜一个量级，主线不变。llama.cpp 结论（现状不支持、开源可改，§3.1）不变。
+
+**下一步（明确、仍纯 CPU 不占 GPU）**：建独立 venv → `pip install --proxy … transformers>=4.57 peft` → 先 `AutoConfig`/`from_pretrained` 验证能否加载；若 `hybrid_override_pattern` 报错/被忽略，写 56→list 映射脚本注入 config 再加载。全程 `CUDA_VISIBLE_DEVICES=""` + `nice -n 19`，测完即停。
+
+**补充 query 记账（本轮 2 条，第 0 步取证用）**：
+- Q8 "transformers NemotronHForCausalLM nemotron_h model_type hybrid mamba2 support version"（RequestId `0a826ea8`）→ 结论：NemotronH 官方 model_doc 存在，2026-03-02/03 并入；`NemotronHConfig` 用 `layers_block_type`（mamba/attention/moe/mlp），`num_hidden_layers` 废弃。来源 https://huggingface.co/docs/transformers/model_doc/nemotron_h
+- Q9 "huggingface transformers nemotron_h architecture added release 4.57"（RequestId `6609957c`）→ 结论：v5.3.0 文档含 `mamba_n_groups/mamba_d_conv/mamba_expand/mamba_dt_*` 命名（与 Baize-2B config 一致）；AtomGit 指南确认 `layers_block_type` 为唯一层类型入口、`hybrid_override_pattern` 非 HF 字段。来源 https://huggingface.co/docs/transformers/v5.3.0/en/model_doc/nemotron_h 、https://blog.atomgit.com/8d7adfd7bad74640d58cf2252827d1e2.html
