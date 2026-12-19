@@ -12,6 +12,7 @@
 > - **发布走脚本**：站上无此条 → `scripts/submit_form.py`（网页表单首发）；已有条目换版 → `scripts/publish.py`。编译在服务器 xelatex 做（TeX Live 2023；样例见 `doc/xianlun_papers/1710.10903/NOTES_ZH.md` 与 `site_patch_2026-12-19/README.md`）。
 > - **工作目录**：`/home/liuyang/xianlun_work/<arXiv-id>/`（每篇 ≤200MB，出稿后清掉中间物）；出稿后 **`doc/xianlun_papers/LEDGER.md` 加一行**（日期 | arXiv | 标题 | 许可 | 页数 | MD5 | 链接 | 备注），并在 `research/<date>.md` / 日报里记一行「中文版：`<url>`」。
 > - **交付判据**：`/abs/<id>` 200、`/pdf/<id>` 200、线上 MD5 == 本地 MD5、页数与 DB 一致（SKILL §7 验收清单逐项过）。
+> - **口令与依赖**：`export XIANLUN_PASSWORD=$(cat ~/.xianlun_password)`（服务器 600 文件，🚫 不入库/不进日志）；服务器 `python3` 已装 `requests` + `paramiko`，直接在服务器跑 `scripts/*.py` 即可。
 
 
 > 🟢 **用户令 · 2026-11-14 11:4x — 作者请教信「值得鼓励，继续做」（最高优先）**
