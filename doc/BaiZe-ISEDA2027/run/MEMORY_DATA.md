@@ -1,5 +1,9 @@
 # MEMORY_DATA.md — BaiZe 正式训练数据准备 · 运行时状态
 
+> 🔴 **用户令 · 2026-12-19（最新 · 最高优先）· 调研「用 CPU 对 Baize-2B 做高效微调」的工具**（详见 `BAIZE_DATA_TASK.md` 顶部）：用 cimi_search 搜（≥5 query 记账）→ 候选 **Bantam / AuraLite AI / bitsandbytes-CPU / llama.cpp finetune / SLM Forge**（可参考不限于）+ 其它 CPU 微调方案；每候选一张对照表（仓库/量化/是否要 bitsandbytes/CPU 实测/对 Baize-2B 可行性/风险/结论）；落盘 `run/data/cpu_finetune_tools_survey_20261219.md`；最推荐 1-2 个 + 下一步实测计划；**纯 CPU 不占 GPU**；不许编造数字、参照数据要标注。**WAITING: 0**。
+>
+> ✅ **12-19 调研已交付（R827, 12-19 12:0x）**：落盘 `run/data/cpu_finetune_tools_survey_20261219.md`。5 条 cimi_search query 全部记账（Bantam/AuraLite/bnb-CPU/llama.cpp finetune/SLM Forge）。**核心结论**：① **Baize-2B = Nemotron-H 混合 SSM**（`model_type=nemotron_h`，`architectures=NemotronHForCausalLM`，56 层/hidden 2048/vocab 129408/bf16，非标准 dense transformer）→ 是头号可行性约束；② **llama.cpp finetune 不可行**（无 nemotron_h 支持 + 已知 SSM 生成 bug）；③ **AuraLite 是 Windows-only，不可用**；④ **最推荐 = HF Transformers+PEFT+TRL 纯 CPU LoRA**（本机已装 transformers 4.56.1/peft 0.18.0/trl 0.24.0），配套 **bitsandbytes-CPU fork**（8-bit/4-bit 优化器、3-bit 冻结基座）省内存；⑤ **第 0 步硬闸门**：先验证 HF 能否加载 `NemotronHForCausalLM` + PEFT 能否注入 LoRA。本机实测：torch 2.8.0+cu129 / 224 核 / 2015GB(可用~210GB)。
+
 > 🔴 **用户令 · 2026-12-16 09:4x（最高优先）**：「安排 data：1）确认自己的 MCP cimi 依然健康；2）下载 Unsloth DeepSeek-V4.1-1214 的 1-bit 量化版本；3）测试在本机用 CPU 推理的速度。」
 >
 > **① 确认 MCP cimi 健康**（工具 = `cimi_search` / `cimi_fetch`，属于 eda_fastmcp SSE MCP）
@@ -92,10 +96,10 @@ WAITING: 0
 > 📦 §2026-12-06 21:3x（部署 120-shard cursor JSON）✅ 完成；§2026-12-06 用户三问已答；§2026-12-02 用户令三项放行 ✅；§2026-11-30 用户令（D1+D2 计划书维护）→ 详情均归档 ARCHIVE/daily。
 
 ```
-PHASE:        用户令 09:4x ✅ 全部交付（cimi 健康 / 1-bit 233GB 下载完成 / CPU 测速 0.8/0.4 t/s）；S3 分词仍暂停（第827轮巡检，状态无变化）
-  已完成:       cimi MCP 健康(cimi_search ✅ / cimi_fetch ✅) · 1-bit UD-IQ1_S 下载完成(≈233GB·0 .incomplete) · llama.cpp CPU 测速完成(prompt 0.8/gen 0.4 t/s·峰值RSS 28.6GB) · S3 调研报告 · D1+D2全部完成 · S3部分分词(4源~473.3B/1.5T=31.5%) · 本线模型切 deepseek-v4-pro-cloud · ops relay v2 健康(PID 693857)
-    当前动作:     Dec19(第827轮) 例行巡检（S2 ckpt 534000 / next 536k）。S2 训练健康(pretrain_launcher ×43 活)；ops relay v2 PID 693857 ppid=1 健康(单实例, etime 2-13:05)；1-bit 下载完好(UD-IQ1_S·0 .incomplete·du=217G)；inbox mtime Dec12 未变无 data 新令(仍 RUN_ID 366)；S3 分词 0 进程仍暂停(等 S2 完成 ~2027-01-03)。git HEAD==origin/main(15a81f0829) 0 ahead/0 behind，data 线文件无脏，共享树他线在途改动(posttrain/vision/harness，不碰)。
-    下一步:       无立即任务。S3 分词等 S2 训练完成(~2027-01-03)后恢复；等待新 ops 令。WAITING:0(60s 短睡)。
+PHASE:        用户令 12-19 ✅ 已交付（CPU 微调 Baize-2B 工具调研 → run/data/cpu_finetune_tools_survey_20261219.md）；S3 分词仍暂停（第827轮）
+  已完成:       cimi MCP 健康 · 1-bit UD-IQ1_S 下载完成(≈233GB·0 .incomplete) · llama.cpp CPU 测速完成(0.8/0.4 t/s) · S3 调研报告 · D1+D2全部完成 · S3部分分词(4源~473.3B/1.5T=31.5%) · 模型切 deepseek-v4-pro-cloud · **CPU 微调 Baize-2B 工具调研 12-19 交付** · ops relay v2 健康(PID 693857)
+    当前动作:     Dec19(第827轮) 完成 12-19 用户令（CPU 微调工具调研，5 条 cimi_search 记账 + 落盘 .md）。同时例行巡检：S2 ckpt 534000 / next 536k，训练健康(pretrain_launcher ×43)；ops relay v2 PID 693857 ppid=1 健康；1-bit 完好；inbox Dec12 未变；S3 分词 0 进程暂停(等 S2 ~2027-01-03)；disk /nas_inference 40% /nas_user 81% /nas_train 90%。
+    下一步:       无立即任务。可选：验证「第 0 步硬闸门」= HF 能否加载 NemotronHForCausalLM + PEFT 注入 LoRA（CPU 冒烟，nice19，不占 GPU）；S3 分词等 S2 完成后恢复。WAITING:0(60s 短睡)。
                           阻塞:         无（S3 暂停属等 S2 完成的排期等待，非本线异步任务 running，故 WAITING:0）。
  ERROR_COUNT:  0
 ```
