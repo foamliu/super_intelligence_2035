@@ -1,0 +1,39 @@
+% Shared packages; leave publisher font sizes and page geometry unchanged.
+\usepackage{amsmath}
+\ifIEEEFormat
+  \usepackage{amssymb}
+  \usepackage{cite}
+  \usepackage[hidelinks]{hyperref}
+  \bibliographystyle{IEEEtran}
+  \setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+  \setlength{\dbltextfloatsep}{8pt plus 2pt minus 2pt}
+  \setlength{\floatsep}{6pt plus 2pt minus 1pt}
+  \setlength{\dblfloatsep}{6pt plus 2pt minus 1pt}
+  \setlength{\intextsep}{7pt plus 2pt minus 1pt}
+  \setlength{\abovecaptionskip}{4pt}
+  \setlength{\belowcaptionskip}{1pt}
+\else
+  % acmart already loads hyperref and its own math/font setup.
+  \settopmatter{printacmref=false,printccs=false}
+  \setcopyright{none}
+  \acmConference{}{}{}
+  \acmBooktitle{}
+  \acmDOI{}
+  \acmISBN{}
+  \acmYear{}
+  \copyrightyear{}
+  \acmPrice{}
+  \bibliographystyle{ACM-Reference-Format}
+  \citestyle{acmnumeric}
+\fi
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\hypersetup{hidelinks}
+
+\newcommand{\ours}{EDAGoat}
+\newcommand{\draftplaceholder}[1]{\textcolor{red!65!black}{[TBD: #1]}}
+\newcommand{\resultpending}[1]{\textcolor{red!65!black}{[TBD\_RESULT: \nolinkurl{#1}]}}
+% Compact table marker; #1 is the unique result key retained in the TeX source.
+\newcommand{\resultcell}[1]{\textcolor{red!65!black}{\textsf{TBD}}}

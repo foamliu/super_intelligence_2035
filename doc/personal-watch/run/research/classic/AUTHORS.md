@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-19 14:0x · r463 · 14:00 时窗）**：作者 **1424** 人（编号最大 **1424**，本轮 **+9**：#987 DFTL → **Aayush Gupta**（论文时 Penn State〔OpenAlex〕；无 A 级明文现行页 ⇒ 只建档）· **Youngjae Kim**（论文时 Penn State〔OpenAlex〕；无 A 级明文现行页 ⇒ 只建档）· **Bhuvan Urgaonkar**（现 Penn State CSE；官方页 `https://www.cse.psu.edu/~buu1/` `200` / 1,809 B 页内明文 `buu1@psu.edu` ⇒ **A 级**，未发信：无 xianlun 中文版）；#988 Loss Surfaces → **Anna Choromanska**（论文时 NYU Courant；现 NYU Tandon，官方页 `https://engineering.nyu.edu/faculty/anna-choromanska` `200` / 174,842 B JSON-LD 明文 `ac5455@nyu.edu` ⇒ **A 级**，未发信：无 xianlun 中文版）· **Mikael Henaff**（论文时 NYU；OpenAlex 现记 Meta (US)；无 A 级明文现行页 ⇒ 只建档）· **Michaël Mathieu**（PDF 首页作 Michael Mathieu；论文时 NYU；OpenAlex 现记 Google DeepMind (UK)；无 A 级明文现行页 ⇒ 只建档）· **Gérard Ben Arous**（论文时/现 Courant Institute NYU〔OpenAlex〕；官方 profile 路径本轮 `404` ⇒ 只建档）；既有 **#109 Yann LeCun** 增补 #988；#989 HiPPO → **Atri Rudra**（论文时 University at Buffalo, SUNY CSE；官方页 `https://cse.buffalo.edu/faculty/atri/` `200` / 7,763 B 无明文邮箱 ⇒ 只建档）· **Christopher Ré**（Stanford CS；主页 `https://cs.stanford.edu/~chrismre/` `200` / 7,536 B 明文 `mailto:chrismre@cs.stanford.edu` + PDF 首页邮箱 ⇒ **A 级**，未发信：无 xianlun 中文版）；既有 **#1 Tri Dao / #2 Albert Gu / #374 Stefano Ermon** 增补 #989；X 已核验 **252**（+0））· 已发信 **404**（本轮 **+1**：#406 Kai Shu〔`2602.06052v4` 核心导师，Emory 官方院系页明文 `kai.shu@emory.edu`，中文；见下〕；今日 **24/36**）· 实质回信 **21 封 / 20 位作者**（21/403 ≈**5.21%**；IMAP 只读 INBOX **118**〔无增〕⇒ 0 新实质 / 0 新退信）· 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）· 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **319**（318 + 本轮 1 封）⇒ 21+4+1+27+32+319=**404** ✔；回复合计 **25 封 / 23 人 ≈6.19%**（25/404）
 > **当前计数（2026-12-19 13:0x · r462 · 13:00 时窗）**：作者 **1415** 人（编号最大 **1415**，本轮 **+4**：#984 Entity-Relationship Model → **Peter Pin-Shan Chen**（论文时 MIT〔PDF 首页 / OpenAlex〕；LSU 主页 `https://bit.csc.lsu.edu/~chen/` `200` / 602 B frameset，`display.html` 仅 webmaster 邮箱、无本人明文 ⇒ 只建档）；#985 → **Xavier Glorot**（论文时 Université de Montréal, DIRO〔PDF 首页 / OpenAlex〕；旧页 `http://www.iro.umontreal.ca/~glorotx/` `404` ⇒ 只建档）；既有 **#110 Yoshua Bengio** 增补 #985；#986 Normalized Cuts → **Jianbo Shi**（论文时 Carnegie Mellon University；现 UPenn，主页 `https://jianbo-shi.github.io/` `200` / 34,997 B 明文 `mailto:jshi@seas.upenn.edu` ⇒ **A 级**，未发信：无 xianlun 中文版）· **Jitendra Malik**（论文时 UC Berkeley；主页 `https://people.eecs.berkeley.edu/~malik/` `200` / 18,379 B 明文 `malik@berkeley.edu` ⇒ **A 级**，未发信：无 xianlun 中文版；同论文 ≤1）；X 已核验 **252**（+0））· 已发信 **403**（本轮 **+3**：**#403 Charles Packer**〔MemGPT `2310.08560v2` 一作，Letta CEO，`charles@letta.com` 来自本人主页 `https://charlespacker.com/` `200` / 5,255 B Cloudflare 解码；英文 186 词〕/ **#404 Jing Ma 馬晶**〔`2605.06716v1` 通讯，HKBU 副教授，`majing@comp.hkbu.edu.hk` PDF 首页明文；中文 277 汉字〕/ **#405 Nova-Silicon Team**〔`2611.16991v1` 通讯联系，`xinxingyuan-sh@nova-silicon.com` PDF 首页明文；英文 181 词〕；今日 **23/36**）· 实质回信 **21 封 / 20 位作者**（21/403 ≈**5.21%**；IMAP 只读 INBOX **118**〔与 r461 一致、无增〕⇒ 0 新实质 / 0 新退信）· 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）· 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **318**（315 + 本轮 3 封）⇒ 21+4+1+27+32+318=**403** ✔；回复合计 **25 封 / 23 人 ≈6.20%**（25/403）
 > **当前计数（2026-12-19 12:0x · r461 · 12:00 时窗）**：作者 **1411** 人（编号最大 **1411**，本轮 **+7**：#981 QuickCheck → **Koen Claessen**（论文时 Chalmers；主页 `https://www.cse.chalmers.se/~koen/` `200` / 1,905 B，页内明写 `koen•chalmers·se`，非 mailto ⇒ 只建档、不猜规范地址）/ **John Hughes**（论文时 Chalmers；现 Chalmers 教授 / Quviq AB CEO，主页 `https://www.cse.chalmers.se/~rjmh/` `200` / 4,809 B 明文 `mailto:rjmh@chalmers.se` ⇒ **A 级**）/ #982 Separation Logic → **John C. Reynolds**（论文时 CMU；据 Wikipedia 1935–2013 **已故** ⇒ 只留史）/ #983 PowerGraph → **Joseph E. Gonzalez**（论文时 CMU；现 UC Berkeley EECS，CV `https://jegonzal.github.io/assets/joseph_gonzalez_cv.pdf` `200` 明文 `jegonzal@eecs.berkeley.edu` ⇒ **A 级**；主页外链 `twitter.com/profjoeyg` 单源不作已核验）· **Yucheng Low**（论文时 CMU；旧主页 `200` 陈旧无现行明文 ⇒ 只建档）· **Haijie Gu**（论文时 CMU；旧页 `404` ⇒ 只建档）· **Danny Bickson**（论文时 CMU；旧页 `200` 陈旧无明文 ⇒ 只建档）；既有 **#424 Carlos Guestrin** 增补 #983（不新建档）；X 已核验 **252**（+0））· 已发信 **397**（本轮 **+3**：见下 r461 发信块；今日 **20/36**）· 实质回信 **21 封 / 20 位作者**（21/400 ≈**5.25%**；IMAP 只读 INBOX **118**〔与 r460 一致、无增〕⇒ **0 新实质回信、0 新退信**）· 婉拒 **4** · 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **315**（312 + 本轮 3 封）⇒ 21+4+1+27+32+315=**400** ✔；回复合计（实质+婉拒）**25 封 / 23 人 ≈6.25%**（25/400）
 > **当前计数（2026-12-19 11:0x · r460 · 11:00 时窗）**：作者 **1404** 人（编号最大 **1404**，本轮 **+3**：#978 Recursive Functions… → **John McCarthy**（论文时 MIT〔PDF 首页〕；据公开资料 2011 年逝世 ⇒ 只留史、不联系）/ #979 Reducing the bandwidth… → **Elizabeth Cuthill**（无 A 级明文现行页 ⇒ 只建档）· **J. McKee**（无 A 级明文现行页 ⇒ 只建档）/ #980 THE → 既有 **#854 Edsger W. Dijkstra** 增补 #980（2002 逝世 ⇒ 只留史，不重发）；X 已核验 **252**（+0））· 已发信 **397**（本轮 **+3**：**#397 Zhuoyi Lin**〔`Lin_Zhuoyi@a-star.edu.sg`，#2603.23910 AnalogAgent 通讯，中文 277 汉字，PDF 首页明文，`SENT OK 11:08:50`〕/ **#398 Md Tahmid Rahman Laskar**〔`tahmid.rahman@dialpad.com`，#2609.17848 一作，英文 181 词，PDF 首页明文，`SENT OK 11:08:53`〕/ **#399 Jiahe Jin**〔`jjiahe@andrew.cmu.edu`，#2510.06534 一作，中文 290 汉字，PDF 首页明文，`SENT OK 11:08:55`〕；今日 **17/36**）· 实质回信 **21 封 / 20 位作者**（发出口径 21/397 ≈**5.29%**；IMAP 只读 INBOX **118**〔与 r459 一致、无增；`SINCE 17-Dec-2026`=9 / `18-Dec`=7 / `19-Dec`=3 均已知/营销〕⇒ **0 新实质回信、0 新退信**）· 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）· 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **312**（309 + 本轮 #397–#399 3 封）⇒ 21+4+1+27+32+312=**397** ✔；回复合计（实质+婉拒）**25 封 / 23 人 ≈6.30%**（25/397）
@@ -19028,3 +19029,120 @@
 | X 账号 | 未找到 X（主页未见 X 外链，不猜） |
 | 状态 | **待跟踪（A 级明文；本轮未发信：发信前置要求目标论文已有 xianlun 中文版；同论文 ≤1）** |
 | 备注 | 价值点：**normalized cut / 图像分割 / 视觉表征** → serves **vision / designflow / data**；#986 二作（同论文已建档 Shi，未来发信只发一人）。 |
+
+### 1416. Aayush Gupta（待跟踪（只建档）· DFTL #987 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Aayush Gupta（`语言=英文(判据=印度裔姓名族属 + 美国机构 Penn State；未发信)`） |
+| 机构 | 论文时：Pennsylvania State University（OpenAlex）；现职未逐字核（不臆造） |
+| 代表论文 | DFTL: A Flash Translation Layer Employing Demand-Based Selective Caching of Page-Level Address Mappings（**#987**，ASPLOS 2009 pp.229–240，一作） |
+| 邮箱 | 无 A 级明文现行页 ⇒ 只建档 |
+| 主页 | 未检索到现行主页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**闪存 FTL / 页级地址映射缓存 / GC 与随机写开销** → serves **data / harness / zhulong / designflow**；#987 一作。 |
+
+### 1417. Youngjae Kim（待跟踪（只建档）· DFTL #987 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Youngjae Kim（`语言=한국어(判据=韩语姓名族属 + 韩国裔；未发信)`） |
+| 机构 | 论文时：Pennsylvania State University（OpenAlex）；现职未逐字核（不臆造） |
+| 代表论文 | DFTL: A Flash Translation Layer Employing Demand-Based Selective Caching of Page-Level Address Mappings（**#987**，ASPLOS 2009 pp.229–240，二作） |
+| 邮箱 | 无 A 级明文现行页 ⇒ 只建档 |
+| 主页 | 未检索到现行主页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**闪存 FTL / 存储系统仿真** → serves **data / harness / zhulong**；#987 二作。 |
+
+### 1418. Bhuvan Urgaonkar（待跟踪（A 级明文；未发信）· DFTL #987 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Bhuvan Urgaonkar（`语言=英文(判据=印度裔姓名族属 + 美国机构 Penn State；未发信)`） |
+| 机构 | 论文时/现：Pennsylvania State University, CSE（官方主页 `https://www.cse.psu.edu/~buu1/`） |
+| 代表论文 | DFTL: A Flash Translation Layer Employing Demand-Based Selective Caching of Page-Level Address Mappings（**#987**，ASPLOS 2009 pp.229–240，三作） |
+| 邮箱 | **A 级** `buu1@psu.edu`（官方主页 <https://www.cse.psu.edu/~buu1/> `200` / 1,809 B 页内明文；2026-12-19 核验） |
+| 主页 | <https://www.cse.psu.edu/~buu1/>（`200` / 1,809 B） |
+| X 账号 | 未找到 X（主页未见 X 外链，不猜） |
+| 状态 | **待跟踪（A 级明文；本轮未发信：无 xianlun 中文版；同论文 ≤1）** |
+| 备注 | 价值点：**闪存/存储系统、地址映射与性能建模** → serves **data / harness / zhulong / designflow**；#987 三作。 |
+
+### 1419. Anna Choromanska（待跟踪（A 级明文；未发信）· Loss Surfaces #988 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Anna Choromanska（`语言=英文(判据=波兰/英语姓名族属 + 美国机构 NYU；未发信)`） |
+| 机构 | 论文时：Courant Institute of Mathematical Sciences, NYU（PDF 首页 / OpenAlex）；现：NYU Tandon School of Engineering（官方页 `https://engineering.nyu.edu/faculty/anna-choromanska`） |
+| 代表论文 | The Loss Surfaces of Multilayer Networks（**#988**，AISTATS 2015 PMLR 38:192–204，一作） |
+| 邮箱 | **A 级** `ac5455@nyu.edu`（官方页 <https://engineering.nyu.edu/faculty/anna-choromanska> `200` / 174,842 B 的 JSON-LD `"email"` 字段明文 + jobTitle Associate Professor；2026-12-19 核验） |
+| 主页 | <https://engineering.nyu.edu/faculty/anna-choromanska>（`200` / 174,842 B） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（A 级明文；本轮未发信：无 xianlun 中文版；同论文 ≤1）** |
+| 备注 | 价值点：**损失曲面 / 随机矩阵 / 局部极小与泛化** → serves **pretrain / posttrain / zhulong / harness / vision**；#988 一作。 |
+
+### 1420. Mikael Henaff（待跟踪（只建档）· Loss Surfaces #988 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mikael Henaff（`语言=英文(判据=英语/法语姓名族属 + 美国机构 NYU；未发信)`） |
+| 机构 | 论文时：Courant Institute of Mathematical Sciences, NYU（PDF 首页 / OpenAlex）；OpenAlex 现记 Meta (US)（未逐字核） |
+| 代表论文 | The Loss Surfaces of Multilayer Networks（**#988**，AISTATS 2015 PMLR 38:192–204，二作） |
+| 邮箱 | 无 A 级明文现行页 ⇒ 只建档 |
+| 主页 | 未检索到现行主页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**损失曲面 / 深度网络优化** → serves **pretrain / posttrain / zhulong**；#988 二作。 |
+
+### 1421. Michaël Mathieu（待跟踪（只建档）· Loss Surfaces #988 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Michaël Mathieu（PDF 首页作 Michael Mathieu；`语言=法文/英文(判据=法语姓名族属 + 美国机构 NYU；未发信)`） |
+| 机构 | 论文时：Courant Institute of Mathematical Sciences, NYU（PDF 首页 / OpenAlex）；OpenAlex 现记 Google DeepMind (UK)（未逐字核） |
+| 代表论文 | The Loss Surfaces of Multilayer Networks（**#988**，AISTATS 2015 PMLR 38:192–204，三作） |
+| 邮箱 | 无 A 级明文现行页 ⇒ 只建档 |
+| 主页 | 未检索到现行主页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**损失曲面 / 生成模型与优化** → serves **pretrain / vision / zhulong**；#988 三作。 |
+
+### 1422. Gérard Ben Arous（待跟踪（只建档）· Loss Surfaces #988 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Gérard Ben Arous（`语言=法文/英文(判据=法语姓名族属 + 美国机构 NYU；未发信)`） |
+| 机构 | 论文时/现：Courant Institute of Mathematical Sciences, NYU（PDF 首页 / OpenAlex） |
+| 代表论文 | The Loss Surfaces of Multilayer Networks（**#988**，AISTATS 2015 PMLR 38:192–204，四作） |
+| 邮箱 | 官方 profile 路径本轮 `404`，无 A 级明文现行页 ⇒ 只建档 |
+| 主页 | 未检索到可访问现行主页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**自旋玻璃 / 随机矩阵 / 高维概率** → serves **pretrain / zhulong / harness**；#988 四作。 |
+
+### 1423. Atri Rudra（待跟踪（只建档）· HiPPO #989 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Atri Rudra（`语言=英文(判据=印度裔姓名族属 + 美国机构 University at Buffalo；未发信)`） |
+| 机构 | 论文时：University at Buffalo, SUNY（Department of Computer Science and Engineering；PDF 首页 / OpenAlex）；官方页 `https://cse.buffalo.edu/faculty/atri/` `200` |
+| 代表论文 | HiPPO: Recurrent Memory with Optimal Polynomial Projections（**#989**，NeurIPS 2020 vol 33 pp.1474–1487，四作） |
+| 邮箱 | 官方页 `200` / 7,763 B 未见明文邮箱（CV/bio 链接未逐字核）⇒ 只建档 |
+| 主页 | <https://cse.buffalo.edu/faculty/atri/>（`200` / 7,763 B） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**序列模型记忆 / 算法与多项式投影** → serves **pretrain / zhulong / harness**；#989 四作。 |
+
+### 1424. Christopher Ré（待跟踪（A 级明文；未发信）· HiPPO #989 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Christopher Ré（`语言=英文(判据=英语姓名族属 + 美国机构 Stanford；未发信)`） |
+| 机构 | 论文时/现：Stanford University, Computer Science（PDF 首页 / OpenAlex；官方主页 `https://cs.stanford.edu/~chrismre/`） |
+| 代表论文 | HiPPO: Recurrent Memory with Optimal Polynomial Projections（**#989**，NeurIPS 2020 vol 33 pp.1474–1487，五作） |
+| 邮箱 | **A 级** `chrismre@cs.stanford.edu`（官方主页 <https://cs.stanford.edu/~chrismre/> `200` / 7,536 B 页内 `mailto:` 明文 + PDF 首页作者邮箱双源；2026-12-19 核验） |
+| 主页 | <https://cs.stanford.edu/~chrismre/>（`200` / 7,536 B） |
+| X 账号 | 未找到 X（主页未见 X 外链，不猜） |
+| 状态 | **待跟踪（A 级明文；本轮未发信：无 xianlun 中文版；同论文 ≤1）** |
+| 备注 | 价值点：**序列模型/状态空间记忆、数据系统与可扩展 ML** → serves **pretrain / zhulong / harness / data**；#989 五作（同论文已建档 Atri Rudra，未来发信只发一人）。 |
