@@ -4,10 +4,9 @@
   "draft": "dspark-DeepSeek-V4.1-Flash-1214-Q8_0",
   "server": "llama.cpp build-ggml, ngl27 ncmoe10 + DSpark spec + q8kv + numa + mmap+mlock",
   "machine": "10.252.32.17",
-  "timestamp": "2026-12-19 10:40:35",
-  "l2_avg": 0.695,
+  "timestamp": "2026-12-19 12:32:40",
+  "l2_avg": 0.5933333333333333,
   "l2_scores": {
-    "gsm8k": 1.0,
     "humaneval": 0.71,
     "mbpp": 0.48,
     "mmlu": 0.59

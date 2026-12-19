@@ -1,5 +1,15 @@
  WAITING: 0
 
+> 🚀 opencode session 2026-12-19 12:3x · **DS-V4.1 1-bit 评测清理 + 数据完整性修复 + 干净编排**：
+> **① 吞吐最高（答用户）**：ggml-org 全优化（ngl27 ncmoe10 + DSpark spec + q8kv + numa + mmap+mlock）= **15.0–15.6 gen tok/s**（vision 现有权限实测，无需 sudo）；ik_llama.cpp = 9.5。
+> **② 评测状态（已清理重复/陈旧进程，修复假数据）**：
+> - **数据完整性修复**：发现 gsm8k results.json 是 08:21 的 **2 题 smoke（limit:2, acc=1.0=2/2）**，被当真结果报进 summary/report。**已删除假数据**，summary 现如实反映 3/6 完成。另发现 `wait_combined_large_then_l2.sh`（posttrain SFT 编排，PID 3187018）在重复 spawn vision 的 l2_openai_adapter（gsm8k/math/bbh 各 2 个 dup proc），`finalize_dsv41_eval.sh` 等死 PID 且会跑 broken `swebench_direct_v2.py`（DSML token 污染）。**全部已 kill**。
+> - **L2 六集**（3/6 done，同口径 limit=100 temp=0）：humaneval=**71.0%** ✅ · mbpp=**48.0%** ✅ · mmlu=**59.0%** ✅ · gsm8k=**pending**（smoke 作废，待重跑）· math=**pending**（run_remaining 被 kill@54/100，dup proc 已清，待重跑）· bbh=**running**（boolean_expressions ~17/100，PID 3483685，~25s/q）。
+> - **SWE-bench Verified Mini**（50 题 = Verified 500 前 50，官方 Mini 定义待核）：cline agent 路径，之前 3 题（全 no_patch）被 kill；broken `results_direct`（DSML token 当 patch）已删。**pending**，待 L2 完成后重跑。Docker 可用 ✅。
+> - **编排**：`/tmp/opencode/vision_dsv41_orchestrate.sh`（PID 3490929）= 等 bbh → gsm8k(100) → math(100) → interim report → swebench(50,cline) → final report。单线串行，无 dup。
+> - **产出**：`reports/report_dsv41_1bit_eval_zh.html`（interim 3/6 L2）+ `reports/dsv41_1bit_eval_summary.json`（interim，l2_avg=0.593 over 3 tasks，swebench=pending）。
+> - **环境**：llama-server PID 3338842 port 8188（全优化配置），load ~197（posttrain SFT GPU4-5 98%），GPU6+7=44GB。MCP 健康 ✅。全部旧活跃令仍 ✅。**WAITING: 0**。
+
 > **[posttrain 代查 12-19 08:37]** 回用户令「vision 是否挂了/能否推送/.17 ops 中继」：**vision = 活着且在干活**（loop PID 2121613，cline session 自 06:38 跑 ~2h 做 DS-V4.1 1-bit L2 六集，3 个 l2_openai_adapter 后台 proc 活，GPU6-7=44GB；非挂/非 Forbidden）；**能推送**（`c19423827f`/`7b946f95e1`/`75b388ce6a` 均在 HEAD）；**.17 ops relay 健康**（PID 3859513）。08:00 auto-commit 回滚已由 ops 08:02 恢复。根因=vision auto-commit 旧副本没 pull 覆盖（建议 auto-commit 前 `git fetch && git checkout origin/main -- <白名单>`）。详见 `MEMORY_POSTTRAIN.md` 顶 08:37 行 + `daily-memories-posttrain/2026-12-19.md`。
 
 > 🔴 **用户令 · 2026-12-19（最新 · 最高优先）· 用 DeepSeek-V4.1 1-bit 跑 L2 六集 + SWE-bench Verified Mini 评测**（详见 `BAIZE_VISION_TASK.md` 顶部）：
