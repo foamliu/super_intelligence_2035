@@ -495,5 +495,21 @@
     "resolved": true,
     "eval_rc": 0,
     "status": "resolved"
+  },
+  {
+    "instance_id": "sphinx-doc__sphinx-7985",
+    "repo": "sphinx-doc/sphinx",
+    "base_commit": "f30284ef926ebaf04b176f21b421e2dffc679792",
+    "start_time": "2026-12-20 01:22:25",
+    "predict_wall_s": 1653.4,
+    "predict_rc": 0,
+    "predict_timed_out": false,
+    "patch_bytes": 2108,
+    "stdout_tail": "ified the edited module compiles, `git diff --check` passes, and a direct execution harness exercising the real builder's check/result pipeline confirmed: existing local file -> working, missing local",
+    "stderr_tail": "",
+    "resolved": false,
+    "eval_rc": 0,
+    "status": "failed",
+    "failure_reason": "tests failed"
   }
 ]
