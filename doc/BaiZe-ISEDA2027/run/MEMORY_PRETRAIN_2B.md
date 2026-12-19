@@ -6,7 +6,7 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（12:06·12-19·例行巡检·无新令·12-16 令闭环）**：训练健康——`pretrain_launcher.py`(mamba2/700k iters/flash/blockwise FP8) 16 卡全活·ckpt **536000**✅(latest_checkpointed_iteration.txt=536000·11:12 落盘)·next **538000≈13:0x**·评测点 **540k**(532/534/536/538k 不评)·530k L1 59.50% / L2 18.67%。进程全活：**relay v2 693857 ppid=1 etime 2d17h 健康**(ops_relay_v2.sh·state=.last_run_id.12/.17=366·无 push FAILED)·**data loop 520833 ppid=1 etime 1d23h 活跃**(deepseek-v4-pro-cloud·wake868 刚提交无 Forbidden)·L1 autoq 1288663·L2 autoq 2611414(sleep 等 540k)。inbox RUN_ID=366 mtime 12-12 08:55 未变·无新令·git HEAD==origin/main dd4e47f6f2 0 ahead/0 behind。共享树他线在途改动(posttrain/vision/harness/l2_eval 不碰)。🚫只 add 本线白名单。
+> 📋 **心跳（12:16·12-19·例行巡检·无新令·12-16 令闭环）**：训练健康——`pretrain_launcher.py`(mamba2/700k iters/flash/blockwise FP8) 全活·`.12` 8 卡 util 78–100% / ~75GB·master log Step Time ≈7.9–8.2s / ~890–920 TFLOP/s（30s 实测新行持续落盘）·0 NaN·0 skip。ckpt **536000**✅(latest_checkpointed_iteration.txt=536000·11:12 落盘)·iter ≈ **536.5k**(worker log 末条 535840@10:51 loss=1.470·save 536000 完成)·next **538000≈15:3x**(7.9s/step×2000)·评测点 **540k**(532/534/536/538k 不评)·530k L1 59.50% / L2 18.67%。进程全活：**relay v2 693857 ppid=1 健康**(ops_relay_v2.sh·state=.last_run_id.12/.17=366·无 push FAILED)·**data loop 520833 活跃**(deepseek-v4-pro-cloud·wake869 无 Forbidden·commit b4abe033bb)·L1 autoq 1288663·L2 autoq 2611414(skip 已评·sleep 等 540k)。inbox RUN_ID=366 mtime 12-12 08:55 未变·无新令·git HEAD==origin/main **efebd7f8b6** 0 ahead/0 behind。共享树他线在途改动(posttrain/vision/harness/l2_eval 不碰)。🚫只 add 本线白名单。
 
 > 📦 07:27~02:33 12-19 心跳已归档（~40 轮例行巡检·无新令·训练 532k→534k 健康·relay v2 / data loop deepseek / L1+L2 两 autoqueue 均健康·12-16 令三件套已闭环）→ daily-memories/2026-12-19.md
 
