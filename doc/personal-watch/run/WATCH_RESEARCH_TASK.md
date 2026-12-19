@@ -172,6 +172,23 @@
 
 ## 🔧 运维指令区（OPERATOR NOTES）— 每次唤醒必须先读本区
 
+### 🟥 用户令 · 2026-12-19（唤醒 1h 一次 + 每日发信 ×3 + 拒绝名单 + 回信论文中文版 / 中文旁注） · 用户直令 · 最高优先
+
+> **六件事，逐条照做。**
+
+1. **唤醒节律 = 每 1 小时**（原每 3 小时 × 8 次/天 → 现在 **24 时窗/天**：`0,1,2,...,23`）。
+   `watch_research_loop.sh` 的 `SCHEDULE_HOURS` 已改（运维已部署）。▶ 每轮**当轮做满**，别留碎活。
+2. **每日发信上限 ×3**：**12 → 36 封/天**（每轮 ≤3 封不变）。见 `RESEARCH_MAIL_SPEC.md` §3。
+3. **拒绝名单：已拒绝过的作者不要再发**（`research/mail/DO_NOT_EMAIL.md`，发信前必查）。
+   命中 -> **该人（任何邮箱 / 任何论文 / 任何机构）一律不发**。
+4. **实质回信的作者 -> 确保其论文已翻译成中文版并上传 `http://xianlun.cn/`**
+   （站点 identifier 用 arXiv 编号，如 `2612.27211v1`；翻译/上 Traditional 流程见 `doc/xianlun_papers/` 台账 `LEDGER.md` ＋ `doc/xianlun_papers/site_patch_2026-12-19/README.md`）。
+5. **把中文的问题与回复（可适当整理/简化）以折叠旁注置于正文右侧**：
+   在线阅读页 `http://xianlun.cn/pdf/<identifier>` 已有右侧「中文旁注」折叠面板（`<details class="note-item">`）。
+   写入方法：向站点 DB `wenyuan.sqlite3` 的 **`paper_notes`** 表插行（`identifier, kind='question'|'reply', lang='zh', anchor, title, body, author, source, sort_order`）—— 见 `site_patch_2026-12-19/README.md`。
+   ▶ 每篇：一个问题旁注（`kind=question`）+ 一个回复旁注（`kind=reply`，中文翻译可整理/简化）。
+6. **回信建档**：每封回信继续落 `research/mail/replies/<ID>.md`；`婉拒/拒绝类的当轮写入`DO_NOT_EMAIL.md`。
+
 ### 🔴 用户令 · 2026-11-07 10:50（出口变更 + 6 线联动）· 用户直令 · 最高优先
 
 > 用户原话：「把 research 的出口，从给 paul.liu@cxmt.com 发邮件，改成生成论文观察日报 HTML；并在 pretrain/vision/harness/data/zhulong/designflow 的任务书中常驻一个指向 research 日报的路径链接。」
