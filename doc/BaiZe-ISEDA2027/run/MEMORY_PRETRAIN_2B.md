@@ -6,7 +6,7 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（14:55·12-19·例行巡检·无新令·12-16 令闭环）**：训练健康——worker log 末行 iter **537150/700000**（@13:47:27·step 8.15s·lm loss 1.4886·grad norm 0.107·lr 1e-3 WSD·**0 skip·0 nan**·迭代行批量 flush，推算现 ~537650）·master log **14:53:45 仍活跃 flush**（Step Time 8.16–8.34s·870–888 TFLOP/s/GPU）。`.12` 8 GPU 全活 **100%** ~75GB/卡。ckpt **536000**✅（latest_checkpointed_iteration.txt=536000·iter_0536000·hf_iter 最新 530000）·下个 538000≈15:0x·评测点 540k。进程全活：train.sh 1987411·torchrun rank0 2003902（master 10.239.2.12=node_rank0·etime 12d）·relay v2 **693857** ppid=1 健康（ops_relay_v2.sh·etime 2d19h·14:28 一次 git fetch `Bus error` 瞬时错误、poll 20s 自愈）·data loop **520833** ppid=1 健康（deepseek-v4-pro-cloud ✅ 非 glm-5.2·无 Forbidden）·L1 autoq 1288663·L2 autoq 2611414（均 sleep 等 540k）。git ahead/behind=0/0·无 staged 文件。12-16 令三件套闭环✅。inbox RUN_ID=366 mtime 12-12 08:55 未变·无新令。
+> 📋 **心跳（15:0x·12-19·例行巡检·无新令·12-16 令闭环）**：训练健康——worker log 末行 iter **537150/700000**（@13:47:27·step 8.15s·lr 1e-3 WSD·迭代行批量 flush，推算 ~537680）·master log 14:58 活跃 flush（Step Time 7.95–8.34s·870–912 TFLOP/s/GPU）·`.12` 8 GPU 全活 ~75GB/卡。ckpt **536000**✅（iter_0536000@11:12·latest=536000）·下个 538000≈15:4x·评测点 540k·530k L1 59.50%/L2 18.67%。进程全活：train.sh 1987411（etime 12d09h）·torchrun rank0 2003902（master 10.239.2.12=node_rank0）·relay v2 693857 ppid=1（etime 2d20h）·data loop 520833 ppid=1（deepseek-v4-pro-cloud✅·14:58 心跳正常无 Forbidden）·L1 autoq 1288663·L2 autoq 2611414（sleep 等 540k·530k done）。git HEAD==origin/main=a12d9803d9 0/0·无 staged。12-16 令三件套闭环✅。inbox RUN_ID=366 mtime 12-12 08:55 未变·无新令。
 
 > 📦 07:27~02:33 12-19 心跳已归档（~40 轮例行巡检·无新令·训练 532k→534k 健康·relay v2 / data loop deepseek / L1+L2 两 autoqueue 均健康·12-16 令三件套已闭环）→ daily-memories/2026-12-19.md
 
