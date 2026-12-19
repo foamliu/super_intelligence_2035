@@ -313,5 +313,35 @@
     "resolved": true,
     "eval_rc": 0,
     "status": "resolved"
+  },
+  {
+    "instance_id": "django__django-12708",
+    "repo": "django/django",
+    "base_commit": "447980e72ac01da1594dd3373a03ba40b7ee6f80",
+    "start_time": "2026-12-19 20:59:25",
+    "predict_wall_s": 1043.4,
+    "predict_rc": 0,
+    "predict_timed_out": false,
+    "patch_bytes": 839,
+    "stdout_tail": "uction: a model with both `unique_together` and `index_together` on `('pink', 'weight')` initially had both the `_idx` and `_uniq` constraints; after calling `alter_index_together(..., [('pink', 'weig",
+    "stderr_tail": "",
+    "resolved": true,
+    "eval_rc": 0,
+    "status": "resolved"
+  },
+  {
+    "instance_id": "django__django-12713",
+    "repo": "django/django",
+    "base_commit": "5b884d45ac5b76234eca614d90c83b347294c332",
+    "start_time": "2026-12-19 21:18:34",
+    "predict_wall_s": 924.5,
+    "predict_rc": 0,
+    "predict_timed_out": false,
+    "patch_bytes": 1811,
+    "stdout_tail": "s (using temporary stubs for unavailable test dependencies) confirming a custom widget subclass is preserved, default `SelectMultiple` behavior remains intact when no widget is passed, and an explicit",
+    "stderr_tail": "",
+    "resolved": true,
+    "eval_rc": 0,
+    "status": "resolved"
   }
 ]
