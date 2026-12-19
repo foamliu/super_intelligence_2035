@@ -1,0 +1,16 @@
+Gentile Professor Banino,
+
+I am Yang Liu, working on LLM agents (https://foamliu.github.io/). I am adapting your pondering idea to a small 2B model, because in our EDA agent the compute a step deserves depends on the task, not on the input length.
+
+What I keep returning to is the split between the generalized geometric halting distribution p_n = lambda_n * prod_{j<n}(1 - lambda_j) and the KL term to the truncated geometric prior p_G(lambda_p) weighted by beta. Three questions:
+
+1. In a decoder-only transformer with fused attention and batched decoding, per-token halting breaks the fixed-length dense compute. Have you found a coarser-granularity variant (e.g. halting per segment) that keeps the unbiased-gradient advantage over ACT, and how much of it survives in practice?
+
+2. You fix beta = 0.01 and show robustness to lambda_p except lambda_p = 0.9. Over a much longer 2B-scale run, does that KL weight still keep the halting distribution from collapsing, or does it need to be rescaled with depth and width?
+
+3. Can p_n serve as an abstain or uncertainty signal in an agent: did you observe that higher entropy in p_n, or a larger expected number of steps, correlates with lower answer correctness?
+
+Thank you for the paper.
+
+Best regards,
+Yang Liu

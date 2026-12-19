@@ -1,0 +1,14 @@
+丁老师，您好：
+
+我是刘杨，做 LLM agent 方向的研究，主页 https://foamliu.github.io/。
+
+读了你们的《CogVLM》。我们正评估「浅层投影对齐」与「更深融合」在多模态读图上的差别，你们在 attention 与 FFN 层插入 visual expert 的做法给了我们很大启发。
+
+1. visual expert 是插在每一层的 attention 与 FFN，还是只在部分层？层数与参数量对增益的影响（depth vs width）如何？若去掉 FFN 里的 expert，性能会掉多少？
+2. 冻结语言模型、只训 visual expert 时，在需要读图中文字/刻度这类 OCR-heavy 任务（TextVQA、OCRVQA）上，是否比浅层对齐更吃输入分辨率？visual expert 与分辨率如何共同扩展？
+3. 你们报告不牺牲 NLP 性能；视觉指令微调后，纯文本任务（如 MMLU）是否有可测退化？若有，用什么手段（replay / 正则）抑制？
+
+感谢你们开源代码与权重，方便我们对照。
+
+祝好，
+Yang Liu

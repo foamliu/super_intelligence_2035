@@ -1,0 +1,47 @@
+{
+	"version": 1,
+	"allowedTools": [
+		"apply_patch",
+		"ask_followup_question",
+		"editor",
+		"read_files",
+		"get_agent_policy_status",
+		"list_allowed_files",
+		"run_approved_command",
+		"search_codebase",
+		"skills",
+		"submit_and_exit"
+	],
+	"allowedScriptRoots": ["/nasdata/app.e0030544/adhoc_jobs/swebench/runs/pallets__flask-5014/repo"],
+	"readableRoots": [
+		"/nasdata/app.e0030544/adhoc_jobs/swebench/runs/pallets__flask-5014/repo",
+		"/nasdata/app.e0030544/adhoc_jobs/swebench/runs/pallets__flask-5014/venv"
+	],
+	"writableRoots": ["/nasdata/app.e0030544/adhoc_jobs/swebench/runs/pallets__flask-5014/repo"],
+	"profiles": [
+		{
+			"id": "bash-runner",
+			"description": "Execute any .sh file within the repo root",
+			"executable": "/bin/bash",
+			"script": ":dynamic",
+			"sha256": ":dynamic",
+			"cwd": "/nasdata/app.e0030544/adhoc_jobs/swebench/runs/pallets__flask-5014/repo",
+			"args": [],
+			"timeoutMs": 120000,
+			"expectedExecutableOwnerUid": 0,
+			"allowAgentRuntimeUid": true,
+			"allowGroupWritable": true,
+			"notInheritEnv": [],
+			"roles": [],
+			"approvalRequired": false,
+			"forceSha256": false,
+			"dynamic": true,
+			"dynamicFileRoots": ["/nasdata/app.e0030544/adhoc_jobs/swebench/runs/pallets__flask-5014/repo"],
+			"dynamicFileExtensions": [".sh"]
+		}
+	],
+	"audit": {
+		"path": "/nasdata/app.e0030544/adhoc_jobs/swebench/runs/pallets__flask-5014/policy_audit.ndjson",
+		"required": false
+	}
+}

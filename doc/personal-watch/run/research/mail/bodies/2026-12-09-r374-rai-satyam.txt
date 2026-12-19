@@ -1,0 +1,12 @@
+Dear Dr. Rai,
+
+I'm Yang Liu, working on LLM agents and long-context training (homepage: https://foamliu.github.io/). I read "What Learned KV-Cache Compensation Actually Repairs" and found the negative-control framing very useful, especially that joint calibration mostly repairs a document-independent systematic shift.
+
+We are tuning long-context pretraining and KV-cache compression for an agentic setup. I have three questions:
+1) You show layer-by-layer fitting gives no gain while joint calibration helps. Is this gap driven mainly by matching the full-model predictive distribution, or by the shared shift you identify?
+2) Keeping 82-92% of the gain when given another document's statistics: does this imply the learned compensation is essentially a content-independent adapter, and is there any regime where content-aware compensation does beat a statistics-free adapter?
+3) For a compressed-cache agent with many short turns, would you recommend calibrating against full-model predictions online, or is offline joint calibration sufficient?
+
+Thank you for your time.
+Best regards,
+Yang Liu

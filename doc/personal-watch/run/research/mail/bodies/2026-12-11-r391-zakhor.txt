@@ -1,0 +1,18 @@
+Dear Professor Zakhor,
+
+I am Yang Liu, a researcher working on LLM agents and evaluation for chip-design automation; my work is at https://foamliu.github.io/.
+
+I have been reading your 1996 SPIE paper with Cobb and Miloslavsky on a CAD framework for proximity correction. The separation I find useful: an imaging model — SOCS approximation of the Hopkins model plus lookup tables for sparse aerial-image simulation — and an empirically parameterized resist model that turns intensity into edge placement. I am trying to make model-based OPC a verifiable task for EDA agents, so I need to grade a corrected mask without a commercial tool.
+
+Three questions:
+
+1. When the SOCS expansion is truncated and lookup tables are used, how did you bound the aerial-image error, and does that error affect edge placement mainly at two-dimensional corners rather than long edges?
+
+2. How many measured critical-dimension points were needed to calibrate the resist model, and how far does that calibration transfer across defocus and pitch without refitting?
+
+3. For offline grading of an OPC result, which metrics are necessary — edge-placement error at cut lines, process-variation band, mask-rule violations — and which are optional?
+
+Thank you for your time.
+
+Best regards,
+Yang Liu

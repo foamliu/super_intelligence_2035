@@ -1,0 +1,16 @@
+Dear Dr. Zoph,
+
+I am Yang Liu, a researcher studying LLM agents and how data-distribution choices change benchmark comparability (https://foamliu.github.io/).
+
+AutoAugment shaped how I think about augmentation as part of the data distribution rather than a preprocessing detail. Your search space is a policy of sub-policies, each with two operations applied with a probability and magnitude, and one sub-policy is chosen at random per image per mini-batch. Three questions on using it when labeled data is scarce.
+
+First, how much of the gain comes from that per-image random sub-policy selection versus the discovered operations themselves? On a few-thousand-image niche set, would a single fixed sub-policy lose much accuracy?
+
+Second, you show policies transfer across datasets, e.g. the ImageNet-learned policy helping Flowers, Pets and Cars. Would you expect it to transfer to a very different domain such as instrument waveforms, or is searching on the target set necessary?
+
+Third, on ImageNet you reached 83.5% versus the prior 83.1%, and CIFAR-10 error 1.5%. In your experience is most of that from augmentation diversity or from carefully tuned magnitudes, that is, when is a cheap two-scalar search enough?
+
+Thank you for your time.
+
+Best regards,
+Yang Liu

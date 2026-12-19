@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BaiZe-2B 预训练 L2 评测报告（HF transformers · limit=100）</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+body { font-family: -apple-system, "Microsoft YaHei", sans-serif; max-width: 1100px; margin: 0 auto; padding: 20px; background: #f8f9fa; color: #333; }
+h1 { color: #1a1a2e; border-bottom: 3px solid #e94560; padding-bottom: 10px; }
+h2 { color: #16213e; margin-top: 32px; }
+table { border-collapse: collapse; width: 100%; margin: 16px 0; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+th, td { border: 1px solid #ddd; padding: 8px 12px; text-align: center; }
+th { background: #16213e; color: #fff; font-weight: 600; }
+tr:nth-child(even) { background: #f5f5f5; }
+tr:hover { background: #e8f4fd; }
+.note { background: #fff3cd; border-left: 4px solid #ffc107; padding: 10px 16px; margin: 16px 0; border-radius: 4px; }
+.warn { background: #f8d7da; border-left: 4px solid #dc3545; padding: 10px 16px; margin: 16px 0; border-radius: 4px; }
+.info { background: #d1ecf1; border-left: 4px solid #17a2b8; padding: 10px 16px; margin: 16px 0; border-radius: 4px; }
+.chart-container { background: #fff; padding: 20px; border-radius: 8px; margin: 16px 0; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+.metric { display: inline-block; background: #e8f4fd; padding: 2px 8px; border-radius: 4px; font-family: monospace; font-size: 0.9em; }
+.delta-up { color: #28a745; font-weight: bold; }
+.delta-down { color: #dc3545; font-weight: bold; }
+.delta-flat { color: #6c757d; }
+.updated { color: #6c757d; font-size: 0.85em; text-align: right; }
+</style>
+</head>
+<body>
+
+<h1>BaiZe-2B 预训练 L2 评测报告</h1>
+<p class="updated">最后更新：2026-12-10 09:00 · 自动生成</p>
+
+<div class="info">
+<b>评测口径</b>：HF transformers 直跑（非 llama.cpp，因 SSM 生成 bug）· CPU-only（CUDA_VISIBLE_DEVICES="" · nice -n 19）·
+limit=100 · 串行单 ckpt · 与 L1 同节奏（每 10k step 一次）。
+<br><b>六集</b>：GSM8K / MATH(hendrycks_math_algebra) / HumanEval / MBPP / BBH(boolean_expressions) / MMLU。
+<br><b>数据来源</b>：<code>nemo_experiments/baize2b/lm_eval_results/hf_iter_*_l2/l2_summary.json</code>
+</div>
+
+<h2>1. L2 六集评测结果总表</h2>
+<table>
+<tr>
+  <th>Checkpoint</th>
+  <th>GSM8K</th>
+  <th>MATH</th>
+  <th>HumanEval</th>
+  <th>MBPP</th>
+  <th>BBH</th>
+  <th>MMLU</th>
+  <th><b>L2 Avg</b></th>
+  <th>limit</th>
+</tr>
+<tr>
+  <td><b>160k</b>（基线·小样本）</td>
+  <td>10.0%</td>
+  <td>0.0%</td>
+  <td>15.0%</td>
+  <td>5.0%</td>
+  <td>3.3%</td>
+  <td>—</td>
+  <td><b>—</b></td>
+  <td>10/10/20/20/10</td>
+</tr>
+<tr>
+  <td><b>410k</b></td>
+  <td>8.0%</td>
+  <td>4.0%</td>
+  <td>18.0%</td>
+  <td>0.0%</td>
+  <td>57.0%</td>
+  <td>22.0%</td>
+  <td><b>18.17%</b></td>
+  <td>100</td>
+</tr>
+<tr>
+  <td><b>420k</b></td>
+  <td>4.0%</td>
+  <td>4.0%</td>
+  <td>24.0%</td>
+  <td>2.0%</td>
+  <td>64.0%</td>
+  <td>28.0%</td>
+  <td><b>21.00%</b></td>
+  <td>100</td>
+</tr>
+<tr>
+  <td><b>430k</b></td>
+  <td>1.0%</td>
+  <td>5.0%</td>
+  <td>21.0%</td>
+  <td>0.0%</td>
+  <td>60.0%</td>
+  <td>22.0%</td>
+  <td><b>18.17%</b></td>
+  <td>100</td>
+</tr>
+</table>
+
+<div class="note">
+<b>注意</b>：160k 基线样本量小（10/10/20/20/10），与 410k+ 的 limit=100 <b>不可直接比较</b>，仅供参考。
+410k 是 S2 阶段（code=40% + math=20%）首次 L2 limit=100 评测点。
+</div>
+
+<h2>2. L2 Avg 趋势</h2>
+<div class="chart-container">
+  <canvas id="avgChart" height="80"></canvas>
+</div>
+
+<h2>3. 各集分项趋势</h2>
+<div class="chart-container">
+  <canvas id="detailChart" height="100"></canvas>
+</div>
+
+<h2>4. 观察</h2>
+<div class="info">
+<ul>
+<li><b>BBH（boolean_expressions）</b>：从 160k 的 3.3% 跃升至 410k 的 57%，420k 峰值 64%，430k 回落 60%。S2 阶段 code 数据注入对逻辑推理有明显增益。</li>
+<li><b>HumanEval</b>：从 160k 的 15% 提升至 410k 的 18%、420k 的 24%，430k 回落 21%。code 数据比例增加有正面影响但波动较大。</li>
+<li><b>MMLU</b>：410k=22% → 420k=28% → 430k=22%。知识型任务波动明显，可能与 S2 数据配比变化有关。</li>
+<li><b>GSM8K / MATH</b>：数学能力仍然极低（GSM8K 1-8%、MATH 4-5%）。尽管 S2 增加 20% math 数据，2B 模型规模限制使数学推理提升有限。</li>
+<li><b>MBPP</b>：基本为 0%（410k=0%、420k=2%、430k=0%），代码生成能力在 2B 规模下极弱。</li>
+<li><b>L2 Avg</b>：410k=18.17% → 420k=21.00% → 430k=18.17%。整体波动较大，无明显单调上升趋势，需更多数据点观察趋势。</li>
+</ul>
+</div>
+
+<div class="warn">
+<b>已知局限</b>：
+<ul>
+<li>limit=100 样本量有限，各集波动较大（±5pp），单点变化不宜过度解读。</li>
+<li>BBH boolean_expressions 是较简单的子任务，高分不代表整体 BBH 能力强。</li>
+<li>MATH 仅评 hendrycks_math_algebra 一个子集，不代表完整 MATH 能力。</li>
+<li>2B 模型在 code/math 生成类任务（HumanEval/MBPP/GSM8K）上天然受限。</li>
+</ul>
+</div>
+
+<h2>5. 后续计划</h2>
+<ul>
+<li>每 10k ckpt 继续 L2 六集评测（440k/450k/.../700k），由 <code>baize_l2_autoqueue_continuous.sh</code> 自动执行。</li>
+<li>积累足够数据点后，分析 S2 阶段 code/math 数据注入对 L2 能力的量化影响。</li>
+<li>当前训练 iter ≈ 438k/700k（63%），ETA ≈ 2027-01-03。</li>
+</ul>
+
+<h2>6. 复现命令</h2>
+<pre>
+# L2 autoqueue（持续运行中）
+setsid bash baize_l2_autoqueue_continuous.sh &gt; /tmp/baize_l2_autoqueue.log 2&gt;&amp;1 &lt; /dev/null &amp;
+
+# 单次 L2 评测
+CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=2 nice -n 19 \
+  python baize_l2_hf_gsm8k_direct.py --model_path &lt;hf_ckpt&gt; --limit 100 --outdir &lt;out&gt;
+# （math/humaneval/mbpp/bbh/mmlu 同理，替换脚本名）
+
+# 查看结果
+cat nemo_experiments/baize2b/lm_eval_results/hf_iter_&lt;N&gt;_l2/l2_summary.json
+</pre>
+
+<script>
+const iters = ['160k*', '410k', '420k', '430k'];
+
+new Chart(document.getElementById('avgChart'), {
+  type: 'line',
+  data: {
+    labels: ['410k', '420k', '430k'],
+    datasets: [{
+      label: 'L2 Avg (%)',
+      data: [18.17, 21.00, 18.17],
+      borderColor: '#e94560',
+      backgroundColor: 'rgba(233,69,96,0.1)',
+      fill: true,
+      tension: 0.3,
+      pointRadius: 6,
+      pointBackgroundColor: '#e94560'
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: { title: { display: true, text: 'L2 Avg 趋势（limit=100, HF transformers）' } },
+    scales: { y: { beginAtZero: true, max: 30, title: { display: true, text: 'Avg (%)' } } }
+  }
+});
+
+new Chart(document.getElementById('detailChart'), {
+  type: 'line',
+  data: {
+    labels: ['410k', '420k', '430k'],
+    datasets: [
+      { label: 'GSM8K', data: [8,4,1], borderColor: '#e94560', tension: 0.3 },
+      { label: 'MATH', data: [4,4,5], borderColor: '#f59e0b', tension: 0.3 },
+      { label: 'HumanEval', data: [18,24,21], borderColor: '#10b981', tension: 0.3 },
+      { label: 'MBPP', data: [0,2,0], borderColor: '#6366f1', tension: 0.3 },
+      { label: 'BBH', data: [57,64,60], borderColor: '#8b5cf6', tension: 0.3 },
+      { label: 'MMLU', data: [22,28,22], borderColor: '#ec4899', tension: 0.3 }
+    ]
+  },
+  options: {
+    responsive: true,
+    plugins: { title: { display: true, text: 'L2 各集分项趋势（%）' } },
+    scales: { y: { beginAtZero: true, max: 70, title: { display: true, text: '准确率 (%)' } } }
+  }
+});
+</script>
+
+</body>
+</html>

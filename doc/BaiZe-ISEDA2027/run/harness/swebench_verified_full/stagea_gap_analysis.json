@@ -1,0 +1,50 @@
+{
+  "generated": "2026-12-01 22:42",
+  "description": "StageA gap analysis for 12-01 instruction. True infra gaps = no per-case prediction file (need re-predict). Empty-patch drops = harness ran but produced empty model_patch (legitimate failures, merge intentionally filters via run_verified_full.py line 367).",
+  "dataset_total": 500,
+  "true_infra_gaps": {
+    "run1": {
+      "total": 1,
+      "by_harness": {
+        "zhulong": ["sphinx-doc__sphinx-9230"]
+      }
+    },
+    "run2": {
+      "total": 20,
+      "by_harness": {
+        "claude-code": ["sphinx-doc__sphinx-11445"],
+        "cline-patched": ["sphinx-doc__sphinx-10323", "sphinx-doc__sphinx-8551"],
+        "codex": ["sphinx-doc__sphinx-8548", "sphinx-doc__sphinx-8551", "sphinx-doc__sphinx-8595"],
+        "deepseek-harness": ["sphinx-doc__sphinx-7454", "sphinx-doc__sphinx-7462", "sphinx-doc__sphinx-8459", "sphinx-doc__sphinx-8551"],
+        "hermes": ["sphinx-doc__sphinx-8056"],
+        "pi": ["sphinx-doc__sphinx-11445", "sphinx-doc__sphinx-7590", "sphinx-doc__sphinx-7748", "sphinx-doc__sphinx-7757", "sphinx-doc__sphinx-8035", "sphinx-doc__sphinx-8593", "sphinx-doc__sphinx-9673"],
+        "zhulong": ["sphinx-doc__sphinx-8595", "sphinx-doc__sphinx-9698"]
+      }
+    },
+    "run3": {
+      "total": 35,
+      "by_harness": {
+        "claude-code": ["django__django-11333", "sphinx-doc__sphinx-8593", "sphinx-doc__sphinx-9229", "sphinx-doc__sphinx-9281"],
+        "cline-patched": ["astropy__astropy-7606", "django__django-11095", "django__django-11815", "sphinx-doc__sphinx-8459", "sphinx-doc__sphinx-8551", "sphinx-doc__sphinx-8593", "sphinx-doc__sphinx-8595", "sphinx-doc__sphinx-9698"],
+        "codex": ["sphinx-doc__sphinx-10449", "sphinx-doc__sphinx-8593"],
+        "deepseek-harness": ["astropy__astropy-14598", "django__django-10554", "sphinx-doc__sphinx-10435", "sphinx-doc__sphinx-10449", "sphinx-doc__sphinx-7454", "sphinx-doc__sphinx-7462", "sphinx-doc__sphinx-8459", "sphinx-doc__sphinx-9602", "sphinx-doc__sphinx-9673", "sphinx-doc__sphinx-9698"],
+        "hermes": ["sphinx-doc__sphinx-9673"],
+        "opencode": ["django__django-11555", "sphinx-doc__sphinx-8593"],
+        "pi": ["sphinx-doc__sphinx-10449", "sphinx-doc__sphinx-7454", "sphinx-doc__sphinx-7748", "sphinx-doc__sphinx-7757", "sphinx-doc__sphinx-8548", "sphinx-doc__sphinx-9602", "sphinx-doc__sphinx-9698"],
+        "zhulong": ["sphinx-doc__sphinx-8593"]
+      }
+    }
+  },
+  "empty_patch_drops": {
+    "run1": 23,
+    "run2": 121,
+    "run3": 104,
+    "note": "Per-case files exist with empty model_patch. Merge (run_verified_full.py:367) intentionally filters these. These are legitimate failures (harness ran, couldn't solve), NOT infra gaps. No re-prediction needed."
+  },
+  "merged_json_counts": {
+    "run1": {"claude-code": 500, "cline-patched": 499, "codex": 497, "deepseek-harness": 490, "hermes": 497, "opencode": 499, "pi": 500, "zhulong": 494},
+    "run2": {"claude-code": 492, "cline-patched": 494, "codex": 459, "deepseek-harness": 456, "hermes": 483, "opencode": 498, "pi": 488, "zhulong": 489},
+    "run3": {"claude-code": 491, "cline-patched": 487, "codex": 468, "deepseek-harness": 447, "hermes": 486, "opencode": 497, "pi": 490, "zhulong": 495}
+  },
+  "stageA_action": "After r3 eval completes: re-predict true infra gaps (r2=20 + r3=35 = 55 cases, mostly sphinx-doc), re-merge, re-eval affected harnesses. Empty-patch drops do NOT need re-prediction."
+}

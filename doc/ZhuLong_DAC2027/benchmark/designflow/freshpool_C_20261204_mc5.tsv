@@ -1,0 +1,21 @@
+# mc5 rescan C-domain fresh pool (r1945, 2026-12-04)
+# source: /home/t0002965/log/ssh_eda_search_20261203_130235/summary.tsv (94579 lines)
+# filter: mc>=5, C-domain (drc/lvs/calibre/virtuoso/aether/gds/dbcreaterect dominant, not netlist/hspice/schematic dominant)
+# 70 unique C-domain candidates; diff against 4-shard touched (5103 ids)
+# → 11 truly-fresh after 4-shard diff; e7rah claimed+deepread→parked off-domain (DRC-themed web-dev)
+# remaining 10 fresh = all wellesc@hfeg0plg17 lvs/verilog-heavy (D-shard verification, misclassified by C-filter)
+# CONCLUSION: C-domain fresh pool saturated at mc>=5 (consistent with r1944 池饱和 finding)
+#
+# truly-fresh ids (post e7rah park):
+agent_39e7d2c6-dce9-4346-9d96-6293f2196d21	wellesc	plg17	lvs:773/verilog:1609	D-shard
+agent_4dda6649-3722-49d4-8c16-99dba67e8074	wellesc	plg17	lvs:474/verilog:2150	D-shard
+agent_511c7338-9ba2-4564-9d78-c391df6913a3	wellesc	plg17	lvs:1006/verilog:2141	D-shard
+agent_69602cd2-d562-4e0a-b3bf-226120afa573	wellesc	plg17	lvs:520/verilog:1444	D-shard
+agent_6e495c22-ea8b-4efd-86e3-0ebaa6638ab9	wellesc	plg17	lvs:1382/verilog:3106	D-shard
+agent_9f57b4d7-61b4-4071-897e-310078e71c5e	wellesc	plg17	lvs:1470/verilog:1445	D-shard
+agent_ce027cf3-279c-4fee-832b-f45c37647aae	wellesc	plg17	lvs:1411/verilog:2829	D-shard
+agent_d7c7a406-48ba-4722-90b8-1286d4d374a6	wellesc	plg17	lvs:778/verilog:929	D-shard
+agent_ea4caf66-4836-47fd-b940-7c286fb506ce	wellesc	plg17	lvs:878/verilog:1867	D-shard
+1796203805341_l5eod	wellesc	plg17	lvs:328/verilog:1456	D-shard
+# parked this round:
+1796202466012_e7rah	xxchen	plg96	drc:2520 (DRC-themed web-tool dev)	PARKED off-domain r1945

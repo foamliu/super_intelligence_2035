@@ -1,0 +1,14 @@
+陈老师您好：
+
+我是刘杨，做 LLM agent 方向的研究，主页 https://foamliu.github.io/。读到 InSite-Bench 的结论——agent 找到了对的资源，却漏看解题所需的 view 或 moment——这与我们在多模态 agent 上的观察一致，想请教三点：
+
+1. 你们如何具体度量「observation coverage」？是统计访问过的 DOM 节点 / 截图比例，还是检查关键 view 与时刻是否被命中？若后者，关键 view 的标注成本如何控制？
+
+2. 这套「到达资源 ≠ 取得证据」的框架，能否迁移到非网页环境，例如本地 GUI 或 EDA 工具？在那种界面里，view/moment 的粒度该怎么定义？
+
+3. 你们同时扫了多个 base model 与 harness。任务成功率对 harness 的敏感度，是否总体上大于对 base model 的敏感度？
+
+盼复，谢谢！
+
+祝好，
+Yang Liu

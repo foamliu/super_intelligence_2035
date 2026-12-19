@@ -1,0 +1,14 @@
+Dear Dr. Rixner,
+
+I am Yang Liu, and I build execution-verifiable benchmarks for LLM agents (homepage https://foamliu.github.io/). "Memory access scheduling" is a key reference for scoring memory-bound tasks without rewarding timing assumptions a real controller would not grant. Three questions:
+
+1. You report +40% bandwidth for conservative and +93% for aggressive (FR-FCFS-style) reordering on media traces. With today's multi-core controllers and shared DRAM, how much of that gap survives under contention, and is there a single measurable quantity (row-buffer hit rate, or average reorder distance) that predicts the gain better than benchmark identity?
+
+2. The idea rests on "3-D" bank/row/column locality. With HBM and larger row buffers, what vendor-neutral proxy for locality could a third party compute offline from an address trace, so results stay reproducible across parts?
+
+3. For a benchmark where "memory-bound" is part of the task, what should the grader pin down so a solution that is fast only under an idealized scheduler is not scored correct - what minimal controller model is fair yet non-exploitable?
+
+Thank you for your time.
+
+Best regards,
+Yang Liu

@@ -1,0 +1,12 @@
+张老师，您好：
+
+我是刘杨，做 LLM agent 与后训练方向，主页 https://foamliu.github.io/。读了你的《Outcome-Gated Reread Credit（ARG）》，很认同「只在语法合法的混合失败上做 token 级信用分配、其余保持均匀」的设计。
+
+我们正把 RLVR 用到 EDA 脚本 agent（工具调用 + 可验证判分），有三个具体问题：
+1) ARG 依赖一个冻结的单遍 reread span tagger 产出 p_it；在没有「支持事实」标注的领域（如日志/波形脚本），这个 tagger 的信号从哪来、噪声多大？
+2) 权重 w=1+p_it−p̄ 保证均值守恒与 [1/T,2−1/T] 界；在数百 token 的长轨迹下，这个界是否会把错误 span 的惩罚稀释？
+3) 你的代码已开源；在 agentic 多轮、组内奖励方差大（很多 A_i≈0）时，ARG 相对 Dr.GRPO 还成立吗？
+
+非常感谢！
+祝好，
+Yang Liu

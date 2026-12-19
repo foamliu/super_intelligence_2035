@@ -1,0 +1,15 @@
+Dear Professor Devadas,
+
+I am Yang Liu, working on LLM agents for EDA and hardware design. Homepage: https://foamliu.github.io/.
+
+I have been reading your DAC 2007 paper with G. Edward Suh on physical unclonable functions. What struck me is that a circuit built from intrinsic manufacturing randomness can regenerate a key on power-up without ever storing it, so the secret never sits in non-volatile memory. That framing has shaped how we think about a hardware root of trust.
+
+Three questions:
+1. When a PUF feeds a key-reconstruction path, how should one size the helper data and error-correcting code so the worst-case bit-error rate over temperature, voltage, and aging stays inside the correction budget without leaking too much about the response?
+2. For an Arbiter PUF, where is the practical boundary between "resists machine-learning modeling attacks" and "needs a controlled/strong-PUF protocol"? Concretely, the same 64-stage design that gives ~50% inter-chip Hamming distance can still be modeled from a few thousand CRPs.
+3. If a PUF is a root of trust inside an automated EDA/agent flow, which metrics (reliability, uniqueness, randomness) must be reported alongside authentication accuracy to avoid overclaiming?
+
+Thank you for any guidance.
+
+Best regards,
+Yang Liu

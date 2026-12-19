@@ -1,0 +1,131 @@
+{
+  "analysis": "P4-aug + P4-selective complementarity oracle",
+  "date": "2026-12-08",
+  "n_questions": 120,
+  "n_runs": 3,
+  "models": {
+    "P0": {
+      "mean_acc": 0.7194,
+      "run_accs": [
+        0.6583,
+        0.85,
+        0.65
+      ]
+    },
+    "P4-aug": {
+      "mean_acc": 0.7,
+      "run_accs": [
+        0.7,
+        0.7,
+        0.7
+      ]
+    },
+    "P4-selective": {
+      "mean_acc": 0.6917,
+      "run_accs": [
+        0.6917,
+        0.6917,
+        0.6917
+      ]
+    }
+  },
+  "oracle_per_run": [
+    {
+      "run": 1,
+      "p0_pass": 73,
+      "aug_pass": 78,
+      "sel_pass": 77,
+      "oracle": 105,
+      "oracle_acc": 0.875,
+      "aug_unique": 8,
+      "sel_unique": 7,
+      "aug_unique_qids": [
+        "L1-amp-06",
+        "L1-amp-07",
+        "L1-amp-pp-06",
+        "L1-amp-pp-07",
+        "L2-duty-08",
+        "L2-highfrac-07",
+        "L3-delay-04",
+        "L3-delay-04x44"
+      ],
+      "sel_unique_qids": [
+        "L1-cycle-09x44",
+        "L1-rise-04",
+        "L1-rise-05",
+        "L1-rise-08x44",
+        "L1-rise-09",
+        "L2-duty-04",
+        "L3-proto-03"
+      ]
+    },
+    {
+      "run": 2,
+      "p0_pass": 96,
+      "aug_pass": 78,
+      "sel_pass": 77,
+      "oracle": 106,
+      "oracle_acc": 0.8833333333333333,
+      "aug_unique": 5,
+      "sel_unique": 2,
+      "aug_unique_qids": [
+        "L1-amp-06",
+        "L1-amp-07",
+        "L1-amp-pp-06",
+        "L1-amp-pp-07",
+        "L2-duty-08"
+      ],
+      "sel_unique_qids": [
+        "L2-duty-04",
+        "L3-proto-03"
+      ]
+    },
+    {
+      "run": 3,
+      "p0_pass": 72,
+      "aug_pass": 78,
+      "sel_pass": 77,
+      "oracle": 104,
+      "oracle_acc": 0.8666666666666667,
+      "aug_unique": 8,
+      "sel_unique": 6,
+      "aug_unique_qids": [
+        "L1-amp-06",
+        "L1-amp-07",
+        "L1-amp-pp-06",
+        "L1-amp-pp-07",
+        "L2-duty-08",
+        "L2-highfrac-03",
+        "L3-counter-07",
+        "L3-counter-08"
+      ],
+      "sel_unique_qids": [
+        "L1-cycle-09",
+        "L1-fall-03",
+        "L1-fall-08",
+        "L2-duty-04",
+        "L3-delay-03x44",
+        "L3-proto-03"
+      ]
+    }
+  ],
+  "oracle_mean": 0.875,
+  "key_finding": "P4-aug and P4-selective are complementary. Oracle (perfect routing) = 87.50% vs best single model 70%. P4-aug uniquely rescues amplitude/measurement skills; P4-sel uniquely rescues edge counting/protocol skills.",
+  "aug_unique_rescue_skills": {
+    "amplitude_pp": 6,
+    "amplitude_read": 6,
+    "duty_cycle": 3,
+    "high_time_fraction": 2,
+    "delay_measure": 2,
+    "counter_final_value": 2
+  },
+  "sel_unique_rescue_skills": {
+    "rise_edge_count": 4,
+    "duty_cycle": 3,
+    "protocol_ack": 3,
+    "cycle_count": 2,
+    "fall_edge_count": 2,
+    "delay_measure": 1
+  },
+  "implication": "A merged approach (combined SFT data from both strategies, or ensemble routing) could potentially reach 80%+."
+}

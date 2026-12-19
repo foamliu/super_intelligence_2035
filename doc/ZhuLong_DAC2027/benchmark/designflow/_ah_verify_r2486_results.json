@@ -1,0 +1,318 @@
+{
+ "EDA-Eval-DesignFlow-GuiScriptExplainQA-001": {
+  "verdict": "REVIEW-NOST",
+  "note": "NO negative_selftest.py (\u00a74.4 gap)"
+ },
+ "EDA-Eval-DesignFlow-InvPulseStimTb-001": {
+  "verdict": "REVIEW-NOST",
+  "note": "NO negative_selftest.py (\u00a74.4 gap)"
+ },
+ "EDA-Eval-DesignFlow-LvlShftSizing-001": {
+  "verdict": "REVIEW",
+  "note": "VERIFY rc=1 other | RESULT: MISMATCH"
+ },
+ "EDA-Eval-DesignFlow-LvsMrcBrknetDiag-001": {
+  "verdict": "REVIEW-NOST",
+  "note": "NO negative_selftest.py (\u00a74.4 gap)"
+ },
+ "EDA-Eval-DesignFlow-LvsPrfLogicDiagQA-001": {
+  "verdict": "REVIEW",
+  "note": "VERIFY rc=1 other | stderr: "
+ },
+ "EDA-Eval-DesignFlow-MbistMpprModuleFindQA-001": {
+  "verdict": "REVIEW-NOST",
+  "note": "NO negative_selftest.py (\u00a74.4 gap)"
+ },
+ "EDA-Eval-DesignFlow-NetlistHierFlowchart-001": {
+  "verdict": "REVIEW-NOST",
+  "note": "NO negative_selftest.py (\u00a74.4 gap)"
+ },
+ "EDA-Eval-DesignFlow-NetlistPortClean-001": {
+  "verdict": "REVIEW-NOST",
+  "note": "NO negative_selftest.py (\u00a74.4 gap)"
+ },
+ "EDA-Eval-DesignFlow-NetlistSvPair-001": {
+  "verdict": "REVIEW",
+  "note": "VERIFY rc=1 other |  err="
+ },
+ "EDA-Eval-DesignFlow-PexFailDiag-001": {
+  "verdict": "REVIEW-NOST",
+  "note": "NO negative_selftest.py (\u00a74.4 gap)"
+ },
+ "EDA-Eval-DesignFlow-ProfCellReco-001": {
+  "verdict": "REVIEW",
+  "note": "VERIFY rc=1 other |   REF MUST PASS. detail: FAIL: [a] profile_analyzer.py not in zip: ['cell_reco.py'] | "
+ },
+ "EDA-Eval-DesignFlow-RedBistBroadcastErrAddrQA-001": {
+  "verdict": "REVIEW-NOST",
+  "note": "NO negative_selftest.py (\u00a74.4 gap)"
+ },
+ "EDA-Eval-DesignFlow-RunTraceTimingDiagQA-001": {
+  "verdict": "REVIEW-NOST",
+  "note": "NO negative_selftest.py (\u00a74.4 gap)"
+ },
+ "EDA-Eval-DesignFlow-ScriptParamExplainQA-001": {
+  "verdict": "PASS",
+  "note": "VERIFY rc=0 OK | NEG_RC=0: all negatives + degenerate FAILED as expected"
+ },
+ "EDA-Eval-DesignFlow-SenseAmpBuild-001": {
+  "verdict": "REVIEW-NOST",
+  "note": "NO negative_selftest.py (\u00a74.4 gap)"
+ },
+ "EDA-Eval-DesignFlow-SimAccelCellReco-001": {
+  "verdict": "REVIEW-NOST",
+  "note": "NO negative_selftest.py (\u00a74.4 gap)"
+ },
+ "EDA-Eval-DesignFlow-SimFailTimeoutDiagQA-001": {
+  "verdict": "REVIEW-NOST",
+  "note": "NO negative_selftest.py (\u00a74.4 gap)"
+ },
+ "EDA-Eval-DesignFlow-SpiceCapMatchFilter-001": {
+  "verdict": "GAP",
+  "note": "VERIFY GAP (rc=1) | neg_print_only: expect_pass=false got_pass=false -> ok | fail: e: line count 3 | NEGATIVE SELFTEST FAILED"
+ },
+ "EDA-Eval-DesignFlow-SpiceldViewChg-001": {
+  "verdict": "REVIEW-NOST",
+  "note": "NO negative_selftest.py (\u00a74.4 gap)"
+ },
+ "EDA-Eval-DesignFlow-SvFmonitorFmtDiagQA-001": {
+  "verdict": "REVIEW",
+  "note": "VERIFY rc=1 other | === negative_selftest: PROBLEM ==="
+ },
+ "EDA-Eval-DesignFlow-UlvtDelvtoReducer-001": {
+  "verdict": "REVIEW",
+  "note": "VERIFY rc=1 other | NEGATIVE SELFTEST FAILED"
+ },
+ "EDA-Eval-DesignFlow-WaveCmpMismatchDiagQA-001": {
+  "verdict": "REVIEW-NOST",
+  "note": "NO negative_selftest.py (\u00a74.4 gap)"
+ },
+ "EDA-Eval-DesignFlow-Wr2dqEdgeMeas-001": {
+  "verdict": "PASS",
+  "note": "VERIFY rc=0 OK | NEG_SELFTEST PASS"
+ },
+ "EDA-Eval-DesignFlow-WvSignalDisplayGuideQA-001": {
+  "verdict": "REVIEW-NOST",
+  "note": "NO negative_selftest.py (\u00a74.4 gap)"
+ },
+ "EDA-Eval-DesignFlow-XfightingDiag-001": {
+  "verdict": "PASS",
+  "note": "VERIFY rc=0 OK | ALL NEGATIVES FAIL: True"
+ },
+ "EDA-Eval-DesignFlow-CurWindowSchematicName-001": {
+  "verdict": "REVIEW-BROKENREF",
+  "note": "VERIFY rc=1 broken-ref |  - REFERENCE (must PASS) : CHECK: True"
+ },
+ "EDA-Eval-DesignFlow-HybridConnPathRepairProduce-001": {
+  "verdict": "PASS",
+  "note": "VERIFY rc=0 OK | OVERALL: PASS"
+ },
+ "EDA-Eval-DesignFlow-Lpddr5TmPatternProduce-001": {
+  "verdict": "PASS",
+  "note": "VERIFY rc=0 OK | All tests passed: ref PASS + 6 negatives FAIL with distinct first-fail labels ['c', 'g', 'h', 'i', 'j', 'k']"
+ },
+ "EDA-Eval-DesignFlow-NetNameConsistAuditProduce-001": {
+  "verdict": "PASS",
+  "note": "VERIFY rc=0 OK | ALL GREEN: 3 negatives FAIL distinct + ref PASS"
+ },
+ "EDA-Eval-DesignFlow-NetlistLeafCellResolveProduce-001": {
+  "verdict": "PASS",
+  "note": "VERIFY rc=0 OK | negative_selftest PASS: all 2 negatives fail-as-expected"
+ },
+ "EDA-Eval-DesignFlow-PortNodeClassifyProduce-001": {
+  "verdict": "PASS",
+  "note": "VERIFY rc=0 OK | negative_selftest PASS: all 2 negatives fail-as-expected"
+ },
+ "EDA-Eval-DesignFlow-PowerNetCoverageCheckProduce-001": {
+  "verdict": "PASS",
+  "note": "VERIFY rc=0 OK | NEGATIVE SELFTEST: OK"
+ },
+ "EDA-Eval-DesignFlow-PwlTimingExtractProduce-001": {
+  "verdict": "PASS",
+  "note": "VERIFY rc=0 OK | OVERALL: PASS"
+ },
+ "EDA-Eval-DesignFlow-PyDepGraphAudit-001": {
+  "verdict": "PASS",
+  "note": "VERIFY rc=0 OK | negative_selftest PASS: all 3 negatives FAIL the gate (BUG): 0"
+ },
+ "EDA-Eval-DesignFlow-RebuildEmbedProduce-001": {
+  "verdict": "PASS",
+  "note": "VERIFY rc=0 OK | SELFTEST OK: 3 negatives FAIL, gold PASS"
+ },
+ "EDA-Eval-DesignFlow-SPFResistorLayerDiffQA-001": {
+  "verdict": "GAP",
+  "note": "VERIFY GAP (rc=1) | fakes fail, reference pass | NEG_RC=3 (0 = all fakes FAIL, reference PASS)"
+ },
+ "EDA-Eval-DesignFlow-SacapSigRenameProduce-001": {
+  "verdict": "PASS",
+  "note": "VERIFY rc=0 OK | SELFTEST OK: 3 negatives FAIL, gold PASS"
+ },
+ "EdgeLatchWindowCheckProduce-001": {
+  "verdict": "PASS",
+  "note": "VERIFY rc=0 OK | ALL GOOD: gold PASS, 3 negatives FAIL"
+ },
+ "FinesimMtxCmdAgentProduce-001": {
+  "verdict": "REVIEW-INFRA",
+  "note": "VERIFY rc=1 infra | FileNotFoundError: [Errno 2] No such file or directory: '/nasdata/app.e0031982/code/EDA-Flow-Bench/benchmarks/EDA-Eval-DesignFlow/"
+ },
+ "FsdbNoDataHierAuditProduce-001": {
+  "verdict": "PASS",
+  "note": "VERIFY rc=0 OK | NEG_SELFTEST_OK=yes"
+ },
+ "FsdbSigTypeClusterAnalyzeProduce-001": {
+  "verdict": "PASS",
+  "note": "VERIFY rc=0 OK | ALL_OK"
+ },
+ "FsmChkEnableProduce-001": {
+  "verdict": "REVIEW-INFRA",
+  "note": "VERIFY rc=1 infra | FileNotFoundError: [Errno 2] No such file or directory: '/nasdata/app.e0031982/code/EDA-Flow-Bench/benchmarks/EDA-Eval-DesignFlow/"
+ },
+ "MosParamBatchEditProduce-001": {
+  "verdict": "PASS",
+  "note": "VERIFY rc=0 OK | negative_selftest: PASS (all stubs correctly rejected)"
+ },
+ "MosTypeHierCount6Lvl-001": {
+  "verdict": "REVIEW-INFRA",
+  "note": "VERIFY rc=1 infra | FileNotFoundError: [Errno 2] No such file or directory: '/nasdata/app.e0031982/code/EDA-Flow-Bench/benchmarks/EDA-Eval-DesignFlow/"
+ },
+ "Mt0ContribRankProduce-001": {
+  "verdict": "PASS",
+  "note": "VERIFY rc=0 OK | OK: all 3 degenerate stubs FAIL on B1"
+ },
+ "NetlistDriverTraceProduce-001": {
+  "verdict": "PASS",
+  "note": "VERIFY rc=0 OK | negative_selftest: PASS (all stubs correctly rejected)"
+ },
+ "NetlistHierExtractProduce-001": {
+  "verdict": "PASS",
+  "note": "VERIFY rc=0 OK | negative_selftest: PASS (all stubs correctly rejected)"
+ },
+ "NetlistModelRewriteProduce-001": {
+  "verdict": "PASS",
+  "note": "VERIFY rc=0 OK | negative_selftest: PASS (gold PASS, all stubs rejected)"
+ },
+ "NetlistStructureGraphProduce-001": {
+  "verdict": "REVIEW-INFRA",
+  "note": "VERIFY rc=1 infra | FileNotFoundError: [Errno 2] No such file or directory: '/nasdata/app.e0031982/code/EDA-Flow-Bench/benchmarks/EDA-Eval-DesignFlow/"
+ },
+ "PinEdgeClassifyProduce-001": {
+  "verdict": "REVIEW-INFRA",
+  "note": "VERIFY rc=1 infra | FileNotFoundError: [Errno 2] No such file or directory: '/nasdata/app.e0031982/code/EDA-Flow-Bench/benchmarks/EDA-Eval-DesignFlow/"
+ },
+ "StimPinRenameProduce-001": {
+  "verdict": "PASS",
+  "note": "VERIFY rc=0 OK | negative_selftest: PASS (all stubs correctly rejected)"
+ },
+ "VsszAliasDedupFixProduce-001": {
+  "verdict": "PASS",
+  "note": "VERIFY rc=0 OK | === summary: 3/3 negatives FAIL, gold PASS ==="
+ },
+ "EDA-Eval-DesignFlow-DQDbusBitMapReconstructProduce-001": {
+  "verdict": "PASS",
+  "note": "VERIFY rc=0 OK | All tests passed: ref PASS + 3 negatives FAIL"
+ },
+ "EDA-Eval-DesignFlow-DlyBiasnBatchDeckGen-001": {
+  "verdict": "PASS",
+  "note": "VERIFY rc=0 OK | NEGATIVES PASS (BUG): 0"
+ },
+ "EDA-Eval-DesignFlow-DlycellTbGenProduce-001": {
+  "verdict": "PASS",
+  "note": "VERIFY rc=0 OK | ALLGOOD: True"
+ },
+ "EDA-Eval-DesignFlow-DqLatchWindowCheckProduce-001": {
+  "verdict": "PASS",
+  "note": "VERIFY rc=0 OK | NEGATIVE SELFTEST: ALL GOOD (gold PASS, 3 neg FAIL)"
+ },
+ "EDA-Eval-DesignFlow-FifoPvtCornerAudit-001": {
+  "verdict": "PASS",
+  "note": "VERIFY rc=0 OK | NEGATIVES PASS (BUG): 0  -- self-test OK"
+ },
+ "EDA-Eval-DesignFlow-FineSimAutoDebugCurateProduce-001": {
+  "verdict": "PASS",
+  "note": "VERIFY rc=0 OK | ALL 4 NEGATIVES FAIL -> selftest PASS"
+ },
+ "EDA-Eval-DesignFlow-Fo3InvChainTbGenProduce-001": {
+  "verdict": "PASS",
+  "note": "VERIFY rc=0 OK | PASS: negative neg_stub.py correctly rejected: A_GLOBAL: no .GLOBAL line"
+ },
+ "EDA-Eval-DesignFlow-ForcePowerDiffProduce-001": {
+  "verdict": "PASS",
+  "note": "VERIFY rc=0 OK |   stub_hardcode_a.py: rc=1"
+ },
+ "EDA-Eval-DesignFlow-FzcpFnDeckGenProduce-001": {
+  "verdict": "PASS",
+  "note": "VERIFY rc=0 OK | OVERALL: PASS"
+ },
+ "EDA-Eval-DesignFlow-HierAliasBatchProbeGen-001": {
+  "verdict": "PASS",
+  "note": "VERIFY rc=0 OK | negative_selftest: all 3 fakes FAIL = True (fakes_failed=3)"
+ },
+ "EDA-Eval-DesignFlow-SchHierParentLocateProduce-001": {
+  "verdict": "PASS",
+  "note": "VERIFY rc=0 OK | ALL-NEGATIVES-FAIL"
+ },
+ "EDA-Eval-DesignFlow-SchWireAuditProduce-001": {
+  "verdict": "PASS",
+  "note": "VERIFY rc=0 OK | ALL 3 NEGATIVES FAIL AS EXPECTED + REFERENCE PASSES"
+ },
+ "EDA-Eval-DesignFlow-SignalConnCheckProduce-001": {
+  "verdict": "PASS",
+  "note": "VERIFY rc=0 OK | NEG SUMMARY: 3/3 negatives FAILED (expected all FAIL)"
+ },
+ "EDA-Eval-DesignFlow-SimPvtExtractProduce-001": {
+  "verdict": "PASS",
+  "note": "VERIFY rc=0 OK | NEGATIVE SELFTEST PASSED: all 3 negatives FAIL as expected"
+ },
+ "EDA-Eval-DesignFlow-SpfLineDiffProduce-001": {
+  "verdict": "PASS",
+  "note": "VERIFY rc=0 OK | OVERALL: PASS"
+ },
+ "EDA-Eval-DesignFlow-SpfMosCapRatio-001": {
+  "verdict": "REVIEW",
+  "note": "VERIFY rc=1 other |   RESULT: MISMATCH"
+ },
+ "EDA-Eval-DesignFlow-SpiceOptionAudit-001": {
+  "verdict": "PASS",
+  "note": "VERIFY rc=0 OK | negative_selftest PASS: all 3 negatives FAIL the gate (BUG): 0"
+ },
+ "EDA-Eval-DesignFlow-StdcellVariantSpecExtract-001": {
+  "verdict": "PASS",
+  "note": "VERIFY rc=0 OK | All tests passed: ref PASS + 6 negatives FAIL with distinct first-fail labels ['c', 'd', 'h', 'j', 'k', 'l']"
+ },
+ "EDA-Eval-DesignFlow-TestmodePudsPatternGen-001": {
+  "verdict": "REVIEW-INFRA",
+  "note": "VERIFY rc=1 infra | IndexError: list index out of range"
+ },
+ "EDA-Eval-DesignFlow-TopCellNameResolver-001": {
+  "verdict": "PASS",
+  "note": "VERIFY rc=0 OK | NEGATIVE SELFTEST: ALL OK (3 negatives FAIL, reference PASS)"
+ },
+ "EDA-Eval-DesignFlow-TwoStepSenseAdjNetlistProduce-001": {
+  "verdict": "PASS",
+  "note": "VERIFY rc=0 OK | All tests passed: ref PASS + 6 negatives FAIL with distinct first-fail labels ['c', 'd', 'e', 'f', 'g', 'l']"
+ },
+ "EDA-Eval-DesignFlow-UlvtDelvtoNetlistProduce-001": {
+  "verdict": "PASS",
+  "note": "VERIFY rc=0 OK | NEGATIVE_SELFTEST: PASS"
+ },
+ "EDA-Eval-DesignFlow-VirtuosoLaunchScriptProduce-001": {
+  "verdict": "PASS",
+  "note": "VERIFY rc=0 OK | All tests passed: ref PASS + 6 negatives FAIL with distinct first-fail labels ['c', 'e', 'f', 'g', 'j', 'k']"
+ },
+ "EDA-Eval-DesignFlow-VlogNetlistModTreeCutProduce-001": {
+  "verdict": "PASS",
+  "note": "VERIFY rc=0 OK | OVERALL: PASS"
+ },
+ "EDA-Eval-DesignFlow-VsimSdfFailDiagnoseProduce-001": {
+  "verdict": "PASS",
+  "note": "VERIFY rc=0 OK | OVERALL: PASS"
+ },
+ "EDA-Eval-DesignFlow-WvDumpSignalAnalyzeProduce-001": {
+  "verdict": "PASS",
+  "note": "VERIFY rc=0 OK |   stub_hardcode_a.py: rc=1"
+ },
+ "EDA-Eval-DesignFlow-WvShiftChainAuditProduce-001": {
+  "verdict": "PASS",
+  "note": "VERIFY rc=0 OK | SELFTEST OK: 3 negatives FAIL, gold PASS"
+ }
+}

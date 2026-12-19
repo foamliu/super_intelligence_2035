@@ -1,0 +1,12 @@
+罗子阳老师您好：
+
+我是刘杨，做 LLM agent 方向的研究，主页 https://foamliu.github.io/。我们正在复读《WizardCoder: Empowering Code Large Language Models with Evol-Instruct》，想借鉴它的指令进化思路，有几个具体问题：
+
+1. 指令"进化"会提高复杂度，但是否也带来更多不可执行或自相矛盾的样本？你们用什么过滤规则或可执行性检查来控制这部分噪声？
+2. 在 HumanEval、HumanEval+、MBPP、DS-1000 上同时报结果很有说服力——面对其中某些基准，你们如何判断提升不是单基准过拟合？
+3. 若把这套进化方法用到 2B 级代码模型、且种子题数量有限，您会优先保证进化深度还是样本多样性？
+
+盼复，感谢！
+
+祝好，
+Yang Liu

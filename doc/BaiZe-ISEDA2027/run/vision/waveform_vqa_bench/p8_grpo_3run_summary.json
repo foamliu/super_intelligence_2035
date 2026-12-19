@@ -1,0 +1,149 @@
+{
+  "model": "Qwen3.5-2B+p8_grpo_adapter+selective_tool",
+  "server": "http://127.0.0.1:30011",
+  "n_runs": 3,
+  "n_questions": 120,
+  "run_accuracies": [
+    0.7083,
+    0.7083,
+    0.7083
+  ],
+  "mean_accuracy": 0.7083,
+  "std_accuracy": 0.0,
+  "cheat_rate": 0.0,
+  "by_level": {
+    "L3": {
+      "correct": 33,
+      "total": 40,
+      "acc": 0.825
+    },
+    "L2": {
+      "correct": 27,
+      "total": 41,
+      "acc": 0.6585
+    },
+    "L1": {
+      "correct": 25,
+      "total": 39,
+      "acc": 0.641
+    }
+  },
+  "by_skill": {
+    "protocol_ack": {
+      "correct": 1,
+      "total": 7,
+      "acc": 0.1429
+    },
+    "freq_ratio": {
+      "correct": 7,
+      "total": 7,
+      "acc": 1.0
+    },
+    "period_compare": {
+      "correct": 7,
+      "total": 7,
+      "acc": 1.0
+    },
+    "freq_compare": {
+      "correct": 7,
+      "total": 7,
+      "acc": 1.0
+    },
+    "cycle_count": {
+      "correct": 11,
+      "total": 13,
+      "acc": 0.8462
+    },
+    "rise_edge_count": {
+      "correct": 7,
+      "total": 9,
+      "acc": 0.7778
+    },
+    "fall_edge_count": {
+      "correct": 7,
+      "total": 9,
+      "acc": 0.7778
+    },
+    "duty_cycle": {
+      "correct": 1,
+      "total": 8,
+      "acc": 0.125
+    },
+    "high_time_fraction": {
+      "correct": 1,
+      "total": 8,
+      "acc": 0.125
+    },
+    "delay_measure": {
+      "correct": 7,
+      "total": 7,
+      "acc": 1.0
+    },
+    "setup_violation": {
+      "correct": 7,
+      "total": 7,
+      "acc": 1.0
+    },
+    "counter_final_value": {
+      "correct": 8,
+      "total": 8,
+      "acc": 1.0
+    },
+    "counter_hex": {
+      "correct": 8,
+      "total": 8,
+      "acc": 1.0
+    },
+    "glitch_detect": {
+      "correct": 2,
+      "total": 2,
+      "acc": 1.0
+    },
+    "glitch_position": {
+      "correct": 0,
+      "total": 1,
+      "acc": 0.0
+    },
+    "amplitude_read": {
+      "correct": 0,
+      "total": 4,
+      "acc": 0.0
+    },
+    "amplitude_pp": {
+      "correct": 0,
+      "total": 4,
+      "acc": 0.0
+    },
+    "period_read": {
+      "correct": 4,
+      "total": 4,
+      "acc": 1.0
+    }
+  },
+  "adapter_dir": "/nas_data/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/vision/waveform_vqa_bench/sft_p8_grpo_adapter",
+  "base_adapter": "/nas_data/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/vision/waveform_vqa_bench/sft_p7_targeted_adapter",
+  "selective_tool": true,
+  "tool_on_skills": [
+    "counter_hex",
+    "cycle_count",
+    "freq_compare",
+    "freq_ratio",
+    "glitch_position",
+    "period_compare",
+    "period_read",
+    "rise_edge_count",
+    "setup_violation"
+  ],
+  "tool_off_skills": [
+    "amplitude_pp",
+    "amplitude_read",
+    "counter_final_value",
+    "delay_measure",
+    "duty_cycle",
+    "fall_edge_count",
+    "glitch_detect",
+    "high_time_fraction",
+    "protocol_ack"
+  ],
+  "ts": "2026-12-11T06:00:28"
+}

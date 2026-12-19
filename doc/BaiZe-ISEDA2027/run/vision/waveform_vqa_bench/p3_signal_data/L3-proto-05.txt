@@ -1,0 +1,10 @@
+Signal valid (digital, transitions):
+  0.00 -> 1
+  10.00 -> 0
+
+Signal ready (digital, transitions):
+  0.00 -> 0
+  2.00 -> 1
+  4.00 -> 0
+  6.01 -> 1
+  10.00 -> 0

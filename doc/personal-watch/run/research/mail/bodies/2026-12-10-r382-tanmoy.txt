@@ -1,0 +1,15 @@
+Dear Professor Chakraborty,
+
+I am Yang Liu, a researcher working on LLM agents; you can find my work at https://foamliu.github.io/. We evaluate long-horizon EDA agents, where final pass rates often hide how a run degraded. Your trajectory-level failure taxonomy and the three reference-free meta-metrics (TUE, PDD, RAC) are directly relevant to how we want to diagnose harness runs.
+
+Three questions the paper leaves open for us:
+1. TUE, PDD and RAC are reference-free; how exactly are they normalized across tasks with different tool inventories, so that a threshold like "unhealthy" transfers across domains?
+2. The taxonomy was validated on GAIA and WebVoyager. Do you expect it to hold for tool chains with many deterministic, stateful EDA commands (e.g., compile/simulate), where one wrong flag can cascade?
+3. In the human study, what inter-annotator agreement did you observe, and did you release the judge prompts used to map trajectories to failure types?
+
+Answers would tell us whether to adopt these meta-metrics as harness-level diagnostics or as reward signals.
+
+Thank you for the paper and your time.
+
+Best regards,
+Yang Liu

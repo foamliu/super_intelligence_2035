@@ -1,0 +1,20 @@
+{
+  "arm": "minicpm5-2b-survey_survey_run1",
+  "model": "MiniCPM5-2B",
+  "served_model_name": "minicpm5-2b-survey",
+  "serving_engine": "vLLM",
+  "gpu": "GPU5",
+  "parser": "minicpm5",
+  "endpoint": "http://127.0.0.1:8098/v1",
+  "run": 1,
+  "n_tasks": 158,
+  "batch_id": "2026_1210_110359",
+  "n_pass": 63,
+  "pass_rate_pct": 39.87,
+  "pass_rate_fraction": 0.3987341772151899,
+  "n_code_generated": 87,
+  "caliber": "A0_base_ragfix (has-RAG :9003 + sandbox reachable + no_sandbox prompt + cline harness + PreToolUse hook + -p 8 -n + 158 tasks + Pass@1 + 2500s + 1-run)",
+  "infra_fail": false,
+  "infra_reason": "",
+  "timestamp": "2026-12-10T13:35:00+08:00"
+}

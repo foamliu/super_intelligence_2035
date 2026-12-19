@@ -1,0 +1,47 @@
+{
+  "round": "r2_120shard",
+  "timestamp": "2026-12-06 20:50:00",
+  "description": "P3 cross-check with 120-shard cursor offset fix: .12 document identity set intersection vs .29 independent implementation (different seed)",
+  "cursor_json": "data/blendswitch/cursor_offsets_350k_120shard.json",
+  "fix_applied": "Option A: 120 shard-level offsets replacing broken 9 source-level offsets. Per-shard offset = ceil(source_consumed / num_shards) + 1. Bridge shim di==s now correctly matches all 120 datasets.",
+  "approaches": {
+    "dot12_docid_set_intersection": {
+      "machine": "whag0pgpuap12 (.12)",
+      "method": "Read shuffle_index.npy at S1 positions [0, offset-1) and S2 positions [offset, offset+s2_count). Build doc-ID sets. Check intersection.",
+      "script": "data/blendswitch/s2_docid_audit_120shard.py",
+      "shards_checked": 100,
+      "s1_docs_sampled": 32336000,
+      "s2_docs_sampled": 30633457,
+      "overlap": 0,
+      "elapsed_sec": 12.8,
+      "pass": true,
+      "result_json": "reports/s2_docid_audit_120shard_r2.json"
+    },
+    "dot29_independent_crosscheck": {
+      "machine": "whag0pgpuap29 (.29)",
+      "method": "Independent implementation with different random seed (42). Same document identity set intersection approach.",
+      "script": "data/blendswitch/s2_docid_audit_120shard_29.py",
+      "shards_checked": 100,
+      "s1_docs_sampled": 18592000,
+      "s2_docs_sampled": 18112406,
+      "overlap": 0,
+      "elapsed_sec": 10.6,
+      "seed": 42,
+      "pass": true,
+      "result_json": "reports/s2_docid_audit_120shard_29crosscheck.json"
+    }
+  },
+  "both_approaches_agree": true,
+  "summary": {
+    "total_shards_checked": 100,
+    "total_overlap_dot12": 0,
+    "total_overlap_dot29": 0,
+    "all_pass": true
+  },
+  "judgment": "PASS — both .12 and .29 independently confirm 0 document overlap using real shuffle_index.npy values. Document identity verified via set intersection, not range arithmetic.",
+  "remaining_steps": [
+    "Deploy 120-shard cursor JSON to s1.env (BLEND_CURSOR_OFFSETS_JSON)",
+    "Runtime canary: verify [blend-hot-switch] log shows 120 shard offsets applied",
+    "Pretrain final review of 120-shard fix"
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "timestamp": "2026-12-06 20:15:00",
+  "method": "Parse .idx file headers (MMIDIDX format) for each shard",
+  "description": "sequence_count = number of packed training sequences; document_count = number of document boundaries (docs+1 per shard)",
+  "sources": {
+    "en_v1_4": {
+      "num_shards": 16,
+      "seq_count": 2538051553,
+      "doc_count": 2538051569,
+      "dir": "/nas_user/app.e0031982/datasets/pre-blend/en_v1_4"
+    },
+    "ufw_l1_en_hq": {
+      "num_shards": 16,
+      "seq_count": 144908921,
+      "doc_count": 144908937,
+      "dir": "/nas_user/app.e0031982/datasets/pre-blend/ufw_l1_en_hq"
+    },
+    "ufw_zh": {
+      "num_shards": 4,
+      "seq_count": 131006462,
+      "doc_count": 131006466,
+      "dir": "/nas_train/app.e0031982/datasets/baize-data/tokenized/Ultra-FineWeb/ultrafineweb_zh"
+    },
+    "code_l2": {
+      "num_shards": 16,
+      "seq_count": 266878376,
+      "doc_count": 266878392,
+      "dir": "/nas_user/app.e0031982/datasets/pre-blend/code_l2"
+    },
+    "code_l3": {
+      "num_shards": 16,
+      "seq_count": 81205105,
+      "doc_count": 81205121,
+      "dir": "/nas_user/app.e0031982/datasets/pre-blend/code_l3"
+    },
+    "math_l1": {
+      "num_shards": 16,
+      "seq_count": 86032552,
+      "doc_count": 86032568,
+      "dir": "/nas_user/app.e0031982/datasets/pre-blend/math_l1"
+    },
+    "math_l3": {
+      "num_shards": 16,
+      "seq_count": 81446050,
+      "doc_count": 81446066,
+      "dir": "/nas_user/app.e0031982/datasets/pre-blend/math_l3"
+    },
+    "stackv3_filt": {
+      "num_shards": 10,
+      "seq_count": 328547845,
+      "doc_count": 328547855,
+      "dir": "/nas_user/app.e0031982/datasets/pre-blend-120/stackv3_filt"
+    },
+    "math_new_combined": {
+      "num_shards": 10,
+      "seq_count": 398203225,
+      "doc_count": 398203235,
+      "dir": "/nas_user/app.e0031982/datasets/pre-blend-120/math_new_combined"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+Dear Professor Ebeling,
+
+I am Yang Liu, working on LLM agents for EDA; my page is https://foamliu.github.io/. I am re-reading PathFinder because we are building an executable benchmark for FPGA/ASIC routing agents and need a reproducible baseline whose trade-off between routability and delay we can trust.
+
+Your iterative negotiation—rip up and reroute while history congestion gradually pushes nets off overused resources—is exactly the kind of convergent behavior we want to mirror in a scorer. Three questions:
+
+1. Convergence is driven by the history-cost update schedule. Under a fixed iteration budget, is there a reproducible stopping rule other than "all nets routed and stable" that avoids both oscillation and premature stopping?
+
+2. The delay-vs-routability balance uses per-net delay weights. When the final score comes from a downstream timing tool rather than the router's own estimate, does tuning toward placement-optimal delay still generalize, or must it be re-tuned per architecture?
+
+3. To freeze PathFinder as a baseline, which knobs must be pinned—LUT size K, present/history weight growth, max iterations—so that two runs are actually comparable?
+
+Any guidance would be very helpful. Thank you.
+
+Best regards,
+Yang Liu

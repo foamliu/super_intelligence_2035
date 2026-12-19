@@ -1,0 +1,16 @@
+Sehr geehrte Frau Schroeder,
+
+I am Yang Liu, working on LLM agents for EDA and memory systems; my page is https://foamliu.github.io/. I am re-reading "DRAM Errors in the Wild" because we want to pin a memory-reliability baseline into an executable benchmark and need to know which of your field-study conclusions still hold for modern parts.
+
+Your fleet study over 2.5 years and many millions of DIMM-days is the reference point most of us cite. Three questions:
+
+1. Your rates come from a DDR2-era fleet. For high-density DDR4/DDR5 and 3D-stacked HBM, which qualitative findings—vendor/technology dependence, temperature correlation, the hard-vs-soft error ratio—do you expect to survive, and which really need re-measurement?
+
+2. For a reproducible simulator baseline, is "errors per DIMM-day" the right normalization, or should one normalize per bit or per access so capacities and technologies are comparable?
+
+3. RowHammer and retention are now first-order concerns. Did your methodology have any signal on disturbance/retention-class errors, or was it blind to them—and what instrumentation would you add today?
+
+Thank you for any pointers.
+
+Best regards,
+Yang Liu

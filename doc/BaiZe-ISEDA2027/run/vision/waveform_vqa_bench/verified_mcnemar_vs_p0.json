@@ -1,0 +1,72 @@
+{
+  "baseline": {
+    "n_common": 113,
+    "p0_majority_pass": 87,
+    "arm_majority_pass": 6,
+    "mcnemar_b": 83,
+    "mcnemar_c": 2,
+    "mcnemar_p": 0.0,
+    "significant": true,
+    "method": "majority vote across 3 runs"
+  },
+  "P1": {
+    "n_common": 113,
+    "p0_majority_pass": 87,
+    "arm_majority_pass": 69,
+    "mcnemar_b": 32,
+    "mcnemar_c": 14,
+    "mcnemar_p": 0.01135159,
+    "significant": true,
+    "method": "majority vote across 3 runs"
+  },
+  "P2": {
+    "n_common": 113,
+    "p0_majority_pass": 87,
+    "arm_majority_pass": 57,
+    "mcnemar_b": 40,
+    "mcnemar_c": 10,
+    "mcnemar_p": 2.386e-05,
+    "significant": true,
+    "method": "majority vote across 3 runs"
+  },
+  "P3": {
+    "n_common": 113,
+    "p0_majority_pass": 87,
+    "arm_majority_pass": 73,
+    "mcnemar_b": 26,
+    "mcnemar_c": 12,
+    "mcnemar_p": 0.03355244,
+    "significant": true,
+    "method": "majority vote across 3 runs"
+  },
+  "P4_aug": {
+    "n_common": 113,
+    "p0_majority_pass": 87,
+    "arm_majority_pass": 78,
+    "mcnemar_b": 24,
+    "mcnemar_c": 15,
+    "mcnemar_p": 0.19959087,
+    "significant": false,
+    "method": "majority vote across 3 runs"
+  },
+  "P4_sel": {
+    "n_common": 113,
+    "p0_majority_pass": 87,
+    "arm_majority_pass": 77,
+    "mcnemar_b": 22,
+    "mcnemar_c": 12,
+    "mcnemar_p": 0.12144948,
+    "significant": false,
+    "method": "majority vote across 3 runs"
+  },
+  "P5": {
+    "n_common": 113,
+    "p0_majority_pass": 87,
+    "arm_majority_pass": 60,
+    "mcnemar_b": 39,
+    "mcnemar_c": 12,
+    "mcnemar_p": 0.00019804,
+    "significant": true,
+    "method": "majority vote across 3 runs"
+  }
+}

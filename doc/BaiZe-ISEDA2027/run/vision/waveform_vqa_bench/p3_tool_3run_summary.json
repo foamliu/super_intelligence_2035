@@ -1,0 +1,14 @@
+{
+  "n": 120,
+  "n_runs": 3,
+  "run_accuracies": [
+    0.6583,
+    0.6583,
+    0.6583
+  ],
+  "mean_accuracy": 0.6583,
+  "std_accuracy": 0.0,
+  "mean_pass_rate": 0.6583,
+  "deterministic": true,
+  "note": "All 3 runs identical - tool-augmented mode bypasses VQA server non-determinism"
+}

@@ -1,0 +1,63 @@
+{
+  "generated": "2026-12-11 18:03:11",
+  "model": "doubao-seed-2.0-pro-cloud",
+  "run_tag": "1211_doubao6x500",
+  "ids_file": "/nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/verified_500_ids.txt",
+  "ids_sha256": "a6b0fd7c8c2969a0eef892e032250adcfa6d32362d395c246930e61b575ac9b9",
+  "arms": {
+    "0": {
+      "config": {
+        "arm": 0,
+        "harness": "zhulong",
+        "policy": "none",
+        "thinking": "low"
+      },
+      "config_hash": "0f5b301ce6b2238a"
+    },
+    "1": {
+      "config": {
+        "arm": 1,
+        "harness": "zhulong",
+        "policy": "none",
+        "thinking": "medium"
+      },
+      "config_hash": "4ef4e4d38cc4918b"
+    },
+    "2": {
+      "config": {
+        "arm": 2,
+        "harness": "zhulong",
+        "policy": "policy",
+        "thinking": "low"
+      },
+      "config_hash": "dcd1e367e04d2a4b"
+    },
+    "3": {
+      "config": {
+        "arm": 3,
+        "harness": "zhulong",
+        "policy": "policy",
+        "thinking": "medium"
+      },
+      "config_hash": "055a9aee01e3fb9c"
+    },
+    "4": {
+      "config": {
+        "arm": 4,
+        "harness": "cline-patched",
+        "policy": "none",
+        "thinking": "medium"
+      },
+      "config_hash": "d3788ece81a7ce70"
+    },
+    "5": {
+      "config": {
+        "arm": 5,
+        "harness": "qiming",
+        "policy": "none",
+        "thinking": "none"
+      },
+      "config_hash": "820a4ac261898a23"
+    }
+  }
+}

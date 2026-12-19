@@ -1,0 +1,13 @@
+Beste professor Groth,
+
+I am Yang Liu, working on LLM agents and evaluation harnesses (https://foamliu.github.io/). I have been reading your interactive simulation benchmark for sequential diagnosis of engineered systems, and the explicit action-observation loop is close to what we try to evaluate in tool-using agents.
+
+Three questions:
+1. With five engineered systems and 135 annotated scenarios, how were fault types and difficulty factors balanced—especially when each test changes the information state—and did you construct matched scenarios that differ in one factor?
+2. What does the simulator expose to an assistant: full history, partial observations, or a compact state? How sensitive are success rates to that representation and to the action budget?
+3. Your knowledge-graph assistant and LLM assistants showed different failure profiles; which diagnostic-quality metric best separated them, and how should time cost and stability be normalized across systems?
+
+Thank you for making sequential diagnosis measurable.
+
+Best regards,
+Yang Liu

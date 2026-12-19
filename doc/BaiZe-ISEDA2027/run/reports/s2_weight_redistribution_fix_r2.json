@@ -1,0 +1,46 @@
+{
+  "report": "s2_weight_redistribution_fix_r2",
+  "generated": "2026-12-07 09:25",
+  "blend_total": 179200000,
+  "old_weights": {
+    "en_v1_4": 0.3499999999999999,
+    "ufw_l1_en_hq": 0.030000000000000013,
+    "ufw_zh": 0.02,
+    "code_l2": 0.164,
+    "code_l3": 0.05000000000000001,
+    "stackv3_filt": 0.18600000000000003,
+    "math_l1": 0.045000000000000005,
+    "math_l3": 0.021,
+    "math_new_combined": 0.13399999999999998
+  },
+  "new_weights": {
+    "en_v1_4": 0.3620200336265331,
+    "ufw_l1_en_hq": 0.01883494731748278,
+    "ufw_zh": 0.019145019055984067,
+    "code_l2": 0.22793578125000005,
+    "code_l3": 0.04765205357142857,
+    "stackv3_filt": 0.12441216517857144,
+    "math_l1": 0.025486428571428573,
+    "math_l3": 0.015472321428571429,
+    "math_new_combined": 0.15904125
+  },
+  "old_overlap_pct": 3.56,
+  "new_overlap_pct": 1.7519,
+  "domain_weights": {
+    "web": 0.4,
+    "code": 0.4,
+    "math": 0.2
+  },
+  "source_max_weights": {
+    "code_l2": 0.18415919642857143,
+    "code_l3": 0.04765205357142857,
+    "en_v1_4": 0.34783723214285717,
+    "math_l1": 0.025486428571428573,
+    "math_l3": 0.015472321428571429,
+    "math_new_combined": 0.2243689174107143,
+    "stackv3_filt": 0.12441216517857143,
+    "ufw_l1_en_hq": 0.018097053571428573,
+    "ufw_zh": 0.018394977678571428
+  },
+  "fix": "Cap source weight at min_shard_capacity \u00d7 n_shards / blend_total; redistribute excess to sources with spare capacity in same domain"
+}

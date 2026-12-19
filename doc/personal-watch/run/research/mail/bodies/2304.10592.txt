@@ -1,0 +1,16 @@
+Dear Professor Elhoseiny,
+
+Your MiniGPT-4 result is striking: a frozen visual encoder and a frozen Vicuna connected by a single projection layer already yields abilities such as sketching a website or explaining a food photo. I am studying how much visual grounding survives when the language model and encoder are both frozen, particularly for diagrams and instrument screens.
+
+Three questions:
+
+1. With only one projection layer, which visual details are systematically lost (small text, thin lines, exact counts)? Did the second-stage detailed-description data mainly improve fluency, or also grounding?
+
+2. For domain diagrams where natural captions are scarce, would you still use the two-stage recipe, or start with synthetic detailed descriptions plus instruction data?
+
+3. Your qualitative examples are compelling. What quantitative probe would you recommend to separate genuine visual grounding from language priors, especially at the 2B scale?
+
+Thank you for your time.
+
+Best regards,
+Yang Liu

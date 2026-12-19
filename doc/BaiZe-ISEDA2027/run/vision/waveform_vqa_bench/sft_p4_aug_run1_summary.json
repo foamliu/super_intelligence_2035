@@ -1,0 +1,114 @@
+{
+  "n": 120,
+  "n_correct": 84,
+  "accuracy": 0.7,
+  "by_level": {
+    "L3": {
+      "correct": 32,
+      "total": 40,
+      "acc": 0.8
+    },
+    "L2": {
+      "correct": 33,
+      "total": 41,
+      "acc": 0.8049
+    },
+    "L1": {
+      "correct": 19,
+      "total": 39,
+      "acc": 0.4872
+    }
+  },
+  "by_skill": {
+    "protocol_ack": {
+      "correct": 1,
+      "total": 7,
+      "acc": 0.1429
+    },
+    "freq_ratio": {
+      "correct": 7,
+      "total": 7,
+      "acc": 1.0
+    },
+    "period_compare": {
+      "correct": 7,
+      "total": 7,
+      "acc": 1.0
+    },
+    "freq_compare": {
+      "correct": 7,
+      "total": 7,
+      "acc": 1.0
+    },
+    "cycle_count": {
+      "correct": 11,
+      "total": 13,
+      "acc": 0.8462
+    },
+    "rise_edge_count": {
+      "correct": 0,
+      "total": 9,
+      "acc": 0.0
+    },
+    "fall_edge_count": {
+      "correct": 0,
+      "total": 9,
+      "acc": 0.0
+    },
+    "duty_cycle": {
+      "correct": 5,
+      "total": 8,
+      "acc": 0.625
+    },
+    "high_time_fraction": {
+      "correct": 3,
+      "total": 8,
+      "acc": 0.375
+    },
+    "delay_measure": {
+      "correct": 6,
+      "total": 7,
+      "acc": 0.8571
+    },
+    "setup_violation": {
+      "correct": 6,
+      "total": 7,
+      "acc": 0.8571
+    },
+    "counter_final_value": {
+      "correct": 8,
+      "total": 8,
+      "acc": 1.0
+    },
+    "counter_hex": {
+      "correct": 8,
+      "total": 8,
+      "acc": 1.0
+    },
+    "glitch_detect": {
+      "correct": 2,
+      "total": 2,
+      "acc": 1.0
+    },
+    "glitch_position": {
+      "correct": 1,
+      "total": 1,
+      "acc": 1.0
+    },
+    "amplitude_read": {
+      "correct": 4,
+      "total": 4,
+      "acc": 1.0
+    },
+    "amplitude_pp": {
+      "correct": 4,
+      "total": 4,
+      "acc": 1.0
+    },
+    "period_read": {
+      "correct": 4,
+      "total": 4,
+      "acc": 1.0
+    }
+  }
+}

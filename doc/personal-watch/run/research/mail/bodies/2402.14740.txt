@@ -1,0 +1,14 @@
+I am Yang Liu, a researcher working on LLM agents; you can find my work at https://foamliu.github.io/. I have been reading "Back to Basics" closely because we are moving from PPO-style RLHF toward simpler REINFORCE-style objectives for verifiable-reward training.
+
+Three concrete questions:
+
+1. RLOO relies on a leave-one-out baseline over k samples per prompt. How sensitive is the final quality to k, and did you observe the variance of the LOO estimator becoming the bottleneck at small k? Was there a k beyond which gains saturated?
+
+2. In our setting the reward is binary/verifiable rather than a learned RM. Does the LOO baseline still help there, or does the estimator collapse to a simpler form when rewards are bounded and deterministic?
+
+3. With inference engines such as vLLM, rollouts are often slightly stale. How did you handle off-policy drift in the REINFORCE variant, and is importance correction needed in practice?
+
+Thank you for any details you can share.
+
+Best regards,
+Yang Liu

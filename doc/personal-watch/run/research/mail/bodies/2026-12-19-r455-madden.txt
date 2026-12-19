@@ -1,0 +1,14 @@
+Dear Professor Madden,
+
+I am Yang Liu, a researcher working on LLM-agent evaluation and data-intensive systems; my page is https://foamliu.github.io/.
+
+I have been revisiting your 2013 Foundations and Trends survey with Abadi, Boncz, Harizopoulos, and Idreos on column-oriented database systems. Its treatment of vectorized processing, compression, operating directly on compressed data, and late materialization has shaped how we think about laying out benchmark traces and execution logs for analysis.
+
+Three questions on whether that guidance still holds:
+1) For agent-observability workloads (many narrow columns, append-heavy writes, large scans over a few fields), is a column-store still the right default, and where do vectorization and late materialization break down relative to row-oriented engines?
+2) C-Store and MonetDB/VectorWise later evolved into Vertica and Ingres VectorWise; do the survey's compression and direct-operation tradeoffs still hold on modern hardware (NVMe, wider SIMD), or has the boundary shifted?
+3) For reproducible benchmarking of these systems, what minimal workload and configuration metadata should accompany scan and aggregation results so comparisons across prototypes remain fair?
+
+Thank you for any guidance.
+Best regards,
+Yang Liu

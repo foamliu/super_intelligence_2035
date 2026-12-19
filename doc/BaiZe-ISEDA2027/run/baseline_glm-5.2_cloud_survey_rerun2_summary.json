@@ -1,0 +1,23 @@
+{
+  "arm": "glm-5.2_cloud_survey_rerun2",
+  "model": "GLM-5.2 (cloud, cxmt/glm-5.2)",
+  "model_path": "cloud API (cxmt/glm-5.2)",
+  "served_model_name": "glm-5.2",
+  "endpoint": "cloud (opencode)",
+  "gpu": "N/A (cloud)",
+  "parser": "N/A (cloud)",
+  "serving_engine": "cloud API",
+  "run": "rerun2 (3rd run)",
+  "n_tasks": 158,
+  "n_pass": 117,
+  "pass_rate_pct": 74.05,
+  "pass_rate_fraction": 0.740506329113924,
+  "caliber": "A0_base_ragfix (has-RAG :9003 + sandbox reachable + no_sandbox prompt + cline harness + PreToolUse hook + -p 8 -n + 158 tasks + Pass@1 + 2500s + 1-run)",
+  "timestamp": "2026-12-09T12:17:58",
+  "note": "GLM-5.2 cloud eval rerun2. Three runs: 77.22% / 55.06% / 74.05%. Significant non-determinism in sandbox scoring. User reported 83.3±3.1.",
+  "all_runs": {
+    "run1": 0.7722,
+    "run2": 0.5506,
+    "rerun2": 0.7405
+  }
+}

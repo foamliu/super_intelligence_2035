@@ -1,0 +1,12 @@
+Dear Professor Gkioxari,
+
+My name is Yang Liu; I work on LLM agents for chip design and on visual perception for layout and package screenshots (homepage: https://foamliu.github.io/). We use a Mask R-CNN-style region head as a baseline for dense, low-contrast targets, so two details in your paper matter to us.
+
+First, RoIAlign removes RoIPool's quantization and bilinearly samples four points per bin. When a target is small relative to the 1/16 feature stride, which becomes the bottleneck first - increasing samples per bin (4 to more) or the mask resolution m (14 vs 28)?
+
+Second, the mask branch predicts K independent m x m masks with a per-pixel sigmoid, so classes do not compete for the mask. For heavily overlapping classes (e.g., metal vs via), does this decoupled sigmoid leak between classes, and is mask AP still a fair proxy when the mask is only used as a region-quality filter rather than final segmentation?
+
+Any pointer would directly inform our data annotation and head choice.
+
+Best regards,
+Yang Liu

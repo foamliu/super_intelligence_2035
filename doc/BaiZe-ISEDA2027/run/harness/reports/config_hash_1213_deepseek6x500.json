@@ -1,0 +1,63 @@
+{
+  "generated": "2026-12-15 11:37:56",
+  "model": "deepseek-v4-pro-cloud",
+  "run_tag": "1213_deepseek6x500",
+  "ids_file": "/nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full/verified_500_ids.txt",
+  "ids_sha256": "a6b0fd7c8c2969a0eef892e032250adcfa6d32362d395c246930e61b575ac9b9",
+  "arms": {
+    "0": {
+      "config": {
+        "arm": 0,
+        "harness": "zhulong",
+        "policy": "none",
+        "thinking": "low"
+      },
+      "config_hash": "bae0f853dffe011d"
+    },
+    "1": {
+      "config": {
+        "arm": 1,
+        "harness": "zhulong",
+        "policy": "none",
+        "thinking": "medium"
+      },
+      "config_hash": "773c743f8a19be4c"
+    },
+    "2": {
+      "config": {
+        "arm": 2,
+        "harness": "zhulong",
+        "policy": "policy",
+        "thinking": "low"
+      },
+      "config_hash": "98f91e81957bc3c0"
+    },
+    "3": {
+      "config": {
+        "arm": 3,
+        "harness": "zhulong",
+        "policy": "policy",
+        "thinking": "medium"
+      },
+      "config_hash": "5aeff43b7a10aa74"
+    },
+    "4": {
+      "config": {
+        "arm": 4,
+        "harness": "cline-patched",
+        "policy": "none",
+        "thinking": "medium"
+      },
+      "config_hash": "5f61a87859fa7fe6"
+    },
+    "5": {
+      "config": {
+        "arm": 5,
+        "harness": "qiming",
+        "policy": "none",
+        "thinking": "none"
+      },
+      "config_hash": "63d1b626dfd5497d"
+    }
+  }
+}

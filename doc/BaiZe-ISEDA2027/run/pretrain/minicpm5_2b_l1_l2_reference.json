@@ -1,0 +1,83 @@
+{
+  "model": "MiniCPM5-2B",
+  "model_dir": "/nas_train/app.e0031982/models/MiniCPM5-2B",
+  "gguf": "/nas_train/app.e0031982/models/baize2b_gguf/minicpm5-2b-f16.gguf",
+  "l1_backend": "llama.cpp (llama-server, logit_bias teacher forcing, GGUF F16)",
+  "l2_backend": "llama.cpp (llama-server, GGUF F16, CPU generation)",
+  "limit": 100,
+  "l1_avg": 0.66125,
+  "l2_avg": 0.5850000000000001,
+  "l1_results": {
+    "arc_challenge": {
+      "acc": 0.44,
+      "acc_norm": 0.38,
+      "harness": 0.38
+    },
+    "arc_easy": {
+      "acc": 0.69,
+      "acc_norm": 0.71,
+      "harness": 0.71
+    },
+    "boolq": {
+      "acc": 0.84,
+      "acc_norm": null,
+      "harness": 0.84
+    },
+    "hellaswag": {
+      "acc": 0.45,
+      "acc_norm": 0.58,
+      "harness": 0.58
+    },
+    "openbookqa": {
+      "acc": 0.28,
+      "acc_norm": 0.38,
+      "harness": 0.38
+    },
+    "piqa": {
+      "acc": 0.77,
+      "acc_norm": 0.79,
+      "harness": 0.79
+    },
+    "sciq": {
+      "acc": 0.98,
+      "acc_norm": 0.95,
+      "harness": 0.95
+    },
+    "winogrande": {
+      "acc": 0.66,
+      "acc_norm": null,
+      "harness": 0.66
+    }
+  },
+  "l2_results": {
+    "gsm8k": {
+      "acc": 0.79,
+      "n": 100
+    },
+    "math": {
+      "acc": 0.46,
+      "n": 100
+    },
+    "humaneval": {
+      "acc": 0.7,
+      "n": 100
+    },
+    "mbpp": {
+      "acc": 0.24,
+      "n": 100
+    },
+    "bbh": {
+      "acc": 0.87,
+      "n": 100
+    },
+    "mmlu": {
+      "acc": 0.45,
+      "n": 100
+    }
+  },
+  "repro": {
+    "l1": "llama-server -m /nas_train/app.e0031982/models/baize2b_gguf/minicpm5-2b-f16.gguf -t 4 -c 4096 --parallel 2 --port 8192 && python3 pretrain_cpu_eval_gguf/gguf_lmeval_run.py --base-url http://127.0.0.1:8192 --hf-dir /nas_train/app.e0031982/models/MiniCPM5-2B --output <out> --tasks arc_challenge,arc_easy,boolq,hellaswag,openbookqa,piqa,sciq,winogrande --limit 100",
+    "l2": "llama-server -m /nas_train/app.e0031982/models/baize2b_gguf/minicpm5-2b-f16.gguf -t 8 -c 8192 --parallel 2 --port 8193 && python3 pretrain/minicpm5_2b_l2_llamacpp.py --base-url http://127.0.0.1:8193 --limit 100 --outdir <out>"
+  },
+  "generated_at": "2026-12-11 14:42:48"
+}

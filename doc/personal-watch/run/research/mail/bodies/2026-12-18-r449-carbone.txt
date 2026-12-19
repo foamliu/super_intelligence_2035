@@ -1,0 +1,14 @@
+Dear Dr. Carbone,
+
+My name is Yang Liu; I study LLM-agent runtimes and their evaluation, and my page is https://foamliu.github.io/.
+
+I returned to your Flink paper while designing agent evaluations that mix streaming events with batch backfills. I was struck by the claim that streaming, batch, iterative, and interactive workloads can share one pipelined fault-tolerant dataflow runtime: asynchronous barrier snapshotting (ABS), pipelined versus blocking exchange with buffer timeouts (20 ms at ~1.5M events/s vs 50 ms and >80M events/s), and iteration barriers for BSP-style loops.
+
+Three questions:
+1) ABS assumes replayable sources and checkpoints operator state plus stream positions. When a pipeline includes non-replayable tool calls or side effects, how should recovery cost be bounded, and which source or harness state must be logged?
+2) Pipelined exchange propagates backpressure; blocking exchange isolates stages but buffers data. For long-tail tool calls, how should buffer timeouts and checkpoint intervals be chosen without turning tail latency into failures?
+3) For iterative synthesis or placement loops, what minimal invariants should a harness verify around iteration barriers and superstep state before claiming exactly-once recovery?
+
+Thank you for any guidance you can share.
+Best regards,
+Yang Liu

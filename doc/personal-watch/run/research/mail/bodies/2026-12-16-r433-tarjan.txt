@@ -1,0 +1,11 @@
+I am Yang Liu, a researcher working on LLM agents and evaluation harnesses (https://foamliu.github.io/). Your 1972 paper on depth-first search is still the reference we reach for when we need cycle detection or connectivity on large dependency graphs, and I want to make sure I read its practical boundaries correctly.
+
+Three questions on the linear-time DFS results:
+1. For graphs with hundreds of millions of edges (hardware netlists, toolchain dependency graphs), which part of the 1972 O(V+E) scheme is most fragile in practice: iterative vs. recursive DFS, adjacency layout, or maintaining the lowpoint values?
+2. When a graph changes only slightly between iterations (e.g., placement or routing updates), is it worthwhile to maintain DFS lowpoint/biconnected/SCC structure incrementally, or is full re-traversal usually the better engineering choice?
+3. In parallel or out-of-core settings, do the original depth-first bounds still guide the right decomposition, or does DFS's serial nature mean one should switch to a different graph abstraction?
+
+Thank you for making these algorithms clear enough to behave like standards.
+
+Best regards,
+Yang Liu

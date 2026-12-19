@@ -1,0 +1,16 @@
+Dear Dr. Sarna,
+
+I am Yang Liu, a researcher working on LLM agents and vision encoders for chip design (https://foamliu.github.io/).
+
+Your supervised contrastive loss reframed representation learning as pulling same-class embeddings together while pushing different classes apart, and the comparison of two loss formulations was clarifying for how I set it up. Three questions on the small-label regime.
+
+First, between the version that takes the log outside the positive sum (L_out) and the one inside (L_in), the paper favors L_out. How sensitive is that choice to the temperature tau and to the number of positives per anchor when each class has only tens of examples?
+
+Second, you show gains over cross-entropy and robustness to natural corruptions. Is that mostly from the multiple positives in the denominator, or from the explicit inter-class negatives? If labels are somewhat noisy, does SupCon degrade gracefully, or does label noise hurt more than with cross-entropy?
+
+Third, with ResNet-200 you reached 81.4% top-1 on ImageNet. When labels are limited and strong augmentation such as AutoAugment is also in play, are the two benefits roughly additive, or do they saturate?
+
+Thank you for your time.
+
+Best regards,
+Yang Liu

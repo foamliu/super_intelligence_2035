@@ -1,0 +1,2 @@
+case_id	domain	judge_layers	assertion_count	revise_comment	revise_at	revise_by
+EDA-Eval-DesignFlow-SdcUnitPsFix-001	pnr_signoff	["L1", "L2.live"]	21	改造这个 case：造一个极小 netlist + 用 Au22 lib，把 L2.live 从 shim tclsh 换成真 pt_shell STA（判分比对 WNS / create_clock period）	2026-12-11 06:01:00	沈佳成

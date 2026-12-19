@@ -1,0 +1,15 @@
+Dear Professor Leiserson,
+
+I'm Yang Liu, a researcher working on LLM agents for EDA tasks; my homepage is https://foamliu.github.io/.
+
+I've been reading your 1991 Algorithmica paper "Retiming synchronous circuitry" while building checkable timing-optimization tasks for agent evaluation. The formulation of moving registers across combinational logic to minimize clock period (and register count) via difference constraints / minimum cycle ratio is the part I keep coming back to.
+
+Three questions:
+1. For a benchmark, I want to score a retimed netlist against your optimal clock-period bound. When initial-state behavior matters, what is the cleanest way to state the equivalence obligation (retimed state mapping) so a checker cannot pass a functionally different but timing-equivalent design?
+2. The polynomial algorithms assume unit/known combinational delays. In modern power-aware flows with multi-Vt cells and clock gating, which single relaxation breaks the bound first, and is there a cheap way to certify when the classic bound is still valid?
+3. Multi-cycle paths: can they be folded into the retiming graph, or do they require a separate feasibility check?
+
+Thank you for any pointers.
+
+Best regards,
+Yang Liu

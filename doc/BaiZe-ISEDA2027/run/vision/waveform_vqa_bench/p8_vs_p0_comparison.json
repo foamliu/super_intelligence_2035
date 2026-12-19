@@ -1,0 +1,13 @@
+{
+  "a_name": "P8",
+  "b_name": "P0",
+  "n_common": 113,
+  "a_acc_pct": 69.91,
+  "b_acc_pct": 76.99,
+  "delta_pp": -7.08,
+  "b_count": 19,
+  "c_count": 11,
+  "mcnemar_p": 0.20048842206597334,
+  "significant": false,
+  "method": "majority vote across 3 runs, exact binomial two-sided"
+}

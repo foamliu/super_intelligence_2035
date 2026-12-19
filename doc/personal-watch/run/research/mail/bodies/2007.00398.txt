@@ -1,0 +1,16 @@
+Dear Dr. Mathew,
+
+I read your DocVQA paper with great interest, especially the distinction between questions answerable from local text and those that require document structure. I work on LLM agents that must read engineering reports and specification pages as images, so your 50,000-question, 12,000-document setup is a useful reference.
+
+I have three questions:
+
+1. Which question types in DocVQA depend most on layout (tables, forms, reading order) rather than local OCR text? How did you separate structure understanding from OCR quality in the analysis?
+
+2. Human accuracy is 94.36%, but model baselines lag substantially. In your view, how much of that gap is OCR error versus multi-hop reasoning over the page, and did any ablation replace OCR with gold text?
+
+3. For engineering documents where numeric values and units matter, would you recommend exact match, ANLS, or a token-aware metric? What pitfalls should we avoid?
+
+Thank you for your time.
+
+Best regards,
+Yang Liu

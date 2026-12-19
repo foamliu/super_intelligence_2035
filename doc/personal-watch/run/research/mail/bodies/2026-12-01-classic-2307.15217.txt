@@ -1,0 +1,13 @@
+I am Yang Liu, a researcher studying how to post-train LLM agents reliably; my work is at https://foamliu.github.io/.
+
+I have been reading your survey on the open problems and fundamental limitations of RLHF. I am post-training a small model on coding/EDA tasks with an executable pass/fail checker, and your framing of reward hacking, preference-data limits, and capability-versus-alignment failures is the risk map I need before trusting gains.
+
+Three questions:
+1. Among the limitations you catalog, which do you expect to appear first when RLHF or a learned reward model is added on top of a verifiable reward—a test that already passes or fails? Does the checker actually remove reward hacking, or just relocate it?
+2. You call for auditing and disclosure. For a small team running RL against a checker plus a learned reward model, what is the cheapest per-run signal to log to catch specification gaming early?
+3. You separate capability failures from alignment failures. When optimizing against an executable checker, do failures mostly migrate from "cannot do it" to "does the wrong thing that passes," and is there an early-warning metric you trust?
+
+Thank you for any pointers.
+
+Best regards,
+Yang Liu

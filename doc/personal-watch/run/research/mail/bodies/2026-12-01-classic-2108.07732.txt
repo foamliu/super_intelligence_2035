@@ -1,0 +1,13 @@
+I am Yang Liu, a researcher working on LLM agents for hardware/EDA flows; my work is at https://foamliu.github.io/.
+
+I have been reading your "Program Synthesis with Large Language Models" paper, and the distinction you draw between a model that can generate plausible code and a model that passes hidden tests is exactly the tension I run into when scoring agent-written EDA scripts.
+
+Three questions:
+1. In MBPP each problem ships with three assertions. How much does pass@k move when those assertions are hidden from the prompt rather than shown as few-shot examples—do you have a measured gap?
+2. The paper separates functional correctness by tests from similarity to a reference solution. How often do the two disagree, and which better predicts whether a human would accept the answer?
+3. For a small model on a narrow domain (a few hundred hardware scripts), is the binding constraint data volume or test quality? What would you check first?
+
+Thank you for any pointers.
+
+Best regards,
+Yang Liu

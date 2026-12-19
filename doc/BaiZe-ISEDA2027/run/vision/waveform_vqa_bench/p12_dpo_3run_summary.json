@@ -1,0 +1,129 @@
+{
+  "model": "Qwen3.5-2B+p12_dpo_adapter+selective_tool",
+  "server": "http://127.0.0.1:30015",
+  "n_runs": 3,
+  "n_questions": 120,
+  "run_accuracies": [
+    0.8,
+    0.8,
+    0.8
+  ],
+  "mean_accuracy": 0.8,
+  "std_accuracy": 0.0,
+  "cheat_rate": 0.0,
+  "by_level": {
+    "L3": {
+      "correct": 34,
+      "total": 40,
+      "acc": 0.85
+    },
+    "L2": {
+      "correct": 31,
+      "total": 41,
+      "acc": 0.7561
+    },
+    "L1": {
+      "correct": 31,
+      "total": 39,
+      "acc": 0.7949
+    }
+  },
+  "by_skill": {
+    "protocol_ack": {
+      "correct": 1,
+      "total": 7,
+      "acc": 0.1429
+    },
+    "freq_ratio": {
+      "correct": 7,
+      "total": 7,
+      "acc": 1.0
+    },
+    "period_compare": {
+      "correct": 7,
+      "total": 7,
+      "acc": 1.0
+    },
+    "freq_compare": {
+      "correct": 7,
+      "total": 7,
+      "acc": 1.0
+    },
+    "cycle_count": {
+      "correct": 13,
+      "total": 13,
+      "acc": 1.0
+    },
+    "rise_edge_count": {
+      "correct": 9,
+      "total": 9,
+      "acc": 1.0
+    },
+    "fall_edge_count": {
+      "correct": 9,
+      "total": 9,
+      "acc": 1.0
+    },
+    "duty_cycle": {
+      "correct": 3,
+      "total": 8,
+      "acc": 0.375
+    },
+    "high_time_fraction": {
+      "correct": 3,
+      "total": 8,
+      "acc": 0.375
+    },
+    "delay_measure": {
+      "correct": 7,
+      "total": 7,
+      "acc": 1.0
+    },
+    "setup_violation": {
+      "correct": 7,
+      "total": 7,
+      "acc": 1.0
+    },
+    "counter_final_value": {
+      "correct": 8,
+      "total": 8,
+      "acc": 1.0
+    },
+    "counter_hex": {
+      "correct": 8,
+      "total": 8,
+      "acc": 1.0
+    },
+    "glitch_detect": {
+      "correct": 2,
+      "total": 2,
+      "acc": 1.0
+    },
+    "glitch_position": {
+      "correct": 1,
+      "total": 1,
+      "acc": 1.0
+    },
+    "amplitude_read": {
+      "correct": 0,
+      "total": 4,
+      "acc": 0.0
+    },
+    "amplitude_pp": {
+      "correct": 0,
+      "total": 4,
+      "acc": 0.0
+    },
+    "period_read": {
+      "correct": 4,
+      "total": 4,
+      "acc": 1.0
+    }
+  },
+  "adapter_dir": "/nas_data/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/vision/waveform_vqa_bench/sft_p12_dpo_adapter",
+  "base_adapter": "/nas_data/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/vision/waveform_vqa_bench/sft_p7_targeted_adapter",
+  "selective_tool": true,
+  "method": "online_dpo",
+  "ref_paper": "PIVOT arXiv:2510.16333 (ICLR 2026)",
+  "ts": "2026-12-13T01:05:44"
+}

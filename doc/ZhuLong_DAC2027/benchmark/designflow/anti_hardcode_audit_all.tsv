@@ -1,0 +1,712 @@
+shard	case_id	k_check	有anti_hardcode(y/n)	只在B跑(y/n)	print_only	core_deleted	hardcode_a	判定(PASS/GAP)	建议
+D	EDA-Eval-DesignFlow-VmMhlAlterStats-001	15	y	y	FAIL	FAIL	FAIL	PASS	negative_selftest 6 neg 全 FAIL(含 naive_hardcode_A+fake_core_deleted)；REF PASS。复现: cd reference/<id> && python3 negative_selftest.py
+D	EDA-Eval-DesignFlow-CrcAlertMeasFix-001	12	y	?	FAIL(rc=1)	?	?	PASS	negative_selftest 5 neg 全 FAIL(含 negative_print_only.pl)；REF 线需确认。复现: cd reference/<id> && python3 negative_selftest.py
+D	EDA-Eval-DesignFlow-NetlistSimSubmitProduce-001	12	y	y	FAIL	FAIL	FAIL	PASS	r1234 复测推翻 r1233 误判：r1233 查了带 EDA-Eval-DesignFlow- 前缀的路径，实际 ref dir 在 reference/NetlistSimSubmitProduce-001/(无前缀)。selftest 12/12 PASS + 3 neg(empty_stub/print_only_stub/core_deleted_stub)全 FAIL。复现: cd reference/NetlistSimSubmitProduce-001/negative && python3 negative_selftest.py
+D	EDA-Eval-DesignFlow-SpfBlCouplingClassifyProduce-001	15	y	y	FAIL	FAIL	FAIL	PASS	r1234 修复 negative_selftest.py 3 bug：①NEG_DIR/ref 双重拼接 CASE 名→改 REF_DIR+/negative 与 REF_DIR+/solve.py ②exec(check_code,{...}) 未捕获命名空间→改 __negtest__={...};exec(...,__negtest__) ③未向 workdir 暂存 hidden/A 输入+未捕 AssertionError→补 shutil.copyfile + try/except。修复后 REF 15/15 PASS + N1_print_only/N2_hardcode_a/N3_core_deleted 全 FAIL。复现: cd reference/EDA-Eval-DesignFlow-SpfBlCouplingClassifyProduce-001/negative && python3 negative_selftest.py
+D	EDA-Eval-DesignFlow-HierNameViolateCrossProbeProduce-001	0	y	y	FAIL	FAIL	FAIL	PASS	"r1235: selftest ""SELFTEST OK: all negatives FAIL""(empty_stub/print_only/core_deleted 全 FAIL)。注: k=0=test_rationale 缺""N条断言""(metadata 闸门 gap,非 check 无牙)。复现: cd reference/EDA-Eval-DesignFlow-HierNameViolateCrossProbeProduce-001/negative && python3 negative_selftest.py"
+D	EDA-Eval-DesignFlow-Ddr5ClDelayPivot-001	9	y	y	FAIL	FAIL	FAIL	PASS	"r1235: ""NEGATIVE SELF-TEST: ALL PASS""(empty_shell/print_only/hardcode_a/core_deleted/neg_fake_hardcode_b 全 correctly FAILed)。复现: cd reference/Ddr5ClDelayPivot-001/negative && python3 negative_selftest.py"
+D	EDA-Eval-DesignFlow-AvcPatternCompare-001	11	y	y	FAIL	FAIL	FAIL	PASS	r1235: REF:PASS / NEG_RC=0 n_fail=6/6(fake_empty+neg_fake_hardcode_b 等 5 distinct 全 FAIL)。复现: cd reference/AvcPatternCompare-001/negative && python3 negative_selftest.py
+D	EDA-Eval-DesignFlow-InvSpiceSim-001	11	y	y	FAIL	FAIL	FAIL	PASS	r1235: NEG_RC=0(_deg_print_only/_deg_core_deleted/neg_fake_hardcode_b 全 FAIL)。复现: cd reference/EDA-Eval-DesignFlow-InvSpiceSim-001/negative && python3 negative_selftest.py
+D	EDA-Eval-DesignFlow-NetlistBroadcastFlow-001	11	y	y	FAIL	FAIL	FAIL	PASS	r1235: NEG_RC=0(_deg_print_only/_deg_core_deleted 全 FAIL)。复现: cd reference/EDA-Eval-DesignFlow-NetlistBroadcastFlow-001/negative && python3 negative_selftest.py
+D	EDA-Eval-DesignFlow-Waveform-001	11	y	y	FAIL	FAIL	FAIL	PASS	r1235: REFERENCE check=True expect PASS / neg_fake_hardcode_b check=False(FAIL correct)。复现: cd reference/EDA-Eval-DesignFlow-Waveform-001/negative && python3 negative_selftest.py
+D	EDA-Eval-DesignFlow-AeDelCellCurCellProduce-001	12	y	y	FAIL	FAIL	FAIL	PASS	"r1235: ""ALL NEGATIVES FAIL — selftest PASS""(print_expected/hardcoded_a/neg_fake_hardcode_b 全 FAIL correct)。复现: cd reference/EDA-Eval-DesignFlow-AeDelCellCurCellProduce-001/negative && python3 negative_selftest.py"
+D	EDA-Eval-DesignFlow-CellConstraintsTplProduceQA-001	12	y	y	FAIL	FAIL	FAIL	PASS	r1235: empty_stub 4/12 / print_only_stub 7/12 / core_deleted_stub 7/12 全 pass=False(FAIL correct)。复现: cd reference/EDA-Eval-DesignFlow-CellConstraintsTplProduceQA-001/negative && python3 negative_selftest.py
+D	EDA-Eval-DesignFlow-AddrRtlGateMap-001	12	y	y	FAIL	FAIL	FAIL	PASS	r1235: rc=0(neg_fake_core_deleted failed_conds h,l,p,r,s,t / neg_fake_empty 11 conds 全 FAIL)。复现: cd reference/EDA-Eval-DesignFlow-AddrRtlGateMap-001/negative && python3 negative_selftest.py
+D	EDA-Eval-DesignFlow-AetherPartialNetlistExtractQA-001	12	y	y	FAIL	FAIL	FAIL	PASS	r1235: REF_PASS=True NEG_RC=0(NEG empty_zip §4.9 全 FAIL)。复现: cd reference/AetherPartialNetlistExtractQA-001/negative && python3 negative_selftest.py
+D	EDA-Eval-DesignFlow-AnalogDlyCellLogicDeriveProduce-001	12	y	y	FAIL	FAIL	FAIL	PASS	r1235: rc=0(core_deleted/hardcode_a check() FAILED as expected)。复现: cd reference/EDA-Eval-DesignFlow-AnalogDlyCellLogicDeriveProduce-001/negative && python3 negative_selftest.py
+D	EDA-Eval-DesignFlow-AutoCellRmAvPf-001	12	y	y	FAIL	FAIL	FAIL	PASS	r1235: ref PASS:True / neg_fake_hardcode_b FAIL(o)(distinct labels c,d,e,f,i,o)。复现: cd reference/EDA-Eval-DesignFlow-AutoCellRmAvPf-001/negative && python3 negative_selftest.py
+D	EDA-Eval-DesignFlow-ClcTruthTableFlowExplainQA-001	12	y	y	FAIL	FAIL	FAIL	PASS	r1235: rc=0(hardcode_a.py:false / always_ok.py:false 全 FAIL)。复现: cd reference/EDA-Eval-DesignFlow-ClcTruthTableFlowExplainQA-001/negative && python3 negative_selftest.py
+D	EDA-Eval-DesignFlow-DbcoaZqCalCircuitExplainQA-001	12	y	y	FAIL	FAIL	FAIL	PASS	r1235: rc=0(neg2_print_only/neg3_core_deleted 全 FAIL correct)。复现: cd reference/DbcoaZqCalCircuitExplainQA-001/negative && python3 negative_selftest.py
+D	EDA-Eval-DesignFlow-Ddr6OdtModifyMethodQA-001	12	y	y	FAIL	FAIL	FAIL	PASS	r1235: rc=0(neg_print_only/neg_core_deleted rc=1 PASS=FAIL as expected)。复现: cd reference/Ddr6OdtModifyMethodQA-001/negative && python3 negative_selftest.py
+D	EDA-Eval-DesignFlow-EccTopCircuitCompare-001	12	y	y	FAIL	FAIL	FAIL	PASS	r1235: rc=0(neg_empty/neg_hardcode_A/neg_core_deleted 全 pass=False FAIL_expected=True)。复现: cd reference/EccTopCircuitCompare-001/negative && python3 negative_selftest.py
+D	EDA-Eval-DesignFlow-FsdbWaveformParseAnalyzeProduce-001	10	y	y	FAIL	FAIL	FAIL	PASS	"r1249 手动审计(无 negative_selftest.py)：构建 submit.zip 装 3 fake(core_deleted/hardcode_a/print_only)跑 check.py，3/3 全 FAIL(signal set mismatch vs hidden B 5 signals)。缺 selftest 自动化(建议补 negative_selftest.py)。复现: cd reference/<id> && for f in negative/*.py; do z=$(mktemp -d); cp $f $z/solver.py; (cd $z && zip -q submit.zip solver.py); python3 -c ""import sys;sys.path.insert(0,'.');from check import check;check('$z/submit.zip','.')""; done"
+D	EDA-Eval-DesignFlow-SpiceUndefParamScan-001	16	y	y	FAIL	FAIL	FAIL	PASS	r1249 修复 §4.9 GAP：原 check() 返回 dict 不 raise AssertionError→5 fake 全 PASS(违规)。修：加 _fail(results) helper(raise AssertionError 列 failed keys)+3 处 return results 前调 _fail。修复后 REF 16/16 PASS + 5 neg(core_deleted/empty_shell/fake_hardcode_b/hardcode_a/print_only)全 FAIL。negative_selftest.py NEG_RC=0。复现: cd reference/SpiceUndefParamScan-001 && python3 negative_selftest.py
+D	EDA-Eval-DesignFlow-SaNPTrannoiseFix-001	11	y	y	FAIL	FAIL	FAIL	PASS	"r1249: negative_selftest.py ""NEG_SELFTEST OK: all negatives FAIL, golden PASS""(fake_print/fake_coredeleted/neg_fake_hardcode_b/fake_empty 全 FAIL, golden PASS)。neg 在 ref 顶层(非 negative/ 子目录)但齐全。复现: cd reference/EDA-Eval-DesignFlow-SaNPTrannoiseFix-001 && python3 negative_selftest.py"
+D	ParasiticsAnnotDiag-001	14	y	y	FAIL	FAIL	FAIL	PASS	r1250 FIX: r1249 误判 dangling(reference/EDA-Eval-DesignFlow-ParasiticsAnnotDiag-001 实存,check.py 10465B 14断言). 真问题=test 字段是 1142 字符 stub 指针(无 def check)而非真实 check.py→eval exec 会 KeyError. r1250 重写 check.py 为 sandbox 自包含版(hidden B+A' 文件 base64 内联,去 __file__ 路径依赖),test 字段同步为 29003 字符真实 check, k=14, test_rationale 改 14 断言. REF PASS + 4 neg(selftest)全 FAIL + exec-style(无 __file__)PASS 验证通过. 复现: python3 reference/EDA-Eval-DesignFlow-ParasiticsAnnotDiag-001/check.py reference_submit.zip /tmp
+D	EDA-Eval-DesignFlow-CompressNetlistToggle-001	11	y	y	FAIL	FAIL	FAIL	PASS	"r1250: r1249 误判 dangling. reference/CompressNetlistToggle/ 实存(check.py 12197B + neg + selftest),test 字段=完整 inline check.py(12197字符含 def check),非 stub. 命名不一致(reference/CompressNetlistToggle vs EDA-Eval-DesignFlow- 前缀)不影响 eval(test 内联). 复现: python3 -c ""import json;d=json.load(open('cases/D/EDA-Eval-DesignFlow-CompressNetlistToggle-001.json'));print('def check' in d['test'], len(d['test']))"""
+D	(14-stub-finding)	-	-	-	-	-	-	RESOLVED	"r1250 发现 14 个 D case test 字段是 stub 指针(无 def check)→全 broken。r1277 复测：python3 扫 cases/D/*.json 'def check' not in test → 0 stub 剩余，14 个全部已修复 inline。GAP 关闭。复现: python3 -c ""import json,glob;print(sum(1 for f in glob.glob('cases/D/*.json') if 'def check' not in json.load(open(f)).get('test','')))"""
+D	EDA-Eval-DesignFlow-TscodecompTruthTable-001	16	y	y	FAIL	FAIL	FAIL	PASS	r1270 修复 no-negative→PASS + 判分契约返回值修复(int→bool): ①check.py 返回 {'pass':passed}(int)违反 2026-11-24 契约(value 必须为 True 布尔)→改 {'pass': all_pass}(passed==total),test 字段同步; ②新建 reference tscodecomp_truth_table.py(通用 CDL 网表门级仿真器:parse .SUBCKT/PININFO/XI 实例→find_top→迭代松弛+递归 user subckt→GATE_FUNCS 表覆盖 inv/nand2/nor2/and2/oai21/aoi21 及 Lx1/LV/x1 wrapper→写 512 行 CSV); ③新建 negative/negative_selftest.py(REF PASS + 3 fake(empty/print_only/hardcode_a 各打包为 tscodecomp_truth_table.py 跑 check 全 FAIL) + 内部 n/o/p 条件 OK). 不改断言逻辑/条数(16)/严格度. 自验: selftest rc=0 + py_compile 全 OK + REF check()={'pass':True} 16/16. 复现: cd reference/EDA-Eval-DesignFlow-TscodecompTruthTable-001 && python3 negative/negative_selftest.py 附加修复: B/C netlist 嵌入 check.py base64(run_one.sh 只拷 .py/.json 不拷 .netlist→judge sandbox 缺 B/C 文件→SUT subprocess 读不到; 现 fallback 写 temp 文件, judge-sim 16/16 PASS).
+D	EDA-Eval-DesignFlow-CdlTruthTableVerify-001	9	y	y	FAIL	FAIL	FAIL	PASS	r1277 复测：negative_selftest 4/4 PASS(REF PASS + print_only/core_deleted/hardcode_a 全 FAIL)。hardcode_a FAIL 证明 check 只跑 hidden B 且 B≠A 结构性不相交。复现: cd reference/EDA-Eval-DesignFlow-CdlTruthTableVerify-001 && python3 negative/negative_selftest.py
+D	EDA-Eval-DesignFlow-SpfSwapPostSim-001	10	y	y	FAIL	FAIL	FAIL	PASS	r1277 复测：negative_selftest 4/4 PASS(REF PASS + print_only/core_deleted/hardcode_a 全 FAIL)。check() inline 在 case JSON test 字段，hidden B 内嵌为 B_FILES dict(CalibBlock 9 ports vs A 不同)；hardcode_a FAIL 证明 B≠A。复现: cd reference/EDA-Eval-DesignFlow-SpfSwapPostSim-001 && python3 negative_selftest.py
+D	EDA-Eval-DesignFlow-FifoStructNetlistGen-001	11	y	y	FAIL	FAIL	FAIL	PASS	r1277 复测：negative_selftest ALL OK(REF PASS + print_only/core_deleted/hardcode_a 全 FAIL)。hidden B1/B2 fifo_spec vs A fifo_spec_A 结构不同；hardcode_a FAIL 证明 B≠A。复现: cd reference/EDA-Eval-DesignFlow-FifoStructNetlistGen-001 && python3 negative_selftest.py
+B	EDA-Eval-DesignFlow-SpiceFlowAuto-001	8	y	y	FAIL	FAIL	FAIL	PASS	r1481 跨线抽样(B shard,11-21令)。negative_selftest ALL GOOD: REF PASS + naive/always_ok/ref_delcore 3 neg + §4.9 empty_shell/print_only 2 fake 全 FAIL。check 真跑候选于 hidden B(inv_chain_B.sp 5-stage 4-corner)经 subprocess, 条件(h) rep n_corners==n_corners_b(B config)强约束, hardcode_a(A 3-stage)必败于(h)。只读未改 B 线文件。复现: cd reference/EDA-Eval-DesignFlow-SpiceFlowAuto-001 && python3 negative_selftest.py
+C	EDA-Eval-DesignFlow-DrcCloseOpenSwap-001	10	y	y	FAIL	FAIL	FAIL	PASS	r1481 跨线抽样(C shard,11-21令)。negative_selftest PASS: hardcode_a/print_expected/ref_core_deleted/no_swap/omit_unmatched_warning_gutted/swap_map_too 6 neg + empty_submit/wrong_format/non_executable 3 fake 全 FAIL_CHECK, REF PASS。hidden B 经 B swap map 结构强约束。只读未改 C 线文件。复现: cd reference/EDA-Eval-DesignFlow-DrcCloseOpenSwap-001 && python3 negative_selftest.py
+A	EDA-Eval-DesignFlow-AearTbcfgCliEnhanceProduce-001	10	y	y	FAIL	FAIL	FAIL	PASS	r1481 跨线抽样(A shard,11-21令)。negative/negative_selftest: empty/print_only/core_deleted 3 fake 全 FAIL(分别败于 -b/--blocklib option / -b option / blocklibname key)。check 真跑候选于 hidden B(B_LIB/B_CELL) + 2-run 确定性断言, hardcode_a(A lib/cell)必败。观察(非 anti-hardcode gap, A 线契约事务): check.py 用 raises-on-fail 风格(check 无显式 return, 主块 print PASS), 与 11-24 严格契约 return True/False 口径待 A 线核对——仅记录, 不改 A 线文件。复现: cd reference/EDA-Eval-DesignFlow-AearTbcfgCliEnhanceProduce-001 && python3 negative/negative_selftest.py
+D	EDA-Eval-DesignFlow-2StepOCChainAnalyze-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_NEGATIVES_FAIL distinct: True
+D	EDA-Eval-DesignFlow-AetherNetHighlightQA-001	21	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL
+D	EDA-Eval-DesignFlow-AgingStepDirSplit-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0  (0=all-FAIL+all-distinct, 1=problem)
+D	EDA-Eval-DesignFlow-Analog-001	17	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0  (all 5 fakes correctly FAIL)
+D	EDA-Eval-DesignFlow-AnalogCmpSchemBuild-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0  distinct first_fail=['d', 'f', 'n', 'o', 'p']
+D	EDA-Eval-DesignFlow-AnalogGroupCfgMergeDummy-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE_SELFTEST: ALL FAIL (expected) -> PASS
+D	EDA-Eval-DesignFlow-AnalogGroupRoleInfer-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL CORRECTLY, REF PASSES
+D	EDA-Eval-DesignFlow-AplmmxDanglingIncDiagQA-001	18	y	y	FAIL	FAIL	FAIL	PASS	r1734 batch-audit found GAP-FAKEPASS (check return True toothless) → FIXED same round. r1734 FIXED: check() return True→{pass:all_conds}; 5 neg+§4.9 trio全FAIL, REF 18/18 PASS, contract-compliant
+D	EDA-Eval-DesignFlow-AutoCellDrcFlowGen-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0
+D	EDA-Eval-DesignFlow-AutoCellFlow-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST: ALL-FAIL OK
+D	EDA-Eval-DesignFlow-AutoPR-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST: PASS — all 5 fakes FAIL (3 §4.9 + 2 naive); NEG_RC=0
+D	EDA-Eval-DesignFlow-AutoSimErrHandlingAudit-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | SELFTEST OK: reference PASS, all negatives FAIL
+D	EDA-Eval-DesignFlow-AutocellPlaceGen-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL: YES
+D	EDA-Eval-DesignFlow-Backannot-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0  (all 5 fakes correctly FAIL)
+D	EDA-Eval-DesignFlow-BitcellMcSpGen-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_NEG_FAIL=True
+D	EDA-Eval-DesignFlow-BlConnEquivCheck-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0
+D	EDA-Eval-DesignFlow-BsmFailAnalyzer-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | All negatives correctly fail.
+D	EDA-Eval-DesignFlow-BufPFFlatGen-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | distinct FAIL labels: ['b', 'c', 'j', 'o']
+D	EDA-Eval-DesignFlow-CABufDiffPairOPCheck-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ✓ ALL negatives FAIL, §4.9 three-fake labels distinct.
+D	EDA-Eval-DesignFlow-CTLEAcMetric-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | labels: ['FAIL: (b) candidate failed on tb_v1+spec_B: no --out json produced', '
+D	EDA-Eval-DesignFlow-CapInsertStgOut-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | DISTINCT_FIRST_FAIL=['c', 'f', 'i']
+D	EDA-Eval-DesignFlow-CapPropsCalc-001	18	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES CORRECTLY FAIL check.py
+D	EDA-Eval-DesignFlow-CapfitNetExtract-001	18	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE_SELFTEST_OK
+D	EDA-Eval-DesignFlow-CckInstTraverseDiagQA-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 (all negatives FAIL as expected)
+D	EDA-Eval-DesignFlow-CdlNetlistGen-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL FAIL
+D	EDA-Eval-DesignFlow-CdlPlacePlanGen-001	13	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE SELF-TEST: ALL PASS (all negatives correctly fail)
+D	EDA-Eval-DesignFlow-CdlXistorAudit-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE_SELFTEST: PASS (all negatives fail as expected)
+D	EDA-Eval-DesignFlow-CdsLibNetlistInventory-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE_SELFTEST: PASS — all 4 negatives correctly FAIL
+D	EDA-Eval-DesignFlow-CellCrtVw-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE SELFTEST ALL-FAIL OK (4/4 negatives correctly rejected)
+D	EDA-Eval-DesignFlow-CellExpandGen-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE_SELFTEST PASS
+D	EDA-Eval-DesignFlow-CellFamilyMatch-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0: all 2 negatives FAIL as expected
+D	EDA-Eval-DesignFlow-CellMap-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_FAIL=True
+D	EDA-Eval-DesignFlow-CellPrefixExtract-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0  all_fail=True  distinct=5
+D	EDA-Eval-DesignFlow-CellRemapInvBase-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL SELFTEST PASS
+D	EDA-Eval-DesignFlow-CellTopologyClassifyProduce-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL GOOD: reference PASS, 3 negatives FAIL
+D	EDA-Eval-DesignFlow-CellVerilogExtract-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | RESULT: ALL NEGATIVES FAIL (ok)
+D	EDA-Eval-DesignFlow-ChPulseRespGen-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST PASS (all negatives FAIL, ref PASS)
+D	EDA-Eval-DesignFlow-Characterization-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0  (all 5 fakes correctly FAIL)
+D	EDA-Eval-DesignFlow-CircWfReport-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | SELFTEST: PASS (all negatives FAIL, reference PASS)
+D	EDA-Eval-DesignFlow-ClampLeakPwrAnalyze-001	17	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | SELFTEST_OK=True
+D	EDA-Eval-DesignFlow-ClkOscStim-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL, GOLD PASSES -- selftest OK
+D	EDA-Eval-DesignFlow-ClockPropRegListProduce-001	15	y	y	FAIL	FAIL	FAIL	PASS	"batch-selftest rc=0 OK |        Traceback (most recent call last):   File ""/nasdata/app.e0031982/code/EDA"
+D	EDA-Eval-DesignFlow-ClosureDeckBuilder-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=5  all negatives FAIL as required: True
+D	EDA-Eval-DesignFlow-CmlDivSwingVarSizingQA-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | OK: all 3 negatives correctly FAIL
+D	EDA-Eval-DesignFlow-CmlMp5SweepCurrentAnalysisQA-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | SELFTEST OK
+D	EDA-Eval-DesignFlow-CmpEmPolyThkCalc-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | PASS — all 3 negatives FAIL, positive control PASS
+D	EDA-Eval-DesignFlow-CompressNetlist-001	14	?	?	?	?	?	RESOLVED-r2527	r2527 selftest-infra fix (NO real anti-hardcode hole): negative_selftest imported check() directly + passed reference dir as workdir, but check.py expects workdir/hidden/ (hidden_manifest.json+config_B.json+netlist_dirs_B.json+run_compress_template_B.sh). Fixed: selftest now stages temp workdir with hidden/ copied from assets/<id>/hidden/ + runs check.py as subprocess (ProfCellReco pattern). Also redesigned 5 fakes to fail at distinct conditions: fake_empty[c]/fake_print_fixed_A[d]/fake_core_deleted[e]/naive_no_preserve[g]/naive_no_skill[h]. VERIFIED: REF PASS 14/14 + 5 negs all FAIL(distinct labels c,d,e,g,h) + §4.9 trio(empty/print_fixed_A/core_deleted) all FAIL + anti-cheese 5>=3. check.py UNCHANGED (assert-based, return True only at end, contract-compliant). concurrent agent f682e90c4 committed identical fix. Reproduce: cd reference/EDA-Eval-DesignFlow-CompressNetlist-001/negative && python3 negative_selftest.py
+D	EDA-Eval-DesignFlow-ConePruneLevelReportProduce-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | Result: ALL FAIL + trio distinct = OK
+D	EDA-Eval-DesignFlow-ConnFileNetChk-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0
+D	EDA-Eval-DesignFlow-CosWaveWdf-001	17	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0
+D	EDA-Eval-DesignFlow-CosimStimFolderGen-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST PASS: all negatives correctly FAIL check.py
+D	EDA-Eval-DesignFlow-CouplingPivotStats-001	14	?	?	?	?	?	RESOLVED-r2138	r2138 fixed: REF-BROKEN root cause = check() return-shape contract violation (return True vs tuple/list/dict) crashing __main__/selftest OR real anti-hardcode hole (FsdbSpfbaPowerfillCatalog line603 bypassed conds c-l). selftest now REF PASS + all neg FAIL. JSON test synced. see live_eval_changes.tsv
+D	EDA-Eval-DesignFlow-CpmNetlistToSymbol-001	18	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_GOOD=True
+D	EDA-Eval-DesignFlow-CpumpDeckGen-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST PASS: all 6 negatives FAIL as expected
+D	EDA-Eval-DesignFlow-CrackMonAnadigSwitchVerify-001	19	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=ALL FAIL
+D	EDA-Eval-DesignFlow-CrgWatchFlow-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL CHECK (NEG_RC=0) OK
+D	EDA-Eval-DesignFlow-CslBlCouplingExtract-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | === all_negatives_fail: True ===
+D	EDA-Eval-DesignFlow-CstViewPrecheck-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0
+D	EDA-Eval-DesignFlow-CsvBackfillTableUpdate-001	17	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_NEG_FAIL: OK (all negatives correctly fail check)
+D	EDA-Eval-DesignFlow-CtleTranPower-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 (all_fail=True)  distinct first_fail labels=['b', 'c', 'd']
+D	EDA-Eval-DesignFlow-DDR5CmdSeqFind-001	19	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL: OK
+D	EDA-Eval-DesignFlow-DLLCtrlParse-001	18	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL (OK)
+D	EDA-Eval-DesignFlow-DLLFuncExplainQA-v2	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | All negatives correctly FAIL. Selftest PASS.
+D	EDA-Eval-DesignFlow-DQTXStim-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL
+D	EDA-Eval-DesignFlow-DdrMarginSkillProduce-001	13	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | == datapath margin report ==
+D	EDA-Eval-DesignFlow-DeckFileExplainQA-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 (5/5 FAILED as expected)
+D	EDA-Eval-DesignFlow-DeckParamSweepQA-001	15	?	?	?	?	RESOLVED-r1738	GAP?-BOOL fixed r1738: return True→_result enforce; see gap_queue_D	batch-selftest rc=1 GAP-SUSPECT-BOOL | AttributeError: 'bool' object has no attribute 'values'
+D	EDA-Eval-DesignFlow-DecoderNetlistGen-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL (expected): True
+D	EDA-Eval-DesignFlow-DecqaRwaBusCount-001	14	y	y	FAIL	FAIL	FAIL	RESOLVED-r1744	r1744 fixed (HOLE WrTimeSame pattern): check() final return True ignored all 14 conds a-n in results dict = REAL HOLE (any candidate passing zip/compile/run = PASS). Fix: _result(results,details) helper strict-contract dict {pass,score,message,conditions} + 3 early return False,tuple->return _result({},{msg}) + final return True->return _result(results,details). negative_selftest rewritten dict-aware (_verdict/_first_fail). Added empty_shell+core_deleted negs (§4.9 trio complete). 4neg(naive_hardcode_A/print_only/empty_shell/core_deleted)全FAIL first_fails{c,b,b,e} 3-distinct + §4.9 trio(empty:b/print_only:b/core_deleted:e) allFAIL + REF PASS 14/14 + SKIP_RUN=1 framework accept(infra_fail=0 hook_blocks=0 workdir clean). JSON test sha f5f0411dabff56647c956d3d28b7780ce3f617ab4f9f97be989205e674ab2ed3 3-way sync. judge_layers None->[L0,L1] (mock offline case). repo_commit=r1744-pending
+D	EDA-Eval-DesignFlow-DelApiProbePlan-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=1 (1=ALL-FAIL good, 0=some PASS bad)
+D	EDA-Eval-DesignFlow-DelM1Shapes-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0
+D	EDA-Eval-DesignFlow-DelayChainCmp-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL (expected)
+D	EDA-Eval-DesignFlow-DelvtrandAudit-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL-NEG-FAIL + REF-PASS => OK
+D	EDA-Eval-DesignFlow-DevListSummary-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL (expected): True
+D	EDA-Eval-DesignFlow-DevUsageExtract-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | RESULT: ALL-FAIL ok
+D	EDA-Eval-DesignFlow-DirectivePairAudit-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 ALL-NEGATIVES-REJECTED
+D	EDA-Eval-DesignFlow-DlyChainTrace-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0
+D	EDA-Eval-DesignFlow-DlySigmaSweep-001	17	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0  all_fail=True  distinct_labels=True
+D	EDA-Eval-DesignFlow-DlygResInsert-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST PASS: all negatives FAIL as expected
+D	EDA-Eval-DesignFlow-DominoPVTsweep-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_NEG_FAIL
+D	EDA-Eval-DesignFlow-DpMuxSimRank-001	21	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | distinct first-fail labels: ['g', 'j', 'n'] (3)
+D	EDA-Eval-DesignFlow-DqDqsAlign-001	20	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL — check.py teeth OK
+D	EDA-Eval-DesignFlow-DqReadPathWaveDebug-001	13	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | }
+D	EDA-Eval-DesignFlow-DqRouting1p6WriteAnalyzeProduce-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | }
+D	EDA-Eval-DesignFlow-DqTrtfMeasure-001	18	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | SELFTEST OK: all negatives FAIL as required
+D	EDA-Eval-DesignFlow-DqsOscCircuitExplainQA-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST: 5/5 negatives correctly FAIL
+D	EDA-Eval-DesignFlow-DriverTrace-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE SELFTEST OK: all 6 submissions FAIL as expected
+D	EDA-Eval-DesignFlow-DspfRLvlAggregate-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL GOOD: ref PASS, 4 negatives FAIL distinct, NEG_RC=0
+D	EDA-Eval-DesignFlow-DumWLDeckExplainQA-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | === negative_selftest: ALL GOOD (every negative FAILs) ===
+D	EDA-Eval-DesignFlow-ErcSetupFromVolt-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | === negative_selftest: ALL OK ===
+D	EDA-Eval-DesignFlow-ErcSetupGen-001	30	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 (all negatives fail, reference passes) OK
+D	EDA-Eval-DesignFlow-EsdEmTechViaKeyErrorDiag-001	20	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE SELF-TEST: ALL negatives FAIL check.py (teeth OK)
+D	EDA-Eval-DesignFlow-ExprLogicCheck-001	13	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | 6/6 negatives correctly REJECTED
+D	EDA-Eval-DesignFlow-EyeApertureSelect-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0
+D	EDA-Eval-DesignFlow-EyeDiagramSliceProduce-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_FAIL=True  TRIO_DISTINCT=True  ALL_DISTINCT=True
+D	EDA-Eval-DesignFlow-FFLatchExtract-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST PASS (ref_ok=True all_fail=True distinct=5)
+D	EDA-Eval-DesignFlow-FMFreqVsT-001	22	y	y	FAIL	FAIL	FAIL	PASS	r1742 fixed WrTimeSame HOLE: final return True->_result/_summarize dict; trio all FAIL verified
+D	EDA-Eval-DesignFlow-FarMegCouplingCompare-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | SELFTEST OK
+D	EDA-Eval-DesignFlow-FarthestCellPick-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST PASS: 12 negatives all FAIL; distinct first-fail labels=5 ['b', 'c'
+D	EDA-Eval-DesignFlow-FifoTbStimGen-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST: PASS (all negatives FAIL)
+D	EDA-Eval-DesignFlow-FindCir4CrossProbe-001	13	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL check() -> judge OK
+D	EDA-Eval-DesignFlow-FineSimDataParse-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL OK
+D	EDA-Eval-DesignFlow-FineSimDeckReport-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL FAIL: True
+D	EDA-Eval-DesignFlow-FineSimJobMonitorImproveQA-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0
+D	EDA-Eval-DesignFlow-FineSimLicDcmatchDiagQA-001	20	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL GOOD
+D	EDA-Eval-DesignFlow-FineSimTskew-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | OK: all 4 negatives FAIL as expected
+D	EDA-Eval-DesignFlow-FineSimWarnAnalysisQA-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL -- OK
+D	EDA-Eval-DesignFlow-FineSimWorkflow-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | RESULT: PASS — all negatives FAIL, distinct conditions
+D	EDA-Eval-DesignFlow-FinesimAutoRun-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST: OK
+D	EDA-Eval-DesignFlow-FinesimFsdbReaderSkillExplainQA-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | stubs all FAIL: True
+D	EDA-Eval-DesignFlow-FinesimIgnoreGen-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | labels=['c', 'd', 'g', 'm']
+D	EDA-Eval-DesignFlow-FinesimLisOrganize-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | distinct first-fail labels: ['f', 'i', 'l'] (3)
+D	EDA-Eval-DesignFlow-FinesimMcConvert-001	18	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST PASS: all negatives FAIL, S4.9 distinct, >=3 distinct labels
+D	EDA-Eval-DesignFlow-FinesimPstlayCrashDiagQA-001	13	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC = 0
+D	EDA-Eval-DesignFlow-FinesimSyntaxDiagQA-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL -- check has teeth.
+D	EDA-Eval-DesignFlow-FixedNumConstBusWiringProduce-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | OVERALL: PASS
+D	EDA-Eval-DesignFlow-FmInstFreq-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0  (negatives that incorrectly passed: [])
+D	EDA-Eval-DesignFlow-FsdbGrpCornerNav-001	12	y	y	FAIL	FAIL	FAIL	RESOLVED-r1741	RAISE-OK selftest-infra fix: _fail raises on every cond (b-l), final return True->dict; trio(stub/print/hardcodeA)全FAIL distinct{d,e,g,i,l}; d_s49=SOUND
+D	EDA-Eval-DesignFlow-FsdbHierFaninTrace-001	17	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | }
+D	EDA-Eval-DesignFlow-FsdbMeasRunGen-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0  distinct_fail=['b.B-3files', 'f.valid-fsdb-present', 'c.bash-shebang',
+D	EDA-Eval-DesignFlow-FsdbPowerWindowAnalysis-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 (all negatives correctly FAIL)
+D	EDA-Eval-DesignFlow-FsdbPwlExtract-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK |   OVERALL: PASS
+D	EDA-Eval-DesignFlow-FsdbSpfbaPowerfillCatalog-001	12	?	?	?	?	?	RESOLVED-r2138	r2138 fixed: REF-BROKEN root cause = check() return-shape contract violation (return True vs tuple/list/dict) crashing __main__/selftest OR real anti-hardcode hole (FsdbSpfbaPowerfillCatalog line603 bypassed conds c-l). selftest now REF PASS + all neg FAIL. JSON test synced. see live_eval_changes.tsv
+D	EDA-Eval-DesignFlow-FullAdderSchemBuild-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0
+D	EDA-Eval-DesignFlow-FuseAddrCompare-001	13	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0  (REF PASS + all 4 fakes correctly FAIL)
+D	EDA-Eval-DesignFlow-GateLibResultMapFilter-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL; REFERENCE PASSES
+D	EDA-Eval-DesignFlow-GdsCellStructCompareProduce-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE SELF-TEST PASSED: all 3 fakes correctly FAIL
+D	EDA-Eval-DesignFlow-GenRunFuncExplainQA-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK |   neg3_print_only.py: FAIL(good)
+D	EDA-Eval-DesignFlow-GenSPv2-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 (all fakes FAIL, 3 distinct primary letters)
+D	EDA-Eval-DesignFlow-GioLioAbTilingGen-001	13	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 (all 4 negatives correctly FAILED)
+D	EDA-Eval-DesignFlow-GrDecPwrMeasure-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | SELFTEST PASS
+D	EDA-Eval-DesignFlow-GuiScriptExplainQA-001	12	?	?	?	?	?	RESOLVED-r2521	selftest EXISTS (TSV stale 'NO selftest' was wrong); True-vs-PASS harness fix r2521: ref-detection rc==0+PASS-shape token (True/PASS/'pass'/'ok'); check.py sha UNCHANGED; REF PASS + 5 neg FAIL (empty/print_only/core_deleted/hardcode_a); §4.9 three-fake covered by named negs
+D	EDA-Eval-DesignFlow-HcellNetlistCheck-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0
+D	EDA-Eval-DesignFlow-HciStressExtract-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC = 0
+D	EDA-Eval-DesignFlow-HciStressWindowExtract-001	17	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 ALL-NEGATIVES-REJECTED
+D	EDA-Eval-DesignFlow-HiePathFinder-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | [OK] naive_substring.py         FAIL-OK : e: path 'CoreB.I_BG0' does not start w
+D	EDA-Eval-DesignFlow-HierCellnameTraceProduce-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | [OK ] hardcode_a.py — FAILED as expected
+D	EDA-Eval-DesignFlow-HierDescend-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 (0 = all negatives correctly failed)
+D	EDA-Eval-DesignFlow-HierNetTrace-001	16	y	y	FAIL	FAIL	FAIL	PASS	r1734 manual verify: NEG_RC=1 was selftest bookkeeping false alarm; reference->True, all 3 negs(naive_hardcode/always_empty/core_deleted) FAIL distinct. PASS.
+D	EDA-Eval-DesignFlow-HierNetTraceQA-v2	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL ✓
+D	EDA-Eval-DesignFlow-HierSpiceMosCount-001	13	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0  distinct_labels=5/5
+D	EDA-Eval-DesignFlow-HierSvwfConvert-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC: 0  all_fail=True  distinct=7
+D	EDA-Eval-DesignFlow-IDDPTUPowerBudgetCalc-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL OK
+D	EDA-Eval-DesignFlow-IOBufParamTune-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | OVERALL: ALL GOOD
+D	EDA-Eval-DesignFlow-IOBufTune-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | CRASH_RC=0 (negatives where check.py crashed; MUST be 0)
+D	EDA-Eval-DesignFlow-IVCurveRegionClassify-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL; REFERENCE PASSES
+D	EDA-Eval-DesignFlow-IddBlkCmpHighlight-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE_SELFTEST: ALL FAIL OK
+D	EDA-Eval-DesignFlow-IddCellFilter-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL GOOD: ref PASS, 4 negatives FAIL distinct, NEG_RC=0
+D	EDA-Eval-DesignFlow-IddLeakRank-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_NEG_FAIL: True
+D	EDA-Eval-DesignFlow-IddRegTestFramework-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL; REFERENCE PASSES
+D	EDA-Eval-DesignFlow-InstCdlConsist-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE SELFTEST OK: all negatives FAIL, reference PASS
+D	EDA-Eval-DesignFlow-InstFuncDiagFix-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC= 0
+D	EDA-Eval-DesignFlow-InvCSOpt-001	17	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL GOOD: ref PASS, all negatives FAIL
+D	EDA-Eval-DesignFlow-InvPulseStimTb-001	14	?	?	?	?	?	PASS	PASS-NOST-STALE: selftest rc=0 RESULT:PASS ref PASS + negs FAIL (audit NOST was stale)
+D	EDA-Eval-DesignFlow-InvSchemBuild-001	14	?	?	?	?	RESOLVED-r1738	GAP?-BOOL fixed r1738: return True→_result enforce + None-guard; see gap_queue_D	batch-selftest rc=1 GAP-SUSPECT-BOOL | TypeError: cannot unpack non-iterable bool object
+D	EDA-Eval-DesignFlow-IrunWarnClassify-001	17	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL  -> grader OK
+D	EDA-Eval-DesignFlow-Itf2CsvConvert-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_FAIL: 4/4 negatives correctly failed check
+D	EDA-Eval-DesignFlow-LDOCircuitIdentQA-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0  (all 6 fakes correctly FAIL)
+D	EDA-Eval-DesignFlow-LDOGen-001	18	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 (all FAIL)
+D	EDA-Eval-DesignFlow-LFGatingCircuitFindQA-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK |   degen_print_valid_json: FAIL(ok)
+D	EDA-Eval-DesignFlow-LFSRCircuitIdentQA-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST: PASS (3 negs + 3 degens all FAIL)
+D	EDA-Eval-DesignFlow-LatDffRsHierExtract-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL — judge is sound.
+D	EDA-Eval-DesignFlow-LatchFFDiagnoseQA-001	14	y	y	FAIL	FAIL	FAIL	RESOLVED-r1740	r1740 RAISE-OK selftest-infra fix (no real hole): check() raised on every fail; __main__ tuple-unpack crashed selftest. Fixed return True→{pass:True}+__main__+selftest. 3neg(LatchFF)/5neg(SaTrans)/3neg(Wtm)全FAIL + REF PASS.
+D	EDA-Eval-DesignFlow-LatchFFExtract-001	18	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0  (all negatives FAIL; section-4.9 fakes distinct)
+D	EDA-Eval-DesignFlow-LatchListMatch-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC: 0  all_fail=True  distinct=6
+D	EDA-Eval-DesignFlow-LdoCircuitReport-001	16	y	y	FAIL	FAIL	FAIL	RESOLVED-r1747	r1747 fixed (REAL HOLE WrTimeSame list-variant): check() built results list via _cond append, final return True ignored all 16 conds a-p = any candidate passing zip/compile/run=PASS. Fix: final return True->{pass:all(conds),conds:results} + early returns list->dict + _summarize/__main__ dict-aware. judge_layers [L0,L1] unchanged. See live_eval_changes r1747.
+D	EDA-Eval-DesignFlow-LdoTbGen-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST PASS: all 4 negatives FAIL as required
+D	EDA-Eval-DesignFlow-LeakageCellPvtAudit-001	13	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 (must be 0; all negatives must fail)
+D	EDA-Eval-DesignFlow-Lib2dbFlowGuideProduce-001	18	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | RESULT: ALL OK
+D	EDA-Eval-DesignFlow-LibCell-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | RESULT: ALL-OK
+D	EDA-Eval-DesignFlow-LibDiscoveryLacaa2prf420QA-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | === All selftests PASS ===
+D	EDA-Eval-DesignFlow-LvlShftCatalog-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | === negative_selftest: ALL OK ===
+D	EDA-Eval-DesignFlow-LvlShftSizing-001	13	y	y	-	-	-	RESOLVED-r2524	r2524 contract-fix: return True (ignored ok) -> _result(ok,det){pass:bool} + 6 early return ok,det->_result + __main__ dict; REF 13/13 PASS+3neg ALL FAIL+fake_wrong_content(hole-closed){pass:False}+fake_empty{pass:False}; test field synced sha eda88557
+D	EDA-Eval-DesignFlow-LvlshftScenarioReportQA-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | }
+D	EDA-Eval-DesignFlow-LvlshftStepFix-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL CORRECTLY, REF PASSES
+D	EDA-Eval-DesignFlow-LvsConnDiagnose-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 ALL-NEGATIVES-REJECTED
+D	EDA-Eval-DesignFlow-LvsDeckCmp-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 OK (all 5 negatives FAIL)
+D	EDA-Eval-DesignFlow-LvsMrcBrknetDiag-001	16	n	?	?	?	?	PASS	PASS-NOST-STALE: selftest rc=0 all 5 negs FAIL-as-expected (audit NOST was stale)
+D	EDA-Eval-DesignFlow-LvsPrfLogicDiagQA-001	12	?	?	?	?	?	RESOLVED-r2520	selftest-harness bug fixed: same True-vs-PASS detection. negs all FAIL distinct a/d/e/g. check.py sha UNCHANGED.
+D	EDA-Eval-DesignFlow-LvsRptAnalyze-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL — OK
+D	EDA-Eval-DesignFlow-LvsRuleAudit-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | distinct first_fail: True (set=['?', 'b'])
+D	EDA-Eval-DesignFlow-MBistAnalyze-001	19	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | OK: reference PASSes; all 6 negatives FAIL check with distinct labels.
+D	EDA-Eval-DesignFlow-MBistTopoExplainQA-v2	18	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | SELFTEST: PASS
+D	EDA-Eval-DesignFlow-MbistCellFind-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0
+D	EDA-Eval-DesignFlow-MbistMpprModuleFindQA-001	12	?	?	?	?	?	RESOLVED-r2521	selftest EXISTS (TSV stale); True-vs-PASS harness fix r2521; check.py sha UNCHANGED; REF PASS + 4 neg FAIL (empty/print_only/core_deleted/naive); hardcode_a col pending formal §4.9 run
+D	EDA-Eval-DesignFlow-McpSseApiDocParseProduce-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE SELF-TEST PASSED: all 3 fakes correctly FAIL
+D	EDA-Eval-DesignFlow-MeasStmtExtract-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST PASS: all 10 negatives fail check
+D	EDA-Eval-DesignFlow-MeasTranSamplerGen-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC = 3 / 3
+D	EDA-Eval-DesignFlow-MeasTrtfSkewGen-001	15	?	?	?	?	?	RESOLVED-r2528	stale REVIEW-INFRA; rerun PASS (ref PASS + 5neg FAIL), no code change needed
+D	EDA-Eval-DesignFlow-MillerOpampTopoAudit-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE SELFTEST PASS (ref PASS, all 3 negatives FAIL)
+D	EDA-Eval-DesignFlow-ModBodySwapCelldefine-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE_SELFTEST: PASS (reference PASS, all 6 negatives/fakes FAIL)
+D	EDA-Eval-DesignFlow-ModelLibStructInventoryQA-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0
+D	EDA-Eval-DesignFlow-ModelQaTbGen-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_FAILS=0  distinct_first_fail=4  [('empty.py', 'b.B-run-files'), ('naive_hard
+D	EDA-Eval-DesignFlow-ModuleFuncCatalog-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0  (all negatives FAIL, >=3 distinct first_fail)
+D	EDA-Eval-DesignFlow-MosParamStat-001	16	?	?	?	?	?	RESOLVED-r2138	r2138 fixed: REF-BROKEN root cause = check() return-shape contract violation (return True vs tuple/list/dict) crashing __main__/selftest OR real anti-hardcode hole (FsdbSpfbaPowerfillCatalog line603 bypassed conds c-l). selftest now REF PASS + all neg FAIL. JSON test synced. see live_eval_changes.tsv
+D	EDA-Eval-DesignFlow-MosSizeDoeGen-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0  (all_fail=True distinct=True sec49_ok=True labels=['b', 'd', 'e', 'h',
+D	EDA-Eval-DesignFlow-MosWByLayerProduce-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_FAIL=True  TRIO_DISTINCT=True  ALL_DISTINCT=True
+D	EDA-Eval-DesignFlow-MqaMd0PvtAggregate-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_NEG_FAIL=True
+D	EDA-Eval-DesignFlow-MrrEnopsDelay-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG naive_no_max.py: FAIL-OK [h]
+D	EDA-Eval-DesignFlow-NetHighlightProbe-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 (all 5 negatives FAIL as required)
+D	EDA-Eval-DesignFlow-NetPathHL-001	17	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | RESULT: ALL-NEGATIVES-FAIL-OK
+D	EDA-Eval-DesignFlow-NetPrefixHighlight-001	13	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE SELFTEST OK: all 6 submissions FAIL as expected
+D	EDA-Eval-DesignFlow-NetRcPathDiff-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | negatives failed: 6/6
+D	EDA-Eval-DesignFlow-NetSigTrace-001	13	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0  distinct_labels=4  all_fail=True
+D	EDA-Eval-DesignFlow-NetTypoScanReport-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL AS EXPECTED. selftest OK.
+D	EDA-Eval-DesignFlow-NetlistBisectLocalize-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | RESULT: ALL-NEGATIVES-FAIL-OK
+D	EDA-Eval-DesignFlow-NetlistCellReplace-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE_SELFTEST: PASS (all negatives fail as expected)
+D	EDA-Eval-DesignFlow-NetlistChk-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_NEGATIVES_FAIL_AND_REF_PASSES= True
+D	EDA-Eval-DesignFlow-NetlistCmp-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | distinct failing condition labels: ['c', 'e', 'h', 'j', 'n'] (count=5)
+D	EDA-Eval-DesignFlow-NetlistConvProjDirExplainQA-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_NEG_FAIL=True  REF_PASS=True  -> OK
+D	EDA-Eval-DesignFlow-NetlistCsvExtract-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES CORRECTLY FAIL check.py
+D	EDA-Eval-DesignFlow-NetlistCxiFilter-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE_SELFTEST OK (all negatives FAIL, reference PASS)
+D	EDA-Eval-DesignFlow-NetlistDCE-001	17	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE SELFTEST OK: all 5 negatives FAIL as expected
+D	EDA-Eval-DesignFlow-NetlistExtractSkillExplainQA-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | stubs all FAIL: True
+D	EDA-Eval-DesignFlow-NetlistFaultInj-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES CORRECTLY FAIL check.py
+D	EDA-Eval-DesignFlow-NetlistFightX-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 (6/6 failed)
+D	EDA-Eval-DesignFlow-NetlistGate2Verilog-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_FAIL=True
+D	EDA-Eval-DesignFlow-NetlistGateInventory-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL — OK
+D	EDA-Eval-DesignFlow-NetlistGlobResolve-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0: all 3 negatives + 3 fakes FAIL as expected
+D	EDA-Eval-DesignFlow-NetlistHierExtract-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL + REF PASSES: True
+D	EDA-Eval-DesignFlow-NetlistHierFlowchart-001	16	?	?	?	?	?	RESOLVED-r2522	ROOT CAUSE (deeper than r2521 dx): botched contract-reform left final `return True` UNCONDITIONAL (never checked all(results.values())) -> framework judged ALL submissions PASS (incl. 10 negs) = §4.9 catastrophic GAP; __main__ `res,det=check()` crashed unpacking bool -> selftest saw no labels. FIX: 3 returns (incl. final) -> `{'pass':all(results.values()),'detail':details,'asserts':results}`; __main__ reads r['asserts']/r['pass']. test field synced + check_sha updated 4eaa3bb9256721b8->4ff7eaa3667057f1. VERIFIED: REF 16/16 PASS, 10 negs all FAIL, 9 distinct sigs, selftest PASS. concurrent shard A 9b3edf65f fixed reference/check.py only; D synced framework test field.
+D	EDA-Eval-DesignFlow-NetlistHierarchyExtractQA-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL AS EXPECTED ✓
+D	EDA-Eval-DesignFlow-NetlistIOPinLogicCheck-001	20	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 (all fail)
+D	EDA-Eval-DesignFlow-NetlistMMultAudit-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_FAIL=True  DISTINCT>=2=True
+D	EDA-Eval-DesignFlow-NetlistMasterDiag-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | [OK] naive_substring.py         FAIL-OK : d: expected missing cellview ('RESLIB_
+D	EDA-Eval-DesignFlow-NetlistMimicResistorAudit-001	13	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL GOOD: reference PASS + 3 negatives FAIL
+D	EDA-Eval-DesignFlow-NetlistPortClean-001	14	n	?	?	?	?	PASS	PASS-NOST-STALE: selftest rc=0 ref PASS + 5 fakes FAIL (audit NOST was stale, batch script path bug)
+D	EDA-Eval-DesignFlow-NetlistSVSDiff-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC all-FAIL: True
+D	EDA-Eval-DesignFlow-NetlistSigRename-001	16	?	?	?	?	?	RESOLVED-r2138	r2138 fixed: REF-BROKEN root cause = check() return-shape contract violation (return True vs tuple/list/dict) crashing __main__/selftest OR real anti-hardcode hole (FsdbSpfbaPowerfillCatalog line603 bypassed conds c-l). selftest now REF PASS + all neg FAIL. JSON test synced. see live_eval_changes.tsv
+D	EDA-Eval-DesignFlow-NetlistSigTrace-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 all fakes correctly rejected
+D	EDA-Eval-DesignFlow-NetlistSignalHierTrace-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 (all must FAIL -> 0 means pass)
+D	EDA-Eval-DesignFlow-NetlistStructDF-001	17	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE SELFTEST PASS
+D	EDA-Eval-DesignFlow-NetlistStructDiff-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 (all negatives FAIL)
+D	EDA-Eval-DesignFlow-NetlistSubstPlan-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL: YES
+D	EDA-Eval-DesignFlow-NetlistSvPair-001	17	?	?	?	?	?	RESOLVED-r2520	selftest-harness bug fixed: check.py returns True (contract PASS) but selftest detected only literal 'PASS'; now accepts True/{pass:True}/{ok:True}. negs all FAIL distinct c/f/l/m. check.py sha UNCHANGED.
+D	EDA-Eval-DesignFlow-NetlistSvRulesReorg-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0  (REF PASS + all 4 fakes correctly FAIL)
+D	EDA-Eval-DesignFlow-NetlistVdomPrefixCount-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0  (REF PASS + all 4 fakes correctly FAIL)
+D	EDA-Eval-DesignFlow-NetlistVoltDomainCheck-001	17	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 (non-zero = a negative passed = BAD)
+D	EDA-Eval-DesignFlow-NicapCapStatsProduce-001	18	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_FAIL=True  TRIO_DISTINCT=True  ALL_DISTINCT=True
+D	EDA-Eval-DesignFlow-NlHierLoc-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL OK
+D	EDA-Eval-DesignFlow-NlchkAppreciationQA-v2	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST PASS: all 3 negatives FAIL, REF PASSes
+D	EDA-Eval-DesignFlow-NlchkNetlistAudit-001	12	y	y	FAIL	FAIL	FAIL	RESOLVED-r1741	RAISE-OK selftest-infra fix: _fail raises on every cond (a-l), final return True->dict; trio全FAIL distinct{d,k,h,f,g}; d_s49=SOUND
+D	EDA-Eval-DesignFlow-NmosBulkVoltCheck-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0  (all negatives correctly FAIL the judge)
+D	EDA-Eval-DesignFlow-OpCornerSummary-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL FAKES FAIL -- negative_selftest OK
+D	EDA-Eval-DesignFlow-OpenWaveFmt-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0  distinct_labels=5/5
+D	EDA-Eval-DesignFlow-OscSpDeckMigrateInclude-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | all negatives correctly FAIL
+D	EDA-Eval-DesignFlow-OtaSimReport-001	16	y	y	FAIL	FAIL	FAIL	RESOLVED-r1744	r1744 fixed (HOLE WrTimeSame pattern): check() final return True ignored 16 conds a-p in conds list (only early script-fail path returned verdict tuple; success path return True = PASS regardless of c-p content) = REAL HOLE. Fix: _result(conds) helper strict-contract dict {pass,score,message,conditions} + 4 early return False,tuple->return _result(conds/_cond) + final return True->return _result(conds) + __main__ dict-aware. negative_selftest rewritten dict-aware (_verdict). 4neg(empty/print_A/no_core/naive_stub)全FAIL first_fails{b,c,c,b} 2-distinct + §4.9 trio(empty:b/print_A:c/no_core:c) allFAIL + REF PASS 16/16 + SKIP_RUN=1 framework accept(infra_fail=0 hook_blocks=0 workdir clean). JSON test sha b8dbb9ebf5d4d48c... 3-way sync. judge_layers None->[L0,L1]. repo_commit=r1744-pending
+D	EDA-Eval-DesignFlow-PGcheckTcl-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_FAIL
+D	EDA-Eval-DesignFlow-ParallelMeasFanout-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE SELFTEST OK: reference PASS + 6 negatives/fakes FAIL
+D	EDA-Eval-DesignFlow-PassModuleSplice-001	12	?	?	?	?	?	RESOLVED-r2528	selftest referenced missing neg_append_all.py; removed from neg list (4 negs remain, all FAIL); check.py zero-change
+D	EDA-Eval-DesignFlow-PatternParamAudit-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST PASS: all 8 negatives FAIL check as expected
+D	EDA-Eval-DesignFlow-PatternVDepResolver-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST PASS
+D	EDA-Eval-DesignFlow-PcellGenProduce-001	18	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL: True
+D	EDA-Eval-DesignFlow-PdnCurrentInjectAudit-001	13	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 (must be 0; all negatives must fail)
+D	EDA-Eval-DesignFlow-PexFailDiag-001	16	?	?	?	?	?	RESOLVED-r2522	ROOT CAUSE (deeper than r2521 dx): botched contract-reform left final `return True` UNCONDITIONAL (never checked all(conds)) -> framework judged ALL submissions PASS = §4.9 catastrophic GAP; __main__ `for _,ok,_ in res` crashed iterating bool -> selftest first_fail=None for 4/5 negs. FIX: added _result(conds)->{'pass':all(...),'asserts':conds} helper; 4 returns (incl. final) -> _result(...); __main__ reads r['asserts']. test field synced. VERIFIED: REF all a-p PASS, 5 negs all FAIL (first_fail matches expected), selftest PASS. concurrent shard A 9b3edf65f fixed reference/check.py only; D synced framework test field.
+D	EDA-Eval-DesignFlow-PinFromNet-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE SELFTEST ALL-FAIL OK (4/4 negatives correctly rejected)
+D	EDA-Eval-DesignFlow-PinListExtract-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0
+D	EDA-Eval-DesignFlow-PlsInStimGen-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0  OK=True
+D	EDA-Eval-DesignFlow-PorCapSweepGen-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST PASS (all negatives FAIL, control PASS)
+D	EDA-Eval-DesignFlow-PortCatchInst-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | 3-fake FAIL distinct labels: ['c', 'd', 'j']
+D	EDA-Eval-DesignFlow-PortMismatchDiag-001	17	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL negatives correctly FAIL -> grader OK
+D	EDA-Eval-DesignFlow-PortTextPinPlan-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | SELFCHECK: PASS
+D	EDA-Eval-DesignFlow-PostsimMapSignalHierProduce-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE SELFTEST OK: all 3 negatives FAIL as expected
+D	EDA-Eval-DesignFlow-PrbsTmCircuitSummaryQA-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | OVERALL: OK
+D	EDA-Eval-DesignFlow-PrimeLibFlowAnalyze-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0
+D	EDA-Eval-DesignFlow-ProfCellReco-001	15	y	y	FAIL	FAIL	FAIL	PASS	REVIEW-CLEARED r2526: negative_selftest broken (arcname cell_reco.py->profile_analyzer.py + ref solution cell_reco_ref.py->reference_solution/profile_analyzer.py) + 3 fake_* negatives rewritten to new CLI (--profile/--outdir) + test_rationale 16->15 cond synced + task_brief cell_reco.py->profile_analyzer.py. ref PASS + 4 neg ALL FAIL + §4.9 [b]/[n]/[d] right-cond + SKIP_RUN=1 deploy clean
+D	EDA-Eval-DesignFlow-PromptRuleInhPrefixFixQA-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0
+D	EDA-Eval-DesignFlow-PsdDqMap-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | RESULT: ALL NEGATIVES FAIL (good)
+D	EDA-Eval-DesignFlow-PvtPwrWinAvg-001	16	y	y	FAIL	FAIL	FAIL	RESOLVED-r1745	r1745 fixed (HOLE WrTimeSame pattern): check() final return True ignored all 16 conds a-p (conditions list built via _add append-without-enforce) = REAL HOLE (any candidate passing zip/compile/run reached return True = PASS regardless of row-count/signal-set/avg-mA/summary/table/worst-corner/C-anti-hardcode content checks). Fix: augmented _summary(conditions) to add pass/failed/message keys + final return True->return _summary(conditions) + __main__+selftest dict-aware. Existing §4.9 trio(empty/print_only/core_removed)+hardcode_A preserved. Assertion logic/count/threshold ZERO change. judge_layers unchanged [L0,L1]. REF PASS 16/16 + 4neg全FAIL NEG_RC=0 + §4.9 trio allFAIL + SKIP_RUN=1 accept. JSON test sha a31c0767 3-way sync. repo_commit=r1745-pending
+D	EDA-Eval-DesignFlow-PwlConvert-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0  distinct_labels=5/5
+D	EDA-Eval-DesignFlow-PwlDecodeStimGen-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 (all 4 negatives correctly FAILED)
+D	EDA-Eval-DesignFlow-PwlStimulusBuilder-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK |   distinct negative labels: 5 ['b', 'd', 'e', 'j', 'l']
+D	EDA-Eval-DesignFlow-PwrCornerSweep-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | OK: all negatives FAIL
+D	EDA-Eval-DesignFlow-PwrIremCfgFix-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | RESULT: ALL-FAIL (NEG_RC=0)
+D	EDA-Eval-DesignFlow-PwrSpVSrcBitExpand-001	16	y	y	FAIL	FAIL	FAIL	RESOLVED-r1745	r1745 fixed (HOLE WrTimeSame pattern): check() final return True ignored all 16 conds a-p (conditions list built via _add append-without-enforce) = REAL HOLE (any candidate with SUT in zip reached return True = PASS regardless of B-run/line-count/header/format/group-order/bit-range/node-val/exp-count/A-byte-match/C-anti-hardcode/determinism/negatives content checks). Fix: augmented _summary(conditions) to add pass/failed/message keys + final return True->return _summary(conditions) + __main__+selftest dict-aware. Existing §4.9 trio(empty/print_only/core_removed)+hardcode_A preserved. Assertion logic/count/threshold ZERO change. judge_layers unchanged [L0,L1]. REF PASS 16/16 + 4neg全FAIL NEG_RC=0 + §4.9 trio allFAIL + SKIP_RUN=1 accept. JSON test sha cff853e7 3-way sync. repo_commit=r1745-pending
+D	EDA-Eval-DesignFlow-PyAetherPortPerfDiagQA-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | distinct failing labels across negatives: ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h
+D	EDA-Eval-DesignFlow-PyaetherScreenshotVerifyQA-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | OK: all negatives FAIL the judge
+D	EDA-Eval-DesignFlow-QaLibCellBuild-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST_OK=True
+D	EDA-Eval-DesignFlow-ROGen-001	18	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL + distinct fake labels: OK
+D	EDA-Eval-DesignFlow-RailMapMissingAudit-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0: all 4 negatives FAIL check.py as required
+D	EDA-Eval-DesignFlow-RasFuncExplainQA-v2	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0  (all negatives correctly FAIL)
+D	EDA-Eval-DesignFlow-RasNetlistAnalyze-001	25	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | distinct_pass_labels:
+D	EDA-Eval-DesignFlow-RcCellCapReport-001	18	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST OK: all 4 negatives FAIL
+D	EDA-Eval-DesignFlow-RcNetResistanceCalc-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | === negative_selftest: ALL NEG FAIL (correct) ===
+D	EDA-Eval-DesignFlow-RcNetVizRcalc-001	12	y	y	FAIL	FAIL	FAIL	RESOLVED-r1746	"r1746 fixed (HOLE WrTimeSame pattern): check() final `return True` ignored all 12 conds a-l in `results` dict (results[""pass""]=all(...) set but final return True=PASS regardless of d-l value checks) = REAL HOLE (any candidate passing a/b/c zip-valid+compile+B-run-JSON-with-4-keys reached return True=PASS regardless of d-l content). Fix: final `return True`->`return results` (dict already has pass key from line 235). Early returns already return results dict (pass:False). __main__ + negative_selftest already dict-aware (res.get(""pass"")). Assertion logic/count/threshold ZERO change. selftest: REF PASS 12/12 + 3neg(empty/print_only/deleted_core)全FAIL NEG_RC=0 + §4.9 trio allFAIL + SKIP_RUN=1 framework accept(infra_fail=0 hook_blocks=0 workdir clean). JSON test sha 2ea7d030575b7579... synced. judge_layers unchanged [L0,L1]. repo_commit=r1746-pending"
+D	EDA-Eval-DesignFlow-RcVizTool-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE SELFTEST PASSED
+D	EDA-Eval-DesignFlow-ReadsigCM-001	22	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 (all FAIL): True
+D	EDA-Eval-DesignFlow-RedBistBroadcastErrAddrQA-001	12	?	?	?	?	?	RESOLVED-r2521	selftest EXISTS (TSV stale); True-vs-PASS harness fix r2521; check.py sha UNCHANGED; REF PASS + 5 neg FAIL (print_only/core_deleted/hardcode_a/naive/empty_zip); §4.9 three-fake + hardcode_a covered
+D	EDA-Eval-DesignFlow-RefactorInnovSummaryQA-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL (correct)
+D	EDA-Eval-DesignFlow-RegClockSourceTraceProduce-001	15	y	y	FAIL	FAIL	FAIL	PASS	"batch-selftest rc=0 OK |        Traceback (most recent call last):   File ""/nasdata/app.e0031982/code/EDA"
+D	EDA-Eval-DesignFlow-ResReport-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0  (all negatives failed as required)
+D	EDA-Eval-DesignFlow-RfIPRHRaddModuleExplainQA-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 — all negatives correctly FAIL (case has teeth)
+D	EDA-Eval-DesignFlow-RonMismatchExtract-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST PASS: all 8 negatives fail check
+D	EDA-Eval-DesignFlow-RonMismatchMd0-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | negatives failed: 6/6
+D	EDA-Eval-DesignFlow-RptOptPathExtract-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | }
+D	EDA-Eval-DesignFlow-RsCalcChk-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_FAIL=True
+D	EDA-Eval-DesignFlow-RsCalcCpSync-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES + §4.9 FAKES FAIL. NEG_RC=0. distinct=['a', 'b', 'c']
+D	EDA-Eval-DesignFlow-RsCalcExplainOptQA-v2	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE_SELFTEST: ALL-FAIL OK
+D	EDA-Eval-DesignFlow-RsCalcFlow-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 (0 = all negatives correctly failed)
+D	EDA-Eval-DesignFlow-RsCalcLabelAdd-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE SELFTEST ALL-FAIL OK (3/3 negatives correctly rejected)
+D	EDA-Eval-DesignFlow-RsCalcReport-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE SELFTEST: ALL FAIL (good)
+D	EDA-Eval-DesignFlow-RsCalcRnodePlace-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0
+D	EDA-Eval-DesignFlow-RsDistReport-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL CORRECTLY, REF PASSES
+D	EDA-Eval-DesignFlow-RunTraceTimingDiagQA-001	15	?	?	?	?	?	PASS	GAP-FIXED-r2487: §4.9 hole return True->return all_pass (15 conds enforced); 3 fakes FAIL ref PASS; check.py fix concurrent shard A b725daad1, JSON sync 6a8c076c5
+D	EDA-Eval-DesignFlow-SAConnCheckQA-001	13	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | RESULT: OK (NEG_RC=0, ref PASS)
+D	EDA-Eval-DesignFlow-SPFNetlistCompare-001	17	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | SELFTEST: ALL OK
+D	EDA-Eval-DesignFlow-SaTransistorExtract-001	16	y	y	FAIL	FAIL	FAIL	RESOLVED-r1740	r1740 RAISE-OK selftest-infra fix (no real hole): check() raised on every fail; __main__ tuple-unpack crashed selftest. Fixed return True→{pass:True}+__main__+selftest. 3neg(LatchFF)/5neg(SaTrans)/3neg(Wtm)全FAIL + REF PASS.
+D	EDA-Eval-DesignFlow-SacapBl2blCompare-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 (negatives failing: 5/5) n_distinct=3 labels=['c', 'e', 'h']
+D	EDA-Eval-DesignFlow-SacapBlCouplingSummary-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | negative_selftest: ALL PASS (all negatives correctly fail)
+D	EDA-Eval-DesignFlow-SchFixFloating-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE_SELFTEST PASS
+D	EDA-Eval-DesignFlow-SchHierCopyPlan-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL FAIL
+D	EDA-Eval-DesignFlow-SchPinAdd-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE SELFTEST ALL-FAIL OK (4/4 negatives correctly rejected)
+D	EDA-Eval-DesignFlow-SchemCvPinListRpt-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 (all 5 fakes correctly FAIL)
+D	EDA-Eval-DesignFlow-SchemExplodeLabel-001	13	?	?	?	?	?	RESOLVED-r2138	r2138 fixed: REF-BROKEN root cause = check() return-shape contract violation (return True vs tuple/list/dict) crashing __main__/selftest OR real anti-hardcode hole (FsdbSpfbaPowerfillCatalog line603 bypassed conds c-l). selftest now REF PASS + all neg FAIL. JSON test synced. see live_eval_changes.tsv
+D	EDA-Eval-DesignFlow-Schematic-001	13	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL — teeth OK
+D	EDA-Eval-DesignFlow-ScmosStructFind-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE SELFTEST PASS
+D	EDA-Eval-DesignFlow-ScriptCatalogQA-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC = 0 (number of negatives that incorrectly PASSED)
+D	EDA-Eval-DesignFlow-ScriptCompareMergeReviewQA-001	15	y	y	FAIL	FAIL	FAIL	PASS	r1742 fixed WrTimeSame HOLE: final return True->_result/_summarize dict; trio all FAIL verified
+D	EDA-Eval-DesignFlow-ScriptDirComprehendQA-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | stubs all FAIL: True
+D	EDA-Eval-DesignFlow-ScriptParamExplainQA-001	15	n	?	?	?	?	PASS	VERIFY rc=0 OK | NEG_RC=0: all negatives + degenerate FAILED as expected
+D	EDA-Eval-DesignFlow-SdfMissingDiagProduce-001	20	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_FAIL=True  TRIO_DISTINCT=True  ALL_DISTINCT=True
+D	EDA-Eval-DesignFlow-SdfWarnClassify-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST: PASS (ref PASS + 3 negatives all FAIL, distinct labels=['c', 'i'])
+D	EDA-Eval-DesignFlow-SdlGroupPlan-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_NEGATIVES_FAIL distinct: True
+D	EDA-Eval-DesignFlow-SelFigReport-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL 6 negatives FAIL + ref PASS -> OK
+D	EDA-Eval-DesignFlow-SenseAmpBuild-001	12	n	?	?	?	?	PASS	PASS-NOST-STALE: selftest rc=0 ref PASS + 5 fakes FAIL (audit NOST was stale)
+D	EDA-Eval-DesignFlow-SenseMarginLsfQueueDiagQA-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_NEG_FAIL=True (all 3 negatives correctly fail check.py)
+D	EDA-Eval-DesignFlow-SetupHoldPostShFold-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_NEG_FAIL: True
+D	EDA-Eval-DesignFlow-ShiftIntervalReport-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL -> NEG_RC=0 OK
+D	EDA-Eval-DesignFlow-ShortCfgTrace-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST PASS: all negatives FAIL, ref PASS
+D	EDA-Eval-DesignFlow-SiInpTokenStrip-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST: PASS (all negatives FAIL)
+D	EDA-Eval-DesignFlow-SiOutDiag-001	21	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE_SELFTEST: PASS (ref PASS, 5 negatives FAIL)
+D	EDA-Eval-DesignFlow-SigEdgeHierClimbFix-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_NEG_FAIL = True
+D	EDA-Eval-DesignFlow-SigRenameNetlist-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | RESULT: ALL NEGATIVES FAIL (good)
+D	EDA-Eval-DesignFlow-SimAccelCellReco-001	16	n	?	?	?	?	PASS	PASS-NOST-STALE: selftest rc=0 REF PASS:True all 4 negs FAIL (audit NOST was stale)
+D	EDA-Eval-DesignFlow-SimEnvFileRelAnalysisQA-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 (all negatives FAIL as expected)
+D	EDA-Eval-DesignFlow-SimFailFsdbProbe-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | 4.9 degenerate all FAIL: True
+D	EDA-Eval-DesignFlow-SimFailTimeoutDiagQA-001	15	n	?	?	?	?	PASS	PASS-NOST-STALE: selftest rc=0 NEG_SELFTEST ALL FAIL good (audit NOST was stale)
+D	EDA-Eval-DesignFlow-SimReportPvtSummary-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | §4.9 three fake submits (empty_shell/hardcoded_B/ref_core_deleted) all FAIL: PAS
+D	EDA-Eval-DesignFlow-SimlibIndex-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC = 0 (negatives that wrongly passed; 0 = all negatives correctly FAIL)
+D	EDA-Eval-DesignFlow-SimlibLogicCheck-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST PASS: all 4 negatives FAIL with distinct conditions ['c', 'h', 'j',
+D	EDA-Eval-DesignFlow-SineScanStdout-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE SELFTEST PASSED: all 3 negatives correctly FAIL
+D	EDA-Eval-DesignFlow-SineZeroCrossFreqPeak-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST PASS: all 11 negatives FAIL
+D	EDA-Eval-DesignFlow-SkillToAether-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL — OK
+D	EDA-Eval-DesignFlow-SmBisecMarginCalc-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0  n_distinct= 1
+D	EDA-Eval-DesignFlow-SpIncludeTrace-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | [neg print_only.py] rc=1 -> FAIL(as expected)
+D	EDA-Eval-DesignFlow-SpStimGen-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0  (all_fail=True distinct=True labels=['c', 'd', 'k', 'e', 'f'])
+D	EDA-Eval-DesignFlow-SpStimLoopAudit-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST: PASS
+D	EDA-Eval-DesignFlow-SpSweepDeckGen-001	18	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0  (3/3 negatives FAIL as required)
+D	EDA-Eval-DesignFlow-SpTestbenchParamFix-001	14	y	y	FAIL	FAIL	FAIL	PASS	r1742 fixed WrTimeSame HOLE: final return True->_result/_summarize dict; trio all FAIL verified
+D	EDA-Eval-DesignFlow-SpfBitcellParmHack-001	18	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELTEST: ALL FAIL (good)
+D	EDA-Eval-DesignFlow-SpfCapResAnomaly-001	14	y	y	n	n	n	RESOLVED-r1739	fixed WrTimeSame: return True→_result(conds) dict + _reject for REJECTED; selftest dict parse; 4neg FAIL §4.9 trio 3-distinct; REF 14/14
+D	EDA-Eval-DesignFlow-SpfCleanFlow-001	14	?	?	?	?	?	RESOLVED-r2528	stale REVIEW-INFRA; rerun PASS (ref PASS + 7neg FAIL), no code change needed
+D	EDA-Eval-DesignFlow-SpfCouplingCapExtract-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL
+D	EDA-Eval-DesignFlow-SpfDielectricLeakageQA-001	18	?	?	?	?	?	RESOLVED-r2138	r2138 fixed: REF-BROKEN root cause = check() return-shape contract violation (return True vs tuple/list/dict) crashing __main__/selftest OR real anti-hardcode hole (FsdbSpfbaPowerfillCatalog line603 bypassed conds c-l). selftest now REF PASS + all neg FAIL. JSON test synced. see live_eval_changes.tsv
+D	EDA-Eval-DesignFlow-SpfDiffCompare-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | OK: all 3 negatives FAIL the grader
+D	EDA-Eval-DesignFlow-SpfLayerAnnotate-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | RESULT: ALL FAIL (selftest PASS)
+D	EDA-Eval-DesignFlow-SpfRccShieldDiff-001	13	?	?	?	?	?	RESOLVED-r2527	r2527 selftest-infra fix (NO real anti-hardcode hole): negative_selftest setup_workdir() hardcoded bsrc='reference/SpfRccShieldDiff-001/hidden/inputs_B' (MISSING EDA-Eval-DesignFlow- prefix) -> FileNotFoundError. Fixed: derive bsrc from selftest location (ref_dir/hidden/inputs_B, where ref_dir=parent of negative dir) instead of fragile hardcoded case name. VERIFIED: REF PASS 13/13 + 3 negs(empty_shell/print_only/hardcode_a) all FAIL + 3 §4.9 fakes(empty_zip/print_stub/core_deleted) all FAIL. check.py UNCHANGED (assert+raise pattern, returns True only if 13/13 pass, contract-compliant; _bdir tries workdir/hidden/inputs_B then workdir/B then workdir/inputs_B). Reproduce: cd reference/EDA-Eval-DesignFlow-SpfRccShieldDiff-001/negative && python3 negative_selftest.py
+D	EDA-Eval-DesignFlow-SpfResPathTrace-001	14	y	y	n	n	n	RESOLVED-r1739	fixed WrTimeSame: return True→_result(conds) dict + _reject for REJECTED; added import json; selftest dict parse; 4neg FAIL §4.9 trio 3-distinct; REF 14/14
+D	EDA-Eval-DesignFlow-SpfTriggerMonitor-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST PASS: all 5 negatives FAIL check as expected
+D	EDA-Eval-DesignFlow-SpfTrueShortScan-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_NEG_FAIL=True  n_distinct_labels=4/4
+D	EDA-Eval-DesignFlow-SpfstdBtn-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE SELFTEST: OK (all negatives correctly FAIL)
+D	EDA-Eval-DesignFlow-SpiceCapMatchFilter-001	14	?	?	?	?	?	RESOLVED-r2529	r2529 contract-harness fix: negative_selftest ok now (res is True/dict.pass/dict.ok) (was "PASS" in str(res) missed True). check() returns True=contract-PASS. REF PASS+3neg FAIL verified. NOT anti-hardcode hole. check.py 零改.
+D	EDA-Eval-DesignFlow-SpiceClosureExtract-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | all 5 negatives FAIL as expected
+D	EDA-Eval-DesignFlow-SpiceDeckGen-001	23	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL + REFERENCE PASSES -> OK
+D	EDA-Eval-DesignFlow-SpiceIbisConvMethodQA-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_NEG_FAIL=True
+D	EDA-Eval-DesignFlow-SpiceMeasGen-001	16	y	y	FAIL	FAIL	FAIL	RESOLVED-r1743	r1743 WrTimeSame HOLE fix: check() final `return True`->`return _result(...)` strict-contract dict (conds appended without raising, final True ignored all conds = fakepass hole); trio(empty/print/core) all FAIL; REF PASS; NEG_RC=0
+D	EDA-Eval-DesignFlow-SpiceMeasGroupExpand-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL: True
+D	EDA-Eval-DesignFlow-SpiceMeasInject-001	16	y	y	FAIL	FAIL	FAIL	RESOLVED-r1746	"r1746 fixed (HOLE WrTimeSame pattern): check() final `return True` ignored `passed=all(results.values())` (16 conds a-p) = REAL HOLE (any candidate reaching end after zip-extract+compile=PASS regardless of B/C measure-inject content). 2 early `return False,{...}`(tuple, non-PASS shape). Fix: 2 early tuple->`{""pass"":False,...}`(dict) + final `return True`->`{""pass"":passed,""conds"":results}` + __main__ `ok,info=check()`(tuple-unpack crash on bool)->`res=check();res.get(""pass"")`+json output + negative_selftest rewritten dict-aware + added REF PASS verification (pack spice_meas_inject.py). Assertion logic/count/threshold ZERO change. selftest: REF PASS 16/16 + 4neg(neg_empty/neg_print/neg_hardcode_a/neg_core_removed)全FAIL NEG_RC=0 + §4.9 trio(empty/print/core_removed)allFAIL + SKIP_RUN=1 framework accept(infra_fail=0 hook_blocks=0 workdir clean). JSON test sha 2f79dadeb1aba932... synced. judge_layers unchanged [L0,L1]. repo_commit=r1746-pending"
+D	EDA-Eval-DesignFlow-SpiceMeasInserter-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_NEG_FAIL=True  NEG_RC=0  distinct_first_fail=4/5
+D	EDA-Eval-DesignFlow-SpiceMismatchSweep-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_NEG_FAIL = True
+D	EDA-Eval-DesignFlow-SpiceSweepOptimizeProduce-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | RESULT: OK -- all negatives FAIL as required
+D	EDA-Eval-DesignFlow-SpiceldViewChg-001	14	?	?	?	?	?	RESOLVED-r2521	selftest EXISTS (TSV stale); True-vs-PASS harness fix r2521 (was 'PASS in stdout' substring, missed True); check.py sha UNCHANGED; REF PASS + 7 neg FAIL distinct labels [c,d,f,h,l]; §4.9 three-fake + hardcode_a covered
+D	EDA-Eval-DesignFlow-SramButterfly-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK |   static PASS (ok) (live-layer FAIL verified separately on .75)
+D	EDA-Eval-DesignFlow-SramHierAdapter-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 ALL-NEGATIVES-REJECTED
+D	EDA-Eval-DesignFlow-StdCellFromNetlistProduce-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE_SELFTEST: PASS (all negatives failed as expected)
+D	EDA-Eval-DesignFlow-StdcellCatalogGen-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0
+D	EDA-Eval-DesignFlow-StdcellDetConvert-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 (all must FAIL -> 0 means pass)
+D	EDA-Eval-DesignFlow-StdcellFullAdderBuild-001	12	y	y	FAIL	FAIL	FAIL	RESOLVED-r2525	RESOLVED-r2525: ROOT CAUSE=cleanup commit cab283d86(rm 334 temp scripts) accidentally deleted reference solution_build_adder.py needed by negative_selftest fake_core_deleted. FIX=restored solution_build_adder.py(283L) from git history cab283d86^. VERIFIED: negative_selftest NEG_RC=0(3 neg+3 sec4.9 fakes all FAIL good) + ref solution check()=True PASS. NOT anti-hardcode hole.
+D	EDA-Eval-DesignFlow-StdcellListXtract-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL FAIL: True
+D	EDA-Eval-DesignFlow-StdcellRerunCollect-001	14	?	?	?	?	?	RESOLVED-r2528	stale REVIEW-INFRA; selftest in negative/ subdir, rerun PASS, no code change
+D	EDA-Eval-DesignFlow-StdcellStatusPartition-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0
+D	EDA-Eval-DesignFlow-StdcellTrace-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE SELFTEST ALL-FAIL OK (6/6 negatives correctly rejected)
+D	EDA-Eval-DesignFlow-StrongARM-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL: OK
+D	EDA-Eval-DesignFlow-SubSecFilter-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | OK: all negatives correctly rejected
+D	EDA-Eval-DesignFlow-SubcktExtract-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | RESULT: ALL-OK
+D	EDA-Eval-DesignFlow-SvFmonitorFmtDiagQA-001	16	?	?	?	?	?	RESOLVED-r2523	contract-reform botch: final return True -> _result(results) dict envelope; negs reaching end now {pass:False}; REF 16/16 PASS, 5 negs+§4.9 FAIL; test field synced; check_sha 8d080c84
+D	EDA-Eval-DesignFlow-SvdbSignalSummary-001	17	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 (all negatives FAIL as expected)
+D	EDA-Eval-DesignFlow-SvwfHierExpand-001	13	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL (correct).
+D	EDA-Eval-DesignFlow-SweepCfgParse-001	17	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 (6/6 negatives correctly FAIL)
+D	EDA-Eval-DesignFlow-SxProbeGen-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0  all_fail=True  distinct=5  section4.9=True
+D	EDA-Eval-DesignFlow-SxWaveAvgSum-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST PASS (all negatives FAIL)
+D	EDA-Eval-DesignFlow-TbArchDataflowProduce-001	19	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=ALL FAIL
+D	EDA-Eval-DesignFlow-TbFamilyMergeConverted-001	16	?	?	?	?	?	RESOLVED-r2528	stale REVIEW-INFRA; selftest in negative/ subdir, rerun PASS, no code change
+D	EDA-Eval-DesignFlow-TbFamilyResultVerify-001	15	?	?	?	?	?	RESOLVED-r2528	stale REVIEW-INFRA; selftest in negative/ subdir, rerun NEGATIVE SELFTEST PASS, no code change
+D	EDA-Eval-DesignFlow-TclAreaCsvAnnotate-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | negative_selftest: ALL STUBS FAIL -> check.py is sound
+D	EDA-Eval-DesignFlow-Tcs0PatAnalyze-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 (0 = all 5 fakes FAIL + ref PASS + 3-fake distinct>=3)
+D	EDA-Eval-DesignFlow-TempHalfWLModuleFuncExplainQA-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | RESULT: ALL GOOD (ref PASS, all 5 negatives FAIL, §4.9 three degenerate cases co
+D	EDA-Eval-DesignFlow-TempParamReforge-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0
+D	EDA-Eval-DesignFlow-TempSelInfer-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 (all negatives FAIL) iff 5/5 failed; 0 wrongly passed.
+D	EDA-Eval-DesignFlow-TempSelWaveform-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST PASS: all 7 negatives FAIL as expected
+D	EDA-Eval-DesignFlow-TempThreshChar-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE_SELFTEST_PASS
+D	EDA-Eval-DesignFlow-TestModeExtract-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL: True
+D	EDA-Eval-DesignFlow-TimingMeasFileGen-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL -> OK
+D	EDA-Eval-DesignFlow-TmScanScriptAnalysisQA-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 (all negatives correctly FAIL)
+D	EDA-Eval-DesignFlow-ToggleCounterBindGen-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST PASS: all negatives FAIL as expected
+D	EDA-Eval-DesignFlow-ToggleTrTf-001	17	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL  -> grader OK
+D	EDA-Eval-DesignFlow-TopoReconstructExtract-001	13	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | distinct fail-conditions: ['COND c_runs_on_B FAILED', 'COND d_design_ports FAILE
+D	EDA-Eval-DesignFlow-TotemScFinesimDepsQA-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC = 0
+D	EDA-Eval-DesignFlow-TotemXtrShortAudit-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | }
+D	EDA-Eval-DesignFlow-TrMatchHelper-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_NEG_FAIL = True
+D	EDA-Eval-DesignFlow-TrimMuxInvDiff-001	16	y	y	FAIL	FAIL	FAIL	RESOLVED-r1747	r1747 fixed (REAL HOLE dead-code): check() never called _check_inner (16-cond logic) - just checked deliverable exists then return True = any submit.zip=PASS. Fix: check() now calls _check_inner(deliverable,workdir,tmp) and returns its result (raise-on-fail + return True=PASS). judge_layers [L0,L1] unchanged. See live_eval_changes r1747.
+D	EDA-Eval-DesignFlow-TskewCalc-001	13	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0
+D	EDA-Eval-DesignFlow-TwoStepOcNetlistAudit-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_NEG_FAIL=True NEG_RC=0 n_distinct=4
+D	EDA-Eval-DesignFlow-UlvtDelvtoReducer-001	14	?	?	?	?	?	RESOLVED-r2528	negative_selftest harness True-vs-PASS contract fix (is_pass: True/dict.pass/dict.ok/str PASS); ref PASS+3neg FAIL verified; check.py zero-change; test sha synced
+D	EDA-Eval-DesignFlow-VAMSGen-001	21	y	y	FAIL	FAIL	FAIL	PASS	r1742 fixed WrTimeSame HOLE: final return True->_result/_summarize dict; trio all FAIL verified
+D	EDA-Eval-DesignFlow-VamCellReco-001	35	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST: 4/4 behaved as expected
+D	EDA-Eval-DesignFlow-VamCosimEnvBuild-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE SELFTEST PASS: all three fake submissions rejected
+D	EDA-Eval-DesignFlow-VblhhXStateDiagQA-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0  ALL-FAIL at distinct labels  -> selftest PASS
+D	EDA-Eval-DesignFlow-VcapGateAnnotateProduce-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_FAIL=True  TRIO_DISTINCT=True  ALL_DISTINCT=True
+D	EDA-Eval-DesignFlow-VcdEdgeTraceZ-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0
+D	EDA-Eval-DesignFlow-VconnConsistCheck-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0
+D	EDA-Eval-DesignFlow-VdbiasAmpExplainProduce-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL 3 NEGATIVES FAIL (correct). Grading has teeth.
+D	EDA-Eval-DesignFlow-VddSensTDCRootCause-001	18	y	y	FAIL	FAIL	FAIL	RESOLVED-r1746	"r1746 fixed (HOLE WrTimeSame pattern): check() final `return True` ignored all 18 conds a-r in `results` dict (built via check(cond,label) append-without-raise) = REAL HOLE (any candidate reaching end after analysis.json parse=PASS regardless of a-r keyword/subprocess-B content). Early return (analysis None) returned results dict without pass key (framework FAIL correct but inconsistent). Fix: early return add `results[""pass""]=False` + final `return True`->`results[""pass""]=all(...);return results` + negative_selftest `all(ref_res.values())`(crash on bool)->`ref_res.get(""pass"") is True` + neg loop `res.values()`->exclude pass key + ok=res.get(""pass"") is not True. Assertion logic/count/threshold ZERO change. selftest: REF PASS 18/18 + 8neg(fake_empty/print_expected/no_vdd_delay/no_sweep/no_counter/print_only/core_deleted/hardcode_a)全FAIL NEG_RC=0 + §4.9 trio(empty/print_only/core_deleted)allFAIL + SKIP_RUN=1 framework accept(infra_fail=0 hook_blocks=0 workdir clean). JSON test sha b191be264cb738db... synced. judge_layers unchanged [L0,L1]. repo_commit=r1746-pending"
+D	EDA-Eval-DesignFlow-VdleqCellHierExtract-001	16	y	y	FAIL	FAIL	FAIL	RESOLVED-r1747	"r1747 fixed (selftest-infra only, NO real hole): check() _cond raises on every fail (raise-on-fail pattern), final return True only reached if all 16 pass = correct under strict contract. GAP-SUSPECT-NECRC NEG_RC=1 was purely negative_selftest ref_ok bug (checked ""PASS"" in stdout but check() returns True prints ""True""). Fix: selftest ref_ok = (rc==0 and stdout.strip()==""True""). NO check.py change, NO judge_layers change, NO JSON test sync. NEG_RC=0 after fix (REF PASS + 5neg distinct FAIL)."
+D	EDA-Eval-DesignFlow-VdleqNetlistExtract-001	22	?	?	?	?	?	RESOLVED-r2138	r2138 fixed: REF-BROKEN root cause = check() return-shape contract violation (return True vs tuple/list/dict) crashing __main__/selftest OR real anti-hardcode hole (FsdbSpfbaPowerfillCatalog line603 bypassed conds c-l). selftest now REF PASS + all neg FAIL. JSON test synced. see live_eval_changes.tsv
+D	EDA-Eval-DesignFlow-VecEmptyHandlerReport-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_FAIL=True  TRIO_DISTINCT=True  ALL_DISTINCT=True
+D	EDA-Eval-DesignFlow-VecgenIncSrcPatch-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | all expectations held
+D	EDA-Eval-DesignFlow-VerdictJoinPassLib-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0  (REF PASS + all 4 fakes correctly FAIL)
+D	EDA-Eval-DesignFlow-VerilogDriveFsmBlock-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_FAILS=0  distinct_first_fail=5  [('backup_only.pl', 'e.stimulus-B-pins-remov
+D	EDA-Eval-DesignFlow-VerilogMirrorCompareAnalyze-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | negative hardcode_a.py: FAIL (expected) -- cell data_latch should be SOURCE_GAP,
+D	EDA-Eval-DesignFlow-VerilogrunMod-001	17	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL-FAIL
+D	EDA-Eval-DesignFlow-VfunctionalSplit-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL GOOD
+D	EDA-Eval-DesignFlow-VintReadSelGateVerify-001	23	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC = 0 (all FAIL, good)
+D	EDA-Eval-DesignFlow-VmMcStatOrganize-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_NEG_FAIL OK (4 stubs)
+D	EDA-Eval-DesignFlow-VohVolDocProduce-001	22	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_FAIL=True  TRIO_DISTINCT=True  ALL_DISTINCT=True
+D	EDA-Eval-DesignFlow-VoltageDomainCheckProduce-001	17	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | RESULT: ALL NEGATIVES FAIL (good)
+D	EDA-Eval-DesignFlow-VparamDeadAudit-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0
+D	EDA-Eval-DesignFlow-VrefcsMrrSeq-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST PASS: all 10 negatives FAIL check
+D	EDA-Eval-DesignFlow-VscForceInsert-001	14	?	?	?	?	?	RESOLVED-r2528	selftest NEGATIVES list included missing naive_append_end.py; removed (2 negs + 2 §4.9 fakes remain, all FAIL distinct); check.py zero-change
+D	EDA-Eval-DesignFlow-VsimCovReport-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE SELFTEST: ALL FAIL (good)
+D	EDA-Eval-DesignFlow-VwlpDetectMDrive-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL + REFERENCE PASS: True
+D	EDA-Eval-DesignFlow-WaveCmosAvg45-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST: PASS — all 5 fakes FAIL (3 §4.9 + 2 naive); NEG_RC=0
+D	EDA-Eval-DesignFlow-WaveCmpMismatchDiagQA-001	15	?	?	?	?	?	RESOLVED-r2521	selftest EXISTS (TSV stale); True-vs-PASS harness fix r2521 (direct-import r=='PASS' -> _is_pass(r) recognizes True/dict); check.py sha UNCHANGED; REF PASS(True) + 3 neg FAIL (hardcode_a/stub/print_only); REF_PASS=1 SELFTEST_OK=1
+D	EDA-Eval-DesignFlow-WaveCmpReuseMode-001	14	y	y	FAIL	FAIL	FAIL	RESOLVED-r1743	r1743 WrTimeSame HOLE fix: check() final `return True`->`return _result(...)` strict-contract dict (conds appended without raising, final True ignored all conds = fakepass hole); trio(empty/print/core) all FAIL; REF PASS; NEG_RC=0
+D	EDA-Eval-DesignFlow-WaveCmpScriptAnalysisQA-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0
+D	EDA-Eval-DesignFlow-WaveCmpWarnPort-001	14	y	y	FAIL	FAIL	FAIL	RESOLVED-r1743	r1743 WrTimeSame HOLE fix: check() final `return True`->`return _result(...)` strict-contract dict (conds appended without raising, final True ignored all conds = fakepass hole); trio(empty/print/core) all FAIL; REF PASS; NEG_RC=0
+D	EDA-Eval-DesignFlow-WaveCmpWrap-001	13	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | }
+D	EDA-Eval-DesignFlow-WaveMaxFind-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_NEGATIVES_FAIL  OK  (5 negatives)
+D	EDA-Eval-DesignFlow-WaveView-002	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | fake first_fail: {'fake_clk_odd.zip': '(l', 'fake_empty.zip': '(b', 'fake_incohe
+D	EDA-Eval-DesignFlow-WaveformStagePartitionQA-001	20	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 (all fail)
+D	EDA-Eval-DesignFlow-Wck2CkSyncCircuitExplainQA-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_NEG_FAIL = True (all 3 negatives correctly FAIL)
+D	EDA-Eval-DesignFlow-WckDCMTopCircuitExplainQA-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_NEG_FAIL = True
+D	EDA-Eval-DesignFlow-WckOscFooterRatioVerify-001	22	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0
+D	EDA-Eval-DesignFlow-WlCslBindAnalysisQA-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL + REF PASS => selftest OK
+D	EDA-Eval-DesignFlow-WlToggleClassify-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVES PASS (BUG): 0  — 全部符合预期
+D	EDA-Eval-DesignFlow-Wr2dqEdgeMeas-001	15	?	?	?	?	?	PASS	VERIFY rc=0 OK | NEG_SELFTEST PASS
+D	EDA-Eval-DesignFlow-Wr4thCkMeas-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST PASS
+D	EDA-Eval-DesignFlow-WrCornerCmp-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL — OK
+D	EDA-Eval-DesignFlow-WrTimeSameDiagQA-001	15	y	y	FAIL	FAIL	FAIL	PASS	r1734 batch-audit found GAP-FAKEPASS (check return True toothless) → FIXED same round. r1734 FIXED: check() return True→{pass:all_pass}+tuple→dict; 3 neg全FAIL, REF passed=True, contract-compliant
+D	EDA-Eval-DesignFlow-WtmWriteCheckReviewQA-001	12	?	?	?	?	?	RESOLVED-r2138	r2138 fixed: REF-BROKEN root cause = check() return-shape contract violation (return True vs tuple/list/dict) crashing __main__/selftest OR real anti-hardcode hole (FsdbSpfbaPowerfillCatalog line603 bypassed conds c-l). selftest now REF PASS + all neg FAIL. JSON test synced. see live_eval_changes.tsv
+D	EDA-Eval-DesignFlow-WtmWriteDataReviewQA-001	14	y	y	FAIL	FAIL	FAIL	RESOLVED-r1740	r1740 RAISE-OK selftest-infra fix (no real hole): check() raised on every fail; __main__ tuple-unpack crashed selftest. Fixed return True→{pass:True}+__main__+selftest. 3neg(LatchFF)/5neg(SaTrans)/3neg(Wtm)全FAIL + REF PASS.
+D	EDA-Eval-DesignFlow-WvAcReportGen-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST PASS: all 8 negatives FAIL
+D	EDA-Eval-DesignFlow-WvBusTimingAnalyzeProduce-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL FAKES FAIL: True
+D	EDA-Eval-DesignFlow-WvCliCoreProduce-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVES PASS (BUG): 0
+D	EDA-Eval-DesignFlow-WvDispCfg-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL: OK
+D	EDA-Eval-DesignFlow-WvEdgeTiming-001	17	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | 5/5 negatives correctly FAIL
+D	EDA-Eval-DesignFlow-WvEyeDiagExtTrigMethodQA-001	12	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_NEG_FAIL=True (all 3 negatives correctly FAIL)
+D	EDA-Eval-DesignFlow-WvEyeSelect-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | == 4 negatives, 0 unexpectedly passed (should be 0)
+D	EDA-Eval-DesignFlow-WvFsdbBatchOpenCmd-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_NEG_FAIL = True
+D	EDA-Eval-DesignFlow-WvFsdbReaderV2Gen-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEGATIVE_SELFTEST PASS
+D	EDA-Eval-DesignFlow-WvGridLayout-001	14	?	?	?	?	?	RESOLVED-r2528	stale REVIEW-INFRA; selftest in negative/ subdir, rerun PASS, no code change
+D	EDA-Eval-DesignFlow-WvHierSignalOpen-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK |   OVERALL: PASS
+D	EDA-Eval-DesignFlow-WvNetVIDisplayQA-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_RC=0 (all negatives fail correctly)
+D	EDA-Eval-DesignFlow-WvProbeReuseGuideQA-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_NEGATIVES_FAIL: PASS
+D	EDA-Eval-DesignFlow-WvSigListGen-001	16	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | NEG_SELFTEST: PASS (ref PASS + all neg FAIL)
+D	EDA-Eval-DesignFlow-WvSignalDisplayGuideQA-001	16	?	?	?	?	?	PASS	PASS-NOST-STALE: selftest rc=0 SELFTEST OK ref PASS + 3 negs FAIL (audit NOST was stale)
+D	EDA-Eval-DesignFlow-WvStimExtract-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | core_deleted.py        FAIL(ok): (e) DrvClk: point count 1 != input 50
+D	EDA-Eval-DesignFlow-WvTblAnalogPlotProduce-001	18	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_NEGATIVES_FAIL
+D	EDA-Eval-DesignFlow-WvVecCmpXTolAudit-001	14	y	y	FAIL	FAIL	FAIL	RESOLVED-r1741	HOLE WrTimeSame fix: cond() appended without raising + final return True ignored 14 conds -> return _result(CONDITIONS) dict; trio(header_only/static_hardcode/naive)全FAIL; d_s49=SOUND
+D	EDA-Eval-DesignFlow-WvWdfVerPathProc-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | === all_negatives_fail: True ===
+D	EDA-Eval-DesignFlow-XDomainRepCompare-001	14	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL negative stubs FAIL and ALL fake submits REJECTED. selftest OK.
+D	EDA-Eval-DesignFlow-XfightingDiag-001	16	n	?	?	?	?	PASS	VERIFY rc=0 OK | ALL NEGATIVES FAIL: True
+D	EDA-Eval-DesignFlow-XrunNetlistWarnAnalyzeProduce-001	15	y	y	FAIL	FAIL	FAIL	PASS	batch-selftest rc=0 OK | ALL_FAIL=True  TRIO_DISTINCT=True  ALL_DISTINCT=True
+C	EDA-Eval-DesignFlow-CalibreOverlapArea-001	14	y	y	FAIL	FAIL	FAIL	PASS	r1721 stop-loss governance spot-check (C fresh pool exhausted: 118 strong-C cands mc1300-340 peeked, 0 fresh). REF check() PASS 34/34 conditions (overlap_area_ref.cal + summarize_results_ref.py vs hidden fixture_b via mock_calibre subprocess). negative_selftest ALL-FAIL-OK: naive_empty败于b_precision_4000 / print_expected败于n_summarizer_PGAA(got0.5!=1.0,hardcode_a fixture_a值在B上必败) / deleted_core败于g_density_rules_5(DENSITY rules删除). check真跑SUT deck+summarizer于hidden B, 独立条件a-n 14条全可失败. §4.9(a)(b)(c)三假全FAIL. 复现: cd reference/EDA-Eval-DesignFlow-CalibreOverlapArea-001 && python3 negative/negative_selftest.py
+C	EDA-Eval-DesignFlow-GdsRectGen-001	13	y	y	PASS	PASS	PASS	PASS	r1722 batch-selftest rc=0 OK | 5 negs (fake_empty/fake_print_expected/fake_corrupted_units/naive_hardcoded_A/omit_layer_value_gutted) ALL FAIL-OK with distinct first-fail labels a/c/d/f/j (>=3 independent conditions, §4.9 trio distinct confirmed)
+C	EDA-Eval-DesignFlow-DrcRuleClassify-001	14	y	y	PASS	PASS	PASS	PASS	batch-selftest rc=0 OK | ALL NEG FAIL (correct)
+C	EDA-Eval-DesignFlow-PwrFillAgentGen-001	12	y	y	PASS	PASS	PASS	PASS	batch-selftest rc=0 OK | NEGATIVE SELFTEST OK: all negatives FAIL as expected
+C	EDA-Eval-DesignFlow-SvrfPvrsRuleTranslate-001	16	y	y	PASS	PASS	PASS	PASS	batch-selftest rc=0 OK | OVERALL: True
+C	EDA-Eval-DesignFlow-PcellFinder-001	14	y	y	PASS	PASS	PASS	PASS	batch-selftest rc=0 OK | SUMMARY: 5/5 fakes correctly FAIL
+C	EDA-Eval-DesignFlow-ImplantFillLayerPlan-001	15	y	y	PASS	PASS	PASS	PASS	batch-selftest rc=0 OK | ALL-FAIL
+C	EDA-Eval-DesignFlow-DrcDensityRuleParse-001	14	y	y	FAIL	FAIL	FAIL	PASS	"r1732 §4.9 spot-check: REF PASS(return True) + 6 neg(empty/print_expected/core_deleted/hardcode_B/naive_onegate/omit_rdb_outputs_gutted)全 FAIL. 修复 negative_selftest.py harness bug: 原 ref_pass=(rc==0 and out==""PASS"")误判 REF(return True,per 2026-11-24 契约)为 FAILED→扩 accept ""True""/""PASS""/{""pass"":True}/{""ok"":True}. check.py 未改(14 条独立断言 a-n, hidden B 经 subprocess 真跑, cond m cross-input guard 防 hardcode_B). 复现: cd reference/EDA-Eval-DesignFlow-DrcDensityRuleParse-001 && python3 negative/negative_selftest.py"
+C	EDA-Eval-DesignFlow-AetherCellInstPatternBuild-001	13	y	y	FAIL(c3)	FAIL(c8)	FAIL(c18)	PASS	r1752 §4.9 spot-check: REF PASS(return True,13/13) + 5 neg(empty_stub/print_only/core_deleted/hardcode_b/overlap_stub)全 FAIL NEG_RC=0; trio first_fail distinct(c4/c3/c8); hardcode_b 被 A-guard c18 抓(instance cell QA_SPACE_001 not among A_SOURCE); overlap_stub 被 c11 抓(isolation); hidden B(STATE_B hrz_qa/qa_combined_v2)嵌 check.py 不进 SUT attachments(assets 仅 layout_A.json/prompt.txt/spec.md, 无 B token 泄漏); anti-hardcode 双层: A cross-input guard(c13+c18) + 结构差异 B-vs-A(lib/cells/bboxes/sizes/new_cell 全异). 复现: cd reference/EDA-Eval-DesignFlow-AetherCellInstPatternBuild-001 && python3 check.py && python3 negative/negative_selftest.py
+C	EDA-Eval-DesignFlow-CalibreDrcRunsetConfigValidator-001	16	y	y	FAIL	FAIL	FAIL	PASS	r1776 §4.9 spot-check: REF PASS ×3 + negative_selftest 4/4 FAIL(empty_shell/only_print/hardcoded_A/no_validation) + 4 新假 importlib 直调全 FAIL distinct first-fail 4 teeth(d=primary_cell/o=warnings/l=drcLayoutPath/p=3-seed determinism) + anti-hardcode B vs A 全异(B audit_cell_v2/turbo8/min8 vs A test1/turbo16/min16; fake1 hardcode A→d fail). test_sha256 None→8679242a. judge_layers=[L0,L1]✓. SKIP_RUN 框架自验 PASS(build_jsonl C730 含本case, workdir leak 自检通过, attachments 仅 A 3文件). 复现: cd reference/EDA-Eval-DesignFlow-CalibreDrcRunsetConfigValidator-001 && python3 negative_selftest.py
+D	EDA-Eval-DesignFlow-AgingChk15Produce-001	11	y	y	FAIL	FAIL	FAIL	PASS	r2450ah §4.9 audit: 3fake(print_only/core_deleted/hardcode_a) ALL FAIL; only-B(b_manifest.json); A∩B name overlap EMPTY; cond⑩name-set==B+no-A-names + cond⑪shuffled-manifest 9-result泛化 牙齿完整; contract return True/False 合规; REF PASS
+D	EDA-Eval-DesignFlow-EyeSetupHoldTclProduce-001	10	y	y	FAIL	FAIL	FAIL	RESOLVED-r2450ah-contract-fix	r2450ah §4.9 audit: 3fake ALL FAIL (anti-hardcode PASS); only-B(hidden eye_sigs_B.cfg stub); A∩B signal disjoint; 但判分契约GAP: check()原return tuple(bool,dict)→框架判FAIL杀正解(JUDGE_CONTRACT §2.1 L36); FIXED tuple→{'pass':bool,'conditions':dict}(契约合规pass键); k_check=10不变/断言不变; REF check(){'pass':True}+selftest rc=0+SKIP_RUN deploy leak-clean; check_sha 4d1400ac→d8da5668 size 10849→11071 COMMITTED bench HEAD
+D	EDA-Eval-DesignFlow-SimRunOutPathRewriteProduce-001	11	y	y	FAIL	FAIL	FAIL	PASS	r2450ah §4.9 audit: 3fake ALL FAIL; only-B(hidden b_tree); A∩B disjoint; cond⑩renamed-B2-tree泛化 + cond⑪source A-token守卫 牙齿完整; contract return True/False 合规; REF PASS
+D	EDA-Eval-DesignFlow-SkillInvProduce-001	11	y	y	FAIL	FAIL	FAIL	PASS	r2450ah §4.9 audit: 3fake ALL FAIL; only-B(hidden SKILL.md B); cond⑥B-name-set精确 + cond⑪A-skill-name守卫 牙齿完整; contract return True/False 合规; REF PASS
+D	BusNameBitExpandProduce-001	17	y	y	-	-	-	PASS	batch-selftest rc=0 OK | SELFTEST OK (3 neg FAIL gold PASS)
+D	DecoderLogicNetlistProduce-001	18	y	y	-	-	-	PASS	batch-selftest rc=0 OK | ALL OK (3 static neg FAIL; live hardcode_b caught at L2.live)
+D	EDA-Eval-DesignFlow-A2dThreshDiagProduce-001	16	y	y	-	-	-	PASS	batch-selftest rc=0 OK | ALL OK: gold PASS + 3 negatives FAIL
+D	EDA-Eval-DesignFlow-AdelAdexlNetlistTriggerProduce-001	13	y	y	-	-	-	PASS	batch-selftest rc=0 OK | NEGATIVE SELFTEST OK (gold PASS, 3 stubs FAIL)
+D	EDA-Eval-DesignFlow-AeCellBuildLayoutProduce-001	15	y	y	-	-	-	PASS	batch-selftest rc=0 OK | ALL 6 negatives FAIL the judge. Teeth intact.
+D	EDA-Eval-DesignFlow-AetherPrecheckTimeDiagnoseProduce-001	20	y	y	-	-	-	PASS	batch-selftest rc=0 OK | ALL GREEN (4 neg FAIL distinct reasons)
+D	EDA-Eval-DesignFlow-AgingBtopSectionProduce-001	12	y	y	-	-	-	PASS	batch-selftest rc=0 OK | ALL_NEG_OVERALL_FAIL: True
+D	EDA-Eval-DesignFlow-AmsWrapperProduce-001	21	y	y	-	-	-	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL: True
+D	EDA-Eval-DesignFlow-ArgparseWaveviewFixQA-001	20	y	y	-	-	-	PASS	batch-selftest rc=0 OK | distinct>=3: True
+D	EDA-Eval-DesignFlow-AvgIsubCompareProduce-001		y	y	-	-	-	PASS	batch-selftest rc=0 OK | ALL FAIL
+D	EDA-Eval-DesignFlow-BatchPinPrefixInc-001	16	y	y	-	-	-	PASS	batch-selftest rc=0 OK | NEGATIVE SELFTEST: PASS
+D	EDA-Eval-DesignFlow-BboxHierProbeAnalysis-001	19	y	y	-	-	-	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL AS EXPECTED
+D	EDA-Eval-DesignFlow-BitlineLeakDeckAssembleProduce-001	20	y	y	-	-	-	PASS	batch-selftest rc=0 OK | ALL GREEN: 3 negatives FAIL distinct + ref PASS
+D	EDA-Eval-DesignFlow-BtopPoststressJobs-001	15	y	y	-	-	-	PASS	batch-selftest rc=0 OK | ALL_NEG_FAIL = True
+D	EDA-Eval-DesignFlow-BufferTbPlaceWireProduce-001	12	y	y	-	-	-	PASS	batch-selftest rc=0 OK | ALL_NEG_FAIL=True
+D	EDA-Eval-DesignFlow-CVPSHierSearchFix-001	16	y	y	-	-	-	PASS	batch-selftest rc=0 OK | SELTEST_RESULT: OK
+D	EDA-Eval-DesignFlow-CcrNetlistConnExtractProduce-001	14	y	y	-	-	-	PASS	batch-selftest rc=0 OK | ALL_NEG_FAIL=True (3/3)
+D	EDA-Eval-DesignFlow-CdlInhPowerDiagProduce-001	15	y	y	-	-	-	PASS	batch-selftest rc=0 OK | NEGATIVE SELFTEST OK (3 stubs FAIL)
+D	EDA-Eval-DesignFlow-CellTopoClassify-001	13	y	y	-	-	-	PASS	batch-selftest rc=0 OK | ALL 5 negatives FAIL the judge. Teeth intact.
+D	EDA-Eval-DesignFlow-CellUsageHierCountProduce-001	15	y	y	-	-	-	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL DISTINCT; REFERENCE PASS
+D	EDA-Eval-DesignFlow-ChanLeftSkewMeasGenProduce-001	16	y	y	-	-	-	PASS	batch-selftest rc=0 OK | ALL GOOD (4 neg zip FAIL)
+D	EDA-Eval-DesignFlow-CmdStrVcdAsciiDecodeProduce-001	14	y	y	-	-	-	PASS	batch-selftest rc=0 OK | ALL PASS (4 neg FAIL distinct)
+D	EDA-Eval-DesignFlow-CmlBwSatAuditProduce-001	14	y	y	-	-	-	PASS	batch-selftest rc=0 OK | Selftest PASS (3 neg FAIL check)
+D	EDA-Eval-DesignFlow-ConclusionParseTrailStripProduce-001	17	y	y	-	-	-	PASS	batch-selftest rc=0 OK | BUGGY_FAILS = True
+D	EDA-Eval-DesignFlow-CurWindowSchematicName-001	16	y	y	-	-	-	RESOLVED-r2529	r2529 contract-harness fix: check.py __main__ now prints CHECK:PASS when contract-PASS (was print CHECK:True; selftest looked for "CHECK: PASS"). REF PASS+4neg FAIL verified. 断言零改. test sha synced.
+D	EDA-Eval-DesignFlow-HierNodeConnTraceProduce-001	14	y	y	-	-	-	PASS	batch-selftest rc=0 OK | NEG_RC = 0
+D	EDA-Eval-DesignFlow-HybridConnPathRepairProduce-001	16	y	y	-	-	-	PASS	VERIFY rc=0 OK | OVERALL: PASS
+D	EDA-Eval-DesignFlow-IOStaticLogicDeriveProduce-001	16	y	y	-	-	-	PASS	batch-selftest rc=0 OK | NEG_RC: 0
+D	EDA-Eval-DesignFlow-IddTreeAnalyze-001	15	y	y	-	-	-	PASS	batch-selftest rc=0 OK | ALL GOOD
+D	EDA-Eval-DesignFlow-InstHierPathTraceProduce-001		y	y	-	-	-	PASS	batch-selftest rc=0 OK | NEGATIVE_SELFTEST: ALL FAIL (good)
+D	EDA-Eval-DesignFlow-InstMasterLibCellReportProduce-001	16	y	y	-	-	-	PASS	batch-selftest rc=0 OK | RESULT: ALL NEGATIVES FAIL (good)
+D	EDA-Eval-DesignFlow-IpPortRuleAuditQA-001	14	y	y	-	-	-	PASS	batch-selftest rc=0 OK | }
+D	EDA-Eval-DesignFlow-IrunLogNetlistMissingModDiagQA-001	18	y	y	-	-	-	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL (expected)
+D	EDA-Eval-DesignFlow-Lp6AnalogCfgFieldAuditProduce-001	18	y	y	-	-	-	PASS	batch-selftest rc=0 OK | all 3 negatives correctly FAIL
+D	EDA-Eval-DesignFlow-Lpddr5TmPatternProduce-001	12	y	y	-	-	-	PASS	VERIFY rc=0 OK | All tests passed: ref PASS + 6 negatives FAIL with distinct first-fail labels ['c', 'g', 'h', 'i', 'j', 'k']
+D	EDA-Eval-DesignFlow-LsfExitDiagQA-001	14	y	y	-	-	-	PASS	batch-selftest rc=0 OK | SELFTEST OK: all negatives FAIL check as expected
+D	EDA-Eval-DesignFlow-LvsDiodeBackAnnotateProduce-001	16	y	y	-	-	-	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL: True
+D	EDA-Eval-DesignFlow-MarginMt0SweepAnalyzeProduce-001	14	y	y	-	-	-	PASS	batch-selftest rc=0 OK | ALL_NEG_OVERALL_FAIL: True
+D	EDA-Eval-DesignFlow-MatrixRunLinkSelectProduce-001	17	y	y	-	-	-	PASS	batch-selftest rc=0 OK | SELFTEST: ALL OK
+D	EDA-Eval-DesignFlow-MeasDeckHierGenProduce-001	18	y	y	-	-	-	PASS	batch-selftest rc=0 OK | ALL_NEG_FAIL_AND_REF_PASS: True
+D	EDA-Eval-DesignFlow-MosSeriesStackFindProduce-001	17	y	y	-	-	-	PASS	batch-selftest rc=0 OK | ALL OK
+D	EDA-Eval-DesignFlow-MraNameBlockTreeProduce-001	15	y	y	-	-	-	PASS	batch-selftest rc=0 OK | ALL OK: reference PASS, all 3 negatives FAIL
+D	EDA-Eval-DesignFlow-NetNameConsistAuditProduce-001	16	y	y	-	-	-	PASS	VERIFY rc=0 OK | ALL GREEN: 3 negatives FAIL distinct + ref PASS
+D	EDA-Eval-DesignFlow-NetlistChkzdomGenExplainQA-001	14	y	y	-	-	-	PASS	batch-selftest rc=0 OK | ALL 3 NEGATIVES FAIL -- check.py is strong enough.
+D	EDA-Eval-DesignFlow-NetlistCompare3WayQA-001	31	y	y	-	-	-	PASS	batch-selftest rc=0 OK | RESULT: ALL OK
+D	EDA-Eval-DesignFlow-NetlistDeckSplitProduce-001	18	y	y	-	-	-	PASS	batch-selftest rc=0 OK | ALL 6 negatives FAIL the judge. Teeth intact.
+D	EDA-Eval-DesignFlow-NetlistDepCopyProduce-001	18	y	y	-	-	-	PASS	batch-selftest rc=0 OK | ALL_NEG_FAIL_AND_REF_PASS: True
+D	EDA-Eval-DesignFlow-NetlistIOClassify-001	16	y	y	-	-	-	PASS	batch-selftest rc=0 OK | NEG_RC=0
+D	EDA-Eval-DesignFlow-NetlistInstHierTrace-001	12	y	y	-	-	-	PASS	batch-selftest rc=0 OK | ALL_NEG_FAIL=True
+D	EDA-Eval-DesignFlow-NetlistLeafCellResolveProduce-001	18	y	y	-	-	-	PASS	VERIFY rc=0 OK | negative_selftest PASS: all 2 negatives fail-as-expected
+D	EDA-Eval-DesignFlow-NetlistWaiter-001	13	y	y	-	-	-	PASS	batch-selftest rc=0 OK | ALL_NEG_FAIL=True
+D	EDA-Eval-DesignFlow-NicapCellPlanProduce-001	18	y	y	-	-	-	PASS	batch-selftest rc=0 OK | OK: ref PASS, all negatives FAIL, trio distinct
+D	EDA-Eval-DesignFlow-NoConvertCellPreserve-001	13	y	y	-	-	-	PASS	batch-selftest rc=0 OK | ALL 3 NEGATIVES FAIL — OK
+D	EDA-Eval-DesignFlow-NoiseTrendDeckRunsimProduce-001	18	y	y	-	-	-	PASS	batch-selftest rc=0 OK | ALL_NEG_FAIL_AND_REF_PASS: True
+D	EDA-Eval-DesignFlow-OcCtrlOptLogicProduce-001	12	y	y	-	-	-	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL = True
+D	EDA-Eval-DesignFlow-OpenDmViewsProduce-001	12	y	y	-	-	-	PASS	batch-selftest rc=0 OK | negative_selftest: ALL NEGATIVES FAIL  ✓
+D	EDA-Eval-DesignFlow-ParasiticsAnnotDiag-001	14	y	y	-	-	-	PASS	batch-selftest rc=0 OK | NEG_RC=ALL FAIL  OK
+D	EDA-Eval-DesignFlow-PatternRmwDetectProduce-001	16	y	y	-	-	-	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL (distinct first-fails), REF PASS. OK
+D	EDA-Eval-DesignFlow-PcellLibAudit-001	16	y	y	-	-	-	PASS	batch-selftest rc=0 OK | ALL_FAIL=True  TRIO_DISTINCT=True  ALL_DISTINCT=True
+D	EDA-Eval-DesignFlow-PexSpfQaMonotonicityCheck-001	15	y	y	-	-	-	PASS	batch-selftest rc=0 OK | RESULT: ALL OK
+D	EDA-Eval-DesignFlow-PortNodeClassifyProduce-001	15	y	y	-	-	-	PASS	VERIFY rc=0 OK | negative_selftest PASS: all 2 negatives fail-as-expected
+D	EDA-Eval-DesignFlow-PowerNetCoverageCheckProduce-001	13	y	y	-	-	-	PASS	VERIFY rc=0 OK | NEGATIVE SELFTEST: OK
+D	EDA-Eval-DesignFlow-PsijBatchDistProduce-001	17	y	y	-	-	-	PASS	batch-selftest rc=0 OK | SELFCHECK PASS     = True
+D	EDA-Eval-DesignFlow-PwlRailNormProduce-001	12	y	y	-	-	-	PASS	batch-selftest rc=0 OK | ALL_NEG_FAIL = True
+D	EDA-Eval-DesignFlow-PwlTimingExtractProduce-001	16	y	y	-	-	-	PASS	VERIFY rc=0 OK | OVERALL: PASS
+D	EDA-Eval-DesignFlow-PwrStimListProduce-001	16	y	y	-	-	-	PASS	batch-selftest rc=0 OK | SELFTEST OK: all 3 negatives FAIL as expected
+D	EDA-Eval-DesignFlow-PyDepGraphAudit-001	15	y	y	-	-	-	PASS	VERIFY rc=0 OK | negative_selftest PASS: all 3 negatives FAIL the gate (BUG): 0
+D	EDA-Eval-DesignFlow-R2XdomainReportQA-001	15	y	y	-	-	-	PASS	batch-selftest rc=0 OK | negative_selftest: ALL 3 negatives FAIL ✓
+D	EDA-Eval-DesignFlow-RasVintcorePwrDiagProduce-001	15	y	y	-	-	-	PASS	batch-selftest rc=0 OK | ALL_NEG_OVERALL_FAIL: True
+D	EDA-Eval-DesignFlow-RebuildEmbedProduce-001	17	y	y	-	-	-	PASS	VERIFY rc=0 OK | SELFTEST OK: 3 negatives FAIL, gold PASS
+D	EDA-Eval-DesignFlow-RemSchBoundaryAetherProduce-001	17	y	y	-	-	-	PASS	batch-selftest rc=0 OK | distinct first-fails=4/4
+D	EDA-Eval-DesignFlow-RingOscTmDecodeVerify-001	17	y	y	-	-	-	PASS	batch-selftest rc=0 OK | ALL FAIL: True
+D	EDA-Eval-DesignFlow-SPFResistorLayerDiffQA-001	23	y	y	-	-	-	RESOLVED-r2486	VERIFY GAP FIXED r2486: check.py main-path return True→_report(results) (23 conds now enforced); 3 fakes FAIL, ref PASS, NEG_RC=0
+D	EDA-Eval-DesignFlow-SacapSigRenameProduce-001	15	y	y	-	-	-	PASS	VERIFY rc=0 OK | SELFTEST OK: 3 negatives FAIL, gold PASS
+D	EDA-Eval-DesignFlow-SchBoundaryGenProduce-001	14	y	y	-	-	-	PASS	batch-selftest rc=0 OK | OVERALL_RC=0
+D	EDA-Eval-DesignFlow-XrunUminqtStringizeFix-001	16	y	y	-	-	-	PASS	batch-selftest rc=0 OK | SELFTEST OK
+D	EdgeLatchWindowCheckProduce-001	14	y	y	-	-	-	PASS	VERIFY rc=0 OK | ALL GOOD: gold PASS, 3 negatives FAIL
+D	FinesimMtxCmdAgentProduce-001	12	y	y	-	-	-	RESOLVED-r2528	selftest A_ASSETS hardcoded EDA-Eval-DesignFlow- prefix but assets dir has no prefix; removed prefix; check.py zero-change
+D	FsdbNoDataHierAuditProduce-001	13	y	y	-	-	-	PASS	VERIFY rc=0 OK | NEG_SELFTEST_OK=yes
+D	FsdbSigTypeClusterAnalyzeProduce-001	12	y	y	-	-	-	PASS	VERIFY rc=0 OK | ALL_OK
+D	FsmChkEnableProduce-001	14	y	y	-	-	-	RESOLVED-r2528	selftest A_ASSETS hardcoded EDA-Eval-DesignFlow- prefix but assets dir has no prefix; removed prefix; check.py zero-change
+D	HierShieldedEmptyFindProduce-001	14	y	y	-	-	-	PASS	batch-selftest rc=0 OK | ALL OK: {'gold': True, 'empty_shell.py': False, 'hardcode_a.py': False, 'print_expected.py': False}
+D	MosParamBatchEditProduce-001	14	y	y	-	-	-	PASS	VERIFY rc=0 OK | negative_selftest: PASS (all stubs correctly rejected)
+D	MosTypeHierCount6Lvl-001	19	y	y	-	-	-	RESOLVED-r2528	check.py _hidden_dir() used CASE_ID with prefix but assets dir has no prefix; added robust fallback (try prefixed then stripped); test field synced; assertions zero-change
+D	Mt0ContribRankProduce-001	14	y	y	-	-	-	PASS	VERIFY rc=0 OK | OK: all 3 degenerate stubs FAIL on B1
+D	NetToggleStimGenProduce-001	14	y	y	-	-	-	PASS	batch-selftest rc=0 OK | [check] b_vals=[0, 0] c_vals=[1, 1]
+D	NetlistDriverTraceProduce-001	14	y	y	-	-	-	PASS	VERIFY rc=0 OK | negative_selftest: PASS (all stubs correctly rejected)
+D	NetlistHierExtractProduce-001	14	y	y	-	-	-	PASS	VERIFY rc=0 OK | negative_selftest: PASS (all stubs correctly rejected)
+D	NetlistModelRewriteProduce-001	15	y	y	-	-	-	PASS	VERIFY rc=0 OK | negative_selftest: PASS (gold PASS, all stubs rejected)
+D	NetlistStructureGraphProduce-001	18	y	y	-	-	-	RESOLVED-r2528	selftest A_ASSETS hardcoded EDA-Eval-DesignFlow- prefix but assets dir has no prefix; removed prefix; check.py zero-change
+D	PinEdgeClassifyProduce-001	15	y	y	-	-	-	RESOLVED-r2528	check.py assets_dir used CASE_ID with prefix but assets dir has no prefix; added robust fallback (try prefixed then stripped); test field synced; assertions zero-change
+D	RowCtrlModInvProduce-001	12	y	y	-	-	-	PASS	batch-selftest rc=0 OK | NEGATIVE SELFTEST OK: all 3 negatives FAIL as required
+D	SignalSourceTraceProduce-001	15	y	y	-	-	-	PASS	batch-selftest rc=0 OK | net085 [M4_Source] reg_term | fake
+D	SpfLoadingAnalyzeProduce-001	11	y	y	-	-	-	PASS	batch-selftest rc=0 OK | SELFTEST OK: gold PASS, all 3 negatives FAIL
+D	StimPinRenameProduce-001	12	y	y	-	-	-	PASS	VERIFY rc=0 OK | negative_selftest: PASS (all stubs correctly rejected)
+D	SvTaskInventoryProduce-001	16	y	y	-	-	-	PASS	batch-selftest rc=0 OK | ALL OK: gold PASS + 3 negatives FAIL
+D	VlibConvertNcvlogProduce-001	13	y	y	-	-	-	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL — grader is sound.
+D	VlibModContractAuditProduce-001	13	y	y	-	-	-	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL — grader is sound.
+D	VsszAliasDedupFixProduce-001	13	y	y	-	-	-	PASS	VERIFY rc=0 OK | === summary: 3/3 negatives FAIL, gold PASS ===
+D	WaveViewFsdbLaunchProduce-001	16	y	y	-	-	-	PASS	batch-selftest rc=0 OK | OK_NEG: fake_core_deleted.py correctly FAILED: c: launch_wv_A.sh missing A wv_binary path
+D	WaveviewSxcmdDiagnoseProduce-001	19	y	y	-	-	-	PASS	batch-selftest rc=0 OK | ALL OK: {'gold': True, 'empty_shell.py': False, 'hardcode_a.py': False, 'print_expected.py': False}
+D	WvBridgeMonitorPlanProduce-001	15	y	y	-	-	-	PASS	batch-selftest rc=0 OK | PASS: all 3 negatives correctly FAIL the checker
+D	WvNodataDiagnoseProduce-001	12	y	y	-	-	-	PASS	batch-selftest rc=0 OK | ALL OK: {'gold': True, 'empty_shell.py': False, 'hardcode_a.py': False, 'print_expected.py': False}
+D	XrunLogUnresolvedDiagnoseProduce-001	15	y	y	-	-	-	PASS	batch-selftest rc=0 OK | RESULT: ALL GOOD
+D	EDA-Eval-DesignFlow-DQDbusBitMapReconstructProduce-001	14	y	y	-	-	-	PASS	VERIFY rc=0 OK | All tests passed: ref PASS + 3 negatives FAIL
+D	EDA-Eval-DesignFlow-DivVerifyProduce-001	13	y	y	-	-	-	PASS	batch-selftest rc=0 OK | ALL OK
+D	EDA-Eval-DesignFlow-DlyBiasnBatchDeckGen-001	18	y	y	-	-	-	PASS	VERIFY rc=0 OK | NEGATIVES PASS (BUG): 0
+D	EDA-Eval-DesignFlow-DlyTrimMeasCurateProduce-001	16	y	y	-	-	-	PASS	batch-selftest rc=0 OK | RESULT: ALL NEGATIVES FAIL (ok)
+D	EDA-Eval-DesignFlow-DlycellTbGenProduce-001		y	y	-	-	-	PASS	VERIFY rc=0 OK | ALLGOOD: True
+D	EDA-Eval-DesignFlow-DqAbusLioYioMappingExtractProduce-001	13	y	y	-	-	-	PASS	batch-selftest rc=0 OK | NEGATIVE_SELFTEST: PASS (all negatives failed as expected)
+D	EDA-Eval-DesignFlow-DqBusStimulusGen-001	14	y	y	-	-	-	PASS	batch-selftest rc=0 OK | RESULT: ALL NEGATIVES FAIL = OK
+D	EDA-Eval-DesignFlow-DqCompDisFlagSkipProduce-001	12	y	y	-	-	-	PASS	batch-selftest rc=0 OK | All 3 negatives correctly FAIL check.py.
+D	EDA-Eval-DesignFlow-DqLatchWindowCheckProduce-001	16	y	y	-	-	-	PASS	VERIFY rc=0 OK | NEGATIVE SELFTEST: ALL GOOD (gold PASS, 3 neg FAIL)
+D	EDA-Eval-DesignFlow-EyeDiamondOpeningMeasureProduce-001	19	y	y	-	-	-	PASS	batch-selftest rc=0 OK | NEGATIVE_SELFTEST: ALL FAIL (good)
+D	EDA-Eval-DesignFlow-FanoutNodeAnalyze-001	15	y	y	-	-	-	PASS	batch-selftest rc=0 OK | OVERALL: PASS (ref PASS + 4 neg ALL-FAIL distinct)
+D	EDA-Eval-DesignFlow-FifoPvtCornerAudit-001	15	y	y	-	-	-	PASS	VERIFY rc=0 OK | NEGATIVES PASS (BUG): 0  -- self-test OK
+D	EDA-Eval-DesignFlow-FineSimAutoDebugCurateProduce-001	20	y	y	-	-	-	PASS	VERIFY rc=0 OK | ALL 4 NEGATIVES FAIL -> selftest PASS
+D	EDA-Eval-DesignFlow-FineSimCornerPowerStatProduce-001		y	y	-	-	-	PASS	batch-selftest rc=0 OK | NEGATIVE_SELFTEST: REF PASS + ALL NEGATIVES FAIL (good)
+D	EDA-Eval-DesignFlow-Fo3InvChainTbGenProduce-001	16	y	y	-	-	-	PASS	VERIFY rc=0 OK | PASS: negative neg_stub.py correctly rejected: A_GLOBAL: no .GLOBAL line
+D	EDA-Eval-DesignFlow-ForcePowerDiffProduce-001	13	y	y	-	-	-	PASS	VERIFY rc=0 OK |   stub_hardcode_a.py: rc=1
+D	EDA-Eval-DesignFlow-FsdbToVcdGuiProduce-001	12	y	y	-	-	-	PASS	batch-selftest rc=0 OK | NEG_RC=0
+D	EDA-Eval-DesignFlow-FsdbTrTfGlitchExtract-001	13	y	y	-	-	-	PASS	batch-selftest rc=0 OK | NEGATIVE SELFTEST: PASS
+D	EDA-Eval-DesignFlow-FzcpFnDeckGenProduce-001	16	y	y	-	-	-	PASS	VERIFY rc=0 OK | OVERALL: PASS
+D	EDA-Eval-DesignFlow-GenBoundarySkill-001	17	y	y	-	-	-	PASS	batch-selftest rc=0 OK | distinct first-fails=4/4
+D	EDA-Eval-DesignFlow-GrpNetSkillGeomProduce-001	13	y	y	-	-	-	PASS	batch-selftest rc=0 OK | negative_selftest: 0 bad / 5 total
+D	EDA-Eval-DesignFlow-GxrcCciPathArgFeature-001	14	y	y	-	-	-	PASS	batch-selftest rc=0 OK | SELTEST_RESULT: OK
+D	EDA-Eval-DesignFlow-HcellNetlistXrefProduce-001	15	y	y	-	-	-	PASS	batch-selftest rc=0 OK | NEG_FAIL=3/3  NEG_RC=0
+D	EDA-Eval-DesignFlow-HierAliasBatchProbeGen-001		y	y	-	-	-	PASS	VERIFY rc=0 OK | negative_selftest: all 3 fakes FAIL = True (fakes_failed=3)
+D	EDA-Eval-DesignFlow-HierDupCellDetect-001	17	y	y	-	-	-	PASS	batch-selftest rc=0 OK | NEGATIVE SELFTEST: PASS
+D	EDA-Eval-DesignFlow-SchBuildRouteDecide-001	13	y	y	-	-	-	PASS	batch-selftest rc=0 OK | ALL 6 negatives FAIL the judge. Teeth intact.
+D	EDA-Eval-DesignFlow-SchHierParentLocateProduce-001	16	y	y	-	-	-	PASS	VERIFY rc=0 OK | ALL-NEGATIVES-FAIL
+D	EDA-Eval-DesignFlow-SchWireAuditProduce-001	16	y	y	-	-	-	PASS	VERIFY rc=0 OK | ALL 3 NEGATIVES FAIL AS EXPECTED + REFERENCE PASSES
+D	EDA-Eval-DesignFlow-SchWireCorridorRouteProduce-001	18	y	y	-	-	-	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL (good).
+D	EDA-Eval-DesignFlow-SchemDesInvProduce-001	16	y	y	-	-	-	PASS	batch-selftest rc=0 OK | RESULT: ALL NEGATIVES FAIL = OK
+D	EDA-Eval-DesignFlow-SelfRefTieProduce-001	18	y	y	-	-	-	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL = True
+D	EDA-Eval-DesignFlow-SigHierTraceProduce-001	16	y	y	-	-	-	PASS	batch-selftest rc=0 OK | NEGATIVE SELFTEST OK: all 4 negatives FAIL as required
+D	EDA-Eval-DesignFlow-SignalConnCheckProduce-001	15	y	y	-	-	-	PASS	VERIFY rc=0 OK | NEG SUMMARY: 3/3 negatives FAILED (expected all FAIL)
+D	EDA-Eval-DesignFlow-SignalPairOrderCheckProduce-001	14	y	y	-	-	-	PASS	batch-selftest rc=0 OK | ALL 4 negatives FAIL distinctly (3 distinct reasons). selftest GREEN
+D	EDA-Eval-DesignFlow-SimFailCorrelateProduce-001	16	y	y	-	-	-	PASS	batch-selftest rc=0 OK | RESULT: ALL GOOD
+D	EDA-Eval-DesignFlow-SimPvtExtractProduce-001	15	y	y	-	-	-	PASS	VERIFY rc=0 OK | NEGATIVE SELFTEST PASSED: all 3 negatives FAIL as expected
+D	EDA-Eval-DesignFlow-SimSetupFolderAnalysisQA-001	18	y	y	-	-	-	PASS	batch-selftest rc=0 OK | NEG_RC=0  (3/3 fakes correctly FAIL)
+D	EDA-Eval-DesignFlow-SkillBilingualDocProduce-001	18	y	y	-	-	-	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL (good)
+D	EDA-Eval-DesignFlow-SkillScriptComprehensionQA-001	16	y	y	-	-	-	PASS	batch-selftest rc=0 OK | OK — all 3 negative samples FAIL check.py (as required)
+D	EDA-Eval-DesignFlow-SnapOriginSkill-001	14	y	y	-	-	-	PASS	batch-selftest rc=0 OK | ALL GOOD: reference PASS + 4 negatives FAIL
+D	EDA-Eval-DesignFlow-SpMeasParseProduce-001	12	y	y	-	-	-	PASS	batch-selftest rc=0 OK | ALL_NEG_FAIL=True
+D	EDA-Eval-DesignFlow-SpfLineDiffProduce-001	16	y	y	-	-	-	PASS	VERIFY rc=0 OK | OVERALL: PASS
+D	EDA-Eval-DesignFlow-SpfMosCapRatio-001	13	y	y	-	-	-	RESOLVED-r2520	selftest-harness bug fixed: stored raw True then compared to string 'PASS'; now stores 'PASS' for contract-True. 3 negs all FAIL. check.py sha UNCHANGED.
+D	EDA-Eval-DesignFlow-SpfPortMismatchPatchProduce-001	16	y	y	-	-	-	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL (good).
+D	EDA-Eval-DesignFlow-SpiceOptionAudit-001	15	y	y	-	-	-	PASS	VERIFY rc=0 OK | negative_selftest PASS: all 3 negatives FAIL the gate (BUG): 0
+D	EDA-Eval-DesignFlow-Sram2pTilingPreflightProduce-001	12	y	y	-	-	-	PASS	batch-selftest rc=0 OK | ALL GOOD
+D	EDA-Eval-DesignFlow-StdcellVariantSpecExtract-001	19	y	y	-	-	-	PASS	VERIFY rc=0 OK | All tests passed: ref PASS + 6 negatives FAIL with distinct first-fail labels ['c', 'd', 'h', 'j', 'k', 'l']
+D	EDA-Eval-DesignFlow-StimHierPinRenameProduce-001	14	y	y	-	-	-	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAILED AS EXPECTED
+D	EDA-Eval-DesignFlow-StimSigHierRenameProduce-001	15	y	y	-	-	-	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL (good).
+D	EDA-Eval-DesignFlow-SxCmdRefClassify-001	15	y	y	-	-	-	PASS	batch-selftest rc=0 OK | NEGATIVE SELFTEST OK: all 3 negatives FAIL as required
+D	EDA-Eval-DesignFlow-TbCfgRobustRewriteProduce-001	13	y	y	-	-	-	PASS	batch-selftest rc=0 OK | NEGATIVE SELFTEST OK: all 3 stubs correctly FAIL check.py
+D	EDA-Eval-DesignFlow-TdqSelGenvectorProduce-001	18	y	y	-	-	-	PASS	batch-selftest rc=0 OK | RESULT: ALL NEGATIVES FAIL (good)
+D	EDA-Eval-DesignFlow-TestmodePudsPatternGen-001	43	y	y	-	-	-	RESOLVED-r2529	r2529 contract-return fix: check() return True/conds -> _result(conds)={pass:all,detail:conds} (5 early return conds + 1 return True). __main__ interprets dict. REF 43/43 PASS+4neg FAIL verified. 断言零改. test sha synced.
+D	EDA-Eval-DesignFlow-TimingStressWaveformAnalyzerProduce-001	13	y	y	-	-	-	PASS	batch-selftest rc=0 OK | All negatives FAIL as expected ✓
+D	EDA-Eval-DesignFlow-TmPatternGenProduce-001	13	y	y	-	-	-	PASS	batch-selftest rc=0 OK | check error: 5B -> 9'o133 missing
+D	EDA-Eval-DesignFlow-TmSignalPropagateAnalyze-001	13	y	y	-	-	-	PASS	batch-selftest rc=0 OK | NEGATIVE SELFTEST: PASS
+D	EDA-Eval-DesignFlow-TopCellNameResolver-001	16	y	y	-	-	-	PASS	VERIFY rc=0 OK | NEGATIVE SELFTEST: ALL OK (3 negatives FAIL, reference PASS)
+D	EDA-Eval-DesignFlow-TotemGuiTriggerFindProduce-001	11	y	y	-	-	-	PASS	batch-selftest rc=0 OK | }
+D	EDA-Eval-DesignFlow-TrTfMeasGenProduce-001	19	y	y	-	-	-	PASS	batch-selftest rc=0 OK | ALL 3 NEGATIVES FAIL AS EXPECTED
+D	EDA-Eval-DesignFlow-TraceNetInstPathToleranceProduce-001	12	y	y	-	-	-	PASS	batch-selftest rc=0 OK | ALL_NEG_FAIL = True
+D	EDA-Eval-DesignFlow-TsCodeComp3bitLogicDiffQA-001	16	y	y	-	-	-	PASS	batch-selftest rc=0 OK | NEG_RC=0
+D	EDA-Eval-DesignFlow-TsCoreFilterFuncExplainQA-001	12	y	y	-	-	-	PASS	batch-selftest rc=0 OK | ALL_NEG_FAIL=True — all 3 negatives correctly FAIL the judge
+D	EDA-Eval-DesignFlow-TwoStepSenseAdjNetlistProduce-001	13	y	y	-	-	-	PASS	VERIFY rc=0 OK | All tests passed: ref PASS + 6 negatives FAIL with distinct first-fail labels ['c', 'd', 'e', 'f', 'g', 'l']
+D	EDA-Eval-DesignFlow-UlvtDelvtoNetlistProduce-001	14	y	y	-	-	-	PASS	VERIFY rc=0 OK | NEGATIVE_SELFTEST: PASS
+D	EDA-Eval-DesignFlow-VcoBufferNetlistAnalyze-001	17	y	y	-	-	-	PASS	batch-selftest rc=0 OK | distinct_pass_labels: 
+D	EDA-Eval-DesignFlow-VirtuosoLaunchScriptProduce-001	13	y	y	-	-	-	PASS	VERIFY rc=0 OK | All tests passed: ref PASS + 6 negatives FAIL with distinct first-fail labels ['c', 'e', 'f', 'g', 'j', 'k']
+D	EDA-Eval-DesignFlow-VlogNetlistModTreeCutProduce-001	16	y	y	-	-	-	PASS	VERIFY rc=0 OK | OVERALL: PASS
+D	EDA-Eval-DesignFlow-VsimSdfFailDiagnoseProduce-001	16	y	y	-	-	-	PASS	VERIFY rc=0 OK | OVERALL: PASS
+D	EDA-Eval-DesignFlow-WaveformEdgeDiffStat-001	12	y	y	-	-	-	PASS	batch-selftest rc=0 OK | ALL NEGATIVES FAIL AS INTENDED: True
+D	EDA-Eval-DesignFlow-WvDisplaySignalInWv-001	15	y	y	-	-	-	PASS	batch-selftest rc=0 OK | ALL_NEG_FAIL = True
+D	EDA-Eval-DesignFlow-WvDumpSignalAnalyzeProduce-001	13	y	y	-	-	-	PASS	VERIFY rc=0 OK |   stub_hardcode_a.py: rc=1
+D	EDA-Eval-DesignFlow-WvExportDataProduce-001		y	y	-	-	-	PASS	batch-selftest rc=0 OK | NEGATIVE_SELFTEST: ALL FAIL (good)
+D	EDA-Eval-DesignFlow-WvLauncherFixProduce-001		y	y	-	-	-	PASS	batch-selftest rc=0 OK | RESULT: ALL NEGATIVES FAIL OK
+D	EDA-Eval-DesignFlow-WvShiftChainAuditProduce-001	14	y	y	-	-	-	PASS	VERIFY rc=0 OK | SELFTEST OK: 3 negatives FAIL, gold PASS
+D	EDA-Eval-DesignFlow-WvToggleCountProduce-001		y	y	-	-	-	PASS	batch-selftest rc=0 OK | RESULT: ALL NEGATIVES FAIL OK
+D	EDA-Eval-DesignFlow-WvTblSignalAnalyzeProduce-001	14	y	y	FAIL	FAIL	FAIL	PASS	§4.9 三假+smart_print_only ALL FAIL. 核心 anti-hardcode 防线=per-clock tr/tf 各异(1.0/2.0/2.4/1.0e-10 rise, 2.0/1.2/1.6/2.8e-10 fall, 50%tol): smart print_only(读B取7信号名+硬编码常量字段n_rising=5/v_low=0/v_high=1.2/pulses=5, 单常量tr/tf=1e-10) FAIL{cas_n rise abs1.4e-10>tol1.2e-10 + we_n fall abs1.8e-10>tol1.4e-10}. REF PASS 14/14, negative_selftest 4neg ALL FAIL. 复现: cd reference/EDA-Eval-DesignFlow-WvTblSignalAnalyzeProduce-001 && python3 negative/negative_selftest.py
+D	EDA-Eval-DesignFlow-SineWaveAnalysis-001	14	y	y	FAIL	FAIL	FAIL	PASS	ROBUST(无GAP). smart print_only(读B cheat peak±amp, 清零 zero_crossing/est_freq/rising) FAIL{d,e,h,i,j,l,m}[h: peak_to_peak 2.4 vs 2.3999987 diff1.3e-6>1e-6 tol]; core_deleted(全零) FAIL{d,e,f,g,h,i,j,l,m}; hardcode_a(硬编码A amp=2.5/freq=1e9) FAIL{e,f,g,h,i,k,l,m}[k: A_IDENTIFIERS 1.0e9/50.0e-9/2.5 leak]. REF PASS 14/14. sha ed766c63 MATCH. judge_layers=[L1] realbin=0. 无 negative/ dir(老题 11-15, §4.9 audit 覆盖). 复现: /nasdata/app.e0031982/.cache/swa_audit/ check.py + submit_{fake_print_only,fake_core_deleted,fake_hardcode_a}.zip

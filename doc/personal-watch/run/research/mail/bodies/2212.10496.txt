@@ -1,0 +1,12 @@
+Dear Professor Callan,
+
+I am Yang Liu, a researcher working on LLM agents for chip design (https://foamliu.github.io/). We are building a retrieval index for EDA documents, where relevance labels are scarce and domain terms are dense, so your HyDE idea -- generate a hypothetical document, then encode it with an unsupervised retriever -- is directly relevant to us. I would value your view on two points.
+
+First, in HyDE the contrastive encoder's "dense bottleneck" is what filters out the false details of the generated document. In a corpus with highly specialized vocabulary (device names, process parameters), does that filtering still hold, or does the generated document's noise leak into the retrieved neighborhood? When both the encoder and the generator are off-the-shelf, which would you adapt first?
+
+Second, the paper reports gains even when the hypothetical document contains factual errors. Is that robustness a property of the encoder bottleneck, or of the query-document relevance pattern being coarse? In other words, would the gain shrink if we used a much stronger supervised embedder instead of Contriever?
+
+Thank you for your time.
+
+Best regards,
+Yang Liu

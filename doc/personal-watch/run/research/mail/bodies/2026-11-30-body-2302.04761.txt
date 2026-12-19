@@ -1,0 +1,18 @@
+Gentile Dott. Dessì,
+
+I am Yang Liu, a researcher working on LLM agents; you can find my work at https://foamliu.github.io/.
+
+I have been revisiting "Toolformer" because we build execution-grounded evaluation for EDA agents, and your self-supervised criterion — keep an API call only if the result lowers the loss on the following tokens — is the cleanest formulation I have found for "a tool call must earn its place." I am now trying to turn that idea into training data and into a scoring rubric.
+
+Three questions:
+
+1. How sensitive is the retained-call set to the loss-reduction threshold and to the number of candidate positions sampled? Do you have an ablation of retained-call count versus downstream gain?
+
+2. Does the model learn when *not* to call, or mostly when to call? What fraction of retained calls are spurious, and how would you measure that false-positive rate?
+
+3. Did you test composed calls, where one API result is the argument of a later call, or only single-shot calls within a passage? Composition is where our agent traces spend most of their budget.
+
+Your answers would directly shape how we filter and score tool calls.
+
+Best regards,
+Yang Liu

@@ -1,0 +1,40 @@
+{
+  "n": 500,
+  "seed": 5000,
+  "eval_seed": 42,
+  "by_skill": {
+    "amplitude_read": 33,
+    "protocol_ack": 48,
+    "period_compare": 14,
+    "counter_hex": 30,
+    "freq_compare": 25,
+    "duty_cycle": 53,
+    "cycle_count": 43,
+    "amplitude_pp": 42,
+    "freq_ratio": 23,
+    "high_time_fraction": 60,
+    "glitch_position": 8,
+    "period_read": 20,
+    "fall_edge_count": 24,
+    "delay_measure": 16,
+    "rise_edge_count": 17,
+    "counter_final_value": 21,
+    "glitch_detect": 11,
+    "setup_violation": 12
+  },
+  "by_level": {
+    "L1": 159,
+    "L3": 146,
+    "L2": 195
+  },
+  "weak_skills": [
+    "amplitude_pp",
+    "amplitude_read",
+    "counter_hex",
+    "duty_cycle",
+    "high_time_fraction",
+    "protocol_ack"
+  ],
+  "upweight": "weak skills 2-3x",
+  "leakage_check": "train seed 5000 != eval seed 42 -> cheat_rate=0 by construction"
+}

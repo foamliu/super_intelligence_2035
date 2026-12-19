@@ -1,0 +1,78 @@
+{
+  "source": "math_new_combined",
+  "dir": "/nas_user/app.e0031982/datasets/pre-blend-120/math_new_combined",
+  "n_shards": 10,
+  "total_seqs": 398203225,
+  "shards": [
+    {
+      "shard_name": "math_new_combined_s000",
+      "seq_count": 37441706,
+      "doc_count": 37441707,
+      "bin_size_mb": 157496.29,
+      "idx_md5": "53b4835cbc053f931177e8e0e166b31f"
+    },
+    {
+      "shard_name": "math_new_combined_s001",
+      "seq_count": 43500675,
+      "doc_count": 43500676,
+      "bin_size_mb": 228312.85,
+      "idx_md5": "6081bc34271b878eed89a08496389401"
+    },
+    {
+      "shard_name": "math_new_combined_s002",
+      "seq_count": 49392580,
+      "doc_count": 49392581,
+      "bin_size_mb": 205961.96,
+      "idx_md5": "f2e2ab98038ba8d686ffd185ab76f2df"
+    },
+    {
+      "shard_name": "math_new_combined_s003",
+      "seq_count": 44310989,
+      "doc_count": 44310990,
+      "bin_size_mb": 265988.52,
+      "idx_md5": "f663cd0f44dcfee97b722f0610ee1d91"
+    },
+    {
+      "shard_name": "math_new_combined_s004",
+      "seq_count": 36296159,
+      "doc_count": 36296160,
+      "bin_size_mb": 150667.14,
+      "idx_md5": "60eb2fb22fff450a918519d471f74fa2"
+    },
+    {
+      "shard_name": "math_new_combined_s005",
+      "seq_count": 37903676,
+      "doc_count": 37903677,
+      "bin_size_mb": 212748.71,
+      "idx_md5": "3258f8af938fbed270de8cac72e0f699"
+    },
+    {
+      "shard_name": "math_new_combined_s006",
+      "seq_count": 36461553,
+      "doc_count": 36461554,
+      "bin_size_mb": 153273.65,
+      "idx_md5": "1a0263e1642a8526433da4f481928bc5"
+    },
+    {
+      "shard_name": "math_new_combined_s007",
+      "seq_count": 38013102,
+      "doc_count": 38013103,
+      "bin_size_mb": 212891.56,
+      "idx_md5": "127bd0f29bec14953b5abc058ef41375"
+    },
+    {
+      "shard_name": "math_new_combined_s008",
+      "seq_count": 36983206,
+      "doc_count": 36983207,
+      "bin_size_mb": 151892.19,
+      "idx_md5": "cca5633dbb333df58cc2c132aa6585a8"
+    },
+    {
+      "shard_name": "math_new_combined_s009",
+      "seq_count": 37899579,
+      "doc_count": 37899580,
+      "bin_size_mb": 212328.48,
+      "idx_md5": "d634c836c1239e45180538a6fc7b7e78"
+    }
+  ]
+}

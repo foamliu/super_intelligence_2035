@@ -1,0 +1,14 @@
+Dear Dr. Skadron,
+
+I am Yang Liu, and I build execution-verifiable design benchmarks for LLM agents (homepage https://foamliu.github.io/). I am re-reading "HotSpot" to add power/thermal tasks that are reproducible rather than tied to proprietary setup. Three questions:
+
+1. In the compact stacked-layer model (silicon + package, plus interconnect self-heating), which parameters dominate prediction error at the pre-RTL/presynthesis stage - package thermal R/C, or the interconnect self-heating term - and what calibration is adequate when only public, coarse data are available?
+
+2. For an execution-verifiable benchmark, what minimal, non-proprietary inputs (floorplan/area, layer stack, power-trace granularity, ambient/boundary conditions) still make a thermal conclusion reproducible and hard to game?
+
+3. We can afford only short transient runs per iteration. Can the transient peak be well bounded from a steady-state solve plus a small correction, and when does that shortcut break (bursty power, thin dies, strong lateral coupling)?
+
+Thank you for your time.
+
+Best regards,
+Yang Liu

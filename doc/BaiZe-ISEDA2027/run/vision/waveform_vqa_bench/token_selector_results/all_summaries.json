@@ -1,0 +1,75 @@
+{
+  "full@1.0": {
+    "selector": "full",
+    "budget": 1.0,
+    "n_questions": 120,
+    "n_correct": 83,
+    "accuracy": 0.6917,
+    "elapsed_s": 1389.9,
+    "cheat_rate": 0.0,
+    "by_level": {
+      "L3": "31/40",
+      "L2": "27/41",
+      "L1": "25/39"
+    },
+    "by_skill": {
+      "delay_measure": "7/7",
+      "period_read": "4/4",
+      "rise_edge_count": "7/9",
+      "period_compare": "7/7",
+      "high_time_fraction": "1/8",
+      "freq_compare": "7/7",
+      "fall_edge_count": "7/9",
+      "counter_final_value": "8/8",
+      "counter_hex": "7/8",
+      "setup_violation": "6/7",
+      "duty_cycle": "1/8",
+      "amplitude_read": "0/4",
+      "amplitude_pp": "0/4",
+      "cycle_count": "11/13",
+      "freq_ratio": "7/7",
+      "glitch_detect": "2/2",
+      "protocol_ack": "1/7",
+      "glitch_position": "0/1"
+    },
+    "ts": "2026-12-11T06:48:58"
+  },
+  "rars@0.05": {
+    "selector": "rars",
+    "budget": 0.05,
+    "n_questions": 120,
+    "n_correct": 62,
+    "accuracy": 0.5167,
+    "elapsed_s": 2467.4,
+    "cheat_rate": 0.0,
+    "by_level": {
+      "L3": "20/40",
+      "L2": "24/41",
+      "L1": "18/39"
+    },
+    "by_skill": {
+      "delay_measure": "2/7",
+      "period_read": "1/4",
+      "rise_edge_count": "6/9",
+      "period_compare": "7/7",
+      "high_time_fraction": "2/8",
+      "freq_compare": "7/7",
+      "fall_edge_count": "5/9",
+      "counter_final_value": "8/8",
+      "counter_hex": "2/8",
+      "setup_violation": "6/7",
+      "duty_cycle": "2/8",
+      "amplitude_read": "1/4",
+      "amplitude_pp": "1/4",
+      "cycle_count": "5/13",
+      "freq_ratio": "5/7",
+      "glitch_detect": "1/2",
+      "protocol_ack": "1/7",
+      "glitch_position": "0/1"
+    },
+    "ts": "2026-12-11T07:30:06",
+    "mcnemar_vs_full": {
+      "b": 11,
+      "c": 32,
+      "p_value": 0.001914,
+      "significant": 

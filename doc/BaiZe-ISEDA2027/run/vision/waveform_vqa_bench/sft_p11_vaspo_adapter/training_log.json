@@ -1,0 +1,20 @@
+{
+  "seed": 5000,
+  "lr": 1e-05,
+  "group_size": 4,
+  "batch_prompts": 2,
+  "total_steps": 300,
+  "clip_eps": 0.2,
+  "temperature": 0.8,
+  "max_new_tokens": 300,
+  "beta_kl": 0.0,
+  "n_questions": 500,
+  "key_fix": "ref_log_probs from separate frozen model",
+  "final_loss_avg10": -0.0001,
+  "final_reward_avg10": 0.8013,
+  "final_exact_avg10": 0.7625,
+  "total_time_s": 31255.2,
+  "adapter_dir": "/nas_data/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/vision/waveform_vqa_bench/sft_p11_vaspo_adapter",
+  "base_adapter": "/nas_data/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/vision/waveform_vqa_bench/sft_p7_targeted_adapter",
+  "ts": "2026-12-12T14:19:41"
+}

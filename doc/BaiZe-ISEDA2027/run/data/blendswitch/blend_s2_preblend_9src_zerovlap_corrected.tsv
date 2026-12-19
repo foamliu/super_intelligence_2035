@@ -1,0 +1,13 @@
+# Corrected S2 blend TSV v2 - min-shard constraint for ZERO overlap
+# Generated: 2026-12-06 night prep (NOT DEPLOYED)
+# Constraint: per-shard s1_frac*ds_size + (w/n)*BLEND_TOTAL <= ds_size
+# Domain: web=0.400000 code=0.400000 math=0.200000
+en_v1_4	/nas_user/app.e0031982/datasets/pre-blend/en_v1_4	0.0225994777
+ufw_l1_en_hq	/nas_user/app.e0031982/datasets/pre-blend/ufw_l1_en_hq	0.0225994777
+ufw_zh	/nas_train/app.e0031982/datasets/baize-data/tokenized/Ultra-FineWeb/ultrafineweb_zh	0.0225994777
+code_l2	/nas_user/app.e0031982/datasets/pre-blend/code_l2	0.0225994777
+code_l3	/nas_user/app.e0031982/datasets/pre-blend/code_l3	0.0225994777
+stackv3_filt	/nas_user/app.e0031982/datasets/pre-blend-120/stackv3_filt	0.0225994777
+math_l1	/nas_user/app.e0031982/datasets/pre-blend/math_l1	0.0225994777
+math_l3	/nas_user/app.e0031982/datasets/pre-blend/math_l3	0.0225994777
+math_new_combined	/nas_user/app.e0031982/datasets/pre-blend-120/math_new_combined	0.0225994777

@@ -1,0 +1,44 @@
+{
+	"version": 1,
+	"allowedTools": [
+		"apply_patch",
+		"ask_followup_question",
+		"editor",
+		"read_files",
+		"get_agent_policy_status",
+		"list_allowed_files",
+		"run_approved_command",
+		"search_codebase",
+		"skills",
+		"submit_and_exit"
+	],
+	"allowedScriptRoots": ["{WORKDIR}"],
+	"readableRoots": ["{WORKDIR}"],
+	"writableRoots": ["{WORKDIR}"],
+	"profiles": [
+		{
+			"id": "bash-runner",
+			"description": "Execute any .sh file within the repo root",
+			"executable": "/bin/bash",
+			"script": ":dynamic",
+			"sha256": ":dynamic",
+			"cwd": "{WORKDIR}",
+			"args": [],
+			"timeoutMs": 120000,
+			"expectedExecutableOwnerUid": 0,
+			"allowAgentRuntimeUid": true,
+			"allowGroupWritable": true,
+			"notInheritEnv": [],
+			"roles": [],
+			"approvalRequired": false,
+			"forceSha256": false,
+			"dynamic": true,
+			"dynamicFileRoots": ["{WORKDIR}"],
+			"dynamicFileExtensions": [".sh"]
+		}
+	],
+	"audit": {
+		"path": "{AUDIT_PATH}",
+		"required": false
+	}
+}

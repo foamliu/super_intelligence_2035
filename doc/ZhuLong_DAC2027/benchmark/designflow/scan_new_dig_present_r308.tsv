@@ -1,0 +1,627 @@
+1796283159146_w71ci	886	1489655	wellesc	0	verilog:1928; lvs:237; drc:188; netlist:170; transistor:26
+1793268918911_brnqb	723	3623732	e02141	0	synopsys:2128; cmos:163; dbget:95; hspice:70; .gds:49
+1793261255178_1wvdl	698	3167078	e02141	0	synopsys:2107; cmos:161; dbget:95; hspice:68; .gds:49
+1793268873755_cwq7f	698	3177693	e02141	0	synopsys:2107; cmos:161; dbget:95; hspice:68; .gds:49
+1792993372322_f6x1i	686	3001280	e02141	0	synopsys:2107; cmos:151; dbget:75; hspice:55; .gds:49
+1796201536901_60wl7	563	859691	wellesc	0	verilog:1189; netlist:175; drc:144; synopsys:22; aether:14
+1788772817371_ppl5a	557	1021973	harrys	10	rtl:723; assembler:648; verilog:123; synopsys:38; analog:12
+1796370664823_wawe1	540	1335064	wellesc	0	verilog:1385; drc:247; lvs:194; rtl:61; netlist:47
+1796287572989_c2iro	504	1061561	wellesc	0	verilog:746; lvs:40; netlist:6; drc:6; transistor:1
+1788871441686_fieju	495	1321148	harrys	28	rtl:1469; verilog:280; assembler:205; synopsys:106; analog:34
+1794389183890_4q987	482	1410581	wellesc	8	verilog:1414; drc:209; lvs:125; netlist:47; cadence:13
+1796289985399_j5i7w	463	779090	wellesc	0	verilog:994; lvs:147; drc:110; netlist:87; .def:15
+1794472156729_uwq51	445	3346441	t0002470	107	verilog:7207; systemverilog:107; netlist:92; synopsys:80; analog:43
+1796278880630_6hosk	441	1095231	wellesc	0	verilog:795; drc:34; netlist:26; lvs:22; aether:5
+1789463774232_xiqxa	430	1388182	junxu	0	synopsys:1032; waveview:600; virtuoso:146; analog:121; netlist:93
+1793240332278_86t8o	426	1389394	rose3wang	0	verilog:730; rtl:443; bandgap:124; netlist:74; cmos:29
+1794446541461_udmg8	396	2925278	lein	0	verilog:2675; drc:564; netlist:194; cmos:42; rtl:22
+1795403080669_xv3m3	375	791989	wellesc	2	verilog:959; drc:393; lvs:170; netlist:140; systemverilog:2
+1792666841686_4kc2g	370	1228133	wellesc	0	verilog:1131; cadence:320; synopsys:116; lvs:102; skipper:51
+1793427492496_njt15	367	1384406	tongfanl	17	verilog:422; analog:402; systemverilog:17; aether:14; pyaether:11
+1795585301757_auz76	355	1096047	wellesc	11	verilog:1102; netlist:588; lvs:124; drc:60; cadence:14
+1793927271206_0ekf9	352	1231633	e0030085	0	synopsys:2253; rtl:409; verilog:259; vhdl:148; drc:92
+1793683605769_xt9ag	347	1666327	e0045144	13	verilog:851; rtl:121; systemverilog:13; pyaether:8; netlist:6
+1796301220250_nchpq	347	635787	wellesc	0	verilog:672; lvs:124; netlist:66; drc:64; analog:3
+1794484700419_2ntgh	345	2235157	lein	107	verilog:610; netlist:159; systemverilog:107; drc:48; cadence:31
+1795571138939_trchw	344	1759991	hao21l	0	synopsys:1552; rtl:434; cadence:257; netlist:133; verilog:32
+1791796775106_b1w28	344	2493113	tongfanl	285	analog:1304; verilog:1084; systemverilog:285; netlist:28; cmos:8
+1793092177260_yseg9	343	3219255	fernandoy	28	synopsys:2292; rtl:1853; verilog:122; systemverilog:28; cadence:18
+1794549413194_eoxs4	333	2734342	gracew	28	verilog:1871; netlist:530; pex:419; analog:69; cmos:34
+1796379613793_l8fx1	333	916305	wellesc	7	verilog:960; drc:120; lvs:80; netlist:49; systemverilog:7
+1793605487158_evxj6	333	1834716	xuluo	42	verilog:1251; rtl:804; netlist:680; aether:51; systemverilog:42
+1794189717347_1yqtd	331	3567543	lein	17	verilog:1999; netlist:402; drc:230; analog:103; .cdl:30
+1792149393076_8ylkn	331	1822990	xuluo	42	verilog:1250; rtl:801; netlist:676; aether:51; systemverilog:42
+1792551877743_4i1w4	329	3016446	fernandoy	28	synopsys:2326; rtl:1596; verilog:122; systemverilog:28; cadence:18
+1793177004095_tsn3o	327	3060777	fernandoy	28	synopsys:2260; rtl:1593; verilog:122; systemverilog:28; cadence:18
+1793177058917_hzyu6	326	3071673	fernandoy	25	synopsys:2259; rtl:1588; verilog:118; systemverilog:25; cadence:18
+1792215882223_qv6pl	325	1710544	adaml	0	synopsys:1412; waveview:729; hspice:88; netlist:53; schematic:23
+1793945349500_bwdql	323	325649	eric1ch	4	verilog:1625; netlist:464; analog:50; .def:26; aether:14
+1794790788542_yk8qc	321	1935913	lein	32	verilog:3641; netlist:145; .def:37; systemverilog:32; aether:18
+1794274042713_jr2g5	321	2644961	jingjiew	167	verilog:1618; netlist:1281; analog:287; systemverilog:167; pyaether:58
+1792979644454_hgqho	308	1808397	e02141	0	synopsys:1395; cmos:94; .gds:48; bandgap:22; mosfet:17
+1789887279405_ve67l	308	2667284	mike	0	synopsys:2264; verilog:369; netlist:115; innovus:100; voltus:98
+1795138106729_dkeeq	307	1994176	xuebaok	26	verilog:833; analog:287; cmos:256; netlist:163; cadence:47
+1793779533537_k7668	307	1225916	e0039602	3	verilog:1403; lvs:698; netlist:73; drc:41; rtl:7
+1796198447811_ovlp6	303	802883	wellesc	0	verilog:895; netlist:59; drc:44; aether:32; lvs:8
+1796360850246_6bw9b	303	1000778	wellesc	0	verilog:927; lvs:342; drc:32; netlist:27; schematic:9
+1794535160342_suz5p	300	1377924	e03101	4	verilog:1162; netlist:508; schematic:28; analog:18; cmos:13
+1792662300598_f9pgi	297	1206226	wellesc	10	verilog:1096; netlist:419; lvs:175; drc:59; cadence:25
+1794201552569_r2yjr	287	1037287	e0039602	0	verilog:1058; lvs:227; netlist:156; rtl:48; drc:19
+1792137927597_f4kc0	279	1385886	jackliu	0	verilog:932; synopsys:359; netlist:270; cadence:120; skipper:88
+1796302173178_63g9f	277	440317	wellesc	0	verilog:713; drc:234; netlist:91; lvs:42; synopsys:24
+1792033394584_xd7ut	277	1379127	tongfanl	137	verilog:530; analog:201; systemverilog:137; lib.defs:4; netlist:3
+1792902413837_3p5vl	276	1785607	alanji	151	verilog:1954; netlist:712; systemverilog:151; rtl:111; analog:90
+1789976011359_06htj	275	4878430	mike	0	synopsys:1314; verilog:312; pex:189; aether:75; rtl:56
+1796197604644_wo8et	273	1176951	rose3wang	0	rtl:490; verilog:149; netlist:92; synopsys:23; synthesis:11
+1793953438523_pzo6g	269	854738	e0039602	2	verilog:1054; netlist:466; drc:86; rtl:10; lvs:9
+1794371774848_p5qd0	266	1655103	lein	64	verilog:908; netlist:330; drc:296; systemverilog:64; lib.defs:16
+1791528127580_l1u7n	265	1659704	e02141	0	synopsys:1152; cmos:89; .gds:46; bandgap:22; gdsii:17
+1791792142076_m5mka	262	1444792	tongfanl	41	verilog:1314; analog:776; netlist:211; systemverilog:41; schematic:26
+1792461218411_hojhc	258	2193506	aocao	401	verilog:409; systemverilog:401; netlist:131; synopsys:61; aether:59
+1790998236503_95kx2	256	1695400	tongfanl	26	verilog:1220; analog:740; netlist:77; systemverilog:26; waveview:3
+1793779591197_cdvwc	255	1605899	e0046472	10	rtl:1014; verilog:583; synopsys:31; systemverilog:10; .def:3
+1795654937853_dudl7	253	1145615	ericw	16	verilog:508; analog:345; netlist:28; systemverilog:16; cadence:9
+1796372058717_v7k0x	252	634345	wellesc	0	verilog:1073; drc:70; lvs:39; netlist:35; cmos:4
+1793931639221_rv1g2	249	830051	e0039602	0	verilog:1252; netlist:379; drc:65; aether:48; lvs:32
+1794466134962_vjcll	247	1586813	tomtang	87	verilog:3786; netlist:96; systemverilog:87; analog:53; lib.defs:10
+1793942802617_75n4g	247	2010597	jingjiew	129	verilog:837; analog:219; netlist:148; rtl:133; systemverilog:129
+1796393874858_fh1xe	246	2314244	harrys	35	rtl:777; synopsys:525; verilog:387; cadence:249; systemverilog:35
+1796025946094_q9fen	242	1603600	qingxinw	0	rtl:2383; genus:375; netlist:325; synthesis:181; verilog:144
+1794468675464_p5pi7	236	580214	dsgao	824	systemverilog:824; verilog:696; drc:236; synopsys:21; cmos:10
+1791526867236_ckiw9	234	1420592	e02141	0	synopsys:1119; cmos:86; .gds:37; bandgap:18; mosfet:12
+1791528100632_yiohr	234	1424410	e02141	0	synopsys:1119; cmos:86; .gds:37; bandgap:18; mosfet:12
+1794553984282_g5ise	234	1185668	e0039602	6	verilog:790; netlist:205; drc:67; lvs:11; cadence:8
+1796545405373_ji30g	228	953063	wellesc	0	verilog:383; drc:62; lvs:22; netlist:20; rtl:16
+1794307713076_4hutk	228	755825	e03101	12	verilog:1052; netlist:238; analog:16; systemverilog:12; cmos:10
+1793619124342_usjrp	227	1803993	ruisongs	6	verilog:1740; netlist:46; rtl:30; .def:9; systemverilog:6
+1795425838892_1cyre	225	384847	wellesc	0	verilog:892; netlist:154; drc:101; lvs:29; transistor:2
+1793322661521_d3ytc	225	8241967	zhiguo1w	0	rtl:36129; drc:15631; pex:1078; pdk:491; .gds:193
+1794276648034_pigzp	224	1191445	e0041126	0	verilog:1568; netlist:237; cmos:26; drc:22; analog:13
+1794298264839_jfp83	223	919264	wellesc	20	verilog:901; drc:292; lvs:245; netlist:49; systemverilog:20
+1793503666380_t1l4w	222	712758	wellesc	8	verilog:546; netlist:193; drc:76; synopsys:26; lvs:24
+1794987681428_6mdpc	222	1323037	xuluo	31	verilog:848; rtl:427; netlist:90; systemverilog:31; cadence:7
+1791503922175_spcmy	220	1317576	e02141	0	synopsys:1003; cmos:86; .gds:37; bandgap:18; mosfet:12
+1791526719440_o0dm6	220	1321041	e02141	0	synopsys:1003; cmos:86; .gds:37; bandgap:18; mosfet:12
+1796362091010_3e0rq	220	1066026	leon1cao	0	verilog:834; netlist:411; rtl:128; waveview:30; cadence:14
+1791962616204_7j1bw	218	798744	caozhang	61	synopsys:1053; verilog:1040; rtl:344; cadence:91; systemverilog:61
+1791967805126_c084j	218	798509	caozhang	61	synopsys:1053; verilog:1040; rtl:344; cadence:91; systemverilog:61
+1792723573269_t8yss	217	1401822	e0046913	0	rtl:2086; netlist:317; verilog:246; synthesis:119; pdk:117
+1793778069961_gf2ud	213	1077059	tongfanl	10	verilog:558; analog:364; systemverilog:10; netlist:2; aether:2
+1792843726821_uiqz1	212	2312871	e0043890	0	rtl:1742; verilog:93; netlist:40; synthesis:24; drc:14
+1794312025705_ct2d5	211	761092	wellesc	4	verilog:927; lvs:88; drc:50; netlist:35; systemverilog:4
+1793965015681_q3lrp	210	1222992	graywang	0	verilog:3443; pex:654; analog:227; .def:12; pyaether:4
+1793931435256_j9oap	207	681893	e0046913	0	rtl:3981; pex:185; synopsys:171; verilog:150; netlist:132
+1796207302976_d9vuu	207	513766	wellesc	0	verilog:1028; drc:348; netlist:78; lvs:34; schematic:3
+1791961260627_mejpi	207	1647068	e13zhang	17	rtl:1188; synopsys:122; analog:60; verilog:28; systemverilog:17
+1795660888567_eqhgz	206	344447	wellesc	0	verilog:554; netlist:106; lvs:41; drc:4; .def:1
+1793104413373_56ohw	205	822413	jackliu	29	verilog:740; netlist:441; cmos:127; systemverilog:29; schematic:19
+1796265181331_ddvxn	203	1201896	eva1li	4	verilog:542; analog:63; cadence:5; systemverilog:4; netlist:3
+1790652004587_8zuqr	201	3628824	mike	0	synopsys:288; verilog:270; aether:42; cadence:26; drc:25
+1796111428224_whxa3	198	1501663	chuanqiz	0	verilog:556; synopsys:514; waveview:250; cadence:181; netlist:144
+1796111265715_rw3fz	197	897109	jason17w	0	verilog:2966; drc:583; netlist:556; analog:20; .def:9
+1794893066701_eu329	197	1004452	lein	21	verilog:1243; netlist:300; aether:35; drc:27; systemverilog:21
+1792724382541_uq07f	197	659611	wellesc	0	verilog:882; lvs:143; rtl:26; netlist:12; drc:2
+1793252247756_6o7in	197	547748	wellesc	1	verilog:484; drc:232; lvs:75; analog:16; cmos:12
+1789868617686_y7550	197	2525038	t0002470	26	verilog:1276; drc:1271; systemverilog:26; netlist:6; pyaether:3
+1793674800055_2xkge	196	1439165	e0046913	48	rtl:1005; verilog:490; netlist:170; icc2:141; synthesis:128
+1788763403419_gqt57	195	249318	harrys	0	rtl:576; synopsys:48; verilog:24; dc_shell:8; assembler:6
+1792043028504_5szsv	194	1335817	alanji	42	verilog:3116; netlist:1179; cmos:394; schematic:380; analog:79
+1794274134828_p55ig	194	2245875	e13zhang	0	verilog:882; cadence:749; vhdl:299; netlist:131; analog:101
+1794812335509_8x5ym	193	1920477	gracew	74	verilog:711; netlist:86; pex:77; systemverilog:74; rtl:7
+1795057833307_0k7x6	189	561331	t0002965	0	innovus:1721; genus:331; cadence:247; synopsys:233; netlist:171
+1794885045965_6f9zc	188	1029755	mike	4	verilog:1453; analog:1311; systemverilog:4; netlist:2
+1793165432787_o5o6p	186	630879	e0046913	0	synopsys:2213; rtl:504; netlist:202; vhdl:31; verilog:21
+1796350210242_ohys7	185	282259	wellesc	0	verilog:783; lvs:69; drc:47; cadence:37; netlist:10
+1795164165648_775vn	185	1328102	wenfeiz	0	verilog:2403; netlist:497; analog:254; cmos:89; .spi:30
+1796109490235_huaoj	178	1277833	robin1z	0	verilog:1435; netlist:253; analog:29; pyaether:23; waveview:21
+1796087974011_zg3ns	178	875246	eva1li	0	verilog:744; netlist:121; drc:50; rtl:14; cadence:5
+1794362790365_5kysh	176	433679	e0039602	0	verilog:472; lvs:67; drc:41; netlist:26; cadence:4
+1790667716325_1f7f1	175	1459732	e0039503	15	verilog:4990; netlist:203; cmos:133; analog:108; .spi:82
+1795078103891_fjy8k	175	1316595	chili	65	verilog:703; netlist:245; cadence:76; aether:66; systemverilog:65
+1795421799906_x4oei	175	381682	max7c	0	verilog:1013; analog:25; drc:10; cmos:4; netlist:2
+1794188409880_zs1pj	173	958568	e0030085	0	verilog:1534; analog:192; netlist:81; pex:35; schematic:15
+1791784530809_sr0ca	173	1249327	tongfanl	114	verilog:1096; analog:391; netlist:174; systemverilog:114; lib.defs:15
+1795576157175_udqmf	171	743426	rose3wang	0	rtl:358; netlist:83; verilog:52; synthesis:8; bandgap:8
+1793786351814_mmmtz	169	1130820	e0046913	0	icc2:345; rtl:276; netlist:256; drc:173; verilog:138
+1793090851164_0qdzh	169	850118	wellesc	0	verilog:553; netlist:274; synopsys:223; transistor:82; drc:31
+1790600533401_vnze7	169	1655820	clwang	94	verilog:2565; systemverilog:94; netlist:68; analog:48; cadence:30
+1794394698715_yx1e1	167	980711	e0045144	0	rtl:396; verilog:126; virtuoso:4; synthesis:2; genus:2
+1794971015849_bxlhe	167	849588	rose3wang	13	verilog:245; rtl:156; spectre:68; analog:26; netlist:20
+1794993711733_9ofdu	167	696619	rose3wang	0	rtl:355; netlist:83; verilog:52; synthesis:8; bandgap:8
+1795576130827_55sgp	167	699562	rose3wang	0	rtl:355; netlist:83; verilog:52; synthesis:8; bandgap:8
+1792066483816_us0hd	166	1208653	e0039102	0	verilog:2918; .def:24; netlist:23; aether:20; analog:16
+1792135280846_sr426	166	821772	jackliu	0	verilog:764; synopsys:359; netlist:122; cadence:116; skipper:88
+1794989154211_ciw0o	165	848628	rose3wang	13	verilog:245; rtl:154; spectre:68; analog:26; netlist:19
+1794989160663_uhnxn	165	852010	rose3wang	13	verilog:245; rtl:155; spectre:68; analog:26; synthesis:18
+1792137921430_3lvd6	165	821293	jackliu	0	verilog:762; synopsys:359; netlist:120; cadence:116; skipper:88
+1796201430654_quujq	165	567995	t0002909	9	verilog:608; netlist:121; cadence:87; synopsys:44; drc:19
+1792719811850_q5ogm	164	1034347	e0045128	0	genus:305; rtl:204; synthesis:188; pdk:94; techfile:81
+1794972439111_qooqq	164	1462778	e0045144	2	rtl:794; verilog:47; synthesis:11; analog:3; systemverilog:2
+1794983590823_7ykhf	164	845048	rose3wang	13	verilog:245; rtl:154; spectre:68; analog:26; synthesis:18
+1792137924614_tadah	164	820812	jackliu	0	verilog:760; synopsys:359; netlist:118; cadence:116; skipper:88
+1792042281846_vb4si	162	1384869	e0039102	0	verilog:5295; netlist:613; aether:24; analog:18; .def:11
+1792378803577_hpy3y	161	775069	ruisongs	0	verilog:1217; netlist:262; analog:28; rtl:27; schematic:17
+1796125345781_oo0ap	161	775232	ritacui	7	verilog:1369; netlist:239; analog:33; cadence:19; aether:11
+1795677846337_3z3mk	160	647726	chaor	7	verilog:1272; vhdl:91; rtl:59; netlist:55; analog:20
+1793091129423_vxorx	159	869274	e0046913	0	rtl:2340; verilog:642; synopsys:268; netlist:48; icc2:9
+1794291558968_pxf8v	159	816871	e0039102	0	verilog:2078; netlist:96; aether:21; lib.defs:14; analog:9
+1794967327345_t5h98	159	738314	krisluo	0	verilog:880; netlist:229; cadence:49; schematic:32; pyaether:32
+1796192372714_dtkwm	159	425892	wellesc	0	verilog:441; lvs:135; netlist:32; drc:25; aether:16
+1794359298326_ho1cr	159	506309	e0039602	0	verilog:420; netlist:142; drc:19; rtl:13; cadence:4
+1795052638809_t9l0r	158	2570891	e0046686	0	synopsys:1159; pex:342; hspice:89; netlist:28; verilog:22
+1791941567855_ajr06	157	600727	e0014036	0	verilog:1481; netlist:477; analog:106; pyaether:48; aether:19
+1795742282313_za401	155	1037515	ethanw	0	verilog:1097; analog:101; .def:7; netlist:4
+1794362305034_y7tif	155	1470963	lein	28	verilog:5533; analog:79; systemverilog:28; cmos:19; .def:12
+1794385786325_gaekj	154	1769377	e0039102	0	verilog:986; pyaether:25; aether:17; netlist:16; lib.defs:5
+1796270624503_3s5wp	154	581014	e0014036	1	verilog:1429; netlist:666; cmos:16; cadence:8; analog:8
+1796196067615_k5v59	153	374572	wellesc	0	verilog:717; netlist:41; drc:28; lvs:18; analog:6
+1795226325736_133aj	152	1019684	e0039503	41	verilog:1143; systemverilog:41; analog:38; netlist:24; rtl:7
+1791457291368_k7hc6	152	659140	tongfanl	2	verilog:836; netlist:182; analog:55; .def:17; lib.defs:4
+1796475001815_apwp2	150	459013	wellesc	0	verilog:570; drc:61; lvs:26; .def:1
+1796297754495_jjwcv	150	768635	weihanwu	17	verilog:2534; synopsys:27; netlist:19; systemverilog:17; cadence:13
+1792133398859_0t5o9	149	645406	claire1l	0	synopsys:2992; netlist:179; dbget:96; calibre:69; verilog:44
+1794298878710_riotl	148	811035	lein	6	verilog:2073; netlist:273; analog:17; schematic:9; cmos:9
+1793587958955_0yyhj	147	989517	e0046913	0	rtl:975; synopsys:221; pdk:104; icc2:92; verilog:85
+1794635703422_kem74	147	469314	ericw	20	verilog:439; analog:198; netlist:177; systemverilog:20; drc:5
+1793953276084_x88fx	146	1754308	eric1ch	4	verilog:878; netlist:156; analog:32; cadence:5; aether:5
+1794194078176_i73zm	146	1608402	eric1ch	5	verilog:1397; analog:28; netlist:18; systemverilog:5; rtl:5
+1796103008034_9iwue	146	707191	ritacui	6	verilog:1329; netlist:128; analog:33; cadence:14; aether:11
+1793772253112_8uaii	145	902058	e0046913	0	icc2:345; rtl:253; netlist:219; drc:150; verilog:129
+1794969685019_elb1i	144	778129	rose3wang	13	verilog:244; rtl:127; spectre:68; analog:26; synthesis:18
+1794970399930_lq85o	144	780972	rose3wang	13	verilog:244; rtl:127; spectre:68; analog:26; synthesis:18
+1794970609793_bltup	144	783815	rose3wang	13	verilog:244; rtl:127; spectre:68; analog:26; synthesis:18
+1794970827208_xzcak	144	786658	rose3wang	13	verilog:244; rtl:127; spectre:68; analog:26; synthesis:18
+1794385756928_jeij7	143	1547575	e0039102	0	verilog:982; netlist:16; aether:14; pyaether:9; lib.defs:5
+1794305412576_k45zs	143	1551703	e0039102	0	verilog:982; netlist:16; aether:14; pyaether:9; lib.defs:5
+1795142163261_ff8hl	143	964581	lein	26	verilog:741; analog:82; systemverilog:26; netlist:15; rtl:7
+1793605575195_s6n9d	143	1306795	xuluo	13	rtl:293; netlist:208; verilog:140; cadence:20; systemverilog:13
+1796026735854_cupeu	142	1042347	xrxiong	42	verilog:651; netlist:112; schematic:44; systemverilog:42; cmos:15
+1795583120615_v71ad	140	968996	lein	16	verilog:772; netlist:353; lib.defs:35; systemverilog:16; rtl:15
+1795604678824_dzvj2	140	1017517	daiweilu	9	verilog:1114; netlist:280; cmos:38; analog:19; drc:14
+1793079745856_epy3m	140	1131097	t0002470	25	verilog:1242; systemverilog:25; netlist:11; analog:9; cadence:5
+1792480126204_y737t	139	1231620	e13zhang	0	synopsys:502; verilog:113; rtl:109; vhdl:35; pyaether:15
+1793344469517_ikg9e	138	677012	e0039602	1	verilog:415; netlist:185; drc:18; rtl:15; cadence:13
+1793705624840_2b5i8	137	602115	e0039602	4	verilog:521; lvs:256; netlist:184; transistor:16; drc:12
+1792042085695_uky6c	136	1271716	t0002441	0	synopsys:5852; aether:424; hspice:132; netlist:59; verilog:52
+1796295571186_lg9qz	136	835996	yxjiang	0	verilog:1662; netlist:141; cmos:23; analog:23; pex:17
+1795588246903_w1g29	135	531593	e03101	19	verilog:638; netlist:523; systemverilog:19; lib.defs:18; schematic:7
+1791964914156_it6n4	134	1285086	e0039102	0	verilog:5197; netlist:501; aether:24; analog:15; pt_shell:8
+1792222798503_5fpod	134	629691	tongfanl	0	verilog:1215; analog:135; netlist:4; lib.defs:4; aether:4
+1793706026720_4q4w1	134	1396773	weihanwu	17	verilog:1412; analog:245; systemverilog:17; netlist:17; lib.defs:4
+1794550196398_kqydq	133	976990	e02141	0	synopsys:384; cmos:98; bandgap:71; mosfet:62; analog:54
+1796196656554_u2pk7	133	307975	e0039602	0	verilog:430; netlist:21; drc:15; lvs:5; analog:3
+1796264900460_922gk	132	835598	e0039102	0	verilog:1286; netlist:97; aether:15; analog:9; rtl:5
+1794273999255_wx467	132	508297	t0002802	4	verilog:378; analog:92; systemverilog:4; netlist:4; drc:1
+1790669053939_jw8ya	131	787568	tongfanl	9	verilog:479; analog:122; netlist:79; systemverilog:9; lib.defs:4
+1791963944343_p03c8	131	984574	tongfanl	3	verilog:593; analog:103; pyaether:35; aether:9; lib.defs:8
+1796001396476_reaq6	130	715974	lein	29	verilog:448; netlist:267; cadence:47; systemverilog:29; analog:28
+1794290494748_5u1j9	129	606115	e0039102	0	verilog:1956; netlist:95; aether:17; lib.defs:14; analog:9
+1794291542588_oh5bd	129	607725	e0039102	0	verilog:1956; netlist:95; aether:17; lib.defs:14; analog:9
+1791977055190_ckulq	129	2037234	e0045144	45	synopsys:368; rtl:283; verilog:153; schematic:107; vhdl:90
+1792992278510_lku2o	129	2027608	e0045144	45	synopsys:368; rtl:283; verilog:153; schematic:107; vhdl:90
+1792634547955_wzkye	129	2546442	gracew	49	rtl:167; verilog:120; systemverilog:49; netlist:31; analog:3
+1794312893994_icgfj	129	512956	wellesc	5	verilog:286; drc:172; netlist:37; lvs:32; rtl:14
+1792044811256_a7ied	129	1129268	aocao	1776	systemverilog:1776; verilog:166; netlist:25; cmos:20; schematic:16
+1792053769843_7huyr	129	1130888	aocao	1776	systemverilog:1776; verilog:166; netlist:25; cmos:20; schematic:16
+1792053812772_9qa9d	129	1132508	aocao	1776	systemverilog:1776; verilog:166; netlist:25; cmos:20; schematic:16
+1792054934836_7adgf	128	1132558	aocao	1776	systemverilog:1776; verilog:165; netlist:25; cmos:20; schematic:16
+1795771133793_znvyj	128	519386	eva1li	5	verilog:1072; netlist:104; analog:16; rtl:10; systemverilog:5
+1795142758542_ggoyv	128	420080	e0014036	1	verilog:638; netlist:93; analog:13; rtl:4; cadence:3
+1789525536765_07zbx	127	1276380	chunfang	11	verilog:1574; analog:421; netlist:198; rtl:13; systemverilog:11
+1793189553608_5uqoi	126	950047	dsgao	0	synopsys:949; drc:88; pex:86; aether:16; calibre:14
+1792401589701_f9heo	125	814798	e0046913	0	synopsys:649; pt_shell:379; netlist:136; primetime:111; verilog:54
+1794828827130_wcio5	125	663870	ericw	12	verilog:476; analog:168; netlist:94; aether:59; systemverilog:12
+1796127329764_xsul7	125	1111276	dechaoc	15	verilog:1448; drc:1287; analog:94; systemverilog:15; cmos:7
+1794461415971_4on6p	123	797624	e02141	0	synopsys:378; bandgap:77; cmos:63; mosfet:60; analog:10
+1796353797037_s6ght	123	790133	t0002470	9	verilog:1846; netlist:36; systemverilog:9; cmos:6; aether:4
+1794915763924_fkrdf	123	664672	max7c	1	verilog:1175; netlist:153; analog:75; cmos:2; .def:2
+1794550071403_m8srw	122	802726	e02141	0	synopsys:378; bandgap:71; cmos:63; mosfet:60; analog:10
+1794819273323_xamov	122	1014494	e0045144	1	rtl:741; verilog:36; synthesis:10; synopsys:2; systemverilog:1
+1796549470218_wt3ex	122	539555	wellesc	0	verilog:1103; lvs:182; netlist:115; drc:98; transistor:8
+1795419700379_65z6t	121	911815	e0039102	0	verilog:1815; netlist:584; analog:26; .def:20; waveview:18
+1794798547678_ibtdi	121	723567	rose3wang	13	verilog:243; spectre:68; rtl:60; analog:26; netlist:18
+1796210555788_mu46p	121	199123	e0039602	0	verilog:327; netlist:37; drc:11; lvs:3; analog:2
+1793861526761_lu4zi	120	844026	daiweilu	0	verilog:1110; netlist:255; analog:80; cmos:71; rtl:11
+1789898322144_yhqp5	119	1229055	mike	0	synopsys:650; verilog:53; cadence:21; rtl:6; hspice:5
+1796035580402_rxfc2	119	639060	e03101	24	verilog:608; systemverilog:24; netlist:21; analog:9; waveview:4
+1795586429903_b1hy8	118	430196	jason17w	0	verilog:385; aether:67; synopsys:66; netlist:44; skipper:19
+1793323182278_49w4n	118	530366	e0039602	0	verilog:379; netlist:158; rtl:11; drc:11; schematic:6
+1793950397255_x9i0b	118	686906	e0039602	0	verilog:509; lvs:83; drc:64; netlist:54; rtl:4
+1794921978969_4uyo1	118	734757	max7c	19	verilog:1979; analog:162; systemverilog:19; netlist:19; schematic:5
+1794989451375_y3hlf	116	486344	rose3wang	0	rtl:209; netlist:83; verilog:23; bandgap:8; .cdl:8
+1794993708059_whuon	116	485926	rose3wang	0	rtl:209; netlist:83; verilog:23; bandgap:8; .cdl:8
+1795676685251_dyvfl	116	1141678	lein	15	verilog:2601; cmos:22; systemverilog:15; analog:15; netlist:5
+1790596559451_9p8g2	116	3594946	clwang	157	systemverilog:157; schematic:110; verilog:37; drc:37; pyaether:25
+1794215537758_5or9z	115	565514	e0046913	0	rtl:1250; verilog:188; netlist:180; synopsys:78; icc2:67
+1793770222949_u5daf	115	565054	e0039102	0	verilog:1803; netlist:93; lib.defs:14; aether:13; analog:9
+1793608238791_s4my6	114	1019253	e0039102	0	verilog:2081; netlist:90; synopsys:22; skipper:6; cadence:6
+1795164777530_j3gn0	114	742543	hao21l	30	verilog:573; netlist:64; systemverilog:30; analog:20; rtl:4
+1795400721336_m82u6	114	509193	e0039602	2	verilog:942; netlist:530; lvs:246; drc:142; cmos:4
+1791943493253_tjzn5	114	905642	tongfanl	55	verilog:750; analog:209; netlist:91; systemverilog:55; lib.defs:4
+1791191409174_reo1p	113	1455752	dandans	38	verilog:549; analog:261; systemverilog:38; lib.defs:8; netlist:6
+1794367188865_8v6w7	113	501070	e0046913	37	rtl:1196; verilog:487; netlist:138; synopsys:71; pdk:50
+1796102779511_89m3v	113	621717	ritacui	6	verilog:1197; netlist:79; analog:18; aether:11; cadence:10
+1793949945535_873cy	111	571221	e0014036	3	verilog:2093; drc:1736; netlist:60; lvs:33; analog:23
+1795141581819_c8d7b	111	840136	e06960	25	verilog:555; netlist:116; systemverilog:25; analog:25; rtl:5
+1796377067346_052vu	110	994717	eva1li	1	verilog:796; analog:26; netlist:6; aether:4; lib.defs:2
+1796090268480_dj770	110	599620	ritacui	5	verilog:1195; netlist:79; analog:18; aether:11; cadence:10
+1796102997810_j9ntw	110	601551	ritacui	5	verilog:1195; netlist:79; analog:18; aether:11; cadence:10
+1793620820813_7qn0b	109	1037334	e0045128	0	verilog:445; pt_shell:154; synopsys:138; netlist:71; drc:43
+1792497873290_0oabs	109	852916	alanji	18	verilog:3715; rtl:483; netlist:151; analog:42; lvs:24
+1793779929975_qx7gd	108	190391	e0031982	0	waveview:387; synopsys:98; analog:18; verilog:8; cadence:8
+1793795209038_ru6mx	108	803742	e0046913	0	rtl:391; verilog:315; synopsys:204; dc_shell:184; virtuoso:162
+1792386615426_npf2k	108	616560	e0045488	0	synopsys:2076; netlist:764; lvs:38; schematic:21; calibre:15
+1793859562375_2o0nk	107	1174617	e0046913	0	rtl:418; netlist:228; verilog:205; dc_shell:114; synopsys:96
+1794382021638_eadk1	107	1070142	alanji	5	verilog:584; .spi:42; pyaether:29; analog:29; pex:8
+1789957560618_7kyrv	107	978324	mike	25	synopsys:1274; verilog:63; analog:47; hspice:40; systemverilog:25
+1791612109523_qv65m	107	2373381	mike	0	synopsys:153; verilog:142; netlist:56; rtl:9; analog:5
+1793762019450_22gh5	106	413765	e0039102	0	verilog:2184; netlist:101; aether:12; lib.defs:9; analog:9
+1796447939173_iuoce	106	568414	alanji	0	verilog:1663; netlist:99; synopsys:69; aether:59; drc:43
+1790067838884_7p8ux	106	1731023	wellesc	0	waveview:501; synopsys:83; hspice:11; skipper:9; netlist:7
+1796092421442_dwzqk	106	461196	e0018687	2	verilog:1030; netlist:225; cmos:132; rtl:33; analog:28
+1792047975640_tdmdj	105	499903	qi3wang	10	verilog:333; rtl:106; analog:40; netlist:23; schematic:14
+1793585625884_wohc2	104	404586	dsgao	0	synopsys:527; drc:209; rtl:72; verilog:40; lvs:20
+1793186301719_rk0ur	103	966414	jkxu	25	verilog:1500; drc:1149; netlist:117; vhdl:112; cadence:73
+1792745546192_0bv5e	103	174207	wellesc	0	verilog:295; netlist:88; rtl:6; drc:2
+1792042544705_d1cg3	103	1021482	t0002441	0	synopsys:2984; hspice:185; spectre:40; cadence:22; netlist:21
+1791774925790_tyk6x	102	10183128	shanliny	577	systemverilog:577; verilog:73; synopsys:32; rtl:17; aether:10
+1794279080046_z999w	100	788284	aocao	69	verilog:1439; systemverilog:69; schematic:16; cmos:16; drc:15
+1795081266170_or2tj	100	611589	ruisongs	0	verilog:1060; netlist:21; analog:2; aether:2; cadence:1
+1795520995570_6liba	99	1044634	szcao	13	verilog:2196; analog:113; netlist:19; systemverilog:13; aether:2
+1793167611680_ahtlt	98	347840	e0030085	0	rtl:250; drc:40; verilog:31; dc_shell:23; synopsys:7
+1792055475403_wuuc7	97	610740	e0039102	0	verilog:2005; netlist:22; aether:21; analog:18; pyaether:8
+1796025638657_ohedw	97	640639	e06960	0	verilog:1561; netlist:109; analog:19; virtuoso:13; aether:12
+1795574528838_34qpo	97	826570	max7c	8	verilog:1548; analog:70; cmos:13; systemverilog:8; pex:3
+1790128216866_kbs81	96	717850	e02141	0	synopsys:349; pyaether:26; hspice:20; netlist:18; verilog:12
+1792113930059_f7v4d	96	946294	ruisongs	0	verilog:1855; netlist:153; analog:75; vhdl:26; rtl:14
+1792722189804_6e2db	96	3293575	t0002470	94	verilog:519; systemverilog:94; cadence:51; aether:12; waveview:6
+1796028886095_0i10q	95	2358781	e0039102	0	verilog:361; aether:11; .def:5; pyaether:4; waveview:2
+1789882246438_m1cve	95	1402921	johnl	0	verilog:263; rtl:180; synthesis:64; synopsys:57; netlist:40
+1793688761923_zqew3	95	753388	rose3wang	0	verilog:202; floorplan:111; rtl:38; .gds:33; cmos:30
+1795661053248_jtftn	95	712424	alanji	0	verilog:1185; netlist:6; aether:4; lib.defs:2; .def:1
+1794998870519_ewijv	95	944325	e0031668	0	rtl:285; synopsys:263; skipper:10; hspice:9; verilog:8
+1796351166856_o7z1q	95	373932	t0002909	4	verilog:394; netlist:173; analog:21; drc:18; synopsys:15
+1792631504800_0cv47	95	2852171	t0002470	99	verilog:529; systemverilog:99; cadence:52; aether:12; waveview:6
+1796016672911_l1vck	94	566371	leon1cao	8	verilog:416; cadence:13; cmos:11; aether:11; analog:9
+1792630397654_fyfm9	94	1089674	yanxvwei	0	synopsys:265; waveview:201; hspice:67; pyaether:49; netlist:19
+1795434905792_rt0k1	94	647817	max7c	0	verilog:1572; netlist:108; analog:6; lvs:3; drc:3
+1796200129437_ory9w	94	339399	ritacui	0	verilog:503; netlist:191; analog:28; aether:24; rtl:18
+1796116393920_hl7ku	93	655668	chuanqiz	2	verilog:161; waveview:68; netlist:21; analog:17; cadence:15
+1795761918814_srfsi	93	559363	dandans	2	verilog:975; analog:633; netlist:115; lib.defs:8; aether:4
+1796005266897_urusr	93	366228	sijialv	3	verilog:827; netlist:53; systemverilog:3; lvs:2; drc:2
+1792201884887_c39j4	93	580486	tongfanl	28	verilog:672; analog:135; netlist:80; systemverilog:28; .def:9
+1796290407343_y71ws	91	1046640	e0046913	0	netlist:290; synopsys:265; rtl:199; pt_shell:159; primetime:130
+1793771746058_2c126	91	1213510	gracew	9	verilog:1149; analog:122; pex:92; rtl:66; aether:13
+1794446207194_gaopz	90	526389	ericw	6	verilog:225; analog:130; cmos:10; systemverilog:6; netlist:4
+1795490442230_l94a0	90	556863	alanji	0	verilog:2236; netlist:437; analog:38; cmos:16; .spi:13
+1795743371562_72txj	90	483334	sfeng	4	verilog:1346; analog:13; cmos:10; netlist:9; systemverilog:4
+1794990429780_bdhyb	90	514052	e0039218	0	verilog:545; netlist:138; analog:35; pex:5; .def:3
+1796267676616_7yktq	90	269609	e0039602	1	verilog:198; netlist:28; drc:27; lvs:6; cmos:2
+1790586030024_lf7lw	89	953233	e02141	0	synopsys:342; lvs:5; cmos:4; .gds:4; verilog:2
+1794357306964_9d0eh	88	512739	e02141	0	synopsys:307; mosfet:57; bandgap:34; cmos:27; transistor:3
+1794460854642_r3xw8	88	513853	e02141	0	synopsys:307; mosfet:57; bandgap:34; cmos:27; transistor:3
+1794278219158_z95l6	88	575689	e0041126	0	verilog:514; netlist:92; drc:24; aether:4; .def:3
+1796087293376_myv0v	87	832821	e0045144	0	rtl:473; cmos:32; verilog:14; synthesis:8; netlist:8
+1796561323525_k7eoz	87	754728	wellesc	0	verilog:363; drc:56; lvs:52; cmos:6; netlist:2
+1794986529178_kjrai	87	2092795	t0002470	60	verilog:997; systemverilog:60; lib.defs:4; cadence:3; synthesis:1
+1795608531239_kv7z1	86	718752	chunfang	27	verilog:516; analog:49; systemverilog:27; netlist:6; lib.defs:4
+1795763980229_5zcvj	86	550446	learli	10	verilog:817; aether:20; cadence:18; systemverilog:10; netlist:9
+1796353280355_zstth	84	503978	sijialv	0	verilog:1506; lvs:732; netlist:16; analog:3; .def:2
+1792495916551_7rde8	84	424961	alanji	9	verilog:572; netlist:194; .def:13; systemverilog:9; analog:9
+1796088710475_jupx2	84	896890	peiliu	16	verilog:1302; netlist:116; systemverilog:16; analog:15; lib.defs:4
+1795585674865_ve6o0	84	407802	e03101	0	verilog:810; netlist:310; rtl:129; cmos:13; aether:12
+1796300949234_fiwb6	83	192465	wellesc	0	verilog:295; drc:33; netlist:26; schematic:15; lvs:12
+1794291355248_7bjc8	83	1402366	daiweilu	3	verilog:301; rtl:28; analog:24; drc:12; cmos:10
+1790133793674_jwwqf	82	464673	e02141	0	synopsys:490; pyaether:21; aether:4; hspice:3; calibre:3
+1795425143392_sf2k8	82	400933	hao21l	1	verilog:400; netlist:234; analog:42; virtuoso:3; transistor:3
+1793343745263_sg86n	82	573349	ruisongs	12	verilog:803; cmos:213; netlist:39; systemverilog:12; analog:10
+1794206645292_ayxhy	81	403673	e0046913	0	rtl:913; netlist:138; verilog:133; icc2:65; synopsys:62
+1794215816873_l3qi7	81	305217	rose3wang	13	verilog:221; rtl:46; analog:25; systemverilog:13; primetime:6
+1796348623001_p8d8z	80	1351650	qingxinw	0	genus:639; netlist:160; .lef:65; rtl:63; .def:40
+1792746530652_5erm4	80	4132545	shanliny	569	systemverilog:569; verilog:115; rtl:28; synopsys:26; aether:10
+1792210180787_8o8qn	80	744158	e0014036	0	verilog:1602; netlist:254; cmos:14; analog:10; schematic:7
+1795674104998_vk8tt	79	477655	e0048255	0	rtl:303; synopsys:178; verilog:47; synthesis:13; calibre:13
+1794547133373_7uaan	79	680653	e0046913	0	pt_shell:450; synopsys:267; netlist:158; primetime:51; skipper:20
+1794798541849_3p6ld	79	304426	rose3wang	13	verilog:220; rtl:46; analog:25; systemverilog:13; primetime:6
+1795252307591_t61yg	79	459782	max7c	0	verilog:567; .def:15; analog:6; cmos:4
+1794794874395_kyu2s	78	625561	cliu	0	verilog:1699; netlist:487; drc:25; cadence:25; analog:19
+1795830818571_z8i5q	78	742168	guangmingz	0	verilog:959; netlist:395; analog:41; .def:10; lib.defs:8
+1795072398281_bbqpl	78	265163	e03101	0	verilog:416; netlist:12; analog:7; rtl:2; synopsys:1
+1793881193422_vzoyp	78	1166537	tongfanl	12	verilog:137; analog:80; systemverilog:12; pdk:12; netlist:7
+1794453586384_srob6	77	535842	jason17w	22	verilog:472; netlist:60; systemverilog:22; drc:22; rtl:6
+1795056992909_7pvp3	77	409760	meng1l	81	verilog:1015; netlist:126; systemverilog:81; lvs:12; analog:9
+1795596750501_nxhc0	77	626758	e0014036	3	verilog:441; netlist:5; systemverilog:3; synthesis:3; analog:3
+1794445729302_9kc99	77	278252	e0039602	10	verilog:672; drc:222; netlist:209; lvs:42; systemverilog:10
+1791968010913_mnn5q	77	555180	e04605	7	verilog:828; netlist:77; aether:12; analog:9; systemverilog:7
+1796375354958_xotv8	77	538461	e0050013	18	synopsys:281; cadence:92; verilog:55; systemverilog:18; rtl:18
+1796397722233_s3mn3	76	1065621	harrys	6	rtl:188; cadence:66; verilog:53; synopsys:47; systemverilog:6
+1795487126458_9kqr8	76	492056	e0039602	0	verilog:781; netlist:188; drc:27; rtl:6; cadence:6
+1790217607403_2xcr9	75	862914	johnl	0	verilog:627; netlist:223; rtl:149; synthesis:102; synopsys:49
+1794549807517_gasqr	75	278948	wellesc	0	verilog:1008; lvs:84; drc:53; netlist:31; cmos:2
+1790662286657_8356t	75	170428	fxian	0	verilog:335; netlist:45; cadence:44; synthesis:39; synopsys:28
+1792546653992_vwgeo	74	346927	deniss	0	synopsys:464; cadence:21; netlist:11
+1792809428023_ssf1v	74	582244	ruisongs	5	verilog:347; analog:198; netlist:23; systemverilog:5; drc:2
+1792465723345_e3jba	74	422236	hengbow	0	synopsys:666; netlist:167; transistor:65; schematic:55; waveview:33
+1794793228965_2cfmj	74	1201268	jingjiew	27	verilog:386; analog:207; systemverilog:27; netlist:17; synopsys:9
+1795763243492_42ea4	73	1912410	e0039102	0	verilog:618; aether:17; .def:16; synopsys:14; pyaether:8
+1794301736861_jcihn	73	803128	jasenz	8	verilog:2187; netlist:69; analog:12; aether:9; systemverilog:8
+1796017767457_vou9a	73	709055	chengk	0	waveview:323; synopsys:12; hspice:2
+1795055693165_qzx4z	73	475452	sfeng	1	verilog:1172; netlist:139; .def:31; analog:18; pt_shell:2
+1793756662778_nfb5r	73	228963	xmxu	36	verilog:190; systemverilog:36; cadence:2
+1795397139233_03nwd	73	394408	zhengc	4	verilog:562; netlist:67; analog:31; aether:17; systemverilog:4
+1794280771220_03pya	73	404879	tongfanl	0	verilog:782; netlist:4; lib.defs:4; aether:4; rtl:3
+1795404505313_ymozt	72	429100	wenfeiz	0	verilog:555; netlist:228; schematic:15; cmos:14; analog:10
+1791879279182_rfcu4	72	6195504	shanliny	1240	systemverilog:1240; verilog:370; synopsys:38; rtl:26; aether:15
+1791946315674_hg1xu	72	6194996	shanliny	1240	systemverilog:1240; verilog:370; synopsys:38; rtl:26; aether:15
+1791946331811_4hq5t	72	6194488	shanliny	1240	systemverilog:1240; verilog:370; synopsys:38; rtl:26; aether:15
+1791946337611_a5eou	72	6197260	shanliny	1240	systemverilog:1240; verilog:370; synopsys:38; rtl:26; aether:15
+1796002074676_zx8u1	72	535122	ruisongs	7	verilog:646; analog:109; netlist:44; pyaether:12; schematic:10
+1791946387029_26aby	72	6200030	shanliny	1240	systemverilog:1240; verilog:370; synopsys:38; rtl:26; aether:15
+1795766923430_9qkdy	72	510345	eva1li	11	verilog:1537; netlist:72; rtl:24; cmos:19; waveview:18
+1796211052065_0khi6	71	608410	xrxiong	6	verilog:340; netlist:25; schematic:17; systemverilog:6; synopsys:2
+1795403697427_vmchs	71	979556	eric1ch	0	verilog:253
+1794971685914_4i95w	70	1976400	wenfeiz	4	verilog:230; .spi:23; netlist:13; analog:12; rtl:7
+1796099223773_it6hs	69	273840	e0046658	0	verilog:394; virtuoso:77; netlist:61; rtl:19; .def:1
+1796114299170_66noj	69	407199	e0039102	0	verilog:741; aether:4; netlist:2
+1792563728390_19ycs	69	1001724	devonma	2	verilog:1288; schematic:45; analog:24; netlist:4; systemverilog:2
+1796198598994_7z9za	68	175758	tongfanl	0	verilog:317; netlist:9; analog:7; cadence:4; synopsys:2
+1794548167843_o96y9	67	297106	wellesc	0	verilog:708; lvs:236; netlist:18; drc:15; transistor:5
+1796007019783_hveyu	65	438566	leon1cao	6	verilog:328; aether:9; netlist:7; analog:7; systemverilog:6
+1795694567956_slbgb	65	555265	devonma	2	verilog:817; analog:801; netlist:9; lib.defs:4; systemverilog:2
+1794831323284_pb0wn	65	363204	ruisongs	1	verilog:674; netlist:12; cadence:5; drc:4; systemverilog:1
+1795748777371_a9grv	65	436791	e0018687	2	verilog:539; cmos:277; rtl:55; netlist:35; analog:17
+1796195621717_32brx	65	430415	e04605	10	verilog:408; systemverilog:10; aether:8; synopsys:6; netlist:4
+1794018867939_1qlnn	64	328015	ynbai	0	verilog:1117
+1796196427634_16nbo	64	656237	e0039102	0	verilog:394; aether:4; netlist:2; .def:2; rtl:1
+1796288553665_qq0he	64	468513	yuankong	1	verilog:1085; analog:26; netlist:6; cadence:6; aether:2
+1796015965580_jx6lo	64	438887	leon1cao	6	verilog:327; aether:9; netlist:7; analog:7; systemverilog:6
+1796016096620_76ge0	64	439643	leon1cao	6	verilog:327; aether:9; netlist:7; analog:7; systemverilog:6
+1796016301103_ldqu5	64	440399	leon1cao	6	verilog:327; aether:9; netlist:7; analog:7; systemverilog:6
+1796016464333_k3qxv	64	441155	leon1cao	6	verilog:327; aether:9; netlist:7; analog:7; systemverilog:6
+1795510463895_kpi05	64	1078191	eva1li	2	verilog:1118; netlist:13; rtl:6; aether:3; systemverilog:2
+1795526398741_07cr9	64	581523	max7c	0	verilog:3686; .def:12; analog:5; netlist:4; lib.defs:4
+1793177577202_ii9ew	63	625058	fernandoy	64	rtl:192; systemverilog:64; verilog:55; synopsys:40; schematic:2
+1795435315844_xx9v7	63	573815	e03101	2	verilog:1222; analog:316; netlist:105; cmos:8; lib.defs:6
+1793156257609_xqkry	62	840535	daiweilu	79	verilog:216; systemverilog:79; analog:18; .spi:6; pyaether:1
+1795225169331_tutv7	62	396442	e03101	3	verilog:520; netlist:94; lib.defs:36; analog:7; systemverilog:3
+1796192447361_dswol	62	333272	e04605	10	verilog:408; systemverilog:10; netlist:4; waveview:2; cadence:2
+1796113297024_x3tgj	61	1182923	e0039102	0	verilog:198; aether:4; netlist:2
+1792376650304_nf195	61	1390542	e0045144	1	rtl:225; verilog:186; systemverilog:1
+1794894600066_s509i	61	305437	e03101	5	verilog:267; netlist:82; analog:11; systemverilog:5; pt_shell:4
+1796267140398_ino1p	60	1366480	wenfeiz	8	verilog:174; analog:122; systemverilog:8; pex:1
+1792052209542_r6bcb	60	268550	tongfanl	0	verilog:560; analog:14; netlist:4; synopsys:2; aether:2
+1795766179614_cct0t	60	336658	tongfanl	4	verilog:286; analog:83; netlist:13; systemverilog:4; cadence:2
+1795573527326_62uzb	59	381332	e0039503	6	verilog:753; netlist:246; cmos:13; systemverilog:6; cadence:6
+1794024347310_fkhb8	59	731069	graywang	34	verilog:4237; systemverilog:34; analog:34; .def:20; pex:16
+1796113909256_wqsl4	59	401693	leon1cao	0	verilog:382; netlist:147; rtl:10; cmos:6; schematic:2
+1795769454801_8bjir	58	1267145	jason17w	0	verilog:202; synopsys:147; aether:64; skipper:36; hspice:25
+1796475289463_e4j3r	58	1808905	harrys	13	synopsys:202; rtl:178; verilog:40; systemverilog:13; cadence:11
+1790490968281_6vy3t	58	693134	mike	12	synopsys:58; verilog:34; analog:26; systemverilog:12; rtl:3
+1796348507835_qapjv	58	266043	e0049233	0	pt_shell:227; primetime:66; synopsys:60; netlist:32; innovus:27
+1790130937510_jg6af	57	534426	e02141	0	synopsys:413; aether:100; pyaether:33; calibre:20; hspice:15
+1796005270367_12p6p	57	232848	e04201	136	verilog:832; netlist:151; systemverilog:136; analog:44; drc:4
+1792060840051_yrdts	57	6124787	shanliny	383	systemverilog:383; synopsys:36; verilog:21; aether:15; rtl:3
+1796117528943_djrfp	57	223648	e0039602	0	verilog:151; netlist:16; drc:12; analog:10; lvs:3
+1795397626635_65zhe	56	185792	chunfang	1	verilog:439; analog:382; netlist:2; systemverilog:1
+1795576941229_59i6d	56	1310087	mwxi	0	verilog:112; .gds:32; rtl:17; calibre:10; aether:9
+1795145070388_cjkcc	56	508737	alan3zh	0	rtl:164; synopsys:22; innovus:16; netlist:9; verilog:8
+1795419751177_mcnss	56	452719	gracew	8	verilog:172; pex:59; rtl:50; netlist:16; cmos:10
+1793873301625_fg7hf	56	303358	e0039602	0	verilog:255; netlist:45; drc:24; rtl:4; schematic:3
+1790126403703_fj73q	55	289514	e02141	0	synopsys:517; calibre:31; hspice:14; genus:8; spectre:7
+1795423836735_j7x64	55	381348	e0044979	24	verilog:50; synopsys:46; aether:31; hspice:25; systemverilog:24
+1794482509558_n7ot5	55	121201	szcao	1	verilog:222; drc:174; systemverilog:1
+1795583568748_l0p7x	55	496156	gracew	16	verilog:866; netlist:22; systemverilog:16; cmos:14; pex:6
+1794277686083_6st9l	55	526909	aocao	0	verilog:1359; netlist:10; synopsys:1; cadence:1
+1793597102437_p0nyi	55	433832	ruisongs	0	verilog:1395; lvs:52; netlist:40; .spi:38; analog:15
+1796299962516_zwprl	55	194367	ruisongs	4	verilog:759; pyaether:12; netlist:8; analog:8; systemverilog:4
+1793751604152_9lkc1	55	2219562	shanliny	23	verilog:66; synopsys:33; systemverilog:23; rtl:17; cadence:13
+1793927996511_kdjt3	55	200285	e0039602	1	verilog:311; netlist:92; drc:25; lvs:6; systemverilog:1
+1793777251915_s3noo	54	1032120	e0045128	0	.lef:358; rtl:27; synthesis:15; techfile:7; analog:7
+1796189700344_3uflh	54	296884	hao21l	0	synopsys:1561; hspice:38; netlist:14; primetime:10; icc2:4
+1792378406572_w35il	54	688593	boblv	5	verilog:370; transistor:69; cmos:64; netlist:53; schematic:34
+1796362753724_oky7d	53	630277	zjqiao	6	verilog:297; analog:126; netlist:28; systemverilog:6; rtl:1
+1795397156908_rspbz	53	548041	lein	30	verilog:212; netlist:32; systemverilog:30; aether:4; transistor:3
+1789460091466_4t4t5	53	1128330	sagequan	1	rtl:130; analog:83; .def:7; pyaether:3; aether:3
+1794208637739_ddprg	53	522975	daiweilu	3	verilog:1194; netlist:25; analog:12; .spi:4; systemverilog:3
+1791958972412_xk1n1	53	569900	tongfanl	0	verilog:434; pyaether:15; aether:9; virtuoso:8; analog:8
+1793788141910_igrr4	52	505332	e0046913	0	rtl:300; verilog:290; netlist:81; icc2:71; floorplan:49
+1795057973477_2e2sr	52	486880	aocao	4	verilog:76; netlist:14; systemverilog:4; cadence:3; analog:2
+1793179564697_11cny	52	244677	clwang	5	verilog:1282; analog:37; netlist:23; aether:7; systemverilog:5
+1792571741703_ui4hv	52	267728	ruisongs	0	verilog:968; netlist:31; cadence:12; analog:10; aether:4
+1793089887669_4c5ws	51	273571	e0046913	0	synopsys:236; rtl:107; cadence:103; innovus:51; genus:39
+1793685165147_ga396	51	367127	e02141	0	synopsys:558; lvs:12; drc:12; hspice:10; verilog:8
+1795079277820_5opq9	51	450203	e0045144	0	rtl:270; verilog:31; analog:1
+1796363223683_ua6e9	51	190646	sijialv	0	verilog:619; lvs:31; waveview:29; cadence:27; .spi:19
+1792654323443_2fw13	51	720958	graywang	0	verilog:3981; netlist:26; analog:24; .def:16; pex:6
+1796278121425_8qpq4	51	329432	shichen	1	rtl:97; synthesis:2; systemverilog:1; synopsys:1; netlist:1
+1796017263531_oihem	51	161743	wellesc	0	verilog:254; netlist:46; drc:43; analog:4; schematic:2
+1791974855202_32935	51	5972883	shanliny	353	systemverilog:353; synopsys:36; verilog:21; aether:15; rtl:3
+1794023372474_3j03k	51	279094	tongfanl	0	verilog:882; analog:5; netlist:4
+1794986928161_u5wma	50	429111	e0045144	0	verilog:58; rtl:45; synthesis:4; drc:2
+1793081732674_ole38	50	141646	e0030085	0	rtl:72; drc:40; synopsys:19; verilog:18; pyaether:14
+1796019507316_a987r	50	377810	xrxiong	1	verilog:444; netlist:21; systemverilog:1
+1792491091764_qk0vo	49	90048	pdong	0	innovus:455; cadence:69; synopsys:26; verilog:18; hspice:8
+1792658417629_znzyh	49	1757534	mike	0	synopsys:299; drc:57; verilog:33; pex:18; netlist:7
+1795496333773_aigaa	49	311975	e0043890	0	rtl:355; verilog:48
+1795076330770_tlxxy	48	417909	ethanw	0	verilog:114; analog:34
+1796370181692_bazvp	48	229526	zjqiao	6	verilog:293; analog:128; netlist:30; systemverilog:6; hspice:2
+1796481551424_xy47b	48	345210	wellesc	0	verilog:505; drc:42; lvs:39; netlist:4; cmos:3
+1794447438232_5bngi	48	586128	tabtao	0	netlist:125; rtl:107; icc2:71; verilog:55; synopsys:53
+1793704618870_pz29g	48	454051	e0039602	1	verilog:313; drc:276; netlist:24; waveview:7; rtl:5
+1795167284904_se6k2	48	423725	e0014036	3	verilog:360; systemverilog:3; waveview:2; netlist:1
+1790146508454_t06pr	48	423490	tongfanl	4	verilog:794; systemverilog:4; cadence:3; netlist:2; analog:1
+1790648107611_n5hh7	47	363880	tongfanl	12	verilog:276; analog:43; synopsys:14; systemverilog:12; netlist:8
+1792399896024_k5jti	46	298777	e0046913	0	synopsys:213; rtl:102; primetime:36; pt_shell:17; schematic:9
+1793584339937_phh7f	46	295756	e0046913	0	rtl:571; verilog:31; synopsys:3; synthesis:1; .def:1
+1793003840562_382ay	46	398723	harrys	0	rtl:303; verilog:15; synopsys:8; analog:8; waveview:5
+1795694811241_7uuul	46	617073	thomas1w	0	verilog:660; netlist:100; analog:15; cmos:4; .spi:4
+1793274210459_161pg	46	396320	e0039602	2	verilog:330; netlist:103; schematic:26; drc:11; aether:6
+1791785549996_uaa3b	45	860986	kiaray	0	synopsys:117; verilog:23; cadence:4; pyaether:2; aether:2
+1792041543395_mss1b	45	295765	e0039102	0	verilog:2894; netlist:59; analog:12; .def:12; lib.defs:10
+1790231178116_c4owo	45	471175	johnl	0	verilog:266; synopsys:153; rtl:62; synthesis:53; netlist:46
+1796127789002_wyw4v	45	268836	daiweilu	0	verilog:538; netlist:158; cadence:12; analog:11; cmos:6
+1794275440571_ekiap	44	216533	e0046913	0	rtl:703; netlist:95; verilog:90; vhdl:26; synopsys:18
+1794639653207_iuarg	44	345714	gracew	9	verilog:292; pex:97; systemverilog:9; netlist:8; rtl:3
+1794214637465_iqj11	44	144864	shaoyou	0	waveview:190; synopsys:3
+1796019861473_s99uw	43	1297001	e0039102	0	verilog:176; aether:6; .def:5; waveview:2; pyaether:2
+1793843537860_m8ma9	43	265585	e0045128	0	genus:164; synthesis:40; cadence:40; primetime:25; rtl:23
+1796374560540_krtz3	43	433053	eva1li	2	verilog:218; rtl:9; netlist:6; analog:5; systemverilog:2
+1794296382826_7bjmu	42	47594	wellesc	0	verilog:67; netlist:14; drc:4; lvs:2
+1796006967606_gqfxe	42	509758	chengk	0	waveview:652; synopsys:5
+1794295993379_y08cq	42	105241	t0002441	0	waveview:71; synopsys:66; cadence:23; lib.defs:8; vhdl:2
+1794469877801_685bd	42	483686	eric1ch	0	verilog:48; netlist:13; rtl:5; cadence:5; .def:3
+1793362556805_gytxt	41	440903	alan3zh	0	rtl:136; verilog:135; netlist:73; icc2:54; synopsys:22
+1792131816521_gcr2m	41	717226	e0046686	0	verilog:210; .lef:50; pdk:38; .def:34; .gds:15
+1796344864585_8bveo	41	189755	sijialv	0	verilog:761; netlist:177; analog:4; aether:3; lvs:2
+1793597975535_fwtt5	41	705428	daiweilu	60	systemverilog:60; netlist:39; rtl:12; verilog:8; analog:1
+1793172663300_7hv1e	41	262414	ruisongs	0	verilog:1223; netlist:490; lvs:26; .spi:19; drc:8
+1794548435602_2kj3r	41	1397147	e0029495	0	verilog:46; rtl:31; hspice:16; .cdl:16; pdk:4
+1793865143182_nwmze	41	130478	e0039602	2	verilog:227; netlist:45; lvs:6; drc:4; rtl:3
+1796115190919_iy4p0	40	663719	jingranw	269	verilog:458; systemverilog:269; pyaether:18; netlist:2; cadence:2
+1796288254246_pf0kp	40	513549	chengk	0	waveview:100; synopsys:12; analog:1
+1792978277405_b6wpy	40	242460	ruisongs	0	verilog:168; analog:21; netlist:14; .cdl:4
+1793179628980_6gjer	40	195615	e0014036	0	verilog:677; drc:173; netlist:137; pyaether:1
+1796260882419_1f4q5	39	371995	dandans	0	verilog:1013; analog:270; netlist:167; pt_shell:2; drc:2
+1793849459663_qo3pd	39	506275	e0046913	0	verilog:1055; netlist:144; rtl:58; synthesis:21; icc2:20
+1796368720378_g8a61	39	377741	e0046913	0	rtl:514; netlist:251; synopsys:20; pt_shell:10; drc:10
+1796190685554_reha6	39	369526	e0039102	0	verilog:149; netlist:2
+1791793008878_o0c8y	39	453195	e0045144	5	verilog:49; synthesis:26; rtl:23; systemverilog:5; synopsys:2
+1794819145943_twfqn	39	452729	e0045144	5	verilog:49; synthesis:26; rtl:23; systemverilog:5; synopsys:2
+1791536684137_lpn8o	39	1440032	mike	0	synopsys:271; verilog:38; aether:27; pyaether:23; schematic:8
+1794206891160_wvtya	39	195378	e0039602	0	verilog:722; netlist:39; lvs:36; drc:17; .lef:3
+1795438607101_1q6w7	39	406626	max7c	0	verilog:756; netlist:16
+1794227785944_i555n	38	121612	e0046913	0	rtl:281; verilog:56; netlist:53; synopsys:30; pdk:20
+1790219850745_1f34q	38	447204	johnl	0	netlist:77; synthesis:71; rtl:71; verilog:55; dc_shell:28
+1794461048623_ezj8z	38	600388	michael1l	0	.lef:26; verilog:19; .gds:17; skipper:12; rtl:6
+1796001892783_rkh68	37	272290	e0045144	4	rtl:44; verilog:42; synthesis:7; systemverilog:4
+1796363788466_u2ev0	37	100294	sijialv	0	verilog:134; cmos:22; synopsys:20; cadence:11; netlist:9
+1795153051414_jw0y2	37	429080	aocao	0	verilog:561; netlist:4; analog:2
+1796288641048_oighf	36	265507	alieenwu	0	verilog:351; analog:54; netlist:5; aether:2
+1789975587201_fniqj	36	246049	alanji	0	verilog:652; netlist:67; pyaether:6; analog:6; lib.defs:4
+1796124101772_ao0oe	36	390608	chengk	0	waveview:1045; synopsys:7; hspice:2
+1793070622287_pnxqe	36	752075	daiweilu	0	verilog:64; waveview:47; analog:9; aether:7; pyaether:5
+1791961682094_f1cbt	36	224119	tongfanl	7	verilog:253; pyaether:17; aether:10; virtuoso:8; systemverilog:7
+1791537885417_6h27d	35	499615	mike	0	synopsys:55; verilog:25; cadence:9; aether:5; pyaether:3
+1795424225951_zzaac	35	353919	max7c	0	verilog:614; analog:61; cmos:12; netlist:9; drc:2
+1796191865345_5w184	34	354596	e0039102	0	verilog:142; netlist:2
+1791896374185_vc5uj	34	86812	e0014566	5	verilog:57; rtl:52; netlist:14; schematic:13; analog:12
+1791940499909_2pdn0	34	61133	e0045128	0	genus:93; verilog:57; synthesis:57; synopsys:42; cadence:37
+1795589240196_t73wh	34	795479	e0045128	0	synopsys:1019; primetime:43; drc:40; pt_shell:24; rtl:22
+1794893665850_3h7rx	34	1034580	sqgeng	50	systemverilog:50; rtl:40; netlist:23; verilog:19; .def:9
+1794548666331_7y20f	33	294105	e0046913	8	verilog:279; netlist:254; rtl:113; icc2:35; floorplan:21
+1796351271170_sd4ax	33	532315	e0046913	0	rtl:822; netlist:436; primetime:84; synthesis:36; icc2:36
+1796288836258_laotw	33	233300	dechaoc	10	verilog:981; drc:607; netlist:97; analog:11; systemverilog:10
+1796195308896_76s2l	33	498586	chengk	0	waveview:139; synopsys:9; analog:1
+1793694635228_d56nb	33	91637	ruisongs	0	verilog:257; netlist:16; cadence:11; drc:4; analog:4
+1792637822804_6xv88	33	808561	e0045140	183	systemverilog:183; .def:13; verilog:6; synopsys:2
+1796192377602_0apjl	33	136291	e0039602	0	verilog:167; netlist:32; drc:18; lvs:7; analog:3
+1793003474253_vgpcy	32	95669	harrys	1	rtl:180; assembler:13; analog:8; verilog:6; netlist:2
+1795512337882_h43fe	32	251441	e0045144	0	rtl:48; verilog:4
+1793688118297_2yua1	32	576495	e0041392	0	.gds:38; gdsii:28; .def:8; rtl:5; pex:1
+1795694227226_3akkp	32	323850	sfeng	0	verilog:1221; analog:13; cmos:10; netlist:6; lvs:2
+1795682156032_vuktf	31	198616	e0048255	0	rtl:336; verilog:23; synopsys:11; synthesis:6
+1796178934761_i9u9z	31	108095	e0046913	0	verilog:70; netlist:66; rtl:55; icc2:23; synopsys:7
+1796373507852_vxys3	31	903866	ynbai	0	verilog:531
+1796194043510_tzqem	31	320462	e0039102	0	verilog:332; aether:4; netlist:2; .def:2; rtl:1
+1796034649695_z0did	31	253130	sijialv	0	verilog:359; netlist:92; lvs:53; analog:3; lib.defs:2
+1796277588380_1y99r	31	187150	chili	1	verilog:155; analog:130; cmos:8; netlist:6; lvs:5
+1793704285912_k2x6m	31	1005554	daiweilu	1	verilog:460; schematic:15; analog:10; rtl:8; cmos:6
+1793611777735_q9ulk	31	159209	ruisongs	0	verilog:819; lvs:26; cmos:22; netlist:20; .spi:19
+1794215654325_wto50	31	196054	ruisongs	0	verilog:826; netlist:4; waveview:2; aether:2
+1792635784586_cew35	30	220491	e0044979	15	verilog:62; analog:26; systemverilog:15; mixed-signal:14; transistor:12
+1792120944014_78z8d	30	53155	e0045128	0	genus:77; synthesis:28; cadence:19; primetime:10; pdk:8
+1789037783068_c1nkc	30	950515	ruijiz	0	rtl:147; synopsys:100; aether:54; verilog:40; skipper:15
+1795140188164_q6u1h	30	182445	e0014036	5	verilog:152; netlist:43; rtl:13; systemverilog:5; hspice:4
+1795679882681_bp2fg	30	155946	tomtang	0	verilog:349; netlist:106; aether:57; lib.defs:15; pyaether:9
+1795999893784_fsb38	30	159979	e0039218	9	verilog:235; netlist:12; systemverilog:9; cadence:4
+1794394549939_ia08o	30	825266	xy1zhang	7	verilog:953; netlist:258; lvs:28; .spi:19; analog:17
+1796182946930_xgu00	29	378555	e0039102	0	verilog:663; netlist:4; aether:4
+1796277834605_l9rch	29	174339	shichen	1	rtl:48; synthesis:2; systemverilog:1; netlist:1; drc:1
+1796024297039_vba9r	29	470429	e0049233	0	rtl:871; synthesis:8; verilog:7; synopsys:5; netlist:2
+1796277610977_3u2bm	29	192751	e0049233	0	primetime:46; pt_shell:32; synopsys:21; waveview:4; pyaether:4
+1795435967577_eu1ev	29	158383	max7c	0	verilog:82; analog:25; netlist:5; pyaether:2
+1795745316962_unnri	28	320233	szcao	11	verilog:252; analog:14; systemverilog:11; netlist:2; aether:1
+1795849638342_3ca58	28	180625	tongfanl	0	verilog:262; analog:71; netlist:9; aether:2
+1795164661600_95b6o	27	214856	e0039102	0	verilog:168
+1792142855712_2h3mf	27	96356	e0045128	0	genus:162; netlist:48; cadence:19; synthesis:17; pyaether:17
+1796277620768_48dls	27	156667	shichen	1	rtl:46; synthesis:2; systemverilog:1; netlist:1; drc:1
+1795065974673_kuaib	27	118700	chaor	0	verilog:164; pyaether:15; schematic:1; aether:1
+1790163316310_0wjop	27	249083	e0027537	0	verilog:46; pyaether:7; calibre:6; netlist:5; lvs:5
+1795072565975_kvz8n	26	140455	ethanw	1	verilog:173; netlist:145; analog:4; aether:4; cadence:3
+1796361362974_tjh9r	26	775738	t0003091	0	synthesis:53; innovus:40; cadence:36; synopsys:27; primetime:27
+1796538960467_o3fsr	26	378841	wenfeiz	1	verilog:153; analog:29; netlist:6; aether:2; waveview:1
+1796116725425_mbpps	26	237888	e0039602	1	verilog:394; netlist:124; waveview:83; drc:10; rtl:5
+1795175812743_84q1z	26	193431	max7c	0	verilog:651; netlist:72; aether:4; pt_shell:1; lib.defs:1
+1795573216427_tvilt	25	928466	xuebaok	0	verilog:190; netlist:19; hspice:19; drc:14; lvs:12
+1796021464179_7ik1m	25	279066	alan17z	0	waveview:65; synopsys:4
+1791423391584_dyfkf	25	705955	kevin3d	0	.def:210; synopsys:111; .lef:84; hspice:34; .spi:24
+1795517152351_t45rj	25	201769	jasenz	55	systemverilog:55; transistor:53; verilog:48; mosfet:11; cadence:2
+1795053039463_gcysu	25	126101	rongjiez	0	waveview:77; synopsys:3
+1793240477462_vf2q3	25	279095	ruisongs	0	verilog:356
+1794898269989_6j856	24	309934	mwxi	0	verilog:97; drc:18; cadence:16; netlist:1; lvs:1
+1790581856569_4qohy	24	270295	e02141	0	synopsys:74; lvs:5; verilog:2; pyaether:2; hspice:2
+1795759943651_cqdbi	24	209669	sijialv	0	verilog:774; lvs:28; .spi:19; netlist:9; analog:6
+1796288050668_wvslj	24	115339	carterr	0	rtl:112; synopsys:51; netlist:6; verilog:4; vhdl:2
+1796352801689_lzx3d	24	188106	wellesc	0	verilog:76; lvs:1; drc:1
+1796089106064_3pzp4	24	183199	ritacui	12	pyaether:14; aether:13; systemverilog:12; verilog:9; cadence:1
+1795744742829_yokt4	23	1024604	e0039102	0	verilog:218; aether:16; .def:16; synopsys:14; pyaether:8
+1795520705776_i6mqy	23	777868	wellesc	0	verilog:36; synopsys:13; cadence:9; skipper:2; hspice:2
+1796015994799_hw1f3	23	314037	chentong	0	verilog:45; virtuoso:16; netlist:2; transistor:1
+1789893226302_sh8uf	23	1104972	shanliny	1	verilog:97; synopsys:13; rtl:5; aether:4; synthesis:2
+1794187704615_bmqho	23	88598	e0039602	0	verilog:432; netlist:20; lvs:12; drc:5
+1792046360526_bbflu	22	290090	e0046686	0	verilog:127; .lef:85; .gds:78; netlist:9; pdk:6
+1794531171412_btp20	22	114999	vendor.cno.chjh07	0	synopsys:66; hspice:23; innovus:18; waveview:7; aether:2
+1789980595360_h7xhu	22	106700	wellesc	0	waveview:117; synopsys:7; netlist:2
+1795059024402_5hfzg	22	264012	e0041392	0	.lef:118; rtl:2; .def:2
+1796027638370_rpgtg	22	360843	e0049233	0	rtl:629; netlist:18; synthesis:10; primetime:10; verilog:9
+1795055497405_9knmf	21	171344	e0039102	0	verilog:459; synopsys:19; hspice:3; calibre:2
+1795657008422_fywgc	21	180256	aocao	2	verilog:291; netlist:6; systemverilog:2; cadence:2; drc:1
+1792654922770_87wu6	21	247421	tongfanl	0	verilog:314; analog:29; lib.defs:4; netlist:2; aether:2
+1796293869398_q8sux	21	501674	e0018687	0	verilog:454; netlist:2
+1792112971082_l8ljo	21	43427	e13zhang	1	rtl:43; cadence:18; synthesis:8; verilog:7; primetime:2
+1795681858920_h5t4d	21	80275	max7c	0	verilog:308; netlist:2
+1793931604619_df52y	20	366755	chunfang	21	verilog:107; analog:24; systemverilog:21; rtl:20; netlist:12
+1795164346667_iehz0	20	170035	e0039102	0	verilog:140
+1795395413373_99p2s	20	234411	e0045144	0	verilog:28; rtl:23; drc:2
+1795765477208_7k0wb	20	1326779	vendor.cno.chjh07	0	rtl:45; aether:4; .def:4; pyaether:2; schematic:1
+1795423738025_hj2t4	20	215776	thomasz	0	rtl:22; pyaether:13; skipper:5; .gds:4; lvs:3
+1796370174392_nre4q	20	72412	wellesc	0	verilog:84; drc:1
+1794364808289_9fptm	20	505866	e0041392	0	rtl:46; .def:14; pyaether:4; analog:2; aether:2
+1794991406828_z8gd8	20	126250	mingguo	0	verilog:28; synopsys:17; rtl:15; skipper:3; hspice:2
+1795160732986_v7a78	19	156984	e0039102	0	verilog:126
+1796193584656_et439	19	114369	e0039102	0	verilog:112; netlist:2
+1796190674009_8qnu7	19	323911	gracew	19	verilog:67; systemverilog:19; rtl:18; netlist:11; analog:1
+1792669250113_gbzuy	19	368824	ruisongs	0	verilog:86
+1795074289377_6ibes	19	259238	e0039218	4	verilog:338; netlist:8; analog:7; systemverilog:4
+1796116514400_y3qpw	19	1046153	reedchen	0	synopsys:36; verilog:16; waveview:13; pyaether:11; skipper:9
+1794395468134_5sw59	19	77212	hao23c	0	waveview:404; synopsys:2
+1792717840232_bx87p	18	115333	adaml	0	rtl:34; verilog:3; pex:2; pdk:2; gdsii:1
+1793244457637_k7z23	18	50311	e0046913	0	rtl:73; icc2:8; drc:6; lvs:4; primetime:3
+1794398653895_gl3jy	18	395965	e0045144	0	rtl:43; verilog:30
+1796181793914_h5ek3	18	36513	alanji	0	verilog:80; drc:2; rtl:1; lvs:1
+1795684946863_z7yke	18	66804	alexli	0	waveview:81; synopsys:3
+1793068260319_c7kk2	18	497875	xinweif	9	verilog:39; netlist:20; systemverilog:9; cadence:5; synopsys:4
+1794817454391_sqnki	18	43694	wellesc	1	verilog:71; netlist:19; drc:2; systemverilog:1
+1793755021637_2f3uv	18	203976	daiweilu	22	systemverilog:22; netlist:8; verilog:7; cadence:7; virtuoso:2
+1795225777762_868xr	18	102634	max7c	0	verilog:62; calibre:9; lvs:3; drc:3; cmos:3
+1795138471763_t2z1l	17	771391	e0043182	0	synopsys:107; skipper:15; .gds:4; pex:3; aether:3
+1796267296324_1bgyy	17	38333	chengk	0	waveview:74; synopsys:5
+1790932584811_k02bp	17	77766	clwang	46	rtl:124; systemverilog:46; verilog:7; vhdl:1
+1796112215773_6uhw0	17	1163979	rongjiez	0	synopsys:49; .lef:17; verilog:16; pdk:15; skipper:12
+1792804747547_8bgtd	17	92280	ruisongs	0	verilog:251; netlist:6; drc:4; aether:4; analog:2
+1793350215948_sucst	17	153629	e0039602	0	verilog:189; netlist:45; drc:7; cadence:4
+1790824372525_3f13i	17	1251973	sophiaw	0	verilog:12; cadence:12; synopsys:10; pyaether:9; calibre:9
+1790219837415_uh82d	16	300043	johnl	0	verilog:48; netlist:42; rtl:35; synthesis:31; synopsys:22
+1796363484781_uobzt	16	579497	szcao	27	verilog:82; drc:69; systemverilog:27; pyaether:2; rtl:1
+1795517153835_710s0	16	63217	wellesc	0	verilog:142; netlist:14; drc:4; rtl:3; lvs:2
+1795505111139_k1jq9	16	42921	colinxu	0	waveview:59; synopsys:3
+1792548360759_l8989	16	173785	tongfanl	10	verilog:844; drc:448; systemverilog:10; netlist:4; analog:2
+1792995847117_mon3r	16	213368	e13zhang	7	cadence:42; verilog:31; systemverilog:7; rtl:1
+1796193745141_steby	16	62720	e0049233	0	primetime:24; pt_shell:10; waveview:7; pyaether:3; synopsys:2
+1795569020223_aq997	15	212534	e0048255	0	rtl:89; verilog:50; synopsys:7; pyaether:2; aether:2
+1793004375421_dse5n	15	246708	e0046913	0	rtl:104; icc2:62; netlist:60; floorplan:46; verilog:41
+1790575072493_as306	15	98191	e02141	0	synopsys:18; pyaether:13; aether:3; calibre:2
+1791870002859_kvv66	15	120168	e0045128	0	synthesis:24; floorplan:18; icc2:15; primetime:14; synopsys:13
+1791981018862_spnfh	15	654527	e0045128	0	genus:41; rtl:14; synthesis:12; cadence:12; synopsys:9
+1790488307959_lvb6p	15	311014	mike	3	waveview:124; synopsys:44; analog:15; systemverilog:3; verilog:1
+1792409159286_g7hcn	15	1828186	shanliny	188	systemverilog:188; verilog:86; rtl:32; analog:7; synthesis:4

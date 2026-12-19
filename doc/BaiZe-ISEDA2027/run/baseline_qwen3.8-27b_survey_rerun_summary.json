@@ -1,0 +1,52 @@
+{
+  "model_name": "qwen3.8-27b (rerun, MCP fixed)",
+  "evaluation_mode": "pass_rate",
+  "timestamp_iso": "2026-12-09T01:08:49",
+  "benchmark_file": "EDA-Eval-pyAether-158.jsonl",
+  "generations_file": "completed_code_generation_2026_1208_212847.jsonl",
+  "batch_id": "2026_1208_212847",
+  "metrics": {
+    "pass_rate": 0.6708860759493671
+  },
+  "metrics_by_runtime": {
+    "pyAether_aether": {
+      "pass_rate": 0.7737226277372263
+    },
+    "unknown": {
+      "pass_rate": 0.0
+    }
+  },
+  "summary": {
+    "total_problems_evaluated": 158,
+    "total_samples_generated": 158,
+    "total_correct_completions": 106,
+    "overall_sample_accuracy (correct_samples/total_samples)": "0.6709",
+    "generation_statistics": {
+      "success": 137,
+      "failure": 0,
+      "timeout": 15,
+      "fail": 6
+    },
+    "generation_success_rate": "0.8671",
+    "total_generations": 158,
+    "runtime_statistics": {
+      "pyAether_aether": {
+        "lang": "pyAether",
+        "host": "aether",
+        "num_tasks": 137,
+        "num_samples": 137,
+        "num_correct": 106,
+        "sample_accuracy": "0.7737"
+      },
+      "unknown": {
+        "lang": null,
+        "host": null,
+        "num_tasks": 21,
+        "num_samples": 21,
+        "num_correct": 0,
+        "sample_accuracy": "0.0000"
+      }
+    }
+  },
+  "note": "Qwen3.8-27B rerun with MCP settings fixed. Original run=53.16% had MCP config issues (cline_mcp_settings.json empty). This rerun uses correct MCP settings. model_name in final_report=zhulong_deepseek_v32 is stale label; actual model=qwen3.8-27b per root SGLang :8099."
+}

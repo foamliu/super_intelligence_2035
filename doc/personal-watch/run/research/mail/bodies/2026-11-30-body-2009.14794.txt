@@ -1,0 +1,18 @@
+Dear Professor Weller,
+
+I am Yang Liu, a researcher working on LLM agents; you can find my work at https://foamliu.github.io/.
+
+I read "Rethinking Attention with Performers" carefully. FAVOR+ is central to how we think about long-context cost: it gives a linear-time estimate of the softmax kernel without sparsity or low-rank priors, and the positive orthogonal random features are what keep the estimate low-variance. I am trying to decide when this approximation is safe for pretraining-style long sequences.
+
+Three questions:
+
+1. How does the estimation variance scale with the number of random features m in practice, and is there a measured accuracy-versus-m curve you would trust for contexts well beyond the training length?
+
+2. Positive random features involve exponentials of scaled dot products; under bf16 training do they underflow or saturate, and is there a renormalization you recommend to keep FAVOR+ stable?
+
+3. For autoregressive decoding, does the approximation error accumulate across steps relative to prefill, and did you observe quality drift on long generations?
+
+Your answers would directly shape our long-context budget.
+
+Best regards,
+Yang Liu

@@ -1,0 +1,1485 @@
+{
+  "scan_time": "2026-12-01 05:35:38",
+  "elapsed_seconds": 0.06,
+  "blacklist_summary": {
+    "eval_sources": {
+      "pyaether": {
+        "tasks": 158,
+        "new_ngrams": 48741,
+        "path": "/nas_train/app.e0031982/code/eda_fastmcp/pyAether-eval/original_dataset/EDA-Eval-PyAether-v20260311.jsonl"
+      },
+      "humaneval": {
+        "tasks": 164,
+        "new_ngrams": 24132,
+        "path": "/nas_user/app.e0031982/datasets/benchmarks/humaneval.jsonl"
+      },
+      "mbpp": {
+        "tasks": 500,
+        "new_ngrams": 24871,
+        "path": "/nas_user/app.e0031982/datasets/benchmarks/mbpp.jsonl"
+      },
+      "gsm8k": {
+        "tasks": 1319,
+        "new_ngrams": 114723,
+        "path": "/nas_user/app.e0031982/datasets/benchmarks/gsm8k.jsonl"
+      },
+      "math": {
+        "tasks": 546,
+        "new_ngrams": 76819,
+        "path": "/nas_user/app.e0031982/datasets/benchmarks/math.jsonl"
+      },
+      "swebench": {
+        "tasks": 2294,
+        "new_ngrams": 1054303,
+        "path": "/nas_user/app.e0031982/datasets/benchmarks/swebench.jsonl"
+      }
+    },
+    "num_total_tasks": 4981,
+    "ngram_size": 13,
+    "unique_ngram_hashes": 1343589,
+    "unique_entry_points": 311,
+    "entry_points": [
+      "Strongest_Extension",
+      "add",
+      "add_elements",
+      "add_highlight_rect",
+      "add_instance_to_schematic",
+      "add_parameterized_instance",
+      "adjust_job_policy",
+      "all_prefixes",
+      "analyze_lib_object",
+      "anti_shuffle",
+      "any_int",
+      "apply_geometric_transform_to_box",
+      "auto_connect_path",
+      "batch_create_sorted_lpps",
+      "batch_format_engineering",
+      "batch_place_components",
+      "below_threshold",
+      "below_zero",
+      "bind_instances_by_name",
+      "by_length",
+      "calculate_extent_and_area",
+      "calculate_relative_transform",
+      "can_arrange",
+      "car_race_collision",
+      "change_base",
+      "change_sweep_precision",
+      "check_and_update_design",
+      "check_dict_case",
+      "check_if_last_char_is_a_letter",
+      "check_library_access",
+      "choose_num",
+      "circular_shift",
+      "clean_up_view",
+      "closest_integer",
+      "common",
+      "compare",
+      "compare_one",
+      "compare_via_enc_versions",
+      "compute_polygon_boolean_op",
+      "concatenate",
+      "config_ac_model_sweep",
+      "config_tran_noise_analysis",
+      "configure_and_run_simulation",
+      "configure_cell_cdf",
+      "configure_dc_variable_sweep",
+      "configure_local_policy",
+      "configure_lpp_header",
+      "configure_simulation_policy",
+      "connect_orthogonal_paths",
+      "convert_blockages_to_boundaries",
+      "convert_wire_geometry_to_style",
+      "copy_specific_views",
+      "correct_bracketing",
+      "count_cell_views",
+      "count_distinct_characters",
+      "count_eval_text_via_traversal",
+      "count_intersection_polygons",
+      "count_nums",
+      "count_scaled_segments",
+      "count_signal_segments",
+      "count_specific_instances",
+      "count_unique_bus_bits",
+      "count_up_to",
+      "count_upper",
+      "create_and_convert_polygon",
+      "create_and_enter_subcell",
+      "create_and_find_shapes",
+      "create_and_map_sdl_instances",
+      "create_and_merge_rects",
+      "create_buffer_schematic",
+      "create_buffer_symbol",
+      "create_cartoon_box_from_points",
+      "create_center_span_config",
+      "create_center_span_sweep_config",
+      "create_complex_form",
+      "create_corner_expression",
+      "create_custom_menu_with_callback",
+      "create_custom_symbol_pin",
+      "create_donau_policy",
+      "create_eda_library",
+      "create_expanded_rect_array",
+      "create_highlight_marker",
+      "create_highlight_polygon",
+      "create_highlight_polyline",
+      "create_inverter_layout",
+      "create_inverter_schematic",
+      "create_inverter_symbol",
+      "create_inverter_symbol_on_design",
+      "create_layout_with_rect",
+      "create_level_shifter_schematic",
+      "create_lsf_policy",
+      "create_lvsft_symbol",
+      "create_mde_output_objects",
+      "create_merged_blockage",
+      "create_nand_schematic",
+      "create_nand_symbol",
+      "create_new_cellview",
+      "create_oge_policy",
+      "create_or5a_schematic",
+      "create_or_gate_schematic",
+      "create_or_gate_symbol",
+      "create_physical_pin",
+      "create_poly_line_cartoon",
+      "create_polygon_cartoon",
+      "create_populated_fig_group",
+      "create_query_data",
+      "create_schematic_wire",
+      "create_selection_mask",
+      "create_styled_polyline",
+      "create_sweep_config",
+      "create_testbench_with_dut",
+      "create_via_demonstration",
+      "create_via_enclosure",
+      "create_wrapped_cstring_list",
+      "cycpattern_check",
+      "decimal_to_binary",
+      "decode_cyclic",
+      "decode_shift",
+      "delete_design_figures",
+      "derivative",
+      "digitSum",
+      "digits",
+      "do_algebra",
+      "double_the_difference",
+      "eat",
+      "encode",
+      "encrypt",
+      "enforce_priority_limits",
+      "even_odd_count",
+      "even_odd_palindrome",
+      "exchange",
+      "expand_polygon_shape",
+      "extract_abutting_shapes",
+      "factorize",
+      "fib",
+      "fib4",
+      "fibfib",
+      "file_name_check",
+      "filter_by_prefix",
+      "filter_by_substring",
+      "filter_integers",
+      "filter_signals",
+      "find_closest_elements",
+      "find_contiguous_segments",
+      "find_design_objects",
+      "find_instance_extended",
+      "find_instances_batch",
+      "find_invalid_paths",
+      "find_max",
+      "find_widest_bus",
+      "find_zero",
+      "fix_spaces",
+      "fizz_buzz",
+      "flip_case",
+      "format_verilog_signal",
+      "fruit_distribution",
+      "generate_balanced_policies",
+      "generate_integers",
+      "get_all_library_names",
+      "get_bbox_from_points",
+      "get_cell_file_type",
+      "get_clipped_intersections",
+      "get_closest_vowel",
+      "get_date_from_timestamp",
+      "get_design_object_type",
+      "get_device_classification",
+      "get_dm_hierarchy_types",
+      "get_dm_object_info",
+      "get_figures_in_rectangular_region",
+      "get_first_instance_name",
+      "get_first_lib_file_type",
+      "get_formatted_design_name",
+      "get_hierarchical_net_name",
+      "get_instances_by_master_cell",
+      "get_libraries_with_prefix",
+      "get_max_triples",
+      "get_mouse_position_after_move",
+      "get_odd_collatz",
+      "get_polygon_intersection",
+      "get_positive",
+      "get_row",
+      "get_snapped_points",
+      "get_view_metadata",
+      "get_view_storage_path",
+      "greatest_common_divisor",
+      "has_close_elements",
+      "has_matching_enclosure",
+      "hex_key",
+      "histogram",
+      "how_many_times",
+      "incr_list",
+      "int_to_mini_roman",
+      "intersection",
+      "intersperse",
+      "is_bored",
+      "is_equal_to_sum_even",
+      "is_happy",
+      "is_mask_collision",
+      "is_multiply_prime",
+      "is_nested",
+      "is_palindrome",
+      "is_polygon_clockwise",
+      "is_polygon_convex",
+      "is_prime",
+      "is_simple_power",
+      "is_sorted",
+      "iscube",
+      "largest_divisor",
+      "largest_prime_factor",
+      "largest_smallest_integers",
+      "load_and_update_lib_defs",
+      "longest",
+      "make_a_pile",
+      "make_palindrome",
+      "match_parens",
+      "max_element",
+      "max_fill",
+      "maximum",
+      "mean_absolute_deviation",
+      "median",
+      "merge_integer_bounding_boxes",
+      "minPath",
+      "minSubArraySum",
+      "modp",
+      "monotonic",
+      "move_one_ball",
+      "multiply",
+      "next_smallest",
+      "numerical_letter_grade",
+      "odd_count",
+      "open_cellview_by_type",
+      "open_layout_with_check",
+      "order_by_points",
+      "pairs_sum_to_zero",
+      "parse_music",
+      "parse_nested_parens",
+      "perform_boolean_operation",
+      "place_instances",
+      "pluck",
+      "prime_fib",
+      "prime_length",
+      "process_and_scale_polygon",
+      "prod_signs",
+      "regex_reformat_string",
+      "regex_substitute",
+      "remove_duplicates",
+      "remove_tree_item",
+      "remove_vowels",
+      "replace_instances_with_array",
+      "rescale_to_unit",
+      "resize_and_move_shapes",
+      "reverse_delete",
+      "right_angle_triangle",
+      "rolling_max",
+      "rounded_avg",
+      "run_command_sync",
+      "run_sdl_flow",
+      "safe_delete_libraries",
+      "same_chars",
+      "search",
+      "select_words",
+      "separate_paren_groups",
+      "set_monte_carlo_mode",
+      "setup_and_register_mde_callbacks",
+      "setup_library_technology",
+      "setup_monte_carlo_platform",
+      "simplify",
+      "simplify_polygon",
+      "skjkasdkd",
+      "smallest_change",
+      "smash_instance_advanced",
+      "snap_origin_to_shape",
+      "solution",
+      "solve",
+      "sort_array",
+      "sort_even",
+      "sort_numbers",
+      "sort_third",
+      "sorted_list_sum",
+      "specialFilter",
+      "special_factorial",
+      "split_words",
+      "starts_one_ends",
+      "strange_sort_list",
+      "string_sequence",
+      "string_to_md5",
+      "string_xor",
+      "strlen",
+      "sum_product",
+      "sum_squares",
+      "sum_to_n",
+      "tag_dummy_shapes",
+      "total_match",
+      "trace_objects_and_nets",
+      "tri",
+      "triangle_area",
+      "triples_sum_to_zero",
+      "truncate_number",
+      "unique",
+      "unique_digits",
+      "update_instance_lib_prefix",
+      "update_instance_master",
+      "update_shapes_layer",
+      "upgrade_inno_boundary_text",
+      "valid_date",
+      "validate_netlist_configurations",
+      "vowels_count",
+      "will_it_fly",
+      "words_in_sentence",
+      "words_string",
+      "x_or_y"
+    ],
+    "threshold_doc_level": 0.01,
+    "threshold_match_level": 1,
+    "normalization": "lowercase + whitespace_collapse + strip (word-level n-gram)",
+    "hash_method": "SHA256 first 8 bytes -> uint64",
+    "created_by": "build_blacklist.py (build_all_blacklists)"
+  },
+  "files_scanned": 1,
+  "total_docs": 158,
+  "contaminated_docs": 158,
+  "contamination_rate_pct": 100.0,
+  "total_ngram_hits": 20793,
+  "total_entry_point_hits": 0,
+  "threshold_doc_level_pct": 0.01,
+  "verdict": "CONTAMINATED",
+  "file_results": [
+    {
+      "file": "/nas_train/app.e0031982/code/eda_fastmcp/pyAether-eval/original_dataset/EDA-Eval-PyAether-v20260311.jsonl",
+      "total_docs": 158,
+      "contaminated_docs": 158,
+      "total_ngram_hits": 20793,
+      "total_ep_hits": 0,
+      "doc_results": [
+        {
+          "ngram_hits": 84,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 0,
+          "text_preview": "import pyAether as pyScript\nfrom typing import Optional\n\ndef count_unique_bus_bits(ns: 'pyScript.emyNameSpace', bus_string: str) -> int:\n    \"\"\"\n    Designs a function to calculate the number of uniqu"
+        },
+        {
+          "ngram_hits": 93,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 1,
+          "text_preview": "import pyAether as pyScript\nimport time\n\ndef get_date_from_timestamp(timestamp: int) -> tuple[int, int, int]:\n    \"\"\"\n    Converts an integer Unix timestamp into a tuple containing the year, month, an"
+        },
+        {
+          "ngram_hits": 101,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 2,
+          "text_preview": "import pyAether as pyScript\nimport os\nfrom typing import List\n\ndef find_invalid_paths(paths: List[str]) -> List[str]:\n    \"\"\"\n    Validates a list of directory paths and returns those that are invalid"
+        },
+        {
+          "ngram_hits": 94,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 3,
+          "text_preview": "import pyAether as pyScript\n\ndef apply_geometric_transform_to_box(source_box: pyScript.emyBoxF, translation: pyScript.emyPointF, orientation: str, magnification: float) -> pyScript.emyBoxF:\n    \"\"\"\n  "
+        },
+        {
+          "ngram_hits": 90,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 4,
+          "text_preview": "import pyAether as pyScript\nfrom typing import List, Tuple\n\ndef is_polygon_convex(points: List[Tuple[int, int]]) -> bool:\n    \"\"\"\n    Determines if a polygon, defined by a list of (x, y) coordinates, "
+        },
+        {
+          "ngram_hits": 126,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 5,
+          "text_preview": "import pyAether as pyScript\n\ndef create_via_enclosure(enc_left: int, enc_bottom: int, enc_right: int, enc_top: int):\n    \"\"\"\n    In layout design, the enclosure dimensions of a via are critical parame"
+        },
+        {
+          "ngram_hits": 112,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 6,
+          "text_preview": "import pyAether as ae\nfrom typing import List\n\ndef create_eda_library(library_name: str) -> bool:\n    \"\"\"\n    Creates a new, empty EDA library within the Aether environment.\n\n    This function attempt"
+        },
+        {
+          "ngram_hits": 135,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 7,
+          "text_preview": "import pyAether as ae\nfrom typing import List\n\ndef create_new_cellview(lib_name: str, cell_name: str, view_name: str) -> bool:\n    \"\"\"\n    Creates a new, empty cellview within a specified library.\n\n  "
+        },
+        {
+          "ngram_hits": 146,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 8,
+          "text_preview": "import pyAether as ae\nfrom typing import Optional\n\ndef open_cellview_by_type(lib_name: str, cell_name: str, view_name: str, mode: str) -> Optional['ae.dbObject']:\n    \"\"\"\n    Opens a specific cellview"
+        },
+        {
+          "ngram_hits": 199,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 9,
+          "text_preview": "import pyAether as ae\nfrom typing import Tuple\n\ndef add_instance_to_schematic(target_cv: 'ae.dbCV', master_lib: str, master_cell: str, master_view: str, location: Tuple[float, float]) -> 'ae.dbInst':\n"
+        },
+        {
+          "ngram_hits": 235,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 10,
+          "text_preview": "import pyAether as ae\nfrom typing import Tuple, Dict\n\ndef add_parameterized_instance(target_cv: 'ae.dbCV', master_lib: str, master_cell: str, master_view: str, location: Tuple[float, float], inst_name"
+        },
+        {
+          "ngram_hits": 97,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 11,
+          "text_preview": "import pyAether as ae\nfrom typing import List\n\ndef get_all_library_names() -> List[str]:\n    \"\"\"\n    Retrieves a list of all currently defined library names in the Aether environment.\n\n    This functi"
+        },
+        {
+          "ngram_hits": 142,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 12,
+          "text_preview": "import pyAether as pyScript\nfrom typing import List, Tuple\n\ndef create_schematic_wire(cv: 'pyScript.emyDesign', points: List[Tuple[float, float]]) -> 'pyScript.emyFig':\n    \"\"\"\n    Creates a multi-seg"
+        },
+        {
+          "ngram_hits": 113,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 13,
+          "text_preview": "import pyAether as pyScript\nfrom typing import List, Tuple\n\ndef place_instances(cv: 'pyScript.emyDesign', inst_specs: List[Tuple[str, str, str, float, float]]) -> List['pyScript.emyInst']:\n    \"\"\"\n   "
+        },
+        {
+          "ngram_hits": 38,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 14,
+          "text_preview": "import pyAether as pyScript\n\ndef get_design_object_type(cv: 'pyScript.emyDesign') -> str:\n    \"\"\"\n    Retrieves the internal EDA object type string from a given CellView (Design) object.\n    Ensures t"
+        },
+        {
+          "ngram_hits": 114,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 15,
+          "text_preview": "import pyAether as pyScript\n\ndef get_first_instance_name(cv: 'pyScript.emyDesign') -> str:\n    \"\"\"\n    Retrieves the name of the first instance found in the given CellView.\n\n    This function inspects"
+        },
+        {
+          "ngram_hits": 132,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 16,
+          "text_preview": "import pyAether as pyScript\n\ndef count_specific_instances(lib_name: str, cell_name: str, view_name: str, target_master_cell: str) -> int:\n    \"\"\"\n    Opens a specified CellView and counts the number o"
+        },
+        {
+          "ngram_hits": 80,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 17,
+          "text_preview": "import pyAether as ae\nfrom typing import List\n\ndef safe_delete_libraries(lib_names: List[str]) -> int:\n    \"\"\"\n    Safely deletes a list of libraries from the Aether environment.\n\n    This function it"
+        },
+        {
+          "ngram_hits": 92,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 18,
+          "text_preview": "import pyAether as ae\nfrom typing import List\n\ndef get_libraries_with_prefix(prefix: str) -> List[str]:\n    \"\"\"\n    Retrieves a list of all library names in the current Aether environment that start w"
+        },
+        {
+          "ngram_hits": 164,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 19,
+          "text_preview": "import pyAether as ae\nfrom typing import Tuple\n\ndef create_testbench_with_dut(tb_lib_name: str, tb_cell_name: str, dut_lib: str, dut_cell: str, dut_view: str) -> bool:\n    \"\"\"\n    Automates the creati"
+        },
+        {
+          "ngram_hits": 140,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 20,
+          "text_preview": "import pyAether as ae\nfrom typing import List, Dict, Any\n\ndef batch_place_components(target_cv: 'ae.dbCV', placement_data: List[Dict[str, Any]]) -> List['ae.dbInst']:\n    \"\"\"\n    Batch processes a lis"
+        },
+        {
+          "ngram_hits": 102,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 21,
+          "text_preview": "import pyAether as pyScript\nfrom typing import List\n\ndef get_instances_by_master_cell(cv: 'pyScript.emyDesign', master_cell_name: str) -> List[str]:\n    \"\"\"\n    Scans a schematic cellview and returns "
+        },
+        {
+          "ngram_hits": 100,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 22,
+          "text_preview": "import pyAether as pyScript\nfrom typing import List, Tuple\n\ndef is_polygon_clockwise(points: List[Tuple[int, int]]) -> bool:\n    \"\"\"\n    Determines if a polygon, defined by a list of (x, y) coordinate"
+        },
+        {
+          "ngram_hits": 77,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 23,
+          "text_preview": "import pyAether as pyScript\n\ndef merge_integer_bounding_boxes(box1: 'pyScript.emyBox', box2: 'pyScript.emyBox') -> 'pyScript.emyBox':\n    \"\"\"\n    Calculates the union (merge) of two integer bounding b"
+        },
+        {
+          "ngram_hits": 111,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 24,
+          "text_preview": "import pyAether as pyScript\nfrom typing import List, Tuple\n\ndef find_widest_bus(ns: 'pyScript.emyNameSpace', signals: List[str]) -> Tuple[str, int]:\n    \"\"\"\n    Analyzes a list of signal names and ide"
+        },
+        {
+          "ngram_hits": 95,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 25,
+          "text_preview": "import pyAether as pyScript\nfrom typing import Optional\n\ndef configure_lpp_header(tech: Optional['pyScript.emyTech'], layer_num: int, purpose_num: int, packet_name: str, priority: int) -> 'pyScript.Em"
+        },
+        {
+          "ngram_hits": 76,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 26,
+          "text_preview": "import pyAether as pyScript\nfrom typing import List, Tuple\n\ndef get_bbox_from_points(points: List[Tuple[float, float]]) -> 'pyScript.emyBoxF':\n    \"\"\"\n    Calculates the minimum bounding box that encl"
+        },
+        {
+          "ngram_hits": 101,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 27,
+          "text_preview": "import pyAether as pyScript\n\ndef set_monte_carlo_mode(session: 'pyScript.MdePlatSession', enable: bool) -> bool:\n    \"\"\"\n    Configures the Monte Carlo simulation setting for a given active MDE Platfo"
+        },
+        {
+          "ngram_hits": 146,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 28,
+          "text_preview": "import pyAether as pyScript\nfrom typing import List, Tuple\n\ndef process_and_scale_polygon(raw_points: List[Tuple[float, float]]) -> List[Tuple[float, float]]:\n    \"\"\"\n    Creates a pyAether float poin"
+        },
+        {
+          "ngram_hits": 136,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 29,
+          "text_preview": "import pyAether as pyScript\nfrom typing import List, Tuple\n\ndef create_expanded_rect_array(bbox: Tuple[float, float, float, float], margin: float) -> List[Tuple[float, float]]:\n    \"\"\"\n    Generates a"
+        },
+        {
+          "ngram_hits": 63,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 30,
+          "text_preview": "import pyAether as pyScript\nfrom typing import List, Tuple\n\ndef simplify_polygon(points: List[Tuple[float, float]]) -> List[Tuple[float, float]]:\n    \"\"\"\n    Designs a function to remove redundant ver"
+        },
+        {
+          "ngram_hits": 77,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 31,
+          "text_preview": "import pyAether as pyScript\nfrom typing import List\n\ndef get_clipped_intersections(query_box: 'pyScript.emyBoxF', candidates: List['pyScript.emyBoxF']) -> List['pyScript.emyBoxF']:\n    \"\"\"\n    Filters"
+        },
+        {
+          "ngram_hits": 65,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 32,
+          "text_preview": "import pyAether as pyScript\nfrom typing import List, Tuple\n\ndef calculate_extent_and_area(boxes: List['pyScript.emyBoxF']) -> Tuple['pyScript.emyBoxF', float]:\n    \"\"\"\n    Calculates the global boundi"
+        },
+        {
+          "ngram_hits": 24,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 33,
+          "text_preview": "import pyAether as pyScript\n\ndef calculate_relative_transform(parent_global_tf: 'pyScript.emyTransformF', \n                                 child_global_tf: 'pyScript.emyTransformF') -> 'pyScript.emyT"
+        },
+        {
+          "ngram_hits": 89,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 34,
+          "text_preview": "import pyAether as pyScript\nfrom typing import List, Tuple\n\ndef create_styled_polyline(points: List[Tuple[float, float]], width: int, color_name: str, pattern: str) -> 'pyScript.GuCartPolyLine':\n    \""
+        },
+        {
+          "ngram_hits": 96,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 35,
+          "text_preview": "import pyAether as pyScript\n\ndef config_tran_noise_analysis(stop_time: str, accuracy_level, noise_fmax: str, noise_seed: str):\n    \"\"\"\n    Creates and configures a transient simulation analysis object"
+        },
+        {
+          "ngram_hits": 92,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 36,
+          "text_preview": "import pyAether as pyScript\n\ndef create_query_data(obj: 'pyScript.emyObject', hier_path: 'pyScript.emyHierPath', distance: float) -> 'pyScript.SleQueryData':\n    \"\"\"\n    Wraps an EDA object and its hi"
+        },
+        {
+          "ngram_hits": 69,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 37,
+          "text_preview": "import pyAether as pyScript\n\ndef is_mask_collision(source_ba: 'pyScript.emyBitArray', mask_ba: 'pyScript.emyBitArray') -> bool:\n    \"\"\"\n    Determines if there is any collision (overlap) between two b"
+        },
+        {
+          "ngram_hits": 81,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 38,
+          "text_preview": "import pyAether as pyScript\nfrom typing import List\n\ndef count_signal_segments(length: int, active_indices: List[int]) -> int:\n    \"\"\"\n    Constructs a bit array of a specified length, sets the bits a"
+        },
+        {
+          "ngram_hits": 210,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 39,
+          "text_preview": "import pyAether as pyScript\nfrom typing import List\n\ndef create_selection_mask(mask_size: int, indices_to_set: List[int]) -> 'pyScript.emyBitArray':\n    \"\"\"\n    Creates a pyAether bit array (bitmask) "
+        },
+        {
+          "ngram_hits": 218,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 40,
+          "text_preview": "import pyAether as pyScript\nfrom typing import List, Tuple\n\ndef find_contiguous_segments(scanline_mask: 'pyScript.emyBitArray') -> List[Tuple[int, int]]:\n    \"\"\"\n    Analyzes a bitmask representing a "
+        },
+        {
+          "ngram_hits": 88,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 41,
+          "text_preview": "import pyAether as pyScript\nfrom typing import Tuple\n\ndef check_library_access(ns: 'pyScript.emyNameSpace', lib_name: str, access_mode: str) -> Tuple[bool, str]:\n    \"\"\"\n    Checks if the specified ac"
+        },
+        {
+          "ngram_hits": 55,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 42,
+          "text_preview": "import pyAether as pyScript\n\ndef count_cell_views(lib_name: str, cell_name: str) -> int:\n    \"\"\"\n    Retrieves the number of views contained within a specific cell using the Design Management (DM) sys"
+        },
+        {
+          "ngram_hits": 42,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 43,
+          "text_preview": "import pyAether as pyScript\nfrom typing import Tuple\n\ndef analyze_lib_object(lib_obj: 'pyScript.dmLibObj') -> Tuple[str, int]:\n    \"\"\"\n    Takes a pyAether dmLibObj instance and retrieves its internal"
+        },
+        {
+          "ngram_hits": 108,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 44,
+          "text_preview": "import pyAether as pyScript\nfrom typing import Dict, Any\n\ndef get_view_metadata(lib_name: str, cell_name: str, view_name: str) -> Dict[str, Any]:\n    \"\"\"\n    Retrieves metadata for a specific design v"
+        },
+        {
+          "ngram_hits": 128,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 45,
+          "text_preview": "import pyAether as ae\n\ndef configure_dc_variable_sweep(var_name: str, start: str, stop: str, step: str) -> 'ae.MdeDcAnalysis':\n    \"\"\"\n    Creates and configures a pyAether.MdeDcAnalysis object for a "
+        },
+        {
+          "ngram_hits": 105,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 46,
+          "text_preview": "import pyAether as pyScript\nfrom typing import List, Optional\n\ndef create_center_span_config(center: str, span: str, step_count: str, inclusion: List[str], exclusion: List[str]) -> 'pyScript.MdePlatPa"
+        },
+        {
+          "ngram_hits": 55,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 47,
+          "text_preview": "import pyAether as pyScript\nfrom typing import List\n\ndef change_sweep_precision(config: 'pyScript.MdePlatParamSweepCenterSpan', new_step_mode: 'pyScript.MdePlatSweepStepMode') -> 'pyScript.MdePlatPara"
+        },
+        {
+          "ngram_hits": 104,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 48,
+          "text_preview": "import pyAether as pyScript\nfrom typing import List\n\ndef create_center_span_sweep_config(\n    center_val: str,\n    span_pct: str,\n    num_steps: str,\n    inclusion_list: List[str],\n    exclusion_list:"
+        },
+        {
+          "ngram_hits": 127,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 49,
+          "text_preview": "import pyAether as pyScript\nfrom typing import List, Optional\n\ndef create_sweep_config(start_val: str, stop_val: str, step_count: str, inclusion: List[str], exclusion: List[str]) -> 'pyScript.MdePlatP"
+        },
+        {
+          "ngram_hits": 101,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 50,
+          "text_preview": "import pyAether as pyScript\n\ndef format_verilog_signal(base_name: str, index: int, mode: str) -> str:\n    \"\"\"\n    Generates a formatted Verilog signal name using the pyAether.EmyNtlUtil utility.\n    \n"
+        },
+        {
+          "ngram_hits": 117,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 51,
+          "text_preview": "import pyAether as pyScript\nfrom typing import List, Dict\n\ndef validate_netlist_configurations(configurations: List[Dict[str, object]]) -> Dict[str, str]:\n    \"\"\"\n    Batch validates multiple netlist "
+        },
+        {
+          "ngram_hits": 89,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 52,
+          "text_preview": "import pyAether as pyScript\n\ndef create_donau_policy(job_name: str, queue_name: str, max_jobs: int) -> 'pyScript.MdePlatDonauJobPolicy':\n    \"\"\"\n    Creates and configures a Donau job policy object.\n "
+        },
+        {
+          "ngram_hits": 148,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 53,
+          "text_preview": "import pyAether as pyScript\n\ndef configure_simulation_policy(job_prefix: str, sim_type: str, queue_name: str) -> 'pyScript.MdePlatDonauJobPolicy':\n    \"\"\"\n    Configures a Donau job policy based on si"
+        },
+        {
+          "ngram_hits": 90,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 54,
+          "text_preview": "import pyAether as pyScript\n\ndef create_lsf_policy(job_name: str, queue_name: str, max_jobs: int) -> 'pyScript.MdePlatLSFJobPolicy':\n    \"\"\"\n    Creates and configures an LSF (Load Sharing Facility) j"
+        },
+        {
+          "ngram_hits": 101,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 55,
+          "text_preview": "import pyAether as pyScript\nfrom typing import List\n\ndef enforce_priority_limits(policies: List['pyScript.MdePlatLSFJobPolicy'], min_limit: int) -> int:\n    \"\"\"\n    Batch processes a list of LSF job p"
+        },
+        {
+          "ngram_hits": 74,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 56,
+          "text_preview": "import pyAether as pyScript\n\ndef create_oge_policy(job_name: str, queue_name: str, max_jobs: int) -> 'pyScript.MdePlatOGEJobPolicy':\n    \"\"\"\n    Creates and returns a pyAether OGE (Oracle Grid Engine)"
+        },
+        {
+          "ngram_hits": 167,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 57,
+          "text_preview": "import pyAether as pyScript\nfrom typing import List, Tuple\n\ndef generate_balanced_policies(configs: List[Tuple[str, str, int]]) -> List['pyScript.MdePlatOGEJobPolicy']:\n    \"\"\"\n    Generates a list of"
+        },
+        {
+          "ngram_hits": 62,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 58,
+          "text_preview": "import pyAether as pyScript\n\ndef run_command_sync(cmd: str) -> str:\n    \"\"\"\n    Implement a function to execute an external command synchronously.\n    The function must:\n    1. Start the process with "
+        },
+        {
+          "ngram_hits": 199,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 59,
+          "text_preview": "import pyAether as pyScript\n\ndef config_ac_model_sweep(model_name: str, param_name: str, center: str, span: str, steps: str) -> 'pyScript.MdeAcAnalysis':\n    \"\"\"\n    Creates and configures an AC analy"
+        },
+        {
+          "ngram_hits": 115,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 60,
+          "text_preview": "import pyAether as pyScript\nfrom typing import List\n\ndef has_matching_enclosure(param_list: List['pyScript.emyViaExtEncParam'], \n                           target_left: int, target_bottom: int, \n     "
+        },
+        {
+          "ngram_hits": 141,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 61,
+          "text_preview": "import pyAether as pyScript\nfrom typing import List, Tuple\n\ndef compare_via_enc_versions(old_configs: List[Tuple[int, int, int, int]], \n                             new_configs: List[Tuple[int, int, i"
+        },
+        {
+          "ngram_hits": 86,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 62,
+          "text_preview": "import pyAether as pyScript\n\ndef get_cell_file_type(lib_name: str, cell_name: str, view_name: str) -> str:\n    \"\"\"\n    Retrieves the design management (DM) file object for a specific library, cell, an"
+        },
+        {
+          "ngram_hits": 85,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 63,
+          "text_preview": "import pyAether as pyScript\n\ndef get_first_lib_file_type(lib_name: str) -> str:\n    \"\"\"\n    Retrieves the type of the first file object associated with a given library.\n    \n    This function should:\n"
+        },
+        {
+          "ngram_hits": 93,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 64,
+          "text_preview": "import pyAether as pyScript\n\ndef configure_local_policy(max_jobs: int) -> 'pyScript.MdePlatLocalJobPolicy':\n    \"\"\"\n    Creates and configures a local job execution policy object.\n    \n    The functio"
+        },
+        {
+          "ngram_hits": 143,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 65,
+          "text_preview": "import pyAether as pyScript\nimport math\n\ndef adjust_job_policy(current_cpu_load: float, user_limit: int) -> 'pyScript.MdePlatLocalJobPolicy':\n    \"\"\"\n    Creates a default job policy and dynamically a"
+        },
+        {
+          "ngram_hits": 84,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 66,
+          "text_preview": "import pyAether as pyScript\nfrom typing import List\n\ndef create_sweep_config(inclusion_points: List[str], exclusion_points: List[str]) -> 'pyScript.MdePlatParamSweepAddSpecificPoints':\n    \"\"\"\n    Cre"
+        },
+        {
+          "ngram_hits": 60,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 67,
+          "text_preview": "import pyAether as pyScript\nfrom typing import Tuple, Any\n\ndef create_cartoon_box_from_points(p1: Tuple[float, float], p2: Tuple[float, float]) -> Any:\n    \"\"\"\n    Creates a rectangular cartoon box de"
+        },
+        {
+          "ngram_hits": 108,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 68,
+          "text_preview": "import pyAether as pyScript\nfrom typing import List, Tuple, Any\n\ndef create_poly_line_cartoon(points: List[Tuple[float, float]], layer_num: int, purpose_num: int = None) -> Any:\n    \"\"\"\n    Creates a "
+        },
+        {
+          "ngram_hits": 84,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 69,
+          "text_preview": "import pyAether as pyScript\nfrom typing import List, Tuple\n\ndef create_polygon_cartoon(points: List[Tuple[float, float]], layer_num: int, purpose_num: int) -> 'pyScript.GuCartPolygon':\n    \"\"\"\n    Cre"
+        },
+        {
+          "ngram_hits": 84,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 70,
+          "text_preview": "import pyAether as pyScript\nfrom typing import List, Union\n\ndef batch_format_engineering(values: List[Union[float, str]]) -> List[str]:\n    \"\"\"\n    Converts a list of numerical values (provided as flo"
+        },
+        {
+          "ngram_hits": 121,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 71,
+          "text_preview": "import pyAether as pyScript\nfrom typing import List, Dict, Any\n\ndef create_mde_output_objects(configs: List[Dict[str, Any]]) -> List['pyScript.MdeOutput']:\n    \"\"\"\n    Constructs a list of simulation "
+        },
+        {
+          "ngram_hits": 55,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 72,
+          "text_preview": "import pyAether as pyScript\n\ndef create_corner_expression(name: str, expression: str) -> 'pyScript.MdeSpeOutput':\n    \"\"\"\n    Creates a pyAether.MdeSpeOutput object specifically configured for Corner "
+        },
+        {
+          "ngram_hits": 94,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 73,
+          "text_preview": "import pyAether as pyScript\n\ndef create_wrapped_cstring_list(input_str: str) -> 'pyScript.CStringList':\n    \"\"\"\n    Creates a pyAether.CStringList containing a single CString element based on the inpu"
+        },
+        {
+          "ngram_hits": 135,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 74,
+          "text_preview": "import pyAether as pyScript\nfrom typing import List, Dict\n\ndef batch_create_sorted_lpps(configs: List[Dict[str, int]]) -> List['pyScript.EmyLPPHeader']:\n    \"\"\"\n    Creates a batch of LPP header objec"
+        },
+        {
+          "ngram_hits": 168,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 75,
+          "text_preview": "import pyAether as pyScript\nfrom typing import Optional\n\ndef setup_monte_carlo_platform(lib_name: str, cell_name: str, schem_view: str, plat_view: str) -> Optional['pyScript.MdePlatSession']:\n    \"\"\"\n"
+        },
+        {
+          "ngram_hits": 70,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 76,
+          "text_preview": "import pyAether as pyScript\n\ndef clean_up_view(lib_name: str, cell_name: str, view_name: str) -> bool:\n    \"\"\"\n    Deletes a specific view from the design management system.\n    \n    This function fir"
+        },
+        {
+          "ngram_hits": 101,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 77,
+          "text_preview": "import pyAether as pyScript\n\ndef get_dm_hierarchy_types(lib_name: str, cell_name: str, view_name: str) -> dict:\n    \"\"\"\n    Retrieves the Design Management (DM) object types for a specific library, ce"
+        },
+        {
+          "ngram_hits": 118,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 78,
+          "text_preview": "import pyAether as pyScript\nfrom typing import List, Dict, Optional\n\ndef find_instances_batch(design: 'pyScript.emyDesign', instance_names: List[str]) -> Dict[str, Optional['pyScript.emyInst']]:\n    \""
+        },
+        {
+          "ngram_hits": 127,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 79,
+          "text_preview": "import pyAether as pyScript\nfrom typing import List, Tuple, Any\n\ndef compute_polygon_boolean_op(\n    cv: 'pyScript.emyDesign',\n    op: str,\n    polys_a: List[List[Tuple[float, float]]],\n    polys_b: L"
+        },
+        {
+          "ngram_hits": 105,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 80,
+          "text_preview": "import pyAether as pyScript\n\ndef get_view_storage_path(lib_name: str, cell_name: str, view_name: str) -> str:\n    \"\"\"\n    Retrieves the physical file system read path for a specific design view object"
+        },
+        {
+          "ngram_hits": 163,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 81,
+          "text_preview": "import pyAether as pyScript\nfrom typing import Optional, Tuple, Union, Any\n\ndef get_dm_object_info(lib_name: str, cell_name: Optional[str] = None, view_name: Optional[str] = None) -> Union[Tuple[str, "
+        },
+        {
+          "ngram_hits": 142,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 82,
+          "text_preview": "import pyAether as pyScript\nfrom typing import Optional, List, Any\n\ndef find_instance_extended(design: Any, name: str, find_vector_parent: bool = False) -> Optional[List[Any]]:\n    \"\"\"\n    Implement a"
+        },
+        {
+          "ngram_hits": 107,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 83,
+          "text_preview": "import pyAether as pyScript\n\ndef regex_reformat_string(pattern: str, source_text: str, template: str) -> str:\n    \"\"\"\n    Uses pyAether's PCRE (Perl Compatible Regular Expressions) APIs to perform a r"
+        },
+        {
+          "ngram_hits": 92,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 84,
+          "text_preview": "import pyAether as pyScript\nfrom typing import List, Tuple\n\ndef get_polygon_intersection(poly1: List[Tuple[float, float]], poly2: List[Tuple[float, float]]) -> List[List[Tuple[float, float]]]:\n    \"\"\""
+        },
+        {
+          "ngram_hits": 123,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 85,
+          "text_preview": "import pyAether as pyScript\nfrom typing import List, Tuple\n\ndef create_custom_symbol_pin(cv: 'pyScript.emyDesign', pin_name: str, direction: str, points: List[Tuple[float, float]]) -> 'pyScript.emyFig"
+        },
+        {
+          "ngram_hits": 79,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 86,
+          "text_preview": "import pyAether as pyScript\n\ndef get_formatted_design_name(lib_name: str, cell_name: str, view_name: str, separator: str) -> str:\n    \"\"\"\n    Constructs a formatted design identifier string from libra"
+        },
+        {
+          "ngram_hits": 167,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 87,
+          "text_preview": "import pyAether as pyScript\nfrom typing import List, Tuple\n\ndef convert_wire_geometry_to_style(\n    pre_pts: List[Tuple[float, float]],\n    center_pts: List[Tuple[float, float]],\n    next_pts: List[Tu"
+        },
+        {
+          "ngram_hits": 116,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 88,
+          "text_preview": "import pyAether as pyScript\nfrom typing import List\n\ndef filter_signals(pattern: str, signal_list: List[str], anchored: bool = False) -> List[str]:\n    \"\"\"\n    Filters a list of signal names based on "
+        },
+        {
+          "ngram_hits": 105,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 89,
+          "text_preview": "import pyAether as pyScript\n\ndef create_and_convert_polygon(cv: 'pyScript.dbCellView', layer: str, coordinates: list[tuple[float, float]]) -> 'pyScript.emyShape':\n    \"\"\"\n    Creates a polygon on the "
+        },
+        {
+          "ngram_hits": 96,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 90,
+          "text_preview": "import pyAether as pyScript\n\ndef create_physical_pin(net: 'pyScript.emyNet', fig: 'pyScript.emyFig', pin_name: str, term: 'pyScript.emyTerm') -> 'pyScript.emyPin':\n    \"\"\"\n    Creates a physical pin o"
+        },
+        {
+          "ngram_hits": 115,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 91,
+          "text_preview": "import pyAether as pyScript\n\ndef resize_and_move_shapes(figures: list, expand_by: float, new_layer: str) -> tuple:\n    \"\"\"\n    Wraps the pyAether.dbResize API to resize a list of layout figures and mo"
+        },
+        {
+          "ngram_hits": 104,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 92,
+          "text_preview": "import pyAether as pyScript\n\ndef update_instance_master(header: 'pyScript.emyInstHeader', new_lib: str, new_cell: str, new_view: str, force_replace: bool = False) -> bool:\n    \"\"\"\n    Updates the mast"
+        },
+        {
+          "ngram_hits": 109,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 93,
+          "text_preview": "import pyAether as pyScript\n\ndef perform_boolean_operation(cv: 'pyAether.emyDesign', operation: str, layer: str, shapes: list) -> tuple:\n    \"\"\"\n    Performs a boolean operation (OR, AND, XOR) on a sp"
+        },
+        {
+          "ngram_hits": 108,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 94,
+          "text_preview": "import pyAether as pyScript\nfrom typing import List, Tuple\n\ndef count_intersection_polygons(target_points: List[Tuple[int, int]], chopper_points: List[Tuple[int, int]]) -> int:\n    \"\"\"\n    Calculates "
+        },
+        {
+          "ngram_hits": 107,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 95,
+          "text_preview": "import pyAether as pyScript\n\ndef regex_substitute(target_str: str, pattern: str, replace_str: str, index: int = 0) -> str:\n    \"\"\"\n    Performs a regular expression substitution on a string using the "
+        },
+        {
+          "ngram_hits": 56,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 96,
+          "text_preview": "import pyAether as pyScript\n\ndef remove_tree_item(tree: object, item: object) -> bool:\n    \"\"\"\n    Removes a specified item from a tree structure.\n    The item must be a direct child of the tree for t"
+        },
+        {
+          "ngram_hits": 79,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 97,
+          "text_preview": "import pyAether as pyScript\nfrom typing import List, Any\n\ndef delete_design_figures(figures: List[Any]) -> bool:\n    \"\"\"\n    Deletes a list of specified figure objects from the design database.\n\n    T"
+        },
+        {
+          "ngram_hits": 140,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 98,
+          "text_preview": "import pyAether as pyScript\nfrom typing import List, Tuple, Any\n\ndef expand_polygon_shape(cv: 'pyScript.emyDesign', points: List[Tuple[float, float]], \n                         left: float = 0.0, bott"
+        },
+        {
+          "ngram_hits": 82,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 99,
+          "text_preview": "import pyAether as pyScript\n\ndef get_hierarchical_net_name(top_design: 'pyScript.emyDesign', hier_net_path: str) -> str:\n    \"\"\"\n    Wraps the pyAether API to find the current net name in a top-level "
+        },
+        {
+          "ngram_hits": 115,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 100,
+          "text_preview": "import pyAether as pyScript\nfrom typing import List, Tuple\n\ndef count_scaled_segments(old_coords: List[Tuple[int, int]], new_coords: List[Tuple[int, int]]) -> int:\n    \"\"\"\n    Calculates the number of"
+        },
+        {
+          "ngram_hits": 137,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 101,
+          "text_preview": "import pyAether as pyScript\n\ndef extract_abutting_shapes(cv: 'pyScript.emyDesign', layer_a: str, layer_b: str, result_layer: str) -> bool:\n    \"\"\"\n    Uses the pyAether Geometry Operation API (GOA) to"
+        },
+        {
+          "ngram_hits": 119,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 102,
+          "text_preview": "import pyAether as ae\n\ndef add_highlight_rect(lib_name: str, cell_name: str, view_name: str, coords: tuple, color_index: int):\n    \"\"\"\n    Initializes the Aether environment, opens a design, and adds "
+        },
+        {
+          "ngram_hits": 119,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 103,
+          "text_preview": "import pyAether as pyScript\n\ndef auto_connect_path(cv, points):\n    \"\"\"\n    Automatically connects paths found in two specified regions within a cellview.\n\n    The function identifies path segments wi"
+        },
+        {
+          "ngram_hits": 440,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 104,
+          "text_preview": "import pyAether\n\ndef create_buffer_schematic(design, pdk_lib_name=\"reference_pdk\"):\n    \"\"\"\n    Populates the provided design object with a specific buffer schematic topology.\n    \n    This function i"
+        },
+        {
+          "ngram_hits": 247,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 105,
+          "text_preview": "import pyAether\n\ndef create_buffer_symbol(design):\n    \"\"\"\n    Create a Buffer's symbol view (Symbol View) in the given emyDesign object.\n    \n    This function needs to perform the following operatio"
+        },
+        {
+          "ngram_hits": 65,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 106,
+          "text_preview": "def check_and_update_design(cv):\n    \"\"\"\n    Performs a design check on the given cellview. \n    \n    The function performs the following steps:\n    1. Retrieves check information using dbSeCheckDesig"
+        },
+        {
+          "ngram_hits": 139,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 107,
+          "text_preview": "def create_layout_with_rect(lib_name: str, cell_name: str, tech_lib: str, layer: str, bbox: tuple):\n    \"\"\"\n    Create a new library, open a layout view, draw a rectangle, and save the design.\n\n    Th"
+        },
+        {
+          "ngram_hits": 111,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 108,
+          "text_preview": "import pyAether as pyScript\n\ndef configure_cell_cdf(lib_name: str, cell_name: str):\n    \"\"\"\n    Create and configure the Component Description Format (CDF) for a specified cell.\n\n    The function shou"
+        },
+        {
+          "ngram_hits": 168,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 109,
+          "text_preview": "import pyAether as ae\n\ndef find_design_objects(cv, object_type, layer=None, purpose=\"drawing\"):\n    \"\"\"\n    Queries the design database for specific objects (shapes, instances, or vias) within a given"
+        },
+        {
+          "ngram_hits": 247,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 110,
+          "text_preview": "def create_via_demonstration(cv, layer1, layer2, constraint_group):\n    \"\"\"\n    Creates specific geometric patterns (rectangles) on the given cellview and generates vias \n    connecting them using thr"
+        },
+        {
+          "ngram_hits": 188,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 111,
+          "text_preview": "import pyAether as pyScript\n\ndef create_layout_with_rect(lib_name: str, cell_name: str, layer_name: str, purpose_name: str, box_coords: tuple) -> bool:\n    \"\"\"\n    Create a new library and a layout vi"
+        },
+        {
+          "ngram_hits": 105,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 112,
+          "text_preview": "import pyAether as ae\n\ndef create_populated_fig_group(cv, group_name, layer):\n    \"\"\"\n    Create a figure group, add a rectangle and a polygon to it.\n\n    1. Create a rectangle with bbox (0, 0, 1, 1) "
+        },
+        {
+          "ngram_hits": 126,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 113,
+          "text_preview": "import pyAether as pyScript\n\ndef create_and_find_shapes(cv, layer_name):\n    \"\"\"\n    Creates a rectangle and a polygon on the specified layer, then uses dbFind to retrieve their bounding boxes.\n\n    T"
+        },
+        {
+          "ngram_hits": 233,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 114,
+          "text_preview": "import os\nimport pyAether as ae\n\ndef create_complex_form():\n    \"\"\"\n    Create a complex AppForm using pyAether Qt APIs with the following specifications:\n    \n    1.  **Radio Field ('radio')**:\n     "
+        },
+        {
+          "ngram_hits": 152,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 115,
+          "text_preview": "import pyAether as pyScript\n\ndef create_and_enter_subcell(lib_name: str, top_cell: str, sub_cell: str) -> str:\n    \"\"\"\n    Initializes the Aether environment in '-adv' mode and opens the specified top"
+        },
+        {
+          "ngram_hits": 122,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 116,
+          "text_preview": "import pyAether as ae\n\ndef create_highlight_marker(cv, layer, bbox):\n    \"\"\"\n    Create a highlight set on the specified design and add a rectangle marker to it.\n\n    The function should perform the f"
+        },
+        {
+          "ngram_hits": 283,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 117,
+          "text_preview": "import pyAether\n\ndef create_inverter_schematic(lib_name: str, cell_name: str):\n    \"\"\"\n    Creates a CMOS inverter schematic in the specified library and cell using pyAether APIs.\n\n    The function mu"
+        },
+        {
+          "ngram_hits": 346,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 118,
+          "text_preview": "import pyAether\n\ndef create_inverter_schematic(design):\n    \"\"\"\n    Create an inverter schematic in the given design object.\n\n    The following needs to be implemented:\n    1. Get the Top Block. Creat"
+        },
+        {
+          "ngram_hits": 308,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 119,
+          "text_preview": "import pyAether\n\n# Pre-defined constants for layer and purpose numbers\nLAYNUM_PIN_SYM = 200\nLAYNUM_LINE_SYM = 201\nLAYNUM_SELBOX_SYM = 202\nLAYNUM_RECT_SYM = 203\nEVAL_TEXT_PURSNUM = 204\nPURSNUM = 205\n\nd"
+        },
+        {
+          "ngram_hits": 216,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 120,
+          "text_preview": "import pyAether as ae\nimport os\nimport sys\n\ndef create_inverter_symbol(lib_name: str, cell_name: str, view_name: str = \"symbol\"):\n    \"\"\"\n    Creates a standard inverter symbol in the specified librar"
+        },
+        {
+          "ngram_hits": 177,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 121,
+          "text_preview": "import pyAether as ae\n\ndef open_layout_with_check(lib_name: str, cell_name: str):\n    \"\"\"\n    Ensures a library exists, then searches through the database hierarchy to find and open a specific 'layout"
+        },
+        {
+          "ngram_hits": 260,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 122,
+          "text_preview": "def create_lvsft_symbol(design):\n    \"\"\"\n    Populates the given design (symbol view) with the graphics and connectivity for a Level Shifter.\n\n    The function performs the following steps on the top "
+        },
+        {
+          "ngram_hits": 144,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 123,
+          "text_preview": "import pyAether\nimport pyAether as ae\n\ndef create_level_shifter_schematic(lib_name: str, cell_name: str, ref_lib: str = \"reference_pdk\") -> None:\n    \"\"\"\n    Create a Level Shifter schematic in the sp"
+        },
+        {
+          "ngram_hits": 145,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 124,
+          "text_preview": "import pyAether as ae\n\ndef setup_and_register_mde_callbacks():\n    \"\"\"\n    Defines a comprehensive set of MDE (Mission Design Environment) event callback functions \n    and registers them using `pyAet"
+        },
+        {
+          "ngram_hits": 150,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 125,
+          "text_preview": "import os\nimport pyAether as ae\n\ndef configure_and_run_simulation(lib_name: str, cell_name: str, state_view: str, output_name: str, output_expr: str):\n    \"\"\"\n    Configures an MDE simulation session "
+        },
+        {
+          "ngram_hits": 155,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 126,
+          "text_preview": "import pyAether as ae\n\ndef create_custom_menu_with_callback(menu_name: str, menu_title: str, item_name: str, item_text: str, callback_msg: str):\n    \"\"\"\n    Create a custom menu containing a single me"
+        },
+        {
+          "ngram_hits": 281,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 127,
+          "text_preview": "import pyAether\n\ndef create_nand_symbol(design):\n    \"\"\"\n    Draws a NAND2 gate symbol on the provided design object.\n    \n    The function performs the following tasks:\n    1. Gets or creates the top"
+        },
+        {
+          "ngram_hits": 155,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 128,
+          "text_preview": "import pyAether\n\ndef create_or_gate_schematic(lib_name: str, cell_name: str):\n    \"\"\"\n    Creates a schematic view for a logical OR gate in the specified library and cell.\n    \n    This function initi"
+        },
+        {
+          "ngram_hits": 249,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 129,
+          "text_preview": "import pyAether\n\ndef create_or_gate_symbol(design):\n    \"\"\"\n    Draws an OR gate symbol into the provided emyDesign object.\n\n    The function performs the following tasks on the design's top block (cr"
+        },
+        {
+          "ngram_hits": 271,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 130,
+          "text_preview": "import pyAether as ae\n\ndef create_or5a_schematic(lib_name: str, cell_name: str):\n    \"\"\"\n    Creates a schematic view for a 5-input OR gate in the specified library and cell.\n    \n    The function mus"
+        },
+        {
+          "ngram_hits": 259,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 131,
+          "text_preview": "import pyAether as ae\n\ndef connect_orthogonal_paths(cv, path1, path2, via_constraint_group=\"foundry\"):\n    \"\"\"\n    Connects two orthogonal paths (one vertical, one horizontal) that belong to the same "
+        },
+        {
+          "ngram_hits": 138,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 132,
+          "text_preview": "import pyAether as ae\n\ndef update_shapes_layer(shapes: list, target_layer: str, target_purpose: str) -> None:\n    \"\"\"\n    Updates the layer and purpose of a list of shape objects to the specified valu"
+        },
+        {
+          "ngram_hits": 170,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 133,
+          "text_preview": "import pyAether as ae\n\ndef replace_instances_with_array(cv, instances, rows, cols, row_pitch, col_pitch, orient=\"R0\"):\n    \"\"\"\n    Replaces a list of existing instances with a single array instance in"
+        },
+        {
+          "ngram_hits": 116,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 134,
+          "text_preview": "def bind_instances_by_name(sch_cv, lay_cv, sch_inst_name, lay_inst_name):\n    \"\"\"\n    Finds a specific instance in the schematic view and a specific instance in the layout view\n    by their names, and"
+        },
+        {
+          "ngram_hits": 115,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 135,
+          "text_preview": "import pyAether as pyScript\n\ndef smash_instance_advanced(obj, level, smash_pcell=False, smash_via=False):\n    \"\"\"\n    Smash (flatten) a given object (instance or via) to a specified hierarchy level wi"
+        },
+        {
+          "ngram_hits": 141,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 136,
+          "text_preview": "def setup_library_technology(lib_name, tech_lib_name):\n    \"\"\"\n    Creates a new library with a specified technology library attached to it, and then retrieves details for verification.\n\n    This func"
+        },
+        {
+          "ngram_hits": 75,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 137,
+          "text_preview": "def load_and_update_lib_defs(lib_defs_path: str) -> bool:\n    \"\"\"\n    Sets the current library definition file to the specified path and updates the internal library list.\n\n    This function performs "
+        },
+        {
+          "ngram_hits": 161,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 138,
+          "text_preview": "def count_eval_text_via_traversal(top_design, layer_name, purpose_name):\n    \"\"\"\n    Uses the pyAether traversal callback mechanism to count the number of 'EvalText' objects\n    on a specific layer an"
+        },
+        {
+          "ngram_hits": 198,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 139,
+          "text_preview": "import pyAether as ae\n\ndef create_merged_blockage(cv, layer1: str, layer2: str, out_layer: str, size_val: float) -> float:\n    \"\"\"\n    Generate a blockage layer using pyAether's GOA (Geometric Operati"
+        },
+        {
+          "ngram_hits": 171,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 140,
+          "text_preview": "import pyAether as ae\n\ndef create_and_map_sdl_instances(sch_cv, lay_cv, ref_lib, ref_cell, inst_name):\n    \"\"\"\n    Creates corresponding instances in the given Schematic and Layout CellViews and estab"
+        },
+        {
+          "ngram_hits": 188,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 141,
+          "text_preview": "import pyAether as ae\n\ndef create_inverter_layout(cv, x, y):\n    \"\"\"\n    Create a parameterized inverter layout in the given cellview at the specified (x, y) origin.\n\n    The layout consists of:\n    1"
+        },
+        {
+          "ngram_hits": 105,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 142,
+          "text_preview": "import pyAether as ae\n\ndef snap_origin_to_shape(cv):\n    \"\"\"\n    Adjusts the layout origin based on the position of a specific shape layer and fits the view.\n\n    The function iterates through all sha"
+        },
+        {
+          "ngram_hits": 156,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 143,
+          "text_preview": "import pyAether as ae\n\ndef tag_dummy_shapes(lib_name: str, cell_name: str) -> int:\n    \"\"\"\n    Opens the 'layout' view of the specified library and cell, flattens the hierarchy,\n    and tags specific "
+        },
+        {
+          "ngram_hits": 92,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 144,
+          "text_preview": "import pyAether as ae\nimport re\n\ndef convert_blockages_to_boundaries(cv: ae.emyDesign) -> int:\n    \"\"\"\n    Convert all blockages in the given cellview to boundary shapes (Rect or Polygon).\n\n    The co"
+        },
+        {
+          "ngram_hits": 218,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 145,
+          "text_preview": "import pyAether as ae\nimport re\n\ndef get_device_classification(lib_name=\"TECHLIB\", process_name=None):\n    \"\"\"\n    Traverses all cells in the specified library and classifies them into different devic"
+        },
+        {
+          "ngram_hits": 183,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 146,
+          "text_preview": "def upgrade_inno_boundary_text(cv, obj):\n    \"\"\"\n    Automatically upgrades text labels or associated rectangles with the 'InnoBndy' property.\n    \n    Description:\n    Checks the incoming object `obj"
+        },
+        {
+          "ngram_hits": 160,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 147,
+          "text_preview": "def update_instance_lib_prefix(lib, cell, view, viewType, old_prefix, new_prefix):\n    \"\"\"\n    Updates the library name prefix for instances in a specified Cell View.\n\n    This function checks if the "
+        },
+        {
+          "ngram_hits": 80,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 148,
+          "text_preview": "import pyAether as pyScript\n\ndef get_figures_in_rectangular_region(cv, point1, point2):\n    \"\"\"\n    Retrieves all figure objects located within a rectangular region defined by two diagonal points.\n\n  "
+        },
+        {
+          "ngram_hits": 105,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 149,
+          "text_preview": "import pyAether as ae\n\ndef run_sdl_flow(lib_name: str, cell_name: str):\n    \"\"\"\n    Executes the SDL (Schematic Driven Layout) automation flow for a given cell.\n\n    The automation sequence is as foll"
+        },
+        {
+          "ngram_hits": 350,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 150,
+          "text_preview": "import pyAether as ae\n\ndef create_nand_schematic(cv):\n    \"\"\"\n    Creates a 2-input NAND gate schematic in the provided CellView using 'TECHLIB'.\n    \n    The schematic consists of:\n    - 2 PMOS trans"
+        },
+        {
+          "ngram_hits": 159,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 151,
+          "text_preview": "import pyAether as ae\n\ndef trace_objects_and_nets(lib_name: str, cell_name: str, view_name: str, layer_name: str, net_name_str: str, color: str) -> tuple[int, int]:\n    \"\"\"\n    Initializes the Aether "
+        },
+        {
+          "ngram_hits": 97,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 152,
+          "text_preview": "import pyAether as pyScript\n\ndef create_highlight_polygon(highlight_set, points_list):\n    \"\"\"\n    Create a polygon highlight shape in the given highlight set design using a list of coordinates.\n\n    "
+        },
+        {
+          "ngram_hits": 99,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 153,
+          "text_preview": "def create_highlight_polyline(hilit_set, points):\n    \"\"\"\n    Creates a polyline highlight shape in the given highlight set using a list of coordinates.\n\n    This function serves as a wrapper to simpl"
+        },
+        {
+          "ngram_hits": 103,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 154,
+          "text_preview": "import pyAether as pyScript\n\ndef get_mouse_position_after_move(da, target_x, target_y):\n    \"\"\"\n    Simulates moving the mouse to a specific coordinate (target_x, target_y) \n    within the given Draw "
+        },
+        {
+          "ngram_hits": 115,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 155,
+          "text_preview": "import pyAether as pyScript\n\ndef create_and_merge_rects(cv, layer: str, purpose: str, boxes: list):\n    \"\"\"\n    Creates multiple rectangles on a specified layer and purpose within a cellview,\n    and "
+        },
+        {
+          "ngram_hits": 141,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 156,
+          "text_preview": "import pyAether as ae\n\ndef copy_specific_views(src_lib: str, src_cell: str, dst_lib: str, dst_cell: str) -> bool:\n    \"\"\"\n    Copies a cell from a source library to a destination library with a new na"
+        },
+        {
+          "ngram_hits": 143,
+          "entry_point_hits": [],
+          "contaminated": true,
+          "doc_index": 157,
+          "text_preview": "import pyAether as pyScript\n\ndef get_snapped_points(inst, points, shape_type):\n    \"\"\"\n    Calculates the snapped coordinates for a list of points relative to a specific instance and shape type.\n\n    "
+        }
+      ]
+    }
+  ]
+}

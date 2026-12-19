@@ -1,0 +1,13 @@
+I am Yang Liu, a researcher working on LLM agents for hardware/EDA flows; you can find my work at https://foamliu.github.io/.
+
+I have been reading your MLIR paper, and the idea of one multi-level IR with extensible dialects—instead of a fixed abstraction stack—is close to a problem I keep running into: making an agent reason across RTL and netlist representations, where each layer has its own invariants.
+
+Three questions:
+1. How do you choose dialect granularity and pass boundaries in practice? Does finer-grained dialect separation mainly reduce compile time, or does it genuinely enlarge the optimization space—and do you have a measured trade-off?
+2. For polyhedral/loop-nest lowering, at which level do you keep affine constraints: a dedicated dialect, or lowered into generic SSA? And where do equivalence checks across lowering stages most often break?
+3. When the downstream consumer only needs textual code, does keeping the full IR hierarchy still pay off, or is a thin AST usually enough?
+
+Thank you for any pointers.
+
+Best regards,
+Yang Liu

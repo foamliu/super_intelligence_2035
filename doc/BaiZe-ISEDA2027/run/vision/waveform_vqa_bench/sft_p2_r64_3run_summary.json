@@ -1,0 +1,31 @@
+{
+  "model": "Qwen3.5-2B+sft_p2_r64_adapter",
+  "n_runs": 3,
+  "n_questions": 120,
+  "run_accuracies": [
+    0.5333,
+    0.85,
+    0.5333
+  ],
+  "mean_accuracy": 0.6389,
+  "std_accuracy": 0.1828,
+  "mean_pass_rate": 0.6165,
+  "cheat_rate": 0.0,
+  "by_level": {
+    "L1": {
+      "correct": 15,
+      "total": 39,
+      "acc": 0.3846
+    },
+    "L2": {
+      "correct": 20,
+      "total": 35,
+      "acc": 0.5714
+    },
+    "L3": {
+      "correct": 22,
+      "total": 39,
+      "acc": 0.5641
+    }
+  }
+}

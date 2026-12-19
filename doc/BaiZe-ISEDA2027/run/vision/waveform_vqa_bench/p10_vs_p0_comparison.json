@@ -1,0 +1,11 @@
+{
+  "p0_mean": 0.7194,
+  "p10_mean": 0.775,
+  "delta": 0.0556,
+  "mcnemar_b": 41,
+  "mcnemar_c": 14,
+  "mcnemar_p": 0.000355,
+  "significant": true,
+  "common_questions": 113,
+  "cheat_rate": 0.0
+}

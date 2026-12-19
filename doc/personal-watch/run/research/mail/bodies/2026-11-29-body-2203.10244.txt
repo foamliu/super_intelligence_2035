@@ -1,0 +1,14 @@
+Dear Ahmed Masry,
+
+My name is Yang Liu, and I work on LLM agents for EDA workflows (homepage: https://foamliu.github.io/). I read ChartQA while studying how our agents read plots and waveform images in chip-design documents. The split between 9.6K human-written and 23.1K summary-derived questions is what caught my attention: it makes the difference between "a human asking about visual features" and "a question generated from the underlying data" visible in the benchmark itself.
+
+Three questions:
+
+1. In your error analysis, how much of the remaining gap comes from locating the right visual element (axis, legend, bar) versus doing the arithmetic? Is there a measurable way to separate the two?
+2. Your models receive both visual features and the chart's data table. During evaluation, does the table ever make a question answerable without reading the image? If so, how do you flag or filter those cases?
+3. Which chart types or question forms stayed hardest, and did human accuracy drop on the same items?
+
+We need to decide whether a waveform-reading task should expose the underlying numeric data or only the image, and how to report that difference honestly.
+
+Best regards,
+Yang Liu

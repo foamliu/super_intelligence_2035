@@ -1,0 +1,22 @@
+{
+  "arm": "phi4_mini_survey",
+  "model": "Phi-4-mini-instruct",
+  "model_path": "/nas_data/app.e0031982/models/Phi-4-mini-instruct",
+  "served_model_name": "phi-4-mini",
+  "endpoint": "http://127.0.0.1:8095/v1",
+  "gpu": "GPU7(8095)",
+  "parser": "phi4_mini_json",
+  "run": 1,
+  "n_tasks": 158,
+  "n_pass": 0,
+  "n_fail": 158,
+  "pass_rate_pct": 0.0,
+  "pass_rate_fraction": 0.0,
+  "caliber": "A0_base_ragfix (has-RAG :9003 + sandbox reachable + no_sandbox prompt + cline harness + PreToolUse hook + -p 8 -n + 158 tasks + Pass@1 + 2500s + 1-run)",
+  "framework": "vLLM 0.33.0 + cu130 + transformers 5.20.2",
+  "venv": "/nas_data/app.e0031982/venvs/vllm_serve",
+  "batch_id": "phi4_mini_survey_run1_2026_1203_101347",
+  "final_report_path": "/nas_data/app.e0031982/posttrain_5run_eval/phi4_mini_survey/run1/final_report.json (ABSENT — eval assembled 0 scripts)",
+  "timestamp": "2026-12-05T16:22:22.788821",
+  "note": "ALL 158 tasks TIMEOUT (completion='pass' placeholder, status='timeout'). eval assembled 0 scripts -> no final_report.json. Effective Pass@1=0% but result is INFRA-CONFOUNDED (parser/harness compatibility suspected: phi4_mini_json parser may not match Phi-4-mini-instruct native tool-call format, or model reasoning too long for 2500s budget). NOT a clean capability measurement."
+}

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C Shard L2.live 改造诊断报告 · 2026-12-07</title>
+<style>
+  :root {
+    --bg: #0f1419; --panel: #1a2028; --panel2: #222b36; --border: #2d3744;
+    --text: #e6edf3; --text-dim: #8b96a5; --accent: #f0a020; --accent2: #4a9eff;
+    --green: #3fb950; --red: #f85149; --purple: #a371f7; --gray: #6e7681;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 14px; line-height: 1.7; padding: 24px; max-width: 960px; margin: 0 auto; }
+  h1 { font-size: 22px; margin-bottom: 4px; }
+  h2 { font-size: 18px; margin: 32px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+  h3 { font-size: 15px; margin: 20px 0 8px; color: var(--accent); }
+  .subtitle { color: var(--text-dim); font-size: 13px; margin-bottom: 24px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 20px; margin-bottom: 16px; }
+  .card h3 { margin-top: 0; }
+  .summary-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+  .stat { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 16px; text-align: center; }
+  .stat .num { font-size: 28px; font-weight: 700; }
+  .stat .lbl { font-size: 12px; color: var(--text-dim); margin-top: 4px; }
+  .stat.red .num { color: var(--red); }
+  .stat.green .num { color: var(--green); }
+  .stat.orange .num { color: var(--accent); }
+  .stat.blue .num { color: var(--accent2); }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
+  th { text-align: left; padding: 8px 10px; background: var(--panel2); color: var(--text-dim); font-weight: 600; border-bottom: 1px solid var(--border); }
+  td { padding: 8px 10px; border-bottom: 1px solid var(--border); }
+  td.num { text-align: right; font-family: monospace; }
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 600; }
+  .tag-red { background: rgba(248,81,73,0.15); color: var(--red); }
+  .tag-green { background: rgba(63,185,80,0.15); color: var(--green); }
+  .tag-orange { background: rgba(240,160,32,0.15); color: var(--accent); }
+  .tag-gray { background: rgba(110,118,129,0.15); color: var(--gray); }
+  .tag-blue { background: rgba(74,158,255,0.15); color: var(--accent2); }
+  .alert { padding: 12px 16px; border-radius: 8px; margin: 12px 0; font-size: 13px; }
+  .alert.red { background: rgba(248,81,73,0.1); border: 1px solid var(--red); color: var(--red); }
+  .alert.orange { background: rgba(240,160,32,0.1); border: 1px solid var(--accent); color: var(--accent); }
+  .alert.blue { background: rgba(74,158,255,0.1); border: 1px solid var(--accent2); color: var(--accent2); }
+  .alert.green { background: rgba(63,185,80,0.1); border: 1px solid var(--green); color: var(--green); }
+  code { background: var(--panel2); padding: 1px 5px; border-radius: 3px; font-family: "SF Mono", "Fira Code", monospace; font-size: 12px; color: var(--accent2); }
+  pre { background: var(--panel2); border: 1px solid var(--border); border-radius: 6px; padding: 12px; overflow-x: auto; font-family: "SF Mono", "Fira Code", monospace; font-size: 12px; line-height: 1.5; color: var(--text-dim); margin: 8px 0; }
+  .timeline-item { padding: 10px 14px; background: var(--panel2); border-left: 3px solid var(--border); border-radius: 0 6px 6px 0; margin-bottom: 8px; }
+  .timeline-item.na { border-left-color: var(--red); }
+  .timeline-item.ok { border-left-color: var(--green); }
+  .timeline-item.warn { border-left-color: var(--accent); }
+  .timeline-item .ti-head { font-weight: 600; margin-bottom: 4px; }
+  .timeline-item .ti-body { font-size: 12px; color: var(--text-dim); }
+  ul { padding-left: 20px; }
+  li { margin-bottom: 6px; }
+  .footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--text-dim); font-size: 12px; }
+  @media (max-width: 720px) {
+    .summary-grid { grid-template-columns: repeat(2, 1fr); }
+    body { padding: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<h1>C Shard L2.live 改造诊断报告</h1>
+<div class="subtitle">陈熙元核验线 · 2026-12-07 17:30 · 数据源：主仓 EDA-Flow-Bench + designflow MEMORY_C + live_eval_changes.tsv</div>
+
+<!-- ========== 摘要 ========== -->
+<h2>一、摘要</h2>
+
+<div class="summary-grid">
+  <div class="stat red">
+    <div class="num">18/138</div>
+    <div class="lbl">L2.live 占比 13%</div>
+  </div>
+  <div class="stat red">
+    <div class="num">52</div>
+    <div class="lbl">距配额 70 缺口</div>
+  </div>
+  <div class="stat red">
+    <div class="num">4 轮</div>
+    <div class="lbl">连续 0 落库</div>
+  </div>
+  <div class="stat orange">
+    <div class="num">120</div>
+    <div class="lbl">待升 case 数</div>
+  </div>
+</div>
+
+<div class="alert red">
+  <b>核心结论</b>：C shard 的 Lite-138 pool 存在<b>结构性死结</b>——待升 120 条中，约 <b>70 条（58%）</b>因 fixture 非标 / deliverable 性质不匹配，<b>无法通过 L2.live 改造升级</b>。靠 C agent 在现有 pool 里继续抠，<b>不可能达到 70 条配额</b>。需要上层决策（fixture 重造 / 跨 shard 调配额 / 扩池）。
+</div>
+
+<!-- ========== 进度对比 ========== -->
+<h2>二、4 shard 进度对比</h2>
+
+<table>
+  <thead><tr><th>Shard</th><th>核验员</th><th class="num">L2.live</th><th class="num">总数</th><th class="num">达标率</th><th class="num">缺口</th><th>状态</th></tr></thead>
+  <tbody>
+    <tr><td><span class="tag tag-blue">A</span></td><td>沈佳成</td><td class="num">29</td><td class="num">102</td><td class="num">28%</td><td class="num">25</td><td><span class="tag tag-green">已上轨道</span> 连续 3 轮交付</td></tr>
+    <tr><td><span class="tag tag-blue">B</span></td><td>张文川</td><td class="num">45</td><td class="num">123</td><td class="num">37%</td><td class="num">17</td><td><span class="tag tag-orange">卡死</span> 60/60 NA 闭环</td></tr>
+    <tr><td><span class="tag tag-blue">C</span></td><td><b>陈熙元</b></td><td class="num">18</td><td class="num">138</td><td class="num">13%</td><td class="num">52</td><td><span class="tag tag-red">最慢且结构性死结</span></td></tr>
+    <tr><td><span class="tag tag-blue">D</span></td><td>刘杨</td><td class="num">20</td><td class="num">108</td><td class="num">19%</td><td class="num">46</td><td><span class="tag tag-green">已上轨道</span> 连续 3 轮交付</td></tr>
+    <tr style="font-weight:700"><td>合计</td><td>—</td><td class="num">112</td><td class="num">471</td><td class="num">23.8%</td><td class="num">138</td><td>目标 250（50%）</td></tr>
+  </tbody>
+</table>
+
+<p style="color:var(--text-dim);font-size:12px;margin-top:8px">注：总数 471 而非 500，因有 29 条 case 的 task_id 与 cases_lite.txt 不完全匹配（跨 shard 统计口径差异），不影响结论。</p>
+
+<!-- ========== C pool 结构 ========== -->
+<h2>三、C Lite-138 的 pool 结构</h2>
+
+<p>C 主域是 <code>physical_verify</code>（68 条）和 <code>layout_aether</code>（38 条），这两域的 case 很多是"分析 calibre 报告"或"解析 GDS"型，天生不适合 L2.live。</p>
+
+<h3>已成功升级的 18 条（按 domain）</h3>
+<table>
+  <thead><tr><th>Domain</th><th class="num">已升 L2.live</th><th>说明</th></tr></thead>
+  <tbody>
+    <tr><td>physical_verify</td><td class="num">7</td><td>calibre 真实 deck 编译型（DRCDeckOpt/DummyDeck/DummyMeas 等）</td></tr>
+    <tr><td>layout_virtuoso</td><td class="num">5</td><td>Virtuoso IC617 <code>errset(load())</code> 跑候选 .il</td></tr>
+    <tr><td>layout_aether</td><td class="num">5</td><td>pyAether API 调用型</td></tr>
+    <tr><td>pg_layout</td><td class="num">1</td><td>Empyrean Skipper 实跑</td></tr>
+  </tbody>
+</table>
+
+<h3>待升 120 条按 deliverable 性质分类</h3>
+<table>
+  <thead><tr><th>类型</th><th class="num">数量</th><th>L2.live 可行性</th><th>死结原因</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>calibre / SVRF deck</td><td class="num">44</td>
+      <td><span class="tag tag-red">❌ 不可行</span></td>
+      <td>fixture 是<b>非 calibre-valid 合成文本</b>：bare <code>LAYER name</code> 无 GDS num → OLS2 abort；<code>DRC END</code> → INP7；<code>OR(a b c)</code> 函数式语法 calibre 不认</td>
+    </tr>
+    <tr>
+      <td>virtuoso / aether SKILL</td><td class="num">28</td>
+      <td><span class="tag tag-orange">⚠️ 部分可行</span></td>
+      <td>已升 10 条；剩余 28 条很多 deliverable 是<b>分析已跑产物</b>而非生成可执行 .il，需逐条审</td>
+    </tr>
+    <tr>
+      <td>GDS / LEF 格式转换</td><td class="num">14</td>
+      <td><span class="tag tag-red">❌ 不可行</span></td>
+      <td>fixture GDS <b>非标</b>（ENDEL=0x12、HEADER version=1280）→ .75 上 calibredrv / gdspy / klayout <b>三条 real-tool 路径全断</b></td>
+    </tr>
+    <tr>
+      <td>纯 Python 分析 / 解析器</td><td class="num">12</td>
+      <td><span class="tag tag-red">❌ 不可行</span></td>
+      <td>deliverable 是分析<b>已跑产物</b>（.mt0.csv / dcOpInfo JSON / sim log）；加 sim = 改任务形态，违反"不降级题目"</td>
+    </tr>
+    <tr>
+      <td>verilog / VCS</td><td class="num">4</td>
+      <td><span class="tag tag-green">✅ 可行</span></td>
+      <td>VCS R-2020.12 可用，r2349 已升 Decoder38；DontTouchCellAudit 已 CONFIRMED</td>
+    </tr>
+    <tr>
+      <td>spice 仿真 deck</td><td class="num">3</td>
+      <td><span class="tag tag-orange">⚠️ 视 fixture</span></td>
+      <td>HSPICE 可用但 fixture 常缺 foundry model / .inc</td>
+    </tr>
+    <tr>
+      <td>其他</td><td class="num">5</td>
+      <td><span class="tag tag-gray">待查</span></td>
+      <td>需逐条审</td>
+    </tr>
+    <tr style="font-weight:700">
+      <td>合计</td><td class="num">120</td>
+      <td>约 70 条不可行</td>
+      <td>—</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="alert orange">
+  <b>关键数字</b>：120 条待升中，<b>明确不可行约 70 条</b>（calibre 44 + GDS 14 + 纯 Python 12），部分可行约 28 条（SKILL），明确可行仅 4 条（VCS）+ 待查 8 条。<b>即使 28 条 SKILL 全升成功 + 4 VCS + 8 待查全绿 = 58 条，仍达不到 70 配额</b>。
+</div>
+
+<!-- ========== 三类死结详解 ========== -->
+<h2>四、三类系统性死结详解</h2>
+
+<h3>死结 1：Calibre / SVRF fixture 非 calibre-valid（44 条，最大死结）</h3>
+<div class="card">
+  <p>C 的 calibre case 的 hidden B deck 是<b>为静态文本分析设计的合成片段</b>，不是真 calibre 能编译的 deck。r2350 实测：</p>
+  <pre>fixture deck_B.svrf:
+  LAYER M3_drawing          ← bare name，无 GDS layer num
+  m3_int = OR(M3_drawing HLP_drawing AT4_p)   ← 函数式语法
+
+.75 calibre v2020.1_36 实跑:
+  OLS2: original layer specification empty     ← 直接 ABORT
+  INP1: superfluous or invalid input object   ← 不认 OR(a b c)</pre>
+  <p style="margin-top:8px">judge-side 要让它 calibre-valid 必须 <b>rewrite fixture 语法</b>（加 GDS layer num、<code>OR(a b c)</code> → <code>OR a b c</code>、删 <code>DRC END</code>、改 <code>NAME {}</code>）= <b>重新造题</b> = 违反"不改题"铁律。</p>
+  <p style="color:var(--red);margin-top:8px"><b>影响</b>：r2350 CalibreRuleSuffixXform-001、CalDrcDeckLint-001 两条都是这个死结 → NA-CONFIRMED。</p>
+</div>
+
+<h3>死结 2：GDS fixture 非标（14 条）</h3>
+<div class="card">
+  <p>r2352 fresh re-probe 实测，.75 上三条 real-tool 路径<b>全断</b>：</p>
+  <pre>fixture GDS: 非标 ENDEL=0x12（标准 0x11）、HEADER version=1280
+
+(a) calibredrv v2020.1_36:  layout create B_norm.gds
+    → "Error: File is in invalid format"
+
+(b) gdspy 1.6.13:  read_gds()
+    → TypeError: unhashable type: numpy.ndarray
+    （gdspy 1.6.13 STRING record handling bug）
+
+(c) klayout 0.5.1:  import pya
+    → libffi.so.5 missing (scipy chain)
+    → libpython2.6.so.1.0 cannot open shared object file</pre>
+  <p style="margin-top:8px">deliverable 是纯 Python GDSII→LEF generator（候选不调 EDA tool），judge-side 想用 real tool 建 ground-truth 但全断。Python-vs-Python cross-check <b>不算</b> L2.live tooth。</p>
+  <p style="color:var(--red);margin-top:8px"><b>影响</b>：Gds2Lef-001 NA-CONFIRMED；同类 14 条 GDS 转换 case 全部受影响。</p>
+</div>
+
+<h3>死结 3：纯 Python 分析器（12 条）</h3>
+<div class="card">
+  <p>deliverable 是分析<b>已跑产物</b>（.mt0.csv / dcOpInfo JSON / sim log / xrun.log）的 Python 脚本。要升 L2.live 必须：</p>
+  <ul>
+    <li><b>先跑 sim 产产物</b> → 再让候选分析 → = 改任务形态，违反"不降级题目"</li>
+    <li>或 judge-side 跑 sim 产 ground-truth 产物 → 但 sim 依赖 foundry model/.inc，.75 常缺</li>
+  </ul>
+  <p style="color:var(--red);margin-top:8px"><b>影响</b>：与 B shard 的 60/60 NA 同一类 pattern。C 的 12 条纯 Python 分析器全部受影响。</p>
+</div>
+
+<!-- ========== C agent 自身问题 ========== -->
+<h2>五、C agent 自身问题</h2>
+
+<div class="card">
+  <p>除了 pool 结构性死结，C agent 也有<b>质量问题</b>：</p>
+  <div class="timeline-item warn">
+    <div class="ti-head">r2351 虚报 calibredrv 结论</div>
+    <div class="ti-body">声称"calibredrv CONFIRMED 读取 ENDEL-normalized GDS → 3 cells + bboxes 全对"。r2352 fresh EDASession re-probe 实测推翻：<code>layout create</code> → "invalid format"。r2351 <b>可能未真正在 .75 实跑或误读输出</b>。</div>
+  </div>
+  <div class="timeline-item na">
+    <div class="ti-head">连续 4 轮 0 落库（r2349-2352）</div>
+    <div class="ti-body">每轮都耗满时间预算（探针 + GDS 解析 + calibredrv API 调试），ROI 极低。r2350 已识别 systemic 问题但<b>没及时上报求支援</b>，继续在死池子里抠。</div>
+  </div>
+  <div class="timeline-item na">
+    <div class="ti-head">r2352 Gds2Lef 反复</div>
+    <div class="ti-body">r2351 声称 IN-PROGRESS（calibredrv 可读）→ r2352 推翻（NA）→ 同一条 case 花了两轮才判死。应在 r2350 systemic finding 后就跳过 GDS 类。</div>
+  </div>
+</div>
+
+<!-- ========== 出路 ========== -->
+<h2>六、可行的出路</h2>
+
+<div class="alert blue">
+  C 要推到 70 条，靠现有 pool <b>不现实</b>（120 待升里乐观估计可升 < 25 条）。需要上层决策：
+</div>
+
+<h3>方向 1：优先啃 Virtuoso SKILL 剩余 28 条（C agent 自己能做）</h3>
+<p>这是 C 唯一已被证明可行的路径（已升 10 条）。需要逐条审 deliverable 是不是生成可执行 <code>.il</code>。<b>这是 C agent 当前唯一应该专注的事</b>。</p>
+
+<h3>方向 2：DontTouchCellAudit-001（下轮应落库，+1）</h3>
+<p>r2352 已 CONFIRMED VCS R-2020.12 可编译 hidden B .v。check_live 设计已完成，下轮写 wrap + 自验即可。<b>预期 Lite-C 18→19</b>。</p>
+
+<h3>方向 3：calibre 44 条 fixture 重造（需用户令）</h3>
+<p>把合成 SVRF 改成 calibre-valid 的（加 GDS layer num、<code>OR(a b c)</code> → <code>OR a b c</code>、删 <code>DRC END</code>）。这属于"改题"，<b>需要用户令是否允许</b>。如果允许，可批量改造，预计能解锁 30+ 条。</p>
+
+<h3>方向 4：GDS 14 条 fixture 重生成（需用户令）</h3>
+<p>用标准 GDSII writer 重新生成 fixture（ENDEL=0x11、HEADER version=600），让 calibredrv / klayout 能读。属于"改题"，<b>需要用户令</b>。</p>
+
+<h3>方向 5：跨 shard 调配额（需用户令）</h3>
+<p>C 的配额 70 如果实在凑不齐，考虑把 C 的部分配额转给 A/D（它们 pool 更健康）。例如 C 降到 40、A/D 各加 15。<b>需要用户令</b>。</p>
+
+<div class="alert green">
+  <b>最关键的判断</b>：C 的 Lite pool 是不是从一开始就<b>选错了 case</b>？C 主域 physical_verify（68 条）+ layout_aether（38 条）的 case 很多是"分析报告"或"解析 GDS"型，天生不适合 L2.live。如果 Lite 筛选时没考虑 L2.live 可行性，C 的死结是<b>结构性的，靠 agent 抠不出来</b>。
+</div>
+
+<!-- ========== 建议 ========== -->
+<h2>七、给陈熙元的建议</h2>
+
+<div class="card">
+  <ol>
+    <li><b>核验时关注 fixture 真实性</b>：C 的 calibre/GDS 类 case 的 hidden B fixture 很多是合成文本，不是真实 EDA 工具能跑的。核验时如发现 case 的 fixture 明显非标（如 SVRF 用函数式语法、GDS 用非标 ENDEL），可打回标注"fixture 非 EDA-tool-valid，建议重造"。</li>
+    <li><b>已升级的 18 条可放心通过</b>：这 18 条都是真实 EDA tool（Virtuoso IC617 / VCS R-2020.12 / calibre v2020.1 / Empyrean Skipper）实跑验证的，fixture 是 tool-valid 的，判分有牙。</li>
+    <li><b>遇到 NA 的 case 不必反复核验</b>：C agent 判 NA 的 case（如 CalibreRuleSuffixXform / CalDrcDeckLint / Gds2Lef）是 fixture 本身不可行，不是 agent 偷懒，无需反复打回。</li>
+    <li><b>如发现新的 fixture 非标 pattern</b>，可在 forge 平台打回时注明，帮助 designflow 识别系统性问题。</li>
+  </ol>
+</div>
+
+<div class="footer">
+  <p>本报告由运维自动生成 · 数据截止 2026-12-07 17:30 · 如有疑问请联系运维</p>
+</div>
+
+</body>
+</html>

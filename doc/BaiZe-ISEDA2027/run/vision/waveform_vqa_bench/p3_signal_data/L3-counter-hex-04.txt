@@ -1,0 +1,26 @@
+Signal clk (digital, transitions):
+  0.00 -> 1
+  1.25 -> 0
+  2.50 -> 1
+  3.75 -> 0
+  5.01 -> 1
+  6.26 -> 0
+  7.51 -> 1
+  8.76 -> 0
+  10.00 -> 1
+
+Signal q0 (digital, transitions):
+  0.00 -> 0
+  2.50 -> 1
+  5.01 -> 0
+  7.51 -> 1
+  10.00 -> 0
+
+Signal q1 (digital, transitions):
+  0.00 -> 0
+  5.01 -> 1
+  10.00 -> 0
+
+Signal q2 (digital, transitions):
+  0.00 -> 0
+  10.00 -> 1

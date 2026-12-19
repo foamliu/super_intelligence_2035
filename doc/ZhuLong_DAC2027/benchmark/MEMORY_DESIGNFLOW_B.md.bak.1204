@@ -1,0 +1,319 @@
+WAITING: 0
+
+-> r1822 0-case 池枯竭验证轮 (fresh-check 方法论自纠错 + 全扫描确认无 fresh substantive B-spice 候选). 接 r1821 结论「mc5-19 fresh 8 候选已全深读(2 消费 6 thin/parked), mc>=20 池枯竭, 下轮建议跑新 .75 scan(20261205+) 或降 mc<5 重筛」. 本轮验证: eda_flow open_session, .75 最新 scan 仍 20261203_130235(无 20261205+ 新 scan). 降 mc 全扫: hfhds201(.75 本地, 可靠可达) spice-keyword top50(mc435-1627) + hfeg0pkn001-006(remote, r1814 确认 pkn005 ~9s 可达) spice-keyword top40(mc610-1508). fresh 校验方法论自纠错(重要): 首版 slugs 并集 build 仅 strip .messages.json 后缀, 漏了 ledger 中 .messages.archive.json 后缀条目 + 一处 slug 前缀 typo(178 vs 179), 导致 i1k7x/1wvdl/ybu94/6dmno 误判 FRESH. 误判后果: claim/mark 操作误覆盖 i1k7x 行(status case→parked, i1k7x 实为 r1403 真实 case CdlInstReportGen-001!) + ybu94 note 覆盖 + bogus 6dmno typo 条目. 立即 git checkout HEAD -- trace_ledger_B.tsv 全量恢复(git diff 清零, 无损坏落盘). 修正后 slugs 集同时 strip .messages.json/.messages.archive.json(5544 normalized slugs). 纠正后 fresh-check 重跑全扫描集: 仅 2 条 truly-fresh(q4w1s/qb11s, 均 e0029308 Auto_Check.py tkinter GUI 族, 已 r1741 parked 于 .messages.archive.json 后缀条目, 首版漏匹配). 即全扫描 90 候选中 0 条 truly-fresh substantive B-spice. 逐条归类: e0029308 GUI 族(q4w1s/qb11s/ybu94/e9m7f/mymt8/hyep6, hspice kw 来自工具调用 context 非 sim, GUI/queue 逻辑非 portable spice artifact, r1398/r1418/r1741 parked); 1wvdl(e02141 sentaurus TCAD deck examples doc-study thin); i1k7x(e0048306 skill-invoke getVersion thin, 已 r1403 case); 6dmno(t0003117 已 scout_1108+wrong-type_1112 双 parked, 且 NFS-purged dir inaccessible); 余 voyt3/js4n1/mg24q/g5fp7 等 LVS/GDS/aether/verilog 主导= C/D shard 域. 结论(同 r1819/r1821, 本轮纠正方法论后更强证据): summary.tsv(20261203) B-spice 池彻底枯竭, 无 fresh substantive 候选. 0 新 case, 0 新 DEBT. 台账无变更(全量 git restore, git diff 清零). 下轮建议: ①等 20261205+ 新 .75 scan ②降 mc<3 重筛(预期 yield 更 thin) ③放宽 B-spice 关键词到 netlist/schematic 主导的 analog 设计 session ④重审 parked mc>=20 是否有 re-caseable. 体积: TASK只读/MEMORY+1行. 并行工作流维持收口: DEDUP 82/82 · LIVE-NL 472/471 · AUDIT-SELF 124/124 · CONTRACT P3 19/19.
+
+-> r1821 ... · 已归档(原文见 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1822 体积治理节2). 1-case 造题闭环 GOLD EDA-Eval-DesignFlow-VcoRingPvtComplianceProduce-001 (cases/B +1
+
+-> r1820 ... · 已归档(原文见 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1822 体积治理节2). 1-case 造题闭环 GOLD EDA-Eval-DesignFlow-OcsaNetlistPairAuditProduce-001 (cases/B +1
+
+-> r1819 ... · 已归档(原文见 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1822 体积治理节2). 0-case 池刷新轮 (mc5-20 fresh 扫描 + 自纠错). 接 r1818 结论「20261203 scan B-spice 池枯竭, 下轮跑新 
+
+-> r1818 ... · 已归档(原文见 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1822 体积治理节). 0-case 验证轮 (DEBT 清算 + 池体检). 接 r1817 DEBT「AgingSimMatrixProgressProduce-001 仍 bro
+
+-> r1817 ... · 已归档(原文见 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1822 体积治理节). 1-case 修复闭环 GOLD EDA-Eval-DesignFlow-AgingCrossStagePairCompareProduce-001 (case
+
+-> r1816 ... · 已归档(原文见 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1822 体积治理节). 1-case 造题闭环 GOLD EDA-Eval-DesignFlow-SolidoRndMisLockProduce-001 (cases/B +1, ch
+
+-> r1814 ... · 已归档(原文见 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1822 体积治理节). 0-case 选料轮 (pool 扫描 + accessibility 诊断 + 0crjn deepread). 用修正排除集(4-shard 台账并集 55
+
+-> r1813 ... · 已归档(原文见 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1822 体积治理节). 1-case 造题闭环 GOLD EDA-Eval-DesignFlow-NetlistGlobalDiffProduce-001 (cases/B +1, s
+
+DEDUP: B total=82 · done=82 · RETIRE_ONE=39 · SUBTASK_KEEP=43 · KEEP_BOTH=0 （case_dedup_verdict_B.tsv 全裁决收口）
+LIVE-NL: B review=472/471 · REQ=34(done 34) · OPT=0 · NA=438 · L2.live 0→34 （non-lite 实跑评估改造全收口, live_eval_review_nonlite_B.tsv）
+
+-> r1812 ... · 已归档(原文见 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1813 体积治理节). fCompareProduce-001 (cases/B +1, characterization [L0,L1] 14cond,
+
+-> r1811 ... · 已归档(原文见 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1813 体积治理节). gnoseProduce-001 (cases/B +1, spice_sim [L0,L1] 14cond, .75 eda_f
+
+-> r1810 ... · 已归档(原文见 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1813 体积治理节). bmitProduce-001 (cases/B +1, spice_sim [L0,L1] 12cond, .75 eda_fl
+
+
+-> r1809 ... · 已归档(原文见 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1813 体积治理节). gDutProduce-001 (cases/B +1, characterization [L0,L1] 12cond, .75
+
+-> r1808 ... · 已归档(原文见 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1813 体积治理节). ow open_session, summary.tsv(20261203_130235) 筛 spice 关键词 120 候选 
+
+-> r1807 ... · 已归档(原文见 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1813 体积治理节). SweepMt0ParseProduce-001 (cases/B +1, spice_sim [L0,L1] 14cond, .
+
+-> r1806 ... · 已归档(原文见 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1813 体积治理节). arseProduce-001 (cases/B +1, spice_sim [L0,L1] 13cond, 兑现 r1805 D
+
+-> r1805 ... · 已归档(原文见 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1813 体积治理节). e_r1629 池 392 条扣台账已动 → untouched 312, 扣 yfaqu(AutoDebug弱族,parked 
+
+AUDIT-SELF: B 自查 124/124(B-owned lite500 全审完,含2 cross_shard=126/126) · S1=0 S2=3(均修后OK) S3=47(均修后OK) OK=77(含24条S3/§1.7/stale观察不修) · 修 42 条 · 报告 case_review_domains/task_desc_audit/task_desc_audit_B.md
+
+CONTRACT: P1=0/0(B无pilot) · P2=66 L2.live 已声明(另有 95 layer=L2 stale 待 P2 check_live 扩展) · P3=19/19 missing-metadata.judge_layers 已对账(reconcile 完结, B 全 736/753 case 已声明 metadata.judge_layers; 分布 [L0,L1]=667 / [L0,L1,L2.live]=66 / [L1]=1 / 缺=0)
+📦 体积：TASK=只读 / MEMORY=38045B(归档 r1813-r1821 原文搬 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1822 节)
+
+
+
+-> r1804 ... · 已归档(原文见 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1813 体积治理节). race_ledger --shard B next 仅 dump 2022 session 排除表, 全 shard top 候
+
+-> r1803 ... · 已归档(原文见 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1804 体积治理节). 复核轮 (AUDIT-SELF 收口复核: 本轮先尝试造题主线 eda_flow open_session+.75 summary.tsv(...
+-> r1803 ... · 已归档(原文见 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1804 体积治理节). 0-case AUDIT-SELF 收口末批 (第 42 批 4 条完结 B-owned lite500 审计: WtmPatternDir...
+-> r1799 ... · 已归档(原文见 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1804 体积治理节). 0-case AUDIT-SELF 轮 (第 38 批 3 条: SwitchTbGen S3→修后OK补anchor+CLI+输出spec...
+
+-> r1798 ... · 已归档(原文见 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1804 体积治理节). 0-case AUDIT-SELF 轮 (第 37 批 3 条: SpRcAlterGen OK(victorq@hfeg0plg96 se...
+
+-> r1796 ... · 已归档(原文见 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1804 体积治理节). 0-case AUDIT-SELF 轮 (第 35 批 3 条: SiInpTokenRm S3→修后OK补anchor+CLI+交付+防硬...
+-> r1795 ... · 已归档(原文见 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1804 体积治理节). 0-case AUDIT-SELF 轮 (第 34 批 3 条: SpGen OK(tongni@hfeg0pkn003 session 2...
+-> r1794 ... · 已归档(原文见 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1804 体积治理节). 0-case AUDIT-SELF 轮 (第 33 批 3 条: RcurrDirClassify S3→修后OK补anchor背景行(e0...
+-> r1793 ... · 已归档(原文见 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1804 体积治理节). 0-case AUDIT-SELF 轮 (第 32 批 3 条: PostsimToggleDiag OK(easont@hfhds207 ...
+-> r1792 ... · 已归档(原文见 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1804 体积治理节). 0-case AUDIT-SELF 轮 (第 31 批 3 条: SimExpl OK含judge_layers=None stale(kl...
+-> r1791 ... · 已归档(原文见 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1804 体积治理节). 0-case AUDIT-SELF 轮 (第 30 批 3 条: PwlStimTransform OK含§1.7旧题+judge_laye...
+-> r1789 ... · 已归档(原文见 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1804 体积治理节). 0-case AUDIT-SELF 轮 (第 28 批 3 条: PFDdeadZone OK(wnyu@hfeg0plg06强verbat...
+-> r1790 ... · 已归档(原文见 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1804 体积治理节). 0-case AUDIT-SELF 轮 (第 29 批 3 条: SpiceTbGen OK(wzj@hfeg0pkn002强verbati...
+
+-> r1788 ... · 已归档(原文见 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1804 体积治理节). 0-case AUDIT-SELF 轮 (第 27 批 3 条: NetlistModSummary OK含metadata.layer s...
+
+-> r1802 ... · 已归档(原文见 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1804 体积治理节). 0-case AUDIT-SELF 收口补审轮 (第 41 批 3 条: TscodecompTbVerify OK含minor观察(dsg...
+
+-> r1801 ... · 已归档(原文见 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1804 体积治理节). 0-case AUDIT-SELF 轮 (第 40 批 3 条: SubcktInstParamInj S3→修后OK补anchor+CLI...
+-> r1800 ... · 已归档(原文见 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1804 体积治理节). 0-case AUDIT-SELF 轮 (第 39 批 3 条: TzqlatLocate S3→修后OK补anchor+CLI+out.j...
+
+-> r1787 ... · 已归档(原文见 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1804 体积治理节). 0-case AUDIT-SELF 轮 (第 26 批 3 条: ModelLibVerDiff OK(e0024852@hfeg0plg7...
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+→ r1786 ... · 已归档(原文见 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1788 体积治理节).
+→ r1785 ... · 已归档(原文见 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1788 体积治理节).
+→ r1784 ... · 已归档(原文见 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1788 体积治理节).
+→ r1783 ... · 已归档(原文见 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1788 体积治理节).
+→ r1782 ... · 已归档(原文见 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1788 体积治理节).
+→ r1781 ... · 已归档(原文见 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1788 体积治理节).
+→ r1780 ... · 已归档(原文见 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1788 体积治理节).
+→ r1779 ... · 已归档(原文见 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1788 体积治理节).
+→ r1778 ... · 已归档(原文见 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1788 体积治理节).
+→ r1777 ... · 已归档(原文见 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1788 体积治理节).
+→ r1776 ... · 已归档(原文见 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1788 体积治理节).
+→ r1775 ... · 已归档(原文见 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1788 体积治理节).
+→ r1774 ... · 已归档(原文见 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1788 体积治理节).
+-> r1773 0-case AUDIT-SELF 轮 (第 22 批 3 条: FineSimWorkflowRunner OK / FsdbPulseFilter OK含judge_layers=None观察转live_eval / FsdbScopeSignalLocate S3→修后OK). 累计 66/123, 修 17 条. 原文见 case_review_domains/task_desc_audit/task_desc_audit_B.md 批次22 节 + ARCHIVE r1773 节.
+
+-> r1772 0-case AUDIT-SELF 轮 (第 21 批 3 条: DelayChainEdgeMeas OK / DQSEHFlagNoEffectDiag S3→修后OK / FinesimMatrixrunAgent OK含S3观察不修). 累计 63/123, 修 16 条. 原文见 case_review_domains/task_desc_audit/task_desc_audit_B.md 批次21 节 + ARCHIVE r1772 节.
+
+-> r1771 0-case AUDIT-SELF 轮 (第 20 批 3 条: LoadModeOpTruncDiag S2→修后OK / LpfAnomalyDetect OK / LvlshftBsubDiag OK含S3观察不修). 累计 60/123, 修 15 条. 原文见 case_review_domains/task_desc_audit/task_desc_audit_B.md 批次20 节 + ARCHIVE r1773 体积治理节.
+
+-> r1770 0-case AUDIT-SELF 轮 (第 19 批 3 条: DelayCornerIdent S3→修后OK / InvTripDelay OK / LisMeasExtract OK含S3观察不修). 累计 57/123, 修 14 条. 原文见 case_review_domains/task_desc_audit/task_desc_audit_B.md 批次19 节 + ARCHIVE r1773 体积治理节.
+
+→ r1769 1-case 造题轮 2r5hm GOLD EsdPwrClampTbProduce-001 (cases/B +1, spice_sim [L0,L1,L2.live] 17cond, .75 真跑 HSPICE) · 已归档(原文见 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1771 体积治理节).
+
+→ r1768 1-case 造题轮 pqfpc GOLD VdlEqShftDecodeProduce-001 (cases/B +1, spice_sim [L0,L1] 14cond, 兑现 r1767 DEBT) · 已归档(原文见 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1771 体积治理节).
+
+→ r1767 0-case DEBT=1 深读轮 pqfpc GOLD VdlEqShftDecode (造题留 r1768, 已兑现) · 已归档(原文见 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1771 体积治理节).
+
+→ r1766 1-case 造题轮 vtg8g GOLD SpiceDeckDepTreeParse-001 (cases/B +1, spice_sim [L0,L1] 14cond) · 已归档(原文见 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1771 体积治理节).
+📋 **AUDIT-SELF 通知**（2026-12-03 运维通知）：shard C 完成 Lite-500 4 domain 126 case 任务描述审计（S1×2/S2×7/S3×22/OK×95，问题率 7%）。请 B 参照方法论自查 B shard Lite-500 case（123 条）。方法论文档 `EDA-Flow-Bench/case_review_domains/task_desc_audit/task_desc_audit_methodology_for_ABD.md`，详见任务书顶部「📋 2026-12-03 运维通知」块。心跳 `AUDIT-SELF: B 自查 <n>/123`。
+
+→ r1765 0-case AUDIT-SELF 轮 (第 18 批 3 条: CmlPvtAcReport S3→修后OK补anchor背景行(lvyy@10.129.2.13/session 3123n/网表level-1 stand-in reframe披露,仅改prompt+metadata,L2.live真跑HSPICE未退化) / CTLEAC OK(alenxu强锚点+check真跑FineSim on hidden B+通用harness跨输入护栏核心未预喂;附注judge_layers=None转live_eval工作流,与CtleAcChar同trace不同子任务转dedup) / Ddr6RptCmdExtract OK(verbatim用户原话+e0017484@hfeg0plg08强锚点+LIVE-NA诚实披露命令已在.rpt.die0文本报告原trace亦未跑EDA+解析规则作spec非答案+hidden B跨训练组护栏)). 累计 54/123, S1+S2=2/54(均修后OK), 修 13 条. 原文见 case_review_domains/task_desc_audit/task_desc_audit_B.md 批次18 节.
+→ r1764 0-case AUDIT-SELF 轮 (第 17 批 3 条: CdlBulkSanitize OK含S3观察(U0 verbatim怀疑句faithful非预喂,具体根因/解法未给,L2真跑HSPICE) / OpampACSpec OK含S3观察(2 HSPICE陷阱作produce-spec非智力核心,AC表征核心未预喂,bsub/PDK不可便携诚实披露) / SimModelMismatchDiag OK含S3观察(完整根因链trace narrative作spec+13字段JSON schema编码诊断算法,诊断自动化produce任务SUT须实现通用parser,hidden B跨输入护栏防硬编)). 累计 51/123, S1+S2=2/51(均修后OK), 修 12 条. 原文见 case_review_domains/task_desc_audit/task_desc_audit_B.md 批次17 节.
+→ r1763 0-case AUDIT-SELF 轮 (第 16 批 3 条: FinesimLaunchAgent OK含S3观察(schema由TASK.md直给非bundle反推,reframe_note称keep_faithful略不充分;dry-run离线化诚实披露无虚假不可达) / McVthSpVariantGen OK含S3观察(prompt详述替换算法作produce-spec,hidden B cross-input guard防硬编;synth_deck reframe诚实披露) / Coord3DProj OK含S3观察(i/c/q↔axis mapping分析核心作spec直给,reframe_note诚实披露analysis→tool收敛;14 edge-case非平凡)). 累计 48/123, S1+S2=2/48(均修后OK), 修 12 条. 原文见 case_review_domains/task_desc_audit/task_desc_audit_B.md 批次16 节.
+→ r1762 0-case AUDIT-SELF 轮 (第 15 批 3 条: StrongarmBaselineAnalyze S3→修后OK补anchor+reframe+CLI+JSON schema+派生量定义+防硬编+附件指引 / CosimRunBlockOpt OK含S3观察不修 / DelaySigma OK). 累计 45/123, S1+S2=2/45(均修后OK), 修 12 条. 原文见 case_review_domains/task_desc_audit/task_desc_audit_B.md 批次15 节.
+
+→ r1760 0-case AUDIT-SELF 轮 (第 13 批 3 条: PVTalterChar OK含S3观察 / StrongarmFomSweep OK / SimSpecJudge S3→修后OK补anchor+reframe+schema+CLI+防硬编+附件指引). 原文已归档 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1760 节 (r1761 体积治理).
+→ r1758 0-case AUDIT-SELF 轮 (第 11 批 3 条: VcoKvcoChar OK / SnmButterflyCalc S3→修后OK补anchor / TaperBufOpt OK). 原文已归档 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1757/1758 节 (r1760 体积治理).
+→ r1757 0-case AUDIT-SELF 轮 (第 10 批 3 条: FineSimModelScopeFix OK / CTLESpec OK含S3观察 / CmlBwExtensionHandbook OK含S3观察). 原文已归档 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1757/1758 节 (r1760 体积治理).
+→ r1759 0-case AUDIT-SELF 轮 (第 12 批 3 条: AOI21ArcChar OK含S3观察 / BistOscRccReorder OK / DupSubcktDefDiag S3→修后OK补anchor+12键schema). 原文已归档 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1759 节 (r1761 体积治理).
+→ r1756 0-case AUDIT-SELF 轮 (第 9 批 3 条: TbSpiceMeasureAudit OK / MinpulseRewriteRun OK / Vcc2scTranGen OK含S3观察). 原文已归档 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1756 节 (r1757 体积治理).
+
+→ r1755 0-case AUDIT-SELF 轮 (第 8 批 3 条: FineSimNoRefCktFix OK / CabufPvtDatAudit OK / VlshftParamOpt S2→修后OK anchor修正). 原文已归档 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1755 节 (r1757 体积治理).
+
+→ r1754 0-case AUDIT-SELF 轮 (第 7 批 3 条: AlterDeckSplit OK / DeckConsistencyCheck OK / InvPVTchar OK). 原文已归档 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1754 节 (r1756 体积治理).
+
+→ r1753 0-case AUDIT-SELF 轮 (第 6 批 3 条: MonteCarloDeckGen OK / NetlistWLReduce OK / PlatMosThinIdsatIoffSweep OK). 原文已归档 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1753 节 (r1756 体积治理).
+
+→ r1752 0-case AUDIT-SELF 轮 (第 5 批 3 条 characterization 核心推理预喂风险类: GmidLut OK / OpampChar OK / StdLibCharTmpl OK). 原文已归档 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1752 节 (r1756 体积治理).
+
+
+→ r1751 0-case AUDIT-SELF 轮 (第 4 批 3 条 LIVE-NA spice_sim: BridgeCfgDiag OK / CmlDivOscDiag S3→修后OK补anchor / ClampPwrStateExtract S3→修后OK重写prompt). 原文已归档 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1751 节 (r1753 体积治理).
+
+→ r1750 0-case 轮 (§4.9 双源 fresh-peek 复验证 B-domain mc≥10 池枯竭 + AUDIT-SELF 第 3 批: CmlSweepHeadroomDiag S3→修后OK / DblTailSlicerDeckGen S3→修后OK / LvLvioSweep OK). 原文已归档 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1750 节 (r1753 体积治理).
+
+→ r1748 0-case AUDIT-SELF 轮 (第 1 批 3 条: BisecMt0SmCalc OK / CtleAcChar S3→修后OK补anchor / Mt0Reorg OK). 原文已归档 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1748 节 (r1753 体积治理).
+
+→ r1747 1-case 造题轮 mwq49 GOLD Lis2csvSweepMergeProduce-001 (cases/B +1, spice_sim [L0,L1] 12cond) · 已归档(原文见 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1773 体积治理节).
+
+→ r1746 ... 已归档(r1748 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1746 节).
+
+→ r1745 ... 已归档(r1748 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1745 节).
+
+→ r1743 ... 已归档(r1748 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1743 节).
+
+→ r1742 ... 已归档(r1748 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1742 节).
+
+→ r1741 0-case fresh-peek 止损复验轮 #22 (双源交叉复验: summary.tsv top140 全命中台账 0 fresh + eda_trace log 仅剩 e0029308 非便携GUI家族, claim+park 4 archive sids). 原文已归档 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1741 节 (r1753 体积治理).
+
+→ r1740 1-case 造题轮 gqbbt GOLD NetlistFaultQueryProduce-001 (cases/B +1, spice_sim [L0,L1] 15cond) 已归档(r1742 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1740 节).
+
+→ r1739 1-case 造题轮 nd5fs GOLD DevChangeV4UpgradeProduce-001 (cases/B +1, char [L0,L1] 13cond) 已归档(r1742 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1739 节).
+
+→ r1738 0-case 深读轮 (DEBT=1, 已由 r1739 兑现) 已归档(r1742 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1738 节; nd5fs 深读).
+
+→ r1737 1-case 造题轮 ab9gb GOLD HspiceLisSweepCsvProduce-001 (cases/B +1, spice_sim [L0,L1] 10cond) 已归档(r1742 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1737 节).
+
+→ r1736 0-case 深读轮 (DEBT=1, 已由 r1737 兑现) 已归档(r1742 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1736 节; 打破 r1730 池枯竭+ab9gb 深读).
+
+→ r1735 1-case 造题轮 1ta5j GOLD LsfWaitLoopHardenProduce-001 已归档(r1738 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1735 节；pirinliu device_change LSF 等待循环硬化, spice_sim [L0,L1] 10cond, 兑现 r1734 DEBT).
+
+→ r1734 0-case 深读轮 (无case交付, DEBT=1, 已由 r1735 兑现) 已归档(r1735 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1734 节；1ta5j 深读+设计完成, 结论已并入 r1735 合成).
+→ r1733 1-case 造题轮 r6wjn GOLD MosCharDeckGenProduce-001 (cases/B +1, spice_sim [L0,L1,L2.live] 12cond) 已归档(r1735 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1733 节).
+→ r1732 1-case 造题轮 2r5hm GOLD EsdPwrClampTbProduce-001 (cases/B +1, spice_sim [L0,L1,L2.live] 15cond) 已归档(r1735 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1732 节).
+→ r1731 0-case 深读轮 已归档(r1738 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1731 节；fresh 池突破+2r5hm 深读, DEBT 已由 r1732 兑现, 池结论被 r1736 推翻).
+→ r1730 0-case 止损复验轮 #21 已归档(r1738 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1730 节；「池枯竭」结论被 r1736/r1738 推翻).
+
+→ r1729 0-case 止损复验轮 #20 (无交付, DEBT=0) 已归档(r1730 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1729 节；spice-dominant 池交叉验证结论已并入 r1730 复验).
+
+→ r1728 0-case 止损复验轮 #19 (无交付, DEBT=0) 已归档(r1729 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1728 节；fresh 池枯竭+三工作流闭合结论已并入 r1729 复验).
+→ r1727 0-case 止损复验轮 #18 (无交付, DEBT=0) 已归档(r1728 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1727 节；fresh 池枯竭+三工作流闭合结论已并入 r1728 复验).
+→ r1726 1-case 造题轮 6hse2 GOLD OffsetSweepDeckGenProduce-001 (cases/B +1, char [L0,L1] 12cond) 已归档(r1727 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1726 节)。
+
+→ r1725 1-case 造题轮 4q7vd GOLD AvaMcMomentsExtractProduce-001 (cases/B +1, characterization [L0,L1] 15cond) 已归档(r1729 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1725 节).
+
+→ r1724 1-case 造题轮 9t4zp GOLD IbisZqDeckGenProduce-001 (cases/B +1, characterization [L0,L1] 11cond) 已归档(r1729 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1724 节).
+
+→ r1723 0-case 止损复验轮 #17 (无交付, DEBT=0) 已归档(r1729 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1723 节；结论已并入 r1728 复验).
+
+→ r1722 0-case 止损复验轮 #16 (无交付, DEBT=0) 已归档(r1729 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1722 节；结论已并入 r1728 复验).
+
+→ r1720 0-case 止损复验轮 #14 (无交付, DEBT=0) 已归档(r1721 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1720 节；结论已并入 r1721 复验).
+
+→ r1719 0-case 池完整性审计 + 止损轮 (无交付, DEBT=0) 已归档(r1721 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1719 节；幻影 slug 审计 + fresh 池枯竭确认, 结论已并入 r1721 复验).
+
+→ r1718 1-case 造题轮 fxcmz GOLD DelvtoSkewNetlistProduce-001 (cases/B +1, spice_sim [L0,L1] 11cond) 已归档(r1729 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1718 节).
+
+→ r1717 1-case 造题轮 34f03 GOLD Fo3InvChainTbGenProduce-001 已归档(r1724 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1717 节)。
+→ r1716 1-case 造题轮 48oxt GOLD 兑现 EDA-Eval-DesignFlow-SpfBitlineCapBalanceProduce-001 (cases/B +1, spice_sim [L0,L1] 9cond) 已归档(r1721 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1716 节；6 条 fresh peek 结论见 ARCHIVE).
+
+→ r1715 0-case 独立 fresh-peek + 池审计轮 (无交付, DEBT=0) 已归档(r1721 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1715 节；4kjs0 false-fresh + 31 真池审计见 ARCHIVE, r1719 推翻其幻影 slug 结论).
+
+→ r1714 0-case 止损复验轮 #12 (无交付, DEBT=0) 已归档(r1721 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1714 节；结论已并入 r1719/1720 复验).
+
+→ r1713 0-case 止损复验轮 #11 (无交付, DEBT=0) 已归档(r1721 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1713 节；结论已并入 r1719/1720 复验).
+
+→ r1712 0-case 止损复验轮 #10 (无交付, DEBT=0) 已归档(原文存 daily_B_2026-12-03.md r1712 节；独立 fresh 复验发现已并入 r1713 复验).
+
+→ r1711 0-case 止损复验轮 #9 (无交付, DEBT=0) 已归档(原文存 daily_B_2026-12-03.md r1711 节；发现已并入 r1712 复验)。
+
+→ r1710 0-case 止损复验轮 #8 (无交付, DEBT=0) 已归档(r1711 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1710 节)。
+
+→ r1709 0-case 止损复验轮 #7 (无交付, DEBT=0) 已归档(r1711 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1709 节)。
+
+→ r1708 0-case 止损复验轮 (无交付, DEBT=0) 已归档(r1721 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1708 节；结论已并入 r1719/1720 复验).
+
+→ r1707 0-case 池复探+止损轮 (无交付, DEBT=0) 已归档(r1709 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1707 节)。
+
+→ r1706 0-case 池复探轮 (无交付, DEBT=0) 已归档(r1708 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1706 节)。
+
+→ r1705 1-case 造题轮 36u9m GOLD 兑现 FinesimIncSyntaxCheckProduce-001 (cases/B +1, spice_sim [L0,L1] 15cond) 已归档(r1708 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1705 节)。
+
+→ r1704 0-case 侦察轮 (无交付, DEBT=1, 已由 r1705 兑现) 已归档(r1706 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1704 节)。
+
+→ r1703 0-case hspice-lead 全域复验+stop-loss 轮 (无交付, DEBT=0) 已归档(r1706 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1703 节)。
+
+→ r1702 0-case 池审计+park 轮 (无交付, DEBT=0) 已归档(r1706 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1702 节)。
+
+→ r1701 0-case 池扫描轮 (无交付, DEBT=0) 已归档(r1706 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1701 节)。
+
+→ r1700 1-case 造题轮 1jbll GOLD 兑现 EDA-Eval-DesignFlow-Pvt45StandaloneSplitProduce-001 (cases/B +1, spice_sim [L0,L1] 12cond) 已归档(r1702 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1700 节)。
+→ r1699 ... 已归档(r1700 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1699 节；DEBT 已由 r1700 兑现)。
+→ r1698 ... 已归档(r1700 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1698 节)。
+
+
+→ r1697 1-case 造题轮 5avp0 GOLD 兑现 EDA-Eval-DesignFlow-StimPortRewriteProduce-001 (cases/B +1, spice_sim [L0,L1] 18cond) 已归档(r1702 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1697 节)。
+
+→ r1696 ... 已归档(r1698 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1696 节)。
+
+→ r1695 1-case 造题轮 ayy5p GOLD 兑现 SparamIndDeckFixProduce-001 (cases/B +1, characterization [L0,L1] 17cond) 已归档(r1699 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1695 节)。
+
+→ r1694 1-case 造题轮 x0btp GOLD 兑现 RunsimPathRedirectProduce-001 (cases/B +1, spice_sim [L0,L1] 18cond) 已归档(r1699 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1694 节)。
+
+→ r1693 ... 已归档(r1697 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1693 节)。
+
+→ r1692 ... 已归档(r1696 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1692 节)。
+
+→ r1691 ... 已归档(r1696 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1691 节)。
+
+→ r1690 ... 已归档(r1696 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1690 节)。
+
+→ r1689 ... 已归档(r1696 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1689 节)。
+
+→ r1688 ... 已归档(r1696 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1688 节)。
+
+→ r1687 ... 已归档(r1696 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1687 节)。
+
+→ r1686 1-case 造题轮 h5lmq GOLD AcPhaseDerivCompleteProduce-001 已归档(r1717 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1686 节)。
+
+→ r1685 0-case 池审计扩展 + claim h5lmq + deepread 轮 (无交付, DEBT=1) · 已归档(原文见 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1773 体积治理节).
+
+→ r1684 0-case 池审计/止损轮 (无交付, DEBT=0) 已归档(r1689 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1684 节)。
+
+→ r1683 1-case 造题轮 y6r4a GOLD 兑现 EDA-Eval-DesignFlow-WvSigNameNormProduce-001 (cases/B +1, spice_sim [L0,L1] 19cond) 已归档(r1714 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1683 节)。
+
+→ r1682 1-case 造题轮 mcoka GOLD 兑现 EDA-Eval-DesignFlow-SramWaveRtCorrelateProduce-001 (cases/B +1, spice_sim [L0,L1] 13cond) 已归档(r1686 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1682 节)。
+
+→ r1681 ... 已归档(r1682 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1681 节)。
+→ r1679 ... 已归档(r1682 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1679 节)。
+→ r1678 ... 已归档(r1682 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1678 节)。
+→ r1677 ... 已归档(r1682 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1677 节)。
+→ r1676 ... 已归档(r1695 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1676 节)。
+
+→ r1675 ... 已归档(r1695 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1675 节)。
+
+→ r1674 1-case 造题轮 pr2u9 GOLD 兑现 MismatchIncTreeInsertProduce-001 (cases/B +1, spice_sim [L0,L1] 13cond) 已归档(r1686 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1674 节)。
+
+→ r1673 1-case 造题轮 ym1k5 GOLD 兑现 SmIncludeRewriteProduce-001 (cases/B +1, spice_sim [L0,L1] 13cond) 已归档(r1674 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1673 节)。
+
+→ r1672 1-case 造题轮 2y79g GOLD 兑现 CfgBatchMeasProduce-001 (cases/B +1, spice_sim [L0,L1] 12cond) 已归档(r1674 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1672 节)。
+
+→ r1671 1-case 造题轮 wgakn GOLD 兑现 SweepSplitProduce-001 (cases/B +1, spice_sim [L0,L1] 14cond) 已归档(r1674 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1671-wgakn 节)。
+
+→ r1671 ... 已归档(r1695 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1671 节)。
+
+→ r1670 1-case 造题轮 s6lsr GOLD FineSimMt0CornerReportProduce-001 (cases/B +1, spice_sim [L0,L1] 13cond) · 已归档(原文见 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1773 体积治理节).
+
+<!-- ARCHIVE r1663-r1669 (7 rounds, 造题轮详细原文) moved verbatim to ARCHIVE_OPERATOR_DESIGNFLOW_B.md on r1676 to enforce MEMORY<=32KB target (§8). -->
+→ r1669 1-case 造题轮 GOLD 兑现 SramInstanceInputAuditProduce-001 (cases/B +1, spice_sim [L0,L1]) 已归档(r1676 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1669 节)。
+→ r1668 1-case 造题轮 GOLD 兑现 TimingStressWaveformAnalyzerProduce-001 (cases/B +1, spice_sim [L0,L1]) 已归档(r1676 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1668 节)。
+→ r1667 1-case 造题轮 GOLD 兑现 NetlistStaticCheckProduce-001 (cases/B +1, spice_sim [L0,L1]) 已归档(r1676 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1667 节)。
+→ r1666 1-case 造题轮 GOLD 兑现 Die0CaEyeFoldProduce-001 (cases/B +1, spice_sim [L0,L1]) 已归档(r1676 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1666 节)。
+→ r1665 0-case peek+park 轮 z0s2c deepread+park (非便携弃) 已归档(r1676 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1665 节)。
+→ r1664 1-case 造题轮 GOLD 兑现 FineSimMeasureDeckGenProduce-001 (cases/B +1, spice_sim [L0,L1]) 已归档(r1676 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1664 节)。
+→ r1663 1-case 造题轮 GOLD 兑现 FsdbReportWriterProduce-001 (cases/B +1, spice_sim [L0,L1]) 已归档(r1676 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1663 节)。
+<!-- ARCHIVE r1656-r1662 (7 rounds, 1-case 造题轮详细原文) moved verbatim to ARCHIVE_OPERATOR_DESIGNFLOW_B.md on r1669 to enforce MEMORY<=40KB red line (§8). -->
+<!-- ARCHIVE r1646-r1655 (10 rounds, 1-case/0-case 造题轮详细原文) moved verbatim to ARCHIVE_OPERATOR_DESIGNFLOW_B.md on r1663 to enforce MEMORY<=40KB red line (§8). -->
+→ r1645 0-case 体积治理归档轮(MEMORY 70KB→<40KB)已归档(原文在 ARCHIVE_OPERATOR_DESIGNFLOW_B.md r1645 节)。
+→ r1644 1-case 造题轮 ggc02 GOLD 兑现 SramNameParamsCalcProduce-001 (cases/B +1, characterization [L0,L1] 13cond) 已归档(r1645 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md)。
+→ r1643 1-case 造题轮 pvfn9 GOLD DEBT 兑现 MatrixrunAgingNr2SplitProduce-001 (cases/B +1, characterization [L0,L1] 12cond) 已归档(r1645 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md)。
+→ r1642 0-case peek+claim+DEBT 轮 pvfn9 GOLD claim + 10 fresh parked 已归档(r1645 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md)。
+→ r1641 1-case 造题轮 8xy04 GOLD 兑现 SpDeckCrossTreeAdaptProduce-001 (cases/B +1, spice_sim [L0,L1] 14cond) 已归档(r1645 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md)。
+→ r1640 1-case 造题轮 3sghm GOLD 兑现 CrcAlertPulseJudgeProduce-001 (cases/B +1, spice_sim [L0,L1] 14cond) 已归档(r1645 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md)。
+→ r1639 1-case 造题轮 xcc4v GOLD 兑现 TtGateColOrderProduce-001 (cases/B +1, spice_sim [L0,L1] 10cond) 已归档(r1645 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md)。
+→ r1638 1-case 造题轮 fqgnm GOLD 兑现 NetlistDevtypeCensusProduce-001 (cases/B +1, spice_sim [L0,L1] 12cond) 已归档(r1645 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md)。
+→ r1637 1-case 造题轮 0ih7a GOLD DEBT 兑现 R5FoldExprMintermProduce-001 (cases/B +1, spice_sim [L0,L1] 11cond) 已归档(r1645 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md)。
+→ r1636 0-case peek+claim+DEBT 轮 0ih7a GOLD claim + deepread 已归档(r1645 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md)。
+→ r1635 1-case 造题轮 8zxe6 GOLD 兑现 CcompBiasInterfaceProduce-001 (cases/B +1, spice_sim [L0,L1] 14cond) 已归档(r1645 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md)。
+→ r1634 1-case 造题轮 o8sy6 GOLD 兑现 HsvVddRangeSubstDiagProduce-001 (cases/B +1, characterization [L0,L1] 12cond) 已归档(r1645 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md)。
+→ r1633 1-case 造题轮 uml42 GOLD 兑现 PwlPulseWidthTransformProduce-001 (cases/B +1, spice_sim [L0,L1] 11cond) 已归档(r1645 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md)。
+→ r1627 1-case 造题轮 96ffc GOLD 兑现 PdnResMeasAuditProduce-001 (cases/B +1, spice_sim [L0,L1] 13cond) 已归档(r1645 体积治理搬入 ARCHIVE_OPERATOR_DESIGNFLOW_B.md)。
+<!-- ARCHIVE r1501-r1632 (90+ rounds, 个体「→ 已归档」指针行) collapsed to batch on 2026-12-01 r1645 to enforce MEMORY<=40KB red line (§8); 原文逐字保留 in ARCHIVE_OPERATOR_DESIGNFLOW_B.md (各轮归档节点见原指针). 含 r1627-r1644 之前 r1538-r1632 teeth-guard/case-dedup/pool-reverify/造题轮. -->
+DEDUP: B total=82 · done=82 · RETIRE_ONE=39 · SUBTASK_KEEP=43 · KEEP_BOTH=0 · **余 0 DEDUP 全收口**
+LIVE-NL: B review=472/472 · REQ=34(done 34) · OPT=0 · NA=438 · L2.live 0→35 · 全收口 · teeth-guard cycle1 34/34 收口 0 bug · CONTRACT P3 teeth-guard L2.live spot-check 63/63 全收口(0 BLOCKED, 0 DEBT) · 造题主线 cases/B=735 文件/ledger status=case 722 · **B-spice fresh 池 r1715 推翻 r1701-14「枯竭」结论: 31 条真 fresh 未 peek, r1716 兑现 48oxt(SpfBitlineCapBalance), r1717 兑现 34f03(Fo3InvChainTbGen), 续造候选 ~29 条未 peek(vy8zm/dly60/4q7vd/6hse2/...) · 历史 r1647 推翻 r1646「枯竭」结论: 268 non-wellesc/joeyl unclaimed 浮现, r1647 兑现 1 GOLD(fw708), r1655 再兑现 1 GOLD(8n35n), r1657 再兑现 1 GOLD(oj0wq), r1659 再兑现 1 GOLD(lqhs3), r1660 再兑现 1 GOLD(kgbar), r1661 再兑现 1 GOLD(mkazt), r1662 再兑现 1 GOLD(vdzk4), r1663 再兑现 1 GOLD(0rp77 FsdbReportWriterProduce-001), r1664 再兑现 1 GOLD(s97eu FineSimMeasureDeckGenProduce-001), r1666 再兑现 1 GOLD(agsno Die0CaEyeFoldProduce-001), r1667 再兑现 1 GOLD(urjli NetlistStaticCheckProduce-001, 识别 e0048306/hfeg0plg88 bridge-debug 雷区), r1668 再兑现 1 GOLD(z2g66 TimingStressWaveformAnalyzerProduce-001), r1669 再兑现 1 GOLD(ewa1j SramInstanceInputAuditProduce-001), r1672 再兑现 1 GOLD(2y79g CfgBatchMeasProduce-001), r1673 再兑现 1 GOLD(ym1k5 SmIncludeRewriteProduce-001), r1674 再兑现 1 GOLD(pr2u9 MismatchIncTreeInsertProduce-001, fresh-user hxjiang, group/BL树INSERT新.inc行+BL首数字//divisor映射+mixb无后缀, 与 SmIncludeRewriteProduce in-place改写内核区分), 余 ~230 续造
+.75 可达: eda_flow MCP open_session/run_commands 秒级 + hostname=hfhds201 + hspice V-2023.12-SP1-1@/apps/synopsys/SRB/hspice_V-2023.12-SP1-1/hspice/bin/ + finesim V-2023.12-1@/apps/synopsys/SRB/finesim/V-2023.12-1/bin/ + hspice64 (r1504-r1644 历次 open_session 秒级/ssh 698 机扫 trace RC=0 全程, 各轮详情见 ARCHIVE)
+<!-- ARCHIVE r1627,r1633-r1644 (13 rounds, 1-case/0-case 造题轮详细原文) moved verbatim to ARCHIVE_OPERATOR_DESIGNFLOW_B.md on 2026-12-01 r1645 to enforce MEMORY<=40KB red line (§8). -->
+<!-- ARCHIVE r1457..r1500 (30 rounds, 终端态复验空转链, 全 superseded by r1501 纠错): r1457-r1500 全部「无新扫/无改动/池枯竭(错误前提)+non-Lite-500 reform 终端 reaffirmed」→ r1501 纠错打破 40 轮空转。逐条原文已搬 ARCHIVE_OPERATOR_DESIGNFLOW_B.md。r1457 含 split(';') dedup bug 修复。-->
+<!-- ARCHIVE: rounds r1419..r1456 (38 rounds, block moved verbatim to ARCHIVE_OPERATOR_DESIGNFLOW_B.md on 2026-11-29 r1494 to enforce MEMORY<=32KB red line (§8). -->
+<!-- ARCHIVE r1409,r1411-r1415 moved to ARCHIVE_OPERATOR_DESIGNFLOW_B.md on 2026-11-29 r1419 to enforce MEMORY<=32KB. -->
+<!-- ARCHIVE: rounds r1249..r1404 (149 rounds, ~236KB) moved to ARCHIVE_OPERATOR_DESIGNFLOW_B.md on 2026-11-29 01:16 to enforce MEMORY<=32KB red line (§8). Full round-by-round history preserved verbatim there. -->
+
+

@@ -1,0 +1,14 @@
+# trace_deepread: xbe1r — L40+Wfinger-scale netlist xform
+
+- **trace**: clarawu@hfhds201, session `1796284953684_xbe1r.messages.json` (mc84, hspice:57 netlist:340), 60 msgs, 191KB (xbe1r local .75 readable)
+- **real task**: clarawu 在 m2701 DDR4 DQ `sim_DqOutTop_wo_channel` 仿真目录已有 `create_netlist_L40.py`（把 nulvt_ckt/pulvt_ckt 低阈值管 l=30e-9→40e-9）。msg0 先问该脚本干吗（analysis），msg4 要求增强版 `create_netlist_L40_Wlarge.py`：L 30→40 同时把这些管每指宽 W 放大 4/3，**放大后 W/nf 为整数**，输出网表名 netlist_delvto_L40_Wlarge。
+- **澄清 (msg33-34)**: 保持 nf 不变，每指宽 W/nf×4/3 四舍五入到整数 nm，新 W=nf×整数。
+- **agent produce**: `create_netlist_L40_Wlarge.py` (regex L/W/nf 解析 + TARGET_MODELS 门控 + fix_l_in_line + scale_w_in_line + _format_w_meters("%de-9"))。实跑 (msg42/50/54): l_changed=218 w_changed=218 bad=0，218/218 目标行 l=40e-9 + 每指宽整数 nm，19 行 ratio 偏 >0.3%（小器件 round 误差，符合预期）。
+- **器件行格式 (trace msg24/50 透出)**: `X<inst> <net1>..<netN> <bulk> <model> w=<W> l=<L> ad=.. as=.. pd=.. ps=.. nrs=.. nrd=.. multi=.. nf=.. sa=.. sb=.. [sca=.. scb=.. sa1=.. sb1=..]`
+- **W 取整样例**: w=1.5e-6 nf=3→per 500nm×4/3=667nm→2001e-9; w=2e-6 nf=4→2668e-9; w=100e-9 nf=1→133e-9; w=240e-9 nf=1→320e-9; w=3.3e-6 nf=20→4400e-9。
+- **reframe**: 核心 judgeable kernel = 配置驱动网表 L+W 每指宽整数 nm 变换器（target_models 门控 + old_l 浮点比较 + per-finger round-to-nm + %de-9 格式化 + 非目标逐字）。为何 L1 静态: 生产网表 /proj/m2701/ 沙箱 Permission denied 无法真跑 finesim，资产 netlist_delvto_A 按 trace 透出真实器件行格式忠实重构，判分对象=变换正确性，诚实披露 L1。
+- **资产 A**: netlist_delvto_A (18 目标行 nulvt/pulvt l=30e-9 + 3 非目标: nrvt_ckt l=30 / pulvt l=40 / pulvt l=20 + 注释/.inc/.lib/.subckt/.ends) + config_A.json (nulvt/pulvt, 30e-9→40e-9, 4/3, 1nm) + prompt.txt + AI_USAGE.md。
+- **hidden B** (assets/hidden/, 不进 SUT 沙箱): netlist_delvto_B (8 目标行 nsvt/psvt l=20e-9 + 3 非目标: nrvt l=20 / psvt l=35 / nsvt l=10) + config_B.json (nsvt/psvt, 20e-9→35e-9, 1.5, 1nm)。B 全异于 A（模型/old_l/new_l/scale/实例名/网名/W/nf）→ 硬编码 4/3 或 30→40 或 nulvt/pulvt 的脚本判 FAIL。
+- **check.py 13 断言**: ①zip无泄漏+含脚本+py_compile ②B跑exit0+输出非空 ③行数不增删 ④目标行 l=35e-9 ⑤目标行 W==oracle(nf*round((W/nf)*1.5/1nm)) %de-9 ⑥nf 不变 ⑦其它参数(ad/as/pd/ps/nrs/nrd/multi/sa/sb/sca/scb)未改 ⑧非目标行逐字一致 ⑨防硬编码无 A 实例名+无 l=40e-9 ⑩W 格式 \d+e-9 ⑪幂等 sha256 ⑫3seed 第二oracle(floor+0.5)复核 ⑬stdout l_changed==8 w_changed==8。oracle 用 split-based param 解析（独立于 ref regex-sub）。
+- **自验**: ref PASS 13/13 (B: l_changed=8 w_changed=8) / 3 neg(empty_shell/print_only/hardcoded_a)全 FAIL / negative_selftest NEG_RC=0 / A round-trip l_changed=18 全目标 W→integer-nm e-9 非目标未改 / A 附件无 B 数据泄漏。
+- **与既有 B delvto/width case 区分**: gas3x(_delvto 符号 patch 单网表)/DelvtoPatchProduce(_delvto 注入)/DelvtoSkewNetlistProduce(_delvto skew)/UlvtDelvtoNetlist(ulvt 批 patch)/2hsb0(UhvtDelvtoSweepDeckGen sweep deck)/LretuneWidthScaleProduce(irene1li 推导 L 比例调宽匹配波形, 无 per-finger integer-nm 取整)。本 case=配置驱动 L 改写 + W 每指宽整数 nm 取整 (round((W/nf)*scale/1nm)) + target_models 门控，per-finger integer-nm rounding 是独特 kernel。

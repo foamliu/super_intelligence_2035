@@ -1,0 +1,53 @@
+{
+  "experiment": "flash vs fused attention backend A/B test (16 GPU, blockwise FP8, torch 2.8.0+cu129)",
+  "date": "2026-12-06",
+  "config": {
+    "hardware": "2 nodes x 8 GPU (H100), DP=16, TP=1, CP=1",
+    "software": "py310 + torch 2.8.0+cu129 + TE 2.17.1 + blockwise FP8 + FP8_WGRAD=1",
+    "data": "S2 blend (5src/50shard, code40%)",
+    "checkpoint": "iter_402000 resume",
+    "frozen_config": "all 7+8 items compliant, common.env md5=686cd08287fb22173e23a719d5776921"
+  },
+  "flash_baseline": {
+    "backend": "flash",
+    "samples": 14,
+    "steps_covered": 140,
+    "step_times_ms": [7933.3, 7716.2, 7618.2, 7678.6, 7679.4, 7748.7, 7761.9, 7622.4, 7696.2, 7691.3, 7733.0, 7662.5, 7582.0, 7673.3],
+    "iterations": [402020, 402030, 402040, 402050, 402060, 402070, 402080, 402090, 402100, 402110, 402120, 402130, 402140, 402150],
+    "mean_ms": 7699.7,
+    "std_ms": 85.2,
+    "mean_s": 7.70,
+    "tok_per_s": 545000
+  },
+  "fused_experiment": {
+    "backend": "fused",
+    "samples": 10,
+    "steps_covered": 100,
+    "step_times_ms": [7491.4, 7703.0, 7611.8, 7577.5, 7676.0, 7709.9, 7596.8, 7544.5, 7686.6, 7543.8],
+    "iterations": [402020, 402030, 402040, 402050, 402060, 402070, 402080, 402090, 402100, 402110],
+    "mean_ms": 7614.1,
+    "std_ms": 72.6,
+    "mean_s": 7.61,
+    "tok_per_s": 551000
+  },
+  "comparison": {
+    "diff_ms": 85.6,
+    "diff_s": 0.09,
+    "diff_pct": 1.11,
+    "statistical_significance": "NOT significant (diff < 1 std of either group)",
+    "verdict": "noise-level: flash vs fused is ~0.09s (1.1%) at 16 GPU, consistent with previous 8-GPU finding of 0.11s (#4187)"
+  },
+  "previous_8gpu_result": {
+    "ref": "#4187 heartbeat",
+    "flash_avg_ms": 14960,
+    "fused_avg_ms": 15070,
+    "diff_ms": 110,
+    "diff_s": 0.11
+  },
+  "conclusion": "flash vs fused attention backend has NO meaningful performance difference at 16 GPU scale. The ~0.09-0.11s difference is noise-level (<1.2%). Flash is retained as the frozen production config (#5).",
+  "post_experiment": {
+    "common_env_md5_verified": "686cd08287fb22173e23a719d5776921 (matches FROZEN.bak)",
+    "experiment_files_cleaned": "common.env.exp + train_exp.sh removed",
+    "training_resumed": "flash backend, from iter_402000, healthy (402030=7638ms, 0 NaN)"
+  }
+}

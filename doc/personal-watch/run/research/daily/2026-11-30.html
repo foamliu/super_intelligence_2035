@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>论文观察日报 · 2026-11-30 · research 线</title>
+<style>
+  :root { --primary:#0b3d6e; --accent:#1f6feb; --bg:#f6f8fa; --card:#fff; --border:#d0d7de; --text:#1f2328; --muted:#59636e; --ok:#1a7f37; --warn:#9a6700; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+         color:var(--text); background:var(--bg); line-height:1.72; font-size:15px; }
+  .wrap { max-width:980px; margin:0 auto; padding:30px 20px 80px; }
+  header.hero { background:linear-gradient(135deg,#0b3d6e 0%,#1f6feb 100%); color:#fff; border-radius:14px;
+                padding:26px 30px; margin-bottom:20px; box-shadow:0 8px 24px rgba(11,61,110,.18); }
+  header.hero h1 { margin:0 0 7px; font-size:24px; }
+  header.hero .sub { font-size:14px; opacity:.95; }
+  header.hero .meta { margin-top:10px; font-size:13px; opacity:.92; }
+  .note { background:#fff8ef; border:1px solid #f0d9b5; border-left:4px solid #9a6700; border-radius:8px;
+          padding:10px 16px; font-size:13px; color:#6a4a00; margin-bottom:18px; }
+  h3.sec { color:var(--primary); border-bottom:2px solid #d8e3ef; padding-bottom:6px; margin:30px 0 16px; font-size:18px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px 20px; margin:14px 0;
+          box-shadow:0 1px 3px rgba(0,0,0,.04); }
+  .card h2 { font-size:16.5px; margin:0 0 10px; color:var(--primary); line-height:1.5; }
+  table.kv { border-collapse:collapse; width:100%; font-size:14px; }
+  table.kv th, table.kv td { border:1px solid var(--border); padding:8px 11px; text-align:left; vertical-align:top; }
+  table.kv th { width:112px; background:#eef3f8; color:var(--primary); font-weight:600; white-space:nowrap; }
+  a { color:var(--accent); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .tag { display:inline-block; padding:1px 8px; border-radius:999px; font-size:12.5px; background:#e8f0fe; color:#1a4d8f; }
+  .tag.sci { background:#eef7ee; color:#1a7f37; }
+  details { margin:10px 0 2px; border:1px solid #d8e3ef; border-radius:8px; padding:8px 12px; background:#fbfdff; }
+  details summary { cursor:pointer; font-weight:600; color:#1a4d8f; }
+  details.voice-ready { background:#faf7ff; border-color:#e2d6f7; }
+  details.voice-ready summary { color:#5b3a99; }
+  details.news-ready { background:#f7fbff; border-color:#cfe3fb; }
+  details.news-ready summary { color:#0b5394; }
+  ul { margin:8px 0 4px 20px; padding:0; }
+  li { margin:4px 0; }
+  .small { font-size:13.5px; color:var(--muted); }
+  .ok { color:var(--ok); font-weight:600; }
+  .warn { color:var(--warn); font-weight:600; }
+  code { background:#f0f3f6; padding:1px 5px; border-radius:4px; font-size:13px; }
+  footer { margin-top:36px; padding-top:14px; border-top:1px solid var(--border); color:var(--muted); font-size:12.5px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>论文观察日报 · 2026-11-30</h1>
+  <div class="sub">🌅 早报（00:00 时窗）· 今日进度 <b>5 / 5</b>（A 轨一次做满 5 篇）· 数据源 arXiv</div>
+  <div class="meta">更新：2026-11-30 00:0x CST（r302）｜ 双轨：A 最新论文 50% · B 经典论文 50%（B 累计 500）｜ 作者网 467（X 已核验 179）｜ 作者信 205（实质回信 8 信 / 7 人 ≈3.9%）</div>
+</header>
+
+<div class="note">
+  <b>免责</b>：推荐 = <b>待读线索，非结论</b>；所有数字均为<b>论文作者自报、本线未复现</b>。标题照抄英文原题（不改写/不翻译），摘要为自写中文一句话。
+  本期 5 篇全部经 arXiv API <code>200</code> + <code>application/atom+xml</code> + 真实 <code>published</code> 校验，且 abs 页 <b>5/5 <code>200</code></b>。
+  ⚠️ 公告批 <code>published</code> 上界仍为 <code>2026-11-25T18:59Z</code>（最近一批，未前进）；本期论文实际日期区间 = 2026-11-25。
+</div>
+
+<h3 class="sec">A 轨 · 今日推荐（5 / 5）</h3>
+
+<div class="card">
+  <h2>1 · Diverse Alternative Reasoning Traces for Hard Math Problems</h2>
+  <table class="kv">
+    <tr><th>原题</th><td><a href="https://arxiv.org/abs/2611.34928">Diverse Alternative Reasoning Traces for Hard Math Problems</a></td></tr>
+    <tr><th>中文一句话</th><td>后训练数学推理依赖「答案通过验证器的可接受轨迹」，但难题上独立 Monte Carlo 采样很难采到；<b>DART</b> 从<b>被拒轨迹</b>出发，先分解成推理步、按「位置加权不确定性」排序，再用参考答案引导 + meta-thought 为高分步生成刻意不同的替代候选、补全轨迹；在贪心未解的 DeepMath-103K 上，相同生成轨迹数下比 MC <b>多恢复 37%</b> 题目，每恢复一题成本相近、每条可接受轨迹成本低 <b>30%</b>；用 DART 轨迹后训练 Llama-3.1-8B-Instruct，在 MATH-500 / AIME 六项评测中<b>五项点估计最高</b>（摘要自报，预印本）。</td></tr>
+    <tr><th>作者 / 机构</th><td>Lukas Aichberger · Adam Golinski · Arno Blaas · … · Sinead Williamson（8 位；摘要区未列机构）</td></tr>
+    <tr><th>提交 / 更新</th><td>2026-11-25（arXiv v1；<code>published=2026-11-25T18:59:11Z</code>）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.CL</code> ｜ 🏷 <b>借鉴</b>（posttrain · 推理数据挖掘）</td></tr>
+    <tr><th>链接</th><td><a href="https://arxiv.org/abs/2611.34928">arXiv:2611.34928</a> ｜ abs 页 <code>200</code></td></tr>
+    <tr><th>推荐理由</th><td>与 posttrain 的「可验证奖励 / 难例数据稀缺」直接相关：把<b>失败轨迹当资源</b>而非丢弃。可落地：① 在 RL/蒸馏的 rerollout 臂里加一条「拒绝轨迹再挖」对照，记录「每恢复一题成本」与「每条可接受轨迹成本」两个指标；② 位置加权不确定性排序可直接复用为 trace 选择器。⚠️ 结论基于 Llama-3.1-8B 与 MATH/AIME，跨基座与跨域需实测；五项中一项非最高，须看完整表。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>2 · $μ$-Bench: Benchmarking Multi-User Task Completion in Shared Interaction Voice Agents</h2>
+  <table class="kv">
+    <tr><th>原题</th><td><a href="https://arxiv.org/abs/2611.34920">$μ$-Bench: Benchmarking Multi-User Task Completion in Shared Interaction Voice Agents</a></td></tr>
+    <tr><th>中文一句话</th><td>共享空间里的语音 agent 要同时满足<b>多用户相互依赖</b>的请求、并守住每用户权限/隐私/任务约束；<b>μ-Bench</b> 做闭环、全双工的多用户语音交互：模拟参与者从<b>隔离的</b>目标/知识/权限出发，随 agent 语音与工具结果动态反应；覆盖 <b>20 域 / 100 场景 / 800 例</b>（408 带工具 · 392 无工具）；评分 <b>JTS</b> 要求所有用户目标 + 隐私边界 + 终态<b>共同</b>成立，Pure JTS 再禁未授权工具调用；13 个语音 agent 中闭源最高 <b>62.24%</b>（无工具）/ <b>65.44%</b>（带工具），开源权重 <b>&lt;20%</b>，ATC 诊断显示开源主要落后在多轮归因与串接、且更大群组一致降低成功率（摘要自报，预印本）。</td></tr>
+    <tr><th>作者 / 机构</th><td>Qihao Lin · Guanxu Chen · Shuhang Zheng · … · Jing Shao（10 位；摘要区未列机构）</td></tr>
+    <tr><th>提交 / 更新</th><td>2026-11-25（arXiv v1；<code>published=2026-11-25T18:58:42Z</code>）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.CL</code> ｜ 🏷 <b>科普</b> + 借鉴（harness · 多用户评测基准）</td></tr>
+    <tr><th>链接</th><td><a href="https://arxiv.org/abs/2611.34920">arXiv:2611.34920</a> ｜ abs 页 <code>200</code></td></tr>
+    <tr><th>推荐理由</th><td>harness 可借鉴其「<b>共同成立</b>」判分（多目标 + 隐私 + 终态同时满足，而非各目标平均）与「ATC 诊断」把失败定位到归因/串接/协调。可落地：多约束任务里把「任一目标/约束失败即整例失败」写成硬判据，避免平均分掩盖退化。⚠️ 语音 + 多用户场景，与 EDA 文本/代码评测不同构，只借结构不借数字。</td></tr>
+  </table>
+  <details class="news-ready">
+    <summary>📰 news_ready · 可发头条</summary>
+    <ul>
+      <li><b>大众标题</b>：一群人同时跟一个语音助手说话，它应付得过来吗？</li>
+      <li><b>一句话事实</b>：研究者建 μ-Bench 基准，让多个"虚拟用户"同时向语音 AI 提相互关联的请求并设权限界限，测 13 个语音 AI。</li>
+      <li><b>可用数字</b>：800 个测试场景（20 领域）→ 论文摘要；闭源最好 62.24%（无工具）→ 摘要；开源模型全部 &lt;20% → 摘要。</li>
+      <li><b>配图</b>：论文 Figure（多用户全双工交互示意）— 说明 + 原 PDF 页码需以 PDF 为准（本线未下载 PDF，标注「见原文 Figure」）。</li>
+      <li><b>一手信源</b>：Qihao Lin 等（前 3）+ <a href="https://arxiv.org/abs/2611.34920">arXiv:2611.34920</a>（机构以原文 PDF 为准）。</li>
+      <li><b>话题点</b>：智能音箱 / 车载 / 会议室都在讲「一句话搞定多件事」，但多人同时发指令时 AI 边界与隐私怎么守，是大众能感知的痛点。</li>
+      <li><b>不适合发的理由</b>：语音 + 多用户偏专业；数字为作者自报、未复现；配图与机构未在本线核到 PDF。发前建议 news 线自行复核。</li>
+    </ul>
+  </details>
+</div>
+
+<div class="card">
+  <h2>3 · How Much Do Coding Agents Over-Edit, and Why? An Empirical Study of Unneeded Edits in Repository-Level Agent Patches</h2>
+  <table class="kv">
+    <tr><th>原题</th><td><a href="https://arxiv.org/abs/2611.34875">How Much Do Coding Agents Over-Edit, and Why? An Empirical Study of Unneeded Edits in Repository-Level Agent Patches</a></td></tr>
+    <tr><th>中文一句话</th><td>agent 改的代码比开发者多，常被当成「过度编辑」，但<b>补丁大小说明不了多余改动是否必要、是什么、从哪来</b>；作者提出 <b>DRA</b>（Delta Residue Attribution）：回放轨迹、把最终补丁每块追到写入它的那一步、逐块回滚并重跑测试判断是否必要；在 SWE-bench Verified（6,728）+ DeepSWE（932）共 <b>7,660</b> 条已解决 GitHub Copilot CLI 轨迹、<b>18</b> 个前沿模型上实测：多余改动在 SWE-bench Verified 多为<b>加测试(61%)+文档(13%)</b>、DeepSWE 多为<b>代码(58%)</b>；两基准上 agent 代码平均至少和开发者一样必要（NP<sub>code</sub> 0.887 vs 0.864 / 0.797 vs 0.785）；SWE-bench Verified 平均 <b>11%</b> 代码单元仍不必要、其中 <b>89%</b> 会改变行为；建议基准在 resolve rate 旁报 code necessity（摘要自报，预印本）。</td></tr>
+    <tr><th>作者 / 机构</th><td>Aakash Goel · Benjamin Steenhoek · Yu Hu（3 位；摘要区未列机构）</td></tr>
+    <tr><th>提交 / 更新</th><td>2026-11-25（arXiv v1；<code>published=2026-11-25T18:37:06Z</code>）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.SE</code> ｜ 🏷 <b>借鉴</b>（harness 判分 · code agent 质量）</td></tr>
+    <tr><th>链接</th><td><a href="https://arxiv.org/abs/2611.34875">arXiv:2611.34875</a> ｜ abs 页 <code>200</code></td></tr>
+    <tr><th>推荐理由</th><td>对「只看 resolve rate」的评测口径给出<b>正交指标</b>。可落地：harness / zhulong 在 Pass@1 旁加一列「代码必要性」（逐块回滚重跑测试），并区分「加测试/文档」与「改代码」两类多余编辑；论文还给出「用 agent 可见测试剪枝（67% recall / 46% precision，89% 仍 resolve）」与「让 agent 自审 diff（36% / 66%）」的对照，可作 harness 级剪枝的预算参考。⚠️ 依赖 GitHub Copilot CLI + 特定测试集，跨 harness 需重跑。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>4 · Collect for Coverage, Replay with Evidence: Adaptive and Efficient On-Policy Distillation for Long-Horizon Agents</h2>
+  <table class="kv">
+    <tr><th>原题</th><td><a href="https://arxiv.org/abs/2611.34756">Collect for Coverage, Replay with Evidence: Adaptive and Efficient On-Policy Distillation for Long-Horizon Agents</a></td></tr>
+    <tr><th>中文一句话</th><td>全在线 on-policy 蒸馏对<b>长程 agent</b>太贵，因为每次更新都要新环境 rollout；prefix replay 省成本但有两个缺陷——教师-only 轨迹缺「学生诱导」的历史、固定位置调度找不到可能出现在任意深度上的关键决策；<b>CARE-OPD</b> 用「学生种子教师补全 + 响应级置信门控」扩大历史覆盖并过滤不可靠更新，再用「事后回放按下游执行证据选关键轮」；在 SWE 与 Deep Research 长程任务上超过在线 OPD 与先前 prefix replay；SWE-bench Verified 任务成功率 <b>59.5%</b>，相对异步在线 OPD 端到端训练时间 <b>-45%</b>、环境动作 <b>-44%</b>（摘要自报，预印本）。</td></tr>
+    <tr><th>作者 / 机构</th><td>Haowen Hou · Gen Li · Ruilin Li · … · Jiaqi Wang（14 位；摘要区未列机构）</td></tr>
+    <tr><th>提交 / 更新</th><td>2026-11-25（arXiv v1；<code>published=2026-11-25T17:27:31Z</code>）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.CL</code> ｜ 🏷 <b>借鉴</b>（posttrain · 长程 agent 蒸馏 / rollout 成本）</td></tr>
+    <tr><th>链接</th><td><a href="https://arxiv.org/abs/2611.34756">arXiv:2611.34756</a> ｜ abs 页 <code>200</code></td></tr>
+    <tr><th>推荐理由</th><td>直击 posttrain 的「长程 rollout 太贵」痛点：prefix replay + 证据式关键轮选择。可落地：① 记录「端到端训练时间 / 环境动作数」作为蒸馏效率的必报指标；② 用「下游执行是否成功」当关键轮筛选信号，替代固定的位置采样。⚠️ 摘要未给相对在线 OPD 的绝对成功率，比较须看完整表；「-45% / -44%」是相对异步在线 OPD 的自报值。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>5 · Maco-RL: Scaling Agent Capabilities with Mixed-Task Reinforcement Learning</h2>
+  <table class="kv">
+    <tr><th>原题</th><td><a href="https://arxiv.org/abs/2611.34703">Maco-RL: Scaling Agent Capabilities with Mixed-Task Reinforcement Learning</a></td></tr>
+    <tr><th>中文一句话</th><td>混合任务强化学习（MixRL）直接用<b>统一策略跨域</b>训练、持续扩展 agent 能力，不必分专家或额外蒸馏；但规模化 MixRL 面临「稳定高效的混合训练 / rollout 算力分配 / 持续扩展域」三大挑战；<b>Maco-RL</b> 用<b>配额式异步 rollout 调度</b>平衡各域梯度贡献、缓解 off-policy 来稳定训练，再引入 <b>Tri-Buffer Sampling (TBS)</b> 按样本「掌握程度」分配算力、兼顾前沿探索与已得能力；五个基准上把 <b>Qwen3.5-27B</b> 总分 <b>43.6 → 54.2 → 60.1</b>（持续扩展），追平 Qwen3.8-27B 前沿并再 <b>+5.7</b>；且比单任务 RL 用更少算力更新策略（摘要自报，预印本）。</td></tr>
+    <tr><th>作者 / 机构</th><td>Jiacheng Zhang · Qixing Zhou · Haiyang Wang · … · Zhaoxiang Zhang（9 位；摘要区未列机构）</td></tr>
+    <tr><th>提交 / 更新</th><td>2026-11-25（arXiv v1；<code>published=2026-11-25T16:59:27Z</code>）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.LG</code> ｜ 🏷 <b>借鉴</b>（posttrain · 多任务 RL / 算力分配）</td></tr>
+    <tr><th>链接</th><td><a href="https://arxiv.org/abs/2611.34703">arXiv:2611.34703</a> ｜ abs 页 <code>200</code></td></tr>
+    <tr><th>推荐理由</th><td>与 posttrain 的「多臂混合训练 / 算力预算」直接相关：把「域间梯度失衡」与「样本掌握度」做成两个可控旋钮。可落地：① 多域 RL 里先用配额调度做基线，记录各域梯度/损失占比；② 把 TBS 的「掌握度分桶」思路用于 posttrain 的混合 SFT/RL 数据配比。⚠️ 结论在 Qwen3.5/3.8-27B 规模，2B 替换基模需重测；「+5.7」为相对 Qwen3.8-27B 的自报增益。</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">🗣 voice_ready · 研究者言论</h3>
+<p class="small">本期无（本窗网络可达 <code>x.com</code>=<b>200</b>，但未取得可核验「本人原文推文 + 时间」且与本期论文直接相关的言论，宁缺勿滥；不硬凑、不用二手转述冒充原文）。</p>
+
+<h3 class="sec">对各线的可执行建议（6 线 · 无建议显式写「无」）</h3>
+<div class="card">
+  <table class="kv">
+    <tr><th>pretrain</th><td><b>无本期直接建议</b>（本期 5 篇均为推理/agent/蒸馏方向；架构类见 B 轨 GoogLeNet / Lion 条目）。</td></tr>
+    <tr><th>vision</th><td><b>无本期直接建议</b>（本期无多模态视觉编码器论文；B 轨 GoogLeNet 仅作架构史参考）。</td></tr>
+    <tr><th>harness</th><td>①（#3）在 Pass@1 旁加「代码必要性」指标，逐块回滚重跑测试；②（#2）多约束任务改「任一失败即整例失败」的硬判据，并加 ATC 式失败定位。</td></tr>
+    <tr><th>data</th><td>①（#1）把「被拒轨迹」纳入数据挖掘源，记录「每恢复一题成本」；②（#3）区分「加测试/文档」与「改代码」两类编辑，避免把加测试误判为噪声。</td></tr>
+    <tr><th>zhulong</th><td>①（#3）报告 resolve rate 时并列 code necessity，成本表加「剪枝后仍 resolve 比例」；②（#2）多目标评测用「共同成立」而非平均分。</td></tr>
+    <tr><th>designflow</th><td><b>无本期直接建议</b>（本期为方法/基准分析，非造题规范；不凑数）。</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">附录 · 本轮检索式与命中数（可核验）</h3>
+<div class="card">
+  <ul>
+    <li>查询：<code>export.arxiv.org/api/query?search_query=cat:cs.CL+OR+cat:cs.LG+OR+cat:cs.AI+OR+cat:cs.CV+OR+cat:cs.SE&amp;sortBy=submittedDate&amp;sortOrder=descending&amp;max_results=100</code> → <code>HTTP 200</code> / <code>application/atom+xml</code> / 247,865 B / 100 entry。</li>
+    <li>公告批 <code>published</code> 上界 = <code>2026-11-25T18:59Z</code>（最近一批，未前进）。</li>
+    <li>去重：与 <code>SEEN.md</code> 比对，剔除已收录；本期 5 篇均非重复（<code>2611.34928 / 2611.34920 / 2611.34875 / 2611.34756 / 2611.34703</code> 在 SEEN 0 命中）。</li>
+    <li>abs 页核验：5/5 <code>HTTP 200</code>（41,680 / 42,473 / 43,129 / 43,427 / 43,164 B）。</li>
+  </ul>
+</div>
+
+<footer>
+  research 线 · 双轨（A 最新论文 / B 经典论文）｜ 本文件自包含、零外链、离线可开 ｜ 生成于 2026-11-30 00:0x CST（r302）｜
+  推荐 = 待读线索，非结论；数字均为作者自报、未复现。
+</footer>
+
+</div>
+</body>
+</html>

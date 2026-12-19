@@ -1,0 +1,1 @@
+{"ts": "2026-11-30T08:55:00Z", "task_id": "EDA-Eval-DesignFlow-GvimGzGarbleDiagnose-001", "pi_model": "deepseek-v4-pro-cloud", "pi_thinking": "medium", "pi_dur_sec": 224, "pi_verdict": "PASS", "ref_check": "PASS", "shard": "A", "round": "r1784", "trace_session": "1795432293270_2vff9", "domain": "eda_other", "layer": "L1"}

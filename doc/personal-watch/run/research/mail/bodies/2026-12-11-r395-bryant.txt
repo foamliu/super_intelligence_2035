@@ -1,0 +1,18 @@
+Dear Professor Bryant,
+
+I am Yang Liu; I work on LLM agents and EDA evaluation, and my homepage is https://foamliu.github.io/.
+
+Your 1984 model of switch-level simulation has shaped how we reason about functional equivalence: a network of nodes and transistor switches, each node taking 0, 1, or X, each transistor open, closed, or indeterminate, with ratioed, precharged, and bidirectional pass-transistor behavior captured. I am building evaluation tasks for EDA agents and want a correct baseline for gate- and switch-level simulation.
+
+Three questions:
+
+1. When a node's value is resolved through parallel or series transistor paths, how did you decide when X must propagate versus when a definite 0 or 1 can still be inferred, and does that resolution stay sound under ratioed and precharged logic?
+
+2. Charge sharing and sneak paths can inject X widely. Did you rely on conservative X injection, or on strength/state resolution rules that avoid spurious X in large precharged networks, and which is more faithful today?
+
+3. If switch-level equivalence checking is used as a proxy for transistor-level correctness, where is it insufficient (analog or ratioed corner cases, timing), and is SPICE still required there?
+
+Thank you for your time.
+
+Best regards,
+Yang Liu

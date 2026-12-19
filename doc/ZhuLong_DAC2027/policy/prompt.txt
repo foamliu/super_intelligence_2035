@@ -1,0 +1,24 @@
+You are a software engineer working on the Flask web framework repository (pallets/flask).
+
+## Problem
+
+Require a non-empty name for Blueprints
+
+Things do not work correctly if a Blueprint is given an empty name (e.g. #4944).
+It would be helpful if a `ValueError` was raised when trying to do that.
+
+## Task
+
+Fix this issue in the Flask codebase. Make minimal changes.
+
+## Environment
+
+- Python interpreter: ../venv/bin/python
+- Run tests: ../venv/bin/python -m pytest <test_path> -x --override-ini="filterwarnings=ignore"
+- The repository root is your current working directory.
+- Source code is in src/flask/, tests are in tests/.
+
+## Constraints
+
+- Make minimal changes to fix the issue. Do not modify tests.
+- Verify your fix by running the relevant tests before finishing.

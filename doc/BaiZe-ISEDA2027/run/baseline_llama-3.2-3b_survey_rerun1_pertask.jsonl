@@ -1,0 +1,158 @@
+{"task_id": "EDA-Eval-PyAether-001", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-002", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-003", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-004", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-005", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-006", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-007", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-008", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-009", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-010", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-011", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-012", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-013", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-014", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-015", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-016", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-017", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-018", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-019", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-020", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-021", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-022", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-023", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-024", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-025", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-026", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-027", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-028", "completion": "def set_monte_carlo_mode(session: pyAether.MdePlatSession, enable: bool) -> bool:\n    \"\"\n    Configures the Monte Carlo simulation setting for a given active MDE Platform session.\n    \n    The function should check the 'enable' argument:\n    - If True, it must turn on the Monte Carlo run mode.\n    - If False, it must turn off the Monte Carlo run mode.\n    \n    Finally, it should verify if the operation was successful by checking the current state of the session.\n    \n    Args:\n        session (pyAether.MdePlatSession): An active MDE Platform session object.\n        enable (bool): Target state. True to enable Monte Carlo, False to disable.\n    \n    Returns:\n        bool: True if the session's Monte Carlo state matches the 'enable' argument after the operation, False otherwise.\n    \"\"\n    # Implement the logic to set the Monte Carlo mode\n    return enable", "status": "success"}
+{"task_id": "EDA-Eval-PyAether-029", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-030", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-031", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-032", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-033", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-034", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-035", "completion": "def create_styled_polyline(points, width, color_name, pattern):\n    # ...", "status": "success"}
+{"task_id": "EDA-Eval-PyAether-036", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-037", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-038", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-039", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-040", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-041", "completion": "def find_contiguous_segments(scanline_mask: pyScript.emyBitArray) -> List[Tuple[int, int]]:\n    \"\"\"\n    Analyzes a bitmask representing a layout scanline to find all contiguous segments of 1s.\n\n    In physical layout analysis, it's common to process a design slice by slice (scanline). This function models such a process. It takes a bitmask where '1' represents the presence of metal and '0' represents empty space. The goal is to identify all uninterrupted blocks of metal.\n\n    The function should return a list of tuples. Each tuple should contain two integers: the starting index of a contiguous block of 1s, and the length of that block.\n\n    The order of segments in the output list should be by their starting index, from smallest to largest.\n\n    Args:\n        scanline_mask (pyScript.emyBitArray): A pyAether bit array representing the layout scanline.\n\n    Returns:\n        List[Tuple[int, int]]: A list of (start_index, length) tuples for each contiguous segment of 1s. If no segments are found, an empty list should be returned.\n\n    Example:\n        # A 10-bit scanline with three metal segments: '0110111001'\n        # Segment 1: starts at index 1, length 2\n        # Segment 2: starts at index 4, length 3\n        # Segment 3: starts at index 9, length 1\n        mask = pyScript.emyBitArray(10)\n        mask.set(1); mask.set(2); mask.set(4); mask.set(5); mask.set(6); mask.set(9);\n\n        segments = find_contiguous_segments(mask)\n        # The expected output is [(1, 2), (4, 3), (9, 1)]\n        assert segments == [(1, 2), (4, 3), (9, 1)]\n    \"\"\n", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-042", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-043", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-044", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-045", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-046", "completion": "def configure_dc_variable_sweep(var_name: str, start: str, stop: str, step: str) -> 'ae.MdeDcAnalysis':\n    # ...", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-047", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-048", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-049", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-050", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-051", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-052", "completion": "def validate_netlist_configurations(configurations: List[Dict[str, object]]) -> Dict[str, str]:\n    \n    # Batch validates multiple netlist view configurations for CI/CD health checks.\n    \n    # Args:\n    #     configurations (List[Dict]): A list of configuration dictionaries. Each dict contains:\n    #         - 'id' (str): Unique identifier for the config.\n    #         - 'view_list' (List[str]): The view search order.\n    #         - 'stop_list' (List[str]): The stop view list.\n    #         - 'candidates' (List[str]): Available candidate views.\n    #     \n    # Returns:\n    #         Dict[str, str]: A report dictionary.\n    #             - Keys are configuration IDs.\n    #             - Values are 'VALID' if the config is correct, otherwise the error message string.\n    return {'VALID': ''}", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-053", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-054", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-055", "completion": "def create_lsf_policy(job_name: str, queue_name: str, max_jobs: int) -> 'pyScript.MdePlatLSFJobPolicy':\n    # ...", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-056", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-057", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-058", "completion": "def generate_balanced_policies(configs: List[Tuple[str, str, int]]) -> List[pyScript.MdePlatOGEJobPolicy]:\n    # ...", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-059", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-060", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-061", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-062", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-063", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-064", "completion": "def get_first_lib_file_type(lib_name: str) -> str:\n    # Get the library object corresponding to the given library name.\n    lib = pyAether.get_library(lib_name)\n\n    # Access the list of files associated with that library.\n    files = lib.get_files()\n\n    # Return the type string of the first file object in that list.\n    return files[0].get_type()", "status": "success"}
+{"task_id": "EDA-Eval-PyAether-065", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-066", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-067", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-068", "completion": "def create_cartoon_box_from_points(p1, p2):\\n    # Create a rectangular cartoon box defined by two corner points\\n    cartoon_box = pyAether CartoonBox()\\n    cartoon_box.add_point(p1)\\n    cartoon_box.add_point(p2)\\n    return cartoon_box", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-069", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-070", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-071", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-072", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-073", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-074", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-075", "completion": "def batch_create_sorted_lpps(configs: List[Dict[str, int]]) -> List[pyScript.EmyLPPHeader]:\n    \n    # ...", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-076", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-077", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-078", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-079", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-080", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-081", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-082", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-083", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-084", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-085", "completion": "def get_polygon_intersection(poly1: List[Tuple[float, float]], poly2: List[Tuple[float, float]]) -> List[List[Tuple[float, float]]]:\n    # Implement the intersection of two polygons using pyAether's geometric operation API\n    # This function takes two polygons defined by their vertices and returns the polygon(s) representing their overlapping area.\n\n    # Args:\n    #     poly1: A list of (x, y) tuples representing the vertices of the first polygon.\n    #     poly2: A list of (x, y) tuples representing the vertices of the second polygon.\n\n    # Returns:\n    #     A list of polygons (each a list of (x, y) tuples) representing the intersection area.\n    #     Returns an empty list if there is no intersection.\n    return []", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-086", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-087", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-088", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-089", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-090", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-091", "completion": "def create_physical_pin(net, fig, pin_name, term):\n    # Implementation of create_physical_pin function\n    pass", "status": "success"}
+{"task_id": "EDA-Eval-PyAether-092", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-093", "completion": "def update_instance_master(header: 'pyAether.emyInstHeader', new_lib: str, new_cell: str, new_view: str, force_replace: bool = False) -> bool:\n    \"\"\"\n    Updates the master reference for a group of instances associated with the given instance header.\n    Essentially, this replaces the component definition (Master) for these instances with a new one specified by the library, cell, and view names.\n\n    Args:\n        header (pyAether.emyInstHeader): The instance header object to be processed.\n        new_lib (str): The name of the new library.\n        new_cell (str): The name of the new cell.\n        new_view (str): The name of the new view.\n        force_replace (bool, optional): If True, replaces parameters without checking for mismatches. Defaults to False.\n\n    Returns:\n        bool: True if the operation was successful, False otherwise.\n    \"\"\"\n    # ...", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-094", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-095", "completion": "def count_intersection_polygons(target_points, chopper_points):\n    # Implement the logic to count the intersection polygons here\n    pass", "status": "success"}
+{"task_id": "EDA-Eval-PyAether-096", "completion": "import pyAether\nimport pyAether as pyScript\ndef regex_substitute(target_str: str, pattern: str, replace_str: str, index: int = 0) -> str:\\n    \n    \n    return target_str", "status": "success"}
+{"task_id": "EDA-Eval-PyAether-097", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-098", "completion": "def delete_design_figures(figure_list):\n    for figure in figure_list:\n        figure.delete()", "status": "success"}
+{"task_id": "EDA-Eval-PyAether-099", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-100", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-101", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-102", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-103", "completion": "def add_highlight_rect(lib_name: str, cell_name: str, view_name: str, coords: tuple, color_index: int):\n    # code here", "status": "success"}
+{"task_id": "EDA-Eval-PyAether-104", "completion": "def auto_connect_path(cv, points):\n    # code here", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-105", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-106", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-107", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-108", "completion": "lib_name = ", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-109", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-110", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-111", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-112", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-113", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-114", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-115", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-116", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-117", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-118", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-119", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-120", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-121", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-122", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-123", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-124", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-125", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-126", "completion": "pass", "status": "timeout"}
+{"task_id": "EDA-Eval-PyAether-127", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-128", "completion": "pass", "status": "timeout"}
+{"task_id": "EDA-Eval-PyAether-129", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-130", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-131", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-132", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-133", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-134", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-135", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-136", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-137", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-138", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-139", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-140", "completion": "import pyAether\nimport pyAether as ae\ndef create_merged_blockage(cv, layer1, layer2, out_layer, size_val):\n    # Initialize a GOA session on the given CellView (cv)\n    goa = ae.GOA(cv)\n    # Load the shapes on layer1 and layer2 as GOA layers\n    layer1_goa = goa.load_layer(layer1)\n    layer2_goa = goa.load_layer(layer2)\n    # Perform a boolean OR (union) operation on these two layers\n    merged_layer = goa.layer_or(layer1_goa, layer2_goa)\n    # Perform a Sizing operation on the merged result, expanding it outwards by a distance of size_val\n    sized_layer = goa.sizing(merged_layer, size_val)\n    # Save the final resulting shapes back to the out_layer in the cv\n    sized_layer.save(out_layer)\n    # Close the GOA session\n    goa.close()\n    # Return the total area of the finally generated shapes\n    return sized_layer.area()", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-141", "completion": "", "status": "success"}
+{"task_id": "EDA-Eval-PyAether-142", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-143", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-144", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-145", "completion": "def convert_blockages_to_boundaries(cv: ae.emyDesign) -> int:\n    # Convert all blockages in the given cellview to boundary shapes (Rect or Polygon).\n    # ...", "status": "success"}
+{"task_id": "EDA-Eval-PyAether-146", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-147", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-148", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-149", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-150", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-151", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-152", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-153", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-154", "completion": "def create_highlight_polyline(hilit_set, points):\n    # Create a polyline highlight shape in the given highlight set using a list of coordinates.\n    pass\ndef create_highlight_polyline(hilit_set, points):\n    # Create a polyline highlight shape in the given highlight set using a list of coordinates.\n    pass\ndef create_highlight_polyline(hilit_set, points):\n    # Create a polyline highlight shape in the given highlight set using a list of coordinates.\n    pass\ndef create_highlight_polyline(hilit_set, points):\n    # Create a polyline highlight shape in the given highlight set using a list of coordinates.\n    pass\ndef create_highlight_polyline(hilit_set, points):\n    # Create a polyline highlight shape in the given highlight set using a list of coordinates.\n    pass\ndef create_highlight_polyline(hilit_set, points):\n    # Create a polyline highlight shape in the given highlight set using a list of coordinates.\n    pass\ndef create_highlight_polyline(hilit_set, points):\n    # Create a polyline highlight shape in the given highlight set using a list of coordinates.\n    pass\ndef create_highlight_polyline(hilit_set, points):\n    # Create a polyline highlight shape in the given highlight set using a list of coordinates.\n    pass\ndef create_highlight_polyline(hilit_set, points):\n    # Create a polyline highlight shape in the given highlight set using a list of coordinates.\n    pass\ndef create_highlight_polyline(hilit_set, points):\n    # Create a polyline highlight shape in the given highlight set using a list of coordinates.\n    pass\ndef create_highlight_polyline(hilit_set, points):\n    # Create a polyline highlight shape in the given highlight set using a list of coordinates.\n    pass\ndef create_highlight_polyline(hilit_set, points):\n    # Create a polyline highlight shape in the given highlight set using a list of coordinates.\n    pass\ndef create_highlight_polyline(hilit_set, points):\n    # Create a polyline highlight shape in the given highlight set using a list of coordinates.\n    pass\ndef create_highlight_polyline(hilit_set, points):\n    # Create a polyline highlight shape in the given highlight set using a list of coordinates.\n    pass\ndef create_highlight_polyline(hilit_set, points):\n    # Create a polyline highlight shape in the given highlight set using a list of coordinates.\n    pass\ndef create_highlight_polyline(hilit_set, points):\n    # Create a polyline highlight shape in the given highlight set using a list of coordinates.\n    pass\ndef create_highlight_polyline(hilit_set, points):\n    # Create a polyline highlight shape in the given highlight set using a list of coordinates.\n    pass\ndef create_highlight_polyline(hilit_set, points):\n    # Create a polyline highlight shape in the given highlight set using a list of coordinates.\n    pass\ndef create_highlight_polyline(hilit_set, points):\n    # Create a polyline highlight shape in the given highlight set using a list of coordinates.\n    pass\ndef create_highlight_polyline(hilit_set, points):\n    # Create a polyline highlight shape in the given highlight set using a list of coordinates.\n    pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-155", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-156", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-157", "completion": "pass", "status": "fail"}
+{"task_id": "EDA-Eval-PyAether-158", "completion": "pass", "status": "fail"}

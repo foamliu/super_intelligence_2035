@@ -1,0 +1,18 @@
+Dear Professor Clarke,
+
+I am Yang Liu, a researcher in LLM agents and chip-design automation (https://foamliu.github.io/).
+
+I have been reading your 1992 Information and Computation paper with Burch, McMillan, Dill and Hwang on symbolic model checking. What I keep returning to is how reachability stays symbolic throughout: state sets and the transition relation are BDDs, quantification is done early, and CTL fixed points prove properties of designs with about 10^20 states without enumerating them. I am building formal-verification tasks for EDA agents, where a checker must decide equivalence or an invariant without a commercial tool.
+
+Three questions:
+
+1. How strongly does the result depend on BDD variable order, and is there a practical signal — say transition-relation size or fixed-point convergence rate — that predicts when reachability will blow up?
+
+2. For full CTL, the nested fixed points for EG and EU are the expensive part. If only safety (AG) invariants are needed, how much simpler and faster is the computation in practice?
+
+3. For today's control-heavy designs, when would you still prefer BDD-based symbolic model checking over SAT-based bounded or IC3-style checking, and what design characteristic decides it?
+
+Thank you for your time.
+
+Best regards,
+Yang Liu

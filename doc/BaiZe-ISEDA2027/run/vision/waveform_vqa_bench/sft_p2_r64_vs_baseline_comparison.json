@@ -1,0 +1,10 @@
+{
+  "baseline_mean": 0.0778,
+  "baseline_std": 0.0192,
+  "sft_mean": 0.5333,
+  "sft_std": 0.0,
+  "delta": 0.4555,
+  "mcnemar_b": 52,
+  "mcnemar_c": 3,
+  "mcnemar_p": 0.0,
+  "significant": 

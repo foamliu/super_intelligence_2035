@@ -1,0 +1,17 @@
+{
+  "arm": "gemma-4-e2b_survey",
+  "model": "gemma-4-E2B-it",
+  "model_path": "/nas_data/app.e0031982/models/gemma-4-E2B-it",
+  "served_model_name": "gemma-4-e2b",
+  "endpoint": "http://127.0.0.1:8097/v1",
+  "gpu": "GPU4(:8097)",
+  "parser": "gemma4",
+  "serving_engine": "vLLM",
+  "run": 1,
+  "n_tasks": 158,
+  "n_pass": 7,
+  "pass_rate_pct": 4.43,
+  "pass_rate_fraction": 0.04430379746835443,
+  "caliber": "A0_base_ragfix (has-RAG :9003 + sandbox reachable + no_sandbox prompt + cline harness + PreToolUse hook + -p 8 -n + 158 tasks + Pass@1 + 2500s + 1-run)",
+  "timestamp": "2026-12-09T12:47:49+08:00"
+}

@@ -1,0 +1,14 @@
+Dear Professor Skadron,
+
+I am Yang Liu, a researcher working on LLM systems and LLM agents for EDA (homepage: https://foamliu.github.io/). I am writing about your 2008 Queue paper "Scalable Parallel Programming with CUDA" — specifically the claim that a stable thread/block/grid hierarchy plus per-block shared memory lets performance scale without rewriting code.
+
+We tune transformer kernels for training throughput, and that paper is still the clearest statement of the model we reason in. Three questions:
+
+1) For bandwidth-bound attention, is the paper's guidance to maximize occupancy still the dominant lever, or has arithmetic-intensity/tiling superseded raw occupancy as the first-order knob?
+2) With cp.async and TMA the hardware now drives much of the shared-memory pipeline; does that weaken the case for programmer-managed tiling, or just move the tuning surface?
+3) Your HotSpot work treats power and thermal as first-order; do you see power as the real ceiling on "scalable" GPU programming today, more than the programming model itself?
+
+Thank you for the foundational paper.
+
+Best regards,
+Yang Liu

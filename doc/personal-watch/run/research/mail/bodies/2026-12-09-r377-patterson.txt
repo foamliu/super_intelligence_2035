@@ -1,0 +1,15 @@
+Dear Professor Patterson,
+
+I'm Yang Liu; I work on system-level evaluation of LLM and agent workloads, homepage https://foamliu.github.io/.
+
+Your CACM 2009 "Roofline" paper is the model I use to sanity-check throughput numbers before trusting them. I'm applying it to transformer inference where the KV cache dominates memory traffic, and I keep hitting three ambiguities.
+
+Three questions:
+1. When a kernel's arithmetic intensity depends on a KV-cache policy (e.g., quantizing the cache from FP16 to int8), should the bytes axis count only per-layer cache traffic, or the whole model's steady-state cache footprint per token? The two choices move the point across the roofline knee.
+2. Is the "ceiling" best computed per kernel or per end-to-end model? For a multi-kernel pipeline the per-kernel rooflines can each look near-optimal while the model is far from its attainable bound.
+3. Does the model systematically mispredict workloads that trade recomputation for memory (recompute vs. store activations / cache)? If so, what is the smallest correction you would add?
+
+Thank you.
+
+Best regards,
+Yang Liu

@@ -1,0 +1,15 @@
+mc	slug	user	host	session_file	keywords	note
+96	wwbbk	wellesc	hfeg0pkn004	1789629306325_wwbbk.messages.json	netlist:303;hspice:113;waveview:68;analog:29;pex:7;aether:7;pyaether:6;mosfet:4;	NFS-stale r1691 (ls cached, head ENOENT); wellesc over-mined (6+ B cases); netlist-dominant C-ish
+32	ikvw7	yinyus	hfeg0pfn134		drc:75;hspice:27;	DRC-dominant C-shard, not B-spice
+32	7w8al	yinyus	hfeg0pfn134		drc:75;hspice:27;	DRC-dominant C-shard, not B-spice (same trace as ikvw7)
+24	cfcb1	tongni	hfeg0pkn001		analog:96;hspice:22;lvs:10;netlist:5;.cdl:4;calibre:3;lib.defs:2;drc:2;	NFS-stale r1690 (tongni home); analog-dominant C-ish; tongni over-mined
+14	860pl	alan17z	hfeg0pkn004		waveview:27;hspice:2;pyaether:1;	waveview-dominant thin; alan17z off-domain per r1685
+6	b7h5w	mike	hfeg0pfn081		aether:7;hspice:2;cadence:2;	aether-dominant thin; mike over-mined (430uk TranStimSync)
+6	l2nww	xflin	hfeg0pkn001	1795693821647_l2nww.messages.json	waveview:29;hspice:4;synopsys:3;	NFS-stale r1691 (ls cached, head/stat ENOENT, EXACT path confirmed); xflin home was readable r1686 now stale; waveview-dominant thin
+5	v97l7	e0030694	hfeg0plg99		schematic:80;hspice:4;spectre:3;virtuoso:2;netlist:2;.gds:2;synopsys:1;	schematic-dominant C-shard thin
+# r1691 fresh-lead audit: 220 spice-lead mc>=5 candidates on 13 known-readable hosts (hfeg0plg17/72/16, hfeg0pkn001/003/004/005, hfeahpc501, hfeg0plg93/95, hfeg0pfn134/136, hfeg0pjn200).
+# Dedup vs 4-shard touched-slug set (5038 slugs): 212 USED, 8 FRESH.
+# 8 fresh: 3 C-shard (DRC/schematic-dominant), 2 over-mined (wellesc/tongni), 3 thin (mc<=14, hspice<=4).
+# NFS-stale confirmed for 2 of 8 (wwbbk wellesc, l2nww xflin) via ssh+exact-path stat.
+# KEY NEW FINDING: xflin home (hfeg0pkn001) was readable in r1686 (h5lmq), now NFS-stale in r1691 -> staleness SPREAD since r1686.
+# Conclusion: B-spice produce pool definitively exhausted on readable hosts too. Await NFS recovery or new scan.

@@ -1,0 +1,29 @@
+{
+ "arm": "survey_mistral-24b",
+ "source": "baseline-nailed §D Stage3 5-run finalize (arm=survey_mistral-24b, .17 口径, 修复量尺)",
+ "protocol": "158 / Pass@1 / 2500s / single-trace / 5-run / -p 8 -n (frozen)",
+ "n_runs_completed": 0,
+ "n_runs_requested": 1,
+ "per_run_pass_rate": {},
+ "five_run_mean": null,
+ "five_run_std": 0.0,
+ "five_run_ci_note": "sd reported (n=0); for paper use McNemar/paired-bootstrap on per-task outcomes",
+ "per_task_pass_distribution_0_to_N": {},
+ "per_task_categories": {
+  "pass_all_runs": 0,
+  "fail_all_runs": 0,
+  "partial": 0,
+  "n_tasks": 0
+ },
+ "dominant_fail_mode_over_failing_tasks": {},
+ "four_metric_means_over_runs": {
+  "agent_loop_entry_rate": null,
+  "tool_call_count_mean": null,
+  "error_rate_mean": null,
+  "rag_queried_rate": null
+ },
+ "pertask_profile_present": {},
+ "report_model_name_per_run": {},
+ "note_model_identity": "final_report.model_name is a stale config.yaml tag; authoritative identity = curl /v1/models id + session_models_seen in pertask (B1 crosscheck; see per-run pertask identity_crosscheck)",
+ "per_task_pass_count_by_run": {}
+}

@@ -1,0 +1,23 @@
+{
+  "test": "ufw_l3_vs_env14_uid_dedup",
+  "method": "sample UFW-L3 uids (N parquets), scan all en_v1_4 S2-source parquets for UID matches",
+  "ufw_l3_sample_parquets": 8,
+  "ufw_l3_sample_rows": 4157160,
+  "ufw_l3_sample_unique_uids": 4157160,
+  "env14_source_snapshots": [
+    "CC-MAIN-2013-20",
+    "CC-MAIN-2015-32",
+    "CC-MAIN-2017-17",
+    "CC-MAIN-2018-34",
+    "CC-MAIN-2019-51",
+    "CC-MAIN-2021-39",
+    "CC-MAIN-2024-22"
+  ],
+  "env14_parquets_scanned": 3584,
+  "env14_total_rows": 156559916,
+  "uid_matches": 0,
+  "overlap_rate_pct": 0.0,
+  "elapsed_sec": 215.5,
+  "conclusion": "LOW (<1%)",
+  "timestamp": "2026-12-09 00:35:17"
+}

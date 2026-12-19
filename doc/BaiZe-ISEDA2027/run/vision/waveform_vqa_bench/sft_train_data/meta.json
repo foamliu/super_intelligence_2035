@@ -1,0 +1,38 @@
+{
+  "n_records": 5003,
+  "n_images": 67,
+  "seeds": [
+    999,
+    1000,
+    1001,
+    1002,
+    1003
+  ],
+  "eval_seed": 42,
+  "by_level": {
+    "L3": 1510,
+    "L1": 1644,
+    "L2": 1849
+  },
+  "by_skill": {
+    "protocol_ack": 171,
+    "glitch_detect": 260,
+    "amplitude_read": 219,
+    "amplitude_pp": 219,
+    "cycle_count": 548,
+    "period_read": 219,
+    "freq_ratio": 324,
+    "period_compare": 324,
+    "freq_compare": 324,
+    "counter_final_value": 219,
+    "counter_hex": 219,
+    "glitch_position": 137,
+    "rise_edge_count": 329,
+    "fall_edge_count": 329,
+    "duty_cycle": 329,
+    "high_time_fraction": 329,
+    "delay_measure": 252,
+    "setup_violation": 252
+  },
+  "leakage_check": "train seeds 999-1003 != eval seed 42 -> cheat_rate=0 by construction"
+}

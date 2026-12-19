@@ -1,0 +1,22 @@
+{
+  "arm": "phi-4-mini-native-retry_survey_run1",
+  "model": "Phi-4-mini-instruct",
+  "model_path": "/nas_data/app.e0031982/models/Phi-4-mini-instruct",
+  "served_model_name": "phi-4-mini",
+  "endpoint": "http://127.0.0.1:8096/v1",
+  "gpu": "GPU5(:8096)",
+  "parser": "phi4mini_native",
+  "serving_engine": "vllm (direct, NO proxy)",
+  "run": 1,
+  "n_tasks": 158,
+  "n_pass": 0,
+  "pass_rate_pct": 0.0,
+  "pass_rate_fraction": 0.0,
+  "n_code_generated": 0,
+  "caliber": "A0_base_ragfix (has-RAG :9003 + sandbox reachable + no_sandbox prompt + cline harness + PreToolUse hook + -p 8 -n + 158 tasks + Pass@1 + 2500s + 1-run)",
+  "infra_fail": true,
+  "infra_reason": "phi4mini_native parser (direct serve, no proxy) — model does NOT generate tool_calls with tool_choice=auto. Verified: tool_calls=None when tool_choice=auto; tool_calls work when tool_choice forced to specific function. Cline uses tool_choice=auto, so model generates garbled conversational text instead of MCP tool calls. 0 .py files after 6+ min (8 workers). This is the 4th attempt (prev: hermes/phi4_mini_json/phi4mini_native+proxy). Root cause = Phi-4-mini-instruct chat template does not support auto tool selection via OpenAI-compatible API.",
+  "batch_id": "phi4mini_native_retry_run1_2026_1209_231429",
+  "timestamp": "2026-12-09T23:21:42+08:00",
+  "note": "NOT a capability conclusion. Model may perform well with harness that forces tool_choice=function. vLLM 0.33.0 phi4mini_native parser correctly parses <|tool_call|> tags when model generates them, but model does not generate them with auto choice."
+}

@@ -1,0 +1,35 @@
+{%- if messages[0]['role'] == 'system' -%}
+{{ '<|system|>' + messages[0]['content'] }}
+{%- if tools -%}
+{{ '<|tool|>' + tools | tojson + '<|/tool|>' }}
+{%- endif -%}
+{{ '<|end|>' }}
+{%- set loop_messages = messages[1:] -%}
+{%- else -%}
+{%- if tools -%}
+{{ '<|system|>' + 'You are a helpful assistant.' + '<|tool|>' + tools | tojson + '<|/tool|>' + '<|end|>' }}
+{%- endif -%}
+{%- set loop_messages = messages -%}
+{%- endif -%}
+{%- for message in loop_messages -%}
+{%- if message['role'] == 'user' -%}
+{{ '<|user|>' + message['content'] + '<|end|>' }}
+{%- elif message['role'] == 'assistant' -%}
+{%- if message['tool_calls'] -%}
+{{ '<|assistant|>' }}
+{%- for tc in message['tool_calls'] -%}
+{{ '<|tool_call|>' + '{"name": "' + tc['function']['name'] + '", "arguments": ' + tc['function']['arguments'] + '}' + '<|/tool_call|>' }}
+{%- endfor -%}
+{{ '<|end|>' }}
+{%- else -%}
+{{ '<|assistant|>' + message['content'] + '<|end|>' }}
+{%- endif -%}
+{%- elif message['role'] == 'tool' -%}
+{{ '<|tool_response|>' + message['content'] + '<|end|>' }}
+{%- endif -%}
+{%- endfor -%}
+{%- if add_generation_prompt -%}
+{{ '<|assistant|>' }}
+{%- else -%}
+{{ eos_token }}
+{%- endif -%}

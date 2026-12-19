@@ -1,0 +1,16 @@
+Dear Dr. Kumar,
+
+I am Yang Liu, working on LLM agents for chip-design verification (homepage: https://foamliu.github.io/). I read CQL while thinking about reusing stored agent trajectories: when we warm-start a policy from older rollouts, value estimates can drift toward actions the data rarely covers.
+
+What I found most useful is that a conservative Q-function lower-bounds the policy value, and that this needs only a simple regularizer on top of the Bellman error, with the improvement guarantee stated explicitly rather than assumed.
+
+Three questions:
+
+1. How do you set the conservative penalty strength when the offline data is narrow but the evaluation policy is broader? Is there a rule, or do you sweep it per task?
+2. On long-horizon agent tasks with sparse terminal rewards, does CQL still help when only a small fraction of trajectories succeed?
+3. When comparing against online fine-tuning, which metric do you trust to catch overestimation that does not show up in offline returns?
+
+Thank you for the clear derivation and the open code.
+
+Best regards,
+Yang Liu

@@ -1,0 +1,16 @@
+I am Yang Liu, a researcher working on LLM agents and domain benchmarks; you can find my work at https://foamliu.github.io/.
+
+I am revisiting GLUE (arXiv 1804.07461) while building evaluation for EDA-domain agents. What I find most reusable is the model-agnostic multi-task framing plus the hand-crafted diagnostic suite for linguistic analysis, and the sober finding that multi-task and transfer baselines did not clearly beat training a separate model per task.
+
+Three questions:
+
+1) Looking back, which parts of the diagnostic suite actually exposed model weaknesses versus were simply too easy or too hard? If you rebuilt it for generative and agentic models, what would you keep or drop?
+
+2) GLUE used scarce per-task data to incentivize sharing knowledge. For narrow domain benchmarks built from expert traces (our EDA case), what contamination and leakage controls would you add now?
+
+3) The aggregate score hides per-task regressions. What reporting scheme would you recommend so a single macro-average cannot mask a collapse on one task?
+
+Thank you for your time.
+
+Best regards,
+Yang Liu

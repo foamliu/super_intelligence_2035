@@ -1,0 +1,12 @@
+{
+  "comparison": "P14 vs P13",
+  "n_common": 313,
+  "p14_correct": 225,
+  "p13_correct": 228,
+  "b": 14,
+  "c": 17,
+  "delta_pp": -0.96,
+  "p_value": 0.7201,
+  "significant": false,
+  "prereg_criterion_met": false
+}

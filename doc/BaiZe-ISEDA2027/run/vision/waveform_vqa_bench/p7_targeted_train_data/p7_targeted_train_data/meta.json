@@ -1,0 +1,44 @@
+{
+  "n_records": 2406,
+  "seeds": [
+    3000,
+    3001,
+    3002,
+    3003,
+    3004
+  ],
+  "eval_seed": 42,
+  "by_skill": {
+    "amplitude_read": 380,
+    "amplitude_pp": 380,
+    "duty_cycle": 370,
+    "high_time_fraction": 370,
+    "protocol_ack": 183,
+    "glitch_detect": 50,
+    "glitch_position": 24,
+    "freq_ratio": 64,
+    "period_compare": 64,
+    "freq_compare": 64,
+    "delay_measure": 56,
+    "setup_violation": 56,
+    "cycle_count": 108,
+    "period_read": 47,
+    "rise_edge_count": 61,
+    "fall_edge_count": 61,
+    "counter_final_value": 34,
+    "counter_hex": 34
+  },
+  "by_mode": {
+    "vqa": 2406
+  },
+  "base_adapter": "/nas_data/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/vision/waveform_vqa_bench/sft_p6_merged_adapter",
+  "degraded_skills": [
+    "amplitude_pp",
+    "amplitude_read",
+    "duty_cycle",
+    "high_time_fraction",
+    "protocol_ack"
+  ],
+  "upweight_ratio": "70% degraded + 30% other",
+  "leakage_check": "train seeds 3000-3004 != eval seed 42 -> cheat_rate=0 by construction"
+}

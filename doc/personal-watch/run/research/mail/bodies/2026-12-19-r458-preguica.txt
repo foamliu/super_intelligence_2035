@@ -1,0 +1,16 @@
+Prezado Professor Preguiça,
+
+I am Yang Liu, and my recent work concerns concurrent evaluation harnesses for LLM agents and their shared result logs; https://foamliu.github.io/.
+
+I have been reading your 2011 SSS paper on Conflict-Free Replicated Data Types. Your formalization of Strong Eventual Consistency, the state-based and operation-based recipes, and the clean add/remove set semantics match our problem of several agent replicas writing scores and evidence without coordination.
+
+Three questions:
+
+1. For an append-only judge ledger where cases are scored independently, does the state-based monotonic-semilattice formulation or the op-based commutativity formulation give simpler metadata and proof obligations? Where do logical clocks or causal delivery remain unavoidable?
+2. In the set constructions with clean add/remove semantics and the graph type, tombstones and metadata grow with concurrency. What observable workload statistics predict when this metadata costs more than the avoided coordination, especially for long-running agent traces?
+3. CRDTs guarantee convergence but not cross-entry invariants such as no double-scoring or a consistent global ranking. What minimal invariant-checking, compensation, or escrow layer would you suggest, and when should a hybrid system use consensus or serializable isolation?
+
+Thank you for your time.
+
+Best regards,
+Yang Liu

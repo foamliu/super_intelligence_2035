@@ -1,0 +1,24 @@
+2026-12-06 03:19:50
+===PID 1055219===
+    PID     ELAPSED CMD
+1055219    02:17:24 bash eval/run_batch.sh --workers 4 --status /nasdata/app.e0031982/code/EDA-Flow-Bench/eval/status_thermo_r28.jsonl
+===run_batch procs===
+app.e00+ 1055219       1  0 01:02 ?        00:00:00 bash eval/run_batch.sh --workers 4 --status /nasdata/app.e0031982/code/EDA-Flow-Bench/eval/status_thermo_r28.jsonl
+app.e00+ 1708078 1708072  0 03:16 ?        00:00:00 bash /nasdata/app.e0031982/code/EDA-Flow-Bench/eval/run_one.sh EDA-Eval-DesignFlow-ConvexEnclosePcellGen-001 --model doubao-seed-2.0-pro-cloud --thinking low --timeout 2400 --status /nasdata/app.e0031982/code/EDA-Flow-Bench/eval/status_thermo_r28.jsonl
+app.e00+ 1709620 1709615  0 03:17 ?        00:00:00 bash /nasdata/app.e0031982/code/EDA-Flow-Bench/eval/run_one.sh EDA-Eval-DesignFlow-NoStimulusVecDiag-001 --model doubao-seed-2.0-pro-cloud --thinking low --timeout 2400 --status /nasdata/app.e0031982/code/EDA-Flow-Bench/eval/status_thermo_r28.jsonl
+app.e00+ 1712450 1712443  0 03:17 ?        00:00:00 bash /nasdata/app.e0031982/code/EDA-Flow-Bench/eval/run_one.sh EDA-Eval-DesignFlow-RunScenarioExtractProduce-001 --model doubao-seed-2.0-pro-cloud --thinking low --timeout 2400 --status /nasdata/app.e0031982/code/EDA-Flow-Bench/eval/status_thermo_r28.jsonl
+app.e00+ 1716101 1716096  0 03:18 ?        00:00:00 bash /nasdata/app.e0031982/code/EDA-Flow-Bench/eval/run_one.sh EDA-Eval-DesignFlow-SpGen-001 --model doubao-seed-2.0-pro-cloud --thinking low --timeout 2400 --status /nasdata/app.e0031982/code/EDA-Flow-Bench/eval/status_thermo_r28.jsonl
+===status wc===
+135 /nasdata/app.e0031982/code/EDA-Flow-Bench/eval/status_thermo_r28.jsonl
+===log mtime===
+2026-12-06 03:18:36.312643000 +0800
+===log tail===
+[worker 138] START EDA-Eval-DesignFlow-RunScenarioExtractProduce-001
+[135/500] [█████░░░░░░░░░░░░░░░] 27% | PASS:36 FAIL:97 | 2:16:10<6:05:00, 0.02/s, 60.5s/it | running: EDA-Eval-DesignFlow-ConvexEnclosePcellGen-001, EDA-Eval-DesignFlow-NoStimulusVecDiag-001, EDA-Eval-DesignFlow-RunScenarioExtractProduce-001 | EDA-Eval-DesignFlow-PVTalterChar-001 -> FAIL
+[worker 139] START EDA-Eval-DesignFlow-SpGen-001
+===disk===
+Filesystem                  Size  Used Avail Use% Mounted on
+/dev/mapper/vgroot-lv_home  407G  401G  1.5G 100% /home
+10.251.9.180:/g0tedaap      3.0T  1.1T  2.0T  34% /nasdata
+===hub===
+404

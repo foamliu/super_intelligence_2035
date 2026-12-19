@@ -1,0 +1,58 @@
+{
+  "n_p11_runs": 3,
+  "p11_mean_acc": 77.5,
+  "p11_vs_p0": {
+    "n_common": 120,
+    "p11_acc_pct": 77.5,
+    "p0_acc_pct": 71.94,
+    "delta_pp": 5.56,
+    "b_count": 41,
+    "c_count": 15,
+    "p_value_twotail": 0.0006855641563783821,
+    "p_value_onetail": 0.00034278207818919104,
+    "significant_twotail": true,
+    "significant_onetail": true,
+    "cheat_rate": 0.0
+  },
+  "p11_vs_p7": {
+    "n_common": 120,
+    "p11_acc_pct": 77.5,
+    "p7_acc_pct": 82.5,
+    "delta_pp": -5.0,
+    "b_count": 4,
+    "c_count": 10,
+    "p_value_twotail": 0.1795654296875,
+    "p_value_onetail": 0.9713134765625,
+    "significant_twotail": false,
+    "significant_onetail": false,
+    "cheat_rate": 0.0
+  },
+  "p11_vs_p8": {
+    "n_common": 120,
+    "p11_acc_pct": 77.5,
+    "p8_acc_pct": 70.83,
+    "delta_pp": 6.67,
+    "b_count": 9,
+    "c_count": 1,
+    "p_value_twotail": 0.021484375,
+    "p_value_onetail": 0.0107421875,
+    "significant_twotail": true,
+    "significant_onetail": true,
+    "cheat_rate": 0.0
+  },
+  "p11_vs_p10": {
+    "n_common": 120,
+    "p11_acc_pct": 77.5,
+    "p10_acc_pct": 77.5,
+    "delta_pp": 0.0,
+    "b_count": 0,
+    "c_count": 0,
+    "p_value_twotail": 1.0,
+    "p_value_onetail": 1.0,
+    "significant_twotail": false,
+    "significant_onetail": false,
+    "cheat_rate": 0.0
+  },
+  "p11_mean": 77.5,
+  "p11_std": 0.0
+}

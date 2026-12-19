@@ -1,0 +1,20 @@
+{
+  "arm": "granite-4.2-8b_survey_run1",
+  "model": "granite-4.2-8b",
+  "model_path": "/nas_data/app.e0031982/models/granite-4.2-8b",
+  "served_model_name": "granite-4.2-8b",
+  "endpoint": "http://127.0.0.1:8097/v1",
+  "gpu": "GPU4(:8097)",
+  "parser": "granite4",
+  "serving_engine": "vllm",
+  "run": 1,
+  "n_tasks": 158,
+  "n_pass": 0,
+  "pass_rate_pct": 0.0,
+  "pass_rate_fraction": 0.0,
+  "n_code_generated": 0,
+  "caliber": "A0_base_ragfix (has-RAG :9003 + sandbox reachable + no_sandbox prompt + cline harness + PreToolUse hook + -p 8 -n + 158 tasks + Pass@1 + 2500s + 1-run)",
+  "infra_fail": true,
+  "infra_reason": "granite4 tool-call parser incompatibility: model tokenizer_config.json has empty chat_template (length=0), no tool-calling format configured. vLLM serve UP (PID 2190528, :8097 GPU4, granite4 parser) but model never emits parseable tool calls. Worker session traces show 189+ message loop: assistant generates text describing intent to call search_apis but never emits tool_use blocks. 0 .py files generated across all 8 workers. Same root cause as previous Granite-4.1-3B=0% infra failure.",
+  "timestamp": "2026-12-10T00:25:00+08:00"
+}

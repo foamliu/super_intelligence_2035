@@ -1,0 +1,10 @@
+Dear Professor Finn,
+
+I am Yang Liu, a researcher working on LLM agents; you can find my work at https://foamliu.github.io/. I have been re-reading your MAML paper (arXiv:1703.03400) because we want a small model to adapt quickly to a family of EDA script tasks from only a few demonstrations, and the gradient-based inner loop θ' = θ − α∇L_τ(θ) is the cleanest formulation we know.
+
+Three questions. First, the meta-update needs gradients through the inner loop; how much does the first-order approximation (FOMAML) lose when the task family is heterogeneous in output length and difficulty, and is there a measurable signal for when second-order terms are worth the cost? Second, the task distribution is the real design choice: with tasks that each carry a verifier, how do you avoid meta-overfitting to a handful of easy tasks, and is there guidance on task count versus inner steps? Third, when the base model is already pretrained on a large corpus, does meta-learning still add over strong few-shot in-context prompting, or does the original from-scratch setting not transfer?
+
+Thank you for your time.
+
+Best regards,
+Yang Liu

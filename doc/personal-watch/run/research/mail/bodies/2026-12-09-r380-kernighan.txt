@@ -1,0 +1,14 @@
+Dear Professor Kernighan,
+
+I am Yang Liu, a researcher working on LLM agents; you can find my work at https://foamliu.github.io/. We build agentic systems for EDA flows and use graph/hypergraph partitioning as a building block for placement and clustering. Your 1970 paper with S. Lin is the swap-based min-cut baseline we keep returning to, and I would value your view on a few details the paper leaves empirical.
+
+1. A pass ends at the last k with cumulative gain G_k > 0, so some non-improving swaps are allowed. Was that look-ahead depth chosen on principle or tuned per instance? Knowing this tells us whether to expose it as a tunable in our partitioner.
+
+2. The gain update is the main cost. Did the O(n^2)-per-pass recomputation or the partition quality bind first on large graphs? This decides whether we invest in incremental gain structures or in better tie-breaking.
+
+3. For modern hypergraph partitioners, is KL still worth running as a post-refinement, or is its local optimum already dominated by FM-style single-vertex moves?
+
+Thank you for the paper and for any guidance.
+
+Best regards,
+Yang Liu

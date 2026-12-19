@@ -1,0 +1,280 @@
+{
+  "round": "r1",
+  "timestamp": "2026-12-06 19:38:18",
+  "description": "P3 cross-check: compare range-parse (R3, .12) vs set-intersection (R1, .29) vs set-intersection (R2, .12)",
+  "approaches": {
+    "r3_range_parse": {
+      "machine": "whag0pgpuap12 (.12)",
+      "method": "Position range overlap check: S1 reads [0, O_s), S2 reads [O_s, O_s+D_s), contiguous non-overlapping ranges",
+      "s1_positions": 89600000,
+      "s2_positions": 60927999,
+      "overlap": 0,
+      "pass": true
+    },
+    "r1_set_intersection": {
+      "machine": "whag0pgpuap29 (.29)",
+      "method": "Read actual shuffle_index.npy values, build (shard_idx, doc_id) sets, check set intersection",
+      "s1_positions": 89600000,
+      "s2_positions": 60927999,
+      "intersection": 0,
+      "pass": true
+    },
+    "r2_set_intersection": {
+      "machine": "whag0pgpuap12 (.12)",
+      "method": "Same as R1 but on .12 (cross-machine verification)",
+      "s1_positions": 89600000,
+      "s2_positions": 60927999,
+      "intersection": 0,
+      "pass": true
+    }
+  },
+  "all_three_approaches_agree": true,
+  "summary": {
+    "total_s1_positions": 89600000,
+    "total_s2_positions": 60927999,
+    "overlap_all_approaches": 0,
+    "s2_positions_match_across_approaches": true,
+    "s1_positions_match_across_approaches": true
+  },
+  "per_source_comparison": [
+    {
+      "source": "code_l3",
+      "domain": "code",
+      "r3_range_parse": {
+        "machine": "whag0pgpuap12",
+        "s1_positions": 3584000,
+        "s2_positions": 4480000,
+        "overlap": 0,
+        "overlap_pct": 0.0,
+        "wrap": false,
+        "pass": true
+      },
+      "r1_set_intersection_29": {
+        "machine": "whag0pgpuap29",
+        "s1_positions": 3584000,
+        "s2_positions": 4480000,
+        "intersection": 0,
+        "overlap_pct": 0.0,
+        "s1_perm_valid": true,
+        "s2_perm_valid": true,
+        "pass": true
+      },
+      "r2_set_intersection_12": {
+        "machine": "whag0pgpuap12",
+        "s1_positions": 3584000,
+        "s2_positions": 4480000,
+        "intersection": 0,
+        "overlap_pct": 0.0,
+        "s1_perm_valid": true,
+        "s2_perm_valid": true,
+        "pass": true
+      },
+      "all_agree": true
+    },
+    {
+      "source": "ufw_l1_en_hq",
+      "domain": "web",
+      "r3_range_parse": {
+        "machine": "whag0pgpuap12",
+        "s1_positions": 4480000,
+        "s2_positions": 2688000,
+        "overlap": 0,
+        "overlap_pct": 0.0,
+        "wrap": false,
+        "pass": true
+      },
+      "r1_set_intersection_29": {
+        "machine": "whag0pgpuap29",
+        "s1_positions": 4480000,
+        "s2_positions": 2688000,
+        "intersection": 0,
+        "overlap_pct": 0.0,
+        "s1_perm_valid": true,
+        "s2_perm_valid": true,
+        "pass": true
+      },
+      "r2_set_intersection_12": {
+        "machine": "whag0pgpuap12",
+        "s1_positions": 4480000,
+        "s2_positions": 2688000,
+        "intersection": 0,
+        "overlap_pct": 0.0,
+        "s1_perm_valid": true,
+        "s2_perm_valid": true,
+        "pass": true
+      },
+      "all_agree": true
+    },
+    {
+      "source": "math_l1",
+      "domain": "math",
+      "r3_range_parse": {
+        "machine": "whag0pgpuap12",
+        "s1_positions": 4480000,
+        "s2_positions": 4032000,
+        "overlap": 0,
+        "overlap_pct": 0.0,
+        "wrap": false,
+        "pass": true
+      },
+      "r1_set_intersection_29": {
+        "machine": "whag0pgpuap29",
+        "s1_positions": 4480000,
+        "s2_positions": 4032000,
+        "intersection": 0,
+        "overlap_pct": 0.0,
+        "s1_perm_valid": true,
+        "s2_perm_valid": true,
+        "pass": true
+      },
+      "r2_set_intersection_12": {
+        "machine": "whag0pgpuap12",
+        "s1_positions": 4480000,
+        "s2_positions": 4032000,
+        "intersection": 0,
+        "overlap_pct": 0.0,
+        "s1_perm_valid": true,
+        "s2_perm_valid": true,
+        "pass": true
+      },
+      "all_agree": true
+    },
+    {
+      "source": "code_l2",
+      "domain": "code",
+      "r3_range_parse": {
+        "machine": "whag0pgpuap12",
+        "s1_positions": 13440000,
+        "s2_positions": 14694400,
+        "overlap": 0,
+        "overlap_pct": 0.0,
+        "wrap": false,
+        "pass": true
+      },
+      "r1_set_intersection_29": {
+        "machine": "whag0pgpuap29",
+        "s1_positions": 13440000,
+        "s2_positions": 14694400,
+        "intersection": 0,
+        "overlap_pct": 0.0,
+        "s1_perm_valid": true,
+        "s2_perm_valid": true,
+        "pass": true
+      },
+      "r2_set_intersection_12": {
+        "machine": "whag0pgpuap12",
+        "s1_positions": 13440000,
+        "s2_positions": 14694400,
+        "intersection": 0,
+        "overlap_pct": 0.0,
+        "s1_perm_valid": true,
+        "s2_perm_valid": true,
+        "pass": true
+      },
+      "all_agree": true
+    },
+    {
+      "source": "ufw_zh",
+      "domain": "web",
+      "r3_range_parse": {
+        "machine": "whag0pgpuap12",
+        "s1_positions": 3584000,
+        "s2_positions": 1792000,
+        "overlap": 0,
+        "overlap_pct": 0.0,
+        "wrap": false,
+        "pass": true
+      },
+      "r1_set_intersection_29": {
+        "machine": "whag0pgpuap29",
+        "s1_positions": 3584000,
+        "s2_positions": 1792000,
+        "intersection": 0,
+        "overlap_pct": 0.0,
+        "s1_perm_valid": true,
+        "s2_perm_valid": true,
+        "pass": true
+      },
+      "r2_set_intersection_12": {
+        "machine": "whag0pgpuap12",
+        "s1_positions": 3584000,
+        "s2_positions": 1792000,
+        "intersection": 0,
+        "overlap_pct": 0.0,
+        "s1_perm_valid": true,
+        "s2_perm_valid": true,
+        "pass": true
+      },
+      "all_agree": true
+    },
+    {
+      "source": "math_l3",
+      "domain": "math",
+      "r3_range_parse": {
+        "machine": "whag0pgpuap12",
+        "s1_positions": 1792000,
+        "s2_positions": 1881600,
+        "overlap": 0,
+        "overlap_pct": 0.0,
+        "wrap": false,
+        "pass": true
+      },
+      "r1_set_intersection_29": {
+        "machine": "whag0pgpuap29",
+        "s1_positions": 1792000,
+        "s2_positions": 1881600,
+        "intersection": 0,
+        "overlap_pct": 0.0,
+        "s1_perm_valid": true,
+        "s2_perm_valid": true,
+        "pass": true
+      },
+      "r2_set_intersection_12": {
+        "machine": "whag0pgpuap12",
+        "s1_positions": 1792000,
+        "s2_positions": 1881600,
+        "intersection": 0,
+        "overlap_pct": 0.0,
+        "s1_perm_valid": true,
+        "s2_perm_valid": true,
+        "pass": true
+      },
+      "all_agree": true
+    },
+    {
+      "source": "en_v1_4",
+      "domain": "web",
+      "r3_range_parse": {
+        "machine": "whag0pgpuap12",
+        "s1_positions": 58240000,
+        "s2_positions": 31359999,
+        "overlap": 0,
+        "overlap_pct": 0.0,
+        "wrap": false,
+        "pass": true
+      },
+      "r1_set_intersection_29": {
+        "machine": "whag0pgpuap29",
+        "s1_positions": 58240000,
+        "s2_positions": 31359999,
+        "intersection": 0,
+        "overlap_pct": 0.0,
+        "s1_perm_valid": true,
+        "s2_perm_valid": true,
+        "pass": true
+      },
+      "r2_set_intersection_12": {
+        "machine": "whag0pgpuap12",
+        "s1_positions": 58240000,
+        "s2_positions": 31359999,
+        "intersection": 0,
+        "overlap_pct": 0.0,
+        "s1_perm_valid": true,
+        "s2_perm_valid": true,
+        "pass": true
+      },
+      "all_agree": true
+    }
+  ],
+  "judgment": "PASS — all three approaches (range-parse .12, set-intersection .29, set-intersection .12) agree: 0 overlap, 60,927,999 S2 positions, 89,600,000 S1 positions"
+}

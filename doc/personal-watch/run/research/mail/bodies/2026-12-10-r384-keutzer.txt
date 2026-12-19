@@ -1,0 +1,18 @@
+Dear Professor Keutzer,
+
+I am Yang Liu, a researcher working on LLM agents; you can find my work at https://foamliu.github.io/.
+
+I have been reading DAGON while studying how to judge technology-mapping results, where a tool must map a technology-independent netlist onto library cells. Your framing of this problem as DAG covering, with locally optimal matches guaranteed against more than three thousand patterns, is the abstraction I keep returning to.
+
+I would value your view on three points.
+
+1. DAGON guarantees locally optimal matches. Is there a class of graphs or cost models where this local optimum is provably far from the global one, and did you see such gaps on industrial circuits?
+
+2. How did you handle fanout (a DAG) versus trees during matching, and did decomposing into trees lose optimality that mattered in practice?
+
+3. For a modern evaluator, which artifacts must it fix before calling a mapping "correct" - the library patterns, the cost model (area/delay), and the decomposition order - so that results stay comparable across tools?
+
+Thank you for your time.
+
+Best regards,
+Yang Liu

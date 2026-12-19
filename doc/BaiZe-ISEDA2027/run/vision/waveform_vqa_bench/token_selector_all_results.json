@@ -1,0 +1,13 @@
+{
+  "baseline": {"acc": 0.6917, "correct": 83, "total": 120, "tokens": 308},
+  "rars@0.05": {"acc": 0.5167, "correct": 62, "total": 120, "tokens_in": 308, "tokens_out": 15},
+  "rars@0.1": {"acc": 0.5333, "correct": 64, "total": 120, "tokens_in": 308, "tokens_out": 31},
+  "rars@0.25": {"acc": 0.5333, "correct": 64, "total": 120, "tokens_in": 308, "tokens_out": 77},
+  "leverage@0.05": {"acc": 0.5333, "correct": 64, "total": 120, "tokens_in": 308, "tokens_out": 15},
+  "leverage@0.1": {"acc": 0.4667, "correct": 56, "total": 120, "tokens_in": 308, "tokens_out": 31},
+  "leverage@0.25": {"acc": 0.6083, "correct": 73, "total": 120, "tokens_in": 308, "tokens_out": 77},
+  "fps@0.05": {"acc": 0.4250, "correct": 51, "total": 120, "tokens_in": 308, "tokens_out": 15},
+  "fps@0.1": {"acc": 0.5667, "correct": 68, "total": 120, "tokens_in": 308, "tokens_out": 30},
+  "fps@0.25": {"acc": 0.6750, "correct": 81, "total": 120, "tokens_in": 308, "tokens_out": 77},
+  "note": "JSON save crashed due to numpy bool serialization; results extracted from log. All 9 arms + baseline complete."
+}

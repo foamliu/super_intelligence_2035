@@ -1,0 +1,22 @@
+{
+  "arm": "minicpm5-1b-verify_survey_run1",
+  "model": "MiniCPM5-1B",
+  "served_model_name": "minicpm5-1b-survey",
+  "serving_engine": "vLLM",
+  "gpu": "GPU4",
+  "parser": "minicpm5",
+  "endpoint": "http://127.0.0.1:8098/v1",
+  "run": 1,
+  "n_tasks": 158,
+  "batch_id": "2026_1211_091341",
+  "caliber": "A0_base_ragfix (has-RAG :9003 + sandbox reachable + no_sandbox prompt + cline harness + PreToolUse hook + -p 8 -n + 158 tasks + Pass@1 + 2500s + 1-run)",
+  "infra_fail": false,
+  "infra_reason": "",
+  "n_pass": 0,
+  "pass_rate_pct": 0.0,
+  "pass_rate_fraction": 0.0,
+  "n_code_generated": 6,
+  "n_code_failed": 152,
+  "note": "VERIFY run: original 72.15% was FAKE (trace showed modelInfo={'id':'glm-5.2'}, cline used GLM-5.2 not 1B). This verify batch is the real 1B result. Only 6/158 scripts assembled, 0 passed.",
+  "eval_output_dir": "/nas_data/app.e0031982/code/EDA-Eval-Framework/output_evaluation/20261211_1334_app.e0031982"
+}

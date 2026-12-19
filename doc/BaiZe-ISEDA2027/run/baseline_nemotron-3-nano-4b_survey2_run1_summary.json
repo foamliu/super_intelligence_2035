@@ -1,0 +1,22 @@
+{
+  "arm": "nemotron-3-nano-4b_survey2",
+  "model": "nemotron-3-nano-4b",
+  "run": 1,
+  "n_tasks": 158,
+  "n_pass": 0,
+  "pass_rate_pct": "N/A",
+  "pass_rate_fraction": "N/A",
+  "n_code_generated": 79,
+  "caliber": "A0_base_ragfix (has-RAG :9003 + sandbox reachable + cline harness + PreToolUse hook + -p 8 -n + 158 tasks + Pass@1 + 1-run)",
+  "infra_fail": true,
+  "infra_reason": "sandbox .75 down ~80h — codegen rerun complete (79/158 success) but eval cannot run",
+  "serving_engine": "vLLM",
+  "endpoint": "http://127.0.0.1:8097/v1",
+  "gpu": "GPU4(:8097)",
+  "rerun_batch": "2026_1214_041130",
+  "rerun_jsonl": "completed_code_generation_2026_1214_041130.jsonl",
+  "v1_v5_protocol": "V1 PASS (serve OK, nemotron-3-nano-4b), V2 PASS (providers.json -> localhost:8097/nemotron-3-nano-4b, no cloud fallback), V3 PASS (GPU4 VRAM matches 4B model), V4 PASS (traces checked, modelInfo=nemotron-3-nano-4b), V5 PASS (79/158 success reasonable for 4B model)",
+  "fraud_history": "Original survey2_run1 (batch 2026_1213_043915) was FRAUD — providers.json pointed to glm-5.2 cloud API. Rerun with correct local serve.",
+  "reeval": true,
+  "timestamp": "2026-12-14T06:26:00+08:00"
+}

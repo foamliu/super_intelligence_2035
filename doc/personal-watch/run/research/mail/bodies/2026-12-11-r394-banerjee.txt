@@ -1,0 +1,18 @@
+Dear Professor Banerjee,
+
+I am Yang Liu; I work on LLM agents and evaluation for chip-design automation, and my homepage is https://foamliu.github.io/.
+
+Your 2001 Proceedings of the IEEE paper on 3-D ICs argued that the vertical dimension, not only smaller wires, eases the interconnect bottleneck: split a planar chip into blocks on separate physical levels linked by short vertical interlayer interconnects (VILICs), optimize how wires are distributed across the tiers, and move repeaters to upper Si layers. I am designing evaluation tasks for EDA agents and want a defensible cost model for stacked designs.
+
+Three questions:
+
+1. In the two-layer analysis, how sensitive is the optimal interconnect distribution to VILIC pitch and keep-out area? Does it still hold under realistic vertical interconnect density?
+
+2. You model the active-layer temperatures and note that heat sinking must advance to extract performance. In practice, which binds first for a given layer count, thermal or the interconnect win, and what single metric should a harness fix?
+
+3. For a reproducible benchmark, what minimal set of parameters (number of layers, partitioning, wire pitch, VILIC density) must be fixed before two 3-D results are comparable?
+
+Thank you for your time.
+
+Best regards,
+Yang Liu

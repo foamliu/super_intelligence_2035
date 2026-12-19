@@ -1,0 +1,14 @@
+Dear Professor Miller,
+
+My name is Yang Liu, and I work on LLM-agent tooling and evaluations; my page is https://foamliu.github.io/.
+
+I re-read your UNIX utility reliability study while designing fuzz-style checks for agent tool harnesses. Testing 88 utilities across seven UNIX versions, with 24-33% crashing or hanging on each system, and defining crash as a core dump versus hang as no output while input is available, gives a concrete oracle for our harness design.
+
+Three questions:
+1) Should an automated evaluation harness budget crashes and hangs separately, and what grace-period rule avoids false hangs without wasting runtime?
+2) Table 4 groups causes into pointer/array errors, unchecked return codes, input functions, sub-processes, interaction effects, bad error handlers, signed characters, race conditions, and undetermined. Which category is most under-checked today, and what inexpensive assertion would catch it?
+3) To reproduce a crash corpus, which metadata proved indispensable beyond the input bytes: seed, maximum input length, locale/encoding, system version, or the core-file detection method?
+
+Thank you for any guidance you can share.
+Best regards,
+Yang Liu
