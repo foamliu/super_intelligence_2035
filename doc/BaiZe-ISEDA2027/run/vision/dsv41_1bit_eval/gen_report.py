@@ -40,43 +40,54 @@ def load_results():
 
 def load_swebench_results():
     swebench_section = "<h2>SWE-bench Verified Mini</h2>\n"
+    # Try multiple result locations
+    mini_summary = HERE / "swebench_mini_summary.json"
+    mini_results = HERE / "swebench_mini_results.json"
     swebench_dir = HERE / "swebench" / "results_v2"
     final_path = swebench_dir / "final_summary.json"
     summary_path = swebench_dir / "summary.json"
     
-    if final_path.exists():
-        d = json.loads(final_path.read_text())
+    # Try swebench_mini_summary.json first (agentic cline approach)
+    if mini_summary.exists():
+        d = json.loads(mini_summary.read_text())
         resolved = d.get("resolved", 0)
         total = d.get("total", 0)
-        rate = d.get("resolved_rate", 0)
+        rate = d.get("resolved_pct", 0) / 100 if d.get("resolved_pct", 0) > 1 else d.get("resolved_pct", 0)
+        no_patch = d.get("no_patch", 0)
+        infra = d.get("infra", 0)
         swebench_section += f"""<div class="summary"><p>SWE-bench Verified Mini resolved@1：<span class="metric">{resolved}/{total} ({rate*100:.1f}%)</span></p></div>
-<p class="note">方法：直接预测（非 agentic），使用 /v1/completions 端点（避免 DSML 标签污染）<br>
+<p class="note">方法：agentic（cline → llama-server :8188），cline 探索代码库并生成 patch<br>
 数据集：SWE-bench Verified Mini = 50 题（Verified 500 前 50 题，官方 Mini 定义待核）<br>
-评测环境：Docker (swebench harness), 本机 .17</p>
-<table><thead><tr><th>instance_id</th><th>resolved</th><th>patch_len</th><th>wall (s)</th><th>failure_reason</th></tr></thead><tbody>"""
+评测环境：Docker (swebench harness), 本机 .17<br>
+cline 参数：--auto-approve true --compaction basic --thinking low, timeout=1800s<br>
+失败分类：no_patch={no_patch} infra={infra}</p>
+<table><thead><tr><th>instance_id</th><th>resolved</th><th>patch_bytes</th><th>wall (s)</th><th>status</th><th>failure_reason</th></tr></thead><tbody>"""
         for r in d.get("results", []):
             iid = r.get("instance_id", "?")
             res = "✅" if r.get("resolved") else "❌"
-            pl = r.get("patch_len", 0)
-            wall = r.get("wall", 0)
-            err = r.get("error", r.get("eval_error", ""))
-            swebench_section += f"\n<tr><td>{iid}</td><td>{res}</td><td>{pl}</td><td>{wall}</td><td>{err}</td></tr>"
+            pl = r.get("patch_bytes", 0)
+            wall = r.get("predict_wall_s", 0)
+            status = r.get("status", "?")
+            err = r.get("failure_reason", "")
+            swebench_section += f"\n<tr><td>{iid}</td><td>{res}</td><td>{pl}</td><td>{wall}</td><td>{status}</td><td>{err}</td></tr>"
         swebench_section += "\n</tbody></table>"
-        return swebench_section, d
+        return swebench_section, {"resolved": resolved, "total": total, "resolved_rate": rate}
     
-    if summary_path.exists():
-        results = json.loads(summary_path.read_text())
+    # Try intermediate results (still running)
+    if mini_results.exists():
+        results = json.loads(mini_results.read_text())
         resolved = sum(1 for r in results if r.get("resolved"))
         total = len(results)
         swebench_section += f"""<div class="summary"><p>SWE-bench Verified Mini resolved@1（进行中）：<span class="metric">{resolved}/{total}</span></p></div>
-<table><thead><tr><th>instance_id</th><th>resolved</th><th>patch_len</th><th>wall (s)</th><th>failure_reason</th></tr></thead><tbody>"""
+<table><thead><tr><th>instance_id</th><th>resolved</th><th>patch_bytes</th><th>wall (s)</th><th>status</th><th>failure_reason</th></tr></thead><tbody>"""
         for r in results:
             iid = r.get("instance_id", "?")
             res = "✅" if r.get("resolved") else "❌"
-            pl = r.get("patch_len", 0)
-            wall = r.get("wall", 0)
-            err = r.get("error", r.get("eval_error", ""))
-            swebench_section += f"\n<tr><td>{iid}</td><td>{res}</td><td>{pl}</td><td>{wall}</td><td>{err}</td></tr>"
+            pl = r.get("patch_bytes", 0)
+            wall = r.get("predict_wall_s", 0)
+            status = r.get("status", "?")
+            err = r.get("failure_reason", "")
+            swebench_section += f"\n<tr><td>{iid}</td><td>{res}</td><td>{pl}</td><td>{wall}</td><td>{status}</td><td>{err}</td></tr>"
         swebench_section += "\n</tbody></table>"
         return swebench_section, {"resolved": resolved, "total": total, "resolved_rate": resolved/total if total else 0}
     
@@ -179,9 +190,10 @@ Server: ~/llama.cpp/build-ggml/bin/llama-server
 参照(跨模型不可直接比): base 23.5 / 最佳SFT 27.0 / MiniCPM5-2B 58.5</pre>
 
 <h3>SWE-bench Verified Mini</h3>
-<pre>脚本: vision/dsv41_1bit_eval/swebench/swebench_direct_v2.py
+<pre>脚本: vision/dsv41_1bit_eval/swebench_mini_predict_eval.py
 数据集: SWE-bench Verified Mini = 50 题 (Verified 500 前 50 题)
-方法: 直接预测 (非 agentic), /v1/completions, max_tokens=2048, temperature=0
+方法: agentic (cline → llama-server :8188), cline 探索代码库并生成 patch
+  cline 参数: --auto-approve true --compaction basic --thinking low, timeout=1800s
 判分: swebench.harness.run_evaluation (Docker, timeout=900s)
 口径标注: mini = Verified 500 前 50 题 (官方 Mini 定义待核)</pre>
 
