@@ -2,7 +2,7 @@
 
 > 🔴 **用户令 · 2026-12-16 08:2x（最高优先）· 本机 ops 中继：若不在 → 拉起来**（详见 `BAIZE_HARNESS_TASK.md` 顶部）：`pgrep -af baize_ops_relay.sh` 看本机 relay 在不在；不在则 `setsid bash doc/BaiZe-ISEDA2027/run/baize_ops_relay.sh > /tmp/baize_ops_relay.log 2>&1 < /dev/null &` 拉起（⚠️ 同机只留一个实例，先 `pgrep -af relay` 看别的线是否已起；`STATE` 写死 `.last_run_id.17` 起前先 cat）；已在则确认健康。记录到本 MEMORY 顶部 + daily。**背景**：relay 自 12-12 01:44 RUN 366 后 4 天无回执。
 
-WAITING: 1
+WAITING: 0
 ETA: (实测 2026-12-18 10:27 刷新(T59) · 主窗口 T2=09:52→now + 短窗 T3=19:57→now · 速度=两时间点有效文件数差÷时长；有效=model_patch 非空；剩余工作=pending+infra(待 resume) · 证据 manifests/eta_t4_20261217.json + eta_compute.py)
      1213_deepseek: 🔴 **arm5 qiming 报告作废重跑中**(12-18 用户令)：原 Pass@1 arm5=25.8% 系 319 例 0-token 假 patch 污染 → 已删 323 infra → resume PID 3603033 补跑(保留 177 有效)。arm0-4 不受影响(61.4/63.6/62.8/62.4/60.4)，已复核 arm0-4 含 Subproject/0tok 假 patch 均=0(判据#3 达标)。**resume 产出真 patch**：resume 已产出 436 文件(末题 scikit-learn-25931，SKIP=177 保留有效，纯 submodule 占位但 tok>0=能力失败 34 例已正确保留不重跑)。重跑后 qiming 臂重出 Pass@1(剩 ~64 题，TIMEOUT 密集)
     kimi1214:     ✅ **全部收口+重 eval+报告完成（12-19 10:52:30）**：arm5 resume3 收口 → 删 94 infra → 重 eval（旧 results dir 已 mv `.BAK_polluted_20261219_095147`）→ `eval_swebench_6x500_any_model.sh` 6 臂全 OK。**新 Pass@1 arm0-5 = 345/317/366/347/371/259 = 69.0%/63.4%/73.2%/69.4%/74.2%/51.8%**（arm5 由污染 206/41.2% → 修正 259/51.8%）。报告 `run/reports/report_harness_6way_kimi_k2_6_cloud_500_1214_kimik266x500_zh.html`(7637B) + summary JSON 10:52:30。arm5 已复核 0 例 0-token（零 infra）；130 submodule+13 empty 均 tok>0=能力失败不重跑。⚠️ qiming 臂连续多组显著低于 arm0-4。
