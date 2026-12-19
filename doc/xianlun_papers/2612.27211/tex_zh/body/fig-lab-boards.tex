@@ -1,0 +1,19 @@
+\input{figure/lab-boards/out/layout.tex}
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\node[anchor=south west,inner sep=0] (labimg) at (0,0)
+  {\includegraphics[width=\columnwidth]{figure/lab-boards/out/lab-boards.jpg}};
+\begin{scope}[x={(labimg.south east)},y={(labimg.north west)},
+  lablbl/.style={font=\footnotesize\bfseries,text=black,inner sep=1pt,anchor=south west}]
+\node[lablbl] at (\labXa,1) {(a)};
+\node[lablbl] at (\labXb,1) {(b)};
+\node[lablbl] at (\labXc,1) {(c)};
+\node[lablbl] at (\labXd,1) {(d)};
+\draw[black,line width=1pt] (\labBarX,\labBarY) -- ++(\labTenMM,0)
+  node[midway,above=1.5pt,font=\scriptsize,text=black,inner sep=0pt] {10\,mm};
+\end{scope}
+\end{tikzpicture}
+\caption{五块私有电路板中的四块（表~\ref{tab:eval-lab}）：(a)~带微控制器和 FPGA 的 UWB 板，(b)~PLL 时钟，(c)~混频器，(d)~包络检波器。}
+\label{fig:lab-boards}
+\end{figure}

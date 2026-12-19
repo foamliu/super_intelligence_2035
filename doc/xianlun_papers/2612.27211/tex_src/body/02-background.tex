@@ -1,0 +1,39 @@
+\section{Challenges of Unit-Testing Circuit Boards}
+\label{sec:background}
+
+\begin{figure*}[t]
+\centering
+\input{body/fig-arch}
+\caption{Who does what in \sys. The harness (top row) runs every stage from board files to bench plan; the user (bottom row) sets an acceptable risk and the CPU core-hour (navy) and person-minute (brown) budgets, and a person at the bench follows the step cards.}
+\label{fig:arch}
+\end{figure*}
+
+Bringing the unit-test concept from software engineering to circuit board verification poses four challenges.
+
+\subsection{C1: Each Kind of Physics Needs Its Own Simulator and Its Own Expert}
+\label{sec:bg-coverage}
+
+A software project has one test runner that executes every test, whatever the code does, but a board needs four. Its failure modes span four kinds of physics: \emph{DC} (steady voltages, currents, and dissipation), \emph{quasi-static} (power-up, hot-plug, load steps, and crosstalk), \emph{full-wave} (reflections, matching, and radiation), and \emph{thermal} (part temperatures). Each kind needs its own simulator: SPICE for DC and quasi-static, an electromagnetic field simulator for full-wave, and a finite-element heat simulator for thermal. Their inputs have little in common. A SPICE netlist describes components and the nodes between them. A full-wave model describes copper geometry, ports, and boundaries, on a mesh fine enough for the highest frequency. A heat model describes materials, power sources, and the ways heat leaves the board. Each simulator also has its own input language, settings, and pitfalls, so sizing a full-wave mesh or placing its ports takes a different expert from writing a SPICE netlist. Vendors also sell the simulators as separate products: Cadence's Sigrity for signal and power integrity, Clarity for 3D electromagnetics, and Celsius for heat~\cite{cadence2026celsius}, and Ansys's SIwave, HFSS, and Icepak~\cite{ansys2026electronics}.
+
+The \emph{limits} these simulations check, i.e., the bounds such as a maximum voltage that each part and interface must stay within, are spread over the documents of a board's parts and the standards they follow. A single USB Type-C connector already draws on four of them, one per category: the Type-C specification fixes a 5.1\,k$\Omega$ pull-down on each configuration pin (DC)~\cite{usb2019typec}, the input regulator's datasheet bounds how high the supply may ring when a cable is plugged in (quasi-static), the USB~2.0 specification sets a 90\,$\Omega$ differential impedance for the data pair (full-wave)~\cite{usb2000spec}, and the connector's own datasheet rates the current its contacts can carry before they overheat (thermal). No developer writes them into a test file, and collecting them is harder than it looks. They sit in the prose and tables of PDFs, often with conditions such as temperature or operating mode attached, and which of them applies depends on how each part is wired. Someone must read every part's documents for every category, which on HackRF One's 385 parts means 1,540 part-category pairs. Most of these parts are passive and easy to skip, yet a wrong decoupling capacitor, termination resistor, or regulator feedback resistor breaks a board without any rule check noticing.
+
+\subsection{C2: Every Physical Value Carries Error}
+\label{sec:bg-approx}
+
+Software computation mostly operates on exact values, so an assertion like \texttt{a == b} holds or fails on every run. On a board, by contrast, no quantity is known exactly. A $\pm$1\% resistor sits anywhere in a 2\% window, a regulator's output is specified to $\pm$1\% or worse, and a ceramic capacitor loses capacitance under DC bias and heat. The physical setup adds effects that no model captures exactly, such as the inductance of the power supply cables, the solder joints, and the spread in laminate properties, and the simulator adds its own numerical error, set by its mesh or time step. 
+
+A failure mode on a board thus has three outcomes. If the reading and its error lie wholly inside the limit, the failure mode is satisfied. If they lie wholly outside, it is violated. If they straddle the limit, it shall be \emph{not yet known} until a finer model or a measurement decides it or the user accepts its risk. Such cases are common. On our evaluated 15 open-source boards, 394 of the 832 failure modes graded with an error band straddled their limit.
+
+\subsection{C3: Accurately Simulating Every Failure Mode Costs Too Much CPU Time}
+\label{sec:bg-budget}
+
+A software project can rerun its whole suite after every change because a unit test runs in milliseconds, but simulating a board's circuits and physics is far more computationally expensive. For example, one fine full-wave run on HackRF One's antenna section alone takes 1.2 CPU core-hours. Simulating the 15 open-source boards whole in full wave, driving each net that has copper, other than ground, in turn, would cost at least \simbCpu{} CPU core-hours, or 17 days of a 64-thread server like ours, about as long as it takes to fabricate, assemble, and test the boards. That is \simbRatio{} times the \tiersCpuThree{} CPU core-hours that \sys's simulations used on the same boards (\S\ref{sec:eval-bands}). Therefore, a tester must choose which failure modes to simulate and how finely, which means judging when the risk left over is small enough to stop. Software testing faces the same problem and orders regression tests so that faults surface early, because running all of them ``can require a large amount of effort''~\cite{rothermel2001prioritizing}, and avionics standards ask for broader coverage where a failure is more severe~\cite{hayhurst2001mcdc,faa2017ac20115d}. A board verification has no such ordering yet, although each simulation removes a different amount of risk at a different CPU cost.
+
+\subsection{C4: Some Failure Modes Must Be Measured in the Real World, Which Takes Skill, Time and Care}
+\label{sec:bg-bench}
+
+Some behaviors are difficult to capture accurately in practical models and therefore require measurements on fabricated hardware. For example, bench tests can reveal how board parasitics and component variation affect circuit operation, whether crystal drive levels stay within datasheet limits, how hot components become inside an enclosure, and how a supply ramps under firmware control.
+
+Bench work takes skill as well as time. One wrong step on a powered board can destroy it, and a mistake that reaches a built board costs a respin~\cite{weglarz2024feedback}. Each measurement needs the right pad, instrument and setting, and the error band its reading should fall in. Every change of instrument, power state or cabling also costs minutes, just as every probe move costs time in a flying-probe tester~\cite{calabrese2021flying}.
+
+\nosection{Summary.} Unit-testing a board therefore needs four things that no existing tool provides together (\S\ref{sec:related}): finding every part's limits and checking each with its category's simulator (C1), judging each reading with its error (C2), spending CPU time where the risk is (C3), and turning what simulation cannot decide into safe bench steps for non-experts (C4). 

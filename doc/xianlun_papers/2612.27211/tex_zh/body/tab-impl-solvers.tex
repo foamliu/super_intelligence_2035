@@ -1,0 +1,36 @@
+\begin{table}[t]
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{minipage}[t]{0.43\columnwidth}
+\caption{各范畴提供的仿真器。}
+\label{tab:impl-solvers}
+\centering
+\begin{tabular}{@{}ll@{}}
+\toprule
+范畴 & 仿真器 \\
+\midrule
+直流 & ngspice~\cite{ngspice}, \\
+ & Xyce~\cite{xyce} \\
+准静态 & ngspice, \\
+ & Xyce \\
+全波 & openEMS~\cite{openems}, \\
+ & Palace~\cite{palace} \\
+热学 & Elmer~\cite{elmer} \\
+\bottomrule
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.54\columnwidth}
+\caption{各驱动支持的仪器类别。}
+\label{tab:impl-instruments}
+\centering
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.665\linewidth}@{}}
+\toprule
+驱动 & 类别 \\
+\midrule
+SCPI & 万用表、LCR 表、电源、示波器、网络与频谱分析仪、信号发生器、热传感器 \\
+PyMeasure & 频谱分析仪 \\
+UHD & SDR \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\end{table}

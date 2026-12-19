@@ -1,0 +1,5 @@
+\section{\sys Overview}
+\label{sec:overview}
+\input{body/fig-impl-sims}
+
+To address all the challenges, we designed \sys, a harness that wraps one AI agent per simulation category (Fig.~\ref{fig:arch}). The harness takes a KiCad~\cite{kicad2026eda} project, its bill of materials, and the datasheets and standards the product relies on as input. It reads the parts and nets from the layout and lays out the test grid, one cell per part and category (\S\ref{sec:design-grid}). Each agent then fills the cells of its category, writing failure modes with quoted limits and running its simulation scripts in a sandbox. The harness grades each reading with an error band (\S\ref{sec:design-band}), updates the risk map (\S\ref{sec:design-risk}) and charges the CPU core-hours. Failure modes that simulation cannot decide go to the bench planner (\S\ref{sec:design-plan}), which charges person-minutes and prints step cards for a person or a robot.

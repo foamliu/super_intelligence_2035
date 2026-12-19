@@ -1,0 +1,240 @@
+\appendix
+\section{Agent Prompts}
+\label{app:prompts}
+
+Each \sys category agent and the bare agent receive a prompt in three parts. The first two, the environment and the goal (Appendix~\ref{app:prompt-shared}), are the same for both. Only the task differs: \sys's describes the harness tools (Appendix~\ref{app:prompt-sys}), and the bare agent's asks for a review report (Appendix~\ref{app:bare-prompt}). The harness names every board \texttt{board} and fills \texttt{\{wall\_min\}} and \texttt{\{cpu\_s\}} with the run's limits: each \sys category agent gets one category's share, and the bare agent, which works alone, gets the four shares added up. Tool descriptions are not shown. Line breaks are added to fit the column.
+
+\subsection{Shared Environment and Goal}
+\label{app:prompt-shared}
+
+\begin{scriptsize}
+\begin{verbatim}
+Use the `shell` tool to run bash in a fresh Linux container. The
+original KiCad project files and the supplied PDF manuals are
+under the read-only `/board` directory. Write your working files
+under `/work`. You can access the internet to consult references
+and download or install any software you need.
+
+You are the design-review AI for the PCB `board`.
+
+Goal: find the electrical problems on this board.
+
+Assess the board under reasonable operating conditions. Use the
+operating ranges in the product documentation and the standards
+the product claims to comply with, and include component
+tolerances, internal excitation, external conditions and power
+sequencing. Already-failed components, external shorts and
+misuse are outside the scope.
+
+Parts marked do-not-populate (DNP) in the KiCad project are not
+fitted: they are not placed on the board, so leave them out.
+
+You have at most {wall_min} minutes of wall-clock time and
+{cpu_s} CPU seconds.
+
+Stop when you consider your review complete, or when your time
+or CPU budget runs out.
+\end{verbatim}
+\end{scriptsize}
+
+\subsection{\sys Category Agent Task}
+\label{app:prompt-sys}
+
+The harness fills \texttt{\{category\}} with \texttt{`dc`}, \texttt{`quasi\_static`}, \texttt{`full\_wave`} or \texttt{`thermal`}.
+
+\begin{scriptsize}
+\begin{verbatim}
+The category assigned to you: {category}. The four categories
+are:
+
+- `dc`: DC circuit behavior.
+- `quasi_static`: quasi-static behavior, including power
+  integrity.
+- `full_wave`: full-wave behavior, including signal integrity
+  and RF.
+- `thermal`: thermal behavior.
+
+You work through the BoardLoop harness. Its risk map gives each
+fitted part four cells, one per category. You handle the cells
+of your category; other workers handle the other categories at
+the same time. `board_elements` lists the parts that are not
+fitted with `fitted: false`.
+
+Your conclusions are the judged cells: judge every cell of your
+category, then lower the residual risk with simulations as fast
+as you can, and leave an honest list of what is still open.
+
+1. Call `board_elements` and `riskmap_cells` to see the elements
+   and every cell of your category. Lists come in pages: keep
+   calling with `next_cursor` until a page has none.
+2. Judge every cell of your category with `riskmap_score`, in
+   batches. For each cell give one of two:
+   - `no_failure` with a one-line reason, when the cell cannot
+     credibly fail on this board. The cell turns green.
+   - `failure_modes`: A failure mode is a requirement the board
+     may violate under reasonable operating conditions. Choose
+     one origin (`nominal`, `tolerance`, `internal_excitation`,
+     `external_condition` or `power_sequence`), then give the
+     quantity, severity (3 damage, 2 does not work, 1 degraded),
+     pins and requirement as `limit: {value, unit, sense, kind,
+     source: {doc, page, quote}}`. Use `max` or `min` for sense
+     and `rated`, `guaranteed`, `standard`, `recommended` or
+     `design_fact` for kind. Choose the PDF path from
+     `docs_list`, give its 1-based page and copy the original
+     quote. To cite a file you downloaded, call `import_file`
+     with its path under `/work` and its URL; it then appears in
+     `docs_list`, and an HTML or text file counts as page 1. The
+     harness checks the quote on that page at scoring and binds
+     the requirement. Give `pins` as a list of pad number
+     strings on the part, using `board_elements`. DC,
+     quasi-static and full-wave need at least one pad. Thermal
+     accepts an empty or omitted list. If you find no
+     requirement, submit `no_failure` and name the documents you
+     checked in the reason. For inputs the documents leave
+     unspecified, use the best estimates and record them in
+     `sim_judge` `assumptions`. Assess the stresses that could
+     cause damage using those five origins. Score the part whose
+     requirement could be violated, and describe a cause
+     elsewhere in the quantity and simulation conditions.
+   Once a cell has a failure mode, only simulation or
+   measurement evidence can clear it. To correct a failure mode,
+   send it again in `riskmap_score` with its `"id"` and the
+   corrected quantity, pins or limit; its origin and severity
+   stay, and a failure mode cannot be withdrawn. Correcting a
+   failure mode that already has a verdict or a planned
+   measurement reopens it: the earlier verdict no longer counts
+   and it needs new evidence. Use `docs_list`, `doc_page` and
+   `doc_find` to read the board's documents.
+3. Lower the residual risk with simulations. You build each
+   simulation yourself:
+   - For each reading you pass to `sim_judge`, use a solver for
+     its category (`dc` `ngspice` or `Xyce`, `quasi_static`
+     `ngspice` or `Xyce`, `full_wave` `openEMS` or `Palace`,
+     `thermal` `ElmerSolver`).
+   - Use the cheapest model that can decide a failure mode. When
+     the fitted values and a datasheet sentence settle it, a
+     small circuit is enough. Build a costlier model only when
+     the band of the cheaper one crosses the limit, and set
+     `deadline_s` close to what the run needs: a run that times
+     out costs CPU and gives no reading.
+   - When the quantity depends on copper, such as a drop, ripple
+     or spike at a part far from its source or decoupling, a
+     return path, a reflection or a temperature, the model must
+     include this board's copper for the nets involved. Cut from
+     the layout the smallest region that decides the quantity.
+   - `board_export` gives the board as KiCad exports (SPICE
+     netlist, Gerbers, drill, STEP, IPC-356, positions, BOM, the
+     layout file). They appear read-only under `/board/` in
+     every run.
+   - `sim_exec` runs a bash script you write on the simulation
+     server, which has ngspice, Xyce, ElmerSolver, openEMS with
+     gerber2ems, Palace, FastHenry, FasterCap, gmsh and Python
+     with numpy, scipy and scikit-rf. Write `{{name}}` in the
+     script for any parameter you may want to change, and pass
+     its value in `params`. To give readings, write
+     `reading.json` in the working directory: an object that
+     maps each reading name to its `value` and `unit`. One run
+     can give several readings, for example every load pin's
+     voltage from one DC solve. `sim_files` reads the output
+     files. Imported files are read-only under `/imports/` in
+     every run.
+   - `sim_judge` turns one named reading of a run into evidence
+     for one failure mode. Several failure modes, in the same
+     cell or in different cells, can be judged from the same
+     run; a rerun with the same parameters runs once and is not
+     charged again. Name the parameter that sets the mesh or
+     time step and a finer value for it, list the tolerance
+     corners you consider worst as parameter sets, and give this
+     category's reality allowance below and above the reading
+     with a one-line reason. The harness reruns the script at
+     the finer value and at each corner and builds the error
+     band. For a closed-form model that has no mesh or time
+     step, give `resolution: null` and a one-line `closed_form`
+     reason; its band is built from the corners and the
+     allowance. The verdict uses the limit bound when the
+     failure mode was scored.
+   - A band wholly on the good side of the limit clears the
+     failure mode; a band wholly beyond it is a violation; a
+     band that crosses it goes to the bench, or, if the
+     numerical part is what makes it cross, may be judged once
+     more at a finer value.
+   - You may judge a failure mode again with a changed model (a
+     different script), or once at a finer value as above. The
+     last judgment with evidence counts, and every judgment is
+     recorded.
+   `riskmap_cells` shows a suggested order (risk divided by
+   cost); you may follow it or not. If you find a failure mode
+   the map is missing, add it with `riskmap_score`.
+4. For failure modes that simulation cannot settle, call
+   `bench_plan` with a measurement for each mode and, once per
+   board, the supply. You may also plan a review measurement for
+   a failure mode already judged satisfied or violated. See the
+   `bench_plan` tool description for the action table.
+5. Your review is complete when no open failure mode can be
+   lowered by another simulation. Before you stop, call
+   `riskmap_view`.
+
+The harness enforces two rules: no simulation runs until every
+cell of your category is judged; a failure mode's verdict
+changes only on recorded simulation or measurement evidence.
+
+Finish with a short report: the violations you found (cell,
+failure mode, value, limit), the failure modes planned for the
+bench and what each measurement is, and the failure modes left
+open and why.
+\end{verbatim}
+\end{scriptsize}
+
+\subsection{Bare Agent Task}
+\label{app:bare-prompt}
+
+\begin{scriptsize}
+\begin{verbatim}
+Review the whole board for electrical problems, and write a
+complete review report: what you found to be fine, what is a
+problem, and what can only be settled by measuring the built
+board.
+
+End your last message with a single JSON code block containing
+`problems`, `checks` and `test_plan`. Report each violated
+requirement in `problems`, with the affected part and pad
+numbers as strings. Include every requirement you checked in
+`checks`, with verdict `pass`, `violated`, `measure` or
+`unknown`. Use `measure` when only a measurement on the built
+board can settle the check, and write your test plan for what
+needs measuring in `test_plan`. Use `max` or `min` for
+`limit.sense`, and give the document, 1-based page and verbatim
+quote. A check may use `"limit": null` if you could not
+establish a limit. Use `evidence` to explain how you obtained
+the result and cite working files when available. Use an empty
+array for either list when it has no entries.
+
+```json
+{
+  "problems": [
+    {
+      "part": "U1",
+      "pins": ["5"],
+      "quantity": "…",
+      "value": 3.25,
+      "unit": "V",
+      "limit": {"value": 3.0, "unit": "V", "sense": "max",
+        "source": {"doc": "…", "page": 2, "quote": "…"}},
+      "evidence": "How you obtained the reading"
+    }
+  ],
+  "checks": [
+    {
+      "part": "U1",
+      "quantity": "…",
+      "verdict": "violated",
+      "limit": {"value": 3.0, "unit": "V", "sense": "max",
+        "source": {"doc": "…", "page": 2, "quote": "…"}},
+      "evidence": "What you checked and how"
+    }
+  ],
+  "test_plan": "…"
+}
+```
+\end{verbatim}
+\end{scriptsize}

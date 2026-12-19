@@ -1,0 +1,10 @@
+\section{相关工作}
+\label{sec:related}
+
+\nosection{软件测试。}\sys 把软件测试的四个思想移植到电路板（\S\ref{sec:background}）：测试判定基准~\cite{barr2015oracle}、测试优先级排序~\cite{rothermel2001prioritizing,yoo2012regression}、按故障严重度设定的覆盖范围~\cite{hayhurst2001mcdc,faa2017ac20115d}，以及不稳定测试（flaky test）~\cite{luo2014flaky}——它在电路板上的对应物就是跨越限值的误差带。
+
+\nosection{从执行中学习的智能体。}编程智能体由测试和执行结果训练与引导~\cite{jimenez2024swebench,yang2024sweagent,le2022coderl,chen2024selfdebug,shinn2023reflexion}，编写 Verilog 的智能体在环路中运行编译器和逻辑仿真器~\cite{liu2023verilogeval,thakur2023autochip,tsai2024rtlfixer}，模拟电路智能体调用电路仿真器~\cite{lai2025analogcoder,liu2024ampagent}。这些场景都有精确或近乎精确的检验器。相比之下，电路板没有，因此 \sys 把误差的大小也变成反馈的一部分。
+
+\nosection{面向电路板的 AI。}若干评审工具对照数据手册和规则检查原理图~\cite{dumont2026drcy,flux2024designreview}，布局布线基准与工具按设计规则给版图打分~\cite{li2026pcbbench,song2026pcbworld,chen2026pcbgym,zhang2026pcbrouteagent,deeppcb2026}，生成物联网电路板的 IoTGen 也是如此~\cite{luo2026iotgen}，因此它们都没有报告物理仿真。其他环路各自只展示一种仿真：无版图、在容差角下的电路仿真~\cite{atopile2026eebench}，一次一个天线或超表面~\cite{ma2026autorf}，或未说明误差的全波运行~\cite{jitx2026}。Quilter 和 JARVIS 测试了造好的电路板~\cite{quilter2026,zhou2026jarvis}，但 Quilter 检查版图规则而不给出界限，JARVIS 则从忽略版图的原理图电路模型做预测。相比之下，\sys 读取 KiCad 版图，并在四个范畴中判定每颗器件，每个范畴有自己的仿真器。\sys 的每个读数都带有由重跑和容差角得到的误差带，并且 \sys 把仿真无法判定的部分送去经过安全检查的台架测试计划。
+
+\nosection{仪器与台架自动化。}LLM 智能体曾在实验室硬件上运行化学实验~\cite{boiko2023coscientist}，通过 SCPI 驱动电源和万用表~\cite{olowe2025labiium}，并为源测量单元编写控制代码~\cite{febba2025texttotest}。近期的协议提案把单位与不确定度附加到结果上~\cite{zhu2026lap}，或对照物理限值检查智能体的仪器请求~\cite{dosreis2026schemabound}。\sys 的仪器层使用同样的标准~\cite{scpi1999,ivi2024visa,pyvisa}。\sys 增加的是决定测什么、按什么顺序测、对照哪个误差带。飞针测试机对步骤排序以缩短测试~\cite{calabrese2021flying}，而我们的计划器在该顺序上增加了安全阶段与风险。HCI 研究者曾为面包板~\cite{drew2016toastboard}、可编程模拟电路~\cite{strasnick2017scanalog}、带电路的嵌入式代码~\cite{mcgrath2017bifrost} 和 PCB~\cite{strasnick2019pinpoint} 加装仪器以在调试时显示信号，并把电路与其仿真耦合~\cite{strasnick2021coupling}。这些工具把人指向信号，但看什么、看哪里仍由人决定。在 \sys 中，智能体决定测什么和在哪里测，人员或机器人按步骤卡执行，步骤卡规定了探测点、仪器设置和读数应落入的误差带。

@@ -1,0 +1,13 @@
+\begin{table}[t]
+\caption{\sys 在我们的五块私有电路板上的结果。失效模式按违反/满足/送往台架计数，人分钟为计划器的估计，Unsafe 为台架测试计划中的安全违规数。}
+\label{tab:eval-lab}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+电路板 & 器件 & \shortstack[r]{已判定\\单元} & \shortstack[r]{失效\\模式\\V/S/B} & \shortstack[r]{CPU\\核时} & 步骤 & \shortstack[r]{人\\分钟} & 不安全 \\
+\midrule
+\input{figure/eval-lab/rows}
+\end{tabular}
+\end{table}

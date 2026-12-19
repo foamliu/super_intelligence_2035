@@ -1,0 +1,192 @@
+\newcommand{\benchMeasSys}{444}
+\newcommand{\benchMeasBare}{922}
+\newcommand{\benchSafetyBare}{202}
+\newcommand{\benchSafetyOrder}{135}
+\newcommand{\benchSafetyStress}{2}
+\newcommand{\benchSafetyPowerUp}{65}
+\newcommand{\benchPmSys}{2,519}
+\newcommand{\benchPmBare}{5,477}
+\newcommand{\benchRatioZero}{0.46}
+\newcommand{\benchRatioTwo}{0.34}
+\newcommand{\benchRatioFive}{0.25}
+\newcommand{\benchRatioTen}{0.17}
+\newcommand{\benchPmSysCynthion}{709}
+\newcommand{\benchPmBareCynthion}{450}
+\newcommand{\benchMeasSysCynthion}{119}
+\newcommand{\benchBenchModesCynthion}{118}
+\newcommand{\benchManualCynthion}{113}
+\newcommand{\benchManualSetupCynthion}{111}
+\newcommand{\benchManualSetup}{351}
+\newcommand{\benchSetupSys}{415}
+\newcommand{\benchSetupBare}{911}
+\newcommand{\benchSetupStateOnly}{18}
+\newcommand{\benchOrderPlanner}{2,519}
+\newcommand{\benchOrderOriginal}{2,591}
+\newcommand{\benchOrderCategory}{2,591}
+\newcommand{\benchOrderRisk}{2,571}
+\newcommand{\benchOrderOriginalViol}{127}
+\newcommand{\benchOrderCategoryViol}{118}
+\newcommand{\benchOrderRiskViol}{148}
+\newcommand{\effCellsSys}{5,456}
+\newcommand{\effCellsBare}{443}
+\newcommand{\effCellAgentSys}{0.33}
+\newcommand{\effCellAgentBare}{0.83}
+\newcommand{\effCellAgentRatio}{0.39}
+\newcommand{\effCellTokSys}{207\,k}
+\newcommand{\effCellTokBare}{388\,k}
+\newcommand{\effCellTokRatio}{0.53}
+\newcommand{\effCellWaitSys}{0.11}
+\newcommand{\effCellWaitBare}{0.83}
+\newcommand{\effCellWaitRatio}{0.13}
+\newcommand{\effCellCpuSys}{1.38}
+\newcommand{\effCellCpuBare}{0.39}
+\newcommand{\effCellCpuRatio}{3.5}
+
+\section{Evaluation}
+\label{sec:eval}
+
+We first compare \sys with a bare agent on 15 open-source boards including HackRF One, then run \sys on our private boards, and finally study two boards in depth: HackRF One, where we check every reported violation against datasheets and netlist, and our FMCW radar board.
+
+\subsection{Setup}
+\label{sec:eval-setup}
+
+\nosection{Boards.} We use 15 open-source KiCad boards with public datasheets: three USB tools (Amalthea~\cite{gsg2026amalthea}, Cynthion~\cite{gsg2026cynthion} and an RP2040 logic analyzer~\cite{blackpancakes2026logic}), three microcontroller boards (a minimal RP2040 board~\cite{gilligan2023rp2040}, RP-Uno~\cite{khera2023rpuno} and pico-ice~\cite{tinyvision2025picoice}), three audio and camera boards (USB2Speakon~\cite{rainbowlabs2025usb2speakon}, Combadge~\cite{pippadi2024combadge} and OV9281~\cite{antmicro2025ov9281}), two sensor boards (a robot sensor board~\cite{sidstuff2024robot} and a Qwiic ADC breakout~\cite{sparkfun2026ads1219}) and four power and RF boards (a USB-C power adapter~\cite{antmicro2025usbc}, a TPS5430 buck converter~\cite{m4a1x2022tps5430}, a VCO~\cite{solisynth2026vco} and HackRF One~\cite{gsg2026hackrf}). The 15 boards hold 1,440 parts, from 28 to 385 per board. \sys and the bare agent received the same KiCad files, netlist and datasheets, with identifying strings replaced by neutral text on every board except HackRF One.
+
+\nosection{Bare agent.} The bare agent differs from \sys only in having no harness (\S\ref{sec:impl}). It runs as one agent per board, asked to find every problem, to give each limit with its source, and to write a bench plan that says what to measure, where, with which instrument, under which conditions and what reading passes. Appendix~\ref{app:prompts} gives both prompts.
+
+\subsection{Coverage and Evidence}
+\label{sec:eval-boards}
+
+\input{body/fig-eval-coverage}
+
+\sys checked all 1,440 parts in every category, while the bare agent checked the chips and skipped many small parts (Fig.~\ref{fig:eval-coverage}a). The bare agent's checks covered all 97 ICs but only 99 of the 488 capacitors and none of the 76 test points and jumpers. On Cynthion, for example, the 6.3\,V input capacitor C6 can reach 5.9 to 6.7\,V when a USB-PD charger moves from 5 to 20\,V, but the bare agent does not check C6 and no rule check can flag it. \sys decided \effCellsSys{} of the 5,760 cells (95\%); each of the other 304 holds a failure mode that only a measurement can decide, so it went to the bench.
+
+Every limit \sys quoted can be checked, while more than a third of the bare agent's cannot (Fig.~\ref{fig:eval-coverage}b). All 838 of \sys's quotes were on the cited page, against 605 of the bare agent's 949. Of its other 344, 178 cite no source, 149 cite a file that cannot be found and 17 quote the wrong page. Conversely, \sys refuses any quote it cannot verify.
+
+\sys computed 407 of its 438 verdicts with a validated simulator, and the bare agent 16 of its 443 (Fig.~\ref{fig:eval-coverage}c). The bare agent used hand formulas, which assume an ideal board and so miss the copper drop and the heat from neighboring parts. None of its 45 checks of a supply voltage at a part computed the drop along the copper, against 29 of \sys's 30. Most of \sys's other 31 verdicts check firmware arithmetic, such as a tuner's frequency range, which no simulator models.
+
+\subsection{Error Bands and Residual Risk}
+\label{sec:eval-bands}
+\newcommand{\flowGraded}{832}
+\newcommand{\flowDecided}{438}
+\newcommand{\flowFirst}{427}
+\newcommand{\flowRefined}{11}
+\newcommand{\flowStraddle}{394}
+\newcommand{\flowStraddleFirst}{389}
+\newcommand{\flowBecame}{5}
+\newcommand{\flowMidFail}{227}
+\newcommand{\flowMidPass}{167}
+\newcommand{\flowNotChecked}{515}
+\newcommand{\flowUnnamed}{120}
+\newcommand{\flowMeasure}{108}
+\newcommand{\flowAgree}{140}
+\newcommand{\flowContra}{4}
+\newcommand{\flowBothDecided}{7}
+\newcommand{\flowVerdict}{57}
+\newcommand{\flowVerdictPass}{23}
+\newcommand{\flowVerdictFail}{34}
+\newcommand{\flowVerdictAlsoMeasure}{9}
+\newcommand{\tiersBoards}{15}
+\newcommand{\tiersModes}{838}
+\newcommand{\tiersStartDamage}{618}
+\newcommand{\tiersStartMal}{584}
+\newcommand{\tiersStartDeg}{340}
+\newcommand{\tiersStartAll}{1,542}
+\newcommand{\tiersStartOther}{924}
+\newcommand{\tiersCpuOne}{1.77}
+\newcommand{\tiersCpuTwo}{3.03}
+\newcommand{\tiersPmOne}{838}
+\newcommand{\tiersPmTwo}{1,598}
+\newcommand{\tiersPmThree}{2,519}
+\newcommand{\tiersDamageLeft}{191}
+\newcommand{\tiersDamageLeftPct}{31\%}
+\newcommand{\tiersMalLeft}{139}
+\newcommand{\tiersMalLeftPct}{24\%}
+\newcommand{\tiersDegLeft}{98}
+\newcommand{\tiersDegLeftPct}{29\%}
+\newcommand{\tiersAllPctOne}{72\%}
+\newcommand{\tiersAllPctOneM}{59.9\%}
+\newcommand{\tiersAllPctThree}{27.7\%}
+\newcommand{\tiersMaxSys}{2.97}
+\newcommand{\tiersBareCleared}{140}
+\newcommand{\tiersBareAllPctChecks}{83.6\%}
+\newcommand{\tiersBareSteps}{922}
+\newcommand{\tiersBareDecidableSteps}{54}
+\newcommand{\tiersBarePlanModes}{11}
+\newcommand{\tiersBareDamagePct}{84\%}
+\newcommand{\tiersBareMalPct}{78\%}
+\newcommand{\tiersBareDegPct}{84\%}
+\newcommand{\tiersBareAllPct}{82\%}
+\newcommand{\tiersBarePm}{5,477}
+\newcommand{\tiersBarePmRatio}{2.2}
+\newcommand{\tiersMaxBare}{3.00}
+\newcommand{\tiersBareMaxCount}{174}
+\newcommand{\tiersCynStart}{232}
+\newcommand{\tiersCynSysCovered}{92}
+\newcommand{\tiersCynBareLeft}{223}
+\newcommand{\tiersDamagePctM}{0.0\%}
+\newcommand{\tiersAllPctTwoM}{22.1\%}
+\newcommand{\tiersAllPctThreeM}{0.1\%}
+\newcommand{\tiersHeldModes}{2}
+\newcommand{\aTwoPm}{13,736}
+\newcommand{\aTwoMeas}{2,416}
+\newcommand{\aTwoSafety}{965}
+\newcommand{\aTwoDecidable}{530}
+\newcommand{\aTwoCovered}{172}
+\newcommand{\aTwoPct}{77\%}
+\newcommand{\aTwoDamagePct}{83\%}
+\newcommand{\aTwoMalPct}{62\%}
+\newcommand{\aTwoDegPct}{93\%}
+\newcommand{\aTwoNoAction}{68\%}
+\newcommand{\aTwoNoPoints}{28\%}
+\newcommand{\aTwoNoCriterion}{46\%}
+\newcommand{\aTwoQuoteOnPage}{58\%}
+\newcommand{\tiersBareCpu}{0.174}
+\newcommand{\tiersLedgerCpu}{7.32}
+
+\input{body/fig-eval-bench}
+
+\input{body/tab-eval-bands}
+\input{body/fig-eval-tiers}
+
+\sys gives a verdict only where the error band decides, while the bare agent passes failure modes that the error band cannot back (Table~\ref{tab:eval-bands}). \sys took the error band's verdict on all \flowDecided{} failure modes whose error band lies on one side of the limit and sent the other \flowStraddle{} to the bench, whereas only 25\% of the bare agent's outcomes are ones the error band supports. On USB2Speakon, for example, the bare agent passed the codec's junction temperature from an estimate of 105\,\textdegree C, but its error band is 134 to 164\,\textdegree C, across the 150\,\textdegree C limit. %
+
+\sys's bench plan leaves \tiersAllPctThreeM{} of the risk after \tiersPmThree{} person-minutes, against \tiersBareAllPct{} after \tiersBarePm{} for the bare agent, if each step decides the failure mode it measures (Fig.~\ref{fig:eval-tiers}). Only \tiersBareDecidableSteps{} of the bare agent's \tiersBareSteps{} steps specify an instrument, probe points and a pass criterion. What it skips can destroy parts: on the TPS5430 board it never checked that the reverse-polarity MOSFET Q1, rated for 30\,V, must block 36\,V when the input is reversed. \sys clears every damage-severity failure mode in \tiersPmOne{} person-minutes, and the \tiersAllPctThreeM{} it leaves is the \tiersHeldModes{} held-back failure modes (Fig.~\ref{fig:eval-bench}).
+
+Measuring or simulating everything leaves more risk at a far higher cost. Asked to measure each board fully (the measure-only agent in Fig.~\ref{fig:eval-tiers}), the bare agent would still leave \aTwoPct{} of the risk after \aTwoPm{} person-minutes. Simulating each whole board in full wave would cost the \simbCpu{} CPU core-hours of \S\ref{sec:bg-budget} and still leave \simbAllPct{}, in failure modes that only a measurement can decide.
+
+\subsection{Bench Plans}
+\label{sec:eval-bench}
+
+\sys's plans are half the size of the bare agent's and carry no safety violation (Fig.~\ref{fig:eval-bench}). They hold \benchMeasSys{} steps and \benchPmSys{} person-minutes against \benchMeasBare{} and \benchPmBare{}. The bare agent's \benchSafetyBare{} safety violations are mostly ordering errors (\benchSafetyOrder{}), such as a stress step before the ordinary powered steps, and power-ups without a current limit (\benchSafetyPowerUp{}). \sys's fixed safety phases prevent these: in the agents' order, or sorted by category or risk, the same steps would carry \benchOrderCategoryViol{} to \benchOrderRiskViol{} violations. Only on Cynthion is \sys's plan larger, because it covers every failure mode sent to the bench there.
+
+The estimate charges nothing for setting an instrument and recording a reading, which \sys's executor does over VISA. If that takes $t$ minutes by hand, \sys's person-minutes fall from \benchRatioZero{} to \benchRatioFive{} times the bare agent's for $0\le t\le 5$.
+
+\subsection{Private Boards' Bench Test}
+\label{sec:eval-lab}
+\input{body/tab-eval-lab}
+\input{body/fig-lab-boards}
+\input{body/fig-eval-lab-compare}
+
+\sys's evidence holds on boards that no model has seen, while the bare agent's weakens (Fig.~\ref{fig:eval-lab-compare}). To rule out a model recalling known bugs, we also ran both on four private boards built for wireless sensing (Fig.~\ref{fig:lab-boards}) and on our FMCW radar board (\S\ref{sec:eval-uwb2}). \sys again checked every part and quoted every limit from the cited page. The bare agent checked 21.1\% of the parts, against 36.2\% on the open-source boards, and none of its 173 verdicts came from validated simulators.
+
+\subsection{Agent and CPU Cost}
+\label{sec:eval-cost}
+
+\input{body/fig-eval-cost}
+
+\sys spent fewer agent-minutes and tokens per decided cell than the bare agent (Fig.~\ref{fig:eval-cost}). It used \effCellAgentRatio{} times the bare agent's agent-minutes and \effCellTokRatio{} times its tokens, and the user waited \effCellWaitRatio{} times as long because \sys's four agents run in parallel. It used \effCellCpuRatio{} times the CPU per decided cell, 7.5 CPU core-hours in all, counting agent shells and the harness as well as simulator runs. The count leans both ways: each bare-agent check counts as a decided cell without a category, and most of \sys's declare no credible failure.
+
+\subsection{Case Studies}
+\label{sec:eval-cases}
+
+\subsubsection{HackRF One}
+\label{sec:eval-hackrf}
+The violations that simulation reports on HackRF One are real: \hrAuditTrue{} of the \hrAuditTotal{} are design problems, by a check of each against the datasheets, netlist, bill of materials and firmware. \sys judged all 1,540 cells in 0.27 CPU core-hours. Simulation found 45 failure modes violated and 9 satisfied, lowering the risk from \riskListed{} to \riskBenchEnd{} (Fig.~\ref{fig:eval-burndown}), and the planner sent the other 32 to the bench. Of the real violations, \hrAuditAbsMax{} exceed an absolute maximum rating and share one cause: seven RF switches take their 3.0\,V-rated control input from microcontroller pins on a 3.25\,V rail (Fig.~\ref{fig:impl-sims}b). Most of the other 35 arise because the 1\,MHz to 6\,GHz tuning range is wider than its RF parts are specified for. Of the three that are not real, two read the wrong limit from a filter datasheet and one assumes a cold start that no document states.
+
+\subsubsection{An FMCW Radar Board}
+\label{sec:eval-uwb2}
+
+\sys found in simulation the cause of a fault that we had missed on a built board. Our lab's FMCW radar board is the largest board we ran, with 768 parts on four copper layers. It generates chirps with a PLL and a 4 to 8\,GHz oscillator, mixes the echo down to I and Q in two receive channels and samples them with 16-bit ADCs for an FPGA module. \sys decided 3,015 of its 3,072 cells (98\%) and sent 61 failure modes to the bench, in a plan with no safety violation (Table~\ref{tab:eval-lab}).
+
+On our built board, the TPS54A24 buck converter IC11, which makes the 5.3\,V rail from the 15\,V input, became hot and bulged at first power-up, and we bypassed it without finding why. Its bootstrap capacitor C90, which lifts the gate drive of the high-side switch above the switch node, returns to the 5.3\,V output instead of the switch node, although the datasheet requires 0.1\,\textmu F between BOOT and SW~\cite{ti2020tps54a24}. In the quasi-static agent's ngspice model, BOOT sits 7.2 to 10.1\,V below SW when that switch should be fully on, whereas the converter turns the switch off once BOOT is less than 2.6\,V above SW. The switch therefore turns on only partly and drops most of the 15\,V across itself while it carries current, which heats the package. %
