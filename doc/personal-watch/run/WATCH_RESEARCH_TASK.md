@@ -1,5 +1,19 @@
 # WATCH_RESEARCH_TASK.md — 观察哨 · research agent 任务书
 
+
+> 🟢 **用户令 · 2026-12-19 — 每日调研论文「译成中文 → 上传先论空间」（最高优先 · 与每日 5 篇/日报并列）**
+>
+> **用户令**：「安排 research 每天调研的论文翻译上传给 xianlun；把本机的 `xianlun-paper-translate-upload` skill 拷贝给它」。
+> skill 已入仓：`doc/personal-watch/run/skills/xianlun-paper-translate-upload/`（`SKILL.md` + `scripts/submit_form.py` + `scripts/publish.py`）——**开工前先读 `SKILL.md` 全文**（五条铁律 / 决策树 / 中文适配 / 校验 / 发布 / 验收清单都在里面）。
+>
+> - **每天 ≥1 篇**：当日 A 轨调研论文里挑一篇（优先与本书/在研方向相关、且有明确许可者）**译成中文 PDF 并发布到先论空间**（`identifier` = arXiv 号，如 `2612.27211v1`）；有余力可多篇。
+> - **先查重，不重译**：`curl -s -o /dev/null -w "%{http_code}" http://xianlun.cn/abs/<arXiv>v1`（200 即已在站上）+ 查 `doc/xianlun_papers/LEDGER.md`；重复的直接跳过、换下一篇。
+> - **红线照 `SKILL.md`**：模版照旧（`\documentclass`/`.cls/.sty/.bst` 一字不动）、只加中文排版块、作者名保留英文原名、**无授权不发布**、口令只走环境变量 `XIANLUN_PASSWORD`（🚫 不写入任何文件/日志/git）。
+> - **发布走脚本**：站上无此条 → `scripts/submit_form.py`（网页表单首发）；已有条目换版 → `scripts/publish.py`。编译在服务器 xelatex 做（TeX Live 2023；样例见 `doc/xianlun_papers/1710.10903/NOTES_ZH.md` 与 `site_patch_2026-12-19/README.md`）。
+> - **工作目录**：`/home/liuyang/xianlun_work/<arXiv-id>/`（每篇 ≤200MB，出稿后清掉中间物）；出稿后 **`doc/xianlun_papers/LEDGER.md` 加一行**（日期 | arXiv | 标题 | 许可 | 页数 | MD5 | 链接 | 备注），并在 `research/<date>.md` / 日报里记一行「中文版：`<url>`」。
+> - **交付判据**：`/abs/<id>` 200、`/pdf/<id>` 200、线上 MD5 == 本地 MD5、页数与 DB 一致（SKILL §7 验收清单逐项过）。
+
+
 > 🟢 **用户令 · 2026-11-14 11:4x — 作者请教信「值得鼓励，继续做」（最高优先）**
 >
 > **用户原话**：「现在 research 线开始发邮件请教了。这是好事，值得鼓励。」
