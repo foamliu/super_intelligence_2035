@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-19 15:0x · r464 · 15:00 时窗）**：作者 **1430** 人（编号最大 **1430**，本轮 **+6**：#990 CEGAR → **Orna Grumberg**（Technion，官方页 `https://www.cs.technion.ac.il/~orna/` `200` / 55,736 B 明文 `orna@cs.technion.ac.il` ⇒ **A 级**；未发信：无 xianlun 中文版）· **Somesh Jha**（现 University of Wisconsin–Madison CS，官方页 `https://pages.cs.wisc.edu/~jha/` `200` / 4,361 B 页内明文 `jha "at" cs.wisc.edu` 还原 ⇒ **A 级**；主页外链 `@jhasomesh`，X 页本轮 `200` 仅通用壳、未获 og 元数据 ⇒ 不计入已核验；未发信：无 xianlun 中文版）· **Yuan Lu**（论文时 CMU；无 A 级明文现行页 ⇒ 只建档）· **Helmut Veith**（论文时 CMU / TU Wien；据 Wikipedia 1971–2016、2016-03-12 逝世 ⇒ 只留史）；既有 **#794 Edmund M. Clarke** 增补 #990（#324 已发信并退信）；#991 Cassandra → **Prashant Malik**（论文时 Facebook；无 A 级明文现行页 ⇒ 只建档）；既有 **#894 Avinash Lakshman** 增补 #991（Dynamo 条目已存，不重复建档）；#992 Spectral Clustering → **Ulrike von Luxburg**（论文时 Max Planck Institute for Biological Cybernetics, Tübingen；PDF 仅 2007 旧邮箱 `ulrike.luxburg@tuebingen.mpg.de`，现机构页本轮 404 ⇒ 只建档）；X 已核验 **252**（+0））· 已发信 **405**（本轮 **+1**：**#407 Abdüssamet Sökel**〔`samet.soekel@yandex.com`，#2612.27703v1 通讯，英文 200 词，PDF 首页通讯作者邮箱明文，`SENT OK 15:10:26`；今日 **25/36**〕）· 实质回信 **21 封 / 20 位作者**（21/405 ≈ **5.19%**；IMAP 只读 INBOX **118**〔与 r463 一致、无增〕⇒ 0 新实质 / 0 新退信）· 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）· 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **320**（319 + 本轮 1 封）⇒ 21+4+1+27+32+320 = **405** ✔；回复合计 **25 封 / 23 人 ≈6.17%**（25/405）
 > **当前计数（2026-12-19 14:0x · r463 · 14:00 时窗）**：作者 **1424** 人（编号最大 **1424**，本轮 **+9**：#987 DFTL → **Aayush Gupta**（论文时 Penn State〔OpenAlex〕；无 A 级明文现行页 ⇒ 只建档）· **Youngjae Kim**（论文时 Penn State〔OpenAlex〕；无 A 级明文现行页 ⇒ 只建档）· **Bhuvan Urgaonkar**（现 Penn State CSE；官方页 `https://www.cse.psu.edu/~buu1/` `200` / 1,809 B 页内明文 `buu1@psu.edu` ⇒ **A 级**，未发信：无 xianlun 中文版）；#988 Loss Surfaces → **Anna Choromanska**（论文时 NYU Courant；现 NYU Tandon，官方页 `https://engineering.nyu.edu/faculty/anna-choromanska` `200` / 174,842 B JSON-LD 明文 `ac5455@nyu.edu` ⇒ **A 级**，未发信：无 xianlun 中文版）· **Mikael Henaff**（论文时 NYU；OpenAlex 现记 Meta (US)；无 A 级明文现行页 ⇒ 只建档）· **Michaël Mathieu**（PDF 首页作 Michael Mathieu；论文时 NYU；OpenAlex 现记 Google DeepMind (UK)；无 A 级明文现行页 ⇒ 只建档）· **Gérard Ben Arous**（论文时/现 Courant Institute NYU〔OpenAlex〕；官方 profile 路径本轮 `404` ⇒ 只建档）；既有 **#109 Yann LeCun** 增补 #988；#989 HiPPO → **Atri Rudra**（论文时 University at Buffalo, SUNY CSE；官方页 `https://cse.buffalo.edu/faculty/atri/` `200` / 7,763 B 无明文邮箱 ⇒ 只建档）· **Christopher Ré**（Stanford CS；主页 `https://cs.stanford.edu/~chrismre/` `200` / 7,536 B 明文 `mailto:chrismre@cs.stanford.edu` + PDF 首页邮箱 ⇒ **A 级**，未发信：无 xianlun 中文版）；既有 **#1 Tri Dao / #2 Albert Gu / #374 Stefano Ermon** 增补 #989；X 已核验 **252**（+0））· 已发信 **404**（本轮 **+1**：#406 Kai Shu〔`2602.06052v4` 核心导师，Emory 官方院系页明文 `kai.shu@emory.edu`，中文；见下〕；今日 **24/36**）· 实质回信 **21 封 / 20 位作者**（21/403 ≈**5.21%**；IMAP 只读 INBOX **118**〔无增〕⇒ 0 新实质 / 0 新退信）· 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）· 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **319**（318 + 本轮 1 封）⇒ 21+4+1+27+32+319=**404** ✔；回复合计 **25 封 / 23 人 ≈6.19%**（25/404）
 > **当前计数（2026-12-19 13:0x · r462 · 13:00 时窗）**：作者 **1415** 人（编号最大 **1415**，本轮 **+4**：#984 Entity-Relationship Model → **Peter Pin-Shan Chen**（论文时 MIT〔PDF 首页 / OpenAlex〕；LSU 主页 `https://bit.csc.lsu.edu/~chen/` `200` / 602 B frameset，`display.html` 仅 webmaster 邮箱、无本人明文 ⇒ 只建档）；#985 → **Xavier Glorot**（论文时 Université de Montréal, DIRO〔PDF 首页 / OpenAlex〕；旧页 `http://www.iro.umontreal.ca/~glorotx/` `404` ⇒ 只建档）；既有 **#110 Yoshua Bengio** 增补 #985；#986 Normalized Cuts → **Jianbo Shi**（论文时 Carnegie Mellon University；现 UPenn，主页 `https://jianbo-shi.github.io/` `200` / 34,997 B 明文 `mailto:jshi@seas.upenn.edu` ⇒ **A 级**，未发信：无 xianlun 中文版）· **Jitendra Malik**（论文时 UC Berkeley；主页 `https://people.eecs.berkeley.edu/~malik/` `200` / 18,379 B 明文 `malik@berkeley.edu` ⇒ **A 级**，未发信：无 xianlun 中文版；同论文 ≤1）；X 已核验 **252**（+0））· 已发信 **403**（本轮 **+3**：**#403 Charles Packer**〔MemGPT `2310.08560v2` 一作，Letta CEO，`charles@letta.com` 来自本人主页 `https://charlespacker.com/` `200` / 5,255 B Cloudflare 解码；英文 186 词〕/ **#404 Jing Ma 馬晶**〔`2605.06716v1` 通讯，HKBU 副教授，`majing@comp.hkbu.edu.hk` PDF 首页明文；中文 277 汉字〕/ **#405 Nova-Silicon Team**〔`2611.16991v1` 通讯联系，`xinxingyuan-sh@nova-silicon.com` PDF 首页明文；英文 181 词〕；今日 **23/36**）· 实质回信 **21 封 / 20 位作者**（21/403 ≈**5.21%**；IMAP 只读 INBOX **118**〔与 r461 一致、无增〕⇒ 0 新实质 / 0 新退信）· 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）· 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **318**（315 + 本轮 3 封）⇒ 21+4+1+27+32+318=**403** ✔；回复合计 **25 封 / 23 人 ≈6.20%**（25/403）
 > **当前计数（2026-12-19 12:0x · r461 · 12:00 时窗）**：作者 **1411** 人（编号最大 **1411**，本轮 **+7**：#981 QuickCheck → **Koen Claessen**（论文时 Chalmers；主页 `https://www.cse.chalmers.se/~koen/` `200` / 1,905 B，页内明写 `koen•chalmers·se`，非 mailto ⇒ 只建档、不猜规范地址）/ **John Hughes**（论文时 Chalmers；现 Chalmers 教授 / Quviq AB CEO，主页 `https://www.cse.chalmers.se/~rjmh/` `200` / 4,809 B 明文 `mailto:rjmh@chalmers.se` ⇒ **A 级**）/ #982 Separation Logic → **John C. Reynolds**（论文时 CMU；据 Wikipedia 1935–2013 **已故** ⇒ 只留史）/ #983 PowerGraph → **Joseph E. Gonzalez**（论文时 CMU；现 UC Berkeley EECS，CV `https://jegonzal.github.io/assets/joseph_gonzalez_cv.pdf` `200` 明文 `jegonzal@eecs.berkeley.edu` ⇒ **A 级**；主页外链 `twitter.com/profjoeyg` 单源不作已核验）· **Yucheng Low**（论文时 CMU；旧主页 `200` 陈旧无现行明文 ⇒ 只建档）· **Haijie Gu**（论文时 CMU；旧页 `404` ⇒ 只建档）· **Danny Bickson**（论文时 CMU；旧页 `200` 陈旧无明文 ⇒ 只建档）；既有 **#424 Carlos Guestrin** 增补 #983（不新建档）；X 已核验 **252**（+0））· 已发信 **397**（本轮 **+3**：见下 r461 发信块；今日 **20/36**）· 实质回信 **21 封 / 20 位作者**（21/400 ≈**5.25%**；IMAP 只读 INBOX **118**〔与 r460 一致、无增〕⇒ **0 新实质回信、0 新退信**）· 婉拒 **4** · 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **315**（312 + 本轮 3 封）⇒ 21+4+1+27+32+315=**400** ✔；回复合计（实质+婉拒）**25 封 / 23 人 ≈6.25%**（25/400）
@@ -10949,12 +10950,12 @@
 |:--|:--|
 | 姓名 | Edmund M. Clarke |
 | 机构 | **Carnegie Mellon University**（CMU；论文时 CMU〔未逐字核〕） |
-| 代表论文 | Symbolic Model Checking: 10^20 States and Beyond（Information and Computation 1992，**#780**，二作） |
+| 代表论文 | Symbolic Model Checking: 10^20 States and Beyond（Information and Computation 1992，**#780**，二作）；Counterexample-Guided Abstraction Refinement（CAV 2000 LNCS 1855:154–169，**#990**，一作） |
 | 邮箱 | `emc@cs.cmu.edu`（CMU 官方个人页 `https://www.cs.cmu.edu/~emc/` 页内明文，`HTTP 200`，2026-12-11 03:0x 实测；**A 级**） |
 | 主页 | https://www.cs.cmu.edu/~emc/ |
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **已发信（#324）**；回信状态 **未到期**（到期 2026-12-25） |
-| 备注 | 价值点：**符号模型检查 / CTL / BDD-based formal verification** → serves **designflow / harness / zhulong**。2007 年图灵奖共同得主（与 Emerson、Sifakis）。 |
+| 备注 | 价值点：**符号模型检查 / CTL / BDD-based formal verification / CEGAR** → serves **designflow / harness / zhulong**。2007 年图灵奖共同得主（与 Emerson、Sifakis）；据 Wikipedia 1945–2020、2020-12 逝世；#990 一作（同论文已由 #324 发信并退信，不重发）。 |
 
 ### 795. Kenneth L. McMillan（未发信 · 邮箱未核）
 
@@ -12250,7 +12251,7 @@
 |:--|:--|
 | 姓名 | Avinash Lakshman（`语言=英文(判据=印度裔姓名族属+美国机构，论文英文)`） |
 | 机构 | **Amazon**（论文时，2007）→ 后 Hedvig / Nutanix（简历未逐字核） |
-| 代表论文 | Dynamo（SOSP 2007，**#818**，五作；另为 Cassandra 论文作者） |
+| 代表论文 | Dynamo（SOSP 2007，**#818**，五作）；Cassandra: a decentralized structured storage system（ACM SIGOPS OSR 44(2):35–40，2010，**#991**，一作） |
 | 邮箱 | 未找到（不猜） |
 | 主页 | 未找到 |
 | X 账号 | 未找到 X（不猜） |
@@ -19146,3 +19147,81 @@
 | X 账号 | 未找到 X（主页未见 X 外链，不猜） |
 | 状态 | **待跟踪（A 级明文；本轮未发信：无 xianlun 中文版；同论文 ≤1）** |
 | 备注 | 价值点：**序列模型/状态空间记忆、数据系统与可扩展 ML** → serves **pretrain / zhulong / harness / data**；#989 五作（同论文已建档 Atri Rudra，未来发信只发一人）。 |
+
+### 1425. Orna Grumberg（待跟踪（A 级明文；未发信）· CEGAR #990 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Orna Grumberg（`语言=希伯来/英语(判据=以色列姓名族属 + 以色列机构 Technion；未发信)`） |
+| 机构 | 论文时/现：Technion – Israel Institute of Technology, Haifa, Israel（PDF 首页；官方页 `https://www.cs.technion.ac.il/~orna/` `200` / 55,736 B） |
+| 代表论文 | Counterexample-Guided Abstraction Refinement（**#990**，CAV 2000 LNCS 1855:154–169，二作） |
+| 邮箱 | **A 级** `orna@cs.technion.ac.il`（官方页 `200` / 55,736 B 页内明文；2026-12-19 核验） |
+| 主页 | <https://www.cs.technion.ac.il/~orna/>（`200` / 55,736 B） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（A 级明文；本轮未发信：无 xianlun 中文版）** |
+| 备注 | 价值点：**形式验证 / 抽象精化 / 模型检查** → serves **designflow / harness / zhulong / data**；#990 二作（同论文已建档 5 人，未来发信只发一人）。 |
+
+### 1426. Somesh Jha（待跟踪（A 级明文；未发信）· CEGAR #990 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Somesh Jha（`语言=英文(判据=印度裔姓名族属 + 美国机构 UW–Madison；未发信)`） |
+| 机构 | 论文时：Carnegie Mellon University；现：University of Wisconsin–Madison, Computer Sciences（官方页 `https://pages.cs.wisc.edu/~jha/` `200` / 4,361 B） |
+| 代表论文 | Counterexample-Guided Abstraction Refinement（**#990**，CAV 2000 LNCS 1855:154–169，三作） |
+| 邮箱 | **A 级** `jha@cs.wisc.edu`（官方页 `200` / 4,361 B 页内明文 `jha "at" cs.wisc.edu` 还原；2026-12-19 核验） |
+| 主页 | <https://pages.cs.wisc.edu/~jha/>（`200` / 4,361 B） |
+| X 账号 | 主页外链 `@jhasomesh`；`x.com/jhasomesh` 本轮 `200` / 15,020 B 仅通用壳、未获 og 元数据 ⇒ 不计入已核验（不猜） |
+| 状态 | **待跟踪（A 级明文；本轮未发信：无 xianlun 中文版）** |
+| 备注 | 价值点：**形式方法 / 安全 / 对抗机器学习** → serves **designflow / harness / zhulong / data**；#990 三作。 |
+
+### 1427. Yuan Lu（待跟踪（只建档）· CEGAR #990 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yuan Lu（`未发信`） |
+| 机构 | 论文时：Carnegie Mellon University, Pittsburgh, USA（PDF 首页） |
+| 代表论文 | Counterexample-Guided Abstraction Refinement（**#990**，CAV 2000 LNCS 1855:154–169，四作） |
+| 邮箱 | 未核（PDF 仅 2000 会议版，无 A 级明文现行页）⇒ 只建档 |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**形式验证 / 抽象精化** → serves **designflow / harness / zhulong**；#990 四作。 |
+
+### 1428. Helmut Veith（已故留史 · CEGAR #990 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Helmut Veith（`未发信`） |
+| 机构 | 论文时：Carnegie Mellon University / Vienna University of Technology, Austria（PDF 首页） |
+| 代表论文 | Counterexample-Guided Abstraction Refinement（**#990**，CAV 2000 LNCS 1855:154–169，五作） |
+| 邮箱 | 不适用（据 Wikipedia 1971-02-05 – 2016-03-12 逝世 ⇒ 只留史、不联系） |
+| 主页 | 不适用（留史） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **已故（据 Wikipedia 2016-03-12 逝世）· 只留史** |
+| 备注 | 价值点：**形式验证 / 计算机安全** → serves **designflow / harness / zhulong**；#990 五作。 |
+
+### 1429. Prashant Malik（待跟踪（只建档）· Cassandra #991 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Prashant Malik（`语言=英文(判据=印度裔姓名族属 + 美国机构 Facebook；未发信)`） |
+| 机构 | 论文时：Facebook（PDF 首页 / Crossref） |
+| 代表论文 | Cassandra: a decentralized structured storage system（**#991**，ACM SIGOPS OSR 44(2):35–40，2010，二作） |
+| 邮箱 | 未找到 A 级明文现行页（PDF 无邮箱）⇒ 只建档 |
+| 主页 | 未找到（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**去中心化结构化存储 / 高写入吞吐数据系统** → serves **data / storage / zhulong / harness**；#991 二作（同论文 Avinash Lakshman #894 已存，未来发信只发一人）。 |
+
+### 1430. Ulrike von Luxburg（待跟踪（只建档）· Spectral Clustering #992 独著）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ulrike von Luxburg（`语言=德文/英文(判据=德语姓名族属 + 德国机构；未发信)`） |
+| 机构 | 论文时：Max Planck Institute for Biological Cybernetics, Tübingen, Germany（PDF 首页）；现 University of Tübingen（PDF 首页旧页/机构页本轮 `404`，未逐字核） |
+| 代表论文 | A Tutorial on Spectral Clustering（**#992**，Statistics and Computing 17(4):395–416，2007，独著） |
+| 邮箱 | PDF 仅 2007 旧邮箱 `ulrike.luxburg@tuebingen.mpg.de`（不用于联系）；现机构页本轮 `404` ⇒ 无 A 级现行明文 ⇒ 只建档 |
+| 主页 | 未找到可访问现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**谱聚类 / 图拉普拉斯 / 统计学习** → serves **vision / data / zhulong / harness / designflow**；#992 独著。 |
