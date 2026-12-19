@@ -1,0 +1,26 @@
+{
+  "model": "DeepSeek-V4.1-Flash-1214-UD-IQ1_S",
+  "dataset": "SWE-bench Verified Mini (50)",
+  "resolved": 0,
+  "total": 1,
+  "resolved_pct": 0.0,
+  "no_patch": 1,
+  "infra": 0,
+  "results": [
+    {
+      "instance_id": "django__django-11790",
+      "repo": "django/django",
+      "base_commit": "b1d6b35e146aea83b171c1b921178bbaae2795ed",
+      "start_time": "2026-12-19 09:09:12",
+      "predict_wall_s": 543.6,
+      "predict_rc": 1,
+      "predict_timed_out": false,
+      "patch_bytes": 0,
+      "stdout_tail": "dTokens\":0,\"cacheWriteTokens\":0,\"totalCost\":0},\"aggregateUsage\":{\"inputTokens\":0,\"outputTokens\":0,\"cacheReadTokens\":0,\"cacheWriteTokens\":0,\"totalCost\":0},\"durationMs\":540122,\"text\":\"Cannot connect to ",
+      "stderr_tail": "{\"ts\":\"2026-12-19T01:18:27.814Z\",\"type\":\"error\",\"message\":\"Cannot connect to API: Unable to connect. Is the computer able to access the url?: Unable to connect. Is the computer able to access the url?",
+      "status": "no_patch",
+      "resolved": false,
+      "failure_reason": "empty patch"
+    }
+  ]
+}
