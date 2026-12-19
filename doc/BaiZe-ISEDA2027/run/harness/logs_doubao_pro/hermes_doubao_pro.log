@@ -1,3 +1,0 @@
-[verified-full 21:01:26] predict hermes: workers=1 pending=500 (serial)
-[verified-full 21:03:03]   -> patch-produced (patch=2649B wall=93.2s)
-[verified-full 21:04:33]   -> patch-produced (patch=1138B wall=84.4s)

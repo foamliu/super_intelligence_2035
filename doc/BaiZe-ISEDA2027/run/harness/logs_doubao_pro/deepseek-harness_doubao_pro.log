@@ -1,3 +1,0 @@
-[verified-full 21:01:28] predict deepseek-harness: workers=1 pending=500 (serial)
-[verified-full 21:03:30]   -> patch-produced (patch=500B wall=118.2s)
-[verified-full 21:04:50]   -> patch-produced (patch=1513B wall=76.5s)
