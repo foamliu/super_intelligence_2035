@@ -1,6 +1,8 @@
  WAITING: 0
 
-> 🚀 opencode session 2026-12-20 07:14 · **SWE-bench Mini v4 ✅ 全部完成 · 39/50 resolved (78.0%) · anti-cheat clean · 12-19 用户令全部交付**：
+ > 🚀 opencode session 2026-12-20 07:35 · **心跳·全部交付确认·无新令**：12-19 用户令全部交付 ✅（L2 l2_avg=61.2% · SWE-bench Mini 39/50=78.0% · 吞吐最高 15.0-15.6 t/s）· 三阶段波形 VQA P0-P14+V3 全闭合 ✅（baseline 7.78% → P13 72.84% v2 / 60.62% v3）· 全部旧活跃令仍 ✅ · server PID 3652757 port 8188 health=ok · GPU6+7=88GB · GPU4-5=posttrain SFT 100%（不碰）· load~177 · RAM 664GB avail · MCP 健康 · **WAITING: 0**。
+
+ > 🚀 opencode session 2026-12-20 07:14 · **SWE-bench Mini v4 ✅ 全部完成 · 39/50 resolved (78.0%) · anti-cheat clean · 12-19 用户令全部交付**：
 > **SWE-bench Verified Mini 最终结果**：39/50 resolved (78.0%) · no_patch=7 · failed=4 · infra=0 · anti-cheat: 50 patches scanned, no suspicious patterns。
 > - 39 RESOLVED · 4 FAILED（sphinx-10435/10673/7985/8269，有 patch 但测试未通过 = 能力限制）· 7 NO_PATCH（django-12262/11885 + sphinx-7590/8475/8551/9229/9461，其中 12262/8475/9461 补跑仍 4s 空退出 = 持续性 infra 异常）。
 > - instance 50 (sphinx-9698) 最后题 07:09 eval → 07:11 RESOLVED（patch=1786B wall=865.8s）→ orchestrator ALL DONE 07:11:59 → finalization 补跑 3 infra → anti-cheat → 最终汇总 07:13:32。
