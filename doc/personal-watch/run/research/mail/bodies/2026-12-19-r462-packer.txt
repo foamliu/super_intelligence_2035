@@ -1,0 +1,15 @@
+Dear Dr. Packer,
+
+I am Yang Liu, and I work on LLM agents for chip-design automation; my page is https://foamliu.github.io/.
+
+MemGPT turns the OS paging analogy into concrete machinery: a main context split into system instructions, working context, and a FIFO queue; a queue manager that writes recall storage; and memory-pressure warnings at 70% and 100% of the context window before eviction.
+
+Three specific questions:
+1. In the Deep Memory Retrieval task, GPT-4 Turbo with MemGPT reaches 93.4% accuracy versus 35.3% for the fixed-context baseline. How much of that gap comes from recall-storage search versus working-context rewriting, and does it shrink on ordinary multi-session chat?
+2. Function chaining requires several sequential calls to finish a task. What are the dominant failure modes in practice (wrong query, stale archival entry, repeated page fetch), and is there a maximum-chain or retry budget?
+3. The 70%/100% pressure thresholds are fixed fractions of the context window. Would adaptive thresholds or a learned eviction policy give measurable gains on smaller models or long documents?
+
+Thank you for reading, and I would be glad to hear your experience.
+
+Best regards,
+Yang Liu
