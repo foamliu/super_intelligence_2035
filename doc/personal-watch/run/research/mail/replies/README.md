@@ -386,3 +386,10 @@
 - IMAP 只读复核：`IMAP4_SSL('imap.yeah.net',993)` + `~/.hr_smtp`（未打印）+ `select readonly` + `BODY.PEEK`；INBOX **118**（与 r461 一致、无增；`SINCE 17-Dec-2026`=9、`SINCE 18-Dec-2026`=7、`SINCE 19-Dec-2026`=3 均已知/营销〔msg116 Arıkan 已记、msg117 Leveson 婉拒已记、msg118 ChatGPT 营销〕）⇒ **0 新实质回信、0 新婉拒、0 新退信**。
 - 补偿轮 0 变更，不重复发信；发信仍 **400**（今日 20/36，新上限 36/天）；累计（400）：实质回信 **21 封 / 20 人 ≈5.25%** + 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）→ 回复合计 **25 封 / 23 人 ≈6.25%**（25/400）；退信 27、无应答(>14d) 32、未到期 **315** ⇒ 21+4+1+27+32+315=400 ✔。
 - 本轮无新增摘录文件。
+
+## r462 增量（2026-12-19 13:0x · 13:00 时窗 · 回信 0 新 · 发信 +3 → 403）
+
+- IMAP 只读复核：`IMAP4_SSL('imap.yeah.net',993)` + `~/.hr_smtp`（未打印）+ `select readonly` + `BODY.PEEK`；INBOX **118**（与 r461 一致、无增；`SINCE 17-Dec-2026`=9、`SINCE 18-Dec-2026`=7、`SINCE 19-Dec-2026`=3 均已知/营销：msg116 Arıkan 实质、msg117 Leveson 婉拒、msg118 ChatGPT 营销）⇒ **0 新实质回信 / 0 新婉拒 / 0 新退信**。
+- 发信 +3 → **403**（今日 23/36，新上限 36/天）：#403 Charles Packer（英文 186 词，`charles@letta.com`，`SENT OK 13:12:33`）/ #404 Jing Ma 馬晶（中文 277 汉字，`majing@comp.hkbu.edu.hk`，`SENT OK 13:12:33`）/ #405 Nova-Silicon Team（英文 181 词，`xinxingyuan-sh@nova-silicon.com`，`SENT OK 13:12:34`）；草稿+正文发送前入仓 `2222e08c53`；三篇均先核 xianlun 中文版 200 + DO_NOT_EMAIL 0 命中。
+- 累计（403）：实质回信 **21 封 / 20 人 ≈5.21%** + 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）→ 回复合计 **25 封 / 23 人 ≈6.20%**（25/403）；退信 27、无应答(>14d) 32、未到期 **318** ⇒ 21+4+1+27+32+318=403 ✔。
+- 本轮无新增摘录文件（无新实质回信）；每日译介今日已由 r461 完成 `2612.29125v1`（CuVerFlo，question 旁注 1 条）。

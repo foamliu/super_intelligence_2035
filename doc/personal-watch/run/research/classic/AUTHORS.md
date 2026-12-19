@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-19 13:0x · r462 · 13:00 时窗）**：作者 **1415** 人（编号最大 **1415**，本轮 **+4**：#984 Entity-Relationship Model → **Peter Pin-Shan Chen**（论文时 MIT〔PDF 首页 / OpenAlex〕；LSU 主页 `https://bit.csc.lsu.edu/~chen/` `200` / 602 B frameset，`display.html` 仅 webmaster 邮箱、无本人明文 ⇒ 只建档）；#985 → **Xavier Glorot**（论文时 Université de Montréal, DIRO〔PDF 首页 / OpenAlex〕；旧页 `http://www.iro.umontreal.ca/~glorotx/` `404` ⇒ 只建档）；既有 **#110 Yoshua Bengio** 增补 #985；#986 Normalized Cuts → **Jianbo Shi**（论文时 Carnegie Mellon University；现 UPenn，主页 `https://jianbo-shi.github.io/` `200` / 34,997 B 明文 `mailto:jshi@seas.upenn.edu` ⇒ **A 级**，未发信：无 xianlun 中文版）· **Jitendra Malik**（论文时 UC Berkeley；主页 `https://people.eecs.berkeley.edu/~malik/` `200` / 18,379 B 明文 `malik@berkeley.edu` ⇒ **A 级**，未发信：无 xianlun 中文版；同论文 ≤1）；X 已核验 **252**（+0））· 已发信 **403**（本轮 **+3**：**#403 Charles Packer**〔MemGPT `2310.08560v2` 一作，Letta CEO，`charles@letta.com` 来自本人主页 `https://charlespacker.com/` `200` / 5,255 B Cloudflare 解码；英文 186 词〕/ **#404 Jing Ma 馬晶**〔`2605.06716v1` 通讯，HKBU 副教授，`majing@comp.hkbu.edu.hk` PDF 首页明文；中文 277 汉字〕/ **#405 Nova-Silicon Team**〔`2611.16991v1` 通讯联系，`xinxingyuan-sh@nova-silicon.com` PDF 首页明文；英文 181 词〕；今日 **23/36**）· 实质回信 **21 封 / 20 位作者**（21/403 ≈**5.21%**；IMAP 只读 INBOX **118**〔与 r461 一致、无增〕⇒ 0 新实质 / 0 新退信）· 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）· 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **318**（315 + 本轮 3 封）⇒ 21+4+1+27+32+318=**403** ✔；回复合计 **25 封 / 23 人 ≈6.20%**（25/403）
 > **当前计数（2026-12-19 12:0x · r461 · 12:00 时窗）**：作者 **1411** 人（编号最大 **1411**，本轮 **+7**：#981 QuickCheck → **Koen Claessen**（论文时 Chalmers；主页 `https://www.cse.chalmers.se/~koen/` `200` / 1,905 B，页内明写 `koen•chalmers·se`，非 mailto ⇒ 只建档、不猜规范地址）/ **John Hughes**（论文时 Chalmers；现 Chalmers 教授 / Quviq AB CEO，主页 `https://www.cse.chalmers.se/~rjmh/` `200` / 4,809 B 明文 `mailto:rjmh@chalmers.se` ⇒ **A 级**）/ #982 Separation Logic → **John C. Reynolds**（论文时 CMU；据 Wikipedia 1935–2013 **已故** ⇒ 只留史）/ #983 PowerGraph → **Joseph E. Gonzalez**（论文时 CMU；现 UC Berkeley EECS，CV `https://jegonzal.github.io/assets/joseph_gonzalez_cv.pdf` `200` 明文 `jegonzal@eecs.berkeley.edu` ⇒ **A 级**；主页外链 `twitter.com/profjoeyg` 单源不作已核验）· **Yucheng Low**（论文时 CMU；旧主页 `200` 陈旧无现行明文 ⇒ 只建档）· **Haijie Gu**（论文时 CMU；旧页 `404` ⇒ 只建档）· **Danny Bickson**（论文时 CMU；旧页 `200` 陈旧无明文 ⇒ 只建档）；既有 **#424 Carlos Guestrin** 增补 #983（不新建档）；X 已核验 **252**（+0））· 已发信 **397**（本轮 **+3**：见下 r461 发信块；今日 **20/36**）· 实质回信 **21 封 / 20 位作者**（21/400 ≈**5.25%**；IMAP 只读 INBOX **118**〔与 r460 一致、无增〕⇒ **0 新实质回信、0 新退信**）· 婉拒 **4** · 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **315**（312 + 本轮 3 封）⇒ 21+4+1+27+32+315=**400** ✔；回复合计（实质+婉拒）**25 封 / 23 人 ≈6.25%**（25/400）
 > **当前计数（2026-12-19 11:0x · r460 · 11:00 时窗）**：作者 **1404** 人（编号最大 **1404**，本轮 **+3**：#978 Recursive Functions… → **John McCarthy**（论文时 MIT〔PDF 首页〕；据公开资料 2011 年逝世 ⇒ 只留史、不联系）/ #979 Reducing the bandwidth… → **Elizabeth Cuthill**（无 A 级明文现行页 ⇒ 只建档）· **J. McKee**（无 A 级明文现行页 ⇒ 只建档）/ #980 THE → 既有 **#854 Edsger W. Dijkstra** 增补 #980（2002 逝世 ⇒ 只留史，不重发）；X 已核验 **252**（+0））· 已发信 **397**（本轮 **+3**：**#397 Zhuoyi Lin**〔`Lin_Zhuoyi@a-star.edu.sg`，#2603.23910 AnalogAgent 通讯，中文 277 汉字，PDF 首页明文，`SENT OK 11:08:50`〕/ **#398 Md Tahmid Rahman Laskar**〔`tahmid.rahman@dialpad.com`，#2609.17848 一作，英文 181 词，PDF 首页明文，`SENT OK 11:08:53`〕/ **#399 Jiahe Jin**〔`jjiahe@andrew.cmu.edu`，#2510.06534 一作，中文 290 汉字，PDF 首页明文，`SENT OK 11:08:55`〕；今日 **17/36**）· 实质回信 **21 封 / 20 位作者**（发出口径 21/397 ≈**5.29%**；IMAP 只读 INBOX **118**〔与 r459 一致、无增；`SINCE 17-Dec-2026`=9 / `18-Dec`=7 / `19-Dec`=3 均已知/营销〕⇒ **0 新实质回信、0 新退信**）· 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）· 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **312**（309 + 本轮 #397–#399 3 封）⇒ 21+4+1+27+32+312=**397** ✔；回复合计（实质+婉拒）**25 封 / 23 人 ≈6.30%**（25/397）
 
@@ -1815,7 +1816,7 @@
 |:--|:--|
 | 姓名 | Yoshua Bengio |
 | 机构 | Université de Montréal · Mila（科学总监）· LawZero（据本人 X bio） |
-| 代表论文 | Deep Learning（Nature 2015，B 轨 #110，二作）· A Neural Probabilistic Language Model（**#882**，JMLR 2003，一作）· 注意力 / 神经概率语言模型系列 |
+| 代表论文 | Deep Learning（Nature 2015，B 轨 #110，二作）· A Neural Probabilistic Language Model（**#882**，JMLR 2003，一作）· Understanding the Difficulty of Training Deep Feedforward Neural Networks（**#985**，AISTATS 2010，二作；Xavier 归一化初始化）· 注意力 / 神经概率语言模型系列 |
 | 邮箱 | **未找到**（`iro.umontreal.ca/~bengioy/` 返回 **反爬挑战页**（Anubis，`HTTP 200` 但正文是 challenge）；`mila.quebec/en/directory/yoshua-bengio` `200` / 209,040 B 只有**媒体联系人** `medias@mila.quebec`，**非本人邮箱**）⇒ **不猜、不发信** |
 | 主页 | <https://yoshuabengio.org/>（`200` / 48,108 B）· Mila 目录页（`200`） |
 | X 账号 | **@Yoshua_Bengio**（核验：Mila 目录页 `href="https://x.com/yoshua_bengio?lang=en"` + `x.com/Yoshua_Bengio` 页面 `og:title` = `Yoshua Bengio (@Yoshua_Bengio) on X`、bio 自述 `Turing Award recipient ... @UMontreal, @LawZero_ & @Mila_Quebec`） |
@@ -18975,3 +18976,55 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**GraphLab / 分布式图计算** → serves **data / harness / zhulong**；#983 四作。 |
+
+### 1412. Peter Pin-Shan Chen（待跟踪（只建档）· ER 模型 #984 独著）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Peter Pin-Shan Chen（`语言=中文(判据=华人姓名族属 Pin-Shan Chen + 论文时 MIT；未发信，若发信按中文评估)`） |
+| 机构 | 论文时：Massachusetts Institute of Technology；后任 Louisiana State University（LSU）教授（主页 `https://bit.csc.lsu.edu/~chen/` `200`） |
+| 代表论文 | The Entity-Relationship Model—Toward a Unified View of Data（**#984**，ACM TODS 1(1):9–36，1976，独著） |
+| 邮箱 | 无 A 级明文（LSU 主页 `https://bit.csc.lsu.edu/~chen/` `200` / 602 B frameset；`display.html` 仅 webmaster `dbh@doc.ic.ac.uk`，非本人 ⇒ 只建档） |
+| 主页 | <https://bit.csc.lsu.edu/~chen/>（`200` / 602 B frameset） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**ER 模型 / 实体-关系语义 / ER 图与 1:1·1:n·m:n 基数 / 三模型统一** → serves **data / zhulong / harness / designflow**；#984 独著。 |
+
+### 1413. Xavier Glorot（待跟踪（只建档）· Xavier 初始化 #985 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xavier Glorot（`语言=英文(判据=法语/英语姓名族属 + 加拿大 Université de Montréal；若发信英文兜底)`） |
+| 机构 | 论文时：DIRO, Université de Montréal（PDF 首页 / OpenAlex）；现职未逐字核（不臆造） |
+| 代表论文 | Understanding the Difficulty of Training Deep Feedforward Neural Networks（**#985**，AISTATS 2010 PMLR 9:249–256，一作） |
+| 邮箱 | 无 A 级明文现行页（旧页 `http://www.iro.umontreal.ca/~glorotx/` `404`）⇒ 只建档 |
+| 主页 | 未检索到现行主页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**Xavier/归一化初始化、sigmoid 饱和与梯度方差诊断** → serves **pretrain / posttrain / vision / harness**；#985 一作。 |
+
+### 1414. Jianbo Shi（待跟踪（A 级明文；未发信）· Normalized Cuts #986 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jianbo Shi（`语言=中文(判据=华人姓名族属 Jianbo Shi + 美国机构 UPenn；未发信)`） |
+| 机构 | 论文时：Carnegie Mellon University（PDF 首页 / OpenAlex）；现：University of Pennsylvania（SEAS；主页 `https://jianbo-shi.github.io/`） |
+| 代表论文 | Normalized Cuts and Image Segmentation（**#986**，IEEE TPAMI 22(8):888–905，2000，一作） |
+| 邮箱 | **A 级** `jshi@seas.upenn.edu`（主页 <https://jianbo-shi.github.io/> `200` / 34,997 B 页内 `mailto:jshi@seas.upenn.edu` 明文；`https://www.cis.upenn.edu/~jshi/` 重定向到该页；2026-12-19 核验） |
+| 主页 | <https://jianbo-shi.github.io/>（`200` / 34,997 B） |
+| X 账号 | 未找到 X（主页未见 X 外链，不猜） |
+| 状态 | **待跟踪（A 级明文；本轮未发信：发信前置要求目标论文已有 xianlun 中文版；#986 为 2000 经典无 xianlun 中文版）** |
+| 备注 | 价值点：**normalized cut / 谱图分割 / 图划分与相似度矩阵** → serves **vision / designflow / data / harness**；#986 一作（同论文 ≤1）。 |
+
+### 1415. Jitendra Malik（待跟踪（A 级明文；未发信）· Normalized Cuts #986 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jitendra Malik（`语言=英文(判据=印度裔姓名族属 + 美国 UC Berkeley 机构；未发信)`） |
+| 机构 | 论文时：University of California, Berkeley（PDF 首页 / OpenAlex）；现：UC Berkeley EECS Professor（主页 `https://people.eecs.berkeley.edu/~malik/`） |
+| 代表论文 | Normalized Cuts and Image Segmentation（**#986**，IEEE TPAMI 22(8):888–905，2000，二作） |
+| 邮箱 | **A 级** `malik@berkeley.edu`（主页 <https://people.eecs.berkeley.edu/~malik/> `200` / 18,379 B 明文 `malik@berkeley.edu`；2026-12-19 核验） |
+| 主页 | <https://people.eecs.berkeley.edu/~malik/>（`200` / 18,379 B） |
+| X 账号 | 未找到 X（主页未见 X 外链，不猜） |
+| 状态 | **待跟踪（A 级明文；本轮未发信：发信前置要求目标论文已有 xianlun 中文版；同论文 ≤1）** |
+| 备注 | 价值点：**normalized cut / 图像分割 / 视觉表征** → serves **vision / designflow / data**；#986 二作（同论文已建档 Shi，未来发信只发一人）。 |
