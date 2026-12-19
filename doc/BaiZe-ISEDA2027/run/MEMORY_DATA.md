@@ -1,8 +1,8 @@
 # MEMORY_DATA.md — BaiZe 正式训练数据准备 · 运行时状态
 
-> ✅ **第922轮 · 例行巡检（2026-12-19 16:2x · S2 前进至 538k，余状态无变化）**：① ops relay v2 PID 693857 ppid=1 健康（单实例 `ops_relay_v2.sh`，etime 2-21:0x）② S2 训练健康（`pretrain_launcher.py --arch mamba2` 双机活 ×42，latest ckpt `iter_0538000`=538k，较上轮 536k 前进 2k）③ 1-bit UD-IQ1_S 完好（217G，0 个 1-bit `.incomplete`）④ inbox mtime Dec12 08:55 未变、无 data 新令（`ops/.last_run_id.12`=366）⑤ S3 分词 0 实际进程仍暂停（等 S2 完成 ~2027-01-03；`pgrep tokeniz` 命中的是 pretrain 命令行 `tokenizer-path` 字符串，非分词进程）⑥ disk /nas_inference 40% /nas_user 81% /nas_train 90% ⑦ git HEAD==origin/main（458016a915）ahead/behind=0/0（data 线文件无脏，脏文件均别线在途不碰：vision DSV41 1-bit eval 两文件删除/posttrain/harness submodule）。**12-19 调研令已完整闭环**（最推荐 = HF+PEFT+TRL 纯CPU fp32 LoRA）。**设 WAITING:0**。
+> ✅ **第923轮 · 例行巡检（2026-12-19 16:3x · 状态无变化）**：① ops relay v2 PID 693857 ppid=1 健康（单实例 `ops_relay_v2.sh`，etime 2-21:03）② S2 训练健康（`pretrain_launcher.py --arch mamba2` 双机活 ×43，latest ckpt `iter_0538000`=538k，较上轮无前进）③ 1-bit UD-IQ1_S 完好（217G，5 shard，0 `.incomplete`）④ inbox mtime Dec12 08:55 未变、无 data 新令（`ops/.last_run_id.12`=366）⑤ S3 分词 0 实际进程仍暂停（等 S2 完成 ~2027-01-03；4 源目录 bin==idx==json 全 CLEAN：fineweb_edu 93 / ifm_code_no_thinking 24 / ifm_code_thinking_v0 20 / ifm_math_dialogue 48）⑥ disk /nas_inference 40% /nas_user 81% /nas_train 90% ⑦ git HEAD==origin/main（be55781217）ahead/behind=0/0（data 线文件无脏，脏文件均别线在途不碰：posttrain wake2078/vision/harness submodule）。**12-19 调研令已完整闭环**（最推荐 = HF+PEFT+TRL 纯CPU fp32 LoRA）。**设 WAITING:0**。
 
-> 📦 第917/918/919/920/921轮例行巡检原文已归档 `daily-memories-data/2026-12-19.md`（状态无变化）。
+> 📦 第917/918/919/920/921/922轮例行巡检原文已归档 `daily-memories-data/2026-12-19.md`（状态无变化）。
 
 > 📦 第916轮例行巡检原文已归档 `daily-memories-data/2026-12-19.md`（状态无变化）。
 
