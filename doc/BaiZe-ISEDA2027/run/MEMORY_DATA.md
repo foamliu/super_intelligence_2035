@@ -1,8 +1,8 @@
 # MEMORY_DATA.md — BaiZe 正式训练数据准备 · 运行时状态
 
-> ✅ **第873轮 · 例行巡检（2026-12-19 12:2x · 状态无变化）**：① ops relay v2 PID 693857 ppid=1 健康（`ops_relay_v2.sh` 单实例，etime 2-17:33）② S2 训练健康（torchrun `--nnodes=2` `.12` rank0 PID 2003902 + worker 经 ssh PID 1995247，`pretrain_launcher.py` 活，`--train-iters 700000` `--arch mamba2`，latest ckpt `iter_0536000` next 538k）③ 1-bit UD-IQ1_S 完好（`unsloth_DeepSeek-V4.1-Flash-1214-GGUF` 目录齐，0 `.incomplete`）④ inbox mtime Dec12 08:55 未变、无 data 新令（RUN_ID=366）⑤ S3 分词 0 实际进程（仍暂停等 S2 完成 ~2027-01-03）⑥ disk /nas_inference 40% /nas_user 81% /nas_train 90% ⑦ git HEAD==origin/main（0 ahead/0 behind），data 线文件无脏（MEMORY/任务书/调研报告/冒烟脚本均干净，`data/agent-data-protocol/` 为 11-15 起未跟踪目录非本轮产物不碰），共享树他线在途改动（posttrain/vision/harness/l2_eval 不碰）。**12-19 调研令已完整闭环**（`cpu_finetune_tools_survey_20261219.md` 31KB + R841/842/843 三步实测；最推荐 = HF+PEFT+TRL 纯CPU fp32 LoRA 已实证可行）。**设 WAITING:0**。
+> ✅ **第874轮 · 例行巡检（2026-12-19 12:3x · 状态无变化）**：① ops relay v2 PID 693857 ppid=1 健康（`ops_relay_v2.sh` 单实例，etime 2-17:35）② S2 训练健康（torchrun `--nnodes=2` `.12` rank0 PID 2003902 + worker 经 ssh PID 1995247，`pretrain_launcher.py` 活，`--train-iters 700000` `--arch mamba2`，latest ckpt `iter_0536000` next 538k）③ 1-bit UD-IQ1_S 完好（`unsloth_DeepSeek-V4.1-Flash-1214-GGUF` 目录齐，0 `.incomplete`）④ inbox mtime Dec12 08:55 未变、无 data 新令（RUN_ID=366）⑤ S3 分词 0 实际进程（仍暂停等 S2 完成 ~2027-01-03）⑥ disk /nas_inference 40% /nas_user 81% /nas_train 90% ⑦ git HEAD==origin/main（0 ahead/0 behind），data 线文件无脏（MEMORY/任务书/调研报告/冒烟脚本均干净，`data/agent-data-protocol/` 为 11-15 起未跟踪目录非本轮产物不碰），共享树他线在途改动（posttrain/vision/harness/l2_eval 不碰）。**12-19 调研令已完整闭环**（`cpu_finetune_tools_survey_20261219.md` 31KB + R841/842/843 三步实测；最推荐 = HF+PEFT+TRL 纯CPU fp32 LoRA 已实证可行）。**设 WAITING:0**。
 
-> 📦 第857~872轮例行巡检原文已归档 `daily-memories-data/2026-12-19.md`（状态均无变化：S2 ckpt 534000→536000 next 538k · relay v2 PID 693857 ppid=1 健康 · 1-bit UD-IQ1_S 217G 完好 · inbox Dec12 未变 · S3 分词暂停 · disk 40/81/90）。
+> 📦 第857~873轮例行巡检原文已归档 `daily-memories-data/2026-12-19.md`（状态均无变化：S2 ckpt 534000→536000 next 538k · relay v2 PID 693857 ppid=1 健康 · 1-bit UD-IQ1_S 217G 完好 · inbox Dec12 未变 · S3 分词暂停 · disk 40/81/90）。
 
 
 
