@@ -380,3 +380,9 @@
 - 发信 +3 → **400**（今日 20/36，新上限 36/天）：#400 Radu Grosu（英文 199 词，`radu.grosu@tuwien.ac.at`，`SENT OK 12:14:15`）/ #401 Rikuto Kotoge（日本語 222 字，`rikuto88@sanken.osaka-u.ac.jp`，`SENT OK 12:14:15`）/ #402 Zhishuai Zhang（中文 280 汉字，`zzhishuai@ethz.ch`，`SENT OK 12:14:16`）；三篇均先核 xianlun 中文版 200 且 `DO_NOT_EMAIL.md` 0 命中。
 - 累计（400）：实质回信 **21 封 / 20 人 ≈5.25%** + 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）→ 回复合计 **25 封 / 23 人 ≈6.25%**（25/400）；退信 27、无应答(>14d) 32、未到期 **315** ⇒ 21+4+1+27+32+315=400 ✔。
 - 本轮无新增摘录文件（无新实质回信）；每日译介新增 `2612.29125v1`（CuVerFlo，含 question 旁注 1 条）。
+
+## r461b 增量（2026-12-19 12:2x · 12:00 同窗重复唤醒补偿 · 回信 0 新）
+
+- IMAP 只读复核：`IMAP4_SSL('imap.yeah.net',993)` + `~/.hr_smtp`（未打印）+ `select readonly` + `BODY.PEEK`；INBOX **118**（与 r461 一致、无增；`SINCE 17-Dec-2026`=9、`SINCE 18-Dec-2026`=7、`SINCE 19-Dec-2026`=3 均已知/营销〔msg116 Arıkan 已记、msg117 Leveson 婉拒已记、msg118 ChatGPT 营销〕）⇒ **0 新实质回信、0 新婉拒、0 新退信**。
+- 补偿轮 0 变更，不重复发信；发信仍 **400**（今日 20/36，新上限 36/天）；累计（400）：实质回信 **21 封 / 20 人 ≈5.25%** + 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）→ 回复合计 **25 封 / 23 人 ≈6.25%**（25/400）；退信 27、无应答(>14d) 32、未到期 **315** ⇒ 21+4+1+27+32+315=400 ✔。
+- 本轮无新增摘录文件。
