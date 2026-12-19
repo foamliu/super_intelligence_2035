@@ -1,5 +1,13 @@
  WAITING: 0
 
+> 🚀 opencode session 2026-12-19 12:4x · **SWE-bench 脚本修复 + 评测监控**：
+> **修复**：`swebench_mini_predict_eval.py` 的 `run_cline()` 有两个 bug（12:3x session daily 记录说已修但实际未保存到文件）：① `-P "openai"` 应为 `-P "openai-compatible"`（providers.json 只有 openai-compatible provider）；② `if pv_path.exists()` 守卫导致首次运行不创建 providers.json。**已修复**：始终创建/更新 providers.json + globalState.json，用 `openai-compatible`。语法验证 OK。cline 连接测试 OK（23s 收到 iteration_start）。
+> **清理**：删 3 个旧 broken predictions（empty patch，来自 11:3x broken run）+ `swebench/results_direct/`（DSML token 污染）。
+> **当前运行**（健康）：llama-server PID 3338842 port 8188（health=ok，全优化配置）· bbh PID 3483685 @ 53/100 boolean_expressions acc≈92.5%（~15s/q，ETA ~12 min）· 编排 PID 3490929 等 bbh → gsm8k(100) → math(100) → interim report → swebench(50,cline,workers=1) → final report。
+> **L2 进度**：humaneval=71% ✅ · mbpp=48% ✅ · mmlu=59% ✅ · bbh=running(53/100) · gsm8k=pending · math=pending。l2_avg(interim 3/6)=0.593。
+> **SWE-bench**：swebench ✅ installed · Docker ✅ · 50 题（django+sphinx）· cline agent 路径（已修复）· ETA ~7.5h（1 worker × ~9min/instance）。
+> **环境**：load ~194 · GPU6+7=44GB+43GB（llama-server）· GPU4-5=posttrain SFT（不碰）· available RAM ~660GB · MCP 健康 ✅。全部旧活跃令仍 ✅。**WAITING: 0**。
+
 > 🚀 opencode session 2026-12-19 12:3x · **DS-V4.1 1-bit 评测清理 + 数据完整性修复 + 干净编排**：
 > **① 吞吐最高（答用户）**：ggml-org 全优化（ngl27 ncmoe10 + DSpark spec + q8kv + numa + mmap+mlock）= **15.0–15.6 gen tok/s**（vision 现有权限实测，无需 sudo）；ik_llama.cpp = 9.5。
 > **② 评测状态（已清理重复/陈旧进程，修复假数据）**：

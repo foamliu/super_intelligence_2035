@@ -92,26 +92,29 @@ def setup_workdir(repo: str, base_commit: str, instance_id: str) -> Path:
 def run_cline(instance: dict, workdir: Path, timeout: int) -> dict:
     """Run cline on the instance. Returns {patch, rc, wall, stdout_tail, stderr_tail}."""
     # Ensure cline data dir config points to our server
-    gs_path = Path(CLINE_DATA_DIR) / "globalState.json"
-    if gs_path.exists():
-        gs = json.loads(gs_path.read_text())
-        gs["openAiBaseUrl"] = SERVER_URL
-        gs["openAiApiKey"] = DUMMY_KEY
-        gs["actModeOpenAiModelId"] = MODEL_NAME
-        gs["planModeOpenAiModelId"] = MODEL_NAME
-        gs_path.write_text(json.dumps(gs, indent=2))
-    pv_path = Path(CLINE_DATA_DIR) / "settings" / "providers.json"
-    if pv_path.exists():
-        pv = json.loads(pv_path.read_text())
-        for prov in pv.get("providers", {}).values():
-            s = prov.get("settings", {})
-            s["baseUrl"] = SERVER_URL
-            s["apiKey"] = DUMMY_KEY
-            s["model"] = MODEL_NAME
-        pv_path.write_text(json.dumps(pv, indent=2))
+    gs_dir = Path(CLINE_DATA_DIR)
+    gs_dir.mkdir(parents=True, exist_ok=True)
+    (gs_dir / "settings").mkdir(parents=True, exist_ok=True)
+    gs_path = gs_dir / "globalState.json"
+    gs = json.loads(gs_path.read_text()) if gs_path.exists() else {}
+    gs["openAiBaseUrl"] = SERVER_URL
+    gs["openAiApiKey"] = DUMMY_KEY
+    gs["actModeOpenAiModelId"] = MODEL_NAME
+    gs["planModeOpenAiModelId"] = MODEL_NAME
+    gs_path.write_text(json.dumps(gs, indent=2))
+    pv_path = gs_dir / "settings" / "providers.json"
+    pv = json.loads(pv_path.read_text()) if pv_path.exists() else {"version": 1, "providers": {}}
+    prov_name = "openai-compatible"
+    pv.setdefault("providers", {})[prov_name] = {
+        "settings": {"provider": prov_name, "apiKey": DUMMY_KEY,
+                      "model": MODEL_NAME, "baseUrl": SERVER_URL},
+        "updatedAt": time.strftime("%Y-%m-%dT%H:%M:%S.000Z"),
+        "tokenSource": "manual"}
+    pv["lastUsedProvider"] = prov_name
+    pv_path.write_text(json.dumps(pv, indent=2))
 
     cmd = [CLINE_BIN, "-c", str(workdir), "--data-dir", CLINE_DATA_DIR,
-           "-P", "openai", "-m", MODEL_NAME, "-k", DUMMY_KEY,
+           "-P", prov_name, "-m", MODEL_NAME, "-k", DUMMY_KEY,
            "--auto-approve", "true",
            "--compaction", "basic",
            "--thinking", "low",
