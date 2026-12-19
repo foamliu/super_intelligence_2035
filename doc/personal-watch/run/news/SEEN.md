@@ -5505,3 +5505,6 @@
 | 2026-12-19 | 影响约 19 分钟：Claude Mythos 5.2 和 Claude Fable 5.2 昨日报告错误率上升问题 | IT之家 `1/044/394` | news（第 489 轮 · §1 · 正文全文已读） | https://www.ithome.com/1/044/394.htm |
 | 2026-12-19 | Plus 用户每周 1 小时体验：ChatGPT 语音控电脑功能 Skydive 登陆微软 Win10/Win11 | IT之家 `1/044/391` | news（第 489 轮 · §1 · 正文全文已读） | https://www.ithome.com/1/044/391.htm |
 | 2026-12-19 | 父女联手打响声誉保卫战：黄仁勋女儿现身英伟达 GTC 大会，宣告「黄氏家族回来了」 | IT之家 `1/044/388` | news（第 489 轮 · §5 · 正文全文已读） | https://www.ithome.com/1/044/388.htm |
+| 2026-12-19 | 谷歌 Gemini Helium 跑分出炉：AI 性能追平 Claude Opus 5.5、成本只要 1/3 左右 | IT之家 `1/044/395` | news（第 490 轮 · §1 · 正文全文已读） | https://www.ithome.com/1/044/395.htm |
+| 2026-12-19 | EFF 呼吁谷歌开放关闭 AI 搜索功能权限，并推出插件屏蔽 AI 概览 | IT之家 `1/044/396` | news（第 490 轮 · §4 · 正文全文已读） | https://www.ithome.com/1/044/396.htm |
+| 2026-12-19 | 文远知行启动右舵版 Robotaxi 量产：首批面向新加坡和中国香港，每 5 分钟下线一辆 | IT之家 `1/044/397` | news（第 490 轮 · §6 · 正文全文已读） | https://www.ithome.com/1/044/397.htm |
