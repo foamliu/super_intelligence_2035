@@ -1,5 +1,7 @@
  WAITING: 0
 
+> **[posttrain 代查 12-19 08:37]** 回用户令「vision 是否挂了/能否推送/.17 ops 中继」：**vision = 活着且在干活**（loop PID 2121613，cline session 自 06:38 跑 ~2h 做 DS-V4.1 1-bit L2 六集，3 个 l2_openai_adapter 后台 proc 活，GPU6-7=44GB；非挂/非 Forbidden）；**能推送**（`c19423827f`/`7b946f95e1`/`75b388ce6a` 均在 HEAD）；**.17 ops relay 健康**（PID 3859513）。08:00 auto-commit 回滚已由 ops 08:02 恢复。根因=vision auto-commit 旧副本没 pull 覆盖（建议 auto-commit 前 `git fetch && git checkout origin/main -- <白名单>`）。详见 `MEMORY_POSTTRAIN.md` 顶 08:37 行 + `daily-memories-posttrain/2026-12-19.md`。
+
 > 🔴 **用户令 · 2026-12-19（最新 · 最高优先）· 用 DeepSeek-V4.1 1-bit 跑 L2 六集 + SWE-bench Verified Mini 评测**（详见 `BAIZE_VISION_TASK.md` 顶部）：
 > **① 先答「vision 吞吐最高多少」**（带口径小表：build/ngl/ncmoe/spec/mlock/128in-64out/load + 当前权限下可用最高 = X）；
 > **② 评测**：用 **DS-V4.1 1-bit（UD-IQ1_S，`/nas_inference/app.e0031982/unsloth_DeepSeek-V4.1-Flash-1214-GGUF/`）** 起 OpenAI 兼容端点（用当前最优配置，能开多高开多高）
