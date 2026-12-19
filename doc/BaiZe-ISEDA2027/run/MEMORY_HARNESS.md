@@ -70,9 +70,9 @@ ETA: (实测 2026-12-18 10:27 刷新(T59) · 主窗口 T2=09:52→now + 短窗 T
   执行动作：报告中把 wall>=1790 的题单列一列（标 timeout-budget），从能力结论中剥离（铁律2 infra≠能力）。下一轮是否改 2400s 由用户令决定。 -->
 ```
 PHASE:        Phase 10 · 五组并发评测并行：(A) deepseek-v4-pro SWE-bench 6×500（1213：arm0-4 报告已出；🔴 arm5 qiming 假 patch 删 323 infra resume 重跑中）· (B) qwen/kimi/glm/flash 4 组 SWE-bench 6×500（✅ glm/kimi 全完成出报告；flash/qwen arm5 resume 中）· (C) TB doubao 6×89 首轮已收口（1214）· (D) 🔴 TB 2.1 enableBash 修复后重跑（12-19 令 · 89 全量跑中）
-      当前动作:    wake2870（12-19 18:38 例行巡检）：✅ relay 4104252 ppid=1 健康(单实例)。✅ TB 1219 全量 6 臂 serial 跑中(count_tb_progress.py 18:38 = arm0 89/23✅收口、arm1 75/27、arm2 81/19、arm3 75/19、arm4 75/29、arm5 56/18，of 89/臂，dedup 均≤89 合规；infra arm0-5 = 6/3/4/8/6/13)。✅ 首轮 1214 产物 intact(报告 7826B 只读不动)。✅ 3 SWE arm5 resume 活跃 ppid=1：1213=3603033(pred 365 文件)、qwen=437097(pred 344 文件)、flash=941517(pred 473 文件)。✅ 0 runaway(高RSS ~66G 全 pretrain_launcher 别线，非本线不碰；avail 248G、load ~31.75)。✅ git HEAD==origin/main。inbox 无本线新令(RUN 366 旧令已闭环)。
-      下一步:    ① TB 89 全量收口(arm0 ✅已收口；arm1 剩14、arm2 剩8、arm3 剩14、arm4 剩14；**arm5 qiming 瓶颈 56/89 剩33，~6-7 题/h 实测 ~00:00 前后**) → 全 6 臂收口后 scan 清 infra → `bash eval_terminalbench_6x89.sh 1219_doubao_tb6x89` → 报告(首轮 4.5%/5.6% → X%/Y% 对照)。② flash/qwen/1213 arm5 resume 收口(flash 473/500 最接近) → 逐组 scan 假 patch → eval(错峰)。③ 巡检 relay + 进度 + 提防别线 `git add -A`。
-                   阻塞:        无硬阻塞。TB 89 全量 serial 跑中(arm5 qiming 串行瓶颈 ~6-7 题/h，剩 36 题)；arm5 qiming 串行瓶颈(1213/qwen/flash)。
+      当前动作:    12-19 18:47 例行巡检：✅ relay 4104252 ppid=1 健康(单实例)。✅ TB 1219 全量 6 臂 serial 跑中(count_tb_progress.py 18:47 = arm0 89/23✅收口、arm1 75/27、arm2 82/19、arm3 75/19、arm4 75/29、arm5 56/18，of 89/臂，dedup 均≤89 合规；infra arm0-5 = 6/3/5/8/6/13)。✅ 首轮 1214 产物 intact(报告 7826B 只读不动)。✅ 3 SWE arm5 resume 活跃 ppid=1：1213=3603033(log [189/323] pred 365)、qwen=437097(log [292/441] pred 345)、flash=941517(log [110/135] pred 475，最接近收口)。✅ 0 runaway(高RSS ~66G 全 pretrain 别线，非本线不碰；avail 244G、load 25.5)。✅ git HEAD==origin/main。inbox 无本线新令(RUN 366 旧令已闭环)。
+      下一步:    ① TB 89 全量收口(arm0 ✅已收口；arm1 剩14、arm2 剩7、arm3 剩14、arm4 剩14；**arm5 qiming 瓶颈 56/89 剩33，~6-7 题/h 实测 ~00:00 前后**) → 全 6 臂收口后 scan 清 infra → `bash eval_terminalbench_6x89.sh 1219_doubao_tb6x89` → 报告(首轮 4.5%/5.6% → X%/Y% 对照)。② flash/qwen/1213 arm5 resume 收口(flash [110/135] 最接近) → 逐组 scan 假 patch → eval(错峰)。③ 巡检 relay + 进度 + 提防别线 `git add -A`。
+                    阻塞:        无硬阻塞。TB 89 全量 serial 跑中(arm5 qiming 串行瓶颈 ~6-7 题/h，剩 33 题)；arm5 qiming 串行瓶颈(1213/qwen/flash)。
        ERROR_COUNT:  0
 ```
 
