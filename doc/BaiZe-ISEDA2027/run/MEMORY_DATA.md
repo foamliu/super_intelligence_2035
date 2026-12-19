@@ -39,9 +39,9 @@
 
 WAITING: 0
 
-> ✅ **第849轮 · 例行巡检（2026-12-19 10:2x · 状态无变化）**：① ops relay v2 PID 693857 ppid=1 健康（`ops_relay_v2.sh` 单实例，etime 2-15:36）② S2 训练健康（`pretrain_launcher.py` ×43 活，latest ckpt `iter_0534000` next 536k）③ 1-bit UD-IQ1_S 完好（du=217G，0 `.incomplete`）④ inbox mtime Dec12 08:55 未变、无 data 新令（.last_run_id.12=366）⑤ S3 分词 0 实际进程仍暂停（等 S2 完成 ~2027-01-03）⑥ disk /nas_inference 40% /nas_user 81% /nas_train 90% ⑦ git HEAD==origin/main（0 ahead/0 behind），data 线文件无脏，共享树他线在途改动（posttrain/vision/harness/l2_eval 等，不碰）。**12-19 调研令已完整闭环**（R827 调研 + R841/842 第 0 步 + R843 第 1 步冒烟；最推荐 = HF+PEFT+TRL 纯 CPU fp32 LoRA 已实证可行）。**设 WAITING:0**。
+> ✅ **第850轮 · 例行巡检（2026-12-19 10:3x · 状态无变化）**：① ops relay v2 PID 693857 ppid=1 健康（`ops_relay_v2.sh` 单实例）② S2 训练健康（torchrun nnodes=2 node_rank=0 + `pretrain_launcher.py` ×43 活；pretrain 报 iter~535.6k，latest ckpt `iter_0534000` next 536k）③ 1-bit UD-IQ1_S 完好（`/nas_inference/app.e0031982/unsloth_DeepSeek-V4.1-Flash-1214-GGUF` du=217G，0 `.incomplete`）④ inbox mtime Dec12 08:55 未变、无 data 新令（.last_run_id.12=366）⑤ S3 分词 0 实际进程仍暂停（等 S2 完成 ~2027-01-03；`tokenize` 命中 = launcher `--tokenizer-path` 参数 + opencode 自身命令行，非分词任务）⑥ disk /nas_inference 40% /nas_user 81% /nas_train 90% ⑦ git HEAD==origin/main（d364e8064b，0 ahead/0 behind），data 线文件无脏，共享树他线在途改动（posttrain/vision/harness/l2_eval 等，不碰）。**12-19 调研令已完整闭环**（R827 调研 + R841/842 第 0 步 + R843 第 1 步冒烟；最推荐 = HF+PEFT+TRL 纯 CPU fp32 LoRA 已实证可行）。**设 WAITING:0**。
 
-> 📦 第844~848轮例行巡检原文已归档 `daily-memories-data/2026-12-19.md`（状态均无变化：S2 ckpt 534000 next 536k · relay v2 PID 693857 ppid=1 健康 · 1-bit UD-IQ1_S 217G 完好 · inbox Dec12 未变 · S3 分词暂停 · disk 40/81/90）。
+> 📦 第844~849轮例行巡检原文已归档 `daily-memories-data/2026-12-19.md`（状态均无变化：S2 ckpt 534000 next 536k · relay v2 PID 693857 ppid=1 健康 · 1-bit UD-IQ1_S 217G 完好 · inbox Dec12 未变 · S3 分词暂停 · disk 40/81/90）。
 
 > ✅ **第843轮 · CPU 微调「第 1 步」冒烟训练通过 + 发现 CUDA 内核坑（2026-12-19 09:4x）**：实执行 §4 第 1 步 fp32 LoRA 冒烟（`run/data/cpu_ft_smoke_step1.py`，batch=1×seq128，6 步，`nice -n 19`+`CUDA_VISIBLE_DEVICES=""`）。**头号新发现**：`NemotronHMamba2Mixer` 的 `causal_conv1d_fn`/`mamba2_split_conv1d_scan_combined` 默认走 CUDA-only 内核（`causal_conv1d`/`mamba_ssm` 包），共享 py310 已装 CUDA 版 ⇒ venv 里被优先选中，纯 CPU 报 `RuntimeError: Expected x.is_cuda() to be true`。**绕法（实测有效）**：import transformers 前 `sys.modules["causal_conv1d"]=None; sys.modules["mamba_ssm"]=None` → 自动回退 torch 参考实现（`F.conv1d`+纯 torch SSM scan）。**结果**：加载 1.3s、峰值 RSS ~15.6GB、16 线程 ~4s/step / 64 线程 ~2.4s/step、loss 13.56→12.87 单调下降 ⇒ **训练通路真实打通**。外推（参照）：batch=1 时 10k 样本×256token ≈ 13h/epoch，加大 batch 可到数小时级 ⇒ **纯 CPU 微调可行但慢（差 GPU 1~2 量级），适合小数据验证性微调，不适合大规模 SFT**。建议跳过 §4 第 2 步（NF4 CPU 精度崩已论证），直接进「真实 EDA 小数据 ~1000 条 SFT」。已写入报告 §9。**设 WAITING:0**。
 
@@ -112,7 +112,7 @@ WAITING: 0
 ```
 PHASE:        用户令 12-19 ✅ 已交付（R827 首版 + R828 补齐）；S3 分词仍暂停
   已完成:       cimi MCP 健康 · 1-bit UD-IQ1_S 下载完成(≈233GB·0 .incomplete) · llama.cpp CPU 测速完成(0.8/0.4 t/s) · S3 调研报告 · D1+D2全部完成 · S3部分分词(4源~473.3B/1.5T=31.5%) · 模型切 deepseek-v4-pro-cloud · **CPU 微调 Baize-2B 工具调研 12-19 交付(R827)+R828 补齐(7 query 记账/范围③/bf16→fp32/NF4-CPU 崩)** · ops relay v2 健康(PID 693857)
-    当前动作:     Dec19(第849轮) 例行巡检：12-19 调研令已完整闭环(R827+R841/842第0步+R843第1步冒烟，最推荐 HF+PEFT+TRL 纯CPU fp32 LoRA 实证可行)。S2 训练健康(pretrain_launcher ×43, ckpt 534000 next 536k)；relay v2 PID 693857 ppid=1 健康；1-bit 完好；inbox Dec12 未变无新令(.last_run_id=366)；S3 分词 0 进程暂停；disk 40%/81%/90%。
+    当前动作:     Dec19(第850轮) 例行巡检：12-19 调研令已完整闭环(R827+R841/842第0步+R843第1步冒烟，最推荐 HF+PEFT+TRL 纯CPU fp32 LoRA 实证可行)。S2 训练健康(pretrain_launcher ×43, pretrain报 iter~535.6k ckpt 534000 next 536k)；relay v2 PID 693857 ppid=1 健康；1-bit 完好(217G 0 .incomplete)；inbox Dec12 未变无新令(.last_run_id=366)；S3 分词 0 进程暂停；disk 40%/81%/90%。
       下一步:       无立即任务。S3 分词等 S2 完成后恢复(~2027-01-03)；真实 EDA 小数据 SFT 属 posttrain 模型训练域，data 只做调研+可行性验证已闭环，不擅自起多时 CPU 训练。WAITING:0(60s 短睡)。
                           阻塞:         无（S3 暂停属等 S2 完成的排期等待，非本线异步任务 running，故 WAITING:0）。
  ERROR_COUNT:  0
