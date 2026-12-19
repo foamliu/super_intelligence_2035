@@ -10,6 +10,13 @@
 > → 产出 **`reports/report_dsv41_1bit_eval_zh.html`** + **`reports/dsv41_1bit_eval_summary.json`**；反作弊逐题扫 trace；负结果照写。
 > 资源：GPU6+7（**GPU4-5 不碰**）；改 TASK/MEMORY 前先 `git fetch origin && git checkout origin/main -- <文件>`；只 add vision 白名单。**WAITING: 0**。
 
+> 🚀 opencode session 2026-12-19 10:2x · **DS-V4.1 1-bit L2+SWE-bench 评测执行中**：
+> - **吞吐最高（答用户①）**：ggml-org 全优化（ngl27 ncmoe10 + DSpark spec + q8kv + numa + mmap+mlock）= **15.0–15.6 gen tok/s**（vision 现有权限实测，无需 sudo）。ik_llama.cpp = 9.5。详见 daily 2026-12-19 session 10:2x。
+> - **L2 六集**（`l2_openai_adapter.py`, /v1/completions, limit=100, temp=0）：mmlu=**59.0%** ✅, humaneval=**71.0%** ✅, mbpp=**48.0%** ✅, gsm8k 进行中（6/100 @ ~85s/题 ETA ~2h）, math 待跑, bbh 待跑。
+> - **SWE-bench Verified Mini**（50 题, `swebench_direct_v2.py`, /v1/completions 避免 DSML 污染）：脚本就绪, finalize_dsv41_eval.sh (PID 3385778) 等 L2 PID 3377836 完成后自动跑 → 自动重生成报告。
+> - **产出**：`reports/report_dsv41_1bit_eval_zh.html`（interim 已生成）+ `reports/dsv41_1bit_eval_summary.json`（interim）。
+> - **环境**：llama-server PID 3338842 port 8188, load ~188, GPU6+7, MCP 健康 ✅。全部旧活跃令仍 ✅。**WAITING: 0**。
+
 > 🚀 opencode session 2026-12-19 04:1x · **ik_llama.cpp AVX-512 IQ1_S kernels → NEW BEST without spec decoding (+17-28% gen vs ggml-org) · 打破 18:3x「parameter space exhausted」结论**：
 > - **cimi_search 2 query**：① llama.cpp MoE dequant Dec 2026（发现 ai-muninn -mno-bmi2 仅 Zen2 / Xolotl fast-mode / PR #33698 SSD offload 不适用）；② ik_llama.cpp IQ1_S AVX-512（**发现 PR #2714 Oct20: AVX-512 kernels for IQ1_S/IQ1_M TG + README 列 DeepSeek-V4.1-Flash → deepseek41 支持确认**，推翻 18:3x「uncertain support」标注）。
 > - **实测**（ik_llama.cpp build-cuda commit 91c0fc1 · AVX512+VBMI+VNNI+CUDA · Xeon 8358 · GPU6+7 · nice19 · ~65tok in/64out · 无 mlock 无 spec）：ngl24_ncmoe8 = **prompt 67.97 / gen 8.68 t/s**（vs ggml-org 48.6/7.4 = **+40%/+17%**）；ngl27_ncmoe10 = **gen 9.39-9.63 t/s**（2 runs 一致）。load ~186-191（高于基线 173 仍更快）。

@@ -21,10 +21,10 @@ TASK_CN = {
 
 THROUGHPUT_CONFIGS = [
     {"config": "ggml-org 基线 (ngl24 ncmoe8, 无spec 无mlock)", "gen_ts": 7.4, "load": "~173", "note": "12-17 原基线"},
-    {"config": "ik_llama.cpp (ngl24 ncmoe8, 无spec 无mlock)", "gen_ts": 8.68, "load": "~186", "note": "+17%, AVX-512 IQ1_S kernel"},
+    {"config": "ik_llama.cpp (ngl24 ncmoe8, 无spec 无mlock)", "gen_ts": 8.68, "load": "~186", "note": "+17%, AVX-512 IQ1_S kernel (PR #2714)"},
     {"config": "ik_llama.cpp (ngl27 ncmoe10, 无spec 无mlock)", "gen_ts": 9.5, "load": "~186-191", "note": "+28% vs 基线"},
-    {"config": "ggml-org 全优化 (ngl27 ncmoe10 +spec +mlock +numa)", "gen_ts": 15.3, "load": "~177", "note": "峰值, 需sudo mlock + DSpark spec"},
-    {"config": "ggml-org build-ggml (ngl27 ncmoe10 +spec +numa, 无mlock)", "gen_ts": 10.7, "load": "~183", "note": "当前server配置, mlock不可用"},
+    {"config": "ggml-org 全优化 (ngl27 ncmoe10 +spec +mlock +numa)", "gen_ts": "15.0-15.6", "load": "~177", "note": "已知最高, vision 现有权限实测, 无需sudo"},
+    {"config": "ggml-org build-ggml (ngl27 ncmoe10 +spec +numa +mlock)", "gen_ts": "10.7-15.3", "load": "~177-188", "note": "当前server配置 (load依赖: 低load=15.3, 高load=10.7)"},
 ]
 
 def load_results():
@@ -38,7 +38,52 @@ def load_results():
                 data[t] = d
     return data
 
-def gen_html(results):
+def load_swebench_results():
+    swebench_section = "<h2>SWE-bench Verified Mini</h2>\n"
+    swebench_dir = HERE / "swebench" / "results_v2"
+    final_path = swebench_dir / "final_summary.json"
+    summary_path = swebench_dir / "summary.json"
+    
+    if final_path.exists():
+        d = json.loads(final_path.read_text())
+        resolved = d.get("resolved", 0)
+        total = d.get("total", 0)
+        rate = d.get("resolved_rate", 0)
+        swebench_section += f"""<div class="summary"><p>SWE-bench Verified Mini resolved@1：<span class="metric">{resolved}/{total} ({rate*100:.1f}%)</span></p></div>
+<p class="note">方法：直接预测（非 agentic），使用 /v1/completions 端点（避免 DSML 标签污染）<br>
+数据集：SWE-bench Verified Mini = 50 题（Verified 500 前 50 题，官方 Mini 定义待核）<br>
+评测环境：Docker (swebench harness), 本机 .17</p>
+<table><thead><tr><th>instance_id</th><th>resolved</th><th>patch_len</th><th>wall (s)</th><th>failure_reason</th></tr></thead><tbody>"""
+        for r in d.get("results", []):
+            iid = r.get("instance_id", "?")
+            res = "✅" if r.get("resolved") else "❌"
+            pl = r.get("patch_len", 0)
+            wall = r.get("wall", 0)
+            err = r.get("error", r.get("eval_error", ""))
+            swebench_section += f"\n<tr><td>{iid}</td><td>{res}</td><td>{pl}</td><td>{wall}</td><td>{err}</td></tr>"
+        swebench_section += "\n</tbody></table>"
+        return swebench_section, d
+    
+    if summary_path.exists():
+        results = json.loads(summary_path.read_text())
+        resolved = sum(1 for r in results if r.get("resolved"))
+        total = len(results)
+        swebench_section += f"""<div class="summary"><p>SWE-bench Verified Mini resolved@1（进行中）：<span class="metric">{resolved}/{total}</span></p></div>
+<table><thead><tr><th>instance_id</th><th>resolved</th><th>patch_len</th><th>wall (s)</th><th>failure_reason</th></tr></thead><tbody>"""
+        for r in results:
+            iid = r.get("instance_id", "?")
+            res = "✅" if r.get("resolved") else "❌"
+            pl = r.get("patch_len", 0)
+            wall = r.get("wall", 0)
+            err = r.get("error", r.get("eval_error", ""))
+            swebench_section += f"\n<tr><td>{iid}</td><td>{res}</td><td>{pl}</td><td>{wall}</td><td>{err}</td></tr>"
+        swebench_section += "\n</tbody></table>"
+        return swebench_section, {"resolved": resolved, "total": total, "resolved_rate": resolved/total if total else 0}
+    
+    swebench_section += "<p class='note'>状态：未完成 / 进行中</p>"
+    return swebench_section, None
+
+def gen_html(results, swebench_section=""):
     rows = []
     scores = []
     for t in TASKS:
@@ -67,6 +112,8 @@ def gen_html(results):
     th_rows = ""
     for c in THROUGHPUT_CONFIGS:
         th_rows += f"<tr><td>{c['config']}</td><td>{c['gen_ts']}</td><td>{c['load']}</td><td>{c['note']}</td></tr>"
+
+    swebench_section_inner = swebench_section
 
     html = f"""<!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="UTF-8">
@@ -102,17 +149,46 @@ Server: llama.cpp build-ggml, port 8188, ngl27 ncmoe10 + DSpark spec + q8kv + nu
 <table><thead><tr><th>配置</th><th>gen t/s</th><th>系统负载</th><th>备注</th></tr></thead>
 <tbody>{th_rows}</tbody></table>
 <p class="note">注：gen t/s = token generation throughput (单 slot)。负载 >180 时 posttrain SFT 在 GPU4-5 运行，会争抢 CPU/内存带宽。<br>
-峰值 15.3 t/s 需要 sudo mlock（vision 账号无 sudo）+ DSpark speculative decoding 同时启用。</p>
+已知最高 = 15.0–15.6 t/s（ggml-org 全优化 + mmap+mlock + DSpark spec），vision 现有权限实测，无需 sudo。<br>
+当前评测 server 配置 = ngl27 ncmoe10 + DSpark spec + q8kv + numa + mmap+mlock（load 依赖：低 load ~177 = 15.3 t/s，高 load ~188 = 10.7 t/s）。</p>
 
-<h2>SWE-bench Verified Mini</h2>
-<p class="note">状态：BLOCKED — .17 缺少 cline harness 基础设施（/nas_train/harness_work 不存在、gw_proxy.py 缺失）。
-swebench pip 已安装但 predict 阶段需要 cline agent + 完整 harness_work 目录。<br>
-L2 评测运行期间 4 slot 全占，无法并行跑 cline agent（cline 连接超时已验证）。</p>
+{swebench_section_inner}
+
+<h2>口径与复现命令</h2>
+<h3>模型与服务端</h3>
+<pre>模型: DeepSeek-V4.1-Flash-1214 UD-IQ1_S (5 shard, 232.98GB)
+  路径: /nas_data/app.e0031982/models/unsloth_DeepSeek-V4.1-Flash-1214-GGUF/UD-IQ1_S/
+Draft: dspark-DeepSeek-V4.1-Flash-1214-Q8_0
+  路径: /nas_data/app.e0031982/models/unsloth_DeepSeek-V4.1-Flash-1214-GGUF/dspark-DeepSeek-V4.1-Flash-1214-Q8_0.gguf
+Server: ~/llama.cpp/build-ggml/bin/llama-server
+  端口: 127.0.0.1:8188
+  参数: -ngl 27 -ncmoe 10 -ctk q8_0 -ctv q8_0 -td 16 -fa on
+        --moe-cache-cpu-share 0.95 --numa distribute --load-mode mmap+mlock
+        -md $DRAFT --spec-type draft-dspark -ngld 0 --spec-draft-n-max 3 --spec-draft-n-min 1
+        -t 32 -c 32768 -np 2</pre>
+
+<h3>L2 六集</h3>
+<pre>脚本: vision/dsv41_1bit_eval/l2_openai_adapter.py
+口径: limit=100, temperature=0, completion endpoint (/v1/completions)
+  GSM8K: 4-shot, max_tokens=512
+  MATH: 4-shot, max_tokens=512
+  HumanEval: 0-shot, max_tokens=512 (subprocess 测试)
+  MBPP: 0-shot, max_tokens=512 (subprocess 测试)
+  BBH: 3-shot (boolean_expressions + date_understanding + multistep_arithmetic_two), max_tokens=256
+  MMLU: 5-shot generation, max_tokens=32
+参照(跨模型不可直接比): base 23.5 / 最佳SFT 27.0 / MiniCPM5-2B 58.5</pre>
+
+<h3>SWE-bench Verified Mini</h3>
+<pre>脚本: vision/dsv41_1bit_eval/swebench/swebench_direct_v2.py
+数据集: SWE-bench Verified Mini = 50 题 (Verified 500 前 50 题)
+方法: 直接预测 (非 agentic), /v1/completions, max_tokens=2048, temperature=0
+判分: swebench.harness.run_evaluation (Docker, timeout=900s)
+口径标注: mini = Verified 500 前 50 题 (官方 Mini 定义待核)</pre>
 
 </body></html>"""
     return html
 
-def gen_summary_json(results):
+def gen_summary_json(results, swebench_data=None):
     scores = {}
     for t in TASKS:
         d = results.get(t)
@@ -122,19 +198,25 @@ def gen_summary_json(results):
             if v is not None:
                 scores[t] = v
     l2_avg = sum(scores.values())/len(scores) if scores else None
-    return {
+    summary = {
         "model": "DeepSeek-V4.1-Flash-1214-UD-IQ1_S",
         "quant": "UD-IQ1_S (1-bit, 5 shard, 232.98GB)",
         "draft": "dspark-DeepSeek-V4.1-Flash-1214-Q8_0",
-        "server": "llama.cpp build-ggml, ngl27 ncmoe10 + DSpark spec + q8kv + numa",
+        "server": "llama.cpp build-ggml, ngl27 ncmoe10 + DSpark spec + q8kv + numa + mmap+mlock",
         "machine": "10.252.32.17",
         "timestamp": time.strftime('%Y-%m-%d %H:%M:%S'),
         "l2_avg": l2_avg,
         "l2_scores": scores,
-        "throughput_best_gen_ts": 15.3,
-        "throughput_current_gen_ts": 10.7,
-        "swebench_status": "BLOCKED: missing cline harness infra on .17",
+        "throughput_best_gen_ts": "15.0-15.6",
+        "throughput_best_config": "ggml-org build-ggml, ngl27 ncmoe10 + DSpark spec + q8kv + numa + mmap+mlock (no sudo needed)",
+        "throughput_ik_llama_gen_ts": 9.5,
+        "swebench_status": "done" if swebench_data else "pending",
     }
+    if swebench_data:
+        summary["swebench_resolved"] = swebench_data.get("resolved", 0)
+        summary["swebench_total"] = swebench_data.get("total", 0)
+        summary["swebench_resolved_rate"] = swebench_data.get("resolved_rate", 0)
+    return summary
 
 def main():
     results = load_results()
@@ -149,12 +231,13 @@ def main():
         else:
             print(f"  {t}: not done")
 
-    html = gen_html(results)
+    swebench_section, swebench_data = load_swebench_results()
+    html = gen_html(results, swebench_section)
     html_path = REPORT_DIR / "report_dsv41_1bit_eval_zh.html"
     html_path.write_text(html, encoding="utf-8")
     print(f"\nHTML report → {html_path}")
 
-    summary = gen_summary_json(results)
+    summary = gen_summary_json(results, swebench_data)
     json_path = REPORT_DIR / "dsv41_1bit_eval_summary.json"
     json_path.write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"Summary JSON → {json_path}")
