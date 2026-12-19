@@ -126,6 +126,19 @@ git_sync_and_push() {
     behind="$(echo "$counts" | awk '{print $1}')"
     ahead="$(echo "$counts" | awk '{print $2}')"
     echo "[push] ahead=${ahead:-0} behind=${behind:-0}"
+    # 0) 预清理：共享树里「untracked 且与 origin/main 同名同内容」的副本会让 pull 报
+    #    "untracked working tree files would be overwritten by merge"（agent 在共享树写草稿、再用隔离 worktree 推 origin 后必然出现）
+    #    => 删掉这些本地副本（内容已在 origin），pull 即可正常覆盖
+    while IFS= read -r _uf; do
+        [ -z "$_uf" ] && continue
+        if git cat-file -e "origin/main:$_uf" 2>/dev/null; then
+            if [ "$(git hash-object -- "$_uf" 2>/dev/null)" = "$(git rev-parse "origin/main:$_uf" 2>/dev/null)" ]; then
+                rm -f -- "$_uf"
+                echo "[push] pre-clean untracked dup: $_uf"
+            fi
+        fi
+    done < <(git ls-files --others --exclude-standard)
+
     if [ "${behind:-0}" -gt 0 ]; then
         if git pull --rebase --autostash origin main; then
             echo "[push] pull --rebase OK."
