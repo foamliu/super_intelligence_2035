@@ -1,0 +1,13 @@
+林老师，您好，
+
+冒昧来信。我是刘杨，研究 LLM 智能体及其在模拟电路设计自动化中的应用，主页 https://foamliu.github.io/。
+
+读了 AnalogAgent：把 Code Generator、Design Optimizer 与 Knowledge Curator 组合成多智能体系统，并把仿真与 checker 反馈蒸馏进自演化记忆（SEM）的 Adaptive Design Playbook。我们在做小模型设计自动化时很关心这种经验记忆是否可靠。想请教：
+
+（一）式 (7) 的更新 M_{t+1}=U(M_t,Δ_t)=Dedup Filter(M_t‖Δ_t;Ω) 在接口/API 约束下做冲突检查与去重。旧规则如何淘汰或降权？有没有「错误经验被固化」或跨拓扑过泛化的审计（如把 Task 25 的 MOSFET 唯一标识规则套到别的拓扑）？
+（二）Gemini-2.5-Flash 消融中，去掉 MAS 与 SEM 后总 Pass@1 由 92.0 降至 63.8（Hard 从 89.8 到 43.7），SEM 只在 Easy 明显、MAS 在 Medium/Hard 明显。这两者的交互项如何归因？Qwen-8B 的 +48.8% 与 72.1% 是否同一 30 题、n=30 的 Pass@k 口径？2B–4B 有数据点吗？
+（三）规则来自 ngspice 收敛轨迹与 checker 诊断，而最终判分也依赖 checker/仿真。checker 是否在信任基内？如何防止硬编码器件/参数或规避断言？换 PDK 时旧 playbook 怎样复核？最小可复现判分字段是什么？
+
+谢谢您的时间。
+祝好，
+Yang Liu
