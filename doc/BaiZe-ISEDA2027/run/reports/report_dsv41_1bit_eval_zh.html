@@ -13,7 +13,7 @@ tr:nth-child(even) { background: #f9f9f9; }
 .note { color: #666; font-size: 0.9em; }
 </style></head><body>
 <h1>DeepSeek-V4.1 1-bit (UD-IQ1_S) 评测报告</h1>
-<p class="note">生成时间：2026-12-19 12:32:40<br>
+<p class="note">生成时间：2026-12-19 15:01:12<br>
 模型：DeepSeek-V4.1-Flash-1214 UD-IQ1_S (5 shard, 232.98GB)<br>
 Draft: dspark-DeepSeek-V4.1-Flash-1214-Q8_0 (7.97GB)<br>
 机器：10.252.32.17 (Xeon 8358 Ice Lake, 668GB RAM)<br>
@@ -21,12 +21,12 @@ Server: llama.cpp build-ggml, port 8188, ngl27 ncmoe10 + DSpark spec + q8kv + nu
 
 <div class="summary">
 <h2>L2 六集总览</h2>
-<p>L2 平均分：<span class="metric">59.3%</span></p>
+<p>L2 平均分：<span class="metric">61.2%</span></p>
 </div>
 
 <h2>逐任务结果</h2>
 <table><thead><tr><th>任务</th><th>分数</th><th>明细</th><th>题量</th></tr></thead>
-<tbody><tr><td>GSM8K</td><td colspan='3' style='color:#999'>未完成</td></tr><tr><td>MATH</td><td colspan='3' style='color:#999'>未完成</td></tr><tr><td>HumanEval</td><td>71.0%</td><td>(71/100)</td><td>100</td></tr><tr><td>MBPP</td><td>48.0%</td><td>(48/100)</td><td>100</td></tr><tr><td>BBH</td><td colspan='3' style='color:#999'>未完成</td></tr><tr><td>MMLU</td><td>59.0%</td><td>(59/100)</td><td>100</td></tr></tbody></table>
+<tbody><tr><td>GSM8K</td><td>90.0%</td><td>(90/100)</td><td>100</td></tr><tr><td>MATH</td><td>5.0%</td><td>(5/100)</td><td>100</td></tr><tr><td>HumanEval</td><td>71.0%</td><td>(71/100)</td><td>100</td></tr><tr><td>MBPP</td><td>48.0%</td><td>(48/100)</td><td>100</td></tr><tr><td>BBH</td><td>94.0%</td><td>(?/?)</td><td>100</td></tr><tr><td>MMLU</td><td>59.0%</td><td>(59/100)</td><td>100</td></tr></tbody></table>
 
 <h2>推理吞吐对比（vision 线历史配置）</h2>
 <table><thead><tr><th>配置</th><th>gen t/s</th><th>系统负载</th><th>备注</th></tr></thead>
@@ -58,16 +58,16 @@ Server: ~/llama.cpp/build-ggml/bin/llama-server
   MATH: 4-shot, max_tokens=512
   HumanEval: 0-shot, max_tokens=512 (subprocess 测试)
   MBPP: 0-shot, max_tokens=512 (subprocess 测试)
-  BBH: 3-shot (boolean_expressions + date_understanding + multistep_arithmetic_two), max_tokens=256
+  BBH: 3-shot (boolean_expressions only, 对齐 posttrain 口径), max_tokens=256
   MMLU: 5-shot generation, max_tokens=32
 参照(跨模型不可直接比): base 23.5 / 最佳SFT 27.0 / MiniCPM5-2B 58.5</pre>
 
 <h3>SWE-bench Verified Mini</h3>
 <pre>脚本: vision/dsv41_1bit_eval/swebench_mini_predict_eval.py
-数据集: SWE-bench Verified Mini = 50 题 (Verified 500 前 50 题)
+数据集: SWE-bench Verified Mini = 50 题 (官方 Mini 子集, MariusHobbhahn/swe-bench-verified-mini)
 方法: agentic (cline → llama-server :8188), cline 探索代码库并生成 patch
   cline 参数: --auto-approve true --compaction basic --thinking low, timeout=1800s
 判分: swebench.harness.run_evaluation (Docker, timeout=900s)
-口径标注: mini = Verified 500 前 50 题 (官方 Mini 定义待核)</pre>
+口径: 官方 SWE-bench Verified Mini (50 instance_id 已核验与 HF 数据集完全一致)</pre>
 
 </body></html>

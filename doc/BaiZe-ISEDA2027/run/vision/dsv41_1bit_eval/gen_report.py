@@ -34,7 +34,8 @@ def load_results():
         if p.exists():
             with open(p) as f:
                 d = json.load(f)
-            if d.get("task") == t and not d.get("error"):
+            task_val = d.get("task")
+            if (task_val == t or task_val == f"{t}-500") and not d.get("error"):
                 data[t] = d
     return data
 
