@@ -157,3 +157,23 @@
 **补充 query 记账（本轮 2 条，第 0 步取证用）**：
 - Q8 "transformers NemotronHForCausalLM nemotron_h model_type hybrid mamba2 support version"（RequestId `0a826ea8`）→ 结论：NemotronH 官方 model_doc 存在，2026-03-02/03 并入；`NemotronHConfig` 用 `layers_block_type`（mamba/attention/moe/mlp），`num_hidden_layers` 废弃。来源 https://huggingface.co/docs/transformers/model_doc/nemotron_h
 - Q9 "huggingface transformers nemotron_h architecture added release 4.57"（RequestId `6609957c`）→ 结论：v5.3.0 文档含 `mamba_n_groups/mamba_d_conv/mamba_expand/mamba_dt_*` 命名（与 Baize-2B config 一致）；AtomGit 指南确认 `layers_block_type` 为唯一层类型入口、`hybrid_override_pattern` 非 HF 字段。来源 https://huggingface.co/docs/transformers/v5.3.0/en/model_doc/nemotron_h 、https://blog.atomgit.com/8d7adfd7bad74640d58cf2252827d1e2.html
+
+## 8. 第 0 步实测 · **通过**（R842，2026-12-19 09:3x · 本机命令实测，可复现）
+
+> §7 的「需 transformers ≥4.57 + 手工映射 pattern」**被本轮实测推翻并修正**。真实结论：**nemotron_h 不在 4.57.x（Q9 有误），而在 transformers 5.x；5.20.2 原生识别 nemotron_h 且自动从 `hybrid_override_pattern` 派生 `layers_block_type`，无需任何手工映射。第 0 步硬闸门（HF 加载 + PEFT 注入）双双 PASS。**
+
+**环境（本轮新建，🚫 不碰共享 py310）**：venv `/tmp/cpu_ft_venv`（`python3 -m venv --system-site-packages`，基座 = py310），`pip install --proxy http://172.19.92.25:13128 --index-url https://mirrors.aliyun.com/pypi/simple/ transformers` → **5.20.2**（peft 沿用基座 0.18.0）。
+
+**实测证据（全部本机命令，可复现）**：
+
+1. **版本事实**：`transformers 4.57.1` 里 `find_spec('transformers.models.nemotron_h')` = `None`、`AutoConfig` 仍报 `model type nemotron_h not recognized`（§7 的 Q9「4.57 并入」结论**有误**）。升到 **5.20.2** 后 `find_spec` 命中、`AutoConfig.from_pretrained(hf_iter_530000)` **OK**（`model_type=nemotron_h`、`architectures=['NemotronHForCausalLM']`）。
+2. **§7 的 config-schema 疑点 = 假警报**：5.20.2 的 `NemotronHConfig` **自动从 `hybrid_override_pattern` 派生 `layers_block_type`**，得到 **56 层 = 24 `linear_attention`(mamba2) + 4 `full_attention` + 28 `mlp`**。§7 手推的「28 attention/24 mamba/4 mlp」**方向搞反了**（真实是 24 mamba / 4 attention / 28 mlp），且长度也算错（pattern 实为 54 字符）。**无需写任何映射脚本、无需重导出 ckpt。**
+3. **权重加载 PASS**：`AutoModelForCausalLM.from_pretrained(ckpt, dtype="float32", low_cpu_mem_usage=True)` → `NemotronHForCausalLM`，**2.220B 参数**，加载 **5.6 s**，权重 dtype `torch.float32`。
+4. **架构结构（实测 module 直方图）**：`Linear×121`、`NemotronHBlock×56`、`NemotronHAttention×4`、`NemotronHMamba2Mixer×24`、`NemotronHMLP×28`、`Conv1d×24`。Linear 后缀 = `q/k/v/o_proj`(各4) + `in_proj/out_proj`(各24) + `up_proj/down_proj`(各28) + `lm_head`(1)。
+5. **PEFT LoRA 注入 PASS**：`peft 0.18.0` + `transformers 5.20.2`，`LoraConfig(r=8, target_modules=["q_proj","k_proj","v_proj","o_proj","in_proj","out_proj","up_proj","down_proj"])` → `get_peft_model` 成功，**可训练 8,564,736 参数（0.3843%）**。
+
+**结论**：
+- **最推荐主线（HF+PEFT+TRL 纯 CPU LoRA）确认可行**，第 0 步硬闸门通过。版本要求修正为 **transformers 5.x（实测 5.20.2）**，非 4.57。
+- LoRA 可挂点覆盖 3 类混合层：attention(q/k/v/o_proj)、mamba2(in_proj/out_proj)、MLP(up/down_proj) —— 对「给混合 SSM 打 LoRA」是标准做法，无架构障碍。
+- venv 内 bitsandbytes 为 GPU-less 编译版（有警告），**fp32 LoRA 不需要 bnb**；若后续要 QLoRA/8-bit 优化器省内存，再单独走 bnb-CPU fork 或放弃量化。
+- **下一步（§4 第 1 步）**：极小数据 ~100 条跑 5–10 步 fp32 LoRA 冒烟（`CUDA_VISIBLE_DEVICES=""` + `nice -n 19`），记录 step 时间/峰值 RSS，据此估 2.2B 单 epoch 耗时。
