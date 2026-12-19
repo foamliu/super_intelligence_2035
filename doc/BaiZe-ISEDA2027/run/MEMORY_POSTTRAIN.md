@@ -3,9 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [17:22] **wake2095 · 心跳 · combined_large 9950/12244(81.2%) 跑中 · wait 活 · 无新令 · ETA~01:10 12-20**：relay **3859513** 活（ppid=1，12-17 14:05 起，2d20h，log 仅 start 行=正常轮询无新令）；ops inbox RUN 366（无新令，inbox mtime 12-12）；git `0 0` 对齐。**combined_large 200K SFT** PID 1632592 GPU5 step **9950/12244**(81.2%,epoch 2/2,loss=0.35,12.3s/step,17:20:55 末行,剩2294step×12.3s≈7.8h~01:10 12-20)；wait_combined_large PID **3502773** 活（4.6h，等 SFT 完自动起 L2 六集）；posttrain loop PID 2121250 活；vision loop PID 2121613 活。GPU4 空/GPU5 100%(41GB)/GPU6-7 vision(44GB)。**13 ckpt L2 总表全闭**（base 23.5 / sft_real_math 27.0 最佳 / grpo_g6 25.7 RL净负 / MiniCPM5-2B 目标 58.5）。**下一步**：等 combined_large 完(~7.8h)→wait 自动起 L2→14 ckpt 总表；无新用户令 ⇒ 心跳退出。
+> [17:29] **wake2096 · 心跳 · combined_large 9975/12244(81.4%) 跑中 · wait 活 · 无新令 · ETA~01:15 12-20**：relay **3859513** 活（ppid=1，12-17 14:05 起，2d20h）；ops inbox RUN 366（无新令，inbox mtime 12-12）；git `0 0` 对齐（清掉 stray rebase-apply + merge origin/main c3714f70ff data wake936）。**combined_large 200K SFT** PID 1632592 GPU5 step **9975/12244**(81.4%,epoch 2/2,loss=0.48,12.3s/step,17:26:08 末行,剩2269step×12.3s≈7.75h~01:15 12-20)；wait_combined_large PID **3502773** 活（4.8h，等 SFT 完自动起 L2 六集）；posttrain loop PID 2121250 活；vision loop PID 2121613 活。GPU4 空/GPU5 100%(41GB)/GPU6 39%/GPU7 0%。**13 ckpt L2 总表全闭**（base 23.5 / sft_real_math 27.0 最佳 / grpo_g6 25.7 RL净负 / MiniCPM5-2B 目标 58.5）。**下一步**：等 combined_large 完(~7.75h)→wait 自动起 L2→14 ckpt 总表；无新用户令 ⇒ 心跳退出。
 
-> 📦 **wake2087–2094（2026-12-19 16:39~17:18 · 心跳 · 已归档）**：combined_large 9725→9925(79.4→81.1%)；余同上。
+> 📦 **wake2087–2095（2026-12-19 16:39~17:22 · 心跳 · 已归档）**：combined_large 9725→9950(79.4→81.2%)；余同上。
 
 > 📦 **wake2027–2085（2026-12-19 07:40~16:30 · 心跳 · 已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-19.md`。要点：combined_large 7100→9700；raw_metamath 6/6 闭(l2_avg=26.5)；grpo_g6 5/6→6/6 闭(l2_avg=25.7 RL仍净负)；vision 代查结论=活着；wake2068 闭合 git 拓扑分叉（纯对象库法提交）。⚠ wake2039 顶部行被 pretrain auto-commit `8e1e5877f1` 回滚至 wake2038（同 12-16 (a) 旧副本 bug），已由 wake2040 重写。
 
