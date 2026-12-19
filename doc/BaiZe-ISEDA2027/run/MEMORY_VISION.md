@@ -1,12 +1,12 @@
  WAITING: 0
 
-> 🚀 opencode session 2026-12-19 20:23 · **SWE-bench Mini v4 · 19/50 done · 17 RESOLVED ✅ · 2 NO PATCH · instance 20/50 (django__django-12325) cline 产 patch 中 · 自治编排健康**：
-> **进度**（19/50 done）：11790=783s ✅ · 11815=808s ✅ · 11848=665s ✅ · 11880=353s ✅ · 11885=876s **NO PATCH**（能力限制）· 11951=652s ✅ · 11964=876s ✅ · 11999=492s ✅ · 12039=842s ✅ · 12050=434s ✅ · 12143=754s ✅ · 12155=1066s ✅ · 12193=825s ✅ · 12209=1616s ✅ · 12262=3.3s **NO PATCH（infra 异常：空退出，跑完补跑）** · 12273=1576s ✅ · 12276=518s ✅ · 12304=689s ✅ · 12308=1057s ✅ · 20/50 (django__django-12325) cline PID 3995843 进行中。
-> **当前 resolve rate**：17/19 = 89.5%（前 19 题，含易题偏置 + 1 infra 误判；后期难题会拉低）。
-> **健康**：orchestrator PID 3681796（etime ~4.7h）+ server PID 3652757 port 8188 health=ok（64K ctx,1 slot,全优化: ngl27 ncmoe10 + DSpark spec + q8kv + numa + mmap+mlock）· 0 context errors · 全 17 题 Docker eval 通过。编排脚本 `/tmp/opencode/vision_dsv41_swebench_v4.sh` 跑完 50 题自动调 `gen_report.py` 出最终报告。
+> 🚀 opencode session 2026-12-19 20:4x · **SWE-bench Mini v4 · 20/50 done · 18 RESOLVED ✅ · 2 NO PATCH · instance 21/50 (django__django-12406) cline 进行中（RadioSelect blank option bug）· 自治编排健康**：
+> **进度**（20/50 done）：11790=783s ✅ · 11815=808s ✅ · 11848=665s ✅ · 11880=353s ✅ · 11885=876s **NO PATCH**（能力限制）· 11951=652s ✅ · 11964=876s ✅ · 11999=492s ✅ · 12039=842s ✅ · 12050=434s ✅ · 12143=754s ✅ · 12155=1066s ✅ · 12193=825s ✅ · 12209=1616s ✅ · 12262=3.3s **NO PATCH（infra 异常：空退出，跑完补跑）** · 12273=1576s ✅ · 12276=518s ✅ · 12304=689s ✅ · 12308=1057s ✅ · 12325=1252s ✅ · 21/50 (django__django-12406) cline PID 4020278 进行中。
+> **当前 resolve rate**：18/20 = 90.0%（前 20 题，含易题偏置 + 1 infra 误判；后期难题会拉低）。
+> **健康**：orchestrator PID 3681796（etime ~5.0h）+ server PID 3652757 port 8188 health=ok（64K ctx,1 slot,全优化: ngl27 ncmoe10 + DSpark spec + q8kv + numa + mmap+mlock）· 0 context errors · 全 18 题 Docker eval 通过。编排脚本 `/tmp/opencode/vision_dsv41_swebench_v4.sh` 跑完 50 题自动调 `gen_report.py` 出最终报告。
 > **L2 六集 ✅ 不变**（l2_avg=61.2%）：gsm8k=90 · math=5 · humaneval=71 · mbpp=48 · bbh=94 · mmlu=59。
 > **吞吐最高（答用户①）**：ggml-org 全优化 = **15.0–15.6 gen tok/s**（vision 现有权限实测，无需 sudo）；ik_llama.cpp = 9.5。
-> **环境**：load ~188 · GPU6+7=44GB（llama-server）· GPU5=posttrain SFT 100%（不碰）· GPU4=0（不碰）· available RAM ~672GB · MCP 健康 ✅。ETA ~7.1h（19/50 done @ ~4.7h，~14.8min/instance，剩余 31 → ~03:50 完成）。全部旧活跃令仍 ✅。**WAITING: 0**。
+> **环境**：load ~173 · GPU6+7=44GB（llama-server）· GPU5=posttrain SFT 100%（不碰）· GPU4=0（不碰）· available RAM ~672GB · MCP 健康 ✅。ETA ~6.8h（20/50 done @ ~5.0h，~15min/instance，剩余 30 → ~03:50 完成）。全部旧活跃令仍 ✅。**WAITING: 0**。
 
 > 📦 12-19 16:0x–20:18 的逐次心跳已归档至 `daily-memories-vision/2026-12-19.md`（session 16:0x–20:18，8+ 条）。MEMORY 仅保留最新一条。
 
