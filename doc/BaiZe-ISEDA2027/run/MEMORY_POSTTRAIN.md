@@ -3,9 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [21:0x] **wake2124 · 心跳 · combined_large 11025/12244(90.0%) 跑中 · wait 活 · 无新令 · ETA~01:12 12-20**：relay **3859513** 活（ppid=1，12-17 14:05 起，2d8h）；ops inbox RUN 366（无新令，inbox mtime 12-12 09:36）；git HEAD==origin/main（0 0）。**combined_large 200K SFT** PID 1632592 GPU5 step **11025/12244**(90.0%,epoch 2/2,loss=0.36,12.3s/step,21:02:27 末行,剩1219step×12.3s≈4.16h~01:12 12-20)；wait_combined_large PID **3502773** 活（完成后自动起 L2 六集 CPU-only）；posttrain loop PID 2121250 活；vision loop PID 2121613 活。GPU4 空/GPU5 100%(41GB)/GPU6 0%(44GB)/GPU7 0%(44GB)。**13 ckpt L2 总表全闭**（base 23.5 / sft_real_math 27.0 最佳 / grpo_g6 25.7 RL净负 / MiniCPM5-2B 目标 58.5）。**下一步**：等 combined_large 完(~4.16h)→wait 自动起 L2→14 ckpt 总表；无新用户令 ⇒ 心跳退出。
+> [20:52] **wake2122 · 心跳 · combined_large 10975/12244(89.6%) 跑中 · wait 活 · 无新令 · ETA~01:12 12-20**：relay **3859513** 活（ppid=1，12-17 14:05 起，2d8h）；ops inbox RUN 366（无新令，inbox mtime 12-12 09:36）；git HEAD==origin/main（0 0）。**combined_large 200K SFT** PID 1632592 GPU5 step **10975/12244**(89.6%,epoch 2/2,loss=0.53,12.3s/step,20:52:01 末行,剩1269step×12.3s≈4.33h~01:12 12-20)；wait_combined_large PID **3502773** 活（完成后自动起 L2 六集 CPU-only）；posttrain loop PID 2121250 活；vision loop PID 2121613 活。GPU4 空/GPU5 100%(41GB)/GPU6 0%(44GB)/GPU7 0%(44GB)。**13 ckpt L2 总表全闭**（base 23.5 / sft_real_math 27.0 最佳 / grpo_g6 25.7 RL净负 / MiniCPM5-2B 目标 58.5）。**下一步**：等 combined_large 完(~4.33h)→wait 自动起 L2→14 ckpt 总表；无新用户令 ⇒ 心跳退出。
 
-> 📦 **wake2087–2123（2026-12-19 16:39~21:02 · 心跳 · 已归档）**：combined_large 9725→11025(79.4→90.0%)；余同上。
+> 📦 **wake2087–2121（2026-12-19 16:39~20:48 · 心跳 · 已归档）**：combined_large 9725→10950(79.4→89.4%)；余同上。
 
 > 📦 **wake2027–2085（2026-12-19 07:40~16:30 · 心跳 · 已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-19.md`。要点：combined_large 7100→9700；raw_metamath 6/6 闭(l2_avg=26.5)；grpo_g6 5/6→6/6 闭(l2_avg=25.7 RL仍净负)；vision 代查结论=活着；wake2068 闭合 git 拓扑分叉（纯对象库法提交）。⚠ wake2039 顶部行被 pretrain auto-commit `8e1e5877f1` 回滚至 wake2038（同 12-16 (a) 旧副本 bug），已由 wake2040 重写。
 
