@@ -53,19 +53,18 @@ def get_repo_lock(repo: str):
 
 
 def clone_or_cache_repo(repo: str, base_commit: str) -> Path:
-    """Clone repo (shallow-ish) and return path. Cached per repo."""
+    """Full clone repo (all blobs/objects) and return path. Cached per repo."""
     if repo in _repo_cache:
         return _repo_cache[repo]
     repo_dir = WORKDIR_BASE / repo.replace("/", "_")
     if not repo_dir.exists():
         repo_dir.parent.mkdir(parents=True, exist_ok=True)
         url = f"https://github.com/{repo}.git"
-        log(f"  cloning {repo} from {url} ...")
+        log(f"  full cloning {repo} from {url} ...")
         env = {**os.environ, "https_proxy": PROXY, "http_proxy": PROXY}
-        # partial clone to save space/time
         r = subprocess.run(
-            ["git", "clone", "--filter=blob:none", url, str(repo_dir)],
-            capture_output=True, text=True, timeout=600, env=env)
+            ["git", "clone", url, str(repo_dir)],
+            capture_output=True, text=True, timeout=1200, env=env)
         if r.returncode != 0:
             log(f"  CLONE FAILED: {r.stderr[-300:]}")
             raise RuntimeError(f"clone failed: {repo}")
@@ -74,20 +73,19 @@ def clone_or_cache_repo(repo: str, base_commit: str) -> Path:
 
 
 def setup_workdir(repo: str, base_commit: str, instance_id: str) -> Path:
-    """Create a per-instance workdir from the cached repo."""
+    """Create a per-instance workdir from the cached repo (full clone, all objects present)."""
     repo_dir = clone_or_cache_repo(repo, base_commit)
     workdir = WORKDIR_BASE / instance_id.replace("/", "_")
     if workdir.exists():
         shutil.rmtree(workdir, ignore_errors=True)
-    # copy the repo (not a full clone — just worktree-style copy)
-    subprocess.run(["git", "clone", "--shared", str(repo_dir), str(workdir)],
+    r_clone = subprocess.run(["git", "clone", "--shared", str(repo_dir), str(workdir)],
                    capture_output=True, text=True, timeout=120)
-    # fetch the specific commit if needed
-    env = {**os.environ, "https_proxy": PROXY, "http_proxy": PROXY}
-    subprocess.run(["git", "fetch", "--depth=1", "origin", base_commit],
-                   cwd=workdir, capture_output=True, text=True, timeout=300, env=env)
-    subprocess.run(["git", "checkout", base_commit], cwd=workdir,
-                   capture_output=True, text=True, timeout=60)
+    if r_clone.returncode != 0:
+        log(f"  shared clone FAILED for {instance_id}: {r_clone.stderr[-200:]}")
+    r_co = subprocess.run(["git", "checkout", base_commit], cwd=workdir,
+                   capture_output=True, text=True, timeout=120)
+    if r_co.returncode != 0:
+        log(f"  checkout FAILED for {instance_id} @ {base_commit}: {r_co.stderr[-200:]}")
     subprocess.run(["git", "clean", "-fdq"], cwd=workdir,
                    capture_output=True, text=True, timeout=60)
     return workdir

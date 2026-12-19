@@ -1,5 +1,13 @@
  WAITING: 0
 
+> 🚀 opencode session 2026-12-19 15:4x · **SWE-bench Mini v4 重跑（修复 workdir clone bug）· instance 1/50 cline 正在修 bug**：
+> **根因发现+修复**：v3 跑的 `clone_or_cache_repo` 用 `--filter=blob:none`（blobless clone）+ `git fetch --depth=1 origin <sha>` → GitHub 阻止按 SHA fetch → workdir 缺 blob → `django/` 源文件缺失（3367 文件只剩 1061）→ cline 在文件系统里乱转诊断 FS 问题而非修 bug → 0/50 no_patch。**已修复**：改为 full clone（无 filter）+ 直接 `git checkout <commit>`（所有 object 已在本地）。预克隆 django/django（358MB）+ sphinx-doc/sphinx（140MB）验证 commit 可达、源文件完整。
+> **v4 验证**：instance 1/50 (django__django-11790) cline 正在读 `django/contrib/auth/forms.py` + `django/forms/fields.py` + `git show 5ceaf14686` 分析 AuthenticationForm maxlength regression → **正在修 bug，不再乱转**。
+> **编排**：`/tmp/opencode/vision_dsv41_swebench_v4.sh` PID 3681796 = swebench(50, cline, workers=1, 64K ctx, FULL CLONE) → 自动跑完会调 `gen_report.py` 生成 final report。
+> **L2 六集 ✅ 不变**（l2_avg=61.2%）：gsm8k=90% · math=5% · humaneval=71% · mbpp=48% · bbh=94% · mmlu=59%。
+> **吞吐最高（答用户①）**：ggml-org 全优化 = **15.0–15.6 gen tok/s**（vision 现有权限实测，无需 sudo）；ik_llama.cpp = 9.5。
+> **环境**：llama-server PID 3652757 port 8188（64K ctx, 1 slot, 全优化配置）· load ~192 · GPU6+7（llama-server）· GPU4-5=posttrain SFT（不碰）· available RAM ~675GB · MCP 健康 ✅。全部旧活跃令仍 ✅。**WAITING: 0**。
+
 > 🚀 opencode session 2026-12-19 15:3x · **SWE-bench Mini 重跑健康监控 · instance 1/50 iteration 36 · 0 context errors**：
 > **健康验证**：orchestrator PID 3654224（15:16 起，etime ~17min）+ python PID 3654233 + cline PID 3654315 全活；server PID 3652757 port 8188 health=ok。
 > **cline 进度**（session 1797664626257_hik9y，instance django__django-11790）：
