@@ -1,12 +1,12 @@
  WAITING: 0
 
-> 🚀 opencode session 2026-12-20 05:32 · **SWE-bench Mini v4 · 43/50 evaluated · 34 RESOLVED ✅ · instance 44 (sphinx-9229) predict 中 · 自治编排健康 · finalization monitor PID 383045 等待中**：
-> **进度**（43/50 evaluated · 34 RESOLVED）：instance 43 (sphinx-8721) 已评估 RESOLVED ✅ (wall=1275s, patch=607B) · 34 resolved + 4 FAILED（sphinx-10435 patch=1589B / 10673 patch=7006B timeout / 7985 patch=2108B / 8269 patch=629B → 均有 patch 未通过测试=能力）+ 2 NO_PATCH infra（django-12262 + sphinx-8475 均 3.3s 空退出 → finalization 补跑）+ 3 NO_PATCH 能力（django-11885 wall=876s / sphinx-7590 timeout 1800s / sphinx-8551 rc=1）。instance 44 (sphinx-9229) 05:20 起跑，cline PID 537556 活跃。
+> 🚀 opencode session 2026-12-20 05:47 · **SWE-bench Mini v4 · 43/50 evaluated · 34 RESOLVED ✅ · instance 44 (sphinx-9229) predict 中（cline PID 537556 活跃）· 自治编排健康 · finalization monitor PID 383045 等待中**：
+> **进度**（43/50 evaluated · 34 RESOLVED）：instance 44 (sphinx-9229) 05:20 起跑，cline PID 537556 活跃 · 34 resolved + 4 FAILED（sphinx-10435/10673/7985/8269 均有 patch 未通过测试=能力）+ 2 NO_PATCH infra（django-12262 + sphinx-8475 均 3.3s 空退出 → finalization 补跑）+ 3 NO_PATCH 能力（django-11885 / sphinx-7590 timeout / sphinx-8551 rc=1）。
 > **健康**：orchestrator PID 3681796 (13h50m) + server PID 3652757 (14h15m) port 8188 health=ok（64K ctx,1 slot,ngl27 ncmoe10 + DSpark spec + q8kv + numa + mmap+mlock）· 0 context errors · DSpark spec decoding 工作正常。
 > **finalization monitor**（PID 383045, `/tmp/opencode/vision_swebench_finalize.sh`）：等 orchestrator 结束 → 补跑 12262+8475（两个 3.3s infra 空退出）→ 重生报告 → anti-cheat 扫描 → 打印最终汇总。
 > **L2 六集 ✅ 已验证**（l2_avg=61.2%）：gsm8k=90 · math=5 · humaneval=71 · mbpp=48 · bbh=94 · mmlu=59。
 > **吞吐最高（答用户①）**：ggml-org 全优化 = **15.0–15.6 gen tok/s**（vision 现有权限实测，无需 sudo）；ik_llama.cpp = 9.5。
-> **更新**：本轮（05:32）instance 43 评估完成 RESOLVED ✅（34 resolved）· 7 题剩余 ETA ~07:30-08:30 · load~199 · GPU6+7=88GB · GPU4-5=posttrain SFT 100%（不碰）· RAM 664GB avail · MCP 健康 · 全部旧活跃令仍 ✅。**WAITING: 0**。
+> **更新**：本轮（05:47）心跳——orchestrator PID 3681796 (14h06m) + server PID 3652757 port 8188 health=200 + finalization monitor PID 383045 (1h50m) 全活 · cline PID 537556 处理 sphinx-9229 中 · 7 题剩余 ETA ~07:30-08:30 · load~198 · GPU6+7=88GB · GPU4-5=posttrain SFT 100%（不碰）· RAM 664GB avail · MCP 健康 · 全部旧活跃令仍 ✅。**WAITING: 0**。
 
 > 📦 12-19 16:0x–22:25 的逐次心跳已归档至 `daily-memories-vision/2026-12-19.md`（session 16:0x–22:25，10+ 条）。MEMORY 仅保留最新一条。
 
