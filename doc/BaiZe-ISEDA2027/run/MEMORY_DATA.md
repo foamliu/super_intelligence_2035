@@ -1,6 +1,6 @@
 # MEMORY_DATA.md — BaiZe 正式训练数据准备 · 运行时状态
 
-> ✅ **第996轮 · 例行巡检（2026-12-19 21:5x · 状态无变化，ckpt 仍 540k）**：① ops relay v2 PID 693857 ppid=1 健康（单实例 `ops_relay_v2.sh`，etime 3-03:03）② S2 训练健康（`pretrain_launcher.py --arch mamba2` rank0=.12 PID 2003902 双机活，`hf_iter_540000` 仍为最新，next 542000）③ 1-bit UD-IQ1_S 完好（217G，0 `.incomplete`）④ inbox mtime Dec12 08:55 未变（RUN_ID 366）、无 data 新令 ⑤ S3 分词 0 实际进程仍暂停（等 S2 完成 ~2027-01-03）⑥ disk /nas_inference 40% /nas_user 81% /nas_train 90% ⑦ git local==origin/main（0/0），data 线文件无脏；共享副本有 posttrain/vision/harness/pretrain 在途脏文件、非本轮产物不碰。12-19 调研令已闭环。**设 WAITING:0**。
+> ✅ **第997轮 · 例行巡检（2026-12-19 21:53 · 状态无变化，ckpt 仍 540k）**：① ops relay v2 PID 693857 ppid=1 健康（单实例 `ops_relay_v2.sh`，etime 3-03:06）② S2 训练健康（`pretrain_launcher.py --arch mamba2` rank0=.12 PID 2003902 双机活 + node_rank=1 .29，`hf_iter_540000` 仍为最新，next 542000）③ 1-bit UD-IQ1_S 完好（217G，0 `.incomplete`）④ inbox mtime Dec12 08:55 未变（RUN_ID 366）、无 data 新令 ⑤ S3 分词 0 实际进程仍暂停（等 S2 完成 ~2027-01-03）⑥ disk /nas_inference 40% /nas_user 81% /nas_train 90% ⑦ git local==origin/main（0/0），data 线文件无脏；共享副本有 posttrain/vision/harness/pretrain 在途脏文件、非本轮产物不碰。12-19 调研令已闭环。**设 WAITING:0**。
 
 > 📦 第909~994轮例行巡检原文（状态均无变化）已归档 `daily-memories-data/2026-12-19.md`。核心状态一致：S2 ckpt 534000→538000→540000 · relay v2 PID 693857 ppid=1 健康（单实例）· 1-bit UD-IQ1_S 217G 完好 · inbox Dec12 未变（RUN_ID 366）· S3 分词暂停（等 S2 完成 ~2027-01-03）· disk 40/81/90。
 
