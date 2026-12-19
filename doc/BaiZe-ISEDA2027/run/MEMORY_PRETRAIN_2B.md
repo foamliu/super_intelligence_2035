@@ -6,6 +6,8 @@
 
 > **WAITING: 0**
 
+> 📋 **心跳（23:51·12-19·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——TB `lm loss` 末点 **iter 541565/700000**（loss 1.4997·grad-norm 0.086·lr 1e-3 WSD·loss-scale 1.0=无 FP8 溢出）。ckpt **540000 ✅**（iter_0540000 20:16 + hf_iter_540000 20:21·下个 542000 ~00:4x）。**L1 540k ✅ Avg=60.50%**·**L2 540k gsm8k ✅3.0%·math ✅3.0%·humaneval 跑中 8/100**。进程全活：pretrain_launcher 双机(mamba2·blockwise FP8·flash·700000 iters·train.sh 1987411)·relay v2 **693857 ppid=1**(ops_relay_v2.sh)·data loop **520833 ppid=1**(deepseek✅)·L1 autoq **1288663**·L2 autoq **2611414**。⚠️ `.12` relay log 有 2 条 `git fetch/reset Bus error`（SIGBUS·共享 NFS mmap 偶发·被 `|| return 0` 兜住·loop 继续 poll·核心功能=直接读 NFS inbox 不受影响，我本机 git fetch/status 正常）。inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**。git 0 ahead/0 behind（HEAD==944ceee419 vision 线最新）。
+
 > 📋 **心跳（23:5x·12-19·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——iter_0540000 ckpt 已落盘（下个 542000 ~00:4x），pretrain_launcher 双机活（blockwise FP8·flash·WSD lr 1e-3·train-iters 700000），.12 8 卡 **81–100%/~75G** 全活。**L1 540k ✅60.50%**·**L2 540k gsm8k ✅3.0%·math 99/100 acc=3.0% 收尾**（与历史 math≈3–7% 一致）。进程全活：relay v2 **693857 ppid=1**(ops_relay_v2.sh·etime~3.2d)·data loop **520833 ppid=1**(deepseek✅·例行巡检 WAITING:0)·L1 autoq **1288663**·L2 autoq **2611414**。inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**。git HEAD==origin/main==49d415663c（0 ahead/0 behind）；⚠️ 工作树现 posttrain/vision 线 **UU 冲突**（别线并发 merge 残留）+ 大量别线 staged/unstaged 文件——**我未触碰**，commit 走 `git commit --only` 隔离收窄本线白名单。
 
 > 📋 **心跳（23:4x·12-19·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——TB `lm loss` 末点 **iter 541470/700000**（loss 1.5884·WSD lr 1e-3·0 skip/0 nan）。ckpt **540000 ✅**（iter_0540000 + hf_iter_540000·下个 542000）。**L1 540k ✅ Avg=60.50%**·**L2 540k math 跑中**。**16 GPU 全活**（.12 8×100%/~75G）。进程全活：torchrun rank0 2003902(.12=node_rank0·blockwise FP8·flash)·relay v2 **693857 ppid=1**(ops_relay_v2.sh, etime 3d4h)·data loop **2712290 ppid=2712276**(deepseek✅ 跑 CPU 微调工具调研, 已交付)·L1 autoq 1288663·L2 autoq 2611414。**12-16 令三件套已闭环**：我 OPENCODE_MODEL=deepseek-v4-pro-cloud ✅·data OPENCODE_MODEL 已是 deepseek-v4-pro-cloud ✅·relay v2 健康 push 正常 ✅。inbox mtime 12-12 08:55 未变·**无新令**。git 0 ahead/0 behind·无 index.lock/MERGE/rebase·`git ls-files -u` 空。
@@ -86,8 +88,8 @@
 
 > 📋 **#5300 心跳（13:24·12-07）· ✅ S1/S2 重叠.npy文档级实测任务闭合** · 实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · 逐类web 1.14%/code 0.07%/math 18.51% · vs #4221旧52.16%→降幅48.0pp · **交付**：reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html(22KB) + pretrain/measure_s1s2_overlap_npy.py
 
-## 进度快照（#541400 · 2026-12-19 23:20）· WAITING=0
-**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter≈541400/700000（worker 末行 flush 541280 @23:08:26·0NaN·0skip·~7.9–8.7s/iter） · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash·WSD lr=1e-3 · **ckpt=540000(✅已落盘·hf_iter_540000✅)** · next=542000(~00:4x) · eval@540k: L1 ✅60.50% · L2 gsm8k ✅3.0% · math 跑中 58/100
+## 进度快照（#541565 · 2026-12-19 23:51）· WAITING=0
+**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter≈541565/700000（TB 末点 541565@23:48·loss 1.4997·grad 0.086·0NaN·0skip·loss-scale 1.0） · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash·WSD lr=1e-3 · **ckpt=540000(✅已落盘·hf_iter_540000✅)** · next=542000(~00:4x) · eval@540k: L1 ✅60.50% · L2 gsm8k ✅3.0% · math ✅3.0% · humaneval 跑中 8/100
 **S1/S2 重叠 .npy 实测**：**✅ 已闭合(#5300·12-07令)** · .npy文档级实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · vs #4221旧52.2%降幅48.0pp/92.0%相对 · 交付: reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html
 **ETA（口径定稿 2026-12-07 用户令）**：≈ **2027-01-03** · 剩余 ~160,000 step × 7.9 s ≈ 14.6 天 · 旧口径 `2026-12-25` 作废
 
@@ -112,4 +114,4 @@
 
 **当前数据口径**: TSV=`configs/blend_s2_preblend.tsv`(9src) · cursor=`cursor_offsets_350k_120shard.json` · 9src/120shard/web40/code40/math20
 
-**下一步**: 监控训练健康·540k L1/L2 eval autoqueue 跑中（L1 GGUF DONE→eval·L2 gsm8k跑中）·relay v2/data loop 健康·下个 ckpt 542000(~00:4x) · 当前21:54 Dec19
+**下一步**: 监控训练健康·540k L1/L2 eval autoqueue 跑中（L1 ✅·L2 humaneval/mbpp/bbh/mmlu 持续推进）·relay v2/data loop 健康·下个 ckpt 542000(~00:4x) · 当前23:51 Dec19
