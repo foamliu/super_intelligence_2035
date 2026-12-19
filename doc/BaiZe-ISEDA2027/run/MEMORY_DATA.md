@@ -1,5 +1,7 @@
 # MEMORY_DATA.md — BaiZe 正式训练数据准备 · 运行时状态
 
+> ✅ **第987轮 · 例行巡检（2026-12-19 21:1x · 状态无变化，ckpt 仍 540k）**：① ops relay v2 PID 693857 ppid=1 健康（单实例 `ops_relay_v2.sh`）② S2 训练健康（rank0=.12 PID 2003902 双机活，`latest_checkpointed_iteration.txt`=540000，next 542000）③ 1-bit UD-IQ1_S 完好（`unsloth_DeepSeek-V4.1-Flash-1214-GGUF/UD-IQ1_S` 217G，0 `.incomplete`）④ inbox mtime Dec12 08:55 未变、无 data 新令 ⑤ S3 分词 0 实际进程仍暂停（等 S2 完成 ~2027-01-03）⑥ disk /nas_inference 40% /nas_user 81% /nas_train 90% ⑦ git 共享副本分叉：local HEAD=harness `cd4f34cde6`（未入 origin），origin 领先 2（vision `819e431894` + harness `7b517288c0`，与 local 同消息异 hash），data 线文件无脏、不越界处理。12-19 调研令已闭环。**设 WAITING:0**。
+
 > ✅ **第986轮 · 例行巡检（2026-12-19 21:1x · 状态无变化，ckpt 仍 540k）**：① ops relay v2 PID 693857 ppid=1 健康（单实例 `ops_relay_v2.sh`，etime 3-02:24）② S2 训练健康（`pretrain_launcher.py --arch mamba2` rank0=.12 PID 2003902 双机活，`latest_checkpointed_iteration.txt`=540000，next 542000）③ 1-bit UD-IQ1_S 完好（`unsloth_DeepSeek-V4.1-Flash-1214-GGUF/UD-IQ1_S` 5 shard 217G，0 `.incomplete`）④ inbox mtime Dec12 08:55 未变、无 data 新令 ⑤ S3 分词 0 实际进程仍暂停（等 S2 完成 ~2027-01-03）⑥ disk /nas_inference 40% /nas_user 81% /nas_train 90% ⑦ git behind/ahead 0/0，data 线文件无脏（仅 `agent-data-protocol/` 未跟踪目录，非本轮产物不碰）。12-19 调研令已闭环。**设 WAITING:0**。
 
 > 📦 第909~985轮例行巡检原文（状态均无变化）已归档 `daily-memories-data/2026-12-19.md`。核心状态一致：S2 ckpt 534000→538000→540000 · relay v2 PID 693857 ppid=1 健康（单实例）· 1-bit UD-IQ1_S 217G 完好 · inbox Dec12 未变 · S3 分词暂停（等 S2 完成 ~2027-01-03）· disk 40/81/90。
