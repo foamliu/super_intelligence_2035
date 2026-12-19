@@ -17,6 +17,8 @@
 | 2026-12-19 | 2612.27703v1 | 面向商品硬件小语言模型的工具框架工程：一种容量替代 | arXiv 永久许可 | 8 | `0f00839d13c92d620291decd57ff6e28` | https://xianlun.cn/abs/2612.27703v1 | 当日 A 轨 #2；首发；elsarticle 5p 原版式；`^!`/Missing/Overfull 均 0；本地/服务器/线上 MD5 一致；含中文问题旁注（reply 待回信补） |
 | 2026-12-19 | 2010.03768v2 | ALFWorld：对齐文本与具身环境以支持交互式学习 | arXiv 永久许可 | 18 | `50fb512b949f01afdaa035b4624523c0` | https://xianlun.cn/abs/2010.03768v2 | B 轨经典 #995；首发；ICLR 2021 article 原版式；`^!`=0 / Missing=0 / `??`=0；本地/服务器/线上 MD5 一致；含中文问题旁注（reply 待回信补）；解锁 #408 发信前置 |
 
+| 2026-12-19 | 2612.17174v1 | MM-SkillBench 与 MM-SkillRouter：面向智能体的多模态技能基准与路由 | arXiv 永久许可 | 8 | `a5921eb299d0567b5a371920ec50f8bb` | https://xianlun.cn/abs/2612.17174v1 | 补译 A 轨未译论文；首发；acmart sigconf 原版式；`^!`=0 / Missing=0 / `??`=0；本地/线上 MD5 一致；含中文问题旁注；解锁 #409 Tao Mei 发信前置 |
+
 ## 站点事实（2026-12-09 实测）
 
 | 项 | 值 |
