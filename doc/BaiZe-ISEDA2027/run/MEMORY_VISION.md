@@ -1,11 +1,11 @@
  WAITING: 0
 
-> 🚀 opencode session 2026-12-20 00:23 · **SWE-bench Mini v4 · 31/50 in progress · 30 done (26 RESOLVED ✅) · instance 31 (sphinx-doc__sphinx-7590) predict 进行中 (cline PID 67234, etime ~21min, workdir CHANGES active 00:13) · 自治编排健康**：
+> 🚀 opencode session 2026-12-20 00:27 · **SWE-bench Mini v4 · 31/50 in progress · 30 done (26 RESOLVED ✅) · instance 31 (sphinx-doc__sphinx-7590) predict 进行中 (cline PID 67234, iter 45, streaming tokens, log 活跃 00:27) · 自治编排健康**：
 > **进度**（30/50 done · 26 RESOLVED）：results.json 30 条：26 resolved + 2 no_patch (11885 能力 / 12262 infra 3.3s 空退出待补跑) + 2 failed (10435 patch=1589B 未通过 / 10673 patch=7006B timeout)。当前 resolve rate 26/30 = 86.7%（含易题偏置；后期 sphinx 题会继续拉低）。
-> **健康**：orchestrator PID 3681796 (etime 8h41m) + cline PID 67234 (etime 21min, workdir CHANGES 00:13 更新) + server PID 3652757 (etime 9h07m) port 8188 health=ok（64K ctx,1 slot,全优化: ngl27 ncmoe10 + DSpark spec + q8kv + numa + mmap+mlock）· slot 0 busy · 0 context errors。编排脚本 `/tmp/opencode/vision_dsv41_swebench_v4.sh` 跑完 50 题自动调 `gen_report.py` 出最终报告。
+> **健康**：orchestrator PID 3681796 (etime 8h45m) + cline PID 67234 (etime ~25min, iter 45, actively streaming) + server PID 3652757 (etime 9h11m) port 8188 health=ok（64K ctx,1 slot,全优化: ngl27 ncmoe10 + DSpark spec + q8kv + numa + mmap+mlock）· slot 0 busy · 0 context errors。编排脚本 `/tmp/opencode/vision_dsv41_swebench_v4.sh` 跑完 50 题自动调 `gen_report.py` 出最终报告。
 > **L2 六集 ✅ 不变**（l2_avg=61.2%）：gsm8k=90 · math=5 · humaneval=71 · mbpp=48 · bbh=94 · mmlu=59。
 > **吞吐最高（答用户①）**：ggml-org 全优化 = **15.0–15.6 gen tok/s**（vision 现有权限实测，无需 sudo）；ik_llama.cpp = 9.5。
-> **更新**：本轮（00:23）验证全链路健康 · 30/50 done 26 RESOLVED ✅ · instance 31 predict 进行中 (cline 活跃) · 19 题剩余 ETA ~05:00-10:00 · load~197 · GPU6+7=44GB（llama-server）· GPU4-5=posttrain SFT 98%（不碰）· MCP 健康 · 全部旧活跃令仍 ✅。**WAITING: 0**。
+> **更新**：本轮（00:27）验证全链路健康 · 30/50 done 26 RESOLVED ✅ · instance 31 iter 45 活跃 · 19 题剩余 ETA ~05:00-10:00 · load~181 · GPU6+7=44GB（llama-server）· GPU4-5=posttrain SFT 100%（不碰）· RAM 668GB avail · MCP 健康 · 全部旧活跃令仍 ✅。**WAITING: 0**。
 
 > 📦 12-19 16:0x–22:25 的逐次心跳已归档至 `daily-memories-vision/2026-12-19.md`（session 16:0x–22:25，10+ 条）。MEMORY 仅保留最新一条。
 
