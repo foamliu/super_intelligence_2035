@@ -69,10 +69,10 @@ ETA: (实测 2026-12-18 10:27 刷新(T59) · 主窗口 T2=09:52→now + 短窗 T
   中途改会让 6 臂前后不一致（自造口径漂移），代价 > 收益。官方 eval 默认同为 1800s。
   执行动作：报告中把 wall>=1790 的题单列一列（标 timeout-budget），从能力结论中剥离（铁律2 infra≠能力）。下一轮是否改 2400s 由用户令决定。 -->
 ```
-        PHASE:        Phase 10 · 五组并发评测并行：(A) deepseek-v4-pro SWE-bench 6×500（1213：arm0-4 报告已出；🔴 arm5 qiming 假 patch 删 323 infra resume 重跑中 [258/323]）· (B) qwen/kimi/glm/flash 4 组 SWE-bench 6×500（✅ glm/kimi/flash 全完成出报告；🔴 qwen arm5 resume 中 [381/500]）· (C) ✅ TB doubao 6×89 首轮已收口(1214) · (D) ✅ TB 2.1 enableBash 修复后重跑已全收口+eval+对照报告(1219)
-             当前动作:    12-20 05:40 例行巡检(无新令)：✅ relay 4104252 ppid=1 健康(单实例)。✅ 两个 qiming arm5 resume 均活跃推进——1213 arm5 PID 3603033 已产出 436 文件(剩 ~64，末题 scikit-learn-25931，子进程 05:17 活跃)、qwen arm5 PID 437097 已产出 381 文件(剩 ~119，末题 sphinx-10614，子进程 22:40 活跃=单题 1800s TIMEOUT 密集中)，均串行+1800s TIMEOUT 密集。✅ 1213 arm5 0-token 假 patch 已确认 0(新 key 生效)，Subproject 占位 53 例 tok>0=能力失败(口径正确不重跑)。✅ 6 个 adaptive_429_watcher 全活(ppid=1)。✅ 0 harness runaway(高 RSS 57G×8 全 pretrain 别线 py310，本线 qiming 仅 220M/59M；内存 avail 234G、load 34)。git 已 fetch behind=0。ops/inbox.md 无新令(12-12 RUN366 后未更新，inbox mtime 12-12 08:55)。ERROR=0。
-             下一步:    ① 1213 arm5 resume 收口(剩 ~64)→ scan 复扫假 patch → arm5 重 eval → 重出 1213 报告(qiming 臂新 Pass@1)。② qwen arm5 resume 收口(剩 ~119)→ scan --apply 清假 patch(arm5 infra=32+arm0 3 zero_usage)→ eval → 报告。③ 巡检 relay+进度+提防别线 `git add -A`。
-             阻塞:        无硬阻塞。仅剩 1213 剩 ~64、qwen 剩 ~119 两臂 qiming 串行推进(TIMEOUT 密集，各需数小时)。
+        PHASE:        Phase 10 · 五组并发评测并行：(A) deepseek-v4-pro SWE-bench 6×500（1213：arm0-4 报告已出；🔴 arm5 qiming 假 patch 删 323 infra resume 重跑中 [437/500]）· (B) qwen/kimi/glm/flash 4 组 SWE-bench 6×500（✅ glm/kimi/flash 全完成出报告；🔴 qwen arm5 resume 中 [381/500]）· (C) ✅ TB doubao 6×89 首轮已收口(1214) · (D) ✅ TB 2.1 enableBash 修复后重跑已全收口+eval+对照报告(1219)
+             当前动作:    12-20 05:43 例行巡检(无新令)：✅ relay 4104252 ppid=1 健康(单实例)。✅ 两个 qiming arm5 resume 均活跃推进——1213 arm5 PID 3603033 已产出 437 文件(剩 ~63，末题 scikit-learn-25973，子进程 3822702 02:46 活跃)、qwen arm5 PID 437097 已产出 381 文件(剩 ~119，末题 sphinx-10614，子进程 2160176 25:53 活跃=单题 1800s TIMEOUT 密集中)，均串行+1800s TIMEOUT 密集。✅ 6 个 adaptive_429_watcher 全活。✅ 0 harness runaway(RSS>50G/CPU>800% 均 0；内存 avail 234G、load 25-29 主 pretrain)。git fetch behind=0。ops/inbox.md 无新令(mtime 12-12 08:55)。ERROR=0。
+             下一步:    ① 1213 arm5 resume 收口(剩 ~63)→ scan 复扫假 patch → arm5 重 eval → 重出 1213 报告(qiming 臂新 Pass@1)。② qwen arm5 resume 收口(剩 ~119)→ scan --apply 清假 patch(arm5 infra=32+arm0 3 zero_usage)→ eval → 报告。③ 巡检 relay+进度+提防别线 `git add -A`。
+             阻塞:        无硬阻塞。仅剩 1213 剩 ~63、qwen 剩 ~119 两臂 qiming 串行推进(TIMEOUT 密集，各需数小时)。
         ERROR_COUNT:  0
 ```
 
