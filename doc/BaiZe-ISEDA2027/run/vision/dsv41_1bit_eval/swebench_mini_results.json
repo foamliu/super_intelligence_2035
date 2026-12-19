@@ -419,5 +419,36 @@
     "resolved": true,
     "eval_rc": 0,
     "status": "resolved"
+  },
+  {
+    "instance_id": "sphinx-doc__sphinx-10673",
+    "repo": "sphinx-doc/sphinx",
+    "base_commit": "f35d2a6cc726f97d0e859ca7a0e1729f7da8a6c8",
+    "start_time": "2026-12-19 23:00:54",
+    "predict_wall_s": 1800.0,
+    "predict_rc": -1,
+    "predict_timed_out": true,
+    "patch_bytes": 7006,
+    "stdout_tail": "ss; confirmed special docnames are accepted, globs exclude them, missing docs still warn, and resolved links are `genindex.html`, `py-modindex.html`, and `search.html`.\\n- `pytest` could not run direc",
+    "stderr_tail": "",
+    "resolved": false,
+    "eval_rc": 0,
+    "status": "failed",
+    "failure_reason": "tests failed"
+  },
+  {
+    "instance_id": "sphinx-doc__sphinx-11510",
+    "repo": "sphinx-doc/sphinx",
+    "base_commit": "6cb783c0024a873722952a67ebb9f41771c8eb6d",
+    "start_time": "2026-12-19 23:32:33",
+    "predict_wall_s": 1302.2,
+    "predict_rc": 0,
+    "predict_timed_out": false,
+    "patch_bytes": 2999,
+    "stdout_tail": "method to reconstruct the included text, emit `source-read` with the included file's docname, apply listener modifications, and then parse the modified lines. Verified against the upstream regression ",
+    "stderr_tail": "",
+    "resolved": true,
+    "eval_rc": 0,
+    "status": "resolved"
   }
 ]
