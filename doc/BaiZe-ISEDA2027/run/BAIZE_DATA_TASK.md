@@ -48,51 +48,7 @@
 > 8. **不估不猜**：取不到就写 `TODO(BLOCKED: 原因)`；hf 页面宣称的 token 数只能作"参考"，不得直接进合计。
 > 9. 完成调研报告后 **WAITING: 1** 并说明「等用户批准下载清单」；🚫 未经批准不得开始 T 级下载。
 
-> ## 🔴 用户令 · 2026-12-07（补充）· **处理 prolong c5/c6 Stale file handle**
->
-> **问题**：prolong 分词的 chunk 5/6 遇到 `OSError: [Errno 116] Stale file handle`（NFS v3 文件句柄失效）。遍历已完成（6144 docs），但 `builder.finalize()` 写 `.idx` 时 `data_file.close()` 失败。进程卡住没退出（CUDA/torch 非守护线程阻止），`.bin` 可能已写完但 `.idx` 没写成。
->
-> **处理步骤**：
-> 1. **kill c5/c6**：进程已无意义，卡在 close 失败上。`kill -9 <PID>` 即可。
-> 2. **检查 .bin 是否完整**：对比 c5/c6 的 .bin 大小与其他 chunk（c7=11.24G，c0-c4 各 7-9G）。如果 c5/c6 .bin 大小接近其他 chunk，说明数据写完了。
-> 3. **如果 .bin 完整**：单独补写 `.idx`（从 `.bin` 重建索引），不需要重跑分词。用 `MMapIndexedDatasetBuilder` 或 `build_tokenized_mirror.py` 的 finalize 逻辑。
-> 4. **如果 .bin 不完整**：重跑 c5/c6（从 parquet 重新分词，~1-2h）。建议输出先写 `/tmp` 再 rsync 到 NFS，避免 Stale file handle 再现。
-> 5. **完成后**：8/8 chunks 齐（.bin/.idx/.json/.done）→ merge followup 自动触发 → D2 blend TSV + `gen_blend --verify`。
->
-> **根治建议**（不阻塞当前）：分词输出写本地 `/tmp` 再 rsync 到 NFS，避免 NFS v3 句柄过期。当前先修复 c5/c6。
-
-> ## 🔴 用户令 · 2026-12-07 · **继续做 Decay（D1+D2）数据准备，处理压力 .12/.29 平分**
->
-> **背景**：S2 训练长跑中（iter 405k+，9src/120shard + cursor offset，零重叠已实测确认），pretrain 吞吐 ~530k tok/s。Decay 数据准备不能再等了——D1 已全部就绪，D2 还差 prolong + wholebooks 分词未完成（之前 SIGSTOP 暂停了，进程已不在）。
->
-> **任务**：继续 D2 长文档分词，完成剩余 2/6 源（prolong + wholebooks），然后生成 D2 blend TSV + `gen_blend --verify`。
->
-> **处理压力分配（关键）**：
-> - **prolong 在 `.29` 上跑**（输入 64GB parquet，预估输出 ~109GB，`.29` CPU 空闲）
-> - **wholebooks 在 `.12` 上跑**（输入 43GB parquet，预估输出 ~73GB，`.12` 有 data loop 在跑但 CPU 充裕）
-> - 两机各跑一个源，**平分 I/O 压力**，避免单机 NFS 带宽打满影响 pretrain 吞吐
-> - 所有分词进程用 `nice -n 19` + `ionice -c 3`，限并发 8-16 workers
-> - **监控 pretrain step time**：如果 avg10 持续 >8.0s（vs 当前 ~7.7s），降低分词并发或暂停
->
-> **D2 当前状态**（据 MEMORY_DATA.md）：
-> | 源 | 状态 | 输出 |
-> |:--|:--|:--|
-> | longalign | ✅ DONE | 587MB |
-> | nextlong | ✅ DONE | 17GB |
-> | mixcontext | ✅ DONE | 35GB |
-> | synth_retrieval | ✅ DONE | 2.5GB |
-> | **prolong** | ❌ 未完成 | 63GB（SIGSTOP 前进度，进程已不在） |
-> | **wholebooks** | ❌ 未完成 | 54-68GB（SIGSTOP 前进度，进程已不在） |
->
-> **注意**：之前 SIGSTOP 的 prolong/wholebooks 进程已不在。检查 `.bin` 文件是否可用（可能有部分写入），如果可用则续跑，否则从头开始。
->
-> **完成后的交付**：
-> 1. 6/6 D2 源全部分词完成（`.bin/.idx/.json/.done` 齐备）
-> 2. D2 blend TSV 生成 + `gen_blend --verify` PASS
-> 3. 更新 `DECAY_D1D2_PLAN.md` 中 D2 token 量
-> 4. MEMORY 一行：D2 6/6 DONE + 总 token 量
->
-> **不阻塞**：S2 训练由 pretrain 负责，data 的分词不干扰 S2 运行。D1 在 S2 完成（ETA ≈ 2026-12-25）后启动。
+> 📦 **§2026-12-07 两条已闭环令（prolong c5/c6 Stale 修复 + Decay D1+D2 数据准备）** → 原文已归档 `ARCHIVE_OPERATOR_DATA.md`「归档 2026-12-20」。结论：D2 6/6 DONE（prolong 8/8 chunks merged 30.83B tok），gen_blend --verify PASS。
 
 > 📦 §2026-12-06/07 零重叠全线令（夜间令 + 21:0x/21:3x 整改 + 18:30 重做 + 15:1x/15:0x 停止 + 19:4x 计划书整改 + 14:0x merge + seed 讨论）→ 全部已完成，归档 `ARCHIVE_OPERATOR_DATA.md`「归档 2026-12-06/07」。**结论**：9src/120shard + cursor offset 部署成功，pretrain 实测重叠 = 0.0000%，canary 200 PASS，训练长跑中。
 
