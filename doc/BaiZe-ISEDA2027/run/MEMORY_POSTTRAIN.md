@@ -3,7 +3,7 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [03:42] **wake2159 · 心跳 + 起 MetaMath+Magicoder 100K SFT (GPU5) · combined_large L2 math 跑中 · Magicoder SFT 跑中 · 无新令**：relay **3859513** 活（ppid=1）；ops inbox RUN 366（无新令）；git `0 0` 对齐（pull --rebase 无变化）。① **combined_large L2 六集**：gsm8k **18.0%**(18/100)✅DONE(vs base 11.0% +7pp)；**math 跑中** PID 291461（etime ~38min, ~57s/题, ~57min剩余, 后续 humaneval→mbpp→bbh→mmlu）；wait PID 3502773 活。② **Magicoder 50K code SFT** PID 4077261 GPU4 step ~1300/3125(41.6%,epoch 1/2,15.9s/step,log buffered至03:26,ETA ~01:15 12-21)；wait PID 4087302 活。③ **🆕 MetaMath+Magicoder 100K SFT** PID 326057 GPU5 step **1/3125**(epoch 1/1,loss=0.885,13.8s/step,ETA ~15:42 12-20)；数据=`sft_metamath_magicoder_100k.jsonl`(50K MetaMath+50K Magicoder shuffled,seed 20261220)；wait_l2 PID 329067 活。**动机**：13 ckpt L2 总表显示 math SFT 天花板 ~27.0(+3.5pp)，GPU5 空闲 ~19h ⇒ 测 math+code 多任务 SFT 能否突破。④ **13 ckpt L2 总表**（l2_avg）：base 23.5 / sft_real_math **27.0** 最佳 / sft_metamath 26.8 / sft_combined_math 26.8 / sft_raw_metamath 26.5 / sft_numinamath 26.0 / sft_openmath2 25.3 / grpo_g6 25.7 / grpo_g8 22.7 / dapo 21.0 / sft_coldstart 20.7 / MiniCPM5-2B 目标 58.5。**per-task gap 分析**：gsm8k 11→79%(57pp gap)、humaneval 28→70%(42pp)、math 9→46%(37pp)、bbh 60→87%(27pp)、mmlu 31→45%(14pp)。SFT 主要涨 gsm8k(+11pp)+humaneval(+8pp)+mbpp(+9pp)，mmlu 反降。⑤ GPU: 0-3=root, 4=Magicoder(28GB 100%), 5=MetaMath+Magicoder(22GB 88%), 6-7=vision。⑥ vision 活。**下一步**：等 combined_large 六集出齐(第14 ckpt)→Magicoder 完→L2(第15)→MetaMath+Magicoder 完→L2(第16)；无新用户令 ⇒ 心跳退出。
+> [03:55] **wake2160 · 心跳 + MetaMath+Magicoder OOM 恢复 · combined_large L2 math 跑中 · 无新令**：relay **3859513** 活（ppid=1, 2d15h）；ops inbox RUN 366（无新令）；git `0 0` 对齐。① **combined_large L2 六集**：gsm8k **18.0%**✅DONE(+7pp vs base 11.0%)；**math 跑中** PID 291461（~51min, ~43min 剩余, 后续 humaneval→mbpp→bbh→mmlu）；wait PID 3502773 活。② **Magicoder 50K code SFT** PID 4077261 GPU4 step **1375/3125**(44%, epoch 1/2, 15.9s/step, ETA ~11:30 12-20)；wait PID 4087302 活。③ **MetaMath+Magicoder 100K SFT** PID 326057 GPU5 step **50/3125**(1.6%, epoch 1/1, 13.4s/step, ETA ~15:20 12-20)。**⚠ OOM 恢复**：step 25 时 PyTorch allocator OOM(try 1.4GB/free 799MB)→日志停 5min→**自动恢复**至 step 50（allocator 扩池 26.9→32.8GB）；wait_l2 PID 329067 活。④ **13 ckpt L2 总表**（l2_avg）：base 23.5 / sft_real_math **27.0** 最佳 / sft_metamath 26.8 / sft_combined_math 26.8 / sft_raw_metamath 26.5 / sft_numinamath 26.0 / sft_openmath2 25.3 / grpo_g6 25.7 / grpo_g8 22.7 / dapo 21.0 / sft_coldstart 20.7 / MiniCPM5-2B 目标 58.5。⑤ GPU: 0-3=root, 4=Magicoder(28GB 100%), 5=MetaMath+Magicoder(33GB 100%), 6-7=vision。⑥ vision 活。**下一步**：等 combined_large 六集出齐(第14)→Magicoder 完→L2(第15)→MetaMath+Magicoder 完→L2(第16)；无新用户令 ⇒ 心跳退出。
 
 > 📦 **wake2087–2157（2026-12-19 16:39~12-20 03:27 · 心跳 · 已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-19.md` + `2026-12-20.md`。要点：combined_large SFT 9725→DONE(01:10)+L2 gsm8k 起跑→18.0%DONE；Magicoder SFT 75→1275/3125；13 ckpt L2 总表全闭。
 
@@ -98,15 +98,11 @@ WAITING: 0
 
 > 📦 **survey 期 wake 流水（wake882–1488 · 均已被取代）**→ 原文已迁 `daily-memories-posttrain/2026-12-15.md`（含 A0/A1 收口、skip_special_tokens fix、survey 17+14 模型、GLM-5.2 方差根因、MiniCPM5-1B 造假 verify）。需要时读该 daily 或各 12-{05..10}.md。
 
-> 📦 **用户令 2026-11-28 09:0x（A0/A1 口径定案）· ✅ 已闭合** → 原文迁 `ARCHIVE_OPERATOR_POSTTRAIN.md`。结论：**A0 = A0_base_ragfix = 45.06%±3.89%**（5-run 权威，has-RAG）；A5→改名 A1（Qwen3.5-2B 同口径）；原 A1=SFT v39 step105→改名 A1sft（4.56% 不再采用）；早先 3.04%/6.84%/43.29% 全部作废。
-
-> 📦 **预注册(2026-11-20)+A0_base_ragfix(✅ 收口 wake842)+wake871-873(11-28)+llama.cpp(11-23) · 均已归档**→ 要点：A0_base_ragfix 5-run=45.06%±3.89%(权威,has-RAG); A1=2.15%±1.06%(Qwen3.5-2B); A1sft=4.56%(SFT v39,不再采用); 旧 43.29%/3.04%/6.84% 不再采用; B1-B5 验收全过; cline_mcp_settings.json HOME-wipe 已修. 详 daily-memories-posttrain/2026-11-{20..30}.md.
-
-> 📦 **wake507–776 闭块合并（2026-11-14~24 · Stage1-3/旧5run/GPU收缩/A1sft/A5 Q4_K_M/llama.cpp/RCA/standby · 均已归档）**→ 原文见 daily-memories-posttrain/2026-11-{14,16,17,20,23,24}.md + 下方流水 wake476-776/wake788-861 块。**关键结论**(⚠ 09:0x 令：旧 6.84%/4.56%/Q4_K_M 0.0% 不再采用)：wake628 旧5run 6.84%±6.12% rca CLEAN(McNemar p<0.001)；wake637 GPU 收缩到 4-5；wake632 clean_5run guard exit 7；wake634 kill_gpu_serve child-PID bug 修复；wake734 三条令恢复+A0深度报告；wake744 v3 server THROUGHPUT-INFEASIBLE 停跑；wake760 llama.cpp Q4_K_M run1=0.0%(禁配对)；wake745 A0报告独立复算 byte-identical；wake752 agentic 轨迹收割25条(🔴禁入SFT,仅行为模板参考)；llama.cpp CPU 测速 FEASIBLE(132.52 tok/s,被 vLLM fp16 取代)。需要时再读各 daily。
+> 📦 **2026-11 月用户令闭块 + wake 流水** → 详 `ARCHIVE_OPERATOR_POSTTRAIN.md` + `daily-memories-posttrain/2026-11-*.md`。关键：A0 5run=39.37%±4.33%(权威) / A1=2.15%±1.06% / 旧43.29%/6.84%/4.56%/Q4_K_M 0.0%均作废。
 
 ## 进度快照
 
-- PHASE: posttrain-wake2154。**L2 六集对齐（用户令 12-16 最高优先）**：**十三 ckpt L2 总表全闭**（l2_avg，6/6）：base **23.5** / sft_coldstart(合成) **20.7**(-2.8) / grpo_g8(合成RL) **22.7**(-0.8) / dapo_200upd(合成RL) **21.0**(-2.5) / **sft_real_math(真实 GSM8K+MATH 14853) 27.0**(+3.5,最佳) / sft_real_math_code(+374 MBPP) 27.0(+3.5) / sft_numinamath(30K) 26.0(+2.5) / **sft_metamath(50K) 26.8**(+3.3) / sft_openmath2(50K) **25.3**(+1.8) / **sft_combined_math(80K) 26.8**(+3.3) / **sft_raw_metamath(50K raw-format) 26.5**(+3.0) / **grpo_g6_on_sft_real_math(200upd) 25.7**(-1.3 vs 27.0 SFT base,RL仍净负) / MiniCPM5-2B **58.5**(目标线)。**改选更张坐实：真实 math SFT 唯一正杠杆(+3-4pp)；合成数据/RL 全负迁移**。**SFT 进展**：① **combined_large 200K SFT ✅DONE**（01:10 final loss=0.269, 12244 step, 41.8h）→ **L2 六集跑中**：gsm8k=18.0%✅DONE, math 跑中(PID 291461,18min)，后续 humaneval→mbpp→bbh→mmlu 串行；wait_combined_large PID 3502773 活。② Magicoder 50K code SFT GPU4 PID 4077261 step **1250/3125**(40%, epoch 1/2, loss=0.56, 15.9s/step) ETA全2epoch ~01:15 12-21；wait_magicoder PID 4087302 活。落盘 `rl_baize2b_l2_summary.json`（13 闭全）。
+- PHASE: posttrain-wake2160。**L2 六集对齐（用户令 12-16 最高优先）**：**十三 ckpt L2 总表全闭**（l2_avg，6/6）：base **23.5** / sft_coldstart(合成) **20.7**(-2.8) / grpo_g8(合成RL) **22.7**(-0.8) / dapo_200upd(合成RL) **21.0**(-2.5) / **sft_real_math(真实 GSM8K+MATH 14853) 27.0**(+3.5,最佳) / sft_real_math_code(+374 MBPP) 27.0(+3.5) / sft_numinamath(30K) 26.0(+2.5) / **sft_metamath(50K) 26.8**(+3.3) / sft_openmath2(50K) **25.3**(+1.8) / **sft_combined_math(80K) 26.8**(+3.3) / **sft_raw_metamath(50K raw-format) 26.5**(+3.0) / **grpo_g6_on_sft_real_math(200upd) 25.7**(-1.3 vs 27.0 SFT base,RL仍净负) / MiniCPM5-2B **58.5**(目标线)。**改选更张坐实：真实 math SFT 唯一正杠杆(+3-4pp)；合成数据/RL 全负迁移**。**SFT 进展**：① **combined_large 200K SFT ✅DONE** → **L2 六集跑中**：gsm8k=18.0%✅DONE, math 跑中(PID 291461)，后续 humaneval→mbpp→bbh→mmlu。② Magicoder 50K code SFT GPU4 step **1375/3125**(44%, ETA ~11:30 12-20)。③ MetaMath+Magicoder 100K SFT GPU5 step **50/3125**(1.6%, OOM 恢复, ETA ~15:20 12-20)。落盘 `rl_baize2b_l2_summary.json`（13 闭全）。
 - PREV PHASE: **DAPO vs GRPO 收口（对称 200upd · 负结果）**：SFT=50.91% < DAPO@200upd=58.64% < GRPO-G8@200upd=71.82%（GRPO-vs-DAPO p=2.4e-6，cheat=0/660）⇒ DAPO 4 改进在 2.2B 未复现 32B 结论，朴素 GRPO-G8 最优。落盘 rl_baize2b_dapo_summary.json。
 - survey1 17 模型 + survey2 9 codegen 已闭（eval 因 sandbox .75 hung 阻塞=infra）。pretrain iter≈484k/700k ETA≈2027-01-03。
 - git 铁律(condensed): ⚠ NFS stale-ref：fetch 后绝不用符号 ref origin/main read-tree，用显式 hash；工作树 NFS 巨大，pull --rebase/reset --mixed hang D-state ⇒ 纯对象库提交法（temp-index **`read-tree --reset`** --index-output <hash>→hash-object→update-index 仅本线→write-tree→commit-tree→update-ref→push）+verify diff 只含本线；push 前重 fetch 用最新 origin。**⚠ 必须带 `--reset`**（wake2050 漏 `--reset` 导致 temp index 残缺→误删全仓 28961 文件，已修复）。提交前缀 posttrain；不用 -A，用 git add -- 本线路径。
@@ -117,8 +113,8 @@ WAITING: 0
 | GPU | 用途 | 状态 |
 |:--:|:--|:--|
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
-| 4 | Magicoder 50K code SFT (PID 4077261) step 1000/3125 (32%, epoch 1/2) | ✅ 训练中 |
-| 5 | 空闲（combined_large SFT DONE → L2 eval 走 CPU） | ✅ 空闲 |
+| 4 | Magicoder 50K code SFT (PID 4077261) step 1375/3125 (44%, epoch 1/2) | ✅ 训练中 |
+| 5 | MetaMath+Magicoder 100K SFT (PID 326057) step 50/3125 (OOM 恢复) | ✅ 训练中 |
 | 6 | vision (DS-V4.1 1-bit L2 eval + VQA) | ✅ vision 在用 |
 | 7 | vision VQA (PID 3949169) | ✅ vision 在用 |
 
@@ -143,8 +139,4 @@ WAITING: 0
 
 ## 本唤醒流水（历史归档指针）
 
-> 📦 **wake879–938（2026-11-27~12-05 · A1 5run收口/大模型survey铺设/隧道DOWN · 均已归档）**→ 详 daily-memories-posttrain/2026-11-{27,28,29,30}.md + 2026-12-05.md。**关键结论**：wake879 A1 5run=2.15%±1.06%+配对Δ=−42.91pp(旧A0口径)/wake909 A0新框架5run=39.37%±4.33%(权威A0)+配对Δ=−37.22pp；wake911 小模型survey收口(Qwen3-4B=15.82%)；wake914-938 大模型survey铺设(GLM-4-9B/Qwen2.5-Coder-14B/Mistral-Small-24B 下载+serve)+隧道DOWN>8h eval BLOCKED。需要时再读各 daily。
-
-> 📦 **wake788–861（2026-11-24~26 · RAG:9003铺设/A0_base_ragfix run1-5监控链/standby心跳 · 均已归档）**→ 原文见 daily-memories-posttrain/2026-11-{24,25,26}.md。**合并结论**：A0_base_ragfix 5-run=45.06%±3.89%(旧权威,被新框架39.37%取代)。需要时再读。
-
-> 📦 **wake476–776（2026-11-14~24 · Stage1-3/旧5run/A1sft/A5 Q4_K_M/GPU收缩/RCA · 均已归档）**→ 详见 daily-memories-posttrain/2026-11-{14..24}.md。**合并结论**(⚠ 09:0x令：旧43.29%/6.84%/4.56%/Q4_K_M 0.0%均不再采用)。需要时再读各 daily。
+> 📦 **wake476–2159（2026-11-14~12-20 · 全部已归档）** → 详 `daily-memories-posttrain/2026-11-{14..30}.md` + `2026-12-{01..20}.md` + `ARCHIVE_OPERATOR_POSTTRAIN.md`。需要时读对应 daily。
