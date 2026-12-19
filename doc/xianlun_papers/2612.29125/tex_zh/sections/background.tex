@@ -1,0 +1,38 @@
+\section{问题设定与背景}\label{sec:background}
+
+本节给出第~\ref{sec:intro}~节所提问题的技术设定。
+第~\ref{sec:task}~节定义任务：其输入是一个 PyTorch 程序及由此导出的规约，输出是一个 Rust CUDA 核函数以及证明该核函数满足规约的 Verus 证明。
+
+\subsection{任务}\label{sec:task}
+
+每个任务都从 KernelBench Level~1 中的一个 PyTorch 程序 $P$ 出发；KernelBench 将其归类为单核函数算子，即神经网络的基本构件，例如矩阵乘法、softmax 或卷积~\cite{ouyang2025kernelbench}。由 $P$，我们为每个任务编写一次 Verus 规约 $S$，定义 $P$ 在所有满足其前置条件的输入上的输出。因此，一个任务由以下两部分定义：
+\begin{itemize}
+  \item \emph{输入：}程序 $P$ 及其规约 $S$。
+  \item \emph{输出：}一个 Rust CUDA 核函数 $K$，以及证明 $K$ 满足 $S$ 的 Verus 证明。
+\end{itemize}
+当 Verus 针对\emph{未经修改的} $S$ 验证通过该证明时，解被接受；第~\ref{sec:grading}~节补充了使这种接受可信的检查。
+
+输出之所以包含证明，是因为测试无法确立正确性。KernelBench 接受输出在随机输入上与 PyTorch 一致的核函数~\cite{ouyang2025kernelbench}。
+KernelBench-Verified 通过加固测试表明这些输入并不足够：前沿模型会写出能通过这些输入但仍然是错误的核函数~\cite{zhang2026kernelbenchverified}。因此我们通过形式化证明来确立正确性，它适用于满足 $S$ 前置条件的每一个输入。
+
+浮点算术的两个性质使得 $S$ 不能是 $P$ 的直接转录。
+第一，IEEE 单精度有两个零，还有 NaN 值，它与任何值（包括其自身）都不构成全序关系~\cite{ieee7542019}；$S$ 必须定义 $P$ 在这些值上的输出。第二，浮点加法不满足结合律，因此求和结果依赖各项的顺序，而 PyTorch 的 GPU 归约遵循它自己的顺序。因此，$S$ 为它所允许的每种求和顺序定义结果，而 $K$ 声明它所使用的顺序。于是，$S$ 在求和顺序的选择意义下与 $P$ 一致；第~\ref{sec:harness}~节描述我们如何检查这种一致性。
+
+\subsection{Rust CUDA 核函数}\label{sec:rustkernels}
+
+有若干编程模型可将 Rust 编译到 NVIDIA GPU 上。NVIDIA 的 CUDA Rust 项目提供两种：cuda-oxide 是一种 SIMT 模型，通过自定义编译器后端将 Rust 提前编译为 PTX；cuTile Rust 是一种分块（tile）模型，在核函数首次启动时通过 NVIDIA 的 Tile IR 编译 Rust~\cite{nvidia2026cudarust,elibol2026cutilerust}。社区项目 Rust-CUDA 提供自己的工具链和库~\cite{rustgpu2025rustcuda}，Burn 框架则通过 CubeCL 生成其 GPU 核函数~\cite{tracel2026burn,tracel2026cubecl}。
+我们都不使用它们，从而 Verus 所验证的代码仅由标准 \texttt{rustc} 编译，中间没有任何代码生成器或宏。
+
+在我们的设定中，Rust CUDA 核函数是一个 Rust 函数，由 \texttt{rustc} 为其内置的 \texttt{nvptx64-nvidia-cuda} 目标编译成 PTX，驱动程序在加载核函数时再将 PTX 翻译为机器码。该核函数除 Rust 的 \texttt{core} 以及我们的证明库（第~\ref{sec:method}~节）外不使用任何库：它被声明为 \texttt{extern "ptx-kernel"}，并通过 \texttt{core::arch::nvptx} 的内建原语读取其块索引和线程索引。一次启动在一个线程块网格上运行该函数。每个线程读取其块索引和线程索引，并计算这些索引所选择的输出部分。
+核函数接收指向其缓冲区的裸指针。Rust 既不检查通过裸指针访问的边界，也不检查哪个线程写入哪个元素；其类型系统对核函数所计算的值也一无所知。证明必须同时确立这两点。
+
+\subsection{Verus}\label{sec:verus}
+
+Verus~\cite{lattuada2023verus,lattuada2024verus} 针对用 Rust 语法编写的规约验证 Rust 代码。当 SMT 求解器 Z3~\cite{demoura2008z3} 自身无法消去某条证明义务时，程序员须提供证明代码。规约与证明在编译前被擦除，因此 Verus 验证的文件就是 \texttt{rustc} 编译的文件。有两个障碍使 Verus 无法直接应用于 GPU 核函数。
+
+\paragraph{浮点}
+GPU 核函数主要由浮点算术与比较操作构成。在我们使用的版本（0.2026.10.18）中，Verus 可以在规约中陈述关于 \texttt{f32} 值的性质，但其标准库把每一次实际执行的浮点运算的结果都留作未指定，比较运算也不例外。对算术而言，原因是 Rust 不保证确定性的结果：NaN 结果的二进制位是非确定地选取的~\cite{jung2024rfc3514}。该库只记录某次运算在给定操作数上运行并返回了给定结果，这是一个供用户挂接自定义公理的钩子。没有这类公理，就无法确立核函数输出的任何性质；Verus 甚至会拒绝图~\ref{fig:axiom}a 中判断参数是否为正的函数。后续版本可能规定得更多：一个开放中的 pull request 为 Rust 浮点运算增加了可选公理，假定 IEEE~754 语义~\cite{verus2026assumeieee}。
+
+\paragraph{SIMT 执行}
+如第~\ref{sec:rustkernels}~节所述，核函数以大量线程运行，每个线程计算其索引所选择的输出部分。因此输出是由所有线程共同确立的；在我们考虑的核函数中，每个元素恰好由一个线程写入。相比之下，Verus 证明针对的是函数的单次调用。一个复制 \texttt{x} 到 \texttt{y} 的核函数，若作为接收线程索引 \texttt{i} 的顺序函数来验证，某个线程可以证明它复制了元素 \texttt{i}，却无法证明 \texttt{y} 等于 \texttt{x}：后者是一次启动的性质，而非任何单次调用的性质。此外，这样的函数独占 \texttt{y}，而核函数的各线程共享 \texttt{y}，因此证明还必须排除两个线程写入同一个元素。
+第~\ref{sec:proofbase}~节用 \kfloat 解决第一个障碍，用 \klaunch 解决第二个障碍。

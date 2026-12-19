@@ -1,0 +1,28 @@
+\section{相关工作}\label{sec:related}
+
+
+KernelBench 和 KernelBench-Verified 根据核函数在采样输入上与 PyTorch 的一致性来评判核函数~\cite{ouyang2025kernelbench,zhang2026kernelbenchverified}；KernelBench-Verified 在发现奖励黑客攻击后增加了加固输入。VeriContest 和 VeruSAGE 在编程问题与系统代码上基准测试 Verus 中的证明生成，GPU 核函数不在其范围内~\cite{xie2026vericontest,yang2025verusage}。fe2o3 也将 Verus 应用于 AMD GPU 的 Rust 核函数~\cite{fe2o32026compiler,fe2o32026kernels}。在表~\ref{tab} 的系统中，只有 CuVerFlo 让智能体在同一个被编译并在 GPU 上运行的 Rust 源文件上证明单精度规约。
+
+\begin{table}[t]
+\caption{形式化验证 GPU 核函数的系统。第 3--6 列对其覆盖的系统取自~\cite{browne2026velvetvercors}。}
+\label{tab}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}L{0.22\columnwidth}L{0.18\columnwidth}cccL{0.19\columnwidth}@{}}
+\toprule
+系统 & 证明内容 & \shortstack{高层\\参考} & \shortstack{IEEE\\浮点} & 智能体 & 后端 \\
+\midrule
+GPUVerify~\cite{betts2012gpuverify} & 无数据竞争 & $\times$ & $\times$ & $\times$ & Boogie / Z3 \\
+M2K~\cite{he2026m2k} & 内存安全 & $\times$ & $\times$ & $\times$ & cuKLEE \\
+VOLTA~\cite{driscoll2026volta} & 与参考核函数等价 & $\times$ & $\times$ & $\times$ & 定制符号求值器 \\
+ProofWright~\cite{chatterjee2025proofwright} & 安全性；部分等价性 & $\checkmark$ & $\times$ & $\checkmark$ & VerCors + Rocq \\
+Browne et al.~\cite{browne2026velvetvercors} & 与 PyTorch 程序等价 & $\checkmark$ & $\checkmark$ & $\checkmark$ & VerCors + Velvet / Lean \\
+Kuiper~\cite{martinez2026kuiper,martinez2026kuiperbench} & 实数公式，在假定的 $\approx$ 意义下 & $\checkmark$ & 部分 & $\checkmark$ & F$^\star$ / Pulse (Z3) \\
+fe2o3~\cite{fe2o32026compiler,fe2o32026kernels} & 与核函数的 CPU 版本等价 & $\times$ & $\times$ & $\times$ & Verus \\
+\textbf{CuVerFlo（本文）} & 在求和顺序意义下与 PyTorch 程序等价 & $\checkmark$ & $\checkmark$ & $\checkmark$ & Verus / Z3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Browne 等人观察到与我们在 RQ3 中发现的相似成本~\cite{browne2026velvetvercors}。他们的证明器在五十多次问题运行中反复重新证明关于输出数组的一项记账事实：单次写入保持已写入单元的后置条件。在归约和带融合尾置的矩阵乘法上，他们把两个模型之间的大部分差距归因于较弱的模型未能在其预算内重新证明这类标准事实，而非归因于它所编写的核函数。在我们的研究中，关于输出写入所有权的一条义务占了失败证明的一半以上（第~\ref{sec:rq3}~节）。在两项研究中，最常反复出现的义务都与对输出的写入有关，而非与浮点算术有关。

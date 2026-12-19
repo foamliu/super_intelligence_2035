@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-19 12:0x · r461 · 12:00 时窗）**：作者 **1411** 人（编号最大 **1411**，本轮 **+7**：#981 QuickCheck → **Koen Claessen**（论文时 Chalmers；主页 `https://www.cse.chalmers.se/~koen/` `200` / 1,905 B，页内明写 `koen•chalmers·se`，非 mailto ⇒ 只建档、不猜规范地址）/ **John Hughes**（论文时 Chalmers；现 Chalmers 教授 / Quviq AB CEO，主页 `https://www.cse.chalmers.se/~rjmh/` `200` / 4,809 B 明文 `mailto:rjmh@chalmers.se` ⇒ **A 级**）/ #982 Separation Logic → **John C. Reynolds**（论文时 CMU；据 Wikipedia 1935–2013 **已故** ⇒ 只留史）/ #983 PowerGraph → **Joseph E. Gonzalez**（论文时 CMU；现 UC Berkeley EECS，CV `https://jegonzal.github.io/assets/joseph_gonzalez_cv.pdf` `200` 明文 `jegonzal@eecs.berkeley.edu` ⇒ **A 级**；主页外链 `twitter.com/profjoeyg` 单源不作已核验）· **Yucheng Low**（论文时 CMU；旧主页 `200` 陈旧无现行明文 ⇒ 只建档）· **Haijie Gu**（论文时 CMU；旧页 `404` ⇒ 只建档）· **Danny Bickson**（论文时 CMU；旧页 `200` 陈旧无明文 ⇒ 只建档）；既有 **#424 Carlos Guestrin** 增补 #983（不新建档）；X 已核验 **252**（+0））· 已发信 **397**（本轮 **+3**：见下 r461 发信块；今日 **20/36**）· 实质回信 **21 封 / 20 位作者**（21/400 ≈**5.25%**；IMAP 只读 INBOX **118**〔与 r460 一致、无增〕⇒ **0 新实质回信、0 新退信**）· 婉拒 **4** · 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **315**（312 + 本轮 3 封）⇒ 21+4+1+27+32+315=**400** ✔；回复合计（实质+婉拒）**25 封 / 23 人 ≈6.25%**（25/400）
 > **当前计数（2026-12-19 11:0x · r460 · 11:00 时窗）**：作者 **1404** 人（编号最大 **1404**，本轮 **+3**：#978 Recursive Functions… → **John McCarthy**（论文时 MIT〔PDF 首页〕；据公开资料 2011 年逝世 ⇒ 只留史、不联系）/ #979 Reducing the bandwidth… → **Elizabeth Cuthill**（无 A 级明文现行页 ⇒ 只建档）· **J. McKee**（无 A 级明文现行页 ⇒ 只建档）/ #980 THE → 既有 **#854 Edsger W. Dijkstra** 增补 #980（2002 逝世 ⇒ 只留史，不重发）；X 已核验 **252**（+0））· 已发信 **397**（本轮 **+3**：**#397 Zhuoyi Lin**〔`Lin_Zhuoyi@a-star.edu.sg`，#2603.23910 AnalogAgent 通讯，中文 277 汉字，PDF 首页明文，`SENT OK 11:08:50`〕/ **#398 Md Tahmid Rahman Laskar**〔`tahmid.rahman@dialpad.com`，#2609.17848 一作，英文 181 词，PDF 首页明文，`SENT OK 11:08:53`〕/ **#399 Jiahe Jin**〔`jjiahe@andrew.cmu.edu`，#2510.06534 一作，中文 290 汉字，PDF 首页明文，`SENT OK 11:08:55`〕；今日 **17/36**）· 实质回信 **21 封 / 20 位作者**（发出口径 21/397 ≈**5.29%**；IMAP 只读 INBOX **118**〔与 r459 一致、无增；`SINCE 17-Dec-2026`=9 / `18-Dec`=7 / `19-Dec`=3 均已知/营销〕⇒ **0 新实质回信、0 新退信**）· 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）· 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **312**（309 + 本轮 #397–#399 3 封）⇒ 21+4+1+27+32+312=**397** ✔；回复合计（实质+婉拒）**25 封 / 23 人 ≈6.30%**（25/397）
 
 > **当前计数（2026-12-19 10:0x · r459 · 10:00 时窗）**：作者 **1401** 人（编号最大 **1401**，本轮 **+4**：#975 CompCert → **Xavier Leroy**（论文时 INRIA Paris-Rocquencourt；主页 `https://xavierleroy.org/` `200` / 12,199 B，页面未读到明文邮箱 ⇒ 只建档；PDF 仅 2009 旧地址不采用）/ #976 The Unreasonable Effectiveness of Data → **Alon Halevy**（论文时 Google；旧 UW 目录页 `https://homes.cs.washington.edu/~alon/` `200` / 673 B 仅索引、无明文邮箱 ⇒ 只建档）· **Peter Norvig**（论文时 Google；个人主页 `https://norvig.com/` `200` / 16,197 B 明文 `peter@norvig.com` ⇒ A 级；本轮未发信：发信前置 `xianlun.cn` 中文版未满足）· **Fernando Pereira**（论文时 Google；UPenn 旧页 `404`、无 A 级明文现行页 ⇒ 只建档）/ #977 A Theory of the Learnable → 既有 **#1219 Leslie G. Valiant** 增补 #977（已发信 #375 ⇒ 同作者 ≤1 不重发）；X 已核验 **252**（+0））· 已发信 **394**（本轮 **+3**：**#394 Jihua Zhu**〔`zhujh@xjtu.edu.cn`，#2612.02442 Freehand 通讯，中文 299 汉字，PDF 首页明文，`SENT OK 10:20:33`〕/ **#395 Gennaro Gala**〔`gennaro.gala@axelera.ai`，#2612.18699 一作，意大利语称谓问候 + 英文 188 词，PDF 首页明文，`SENT OK 10:20:34`〕/ **#396 Ping Luo**〔`pluo@cs.hku.hk`，#2508.02518 AnalogCoder-Pro 末位，中文 293 汉字，主页 `http://luoping.me/` 明文，`SENT OK 10:20:35`〕；今日 **14/36**）· 实质回信 **21 封 / 20 位作者**（发出口径 21/394 ≈**5.33%**；IMAP 只读 INBOX **118**〔较 r458 的 117 +1：msg118 为营销邮件，非回复〕⇒ **0 新实质回信、0 新退信**）· 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）· 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **309**（306 + 本轮 #394–#396 3 封）⇒ 21+4+1+27+32+309=**394** ✔；回复合计（实质+婉拒）**25 封 / 23 人 ≈6.35%**（25/394）
@@ -6130,7 +6131,7 @@
 |:--|:--|
 | 姓名 | Carlos Guestrin |
 | 机构 | **Stanford University**（Fortinet Founders Professor, CS；Director, Stanford AI Lab） |
-| 代表论文 | **XGBoost: A Scalable Tree Boosting System**（`1603.02754`，B 轨 2026-11-28 收录，末位）；另 LIME / TextGrad / TVM / GraphLab 等 |
+| 代表论文 | **XGBoost: A Scalable Tree Boosting System**（`1603.02754`，B 轨 2026-11-28 收录，末位）；另 LIME / TextGrad / TVM / GraphLab 等；#983 PowerGraph（OSDI '12，末位，r461 增补） |
 | 邮箱 | **A 级** `guestrin@stanford.edu`（本人 contact 页 <https://guestrin.su.domains/contact/> `200` / 40,020 B 页内明文） |
 | 主页 | <https://guestrin.su.domains/>（`200` / 41,048 B） |
 | X 账号 | **@guestrin**（`x.com/guestrin` `200` / 193,276 B，`og:title` = `Carlos Guestrin (@guestrin) on X`、bio 自述 `@Stanford Prof … Co-author of XGBoost` ⇒ **单源待核**；本人主页无 x/twitter 外链，不计入 X 已核验数） |
@@ -18882,3 +18883,95 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**稀疏对称矩阵带宽最小化 / 直接重编号方法** → serves **data / designflow / zhulong / harness**；#979 二作。 |
+
+
+### 1405. Koen Claessen（待跟踪（只建档）· QuickCheck #981 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Koen Claessen（`语言=英文(判据=荷兰/瑞典姓名族属 + Chalmers 机构)`） |
+| 机构 | 论文时（2000）：Chalmers University of Technology, Dept. of CS；现：Professor, Chalmers University of Technology |
+| 代表论文 | QuickCheck: A Lightweight Tool for Random Testing of Haskell Programs（**#981**，ICFP '00 pp.268–279，一作） |
+| 邮箱 | 主页 `https://www.cse.chalmers.se/~koen/` `200` / 1,905 B，页内以 `•`/`·` 显示 `koen@chalmers.se`（非 `mailto:`，仅记显示；不作 A 级直发） |
+| 主页 | <https://www.cse.chalmers.se/~koen/>（`200` / 1,905 B） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**属性式随机测试 / 生成器与分布控制 / 反例缩小** → serves **harness / designflow / zhulong / data**；#981 一作。 |
+
+### 1406. John Hughes（待跟踪（A 级明文；未发信）· QuickCheck #981 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | John Hughes（`语言=英文(判据=英语姓名族属 + 瑞典 Chalmers 机构)`） |
+| 机构 | 论文时（2000）：Chalmers University of Technology；现：Professor, Computing Science Dept., Chalmers / CEO, Quviq AB |
+| 代表论文 | QuickCheck: A Lightweight Tool for Random Testing of Haskell Programs（**#981**，ICFP '00 pp.268–279，二作） |
+| 邮箱 | **A 级** `rjmh@chalmers.se`（主页 <https://www.cse.chalmers.se/~rjmh/> `200` / 4,809 B 页内 `mailto:rjmh@chalmers.se` + 正文明文；同日核验） |
+| 主页 | <https://www.cse.chalmers.se/~rjmh/>（`200` / 4,809 B） |
+| X 账号 | 未找到 X（主页无 X 外链；不猜） |
+| 状态 | **待跟踪（A 级明文；本轮未发信：发信前置要求目标论文已有 xianlun 中文版）** |
+| 备注 | 价值点：**属性式测试与生成器语义 / 模型检验式测试** → serves **harness / designflow / zhulong / data**；#981 二作（同论文 ≤1）。 |
+
+### 1407. John C. Reynolds（留史（不跟踪）· Separation Logic #982 独著）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | John C. Reynolds（`语言=英文(判据=英语姓名族属 + 美国 CMU 机构)`） |
+| 机构 | 论文时：Carnegie Mellon University, Computer Science Department；据 Wikipedia 1935-06-01 – 2013-04-28 **已故** |
+| 代表论文 | Separation Logic: A Logic for Shared Mutable Data Structures（**#982**，LICS 2002 pp.55–74，独著） |
+| 邮箱 | 旧页仅有旧邮箱（不作现行联系）；已故 ⇒ 不联系 |
+| 主页 | 旧页 <https://www.cs.cmu.edu/~jcr/>（`200` 仍在线） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **留史（不跟踪）** |
+| 备注 | 价值点：**分离逻辑 / 帧规则 / 局部推理与 footprint** → serves **designflow / harness / zhulong / data**；#982 独著。 |
+
+### 1408. Joseph E. Gonzalez（待跟踪（A 级明文；未发信）· PowerGraph #983 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Joseph E. Gonzalez（`语言=英文(判据=英语姓名族属 + 美国机构)`） |
+| 机构 | 论文时（2012）：Carnegie Mellon University；现：Associate Professor, UC Berkeley EECS |
+| 代表论文 | PowerGraph: Distributed Graph-Parallel Computation on Natural Graphs（**#983**，OSDI '12 pp.17–30，一作） |
+| 邮箱 | **A 级** `jegonzal@eecs.berkeley.edu`（CV <https://jegonzal.github.io/assets/joseph_gonzalez_cv.pdf> `200` / `application/pdf` / 252,962 B，页内明文 `Email: jegonzal@eecs.berkeley.edu`；同日核验） |
+| 主页 | <https://people.eecs.berkeley.edu/~jegonzal/>（`200`，跳转 101,421 B）/ <https://jegonzal.github.io/>（`200` / 12,823 B） |
+| X 账号 | 主页外链 `twitter.com/profjoeyg` ⇒ 单源 `@profjoeyg`（x.com 仅返回通用壳、无 og:title，**不计入已核验**；不猜） |
+| 状态 | **待跟踪（A 级明文；本轮未发信：发信前置要求目标论文已有 xianlun 中文版）** |
+| 备注 | 价值点：**GAS / vertex-cut / 自然图幂律度分布** → serves **data / harness / zhulong / pretrain / designflow**；#983 一作。 |
+
+### 1409. Yucheng Low（待跟踪（只建档）· PowerGraph #983 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yucheng Low（`语言=中文(判据=华人拼音姓名族属 + 美国 CMU 机构)`） |
+| 机构 | 论文时：Carnegie Mellon University（PDF 首页） |
+| 代表论文 | PowerGraph: Distributed Graph-Parallel Computation on Natural Graphs（**#983**，OSDI '12 pp.17–30，二作） |
+| 邮箱 | 无 A 级明文现行页（旧主页 <https://www.cs.cmu.edu/~ylow/> `200` / 5,019 B 陈旧，仅残缺 `y ... @cs.cmu.edu`）⇒ 只建档 |
+| 主页 | <https://www.cs.cmu.edu/~ylow/>（`200`，陈旧） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**PowerGraph / GraphLab 图并行引擎** → serves **data / harness / zhulong**；#983 二作。 |
+
+### 1410. Haijie Gu（待跟踪（只建档）· PowerGraph #983 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Haijie Gu（`语言=中文(判据=华人拼音姓名族属 + 美国 CMU 机构)`） |
+| 机构 | 论文时：Carnegie Mellon University（PDF 首页） |
+| 代表论文 | PowerGraph: Distributed Graph-Parallel Computation on Natural Graphs（**#983**，OSDI '12 pp.17–30，三作） |
+| 邮箱 | 无 A 级明文现行页（候选旧页 `https://www.cs.cmu.edu/~haijieg/` `404`）⇒ 只建档 |
+| 主页 | 未检索到现行主页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**自然图分区 / 图并行实现** → serves **data / harness / zhulong**；#983 三作。 |
+
+### 1411. Danny Bickson（待跟踪（只建档）· PowerGraph #983 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Danny Bickson（`语言=英文(判据=希伯来/英语姓名族属 + 美国 CMU 机构)`） |
+| 机构 | 论文时：Carnegie Mellon University（PDF 首页）；旧页自述 2013 于 GraphLab Inc.（陈旧） |
+| 代表论文 | PowerGraph: Distributed Graph-Parallel Computation on Natural Graphs（**#983**，OSDI '12 pp.17–30，四作） |
+| 邮箱 | 无 A 级明文现行页（旧主页 `https://www.cs.cmu.edu/~bickson/` `200` / 33,795 B 陈旧、无明文）⇒ 只建档 |
+| 主页 | <https://www.cs.cmu.edu/~bickson/>（`200`，陈旧） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**GraphLab / 分布式图计算** → serves **data / harness / zhulong**；#983 四作。 |

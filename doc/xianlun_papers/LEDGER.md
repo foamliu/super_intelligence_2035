@@ -9,6 +9,7 @@
 | 2026-12-10 | 2612.12725v1 | 什么让智能体技能真正有效？（What Makes an Agent Skill Effective?） | arXiv 永久许可 | 12 | `97382CFFA182FDBEE964D1C0A1D72441` | http://106.54.228.191/abs/2612.12725v1 | 首发；acmart sigconf 原版式；`^!`/Missing/Overfull 均 0；三处 MD5 一致 |
 | 2026-12-13 | 2612.15841v1 | VeriTune：面向 LLM 的 RTL 代码生成之综合驱动偏好对齐 | CC BY-SA 4.0 | 9 | `C351418C07AE8655C89031DC122201DB` | http://106.54.228.191/abs/2612.15841v1 | 首发；IEEEtran conference 原版式；`^!`/Missing/Overfull 均 0，undefined 仅字体回退；三处 MD5 一致 |
 | 2026-12-19 | 1710.10903v1 | 图注意力网络（GAT） | arXiv 永久许可 | 10 | `e70f0648deec6dcab28cb9774f51106b` | https://xianlun.cn/abs/1710.10903v1 | 实质回信作者（Veličković）论文；含中文旁注（/pdf/1710.10903v1） |
+| 2026-12-19 | 2612.29125v1 | CuVerFlo：面向形式化验证 Rust CUDA 核函数生成的智能体化工具框架 | CC BY 4.0 | 9 | `c6bf164f126a6afea549d7744fa4eb9c` | https://xianlun.cn/abs/2612.29125v1 | 当日 A 轨 #4；首发；IEEEtran conference 原版式；`^!`/Missing 均 0；Overfull 2（≤6pt）；本地/服务器/线上 MD5 一致；含中文问题旁注（reply 待回信补） |
 
 ## 站点事实（2026-12-09 实测）
 

@@ -1,0 +1,122 @@
+% 中文译版：arXiv:2612.29125v1
+% CuVerFlo: An Agentic Harness for Generating Formally Verified Rust CUDA Kernels
+% 原文许可：CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+% 原作者：Mahadi Hasan, Anamul Hoque Emtiaj, Xiayan Ji, Wenxi Wang
+% 本文件仅译正文文字；\documentclass/宏包/页面尺寸/栏数与原文逐字一致。
+\documentclass[10pt,conference]{IEEEtran}
+
+\usepackage{booktabs}
+\usepackage{amssymb}
+\usepackage{listings}
+\usepackage{xspace}
+\usepackage{url}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{tcolorbox}
+
+\newcommand{\NTasks}{30\xspace}
+\newcommand{\kfloat}{\texttt{kfloat}\xspace}
+\newcommand{\klaunch}{\texttt{klaunch}\xspace}
+\newcommand{\ph}[1]{{[#1]}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\lstset{
+  basicstyle=\ttfamily\scriptsize,
+  columns=fullflexible,
+  keepspaces=true,
+  breaklines=false,
+  aboveskip=2pt,
+  belowskip=0pt,
+  xleftmargin=0pt,
+  escapeinside={(*@}{@*)},
+}
+
+\definecolor{codebg}{HTML}{F6F7F9}
+\definecolor{codeframe}{HTML}{C9CED6}
+\definecolor{codekw}{HTML}{1F4E9E}
+\definecolor{codety}{HTML}{0F6E56}
+\definecolor{codecm}{HTML}{6B7280}
+\definecolor{codeerr}{HTML}{B42318}
+\lstdefinestyle{verus}{
+  basicstyle=\ttfamily\footnotesize,
+  keywords={fn,requires,ensures,let,if,else,axiom,broadcast,proof,spec,pub,open},
+  keywordstyle=\color{codekw}\bfseries,
+  emph={f32,bool,u32}, emphstyle=\color{codety},
+  comment=[l]{//}, commentstyle=\color{codecm}\itshape,
+  backgroundcolor=\color{codebg}, frame=single, rulecolor=\color{codeframe},
+  framesep=4pt, xleftmargin=5pt, xrightmargin=5pt, aboveskip=6pt, belowskip=6pt,
+}
+
+\newenvironment{rqbox}{\begin{tcolorbox}[colback=builtfill, colframe=builtfill, boxrule=0pt,
+  arc=2pt, left=4pt, right=4pt, top=3pt, bottom=3pt, boxsep=0pt]}{\end{tcolorbox}}
+\newcommand{\rqn}[1]{\textcolor{builtline}{\textbf{#1}}}
+\newcommand{\rqanswer}[2]{\begin{rqbox}\setlength{\tabcolsep}{0pt}%
+  \begin{tabular}{@{}p{0.105\columnwidth}L{0.86\columnwidth}@{}}\rqn{#1} & #2\end{tabular}\end{rqbox}}
+
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={CuVerFlo: An Agentic Harness for Generating Formally Verified Rust CUDA Kernels},
+  pdfauthor={Mahadi Hasan, Anamul Hoque Emtiaj, Xiayan Ji, Wenxi Wang},
+}
+
+% ---------------- 中文适配（唯一允许的新增）----------------
+\usepackage{xeCJK}
+\setCJKmainfont{Noto Sans CJK SC}[BoldFont=Noto Sans CJK SC Bold]
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\xeCJKsetup{CJKecglue={\hskip 0.08em plus 0.04em minus 0.02em}}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+\AtBeginDocument{\renewcommand{\refname}{参考文献}\renewcommand{\abstractname}{摘要}}
+% ----------------------------------------------------------
+
+\begin{document}
+
+\title{CuVerFlo：面向形式化验证 Rust CUDA 核函数生成的智能体化工具框架}
+\author{
+\IEEEauthorblockN{Mahadi Hasan}
+\IEEEauthorblockA{\textit{University of Dhaka}\\
+mdmahadi-2019917786@cs.du.ac.bd}
+\and
+\IEEEauthorblockN{Anamul Hoque Emtiaj}
+\IEEEauthorblockA{\textit{BUET}\\
+anamulhoqueemtiaj@gmail.com}
+\and
+\IEEEauthorblockN{Xiayan Ji}
+\IEEEauthorblockA{\textit{University of Pennsylvania}\\
+xjiae@seas.upenn.edu}
+\and
+\IEEEauthorblockN{Wenxi Wang}
+\IEEEauthorblockA{\textit{University of Virginia}\\
+wenxiw@virginia.edu}
+}
+
+\maketitle
+
+\renewcommand{\baselinestretch}{1.30}\selectfont
+
+\input{sections/abstract}
+
+\input{sections/intro}
+\input{sections/background}
+\input{sections/method}
+\input{sections/experiments}
+\input{sections/related_works}
+\input{sections/conclusion}
+
+
+\section*{致谢}
+感谢 Zichen Xie（University of Virginia）对本文早期草稿的反馈。
+感谢 CAIL, University of Dhaka 提供计算资源。
+
+\emph{人工智能使用披露。} 作者在所有章节（包括 \LaTeX、图表）以及工具框架的编码辅助中，使用了 Claude Code~\cite{anthropic2026claudecode} 和 OpenAI
+Codex~\cite{openai2026codex} 作为写作助手。第~\ref{sec:experiments}~节中评测的编码智能体是研究对象，而非写作工具。
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,106 @@
+\documentclass[10pt,conference]{IEEEtran}
+
+\usepackage{booktabs}
+\usepackage{amssymb}
+\usepackage{listings}
+\usepackage{xspace}
+\usepackage{url}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{tcolorbox}
+
+\newcommand{\NTasks}{30\xspace}
+\newcommand{\kfloat}{\texttt{kfloat}\xspace}
+\newcommand{\klaunch}{\texttt{klaunch}\xspace}
+\newcommand{\ph}[1]{{[#1]}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\lstset{
+  basicstyle=\ttfamily\scriptsize,
+  columns=fullflexible,
+  keepspaces=true,
+  breaklines=false,
+  aboveskip=2pt,
+  belowskip=0pt,
+  xleftmargin=0pt,
+  escapeinside={(*@}{@*)},
+}
+
+\definecolor{codebg}{HTML}{F6F7F9}
+\definecolor{codeframe}{HTML}{C9CED6}
+\definecolor{codekw}{HTML}{1F4E9E}
+\definecolor{codety}{HTML}{0F6E56}
+\definecolor{codecm}{HTML}{6B7280}
+\definecolor{codeerr}{HTML}{B42318}
+\lstdefinestyle{verus}{
+  basicstyle=\ttfamily\footnotesize,
+  keywords={fn,requires,ensures,let,if,else,axiom,broadcast,proof,spec,pub,open},
+  keywordstyle=\color{codekw}\bfseries,
+  emph={f32,bool,u32}, emphstyle=\color{codety},
+  comment=[l]{//}, commentstyle=\color{codecm}\itshape,
+  backgroundcolor=\color{codebg}, frame=single, rulecolor=\color{codeframe},
+  framesep=4pt, xleftmargin=5pt, xrightmargin=5pt, aboveskip=6pt, belowskip=6pt,
+}
+
+\newenvironment{rqbox}{\begin{tcolorbox}[colback=builtfill, colframe=builtfill, boxrule=0pt,
+  arc=2pt, left=4pt, right=4pt, top=3pt, bottom=3pt, boxsep=0pt]}{\end{tcolorbox}}
+\newcommand{\rqn}[1]{\textcolor{builtline}{\textbf{#1}}}
+\newcommand{\rqanswer}[2]{\begin{rqbox}\setlength{\tabcolsep}{0pt}%
+  \begin{tabular}{@{}p{0.105\columnwidth}L{0.86\columnwidth}@{}}\rqn{#1} & #2\end{tabular}\end{rqbox}}
+
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={CuVerFlo: An Agentic Harness for Generating Formally Verified Rust CUDA Kernels},
+  pdfauthor={Mahadi Hasan, Anamul Hoque Emtiaj, Xiayan Ji, Wenxi Wang},
+}
+
+\begin{document}
+
+\title{CuVerFlo: An Agentic Harness for Generating Formally Verified Rust CUDA Kernels}
+\author{
+\IEEEauthorblockN{Mahadi Hasan}
+\IEEEauthorblockA{\textit{University of Dhaka}\\
+mdmahadi-2019917786@cs.du.ac.bd}
+\and
+\IEEEauthorblockN{Anamul Hoque Emtiaj}
+\IEEEauthorblockA{\textit{BUET}\\
+anamulhoqueemtiaj@gmail.com}
+\and
+\IEEEauthorblockN{Xiayan Ji}
+\IEEEauthorblockA{\textit{University of Pennsylvania}\\
+xjiae@seas.upenn.edu}
+\and
+\IEEEauthorblockN{Wenxi Wang}
+\IEEEauthorblockA{\textit{University of Virginia}\\
+wenxiw@virginia.edu}
+}
+
+\maketitle
+
+\input{sections/abstract}
+
+\input{sections/intro}
+\input{sections/background}
+\input{sections/method}
+\input{sections/experiments}
+\input{sections/related_works}
+\input{sections/conclusion}
+
+
+\section*{Acknowledgment}
+We thank Zichen Xie (University of Virginia) for feedback on an earlier draft of this paper.
+We thank CAIL, University of Dhaka, for providing computing resources.
+
+\emph{Disclosure of AI use.} The authors used Claude Code~\cite{anthropic2026claudecode} and OpenAI
+Codex~\cite{openai2026codex} as writing assistants in all sections, including \LaTeX, figures and
+tables, and as coding assistants for the harness. The coding agents evaluated in
+Section~\ref{sec:experiments} are the subject of the study, not authoring tools.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}
