@@ -70,9 +70,9 @@ ETA: (实测 2026-12-18 10:27 刷新(T59) · 主窗口 T2=09:52→now + 短窗 T
   执行动作：报告中把 wall>=1790 的题单列一列（标 timeout-budget），从能力结论中剥离（铁律2 infra≠能力）。下一轮是否改 2400s 由用户令决定。 -->
 ```
         PHASE:        Phase 10 · 五组并发评测并行：(A) deepseek-v4-pro SWE-bench 6×500（1213：arm0-4 报告已出；🔴 arm5 qiming 假 patch 删 323 infra resume 重跑中）· (B) qwen/kimi/glm/flash 4 组 SWE-bench 6×500（✅ glm/kimi 全完成出报告；🔴 flash 收口+eval 跑中；qwen arm5 resume 中）· (C) ✅ TB doubao 6×89 首轮已收口(1214) · (D) ✅ TB 2.1 enableBash 修复后重跑已全收口+eval+对照报告(1219)
-         当前动作:    12-20 04:28 例行巡检(无新令)：✅ relay 4104252 ppid=1 健康(单实例)。✅ flash eval 跑中(141679 ppid=1)：arm0-4 全 done（resolved arm0-4=323/307/328/318/337=64.6/61.4/65.6/63.6/67.4%、completed 483/462/482/477/490）、**arm5 qiming eval 推进中(report.json 311/500、resolved 192、infra 0，04:22→04:28 由 250→311 实测 ~10/min，ETA ~04:50)**。✅ 1213 arm5 resume PID 3603033 跑中(431 文件，剩 ~69，偶发 429+TIMEOUT 但推进)。✅ qwen arm5 resume PID 437097 跑中(377 文件，剩 ~123，TIMEOUT 密集串行瓶颈，收口后需 scan --apply 清假 patch)。✅ 6 个 adaptive_429_watcher 全活(ppid=1)。✅ 0 runaway(高 RSS ~60G 全 pretrain py310 别线 PID 3536597，本线无 >50G/>800%cpu)。mem avail ~233G / load ~36(pretrain 为主)。ERROR=0。
-         下一步:    ① flash eval arm5 qiming 继续(剩 ~189 题 ~19min)→6 臂收口后 eval 脚本自动 gen_report(4 部分精简，报告 ETA ~04:50~05:10)。② 1213/qwen arm5 resume 继续，收口后 scan --apply 清假 patch→eval(错峰)。③ 巡检 relay+进度+提防别线 `git add -A`。
-         阻塞:        无硬阻塞。flash eval arm5 qiming 跑中(311/500)；1213 剩 ~69、qwen 剩 ~123 TIMEOUT 密集。
+         当前动作:    12-20 04:33 例行巡检(无新令)：✅ relay 4104252 ppid=1 健康(单实例)。✅ flash eval 跑中(141679 ppid=1)：arm0-4 全 done（resolved 323/307/328/318/337=64.6/61.4/65.6/63.6/67.4% infra=0、completed 483/462/482/477/490）、**arm5 qiming eval 推进中(results.json completed 328/500、resolved 205、infra 3、empty 72、error 100，04:28→04:33 311→328 实测 ~3.4/min，ETA ~05:25)**。✅ 1213 arm5 resume PID 3603033 跑中(431 文件，剩 ~69，偶发 429+TIMEOUT 但推进)。✅ qwen arm5 resume PID 437097 跑中(378 文件，剩 ~122，TIMEOUT 密集串行瓶颈，收口后需 scan --apply 清假 patch)。✅ 6 个 adaptive_429_watcher 全活(ppid=1)。✅ 0 runaway(高 RSS ~60G 全 pretrain py310 别线 PID 3536597，本线无 >50G/>800%cpu)。mem avail ~235G / load ~32。ERROR=0。
+         下一步:    ① flash eval arm5 qiming 继续(剩 ~172 题 ~50min)→6 臂收口后 eval 脚本自动 gen_report(4 部分精简，报告 ETA ~05:25~05:45)。② 1213/qwen arm5 resume 继续，收口后 scan --apply 清假 patch→eval(错峰)。③ 巡检 relay+进度+提防别线 `git add -A`。
+         阻塞:        无硬阻塞。flash eval arm5 qiming 跑中(328/500)；1213 剩 ~69、qwen 剩 ~122 TIMEOUT 密集。
         ERROR_COUNT:  0
 ```
 
