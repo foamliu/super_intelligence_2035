@@ -1,13 +1,12 @@
  WAITING: 0
 
-> 🚀 opencode session 2026-12-20 00:00 · **SWE-bench Mini v4 · 30/50 predict done · 27 eval reports (25 RESOLVED ✅) · instance 30 (sphinx-doc__sphinx-11510) eval 进行中 (PID 59047, etime ~6:30) · 自治编排健康**：
-> **进度**（30/50 predict done · 27 eval reports）：前 28 题同下行 · 10466=804.6s ✅ · sphinx-10673=1800s **FAILED（有 patch=7006B 但未通过测试, timeout）** · 30/50 (sphinx-doc__sphinx-11510) predict 完成 → eval 阶段进行中 (PID 59047 swebench.harness.run_evaluation, 23:54 起, etime ~6:30)。
-> **非 RESOLVED 4 题**：11885=876s NO PATCH（能力限制）· 12262=3.3s NO PATCH（infra 异常：空退出，跑完补跑）· 10435=716.9s FAILED（有 patch=1589B 未通过测试）· 10673=1800s FAILED（有 patch=7006B 未通过测试, timeout）。
-> **当前 resolve rate**：25/29 = 86.2%（含易题偏置 + 1 infra 误判 + 2 sphinx 题失败；后期 sphinx 题会继续拉低）。
-> **健康**：orchestrator PID 3681796（etime ~8h18m）+ python PID 3681813 + server PID 3652757 port 8188 health=ok（64K ctx,1 slot,全优化: ngl27 ncmoe10 + DSpark spec + q8kv + numa + mmap+mlock）· 0 context errors · 全 25 题 Docker eval 通过。编排脚本 `/tmp/opencode/vision_dsv41_swebench_v4.sh` 跑完 50 题自动调 `gen_report.py` 出最终报告。
-> **L2 六集 ✅ 不变**（l2_avg=61.2%）：gsm8k=90 · math=5 · humaneval=71 · mbpp=48 · bbh=94 · mmlu=59（六集 results.json 已核验齐备）。
+> 🚀 opencode session 2026-12-20 00:05 · **SWE-bench Mini v4 · 31/50 in progress · 30 done (26 RESOLVED ✅) · instance 31 (sphinx-doc__sphinx-7590) predict 进行中 (cline PID 67234, etime 3:54) · 自治编排健康**：
+> **进度**（30/50 done · 26 RESOLVED）：instance 30 (sphinx-11510) = 1302.2s RESOLVED ✅ (patch=2999B) → instance 31 (sphinx-7590) predict 进行中。results.json 30 条：26 RESOLVED + 2 FAILED (10435 patch=1589B 未通过 / 10673 patch=7006B timeout) + 2 NO PATCH (11885 能力 / 12262 infra 3.3s 空退出待补跑)。
+> **当前 resolve rate**：26/30 = 86.7%（含易题偏置；后期 sphinx 题会继续拉低）。
+> **健康**：orchestrator PID 3681796 (etime 8h23m) + python PID 3681813 + cline PID 67234 + server PID 3652757 port 8188 health=ok（64K ctx,1 slot,全优化: ngl27 ncmoe10 + DSpark spec + q8kv + numa + mmap+mlock）· 0 context errors。编排脚本 `/tmp/opencode/vision_dsv41_swebench_v4.sh` 跑完 50 题自动调 `gen_report.py` 出最终报告。
+> **L2 六集 ✅ 不变**（l2_avg=61.2%）：gsm8k=90 · math=5 · humaneval=71 · mbpp=48 · bbh=94 · mmlu=59。
 > **吞吐最高（答用户①）**：ggml-org 全优化 = **15.0–15.6 gen tok/s**（vision 现有权限实测，无需 sudo）；ik_llama.cpp = 9.5。
-> **更新**：本轮（00:00）验证全链路健康（server health=ok · L2 六集 results.json 齐备 · orchestrator PID 3681796 运行中 etime 8h18m · instance 30 sphinx-11510 eval 进行中 PID 59047 etime ~6:30）· 30/50 predict done · 27 eval reports 25 RESOLVED ✅ · 20 题剩余 ETA ~05:00 · load~175 · GPU6+7=44GB（llama-server）· GPU4-5=posttrain SFT 100%（不碰）· available RAM ~669GB · MCP 健康 · 全部旧活跃令仍 ✅。**WAITING: 0**。
+> **更新**：本轮（00:05）验证全链路健康 · 30/50 done 26 RESOLVED ✅ · instance 31 predict 进行中 · 19 题剩余 ETA ~04:30 · load~186 · GPU6+7=44GB（llama-server）· GPU4-5=posttrain SFT 100%（不碰）· MCP 健康 · 全部旧活跃令仍 ✅。**WAITING: 0**。
 
 > 📦 12-19 16:0x–22:25 的逐次心跳已归档至 `daily-memories-vision/2026-12-19.md`（session 16:0x–22:25，10+ 条）。MEMORY 仅保留最新一条。
 
