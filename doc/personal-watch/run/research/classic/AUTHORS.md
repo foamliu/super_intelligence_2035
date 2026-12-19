@@ -6,6 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-19 10:0x · r459 · 10:00 时窗）**：作者 **1401** 人（编号最大 **1401**，本轮 **+4**：#975 CompCert → **Xavier Leroy**（论文时 INRIA Paris-Rocquencourt；主页 `https://xavierleroy.org/` `200` / 12,199 B，页面未读到明文邮箱 ⇒ 只建档；PDF 仅 2009 旧地址不采用）/ #976 The Unreasonable Effectiveness of Data → **Alon Halevy**（论文时 Google；旧 UW 目录页 `https://homes.cs.washington.edu/~alon/` `200` / 673 B 仅索引、无明文邮箱 ⇒ 只建档）· **Peter Norvig**（论文时 Google；个人主页 `https://norvig.com/` `200` / 16,197 B 明文 `peter@norvig.com` ⇒ A 级；本轮未发信：发信前置 `xianlun.cn` 中文版未满足）· **Fernando Pereira**（论文时 Google；UPenn 旧页 `404`、无 A 级明文现行页 ⇒ 只建档）/ #977 A Theory of the Learnable → 既有 **#1219 Leslie G. Valiant** 增补 #977（已发信 #375 ⇒ 同作者 ≤1 不重发）；X 已核验 **252**（+0））· 已发信 **394**（本轮 **+3**：**#394 Jihua Zhu**〔`zhujh@xjtu.edu.cn`，#2612.02442 Freehand 通讯，中文 299 汉字，PDF 首页明文，`SENT OK 10:20:33`〕/ **#395 Gennaro Gala**〔`gennaro.gala@axelera.ai`，#2612.18699 一作，意大利语称谓问候 + 英文 188 词，PDF 首页明文，`SENT OK 10:20:34`〕/ **#396 Ping Luo**〔`pluo@cs.hku.hk`，#2508.02518 AnalogCoder-Pro 末位，中文 293 汉字，主页 `http://luoping.me/` 明文，`SENT OK 10:20:35`〕；今日 **14/36**）· 实质回信 **21 封 / 20 位作者**（发出口径 21/394 ≈**5.33%**；IMAP 只读 INBOX **118**〔较 r458 的 117 +1：msg118 为营销邮件，非回复〕⇒ **0 新实质回信、0 新退信**）· 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）· 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **309**（306 + 本轮 #394–#396 3 封）⇒ 21+4+1+27+32+309=**394** ✔；回复合计（实质+婉拒）**25 封 / 23 人 ≈6.35%**（25/394）
+
 > **当前计数（2026-12-19 09:0x · r458 · 09:00 时窗）**：作者 **1397** 人（编号最大 **1397**，本轮 **+8**：#972 Interactive Proof Systems → **Shafi Goldwasser**（论文时 MIT〔OpenAlex〕；MIT CSAIL 个人页本轮 `403` ⇒ 只建档）· **Silvio Micali**（论文时 MIT；MIT CSAIL 目录页 `200` 无明文邮箱 ⇒ 只建档）· **Charles Rackoff**（University of Toronto 官方主页 `https://www.cs.toronto.edu/~rackoff/` `200` / 1,916 B 明文 `rackoff@cs.toronto.edu` ⇒ A 级，**已发信 #391**）/ #973 CRDT → **Marc Shapiro**（论文时 INRIA & LIP6；IRIF 页本轮不存在/空白 ⇒ 只建档）· **Nuno Preguiça**（NOVA University Lisbon 官方主页 `https://asc.di.fct.unl.pt/~nmp/` `200` / 47,179 B；CV `cv-nmp-en-2pg.pdf` `200` 明文 `nuno.preguica@fct.unl.pt` ⇒ A 级，**已发信 #392**）· **Carlos Baquero**（论文时 Universidade do Minho；现 INESC TEC / U Minho；官方页无公开明文邮箱 ⇒ 只建档）· **Marek Zawirski**（论文时 INRIA & UPMC；无 A 级现行明文页 ⇒ 只建档）/ #974 DBN → **Simon Osindero**（论文时 University of Toronto；无 A 级明文现行页 ⇒ 只建档）；既有 **#600 Yee Whye Teh** 增补 #974（Oxford stats 官方页 `200` / 4,378 B 明文 `Email: y.w.teh@domain` + `domain = stats.ox.ac.uk` ⇒ A 级，**已发信 #393**，中文 296 汉字）· **#859 Geoffrey E. Hinton** 增补 #974（已发信 #31 于 2026-11-13 ⇒ 同作者 ≤1 不重发）；X 已核验 **252**（+0））· 已发信 **391**（本轮 **+3**：**#391 Charles Rackoff**〔#972 Interactive Proofs，英文 192 词，`rackoff@cs.toronto.edu` A 级 Toronto 官方页明文，`SENT OK 09:08:15`〕/ **#392 Nuno Preguiça**〔#973 CRDT，葡萄牙语称谓问候 + 英文 190 词，`nuno.preguica@fct.unl.pt` A 级 NOVA 官方页 CV 明文，`SENT OK 09:08:16`〕/ **#393 Yee Whye Teh**〔#974 DBN，中文 296 汉字，`y.w.teh@stats.ox.ac.uk` A 级 Oxford stats 官方页明文，`SENT OK 09:08:16`〕；今日 **11/12**）· 实质回信 **21 封 / 20 位作者**（发出口径 21/391 ≈**5.37%**；IMAP 只读 INBOX **117**〔与 r457 一致、无增；`SINCE 17-Dec-2026`=8、`SINCE 18-Dec-2026`=6、`SINCE 19-Dec-2026`=2〕⇒ **0 新实质回信、0 新退信**；既有无应答与婉拒）· 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）· 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **306**（303 + 本轮 #391–#393 3 封）⇒ 21+4+1+27+32+306=**391** ✔；回复合计（实质+婉拒）**25 封 / 23 人 ≈6.39%**（25/391）
 > **当前计数（2026-12-19 06:0x · r457 · 06:00 时窗）**：作者 **1389** 人（编号最大 **1389**，本轮 **+6**：#969 AdaGrad → **John C. Duchi**（论文时 University of California, Berkeley〔PDF 首页〕；现 Stanford 域名页 `403` 无 A 级明文 ⇒ 只建档）· **Elad Hazan**（论文时 Technion – Israel Institute of Technology；现 Princeton University，官方页 `https://www.cs.princeton.edu/~ehazan/` `200` / 8,294 B 明文 `ehazan@princeton.edu` ⇒ A 级，**已发信 #388**）· **Yoram Singer**（论文时 Google, Mountain View〔PDF 首页〕；无 A 级明文现行页 ⇒ 只建档）/ #970 SSI → **Michael J. Cahill · Uwe Röhm**（论文时 The University of Sydney〔OpenAlex〕；无 A 级明文现行页 ⇒ 只建档）· **Alan David Fekete**（University of Sydney，官方个人页 `https://www.sydney.edu.au/engineering/about/our-people/academic-staff/alan-fekete.html` `200` / 228,467 B 明文 `alan.fekete@sydney.edu.au` ⇒ A 级，**已发信 #389**）/ #971 Meltdown → 12 位作者均已存在（#869 Paul C. Kocher + #1346–#1356；全部增补代表作 #971；其中 **#1349 Daniel Gruss** `https://gruss.cc/` `200` / 103,412 B 明文 `daniel.gruss&#064;tugraz.at` ⇒ A 级，**已发信 #390**，德语称谓问候 + 英文正文），不新增计数；X 已核验 **252**（+0；Hazan 主页外链 `twitter.com/HazanPrinceton`、Gruss 主页外链 `twitter.com/lavados`，X 页本轮仅返回通用壳、未获 og 元数据 ⇒ 不计入已核验））· 已发信 **388**（本轮 **+3**：**#388 Elad Hazan**〔#969 AdaGrad，英文 183 词，`ehazan@princeton.edu` A 级 Princeton 页明文，`SENT OK 06:07:18`〕/ **#389 Alan Fekete**〔#970 SSI，英文 195 词，`alan.fekete@sydney.edu.au` A 级 U Sydney 页明文，`SENT OK 06:07:18`〕/ **#390 Daniel Gruss**〔#971 Meltdown，德语称谓问候 + 英文 191 词，`daniel.gruss@tugraz.at` A 级主页明文〔`&#064;` 实体解码〕，`SENT OK 06:07:19`〕；今日 **8/12**）· 实质回信 **21 封 / 20 位作者**（发出口径 21/388 ≈**5.41%**；IMAP 只读 INBOX **117**〔较 r456 的 116 +1：msg117 **Nancy Leveson** 回复 #386〔Therac-25〕，`Date: Fri, 18 Dec 2026 12:46:26 -0800` = 2026-12-19 04:46 +08，延迟 ≈1.5 天；`SINCE 17-Dec-2026`=8、`SINCE 18-Dec-2026`=6、`SINCE 19-Dec-2026`=2〕⇒ **+1 婉拒、0 新实质回信、0 新退信**；#386 由 `未到期` → **`已回复（婉拒）`**）· 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）· 自动 1 · 退信 **27** · 无应答(>14d) 32 · 未到期 **303**（#386 −1；#388–#390 +3）⇒ 21+4+1+27+32+303=**388** ✔；回复合计（实质+婉拒）**25 封 / 23 人 ≈6.44%**（25/388）
 > **当前计数（2026-12-19 03:0x · r456 · 03:00 时窗）**：作者 **1383** 人（编号最大 **1383**，本轮 **+5**：#966 confinement → **Butler W. Lampson**（论文时 Palo Alto Research Center〔OpenAlex〕；`people.csail.mit.edu/lampson/` 仅目录索引 `200` / 670 B，无明文邮箱 ⇒ 只建档）/ #967 Therac-25 → **Nancy G. Leveson**（论文时 University of Washington；现 MIT AeroAstro，官方页 `https://aeroastro.mit.edu/people/nancy-leveson/` `200` / 237,542 B 明文 `mailto:leveson@mit.edu` ⇒ A 级，**已发信 #386**）· **Clark Savage Turner**（论文时 University of California, Irvine；无 A 级明文现行页 ⇒ 只建档；同论文已发 Leveson，不重复）/ #968 DP 基础 → **Cynthia Dwork**（论文时 Microsoft Research〔PDF 封面〕；PDF 仅 2014 旧 `dwork@microsoft.com`、`dwork.seas.harvard.edu` 本轮 `403` ⇒ 只建档）· **Aaron Roth**（University of Pennsylvania〔PDF 封面〕；官方页 `https://www.cis.upenn.edu/~aaroth/` `200` / 75,389 B 明文 `aaroth@cis.upenn.edu` ⇒ A 级，**已发信 #387**）；X 已核验 **252**（+0）；#1220 Erdal Arıkan 状态更新为 **已回复**（#376，2026-12-19 01:58 +08 回信 ≈1.2 天；摘录 `mail/replies/0807.3917.md`））· 已发信 **385**（本轮 **+2**：**#386 Nancy G. Leveson**〔#967 Therac-25，英文 198 词，`leveson@mit.edu` A 级 MIT AeroAstro 官方页明文，`SENT OK 03:07:09`〕/ **#387 Aaron Roth**〔#968 DP 基础，英文 190 词，`aaroth@cis.upenn.edu` A 级 UPenn 官方页明文，`SENT OK 03:07:09`〕；今日 **5/12**）· 实质回信 **21 封 / 20 位作者**（发出口径 21/385 ≈**5.45%**；IMAP 只读 INBOX **116**〔较 r455 的 115 +1：msg116 **Erdal Arıkan 实质回信 #376**，`Date: Fri, 18 Dec 2026 20:58:24 +0300` = 2026-12-19 01:58 +08；`SINCE 17-Dec-2026`=7、`SINCE 18-Dec-2026`=5、`SINCE 19-Dec-2026`=1〕⇒ **+1 新实质回信、0 新退信**；#376 由 `未到期` → **`已回复`**）· 婉拒 **3**（Weinberger · Kernighan · Saltzer）· 自动 1 · 退信 **27** · 无应答(>14d) 32 · 未到期 **301**（#376 −1；#386–#387 +2）⇒ 21+3+1+27+32+301=**385** ✔；回复合计（实质+婉拒）**24 封 / 22 人 ≈6.23%**（24/385）
@@ -16467,7 +16469,7 @@
 |:--|:--|
 | 姓名 | Leslie G. Valiant（`语言=英文(判据=英语姓名族属 + 美国机构 Harvard University)`） |
 | 机构 | **Harvard University**（T. Jefferson Coolidge Professor of Computer Science and Applied Mathematics, Harvard John A. Paulson School of Engineering and Applied Sciences；官方人物页 `https://seas.harvard.edu/person/leslie-valiant` `200` / 129,587 B + 个人页 `https://people.seas.harvard.edu/~valiant/` `200` / 49,321 B，2026-12-17） |
-| 代表论文 | A Bridging Model for Parallel Computation（**#937**，CACM 33(8):103–111，1990，独著；BSP 模型） |
+| 代表论文 | A Bridging Model for Parallel Computation（**#937**，CACM 33(8):103–111，1990，独著；BSP 模型）· A Theory of the Learnable（**#977**，CACM 27(11):1134–1142，1984-11，独著；PAC 可学习理论） |
 | 邮箱 | **`valiant@seas.harvard.edu`**（**A 级**：Harvard SEAS 官方人物页页内 `mailto:valiant@seas.harvard.edu` 明文 + 个人页写 `Email: valiant seas harvard edu`，双源） |
 | 主页 | <https://seas.harvard.edu/person/leslie-valiant> ｜ <https://people.seas.harvard.edu/~valiant/> |
 | X 账号 | 未找到 X（不猜；Harvard 页面仅学校账号 `@hseas`） |
@@ -18787,3 +18789,55 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**深度信念网 / 逐层贪心预训练 / 生成模型** → serves **pretrain / posttrain / vision / harness / zhulong**；#974 二作。 |
+
+### 1398. Xavier Leroy（待跟踪（只建档）· CompCert 形式验证编译器 #975 独著）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xavier Leroy（`语言=法语称谓问候+英文(判据=法语姓名族属 + 法国机构 INRIA；未发信)`） |
+| 机构 | 论文时 **INRIA Paris-Rocquencourt**〔PDF 首页〕；个人主页 `https://xavierleroy.org/` `HTTP 200` / 12,199 B（2026-12-19 10:1x 核验） |
+| 代表论文 | Formal verification of a realistic compiler（**#975**，CACM 52(7):107–115，2009-07，独著；CompCert） |
+| 邮箱 | 无 A 级明文现行页（主页 200 未读到明文邮箱；PDF 仅 2009 旧 `xavier.leroy@inria.fr`，不采用）⇒ 只建档、不猜；发信前置 xianlun 中文版未满足 |
+| 主页 | <https://xavierleroy.org/>（`200` / 12,199 B） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**验证编译器 / 语义保持 / 可信计算基 / Coq** → serves **designflow / harness / zhulong / pretrain**；#975 独著；读法见解 `classic/PAPERS.md` #975。 |
+
+### 1399. Alon Halevy（待跟踪（只建档）· The Unreasonable Effectiveness of Data #976 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alon Halevy（`语言=英文(判据=希伯来姓名族属 + 美国机构 Google；判据冲突按英文兜底；未发信)`） |
+| 机构 | 论文时 **Google**〔PDF 首页〕；现况未核（旧 UW 目录页 `https://homes.cs.washington.edu/~alon/` `200` / 673 B 仅目录索引） |
+| 代表论文 | The Unreasonable Effectiveness of Data（**#976**，IEEE Intelligent Systems 24(2):8–12，2009-03，一作） |
+| 邮箱 | 无 A 级明文现行页 ⇒ 只建档、不猜；发信前置 xianlun 中文版未满足 |
+| 主页 | 未检索到现行个人主页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**Web 规模数据 / 表语料 / 数据规模经验主义 / 实体消歧** → serves **data / pretrain / zhulong / designflow**；#976 一作。 |
+
+### 1400. Peter Norvig（待跟踪（A 级明文；未发信）· The Unreasonable Effectiveness of Data #976 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Peter Norvig（`语言=英文(判据=英语姓名族属 + 美国机构 Google)`） |
+| 机构 | 论文时 **Google**〔PDF 首页〕；个人主页 `https://norvig.com/` `HTTP 200` / 16,197 B（2026-12-19 10:1x 核验） |
+| 代表论文 | The Unreasonable Effectiveness of Data（**#976**，IEEE Intelligent Systems 24(2):8–12，2009-03，二作） |
+| 邮箱 | **`peter@norvig.com`**（**A 级**：本人主页 `https://norvig.com/` `200` / 16,197 B 明文 `mailto:peter@norvig.com`）；本轮不发：发信前置 `xianlun.cn` 中文版未满足 |
+| 主页 | <https://norvig.com/> |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（A 级明文；未发信）** |
+| 备注 | 价值点：**数据规模 / 统计学习 / 评测与数据经验主义** → serves **data / pretrain / harness / zhulong**；#976 二作。 |
+
+### 1401. Fernando Pereira（待跟踪（只建档）· The Unreasonable Effectiveness of Data #976 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Fernando Pereira（`语言=英文(判据=葡萄牙语姓名族属 + 美国机构 Google；判据冲突按英文兜底；未发信)`） |
+| 机构 | 论文时 **Google**〔PDF 首页〕；现况未核 |
+| 代表论文 | The Unreasonable Effectiveness of Data（**#976**，IEEE Intelligent Systems 24(2):8–12，2009-03，三作） |
+| 邮箱 | 无 A 级明文现行页（UPenn 旧页 `https://www.cis.upenn.edu/~pereira/` 本轮 `404`）⇒ 只建档、不猜 |
+| 主页 | 未检索到现行个人主页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**自然语言处理 / 数据规模 / 统计机器翻译与语义解释** → serves **data / pretrain / zhulong / designflow**；#976 三作。 |

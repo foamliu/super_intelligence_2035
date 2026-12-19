@@ -359,3 +359,10 @@
 - IMAP 只读复核：`IMAP4_SSL('imap.yeah.net',993)` + `~/.hr_smtp`（未打印）+ `select readonly` + `BODY.PEEK`；INBOX **117**（与 r458 一致、无增；`SINCE 17-Dec-2026`=8、`SINCE 18-Dec-2026`=6、`SINCE 19-Dec-2026`=2 均已知〔msg116 Arıkan 实质回信已记；msg117 Leveson 婉拒已记；msg113 Saltzer 婉拒、msg114 Medium 营销、msg115 Ultralytics 营销〕）⇒ **0 新实质回信、0 新退信**。
 - 补偿轮 0 变更，不重复发信；发信仍 **391**（今日 11 封，新上限 36/天）；累计（391）：实质回信 **21 封 / 20 人 ≈5.37%** + 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）→ 回复合计 **25 封 / 23 人 ≈6.39%**（25/391）；退信 27、无应答(>14d) 32、未到期 **306** ⇒ 21+4+1+27+32+306=391 ✔。
 - 本轮无新增摘录文件。
+
+## r459 增量（2026-12-19 10:0x · 10:00 时窗 · 回信 0 新 · 发信 +3 → 394）
+
+- IMAP 只读复核：`IMAP4_SSL('imap.yeah.net',993)` + `~/.hr_smtp`（未打印）+ `select readonly` + `BODY.PEEK`；INBOX **118**（较 r458 的 117 +1：`[118]` 为营销邮件「用 ChatGPT 玩转照片的 4」，非回复；`SINCE 17-Dec-2026`=9、`SINCE 18-Dec-2026`=7、`SINCE 19-Dec-2026`=3 均已知/营销）⇒ **0 新实质回信、0 新婉拒、0 新退信**。
+- 发信 +3 → **394**（今日 14/36，新上限 36/天）：#394 Jihua Zhu（中文 299 汉字，`zhujh@xjtu.edu.cn`，`SENT OK 10:20:33`）/ #395 Gennaro Gala（意大利语称谓问候 + 英文 188 词，`gennaro.gala@axelera.ai`，`SENT OK 10:20:34`）/ #396 Ping Luo（中文 293 汉字，`pluo@cs.hku.hk`，`SENT OK 10:20:35`）；三篇均先核 xianlun 中文版 200 且 `DO_NOT_EMAIL.md` 0 命中。
+- 累计（394）：实质回信 **21 封 / 20 人 ≈5.33%** + 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）→ 回复合计 **25 封 / 23 人 ≈6.35%**（25/394）；退信 27、无应答(>14d) 32、未到期 **309** ⇒ 21+4+1+27+32+309=394 ✔。
+- 本轮无新增摘录文件。
