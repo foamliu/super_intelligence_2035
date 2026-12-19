@@ -1,12 +1,12 @@
  WAITING: 0
 
-> 🚀 opencode session 2026-12-20 03:57 · **SWE-bench Mini v4 · 39/50 evaluated · 31 RESOLVED ✅ · instance 40 (sphinx-8548) predict 中 · 自治编排健康 · finalization monitor PID 383045（已加 8475 补跑）**：
-> **进度**（39/50 evaluated · 31 RESOLVED）：31 resolved + 4 FAILED（sphinx-10435/10673/7985/8269 能力）+ 4 NO_PATCH（django-11885 能力 / django-12262 infra 3.3s / sphinx-7590 timeout 能力 / sphinx-8475 infra 3.3s）。instance 40 (sphinx-8548) predict 中（03:47 起跑）。
-> **健康**：orchestrator PID 3681796 (12h14m) + server PID 3652757 (12h40m) port 8188 health=ok（64K ctx,1 slot,ngl27 ncmoe10 + DSpark spec + q8kv + numa + mmap+mlock）· 0 context errors · DSpark spec decoding 工作正常。
+> 🚀 opencode session 2026-12-20 04:11 · **SWE-bench Mini v4 · 39/50 evaluated · 31 RESOLVED ✅ · instance 40 (sphinx-8548) predict 中（~24min）· 自治编排健康 · finalization monitor PID 383045 等待中**：
+> **进度**（39/50 evaluated · 31 RESOLVED）：31 resolved + 4 FAILED（sphinx-10435/10673/7985/8269 能力）+ 4 NO_PATCH（django-11885 能力 / django-12262 infra 3.3s / sphinx-7590 timeout 能力 / sphinx-8475 infra 3.3s）。instance 40 (sphinx-8548) predict 中（03:47 起跑，~24min）。
+> **健康**：orchestrator PID 3681796 (12h29m) + server PID 3652757 (12h55m) port 8188 health=ok（64K ctx,1 slot,ngl27 ncmoe10 + DSpark spec + q8kv + numa + mmap+mlock）· 0 context errors · DSpark spec decoding 工作正常。
 > **finalization monitor**（PID 383045, `/tmp/opencode/vision_swebench_finalize.sh`）：等 orchestrator 结束 → 补跑 12262+8475（两个 3.3s infra 空退出）→ 重生报告 → anti-cheat 扫描 → 打印最终汇总。
 > **L2 六集 ✅ 已验证**（l2_avg=61.2%）：gsm8k=90 · math=5 · humaneval=71 · mbpp=48 · bbh=94 · mmlu=59。
 > **吞吐最高（答用户①）**：ggml-org 全优化 = **15.0–15.6 gen tok/s**（vision 现有权限实测，无需 sudo）；ik_llama.cpp = 9.5。
-> **更新**：本轮（03:57）summary 已更新（39/50, 31 resolved, 2 infra）· 11 题剩余 ETA ~08:00-09:00 · load~186 · GPU6+7=88GB · GPU4-5=posttrain SFT 100%（不碰）· RAM 664GB avail · MCP 健康 · 全部旧活跃令仍 ✅。**WAITING: 0**。
+> **更新**：本轮（04:11）无新完成题 · 11 题剩余 ETA ~08:00-09:00 · load~191 · GPU6+7=88GB · GPU4-5=posttrain SFT 100%（不碰）· RAM 664GB avail · MCP 健康 · 全部旧活跃令仍 ✅。**WAITING: 0**。
 
 > 📦 12-19 16:0x–22:25 的逐次心跳已归档至 `daily-memories-vision/2026-12-19.md`（session 16:0x–22:25，10+ 条）。MEMORY 仅保留最新一条。
 
