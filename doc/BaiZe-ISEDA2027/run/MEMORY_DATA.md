@@ -39,6 +39,8 @@
 
 WAITING: 0
 
+> ✅ **第838轮 · 例行巡检（2026-12-19 09:0x · S2 ckpt 534000 next 536k；状态无变化）**：① ops relay v2 PID 693857 ppid=1 健康（`ops_relay_v2.sh` 单实例）② S2 训练健康（`.12` `pretrain_launcher.py` ×42 活，latest ckpt `iter_0534000`）③ 1-bit UD-IQ1_S 完好·0 `.incomplete`（du=217G，5 shard）④ inbox mtime Dec12 08:55 未变、无 data 新令（.last_run_id.12=366）⑤ S3 分词 0 实际进程仍暂停（等 S2 完成 ~2027-01-03）⑥ disk /nas_inference 40% /nas_user 81% /nas_train 90% ⑦ git HEAD==origin/main（01781c2eaa，0 ahead/0 behind），data 线文件无脏，共享树他线在途改动（posttrain/vision/harness/l2_eval，不碰）。12-19 调研令已交付（R827+R828）。**设 WAITING:0**。
+
 > ✅ **第837轮 · 例行巡检（2026-12-19 08:5x · S2 ckpt 534000 next 536k；状态无变化）**：① ops relay v2 PID 693857 ppid=1 健康（`ops_relay_v2.sh` 单实例）② S2 训练健康（`.12` `pretrain_launcher.py` ×42 活，latest ckpt `iter_0534000`）③ 1-bit UD-IQ1_S 完好·0 `.incomplete`（du=217G，5 shard）④ inbox mtime Dec12 08:55 未变、无 data 新令（.last_run_id.12=366）⑤ S3 分词 0 实际进程仍暂停（等 S2 完成 ~2027-01-03）⑥ disk /nas_inference 40% /nas_user 81% /nas_train 90% ⑦ git HEAD==origin/main（93d1e6cb30，0 ahead/0 behind），data 线文件无脏，共享树他线在途改动（posttrain/vision/harness/l2_eval，不碰）。12-19 调研令已交付（R827+R828）。**设 WAITING:0**。
 
 > ✅ **第836轮 · 例行巡检（2026-12-19 08:5x · S2 iter~534930 / ckpt 534000 next 536k；状态无变化）**：① ops relay v2 PID 693857 ppid=1 健康（`ops_relay_v2.sh` 单实例）② S2 训练健康（`.12` `pretrain_launcher.py` ×43 活，latest ckpt `iter_0534000`）③ 1-bit UD-IQ1_S 完好·0 `.incomplete`（du=217G）④ inbox mtime Dec12 08:55 未变、无 data 新令（.last_run_id.12=366）⑤ S3 分词 0 实际进程仍暂停（等 S2 完成 ~2027-01-03）⑥ disk /nas_inference 40% /nas_user 81% /nas_train 90% ⑦ git HEAD==origin/main（0 ahead/0 behind），data 线文件无脏，共享树他线在途改动（posttrain/vision/harness/l2_eval，不碰）。12-19 调研令已交付（R827+R828）。**设 WAITING:0**。
