@@ -1,5 +1,12 @@
  WAITING: 0
 
+> 🚀 opencode session 2026-12-19 16:2x · **SWE-bench Mini v4 · 2/50 RESOLVED ✅ · instance 3/50 patch 已生成，Docker eval 进行中**：
+> **进度**：instance 1/50 (django__django-11790) RESOLVED ✅ (783s, 1875B) · instance 2/50 (django__django-11815) RESOLVED ✅ (808s, 5365B, Enum migration bug) · instance 3/50 (django__django-11848, parse_http_date 2-digit year RFC 7231) cline 已完成 patch（3381B, 16:23 完成 ~11min）→ Docker eval（sandbox-2s6hccst 容器）进行中。
+> **健康**：orchestrator PID 3681796 + python PID 3681813（etime ~42min）+ server PID 3652757 port 8188 health=ok（64K ctx, 1 slot, 全优化配置）· 0 context errors。
+> **L2 六集 ✅ 不变**（l2_avg=61.2%）：gsm8k=90% · math=5% · humaneval=71% · mbpp=48% · bbh=94% · mmlu=59%。
+> **吞吐最高（答用户①）**：ggml-org 全优化 = **15.0–15.6 gen tok/s**（vision 现有权限实测，无需 sudo）；ik_llama.cpp = 9.5。
+> **环境**：load ~181 · GPU6+7=44GB（llama-server）· GPU5=posttrain SFT 100%（不碰）· available RAM ~675GB · MCP 健康 ✅。ETA ~10h（已 2/50 done @ ~42min，剩余 48 × ~13min）。全部旧活跃令仍 ✅。**WAITING: 0**。
+
 > 🚀 opencode session 2026-12-19 16:1x · **SWE-bench Mini v4 · 2/50 RESOLVED ✅ · instance 3/50 进行中**：
 > **进度**：instance 1/50 (django__django-11790) RESOLVED ✅ (783s, 1875B) · instance 2/50 (django__django-11815) RESOLVED ✅ (808s, 5365B, Enum migration bug) · instance 3/50 (django__django-11848, parse_http_date 2-digit year) cline 刚启动（16:12, PID 3715726）。
 > **健康**：orchestrator PID 3681796（30min）+ server PID 3652757 port 8188 health=ok（64K ctx, 1 slot, 全优化配置）· 0 context errors · messages.json 在控。
