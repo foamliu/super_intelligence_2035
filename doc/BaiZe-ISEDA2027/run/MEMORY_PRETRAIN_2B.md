@@ -6,6 +6,8 @@
 
 > **WAITING: 0**
 
+> 📋 **心跳（23:4x·12-19·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——TB `lm loss` 末点 **iter 541470/700000**（loss 1.5884·WSD lr 1e-3·0 skip/0 nan）。ckpt **540000 ✅**（iter_0540000 + hf_iter_540000·下个 542000）。**L1 540k ✅ Avg=60.50%**·**L2 540k math 跑中**。**16 GPU 全活**（.12 8×100%/~75G）。进程全活：torchrun rank0 2003902(.12=node_rank0·blockwise FP8·flash)·relay v2 **693857 ppid=1**(ops_relay_v2.sh, etime 3d4h)·data loop **2712290 ppid=2712276**(deepseek✅ 跑 CPU 微调工具调研, 已交付)·L1 autoq 1288663·L2 autoq 2611414。**12-16 令三件套已闭环**：我 OPENCODE_MODEL=deepseek-v4-pro-cloud ✅·data OPENCODE_MODEL 已是 deepseek-v4-pro-cloud ✅·relay v2 健康 push 正常 ✅。inbox mtime 12-12 08:55 未变·**无新令**。git 0 ahead/0 behind·无 index.lock/MERGE/rebase·`git ls-files -u` 空。
+
 > 📋 **心跳（23:3x·12-19·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——worker 末行 flush **iter 541280/700000 @23:08:26**（lm loss 1.483·grad 0.080·lr 1e-3 WSD·0 skip·0 nan·~7.9–8.7s/iter；实估 ~541400）。ckpt **540000 ✅**（iter_0540000 + hf_iter_540000·下个 542000 ~00:50）。**L1 540k ✅ Avg=60.50%**·**L2 540k gsm8k 3.0% ✅ → math 跑中 70/100 acc≈2.9%**（与历史 math≈3–7% 一致）。**16 GPU 全活**：.12 8×84–100%/~75G + .29 8×94–100%/~75G。进程全活：train.sh 1987411·torchrun rank0 2003902(.12=node_rank0·blockwise FP8·flash)·.29 ssh 1995247(node_rank1)·relay v2 693857 ppid=1(ops_relay_v2.sh)·data loop 520833 ppid=1(deepseek✅ 跑 12-19 CPU 微调工具调研)·L1 autoq 1288663(睡等 550k)·L2 autoq 2611414。inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**。git behind=1(仅 data 线 MEMORY_DATA.md commit 8e32def66e)/ahead=0·无 index.lock/MERGE/rebase·共享 index 空(staged=0)·commit 用 worktree 隔离收窄本线白名单。
 
 > 📦 22:00~22:16 12-19 四连心跳已归档（例行巡检·无新令·训练 540k 健康·ckpt 540000✅·L1 540k 60.50%·L2 540k gsm8k 跑中 1.2%→2.2%·relay v2/data loop deepseek/L1+L2 autoq 均健康·12-16 令三件套闭环）→ daily-memories/2026-12-19.md
