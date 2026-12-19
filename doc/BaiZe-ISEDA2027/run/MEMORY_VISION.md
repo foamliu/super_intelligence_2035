@@ -1,11 +1,11 @@
  WAITING: 0
 
-> 🚀 opencode session 2026-12-20 00:37 · **SWE-bench Mini v4 · 31/50 done (26 RESOLVED ✅) · instance 32 (sphinx-doc__sphinx-7748) predict 进行中 (cline PID 99832, etime ~5min) · 自治编排健康**：
-> **进度**（31/50 done · 26 RESOLVED）：results.json 31 条：26 resolved + 5 not resolved（11885 no_patch 875s 可能 infra / 12262 no_patch 3.3s **infra** 待补跑 / 10435 failed patch=1589B 能力 / 10673 failed timeout 能力 / 7590 no_patch timeout 能力）。当前 resolve rate 26/31 = 83.9%（含易题偏置；后期 sphinx 题继续拉低中）。
-> **健康**：orchestrator PID 3681796 (etime 8h53m) + cline PID 99832 (etime ~5min, active) + server PID 3652757 (etime 9h19m) port 8188 health=ok（64K ctx,1 slot,全优化: ngl27 ncmoe10 + DSpark spec + q8kv + numa + mmap+mlock）· 0 context errors。编排脚本 `/tmp/opencode/vision_dsv41_swebench_v4.sh` 跑完 50 题自动调 `gen_report.py` 出最终报告。
+> 🚀 opencode session 2026-12-20 00:56 · **SWE-bench Mini v4 · 31/50 done (26 RESOLVED ✅) · instance 32 (sphinx-doc__sphinx-7748) predict 进行中 (cline PID 99832, etime 24min) · 自治编排健康**：
+> **进度**（31/50 done · 26 RESOLVED）：26 resolved + 5 not resolved（11885 no_patch 875s 可能 infra / 12262 no_patch 3.3s **infra** 待补跑 / 10435 failed patch=1589B 能力 / 10673 failed timeout 能力 / 7590 no_patch timeout 能力）。当前 resolve rate 26/31 = 83.9%（含易题偏置；后期 sphinx 题继续拉低中）。
+> **健康**：orchestrator PID 3681796 (etime 9h14m) + cline PID 99832 (etime 24min, state SNl active) + server PID 3652757 (etime 5d16h) port 8188 health=ok（64K ctx,1 slot,全优化: ngl27 ncmoe10 + DSpark spec + q8kv + numa + mmap+mlock）· 0 context errors。编排脚本 `/tmp/opencode/vision_dsv41_swebench_v4.sh` 跑完 50 题自动调 `gen_report.py` 出最终报告。
 > **L2 六集 ✅ 不变**（l2_avg=61.2%）：gsm8k=90 · math=5 · humaneval=71 · mbpp=48 · bbh=94 · mmlu=59。
 > **吞吐最高（答用户①）**：ggml-org 全优化 = **15.0–15.6 gen tok/s**（vision 现有权限实测，无需 sudo）；ik_llama.cpp = 9.5。
-> **更新**：本轮（00:37）验证全链路健康 · 31/50 done 26 RESOLVED ✅ · instance 32 活跃 · 19 题剩余 ETA ~05:00-10:00 · load~200 · GPU6+7=44GB（llama-server）· GPU4-5=posttrain SFT 98-100%（不碰）· RAM 668GB avail · MCP 健康 · 全部旧活跃令仍 ✅。**WAITING: 0**。
+> **更新**：本轮（00:56）验证全链路健康 · 31/50 done 26 RESOLVED ✅ · instance 32 活跃 · 19 题剩余 ETA ~06:00-09:00 · load~200 · GPU6+7=44GB（llama-server）· GPU4-5=posttrain SFT 100%（不碰）· RAM 668GB avail · MCP 健康 · 全部旧活跃令仍 ✅。**WAITING: 0**。
 
 > 📦 12-19 16:0x–22:25 的逐次心跳已归档至 `daily-memories-vision/2026-12-19.md`（session 16:0x–22:25，10+ 条）。MEMORY 仅保留最新一条。
 
