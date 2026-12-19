@@ -6,7 +6,7 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（20:28·12-19·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——master log **20:28 活跃**（Step 7.78–8.52s·851–932 TFLOP/s/GPU）·**0 NaN**（尾 4000 行 nan|inf=0）·**ckpt 540000 ✅ 落盘**（latest_checkpointed_iteration.txt=540000·20:16 successfully saved·下个 542000）·save-interval 2000。进程全活：train.sh s1 **1987411** ppid=1 etime 12d15h·torchrun rank0 **2003902** ppid=1987411（.12=node_rank0·master 10.239.2.12·blockwise FP8·flash·9src/120shard）·.29 worker ssh **1995247**（node_rank1）·relay v2 **693857** ppid=1 etime 3d（ops_relay_v2.sh·state=.last_run_id.12=366）·data loop **520833** ppid=1 etime 2d8h（deepseek-v4-pro-cloud✅）·L1 autoq **1288663**（540k GGUF 转换 DONE→eval 跑中）·L2 autoq **2611414**（540k HF transformers eval 跑中 GSM8K）。L1/L2 最近：510k **60.62/20.67**·520k **59.50/21.83**·530k **59.50/18.67**。git HEAD==origin/main==38335d51c5（behind=0/ahead=0）·无 index.lock/MERGE_HEAD/rebase-merge（3 个 stale index.stash.*.lock·无害）·未提交改动均他线（不碰）。inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**。
+> 📋 **心跳（20:33·12-19·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——master log **20:33 活跃**（Step 7.77–8.52s·851–933 TFLOP/s/GPU）·**0 NaN**（尾 4000 行 nan|inf=0）·**ckpt 540000 ✅ 落盘**（checkpoints/latest_checkpointed_iteration.txt=540000·20:16 successfully saved·下个 542000）·save-interval 2000。进程全活：train.sh s1 **1987411** ppid=1 etime 12d15h·torchrun rank0 **2003902** ppid=1987411（.12=node_rank0·master 10.239.2.12·blockwise FP8·flash·9src/120shard）·.29 worker ssh **1995247**（node_rank1）·relay v2 **693857** ppid=1 etime 3d（ops_relay_v2.sh·state=.last_run_id.12=366）·data loop **520833** ppid=1 etime 2d8h（deepseek-v4-pro-cloud✅）·L1 autoq **1288663**（540k GGUF 转换 DONE→eval 跑中）·L2 autoq **2611414**（540k HF transformers eval 跑中 GSM8K）。L1/L2 最近：510k **60.62/20.67**·520k **59.50/21.83**·530k **59.50/18.67**。git HEAD==origin/main（behind=0/ahead=0）·无 index.lock/MERGE_HEAD/rebase-merge（3 个 stale index.stash.*.lock·无害）·未提交改动均他线（不碰）。inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**。
 
 > 📦 19:02~20:10 12-19 心跳已归档（14 轮例行巡检·无新令·训练 539k→540k 健康·ckpt 540000✅20:16落盘·relay v2/data loop deepseek/L1+L2 autoq 均健康·12-16 令三件套闭环）→ daily-memories/2026-12-19.md
 
@@ -78,8 +78,8 @@
 
 > 📋 **#5300 心跳（13:24·12-07）· ✅ S1/S2 重叠.npy文档级实测任务闭合** · 实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · 逐类web 1.14%/code 0.07%/math 18.51% · vs #4221旧52.16%→降幅48.0pp · **交付**：reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html(22KB) + pretrain/measure_s1s2_overlap_npy.py
 
-## 进度快照（#540000 · 2026-12-19 20:28）· WAITING=0
-**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter≈540090/700000 · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash·WSD lr=1e-3·0NaN·0skip · **ckpt=540000(✅20:16落盘·latest_checkpointed_iteration.txt=540000·hf_iter_540000✅)** · next=542000(~00:4x) · next eval=540k(L1+L2 autoqueue 跑中)
+## 进度快照（#540000 · 2026-12-19 20:33）· WAITING=0
+**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter≈540130/700000 · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash·WSD lr=1e-3·0NaN·0skip · **ckpt=540000(✅20:16落盘·latest_checkpointed_iteration.txt=540000·hf_iter_540000✅)** · next=542000(~00:4x) · next eval=540k(L1+L2 autoqueue 跑中)
 **S1/S2 重叠 .npy 实测**：**✅ 已闭合(#5300·12-07令)** · .npy文档级实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · vs #4221旧52.2%降幅48.0pp/92.0%相对 · 交付: reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html
 **ETA（口径定稿 2026-12-07 用户令）**：≈ **2027-01-03** · 剩余 ~160,000 step × 7.9 s ≈ 14.6 天 · 旧口径 `2026-12-25` 作废
 
