@@ -183,6 +183,9 @@
    命中 -> **该人（任何邮箱 / 任何论文 / 任何机构）一律不发**。
 4. **实质回信的作者 -> 确保其论文已翻译成中文版并上传 `http://xianlun.cn/`**
    （站点 identifier 用 arXiv 编号，如 `2612.27211v1`；翻译/上 Traditional 流程见 `doc/xianlun_papers/` 台账 `LEDGER.md` ＋ `doc/xianlun_papers/site_patch_2026-12-19/README.md`）。
+4.5 🆕 **发请教邮件之前，先确保该论文已翻译上传到 `http://xianlun.cn/`**（2026-12-19 用户令）：
+   - 查：`curl -s -o /dev/null -w "%{http_code}" http://xianlun.cn/abs/<arXiv>v1` → 200 即已上传；否则**先翻译并上传**（流程见 `doc/xianlun_papers/1710.10903/NOTES_ZH.md`、站点补丁 `doc/xianlun_papers/site_patch_2026-12-19/README.md`）。
+   - ⚠️ **无中文版就不发信**（宁可等下一篇）。详情见 `RESEARCH_MAIL_SPEC.md` §4「发信前置」。
 5. **把中文的问题与回复（可适当整理/简化）以折叠旁注置于正文右侧**：
    **摘要页** `http://xianlun.cn/abs/<identifier>` 的**右栏「讨论」**（在「本页操作」下、「同分类最新」上）已显示折叠面板（`kind=question` → 标题「问题」+ bullet；`kind=reply` → 「作者回复（姓名，机构）」）。⚠️ `/pdf/<identifier>` 保持**直接返回 PDF**（勿改）。
    写入方法：向站点 DB `wenyuan.sqlite3` 的 **`paper_notes`** 表插行（`identifier, kind='question'|'reply', lang='zh', anchor, title, body, author, source, sort_order`）—— 见 `site_patch_2026-12-19/README.md`。

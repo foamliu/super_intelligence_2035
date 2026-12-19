@@ -75,6 +75,12 @@
 
 - ❌ **作废**：原「**首 3 封试运行须运维批复后再发**」⇒ **现一律免审直发**。
 - ✅ **保留护栏（不变）**：① **每封发送前草稿必须已入仓**（`research/mail/drafts/<arXiv_ID>.md`）；② **发送后当轮台账 + 心跳照写**（§6）；③ **频率** §3（每轮 ≤3 封 / 同作者 ≤1 / 不群发不催）；④ **红线** §8。
+- 🆕 **发信前置：该论文须已在 xianlun.cn 有中文版**（**2026-12-19 用户令**）：
+  - 发请教信**之前**，先确认目标论文的中文译版已上传到 `http://xianlun.cn/`（站点 identifier = arXiv 编号，如 `http://xianlun.cn/abs/1710.10903v1` 返回 200）。
+  - 查法：`curl -s -o /dev/null -w "%{http_code}" http://xianlun.cn/abs/<arXiv>v1` → 200 即已上传；否则**先翻译上传**（见 `doc/xianlun_papers/` 台账 `LEDGER.md`），**再来发信**。
+  - 翻译上传流程：`doc/xianlun_papers/`（`zh_map.py` + `build_zh.py` + 服务器 xelatex 编译 + `POST /api/v1/papers` 上传，详见 `doc/xianlun_papers/1710.10903/NOTES_ZH.md` 与 `doc/xianlun_papers/site_patch_2026-12-19/README.md`）。
+  - 旁注（可选跟进）：上传后在 `paper_notes` 表写该论文的「问题 + 作者回复」中文旁注（摘要页右栏「讨论」）。
+  - ⚠️ 无中文版的论文**不发信**（宁可等下一篇）。
 
 ---
 

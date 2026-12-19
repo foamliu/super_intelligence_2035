@@ -71,3 +71,13 @@ INSERT INTO paper_notes(identifier,kind,lang,anchor,title,body,author,source,sor
   '① …\n② …\n③ …\n（以上为作者邮件自述，本线未复现。）',
   'Petar Veličković','research/mail/replies/1710.10903.md',20,'…');
 ```
+
+---
+
+## 追加 · 2026-12-19 ICP 备案号（用户令）
+
+- `templates/base.html` 的 `.footer-bottom` 新增：
+  `<a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">沪ICP备2025149826号-2</a>`
+  （包裹在 `<span class="footer-beian">`）。
+- `static/style.css` 新增 `.footer-beian` 样式。
+- 验证：`curl -s http://127.0.0.1:8501/ | grep 沪ICP备` → 命中；首页/摘要页均有。
