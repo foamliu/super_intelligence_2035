@@ -1,5 +1,14 @@
  WAITING: 0
 
+> 🚀 opencode session 2026-12-19 15:1x · **SWE-bench 上下文修复 + 重跑（64K ctx）· L2 ✅ l2_avg=61.2%**：
+> **根因发现**：前 SWE-bench 跑（15:0x session）前 2/50 全 NO PATCH。cline log 显示 `"request (16410 tokens) exceeds the available context size (16384 tokens)"`。旧 server `-c 32768 -np 2` = **16384/slot**，cline 在 ~12 iteration 上下文溢出 → 无 patch。**非能力问题，是 harness 上下文配置问题**。
+> **修复**：kill 旧 server（PID 3338842）→ 新 server `-c 65536 -np 1`（64K/slot, PID 3652757, `/tmp/start_dsv41_server_v2.sh`）→ 清旧 swebench results/sessions → 重跑。
+> **验证**：instance 1/50 iteration 7, ~5448 tokens, **0 context errors**（旧跑在 iteration 12 ~16410 tokens 即溢出）。64K 给 cline 充足 agent 探索空间。
+> **L2 六集 ✅ 不变**（l2_avg=61.2%）：gsm8k=90% · math=5% · humaneval=71% · mbpp=48% · bbh=94% · mmlu=59%。
+> **编排**：`/tmp/opencode/vision_dsv41_swebench_v3.sh` PID 3654224 = swebench(50, cline, workers=1, 64K ctx) → final report。
+> **吞吐最高（答用户①）**：ggml-org 全优化 = **15.0–15.6 gen tok/s**（vision 现有权限实测，无需 sudo）；ik_llama.cpp = 9.5。
+> **环境**：llama-server PID 3652757 port 8188（64K ctx, 1 slot, 全优化配置, mlock failed ulimit 但 mmap 工作）· load ~197 · GPU6+7（llama-server）· GPU4-5=posttrain SFT（不碰）· available RAM ~674GB · MCP 健康 ✅。全部旧活跃令仍 ✅。**WAITING: 0**。
+
 > 🚀 opencode session 2026-12-19 15:0x · **L2 六集全部完成 ✅ (l2_avg=61.2%) · SWE-bench Mini 进行中 (1/50)**：
 > **L2 六集完成**（6/6, limit=100, temp=0, /v1/completions）：gsm8k=**90.0%** ✅ · math=**5.0%** ✅ · humaneval=**71.0%** ✅ · mbpp=**48.0%** ✅ · bbh=**94.0%** ✅ · mmlu=**59.0%** ✅ · **l2_avg = 61.2%**。
 > **gen_report.py 修复**：math 的 task 字段为 `math-500`（非 `math`），导致 gen_report 跳过 math → l2_avg 缺 math。已修（接受 `t` 和 `t-500` 两种 task 值），报告+summary JSON 已重生成（含全部 6 集）。
@@ -73,13 +82,13 @@
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | **DS-V4.1 1-bit L2 六集+SWE-bench Mini 评测进行中** · L2 ✅ (l2_avg=61.2%) · SWE-bench Mini running (1/50) · 吞吐优化已闭合（最高 15.0-15.6 gen t/s） · P0-P14+V3 全闭合 ✅ |
+| PHASE | **SWE-bench Mini 重跑中（64K ctx 修复）** · L2 ✅ (l2_avg=61.2%) · SWE-bench Mini running (1/50, 64K ctx) · 吞吐优化已闭合（最高 15.0-15.6 gen t/s） · P0-P14+V3 全闭合 ✅ |
 | WAITING | 0 |
 | 已完成 | **L2 六集 ✅**：gsm8k=90% · math=5% · humaneval=71% · mbpp=48% · bbh=94% · mmlu=59% · l2_avg=61.2% · **吞吐优化 ✅**：ggml-org 全优化=15.0-15.6 t/s（最高）· ik_llama.cpp=9.5 t/s · **报告 ✅**：report_dsv41_1bit_eval_zh.html + summary JSON · P0-P14+V3 全闭合 · 1-bit 下载 ✅ · CUDA build ✅ · 对照矩阵 ✅ · MCP 健康 ✅ |
-| 当前动作 | SWE-bench Verified Mini (50 题, cline agent, workers=1) running: instance 1/50 (django__django-11790), cline PID 3635605. 编排 PID 3517026. ETA ~7.5h. |
+| 当前动作 | SWE-bench Mini 重跑（64K ctx 修复）：instance 1/50, cline iteration 7, 0 context errors. 编排 PID 3654224. Server PID 3652757 (-c 65536 -np 1). ETA ~4-7h. |
 | 下一步 | ① SWE-bench Mini 跑完后自动重生成 final report（resolved@1 + 逐题表）· ② 反作弊逐题扫 trace · ③ 全部旧活跃令仍 ✅ |
-| 阻塞 | 无硬阻塞。SWE-bench Docker 可用 ✅。load ~197（posttrain SFT GPU4-5），评测可在高 load 下进行但报告标注 load。 |
-| 更新 | **2026-12-19 (15:0x)**：L2 六集全部完成 l2_avg=61.2% · gen_report.py 修复（math task=math-500）· SWE-bench Mini 开始（1/50）· load~197 · MCP 健康 · 全部旧活跃令仍 ✅。 |
+| 阻塞 | 无硬阻塞。旧 16K ctx 溢出已修复（→64K）。mlock failed ulimit 但 mmap 工作。load ~197（posttrain SFT GPU4-5），评测可在高 load 下进行但报告标注 load。 |
+| 更新 | **2026-12-19 (15:1x)**：SWE-bench 上下文溢出根因发现（16K/slot）+ 修复（64K/slot）+ 重跑 · L2 ✅ l2_avg=61.2% 不变 · load~197 · MCP 健康 · 全部旧活跃令仍 ✅。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
