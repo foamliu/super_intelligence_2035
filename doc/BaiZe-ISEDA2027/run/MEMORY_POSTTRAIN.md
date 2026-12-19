@@ -3,7 +3,7 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [11:05] **wake2046 · 心跳 · combined_large 8100/12244(66.1%) 健康跑中 · 无新令**：relay **3859513** 活（ppid=1，etime 1d21h）；ops inbox RUN 366（无新令，mtime 12-12）；git `0 0` 对齐（本机 pull 时遇别线 dirty 文件阻 rebase，已用 stash 隔离法 pull 通过，本线文件 clean）。**combined_large 200K SFT** PID 1632592 GPU5 step **8100/12244**(66.1%,epoch 2/2,loss=0.50,12.3s/step,11:02 末行,ETA~14.2h~01:15 12-20)；wait_combined_large PID 3187018 活（完成后自动起 L2 六集）。GPU4 空/GPU5 100%(41GB)/GPU6 vision 19%/GPU7 vision。vision PID 2121613 活。**13 ckpt L2 总表全闭确认**。**下一步**：等 combined_large 完(~14.2h)→wait 自动起 L2→14 ckpt 总表；无新用户令 ⇒ 心跳退出。
+> [11:15] **wake2047 · 心跳 · combined_large 8125/12244(66.4%) 健康跑中 · 无新令**：relay **3859513** 活（ppid=1，etime 1d21h）；ops inbox RUN 366（无新令，mtime 12-12）；git pull --rebase --autostash 后 `0 0` 对齐（autostash 含别线 dirty 文件 apply 冲突，已 checkout HEAD 清 harness UU 文件，posttrain 文件 clean，stash@{0} 留存待别线）。**combined_large 200K SFT** PID 1632592 GPU5 step **8125/12244**(66.4%,epoch 2/2,loss=0.33,12.3s/step,11:07 末行,ETA~14.1h~01:15 12-20)；wait_combined_large PID 3187018 活（完成后自动起 L2 六集）。GPU4 空/GPU5 100%(41GB)/GPU6 vision 44GB/GPU7 vision 44GB。vision PID 2121613 活。**13 ckpt L2 总表全闭确认**。**下一步**：等 combined_large 完(~14.1h)→wait 自动起 L2→14 ckpt 总表；无新用户令 ⇒ 心跳退出。
 
 > 📦 **wake2027–2045（2026-12-19 07:40~10:55 · 心跳 · 已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-19.md`。要点：combined_large 7100→8075；raw_metamath 6/6 闭(l2_avg=26.5)；grpo_g6 5/6→6/6 闭(l2_avg=25.7 RL仍净负)；vision 代查结论=活着。⚠ wake2039 顶部行被 pretrain auto-commit `8e1e5877f1` 回滚至 wake2038（同 12-16 (a) 旧副本 bug），已由 wake2040 重写。
 
