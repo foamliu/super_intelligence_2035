@@ -352,3 +352,10 @@
 - 本轮发信 +3 → **391**（#391 Charles Rackoff / #972 Interactive Proof Systems，英文 192 词，`rackoff@cs.toronto.edu` A 级 Toronto 官方页明文，`SENT OK 09:08:15`；#392 Nuno Preguiça / #973 CRDT，葡萄牙语称谓问候 + 英文 190 词，`nuno.preguica@fct.unl.pt` A 级 NOVA 官方页 CV 明文，`SENT OK 09:08:16`；#393 Yee Whye Teh / #974 Deep Belief Nets，中文 296 汉字，`y.w.teh@stats.ox.ac.uk` A 级 Oxford stats 官方页明文，`SENT OK 09:08:16`；今日 11/12）。
 - 累计（391）：实质回信 **21 封 / 20 人 ≈5.37%** + 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）→ 回复合计 **25 封 / 23 人 ≈6.39%**（25/391）；退信 27、无应答(>14d) 32、未到期 **306**（303 + 3）⇒ 21+4+1+27+32+306=391 ✔。
 - 本轮无新增摘录文件。
+
+
+## r458b 增量（2026-12-19 09:1x · 09:00 同窗重复唤醒补偿 · 回信 0 新）
+
+- IMAP 只读复核：`IMAP4_SSL('imap.yeah.net',993)` + `~/.hr_smtp`（未打印）+ `select readonly` + `BODY.PEEK`；INBOX **117**（与 r458 一致、无增；`SINCE 17-Dec-2026`=8、`SINCE 18-Dec-2026`=6、`SINCE 19-Dec-2026`=2 均已知〔msg116 Arıkan 实质回信已记；msg117 Leveson 婉拒已记；msg113 Saltzer 婉拒、msg114 Medium 营销、msg115 Ultralytics 营销〕）⇒ **0 新实质回信、0 新退信**。
+- 补偿轮 0 变更，不重复发信；发信仍 **391**（今日 11 封，新上限 36/天）；累计（391）：实质回信 **21 封 / 20 人 ≈5.37%** + 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）→ 回复合计 **25 封 / 23 人 ≈6.39%**（25/391）；退信 27、无应答(>14d) 32、未到期 **306** ⇒ 21+4+1+27+32+306=391 ✔。
+- 本轮无新增摘录文件。
