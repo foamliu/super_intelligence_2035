@@ -177,3 +177,33 @@
 - LoRA 可挂点覆盖 3 类混合层：attention(q/k/v/o_proj)、mamba2(in_proj/out_proj)、MLP(up/down_proj) —— 对「给混合 SSM 打 LoRA」是标准做法，无架构障碍。
 - venv 内 bitsandbytes 为 GPU-less 编译版（有警告），**fp32 LoRA 不需要 bnb**；若后续要 QLoRA/8-bit 优化器省内存，再单独走 bnb-CPU fork 或放弃量化。
 - **下一步（§4 第 1 步）**：极小数据 ~100 条跑 5–10 步 fp32 LoRA 冒烟（`CUDA_VISIBLE_DEVICES=""` + `nice -n 19`），记录 step 时间/峰值 RSS，据此估 2.2B 单 epoch 耗时。
+
+## 9. 第 1 步冒烟训练 · **通过，但发现一个 CPU 内核坑**（R843，2026-12-19 09:4x · 本机命令实测，可复现）
+
+> §8 只证明了「能加载 + 能注入 LoRA」；本节证明了「**能真正 forward+backward 训练**」，并发现一个必须绕开的 CUDA 内核坑。脚本 `run/data/cpu_ft_smoke_step1.py`。
+
+**新发现的内核坑（本步头号结论）**：`NemotronHMamba2Mixer` 的因果卷积（`causal_conv1d_fn`）与 mamba2 fused 扫描（`mamba2_split_conv1d_scan_combined`）**默认走 CUDA-only 内核**（`causal_conv1d` / `mamba_ssm` 包）。这两包在共享 py310 里已装（CUDA 版）⇒ venv（`--system-site-packages`）里 transformers **优先选中它们**，纯 CPU 上直接 `RuntimeError: Expected x.is_cuda() to be true, but got false`（`causal_conv1d.cpp:150`）。
+
+**绕法（实测有效）**：import transformers 前把这两个包挡掉，transformers 自动回退到参考 PyTorch 实现（`F.conv1d` + 纯 torch SSM scan，日志明确提示「falling back to its reference PyTorch implementation」）：
+
+```python
+import sys
+for _pkg in ("causal_conv1d", "mamba_ssm"):
+    sys.modules[_pkg] = None   # 令 import 抛 ImportError → transformers 走 torch 参考实现
+```
+
+> 等价替代：建**不带** `--system-site-packages` 的干净 venv（只装 transformers 5.20.2 + torch + peft，不装 causal-conv1d/mamba-ssm），则回退自动生效。当前 venv 用 sys.modules 挡掉即可，不用重建。
+
+**冒烟结果（fp32 LoRA，batch=1 × seq=128，6 步，`nice -n 19`，`CUDA_VISIBLE_DEVICES=""`）**：
+
+| 线程数 | 加载时长 | 峰值 RSS | step 时间（6 步） | 首步 loss → 末步 loss |
+|:--|:--|:--|:--|:--|
+| 16 | 1.30 s | 13.1→15.6 GB（ru_maxrss） | 4.24 / 5.30 / 4.49 / 3.69 / 2.59 / 2.97 s | 13.56 → 12.87 |
+| 64 | 1.69 s | 13.2→15.6 GB | 2.91 / 2.32 / 2.21 / 1.91 / 2.60 / 2.64 s | 13.50 → 12.87 |
+
+- **可训练 8,564,736 参数（0.3843%）**，loss 单调下降 ⇒ **训练通路真实打通，无 NaN、无架构障碍**。
+- **峰值内存 ~15.6 GB**（fp32 权重 ~13GB + LoRA 优化器/激活），本机 210GB 可用内存完全装得下，纯 CPU 无压力。
+- **step 时间**（batch=1×128token）：16 线程 ~4s、64 线程 ~2.4s。**因 mamba2 走参考 PyTorch SSM scan（未用 CUDA fused kernel），这是「慢路径」；16→64 线程约 2× 提速**，说明线程还可再加（本机 224 核，但 `.12` 与 pretrain 同机，宜 `nice -n 19` + 限制线程避免争抢）。
+- **单 epoch 粗略外推（参照，非精确）**：1 步 128 token ≈ 2.4 s(64 线程) ⇒ ~53 token/s（训练吞吐，含 fwd+bwd）。10k 样本 × 256 token（≈2.56M token）≈ 2 万步 ≈ **13h/epoch（batch=1）**；若 batch=8（seq 不变、SSM 沿 batch 维并行）吞吐可再提升数倍，epoch 压缩到**数小时级**。**结论：纯 CPU 微调 Baize-2B 可行但慢（与 GPU 差 1~2 个量级），适合小数据（≤几千条）的验证性微调，不适合大规模 SFT。**
+
+**对 §4 计划的影响**：第 1 步 PASS，主线（HF+PEFT+TRL fp32 LoRA）完全成立；唯一新增前置 = **绕开 causal-conv1d/mamba-ssm 的 CUDA 内核**（上面两行代码）。第 2 步（QLoRA/NF4 对照）在 CPU 上意义不大（§3 已论证 NF4 在 CPU 精度崩），**建议跳过第 2 步**，直接进入「真实小数据（EDA 领域 ~1000 条）SFT 微调」验证效果。
