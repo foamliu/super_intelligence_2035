@@ -1,0 +1,691 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage{booktabs}
+\usepackage{bm}
+\usepackage{listings}
+\lstdefinestyle{shell}{
+  language=bash,
+  basicstyle=\ttfamily\footnotesize,
+  backgroundcolor=\color{black!5},
+  frame=single,
+  rulecolor=\color{black!15},
+  keywordstyle=\color{blue!55!black}\bfseries,
+  commentstyle=\color{green!40!black}\itshape,
+  stringstyle=\color{purple!70!black},
+  showstringspaces=false,
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  xleftmargin=6pt, xrightmargin=6pt,
+  aboveskip=8pt, belowskip=4pt,
+}
+\usepackage{url}
+\urlstyle{same}
+\Urlmuskip=0mu
+\usepackage[hidelinks]{hyperref}
+\usepackage{eso-pic}
+\def\UrlBreaks{\do\/\do\.\do\-\do\_\do\?\do\&\do\=\do\%\do\#\do\:}
+% ---------------- 中文适配（唯一允许的新增）----------------
+\usepackage{xeCJK}
+\setCJKmainfont{Noto Sans CJK SC}[BoldFont=Noto Sans CJK SC Bold]
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\xeCJKsetup{CJKecglue={\hskip 0.08em plus 0.04em minus 0.02em}}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+\AtBeginDocument{\renewcommand{\refname}{参考文献}\renewcommand{\abstractname}{摘要}}
+% ----------------------------------------------------------
+
+\begin{document}
+
+\title{并非所有点积都相等：隐藏的 MMA 算术设计空间驱动跨架构 LLM 推理差异
+}
+
+\author{\IEEEauthorblockN{Jongyeop Kim\IEEEauthorrefmark{1},
+Chaeyeon Kim\IEEEauthorrefmark{2},
+and Jeongwoo Park\IEEEauthorrefmark{1}\IEEEauthorrefmark{3}}
+\IEEEauthorblockA{\IEEEauthorrefmark{1}\textit{Department of Electrical and Computer Engineering, Sungkyunkwan University}, Suwon, South Korea\\
+\IEEEauthorrefmark{2}\textit{Department of Electrical Engineering, Sookmyung Women's University}, Seoul, South Korea\\
+\IEEEauthorrefmark{3}Corresponding Author}
+\{jondyp03, jeffjw\}@skku.edu, daisha@sookmyung.ac.kr
+}
+\AddToShipoutPictureFG*{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr(\paperwidth-\textwidth)/2\relax},\LenToUnit{0.3in}){\parbox[b]{\textwidth}{\scriptsize
+\copyright~2026 IEEE. Personal use of this material is permitted. Permission from IEEE must be obtained for all other uses, in any current or future media, including reprinting/republishing this material for advertising or promotional purposes, creating new collective works, for resale or redistribution to servers or lists, or reuse of any copyrighted component of this work in other works.\\[1pt]
+This is the accepted version of: J. Kim, C. Kim, and J. Park, ``Not All Dot Products Are Equal: The Hidden MMA Arithmetic Design Space Drives Cross-Architecture LLM Inference Gaps,'' in \emph{2026 59th IEEE/ACM International Symposium on Microarchitecture (MICRO)}, 2026, pp.~32--47, doi: \href{https://doi.org/10.1109/MICRO67795.2026.00019}{10.1109/MICRO67795.2026.00019}.}}}}
+\maketitle
+
+\begin{abstract}
+同一个大语言模型（LLM），在量化到相同的 Microscaling（MX）浮点格式后，于 NVIDIA Hopper 与 Blackwell GPU 上会产生不同的推理结果。通过跨架构模拟，我们证明：仅仅是矩阵乘累加（MMA）的累加微架构本身——它在开放计算项目（OCP）MX 规范中全被留作实现定义——就是这些确定性推理分数差异的唯一来源。在不同的物理 GPU 上模拟不同的 MMA 配置，可以产生与原生执行逐位一致的 log-probability，并在所有评估的 LLM 基准上成立。因此，除非明确指定 MMA 累加微架构，否则低精度推理结果无法跨 GPU 平台复现。
+为了分离并刻画这一效应，我们构建了一个位精确的 MMA 模拟框架，在 CUDA 核上复现商用 MMA 单元的内部累加算术，并直接集成到 vLLM 推理流水线中，从而能够在任意累加配置下对语言模型和视觉-语言模型进行端到端评估。对 FP8、MXFP4 与 NVFP4 格式的累加设计空间进行扫描后发现，模型的 iso-accuracy 阈值远低于商用部署的精度水平。硬件综合确认，在 iso-accuracy 区域内，Pareto 最优配置相对于商用部署配置可降低 18.6--20.4\% 的面积与 16.3--16.7\% 的能耗。这些结果为在 OCP MX 规范中标准化 MMA 累加语义提供了实证依据，并为未来的低精度 MMA 实现提供了具体的设计点目标。
+我们将模拟框架与评估基础设施开源\footnote{\url{https://github.com/IDSLab-SKKU/NADPE}}，以支持可复现的跨平台推理评估。
+\end{abstract}
+
+\begin{IEEEkeywords}
+跨架构可复现性，设计空间探索，低精度 LLM 推理，矩阵乘累加（MMA）。
+\end{IEEEkeywords}
+
+\section{引言}
+矩阵乘累加（MMA）单元（例如 NVIDIA Tensor Core 与 AMD Matrix Core）是现代 GPU 上进行大语言模型（LLM）推理的基本计算原语~\cite{vaswani2017attention,jouppi2023tpuv4}。随着 LLM 服务需求的持续增长，硬件厂商不断收窄这些单元的数值精度~\cite{wan2024efficient_llm_survey}，从 FP16 到 BF16、FP8，再到 Microscaling（MX）系列 4 位格式~\cite{dettmers2022llmint8,liu2023llmfp4}。开放计算项目（OCP）MX 规范~\cite{ocp-mx-spec}把这种精度缩放标准化为开放的、与厂商无关的标准，定义了一系列由软硬件厂商共同采用的块缩放数据格式。
+
+然而，OCP MX 规范只定义了存储格式及其浮点点积运算的数学语义；它明确把这些运算的内部精度与求值顺序留作“实现定义”~\cite{ocp-mx-spec}。这种灵活性允许厂商自由实现点积的微架构，但也引入了一个看不见的硬件差异维度：同一个模型，在量化到相同 MX 格式后，可能因各厂商对内部累加算术的实现不同，而在不同平台上产生数值不同的结果。
+
+这种算术差异已经在实践中显现。DeepSeek-V3~\cite{deepseek-v3} 报告称，Hopper 架构上 FP8 Tensor Core 受限的累加精度导致大规模训练不稳定，需要周期性地把部分和提升到更高精度的 CUDA 核。在推理领域，SageAttention2~\cite{sageattention2} 发现了 FP8 attention 核中的累加精度局限，并提出了核级缓解措施以减小数值误差。这些观察说明，累加连续部分点积结果的精度确实会影响 LLM 计算，但其影响此前仅通过针对个案的软件规避来处理。点积\emph{内部}的精度影响仍未被考察，被限制在硬件所提供的语义之内。
+
+此前没有工作把内部算术配置作为独立设计变量进行系统性变化，并测量其对 LLM 推理精度的端到端影响。我们通过构建一个 GPU 加速的 MMA 模拟框架来填补这一空白，该框架在位级精度上复现商用 MMA 单元的内部累加算法。集成到 vLLM~\cite{vllm} 推理框架后，该模拟核能够在完整 LLM 工作负载上，对累加精度和内部点积参数进行受控扫描。我们进一步把这种精度分析与硬件综合结合起来，共同评估每种 MMA 微架构的功耗、性能与面积（PPA）代价。
+
+将该框架应用于低精度 LLM 推理，可得到两项主要发现。第一，跨架构模拟表明，Hopper 与 Blackwell GPU 之间的确定性推理分数差异完全源自 MMA 累加配置——在所有其他软件与微架构变量受控时（第~\ref{subsec:cross_arch} 节）：模拟配置在所有基准上都能复现原生执行的、逐位一致的 BF16 log-probability。第二，对 FP8 与 FP4 格式的累加设计空间进行扫描（同时覆盖 OCP 标准的 MXFP4 与 NVIDIA 的 NVFP4~\cite{nvidia-block-scaling}），发现了与现有商用实现推理精度相当、但面积与功耗大幅更低的配置，从而在精度--PPA 权衡中识别出 Pareto 最优设计点。
+
+总结起来，本文有以下贡献：
+\begin{itemize}
+\item 跨架构模拟表明，MMA 累加配置是 Hopper 与 Blackwell 推理差异的唯一来源，并得到所有基准上逐位一致 log-probability 匹配的确认。
+\item 一个 GPU 加速、位精确的 MMA 模拟框架，与 vLLM 集成，可在任意累加配置下进行端到端 LLM 评估。
+\item 对 FP8、MXFP4 与 NVFP4 的 MMA 设计空间进行系统性精度--PPA 刻画，识别出相对商用部署方案能耗低 16.3--16.7\% 的 Pareto 最优配置，以及此前被忽视、在相近能耗预算下会强烈影响推理精度的累加参数。
+\end{itemize}
+
+\section{背景与动机}
+
+\subsection{低精度浮点格式与 OCP MX 规范}
+
+AI 加速器持续采用更窄的浮点数值格式进行矩阵算术：从 FP16（NVIDIA Volta~\cite{nvidia-volta}）到 BF16（Ampere~\cite{nvidia-ampere}）、FP8（Hopper~\cite{nvidia-hopper}、AMD CDNA3~\cite{amd-cdna3}），再到 4 位格式。4 位系列包括 Microscaling（MX）系列（Blackwell~\cite{nvidia-blackwell,nvidia-rtx-blackwell}、CDNA4~\cite{amd-cdna4}）以及 NVIDIA 的 NVFP4~\cite{nvidia-block-scaling}（Blackwell）。MX 系列涵盖从 8 位（MXFP8）到 4 位（MXFP4）的精度，每种格式都把低精度元素与共享的块缩放因子结合。这些格式由 OCP MX 规范~\cite{ocp-mx-spec} 定义，这是由 AMD、Arm、Intel、Meta、Microsoft、NVIDIA 与 Qualcomm 等公司共同制定的厂商中立标准。
+
+OCP MX 规范~\cite{ocp-mx-spec} 同时定义了存储格式与两种算术运算：\textit{Dot} 与 \textit{DotGeneral}。一个 MX 块包含 $k{=}32$ 个低精度元素（FP8、FP6、FP4 或 INT8），它们共享单个 E8M0 的 2 的幂缩放因子，从而带来比仅靠元素精度更宽的等效动态范围。
+\textit{Dot} 运算 \eqref{eq:dot} 计算一对 MX 块的缩放内积：
+\begin{equation}
+\label{eq:dot}
+    \textit{Dot}(\mathbf{A}, \mathbf{B})
+  = X^{(\mathbf{A})} \cdot X^{(\mathbf{B})}
+    \sum_{i=1}^{k} P_i^{(\mathbf{A})} \times P_i^{(\mathbf{B})}
+\end{equation}
+其中 $X^{(\mathbf{A})}$ 与 $X^{(\mathbf{B})}$ 是 MX 块 $\mathbf{A}$ 与 $\mathbf{B}$ 的 E8M0 共享缩放因子，$P_i^{(\mathbf{A})}$ 与 $P_i^{(\mathbf{B})}$ 是它们各自的第 $i$ 个低精度元素。
+\textit{DotGeneral}~\eqref{eq:dotgeneral} 通过在 $n$ 对块上累加 \textit{Dot} 结果，把上式扩展到更长的向量：
+\begin{equation}
+\label{eq:dotgeneral}
+    \textit{DotGeneral}(\mathbf{A}, \mathbf{B})
+  = \sum_{j=1}^{n} \textit{Dot}(\mathbf{A}_j, \mathbf{B}_j)
+\end{equation}
+规范定义了任何合规实现对这两种运算都必须满足的最小数学语义。
+NVFP4~\cite{nvidia-block-scaling} 与 MXFP4 共享 E2M1 元素类型，但在三方面不同：其缩放因子使用 UE4M3 而非 E8M0；其每组大小为 $k{=}16$ 而非 32；并且引入了逐张量的 FP32 alpha 缩放。MXFP4 与 NVFP4 都使用上述相同的 \textit{Dot} 与 \textit{DotGeneral} 语义。
+
+然而，规范把这些运算的实现留作开放。对于 \textit{Dot} 运算，规范写明“点积的内部精度与运算顺序为实现定义”~\cite{ocp-mx-spec}；对于 \textit{DotGeneral}，规范同样没有规定中间累加的类型、精度或求值顺序。实际上，规范约束的是每种运算的数学定义，而不是其算术实现。
+
+本文区分 OCP MX 规范所定义的两个算术精度层级。
+\textit{Dot 级精度}指单个 Dot 运算 \eqref{eq:dot} 内部的精度——即 $K$ 次逐元素乘法及其定点求和，由小数位宽 $F$（以及 GDFS 的 $G$）决定。
+\textit{DotGeneral 级精度}指跨块对累加连续 Dot 结果的精度 \eqref{eq:dotgeneral}——具体而言，即运行累加器 $C$ 如何与每个 Dot 结果结合。这一区分至关重要，因为两个层级在软件可见性上不同。DotGeneral 级精度可以在软件中缓解，因为跨块累加循环对程序员可见。但 Dot 级精度是硬件内部的，除非改变底层实现，否则无法纠正。例如，SageAttention2~\cite{sageattention2} 与 DeepSeek-V3~\cite{deepseek-v3} 都处理 DotGeneral 级误差，但都无法修改决定每个块对结果精度的 Dot 级精度。
+
+这种模糊性已在社区中被认识到。此前工作~\cite{samson2024fpl} 指出该标准把内部累加精度留作实现定义，并在 FPGA 情境下提出了针对这些欠指定参数的算术设计选择。这种灵活性对于容纳具有根本不同点积实现的厂商也许是必要的~\cite{amd-cdna3, amd-cdna4, google_tpuv5p, jouppi2023tpuv4, intel_gaudi}；然而，它也意味着同一个模型在量化到相同 MX 格式后，会在不同平台上产生不同数值结果，而其对整体推理精度的影响仍缺乏研究。
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig1.pdf}
+\caption{三种 MMA 累加算法的框图：(a) FDA，(b) CoFDA，(c) GDFS。}
+\label{fig:MMA_algorithm_diagram}
+\end{figure}
+
+\subsection{MMA 算术设计空间}
+
+\label{subsec:mma_arithmetic}
+近期工作~\cite{mma-sim} 揭示 GPU 矩阵乘累加（MMA）单元采用不同的内部算术配置，其参数随架构与代际变化，并已通过通用矩阵乘法（GEMM）核级模拟得到验证。即使在同一厂商内，同一种数据格式所采用的算法与累加精度也可能在不同 GPU 代际之间不同。例如，NVIDIA 的 FP8 指令在 Ada Lovelace 与 Hopper 上使用不同算法，在 Hopper 与 Blackwell 上使用不同累加精度。
+跨厂商来看，NVIDIA Tensor Core 与 AMD Matrix Core 之间还存在更多差异。商用硬件在不同厂商与代际之间已经以不同方式在这片设计空间中取舍。
+
+在所识别的算法中，融合点积加（Fused-Dot-Add，FDA）~\cite{mma-sim} 是大多数 NVIDIA Tensor Core 指令的构建块。如图~\ref{fig:MMA_algorithm_diagram}(a) 所示，FDA 首先由两个低精度输入向量计算 $K$ 个逐元素乘积，每个乘积通过尾数相乘并将指数相加得到。随后，这 $K$ 个部分积与累加器 $C$ 一起对齐到最大指数，并用向零舍入（RZ）截断到 $F$ 个小数位。对齐后的值用定点算术累加为单个结果，并归一化为 FP32。参数 $F$ 控制对齐阶段保留的小数位数，直接决定该运算的累加精度。
+
+FDA 进一步扩展为两种变体：链式 FDA（Chain-of-FDA，CoFDA）以块大小 $CS$ 为单位串联多次 FDA 运算；分组点积融合求和（Group-Dot-Fused-Summation，GDFS）支持 MXFP4 与 NVFP4 等块缩放格式。如图~\ref{fig:MMA_algorithm_diagram}(b) 所示，CoFDA 把 $K$ 个操作数划分为 $\lceil K/CS \rceil$ 个块，并对每个块依次应用 FDA；当 $CS{=}K$ 时，它退化为单趟 FDA。图~\ref{fig:MMA_algorithm_diagram}(c) 展示了 GDFS，它由组大小 $GS$ 与两个独立的精度参数参量化。$G$ 位控制每组 $GS$ 个元素内的组内点积，$F$ 位控制组间累加以及累加器 $C$。表~\ref{tab:mma_params} 总结了各 GPU 架构在 FP8、MXFP4 与 NVFP4 指令上使用的算法与累加参数。
+
+在商用部署的架构中，$C$ 与 Dot 结果的整合分为两类。在 \textit{C 融合}（C-fused）累加（NVIDIA 硬件采用）中，累加器 $C$ 与 $K$ 个乘积一起参与降精度定点数据通路。$C$ 被对齐到相同的最大指数并截断到 $F$ 个小数位，从而把 Dot 级与 DotGeneral 级精度耦合进单个参数。在 \textit{C 解耦}（C-decoupled）累加（AMD 硬件采用~\cite{amd-cdna3}）中，累加器 $C$ 被排除在降精度数据通路之外。$K$ 个乘积先在 $F$ 个小数位上对齐并求和。所得 Dot 和随后在更宽精度的第二级定点对齐阶段中与 $C$ 结合，再归一化为 FP32，从而把 $F$ 与 DotGeneral 级精度解耦。
+
+\begin{table}[t]
+\centering
+\caption{跨 GPU 架构的 MMA 算术设计空间参数。}
+\label{tab:mma_params}
+\small
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+架构 & 格式 & 算法 & $G$ 位 & $F$ 位 & $CS$ & $GS$ & C 融合\\
+\midrule
+Ada Lovelace~\cite{nvidia-ada}  & FP8   & CoFDA & N/A & 13 & 16 & N/A & 是 \\
+Hopper~\cite{nvidia-hopper}        & FP8   & FDA   & N/A & 13 & 32 & N/A & 是 \\
+Blackwell~\cite{nvidia-blackwell,nvidia-rtx-blackwell} & FP8   & FDA   & N/A & 25 & 32 & N/A & 是 \\
+Blackwell~\cite{nvidia-blackwell,nvidia-rtx-blackwell} & MXFP4 & GDFS  &  6 &  35 & N/A & 16 & 是 \\
+Blackwell~\cite{nvidia-blackwell,nvidia-rtx-blackwell} & NVFP4 & GDFS  &  6 &  35 & N/A & 16 & 是 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{既有评估的空白}
+尽管第~\ref{subsec:mma_arithmetic} 节记录了内部 MMA 算术的多样性，此前对低精度格式的评估~\cite{mx+,shared_mx} 一直忽视它对模型精度的影响。这些工作采用\textit{伪量化}（pseudo quantization）：把权重与激活量化到目标格式，但在真正做点积计算时又转回 FP32 或 BF16 等更高精度格式。例如，Rouhani 等~\cite{shared_mx} 使用自定义 CUDA 库来模拟目标数据格式以评估其块数据格式，Lee 等~\cite{mx+} 同样基于 MX PyTorch 模拟库~\cite{mx_lib} 进行精度评估。在这两种情况下，点积计算本身都在更高精度算术中完成，捕获了格式级表示误差，却没有捕获内部累加算术。
+近期针对 MX 格式的后训练量化（PTQ）方法~\cite{kancharla2024ptq_mx} 同样只关注格式级效应，没有建模内部 MMA 算术。
+
+忽略内部累加算术还会在与整数对手比较时，抬高浮点点积单元的表观硬件代价。Van Baalen 等~\cite{fp8_vs_int8} 比较了 FP8 与 INT8 乘累加单元的门数，并得出结论：在 FP16 累加下 FP8-E4M3 比 INT8 多需要 53\% 的门，在 FP32 累加下多需要 183\%。然而，他们的分析都是在完整规定精度下评估 Kulisch 定点~\cite{kulisch2013computer}、FP16 与 FP32 累加器，没有一种反映商用实现实际采用的降精度累加。如表~\ref{tab:mma_params} 所示，商用 GPU 实现已采用降精度累加：在 Ada Lovelace 与 Hopper 上 FP8 的小数位宽低至 $F{=}13$。这比完整 FP32 的 23 位尾数窄 10 位，但该运算仍被报告为“FP32 累加”。
+
+因此，此前没有工作把内部累加精度作为独立设计变量加以系统变化，并测量其对 LLM 推理精度的端到端影响。这很大程度上是因为，要精确复现内部累加行为，需要修改矩阵乘数据通路本身，而它深嵌于现代加速器已经高度工程化且复杂的通用矩阵乘逻辑之中。我们通过构建 MMA 模拟框架来应对这一挑战，该框架在位级精度上复现此前工作~\cite{mma-sim} 逆向得到的内部累加算法。该框架能够在 LLM 与基准上受控扫描算法类型、累加精度、块大小与组大小。我们进一步用硬件综合扩展这一精度分析，共同评估每种累加配置的功耗、性能与面积（PPA）影响，在精度--硬件代价设计空间中识别 Pareto 最优设计点。第~\ref{sec:methodology} 节详细介绍所提出的 MMA 模拟框架与实现方法。
+
+\newcommand{\cmark}{\textcolor{green!70!black}{$\bm{\checkmark}$}}
+\newcommand{\xmark}{--}
+
+\section{MMA 模拟框架}
+\label{sec:methodology}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/fig2.pdf}
+    \caption{MMA 模拟框架概览。可配置核替换 vLLM 原生 tensor core GEMM 调用，并在 Ada、Hopper 与 Blackwell 上针对原生输出进行验证。}
+    \label{fig:framework_overview}
+\end{figure}
+
+图~\ref{fig:framework_overview} 给出了我们 MMA 模拟框架的概览。本节描述其核设计（第~\ref{subsec:kernel} 节）、与 vLLM~\cite{vllm} 推理流水线的集成（第~\ref{subsec:vllm} 节），以及针对原生硬件的验证和与既有工具的比较（第~\ref{subsec:validation} 节）。
+
+\subsection{可配置 MMA 核设计}
+\label{subsec:kernel}
+
+\begin{table}[t]
+    \centering
+    \caption{模拟核的可配置参数。}
+    \label{tab:kernel_params}
+    \resizebox{\columnwidth}{!}{
+    \begin{tabular}{l l l}
+        \toprule
+        \textbf{参数} & \textbf{选项} & \textbf{算法} \\
+        \midrule
+        输入格式        & \makecell[l]{FP8-E4M3, MXFP4-E2M1, \\ NVFP4-E2M1} & 全部 \\
+        \midrule
+        MMA 算法       & FDA, CoFDA, GDFS & --- \\
+        \midrule
+        累加精度 ($F$,$G$) & 任意整数值 & 全部 \\
+        \midrule
+        块大小 ($CS$)    & 2 的幂 & CoFDA \\
+        \midrule
+        组大小 ($GS$)    & 2 的幂 & GDFS \\
+        \midrule
+        舍入模式       & RZ & 全部 \\
+        \midrule
+        输出格式       & FP32, FP16, BF16 & 全部 \\
+        \bottomrule
+    \end{tabular}
+    }
+\end{table}
+
+我们实现了一个可配置 MMA 模拟核，作为自定义 CUDA 核库，在位级精度上复现第~\ref{subsec:mma_arithmetic} 节所述的累加算法。表~\ref{tab:kernel_params} 总结了全部可配置参数。
+
+模拟核运行在 CUDA 核上，以对累加流水线中的每个算术步骤保持显式控制。与 tensor core 这种固定功能硬件不同，CUDA 核允许在软件层面实现目标 MMA 行为的位精确模拟。这种做法以计算吞吐换取位精确保真度；第~\ref{subsec:validation} 节确认，在三代 GPU 上模拟输出都与原生 tensor core 结果逐位一致。我们在第~\ref{subsec:vllm} 节讨论这种权衡的实际开销。模拟针对线性层 GEMM——QKV 投影、输出投影与前馈层——这些正是部署低精度 MMA 配置的地方。Attention 计算在 vLLM~\cite{dao2022flashattention,dao2023flashattention2, flashattention3} 中默认以 BF16 运行，不予替换。
+
+\subsection{与 vLLM 集成}
+\label{subsec:vllm}
+
+我们把模拟核集成到 vLLM~\cite{vllm}（一个被广泛采用、也被 SGLang~\cite{zheng2024sglang} 使用的 LLM 推理框架）中，替换其原生 tensor core GEMM 调用，而不修改模型定义或推理逻辑（图~\ref{fig:framework_overview}）。这种即插即用集成使模型能够在任意 MMA 配置下进行完整的 LLM 与视觉-语言模型（VLM）推理。
+
+结合 lm-eval-harness~\cite{lm-eval-harness} 与 lmms-eval~\cite{lmms-eval}，该框架支持端到端基准评估。表~\ref{tab:overhead}（上）报告了实际运行时间：在 RTX PRO 6000 上、对 LLaMA-3.1-8B-Instruct~\cite{llama3}（FP8-E4M3）评估单个 MMA 配置可在单 GPU 上数小时内完成，从而支持跨越数十种配置的系统性扫描。
+
+\begin{table}[t]
+    \centering
+    \caption{模拟核的评估。\textit{上：}端到端评估时间及相对原生执行的减速。\textit{中：}跨 MMA 配置的位精确匹配验证。\textit{下：}单次 GEMM 执行时间与 Matlab TC v0.2~\cite{matlab_tc} 的对比。}
+    \label{tab:overhead}
+    \resizebox{\columnwidth}{!}{
+    \begin{tabular}{l c c c c}
+        \toprule
+        \multicolumn{5}{c}{\textbf{端到端基准\textsuperscript{a}}} \\
+        \midrule
+        & \textbf{WikiText-2~\cite{wikitext}} & \textbf{ARC-E~\cite{arc}} & \textbf{PIQA~\cite{piqa}} & \textbf{WinoGrande~\cite{winogrande}} \\
+        \midrule
+        时间            & 1h\,9m & 1h\,15m & 33m & 14m \\
+        减速        & $207\times$ & $165\times$ & $134\times$ & $69\times$ \\
+        \midrule
+        \addlinespace[3pt]
+        \multicolumn{5}{c}{\textbf{位精确验证\textsuperscript{b}}} \\
+        \midrule
+        $K{\times}N$ & $8192{\times}8192$ & $8192{\times}1024$ & $8192{\times}28672$ & $28672{\times}8192$ \\
+        \midrule
+        FP8-Ada 配置            & \cmark & \cmark & \cmark & \cmark \\
+        FP8-Hopper 配置         & \cmark & \cmark & \cmark & \cmark \\
+        FP8-Blackwell 配置      & \cmark  & \cmark & \cmark & \cmark \\
+        MXFP4-Blackwell 配置    & \cmark  & \cmark & \cmark & \cmark \\
+        NVFP4-Blackwell 配置    & \cmark & \cmark & \cmark & \cmark \\
+        \midrule
+        \addlinespace[3pt]
+        \multicolumn{5}{c}{\textbf{单 GEMM 比较\textsuperscript{c}}} \\
+        \midrule
+        $K{\times}N$ & $8192{\times}8192$ & $8192{\times}1024$ & $8192{\times}28672$ & $28672{\times}8192$ \\
+        \midrule
+        本文\textsuperscript{a}            & 7.2\,ms & 2.4\,ms & 24.3\,ms & 25.6\,ms \\
+        MATLAB TC~\cite{matlab_tc}\textsuperscript{d} & 22.6\,s & 2.7\,s & 76.2\,s & 76.3\,s \\
+        加速比         & $3{,}148\times$ & $1{,}136\times$ & $3{,}131\times$ & $2{,}977\times$ \\
+        \bottomrule
+        \addlinespace[2pt]
+        \multicolumn{5}{l}{\small\textsuperscript{a} 在 RTX PRO 6000 Blackwell Workstation Edition 上执行。} \\
+        \multicolumn{5}{l}{\small\textsuperscript{b} 每项报告 10,000 次独立试验上的位精确匹配。} \\
+        \multicolumn{5}{l}{\small\textsuperscript{c} 每项报告 100 次独立执行的平均值。} \\
+        \multicolumn{5}{l}{\small\textsuperscript{d} 在 AMD Ryzen Threadripper PRO 9965WX 上执行。} \\
+    \end{tabular}
+    }
+\end{table}
+
+\subsection{验证及与既有工具的比较}
+\label{subsec:validation}
+
+我们通过模拟 Ada Lovelace、Hopper 与 Blackwell 已知的 MMA 配置，并将 GEMM 输出与原生 tensor core 执行比较，来验证我们的 MMA 核。
+我们在三个 GPU 平台上测试：RTX 4090~\cite{nvidia-ada}、H100~\cite{nvidia-hopper} 与 RTX PRO 6000~\cite{nvidia-rtx-blackwell}。
+对于每个平台，模拟核产生的逐元素 GEMM 输出都与原生 tensor core 结果完全一致，确认了所模拟算术配置的位级保真度。
+表~\ref{tab:overhead}（中）报告了在 LLaMA-3.1-70B 的层形状上，对表~\ref{tab:mma_params} 所列五种 MMA 配置的验证结果。
+我们还验证了这种 GEMM 级一致性会传播到端到端 LLM 推理：把模拟核集成到 vLLM 中时，困惑度与任务精度保持完全相同。
+
+\begin{table}[t]
+    \centering
+    \footnotesize
+    \caption{与既有低精度 MMA 模拟和评估工具的比较。}
+    \label{tab:tool_comparison}
+    \resizebox{\columnwidth}{!}{
+    \begin{tabular}{l c c c c}
+        \toprule
+        \textbf{特性}
+        & \textbf{\makecell{MMA\\Sim~\cite{mma-sim}}}
+        & \textbf{\makecell{MATLAB\\ TC v0.2~\cite{matlab_tc}}}
+        & \textbf{\makecell{MX\\ Library~\cite{mx_lib}}}
+        & \textbf{本文} \\
+        \midrule
+        \makecell[l]{位精确\\MMA 算术}
+        & \cmark & \cmark & \xmark & \cmark \\
+        \midrule
+        GPU 加速
+        & \xmark & \xmark & \cmark & \cmark \\
+        \midrule
+        \makecell[l]{LLM 规模\\评估}
+        & \xmark & \xmark & \cmark & \cmark \\
+        \midrule
+        \makecell[l]{可配置\\参数扫描}
+        & \xmark & \cmark & \xmark & \cmark \\
+        \midrule
+        MX 格式支持
+        & \cmark & \xmark & \cmark & \cmark \\
+        \bottomrule
+    \end{tabular}
+    }
+\end{table}
+
+我们的框架是首个把位精确 Dot 级算术模拟与可在可配置算术参数下进行 GPU 加速 LLM 规模评估结合起来的框架（表~\ref{tab:tool_comparison}）。Microsoft MX 库~\cite{mx_lib} 支持 GPU 加速的 LLM 推理，但只建模格式级量化，捕获了表示误差而把 Dot 级算术效应留作未刻画；它无法复现第~\ref{subsec:cross_arch} 节所研究的跨架构推理差异。模拟核相对原生 tensor core 执行带来 69--207$\times$ 的减速（表~\ref{tab:overhead}，上）。然而，与提供同样位精确算术可配置性的工具相比，它在 LLM 规模 GEMM 形状上相对 MATLAB Tensor Core v0.2 实现了超过 1{,}000$\times$ 的加速（表~\ref{tab:overhead}，下），从而支撑了第~\ref{subsec:cross_arch}--\ref{subsec:exp_gdfs} 节的 MMA 算术设计空间刻画。
+
+\section{刻画跨架构差异}
+
+本节应用该模拟框架来刻画 MMA 累加配置如何影响跨 GPU 代际的 LLM 推理。我们在 FP8-E4M3 下比较 Hopper 与 Blackwell，这是两个架构都支持的最低精度（表~\ref{tab:mma_params}）。两者都使用 FDA 算法，但在累加精度上不同（F=13 与 F=25）。第~\ref{subsec:quantifying_error} 节量化 MMA 级算术误差。第~\ref{subsec:cascade} 节追踪其向任务级精度的传播。第~\ref{subsec:cross_arch} 节通过跨架构模拟确认，所观察到的差异仅源自 MMA 累加配置。
+
+\subsection{量化 MMA 累加误差}
+\label{subsec:quantifying_error}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig3.pdf}
+\caption{相对 FP64 真值的逐元素 FP8 MMA 累加误差。(a) LLaMA-3.1-70B $q$-proj 的绝对误差 CDF。(b) 六种 LLM 规模 GEMM 形状上的 RMSE。误差条表示 100 个随机种子上的 $\pm$1 标准差。}
+\label{fig:e1_microbench}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig4.pdf}
+\caption{正文所讨论 WinoGrande 例子上 Hopper（F=13）与 Blackwell（F=25）之间的逐 token log-probability 差异。
+\textit{上：}每个选项的逐 token log-probability 及其差值。
+\textit{下：}跨 token 位置的累积 log-probability 差距。}
+\label{fig:e2_logprob_divergence}
+\end{figure}
+
+由 MMA 累加精度截断引入的逐元素算术误差，远超过仅由浮点非结合性所固有的误差下限。在浮点算术中，加法不满足结合律：由于每个部分和处的中间舍入，累加结果取决于求值顺序~\cite{goldberg1991, ieee754, higham2002accuracy}。这种非结合性为点积实现中任意固定求和顺序建立了不可约的误差下限。此前工作已刻画了这种非结合性在 FP64 精度下对深度学习可复现性的影响~\cite{shanmugavelu2024fpna}。然而在低精度区间，我们的跨架构模拟（第~\ref{subsec:cross_arch} 节）表明，非结合性并不是推理差异的来源：当 MMA 累加参数匹配时，模拟与原生实现会给出逐位一致的结果，尽管它们在分块、调度与求和顺序上不同。主导误差来源反而是 MMA 累加本身固有的精度截断——这些实现在每个对齐步骤中使用向零舍入（RZ）把部分积截断到更窄的小数位宽（第~\ref{subsec:mma_arithmetic} 节）。为量化这两种误差来源，我们测量 Hopper（F=13）与 Blackwell（F=25）FP8 MMA 运算相对 FP64 真值的逐元素误差。符合 IEEE 754 的 FP32 累加~\cite{ieee754} 作为参考基线。
+
+我们使用从三种 LLM 架构（Qwen-7B~\cite{qwen25}、LLaMA-3.1-8B 与 LLaMA-3.1-70B~\cite{llama3}）提取的六种代表性 GEMM 形状构建微基准。输入矩阵取自高斯分布，转换为 FP8-E4M3，并以 FP64 CPU 矩阵乘法作为真值进行评估。上文引入的 FP32 累加作为误差下限基线。对每种配置测量其相对 FP64 真值的逐元素绝对误差与均方根误差（RMSE）。
+
+图~\ref{fig:e1_microbench}(a) 展示了 LLaMA-3.1-70B $q$-proj GEMM（$M{=}128$、$K{=}8192$、$N{=}8192$）逐元素绝对误差的累积分布。FP32 下限与 Blackwell（F=25）的分布重叠在同一误差范围内，Blackwell 的中位误差仅比 FP32 下限高 $2\times$。相比之下，Hopper（F=13）的中位误差比 Blackwell 大 ${10{,}153}\times$，且有相当比例元素的绝对误差超过 $10^{-1}$。参考基线与 Blackwell 在舍入模式（RNE 与 RZ）和累加实现上不同，但它们相近的误差分布表明这些差异对逐元素误差影响可以忽略。Blackwell 与 Hopper 共用相同的 FDA 算法与 RZ 舍入，只在小数位宽上不同（F=25 与 F=13）。这分离出小数位宽是这一四个数量级误差差距的主导来源。
+
+图~\ref{fig:e1_microbench}(b) 把比较扩展到从三种模型架构提取的六种 LLM 规模 GEMM 形状。Hopper 的 RMSE 范围为 $10^{-2}$ 到 $10^{0}$，而 Blackwell 则保持在 $10^{-5}$ 到 $10^{-4}$ 之间，在 $K$ 维较小的某些形状上甚至低于 FP32 下限。在所有形状上，Hopper 与 Blackwell 之间的差距一致地跨越三到四个数量级，确认该误差是小数位宽差异的系统性后果，而不是单一 GEMM 几何形状的假象。下一小节追踪这种 MMA 级误差如何经由 token 级 log-probability 传播到任务级精度差异。
+
+\subsection{从 MMA 误差到推理差异}
+\label{subsec:cascade}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig5.pdf}
+\caption{Hopper（F=13）与 Blackwell（F=25）在四个零样本基准上的预测翻转率。}
+\label{fig:e2_flip_rate}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Hopper（F=13）与 Blackwell（F=25）原生配置在 LLaMA-3.1-8B-Instruct（FP8-E4M3）上的端到端精度比较。$\Delta$ 表示 Hopper $-$ Blackwell。}
+\label{tab:e2_accuracy}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccc}
+\toprule
+\textbf{基准} & \textbf{Hopper (F=13)} & \textbf{Blackwell (F=25)} & \textbf{$\Delta$} \\
+\midrule
+WinoGrande  & 73.72 & 72.30 & $+$1.42 \\
+ARC-C       & 54.35 & 54.35 & 0.00 \\
+ARC-E       & 78.96 & 79.38 & $-$0.42 \\
+PIQA        & 81.07 & 80.85 & $+$0.22 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table*}[t]
+\centering
+\caption{在 LLaMA-3.1-8B-Instruct（FP8-E4M3）上的跨架构正确性验证。无论物理硬件为何，模拟配置都精确复现原生结果。\textsuperscript{\upshape a,\,b}}
+\label{tab:e3_cross_arch}
+\begin{tabular}{llcccccc}
+\toprule
+\textbf{配置} & \textbf{物理硬件} & \textbf{ARC-C} & \textbf{ARC-E} & \textbf{PIQA} & \textbf{WinoGrande} & \textbf{LAMBADA} & \textbf{WikiText-2 PPL} \\
+\midrule
+Hopper 原生              & H100          & 54.35 & 78.96 & 81.07 & 73.72 & 74.25 & 8.7564 \\
+Hopper 配置（模拟）   & RTX PRO 6000  & 54.35 & 78.96 & 81.07 & 73.72 & 74.25 & 8.7564 \\
+\midrule
+Blackwell 原生           & RTX PRO 6000  & 54.35 & 79.38 & 80.85 & 72.30 & 74.15 & 8.7502 \\
+Blackwell 配置（模拟）& H100          & 54.35 & 79.38 & 80.85 & 72.30 & 74.15 & 8.7502 \\
+\bottomrule
+\multicolumn{8}{l}{\fontsize{7pt}{8pt}\selectfont \textsuperscript{a}基准结果匹配到 16 位有效数字。} \\
+\multicolumn{8}{l}{\fontsize{7pt}{8pt}\selectfont \textsuperscript{b}在多项选择基准中，模拟核评估与 CUTLASS 原生评估在全部答案选项上的逐样本 log-probability 分数完全相同。} \\
+\end{tabular}
+\end{table*}
+
+MMA 级算术差异会通过 LLM 推理流水线传播，并影响任务级推理结果。我们把这种传播追踪为三步级联：逐元素 MMA 输出误差（步骤~1，在第~\ref{subsec:quantifying_error} 节量化）、token 级 log-probability 差异（步骤~2）、任务级精度差异（步骤~3）。在多项选择评估中，模型计算续写 token 的条件 log-probability，并把它们聚合为每个答案选项的累积 log-probability；选择负得最少（似然最高）的选项。因此，不同 MMA 配置引入的逐 token 差异会累积并可能颠倒选项排序，导致预测翻转。
+
+图~\ref{fig:e2_logprob_divergence} 说明了逐 token 差异如何在一个 WinoGrande~\cite{winogrande} 例子上累积为预测翻转：\emph{``Craig had never learned handwriting in school but Michael had learned beautiful script so, \_ always typed all their correspondence.''} 上方子图比较 Hopper（F=13）与 Blackwell（F=25）为每个答案选项赋予的逐 token log-probability；其下的 $\Delta$ 子图量化每个位置处的差异幅度。底部子图绘制跨 token 的累积 log-probability 差距（``Craig'' $-$ ``Michael''）：两种架构在前三个 token 上轨迹相近，但在 ``all'' 之后分叉，Hopper 的差距最终为正（选择 ``Craig''，正确），而 Blackwell 的为负（选择 ``Michael''，错误）。
+
+由 MMA 算术差异引起的预测翻转在多个基准上系统性出现。图~\ref{fig:e2_flip_rate} 报告了四个零样本基准上的翻转率，从 1.6\%（PIQA）到 5.2\%（WinoGrande），且翻转双向发生（既包括 Hopper 正确也包括 Blackwell 正确）。表~\ref{tab:e2_accuracy} 给出了由此产生的任务级精度差异：WinoGrande 表现出 $+1.42$ 个百分点的差距、有利于 Hopper；ARC-E 为 $-0.42$、有利于 Blackwell；ARC-C 无差异。精度差值在各基准上符号不一致，表明更高的累加精度并不一致地提升精度；相反，同一模型在相同量化格式下会因 MMA 内部配置不同而给出不同结果，这给跨平台 LLM 评估带来了可复现性隐忧。然而，这种可复现性差距目前还不能完全归因于 MMA 累加配置：两个架构在内存层次、调度及其他微架构方面也存在差异。为分离 MMA 小数位宽的贡献，下一小节在对方物理硬件上模拟各自的 MMA 配置。
+
+\subsection{跨架构正确性验证}
+\label{subsec:cross_arch}
+
+为分离第~\ref{subsec:cascade} 节的差异究竟源自 MMA 累加配置还是其他微架构差异，我们进行了跨架构模拟实验。使用第~\ref{sec:methodology} 节所述的模拟框架，我们在 Blackwell 物理硬件（RTX PRO 6000~\cite{nvidia-rtx-blackwell}）上运行 Hopper 的 MMA 配置（FDA，F=13），反之在 Hopper 物理硬件（H100~\cite{nvidia-hopper}）上运行 Blackwell 的配置（FDA，F=25）。如果观察到的差异可归因于 MMA 累加参数，那么无论底层物理平台为何，模拟结果都应匹配相应的原生结果。
+
+本实验也控制了软件层面的混杂因素。两个平台都由相同的 Docker 镜像、相同的 vLLM 构建执行；GEMM 核之外的所有软件都逐位相同。其余的不确定性来源——包括库与工具链版本、编译选项、采样设置与静态量化缩放——同样通过共享构建保持一致，或在运行配置中固定。原生运行使用 CUTLASS~\cite{cutlass} GEMM 核并分派到硬件 tensor core。模拟运行用自定义 CUDA 核替换 GEMM，在 CUDA 核上复现目标 MMA 累加配置（第~\ref{sec:methodology} 节）。两种实现不共享代码：它们在分块、调度与浮点求值顺序上不同。然而，当累加参数一致时，模拟结果产生与原生结果逐位一致的 BF16 log-probability。这种跨核实现、求和顺序与物理平台的不变性确认：仅\emph{累加配置}就决定了输出差异。
+
+表~\ref{tab:e3_cross_arch} 确认了这一预测：不同物理硬件上的模拟配置在全部六个基准上精确复现原生结果。在 RTX PRO 6000 上模拟的 Hopper 配置复现了 H100 上 Hopper 原生的每一项指标。在 H100 上模拟的 Blackwell 配置与 RTX PRO 6000 上 Blackwell 原生完全一致，包括任务精度与困惑度。这种精确匹配在完整数值精度上成立，确认了跨物理平台的位级保真度。我们得出结论：跨架构差异仅可归因于 MMA 累加配置，不存在来自其他微架构差异的残余差异。第~\ref{sec:experiments} 节利用这一经验证的框架来探索商用部署配置之外的 MMA 设计空间。
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig6.pdf}
+  \caption{LLaMA-3.1-8B-Instruct 的 CoFDA 设计空间。(a--c)~C 融合与 C 解耦累加下 WikiText-2 困惑度随 $F$ 的变化；虚线标出基线困惑度。(d--f)~每操作能耗随 $F$ 的变化；虚线表示每种累加模式的几何平均能耗，圈出的点标出每种模式下能耗最低的 iso-accuracy 配置。}
+  \label{fig:e4_cofda}
+\end{figure*}
+
+\section{设计空间评估}
+\label{sec:experiments}
+
+\subsection{实验设置}
+\label{subsec:exp_setup}
+
+\begin{table}[t]
+    \centering
+    \caption{设计空间探索中评估的模型。}
+    \label{tab:eval_models}
+    \renewcommand{\arraystretch}{0.85}
+    \resizebox{\columnwidth}{!}{
+
+    \begin{tabular}{l l l l l}
+        \toprule
+        \textbf{家族} & \textbf{规模} & \textbf{模型} & \textbf{模态} & \textbf{格式} \\
+        \midrule
+        LLaMA   & 8B  & LLaMA-3.1-8B-Instruct & 语言 & FP8, MXFP4, NVFP4 \\
+                & 70B & LLaMA-3.1-70B-Instruct & 语言 & MXFP4, NVFP4 \\
+        \midrule
+        Mistral & 7B  & Mistral-7B-Instruct-v0.2 & 语言 & FP8, MXFP4, NVFP4 \\
+        \midrule
+        Qwen    & 7B  & Qwen2.5-7B-Instruct & 语言 & FP8, MXFP4, NVFP4 \\
+                & 14B & Qwen2.5-14B-Instruct & 语言 & FP8, MXFP4, NVFP4 \\
+        \midrule
+        Qwen3-MoE & 30B-A3B & Qwen3-30B-A3B & 语言 & FP8 \\
+        \midrule
+        Qwen-VL & 7B  & Qwen2.5-VL-7B-Instruct & 视觉-语言 & FP8, MXFP4, NVFP4 \\
+        \bottomrule
+    \end{tabular}
+    }
+\end{table}
+
+\textbf{模型与基准。}
+表~\ref{tab:eval_models} 列出了评估中使用的七个模型，涵盖五个家族（LLaMA~\cite{llama3}、Mistral~\cite{mistral}、Qwen~\cite{qwen25}、Qwen3-MoE~\cite{qwen3}、Qwen-VL~\cite{qwen25vl}）、从 7B 到 70B 的参数规模范围，以及两种模态（语言与视觉-语言）。对语言模型，我们使用 lm-eval-harness~\cite{lm-eval-harness} 测量 WikiText-2~\cite{wikitext} 上的困惑度，以及 ARC-Easy、ARC-Challenge~\cite{arc}、PIQA~\cite{piqa}、WinoGrande~\cite{winogrande} 与 LAMBADA~\cite{lambada} 上的零样本精度。为评估 decode 阶段生成（每个 token 通过窄矩阵乘法自回归产生），我们在思维链提示下测量 GSM8K\,\cite{gsm8k} 精度与 HumanEval\,\cite{humaneval} 的 pass@1，均使用贪心解码。
+对视觉-语言模型，我们使用 lmms-eval~\cite{lmms-eval} 报告 MMStar~\cite{mmstar} 上的精度。
+
+\textbf{评估方法。}
+我们通过 LLM-Compressor~\cite{llmcompressor} 的 PTQ，把预训练的 BF16 模型量化到 FP8-E4M3、MXFP4-E2M1 与 NVFP4-E2M1。
+对所有线性层 GEMM 运算，权重与激活都被量化到目标格式；向量运算与 KV cache 保持 BF16。量化后的模型连同 MMA 模拟核（第~\ref{sec:methodology} 节）加载到 vLLM~\cite{vllm} 中，以扫描累加配置。
+
+\textbf{硬件综合。}
+为共同评估每种累加配置的硬件代价，我们用 RTL 实现完整的 MMA 点积数据通路。所综合的单元处理一个 MMA tile 的 $K$ 维（最高 $K{=}64$ 个元素），涵盖乘法器阵列、累加级与 FP32 归一化。所有累加参数（$F$、$G$、$CS$、$GS$）都是硬件参数，因此每种配置产生一个不同的数据通路。我们使用 Synopsys Design Compiler，在商用 28\,nm 工艺节点、目标频率 500\,MHz 下综合每种配置。
+
+\subsection{累加位宽与 CS 的影响}
+\label{subsec:exp_cofda}
+
+本小节在 LLaMA-3.1-8B-Instruct 上，对 CoFDA 累加下的小数位宽 $F$ 与块大小 $CS$ 进行扫描，对全部三种格式评估 C 融合与 C 解耦两种模式（第~\ref{subsec:mma_arithmetic} 节）。表~\ref{tab:cofda_sweep} 总结了扫描范围；每种格式的基线为最大 $CS$ 下的 $F{=}25$，对应 Blackwell 对 FP8 的原生精度。
+
+\begin{table}[t]
+    \caption{每种格式的 CoFDA 设计空间扫描配置。}
+    \label{tab:cofda_sweep}
+    \centering
+    \small
+    \begin{tabular}{@{} l ccc @{}}
+        \toprule
+        \textbf{参数} & \textbf{FP8} & \textbf{MXFP4} & \textbf{NVFP4} \\
+        \midrule
+        $K$（tile 维度）  & 32 & \multicolumn{2}{c}{64} \\
+        \cmidrule(lr){1-1} \cmidrule(lr){2-2} \cmidrule(lr){3-4}
+        $CS$（块大小）     & 16, 32 & 16, 32 & 16 \\
+        \cmidrule(lr){1-1} \cmidrule(lr){2-2} \cmidrule(lr){3-3} \cmidrule(lr){4-4}
+        $F$（小数位） & \multicolumn{3}{c}{3, 5, 7, 9, 11, 13, 17, 21, 25} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig7.pdf}
+  \caption{LLaMA-3.1-8B-Instruct 在 MXFP4、NVFP4 与 FP8 上 GDFS 的精度--能耗权衡。阴影带标出 iso-accuracy 区域；星号标出 Blackwell 原生配置；圈出的点描绘 Pareto 前沿。Pareto 最优点上的注释报告了相对参考配置的面积节省。}
+  \label{fig:e5_gdfs}
+\end{figure*}
+
+图~\ref{fig:e4_cofda}(a)--(c) 给出了两种累加模式下 WikiText-2 困惑度随 $F$ 的变化。在 C 融合下，三种格式都表现出三个不同的精度区域：灾难区（$\Delta\text{PPL}/\text{PPL}_{\text{baseline}} > 50\%$）、过渡区（$\leq 50\%$）与 iso-accuracy 区（$\leq 1\%$），其中 FP8 与 NVFP4 的 iso-accuracy 阈值为 $F{\geq}13$，MXFP4 为 $F{\geq}11$。在过渡区与 iso-accuracy 区，块大小的影响可以忽略，所有测试的 $CS$ 值给出几乎相同的困惑度（差异在 0.03~PPL 以内）。在 C 解耦下（以 DotGeneral 级 $F{=}23$ 评估），三种格式都能把 iso-accuracy 维持到低至 $F{=}7$，即使在 $F{=}3$ 时困惑度仍处于过渡区而非灾难区。累加器 $C$ 不在降精度数据通路内，因此不受 Dot 级精度降低的影响。
+
+图~\ref{fig:e4_cofda}(d)--(f) 绘制了每种配置的能耗代价。在相同 $F$ 下，C 解耦配置平均比 C 融合多消耗 17.3--20.5\% 的能量，因为解耦阶段增加了硬件开销（虚线）。然而在 iso-accuracy 区内，这一差距收窄：C 解耦比 C 融合最优点分别多需要 4.9\%（MXFP4）与 8.7\%（NVFP4）的能量，而在 FP8 上实现了低 12.0\% 的能量——在 FP8 上运行在 $F{=}5$ 降低了足够的累加代价以抵消解耦开销。
+
+\subsection{GDFS：扫描 (G, F) 空间}
+\label{subsec:exp_gdfs}
+
+本小节在 LLaMA-3.1-8B-Instruct 上，对 GDFS 累加下的组内精度 $G$、组间精度 $F$ 与组大小 $GS$ 进行扫描，覆盖全部三种格式。表~\ref{tab:gdfs_sweep} 列出扫描范围；基线为 Blackwell 原生配置（表~\ref{tab:mma_params}）：$G{=}6$、$F{=}35$、$GS{=}16$（MXFP4/NVFP4）与 FDA $F{=}25$（FP8）。
+
+\begin{table}[t]
+    \caption{每种格式的 GDFS 设计空间扫描配置。}
+    \label{tab:gdfs_sweep}
+    \centering
+    \small
+    \begin{tabular}{@{} l ccc @{}}
+        \toprule
+        \textbf{参数} & \textbf{MXFP4} & \textbf{NVFP4} & \textbf{FP8} \\
+        \midrule
+        $K$（tile 维度） & \multicolumn{2}{c}{64} & 32 \\
+        \cmidrule(lr){1-1} \cmidrule(lr){2-3} \cmidrule(lr){4-4}
+        $GS$（组大小）    & 16, 32 & 16 & 8, 16 \\
+        \cmidrule(lr){1-1} \cmidrule(lr){2-2} \cmidrule(lr){3-3} \cmidrule(lr){4-4}
+        $G$（组内）    & \multicolumn{2}{c}{3, 4, 5, 6\textsuperscript{*}} & 3, 4, 5, 6, 13, 32\textsuperscript{*} \\
+        \cmidrule(lr){1-1} \cmidrule(lr){2-3} \cmidrule(lr){4-4}
+        $F$（组间）    & \multicolumn{3}{c}{7, 9, 10, 11, 13, 15, 25, 35} \\
+        \bottomrule
+        \multicolumn{4}{l}{\fontsize{6pt}{7pt}\selectfont \textsuperscript{*}每种格式理论上无损的组内小数位宽。} \\
+    \end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/fig8.pdf}
+  \caption{在 Pareto 最优 $F$ 下，GDFS 跨 $G$ 值的逐基准相对基线精度差值：MXFP4 与 NVFP4 为 $F{=}11$，FP8 为 $F{=}13$。(a)~MXFP4（$GS{=}16$）。(b)~NVFP4（$GS{=}16$）。(c)~FP8（$GS{=}8$）。}
+  \label{fig:e5_gdfs_perbm}
+\end{figure}
+
+图~\ref{fig:e5_gdfs} 在困惑度--能耗平面上绘制了全部三种格式的 GDFS 设计空间。每个面板中的阴影带标出第~\ref{subsec:exp_cofda} 节定义的 iso-accuracy 区域。三个面板具有相同的结构模式：组内精度 $G$ 决定一个配置是否落在 iso-accuracy 带内。组间精度 $F$ 把设计点向右推（更高能耗）而不改善困惑度，正如连接相同 $G$ 配置的轨迹线所示。因此每个面板中的 Pareto 前沿都位于最高精度配置左侧很远，表明在 iso-accuracy 区内可以实现可观的硬件代价降低。
+
+对于全部三种格式，$G{\geq}4$ 足以达到 iso-accuracy，而 $G{=}3$ 仍在带外。对两种 FP4 格式，$GS{=}16$ 是 Pareto 更优的组大小；Pareto 最优配置对于 MXFP4 为 $G{=}4$、$F{=}11$、$GS{=}16$（相对 Blackwell 原生减少 20.4\% 面积、减少 16.3\% 能耗），对于 NVFP4 为 $G{=}4$、$F{=}11$、$GS{=}16$（减少 18.6\% 面积、减少 16.7\% 能耗）。对 FP8，$GS{=}8$ 更优，Pareto 最优点为 $G{=}4$、$F{=}13$、$GS{=}8$（相对 $G{=}32$、$F{=}35$ 减少 54.1\% 面积、减少 51.1\% 能耗）。更高的 $F$ 阈值反映了 FP8 更宽的元素乘积动态范围，它需要更多的组间精度。表~\ref{tab:ppa_summary} 报告了 Pareto 最优与参考配置的综合结果；它们都落在上文确立的 iso-accuracy 区内。
+
+\begin{table}[t]
+\centering
+\caption{Pareto 最优与参考 GDFS 配置的 PPA（28\,nm，500\,MHz）。$\Delta$PPL 相对每种格式的 Blackwell 原生基线。Pareto 最优行以\textbf{粗体}标出。}
+\label{tab:ppa_summary}
+\renewcommand{\arraystretch}{0.85}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{ll r r r }
+\toprule
+\textbf{格式} & \textbf{配置} & \makecell{\textbf{面积} \\ ($\mu$m$^2$)} & \makecell{\textbf{每操作能耗} \\ (fJ)} & \textbf{$\Delta$PPL} \\
+\midrule
+FP8    & $F{=}25$ (BW)\textsuperscript{*}               & 16,685 & 209.6 & +0.000 \\
+FP8    & $G{=}32$, $F{=}35$, $GS{=}8$              & 17,843 & 189.7 & +0.000 \\
+\textbf{FP8}    & \textbf{$G{=}4$,  $F{=}13$, $GS{=}8$}  & \textbf{8,182}  & \textbf{92.8} & \textbf{+0.086} \\
+\midrule
+MXFP4  & $G{=}6$, $F{=}35$, $GS{=}16$ (BW)       & 10,494 &  58.0 & +0.000 \\
+\textbf{MXFP4}  & \textbf{$G{=}4$,  $F{=}11$, $GS{=}16$} & \textbf{8,357}  & \textbf{48.6} & \textbf{+0.034} \\
+\midrule
+NVFP4  & $G{=}6$, $F{=}35$, $GS{=}16$ (BW)       & 11,904 &  65.7 & +0.000 \\
+\textbf{NVFP4}  & \textbf{$G{=}4$,  $F{=}11$, $GS{=}16$} & \textbf{9,684}  & \textbf{54.7} & \textbf{+0.072} \\
+\bottomrule
+        \multicolumn{5}{l}{\fontsize{6pt}{7pt}\selectfont \textsuperscript{*}Blackwell FP8 采用 FDA 算法。硬件按 FDA 配置综合。} \\
+\end{tabular}%
+
+}
+\end{table}
+
+图~\ref{fig:e5_gdfs_perbm} 报告了在每种格式的 Pareto 最优组间精度下（MXFP4 与 NVFP4 为 $F{=}11$，FP8 为 $F{=}13$），跨 $G$ 值的逐基准精度差值。图~\ref{fig:e5_gdfs} 中识别出的 Pareto 最优配置——三种格式均为 $G{=}4$——在每个基准上都保持在基线 1.1\%pt 以内：最差情况下降为 MXFP4 的 $-0.6\%pt$（WinoGrande）、NVFP4 的 $-1.1\%pt$（WinoGrande）与 FP8 的 $-0.5\%pt$（ARC-E）。$G{=}3$ 是唯一产生明显退化的设置（MXFP4 在 ARC-C 上 $-1.9\%pt$，FP8 在 ARC-C 上 $-1.5\%pt$），与它在图~\ref{fig:e5_gdfs} 中位于 iso-accuracy 带外一致。
+
+对 MXFP4，在匹配 $(G, F)$ 下 $GS{=}32$ 比 $GS{=}16$ 多占 9.7--21.4\% 的面积（平均 16.8\%），却不带来任何困惑度优势。图~\ref{fig:gdfs_submodule} 通过子模块综合分解确认了这一点：从 $GS{=}16$ 到 $GS{=}32$，组内面积增加 34.5--37.2\%，而组间面积减少 26.8--28.1\%。组内增加占主导，产生净 11.2--19.6\% 的总面积开销。尽管 OCP MX 规范定义了 32 元素的块大小，这些结果表明把组内累加进一步细分为 16 个元素的组可以在不牺牲精度的情况下降低硬件代价。
+
+\begin{figure}[t]
+ \centering
+ \includegraphics[width=\columnwidth]{figures/fig9.pdf}
+ \caption{MXFP4 下跨六个 $(G, F)$ 配置的 GDFS 子模块面积开销（$GS{=}32$ 相对 $GS{=}16$）。}
+ \label{fig:gdfs_submodule}
+\end{figure}
+
+\begin{figure*}[t]
+ \centering
+ \includegraphics[width=\textwidth]{figures/fig10.pdf}
+ \caption{CoFDA 与 GDFS 下跨模型家族与规模的归一化 WikiText-2 困惑度。(a--c)~CoFDA：归一化困惑度随 $F$ 的变化（FP8/MXFP4 取 $CS{=}32$，NVFP4 取 $CS{=}16$）；红色斜线柱表示灾难性的 $F{=}7$ 配置，并标注原始 PPL 值。(d--f)~GDFS：按组内精度 $G$ 分组的归一化困惑度，柱色按组间精度 $F$ 着色（MXFP4/NVFP4 取 $GS{=}16$，FP8 取 $GS{=}8$）。}
+ \label{fig:e6_trend}
+\end{figure*}
+
+\begin{figure}[t]
+ \centering
+ \includegraphics[width=\columnwidth]{figures/fig11.pdf}
+ \caption{LLaMA-3.1-8B-Instruct 在 GSM8K（精确匹配）与 HumanEval（pass@1）上的 decode 阶段精度。(a)~FP8-CoFDA（$CS{=}32$）随 $F$ 的变化。(b)~NVFP4-GDFS（$GS{=}16$）随 $(G, F)$ 的变化。}
+ \label{fig:e8_decode}
+\end{figure}
+
+\subsection{跨模型家族、规模、模态与生成任务的趋势}
+\label{subsec:exp_trend}
+
+\begin{table}[t]
+\centering
+\caption{Qwen2.5-VL-7B-Instruct 在 CoFDA（FP8/MXFP4 取 $CS{=}32$，NVFP4 取 $CS{=}16$）与 GDFS（MXFP4/NVFP4 取 $GS{=}16$，FP8 取 $GS{=}8$）下的 MMStar 精度（\%）。}
+\label{tab:e6_vl_combined}
+\footnotesize
+\renewcommand{\arraystretch}{0.85}
+
+\smallskip
+\noindent\textbf{(a) CoFDA}\\[2pt]
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}} l r r r r r r}
+\toprule
+格式 & $F{=}7$ & $F{=}9$ & $F{=}13$ & $F{=}17$ & $F{=}21$ & $F{=}25$ \\
+\midrule
+FP8    & 58.03 & 60.79 & 62.10 & 62.57 & 62.21 & 61.90 \\
+MXFP4  & 53.19 & 55.93 & 57.32 & 56.76 & 56.68 & 56.68 \\
+NVFP4  & 55.75 & 60.22 & 61.23 & 61.14 & 60.49 & 61.28 \\
+\bottomrule
+\end{tabular*}
+
+\smallskip
+\noindent\textbf{(b) GDFS}\\[2pt]
+\setlength{\aboverulesep}{2pt}
+\setlength{\belowrulesep}{2pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}} l r r r r r}
+\toprule
+格式 & $G$ & $F{=}10$ & $F{=}13$ & $F{=}25$ & $F{=}35$ \\
+\midrule
+\multirow{4}{*}{FP8}    &  3 & 62.11 & 61.37 & 61.03 & 61.03 \\
+                         &  4 & 61.37 & 61.39 & 61.79 & 61.79 \\
+                         & 13 & 62.26 & 62.10 & 62.20 & 62.07 \\
+                         & 32 & 62.15 & 62.44 & 62.00 & 62.55 \\
+\cmidrule(lr){1-6}
+\multirow{4}{*}{MXFP4}  &  3 & 56.57 & 56.07 & 57.14 & 57.14 \\
+                         &  4 & 56.62 & 57.54 & 56.59 & 56.59 \\
+                         &  5 & 56.96 & 56.60 & 55.26 & 55.26 \\
+                         &  6 & 57.47 & 56.01 & 56.68 & 56.68 \\
+\cmidrule(lr){1-6}
+\multirow{4}{*}{NVFP4}  &  3 & 60.79 & 60.46 & 61.18 & 61.18 \\
+                         &  4 & 61.18 & 61.59 & 60.68 & 60.74 \\
+                         &  5 & 61.94 & 61.64 & 61.73 & 61.83 \\
+                         &  6 & 60.61 & 61.87 & 61.88 & 61.70 \\
+\bottomrule
+\end{tabular*}
+\setlength{\aboverulesep}{0.4ex}
+\setlength{\belowrulesep}{0.65ex}
+\renewcommand{\arraystretch}{1.0}
+\end{table}
+本小节考察第~\ref{subsec:exp_cofda} 与第~\ref{subsec:exp_gdfs} 节在 LLaMA-3.1-8B-Instruct 上观察到的累加设计空间特征，是否沿着四个维度推广到该稠密、以 prefill 为主的设定之外：模型家族与规模、模态、稀疏（MoE）路由，以及自回归生成的 decode 阶段。我们额外评估四个语言模型——LLaMA-3.1-70B、Mistral-7B、Qwen2.5-7B 与 Qwen2.5-14B——在 WikiText-2 困惑度上的表现。我们还评估一个视觉-语言模型——Qwen2.5-VL-7B——在 MMStar~\cite{mmstar}（一个跨感知、推理与数学的多领域 VLM 基准）上的表现，报告总体平均精度。对稀疏路由，我们纳入 Qwen3-30B-A3B，这是一个混合专家模型，其路由每个 token 只激活 30B 参数中的 3B，从而相对稠密模型减少了每个专家的有效归约长度~$K$~。所有模型都在选定的 CoFDA 与 GDFS 配置下、跨 FP8、MXFP4 与 NVFP4 进行评估。
+为探测 decode 阶段（每个 token 通过窄矩阵乘法生成），我们在 LLaMA-3.1-8B-Instruct 上测量 GSM8K 与 HumanEval 精度（图~\ref{fig:e8_decode}）。
+图~\ref{fig:e6_trend} 给出语言模型困惑度，表~\ref{tab:e6_vl_combined} 报告视觉-语言结果。
+
+跨三个模型家族（LLaMA、Mistral、Qwen）以及从 7B 到 70B 的规模，CoFDA 与 GDFS 设计空间特征与在 LLaMA-3.1-8B-Instruct 上观察到的结果一致（第~\ref{subsec:exp_cofda} 与~\ref{subsec:exp_gdfs} 节）。第~\ref{subsec:exp_cofda} 节表明，在 LLaMA-3.1-8B-Instruct 上 CoFDA 困惑度在 $F{=}7$ 时灾难性退化，在 $F{\geq}13$ 时达到 iso-accuracy。图~\ref{fig:e6_trend}(a--c) 显示 Mistral-7B 与 Qwen2.5-7B 在全部三种格式上具有一致的模式。
+
+第~\ref{subsec:exp_gdfs} 节指出组内精度 $G$ 是 GDFS 困惑度的主导因素，组间精度 $F$ 影响可忽略。图~\ref{fig:e6_trend}(d--f) 对 Mistral-7B 与 Qwen2.5-7B 确认了这一点：柱高在不同 $G$ 组之间变化，但在每组内保持稳定。这些特征在同一家族内扩大模型规模时也持续存在。Qwen2.5-14B 在全部三种格式上的行为与 Qwen2.5-7B 一致（图~\ref{fig:e6_trend}(a--f)）。LLaMA-3.1-70B 在 MXFP4 与 NVFP4 下评估，也同样遵循在 LLaMA-3.1-8B-Instruct 上观察到的模式（图~\ref{fig:e6_trend}(b,\,c,\,e,\,f)）。
+
+在稠密模型上观察到的设计空间也适用于稀疏激活的 MoE 模型，尽管每个专家在远少得多的元素上进行归约。Qwen3-30B-A3B 把每个 token 路由到其专家的一小部分，每个专家都远比稠密层窄：其投影仅在少至 $768$ 个元素上归约，而 LLaMA-3.1-8B-Instruct FFN 为 $14{,}336$。在 CoFDA 下（图~\ref{fig:e6_trend}(a)），困惑度在 $F{\geq}13$ 达到 iso-accuracy，与稠密语言模型所见阈值相同；在 $F{=}7$ 时精度仅退化到过渡区，而不是稠密模型上观察到的灾难性崩溃。在 GDFS 下（图~\ref{fig:e6_trend}(d)），组内精度 $G$ 再次驱动困惑度，而组间精度 $F$ 影响可忽略，$G{\geq}5$ 对所有评估的 $F$ 都足以达到 iso-accuracy。
+
+同样的趋势也延伸到视觉-语言评估。表~\ref{tab:e6_vl_combined} 报告 Qwen2.5-VL-7B 在 CoFDA 与 GDFS 配置下的 MMStar 精度。在 CoFDA 下（表~\ref{tab:e6_vl_combined}(a)），$F{=}7$ 在全部格式上都带来明显的精度下降，而 $F{\geq}13$ 保持接近 $F{=}25$ 基线的精度。在 GDFS 下（表~\ref{tab:e6_vl_combined}(b)），三种格式的精度在所有评估的 $G$ 与 $F$ 配置上都保持稳定。
+
+同样的行为也出现在 decode 阶段，其中每个 token 通过窄矩阵-向量积生成。在 LLaMA-3.1-8B-Instruct 上，FP8-CoFDA 在 GSM8K（思维链）与 HumanEval 上（图~\ref{fig:e8_decode}(a)），两项任务在高 $F$ 时都跟随其 $F{=}25$ 基线，但随着 $F$ 降低而下降，在 $F{=}7$ 时崩溃到接近零（$0.6\%$ 与 $0\%$）。在 NVFP4-GDFS 下（图~\ref{fig:e8_decode}(b)），组内精度 $G$ 支配精度而组间精度 $F$ 影响很小，与 prefill 中一样。decode 阶段生成表现出与 prefill 相同的精度敏感性，随着自回归解码在序列上累积误差，低 $F$ 时精度崩溃。
+
+\section{讨论}
+\subsection{走向在 OCP MX 中规定累加语义}
+
+OCP MX 规范把内部累加精度留作实现定义的决定，在其初版中是一个合理的务实选择，容纳了具有根本不同点积架构的厂商。然而，我们的结果表明，这种欠指定对跨平台可复现性与硬件效率都有可度量的后果，说明 MMA 累加配置不是一个次要的实现细节，而是值得明确标准化的设计变量。
+
+这些性质直接影响跨平台可复现性（第~\ref{subsec:cross_arch} 节）与硬件效率（第~\ref{subsec:exp_cofda}--\ref{subsec:exp_gdfs} 节），但目前对终端用户不可见。我们认为规范未来的修订应正式定义刻画 MMA 算术语义的参数。具体来说，这意味着标准化本文与 \cite{mma-sim} 建立的词汇：小数位宽 $F$、Dot 微架构（CoFDA 与 GDFS）及其相关参数（CoFDA 的 $CS$；GDFS 的 $GS$ 与 $G$），以及累加器耦合模式（C 融合与 C 解耦）。这些参数完全决定 Dot 与 DotGeneral 运算的数值行为（第~\ref{subsec:exp_cofda}--\ref{subsec:exp_gdfs} 节），并且已隐含在每一个商用实现中（表~\ref{tab:mma_params}）。所缺少的是一个规范层面的定义，使用户能够直接比较硬件产品——例如区分某个加速器使用 $F{=}13$ 的 C 融合累加还是 $F{=}25$ 的 C 解耦累加。
+
+我们的刻画可归纳为低精度 MMA 设计的三条准则。第一，累加器耦合是影响最大的选择：C 解耦累加能把 iso-accuracy 保持到低至 $F{=}7$，而 C 融合在相同小数位宽下崩溃（第~\ref{subsec:exp_cofda} 节），因此能够承受解耦阶段面积的架构应优先采用 C 解耦，并回收释放出的 Dot 级位。第二，在 GDFS 下，仅组内精度 $G$ 就决定一个配置是否 iso-accurate——所有评估格式中 $G{\geq}4$ 都足够——而组间精度 $F$ 只抬高能耗而不改善精度（第~\ref{subsec:exp_gdfs} 节）；因此精度预算应花在 $G$ 上，而不是 $F$ 上。第三，16 元素的组内大小在 Pareto 意义上优于 OCP 默认的 32 元素块，在匹配精度下降低面积。
+
+在这些准则之外，C 解耦累加的容差还指向一个进一步的设计空间。本文中，C 解耦累加以完整 FP32 精度整合 $C$，但它对 $F{=}7$ 的容差暗示了一种折中：以低于 FP32 但宽于 $F$ 的精度累加 $C$，可能进一步降低累加器硬件代价同时保持精度。另一个方向是随机舍入~\cite{gupta2015deep,xia2021stochastic_rounding,chang2022esru} 对推理精度与硬件代价的影响。刻画这种中等精度 C 解耦设计空间留待未来工作。
+
+\subsection{对可复现性与基准测试的启示}
+除非明确指定 MMA 累加配置，否则在低精度格式下获得的 LLM 基准结果无法完全复现。第~\ref{subsec:cross_arch} 节的跨架构模拟把 Hopper 与 Blackwell 之间的推理分数差异仅归因于 MMA 累加配置，证明硬件算术本身就能驱动所观察到的精度差异。
+
+更广泛地说，我们建议把 MMA 配置变化纳入面向模型鲁棒性的标准评估实践，类似于随机种子变化在 LLM 评估中已成为标准做法~\cite{random_seed}。第~\ref{subsec:cascade} 节显示，在相同模型、相同量化格式、相同软件二进制下，不同 GPU 代际之间多达 5.2\% 的 WinoGrande 预测发生翻转。这表明低精度推理中的模型输出对数据格式之外的算术参数也很敏感。报告跨 MMA 配置的精度范围，将能更完整地描绘模型在接近部署现实条件下的可靠性。
+
+\subsection{局限与范围}
+\label{subsec:limitations}
+
+\textbf{Attention 范围。} 我们的评估替换了线性层 GEMM，但把 attention 保留在 vLLM 的 BF16 默认设置（第~\ref{subsec:kernel} 节），因此所刻画的效应是投影与前馈路径的效应。Attention 本身在数值上也很敏感：SageAttention2~\cite{sageattention2} 报告了 FP8 $PV$ 乘积中的累加误差，并用两级累加器加以缓解。为评估这一排除，我们对一种配置模拟了 FP8 attention（CoFDA，$CS{=}32$，Hopper $F{=}13$ 与 Blackwell $F{=}25$）。当 attention 也使用 FP8 时，WinoGrande 的翻转率从 $5.2\%$ 上升到 $6.8\%$，ARC-C 从 $5.1\%$ 上升到 $5.6\%$，因此上文仅 GEMM 的差异是一个下界：两者都是短序列任务，而在没有 SageAttention2 两级累加器这类缓解措施时，FP8 $PV$ 误差会随序列长度增长。对 attention 累加的完整刻画，尤其是在长上下文工作负载上，仍然是一个开放问题。
+
+\textbf{软件级缓解。} 我们的刻画固定了软件归约策略；在实践中它也是一个变量。累加行为不仅由每条指令的小数位宽塑造，也由软件核编排归约的方式塑造，例如把 $K$ 划分到不同线程块的 split-K GEMM。为检验这样的核能否恢复低 $F$ 精度，我们在 CoFDA 核中增加了一条运行时 split-K 路径，把 $K$ 划分成若干段，每段在 $F$ 位数据通路中累加，并在 FP32 中合并部分和。在 LLaMA-3.1-8B-Instruct 上取 $\text{split-}K{=}8$ 时，$F{=}9$ 的 WikiText-2 困惑度从 $11.31$ 改善到 $8.78$，恢复到 $F{=}25$ 的 $8.75$ 基线，因此低至 $F{=}9$ 的配置仍处于 iso-accuracy 区内。然而收益是有界的：$F{=}7$ 退化到 $9.22$，$F{\le}5$ 崩溃（$F{=}5$：$24.4$）。因此 split-K 把该区域扩展到 $F{\ge}9$，但不能消除对 $F$ 的依赖：$F{\le}7$ 无法恢复。剩余损失来自每条指令的 MMA 精度，这是 DotGeneral 级归约无法改变的。同时处理两个层级——Dot 级精度与 DotGeneral 级归约——的缓解措施是未来工作的一个有希望的方向。
+
+\section{相关工作}
+
+\textbf{MMA 算术建模。} {}
+MMA-Sim~\cite{mma-sim} 把 NVIDIA Tensor Core 与 AMD Matrix Core 的累加算法逆向为 GEMM 核级的 Python 参考模型。MATLAB Tensor Core v0.2~\cite{matlab_tc} 支持可配置的参数扫描，但只支持单 GEMM 评估。Fasi 等~\cite{fasi2021} 与 Li 等~\cite{li2024fttn} 实证刻画了更早的 Tensor Core 与 Matrix Core 代际的数值性质，但没有构建完整参考模型。我们在自定义 CUDA 核中独立重新实现并验证这些模型（第~\ref{subsec:validation} 节）。基于其参数，我们在三方面超越了这种核级刻画：(i)~在所有其他变量受控下分离出累加配置是跨架构推理差异的原因（第~\ref{subsec:cross_arch} 节）；(ii)~量化其对五个模型家族、七个基准、规模最高达 70B 的模型级精度的影响（第~\ref{sec:experiments} 节）；(iii)~将其转化为 Pareto 最优的精度--PPA 设计点（第~\ref{subsec:exp_gdfs} 节）。据我们所知，本文是首个支持在 LLM 规模下配置算术参数的 GPU 加速 MMA 模拟核，其运行速度比 MMA-Sim 的实现快 $11{,}065\times$--$30{,}539\times$。
+
+\textbf{块缩放格式与 Microscaling。}
+OCP Microscaling 规范~\cite{ocp-mx-spec} 定义了一系列块缩放格式，已被扩展用于 LLM 服务~\cite{mx+}、适配到标准 PTQ 流水线~\cite{kancharla2024ptq_mx}，并应用于权重与激活的 4 位浮点量化~\cite{liu2023llmfp4}。这些研究有一个共同局限，即依赖伪量化：数值被限制到目标格式范围，但点积在 FP32 或 BF16 等更高精度算术中计算，从而捕获了表示误差却没有捕获内部累加效应~\cite{egiazarian2025mrgptq, lee2024amxfp4}。我们的工作通过评估可配置 MMA 累加参数下的 MX 格式，补充了这一研究，分离出伪量化所遗漏的算术级效应~\cite{mx_lib}。
+
+\textbf{实践中的累加精度。}
+DeepSeek-V3~\cite{deepseek-v3} 报告称 Hopper 上的 FP8 累加精度导致训练不稳定，需要周期性地把部分和提升到 CUDA 核。SageAttention2~\cite{sageattention2} 提出了针对 FP8 attention 中累加误差的核级缓解措施。两者都通过针对个案的变通来解决累加精度问题；我们则把它当作设计变量，并刻画其在完整参数空间上的影响。混合精度训练~\cite{micikevicius2018mixed,peng2023fp8,xu2025fp4_alltheway,drumond2018bfp} 已确立：在使用低精度操作数的同时保持更高精度累加器，对训练收敛至关重要。近期工作进一步证明了 FP8 在万亿 token 规模训练上的可行性~\cite{fp8_llm_training_fishman,fp8_vs_int8,fp8_ptq_shen}。我们的分析聚焦于推理；训练工作负载~\cite{liu2024llmqat, chen2025efficientqat} 需要另行研究，并且由于可复现训练的挑战~\cite{pham2020problems_reproducibility, chen2022reproducible_training} 会带来更多复杂性。
+
+\section{结论}
+MMA 单元的内部累加算术是低精度 LLM 推理中一个欠指定的方面，对精度与硬件代价都有可度量的影响。我们构建了一个位精确的 MMA 模拟框架，能够在任意算术配置下对 LLM 进行端到端评估，并将其应用于刻画 FP8、MXFP4 与 NVFP4 格式的设计空间。我们排除了计算顺序、微架构差异与编译器优化，表明跨架构推理差异完全可归因于硬件的 MMA 累加配置。在这一诊断所确立的 iso-accuracy 区内，可以在没有可度量精度损失的情况下实现显著的精度降低。特别地，C 解耦累加在激进的 Dot 级精度降低（低至 $F{=}7$）下仍能保持无损推理，打开了一个 C 融合架构无法进入的设计空间。硬件综合确认，该区域内的 Pareto 最优配置相对商用部署方案可把每次点积的能耗降低多达 16.7\%。这些发现主张在 OCP MX 规范中正式定义 MMA 算术语义，既是为了确保跨平台可复现性，也是为了识别高效的设计点。
+
+\section*{致谢}
+本工作部分得到 Samsung Electronics Co., Ltd.（IO251218-14850-01）、由韩国政府（MSIT）资助的信息与通信技术规划与评估研究所（IITP）项目（RS-2025-10692981）、由韩国政府（MSIT）资助的韩国国家研究基金会（NRF）项目（RS-2024-00355678），以及由韩国产业通商资源部（MOTIR）资助的 K-CHIPS（Korea Collaborative \& High-tech Initiative for Prospective Semiconductor Research）项目（RS-2026-25521189）的支持。EDA 工具由 IDEC 提供支持。
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\input{appendix}
+
+\end{document}
