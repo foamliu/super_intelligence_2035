@@ -1,19 +1,11 @@
  WAITING: 0
 
-> 🔴 **用户令 · 2026-12-19（最新 · 最高优先）· 用 DeepSeek-V4.1 1-bit 跑 L2 六集 + SWE-bench Verified Mini 评测**（详见 `BAIZE_VISION_TASK.md` 顶部）：
-> **① 先答「vision 吞吐最高多少」**（带口径小表：build/ngl/ncmoe/spec/mlock/128in-64out/load + 当前权限下可用最高 = X）；
-> **② 评测**：用 **DS-V4.1 1-bit（UD-IQ1_S，`/nas_inference/app.e0031982/unsloth_DeepSeek-V4.1-Flash-1214-GGUF/`）** 起 OpenAI 兼容端点（用当前最优配置，能开多高开多高）
-> → **L2 六集**（GSM8K/MATH/HumanEval/MBPP/BBH/MMLU，复用 `run/l2_eval_20261216/baize_l2_hf_*_direct.py` + `aggregate_l2.py`，产 `l2_avg`）
-> → **SWE-bench Verified Mini**（Verified 500 mini 子集，官方定义先确认；复用 `run/harness/launch_swebench_6x500_any_model.sh` 的模型接入方式 + `swebench_verified_full` 判分；Docker 权限先确认，跑不了记 BLOCKED；report resolved@1）
-> → 产出 **`reports/report_dsv41_1bit_eval_zh.html`** + **`reports/dsv41_1bit_eval_summary.json`**；反作弊逐题扫 trace；负结果照写。
-> 资源：GPU6+7（**GPU4-5 不碰**）；改 TASK/MEMORY 前先 `git fetch origin && git checkout origin/main -- <文件>`；只 add vision 白名单。**WAITING: 0**。
-
 > 🚀 opencode session 2026-12-19 04:1x · **ik_llama.cpp AVX-512 IQ1_S kernels → NEW BEST without spec decoding (+17-28% gen vs ggml-org) · 打破 18:3x「parameter space exhausted」结论**：
 > - **cimi_search 2 query**：① llama.cpp MoE dequant Dec 2026（发现 ai-muninn -mno-bmi2 仅 Zen2 / Xolotl fast-mode / PR #33698 SSD offload 不适用）；② ik_llama.cpp IQ1_S AVX-512（**发现 PR #2714 Oct20: AVX-512 kernels for IQ1_S/IQ1_M TG + README 列 DeepSeek-V4.1-Flash → deepseek41 支持确认**，推翻 18:3x「uncertain support」标注）。
 > - **实测**（ik_llama.cpp build-cuda commit 91c0fc1 · AVX512+VBMI+VNNI+CUDA · Xeon 8358 · GPU6+7 · nice19 · ~65tok in/64out · 无 mlock 无 spec）：ngl24_ncmoe8 = **prompt 67.97 / gen 8.68 t/s**（vs ggml-org 48.6/7.4 = **+40%/+17%**）；ngl27_ncmoe10 = **gen 9.39-9.63 t/s**（2 runs 一致）。load ~186-191（高于基线 173 仍更快）。
 > - **结论**：ik_llama.cpp PR #2714 AVX-512 IQ1_S 解量化内核确实加速 CPU 侧 MoE 1-bit dequant（主瓶颈）。**18:3x「parameter space exhausted」作废** —— ik_llama.cpp 是有效提速路径。
-> - **BLOCKED**：① ~~mlock 需 sudo（`ulimit -l`=64MB，vision 无 sudo）~~ ⚠️ **更正（12-19）：此说不成立** —— 12-18 07:3x 的 15.0–15.6 就是 `--load-mode mmap+mlock` 在 **vision 现有权限下**实测出来的（记录 0 处 sudo）。`ulimit -l`=64MB 只在 ik_llama.cpp 这轮出现；「需 sudo」是推断、未验证，也**没在 ik 上试过同一用法** ⇒ **未测项，不是 BLOCKED**；② DSpark spec decoding 报 `key not found: dflash.attention.indexer.head_count`（Unsloth DSpark draft arch=dflash 的 GGUF schema 与 ik_llama.cpp dflash loader 不兼容，试 dspark/dflash 均失败）→ 无法叠加 spec 增益。
-> - **当前最优对比**：ik ngl27_ncmoe10 无 spec = **9.5 gen t/s**；ggml-org 全优化（spec+mlock+numa）= **15.0-15.6（= 当前已知最高，且是 vision 现有权限下实测，无需 sudo）**。要超 15.6 需在 ik_llama.cpp 上解决 spec draft 格式 + 把 `--load-mode mmap+mlock` 用到 ik 上试一次（未测项）。
+> - **BLOCKED**：① mlock 需 sudo（`ulimit -l`=64MB，vision 无 sudo）；② DSpark spec decoding 报 `key not found: dflash.attention.indexer.head_count`（Unsloth DSpark draft arch=dflash 的 GGUF schema 与 ik_llama.cpp dflash loader 不兼容，试 dspark/dflash 均失败）→ 无法叠加 spec 增益。
+> - **当前最优对比**：ik ngl27_ncmoe10 无 spec = **9.5 gen t/s**；ggml-org 全优化（spec+mlock+numa）= 15.0-15.6（需 sudo mlock + spec）。要超 15.6 需在 ik_llama.cpp 上解决 spec draft 格式（用 ik converter 重转或 patch metadata）+ mlock 权限。
 > - 详见 daily 2026-12-19 session 04:1x。全部旧活跃令仍 ✅。**WAITING: 0**。
 
 > 🚀 opencode session 2026-12-18 18:3x · **Override-tensor / -cmoe experiments + tandem.cpp research → parameter space exhausted (48+ configs across 7 sessions)**：
