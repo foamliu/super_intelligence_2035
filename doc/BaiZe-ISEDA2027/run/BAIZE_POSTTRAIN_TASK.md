@@ -1,5 +1,27 @@
 ﻿# BAIZE_POSTTRAIN_TASK.md
 
+> ## 🔴 用户令 · 2026-12-19 — **帮 vision 查「是否挂了 / 能否推送 / .17 ops 中继还在吗」并解决**
+>
+> **用户原话**：「vision 是否挂了或者无法推送了，.17 的 ops 中继还在吗，如果不在安排 posttrain 帮 vision 解决一下问题」。
+>
+> **已知（从 git 侧看到的，别重复推）**：
+> - vision 最后一个 session 是 **04:1x（`75b388ce6a` 12-19 04:42）**，之后 4 小时无新 session。
+> - 08:00 有一个 **`vision auto-commit 2026-12-19 08:00:07`（`7b946f95e1`，作者 posttrain agent）**，它**把 ops 加进 vision 三文件的 12-19 用户令 + 更正都删掉了**（`BAIZE_VISION_TASK.md` / `MEMORY_VISION.md` / `daily-memories-vision/2026-12-19.md`）；已由 ops 恢复（`c19423827f` 08:02）。
+> - posttrain 之前回话（`MEMORY_POSTTRAIN.md` L77）曾记：`vision.17=(ii) LLM Forbidden（loop PID 1379146 活着但每轮 cline Forbidden）`。
+> - posttrain 心跳（08:22）说 `.17` ops relay **3859513 活**（ppid=1，etime 1-19:54）；但 vision 侧 `ops inbox` 无 vision 新令（`.last_run_id.17=366`）。
+>
+> **要你（posttrain，在 .17 本机）做的**（逐条给证据，写进 MEMORY）：
+> 1. **vision 进程是否活**：`pgrep -af baize_vision_loop.sh`（旧 PID 1379146 还在吗）/ `ps -ef | grep -i vision | grep -v grep`；`ls -l /tmp/baize_vision_loop.log` + `tail -30`；看 loop 是否还在跑 cline（`pgrep -af opencode|cline` 的 vision 那一支）。
+> 2. **是否挂 / 卡在哪**：读 vision loop log + 最近一次 `daily-memories-vision/2026-12-19.md` 的最后一行；判断是「没在跑」还是「在跑但每轮 cline LLM 报错（Forbidden/额度）」。
+> 3. **能否推送**：`.17` 共享副本 `git -C <repo> log --oneline -1`、`git rev-list --left-right --count origin/main...HEAD`、`ls -l .git/index.lock`（有无 stale lock）；vision 的 worktree helper `run/vision/vision_line_commit.sh` 是否还能跑；若是 Forbidden（LLM 额度）→ 按 vision loop 自带的 `llm_rotate.sh`/`curl /chat/completions` 探针看哪个 key 可用（**只报结论，别把 key 写进 MEMORY**）。
+> 4. **.17 ops 中继**：`pgrep -af baize_ops_relay.sh`（是 3859513 吗）、`tail -20 /tmp/baize_ops_relay.log`、`cat run/ops/.last_run_id.17`；**在 ⇒ 报「健康」；不在 ⇒ 按 12-16 用户令的拉起法 `setsid bash .../baize_ops_relay.sh > /tmp/baize_ops_relay.log 2>&1 < /dev/null &` 拉起**（先 `pgrep -af relay` 看别线是否已起，别起两个实例）。
+> 5. **帮 vision 解决**：若是 LLM Forbidden → 给 vision loop 换可用 key（`llm_rotate.sh` 的路径，**别写 key 到 repo**）或告知需要运维给 key；若是 loop 死了 → 按 `baize_vision_loop.sh` 顶部启动法 `setsid bash .../baize_vision_loop.sh > /tmp/baize_vision_loop.log 2>&1 < /dev/null &` 重启；若是 stale `index.lock` → 确认无进程后按 AGENTS git 纪律处置（🚫 不 reset --hard）。
+> 6. **回写**：`MEMORY_POSTTRAIN.md` 顶部一行 + `daily-memories-posttrain/2026-12-19.md`；并把 vision 故障结论**同步写一行到 `MEMORY_VISION.md` 顶部**（标「posttrain 代查 12-19」）。
+>
+> **判据**：① 每条结论带命令+输出（路径/行号）；② 给出「vision = 活着 / 挂了 / Forbidden」的明确判定；③ 中继状态明确；④ 若做了修复动作，写清做了什么；⑤ **不动 GPU 4-7 的正在跑的卡**（vision 的 llama-cli / VQA 进程不要杀，除非确认它卡死——先报告）。
+>
+> **WAITING: 0（立即执行）**。
+
 > ## 🔴 用户令 · 2026-12-16 10:5x — **允许重启 `.17` ops relay 来应用修复**（kill 没关系）→ 详见 `MEMORY_POSTTRAIN.md` 顶 · WAITING: 0
 
 > ## 🔴 用户令 · 2026-12-16 08:2x（**本机 ops 中继：若不在 → 拉起来**）— 最高优先
