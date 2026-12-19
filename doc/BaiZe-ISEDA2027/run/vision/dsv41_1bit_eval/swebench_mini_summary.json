@@ -1,13 +1,13 @@
 {
   "model": "DeepSeek-V4.1-Flash-1214-UD-IQ1_S",
-  "dataset": "SWE-bench Verified Mini (50)",
+  "dataset": "SWE-bench Verified Mini (official 50)",
   "resolved": 31,
-  "total": 37,
-  "resolved_pct": 83.78,
-  "no_patch": 3,
-  "failed": 3,
-  "infra": 0,
-  "note": "In progress: 37/50 evaluated, instance 38 (sphinx-8269) in eval, 12 remaining to predict. Updated by wake at 03:33.",
+  "total": 39,
+  "resolved_pct": 79.49,
+  "no_patch": 4,
+  "failed": 4,
+  "infra": 2,
+  "note": "In progress: 39/50 evaluated, 11 remaining. 2 infra failures (12262, 8475) will be re-run by finalization monitor. Updated by wake at 03:57.",
   "results": [
     {
       "instance_id": "django__django-11790",
@@ -566,6 +566,37 @@
       "resolved": true,
       "eval_rc": 0,
       "status": "resolved"
+    },
+    {
+      "instance_id": "sphinx-doc__sphinx-8269",
+      "repo": "sphinx-doc/sphinx",
+      "base_commit": "1e2ccd8f0eca0870cf6f8fce6934e2da8eba9b72",
+      "start_time": "2026-12-20 03:17:29",
+      "predict_wall_s": 920.1,
+      "predict_rc": 0,
+      "predict_timed_out": false,
+      "patch_bytes": 629,
+      "stdout_tail": "heck.py by calling response.raise_for_status() on the GET response before searching for the anchor. Verified with a harness exercising the actual module: 404 responses now report the HTTP error rather",
+      "stderr_tail": "",
+      "resolved": false,
+      "eval_rc": 0,
+      "status": "failed",
+      "failure_reason": "tests failed"
+    },
+    {
+      "instance_id": "sphinx-doc__sphinx-8475",
+      "repo": "sphinx-doc/sphinx",
+      "base_commit": "3ea1ec84cc610f7a9f4f6b354e264565254923ff",
+      "start_time": "2026-12-20 03:47:32",
+      "predict_wall_s": 3.3,
+      "predict_rc": 0,
+      "predict_timed_out": false,
+      "patch_bytes": 0,
+      "stdout_tail": "",
+      "stderr_tail": "",
+      "status": "no_patch",
+      "resolved": false,
+      "failure_reason": "empty patch"
     }
   ]
 }
