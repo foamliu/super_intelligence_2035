@@ -1,6 +1,6 @@
  WAITING: 0
 
-> 🚀 opencode session 2026-12-19 18:41 · **SWE-bench Mini v4 · 13/50 done · 12 RESOLVED ✅ · 1 NO PATCH · instance 14/50 (django__django-12209) cline 进行中 · 自治编排健康**：
+> 🚀 opencode session 2026-12-19 18:45 · **SWE-bench Mini v4 · 13/50 done · 12 RESOLVED ✅ · 1 NO PATCH · instance 14/50 (django__django-12209) cline PID 3885542 活跃（server slot processing、session messages 18:45 持续增长）· 自治编排健康**：
 > **进度**（13/50 done）：11790=783s/1875B ✅ · 11815=808s/5365B ✅ · 11848=665s/3195B ✅ · 11880=353s/446B ✅ · 11885=876s/0B **NO PATCH**（能力限制非 infra）· 11951=652s/876B ✅ · 11964=876s/1253B ✅ · 11999=492s/1643B ✅ · 12039=842s/1271B ✅ · 12050=434s/2064B ✅ · 12143=754s/1616B ✅ · 12155=1066s/4503B ✅ · 12193=825s/2166B ✅ · 14/50 (django__django-12209) cline 进行中。
 > **当前 resolve rate**：12/13 = 92.3%（前 13 题，含易题偏置；后期难题会拉低）。
 > **健康**：orchestrator PID 3681796（etime ~3h）+ server PID 3652757 port 8188 health=ok（64K ctx,1 slot,全优化: ngl27 ncmoe10 + DSpark spec + q8kv + numa + mmap+mlock）· 0 context errors · 全 12 题 Docker eval 通过。编排脚本 `/tmp/opencode/vision_dsv41_swebench_v4.sh` 跑完 50 题自动调 `gen_report.py` 出最终报告。
