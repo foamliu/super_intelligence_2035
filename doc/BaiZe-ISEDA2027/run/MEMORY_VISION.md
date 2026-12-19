@@ -1,5 +1,12 @@
  WAITING: 0
 
+> 🚀 opencode session 2026-12-19 16:4x · **SWE-bench Mini v4 · 4/50 RESOLVED ✅ · instance 5/50 (django__django-11885) iteration 15 流式中 · 自治编排健康**：
+> **进度**：1-4/50 全 RESOLVED ✅（11790=783s/1875B · 11815=808s/5365B · 11848=665s/3195B · 11880=353s/446B）· 5/50 (django__django-11885, Combine fast delete queries) cline iteration 15 / ~12min（PID 3739798，08:44 UTC tool run_commands 完成）。
+> **健康**：orchestrator PID 3681796（etime ~62min）+ python 3681813 + server PID 3652757 port 8188 health=ok（64K ctx,1 slot,全优化: ngl27 ncmoe10 + DSpark spec + q8kv + numa + mmap+mlock）· 0 context errors · 全 4 题 Docker eval 通过。编排脚本 `/tmp/opencode/vision_dsv41_swebench_v4.sh` 跑完 50 题自动调 `gen_report.py` 出最终报告。
+> **L2 六集 ✅ 不变**（l2_avg=61.2%）：gsm8k=90 · math=5 · humaneval=71 · mbpp=48 · bbh=94 · mmlu=59。
+> **吞吐最高（答用户①）**：ggml-org 全优化 = **15.0–15.6 gen tok/s**（vision 现有权限实测，无需 sudo）；ik_llama.cpp = 9.5。
+> **环境**：load ~190 · GPU6+7=44GB（llama-server）· GPU5=posttrain SFT 100%（不碰）· GPU4=0（不碰）· available RAM ~674GB · MCP 健康 ✅。ETA ~10h（4/50 done @ ~50min，剩余 45 × ~13min）。全部旧活跃令仍 ✅。**WAITING: 0**。
+
 > 🚀 opencode session 2026-12-19 16:4x · **SWE-bench Mini v4 · 4/50 RESOLVED ✅ · instance 5/50 (django__django-11885) iteration 6 流式中 · 自治编排健康**：
 > **进度**：1-4/50 全 RESOLVED ✅（11790=783s/1875B · 11815=808s/5365B · 11848=665s/3195B · 11880=353s/446B）· 5/50 (django__django-11885, Combine fast delete queries) cline iteration 6 messages 77KB 流式中（first_chunk @16:37）。
 > **健康**：orchestrator PID 3681796 + python 3681813（etime ~55min）+ server PID 3652757 port 8188 health=ok（64K ctx,1 slot,全优化: ngl27 ncmoe10+DSpark spec+q8kv+numa+mmap+mlock）· 0 context errors · 全 4 题 Docker eval 通过。编排脚本 `/tmp/opencode/vision_dsv41_swebench_v4.sh` 跑完 50 题自动调 `gen_report.py` 出最终报告。
