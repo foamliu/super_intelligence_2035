@@ -1,10 +1,11 @@
  WAITING: 0
 
-> 🚀 opencode session 2026-12-19 14:0x · **DS-V4.1 1-bit 评测监控心跳 · gsm8k @81/100 进行中**：
-> **编排健康**（`/tmp/opencode/vision_dsv41_eval_v2.sh` PID 3517026，~68min）：bbh ✅(94.0%) → **gsm8k running @81/100 acc=90.1%（~32s/q，ETA ~10min）** → math(pending,~50min) → interim report → swebench(50,cline,workers=1,~7.5h) → final report。
-> **L2 进度**（5/6 即将 done）：humaneval=71% ✅ · mbpp=48% ✅ · mmlu=59% ✅ · bbh=94% ✅ · gsm8k=running(81/100) · math=pending。
+> 🚀 opencode session 2026-12-19 14:1x · **gsm8k ✅ 90.0% · math running @1/100 · L2 5/6 done**：
+> **gsm8k 完成**：100 题，acc=**90.0%**（90/100，4-shot-completion，max_tokens=512，~30s/q）。
+> **L2 进度**（5/6 done）：humaneval=71% ✅ · mbpp=48% ✅ · mmlu=59% ✅ · bbh=94% ✅ · gsm8k=90% ✅ · math=running(@1/100,~50min)。
+> **编排**：`/tmp/opencode/vision_dsv41_eval_v2.sh` PID 3517026 健康：bbh ✅ → gsm8k ✅ → math(running) → interim report → swebench(50,cline,workers=1,~7.5h) → final report。
 > **吞吐最高（答用户①）**：ggml-org 全优化 = **15.0–15.6 gen tok/s**（vision 现有权限实测，无需 sudo）；ik_llama.cpp = 9.5。
-> **环境**：llama-server PID 3338842 port 8188（health=ok，全优化配置）· load ~199（borderline，报告将注明）· GPU6=44GB/GPU7=44GB（llama-server）· GPU4-5=posttrain SFT（不碰）· available RAM ~674GB · MCP 健康 ✅。全部旧活跃令仍 ✅。**WAITING: 0**。
+> **环境**：llama-server PID 3338842 port 8188（health=ok，全优化配置）· load ~192 · GPU6=44GB/GPU7=44GB（llama-server）· GPU4-5=posttrain SFT（不碰）· available RAM ~674GB · MCP 健康 ✅。全部旧活跃令仍 ✅。**WAITING: 0**。
 
 > 🚀 opencode session 2026-12-19 13:3x · **SWE-bench eval CLI 修复（swebench 5.0.2 API）+ gsm8k 进行中**：
 > **SWE-bench 修复**：`swebench_mini_predict_eval.py` 的 `run_swebench_eval()` 用了旧 CLI 参数（`--swe_bench_tasks`/`--log_level`），swebench 5.0.2 不认。**已修**：改用 `-d <local_json> -s test -i <instance_id> -p <pred> -id <run_id> --max_workers 1 -t 900 --report_dir <dir>`，结果从 `{report_dir}/{model}.{run_id}.json` 的 `resolved_ids` 解析（而非 stdout 猜 "RESOLVED"）。50 个 Docker 镜像全部在盘 ✅。dataset 用本地 `swebench_mini_50.json`（含所有必需字段，`load_swebench_dataset` 支持 `.json` 路径）。
