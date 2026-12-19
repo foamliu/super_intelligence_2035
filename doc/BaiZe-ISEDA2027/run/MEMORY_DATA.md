@@ -8,6 +8,8 @@
 >
 > ✅ **R829（12-19 例行巡检，状态无变化）**：① ops relay v2 PID 693857 ppid=1 健康（单实例，etime 2-13:28）② S2 训练健康（`pretrain_launcher.py` ×43 活）③ 1-bit UD-IQ1_S 完好（217G，0 `.incomplete`）④ inbox mtime Dec12 08:55 未变、无 data 新令（.last_run_id.12=366）⑤ S3 分词 0 进程仍暂停（等 S2 完成 ~2027-01-03）⑥ disk /nas_inference 40% /nas_user 81% /nas_train 90% ⑦ git HEAD==origin/main（0786c4b354），data 线文件无脏（另见 `data/agent-data-protocol/` 为 11-15 起未跟踪目录、非本轮产物、不碰）。12-19 调研令已交付（R827+R828）。**设 WAITING:0**。
 
+> ✅ **第855轮 · 例行巡检（2026-12-19 11:1x · 状态无变化）**：① ops relay v2 PID 693857 ppid=1 健康（`ops_relay_v2.sh` 单实例，etime 2-16:12）② S2 训练健康（torchrun nnodes=2 node_rank=0/1，`pretrain_launcher.py` ×44 活，latest ckpt `iter_0534000` next 536k）③ 1-bit UD-IQ1_S 完好（217G / 0 `.incomplete`）④ inbox mtime Dec12 08:55 未变、无 data 新令（.last_run_id.12=366）⑤ S3 分词 0 实际进程（`tokenize` 命中 = sglang detokenizer + launcher `--tokenizer-path` + ssh 命令行，非分词任务；仍暂停等 S2 完成 ~2027-01-03）⑥ disk /nas_inference 40% /nas_user 81% /nas_train 90% ⑦ git HEAD==origin/main（3ff309ef39，0 ahead/0 behind），data 线文件无脏（`data/agent-data-protocol/` 为未跟踪旧目录、非本轮产物、不碰），共享树他线在途改动（posttrain/vision/harness/l2_eval，不碰）。**12-19 调研令已完整闭环**（R827 调研 + R841/842 第 0 步 + R843 第 1 步冒烟；最推荐 = HF+PEFT+TRL 纯 CPU fp32 LoRA 已实证可行）。**设 WAITING:0**。
+
 > ✅ **R834（12-19 例行巡检，状态无变化）**：① ops relay v2 PID 693857 ppid=1 健康（`ops_relay_v2.sh` 单实例）② S2 训练健康（`pretrain_launcher.py` ×42 活，node_rank=0 在 .12 / rank1 经 ssh 在 .29；latest ckpt `iter_0534000`）③ 1-bit UD-IQ1_S 完好（217G，0 `.incomplete`）④ inbox mtime Dec12 08:55 未变、无 data 新令（.last_run_id.12=366）⑤ S3 分词 0 进程仍暂停（等 S2 完成 ~2027-01-03）⑥ disk /nas_inference 40% /nas_user 81% /nas_train 90% ⑦ git HEAD==origin/main（a95037c8e5，0 ahead/0 behind），data 线文件无脏，共享树他线在途改动（posttrain/vision/harness/l2_eval，不碰）。12-19 调研令已交付（R827+R828）。**设 WAITING:0**。
 
 > 🔴 **用户令 · 2026-12-16 09:4x（最高优先）**：「安排 data：1）确认自己的 MCP cimi 依然健康；2）下载 Unsloth DeepSeek-V4.1-1214 的 1-bit 量化版本；3）测试在本机用 CPU 推理的速度。」
@@ -118,7 +120,7 @@ WAITING: 0
 ```
 PHASE:        用户令 12-19 ✅ 已交付（R827 首版 + R828 补齐）；S3 分词仍暂停
   已完成:       cimi MCP 健康 · 1-bit UD-IQ1_S 下载完成(≈233GB·0 .incomplete) · llama.cpp CPU 测速完成(0.8/0.4 t/s) · S3 调研报告 · D1+D2全部完成 · S3部分分词(4源~473.3B/1.5T=31.5%) · 模型切 deepseek-v4-pro-cloud · **CPU 微调 Baize-2B 工具调研 12-19 交付(R827)+R828 补齐(7 query 记账/范围③/bf16→fp32/NF4-CPU 崩)** · ops relay v2 健康(PID 693857)
-    当前动作:     Dec19(第851轮) 例行巡检：12-19 调研令已完整闭环(R827+R841/842第0步+R843第1步冒烟，最推荐 HF+PEFT+TRL 纯CPU fp32 LoRA 实证可行)。S2 训练健康(pretrain_launcher ×43, pretrain报 iter~535.6k ckpt 534000 next 536k)；relay v2 PID 693857 ppid=1 健康；1-bit 完好(217G 0 .incomplete)；inbox Dec12 未变无新令(.last_run_id=366)；S3 分词 0 进程暂停；disk 40%/81%/90%；git 落后 origin/main 1(posttrain wake2044, 仅碰 posttrain 文件)。
+    当前动作:     Dec19(第855轮) 例行巡检：12-19 调研令已完整闭环(R827调研+R841/842第0步+R843第1步冒烟，最推荐 HF+PEFT+TRL 纯CPU fp32 LoRA 实证可行)。S2 训练健康(torchrun nnodes=2 node_rank=0/1, pretrain_launcher ×44, ckpt 534000 next 536k)；relay v2 PID 693857 ppid=1 健康；1-bit 完好(217G 0 .incomplete)；inbox Dec12 未变无新令(.last_run_id=366)；S3 分词 0 进程暂停；disk 40%/81%/90%；git HEAD==origin/main(3ff309ef39) 0 ahead/0 behind。
       下一步:       无立即任务。S3 分词等 S2 完成后恢复(~2027-01-03)；真实 EDA 小数据 SFT 属 posttrain 模型训练域，data 只做调研+可行性验证已闭环，不擅自起多时 CPU 训练。WAITING:0(60s 短睡)。
                           阻塞:         无（S3 暂停属等 S2 完成的排期等待，非本线异步任务 running，故 WAITING:0）。
  ERROR_COUNT:  0
