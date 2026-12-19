@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-19 18:0x · r467 · 18:00 时窗）**：作者 **1465** 人（编号最大 **1465**，本轮 **+8**：#999 → **James C. King**（论文时 IBM Thomas J. Watson Research Center；无 A 级明文现行页 ⇒ 只建档）；#1000 NSGA-II → **Kalyanmoy Deb**（论文时 IIT Kanpur, Kanpur Genetic Algorithms Laboratory；现 Michigan State University；MSU 官方托管 CV `https://www.egr.msu.edu/~kdeb/kdebCV_Nov16.pdf` `200` / 329,472 B 明文 `Email: kdeb@egr.msu.edu` ⇒ **A 级**；未发信：无 xianlun 中文版）· **Amrit Pratap**（论文时 IIT Kanpur；只建档）· **Sameer Agarwal**（论文时 IIT Kanpur；只建档）· **T. Meyarivan**（论文时 IIT Kanpur；只建档）；#1001 Kafka → **Jay Kreps**（论文时 LinkedIn Corp.；只建档；PDF 旧 2011 邮箱不用于联系）· **Neha Narkhede**（论文时 LinkedIn Corp.；只建档）· **Jun Rao**（论文时 LinkedIn Corp.；只建档））；X 已核验 **252**（+0）。
 > **当前计数（2026-12-19 17:0x · r466 · 17:00 时窗）**：作者 **1457** 人（编号最大 **1457**，本轮 **+11**：#996 Transactional Memory → **J. Eliot B. Moss**（论文时/现 University of Massachusetts Amherst；官方页 `https://people.cs.umass.edu/~moss/` `200` / 3,373 B 明文 `Email: moss at cs.umass.edu` 还原 ⇒ **A 级**；未发信：无 xianlun 中文版）· 既有 **Maurice P. Herlihy #1360** 增补 #996；#997 Pin → **Chi-Keung Luk · Robert Cohn · Robert Muth · Harish Patil · Artur Klauser · Geoff Lowney · Steven Wallace**（7；论文时 Intel Corporation〔OpenAlex〕；无 A 级明文现行页 ⇒ 只建档）· 既有 **Kim Hazelwood #1248**（#997 九作）/ **Vijay Janapa Reddi #1261**（#997 八作）增补；#998 DART → **Patrice Godefroid**（论文时 Bell Laboratories, Lucent Technologies；现 Microsoft Research〔本人主页〕；主页 `https://patricegodefroid.github.io/` `200` / 48,761 B 明文 `firstnamelastname AT hotmail.com` 还原 `patricegodefroid@hotmail.com` ⇒ **A 级**；未发信：无 xianlun 中文版）· **Nils Klarlund**（论文时 Bell Laboratories, Lucent Technologies；无 A 级明文现行页 ⇒ 只建档）· **Koushik Sen**（论文时 UIUC；现 UC Berkeley EECS；官方个人页 `https://people.eecs.berkeley.edu/~ksen/` `200` / 114,792 B 明文 `ksen@cs.berkeley.edu` ⇒ **A 级**；未发信：无 xianlun 中文版））；X 已核验 **252**（+0）。
 > **当前计数（2026-12-19 16:0x · r465 · 16:00 时窗）**：作者 **1446** 人（编号最大 **1446**，本轮 **+16**：#993 SIFT → **David G. Lowe**（论文时 UBC；PDF 仅 2004 旧邮箱、未取现行 A 级 ⇒ 只建档）；#994 Ambit → **Vivek Seshadri**〔论文时 Microsoft Research India；只建档〕· **Donghyuk Lee**〔NVIDIA Research；只建档〕· **Thomas Mullins**〔Intel；只建档〕· **Hasan Hassan**〔ETH Zürich；只建档〕· **Amirali Boroumand**〔CMU；只建档〕· **Jeremie Kim**〔ETH Zürich / CMU；只建档〕· **Michael A. Kozuch**〔Intel；只建档〕· **Phillip B. Gibbons**〔CMU；只建档〕· **Todd C. Mowry**〔CMU；只建档〕；既有 **#57 / #160 Onur Mutlu** 增补 #994（已由 #16 发过信，同作者 ≤1 不重发）；#995 ALFWorld → **Mohit Shridhar**〔论文时 UW；现主页 200 未见明文邮箱、主页外链 `twitter.com/mohito1905` 单源未核验 ⇒ 只建档〕· **Xingdi Yuan**〔Microsoft Research Montréal；只建档〕· **Marc-Alexandre Côté**〔Microsoft Research Montréal；只建档〕· **Yonatan Bisk**〔CMU LTI/RI/ECE；个人主页页内明文 `ybisk ... cs.cmu.edu (email FAQ)` ⇒ **A 级**，**已发信 #408**〕· **Adam Trischler**〔Microsoft Research；只建档〕· **Matthew Hausknecht**〔Microsoft Research；只建档〕；X 已核验 **252**（+0））· 已发信 **406**（本轮 **+1**：**#408 Yonatan Bisk**〔`ybisk@cs.cmu.edu`，#995 ALFWorld 四作，英文 199 词，先核 `xianlun.cn/abs/2010.03768v2` 200 + DO_NOT_EMAIL 0 命中，`SENT OK 16:07:14`；今日 **26/36**〕）· 实质回信 **21 封 / 20 位作者**（21/406 ≈ **5.17%**；IMAP 只读 INBOX **118**〔无增〕⇒ 0 新实质 / 0 新退信）· 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）· 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **321**（320 + 本轮 1 封）⇒ 21+4+1+27+32+321 = **406** ✔；回复合计 **25 封 / 23 人 ≈6.16%**（25/406）
 > **当前计数（2026-12-19 15:0x · r464 · 15:00 时窗）**：作者 **1430** 人（编号最大 **1430**，本轮 **+6**：#990 CEGAR → **Orna Grumberg**（Technion，官方页 `https://www.cs.technion.ac.il/~orna/` `200` / 55,736 B 明文 `orna@cs.technion.ac.il` ⇒ **A 级**；未发信：无 xianlun 中文版）· **Somesh Jha**（现 University of Wisconsin–Madison CS，官方页 `https://pages.cs.wisc.edu/~jha/` `200` / 4,361 B 页内明文 `jha "at" cs.wisc.edu` 还原 ⇒ **A 级**；主页外链 `@jhasomesh`，X 页本轮 `200` 仅通用壳、未获 og 元数据 ⇒ 不计入已核验；未发信：无 xianlun 中文版）· **Yuan Lu**（论文时 CMU；无 A 级明文现行页 ⇒ 只建档）· **Helmut Veith**（论文时 CMU / TU Wien；据 Wikipedia 1971–2016、2016-03-12 逝世 ⇒ 只留史）；既有 **#794 Edmund M. Clarke** 增补 #990（#324 已发信并退信）；#991 Cassandra → **Prashant Malik**（论文时 Facebook；无 A 级明文现行页 ⇒ 只建档）；既有 **#894 Avinash Lakshman** 增补 #991（Dynamo 条目已存，不重复建档）；#992 Spectral Clustering → **Ulrike von Luxburg**（论文时 Max Planck Institute for Biological Cybernetics, Tübingen；PDF 仅 2007 旧邮箱 `ulrike.luxburg@tuebingen.mpg.de`，现机构页本轮 404 ⇒ 只建档）；X 已核验 **252**（+0））· 已发信 **405**（本轮 **+1**：**#407 Abdüssamet Sökel**〔`samet.soekel@yandex.com`，#2612.27703v1 通讯，英文 200 词，PDF 首页通讯作者邮箱明文，`SENT OK 15:10:26`；今日 **25/36**〕）· 实质回信 **21 封 / 20 位作者**（21/405 ≈ **5.19%**；IMAP 只读 INBOX **118**〔与 r463 一致、无增〕⇒ 0 新实质 / 0 新退信）· 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）· 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **320**（319 + 本轮 1 封）⇒ 21+4+1+27+32+320 = **405** ✔；回复合计 **25 封 / 23 人 ≈6.17%**（25/405）
@@ -19578,3 +19579,107 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档；未发信：无 xianlun 中文版）** |
 | 备注 | 价值点：**自动测试生成、符号执行、程序分析与软件工程** → serves **designflow / harness / zhulong / posttrain**；#998 三作。 |
+
+### 1458. James C. King（待跟踪（只建档）· Symbolic execution #999 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | James C. King（`语言=英文(判据=英语姓名族属 + 美国机构 IBM Watson；未发信)`） |
+| 机构 | 论文时：IBM Thomas J. Watson Research Center, Yorktown Heights, NY〔Crossref〕 |
+| 代表论文 | Symbolic execution and program testing（**#999**，CACM 19(7):385–394，1976，一作） |
+| 邮箱 | 未找到 A 级明文现行页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**符号执行、程序测试与验证** → serves **designflow / harness / zhulong**；#999 一作。 |
+
+### 1459. Kalyanmoy Deb（待跟踪（只建档）· NSGA-II #1000 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kalyanmoy Deb（`语言=英文(判据=印度姓名族属 + 印度/美国机构；未发信)`） |
+| 机构 | 论文时：Kanpur Genetic Algorithms Laboratory, Indian Institute of Technology Kanpur〔PDF 首页〕；现：Michigan State University（University Distinguished Professor / Koenig Endowed Chair Professor，MSU 托管更新 CV） |
+| 代表论文 | A Fast and Elitist Multiobjective Genetic Algorithm: NSGA-II（**#1000**，IEEE TEVC 6(2):182–197，2002，一作） |
+| 邮箱 | **`kdeb@egr.msu.edu`**（**A 级**：MSU 官方托管 CV `https://www.egr.msu.edu/~kdeb/kdebCV_Nov16.pdf` `HTTP 200` / 329,472 B / PDF 文本 `Email: kdeb@egr.msu.edu`，2026-12-19 核验） |
+| 主页 | `https://www.egr.msu.edu/~kdeb/`（`HTTP 200`，目录索引） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（未发信：无 xianlun 中文版；守 §4.5）** |
+| 备注 | 价值点：**多目标进化优化、Pareto 前沿与约束支配** → serves **designflow / zhulong / harness**；#1000 一作。 |
+
+### 1460. Amrit Pratap（待跟踪（只建档）· NSGA-II #1000 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Amrit Pratap（`语言=英文(判据=印度姓名族属 + 印度机构；未发信)`） |
+| 机构 | 论文时：Kanpur Genetic Algorithms Laboratory, Indian Institute of Technology Kanpur〔PDF 作者简介〕 |
+| 代表论文 | A Fast and Elitist Multiobjective Genetic Algorithm: NSGA-II（**#1000**，IEEE TEVC 2002，二作） |
+| 邮箱 | 未找到 A 级明文现行页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**多目标进化算法** → serves **designflow / zhulong**；#1000 二作。 |
+
+### 1461. Sameer Agarwal（待跟踪（只建档）· NSGA-II #1000 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sameer Agarwal（`语言=英文(判据=印度姓名族属 + 印度机构；未发信)`） |
+| 机构 | 论文时：Kanpur Genetic Algorithms Laboratory, Indian Institute of Technology Kanpur〔PDF 作者简介〕 |
+| 代表论文 | A Fast and Elitist Multiobjective Genetic Algorithm: NSGA-II（**#1000**，IEEE TEVC 2002，三作） |
+| 邮箱 | 未找到 A 级明文现行页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**多目标进化算法** → serves **designflow / zhulong**；#1000 三作。 |
+
+### 1462. T. Meyarivan（待跟踪（只建档）· NSGA-II #1000 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | T. Meyarivan（`语言=英文(判据=印度姓名族属 + 印度机构；未发信)`） |
+| 机构 | 论文时：Kanpur Genetic Algorithms Laboratory, Indian Institute of Technology Kanpur〔PDF 作者简介〕 |
+| 代表论文 | A Fast and Elitist Multiobjective Genetic Algorithm: NSGA-II（**#1000**，IEEE TEVC 2002，四作） |
+| 邮箱 | 未找到 A 级明文现行页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**多目标进化算法** → serves **designflow / zhulong**；#1000 四作。 |
+
+### 1463. Jay Kreps（待跟踪（只建档）· Kafka #1001 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jay Kreps（`语言=英文(判据=英语姓名族属 + 美国机构 LinkedIn；未发信)`） |
+| 机构 | 论文时：LinkedIn Corp.〔PDF 首页〕 |
+| 代表论文 | Kafka: a Distributed Messaging System for Log Processing（**#1001**，NetDB'11，2011，一作） |
+| 邮箱 | PDF 首页 2011 旧邮箱 `jkreps@linkedin.com` 不用于联系；未找到 A 级明文现行页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**分布式日志、流式数据基础设施** → serves **data / harness / storage / zhulong**；#1001 一作。 |
+
+### 1464. Neha Narkhede（待跟踪（只建档）· Kafka #1001 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Neha Narkhede（`语言=英文(判据=印度姓名族属 + 美国机构 LinkedIn；未发信)`） |
+| 机构 | 论文时：LinkedIn Corp.〔PDF 首页〕 |
+| 代表论文 | Kafka: a Distributed Messaging System for Log Processing（**#1001**，NetDB'11，2011，二作） |
+| 邮箱 | PDF 首页 2011 旧邮箱 `nnarkhede@linkedin.com` 不用于联系；未找到 A 级明文现行页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**分布式日志系统** → serves **data / harness / storage**；#1001 二作。 |
+
+### 1465. Jun Rao（待跟踪（只建档）· Kafka #1001 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jun Rao（`语言=英文(判据=华人拼音姓名族属 + 美国机构 LinkedIn；未发信)`） |
+| 机构 | 论文时：LinkedIn Corp.〔PDF 首页〕 |
+| 代表论文 | Kafka: a Distributed Messaging System for Log Processing（**#1001**，NetDB'11，2011，三作） |
+| 邮箱 | PDF 首页 2011 旧邮箱 `jrao@linkedin.com` 不用于联系；未找到 A 级明文现行页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**分布式日志系统** → serves **data / harness / storage**；#1001 三作。 |

@@ -9,6 +9,7 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
+**本轮快照（r467 · 2026-12-19 18:0x）**：累计 **1001** 条（**r467 · 2026-12-19 18:00 时窗 +3 → 1001**（承接 r466 的 #996–#998 = 998；A 轨今日 5/5 已满 ⇒ 0 新收；B 轨补「符号执行与程序测试 / NSGA-II 多目标遗传算法 / Kafka 日志消息系统」三处真空白，条目级查重 0 命中）：#999 Symbolic execution and program testing〔James C. King，IBM Thomas J. Watson Research Center；CACM 19(7):385–394，1976-07，DOI `10.1145/360248.360252`；CR 2297 / S2 3433 / OA 429 未取得；符号输入 + 符号公式执行 + 条件分支公式、EFFIGY 系统（简单 PL/I 风格语言、调试/测试管理/程序验证）；PDF 未取〔ACM 403〕，摘要据 Crossref 已核；serves designflow/harness/zhulong〕· #1000 A Fast and Elitist Multiobjective Genetic Algorithm: NSGA-II〔Kalyanmoy Deb · Amrit Pratap · Sameer Agarwal · T. Meyarivan，论文时 Kanpur Genetic Algorithms Laboratory, IIT Kanpur；IEEE TEVC 6(2):182–197，2002-04，DOI `10.1109/4235.996017`；CR 46247 / S2 52009 / OA 429 未取得；快速非支配排序 O(MN²) + 拥挤距离 + 精英保留 + 约束支配；PDF Zenodo 16 页 / 716,330 B / 10,331 词已核；serves designflow/zhulong/harness〕· #1001 Kafka: a Distributed Messaging System for Log Processing〔Jay Kreps · Neha Narkhede · Jun Rao，论文时 LinkedIn Corp.；NetDB'11，2011-06-12，Athens；无 DOI；OA 429 配额耗尽 / S2 两次 429 未取得 / Crossref 无记录（按「方法论常青 / 本领域权威」收）；topic/partition/broker、pull 模型、批量发送、segment 文件与逻辑 offset；PDF 第三方镜像 7 页 / 2,253,344 B / 6,015 词已核；serves data/harness/storage/zhulong〕）。
 **本轮快照（r466 · 2026-12-19 17:0x）**：累计 **998** 条（**r466 · 2026-12-19 17:00 时窗 +3 → 998**（承接 r465 的 #993–#995 = 995；A 轨今日 5/5 已满 ⇒ 0 新收；B 轨补「事务内存 Transactional Memory / 动态二进制插桩 Pin / 定向自动随机测试 DART」三处真空白，条目级查重 0 命中）：#996 Transactional Memory: Architectural Support for Lock-Free Data Structures〔Herlihy · Moss；ISCA '93，DOI 10.1145/165123.165164；OA 1705 / CR 875 / S2 按 DOI 404〕· #997 Pin: Building Customized Program Analysis Tools with Dynamic Instrumentation〔Luk 等 9 位；PLDI '05，DOI 10.1145/1065010.1065034；OA 3572 / S2 4604 / CR 2321〕· #998 DART: Directed Automated Random Testing〔Godefroid · Klarlund · Sen；PLDI '05，DOI 10.1145/1065010.1065036；OA 2368 / S2 2983 / CR 1603〕）。
 **本轮快照（r465 · 2026-12-19 16:0x）**：累计 **995** 条（**r465 · 2026-12-19 16:00 时窗 +3 → 995**（承接 r464 的 #990–#992 = 992；A 轨今日 5/5 已满 ⇒ 0 新收；B 轨补「SIFT 尺度不变特征 / Ambit 商品 DRAM 内批量位运算 / ALFWorld 文本-具身对齐交互式学习」三处真空白，条目级查重 0 命中）：#993 Distinctive Image Features from Scale-Invariant Keypoints〔David G. Lowe，UBC；IJCV 60(2):91–110，2004-11，DOI `10.1023/B:VISI.0000029664.99615.94`；OA 64341 / S2 51649 / CR 47534；四阶段 SIFT（DoG、三维二次拟合、主曲率比 10、方向指定、局部梯度描述子）、最近邻 + Hough + 最小二乘；PDF UBC 200 / 455,074 B / 28 页 / 12,838 词；serves vision/data/designflow/harness/zhulong〕· #994 Ambit: In-Memory Accelerator for Bulk Bitwise Operations Using Commodity DRAM Technology〔Vivek Seshadri · Donghyuk Lee · Thomas Mullins 等 10 位（+ Hasan Hassan · Amirali Boroumand · Jeremie Kim · Michael A. Kozuch · Onur Mutlu · Phillip B. Gibbons · Todd C. Mowry），Microsoft Research India / NVIDIA Research / Intel / ETH Zürich / CMU；MICRO-50 2017 pp.273–287，DOI `10.1145/3123939.3124544`；OA 789 / S2 691 / CR 373；triple-row activation + 灵敏放大器反相器、1% 芯片面积、32×/35×、9.7× vs HMC、3×–7× vs SIMD；PDF ETH 200 / 2,701,450 B / 15 页 / 14,540 词；serves data/storage/designflow/harness/zhulong〕· #995 ALFWorld: Aligning Text and Embodied Environments for Interactive Learning〔Mohit Shridhar · Xingdi Yuan · Marc-Alexandre Côté 等 6 位（+ Yonatan Bisk · Adam Trischler · Matthew Hausknecht），UW / Microsoft Research Montréal / CMU / Microsoft Research；ICLR 2021，arXiv:2010.03768v2；OA 1746 / CR 未收录 / S2 429；TextWorld/ALFRED 对齐、120 房间、3,553/140/134、BUTLER 三组件、All Tasks 19/10 vs Oracle 37/26、7×、66/189 未见词；PDF arXiv 200 / 1,783,014 B / 21 页 / 12,169 词；serves harness/posttrain/zhulong/designflow/data/pretrain〕）
 **本轮快照（r464 · 2026-12-19 15:0x）**：累计 **992** 条（**r464 · 2026-12-19 15:00 时窗 +3 → 992**（承接 r463 的 #987–#989 = 989；A 轨今日 5/5 已满 ⇒ 0 新收；B 轨补「反例引导抽象精化 CEGAR / Cassandra 去中心化结构化存储 / 谱聚类教程」三处真空白，条目级查重 0 命中）：#990 Counterexample-Guided Abstraction Refinement〔Edmund Clarke · Orna Grumberg · Somesh Jha · Yuan Lu · Helmut Veith，论文时 CMU / Technion / TU Wien；CAV 2000 LNCS 1855:154–169，DOI `10.1007/10722167_15`；CR 974 / OA 429 限流未取得 / S2 DOI not found；自动迭代抽象-精化、伪反例、NuSMV 实现、Fujitsu IP core ~500 latches / ~10,000 行 SMV；PDF Springer 16 页 293,037 B / 8,685 词已核；serves designflow/harness/zhulong/data〕· #991 Cassandra: a decentralized structured storage system〔Avinash Lakshman · Prashant Malik，Facebook；ACM SIGOPS OSR 44(2):35–40，2010-04，DOI `10.1145/1773912.1773922`；CR 2023 / S2 3271 / OA 429 限流未取得；去中心化结构化存储、无单点故障、跨数据中心、简单数据模型、高写吞吐；PDF Cornell LADIS'09 版 6 页 133,382 B / 5,858 词已核〔LADIS'09 版与 OSR 期刊版差异已标〕；serves data/storage/zhulong/harness/designflow〕· #992 A Tutorial on Spectral Clustering〔Ulrike von Luxburg，论文时 Max Planck Institute for Biological Cybernetics, Tübingen；Statistics and Computing 17(4):395–416，2007；DOI `10.1007/s11222-007-9033-z`；arXiv:0711.0189v1；CR 8622 / OA 429 限流未取得 / S2 DOI not found；graph Laplacian 与性质、常见谱聚类算法、从零推导、优缺点；PDF arXiv 32 页 420,639 B / 19,055 词已核；serves vision/data/zhulong/harness/designflow〕）
@@ -16222,3 +16223,48 @@
 | 与我们工作的关系 | **designflow（主 · 自动测试用例生成、判分器/反例构造与可验证性）/ harness（次 · 自动生成测试驱动、无需手写 harness）/ zhulong（次 · 失败复现与评测可复现性）/ posttrain（次 · 可验证奖励与反例来源）**。动作：① 造题/判分器以 DART 式路径引导生成边界输入与断言反例，登记为 held-out 测试；② 评测 harness 报告自动生成驱动的接口假设与覆盖率，不把未触达路径记成能力通过；③ 对崩溃/断言失败做路径分型并在失败标签中保留可复现输入。 |
 | 首次收录 | **2026-12-19**（r466 · 17:00） |
 | 核验状态 | 条目级查重 0（`Directed Automated Random Testing` / `1065036` / `DART` 0 命中）〔注：r462 曾查 `DART` 计数 3 为正文词，非条目〕；OpenAlex **`200`**（2368；W4237492309；2005；PLDI pp.213–223；3 作者）+ Crossref **`200`**（1603；DOI；pp.213–223；3 作者）+ Semantic Scholar **`200`**（2983；DOI）+ PDF 作者镜像 **`200`** / 180,019 B / 11 页 / 11,931 词（摘要三技术与检测目标已核）。 |
+
+## 999. Symbolic execution and program testing（King · 符号执行与程序测试）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Symbolic execution and program testing |
+| 作者（前 3） | James C. King（论文时 **IBM Thomas J. Watson Research Center**, Yorktown Heights, NY〔Crossref 作者机构〕） |
+| 年份 | **1976**（CACM 1976-07） |
+| 会议 / 期刊 | **Communications of the ACM (CACM)**, **19(7):385–394**, July 1976（DOI `10.1145/360248.360252`） |
+| 被引数 | **2297**（Crossref `is-referenced-by-count`，查询日 **2026-12-19**）/ **3433**（Semantic Scholar 按 DOI，查询日 2026-12-19）/ OpenAlex **`429` 配额耗尽未取得**（如实标；禁跨源比较）— ≥500 |
+| arXiv / DOI | 无 arXiv ｜ DOI `10.1145/360248.360252` ｜ PDF 未取（ACM `403`；S2 `openAccessPdf` 指向 ACM BRONZE，同样 `403`；Unpaywall 未返回 OA 位置）；摘要据 Crossref `abstract` 已核 |
+| 一句话贡献 | 据 Crossref 摘要（已核）：提出**程序的符号执行（symbolic execution）**——不提供常规数值输入，而提供表示任意值的符号；执行过程与普通执行相同，但值可以是输入符号上的**符号公式**；困难问题出现在条件分支语句的符号执行。文中还描述 **EFFIGY** 系统：解释执行一种简单 PL/I 风格语言，为程序测试与调试提供符号执行，含标准调试功能、管理与证明符号表达式的能力、简单测试管理器与程序验证器，并讨论符号执行与程序证明的关系。 |
+| 与我们工作的关系 | **designflow（主 · 路径条件、符号输入与测试用例生成，判分器反例来源）/ harness（次 · 路径覆盖与执行轨迹、调试型可复现失败）/ zhulong（次 · 评测可复现性、失败分型）**。动作：① 造题/判分器沿符号执行生成分支路径条件与边界输入，记录未覆盖路径；② 评测 harness 区分「符号可达但未触达」与「能力失败」，保留可复现输入；③ 程序分析/验证类评测记录解释器/求解器假设与路径爆炸处理口径。 |
+| 首次收录 | **2026-12-19**（r467 · 18:00） |
+| 核验状态 | 条目级查重 0（`Symbolic execution and program testing` / `360248.360252` / `EFFIGY` 均 0）；Crossref **`200`**（2297；DOI；CACM 19(7):385–394；1 作者 + IBM Watson 机构；摘要已核）+ Semantic Scholar **`200`**（3433；DOI）+ OpenAlex 本轮 `429` 配额耗尽未取得；PDF 未取〔ACM 403〕，如实标。 |
+
+## 1000. A Fast and Elitist Multiobjective Genetic Algorithm: NSGA-II（Deb 等 · NSGA-II 多目标遗传算法）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | A Fast and Elitist Multiobjective Genetic Algorithm: NSGA-II |
+| 作者（前 3） | Kalyanmoy Deb · Amrit Pratap · Sameer Agarwal · T. Meyarivan（论文时 **Kanpur Genetic Algorithms Laboratory, Indian Institute of Technology Kanpur**，PIN 208 016, India〔PDF 首页脚注〕；Deb 现 Michigan State University） |
+| 年份 | **2002**（IEEE TEVC 2002-04） |
+| 会议 / 期刊 | **IEEE Transactions on Evolutionary Computation (IEEE TEVC)**, **6(2):182–197**, April 2002（DOI `10.1109/4235.996017`） |
+| 被引数 | **46247**（Crossref `is-referenced-by-count`，查询日 **2026-12-19**）/ **52009**（Semantic Scholar 按 DOI，查询日 2026-12-19）/ OpenAlex **`429` 配额耗尽未取得**（如实标；禁跨源比较）— ≥500 |
+| arXiv / DOI | 无 arXiv ｜ DOI `10.1109/4235.996017` ｜ 作者/开放镜像 PDF <https://zenodo.org/record/6487417/files/DEB%20NSGA%20ORIGINAL.pdf>（`HTTP 200` / 716,330 B / `%PDF-` / `pdfinfo` 16 页 / `pdftotext` 10,331 词；PDF 标题/作者与 IEEE TEVC 版逐字匹配） |
+| 一句话贡献 | 据 PDF（摘要、§I–§III 已核）：针对非支配排序 + 共享的多目标进化算法被批评的三点（非支配排序 O(MN³) 复杂度、非精英、需指定共享参数），提出 **NSGA-II**：① **快速非支配排序**把复杂度降为 O(MN²)；② 提出同时保留父代与子代并选择最优（fitness 与 spread）的精英选择算子（**拥挤距离**）；③ 修改支配定义以高效处理约束多目标问题；在困难测试问题上与 PAES、SPEA 比较，得到更好的 Pareto 前沿分布与收敛，并在含 **五目标七约束** 的非线性约束问题上优于另一约束优化器。 |
+| 与我们工作的关系 | **designflow（主 · 布局/尺寸/多目标 EDA 优化基线，Pareto 前沿与约束报告）/ zhulong（次 · 消融与多目标评测口径、超体积/分布指标）/ harness（次 · 多目标 harness 配置搜索与预算分配）**。动作：① 多目标 EDA 造题/评测记录目标数 M、种群 N、约束数、评价次数与 Pareto 指标（IGD/超体积/覆盖）；② 消融实验固定随机种子与评价预算，报告拥挤距离/精英选择开关；③ harness 自动优化报告 Pareto 前沿而非单一标量。 |
+| 首次收录 | **2026-12-19**（r467 · 18:00） |
+| 核验状态 | 条目级查重 0（`NSGA` / `996017` / `multiobjective genetic algorithm` 论文条目 0）；Crossref **`200`**（46247；DOI；IEEE TEVC 6(2):182–197；4 作者；摘要已核）+ Semantic Scholar **`200`**（52009；DOI）+ OpenAlex 本轮 `429` 配额耗尽未取得 + PDF Zenodo **`200`** / 716,330 B / 16 页 / 10,331 词（摘要、O(MN²)、拥挤距离、精英、约束支配、五目标七约束已核）。 |
+
+## 1001. Kafka: a Distributed Messaging System for Log Processing（Kreps 等 · Kafka 日志消息系统）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Kafka: a Distributed Messaging System for Log Processing |
+| 作者（前 3） | Jay Kreps · Neha Narkhede · Jun Rao（论文时 **LinkedIn Corp.**〔PDF 首页〕） |
+| 年份 | **2011**（NetDB'11） |
+| 会议 / 期刊 | **Proceedings of the NetDB Workshop 2011 (NetDB'11)**, June 12, 2011, Athens, Greece（无 DOI；7 页） |
+| 被引数 | OpenAlex **`429` 配额耗尽未取得**（重置 23:38 UTC）；Semantic Scholar 两次查询 **`429`** 未取得；无 DOI ⇒ Crossref 无记录（如实标；按「方法论常青 / 本领域权威」收录：Kafka 已成为日志型消息/流处理基础设施标准；禁猜估数） |
+| arXiv / DOI | 无 arXiv ｜ 无 DOI ｜ PDF 第三方镜像 <http://notes.stephenholiday.com/Kafka.pdf>（`HTTP 200` / `application/pdf` / 2,253,344 B / `%PDF-` / `pdfinfo` 7 页 / `pdftotext` 6,015 词；PDF 元数据 Title=`netdb-2011` / Author=`jrao`；首页标题/三作者与 PDF 首页逐字匹配；另经 Wayback 存档 `200` 双源） |
+| 一句话贡献 | 据 PDF（摘要、§1–§3 已核）：介绍 LinkedIn 开发并已上生产的分布式日志消息系统 **Kafka**，在传统日志聚合器与消息系统之间结合两者优点：分布式、可扩展、高吞吐，且提供消息系统式 API 供应用实时消费日志事件，同时支持离线与在线消费；关键设计包括 **topic / partition / broker** 结构（一个 topic 分多个 partition、每个 broker 存一个或多个 partition）、**pull 模型**（消费者按自身速率拉取、可回退重放）、生产者**显式批量发送**、分区按**逻辑日志 + 约 1GB segment 文件**追加写、消息以**逻辑 offset** 寻址（无需随机访问索引）、依赖文件系统页缓存避免双缓冲；报告 Kafka 在高吞吐下优于两个流行消息系统的实验。 |
+| 与我们工作的关系 | **data（主 · 日志型数据管线、批量与流式统一、可重放数据源）/ harness（次 · 事件流/遥测与评测日志回放）/ storage（次 · 分段日志、offset 寻址与页缓存）/ zhulong（次 · 评测日志流式收集与成本口径）**。动作：① 采集/评测流水以 append-only 日志 + offset 作为可重放账本，记录分区与保留策略；② harness 的观测/遥测写入 topic，回放时按 offset 重建序列；③ 报告吞吐/延迟时写明批量、分区数、flush 与缓存口径。 |
+| 首次收录 | **2026-12-19**（r467 · 18:00） |
+| 核验状态 | 条目级查重 0（`Kafka` / `NetDB` / `Kreps` 论文条目 0）；`PAPERS.md` / `SEEN.md` / `papers.jsonl` 无收录；Crossref 搜索无匹配（无 DOI）⇒ 未取得被引；OpenAlex `429` 配额耗尽、S2 两次 `429`；PDF 镜像 **`200`** / 2,253,344 B / 7 页 / 6,015 词（摘要、topic/partition/broker、pull、批量、segment/offset 已核）。 |
