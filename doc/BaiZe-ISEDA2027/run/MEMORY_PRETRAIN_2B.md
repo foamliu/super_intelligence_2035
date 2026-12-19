@@ -6,6 +6,8 @@
 
 > **WAITING: 0**
 
+> 📋 **心跳（00:28·12-20·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——`latest_checkpointed_iteration.txt`=540000 ✅（checkpoints/iter_0540000 20:16 落盘·下个 542000 ~00:46）·torchrun rank0 2003902(.12=node_rank0·mamba2·blockwise FP8·flash·700000 iters)·.29 ssh worker 1995247(node_rank1)。`.12` 8 GPU **84–100%/~75G** 全活。**L1 540k ✅60.50%**·**L2 540k gsm8k ✅3.0%·math ✅3.0%·humaneval 跑中 85/100 pass@1=26/85=30.6%**（近段连 FAIL·后续 mbpp/bbh/mmlu）。进程全活：train.sh 1987411·relay v2 **693857 ppid=1**(ops_relay_v2.sh)·data loop **520833 ppid=1**(deepseek✅)·L1 autoq 1288663·L2 autoq 2611414。inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**。git **behind=1**(posttrain b98a50d873)/ahead=0·无 index.lock/MERGE/rebase（仅 3 个空 index.stash.*.lock·无害）。
+
 > 📋 **心跳（00:24·12-20·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——TB 事件文件 00:24 实时写·末 iter ~541.8k/700000·step ~7.9s。ckpt **540000 ✅**（20:16 落盘·下个 542000 ~00:46）。**L1 540k ✅60.50%**·**L2 540k gsm8k ✅3.0%·math ✅3.0%·humaneval 跑中 76/100 pass@1=34.2%**（后续 mbpp/bbh/mmlu）。`.12` 8 GPU 全活 83–100%/~75G。进程全活：train.sh 1987411·torchrun rank0 2003902(.12=node_rank0)·.29 ssh 1995247·relay v2 **693857 ppid=1**(ops_relay_v2.sh·3d5h)·data loop **520833 ppid=1**(deepseek✅·2d12h)·L1 autoq **1288663**·L2 autoq **2611414**(humaneval python 4013767)。inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**。git 0 ahead/0 behind·无 index.lock（仅 3 个 `index.stash.*.lock` 空文件·无害）·`git ls-files -u` 空。
 
 > 📋 **心跳（00:20·12-20·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——TB 末点 **iter 541799/700000**（lm loss 1.4909·grad-norm 0.0848·lr 1e-3 WSD·loss-scale 1.0=无 FP8 溢出·step ~7.96s·tb wall 00:20:30 实时写）。ckpt **540000 ✅**（下个 542000 ~00:46）。**L1 540k ✅ Avg=60.50%**·**L2 540k gsm8k ✅3.0%·math ✅3.0%·humaneval 跑中 69/100 pass@1=37.7%**（后续 mbpp/bbh/mmlu）。进程全活：train.sh 1987411·torchrun rank0 2003902(.12=node_rank0)·.29 ssh worker 1995247(node_rank1)·relay v2 **693857 ppid=1**(ops_relay_v2.sh·3d5h·仅 NFS git fetch/reset 偶发 Bus error 被兜住·核心 poll/push 正常)·data loop **520833 ppid=1**(deepseek✅)·L1 autoq 1288663·L2 autoq 2611414。inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**。git HEAD==origin/main 0 ahead/0 behind·无 index.lock/MERGE/rebase。
@@ -98,8 +100,8 @@
 
 > 📋 **#5300 心跳（13:24·12-07）· ✅ S1/S2 重叠.npy文档级实测任务闭合** · 实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · 逐类web 1.14%/code 0.07%/math 18.51% · vs #4221旧52.16%→降幅48.0pp · **交付**：reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html(22KB) + pretrain/measure_s1s2_overlap_npy.py
 
-## 进度快照（#541799 · 2026-12-20 00:20）· WAITING=0
-**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter≈541799/700000（TB 末点 541799@00:20:30·loss 1.4909·grad-norm 0.0848·lr 1e-3·loss-scale 1.0·step~7.96s） · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash·WSD lr=1e-3 · **ckpt=540000(✅已落盘·hf_iter_540000✅)** · next=542000(~00:46) · eval@540k: L1 ✅60.50% · L2 gsm8k ✅3.0% · math ✅3.0% · humaneval 跑中 69/100 pass@1=37.7%
+## 进度快照（#542000 · 2026-12-20 00:28）· WAITING=0
+**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter≈542000/700000（latest_checkpointed_iteration=540000·下个 542000 ~00:46） · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash·WSD lr=1e-3 · **ckpt=540000(✅已落盘·checkpoints/iter_0540000)** · next=542000(~00:46) · eval@540k: L1 ✅60.50% · L2 gsm8k ✅3.0% · math ✅3.0% · humaneval 跑中 85/100 pass@1=30.6%
 **S1/S2 重叠 .npy 实测**：**✅ 已闭合(#5300·12-07令)** · .npy文档级实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · vs #4221旧52.2%降幅48.0pp/92.0%相对 · 交付: reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html
 **ETA（口径定稿 2026-12-07 用户令）**：≈ **2027-01-03** · 剩余 ~160,000 step × 7.9 s ≈ 14.6 天 · 旧口径 `2026-12-25` 作废
 
@@ -124,4 +126,4 @@
 
 **当前数据口径**: TSV=`configs/blend_s2_preblend.tsv`(9src) · cursor=`cursor_offsets_350k_120shard.json` · 9src/120shard/web40/code40/math20
 
-**下一步**: 监控训练健康·540k L1/L2 eval autoqueue 跑中（L1 ✅·L2 humaneval/mbpp/bbh/mmlu 持续推进）·relay v2/data loop 健康·下个 ckpt 542000(~00:4x) · 当前00:01 Dec20
+**下一步**: 监控训练健康·540k L1/L2 eval autoqueue 跑中（L1 ✅·L2 humaneval 85/100 跑中→mbpp/bbh/mmlu）·relay v2/data loop 健康·下个 ckpt 542000(~00:46) · 当前00:28 Dec20
