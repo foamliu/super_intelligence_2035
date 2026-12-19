@@ -163,5 +163,35 @@
     "resolved": true,
     "eval_rc": 0,
     "status": "resolved"
+  },
+  {
+    "instance_id": "django__django-12155",
+    "repo": "django/django",
+    "base_commit": "e8fcdaad5c428878d0a5d6ba820d957013f75595",
+    "start_time": "2026-12-19 18:05:15",
+    "predict_wall_s": 1065.5,
+    "predict_rc": 0,
+    "predict_timed_out": false,
+    "patch_bytes": 4503,
+    "stdout_tail": "s not empty), updated `parse_docstring()` to use it and return empty parts for empty input, and updated `ModelDetailView` to use `cleandoc()` directly. Updated `tests/admin_docs/test_utils.py` with th",
+    "stderr_tail": "",
+    "resolved": true,
+    "eval_rc": 0,
+    "status": "resolved"
+  },
+  {
+    "instance_id": "django__django-12193",
+    "repo": "django/django",
+    "base_commit": "3fb7c12158a2402f0f80824f6778112071235803",
+    "start_time": "2026-12-19 18:24:45",
+    "predict_wall_s": 825.1,
+    "predict_rc": 0,
+    "predict_timed_out": false,
+    "patch_bytes": 2166,
+    "stdout_tail": "rs or {}), 'checked': True}. Added regression tests in tests/forms_tests/widget_tests/test_checkboxinput.py and tests/postgres_tests/test_array.py. Verified the widget test suite passes (172 tests) an",
+    "stderr_tail": "",
+    "resolved": true,
+    "eval_rc": 0,
+    "status": "resolved"
   }
 ]
