@@ -587,5 +587,20 @@
     "status": "no_patch",
     "resolved": false,
     "failure_reason": "empty patch"
+  },
+  {
+    "instance_id": "sphinx-doc__sphinx-8548",
+    "repo": "sphinx-doc/sphinx",
+    "base_commit": "dd1615c59dc6fff633e27dbb3861f2d27e1fb976",
+    "start_time": "2026-12-20 03:47:36",
+    "predict_wall_s": 1625.1,
+    "predict_rc": 1,
+    "predict_timed_out": false,
+    "patch_bytes": 5919,
+    "stdout_tail": "tTokens\":1814920,\"outputTokens\":13384,\"cacheReadTokens\":1762914,\"cacheWriteTokens\":0,\"totalCost\":0},\"aggregateUsage\":{\"inputTokens\":1814920,\"outputTokens\":13384,\"cacheReadTokens\":1762914,\"cacheWriteTo",
+    "stderr_tail": "{\"ts\":\"2026-12-19T20:14:41.977Z\",\"type\":\"error\",\"message\":\"request (66592 tokens) exceeds the available context size (65536 tokens), try increasing it\"}\n",
+    "resolved": true,
+    "eval_rc": 0,
+    "status": "resolved"
   }
 ]
