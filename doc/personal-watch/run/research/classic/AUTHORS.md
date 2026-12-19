@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-20 06:0x · r474 · 06:00 时窗）**：作者 **1520** 人（编号最大 **1520**，本轮 **+9**：#1017 POMDP → **Leslie Pack Kaelbling**（MIT CSAIL；`https://people.csail.mit.edu/lpk/` `200` 明文 `lpk@csail.mit.edu` ⇒ **A 级**；未发信：无 xianlun 中文版）· **Michael L. Littman**（现 Brown University；`https://www.littmania.com/` `200` 明文 `mlittman@cs.brown.edu` ⇒ **A 级**；未发信）· **Anthony R. Cassandra**（论文时 MCC；无 A 级明文现行页 ⇒ 只建档）；#1018 TD(λ) → 既有 **#26 Richard S. Sutton** 增补代表作，不重复建档；#1019 Register Allocation via Coloring → **Gregory J. Chaitin / Marc A. Auslander / Ashok K. Chandra / John Cocke / Martin E. Hopkins / Peter W. Markstein**（6；论文时 IBM T. J. Watson Research Center；只建档；Cocke 已故只留史））；X 已核验 **252**（+0）· 已发信 **410**（本轮 **+0**：守 §4.5，下一候选 `2612.29384` 未译传；今日 1/36）· 实质回信 **22 封 / 21 位作者**（22/410 ≈ **5.37%**；🆕 IMAP 只读 INBOX **118** ⇒ +1 实质〔Sökel #407 / #2612.27703〕）· 婉拒 **4** · 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **324** ⇒ 22+4+1+27+32+324 = **410** ✔；回复合计 **26 封 / 24 人 ≈6.34%**（26/410）。
 > **当前计数（2026-12-20 04:0x · r473 · 04:00 时窗）**：作者 **1511** 人（编号最大 **1511**，本轮 **+14**：#1014 Chisel → **Jonathan Bachrach / Huy Vo / Brian Richards / Yunsup Lee / Andrew Waterman / Rimas Avižienis / John Wawrzynek / Krste Asanović**（8；UC Berkeley EECS；PDF 首页分组明文 `@eecs.berkeley.edu` ⇒ **A 级**；未发信：无 xianlun 中文版）· #1015 BMC → **Armin Biere / Alessandro Cimatti / Ofer Strichman / Yunshan Zhu**（4；只建档；既有 **#794 Edmund M. Clarke** 增补 #1015）· #1016 EvalPlus → **Jiawei Liu**（`jiawei6@illinois.edu` A 级 PDF 明文）/ **Yuyao Wang**（`yuyao6@outlook.com` A 级 PDF 明文）（既有 **#243 Lingming Zhang** / **#244 Chunqiu Steven Xia** 增补 #1016））；X 已核验 **252**（+0）· 已发信 **410**（本轮 **+0**；今日 1/36 含 r472 #412 Liang You）· 实质回信 **21 封 / 20 位作者**（21/410 ≈ **5.12%**；IMAP 只读 INBOX **117** ⇒ 0 新）· 婉拒 **4** · 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **325** ⇒ 21+4+1+27+32+325 = **410** ✔；回复合计 **25 封 / 23 人 ≈6.10%**（25/410）。
 > **当前计数（2026-12-19 23:0x · r471 · 23:00 时窗）**：作者 **1497** 人（编号最大 **1497**，本轮 **+11**：#1011 UMAP → **Leland McInnes**（论文时 Tutte Institute for Mathematics and Computing；`leland.mcinnes@gmail.com` **A 级**：论文 PDF 首页明文；未发信：无 xianlun 中文版）· **John Healy**（`jchealy@gmail.com` **A 级**：PDF 首页明文；未发信）· **James Melville**（`jlmelville@gmail.com` **A 级**：PDF 首页明文；未发信）· **Nathaniel Saul / Lukas Großberger**（JOSS 2018 版作者；未获 A 级明文邮箱 ⇒ 只建档）；#1012 DBSCAN → **Martin Ester**（论文时 University of Munich；现 SFU；官方院系页 `200` 无明文邮箱 ⇒ 只建档；PDF 1996 旧地址不用于联系）· **Hans-Peter Kriegel**（LMU；官方页 `200` / 30,400 B 仅 `AI-HUB@LMU`，无本人明文 ⇒ 只建档）· **Jörg Sander**（University of Alberta；官方页本轮 `202` 无明文 ⇒ 只建档）· **Xiaowei Xu**（UALR；官方页本轮 `403` ⇒ 只建档）；#1013 Percolator → **Daniel Peng**（论文时 Google, Inc.；PDF 仅 2010 旧 `dpeng@google.com` 不采用 ⇒ 只建档）· **Frank Dabek**（论文时 Google, Inc.；PDF 仅 2010 旧 `fdabek@google.com` 不采用 ⇒ 只建档）；X 已核验 **252**（+0））· 已发信 **409**（本轮 **+0**：守 §4.5——现有译版候选均已发/同论文 ≤1；下一候选 `2612.29384` 50 页尚未译传；今日 **29/36**）· 实质回信 **21 封 / 20 位作者**（21/409 ≈ **5.13%**；IMAP 只读 INBOX **118**〔无增〕⇒ 0 新实质 / 0 新婉拒 / 0 新退信）· 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）· 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **324** ⇒ 21+4+1+27+32+324 = **409** ✔；回复合计 **25 封 / 23 人 ≈6.11%**（25/409）
 > **当前计数（2026-12-19 22:0x · r470 · 22:00 时窗）**：作者 **1486** 人（编号最大 **1486**，本轮 **+7**：#1008 → **Miltiadis Allamanis**（论文时 Microsoft Research Cambridge；现 Apple〔主页 2026-06 起〕；`https://miltos.allamanis.com/contact.html` `200` 明文 `miltos [at] allamanis [dot] com` 还原 ⇒ **A 级** `miltos@allamanis.com`；未发信：无 xianlun 中文版）· **Marc Brockschmidt**（论文时 Microsoft Research Cambridge；无 A 级明文现行页 ⇒ 只建档）· **Mahmoud Khademi**（论文时 Simon Fraser University；无 A 级明文现行页 ⇒ 只建档）；#1009 → **Uri Alon**（论文时 Technion；现 Google；主页 `https://urialon.github.io/` `200` / 41,380 B 明文 `mailto:urialon@google.com` ⇒ **A 级**；主页外链 `twitter.com/urialon1` 单源未核验；未发信：无 xianlun 中文版）· **Meital Zilberstein**（论文时 Technion；只建档）· **Omer Levy**（论文时 Facebook AI Research；无 A 级明文现行页 `people.csail.mit.edu/omerlevy/` `403` / `omerlevy.net` `000` ⇒ 只建档）· **Eran Yahav**（Technion；官方页 `https://www.cs.technion.ac.il/~yahave/` `200` / 112,673 B 明文 `mailto:yahave@cs.technion.ac.il` ⇒ **A 级**；主页外链 `twitter.com/yahave` 单源未核验；未发信：无 xianlun 中文版）；#1010 → 既有 **#887 Leslie Lamport** 增补 #1010（主页明示不发信，不重发）；X 已核验 **252**（+0））· 已发信 **409**（本轮 **+0**：守 §4.5——现有译版候选均已发/同论文 ≤1；下一候选 `2612.29384` 50 页尚未译传，等候；今日 **29/36**）· 实质回信 **21 封 / 20 位作者**（21/409 ≈ **5.13%**；IMAP 只读 INBOX **118**〔无增〕⇒ 0 新实质 / 0 新婉拒 / 0 新退信）· 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）· 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **324** ⇒ 21+4+1+27+32+324 = **409** ✔；回复合计 **25 封 / 23 人 ≈6.11%**（25/409）
@@ -687,7 +688,7 @@
 |:--|:--|
 | 姓名 | Richard S. Sutton（按英文写） |
 | 机构 | University of Alberta（教授荣休）· **Keen Technologies**（联合创始人）· amii |
-| 代表论文 | Dyna（1991，单作者）· 《Reinforcement Learning: An Introduction》（教材）· TD 学习系列 |
+| 代表论文 | Dyna（1991，单作者）· Learning to Predict by the Methods of Temporal Differences（**#1018**，Machine Learning 3(1):9–44，1988，单作者）· 《Reinforcement Learning: An Introduction》（教材）· TD 学习系列 |
 | 邮箱 | **未找到**（`http://incompleteideas.net/` 实测 `200`，页内仅有 amii 行政信箱 `lynda.vang@amii.ca`，**非本人** ⇒ 不写、不发） |
 | 主页 | <http://incompleteideas.net/>（实测 `200` / 16,719 B） |
 | X 账号 | **@RichardSSutton**（核验：`x.com/RichardSSutton` 实测 `200`，`bio` 含 `UAlberta, amii, The Royal Society, Turing Award`） |
@@ -20287,3 +20288,120 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（A 级邮箱；未发信）** |
 | 备注 | 价值点：**EvalPlus 代码评测** → serves **harness / designflow / zhulong / posttrain**；未发信：无 xianlun 中文版。 |
+
+### 1512. Leslie Pack Kaelbling（待跟踪（A 级邮箱）· POMDP 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Leslie Pack Kaelbling（`语言=英文(判据=英文姓名族属 + 美国 MIT；未发信)`） |
+| 机构 | MIT CSAIL（现）· Brown University（论文时，PDF 首页） |
+| 代表论文 | Planning and Acting in Partially Observable Stochastic Domains（**#1017**，Artificial Intelligence 101(1–2):99–134，1998，一作） |
+| 邮箱 | `lpk@csail.mit.edu`（**A 级**：本人 MIT 官方页 `https://people.csail.mit.edu/lpk/` `200` / 2,155 B `mailto:` 明文） |
+| 主页 | <https://people.csail.mit.edu/lpk/>（`200`） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（A 级邮箱；未发信）** |
+| 备注 | 价值点：**POMDP / 部分可观测规划与信念状态** → serves **harness / zhulong / posttrain / designflow**；未发信：无 xianlun 中文版。 |
+
+### 1513. Michael L. Littman（待跟踪（A 级邮箱）· POMDP 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Michael L. Littman（`语言=英文(判据=英文姓名族属 + 美国 Brown University；未发信)`） |
+| 机构 | Brown University（现）· Duke University（论文时，PDF 首页） |
+| 代表论文 | Planning and Acting in Partially Observable Stochastic Domains（**#1017**，Artificial Intelligence 101(1–2):99–134，1998，二作） |
+| 邮箱 | `mlittman@cs.brown.edu`（**A 级**：本人主页 `https://www.littmania.com/` `200` / 193,238 B 页内明文） |
+| 主页 | <https://www.littmania.com/>（`200`；旧 `cs.brown.edu/~mlittman/` 转发至此） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（A 级邮箱；未发信）** |
+| 备注 | 价值点：**POMDP / RL / 规划** → serves **harness / zhulong / posttrain**；未发信：无 xianlun 中文版。 |
+
+### 1514. Anthony R. Cassandra（待跟踪（只建档）· POMDP 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Anthony R. Cassandra（`语言=英文(判据=英文姓名族属 + 美国机构；未发信)`） |
+| 机构 | 论文时 Microelectronics and Computer Technology Corporation (MCC), Austin（PDF 首页）；现机构未核 |
+| 代表论文 | Planning and Acting in Partially Observable Stochastic Domains（**#1017**，Artificial Intelligence 101(1–2):99–134，1998，三作） |
+| 邮箱 | 未找到 A 级明文现行页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**POMDP / 信念状态** → serves **harness / zhulong / posttrain**；未发信：无 A 级明文现行邮箱 + 无 xianlun 中文版。 |
+
+### 1515. Gregory J. Chaitin（待跟踪（只建档）· 图着色寄存器分配一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Gregory J. Chaitin（`语言=英文(判据=英文姓名族属 + 美国 IBM；未发信)`） |
+| 机构 | 论文时 IBM T. J. Watson Research Center（Crossref affiliation） |
+| 代表论文 | Register Allocation via Coloring（**#1019**，Computer Languages 6(1):47–57，1981，一作） |
+| 邮箱 | 未找到 A 级明文现行页（`cs.nyu.edu/~chaitin/` 本轮 `403`；`research.ibm.com/people/c/chaitin/` `200` 无明文邮箱）⇒ 只建档 |
+| 主页 | 未找到可访问现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**图着色寄存器分配 / 编译器与综合资源约束** → serves **designflow / zhulong / harness / data**；未发信：无 A 级明文现行邮箱 + 无 xianlun 中文版。 |
+
+### 1516. Marc A. Auslander（待跟踪（只建档）· 图着色寄存器分配二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Marc A. Auslander（`语言=英文(判据=英文姓名族属 + 美国 IBM；未发信)`） |
+| 机构 | 论文时 IBM T. J. Watson Research Center（Crossref affiliation） |
+| 代表论文 | Register Allocation via Coloring（**#1019**，Computer Languages 6(1):47–57，1981，二作） |
+| 邮箱 | 未找到 A 级明文现行页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**寄存器分配 / 编译器** → serves **designflow / zhulong / harness**；未发信：无 A 级明文现行邮箱 + 无 xianlun 中文版。 |
+
+### 1517. Ashok K. Chandra（待跟踪（只建档）· 图着色寄存器分配三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ashok K. Chandra（`语言=英文(判据=印度姓名族属 + 美国 IBM；未发信)`） |
+| 机构 | 论文时 IBM T. J. Watson Research Center（Crossref affiliation） |
+| 代表论文 | Register Allocation via Coloring（**#1019**，Computer Languages 6(1):47–57，1981，三作） |
+| 邮箱 | 未找到 A 级明文现行页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**寄存器分配 / 编译器** → serves **designflow / zhulong / harness**；未发信：无 A 级明文现行邮箱 + 无 xianlun 中文版。 |
+
+### 1518. John Cocke（历史建档 · 只留史 · 图着色寄存器分配四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | John Cocke（`语言=英文(判据=英文姓名族属 + 美国 IBM)`） |
+| 机构 | 论文时 IBM T. J. Watson Research Center（Crossref affiliation） |
+| 代表论文 | Register Allocation via Coloring（**#1019**，Computer Languages 6(1):47–57，1981，四作） |
+| 邮箱 | 不适用（据公开资料 1925–2002 已故）⇒ 只留史 |
+| 主页 | — |
+| X 账号 | — |
+| 状态 | **历史建档（只留史）** |
+| 备注 | 价值点：**RISC / 编译器 / 寄存器分配** → serves **designflow / zhulong / harness**；已故，不联系。 |
+
+### 1519. Martin E. Hopkins（待跟踪（只建档）· 图着色寄存器分配五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Martin E. Hopkins（`语言=英文(判据=英文姓名族属 + 美国 IBM；未发信)`） |
+| 机构 | 论文时 IBM T. J. Watson Research Center（Crossref affiliation） |
+| 代表论文 | Register Allocation via Coloring（**#1019**，Computer Languages 6(1):47–57，1981，五作） |
+| 邮箱 | 未找到 A 级明文现行页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**寄存器分配 / 编译器** → serves **designflow / zhulong / harness**；未发信：无 A 级明文现行邮箱 + 无 xianlun 中文版。 |
+
+### 1520. Peter W. Markstein（待跟踪（只建档）· 图着色寄存器分配六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Peter W. Markstein（`语言=英文(判据=英文姓名族属 + 美国 IBM；未发信)`） |
+| 机构 | 论文时 IBM T. J. Watson Research Center（Crossref affiliation） |
+| 代表论文 | Register Allocation via Coloring（**#1019**，Computer Languages 6(1):47–57，1981，六作） |
+| 邮箱 | 未找到 A 级明文现行页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**寄存器分配 / 编译器 / 浮点运算** → serves **designflow / zhulong / harness**；未发信：无 A 级明文现行邮箱 + 无 xianlun 中文版。 |

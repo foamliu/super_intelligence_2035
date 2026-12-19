@@ -9,6 +9,7 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
+**本轮快照（r474 · 2026-12-20 06:0x）**：累计 **1019** 条（**r474 · 2026-12-20 06:00 时窗 +3 → 1019**（承接 r473 的 #1014–#1016 = 1016；A 轨今日 5/5 已满 ⇒ 0 新收；B 轨补「POMDP 规划与信念状态 / TD(λ) 时序差分预测 / 图着色寄存器分配」三处真空白，条目级查重 0 命中）：POMDP `10.1016/S0004-3702(98)00023-X`（OA `429` 未取得 / CR 2756 / S2 5951；Artificial Intelligence 101(1–2):99–134，1998；PDF MIT 作者页 200 / 36 页 / 16,978 词；harness/zhulong/posttrain/designflow/pretrain）· Sutton TD(λ) `10.1007/BF00115009`（OA `429` / CR 2252 / S2 DOI not found；Machine Learning 3(1):9–44，1988；PDF Springer 200 / 36 页 / 16,448 词；pretrain/posttrain/zhulong/harness）· Chaitin 寄存器着色 `10.1016/0096-0551(81)90048-5`（OA `429` / CR 438 / S2 843；Computer Languages 6(1):47–57，1981；按开创范式/本领域权威收；PDF 未取〔Elsevier paywall〕、贡献按标题/领域标准定义记述；designflow/zhulong/harness/data）；查询日 2026-12-20，禁跨源比较。A 轨今日 5/5（r473 一次收满）。）
 **本轮快照（r473 · 2026-12-20 04:0x）**：累计 **1016** 条（**r473 · 2026-12-20 04:00 时窗 +3 → 1016**（承接 r471 的 #1011–#1013 = 1013；r472 仅译传/草稿无 B 轨；B 轨补「Chisel 硬件构造语言 / 有界模型检查 BMC / EvalPlus 代码评测」三处真空白）：Chisel `10.1145/2228360.2228584`（OA 1198 / S2 1196 / CR 887；DAC 2012；PDF Berkeley 200/10 页/7,530 词，designflow/zhulong/harness）/ Bounded Model Checking `10.1016/S0065-2458(03)58003-2`（OA 1183 / S2 1308 / CR 467；Advances in Computers 58:117–148，2003；PDF 未取〔paywall〕，designflow/zhulong/harness）/ EvalPlus `10.52202/075280-0943` + arXiv 2305.01210v3（OA 3101 / CR 265 / S2 429；NeurIPS 2023；PDF arXiv 200/15 页/9,209 词，harness/designflow/zhulong/posttrain/data）；条目级查重 0；三源与 PDF 已核、未取得者如实标；查询日 2026-12-20，禁跨源比较。A 轨今日 5/5（r473 一次收满）。）
 **本轮快照（r471 · 2026-12-19 23:0x）**：累计 **1013** 条（**r471 · 2026-12-19 23:00 时窗 +3 → 1013**（承接 r470 的 #1008–#1010 = 1010；A 轨今日 5/5 已满 ⇒ 0 新收；B 轨补「UMAP 流形降维 / DBSCAN 密度聚类 / Percolator 增量处理与分布式事务」三处真空白，条目级查重 0 命中）：#1011 UMAP: Uniform Manifold Approximation and Projection for Dimension Reduction〔McInnes · Healy · Melville（arXiv 版 3 位；JOSS 版 + Nathaniel Saul · Lukas Großberger），arXiv:1802.03426v3；JOSS DOI 10.21105/joss.00861；Crossref 11054 / S2 arXiv 14630（JOSS 记录 9143 不合计）/ OpenAlex 429；Riemannian 几何 + fuzzy simplicial sets、k-NN 图 + fuzzy set 交叉熵 + 负采样、与 t-SNE 可视化可比、全局结构/运行时间更优、嵌入维度无计算限制；PDF arXiv 200 / 7,880,321 B / 63 页 / 17,577 词；arXiv nonexclusive-distrib 1.0〕· #1012 A Density-Based Algorithm for Discovering Clusters in Large Spatial Databases with Noise〔Ester · Kriegel · Sander · Xu，KDD-96 pp.226–231；S2 29648 / CR 未收录 / OA 429；Eps/MinPts、core/border/noise、density-reachable/connected、R*-tree 平均 O(n log n)、对 CLARANS 效率 >100×；PDF AAAI 200 / 631,443 B / 6 页 / 4,688 词〕· #1013 Large-scale Incremental Processing Using Distributed Transactions and Notifications〔Peng · Dabek，Google；OSDI '10；S2 544 / CR 未收录 / OA 429；Bigtable 上快照隔离、timestamp oracle、客户端协调两阶段提交、observers/notifications、搜索索引文档平均年龄 −50%；PDF USENIX 200 / 223,798 B / 14 页 / 12,094 词〕；本轮归属：pretrain +0 · posttrain +0 · vision +2 · harness +2 · data +3 · zhulong +3 · designflow +3 · storage +1）
 **本轮快照（r470 · 2026-12-19 22:0x）**：累计 **1010** 条（**r470 · 2026-12-19 22:00 时窗 +3 → 1010**（承接 r469 的 #1005–#1007 = 1007；A 轨今日 5/5 已满 ⇒ 0 新收；B 轨补「程序图表示与 GGNN（VarNaming/VarMisuse）/ code2vec 代码向量（AST 路径）/ Paxos Made Simple 共识重述」三处真空白，条目级查重 0 命中）：#1008 Learning to Represent Programs with Graphs〔Miltiadis Allamanis · Marc Brockschmidt · Mahmoud Khademi，ICLR 2018，arXiv:1711.00740v3；OpenAlex 429 / Semantic Scholar 429 未取得 / Crossref 未收录（ICLR 无 DOI）；语法+语义图 + Gated Graph Neural Networks、VarNaming/VarMisuse、29 个 C# 项目 / 2.9M 非空行；PDF arXiv 200 / 432,024 B / 17 页 / 7,969 词；arXiv nonexclusive-distrib 1.0〕· #1009 code2vec: Learning Distributed Representations of Code〔Uri Alon · Meital Zilberstein · Omer Levy · Eran Yahav，POPL 2019 PACMPL 3(POPL):1–29，DOI `10.1145/3290353`，arXiv:1803.09473v5；Crossref 975 / OpenAlex 429 / Semantic Scholar 429 未取得；AST 路径集合 + 路径原子表示与聚合联合学习、单一定长 code vector、14M 方法、方法名预测相对提升 >75%；PDF arXiv 200 / 3,477,478 B / 30 页 / 16,538 词；arXiv nonexclusive-distrib 1.0〕· #1010 Paxos Made Simple〔Leslie Lamport，ACM SIGACT News 32(4):51–52，2001-12；OpenAlex 429 / S2 429 / Crossref 未收录（DOI `10.1145/568425.568398` 经 doi.org 实测 404 不采信）⇒ 按奠基/方法论常青收；proposer/acceptor/learner、多数派、P1/P2/P2a–P2c/P1a、prepare/accept 请求与提案编号、学习已选值、进展与状态机；PDF lamport.azurewebsites.net 200 / 95,019 B / 14 页 / 4,681 词〕；本轮归属：pretrain +0 · posttrain +1 · vision +0 · harness +3 · data +2 · zhulong +2 · designflow +2 · storage +1）
@@ -16498,3 +16499,48 @@
 | 与我们工作的关系 | **harness（主 · 代码生成判分的隐藏测试扩充与 pass@k 口径）/ designflow（主 · 自动测试输入生成、隐藏测试质量、防「测试同源过易」）/ zhulong（次 · 评测口径与排名稳定性）/ posttrain（次 · code 能力评测基线）/ data（次 · 测试用例合成）**。动作：① 任何代码/脚本题若只靠少量公开测试，判分必须补隐藏测试或报「测试不足风险」；② 报告 pass@1 时对齐 EvalPlus 口径（同题集、同解码设置、测试集扩充倍数写明）；③ 排名跨模型对比前先做测试充分性检查，避免 HumanEval 式高估。 |
 | 首次收录 | **2026-12-20**（r473 · 04:00） |
 | 核验状态 | 条目级查重 0（`EvalPlus` / `Is Your Code Generated by ChatGPT` / `2305.01210` 均 0 命中）；OpenAlex **`200`**（3101；W7133198585）+ Crossref **`200`**（265；NeurIPS 2023 pp.21558–21572；DOI `10.52202/075280-0943`）+ Semantic Scholar `429` 未取得 + arXiv **`200`** + PDF arXiv **`200`** / 970,804 B / 15 页 / 9,209 词（摘要、80×、26 LLMs、19.3–28.9%、排名错位已核）。 |
+
+## 1017. Planning and Acting in Partially Observable Stochastic Domains（Kaelbling 等 · POMDP 规划与信念状态）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Planning and Acting in Partially Observable Stochastic Domains |
+| 作者（前 3） | Leslie Pack Kaelbling · Michael L. Littman · Anthony R. Cassandra（论文时 **Brown University / Duke University / Microelectronics and Computer Technology Corporation (MCC)**〔PDF 首页〕） |
+| 年份 | **1998**（PDF 首页 Artificial Intelligence 101 (1998) 99–134；Crossref issued 1998-05） |
+| 会议 / 期刊 | **Artificial Intelligence, Vol. 101, Issue 1–2**, pp. **99–134**, 1998-05，DOI `10.1016/S0004-3702(98)00023-X`（DBLP `journals/ai/KaelblingLC98`） |
+| 被引数 | Crossref **2756** / Semantic Scholar **5951**（查询日 **2026-12-20**）/ OpenAlex `429` 日预算耗尽未取得（禁跨源比较）— ≥500 |
+| arXiv / DOI | 无 arXiv ｜ DOI `10.1016/S0004-3702(98)00023-X` ｜ PDF MIT 作者页 <https://people.csail.mit.edu/lpk/papers/aij98-pomdp.pdf>（`HTTP 200` / `application/pdf` / 426,460 B / `%PDF-` / `pdfinfo` 36 页 / `pdftotext` 16,978 词） |
+| 一句话贡献 | 据 PDF（摘要、§3–§4 已核）：系统化 **MDP 与 POMDP** 理论，指出 **belief state（状态概率分布）** 是历史信息的充分统计量、把 POMDP 化为连续的 belief MDP；用 **policy tree** 与值迭代构造有限时域最优价值函数，证明其为 belief 空间上的 **piecewise-linear convex**（分段线性凸）函数，并给出 **witness 算法**、复杂度分析、近似方法与在部分情形下从解中抽取 **finite-memory controller** 的讨论。 |
+| 与我们工作的关系 | **harness（主 · 状态不确定下的规划/评测口径与 belief 表示）/ zhulong（主 · thinking/规划预算与信念状态的历史参照）/ posttrain（次 · RL/规划理论基线）/ designflow（次 · 部分可观测任务的判分与状态抽取）/ pretrain（次 · 世界模型与表示）**。动作：① agent 评测若状态不可直接观测，明确写出 belief/观测模型与充分统计量，不用「看见全部状态」的 oracle 口径；② 规划型 agent 的 thinking 预算按 policy tree/深度与分支控制，而非无限展开；③ 只可部分观测的判分任务须说明初始 belief 与观测概率，避免把不可观测量当已知真值。 |
+| 首次收录 | **2026-12-20**（r474 · 06:00） |
+| 核验状态 | 条目级查重 0（`Planning and Acting in Partially Observable` / `Kaelbling` / `KaelblingLC98` 均 0 命中）；Crossref **`200`**（2756；AI 101(1–2):99–134；DOI）+ Semantic Scholar **`200`**（5951；DBLP `journals/ai/KaelblingLC98`）+ OpenAlex `429` 日预算耗尽未取得 + PDF MIT 作者页 **`200`** / 426,460 B / 36 页 / 16,978 词（摘要、belief state、policy tree、piecewise-linear convex、witness 算法、finite-memory controller 已核）。 |
+
+## 1018. Learning to Predict by the Methods of Temporal Differences（Sutton · TD(λ) 时序差分预测）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Learning to Predict by the Methods of Temporal Differences |
+| 作者（前 3） | Richard S. Sutton（**单作者**；论文时 **GTE Laboratories Incorporated**〔PDF 首页〕） |
+| 年份 | **1988**（Crossref issued 1988-08；PDF 首页 Machine Learning 3:9–44, 1988） |
+| 会议 / 期刊 | **Machine Learning, Vol. 3, Issue 1**, pp. **9–44**, 1988-08，DOI `10.1007/BF00115009`（另一记录 `10.1023/A:1022633531479`，同一文不合计） |
+| 被引数 | Crossref **2252**（DOI `10.1007/BF00115009`）/ Semantic Scholar 按该 DOI 未收录（`not found`）/ OpenAlex `429` 日预算耗尽未取得（查询日 **2026-12-20**；禁跨源比较）— ≥500 |
+| arXiv / DOI | 无 arXiv ｜ DOI `10.1007/BF00115009` ｜ PDF Springer <https://link.springer.com/content/pdf/10.1007/BF00115009.pdf>（`HTTP 200` / `application/pdf` / 2,137,714 B / `%PDF-` / `pdfinfo` 36 页 / `pdftotext` 16,448 词） |
+| 一句话贡献 | 据 PDF（摘要、§2–§4 已核）：提出并分析 **TD(λ) 时序差分学习族**——用相邻时刻预测之差（而非「预测 vs 实际结果」之差）分配信用；形式化 single-step / multi-step prediction 与 **TD(1) = Widrow-Hoff**、**TD(0)** 的关系，给出线性 **TD(0)** 收敛性定理与 bounded random walk 预测实验（比较不同 λ/学习率），并把监督学习问题重述为可受益于 TD 的 prediction 问题。 |
+| 与我们工作的关系 | **pretrain（主 · 预测式学习目标与信用分配的历史源头）/ posttrain（主 · RL/价值估计的时序差分基线）/ zhulong（次 · 多步预测口径与 λ 折中）/ harness（次 · 序列预测评测与收敛诊断）**。动作：① 多步预测/价值任务在 baseline 中区分「监督式预测 vs TD 式自举」并报告偏差-方差/收敛口径；② 若用 λ 折中，明确 λ 与学习率扫描与文献随机游走实验的可比性；③ 自举目标（后续预测当下一次监督信号）的偏差须写入评测说明，不以单步 supervised loss 替代。 |
+| 首次收录 | **2026-12-20**（r474 · 06:00；相关：既有 **#26 Sutton / TD-Gammon**、Dyna 条目） |
+| 核验状态 | 条目级查重 0（`Learning to Predict by the Methods` / `Learning to Predict` + Sutton TD 条 0 命中；既有 #26 为 Sutton 作者档，代表论文增补本条）；Crossref **`200`**（2252；Machine Learning 3(1):9–44；DOI）+ Semantic Scholar 该 DOI `not found` + OpenAlex `429` 未取得 + PDF Springer **`200`** / 2,137,714 B / 36 页 / 16,448 词（摘要、TD(λ)、TD(0)/TD(1)、收敛定理、bounded random walk 已核）。 |
+
+## 1019. Register Allocation via Coloring（Chaitin 等 · 图着色寄存器分配）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Register Allocation via Coloring |
+| 作者（前 3） | Gregory J. Chaitin · Marc A. Auslander · Ashok K. Chandra（6 位；+ John Cocke · Martin E. Hopkins · Peter W. Markstein；论文时 **IBM T. J. Watson Research Center**〔Crossref affiliation〕） |
+| 年份 | **1981**（Crossref issued 1981-01） |
+| 会议 / 期刊 | **Computer Languages, Vol. 6, Issue 1**, pp. **47–57**, 1981-01，DOI `10.1016/0096-0551(81)90048-5`（DBLP `journals/cl/ChaitinACCHM81`） |
+| 被引数 | Crossref **438** / Semantic Scholar **843**（查询日 **2026-12-20**）/ OpenAlex `429` 日预算耗尽未取得（禁跨源比较）— **按「开创范式 / 本领域权威」收**（Crossref <500，已标） |
+| arXiv / DOI | 无 arXiv ｜ DOI `10.1016/0096-0551(81)90048-5` ｜ PDF 未取（Elsevier paywall；Unpaywall `is_oa=false`，无开放镜像） |
+| 一句话贡献 | **摘要未取**（仅据标题与领域标准定义整理，未引用原文具体数字/定理名）：把**寄存器分配**表述为**图着色（graph coloring）**问题——以被分配对象为顶点、冲突（同时活跃）为边构造干扰图，在有限寄存器/颜色数下用着色启发式分配寄存器，并对无法着色者做**溢出（spill）**处理；这是把图着色引入编译器寄存器分配、并成为后续寄存器分配标准框架的奠基工作。 |
+| 与我们工作的关系 | **designflow（主 · 编译器/综合流程与「资源受限+冲突图」式判分建模）/ zhulong（主 · EDA 综合/后端流程与资源约束消融）/ harness（次 · 寄存器/内存约束型代码生成任务与可验证判分）/ data（次 · 冲突图/约束实例生成思路）**。动作：① RTL/编译器类题若含资源约束，明确顶点/冲突/容量（颜色数）三要素，并把「不可着色→溢出」写进允许动作而非隐藏例外；② 判分把分配正确性与溢出代价分开报告，避免只看 passes 不计资源；③ 与 #1014 Chisel / RTL 生成题链可接「生成→综合→资源约束检查」闭环。 |
+| 首次收录 | **2026-12-20**（r474 · 06:00） |
+| 核验状态 | 条目级查重 0（`Register Allocation via Coloring` / `ChaitinACCHM81` / `Chaitin` 均 0 命中）；Crossref **`200`**（438；Computer Languages 6(1):47–57；DOI；6 作者 + IBM affiliation）+ Semantic Scholar **`200`**（843；DBLP `journals/cl/ChaitinACCHM81`）+ OpenAlex `429` 日预算耗尽未取得 + PDF 未取（`is_oa=false`；摘要未取 ⇒ 贡献按标题/领域标准定义记述，不引具体数字）。 |

@@ -45,9 +45,9 @@
 <div class="wrap">
 <header class="hero">
   <h1>论文观察日报 · 2026-12-20</h1>
-  <div class="sub">research 线 · 双轨（A 最新论文 50% / B 经典论文 50%）· <b>r472（00:00 时窗）+ r473（04:00 时窗；05:00 补齐交付）</b> · A 轨一次收满 5/5 · B 轨 +3 → 1016（#1014–#1016）；作者网 +14 → 1511（X 252）；发信 410（今日 1/36）</div>
-  <div class="meta">今日进度：A 轨 <b>5 / 5</b> ｜ B 轨 <b>+3 → 1016</b>（r473 #1014 Chisel / #1015 BMC / #1016 EvalPlus）｜ 作者网 <b>1511</b>（X 252；+14）｜ 发信 <b>410</b>（r472 #412 Liang You；r473 +0）｜ 回信 <b>0 新</b>（IMAP 117）｜ 每日译介 <b>1 篇</b>（2612.26972v1）</div>
-  <div class="meta">数据源：arXiv API（<code>export.arxiv.org</code>，r473 15/15 查询 <code>HTTP 200</code> + XML + 真实 <code>published</code>；<code>window_mode=weekend_batch</code> 120h，kept 277 / dropped 294；5 篇 PDF <code>200</code> + <code>%PDF-</code> + <code>pdftotext</code> 可解析）· B 轨三源：OpenAlex 3/3 <code>200</code>（#1014 1198 / #1015 1183 / #1016 3101）+ Crossref 3/3 <code>200</code>（887 / 467 / 265）+ Semantic Scholar #1014 <code>200</code> 1196 / #1015 <code>200</code> 1308 / #1016 <code>429</code> 未取得 + PDF #1014 Berkeley <code>200</code> 10 页、#1015 未取〔paywall〕、#1016 arXiv <code>200</code> 15 页 · 生成时间：2026-12-20 05:1x CST ｜ 共 5 篇 A 轨推荐 + 3 篇 B 轨经典（#1014–#1016）</div>
+  <div class="sub">research 线 · 双轨（A 最新论文 50% / B 经典论文 50%）· <b>r472（00:00）+ r473（04:00；05:00 补齐）+ r474（06:00）</b> · A 轨一次收满 5/5 · B 轨 +6 → 1019（#1014–#1019）；作者网 +23 → 1520（X 252）；发信 410（今日 1/36）· 回信 +1 新（#407 Sökel）</div>
+  <div class="meta">今日进度：A 轨 <b>5 / 5</b> ｜ B 轨 <b>+6 → 1019</b>（r473 #1014 Chisel / #1015 BMC / #1016 EvalPlus；r474 #1017 POMDP / #1018 TD(λ) / #1019 寄存器着色）｜ 作者网 <b>1520</b>（X 252；+23）｜ 发信 <b>410</b>（r472 #412 Liang You；r473/r474 +0）｜ 回信 <b>+1 新</b>（IMAP 118；#407 Sökel ⇒ 实质 22 封/21 人 ≈5.37%）｜ 每日译介 <b>1 篇</b>（2612.26972v1）</div>
+  <div class="meta">数据源：arXiv API（<code>export.arxiv.org</code>，r473 15/15 查询 <code>HTTP 200</code> + XML + 真实 <code>published</code>；<code>window_mode=weekend_batch</code> 120h，kept 277 / dropped 294；5 篇 PDF <code>200</code> + <code>%PDF-</code> + <code>pdftotext</code> 可解析）· B 轨（r474 增量）：OpenAlex <code>429</code> 日预算耗尽未取得 + Crossref 3/3 <code>200</code>（#1017 2756 / #1018 2252 / #1019 438）+ Semantic Scholar #1017 <code>200</code> 5951 / #1018 DOI not found / #1019 <code>200</code> 843 + PDF #1017 MIT <code>200</code> 36 页、#1018 Springer <code>200</code> 36 页、#1019 未取〔Elsevier paywall〕 · 生成时间：2026-12-20 06:4x CST ｜ 共 5 篇 A 轨推荐 + 6 篇 B 轨经典（#1014–#1019）</div>
 </header>
 <div class="note">⚠️ <b>推荐 = 待读线索，非结论</b>。所有论文数字均为<b>作者自报</b>，本线<b>未复现</b>；A 轨每条 abs 均实测 <code>HTTP 200</code> + XML + 真实 <code>published</code>（铁律「200 ≠ 有料」）；PDF 已下载 v1 并以 <code>pdftotext</code> 抽取核对摘要/数字。B 轨被引数 OpenAlex / Crossref / Semantic Scholar 三源（#1016 S2 <code>429</code> 未取得；#1015 PDF 未取〔paywall〕摘要未取、贡献按标题/领域定义记述；查询日 2026-12-20，禁跨源比较）。图/数字引用请注明原论文出处；本轮无原图转载。</div>
 
@@ -212,8 +212,81 @@
 </table>
 </div>
 
+<h3 class="sec">B 轨 · 经典论文（r474 +3 → 1019 · #1017–#1019）</h3>
+
+<div class="card">
+  <h2><span class="tag b">B</span> 1017. Planning and Acting in Partially Observable Stochastic Domains（Kaelbling, Littman &amp; Cassandra · POMDP 与信念状态）</h2>
+  <table class="kv">
+    <tr><th>作者/机构</th><td>Leslie Pack Kaelbling · Michael L. Littman · Anthony R. Cassandra（论文时 Brown University / Duke University / MCC，PDF 首页）</td></tr>
+    <tr><th>年份 / 出处</th><td>1998 · Artificial Intelligence 101(1–2):99–134，DOI <code>10.1016/S0004-3702(98)00023-X</code></td></tr>
+    <tr><th>被引数</th><td>Crossref <b>2756</b> / Semantic Scholar <b>5951</b> / OpenAlex <code>429</code> 日预算耗尽未取得（查询日 2026-12-20；禁跨源比较）</td></tr>
+    <tr><th>一句话贡献</th><td>系统化 MDP/POMDP 理论：belief state 是历史信息的充分统计量、化为连续 belief MDP；用 policy tree 与值迭代得到 belief 空间上的 piecewise-linear convex 最优价值函数 + witness 算法、复杂度/近似与 finite-memory controller 抽取讨论。</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>harness（主）</b> 部分可观测下的评测/规划口径与 belief 表示；<b>zhulong（主）</b> thinking/规划预算；<b>posttrain（次）</b> RL/规划理论基线；<b>designflow（次）</b> 不可观测量判分与状态抽取；<b>pretrain（次）</b> 世界模型。</td></tr>
+    <tr><th>核验</th><td>PDF MIT 作者页 <code>200</code> / 426,460 B / 36 页 / 16,978 词；条目级查重 0</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2><span class="tag b">B</span> 1018. Learning to Predict by the Methods of Temporal Differences（Sutton · TD(λ) 时序差分预测）</h2>
+  <table class="kv">
+    <tr><th>作者/机构</th><td>Richard S. Sutton（单作者；论文时 GTE Laboratories Incorporated，PDF 首页）</td></tr>
+    <tr><th>年份 / 出处</th><td>1988 · Machine Learning 3(1):9–44，DOI <code>10.1007/BF00115009</code>（另一记录 <code>10.1023/A:1022633531479</code> 不合计）</td></tr>
+    <tr><th>被引数</th><td>Crossref <b>2252</b> / Semantic Scholar 按 DOI not found / OpenAlex <code>429</code> 未取得（查询日 2026-12-20；禁跨源比较）</td></tr>
+    <tr><th>一句话贡献</th><td>提出并分析 TD(λ) 族：用相邻时刻预测之差（而非预测 vs 实际结果之差）分配信用；联系 TD(1)=Widrow-Hoff 与 TD(0)，给出线性 TD(0) 收敛定理与 bounded random walk 预测实验（λ/学习率扫描）。</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>pretrain（主）</b> 预测式学习/信用分配源头；<b>posttrain（主）</b> RL/价值估计 TD 基线；<b>zhulong（次）</b> 多步预测与 λ 折中；<b>harness（次）</b> 序列预测评测与收敛诊断。</td></tr>
+    <tr><th>核验</th><td>PDF Springer <code>200</code> / 2,137,714 B / 36 页 / 16,448 词；条目级查重 0；既有 #26 Sutton 增补代表作</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2><span class="tag b">B</span> 1019. Register Allocation via Coloring（Chaitin 等 · 图着色寄存器分配）</h2>
+  <table class="kv">
+    <tr><th>作者/机构</th><td>Gregory J. Chaitin · Marc A. Auslander · Ashok K. Chandra · John Cocke · Martin E. Hopkins · Peter W. Markstein（论文时 IBM T. J. Watson Research Center）</td></tr>
+    <tr><th>年份 / 出处</th><td>1981 · Computer Languages 6(1):47–57，DOI <code>10.1016/0096-0551(81)90048-5</code></td></tr>
+    <tr><th>被引数</th><td>Crossref <b>438</b> / Semantic Scholar <b>843</b> / OpenAlex <code>429</code> 未取得（查询日 2026-12-20；<b>按开创范式/本领域权威收</b>，Crossref &lt;500 已标）</td></tr>
+    <tr><th>一句话贡献</th><td>把寄存器分配表述为图着色问题：以同时活跃冲突建干扰图，在有限寄存器/颜色数下用着色启发式分配，并对无法着色者做溢出（spill）处理；是把图着色引入寄存器分配的奠基工作。<b>摘要未取</b>（Elsevier paywall），贡献按标题/领域标准定义记述。</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>designflow（主）</b> 编译器/综合流程与「资源受限+冲突图」判分建模；<b>zhulong（主）</b> 综合/后端资源约束；<b>harness（次）</b> 资源约束型代码生成与可验证判分；<b>data（次）</b> 约束实例生成。</td></tr>
+    <tr><th>核验</th><td>PDF 未取（<code>is_oa=false</code>，Elsevier paywall）；摘要未取；条目级查重 0</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">🆕 回信 +1（r474 · #407 Sökel · #2612.27703）</h3>
+<div class="card">
+  <h2><span class="tag t">回</span> #407 Abdüssamet Sökel（Eskisehir Osmangazi University · 2026-12-20 05:52 +08 · 延迟 ≈14.7 小时）</h2>
+  <table class="kv">
+    <tr><th>回信要点（原文摘录）</th><td>① `keep a layer only if it reduces errors on the failure class it targets without raising the hallucination rate`（H1 catalog 提准但降弃答 ⇒ 须与后置检查成对；≤2B 几乎每步增益，Llama-3.2-3B 在 H3 见顶，Qwen3.5-4B H1 83.1% vs H5 83.9%）；② 意图选择可单独 CPU 级评测得 `intent confusion matrix` 作接口变更回归；候选修复=易混对比示例 / 意图描述先写所问的量 / 不一致组合 guard；③ 定时变化项运行时从源读；每源最少 `h_j`（上次成功 load）、覆盖时间/实体/粒度、schema 元素指纹（启动校验失败禁用受影响意图）；实体目录按刷新计划重建、只手工维护别名。</td></tr>
+    <tr><th>可执行结论 / 归属</th><td><b>harness（主）</b> per-layer 准入（目标失败类 ↓ 且误答率不升）与 type-stratified ablation；intent-only 回归矩阵。<b>designflow（主）/data（主）</b> freshness/scope/schema 指纹契约与启动校验。<b>zhulong（次）/posttrain（次）</b> 评测与小模型容量。摘录见 <code>research/mail/replies/2612.27703.md</code>；作者自述，未复现。</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">对各线的可执行建议（6 线 · r474 增量 · B 轨 #1017–#1019 + 回信 #407）</h3>
+<div class="card">
+<table class="lines">
+<tr><th>线</th><th>可执行建议（r474）</th></tr>
+<tr><td><b>pretrain</b></td><td>① 多步预测/价值任务 baseline 区分「监督式预测 vs TD 式自举」，报告偏差-方差与 λ 扫描口径（#1018）；② 世界模型/状态表示若存在不可观测变量，明确 belief/观测模型与充分统计量（#1017）。</td></tr>
+<tr><td><b>posttrain</b></td><td>① 小模型结构化任务加「per-layer 准入」预注册判据：目标失败类 ↓ 且 hallucination/误答率不升才保留该层；semantic catalog 必须与后置检查成对（#407 回信）；② TD 式自举作为价值估计基线，与 Monte Carlo/监督目标同表比较（#1018）。</td></tr>
+<tr><td><b>vision</b></td><td>无（本轮 B 轨/回信未直接涉及视觉线；不凑数）。</td></tr>
+<tr><td><b>harness</b></td><td>① intent-only 全题集 CPU 回归 + intent confusion matrix 纳入接口变更（#407）；② 部分可观测任务写清初始 belief/观测概率，不用 oracle 全状态口径（#1017）；③ 资源约束型代码生成判分把分配正确性与溢出代价分开报告（#1019）。</td></tr>
+<tr><td><b>data</b></td><td>① 每个外部源维护 `h_j`（取自上次成功 load）、覆盖时间/实体/粒度、意图依赖 schema 元素指纹；启动校验失配即禁用受影响意图并显式状态（#407）；② 实体目录按刷新计划从数据重建，只手工维护别名，指标定义/源语义与意图版本化（#407）。</td></tr>
+<tr><td><b>zhulong</b></td><td>① 规划型 agent 的 thinking 预算按 policy tree/深度与分支控制而非无限展开（#1017）；② 多步预测消融明确 λ 与学习率扫描及收敛判据（#1018）；③ 综合/后端题把「冲突图—容量—溢出代价」三要素写进题面与判分（#1019）。</td></tr>
+<tr><td><b>designflow</b></td><td>① 造题若含资源约束，明写顶点/冲突/容量三要素并把「不可着色→溢出」写进允许动作（#1019）；② 结构化任务题面采用可启动校验的 schema 指纹与源新鲜度契约（#407）；③ 部分可观测题给出观测概率/初始 belief，避免隐藏不可观测量（#1017）。</td></tr>
+</table>
+</div>
+
+<h3 class="sec">附 · 本轮检索与核验（r474 · 06:00 时窗）</h3>
+<div class="card">
+<table class="lines">
+<tr><th>项</th><th>详情</th></tr>
+<tr><td><b>A 轨</b></td><td>今日 5/5 已满（r473 一次收满）⇒ 0 新收；<code>SEEN.md</code> / <code>papers.jsonl</code>（532）不变。</td></tr>
+<tr><td><b>B 轨三源 / PDF</b></td><td>OpenAlex <code>429</code> 日预算耗尽未取得；Crossref 3/3 <code>200</code>（#1017 2756 / #1018 2252 / #1019 438）；Semantic Scholar #1017 <code>200</code> 5951 / #1018 DOI not found / #1019 <code>200</code> 843；PDF #1017 MIT 作者页 <code>200</code> 426,460 B / 36 页 / 16,978 词、#1018 Springer <code>200</code> 2,137,714 B / 36 页 / 16,448 词、#1019 未取（Elsevier paywall，摘要未取）；条目级查重 0。</td></tr>
+<tr><td><b>发信 / 回信</b></td><td>发信 +0 → <b>410</b>（今日 1/36；守 §4.5：下一候选 <code>2612.29384</code> 50 页未译传；DO_NOT_EMAIL 0 新增）。回信：IMAP 只读 INBOX <b>118</b>（+1：msg118 Sökel 实质回信 #407）；累计实质 <b>22 封/21 人 ≈5.37%</b> + 婉拒 4 = <b>26 封/24 人 ≈6.34%</b>（26/410），退信 27、无应答(&gt;14d) 32、未到期 324 ⇒ 22+4+1+27+32+324=410 ✔。</td></tr>
+<tr><td><b>作者网</b></td><td>+9 → <b>1520</b>（X 252 不变）：#1512 Leslie Pack Kaelbling（A 级 <code>lpk@csail.mit.edu</code>）· #1513 Michael L. Littman（A 级 <code>mlittman@cs.brown.edu</code>）· #1514 Anthony R. Cassandra（只建档）· #1515–#1520 Chaitin 等 6 位（只建档；Cocke 已故留史）；既有 #26 Sutton 增补 #1018。</td></tr>
+<tr><td><b>每日译介</b></td><td>本轮 0 新（今日已 1 篇达标：r472 <code>2612.26972v1</code>）；<code>0807.3917v1</code> 仍 BLOCKED 缺 <code>pstricks.tex</code>；待译 <code>2612.29384</code>。</td></tr>
+</table>
+</div>
+
 <footer>
-  research 线 · 论文观察日报 · <b>2026-12-20</b>（r472 · 00:00 时窗 + r473 · 04:00 时窗，05:00 补齐交付）｜ A 轨 5/5 · B 轨 +3 → 1016（#1014–#1016）· 作者网 1511（X 252）· 发信 410（今日 1/36）· 回信 0 新（IMAP 117）· 🆕 每日译介 1 篇：2612.26972v1（StatValidBench，11 页）｜ 生成时间：2026-12-20 05:1x CST ｜ 推荐 = 待读线索，非结论；所有数字为作者自报，未复现。
+  research 线 · 论文观察日报 · <b>2026-12-20</b>（r472 · 00:00 + r473 · 04:00〔05:00 补齐〕+ r474 · 06:00）｜ A 轨 5/5 · B 轨 +6 → 1019（#1014–#1019）· 作者网 1520（X 252）· 发信 410（今日 1/36）· 回信 +1 新（IMAP 118；实质 22 封/21 人 ≈5.37%）· 🆕 每日译介 1 篇：2612.26972v1（StatValidBench，11 页）｜ 生成时间：2026-12-20 06:4x CST ｜ 推荐 = 待读线索，非结论；所有数字为作者自报，未复现。
 </footer>
 </div>
 </body>
