@@ -70,9 +70,9 @@ ETA: (实测 2026-12-18 10:27 刷新(T59) · 主窗口 T2=09:52→now + 短窗 T
   执行动作：报告中把 wall>=1790 的题单列一列（标 timeout-budget），从能力结论中剥离（铁律2 infra≠能力）。下一轮是否改 2400s 由用户令决定。 -->
 ```
         PHASE:        Phase 10 · 五组并发评测并行：(A) deepseek-v4-pro SWE-bench 6×500（1213：arm0-4 报告已出；🔴 arm5 qiming 假 patch 删 323 infra resume 重跑中 [440/500]）· (B) qwen/kimi/glm/flash 4 组 SWE-bench 6×500（✅ glm/kimi/flash 全完成出报告；🔴 qwen arm5 resume 中 [383/500]）· (C) ✅ TB doubao 6×89 首轮已收口(1214) · (D) ✅ TB 2.1 enableBash 修复后重跑已全收口+eval+对照报告(1219)
-                  当前动作:    12-20 06:47 例行巡检(无新令)：✅ relay 4104252 ppid=1 健康(单实例)。✅ 两 qiming arm5 resume 均活跃推进——1213 arm5 PID 3603033=440 文件、日志 [264/323] 末题 sphinx-10435(剩 ~59，单题 480~1428s 在途)、qwen arm5 PID 437097=384 文件、日志 [331/441] 末题 sphinx-7440(剩 ~110)，均串行+1800s、TIMEOUT 密集属正常。✅ 6 adaptive_429_watcher + ~40 gw_proxy 全活(ppid=1)。✅ 0 harness runaway(RSS 57-58G 全 pretrain py310 别线 3536xxx，🚫 不碰；CPU>800% 无)。ops/inbox.md 无新令(mtime 12-12 08:55)。ERROR=0。
-                  下一步:    ① 1213 arm5 resume 收口(剩 ~59)→ scan 复扫假 patch → arm5 重 eval → 重出 1213 报告(qiming 臂新 Pass@1)。② qwen arm5 resume 收口(剩 ~110)→ scan --apply 清假 patch(arm5 infra=32+arm0 3 zero_usage)→ eval → 报告。③ 巡检 relay+进度+提防别线 `git add -A`。
-                 阻塞:        无硬阻塞。仅剩 1213 剩 ~59、qwen 剩 ~116 两臂 qiming 串行推进(TIMEOUT 密集，各需数小时)。
+                  当前动作:    12-20 06:56 例行巡检(无新令)：✅ relay 4104252 ppid=1 健康(单实例)。✅ 两 qiming arm5 resume 均活跃推进——1213 arm5 PID 3603033=441 文件、日志 [265/323] 末题 sphinx-10449(剩 ~58，单题 219~1904s 在途)、qwen arm5 PID 437097=386 文件、日志 [333/441] 末题 sphinx-7462(剩 ~108)，均串行+1800s、TIMEOUT 密集属正常。✅ 6 adaptive_429_watcher + gw_proxy 全活(ppid=1)。✅ 0 harness runaway(RSS 57-59G 全 pretrain py310 别线 3536xxx，🚫 不碰；CPU>800% 无)。ops/inbox.md 无新令(mtime 12-12 08:55)。ERROR=0。
+                  下一步:    ① 1213 arm5 resume 收口(剩 ~58)→ scan 复扫假 patch → arm5 重 eval → 重出 1213 报告(qiming 臂新 Pass@1)。② qwen arm5 resume 收口(剩 ~108)→ scan --apply 清假 patch(arm5 infra=32+arm0 3 zero_usage)→ eval → 报告。③ 巡检 relay+进度+提防别线 `git add -A`。
+                 阻塞:        无硬阻塞。仅剩 1213 剩 ~58、qwen 剩 ~108 两臂 qiming 串行推进(TIMEOUT 密集，各需数小时)。
         ERROR_COUNT:  0
 ```
 
