@@ -6,7 +6,7 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（15:15·12-19·例行巡检·无新令·12-16 令闭环）**：训练健康——worker log 末行 iter **537150/700000**（@13:47:27·批量 flush·推算 ~537850）·master log 15:13 活跃（Step Time 8.33–9.28s·781–870 TFLOP/s/GPU）·`.12` 8 GPU 92–100%（~75GB/卡）·lm loss 1.489·grad 0.107·lr 1e-3 WSD·0 NaN·0 skip。ckpt **536000**✅（latest=536000·iter_0536000@11:12）·下个 538000≈15:4x·评测点 540k·530k L1 59.50%/L2 18.67%。进程全活：train.sh 1987411（etime 12d09h）·torchrun rank0 2003902（master 10.239.2.12=node_rank0）·.29 worker ssh 1995247·relay v2 693857 ppid=1 健康·data loop 520833 ppid=1（deepseek-v4-pro-cloud✅ 无 Forbidden）·L1 autoq 1288663·L2 autoq 2611414（sleep 等 540k·530k done）。git HEAD==origin/main 0/0·无 staged。12-16 令三件套闭环✅。inbox RUN_ID=366 mtime 12-12 08:55 未变·无新令。
+> 📋 **心跳（15:20·12-19·例行巡检·无新令·12-16 令闭环）**：训练健康——worker log 末行 iter **537150/700000**（@13:47:27·批量 flush·推算 ~537820）·master log 15:18 活跃（Step Time 7.90–9.87s·734–918 TFLOP/s/GPU）·lm loss 1.489·grad 0.107·lr 1e-3 WSD·0 NaN·0 skip。ckpt **536000**✅（latest_checkpointed_iteration.txt=536000·iter_0536000@11:12）·下个 538000≈15:4x·评测点 540k·530k L1 59.50%/L2 18.67%。进程全活（本轮已逐一核实 PID）：train.sh 1987411（etime 12d10h）·torchrun rank0 2003902（master 10.239.2.12=node_rank0）·.29 worker ssh 1995247·relay v2 693857 ppid=1 健康·data loop 520833 ppid=1（deepseek-v4-pro-cloud✅）+ data 当前 wake opencode 780224 活跃·L1 autoq 1288663·L2 autoq 2611414（sleep 等 540k）。git HEAD==origin/main（dcacabd）0/0·无 staged。12-16 令三件套闭环✅。inbox RUN_ID=366 mtime 12-12 08:55 未变·无新令。⚠️ 顺带发现 3 个陈旧 `.git/index.stash.*.lock`（11-24/12-08/12-13，无 stash 进程持有，不阻塞 add/commit/push）→ 未删（保守，别线可能随时 stash），仅记录。
 
 > 📦 07:27~02:33 12-19 心跳已归档（~40 轮例行巡检·无新令·训练 532k→534k 健康·relay v2 / data loop deepseek / L1+L2 两 autoqueue 均健康·12-16 令三件套已闭环）→ daily-memories/2026-12-19.md
 
