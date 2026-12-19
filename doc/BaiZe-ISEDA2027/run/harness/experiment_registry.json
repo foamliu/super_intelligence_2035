@@ -1,0 +1,76 @@
+{
+  "说明": "多组并发评测注册表（2026-12-14 用户令）。每组：模型 + 评测集 + 端口段 + run_tag。key 不在此文件（在 ~/.cline/data/settings/model_keys.json，非 repo）。",
+  "端口段规划": {
+    "9100-9105": "deepseek-v4-pro-cloud（1213 在跑，跑完释放）",
+    "9110-9115": "qwen3.8-27b",
+    "9120-9125": "kimi-k2.6-cloud",
+    "9130-9135": "glm-5.2",
+    "9140-9145": "deepseek-v4-flash",
+    "9150-9155": "doubao-seed-2.0-pro-cloud（TerminalBench 2.1）"
+  },
+  "experiments": [
+    {
+      "id": "deepseek_v4_flash_6x500",
+      "model": "deepseek-v4-flash",
+      "benchmark": "swebench_verified_500",
+      "n_arms": 6,
+      "n_cases": 500,
+      "port_base": 9140,
+      "run_tag": "1214_deepseekv4flash6x500",
+      "launcher": "launch_swebench_6x500_any_model.sh",
+      "note": "deepseek-v4-flash 历史 429 最严重，放最后 / 单独错峰，建议 workers 先 4 试水"
+    },
+    {
+      "id": "glm_5_2_6x500",
+      "model": "glm-5.2",
+      "benchmark": "swebench_verified_500",
+      "n_arms": 6,
+      "n_cases": 500,
+      "port_base": 9130,
+      "run_tag": "1214_glm526x500",
+      "launcher": "launch_swebench_6x500_any_model.sh"
+    },
+    {
+      "id": "kimi_k2_6_6x500",
+      "model": "kimi-k2.6-cloud",
+      "benchmark": "swebench_verified_500",
+      "n_arms": 6,
+      "n_cases": 500,
+      "port_base": 9120,
+      "run_tag": "1214_kimik266x500",
+      "launcher": "launch_swebench_6x500_any_model.sh"
+    },
+    {
+      "id": "qwen3_8_27b_6x500",
+      "model": "qwen3.8-27b",
+      "benchmark": "swebench_verified_500",
+      "n_arms": 6,
+      "n_cases": 500,
+      "port_base": 9110,
+      "run_tag": "1214_qwen3827b6x500",
+      "launcher": "launch_swebench_6x500_any_model.sh"
+    },
+    {
+      "id": "doubao_terminalbench_6x89",
+      "model": "doubao-seed-2.0-pro-cloud",
+      "benchmark": "terminalbench_2_1",
+      "n_arms": 6,
+      "n_cases": 89,
+      "port_base": 9150,
+      "run_tag": "1214_doubao_tb6x89",
+      "launcher": "launch_terminalbench_6x89_any_model.sh",
+       "note": "TerminalBench 2.1 = 89 题（用户 2026-12-14 定稿，82 记错）。6 臂与 SWE-bench 6x500 一致：arm0/1 zhulong 无policy low/medium、arm2/3 zhulong-policy low/medium、arm4 cline-patched medium、arm5 qiming N/A。数据 ~/terminal-bench/（89 task dirs，task-name__随机后缀）+ jobs 落 run/harness/terminalbench/jobs_*。docker/trial 框架（harbor），不复用 run_verified_full.py。"
+    },
+    {
+      "id": "doubao_terminalbench_6x89_rerun",
+      "model": "doubao-seed-2.0-pro-cloud",
+      "benchmark": "terminalbench_2_1",
+      "n_arms": 6,
+      "n_cases": 89,
+      "port_base": 9150,
+      "run_tag": "1219_doubao_tb6x89",
+      "launcher": "launch_terminalbench_6x89_any_model.sh",
+      "note": "enableBash 修复后重跑（2026-12-19 用户令）。首轮 1214_doubao_tb6x89 只读不动。enableBash 修复 = eda_platform fork presets.ts act.enableBash false→true（fork dev commit dba7a92b）。"
+    }
+  ]
+}
