@@ -283,5 +283,35 @@
     "resolved": true,
     "eval_rc": 0,
     "status": "resolved"
+  },
+  {
+    "instance_id": "django__django-12325",
+    "repo": "django/django",
+    "base_commit": "29c126bb349526b5f1cd78facbe9f25906f18563",
+    "start_time": "2026-12-19 20:20:14",
+    "predict_wall_s": 1252.7,
+    "predict_rc": 0,
+    "predict_timed_out": false,
+    "patch_bytes": 1685,
+    "stdout_tail": "ts.test_models`, `invalid_models_tests.test_relative_fields`, `migrations.test_state`, `model_inheritance_regress`, and `invalid_models_tests.test_relative_fields`; all passed (205 tests in the combin",
+    "stderr_tail": "",
+    "resolved": true,
+    "eval_rc": 0,
+    "status": "resolved"
+  },
+  {
+    "instance_id": "django__django-12406",
+    "repo": "django/django",
+    "base_commit": "335c9c94acf263901fb023404408880245b0c4b4",
+    "start_time": "2026-12-19 20:42:51",
+    "predict_wall_s": 891.6,
+    "predict_rc": 0,
+    "predict_timed_out": false,
+    "patch_bytes": 2292,
+    "stdout_tail": "r blank=True fields). Verified by applying the upstream tests (including test_choices_radio_blank, test_blank_foreign_key_with_radio, and test_non_blank_foreign_key_with_radio) and running `model_form",
+    "stderr_tail": "",
+    "resolved": true,
+    "eval_rc": 0,
+    "status": "resolved"
   }
 ]
