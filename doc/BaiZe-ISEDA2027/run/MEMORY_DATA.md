@@ -1,8 +1,8 @@
 # MEMORY_DATA.md — BaiZe 正式训练数据准备 · 运行时状态
 
-> ✅ **第1092轮 · 例行巡检（2026-12-20 05:4x · 状态无变化）**：① ops relay v2 PID 693857 ppid=1 健康（单实例 `ops_relay_v2.sh`，etime 3-10:35）② S2 训练健康（`pretrain_launcher.py --arch mamba2` 43 活进程，latest ckpt `iter_0542000`=542k 落盘）③ 1-bit UD-IQ1_S 完好（217G·0 `.incomplete`）④ inbox mtime Dec12 08:55 未变、无 data 新令（.last_run_id.12=366）⑤ S3 分词 0 实际进程仍暂停（等 S2 完成 ~2027-01-03）⑥ disk /nas_inference 40% /nas_user 81% /nas_train 90% ⑦ git HEAD==origin/main（aaae89e70）behind 0，本线 MEMORY_DATA 无脏（仅别线在途改动，不碰）。**设 WAITING:0**。
+> ✅ **第1093轮 · 例行巡检（2026-12-20 05:26 · 状态无变化）**：① ops relay v2 PID 693857 ppid=1 健康（单实例 `ops_relay_v2.sh`，etime 3-10:38）② S2 训练健康（`pretrain_launcher.py --arch mamba2` 44 活进程，latest ckpt `iter_0542000`=542k 落盘）③ 1-bit UD-IQ1_S 完好（217G·0 `.incomplete`）④ inbox mtime Dec12 08:55 未变、无 data 新令（.last_run_id.12=366）⑤ S3 分词 0 实际进程仍暂停（等 S2 完成 ~2027-01-03）⑥ disk /nas_inference 40% /nas_user 81% /nas_train 90% ⑦ git HEAD==origin/main（cf4100f435）behind 0，本线 MEMORY_DATA 无脏（仅别线在途改动，不碰）。**设 WAITING:0**。
 
-> 📦 第1070~1072、1077~1091轮例行巡检原文已归档 `daily-memories-data/2026-12-20.md`（状态无变化：S2 ckpt 542k · relay v2 PID 693857 ppid=1 健康（单实例）· 1-bit UD-IQ1_S 217G 完好 · inbox Dec12 未变（RUN_ID 366）· S3 分词暂停（等 S2 完成 ~2027-01-03）· disk 40/81/90）。
+> 📦 第1070~1092轮例行巡检原文已归档 `daily-memories-data/2026-12-20.md`（状态无变化：S2 ckpt 542k · relay v2 PID 693857 ppid=1 健康（单实例）· 1-bit UD-IQ1_S 217G 完好 · inbox Dec12 未变（RUN_ID 366）· S3 分词暂停（等 S2 完成 ~2027-01-03）· disk 40/81/90）。
 
 > 📦 第1049~1069轮例行巡检原文已归档 `daily-memories-data/2026-12-20.md`（状态均无变化：S2 ckpt 542k · relay v2 PID 693857 ppid=1 健康（单实例）· 1-bit UD-IQ1_S 217G 完好 · inbox Dec12 未变（RUN_ID 366）· S3 分词暂停（等 S2 完成 ~2027-01-03）· disk 40/81/90）。
 
