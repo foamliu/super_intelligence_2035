@@ -1,13 +1,11 @@
  WAITING: 0
 
-> 🚀 opencode session 2026-12-19 13:0x · **BBH口径修正 + 干净重编排 + SWE-bench Mini 官方定义核验**：
-> **① BBH 口径修正**：发现 vision 的 `l2_openai_adapter.py` bbh 默认跑 3 子任务（boolean_expressions + date_understanding + multistep_arithmetic_two = 300 题），但 posttrain 口径仅 `boolean_expressions`（100 题）。**已修**：默认改为 `["boolean_expressions"]` + 加 `--subtasks` 参数。gen_report.py 同步更新 BBH 描述。
-> **② gsm8k/math 数据完整性**：12:3x memory 说「gsm8k=2题smoke 作废、math 被 kill@54」——实际查 log 发现 `run_remaining_l2.sh` 的 gsm8k 跑到 **99/100（acc=90.9%）** 才被 Terminated、math 跑到 **54/100（acc=5.6%）** 被 Terminated，两者均**未存 results.json**（adapter 仅在全部完成后保存）。根因 = 12:3x 清理 dup proc 时误判 + SIGTERM 来源未明。**已全部 kill 旧 proc，干净重跑**。
-> **③ SWE-bench Mini 官方定义已核验**：cimi_search 确认 SWE-bench Verified Mini = 官方 50 题子集（MariusHobbhahn/swe-bench-verified-mini，k-means+LP 选取，仅 django+sphinx 仓库）。**下载 HF parquet 核验：我方 50 instance_id 与官方 100% 一致**。gen_report.py + swebench 脚本口径标注已从「Verified 500 前 50 题（待核）」更新为「官方 Mini 子集（已核验）」。
-> **④ 干净编排**（`/tmp/opencode/vision_dsv41_eval_v2.sh` PID 3517026）：bbh(boolean_expressions,100) → gsm8k(100) → math(100) → interim report → swebench(50,cline,workers=1) → final report。单线串行，无 dup。每步检查 results.json 是否生成。
-> **当前进度**：bbh @ 27/100 boolean_expressions acc=92.6%（~14s/q，ETA ~17min）· gsm8k=pending · math=pending · swebench=pending。humaneval=71% ✅ · mbpp=48% ✅ · mmlu=59% ✅（3/6 done，口径不变）。
-> **吞吐最高（答用户①，不变）**：ggml-org 全优化（ngl27 ncmoe10 + DSpark spec + q8kv + numa + mmap+mlock）= **15.0–15.6 gen tok/s**（vision 现有权限实测，无需 sudo）；ik_llama.cpp = 9.5。
-> **环境**：llama-server PID 3338842 port 8188（health=ok，全优化配置）· load ~194 · GPU6+7=44GB+43GB · GPU4-5=posttrain SFT（不碰）· available RAM ~674GB · MCP 健康 ✅。全部旧活跃令仍 ✅。**WAITING: 0**。
+> 🚀 opencode session 2026-12-19 13:3x · **SWE-bench eval CLI 修复（swebench 5.0.2 API）+ gsm8k 进行中**：
+> **SWE-bench 修复**：`swebench_mini_predict_eval.py` 的 `run_swebench_eval()` 用了旧 CLI 参数（`--swe_bench_tasks`/`--log_level`），swebench 5.0.2 不认。**已修**：改用 `-d <local_json> -s test -i <instance_id> -p <pred> -id <run_id> --max_workers 1 -t 900 --report_dir <dir>`，结果从 `{report_dir}/{model}.{run_id}.json` 的 `resolved_ids` 解析（而非 stdout 猜 "RESOLVED"）。50 个 Docker 镜像全部在盘 ✅。dataset 用本地 `swebench_mini_50.json`（含所有必需字段，`load_swebench_dataset` 支持 `.json` 路径）。
+> **L2 进度**：bbh=**94.0%** ✅（boolean_expressions 100 题）· gsm8k=**running** @31/100 acc=90.3%（~31s/q, ETA ~35min）· math=pending · humaneval=71% ✅ · mbpp=48% ✅ · mmlu=59% ✅（4/6 done）。
+> **编排**：`/tmp/opencode/vision_dsv41_eval_v2.sh` PID 3517026 = bbh ✅ → gsm8k(running) → math → interim report → swebench(50,cline,workers=1) → final report。
+> **吞吐最高（不变）**：ggml-org 全优化 = **15.0–15.6 gen tok/s**（vision 现有权限实测，无需 sudo）；ik_llama.cpp = 9.5。
+> **环境**：llama-server PID 3338842 port 8188（health=ok）· load ~194 · GPU6+7=44GB+43GB · GPU4-5=posttrain SFT（不碰）· available RAM ~674GB · MCP 健康 ✅。全部旧活跃令仍 ✅。**WAITING: 0**。
 
 > 🚀 opencode session 2026-12-19 12:4x · **SWE-bench 脚本修复 + 评测监控**：
 > **修复**：`swebench_mini_predict_eval.py` 的 `run_cline()` 有两个 bug（12:3x session daily 记录说已修但实际未保存到文件）：① `-P "openai"` 应为 `-P "openai-compatible"`（providers.json 只有 openai-compatible provider）；② `if pv_path.exists()` 守卫导致首次运行不创建 providers.json。**已修复**：始终创建/更新 providers.json + globalState.json，用 `openai-compatible`。语法验证 OK。cline 连接测试 OK（23s 收到 iteration_start）。

@@ -158,27 +158,37 @@ def git_patch(workdir: Path) -> str:
 
 
 def run_swebench_eval(instance: dict, pred_path: str) -> dict:
-    """Run swebench Docker eval on a single instance."""
+    """Run swebench Docker eval on a single instance (swebench 5.0.2 API)."""
     instance_id = instance["instance_id"]
+    run_id = f"dsv41_{instance_id.replace('/', '_')}"
+    report_dir = str(EVAL_DIR / "reports")
+    Path(report_dir).mkdir(parents=True, exist_ok=True)
+    dataset_path = str(MINI_JSON)
+    model_name_safe = "DSV41-1bit-IQ1_S"
     log(f"  eval {instance_id} ...")
     cmd = ["python3", "-m", "swebench.harness.run_evaluation",
-           "--predictions_path", pred_path,
-           "--swe_bench_tasks", "swe-bench-verified",
-           "--log_level", "INFO",
-           "--timeout", "900"]
+           "-d", dataset_path,
+           "-s", "test",
+           "-i", instance_id,
+           "-p", pred_path,
+           "-id", run_id,
+           "--max_workers", "1",
+           "-t", "900",
+           "--report_dir", report_dir]
     env = {**os.environ}
-    # Docker needs no proxy for local
     for k in ("http_proxy", "https_proxy", "HTTP_PROXY", "HTTPS_PROXY"):
         env.pop(k, None)
     try:
         r = subprocess.run(cmd, capture_output=True, text=True, timeout=1200, env=env)
-        # parse result from stdout
+        report_file = Path(report_dir) / f"{model_name_safe}.{run_id}.json"
         resolved = False
-        for line in r.stdout.split("\n"):
-            if "resolved" in line.lower() and instance_id in line:
-                resolved = "true" in line.lower() or "1" in line
-            if "RESOLVED" in line:
-                resolved = True
+        if report_file.exists():
+            report = json.loads(report_file.read_text())
+            resolved = instance_id in report.get("resolved_ids", [])
+        else:
+            for line in r.stdout.split("\n"):
+                if "resolved" in line.lower() and instance_id in line:
+                    resolved = "true" in line.lower() or "1" in line
         return {"resolved": resolved, "rc": r.returncode,
                 "stdout_tail": r.stdout[-500:], "stderr_tail": r.stderr[-500:]}
     except subprocess.TimeoutExpired:
