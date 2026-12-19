@@ -1,4 +1,0 @@
-Testing
-=======
-
-&REPLACE_ME;

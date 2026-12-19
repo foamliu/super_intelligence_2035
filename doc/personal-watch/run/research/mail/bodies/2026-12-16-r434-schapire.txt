@@ -1,8 +1,0 @@
-This note comes from Yang Liu, working on preference optimization and evaluation for small language models (https://foamliu.github.io/). I revisited your 1997 JCSS paper with Yoav Freund because our RL loops keep bumping into the edge-and-margin distinction, and I have three questions I could not settle from the paper alone.
-
-1. Each weak hypothesis is rated by an edge in your decision-theoretic formulation, while in practice we mostly observe an aggregate reward. Did confidence-rated edge tracking improve sample efficiency for noisy hypotheses, or does the margin analysis already predict when reweighting stops helping?
-2. Your error bound is written in terms of training-example margins, but our verifiable rewards are binary and sparse. Is there a sensible edge/margin analogue for step-level rewards in multi-turn agent trajectories, or does the boosting analogy become misleading there?
-3. With heavily overparameterized models trained by gradient descent, do you still expect boosting-style margin maximization to explain generalization, or do you view the 1997 analysis mainly as an algorithmic guide for weak learners?
-
-Best regards,
-Yang Liu
