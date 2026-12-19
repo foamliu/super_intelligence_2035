@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-19 10:05:00",
+  "timestamp": "2026-12-19 21:15:00",
   "eval_config": "HF transformers direct, CPU-only, nice 19, limit=100, OMP_NUM_THREADS=4",
   "tasks": [
     "gsm8k",
@@ -98,7 +98,9 @@
       "mbpp": 0.04,
       "bbh": 0.58,
       "mmlu": 0.24,
-      "l2_avg": 25.33
+      "l2_avg": 25.3,
+      "note": "OpenMathInstruct-2 50K SFT; all 6 sets complete 12-18 19:54",
+      "status": "6/6 DONE (bbh 19:54)"
     },
     "sft_combined_math_final": {
       "gsm8k": 0.21,
@@ -134,7 +136,7 @@
   },
   "running": {},
   "sft_training": {
-    "combined_large_200k": "step 7775/12244 (63.5%, epoch 2/2), 12.3s/step, ETA ~15h ~01:10 12-20, GPU5 PID 1632592, wait_l2 PID 3187018"
+    "combined_large_200k": "step 11075/12244 (90.4%, epoch 2/2), 12.3s/step, ETA ~4h ~01:12 12-20, GPU5 PID 1632592, wait_l2 PID 3502773"
   },
   "numinamath_30k_l2": {
     "gsm8k": 0.22,
@@ -158,5 +160,5 @@
     "timestamp": "2026-12-18 01:42",
     "l2_avg": 26.8
   },
-  "note": "grpo_g6 6/6 closed 09:52 l2_avg=25.7 (RL net -1.3pp vs SFT 27.0). combined_large_200k SFT running step 7775/12244."
+  "note": "openmath2 added (l2_avg=25.3). 12 ckpts closed. combined_large_200k SFT 90.4% running. Best=sft_real_math 27.0, target=MiniCPM5-2B 58.5."
 }
