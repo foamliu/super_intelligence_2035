@@ -2,6 +2,8 @@
 
 > ⚠️ **git 共享 index UU 残留已清（06:08 复核：`git ls-files -u` 空·无 MERGE_HEAD/rebase-merge/rebase-apply）**：共享工作树可正常 `git commit`。仍只 `git add -- <本线白名单>`（`MEMORY_PRETRAIN_2B.md` + `daily-memories/2026-12-18.md`），🚫 不碰 posttrain/vision/data 文件。若后续再出现 UU 残留，回退 worktree 隔离法（3431e046f7）。
 
+> ⚠️ **共享 index 教训（08:01）**：本轮 `git commit` 把 data 线已 staged 的 3 个文件（MEMORY_DATA.md / daily-memories-data / cpu_finetune_tools_survey_20261219.md）一并卷进我的 commit（共享工作树 index 竞态）。内容 = data 线 12-19 令「CPU 微调工具调研」的**完整交付**（非半截、未损坏），仅 commit 信息署名错。🚫 不 force-push 回改。**以后 commit 前必查 `git diff --cached --name-only` 仅含本线白名单**，且用 `git commit --only -- <本线文件>` 收窄。
+
 > **WAITING: 0**
 
 > 📋 **心跳（08:0x·12-19·例行巡检·无新令·12-16 令闭环）**：训练健康——master log 08:0x live·step **7.84–8.32s**（GPU 871–925 TFLOP/s/GPU）·**0 NaN·0 skip**（worker log 尾行 07:55 iter **534550**·skipped=0·nan=0·loss 1.4709·grad 0.079·lr 1e-3 WSD）·.12 rank0 + .29 worker 双机 16 卡全活（train.sh 1987411·torchrun rank0 2003902·master_addr=10.239.2.12 node_rank0/1·blockwise FP8·flash）。ckpt **534000✅**（checkpoints/latest_checkpointed_iteration.txt=534000·下个 536000 save-interval 2000）·下个评测点 540k·530k L1 59.50%·530k L2 18.67%。进程全活：**relay v2 693857 ppid=1 etime 2d13h 健康**（ops_relay_v2.sh·state=.last_run_id.12=366·log /tmp/baize_ops_relay.12.log 无 push FAILED/rebase 残留）·**data loop 520833 ppid=1 etime 1d19h 活跃**（正在执行 12-19 data 令「调研 CPU 微调 Baize-2B 工具」·log /tmp/baize_data_loop.log 无 Forbidden·deepseek-v4-pro-cloud）·**L1 autoqueue 1288663**（510k=60.62%/520k=59.50%/530k=59.50%·sleeping 300s）·**L2 autoqueue 2611414**（530000 done·sleeping）。12-16 令三件套复查✅（①我=deepseek-v4-pro-cloud ②data=deepseek-v4-pro-cloud ③data loop 无 Forbidden）。inbox RUN_ID=366 mtime 12-12 未变·无新令·git HEAD==origin/main 0 ahead/behind（有 posttrain/vision/personal-watch 在途文件，🚫不碰）。
