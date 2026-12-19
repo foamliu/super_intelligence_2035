@@ -6,6 +6,8 @@
 
 > **WAITING: 0**
 
+> 📋 **心跳（22:04·12-19·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——master log **22:02 活跃**（Step 7.80–8.36s·867–930 TFLOP/s/GPU）·worker 末行 **iter 540370/700000 @21:05:28**（lm loss 1.511·grad 0.084·lr 1e-3·0 skip·0 nan·现≈540800 估）·**0 NaN**·ckpt **540000 ✅**（iter_0540000 + hf_iter_540000·下个 542000 ~00:4x）。**L1 540k ✅ COMPLETE Avg=60.50%**（arc_c 29/arc_e 63/boolq 73/hellaswag 54/obqa 41/piqa 76/sciq 85/wino 63·gguf_iter_540000 results.json）·**L2 540k HF gsm8k 跑中 75/100 acc 1/75=1.3%**（与历史 1–4% 一致）。.12 8 GPU 活（7 卡 83–100%·GPU3 util 0% 瞬时·mem 全 ~75G）。进程全活：train.sh 1987411·torchrun rank0 2003902（.12=node_rank0·blockwise FP8·flash）·.29 ssh 1995247（node_rank1）·relay v2 693857 ppid=1（ops_relay_v2.sh）·data loop 520833 ppid=1（deepseek✅）·L1 autoq 1288663·L2 autoq 2611414。inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**。git HEAD==origin/main（07612f1f42·0/0）·无 index.lock/rebase·staged 有 data 线 2 文件（MEMORY_DATA.md+daily-data）→ commit 用 `--only` 收窄本线白名单。
+
 > 📋 **心跳（22:00·12-19·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——worker 末行 **iter 540370/700000 @21:05:28**（lm loss 1.511·grad 0.084·lr 1e-3·0 skip·0 nan·7858ms/iter；worker log mtime 21:58 仍写·当前 ≈540880 估）·master log **21:57 活跃**（Step 7.80–8.36s·867–929 TFLOP/s/GPU）·**0 NaN/0 skip**·ckpt **540000 ✅**（checkpoints/iter_0540000 + hf_iter_540000·下个 542000 ~00:4x）·.12 8×GPU 活（util 100%·~75G/卡）。进程全活：train.sh 1987411·torchrun rank0 2003902（.12=node_rank0·blockwise FP8·flash）·.29 worker 1995247·relay v2 693857 ppid=1（state=366·poll20s·3d3h）·data loop 520833 ppid=1（deepseek✅）·L1 autoq 1288663（540k GGUF DONE 20:22→eval limit=100 跑中）·L2 autoq 2611414（540k HF gsm8k 71/100 跑中·acc 0/71·与历史 gsm8k≈1–4% 一致）。inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**。git HEAD==origin/main（b3fcaa3dc1·behind=0·无 MERGE/rebase·无 index.lock）·只 `git add --` 本线白名单。
 
 > 📦 20:52~21:0x 12-19 三连心跳已归档（例行巡检·无新令·训练 540k 健康·ckpt 540000✅·git autostash 冲突自愈·relay v2/data loop deepseek/L1+L2 autoq 均健康·12-16 令三件套闭环）→ daily-memories/2026-12-19.md
@@ -81,11 +83,11 @@
 > 📋 **#5300 心跳（13:24·12-07）· ✅ S1/S2 重叠.npy文档级实测任务闭合** · 实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · 逐类web 1.14%/code 0.07%/math 18.51% · vs #4221旧52.16%→降幅48.0pp · **交付**：reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html(22KB) + pretrain/measure_s1s2_overlap_npy.py
 
 ## 进度快照（#540740 · 2026-12-19 21:54）· WAITING=0
-**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter≈540740/700000（worker 末行 540370 @21:05·lm loss 1.511·grad 0.084·0NaN·0skip·7858ms/iter） · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash·WSD lr=1e-3 · **ckpt=540000(✅已落盘·hf_iter_540000✅)** · next=542000(~00:4x) · next eval=540k(L1 GGUF DONE 20:22→eval跑中·L2 HF gsm8k跑中)
+**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter≈540740/700000（worker 末行 540370 @21:05·lm loss 1.511·grad 0.084·0NaN·0skip·7858ms/iter） · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash·WSD lr=1e-3 · **ckpt=540000(✅已落盘·hf_iter_540000✅)** · next=542000(~00:4x) · eval@540k: L1 ✅60.50% · L2 gsm8k跑中
 **S1/S2 重叠 .npy 实测**：**✅ 已闭合(#5300·12-07令)** · .npy文档级实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · vs #4221旧52.2%降幅48.0pp/92.0%相对 · 交付: reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html
 **ETA（口径定稿 2026-12-07 用户令）**：≈ **2027-01-03** · 剩余 ~160,000 step × 7.9 s ≈ 14.6 天 · 旧口径 `2026-12-25` 作废
 
-**L1 eval**：**@520k ✅ COMPLETE Avg=59.50%** · L1 trend:410k=59.00%→420k=59.38%→430k=56.38%→440k=54.75%→450k=58.25%→460k=60.00%→470k=61.50%→480k=60.75%→490k=58.50%→500k=60.25%→510k=60.62%→**520k=59.50%** · 520k逐集: arc_c=32/arc_e=62/boolq=58/hellaswag=54/obqa=45/piqa=71/sciq=89/wino=65 · **@522k next(522k ckpt ~03:0x)**
+**L1 eval**：**@540k ✅ COMPLETE Avg=60.50%** · L1 trend:410k=59.00%→420k=59.38%→430k=56.38%→440k=54.75%→450k=58.25%→460k=60.00%→470k=61.50%→480k=60.75%→490k=58.50%→500k=60.25%→510k=60.62%→520k=59.50%→530k=59.50%→**540k=60.50%** · 540k逐集: arc_c=29/arc_e=63/boolq=73/hellaswag=54/obqa=41/piqa=76/sciq=85/wino=63 · **@550k next(下次整万 ~00:4x+)**
 
 **L2 六集 eval（12-07令·每整万ckpt·limit=100）**：
 - **@410k ✅ COMPLETE**: Avg=18.17% · gsm8k=8.0%·math=4.0%·humaneval=18.0%·mbpp=0.0%·bbh=57.0%·mmlu=22.0%
