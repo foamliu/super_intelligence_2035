@@ -1,8 +1,8 @@
 # MEMORY_DATA.md — BaiZe 正式训练数据准备 · 运行时状态
 
-> ✅ **第935轮 · 例行巡检（2026-12-19 17:5x · 状态无变化）**：① ops relay v2 PID 693857 ppid=1 健康（单实例 `ops_relay_v2.sh`，etime 2-22:33）② S2 训练健康（`pretrain_launcher.py --arch mamba2` 双机活 ×43，node0=.12/node1=.29 master=10.239.2.12，latest ckpt `iter_0538000`=538k）③ 1-bit UD-IQ1_S 完好（217G，0 `.incomplete`，`unsloth_DeepSeek-V4.1-Flash-1214-GGUF/`=UD-IQ1_S+engram）④ inbox mtime Dec12 08:55 未变、无 data 新令（`ops/.last_run_id.12`=366）⑤ S3 分词 0 实际进程仍暂停（等 S2 完成 ~2027-01-03；pgrep `tokenize` 命中仅 sglang::detokenizer 无关进程）⑥ disk /nas_inference 40% /nas_user 81% /nas_train 90% ⑦ git HEAD==origin/main（`90ce0005f2`）ahead/behind=0/0，data 线文件无脏（脏文件均别线在途不碰）。**12-19 调研令已完整闭环**（最推荐 = HF+PEFT+TRL 纯CPU fp32 LoRA）。**设 WAITING:0**。
+> ✅ **第936轮 · 例行巡检（2026-12-19 17:3x · 状态无变化）**：① ops relay v2 PID 693857 ppid=1 健康（单实例 `ops_relay_v2.sh`，etime 2-22:37）② S2 训练健康（`pretrain_launcher.py --arch mamba2` 双机活 ×43，node0=.12/node1=.29，latest ckpt `iter_0538000`=538k）③ 1-bit UD-IQ1_S 完好（217G，0 `.incomplete`）④ inbox mtime Dec12 08:55 未变、无 data 新令（`ops/.last_run_id.12`=366）⑤ S3 分词 0 实际进程仍暂停（等 S2 完成 ~2027-01-03；pgrep 泛匹配 `tokenize` 命中 49 条实为本 opencode argv 含任务书文本，python 分词 worker=0）⑥ disk /nas_inference 40% /nas_user 81% /nas_train 90% ⑦ git 本地 behind origin/main 1（posttrain wake2095 仅动 MEMORY_POSTTRAIN.md；pull --ff-only 因 posttrain 脏文件失败，本线不越界不碰，改用隔离 index 基于 origin/main 提交）。**12-19 调研令已完整闭环**（最推荐 = HF+PEFT+TRL 纯CPU fp32 LoRA）。**设 WAITING:0**。
 
-> 📦 第934轮例行巡检原文已归档 `daily-memories-data/2026-12-19.md`（状态无变化）。
+> 📦 第935轮例行巡检原文已归档 `daily-memories-data/2026-12-19.md`（状态无变化）。
 
 > 📦 第933轮例行巡检原文已归档 `daily-memories-data/2026-12-19.md`（状态无变化）。
 
@@ -164,7 +164,7 @@ WAITING: 0
 ```
 PHASE:        用户令 12-19 ✅ 已交付（R827 首版 + R828 补齐 + R841/842/843 三步实测）；S3 分词仍暂停
   已完成:       cimi MCP 健康 · 1-bit UD-IQ1_S 下载完成(217G·0 .incomplete) · llama.cpp CPU 测速完成(0.8/0.4 t/s) · S3 调研报告 · D1+D2全部完成 · S3部分分词(4源~473.3B/1.5T=31.5%) · 模型切 deepseek-v4-pro-cloud · **CPU 微调 Baize-2B 工具调研 12-19 完整闭环(R827调研+R828补齐+R841第0步+R842硬闸门+R843冒烟训练，最推荐 HF+PEFT+TRL 纯CPU fp32 LoRA 实证可行)** · ops relay v2 健康(PID 693857)
-    当前动作:     Dec19(第935轮) 例行巡检：12-19 调研令已完整闭环(最推荐 HF+PEFT+TRL 纯CPU fp32 LoRA 实证可行)。S2 训练健康(pretrain_launcher 双机活×43，node0=.12/node1=.29，ckpt iter_0538000=538k)；relay v2 PID 693857 ppid=1 健康；1-bit UD-IQ1_S 完好(217G·0 .incomplete)；inbox Dec12 未变无新令(ops/.last_run_id.12=366)；S3 分词 0 进程暂停；disk 40%/81%/90%；git HEAD==origin/main(90ce0005f2) ahead/behind=0/0，data 线文件无脏。
+    当前动作:     Dec19(第936轮) 例行巡检：12-19 调研令已完整闭环(最推荐 HF+PEFT+TRL 纯CPU fp32 LoRA 实证可行)。S2 训练健康(pretrain_launcher 双机活×43，node0=.12/node1=.29，ckpt iter_0538000=538k)；relay v2 PID 693857 ppid=1 健康；1-bit UD-IQ1_S 完好(217G·0 .incomplete)；inbox Dec12 未变无新令(ops/.last_run_id.12=366)；S3 分词 0 进程暂停；disk 40%/81%/90%；git 本地 behind origin/main 1(posttrain wake2095 仅动 MEMORY_POSTTRAIN.md)，本线用隔离 index 基于 origin/main 提交不越界。
   下一步:       无立即任务。S3 分词等 S2 完成后恢复(~2027-01-03)；真实 EDA 小数据 SFT 属 posttrain 模型训练域，data 只做调研+可行性验证已闭环，不擅自起多时 CPU 训练。WAITING:0(60s 短睡)。
                             阻塞:         无（S3 暂停属等 S2 完成的排期等待，非本线异步任务 running，故 WAITING:0）。
   ERROR_COUNT:  0
