@@ -1,0 +1,16 @@
+Cher Professeur Girard,
+
+I am Yang Liu; I work on LLM agents for EDA and chip design, and my homepage is https://foamliu.github.io/.
+
+Your 2002 survey of low-power testing of VLSI circuits is the clearest map of this area I have found. In building evaluation tasks for EDA agents, I keep returning to three points and would value your view.
+
+1. You separate power during scan shift from power during capture. In practice, which one limits test frequency and yield loss more, and what is a reliable way to measure each on a large SoC?
+
+2. Low-power ATPG through X-filling trades transition activity against fault coverage. Is there a principled bound on the coverage loss, or is it purely empirical per design?
+
+3. When scan compression (EDT or broadcast) is active, where should power reduction be attributed — the decompressor input, the internal chains, or the circuit under test — so that reported numbers stay comparable?
+
+Thank you for any guidance.
+
+Best regards,
+Yang Liu

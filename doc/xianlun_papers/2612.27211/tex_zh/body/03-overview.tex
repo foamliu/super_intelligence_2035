@@ -1,0 +1,5 @@
+\section{\sys 概览}
+\label{sec:overview}
+\input{body/fig-impl-sims}
+
+为了应对所有挑战，我们设计了 \sys，这是一个为每个仿真范畴封装一个 AI 智能体的工具框架（图~\ref{fig:arch}）。该工具框架以 KiCad~\cite{kicad2026eda} 工程、其物料清单以及产品依赖的数据手册和标准为输入。它从版图读取器件与网络，并布置测试网格——每颗器件在每个范畴下一个单元（\S\ref{sec:design-grid}）。随后各智能体填入其范畴的单元：编写带引文限值的失效模式，并在沙箱中运行其仿真脚本。工具框架用误差带对每个读数评分（\S\ref{sec:design-band}），更新风险图（\S\ref{sec:design-risk}）并计入 CPU 核时。仿真无法判定的失效模式送往台架计划器（\S\ref{sec:design-plan}），它计入人分钟并为人员或机器人打印步骤卡。

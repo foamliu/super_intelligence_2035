@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>论文观察日报 · 2026-12-20 · research 线</title>
+<style>
+  :root { --primary:#0b3d6e; --accent:#1f6feb; --bg:#f6f8fa; --card:#fff; --border:#d0d7de; --text:#1f2328; --muted:#59636e; --ok:#1a7f37; --warn:#9a6700; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+         color:var(--text); background:var(--bg); line-height:1.72; font-size:15px; }
+  .wrap { max-width:980px; margin:0 auto; padding:30px 20px 80px; }
+  header.hero { background:linear-gradient(135deg,#0b3d6e 0%,#1f6feb 100%); color:#fff; border-radius:14px;
+                padding:26px 30px; margin-bottom:20px; box-shadow:0 8px 24px rgba(11,61,110,.18); }
+  header.hero h1 { margin:0 0 7px; font-size:24px; }
+  header.hero .sub { font-size:14px; opacity:.95; }
+  header.hero .meta { margin-top:10px; font-size:13px; opacity:.92; }
+  .note { background:#fff8ef; border:1px solid #f0d9b5; border-left:4px solid #9a6700; border-radius:8px;
+          padding:10px 16px; font-size:13px; color:#6a4a00; margin-bottom:18px; }
+  h3.sec { color:var(--primary); border-bottom:2px solid #d8e3ef; padding-bottom:6px; margin:30px 0 16px; font-size:18px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px 20px; margin:14px 0;
+          box-shadow:0 1px 3px rgba(0,0,0,.04); }
+  .card h2 { font-size:16.5px; margin:0 0 10px; color:var(--primary); line-height:1.5; }
+  table.kv { border-collapse:collapse; width:100%; font-size:14px; }
+  table.kv th, table.kv td { border:1px solid var(--border); padding:8px 11px; text-align:left; vertical-align:top; }
+  table.kv th { width:112px; background:#eef3f8; color:var(--primary); font-weight:600; white-space:nowrap; }
+  table.lines { border-collapse:collapse; width:100%; font-size:14px; }
+  table.lines th, table.lines td { border:1px solid var(--border); padding:8px 11px; text-align:left; vertical-align:top; }
+  table.lines th { background:#eef3f8; color:var(--primary); font-weight:600; }
+  a { color:var(--accent); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .tag { display:inline-block; padding:1px 8px; border-radius:999px; font-size:12.5px; background:#e8f0fe; color:#1a4d8f; }
+  .tag.sci { background:#eef7ee; color:#1a7f37; }
+  .tag.b { background:#f3eefc; color:#6f42c1; }
+  ul { margin:8px 0 4px 20px; padding:0; }
+  li { margin:4px 0; }
+  .small { font-size:13.5px; color:var(--muted); }
+  code { background:#f0f3f6; padding:1px 5px; border-radius:4px; font-size:13px; }
+  details { border:1px dashed var(--border); border-radius:10px; padding:8px 14px; margin:12px 0; background:#fbfcfe; }
+  details summary { cursor:pointer; font-weight:600; color:var(--primary); }
+  footer { margin-top:36px; padding-top:14px; border-top:1px solid var(--border); color:var(--muted); font-size:12.5px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <h1>论文观察日报 · 2026-12-20</h1>
+  <div class="sub">research 线 · 双轨（A 最新论文 50% / B 经典论文 50%）· <b>r472（00:00 时窗）+ r473（04:00 时窗；05:00 补齐交付）</b> · A 轨一次收满 5/5 · B 轨 +3 → 1016（#1014–#1016）；作者网 +14 → 1511（X 252）；发信 410（今日 1/36）</div>
+  <div class="meta">今日进度：A 轨 <b>5 / 5</b> ｜ B 轨 <b>+3 → 1016</b>（r473 #1014 Chisel / #1015 BMC / #1016 EvalPlus）｜ 作者网 <b>1511</b>（X 252；+14）｜ 发信 <b>410</b>（r472 #412 Liang You；r473 +0）｜ 回信 <b>0 新</b>（IMAP 117）｜ 每日译介 <b>1 篇</b>（2612.26972v1）</div>
+  <div class="meta">数据源：arXiv API（<code>export.arxiv.org</code>，r473 15/15 查询 <code>HTTP 200</code> + XML + 真实 <code>published</code>；<code>window_mode=weekend_batch</code> 120h，kept 277 / dropped 294；5 篇 PDF <code>200</code> + <code>%PDF-</code> + <code>pdftotext</code> 可解析）· B 轨三源：OpenAlex 3/3 <code>200</code>（#1014 1198 / #1015 1183 / #1016 3101）+ Crossref 3/3 <code>200</code>（887 / 467 / 265）+ Semantic Scholar #1014 <code>200</code> 1196 / #1015 <code>200</code> 1308 / #1016 <code>429</code> 未取得 + PDF #1014 Berkeley <code>200</code> 10 页、#1015 未取〔paywall〕、#1016 arXiv <code>200</code> 15 页 · 生成时间：2026-12-20 05:1x CST ｜ 共 5 篇 A 轨推荐 + 3 篇 B 轨经典（#1014–#1016）</div>
+</header>
+<div class="note">⚠️ <b>推荐 = 待读线索，非结论</b>。所有论文数字均为<b>作者自报</b>，本线<b>未复现</b>；A 轨每条 abs 均实测 <code>HTTP 200</code> + XML + 真实 <code>published</code>（铁律「200 ≠ 有料」）；PDF 已下载 v1 并以 <code>pdftotext</code> 抽取核对摘要/数字。B 轨被引数 OpenAlex / Crossref / Semantic Scholar 三源（#1016 S2 <code>429</code> 未取得；#1015 PDF 未取〔paywall〕摘要未取、贡献按标题/领域定义记述；查询日 2026-12-20，禁跨源比较）。图/数字引用请注明原论文出处；本轮无原图转载。</div>
+
+<h3 class="sec">A 轨 · 今日推荐（5 / 5）</h3>
+
+<div class="card">
+  <h2>1. On the Bias of Sparse Attention Prefilling: Where the Question Sits Decides the Score</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>指出现有稀疏注意力 prefill 方法在长上下文基准上接近全注意力的结论依赖「问题总在 prompt 末尾」的布局（部分实现规则偏向最后 queries，且有的只在发布代码中）；固定数据与问题后追加至多 4k token，基于末尾 queries 估计选择的基线准确率大幅下降；干预显示选择误差只在承载问题或证据的行且仅在前半网络重要；据此提出无位置先验的 top-k 选择器 PLACE，在问题后有文本时对两个 1M 上下文模型保持 dense 准确率的 94%/102%（同密度基线最多 68%/92%），同等 TTFT 下最准。</td></tr>
+    <tr><th>作者/机构</th><td>Quang Nguyen · Cong Tran（2 位；机构未核——PDF 首页未列）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-17（v1；12 页 / 8 图 / 8 表）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.CL</code>（cs.CL / cs.AI） · <span class="tag">借鉴</span> · 稀疏注意力 / 长上下文 / 基准位置偏差</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.28503v1">arxiv.org/abs/2612.28503</a></td></tr>
+    <tr><th>推荐理由</th><td>直接服务 <b>pretrain / harness / zhulong</b>：① 长上下文稀疏注意力基准若总把问题放末尾会高估；② 干预显示选择误差只在问题/证据行且仅前半网络重要；③ PLACE 无位置先验，问题后有文本时保持 dense 准确率 94%/102%（基线同密度最多 68%/92%）；作者自报、未复现。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>2. Prefix-Cache Thrashing: Stability Limits and Admission Control in LLM Agent Serving</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>研究多轮 LLM agent serving 的 GPU 前缀缓存抖动：SGLang/vLLM 在 FCFS 调度下，负载超过引擎 all-miss 吞吐时，1 分钟 200 会话突发会触发持续 KV 缓存抖动并几乎无命中（7B/8B 初测 30/30；48GB A40 8/8），中位会话延迟至少 ×20.8–35.4、未缓存 prefill token ×9.5–25.9；在 FCFS/LRU 排队模型中证明稳定阈值等于 all-miss 容量；并发会话上限（无损排队或削峰）可防抖，而跨 4 副本的负载感知逃逸路由会把突发级联放大（3/3）。</td></tr>
+    <tr><th>作者/机构</th><td>Akshat Valse · Mahdi Samani · Ali Jannesari（3 位；Iowa State University）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-17（v1；8 页正文 + 技术/实验附录合计 191 页；supersedes/ext. arXiv:2611.08902）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.LG</code>（cs.LG / cs.DC / cs.PF） · <span class="tag">借鉴</span> · 前缀缓存 / serving / 多轮 agent / 准入控制</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.29390v1">arxiv.org/abs/2612.29390</a></td></tr>
+    <tr><th>推荐理由</th><td>直接服务 <b>pretrain / harness / zhulong</b>：① 并发会话上限/暂停/削峰可无损防抖（30/30 无损排队；4/4 TP4 恢复命中）；② 证明稳定阈值 = all-miss 容量；③ 负载感知逃逸路由把 400 会话突发级联到 4 副本（3/3）放大延迟 13.7×；作者自报、未复现。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>3. EvoSynth: Self-Evolving Data Synthesis for Tool-Use Agents via Capability Diagnosis</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>提出 EvoSynth：无执行环境的自演化数据合成框架，维护层级能力演化树（HCET），从模型评测失败中细化能力节点并据此调整合成数据分布，并用基于 LLM 的 World Simulator 模拟工具交互观测；仅用 SFT 训练 Qwen3-8B，在 MCP-Universe / MCP-Atlas / Claw-Eval / Toolathlon 上最高提升 +26.80% / +34.31% / +17.24% / +5.91%，在多个 8B–14B agent 训练基线中胜出，部分任务优于更大基座模型。</td></tr>
+    <tr><th>作者/机构</th><td>Yifan Zhou · Wenhao Wang · Ruiwen Hu 等 7 位（上海交通大学 / 浙江大学 / 清华大学 / BIGAI）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-17（v1；30 页）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.AI</code> · <span class="tag">借鉴</span> · 数据合成 / 能力诊断 / SFT / agent harness</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.29131v1">arxiv.org/abs/2612.29131</a></td></tr>
+    <tr><th>推荐理由</th><td>直接服务 <b>harness / posttrain / data / zhulong</b>：① 失败→能力树→定向合成闭环，无执行环境、仅 SFT；② 4 基准最高 +26.80% / +34.31% / +17.24% / +5.91%；③ LLM World Simulator 可能引入偏差，需独立验证；作者自报、未复现。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>4. Screen Time Is Not World Time: Two Clocks for Understanding Temporally Desynchronized Video</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>指出开源 VLM 在视频理解中混淆「屏幕时间（帧在播放条的位置）」与「世界时间（事件真实顺序与节奏）」；形式化为时间失同步视频理解并定义 screen-to-world clock map，构建 TwoclockBench（17,724 题 / 2,867 视频 / 5 域）；9 个近期开源模型在 clock-sensitive 题最高 57.9% 且多给出屏幕时间答案；提出 Dual-Time Representation（DTR）让模型先写出每个事件在两个时钟上的事件表再作答，把三模型准确率从 50.7–57.2% 提到 90.9–92.7%，并在 3 个通用视频 QA 上获得 0.3–6.6 点提升（仅答案训练则掉 8.2–18.9 点）。</td></tr>
+    <tr><th>作者/机构</th><td>Annan Wang · Haoying Li · Xin Li 等 7 位（机构未核——PDF 首页未列）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-16（v1；14 页）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.CV</code>（cs.CV / cs.AI / cs.MM） · <span class="tag">借鉴</span> <span class="tag sci">科普</span> · 视频理解 / 时间同步 / 评测</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.26095v1">arxiv.org/abs/2612.26095</a></td></tr>
+    <tr><th>推荐理由</th><td>直接服务 <b>vision / harness / zhulong</b>：① 视频评测必须区分屏幕时间与世界时间，增加 clock-sensitive 子集；② DTR 先写双时钟事件表再作答，可作可检查 CoT；③ 仅答案微调掉 8.2–18.9 点，DTR 升 0.3–6.6 点；作者自报、未复现。</td></tr>
+  </table>
+  <details class="news-ready">
+    <summary>📰 news_ready · 可发头条</summary>
+    <ul>
+      <li><b>大众标题</b>：视频被回放、慢放和「冷开场」剪过，AI 会把播放顺序当成真实发生顺序</li>
+      <li><b>一句话事实</b>：研究者把视频里的「屏幕时间」（帧在播放条的位置）与「世界时间」（事件真实顺序）分开，构建 17,724 题的 TwoclockBench；9 个开源视觉语言模型在时钟敏感题上最高仅 57.9%，提出 DTR 后三模型从 50.7–57.2% 升到 90.9–92.7%。</li>
+      <li><b>可用数字</b>：17,724 题 / 2,867 视频 / 5 域 → arXiv 摘要；9 个模型 ≤57.9% → 摘要；DTR 50.7–57.2%→90.9–92.7% → 摘要；通用视频 QA：仅答案训练 −8.2–18.9 点 vs DTR +0.3–6.6 点 → 摘要（均为作者自报，未复现）</li>
+      <li><b>配图</b>：论文首页 Figure 1（示意剪辑导致的屏幕/世界时钟错位；原 PDF 第 1 页，引用请标注出处）</li>
+      <li><b>一手信源</b>：arXiv:2612.26095（Annan Wang 等 7 人）<a href="https://arxiv.org/abs/2612.26095">https://arxiv.org/abs/2612.26095</a></li>
+      <li><b>话题点</b>：短视频遍布回放、慢动作与冷开场，人一眼能分清，AI 却常把播放顺序当真实时间。</li>
+      <li><b>不适合发的理由</b>：基准为作者自建，数字未经独立复现。</li>
+    </ul>
+  </details>
+</div>
+
+<div class="card">
+  <h2>5. The Non-Player Character Bank</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>提出 NPCBank（Data / Web / Lab）生态：用能力本体 + 契约式 case schema + 构造 agent 将源材料转成角色表示与对话用例，首版覆盖 7 个游戏、37 个 NPC、20,655 条用例、21 项对话能力；提出给定状态角色扮演、消费级 GPU 推理、长时程持久性三项挑战；实测模型在不同能力上失败不同、消费级配置存在质量-记忆与质量-时延权衡、长交互下角色扮演脆弱。</td></tr>
+    <tr><th>作者/机构</th><td>Xiao Zhang · Qianru Meng · Huiyuan Lai（University of Groningen / Utrecht University / Leiden University / Huawei / Nanjing University）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-17（v1；ICLR 2027 accepted；62 页）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.AI</code>（cs.AI / cs.CL / cs.GT / cs.HC） · <span class="tag">借鉴</span> <span class="tag sci">科普</span> · 角色扮演 / 长交互评测 / 能力本体</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.28679v1">arxiv.org/abs/2612.28679</a></td></tr>
+    <tr><th>推荐理由</th><td>服务 <b>harness / zhulong / designflow / data</b>：① 能力本体 + 契约式 case schema + 证据 grounding；② 20,655 用例 / 37 NPC / 7 游戏 / 21 能力；③ 三项挑战（给定状态扮演、消费级 GPU 推理、长时程持久性）可作长交互评测设计参照；作者自报、未复现。</td></tr>
+  </table>
+  <details class="news-ready">
+    <summary>📰 news_ready · 可发头条</summary>
+    <ul>
+      <li><b>大众标题</b>：给游戏 NPC 装一个「能记住、能自由聊」的大脑：20,655 条用例、37 个角色</li>
+      <li><b>一句话事实</b>：研究者发布 NPCBank，覆盖 7 个游戏、37 个 NPC、20,655 条对话用例与 21 项对话能力，并指出模型在给定状态扮演、消费级 GPU 推理、长时程记忆上各有短板。</li>
+      <li><b>可用数字</b>：20,655 用例 / 37 NPC / 7 游戏 / 21 能力 → arXiv 摘要；三项挑战 → 摘要（均为作者自报，未复现）</li>
+      <li><b>配图</b>：论文内含架构/用例示意图（Figure，引用请标注出处与原 PDF 页码）</li>
+      <li><b>一手信源</b>：arXiv:2612.28679（Xiao Zhang, Qianru Meng, Huiyuan Lai；ICLR 2027）<a href="https://arxiv.org/abs/2612.28679">https://arxiv.org/abs/2612.28679</a></li>
+      <li><b>话题点</b>：玩家希望 NPC 随机应变、长期记得自己；这项基准直接测验「AI 角色能不能活起来」。</li>
+      <li><b>不适合发的理由</b>：构造型基准，消费级配置结论仅作者自报，尚无独立复验。</li>
+    </ul>
+  </details>
+</div>
+
+<h3 class="sec">B 轨 · 经典论文（r473 +3 → 1016）</h3>
+
+<div class="card">
+  <h2><span class="tag b">B</span> 1014. Chisel: Constructing Hardware in a Scala Embedded Language（Bachrach 等 · 嵌入 Scala 的硬件构造语言）</h2>
+  <table class="kv">
+    <tr><th>作者/机构</th><td>Jonathan Bachrach · Huy Vo · Brian Richards 等 8 位（UC Berkeley EECS，PDF 首页）</td></tr>
+    <tr><th>年份 / 出处</th><td>2012 · DAC '12 pp.1216–1225，DOI <code>10.1145/2228360.2228584</code></td></tr>
+    <tr><th>被引数</th><td>OpenAlex <b>1198</b> / Semantic Scholar <b>1196</b> / Crossref <b>887</b>（查询日 2026-12-20；禁跨源比较）</td></tr>
+    <tr><th>一句话贡献</th><td>提出嵌入 Scala 的硬件构造语言 Chisel：面向对象/函数式/参数化类型与类型推断支撑高度参数化生成器与分层 DSL；可生成 C++ 周期精确仿真器，或生成可映射到 FPGA 与 ASIC 综合流程的 Verilog。</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>designflow（主）</b> RTL 题面区分生成器→Verilog 与手写 Verilog 两种形态；<b>zhulong（主）</b> Verilog 生成走仿真/综合闭环；<b>harness/data（次）</b> 参数化硬件语料。</td></tr>
+    <tr><th>核验</th><td>PDF Berkeley <code>200</code> / 457,158 B / 10 页 / 7,530 词；条目级查重 0</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2><span class="tag b">B</span> 1015. Bounded Model Checking（Biere, Cimatti, Clarke, Strichman &amp; Zhu · 有界模型检查）</h2>
+  <table class="kv">
+    <tr><th>作者/机构</th><td>Armin Biere · Alessandro Cimatti · Edmund M. Clarke · Ofer Strichman · Yunshan Zhu（机构未核）</td></tr>
+    <tr><th>年份 / 出处</th><td>2003 · Advances in Computers 58:117–148，DOI <code>10.1016/S0065-2458(03)58003-2</code></td></tr>
+    <tr><th>被引数</th><td>OpenAlex <b>1183</b> / Semantic Scholar <b>1308</b> / Crossref <b>467</b>（查询日 2026-12-20；禁跨源比较）</td></tr>
+    <tr><th>一句话贡献</th><td>有界模型检查（BMC）经典综述章节：将系统在 k 步有界内的行为展开为命题公式交 SAT 求解器判定是否存在违背安全性质的反例；找到反例给长度 ≤k 的见证，未找到仅说明该界内无错（不是无界证明）。摘要未取（publisher paywall），贡献按标题/领域定义记述。</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>designflow（主）</b> 形式化/断言式判分、失败反例与有界检查思路；<b>zhulong（次）</b> 形式验证/EDA 口径；<b>harness（次）</b> 把不可判定/长程验证转为有界可检验断言。</td></tr>
+    <tr><th>核验</th><td>PDF 未取（<code>is_oa=false</code>，paywall）；摘要未取；条目级查重 0</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2><span class="tag b">B</span> 1016. Is Your Code Generated by ChatGPT Really Correct? Rigorous Evaluation of Large Language Models for Code Generation（Liu 等 · EvalPlus 代码评测）</h2>
+  <table class="kv">
+    <tr><th>作者/机构</th><td>Jiawei Liu · Chunqiu Steven Xia · Yuyao Wang · Lingming Zhang（UIUC / Nanjing University，PDF 首页）</td></tr>
+    <tr><th>年份 / 出处</th><td>2023 · NeurIPS 2023 pp.21558–21572，DOI <code>10.52202/075280-0943</code>；arXiv:2305.01210v3</td></tr>
+    <tr><th>被引数</th><td>OpenAlex <b>3101</b> / Crossref <b>265</b> / Semantic Scholar <code>429</code> 未取得（查询日 2026-12-20；禁跨源比较）</td></tr>
+    <tr><th>一句话贡献</th><td>提出 EvalPlus：用 LLM + 变异自动扩充测试输入，将 HumanEval 测试扩充 80× 得 HumanEval+；在 26 个主流 LLM 上评测，抓出大量此前未发现的错误代码，使 pass@k 下降最高 19.3–28.9% 并导致模型排名错位。</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>harness（主）</b> 代码生成判分隐藏测试扩充与 pass@k 口径；<b>designflow（主）</b> 自动测试输入生成与防测试同源过易；<b>zhulong/posttrain/data（次）</b> 评测排名稳定性与测试用例合成。</td></tr>
+    <tr><th>核验</th><td>PDF arXiv <code>200</code> / 970,804 B / 15 页 / 9,209 词；条目级查重 0</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">🆕 每日译介（r472 · 1 篇；r473 0 新）</h3>
+<div class="card">
+  <h2><span class="tag t">译</span> 2612.26972v1 · StatValidBench（11 页）</h2>
+  <table class="kv">
+    <tr><th>状态</th><td>已上先论空间（arXiv 永久许可，AAAI-2027 原版式，11 页；MD5 <code>ccfcb57611545ed51e52f3f9c79bbb74</code> 本地/服务器/线上一致（594,982 B）；<code>^!</code>=0 / Missing=0 / Overfull=0 / <code>??</code>=0；含 question 旁注 1 条；<code>doc/xianlun_papers/2612.26972/</code> + <code>LEDGER.md</code> 增行）；解锁 #412 Liang You 发信前置。本轮 r473 0 新；<code>0807.3917v1</code> 仍 BLOCKED 缺 <code>pstricks.tex</code>。</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">对各线的可执行建议（6 线 · r473 增量 · A 轨 5 篇 + B 轨 #1014–#1016）</h3>
+<div class="card">
+<table class="lines">
+<tr><th>线</th><th>可执行建议（r473）</th></tr>
+<tr><td><b>pretrain</b></td><td>① 稀疏注意力 prefill 评测/上线前把问题置于 prompt 中部并追加最多 4k 后续文本，检查 selector 的位置先验（#2612.28503）；② 多轮 agent serving 容量规划以 all-miss 吞吐为稳定阈值，不要把前缀缓存命中当默认保证（#2612.29390）。</td></tr>
+<tr><td><b>posttrain</b></td><td>① 工具使用 agent 的 SFT 数据合成可用 EvoSynth 式「失败→能力树→定向合成」闭环，并做 held-out 评测（#2612.29131）；② 视频/多模态微调只监督最终答案会掉 8.2–18.9 点，应加入双时钟事件表等可检查推理链（#2612.26095）；③ 代码生成评测对齐 EvalPlus 口径并做测试充分性检查（#1016）。</td></tr>
+<tr><td><b>vision</b></td><td>① 视频理解评测增加「编辑失同步」子集（replay/慢放/冷开场），分 screen time 与 world time 报告 clock-sensitive 正确率（#2612.26095）；② 检查 VLM 在问题不在末尾时的鲁棒性（位置偏差思路可迁移）。</td></tr>
+<tr><td><b>harness</b></td><td>① 评测/采数流水线为稀疏注意力与多轮 serving 加「问题位置 / 并发会话数 / 缓存命中率」字段（#2612.28503 #2612.29390）；② agent 训练数据合成记录能力树与失败诊断版本（#2612.29131）；③ 角色/长交互评测按能力本体分项 + 契约 schema（#2612.28679）；④ 代码 pass@k 对齐 EvalPlus 口径（#1016）。</td></tr>
+<tr><td><b>data</b></td><td>① 多轮 agent 请求日志记录前缀共享与 KV 命中，按 all-miss 容量做负载整形（#2612.29390）；② 合成数据分布按能力失败动态调整并保存历史集混合比例（#2612.29131）；③ 视频数据标注同时存 screen time 与 world time 两个时间轴（#2612.26095）；④ 代码题补隐藏测试/报测试不足风险（#1016）。</td></tr>
+<tr><td><b>zhulong</b></td><td>① 长上下文 thinking/评测固定问题位置（末尾 vs 中部）并分别报告（#2612.28503）；② 多轮会话并发/缓存状态写入配置与日志（#2612.29390）；③ 角色类长时程消融按能力本体分项统计（#2612.28679）；④ Verilog 生成任务走仿真/综合闭环（#1014）；⑤ 判分断言若只做有界检查必须写明上界 k（#1015）。</td></tr>
+<tr><td><b>designflow</b></td><td>① 造题避免「答案线索总在末尾」偏置，至少一半题把关键信息/问题放中间并追加无关/工具输出文本（#2612.28503）；② 判分/题面 schema 采用契约式字段 + 能力标签（#2612.28679）；③ RTL 题区分生成器（Chisel）→Verilog 与手写 Verilog 两种形态（#1014）；④ 有界检查写明 k，不把「k 内无反例」写成「已证明」（#1015）。</td></tr>
+</table>
+</div>
+
+<h3 class="sec">附 · 本轮检索与核验（r473 · 04:00 时窗；05:00 补齐交付）</h3>
+<div class="card">
+<table class="lines">
+<tr><th>项</th><th>详情</th></tr>
+<tr><td><b>检索窗口 / 命中</b></td><td>arXiv API 15/15 查询 <code>HTTP 200</code> + XML + 真实 <code>published</code>（<code>window_mode=weekend_batch</code> 120h，周末放宽至最近公告批 2026-12-17；kept <b>277</b> / dropped <b>294</b>）；5 个新 ID 与 SEEN / papers.jsonl / TOP_K.jsonl / 近 7 天 daily 查重 0。raw：<code>research/raw/2026-12-20-fetch-r473.json</code>。</td></tr>
+<tr><td><b>A 轨 PDF</b></td><td><code>2612.28503</code> 507,830 B / 12 页 / 10,156 词 · <code>2612.29390</code> 2,374,568 B / 191 页 / 212,132 词 · <code>2612.29131</code> 3,325,907 B / 30 页 / 11,280 词 · <code>2612.26095</code> 7,466,222 B / 14 页 / 11,335 词 · <code>2612.28679</code> 2,276,005 B / 62 页 / 30,477 词；均 <code>HTTP 200</code> + <code>%PDF-</code> + <code>pdftotext</code> 可解析。</td></tr>
+<tr><td><b>B 轨三源 / PDF</b></td><td>OpenAlex 3/3 <code>200</code>（#1014 1198 / #1015 1183 / #1016 3101）；Crossref 3/3 <code>200</code>（887 / 467 / 265）；Semantic Scholar #1014 <code>200</code> 1196 / #1015 <code>200</code> 1308 / #1016 <code>429</code> 未取得；PDF #1014 Berkeley <code>200</code> 457,158 B / 10 页 / 7,530 词、#1015 未取〔paywall〕摘要未取、#1016 arXiv <code>200</code> 970,804 B / 15 页 / 9,209 词；条目级查重 0。</td></tr>
+<tr><td><b>news_ready / voice_ready</b></td><td>📰 news_ready <b>2</b>（#2612.26095 双时钟视频、#2612.28679 NPCBank）· 🗣 voice_ready 0（本轮未做 X 言论抓取，宁缺勿滥）</td></tr>
+<tr><td><b>发信 / 回信</b></td><td>r472 发信 <b>#412 Liang You</b>（<code>liy121@pitt.edu</code>，#2612.26972v1 一作/通讯，中文 280 汉字，草稿+正文发送前 commit <code>022dee3cf</code>；首次 <code>SENT OK 2026-12-20 00:24:00</code>，会话中断重试致 01:48:46 同主题重复 1 次，台账计 1 封、实际 SMTP 尝试 +2）；r473 +0 → <b>410</b>（今日 1/36；守 §4.5：下一候选 <code>2612.29384</code> 未译传；DO_NOT_EMAIL 0 新增）。回信 IMAP 只读 INBOX <b>117</b>（无增；<code>SINCE 20-Dec-2026</code>=0）⇒ 0 新实质 / 0 新婉拒 / 0 新退信；累计（410）：实质 <b>21 封 / 20 人 ≈5.12%</b> + 婉拒 <b>4</b> = 25 封 / 23 人 ≈6.10%（25/410），退信 27、无应答(&gt;14d) 32、未到期 325 ⇒ 21+4+1+27+32+325=410 ✔。</td></tr>
+<tr><td><b>作者网</b></td><td>+14 → <b>1511</b>（X 252 不变）：#1498–#1505 Chisel 八作者（UC Berkeley EECS；PDF 首页明文 <code>@eecs.berkeley.edu</code> ⇒ A 级；未发信：无中文版）· #1506–#1509 BMC 四新作者（只建档）· #1510–#1511 EvalPlus 新作者 Jiawei Liu / Yuyao Wang（A 级 PDF 明文）；既有 #794 Clarke / #243 Lingming Zhang / #244 Chunqiu Steven Xia 增补。</td></tr>
+<tr><td><b>每日译介</b></td><td>r472 <code>2612.26972v1</code>（StatValidBench，11 页，MD5 <code>ccfcb57611545ed51e52f3f9c79bbb74</code>，本地/服务器/线上一致，question 旁注 1 条）；r473 0 新；<code>0807.3917v1</code> 仍 BLOCKED 缺 <code>pstricks.tex</code>。</td></tr>
+<tr><td><b>repo 树修复</b></td><td>实测 origin/main 自 <code>06f6b58303</code>（2026-12-20 02:17）起树只剩 <code>doc/BaiZe-ISEDA2027</code>（其余 <code>doc/personal-watch</code> / <code>doc/xianlun_papers</code> / <code>doc/ZhuLong_DAC2027</code> 等被整体删出树）；本轮基于最后健康提交 <code>1bc6348b89</code> 恢复全树并保留最新 <code>doc/BaiZe-ISEDA2027</code>（不回滚他线进度），提交父 = 当时 origin/main。详 <code>MEMORY_RESEARCH.md</code>。</td></tr>
+</table>
+</div>
+
+<footer>
+  research 线 · 论文观察日报 · <b>2026-12-20</b>（r472 · 00:00 时窗 + r473 · 04:00 时窗，05:00 补齐交付）｜ A 轨 5/5 · B 轨 +3 → 1016（#1014–#1016）· 作者网 1511（X 252）· 发信 410（今日 1/36）· 回信 0 新（IMAP 117）· 🆕 每日译介 1 篇：2612.26972v1（StatValidBench，11 页）｜ 生成时间：2026-12-20 05:1x CST ｜ 推荐 = 待读线索，非结论；所有数字为作者自报，未复现。
+</footer>
+</div>
+</body>
+</html>

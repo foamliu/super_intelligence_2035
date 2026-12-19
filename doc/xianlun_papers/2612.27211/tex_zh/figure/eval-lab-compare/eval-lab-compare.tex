@@ -1,0 +1,131 @@
+\begingroup
+\scriptsize\providecommand{\gppct}{\%}
+  \makeatletter
+  \providecommand\color[2][]{%
+    \GenericError{(gnuplot) \space\space\space\@spaces}{%
+      Package color not loaded in conjunction with
+      terminal option `colourtext'%
+    }{See the gnuplot documentation for explanation.%
+    }{Either use 'blacktext' in gnuplot or load the package
+      color.sty in LaTeX.}%
+    \renewcommand\color[2][]{}%
+  }%
+  \providecommand\includegraphics[2][]{%
+    \GenericError{(gnuplot) \space\space\space\@spaces}{%
+      Package graphicx or graphics not loaded%
+    }{See the gnuplot documentation for explanation.%
+    }{The gnuplot epslatex terminal needs graphicx.sty or graphics.sty.}%
+    \renewcommand\includegraphics[2][]{}%
+  }%
+  \providecommand\rotatebox[2]{#2}%
+  \@ifundefined{ifGPcolor}{%
+    \newif\ifGPcolor
+    \GPcolortrue
+  }{}%
+  \@ifundefined{ifGPblacktext}{%
+    \newif\ifGPblacktext
+    \GPblacktextfalse
+  }{}%
+  \let\gplgaddtomacro\g@addto@macro
+  \gdef\gplbacktext{}%
+  \gdef\gplfronttext{}%
+  \makeatother
+  \ifGPblacktext
+    \def\colorrgb#1{}%
+    \def\colorgray#1{}%
+  \else
+    \ifGPcolor
+      \def\colorrgb#1{\color[rgb]{#1}}%
+      \def\colorgray#1{\color[gray]{#1}}%
+      \expandafter\def\csname LTw\endcsname{\color{white}}%
+      \expandafter\def\csname LTb\endcsname{\color{black}}%
+      \expandafter\def\csname LTa\endcsname{\color{black}}%
+      \expandafter\def\csname LT0\endcsname{\color[rgb]{1,0,0}}%
+      \expandafter\def\csname LT1\endcsname{\color[rgb]{0,1,0}}%
+      \expandafter\def\csname LT2\endcsname{\color[rgb]{0,0,1}}%
+      \expandafter\def\csname LT3\endcsname{\color[rgb]{1,0,1}}%
+      \expandafter\def\csname LT4\endcsname{\color[rgb]{0,1,1}}%
+      \expandafter\def\csname LT5\endcsname{\color[rgb]{1,1,0}}%
+      \expandafter\def\csname LT6\endcsname{\color[rgb]{0,0,0}}%
+      \expandafter\def\csname LT7\endcsname{\color[rgb]{1,0.3,0}}%
+      \expandafter\def\csname LT8\endcsname{\color[rgb]{0.5,0.5,0.5}}%
+    \else
+      \def\colorrgb#1{\color{black}}%
+      \def\colorgray#1{\color[gray]{#1}}%
+      \expandafter\def\csname LTw\endcsname{\color{white}}%
+      \expandafter\def\csname LTb\endcsname{\color{black}}%
+      \expandafter\def\csname LTa\endcsname{\color{black}}%
+      \expandafter\def\csname LT0\endcsname{\color{black}}%
+      \expandafter\def\csname LT1\endcsname{\color{black}}%
+      \expandafter\def\csname LT2\endcsname{\color{black}}%
+      \expandafter\def\csname LT3\endcsname{\color{black}}%
+      \expandafter\def\csname LT4\endcsname{\color{black}}%
+      \expandafter\def\csname LT5\endcsname{\color{black}}%
+      \expandafter\def\csname LT6\endcsname{\color{black}}%
+      \expandafter\def\csname LT7\endcsname{\color{black}}%
+      \expandafter\def\csname LT8\endcsname{\color{black}}%
+    \fi
+  \fi
+    \setlength{\unitlength}{0.0500bp}%
+    \ifx\gptboxheight\undefined%
+      \newlength{\gptboxheight}%
+      \newlength{\gptboxwidth}%
+      \newsavebox{\gptboxtext}%
+    \fi%
+    \setlength{\fboxrule}{0.5pt}%
+    \setlength{\fboxsep}{1pt}%
+    \definecolor{tbcol}{rgb}{1,1,1}%
+\begin{picture}(4780.00,1800.00)%
+    \gplgaddtomacro\gplbacktext{%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(157,1680){\makebox(0,0)[l]{\strut{}15 块开源电路板（图~\ref{fig:eval-coverage}）}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(2658,1680){\makebox(0,0)[l]{\strut{}五块私有电路板}}%
+      \colorrgb{0.32,0.32,0.31}%
+      \put(1000,85){\makebox(0,0){\strut{}0\gppct}}%
+      \colorrgb{0.32,0.32,0.31}%
+      \put(1643,85){\makebox(0,0){\strut{}25\gppct}}%
+      \colorrgb{0.32,0.32,0.31}%
+      \put(2287,85){\makebox(0,0){\strut{}50\gppct}}%
+      \colorrgb{0.32,0.32,0.31}%
+      \put(2930,85){\makebox(0,0){\strut{}75\gppct}}%
+      \colorrgb{0.32,0.32,0.31}%
+      \put(3573,85){\makebox(0,0){\strut{}100\gppct}}%
+    }%
+    \gplgaddtomacro\gplfronttext{%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(0,1495){\makebox(0,0)[l]{\strut{}已检查器件}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(0,1025){\makebox(0,0)[l]{\strut{}引文位于所引页面}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(0,555){\makebox(0,0)[l]{\strut{}来自经校验仿真器的判定}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(886,1338){\makebox(0,0)[r]{\strut{}\sys}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(886,1196){\makebox(0,0)[r]{\strut{}裸智能体}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(886,868){\makebox(0,0)[r]{\strut{}\sys}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(886,726){\makebox(0,0)[r]{\strut{}裸智能体}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(886,398){\makebox(0,0)[r]{\strut{}\sys}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(886,256){\makebox(0,0)[r]{\strut{}裸智能体}}%
+      \colorrgb{0.16,0.47,0.84}%
+      \put(3716,1338){\makebox(0,0)[l]{\strut{}100\gppct{} $\to$ 100\gppct{}}}%
+      \colorrgb{0.92,0.41,0.20}%
+      \put(3716,1196){\makebox(0,0)[l]{\strut{}36.2\gppct{} $\to$ 21.1\gppct{}}}%
+      \colorrgb{0.16,0.47,0.84}%
+      \put(3716,868){\makebox(0,0)[l]{\strut{}100\gppct{} $\to$ 100\gppct{}}}%
+      \colorrgb{0.92,0.41,0.20}%
+      \put(3716,726){\makebox(0,0)[l]{\strut{}63.8\gppct{} $\to$ 55.1\gppct{}}}%
+      \colorrgb{0.16,0.47,0.84}%
+      \put(3716,398){\makebox(0,0)[l]{\strut{}92.9\gppct{} $\to$ 92.2\gppct{}}}%
+      \colorrgb{0.92,0.41,0.20}%
+      \put(3716,256){\makebox(0,0)[l]{\strut{}3.6\gppct{} $\to$ 0\gppct{}}}%
+    }%
+    \gplbacktext
+    \put(0,0){\includegraphics[width={239.00bp},height={90.00bp}]{figure/eval-lab-compare/eval-lab-compare-plot}}%
+    \gplfronttext
+  \end{picture}%
+\endgroup

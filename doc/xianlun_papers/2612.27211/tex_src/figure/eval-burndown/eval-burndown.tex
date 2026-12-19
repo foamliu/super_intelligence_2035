@@ -1,0 +1,127 @@
+\begingroup
+\scriptsize
+  \makeatletter
+  \providecommand\color[2][]{%
+    \GenericError{(gnuplot) \space\space\space\@spaces}{%
+      Package color not loaded in conjunction with
+      terminal option `colourtext'%
+    }{See the gnuplot documentation for explanation.%
+    }{Either use 'blacktext' in gnuplot or load the package
+      color.sty in LaTeX.}%
+    \renewcommand\color[2][]{}%
+  }%
+  \providecommand\includegraphics[2][]{%
+    \GenericError{(gnuplot) \space\space\space\@spaces}{%
+      Package graphicx or graphics not loaded%
+    }{See the gnuplot documentation for explanation.%
+    }{The gnuplot epslatex terminal needs graphicx.sty or graphics.sty.}%
+    \renewcommand\includegraphics[2][]{}%
+  }%
+  \providecommand\rotatebox[2]{#2}%
+  \@ifundefined{ifGPcolor}{%
+    \newif\ifGPcolor
+    \GPcolortrue
+  }{}%
+  \@ifundefined{ifGPblacktext}{%
+    \newif\ifGPblacktext
+    \GPblacktextfalse
+  }{}%
+  \let\gplgaddtomacro\g@addto@macro
+  \gdef\gplbacktext{}%
+  \gdef\gplfronttext{}%
+  \makeatother
+  \ifGPblacktext
+    \def\colorrgb#1{}%
+    \def\colorgray#1{}%
+  \else
+    \ifGPcolor
+      \def\colorrgb#1{\color[rgb]{#1}}%
+      \def\colorgray#1{\color[gray]{#1}}%
+      \expandafter\def\csname LTw\endcsname{\color{white}}%
+      \expandafter\def\csname LTb\endcsname{\color{black}}%
+      \expandafter\def\csname LTa\endcsname{\color{black}}%
+      \expandafter\def\csname LT0\endcsname{\color[rgb]{1,0,0}}%
+      \expandafter\def\csname LT1\endcsname{\color[rgb]{0,1,0}}%
+      \expandafter\def\csname LT2\endcsname{\color[rgb]{0,0,1}}%
+      \expandafter\def\csname LT3\endcsname{\color[rgb]{1,0,1}}%
+      \expandafter\def\csname LT4\endcsname{\color[rgb]{0,1,1}}%
+      \expandafter\def\csname LT5\endcsname{\color[rgb]{1,1,0}}%
+      \expandafter\def\csname LT6\endcsname{\color[rgb]{0,0,0}}%
+      \expandafter\def\csname LT7\endcsname{\color[rgb]{1,0.3,0}}%
+      \expandafter\def\csname LT8\endcsname{\color[rgb]{0.5,0.5,0.5}}%
+    \else
+      \def\colorrgb#1{\color{black}}%
+      \def\colorgray#1{\color[gray]{#1}}%
+      \expandafter\def\csname LTw\endcsname{\color{white}}%
+      \expandafter\def\csname LTb\endcsname{\color{black}}%
+      \expandafter\def\csname LTa\endcsname{\color{black}}%
+      \expandafter\def\csname LT0\endcsname{\color{black}}%
+      \expandafter\def\csname LT1\endcsname{\color{black}}%
+      \expandafter\def\csname LT2\endcsname{\color{black}}%
+      \expandafter\def\csname LT3\endcsname{\color{black}}%
+      \expandafter\def\csname LT4\endcsname{\color{black}}%
+      \expandafter\def\csname LT5\endcsname{\color{black}}%
+      \expandafter\def\csname LT6\endcsname{\color{black}}%
+      \expandafter\def\csname LT7\endcsname{\color{black}}%
+      \expandafter\def\csname LT8\endcsname{\color{black}}%
+    \fi
+  \fi
+    \setlength{\unitlength}{0.0500bp}%
+    \ifx\gptboxheight\undefined%
+      \newlength{\gptboxheight}%
+      \newlength{\gptboxwidth}%
+      \newsavebox{\gptboxtext}%
+    \fi%
+    \setlength{\fboxrule}{0.5pt}%
+    \setlength{\fboxsep}{1pt}%
+    \definecolor{tbcol}{rgb}{1,1,1}%
+\begin{picture}(4780.00,1440.00)%
+    \gplgaddtomacro\gplbacktext{%
+      \colorrgb{0.32,0.32,0.31}%
+      \put(695,269){\makebox(0,0)[r]{\strut{}$0$}}%
+      \colorrgb{0.32,0.32,0.31}%
+      \put(695,584){\makebox(0,0)[r]{\strut{}$50$}}%
+      \colorrgb{0.32,0.32,0.31}%
+      \put(695,899){\makebox(0,0)[r]{\strut{}$100$}}%
+      \colorrgb{0.32,0.32,0.31}%
+      \put(1462,185){\makebox(0,0){\strut{}$0.05$}}%
+      \colorrgb{0.32,0.32,0.31}%
+      \put(2186,185){\makebox(0,0){\strut{}$0.1$}}%
+      \colorrgb{0.32,0.32,0.31}%
+      \put(2911,185){\makebox(0,0){\strut{}$0.15$}}%
+      \colorrgb{0.32,0.32,0.31}%
+      \put(3635,185){\makebox(0,0){\strut{}$0.2$}}%
+      \colorrgb{0.32,0.32,0.31}%
+      \put(4360,185){\makebox(0,0){\strut{}$0.25$}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(933,1313){\makebox(0,0)[l]{\strut{}DC}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(1480,1313){\makebox(0,0)[l]{\strut{}Quasi-static}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(2575,1313){\makebox(0,0)[l]{\strut{}Full-wave}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(3527,1313){\makebox(0,0)[l]{\strut{}Thermal}}%
+    }%
+    \gplgaddtomacro\gplfronttext{%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(348,695){\rotatebox{-270.00}{\makebox(0,0){\strut{}Residual risk}}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(2582,28){\makebox(0,0){\strut{}Simulator CPU core-hours since the first simulation}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(766,1058){\makebox(0,0)[l]{\strut{}118}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(4382,461){\makebox(0,0)[l]{\strut{}24.2}}%
+    }%
+    \gplgaddtomacro\gplbacktext{%
+    }%
+    \gplgaddtomacro\gplfronttext{%
+    }%
+    \gplgaddtomacro\gplbacktext{%
+    }%
+    \gplgaddtomacro\gplfronttext{%
+    }%
+    \gplbacktext
+    \put(0,0){\includegraphics[width={239.00bp},height={72.00bp}]{figure/eval-burndown/eval-burndown-plot}}%
+    \gplfronttext
+  \end{picture}%
+\endgroup

@@ -1,0 +1,12 @@
+Dear Professor Gal,
+
+I am Yang Liu, a researcher working on LLM agents for chip design (https://foamliu.github.io/). Your 2016 paper made me treat dropout as a practical Bayesian tool rather than only a regularizer, and I now want to use it to let an agent decide when to abstain. I would value your view on two points.
+
+First, the derivation uses a product of Bernoulli distributions as the approximate posterior q(w), and the KL term is approximated by L2 weight decay scaled by (1-p)/(2N). For a transformer with LayerNorm and tied embeddings, a weight is often shared across positions and layers, so the per-weight independence behind Eqs. (4)-(6) no longer holds literally. Does the bound still hold, or does sharing make the MC-dropout variance misleading?
+
+Second, in Eq. (6) the predictive variance mixes the inverse-precision term with the sample variance over T stochastic passes. For detecting an out-of-distribution tool error (a new EDA failure mode), is that variance a usable epistemic signal, or does it mainly reflect the dropout regularizer and shrink as training data grows? How large must T be for stable variance over high-dimensional token logits?
+
+Thank you for your time.
+
+Best regards,
+Yang Liu

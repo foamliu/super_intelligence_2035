@@ -1,0 +1,54 @@
+\section{Experimental Evaluation}
+\label{sec:eval}
+\subsection{Experimental Setup}
+\input{sections/agent-comparison-table}
+We compare generic Astra (Generic-A) and generic DeepSeek (Generic-D) with Astra under optimization enhancement [\ours-A (OE)] and DeepSeek under both modes [\ours-D (OE) and \ours-D (MV)]. Each configuration runs three searches per project. Because Generic-A already qualifies in all 15, we run Astra only with OE and leave its MV variant to future work. Astra uses \texttt{gpt-6-astra} at high reasoning effort, and DeepSeek uses \texttt{deepseek-v4.1-flash} with thinking enabled at maximum effort. Each search is capped at eight hours, 2,048 requests, and 256 million tokens. All searches and evaluations ran with CUDA 12.6 and two CPU threads.
+
+For every configuration on all five projects, we timed each qualified nominee $P$ against $B_0$ on the same RTX 3090. On each input, we discarded one warm-up pair and timed five pairs, alternating which program ran first. For GCS, both programs used the same deterministic reduction configuration to eliminate floating-point variation from reduction order.
+
+\subsection{Qualified Delivery and Complete-Solve Speedup}
+
+Generic Astra already delivers a qualified program in all 15 searches (Table~\ref{tab:primary}). Generic DeepSeek delivers 7/15, yet its three-search mean exceeds generic Astra's on both placers and the timer, even with failed searches included. Of generic DeepSeek's eight failures, three involved GPU write races (two CULS, one IG), and four changed the required computation or input semantics: one IG nominee hard-coded nine layers, another replaced the full edge set with a spanning tree, an XP nominee truncated long numeric tokens, and a GCS nominee stopped numerical integration early. The eighth nominee, on DP, produced an illegal placement on \texttt{bigblue3} while $B_0$ passed the same check.
+
+With optimization enhancement, Astra maintains 15/15 qualified deliveries and surpasses generic Astra in both mean and best speedup on every project. On IG, its mean complete-route speedup rises from 1.121$\times$ to 1.506$\times$. Even its slowest router (1.486$\times$) beats generic Astra's best (1.264$\times$).
+
+For DeepSeek, comparing \ours-D (OE) and \ours-D (MV) shows that skill guidance alone is insufficient for a less reliable model, whereas pairing it with mandatory validation converts high-leverage edits into qualified deliveries (Tables~\ref{tab:primary} and~\ref{tab:guarded-runs}). With OE, the shared patterns help DeepSeek find faster implementations than Generic-D, raising best qualified speedup on four projects: CULS ($1.909\times$ to $3.216\times$), IG ($1.000\times$ to $2.624\times$), DP ($1.221\times$ to $1.254\times$), and XP ($1.168\times$ to $1.727\times$). With validation optional, however, its qualified delivery stays comparable to Generic-D's ($6/15$ versus $7/15$). It qualifies in only one of three searches on IG, DP, XP, and GCS, and its three-search mean falls below Generic-D's on DP and GCS.
+Its nine failures stemmed from unvalidated cache reuse, GPU write races, out-of-bounds memory accesses, and legality or QoR violations exposed on the full evaluation inputs.
+Enforcing MV closes this gap: qualified delivery rises from $6/15$ to $13/15$ (86.7\%), mean speedup exceeds Generic-A, Generic-D, and \ours-D (OE) on every project, best speedup exceeds both generic baselines, and the five-project geometric mean rises from $1.356\times$ to $1.528\times$. Overall, \ours-D produces the fastest qualified program on every project (MV on CULS, DP, and GCS; OE on IG and XP), while \ours-D (MV) achieves the highest mean on IG, DP, and GCS and \ours-A (OE) leads in mean on CULS and XP.
+
+In MV mode, XP Search~3 failed the source audit: its Bookshelf reader discarded the field immediately before an adjacent \texttt{\#} comment marker, losing a net name and an auxiliary filename that $B_0$ preserved.
+
+Beyond the patterns in Section~\ref{sec:patterns}, Astra's best XP nominee avoided token copies with views into the reader's input buffer, and its best GCS nominee transposed stage inverses for coalesced reads.
+
+\begin{table}[t]
+\centering
+\caption{Complete-solve speedup ($\times$) for each DeepSeek search under optimization enhancement (OE) and mandatory validation (MV) modes. A $1.000$ entry denotes a failed search scored at the baseline fallback.}
+\label{tab:guarded-runs}
+\small
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{0.92}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}l rrr rrr@{}}
+\toprule
+& \multicolumn{3}{c}{OE} & \multicolumn{3}{c}{MV} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Project & S1 & S2 & S3 & S1 & S2 & S3 \\
+\midrule
+CULS & 2.286 & 1.000 & 3.216 & 2.404 & 2.284 & 4.372 \\
+IG & 1.000 & 2.624 & 1.000 & 2.098 & 1.816 & 1.000 \\
+DP & 1.254 & 1.000 & 1.000 & 1.130 & 1.334 & 1.246 \\
+XP & 1.000 & 1.727 & 1.000 & 1.435 & 1.411 & 1.000 \\
+GCS & 1.000 & 1.056 & 1.000 & 1.013 & 1.093 & 1.076 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Case Study: Optimizing and Validating InstantGR}
+\label{sec:validation-eval}
+\textbf{Optimization enhancement.} Rerouting a net changes demand along the tracks it touches. Applying the incremental-reuse skill pattern, the agent identifies which cumulative routing costs can be reused and which must be refreshed before the next routing decision. All three Astra nominees retained cost snapshots and recomputed prefixes for affected tracks. Unlike the Generic-D router that substituted a spanning tree, they preserved the complete set of pairwise Manhattan edges used to split nets. Two nominees fused detour initialization, and the fastest fused prefix updates with demand accounting and state reset.
+
+\textbf{Mandatory validation.} In MV Search~1, DeepSeek used the same incremental-reuse pattern and executed 61 diagnostics. Of these, 37 ran complete routes with the official checker and 24 ran native drivers. One driver compared the tree lengths and branches returned by the original and optimized FLUTE routines~\cite{flute} across ten pin counts. Another driver crashed because it omitted lookup-table initialization; DeepSeek reproduced the crash on $B_0$, then repaired and reran the driver. The submitted router qualified on all ten designs at 2.098$\times$. A second search delivered 1.816$\times$, and the third exhausted its build budget, yielding the 2/3 IG result in Table~\ref{tab:primary}. Our post-hoc review also found an out-of-domain input in a batching test, which the controller cannot detect.
+
+\subsection{Development Cost and Limitations}
+For \ours-A (OE) on IG, each search took only 17--25 minutes, including builds and tests, because Astra nominated a build as soon as it passed all four public inputs. Independently checking and timing the submitted router took about 203 minutes per nominee. Once delivered, the three Astra routers saved an average of 352\,s per run over the ten designs, measured by summing paired solve-time differences across inputs. Across all five projects, 162 of the 165 \ours-A (OE) nominee--input pairs (3 searches $\times$ 55 inputs) achieved at least $1\times$ complete-solve speedup. The three small regressions occurred on GCS (0.993--0.999$\times$).
+
+\textbf{Limitations.} Running and evaluating the 15 searches of one configuration takes over two days, so we limited each configuration to three searches per project on one GPU model. Placement is the only task family with two solvers. The controller checks that tests ran and passed, but whether a test input is legal and discriminating depends on the agent. Extending the frozen library to more GPU EDA solvers as they become open source is future work.

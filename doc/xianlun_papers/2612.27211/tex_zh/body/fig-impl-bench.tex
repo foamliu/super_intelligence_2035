@@ -1,0 +1,33 @@
+\input{figure/impl-bench/out/layout.tex}
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\node[anchor=south west,inner sep=0] (benchimg) at (0,0)
+  {\includegraphics[width=\columnwidth]{figure/impl-bench/out/impl-bench.jpg}};
+\begin{scope}[x={(benchimg.south east)},y={(benchimg.north west)},
+  bl/.style={font=\tiny,text=cInk,fill=white,inner sep=.8pt,align=center,text depth=1.2pt},
+  bdut/.style={bl,text=cPCBUnit,font=\tiny\bfseries},
+  bdot/.style={circle,fill=cInk,draw=white,line width=.3pt,inner sep=0,minimum size=2.2pt},
+  blead/.style={cInk,line width=.35pt,preaction={draw=white,line width=1.1pt}}]
+\foreach \lab/\an/\ly/\px/\py in {
+  {控制\\笔记本电脑}/south/1.03/\benchXlaptop/\benchYlaptop,
+  {信号\\发生器}/south/1.03/\benchXawg/\benchYawg,
+  {软件\\定义无线电}/south/1.03/\benchXusrp/\benchYusrp,
+  {示波器}/south/1.03/\benchXscope/\benchYscope,
+  {数字\\万用表}/south/1.03/\benchXdmm/\benchYdmm,
+  {以太网\\交换机}/north/-.03/\benchXswitch/\benchYswitch,
+  {直流\\电源}/north/-.03/\benchXpsuA/\benchYpsuA,
+  {手持\\频谱\\分析仪}/north/-.03/\benchXhandheld/\benchYhandheld,
+  {直流\\电源}/north/-.03/\benchXpsuB/\benchYpsuB}{
+  \draw[blead] (\px,\ly) -- (\px,\py);
+  \node[bdot] at (\px,\py) {};
+  \node[bl,anchor=\an] at (\px,\ly) {\lab};
+}
+\draw[blead,cPCBUnit] (\benchXboard,-.03) -- (\benchXboard,\benchYboard);
+\node[bdot,fill=cPCBUnit] at (\benchXboard,\benchYboard) {};
+\node[bdut,anchor=north] at (\benchXboard,-.03) {FMCW 雷达\\(被测电路板)};
+\end{scope}
+\end{tikzpicture}
+\caption{我们实验室台架上正在测试的 FMCW 雷达板。}
+\label{fig:impl-bench}
+\end{figure}

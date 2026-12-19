@@ -1,0 +1,18 @@
+Sehr geehrter Herr Professor Selberherr,
+
+I am Yang Liu, a researcher working on LLM agents and evaluation for chip-design automation; my work is at https://foamliu.github.io/.
+
+I have been reading your 1980 IEEE Transactions on Electron Devices paper with Schütz and Pötzl on MINIMOS. The part I keep returning to is the mobility model that depends on doping, field, temperature and explicitly on the distance to the Si–SiO2 interface, and your validation of threshold shift, punch-through and subthreshold behaviour on 1-µm MOSTs. I am building device-level EDA tasks whose outputs must be checked offline, so I need to know which results are robust enough to grade.
+
+I would value your view on three points.
+
+1. How was the interface-distance term in the mobility model calibrated, and is it still essential at much shorter channels?
+
+2. For a 1-µm MOST, which outputs — threshold shift, punch-through, subthreshold slope, output conductance — are least sensitive to mesh and model choices, and therefore safest as grading targets?
+
+3. Before trusting an I-V curve from a reimplementation, what minimum validation protocol would you require: mesh refinement, doping-profile consistency, boundary conditions, or an analytical limit?
+
+Thank you for your time.
+
+Best regards,
+Yang Liu

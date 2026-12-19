@@ -1,0 +1,14 @@
+Dear Dr. Hannun,
+
+I am Yang Liu, a researcher working on LLM agents and speech-enabled tooling; my work is at https://foamliu.github.io/.
+
+I keep coming back to Deep Speech because it showed that a single RNN could replace a full ASR pipeline — no phoneme dictionary, no hand-built noise model — and still reach 16.0% error on Hub5'00 while beating commercial systems in noise. We are building short technical videos and need reliable subtitle/transcript alignment, so I have three concrete questions.
+
+1. Of the two main ingredients — the large multi-GPU RNN and the synthetic-noise/speed augmentation — which one would you keep first if you had to adapt to a narrow domain with little in-domain audio?
+2. For long-form narration, would you still use a CTC-style frame-level model for alignment, or would you prefer a separate forced aligner on top of the transcript?
+3. The 16.0% figure is on the full Switchboard test set; how much does it move on clean read speech, and is that gap something we should expect when adapting to studio-recorded narration?
+
+Thank you for any pointers.
+
+Best regards,
+Yang Liu

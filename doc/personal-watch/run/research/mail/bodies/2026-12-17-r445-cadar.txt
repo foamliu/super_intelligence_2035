@@ -1,0 +1,15 @@
+Dear Professor Cadar,
+
+My name is Yang Liu; I build LLM-agent harnesses and symbolic checkers for hardware design (https://foamliu.github.io/).
+
+I have been re-reading your OSDI 2008 KLEE paper, especially how it attacks the exponential path problem on 89 GNU Coreutils programs and 75 BusyBox utilities through a compact state model, search heuristics, and the STP solver. That balance between path exploration and constraint-solver cost is directly relevant to checking generated RTL and tool scripts against symbolic inputs.
+
+Three questions:
+1. Across the 452 applications (over 430K lines), which choice mattered most in practice for high coverage: the search heuristic, the state-forking policy, or the constraint-solver query rate, and how did you measure it?
+2. How should a checker for generated hardware or EDA scripts bound the "environment problem" (file system, clocks, external tools) without editing the program under test?
+3. For LLM-generated code, when is coverage-guided symbolic execution a better first-line oracle than targeted bug finding, and what failure mode makes it miss real bugs?
+
+Thank you for any comments.
+
+Best regards,
+Yang Liu

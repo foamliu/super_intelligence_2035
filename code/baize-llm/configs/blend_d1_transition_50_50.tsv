@@ -1,0 +1,64 @@
+# D1 过渡配比（S2:D1 = 50:50 · 250 步阶梯 1/2）
+# 列：key <TAB> tokenized 子目录（绝对路径） <TAB> prop <TAB> 预估 epoch
+# prop 之和 = 1.000
+#
+# 设计：DECAY_D1D2_PLAN.md §3.5 过渡策略 — 2 步阶梯
+#   阶梯 1（前 250 步）：本文件，S2 源 50% + D1 源 50% 混合
+#   阶梯 2（后 250 步）：blend_d1_template.tsv，100% D1
+#
+# 计算方法：
+#   - 共享源（S2 和 D1 都用）：prop = 0.5 × S2_prop + 0.5 × D1_prop
+#   - S2 独有源：无（S2 的所有源在 D1 中也有，但 S2 独有源 prop = 0.5 × S2_prop）
+#   - D1 独有源（SFT）：prop = 0.5 × D1_prop
+#
+# 类别校验：
+#   SFT 类（agentic+code+math+instr）= 0.350（D1 侧 70% × 0.5）
+#   PT 类（web+code+math）= 0.650（S2 侧 100% × 0.5 + D1 PT 侧 30% × 0.5）
+#   SFT:PT = 35:65（过渡期 PT 占比高于 D1 目标 70:30，平滑过渡）
+#
+# 生成：data agent · 2026-12-03 R1580
+#
+# ═══════════════════════════════════════════════════════════
+# 共享 PT 源（S2+D1 合并权重）
+# ═══════════════════════════════════════════════════════════
+# en_v1_4: 0.5×0.35(S2) + 0.5×0.12(D1) = 0.235
+en_v1_4	/nas_user/app.e0031982/datasets/pre-blend/en_v1_4	0.235	0.01
+# ufw_l1_en_hq: 0.5×0.03 + 0.5×0.02 = 0.025
+ufw_l1_en_hq	/nas_user/app.e0031982/datasets/pre-blend/ufw_l1_en_hq	0.025	0.02
+# ufw_zh: 0.5×0.02 + 0.5×0.01 = 0.015
+ufw_zh	/nas_train/app.e0031982/datasets/baize-data/tokenized/Ultra-FineWeb/ultrafineweb_zh	0.015	0.01
+# code_l2: 0.5×0.18 + 0.5×0.05 = 0.115
+code_l2	/nas_user/app.e0031982/datasets/pre-blend/code_l2	0.115	0.01
+# code_l3: 0.5×0.05 + 0.5×0.02 = 0.035
+code_l3	/nas_user/app.e0031982/datasets/pre-blend/code_l3	0.035	0.02
+# stackv3_filt: 0.5×0.17 + 0.5×0.01 = 0.09
+stackv3_filt	/nas_user/app.e0031982/datasets/pre-blend/stackv3_filt	0.090	0.01
+# math_l1: 0.5×0.025 + 0.5×0.02 = 0.0225
+math_l1	/nas_user/app.e0031982/datasets/pre-blend/math_l1	0.0225	0.01
+# math_l3: 0.5×0.015 + 0.5×0.01 = 0.0125
+math_l3	/nas_user/app.e0031982/datasets/pre-blend/math_l3	0.0125	0.02
+# megamath_pb: 0.5×0.028 + 0.5×0.015 = 0.0215
+megamath_pb	/nas_user/app.e0031982/datasets/pre-blend/megamath_pb	0.0215	0.02
+# finemath: 0.5×0.005 + 0.5×0.005 = 0.005
+finemath	/nas_user/app.e0031982/datasets/pre-blend/finemath	0.005	0.05
+# nemotron: 0.5×0.067 + 0.5×0.01 = 0.0385
+nemotron	/nas_user/app.e0031982/datasets/pre-blend/nemotron	0.0385	0.01
+# megamath_web: 0.5×0.060 + 0.5×0.01 = 0.035
+megamath_web	/nas_user/app.e0031982/datasets/pre-blend/megamath_web	0.035	0.01
+# ═══════════════════════════════════════════════════════════
+# D1 独有 SFT 源（×0.5）
+# ═══════════════════════════════════════════════════════════
+# Agentic SFT (0.5 × 0.25 = 0.125)
+agenttrove_sft	/nas_user/app.e0031982/datasets/baize-data/tokenized/d1_sources/AgentTrove	0.075	2
+agentinst_sft	/nas_user/app.e0031982/datasets/baize-data/tokenized/d1_sources/AgentInstruct	0.005	455
+agent2609_sft	/nas_user/app.e0031982/datasets/pre-blend/agent2609	0.045	2
+# Code SFT (0.5 × 0.20 = 0.10)
+opencode_sft	/nas_user/app.e0031982/datasets/baize-data/tokenized/d1_sources/OpenCodeReasoning	0.075	3
+magicoder_sft	/nas_user/app.e0031982/datasets/baize-data/tokenized/d1_sources/Magicoder	0.015	75
+codecontests_sft	/nas_user/app.e0031982/datasets/baize-data/tokenized/d1_sources/CodeContests	0.010	139
+# Math SFT (0.5 × 0.15 = 0.075)
+openmath_sft	/nas_user/app.e0031982/datasets/baize-data/tokenized/d1_sources/OpenMathInstruct-2	0.040	1
+numinamath_sft	/nas_user/app.e0031982/datasets/baize-data/tokenized/d1_sources/NuminaMath-CoT	0.020	10
+metamath_sft	/nas_user/app.e0031982/datasets/baize-data/tokenized/d1_sources/MetaMathQA	0.015	34
+# Instruction SFT (0.5 × 0.10 = 0.05)
+sft2605_instr	/nas_user/app.e0031982/datasets/pre-blend/sft2605	0.050	1

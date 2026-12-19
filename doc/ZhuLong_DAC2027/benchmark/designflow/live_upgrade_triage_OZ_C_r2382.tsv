@@ -1,0 +1,46 @@
+ts	case_id	domain	mc	verdict	reason
+2026-12-08T05:10	VirtuosoCliDaemonInlineFix-001	layout_virtuoso	1950	NA	deliverable=fix_daemon.py pure-Python AST rewriter (remove `from virtuoso_cli` import + parse STX/NAK/RS from protocol.py). No EDA tool consumes output. Trace SKILL/Virtuoso is background; deliverable is stdlib AST manipulation. NA.
+2026-12-08T05:10	PDKQA-001	physical_verify	1367	NA	PDK QA DRC framework Windows->Linux migration + Calibre VCO stub. calibredrv refuted r2352 (invalid format on synth GDS). Deliverable is config/migration script. No clean real-tool oracle on .75. NA (calibredrv path dead).
+2026-12-08T05:10	SchematicStripeFix-001	physical_verify	1229	NA	DRC pattern tool schematic stripe_deg renderer enhancement (Python). Pure-Python visualization fix. No EDA tool consumes deliverable. NA.
+2026-12-08T05:10	ResFlow-001	layout_virtuoso	975	NEEDS-PROBE	rscalc+autovia skill config dedup (.il/.config attachments). .il is SKILL (Lisp dialect), NOT Tcl -> tclsh oracle N/A. Possible argus/virtuoso-headless path needs probe. Low priority (.il not tclsh-able per r2345).
+2026-12-08T05:10	VdlyVccCrossDomainAudit-001	physical_verify	904	NA	cross-power-domain signal audit on netlist.presim (text). Pure-Python netlist text parser. No EDA tool runs. NA.
+2026-12-08T05:10	NicapNetlistPivot-001	layout_aether	894	NEEDS-PROBE	batch extract netlists from Aether schematics -> pivot CSV. pyAether in trace. Possible pyAether-live BUILD (heavy, 2-round, like r2376 MosfetCellInventory). Related to Nicap family (NicapBlockPlanner in forge deferred).
+2026-12-08T05:10	ToolchainID-001	layout_virtuoso	878	NA	PrimeTime parasitic反标 fail diagnosis. Deliverable is diagnostic analysis (text). PT not on .75. No real-tool oracle. NA.
+2026-12-08T05:10	RectSizeSchematicFix-001	physical_verify	781	NA	DRC pattern tool rect-size schematic fix (Python). Pure-Python. NA.
+2026-12-08T05:10	PdkQaSyncWorkflowAnalyze-001	physical_verify	698	NA	PDK QA sync-to-stable workflow analysis. Pure workflow/text analysis. NA.
+2026-12-08T05:10	PRBoundary-001	pg_layout	679	NEEDS-PROBE	Innovus P&R + pyAether, prBoundary missing in asOut GDS. Innovus on .75? Heavy. Possible pyAether-live. Needs probe.
+2026-12-08T05:10	SchPinAnalyze-001	layout_aether	655	NEEDS-PROBE	pyAether dbOpenCVByType open schematic, list pins + analyze. pyAether-live BUILD candidate (heavy). Needs fixture probe.
+2026-12-08T05:10	RscalcRtextRnodePlan-001	layout_virtuoso	640	NA	inspect layout for rscalc RTEXT/RNODE completeness, add missing labels (plan). Pure-Python plan/JSON. NA (in taskcard A-N too, but unreviewed here).
+2026-12-08T05:10	LvsRunCompare-001	physical_verify	621	NA	deliverable=solve.py parses PROVIDED LVS run dirs (extract.sp/lvs.report/runset.rule) -> JSON comparison. Pure-Python text parser on provided reports. Candidate does NOT run calibre LVS. NA.
+2026-12-08T05:10	PwrFillCfgChecklist-001	pg_layout	610	NEEDS-PROBE	aether_powerfill_runner skill config gen. pyAether/SKILL. Possible pyAether-live (heavy). Needs probe.
+2026-12-08T05:10	ScriptLibCallgraph-001	physical_verify	594	NA	(forge-queue-fixed path bug, still [L1]). deliverable=callgraph analyzer on scripts. Pure-Python static analysis. NA for L2.live (forge-fix was path bug, not live upgrade).
+2026-12-08T05:10	ScriptReconAnalysis-001	physical_verify	594	NA	read scripts + explain function/relationships. Pure-Python text analysis. NA.
+2026-12-08T05:10	TechViaChainResolver-001	layout_aether	588	NA	(forge-queue-fixed path bug). deliverable=via-chain resolver JSON. Pure-Python. NA for L2.live.
+2026-12-08T05:10	SshTestProfileBuilder-001	physical_verify	576	NA	ssh test profile builder + calibre context. Deliverable is ssh/profile config. No real-tool oracle. NA.
+2026-12-08T05:10	StrongARMComp-001	layout_aether	547	NEEDS-PROBE	pyAether strong-arm comparator analysis. pyAether-live BUILD candidate (heavy). Needs probe.
+2026-12-08T05:10	ViaMetalOptGdsGen-001	physical_verify	545	NEEDS-PROBE	SRAM bitcell via/metal GDS variant generator (pyAether->Python shape-spec). pyAether in trace. Possible pyAether-live or shape-geometry. Needs probe.
+2026-12-08T05:10	PexLvsVerdictHarden-001	physical_verify	541	NEEDS-PROBE	PEX batch lvs_verdict() misjudgment fix. calibre PEX. Deliverable is shell/awk fix. Possible real calibre LVS oracle but needs layout+netlist fixture. Heavy.
+2026-12-08T05:10	TestSuiteStatusAnalysis-001	physical_verify	521	NA	enumerate/classify PDK_QA test cases pass/fail/skip. Pure-Python test-status analysis. NA.
+2026-12-08T05:10	ScmosCrossProbeCsvGen-001	layout_aether	520	NEEDS-PROBE	pyAether DDGOA SCMOS cross-probe CSV. pyAether-live BUILD candidate (heavy). Needs probe.
+2026-12-08T05:10	VTTFLayerMap-001	physical_verify	504	NEEDS-PROBE	Virtuoso layer-map (525+ virtuoso tool_use). Possible Virtuoso-headless/tclsh. Needs probe (Virtuoso on .75?).
+2026-12-08T05:10	SkillM1ShapeDeleteAudit-001	layout_virtuoso	495	NEEDS-PROBE	SKILL delete M1 shapes (dbCreate...). .il SKILL -> tclsh N/A. Virtuoso-headless? Needs probe.
+2026-12-08T05:10	StdcellFixedPinPlace-001	layout_aether	470	NEEDS-PROBE	pyAether stdcell IO pin placement. pyAether-live BUILD candidate (heavy). Needs probe.
+2026-12-08T05:10	VirlayerNotParse-001	physical_verify	468	NA	(forge-queue-fixed path bug). deliverable=virlayer parser. Pure-Python. NA for L2.live.
+2026-12-08T05:10	VirtualNotLayerGen-001	physical_verify	468	NA	VIRTUAL layer NOT (set complement) geometry. Pure-stdlib Python (shoelace/rect-subtract). No EDA tool consumes output JSON. NA.
+2026-12-08T05:10	NicapBlockCreate-001	layout_aether	466	NEEDS-PROBE	nicapblock-create pyAether skill (CSV->cells). pyAether-live BUILD (heavy). Sibling of NicapBlockPlanner (forge deferred, has -002 design spec). Consolidate with forge redesign.
+2026-12-08T05:10	SyncBatchArchivePlan-001	physical_verify	457	NA	PDK QA batch sync/archive audit (md5 compare). Pure-Python. NA.
+2026-12-08T05:10	RsCalcMesh-001	layout_virtuoso	442	NA	rscalc mesh analysis (.config/.csv). Pure-Python analysis. NA.
+2026-12-08T05:10	RscalcHandoffDocGen-001	layout_virtuoso	430	NA	rscalc handoff doc gen. Pure-Python doc. NA.
+2026-12-08T05:10	WlAdjacentCheckRundrc-001	physical_verify	426	NEEDS-PROBE-LEAD	deliverable produces SVRF .drc deck via sed substitution. tongbing-A: static conds f/g substring-match deck text NEVER compile. svrf2pvrs-conversion oracle candidate (proven family r2355-r2368). PARTIAL probe r2382: svrf2pvrs EXIT=0 on deck header (5152B PVRS). FULL-deck DFM/TVF handling UNVERIFIED (probe base64 truncated). LEAD candidate for next round: re-probe full deck (write_file plain content), if svrf2pvrs converts full DFM deck -> non-invasive wrap upgrade. Weaker tooth than r2355 family (candidate does sed-substitution not authoring) but legitimate structural-SVRF oracle.
+2026-12-08T05:10	PdFloorplanGen-001	pg_layout	422	NEEDS-PROBE	pyAether power-domain floorplan (dbOpenCVByType drill LP5TOP). pyAether-live BUILD (heavy). Was in task_desc_audit 8-case list (S2, fixed). Needs probe.
+2026-12-08T05:10	QaCellRuleLabelGen-001	layout_aether	417	NEEDS-PROBE	SKILL dbCreateLabel rule-description label fix. .il SKILL -> tclsh N/A. Virtuoso-headless? Needs probe.
+2026-12-08T05:10	RsCalcFlowCompare-001	physical_verify	411	NEEDS-PROBE	Layout Resistance Optimization Workflow spec compare. Virtuoso rscalc flow. Possible real-tool oracle. Needs probe.
+2026-12-08T05:10	SchemStubPlacementPolicy-001	layout_virtuoso	400	NA	virtuoso-cli schemat stub placement policy brainstorm. Pure-Python policy/config. NA.
+2026-12-08T05:10	SpfNodeTrace-001	physical_verify	383	NA	organize working principles of EDA tool trace. Pure-Python text. NA.
+2026-12-08T05:10	RTextChkPlan-001	pg_layout	379	NA	RsCalc RTEXT check plan (.config/.json). Pure-Python plan. NA.
+2026-12-08T05:10	EncloseSide1PatternGen-001	physical_verify	370	NA	DRC pattern enclose_side1 constraint gen (Python). Pure-Python pattern gen. NA.
+2026-12-08T05:10	SchWireRebuildGen-001	layout_virtuoso	362	NEEDS-PROBE	rebuild DDR5 schematic from SPICE netlist in Virtuoso (35 inst/31 nets). Virtuoso-headless? Possible real-tool. Needs probe.
+2026-12-08T05:10	SymbolGeomPortChecker-001	layout_aether	362	NA	symbol ghost lead-out audit. Pure-Python geometry/symbol check. NA.
+2026-12-08T05:10	PGAssemblyLVS-001	pg_layout	334	NEEDS-PROBE	calibre LVS + pyAether GDS manipulation assembly. Possible real calibre LVS oracle but needs full layout+netlist fixture. Heavy.
+2026-12-08T05:10	PFMergeAudit-001	pg_layout	327	NA	PowerFill merge audit (file-size compare). Pure-Python audit. NA.
+2026-12-08T05:10	SpaceLongSideNotConnectGen-001	physical_verify	220	NA	DRC pattern space_longSide_notConnect gen (Python). Pure-Python. NA.

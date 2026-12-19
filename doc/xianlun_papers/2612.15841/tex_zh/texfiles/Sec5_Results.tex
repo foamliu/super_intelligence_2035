@@ -1,0 +1,411 @@
+% \vspace{-3pt}
+\section{实验结果}
+\label{sec:results}
+
+
+本节评测 \texttt{VeriTune} 的综合表现
+（第~\ref{sec:main_results} 节）、论证各项设计决策
+（第~\ref{sec:sft_vs_kto}--\ref{sec:stability} 节），并评估功能正确性
+（第~\ref{sec:functional} 节）。
+
+% \vspace{-1mm}
+\subsection{\texttt{VeriTune} 的综合表现}
+\label{sec:main_results}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{0.9}
+\caption{\texttt{VeriTune} 与最先进方法在 $\mathcal{D}_{\text{test}}$ 上的综合性能对比。
+{\color{darkgreen}$\uparrow$} 越高越好；{\color{red}$\downarrow$} 越低越好。$\Delta$ 为相对各模型预训练基线的 Synth@1 增益。}
+\smallerspacecaption
+\label{tab:main_results}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+& & \textbf{Synth@1} & & \multicolumn{2}{c}{\textbf{失败率} {\color{red}$\downarrow$} \textbf{(\%)}} \\
+\cmidrule(lr){5-6}
+\textbf{模型} & \textbf{方法} & {\color{darkgreen}$\uparrow$}\textbf{(\%)} & $\boldsymbol{\Delta}$ & \textbf{语法} & \textbf{综合} \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{RTL 专用模型}} \\
+\rowcolor{gray!15} VeriThoughts-7B~\cite{yubeatonverithoughts} & SFT & 56.0 & --- & 31.1 & 12.9 \\
+\rowcolor{gray!15} PPA-RTL$^{\dagger}$~\cite{zhao2025rtlppa}   & DPO & 64.3 & --- & 21.3 & 14.0 \\
+\rowcolor{gray!15} RTLCoder-7B~\cite{liu2024rtlcoder}          & SFT & 68.9 & --- & 14.3 & 16.8 \\
+\rowcolor{gray!15} OriGen-7B~\cite{cui2024origen}              & SFT & 75.5 & --- & 16.0 &8.5 \\
+\rowcolor{gray!15} VeriReason-7B~\cite{wang2025verireason}     & RL  & 81.4 & --- &7.6 & 11.0 \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{本文方法，应用于指令微调模型}} \\
+\rowcolor{yellow!25} Llama-3.1-8B & 预训练 & 16.9 & --- & 42.8 & 40.3 \\
+\rowcolor{green!20} \quad + \textbf{\texttt{VeriTune}} & KTO & \textbf{85.9}
+  & \textbf{+69.0} & \textbf{11.4} & \textbf{\phantom{0}2.7} \\[1pt]
+\rowcolor{yellow!25} Qwen-2.5-7B & 预训练 & 60.1 & --- & 14.8 & 25.1 \\
+\rowcolor{green!20} \quad + \textbf{\texttt{VeriTune}} & KTO & \textbf{94.1}
+  & \textbf{+34.0} & \textbf{\phantom{0}3.0} & \textbf{\phantom{0}2.9} \\[1pt]
+\rowcolor{yellow!25} QwenCoder-2.5-7B & 预训练 & 77.5 & --- & 18.6 &3.9 \\
+\rowcolor{green!20} \quad + \textbf{\texttt{VeriTune}} & KTO & \textbf{96.0}
+  & \textbf{+18.5} & \textbf{\phantom{0}2.4} & \textbf{\phantom{0}1.6} \\
+\bottomrule
+\end{tabular}
+\smallerspacecaption
+{\scriptsize $^{\dagger}$PPA-RTL 已发布各模型变体中的最优结果。}
+
+
+% \vspace{8pt}
+% \centering
+% \footnotesize
+% \setlength{\tabcolsep}{3pt}
+% \renewcommand{\arraystretch}{0.9}
+% \caption{\texttt{VeriTune} across model scales on $\mathcal{D}_{\text{test}}$
+% (Synth@1 \%, {\color{darkgreen}$\uparrow$}), through positive anchoring.}
+% \smallerspacecaption
+% \label{tab:scaling}
+% \begin{tabular}{@{}lccccc@{}}
+% \toprule
+% \textbf{Model} & \textbf{Pretrained} & \textbf{Stage 1} & \textbf{On-policy} & \textbf{+Anchor} & $\boldsymbol{\Delta}$ \\
+% \midrule
+% Llama-3.2-1B       &7.8 & 45.5 & 64.6 & \cellcolor{green!20}\textbf{73.6} & +65.8 \\
+% QwenCoder-2.5-1.5B & 40.6 & 77.4 & 80.6 & \cellcolor{green!20}\textbf{81.5} & +40.9 \\
+% Gemma-3-4B         & 52.2 & 71.4 & 79.8 & \cellcolor{green!20}\textbf{83.1} & +30.9 \\
+% Qwen-2.5-14B       & 69.7 & 80.6 & 84.6 & \cellcolor{green!20}\textbf{85.9} & +16.2 \\
+% Qwen3-32B          & 70.4 & 84.3 & ---  & \cellcolor{green!20}\textbf{89.2} & +18.8 \\
+% \bottomrule
+% \end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.6pt}
+\renewcommand{\arraystretch}{0.88}
+\caption{模型规模上的 \texttt{VeriTune}（$\mathcal{D}_{\text{test}}$ 上的 Synth@1 \%，{\color{darkgreen}$\uparrow$}），经由正样本锚定。}
+\smallerspacecaption
+\label{tab:scaling}
+\begin{tabular}{@{}l c cc@{}}
+\toprule
+\multirow{2}{*}{\textbf{训练变体}} & \multirow{2}{*}{\textbf{Synth@1 {\color{darkgreen}$\uparrow$} (\%)}} & \multicolumn{2}{c}{\textbf{失败率 {\color{red}$\downarrow$} (\%)}} \\
+\cmidrule(lr){3-4}
+& & \textbf{语法} & \textbf{综合} \\
+\midrule
+\midrule
+\multicolumn{4}{l}{\textit{Llama-3.2-1B}} \\
+\midrule
+\rowcolor{yellow!25} 预训练                  & 7.8 & 70.7 & 21.4 \\
+\rowcolor{green!3}  + 阶段~1（离策略）       & 45.5 & 39.6 & 15.0 \\
+\rowcolor{green!7}  + 同策略（全部失败）   & 54.9 & 33.0 & 12.1 \\
+\rowcolor{green!9}  + 同策略（仅综合失败） & 57.9 & 33.6 & 8.4 \\
+\rowcolor{green!15}  + 同策略（均衡）       & 64.6 & 27.5 & 7.9 \\
+\rowcolor{green!25} + 正样本锚定         & \textbf{73.6} & \textbf{20.2} & \textbf{6.2} \\
+\midrule
+\multicolumn{4}{l}{\textit{QwenCoder-2.5-1.5B}} \\
+\midrule
+\rowcolor{yellow!25} 预训练                  & 40.6 & 32.7 & 26.7 \\
+\rowcolor{green!3}  + 阶段~1（离策略）       & 77.4 & 12.2 & 6.4 \\
+\rowcolor{green!11}  + 同策略（全部失败）   & 79.6 & 14.8 & 5.6 \\
+\rowcolor{green!10}  + 同策略（仅综合失败） & 79.4 & 16.4 & 4.2 \\
+\rowcolor{green!16}  + 同策略（均衡）       & 80.6 & 15.1 & 4.4 \\
+\rowcolor{green!25} + 正样本锚定         & \textbf{81.5} & \textbf{12.4} & \textbf{6.1} \\
+\midrule
+\multicolumn{4}{l}{\textit{Gemma-3-4B}} \\
+\midrule
+\rowcolor{yellow!25} 预训练                  & 52.2 & 32.8 & 15.0 \\
+\rowcolor{green!3}  + 阶段~1（离策略）       & 71.4 & 21.7 & 6.9 \\
+\rowcolor{green!9}  + 同策略（全部失败）   & 75.8 & 17.5 & 6.7 \\
+\rowcolor{green!4}  + 同策略（仅综合失败） & 72.2 & 23.7 & 6.1 \\
+\rowcolor{green!16}  + 同策略（均衡）       & 79.8 & 13.7 & 6.5 \\
+\rowcolor{green!25} + 正样本锚定         & \textbf{83.1} & \textbf{10.8} & \textbf{6.1} \\
+\midrule
+\multicolumn{4}{l}{\textit{Qwen-2.5-14B}} \\
+\midrule
+\rowcolor{yellow!25} 预训练                  & 69.7 & 13.1 & 17.2 \\
+\rowcolor{green!5}  + 阶段~1（离策略）       & 80.6 & 15.5 & 3.9 \\
+\rowcolor{green!14}  + 同策略（全部失败）   & 83.6 & 14.2 & 2.2 \\
+\rowcolor{green!3}  + 同策略（仅综合失败） & 79.4 & 18.4 & 2.2 \\
+\rowcolor{green!18}  + 同策略（均衡）       & 84.6 & 12.8 & 2.5 \\
+\rowcolor{green!25} + 正样本锚定         & \textbf{85.9} & \textbf{11.7} & \textbf{2.4} \\
+\midrule
+\multicolumn{4}{l}{\textit{Qwen3-32B}} \\
+\midrule
+\rowcolor{yellow!25} 预训练                  & 70.4 & 13.1 & 16.5 \\
+\rowcolor{green!5}  + 阶段~1（离策略）       & 84.3 & 12.7 & 2.9 \\
+\rowcolor{green!5}  + 同策略（全部失败）   & -- & -- & -- \\
+\rowcolor{green!5}  + 同策略（仅综合失败） & -- & -- & -- \\
+\rowcolor{green!5}  + 同策略（均衡）       & -- & -- & -- \\
+\rowcolor{green!25} + 正样本锚定         & \textbf{89.2} & \textbf{8.8} & \textbf{2.0} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{1.5pt}
+\renewcommand{\arraystretch}{0.8}
+\caption{\texttt{VeriTune} 的渐进式流水线结果。每一行都在上一阶段的基础上增加一个组件。括号内为相对预训练的百分点提升。优化方向：
+{\color{darkgreen}$\uparrow$} 越高越好；{\color{red}$\downarrow$} 越低越好。}
+\smallerspacecaption
+\label{tab:progressive}
+\begin{tabular}{@{}l*{3}{c cc}@{}}
+\toprule
+& \multicolumn{3}{c}{\textbf{QwenCoder-2.5-7B}}
+& \multicolumn{3}{c}{\textbf{Qwen-2.5-7B}}
+& \multicolumn{3}{c}{\textbf{Llama-3.1-8B}} \\
+\cmidrule(lr){2-4} \cmidrule(lr){5-7} \cmidrule(lr){8-10}
+& & \multicolumn{2}{c}{\textbf{失败率 {\color{red}$\downarrow$} (\%)}}
+& & \multicolumn{2}{c}{\textbf{失败率 {\color{red}$\downarrow$} (\%)}}
+& & \multicolumn{2}{c}{\textbf{失败率 {\color{red}$\downarrow$} (\%)}} \\
+\cmidrule(lr){3-4} \cmidrule(lr){6-7} \cmidrule(lr){9-10}
+\textbf{训练变体}
+& \textbf{Synth@1 {\color{darkgreen}$\uparrow$} (\%)} & \textbf{语法} & \textbf{综合}
+& \textbf{Synth@1 {\color{darkgreen}$\uparrow$} (\%)} & \textbf{语法} & \textbf{综合}
+& \textbf{Synth@1 {\color{darkgreen}$\uparrow$} (\%)} & \textbf{语法} & \textbf{综合} \\
+\midrule
+\rowcolor{gray!15} 预训练
+  & 77.5 & 18.6 & 3.9
+  & 60.1 & 14.8 & 25.0
+  & 16.9 & 42.8 & 40.4 \\
+KTO（离策略）
+  & 89.0 & 6.5 & 4.4
+  & 80.8 & 12.3 & 6.9
+  & 72.5 & 11.4 & 16.1 \\
+\midrule
++ 同策略（全部失败）
+  & 90.5 & 6.2 & 3.3
+  & 82.4 & 14.9 & 2.7
+  & 73.5 & 15.7 & 10.6 \\
++ 同策略（仅综合失败）
+  & 86.9 & 10.6 & 2.6
+  & 80.2 & 17.2 & 2.7
+  & 74.1 & 22.4 & 3.5 \\
++ 同策略（语法/综合均衡）
+  & 93.3 & 2.9 & 3.8
+  & 87.2 & 9.5 & 3.3
+  & 74.8 & 17.2 & 8.0 \\
++ 正样本锚定
+  & 94.2 & 2.3 & 3.4
+  & 88.1 & 8.8 & 3.1
+  & 75.1 & 15.7 & 11.1 \\
+\midrule
++ 跨模型（预防性注入）
+  & 94.9 & 2.0 & 3.1
+  & 90.4 & 6.8 & 2.8
+  & 78.7 & 11.3 & 10.0 \\
+\rowcolor{green!35} \textbf{+ 跨模型（成功迁移）}
+  & \textbf{96.0} & \textbf{2.5} & \textbf{1.6}
+  & \textbf{94.1} & \textbf{3.0} & \textbf{3.0}
+  & \textbf{85.9} & \textbf{11.4} & \textbf{2.7} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+
+表~\ref{tab:main_results} 在 7,900 个样本的测试集上把 \texttt{VeriTune} 与 RTL 专用模型进行比较。QwenCoder-2.5-7B 达到 96.0\% 的 Synth@1，
+优于所有基于 SFT 的方法与基于 RL 的方法。值得注意的是，\texttt{VeriTune} 优于仅在
+可综合 Verilog 上训练的 VeriThoughts（56.0\%），这表明对不可综合样本施加惩罚
+胜过把它们过滤掉。
+
+PPA-RTL 则从相反方向揭示了同一差距。综合后指标
+只对已经可综合的设计存在，因此一个综合失败的设计
+不会产生任何 PPA 指标。RTL-PPA 的最优变体只达到 64.3\% 的 Synth@1，这说明
+可综合性是 PPA 优化的前提，而不是其附带结果。
+请注意，我们的流水线应用于
+指令微调模型而非 RTL 专用模型，因而分离出了偏好对齐本身的效果。
+
+
+
+
+\begin{figure}[t]
+    \centering
+\includegraphics[width=0.975\linewidth]{figures/bench_progression_name.pdf}
+    \smallerspacecaption
+    \caption{\texttt{VeriTune}（Qwen-2.5-7B）在
+VerilogEval~\cite{liu2023verilogeval} 与 RTLLM~\cite{lu2024rtllm} 上的 Synth@1 与既有工作的对比。}
+    \label{fig:progressive_benchmarks}
+\end{figure}
+
+
+表~\ref{tab:progressive} 给出渐进式结果，每一行都在前一配置的基础上增加一个
+组件。离策略 KTO（阶段~1）带来
+最大的单项增益（Llama 最多 +55.6
+个百分点），因为它把综合意识引入基座模型。带均衡负样本的同策略挖掘带来第二大增益
+（最多 +6.4），证实模型自身的失败能够提供有效监督
+（解决方案~\circled{1}）；正样本锚定在此基础上带来稳定增益
+（解决方案~\circled{2}）。跨模型预防性注入最多贡献 +3.6
+（解决方案~\circled{3}），而成功迁移取得最佳结果：96.0\%、
+94.1\% 与 85.9\%。这些增益
+也外推到标准基准上（图~\ref{fig:progressive_benchmarks}）：VerilogEval~\cite{liu2023verilogeval}
+从 86.5\% 提升到 98.7\%，RTLLM~\cite{lu2024rtllm} 从 76.5\% 提升到 95.0\%，优于所有既有工作。增益在模型规模上同样成立：\texttt{VeriTune} 提升了 1B 到 32B 参数模型的可综合性
+（表~\ref{tab:scaling}），起点越弱增益越大，且全程使用相同的数据划分。
+
+
+
+\subsection{为何需要偏好对齐？}
+\label{sec:sft_vs_kto}
+
+一个关键问题是：仅在可综合 RTL 上做 SFT 能否达到偏好对齐的效果。表~\ref{tab:sft_vs_kto} 在相同超参数下，于 Qwen-2.5-7B 上比较了四种替代方案。
+结果表明，在 5K 个可综合样本上做 SFT 虽降低了
+语法错误（14.8\% 降至 12.3\%），却提高了综合失败率（25.0\% 升至 34.6\%），
+反而低于预训练基线。
+这证实仅有正样本并不足够。
+没有负样本，模型会产生流畅
+但结构上有缺陷的 Verilog。把样本量翻倍到 10K 可达到 74.2\% Synth@1，仍不及
+KTO 以一半正样本取得的 80.7\%，这证实“学会规避什么”与
+“学会生成什么”同样重要。
+%The gain comes from the objective, not the negatives alone. 
+在
+\emph{同一}数据上做似然降低训练达到 70.5\% Synth@1，说明负样本确有帮助，但
+比 KTO 低十个点，且语法失败率高得多（22.3\% 对 12.7\%）。最后，GRPO
+把同一判定器用作可验证奖励（每步 $K{=}4$），达到 75.3\%，
+但每一步都需要生成与综合；而 \texttt{VeriTune} 完全离线地超过了它。
+
+
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{0.8}
+\caption{Qwen-2.5-7B 上 SFT 与 KTO 的对比。{\color{darkgreen}$+$}：
+可综合，{\color{red}$-$}：不可综合。}
+\smallerspacecaption
+\label{tab:sft_vs_kto}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+& & \textbf{Synth@1} & \multicolumn{2}{c}{\textbf{失败率} {\color{red}$\downarrow$} \textbf{(\%)}} \\
+\cmidrule(l){4-5}
+\textbf{方法} & \textbf{数据} & {\color{darkgreen}$\uparrow$}\textbf{(\%)} & \textbf{语法} & \textbf{综合} \\
+\midrule
+\rowcolor{yellow!25} 预训练 & --- & 60.1 & 14.8 & 25.0 \\
+\midrule
+SFT & 5K$^{\color{darkgreen}+}$ & 53.0 & 12.3 & 34.6 \\
+SFT & 10K$^{\color{darkgreen}+}$ & 74.2 & 12.1 & 13.1 \\
+SFT+UL & 5K$^{\color{darkgreen}+}$+5K$^{\color{red}-}$ & 70.5 & 22.3 &7.1 \\
+GRPO~\cite{shao2024deepseekmath} & 5K$^{\color{darkgreen}+}$+5K$^{\color{red}-}$ & 75.3 & 10.1 & 14.5 \\
+\rowcolor{green!20} \textbf{KTO（阶段~1）} & 5K$^{\color{darkgreen}+}$+5K$^{\color{red}-}$ & \textbf{80.7} & 12.7 &6.5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+
+
+\subsection{为何用同策略而非离策略负样本？}
+\label{sec:onpolicy_vs_offpolicy}
+在确立负向监督的重要性之后，我们接着考察
+负样本的\textit{来源}是否重要。我们把从模型自身失败中
+挖掘的同策略负样本，与从既有数据中采样的离策略负样本进行比较。
+两种策略都从挖掘集 $\mathcal{D}_{\text{mine}}$ 中抽取，从而分离出数据来源的影响。对离策略而言，我们同时评估了随机采样（未整理的正负混合）与按同策略失败比例匹配的整理后分布。
+
+
+表~\ref{tab:onpolicy_offpolicy} 的结果给出三点发现。\textbf{第一}，\textit{随机离策略
+增广带来的收益可忽略}，相对阶段~1 基线（80.8\%）仅提升 0.3 到 0.8 个百分点。
+\textbf{第二}，\textit{整理后的离策略负样本甚至可能使性能下降}：当所选的离策略样本刻意镜像 $\pi_1$ 的失败
+分布时，Synth@1 降至 77.5\%。此时模型学到的是规避它根本不会产生的模式，
+而它的真实盲点仍未被触及（挑战~\circled{1}）。
+\textbf{第三}，\textit{同策略难负样本提供了强监督}：在相同数据量下取得 87.2\%，
+而整理后的离策略只有 78.6\%。配合均衡与锚定（解决方案~\circled{2}），同策略达到 88.1\%，综合失败率为 3.1\%。
+
+
+
+\begin{table}[t!]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{1.0pt}
+\renewcommand{\arraystretch}{1.0}
+\caption{Qwen-2.5-7B 上同策略与离策略增广的对比。}
+%higher{\color{darkgreen}$\uparrow$}/lower{\color{red}$\downarrow$} is better.}
+\smallerspacecaption
+\label{tab:onpolicy_offpolicy}
+\begin{tabular}{@{}lccccccccccc@{}}
+\toprule
+& \textbf{基线} & \multicolumn{3}{c}{\textbf{混合}}
+& \multicolumn{2}{c}{\textbf{仅综合}} & \multicolumn{2}{c}{\textbf{全失败}}
+& \multicolumn{2}{c}{\textbf{均衡}} & \textbf{+锚定} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}
+& $\pi_1$ & 离 & 离 & 离 & 离 & 同 & 离 & 同 & 离 & 同 & 同 \\
+\textit{增广规模} & \textit{---} & \textit{530} & \textit{1{,}030} & \textit{1{,}530}
+& \textit{530} & \textit{530} & \textit{1{,}530} & \textit{1{,}530}
+& \textit{1{,}030} & \textit{1{,}030} & \textit{1{,}530} \\
+\midrule
+Synth@1 {\color{darkgreen}$\uparrow$}
+ & \cellcolor{yellow!25}80.8 & 80.5 & 81.1 & 81.6 & 79.9 & 80.2 & 77.5 & 82.4
+ & 78.6 & 87.2 & \cellcolor{green!20}\textbf{88.1} \\
+语法 {\color{red}$\downarrow$}
+ & \cellcolor{yellow!25}12.2 & 12.0 & 11.4 & 11.2 & 13.2 & 17.2 & 16.0 & 14.9
+ & 14.8 & \phantom{0}9.5 & \cellcolor{green!20}\phantom{0}\textbf{8.8} \\
+综合失败 {\color{red}$\downarrow$}
+ & \cellcolor{yellow!25}\phantom{0}6.8 & \phantom{0}7.5 & \phantom{0}7.5 & \phantom{0}7.2
+ & \phantom{0}6.8 & \phantom{0}2.7 & \phantom{0}6.5 & \phantom{0}2.6
+ & \phantom{0}6.6 & \phantom{0}3.3 & \cellcolor{green!20}\phantom{0}\textbf{3.1} \\
+\bottomrule
+\end{tabular}
+
+\vspace{5pt}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{0.75}
+\caption{VerilogEval 上的 Func@1（\%）。} %{\color{darkgreen}$\uparrow$} higher is better.}
+\smallerspacecaption
+% \smallerspacecaption
+\label{tab:functional}
+\begin{tabular}{@{}lc@{}}
+\toprule
+\textbf{模型 / 配置} & \textbf{Func@1{\color{darkgreen}$\uparrow$} (\%)} \\
+\midrule
+\rowcolor{gray!15} RTLCoder-7B & 36.7 \\
+\rowcolor{gray!15} VeriThoughts-14B & 43.7 \\
+\rowcolor{gray!15} VeriReason-7B & 47.9 \\
+\midrule
+\rowcolor{yellow!25} Qwen-2.5-7B（预训练） & 25.6 \\
+\midrule
+阶段~1（$\pi_1$） & \cellcolor{green!8}37.8\\
++ 同策略（均衡 + 锚定） & \cellcolor{green!35}\textbf{46.2} \\
++ 跨模型（预防） & \cellcolor{green!13}41.7 \\
++ 跨模型（成功迁移） & \cellcolor{green!20}43.6 \\
+\bottomrule
+\end{tabular}
+
+\end{table}
+
+\subsection{训练稳定性}
+\label{sec:stability}
+
+在挖掘出同策略负样本（$\mathcal{D}_{\text{on}}$）之后，一个自然的问题是：
+应当从 $\pi_1$ 继续训练，还是从基座模型 $\pi_0$ 重新训练。
+从 $\pi_1$ 继续训练有生成坍缩的风险（挑战~\circled{4}）。在 Qwen-2.5-7B 于 $\mathcal{D}_{\text{test}}$ 上随机抽取的 250 个样本中，继续训练的输出里
+只有 4.0\% 包含有效的模块声明，而
+$\pi_1$ 为 96.8\%、\texttt{VeriTune} 为 100.0\%（图~\ref{fig:collapse}a）；功能代码 token 的中位数
+也从 29 降为 0。
+图~\ref{fig:collapse}b 显示坍缩遍及所有复杂度层级：无论参考代码长度如何，功能代码行数（LOC）都接近于零。
+相反，从 $\pi_0$ 重新训练可恢复完整性，功能 token 的中位数回到 28，
+且全部 250 个输出均有效。
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.95\linewidth]{figures/collapse_2panel_v5_small.pdf}
+    \smallerspacecaption
+    \caption{从 $\pi_1$ 继续微调导致的生成坍缩。(a)~有效
+模块声明降至 4.0\%。(b)~在所有复杂度上，功能代码行数（LOC）都降为零。}
+    \label{fig:collapse}
+    \end{figure}
+
+
+
+\subsection{功能正确性}
+\label{sec:functional}
+
+
+\texttt{VeriTune} 使用综合引擎的反馈进行训练。
+% takes its training signal from the synthesis engine. 
+我们在
+VerilogEval~\cite{liu2023verilogeval} 上评测功能通过率（Func@1），以检验优化
+可综合性是否会牺牲功能正确性，或是否会出现退化 RTL（满足判定器却未实现规格）。
+如表~\ref{tab:functional} 所示，Func@1 始终高于其预训练基线（25.6\%），在同策略对齐后达到峰值 46.2\%，跨模型迁移后为 43.6\%。
+尽管未接受任何功能监督，\texttt{VeriTune} 仍优于 RTLCoder-7B（36.7\%）与规模更大的 VeriThoughts-14B（43.7\%）。
+VeriReason 的功能正确率略高，但 \texttt{VeriTune} 的可综合性更高（Synth@1 为 94.1\% 对 81.4\%，表~\ref{tab:main_results}）。
+图~\ref{fig:collapse}b 同样排除了退化：在所有复杂度上，生成的功能代码 LOC 都与参考 LOC 同步变化。
+这证实综合对齐与功能正确性是
+互补而非相互竞争的目标。
+

@@ -1,0 +1,691 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage{booktabs}
+\usepackage{bm}
+\usepackage{listings}
+\lstdefinestyle{shell}{
+  language=bash,
+  basicstyle=\ttfamily\footnotesize,
+  backgroundcolor=\color{black!5},
+  frame=single,
+  rulecolor=\color{black!15},
+  keywordstyle=\color{blue!55!black}\bfseries,
+  commentstyle=\color{green!40!black}\itshape,
+  stringstyle=\color{purple!70!black},
+  showstringspaces=false,
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  xleftmargin=6pt, xrightmargin=6pt,
+  aboveskip=8pt, belowskip=4pt,
+}
+\usepackage{url}
+\urlstyle{same}
+\Urlmuskip=0mu
+\usepackage[hidelinks]{hyperref}
+\usepackage{eso-pic}
+\def\UrlBreaks{\do\/\do\.\do\-\do\_\do\?\do\&\do\=\do\%\do\#\do\:}
+
+\begin{document}
+
+\title{Not All Dot Products Are Equal: The Hidden MMA Arithmetic Design Space Drives Cross-Architecture LLM Inference Gaps
+}
+
+\author{\IEEEauthorblockN{Jongyeop Kim\IEEEauthorrefmark{1},
+Chaeyeon Kim\IEEEauthorrefmark{2},
+and Jeongwoo Park\IEEEauthorrefmark{1}\IEEEauthorrefmark{3}}
+\IEEEauthorblockA{\IEEEauthorrefmark{1}\textit{Department of Electrical and Computer Engineering, Sungkyunkwan University}, Suwon, South Korea\\
+\IEEEauthorrefmark{2}\textit{Department of Electrical Engineering, Sookmyung Women's University}, Seoul, South Korea\\
+\IEEEauthorrefmark{3}Corresponding Author}
+\{jondyp03, jeffjw\}@skku.edu, daisha@sookmyung.ac.kr
+}
+\AddToShipoutPictureFG*{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr(\paperwidth-\textwidth)/2\relax},\LenToUnit{0.3in}){\parbox[b]{\textwidth}{\scriptsize
+\copyright~2026 IEEE. Personal use of this material is permitted. Permission from IEEE must be obtained for all other uses, in any current or future media, including reprinting/republishing this material for advertising or promotional purposes, creating new collective works, for resale or redistribution to servers or lists, or reuse of any copyrighted component of this work in other works.\\[1pt]
+This is the accepted version of: J. Kim, C. Kim, and J. Park, ``Not All Dot Products Are Equal: The Hidden MMA Arithmetic Design Space Drives Cross-Architecture LLM Inference Gaps,'' in \emph{2026 59th IEEE/ACM International Symposium on Microarchitecture (MICRO)}, 2026, pp.~32--47, doi: \href{https://doi.org/10.1109/MICRO67795.2026.00019}{10.1109/MICRO67795.2026.00019}.}}}}
+\maketitle
+
+\begin{abstract}
+The same large language model (LLM), quantized to the same Microscaling (MX) floating-point format, produces different inference results on NVIDIA Hopper and Blackwell GPUs. Using cross-architecture emulation, we demonstrate that the matrix multiply-accumulate (MMA) accumulation microarchitecture alone---all left as implementation-defined in the Open Compute Project (OCP) MX specification---is the sole source of these deterministic inference score discrepancies. Emulated MMA configurations on different physical GPUs produce bit-exact log-probabilities matching native execution across all evaluated LLM benchmarks. Low-precision inference results are therefore not reproducible across GPU platforms unless the MMA accumulation microarchitecture is specified.
+To isolate and characterize this effect, we construct a bit-accurate MMA emulation framework that reproduces the internal accumulation arithmetic of commercial MMA units on CUDA cores and integrates directly into the vLLM inference pipeline, enabling end-to-end evaluation of both language and vision-language models under arbitrary accumulation configurations. A sweep of the accumulation design space across FP8, MXFP4, and NVFP4 formats reveals that the model's iso-accuracy threshold lies well below commercially deployed precision levels. Hardware synthesis confirms that Pareto-optimal configurations within the iso-accuracy region yield 18.6--20.4\% lower area and 16.3--16.7\% lower energy relative to commercially deployed configurations. These results provide empirical grounds for standardizing MMA accumulation semantics in the OCP MX specification and offer concrete design-point targets for future low-precision MMA implementations.
+We release the emulation framework and evaluation infrastructure as open
+source\footnote{\url{https://github.com/IDSLab-SKKU/NADPE}} to enable
+reproducible cross-platform inference evaluation.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Cross-architecture reproducibility, design space exploration, low-precision LLM inference, matrix multiply-accumulate (MMA).
+\end{IEEEkeywords}
+
+\section{Introduction}
+Matrix multiply-accumulate (MMA) units, such as NVIDIA Tensor Cores and AMD Matrix Cores, are the fundamental compute primitive for large language model (LLM) inference on modern GPUs~\cite{vaswani2017attention,jouppi2023tpuv4}. As LLM serving demands continue to grow, hardware vendors have progressively narrowed the numerical precision of these units~\cite{wan2024efficient_llm_survey}, from FP16 through BF16 and FP8 to the Microscaling (MX) family of 4-bit formats~\cite{dettmers2022llmint8,liu2023llmfp4}. The Open Compute Project (OCP) MX specification~\cite{ocp-mx-spec} standardizes this precision scaling as an open vendor-neutral standard, defining a family of block-scaled data formats by hardware and software vendors.
+
+The OCP MX specification, however, defines only the storage formats and the mathematical semantics of its floating-point dot-product operations; it explicitly leaves the internal precision and evaluation order of these operations as ``implementation-defined''~\cite{ocp-mx-spec}. This flexibility allows vendors freedom of microarchitectural implementation of dot-products, but it also introduces an invisible axis of hardware variation: the same model, quantized to the same MX format, can produce numerically different results across platforms depending on how each vendor implements the internal accumulation arithmetic.
+
+This arithmetic divergence has already surfaced in practice. DeepSeek-V3~\cite{deepseek-v3} reported that the constrained accumulation precision of FP8 Tensor Cores on the Hopper architecture caused training instability at scale, requiring periodic promotion of partial sums to higher-precision CUDA cores. In the inference domain, SageAttention2~\cite{sageattention2} identified accumulation precision limitations in FP8 attention kernels and proposed kernel-level mitigations to reduce the numerical error. These observations confirm that the precision of accumulating successive partial dot-product results measurably affects LLM computation, yet its impact has been addressed only through case-specific software mitigation. The impact of precision \textit{within} the dot product remains unexamined, limited to the semantics provided by the hardware.
+
+No prior work has systematically varied the internal arithmetic configuration as an independent design variable and measured its end-to-end impact on LLM inference accuracy. We address this gap by constructing a GPU-accelerated MMA emulation framework that reproduces, at bit-level accuracy, the internal accumulation algorithms of commercial MMA units. Integrated into the vLLM~\cite{vllm} inference framework, the emulation kernel enables controlled sweeps of accumulation precision and internal dot-product parameters across full LLM workloads. We further extend this accuracy analysis with hardware synthesis to co-evaluate the power, performance, and area (PPA) cost of each MMA microarchitecture.
+
+Applying this framework to low-precision LLM inference yields two principal findings. First, cross-architecture emulation shows that deterministic inference score discrepancies between Hopper and Blackwell GPUs originate entirely from the MMA accumulation configuration---with all other software and microarchitectural variables controlled (\S\ref{subsec:cross_arch}): emulated configurations reproduce bit-exact BF16 log-probabilities of native execution across all benchmarks. Second, a sweep of the accumulation design space across FP8 and FP4 formats, covering both the OCP-standard MXFP4 and NVIDIA's NVFP4~\cite{nvidia-block-scaling}, reveals configurations that match the inference accuracy of existing commercial implementations at substantially lower area and power, identifying Pareto-optimal design points in the accuracy-PPA trade-off.
+
+In summary, this paper presents the following contributions:
+\begin{itemize}
+\item Cross-architecture emulation showing that MMA accumulation configuration
+is the sole source of Hopper-vs-Blackwell inference divergence, confirmed by
+bit-exact log-probability match across all benchmarks.
+\item A GPU-accelerated, bit-accurate MMA emulation framework integrated with
+vLLM for end-to-end LLM evaluation under arbitrary accumulation configurations.
+\item A systematic accuracy--PPA characterization of the MMA design space for
+FP8, MXFP4, and NVFP4, identifying Pareto-optimal configurations at
+16.3--16.7\% lower energy than commercially deployed alternatives and
+previously overlooked accumulation parameters that strongly affect inference
+accuracy at comparable energy budgets.
+\end{itemize}
+
+\section{Background and Motivation}
+
+\subsection{Low-Precision Floating Point Formats and the OCP MX Specification}
+
+AI accelerators have progressively adopted narrower floating-point numerical formats for matrix arithmetic, from FP16 (NVIDIA Volta~\cite{nvidia-volta}) through BF16 (Ampere~\cite{nvidia-ampere}) and FP8 (Hopper~\cite{nvidia-hopper}, AMD CDNA3~\cite{amd-cdna3}) to 4-bit formats. The 4-bit family includes the Microscaling (MX) family (Blackwell~\cite{nvidia-blackwell,nvidia-rtx-blackwell}, CDNA4~\cite{amd-cdna4}) and NVIDIA's NVFP4~\cite{nvidia-block-scaling} (Blackwell). The MX family encompasses precisions ranging from eight bits (MXFP8) down to four bits (MXFP4), each combining low-precision elements with a shared block scale factor. These formats are defined by the OCP MX specification~\cite{ocp-mx-spec}, a vendor-neutral standard developed by companies including AMD, Arm, Intel, Meta, Microsoft, NVIDIA, and Qualcomm.
+
+The OCP MX specification~\cite{ocp-mx-spec} defines both the storage formats and two arithmetic operations: \textit{Dot} and \textit{DotGeneral}. An MX block consists of $k{=}32$ low-precision elements (FP8, FP6, FP4, or INT8) that share a single E8M0 power-of-two scale factor, enabling a wider effective dynamic range than the element precision alone would permit.
+The \textit{Dot} operation \eqref{eq:dot} computes the scaled inner product of a single pair of MX blocks:
+\begin{equation}
+\label{eq:dot}
+    \textit{Dot}(\mathbf{A}, \mathbf{B})
+  = X^{(\mathbf{A})} \cdot X^{(\mathbf{B})}
+    \sum_{i=1}^{k} P_i^{(\mathbf{A})} \times P_i^{(\mathbf{B})}
+\end{equation}
+where $X^{(\mathbf{A})}$ and $X^{(\mathbf{B})}$ are the E8M0 shared scale factors of MX blocks $\mathbf{A}$ and $\mathbf{B}$, and $P_i^{(\mathbf{A})}$ and $P_i^{(\mathbf{B})}$ are their respective $i$-th low-precision elements.
+\textit{DotGeneral}~\eqref{eq:dotgeneral} extends this to longer vectors by accumulating \textit{Dot} results across $n$ block pairs:
+\begin{equation}
+\label{eq:dotgeneral}
+    \textit{DotGeneral}(\mathbf{A}, \mathbf{B})
+  = \sum_{j=1}^{n} \textit{Dot}(\mathbf{A}_j, \mathbf{B}_j)
+\end{equation}
+The specification defines the minimum mathematical semantics that any compliant implementation must satisfy for both operations.
+NVFP4~\cite{nvidia-block-scaling} shares the E2M1 element type of MXFP4 but differs in three respects: its scale factors use UE4M3 rather than E8M0, its per-group size is $k{=}16$ instead of 32, and it introduces a per-tensor FP32 alpha scale. Both MXFP4 and NVFP4 use the same \textit{Dot} and \textit{DotGeneral} semantics defined above.
+
+However, the specification leaves the implementation of these operations open. For the \textit{Dot} operation, it states that ``the internal precision of the dot product and order of operations is implementation-defined''~\cite{ocp-mx-spec}; for \textit{DotGeneral}, it similarly does not prescribe the type, precision, or evaluation order of the intermediate accumulation. In effect, the specification constrains the mathematical definition of each operation but not its arithmetic implementation.
+
+This paper distinguishes between two levels of arithmetic precision defined by the OCP MX specification.
+\textit{Dot-level precision} refers to the precision within a single Dot operation \eqref{eq:dot}---the $K$ element-wise multiplications and their fixed-point summation, governed by the fractional bitwidth $F$ (and $G$ for GDFS).
+\textit{DotGeneral-level precision} refers to the precision of accumulating successive Dot results across block pairs \eqref{eq:dotgeneral}---specifically, how the running accumulator $C$ is integrated with each Dot result. This distinction is critical because the two levels differ in their software visibility. DotGeneral-level precision can be mitigated in software, as the cross-block accumulation loop is visible to the programmer. However, Dot-level precision is hardware-internal and cannot be corrected without changing the underlying implementation. For example, both SageAttention2~\cite{sageattention2} and DeepSeek-V3~\cite{deepseek-v3} address DotGeneral-level error, but neither can modify the Dot-level precision that determines the precision of each individual block-pair result.
+
+This ambiguity has already been recognized in the community. Prior work~\cite{samson2024fpl} notes that the standard leaves internal accumulation precision as implementation-defined, and proposes arithmetic design choices to address these underspecified parameters in an FPGA context. Such flexibility may have been necessary to accommodate vendors with fundamentally different dot-product implementations~\cite{amd-cdna3, amd-cdna4, google_tpuv5p, jouppi2023tpuv4, intel_gaudi}; however, it also implies that the same model, quantized to the same MX format, can produce different numerical results across platforms, with its impact on overall inference accuracy understudied.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig1.pdf}
+\caption{Block diagrams of the three MMA accumulation algorithms: (a) FDA, (b) CoFDA, and (c) GDFS.}
+\label{fig:MMA_algorithm_diagram}
+\end{figure}
+
+\subsection{MMA Arithmetic Design Space}
+
+\label{subsec:mma_arithmetic}
+Recent work~\cite{mma-sim} has revealed that GPU matrix multiply-accumulate (MMA) units employ distinct internal arithmetic configurations whose parameters vary across architectures and generations, verified with general matrix multiplication (GEMM) kernel-level simulations. Even within a single vendor, the choice of algorithm and accumulation precision can differ between GPU generations for the same data format. For example, NVIDIA's FP8 instructions use different algorithms on Ada Lovelace and Hopper, and different accumulation precisions on Hopper and Blackwell.
+Across vendors, further variation exists between NVIDIA Tensor Cores and AMD Matrix Cores. This design space is already being navigated differently by commercial hardware across vendors and generations.
+
+Among the identified algorithms, Fused-Dot-Add (FDA)~\cite{mma-sim} serves as the building block for most NVIDIA Tensor Core instructions. As illustrated in Figure~\ref{fig:MMA_algorithm_diagram}(a), FDA first computes $K$ element-wise products from two low-precision input vectors, where each product is formed by multiplying the mantissas and summing the exponents. These $K$ partial products, along with the accumulator $C$, are then aligned to the maximum exponent and truncated to $F$ fractional bits using round-to-zero (RZ). The aligned values are accumulated into a single result using fixed-point arithmetic and normalized to FP32. The parameter $F$ controls the number of fractional bits preserved during the alignment stage and directly determines the accumulation precision of the operation.
+
+FDA is further extended into two variants: Chain-of-FDA (CoFDA), which chains multiple FDA operations over chunks of size $CS$, and Group-Dot-Fused-Summation (GDFS), which supports block-scaled formats such as MXFP4 and NVFP4. As shown in Figure~\ref{fig:MMA_algorithm_diagram}(b), CoFDA partitions $K$ operands into $\lceil K/CS \rceil$ chunks and sequentially applies FDA to each chunk; when $CS{=}K$, this reduces to single-pass FDA. Figure~\ref{fig:MMA_algorithm_diagram}(c) illustrates GDFS, which is parameterized by the group size $GS$ and two independent precision parameters. $G$~bit controls the intra-group dot product within each group of $GS$ elements, and $F$~bit controls the inter-group accumulation together with the accumulator $C$. Table~\ref{tab:mma_params} summarizes the algorithm and accumulation parameters used by each GPU architecture for FP8, MXFP4, and NVFP4 instructions.
+
+Among commercially deployed architectures, the integration of $C$ with Dot results falls into one of two categories. In \textit{C-fused} accumulation (adopted in NVIDIA hardware), the accumulator $C$ participates in the reduced-precision fixed-point datapath alongside the $K$ products. $C$ is aligned to the same maximum exponent and truncated to $F$ fractional bits, coupling Dot-level and DotGeneral-level precision into a single parameter. In \textit{C-decoupled} accumulation (adopted in AMD hardware~\cite{amd-cdna3}), the accumulator $C$ is excluded from the reduced-precision datapath. The $K$ products are first aligned and summed at $F$ fractional bits. The resulting Dot sum is then combined with $C$ via a second fixed-point alignment stage at wider precision before normalization to FP32, decoupling $F$ from DotGeneral-level precision.
+
+\begin{table}[t]
+\centering
+\caption{MMA arithmetic design space parameters across GPU architectures.}
+\label{tab:mma_params}
+\small
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+Architecture & Format & Algorithm & $G$ bits & $F$ bits & $CS$ & $GS$ & C-fused\\
+\midrule
+Ada Lovelace~\cite{nvidia-ada}  & FP8   & CoFDA & N/A & 13 & 16 & N/A & Yes \\
+Hopper~\cite{nvidia-hopper}        & FP8   & FDA   & N/A & 13 & 32 & N/A & Yes \\
+Blackwell~\cite{nvidia-blackwell,nvidia-rtx-blackwell} & FP8   & FDA   & N/A & 25 & 32 & N/A & Yes \\
+Blackwell~\cite{nvidia-blackwell,nvidia-rtx-blackwell} & MXFP4 & GDFS  &  6 &  35 & N/A & 16 & Yes \\
+Blackwell~\cite{nvidia-blackwell,nvidia-rtx-blackwell} & NVFP4 & GDFS  &  6 &  35 & N/A & 16 & Yes \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Gaps in Prior Evaluation}
+Despite the diversity of internal MMA arithmetic documented in \S\ref{subsec:mma_arithmetic}, prior evaluations~\cite{mx+,shared_mx} of low-precision formats have consistently overlooked its impact on model accuracy. These works adopt \textit{pseudo quantization}, in which weights and activations are quantized to the target format but cast back to higher-precision formats such as FP32 or BF16 for the actual dot-product computation. For example, Rouhani et al.~\cite{shared_mx} evaluate their block data formats using a custom CUDA library that emulates the target data formats, and Lee et al.~\cite{mx+} similarly build on the MX PyTorch emulation library~\cite{mx_lib} for their accuracy evaluation. In both cases, the dot-product computation itself is carried out in higher-precision arithmetic, capturing format-level representation error but not the internal accumulation arithmetic.
+Recent post-training quantization (PTQ) methods for MX formats~\cite{kancharla2024ptq_mx} similarly focus on format-level effects without modeling internal MMA arithmetic.
+
+The omission of internal accumulation arithmetic also inflates the apparent hardware cost of floating-point dot-product units in comparisons against their integer counterparts. Van Baalen et al.~\cite{fp8_vs_int8} compare the gate count of FP8 and INT8 multiply-accumulate units and conclude that FP8-E4M3 requires 53\% more gates than INT8 with FP16 accumulation and 183\% more with FP32 accumulation. However, their analysis evaluates Kulisch fixed-point~\cite{kulisch2013computer}, FP16, and FP32 accumulators at their full specified precision, none of which reflect the reduced accumulation precision that commercial implementations actually employ. As shown in Table~\ref{tab:mma_params}, commercial GPU implementations already employ reduced accumulation precision, with fractional bitwidths as low as $F{=}13$ for FP8 on Ada Lovelace and Hopper. This is 10 bits narrower than the 23-bit mantissa of full FP32, yet the operation is still reported as ``FP32 accumulation''.
+
+Consequently, no prior work has systematically varied the internal accumulation precision as an independent design variable and measured its end-to-end impact on LLM inference accuracy. This is largely because accurately reproducing internal accumulation behavior requires modifying the matrix-multiplication datapath itself, which is deeply embedded in the already well-engineered and complex general matrix-multiplication logic of modern accelerators. We address this challenge by constructing an MMA emulation framework that reproduces, at bit-level accuracy, the internal accumulation algorithms reverse-engineered by prior work~\cite{mma-sim}. The framework enables controlled sweeps of algorithm type, accumulation precision, and chunk and group size across LLMs and benchmarks. We further extend this accuracy analysis with hardware synthesis to co-evaluate the power, performance, and area (PPA) implications of each accumulation configuration, identifying Pareto-optimal design points in the accuracy-hardware cost design space. \S\ref{sec:methodology} presents the proposed MMA emulation framework and the implementation methodology in detail.
+
+\newcommand{\cmark}{\textcolor{green!70!black}{$\bm{\checkmark}$}}
+\newcommand{\xmark}{--}
+
+\section{MMA Emulation Framework}
+\label{sec:methodology}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/fig2.pdf}
+    \caption{Overview of the MMA emulation framework. The configurable kernel replaces vLLM's native tensor core GEMM calls and is validated against native outputs on Ada, Hopper, and Blackwell.}
+    \label{fig:framework_overview}
+\end{figure}
+
+Figure~\ref{fig:framework_overview} presents an overview of our MMA emulation framework. This section describes its kernel design (\S\ref{subsec:kernel}), integration with the vLLM~\cite{vllm} inference pipeline (\S\ref{subsec:vllm}), and validation against native hardware and comparison with prior tools (\S\ref{subsec:validation}).
+
+\subsection{Configurable MMA Kernel Design}
+\label{subsec:kernel}
+
+\begin{table}[t]
+    \centering
+    \caption{Configurable parameters of the emulation
+    kernel.}
+    \label{tab:kernel_params}
+    \resizebox{\columnwidth}{!}{
+    \begin{tabular}{l l l}
+        \toprule
+        \textbf{Parameter} & \textbf{Options} & \textbf{Algorithm} \\
+        \midrule
+        Input format        & \makecell[l]{FP8-E4M3, MXFP4-E2M1, \\ NVFP4-E2M1} & All \\
+        \midrule
+        MMA algorithm       & FDA, CoFDA, GDFS & --- \\
+        \midrule
+        Accumulation precision ($F$,$G$) & Any integer value & All \\
+        \midrule
+        Chunk size ($CS$)    & Power-of-two & CoFDA \\
+        \midrule
+        Group size ($GS$)    & Power-of-two & GDFS \\
+        \midrule
+        Rounding mode       & RZ & All \\
+        \midrule
+        Output format       & FP32, FP16, BF16 & All \\
+        \bottomrule
+    \end{tabular}
+    }
+\end{table}
+
+We implement a configurable MMA emulation kernel as a custom CUDA kernel library that reproduces, at bit-level accuracy, the accumulation algorithms described in \S\ref{subsec:mma_arithmetic}. Table~\ref{tab:kernel_params} summarizes the full set of configurable parameters.
+
+The emulation kernel runs on CUDA cores to maintain explicit control over every arithmetic step in the accumulation pipeline. Unlike tensor cores, which are fixed-function hardware whose internal arithmetic cannot be modified at the software level, CUDA cores enable bit-exact emulation of the target MMA behavior. This approach trades computational throughput for bit-exact fidelity; \S\ref{subsec:validation} confirms that the emulated outputs are bit-exact against native tensor core results across three GPU generations. We address the practical overhead of this trade-off in \S\ref{subsec:vllm}. The emulation targets linear-layer GEMMs---QKV projections, output projections, and feed-forward layers---where low-precision MMA configurations are deployed. Attention computation runs at BF16 by default in vLLM~\cite{dao2022flashattention,dao2023flashattention2, flashattention3} and is not replaced.
+
+\subsection{Integration with vLLM}
+\label{subsec:vllm}
+
+We integrate the emulation kernel into vLLM~\cite{vllm}, a widely adopted LLM inference framework also used by SGLang~\cite{zheng2024sglang}, replacing its native tensor core GEMM calls with no modifications to the model definition or inference logic (Figure~\ref{fig:framework_overview}). This drop-in integration enables full LLM and vision-language model (VLM) inference under arbitrary MMA configurations.
+
+Combined with lm-eval-harness~\cite{lm-eval-harness} and lmms-eval~\cite{lmms-eval}, the framework supports end-to-end benchmark evaluation. Table~\ref{tab:overhead} (top) reports practical runtimes: evaluating a single MMA configuration on LLaMA-3.1-8B-Instruct~\cite{llama3} (FP8-E4M3) with RTX PRO 6000 completes within hours on a single GPU, enabling systematic sweeps across tens of configurations.
+
+\begin{table}[t]
+    \centering
+    \caption{Evaluation of the emulation kernel. \textit{Top:} end-to-end evaluation time and slowdown vs.\ native execution. \textit{Middle:} bit-exact match validation across MMA configurations. \textit{Bottom:} single-GEMM execution time vs.\ Matlab TC v0.2~\cite{matlab_tc}.}
+    \label{tab:overhead}
+    \resizebox{\columnwidth}{!}{
+    \begin{tabular}{l c c c c}
+        \toprule
+        \multicolumn{5}{c}{\textbf{End-to-End Benchmark\textsuperscript{a}}} \\
+        \midrule
+        & \textbf{WikiText-2~\cite{wikitext}} & \textbf{ARC-E~\cite{arc}} & \textbf{PIQA~\cite{piqa}} & \textbf{WinoGrande~\cite{winogrande}} \\
+        \midrule
+        Time            & 1h\,9m & 1h\,15m & 33m & 14m \\
+        Slowdown        & $207\times$ & $165\times$ & $134\times$ & $69\times$ \\
+        \midrule
+        \addlinespace[3pt]
+        \multicolumn{5}{c}{\textbf{Bit-Exact Validation\textsuperscript{b}}} \\
+        \midrule
+        $K{\times}N$ & $8192{\times}8192$ & $8192{\times}1024$ & $8192{\times}28672$ & $28672{\times}8192$ \\
+        \midrule
+        FP8-Ada Config            & \cmark & \cmark & \cmark & \cmark \\
+        FP8-Hopper Config         & \cmark & \cmark & \cmark & \cmark \\
+        FP8-Blackwell Config      & \cmark  & \cmark & \cmark & \cmark \\
+        MXFP4-Blackwell Config    & \cmark  & \cmark & \cmark & \cmark \\
+        NVFP4-Blackwell Config    & \cmark & \cmark & \cmark & \cmark \\
+        \midrule
+        \addlinespace[3pt]
+        \multicolumn{5}{c}{\textbf{Single-GEMM Comparison\textsuperscript{c}}} \\
+        \midrule
+        $K{\times}N$ & $8192{\times}8192$ & $8192{\times}1024$ & $8192{\times}28672$ & $28672{\times}8192$ \\
+        \midrule
+        Ours\textsuperscript{a}            & 7.2\,ms & 2.4\,ms & 24.3\,ms & 25.6\,ms \\
+        MATLAB TC~\cite{matlab_tc}\textsuperscript{d} & 22.6\,s & 2.7\,s & 76.2\,s & 76.3\,s \\
+        Speedup         & $3{,}148\times$ & $1{,}136\times$ & $3{,}131\times$ & $2{,}977\times$ \\
+        \bottomrule
+        \addlinespace[2pt]
+        \multicolumn{5}{l}{\small\textsuperscript{a} Executed on RTX PRO 6000 Blackwell Workstation Edition.} \\
+        \multicolumn{5}{l}{\small\textsuperscript{b} Each entry reports bit-exact match over 10,000 independent trials.} \\
+        \multicolumn{5}{l}{\small\textsuperscript{c} Each entry reports the mean of 100 independent executions.} \\
+        \multicolumn{5}{l}{\small\textsuperscript{d} Executed on AMD Ryzen Threadripper PRO 9965WX.} \\
+    \end{tabular}
+    }
+\end{table}
+
+\subsection{Validation and Comparison with Prior Tools}
+\label{subsec:validation}
+
+We validate our MMA kernel by emulating the known MMA configurations of Ada Lovelace, Hopper, and Blackwell and comparing the GEMM outputs against native tensor core execution.
+We test on three GPU platforms: RTX 4090~\cite{nvidia-ada}, H100~\cite{nvidia-hopper}, and RTX PRO 6000~\cite{nvidia-rtx-blackwell}.
+For each platform, the emulation kernel produces per-element GEMM outputs that exactly match the native tensor core results, confirming bit-level fidelity of the emulated arithmetic configuration.
+Table~\ref{tab:overhead} (middle) reports this validation across the five MMA configurations listed in Table~\ref{tab:mma_params} on LLaMA-3.1-70B layer shapes.
+We also verify that this GEMM-level agreement propagates to end-to-end LLM inference, confirming identical perplexity and task accuracy when the emulation kernel is integrated into vLLM.
+
+\begin{table}[t]
+    \centering
+    \footnotesize
+    \caption{Comparison with prior tools for low-precision MMA emulation and evaluation.}
+    \label{tab:tool_comparison}
+    \resizebox{\columnwidth}{!}{
+    \begin{tabular}{l c c c c}
+        \toprule
+        \textbf{Feature}
+        & \textbf{\makecell{MMA\\Sim~\cite{mma-sim}}}
+        & \textbf{\makecell{MATLAB\\ TC v0.2~\cite{matlab_tc}}}
+        & \textbf{\makecell{MX\\ Library~\cite{mx_lib}}}
+        & \textbf{Ours} \\
+        \midrule
+        \makecell[l]{Bit-exact\\MMA arithmetic}
+        & \cmark & \cmark & \xmark & \cmark \\
+        \midrule
+        GPU-accelerated
+        & \xmark & \xmark & \cmark & \cmark \\
+        \midrule
+        \makecell[l]{LLM-scale\\evaluation}
+        & \xmark & \xmark & \cmark & \cmark \\
+        \midrule
+        \makecell[l]{Configurable\\parameter sweep}
+        & \xmark & \cmark & \xmark & \cmark \\
+        \midrule
+        MX format support
+        & \cmark & \xmark & \cmark & \cmark \\
+        \bottomrule
+    \end{tabular}
+    }
+\end{table}
+
+Our framework is the first to combine bit-exact Dot-level arithmetic emulation with GPU-accelerated LLM-scale evaluation under configurable arithmetic parameters (Table~\ref{tab:tool_comparison}). The Microsoft MX library~\cite{mx_lib} supports GPU-accelerated LLM inference but models only format-level quantization, capturing representation error while leaving Dot-level arithmetic effects uncharacterized; it cannot reproduce the cross-architecture inference divergence studied in \S\ref{subsec:cross_arch}. The emulation kernel incurs a 69--207$\times$ slowdown relative to native tensor core execution (Table~\ref{tab:overhead}, top). Against tools that offer the same bit-exact arithmetic configurability, however, it achieves over a 1{,}000$\times$ speedup on LLM-scale GEMM shapes compared to MATLAB Tensor Core v0.2 (Table~\ref{tab:overhead}, bottom), enabling the MMA arithmetic design-space characterization in \S\ref{subsec:cross_arch}--\ref{subsec:exp_gdfs}.
+
+\section{Characterizing Cross-Architecture Divergence}
+
+This section applies the emulation framework to characterize how MMA accumulation configuration affects LLM inference across GPU generations. We compare Hopper and Blackwell under FP8-E4M3, the lowest precision supported by both architectures (Table~\ref{tab:mma_params}). Both use the FDA algorithm but differ in accumulation precision (F=13 vs.\ F=25). \S\ref{subsec:quantifying_error} quantifies the MMA-level arithmetic error. \S\ref{subsec:cascade} traces its propagation to task-level accuracy. \S\ref{subsec:cross_arch} confirms via cross-architecture emulation that the observed divergence originates from MMA accumulation configuration alone.
+
+\subsection{Quantifying MMA Accumulation Error}
+\label{subsec:quantifying_error}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig3.pdf}
+\caption{Per-element FP8 MMA accumulation error against FP64 ground truth. (a) Absolute error CDF for LLaMA-3.1-70B $q$-proj. (b) RMSE across six LLM-scale GEMM shapes. Error bars indicate $\pm$1 standard deviation across 100 random seeds.}
+\label{fig:e1_microbench}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig4.pdf}
+\caption{Per-token log-probability divergence between Hopper (F=13) and Blackwell (F=25) on the WinoGrande example discussed in the text.
+\textit{Top:} per-token log-probabilities and their deltas for each option.
+\textit{Bottom:} cumulative log-probability gap across token positions.}
+\label{fig:e2_logprob_divergence}
+\end{figure}
+
+The per-element arithmetic error introduced by MMA accumulation precision truncation far exceeds the error floor inherent in floating-point nonassociativity alone. In floating-point arithmetic, addition is nonassociative: the accumulated result depends on the evaluation order due to intermediate rounding at each partial sum~\cite{goldberg1991, ieee754, higham2002accuracy}. This nonassociativity establishes an irreducible error floor for any fixed summation order in a dot-product implementation. Prior work has characterized the impact of such nonassociativity on deep learning reproducibility at FP64 precision~\cite{shanmugavelu2024fpna}. In the low-precision regime, however, our cross-architecture emulation (\S\ref{subsec:cross_arch}) demonstrates that nonassociativity is not the source of inference divergence: emulated and native implementations produce bit-exact results when the MMA accumulation parameters match, despite differing in tiling, scheduling, and summation order. The dominant error source is instead the precision truncation inherent in the MMA accumulation itself---these implementations truncate partial products to a narrower fractional bitwidth using round-to-zero (RZ) at each alignment step (\S\ref{subsec:mma_arithmetic}). To quantify these two error sources, we measure the per-element error of Hopper (F=13) and Blackwell (F=25) FP8 MMA operations against FP64 ground truth. IEEE 754-compliant FP32 accumulation~\cite{ieee754} serves as a reference baseline.
+
+We construct a microbenchmark using six representative GEMM shapes extracted from three LLM architectures (Qwen-7B~\cite{qwen25}, LLaMA-3.1-8B, and LLaMA-3.1-70B~\cite{llama3}). Input matrices are drawn from a Gaussian distribution, cast to FP8-E4M3, and evaluated against FP64 CPU matrix multiplication as ground truth. The FP32 accumulation introduced above serves as the error floor baseline. Per-element absolute error and Root Mean Squared Error~(RMSE) are measured against the FP64 ground truth for each configuration.
+
+Figure~\ref{fig:e1_microbench}(a) shows the cumulative distribution of per-element absolute error for the LLaMA-3.1-70B $q$-proj GEMM ($M{=}128$, $K{=}8192$, $N{=}8192$). The FP32 floor and Blackwell (F=25) distributions overlap in the same error range, with Blackwell's median error only $2\times$ above the FP32 floor. Hopper (F=13), by contrast, exhibits a median error ${10{,}153}\times$ larger than Blackwell, with a substantial fraction of elements exceeding an absolute error of $10^{-1}$. The reference baseline and Blackwell differ in rounding mode (RNE vs.\ RZ) and accumulation implementation, but their similar error distributions indicate that these differences have negligible impact on per-element error. Blackwell and Hopper share the same FDA algorithm and RZ rounding but differ only in fractional bitwidth (F=25 vs.\ F=13). This isolates fractional bitwidth as the dominant source of this four-order-of-magnitude error gap.
+
+Figure~\ref{fig:e1_microbench}(b) extends this comparison across six LLM-scale GEMM shapes drawn from three model architectures. Hopper RMSE ranges from $10^{-2}$ to $10^{0}$, while Blackwell remains between $10^{-5}$ and $10^{-4}$, falling below the FP32 floor for certain shapes with smaller $K$ dimensions. Across all shapes, the gap between Hopper and Blackwell consistently spans three to four orders of magnitude, confirming that the error is a systematic consequence of the fractional bitwidth difference rather than an artifact of a single GEMM geometry. The following subsection traces how this MMA-level error propagates through token-level log-probabilities to task-level accuracy differences.
+
+\subsection{MMA Error to Inference Divergence}
+\label{subsec:cascade}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig5.pdf}
+\caption{Prediction flip rate between Hopper (F=13) and Blackwell (F=25) across four zero-shot benchmarks.}
+\label{fig:e2_flip_rate}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{End-to-end accuracy comparison between Hopper (F=13) and Blackwell (F=25) native configurations on LLaMA-3.1-8B-Instruct (FP8-E4M3). $\Delta$ denotes Hopper $-$ Blackwell.}
+\label{tab:e2_accuracy}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Benchmark} & \textbf{Hopper (F=13)} & \textbf{Blackwell (F=25)} & \textbf{$\Delta$} \\
+\midrule
+WinoGrande  & 73.72 & 72.30 & $+$1.42 \\
+ARC-C       & 54.35 & 54.35 & 0.00 \\
+ARC-E       & 78.96 & 79.38 & $-$0.42 \\
+PIQA        & 81.07 & 80.85 & $+$0.22 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table*}[t]
+\centering
+\caption{Cross-architecture correctness validation on LLaMA-3.1-8B-Instruct (FP8-E4M3). Emulated configurations exactly reproduce native results regardless of physical hardware.\textsuperscript{\upshape a,\,b}}
+\label{tab:e3_cross_arch}
+\begin{tabular}{llcccccc}
+\toprule
+\textbf{Configuration} & \textbf{Physical HW} & \textbf{ARC-C} & \textbf{ARC-E} & \textbf{PIQA} & \textbf{WinoGrande} & \textbf{LAMBADA} & \textbf{WikiText-2 PPL} \\
+\midrule
+Hopper native              & H100          & 54.35 & 78.96 & 81.07 & 73.72 & 74.25 & 8.7564 \\
+Hopper-config (emulated)   & RTX PRO 6000  & 54.35 & 78.96 & 81.07 & 73.72 & 74.25 & 8.7564 \\
+\midrule
+Blackwell native           & RTX PRO 6000  & 54.35 & 79.38 & 80.85 & 72.30 & 74.15 & 8.7502 \\
+Blackwell-config (emulated)& H100          & 54.35 & 79.38 & 80.85 & 72.30 & 74.15 & 8.7502 \\
+\bottomrule
+\multicolumn{8}{l}{\fontsize{7pt}{8pt}\selectfont \textsuperscript{a}Benchmark results match to 16 significant digits.} \\
+\multicolumn{8}{l}{\fontsize{7pt}{8pt}\selectfont \textsuperscript{b}In multiple-choice benchmarks, per-sample log-probability scores are identical across all answer choices in both the emulated kernel evaluation and CUTLASS native evaluation.} \\
+\end{tabular}
+\end{table*}
+
+MMA-level arithmetic divergence propagates through the LLM inference pipeline and affects task-level inference outcomes. We trace this propagation as a three-step cascade: per-element MMA output error (Step~1, quantified in \S\ref{subsec:quantifying_error}), token-level log-probability divergence (Step~2), and task-level accuracy difference (Step~3). In multiple-choice evaluation, the model computes the conditional log-probability of the continuation tokens and aggregates them into a cumulative log-probability per answer option; the option with the least negative sum (highest likelihood) is selected. Per-token divergences introduced by different MMA configurations can therefore accumulate and reverse the option ranking, producing a prediction flip.
+
+Figure~\ref{fig:e2_logprob_divergence} illustrates how per-token divergences accumulate into a prediction flip on a WinoGrande~\cite{winogrande} example: \emph{``Craig had never learned handwriting in school but Michael had learned beautiful script so, \_ always typed all their correspondence.''} The top panels compare per-token log-probabilities assigned by Hopper (F=13) and Blackwell (F=25) for each answer option; the $\Delta$ panel below quantifies the divergence magnitude at each position. The bottom panel plots the cumulative log-probability gap (``Craig'' $-$ ``Michael'') across tokens: both architectures follow a similar trajectory through the first three tokens but diverge after ``all,'' with Hopper's gap ending positive (selecting ``Craig,'' correct) and Blackwell's ending negative (selecting ``Michael,'' incorrect).
+
+Prediction flips induced by MMA arithmetic divergence occur systematically across multiple benchmarks. Figure~\ref{fig:e2_flip_rate} reports the flip rate across four zero-shot benchmarks, ranging from 1.6\% (PIQA) to 5.2\% (WinoGrande), with flips occurring in both directions (Hopper-correct and Blackwell-correct). Table~\ref{tab:e2_accuracy} presents the resulting task-level accuracy differences: WinoGrande exhibits a $+1.42$ percentage-point gap in favor of Hopper, while ARC-E shows $-0.42$ in favor of Blackwell, and ARC-C shows no difference. The inconsistent sign of the accuracy delta across benchmarks indicates that higher accumulation precision does not uniformly improve accuracy; rather, the same model under the same quantization format produces different results depending on the MMA internal configuration, raising a reproducibility concern for cross-platform LLM evaluation. This reproducibility gap, however, cannot yet be attributed solely to MMA accumulation configuration: the two architectures also differ in memory hierarchy, scheduling, and other microarchitectural aspects. To isolate the contribution of MMA fractional bitwidth, the following subsection emulates each architecture's MMA configuration on the other's physical hardware.
+
+\subsection{Cross-Architecture Correctness Validation}
+\label{subsec:cross_arch}
+
+To isolate whether the divergence in \S\ref{subsec:cascade} originates from MMA accumulation configuration or other microarchitectural differences, we perform a cross-architecture emulation experiment. Using the emulation framework described in \S\ref{sec:methodology}, we run Hopper's MMA configuration (FDA, F=13) on Blackwell physical hardware (RTX PRO 6000~\cite{nvidia-rtx-blackwell}) and, conversely, Blackwell's configuration (FDA, F=25) on Hopper physical hardware (H100~\cite{nvidia-hopper}). If the observed divergence is attributable to MMA accumulation parameters, emulated results should match the corresponding native results regardless of the underlying physical platform.
+
+This experiment also controls for software-level confounds. Both platforms execute from the same Docker image with identical vLLM builds; all software outside the GEMM kernel is bitwise identical. The remaining sources of nondeterminism, including library and toolchain versions, compiler flags, sampling settings, and static quantization scales, are likewise held identical by the shared build or pinned in the run configuration. Native runs use CUTLASS~\cite{cutlass} GEMM kernels dispatched to hardware tensor cores. Emulation runs replace the GEMM with a custom CUDA kernel that reproduces the target MMA accumulation configuration on CUDA cores (\S\ref{sec:methodology}). The two implementations share no code: they differ in tiling, scheduling, and floating-point evaluation order. Yet emulated
+results produce bit-exact BF16 log-probabilities matching native results when the accumulation parameters agree. This invariance across kernel implementations, summation orders, and physical platforms confirms that the \emph{accumulation configuration} alone determines the output divergence.
+
+Table~\ref{tab:e3_cross_arch} confirms this prediction: emulated configurations on different physical hardware exactly reproduce native results across all six benchmarks. Hopper-config emulated on RTX PRO 6000 reproduces every metric of Hopper native on H100. Blackwell-config emulated on H100 identically matches Blackwell native on RTX PRO 6000, including both task accuracy and perplexity. The exact match holds at full numerical precision, confirming bit-level fidelity across physical platforms. We conclude that the cross-architecture divergence is attributable to MMA accumulation configuration alone, with no residual divergence from other microarchitectural differences. \S\ref{sec:experiments} leverages this validated framework to explore the MMA design space beyond commercially deployed configurations.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig6.pdf}
+  \caption{CoFDA design space for LLaMA-3.1-8B-Instruct. (a--c)~WikiText-2 perplexity versus $F$ for C-fused and C-decoupled accumulation; dashed line marks baseline perplexity. (d--f)~Energy per operation versus $F$; dashed lines show geometric mean energy per accumulation mode, and circled points mark the lowest-energy iso-accuracy configuration for each.}
+  \label{fig:e4_cofda}
+\end{figure*}
+
+\section{Evaluation on Design Space}
+\label{sec:experiments}
+
+\subsection{Experimental Setup}
+\label{subsec:exp_setup}
+
+\begin{table}[t]
+    \centering
+    \caption{Models evaluated in the design space exploration.}
+    \label{tab:eval_models}
+    \renewcommand{\arraystretch}{0.85}
+    \resizebox{\columnwidth}{!}{
+
+    \begin{tabular}{l l l l l}
+        \toprule
+        \textbf{Family} & \textbf{Scale} & \textbf{Model} & \textbf{Modality} & \textbf{Format} \\
+        \midrule
+        LLaMA   & 8B  & LLaMA-3.1-8B-Instruct & Language & FP8, MXFP4, NVFP4 \\
+                & 70B & LLaMA-3.1-70B-Instruct & Language & MXFP4, NVFP4 \\
+        \midrule
+        Mistral & 7B  & Mistral-7B-Instruct-v0.2 & Language & FP8, MXFP4, NVFP4 \\
+        \midrule
+        Qwen    & 7B  & Qwen2.5-7B-Instruct & Language & FP8, MXFP4, NVFP4 \\
+                & 14B & Qwen2.5-14B-Instruct & Language & FP8, MXFP4, NVFP4 \\
+        \midrule
+        Qwen3-MoE & 30B-A3B & Qwen3-30B-A3B & Language & FP8 \\
+        \midrule
+        Qwen-VL & 7B  & Qwen2.5-VL-7B-Instruct & Vision-Language & FP8, MXFP4, NVFP4 \\
+        \bottomrule
+    \end{tabular}
+    }
+\end{table}
+
+\textbf{Models and Benchmarks.}
+Table~\ref{tab:eval_models} lists the seven models used in our evaluation, spanning five families (LLaMA~\cite{llama3}, Mistral~\cite{mistral}, Qwen~\cite{qwen25}, Qwen3-MoE~\cite{qwen3}, Qwen-VL~\cite{qwen25vl}), a range of parameter scales from 7B to 70B, and two modalities (language and vision-language). For language models, we measure perplexity on WikiText-2~\cite{wikitext} and zero-shot accuracy on ARC-Easy, ARC-Challenge~\cite{arc}, PIQA~\cite{piqa}, WinoGrande~\cite{winogrande}, and LAMBADA~\cite{lambada} using lm-eval-harness~\cite{lm-eval-harness}. To evaluate decode-phase generation, where each token is produced autoregressively through thin matrix multiplications, we measure GSM8K\,\cite{gsm8k} accuracy under chain-of-thought prompting and HumanEval\,\cite{humaneval} pass@1, both with greedy decoding.
+For the vision-language model, we report accuracy on MMStar~\cite{mmstar} using lmms-eval~\cite{lmms-eval}.
+
+\textbf{Evaluation Methodology.}
+We quantize pre-trained BF16 models to FP8-E4M3, MXFP4-E2M1, and NVFP4-E2M1 using PTQ via LLM-Compressor~\cite{llmcompressor}.
+Both weights and activations are quantized to the target format for all linear-layer GEMM operations; vector operations and the KV cache remain in BF16. The quantized models are loaded into vLLM~\cite{vllm} with the MMA emulation kernel (\S\ref{sec:methodology}) to sweep accumulation configurations.
+
+\textbf{Hardware Synthesis.}
+To co-evaluate the hardware cost of each accumulation configuration, we implement the complete MMA dot-product datapath in RTL. The synthesized unit processes one MMA tile's $K$-dimension (up to $K{=}64$ elements), encompassing the multiplier array, accumulation stages, and FP32 normalization. All accumulation parameters ($F$, $G$, $CS$, $GS$) are hardware parameters, so each configuration produces a distinct datapath. We synthesize each configuration using Synopsys Design Compiler with a commercial 28\,nm technology node at a target frequency of 500\,MHz.
+
+\subsection{Effect of Accumulation Bitwidth and CS}
+\label{subsec:exp_cofda}
+
+This subsection sweeps fractional bitwidth $F$ and chunk size $CS$ under CoFDA accumulation on LLaMA-3.1-8B-Instruct, evaluating both C-fused and C-decoupled modes (\S\ref{subsec:mma_arithmetic}) across all three formats. Table~\ref{tab:cofda_sweep} summarizes the sweep ranges; the baseline for each format is $F{=}25$ at the largest $CS$, corresponding to Blackwell's native precision for FP8.
+
+\begin{table}[t]
+    \caption{CoFDA design space sweep configuration per format.}
+    \label{tab:cofda_sweep}
+    \centering
+    \small
+    \begin{tabular}{@{} l ccc @{}}
+        \toprule
+        \textbf{Parameter} & \textbf{FP8} & \textbf{MXFP4} & \textbf{NVFP4} \\
+        \midrule
+        $K$ (tile dimension)  & 32 & \multicolumn{2}{c}{64} \\
+        \cmidrule(lr){1-1} \cmidrule(lr){2-2} \cmidrule(lr){3-4}
+        $CS$ (chunk size)     & 16, 32 & 16, 32 & 16 \\
+        \cmidrule(lr){1-1} \cmidrule(lr){2-2} \cmidrule(lr){3-3} \cmidrule(lr){4-4}
+        $F$ (fractional bits) & \multicolumn{3}{c}{3, 5, 7, 9, 11, 13, 17, 21, 25} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig7.pdf}
+  \caption{GDFS accuracy--energy trade-off for LLaMA-3.1-8B-Instruct across MXFP4, NVFP4, and FP8. Shaded bands mark the iso-accuracy region; stars mark Blackwell-native configurations; circled points trace the Pareto frontier. Annotations at Pareto-optimal points report area savings relative to the reference configuration.}
+  \label{fig:e5_gdfs}
+\end{figure*}
+
+Figures~\ref{fig:e4_cofda}(a)--(c) show WikiText-2 perplexity versus $F$ for both accumulation modes. Under C-fused, all three formats exhibit three distinct accuracy regions: catastrophic ($\Delta\text{PPL}/\text{PPL}_{\text{baseline}} > 50\%$), transition ($\leq 50\%$), and iso-accuracy ($\leq 1\%$), with the iso-accuracy threshold at $F{\geq}13$ for FP8 and NVFP4 and $F{\geq}11$ for MXFP4. In the transition and iso-accuracy regions, chunk size has negligible effect, with all tested $CS$ values producing nearly identical perplexity (within 0.03~PPL). Under C-decoupled (evaluated with DotGeneral-level $F{=}23$), iso-accuracy is maintained down to $F{=}7$ for all three formats, and even at $F{=}3$ perplexity remains in the transition region rather than catastrophic. The accumulator $C$ is excluded from the reduced-precision datapath and thus unaffected by Dot-level precision reduction.
+
+Figures~\ref{fig:e4_cofda}(d)--(f) map the energy cost of each configuration. On average, C-decoupled configurations consume
+17.3--20.5\% more energy than C-fused at matched $F$, as the decoupling stage adds hardware overhead (dashed lines). However, within the iso-accuracy region, the gap narrows: C-decoupled requires 4.9\% (MXFP4) and 8.7\% (NVFP4) more energy than the C-fused optimum, and achieves 12.0\% lower energy for FP8, where operating at $F{=}5$ reduces accumulation cost enough to offset the decoupling overhead.
+
+\subsection{GDFS: Sweeping the (G, F) Space}
+\label{subsec:exp_gdfs}
+
+This subsection sweeps intra-group precision $G$, inter-group precision $F$, and group size $GS$ under GDFS accumulation on LLaMA-3.1-8B-Instruct for all three formats. Table~\ref{tab:gdfs_sweep} lists the sweep ranges; baselines are the Blackwell-native configurations (Table~\ref{tab:mma_params}): $G{=}6$, $F{=}35$, $GS{=}16$ (MXFP4/NVFP4) and FDA $F{=}25$ (FP8).
+
+\begin{table}[t]
+    \caption{GDFS design space sweep configuration per format.}
+    \label{tab:gdfs_sweep}
+    \centering
+    \small
+    \begin{tabular}{@{} l ccc @{}}
+        \toprule
+        \textbf{Parameter} & \textbf{MXFP4} & \textbf{NVFP4} & \textbf{FP8} \\
+        \midrule
+        $K$ (tile dimension) & \multicolumn{2}{c}{64} & 32 \\
+        \cmidrule(lr){1-1} \cmidrule(lr){2-3} \cmidrule(lr){4-4}
+        $GS$ (group size)    & 16, 32 & 16 & 8, 16 \\
+        \cmidrule(lr){1-1} \cmidrule(lr){2-2} \cmidrule(lr){3-3} \cmidrule(lr){4-4}
+        $G$ (intra-group)    & \multicolumn{2}{c}{3, 4, 5, 6\textsuperscript{*}} & 3, 4, 5, 6, 13, 32\textsuperscript{*} \\
+        \cmidrule(lr){1-1} \cmidrule(lr){2-3} \cmidrule(lr){4-4}
+        $F$ (inter-group)    & \multicolumn{3}{c}{7, 9, 10, 11, 13, 15, 25, 35} \\
+        \bottomrule
+        \multicolumn{4}{l}{\fontsize{6pt}{7pt}\selectfont \textsuperscript{*}Theoretical lossless intra-group fractional bitwidth for each format.} \\
+    \end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/fig8.pdf}
+  \caption{Per-benchmark accuracy delta from baseline under GDFS across $G$ values at the Pareto-optimal $F$: $F{=}11$ for MXFP4 and NVFP4, $F{=}13$ for FP8. (a)~MXFP4 ($GS{=}16$). (b)~NVFP4 ($GS{=}16$). (c)~FP8 ($GS{=}8$).}
+  \label{fig:e5_gdfs_perbm}
+\end{figure}
+
+Figure~\ref{fig:e5_gdfs} maps the GDFS design space in the perplexity--energy plane for all three formats. The shaded band in each panel marks the iso-accuracy region defined in \S\ref{subsec:exp_cofda}. All three panels share the same structural pattern: intra-group precision $G$ determines whether a configuration falls within the iso-accuracy band. Inter-group precision $F$ shifts the design point rightward (higher energy) without improving perplexity, as the trajectory lines connecting same-$G$ configurations show. The Pareto frontier in each panel therefore lies well to the left of the highest-precision configuration, showing that substantial hardware cost reduction is achievable within the iso-accuracy region.
+
+For all three formats, $G{\geq}4$ is sufficient for iso-accuracy, while $G{=}3$ remains outside the band. For the two FP4 formats, $GS{=}16$ is the Pareto-superior group size; the Pareto-optimal configurations are $G{=}4$, $F{=}11$, $GS{=}16$ for MXFP4 ($-$20.4\% area, $-$16.3\% energy vs.\ Blackwell native) and $G{=}4$, $F{=}11$, $GS{=}16$ for NVFP4 ($-$18.6\% area, $-$16.7\% energy). For FP8, $GS{=}8$ is Pareto-superior, and the Pareto-optimal point is $G{=}4$, $F{=}13$, $GS{=}8$ ($-$54.1\% area, $-$51.1\% energy vs.\ $G{=}32$, $F{=}35$). The higher $F$ threshold reflects FP8's wider element-product dynamic range, which demands more inter-group precision. Table~\ref{tab:ppa_summary} reports the synthesis results for Pareto-optimal and reference configurations; all fall within the iso-accuracy region established above.
+
+\begin{table}[t]
+\centering
+\caption{PPA of Pareto-optimal and reference GDFS configurations (28\,nm, 500\,MHz). $\Delta$PPL relative to Blackwell-native baseline per format. Pareto-optimal rows in \textbf{bold}.}
+\label{tab:ppa_summary}
+\renewcommand{\arraystretch}{0.85}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{ll r r r }
+\toprule
+\textbf{Format} & \textbf{Configuration} & \makecell{\textbf{Area} \\ ($\mu$m$^2$)} & \makecell{\textbf{E/op} \\ (fJ)} & \textbf{$\Delta$PPL} \\
+\midrule
+FP8    & $F{=}25$ (BW)\textsuperscript{*}               & 16,685 & 209.6 & +0.000 \\
+FP8    & $G{=}32$, $F{=}35$, $GS{=}8$              & 17,843 & 189.7 & +0.000 \\
+\textbf{FP8}    & \textbf{$G{=}4$,  $F{=}13$, $GS{=}8$}  & \textbf{8,182}  & \textbf{92.8} & \textbf{+0.086} \\
+\midrule
+MXFP4  & $G{=}6$, $F{=}35$, $GS{=}16$ (BW)       & 10,494 &  58.0 & +0.000 \\
+\textbf{MXFP4}  & \textbf{$G{=}4$,  $F{=}11$, $GS{=}16$} & \textbf{8,357}  & \textbf{48.6} & \textbf{+0.034} \\
+\midrule
+NVFP4  & $G{=}6$, $F{=}35$, $GS{=}16$ (BW)       & 11,904 &  65.7 & +0.000 \\
+\textbf{NVFP4}  & \textbf{$G{=}4$,  $F{=}11$, $GS{=}16$} & \textbf{9,684}  & \textbf{54.7} & \textbf{+0.072} \\
+\bottomrule
+        \multicolumn{5}{l}{\fontsize{6pt}{7pt}\selectfont \textsuperscript{*}Blackwell FP8 adopts FDA algorithm. Hardware is synthesized according to FDA configurations.} \\
+\end{tabular}%
+
+}
+\end{table}
+
+Figure~\ref{fig:e5_gdfs_perbm} reports per-benchmark accuracy delta across $G$ values at the Pareto-optimal inter-group precision for each format ($F{=}11$ for MXFP4 and NVFP4, $F{=}13$ for FP8). The Pareto-optimal configurations identified in Figure~\ref{fig:e5_gdfs}---$G{=}4$ for all three formats---remain within 1.1\%pt of the baseline on every benchmark: the worst-case drop is $-$0.6\%pt (WinoGrande) for MXFP4, $-$1.1\%pt (WinoGrande) for NVFP4, and $-$0.5\%pt (ARC-E) for FP8. $G{=}3$ is the only setting that produces notable degradation ($-$1.9\%pt on ARC-C for MXFP4, $-$1.5\%pt on ARC-C for FP8), consistent with its position outside the iso-accuracy band in Figure~\ref{fig:e5_gdfs}.
+
+For MXFP4, $GS{=}32$ occupies 9.7--21.4\% more area (mean 16.8\%) than $GS{=}16$ at matched $(G, F)$ while offering no perplexity advantage. Figure~\ref{fig:gdfs_submodule} confirms this through a sub-module synthesis breakdown: intra-group area increases by 34.5--37.2\% from $GS{=}16$ to $GS{=}32$, while inter-group decreases by 26.8--28.1\%. The intra-group increase dominates, producing a net 11.2--19.6\% total area overhead. Although the OCP MX specification defines a block size of 32 elements, these results show that subdividing into groups of 16 for intra-group accumulation reduces hardware cost without sacrificing accuracy.
+
+\begin{figure}[t]
+ \centering
+ \includegraphics[width=\columnwidth]{figures/fig9.pdf}
+ \caption{GDFS sub-module area overhead ($GS{=}32$ vs.\ $GS{=}16$) across six $(G, F)$ configurations for MXFP4.}
+ \label{fig:gdfs_submodule}
+\end{figure}
+
+\begin{figure*}[t]
+ \centering
+ \includegraphics[width=\textwidth]{figures/fig10.pdf}
+ \caption{Normalized WikiText-2 perplexity across model families and scales under CoFDA and GDFS. (a--c)~CoFDA: normalized perplexity versus $F$ ($CS{=}32$ for FP8/MXFP4, $CS{=}16$ for NVFP4); red hatched bars denote catastrophic $F{=}7$ configurations with annotated raw PPL values. (d--f)~GDFS: normalized perplexity grouped by intra-group precision $G$ with bars colored by inter-group precision $F$ ($GS{=}16$ for MXFP4/NVFP4, $GS{=}8$ for FP8).}
+ \label{fig:e6_trend}
+\end{figure*}
+
+\begin{figure}[t]
+ \centering
+ \includegraphics[width=\columnwidth]{figures/fig11.pdf}
+ \caption{Decode-phase accuracy on LLaMA-3.1-8B-Instruct for GSM8K (exact match) and HumanEval (pass@1). (a)~FP8-CoFDA ($CS{=}32$) versus $F$. (b)~NVFP4-GDFS ($GS{=}16$) versus $(G, F)$.}
+ \label{fig:e8_decode}
+\end{figure}
+
+\subsection{Trends Across Model Families, Scales, Modalities, and Generation Tasks}
+\label{subsec:exp_trend}
+
+\begin{table}[t]
+\centering
+\caption{MMStar accuracy (\%) for Qwen2.5-VL-7B-Instruct under CoFDA ($CS{=}32$ for FP8/MXFP4, $CS{=}16$ for NVFP4) and GDFS ($GS{=}16$ for MXFP4/NVFP4, $GS{=}8$ for FP8).}
+\label{tab:e6_vl_combined}
+\footnotesize
+\renewcommand{\arraystretch}{0.85}
+
+\smallskip
+\noindent\textbf{(a) CoFDA}\\[2pt]
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}} l r r r r r r}
+\toprule
+Format & $F{=}7$ & $F{=}9$ & $F{=}13$ & $F{=}17$ & $F{=}21$ & $F{=}25$ \\
+\midrule
+FP8    & 58.03 & 60.79 & 62.10 & 62.57 & 62.21 & 61.90 \\
+MXFP4  & 53.19 & 55.93 & 57.32 & 56.76 & 56.68 & 56.68 \\
+NVFP4  & 55.75 & 60.22 & 61.23 & 61.14 & 60.49 & 61.28 \\
+\bottomrule
+\end{tabular*}
+
+\smallskip
+\noindent\textbf{(b) GDFS}\\[2pt]
+\setlength{\aboverulesep}{2pt}
+\setlength{\belowrulesep}{2pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}} l r r r r r}
+\toprule
+Format & $G$ & $F{=}10$ & $F{=}13$ & $F{=}25$ & $F{=}35$ \\
+\midrule
+\multirow{4}{*}{FP8}    &  3 & 62.11 & 61.37 & 61.03 & 61.03 \\
+                         &  4 & 61.37 & 61.39 & 61.79 & 61.79 \\
+                         & 13 & 62.26 & 62.10 & 62.20 & 62.07 \\
+                         & 32 & 62.15 & 62.44 & 62.00 & 62.55 \\
+\cmidrule(lr){1-6}
+\multirow{4}{*}{MXFP4}  &  3 & 56.57 & 56.07 & 57.14 & 57.14 \\
+                         &  4 & 56.62 & 57.54 & 56.59 & 56.59 \\
+                         &  5 & 56.96 & 56.60 & 55.26 & 55.26 \\
+                         &  6 & 57.47 & 56.01 & 56.68 & 56.68 \\
+\cmidrule(lr){1-6}
+\multirow{4}{*}{NVFP4}  &  3 & 60.79 & 60.46 & 61.18 & 61.18 \\
+                         &  4 & 61.18 & 61.59 & 60.68 & 60.74 \\
+                         &  5 & 61.94 & 61.64 & 61.73 & 61.83 \\
+                         &  6 & 60.61 & 61.87 & 61.88 & 61.70 \\
+\bottomrule
+\end{tabular*}
+\setlength{\aboverulesep}{0.4ex}
+\setlength{\belowrulesep}{0.65ex}
+\renewcommand{\arraystretch}{1.0}
+\end{table}
+This subsection examines whether the accumulation design space characteristics observed on LLaMA-3.1-8B-Instruct in \S\ref{subsec:exp_cofda} and \S\ref{subsec:exp_gdfs} generalize beyond that dense, prefill-dominated setting along four dimensions: model family and scale, modality, sparse (MoE) routing, and the decode phase of autoregressive generation. We evaluate four additional language models---LLaMA-3.1-70B, Mistral-7B, Qwen2.5-7B, and Qwen2.5-14B---on WikiText-2 perplexity. We also evaluate one vision-language model---Qwen2.5-VL-7B---on MMStar~\cite{mmstar}, a multi-domain VLM benchmark spanning perception, reasoning, and math; we report overall average accuracy. For sparse routing, we include Qwen3-30B-A3B, a Mixture-of-Experts model whose routing activates only 3B of its 30B parameters per token, reducing the effective reduction length~$K$~per expert relative to the dense models. All models are evaluated under selected CoFDA and GDFS configurations across FP8, MXFP4, and NVFP4.
+To probe the decode phase, where each token is generated through thin matrix multiplications, we measure GSM8K and HumanEval accuracy on LLaMA-3.1-8B-Instruct (Figure~\ref{fig:e8_decode}).
+Figure~\ref{fig:e6_trend} presents language model perplexity, and Tables~\ref{tab:e6_vl_combined} reports the vision-language results.
+
+Across three model families (LLaMA, Mistral, Qwen) and scales ranging from 7B to 70B, the CoFDA and GDFS design space characteristics are consistent with those observed on LLaMA-3.1-8B-Instruct (\S\ref{subsec:exp_cofda} and~\S\ref{subsec:exp_gdfs}). \S\ref{subsec:exp_cofda} showed that CoFDA perplexity degrades catastrophically at $F{=}7$ and reaches iso-accuracy at $F{\geq}13$ on LLaMA-3.1-8B-Instruct. Figures~\ref{fig:e6_trend}(a--c) show a consistent pattern across Mistral-7B and Qwen2.5-7B for all three formats.
+
+\S\ref{subsec:exp_gdfs} identified intra-group precision $G$ as the dominant factor in GDFS perplexity, with negligible effect from inter-group precision $F$. Figures~\ref{fig:e6_trend}(d--f) confirm this for Mistral-7B and Qwen2.5-7B: bar heights vary across $G$ groups but remain stable within each group. These characteristics also persist when scaling model size within the same family. Qwen2.5-14B exhibits behavior consistent with Qwen2.5-7B across all three formats (Figures~\ref{fig:e6_trend}(a--f)). LLaMA-3.1-70B, evaluated under MXFP4 and NVFP4, similarly follows the patterns observed on LLaMA-3.1-8B-Instruct (Figures~\ref{fig:e6_trend}(b,\,c,\,e,\,f)).
+
+The design space observed on the dense models also holds for a sparsely activated MoE model, even though each expert reduces over far fewer elements. Qwen3-30B-A3B routes each token to a small subset of its experts, and each expert is far narrower than a dense layer: its projections reduce over as few as $768$ elements, against $14{,}336$ for the LLaMA-3.1-8B-Instruct FFN. Under CoFDA (Figure~\ref{fig:e6_trend}(a)), perplexity reaches iso-accuracy at $F{\geq}13$, the same threshold seen on the dense language models; at $F{=}7$ accuracy degrades only into the transition region rather than the catastrophic collapse observed on the dense models. Under GDFS (Figure~\ref{fig:e6_trend}(d)), intra-group precision $G$ again drives perplexity while inter-group precision $F$ has negligible effect, with $G{\geq}5$ sufficient for iso-accuracy across all evaluated $F$.
+
+The same trends extend to vision-language evaluation. Table~\ref{tab:e6_vl_combined} reports MMStar accuracy for Qwen2.5-VL-7B across CoFDA and GDFS configurations. Under CoFDA (Table~\ref{tab:e6_vl_combined}(a)), $F{=}7$ produces a clear accuracy drop across all formats, while $F{\geq}13$ maintains accuracy close to the $F{=}25$ baseline. Under GDFS (Table~\ref{tab:e6_vl_combined}(b)), accuracy remains stable across the evaluated $G$ and $F$ configurations for all three formats.
+
+The same behavior appears in the decode phase, where each token is generated through a thin matrix-vector product. Under FP8-CoFDA on GSM8K (chain-of-thought) and HumanEval (Figure~\ref{fig:e8_decode}(a)), both tasks track their $F{=}25$ baseline at high $F$ but fall off as $F$ decreases, collapsing to near zero at $F{=}7$ ($0.6\%$ and $0\%$). Under NVFP4-GDFS (Figure~\ref{fig:e8_decode}(b)), intra-group precision $G$ governs accuracy while inter-group precision $F$ has little effect, as in prefill. Decode-phase generation shows the same precision sensitivity as prefill, with accuracy collapsing at low $F$ as autoregressive decoding compounds error across the sequence.
+
+\section{Discussion}
+\subsection{Toward Specifying Accumulation Semantics in OCP MX}
+
+The OCP MX specification's decision to leave internal accumulation precision as implementation-defined was a reasonable pragmatic choice for its initial release, accommodating vendors with fundamentally different dot-product architectures. However, our results demonstrate that this underspecification has measurable consequences on both cross-platform reproducibility and hardware efficiency, indicating that MMA accumulation configuration is not a minor implementation detail but a design variable that warrants explicit standardization.
+
+These properties directly affect both cross-platform reproducibility (\S\ref{subsec:cross_arch}) and hardware efficiency (\S\ref{subsec:exp_cofda}--\S\ref{subsec:exp_gdfs}), yet they are currently invisible to end users. We argue that future revisions of the specification should formally define the parameters that characterize MMA arithmetic semantics. Concretely, this means standardizing the vocabulary established in this work and in \cite{mma-sim}: the fractional bit-width $F$, the Dot microarchitecture (CoFDA vs.\ GDFS) with its associated parameters ($CS$ for CoFDA; $GS$ and $G$ for GDFS), and the accumulator coupling mode (C-fused vs.\ C-decoupled). These parameters fully determine the numerical behavior of the Dot and DotGeneral operations (\S\ref{subsec:exp_cofda}--\S\ref{subsec:exp_gdfs}) and are already implicit in every commercial implementation (Table~\ref{tab:mma_params}). What is missing is a specification-level definition that would allow users to compare hardware offerings directly---for example, distinguishing whether a given accelerator uses C-fused accumulation at $F{=}13$ or C-decoupled accumulation at $F{=}25$.
+
+Our characterization distills into three guidelines for low-precision MMA design. First, accumulator coupling is the highest-leverage choice: C-decoupled accumulation holds iso-accuracy down to $F{=}7$, whereas C-fused collapses at the same fractional bitwidth (\S\ref{subsec:exp_cofda}), so architectures that can absorb the decoupling-stage area should prefer C-decoupling and reclaim the freed Dot-level bits. Second, under GDFS the intra-group precision $G$ alone determines whether a configuration is iso-accurate---$G{\geq}4$ suffices across all evaluated formats---while the inter-group precision $F$ only shifts energy upward without improving accuracy (\S\ref{subsec:exp_gdfs}); the precision budget should therefore be spent on $G$, not $F$. Third, a 16-element intra-group size is Pareto-superior to the OCP-default 32-element block, lowering area at matched accuracy.
+
+Beyond these guidelines, the tolerance of C-decoupled accumulation points to a further design space. In this work, C-decoupled accumulation integrates $C$ at full FP32 precision, but its tolerance of $F{=}7$ suggests a middle ground: accumulating $C$ at a precision lower than FP32 yet wider than $F$ could further reduce accumulator hardware cost while preserving accuracy. Another direction is the effect of stochastic rounding~\cite{gupta2015deep,xia2021stochastic_rounding,chang2022esru} on inference accuracy and hardware cost. Characterizing this intermediate-precision C-decoupled design space is left to future work.
+
+\subsection{Implications for Reproducibility and Benchmarking}
+LLM benchmark results obtained under low-precision formats are not fully reproducible unless the MMA accumulation configuration is specified. The cross-architecture emulation in \S\ref{subsec:cross_arch} attributed inference score discrepancies between Hopper and Blackwell to MMA accumulation configuration alone, demonstrating that hardware arithmetic can drive observed accuracy differences.
+
+More broadly, we suggest that MMA configuration variation be incorporated into standard evaluation practice for model robustness, analogous to how random seed variation is already standard practice in LLM evaluation~\cite{random_seed}. \S\ref{subsec:cascade} showed that up to 5.2\% of WinoGrande predictions flipped under different GPU generations with same model, same quantization formats, and same software binaries. This indicates that model outputs in low-precision inference are sensitive to arithmetic parameters beyond the data format itself. Reporting accuracy ranges across MMA configurations would provide a more complete picture of model reliability under deployment-realistic conditions.
+
+\subsection{Limitations and Scope}
+\label{subsec:limitations}
+
+\textbf{Attention scope.} Our evaluation replaces the linear-layer GEMMs but leaves attention at vLLM's BF16 default (\S\ref{subsec:kernel}), so the characterized effects are those of the projection and feed-forward paths. Attention is itself numerically sensitive: SageAttention2~\cite{sageattention2} reports accumulation error in the FP8 $PV$ product and mitigates it with a two-level accumulator. To assess this exclusion, we emulated FP8 attention for one configuration (CoFDA, $CS{=}32$, Hopper $F{=}13$ vs.~Blackwell $F{=}25$). With attention also in FP8, the flip rate rises from $5.2\%$ to $6.8\%$ on WinoGrande and $5.1\%$ to $5.6\%$ on ARC-C, so the GEMM-only divergence above is a lower bound: both are short-sequence tasks, whereas the FP8 $PV$ error grows with sequence length absent mitigation like SageAttention2's two-level accumulator. A full characterization of attention accumulation, especially on long-context workloads, remains open.
+
+\textbf{Software-level mitigation.} Our characterization fixes the software reduction strategy; in practice it is also a variable. Accumulation behavior is shaped not only by the per-instruction fractional bitwidth but also by how the software kernel orchestrates the reduction, e.g., a split-K GEMM that partitions $K$ across separate thread blocks. To test whether such a kernel can recover low-$F$ accuracy, we added a runtime split-K path to the CoFDA kernel that divides $K$ into segments, accumulates each in the $F$-bit datapath, and combines the partials in FP32. With $\text{split-}K{=}8$ on LLaMA-3.1-8B-Instruct, $F{=}9$ WikiText-2 perplexity improves from $11.31$ to $8.78$, recovering the $F{=}25$ baseline of $8.75$, so configurations down to $F{=}9$ stay within the iso-accuracy region. The benefit is bounded, however: $F{=}7$ degrades to $9.22$ and $F{\le}5$ collapses ($F{=}5$: $24.4$). Split-K thus extends the region to $F{\ge}9$ but does not remove the $F$ dependence: $F{\le}7$ is not recovered. The remaining loss comes from the per-instruction MMA precision, which the DotGeneral-level reduction cannot change. Mitigation that jointly addresses both levels---Dot-level precision and DotGeneral-level reduction---is a promising direction for future work.
+
+\section{Related Work}
+
+\textbf{MMA Arithmetic Modeling.} {}
+MMA-Sim~\cite{mma-sim} reverse-engineered the accumulation algorithms of NVIDIA Tensor Cores and AMD Matrix Cores as GEMM-kernel-level Python reference models. MATLAB Tensor Core v0.2~\cite{matlab_tc} supports configurable parameter sweeps but only single-GEMM evaluation. Fasi et al.~\cite{fasi2021} and Li et al.~\cite{li2024fttn} characterized numerical properties of earlier Tensor and Matrix Core generations empirically but built no full reference models. We independently re-implement and validate these models in custom CUDA kernels (\S\ref{subsec:validation}). Building on its parameters, we go beyond this kernel-level characterization in three respects: (i)~isolating accumulation configuration as the cause of cross-architecture inference divergence with all other variables controlled (\S\ref{subsec:cross_arch}), (ii)~quantifying its effect on model-level accuracy across five model families and seven benchmarks, at scales up to 70B (\S\ref{sec:experiments}), and (iii)~translating this into Pareto-optimal accuracy--PPA design points (\S\ref{subsec:exp_gdfs}). To our knowledge, ours is the first GPU-accelerated MMA emulation kernel supporting configurable arithmetic parameters at LLM scale, running $11{,}065\times$--$30{,}539\times$ faster than MMA-Sim's implementation.
+
+\textbf{Block-Scaled Formats and Microscaling.}
+The OCP Microscaling specification~\cite{ocp-mx-spec} defines a family of block-scaled formats that have been extended for LLM serving~\cite{mx+}, adapted to standard PTQ pipelines~\cite{kancharla2024ptq_mx}, and applied to 4-bit floating-point quantization of both weights and activations~\cite{liu2023llmfp4}. A common limitation of these studies is their reliance on pseudo quantization: values are restricted to the target format range but dot products are computed in higher-precision arithmetic such as FP32 or BF16, thereby capturing representation error but not internal accumulation effects~\cite{egiazarian2025mrgptq, lee2024amxfp4}. Our work complements this body of research by evaluating MX formats under configurable MMA accumulation parameters, isolating the arithmetic-level effects that pseudo-quantization omits~\cite{mx_lib}.
+
+\textbf{Accumulation Precision in Practice.}
+DeepSeek-V3~\cite{deepseek-v3} reported that FP8 accumulation precision on Hopper caused training instability, requiring periodic promotion of partial sums to CUDA cores. SageAttention2~\cite{sageattention2} proposed kernel-level mitigations for accumulation error in FP8 attention. Both address accumulation precision through case-specific workarounds; we instead treat it as a design variable and characterize its impact across the full parameter space. Mixed-precision training~\cite{micikevicius2018mixed,peng2023fp8,xu2025fp4_alltheway,drumond2018bfp} established that maintaining higher-precision accumulators while using lower-precision operands is essential for training convergence. Recent work has further demonstrated FP8's viability for trillion-token-scale training~\cite{fp8_llm_training_fishman,fp8_vs_int8,fp8_ptq_shen}. Our analysis focuses on inference; training workloads~\cite{liu2024llmqat, chen2025efficientqat} require separate investigation, with more complications arising from challenges of reproducible training~\cite{pham2020problems_reproducibility, chen2022reproducible_training}.
+
+\section{Conclusion}
+The internal accumulation arithmetic of MMA units is an underspecified aspect of low-precision LLM inference with measurable impact on both accuracy and hardware cost. We construct a bit-accurate MMA emulation framework that enables end-to-end LLM evaluation under arbitrary arithmetic configurations and apply it to characterize the design space for FP8, MXFP4, and NVFP4 formats. We rule out computational ordering, microarchitectural differences, and compiler optimizations to show that cross-architecture inference divergence is entirely attributable to the hardware's MMA accumulation configuration. Within the iso-accuracy region established by this diagnosis, substantial precision reduction is possible without measurable accuracy loss. In particular, C-decoupled accumulation maintains lossless inference under aggressive Dot-level precision reduction (as low as $F{=}7$), opening a design space inaccessible to C-fused architectures. Hardware synthesis confirms that Pareto-optimal configurations within this region achieve up to 16.7\% lower energy per dot product than commercially deployed alternatives. These findings argue for formally defining MMA arithmetic semantics in the OCP MX specification, both to ensure cross-platform reproducibility and to identify efficient design points.
+
+\section*{Acknowledgment}
+This work was supported in part by Samsung Electronics Co., Ltd. (IO251218-14850-01), the Institute of Information \& Communications Technology Planning \& Evaluation (IITP) grant funded by the Korea government (MSIT) (RS-2025-10692981), the National Research Foundation of Korea (NRF) grant funded by the Korea government (MSIT) (RS-2024-00355678), and K-CHIPS (Korea Collaborative \& High-tech Initiative for Prospective Semiconductor Research) (RS-2026-25521189) funded by the Ministry of Trade, Industry and Resources (MOTIR, Korea). The EDA tools were supported by IDEC.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\input{appendix}
+
+\end{document}

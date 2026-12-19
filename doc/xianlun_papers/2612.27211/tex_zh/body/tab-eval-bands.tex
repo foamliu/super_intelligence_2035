@@ -1,0 +1,25 @@
+\begin{table}[t]
+\caption{双方对 \tiersBoards{} 块开源电路板上用误差带评级的 \flowGraded{} 个失效模式各自做了什么。}
+\label{tab:eval-bands}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+ & \sys & 裸智能体 \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{误差带位于限值一侧（\flowDecided）}} \\
+\quad 采纳误差带的判定 & \textbf{\flowDecided} & \flowAgree \\
+\quad 与误差带矛盾 & 0 & \the\numexpr\flowContra+\flowBothDecided\relax \\
+\quad 建议测量 & 0 & 36 \\
+\quad 未检查 & 0 & 251 \\
+\addlinespace
+\multicolumn{3}{@{}l}{\emph{误差带跨越限值（\flowStraddle）}} \\
+\quad 送往台架 & \textbf{\flowStraddle} & 72 \\
+\quad 误差带无法支撑的判定 & 0 & \the\numexpr\flowVerdict+1\relax \\
+\quad 未检查 & 0 & 264 \\
+\midrule
+\textbf{误差带支持的结果} & \textbf{\flowGraded{} (100\%)} & \the\numexpr\flowAgree+72\relax{} (25\%) \\
+\bottomrule
+\end{tabular}
+\end{table}
