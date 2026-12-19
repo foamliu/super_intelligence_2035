@@ -1,12 +1,12 @@
  WAITING: 0
 
-> 🚀 opencode session 2026-12-20 02:38 · **SWE-bench Mini v4 · 35/50 done (29 RESOLVED ✅) · instance 36 (sphinx-8056) predict 活跃 · 自治编排健康 · finalization monitor 运行中 (PID 172133)**：
-> **进度**（35/50 done · 29 RESOLVED）：29 resolved + 6 not resolved（11885 no_patch / 12262 no_patch 3.3s **infra** 待补跑 / 10435 failed / 10673 failed timeout / 7590 no_patch timeout / 7985 failed）。当前 resolve rate 29/35 = 82.9%。instance 35 (sphinx-8035) **RESOLVED** wall=1798.3s patch=8190B（autodoc `:private-members:` 特定成员支持，接近 1800s timeout 但成功）。
-> **健康**：orchestrator PID 3681796 (etime 10h54m) + server PID 3652757 port 8188 health=ok（64K ctx,1 slot,ngl27 ncmoe10 + DSpark spec + q8kv + numa + mmap+mlock）· 0 context errors · DSpark spec decoding 工作正常。编排脚本跑完 50 题自动调 `gen_report.py`。
+> 🚀 opencode session 2026-12-20 02:47 · **SWE-bench Mini v4 · 35/50 done (29 RESOLVED ✅) · instance 36 (sphinx-8056) predict 活跃 (~11min) · 自治编排健康 · finalization monitor 运行中 (PID 172133)**：
+> **进度**（35/50 done · 29 RESOLVED）：29 resolved + 6 not resolved（11885 no_patch / 12262 no_patch 3.3s **infra** 待补跑 / 10435 failed / 10673 failed timeout / 7590 no_patch timeout / 7985 failed）。当前 resolve rate 29/35 = 82.9%。instance 36 (sphinx-8056) cline PID 232445 运行中（02:36 起跑，docstring 多参数渲染问题）。
+> **健康**：orchestrator PID 3681796 (etime 11h04m) + server PID 3652757 port 8188 health=ok（64K ctx,1 slot,ngl27 ncmoe10 + DSpark spec + q8kv + numa + mmap+mlock）· 0 context errors · DSpark spec decoding 工作正常。编排脚本跑完 50 题自动调 `gen_report.py`。
 > **finalization monitor**（PID 172133, `/tmp/opencode/vision_swebench_finalize.sh`）：等 orchestrator 结束 → 补跑 12262(infra) → 重生报告 → anti-cheat 扫描 → 打印最终汇总。
 > **L2 六集 ✅ 已验证**（l2_avg=61.2%）：gsm8k=90 · math=5 · humaneval=71 · mbpp=48 · bbh=94 · mmlu=59。
 > **吞吐最高（答用户①）**：ggml-org 全优化 = **15.0–15.6 gen tok/s**（vision 现有权限实测，无需 sudo）；ik_llama.cpp = 9.5。
-> **更新**：本轮（02:38）instance 35 RESOLVED → 29/35=82.9% · instance 36 (sphinx-8056) 起跑 · 15 题剩余 ETA ~09:00-10:00 (按 ~25-30min/题) · load~198 (高，报告标注) · GPU6+7=88GB · GPU4=posttrain SFT 100%（不碰）· RAM 666GB avail · MCP 健康 · 全部旧活跃令仍 ✅。**WAITING: 0**。
+> **更新**：本轮（02:47）instance 36 (sphinx-8056) 起跑 ~11min · 15 题剩余 ETA ~09:00-10:00 (按 ~25-30min/题) · load~189 · GPU6+7=88GB · GPU4=posttrain SFT 100%（不碰）· RAM 666GB avail · MCP 健康 · 全部旧活跃令仍 ✅。**WAITING: 0**。
 
 > 📦 12-19 16:0x–22:25 的逐次心跳已归档至 `daily-memories-vision/2026-12-19.md`（session 16:0x–22:25，10+ 条）。MEMORY 仅保留最新一条。
 
