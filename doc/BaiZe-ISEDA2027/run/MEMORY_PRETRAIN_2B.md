@@ -6,6 +6,8 @@
 
 > **WAITING: 0**
 
+> 📋 **心跳（07:30·12-20·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——iter **544880/700000**（07:24:04 末条·lm loss 1.4945·grad-norm 0.109·**0 NaN·0 skip**·step ~7.97s）·ckpt **544000 ✅**（latest=544000·下个 546000≈09:50）·`.12` 8 GPU **95–100%/~75G** 全活·launcher 双机活（pretrain_launcher **2183974–2183978** mamba2·blockwise FP8·flash·700000 iters·dir=`/nas_train/.../BaiZe-ISEDA2027/nemo_experiments`）·**L1 540k ✅60.50%**·**L2 540k ✅COMPLETE Avg=22.67%**·进程全活 ppid=1：relay v2 **693857**·data loop **520833**(deepseek✅)·L1 autoq **1288663**·L2 autoq **2611414**(sleeping 等 550k)·inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**·git 0 ahead/0 behind（HEAD=8c6cb4c9e4 data wake1119）·工作树仅别线文件 modified（posttrain/vision/harness/personal-watch/data）🚫 不 commit·我未触碰。
+
 > 📋 **心跳（07:17·12-20·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——ckpt **544000 ✅**（latest=544000·iter_0544000 05:27落盘·下个 546000≈09:50）·worker log iter **544820/700000**（07:16:05 末条·**0 NaN·0 skip**·lm loss 1.4964·grad-norm 0.086·lr 1e-3·step 8.87s）·`.12` 8 GPU **90–100%/~75G** 全活·launcher 双机活（torchrun rank0 workers **2011680–2011683** pretrain_launcher.py·mamba2·blockwise FP8·flash·700000 iters）·**L1 540k ✅60.50%**·**L2 540k ✅COMPLETE Avg=22.67%**·进程全活 ppid=1：relay v2 **693857**(3d12h)·data loop **520833**(deepseek✅ 2d18h)·L1 autoq **1288663**·L2 autoq **2611414**(sleeping 等 550k)·inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**·git 0 ahead/0 behind（HEAD=024354a9f1 data wake1118）·工作树仅别线文件 modified（含 MEMORY_DATA.md MM=data 在途）🚫 不 commit·我未触碰。
 
 > 📦 07:08~06:37 12-20 三连心跳已归档（例行巡检·无新令·训练 544k 健康·ckpt 544000·L1 540k 60.50%·L2 540k COMPLETE Avg 22.67%·relay v2 693857/data loop 520833 deepseek/L1 autoq 1288663/L2 autoq 2611414 均 ppid=1 健康·12-16 令三件套闭环）
@@ -139,4 +141,4 @@
 
 **当前数据口径**: TSV=`configs/blend_s2_preblend.tsv`(9src) · cursor=`cursor_offsets_350k_120shard.json` · 9src/120shard/web40/code40/math20
 
-**下一步**: 监控训练健康·L1/L2 540k 均 COMPLETE（L1 60.50% / L2 22.67%）·两 autoq sleeping 等 550k ckpt·relay v2/data loop 健康·下个 ckpt 546000(≈09:50) · 当前06:37 Dec20
+**下一步**: 监控训练健康·L1/L2 540k 均 COMPLETE（L1 60.50% / L2 22.67%）·两 autoq sleeping 等 550k ckpt·relay v2/data loop 健康·下个 ckpt 546000(≈09:50) · 当前07:30 Dec20
