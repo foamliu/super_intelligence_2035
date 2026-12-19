@@ -193,5 +193,35 @@
     "resolved": true,
     "eval_rc": 0,
     "status": "resolved"
+  },
+  {
+    "instance_id": "django__django-12209",
+    "repo": "django/django",
+    "base_commit": "5a68f024987e6d16c2626a31bf653a2edddea579",
+    "start_time": "2026-12-19 18:40:15",
+    "predict_wall_s": 1616.3,
+    "predict_rc": 0,
+    "predict_timed_out": false,
+    "patch_bytes": 471,
+    "stdout_tail": "in UPDATE-or-INSERT behavior while non-raw saves keep the documented Django 3.0 insert behavior. Verified by running the serializers test suite with the corresponding UUID-default fixture tests (4 pas",
+    "stderr_tail": "",
+    "resolved": true,
+    "eval_rc": 0,
+    "status": "resolved"
+  },
+  {
+    "instance_id": "django__django-12262",
+    "repo": "django/django",
+    "base_commit": "69331bb851c34f05bc77e9fc24020fe6908b9cd5",
+    "start_time": "2026-12-19 19:09:01",
+    "predict_wall_s": 3.3,
+    "predict_rc": 0,
+    "predict_timed_out": false,
+    "patch_bytes": 0,
+    "stdout_tail": "",
+    "stderr_tail": "",
+    "status": "no_patch",
+    "resolved": false,
+    "failure_reason": "empty patch"
   }
 ]
