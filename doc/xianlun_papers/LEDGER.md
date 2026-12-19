@@ -19,6 +19,7 @@
 
 | 2026-12-19 | 2612.17174v1 | MM-SkillBench 与 MM-SkillRouter：面向智能体的多模态技能基准与路由 | arXiv 永久许可 | 8 | `a5921eb299d0567b5a371920ec50f8bb` | https://xianlun.cn/abs/2612.17174v1 | 补译 A 轨未译论文；首发；acmart sigconf 原版式；`^!`=0 / Missing=0 / `??`=0；本地/线上 MD5 一致；含中文问题旁注；解锁 #409 Tao Mei 发信前置 |
 | 2026-12-19 | 2612.26952v1 | 并非所有点积都相等：隐藏的 MMA 算术设计空间驱动跨架构 LLM 推理差异 | arXiv 永久许可 | 14 | `cb2222e9b9483b1bb5883cdcc88679bb` | https://xianlun.cn/abs/2612.26952v1 | 补译 A 轨未译论文；首发；IEEEtran conference 原版式；`^!`=0 / Missing=0 / Overfull=0 / `??`=0；本地/线上 MD5 一致（969,435 B）；含中文问题旁注；解锁 #410 Jeongwoo Park 发信前置 |
+| 2026-12-19 | 2309.15217v1 | RAGAS：检索增强生成的自动化评估 | CC BY 4.0 | 7 | `677d565cad78d02ed80e3fe63146ca5c` | https://xianlun.cn/abs/2309.15217v1 | B 轨经典 #1005（RAG 评估）；首发；EMNLP2023/ACL article 原版式；`^!`=0 / Missing=0 / Overfull=0 / `??`=0；本地/线上 MD5 一致（271,923 B）；含中文问题旁注（reply 待回信补）；解锁 #411 Shahul Es 发信前置 |
 
 ## 站点事实（2026-12-09 实测）
 

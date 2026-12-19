@@ -1,0 +1,15 @@
+Dear Shahul Es,
+
+I am Yang Liu, a researcher working on LLM agents; my work is at https://foamliu.github.io/.
+
+I read your RAGAs paper with great interest, especially the reference-free formulation of faithfulness (F=|V|/|S|), answer relevance (mean cosine similarity over n generated questions using text-embedding-ada-002), and context relevance (extracted-sentence ratio). We are building evaluation harnesses for tool-using agents and would like to reuse these metrics.
+
+Three concrete questions:
+1. In Table 1, RAGAs achieves 0.95/0.78/0.70 agreement on WikiEval versus 0.72/0.52/0.63 for GPT Score. How much do these numbers move if the statement-extraction and verification prompts use a different model or a different one-shot demonstration than gpt-3.5-turbo-16k?
+2. For answer relevance, what value of n do you use for the generated questions, and how stable is AR across n and embedding backbones? Have you seen degenerate q_i that mostly copy the original question?
+3. Context relevance divides by the total sentence count in c(q) after a single extraction. For long or multi-passage contexts, do you repeat extraction (the commented BERTScore agreement variant) or otherwise smooth this estimate?
+
+Thank you for sharing the paper and WikiEval.
+
+Best regards,
+Yang Liu
