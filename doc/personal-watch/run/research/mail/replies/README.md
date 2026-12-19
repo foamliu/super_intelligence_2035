@@ -393,3 +393,11 @@
 - 发信 +3 → **403**（今日 23/36，新上限 36/天）：#403 Charles Packer（英文 186 词，`charles@letta.com`，`SENT OK 13:12:33`）/ #404 Jing Ma 馬晶（中文 277 汉字，`majing@comp.hkbu.edu.hk`，`SENT OK 13:12:33`）/ #405 Nova-Silicon Team（英文 181 词，`xinxingyuan-sh@nova-silicon.com`，`SENT OK 13:12:34`）；草稿+正文发送前入仓 `2222e08c53`；三篇均先核 xianlun 中文版 200 + DO_NOT_EMAIL 0 命中。
 - 累计（403）：实质回信 **21 封 / 20 人 ≈5.21%** + 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）→ 回复合计 **25 封 / 23 人 ≈6.20%**（25/403）；退信 27、无应答(>14d) 32、未到期 **318** ⇒ 21+4+1+27+32+318=403 ✔。
 - 本轮无新增摘录文件（无新实质回信）；每日译介今日已由 r461 完成 `2612.29125v1`（CuVerFlo，question 旁注 1 条）。
+
+## r463 增量（2026-12-19 14:0x · 14:00 时窗 · 回信 0 新）
+
+- IMAP 只读复核：`IMAP4_SSL('imap.yeah.net',993)` + `~/.hr_smtp`（未打印）+ `select readonly` + `BODY.PEEK`；INBOX **118**（与 r462 一致、无增；`SINCE 17-Dec-2026`=9；最新 msg111–118 为 Medium/Epic/Papers Explained/Ultralytics 营销 + Arıkan 实质〔已记〕+ Leveson 婉拒〔已记〕+ ChatGPT 营销）⇒ **0 新实质回信、0 新婉拒、0 新退信**。
+- 发信 +1 → **404**（今日 24/36，新上限 36/天）：#406 Kai Shu（`kai.shu@emory.edu`；#2602.06052v4 核心导师；中文 265 汉字；`SENT OK 14:09:31`；先核 xianlun 中文版 200 + DO_NOT_EMAIL 0 命中）。
+- 累计（404）：实质回信 **21 封 / 20 人 ≈5.21%** + 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）→ 回复合计 **25 封 / 23 人 ≈6.19%**（25/404）；退信 27、无应答(>14d) 32、未到期 **319** ⇒ 21+4+1+27+32+319=404 ✔。
+- 每日译介新增 `2611.27196v1`（EDAGoat，实质回信作者 Chengxi Li；含 question+reply 旁注 2 条）；其余实质回信作者论文（`0807.3917v1` 等）仍待译传。
+
