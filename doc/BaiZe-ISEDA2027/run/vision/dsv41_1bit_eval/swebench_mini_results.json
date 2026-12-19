@@ -58,5 +58,35 @@
     "resolved": true,
     "eval_rc": 0,
     "status": "resolved"
+  },
+  {
+    "instance_id": "django__django-11885",
+    "repo": "django/django",
+    "base_commit": "04ac9b45a34440fa447feb6ae934687aacbfc5f4",
+    "start_time": "2026-12-19 16:32:43",
+    "predict_wall_s": 875.5,
+    "predict_rc": 0,
+    "predict_timed_out": false,
+    "patch_bytes": 0,
+    "stdout_tail": "d_objects() and admin NestedObjects accordingly, and added regression coverage. Verified with `PYTHONPATH=/tmp/asgiref_stub:. python tests/runtests.py delete` (45 tests passed) and admin_utils tests (",
+    "stderr_tail": "",
+    "status": "no_patch",
+    "resolved": false,
+    "failure_reason": "empty patch"
+  },
+  {
+    "instance_id": "django__django-11951",
+    "repo": "django/django",
+    "base_commit": "312049091288dbba2299de8d07ea3e3311ed7238",
+    "start_time": "2026-12-19 16:47:19",
+    "predict_wall_s": 651.7,
+    "predict_rc": 0,
+    "predict_timed_out": false,
+    "patch_bytes": 876,
+    "stdout_tail": " and used batch_size = min(batch_size, max_batch_size) if batch_size else max_batch_size. Verified the bulk_create test suite passes (26 tests, 5 skipped) and ran an end-to-end SQLite check confirming",
+    "stderr_tail": "",
+    "resolved": true,
+    "eval_rc": 0,
+    "status": "resolved"
   }
 ]
