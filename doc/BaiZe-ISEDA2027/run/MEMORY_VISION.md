@@ -1,12 +1,13 @@
  WAITING: 0
 
-> 🚀 opencode session 2026-12-19 23:30 · **SWE-bench Mini v4 · 28/50 done · 25 RESOLVED ✅ · 3 非 RESOLVED · instance 29/50 (sphinx-doc__sphinx-10673) cline 活跃工作中 · 自治编排健康**：
-> **进度**（28/50 done）：11790=783s ✅ · 11815=808s ✅ · 11848=665s ✅ · 11880=353s ✅ · 11885=876s **NO PATCH**（能力限制）· 11951=652s ✅ · 11964=876s ✅ · 11999=492s ✅ · 12039=842s ✅ · 12050=434s ✅ · 12143=754s ✅ · 12155=1066s ✅ · 12193=825s ✅ · 12209=1616s ✅ · 12262=3.3s **NO PATCH（infra 异常：空退出，跑完补跑）** · 12273=1576s ✅ · 12276=518s ✅ · 12304=689s ✅ · 12308=1057s ✅ · 12325=1252s ✅ · 12406=892s ✅ · 12708=1043s ✅ · 12713=924.5s ✅ · 12774=876.4s ✅ · 9296=359.8s ✅ · 10323=935.7s ✅ · 10435=716.9s **FAILED（有 patch=1589B 但未通过测试）** · 10466=804.6s ✅ · 29/50 (sphinx-doc__sphinx-10673) cline PID 4192158 活跃（reading toctree/genindex issue，~29min in）。
-> **当前 resolve rate**：25/28 = 89.3%（含易题偏置 + 1 infra 误判 + 1 sphinx 题失败；后期 sphinx 题会继续拉低）。
-> **健康**：orchestrator PID 3681796（etime ~7.8h）+ python PID 3681813 + cline PID 4192158 + server PID 3652757 port 8188 health=ok（64K ctx,1 slot,全优化: ngl27 ncmoe10 + DSpark spec + q8kv + numa + mmap+mlock）· 0 context errors · 全 25 题 Docker eval 通过。编排脚本 `/tmp/opencode/vision_dsv41_swebench_v4.sh` 跑完 50 题自动调 `gen_report.py` 出最终报告。
+> 🚀 opencode session 2026-12-19 23:44 · **SWE-bench Mini v4 · 29/50 done · 25 RESOLVED ✅ · 4 非 RESOLVED · instance 30/50 (sphinx-doc__sphinx-11510) cline 活跃工作中 · 自治编排健康**：
+> **进度**（29/50 done）：前 28 题同下行 · 10466=804.6s ✅ · sphinx-10673=1800s **FAILED（有 patch=7006B 但未通过测试, timeout）** · 30/50 (sphinx-doc__sphinx-11510) cline PID 35911 活跃（source-read include'd files issue, 刚开始）。
+> **非 RESOLVED 4 题**：11885=876s NO PATCH（能力限制）· 12262=3.3s NO PATCH（infra 异常：空退出，跑完补跑）· 10435=716.9s FAILED（有 patch=1589B 未通过测试）· 10673=1800s FAILED（有 patch=7006B 未通过测试, timeout）。
+> **当前 resolve rate**：25/29 = 86.2%（含易题偏置 + 1 infra 误判 + 2 sphinx 题失败；后期 sphinx 题会继续拉低）。
+> **健康**：orchestrator PID 3681796（etime ~8h02m）+ python PID 3681813 + cline PID 35911 + server PID 3652757 port 8188 health=ok（64K ctx,1 slot,全优化: ngl27 ncmoe10 + DSpark spec + q8kv + numa + mmap+mlock）· 0 context errors · 全 25 题 Docker eval 通过。编排脚本 `/tmp/opencode/vision_dsv41_swebench_v4.sh` 跑完 50 题自动调 `gen_report.py` 出最终报告。
 > **L2 六集 ✅ 不变**（l2_avg=61.2%）：gsm8k=90 · math=5 · humaneval=71 · mbpp=48 · bbh=94 · mmlu=59（六集 results.json 已核验齐备）。
 > **吞吐最高（答用户①）**：ggml-org 全优化 = **15.0–15.6 gen tok/s**（vision 现有权限实测，无需 sudo）；ik_llama.cpp = 9.5。
-> **更新**：本轮（23:30）验证全链路健康（server health=ok · L2 六集 results.json 齐备 · orchestrator PID 3681796 运行中 etime 7h47m · cline PID 4192158 活跃读 sphinx-10673 toctree issue）· 28/50 done · 25 RESOLVED ✅ · instance 29 sphinx-10673 进行中（~29min，sphinx 题正常偏长）· 22 题剩余 ETA ~04:30-05:00 · load~206 · GPU6+7=44GB（llama-server）· GPU4-5=posttrain SFT 100%（不碰）· available RAM ~669GB · MCP 健康 · 全部旧活跃令仍 ✅。**WAITING: 0**。
+> **更新**：本轮（23:44）验证全链路健康（server health=ok · L2 六集 results.json 齐备 · orchestrator PID 3681796 运行中 etime 8h02m · cline PID 35911 活跃读 sphinx-11510 source-read issue）· 29/50 done · 25 RESOLVED ✅ · instance 30 sphinx-11510 进行中 · 21 题剩余 ETA ~05:00 · load~193 · GPU6+7=44GB（llama-server）· GPU4-5=posttrain SFT 100%（不碰）· available RAM ~669GB · MCP 健康 · 全部旧活跃令仍 ✅。**WAITING: 0**。
 
 > 📦 12-19 16:0x–22:25 的逐次心跳已归档至 `daily-memories-vision/2026-12-19.md`（session 16:0x–22:25，10+ 条）。MEMORY 仅保留最新一条。
 
