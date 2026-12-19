@@ -177,7 +177,7 @@ Server: ~/llama.cpp/build-ggml/bin/llama-server
   参数: -ngl 27 -ncmoe 10 -ctk q8_0 -ctv q8_0 -td 16 -fa on
         --moe-cache-cpu-share 0.95 --numa distribute --load-mode mmap+mlock
         -md $DRAFT --spec-type draft-dspark -ngld 0 --spec-draft-n-max 3 --spec-draft-n-min 1
-        -t 32 -c 32768 -np 2</pre>
+        -t 32 -c 65536 -np 1</pre>
 
 <h3>L2 六集</h3>
 <pre>脚本: vision/dsv41_1bit_eval/l2_openai_adapter.py
