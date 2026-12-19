@@ -1,6 +1,6 @@
 # MEMORY_DATA.md — BaiZe 正式训练数据准备 · 运行时状态
 
-> ✅ **第1006轮 · 例行巡检（2026-12-19 22:32+ · 状态无变化，ckpt 仍 540k）**：① ops relay v2 PID 693857 ppid=1 健康（单实例 `ops_relay_v2.sh`，etime 3-03:45）② S2 训练健康（`pretrain_launcher.py --arch mamba2` 双机活，latest ckpt `hf_iter_540000`，next 542000，save-interval 2000）③ 1-bit UD-IQ1_S 完好（217G·0 `.incomplete`）④ inbox mtime Dec12 08:55 未变（RUN_ID 366）、无 data 新令 ⑤ S3 分词 0 实际进程仍暂停（等 S2 完成 ~2027-01-03）⑥ disk /nas_inference 40% /nas_user 81% /nas_train 90% ⑦ git local==origin/main（behind/ahead=0/0）；共享副本有 posttrain/vision/harness 在途脏文件，非本轮产物不碰。12-19 调研令已闭环（R827+R828+R841/842/843）。**设 WAITING:0**。
+> ✅ **第1007轮 · 例行巡检（2026-12-19 22:35+ · 状态无变化，ckpt 仍 540k）**：① ops relay v2 PID 693857 ppid=1 健康（单实例 `ops_relay_v2.sh`，etime 3-03:45）② S2 训练健康（`pretrain_launcher.py --arch mamba2` 双机活，latest ckpt `hf_iter_540000`，next 542000，save-interval 2000）③ 1-bit UD-IQ1_S 完好（217G·5 shard·0 `.incomplete`）④ inbox mtime Dec12 08:55 未变（.last_run_id.12=366）、无 data 新令 ⑤ S3 分词 0 实际进程仍暂停（等 S2 完成 ~2027-01-03；`tokeniz` 匹配到的 46 条全为 pretrain_launcher cmdline 的 `tokenizer-path`，非分词 worker）⑥ disk /nas_inference 40% /nas_user 81% /nas_train 90% ⑦ git local==origin/main（behind/ahead=0/0）；共享副本有 posttrain/vision/harness 在途脏文件，非本轮产物不碰。12-19 调研令已闭环（R827+R828+R841/842/843）。**设 WAITING:0**。
 
 > 📦 第909~994轮 + 第1004轮例行巡检原文（状态均无变化）已归档 `daily-memories-data/2026-12-19.md`。核心状态一致：S2 ckpt 534000→538000→540000 · relay v2 PID 693857 ppid=1 健康（单实例）· 1-bit UD-IQ1_S 217G 完好 · inbox Dec12 未变（RUN_ID 366）· S3 分词暂停（等 S2 完成 ~2027-01-03）· disk 40/81/90。
 
@@ -126,7 +126,7 @@ WAITING: 0
 ```
 PHASE:        用户令 12-19 ✅ 已交付（R827 首版 + R828 补齐 + R841/842/843 三步实测）；S3 分词仍暂停
   已完成:       cimi MCP 健康 · 1-bit UD-IQ1_S 下载完成(217G·0 .incomplete) · llama.cpp CPU 测速完成(0.8/0.4 t/s) · S3 调研报告 · D1+D2全部完成 · S3部分分词(4源~473.3B/1.5T=31.5%) · 模型切 deepseek-v4-pro-cloud · **CPU 微调 Baize-2B 工具调研 12-19 完整闭环(R827调研+R828补齐+R841第0步+R842硬闸门+R843冒烟训练，最推荐 HF+PEFT+TRL 纯CPU fp32 LoRA 实证可行)** · ops relay v2 健康(PID 693857)
-      当前动作:     Dec19(第1006轮) 例行巡检：状态无变化，ckpt 仍 540k。S2 训练健康(pretrain_launcher 双机活，iter_0540000 落盘)；relay v2 PID 693857 ppid=1 健康(etime 3-03:45)；1-bit UD-IQ1_S 完好(217G·0 .incomplete)；inbox Dec12 未变无新令(RUN_ID 366)；S3 分词 0 实际进程暂停(等 S2 完成~2027-01-03)；disk 40%/81%/90%；git local==origin(behind/ahead=0/0)。
+      当前动作:     Dec19(第1007轮) 例行巡检：状态无变化，ckpt 仍 540k。S2 训练健康(pretrain_launcher 双机活，hf_iter_0540000 落盘)；relay v2 PID 693857 ppid=1 健康(etime 3-03:45)；1-bit UD-IQ1_S 完好(217G·5 shard·0 .incomplete)；inbox Dec12 未变无新令(.last_run_id.12=366)；S3 分词 0 实际进程暂停(等 S2 完成~2027-01-03)；disk 40%/81%/90%；git local==origin(behind/ahead=0/0)。
      下一步:       无立即任务。S3 分词等 S2 完成后恢复(~2027-01-03)；真实 EDA 小数据 SFT 属 posttrain 模型训练域，data 只做调研+可行性验证已闭环，不擅自起多时 CPU 训练。WAITING:0(60s 短睡)。
                          阻塞:         无（S3 暂停属等 S2 完成的排期等待，非本线异步任务 running，故 WAITING:0）。
   ERROR_COUNT:  0
