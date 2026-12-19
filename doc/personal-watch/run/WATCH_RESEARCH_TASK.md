@@ -1,4 +1,4 @@
-﻿# WATCH_RESEARCH_TASK.md — 观察哨 · research agent 任务书
+# WATCH_RESEARCH_TASK.md — 观察哨 · research agent 任务书
 
 > 🟢 **用户令 · 2026-11-14 11:4x — 作者请教信「值得鼓励，继续做」（最高优先）**
 >
@@ -184,7 +184,7 @@
 4. **实质回信的作者 -> 确保其论文已翻译成中文版并上传 `http://xianlun.cn/`**
    （站点 identifier 用 arXiv 编号，如 `2612.27211v1`；翻译/上 Traditional 流程见 `doc/xianlun_papers/` 台账 `LEDGER.md` ＋ `doc/xianlun_papers/site_patch_2026-12-19/README.md`）。
 5. **把中文的问题与回复（可适当整理/简化）以折叠旁注置于正文右侧**：
-   在线阅读页 `http://xianlun.cn/pdf/<identifier>` 已有右侧「中文旁注」折叠面板（`<details class="note-item">`）。
+   **摘要页** `http://xianlun.cn/abs/<identifier>` 的「在线预览」PDF 右侧已有「中文旁注」折叠面板（`<details class="note-item">`）。⚠️ `/pdf/<identifier>` 保持**直接返回 PDF**（勿改）。
    写入方法：向站点 DB `wenyuan.sqlite3` 的 **`paper_notes`** 表插行（`identifier, kind='question'|'reply', lang='zh', anchor, title, body, author, source, sort_order`）—— 见 `site_patch_2026-12-19/README.md`。
    ▶ 每篇：一个问题旁注（`kind=question`）+ 一个回复旁注（`kind=reply`，中文翻译可整理/简化）。
 6. **回信建档**：每封回信继续落 `research/mail/replies/<ID>.md`；`婉拒/拒绝类的当轮写入`DO_NOT_EMAIL.md`。

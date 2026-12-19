@@ -363,9 +363,9 @@ def get_paper(identifier: str, include_hidden: bool = False):
 
 
 def get_paper_notes(identifier: str):
-    """该论文的中文旁注（折叠旁注）：按 sort_order 排序，无则返回空列表。
+    """该论文的中文旁注（折叠旁注），按 sort_order 排序；无则返回 []。
 
-    表 `paper_notes` 可能未创建（旧库）→ 容错返回 []。
+    表 `paper_notes` 可能尚未创建（旧库）→ 容错返回 []。
     """
     try:
         return get_db().execute(
@@ -511,30 +511,15 @@ def abstract_page(identifier: str):
         (row["id"], row["category"], row["category"]),
     ).fetchall()
     bibtex = build_bibtex(row)
+    notes = get_paper_notes(row["identifier"])
     return render_template(
         "abs.html", paper=row, related=related, bibtex=bibtex,
-        active_cat=row["category"],
+        active_cat=row["category"], notes=notes,
     )
 
 
 @app.route("/pdf/<identifier>")
 def pdf_view(identifier: str):
-    """在线阅读页：左侧内嵌 PDF（/pdf/<id>/raw）+ 右侧可折叠中文旁注。"""
-    row = get_paper(identifier)
-    if not row or not row["pdf_path"]:
-        abort(404)
-    path = UPLOAD_DIR / row["pdf_path"]
-    if not path.exists():
-        abort(404)
-    notes = get_paper_notes(row["identifier"])
-    return render_template(
-        "pdfview.html", paper=row, notes=notes, active_cat=row["category"],
-    )
-
-
-@app.route("/pdf/<identifier>/raw")
-def pdf_raw(identifier: str):
-    """原始 PDF 字节（内嵌预览 / 新窗口打开用；下载仍走 /pdf/<id>/download）。"""
     row = get_paper(identifier)
     if not row or not row["pdf_path"]:
         abort(404)
