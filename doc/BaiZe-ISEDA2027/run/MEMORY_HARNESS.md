@@ -70,9 +70,9 @@ ETA: (实测 2026-12-18 10:27 刷新(T59) · 主窗口 T2=09:52→now + 短窗 T
   执行动作：报告中把 wall>=1790 的题单列一列（标 timeout-budget），从能力结论中剥离（铁律2 infra≠能力）。下一轮是否改 2400s 由用户令决定。 -->
 ```
 PHASE:        Phase 10 · 五组并发评测并行：(A) deepseek-v4-pro SWE-bench 6×500（1213：arm0-4 报告已出；🔴 arm5 qiming 假 patch 删 323 infra resume 重跑中）· (B) qwen/kimi/glm/flash 4 组 SWE-bench 6×500（✅ glm 全完成；🔴 kimi arm5 重 eval 跑中；flash/qwen arm5 resume 中）· (C) TB doubao 6×89 首轮已收口（1214）· (D) 🔴 TB 2.1 enableBash 修复后重跑（12-19 令 · 89 全量跑中）
-       当前动作:    wake2768（12-19 10:07 例行巡检）：✅ glm 报告已出(09:49)。✅ kimi arm5 重 eval 跑中(PID 3059970，docker eval 236/487=48% @3.78s/it，ETA ~10:23 收)。✅ TB 1219 全量 6 臂 serial 跑中(08:55 放，10:07 result.json arm0 15/arm1 13/arm2 20/arm3 12/arm4 11/arm5 11，含 canary 1)。✅ enableBash 生效已实测：TB 容器内 zhulong 正跑 `bash -c` 命令(ps 见 docker compose exec bash)。✅ 3 arm5 resume 活跃(1213=3603033/qwen=437097/flash=941517)。✅ 6 adaptive watcher 活跃。✅ relay 4104252、0 runaway(60G 高RSS 均 pretrain 别线)。inbox 无本线新令(RUN_ID 366=posttrain .17 只读，本机 SKIP)。
-       下一步:    ① kimi arm5 重 eval 收口(~10:23) → 自动重出 kimi 报告(arm5 41.2% → X% 对照)。② TB 89 全量收口(~14:00-15:00) → `bash eval_terminalbench_6x89.sh 1219_doubao_tb6x89` → 报告(首轮 4.5%/5.6% → X%/Y% 对照)。③ flash/qwen/1213 arm5 resume 收口 → 逐组 eval(错峰)。
-        阻塞:        无硬阻塞。TB 89 全量 serial 跑中(~14:00-15:00 收口)；kimi arm5 重 eval 跑中(~16min)；arm5 qiming 串行瓶颈(1213 剩~204/qwen~200/flash~103)；qwen arm5 为 ETA 最大不确定项。
+       当前动作:    wake2769（12-19 10:10 例行巡检）：✅ glm 报告已出(09:49)。✅ kimi arm5 重 eval 跑中(PID 3059970，docker eval 265/487=54% 已产 test_output，ETA ~10:25-10:30 收)。✅ TB 1219 全量 6 臂 serial 跑中(08:55 放，10:10 result.json arm0 15/arm1 15/arm2 21/arm3 13/arm4 12/arm5 11，含 canary 1)。✅ enableBash 生效已实测：TB 容器内 zhulong 正跑 `bash -c` 命令。✅ 3 arm5 resume 活跃(1213=3603033/qwen=437097/flash=941517)。✅ relay 4104252、0 runaway(60G 高RSS 均 pretrain 别线)。inbox 无本线新令(RUN_ID 366=posttrain .17 只读，本机 SKIP)。
+       下一步:    ① kimi arm5 重 eval 收口(~10:30) → 自动重出 kimi 报告(arm5 41.2% → X% 对照)。② TB 89 全量收口(~14:00-15:00) → `bash eval_terminalbench_6x89.sh 1219_doubao_tb6x89` → 报告(首轮 4.5%/5.6% → X%/Y% 对照)。③ flash/qwen/1213 arm5 resume 收口 → 逐组 eval(错峰)。
+        阻塞:        无硬阻塞。TB 89 全量 serial 跑中(~14:00-15:00 收口)；kimi arm5 重 eval 跑中(~20min)；arm5 qiming 串行瓶颈(1213 剩~204/qwen~200/flash~103)；qwen arm5 为 ETA 最大不确定项。
       ERROR_COUNT:  0
 ```
 
