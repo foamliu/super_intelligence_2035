@@ -39,6 +39,8 @@
 
 WAITING: 0
 
+> ✅ **第835轮 · 例行巡检（2026-12-19 08:4x · S2 iter~534870 / ckpt 534000 next 536k；状态无变化）**：① ops relay v2 PID 693857 ppid=1 健康（`ops_relay_v2.sh` 单实例）② S2 训练健康（`.12` `pretrain_launcher.py` ×43 活，latest ckpt `iter_0534000`）③ 1-bit UD-IQ1_S 完好·0 `.incomplete`（du=217G）④ inbox mtime Dec12 08:55 未变、无 data 新令（.last_run_id.12=366）⑤ S3 分词 0 实际进程仍暂停（等 S2 完成 ~2027-01-03）⑥ disk /nas_inference 40% /nas_user 81% /nas_train 90% ⑦ git HEAD==origin/main（0 ahead/0 behind），data 线文件无脏，共享树他线在途改动（posttrain/vision/harness/l2_eval，不碰）。12-19 调研令已交付（R827+R828）。**设 WAITING:0**。
+
 > ✅ **第833轮 · 例行巡检（2026-12-19 08:3x · S2 ckpt 534000 / next 536k；状态无变化）**：① ops relay v2 PID 693857 ppid=1 健康（`ops_relay_v2.sh` 单实例）② S2 训练健康（`.12` `pretrain_launcher.py` ×43 活，latest ckpt `iter_0534000`）③ 1-bit UD-IQ1_S 完好·0 `.incomplete`（du=217G，`/nas_inference/app.e0031982/unsloth_DeepSeek-V4.1-Flash-1214-GGUF/UD-IQ1_S`）④ inbox mtime Dec12 08:55 未变、无 data 新令 ⑤ S3 分词 0 实际进程仍暂停（等 S2 完成 ~2027-01-03）⑥ disk /nas_inference 40% /nas_user 81% /nas_train 90% ⑦ git HEAD==origin/main（0 ahead/0 behind），data 线文件无脏（`data/agent-data-protocol/` 为 11-15 起未跟踪目录、非本轮产物、不碰）⑧ **cimi MCP 健康**（opencode 直调 `cimi_search` 真返回真实云结果，RequestId 07b9c330；`.29:8090` SSE 端点从 `.12` 连接拒绝，属 cline 侧旧配置，非本轮阻塞）。12-19 调研令已交付（R827+R828，报告 143 行 8 节齐全）。**设 WAITING:0**。
 
 > ⚠️ **第833轮 · 提交边界自曝（非数据丢失，内容完好）**：本轮 `git commit` 时共享 index 被 pretrain 线在途 staged 的 2 个文件（`MEMORY_PRETRAIN_2B.md`、`daily-memories/2026-12-19.md`）卷入，随我的 `data wake833` 提交 `39a858d78f` 一起 push。**根因**：与第755轮同型——我在「检查 `git diff --cached`」与「`git add`+`git commit`」之间隔了两次 bash 调用，pretrain loop 恰好在其间把心跳 stage 进共享 index。**影响**：pretrain 的 08:36 心跳（iter 534850）字节**完整且正确**地进了 origin/main，仅归属到我的提交消息下，**无回滚、无覆盖、无数据丢失**；pretrain 下次唤醒写新心跳会正常产生新 diff。**教训**：后续 commit 必须用 `git commit -o -- <本线路径>`（只提交指定路径、无视共享 index 里他人 staged 字节），或走 worktree/temp-index 隔离法；🚫 不再「先 `git add` 再裸 `git commit`」。**无需回退**（回退反而会回滚 pretrain 心跳）。
@@ -112,10 +114,10 @@ WAITING: 0
 > 📦 §2026-12-06 21:3x（部署 120-shard cursor JSON）✅ 完成；§2026-12-06 用户三问已答；§2026-12-02 用户令三项放行 ✅；§2026-11-30 用户令（D1+D2 计划书维护）→ 详情均归档 ARCHIVE/daily。
 
 ```
-PHASE:        用户令 12-19 ✅ 已交付（R827 首版 + R828 补齐 + R829/R834 巡检）；S3 分词仍暂停
+PHASE:        用户令 12-19 ✅ 已交付（R827 首版 + R828 补齐）；S3 分词仍暂停
   已完成:       cimi MCP 健康 · 1-bit UD-IQ1_S 下载完成(≈233GB·0 .incomplete) · llama.cpp CPU 测速完成(0.8/0.4 t/s) · S3 调研报告 · D1+D2全部完成 · S3部分分词(4源~473.3B/1.5T=31.5%) · 模型切 deepseek-v4-pro-cloud · **CPU 微调 Baize-2B 工具调研 12-19 交付(R827)+R828 补齐(7 query 记账/范围③/bf16→fp32/NF4-CPU 崩)** · ops relay v2 健康(PID 693857)
-    当前动作:     Dec19(第834轮) 例行巡检：12-19 调研令已交付(R827+R828)。S2 训练健康(pretrain_launcher ×42)；relay v2 PID 693857 ppid=1 健康；1-bit 完好；inbox Dec12 未变无新令(.last_run_id=366)；S3 分词 0 进程暂停；disk 40%/81%/90%。
-    下一步:       无立即任务。可选：验证「第 0 步硬闸门」= HF 能否加载 NemotronHForCausalLM + PEFT 注入 LoRA（CPU fp32 冒烟，nice19，不占 GPU）；S3 分词等 S2 完成后恢复。WAITING:0(60s 短睡)。
+    当前动作:     Dec19(第835轮) 例行巡检：12-19 调研令已交付(R827+R828)。S2 训练健康(pretrain_launcher ×43, ckpt 534000)；relay v2 PID 693857 ppid=1 健康；1-bit 完好；inbox Dec12 未变无新令(.last_run_id=366)；S3 分词 0 进程暂停；disk 40%/81%/90%。
+     下一步:       无立即任务。可选：验证「第 0 步硬闸门」= HF 能否加载 NemotronHForCausalLM + PEFT 注入 LoRA（CPU fp32 冒烟，nice19，不占 GPU）；S3 分词等 S2 完成后恢复。WAITING:0(60s 短睡)。
                           阻塞:         无（S3 暂停属等 S2 完成的排期等待，非本线异步任务 running，故 WAITING:0）。
  ERROR_COUNT:  0
 ```
