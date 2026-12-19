@@ -1,5 +1,17 @@
  WAITING: 0
 
+> 🚀 opencode session 2026-12-19 15:3x · **SWE-bench Mini 重跑健康监控 · instance 1/50 iteration 36 · 0 context errors**：
+> **健康验证**：orchestrator PID 3654224（15:16 起，etime ~17min）+ python PID 3654233 + cline PID 3654315 全活；server PID 3652757 port 8188 health=ok。
+> **cline 进度**（session 1797664626257_hik9y，instance django__django-11790）：
+> - **iteration 36**（vs 旧 16K 跑 iteration 12 即溢出）→ **64K ctx 修复有效，cline 拥有充足 agent 探索空间**
+> - **0 个 context error**（grep `exceeds the available context` cline.log = 0）
+> - 已执行 35 次 run_commands + 2 次 read_files → 真实 agent 活动中（探索/修改文件）
+> - messages.json 109KB（context 在控）
+> **L2 六集 ✅ 不变**（l2_avg=61.2%）：gsm8k=90% · math=5% · humaneval=71% · mbpp=48% · bbh=94% · mmlu=59%。
+> **吞吐最高（答用户①）**：ggml-org 全优化 = **15.0–15.6 gen tok/s**（vision 现有权限实测，无需 sudo）；ik_llama.cpp = 9.5。
+> **编排**：`/tmp/opencode/vision_dsv41_swebench_v3.sh` PID 3654224 = swebench(50, cline, workers=1, 64K ctx) → 自动跑完会调 `gen_report.py` 生成 final report（resolved@1 + 逐题表）。
+> **环境**：llama-server PID 3652757 port 8188（64K ctx, 1 slot, 全优化配置: ngl27 ncmoe10 + DSpark spec + q8kv + numa + mmap+mlock, mlock failed ulimit 但 mmap 工作）· load ~192 · GPU6+7（llama-server）· GPU4-5=posttrain SFT（不碰）· available RAM ~675GB · MCP 健康 ✅。全部旧活跃令仍 ✅。**WAITING: 0**。
+
 > 🚀 opencode session 2026-12-19 15:1x · **SWE-bench 上下文修复 + 重跑（64K ctx）· L2 ✅ l2_avg=61.2%**：
 > **根因发现**：前 SWE-bench 跑（15:0x session）前 2/50 全 NO PATCH。cline log 显示 `"request (16410 tokens) exceeds the available context size (16384 tokens)"`。旧 server `-c 32768 -np 2` = **16384/slot**，cline 在 ~12 iteration 上下文溢出 → 无 patch。**非能力问题，是 harness 上下文配置问题**。
 > **修复**：kill 旧 server（PID 3338842）→ 新 server `-c 65536 -np 1`（64K/slot, PID 3652757, `/tmp/start_dsv41_server_v2.sh`）→ 清旧 swebench results/sessions → 重跑。
