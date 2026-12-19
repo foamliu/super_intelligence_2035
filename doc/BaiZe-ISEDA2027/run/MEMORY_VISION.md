@@ -1,6 +1,6 @@
  WAITING: 0
 
-> 🚀 opencode session 2026-12-19 18:5x · **SWE-bench Mini v4 · 13/50 done · 12 RESOLVED ✅ · 1 NO PATCH · instance 14/50 (django__django-12209) cline PID 3885542 iteration 15 活跃流式（0 context errors）· 自治编排健康**：
+> 🚀 opencode session 2026-12-19 19:0x · **SWE-bench Mini v4 · 13/50 done · 12 RESOLVED ✅ · 1 NO PATCH · instance 14/50 (django__django-12209) cline PID 3885542 iteration 40 活跃流式（patch 已有 base.py +1，0 context errors）· 自治编排健康**：
 > **进度**（13/50 done）：11790=783s/1875B ✅ · 11815=808s/5365B ✅ · 11848=665s/3195B ✅ · 11880=353s/446B ✅ · 11885=876s/0B **NO PATCH**（能力限制非 infra）· 11951=652s/876B ✅ · 11964=876s/1253B ✅ · 11999=492s/1643B ✅ · 12039=842s/1271B ✅ · 12050=434s/2064B ✅ · 12143=754s/1616B ✅ · 12155=1066s/4503B ✅ · 12193=825s/2166B ✅ · 14/50 (django__django-12209) cline 进行中。
 > **当前 resolve rate**：12/13 = 92.3%（前 13 题，含易题偏置；后期难题会拉低）。
 > **健康**：orchestrator PID 3681796（etime ~3h）+ server PID 3652757 port 8188 health=ok（64K ctx,1 slot,全优化: ngl27 ncmoe10 + DSpark spec + q8kv + numa + mmap+mlock）· 0 context errors · 全 12 题 Docker eval 通过。编排脚本 `/tmp/opencode/vision_dsv41_swebench_v4.sh` 跑完 50 题自动调 `gen_report.py` 出最终报告。
@@ -31,7 +31,7 @@
 | 当前动作 | SWE-bench Mini v4（64K ctx, full clone 修复）：13/50 done · 12 RESOLVED ✅ · 1 NO_PATCH · instance 14/50 (django__django-12209) cline 进行中. 编排 PID 3681796. Server PID 3652757 (-c 65536 -np 1). ETA ~7h. |
 | 下一步 | ① SWE-bench Mini 跑完后自动重生成 final report（resolved@1 + 逐题表）· ② 反作弊逐题扫 trace · ③ 全部旧活跃令仍 ✅ |
 | 阻塞 | 无硬阻塞。stale swebench_mini_summary.json（11:4x broken run, 0/3）将在 v4 完成时被 predict_eval line 314-321 覆写。load ~186（posttrain SFT GPU5），评测可在高 load 下进行但报告标注 load。 |
-| 更新 | **2026-12-19 (18:5x)**：SWE-bench v4 进度 13/50 done · 12 RESOLVED ✅（11790+11815+11848+11880+11951+11964+11999+12039+12050+12143+12155+12193）· 1 NO PATCH（11885）· instance 14/50 (django__django-12209) cline iteration 15 活跃 · L2 ✅ l2_avg=61.2% 不变 · load~189 · 0 context errors · MCP 健康 · 全部旧活跃令仍 ✅。 |
+| 更新 | **2026-12-19 (19:0x)**：SWE-bench v4 进度 13/50 done · 12 RESOLVED ✅（11790+11815+11848+11880+11951+11964+11999+12039+12050+12143+12155+12193）· 1 NO PATCH（11885）· instance 14/50 (django__django-12209) cline iteration 40 活跃（base.py 已 +1）· L2 ✅ l2_avg=61.2% 不变 · load~189 · 0 context errors · MCP 健康 · 全部旧活跃令仍 ✅。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
