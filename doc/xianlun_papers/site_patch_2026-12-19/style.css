@@ -446,19 +446,15 @@ table.admin td.title-cell a { color: var(--ink); font-weight: 500; }
 }
 
 
-/* ---------------- PDF 在线阅读页 + 中文旁注（折叠） ---------------- */
-.pdfview-wrap { padding: 22px 0 48px; }
-.pdfview-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
-.pdfview-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-.pdfview-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
-.pdfview-body.has-notes { grid-template-columns: minmax(0, 1fr) 380px; }
-.pdfview-main { min-width: 0; }
-.pdfview-frame { width: 100%; height: 82vh; min-height: 560px; border: 1px solid var(--line); border-radius: var(--radius); background: #f2f2f2; }
-.pdfview-notes { min-width: 0; }
-.notes-head h2 { margin: 0 0 2px; font-size: 17px; color: var(--ink); }
+/* ---------------- 摘要页：PDF 预览 + 右侧中文旁注（折叠） ---------------- */
+.pdf-with-notes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; }
+.pdf-with-notes.has-notes { grid-template-columns: minmax(0, 1fr) 360px; }
+.pdf-with-notes-main { min-width: 0; }
+.notes-panel { min-width: 0; }
+.notes-panel-head h3 { margin: 0 0 2px; font-size: 16px; color: var(--ink); }
 .note-count { display: inline-block; margin-left: 6px; padding: 0 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 12px; vertical-align: middle; }
-.notes-head .small { margin: 0 0 10px; }
-.notes-list { display: flex; flex-direction: column; gap: 10px; }
+.notes-panel-head .small { margin: 0 0 10px; }
+.notes-panel-list { display: flex; flex-direction: column; gap: 10px; }
 .note-item { border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-soft); }
 .note-item > summary { cursor: pointer; list-style: none; display: flex; gap: 8px; align-items: baseline; padding: 10px 12px; font-weight: 600; color: var(--ink); }
 .note-item > summary::-webkit-details-marker { display: none; }
@@ -472,6 +468,5 @@ table.admin td.title-cell a { color: var(--ink); font-weight: 500; }
 .note-anchor, .note-author, .note-source { margin-top: 8px; }
 
 @media (max-width: 1080px) {
-  .pdfview-body.has-notes { grid-template-columns: minmax(0, 1fr); }
-  .pdfview-frame { height: 70vh; }
+  .pdf-with-notes.has-notes { grid-template-columns: minmax(0, 1fr); }
 }
