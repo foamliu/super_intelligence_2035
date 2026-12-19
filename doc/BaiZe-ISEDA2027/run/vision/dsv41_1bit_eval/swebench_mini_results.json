@@ -223,5 +223,50 @@
     "status": "no_patch",
     "resolved": false,
     "failure_reason": "empty patch"
+  },
+  {
+    "instance_id": "django__django-12273",
+    "repo": "django/django",
+    "base_commit": "927c903f3cd25c817c21738328b53991c035b415",
+    "start_time": "2026-12-19 19:09:05",
+    "predict_wall_s": 1576.1,
+    "predict_rc": 0,
+    "predict_timed_out": false,
+    "patch_bytes": 599,
+    "stdout_tail": " assigned value, allowing pk=None on MTI child models to create a new copy rather than overwrite the existing object. Verified by running the upstream regression tests (test_create_new_instance_with_p",
+    "stderr_tail": "",
+    "resolved": true,
+    "eval_rc": 0,
+    "status": "resolved"
+  },
+  {
+    "instance_id": "django__django-12276",
+    "repo": "django/django",
+    "base_commit": "53d8646f799de7f92ab9defe9dc56c6125448102",
+    "start_time": "2026-12-19 19:37:04",
+    "predict_wall_s": 518.6,
+    "predict_rc": 0,
+    "predict_timed_out": false,
+    "patch_bytes": 2690,
+    "stdout_tail": "Input` so that required isn't rendered on file inputs when initial data exists. Updated widget tests by moving the `test_use_required_attribute` test from `ClearableFileInputTest` to `FileInputTest`. ",
+    "stderr_tail": "",
+    "resolved": true,
+    "eval_rc": 0,
+    "status": "resolved"
+  },
+  {
+    "instance_id": "django__django-12304",
+    "repo": "django/django",
+    "base_commit": "4c1b401e8250f9f520b3c7dc369554477ce8b15a",
+    "start_time": "2026-12-19 19:47:27",
+    "predict_wall_s": 688.9,
+    "predict_rc": 0,
+    "predict_timed_out": false,
+    "patch_bytes": 488,
+    "stdout_tail": "dels/enums.py`, making all `Choices`/`IntegerChoices`/`TextChoices` enum classes non-callable during template variable resolution while preserving enum subclassing. Verified the reported template comp",
+    "stderr_tail": "",
+    "resolved": true,
+    "eval_rc": 0,
+    "status": "resolved"
   }
 ]

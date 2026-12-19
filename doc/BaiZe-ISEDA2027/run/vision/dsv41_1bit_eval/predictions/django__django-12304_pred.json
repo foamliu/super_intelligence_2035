@@ -1,0 +1,7 @@
+[
+  {
+    "instance_id": "django__django-12304",
+    "model_name_or_path": "DSV41-1bit-IQ1_S",
+    "model_patch": "diff --git a/django/db/models/enums.py b/django/db/models/enums.py\nindex f48143ddaf..642d84921c 100644\n--- a/django/db/models/enums.py\n+++ b/django/db/models/enums.py\n@@ -8,6 +8,8 @@ __all__ = ['Choices', 'IntegerChoices', 'TextChoices']\n class ChoicesMeta(enum.EnumMeta):\n     \"\"\"A metaclass for creating a enum choices.\"\"\"\n \n+    do_not_call_in_templates = True\n+\n     def __new__(metacls, classname, bases, classdict):\n         labels = []\n         for key in classdict._member_names:\n"
+  }
+]
