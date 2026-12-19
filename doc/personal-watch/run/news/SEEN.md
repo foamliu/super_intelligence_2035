@@ -5551,3 +5551,11 @@
 | 2026-12-19 | 国家级物流大数据平台“物流有数”发布：首发 3 类 30 余款产品，与 95306 共建多式联运智能体 | 央视网 `ARTItC2oOr09ixCx8yM0T35E261219` | news（第 497 轮 · §4 · 正文全文已读） | https://jingji.cctv.com/2026/12/19/ARTItC2oOr09ixCx8yM0T35E261219.shtml |
 | 2026-12-19 | 北京日报智源 GEO 加入百度百科“知源·可信知识共建联盟”，联合验证“西兴隆街”词条 | 钛媒体 `8246775`（北京日报稿） | news（第 497 轮 · §4 · 正文全文已读） | https://www.tmtpost.com/8246775.html |
 | 2026-12-19 | 科大讯飞推出 AI 鼠标 AM60：磁吸录音 + 数字激光演示器，到手 657 元 | IT之家 `1/044/606` | news（第 497 轮 · §5 · 正文全文已读） | https://www.ithome.com/1/044/606.htm |
+| 2026-12-20 | 为 AI Coding 而生：Anthropic 开源类 Rust 语言 Rattle，含 AnTT 定理证明器和 x86 形式化模型 | IT之家 `1/044/616` | news（第 498 轮 · §1 · 正文全文已读） | https://www.ithome.com/1/044/616.htm |
+| 2026-12-20 | OpenAI GPT-6.3 Astra 学会汽修了，听声就能修 | IT之家 `1/044/632`（转量子位） | news（第 498 轮 · §1 · 正文全文已读） | https://www.ithome.com/1/044/632.htm |
+| 2026-12-20 | Screen Time Is Not World Time: Two Clocks for Understanding Temporally Desynchronized Video（TwoclockBench / DTR） | arXiv `2612.26095`（research 2026-12-20 news_ready） | news（第 498 轮 · §1 · arXiv 摘要已核） | https://arxiv.org/abs/2612.26095 |
+| 2026-12-20 | 拒绝 Cookie 只是走过场？OpenDingo 实测 42% 的网站仍追踪、近半在确认前就已启动 | IT之家 `1/044/567` | news（第 498 轮 · §4 · 正文全文已读） | https://www.ithome.com/1/044/567.htm |
+| 2026-12-20 | The Non-Player Character Bank（NPCBank：7 游戏 / 37 NPC / 20,655 用例 / 21 能力） | arXiv `2612.28679`（research 2026-12-20 news_ready） | news（第 498 轮 · §4 · arXiv 摘要已核） | https://arxiv.org/abs/2612.28679 |
+| 2026-12-20 | 联想百应 AI 主机 D50 发布：AMD R5 3500U、16+500GB 存储，2999 元 | IT之家 `1/044/610` | news（第 498 轮 · §5 · 正文全文已读） | https://www.ithome.com/1/044/610.htm |
+| 2026-12-20 | 布局先进封装：TCL 展出玻璃基封装载板、310mm×310mm 方形硅片 | IT之家 `1/044/528` | news（第 498 轮 · §5 · 正文全文已读） | https://www.ithome.com/1/044/528.htm |
+| 2026-12-20 | 中外专家共议具身智能落地“最后一公里”：唐剑称“ChatGPT时刻”需真实场景通用任务成功率至少 60% | 中新网 `10751807` | news（第 498 轮 · §6 · 正文全文已读） | https://www.chinanews.com.cn/cj/2026/12-19/10751807.shtml |
