@@ -70,9 +70,9 @@ ETA: (实测 2026-12-18 10:27 刷新(T59) · 主窗口 T2=09:52→now + 短窗 T
   执行动作：报告中把 wall>=1790 的题单列一列（标 timeout-budget），从能力结论中剥离（铁律2 infra≠能力）。下一轮是否改 2400s 由用户令决定。 -->
 ```
 PHASE:        Phase 10 · 五组并发评测并行：(A) deepseek-v4-pro SWE-bench 6×500（1213：arm0-4 报告已出；🔴 arm5 qiming 假 patch 删 323 infra resume 重跑中）· (B) qwen/kimi/glm/flash 4 组 SWE-bench 6×500（✅ glm 全完成；🔴 kimi arm5 重 eval 跑中；flash/qwen arm5 resume 中）· (C) TB doubao 6×89 首轮已收口（1214）· (D) 🔴 TB 2.1 enableBash 修复后重跑（12-19 令 · 89 全量跑中）
-     当前动作:    wake2764（12-19 例行巡检）：✅ **glm eval+报告全完成(09:49)** Pass@1 = 320/331/336/338/365/228。✅ **已起 kimi arm5 重 eval**(PID 3059970：旧 results+marker 已 mv 至 .BAK_polluted、arm0-4 SKIP、arm5 500 题 docker eval 跑中 ~1h)。✅ TB 1219 全量 6 臂 serial 跑中(08:55 放，09:48 result.json=13/11/18/9/9/9)。✅ 3 arm5 resume 活跃(1213=3603033/qwen=437097/flash=941517)。✅ relay 4104252、0 runaway(60G 高 RSS 均 pretrain 别线)。inbox 无本线新令(RUN_ID 366=posttrain .17 只读，本机 SKIP)。
-     下一步:    ① kimi arm5 重 eval 收口(~1h) → 自动重出 kimi 报告(arm5 41.2% → X% 对照)。② TB 89 全量收口(~14:00-15:00) → `bash eval_terminalbench_6x89.sh 1219_doubao_tb6x89` → 报告(首轮 4.5%/5.6% → X%/Y% 对照)。③ flash/qwen/1213 arm5 resume 收口 → 逐组 eval(错峰)。
-       阻塞:        无硬阻塞。TB 89 全量 serial 跑中(~14:00-15:00 收口)；kimi arm5 重 eval 跑中(~1h)；arm5 qiming 串行瓶颈(1213 剩~204/qwen~200/flash~103)；qwen arm5 为 ETA 最大不确定项。
+      当前动作:    wake2767（12-19 10:00 例行巡检）：✅ glm eval+报告全完成(09:49) Pass@1=320/331/336/338/365/228。✅ kimi arm5 重 eval 跑中(PID 3059970，docker eval 150/500)。✅ TB 1219 全量 6 臂 serial 跑中(08:55 放，10:00 result.json arm0 12/arm1 9/arm2 16/arm3 8/arm4 6/arm5 7)。✅ 3 arm5 resume 活跃(1213=3603033/qwen=437097/flash=941517)。✅ relay 4104252、0 runaway(60G 高RSS 均 pretrain 别线)。inbox 无本线新令(RUN_ID 366=posttrain .17 只读，本机 SKIP)。
+      下一步:    ① kimi arm5 重 eval 收口(~1h) → 自动重出 kimi 报告(arm5 41.2% → X% 对照)。② TB 89 全量收口(~14:00-15:00) → `bash eval_terminalbench_6x89.sh 1219_doubao_tb6x89` → 报告(首轮 4.5%/5.6% → X%/Y% 对照)。③ flash/qwen/1213 arm5 resume 收口 → 逐组 eval(错峰)。
+        阻塞:        无硬阻塞。TB 89 全量 serial 跑中(~14:00-15:00 收口)；kimi arm5 重 eval 跑中(~1h)；arm5 qiming 串行瓶颈(1213 剩~204/qwen~200/flash~103)；qwen arm5 为 ETA 最大不确定项。
       ERROR_COUNT:  0
 ```
 
