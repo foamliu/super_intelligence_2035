@@ -133,5 +133,35 @@
     "resolved": true,
     "eval_rc": 0,
     "status": "resolved"
+  },
+  {
+    "instance_id": "django__django-12050",
+    "repo": "django/django",
+    "base_commit": "b93a0e34d9b9b99d41103782b7e7aeabf47517e3",
+    "start_time": "2026-12-19 17:41:58",
+    "predict_wall_s": 434.1,
+    "predict_rc": 0,
+    "predict_timed_out": false,
+    "patch_bytes": 2064,
+    "stdout_tail": " Fixed Query.resolve_lookup_value() so list and tuple lookup values are resolved recursively while preserving the input iterable type instead of coercing lists to tuples. Added a regression test verif",
+    "stderr_tail": "",
+    "resolved": true,
+    "eval_rc": 0,
+    "status": "resolved"
+  },
+  {
+    "instance_id": "django__django-12143",
+    "repo": "django/django",
+    "base_commit": "5573a54d409bb98b5c5acdb308310bed02d392c2",
+    "start_time": "2026-12-19 17:50:56",
+    "predict_wall_s": 754.4,
+    "predict_rc": 0,
+    "predict_timed_out": false,
+    "patch_bytes": 1616,
+    "stdout_tail": "corded (verified): Fixed the regex injection issue in ModelAdmin._get_edited_object_pks by escaping the formset prefix and primary key field name with re.escape(). Added a regression test covering a p",
+    "stderr_tail": "",
+    "resolved": true,
+    "eval_rc": 0,
+    "status": "resolved"
   }
 ]
