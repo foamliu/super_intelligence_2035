@@ -1,5 +1,11 @@
  WAITING: 0
 
+> 🚀 opencode session 2026-12-19 16:0x · **SWE-bench Mini v4 监控 · instance 2/50 进行中（turn 40, 0 ctx errors）**：
+> **健康**：orchestrator PID 3681796（24min）+ server PID 3652757 port 8188 health=ok + cline PID 3698052（instance 2 django__django-11815, Enum migration bug, turn 40 / 43 tool calls / 0 context errors / messages 104KB）。instance 1/50 RESOLVED ✅ 不变。
+> **L2 六集 ✅ 不变**（l2_avg=61.2%）：gsm8k=90% · math=5% · humaneval=71% · mbpp=48% · bbh=94% · mmlu=59%。
+> **吞吐最高（答用户①）**：ggml-org 全优化 = **15.0–15.6 gen tok/s**（vision 现有权限实测，无需 sudo）；ik_llama.cpp = 9.5。
+> **环境**：load ~191 · GPU6+7=44GB（llama-server）· GPU5=posttrain SFT 100%（不碰）· available RAM ~675GB · MCP 健康 ✅。全部旧活跃令仍 ✅。**WAITING: 0**。
+
 > 🚀 opencode session 2026-12-19 15:5x · **SWE-bench Mini v4 · instance 1/50 RESOLVED ✅ · 全流程跑通**：
 > **里程碑**：instance 1/50 (django__django-11790) → cline 产出正确 patch（1875B, 783s wall）→ Docker eval **RESOLVED** ✅。patch 修复 AuthenticationForm maxlength regression（`self.fields['username'].widget.attrs['maxlength']` 未设置）+ 补测试断言。**v4 全流程跑通**：full clone → cline 读源码修 bug → git diff → Docker eval → resolved。
 > **编排**：`/tmp/opencode/vision_dsv41_swebench_v4.sh` PID 3681796 → instance 2/50 (django__django-11815) 进行中。ETA ~12h（~15min/instance × 50）。
