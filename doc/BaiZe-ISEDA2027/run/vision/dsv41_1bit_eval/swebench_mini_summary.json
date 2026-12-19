@@ -1,13 +1,13 @@
 {
   "model": "DeepSeek-V4.1-Flash-1214-UD-IQ1_S",
   "dataset": "SWE-bench Verified Mini (50)",
-  "resolved": 28,
-  "total": 34,
-  "resolved_pct": 82.35294117647058,
+  "resolved": 31,
+  "total": 37,
+  "resolved_pct": 83.78,
   "no_patch": 3,
   "failed": 3,
   "infra": 0,
-  "note": "In progress: 34/50 done, 16 remaining. Updated by wake at 02:23.",
+  "note": "In progress: 37/50 evaluated, instance 38 (sphinx-8269) in eval, 12 remaining to predict. Updated by wake at 03:33.",
   "results": [
     {
       "instance_id": "django__django-11790",
@@ -521,6 +521,51 @@
       "eval_rc": 0,
       "status": "failed",
       "failure_reason": "tests failed"
+    },
+    {
+      "instance_id": "sphinx-doc__sphinx-8035",
+      "repo": "sphinx-doc/sphinx",
+      "base_commit": "5e6da19f0e44a0ae83944fb6ce18f18f781e1a6e",
+      "start_time": "2026-12-20 02:04:43",
+      "predict_wall_s": 1798.3,
+      "predict_rc": 1,
+      "predict_timed_out": false,
+      "patch_bytes": 8190,
+      "stdout_tail": "tTokens\":2389480,\"outputTokens\":15921,\"cacheReadTokens\":2340477,\"cacheWriteTokens\":0,\"totalCost\":0},\"aggregateUsage\":{\"inputTokens\":2389480,\"outputTokens\":15921,\"cacheReadTokens\":2340477,\"cacheWriteTo",
+      "stderr_tail": "{\"ts\":\"2026-12-19T18:34:42.453Z\",\"type\":\"error\",\"message\":\"request (65925 tokens) exceeds the available context size (65536 tokens), try increasing it\"}\n",
+      "resolved": true,
+      "eval_rc": 0,
+      "status": "resolved"
+    },
+    {
+      "instance_id": "sphinx-doc__sphinx-8056",
+      "repo": "sphinx-doc/sphinx",
+      "base_commit": "e188d56ed1248dead58f3f8018c0e9a3f99193f7",
+      "start_time": "2026-12-20 02:36:19",
+      "predict_wall_s": 1202.9,
+      "predict_rc": 0,
+      "predict_timed_out": false,
+      "patch_bytes": 2415,
+      "stdout_tail": "n_use_param=True`, producing distinct `:param:`/`:type:` entries for each parameter (including the optional marker). Updated CHANGES. Verified via direct execution against the parser for both `napoleo",
+      "stderr_tail": "",
+      "resolved": true,
+      "eval_rc": 0,
+      "status": "resolved"
+    },
+    {
+      "instance_id": "sphinx-doc__sphinx-8265",
+      "repo": "sphinx-doc/sphinx",
+      "base_commit": "b428cd2404675475a5c3dc2a2b0790ba57676202",
+      "start_time": "2026-12-20 02:58:09",
+      "predict_wall_s": 1060.0,
+      "predict_rc": 0,
+      "predict_timed_out": false,
+      "patch_bytes": 3111,
+      "stdout_tail": "ult tuple rendering in sphinx.pycode.ast.unparse() by restoring tuple parentheses in visit_Tuple (including single-element tuples) and adjusting visit_Subscript so tuple type slices remain correctly f",
+      "stderr_tail": "",
+      "resolved": true,
+      "eval_rc": 0,
+      "status": "resolved"
     }
   ]
 }
