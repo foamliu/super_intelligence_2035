@@ -81,3 +81,24 @@ INSERT INTO paper_notes(identifier,kind,lang,anchor,title,body,author,source,sor
   （包裹在 `<span class="footer-beian">`）。
 - `static/style.css` 新增 `.footer-beian` 样式。
 - 验证：`curl -s http://127.0.0.1:8501/ | grep 沪ICP备` → 命中；首页/摘要页均有。
+
+---
+
+## 追加 · 2026-12-19 首页统计数字改「真」（用户令：「xianlun 网站中很多数字都是假的，可否改成真的」）
+
+**问题根源**：`seed.py` 造的 10 篇示例论文（`WY-2026-0001..0010`，`seed@wenyuan.example`）带随机假数
+（`views=rng.randint(180,1600)` / `downloads=rng.randint(40,420)`，合计 **11,510 浏览 / 2,573 下载**），
+另「学科分类」原先取 `categories|length`=14（全部预设分类，非实际有论文的分类）。
+
+**处置**（已执行，全可回滚）：
+
+1. 备份：`data/wenyuan.sqlite3.bak-20261219-125200`（sqlite online backup）、`app.py.bak-20261219-125200`、`templates/index.html.bak-20261219-125200`。
+2. DB：`UPDATE papers SET status='hidden', views=0, downloads=0, featured=0 WHERE identifier LIKE 'WY-2026-%'`（10 行；status 用站点既有值 `hidden`，/abs 与 /pdf 即 404，列表/搜索/统计/站点地图全部自动排除；PDF 文件未删）。
+3. `app.py` `inject_globals()` 的 stats 查询加 `COUNT(DISTINCT CASE WHEN category <> '' THEN category END) AS cats_used`，异常兜底 dict 补 `"cats_used": 0`。
+4. `templates/index.html` 两处 `{{ categories|length }}` → `{{ stats.cats_used }}`。
+5. `sudo systemctl restart wenyuan`。
+
+**效果（实测）**：`24 公开预印本（= 真实 arXiv 译版数）/ 4 个学科分类（cs.AI 15 · cs.CL 4 · cs.LG 3 · cs.SE 2）/ 累计阅读 614→实时递增 / PDF 下载 62`；
+页脚 `已公开 24 篇 · 累计浏览 N · 下载 N`、about 页三项统计同源；首页「编辑推荐」随 featured=0 自然隐藏；
+`/about` 各分类「已收录 N 篇」为真实计数（未用分类显示 0）。
+`views` 由 `/abs/<id>` 每次真实请求 +1、`downloads` 由 `/pdf/<id>/download` +1（app 内既有逻辑，未改）。

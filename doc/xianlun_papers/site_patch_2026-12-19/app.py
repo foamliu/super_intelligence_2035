@@ -303,7 +303,9 @@ def inject_globals():
         cats = db.execute("SELECT * FROM categories ORDER BY sort_order").fetchall()
         stats = db.execute(
             "SELECT COUNT(*) AS total, COALESCE(SUM(views),0) AS views,"
-            " COALESCE(SUM(downloads),0) AS downloads FROM papers WHERE status='published'"
+            " COALESCE(SUM(downloads),0) AS downloads,"
+            " COUNT(DISTINCT CASE WHEN category <> '' THEN category END) AS cats_used"
+            " FROM papers WHERE status='published'"
         ).fetchone()
         recent_cats = db.execute(
             "SELECT category, COUNT(*) AS n FROM papers WHERE status='published'"
@@ -317,7 +319,7 @@ def inject_globals():
         }
     except Exception:  # 数据库异常时仍能渲染错误页
         cats, recent_cats, cat_counts = [], [], {}
-        stats = {"total": 0, "views": 0, "downloads": 0}
+        stats = {"total": 0, "views": 0, "downloads": 0, "cats_used": 0}
     return {
         "site_name": SITE_NAME,
         "site_name_en": SITE_NAME_EN,
