@@ -8,6 +8,8 @@
 
 > ⚠️ **git 事故（02:17~02:3x·12-20）**：data wake1057（06f6b58303）误删 **29465 文件**并已 push → origin/main 一度缺 29465 文件（含我 MEMORY）。data 已在本地造 restore 提交 `4665ab863a`（未 push，data 线自己在推）。**我本轮动作**：① 本地 merge origin/main（ee92cc5c04，干净无冲突）但 push 被 posttrain/vision 连续 auto-commit 追跑 + 别线未提交工作树文件挡 merge，推不动；② 改用 **worktree 隔离**（/tmp/gitpush_pretrain，基于 origin/main）只 push 我 2 文件（MEMORY_PRETRAIN_2B.md + daily-memories/2026-12-20.md）→ **成功 `3d33cf2125`**，我 MEMORY 已在 origin/main 恢复。⚠️ 29463 文件仍待 data 线推 restore；🚫 我不代推 data 的 restore（data 负责，勿 `git add -A` / 勿 reset --hard 共享树）。
 
+> 📋 **心跳（02:36·12-20·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——ckpt **542000 ✅**（`latest_checkpointed_iteration.txt`=542000·iter_0542000 00:49落盘·下个 544000≈05:00）·launcher 双机活（torchrun rank0 **2003902** etime 12d21h·`.29` worker ssh **1995247** node_rank=1·mamba2·blockwise FP8·flash·700000 iters·.12=node_rank0 master_addr=10.239.2.12·`cursor_offsets_350k_120shard.json` 已注入）·**L1 540k ✅60.50%**·**L2 540k ✅COMPLETE Avg=22.67%**（gsm8k 3.0%·math 3.0%·humaneval 26.0%·mbpp 3.0%·bbh 71.0%·mmlu 30.0%）·两 autoq sleeping 等 550k（L1 **1288663**·L2 **2611414**）·relay v2 **693857**(ops_relay_v2.sh·etime 3d8h)·data loop deepseek✅(PID **2332820**)·inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**·git 0 ahead/0 behind。
+
 > 📋 **心跳（02:32·12-20·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——ckpt **542000 ✅**（`latest_checkpointed_iteration.txt`=542000·iter_0542000 已落盘 00:49·下个 544000）·launcher 双机活（torchrun rank0 **2003902** etime 12d21h·`.29` worker ssh **1995247**·mamba2·blockwise FP8·flash·700000 iters·.12=node_rank0 master_addr=10.239.2.12）·`.12` 8 GPU **96–100%/~75G** 全活。**L1 540k ✅60.50%**·**L2 540k ✅COMPLETE Avg=22.67%**（gsm8k 3.0%·math 3.0%·humaneval 26.0%·mbpp 3.0%·bbh 71.0%·mmlu 30.0%）·两 autoq DONE sleeping 等 550k（L1 **1288663**·L2 **2611414**·ppid=1）。relay v2 **693857**(ops_relay_v2.sh·state=.last_run_id.12·ppid=1·etime 3d7h)·data loop **520833**(deepseek✅·ppid=1·etime 2d14h)。inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**。git 0 ahead/0 behind。
 
 > 📦 02:10~02:30 12-20 三连心跳已归档（例行巡检·无新令·训练 542k 健康·L1 540k 60.50%·L2 540k COMPLETE Avg 22.67%·relay v2 693857/data loop 520833 deepseek/L1+L2 autoq 健康·12-16 令三件套闭环）→ daily-memories/2026-12-20.md
@@ -92,8 +94,8 @@
 
 > 📋 **#5300 心跳（13:24·12-07）· ✅ S1/S2 重叠.npy文档级实测任务闭合** · 实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · 逐类web 1.14%/code 0.07%/math 18.51% · vs #4221旧52.16%→降幅48.0pp · **交付**：reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html(22KB) + pretrain/measure_s1s2_overlap_npy.py
 
-## 进度快照（#542000 · 2026-12-20 02:17）· WAITING=0
-**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter≈542000/700000（latest_checkpointed_iteration=542000·下个 544000） · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash·WSD lr=1e-3 · **ckpt=542000(✅已落盘)** · next=544000 · eval@540k: L1 ✅60.50% · **L2 ✅COMPLETE Avg=22.67%**（gsm8k 3.0%·math 3.0%·humaneval 26.0%·mbpp 3.0%·bbh 71.0%·mmlu 30.0%）
+## 进度快照（#542000 · 2026-12-20 02:36）· WAITING=0
+**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter≈542000/700000（latest_checkpointed_iteration=542000·下个 544000） · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash·WSD lr=1e-3 · **ckpt=542000(✅已落盘 00:49)** · next=544000 · eval@540k: L1 ✅60.50% · **L2 ✅COMPLETE Avg=22.67%**（gsm8k 3.0%·math 3.0%·humaneval 26.0%·mbpp 3.0%·bbh 71.0%·mmlu 30.0%）
 **S1/S2 重叠 .npy 实测**：**✅ 已闭合(#5300·12-07令)** · .npy文档级实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · vs #4221旧52.2%降幅48.0pp/92.0%相对 · 交付: reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html
 **ETA（口径定稿 2026-12-07 用户令）**：≈ **2027-01-03** · 剩余 ~160,000 step × 7.9 s ≈ 14.6 天 · 旧口径 `2026-12-25` 作废
 
@@ -119,4 +121,4 @@
 
 **当前数据口径**: TSV=`configs/blend_s2_preblend.tsv`(9src) · cursor=`cursor_offsets_350k_120shard.json` · 9src/120shard/web40/code40/math20
 
-**下一步**: 监控训练健康·L1/L2 540k 均 COMPLETE（L1 60.50% / L2 22.67%）·两 autoq sleeping 等 550k ckpt·relay v2/data loop 健康·下个 ckpt 544000 · 当前02:17 Dec20
+**下一步**: 监控训练健康·L1/L2 540k 均 COMPLETE（L1 60.50% / L2 22.67%）·两 autoq sleeping 等 550k ckpt·relay v2/data loop 健康·下个 ckpt 544000 · 当前02:36 Dec20
