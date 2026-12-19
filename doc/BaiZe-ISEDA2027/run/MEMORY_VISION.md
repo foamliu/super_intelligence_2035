@@ -1,12 +1,14 @@
  WAITING: 0
 
-> 🚀 opencode session 2026-12-20 07:00 · **SWE-bench Mini v4 · 49/50 evaluated · 38 RESOLVED ✅ · instance 50 (sphinx-9698) 最后一题 predict 中 · 自治编排健康 · finalization monitor PID 383045 等待中**：
-> **进度**（49/50 evaluated · 38 RESOLVED）：instance 48 (sphinx-9367) 06:55 RESOLVED（patch=1215B）→ instance 49 (sphinx-9461) 06:55 NO_PATCH 3.7s 空退出（infra，已加入 finalization 补跑列表）→ instance 50 (sphinx-9698) 06:55 起跑 · cline PID 631041 (~5min) 活跃修改 python.py/test_domain_py.py · 38 resolved + 4 FAILED（sphinx-10435/10673/7985/8269 能力）+ 3 NO_PATCH infra（django-12262 + sphinx-8475 + sphinx-9461 → finalization 补跑）+ 4 NO_PATCH 能力（django-11885 / sphinx-7590 timeout / sphinx-8551 rc=1 / sphinx-9229 timeout）。最后一题 ETA ~07:15-07:30。
-> **健康**：orchestrator PID 3681796 (15h18m) + server PID 3652757 (15h44m) port 8188 health=ok（64K ctx,1 slot,ngl27 ncmoe10 + DSpark spec + q8kv + numa + mmap+mlock）· 0 context errors · DSpark spec decoding 工作正常。
-> **finalization monitor**（PID 383045, `/tmp/opencode/vision_swebench_finalize.sh`）：等 orchestrator 结束 → 补跑 12262+8475+9461（三个 infra 空退出，已更新脚本加入 9461）→ 重生报告 → anti-cheat 扫描 → 打印最终汇总。
-> **L2 六集 ✅ 已验证**（l2_avg=61.2%）：gsm8k=90 · math=5 · humaneval=71 · mbpp=48 · bbh=94 · mmlu=59。
+> 🚀 opencode session 2026-12-20 07:14 · **SWE-bench Mini v4 ✅ 全部完成 · 39/50 resolved (78.0%) · anti-cheat clean · 12-19 用户令全部交付**：
+> **SWE-bench Verified Mini 最终结果**：39/50 resolved (78.0%) · no_patch=7 · failed=4 · infra=0 · anti-cheat: 50 patches scanned, no suspicious patterns。
+> - 39 RESOLVED · 4 FAILED（sphinx-10435/10673/7985/8269，有 patch 但测试未通过 = 能力限制）· 7 NO_PATCH（django-12262/11885 + sphinx-7590/8475/8551/9229/9461，其中 12262/8475/9461 补跑仍 4s 空退出 = 持续性 infra 异常）。
+> - instance 50 (sphinx-9698) 最后题 07:09 eval → 07:11 RESOLVED（patch=1786B wall=865.8s）→ orchestrator ALL DONE 07:11:59 → finalization 补跑 3 infra → anti-cheat → 最终汇总 07:13:32。
+> **L2 六集 ✅**（l2_avg=61.2%）：gsm8k=90 · math=5 · humaneval=71 · mbpp=48 · bbh=94 · mmlu=59。
 > **吞吐最高（答用户①）**：ggml-org 全优化 = **15.0–15.6 gen tok/s**（vision 现有权限实测，无需 sudo）；ik_llama.cpp = 9.5。
-> **更新**：本轮（07:00）心跳——orchestrator PID 3681796 (15h18m) + server PID 3652757 port 8188 health=ok + finalization monitor PID 383045 (3h22m) 全活 · instance 50 (sphinx-9698) 最后一题 predict 中（cline 活跃修改源码）· ETA ~07:15-07:30 · load~198 · GPU6+7=88GB · GPU4-5=posttrain SFT 100%（不碰）· RAM 664GB avail · MCP 健康 · 全部旧活跃令仍 ✅。**WAITING: 0**。
+> **交付物**：`reports/report_dsv41_1bit_eval_zh.html`（130行，含吞吐表+L2逐项+SWE-bench 50题逐条+口径复现命令）+ `reports/dsv41_1bit_eval_summary.json`（全部原始数字落盘）。
+> **server**：llama-server PID 3652757 port 8188 health=ok 仍在运行（GPU6+7=88GB，可留给后续任务）。
+> **更新**：本轮（07:14）——12-19 用户令（DSV41 1-bit L2+SWE-bench 评测）全部完成 · load~196 · GPU4-5=posttrain SFT 100%（不碰）· RAM 664GB avail · MCP 健康 · 全部旧活跃令仍 ✅。**WAITING: 0**。
 
 > 📦 12-19 16:0x–22:25 的逐次心跳已归档至 `daily-memories-vision/2026-12-19.md`（session 16:0x–22:25，10+ 条）。MEMORY 仅保留最新一条。
 
@@ -25,13 +27,13 @@
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | **SWE-bench Mini v4 进行中（64K ctx, full clone 修复）** · L2 ✅ (l2_avg=61.2%) · SWE-bench 47/50 evaluated · 37 RESOLVED ✅ · 吞吐优化已闭合（最高 15.0-15.6 gen t/s） · P0-P14+V3 全闭合 ✅ |
+| PHASE | **12-19 用户令全部交付 ✅** · L2 ✅ (l2_avg=61.2%) · SWE-bench Mini ✅ (39/50=78.0%) · 吞吐优化已闭合（最高 15.0-15.6 gen t/s） · P0-P14+V3 全闭合 ✅ |
 | WAITING | 0 |
-| 已完成 | **L2 六集 ✅**：gsm8k=90% · math=5% · humaneval=71% · mbpp=48% · bbh=94% · mmlu=59% · l2_avg=61.2% · **吞吐优化 ✅**：ggml-org 全优化=15.0-15.6 t/s（最高）· ik_llama.cpp=9.5 t/s · **报告 ✅**：report_dsv41_1bit_eval_zh.html + summary JSON · P0-P14+V3 全闭合 · 1-bit 下载 ✅ · CUDA build ✅ · 对照矩阵 ✅ · MCP 健康 ✅ |
-| 当前动作 | SWE-bench Mini v4（64K ctx, full clone 修复）：47/50 evaluated · 37 RESOLVED ✅ · 4 FAILED（sphinx-10435/10673/7985/8269 能力）· 2 NO_PATCH infra（12262/8475 待补跑）· 4 NO_PATCH 能力（11885/7590/8551/9229）· instance 48 (sphinx-9367) predict 中. 编排 PID 3681796. Server PID 3652757. Finalize PID 383045. ETA ~08:00-08:30. |
-| 下一步 | ① SWE-bench Mini 跑完后 finalization monitor 自动：补跑 12262+8475（infra）→ 重生报告 → anti-cheat → 最终汇总 · ② 全部旧活跃令仍 ✅ |
-| 阻塞 | 无硬阻塞。12262+8475 NO PATCH 3.3s 空退出 = infra 异常（finalization 自动补跑）。4 FAILED = 有 patch 但未通过测试（能力限制，非 infra）。7590/9229 no_patch timeout = 能力限制。load ~199（posttrain SFT GPU4-5），评测可在高 load 下进行但报告标注 load。 |
-| 更新 | **2026-12-20 (06:50)**：SWE-bench v4 进度 47/50 evaluated · 37 RESOLVED ✅（sphinx-9320 新增 resolved patch=2194B）· instance 48 (sphinx-9367) predict 中 · finalization monitor PID 383045 等待 · L2 ✅ l2_avg=61.2% 不变 · load~199 · server health=ok · 0 context errors · MCP 健康 · 全部旧活跃令仍 ✅。 |
+| 已完成 | **L2 六集 ✅**：gsm8k=90% · math=5% · humaneval=71% · mbpp=48% · bbh=94% · mmlu=59% · l2_avg=61.2% · **吞吐优化 ✅**：ggml-org 全优化=15.0-15.6 t/s（最高）· ik_llama.cpp=9.5 t/s · **SWE-bench Mini ✅**：39/50 resolved (78.0%), anti-cheat clean · **报告 ✅**：report_dsv41_1bit_eval_zh.html + summary JSON · P0-P14+V3 全闭合 · 1-bit 下载 ✅ · CUDA build ✅ · 对照矩阵 ✅ · MCP 健康 ✅ |
+| 当前动作 | 12-19 用户令全部完成。server PID 3652757 port 8188 仍在运行（可留给后续任务）。 |
+| 下一步 | ① 全部旧活跃令仍 ✅（波形 VQA 三阶段、12-08 HTML 报告、12-01 方案调研等）· ② server 可按需停或留 |
+| 阻塞 | 无硬阻塞。SWE-bench 7 no_patch 中 3 个（12262/8475/9461）= 持续性 infra 异常（4s 空退出，补跑仍如此），4 个 = 能力限制（timeout/empty）。4 failed = 能力限制。 |
+| 更新 | **2026-12-20 (07:14)**：12-19 用户令全部交付——SWE-bench Mini 39/50=78.0% · L2 l2_avg=61.2% · 吞吐最高 15.0-15.6 t/s · anti-cheat clean · 报告+JSON 已更新 · load~196 · server health=ok · MCP 健康 · 全部旧活跃令仍 ✅。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
