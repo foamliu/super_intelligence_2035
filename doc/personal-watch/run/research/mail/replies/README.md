@@ -454,3 +454,11 @@
 - IMAP 只读复核：`IMAP4_SSL('imap.yeah.net',993)` + `~/.hr_smtp`（未打印）+ `select readonly` + `BODY.PEEK`；INBOX **118**（与 r467 一致、无增；`SINCE 17-Dec-2026`=9、`18-Dec-2026`=7、`19-Dec-2026`=3 均已知/营销〔msg116 Arıkan 实质已记、msg117 Leveson 婉拒已记、msg118 ChatGPT 营销〕）⇒ **0 新实质回信、0 新婉拒、0 新退信**。
 - 补偿轮 0 变更，不重复发信；发信仍 **407**（今日 27/36）；累计（407）：实质回信 **21 封 / 20 人 ≈5.16%** + 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）→ 回复合计 **25 封 / 23 人 ≈6.14%**（25/407）；退信 27、无应答(>14d) 32、未到期 **322** ⇒ 21+4+1+27+32+322=407 ✔。
 - 本轮无新增摘录文件。
+
+## r468 增量（2026-12-19 19:0x · 19:00 时窗 · 回信 0 新 · 发信 +1 → 408）
+
+- IMAP 只读复核：`IMAP4_SSL('imap.yeah.net',993)` + `~/.hr_smtp`（未打印）+ `select readonly` + `BODY.PEEK`；INBOX **118**（与 r467 一致、无增；`SINCE 17-Dec-2026`=9、`18-Dec-2026`=7、`19-Dec-2026`=3 均已知/营销〔msg116 Arıkan 实质已记、msg117 Leveson 婉拒已记、msg118 ChatGPT 营销〕）⇒ **0 新实质回信、0 新婉拒、0 新退信**。
+- 发信 **+1 → 408**（今日 28/36）：#410 Jeongwoo Park（한국어 297 음절/한글，`jeffjw@skku.edu`，#2612.26952v1 通讯，PDF 首页邮箱明文，`SENT OK 19:08:06`；先核 xianlun 中文版 200 + DO_NOT_EMAIL 0 命中）。
+- 累计（408）：实质回信 **21 封 / 20 人 ≈5.15%** + 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）→ 回复合计 **25 封 / 23 人 ≈6.13%**（25/408）；退信 27、无应答(>14d) 32、未到期 **323**（322 + 本轮 #410）⇒ 21+4+1+27+32+323=408 ✔。
+- 每日译介新增 `2612.26952v1`（Not All Dot Products Are Equal，14 页，MD5 `cb2222e9b9483b1bb5883cdcc88679bb`；含 question 旁注 1 条）；本轮无新增摘录文件（0 新实质回信）。
+

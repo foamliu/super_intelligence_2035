@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-19 19:0x · r468 · 19:00 时窗）**：作者 **1470** 人（编号最大 **1470**，本轮 **+5**：#1002 Omega → **Malte Schwarzkopf**（现 Brown University CS Associate Professor，Systems and Data Group Leader；`https://cs.brown.edu/people/malte` `200` / 29,169 B 明文 `malte@cs.brown.edu` ⇒ **A 级**；主页外链 `twitter.com/ms705` 但 X 页本轮仅通用壳未获 og ⇒ 不计入已核验；未发信：无 xianlun 中文版）· **Michael Abd-El-Malek**（论文时 Google, Inc.；只建档）；既有 **#1185 Andy Konwinski**（Omega 二作）/ **#1065 John Wilkes**（Omega 四作）增补代表作；#1003 Fast R-CNN → 既有 **#271 Ross Girshick**（一作）增补代表作（已发信 #204，同作者 ≤1，不重发）；#1004 SEDA → **Matt Welsh**（论文时 UC Berkeley；个人主页 `https://www.mdw.la/` `200` / 17,308 B 明文 `mdw@mdw.la` ⇒ **A 级**；主页外链 `twitter.com/mdwelsh` 单源未核验；未发信：无 xianlun 中文版）· **David Culler**（现 UC Berkeley；官方页 `https://people.eecs.berkeley.edu/~culler/` `200` / 14,558 B 明文 `culler -AT- cs.berkeley.edu` 还原 ⇒ **A 级** `culler@cs.berkeley.edu`；未发信：无 xianlun 中文版）· **Eric Brewer**（现 UC Berkeley；官方页 `https://people.eecs.berkeley.edu/~brewer/` `200` / 7,414 B 明文 `mailto:brewer@cs.berkeley.edu` ⇒ **A 级**；未发信：无 xianlun 中文版））；X 已核验 **252**（+0））
 > **当前计数（2026-12-19 18:0x · r467 · 18:00 时窗）**：作者 **1465** 人（编号最大 **1465**，本轮 **+8**：#999 → **James C. King**（论文时 IBM Thomas J. Watson Research Center；无 A 级明文现行页 ⇒ 只建档）；#1000 NSGA-II → **Kalyanmoy Deb**（论文时 IIT Kanpur, Kanpur Genetic Algorithms Laboratory；现 Michigan State University；MSU 官方托管 CV `https://www.egr.msu.edu/~kdeb/kdebCV_Nov16.pdf` `200` / 329,472 B 明文 `Email: kdeb@egr.msu.edu` ⇒ **A 级**；未发信：无 xianlun 中文版）· **Amrit Pratap**（论文时 IIT Kanpur；只建档）· **Sameer Agarwal**（论文时 IIT Kanpur；只建档）· **T. Meyarivan**（论文时 IIT Kanpur；只建档）；#1001 Kafka → **Jay Kreps**（论文时 LinkedIn Corp.；只建档；PDF 旧 2011 邮箱不用于联系）· **Neha Narkhede**（论文时 LinkedIn Corp.；只建档）· **Jun Rao**（论文时 LinkedIn Corp.；只建档））；X 已核验 **252**（+0）。
 > **当前计数（2026-12-19 17:0x · r466 · 17:00 时窗）**：作者 **1457** 人（编号最大 **1457**，本轮 **+11**：#996 Transactional Memory → **J. Eliot B. Moss**（论文时/现 University of Massachusetts Amherst；官方页 `https://people.cs.umass.edu/~moss/` `200` / 3,373 B 明文 `Email: moss at cs.umass.edu` 还原 ⇒ **A 级**；未发信：无 xianlun 中文版）· 既有 **Maurice P. Herlihy #1360** 增补 #996；#997 Pin → **Chi-Keung Luk · Robert Cohn · Robert Muth · Harish Patil · Artur Klauser · Geoff Lowney · Steven Wallace**（7；论文时 Intel Corporation〔OpenAlex〕；无 A 级明文现行页 ⇒ 只建档）· 既有 **Kim Hazelwood #1248**（#997 九作）/ **Vijay Janapa Reddi #1261**（#997 八作）增补；#998 DART → **Patrice Godefroid**（论文时 Bell Laboratories, Lucent Technologies；现 Microsoft Research〔本人主页〕；主页 `https://patricegodefroid.github.io/` `200` / 48,761 B 明文 `firstnamelastname AT hotmail.com` 还原 `patricegodefroid@hotmail.com` ⇒ **A 级**；未发信：无 xianlun 中文版）· **Nils Klarlund**（论文时 Bell Laboratories, Lucent Technologies；无 A 级明文现行页 ⇒ 只建档）· **Koushik Sen**（论文时 UIUC；现 UC Berkeley EECS；官方个人页 `https://people.eecs.berkeley.edu/~ksen/` `200` / 114,792 B 明文 `ksen@cs.berkeley.edu` ⇒ **A 级**；未发信：无 xianlun 中文版））；X 已核验 **252**（+0）。
 > **当前计数（2026-12-19 16:0x · r465 · 16:00 时窗）**：作者 **1446** 人（编号最大 **1446**，本轮 **+16**：#993 SIFT → **David G. Lowe**（论文时 UBC；PDF 仅 2004 旧邮箱、未取现行 A 级 ⇒ 只建档）；#994 Ambit → **Vivek Seshadri**〔论文时 Microsoft Research India；只建档〕· **Donghyuk Lee**〔NVIDIA Research；只建档〕· **Thomas Mullins**〔Intel；只建档〕· **Hasan Hassan**〔ETH Zürich；只建档〕· **Amirali Boroumand**〔CMU；只建档〕· **Jeremie Kim**〔ETH Zürich / CMU；只建档〕· **Michael A. Kozuch**〔Intel；只建档〕· **Phillip B. Gibbons**〔CMU；只建档〕· **Todd C. Mowry**〔CMU；只建档〕；既有 **#57 / #160 Onur Mutlu** 增补 #994（已由 #16 发过信，同作者 ≤1 不重发）；#995 ALFWorld → **Mohit Shridhar**〔论文时 UW；现主页 200 未见明文邮箱、主页外链 `twitter.com/mohito1905` 单源未核验 ⇒ 只建档〕· **Xingdi Yuan**〔Microsoft Research Montréal；只建档〕· **Marc-Alexandre Côté**〔Microsoft Research Montréal；只建档〕· **Yonatan Bisk**〔CMU LTI/RI/ECE；个人主页页内明文 `ybisk ... cs.cmu.edu (email FAQ)` ⇒ **A 级**，**已发信 #408**〕· **Adam Trischler**〔Microsoft Research；只建档〕· **Matthew Hausknecht**〔Microsoft Research；只建档〕；X 已核验 **252**（+0））· 已发信 **406**（本轮 **+1**：**#408 Yonatan Bisk**〔`ybisk@cs.cmu.edu`，#995 ALFWorld 四作，英文 199 词，先核 `xianlun.cn/abs/2010.03768v2` 200 + DO_NOT_EMAIL 0 命中，`SENT OK 16:07:14`；今日 **26/36**〕）· 实质回信 **21 封 / 20 位作者**（21/406 ≈ **5.17%**；IMAP 只读 INBOX **118**〔无增〕⇒ 0 新实质 / 0 新退信）· 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）· 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **321**（320 + 本轮 1 封）⇒ 21+4+1+27+32+321 = **406** ✔；回复合计 **25 封 / 23 人 ≈6.16%**（25/406）
@@ -4136,7 +4137,7 @@
 |:--|:--|
 | 姓名 | Ross Girshick（`rbg`；英语姓名族属 ⇒ 英文） |
 | 机构 | **未从主页核到**（`https://www.rossgirshick.info/` `200` / 7,882 B，页面极简无 affiliation 文本；论文时期为 Facebook AI Research，**本轮未核现状** ⇒ 不写现雇主） |
-| 代表论文 | **Faster R-CNN**（`1506.01497`，B 轨 #290，三作）· **Mask R-CNN**（#291，末位）· R-CNN 系列 |
+| 代表论文 | **Faster R-CNN**（`1506.01497`，B 轨 #290，三作）· **Mask R-CNN**（#291，末位）· **Fast R-CNN**（`1504.08083`，B 轨 #1003，ICCV 2015，一作）· R-CNN 系列 |
 | 邮箱 | `ross.girshick@gmail.com`（**A 级**：主页页内明文） |
 | 主页 | <https://www.rossgirshick.info/> |
 | X 账号 | **未找到**（主页无 X 外链；🚫 不猜） |
@@ -14476,7 +14477,7 @@
 |:--|:--|
 | 姓名 | John Wilkes（`语言=英文(判据=英语姓名族属 + 美国 Google 机构；未发信)`） |
 | 机构 | **Google Inc.**（论文时；Google Research 人物页 `https://research.google/people/johnwilkes/` `HTTP 200` / 247,463 B，2026-12-15） |
-| 代表论文 | Large-scale cluster management at Google with Borg（**#885**，EuroSys '15 pp. 1–17，2015，六作） |
+| 代表论文 | Large-scale cluster management at Google with Borg（**#885**，EuroSys '15 pp. 1–17，2015，六作）· **Omega**（**#1002**，EuroSys '13，四作） |
 | 邮箱 | 未核（Google Research 人物页无明文邮箱；不猜地址） |
 | 主页 | <https://research.google/people/johnwilkes/>（`HTTP 200` / 247,463 B，2026-12-15；页面仅机构外链 `x.com/GoogleResearch`） |
 | X 账号 | 未找到 X（页面仅机构账号 `@GoogleResearch`，非本人；不猜） |
@@ -16036,7 +16037,7 @@
 |:--|:--|
 | 姓名 | Andy Konwinski（`语言=英文(判据=英语姓名族属 + 美国机构 UC Berkeley；未发信)`） |
 | 机构 | 论文时 University of California, Berkeley（OpenAlex 署名；现况未逐字核） |
-| 代表论文 | Mesos: A Platform for Fine-Grained Resource Sharing in the Data Center（**#929**，NSDI '11 pp. 295–308，2011，二作） |
+| 代表论文 | Mesos: A Platform for Fine-Grained Resource Sharing in the Data Center（**#929**，NSDI '11 pp. 295–308，2011，二作）· **Omega**（**#1002**，EuroSys '13，二作） |
 | 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
 | 主页 | 未找到（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -19683,3 +19684,68 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**分布式日志系统** → serves **data / harness / storage**；#1001 三作。 |
+
+### 1466. Malte Schwarzkopf（待跟踪 · A 级明文邮箱 · Omega 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Malte Schwarzkopf（`语言=英文(判据=英文机构 + 欧洲姓名族属兜底；未发信)`） |
+| 机构 | 现 Brown University CS（Associate Professor, Systems and Data Group Leader）；论文时 University of Cambridge Computer Laboratory〔PDF 首页 / Brown 官方页〕 |
+| 代表论文 | Omega: Flexible, Scalable Schedulers for Large Compute Clusters（**#1002**，EuroSys '13，2013，一作） |
+| 邮箱 | `malte@cs.brown.edu`（**A 级**：Brown CS 个人页 `https://cs.brown.edu/people/malte` `200` / 29,169 B 页内明文） |
+| 主页 | <https://cs.brown.edu/people/malte> |
+| X 账号 | 未找到 X（主页外链 `twitter.com/ms705` 单源；`x.com/ms705` 本轮仅通用壳、未获 og 元数据 ⇒ 不计入已核验，不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**集群调度 / 共享状态与乐观并发控制** → serves **designflow / harness / zhulong / data**；#1002 一作。未发信：无 xianlun 中文版。 |
+
+### 1467. Michael Abd-El-Malek（待跟踪（只建档）· Omega 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Michael Abd-El-Malek（`语言=英文(判据=英语姓名族属 + 美国机构 Google；未发信)`） |
+| 机构 | 论文时 Google, Inc.〔PDF 首页〕 |
+| 代表论文 | Omega: Flexible, Scalable Schedulers for Large Compute Clusters（**#1002**，EuroSys '13，2013，三作） |
+| 邮箱 | 无 A 级明文现行页 ⇒ 只建档（PDF 仅 2013 旧 `mabdelmalek@google.com`，不用于联系） |
+| 主页 | 未找到可访问现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**集群调度 / 分布式系统** → serves **designflow / harness / zhulong / data**；#1002 三作。 |
+
+### 1468. Matt Welsh（待跟踪 · A 级明文邮箱 · SEDA 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Matt Welsh（`语言=英文(判据=英语姓名族属 + 美国机构 UC Berkeley；未发信)`） |
+| 机构 | 论文时 University of California, Berkeley, Computer Science Division〔PDF 首页〕 |
+| 代表论文 | SEDA: An Architecture for Well-Conditioned, Scalable Internet Services（**#1004**，SOSP '01，2001，一作） |
+| 邮箱 | `mdw@mdw.la`（**A 级**：个人主页 `https://www.mdw.la/` `200` / 17,308 B 页内明文） |
+| 主页 | <https://www.mdw.la/> |
+| X 账号 | 未找到 X（主页外链 `twitter.com/mdwelsh` 单源；`x.com/mdwelsh` 本轮仅通用壳、未获 og 元数据 ⇒ 不计入已核验，不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**事件驱动服务架构 / 阶段化与负载调节** → serves **harness / zhulong / designflow / data**；#1004 一作。未发信：无 xianlun 中文版。 |
+
+### 1469. David Culler（待跟踪 · A 级明文邮箱 · SEDA 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | David Culler（`语言=英文(判据=英语姓名族属 + 美国机构 UC Berkeley；未发信)`） |
+| 机构 | University of California, Berkeley〔官方主页〕；论文时同 |
+| 代表论文 | SEDA: An Architecture for Well-Conditioned, Scalable Internet Services（**#1004**，SOSP '01，2001，二作） |
+| 邮箱 | `culler@cs.berkeley.edu`（**A 级**：官方主页 `https://people.eecs.berkeley.edu/~culler/` `200` / 14,558 B 页内明文 `culler -AT- cs.berkeley.edu` 还原） |
+| 主页 | <https://people.eecs.berkeley.edu/~culler/> |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**系统架构 / 并发服务 / 集群** → serves **harness / zhulong / designflow / data**；#1004 二作。未发信：无 xianlun 中文版。 |
+
+### 1470. Eric Brewer（待跟踪 · A 级明文邮箱 · SEDA 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Eric Brewer（`语言=英文(判据=英语姓名族属 + 美国机构 UC Berkeley；未发信)`） |
+| 机构 | University of California, Berkeley〔官方主页〕；论文时同 |
+| 代表论文 | SEDA: An Architecture for Well-Conditioned, Scalable Internet Services（**#1004**，SOSP '01，2001，三作） |
+| 邮箱 | `brewer@cs.berkeley.edu`（**A 级**：官方主页 `https://people.eecs.berkeley.edu/~brewer/` `200` / 7,414 B 页内明文 `mailto:`） |
+| 主页 | <https://people.eecs.berkeley.edu/~brewer/> |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**互联网服务架构 / 可扩展系统（CAP 相关）** → serves **harness / zhulong / designflow / data**；#1004 三作。未发信：无 xianlun 中文版。 |

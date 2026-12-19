@@ -9,6 +9,7 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
+**本轮快照（r468 · 2026-12-19 19:0x）**：累计 **1004** 条（**r468 · 2026-12-19 19:00 时窗 +3 → 1004**（承接 r467 的 #999–#1001 = 1001；A 轨今日 5/5 已满 ⇒ 0 新收；B 轨补「Omega 共享状态集群调度 / Fast R-CNN 目标检测 / SEDA 阶段式事件驱动服务架构」三处真空白，条目级查重 0 命中）：#1002 Omega: Flexible, Scalable Schedulers for Large Compute Clusters〔Schwarzkopf · Konwinski · Abd-El-Malek · Wilkes，EuroSys '13，DOI `10.1145/2465351.2465386`；OA 951 / CR 529 / S2 825；共享状态 + 无锁乐观并发控制；PDF MIT 镜像 200 / 3,092,918 B / 14 页 / 10,877 词〕· #1003 Fast R-CNN〔Girshick，ICCV 2015，arXiv:1504.08083v2，DOI `10.1109/ICCV.2015.169`；CR 26347 / OA 35074 / S2 按 DOI 返回 96〔异常未采信〕且 arXiv 查询 429；RoI pooling + 多任务损失 + 单阶段训练；VGG16 训练 9× / 测试 213× vs R-CNN，VOC12 mAP 66% vs 62%；PDF arXiv 200 / 731,121 B / 9 页 / 7,176 词〕· #1004 SEDA: An Architecture for Well-Conditioned, Scalable Internet Services〔Welsh · Culler · Brewer，SOSP 2001，DOI `10.1145/502034.502057`；OA 626 / CR 417 / S2 1083；事件驱动阶段 + 显式队列 + 动态资源控制器；线程池/事件批处理/自适应降载；HTTP 服务器与 Gnutella 路由器；PDF UMich 镜像 200 / 305,982 B / 14 页 / 14,435 词〕；本轮归属：designflow +3 · harness +3 · data +3 · zhulong +2 · vision +1 · pretrain +0 · posttrain +0 · storage +0）
 **本轮快照（r467 · 2026-12-19 18:0x）**：累计 **1001** 条（**r467 · 2026-12-19 18:00 时窗 +3 → 1001**（承接 r466 的 #996–#998 = 998；A 轨今日 5/5 已满 ⇒ 0 新收；B 轨补「符号执行与程序测试 / NSGA-II 多目标遗传算法 / Kafka 日志消息系统」三处真空白，条目级查重 0 命中）：#999 Symbolic execution and program testing〔James C. King，IBM Thomas J. Watson Research Center；CACM 19(7):385–394，1976-07，DOI `10.1145/360248.360252`；CR 2297 / S2 3433 / OA 429 未取得；符号输入 + 符号公式执行 + 条件分支公式、EFFIGY 系统（简单 PL/I 风格语言、调试/测试管理/程序验证）；PDF 未取〔ACM 403〕，摘要据 Crossref 已核；serves designflow/harness/zhulong〕· #1000 A Fast and Elitist Multiobjective Genetic Algorithm: NSGA-II〔Kalyanmoy Deb · Amrit Pratap · Sameer Agarwal · T. Meyarivan，论文时 Kanpur Genetic Algorithms Laboratory, IIT Kanpur；IEEE TEVC 6(2):182–197，2002-04，DOI `10.1109/4235.996017`；CR 46247 / S2 52009 / OA 429 未取得；快速非支配排序 O(MN²) + 拥挤距离 + 精英保留 + 约束支配；PDF Zenodo 16 页 / 716,330 B / 10,331 词已核；serves designflow/zhulong/harness〕· #1001 Kafka: a Distributed Messaging System for Log Processing〔Jay Kreps · Neha Narkhede · Jun Rao，论文时 LinkedIn Corp.；NetDB'11，2011-06-12，Athens；无 DOI；OA 429 配额耗尽 / S2 两次 429 未取得 / Crossref 无记录（按「方法论常青 / 本领域权威」收）；topic/partition/broker、pull 模型、批量发送、segment 文件与逻辑 offset；PDF 第三方镜像 7 页 / 2,253,344 B / 6,015 词已核；serves data/harness/storage/zhulong〕）。
 **本轮快照（r466 · 2026-12-19 17:0x）**：累计 **998** 条（**r466 · 2026-12-19 17:00 时窗 +3 → 998**（承接 r465 的 #993–#995 = 995；A 轨今日 5/5 已满 ⇒ 0 新收；B 轨补「事务内存 Transactional Memory / 动态二进制插桩 Pin / 定向自动随机测试 DART」三处真空白，条目级查重 0 命中）：#996 Transactional Memory: Architectural Support for Lock-Free Data Structures〔Herlihy · Moss；ISCA '93，DOI 10.1145/165123.165164；OA 1705 / CR 875 / S2 按 DOI 404〕· #997 Pin: Building Customized Program Analysis Tools with Dynamic Instrumentation〔Luk 等 9 位；PLDI '05，DOI 10.1145/1065010.1065034；OA 3572 / S2 4604 / CR 2321〕· #998 DART: Directed Automated Random Testing〔Godefroid · Klarlund · Sen；PLDI '05，DOI 10.1145/1065010.1065036；OA 2368 / S2 2983 / CR 1603〕）。
 **本轮快照（r465 · 2026-12-19 16:0x）**：累计 **995** 条（**r465 · 2026-12-19 16:00 时窗 +3 → 995**（承接 r464 的 #990–#992 = 992；A 轨今日 5/5 已满 ⇒ 0 新收；B 轨补「SIFT 尺度不变特征 / Ambit 商品 DRAM 内批量位运算 / ALFWorld 文本-具身对齐交互式学习」三处真空白，条目级查重 0 命中）：#993 Distinctive Image Features from Scale-Invariant Keypoints〔David G. Lowe，UBC；IJCV 60(2):91–110，2004-11，DOI `10.1023/B:VISI.0000029664.99615.94`；OA 64341 / S2 51649 / CR 47534；四阶段 SIFT（DoG、三维二次拟合、主曲率比 10、方向指定、局部梯度描述子）、最近邻 + Hough + 最小二乘；PDF UBC 200 / 455,074 B / 28 页 / 12,838 词；serves vision/data/designflow/harness/zhulong〕· #994 Ambit: In-Memory Accelerator for Bulk Bitwise Operations Using Commodity DRAM Technology〔Vivek Seshadri · Donghyuk Lee · Thomas Mullins 等 10 位（+ Hasan Hassan · Amirali Boroumand · Jeremie Kim · Michael A. Kozuch · Onur Mutlu · Phillip B. Gibbons · Todd C. Mowry），Microsoft Research India / NVIDIA Research / Intel / ETH Zürich / CMU；MICRO-50 2017 pp.273–287，DOI `10.1145/3123939.3124544`；OA 789 / S2 691 / CR 373；triple-row activation + 灵敏放大器反相器、1% 芯片面积、32×/35×、9.7× vs HMC、3×–7× vs SIMD；PDF ETH 200 / 2,701,450 B / 15 页 / 14,540 词；serves data/storage/designflow/harness/zhulong〕· #995 ALFWorld: Aligning Text and Embodied Environments for Interactive Learning〔Mohit Shridhar · Xingdi Yuan · Marc-Alexandre Côté 等 6 位（+ Yonatan Bisk · Adam Trischler · Matthew Hausknecht），UW / Microsoft Research Montréal / CMU / Microsoft Research；ICLR 2021，arXiv:2010.03768v2；OA 1746 / CR 未收录 / S2 429；TextWorld/ALFRED 对齐、120 房间、3,553/140/134、BUTLER 三组件、All Tasks 19/10 vs Oracle 37/26、7×、66/189 未见词；PDF arXiv 200 / 1,783,014 B / 21 页 / 12,169 词；serves harness/posttrain/zhulong/designflow/data/pretrain〕）
@@ -16268,3 +16269,48 @@
 | 与我们工作的关系 | **data（主 · 日志型数据管线、批量与流式统一、可重放数据源）/ harness（次 · 事件流/遥测与评测日志回放）/ storage（次 · 分段日志、offset 寻址与页缓存）/ zhulong（次 · 评测日志流式收集与成本口径）**。动作：① 采集/评测流水以 append-only 日志 + offset 作为可重放账本，记录分区与保留策略；② harness 的观测/遥测写入 topic，回放时按 offset 重建序列；③ 报告吞吐/延迟时写明批量、分区数、flush 与缓存口径。 |
 | 首次收录 | **2026-12-19**（r467 · 18:00） |
 | 核验状态 | 条目级查重 0（`Kafka` / `NetDB` / `Kreps` 论文条目 0）；`PAPERS.md` / `SEEN.md` / `papers.jsonl` 无收录；Crossref 搜索无匹配（无 DOI）⇒ 未取得被引；OpenAlex `429` 配额耗尽、S2 两次 `429`；PDF 镜像 **`200`** / 2,253,344 B / 7 页 / 6,015 词（摘要、topic/partition/broker、pull、批量、segment/offset 已核）。 |
+
+## 1002. Omega: Flexible, Scalable Schedulers for Large Compute Clusters（Schwarzkopf 等 · Omega 共享状态集群调度）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Omega: Flexible, Scalable Schedulers for Large Compute Clusters |
+| 作者（前 3） | Malte Schwarzkopf · Andy Konwinski · Michael Abd-El-Malek · John Wilkes（论文时 **University of Cambridge Computer Laboratory** / **University of California, Berkeley** / **Google, Inc.**〔PDF 首页〕） |
+| 年份 | **2013**（EuroSys '13） |
+| 会议 / 期刊 | **Proceedings of the 8th ACM European Conference on Computer Systems (EuroSys '13)**, pp. **351–364**（DOI `10.1145/2465351.2465386`） |
+| 被引数 | **951**（OpenAlex W2120422789，查询日 **2026-12-19**）/ **529**（Crossref `is-referenced-by-count`，查询日 2026-12-19）/ **825**（Semantic Scholar 按 DOI，查询日 2026-12-19；禁跨源比较）— ≥500 |
+| arXiv / DOI | 无 arXiv ｜ DOI `10.1145/2465351.2465386` ｜ PDF 作者镜像 <https://people.csail.mit.edu/malte/pub/papers/2013-eurosys-omega.pdf>（`HTTP 200` / `application/pdf` / 3,092,918 B / `%PDF-` / `pdfinfo` 14 页 / `pdftotext` 10,877 词；另有 UMich 课程镜像 `HTTP 200` 4,325,036 B） |
+| 一句话贡献 | 据 PDF（摘要、§1–§3 已核）：针对单体（monolithic）与两层（two-level）集群调度器在规模、快速响应变化需求上的困难，提出基于**并行、共享状态与无锁乐观并发控制**的调度架构 **Omega**；比较单体、两层与共享状态三类调度设计，评估调度器之间的干扰（interference）及其实际影响，给出缓解技术，并用 Google 真实生产工作负载展示共享状态架构的灵活性。 |
+| 与我们工作的关系 | **designflow（主 · 并行任务/多调度器隔离与冲突报告）/ harness（次 · 评测/资源调度器的并发与干扰度量）/ zhulong（次 · 大规模评测作业调度与成本口径）/ data（次 · 共享集群与配额/干扰建模）**。动作：① 多任务/多智能体并行评测时报告调度器级冲突与共享状态事务重试率；② 评测 harness 把资源分配与任务调度分开记录，报告干扰对吞吐/尾延迟的影响；③ 集群级实验区分单体、两层与共享状态架构，并固定并发控制与优先级口径。 |
+| 首次收录 | **2026-12-19**（r468 · 19:00） |
+| 核验状态 | 条目级查重 0（`Omega: Flexible` / `2465351.2465386` 均 0）；OpenAlex **`200`**（951；W2120422789）+ Crossref **`200`**（529；DOI；EuroSys pp.351–364；4 作者）+ Semantic Scholar **`200`**（825；DOI）+ PDF 作者镜像 **`200`** / 3,092,918 B / 14 页 / 10,877 词（摘要与 §1–§3 已核）。 |
+
+## 1003. Fast R-CNN（Girshick · 快速区域卷积网络目标检测）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Fast R-CNN |
+| 作者（前 3） | Ross Girshick（论文时 **Microsoft Research**〔PDF 首页〕） |
+| 年份 | **2015**（ICCV 2015；arXiv:1504.08083v2，2015-09-27） |
+| 会议 / 期刊 | **2015 IEEE International Conference on Computer Vision (ICCV)**, pp. **1440–1448**（DOI `10.1109/ICCV.2015.169`） |
+| 被引数 | **26347**（Crossref `is-referenced-by-count`，查询日 **2026-12-19**）/ **35074**（OpenAlex W1536680647，查询日 2026-12-19）/ Semantic Scholar 按 DOI 返回 **96**（明显异常，未采信）且 arXiv 查询本轮 `429`（如实标；禁跨源比较）— ≥500 |
+| arXiv / DOI | arXiv:1504.08083v2 ｜ DOI `10.1109/ICCV.2015.169` ｜ PDF arXiv <https://arxiv.org/pdf/1504.08083>（`HTTP 200` / `application/pdf` / 731,121 B / `%PDF-` / `pdfinfo` 9 页 / `pdftotext` 7,176 词） |
+| 一句话贡献 | 据 PDF（摘要、§1–§2 已核）：提出 **Fast R-CNN**，在先前工作基础上高效地用深度卷积网络分类目标候选框；引入 **RoI pooling**、**单阶段训练**与**多任务损失**（分类 + 边界框回归）等改进，兼顾训练/测试速度与检测精度：VGG16 训练比 R-CNN 快 9×、测试快 213×，并在 PASCAL VOC 2012 上取得更高 mAP（66% vs 62%）；相对 SPPnet 训练快 3×、测试快 10× 且更准确；代码以 MIT 许可开源。 |
+| 与我们工作的关系 | **vision（主 · 检测/视觉编码器与特征重用、RoI 特征抽取）/ data（次 · 标注粒度与候选框数据组织）/ designflow（次 · 视觉类造题的候选框/评测指标口径）/ harness（次 · 视觉任务延迟与吞吐口径）**。动作：① 视觉编码器评测把共享卷积特征与 RoI pooling 列为成本项，报告训练/推理加速比与 mAP；② 数据管线把候选框与图像标注分离，记录采样与回归目标；③ harness 统一报告精度与延迟（训练/测试）双口径，不混用。 |
+| 首次收录 | **2026-12-19**（r468 · 19:00） |
+| 核验状态 | 条目级查重 0（`Fast R-CNN` / `1504.08083` 均 0）；Crossref **`200`**（26347；DOI；ICCV pp.1440–1448；1 作者）+ OpenAlex **`200`**（35074；W1536680647）+ Semantic Scholar 按 DOI **`200`** 返回 96〔异常未采信〕/ arXiv 查询 `429` + PDF arXiv **`200`** / 731,121 B / 9 页 / 7,176 词（摘要、9×/213×、66% vs 62%、RoI pooling/多任务损失已核）。 |
+
+## 1004. SEDA: An Architecture for Well-Conditioned, Scalable Internet Services（Welsh · Culler · Brewer · 阶段式事件驱动服务架构）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | SEDA: An Architecture for Well-Conditioned, Scalable Internet Services |
+| 作者（前 3） | Matt Welsh · David Culler · Eric Brewer（论文时 **University of California, Berkeley, Computer Science Division**〔PDF 首页〕） |
+| 年份 | **2001**（SOSP 2001） |
+| 会议 / 期刊 | **Proceedings of the 18th ACM Symposium on Operating Systems Principles (SOSP '01)**, pp. **230–243**（DOI `10.1145/502034.502057`） |
+| 被引数 | **417**（Crossref `is-referenced-by-count`，查询日 **2026-12-19**）/ **626**（OpenAlex W2126022651，查询日 2026-12-19）/ **1083**（Semantic Scholar 按 DOI，查询日 2026-12-19；禁跨源比较）— ≥500（按 S2 / 开创范式收） |
+| arXiv / DOI | 无 arXiv ｜ DOI `10.1145/502034.502057` ｜ PDF 课程镜像 <https://web.eecs.umich.edu/~mosharaf/Readings/SEDA.pdf>（`HTTP 200` / `application/pdf` / 305,982 B / `%PDF-` / `pdfinfo` 14 页 / `pdftotext` 14,435 词；Princeton 镜像 `HTTP 200` 305,499 B） |
+| 一句话贡献 | 据 PDF（摘要、§1–§2 已核）：提出 **SEDA**（staged event-driven architecture）——由显式队列连接的**事件驱动阶段网络**，把服务构造为可对负载良好调节（well-conditioned）的系统，避免需求超出容量时资源被过度承诺；使用一组**动态资源控制器**（线程池大小、事件批处理、自适应降载）在负载剧烈波动下维持阶段运行区；给出 SEDA 设计与互联网服务平台实现，并通过高性能 HTTP 服务器与 Gnutella 对等文件共享网络包路由器两项应用评估（相对传统服务设计更高性能、对巨大负载变化更鲁棒）。 |
+| 与我们工作的关系 | **harness（主 · 服务化评测/工具执行的队列、背压与降载）/ zhulong（次 · 负载波动下的评测吞吐与尾延迟报告）/ designflow（次 · 服务型造题与稳定性评测）/ data（次 · 管线阶段化与背压、批处理口径）**。动作：① 评测服务按阶段 + 显式队列组织，记录线程池/批处理/降载参数与负载曲线；② 报告系统在超载时的自适应降载行为而不是只看平均值；③ 造题/评测流水线把同步阻塞点拆成阶段并监控队列深度与背压。 |
+| 首次收录 | **2026-12-19**（r468 · 19:00） |
+| 核验状态 | 条目级查重 0（`SEDA: An Architecture` / `502034.502057` 均 0）；OpenAlex **`200`**（626；W2126022651）+ Crossref **`200`**（417；DOI；SOSP pp.230–243；3 作者）+ Semantic Scholar **`200`**（1083；DOI）+ PDF UMich 镜像 **`200`** / 305,982 B / 14 页 / 14,435 词（摘要、事件驱动阶段、线程池/批处理/降载、HTTP 与 Gnutella 应用已核）。 |
