@@ -3,7 +3,7 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [14:14] **wake2065 · 心跳 · combined_large 9025/12244(73.7%) 跑中 · wait 活 · 无新令 · ETA~01:15 12-20**：relay **3859513** 活（ppid=1）；ops inbox RUN 366（无新令，mtime 12-12）；git `0 0` 对齐。**combined_large 200K SFT** PID 1632592 GPU5 step **9025/12244**(73.7%,epoch 2/2,loss=0.84,12.3s/step,14:11 末行,剩3219step×12.3s≈11.0h~01:15 12-20)。wait_combined_large PID **3502773** 活（12:43 起，确认在等 SFT）→ SFT 完后自动起 L2 六集。GPU4 空/GPU5 100%(41GB)/GPU6-7 vision。vision loop PID 2121613 活。**13 ckpt L2 总表全闭**（base 23.5 / sft_real_math 27.0 最佳 / grpo_g6 25.7 RL净负 / MiniCPM5-2B 目标 58.5）。**下一步**：等 combined_large 完(~11h)→wait 自动起 L2→14 ckpt 总表；无新用户令 ⇒ 心跳退出。
+> [14:18] **wake2066 · 心跳 · combined_large 9050/12244(73.9%) 跑中 · wait 活 · 无新令 · ETA~01:15 12-20**：relay **3859513** 活（ppid=1）；ops inbox RUN 366（无新令，mtime 12-12）；git `0 0` 对齐。**combined_large 200K SFT** PID 1632592 GPU5 step **9050/12244**(73.9%,epoch 2/2,loss=0.43,12.3s/step,14:16 末行,剩3194step×12.3s≈10.9h~01:15 12-20)。wait_combined_large PID **3502773** 活（12:43 起，确认在等 SFT）→ SFT 完后自动起 L2 六集。GPU4 空/GPU5 100%(41GB)/GPU6-7 vision。vision loop PID 2121613 活。**13 ckpt L2 总表全闭**（base 23.5 / sft_real_math 27.0 最佳 / grpo_g6 25.7 RL净负 / MiniCPM5-2B 目标 58.5）。**下一步**：等 combined_large 完(~11h)→wait 自动起 L2→14 ckpt 总表；无新用户令 ⇒ 心跳退出。
 
 > 📦 **wake2027–2057（2026-12-19 07:40~12:43 · 心跳 · 已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-19.md`。要点：combined_large 7100→8650；raw_metamath 6/6 闭(l2_avg=26.5)；grpo_g6 5/6→6/6 闭(l2_avg=25.7 RL仍净负)；vision 代查结论=活着。⚠ wake2039 顶部行被 pretrain auto-commit `8e1e5877f1` 回滚至 wake2038（同 12-16 (a) 旧副本 bug），已由 wake2040 重写。
 
