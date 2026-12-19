@@ -13,5 +13,50 @@
     "resolved": true,
     "eval_rc": 0,
     "status": "resolved"
+  },
+  {
+    "instance_id": "django__django-11815",
+    "repo": "django/django",
+    "base_commit": "e02f67ef2d03d48128e7a118bf75f0418e24e8ac",
+    "start_time": "2026-12-19 15:56:56",
+    "predict_wall_s": 808.0,
+    "predict_rc": 0,
+    "predict_timed_out": false,
+    "patch_bytes": 5365,
+    "stdout_tail": "]`) rather than by value, preventing migration failures when enum values are translated lazy strings. Updated corresponding writer tests, including translated enums and RegexFlag serialization. Ran th",
+    "stderr_tail": "",
+    "resolved": true,
+    "eval_rc": 0,
+    "status": "resolved"
+  },
+  {
+    "instance_id": "django__django-11848",
+    "repo": "django/django",
+    "base_commit": "f0adf3b9b7a19cdee05368ff0c0c2d087f011180",
+    "start_time": "2026-12-19 16:12:14",
+    "predict_wall_s": 665.2,
+    "predict_rc": 0,
+    "predict_timed_out": false,
+    "patch_bytes": 3195,
+    "stdout_tail": "t two digits. Updated the corresponding RFC 850 tests to mock the current UTC year and cover century boundaries. Verified syntax, diff cleanliness, all seven mocked-year cases, and standard RFC 1123/R",
+    "stderr_tail": "",
+    "resolved": true,
+    "eval_rc": 0,
+    "status": "resolved"
+  },
+  {
+    "instance_id": "django__django-11880",
+    "repo": "django/django",
+    "base_commit": "06909fe084f87a65459a83bd69d7cdbe4fce9a7c",
+    "start_time": "2026-12-19 16:25:04",
+    "predict_wall_s": 352.8,
+    "predict_rc": 0,
+    "predict_timed_out": false,
+    "patch_bytes": 446,
+    "stdout_tail": "d.__deepcopy__()` in django/forms/fields.py to copy `self.error_messages` for the copied field, preventing forms/fields from sharing and mutating the same error message dictionary. Verified with a sta",
+    "stderr_tail": "",
+    "resolved": true,
+    "eval_rc": 0,
+    "status": "resolved"
   }
 ]
