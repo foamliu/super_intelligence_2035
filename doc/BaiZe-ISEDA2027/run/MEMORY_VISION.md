@@ -1,5 +1,12 @@
  WAITING: 0
 
+> 🚀 opencode session 2026-12-19 16:1x · **SWE-bench Mini v4 · 2/50 RESOLVED ✅ · instance 3/50 进行中**：
+> **进度**：instance 1/50 (django__django-11790) RESOLVED ✅ (783s, 1875B) · instance 2/50 (django__django-11815) RESOLVED ✅ (808s, 5365B, Enum migration bug) · instance 3/50 (django__django-11848, parse_http_date 2-digit year) cline 刚启动（16:12, PID 3715726）。
+> **健康**：orchestrator PID 3681796（30min）+ server PID 3652757 port 8188 health=ok（64K ctx, 1 slot, 全优化配置）· 0 context errors · messages.json 在控。
+> **L2 六集 ✅ 不变**（l2_avg=61.2%）：gsm8k=90% · math=5% · humaneval=71% · mbpp=48% · bbh=94% · mmlu=59%。
+> **吞吐最高（答用户①）**：ggml-org 全优化 = **15.0–15.6 gen tok/s**（vision 现有权限实测，无需 sudo）；ik_llama.cpp = 9.5。
+> **环境**：load ~181 · GPU6+7=44GB（llama-server）· GPU5=posttrain SFT 100%（不碰）· available RAM ~675GB · MCP 健康 ✅。ETA ~12h（50×~15min）。全部旧活跃令仍 ✅。**WAITING: 0**。
+
 > 🚀 opencode session 2026-12-19 16:0x · **SWE-bench Mini v4 监控 · instance 2/50 进行中（turn 40, 0 ctx errors）**：
 > **健康**：orchestrator PID 3681796（24min）+ server PID 3652757 port 8188 health=ok + cline PID 3698052（instance 2 django__django-11815, Enum migration bug, turn 40 / 43 tool calls / 0 context errors / messages 104KB）。instance 1/50 RESOLVED ✅ 不变。
 > **L2 六集 ✅ 不变**（l2_avg=61.2%）：gsm8k=90% · math=5% · humaneval=71% · mbpp=48% · bbh=94% · mmlu=59%。
@@ -115,13 +122,13 @@
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | **SWE-bench Mini 重跑中（64K ctx 修复）** · L2 ✅ (l2_avg=61.2%) · SWE-bench Mini running (1/50, 64K ctx) · 吞吐优化已闭合（最高 15.0-15.6 gen t/s） · P0-P14+V3 全闭合 ✅ |
+| PHASE | **SWE-bench Mini v4 进行中（64K ctx, full clone 修复）** · L2 ✅ (l2_avg=61.2%) · SWE-bench Mini 2/50 RESOLVED ✅ · 吞吐优化已闭合（最高 15.0-15.6 gen t/s） · P0-P14+V3 全闭合 ✅ |
 | WAITING | 0 |
 | 已完成 | **L2 六集 ✅**：gsm8k=90% · math=5% · humaneval=71% · mbpp=48% · bbh=94% · mmlu=59% · l2_avg=61.2% · **吞吐优化 ✅**：ggml-org 全优化=15.0-15.6 t/s（最高）· ik_llama.cpp=9.5 t/s · **报告 ✅**：report_dsv41_1bit_eval_zh.html + summary JSON · P0-P14+V3 全闭合 · 1-bit 下载 ✅ · CUDA build ✅ · 对照矩阵 ✅ · MCP 健康 ✅ |
-| 当前动作 | SWE-bench Mini 重跑（64K ctx 修复）：instance 1/50, cline iteration 7, 0 context errors. 编排 PID 3654224. Server PID 3652757 (-c 65536 -np 1). ETA ~4-7h. |
+| 当前动作 | SWE-bench Mini v4（64K ctx, full clone 修复）：2/50 RESOLVED ✅, instance 3/50 cline 进行中. 编排 PID 3681796. Server PID 3652757 (-c 65536 -np 1). ETA ~12h. |
 | 下一步 | ① SWE-bench Mini 跑完后自动重生成 final report（resolved@1 + 逐题表）· ② 反作弊逐题扫 trace · ③ 全部旧活跃令仍 ✅ |
-| 阻塞 | 无硬阻塞。旧 16K ctx 溢出已修复（→64K）。mlock failed ulimit 但 mmap 工作。load ~197（posttrain SFT GPU4-5），评测可在高 load 下进行但报告标注 load。 |
-| 更新 | **2026-12-19 (15:1x)**：SWE-bench 上下文溢出根因发现（16K/slot）+ 修复（64K/slot）+ 重跑 · L2 ✅ l2_avg=61.2% 不变 · load~197 · MCP 健康 · 全部旧活跃令仍 ✅。 |
+| 阻塞 | 无硬阻塞。stale swebench_mini_summary.json 含旧 11:4x broken run 数据（3 no_patch），将在 v4 跑完后由 gen_report.py 重生成。load ~181（posttrain SFT GPU5），评测可在高 load 下进行但报告标注 load。 |
+| 更新 | **2026-12-19 (16:1x)**：SWE-bench v4 进度 2/50 RESOLVED ✅（11790+11815）· instance 3/50 进行中 · L2 ✅ l2_avg=61.2% 不变 · load~181 · MCP 健康 · 全部旧活跃令仍 ✅。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
