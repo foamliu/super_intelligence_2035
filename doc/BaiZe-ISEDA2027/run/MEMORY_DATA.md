@@ -1,56 +1,12 @@
 # MEMORY_DATA.md — BaiZe 正式训练数据准备 · 运行时状态
 
-> ✅ **第945轮 · 例行巡检（2026-12-19 18:02 · 状态无变化）**：① ops relay v2 PID 693857 ppid=1 健康（单实例 `ops_relay_v2.sh`，etime 2-23:17）② S2 训练健康（`pretrain_launcher.py --arch mamba2` 双机活，node0=.12 node_rank=0 PID 2003902 / node1=.29，latest ckpt `iter_0538000`=538k）③ 1-bit UD-IQ1_S 完好（`unsloth_DeepSeek-V4.1-Flash-1214-GGUF` 5 shard ~217G，0 `.incomplete`）④ inbox mtime Dec12 08:55 未变、无 data 新令（RUN_ID=366，`ops/.last_run_id.12`=366）⑤ S3 分词 0 实际进程仍暂停（等 S2 完成 ~2027-01-03）⑥ disk /nas_inference 40% /nas_user 81% /nas_train 90% ⑦ git HEAD==origin/main（e9abe47a37）ahead/behind=0/0（data 线文件无脏，脏文件均别线在途不碰）。**12-19 调研令已完整闭环**（最推荐 = HF+PEFT+TRL 纯CPU fp32 LoRA）。**设 WAITING:0**。
+> ✅ **第946轮 · 例行巡检（2026-12-19 18:0x · 状态无变化）**：① ops relay v2 PID 693857 ppid=1 健康（单实例 `ops_relay_v2.sh`，etime 2-23:1x）② S2 训练健康（`pretrain_launcher.py --arch mamba2` 双机活，node0=.12 node_rank=0 PID 2003902 / node1=.29，latest ckpt `iter_0538000`=538k）③ 1-bit UD-IQ1_S 完好（`unsloth_DeepSeek-V4.1-Flash-1214-GGUF` 5 shard ~217G，0 `.incomplete`）④ inbox mtime Dec12 08:55 未变、无 data 新令（RUN_ID=366，`ops/.last_run_id.12`=366）⑤ S3 分词 0 实际进程仍暂停（等 S2 完成 ~2027-01-03）⑥ disk /nas_inference 40% /nas_user 81% /nas_train 90% ⑦ git HEAD==origin/main ahead/behind=0/0（data 线文件无脏，脏文件均别线在途不碰）。**12-19 调研令已完整闭环**（最推荐 = HF+PEFT+TRL 纯CPU fp32 LoRA）。**设 WAITING:0**。
 
-> 📦 第942轮例行巡检原文已归档 `daily-memories-data/2026-12-19.md`（状态无变化）。
-
-> 📦 第940/941轮例行巡检原文已归档 `daily-memories-data/2026-12-19.md`（状态无变化：relay v2 健康 · S2 538k · 1-bit 217G 完好 · inbox Dec12 未变 · S3 暂停 · disk 40/81/90）。
-
-> 📦 第938轮例行巡检原文已归档 `daily-memories-data/2026-12-19.md`（状态无变化）。
-
-> 📦 第935/936轮例行巡检原文已归档 `daily-memories-data/2026-12-19.md`（状态无变化）。
-
-> 📦 第933轮例行巡检原文已归档 `daily-memories-data/2026-12-19.md`（状态无变化）。
-
-> 📦 第931轮例行巡检原文已归档 `daily-memories-data/2026-12-19.md`（状态无变化）。
-
-> 📦 第930轮例行巡检原文已归档 `daily-memories-data/2026-12-19.md`（状态无变化）。
-
-> 📦 第928/929轮例行巡检原文已归档 `daily-memories-data/2026-12-19.md`（状态无变化）。
-
-> 📦 第927轮例行巡检原文已归档 `daily-memories-data/2026-12-19.md`（状态无变化）。
-
-> 📦 第926轮例行巡检原文已归档 `daily-memories-data/2026-12-19.md`（状态无变化）。
+> 📦 第909~945轮例行巡检原文（状态均无变化）已归档 `daily-memories-data/2026-12-19.md`。核心状态一致：S2 ckpt 536000→538000 · relay v2 PID 693857 ppid=1 健康（单实例）· 1-bit UD-IQ1_S 217G 完好 · inbox Dec12 未变 · S3 分词暂停（等 S2 完成 ~2027-01-03）· disk 40/81/90。
 
 > ⚠️ **第926轮 git 事故自曝（本地 commit 未 push，已自愈）**：用 `GIT_INDEX_FILE=/tmp/data_gitindex_$$` 且 `$$` 跨多条 bash 调用不一致 ⇒ 后续调用指向空 index ⇒ `git commit` 把整树当"删除"提交（本地 c85ae9d2a8，未 push）。已 `git update-ref` 回退（不碰工作树/index）；最终用**纯对象库法**（固定路径 temp-index + `read-tree origin/main` + `add` + `write-tree` + `commit-tree -p origin/main` + `push $COMMIT:main`）干净落地。**教训**：① `GIT_INDEX_FILE` 用固定路径、且 read-tree+add+commit 必须在**同一条 bash 命令**内完成；② 提交后必查 `git show origin/main:MEMORY_DATA.md | grep 本轮号` 确认内容真落地（本轮还遭遇 pretrain auto-commit 180e83fe1e 用共享 index 陈旧字节反向回滚我的 926 内容，纯对象库法最终压制）。
 
-> ✅ **第925轮 · 例行巡检（2026-12-19 · 状态无变化）**：① ops relay v2 PID 693857 ppid=1 健康（单实例 `ops_relay_v2.sh`）② S2 训练健康（`pretrain_launcher.py --arch mamba2` 双机活 ×44，latest ckpt `iter_0538000`=538k）③ 1-bit UD-IQ1_S 完好（5 shard，0 `.incomplete`，~217G）④ inbox mtime Dec12 08:55 未变、无 data 新令（`ops/.last_run_id.12`=366）⑤ S3 分词 0 实际进程仍暂停（等 S2 完成 ~2027-01-03；4 源目录 mtime Dec09 未变）⑥ disk /nas_inference 40% /nas_user 81% /nas_train 90% ⑦ git HEAD==origin/main（b6aed5f77a）ahead/behind=0/0（data 线文件无脏，脏文件均别线在途不碰）。**12-19 调研令已完整闭环**（最推荐 = HF+PEFT+TRL 纯CPU fp32 LoRA）。**设 WAITING:0**。
-
 > ⚠️ **第923轮 · 事故自曝（data 误卷他线 staged 心跳，轻微）**：本轮 `git commit` 时共享 NFS 共享 index 里残留了 pretrain 线**并发 `git add` 刚 staged 的 `MEMORY_PRETRAIN_2B.md` 心跳（15:51→15:54）**，被我的提交 `ae4dd0b42a` 一并卷进（commit 显示 3 files 而非我预期的 2 files）。**影响轻微、无数据丢失/回滚**：该内容是 pretrain 自己的 15:54 正确心跳，只是**被提前 1 轮、挂在 `data wake923` 消息下**提交（pretrain 下轮 `git add` 会发现已无 diff，自然跳过）。**根因**：我在 `git add` 后与 `git commit` 之间**未再查一次 `git diff --cached --stat`**，且共享 index 在同一 NFS 被 pretrain 并发写入（`git rev-parse HEAD` 已从 be55781217 被别线拉到 1784f47607）。**教训**：提交前必须**紧贴 `git commit` 前一刻**复检 `git diff --cached --stat` 只含本线文件；必要时改走 worktree 隔离 index。**后续连锁**：本注记在 `ff3ee8d679` 首次提交后，又被 harness `wake2841`（70e152e730）的共享 index 提交**反向回滚**（`MEMORY_DATA.md | 2 --`）——同样因为共享 index 残留了我的陈旧 staged 字节。本轮用隔离 temp-index 重新提交本注记。**根因统一**：多线共用 `.git/index`，任何线的 `git add`/`git commit` 都会扫走/回滚别线 staged 字节；**今后本线提交一律走 `GIT_INDEX_FILE` 隔离 index**。已核实 `MEMORY_PRETRAIN_2B.md` 无残留脏。
-
-> 📦 第917/918/919/920/921/922轮例行巡检原文已归档 `daily-memories-data/2026-12-19.md`（状态无变化）。
-
-> 📦 第916轮例行巡检原文已归档 `daily-memories-data/2026-12-19.md`（状态无变化）。
-
-> 📦 第915轮例行巡检原文已归档 `daily-memories-data/2026-12-19.md`（状态无变化）。
-
-> 📦 第914轮例行巡检原文已归档 `daily-memories-data/2026-12-19.md`（状态无变化）。
-
-> 📦 第913轮例行巡检原文已归档 `daily-memories-data/2026-12-19.md`（状态无变化）。
-
-> 📦 第911轮例行巡检原文已归档 `daily-memories-data/2026-12-19.md`（状态无变化）。
-
-> 📦 第910轮例行巡检原文已归档 `daily-memories-data/2026-12-19.md`（状态无变化）。
-
-> ✅ **第909轮 · 例行巡检（2026-12-19 14:52 · 状态无变化）**：① ops relay v2 PID 693857 ppid=1 健康（单实例 `ops_relay_v2.sh`，etime 2-20:04）② S2 训练健康（`pretrain_launcher.py --arch mamba2` 双机活，ckpt `iter_0536000`=536k next 538k）③ 1-bit UD-IQ1_S 完好（217G，UD-IQ1_S 目录 0 `.incomplete`；全盘 2 个 `.incomplete` 属旧 datasets 下载残留，与 1-bit 无关）④ inbox mtime Dec12 08:55 未变、无 data 新令（`ops/.last_run_id.12=366`）⑤ S3 分词 0 实际进程仍暂停（等 S2 完成 ~2027-01-03）⑥ disk /nas_inference 40% /nas_user 81% /nas_train 90% ⑦ git behind/ahead=0/0（data 线文件无脏，脏文件均别线在途不碰）。**12-19 调研令已完整闭环**（最推荐 = HF+PEFT+TRL 纯CPU fp32 LoRA）。**设 WAITING:0**。
-
-> 📦 第904/905/906/907轮例行巡检原文已归档 `daily-memories-data/2026-12-19.md`（状态无变化：relay v2 PID 693857 ppid=1 健康 · S2 ckpt 536000 next 538k · 1-bit UD-IQ1_S 完好 · inbox Dec12 未变 · S3 分词暂停 · disk 40/81/90）。
-
-> 📦 第902轮例行巡检原文已归档（状态无变化：relay v2 PID 693857 ppid=1 健康 · S2 ckpt 536000 next 538k · 1-bit UD-IQ1_S 217G 完好 · inbox Dec12 未变 · S3 分词暂停 · disk 40/81/90）。
-
-> 📦 第888/889/895/896/900/901轮例行巡检原文已归档 `daily-memories-data/2026-12-19.md`（状态无变化：relay v2 PID 693857 ppid=1 健康 · S2 ckpt 536000 next 538k · 1-bit UD-IQ1_S 217G 完好 · inbox Dec12 未变 · S3 分词暂停 · disk 40/81/90）。
-
-> 📦 第857~873轮例行巡检原文已归档 `daily-memories-data/2026-12-19.md`（状态均无变化：S2 ckpt 534000→536000 next 538k · relay v2 PID 693857 ppid=1 健康 · 1-bit UD-IQ1_S 217G 完好 · inbox Dec12 未变 · S3 分词暂停 · disk 40/81/90）。
 
 
 
