@@ -11,6 +11,7 @@
 | 2026-12-19 | 1710.10903v1 | 图注意力网络（GAT） | arXiv 永久许可 | 10 | `e70f0648deec6dcab28cb9774f51106b` | https://xianlun.cn/abs/1710.10903v1 | 实质回信作者（Veličković）论文；含中文旁注（/pdf/1710.10903v1） |
 | 2026-12-19 | 2612.29125v1 | CuVerFlo：面向形式化验证 Rust CUDA 核函数生成的智能体化工具框架 | CC BY 4.0 | 9 | `c6bf164f126a6afea549d7744fa4eb9c` | https://xianlun.cn/abs/2612.29125v1 | 当日 A 轨 #4；首发；IEEEtran conference 原版式；`^!`/Missing 均 0；Overfull 2（≤6pt）；本地/服务器/线上 MD5 一致；含中文问题旁注（reply 待回信补） |
 | 2026-12-19 | 2611.27196v1 | EDAGoat：面向项目级 GPU 优化的 EDA 感知智能体 | arXiv 永久许可 | 9 | `22f120927d4414cd2c9c237c1979c974` | https://xianlun.cn/abs/2611.27196v1 | 实质回信作者（Chengxi Li）论文；首发；IEEEtran conference 原版式；`^!`/Missing/Overfull 均 0；本地/服务器/线上 MD5 一致；含中文问题+作者回复旁注 |
+| 2026-12-19 | 2612.27703v1 | 面向商品硬件小语言模型的工具框架工程：一种容量替代 | arXiv 永久许可 | 8 | `0f00839d13c92d620291decd57ff6e28` | https://xianlun.cn/abs/2612.27703v1 | 当日 A 轨 #2；首发；elsarticle 5p 原版式；`^!`/Missing/Overfull 均 0；本地/服务器/线上 MD5 一致；含中文问题旁注（reply 待回信补） |
 
 ## 站点事实（2026-12-09 实测）
 

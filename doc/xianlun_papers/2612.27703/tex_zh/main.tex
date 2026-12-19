@@ -1,0 +1,67 @@
+% 中文译版：arXiv:2612.27703v1
+% Harness engineering as a capacity substitute for small language models on commodity hardware
+% 原文许可：arXiv 永久许可（arXiv non-exclusive distribution license）
+% 原作者：Abdüssamet Sökel
+% 本文件仅译正文文字；\documentclass/宏包/页面尺寸/栏数与原文逐字一致。
+\documentclass[5p,times]{elsarticle}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\makeatletter
+\def\ps@pprintTitle{\let\@oddhead\@empty\let\@evenhead\@empty\def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+
+\newcommand{\keel}{\textsc{Keel}}
+
+% ---------------- 中文适配（唯一允许的新增）----------------
+\usepackage{xeCJK}
+\setCJKmainfont{Noto Serif CJK SC}[BoldFont=Noto Serif CJK SC Bold]
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\xeCJKsetup{CJKecglue={\hskip 0.08em plus 0.04em minus 0.02em}}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+\keywordtitle{关键词}
+\abstracttitle{摘要}
+\AtBeginDocument{\renewcommand{\refname}{参考文献}}
+% ----------------------------------------------------------
+
+\emergencystretch=2em
+\begin{document}
+
+\begin{frontmatter}
+
+\title{商品硬件上小语言模型的工具框架工程：一种容量替代}
+
+\author[a]{Abd\"ussamet S\"okel\corref{cor1}}
+\ead{samet.soekel@yandex.com}
+\cortext[cor1]{Corresponding author. Postal address: Industrial Engineering Department, Eskisehir Osmangazi University, Turkey.}
+\affiliation[a]{organization={Industrial Engineering Department, Eskisehir Osmangazi University},
+            country={Turkey}}
+
+\begin{abstract}
+\small
+\input{abstract}
+\end{abstract}
+
+\begin{keyword}
+工具框架 \sep 小语言模型 \sep 上下文工程 \sep 工具增强语言智能体 \sep 幻觉缓解 \sep 数据库自然语言接口 \sep 资源受限推理
+\end{keyword}
+
+\end{frontmatter}
+
+\input{body}
+
+\bibliographystyle{elsarticle-num}
+\bibliography{refs}
+
+\end{document}

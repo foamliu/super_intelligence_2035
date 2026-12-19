@@ -1,0 +1,15 @@
+Dear Dr. Sökel,
+
+I am Yang Liu, a researcher working on LLM agents; my work is at https://foamliu.github.io/.
+
+I read your paper on harness engineering as a capacity substitute for small language models on commodity hardware. The cumulative H0-H5 ablation on a four-core CPU is directly relevant to our work on small-model agents for structured tasks, where we must decide which decisions to move into deterministic code.
+
+Three specific questions:
+1. The semantic catalog (H1) raises Llama-3.2-1B hallucination from 21.2% to 43.2% while H5 lowers it to 7.6%. How do you decide, per model capacity, where to stop adding deterministic layers, and would the 2B-4B crossover move with another question mix?
+2. A one-line example repair fixes all 180 top-k runs (T4) by separating store_code_of_store from best_store_by_revenue, but other types were not re-run. Can lexical intent-selection errors be bounded without re-running every type, for example by constraining the enumeration order?
+3. Coverage contracts (L4) rely on source cards with freshness horizons h_j <= t. In the retail deployment, what minimal metadata keeps the L1 catalog and source cards from going stale when schemas or refresh schedules change?
+
+Thank you for publishing the ablation and trace details.
+
+Best regards,
+Yang Liu
