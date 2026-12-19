@@ -1,12 +1,12 @@
  WAITING: 0
 
-> 🚀 opencode session 2026-12-19 22:48 · **SWE-bench Mini v4 · 27/50 done · 24 RESOLVED ✅ · 3 非 RESOLVED · instance 28/50 (sphinx-doc__sphinx-10466) cline PID 4174761 进行中 · 自治编排健康**：
+> 🚀 opencode session 2026-12-19 22:55 · **SWE-bench Mini v4 · 27/50 done · 24 RESOLVED ✅ · 3 非 RESOLVED · instance 28/50 (sphinx-doc__sphinx-10466) cline PID 4174761 进行中 · 自治编排健康**：
 > **进度**（27/50 done）：11790=783s ✅ · 11815=808s ✅ · 11848=665s ✅ · 11880=353s ✅ · 11885=876s **NO PATCH**（能力限制）· 11951=652s ✅ · 11964=876s ✅ · 11999=492s ✅ · 12039=842s ✅ · 12050=434s ✅ · 12143=754s ✅ · 12155=1066s ✅ · 12193=825s ✅ · 12209=1616s ✅ · 12262=3.3s **NO PATCH（infra 异常：空退出，跑完补跑）** · 12273=1576s ✅ · 12276=518s ✅ · 12304=689s ✅ · 12308=1057s ✅ · 12325=1252s ✅ · 12406=892s ✅ · 12708=1043s ✅ · 12713=924.5s ✅ · 12774=876.4s ✅ · 9296=359.8s ✅ · 10323=935.7s ✅ · 10435=716.9s **FAILED（有 patch=1589B 但未通过测试）** · 28/50 (sphinx-doc__sphinx-10466) cline PID 4174761 进行中（gettext locations 去重）。
 > **当前 resolve rate**：24/27 = 88.9%（含易题偏置 + 1 infra 误判 + 1 sphinx 题失败；后期 sphinx 题会继续拉低）。
-> **健康**：orchestrator PID 3681796（etime ~7.1h）+ server PID 3652757 port 8188 health=ok（64K ctx,1 slot,全优化: ngl27 ncmoe10 + DSpark spec + q8kv + numa + mmap+mlock）· 0 context errors · 全 24 题 Docker eval 通过。编排脚本 `/tmp/opencode/vision_dsv41_swebench_v4.sh` 跑完 50 题自动调 `gen_report.py` 出最终报告。
+> **健康**：orchestrator PID 3681796（etime ~7.2h）+ server PID 3652757 port 8188 health=ok（64K ctx,1 slot,全优化: ngl27 ncmoe10 + DSpark spec + q8kv + numa + mmap+mlock）· 0 context errors · 全 24 题 Docker eval 通过。编排脚本 `/tmp/opencode/vision_dsv41_swebench_v4.sh` 跑完 50 题自动调 `gen_report.py` 出最终报告。
 > **L2 六集 ✅ 不变**（l2_avg=61.2%）：gsm8k=90 · math=5 · humaneval=71 · mbpp=48 · bbh=94 · mmlu=59（六集 results.json 已核验齐备）。
 > **吞吐最高（答用户①）**：ggml-org 全优化 = **15.0–15.6 gen tok/s**（vision 现有权限实测，无需 sudo）；ik_llama.cpp = 9.5。
-> **更新**：本轮（22:48）验证全链路健康（server health=ok · L2 六集 results.json 齐备 · orchestrator PID 3681796 运行中）· 27/50 done · 24 RESOLVED ✅（10435 FAILED，首个未通过测试的 sphinx 题）· ETA ~04:30 · load~175 · GPU6+7=44GB（llama-server）· GPU4-5=posttrain SFT 100%（不碰）· available RAM ~669GB · MCP 健康 · 全部旧活跃令仍 ✅。**WAITING: 0**。
+> **更新**：本轮（22:55）验证全链路健康（server health=ok · L2 六集 results.json 齐备 · orchestrator PID 3681796 运行中）· 27/50 done · 24 RESOLVED ✅（10435 FAILED，首个未通过测试的 sphinx 题）· ETA ~04:30 · load~190 · GPU6+7=44GB（llama-server）· GPU4-5=posttrain SFT 100%（不碰）· available RAM ~669GB · MCP 健康 · 全部旧活跃令仍 ✅。**WAITING: 0**。
 
 > 📦 12-19 16:0x–22:25 的逐次心跳已归档至 `daily-memories-vision/2026-12-19.md`（session 16:0x–22:25，10+ 条）。MEMORY 仅保留最新一条。
 
