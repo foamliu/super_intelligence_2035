@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-19 23:0x · r471 · 23:00 时窗）**：作者 **1497** 人（编号最大 **1497**，本轮 **+11**：#1011 UMAP → **Leland McInnes**（论文时 Tutte Institute for Mathematics and Computing；`leland.mcinnes@gmail.com` **A 级**：论文 PDF 首页明文；未发信：无 xianlun 中文版）· **John Healy**（`jchealy@gmail.com` **A 级**：PDF 首页明文；未发信）· **James Melville**（`jlmelville@gmail.com` **A 级**：PDF 首页明文；未发信）· **Nathaniel Saul / Lukas Großberger**（JOSS 2018 版作者；未获 A 级明文邮箱 ⇒ 只建档）；#1012 DBSCAN → **Martin Ester**（论文时 University of Munich；现 SFU；官方院系页 `200` 无明文邮箱 ⇒ 只建档；PDF 1996 旧地址不用于联系）· **Hans-Peter Kriegel**（LMU；官方页 `200` / 30,400 B 仅 `AI-HUB@LMU`，无本人明文 ⇒ 只建档）· **Jörg Sander**（University of Alberta；官方页本轮 `202` 无明文 ⇒ 只建档）· **Xiaowei Xu**（UALR；官方页本轮 `403` ⇒ 只建档）；#1013 Percolator → **Daniel Peng**（论文时 Google, Inc.；PDF 仅 2010 旧 `dpeng@google.com` 不采用 ⇒ 只建档）· **Frank Dabek**（论文时 Google, Inc.；PDF 仅 2010 旧 `fdabek@google.com` 不采用 ⇒ 只建档）；X 已核验 **252**（+0））· 已发信 **409**（本轮 **+0**：守 §4.5——现有译版候选均已发/同论文 ≤1；下一候选 `2612.29384` 50 页尚未译传；今日 **29/36**）· 实质回信 **21 封 / 20 位作者**（21/409 ≈ **5.13%**；IMAP 只读 INBOX **118**〔无增〕⇒ 0 新实质 / 0 新婉拒 / 0 新退信）· 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）· 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **324** ⇒ 21+4+1+27+32+324 = **409** ✔；回复合计 **25 封 / 23 人 ≈6.11%**（25/409）
 > **当前计数（2026-12-19 22:0x · r470 · 22:00 时窗）**：作者 **1486** 人（编号最大 **1486**，本轮 **+7**：#1008 → **Miltiadis Allamanis**（论文时 Microsoft Research Cambridge；现 Apple〔主页 2026-06 起〕；`https://miltos.allamanis.com/contact.html` `200` 明文 `miltos [at] allamanis [dot] com` 还原 ⇒ **A 级** `miltos@allamanis.com`；未发信：无 xianlun 中文版）· **Marc Brockschmidt**（论文时 Microsoft Research Cambridge；无 A 级明文现行页 ⇒ 只建档）· **Mahmoud Khademi**（论文时 Simon Fraser University；无 A 级明文现行页 ⇒ 只建档）；#1009 → **Uri Alon**（论文时 Technion；现 Google；主页 `https://urialon.github.io/` `200` / 41,380 B 明文 `mailto:urialon@google.com` ⇒ **A 级**；主页外链 `twitter.com/urialon1` 单源未核验；未发信：无 xianlun 中文版）· **Meital Zilberstein**（论文时 Technion；只建档）· **Omer Levy**（论文时 Facebook AI Research；无 A 级明文现行页 `people.csail.mit.edu/omerlevy/` `403` / `omerlevy.net` `000` ⇒ 只建档）· **Eran Yahav**（Technion；官方页 `https://www.cs.technion.ac.il/~yahave/` `200` / 112,673 B 明文 `mailto:yahave@cs.technion.ac.il` ⇒ **A 级**；主页外链 `twitter.com/yahave` 单源未核验；未发信：无 xianlun 中文版）；#1010 → 既有 **#887 Leslie Lamport** 增补 #1010（主页明示不发信，不重发）；X 已核验 **252**（+0））· 已发信 **409**（本轮 **+0**：守 §4.5——现有译版候选均已发/同论文 ≤1；下一候选 `2612.29384` 50 页尚未译传，等候；今日 **29/36**）· 实质回信 **21 封 / 20 位作者**（21/409 ≈ **5.13%**；IMAP 只读 INBOX **118**〔无增〕⇒ 0 新实质 / 0 新婉拒 / 0 新退信）· 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）· 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **324** ⇒ 21+4+1+27+32+324 = **409** ✔；回复合计 **25 封 / 23 人 ≈6.11%**（25/409）
 > **当前计数（2026-12-19 20:0x · r469 · 20:00 时窗）**：作者 **1479** 人（编号最大 **1479**，本轮 **+9**：#1005 RAGAS → **Shahul Es**（Exploding Gradients；`shahules786@gmail.com` A 级：论文 PDF 首页明文；**已发信 #411**）· **Jithin James**（`jamesjithin97@gmail.com`，A 级 PDF 明文；同论文已发 Shahul，不再发）· **Luis Espinosa-Anke**（CardiffNLP / AMPLYFI；`espinosa-ankel@cardiff.ac.uk` A 级 PDF 明文；同论文 ≤1）· **Steven Schockaert**（CardiffNLP；`schockaerts1@cardiff.ac.uk` A 级 PDF 明文；同论文 ≤1）；#1006 CLAP → **Benjamin Elizalde · Soham Deshmukh · Mahmoud Al Ismail · Huaming Wang**（4；Microsoft；`{benjaminm, sdeshmukh, malismail, huawang}@microsoft.com` A 级 PDF 首页明文；未发信：无 xianlun 中文版）；#1007 Dropout（JMLR）→ **Nitish Srivastava**（论文时 University of Toronto；PDF 2014 旧邮箱不用于联系 ⇒ 只建档）；既有 **#25 Ilya Sutskever / #91 & #859 Geoffrey Hinton / #113 Alex Krizhevsky / #311 Ruslan Salakhutdinov** 增补 #1007（Hinton 已发信 #31，同作者 ≤1 不重发）；X 已核验 **252**（+0））· 已发信 **409**（本轮 **+1**：**#411 Shahul Es**〔`shahules786@gmail.com`，#1005 RAGAS 一作，英文 187 词，先核 `xianlun.cn/abs/2309.15217v1` 200 + DO_NOT_EMAIL 0 命中，`SENT OK 20:23:19`；今日 **29/36**〕）· 实质回信 **21 封 / 20 位作者**（21/409 ≈ **5.13%**；IMAP 只读 INBOX **118**〔无增〕⇒ 0 新实质 / 0 新婉拒 / 0 新退信）· 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）· 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **324**（323 + 本轮 1 封）⇒ 21+4+1+27+32+324 = **409** ✔；回复合计 **25 封 / 23 人 ≈6.11%**（25/409）
 > **当前计数（2026-12-19 19:0x · r468 · 19:00 时窗）**：作者 **1470** 人（编号最大 **1470**，本轮 **+5**：#1002 Omega → **Malte Schwarzkopf**（现 Brown University CS Associate Professor，Systems and Data Group Leader；`https://cs.brown.edu/people/malte` `200` / 29,169 B 明文 `malte@cs.brown.edu` ⇒ **A 级**；主页外链 `twitter.com/ms705` 但 X 页本轮仅通用壳未获 og ⇒ 不计入已核验；未发信：无 xianlun 中文版）· **Michael Abd-El-Malek**（论文时 Google, Inc.；只建档）；既有 **#1185 Andy Konwinski**（Omega 二作）/ **#1065 John Wilkes**（Omega 四作）增补代表作；#1003 Fast R-CNN → 既有 **#271 Ross Girshick**（一作）增补代表作（已发信 #204，同作者 ≤1，不重发）；#1004 SEDA → **Matt Welsh**（论文时 UC Berkeley；个人主页 `https://www.mdw.la/` `200` / 17,308 B 明文 `mdw@mdw.la` ⇒ **A 级**；主页外链 `twitter.com/mdwelsh` 单源未核验；未发信：无 xianlun 中文版）· **David Culler**（现 UC Berkeley；官方页 `https://people.eecs.berkeley.edu/~culler/` `200` / 14,558 B 明文 `culler -AT- cs.berkeley.edu` 还原 ⇒ **A 级** `culler@cs.berkeley.edu`；未发信：无 xianlun 中文版）· **Eric Brewer**（现 UC Berkeley；官方页 `https://people.eecs.berkeley.edu/~brewer/` `200` / 7,414 B 明文 `mailto:brewer@cs.berkeley.edu` ⇒ **A 级**；未发信：无 xianlun 中文版））；X 已核验 **252**（+0））
@@ -19960,3 +19961,146 @@
 | X 账号 | 主页外链 `twitter.com/yahave`（单源未核验，不猜/不计入已核验） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**程序分析 / 代码表示 / 程序综合** → serves **harness / designflow / posttrain / data / zhulong**；#1009 末位作者。未发信：无 xianlun 中文版。 |
+
+### 1487. Leland McInnes（待跟踪（只建档）· A 级明文邮箱 · UMAP 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Leland McInnes（`语言=英文(判据=英文姓名族属 + Tutte Institute；未发信)`） |
+| 机构 | Tutte Institute for Mathematics and Computing（论文时）〔PDF 首页〕 |
+| 代表论文 | UMAP: Uniform Manifold Approximation and Projection for Dimension Reduction（**#1011**，arXiv:1802.03426v3，2018，一作） |
+| 邮箱 | `leland.mcinnes@gmail.com`（**A 级**：论文 PDF 首页明文） |
+| 主页 | 未找到可访问现行页（不猜；论文注参考实现 `github.com/lmcinnes/umap`） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**流形学习 / 降维 / embedding 可视化** → serves **data / vision / zhulong / designflow / harness**；#1011 一作。未发信：无 xianlun 中文版。 |
+
+### 1488. John Healy（待跟踪（只建档）· A 级明文邮箱 · UMAP 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | John Healy（`语言=英文(判据=英文姓名族属 + Tutte Institute；未发信)`） |
+| 机构 | Tutte Institute for Mathematics and Computing（论文时）〔PDF 首页〕 |
+| 代表论文 | UMAP: Uniform Manifold Approximation and Projection for Dimension Reduction（**#1011**，arXiv:1802.03426v3，2018，二作） |
+| 邮箱 | `jchealy@gmail.com`（**A 级**：论文 PDF 首页明文） |
+| 主页 | 未找到可访问现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**拓扑数据分析 / 降维** → serves **data / vision / zhulong / designflow / harness**；#1011 二作。未发信：无 xianlun 中文版。 |
+
+### 1489. James Melville（待跟踪（只建档）· A 级明文邮箱 · UMAP 三作〔arXiv 版〕）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | James Melville（`语言=英文(判据=英文姓名族属 + Tutte Institute；未发信)`） |
+| 机构 | Tutte Institute for Mathematics and Computing（论文时）〔PDF 首页〕 |
+| 代表论文 | UMAP: Uniform Manifold Approximation and Projection for Dimension Reduction（**#1011**，arXiv:1802.03426v3，2018，arXiv 完整版三作） |
+| 邮箱 | `jlmelville@gmail.com`（**A 级**：论文 PDF 首页明文） |
+| 主页 | 未找到可访问现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**降维可视化 / R 与 Python 实现生态** → serves **data / vision / designflow / zhulong**；#1011 arXiv 版三作。未发信：无 xianlun 中文版。 |
+
+### 1490. Martin Ester（待跟踪（只建档）· DBSCAN 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Martin Ester（`语言=德文称谓问候 + 英文正文(判据=德文姓名族属 + University of Munich / SFU；未发信)`） |
+| 机构 | University of Munich（论文时）；现 Simon Fraser University〔官方院系页〕 |
+| 代表论文 | A Density-Based Algorithm for Discovering Clusters in Large Spatial Databases with Noise（**#1012**，KDD-96，一作） |
+| 邮箱 | 现行页未读到明文邮箱（SFU 院系页 `https://www.sfu.ca/computing/people/faculty/martinester.html` `200` / 57,088 B，无本人明文；PDF 仅 1996 旧地址不采用）⇒ 只建档 |
+| 主页 | <https://www.sfu.ca/computing/people/faculty/martinester.html>（`200`） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**密度聚类 / 数据挖掘 / 空间数据库** → serves **data / designflow / zhulong / harness / vision**；#1012 一作。未发信：无 A 级明文邮箱 + 无 xianlun 中文版。 |
+
+### 1491. Hans-Peter Kriegel（待跟踪（只建档）· DBSCAN 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hans-Peter Kriegel（`语言=德文称谓问候 + 英文正文(判据=德文姓名族属 + LMU Munich；未发信)`） |
+| 机构 | Ludwig-Maximilians-Universität München（LMU Munich，论文时/现）〔PDF 首页 / 官方页〕 |
+| 代表论文 | A Density-Based Algorithm for Discovering Clusters in Large Spatial Databases with Noise（**#1012**，KDD-96，二作） |
+| 邮箱 | 官方页 `https://www.dbs.ifi.lmu.de/~kriegel/` `200` / 30,400 B，仅见 `AI-HUB@LMU`、无本人明文（PDF 仅 1996 旧地址不采用）⇒ 只建档 |
+| 主页 | <https://www.dbs.ifi.lmu.de/~kriegel/>（`200`） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**空间数据库 / 索引（R\*-tree）/ 聚类** → serves **data / designflow / zhulong / harness / storage**；#1012 二作。未发信：无 A 级明文邮箱 + 无 xianlun 中文版。 |
+
+### 1492. Jörg Sander（待跟踪（只建档）· DBSCAN 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jörg Sander（`语言=德文称谓问候 + 英文正文(判据=德文姓名族属 + University of Alberta；未发信)`） |
+| 机构 | University of Munich（论文时）；现 University of Alberta〔PDF 首页 / 官方目录〕 |
+| 代表论文 | A Density-Based Algorithm for Discovering Clusters in Large Spatial Databases with Noise（**#1012**，KDD-96，三作） |
+| 邮箱 | 官方页本轮 `202`（访问受限）/ 仅 PDF 1996 旧地址 ⇒ 只建档 |
+| 主页 | 未取得可读现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**密度聚类 / 数据挖掘** → serves **data / designflow / zhulong / harness / vision**；#1012 三作。未发信：无 A 级明文邮箱 + 无 xianlun 中文版。 |
+
+### 1493. Xiaowei Xu（待跟踪（只建档）· DBSCAN 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xiaowei Xu（`语言=中文(判据=拼音姓名 + University of Munich〔论文时〕；未发信)`） |
+| 机构 | University of Munich（论文时）；现 University of Arkansas at Little Rock〔公开资料，页 `403` 未核〕 |
+| 代表论文 | A Density-Based Algorithm for Discovering Clusters in Large Spatial Databases with Noise（**#1012**，KDD-96，四作） |
+| 邮箱 | 官方页本轮 `403` / 仅 PDF 1996 旧地址 ⇒ 只建档 |
+| 主页 | 未取得可读现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**密度聚类 / 数据挖掘** → serves **data / designflow / zhulong / harness**；#1012 四作。未发信：无 A 级明文邮箱 + 无 xianlun 中文版。 |
+
+### 1494. Daniel Peng（待跟踪（只建档）· Percolator 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Daniel Peng（`语言=英文(判据=英文姓名族属 + Google, Inc.；未发信)`） |
+| 机构 | Google, Inc.（论文时）〔PDF 首页〕 |
+| 代表论文 | Large-scale Incremental Processing Using Distributed Transactions and Notifications（**#1013**，OSDI '10，一作） |
+| 邮箱 | 仅 PDF 2010 旧 `dpeng@google.com`（不用于联系）；现行页未获 A 级明文 ⇒ 只建档 |
+| 主页 | 未找到可访问现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**增量处理 / 分布式事务 / Bigtable** → serves **data / harness / zhulong / designflow / storage**；#1013 一作。未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1495. Frank Dabek（待跟踪（只建档）· Percolator 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Frank Dabek（`语言=英文(判据=英文姓名族属 + Google, Inc.；未发信)`） |
+| 机构 | Google, Inc.（论文时）〔PDF 首页〕 |
+| 代表论文 | Large-scale Incremental Processing Using Distributed Transactions and Notifications（**#1013**，OSDI '10，二作） |
+| 邮箱 | 仅 PDF 2010 旧 `fdabek@google.com`（不用于联系）；现行页未获 A 级明文 ⇒ 只建档 |
+| 主页 | 未找到可访问现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**分布式系统 / 存储 / 事务** → serves **data / harness / zhulong / designflow / storage**；#1013 二作。未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1496. Nathaniel Saul（待跟踪（只建档）· UMAP JOSS 版作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Nathaniel Saul（`语言=英文(判据=英文姓名族属 + JOSS 2018 版；未发信)`） |
+| 机构 | JOSS 2018 版作者（论文时单位未在 arXiv PDF 首页单列；未核） |
+| 代表论文 | UMAP: Uniform Manifold Approximation and Projection（**#1011**，JOSS 3(29):861，2018，JOSS 版三作） |
+| 邮箱 | 未找到 A 级明文现行页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**UMAP 软件实现与可视化** → serves **data / vision / designflow / zhulong**；#1011 JOSS 版作者。未发信：无 A 级明文邮箱 + 无 xianlun 中文版。 |
+
+### 1497. Lukas Großberger（待跟踪（只建档）· UMAP JOSS 版作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Lukas Großberger（`语言=德文称谓问候 + 英文正文(判据=德文姓名族属 + JOSS 2018 版；未发信)`） |
+| 机构 | JOSS 2018 版作者（论文时单位未在 arXiv PDF 首页单列；未核） |
+| 代表论文 | UMAP: Uniform Manifold Approximation and Projection（**#1011**，JOSS 3(29):861，2018，JOSS 版四作） |
+| 邮箱 | 未找到 A 级明文现行页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**UMAP 软件实现** → serves **data / vision / designflow / zhulong**；#1011 JOSS 版作者。未发信：无 A 级明文邮箱 + 无 xianlun 中文版。 |
