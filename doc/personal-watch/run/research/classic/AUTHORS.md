@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-19 22:0x · r470 · 22:00 时窗）**：作者 **1486** 人（编号最大 **1486**，本轮 **+7**：#1008 → **Miltiadis Allamanis**（论文时 Microsoft Research Cambridge；现 Apple〔主页 2026-06 起〕；`https://miltos.allamanis.com/contact.html` `200` 明文 `miltos [at] allamanis [dot] com` 还原 ⇒ **A 级** `miltos@allamanis.com`；未发信：无 xianlun 中文版）· **Marc Brockschmidt**（论文时 Microsoft Research Cambridge；无 A 级明文现行页 ⇒ 只建档）· **Mahmoud Khademi**（论文时 Simon Fraser University；无 A 级明文现行页 ⇒ 只建档）；#1009 → **Uri Alon**（论文时 Technion；现 Google；主页 `https://urialon.github.io/` `200` / 41,380 B 明文 `mailto:urialon@google.com` ⇒ **A 级**；主页外链 `twitter.com/urialon1` 单源未核验；未发信：无 xianlun 中文版）· **Meital Zilberstein**（论文时 Technion；只建档）· **Omer Levy**（论文时 Facebook AI Research；无 A 级明文现行页 `people.csail.mit.edu/omerlevy/` `403` / `omerlevy.net` `000` ⇒ 只建档）· **Eran Yahav**（Technion；官方页 `https://www.cs.technion.ac.il/~yahave/` `200` / 112,673 B 明文 `mailto:yahave@cs.technion.ac.il` ⇒ **A 级**；主页外链 `twitter.com/yahave` 单源未核验；未发信：无 xianlun 中文版）；#1010 → 既有 **#887 Leslie Lamport** 增补 #1010（主页明示不发信，不重发）；X 已核验 **252**（+0））· 已发信 **409**（本轮 **+0**：守 §4.5——现有译版候选均已发/同论文 ≤1；下一候选 `2612.29384` 50 页尚未译传，等候；今日 **29/36**）· 实质回信 **21 封 / 20 位作者**（21/409 ≈ **5.13%**；IMAP 只读 INBOX **118**〔无增〕⇒ 0 新实质 / 0 新婉拒 / 0 新退信）· 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）· 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **324** ⇒ 21+4+1+27+32+324 = **409** ✔；回复合计 **25 封 / 23 人 ≈6.11%**（25/409）
 > **当前计数（2026-12-19 20:0x · r469 · 20:00 时窗）**：作者 **1479** 人（编号最大 **1479**，本轮 **+9**：#1005 RAGAS → **Shahul Es**（Exploding Gradients；`shahules786@gmail.com` A 级：论文 PDF 首页明文；**已发信 #411**）· **Jithin James**（`jamesjithin97@gmail.com`，A 级 PDF 明文；同论文已发 Shahul，不再发）· **Luis Espinosa-Anke**（CardiffNLP / AMPLYFI；`espinosa-ankel@cardiff.ac.uk` A 级 PDF 明文；同论文 ≤1）· **Steven Schockaert**（CardiffNLP；`schockaerts1@cardiff.ac.uk` A 级 PDF 明文；同论文 ≤1）；#1006 CLAP → **Benjamin Elizalde · Soham Deshmukh · Mahmoud Al Ismail · Huaming Wang**（4；Microsoft；`{benjaminm, sdeshmukh, malismail, huawang}@microsoft.com` A 级 PDF 首页明文；未发信：无 xianlun 中文版）；#1007 Dropout（JMLR）→ **Nitish Srivastava**（论文时 University of Toronto；PDF 2014 旧邮箱不用于联系 ⇒ 只建档）；既有 **#25 Ilya Sutskever / #91 & #859 Geoffrey Hinton / #113 Alex Krizhevsky / #311 Ruslan Salakhutdinov** 增补 #1007（Hinton 已发信 #31，同作者 ≤1 不重发）；X 已核验 **252**（+0））· 已发信 **409**（本轮 **+1**：**#411 Shahul Es**〔`shahules786@gmail.com`，#1005 RAGAS 一作，英文 187 词，先核 `xianlun.cn/abs/2309.15217v1` 200 + DO_NOT_EMAIL 0 命中，`SENT OK 20:23:19`；今日 **29/36**〕）· 实质回信 **21 封 / 20 位作者**（21/409 ≈ **5.13%**；IMAP 只读 INBOX **118**〔无增〕⇒ 0 新实质 / 0 新婉拒 / 0 新退信）· 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）· 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **324**（323 + 本轮 1 封）⇒ 21+4+1+27+32+324 = **409** ✔；回复合计 **25 封 / 23 人 ≈6.11%**（25/409）
 > **当前计数（2026-12-19 19:0x · r468 · 19:00 时窗）**：作者 **1470** 人（编号最大 **1470**，本轮 **+5**：#1002 Omega → **Malte Schwarzkopf**（现 Brown University CS Associate Professor，Systems and Data Group Leader；`https://cs.brown.edu/people/malte` `200` / 29,169 B 明文 `malte@cs.brown.edu` ⇒ **A 级**；主页外链 `twitter.com/ms705` 但 X 页本轮仅通用壳未获 og ⇒ 不计入已核验；未发信：无 xianlun 中文版）· **Michael Abd-El-Malek**（论文时 Google, Inc.；只建档）；既有 **#1185 Andy Konwinski**（Omega 二作）/ **#1065 John Wilkes**（Omega 四作）增补代表作；#1003 Fast R-CNN → 既有 **#271 Ross Girshick**（一作）增补代表作（已发信 #204，同作者 ≤1，不重发）；#1004 SEDA → **Matt Welsh**（论文时 UC Berkeley；个人主页 `https://www.mdw.la/` `200` / 17,308 B 明文 `mdw@mdw.la` ⇒ **A 级**；主页外链 `twitter.com/mdwelsh` 单源未核验；未发信：无 xianlun 中文版）· **David Culler**（现 UC Berkeley；官方页 `https://people.eecs.berkeley.edu/~culler/` `200` / 14,558 B 明文 `culler -AT- cs.berkeley.edu` 还原 ⇒ **A 级** `culler@cs.berkeley.edu`；未发信：无 xianlun 中文版）· **Eric Brewer**（现 UC Berkeley；官方页 `https://people.eecs.berkeley.edu/~brewer/` `200` / 7,414 B 明文 `mailto:brewer@cs.berkeley.edu` ⇒ **A 级**；未发信：无 xianlun 中文版））；X 已核验 **252**（+0））
 > **当前计数（2026-12-19 18:0x · r467 · 18:00 时窗）**：作者 **1465** 人（编号最大 **1465**，本轮 **+8**：#999 → **James C. King**（论文时 IBM Thomas J. Watson Research Center；无 A 级明文现行页 ⇒ 只建档）；#1000 NSGA-II → **Kalyanmoy Deb**（论文时 IIT Kanpur, Kanpur Genetic Algorithms Laboratory；现 Michigan State University；MSU 官方托管 CV `https://www.egr.msu.edu/~kdeb/kdebCV_Nov16.pdf` `200` / 329,472 B 明文 `Email: kdeb@egr.msu.edu` ⇒ **A 级**；未发信：无 xianlun 中文版）· **Amrit Pratap**（论文时 IIT Kanpur；只建档）· **Sameer Agarwal**（论文时 IIT Kanpur；只建档）· **T. Meyarivan**（论文时 IIT Kanpur；只建档）；#1001 Kafka → **Jay Kreps**（论文时 LinkedIn Corp.；只建档；PDF 旧 2011 邮箱不用于联系）· **Neha Narkhede**（论文时 LinkedIn Corp.；只建档）· **Jun Rao**（论文时 LinkedIn Corp.；只建档））；X 已核验 **252**（+0）。
@@ -12165,7 +12166,7 @@
 |:--|:--|
 | 姓名 | Leslie Lamport（`语言=英文(判据=英语姓名族属+美国机构)`） |
 | 机构 | **DEC Systems Research Center**（论文时）→ **Microsoft Research**（已退休） |
-| 代表论文 | The Part-Time Parliament（ACM TOCS 1998，**#816**，Paxos 原始论文）；Time, Clocks, and the Ordering of Events in a Distributed System（CACM 1978）；Distributed snapshots: determining global states of distributed systems（ACM TOCS 3(1):63–75，1985，**#886**，二作） |
+| 代表论文 | The Part-Time Parliament（ACM TOCS 1998，**#816**，Paxos 原始论文）；Time, Clocks, and the Ordering of Events in a Distributed System（CACM 1978）；Distributed snapshots: determining global states of distributed systems（ACM TOCS 3(1):63–75，1985，**#886**，二作）；Paxos Made Simple（ACM SIGACT News 32(4):51–52，2001，**#1010**） |
 | 邮箱 | **不收录 / 不发信**（个人主页明确声明：不回答关于其论文的提问、不提供建议、不读「描述你的工作」的邮件） |
 | 主页 | <https://lamport.azurewebsites.net/>（`HTTP 200`，2026-12-12） |
 | X 账号 | 未找到 X（不猜） |
@@ -19867,3 +19868,95 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**正则化 / dropout / 深度学习** → serves **pretrain / posttrain / vision / harness / data / zhulong**；#1007 一作。未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+
+### 1480. Miltiadis Allamanis（待跟踪（只建档）· A 级明文邮箱 · 程序图/GGNN 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Miltiadis Allamanis（`语言=英文(判据=希腊姓名族属 + 英国/美国机构；未发信)`） |
+| 机构 | 论文时 Microsoft Research, Cambridge, UK；现 Apple（主页 2026-06 起）〔论文 PDF 首页 / 个人主页〕 |
+| 代表论文 | Learning to Represent Programs with Graphs（**#1008**，arXiv:1711.00740v3，ICLR 2018，一作） |
+| 邮箱 | `miltos@allamanis.com`（**A 级**：主页 `https://miltos.allamanis.com/contact.html` `200` 明文 `miltos [at] allamanis [dot] com` 还原） |
+| 主页 | <https://miltos.allamanis.com/>（`200` / 6,615 B） |
+| X 账号 | 未找到 X（站点外链 Bluesky `miltosa.bsky.social` / Mastodon `sigmoid.social/@miltos`，不猜 X） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**程序图表示 / GGNN / AI for Code** → serves **harness / designflow / posttrain / data / zhulong**；#1008 一作。未发信：无 xianlun 中文版。 |
+
+### 1481. Marc Brockschmidt（待跟踪（只建档）· 程序图二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Marc Brockschmidt（`语言=德语称谓问候+英文正文(判据=德语姓名族属 + 微软研究院；未发信)`） |
+| 机构 | Microsoft Research, Cambridge, UK（论文时）〔论文 PDF 首页〕 |
+| 代表论文 | Learning to Represent Programs with Graphs（**#1008**，arXiv:1711.00740v3，ICLR 2018，二作） |
+| 邮箱 | 未找到 A 级明文现行页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**程序图表示 / 图神经网络 / 代码学习** → serves **harness / designflow / posttrain / data / zhulong**；#1008 二作。未发信：无 A 级明文邮箱 + 无 xianlun 中文版。 |
+
+### 1482. Mahmoud Khademi（待跟踪（只建档）· 程序图三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mahmoud Khademi（`语言=英文(判据=波斯姓名族属 + 加拿大机构 Simon Fraser University；未发信)`） |
+| 机构 | Simon Fraser University, Burnaby, BC, Canada（论文时）〔论文 PDF 首页〕 |
+| 代表论文 | Learning to Represent Programs with Graphs（**#1008**，arXiv:1711.00740v3，ICLR 2018，三作） |
+| 邮箱 | 未找到 A 级明文现行页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**程序图表示 / 图神经网络** → serves **harness / designflow / posttrain / data / zhulong**；#1008 三作。未发信：无 A 级明文邮箱 + 无 xianlun 中文版。 |
+
+### 1483. Uri Alon（待跟踪（只建档）· A 级明文邮箱 · code2vec 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Uri Alon（`语言=英文(判据=以色列姓名族属 + Technion / Google；未发信)`） |
+| 机构 | 论文时 Technion；现 Google（个人主页）〔论文 PDF 首页 / 主页〕 |
+| 代表论文 | code2vec: Learning Distributed Representations of Code（**#1009**，arXiv:1803.09473v5，POPL 2019，一作） |
+| 邮箱 | `urialon@google.com`（**A 级**：主页 `https://urialon.github.io/` `200` / 41,380 B 明文 `mailto:`） |
+| 主页 | <https://urialon.github.io/>（`200` / 41,380 B） |
+| X 账号 | 主页外链 `twitter.com/urialon1`（单源未核验，不猜/不计入已核验） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**代码表示 / code2vec / 代码大模型** → serves **harness / designflow / posttrain / data / zhulong**；#1009 一作。未发信：无 xianlun 中文版。 |
+
+### 1484. Meital Zilberstein（待跟踪（只建档）· code2vec 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Meital Zilberstein（`语言=英文(判据=以色列姓名族属 + Technion；未发信)`） |
+| 机构 | Technion, Haifa, Israel（论文时）〔论文 PDF 首页〕 |
+| 代表论文 | code2vec: Learning Distributed Representations of Code（**#1009**，arXiv:1803.09473v5，POPL 2019，二作） |
+| 邮箱 | 未找到 A 级明文现行页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**代码表示 / AST 路径** → serves **harness / designflow / posttrain / data / zhulong**；#1009 二作。未发信：无 A 级明文邮箱 + 无 xianlun 中文版。 |
+
+### 1485. Omer Levy（待跟踪（只建档）· code2vec 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Omer Levy（`语言=英文(判据=以色列姓名族属 + Facebook AI Research；未发信)`） |
+| 机构 | Facebook AI Research（论文时）〔论文 PDF 首页〕 |
+| 代表论文 | code2vec: Learning Distributed Representations of Code（**#1009**，arXiv:1803.09473v5，POPL 2019，三作） |
+| 邮箱 | 未找到 A 级明文现行页（`people.csail.mit.edu/omerlevy/` `403` / `omerlevy.net` `000`）⇒ 只建档 |
+| 主页 | 未找到可访问现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**代码表示 / 语言表示** → serves **harness / designflow / posttrain / data / zhulong**；#1009 三作。未发信：无 A 级明文邮箱 + 无 xianlun 中文版。 |
+
+### 1486. Eran Yahav（待跟踪（只建档）· A 级明文邮箱 · code2vec 末位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Eran Yahav（`语言=英文(判据=以色列姓名族属 + Technion；未发信)`） |
+| 机构 | Technion, Haifa, Israel（论文时/现）〔论文 PDF 首页 / 官方页〕 |
+| 代表论文 | code2vec: Learning Distributed Representations of Code（**#1009**，arXiv:1803.09473v5，POPL 2019，四作/末位） |
+| 邮箱 | `yahave@cs.technion.ac.il`（**A 级**：官方页 `https://www.cs.technion.ac.il/~yahave/` `200` / 112,673 B 明文 `mailto:`） |
+| 主页 | <https://www.cs.technion.ac.il/~yahave/>（`200` / 112,673 B） |
+| X 账号 | 主页外链 `twitter.com/yahave`（单源未核验，不猜/不计入已核验） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**程序分析 / 代码表示 / 程序综合** → serves **harness / designflow / posttrain / data / zhulong**；#1009 末位作者。未发信：无 xianlun 中文版。 |
