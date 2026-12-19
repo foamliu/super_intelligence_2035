@@ -1,8 +1,8 @@
 # MEMORY_DATA.md — BaiZe 正式训练数据准备 · 运行时状态
 
-> ✅ **第950轮 · 例行巡检（2026-12-19 18:4x · 状态无变化）**：① ops relay v2 PID 693857 ppid=1 健康（单实例 `ops_relay_v2.sh`，etime 2-23:40）② S2 训练健康（`pretrain_launcher.py --arch mamba2` 双机活，node0=.12 PID 2003902 / node1=.29 via ssh，latest ckpt `iter_0538000`=538k）③ 1-bit UD-IQ1_S 完好（`unsloth_DeepSeek-V4.1-Flash-1214-GGUF` 在 `/nas_inference`，0 `.incomplete`；全盘 2 个 `.incomplete` 属旧 datasets 下载残留）④ inbox mtime Dec12 08:55 未变、无 data 新令（RUN_ID=366 / `.last_run_id.12`=366）⑤ S3 分词 0 进程仍暂停（等 S2 完成 ~2027-01-03）⑥ disk /nas_inference 40% /nas_user 81% /nas_train 90% ⑦ git origin/main==4b25869c78，本地 main 与 origin 分叉（ahead1=旧 harness wake2867 重复提交 / behind2=harness+vision 新提交），data 线文件无脏，本轮心跳走纯对象库法（read-tree origin/main + 仅 add 本线文件）落盘。**12-19 调研令已闭环**（最推荐 = HF+PEFT+TRL 纯CPU fp32 LoRA，R841/842/843 已实证）。**设 WAITING:0**。
+> ✅ **第951轮 · 例行巡检（2026-12-19 18:5x · 状态无变化）**：① ops relay v2 PID 693857 ppid=1 健康（单实例 `ops_relay_v2.sh`，etime 2-23:46）② S2 训练健康（`pretrain_launcher.py --arch mamba2` 双机活 ×49，node0=.12 / node1=.29，latest ckpt `iter_0538000`=538k，无新增 ckpt）③ 1-bit UD-IQ1_S 完好（`unsloth_DeepSeek-V4.1-Flash-1214-GGUF` 在 `/nas_inference`，0 `.incomplete`）④ inbox mtime Dec12 08:55 未变、无 data 新令（RUN_ID=366 / `.last_run_id.12`=366）⑤ S3 分词 0 实际进程仍暂停（等 S2 完成 ~2027-01-03）⑥ disk /nas_inference 40% /nas_user 81% /nas_train 90% ⑦ git HEAD==origin/main（c8d37f8761）ahead/behind=0/0，data 线文件无脏（脏文件均别线在途不碰）。**12-19 调研令已闭环**（最推荐 = HF+PEFT+TRL 纯CPU fp32 LoRA，R841/842/843 已实证）。**设 WAITING:0**。
 
-> 📦 第909~949轮例行巡检原文（状态均无变化）已归档 `daily-memories-data/2026-12-19.md`。核心状态一致：S2 ckpt 536000→538000 · relay v2 PID 693857 ppid=1 健康（单实例）· 1-bit UD-IQ1_S 217G 完好 · inbox Dec12 未变 · S3 分词暂停（等 S2 完成 ~2027-01-03）· disk 40/81/90。
+> 📦 第909~950轮例行巡检原文（状态均无变化）已归档 `daily-memories-data/2026-12-19.md`。核心状态一致：S2 ckpt 536000→538000 · relay v2 PID 693857 ppid=1 健康（单实例）· 1-bit UD-IQ1_S 217G 完好 · inbox Dec12 未变 · S3 分词暂停（等 S2 完成 ~2027-01-03）· disk 40/81/90。
 
 > ⚠️ **第926轮 git 事故自曝（本地 commit 未 push，已自愈）**：用 `GIT_INDEX_FILE=/tmp/data_gitindex_$$` 且 `$$` 跨多条 bash 调用不一致 ⇒ 后续调用指向空 index ⇒ `git commit` 把整树当"删除"提交（本地 c85ae9d2a8，未 push）。已 `git update-ref` 回退（不碰工作树/index）；最终用**纯对象库法**（固定路径 temp-index + `read-tree origin/main` + `add` + `write-tree` + `commit-tree -p origin/main` + `push $COMMIT:main`）干净落地。**教训**：① `GIT_INDEX_FILE` 用固定路径、且 read-tree+add+commit 必须在**同一条 bash 命令**内完成；② 提交后必查 `git show origin/main:MEMORY_DATA.md | grep 本轮号` 确认内容真落地（本轮还遭遇 pretrain auto-commit 180e83fe1e 用共享 index 陈旧字节反向回滚我的 926 内容，纯对象库法最终压制）。
 
@@ -126,7 +126,7 @@ WAITING: 0
 ```
 PHASE:        用户令 12-19 ✅ 已交付（R827 首版 + R828 补齐 + R841/842/843 三步实测）；S3 分词仍暂停
   已完成:       cimi MCP 健康 · 1-bit UD-IQ1_S 下载完成(217G·0 .incomplete) · llama.cpp CPU 测速完成(0.8/0.4 t/s) · S3 调研报告 · D1+D2全部完成 · S3部分分词(4源~473.3B/1.5T=31.5%) · 模型切 deepseek-v4-pro-cloud · **CPU 微调 Baize-2B 工具调研 12-19 完整闭环(R827调研+R828补齐+R841第0步+R842硬闸门+R843冒烟训练，最推荐 HF+PEFT+TRL 纯CPU fp32 LoRA 实证可行)** · ops relay v2 健康(PID 693857)
-     当前动作:     Dec19(第950轮) 例行巡检：12-19 调研令已闭环(HF+PEFT+TRL 纯CPU fp32 LoRA 实证可行)。S2 训练健康(pretrain_launcher 双机活 node0=.12/node1=.29，ckpt iter_0538000=538k)；relay v2 PID 693857 ppid=1 健康；1-bit UD-IQ1_S 完好；inbox Dec12 未变无新令(RUN_ID=366)；S3 分词 0 进程暂停；disk 40%/81%/90%；git origin/main==4b25869c78，本地 main 分叉(旧 harness 重复提交)，心跳走纯对象库法落盘。
+      当前动作:     Dec19(第951轮) 例行巡检：12-19 调研令已闭环(HF+PEFT+TRL 纯CPU fp32 LoRA 实证可行)。S2 训练健康(pretrain_launcher 双机活 ×49，ckpt iter_0538000=538k 无新增)；relay v2 PID 693857 ppid=1 健康；1-bit UD-IQ1_S 完好(0 .incomplete)；inbox Dec12 未变无新令(RUN_ID=366)；S3 分词 0 实际进程暂停；disk 40%/81%/90%；git HEAD==origin/main(c8d37f8761) ahead/behind=0/0。
   下一步:       无立即任务。S3 分词等 S2 完成后恢复(~2027-01-03)；真实 EDA 小数据 SFT 属 posttrain 模型训练域，data 只做调研+可行性验证已闭环，不擅自起多时 CPU 训练。WAITING:0(60s 短睡)。
                              阻塞:         无（S3 暂停属等 S2 完成的排期等待，非本线异步任务 running，故 WAITING:0）。
   ERROR_COUNT:  0
