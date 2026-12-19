@@ -1,6 +1,8 @@
 # MEMORY_DATA.md — BaiZe 正式训练数据准备 · 运行时状态
 
-> ✅ **第926轮 · 例行巡检（2026-12-19 16:2x · 状态无变化）**：① ops relay v2 PID 693857 ppid=1 健康（单实例 `ops_relay_v2.sh`）② S2 训练健康（`pretrain_launcher.py --arch mamba2` 双机活 ×42，latest ckpt `iter_0538000`=538k）③ 1-bit UD-IQ1_S 完好（5 shard，0 `.incomplete`，~217G；全盘 2 个 `.incomplete` 属旧 datasets 下载残留，与 1-bit 无关）④ inbox mtime Dec12 08:55 未变、无 data 新令（`ops/.last_run_id.12`=366）⑤ S3 分词 0 实际进程仍暂停（等 S2 完成 ~2027-01-03）⑥ disk /nas_inference 40% /nas_user 81% /nas_train 90% ⑦ git HEAD==origin/main ahead/behind=0/0（data 线文件无脏，脏文件均别线在途不碰）。**12-19 调研令已完整闭环**（最推荐 = HF+PEFT+TRL 纯CPU fp32 LoRA）。**设 WAITING:0**。
+> ✅ **第927轮 · 例行巡检（2026-12-19 16:3x · 状态无变化）**：① ops relay v2 PID 693857 ppid=1 健康（单实例 `ops_relay_v2.sh`，etime 2-21:44）② S2 训练健康（`pretrain_launcher.py --arch mamba2` 双机活 ×43，latest ckpt `iter_0538000`=538k）③ 1-bit UD-IQ1_S 完好（5 shard，0 `.incomplete`，~217G；全盘 2 个 `.incomplete` 属旧 datasets 下载残留，与 1-bit 无关）④ inbox mtime Dec12 08:55 未变、无 data 新令（`ops/.last_run_id.12`=366）⑤ S3 分词 0 实际进程仍暂停（等 S2 完成 ~2027-01-03）⑥ disk /nas_inference 40% /nas_user 81% /nas_train 90% ⑦ git HEAD==origin/main ahead/behind=0/0（data 线文件无脏，脏文件均别线在途不碰）。**12-19 调研令已完整闭环**（最推荐 = HF+PEFT+TRL 纯CPU fp32 LoRA）。**设 WAITING:0**。
+
+> 📦 第926轮例行巡检原文已归档 `daily-memories-data/2026-12-19.md`（状态无变化）。
 
 > ⚠️ **第926轮 git 事故自曝（本地 commit 未 push，已自愈）**：用 `GIT_INDEX_FILE=/tmp/data_gitindex_$$` 且 `$$` 跨多条 bash 调用不一致 ⇒ 后续调用指向空 index ⇒ `git commit` 把整树当"删除"提交（本地 c85ae9d2a8，未 push）。已 `git update-ref` 回退（不碰工作树/index）；最终用**纯对象库法**（固定路径 temp-index + `read-tree origin/main` + `add` + `write-tree` + `commit-tree -p origin/main` + `push $COMMIT:main`）干净落地。**教训**：① `GIT_INDEX_FILE` 用固定路径、且 read-tree+add+commit 必须在**同一条 bash 命令**内完成；② 提交后必查 `git show origin/main:MEMORY_DATA.md | grep 本轮号` 确认内容真落地（本轮还遭遇 pretrain auto-commit 180e83fe1e 用共享 index 陈旧字节反向回滚我的 926 内容，纯对象库法最终压制）。
 
