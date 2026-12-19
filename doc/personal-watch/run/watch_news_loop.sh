@@ -43,8 +43,8 @@ CLINE_TIMEOUT=1500              # 单次 cline 最多 25 分钟（与 BaiZe 一�
 PUSH_INTERVAL=1800              # 每 30 分钟兜底同步一次（2026-10-06 由 18000/5h 缩短，与 BaiZe 一致；agent 每轮自己也会提交）
 SLEEP_SHORT=60                  # 【仅旧模式】WAITING=0 / 失败重试：短睡 1 分钟（= BaiZe SLEEP_BUSY）
 SLEEP_LONG=1800                 # 【仅旧模式】WAITING=1（无近期待办）→ 睡 30 分钟（= BaiZe SLEEP_WAIT）
-# ── ⏰ 定时唤醒时窗（2026-10-07 用户令：每天 2 次 · 06:00 / 18:00 · 本地时区）──────
-SCHEDULE_HOURS="${WATCH_SCHEDULE_HOURS-07:00,09:30,12:00,15:00,18:00,21:30}"   # 逗号分隔的 **HH:MM**（也兼容纯小时）；**置空 ⇒ 回退旧模式**
+# ── ⏰ 定时唤醒时窗（2026-12-19 用户令：每天 13 次 · 06:00–22:00 · 每 80 分钟一个时窗 · 本地时区）──
+SCHEDULE_HOURS="${WATCH_SCHEDULE_HOURS-06:00,07:20,08:40,10:00,11:20,12:40,14:00,15:20,16:40,18:00,19:20,20:40,22:00}"   # 逗号分隔的 **HH:MM**（也兼容纯小时）；**置空 ⇒ 回退旧模式**
 SLOT_COUNT=$(printf '%s' "$SCHEDULE_HOURS" | tr ',' '\n' | grep -c '[0-9]')   # 每天唤醒次数（用于日志/判活）
 # ── ⏱ 间隔唤醒模式（2026-10-11 用户令：news 改为**每 30 分钟**一轮）
 #    **优先级：interval > schedule(6,18) > adaptive** —— 用 `WATCH_INTERVAL_MIN=30` 启动即生效。
