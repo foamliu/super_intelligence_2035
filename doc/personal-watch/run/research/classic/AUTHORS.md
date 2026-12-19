@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-19 16:0x · r465 · 16:00 时窗）**：作者 **1446** 人（编号最大 **1446**，本轮 **+16**：#993 SIFT → **David G. Lowe**（论文时 UBC；PDF 仅 2004 旧邮箱、未取现行 A 级 ⇒ 只建档）；#994 Ambit → **Vivek Seshadri**〔论文时 Microsoft Research India；只建档〕· **Donghyuk Lee**〔NVIDIA Research；只建档〕· **Thomas Mullins**〔Intel；只建档〕· **Hasan Hassan**〔ETH Zürich；只建档〕· **Amirali Boroumand**〔CMU；只建档〕· **Jeremie Kim**〔ETH Zürich / CMU；只建档〕· **Michael A. Kozuch**〔Intel；只建档〕· **Phillip B. Gibbons**〔CMU；只建档〕· **Todd C. Mowry**〔CMU；只建档〕；既有 **#57 / #160 Onur Mutlu** 增补 #994（已由 #16 发过信，同作者 ≤1 不重发）；#995 ALFWorld → **Mohit Shridhar**〔论文时 UW；现主页 200 未见明文邮箱、主页外链 `twitter.com/mohito1905` 单源未核验 ⇒ 只建档〕· **Xingdi Yuan**〔Microsoft Research Montréal；只建档〕· **Marc-Alexandre Côté**〔Microsoft Research Montréal；只建档〕· **Yonatan Bisk**〔CMU LTI/RI/ECE；个人主页页内明文 `ybisk ... cs.cmu.edu (email FAQ)` ⇒ **A 级**，**已发信 #408**〕· **Adam Trischler**〔Microsoft Research；只建档〕· **Matthew Hausknecht**〔Microsoft Research；只建档〕；X 已核验 **252**（+0））· 已发信 **406**（本轮 **+1**：**#408 Yonatan Bisk**〔`ybisk@cs.cmu.edu`，#995 ALFWorld 四作，英文 199 词，先核 `xianlun.cn/abs/2010.03768v2` 200 + DO_NOT_EMAIL 0 命中，`SENT OK 16:07:14`；今日 **26/36**〕）· 实质回信 **21 封 / 20 位作者**（21/406 ≈ **5.17%**；IMAP 只读 INBOX **118**〔无增〕⇒ 0 新实质 / 0 新退信）· 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）· 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **321**（320 + 本轮 1 封）⇒ 21+4+1+27+32+321 = **406** ✔；回复合计 **25 封 / 23 人 ≈6.16%**（25/406）
 > **当前计数（2026-12-19 15:0x · r464 · 15:00 时窗）**：作者 **1430** 人（编号最大 **1430**，本轮 **+6**：#990 CEGAR → **Orna Grumberg**（Technion，官方页 `https://www.cs.technion.ac.il/~orna/` `200` / 55,736 B 明文 `orna@cs.technion.ac.il` ⇒ **A 级**；未发信：无 xianlun 中文版）· **Somesh Jha**（现 University of Wisconsin–Madison CS，官方页 `https://pages.cs.wisc.edu/~jha/` `200` / 4,361 B 页内明文 `jha "at" cs.wisc.edu` 还原 ⇒ **A 级**；主页外链 `@jhasomesh`，X 页本轮 `200` 仅通用壳、未获 og 元数据 ⇒ 不计入已核验；未发信：无 xianlun 中文版）· **Yuan Lu**（论文时 CMU；无 A 级明文现行页 ⇒ 只建档）· **Helmut Veith**（论文时 CMU / TU Wien；据 Wikipedia 1971–2016、2016-03-12 逝世 ⇒ 只留史）；既有 **#794 Edmund M. Clarke** 增补 #990（#324 已发信并退信）；#991 Cassandra → **Prashant Malik**（论文时 Facebook；无 A 级明文现行页 ⇒ 只建档）；既有 **#894 Avinash Lakshman** 增补 #991（Dynamo 条目已存，不重复建档）；#992 Spectral Clustering → **Ulrike von Luxburg**（论文时 Max Planck Institute for Biological Cybernetics, Tübingen；PDF 仅 2007 旧邮箱 `ulrike.luxburg@tuebingen.mpg.de`，现机构页本轮 404 ⇒ 只建档）；X 已核验 **252**（+0））· 已发信 **405**（本轮 **+1**：**#407 Abdüssamet Sökel**〔`samet.soekel@yandex.com`，#2612.27703v1 通讯，英文 200 词，PDF 首页通讯作者邮箱明文，`SENT OK 15:10:26`；今日 **25/36**〕）· 实质回信 **21 封 / 20 位作者**（21/405 ≈ **5.19%**；IMAP 只读 INBOX **118**〔与 r463 一致、无增〕⇒ 0 新实质 / 0 新退信）· 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）· 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **320**（319 + 本轮 1 封）⇒ 21+4+1+27+32+320 = **405** ✔；回复合计 **25 封 / 23 人 ≈6.17%**（25/405）
 > **当前计数（2026-12-19 14:0x · r463 · 14:00 时窗）**：作者 **1424** 人（编号最大 **1424**，本轮 **+9**：#987 DFTL → **Aayush Gupta**（论文时 Penn State〔OpenAlex〕；无 A 级明文现行页 ⇒ 只建档）· **Youngjae Kim**（论文时 Penn State〔OpenAlex〕；无 A 级明文现行页 ⇒ 只建档）· **Bhuvan Urgaonkar**（现 Penn State CSE；官方页 `https://www.cse.psu.edu/~buu1/` `200` / 1,809 B 页内明文 `buu1@psu.edu` ⇒ **A 级**，未发信：无 xianlun 中文版）；#988 Loss Surfaces → **Anna Choromanska**（论文时 NYU Courant；现 NYU Tandon，官方页 `https://engineering.nyu.edu/faculty/anna-choromanska` `200` / 174,842 B JSON-LD 明文 `ac5455@nyu.edu` ⇒ **A 级**，未发信：无 xianlun 中文版）· **Mikael Henaff**（论文时 NYU；OpenAlex 现记 Meta (US)；无 A 级明文现行页 ⇒ 只建档）· **Michaël Mathieu**（PDF 首页作 Michael Mathieu；论文时 NYU；OpenAlex 现记 Google DeepMind (UK)；无 A 级明文现行页 ⇒ 只建档）· **Gérard Ben Arous**（论文时/现 Courant Institute NYU〔OpenAlex〕；官方 profile 路径本轮 `404` ⇒ 只建档）；既有 **#109 Yann LeCun** 增补 #988；#989 HiPPO → **Atri Rudra**（论文时 University at Buffalo, SUNY CSE；官方页 `https://cse.buffalo.edu/faculty/atri/` `200` / 7,763 B 无明文邮箱 ⇒ 只建档）· **Christopher Ré**（Stanford CS；主页 `https://cs.stanford.edu/~chrismre/` `200` / 7,536 B 明文 `mailto:chrismre@cs.stanford.edu` + PDF 首页邮箱 ⇒ **A 级**，未发信：无 xianlun 中文版）；既有 **#1 Tri Dao / #2 Albert Gu / #374 Stefano Ermon** 增补 #989；X 已核验 **252**（+0））· 已发信 **404**（本轮 **+1**：#406 Kai Shu〔`2602.06052v4` 核心导师，Emory 官方院系页明文 `kai.shu@emory.edu`，中文；见下〕；今日 **24/36**）· 实质回信 **21 封 / 20 位作者**（21/403 ≈**5.21%**；IMAP 只读 INBOX **118**〔无增〕⇒ 0 新实质 / 0 新退信）· 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）· 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **319**（318 + 本轮 1 封）⇒ 21+4+1+27+32+319=**404** ✔；回复合计 **25 封 / 23 人 ≈6.19%**（25/404）
 > **当前计数（2026-12-19 13:0x · r462 · 13:00 时窗）**：作者 **1415** 人（编号最大 **1415**，本轮 **+4**：#984 Entity-Relationship Model → **Peter Pin-Shan Chen**（论文时 MIT〔PDF 首页 / OpenAlex〕；LSU 主页 `https://bit.csc.lsu.edu/~chen/` `200` / 602 B frameset，`display.html` 仅 webmaster 邮箱、无本人明文 ⇒ 只建档）；#985 → **Xavier Glorot**（论文时 Université de Montréal, DIRO〔PDF 首页 / OpenAlex〕；旧页 `http://www.iro.umontreal.ca/~glorotx/` `404` ⇒ 只建档）；既有 **#110 Yoshua Bengio** 增补 #985；#986 Normalized Cuts → **Jianbo Shi**（论文时 Carnegie Mellon University；现 UPenn，主页 `https://jianbo-shi.github.io/` `200` / 34,997 B 明文 `mailto:jshi@seas.upenn.edu` ⇒ **A 级**，未发信：无 xianlun 中文版）· **Jitendra Malik**（论文时 UC Berkeley；主页 `https://people.eecs.berkeley.edu/~malik/` `200` / 18,379 B 明文 `malik@berkeley.edu` ⇒ **A 级**，未发信：无 xianlun 中文版；同论文 ≤1）；X 已核验 **252**（+0））· 已发信 **403**（本轮 **+3**：**#403 Charles Packer**〔MemGPT `2310.08560v2` 一作，Letta CEO，`charles@letta.com` 来自本人主页 `https://charlespacker.com/` `200` / 5,255 B Cloudflare 解码；英文 186 词〕/ **#404 Jing Ma 馬晶**〔`2605.06716v1` 通讯，HKBU 副教授，`majing@comp.hkbu.edu.hk` PDF 首页明文；中文 277 汉字〕/ **#405 Nova-Silicon Team**〔`2611.16991v1` 通讯联系，`xinxingyuan-sh@nova-silicon.com` PDF 首页明文；英文 181 词〕；今日 **23/36**）· 实质回信 **21 封 / 20 位作者**（21/403 ≈**5.21%**；IMAP 只读 INBOX **118**〔与 r461 一致、无增〕⇒ 0 新实质 / 0 新退信）· 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）· 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **318**（315 + 本轮 3 封）⇒ 21+4+1+27+32+318=**403** ✔；回复合计 **25 封 / 23 人 ≈6.20%**（25/403）
@@ -19225,3 +19226,211 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**谱聚类 / 图拉普拉斯 / 统计学习** → serves **vision / data / zhulong / harness / designflow**；#992 独著。 |
+
+### 1431. David G. Lowe（待跟踪（只建档）· SIFT #993 独著）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | David G. Lowe（`语言=英文(判据=英文姓名族属 + 加拿大机构 UBC；未发信)`） |
+| 机构 | 论文时：Computer Science Department, University of British Columbia, Vancouver, Canada（PDF 首页） |
+| 代表论文 | Distinctive Image Features from Scale-Invariant Keypoints（**#993**，IJCV 60(2):91–110，2004，独著） |
+| 邮箱 | PDF 首页仅 2004 年旧邮箱 `lowe@cs.ubc.ca`（不用于联系）；未取现行官方页明文 ⇒ 只建档 |
+| 主页 | 未核现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**尺度不变特征 / 图像匹配 / 目标识别** → serves **vision / data / designflow / harness / zhulong**；#993 独著。 |
+
+### 1432. Vivek Seshadri（待跟踪（只建档）· Ambit #994 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Vivek Seshadri（`语言=英文(判据=印度裔姓名族属 + 美国/印度机构；未发信)`） |
+| 机构 | 论文时：Microsoft Research India（PDF 首页） |
+| 代表论文 | Ambit: In-Memory Accelerator for Bulk Bitwise Operations Using Commodity DRAM Technology（**#994**，MICRO-50 2017 pp.273–287，一作） |
+| 邮箱 | 未找到 A 级明文现行页（PDF 无邮箱）⇒ 只建档 |
+| 主页 | 未找到可访问现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DRAM 内位运算 / 内存中心计算 / 数据库加速** → serves **data / storage / designflow / harness / zhulong**；#994 一作。 |
+
+### 1433. Donghyuk Lee（待跟踪（只建档）· Ambit #994 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Donghyuk Lee（`语言=한국어/英文(判据=韩文姓名族属 + 美国机构 NVIDIA Research；未发信)`） |
+| 机构 | 论文时：NVIDIA Research（PDF 首页） |
+| 代表论文 | Ambit: In-Memory Accelerator for Bulk Bitwise Operations Using Commodity DRAM Technology（**#994**，MICRO-50 2017，二作） |
+| 邮箱 | 未找到 A 级明文现行页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DRAM 电路与内存中心计算** → serves **data / storage / designflow / harness**；#994 二作。 |
+
+### 1434. Thomas Mullins（待跟踪（只建档）· Ambit #994 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Thomas Mullins（`语言=英文(判据=英文姓名族属 + 美国机构 Intel；未发信)`） |
+| 机构 | 论文时：Intel（PDF 首页） |
+| 代表论文 | Ambit: In-Memory Accelerator for Bulk Bitwise Operations Using Commodity DRAM Technology（**#994**，MICRO-50 2017，三作） |
+| 邮箱 | 未找到 A 级明文现行页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DRAM 内位运算架构** → serves **data / storage / designflow**；#994 三作。 |
+
+### 1435. Amirali Boroumand（待跟踪（只建档）· Ambit #994 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Amirali Boroumand（`语言=英文/波斯语(判据=伊朗裔姓名族属 + 美国机构 CMU；未发信)`） |
+| 机构 | 论文时：Carnegie Mellon University（PDF 首页） |
+| 代表论文 | Ambit: In-Memory Accelerator for Bulk Bitwise Operations Using Commodity DRAM Technology（**#994**，MICRO-50 2017，五作） |
+| 邮箱 | 未找到 A 级明文现行页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**处理内存（PIM）/ DRAM 架构** → serves **data / storage / designflow / harness**；#994 五作。 |
+
+### 1436. Phillip B. Gibbons（待跟踪（只建档）· Ambit #994）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Phillip B. Gibbons（`语言=英文(判据=英文姓名族属 + 美国机构 CMU；未发信)`） |
+| 机构 | 论文时：Carnegie Mellon University（PDF 首页） |
+| 代表论文 | Ambit: In-Memory Accelerator for Bulk Bitwise Operations Using Commodity DRAM Technology（**#994**，MICRO-50 2017） |
+| 邮箱 | 未找到 A 级明文现行页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**并行计算 / 数据结构 / 内存中心计算** → serves **data / storage / harness / zhulong**；#994 作者。 |
+
+### 1437. Todd C. Mowry（待跟踪（只建档）· Ambit #994）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Todd C. Mowry（`语言=英文(判据=英文姓名族属 + 美国机构 CMU；未发信)`） |
+| 机构 | 论文时：Carnegie Mellon University（PDF 首页） |
+| 代表论文 | Ambit: In-Memory Accelerator for Bulk Bitwise Operations Using Commodity DRAM Technology（**#994**，MICRO-50 2017） |
+| 邮箱 | 未找到 A 级明文现行页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**计算机体系结构 / 存储层次** → serves **data / storage / designflow / harness**；#994 作者。 |
+
+### 1438. Mohit Shridhar（待跟踪（只建档）· ALFWorld #995 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mohit Shridhar（`语言=英文(判据=印度裔姓名族属 + 美国/加拿大机构；未发信)`） |
+| 机构 | 论文时：University of Washington（PDF 首页）；现主页 `https://mohitshridhar.com/` 记为 Research Scientist at Google DeepMind（200 / 5,183 B，JS 单页） |
+| 代表论文 | ALFWorld: Aligning Text and Embodied Environments for Interactive Learning（**#995**，ICLR 2021，一作） |
+| 邮箱 | 主页本轮 `200` 未见明文邮箱（未取 A 级）⇒ 只建档 |
+| 主页 | `https://mohitshridhar.com/`（`HTTP 200`） |
+| X 账号 | 主页外链 `twitter.com/mohito1905`（单源，未获 X og 核验，不计已核验） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**具身智能体 / 语言接地 / 交互式环境** → serves **harness / posttrain / zhulong / designflow**；#995 一作。 |
+
+### 1439. Xingdi Yuan（待跟踪（只建档）· ALFWorld #995 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xingdi Yuan（`语言=中文(判据=拼音姓名族属 + 加拿大机构 Microsoft Research Montréal；未发信)`） |
+| 机构 | 论文时：Microsoft Research, Montréal（PDF 首页） |
+| 代表论文 | ALFWorld: Aligning Text and Embodied Environments for Interactive Learning（**#995**，ICLR 2021，二作） |
+| 邮箱 | 未找到 A 级明文现行页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**交互式文本游戏 / 智能体记忆** → serves **harness / posttrain / data / zhulong**；#995 二作。 |
+
+### 1440. Marc-Alexandre Côté（待跟踪（只建档）· ALFWorld #995 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Marc-Alexandre Côté（`语言=法文/英文(判据=法裔姓名族属 + 加拿大机构 Microsoft Research Montréal；未发信)`） |
+| 机构 | 论文时：Microsoft Research, Montréal（PDF 首页） |
+| 代表论文 | ALFWorld: Aligning Text and Embodied Environments for Interactive Learning（**#995**，ICLR 2021，三作；亦为 TextWorld 作者） |
+| 邮箱 | 未找到 A 级明文现行页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**TextWorld / 文本游戏生成与上下文敏感文法** → serves **harness / designflow / data / posttrain**；#995 三作。 |
+
+### 1441. Yonatan Bisk（待跟踪（已发信）· ALFWorld #995 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yonatan Bisk（`语言=英文(判据=英文姓名族属 + 美国机构 CMU；已发信 #408)`） |
+| 机构 | 论文时/现：Carnegie Mellon University，LTI / RI / ECE（个人主页 `https://talkingtorobots.com/yonatanbisk.html` 200 / 21,167 B，Leonardo Associate Professor） |
+| 代表论文 | ALFWorld: Aligning Text and Embodied Environments for Interactive Learning（**#995**，ICLR 2021，四作〔加粗〕） |
+| 邮箱 | **`ybisk@cs.cmu.edu`**（个人主页页内明文 `ybisk ... cs.cmu.edu (email FAQ)` ⇒ **A 级**） |
+| 主页 | `https://talkingtorobots.com/yonatanbisk.html`（由 `yonatanbisk.com` 跳转，`HTTP 200`） |
+| X 账号 | 主页外链 `bsky.app/profile/ybisk.me`，自述 `@ybisk most places`；X 未逐页核验 ⇒ 不计已核验（不猜） |
+| 状态 | **已发信 #408**（2026-12-19 16:07 · 英文 199 词 · ALFWorld；先核 xianlun 中文版 200 + DO_NOT_EMAIL 0 命中） |
+| 备注 | 价值点：**具身语言学习 / 交互式对齐环境 / 智能体状态与恢复** → serves **harness / posttrain / zhulong / designflow**；#995 四作。 |
+
+### 1442. Adam Trischler（待跟踪（只建档）· ALFWorld #995 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Adam Trischler（`语言=英文(判据=英文姓名族属 + 加拿大/美国机构 Microsoft Research；未发信)`） |
+| 机构 | 论文时：Microsoft Research, Montréal（PDF 首页） |
+| 代表论文 | ALFWorld: Aligning Text and Embodied Environments for Interactive Learning（**#995**，ICLR 2021，五作〔加粗〕） |
+| 邮箱 | 未找到 A 级明文现行页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**具身语言学习 / 多模态指令跟随** → serves **harness / posttrain / vision**；#995 五作。 |
+
+### 1443. Matthew Hausknecht（待跟踪（只建档）· ALFWorld #995 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Matthew Hausknecht（`语言=英文(判据=英文姓名族属 + 美国机构 Microsoft Research；未发信)`） |
+| 机构 | 论文时：Microsoft Research（PDF 首页） |
+| 代表论文 | ALFWorld: Aligning Text and Embodied Environments for Interactive Learning（**#995**，ICLR 2021，六作〔加粗〕） |
+| 邮箱 | 未找到 A 级明文现行页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**文本游戏/深度 RL（Jericho、DQN） / 剧本学习** → serves **harness / posttrain / data**；#995 六作。 |
+
+### 1444. Hasan Hassan（待跟踪（只建档）· Ambit #994 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hasan Hassan（`语言=英文/阿拉伯语(判据=阿拉伯裔姓名族属 + 瑞士机构 ETH Zürich；未发信)`） |
+| 机构 | 论文时：ETH Zürich（PDF 首页） |
+| 代表论文 | Ambit: In-Memory Accelerator for Bulk Bitwise Operations Using Commodity DRAM Technology（**#994**，MICRO-50 2017，四作） |
+| 邮箱 | 未找到 A 级明文现行页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DRAM 可靠性 / 内存中心计算** → serves **data / storage / harness**；#994 四作。 |
+
+### 1445. Jeremie Kim（待跟踪（只建档）· Ambit #994 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jeremie Kim（`语言=英文(判据=英文姓名族属 + 瑞士/美国机构 ETH Zürich / CMU；未发信)`） |
+| 机构 | 论文时：ETH Zürich / Carnegie Mellon University（PDF 首页） |
+| 代表论文 | Ambit: In-Memory Accelerator for Bulk Bitwise Operations Using Commodity DRAM Technology（**#994**，MICRO-50 2017，六作） |
+| 邮箱 | 未找到 A 级明文现行页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DRAM 架构 / 内存可靠性** → serves **data / storage / designflow**；#994 六作。 |
+
+### 1446. Michael A. Kozuch（待跟踪（只建档）· Ambit #994 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Michael A. Kozuch（`语言=英文(判据=英文姓名族属 + 美国机构 Intel；未发信)`） |
+| 机构 | 论文时：Intel（PDF 首页） |
+| 代表论文 | Ambit: In-Memory Accelerator for Bulk Bitwise Operations Using Commodity DRAM Technology（**#994**，MICRO-50 2017，七作） |
+| 邮箱 | 未找到 A 级明文现行页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**体系结构 / 内存与加速器** → serves **data / storage / harness**；#994 七作。 |
