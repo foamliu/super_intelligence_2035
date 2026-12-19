@@ -1,14 +1,15 @@
 # CPU 微调 Baize-2B 工具调研（2026-12-19）
 
 > 用户令（2026-12-19）：「调研一下用 CPU 对 Baize-2B 做高效微调的工具，可以用 cimi search，可参考但不局限于：Bantam / AuraLite AI / bitsandbytes-CPU / llama.cpp finetune / SLM Forge」。
-> 本报告所有数字带出处（URL）；拿不到实测的一律标「参照数据 / 搜不到」，不编造。
+> 本报告所有数字带出处（URL）；拿不到实测的一律标「参照数据 / 搜不到」，不编造；别的模型的数据一律标注「参照」，不当 Baize-2B 结论。
+> **第828轮增量（R828）**：① 补齐用户令要求的「每条 query 记账」表（§6，7 条）② 覆盖范围 ③ 其它 ≤2-3B CPU 方案（§3.2）③ 修正两条 CPU 关键结论（**x86 CPU 无 bf16 须 fp32**；**bitsandbytes NF4 在 CPU 精度崩**）。llama.cpp 结论以 §3.1（用户指正后的口径）为准。
 
 ## 0. 结论摘要（TL;DR）
 
 1. **Baize-2B 是 Nemotron-H 混合 SSM（mamba2）架构**，`model_type=nemotron_h`、`architectures=NemotronHForCausalLM`，**不是** Llama/Qwen/Mistral/Gemma 那类标准 dense transformer。这是本次调研的**头号可行性约束**：5 个候选几乎都默认标准 HF 因果 LM 架构。
 2. **llama.cpp finetune 对 Baize-2B「现状不支持」但「开源可改」**：其 LoRA finetune 目前只覆盖 LLaMA / Qwen3 / Qwen3.5 / Qwen3.6 / Gemma3 / Gemma4 等，**无 `nemotron_h` 支持**；且 MEMORY 已实测 llama.cpp 对 Baize-2B（hybrid SSM）有「生成全 0%」的 SSM bug。**但 llama.cpp 是 MIT 开源代码，「现在没支持」≠「不能支持」** ⇒ 结论应写「**未验证 / 需要改代码，成本见 §3.1**」，而不是「不可行」。
 3. **AuraLite AI 是 Windows 桌面应用**，本线机器（`.12`/`.17` 均为 Linux）**不能直接用**，且只针对 Qwen/Llama/Mistral。
-4. **最可行路线 = HF Transformers + PEFT + TRL 在 CPU 上跑 LoRA/QLoRA**（本机已装 transformers 4.56.1 / peft 0.18.0 / trl 0.24.0）。配合 **bitsandbytes-CPU fork**（8-bit/4-bit 优化器、3-bit 冻结基座）可进一步省内存。
+4. **最可行路线 = HF Transformers + PEFT + TRL 在 CPU 上跑 fp32 LoRA**（本机已装 transformers 4.56.1 / peft 0.18.0 / trl 0.24.0）。**精度用 fp32，不用 bf16/NF4**（x86 CPU 无 bf16；NF4 在 CPU 上精度崩，见 §3）。配合 **bitsandbytes-CPU fork**（8-bit/4-bit 优化器、3-bit 冻结基座）省内存。
 5. **首要风险**：`NemotronHForCausalLM` 是自定义架构，需先验证 ① HF 能加载它、② PEFT 能把 LoRA 注入它的线性层。**这步不验证，后面全无从谈起**——列为「下一步实测第 0 步」。
 
 ## 1. Baize-2B 基座关键事实（实测）
@@ -58,9 +59,26 @@
 即不依赖上面任何「专有」工具，直接用本机已有 `transformers + peft + trl`：
 
 - **LoRA（bf16 基座）**：2.2B × 2B ≈ 4.4GB 权重 + LoRA 适配器，CPU 完全装得下（本机 210GB 可用）。
-- **QLoRA（NF4 基座）**：基座权重 ~0.5B/param ≈ 1.1GB，进一步省内存；需 bitsandbytes（本机已有 0.45.5，但为 GPU 版，CPU NF4 需确认；替代 = Bantam 自实现 NF4 或 bnb-CPU fork）。
-- **CPU 加速手法**（通用，出处为社区共识）：`torch.compile`、`torch.set_num_threads`/`torch.set_num_interop_threads`、`--ddp_find_unused_parameters` 关闭、`bf16 autocast`（x86 无 bf16 硬件则退回 fp32）、`gradient_checkpointing`。
-- 参照：博客园 2026-07 实测 Qwen2.5-0.5B 纯 CPU LoRA（i7-14700）：120 步 / 49 万 token / 峰值内存 5.72GB / 1h29min（https://pengxiang-wang.com/posts/2026-09-04-finetuning-qwen-with-lora-on-cpu）——**2.2B 规模线性放大后，一个 epoch 大致在数小时量级**（粗略外推，仅供参考，非 Baize-2B 实测）。
+- **⚠️ 精度（本轮 R828 修正）**：x86 CPU 无成熟 bf16 kernel，**纯 CPU 训练必须 `torch_dtype=torch.float32`**（bf16 在 CPU 上直接报错；LLaMA-Factory 的 arXiv 也写「float32 for non-CUDA devices」）。基座 bf16 权重加载时会自动 upcast 到 fp32 计算，精度不损失但更慢。
+- **⚠️ QLoRA(NF4) 在 CPU 上不推荐（本轮 R828 修正）**：bitsandbytes 的 NF4 以 CUDA 为目标，社区实测纯 CPU 0.6B 模型 fp32 准确率 87.5% vs NF4-4bit **25%**（juejin.cn/post/7699676691752402998）。省内存改走：① bnb-CPU fork 的 **8-bit 优化器 + 3-bit 冻结基座(q3bit)**；② 转 GGUF Q4 后用 llama.cpp 的 LoRA finetune（但 nemotron_h 现状不支持，见 §3.1）。
+- **CPU 加速手法**（通用，社区共识）：`torch.set_num_threads`/`torch.set_num_interop_threads`、`torch.compile`、关闭 `--ddp_find_unused_parameters`、`gradient_checkpointing`、短序列 + packing。
+- **参照实测**：juejin 掘金（2026-10）：2B 以下 LoRA 纯 CPU 可行，代价 ~11×（GPU 1min10s vs CPU 13min3s，115 条/5epoch/rank8）；1.7B 跑 594 条全程 CPU **3–5 小时**。Axiomi（2026-11-14）：8 核 CPU，135M <90s、0.5B ~2min，建议「≤1B 窄任务」。博客园 2026：Qwen2.5-0.5B 纯 CPU LoRA（i7-14700）120 步/49 万 token/峰值 5.72GB/1h29min。**2.2B 规模线性外推一个 epoch 大致在数小时量级**（粗略外推，仅供参考，非 Baize-2B 实测）。
+
+### 3.2 其它 ≤2-3B 纯 CPU 微调方案（用户令覆盖范围 ③）
+
+> 所有「低资源微调」工具最终都回到 HF+PEFT（或 llama.cpp/mlx 架构白名单），**没有一个原生支持 `nemotron_h`**；对 Baize-2B 都绕不开 HF 加载闸门。
+
+| 工具 | CPU 可行？ | 关键事实（出处） | 对 Baize-2B |
+|:--|:--|:--|:--|
+| **LLaMA-Factory** | ⚠️ 可跑（fp32 兜底），但**面向 GPU** | 25k★，100+ 模型（LLaMA/Mistral/Qwen/Yi/Gemma/Baichuan/ChatGLM/Phi）；LoRA/QLoRA/GaLore/BAdam/DoRA/LoftQ/PiSSA；arXiv 明确「float32 for non-CUDA devices」；`bf16:true`/`fp32:true` 开关需成对切换 | ❌ 无 nemotron_h 注册；架构白名单外，需自行注册 → 绕不开 HF 加载问题 |
+| **Unsloth** | ❌ **训练需 GPU/Mac** | Axiomi 引 Unsloth 官方要求：「Studio runs on CPU for chat and data recipes, **training needs NVIDIA/AMD/Intel GPU or a Mac**」 | ❌ CPU 训练不支持；且无 nemotron_h |
+| **torchao** | ⚠️ 仅量化原语，非完整训练栈 | PyTorch-native 量化库；torchtune 用它实现 NF4 QLoRA（但 torchtune 示例 `torch.set_default_device("cuda")`，面向 CUDA） | ⚠️ 可作底层量化，但训练栈缺 nemotron_h 支持 |
+| **ggml / llama.cpp** | ⚠️ llama-finetune WIP | ggml 无独立 finetune；`llama-finetune` 官方标「very much WIP」，架构白名单无 nemotron_h | ❌ 同 §3.1（现状不支持、开源可改） |
+| **intel-extension-for-transformers** | ✅ **官方支持 CPU QLoRA** | GitHub intel 仓库 `qloracpu.md`：「QLoRA on CPU：NF4/FP4/INT4/INT8」 | ⚠️ 仅 Llama 系示例，需确认 nemotron_h；Intel x86 上值得一看 |
+| **Overfit (DevOnBike, C#)** | ✅ 纯 .NET QLoRA(GGUF Q4) | Qwen2.5-3B Q4_K_M：~0.084 s/token（~21s/256-token step）、峰值 ~3GB；纯 CPU 无 Python | ⚠️ 只支持 Qwen/Llama GGUF，无 nemotron_h；作者「llama.cpp 不能训练」的论断已过时 |
+| **LoFT CLI** | ✅ 面向 1B-3B LoRA | GitHub diptanshu1991/LoFT_v1：LoRA→merge→GGUF，no GPU | ⚠️ 早期原型（5 commits），经 HF+PEFT，同样卡 nemotron_h |
+
+**注（本轮 R828）**：上游 **bitsandbytes 0.50+ 已原生支持 CPU 的 LLM.int8 / QLoRA-4bit**（官方支持矩阵：x86-64 AVX2 ✅），**但 8-bit 优化器上游仍 ❌ CPU**——这正是 bnb-CPU fork 的差异化所在（CPU 上的 8-bit/4-bit 优化器内核）。
 
 ## 4. 最推荐 + 下一步实测计划
 
@@ -82,6 +100,44 @@
   - AuraLite：https://github.com/AlexanderNyr/AuraLite-AI 、https://onebn.club/en/article/training-llms-on-legacy-hardware-the-auralite-experiment
   - bitsandbytes-CPU：https://github.com/Ganyvnanoaa09-0906/bitsandbytes-CPU
   - llama.cpp finetune：https://github.com/ggerganov/llama.cpp/examples/training （`llama-finetune-lora` README）
-  - SLM Forge 类：https://github.com/TashonBraganca/Forge 、https://github.com/HodeTech/ForgeLM
+  - SLM Forge 类：https://github.com/spkc83/SLMForge 、https://github.com/TashonBraganca/Forge 、https://github.com/HodeTech/ForgeLM 、https://pypi.org/project/slm-forge/
+  - CPU 通用方案：https://axiomi.si/guides/fine-tune-llm-without-gpu 、https://juejin.cn/post/7699676691752402998 、https://pengxiang-wang.com/posts/2026-09-04-finetuning-qwen-with-lora-on-cpu
+  - LLaMA-Factory：https://github.com/hiyouga/LLaMA-Factory 、https://llamafactory.readthedocs.io/ 、arXiv:2403.13372
+  - Unsloth（CPU 限制）：经 Axiomi 引其官方 requirements
+  - torchao/torchtune QLoRA：https://pytorch.org/torchtune/0.6/tutorials/qlora_finetune.html
+  - intel QLoRA-CPU：https://github.com/intel/intel-extension-for-transformers/blob/modelscope_example/docs/qloracpu.md
+  - 上游 bitsandbytes 0.50 支持矩阵：https://github.com/bitsandbytes-foundation/bitsandbytes
   - QLoRA 原理：arXiv:2305.14314（Dettmers et al., 2023）
-- **搜不到**：单一权威「SLM Forge」项目；2B 级纯 CPU 微调的权威官方基准（多为 0.5–1.5B 参照）。
+- **搜不到**：单一权威「SLM Forge」项目（任务描述中「探测硬件 + 内存<4GB 拒绝」的 CPU-only 工作台无对应仓库）；2B 级纯 CPU 微调的权威官方基准（多为 0.5–1.5B 参照）。
+
+## 6. 查询记账（cimi_search，本轮 7 条）
+
+> 每条记录：query 原文 → 结论 → 关键来源（标题 + URL）。全部真实调用，RequestId 留痕（对应 7 条 query）。
+
+1. **Q**: "Bantam bantamtrain NF4 QLoRA CPU fine-tuning PyTorch no bitsandbytes"
+   **结论**: Bantam = CorX Labs 纯 PyTorch 训练工具箱（MIT，bantamtrain 0.4.0，仅需 PyTorch/NumPy/zstandard），NF4 自实现**无需 bitsandbytes**；4 核 CPU 实测 LoRA 1.36× 快于 HF Trainer+PEFT、内存低 38%（2.57GB vs 4.17GB）；模型仅 135M–1.3B，无 GPU 运行、无多卡/RL-DPO。
+   **来源**: "Bantam" https://www.corx-labs.com/models/bantam ；"Training small AI models on four CPU cores" https://www.corx-labs.com/blog/training-small-models-on-a-cpu
+
+2. **Q**: "AuraLite AI CPU-only QLoRA fine-tune Qwen Llama Mistral desktop"
+   **结论**: AuraLite = **Windows 桌面应用（无 Python）**，8★/3fork，Apache-2.0；i5-2400+16GB 实测 Qwen3.5-0.8B 微调 1h44min（exact match 0%→33%）；只支持 Qwen/Llama/Mistral。Linux 不可用。
+   **来源**: "AlexanderNyr/AuraLite-AI" https://github.com/AlexanderNyr/AuraLite-AI ；"Training LLMs on Legacy Hardware" https://onebn.club/en/article/training-llms-on-legacy-hardware-the-auralite-experiment
+
+3. **Q**: "bitsandbytes CPU fork 4-bit optimizer 3-bit frozen base LoRA fine-tuning"
+   **结论**: `Ganyvnanoaa09-0906/bitsandbytes-CPU`（PyPI bitsandbytes-cpu-fork，MIT）提供 8-bit(~2.3B/param)/4-bit(~1.03B/param) 优化器 + 3-bit 冻结基座(q3bit,10.94% of fp32)；**上游 bnb 0.50+ 已原生支持 CPU 的 LLM.int8/QLoRA-4bit，但 8-bit 优化器上游仍 ❌ CPU**——fork 差异化收窄到 CPU 8-bit 优化器内核。
+   **来源**: "bitsandbytes CPU fork" https://github.com/Ganyvnanoaa09-0906/bitsandbytes-CPU ；"bitsandbytes-foundation/bitsandbytes" https://github.com/bitsandbytes-foundation/bitsandbytes
+
+4. **Q**: "llama.cpp finetune LoRA CPU GGUF quantized model training"
+   **结论**: `llama-finetune-lora` 支持 LLaMA/Qwen3/Qwen3.5/Qwen3.6/Gemma3/Gemma4，**无 nemotron_h**；官方标「technically functional … very much WIP」；CPU 训练需编译时不带后端。→ 结论按用户指正写「现状不支持、开源可改」（§3.1）。
+   **来源**: "llama.cpp/examples/training" https://github.com/ggerganov/llama.cpp/examples/training
+
+5. **Q**: "SLM Forge local fine-tuning CPU-only small language model"
+   **结论**: **无单一权威「SLM Forge」**；找到 `spkc83/SLMForge`（金融 SLM 构建台，Apache-2.0，CPU-only 仅测试级）、`slm-forge` PyPI（CUDA 设计）、M37labs SLM Forge（mlx-lm，仅 Apple Silicon）。任务描述里的「CPU-only 硬件探测工作台」**搜不到**对应仓库。
+   **来源**: "SLMForge" https://github.com/spkc83/SLMForge ；"llamafarm-forge/slm-forge" https://pypi.org/project/slm-forge/
+
+6. **Q**: "CPU fine-tune 2B parameter model LoRA QLoRA 2026 no GPU"
+   **结论**: 2B 以下 LoRA 纯 CPU 可行、代价 ~11×；**CPU 必须 fp32（不支持 bf16）**；**bitsandbytes NF4 4-bit 在 CPU 上精度崩**（0.6B：fp32 87.5% vs 4bit 25%）；8bit 无损只慢 20%。Unsloth Studio CPU 只做 chat/data，训练需 GPU/Mac。
+   **来源**: "显存被占满时怎么微调模型？CPU 训练实测" https://juejin.cn/post/7699676691752402998 ；"How to Fine Tune an LLM Without a GPU" https://axiomi.si/guides/fine-tune-llm-without-gpu
+
+7. **Q**: "LLaMA-Factory CPU finetune Unsloth CPU torchao quantization small model"
+   **结论**: LLaMA-Factory 25k★、100+ 模型、LoRA/QLoRA/GaLore/DoRA 等，arXiv 明确「float32 for non-CUDA devices」⇒ CPU 可兜底跑但面向 GPU、架构白名单无 nemotron_h；Unsloth 训练需 GPU/Mac；torchao 是量化原语库（torchtune 用其 NF4），非完整 CPU 训练栈。
+   **来源**: "Welcome to LLaMA Factory!" https://llamafactory.readthedocs.io/ ；"LLAMAFACTORY: Unified Efficient Fine-Tuning" https://arxiv.org/pdf/2403.13372v1
