@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-20 07:2x · r475 · 07:00 时窗）**：作者 **1538** 人（编号最大 **1538**，本轮 **+18**：#1020 Eyeriss → **Yu-Hsin Chen**（论文时 MIT EECS；无 A 级明文现行页 ⇒ 只建档）· **Joel Emer**（现 MIT CSAIL / 论文时兼 NVIDIA Research；`https://www.csail.mit.edu/person/joel-emer` `200` 明文 `emer@csail.mit.edu` ⇒ **A 级**；未发信：无 xianlun 中文版）· **Vivienne Sze**（MIT EECS；`https://www.eecs.mit.edu/people/vivienne-sze/` `200` 明文 `sze@mit.edu` ⇒ **A 级**；未发信） / #1021 Datasheets for Datasets → **Timnit Gebru**（现 DAIR Institute / 论文时 Black in AI `arXiv v8`、CACM 记 DAIR；无个人 A 级明文页 ⇒ 只建档）· **Jamie Morgenstern**（论文时 University of Washington；只建档）· **Briana Vecchione**（论文时 Cornell；只建档）· **Jennifer Wortman Vaughan**（论文时 Microsoft Research；只建档）· **Hanna Wallach**（论文时 Microsoft Research；只建档）· **Hal Daumé III**（论文时 Microsoft Research / University of Maryland；只建档）· **Kate Crawford**（论文时 Microsoft Research / CACM 记 USC Annenberg；主页仅通用 info/press 邮箱 ⇒ 只建档）/ #1022 Model Cards → **Margaret Mitchell**（论文时 Google；只建档）· **Simone Wu** · **Andrew Zaldivar** · **Parker Barnes** · **Lucy Vasserman** · **Ben Hutchinson** · **Elena Spitzer** · **Inioluwa Deborah Raji**（论文时 University of Toronto；只建档）；既有 **Timnit Gebru** 已由 #1021 建檔并增补 #1022；X 已核验 **252**（+0））· 已发信 **410**（本轮 **+0**；守 §4.5：下一候选 `2612.29384` 未译传；今日 **1/36**）· 实质回信 **22 封 / 21 人 ≈5.37%** · 婉拒 **4** · 自动 **1** · 退信 **27** · 无应答(>14d) **32** · 未到期 **324**（IMAP 只读 INBOX 118，无增）
 > **当前计数（2026-12-20 06:0x · r474 · 06:00 时窗）**：作者 **1520** 人（编号最大 **1520**，本轮 **+9**：#1017 POMDP → **Leslie Pack Kaelbling**（MIT CSAIL；`https://people.csail.mit.edu/lpk/` `200` 明文 `lpk@csail.mit.edu` ⇒ **A 级**；未发信：无 xianlun 中文版）· **Michael L. Littman**（现 Brown University；`https://www.littmania.com/` `200` 明文 `mlittman@cs.brown.edu` ⇒ **A 级**；未发信）· **Anthony R. Cassandra**（论文时 MCC；无 A 级明文现行页 ⇒ 只建档）；#1018 TD(λ) → 既有 **#26 Richard S. Sutton** 增补代表作，不重复建档；#1019 Register Allocation via Coloring → **Gregory J. Chaitin / Marc A. Auslander / Ashok K. Chandra / John Cocke / Martin E. Hopkins / Peter W. Markstein**（6；论文时 IBM T. J. Watson Research Center；只建档；Cocke 已故只留史））；X 已核验 **252**（+0）· 已发信 **410**（本轮 **+0**：守 §4.5，下一候选 `2612.29384` 未译传；今日 1/36）· 实质回信 **22 封 / 21 位作者**（22/410 ≈ **5.37%**；🆕 IMAP 只读 INBOX **118** ⇒ +1 实质〔Sökel #407 / #2612.27703〕）· 婉拒 **4** · 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **324** ⇒ 22+4+1+27+32+324 = **410** ✔；回复合计 **26 封 / 24 人 ≈6.34%**（26/410）。
 > **当前计数（2026-12-20 04:0x · r473 · 04:00 时窗）**：作者 **1511** 人（编号最大 **1511**，本轮 **+14**：#1014 Chisel → **Jonathan Bachrach / Huy Vo / Brian Richards / Yunsup Lee / Andrew Waterman / Rimas Avižienis / John Wawrzynek / Krste Asanović**（8；UC Berkeley EECS；PDF 首页分组明文 `@eecs.berkeley.edu` ⇒ **A 级**；未发信：无 xianlun 中文版）· #1015 BMC → **Armin Biere / Alessandro Cimatti / Ofer Strichman / Yunshan Zhu**（4；只建档；既有 **#794 Edmund M. Clarke** 增补 #1015）· #1016 EvalPlus → **Jiawei Liu**（`jiawei6@illinois.edu` A 级 PDF 明文）/ **Yuyao Wang**（`yuyao6@outlook.com` A 级 PDF 明文）（既有 **#243 Lingming Zhang** / **#244 Chunqiu Steven Xia** 增补 #1016））；X 已核验 **252**（+0）· 已发信 **410**（本轮 **+0**；今日 1/36 含 r472 #412 Liang You）· 实质回信 **21 封 / 20 位作者**（21/410 ≈ **5.12%**；IMAP 只读 INBOX **117** ⇒ 0 新）· 婉拒 **4** · 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **325** ⇒ 21+4+1+27+32+325 = **410** ✔；回复合计 **25 封 / 23 人 ≈6.10%**（25/410）。
 > **当前计数（2026-12-19 23:0x · r471 · 23:00 时窗）**：作者 **1497** 人（编号最大 **1497**，本轮 **+11**：#1011 UMAP → **Leland McInnes**（论文时 Tutte Institute for Mathematics and Computing；`leland.mcinnes@gmail.com` **A 级**：论文 PDF 首页明文；未发信：无 xianlun 中文版）· **John Healy**（`jchealy@gmail.com` **A 级**：PDF 首页明文；未发信）· **James Melville**（`jlmelville@gmail.com` **A 级**：PDF 首页明文；未发信）· **Nathaniel Saul / Lukas Großberger**（JOSS 2018 版作者；未获 A 级明文邮箱 ⇒ 只建档）；#1012 DBSCAN → **Martin Ester**（论文时 University of Munich；现 SFU；官方院系页 `200` 无明文邮箱 ⇒ 只建档；PDF 1996 旧地址不用于联系）· **Hans-Peter Kriegel**（LMU；官方页 `200` / 30,400 B 仅 `AI-HUB@LMU`，无本人明文 ⇒ 只建档）· **Jörg Sander**（University of Alberta；官方页本轮 `202` 无明文 ⇒ 只建档）· **Xiaowei Xu**（UALR；官方页本轮 `403` ⇒ 只建档）；#1013 Percolator → **Daniel Peng**（论文时 Google, Inc.；PDF 仅 2010 旧 `dpeng@google.com` 不采用 ⇒ 只建档）· **Frank Dabek**（论文时 Google, Inc.；PDF 仅 2010 旧 `fdabek@google.com` 不采用 ⇒ 只建档）；X 已核验 **252**（+0））· 已发信 **409**（本轮 **+0**：守 §4.5——现有译版候选均已发/同论文 ≤1；下一候选 `2612.29384` 50 页尚未译传；今日 **29/36**）· 实质回信 **21 封 / 20 位作者**（21/409 ≈ **5.13%**；IMAP 只读 INBOX **118**〔无增〕⇒ 0 新实质 / 0 新婉拒 / 0 新退信）· 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）· 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **324** ⇒ 21+4+1+27+32+324 = **409** ✔；回复合计 **25 封 / 23 人 ≈6.11%**（25/409）
@@ -20405,3 +20406,237 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**寄存器分配 / 编译器 / 浮点运算** → serves **designflow / zhulong / harness**；未发信：无 A 级明文现行邮箱 + 无 xianlun 中文版。 |
+
+### 1521. Yu-Hsin Chen（待跟踪（只建档）· Eyeriss 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yu-Hsin Chen（`语言=中文(判据=华人姓名族属 + 美国 MIT；未发信)`） |
+| 机构 | 论文时 MIT EECS（PDF 首页） |
+| 代表论文 | Eyeriss: A Spatial Architecture for Energy-Efficient Dataflow for Convolutional Neural Networks（**#1020**，ISCA 2016，一作） |
+| 邮箱 | 未找到 A 级明文现行页（2016 PDF 首页旧地址不采用）⇒ 只建档 |
+| 主页 | `https://people.csail.mit.edu/yhchen/` 本轮 `200` / 668 B 仅跳转/无明文邮箱 ⇒ 未找到可核现行页 |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**CNN 加速器 / 行固定数据流** → serves **designflow / zhulong / vision**；未发信：无 A 级明文现行邮箱 + 无 xianlun 中文版。 |
+
+### 1522. Joel Emer（待跟踪（A 级邮箱）· Eyeriss 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Joel Emer（`语言=英文(判据=英文姓名族属 + 美国 MIT；未发信)`） |
+| 机构 | MIT CSAIL（现）· NVIDIA Research（论文时，PDF 首页） |
+| 代表论文 | Eyeriss: A Spatial Architecture for Energy-Efficient Dataflow for Convolutional Neural Networks（**#1020**，ISCA 2016，二作） |
+| 邮箱 | `emer@csail.mit.edu`（**A 级**：MIT CSAIL 官方人物页 `https://www.csail.mit.edu/person/joel-emer` `200` / 75,186 B 明文） |
+| 主页 | <https://people.csail.mit.edu/emer/>（`200` / 10,392 B，邮箱页内混淆） |
+| X 账号 | 未找到 X（不猜；CSAIL 页外链 `twitter.com/Joel_Emer` 单源未核验、不计数） |
+| 状态 | **待跟踪（A 级邮箱；未发信）** |
+| 备注 | 价值点：**计算机体系结构 / CNN 加速器 / 数据流** → serves **designflow / zhulong / vision**；未发信：无 xianlun 中文版。 |
+
+### 1523. Vivienne Sze（待跟踪（A 级邮箱）· Eyeriss 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Vivienne Sze（`语言=英文(判据=英文姓名族属 + 美国 MIT；未发信)`） |
+| 机构 | MIT EECS（现，Professor；官方页） |
+| 代表论文 | Eyeriss: A Spatial Architecture for Energy-Efficient Dataflow for Convolutional Neural Networks（**#1020**，ISCA 2016，三作） |
+| 邮箱 | `sze@mit.edu`（**A 级**：MIT EECS 官方教师页 `https://www.eecs.mit.edu/people/vivienne-sze/` `200` / 83,901 B 明文 + `mailto:`） |
+| 主页 | <https://www.eecs.mit.edu/people/vivienne-sze/>（`200`） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（A 级邮箱；未发信）** |
+| 备注 | 价值点：**能效深度学习 / CNN 加速器 / 数据流** → serves **designflow / zhulong / vision**；未发信：无 xianlun 中文版。 |
+
+### 1524. Timnit Gebru（待跟踪（只建档）· Datasheets 一作 + Model Cards 九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Timnit Gebru（`语言=英文(判据=英文姓名族属 + 美国机构；未发信)`） |
+| 机构 | DAIR Institute（现，Founder / Executive Director；CACM 记 DAIR Institute）· 论文时 arXiv v8 记 Black in AI；Model Cards 论文时 Google（PDF 首页） |
+| 代表论文 | Datasheets for Datasets（**#1021**，CACM 64(12):86–92，2021，一作）；Model Cards for Model Reporting（**#1022**，FAT* '19 pp.220–229，九作） |
+| 邮箱 | 未找到个人 A 级明文现行页（DAIR 站点仅通用 `contact@dair-institute.org` / `media@dair-institute.org`，非个人）⇒ 只建档 |
+| 主页 | <https://www.dair-institute.org/>（`200`；机构页） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**数据集文档 / 模型卡 / 公平性评估** → serves **data / harness / designflow**；未发信：无 A 级明文个人邮箱 + 无 xianlun 中文版。 |
+
+### 1525. Jamie Morgenstern（待跟踪（只建档）· Datasheets 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jamie Morgenstern（`语言=英文(判据=英文姓名族属 + 美国机构；未发信)`） |
+| 机构 | 论文时 University of Washington（PDF / Crossref） |
+| 代表论文 | Datasheets for Datasets（**#1021**，CACM 64(12):86–92，2021，二作） |
+| 邮箱 | 未找到 A 级明文现行页（本轮 `homes.cs.washington.edu/~jamiem/` `404`）⇒ 只建档 |
+| 主页 | 未找到可访问现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**数据集文档 / 数据治理** → serves **data / harness / designflow**；未发信：无 A 级明文现行邮箱 + 无 xianlun 中文版。 |
+
+### 1526. Briana Vecchione（待跟踪（只建档）· Datasheets 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Briana Vecchione（`语言=英文(判据=英文姓名族属 + 美国机构；未发信)`） |
+| 机构 | 论文时 Cornell University（PDF / Crossref） |
+| 代表论文 | Datasheets for Datasets（**#1021**，CACM 64(12):86–92，2021，三作） |
+| 邮箱 | 未找到 A 级明文现行页（`brianavecchione.com` 本轮 SSL 异常）⇒ 只建档 |
+| 主页 | 未找到可访问现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**数据集文档 / 数据科学** → serves **data / vision / harness**；未发信：无 A 级明文现行邮箱 + 无 xianlun 中文版。 |
+
+### 1527. Jennifer Wortman Vaughan（待跟踪（只建档）· Datasheets 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jennifer Wortman Vaughan（`语言=英文(判据=英文姓名族属 + 美国机构；未发信)`） |
+| 机构 | 论文时 Microsoft Research（PDF / Crossref） |
+| 代表论文 | Datasheets for Datasets（**#1021**，CACM 64(12):86–92，2021，四作） |
+| 邮箱 | 未找到 A 级明文现行页（MSR 人物页 `403`）⇒ 只建档 |
+| 主页 | 未找到可访问现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**数据集文档 / 人机交互式评估** → serves **data / harness / vision**；未发信：无 A 级明文现行邮箱 + 无 xianlun 中文版。 |
+
+### 1528. Hanna Wallach（待跟踪（只建档）· Datasheets 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hanna Wallach（`语言=英文(判据=英文姓名族属 + 美国机构；未发信)`） |
+| 机构 | 论文时 Microsoft Research（PDF / Crossref） |
+| 代表论文 | Datasheets for Datasets（**#1021**，CACM 64(12):86–92，2021，五作） |
+| 邮箱 | 未找到 A 级明文现行页（MSR 人物页 `403`）⇒ 只建档 |
+| 主页 | 未找到可访问现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**数据集文档 / 公平性评测** → serves **data / harness**；未发信：无 A 级明文现行邮箱 + 无 xianlun 中文版。 |
+
+### 1529. Hal Daumé III（待跟踪（只建档）· Datasheets 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hal Daumé III（`语言=英文(判据=英文姓名族属 + 美国机构；未发信)`） |
+| 机构 | 论文时 Microsoft Research / University of Maryland（PDF / Crossref） |
+| 代表论文 | Datasheets for Datasets（**#1021**，CACM 64(12):86–92，2021，六作） |
+| 邮箱 | 未找到 A 级明文现行页（`cs.umd.edu/~hal/` `200` 仅指向 UMIACS 链接且该页本轮 `503`；UMD directory 页 `200` / 28,866 B 无明文邮箱）⇒ 只建档 |
+| 主页 | <https://www.cs.umd.edu/people/hal>（`200`） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**数据集文档 / NLP / 数据评估** → serves **data / harness / pretrain**；未发信：无 A 级明文现行邮箱 + 无 xianlun 中文版。 |
+
+### 1530. Kate Crawford（待跟踪（只建档）· Datasheets 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kate Crawford（`语言=英文(判据=英文姓名族属 + 美国机构；未发信)`） |
+| 机构 | 论文时 Microsoft Research（PDF / arXiv v8；CACM 记 USC Annenberg） |
+| 代表论文 | Datasheets for Datasets（**#1021**，CACM 64(12):86–92，2021，七作） |
+| 邮箱 | 未找到个人 A 级明文现行页（主页仅通用 `info@katecrawford.net` / `press@katecrawford.net`，非个人）⇒ 只建档 |
+| 主页 | <https://www.katecrawford.net/>（`200` / 169,832 B；通用联系邮箱） |
+| X 账号 | 未找到 X（不猜；主页外链 `twitter.com/katecrawford` 单源未核验、不计数） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**数据治理 / 数据集文档 / AI 社会影响** → serves **data / harness / designflow**；未发信：无 A 级明文个人邮箱 + 无 xianlun 中文版。 |
+
+### 1531. Margaret Mitchell（待跟踪（只建档）· Model Cards 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Margaret Mitchell（`语言=英文(判据=英文姓名族属 + 美国机构；未发信)`） |
+| 机构 | 论文时 Google（PDF 首页） |
+| 代表论文 | Model Cards for Model Reporting（**#1022**，FAT* '19 pp.220–229，一作） |
+| 邮箱 | 未找到 A 级明文现行页（`mmitchellai.com` 本轮 SSL 异常；`huggingface.co/margaretmitchell` `404`）⇒ 只建档 |
+| 主页 | 未找到可访问现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**模型卡 / 模型评测与文档** → serves **harness / vision / data / zhulong**；未发信：无 A 级明文现行邮箱 + 无 xianlun 中文版。 |
+
+### 1532. Simone Wu（待跟踪（只建档）· Model Cards 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Simone Wu（`语言=英文(判据=英文姓名族属 + 美国机构；未发信)`） |
+| 机构 | 论文时 Google（PDF 首页） |
+| 代表论文 | Model Cards for Model Reporting（**#1022**，FAT* '19 pp.220–229，二作） |
+| 邮箱 | 未找到 A 级明文现行页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**模型卡 / 评测报告** → serves **harness / data / vision**；未发信：无 A 级明文现行邮箱 + 无 xianlun 中文版。 |
+
+### 1533. Andrew Zaldivar（待跟踪（只建档）· Model Cards 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Andrew Zaldivar（`语言=英文(判据=英文姓名族属 + 美国机构；未发信)`） |
+| 机构 | 论文时 Google（PDF 首页） |
+| 代表论文 | Model Cards for Model Reporting（**#1022**，FAT* '19 pp.220–229，三作） |
+| 邮箱 | 未找到 A 级明文现行页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**模型卡 / 评测披露** → serves **harness / data / vision**；未发信：无 A 级明文现行邮箱 + 无 xianlun 中文版。 |
+
+### 1534. Parker Barnes（待跟踪（只建档）· Model Cards 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Parker Barnes（`语言=英文(判据=英文姓名族属 + 美国机构；未发信)`） |
+| 机构 | 论文时 Google（PDF 首页） |
+| 代表论文 | Model Cards for Model Reporting（**#1022**，FAT* '19 pp.220–229，四作） |
+| 邮箱 | 未找到 A 级明文现行页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**模型卡 / 评测披露** → serves **harness / data / vision**；未发信：无 A 级明文现行邮箱 + 无 xianlun 中文版。 |
+
+### 1535. Lucy Vasserman（待跟踪（只建档）· Model Cards 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Lucy Vasserman（`语言=英文(判据=英文姓名族属 + 美国机构；未发信)`） |
+| 机构 | 论文时 Google（PDF 首页） |
+| 代表论文 | Model Cards for Model Reporting（**#1022**，FAT* '19 pp.220–229，五作） |
+| 邮箱 | 未找到 A 级明文现行页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**模型卡 / 评测披露** → serves **harness / data / vision**；未发信：无 A 级明文现行邮箱 + 无 xianlun 中文版。 |
+
+### 1536. Ben Hutchinson（待跟踪（只建档）· Model Cards 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ben Hutchinson（`语言=英文(判据=英文姓名族属 + 美国机构；未发信)`） |
+| 机构 | 论文时 Google（PDF 首页） |
+| 代表论文 | Model Cards for Model Reporting（**#1022**，FAT* '19 pp.220–229，六作） |
+| 邮箱 | 未找到 A 级明文现行页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**模型卡 / 评测披露** → serves **harness / data / vision**；未发信：无 A 级明文现行邮箱 + 无 xianlun 中文版。 |
+
+### 1537. Elena Spitzer（待跟踪（只建档）· Model Cards 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Elena Spitzer（`语言=英文(判据=英文姓名族属 + 美国机构；未发信)`） |
+| 机构 | 论文时 Google（PDF 首页） |
+| 代表论文 | Model Cards for Model Reporting（**#1022**，FAT* '19 pp.220–229，七作） |
+| 邮箱 | 未找到 A 级明文现行页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**模型卡 / 评测披露** → serves **harness / data / vision**；未发信：无 A 级明文现行邮箱 + 无 xianlun 中文版。 |
+
+### 1538. Inioluwa Deborah Raji（待跟踪（只建档）· Model Cards 八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Inioluwa Deborah Raji（`语言=英文(判据=英文姓名族属 + 加拿大机构；未发信)`） |
+| 机构 | 论文时 University of Toronto（PDF 首页 `deborah.raji@mail.utoronto.ca`） |
+| 代表论文 | Model Cards for Model Reporting（**#1022**，FAT* '19 pp.220–229，八作） |
+| 邮箱 | 未找到 A 级明文现行页（PDF 旧地址不采用；`deborahraji.com` 实测为摄影站 `Deborah Raji Photography`、非本人学术页 ⇒ 不采用）⇒ 只建档 |
+| 主页 | 未找到可访问现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**模型卡 / 公平性评测** → serves **harness / vision / data**；未发信：无 A 级明文现行邮箱 + 无 xianlun 中文版。 |

@@ -9,6 +9,7 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
+**本轮快照（r475 · 2026-12-20 07:2x）**：累计 **1022** 条（**r475 · 2026-12-20 07:00 时窗 +3 → 1022**（承接 r474 的 #1017–#1019 = 1019；A 轨今日 5/5 已满 ⇒ 0 新收；B 轨补「Eyeriss 行固定数据流 / Datasheets for Datasets 数据集说明卡 / Model Cards 模型报告卡」三处真空白，条目级查重 0 命中）：Eyeriss `10.1109/ISCA.2016.40`（OpenAlex 928 / Crossref 488 / S2 429 未取得；ISCA 2016 pp.367–379；PDF MIT RLE 200 / 2,513,479 B / 13 页 / 10,906 词；designflow/zhulong/vision/posttrain/pretrain）· Datasheets `10.1145/3458723` + arXiv:1803.09010v8（OpenAlex 6727 / Crossref 2249 / S2 4505；CACM 64(12):86–92，2021；PDF arXiv 200 / 554,802 B / 18 页 / 8,420 词；data/harness/designflow/zhulong/vision/pretrain）· Model Cards `10.1145/3287560.3287596` + arXiv:1810.03993v2（OpenAlex 6165 / Crossref 2573 / S2 4028；FAT* '19 pp.220–229；PDF arXiv 200 / 995,470 B / 10 页 / 8,011 词；harness/vision/zhulong/data/designflow/posttrain/pretrain）；查询日 2026-12-20，禁跨源比较。A 轨今日 5/5（r473 一次收满）。）
 **本轮快照（r474 · 2026-12-20 06:0x）**：累计 **1019** 条（**r474 · 2026-12-20 06:00 时窗 +3 → 1019**（承接 r473 的 #1014–#1016 = 1016；A 轨今日 5/5 已满 ⇒ 0 新收；B 轨补「POMDP 规划与信念状态 / TD(λ) 时序差分预测 / 图着色寄存器分配」三处真空白，条目级查重 0 命中）：POMDP `10.1016/S0004-3702(98)00023-X`（OA `429` 未取得 / CR 2756 / S2 5951；Artificial Intelligence 101(1–2):99–134，1998；PDF MIT 作者页 200 / 36 页 / 16,978 词；harness/zhulong/posttrain/designflow/pretrain）· Sutton TD(λ) `10.1007/BF00115009`（OA `429` / CR 2252 / S2 DOI not found；Machine Learning 3(1):9–44，1988；PDF Springer 200 / 36 页 / 16,448 词；pretrain/posttrain/zhulong/harness）· Chaitin 寄存器着色 `10.1016/0096-0551(81)90048-5`（OA `429` / CR 438 / S2 843；Computer Languages 6(1):47–57，1981；按开创范式/本领域权威收；PDF 未取〔Elsevier paywall〕、贡献按标题/领域标准定义记述；designflow/zhulong/harness/data）；查询日 2026-12-20，禁跨源比较。A 轨今日 5/5（r473 一次收满）。）
 **本轮快照（r473 · 2026-12-20 04:0x）**：累计 **1016** 条（**r473 · 2026-12-20 04:00 时窗 +3 → 1016**（承接 r471 的 #1011–#1013 = 1013；r472 仅译传/草稿无 B 轨；B 轨补「Chisel 硬件构造语言 / 有界模型检查 BMC / EvalPlus 代码评测」三处真空白）：Chisel `10.1145/2228360.2228584`（OA 1198 / S2 1196 / CR 887；DAC 2012；PDF Berkeley 200/10 页/7,530 词，designflow/zhulong/harness）/ Bounded Model Checking `10.1016/S0065-2458(03)58003-2`（OA 1183 / S2 1308 / CR 467；Advances in Computers 58:117–148，2003；PDF 未取〔paywall〕，designflow/zhulong/harness）/ EvalPlus `10.52202/075280-0943` + arXiv 2305.01210v3（OA 3101 / CR 265 / S2 429；NeurIPS 2023；PDF arXiv 200/15 页/9,209 词，harness/designflow/zhulong/posttrain/data）；条目级查重 0；三源与 PDF 已核、未取得者如实标；查询日 2026-12-20，禁跨源比较。A 轨今日 5/5（r473 一次收满）。）
 **本轮快照（r471 · 2026-12-19 23:0x）**：累计 **1013** 条（**r471 · 2026-12-19 23:00 时窗 +3 → 1013**（承接 r470 的 #1008–#1010 = 1010；A 轨今日 5/5 已满 ⇒ 0 新收；B 轨补「UMAP 流形降维 / DBSCAN 密度聚类 / Percolator 增量处理与分布式事务」三处真空白，条目级查重 0 命中）：#1011 UMAP: Uniform Manifold Approximation and Projection for Dimension Reduction〔McInnes · Healy · Melville（arXiv 版 3 位；JOSS 版 + Nathaniel Saul · Lukas Großberger），arXiv:1802.03426v3；JOSS DOI 10.21105/joss.00861；Crossref 11054 / S2 arXiv 14630（JOSS 记录 9143 不合计）/ OpenAlex 429；Riemannian 几何 + fuzzy simplicial sets、k-NN 图 + fuzzy set 交叉熵 + 负采样、与 t-SNE 可视化可比、全局结构/运行时间更优、嵌入维度无计算限制；PDF arXiv 200 / 7,880,321 B / 63 页 / 17,577 词；arXiv nonexclusive-distrib 1.0〕· #1012 A Density-Based Algorithm for Discovering Clusters in Large Spatial Databases with Noise〔Ester · Kriegel · Sander · Xu，KDD-96 pp.226–231；S2 29648 / CR 未收录 / OA 429；Eps/MinPts、core/border/noise、density-reachable/connected、R*-tree 平均 O(n log n)、对 CLARANS 效率 >100×；PDF AAAI 200 / 631,443 B / 6 页 / 4,688 词〕· #1013 Large-scale Incremental Processing Using Distributed Transactions and Notifications〔Peng · Dabek，Google；OSDI '10；S2 544 / CR 未收录 / OA 429；Bigtable 上快照隔离、timestamp oracle、客户端协调两阶段提交、observers/notifications、搜索索引文档平均年龄 −50%；PDF USENIX 200 / 223,798 B / 14 页 / 12,094 词〕；本轮归属：pretrain +0 · posttrain +0 · vision +2 · harness +2 · data +3 · zhulong +3 · designflow +3 · storage +1）
@@ -16544,3 +16545,48 @@
 | 与我们工作的关系 | **designflow（主 · 编译器/综合流程与「资源受限+冲突图」式判分建模）/ zhulong（主 · EDA 综合/后端流程与资源约束消融）/ harness（次 · 寄存器/内存约束型代码生成任务与可验证判分）/ data（次 · 冲突图/约束实例生成思路）**。动作：① RTL/编译器类题若含资源约束，明确顶点/冲突/容量（颜色数）三要素，并把「不可着色→溢出」写进允许动作而非隐藏例外；② 判分把分配正确性与溢出代价分开报告，避免只看 passes 不计资源；③ 与 #1014 Chisel / RTL 生成题链可接「生成→综合→资源约束检查」闭环。 |
 | 首次收录 | **2026-12-20**（r474 · 06:00） |
 | 核验状态 | 条目级查重 0（`Register Allocation via Coloring` / `ChaitinACCHM81` / `Chaitin` 均 0 命中）；Crossref **`200`**（438；Computer Languages 6(1):47–57；DOI；6 作者 + IBM affiliation）+ Semantic Scholar **`200`**（843；DBLP `journals/cl/ChaitinACCHM81`）+ OpenAlex `429` 日预算耗尽未取得 + PDF 未取（`is_oa=false`；摘要未取 ⇒ 贡献按标题/领域标准定义记述，不引具体数字）。 |
+
+## 1020. Eyeriss: A Spatial Architecture for Energy-Efficient Dataflow for Convolutional Neural Networks（Chen · Emer · Sze · 行固定数据流）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Eyeriss: A Spatial Architecture for Energy-Efficient Dataflow for Convolutional Neural Networks |
+| 作者（前 3） | Yu-Hsin Chen · Joel Emer · Vivienne Sze（3 位；论文时 **EECS, MIT**；Joel Emer 兼 **NVIDIA Research**〔PDF 首页〕） |
+| 年份 | **2016**（ISCA 2016；PDF CreationDate 2016-04-19） |
+| 会议 / 期刊 | **2016 ACM/IEEE 43rd Annual International Symposium on Computer Architecture (ISCA)**, pp. **367–379**, 2016-06，DOI `10.1109/ISCA.2016.40`（DBLP 记 ISCA 2016） |
+| 被引数 | OpenAlex **928**（W2906043559）/ Crossref **488** / Semantic Scholar `429` 未取得（查询日 **2026-12-20**；禁跨源比较）— OpenAlex ≥500；按「空间架构 / 数据流奠基」亦成立（Crossref <500 已标） |
+| arXiv / DOI | 无 arXiv ｜ DOI `10.1109/ISCA.2016.40` ｜ PDF MIT RLE 作者页 <https://www.rle.mit.edu/eems/wp-content/uploads/2016/04/eyeriss_isca_2016.pdf>（`HTTP 200` / `application/pdf` / 2,513,479 B / `%PDF-` / `pdfinfo` 13 页 / `pdftotext` 10,906 词） |
+| 一句话贡献 | 据 PDF（摘要、§I–§II 已核）：提出 **row-stationary（RS）数据流**——在空间加速器上利用滤波器权重与特征图激活（activations）的局部复用、并最小化部分和累加的数据搬运，使 **PE 本地存储、PE 间直连与空间并行**同时被利用；给出在**同等面积、处理并行度与工艺约束**下比较不同数据流的能耗分析框架；AlexNet 配置下 RS 在卷积层较已有数据流能效 **1.4×–2.5×**、全连接层在 batch size > 16 时 **≥1.3×**，并在流片芯片上验证了能耗分析。 |
+| 与我们工作的关系 | **zhulong（主 · 成本/能耗口径：逐层数据搬运 vs 计算、存储层级核算；消融实验设计）/ designflow（主 · 硬件数据流/空间架构与 PPA 约束建模）/ vision（主 · CNN 与视觉编码器的局部数据复用）/ posttrain（次 · 推理部署成本）/ pretrain（次 · 硬件感知的算子与数据流设计）**。动作：① 成本口径单列「数据搬运能耗 vs 计算能耗」并标注层级（PE 本地寄存器 / 片上全局 buffer / 片外 DRAM）；② 视觉/CNN 算子消融若测吞吐或能耗，报告数据流维度（哪类复用：filter / activation / partial-sum）与固定的面积、并行度约束；③ 硬件/加速器类题先固定 PE 阵列、片上存储与工艺代际再做跨方案比较。 |
+| 首次收录 | **2026-12-20**（r475 · 07:00） |
+| 核验状态 | 条目级查重 0（`Eyeriss` / `Energy-Efficient Dataflow` / `10.1109/ISCA.2016.40` 均 0 命中）；Crossref **`200`**（488；ISCA 2016 pp.367–379；3 作者）+ OpenAlex **`200`**（928；W2906043559）+ Semantic Scholar `429` 未取得 + PDF MIT RLE **`200`** / 2,513,479 B / 13 页 / 10,906 词（RS 数据流、1.4×–2.5×、≥1.3×、同面积/并行度约束、流片验证已核）。 |
+
+## 1021. Datasheets for Datasets（Gebru 等 · 数据集说明卡）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Datasheets for Datasets |
+| 作者（前 3） | Timnit Gebru · Jamie Morgenstern · Briana Vecchione（7 位；+ Jennifer Wortman Vaughan · Hanna Wallach · Hal Daumé III · Kate Crawford；arXiv v8 首页机构：**Black in AI** / **University of Washington** / **Cornell University** / **Microsoft Research** / **University of Maryland**；CACM 版 Crossref：DAIR Institute / UW / Cornell / Microsoft Research / UMD / USC Annenberg） |
+| 年份 | **2021**（CACM 64(12):86–92，2021-11-19 在线；arXiv:1803.09010 首次提交 2018-03-23，v8 2021-12-01） |
+| 会议 / 期刊 | **Communications of the ACM, Vol. 64, Issue 12**, pp. **86–92**, 2021，DOI `10.1145/3458723`；arXiv:1803.09010v8（cs.DB） |
+| 被引数 | OpenAlex **6727**（W2795038878）/ Crossref **2249** / Semantic Scholar **4505**（按 arXiv+DOI 记录；查询日 **2026-12-20**；禁跨源比较）— ≥500 |
+| arXiv / DOI | arXiv:1803.09010v8 ｜ DOI `10.1145/3458723` ｜ PDF arXiv <https://arxiv.org/pdf/1803.09010>（`HTTP 200` / `application/pdf` / 554,802 B / `%PDF-` / `pdfinfo` 18 页 / `pdftotext` 8,420 词） |
+| 一句话贡献 | 据 PDF（§1–§2 已核）：类比电子元件 datasheet，提出 **datasheets for datasets**——为每个机器学习数据集附一份说明，记录**动机（motivation）、构成（composition）、采集过程（collection process）、预处理/清洗、推荐用途（recommended uses）与限制**等；给出面向数据集创建者的**问题清单与工作流**，服务创建者（促使反思采集/分发/维护中的假设与风险）与使用者（据此判断数据集是否适配）；目标是提升透明度、问责、减少数据偏差影响并改善可复现性。 |
+| 与我们工作的关系 | **data（主 · 每个语料/评测集建 datasheet：来源、组成、采集与过滤规则、已知偏差、推荐/禁用用途）/ harness（主 · 评测集元数据与限制披露）/ designflow（主 · 造题数据集卡与可核验字段）/ zhulong（次 · 消融所用数据版本与 provenance 记录）/ vision（次 · 图文数据集文档）/ pretrain（次 · 预训练语料 provenance）**。动作：① data 线为每个数据源/清洗批次补「采集时间 / 来源 / 过滤与去重规则 / 已知偏差 / 许可与推荐用途 / 不适用场景」字段并随版本号记录；② harness/designflow 评测集发布页附 datasheet，判分器版本与数据卡一并冻结；③ 报告配比或去污染消融时引用 datasheet 字段，不只口头描述。 |
+| 首次收录 | **2026-12-20**（r475 · 07:00） |
+| 核验状态 | 条目级查重 0（`Datasheets for Datasets` / `1803.09010` / `10.1145/3458723` 均 0 命中）；OpenAlex **`200`**（6727；W2795038878）+ Crossref **`200`**（2249；CACM 64(12):86–92；DOI）+ Semantic Scholar **`200`**（4505）+ arXiv API **`200`**（7 作者、v8 2021-12-01）+ PDF arXiv **`200`** / 554,802 B / 18 页 / 8,420 词（motivation/composition/collection/recommended uses 与问题清单已核）。 |
+
+## 1022. Model Cards for Model Reporting（Mitchell 等 · 模型报告卡）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Model Cards for Model Reporting |
+| 作者（前 3） | Margaret Mitchell · Simone Wu · Andrew Zaldivar（9 位；+ Parker Barnes · Lucy Vasserman · Ben Hutchinson · Elena Spitzer · Inioluwa Deborah Raji · Timnit Gebru；论文时 **Google**（前 8 位，PDF 首页 `@google.com`）/ **University of Toronto**（Raji，`@mail.utoronto.ca`）） |
+| 年份 | **2019**（FAT* '19，2019-01-29/31，Atlanta GA；arXiv:1810.03993 首次提交 2018-10-05，v2 2019-01-14） |
+| 会议 / 期刊 | **Proceedings of the Conference on Fairness, Accountability, and Transparency (FAT* '19)**, pp. **220–229**, 2019-01-29，DOI `10.1145/3287560.3287596`；arXiv:1810.03993v2（cs.LG） |
+| 被引数 | OpenAlex **6165**（W2897042519）/ Crossref **2573** / Semantic Scholar **4028**（查询日 **2026-12-20**；禁跨源比较）— ≥500 |
+| arXiv / DOI | arXiv:1810.03993v2 ｜ DOI `10.1145/3287560.3287596` ｜ PDF arXiv <https://arxiv.org/pdf/1810.03993>（`HTTP 200` / `application/pdf` / 995,470 B / `%PDF-` / `pdfinfo` 10 页 / `pdftotext` 8,011 词） |
+| 一句话贡献 | 据 PDF（摘要、§1、§5 已核）：提出 **model cards**——随已训练模型发布的 1–2 页短文档，披露**预期用途与适用语境**、**基准评测与按文化/人口/表型等条件及交叉分组的拆解评测（disaggregated evaluation）**、评测流程与其它相关信息；与 Datasheets（数据侧）互补，聚焦已训练模型的特征；文内给出两张示例卡（CelebA 笑脸检测模型、公开毒性评论检测模型）。 |
+| 与我们工作的关系 | **harness（主 · 评测报告加 intended use / out-of-scope / 分组指标 / evaluation protocol 四栏）/ vision（主 · 视觉模型按场景/域分组评测与使用边界）/ zhulong（主 · 模型版本与分项消融用 1–2 页模型卡记录）/ data（次 · 模型与数据卡配对）/ designflow（次 · 交付模型报告模板）/ posttrain（次 · 对齐与安全评测披露）/ pretrain（次 · 基座能力与限制声明）**。动作：① harness 每份评测报告固定输出「预期用途 / 不适用场景 / 分组指标 / 评测口径」四栏；② vision 视觉模型评估至少按场景/域分桶，缺人口属性时写 N/A 并说明不可推断、不猜测；③ zhulong 消融实验附 1–2 页模型卡（模型版本、配置、分项结果、已知失败模式），与 #1021 的 datasheet 配对使用。 |
+| 首次收录 | **2026-12-20**（r475 · 07:00） |
+| 核验状态 | 条目级查重 0（`Model Cards for Model Reporting` / `1810.03993` / `10.1145/3287560.3287596` 均 0 命中）；OpenAlex **`200`**（6165；W2897042519）+ Crossref **`200`**（2573；FAT* '19 pp.220–229；9 作者）+ Semantic Scholar **`200`**（4028）+ arXiv API **`200`**（9 作者、v2 2019-01-14）+ PDF arXiv **`200`** / 995,470 B / 10 页 / 8,011 词（model cards、disaggregated evaluation、两张示例卡已核）。 |
