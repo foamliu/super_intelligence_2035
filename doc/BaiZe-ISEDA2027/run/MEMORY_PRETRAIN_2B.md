@@ -6,6 +6,8 @@
 
 > **WAITING: 0**
 
+> 📋 **心跳（00:39·12-21·例行巡检·无新令）**：训练健康——TB 权威 **step 552688/700000**(00:39:09)·**lm loss 1.5974**·loss scale **1.0(=0 NaN)**·grad norm 0.284·LR 0.001(WSD stable)·step 7.76–8.24s / 880–934 TFLOP/s/GPU·ckpt **552000 ✅**·next **554000≈03:3x**·进程全活 ppid=1：train.sh **1987411**(13d19h)/torchrun rank0 **2003902**(master_addr=10.239.2.12 rank0=.12)+ssh .29 rank1 **1995247**(worker 3355903)·relay v2 **693857**·data loop **520833**(deepseek ✅)·L1 autoq **1288663**·L2 autoq **2611414**·**math 550k 重跑中 [47/100] acc 4.3%**(~40s/题·预计 ~01:1x 完成自再生 l2_summary.json)·inbox mtime 12-12 08:55 未变·.last_run_id.12=.17=366·git 1 behind(仅 vision 心跳 130db55d8b)·**无新令**。
+
 > 📋 **心跳（00:30·12-21·例行巡检·无新令）**：训练健康——worker 权威 **iteration 552560/700000**(00:22:07)·**lm loss 1.5143**·loss scale **1.0(=0 NaN)**·grad norm 0.084·**skipped=0/nan=0**·step 7.76–8.24s / 880–934 TFLOP/s/GPU·ckpt **552000 ✅**(23:07)·next **554000≈03:3x**·进程全活 ppid=1：train.sh **1987411**(13d19h)/torchrun rank0 **2003902**(master_addr=10.239.2.12 rank0=.12)+ssh .29 rank1 **1995247**·relay v2 **693857**·data loop **520833**(deepseek ✅)·L1 autoq **1288663**·L2 autoq **2611414**·**math 550k 重跑中 [39/100] acc 2.6%**(~40s/题·预计 ~01:1x 完成自再生 l2_summary.json)·inbox mtime 12-12 08:55 未变·.last_run_id.12=.17=366·git 0 behind/0 ahead·**无新令**。
 
 > 📋 **心跳（00:18·12-21·例行巡检·无新令）**：训练健康——worker 权威 **iteration 552300/700000**(23:47:32)·**lm loss 1.4913**·loss scale **1.0(=0 NaN)**·grad norm 0.078·**skipped=0/nan=0**·step 7.82–8.07s / 898–927 TFLOP/s/GPU·ckpt 552000 ✅·L2 550k 五集 DONE（gsm8k 5%/humaneval 26%/mbpp 0%/bbh 50%/mmlu 33%·AVG 22.80%）·math 550k 重跑中 [21/100]·进程全活·无新令。
@@ -36,8 +38,8 @@
 
 > 📋 **#5300 心跳（13:24·12-07）· ✅ S1/S2 重叠.npy文档级实测任务闭合** · 实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · 逐类web 1.14%/code 0.07%/math 18.51% · vs #4221旧52.16%→降幅48.0pp · **交付**：reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html + pretrain/measure_s1s2_overlap_npy.py
 
-## 进度快照（#552000 · 2026-12-21 00:30）· WAITING=0
-**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter≈552560/700000 · master Step Time 7.76–8.24s 连续刷至 00:30 · latest_checkpointed_iteration=552000 · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash·WSD lr=1e-3 · **ckpt=552000(✅@23:07)** · next=554000(≈03:3x 12-21) · eval@540k: L1 ✅60.50% · **L2 ✅COMPLETE Avg=22.67%**（gsm8k 3.0%·math 3.0%·humaneval 26.0%·mbpp 3.0%·bbh 71.0%·mmlu 30.0%）
+## 进度快照（#552688 · 2026-12-21 00:39）· WAITING=0
+**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter≈552688/700000 · master Step Time 7.76–8.24s 连续刷至 00:39 · latest_checkpointed_iteration=552000 · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash·WSD lr=1e-3 · **ckpt=552000(✅@23:07)** · next=554000(≈03:3x 12-21) · eval@540k: L1 ✅60.50% · **L2 ✅COMPLETE Avg=22.67%**（gsm8k 3.0%·math 3.0%·humaneval 26.0%·mbpp 3.0%·bbh 71.0%·mmlu 30.0%）
 **S1/S2 重叠 .npy 实测**：**✅ 已闭合(#5300·12-07令)** · .npy文档级实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · vs #4221旧52.2%降幅48.0pp/92.0%相对 · 交付: reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html
 **ETA（口径定稿 2026-12-07 用户令）**：≈ **2027-01-03** · 剩余 ~148,000 step × 7.9 s ≈ 13.5 天 · 旧口径 `2026-12-25` 作废
 
@@ -64,4 +66,4 @@
 
 **当前数据口径**: TSV=`configs/blend_s2_preblend.tsv`(9src) · cursor=`cursor_offsets_350k_120shard.json` · 9src/120shard/web40/code40/math20
 
-**下一步**: 监控训练健康·ckpt 552000 ✅已落盘·math 550k 后台重跑中（[39/100]·~01:1x 完成自再生 l2_summary.json 恢复 6 集口径）·下个 ckpt 554000(≈03:3x 12-21)
+**下一步**: 监控训练健康·ckpt 552000 ✅已落盘·math 550k 后台重跑中（[47/100] acc 4.3%·~01:1x 完成自再生 l2_summary.json 恢复 6 集口径）·下个 ckpt 554000(≈03:3x 12-21)
