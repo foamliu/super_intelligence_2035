@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-20 18:0x · r487 · 18:00 时窗）**：作者 **1649** 人（编号最大 **1649**，本轮 **+7**：#1056 Conditional Random Fields → **John Lafferty**（论文时 CMU / WhizBang! Labs–Research〔PDF 首页〕；无 A 级明文现行页 ⇒ 只建档；语言=英文）· **Andrew McCallum**（论文时 CMU / WhizBang! Labs–Research〔PDF 首页〕；现 UMass Amherst 主页 `https://people.cs.umass.edu/~mccallum/` `200` 明文 `mccallum@cs.umass.edu` ⇒ **A 级**；未发信：无 xianlun 中文版；语言=英文）；既有 **#1401 Fernando Pereira** 增补 #1056；#1057 ROUGE → **Chin-Yew Lin**（论文时 USC Information Sciences Institute；PDF 仅 2004 旧邮箱 `cyl@isi.edu`、未核现行 ⇒ 只建档；语言=中文〔判据=华人姓名族属；未发信〕）；#1058 VQA → **Stanislaw Antol**（论文时机构未在 PDF 首页列出；无 A 级明文现行页 ⇒ 只建档；语言=英文）· **Aishwarya Agrawal**（同上；只建档；语言=英文）· **Jiasen Lu**（同上；只建档；语言=中文〔判据=拼音姓名族属；未发信〕）· **C. Lawrence Zitnick**（同上；只建档；语言=英文）；既有 **#620 Devi Parikh** / **#621 Dhruv Batra** / **#1531 Margaret Mitchell** 增补 #1058（不新建档）；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+0**：守 §4.5，本轮新收经典无 xianlun 中文版 ⇒ 不发信；今日 **2/36**）· 实质回信 **22 封 / 21 人 ≈5.35%**（22/411）· 婉拒 **4** · 自动 **1** · 退信 **27** · 无应答(>14d) **32** · 未到期 **325**（22+4+1+27+32+325=411 ✔；IMAP 只读 INBOX 119，无增）
 > **当前计数（2026-12-20 17:0x · r486 · 17:00 时窗）**：作者 **1642** 人（编号最大 **1642**，本轮 **+7**：#1053 Connectionist Temporal Classification → **Santiago Fernández**（论文时 IDSIA〔PDF 首页〕；PDF 仅 2006 旧邮箱、未核现行 ⇒ 只建档；语言=西班牙语〔判据=西语姓名族属；未发信〕）· **Faustino Gomez**（论文时 IDSIA；PDF 仅 2006 旧邮箱 ⇒ 只建档；语言=西班牙语〔判据=西语姓名族属；未发信〕）；既有 **#408 Alex Graves** / **#469 & #660 Jürgen Schmidhuber** 增补 #1053；#1054 Algorithms for Hyper-Parameter Optimization → **James Bergstra**（论文时 The Rowland Institute, Harvard University；PDF 仅 2011 旧邮箱、未核现行 ⇒ 只建档；语言=英文）· **Rémi Bardenet**（论文时 LRI, Université Paris-Sud；只建档；语言=法语称谓问候+英文正文〔判据=法语姓名族属；未发信〕）· **Balázs Kégl**（论文时 LAL, Université Paris-Sud, CNRS；只建档；语言=英文〔判据=匈牙利姓名族属 + 法国机构，英文兜底；未发信〕）；既有 **#110 Yoshua Bengio** 增补 #1054；#1055 Fast Algorithms for Mining Association Rules → **Rakesh Agrawal**（论文时 IBM Almaden Research Center；PDF 无邮箱、未核现行 ⇒ 只建档；语言=英文）· **Ramakrishnan Srikant**（论文时 IBM Almaden Research Center〔PDF 首页注 visiting from Dept. of CS, University of Wisconsin, Madison〕；只建档；语言=英文）；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+0**：守 §4.5，本轮新收经典无 xianlun 中文版 ⇒ 不发信；今日 **2/36**）· 实质回信 **22 封 / 21 人 ≈5.35%**（22/411）· 婉拒 **4** · 自动 **1** · 退信 **27** · 无应答(>14d) **32** · 未到期 **325**（22+4+1+27+32+325=411 ✔；IMAP 只读 INBOX 119，无增）
 > **当前计数（2026-12-20 16:0x · r485 · 16:00 时窗）**：作者 **1635** 人（编号最大 **1635**，本轮 **+6**：#1050 Factorization Machines → **Steffen Rendle**（论文时 Osaka University ISIR〔PDF 首页〕；PDF 首页明文 2010 旧邮箱 `rendle@ar.sanken.osaka-u.ac.jp`，未核现行 ⇒ 只建档；语言=英文〔德国姓名族属 + 日本机构冲突⇒英文兜底〕）/ #1051 Similarity Search in High Dimensions via Hashing → **Aristides Gionis**（论文时 Stanford University CS；PDF 仅 1999 旧邮箱 ⇒ 只建档）· **Piotr Indyk**（论文时 Stanford University CS；PDF 仅 1999 旧邮箱 ⇒ 只建档）· **Rajeev Motwani**（论文时 Stanford University CS；据公开资料 2009 年逝世 ⇒ 只留史）/ #1052 Delving Deep into Rectifiers → **Xiangyu Zhang**（论文时 Microsoft Research；OpenAlex 另记兼 Xi'an Jiaotong University；无 A 级现行明文页 ⇒ 只建档；语言=中文）/ **Jian Sun**（论文时 Microsoft Research；无 A 级现行明文页 ⇒ 只建档；语言=中文）；既有 **#24 Kaiming He** / **#491 Shaoqing Ren** 增补 #1052（不新建档）；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+0**：守 §4.5，本轮新收经典无 xianlun 中文版 ⇒ 不发信；今日 **2/36**）· 实质回信 **22 封 / 21 人 ≈5.35%**（22/411）· 婉拒 **4** · 自动 **1** · 退信 **27** · 无应答(>14d) **32** · 未到期 **325**（22+4+1+27+32+325=411 ✔；IMAP 只读 INBOX 119，无增）
 > **当前计数（2026-12-20 15:0x · r484 · 15:00 时窗）**：作者 **1629** 人（编号最大 **1629**，本轮 **+6**：#1047 k-means++ → **David Arthur**（论文时 Stanford University；`theory.stanford.edu/~darthur/` 本轮 `404`、无 A 级现行明文页 ⇒ 只建档）· **Sergei Vassilvitskii**（论文时 Stanford University；现 Google New York，主页 `https://theory.stanford.edu/~sergei/` `200` / 63,384 B 无明文邮箱 ⇒ 只建档）/ #1048 Affinity Propagation → **Brendan J. Frey**（现 University of Toronto ECE / Biomedical Engineering；官方页 `https://www.ece.utoronto.ca/people/frey-b/` `200` / 87,673 B 明文 `frey@psi.utoronto.ca` ⇒ **A 级**；未发信：无 xianlun 中文版）· **Delbert Dueck**（论文时 University of Toronto；无 A 级明文现行页 ⇒ 只建档）/ #1049 Mean Shift → **Dorin Comaniciu**（论文时 Siemens Corporate Research；无 A 级明文现行页 ⇒ 只建档）· **Peter Meer**（论文时 Rutgers University ECE；Rutgers 官方页本轮 `403` ⇒ 只建档）；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+0**：守 §4.5，本轮新收经典无 xianlun 中文版 ⇒ 不发信；今日 **2/36**）· 实质回信 **22 封 / 21 人 ≈5.35%**（22/411）· 婉拒 **4** · 自动 **1** · 退信 **27** · 无应答(>14d) **32** · 未到期 **325**（22+4+1+27+32+325=411 ✔；IMAP 只读 INBOX 119，无增）
@@ -8707,7 +8708,7 @@
 |:--|:--|
 | 姓名 | Devi Parikh（职业名；印度裔，本线不臆断汉字） |
 | 机构 | **Georgia Institute of Technology（Associate Professor）× Yutori AI（Co-CEO）**（Grad-CAM `1610.02391` 共同作者，PDF 上标 Georgia Tech；X bio 自述现 Yutori） |
-| 代表论文 | **Grad-CAM: Visual Explanations from Deep Networks via Gradient-based Localization**（`1610.02391`，B 轨 **#658**，共同作者，IJCV 2019）；视觉问答 / 视觉归因方向 |
+| 代表论文 | **Grad-CAM: Visual Explanations from Deep Networks via Gradient-based Localization**（`1610.02391`，B 轨 **#658**，共同作者，IJCV 2019）；**VQA: Visual Question Answering**（**#1058**，ICCV 2015，共同作者，r487 增补）；视觉问答 / 视觉归因方向 |
 | 邮箱 | **deviparikh.dp@gmail.com**（A 级：本人主页 <https://deviparikh.com/> `mailto:` 明文，2026-12-06 实测） |
 | 主页 | <https://deviparikh.com/>（`200`） |
 | X 账号 | **@deviparikh**（三重：本人主页外链 `twitter.com/deviparikh` + `x.com/deviparikh` `200`，`og:title`=`Devi Parikh (@deviparikh) on X`，bio=`Co-CEO @yutori_ai ... Previously: ... Georgia Tech.`） |
@@ -8720,7 +8721,7 @@
 |:--|:--|
 | 姓名 | Dhruv Batra（职业名；印度裔，本线不臆断汉字） |
 | 机构 | **Georgia Institute of Technology × Yutori AI（Co-founder & Chief Scientist；前 Meta FAIR 具身 AI 负责人）**（Grad-CAM `1610.02391` 共同作者） |
-| 代表论文 | **Grad-CAM**（`1610.02391`，B 轨 **#658**，共同作者，IJCV 2019）；视觉与语言 / 具身 agent 方向 |
+| 代表论文 | **Grad-CAM**（`1610.02391`，B 轨 **#658**，共同作者，IJCV 2019）；**VQA: Visual Question Answering**（**#1058**，ICCV 2015，共同作者，r487 增补）；视觉与语言 / 具身 agent 方向 |
 | 邮箱 | `dbatra@gatech.edu`（B 级：2016 论文 PDF 首页明文；现机构为 Yutori，**可能失效、不据此发信**；主页未列明文邮箱） |
 | 主页 | <https://dhruvbatra.com/>（`200`；`dhruvbatra.github.io` 302 跳同一页） |
 | X 账号 | **@DhruvBatra_**（双源：本人主页外链 `twitter.com/DhruvBatra_`〔另 `@DhruvBatraDB` 实测 `404`〕+ `x.com/DhruvBatra_` `200`，`og:title`=`Dhruv Batra (@DhruvBatra_) on X`，bio=`Co-founder & Chief Scientist @yutori_ai ... @GeorgiaTech.`） |
@@ -18862,7 +18863,7 @@
 |:--|:--|
 | 姓名 | Fernando Pereira（`语言=英文(判据=葡萄牙语姓名族属 + 美国机构 Google；判据冲突按英文兜底；未发信)`） |
 | 机构 | 论文时 **Google**〔PDF 首页〕；现况未核 |
-| 代表论文 | The Unreasonable Effectiveness of Data（**#976**，IEEE Intelligent Systems 24(2):8–12，2009-03，三作） |
+| 代表论文 | The Unreasonable Effectiveness of Data（**#976**，IEEE Intelligent Systems 24(2):8–12，2009-03，三作）；Conditional Random Fields: Probabilistic Models for Segmenting and Labeling Sequence Data（**#1056**，ICML 2001 pp.282–289，三作，r487 增补） |
 | 邮箱 | 无 A 级明文现行页（UPenn 旧页 `https://www.cis.upenn.edu/~pereira/` 本轮 `404`）⇒ 只建档、不猜 |
 | 主页 | 未检索到现行个人主页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -20554,7 +20555,7 @@
 |:--|:--|
 | 姓名 | Margaret Mitchell（`语言=英文(判据=英文姓名族属 + 美国机构；未发信)`） |
 | 机构 | 论文时 Google（PDF 首页） |
-| 代表论文 | Model Cards for Model Reporting（**#1022**，FAT* '19 pp.220–229，一作） |
+| 代表论文 | Model Cards for Model Reporting（**#1022**，FAT* '19 pp.220–229，一作）；VQA: Visual Question Answering（**#1058**，ICCV 2015，四作，r487 增补） |
 | 邮箱 | 未找到 A 级明文现行页（`mmitchellai.com` 本轮 SSL 异常；`huggingface.co/margaretmitchell` `404`）⇒ 只建档 |
 | 主页 | 未找到可访问现行页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -22042,4 +22043,102 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | **数据库 / 数据挖掘 / 关联规则** → serves **data / harness / designflow / zhulong / pretrain / posttrain / vision**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+
+### 1643. John Lafferty（待跟踪（只建档）· Conditional Random Fields #1056 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | John Lafferty（`语言=英文(判据=英语姓名族属 + 美国机构 CMU/WhizBang!；未发信)`） |
+| 机构 | WhizBang! Labs–Research / School of Computer Science, Carnegie Mellon University（论文时；PDF 首页） |
+| 代表论文 | Conditional Random Fields: Probabilistic Models for Segmenting and Labeling Sequence Data（**#1056** 一作，ICML 2001 pp.282–289） |
+| 邮箱 | 无 A 级明文现行页（Yale 相关页本轮 `404`）⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **序列标注 / 条件随机场 / 概率图模型** → serves **harness / data / pretrain / posttrain / zhulong / designflow**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+
+### 1644. Andrew McCallum（待跟踪（A 级明文；未发信）· Conditional Random Fields #1056 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Andrew McCallum（`语言=英文(判据=英语姓名族属 + 美国机构 UMass Amherst；未发信)`） |
+| 机构 | 论文时 WhizBang! Labs–Research / School of Computer Science, Carnegie Mellon University〔PDF 首页〕；现 University of Massachusetts Amherst |
+| 代表论文 | Conditional Random Fields: Probabilistic Models for Segmenting and Labeling Sequence Data（**#1056** 二作，ICML 2001 pp.282–289） |
+| 邮箱 | **mccallum@cs.umass.edu**（A 级：现主页 <https://people.cs.umass.edu/~mccallum/> `200` / 6,059 B 明文，2026-12-20 实测） |
+| 主页 | <https://people.cs.umass.edu/~mccallum/>（`200`） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（A 级明文；未发信：无 xianlun 中文版）** |
+| 备注 | **序列标注 / 信息抽取 / 条件随机场** → serves **harness / data / pretrain / posttrain / zhulong / designflow**；未发信：无 xianlun 中文版。 |
+
+
+### 1645. Chin-Yew Lin（待跟踪（只建档）· ROUGE #1057 独著）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chin-Yew Lin（`语言=中文(判据=华人姓名族属 Chin-Yew Lin + 论文时 USC/ISI；未发信)`） |
+| 机构 | University of Southern California, Information Sciences Institute（论文时；PDF 首页）；现况未核 |
+| 代表论文 | ROUGE: A Package for Automatic Evaluation of Summaries（**#1057** 独著，ACL-04 Workshop pp.74–81） |
+| 邮箱 | PDF 首页明文 `cyl@isi.edu`（2004 旧邮箱，不用于联系）；MSR profile 本轮 `200` 无明文个人邮箱 ⇒ 只建档 |
+| 主页 | Microsoft Research profile <https://www.microsoft.com/en-us/research/people/cyl/>（`200`，无明文邮箱） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **摘要评测 / ROUGE / NLP** → serves **harness / designflow / zhulong / posttrain / data**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+
+### 1646. Stanislaw Antol（待跟踪（只建档）· VQA #1058 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Stanislaw Antol（`语言=英文(判据=波兰语姓名族属 Stanislaw + 论文时机构未列，英文兜底；未发信)`） |
+| 机构 | 论文时机构未在 PDF 首页列出（arXiv:1505.00468v7；ICCV 2015 版首页亦未列）；现况未核 |
+| 代表论文 | VQA: Visual Question Answering（**#1058** 一作，ICCV 2015 pp.2425–2433） |
+| 邮箱 | 无 A 级明文现行页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **视觉问答 / 多模态** → serves **vision / harness / designflow / zhulong / posttrain / data**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+
+### 1647. Aishwarya Agrawal（待跟踪（只建档）· VQA #1058 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Aishwarya Agrawal（`语言=英文(判据=印度姓名族属 + 论文时机构未列，英文兜底；未发信)`） |
+| 机构 | 论文时机构未在 PDF 首页列出（arXiv:1505.00468v7）；现况未核 |
+| 代表论文 | VQA: Visual Question Answering（**#1058** 二作；arXiv v7 标注共同一作；ICCV 2015 pp.2425–2433） |
+| 邮箱 | 无 A 级明文现行页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **视觉问答 / 多模态** → serves **vision / harness / designflow / zhulong / posttrain / data**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+
+### 1648. Jiasen Lu（待跟踪（只建档）· VQA #1058 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jiasen Lu（`语言=中文(判据=拼音姓名族属 Jiasen Lu + 论文时机构未列；未发信)`） |
+| 机构 | 论文时机构未在 PDF 首页列出（arXiv:1505.00468v7）；现况未核 |
+| 代表论文 | VQA: Visual Question Answering（**#1058** 三作；arXiv v7 标注共同一作；ICCV 2015 pp.2425–2433） |
+| 邮箱 | 无 A 级明文现行页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **视觉问答 / 多模态** → serves **vision / harness / designflow / zhulong / posttrain / data**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+
+### 1649. C. Lawrence Zitnick（待跟踪（只建档）· VQA #1058 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | C. Lawrence Zitnick（`语言=英文(判据=英语姓名族属 + 论文时机构未列；未发信)`） |
+| 机构 | 论文时机构未在 PDF 首页列出（arXiv:1505.00468v7）；现况未核 |
+| 代表论文 | VQA: Visual Question Answering（**#1058** 六作，ICCV 2015 pp.2425–2433） |
+| 邮箱 | 无 A 级明文现行页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **视觉问答 / 多模态** → serves **vision / harness / designflow / zhulong / posttrain / data**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
 
