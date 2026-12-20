@@ -3,7 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [14:57] **wake2233 · 心跳：Magicoder L2 humaneval 跑中 · 两 SFT 推进中 · 无新令**：relay **3859513** 活（ppid=1，3d+）；ops inbox 仍 RUN 366（无新令）；git `0 0` 对齐。① **Magicoder L2** gsm8k=18.0% ✅ + math=3.0% ✅ + **humaneval 跑中**（14:44 起，wait PID 4087302，无 results.json，后续 mbpp→bbh→mmlu）。② **MetaMath+Magicoder 100K SFT** PID 326057 GPU5 step **3025/3125**(96.8%, loss=0.54, lr=2.8e-8, 13.4s/step, ETA ~22min~15:19, wait `/tmp/wait_metamath_magicoder_then_l2.sh` 管后续 L2)。③ **Dolly+MetaMath 50K SFT** PID 986122 GPU4 step **1100/1562**(70.4%, loss=2.81⚠spike, lr=1.1e-6, 9.1s/step, ETA ~70min~16:07, wait `/tmp/wait_dolly_metamath_then_l2.sh` 管后续 L2)。④ 14 ckpt L2 总表不变（最佳 combined_large_200k 27.5% vs 目标 58.5%）。GPU: 4=Dolly+MetaMath(100%), 5=MetaMath+Magicoder(100%), 6=0%, 7=vision。**下一步**：等 Magicoder L2 六集出齐（ck15）→ 两 SFT 完成→各自 L2 六集（ck16/17）→ 聚合总表。
+> [15:02] **wake2234 · 心跳：三实验正常推进 · MetaMath+Magicoder SFT 即将完成 · 无新令**：relay **3859513** 活（ppid=1，3d+）；ops inbox 仍 RUN 366（无新令）；git `0 0` 对齐。① **Magicoder L2** gsm8k=18.0% ✅ + math=3.0% ✅ + **humaneval 跑中**（14:44 起 PID 1174595，~18min wall，ETA ~16:14，后续 mbpp→bbh→mmlu 串行）。② **MetaMath+Magicoder 100K SFT** PID 326057 GPU5 step **3050/3125**(97.6%, loss=0.28, lr=1.57e-8, 13.4s/step, ETA ~17min~15:19, wait `/tmp/wait_metamath_magicoder_then_l2.sh` 管后续 L2)。③ **Dolly+MetaMath 50K SFT** PID 986122 GPU4 step **1125/1562**(72.1%, loss=1.01, lr=9.96e-7, 9.1s/step, ETA ~66min~16:09, wait `/tmp/wait_dolly_metamath_then_l2.sh` 管后续 L2)。④ 14 ckpt L2 总表不变（最佳 combined_large_200k 27.5% vs 目标 58.5%）；Magicoder 部分 L2（gsm8k 18% / math 3%）已更新进 summary JSON。GPU: 4=Dolly+MetaMath(100%), 5=MetaMath+Magicoder(100%), 6=0%, 7=vision。**下一步**：等 Magicoder L2 六集出齐（ck15）→ MetaMath+Magicoder SFT 完→L2（ck16）→ Dolly+MetaMath SFT 完→L2（ck17）→ 聚合总表。
+
+> 📦 **wake2233（2026-12-20 14:57 · 心跳 · 已归档）**→ 要点：Magicoder L2 humaneval 起；MetaMath+Magicoder 3025/3125；Dolly+MetaMath 1100/1562。
 
 > 📦 **wake2232（2026-12-20 14:52 · 心跳 · 已归档）**→ 要点：Magicoder L2 math=3.0% DONE→humaneval 起；MetaMath+Magicoder 3000/3125；Dolly+MetaMath 1050/1562。
 

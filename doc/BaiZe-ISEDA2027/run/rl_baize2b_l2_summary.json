@@ -146,10 +146,20 @@
     "status": "6/6 DONE (mmlu 08:25)"
   },
   "running": {},
+  "sft_magicoder_final": {
+    "gsm8k": 0.18,
+    "math": 0.03,
+    "humaneval": "running",
+    "mbpp": "pending",
+    "bbh": "pending",
+    "mmlu": "pending",
+    "status": "2/6 DONE (gsm8k 13:12, math 14:44); humaneval running PID 1174595 since 14:44",
+    "note": "Magicoder 50K code-focused SFT; DONE 12-20 11:32; gsm8k=18% math=3% (code-focused data, low math expected)"
+  },
   "sft_training": {
-    "magicoder_50k": "DONE 12-20 11:32; L2 gsm8k eval running PID 944478 (~76min, ETA ~13:10)",
-    "metamath_magicoder_100k": "step 2425/3125 (77.6%, epoch 1/1), 13.4s/step, ETA ~15:25 12-20, GPU5 PID 326057",
-    "dolly_metamath_50k": "step 225/1562 (14.4%, epoch 1/1), 9.1s/step, ETA ~16:15 12-20, GPU4 PID 986122"
+    "magicoder_50k": "DONE 12-20 11:32; L2 eval 2/6 done (gsm8k=18%, math=3%), humaneval running",
+    "metamath_magicoder_100k": "step 3050/3125 (97.6%, epoch 1/1), 13.4s/step, ETA ~15:19 12-20, GPU5 PID 326057",
+    "dolly_metamath_50k": "step 1125/1562 (72.1%, epoch 1/1), 9.1s/step, ETA ~16:09 12-20, GPU4 PID 986122"
   },
   "numinamath_30k_l2": {
     "gsm8k": 0.22,
