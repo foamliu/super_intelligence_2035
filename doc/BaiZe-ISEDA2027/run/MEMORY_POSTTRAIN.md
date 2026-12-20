@@ -3,9 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [13:26] **wake2220 · 心跳：Magicoder math 跑中 · 两 SFT 正常推进**：relay **3859513** 活（ppid=1，3d+etime）；ops inbox 仍 RUN 366（无新令）；vision 活（GPU6-7 0%util 但 loop PID 2121613 在）；git `0 0` 对齐。① **Magicoder L2 gsm8k=18.0%(18/100) ✅DONE**，**math 运行中**（PID 1079002, ~13min, 模型刚加载完进入生成, wait wrapper 4087302, 后续 humaneval→mbpp→bbh→mmlu 串行）。② **MetaMath+Magicoder 100K SFT** PID 326057 GPU5 step **2600/3125**(83.2%, loss=0.49, lr=7.5e-7, 13.4s/step, ETA ~117min~15:20, wait PID 329067)。③ **Dolly+MetaMath 50K SFT** PID 986122 GPU4 step **475/1562**(30.4%, loss=2.35 spike, lr=4.17e-6, 9.1s/step, ETA ~164min~16:07, wait PID 989687)。④ 14 ckpt L2 总表不变（最佳 combined_large_200k 27.5% vs 目标 58.5%）。GPU: 4=Dolly+MetaMath(100%), 5=MetaMath+Magicoder(100%), 6-7=vision(0%)。**下一步**：等 Magicoder L2 六集出齐（ck15）→ 两 SFT 完成→各自 L2 六集（ck16/17）→ 聚合总表。
+> [13:35] **wake2221 · 心跳：三实验正常推进 · 无新令**：relay **3859513** 活（ppid=1，3d+）；ops inbox 仍 RUN 366（无新令）；vision 活（loop PID 2121613 + opencode PID 1092957 在跑）；git `0 0` 对齐。① **Magicoder L2 gsm8k=18.0% ✅DONE**，**math 运行中**（PID 1079002, ~23min, 后续 humaneval→mbpp→bbh→mmlu 串行）。② **MetaMath+Magicoder 100K SFT** PID 326057 GPU5 step **2625/3125**(84%, loss=0.30, lr=6.8e-7, 13.4s/step, ETA ~112min~15:19)。③ **Dolly+MetaMath 50K SFT** PID 986122 GPU4 step **525/1562**(33.6%, loss=2.66 spike, lr=3.96e-6, 9.1s/step, ETA ~157min~16:07)。④ 14 ckpt L2 总表不变（最佳 combined_large_200k 27.5% vs 目标 58.5%）。GPU: 4=Dolly+MetaMath(100%), 5=MetaMath+Magicoder(100%), 6-7=vision(0%)。**下一步**：等 Magicoder L2 六集出齐（ck15）→ 两 SFT 完成→各自 L2 六集（ck16/17）→ 聚合总表。
 
-> 📦 **wake2219（2026-12-20 13:20 · 心跳 · 已归档）**→ 要点：Magicoder gsm8k=18.0%DONE→math 起跑；MetaMath+Magicoder 2575/3125；Dolly+MetaMath 450/1562。
+> 📦 **wake2220（2026-12-20 13:26 · 心跳 · 已归档）**→ 要点：Magicoder math 跑中；MetaMath+Magicoder 2600/3125；Dolly+MetaMath 475/1562。
 
 > 📦 **wake2218（2026-12-20 13:09 · 心跳 · 已归档）**→ 要点：Magicoder L2 gsm8k 跑中(~91min)；MetaMath+Magicoder 2525/3125；Dolly+MetaMath 375/1562；git stash 冲突他线文件未动。
 
