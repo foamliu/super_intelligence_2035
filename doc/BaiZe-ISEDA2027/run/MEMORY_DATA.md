@@ -1,5 +1,7 @@
 # MEMORY_DATA.md — BaiZe 正式训练数据准备 · 运行时状态
 
+> ✅ **第1149轮 · 12-20 用户令「放行实验 A/B/C」补齐 B 全 9 点 + C 全轨迹（10:23 后台启动）**：1148 只跑了 B 2 点(2000/540000)+C 1 对(2000→540000)，**未覆盖用户令完整范围**（B 9 点 + C base→latest+中间对）。本轮启动**后台补齐**（`setsid ckpt_expBC_full_launcher.sh` → `/tmp/baize_ckpt_expBC_full.log`）：**B 补 7 点**（10000/50000/100000/200000/300000/400000/500000）+ **C 补 4 相邻对**（100k→200k、200k→300k、300k→400k、400k→500k），脚本 resumable。全程 `nice -n19` + `ionice -c3` + `CUDA_VISIBLE_DEVICES=""` + `OMP_NUM_THREADS=4` 纯 CPU。**吞吐对照**：启动前 7.72–8.03s（8.03 为 546000 ckpt save 窗口残留）→ 实验中 7.73–7.77s（TFLOP 933–938）**未劣化**。546000 distcp 已落盘（10:21），下一 save 548000≈14:40，本任务(~40min)错峰无冲突。**设 WAITING:1**（后台任务 running，预计 ~11:05 完成，下轮合并全量结果更新报告+JSON 后设 0）。
+
 > ✅ **第1148轮 · 12-20 用户令「放行 ckpt 分析实验 A/B/C」已执行闭环（10:14）**：产出 `run/data/ckpt_analysis_experiments_20261220.md` + `ckpt_expA_structure.json` / `ckpt_expB_alpha/{2000,540000}.json` / `ckpt_expC_delta/2000_to_540000.json` / `ckpt_expBC_summary.json`。**结果**：① **A 结构**=2.2203B 参数/323 张量/56 层(24 mamba+4 attn+28 mlp)全 BF16，header 读 0.2-0.5s；② **B α 谱(WeightWatcher 0.7.7)**=α 均值 **6.39(iter2000)→4.24(iter540000)**，attention 11.9→2.9 塌缩、mlp 6.0→4.6、mamba 稳定 5.0→4.3，std 4.7→1.4 收敛（横向自比，α<2 全是 head_dim=128 小矩阵 attn 层=拟合不稳非过拟合，mamba2 α 无公开基线）；③ **C 差异(modeldelta 口径)**=base→latest **rel_delta 1.95/cosine 0.034=EXTREME**，改动 mlp(2.16)>mamba(1.98)>attention(1.26)>embedding(1.11)；④ **吞吐红线 ✅** step time before 7.78-8.18s → after 7.65-7.79s **未劣化**。工具 venv `/tmp/baize_ckpt_venv`（system-site-packages+weightwatcher，未动共享 py310）。**下一步待放行**：B 补 7 点(50000~500000)出 α 演化曲线 + C 改相邻对定位涌现时间窗。**设 WAITING:0**。
 
 > ✅ **第1147轮 · 例行巡检（2026-12-20 09:4x · 状态无变化）**：① ops relay v2 PID 693857 ppid=1 健康（单实例 `ops_relay_v2.sh`，etime 3-14:48）② S2 训练健康（`pretrain_launcher.py --arch mamba2` 42 活进程，latest HF ckpt `hf_iter_540000`，next 546000）③ 1-bit UD-IQ1_S 完好（217G·0 `.incomplete`）④ inbox mtime Dec12 08:55 未变、无 data 新令（RUN_ID=366）⑤ S3 分词 0 进程仍暂停（等 S2 ~2027-01-03）⑥ disk /nas_inference 40% /nas_user 81% /nas_train 90% ⑦ **12-20 调研令已由 1146 轮交付确认**（`run/data/ckpt_analysis_survey_20261220.md` 137 行齐全，无遗漏），本轮无新工作。**设 WAITING:0**。
@@ -85,7 +87,7 @@
 
 > 🔴 **用户令 · 2026-12-16 08:2x（最高优先）· 本机 ops 中继：若不在 → 拉起来**（详见 `BAIZE_DATA_TASK.md` 顶部）：`pgrep -af baize_ops_relay.sh` 看 `.12` 本机 relay 在不在；不在则 `setsid bash doc/BaiZe-ISEDA2027/run/baize_ops_relay.sh > /tmp/baize_ops_relay.log 2>&1 < /dev/null &` 拉起（⚠️ 同机只留一个实例，先 `pgrep -af relay` 看别的线是否已起；`STATE` 写死 `.last_run_id.17` 起前先 cat；`.12` 历史另有变体脚本 ops-relay[12]）；已在则确认健康。记录到本 MEMORY 顶部 + daily。**背景**：relay 自 12-12 01:44 RUN 366 后 4 天无回执。
 
-WAITING: 0
+WAITING: 1
 
 > 📦 第850~851轮例行巡检原文已归档 `daily-memories-data/2026-12-19.md`（状态均无变化：S2 ckpt 534000 next 536k · relay v2 PID 693857 ppid=1 健康 · 1-bit UD-IQ1_S 217G 完好 · inbox Dec12 未变 · S3 分词暂停 · disk 40/81/90）。
 
@@ -160,10 +162,10 @@ WAITING: 0
 > 📦 §2026-12-06 21:3x（部署 120-shard cursor JSON）✅ 完成；§2026-12-06 用户三问已答；§2026-12-02 用户令三项放行 ✅；§2026-11-30 用户令（D1+D2 计划书维护）→ 详情均归档 ARCHIVE/daily。
 
 ```
-PHASE:        用户令 12-20 ✅ 已交付（ckpt 分析调研 + 实验 A/B/C 全部闭环）；S3 分词仍暂停
-  已完成:       cimi MCP 健康 · 1-bit UD-IQ1_S 下载完成(217G·0 .incomplete) · llama.cpp CPU 测速完成 · S3 调研报告 · D1+D2全部完成 · S3部分分词 · CPU 微调工具调研 12-19 闭环 · 12-20 ckpt 分析调研闭环 + **12-20 实验 A/B/C 闭环(A 结构2.2203B / B α 谱 6.39→4.24 / C 差异 EXTREME rel_delta1.95)** · ops relay v2 健康(PID 693857)
-         当前动作:     Dec20(第1148轮) 执行用户令「放行实验 A/B/C」全闭环。A=结构清单(2.2203B/323张量/24mamba+4attn+28mlp)；B=WeightWatcher α 谱 2 点(2000/540000)；C=modeldelta 口径 base→latest 差异。全程 nice -n19+ionice -c3+4线程纯 CPU，step time 7.78-8.18s→7.65-7.79s 未拖慢 pretrain。工具 venv /tmp/baize_ckpt_venv(weightwatcher 0.7.7)。
-       下一步:       B 补 7 点(50000~500000)出完整 α 演化曲线 + C 改相邻对(100k→200k 等)定位涌现时间窗；脚本已 resumable(ckpt_expB_alpha.py / ckpt_expC_delta.py)。等用户令放行或下轮继续。S3 分词等 S2 完成(~2027-01-03)。WAITING:0。
-                          阻塞:         无（B/C 补齐属可选后续，非真阻塞；S3 暂停属等 S2 排期）。
+PHASE:        用户令 12-20 ✅ 执行中（实验 A 闭环 + B/C 补齐后台 running）；S3 分词仍暂停
+  已完成:       cimi MCP 健康 · 1-bit UD-IQ1_S 下载完成(217G·0 .incomplete) · llama.cpp CPU 测速完成 · S3 调研报告 · D1+D2全部完成 · S3部分分词 · CPU 微调工具调研 12-19 闭环 · 12-20 ckpt 分析调研闭环 + **实验 A 闭环(2.2203B/323张量/24mamba+4attn+28mlp)** + **B 2点验证(α 6.39→4.24)** + **C base→latest(rel_delta1.95 EXTREME)** · ops relay v2 健康(PID 693857)
+         当前动作:     Dec20(第1149轮) 补齐用户令完整范围：B 全 9 点 + C 全轨迹。已 setsid 后台启动 ckpt_expBC_full_launcher.sh（B 补 7 点 10000~500000 + C 补 4 相邻对 100k→400k/500k），nice -n19+ionice -c3+CUDA_VISIBLE_DEVICES=""+4线程纯 CPU。step time 实验中 7.73-7.77s 未拖慢 pretrain（546000 save 已过，下一 548000≈14:40）。
+       下一步:       后台任务(~40min，预计 ~11:05)完成后：合并 B 9 点出 α 演化曲线 + C 5 对出轨迹距离，更新 ckpt_analysis_experiments_20261220.md + ckpt_expBC_summary.json，git add 白名单提交，设 WAITING:0。S3 分词等 S2 完成(~2027-01-03)。
+                          阻塞:         无（B/C 补齐后台 running 中；S3 暂停属等 S2 排期）。
   ERROR_COUNT:  0
 ```
