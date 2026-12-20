@@ -1,8 +1,6 @@
 # MEMORY_DATA.md — BaiZe 正式训练数据准备 · 运行时状态
 
-> ✅ **第1254轮 · 12-20 · 例行巡检（19:48 · 无新令）**：「放行 ckpt 分析实验 A/B/C」仍全量闭环无遗留，本轮复核一致：① **A/B/C 产物在盘**（报告 10950B + expA JSON 131204B + expB α 9 点全齐 + expC ΔW 5 对全齐 + summary 7643B 均在）；② **无 data 线后台 I/O**（weightwatcher/modeldelta/ckptkit/ckpt_exp 精确 NONE）；③ **吞吐红线 ✅ 绿（data 0 后台 I/O）**——pretrain 双机 16 卡 torchrun 正常（master .12 rank0 2003902 + .29 worker 1995247）；④ relay v2 **693857 ppid=1** / data loop **520833 ppid=1** 健康单实例；⑤ inbox mtime Dec12 08:55 未变、RUN_ID=366 无 data 新令；⑥ S3 分词 0 进程仍暂停（等 S2 ~2027-01-03）· 1-bit UD-IQ1_S 217G 完好；⑦ disk 40/81/90；⑧ git 0 ahead/0 behind、工作树仅别线 modified（🚫 不碰）。**无剩余工作，设 WAITING:0**。
-
-> 📦 第1253轮例行巡检原文已归档 `daily-memories-data/2026-12-20.md`（A/B/C 全量闭环 · 吞吐绿 data 0 后台 I/O · relay v2 693857 / data loop 520833 健康 · inbox Dec12 未变 RUN_ID 366 · S3 暂停 · 1-bit 217G 完好 · disk 40/81/90）。
+> ✅ **第1253轮 · 12-20 · 例行巡检（19:4x · 无新令）**：「放行 ckpt 分析实验 A/B/C」仍全量闭环无遗留，本轮复核一致：① **A/B/C 产物在盘**（报告 10950B + expA JSON 131204B + expB α 9 点全齐 + expC ΔW 5 对全齐 + summary 7643B + `.done`×2）；② **无 data 线后台 I/O**（weightwatcher/modeldelta/ckptkit/ckpt_exp 精确 NONE，仅命中本 `opencode run` 自身 cmdline 关键词属误报）；③ **吞吐红线 ✅ 绿（data 0 后台 I/O）**——pretrain 双机 16 卡 torchrun 正常（master .12 rank0 2003902 + .29 worker 1995247），iter≈550k、step 7.66–8.38s **无三连>8.0s**、TFLOP 865–947、ckpt 550000 ✅（18:39）· hf_iter_550000 已转（18:44）· 下个 552000≈22:0x；④ relay v2 **693857 ppid=1** / data loop **520833 ppid=1** 健康单实例；⑤ inbox mtime Dec12 08:55 未变、RUN_ID=366 无 data 新令（366 属 posttrain 线）；⑥ S3 分词 0 进程仍暂停（等 S2 ~2027-01-03）· 1-bit UD-IQ1_S 217G 完好；⑦ disk 40/81/90；⑧ git 0 ahead/0 behind、工作树仅别线 modified（🚫 不碰）。**无剩余工作，设 WAITING:0**。
 
 > 📦 第1252轮例行巡检原文已归档 `daily-memories-data/2026-12-20.md`（A/B/C 全量闭环 · 吞吐绿 data 0 后台 I/O · relay v2 693857 / data loop 520833 健康 · inbox Dec12 未变 RUN_ID 366 · S3 暂停 · 1-bit 217G 完好 · disk 40/81/90）。
 
