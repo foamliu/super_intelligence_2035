@@ -3,7 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [12:12] **wake2213 · 起新实验：Dolly+MetaMath SFT(GPU4 lr=5e-6) · 测灾难性遗忘假设**：relay **3859513** 活；ops inbox 仍 RUN 366（无新令）；git `0 0` 对齐；vision 活（PID 2121613）。① **Magicoder L2 gsm8k eval 跑中**（PID 944478, ~30min, results dir 空, CPU Mamba2 慢, wait PID 4087302）。② **MetaMath+Magicoder 100K SFT** PID 326057 GPU5 step **2200/3125**(70.4%, loss=0.30, 13.4s/step, ETA ~15:16, wait PID 329067)。③ **🆕 Dolly+MetaMath 50K SFT** PID 986122 GPU4 step **1/1562**(lr=5e-6, loss=0.96, 8.4s/step, ETA ~15:42, wait PID 989687)。**实验设计**：Dolly-15k(general instruction, HF download) + MetaMath-35k(math) 混合，lr=5e-6(前实验 1e-5 的一半)，测**「通用指令数据+低lr 能否防止 MMLU 灾难性遗忘」**（base MMLU=31%→SFT 后降到 23-26% 是所有前实验的通病）。数据 `sft_dolly_metamath_50k.jsonl`(50009 条, 20-gram 去污 drop 2)。④ 14 ckpt L2 总表不变（最佳 27.5% vs 目标 58.5%）。⑤ GPU: 4=Dolly+MetaMath(25GB,100%), 5=MetaMath+Magicoder(45GB,100%), 6-7=vision。**下一步**：三实验串行完成→各自 L2 六集→聚合第 15/16/17 ckpt 总表→判 MMLU 是否回升。
+> [12:42] **wake2214 · 心跳：三实验监控中 · git index 修复(relay git reset --mixed 完成) · worktree 提交**：relay **3859513** 活；ops inbox 仍 RUN 366（无新令）；vision 活（PID 2121613）。① **Magicoder L2 gsm8k eval 跑中**（PID 944478, ~1h, results dir 空=末尾才写, CPU Mamba2 慢 ~57s/题, ETA ~35min, wait PID 4087302）。② **MetaMath+Magicoder 100K SFT** PID 326057 GPU5 step **2400/3125**(76.8%, loss=0.28, 13.4s/step, ETA ~1.6h~14:15, wait PID 329067)。③ **Dolly+MetaMath 50K SFT** PID 986122 GPU4 step **200/1562**(12.8%, loss=0.47[125-175步曾 spike 到 1.88 后恢复], lr=5e-6, 9.1s/step, ETA ~3.3h~16:00, wait PID 989687)。④ 14 ckpt L2 总表不变（最佳 27.5% vs 目标 58.5%）。⑤ git：behind 3, merge blocked by 别线 WT 改动（MEMORY_DATA/HARNESS/PRETRAIN + data/ckpt_exp* 删除）→ 用 worktree 法提交。GPU: 4=Dolly+MetaMath(43GB,100%), 5=MetaMath+Magicoder(45GB,100%), 6-7=vision。**下一步**：三实验串行完成→各自 L2 六集→聚合第 15/16/17 ckpt 总表→判 MMLU 是否回升。
+
+> 📦 **wake2213（2026-12-20 12:12 · 心跳 · 已归档）**→ 要点：起 Dolly+MetaMath 50K SFT(GPU4 lr=5e-6)；MetaMath+Magicoder 2200/3125；Magicoder L2 gsm8k 起跑。
 
 > 📦 **wake2212（2026-12-20 11:43 · 心跳 · 已归档）**→ 要点：Magicoder SFT ✅DONE→L2 gsm8k 起跑；MetaMath+Magicoder 2150/3125。
 
