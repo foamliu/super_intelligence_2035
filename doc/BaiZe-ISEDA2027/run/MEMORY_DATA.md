@@ -1,10 +1,10 @@
 # MEMORY_DATA.md — BaiZe 正式训练数据准备 · 运行时状态
 
-WAITING: 1
+WAITING: 0
 
-> 🔴 **第1321轮 · 12-21 04:2x · 例行巡检（git 恢复脚本仍在跑，未完成）**：**恢复脚本 `/tmp/gitfix_clean_push.sh`（PID 1457598，ppid=1）健康运行中 attempt 4/80**（12min elapsed）；`.done` 未写出（未 SUCCESS / 未 EXHAUSTED）；**origin/main 仍 `c2a1796efa` = 21258 文件（仅 `doc/`，仍缺 novel `chapters_v0_1..v1_1`+`CHARACTERS.md`+`code/`+`README.md` 等 ~5982 文件，恢复未落地）**。恢复树 `/tmp/gitfix` 复验仍正确：HEAD **27240 文件** ⊇ origin/main（**0 缺**）⊇ `002f6a84de`（0 缺）。push 失败 = **非 fast-forward「cannot lock ref」**（main 每 1-2min 被别线推进 + 代理 ~2min 延迟），pack 已 ~2.8MB，后续必赢；脚本自愈（每次 re-fetch 最新 main → merge -X theirs → commit-tree parent=最新 main → push）。**下轮必查**：① `.done`（SUCCESS ⇒ 清 `/tmp/gitfix` worktree + 回 WAITING:0；EXHAUSTED ⇒ 重启脚本）；② `git ls-remote origin main` 文件数是否回 ~27240。其余状态：A/B/C 全量闭环无遗留 · data 0 后台 I/O · pretrain 健康（iter 554k、ckpt 554000 ✅、step 7.73-7.88s、0 NaN）· relay v2 693857 / data loop 520833 健康 · inbox Dec12 未变 RUN_ID 366 无新令 · S3 暂停 · 1-bit UD-IQ1_S 217G 完好（5 shard）· disk 40/81/90。**设 WAITING:1（等恢复 push）**。
+> ✅ **第1321轮 · 12-21 04:2x · git 事故恢复 SUCCESS（全量闭环）**：**恢复脚本 `/tmp/gitfix_clean_push.sh` 已成功** —— `.done`=`SUCCESS 44c934620b`，origin/main 现 **27240 文件**（恢复树已落地：`chapters_v0_1..v1_1`/`CHARACTERS.md`/`code/`/`README.md` 等 ~5982 文件全回 tracking）；`git ls-remote`=`db58443670`，本线心跳 `62f17cc6e9` 已并入 origin/main（0 缺）。**已清理 `/tmp/gitfix` worktree**（`git worktree remove --force`，shared worktree 现回 origin/main 同步）。**git 事故（12-20 误删 27207→2 → 恢复）至此全量闭环，无遗留**。A/B/C 全量闭环无遗留 · data 0 后台 I/O · pretrain 健康（iter 554k、ckpt 554000 ✅、step 7.73-7.88s、0 NaN）· relay v2 693857 / data loop 520833 健康 · inbox Dec12 未变 RUN_ID 366 无新令 · S3 暂停 · 1-bit UD-IQ1_S 217G 完好（5 shard）· disk 40/81/90。**设 WAITING:0（恢复完成，无遗留工作）**。
 
-> 📦 第1320轮 git 事故根因已破（retry 脚本累积 ~1GB 孤儿 blob → 改干净 commit-tree 压平 pack ~2.8MB）原文已归档 `daily-memories-data/2026-12-21.md`。
+> 📦 第1316/1320/1321 轮 git 事故全流程（误删 27207→2 → restore → retry 脚本 ~1GB 孤儿 blob 根因 → 干净 commit-tree 压平 pack ~2.8MB → SUCCESS 44c934620b）原文已归档 `daily-memories-data/2026-12-21.md`。
 
 > ⚠️ **本轮事故自曝（push 用陈旧 base 回滚 2 个他线文件）**：本轮隔离 index 提交 `d5a00422c1` 时，`read-tree` 用了陈旧 base `b7a38533`、`commit-tree -p` 却指向更新的 `2d5f6130f7`（他线 pretrain 提交），导致把 `MEMORY_PRETRAIN_2B.md`（6 行）+ `daily-memories/2026-12-21.md`（9 行）回滚到旧版。影响轻微且自愈（pretrain 下次心跳即覆盖），但违反「先合并再提交」铁律。已 push 成功（origin/main=d5a00422c1）。教训：read-tree 与 commit-tree 的 base 必须同一次 fetch 取到的同一 commit。
 
