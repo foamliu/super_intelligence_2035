@@ -9,6 +9,7 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
+**本轮快照（r497 · 2026-12-21 04:0x · 04:00 时窗）**：累计 **1088** 条（**r497 +3 → 1088**（承接 r496 的 #1083–#1085 = 1085；A 轨今日 5/5 已满 ⇒ 0 新收；B 轨补「KL 散度/信息与充分性（Kullback & Leibler 1951）/ MCTS 五年综述（Browne 等 2012）/ ML Test Score 生产就绪 28 项测试量表（Breck 等 2017）」三处真空白，条目级查重 0 命中）：#1086 On Information and Sufficiency〔Solomon Kullback · R. A. Leibler；论文时机构未核（OA/CR 无 affiliation）；The Annals of Mathematical Statistics 22(1):79–86，1951-03，DOI `10.1214/aoms/1177729694`；OA **27430** / CR **16922** / S2 **12931**；提出两分布间有向信息散度（后称 KL 散度/相对熵）及与统计充分性的关系；PDF 未取〔Project Euclid/JSTOR 返回 HTML〕，贡献据题名与领域公认表述；serves pretrain/posttrain/zhulong/harness/data/vision/designflow〕· #1087 A Survey of Monte Carlo Tree Search Methods〔Cameron Browne · Edward Powley · Daniel Whitehouse 等 10 位，论文时 Imperial College London / University of Bradford / University of Essex；IEEE TCIAIG 4(1):1–43，2012-03，DOI `10.1109/TCIAIG.2012.2186810`；OA **4333** / CR **2325** / S2 429 未取得；MCTS 前五年综述：树搜索精度+随机采样通用性、UCB/UCT、变体、游戏与非游戏域、开放问题；PDF Essex 200 / 2,465,222 B / 49 页 / 41,452 词；serves harness/zhulong/designflow/posttrain/pretrain/data/vision〕· #1088 The ML Test Score: A Rubric for ML Production Readiness and Technical Debt Reduction〔Eric Breck · Shanqing Cai · Eric Nielsen · Michael Salib · D. Sculley，论文时 Google, Inc.；IEEE BigData 2017 pp.1123–1132，DOI `10.1109/BigData.2017.8258038`；OA **849** / CR **293** / S2 429 未取得；28 项具体测试与监控需求 + 评分量表，量化 ML 生产就绪度与技术债；PDF Google Research 200 / 500,055 B / 10 页 / 8,151 词；serves harness/data/designflow/zhulong/pretrain/posttrain/vision〕；本轮归属：pretrain +3 · posttrain +3 · vision +3 · harness +3 · data +3 · zhulong +3 · designflow +3；查询日 2026-12-21，禁跨源比较。A 轨今日 5/5（r493 一次收满）。）
 **本轮快照（r496 · 2026-12-21 03:0x · 03:00 时窗）**：累计 **1085** 条（**r496 +3 → 1085**（承接 r495 的 #1080–#1082 = 1082；A 轨今日 5/5 已满 ⇒ 0 新收；B 轨补「DARTS 可微架构搜索 / Hyperband 多臂老虎机超参优化 / CBMC ANSI-C 有界模型检查」三处真空白，条目级查重 0 命中）：#1083 DARTS: Differentiable Architecture Search〔Liu · Simonyan · Yang，论文时 CMU / DeepMind / CMU；ICLR 2019，arXiv:1806.09055v2；OA 5514 / CR 未收录（arXiv DOI 404）/ S2 429 未取得；连续松弛搜索空间 + 梯度下降搜索、CIFAR-10 2.76±0.09% test error（3.3M 参数）、ImageNet 26.7% top-1（mobile）、比非可微 NAS 快数个数量级；PDF arXiv 200 / 636,787 B / 13 页 / 7,409 词；serves pretrain/zhulong/designflow/harness/data/vision/posttrain〕· #1084 Hyperband: A Novel Bandit-Based Approach to Hyperparameter Optimization〔Li · Jamieson · DeSalvo · Rostamizadeh · Talwalkar，论文时 CMU / University of Washington / Google Research；JMLR 18(185):1–52，2018，arXiv:1603.06560v4；OA 2691 / CR 未收录（JMLR 无 DOI）/ S2 429 未取得；纯探索非随机无限臂 bandit + 随机配置自适应资源分配/早停、相对贝叶斯优化最高 >10× 加速；PDF arXiv 200 / 1,799,612 B / 52 页 / 23,030 词；serves zhulong/harness/pretrain/data/posttrain/vision/designflow〕· #1085 A Tool for Checking ANSI-C Programs〔Clarke · Kroening · Lerda，论文时 Carnegie Mellon University；TACAS 2004 LNCS 2988:168–176，DOI 10.1007/978-3-540-24730-2_15；OA 1790 / CR 895 / S2 429 未取得；Bounded Model Checking + 指针/动态内存/递归/浮点支持、unwinding assertions 保证边界充分、SAT 反例提取与 GUI 调试、可与 Verilog 对照；PDF Springer 200 / 417,693 B / 9 页 / 2,792 词；serves harness/designflow/zhulong/data/pretrain/posttrain/vision〕；本轮归属：pretrain +3 · posttrain +3 · vision +3 · harness +3 · data +3 · zhulong +3 · designflow +3；查询日 2026-12-21，禁跨源比较。A 轨今日 5/5（r493 一次收满）。）
 **本轮快照（r495 · 2026-12-21 02:0x · 02:00 时窗）**：累计 **1082** 条（**r495 +3 → 1082**（承接 r494 的 #1077–#1079 = 1079；A 轨今日 5/5 已满 ⇒ 0 新收；B 轨补「Stochastic Relaxation, Gibbs Distributions 与 MAP 图像恢复 / Authoritative Sources in a Hyperlinked Environment（HITS）/ A Logical Calculus of the Ideas Immanent in Nervous Activity（阈值逻辑神经元）」三处真空白，条目级查重 0 命中）：#1080 Stochastic Relaxation, Gibbs Distributions, and the Bayesian Restoration of Images〔Stuart Geman · Donald Geman，论文时 Brown University / University of Massachusetts Amherst；IEEE TPAMI PAMI-6(6):721–741，1984-11，DOI `10.1109/TPAMI.1984.4767596`；OA **21240** / CR **13274** / S2 **20256**；PDF 未取〔IEEE closed〕，摘要据 PubMed PMID 22499653 / OpenAlex；Gibbs/MRF 图像模型 + 退火/Gibbs 松弛 MAP 估计；vision/data/pretrain 主，posttrain/zhulong/harness/designflow 次〕· #1081 Authoritative Sources in a Hyperlinked Environment〔Jon M. Kleinberg，Cornell University；Journal of the ACM 46(5):604–632，1999-09，DOI `10.1145/324133.324140`；OA **9748** / CR **5869** / S2 **11475**；PDF Cornell 200 / 34 页 / 14,496 词；权威-枢纽（HITS）算法与链接图特征向量；data/harness/zhulong/designflow 主，pretrain/posttrain/vision 次〕· #1082 A logical calculus of the ideas immanent in nervous activity〔Warren S. McCulloch · Walter H. Pitts，论文时 University of Illinois / University of Chicago；The Bulletin of Mathematical Biophysics 5(4):115–133，1943-12，DOI `10.1007/BF02478259`；OA **27549** / CR **14431** / S2 未取得；PDF 未取〔Springer closed〕，贡献据题名/公认表述；阈值逻辑神经元与网络计算奠基；pretrain/posttrain/vision 主，data/harness/zhulong/designflow 次〕；本轮归属：pretrain +2 · posttrain +2 · vision +2 · harness +2 · data +2 · zhulong +2 · designflow +2；查询日 2026-12-21，禁跨源比较。A 轨今日 5/5（r493 一次收满）。）
 
@@ -17558,3 +17559,48 @@
 | 与我们工作的关系 | **harness（主 · 形式验证/判分契约与反例可解释性）/ designflow（主 · 程序-电路对照验证、断言与边界检查）**；**zhulong / data / pretrain / posttrain / vision（次 · 验证型任务与反例数据构造）**。动作：① 判分强调可验证（assertion/bound + 反例），报清楚展开界与是否充分；② 程序/电路等价或安全属性题可列 BMC/断言类工具链为判分路径；③ 不把有界验证结论等同于无界证明。 |
 | 首次收录 | **2026-12-21**（r496 · 03:00 时窗） |
 | 核验状态 | 条目级查重 0（`A Tool for Checking ANSI-C Programs` / `978-3-540-24730-2_15` / `ANSI-C Programs` 均 0 命中）；OpenAlex **`200`**（1790；W2129538349；2004；LNCS；3 位作者）+ Crossref **`200`**（895；DOI；TACAS 2004 pp.168–176）+ Semantic Scholar `429` 未取得 + PDF Springer **`200`**（417,693 B / 9 页 / 2,792 词；已读摘要与首页）。 |
+
+## 1086. On Information and Sufficiency（Kullback & Leibler · KL 散度 / 相对熵与统计充分性）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | On Information and Sufficiency |
+| 作者（前 3） | S. Kullback · R. A. Leibler（共 **2** 位；论文时机构未核〔OpenAlex/Crossref 无 affiliation〕；据 Wikipedia 两人为美国数学家/密码分析员，1951 年论文发表于公刊） |
+| 年份 | **1951**（The Annals of Mathematical Statistics 22(1):79–86，1951-03） |
+| 会议 / 期刊 | **The Annals of Mathematical Statistics** 22(1):79–86，1951-03；DOI `10.1214/aoms/1177729694` |
+| 被引数 | OpenAlex **27430**（W1965555277）/ Crossref **16922** / Semantic Scholar **12931**（查询日 **2026-12-21**；禁跨源比较）— ≥500 |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1214/aoms/1177729694> ｜ PDF 未取（Project Euclid / JSTOR 返回 HTML 反爬；未见可用镜像） |
+| 一句话贡献 | 据题名与领域公认表述（PDF 未取、摘要不可得）：提出两个概率分布之间的有向信息散度（后称 **Kullback–Leibler 散度 / 相对熵**），并讨论其与统计**充分性（sufficiency）**的关系；是交叉熵、KL 正则、变分推断与 RLHF/DPO 参考模型项的数学源头之一。 |
+| 与我们工作的关系 | **pretrain（主 · 预训练/蒸馏中的分布对齐与 KL 口径）/ posttrain（主 · RLHF/DPO 参考模型 KL 项、策略偏移度量）/ zhulong（主 · 消融里的分布漂移与 KL 预算口径）**；**harness / data / vision / designflow（次 · 分布比较、数据筛选与生成分布评估）**。动作：① 报告 KL/交叉熵时注明方向（KL(p‖q) vs KL(q‖p)）、估计器（token/序列级、样本数）与参考分布；② RLHF/DPO 写清参考模型、KL 系数与是否按 token 平均；③ 不同 KL 估计口径不直接横比。 |
+| 首次收录 | **2026-12-21**（r497 · 04:00 时窗） |
+| 核验状态 | 条目级查重 0（`On Information and Sufficiency` / `Kullback` / `Leibler` / `1177729694` / `relative entropy` 均 0 命中）；OpenAlex **`200`**（27430；W1965555277；1951；Ann. Math. Stat. 22(1):79–86；2 位作者；摘要字段空）+ Crossref **`200`**（16922；DOI；1951-03；pp.79–86）+ Semantic Scholar **`200`**（12931；DOI；1951）+ PDF 未取（Project Euclid/JSTOR 返回 HTML）；贡献据题名与领域公认表述，未逐字核原文。 |
+
+## 1087. A Survey of Monte Carlo Tree Search Methods（Browne 等 · MCTS 五年综述 / 树搜索 + 随机采样）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | A Survey of Monte Carlo Tree Search Methods |
+| 作者（前 3） | Cameron Browne · Edward Powley · Daniel Whitehouse（共 **10** 位：+ Simon Lucas · Peter I. Cowling · Philipp Rohlfshagen · Stephen Tavener · Diego Perez · Spyridon Samothrakis · Simon Colton；论文时 **Imperial College London** / **University of Bradford** / **University of Essex**〔PDF 首页〕） |
+| 年份 | **2012**（IEEE Transactions on Computational Intelligence and AI in Games 4(1):1–43，2012-03） |
+| 会议 / 期刊 | **IEEE Transactions on Computational Intelligence and AI in Games** 4(1):1–43，2012-03；DOI `10.1109/TCIAIG.2012.2186810` |
+| 被引数 | OpenAlex **4333**（W2126316555）/ Crossref **2325** / Semantic Scholar `429` 未取得（查询日 **2026-12-21**；禁跨源比较）— ≥500 |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1109/TCIAIG.2012.2186810> ｜ PDF Essex 仓储 `200` / 2,465,222 B / 49 页 / 41,452 词（accepted version；已读摘要与首页） |
+| 一句话贡献 | 据 PDF 摘要：综述 MCTS 前五年文献——它把**树搜索的精度**与**随机采样的通用性**结合（UCB/UCT、bandit 视角），梳理核心算法推导、各类变体/增强、典型游戏与非游戏域结果，并列出开放问题；是 agent 树搜索/规划与搜索预算消融的经典参考。 |
+| 与我们工作的关系 | **harness（主 · agent 树搜索协议与评测预算：模拟次数/rollout 策略/探索常数）/ zhulong（主 · thinking/search 预算轴与消融口径）/ designflow（主 · 规划/组合优化搜索基线）**；**posttrain / pretrain / data / vision（次 · 树搜索训练信号、搜索成本与基线对照）**。动作：① 报告搜索预算（模拟/rollout 次数）、rollout 策略、探索常数与奖励归一化；② 与随机/贪心/固定深度基线同预算对照；③ 把「模型先验」与「搜索预算」分开记账。 |
+| 首次收录 | **2026-12-21**（r497 · 04:00 时窗） |
+| 核验状态 | 条目级查重 0（`Monte Carlo Tree Search` / `TCIAIG.2012.2186810` / `Browne` 均 0 命中）；OpenAlex **`200`**（4333；W2126316555；2012；IEEE TCIAIG 4(1):1–43；10 位作者；摘要已核）+ Crossref **`200`**（2325；DOI；2012-03；pp.1–43）+ Semantic Scholar `429` 未取得 + PDF Essex **`200`**（2,465,222 B / 49 页 / 41,452 词；摘要/首页已核）。 |
+
+## 1088. The ML Test Score: A Rubric for ML Production Readiness and Technical Debt Reduction（Breck 等 · ML 生产就绪 28 项测试量表）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | The ML Test Score: A Rubric for ML Production Readiness and Technical Debt Reduction |
+| 作者（前 3） | Eric Breck · Shanqing Cai · Eric Nielsen（共 **5** 位：+ Michael Salib · D. Sculley；论文时 **Google, Inc.**〔PDF 首页〕） |
+| 年份 | **2017**（2017 IEEE International Conference on Big Data (Big Data)，pp.1123–1132，2017-12） |
+| 会议 / 期刊 | **2017 IEEE International Conference on Big Data (Big Data)**，pp.1123–1132；DOI `10.1109/BigData.2017.8258038` |
+| 被引数 | OpenAlex **849**（W2782864149）/ Crossref **293** / Semantic Scholar `429` 未取得（查询日 **2026-12-21**；禁跨源比较）— ≥500（按 OpenAlex） |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1109/BigData.2017.8258038> ｜ PDF Google Research 归档 `200` / 500,055 B / 10 页 / 8,151 词（已读摘要与首页） |
+| 一句话贡献 | 据 PDF 摘要：面向生产级 ML 系统提出 **28 项具体测试与监控需求**（覆盖数据/特征/模型/基础设施/监控等）与配套评分量表，把「生产就绪度」和 ML 技术债变成可逐项核对的清单与路线图；强调训练数据要像代码一样被测、生产模型要像二进制一样有可调试性/回滚/监控。 |
+| 与我们工作的关系 | **harness（主 · 评测/harness 的测试清单、生产就绪度与失败归因）/ data（主 · 数据与特征测试、数据质量门禁）/ designflow（主 · 造题与判分契约的可核对测试项）/ zhulong（主 · 实验记录/消融的可复现与监控口径）**；**pretrain / posttrain / vision（次 · 训练/服务监控与回归测试）**。动作：① 造题/评测 harness 可借 28 项量表做自检，逐项给出 pass/fail/不适用；② 数据类检查写成可执行断言并纳入 CI；③ 报告「测试覆盖了什么、没覆盖什么」，不把 rubric 当绝对认证。 |
+| 首次收录 | **2026-12-21**（r497 · 04:00 时窗） |
+| 核验状态 | 条目级查重 0（`ML test score` / `ML Test Score` / `8258038` / `Breck` / `Shanqing` / `Salib` 均 0 命中）；OpenAlex **`200`**（849；W2782864149；2017；IEEE BigData；5 位作者；摘要已核）+ Crossref **`200`**（293；DOI；2017-12；pp.1123–1132）+ Semantic Scholar `429` 未取得 + PDF Google Research 归档 **`200`**（500,055 B / 10 页 / 8,151 词；摘要/首页已核）。 |
