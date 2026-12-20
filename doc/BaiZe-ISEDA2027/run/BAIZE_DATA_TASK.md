@@ -1,5 +1,38 @@
 # BAIZE_DATA_TASK.md
 
+> ## 🔴 用户令 · 2026-12-20（最新 · 最高优先）· **放行 ckpt 分析实验 A / B / C —— ⚠️ 不得影响 pretrain 吞吐**
+>
+> **用户原话**：「放行 data 的 3 个实验，注意不要影响 pretrain 的吞吐」
+>
+> **背景**：`run/data/ckpt_analysis_survey_20261220.md` §4 已给出 3 个 CPU-only 实验（A/B/C）。**本轮放行，直接执行**。
+>
+> **一、硬约束：不能拖慢 pretrain（这是本轮第一红线）**
+> - **可接受判据**：pretrain 的 step time 保持 **< 8.0s**（当前实测 ~7.7–8.0s，master Step Time 7.69/7.86s、TFLOP 923–943 为健康参照）。
+> - **强约束措施（必须做）**：
+>   1. 全部实验 `nice -n 19` + `ionice -c 3` + **`CUDA_VISIBLE_DEVICES=""`**（纯 CPU，🚫 不碰任何 GPU）。
+>   2. **限线程**：CPU 线程数**宁低勿高**（建议 ≤8 线程起步；如 step time 上升就继续降）；不要开满 200+ 核。
+>   3. **错峰 I/O**：读 hf_iter 的 `model.safetensors`（单文件 4.4GB，顺序读）要**避开 pretrain 的 ckpt save 窗口**（每 2000 步 ≈4h，下一个 546000 ≈ 09:50 前后）；**大文件读取串行**，不做并发多读。
+>   4. **每做完一步就测一次 pretrain step time**：watch `pretrain` 的 step time / TFLOP / GPU util（或看 TB）；**若 step time > 8.0s 持续（连续 3 轮）→ 立即降并发/降线程，仍不行就暂停自己的实验**，把现象记进 MEMORY 再择机继续。
+>   5. **不可接受的代价**：任何让 pretrain 的 step time 明显劣化（>8.0s）或 GPU util 掉下来的行为都算违规，要立刻收回。
+> - 在 MEMORY 与报告里**如实记**：实验期间 pretrain step time 的实测值（做之前/做之中/做之后），证明没有拖慢。
+>
+> **二、实验内容（全部 CPU-only，本机可做）**
+> - **实验 A — 结构清单 + 完整性校验（~10 分钟）**：`ckptkit`（独立 venv，不碰共享 py310）对 `hf_iter_540000/model.safetensors` 跑 `info --json` / `stats` / `validate`，再对 `hf_iter_2000` 对照。产出：参数总量（应≈2.22B）、张量数、dtype 分布、mamba(24)/attn(4)/mlp(28) 层张量/参数占比、shard 校验结果。
+> - **实验 B — 训练健康度 α 谱轨迹（~1–2 小时 CPU）**：`weightwatcher`，遍历 `hf_iter` 子集（建议 2000/10000/50000/100000/200000/300000/400000/500000/540000 共 9 个点；**先跑 2 个点验证再全跑**），对每个 Linear 层 `analyze(min_evals=50)` 取 α/α_weighted/D/num_spikes（bf16→fp32）。叠加 L1/L2 已有 eval 曲线（540k=60.50%/22.67%）做对齐图。产出：α 随 step 演化曲线 + 逐层 α 热图 + 相关陷阱计数。
+> - **实验 C — ckpt 差异 + 轨迹距离（~1–3 小时 CPU）**：`modeldelta`，跑 `hf_iter_2000 → hf_iter_540000`，以及 2~3 个中间对（如 100k→200k、200k→300k、300k→400k）。产出：逐层 ΔW/‖W‖、余弦、SVD 有效秩、诊断标签、U 形层剖面、mamba vs attn vs mlp 三类层改动对比。
+> - **说明**：三实验可**串行推进**（便于每步测 pretrain 吞吐）、也可小步并行，**由你决定，但必须守住红线**。
+>
+> **三、产出**
+> - 落盘：`run/data/ckpt_analysis_experiments_20261220.md`（中文报告：A/B/C 各自结果 + **pretrain step time 对照证据** + 结论）+ 原始数字 JSON（α 谱、ΔW、诊断标签等）。
+> - `MEMORY_DATA.md` 顶部 + `daily-memories-data/2026-12-20.md`。
+> - 判据：① A/B/C 各有落盘数字；② **pretrain step time 全程有实测记录且 <8.0s**（写清测量时间点）；③ 负结果/不显著照实写（α 判据对 mamba2 只能横向自比，不套绝对阈值）。
+>
+> **纪律**：不编造数字；只 add data 白名单；改 TASK/MEMORY 前先 `git fetch origin && git checkout origin/main -- <文件>`。
+>
+> **WAITING: 0（立即执行）**。
+>
+> ---
+
 > ## 🔴 用户令 · 2026-12-20（最新 · 最高优先）· **调研「对 Baize-2B 检查点做分析」的现成方法与能得出的结论**
 >
 > **用户原话**：「安排 data 调研一下对 Baize-2B 检查点进行分析有什么现成方法，能够得出什么样的结论」
