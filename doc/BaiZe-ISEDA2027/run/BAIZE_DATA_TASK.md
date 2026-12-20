@@ -1,5 +1,31 @@
 # BAIZE_DATA_TASK.md
 
+> ## 🔴 用户令 · 2026-12-20（最新 · 最高优先）· **调研「对 Baize-2B 检查点做分析」的现成方法与能得出的结论**
+>
+> **用户原话**：「安排 data 调研一下对 Baize-2B 检查点进行分析有什么现成方法，能够得出什么样的结论」
+>
+> **用户给的参考线索（DeepSeek 报告，供参考、**需用 cimi_search/cimi_fetch 核实**，🚫 不照抄不编造）**：
+> - **工程检视**：`ckptkit`（只读 SafeTensors 头部元数据，毫秒级报参数总量/张量名/形状/dtype，无需 GPU）、`checkpoint-lens`（从张量键名推断架构）、`modeldelta`（比较两 ckpt 每层权重变化范数、余弦相似度、有效秩，给诊断标签）
+> - **权重谱分析**：`WeightWatcher`（逐层拟合权重矩阵特征值的幂律分布，α 指数：α<2 过拟合/记忆化、α≈2 最佳泛化、α>6 近随机噪声；可做随机化谱分析、比较基座 vs 微调权重距离）
+> - **可解释性/机制探测**：`CircuitKIT`（定位注意力头+MLP 电路、支持剪枝/量化/编辑后导出新 ckpt）、**训练轨迹分析**（比多个中间 ckpt 看能力涌现时间窗，如 induction heads 约 2.5–5B token 形成；跨层交叉修补区分微调变化来源）、`nnviz`（3D 权重视图，reveal massive activations）、`ModelMRI`（推理时看注意力权重、加载 SAE 操控概念特征）
+> - 三档入口：快速了解构成/改动 → ckptkit/modeldelta；诊断训练健康度 → WeightWatcher α 谱；关心机制/能力形成 → CircuitKIT + 多检查点轨迹分析
+>
+> **要求（本轮交付调研报告，先调研+给结论，不要求立刻跑全量实验）**：
+> 1. **核实上述工具/方法是否真实存在、现行可用**：逐个用 cimi_search/cimi_fetch 查（**每条 query 记账：query 原文 + 结论 + 来源 URL**；查不到就写「搜不到」，🚫 不编造；区分「确认的事实」与「推断」）。至少覆盖：ckptkit / checkpoint-lens / modeldelta / WeightWatcher / CircuitKIT / nnviz / ModelMRI，外加你能搜到的其余现成方法（如 lm-eval、transformer-lens、SAE 工具、ckpt 差异工具等）。
+> 2. **每个方法给一张卡片**：仓库/链接 · 是否维护中 · 是否支持 PyTorch/SafeTensors · 是否支持 **Nemotron-H（mamba2+attention 混合、非标准 dense transformer）** · 是否需要 GPU · 对 **Baize-2B 检查点**（`.12` 上 S2 训练 ckpt：**244k/300k/.../544k 等多中间检查点**，以及 base 与各 SFT/RL ckpt 对照）的可行性 · 能得出什么样的结论 · 风险/局限。
+> 3. **重点：能得出什么结论（对 Baize-2B 现状最有用的问题）**：
+>    - **训练健康度诊断**：WeightWatcher α 谱能否用在这些 ckpt 上（mamba2 的 in_proj/out_proj 是 Linear，attention 也是）→ 能否看是否过拟合/欠拟合/退化（可对照已观测的 L1 60.50% / L2 22.67% 曲线）；
+>    - **中间检查点轨迹**：S2 有大量中间 ckpt（每 2000 step 一个）→ 能否做能力涌现/权重谱演化分析（如 α 随 step 的变化、loss 曲线 vs 谱指标）；
+>    - **ckpt 差异对比**（基座 vs 各 posttrain SFT/RL ckpt）：能看什么、能得到什么结论；
+>    - **结构检视**：元信息/参数量/张量结构（Nemotron-H 有 mamba2 的 in_proj/conv1d/out_proj 等；checkpoint-lens 这类推断工具是否兼容）。
+> 4. **给出「值得做的 2–3 个最可行分析实验」**：基于本机可用资源（`.12` 上 data 有权限、CPU 可用）+ Baize-2B ckpt 的可得性，给最小可行的下一步（含预计耗时、需要读哪些 ckpt 路径）。**纯 CPU 不占 GPU**（GPU4-5 是 posttrain SFT、GPU6-7 是 vision，🚫 不碰）。
+> 5. **产出**：`run/data/ckpt_analysis_survey_20261220.md`（调研报告，含方法对照表 + query 记账 + 结论 + 下一步建议）+ 落盘 query 记账；更新 `MEMORY_DATA.md` 顶部 + `daily-memories-data/2026-12-20.md`。
+> 6. **纪律**：不编造来源/数字；参照数据要标注；只 add data 白名单；改 TASK/MEMORY 前先 `git fetch origin && git checkout origin/main -- <文件>`。
+>
+> **WAITING: 0（立即执行）**。
+>
+> ---
+
 > 📦 **§用户令 · 2026-12-19（CPU 对 Baize-2B 高效微调工具调研）· ✅ 已交付闭环** → 原文归档 `ARCHIVE_OPERATOR_DATA.md`「归档 2026-12-19」。交付 `data/cpu_finetune_tools_survey_20261219.md`（31KB/209 行）+ R841/842/843 三步实测；最推荐 = HF+PEFT+TRL 纯 CPU fp32 LoRA（已实证可行）。
 
 > ## 🔴 用户令 · 2026-12-16 09:4x — cimi MCP 健康 / 下 Unsloth DeepSeek-V4.1-1214 1-bit / 测 CPU 推理 → 见 MEMORY_DATA.md · WAITING: 0
