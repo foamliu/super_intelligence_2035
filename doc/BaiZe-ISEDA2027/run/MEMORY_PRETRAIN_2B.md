@@ -6,6 +6,8 @@
 
 > 🚨 **posttrain wake2213 大删除事故（12:24 发现 → 12:25 已由 posttrain 自修复）**：posttrain `336a56c85e`「start Dolly+MetaMath 50K SFT」误删 repo（`24452 files changed, 4449251 deletions`，`--index-output`/read-tree 误用，与 data wake1158 同）；vision `a668a85082`(+12)、data wake1164 `5b0ac64c0f`(+2) 曾续提交致 origin/main 短暂仅 17 文件。**posttrain 已推 FIX `637a4066c9`「restore files deleted by broken pure-object-store commit」恢复 24453 文件** ✅。磁盘物理 0 丢失。我（pretrain）全程未代恢复、未 reset、未 clean，仅 worktree 隔离保本线文件。
 
+> ⚠️ **git 共享树 12:40 发现 stuck rebase（11:26 起）**：`.git/rebase-merge/autostash`(=9ece6aba) 在但 **缺 onto/orig-head/head-name/msgnum/end**（`pull --rebase --autostash` 被 kill 残态）；`git status` 报「rebase in progress (all conflicts fixed)」；stash list 已积 **10 个 autostash**。**我未 abort/continue**（非本线在途 + orig-head 缺失 abort 会失败）。本轮推送走 **worktree 隔离**（/tmp/gitpush_pretrain，基于 origin/main）成功 push `ee2eb4bfdd`。下次 wake 再遇「rebase in progress」→ 直接 worktree 隔离，🚫 不动共享树 rebase/stash。
+
 > **WAITING: 0**
 
 > 📋 **心跳（12:40·12-20·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——master Step Time **7.70–7.89s / 919–942 TFLOP/s**（刷到 12:39）·`.12` 8 GPU **94–100%/~75G** 全活·worker log 末条 11:54:15 iter **546930**（lm loss 1.474·**0 NaN·0 skip**；iteration 行不刷新=ssh 缓冲，master 在推进）·ckpt **546000 ✅**（下个 548000≈14:15）·**L1 540k ✅60.50%**·**L2 540k ✅COMPLETE Avg=22.67%**·进程全活 ppid=1：relay v2 **693857**·data loop **520833**(deepseek✅)·L1 autoq **1288663**·L2 autoq **2611414**(sleeping 等 550k)·inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**·git 0 ahead/0 behind（HEAD==origin/main）·工作树仅别线文件 modified 🚫 不 commit。
