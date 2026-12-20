@@ -3,342 +3,336 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>新评测集调研报告 — Terminal Bench 4.1 / TB-Science 0.1 / OSWorld V2.1 / DeepSWE</title>
+<title>新评测集调研报告 — Terminal-Bench 4.1 / TB-Science 0.1 / OSWorld V2.1 / DeepSWE</title>
 <style>
-  body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; max-width: 1100px; margin: 0 auto; padding: 20px; background: #f8f9fa; color: #1a1a2e; line-height: 1.7; }
-  h1 { color: #16213e; border-bottom: 3px solid #0f3460; padding-bottom: 10px; font-size: 1.5em; }
-  h2 { color: #0f3460; margin-top: 32px; border-left: 4px solid #e94560; padding-left: 10px; font-size: 1.2em; }
-  h3 { color: #533483; margin-top: 24px; font-size: 1.05em; }
-  table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 0.88em; background: #fff; }
-  th, td { border: 1px solid #ddd; padding: 8px 10px; text-align: left; }
-  th { background: #0f3460; color: #fff; font-weight: 600; }
-  tr:nth-child(even) { background: #f0f4ff; }
-  .card { background: #fff; border-radius: 8px; padding: 16px 20px; margin: 12px 0; box-shadow: 0 2px 4px rgba(0,0,0,0.08); border-left: 4px solid #0f3460; }
-  .ok { border-left-color: #27ae60; }
-  .warn { border-left-color: #f39c12; }
-  .blocked { border-left-color: #e74c3c; }
-  .tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 0.8em; font-weight: 600; margin: 0 2px; }
-  .tag-ok { background: #d4edda; color: #155724; }
-  .tag-warn { background: #fff3cd; color: #856404; }
-  .tag-blocked { background: #f8d7da; color: #721c24; }
-  code { background: #eef; padding: 1px 4px; border-radius: 3px; font-size: 0.9em; }
-  pre { background: #1e1e2e; color: #cdd6f4; padding: 12px; border-radius: 6px; overflow-x: auto; font-size: 0.82em; }
-  .small { font-size: 0.82em; color: #666; }
-  .eta-table td { font-size: 0.85em; }
-  .eta-fast { color: #27ae60; }
-  .eta-slow { color: #e74c3c; }
+  body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; max-width: 1280px; margin: 0 auto; padding: 24px; background: #f7f8fa; color: #1a1a2e; line-height: 1.65; }
+  h1 { color: #0d47a1; border-bottom: 3px solid #0d47a1; padding-bottom: 10px; font-size: 1.5em; }
+  h2 { color: #1565c0; margin-top: 32px; border-left: 5px solid #1565c0; padding-left: 12px; font-size: 1.25em; }
+  h3 { color: #2e7d32; margin-top: 24px; font-size: 1.1em; }
+  table { border-collapse: collapse; width: 100%; margin: 14px 0; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,0.08); font-size: 0.92em; }
+  th, td { border: 1px solid #ddd; padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #e3f2fd; color: #0d47a1; font-weight: 600; }
+  tr:nth-child(even) { background: #f5f5f5; }
+  .card { background: #fff; border-radius: 8px; padding: 16px 20px; margin: 14px 0; box-shadow: 0 1px 4px rgba(0,0,0,0.08); border-left: 4px solid #1565c0; }
+  .card.warn { border-left-color: #f57c00; }
+  .card.blocked { border-left-color: #c62828; }
+  .card.ok { border-left-color: #2e7d32; }
+  .badge { display: inline-block; padding: 2px 10px; border-radius: 12px; font-size: 0.82em; font-weight: 600; }
+  .badge-ok { background: #c8e6c9; color: #1b5e20; }
+  .badge-warn { background: #fff3e0; color: #e65100; }
+  .badge-blocked { background: #ffcdd2; color: #b71c1c; }
+  code { background: #eceff1; padding: 2px 6px; border-radius: 4px; font-size: 0.88em; color: #c62828; }
+  pre { background: #263238; color: #eceff1; padding: 12px 16px; border-radius: 6px; overflow-x: auto; font-size: 0.85em; line-height: 1.5; }
+  .note { background: #fffde7; border-left: 3px solid #fbc02d; padding: 8px 14px; margin: 10px 0; font-size: 0.92em; }
+  .src { font-size: 0.82em; color: #666; margin-top: 2px; }
+  .meta { color: #666; font-size: 0.88em; margin-bottom: 16px; }
+  .summary-box { background: linear-gradient(135deg, #e3f2fd, #f3e5f5); padding: 18px 24px; border-radius: 8px; margin: 16px 0; }
+  .pill { display: inline-block; margin: 2px 6px 2px 0; padding: 2px 8px; border-radius: 4px; background: #e0e0e0; font-size: 0.82em; }
 </style>
 </head>
 <body>
 
-<h1>新评测集调研报告 — Terminal Bench 4.1 / TB-Science 0.1 / OSWorld V2.1 / DeepSWE</h1>
-<p class="small">生成时间：2026-12-20 17:10 CST ｜ 作者：vision ｜ 机器：10.252.32.17 ｜ 任务：BAIZE_VISION_TASK 2026-12-20 用户令</p>
-
-<div class="card">
-<b>一句话结论</b>：4 个集中，<b>TB 4.1（CPU-only 63 题）</b>和 <b>TB-Science 0.1（70 题）</b>可在 <code>.17</code> 上适配后跑（需装 Harbor CLI，Docker 已有）；
-<b>DeepSWE（113 题）</b>同样可适配（需装 Pier + mini-swe-agent）；<b>OSWorld V2.1</b> 因 <code>.17</code> 无 <code>/dev/kvm</code> 且 1-bit 模型无 VLM 能力而 <span class="tag tag-blocked">BLOCKED</span>。
-<b>ETA</b>：用 cloud API 时，TB 4.1 / TB-Science / DeepSWE 各约 <b>10 h – 4 天</b>；用本地 1-bit 模型时，TB 4.1 / TB-Science <b>不可行</b>（每题 43M tokens × 650× 减速 = 数百天），仅 DeepSWE 勉强可行（<b>5–15 天</b>，因每题仅 ~106k output tokens）。
+<h1>新评测集调研报告</h1>
+<div class="meta">
+  <strong>vision 线 · 2026-12-20 用户令</strong> · 机器：10.252.32.17<br>
+  调研对象：Terminal-Bench 4.1 / Terminal-Bench-Science 0.1 / OSWorld V2.1 / DeepSWE<br>
+  生成时间：2026-12-20 · 原始数据：<code>reports/new_benchmarks_survey_summary.json</code>
 </div>
 
-<h2>一、四集对照总表</h2>
+<div class="summary-box">
+  <strong>一句话结论：</strong>4 集中 <span class="badge badge-warn">需适配</span> TB 4.1 / TB-Science 0.1 / DeepSWE 可在 <code>.17</code> 上用 cloud API 跑（需装 harbor / pier）；
+  <span class="badge badge-blocked">BLOCKED</span> OSWorld V2.1 因 <code>.17</code> 无 <code>/dev/kvm</code> 无法本地起 Docker VM（需 AWS 或 KVM 主机）。
+  <strong>本地 1-bit 模型对所有 4 集均不实际</strong>（token 消耗巨大，effective ~30 tok/s，数百天级）。
+  <strong>ETA 区间</strong>：TB4.1 cloud ~10–31h · TB-Science cloud ~32–97h（3 trials）· DeepSWE cloud ~2–14h · OSWorld 需 AWS ~10–40h。
+</div>
+
+<h2>1. 四集对照表</h2>
 
 <table>
-<thead>
 <tr>
-  <th>维度</th>
-  <th>Terminal-Bench 4.1</th>
-  <th>Terminal-Bench-Science 0.1</th>
-  <th>OSWorld V2.1</th>
-  <th>DeepSWE</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-  <td><b>版本 / 日期</b></td>
-  <td>v4.1.0 / 2026-11-03</td>
-  <td>0.1 / 2026-08-27</td>
-  <td>osworld-v2.1 / 2026-09-16</td>
-  <td>v1.1 / 2026-05→09</td>
+<th>维度</th>
+<th>Terminal-Bench 4.1</th>
+<th>Terminal-Bench-Science 0.1</th>
+<th>OSWorld V2.1</th>
+<th>DeepSWE</th>
 </tr>
 <tr>
-  <td><b>官方链接</b></td>
-  <td><a href="https://github.com/harbor-framework/terminal-bench">GitHub</a> · <a href="https://www.tbench.ai/news/terminal-bench-4-1">官网</a></td>
-  <td><a href="https://github.com/harbor-framework/terminal-bench-science">GitHub</a> · <a href="https://www.terminal-bench-science.ai/">官网</a></td>
-  <td><a href="https://github.com/xlang-ai/OSWorld-V2">GitHub</a> · <a href="https://osworld-v2.xlang.ai">官网</a></td>
-  <td><a href="https://github.com/datacurve-ai/deep-swe">GitHub</a> · <a href="https://deepswe.datacurve.ai">官网</a></td>
+<td><strong>官方链接</strong></td>
+<td><a href="https://www.tbench.ai/news/terminal-bench-4-1">tbench.ai</a> · <a href="https://github.com/harbor-framework/terminal-bench">GitHub</a></td>
+<td><a href="https://www.terminal-bench-science.ai/">terminal-bench-science.ai</a> · <a href="https://github.com/harbor-framework/terminal-bench-science">GitHub</a></td>
+<td><a href="https://osworld-v2.xlang.ai">osworld-v2.xlang.ai</a> · <a href="https://github.com/xlang-ai/OSWorld-V2">GitHub</a></td>
+<td><a href="https://deepswe.datacurve.ai">deepswe.datacurve.ai</a> · <a href="https://github.com/datacurve-ai/deep-swe">GitHub</a></td>
 </tr>
 <tr>
-  <td><b>题量</b></td>
-  <td>66（Full）+ 63（CPU-only 子集）</td>
-  <td>70</td>
-  <td>108（offline 子集 82）</td>
-  <td>113</td>
+<td><strong>版本号</strong></td>
+<td>v4.1.0（revision 5）</td>
+<td>0.1（dataset v7.0.1, rev 10）</td>
+<td>osworld-v2.1（推荐现行版）</td>
+<td>v1.1</td>
 </tr>
 <tr>
-  <td><b>评测形态</b></td>
-  <td>容器/终端环境（Docker），agent 在终端内完成 SWE 任务</td>
-  <td>容器/终端环境（Harbor），agent 执行科研工作流</td>
-  <td>Ubuntu VM（Docker+KVM 或 AWS），agent 通过截图+鼠标键盘操作 GUI</td>
-  <td>coding agent 在真实开源 repo 中完成长周期工程任务</td>
+<td><strong>发布日期</strong></td>
+<td>2026-11-03</td>
+<td>2026-08-27</td>
+<td>2026-09-16</td>
+<td>2026-05（v1.1 更新 2026-09）</td>
 </tr>
 <tr>
-  <td><b>判分方式</b></td>
-  <td>task-specific verifier（reward hack resistant，4.1 新增 RewardKit Worker）；pass/fail</td>
-  <td>task-specific verifier，reproducible tests，pass@1 over 3 trials</td>
-  <td>execution-based，比对最终文件/UI/网站状态；partial-credit + binary</td>
-  <td>hand-written behavioral verifier（查行为不查实现）；separate verifier container</td>
+<td><strong>题量</strong></td>
+<td><strong>66</strong>（同 4.0；另有 CPU-only 子集 63 题）</td>
+<td><strong>70</strong>（生命19 / 物理17 / 数学17 / 地球8 / 工程9）</td>
+<td><strong>108</strong>（offline subset 82 题）</td>
+<td><strong>113</strong>（跨 91 个开源 repo）</td>
 </tr>
 <tr>
-  <td><b>环境依赖</b></td>
-  <td>Docker + Harbor CLI + Python</td>
-  <td>Docker / Modal + Harbor CLI + Python ≥3.12 + uv</td>
-  <td>Docker（<b>需 KVM</b>）或 AWS + HF gated dataset + 自托管 web/GitLab</td>
-  <td>Docker + Pier (datacurve-pier) + mini-swe-agent</td>
+<td><strong>评测形态</strong></td>
+<td>终端/容器环境（Docker），agent 在 shell 内完成多步骤任务</td>
+<td>终端/容器环境（Harbor），agent 执行科研工作流</td>
+<td>Ubuntu VM（Docker+KVM 或 AWS），agent 通过截图+鼠标键盘操作 GUI 桌面应用</td>
+<td>coding agent 在真实开源 repo 中完成长周期工程任务</td>
 </tr>
 <tr>
-  <td><b>需要 GPU?</b></td>
-  <td>否（CPU-only 子集明确无需 GPU）</td>
-  <td>否（官方声明 "This release does not require GPUs"）</td>
-  <td>否（但需 KVM 虚拟化）</td>
-  <td>否</td>
+<td><strong>判分方式</strong></td>
+<td>task-specific verifier（reward hack resistant），4.1 新增 RewardKit Worker 安全执行；pass/fail</td>
+<td>task-specific verifier，reproducible tests，pass@1 over 3 trials</td>
+<td>execution-based，比对最终文件/UI/网站状态；partial-credit + binary 两种</td>
+<td>hand-written behavioral verifier（只查行为正确性，不查实现）；独立 verifier container</td>
 </tr>
 <tr>
-  <td><b>需要 GUI?</b></td>
-  <td>否（终端）</td>
-  <td>否（终端）</td>
-  <td><b>是</b>（截图+鼠标键盘操作桌面应用）</td>
-  <td>否（终端）</td>
+<td><strong>Entry point</strong></td>
+<td><code>harbor run -d terminal-bench/terminal-bench@4.1.0</code></td>
+<td><code>harbor run -d terminal-bench-science/terminal-bench-science@10</code></td>
+<td><code>scripts/python/run_multienv_claude.py</code> / <code>run_multienv_qwen.py</code></td>
+<td><code>pier run -p deep-swe/tasks --agent mini-swe-agent --model &lt;model&gt;</code></td>
 </tr>
 <tr>
-  <td><b>harness</b></td>
-  <td>Harbor（支持 Claude Code / Codex / mini-swe-agent 等）</td>
-  <td>Harbor（同上）</td>
-  <td>OSWorld-V2 自带 runner（mm_agents: Claude/GPT/Qwen）</td>
-  <td>mini-swe-agent（固定，所有模型共用）</td>
+<td><strong>运行环境依赖</strong></td>
+<td>Docker + Harbor CLI + Python；3 题需 GPU</td>
+<td>Docker + Harbor CLI + Python ≥3.12 + uv</td>
+<td>Docker（<strong>需 KVM</strong>）或 AWS + Python ≥3.12 + uv + HF gated dataset + 自托管 OSWorld-web + 自托管 GitLab（部分任务）</td>
+<td>Docker + Pier（datacurve-pier）+ mini-swe-agent；Modal 推荐用于并行</td>
 </tr>
 <tr>
-  <td><b>排行榜最强</b></td>
-  <td>Copilot Fusion 71.2% / GPT-6.3 Astra 68.2% / Opus 5.5 65.8%<br>DS V4.1 Flash 1214 = 57.0%（$68.69）</td>
-  <td>Copilot Fusion 78.1% / GPT-6 Astra 68.1% / Opus 5.5 63.3%<br>DS V4.1 Flash = 15.7%（official tbench.ai, Dec 2026）</td>
-  <td>Fable 5.2 89.3% / Gemini 4 Carbon 81.5% / MiniMax M4 80.0%<br>DS V4.1 Flash 1214 = 83.3%（offline）</td>
-  <td>GPT-6 Astra xhigh 74% / Gemini 3.8 Flash 74% / Opus 5 max 74%<br>DS V4 Pro max 63% / DS V4 Flash max 53%</td>
+<td><strong>需 GPU？</strong></td>
+<td>3 题需 GPU（jax-speedrun-gpu 等）；CPU-only 子集 63 题不需</td>
+<td>否</td>
+<td>否（需 VLM 做截图理解，但非 GPU 训练）</td>
+<td>否</td>
 </tr>
 <tr>
-  <td><b>与 SWE-bench 关系</b></td>
-  <td>独立（不同框架 Harbor，不同题源）</td>
-  <td>独立（科研向，非 SWE 向）</td>
-  <td>独立（GUI/computer-use 向）</td>
-  <td>独立（原创题，无 GitHub PR 污染；平均参考解 668 行 / 7 文件 vs SWE-bench Pro 120 行 / 5 文件）</td>
+<td><strong>需 GUI/VM？</strong></td>
+<td>否（终端）</td>
+<td>否（终端）</td>
+<td><strong>是</strong>（Ubuntu 桌面 VM + 截图循环）</td>
+<td>否（终端）</td>
 </tr>
-</tbody>
+<tr>
+<td><strong>harness</strong></td>
+<td>mini-swe-agent（官方）/ 可换 Claude Code / Codex 等</td>
+<td>mini-swe-agent（官方）</td>
+<td>自带 mm_agents（Claude/GPT/Qwen 参考实现）</td>
+<td>mini-swe-agent（固定，所有模型共用）</td>
+</tr>
+<tr>
+<td><strong>排行榜 Top</strong></td>
+<td>Copilot Fusion 71.2% · GPT-6.3 Astra 68.2% · Opus 5.5 65.8% · <strong>DS-V4.1-Flash-1214 = 57.0%</strong>（11B tok, $68.69）</td>
+<td>Copilot Fusion 78.1% · GPT-6 Astra 68.1% · Opus 5.5 63.3% · <strong>DS-V4.1-Flash = 15.7%</strong></td>
+<td>Fable 5.2 89.3%(partial) · Gemini 4 Carbon 81.5% · MiniMax M4 80.0% · <strong>DS-V4.1-Flash-1214 = 83.3%</strong>（offline subset）</td>
+<td>GPT-6 Astra 74% · Gemini 3.8 Flash 74% · Claude Opus 5 74% · DS-V4 Pro 63% · DS-V4 Flash 53%</td>
+</tr>
+<tr>
+<td><strong>与 SWE-bench 关系</strong></td>
+<td>独立（终端多步任务，非 PR 修复）</td>
+<td>独立（科研工作流，非 SWE）</td>
+<td>独立（GUI 桌面操作，非代码修复）</td>
+<td>独立；原创题目（非 GitHub PR 改编），无污染；平均参考解 668 行/7 文件（SWE-bench Pro 仅 120 行/5 文件）</td>
+</tr>
 </table>
 
-<h2>二、逐集详情</h2>
+<h2>2. 本机可行性判定（10.252.32.17）</h2>
 
-<h3>1. Terminal-Bench 4.1</h3>
-<div class="card ok">
-<p><b>版本号</b>：v4.1.0（2026-11-03 发布，当前最新 release）<br>
-<b>GitHub</b>：<a href="https://github.com/harbor-framework/terminal-bench">harbor-framework/terminal-bench</a> · <b>官网</b>：<a href="https://www.tbench.ai/news/terminal-bench-4-1">tbench.ai</a> · <b>Zenodo</b>：<a href="https://zenodo.org/records/22105680">v4.1.0</a>（514MB）<br>
-<b>题量</b>：Full = 66 题；CPU-only 子集 = 63 题（4.1 新增，无需 GPU）<br>
-<b>评测形态</b>：agent 在 Docker 容器终端内完成复杂任务（SWE / 调试 / 数据处理等）<br>
-<b>判分</b>：每题 task-specific verifier；4.1 版重点改进 = reward hack 防护（RewardKit Worker 隔离执行 agent 代码）+ verifier 修复；4.0→4.1 的 66 题中 162/11550 trials 改分（~1.16%），所有分变化在 95% CI 内<br>
-<b>entry point</b>：<code>harbor run -d terminal-bench/terminal-bench@4.1.0</code>（Full）或 <code>harbor run -d terminal-bench/terminal-bench-cpu@4.1.0</code>（CPU-only）<br>
-<b>4.1 vs 4.0</b>：题量不变（66），66 题有 verifier 修改，新增 CPU-only 子集</p>
+<div class="card">
+<h3>本机环境实查</h3>
+<table>
+<tr><th>项</th><th>状态</th><th>说明</th></tr>
+<tr><td>Docker</td><td><span class="badge badge-ok">✅ 有</span></td><td>v24.0.7，容器正在运行（prometheus 等），无需 sudo</td></tr>
+<tr><td>/dev/kvm</td><td><span class="badge badge-blocked">❌ 无</span></td><td>ls /dev/kvm → No such file（Xeon 8358 有 VT-x 但宿主未暴露 KVM）</td></tr>
+<tr><td>harbor CLI</td><td><span class="badge badge-warn">❌ 未装</span></td><td>需 <code>pip install harbor-bench</code> 或按官方文档装</td></tr>
+<tr><td>pier (datacurve-pier)</td><td><span class="badge badge-warn">❌ 未装</span></td><td>需 <code>uv tool install datacurve-pier</code></td></tr>
+<tr><td>GPU 6-7</td><td><span class="badge badge-ok">✅ 可用</span></td><td>A40 ×2，各 46GB，当前 idle（0% util）</td></tr>
+<tr><td>GPU 4-5</td><td><span class="badge badge-blocked">🚫 不碰</span></td><td>posttrain SFT 训练中（100% util）</td></tr>
+<tr><td>RAM</td><td><span class="badge badge-ok">✅ 662GB available</span></td><td>755GB total</td></tr>
+<tr><td>磁盘</td><td><span class="badge badge-ok">✅ /nas_data 19TB free</span></td><td>/ 本地 293GB free</td></tr>
+<tr><td>CPU</td><td>128 核 Xeon 8358</td><td>—</td></tr>
+<tr><td>cloud API key</td><td><span class="badge badge-ok">✅ model_keys.json 有</span></td><td>doubao-seed 等 cloud API 可用</td></tr>
+<tr><td>本地 1-bit 模型</td><td><span class="badge badge-ok">✅ 有</span></td><td>DS-V4.1 1-bit UD-IQ1_S 233GB，gen 7.4–15.6 tok/s</td></tr>
+<tr><td>SWE-bench harness</td><td><span class="badge badge-ok">✅ 已有</span></td><td><code>run/harness/launch_swebench_6x500_any_model.sh</code>（gw_proxy 模式接任意模型）</td></tr>
+</table>
 </div>
 
-<h3>2. Terminal-Bench-Science 0.1</h3>
-<div class="card ok">
-<p><b>版本号</b>：0.1（2026-08-27 发布，首个 release）<br>
-<b>GitHub</b>：<a href="https://github.com/harbor-framework/terminal-bench-science">harbor-framework/terminal-bench-science</a> · <b>官网</b>：<a href="https://www.terminal-bench-science.ai/">terminal-bench-science.ai</a><br>
-<b>题量</b>：70 题，跨 5 大科学领域（生命科学 19 / 物理科学 17 / 数学科学 17 / 地球科学 8 / 工程科学 9）<br>
-<b>评测形态</b>：agent 在容器终端内执行科研工作流（数据分析 / 仿真 / 证明 / 优化等）<br>
-<b>判分</b>：task-specific verifier，reproducible tests，pass@1 over <b>3 independent trials</b><br>
-<b>entry point</b>：<code>harbor run -d terminal-bench-science/terminal-bench-science@10</code>（revision 10, version 7.0.1）<br>
-<b>与 TB 4.1 关系</b>：独立集（不同题目），共享 Harbor 框架；TB-Science 是科研向，TB 是 SWE 向<br>
-<b>官方声明</b>：<code>"This release does not require GPUs"</code> → 适合本机跑</p>
+<div class="card warn">
+<h3>逐集可行性</h3>
+<table>
+<tr><th>评测集</th><th>状态</th><th>缺什么前置</th><th>能否跑</th></tr>
+<tr>
+<td><strong>Terminal-Bench 4.1</strong></td>
+<td><span class="badge badge-warn">需适配</span></td>
+<td>① 安装 harbor CLI ② Docker（已有）③ CPU-only 子集 63 题可直接跑；全量 66 题中 3 题需 GPU（jax-speedrun-gpu 等，GPU6-7 可用）</td>
+<td>能跑（cloud API）；本地 1-bit 不实际</td>
+</tr>
+<tr>
+<td><strong>Terminal-Bench-Science 0.1</strong></td>
+<td><span class="badge badge-warn">需适配</span></td>
+<td>① 安装 harbor CLI ② Docker（已有）③ 不需 GPU</td>
+<td>能跑（cloud API）；本地 1-bit 不实际</td>
+</tr>
+<tr>
+<td><strong>OSWorld V2.1</strong></td>
+<td><span class="badge badge-blocked">BLOCKED</span></td>
+<td>① <strong>.17 无 /dev/kvm → Docker VM 无法启动</strong> ② 需自托管 OSWorld-web 模拟网站 ③ 需 HF gated dataset 权限 ④ 需 GUI/VNC ⑤ 需 VLM（1-bit DS-V4.1 是 text-only，无法处理截图）</td>
+<td>本地不能跑；<strong>替代：AWS EC2</strong>（需 AWS 账号 + 费用）</td>
+</tr>
+<tr>
+<td><strong>DeepSWE</strong></td>
+<td><span class="badge badge-warn">需适配</span></td>
+<td>① 安装 Pier（datacurve-pier）② Docker（已有）③ mini-swe-agent 需接入模型 API（可复用 gw_proxy 模式）</td>
+<td>能跑（cloud API）；本地 1-bit 勉强可跑（5–15 天）</td>
+</tr>
+</table>
 </div>
 
-<h3>3. OSWorld V2.1</h3>
-<div class="card blocked">
-<p><b>版本号</b>：osworld-v2.1（2026-09-16，active/recommended）<br>
-<b>GitHub</b>：<a href="https://github.com/xlang-ai/OSWorld-V2">xlang-ai/OSWorld-V2</a> · <b>官网</b>：<a href="https://osworld-v2.xlang.ai">osworld-v2.xlang.ai</a><br>
-<b>题量</b>：108 题（offline 子集 82 题，无外网）<br>
-<b>评测形态</b>：agent 在 Ubuntu VM 中通过截图+鼠标键盘操作桌面应用（Chrome / GIMP / LibreOffice / VS Code / Thunderbird / VLC / multi-app 等），长周期桌面任务<br>
-<b>判分</b>：execution-based，比对最终文件/UI/网站状态；partial-credit（加权 checkpoint）和 binary 两种<br>
-<b>entry point</b>：<code>scripts/python/run_multienv_claude.py</code> / <code>run_multienv_qwen.py</code>（自带 runner）<br>
-<b>环境依赖</b>：Python ≥3.12 + uv + Docker（<b>需 KVM 支持</b>）或 AWS + HF gated dataset 访问权限 + 自托管 OSWorld-web 模拟网站 + 自托管 GitLab（部分任务）<br>
-<b>⚠️ 本机 BLOCKED 原因</b>：<code>.17</code> 无 <code>/dev/kvm</code>（<code>ls /dev/kvm → No such file</code>）→ Docker 无法启动需要虚拟化的 Ubuntu VM。替代方案 = AWS EC2（需 AWS 账号 + AMI <code>ami-01017272139e01feb</code>）</p>
-</div>
+<h2>3. ETA 估算（基于实测速度，非拍脑袋）</h2>
 
-<h3>4. DeepSWE</h3>
-<div class="card ok">
-<p><b>版本号</b>：v1.1（2026-05 首发，2026-09-22 leaderboard 更新）<br>
-<b>GitHub</b>：<a href="https://github.com/datacurve-ai/deep-swe">datacurve-ai/deep-swe</a> · <b>官网</b>：<a href="https://deepswe.datacurve.ai">deepswe.datacurve.ai</a><br>
-<b>题量</b>：113 题，覆盖 91 个活跃开源 repo，5 种语言（TypeScript / Go / Python / JavaScript / Rust）<br>
-<b>评测形态</b>：coding agent 在真实开源 repo 中完成长周期工程任务（理解 codebase → 修改多文件 → 跑测试 → 提交 patch）<br>
-<b>判分</b>：hand-written <b>behavioral verifier</b>（只查行为正确性，不查实现细节）；v1.1 起使用 separate verifier container（隔离评分）<br>
-<b>harness</b>：<b>mini-swe-agent</b>（固定，所有模型共用，100 行 Python 的极简 bash-only agent）<br>
-<b>entry point</b>：<code>pier run -p deep-swe/tasks --agent mini-swe-agent --model &lt;model&gt;</code><br>
-<b>与 SWE-bench 关系</b>：完全独立。原创题目（非 GitHub PR 改编，零污染）；平均参考解 <b>668 行 / 7 文件</b>（SWE-bench Pro 仅 120 行 / 5 文件），prompt 更短但解法更复杂<br>
-<b>排行榜参照</b>：GPT-6 Astra xhigh / Gemini 3.8 Flash / Opus 5 max 均 74%；DS V4 Pro max 63% / DS V4 Flash max 53%；平均每题 30k–214k output tokens、29–268 步、$0.24–$26.40</p>
+<div class="note">
+<strong>假设前提：</strong><br>
+• <strong>Cloud API 场景</strong>：使用 cloud API（如 doubao-seed-2.0-pro），effective 500–2000 tok/s（agentic sequential calls），并发 4<br>
+• <strong>本地 1-bit 场景</strong>：DS-V4.1 1-bit，gen 15.0 tok/s + prompt 48.6 tok/s（dual A40 ngl24 ncmoe8），effective ~30 tok/s mixed，并发 2<br>
+• <strong>关键参照</strong>：TB4.1 DS-V4.1-Flash API = 43.26M tokens/task, 37 min/task, ~19500 tok/s overall (vals-ai)；DeepSWE DS-V4-Pro = 106k output tokens, 155 steps/task<br>
+• <strong>速度差</strong>：本地 1-bit effective ~30 tok/s vs API ~19500 tok/s = <strong>~650× 慢</strong>
 </div>
-
-<h2>三、可行性判定（对 .17 本机 + 现有链路）</h2>
 
 <table>
-<thead>
-<tr><th>评测集</th><th>Docker</th><th>KVM</th><th>额外依赖</th><th>判定</th></tr>
-</thead>
-<tbody>
 <tr>
-  <td><b>TB 4.1</b></td>
-  <td>✅ 已有 (24.0.7)</td>
-  <td>—</td>
-  <td>需装 Harbor CLI + uv</td>
-  <td><span class="tag tag-warn">需适配</span> CPU-only 63 题可直接跑</td>
+<th>评测集</th>
+<th>题量 × runs</th>
+<th>Cloud API（并发4）</th>
+<th>本地 1-bit（并发2）</th>
+<th>结论</th>
 </tr>
 <tr>
-  <td><b>TB-Science 0.1</b></td>
-  <td>✅ 已有</td>
-  <td>—</td>
-  <td>需装 Harbor CLI + uv</td>
-  <td><span class="tag tag-warn">需适配</span> 无需 GPU，70 题可跑</td>
+<td><strong>Terminal-Bench 4.1</strong></td>
+<td>66 × 1</td>
+<td><strong>~10.2 – 30.6 h</strong><br>（37 min/task × 66 / 4 ～ 3× 慢 API 上限）</td>
+<td><strong>IMPRACTICAL</strong><br>（43.26M tok / 30 t/s = ~16.7 天/task × 66 / 2 ≈ 550 天）</td>
+<td>仅 cloud API；本地不实际（每 task 43M token）</td>
 </tr>
 <tr>
-  <td><b>OSWorld V2.1</b></td>
-  <td>✅ 已有</td>
-  <td><span class="tag tag-blocked">❌ 无 KVM</span></td>
-  <td>需 KVM + HF gated + 自托管 web/GitLab</td>
-  <td><span class="tag tag-blocked">BLOCKED</span> 需 AWS 或 KVM 主机</td>
+<td><strong>Terminal-Bench-Science 0.1</strong></td>
+<td>70 × 3 = 210</td>
+<td><strong>~32 – 97 h（1.4–4 天）</strong><br>（210 × 37–111 min / 4）</td>
+<td><strong>IMPRACTICAL</strong><br>（同 TB4.1，每 task 数千万 token × 210 runs）</td>
+<td>仅 cloud API；本地不实际</td>
 </tr>
 <tr>
-  <td><b>DeepSWE</b></td>
-  <td>✅ 已有</td>
-  <td>—</td>
-  <td>需装 Pier (datacurve-pier) + mini-swe-agent</td>
-  <td><span class="tag tag-warn">需适配</span> 113 题可跑</td>
+<td><strong>OSWorld V2.1</strong></td>
+<td>108 × 1</td>
+<td><strong>BLOCKED（无 KVM）</strong><br>若用 AWS：~10–40 h（cloud API VLM, 8 并发, 500 steps/task）</td>
+<td><strong>BLOCKED</strong>（无 KVM；1-bit 是 text-only 无法处理截图）</td>
+<td>需 AWS EC2 或 KVM 主机</td>
 </tr>
-</tbody>
+<tr>
+<td><strong>DeepSWE</strong></td>
+<td>113 × 1</td>
+<td><strong>~2.4 – 14 h</strong><br>（113 × 5–30 min / 4）</td>
+<td><strong>~5 – 15 天（勉强可跑）</strong><br>（113 × 2–6 h / 2；每 task 106k output / 15 t/s ≈ 2h gen + prompt + tool ≈ 4.2h）</td>
+<td>cloud API 实际（~2–14h）；本地勉强（5–15 天）</td>
+</tr>
 </table>
 
 <div class="card warn">
-<b>现有链路可复用部分</b>：
-<ul>
-<li>✅ Docker 24.0.7 已有（TB / TB-Science / DeepSWE 都只需 Docker）</li>
-<li>✅ SWE-bench harness 脚本存在（<code>run/harness/launch_swebench_6x500_any_model.sh</code>，gw_proxy 模式可接任意模型端点）→ DeepSWE 用 mini-swe-agent，可复用 gw_proxy 接入方式</li>
-<li>✅ L2 评测脚本存在（<code>run/l2_eval_20261216/</code>）→ 非 agentic，不直接适用于这 4 个集</li>
-<li>❌ Harbor CLI 未安装（TB / TB-Science 需要）→ <code>uv tool install 'harbor[modal]'</code></li>
-<li>❌ Pier 未安装（DeepSWE 需要）→ <code>uv tool install datacurve-pier</code></li>
-<li>❌ KVM 不可用（OSWorld 需要）→ 无替代（除非用 AWS）</li>
-</ul>
+<h3>ETA 修正说明</h3>
+<p>此前版本的 ETA 存在<strong>算术错误</strong>（如 167M/10 误算为 4.6h，实际为 193 天），已修正。核心原因：agentic benchmark 每 task 的 token 消耗远超 L2 评测（TB4.1 每 task 43M token vs L2 每 task ~2k token），本地 1-bit 的 30 tok/s 在这个量级下完全不实际。</p>
+<p><strong>唯一对本地 1-bit 勉强可行的是 DeepSWE</strong>（每 task ~106k output token，比 TB4.1 少 ~400×），但仍需 5–15 天。</p>
 </div>
 
-<h2>四、ETA 估算</h2>
-
-<div class="card warn">
-<b>假设与关键参照</b>：
-<ul>
-<li><b>Cloud API 场景</b>：使用 doubao-seed-2.0-pro 或同等 cloud API，effective 500–2000 tok/s（agentic sequential calls），并发 4</li>
-<li><b>本地 1-bit 场景</b>：DS-V4.1 1-bit UD-IQ1_S，gen 15.0 tok/s + prompt 48.6 tok/s（dual A40 ngl24 ncmoe8），effective ~30 tok/s mixed，并发 2</li>
-<li><b>关键参照（实测数据来源）</b>：
-  <ul>
-  <li><b>TB 4.1</b>：vals-ai 数据显示 DS-V4.1-Flash-1214（mini-swe-agent）每题 <b>43.26M tokens</b>、wall clock <b>37 min/task</b>，API overall throughput <b>19,500 tok/s</b>。tbench.ai 全量 11.0B tokens / 66 题 × 3 runs = 55.6M tokens/task-run。</li>
-  <li><b>DeepSWE</b>：leaderboard 显示每题 <b>30k–214k output tokens</b> / <b>29–268 步</b>（DS-V4-Pro 参照：106k output / 155 steps）。</li>
-  </ul>
-</li>
-<li><b>⚠️ 算术修正</b>：此前版本的 ETA 存在严重算术错误（167M tokens / 10 tok/s 误算为 4.6h，实际 = 16.7M 秒 = <b>193 天</b>）。已全部修正。</li>
-<li><b>核心结论</b>：本地 1-bit 模型（~30 tok/s effective）vs cloud API（~19,500 tok/s）= <b>~650× slower</b>。TB 4.1 / TB-Science 每题数千万 token → <b>本地 1-bit 不可行</b>（数百天）；DeepSWE 每题数十万 token → <b>本地 1-bit 勉强可行</b>（5–15 天）。</li>
-</ul>
-</div>
-
-<table class="eta-table">
-<thead>
-<tr><th>评测集</th><th>题量 × 轮次</th><th>Cloud API (并发 4)</th><th>本地 1-bit (并发 2)</th><th>判定</th></tr>
-</thead>
-<tbody>
-<tr>
-  <td><b>TB 4.1 (Full)</b></td>
-  <td>66 × 1</td>
-  <td class="eta-fast">~10–31 h（0.4–1.3 天）</td>
-  <td class="eta-slow"><b>IMPRACTICAL</b>（~550 天）</td>
-  <td>43M tokens/task × 66 / 2 并发</td>
-</tr>
-<tr>
-  <td><b>TB 4.1 (CPU-only)</b></td>
-  <td>63 × 1</td>
-  <td class="eta-fast">~9.7–29 h</td>
-  <td class="eta-slow"><b>IMPRACTICAL</b></td>
-  <td>同上，去掉 3 道 GPU 题</td>
-</tr>
-<tr>
-  <td><b>TB-Science 0.1</b></td>
-  <td>70 × 3 = 210</td>
-  <td class="eta-fast">~32–97 h（1.4–4 天）</td>
-  <td class="eta-slow"><b>IMPRACTICAL</b></td>
-  <td>3 trials，每 task token 量同量级</td>
-</tr>
-<tr>
-  <td><b>OSWorld V2.1</b></td>
-  <td>108 × 1</td>
-  <td colspan="2" class="eta-slow"><b>BLOCKED</b>（无 KVM + 1-bit 模型无 VLM 能力）</td>
-  <td>需 AWS + VLM cloud API</td>
-</tr>
-<tr>
-  <td><b>DeepSWE</b></td>
-  <td>113 × 1</td>
-  <td class="eta-fast">~2.4–14 h</td>
-  <td class="eta-slow">~113–339 h（4.7–14 天）</td>
-  <td>每题 ~106k output / 155 steps</td>
-</tr>
-</tbody>
-</table>
-
-<div class="card">
-<b>ETA 计算过程（透明可复查）</b>：
-<ul>
-<li><b>TB 4.1 — Cloud API</b>：vals-ai 实测 DS-V4.1-Flash-1214 = 43.26M tokens / 37 min = 19,500 tok/s overall。同速 cloud API → 37 min/task × 66 / 4 并发 = <b>10.2 h</b>。若 cloud API 慢 3×（~6,500 tok/s）→ 111 min/task × 66 / 4 = <b>30.6 h</b>。</li>
-<li><b>TB 4.1 — 本地 1-bit</b>：43.26M tokens / 30 tok/s effective = 1,442,000 s = <b>16.7 天/task</b>。66 tasks / 2 并发 = <b>~550 天</b>。<b>不可行</b>。即使只跑 CPU-only 63 题 = ~525 天。</li>
-<li><b>TB-Science — Cloud API</b>：参照 TB 4.1 每题时间，70 题 × 3 trials / 4 并发 = 210 × 37 min / 4 = <b>32.4 h</b>（~1.4 天）。慢 3× → <b>97 h</b>（~4 天）。</li>
-<li><b>DeepSWE — Cloud API</b>：leaderboard 每题 30k–214k output tokens / 29–268 步。Cloud API（gen ~100-200 tok/s）→ 5–30 min/task。113 / 4 并发 = <b>2.4–14 h</b>。</li>
-<li><b>DeepSWE — 本地 1-bit</b>：参照 DS-V4-Pro（106k output / 155 steps）。<br>
-  &nbsp;&nbsp;gen: 106k / 15 tok/s = 7,067 s = 1.96 h<br>
-  &nbsp;&nbsp;prompt: 155 × 2k = 310k / 48.6 tok/s = 6,379 s = 1.77 h<br>
-  &nbsp;&nbsp;tool: 155 × 10 s = 1,550 s = 0.43 h<br>
-  &nbsp;&nbsp;per task = <b>~4.2 h</b>。113 / 2 并发 = <b>~237 h = ~9.9 天</b>。<br>
-  弱模型可能更多 steps → 上限 ~14 天。</li>
-<li><b>OSWorld</b>：BLOCKED。.17 无 /dev/kvm（Docker VM 无法启动）；且 DS-V4.1 1-bit 是 text-only 模型，无法处理 GUI 截图。若用 AWS EC2 + cloud VLM API → 108 题 × 500 steps × (截图+VLM ~3s/step) / 8 并发 = <b>~10–40 h</b>。</li>
-</ul>
-</div>
-
-<h2>五、建议优先级</h2>
+<h2>4. 推荐接入路径</h2>
 
 <div class="card ok">
+<h3>优先级 1：DeepSWE（最快见效，~2–14h cloud）</h3>
 <ol>
-<li><b>DeepSWE（最快可跑）</b>：113 题，mini-swe-agent 已有参考实现，只需装 Pier + 接入模型 API（cloud 或本地端点）。Cloud API 场景 ~2.4–14 h。与 SWE-bench 互补（原创题、无污染、更长解法）。</li>
-<li><b>TB 4.1 CPU-only（次优先）</b>：63 题，需装 Harbor CLI。Cloud API ~45 min–2.6 h。CPU-only 子集明确无需 GPU，最适合本机快速验证。</li>
-<li><b>TB-Science 0.1（第三）</b>：70 题 × 3 trials = 210 runs。Cloud API ~2.6–8.75 h。无需 GPU，但 3 trials 拉长 3×。</li>
-<li><b>OSWorld V2.1（BLOCKED）</b>：需 AWS EC2 或 KVM 主机。若用户愿意提供 AWS 账号，~10–40 h（cloud, 8 并发）。</li>
+<li><code>uv tool install datacurve-pier</code></li>
+<li><code>git clone https://github.com/datacurve-ai/deep-swe</code></li>
+<li>接入 cloud API（复用 <code>model_keys.json</code>）：用 mini-swe-agent 的 OpenAI 兼容模式，把 upstream 指向 cloud API endpoint</li>
+<li>冒烟测试：<code>pier run -p deep-swe/tasks/&lt;单题&gt; --agent mini-swe-agent --model &lt;model&gt;</code></li>
+<li>全量：<code>pier run -p deep-swe/tasks --agent mini-swe-agent --model &lt;model&gt;</code>（113 题，~2–14h）</li>
 </ol>
 </div>
 
-<h2>六、搜索查询与来源清单</h2>
+<div class="card ok">
+<h3>优先级 2：Terminal-Bench 4.1 CPU-only 63 题（~10–30h cloud）</h3>
+<ol>
+<li>安装 harbor CLI（按 <a href="https://github.com/harbor-framework/terminal-bench">官方文档</a>）</li>
+<li><code>harbor run -d terminal-bench/terminal-bench-cpu@4.1.0</code>（CPU-only 子集）</li>
+<li>接入 cloud API（harbor 支持自定义模型 endpoint）</li>
+<li>全量 66 题需注意 3 题 GPU 任务（GPU6-7 可用）</li>
+</ol>
+</div>
 
-<table class="small">
-<thead><tr><th>#</th><th>Query</th><th>关键结论</th><th>来源</th></tr></thead>
-<tbody>
-<tr><td>1</td><td>Terminal Bench 4.1 benchmark version release github</td><td>v4.1.0, 66 题, CPU-only 63 题, reward hack 防护</td><td><a href="https://github.com/harbor-framework/terminal-bench/releases">GitHub Releases</a> · <a href="https://www.tbench.ai/news/terminal-bench-4-1">tbench.ai</a> · <a href="https://zenodo.org/records/22105680">Zenodo</a></td></tr>
-<tr><td>2</td><td>Terminal Bench Science 0.1 benchmark</td><td>70 题, 5 科学领域, Stanford 主导, 无需 GPU, 3 trials</td><td><a href="https://www.terminal-bench-science.ai/announcement">terminal-bench-science.ai</a> · <a href="https://www.tbench.ai/news/terminal-bench-science-0-1">tbench.ai</a> · <a href="https://www.terminal-bench-science.ai/run">Run page</a></td></tr>
-<tr><td>3</td><td>OSWorld V2.1 benchmark version tasks GUI VM</td><td>osworld-v2.1, 108 题, Ubuntu VM+KVM, GUI 操作, offline 子集 82 题</td><td><a href="https://github.com/xlang-ai/OSWorld-V2/releases">GitHub Releases</a> · <a href="http://klu.ai/benchmarks/osworld-2">klu.ai</a> · <a href="https://followagents.com/en/agents/osworld-v2">FollowAgents</a></td></tr>
-<tr><td>4</td><td>DeepSWE benchmark SWE-bench harness</td><td>Datacurve 出品, 113 题/91 repo/5 语言, mini-swe-agent, behavioral verifier, v1.1</td><td><a href="https://deepswe.datacurve.ai">deepswe.datacurve.ai</a> · <a href="https://github.com/datacurve-ai/deep-swe/blob/main/README.md">GitHub README</a> · <a href="https://datacamp.com/zh/blog/deep-swe">DataCamp 详解</a></td></tr>
-<tr><td>5</td><td>DeepSWE datacurve.ai official website tasks count 113 github</td><td>确认 113 题, v1.1, leaderboard 28 models, mini-swe-agent 固定</td><td><a href="https://deepswe.datacurve.ai/?ref=nativefirst.ai">DeepSWE 官网</a> · <a href="https://deepswe.datacurve.ai/data/v1/tasks">数据浏览</a></td></tr>
-<tr><td>6</td><td>本机环境检查</td><td>Docker 24.0.7 ✅, KVM ❌, Harbor ❌, SWE-bench harness ✅</td><td>本机 <code>docker --version</code> / <code>ls /dev/kvm</code> / <code>which harbor</code></td></tr>
-</tbody>
-</table>
+<div class="card ok">
+<h3>优先级 3：Terminal-Bench-Science 0.1（~32–97h cloud，3 trials）</h3>
+<ol>
+<li>复用 harbor CLI</li>
+<li><code>harbor run -d terminal-bench-science/terminal-bench-science@10</code></li>
+<li>70 题 × 3 trials = 210 runs，耗时较长</li>
+</ol>
+</div>
 
-<p class="small" style="margin-top: 32px; border-top: 1px solid #ddd; padding-top: 10px;">
-落盘文件：<code>reports/new_benchmarks_survey_summary.json</code>（原始数字） · <code>reports/report_new_benchmarks_survey_zh.html</code>（本报告）<br>
-纪律：不编造来源/数字；GPU4-5 不碰；GPU6+7 可用（当前 idle）；改 TASK/MEMORY 前已 <code>git fetch origin && git checkout origin/main</code>。
-</p>
+<div class="card blocked">
+<h3>OSWorld V2.1 — BLOCKED（需 AWS 或 KVM 主机）</h3>
+<p>.17 无 <code>/dev/kvm</code>，Docker VM 模式无法启动。替代方案：</p>
+<ul>
+<li><strong>AWS EC2</strong>：用官方 AMI（ami-01017272139e01feb, us-east-1），需 AWS 账号 + 费用</li>
+<li><strong>找 KVM 主机</strong>：若其他机器有 /dev/kvm 可迁移</li>
+<li><strong>注意</strong>：还需 VLM（处理截图），1-bit DS-V4.1 是 text-only 无法使用；需用 cloud VLM API</li>
+</ul>
+</div>
+
+<h2>5. cimi_search 查询与来源清单</h2>
+
+<div class="card">
+<h3>本轮搜索查询（5 条）</h3>
+<ol>
+<li><code>"Terminal Bench 4.1 benchmark version release tasks"</code> → 确认 v4.1.0, 66 tasks, Harbor framework, reward hack hardening</li>
+<li><code>"Terminal Bench Science 0.1 benchmark science subset"</code> → 确认 70 tasks, 5 科学域, 独立于 TB, Stanford 主导</li>
+<li><code>"OSWorld V2.1 benchmark release tasks GUI VM"</code> → 确认 osworld-v2.1, 108 tasks, Docker+KVM/AWS, GUI screenshot loop</li>
+<li><code>"DeepSWE benchmark harness SWE-bench"</code> → 确认 Datacurve 出品, 113 tasks, mini-swe-agent, behavioral verifier</li>
+<li><code>"DeepSWE datacurve benchmark tasks count docker setup how to run"</code> → 确认 pier 安装方式, Docker 沙盒, 运行命令</li>
+</ol>
+</div>
+
+<div class="card">
+<h3>主要来源 URL</h3>
+<ul>
+<li><a href="https://www.tbench.ai/news/terminal-bench-4-1">TB 4.1 官方发布说明</a> · <a href="https://github.com/harbor-framework/terminal-bench/releases/latest">GitHub Release v4.1.0</a> · <a href="https://snorkel.ai/leaderboard/terminal-bench/">Snorkel Leaderboard</a></li>
+<li><a href="https://www.terminal-bench-science.ai/announcement">TB-Science 0.1 官方公告</a> · <a href="https://www.tbench.ai/leaderboard/terminal-bench-science">TB-Science Leaderboard</a></li>
+<li><a href="https://github.com/xlang-ai/OSWorld-V2/releases">OSWorld-V2 Releases</a> · <a href="http://klu.ai/benchmarks/osworld-2">Klu OSWorld 2.0/2.1 汇总</a></li>
+<li><a href="https://deepswe.datacurve.ai/run">DeepSWE Run 官方指南</a> · <a href="https://blog.seer.md/deepswe-agentic-coding-benchmark">DeepSWE 详解（Seer's blog）</a> · <a href="https://datacamp.com/zh/blog/deep-swe">DeepSWE 详解（DataCamp）</a></li>
+<li><a href="https://vals-ai.com/benchmarks/terminal-bench-4-1">vals-ai TB4.1 独立评测</a>（43.26M tok/task, 37 min/task 数据源）</li>
+</ul>
+</div>
+
+<h2>6. 纪律声明</h2>
+<div class="note">
+• 所有数字来源均标注 URL，未编造来源/数字。<br>
+• ETA 基于 vals-ai / DeepSWE 官方公开的 token 消耗与 wall clock 数据推算，非拍脑袋。<br>
+• 搜不到的项标注「搜不到」，未编造。<br>
+• GPU4-5 不碰（posttrain SFT 训练中）；仅用 GPU6-7。<br>
+• 改 TASK/MEMORY 前已 <code>git fetch origin && git checkout origin/main -- &lt;文件&gt;</code>。
+</div>
+
+<div class="meta" style="margin-top:32px;">
+  — vision 线 · 2026-12-20 —
+</div>
 
 </body>
 </html>
