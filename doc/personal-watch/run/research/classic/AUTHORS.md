@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-21 00:0x · r493 · 00:00 时窗）**：作者 **1669** 人（编号最大 **1669**，本轮 **+4**：#1074 PageRank → **Terry A. Winograd**（论文时 Stanford University〔OpenAlex〕；只建档）；#1075 DeepWalk → **Bryan Perozzi** · **Rami Al-Rfou** · **Steven Skiena**（论文时 Stony Brook University〔PDF 首页〕；PDF 首页明文 `@cs.stonybrook.edu`〔2014 旧邮箱〕⇒ 只建档；未发信：无 xianlun 中文版）；既有 #984 Lawrence Page / #983 Sergey Brin / #1633 Rajeev Motwani 增补 #1074，既有 #247 Quoc V. Le / #360 Tomas Mikolov 增补 #1076；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+0**；今日 **0/36**）· 实质回信 **22 封 / 21 位作者**（22/411 ≈ **5.35%**）· 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）· 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **325** ⇒ 22+4+1+27+32+325 = **411** ✔；回复合计 **26 封 / 24 人 ≈6.33%**（26/411）
 > **当前计数（2026-12-20 23:0x · r492 · 23:00 时窗）**：作者 **1665** 人（编号最大 **1665**，本轮 **+1**：`#1073` A Unified Architecture for NLP → **Ronan Collobert**（论文时 NEC Labs America〔OpenAlex〕；无 A 级明文现行页 ⇒ 只建档；语言=法文〔判据=姓名族属 + 法国/英语机构，母语称谓+英文兜底口径〕）；既有 #858 David E. Rumelhart（留史）/ #859 Geoffrey E. Hinton / #860 Ronald J. Williams / #91 Geoffrey Hinton / #109 Yann LeCun / #110 Yoshua Bengio / #994 Léon Bottou / #1233 Jason Weston / #995 Patrick Haffner 增补 #1071–#1073 代表作（不新建档））；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+0**：守 §4.5，本轮新收经典无 xianlun 中文版 ⇒ 不发信；今日 **2/36**）· 实质回信 **22 封 / 21 人 ≈5.35%**（22/411）· 婉拒 **4** · 自动 **1** · 退信 **27** · 无应答(>14d) **32** · 未到期 **325**（22+4+1+27+32+325=411 ✔；IMAP 只读 INBOX 119，无增）
 > **当前计数（2026-12-20 22:0x · r491 · 22:00 时窗）**：作者 **1664** 人（编号最大 **1664**，本轮 **+5**：#1068 Induction of Decision Trees → **J. R. Quinlan**（论文时 Centre for Advanced Computing Sciences, New South Wales Institute of Technology；无 A 级明文现行页 ⇒ 只建档；语言=英文）· #1069 Rapid Object Detection → **Paul A. Viola**（论文时 Mitsubishi Electric Research Laboratories；MSR 页本轮 `404`、无 A 级明文现行页 ⇒ 只建档）· **Michael Jones**（论文时 Compaq Cambridge Research Laboratory；MERL 页本轮 `200` 仅通用壳、无 A 级明文 ⇒ 只建档）；#1070 Lucas-Kanade → **Bruce D. Lucas**（论文时 Carnegie-Mellon University；CMU 页本轮 `000`、无 A 级明文 ⇒ 只建档）· **Takeo Kanade**（论文时 Carnegie-Mellon University；CMU 页本轮 `000`、无 A 级明文 ⇒ 只建档；语言=日文〔判据=日文姓名族属〕））；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+0**：守 §4.5，本轮新收经典无 xianlun 中文版 ⇒ 不发信；今日 **2/36**）· 实质回信 **22 封 / 21 人 ≈5.35%**（22/411）· 婉拒 **4** · 自动 **1** · 退信 **27** · 无应答(>14d) **32** · 未到期 **325**（22+4+1+27+32+325=411 ✔；IMAP 只读 INBOX 119，无增）
 > **当前计数（2026-12-20 21:0x · r490 · 21:00 时窗）**：作者 **1659** 人（编号最大 **1659**，本轮 **+4**：#1065 Compressed sensing → **David L. Donoho**（论文时 Department of Statistics, Stanford University〔OpenAlex〕；现 Stanford，profiles/统计系页 `200` 均无明文邮箱 ⇒ 只建档；语言=英文）· #1066 Hopfield 网络 → **John J. Hopfield**（论文时机构未核〔PDF 未取、OpenAlex/PubMed 无 affiliation〕；Princeton 相关页 `403/404` ⇒ 只建档；语言=英文）· #1067 The Monte Carlo Method → **Nicholas Metropolis**（论文时 Los Alamos Laboratory〔OpenAlex〕；1915–1999 ⇒ 只留史；语言=英文）· **Stanislaw M. Ulam**（论文时 Los Alamos Laboratory〔OpenAlex〕；1909–1984 ⇒ 只留史；语言=英文））；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+0**：守 §4.5，本轮新收经典无 xianlun 中文版 ⇒ 不发信；今日 **2/36**）· 实质回信 **22 封 / 21 人 ≈5.35%**（22/411）· 婉拒 **4** · 自动 **1** · 退信 **27** · 无应答(>14d) **32** · 未到期 **325**（22+4+1+27+32+325=411 ✔；IMAP 只读 INBOX 119，无增）
@@ -22369,3 +22370,59 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | **NLP 统一架构 / 卷积网络 / 多任务与权重共享 / 词表征** → serves **posttrain / pretrain / harness / data / zhulong / designflow / vision**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+
+### 1666. Terry A. Winograd（待跟踪（只建档）· PageRank #1074 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Terry A. Winograd（`语言=英文(判据=英语姓名族属 + 论文时 Stanford University；未发信)`） |
+| 机构 | 论文时 **Stanford University**〔OpenAlex〕 |
+| 代表论文 | The PageRank Citation Ranking: Bringing Order to the Web（**#1074** 四作；Stanford InfoLab TR 1999-66，1999，无 DOI） |
+| 邮箱 | 无 A 级明文现行页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **NLP / 人机交互 / 网页排序** → serves **data / harness / zhulong / designflow / pretrain / posttrain / vision**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+
+### 1667. Bryan Perozzi（待跟踪（只建档）· DeepWalk #1075 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Bryan Perozzi（`语言=英文(判据=英语姓名族属 + 论文时美国 Stony Brook University；未发信)`） |
+| 机构 | 论文时 **Stony Brook University, Department of Computer Science**〔PDF 首页〕 |
+| 代表论文 | DeepWalk: Online Learning of Social Representations（**#1075** 一作；KDD 2014 pp.701–710，DOI `10.1145/2623330.2623732`，arXiv:1403.6652v2） |
+| 邮箱 | PDF 首页明文 `{bperozzi, ralrfou, skiena}@cs.stonybrook.edu`（2014 旧邮箱，未核现行）⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **图表示学习 / 随机游走 / 网络嵌入** → serves **data / harness / zhulong / designflow / vision / pretrain**；未发信：仅 2014 旧邮箱 + 无 xianlun 中文版。 |
+
+
+### 1668. Rami Al-Rfou（待跟踪（只建档）· DeepWalk #1075 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Rami Al-Rfou（`语言=英文(判据=论文时美国 Stony Brook University；未发信)`） |
+| 机构 | 论文时 **Stony Brook University, Department of Computer Science**〔PDF 首页〕 |
+| 代表论文 | DeepWalk: Online Learning of Social Representations（**#1075** 二作；KDD 2014 pp.701–710，DOI `10.1145/2623330.2623732`） |
+| 邮箱 | PDF 首页明文 `{bperozzi, ralrfou, skiena}@cs.stonybrook.edu`（2014 旧邮箱，未核现行）⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **图表示学习 / 自然语言处理 / 大规模文本** → serves **data / harness / zhulong / designflow / vision / pretrain**；未发信：仅 2014 旧邮箱 + 无 xianlun 中文版。 |
+
+
+### 1669. Steven Skiena（待跟踪（只建档）· DeepWalk #1075 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Steven Skiena（`语言=英文(判据=英语姓名族属 + 论文时美国 Stony Brook University；未发信)`） |
+| 机构 | 论文时 **Stony Brook University, Department of Computer Science**〔PDF 首页〕 |
+| 代表论文 | DeepWalk: Online Learning of Social Representations（**#1075** 三作；KDD 2014 pp.701–710，DOI `10.1145/2623330.2623732`） |
+| 邮箱 | PDF 首页明文 `{bperozzi, ralrfou, skiena}@cs.stonybrook.edu`（2014 旧邮箱，未核现行）⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **算法 / 图表示学习 / 计算语言学** → serves **data / harness / zhulong / designflow / vision / pretrain**；未发信：仅 2014 旧邮箱 + 无 xianlun 中文版。 |

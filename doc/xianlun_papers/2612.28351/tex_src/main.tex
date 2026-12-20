@@ -1,0 +1,1046 @@
+% !TeX program = pdflatex
+\documentclass[11pt]{article}
+\usepackage[preprint]{acl}
+
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{CJKutf8}
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage{graphicx}
+
+\title{From Linguistic Information Density to Pretraining Efficiency:\\
+  Evidence from Chinese--English Parallel Texts}
+\author{Ziliang Wang \\
+  School of Artificial Intelligence, Central South University}
+
+\makeatletter
+\ifacl@anonymize\else
+  \hypersetup{pdfauthor={Ziliang Wang}}
+\fi
+\makeatother
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The amount of information conveyed by a character or word can vary across languages even when the content is the same.
+Language and tokenization jointly determine how many tokens are needed to encode that content.
+Models trained with the same budget may therefore see different amounts of content across languages.
+Motivated by differences in linguistic information density, we study how language and tokenization affect the pretraining efficiency and downstream performance of large language models.
+We pair approximately 6.06 million Chinese documents with their English translations and pretrain separate Chinese and English models from scratch using the same architecture and hardware.
+With a separate 72k byte pair encoding (BPE) vocabulary for each language, the two models take nearly the same time per step.
+The Chinese model requires 22.9\% fewer steps and 23.0\% less training time.
+Drawing on linguistic research, we also build a 72k Chinese vocabulary and use dynamic programming to segment each document into the fewest possible tokens.
+With vocabulary size and parameter count held constant, this Chinese model takes 22.1\% less time to pretrain than the English BPE model.
+Its overall accuracy across eight downstream tasks is 1.58 percentage points higher.
+These results suggest that language and tokenizer choices can reduce pretraining costs by making text representations more compact.
+\end{abstract}
+
+\suppressfloats[t]
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.98\columnwidth]{figures/motivation_bpe72k.pdf}
+  \caption{The same passage in English and Chinese, tokenized with separate 72k BPE vocabularies. Each shaded cell represents one token.}
+  \label{fig:motivation-bpe}
+\end{figure}
+
+\section{Introduction}
+\label{sec:introduction}
+
+Data availability has long shaped the choice of pretraining language.
+Many early models relied heavily on English, partly because English text was abundant online \citep{xue2021mt5}.
+T5, for example, was pretrained on C4, an English corpus drawn from Common Crawl \citep{raffel2020t5}.
+Researchers often allocate multilingual training budgets by token count.
+For GLM-130B, Chinese and English each accounted for roughly half of the 400 billion training tokens \citep{zeng2023glm130b}.
+
+Advances in machine translation make it easier to build large, high-quality corpora in a target language.
+\citet{penedo2026finetranslations} used a pretrained model to translate web documents from over 500 languages into English.
+The resulting parallel corpus, FineTranslations, contains over one trillion tokens.
+Researchers can thus choose a pretraining language even when the source documents are fixed.
+This choice may affect how well the model learns language-specific conventions.
+It may also affect the cost of learning the same content.
+
+Linguistic information density offers one way to understand why these costs might differ.
+Across 17 languages, \citet{coupe2019linguistic} found large differences in speech rate and information per syllable.
+Yet speakers conveyed similar amounts of information per second.
+Information density also varies across writing systems.
+\citet{huang2024comparative} analyzed character frequencies in 27 languages.
+They estimated 9.84 bits per Chinese character and 4.32 bits per English letter.
+Chinese words in their data averaged 1.40 characters, while English words averaged 3.78 letters.
+
+Whether a shorter text also requires fewer tokens depends on how it is tokenized \citep{petrov2023tokenizers}.
+Figure~\ref{fig:motivation-bpe} shows one example with separate 72k BPE vocabularies.
+The passage takes 25~tokens in English and 17 in Chinese.
+A fixed token budget can thus cover more content in one language than in another.
+
+We study the cost of processing the same documents in each language.
+When each step processes a fixed number of tokens, a shorter encoding requires fewer parameter updates.
+Fewer updates can save time, but they may also limit what the model learns.
+Can the choice of language and tokenizer shorten pretraining while preserving or improving downstream performance?
+
+We pair approximately 6.06 million Chinese documents from FineTranslations with their English translations.
+Both corpora follow the same document order.
+We train a separate 72k BPE tokenizer for each language.
+For Chinese, we also build a 72k vocabulary from common characters and words in linguistic resources.
+We supplement these entries with frequent sequences from the training corpus.
+We use dynamic programming to segment each document into the fewest tokens this vocabulary allows.
+We pretrain one model per tokenizer from scratch on the same hardware.
+All three share a 752M-parameter architecture based on Qwen3.5 \citep{qwen2026qwen35}.
+We measure token counts, training steps, and wall-clock time.
+All three answer 20,623 paired multiple-choice questions from eight benchmarks in their respective pretraining languages.
+
+With BPE, the Chinese and English models take nearly the same time per step.
+The Chinese model requires 22.9\% fewer steps and 23.0\% less pretraining time.
+Its micro-averaged accuracy is 1.20 percentage points higher.
+The same pattern holds for our lexicon-based Chinese tokenizer.
+Relative to English BPE, pretraining time falls by 22.1\% and accuracy rises by 1.58 percentage points.
+
+We make three contributions.
+\begin{enumerate}
+  \item We introduce a paired pretraining protocol that matches documents across languages while allowing token counts to vary.
+  \item We develop a lexicon-based Chinese tokenizer and compare it with BPE at fixed vocabulary and model sizes.
+  \item We find that both Chinese models use fewer parameter updates and achieve higher overall accuracy than the English BPE model.
+\end{enumerate}
+
+\section{Related Work}
+\label{sec:related-work}
+
+\subsection{Linguistic Information Density and Text Encoding}
+
+Comparisons of information density depend on the unit of analysis.
+In languages with more information per syllable, speakers tend to produce fewer syllables per second \citep{coupe2019linguistic}.
+\citet{koplenig2021written} analyzed parallel texts in over 1,000 languages to estimate the encoding efficiency of writing.
+The analysis treated characters and words as separate units.
+\citet{huang2024comparative} compared the information carried by letters, characters, and interword spaces across writing systems.
+
+For language models, tokenization introduces another source of variation.
+On FLORES-200, \citet{petrov2023tokenizers} found large differences in token counts across translations under a shared tokenizer.
+\citet{arnett2025inequities} trained about 7,000 monolingual tokenizers for 97 languages.
+They found that token counts still varied across languages when corpus size, content, and vocabulary size were held constant.
+The choice of pre-tokenization rules also affected the size of these gaps.
+
+\subsection{Tokenization, Compression, and Pretraining Efficiency}
+
+\citet{ali2024tokenizer} studied tokenizer choice by training 24 monolingual and multilingual models from scratch.
+In their multilingual experiments, English-centric tokenizers increased training costs and reduced downstream performance.
+
+Studies differ on how reliably compression predicts downstream performance.
+\citet{goldman2024unpacking} varied the amount of text used to train BPE tokenizers.
+They found that better compression correlated with higher downstream scores, especially on generation tasks.
+\citet{schmidt2024pathpiece} tested this link directly with PathPiece.
+Given a vocabulary, PathPiece uses dynamic programming to minimize the token count of each document.
+Shorter sequences did not consistently improve downstream performance.
+
+The effect of compression also depends on what the experiment holds fixed.
+In experiments with SupraTok, higher compression let models read more text within a fixed token budget \citep{tanase2026supratok}.
+\citet{won2026trex} varied the tokenizer while keeping the underlying FineWeb2-HQ documents fixed.
+We match content across languages and examine how compression affects training time and the number of updates.
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=\textwidth,pagebox=cropbox]{figures/method_overview.pdf}
+  \caption{Paired pretraining and evaluation. Panel A shows the stock and lexicon-based tokenizer configurations. Panel B illustrates zero-shot evaluation on paired questions in each model's pretraining language.}
+  \label{fig:method-overview}
+\end{figure*}
+
+\subsection{Chinese Tokenization and Vocabulary Design}
+
+Chinese characters can stand alone or combine to form words.
+Written Chinese rarely marks word boundaries with spaces.
+\citet{zhu2021mvp} used automatic word segmentation to guide subword vocabulary construction and explored pretraining with multiple vocabularies.
+\citet{si2023subcharacter} encoded characters by shape or pronunciation before learning subwords.
+Both approaches shortened sequences.
+Pronunciation-based encoding also improved robustness to homophone errors.
+
+\citet{liu2026zhoblimp} used minimal pairs to assess how character- and word-level models learn Chinese syntax.
+\citet{shimizu2026revisiting} compared word and subword tokenization across four languages, including Chinese.
+Subwords generally yielded shorter sequences, but word-level models remained competitive in several settings.
+
+We extend a lexicon of standard Chinese characters and common words with frequent sequences from the training corpus.
+We use minimum-token segmentation and compare our tokenizer with BPE at fixed vocabulary and model sizes.
+
+\subsection{Cross-Lingual Pretraining with Parallel Data}
+
+\citet{mielke2019kind} used parallel texts in 69 languages to relate linguistic structure to language modeling difficulty.
+Machine translation now makes parallel data available at pretraining scale.
+\citet{wang2025transwebedu} translated English web documents into nine languages to build TransWebEdu.
+They trained a multilingual model from scratch on the resulting 1.7 trillion tokens.
+
+Both data selection and evaluation affect cross-lingual comparisons.
+\citet{seto2025dataquality} trained monolingual and bilingual models on Chinese and English originals and their translations.
+They found that topic coverage in the source corpus affected CMMLU scores.
+\citet{yang2026apples} evaluated separate monolingual models trained on parallel texts.
+They showed that differences in tokenization can bias comparisons of per-token loss across languages.
+
+We compare training time and update counts on paired Chinese and English documents.
+We hold the model architecture and hardware fixed.
+Paired questions let us test whether models trained with fewer updates maintain downstream accuracy.
+
+\section{Method}
+\label{sec:method}
+
+Motivated by cross-linguistic differences in information density, we ask whether more compact encodings can shorten pretraining while preserving downstream performance.
+We measure compactness by the number of tokens needed to encode matched documents.
+Figure~\ref{fig:method-overview} illustrates how we pair documents for pretraining and questions for evaluation.
+Our main comparison uses a separate BPE tokenizer for each language and a lexicon-based tokenizer for Chinese.
+For each tokenizer, we pretrain a model from scratch using the same architecture and hardware.
+We then examine how token counts relate to the number of parameter updates and wall-clock time.
+
+\subsection{Document-Matched Pretraining}
+\label{sec:paired-corpus}
+
+Under a fixed token budget, a model can read more documents in one language than in another.
+Differences in training content can then obscure the effect of text representation.
+We therefore match training data at the document level and let token counts vary with the language and tokenizer.
+
+\paragraph{Parallel corpus construction.}
+We use the Chinese subset of FineTranslations \citep{penedo2026finetranslations}.
+It contains Chinese web documents from FineWeb2 and their English machine translations.
+We pair each translation with its source document by ID and discard pairs flagged for incomplete translation.
+A hash of the source document ID assigns each pair to the training or validation split.
+Both languages follow the same document order within each split.
+The $N$ training pairs form the ordered sequence
+\begin{equation}
+  \mathcal{D} = \bigl[ (x_i^{\mathrm{zh}}, x_i^{\mathrm{en}}) \bigr]_{i=1}^{N},
+  \label{eq:paired-corpus}
+\end{equation}
+where $x_i^{\mathrm{zh}}$ is the $i$th Chinese document and $x_i^{\mathrm{en}}$ is its English translation.
+
+\paragraph{Pretraining protocol.}
+We encode each document in language $\ell \in \{\mathrm{zh},\mathrm{en}\}$ with tokenizer $\tau$.
+The total token count is
+\begin{equation}
+  T_{\ell,\tau} = \sum_{i=1}^{N} \bigl( |\tau(x_i^{\ell})| + 1 \bigr),
+  \label{eq:corpus-token-count}
+\end{equation}
+where $|\tau(x_i^{\ell})|$ is the length of the tokenized document.
+The extra token marks the end of each document.
+
+In our main comparison, we hold the model architecture, parameter count, vocabulary size, and number of tokens per update fixed.
+Each model makes one pass over its training corpus in the shared document order, using only complete batches.
+A more compact encoding therefore requires fewer parameter updates.
+This lets us test whether models can match or improve downstream accuracy with fewer updates and less training time.
+
+\subsection{Language-Specific Tokenization}
+\label{sec:tokenization}
+
+The token count in Equation~\eqref{eq:corpus-token-count} depends on both the vocabulary and the segmentation rule.
+To compare languages and tokenization strategies at a fixed vocabulary size, we build three tokenizers with 72k entries each.
+
+\paragraph{Language-specific BPE.}
+We sample 120,300 document pairs from the training split.
+We train separate byte-level BPE tokenizers \citep{sennrich2016subword} on the Chinese and English sides of these pairs.
+Both use the same pre-tokenization rules, initial byte alphabet, and merge procedure.
+Separate vocabularies give each language the same capacity to represent frequent sequences.
+This avoids the uneven allocation of entries that can arise in a shared multilingual vocabulary.
+
+\paragraph{Lexicon-based Chinese vocabulary.}
+Chinese characters can express meaning on their own or combine to form words.
+We use two linguistic resources to include both types of units in a seed vocabulary $\mathcal{V}_0$.
+We select characters from the \emph{Table of General Standard Chinese Characters} \citep{statecouncil2013hanzi} and words from the \emph{List of Common Words in Modern Chinese} \citep{li2021modernchinese}.
+We normalize the entries, remove duplicates, and add basic symbols and special tokens.
+This yields 58,360 seed entries.
+
+We sample 30,720 Chinese training documents.
+We first segment them using $\mathcal{V}_0$ and the minimum-token procedure below, with byte fallback for unmatched characters.
+Each matched character or word serves as an initial unit for BPE.
+We repeatedly merge frequent adjacent units to learn longer sequences of characters and words.
+We retain the first 13,384 new entries in merge order as $\mathcal{V}_{\mathrm{ext}}$.
+We also include all 256 byte values in $\mathcal{V}_{\mathrm{byte}}$ so that any input can be encoded.
+The final vocabulary size is
+\begin{equation}
+  \begin{aligned}
+    |\mathcal{V}| &= |\mathcal{V}_0| + |\mathcal{V}_{\mathrm{ext}}| + |\mathcal{V}_{\mathrm{byte}}| \\
+                  &= 58{,}360 + 13{,}384 + 256 \\
+                  &= 72{,}000.
+  \end{aligned}
+  \label{eq:lexicon-size}
+\end{equation}
+
+\paragraph{Minimum-token segmentation.}
+For a fixed vocabulary, choosing the longest match at each position can increase the total token count.
+\begin{CJK*}{UTF8}{gbsn}
+Consider two ways to segment \mbox{更多元化} (\textquotedblleft more diverse\textquotedblright).
+\begin{center}
+  \begin{tabular}{@{}lc@{}}
+    \toprule
+    Segmentation & Tokens \\
+    \midrule
+    更多~$|$~元~$|$~化 & 3 \\
+    更~$|$~多元化 & 2 \\
+    \bottomrule
+  \end{tabular}
+\end{center}
+Choosing \mbox{更} over the longer prefix \mbox{更多} leaves \mbox{多元化} intact, saving one token.
+\end{CJK*}
+
+We use dynamic programming to minimize the token count for each document under the given vocabulary \citep{schmidt2024pathpiece}.
+Let $x=(x_0,\ldots,x_{n-1})$ be a normalized document of $n$ Unicode code points.
+Let $D_i$ be the minimum number of tokens needed to encode the suffix starting at position $i$.
+Let $\mathcal{V}_{\mathrm{lex}}$ contain the ordinary entries in the vocabulary.
+The endpoints of all entries matching at $i$ form the set
+\[
+  \mathcal{M}_i = \{j \mid i < j \le n,\; x_{i:j} \in \mathcal{V}_{\mathrm{lex}}\}.
+\]
+With $D_n=0$, the backward recurrence is
+\begin{equation}
+  D_i = \min\!\left\{ \min_{j \in \mathcal{M}_i} (1+D_j),\, b_i+D_{i+1} \right\},
+  \label{eq:min-token-segmentation}
+\end{equation}
+where $b_i$ is the number of bytes in the UTF-8 encoding of $x_i$.
+The first term assigns one token to a matching entry and is infinite if no entry matches.
+The second encodes $x_i$ with one fallback token per byte.
+We break ties by preferring fewer fallback tokens, then a longer match at the current position.
+Thus $D_0$ is the minimum token count for the document, excluding the end-of-sequence token in Equation~\eqref{eq:corpus-token-count}.
+
+\subsection{Pretraining Objective and Training Cost}
+\label{sec:pretraining-cost}
+
+\paragraph{Model architecture.}
+We adapt the text decoder of Qwen3.5-0.8B-Base \citep{qwen2026qwen35} and pretrain all models from scratch.
+The decoder has 24 layers and a hidden size of 1,024.
+Each four-layer block uses three Gated DeltaNet linear attention layers followed by one gated full attention layer.
+Each layer contains a dense feed-forward network (FFN).
+The input embeddings and output projection share weights.
+
+The 72k vocabulary requires fewer embedding parameters.
+We increase the FFN intermediate dimension from 3,584 to 6,032 to keep all three models close to the reference size of 752M parameters.
+
+\paragraph{Pretraining objective.}
+We append an end-of-sequence token to each document and concatenate documents in the shared order.
+Each update processes a global batch of $B$ sequences of length $L$ from this stream.
+Let $z_t^{(b)}$ denote the token at position $t$ in sequence $b$.
+We minimize the mean cross-entropy loss for next-token prediction,
+\begin{equation}
+  \mathcal{L}(\theta) =
+  -\frac{1}{BL}\sum_{b=1}^{B}\sum_{t=1}^{L}
+  \log p_\theta\!\bigl(z_{t+1}^{(b)} \mid z_{1:t}^{(b)}\bigr),
+  \label{eq:causal-lm-loss}
+\end{equation}
+where $\theta$ denotes the model parameters.
+The final target $z_{L+1}^{(b)}$ is the next token in the stream.
+We use AdamW with bfloat16 mixed precision, linear learning-rate warmup, and cosine decay.
+
+\paragraph{Training cost.}
+For language $\ell$ and tokenizer $\tau$, the $T_{\ell,\tau}$ tokens in Equation~\eqref{eq:corpus-token-count} yield $T_{\ell,\tau}-1$ next-token prediction targets.
+Each update uses $BL$ targets.
+Counting only complete batches gives the number of updates in one pass,
+\begin{equation}
+  U_{\ell,\tau} =
+  \left\lfloor \frac{T_{\ell,\tau}-1}{BL} \right\rfloor.
+  \label{eq:pretraining-updates}
+\end{equation}
+Let $\bar{t}_{\ell,\tau}$ denote the average wall-clock time per update, including time spent on validation and checkpoint writes.
+The total pretraining time is
+\begin{equation}
+  C_{\ell,\tau} = U_{\ell,\tau}\,\bar{t}_{\ell,\tau}.
+  \label{eq:pretraining-time}
+\end{equation}
+
+With $B$ and $L$ fixed, a more compact encoding requires fewer updates.
+If the average time per update is similar across models on the same hardware, fewer updates shorten pretraining.
+They may also limit what the model learns.
+We therefore test whether models maintain downstream accuracy with fewer updates.
+
+\section{Experimental Setup}
+\label{sec:experimental-setup}
+
+We pretrain eight dense models from scratch on the same document pairs.
+We compare languages and tokenizers across three models with the same vocabulary size and parameter count.
+Five additional models test how the comparisons change with a shared tokenizer or a narrower FFN.
+
+\subsection{Data}
+\label{sec:experiment-data}
+
+\paragraph{Pretraining corpus.}
+We select 30 shards of FineTranslations containing 6,084,834 document pairs.
+We exclude 22,608 pairs flagged for incomplete translation.
+The split in Section~\ref{sec:paired-corpus} yields 6,056,210 training pairs and 6,016 validation pairs.
+Chinese models read the originals and English models read their machine translations.
+This design cannot separate the effects of language and translation.
+
+\begin{table}[!t]
+  \centering
+  \small
+  \setlength{\tabcolsep}{2pt}
+  \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lllcr@{}}
+    \toprule
+    Benchmark & Task & Source & Split & Items \\
+    \midrule
+    PIQA & Physical reasoning & EN & Val. & 1,838 \\
+    HellaSwag & Continuation & EN & Val. & 10,042 \\
+    RACE-Middle & Passage QA & EN & Test & 1,436 \\
+    ARC-Easy & Science QA & EN & Test & 2,376 \\
+    DREAM & Dialogue QA & EN & Test & 2,041 \\
+    \addlinespace[2pt]
+    Global PIQA & Physical reasoning & ZH & Test & 100 \\
+    C3 Dialogue & Dialogue QA & ZH & Test & 1,890 \\
+    \addlinespace[2pt]
+    Belebele & Passage QA & Parallel & Test & 900 \\
+    \midrule
+    \multicolumn{4}{@{}l}{Total paired questions} & 20,623 \\
+    \bottomrule
+  \end{tabular*}
+  \caption{Evaluation benchmarks by source language. We use the nonparallel Chinese test split of Global PIQA and the official parallel versions of Belebele.}
+  \label{tab:eval-data}
+\end{table}
+
+\paragraph{Evaluation benchmarks.}
+We evaluate on 20,623 paired multiple-choice questions from eight benchmarks (Table~\ref{tab:eval-data}).
+They cover physical reasoning \citep{bisk2020piqa,chang2025globalpiqa}, commonsense continuation \citep{zellers2019hellaswag}, and science question answering \citep{clark2018arc}.
+We also test comprehension of passages \citep{lai2017race,bandarkar2024belebele} and dialogues \citep{sun2019dream,sun2020c3}.
+
+\paragraph{Bilingual alignment.}
+While all pretraining documents originate in Chinese, most evaluation items originate in English.
+We use Qwen 27B to translate 17,733 items from English to Chinese and 1,990 from Chinese to English.
+We translate each question, its context, and all options.
+We align items by ID and check option counts, order, and gold answer indices.
+We pair the 900 official English and Simplified Chinese Belebele items by passage link and question number.
+We use the Qwen translation of Belebele only as a sensitivity check.
+
+\subsection{Model Configurations and Training Setup}
+\label{sec:model-configurations}
+
+\paragraph{Primary comparisons.}
+We compare \mbox{EN-BPE} and \mbox{ZH-BPE} under the same BPE training procedure.
+We repeat the cross-language comparison with \mbox{ZH-LexDP}, which uses the lexicon and minimum-token segmentation from Section~\ref{sec:tokenization}.
+The two Chinese models test different tokenization strategies on the same normalized text.
+All three have 72k vocabularies and 752.33M parameters.
+
+\paragraph{Additional controls.}
+\mbox{EN-Stock} and \mbox{ZH-Stock} share the original Qwen tokenizer and decoder configuration (248,320 embedding rows, 752.39M parameters).
+\mbox{EN-BPE-S}, \mbox{ZH-BPE-S}, and \mbox{ZH-LexDP-S} use the same 72k tokenizers as their larger counterparts.
+Keeping the original FFN width of 3,584 gives each model 571.84M parameters.
+All three use 159 warmup updates.
+
+\begin{table}[!t]
+  \centering
+  \small
+  \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lr@{}}
+    \toprule
+    Training setting & Value \\
+    \midrule
+    GPUs & $4\times$ RTX PRO 5000 \\
+    Sequence length ($L$) & 2,048 \\
+    Global batch ($B$) & 256 sequences \\
+    Microbatch per GPU & 4 sequences \\
+    Gradient accumulation & 16 steps \\
+    Tokens per update & 524,288 \\
+    \midrule
+    AdamW $(\beta_1,\beta_2)$ & $(0.9,0.95)$ \\
+    Weight decay ($\geq 2$ dimensions) & 0.1 \\
+    Gradient clipping norm & 1.0 \\
+    Peak and final learning rates & $3\times10^{-4}$, $3\times10^{-5}$ \\
+    Warmup updates (EN / ZH) & 200 / 159 \\
+    \bottomrule
+  \end{tabular*}
+  \caption{Training settings for EN-BPE, ZH-BPE, and ZH-LexDP. Both Chinese runs use 159 warmup updates.}
+  \label{tab:training-settings}
+\end{table}
+
+\paragraph{Training details.}
+The three main runs use the same four GPUs and process 524,288 tokens per update (Table~\ref{tab:training-settings}).
+After warmup, the learning rate decays over the remaining updates in one pass through the corpus.
+We validate every 250 updates and save checkpoints every 500 updates.
+
+\subsection{Evaluation Protocol}
+\label{sec:evaluation-protocol}
+
+\paragraph{Training efficiency.}
+We report updates ($U_{\ell,\tau}$), input tokens processed ($BLU_{\ell,\tau}$), and wall-clock hours.
+Timing includes validation and checkpoint writes.
+It excludes corpus preparation, tokenizer training, offline tokenization, and downstream evaluation.
+We divide elapsed time by the number of updates to obtain the mean time per update.
+
+\paragraph{Zero-shot scoring.}
+For the main results, we evaluate each final checkpoint in its pretraining language.
+In Section~\ref{sec:evaluation-language}, we evaluate three checkpoints in both languages.
+We tokenize the prompt alone and with each option, inserting a space only in English.
+Tokens can span the prompt boundary.
+We therefore find the longest token prefix shared by the prompt and all completed sequences.
+Let $q$ denote this prefix with a leading end-of-sequence token.
+For the remaining tokens $a_j$ of option $j$, we sum the conditional log probabilities
+\begin{equation}
+  S(a_j \mid q) =
+  \sum_{t=1}^{|a_j|} \log p_\theta(a_{j,t} \mid q, a_{j,<t}).
+  \label{eq:option-score}
+\end{equation}
+We select $\hat{y}=\arg\max_j S(a_j \mid q)$ and count ties within $10^{-7}$ of the highest score as incorrect.
+
+\paragraph{Accuracy and uncertainty.}
+Our primary metric, micro accuracy, weights questions equally.
+Macro accuracy weights tasks equally.
+We compute 95\% percentile intervals for accuracy differences from 10,000 paired bootstrap samples.
+We resample within each task with replacement, keeping predictions paired across models and languages.
+We draw questions sharing a passage, dialogue, or continuation source as a group and other questions individually.
+These intervals capture variation across items for fixed checkpoints and translations.
+
+\input{results_v2/main_results}
+
+\section{Results and Analysis}
+\label{sec:results}
+
+\subsection{Main Results}
+\label{sec:main-results}
+
+Across the eight models in Table~\ref{tab:main-results}, the Chinese runs consistently take less time than their English counterparts.
+The accuracy gaps vary with model size and tokenization.
+
+\paragraph{Language-specific BPE.}
+With separate 72k BPE vocabularies, \mbox{ZH-BPE} processes 22.9\% fewer tokens and takes 23.0\% less time to pretrain than \mbox{EN-BPE}.
+Despite fewer updates, its micro accuracy is 1.20 percentage points higher (95\% CI $[0.58, 1.84]$).
+At 572M, \mbox{ZH-BPE-S} trains in 22.8\% less time than \mbox{EN-BPE-S}.
+Its micro accuracy is 0.40 points higher, but the 95\% CI $[-0.23, 1.02]$ includes zero.
+
+\paragraph{Lexicon-based tokenization.}
+Compared with \mbox{EN-BPE}, \mbox{ZH-LexDP} reduces pretraining time by 22.1\% and gains 1.58 percentage points in micro accuracy (95\% CI $[0.95, 2.24]$).
+It achieves the highest micro and macro accuracy among the eight models.
+\mbox{ZH-BPE} encodes the Chinese corpus in fewer tokens, but \mbox{ZH-LexDP} scores 0.38 percentage points higher in micro accuracy.
+The 95\% CI $[-0.06, 0.82]$ includes zero at this scale.
+
+\paragraph{Shared tokenizer.}
+With the original Qwen tokenizer, \mbox{ZH-Stock} takes 14.6\% less time to pretrain than \mbox{EN-Stock}.
+
+\subsection{From Linguistic Information Density to Token Counts}
+\label{sec:encoding-length}
+
+Information per character can vary across writing systems \citep{huang2024comparative}.
+Table~\ref{tab:encoding-length} compares lengths before and after tokenization.
+
+\begin{table}[!ht]
+  \centering
+  \small
+  \setlength{\tabcolsep}{1.2pt}
+  \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+    \toprule
+    Measure & EN & ZH & Reduction & \shortstack[r]{ZH\\shorter} \\
+    \midrule
+    \multicolumn{5}{@{}l}{\textit{Training (6,056,210 pairs)}} \\
+    \addlinespace[2pt]
+    Characters & 4,338.35 & 1,276.59 & 70.57\% & $>$99.99\% \\
+    UTF-8 bytes & 4,360.69 & 3,487.00 & 20.04\% & 98.40\% \\
+    \addlinespace[2pt]
+    Shared Qwen & 919.66 & 764.34 & 16.89\% & 96.19\% \\
+    BPE 72k & 878.67 & 677.17 & 22.93\% & 98.68\% \\
+    LexDP 72k & 878.67 & 689.79 & 21.50\% & 97.01\% \\
+    \midrule
+    \multicolumn{5}{@{}l}{\textit{Validation (6,016 pairs)}} \\
+    \addlinespace[2pt]
+    Characters & 4,371.06 & 1,288.34 & 70.53\% & 100.00\% \\
+    UTF-8 bytes & 4,393.34 & 3,512.13 & 20.06\% & 98.55\% \\
+    \addlinespace[2pt]
+    Shared Qwen & 924.01 & 768.96 & 16.78\% & 95.94\% \\
+    BPE 72k & 882.29 & 682.89 & 22.60\% & 98.77\% \\
+    LexDP 72k & 882.29 & 696.45 & 21.06\% & 96.81\% \\
+    \bottomrule
+  \end{tabular*}
+  \caption{Mean lengths, reduction in total length relative to English, and share of pairs with shorter Chinese texts. Token counts include one end marker per document. We compare Chinese LexDP with English BPE.}
+  \label{tab:encoding-length}
+\end{table}
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=\textwidth]{results_v2/figures/validation_lengths.pdf}
+  \caption{Lengths of 6,016 validation pairs. Diagonals mark equal lengths on log scales. Panel (c) shows the ratio of Chinese to English token counts with 72k BPE. The last bin contains 7 ties and 67 longer Chinese sequences.}
+  \label{fig:validation-lengths}
+\end{figure*}
+
+\paragraph{Characters and bytes.}
+Across all 6,056,210 training pairs, Chinese uses 70.57\% fewer normalized Unicode code points.
+The gap shrinks to 20.04\% in UTF-8 bytes because most Chinese characters take three bytes.
+
+\paragraph{Effect of tokenization.}
+Excluding end markers, BPE tokens cover 4.94 characters on average in English and 1.89 in Chinese.
+This narrows the gap to 22.93\% in tokens.
+The reduction is 21.50\% with Chinese LexDP and 16.89\% with the shared Qwen tokenizer.
+
+\paragraph{Document-level variation.}
+With 72k BPE, Chinese uses fewer tokens in 5,976,552 training pairs (98.68\%) and 98.77\% of validation pairs (Figure~\ref{fig:validation-lengths}).
+The median reduction per training pair is 23.86\%.
+We group training pairs by English token count, with cutoffs at 256, 512, 1,024, and 2,048.
+Token savings range from 21.24\% to 23.80\% across the five groups.
+Appendix~\ref{app:translation-direction} examines both translation directions.
+
+\subsection{From Token Counts to Training Efficiency}
+\label{sec:training-efficiency}
+
+For each training interval, we divide the token count by the logged throughput.
+Summing these durations gives the time spent on batch preparation, computation, gradient communication, and optimizer updates.
+As a check, we subtract validation and checkpoint durations from wall-clock time (Table~\ref{tab:main-results}).
+The estimates agree within three seconds for all eight runs.
+
+\begin{table}[!ht]
+  \centering
+  \small
+  \setlength{\tabcolsep}{1.0pt}
+  \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+    \toprule
+    & \multicolumn{2}{c}{s/update} & & \multicolumn{3}{c}{Reduction (\%)} \\
+    \cmidrule(lr){2-3}\cmidrule(l){5-7}
+    Model & Wall & Train & Train (h) & Steps & Wall & Train \\
+    \midrule
+    EN-BPE     & 10.35 & 10.21 & 28.78 & ---   & ---   & ---   \\
+    ZH-BPE     & 10.34 & 10.21 & 22.18 & 22.93 & 22.96 & 22.94 \\
+    ZH-LexDP   & 10.26 & 10.21 & 22.59 & 21.50 & 22.14 & 21.52 \\
+    \midrule
+    EN-Stock   & 16.81 & 16.70 & 49.27 & ---   & ---   & ---   \\
+    ZH-Stock   & 17.27 & 17.01 & 41.71 & 16.89 & 14.61 & 15.33 \\
+    \midrule
+    EN-BPE-S   &  9.16 &  9.05 & 25.52 & ---   & ---   & ---   \\
+    ZH-BPE-S   &  9.18 &  9.05 & 19.65 & 22.93 & 22.81 & 23.00 \\
+    ZH-LexDP-S &  9.09 &  9.04 & 20.00 & 21.50 & 22.14 & 21.64 \\
+    \bottomrule
+  \end{tabular*}
+  \caption{Wall-clock (Wall) and training-only (Train) times. Reductions are relative to each group's English model.}
+  \label{tab:cost-breakdown}
+\end{table}
+
+\paragraph{Cost per update.}
+With 72k BPE, training time per update differs by less than 0.10\% between languages at both sizes (Table~\ref{tab:cost-breakdown}).
+The 2,327 fewer updates in Chinese thus explain nearly all the savings (Equation~\eqref{eq:pretraining-time}).
+Training time falls by 6.60 hours (22.94\%) at 752M and 5.87 hours (23.00\%) at 572M.
+With LexDP, training time also falls almost in proportion to the number of updates.
+With the shared tokenizer, Chinese updates take 1.87\% longer, so 16.89\% fewer updates save 15.33\% in training time.
+
+At 752M, \mbox{ZH-LexDP} saves a further 15.17 minutes on checkpoint writes relative to \mbox{EN-BPE}.
+
+\paragraph{Fixed time budget.}
+We give \mbox{ZH-LexDP-S} the same wall-clock budget as \mbox{EN-BPE-S}.
+We train from scratch on a larger corpus and extend the learning rate decay schedule.
+
+\begin{table}[!ht]
+  \centering
+  \small
+  \setlength{\tabcolsep}{1.5pt}
+  \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+    \toprule
+    Model & \shortstack[r]{Tokens\\(B)} & \shortstack[r]{Time\\(h)} & \shortstack[r]{Docs.\\(M)} & \shortstack[r]{Acc.\\(\%)} \\
+    \midrule
+    EN-BPE-S              & 5.32 & 25.83 & 6.06 & 37.68 \\
+    ZH-LexDP-S            & 4.18 & 20.11 & 6.06 & 38.64 \\
+    ZH-LexDP-S$^{\dagger}$ & 5.32 & 25.83 & 7.71 & 38.78 \\
+    \bottomrule
+  \end{tabular*}
+  \caption{Complete documents and micro accuracy for 572M models. $\dagger$ marks the time-matched run.}
+  \label{tab:coverage-budget}
+\end{table}
+
+In 25.83 hours, both models process 5.32B tokens, but the Chinese model reads 1.66~million more documents (+27.4\%, Table~\ref{tab:coverage-budget}).
+Compared with the original Chinese run, validation loss falls from 3.9923 to 3.9150 nats per token.
+The gain in micro accuracy is uncertain (0.14 points, 95\% CI $[-0.25, 0.52]$).
+
+\subsection{Task Gains and Context Dependence}
+\label{sec:task-differences}
+
+\paragraph{Task contributions.}
+Two tasks account for most of the gain in micro accuracy at 752M (Table~\ref{tab:task-differences}).
+Compared with \mbox{EN-BPE}, \mbox{ZH-BPE} answers 214 more questions correctly on \mbox{HellaSwag} and 59 more on DREAM.
+For \mbox{ZH-LexDP}, the corresponding gains are 230 and 82.
+These tasks account for 58.59\% of all questions and 95.71\% of the net gain for \mbox{ZH-LexDP} (312 of 326).
+For \mbox{ZH-BPE}, the 273 additional correct answers on these tasks offset a net loss of 25 elsewhere.
+
+\begin{table}[!ht]
+  \centering
+  \small
+  \setlength{\tabcolsep}{1.5pt}
+  \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
+    \toprule
+    Task & Items & ZH-BPE & ZH-LexDP \\
+    \midrule
+    HellaSwag       & 10,042 & $+2.13$ & $+2.29$ \\
+    DREAM           &  2,041 & $+2.89$ & $+4.02$ \\
+    Other six tasks &  8,540 & $-0.29$ & $+0.16$ \\
+    \midrule
+    All eight (micro) & 20,623 & $+1.20$ & $+1.58$ \\
+    All eight (macro) &    --- & $+1.17$ & $+1.98$ \\
+    \bottomrule
+  \end{tabular*}
+  \caption{Accuracy differences from EN-BPE in percentage points. Micro accuracy weights questions equally. Macro accuracy weights tasks equally.}
+  \label{tab:task-differences}
+\end{table}
+
+\paragraph{Effect of task weighting.}
+Across the remaining six tasks, both Chinese models score within 0.30 percentage points of \mbox{EN-BPE} in micro accuracy.
+Both paired 95\% confidence intervals include zero.
+Giving all eight tasks equal weight preserves the ranking of the three models.
+The macro accuracy gain is 1.17 percentage points for \mbox{ZH-BPE} (95\% CI $[-0.56, 2.91]$) and 1.98 for \mbox{ZH-LexDP} (95\% CI $[0.39, 3.59]$).
+
+\paragraph{Context controls.}
+We test all 12,083 HellaSwag and DREAM items without their original context.
+The analysis is exploratory because we chose these tasks after seeing the results.
+
+We compare the full prompt with two controls.
+First, we score each option in isolation.
+Second, we substitute a context of similar length from another source in the same task.
+Both languages use the same replacement item.
+We swap the entire scenario in HellaSwag.
+In DREAM, we swap the dialogue but keep the question.
+
+We tokenize options separately to keep their tokens fixed across conditions.
+This changes the full-prompt totals by at most nine correct answers per model relative to joint tokenization.
+The original answer may no longer be correct under either control.
+We therefore track how often each model selects the original gold option.
+
+\begin{table}[!ht]
+  \centering
+  \small
+  \setlength{\tabcolsep}{1.0pt}
+  \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+    \toprule
+    & \multicolumn{3}{c}{Gold option (\%)} & \multicolumn{2}{c}{Gain (pp)} \\
+    \cmidrule(lr){2-4}\cmidrule(l){5-6}
+    Model & Full & Opt. & Swap & vs.\ Opt. & vs.\ Swap \\
+    \midrule
+    EN-BPE         & 31.97 & 28.35 & 28.29 & $+3.62$ & $+3.68$ \\
+    ZH-BPE         & 34.16 & 29.81 & 29.59 & $+4.35$ & $+4.58$ \\
+    ZH-LexDP       & 34.49 & 29.86 & 29.63 & $+4.63$ & $+4.87$ \\
+    \midrule
+    Mix-Stock (EN) & 30.60 & 27.75 & 27.68 & $+2.85$ & $+2.91$ \\
+    Mix-Stock (ZH) & 33.12 & 29.12 & 28.86 & $+4.01$ & $+4.26$ \\
+    \bottomrule
+  \end{tabular*}
+  \caption{Selection rates for the original gold option across 12,083 items. Gains compare the full prompt with options alone (Opt.) or a mismatched context (Swap). All gains use unrounded rates.}
+  \label{tab:context-controls}
+\end{table}
+
+\paragraph{Context gains.}
+We define context gain as the increase in this rate when we restore the full prompt (Table~\ref{tab:context-controls}).
+We test three monolingual models and one bilingual model, \mbox{Mix-Stock} (Section~\ref{sec:evaluation-language}), all at 752M.
+
+All four models benefit from the original context on both tasks.
+Relative to mismatched contexts, the three monolingual models gain 9.36--12.69 points on DREAM and 2.53--3.28 on HellaSwag.
+
+Part of the language gap is already present in the options.
+With options alone, \mbox{ZH-BPE} leads \mbox{EN-BPE} by 1.46 points and \mbox{ZH-LexDP} by 1.51.
+The full prompts widen these gaps to 2.19 and 2.52 points, respectively.
+
+\subsection{Robustness to Scoring and Translation}
+\label{sec:evaluation-robustness}
+
+\paragraph{Option length.}
+Summing token log probabilities can favor shorter options.
+We divide each score in Equation~\eqref{eq:option-score} by the number of characters in the option.
+Across eight tasks, the gains over \mbox{EN-BPE} widen to 2.30 points for \mbox{ZH-BPE} and 2.87 for \mbox{ZH-LexDP} (Table~\ref{tab:evaluation-robustness}).
+HellaSwag and DREAM still account for most of both gains.
+
+\begin{table}[!ht]
+  \centering
+  \small
+  \setlength{\tabcolsep}{1.5pt}
+  \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
+    \toprule
+    Condition & Items & ZH-BPE & ZH-LexDP \\
+    \midrule
+    Original scores & 20,623 & $+1.20$ & $+1.58$ \\
+    Per character   & 20,623 & $+2.30$ & $+2.87$ \\
+    Stable boundary &  8,191 & $+1.43$ & $+1.81$ \\
+    Unflagged items & 19,944 & $+1.27$ & $+1.57$ \\
+    \bottomrule
+  \end{tabular*}
+  \caption{Micro accuracy differences from EN-BPE in percentage points. The last two rows apply separate filters to the original scores.}
+  \label{tab:evaluation-robustness}
+\end{table}
+
+\paragraph{Tokenization boundaries.}
+Appending an option can change the final tokens of the prompt and thus where scoring begins.
+On 8,191 items, the prompt tokens remain unchanged for every option and all three models.
+Both Chinese models retain higher micro accuracy on this subset.
+
+\paragraph{Translation checks.}
+We flag items if distinct options become identical in translation or if a digit sequence occurs less often than in the source.
+Of 19,723 machine-translated items, 679 trigger either check.
+Excluding them changes both accuracy gaps by less than 0.10 percentage points.
+HellaSwag and DREAM still account for 301 of the 314 additional correct answers for \mbox{ZH-LexDP}.
+
+Appendix~\ref{app:evaluation-robustness} reports the results and paired confidence intervals for each task.
+
+\paragraph{Differences in context gains.}
+For each control in Table~\ref{tab:context-controls}, we subtract the English context gain from the Chinese gain.
+We resample HellaSwag sources and DREAM dialogues separately, holding swaps fixed.
+All models and conditions share the same 10,000 bootstrap draws.
+
+\begin{table}[!ht]
+  \centering
+  \small
+  \setlength{\tabcolsep}{1.2pt}
+  \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrr@{}}
+    \toprule
+    Comparison & Options only & Mismatched context \\
+    \midrule
+    \multicolumn{3}{@{}l}{\textit{Sum of log probabilities}} \\
+    \addlinespace[2pt]
+    BPE       & $+0.74\;[-0.07, 1.55]$ & $+0.89\;[0.15, 1.65]$ \\
+    LexDP     & $+1.02\;[0.20, 1.81]$  & $+1.18\;[0.42, 1.97]$ \\
+    Mix-Stock & $+1.16\;[0.37, 1.94]$  & $+1.35\;[0.57, 2.13]$ \\
+    \midrule
+    \multicolumn{3}{@{}l}{\textit{Per character}} \\
+    \addlinespace[2pt]
+    BPE       & $+2.43\;[1.39, 3.49]$ & $+2.76\;[1.74, 3.78]$ \\
+    LexDP     & $+2.72\;[1.66, 3.78]$ & $+3.49\;[2.46, 4.51]$ \\
+    Mix-Stock & $+3.20\;[2.15, 4.25]$ & $+3.14\;[2.12, 4.16]$ \\
+    \bottomrule
+  \end{tabular*}
+  \caption{Chinese minus English context gains in percentage points with paired 95\% confidence intervals. The first two rows in each block use EN-BPE as the reference. Mix-Stock compares languages at fixed weights.}
+  \label{tab:context-gaps}
+\end{table}
+
+With summed scores, the BPE gap is 0.74 points for options alone and 0.89 for mismatched contexts (Table~\ref{tab:context-gaps}).
+Only the first interval includes zero.
+Both LexDP intervals lie above zero.
+Comparing the two Chinese models directly, LexDP gains 0.28 points more than BPE against options alone (95\% CI $[-0.34, 0.91]$) and 0.29 more against mismatched contexts ($[-0.32, 0.90]$).
+
+Character normalization widens all six cross-language gaps.
+Six Chinese DREAM translations omit the question.
+Removing these pairs changes each estimate by less than 0.03 points.
+
+\paragraph{Holding model weights fixed.}
+\mbox{Mix-Stock} also gains more from Chinese prompts.
+With summed scores, its gaps exceed those for LexDP by 0.14 and 0.17 points, respectively.
+All four paired intervals comparing BPE or LexDP with \mbox{Mix-Stock} include zero.
+Wording, translation quality, and option preferences may all contribute to the gaps.
+
+\subsection{Pretraining and Evaluation Languages}
+\label{sec:evaluation-language}
+
+In Table~\ref{tab:main-results}, the pretraining and test languages vary together.
+We now evaluate three 752M models on both versions of all 20,623 questions (Table~\ref{tab:evaluation-language}).
+All use the same architecture and the original Qwen tokenizer.
+\mbox{Mix-Stock} sees one document per pair, half in each language.
+Chinese accounts for 45.39\% of its 5.10B tokens.
+
+\begin{table}[!ht]
+  \centering
+  \small
+  \setlength{\tabcolsep}{2pt}
+  \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
+    \toprule
+    & & \multicolumn{2}{c}{Evaluation language} \\
+    \cmidrule(l){3-4}
+    Model & Time (h) & Chinese & English \\
+    \midrule
+    ZH-Stock  & 42.35 & 38.62 & 30.89 \\
+    Mix-Stock & 45.71 & 37.40 & 35.81 \\
+    EN-Stock  & 49.60 & 29.45 & 37.38 \\
+    \midrule
+    \multicolumn{2}{@{}l}{Matching advantage (pp)} & $+9.16$ & $+6.49$ \\
+    \multicolumn{2}{@{}l}{Paired 95\% CI} & $[8.51, 9.81]$ & $[5.88, 7.10]$ \\
+    \bottomrule
+  \end{tabular*}
+  \caption{Pretraining time and micro accuracy (\%). The last two rows compare ZH-Stock with EN-Stock in Chinese and EN-Stock with ZH-Stock in English. Differences use unrounded scores.}
+  \label{tab:evaluation-language}
+\end{table}
+
+\paragraph{Fixed test language.}
+On identical Chinese inputs, \mbox{ZH-Stock} outperforms \mbox{EN-Stock} on all eight tasks.
+The ranking reverses on every task in English.
+With equal weight on the two tests, matching the pretraining and test languages improves accuracy by 7.83 percentage points (95\% CI $[7.34, 8.31]$).
+\mbox{Mix-Stock} trails the better monolingual model by 1.22 points in Chinese and 1.57 in English.
+
+\paragraph{Fixed model weights.}
+Using one checkpoint, \mbox{Mix-Stock} answers 7,713 questions correctly in Chinese and 7,385 in English, a gap of 1.59 points (95\% CI $[0.95, 2.22]$).
+HellaSwag and DREAM account for 296 of the 328 additional correct answers in Chinese (Appendix~\ref{app:mixed-evaluation}).
+Pooling the other six tasks gives a gap of 0.37 points ($[-0.76, 1.48]$).
+On this subset, the monolingual models' matching advantage averages 11.45 points ($[10.58, 12.30]$).
+
+\paragraph{Comparing language gaps.}
+We compare each monolingual pair's Chinese--English gap with that of \mbox{Mix-Stock} (Table~\ref{tab:language-gaps}).
+Each monolingual model answers in its pretraining language.
+We resample source clusters jointly across models and languages (Section~\ref{sec:evaluation-protocol}).
+
+\begin{table}[!ht]
+  \centering
+  \small
+  \setlength{\tabcolsep}{1.1pt}
+  \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
+    \toprule
+    Model pair (ZH / EN) & Gap & $\Delta$ & 95\% CI for $\Delta$ \\
+    \midrule
+    ZH-Stock / EN-Stock & $+1.24$ & $-0.35$ & $[-0.93, 0.24]$ \\
+    ZH-BPE / EN-BPE     & $+1.20$ & $-0.39$ & $[-1.02, 0.24]$ \\
+    ZH-LexDP / EN-BPE   & $+1.58$ & $-0.01$ & $[-0.65, 0.64]$ \\
+    \bottomrule
+  \end{tabular*}
+  \caption{Gaps in micro accuracy (Chinese minus English) across all eight tasks. $\Delta$ is each pair's gap minus the \mbox{Mix-Stock} gap. All values are in percentage points.}
+  \label{tab:language-gaps}
+\end{table}
+
+All three confidence intervals for $\Delta$ include zero.
+The higher scores in Chinese also occur with fixed weights.
+Since wording and tokenization change across languages, these gaps alone cannot isolate the effect of pretraining in Chinese.
+
+\subsection{Training and Validation Loss}
+\label{sec:training-validation-loss}
+
+Training and validation losses fall rapidly at first, then more slowly (Figure~\ref{fig:dense-loss-all8}).
+The Chinese models finish one pass in fewer updates, with validation loss still declining.
+
+\input{results_v2/dense_loss_all8}
+
+\paragraph{Model size.}
+For each of the three 72k tokenizers, the 752M model has lower validation loss than its 572M counterpart at every evaluation from step 500 onward.
+After one pass, the two Chinese BPE models reach 4.0492 and 4.1114 nats per token, respectively.
+The corresponding LexDP losses are 3.9360 and 3.9923.
+Extending both LexDP runs to 5.57B tokens lowers each loss by about 0.03 nats per token.
+
+\paragraph{Document loss.}
+Tokenization changes the unit of prediction.
+We compare total negative log-likelihood (NLL) on 6,016 Chinese validation documents (Table~\ref{tab:document-nll}).
+All five Chinese models use the same 6,802 nonoverlapping spans, each starting with an unscored end marker.
+We score every text token and one end marker per document.
+
+\begin{table}[!ht]
+  \centering
+  \small
+  \setlength{\tabcolsep}{2pt}
+  \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+    \toprule
+    Model & Tokens & \multicolumn{2}{c}{NLL/token} & \multicolumn{2}{c}{Total NLL} \\
+    \cmidrule(lr){3-4}\cmidrule(l){5-6}
+    & (M) & 7,500 & Final & 7,500 & Final \\
+    \midrule
+    ZH-BPE-S   & 4.11 & 4.11 & 4.10 & 16.87 & 16.85 \\
+    ZH-LexDP-S & 4.19 & 3.98 & 3.97 & 16.68 & 16.64 \\
+    \addlinespace[2pt]
+    ZH-BPE     & 4.11 & 4.04 & 4.04 & 16.61 & 16.59 \\
+    ZH-LexDP   & 4.19 & 3.92 & 3.91 & 16.44 & 16.40 \\
+    ZH-Stock   & 4.61 & ---  & 3.59 & ---   & 16.56 \\
+    \bottomrule
+  \end{tabular*}
+  \caption{NLL per token (nats) and total NLL (million nats) at step 7,500 and after one pass (Final).}
+  \label{tab:document-nll}
+\end{table}
+
+After one pass, \mbox{ZH-LexDP} has 9.05\% higher NLL per token than \mbox{ZH-Stock}.
+It uses 9.18\% fewer tokens, so its total NLL is 0.97\% lower.
+Chinese BPE uses 1.95\% fewer tokens than LexDP, yet its total NLL is 1.24\% higher at 572M and 1.13\% higher at 752M.
+
+\paragraph{Matched updates.}
+LexDP takes 145 more updates per pass than BPE (7,967 vs.\ 7,822).
+At step 7,500 (3.93B tokens), BPE's total NLL is already 1.18\% higher at 572M and 1.07\% higher at 752M.
+A paired bootstrap over documents (10,000 resamples) gives 95\% intervals of $[1.14\%, 1.22\%]$ and $[1.03\%, 1.11\%]$, respectively.
+Even the final BPE models have higher total NLL than LexDP at step 7,500.
+At the matched step, BPE has read 105,834 more complete documents and has a slightly lower learning rate.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+We studied how linguistic information density relates to pretraining efficiency across 6.06 million Chinese--English document pairs.
+With separate 72k BPE vocabularies, Chinese originals required 22.9\% fewer tokens than their English translations.
+Time per update was nearly identical, so fewer updates cut training time by about 23\%.
+At 572M, Chinese LexDP processed more documents than English BPE in the same time.
+
+Shorter sequences did not guarantee lower loss.
+Chinese BPE used slightly fewer tokens than our lexicon-based tokenizer, LexDP.
+LexDP achieved lower total NLL on the same Chinese validation documents.
+We observed this at both model sizes after one pass through the corpus.
+The difference persisted when we matched the number of updates.
+
+At 752M, Chinese BPE and LexDP achieved higher overall accuracy than English BPE despite fewer updates.
+Most gains came from HellaSwag and DREAM.
+Even with the weights of \mbox{Mix-Stock} fixed, accuracy was higher in Chinese.
+On identical test inputs, the monolingual model pretrained in the test language led on all eight tasks.
+
+Better machine translation makes it easier to adapt pretraining corpora to new languages.
+We suggest choosing the language and tokenizer jointly to balance training efficiency and target-language performance.
+
+\bibliography{custom}
+
+\appendix
+\section{Evaluation Sensitivity by Task}
+\label{app:evaluation-robustness}
+
+Table~\ref{tab:robustness-by-task} breaks down the four comparisons in Table~\ref{tab:evaluation-robustness}.
+We use the same three 752M checkpoints throughout.
+For Belebele, we use the official English and Chinese versions.
+
+\input{results_v2/robustness_by_task}
+
+\paragraph{Scoring and subsets.}
+For character normalization, we count Unicode code points after removing leading and trailing whitespace.
+For the boundary check, we keep an item only if the standalone prompt remains a token prefix of every completed prompt for all three models.
+For the translation check, we compare the number of distinct options before and after translation.
+We also compare counts of digit sequences in each context and option after Unicode NFKC normalization.
+Nine items have fewer distinct options and 670 have fewer occurrences of a source digit sequence.
+The two sets do not overlap.
+Spelling out a number can trigger a flag even when the translation preserves its meaning.
+
+\paragraph{Paired uncertainty.}
+Following Section~\ref{sec:evaluation-protocol}, we resample source clusters within each task and use the same draws for all models and conditions.
+We apply each filter after resampling and divide by the number of retained items in each draw.
+The intervals describe variation across evaluation items for fixed checkpoints and translations.
+They are pointwise intervals without adjustment for multiple comparisons.
+
+\paragraph{Task composition.}
+The two filters change the mix of tasks.
+For example, the boundary check retains 2,383 of 10,042 HellaSwag items and 795 of 2,041 DREAM items.
+On the retained DREAM items, both confidence intervals include zero.
+The subset comparisons therefore do not isolate the effect of changing the tokenization boundary on the same questions.
+
+\section{Bilingual Evaluation of Mix-Stock}
+\label{app:mixed-evaluation}
+
+\paragraph{Document selection.}
+Within each split, we group consecutive document pairs into blocks of two.
+We take the Chinese original from one pair and the English translation from the other.
+A hash of the split, block index, and a fixed seed determines which language comes first.
+The training corpus contains 3,028,105 documents in each language.
+We train for 9,726 updates, including 194 warmup steps.
+
+\paragraph{Paired evaluation.}
+We score all options with Equation~\eqref{eq:option-score} using the final checkpoint.
+Table~\ref{tab:mixed-by-task} compares the two versions of each task.
+We pair predictions by question and resample the same source clusters in both languages (Section~\ref{sec:evaluation-protocol}).
+When tasks receive equal weight, the gap narrows to 1.11 percentage points and the 95\% interval includes zero.
+
+\input{results_v2/mixed_by_task}
+
+\newpage
+\section{Token Counts by Translation Direction}
+\label{app:translation-direction}
+
+All English documents in our pretraining corpus are translations from Chinese.
+We therefore check whether Chinese still requires fewer tokens when English is the source language.
+
+\paragraph{Human and machine translations.}
+We use 130 English and 155 Chinese news articles from WMT20 \citep{barrault2020findings}.
+We compare each article with two human translations, reporting the two reference sets separately.
+For machine translation, we use the BiST development splits \citep{mxode2024bist}.
+They contain 24,400 English-to-Chinese and 2,200 Chinese-to-English segment pairs.
+
+\paragraph{Counting tokens.}
+We apply the tokenizers from Section~\ref{sec:encoding-length} to individual WMT20 articles and BiST segments without adding end markers.
+For both directions, we compute $100(1-T_{\mathrm{zh}}/T_{\mathrm{en}})$ from the total token counts in Chinese and English.
+
+\begin{table}[!ht]
+  \centering
+  \small
+  \setlength{\tabcolsep}{1.5pt}
+  \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcrrr@{}}
+    \toprule
+    Data & Direction & Qwen & BPE & LexDP \\
+    \midrule
+    WMT20-A & EN$\to$ZH &  7.03 & 21.36 & 18.60 \\
+    WMT20-B & EN$\to$ZH & 11.54 & 23.48 & 20.17 \\
+    BiST    & EN$\to$ZH & 10.93 & 20.15 & 14.79 \\
+    \midrule
+    WMT20-A & ZH$\to$EN & 27.81 & 30.63 & 31.19 \\
+    WMT20-B & ZH$\to$EN & 27.63 & 30.64 & 31.20 \\
+    BiST    & ZH$\to$EN & 28.34 & 27.93 & 26.21 \\
+    \bottomrule
+  \end{tabular*}
+  \caption{Reduction in total tokens (\%) for Chinese relative to English. A and B denote \texttt{newstest2020} and \texttt{newstestB2020}. Qwen uses a shared vocabulary. BPE uses separate 72k vocabularies. LexDP uses English BPE as its baseline.}
+  \label{tab:translation-direction}
+\end{table}
+
+Chinese uses fewer tokens overall in both directions under all three settings (Table~\ref{tab:translation-direction}).
+With 72k BPE, the two sets of Chinese translations use 21.36\% and 23.48\% fewer tokens than the English news articles.
+The corresponding reduction on BiST is 20.15\%.
+The gaps are larger for Chinese originals, but the two directions cover different texts.
+We cannot isolate the effect of translation direction on the size of the gap.
+
+\end{document}

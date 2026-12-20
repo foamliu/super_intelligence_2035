@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>论文观察日报 · 2026-12-20 · research 线</title>
+<style>
+  :root { --primary:#0b3d6e; --accent:#1f6feb; --bg:#f6f8fa; --card:#fff; --border:#d0d7de; --text:#1f2328; --muted:#59636e; --ok:#1a7f37; --warn:#9a6700; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+         color:var(--text); background:var(--bg); line-height:1.72; font-size:15px; }
+  .wrap { max-width:980px; margin:0 auto; padding:30px 20px 80px; }
+  header.hero { background:linear-gradient(135deg,#0b3d6e 0%,#1f6feb 100%); color:#fff; border-radius:14px;
+                padding:26px 30px; margin-bottom:20px; box-shadow:0 8px 24px rgba(11,61,110,.18); }
+  header.hero h1 { margin:0 0 7px; font-size:24px; }
+  header.hero .sub { font-size:14px; opacity:.95; }
+  header.hero .meta { margin-top:10px; font-size:13px; opacity:.92; }
+  .note { background:#fff8ef; border:1px solid #f0d9b5; border-left:4px solid #9a6700; border-radius:8px;
+          padding:10px 16px; font-size:13px; color:#6a4a00; margin-bottom:18px; }
+  h3.sec { color:var(--primary); border-bottom:2px solid #d8e3ef; padding-bottom:6px; margin:30px 0 16px; font-size:18px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px 20px; margin:14px 0;
+          box-shadow:0 1px 3px rgba(0,0,0,.04); }
+  .card h2 { font-size:16.5px; margin:0 0 10px; color:var(--primary); line-height:1.5; }
+  table.kv { border-collapse:collapse; width:100%; font-size:14px; }
+  table.kv th, table.kv td { border:1px solid var(--border); padding:8px 11px; text-align:left; vertical-align:top; }
+  table.kv th { width:112px; background:#eef3f8; color:var(--primary); font-weight:600; white-space:nowrap; }
+  table.lines { border-collapse:collapse; width:100%; font-size:14px; }
+  table.lines th, table.lines td { border:1px solid var(--border); padding:8px 11px; text-align:left; vertical-align:top; }
+  table.lines th { background:#eef3f8; color:var(--primary); font-weight:600; }
+  a { color:var(--accent); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .tag { display:inline-block; padding:1px 8px; border-radius:999px; font-size:12.5px; background:#e8f0fe; color:#1a4d8f; }
+  .tag.sci { background:#eef7ee; color:#1a7f37; }
+  .tag.b { background:#f3eefc; color:#6f42c1; }
+  ul { margin:8px 0 4px 20px; padding:0; }
+  li { margin:4px 0; }
+  .small { font-size:13.5px; color:var(--muted); }
+  code { background:#f0f3f6; padding:1px 5px; border-radius:4px; font-size:13px; }
+  details { border:1px dashed var(--border); border-radius:10px; padding:8px 14px; margin:12px 0; background:#fbfcfe; }
+  details summary { cursor:pointer; font-weight:600; color:var(--primary); }
+  footer { margin-top:36px; padding-top:14px; border-top:1px solid var(--border); color:var(--muted); font-size:12.5px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <h1>论文观察日报 · 2026-12-21</h1>
+  <div class="sub">research 线 · 双轨（A 最新论文 50% / B 经典论文 50%）· <b>r493（00:00）</b> · A 轨一次收满 5/5 · B 轨 +3 → 1076（#1074–#1076）；作者网 +4 → 1669（X 252）；发信 411（今日 0/36）· 回信 0 新（IMAP 116；实质 22 封/21 人 ≈5.35%）；每日译介 1 篇（2612.28351v1）</div>
+  <div class="meta">今日进度：A 轨 <b>5 / 5</b> ｜ B 轨 <b>+3 → 1076</b> ｜ 作者网 <b>1669</b>（X 252；r493 +4）｜ 发信 <b>411</b>（今日 0/36）｜ 回信 <b>0 新</b>（IMAP 116；实质 22 封/21 人 ≈5.35% + 婉拒 4 = 26/24 ≈6.33%）｜ 每日译介 <b>1 篇</b>（2612.28351v1）</div>
+  <div class="meta">数据源：arXiv API（<code>export.arxiv.org</code>，r493 15/15 查询 <code>HTTP 200</code> + XML + 真实 <code>published</code>；<code>window_mode=override</code> 120h，kept 248 / dropped 323；5 篇 PDF <code>200</code> + <code>%PDF-</code> + <code>pdftotext</code> 可解析）· B 轨（r493）：OpenAlex 3/3 <code>200</code>（#1074 11567 / #1075 11851 / #1076 8654）+ Crossref 1/3 <code>200</code>（#1075 8081；#1074/#1076 未收录）+ Semantic Scholar 1/3 <code>200</code>（#1075 11389；#1074/#1076 <code>429</code> 未取得）+ PDF #1074 未取〔dbpubs HTML / ilpubs 000〕、#1075 arXiv <code>200</code> 10 页 / 8,101 词、#1076 PMLR <code>200</code> 9 页 / 6,368 词 · 生成时间：2026-12-21 00:2x CST ｜ 共 5 篇 A 轨推荐 + 3 篇 B 轨经典（#1074–#1076）</div>
+</header>
+<div class="note">⚠️ <b>推荐 = 待读线索，非结论</b>。所有论文数字均为<b>作者自报</b>，本线<b>未复现</b>；A 轨每条 abs 均实测 <code>HTTP 200</code> + XML + 真实 <code>published</code>（铁律「200 ≠ 有料」）；PDF 已下载 v1 并按 <code>pdftotext</code> 核对摘要/数字。B 轨被引数 OpenAlex / Crossref / Semantic Scholar 三源（查询日 2026-12-21，禁跨源比较）；#1074 PDF 未取〔dbpubs 返回 HTML；ilpubs 000〕，摘要据 OpenAlex；#1074/#1076 S2 <code>429</code> 未取得。图/数字引用请注明原论文出处；本轮无原图转载。</div>
+
+<h3 class="sec">A 轨 · 今日推荐（5 / 5）</h3>
+
+<div class="card">
+  <h2>1. History-Aware and Scope-Constrained Skill Evolution for Coding Agents</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>提出 EvoGraph：面向编码 agent 的「历史感知 + 范围约束」技能自演化框架，把可复用知识表示成技能并维护演化历史图（EHG），保留历史技能版本及其修订/派生/合并关系以缓解反复更新导致的知识退化，同时记录每个技能的仓库范围并据此约束技能检索与更新以降低跨仓库污染；在 SWE-bench Verified 与 Pro 上以 Qwen3.6-27B、GPT-5 mini、DeepSeek-V4-Flash、GPT-6-Luna 四模型评测，resolution rate 相对全部基线平均提升 6.90%–14.04%。</td></tr>
+    <tr><th>作者/机构</th><td>Xuyang Zheng · Zhonghao Jiang · Zhongxin Liu 等 6 位（浙江大学 / 蚂蚁集团；ICLR 2027）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-17（v1；24 页）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.AI</code> · <span class="tag">借鉴</span> · agent harness / 技能演化 / coding agent</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.28888v1">arxiv.org/abs/2612.28888</a></td></tr>
+    <tr><th>推荐理由</th><td>直接服务 <b>harness / designflow / posttrain / zhulong</b>：① 技能库自演化保留版本历史与仓库范围，防退化与跨仓库污染；② SWE-bench Verified/Pro × 4 模型，resolution rate 平均相对提升 6.90%–14.04%；③ EHG 检索/更新范围约束可作 agent 记忆/技能库设计参照；作者自报、未复现。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>2. Mitigating Early-Turn Credit Failure in Agentic RL via Rollout-Free Reattribution</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>从理论与实证指出长程 agentic RL 的「早期轮次信用失效」：无 critic 方法中蒙特卡洛估计在早期轮次被采样噪声主导、终局代理信号与早期动作关联弱；提出 FOLIA 无 rollout 插件方法，用反事实消融环境响应估计每轮局部影响、用终局 hindsight 分数锚定方向，并以置信门融合重分配各轮信用；在多种长程 agent 任务上持续改进现有 RL 算法，计算开销可忽略。</td></tr>
+    <tr><th>作者/机构</th><td>Xuyuan Liu · Yeon Seonwoo · Limeng Cui 等 9 位（Dartmouth College / Amazon；ICLR 2027）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-17（v1；27 页）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.LG</code> · <span class="tag">借鉴</span> · agentic RL / credit assignment / 长程任务</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.28717v1">arxiv.org/abs/2612.28717</a></td></tr>
+    <tr><th>推荐理由</th><td>直接服务 <b>posttrain / zhulong / harness</b>：① 长程 agentic RL 稀疏终局奖励下早期轮次信用不可靠；② FOLIA 无 rollout、反事实消融 + 终局 hindsight + 置信门；③ 可作现有 RL 基线的即插即用模块，开销近零；作者自报、未复现。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>3. Gated Delta Hyper-Connections: Separating Residual Mixing from State Retention</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>指出多流残差架构（mHC）中混合与状态保留未分离：双随机混合下流平均分量不被衰减，实测 18/30 层 mHC 模型层输入绝对最大值随深度增长 6.1×/13.8×，写门更集中且总质量流失；提出 Gated Delta Hyper-Connections（GDHC），在既有读写映射上加入全局衰减与写对齐擦除以显式控制保留；在 4B/7B MoE（0.55B/0.91B 激活）上训练与 held-out loss 更低，较大模型 10 任务均值 iHC +0.86–1.30 / mHC +0.13–0.25，深层/浅层激活最大比 13.8→1.5。</td></tr>
+    <tr><th>作者/机构</th><td>Junyuan Shang · Zhuangfei Hu · Yehan Yang 等 7 位（百度 ERNIE 团队 / 香港科技大学（广州）/ 中科院计算所；ICLR 2027）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-17（v1；26 页）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.LG</code> · <span class="tag">借鉴</span> · 预训练 / 多流残差 / MoE 架构</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.29156v1">arxiv.org/abs/2612.29156</a></td></tr>
+    <tr><th>推荐理由</th><td>直接服务 <b>pretrain / zhulong / harness</b>：① 多流残差的混合与保留分开控制；② 4B/7B MoE 上训练与 held-out loss 更低，10 任务均值 +0.13–1.30；③ 诊断显示深层激活堆积缓解（13.8→1.5），可作架构消融基线；作者自报、未复现。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>4. SightLine: What a Vision-Language Model Reads From an Image Is Not What It Answers From</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>提出 SightLine「认证注入」测试：在 legend-lookup 任务中固定符号像素只改其分配标签，独立探针仍能以 1.00 准确率从视觉 token 读出标签（视觉编码器已写入），但语言模型在中层把标签覆写为另一个值并沿另一条经 8 个注意力头的通路按印刷标签作答；该读-答分离在三个模型家族复现；在 Qwen2.5-VL-7B 上无训练注入行身份即可在两种布局把答案切到预测标签的比例达 68%/88%，反转注入又把答案切回，真实图表亦跟随印刷标签。</td></tr>
+    <tr><th>作者/机构</th><td>Qingtao Xia · Siyao Cheng · Jiahua Bao 等 5 位（哈尔滨工业大学）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-17（v1；正文 10 页 + 附录合计 60 页 / 17 图 / 40 表）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.CV</code> · <span class="tag">借鉴</span> <span class="tag sci">科普</span> · VLM 可解释性 / 探针 / 因果干预</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.28565v1">arxiv.org/abs/2612.28565</a></td></tr>
+    <tr><th>推荐理由</th><td>直接服务 <b>vision / harness / zhulong / designflow</b>：① 探针可读 ≠ 模型在用（读-答解耦），VLM 评测应做因果注入/覆写测试；② 答案沿 8 个注意力头跟随印刷标签，注入 row identity 可切换 68%/88%；③ 对「模型是否真的看图」类判分防伪有直接意义；作者自报、未复现。</td></tr>
+  </table>
+  <details class="news-ready">
+    <summary>📰 news_ready · 可发头条</summary>
+    <ul>
+      <li><b>大众标题</b>：AI 看图答对，未必真用了它读到的标签</li>
+      <li><b>一句话事实</b>：哈工大团队发现视觉语言模型视觉层已读出标签，却在中层被覆写，答案走另一条经 8 个注意力头的通路。</li>
+      <li><b>可用数字</b>：探针读取准确率 1.00 → 摘要（PDF 第 1 页）；Qwen2.5-VL-7B 注入切换 68% / 88% → 摘要 + 正文（PDF 第 1 页）；8 个注意力头 → 摘要（PDF 第 1 页）；三个模型家族复现 → 摘要（PDF 第 1 页）。作者自报，未复现。</li>
+      <li><b>配图</b>：Figure 1（PDF 第 2 页，示意：编码器写入标签 → 中层被覆写 → 答案走另一通路）；如需用原图请标注出处：Qingtao Xia et al., SightLine, arXiv 2612.28565。</li>
+      <li><b>一手信源</b>：哈尔滨工业大学 · Qingtao Xia / Siyao Cheng / Jiahua Bao 等 5 位 · <a href="https://arxiv.org/abs/2612.28565">arXiv abs</a></li>
+      <li><b>话题点</b>：给多模态模型评测与可解释性提个醒——「模型内部能读出某个信息」不等于「模型答题真的用了它」。</li>
+      <li><b>不适合发的理由</b>：无（但为预印本、作者自报未复现；术语较多，发布前需通俗化）。</li>
+    </ul>
+  </details>
+</div>
+
+<div class="card">
+  <h2>5. From Linguistic Information Density to Pretraining Efficiency: Evidence from Chinese-English Parallel Texts</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>把约 606 万篇中文文档与英译文配对，在相同架构/硬件下分别从零预训练中文与英文模型（各用 72k BPE 词表）：中文模型所需步数少 22.9%、训练时间少 23.0%；另按语言学研究构建 72k 中文词表并用动态规划把每篇切成最少 token，词表与参数量不变时相对英文 BPE 少 22.1% 预训练时间，8 个下游任务总体准确率高 1.58 个百分点，说明语言与分词选择可通过更紧凑表示降低预训练成本。</td></tr>
+    <tr><th>作者/机构</th><td>Ziliang Wang（中南大学人工智能学院）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-17（v1；16 页）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.CL</code> · <span class="tag">借鉴</span> <span class="tag sci">科普</span> · 预训练 / tokenizer / 信息密度 / 中英平行文本</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.28351v1">arxiv.org/abs/2612.28351</a></td></tr>
+    <tr><th>推荐理由</th><td>直接服务 <b>pretrain / data / tokenizer</b>：① 中文 token 更短（例 25→17），同预算看到更多内容；② 6.06M 中英平行文档从零预训练，中文 72k BPE 少 22.9% 步数 / 23.0% 时间；③ 分词优化再省 22.1% 时间、8 下游任务均值 +1.58pp；作者自报、未复现。</td></tr>
+  </table>
+  <details class="news-ready">
+    <summary>📰 news_ready · 可发头条</summary>
+    <ul>
+      <li><b>大众标题</b>：同样内容，中文训练 AI 比英文快 23%？</li>
+      <li><b>一句话事实</b>：中南大学单作者研究用 606 万对中英文本从零预训练，中文模型步数少 22.9%、训练时间少 23.0%。</li>
+      <li><b>可用数字</b>：约 606 万（6.06M）文档对 → 摘要（PDF 第 1 页）；22.9% fewer steps / 23.0% less time → 摘要（PDF 第 1 页）；22.1% / 1.58 个百分点 → 摘要（PDF 第 1 页）；20,623 题 / 8 基准 → 摘要（PDF 第 1 页）。作者自报，未复现。</li>
+      <li><b>配图</b>：Figure 1（PDF 第 1 页，同一段话英文 25 tokens vs 中文 17 tokens）；引用请标注出处：Ziliang Wang, arXiv 2612.28351。</li>
+      <li><b>一手信源</b>：中南大学人工智能学院 · Ziliang Wang · <a href="https://arxiv.org/abs/2612.28351">arXiv abs</a></li>
+      <li><b>话题点</b>：中文 token 更省，直接关系中文语料价值与 LLM 训练成本。</li>
+      <li><b>不适合发的理由</b>：无（但语言/分词/翻译效应尚未完全分离，作者自报未复现，需通俗说明「同内容对比」的前提）。</li>
+    </ul>
+  </details>
+</div>
+
+<h3 class="sec">B 轨 · 经典论文（r493 +3 → 1076 · #1074–#1076）</h3>
+<div class="card">
+<h4>#1074 · The PageRank Citation Ranking: Bringing Order to the Web（Page · Brin · Motwani · Winograd · PageRank）</h4>
+<table class="lines">
+<tr><th>作者 / 机构</th><td>Lawrence Page · Sergey Brin · Rajeev Motwani · Terry A. Winograd（Stanford University〔OpenAlex〕）</td></tr>
+<tr><th>年份 / 出处</th><td>1999 · Stanford InfoLab Technical Report 1999-66 · 无 DOI</td></tr>
+<tr><th>被引数</th><td>OpenAlex <b>11567</b> / Crossref 未收录 / Semantic Scholar <code>429</code> 未取得（查询日 2026-12-21；禁跨源比较）— ≥500</td></tr>
+<tr><th>一句话贡献</th><td>提出 PageRank：对网页重要性做客观机械评分以衡量人类兴趣与注意力，与理想化随机冲浪者比较，给出大量网页的高效计算及搜索/用户导航应用。</td></tr>
+<tr><th>与我们工作的关系</th><td><b>data / harness（主）</b> 图/引文排序、检索种子与多跳传播口径；<b>zhulong / designflow（次）</b> 依赖/引用图排序与基准；<b>pretrain / posttrain / vision（次）</b> 图排序与采样直觉。</td></tr>
+<tr><th>核验</th><td>条目级查重 0；OpenAlex 200（11567）；Crossref 200 无原报告记录；S2 429；PDF 未取〔dbpubs 返回 HTML；ilpubs 000〕，摘要据 OpenAlex。</td></tr>
+</table>
+</div>
+<div class="card">
+<h4>#1075 · DeepWalk: Online Learning of Social Representations（Perozzi · Al-Rfou · Skiena · 随机游走图嵌入）</h4>
+<table class="lines">
+<tr><th>作者 / 机构</th><td>Bryan Perozzi · Rami Al-Rfou · Steven Skiena（Stony Brook University, Department of Computer Science〔PDF 首页〕）</td></tr>
+<tr><th>年份 / 出处</th><td>2014 · ACM SIGKDD 2014 pp.701–710 · DOI <code>10.1145/2623330.2623732</code> · arXiv:1403.6652v2</td></tr>
+<tr><th>被引数</th><td>OpenAlex <b>11851</b> / Crossref <b>8081</b> / Semantic Scholar <b>11389</b>（查询日 2026-12-21；禁跨源比较）— ≥500</td></tr>
+<tr><th>一句话贡献</th><td>提出 DeepWalk：把截断随机游走当「句子」学习网络节点隐表示；在多标签网络分类（BlogCatalog/Flickr/YouTube）优于可获全局视角的基线，支持在线/并行。</td></tr>
+<tr><th>与我们工作的关系</th><td><b>data（主）</b> 图/网络嵌入与随机游走序列；<b>harness / zhulong / designflow（次）</b> 数据划分与多标签指标、图结构基线；<b>pretrain / posttrain / vision（次）</b> 序列自监督与表示学习直觉。</td></tr>
+<tr><th>核验</th><td>条目级查重 0；OpenAlex 200（11851）；Crossref 200（8081）；S2 200（11389）；arXiv API 200（1403.6652v2）；PDF arXiv 200 / 820,979 B / 10 页 / 8,101 词。</td></tr>
+</table>
+</div>
+<div class="card">
+<h4>#1076 · Distributed Representations of Sentences and Documents（Le &amp; Mikolov · Paragraph Vector / Doc2Vec）</h4>
+<table class="lines">
+<tr><th>作者 / 机构</th><td>Quoc V. Le · Tomas Mikolov（Google Inc.〔PDF 首页〕）</td></tr>
+<tr><th>年份 / 出处</th><td>2014 · ICML 2014（PMLR 32）· arXiv:1405.4053v2 · OpenAlex DOI <code>10.48550/arxiv.1405.4053</code></td></tr>
+<tr><th>被引数</th><td>OpenAlex <b>8654</b> / Crossref 未收录 / Semantic Scholar <code>429</code> 未取得（查询日 2026-12-21；禁跨源比较）— ≥500</td></tr>
+<tr><th>一句话贡献</th><td>提出 Paragraph Vector：无监督学习句子/段落/文档的定长稠密向量，以预测文档中的词训练，克服词袋丢词序与无语义的问题，在多项文本分类/情感任务上取得当时 SOTA。</td></tr>
+<tr><th>与我们工作的关系</th><td><b>data / pretrain（主）</b> 文档与代码/日志的段落向量表示、无监督表示学习；<b>posttrain / harness / zhulong / designflow（次）</b> 文本特征基线与分类指标、长文档切分口径。</td></tr>
+<tr><th>核验</th><td>条目级查重 0；OpenAlex 200（8654）；Crossref 200 未收录原论文；S2 429；arXiv API 200（1405.4053v2）；PDF PMLR 200 / 146,112 B / 9 页 / 6,368 词。</td></tr>
+</table>
+</div>
+
+<h3 class="sec">对各线的可执行建议（6 线 · r493 增量）</h3>
+<div class="card">
+<table class="lines">
+<tr><th>线</th><th>可执行建议（r493）</th></tr>
+<tr><td><b>pretrain</b></td><td>① 架构消融加 GDHC 全局衰减 + 写对齐擦除对照，报告 train/held-out loss 与深度激活比（#2612.29156）；② 语料与 tokenizer 联合选型按「同文档 + 同 token 预算」对比中文/英文/共享词表，报告步数/墙钟/下游（#2612.28351）；③ 报告字符/字节/token 三层口径，分离语言与翻译效应（#2612.28351）。</td></tr>
+<tr><td><b>posttrain</b></td><td>① 长程 agentic RL 加 FOLIA 式无 rollout 早期轮次信用重分配，报 turn-level 信用与基线（#2612.28717）；② 编码 agent 技能库加历史版本图与仓库 scope，防知识退化/跨仓库污染（#2612.28888）；③ RL 评测报多种子方差与配对置信区间（#2612.28717）。</td></tr>
+<tr><td><b>vision</b></td><td>① VLM 评测加「探针读到但不影响答案」的认证注入/覆写测试（#2612.28565）；② 视觉问答/波形题加 overlay/注入检查，区分真正使用视觉信息与语言先验（#2612.28565）；③ 报告跨模型家族与注意力头层面复现性（#2612.28565）。</td></tr>
+<tr><td><b>harness</b></td><td>① 技能/记忆演化评测记录技能版本、修订关系与仓库 scope（#2612.28888）；② 长程 agent 评测固定种子并报告 credit/方差（#2612.28717）；③ manifest 记录语言/tokenizer/词表/步数/墙钟与明确版本（#2612.28351）。</td></tr>
+<tr><td><b>data</b></td><td>① 双语配对语料做文档级对齐/哈希划分，报告字符/字节/token 三层统计（#2612.28351）；② 数据清洗排除不完整翻译标记，检查翻译方向与机器翻译偏差（#2612.28351）；③ 图结构数据可加随机游走嵌入基线并记录游走长度/窗口/维度（#1075）。</td></tr>
+<tr><td><b>zhulong</b></td><td>① 评测 token 预算、语言与分词器口径写清，分报步数/时间/下游（#2612.28351）；② 消融实验加「技能历史图/仓库 scope」（#2612.28888）与「早期轮次信用」（#2612.28717）变量；③ 多模型多任务给均值、配对 bootstrap CI 与未舍入分数。</td></tr>
+<tr><td><b>designflow</b></td><td>① 造题与判分固定语言、tokenizer 与长度口径，避免混杂变量（#2612.28351）；② 用独立探针/因果干预校验 ground truth，防「答对但未用图」（#2612.28565）；③ 记录数据来源、配对方式与不可分离变量（#2612.28351）。</td></tr>
+</table>
+</div>
+
+<h3 class="sec">附 · 本轮检索与核验（r493 · 00:00 时窗）</h3>
+<div class="card">
+<table class="lines">
+<tr><th>项</th><th>详情</th></tr>
+<tr><td><b>A 轨</b></td><td>今日 5/5 收满：<code>2612.28888</code> / <code>2612.28717</code> / <code>2612.29156</code> / <code>2612.28565</code> / <code>2612.28351</code>；<code>window_mode=override</code> 120h；15/15 查询 200+XML；kept 248 / dropped 323（stale 281 / already 42）；5 篇与 SEEN / papers.jsonl / TOP_K.jsonl / 近 7 天 daily 查重 0；SEEN/papers +5（532 → 537）。</td></tr>
+<tr><td><b>B 轨三源 / PDF</b></td><td>OpenAlex 3/3 200（11567 / 11851 / 8654）；Crossref 1/3 200（#1075 8081；#1074/#1076 未收录）；Semantic Scholar 1/3 200（#1075 11389；#1074/#1076 429）；PDF #1074 未取〔dbpubs 返回 HTML；ilpubs 000〕、#1075 arXiv 200 / 820,979 B / 10 页 / 8,101 词、#1076 PMLR 200 / 146,112 B / 9 页 / 6,368 词；查询日 2026-12-21，禁跨源比较。</td></tr>
+<tr><td><b>发信 / 回信</b></td><td>发信 +0 → <b>411</b>（今日 0/36；译传 2612.28351v1 无 A 级明文邮箱 ⇒ 不发）；回信：IMAP INBOX <b>116</b>（较 r492 的 119 少 3 封；无 12-20 01:41 后新邮件）⇒ 0 新；实质 22 封/21 人 ≈5.35% + 婉拒 4 = 26 封/24 人 ≈6.33%（26/411）；退信 27、无应答(&gt;14d) 32、未到期 325 ⇒ 411 ✔。</td></tr>
+<tr><td><b>作者网</b></td><td>+4 → <b>1669</b>（X 252 不变）：#1666 Terry A. Winograd / #1667 Bryan Perozzi / #1668 Rami Al-Rfou / #1669 Steven Skiena（均只建档）；既有 #984 Lawrence Page / #983 Sergey Brin / #1633 Rajeev Motwani / #247 Quoc V. Le / #360 Tomas Mikolov 增补代表作。</td></tr>
+<tr><td><b>每日译介</b></td><td>+1：<code>2612.28351v1</code> 从语言信息密度到预训练效率（14 页；acl preprint 原版式；MD5 <code>cd34bb93529ad5cbc8043a76b9f32390</code> 三方一致；<code>/abs</code> 200 · <code>/pdf</code> 200 · DB <code>page_count=14</code>；<code>paper_notes</code> question 1 条）；<code>0807.3917v1</code> BLOCKED 缺 <code>pstricks.tex</code>。</td></tr>
+</table>
+</div>
+
+<footer>
+  research 线 · 论文观察日报 · <b>2026-12-21</b>（r493 · 00:00）｜ A 轨 5/5 · B 轨 +3 → 1076（#1074–#1076）· 作者网 1669（X 252）· 发信 411（今日 0/36）· 回信 0 新（IMAP 116；实质 22 封/21 人 ≈5.35%）· 每日译介 1 篇：2612.28351v1（14 页）｜ 生成时间：2026-12-21 00:2x CST ｜ 推荐 = 待读线索，非结论；所有数字为作者自报，未复现。
+</footer>
+</div>
+</body>
+</html>

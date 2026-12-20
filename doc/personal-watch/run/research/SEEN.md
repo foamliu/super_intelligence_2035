@@ -5854,3 +5854,8 @@
 | 2026-12-20 | 2612.29131 | EvoSynth: Self-Evolving Data Synthesis for Tool-Use Agents via Capability Diagnosis | cs.AI | 收录 |
 | 2026-12-20 | 2612.26095 | Screen Time Is Not World Time: Two Clocks for Understanding Temporally Desynchronized Video | cs.CV | 收录 |
 | 2026-12-20 | 2612.28679 | The Non-Player Character Bank | cs.AI | 收录 |
+| 2026-12-21 | 2612.28888 | History-Aware and Scope-Constrained Skill Evolution for Coding Agents | cs.AI | 收录 |
+| 2026-12-21 | 2612.28717 | Mitigating Early-Turn Credit Failure in Agentic RL via Rollout-Free Reattribution | cs.LG | 收录 |
+| 2026-12-21 | 2612.29156 | Gated Delta Hyper-Connections: Separating Residual Mixing from State Retention | cs.LG | 收录 |
+| 2026-12-21 | 2612.28565 | SightLine: What a Vision-Language Model Reads From an Image Is Not What It Answers From | cs.CV | 收录 |
+| 2026-12-21 | 2612.28351 | From Linguistic Information Density to Pretraining Efficiency: Evidence from Chinese-English Parallel Texts | cs.CL | 收录 |

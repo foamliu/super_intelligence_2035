@@ -22,6 +22,7 @@
 | 2026-12-19 | 2309.15217v1 | RAGAS：检索增强生成的自动化评估 | CC BY 4.0 | 7 | `677d565cad78d02ed80e3fe63146ca5c` | https://xianlun.cn/abs/2309.15217v1 | B 轨经典 #1005（RAG 评估）；首发；EMNLP2023/ACL article 原版式；`^!`=0 / Missing=0 / Overfull=0 / `??`=0；本地/线上 MD5 一致（271,923 B）；含中文问题旁注（reply 待回信补）；解锁 #411 Shahul Es 发信前置 |
 | 2026-12-20 | 2612.26972v1 | StatValidBench：评估数据分析智能体的统计结论支持度 | arXiv 永久许可 | 11 | `ccfcb57611545ed51e52f3f9c79bbb74` | https://xianlun.cn/abs/2612.26972v1 | 补译 A 轨未译论文；首发；AAAI-2027 原版式；`^!`=0 / Missing=0 / Overfull=0 / `??`=0；本地/服务器/线上 MD5 一致（594,982 B）；含中文问题旁注；解锁 #412 Liang You 发信前置 |
 | 2026-12-20 | 2612.29384v1 | LLM 智能体工具框架中的自致活锁 | arXiv 永久许可 | 45 | `19ae48019a790ee138432f0a35cab964` | https://xianlun.cn/abs/2612.29384v1 | 补译 A 轨未译论文；首发；acmart acmsmall 原版式；`^!`=0 / Missing=0 / Overfull=0；本地/服务器/线上 MD5 一致（733,958 B）；含中文问题旁注；解锁 #413 Xin Xu 发信前置 |
+| 2026-12-21 | 2612.28351v1 | 从语言信息密度到预训练效率：来自中英平行文本的证据 | arXiv 永久许可 | 14 | `cd34bb93529ad5cbc8043a76b9f32390` | https://xianlun.cn/abs/2612.28351v1 | 今日 A 轨 #5；首发；acl preprint 原版式（CJKutf8→xeCJK 中文适配）；`^!`=0 / Missing=0 / Overfull=0；本地/服务器/线上 MD5 一致（969,538 B）；含中文问题旁注 |
 
 ## 站点事实（2026-12-09 实测）
 
