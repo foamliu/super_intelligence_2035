@@ -6,6 +6,8 @@
 
 > **WAITING: 0**
 
+> 📋 **心跳（07:42·12-21·例行巡检·无新令）**：训练健康——**iter≈555890**（worker 权威 555640@07:09:21，~8.03s/step 外推；master/worker log 尾 07:41 新鲜）·lm loss **1.515**·grad norm 0.086·loss scale 1.0·**0 NaN / 0 skip**·lr 1e-3·Step Time 7.72–8.52s / GPU util 850–939 TFLOP/s·进程全活 ppid=1：relay v2 **693857**(4d13h) / data loop **520833**(deepseek·3d19h) / L1 autoq **1288663** / L2 autoq **2611414**·ckpt **554000** ✅（latest=checkpoints/latest_checkpointed_iteration.txt；next **556000≈08:00**）·inbox mtime 12-12 08:55 未变·RUN_ID 366 已闭环·**无新令**·next eval **560k≈16:40**。观察不干预。
+
 > 📋 **心跳（07:38·12-21·例行巡检·无新令）**：训练健康——**iter≈555850**（worker 权威 555640@07:09:21，~8.03s/step 外推；master log 尾 07:36 新鲜）·lm loss **1.515**·grad norm 0.086·loss scale 1.0·**0 NaN / 0 skip**·lr 1e-3·Step Time 7.71–8.52s / GPU util 850–940 TFLOP/s·GPU 8卡 88–100% util / ~75GB·进程全活 ppid=1：relay v2 **693857** / data loop **520833**(deepseek) / L1 autoq **1288663** / L2 autoq **2611414**·ckpt **554000** ✅（latest；next **556000≈08:00**）·inbox mtime 12-12 08:55 未变·RUN_ID 366 已闭环·**无新令**·next eval **560k≈16:40**。观察不干预。
 
 > 📋 **心跳（07:34·12-21·例行巡检·无新令）**：训练健康——**iter≈555790**（worker 权威 555640@07:09:21，~8.03s/step 外推；master/worker log 尾 07:31 新鲜）·lm loss **1.515**·grad norm 0.086·loss scale 1.0·**0 NaN / 0 skip**·lr 1e-3·Step Time ~8.0s / GPU util 86–100%·GPU 8卡 86–100% util / ~75GB·进程全活 ppid=1：relay v2 **693857**(4d12h) / data loop **520833**(deepseek·3d19h) / L1 autoq **1288663** / L2 autoq **2611414**·ckpt **554000** ✅（latest）·inbox mtime 12-12 08:55 未变·RUN_ID 366 已闭环·**无新令**·next ckpt **556000≈08:00**·next eval **560k≈16:40**·⚠️ 共享树 `.git/rebase-merge/autostash`（12-21 01:45）+ stash@{0..9} autostash 堆积 → 按纪律不动（本线 worktree 隔离推送正常，07:29 push 99d4dfa549 ✅）。观察不干预。
