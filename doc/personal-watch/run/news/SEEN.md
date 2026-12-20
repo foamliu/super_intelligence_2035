@@ -5598,3 +5598,7 @@
 | 2026-12-20 | Meta 为 Muse 智能体推出「兴趣」连接器：可把聊天兴趣与购物偏好分享给 Facebook 和 Instagram | IT之家 `1/044/796` | news（第 510 轮 · §4 · 正文全文已读） | https://www.ithome.com/1/044/796.htm |
 | 2026-12-20 | 央视网：数据中心密集地区蹚出算力用水集约利用新路，呼和浩特2030年每天5万吨用水缺口 | 央视网 `ARTIizo8YwpIWcHVqyqX8P5J261220` | news（第 510 轮 · §4 · 正文全文已读） | https://news.cctv.com/2026/12/20/ARTIizo8YwpIWcHVqyqX8P5J261220.shtml |
 | 2026-12-20 | OpenAI 被曝面临更严苛的融资条件，贷款期限由 5 年缩短至 3 年 | IT之家 `1/044/808` | news（第 511 轮 · §5 · 正文全文已读） | https://www.ithome.com/1/044/808.htm |
+| 2026-12-20 | 印度拟规范未成年人使用社交媒体，要求平台关闭推荐算法 | IT之家 `1/044/825` | news（第 512 轮 · §3 · 正文全文已读） | https://www.ithome.com/1/044/825.htm |
+| 2026-12-20 | 北京市首个人工智能安全产业园在朝阳开园 | 雷峰网 `ZMrMOn4uaNqE7Gni` | news（第 512 轮 · §3 · 正文全文已读） | https://www.leiphone.com/category/industrynews/ZMrMOn4uaNqE7Gni.html |
+| 2026-12-20 | 华硕董事长施崇棠：物理 AI 将是下一波重要发展，华硕将推出人形机器人 | IT之家 `1/044/824` | news（第 512 轮 · §5 · 正文全文已读） | https://www.ithome.com/1/044/824.htm |
+| 2026-12-20 | 比亚迪杨冬生：预判在 2028 年 L3 能上路 | IT之家 `1/044/821` | news（第 512 轮 · §5 · 正文全文已读） | https://www.ithome.com/1/044/821.htm |
