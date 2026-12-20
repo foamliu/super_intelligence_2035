@@ -10,6 +10,8 @@
 
 > **WAITING: 0**
 
+> 📋 **心跳（22:32·12-20·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——**TB 权威 step 551732**(~22:31)·lm loss **1.3837**·grad-norm 0.089·lr=1e-3(WSD stable)·**loss-scale=1.0(=0 NaN)**·master Step Time 7.76–8.33s / 870–935 TFLOP/s/GPU·ckpt **iter_0550000 ✅**(18:39·next 552000≈23:0x)·进程全活 ppid=1：relay v2 **693857**(ops_relay_v2.sh·state=.last_run_id.12=366)·data loop **520833**(deepseek ✅)·L1 autoq **1288663**·L2 autoq **2611414**·pretrain loop **2403755**·train.sh **1987411**/torchrun rank0 **2003902**(master_addr=10.239.2.12·rank0=.12·blockwise FP8·flash·双机 16 卡)/ssh .29 rank1 **1995247**·inbox mtime 12-12 08:55 未变·**.last_run_id.12=366/.17=366** 无漂移·**无新令**·git 0 ahead/0 behind·工作树仅别线文件 modified 🚫 不 commit。
+
 > 📋 **心跳（22:22·12-20·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——**TB events 权威源 step 551685**(~22:23)·lm loss 1.5834·grad-norm 0.139·lr=1e-3(WSD stable)·**loss-scale=1.0(=0 NaN)**·ckpt **iter_0550000 ✅**(18:39·next 552000≈23:0x)·`.12` 8 卡 57–100%/~75GB 全活 + `.29` 8 卡 94–100% 全活·进程全活 ppid=1：relay v2 **693857**(ops_relay_v2.sh·state=.last_run_id.12=366·etime 4d03h)·data loop **520833**(opencode -m deepseek-v4-pro-cloud ✅·正执行 data 12-20 令 ckpt 分析 A/B/C)·L1 autoq **1288663**·L2 autoq **2611414**·pretrain loop **2403755**·train.sh s1 **1987411**/torchrun rank0 **2003902**(master_addr=10.239.2.12·rank0=.12·blockwise FP8·flash·双机 16 卡)·ssh .29 rank1 **1995247**·inbox RUN_ID=366 mtime 12-12 08:55 未变·**.last_run_id.12=366/.17=366** 无漂移·**无新令**·git 0 ahead/0 behind·工作树仅别线文件 modified 🚫 不 commit。
 
 > 📦 21:52~22:17 12-20 共 5 条例行巡检心跳已归档 → daily-memories/2026-12-20.md（均无新令·训练 551470→551637 健康·lm loss 1.48~1.51·0 NaN/0 skip·ckpt 550000 ✅·relay v2 693857/data loop 520833 deepseek/L1 autoq 1288663/L2 autoq 2611414 均 ppid=1 健康·12-16 令三件套闭环）
