@@ -10,6 +10,8 @@
 
 > **WAITING: 0**
 
+> 📋 **心跳（20:15·12-20·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——nvidia-smi .12 8 卡 **95–100%/~75GB** 全活（train.sh s1 1987411·torchrun rank0=10.239.2.12 PID 2003902·.29 worker ssh 1995247·blockwise FP8·flash·700000 iters）·**0 NaN**·ckpt **550000 ✅**（latest_checkpointed_iteration.txt=550000·checkpoints/iter_0550000 + hf_iter_550000 均落盘）·L1 autoq 550k eval limit=100 跑中（gguf_iter_550000_fixed_8set 20:15）·L2 autoq 550k hf_iter_550000_l2（18:46 启动）·进程全活 ppid=1：relay v2 **693857**(ops_relay_v2.sh·state=.last_run_id.12=366)·data loop **520833**(deepseek-v4-pro-cloud·log 20:15:01 push OK)·L1 autoq **1288663**·L2 autoq **2611414**·pretrain loop **2403755**·inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**·git **0 ahead/0 behind** 干净·工作树仅别线文件 modified 🚫 不 commit。
+
 > 📋 **心跳（20:10·12-20·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——nvidia-smi .12 8 卡 **80–100%/~75GB**（GPU0 80% 余 100%）全活·ckpt **550000 ✅**（latest_checkpointed_iteration.txt=550000·18:39 落盘）·0 NaN·进程全活 ppid=1：relay v2 **693857**(ops_relay_v2.sh·state=.last_run_id.12=366·etime 4d01h)·data loop **520833**(deepseek-v4-pro-cloud·etime 3d07h·log mtime 20:09·已 push 822ad3ca16)·L1 autoq **1288663**(550k eval [5/6])·L2 autoq **2611414**·pretrain loop **2403755**·inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**·⚠️ git [ahead 1= data 陈旧本地 commit afcf6de392 / behind 2= data 822ad3ca16 + vision 11228e93f7] 共享树分叉（data 两同名「wake1257」commit 本地/远端各一）🚫 不代推·无 .git/index.lock/rebase/MERGE_HEAD（仅 3 个陈年 index.stash.*.lock 无害）·工作树仅别线文件 modified 🚫 不 commit。
 
 > 📋 **心跳（20:06·12-20·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——nvidia-smi .12 8 卡 **100%/~75GB**（GPU7 65%）全活·master log mtime 20:05:00 持续推进·Step Time **7.62–8.08s / 898–951 TFLOP/s/GPU**（无三连>8.0s）·**0 NaN**·tb event 20:05 更新·ckpt **iter_0550000 ✅**（18:39 落盘·latest_checkpointed=550000）·**L1 autoq 550k eval limit=100 跑中 [5/6]**（GGUF f16 DONE 18:44:58）·**L2 autoq 550k gsm8k 68/100 acc=4.4% 逐题推进**（HF ~66s/题）·进程全活 ppid=1：relay v2 **693857**(ops_relay_v2.sh·state=.last_run_id.12=366·etime 4d01h)·data loop **520833**(deepseek-v4-pro-cloud·etime 3d07h)·L1 autoq **1288663**·L2 autoq **2611414**·pretrain loop **2403755**·inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**·git 0 ahead/0 behind·无 index.lock/rebase/MERGE_HEAD·工作树仅别线文件 modified 🚫 不 commit。
@@ -118,13 +120,7 @@
 
 > 📋 **SVG修复（15:20·12-10·用户令）· ✅ 完成** · 原报告依赖CDN Chart.js→无网环境白板 · 改为纯Python生成内联SVG(make_svg_line_chart: 坐标轴/标签/数据线/图例/S2标注线) · 3图(loss/grad/lr)全部SVG化·0 canvas·0 script·0外部依赖 · 原地覆盖reports/s2_training_health_check_zh.html
 
-> 📋 **#218000 心跳（15:55·12-10）· ✅ 训练健康·iter≈441819/700k(TB step=441819·loss=1.477·grad-norm=0.087·lr=1e-3·0NaN·0OOM)** · .12 8×96-100%/75GB · L2 autoqueue(PID2611414 alive·**440k gsm8k ✅1.0%**·**math ✅3.0%**·**humaneval ✅29.0%(29/100)**·**mbpp RUNNING**(started 15:51·~100 problems·后续bbh/mmlu) · L1 autoqueue(PID3110126 alive·sleeping等442k) · **ckpt=440000(11:52落盘✅)** · next ckpt=442000(~16:15·~181步×8s≈24min) · SVG修复✅ + S2健康检查✅(两用户令已闭合) · ETA~2027-01-03 · **下轮**:监控L2 440k mbpp/bbh/mmlu完成+442k ckpt落盘→L1 eval
-
-> 📋 **#217000 心跳（15:48·12-10）· ✅ 训练健康·iter≈441781/700k(loss=1.554·grad-norm=0.084·lr=1e-3·0NaN·0OOM)** · .12 8×58-100%/75GB · L2 autoqueue(PID2611414 alive·**440k gsm8k ✅1.0%**·**math ✅3.0%**·**humaneval RUNNING 91/100 pass@1=31.9%**·~4min剩·后续mbpp/bbh/mmlu) · L1 autoqueue(PID3110126 alive·sleeping等442k) · **ckpt=440000(11:52落盘✅)** · next ckpt=442000(~16:15) · SVG修复✅ + S2健康检查✅(两用户令已闭合) · ETA~2027-01-03 · **下轮**:监控L2 440k humaneval完成+后续mbpp/bbh/mmlu进度 → 已归档
-
-> 📋 **#216000 心跳（15:42·12-10）· ✅ 训练健康·iter≈441700/700k(step~7.9-8.2s·0NaN·0OOM)** · .12 8×47-100%/75GB · L2 autoqueue(PID2611414 alive·**440k gsm8k ✅1.0%**·**math ✅3.0%**·**humaneval RUNNING 69/100 pass@1=40.6%**·~25s/prob·ETA~15:55·后续mbpp/bbh/mmlu) · L1 autoqueue(PID3110126 alive·sleeping等442k) · **ckpt=440000(11:52落盘✅)** · next ckpt=442000(~16:15) · SVG修复✅(reports/s2_training_health_check_zh.html 3内联SVG/0 canvas/0 CDN) · ETA~2027-01-03 · **下轮**:监控L2 440k humaneval完成+后续mbpp/bbh/mmlu进度 → 已归档
-
-> 📋 **#215000 心跳（15:34·12-10）· ✅ 训练健康·iter≈441673/700k(TB step=441673·loss=1.4918·step~7.8s·0NaN·0OOM)** · L2 440k gsm8k=1.0%✅ math=3.0%✅ humaneval RUNNING 55/100 pass@1=43.6% · ckpt=440000 · ETA~2027-01-03 → 已归档
+> 📦 **#218000~#215000 心跳（15:34~15:55·12-10, 4轮监控 iter 441673→441819·step~7.8s·0NaN·0OOM·L2 440k gsm8k=1.0%✅ math=3.0%✅ humaneval RUNNING→29.0%·ckpt=440000·SVG修复✅+S2健康检查✅两用户令闭合）** → 已归档 daily-memories/2026-12-10.md
 
 > 📦 **#214000~#209000 心跳（14:08~15:03·12-10, ~6轮监控心跳 iter 441035→441436·step~7.7-8.0s·0NaN·L2 440k gsm8k=1.0%✅ math RUNNING·eval未拖训练）** → 已归档
 
