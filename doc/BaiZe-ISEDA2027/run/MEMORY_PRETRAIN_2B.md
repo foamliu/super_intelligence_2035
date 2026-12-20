@@ -6,6 +6,8 @@
 
 > **WAITING: 0**
 
+> 📋 **心跳（00:44·12-21·例行巡检·无新令）**：训练健康——worker 权威 **iteration 552560/700000**(00:22:07 批次日志)·**lm loss 1.5143**·loss scale **1.0(=0 NaN)**·grad norm 0.084·**skipped=0/nan=0**·step 7.76–8.24s / 880–934 TFLOP/s/GPU(master 00:43 连续刷)·ckpt **552000 ✅**(23:07 saved)·next **554000≈03:3x**·进程全活 ppid=1：train.sh **1987411**(13d19h)/torchrun rank0 **2003902**(master_addr=10.239.2.12 rank0=.12)+ssh .29 rank1 **1995247**·relay v2 **693857**·data loop **520833**(deepseek ✅)·L1 autoq **1288663**·L2 autoq **2611414**·**math 550k 重跑中 [57/100] acc 3.5%**(~40s/题·预计 ~01:1x 完成自再生 l2_summary.json)·inbox mtime 12-12 08:55 未变·.last_run_id.12=.17=366·git 0 behind/0 ahead(fetch 后 origin/main=HEAD=79e0e0ba98)·**无新令**。
+
 > 📋 **心跳（00:39·12-21·例行巡检·无新令）**：训练健康——TB 权威 **step 552688/700000**(00:39:09)·**lm loss 1.5974**·loss scale **1.0(=0 NaN)**·grad norm 0.284·LR 0.001(WSD stable)·step 7.76–8.24s / 880–934 TFLOP/s/GPU·ckpt **552000 ✅**·next **554000≈03:3x**·进程全活 ppid=1：train.sh **1987411**(13d19h)/torchrun rank0 **2003902**(master_addr=10.239.2.12 rank0=.12)+ssh .29 rank1 **1995247**(worker 3355903)·relay v2 **693857**·data loop **520833**(deepseek ✅)·L1 autoq **1288663**·L2 autoq **2611414**·**math 550k 重跑中 [47/100] acc 4.3%**(~40s/题·预计 ~01:1x 完成自再生 l2_summary.json)·inbox mtime 12-12 08:55 未变·.last_run_id.12=.17=366·git 1 behind(仅 vision 心跳 130db55d8b)·**无新令**。
 
 > 📋 **心跳（00:30·12-21·例行巡检·无新令）**：训练健康——worker 权威 **iteration 552560/700000**(00:22:07)·**lm loss 1.5143**·loss scale **1.0(=0 NaN)**·grad norm 0.084·**skipped=0/nan=0**·step 7.76–8.24s / 880–934 TFLOP/s/GPU·ckpt **552000 ✅**(23:07)·next **554000≈03:3x**·进程全活 ppid=1：train.sh **1987411**(13d19h)/torchrun rank0 **2003902**(master_addr=10.239.2.12 rank0=.12)+ssh .29 rank1 **1995247**·relay v2 **693857**·data loop **520833**(deepseek ✅)·L1 autoq **1288663**·L2 autoq **2611414**·**math 550k 重跑中 [39/100] acc 2.6%**(~40s/题·预计 ~01:1x 完成自再生 l2_summary.json)·inbox mtime 12-12 08:55 未变·.last_run_id.12=.17=366·git 0 behind/0 ahead·**无新令**。
@@ -66,4 +68,4 @@
 
 **当前数据口径**: TSV=`configs/blend_s2_preblend.tsv`(9src) · cursor=`cursor_offsets_350k_120shard.json` · 9src/120shard/web40/code40/math20
 
-**下一步**: 监控训练健康·ckpt 552000 ✅已落盘·math 550k 后台重跑中（[47/100] acc 4.3%·~01:1x 完成自再生 l2_summary.json 恢复 6 集口径）·下个 ckpt 554000(≈03:3x 12-21)
+**下一步**: 监控训练健康·ckpt 552000 ✅已落盘·math 550k 后台重跑中（[57/100] acc 3.5%·~01:1x 完成自再生 l2_summary.json 恢复 6 集口径）·下个 ckpt 554000(≈03:3x 12-21)
