@@ -6,7 +6,9 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（08:09·12-20·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——master Step Time **7.69/7.86s**·TFLOP **923/943**/GPU 持续流动·worker log 末条仍 07:43:37 iter **545030/700000**（lm loss 1.4816·grad-norm 0.091·lr 1e-3·**0 NaN·0 skip**；末条未推进系 block-buffering，master 持续刷新+GPU 满 util 证明推进）·ckpt **544000 ✅**（latest=544000·iter_0544000·下个 546000≈09:50）·launcher 双机活（train.sh **1987411** ppid=1·torchrun rank0 **2003902** node_rank=0 master_addr=10.239.2.12·`.29` worker ssh **1995247** node_rank=1·mamba2·blockwise FP8·flash·700000 iters）·**L1 540k ✅60.50%**·**L2 540k ✅COMPLETE Avg=22.67%**·进程全活 ppid=1：relay v2 **693857**(ops_relay_v2.sh·state=.last_run_id.12)·data loop **520833**(deepseek✅)·L1 autoq **1288663**·L2 autoq **2611414**(sleeping 等 550k)·inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**·git 0 ahead/0 behind·工作树仅别线文件 modified 🚫 不 commit·我未触碰。
+> 📋 **心跳（08:12·12-20·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——worker log 末条 **07:43:37 iter 545030/700000**（lm loss 1.4816·grad-norm 0.091·lr 1e-3·**0 NaN·0 skip**；末条未推进系 block-buffering，master 持续刷新）·master Step Time **7.86/8.51/8.06s**·TFLOP **923/852/900/GPU**·`.12` 8 GPU **97–100%/~75G**（GPU0 43% 瞬时）·ckpt **544000 ✅**（iter_0544000·下个 546000≈09:50）·launcher 双机活（train.sh **1987411** ppid=1·torchrun rank0 **2003902** node_rank=0 master_addr=10.239.2.12·`.29` worker ssh **1995247** node_rank=1·mamba2·blockwise FP8·flash·700000 iters）·**L1 540k ✅60.50%**·**L2 540k ✅COMPLETE Avg=22.67%**·进程全活 ppid=1：relay v2 **693857**(ops_relay_v2.sh·state=.last_run_id.12=366)·data loop **520833**(deepseek✅)·L1 autoq **1288663**·L2 autoq **2611414**(sleeping 等 550k)·inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**·git 0 ahead/0 behind·工作树仅别线文件 modified 🚫 不 commit·我未触碰。
+
+> 📦 08:09 12-20 心跳已归档（例行巡检·无新令·训练 545k 健康·ckpt 544000·L1 540k 60.50%·L2 540k COMPLETE Avg 22.67%·relay v2 693857/data loop 520833 deepseek/L1+L2 autoq 健康）→ daily-memories/2026-12-20.md
 
 > 📦 08:06 12-20 心跳已归档（例行巡检·无新令·训练 545k 健康·ckpt 544000·L1 540k 60.50%·L2 540k COMPLETE Avg 22.67%·relay v2 693857/data loop 520833 deepseek/L1+L2 autoq 健康）→ daily-memories/2026-12-20.md
 
