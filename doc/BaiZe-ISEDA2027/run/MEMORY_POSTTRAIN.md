@@ -3,9 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [14:38] **wake2231 · 心跳：三实验正常推进 · 无新令**：relay **3859513** 活（ppid=1，3d+）；ops inbox 仍 RUN 366（无新令）；git `0 0` 对齐。① **Magicoder L2 gsm8k=18.0% ✅DONE**，**math 运行中**（PID 1079002, ~1h26m wall, 359% CPU, 无 results.json 尚, 后续 humaneval→mbpp→bbh→mmlu 串行, wait_magicoder PID 4087302 管）。② **MetaMath+Magicoder 100K SFT** PID 326057 GPU5 step **2925/3125**(93.6%, loss=0.39, lr=1.1e-7, 13.4s/step, ETA ~45min~15:23, wait PID 329067 管后续 L2)。③ **Dolly+MetaMath 50K SFT** PID 986122 GPU4 step **975/1562**(62.4%, loss=0.47, lr=1.7e-6, 9.1s/step, ETA ~89min~16:07, wait PID 989687 管后续 L2)。④ 14 ckpt L2 总表不变（最佳 combined_large_200k 27.5% vs 目标 58.5%）。GPU: 4=Dolly+MetaMath(100%), 5=MetaMath+Magicoder(100%), 6-7=vision(0%util)。**下一步**：等 Magicoder L2 六集出齐（ck15）→ 两 SFT 完成→各自 L2 六集（ck16/17）→ 聚合总表。
+> [14:52] **wake2232 · 心跳：Magicoder L2 math=3.0% DONE→humaneval 起跑 · 两 SFT 接近完成 · 无新令**：relay **3859513** 活（ppid=1，3d+）；ops inbox 仍 RUN 366（无新令）；git `0 0` 对齐。① **Magicoder L2** gsm8k=18.0% ✅ + **math=3.0% ✅DONE**（14:44 落盘），**humaneval 起跑中**（14:44 起，wait PID 4087302 管，后续 mbpp→bbh→mmlu）。② **MetaMath+Magicoder 100K SFT** PID 326057 GPU5 step **3000/3125**(96.0%, loss=0.49, lr=4.4e-8, 13.4s/step, ETA ~28min~15:20, wait PID 329067 管后续 L2)。③ **Dolly+MetaMath 50K SFT** PID 986122 GPU4 step **1050/1562**(67.2%, loss=0.50, lr=1.3e-6, 9.1s/step, ETA ~78min~16:07, wait PID 989687 管后续 L2)。④ 14 ckpt L2 总表不变（最佳 combined_large_200k 27.5% vs 目标 58.5%）。GPU: 4=Dolly+MetaMath(100%), 5=MetaMath+Magicoder(100%), 6-7=vision(0%util)。**下一步**：等 Magicoder L2 六集出齐（ck15）→ 两 SFT 完成→各自 L2 六集（ck16/17）→ 聚合总表。
 
-> 📦 **wake2226–2229（2026-12-20 14:0x~14:27 · 心跳 · 已归档）**→ 要点：Magicoder math 跑中(~44~79min)；MetaMath+Magicoder 2750→2900/3125；Dolly+MetaMath 700→925/1562。
+> 📦 **wake2226–2231（2026-12-20 14:0x~14:38 · 心跳 · 已归档）**→ 要点：Magicoder math 跑中→DONE(3.0%)→humaneval 起；MetaMath+Magicoder 2750→2925/3125；Dolly+MetaMath 700→975/1562。
 
 > 📦 **wake2224（2026-12-20 14:0x · 心跳 · 已归档）**→ 要点：Magicoder math 跑中(~44min)；MetaMath+Magicoder 2750/3125；Dolly+MetaMath 700/1562。
 
