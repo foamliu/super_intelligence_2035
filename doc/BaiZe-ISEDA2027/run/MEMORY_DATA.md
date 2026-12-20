@@ -2,6 +2,8 @@
 
 WAITING: 0
 
+> ✅ **第1323轮 · 12-21 04:3x · 例行巡检（无新令）**：A/B/C 全量闭环无遗留复核一致（report 10950B / survey 19807B / expA expB expC JSON 齐 / `.done`×2）；pretrain 健康 iter≈554000/700000、ckpt 550000 ✅、Step Time 7.9s（绿 <8.0s，data 0 后台 I/O 无争用）、0 NaN、lm loss 1.49；relay v2 693857 ppid=1 / data loop 520833 ppid=1 健康单实例；inbox Dec12 08:55 未变 RUN_ID=366 无新令；S3 暂停（等 S2 ~2027-01-03）；1-bit UD-IQ1_S 217G 5 shard 完好（0 incomplete）；disk 40/81/90。**无剩余工作，设 WAITING:0**。
+
 > ✅ **第1322轮 · 12-21 04:3x · 例行巡检（无新令）**：A/B/C 全量闭环无遗留复核一致（report 10950B / survey 19807B / expA expB expC JSON 齐 / `.done`×2）；pretrain 健康 iter≈554040/700000、ckpt 554000 ✅、Step Time 7.63s（绿 <8.0s，data 0 后台 I/O 无争用）；relay v2 693857 ppid=1 / data loop 520833 ppid=1 健康单实例；inbox Dec12 08:55 未变 RUN_ID=366 无新令；S3 暂停（等 S2 ~2027-01-03）；1-bit UD-IQ1_S 5 shard 完好；disk 40/81/90。**无剩余工作，设 WAITING:0**。
 
 > ✅ **第1321轮 · 12-21 04:2x · git 事故恢复 SUCCESS（全量闭环）**：**恢复脚本 `/tmp/gitfix_clean_push.sh` 已成功** —— `.done`=`SUCCESS 44c934620b`，origin/main 现 **27240 文件**（恢复树已落地：`chapters_v0_1..v1_1`/`CHARACTERS.md`/`code/`/`README.md` 等 ~5982 文件全回 tracking）；`git ls-remote`=`db58443670`，本线心跳 `62f17cc6e9` 已并入 origin/main（0 缺）。**已清理 `/tmp/gitfix` worktree**（`git worktree remove --force`，shared worktree 现回 origin/main 同步）。**git 事故（12-20 误删 27207→2 → 恢复）至此全量闭环，无遗留**。A/B/C 全量闭环无遗留 · data 0 后台 I/O · pretrain 健康（iter 554k、ckpt 554000 ✅、step 7.73-7.88s、0 NaN）· relay v2 693857 / data loop 520833 健康 · inbox Dec12 未变 RUN_ID 366 无新令 · S3 暂停 · 1-bit UD-IQ1_S 217G 完好（5 shard）· disk 40/81/90。**设 WAITING:0（恢复完成，无遗留工作）**。
@@ -164,9 +166,9 @@ WAITING: 0
 > 📦 D1+D2 数据准备 + CLAMP shim（Dec7-8）原文已归档 `ARCHIVE_OPERATOR_DATA.md`。**结论**：D1 8 源 + D2 6 源 `.done` 全在盘（D2 新源合计 63.57B tok，gen_blend --verify PASS）；D1/D2 blend TSV 在 `code/baize-llm/configs/blend_d{1,2}_template.tsv`；**S1/S2 重叠定稿 4.1850%**（`.npy` 文档级 3,749,783/89.6M）；CLAMP shim v2（0% 重叠）`data/blendswitch/blend_hot_switch_bridge_compat_clamp.py` 就绪**待用户批准部署**。下一步：等 S2 完成(~2027-01-02)后启动 Decay。
 
 ```
-PHASE:        git 事故处置中：重试脚本 /tmp/gitfix_retry.sh 竞态 push 恢复（恢复树 27240 文件已核验正确）；A/B/C 已闭环
-  已完成:       cimi MCP 健康 · 1-bit UD-IQ1_S 下载完成(217G) · llama.cpp CPU 测速 · S3 调研报告 · D1+D2 全部完成 · CPU 微调工具调研 12-19 · 12-20 ckpt 分析调研闭环 · **实验 A 闭环(2.2203B/323张量)** · **实验 B 全 9 点 α 谱(6.39→3.50→4.0-4.4,无 α<2)** · **实验 C 全 5 对差异(rel_delta1.95/cosine0.62 收敛未冻结)** · 吞吐红线全程 <8.0s · ops relay v2 健康(PID 693857)
-           当前动作:     观察重试脚本 push（attempt1/2 均 non-fast-forward 竞态被拒；恢复树内容已核验正确无 >100MB 阻塞）
-           下一步:       查 /tmp/gitfix_retry.done + origin/main 文件数是否回 ~27240；EXHAUSTED 则重启重试；SUCCESS 则清 worktree 回 WAITING:0。S3 分词等 S2 完成(~2027-01-03)后恢复。
-           阻塞:         无（恢复竞态属他线持续 commit 所致，重试脚本自动收敛）。
+PHASE:        例行巡检（A/B/C 已闭环，无新令）
+  已完成:       ckpt 分析实验 A/B/C 全量闭环(2.2203B/323张量 · α 9点6.39→3.50→4.0-4.4无α<2 · ΔW 5对rel_delta1.95收敛未冻结) · git 事故恢复 SUCCESS(44c934620b) · cimi MCP 健康 · 1-bit UD-IQ1_S 下载(217G) · llama.cpp CPU 测速 · S3 调研报告 · D1+D2 全部完成 · CPU 微调工具调研 12-19 · ops relay v2 健康(PID 693857)
+           当前动作:     例行巡检（无新令）：复核 A/B/C 产物 + pretrain 吞吐(7.9s 绿) + relay/loop 健康
+           下一步:       等新用户令；S3 分词等 S2 完成(~2027-01-03)后恢复；1-bit 保持不动
+           阻塞:         无
 ```
