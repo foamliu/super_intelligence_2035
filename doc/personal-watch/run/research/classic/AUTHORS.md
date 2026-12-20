@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-20 09:1x · r478 · 09:00 重试窗）**：作者 **1564** 人（编号最大 **1564**，本轮 **+10**：#1029 R*-tree → **Norbert Beckmann**（论文时 Universität Bremen；只建档）· **Ralf Schneider**（论文时 Universität Bremen；只建档）· **Bernhard Seeger**（现 University of Marburg；主页 `https://www.mathematik.uni-marburg.de/~seeger/` `200` / 1,513 B，页内脚本拼出 `seeger@informatik.uni-marburg.de` ⇒ **A 级**；未发信：无 xianlun 中文版）· 既有 **#1491 Hans-Peter Kriegel** 增补 #1029 / #1030 Louvain → **Vincent D. Blondel**（UCLouvain；主页 `https://perso.uclouvain.be/vincent.blondel/` `200` / 6,995 B 明文 `vincent.blondel@uclouvain.be` ⇒ **A 级**；未发信：无 xianlun 中文版）· **Jean-Loup Guillaume**（论文时 LIP6 UPMC / UCLouvain；只建档）· **Renaud Lambiotte**（University of Oxford；主页 `https://www.maths.ox.ac.uk/people/renaud.lambiotte` `200` / 64,233 B 未见明文邮箱 ⇒ 只建档）· **Etienne Lefebvre**（论文时 UCLouvain；只建档） / #1031 Product Quantization → **Hervé Jégou**（论文时 INRIA Rennes；主页本轮 `403` ⇒ 只建档；论文页旧邮箱不用于联系）· **Matthijs Douze**（论文时 INRIA Rhône-Alpes；只建档）· **Cordelia Schmid**（论文时 INRIA Rhône-Alpes；INRIA 页本轮 `200` 未见明文邮箱 ⇒ 只建档）；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+0**：守 §4.5，现有译版候选均已发/同论文 ≤1，本轮新收经典无 arXiv/TeX 源码 ⇒ 不发信；今日 **2/36**）· 实质回信 **22 封 / 21 人 ≈5.35%**（22/411）· 婉拒 **4** · 自动 **1** · 退信 **27** · 无应答(>14d) **32** · 未到期 **325**（22+4+1+27+32+325=411 ✔；IMAP 只读 INBOX 118，无增）
 > **当前计数（2026-12-20 09:0x · r477 · 09:00 时窗）**：作者 **1554** 人（编号最大 **1554**，本轮 **+5**：#1026 System Deadlocks → **E. G. Coffman**（现 Columbia University Professor Emeritus；主页 `https://www.cs.columbia.edu/~coffman/` `200` 明文 `coffman@cs.columbia.edu` ⇒ **A 级**；未发信：无 xianlun 中文版）· **M. J. Elphick**（论文时 University of Newcastle upon Tyne；无 A 级明文现行页 ⇒ 只建档）· **Arie Shoshani**（论文时 System Development Corporation；LBNL 页本轮 `403` ⇒ 只建档）/ #1027 Petri Nets → **Tadao Murata**（University of Illinois Chicago；官方 profile 页 `https://cs.uic.edu/profiles/tadao-murata/` `200` 明文 `murata@uic.edu` ⇒ **A 级**；未发信：无 xianlun 中文版）/ #1028 Similarity Estimation → **Moses S. Charikar**（Princeton University；PDF 2002 首页明文 `moses@cs.princeton.edu`，现个人页本轮多次 `404` ⇒ 只建档、旧 PDF 地址不用于联系）；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+1**：**#413 Xin Xu**〔`xuxin@cmu.edu`，#2612.29384v1 一作，中文 188 汉字，先核 xianlun 中文版 200 + DO_NOT_EMAIL 0 命中〕；今日 **2/36**）· 实质回信 **22 封 / 21 人 ≈5.35%**（22/411）· 婉拒 **4** · 自动 **1** · 退信 **27** · 无应答(>14d) **32** · 未到期 **325**（22+4+1+27+32+325=411 ✔；IMAP 只读 INBOX 118，无增）
 > **当前计数（2026-12-20 08:0x · r476 · 08:00 时窗）**：作者 **1549** 人（编号最大 **1549**，本轮 **+11**：#1023 WiscKey → **Lanyue Lu**（论文时 University of Wisconsin–Madison；只建档）· **Thanumalayan Sankaranarayana Pillai**（论文时 UW–Madison；只建档）· **Andrea C. Arpaci-Dusseau**（UW–Madison；主页 `https://pages.cs.wisc.edu/~dusseau/` `200` / 5,089 B 无明文邮箱 ⇒ 只建档）· **Remzi H. Arpaci-Dusseau**（UW–Madison；主页 `https://pages.cs.wisc.edu/~remzi/` `200` / 4,505 B 明文 `remzi@cs.wisc.edu` ⇒ **A 级**；未发信：无 xianlun 中文版）· **Hariharan Gopalakrishnan**（TOS 2017 期刊版第三作者；只建档） / #1024 Cuckoo Filter → **Bin Fan**（论文时 CMU；CMU 个人页本轮 `000`、PDF 2014 旧地址不采用 ⇒ 只建档）· **Michael Kaminsky**（论文时 Intel Labs；只建档）· **Michael D. Mitzenmacher**（Harvard University；主页 `https://www.eecs.harvard.edu/~michaelm/` `200` / 7,081 B 去混淆明文 `michaelm at eecs dot harvard dot edu` + PDF 首页明文 ⇒ **A 级**；未发信：无 xianlun 中文版）；既有 **#1201 David G. Andersen** 增补 #1024 / #1025 Stochastic Parrots → **Emily M. Bender**（University of Washington；主页 `https://faculty.washington.edu/ebender/` `200` / 23,450 B 无个人明文邮箱 ⇒ 只建档）· **Angelina McMillan-Major**（论文时 UW；只建档）· **Shmargaret Shmitchell**（论文署名，机构 The Aether；只建档）；既有 **#1524 Timnit Gebru** 增补 #1025；X 已核验 **252**（+0））· 已发信 **410**（本轮 **+0**；守 §4.5：下一候选 `2612.29384` 未译传；今日 **1/36**）· 实质回信 **22 封 / 21 人 ≈5.37%** · 婉拒 **4** · 自动 **1** · 退信 **27** · 无应答(>14d) **32** · 未到期 **324**（IMAP 只读 INBOX 118，无增）
 > **当前计数（2026-12-20 07:2x · r475 · 07:00 时窗）**：作者 **1538** 人（编号最大 **1538**，本轮 **+18**：#1020 Eyeriss → **Yu-Hsin Chen**（论文时 MIT EECS；无 A 级明文现行页 ⇒ 只建档）· **Joel Emer**（现 MIT CSAIL / 论文时兼 NVIDIA Research；`https://www.csail.mit.edu/person/joel-emer` `200` 明文 `emer@csail.mit.edu` ⇒ **A 级**；未发信：无 xianlun 中文版）· **Vivienne Sze**（MIT EECS；`https://www.eecs.mit.edu/people/vivienne-sze/` `200` 明文 `sze@mit.edu` ⇒ **A 级**；未发信） / #1021 Datasheets for Datasets → **Timnit Gebru**（现 DAIR Institute / 论文时 Black in AI `arXiv v8`、CACM 记 DAIR；无个人 A 级明文页 ⇒ 只建档）· **Jamie Morgenstern**（论文时 University of Washington；只建档）· **Briana Vecchione**（论文时 Cornell；只建档）· **Jennifer Wortman Vaughan**（论文时 Microsoft Research；只建档）· **Hanna Wallach**（论文时 Microsoft Research；只建档）· **Hal Daumé III**（论文时 Microsoft Research / University of Maryland；只建档）· **Kate Crawford**（论文时 Microsoft Research / CACM 记 USC Annenberg；主页仅通用 info/press 邮箱 ⇒ 只建档）/ #1022 Model Cards → **Margaret Mitchell**（论文时 Google；只建档）· **Simone Wu** · **Andrew Zaldivar** · **Parker Barnes** · **Lucy Vasserman** · **Ben Hutchinson** · **Elena Spitzer** · **Inioluwa Deborah Raji**（论文时 University of Toronto；只建档）；既有 **Timnit Gebru** 已由 #1021 建檔并增补 #1022；X 已核验 **252**（+0））· 已发信 **410**（本轮 **+0**；守 §4.5：下一候选 `2612.29384` 未译传；今日 **1/36**）· 实质回信 **22 封 / 21 人 ≈5.37%** · 婉拒 **4** · 自动 **1** · 退信 **27** · 无应答(>14d) **32** · 未到期 **324**（IMAP 只读 INBOX 118，无增）
@@ -20025,7 +20026,7 @@
 |:--|:--|
 | 姓名 | Hans-Peter Kriegel（`语言=德文称谓问候 + 英文正文(判据=德文姓名族属 + LMU Munich；未发信)`） |
 | 机构 | Ludwig-Maximilians-Universität München（LMU Munich，论文时/现）〔PDF 首页 / 官方页〕 |
-| 代表论文 | A Density-Based Algorithm for Discovering Clusters in Large Spatial Databases with Noise（**#1012**，KDD-96，二作） |
+| 代表论文 | A Density-Based Algorithm for Discovering Clusters in Large Spatial Databases with Noise（**#1012**，KDD-96，二作）；The R*-tree（**#1029**，SIGMOD '90，二作） |
 | 邮箱 | 官方页 `https://www.dbs.ifi.lmu.de/~kriegel/` `200` / 30,400 B，仅见 `AI-HUB@LMU`、无本人明文（PDF 仅 1996 旧地址不采用）⇒ 只建档 |
 | 主页 | <https://www.dbs.ifi.lmu.de/~kriegel/>（`200`） |
 | X 账号 | 未找到 X（不猜） |
@@ -20851,3 +20852,133 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**LSH / 随机超平面 SimHash / 近似最近邻与聚类** → serves **data / designflow / zhulong / harness / vision**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+### 1555. Norbert Beckmann（待跟踪（只建档）· R*-tree 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Norbert Beckmann（`语言=德文称谓问候 + 英文正文(判据=德文姓名族属 + 德国机构；未发信)`） |
+| 机构 | Universität Bremen, Praktische Informatik（论文时；PDF 首页 / OpenAlex） |
+| 代表论文 | The R*-tree: An Efficient and Robust Access Method for Points and Rectangles（**#1029**，SIGMOD '90 pp.322–331，一作） |
+| 邮箱 | 未找到 A 级现行明文页（旧论文地址不用于联系）⇒ 只建档 |
+| 主页 | 未找到可访问现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**空间索引 / R*-tree** → serves **designflow / data / zhulong / harness**；未发信：无 A 级明文现行邮箱 + 无 xianlun 中文版。 |
+
+### 1556. Ralf Schneider（待跟踪（只建档）· R*-tree 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ralf Schneider（`语言=德文称谓问候 + 英文正文(判据=德文姓名族属 + 德国机构；未发信)`） |
+| 机构 | Universität Bremen, Praktische Informatik（论文时；PDF 首页 / OpenAlex） |
+| 代表论文 | The R*-tree: An Efficient and Robust Access Method for Points and Rectangles（**#1029**，SIGMOD '90 pp.322–331，三作） |
+| 邮箱 | 未找到 A 级现行明文页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**空间索引 / R*-tree** → serves **designflow / data / zhulong / harness**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+### 1557. Bernhard Seeger（待跟踪（只建档）· R*-tree 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Bernhard Seeger（`语言=德文称谓问候 + 英文正文(判据=德文姓名族属 + 德国机构 University of Marburg；未发信)`） |
+| 机构 | University of Marburg, Dept. of Mathematics and Computer Science（Prof. Dr.；个人页 `200`） |
+| 代表论文 | The R*-tree: An Efficient and Robust Access Method for Points and Rectangles（**#1029**，SIGMOD '90 pp.322–331，四作） |
+| 邮箱 | 个人主页 `https://www.mathematik.uni-marburg.de/~seeger/` `200` / 1,513 B，页内脚本拼出 `seeger@informatik.uni-marburg.de` ⇒ **A 级**（经页面脚本还原，非猜测） |
+| 主页 | <https://www.mathematik.uni-marburg.de/~seeger/>（`200`，跳转 `dbs.mathematik.uni-marburg.de/Home/People/Professor`） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**空间索引 / 数据库系统** → serves **designflow / data / zhulong / harness**；未发信：无 xianlun 中文版。 |
+
+### 1558. Vincent D. Blondel（待跟踪（只建档）· Louvain 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Vincent D. Blondel（`语言=法文称谓问候 + 英文正文(判据=法文姓名族属 + UCLouvain；未发信)`） |
+| 机构 | Université catholique de Louvain（UCLouvain；个人页 `200`，页面见 Rector 联络信息） |
+| 代表论文 | Fast unfolding of communities in large networks（**#1030**，J. Stat. Mech. 2008 P10008，一作） |
+| 邮箱 | 个人主页 `https://perso.uclouvain.be/vincent.blondel/` `200` / 6,995 B 明文 `vincent.blondel@uclouvain.be`（另有 `recteur@uclouvain.be` / `secretariat-rectorat@uclouvain.be`）⇒ **A 级**（取本人地址） |
+| 主页 | <https://perso.uclouvain.be/vincent.blondel/>（`200`） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**复杂网络 / 社区发现（Louvain）** → serves **data / vision / zhulong / designflow**；未发信：无 xianlun 中文版。 |
+
+### 1559. Jean-Loup Guillaume（待跟踪（只建档）· Louvain 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jean-Loup Guillaume（`语言=法文称谓问候 + 英文正文(判据=法文姓名族属 + LIP6/UPMC；未发信)`） |
+| 机构 | LIP6, Université Pierre et Marie Curie（论文时）；Université catholique de Louvain（论文时，PDF 首页 / OpenAlex） |
+| 代表论文 | Fast unfolding of communities in large networks（**#1030**，J. Stat. Mech. 2008 P10008，二作） |
+| 邮箱 | 未找到 A 级现行明文页（PDF 2008 旧地址不用于联系）⇒ 只建档 |
+| 主页 | 未找到可访问现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**复杂网络 / 社区发现（Louvain）** → serves **data / vision / zhulong / designflow**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+### 1560. Renaud Lambiotte（待跟踪（只建档）· Louvain 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Renaud Lambiotte（`语言=法文称谓问候 + 英文正文(判据=法文姓名族属 + University of Oxford；未发信)`） |
+| 机构 | University of Oxford, Mathematical Institute（现；个人页 `200`） |
+| 代表论文 | Fast unfolding of communities in large networks（**#1030**，J. Stat. Mech. 2008 P10008，三作） |
+| 邮箱 | 个人页 `https://www.maths.ox.ac.uk/people/renaud.lambiotte` `200` / 64,233 B 本轮未见明文邮箱 ⇒ 只建档 |
+| 主页 | <https://www.maths.ox.ac.uk/people/renaud.lambiotte>（`200`） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**复杂网络 / 社区发现（Louvain）** → serves **data / vision / zhulong / designflow**；未发信：未见 A 级明文邮箱 + 无 xianlun 中文版。 |
+
+### 1561. Etienne Lefebvre（待跟踪（只建档）· Louvain 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Etienne Lefebvre（`语言=法文称谓问候 + 英文正文(判据=法文姓名族属 + 比利时机构；未发信)`） |
+| 机构 | Université catholique de Louvain, Department of Mathematical Engineering（论文时；PDF 首页 / OpenAlex） |
+| 代表论文 | Fast unfolding of communities in large networks（**#1030**，J. Stat. Mech. 2008 P10008，四作） |
+| 邮箱 | 未找到 A 级现行明文页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**复杂网络 / 社区发现（Louvain）** → serves **data / vision / zhulong / designflow**；未发信：无 A 级明文现行邮箱 + 无 xianlun 中文版。 |
+
+### 1562. Hervé Jégou（待跟踪（只建档）· Product Quantization 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hervé Jégou（`语言=法文称谓问候 + 英文正文(判据=法文姓名族属 + 法国机构 INRIA；未发信)`） |
+| 机构 | INRIA Rennes, Campus de Beaulieu（论文时；OpenAlex raw affiliation） |
+| 代表论文 | Product Quantization for Nearest Neighbor Search（**#1031**，IEEE TPAMI 33(1):117–128，一作）；Billion-scale similarity search with GPUs（#488，三作） |
+| 邮箱 | 论文页/OpenAlex raw affiliation 含 2010 年旧地址 `herve.jegou@inria.fr`（不用于联系）；个人页 `https://people.irisa.fr/Herve.Jegou/` 本轮 `403` ⇒ 只建档 |
+| 主页 | 本轮 `403` 未取（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**向量量化 / 近似最近邻（PQ、Faiss）** → serves **data / vision / harness / zhulong / designflow**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+### 1563. Matthijs Douze（待跟踪（只建档）· Product Quantization 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Matthijs Douze（`语言=荷兰语称谓问候 + 英文正文(判据=荷兰语姓名族属 + 法国机构 INRIA；未发信)`） |
+| 机构 | INRIA Rhône-Alpes, Saint Ismier（论文时；OpenAlex raw affiliation） |
+| 代表论文 | Product Quantization for Nearest Neighbor Search（**#1031**，IEEE TPAMI 33(1):117–128，二作）；Billion-scale similarity search with GPUs（#488，二作） |
+| 邮箱 | 未找到 A 级现行明文页（旧论文地址不用于联系）⇒ 只建档 |
+| 主页 | 未找到可访问现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**向量量化 / 近似最近邻（PQ、Faiss）** → serves **data / vision / harness / zhulong / designflow**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+### 1564. Cordelia Schmid（待跟踪（只建档）· Product Quantization 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Cordelia Schmid（`语言=德文称谓问候 + 英文正文(判据=德文姓名族属 + 德国/法国机构；未发信)`） |
+| 机构 | INRIA Rhône-Alpes, Saint Ismier（论文时；OpenAlex raw affiliation） |
+| 代表论文 | Product Quantization for Nearest Neighbor Search（**#1031**，IEEE TPAMI 33(1):117–128，三作） |
+| 邮箱 | INRIA 页 `https://www.inria.fr/en/cordelia-schmid` 本轮 `200` / 4,724 B 未见明文邮箱（旧论文地址不用于联系）⇒ 只建档 |
+| 主页 | 本轮 `200` 为机构介绍页，未见个人明文邮箱（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**大规模视觉检索 / 向量量化** → serves **vision / data / harness / zhulong / designflow**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
