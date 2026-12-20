@@ -149,11 +149,10 @@
         "humaneval": 0.36,
         "mbpp": 0.08,
         "bbh": 0.64,
-        "mmlu": null
+        "mmlu": 0.24
       },
-      "l2_avg": 0.1725,
-      "completed": "5/6",
-      "l2_avg_partial": 0.266
+      "l2_avg": 0.2617,
+      "completed": "6/6"
     },
     "sft_numinamath_final": {
       "scores": {
