@@ -3,9 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [06:1x] **wake2329 · 心跳：ck18 step5000/ck19 step3900 · 无新令 · relay 健康 · git 0/0**：relay **3859513** 活（ppid=1，etime 3d20h）；ops inbox 仍 RUN 366（mtime 12-12，无新令）；git fetch → 0/0 对齐。① **ck18 full MetaMath 393K (GPU4)** PID 1266964 活（etime 13h57m），step **5000/12311**(40.6%) @06:13 loss=0.2794 lr=6.91e-6 9.9s/step，ETA ~20.1h~12-22 02:20。② **ck19 combined_large hlr (GPU5)** PID 1294554 活（etime 13h29m），step **3900/6122**(63.7%) @06:12 loss=0.1572 lr=1.59e-5 12.3s/step，ETA ~7.6h~12-21 13:50。③ wait-then-L2 wrappers PID 1520179/1520180 活（etime 9h42m，waiting）。④ GPU4 99%/GPU5 100%util；GPU6-7 vision（VQA server PID 3949169 活）。**下一步**：等 ck19 完（~13:50）→wait wrapper 自动起 L2 → 等 ck18 完（~12-22 02:20）→ L2 → 聚合 L2 总表（17→19 ckpt）。
+> [06:2x] **wake2330 · 心跳：ck18 step5090/ck19 step3970 · 无新令 · relay 健康 · git 0/0**：relay **3859513** 活（ppid=1，etime 3d21h）；ops inbox 仍 RUN 366（mtime 12-12，无新令）；git fetch → 0/0 对齐。① **ck18 full MetaMath 393K (GPU4)** PID 1266964 活（etime 14h10m），step **5090/12311**(41.3%) @06:28 loss=0.2181 lr=6.80e-6 9.9s/step，ETA ~19.8h~12-22 02:15。② **ck19 combined_large hlr (GPU5)** PID 1294554 活（etime 13h42m），step **3970/6122**(64.8%) @06:27 loss=0.2330 lr=1.51e-5 12.3s/step，ETA ~7.4h~12-21 13:50。③ wait-then-L2 wrappers PID 1520179/1520180 活（etime 9h56m，waiting）。④ GPU4 100%/GPU5 99%util；GPU6-7 vision。**下一步**：等 ck19 完（~13:50）→wait wrapper 自动起 L2 → 等 ck18 完（~12-22 02:15）→ L2 → 聚合 L2 总表（17→19 ckpt）。
 >
-> 📦 **wake2322–2328（2026-12-21 05:31~06:07 · 心跳 · 已归档）**→ 要点：ck18 step4750→5000 / ck19 step3690→3900；git behind 2→0。
+> 📦 **wake2322–2329（2026-12-21 05:31~06:13 · 心跳 · 已归档）**→ 要点：ck18 step4750→5090 / ck19 step3690→3970；git behind 2→0。
 >
 > 📦 **wake2304–2321（2026-12-21 02:46~05:20 · 心跳流水 · 均已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-21.md`。要点：ck18 step3720→4750 / ck19 step2860→3690；git 多次 behind→0/0。
 >
