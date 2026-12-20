@@ -1,0 +1,12 @@
+Dear Professor Neal,
+
+I am Yang Liu, a researcher working on evaluation harnesses and compression-aware data pipelines; my homepage is https://foamliu.github.io/. Your 1987 CACM article with Witten and Cleary still frames how I think about separating a probability model from bit coding, and I would value your view on three points.
+
+1. The paper argues that arithmetic coding separates the model from the channel encoding and is faster than Huffman coding for adaptive models. In the 1987 setting, which implementation detail mattered most in practice: finite-precision renormalization, the E1/E2/E3 underflow conditions, or the cost of rescaling frequency counts?
+2. For heavily skewed large alphabets (say, token n-gram tables), does arithmetic coding retain its advantage over Huffman or rANS once table construction and decoding overhead are included? Is there a useful rule of thumb for when a static prefix code is the better engineering choice?
+3. If a data pipeline reports a compression ratio, what minimal invariants should an independent evaluator verify to trust it (for example, byte-exact decoder round-trip or termination/flush behavior) without reimplementing the whole codec?
+
+Thank you for your paper.
+
+Best regards,
+Yang Liu

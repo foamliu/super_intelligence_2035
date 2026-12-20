@@ -1,0 +1,14 @@
+Dear Dr. Smith,
+
+I am Yang Liu, a researcher working on LLM agents; my work is at https://foamliu.github.io/.
+
+Your cyclical learning rate paper is one of the few that treats the learning rate schedule as something to search cheaply rather than tune by hand, and the LR range test is exactly the kind of low-cost probe we need. We train a 2B model where a full range test is expensive, so I have three questions.
+
+1. Can the LR range test be run on a short proxy run (smaller model or fewer tokens) and the bounds transferred to the full run, or does the transfer break in a predictable way?
+2. For a fixed compute budget, which policy — triangular, triangular2, or exp_range — is most robust when the downstream signal is noisy, e.g. an RL reward rather than validation loss?
+3. Does CLR replace warmup, or should warmup still precede the first cycle when using Adam? I would like to know what you actually did in the WACV experiments.
+
+Thank you for any guidance.
+
+Best regards,
+Yang Liu

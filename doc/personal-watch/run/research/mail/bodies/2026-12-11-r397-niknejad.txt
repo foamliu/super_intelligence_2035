@@ -1,0 +1,16 @@
+Dear Professor Niknejad,
+
+My name is Yang Liu; I work on LLM agents for EDA and chip design, and my homepage is https://foamliu.github.io/.
+
+Your 2005 paper on millimeter-wave CMOS design is the reference I return to when I ask how an agent should reason about high-frequency layout. Three results read as concrete rules rather than folklore: a 135-GHz peak f_max obtained from device layout alone, Q_L as the more meaningful metric for transmission lines, and coplanar waveguide beating microstrip on a standard CMOS back-end.
+
+1. For automated design-space exploration, is Q_L the right objective across nodes, or does its ranking of CPW versus microstrip flip with metal thickness and the dielectric stack? How sensitive is the 130-nm result to the back-end?
+
+2. The 135-GHz f_max came from "optimal device layout." Which knobs dominate - finger width, number of fingers, substrate and guard ring - and can a compact model predict f_max before any electromagnetic simulation?
+
+3. When a 40/60-GHz amplifier is ported to a new PDK, what breaks first: the passive models, the device parasitics, or bias and thermal behavior? Is there a calibration recipe an automated flow could follow?
+
+Thank you for any guidance.
+
+Best regards,
+Yang Liu

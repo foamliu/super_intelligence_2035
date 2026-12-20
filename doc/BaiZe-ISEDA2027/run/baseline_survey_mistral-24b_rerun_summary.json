@@ -1,0 +1,26 @@
+{
+  "model": "mistral-24b",
+  "run_type": "survey_rerun",
+  "batch_id": "2026_1208_212855",
+  "benchmark": "EDA-Eval-PyAether-158",
+  "n_tasks": 158,
+  "n_pass": 11,
+  "pass_rate": 0.0696,
+  "pass_pct": "7.0%",
+  "codegen_stats": {
+    "success": 56,
+    "failure": 60,
+    "timeout": 42
+  },
+  "eval_stats": {
+    "generated_ok": 53,
+    "fail": 63,
+    "exec_err": 0
+  },
+  "generations_file": "completed_code_generation_2026_1208_212855.jsonl",
+  "final_report": "/nas_data/app.e0031982/code/EDA-Eval-Framework/output_evaluation/20261209_0450_app.e0031982/final_report.json",
+  "note": "Rerun without MCP pollution. Old run (batch 2026_1208_132109) was contaminated by MCP providers.json bug = 2.53%. This rerun is clean.",
+  "timestamp": "2026-12-09T04:50:30",
+  "n_runs": 1,
+  "protocol": "158 tasks / Pass@1 / 2500s timeout / single-trace / -p 8 -n"
+}

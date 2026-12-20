@@ -1,0 +1,16 @@
+Dear Dr Albanie,
+
+I am Yang Liu, working on LLM agents and the small vision encoders we attach to them (homepage: https://foamliu.github.io/). I read your Squeeze-and-Excitation Networks paper (arXiv:1709.01507) and the channel-recalibration idea is directly relevant to our encoder design.
+
+I have three questions.
+
+First, the SE block applies a reduction ratio r (16 in most experiments). How sensitive is accuracy to r, and did you find any interaction with channel count or depth that argues against a single global r?
+
+Second, most of the gain appears to come from recalibrating later-stage channels. Is that a fair reading, and do early-stage SE blocks mostly add cost? Also, does the excitation sigmoid saturate early in training while batch-norm statistics are still moving?
+
+Third, for a small encoder trained on limited data rather than ImageNet scale, does SE still help, or is the benefit mostly a large-scale effect? Have you observed failure modes under domain shift, when channel statistics change?
+
+Thank you for your time.
+
+Best regards,
+Yang Liu

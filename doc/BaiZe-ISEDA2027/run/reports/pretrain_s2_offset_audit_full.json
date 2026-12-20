@@ -1,0 +1,354 @@
+{
+  "audit_type": "pretrain_s2_offset_audit_full",
+  "timestamp": "2026-12-06 20:59:31",
+  "method": "exact C++ build_blending_indices (compiled Megatron helpers_cpp)",
+  "helpers_so": "/nas_train/app.e0031982/code/BaiZe-ISEDA2027/Xmodel-2.5-code/megatron/core/datasets/helpers_cpp.cpython-310-x86_64-linux-gnu.so",
+  "config": {
+    "train_iters": 700000,
+    "global_batch_size": 256,
+    "switch_step": 350000,
+    "seq_length": 16384,
+    "dp": 16,
+    "consumed_at_switch": 89600000,
+    "tokens_consumed": 1468006400000
+  },
+  "s1_sources": [
+    {
+      "key": "en_v1_4",
+      "weight": 0.65,
+      "dir": "/nas_user/app.e0031982/datasets/pre-blend/en_v1_4"
+    },
+    {
+      "key": "ufw_l1_en_hq",
+      "weight": 0.05,
+      "dir": "/nas_user/app.e0031982/datasets/pre-blend/ufw_l1_en_hq"
+    },
+    {
+      "key": "ufw_zh",
+      "weight": 0.04,
+      "dir": "/nas_train/app.e0031982/datasets/baize-data/tokenized/Ultra-FineWeb/ultrafineweb_zh"
+    },
+    {
+      "key": "math_l1",
+      "weight": 0.05,
+      "dir": "/nas_user/app.e0031982/datasets/pre-blend/math_l1"
+    },
+    {
+      "key": "math_l3",
+      "weight": 0.02,
+      "dir": "/nas_user/app.e0031982/datasets/pre-blend/math_l3"
+    },
+    {
+      "key": "code_l2",
+      "weight": 0.15,
+      "dir": "/nas_user/app.e0031982/datasets/pre-blend/code_l2"
+    },
+    {
+      "key": "code_l3",
+      "weight": 0.04,
+      "dir": "/nas_user/app.e0031982/datasets/pre-blend/code_l3"
+    }
+  ],
+  "bresenham_counts": [
+    58240000,
+    4480000,
+    3584000,
+    4480000,
+    1792000,
+    13440000,
+    3584000
+  ],
+  "bresenham_max_dsi": [
+    58239999,
+    4479999,
+    3583999,
+    4479999,
+    1791999,
+    13439999,
+    3583999
+  ],
+  "deployed_s1_consumed": [
+    58240000,
+    4480000,
+    3584000,
+    4480000,
+    1792000,
+    13440000,
+    3584000
+  ],
+  "deployed_s2_offsets": [
+    58240000,
+    4480000,
+    3584000,
+    13440000,
+    3584000,
+    0,
+    4480000,
+    1792000,
+    0
+  ],
+  "source_metadata": [
+    {
+      "source": "en_v1_4",
+      "weight": 0.65,
+      "src_dir": "/nas_user/app.e0031982/datasets/pre-blend/en_v1_4",
+      "total_tokens": 2237073612082,
+      "total_docs": 2538051553,
+      "gpt_samples": 7316402,
+      "s1_consumed_samples": 58240000,
+      "s1_consumed_tokens": 954204160000,
+      "epoch_fraction": 0.4265412433665699,
+      "docs_per_sequence": 346.89886545326516,
+      "sequences_per_doc": 0.0028826845504189803,
+      "max_dsi": 58239999,
+      "shard_count": 17
+    },
+    {
+      "source": "ufw_l1_en_hq",
+      "weight": 0.05,
+      "src_dir": "/nas_user/app.e0031982/datasets/pre-blend/ufw_l1_en_hq",
+      "total_tokens": 150155374778,
+      "total_docs": 144908921,
+      "gpt_samples": 562802,
+      "s1_consumed_samples": 4480000,
+      "s1_consumed_tokens": 73400320000,
+      "epoch_fraction": 0.4888291218913746,
+      "docs_per_sequence": 257.4776226808007,
+      "sequences_per_doc": 0.003883832659274304,
+      "max_dsi": 4479999,
+      "shard_count": 17
+    },
+    {
+      "source": "ufw_zh",
+      "weight": 0.04,
+      "src_dir": "/nas_train/app.e0031982/datasets/baize-data/tokenized/Ultra-FineWeb/ultrafineweb_zh",
+      "total_tokens": 112756190641,
+      "total_docs": 131006462,
+      "gpt_samples": 1800962,
+      "s1_consumed_samples": 3584000,
+      "s1_consumed_tokens": 58720256000,
+      "epoch_fraction": 0.520771903220437,
+      "docs_per_sequence": 72.74249095761043,
+      "sequences_per_doc": 0.013747123405256146,
+      "max_dsi": 3583999,
+      "shard_count": 5
+    },
+    {
+      "source": "math_l1",
+      "weight": 0.05,
+      "src_dir": "/nas_user/app.e0031982/datasets/pre-blend/math_l1",
+      "total_tokens": 164437183984,
+      "total_docs": 86032552,
+      "gpt_samples": 562802,
+      "s1_consumed_samples": 4480000,
+      "s1_consumed_tokens": 73400320000,
+      "epoch_fraction": 0.4463730053121195,
+      "docs_per_sequence": 152.86468775874997,
+      "sequences_per_doc": 0.006541733180250192,
+      "max_dsi": 4479999,
+      "shard_count": 17
+    },
+    {
+      "source": "math_l3",
+      "weight": 0.02,
+      "src_dir": "/nas_user/app.e0031982/datasets/pre-blend/math_l3",
+      "total_tokens": 77949162709,
+      "total_docs": 81446050,
+      "gpt_samples": 236467,
+      "s1_consumed_samples": 1792000,
+      "s1_consumed_tokens": 29360128000,
+      "epoch_fraction": 0.37665738770802837,
+      "docs_per_sequence": 344.428820934845,
+      "sequences_per_doc": 0.002903357498614113,
+      "max_dsi": 1791999,
+      "shard_count": 17
+    },
+    {
+      "source": "code_l2",
+      "weight": 0.15,
+      "src_dir": "/nas_user/app.e0031982/datasets/pre-blend/code_l2",
+      "total_tokens": 421450419455,
+      "total_docs": 266878376,
+      "gpt_samples": 2026048,
+      "s1_consumed_samples": 13440000,
+      "s1_consumed_tokens": 220200960000,
+      "epoch_fraction": 0.5224836655394806,
+      "docs_per_sequence": 131.7236195786082,
+      "sequences_per_doc": 0.007591652910837557,
+      "max_dsi": 13439999,
+      "shard_count": 17
+    },
+    {
+      "source": "code_l3",
+      "weight": 0.04,
+      "src_dir": "/nas_user/app.e0031982/datasets/pre-blend/code_l3",
+      "total_tokens": 128623266591,
+      "total_docs": 81205105,
+      "gpt_samples": 562802,
+      "s1_consumed_samples": 3584000,
+      "s1_consumed_tokens": 58720256000,
+      "epoch_fraction": 0.4565290367466749,
+      "docs_per_sequence": 144.287164935448,
+      "sequences_per_doc": 0.006930623388763551,
+      "max_dsi": 3583999,
+      "shard_count": 17
+    }
+  ],
+  "per_source_comparison": [
+    {
+      "source": "en_v1_4",
+      "weight": 0.65,
+      "bresenham_count": 58240000,
+      "max_dsi": 58239999,
+      "cursor_position": 58240000,
+      "deployed_offset": 58240000,
+      "diff": 0,
+      "overlap": false
+    },
+    {
+      "source": "ufw_l1_en_hq",
+      "weight": 0.05,
+      "bresenham_count": 4480000,
+      "max_dsi": 4479999,
+      "cursor_position": 4480000,
+      "deployed_offset": 4480000,
+      "diff": 0,
+      "overlap": false
+    },
+    {
+      "source": "ufw_zh",
+      "weight": 0.04,
+      "bresenham_count": 3584000,
+      "max_dsi": 3583999,
+      "cursor_position": 3584000,
+      "deployed_offset": 3584000,
+      "diff": 0,
+      "overlap": false
+    },
+    {
+      "source": "math_l1",
+      "weight": 0.05,
+      "bresenham_count": 4480000,
+      "max_dsi": 4479999,
+      "cursor_position": 4480000,
+      "deployed_offset": 4480000,
+      "diff": 0,
+      "overlap": false
+    },
+    {
+      "source": "math_l3",
+      "weight": 0.02,
+      "bresenham_count": 1792000,
+      "max_dsi": 1791999,
+      "cursor_position": 1792000,
+      "deployed_offset": 1792000,
+      "diff": 0,
+      "overlap": false
+    },
+    {
+      "source": "code_l2",
+      "weight": 0.15,
+      "bresenham_count": 13440000,
+      "max_dsi": 13439999,
+      "cursor_position": 13440000,
+      "deployed_offset": 13440000,
+      "diff": 0,
+      "overlap": false
+    },
+    {
+      "source": "code_l3",
+      "weight": 0.04,
+      "bresenham_count": 3584000,
+      "max_dsi": 3583999,
+      "cursor_position": 3584000,
+      "deployed_offset": 3584000,
+      "diff": 0,
+      "overlap": false
+    }
+  ],
+  "s2_mapping": [
+    {
+      "s2_source": "en_v1_4",
+      "type": "SHARED",
+      "s1_index": 0,
+      "deployed_offset": 58240000,
+      "actual_consumed": 58240000,
+      "diff": 0,
+      "overlap": false
+    },
+    {
+      "s2_source": "ufw_l1_en_hq",
+      "type": "SHARED",
+      "s1_index": 1,
+      "deployed_offset": 4480000,
+      "actual_consumed": 4480000,
+      "diff": 0,
+      "overlap": false
+    },
+    {
+      "s2_source": "ufw_zh",
+      "type": "SHARED",
+      "s1_index": 2,
+      "deployed_offset": 3584000,
+      "actual_consumed": 3584000,
+      "diff": 0,
+      "overlap": false
+    },
+    {
+      "s2_source": "code_l2",
+      "type": "SHARED",
+      "s1_index": 5,
+      "deployed_offset": 13440000,
+      "actual_consumed": 13440000,
+      "diff": 0,
+      "overlap": false
+    },
+    {
+      "s2_source": "code_l3",
+      "type": "SHARED",
+      "s1_index": 6,
+      "deployed_offset": 3584000,
+      "actual_consumed": 3584000,
+      "diff": 0,
+      "overlap": false
+    },
+    {
+      "s2_source": "stackv3_filt",
+      "type": "NEW",
+      "deployed_offset": 0,
+      "actual_consumed": 0,
+      "diff": 0,
+      "overlap": false
+    },
+    {
+      "s2_source": "math_l1",
+      "type": "SHARED",
+      "s1_index": 3,
+      "deployed_offset": 4480000,
+      "actual_consumed": 4480000,
+      "diff": 0,
+      "overlap": false
+    },
+    {
+      "s2_source": "math_l3",
+      "type": "SHARED",
+      "s1_index": 4,
+      "deployed_offset": 1792000,
+      "actual_consumed": 1792000,
+      "diff": 0,
+      "overlap": false
+    },
+    {
+      "s2_source": "math_new_combined",
+      "type": "NEW",
+      "deployed_offset": 0,
+      "actual_consumed": 0,
+      "diff": 0,
+      "overlap": false
+    }
+  ],
+  "any_overlap": false,
+  "max_abs_diff": 0,
+  "conclusion": "NO_OVERLAP",
+  "elapsed_sec": 6.7
+}

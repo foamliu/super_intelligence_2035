@@ -1,0 +1,15 @@
+{
+  "arm": "minicpm5-2b_survey2",
+  "model": "minicpm5-2b",
+  "run": 1,
+  "n_tasks": 158,
+  "n_pass": 0,
+  "pass_rate_pct": "N/A",
+  "pass_rate_fraction": "N/A",
+  "n_code_generated": 158,
+  "caliber": "A0_base_ragfix (has-RAG :9003 + sandbox reachable + cline harness + PreToolUse hook + -p 8 -n + 158 tasks + Pass@1 + 1-run)",
+  "infra_fail": true,
+  "infra_reason": "eval failed - no final_report",
+  "reeval": true,
+  "timestamp": "2026-12-12T12:40:22+08:00"
+}
