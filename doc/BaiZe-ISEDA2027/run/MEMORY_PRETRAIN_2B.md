@@ -10,7 +10,7 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（23:22·12-20·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——ckpt **iter_0552000 ✅ 已保存**（`successfully saved checkpoint from iteration 552000`）·latest_checkpointed_iteration=552000·master Step Time 7.87–8.41s / 862–922 TFLOP/s/GPU（23:2x 仍连续刷）·**loss_scale null + min 1.0 = 0 NaN**·tail 3000 行 0 NaN/0 skip·next ckpt **554000≈03:3x 12-21**·进程全活 ppid=1：relay v2 **693857**(ops_relay_v2.sh·etime 4d04h)·data loop **520833**(deepseek-v4-pro-cloud ✅·etime 3d11h)·L1 autoq **1288663**·L2 autoq **2611414**(550k gsm8k eval 跑中)·train.sh **1987411**/torchrun rank0 **2003902**(master_addr=10.239.2.12·rank0=.12·blockwise FP8·flash·双机 16 卡)/ssh .29 rank1 **1995247**·inbox RUN_ID=366 mtime 12-12 08:55 未变·**.last_run_id.12=366/.17=366** 无漂移·**无新令**·工作树仅别线文件 modified 🚫 不 commit。
+> 📋 **心跳（23:24·12-20·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——ckpt **iter_0552000 ✅ 已保存**（`successfully saved checkpoint from iteration 552000`）·master Step Time 7.87–8.41s / 862–922 TFLOP/s/GPU（23:2x 仍连续刷）·**tail 4000 行 0 NaN/0 skip**·next ckpt **554000≈03:3x 12-21**·进程全活 ppid=1：relay v2 **693857**(ops_relay_v2.sh·etime 4d04h)·data loop **520833**(deepseek-v4-pro-cloud ✅·etime 3d11h)·L1 autoq **1288663**·L2 autoq **2611414**·train.sh **1987411**/torchrun rank0 **2003902**(master_addr=10.239.2.12·rank0=.12·blockwise FP8·flash·双机 16 卡)/ssh .29 rank1·inbox RUN_ID=366 mtime 12-12 08:55 未变·**.last_run_id.12=366/.17=366** 无漂移·**无新令**·工作树仅别线文件 modified 🚫 不 commit。
 
 > 📦 22:22~23:04 12-20 共 9 条例行巡检心跳已归档 → daily-memories/2026-12-20.md（均无新令·训练 551685→551980 健康·lm loss 1.38~1.58·0 NaN/0 skip·ckpt 550000 ✅·relay v2 693857/data loop 520833 deepseek/L1 autoq 1288663/L2 autoq 2611414 均 ppid=1 健康·12-16 令三件套闭环）
 
