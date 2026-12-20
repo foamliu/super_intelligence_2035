@@ -3,9 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [12:49] **wake2215 · 心跳：三实验正常推进 · git 已 sync(0 0)**：relay **3859513** 活；ops inbox 仍 RUN 366（无新令）；vision 活（GPU6-7 有进程）。① **Magicoder L2 gsm8k eval 跑中**（PID 944478, ~76min, results dir 空=末尾才写, ~57s/题, ETA ~20min~13:10, wait PID 4087302）。② **MetaMath+Magicoder 100K SFT** PID 326057 GPU5 step **2425/3125**(77.6%, loss=0.36, 13.4s/step, ETA ~2.6h~15:25, wait PID 329067)。③ **Dolly+MetaMath 50K SFT** PID 986122 GPU4 step **225/1562**(14.4%, loss=0.49, lr=5e-6, 9.1s/step, ETA ~3.4h~16:15, wait PID 989687)。④ 14 ckpt L2 总表不变（最佳 combined_large_200k 27.5% vs 目标 58.5%）。⑤ git synced（0 0）；别线 WT 改动未碰。GPU: 4=Dolly+MetaMath(100%), 5=MetaMath+Magicoder(100%), 6-7=vision。**下一步**：等 Magicoder L2 gsm8k 出首数 → 三实验串行完成 → 各自 L2 六集 → 聚合第 15/16/17 ckpt 总表。
+> [13:0x] **wake2216 · 心跳：三实验正常推进 · git synced(0 0)**：relay **3859513** 活；ops inbox 仍 RUN 366（无新令）；vision 活（loop PID 2121613 + VQA PID 3949169 GPU7 6.2GB, log mtime 12:57 fresh）。① **Magicoder L2 gsm8k eval 跑中**（PID 944478, ~90min, results dir 仍空=末尾才写, ETA ~13:10, wait PID 4087302）。② **MetaMath+Magicoder 100K SFT** PID 326057 GPU5 step **2475/3125**(79.2%, loss=0.37, 13.4s/step, ETA ~2.4h~15:18, wait PID 329067)。③ **Dolly+MetaMath 50K SFT** PID 986122 GPU4 step **300/1562**(19.2%, loss=1.30 spike, lr=5e-6, 9.1s/step, ETA ~3.2h~16:08, wait PID 989687)。④ 14 ckpt L2 总表不变（最佳 combined_large_200k 27.5% vs 目标 58.5%）。⑤ git synced（0 0）。GPU: 4=Dolly+MetaMath(100%), 5=MetaMath+Magicoder(100%), 6-7=vision。**下一步**：等 Magicoder L2 gsm8k 出首数 → 三实验串行完成 → 各自 L2 六集 → 聚合第 15/16/17 ckpt 总表。
 
-> 📦 **wake2213（2026-12-20 12:12 · 心跳 · 已归档）**→ 要点：起 Dolly+MetaMath 50K SFT(GPU4 lr=5e-6)；MetaMath+Magicoder 2200/3125；Magicoder L2 gsm8k 起跑。
+> 📦 **wake2215（2026-12-20 12:49 · 心跳 · 已归档）**→ 要点：三实验正常推进（Magicoder L2 ~76min / MetaMath+Magicoder 2425/3125 / Dolly+MetaMath 225/1562）。
 
 > 📦 **wake2212（2026-12-20 11:43 · 心跳 · 已归档）**→ 要点：Magicoder SFT ✅DONE→L2 gsm8k 起跑；MetaMath+Magicoder 2150/3125。
 
@@ -131,8 +131,8 @@ WAITING: 0
 | GPU | 用途 | 状态 |
 |:--:|:--|:--|
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
-| 4 | Dolly+MetaMath 50K SFT (PID 986122) step 1/1562 lr=5e-6 (8.4s/step) | ✅ 训练中 |
-| 5 | MetaMath+Magicoder 100K SFT (PID 326057) step 2200/3125 (70.4%, epoch 1/1) | ✅ 训练中 |
+| 4 | Dolly+MetaMath 50K SFT (PID 986122) step 300/1562 lr=5e-6 (9.1s/step) | ✅ 训练中 |
+| 5 | MetaMath+Magicoder 100K SFT (PID 326057) step 2475/3125 (79.2%, epoch 1/1) | ✅ 训练中 |
 | 6 | vision (DS-V4.1 1-bit L2 eval + VQA) | ✅ vision 在用 |
 | 7 | vision VQA (PID 3949169) | ✅ vision 在用 |
 
