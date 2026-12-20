@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>从“一切皆插件”到协同演化：Agent Harness 的架构思考</title>
+<style>
+:root{
+  --ink:#182433;--muted:#5d6b7b;--line:#dce3ea;--paper:#f4f7fa;--white:#fff;
+  --blue:#2d6da3;--blue-bg:#e8f1f9;--green:#28764e;--green-bg:#e8f4ed;
+  --amber:#9a6425;--amber-bg:#fbf1e3;--violet:#6852a1;--violet-bg:#f0ecf8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.78 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+main{max-width:980px;margin:36px auto;padding:0 22px 64px}
+article{background:var(--white);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 12px 40px rgba(25,45,65,.06)}
+.hero{padding:58px 64px 46px;background:linear-gradient(135deg,#142b43,#244e70);color:white}
+.kicker{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#b9d2e6;font-weight:700}
+h1{font-size:36px;line-height:1.28;letter-spacing:-.03em;margin:16px 0 18px}
+.subtitle{font-size:18px;color:#d8e6f1;max-width:760px}
+.meta{margin-top:28px;color:#afc5d7;font-size:13px}
+.content{padding:42px 64px 64px}
+h2{font-size:25px;line-height:1.35;margin:48px 0 16px;padding-bottom:12px;border-bottom:1px solid var(--line);letter-spacing:-.02em}
+h3{font-size:18px;margin:28px 0 8px}
+p{margin:12px 0}
+.lead{font-size:18px;color:#34475b}
+strong{font-weight:700}
+.callout{margin:24px 0;padding:20px 24px;border-left:4px solid var(--blue);background:var(--blue-bg);border-radius:0 10px 10px 0}
+.callout p{margin:0;font-size:17px}
+.note{color:var(--muted);font-size:14px}
+.figure{margin:26px 0 30px;padding:18px;border:1px solid var(--line);border-radius:14px;background:#fbfcfd}
+.figure svg{display:block;width:100%;height:auto}
+figcaption{font-size:13px;color:var(--muted);margin:12px 4px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+.panel{padding:20px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.panel h3{margin:0 0 8px}
+.panel p{margin:0;color:#465668;font-size:15px}
+.panel.blue{background:var(--blue-bg);border-color:#cbddec}
+.panel.green{background:var(--green-bg);border-color:#cfe5d7}
+.panel.amber{background:var(--amber-bg);border-color:#ead9bf}
+.panel.violet{background:var(--violet-bg);border-color:#ddd5ee}
+ul{padding-left:1.25em}
+li{margin:7px 0}
+table{width:100%;border-collapse:collapse;margin:20px 0;font-size:14px}
+th,td{padding:12px 13px;border:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#f0f4f7;font-weight:700}
+tr:nth-child(even) td{background:#fbfcfd}
+.tag{display:inline-block;font-size:12px;padding:3px 9px;border-radius:99px;background:#edf1f5;color:#465668;margin-right:5px}
+.conclusion{margin-top:36px;padding:26px 28px;border:1px solid #cbddec;border-radius:14px;background:linear-gradient(135deg,#eef5fb,#f8fbfd)}
+.conclusion h3{margin:0 0 10px;color:#214e72}
+.conclusion p{font-size:18px;margin:0}
+.footer{padding:22px 64px;background:#f7f9fb;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+@media(max-width:700px){
+ main{margin:0;padding:0}article{border-radius:0;border-left:0;border-right:0}
+ .hero{padding:38px 24px 32px}h1{font-size:29px}.content{padding:28px 24px 42px}
+ h2{font-size:22px;margin-top:38px}.grid{grid-template-columns:1fr}
+ .footer{padding:20px 24px}
+}
+@media print{
+ body{background:white}main{margin:0;max-width:none;padding:0}article{box-shadow:none;border:0}
+ .hero{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .figure,.panel,.callout,.conclusion{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<main>
+<article>
+<header class="hero">
+  <div class="kicker">Architecture Note · Agent Systems</div>
+  <h1>从“一切皆插件”到协同演化</h1>
+  <div class="subtitle">关于 DeepSeek Harness、OpenCode，以及 Agent Harness 应该如何组织自身能力的一组架构思考</div>
+  <div class="meta">中文讨论报告 · 2026年12月</div>
+</header>
+
+<div class="content">
+<p class="lead"><strong>核心判断：</strong>“一切皆插件”提高了系统的可塑性，却不自动带来更好的系统架构。对于 Agent 而言，真正困难的部分不只是把模块拆开，而是表达、维护并演化模块之间的协同关系。</p>
+
+<div class="callout">
+<p><strong>一句话结论：</strong>未来有竞争力的 Agent Harness，未必是插件化程度最高的，而可能是最能表达、维护和演化模块间协同关系的。</p>
+</div>
+
+<h2>一、先把问题说清楚：插件化究竟在解决什么？</h2>
+<p>“一切皆插件”是一种强模块化思路：把系统能力拆成可独立装配的部件，通过统一的插件协议、生命周期和依赖注入机制连接起来。它的价值在于提高可替换性、扩展性和实验自由度。</p>
+<p>但模块可替换，不等于系统整体就容易演化。一个系统可以拥有大量标准接口，却仍然存在复杂的跨模块依赖；接口描述了模块如何调用，却未必描述模块如何共同形成系统行为。</p>
+
+<figure class="figure">
+<svg viewBox="0 0 860 300" role="img" aria-label="装配式系统与发育式系统对比图">
+  <defs>
+    <marker id="arrA" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#6b7b8b" stroke-width="1.3"/></marker>
+  </defs>
+  <text x="205" y="28" text-anchor="middle" font-size="17" font-weight="700" fill="#23384d">装配式系统</text>
+  <text x="655" y="28" text-anchor="middle" font-size="17" font-weight="700" fill="#23384d">发育式系统</text>
+  <rect x="42" y="54" width="326" height="204" rx="14" fill="#f4f8fb" stroke="#d5e0e9"/>
+  <rect x="492" y="54" width="326" height="204" rx="14" fill="#f5faf6" stroke="#d2e5d8"/>
+  <g font-size="13" text-anchor="middle" font-weight="600">
+    <rect x="70" y="86" width="110" height="42" rx="8" fill="#dceaf5" stroke="#9dbbd2"/><text x="125" y="112" fill="#244c6b">模块 A</text>
+    <rect x="230" y="86" width="110" height="42" rx="8" fill="#dceaf5" stroke="#9dbbd2"/><text x="285" y="112" fill="#244c6b">模块 B</text>
+    <rect x="70" y="178" width="110" height="42" rx="8" fill="#dceaf5" stroke="#9dbbd2"/><text x="125" y="204" fill="#244c6b">模块 C</text>
+    <rect x="230" y="178" width="110" height="42" rx="8" fill="#dceaf5" stroke="#9dbbd2"/><text x="285" y="204" fill="#244c6b">模块 D</text>
+  </g>
+  <path d="M180 107 H230 M125 128 V178 M285 128 V178" stroke="#6b7b8b" stroke-width="2" marker-end="url(#arrA)" fill="none"/>
+  <text x="205" y="244" text-anchor="middle" font-size="11" fill="#647587">接口与契约连接模块</text>
+  <g font-size="12" text-anchor="middle" font-weight="600">
+    <circle cx="655" cy="154" r="36" fill="#dcefe2" stroke="#8dbb9b"/><text x="655" y="158" fill="#245b3b">整体行为</text>
+    <circle cx="560" cy="94" r="25" fill="#e9f4ec" stroke="#9fc7aa"/><text x="560" y="98" fill="#245b3b">A</text>
+    <circle cx="750" cy="94" r="25" fill="#e9f4ec" stroke="#9fc7aa"/><text x="750" y="98" fill="#245b3b">B</text>
+    <circle cx="560" cy="216" r="25" fill="#e9f4ec" stroke="#9fc7aa"/><text x="560" y="220" fill="#245b3b">C</text>
+    <circle cx="750" cy="216" r="25" fill="#e9f4ec" stroke="#9fc7aa"/><text x="750" y="220" fill="#245b3b">D</text>
+  </g>
+  <g stroke="#5d9870" stroke-width="2" fill="none" opacity=".9">
+    <path d="M582 108 L626 137 M728 108 L684 137 M582 202 L626 171 M728 202 L684 171"/>
+    <path d="M560 119 Q655 40 750 119 M560 191 Q655 268 750 191" stroke-dasharray="4 4"/>
+  </g>
+  <text x="655" y="285" text-anchor="middle" font-size="11" fill="#647587">关系与反馈共同塑造系统能力</text>
+</svg>
+<figcaption>示意图：装配式架构强调模块边界与接口；发育式架构强调模块、关系和整体行为的共同形成。两者是分析视角，并非互斥的工程实现。</figcaption>
+</figure>
+
+<p>因此，真正需要警惕的不是插件数量，而是把“可替换性”误当成“低耦合”，再把“低耦合”误当成“系统先进性”。</p>
+
+<h2>二、人体类比的价值：生命不是预制零件的简单装配</h2>
+<p>人体并非先把骨架、神经、心脏和肾脏分别制造好，再通过统一接口装配起来。它们在发育过程中相互影响、共同分化；成熟之后，也仍然通过循环、神经、内分泌和免疫等机制维持协同。</p>
+<p>这个类比最有价值的地方，是引入了<strong>发育耦合</strong>：系统的组成部分并非总能被独立定义，部分结构和功能是在与其他部分的相互作用中形成的。</p>
+<div class="grid">
+  <section class="panel blue">
+    <h3>装配视角</h3>
+    <p>先定义模块，再定义接口，最后组合成系统。重点是边界、契约、依赖关系和替换成本。</p>
+  </section>
+  <section class="panel green">
+    <h3>发育视角</h3>
+    <p>结构在相互作用中形成，局部变化可能改变整体组织。重点是反馈、协同、路径依赖和持续适应。</p>
+  </section>
+</div>
+<p>不过，人体类比也需要克制。人体并非完全不可替换：器官移植、人工心脏、人工耳蜗等都说明生命系统可以接受部件替换和外部增强。关键不在于“能不能换”，而在于替换后能否重新建立必要的关系网络，并维持系统功能。</p>
+<div class="callout">
+<p><strong>更准确的表述：</strong>替换一个部件，不等于替换它在整个系统中的关系网络。可替换性不仅是接口问题，也是系统适配与行为连续性问题。</p>
+</div>
+
+<h2>三、Agent Loop：普通模块，还是系统的组织原则？</h2>
+<p>比较 DeepSeek Harness 与 OpenCode 时，一个关键分歧是 Agent Loop 是否应该成为可替换部分。若只把 Loop 看作“观察—推理—调用工具—再次观察”的执行循环，它似乎可以作为一个模块被替换；但 Loop 实际上还承载着任务语义和行为组织。</p>
+<p>它会影响系统如何判断任务完成、何时反思、何时压缩上下文、何时委派子 Agent，以及如何处理失败、重试和长期目标。换言之，Loop 不只是执行流程，也是许多认知机制的协调者。</p>
+
+<figure class="figure">
+<svg viewBox="0 0 860 330" role="img" aria-label="Agent核心机制之间的协同关系">
+  <defs><marker id="arrB" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#718397" stroke-width="1.4"/></marker></defs>
+  <rect x="300" y="20" width="260" height="58" rx="12" fill="#e4eff8" stroke="#9ebbd3"/>
+  <text x="430" y="45" text-anchor="middle" font-size="16" font-weight="700" fill="#244e70">Agent Loop</text>
+  <text x="430" y="64" text-anchor="middle" font-size="11" fill="#58758e">行动节奏与控制流</text>
+  <g font-size="14" font-weight="650" text-anchor="middle">
+    <rect x="40" y="135" width="170" height="60" rx="10" fill="#f0ecf8" stroke="#c8bce0"/><text x="125" y="161" fill="#55417f">Planning</text><text x="125" y="180" font-size="11" fill="#75658f" font-weight="400">目标分解与决策</text>
+    <rect x="245" y="135" width="170" height="60" rx="10" fill="#e8f4ed" stroke="#b6d7c2"/><text x="330" y="161" fill="#286044">Memory</text><text x="330" y="180" font-size="11" fill="#5b806a" font-weight="400">历史与长期信息</text>
+    <rect x="450" y="135" width="170" height="60" rx="10" fill="#fbf1e3" stroke="#e6d2b3"/><text x="535" y="161" fill="#80551e">Context</text><text x="535" y="180" font-size="11" fill="#96764e" font-weight="400">上下文组织与压缩</text>
+    <rect x="655" y="135" width="165" height="60" rx="10" fill="#eaf0f5" stroke="#c3d0dc"/><text x="737" y="161" fill="#40586e">Reflection</text><text x="737" y="180" font-size="11" fill="#6b7c8c" font-weight="400">评估与自我修正</text>
+  </g>
+  <g stroke="#718397" stroke-width="1.7" fill="none" marker-end="url(#arrB)">
+    <path d="M430 78 L125 128"/><path d="M430 78 L330 128"/><path d="M430 78 L535 128"/><path d="M430 78 L737 128"/>
+  </g>
+  <path d="M125 195 Q430 285 737 195" fill="none" stroke="#9aa9b7" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <path d="M330 195 Q430 245 535 195" fill="none" stroke="#9aa9b7" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <rect x="270" y="270" width="320" height="42" rx="9" fill="#f3f6f8" stroke="#d7e0e7"/>
+  <text x="430" y="296" text-anchor="middle" font-size="13" fill="#526477">协同关系共同影响系统级行为</text>
+</svg>
+<figcaption>示意图：Loop 与 Planning、Memory、Context、Reflection 存在双向影响。图中箭头表达概念关系，不代表某个框架的实际调用顺序。</figcaption>
+</figure>
+
+<p>例如，替换 Loop 却不调整 Context Management，可能导致上下文压缩时机与新循环的执行语义不匹配；替换 Memory 却不调整 Planning，可能让长期记忆无法真正进入任务决策。</p>
+<p>因此，Loop 可以被替换，但它不应被当作一个与其他机制毫无关系的普通插件。更合理的做法，是把 Loop 及其紧密协同机制视为一个具有整体契约的子系统。</p>
+
+<h2>四、还需要一个概念：涌现</h2>
+<p>人体类比还可以进一步推进到复杂系统中的<strong>涌现（Emergence）</strong>。系统级能力不一定存在于某个单独部件之中，而可能产生于部件之间的动态交互。</p>
+<div class="grid">
+  <section class="panel">
+    <h3>单个能力模块</h3>
+    <ul>
+      <li>Planner：规划与分解</li>
+      <li>Memory：存储与检索</li>
+      <li>Tool：执行外部操作</li>
+      <li>Reflection：评估与修正</li>
+    </ul>
+  </section>
+  <section class="panel violet">
+    <h3>系统级行为</h3>
+    <ul>
+      <li>持续追踪长期目标</li>
+      <li>根据反馈调整计划</li>
+      <li>跨步骤积累有效信息</li>
+      <li>在失败后恢复并继续行动</li>
+    </ul>
+  </section>
+</div>
+<p>这些系统级行为不能简单归因于某一个模块。它们取决于模块如何交换信息、如何共享状态、如何处理冲突，以及如何在时间维度上形成反馈。</p>
+<p>传统插件接口通常回答“模块提供什么能力、其他模块如何调用”；Agent 架构还必须回答“多个模块如何共同形成持续、可靠的行为”。这是两个不同层次的问题。</p>
+
+<h2>五、对原讨论的修正：不要把“可插拔”与“低耦合”画等号</h2>
+<p>“一切皆插件”背后仍然存在一个不可避免的内核：插件协议、生命周期、依赖注入容器、权限模型和状态管理规则。它们不是消失了，而是成为了新的架构基础设施。</p>
+<p>此外，插件之间可能存在隐性共享状态、时序依赖和跨模块不变量。若这些关系没有被显式表达，系统表面上模块化，实际却可能形成难以调试的隐式耦合。</p>
+<table>
+  <thead><tr><th>容易混淆的概念</th><th>需要区分的含义</th><th>架构上的问题</th></tr></thead>
+  <tbody>
+    <tr><td>可插拔 ≠ 低耦合</td><td>有接口不代表没有隐性依赖</td><td>依赖是否显式、可验证？</td></tr>
+    <tr><td>可配置 ≠ 可演化</td><td>参数可调不代表结构能适应变化</td><td>系统能否改变协作方式？</td></tr>
+    <tr><td>模块独立 ≠ 能力独立</td><td>模块可单独部署，不代表能力可单独成立</td><td>系统能力是否依赖协同？</td></tr>
+    <tr><td>可替换 ≠ 语义等价</td><td>替换实现可能改变行为含义</td><td>如何保证行为连续性？</td></tr>
+  </tbody>
+</table>
+
+<h2>六、一个可能更健康的 Agent Harness 架构</h2>
+<p>与其在“全部插件化”和“全部固化”之间二选一，不如区分三类架构责任：系统必须保持什么、系统如何组织行为、系统可以调用哪些能力。</p>
+
+<figure class="figure">
+<svg viewBox="0 0 860 420" role="img" aria-label="三层Agent Harness架构模型">
+  <rect x="95" y="20" width="670" height="94" rx="13" fill="#e7f0f8" stroke="#b6cde0"/>
+  <text x="125" y="51" font-size="18" font-weight="700" fill="#244e70">第一层：稳定的系统约束</text>
+  <text x="125" y="78" font-size="13" fill="#49677f">目标语义 · 安全边界 · 状态一致性 · 行动约束</text>
+  <text x="735" y="51" text-anchor="end" font-size="11" fill="#63829b">CONSTITUTION</text>
+  <path d="M430 114 V140" stroke="#8798a8" stroke-width="2"/>
+  <path d="M423 133 L430 141 L437 133" stroke="#8798a8" stroke-width="2" fill="none"/>
+  <rect x="95" y="145" width="670" height="126" rx="13" fill="#e8f3ec" stroke="#b9d8c3"/>
+  <text x="125" y="178" font-size="18" font-weight="700" fill="#285e40">第二层：协同演化机制</text>
+  <text x="125" y="205" font-size="13" fill="#4c735a">Agent Loop · Planning · Memory · Reflection · Context Management</text>
+  <text x="125" y="235" font-size="12" fill="#64816c">定义系统如何组织行为，以及各部分如何相互影响</text>
+  <text x="735" y="178" text-anchor="end" font-size="11" fill="#6a9276">COORDINATION</text>
+  <path d="M430 271 V297" stroke="#8798a8" stroke-width="2"/>
+  <path d="M423 290 L430 298 L437 290" stroke="#8798a8" stroke-width="2" fill="none"/>
+  <rect x="95" y="302" width="670" height="94" rx="13" fill="#fbf0e1" stroke="#e7d2b2"/>
+  <text x="125" y="333" font-size="18" font-weight="700" fill="#80551f">第三层：可替换的能力模块</text>
+  <text x="125" y="360" font-size="13" fill="#8a6b43">Tools · Model Adapters · Search · Browser · 外部服务</text>
+  <text x="735" y="333" text-anchor="end" font-size="11" fill="#a18155">CAPABILITIES</text>
+</svg>
+<figcaption>三层模型是对架构责任的划分，不意味着只能采用单向分层调用。特别是第二层，需要允许受控的跨模块反馈与共同演化。</figcaption>
+</figure>
+
+<div class="grid">
+  <section class="panel blue">
+    <h3>第一层：稳定约束</h3>
+    <p>定义系统必须保持什么，例如任务语义、安全边界、状态一致性和行动约束。</p>
+  </section>
+  <section class="panel green">
+    <h3>第二层：协同机制</h3>
+    <p>定义系统如何组织自身行为。核心机制可以实验和重构，但必须维护明确的整体契约。</p>
+  </section>
+  <section class="panel amber" style="grid-column:1/-1">
+    <h3>第三层：能力模块</h3>
+    <p>提供相对独立、可组合和可替换的具体能力，例如工具、模型适配器、搜索、浏览器及外部服务。</p>
+  </section>
+</div>
+<p class="note">这三层是按架构责任划分，而不是严格的物理分层。能力模块可能反向影响协同机制；协同机制也可能推动系统约束的版本演进。关键是让这些变化有明确的边界、迁移策略和验证方式。</p>
+
+<h2>七、回到 DeepSeek Harness 与 OpenCode</h2>
+<p>从上述框架看，两者的差别不宜简单归结为“谁更先进”。更有价值的问题是：它们分别把变化自由度放在哪里，又由谁承担跨模块协同的复杂性。</p>
+<table>
+  <thead><tr><th>观察维度</th><th>高度可塑的 Harness 思路</th><th>产品化编码 Agent 思路</th></tr></thead>
+  <tbody>
+    <tr><td>主要目标</td><td>支持架构实验与深度定制</td><td>提供完整、连贯的编码体验</td></tr>
+    <tr><td>变化自由度</td><td>可能深入 Loop、记忆与编排机制</td><td>更多集中在工具、配置和扩展点</td></tr>
+    <tr><td>主要工程挑战</td><td>契约稳定、组合复杂度、调试与兼容</td><td>内核扩展性、定制边界与演进速度</td></tr>
+    <tr><td>值得追问</td><td>能否表达模块间的协同不变量？</td><td>核心机制是否有足够的实验与替换空间？</td></tr>
+  </tbody>
+</table>
+<p class="note">说明：此表是基于讨论中所描述的架构定位进行的概念比较，并非对两个项目当前代码版本、功能清单或成熟度的独立审计。具体结论应以对应版本的源码、文档和实际运行行为为准。</p>
+
+<h2>八、结论：从模块化走向组织能力</h2>
+<p>Agent Harness 的架构竞争，可能正在从“能否把功能拆成插件”，转向“能否让不同机制在变化中保持协同”。前者解决可塑性，后者解决组织能力。</p>
+<p>因此，评估一个 Harness，不妨进一步考察：</p>
+<ul>
+  <li><strong>契约是否表达语义：</strong>接口不仅定义输入输出，也能否描述状态、时序、失败和完成条件？</li>
+  <li><strong>协同关系是否显式：</strong>模块之间的依赖、反馈和共享状态是否可观察、可验证？</li>
+  <li><strong>替换是否保持行为：</strong>替换 Loop、Memory 或模型后，系统如何验证任务行为仍然满足预期？</li>
+  <li><strong>演化是否有路径：</strong>模块升级、协议变化和状态迁移是否有版本策略，而非依赖临时兼容？</li>
+  <li><strong>系统是否能自我校正：</strong>运行反馈能否帮助系统调整协作方式，而不仅仅是更换某个插件？</li>
+</ul>
+
+<div class="conclusion">
+  <h3>最终判断</h3>
+  <p>“一切皆插件”是一种有价值的扩展哲学，但不应成为整个 Agent 系统唯一的组织原则。更值得追求的是：<strong>稳定的系统约束、可演化的协同机制，以及可替换的能力模块。</strong></p>
+</div>
+</div>
+<footer class="footer">
+  本报告为基于对话内容整理的架构分析文章。人体发育、复杂系统与涌现用于提供概念类比，不构成严格的一一映射；关于具体项目的判断应结合对应版本的源码与实测进一步验证。
+</footer>
+</article>
+</main>
+</body>
+</html>
