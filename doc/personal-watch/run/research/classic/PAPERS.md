@@ -9,6 +9,7 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
+**本轮快照（r481 · 2026-12-20 12:0x · 12:00 时窗）**：累计 **1040** 条（**r481 +3 → 1040**（承接 r480 的 #1035–#1037 = 1037；A 轨今日 5/5 已满 ⇒ 0 新收；B 轨补「Instance Normalization 实例归一化与实时风格化 / A Neural Algorithm of Artistic Style 神经风格迁移 / Practical Bayesian Optimization of Machine Learning Algorithms 高斯过程超参优化」三处真空白，条目级查重 0 命中）：#1038 Instance Normalization〔Ulyanov · Vedaldi · Lempitsky，Skoltech & Yandex / University of Oxford；arXiv:1607.08022v1，2016-07-27；OA 5244 / CR 未收录 / S2 429 未取得；BN→IN 并在训练与测试时保留、风格化生成器显著改善；PDF arXiv 200 / 3,973,953 B / 6 页 / 1,695 词；serves vision/pretrain/data/harness/designflow/zhulong〕· #1039 A Neural Algorithm of Artistic Style〔Gatys · Ecker · Bethge，University of Tübingen / MPI / Baylor；arXiv:1508.06576v1，2015-08-26；J. Vision 16(12):326，2016，DOI `10.1167/16.12.326`；OA 3548 / CR 1108 / S2 429 未取得；19 层 VGG 特征响应、Gram 矩阵风格表示、内容/风格分离重组；PDF arXiv 200 / 6,112,302 B / 16 页 / 4,068 词；serves vision/data/harness/designflow/pretrain/zhulong〕· #1040 Practical Bayesian Optimization of Machine Learning Algorithms〔Snoek · Larochelle · Adams，University of Toronto / Université de Sherbrooke / Harvard；arXiv:1206.2944v1，2012-06-13；NIPS 2012；OA 9531 / CR 未收录 / S2 10761；GP 先验 + EI/UCB、完全贝叶斯核处理、EI per second 成本感知、并联 Monte Carlo 采集、LDA/structured SVM/CNN 达到或超过专家；PDF arXiv 200 / 595,543 B / 12 页 / 5,916 词；serves zhulong/pretrain/vision/posttrain/harness/data〕；本轮归属：pretrain +2 · posttrain +1 · vision +2 · harness +3 · data +3 · zhulong +3 · designflow +2；查询日 2026-12-20，禁跨源比较。A 轨今日 5/5（r473 一次收满）。）
 **本轮快照（r480 · 2026-12-20 11:0x · 11:00 时窗）**：累计 **1037** 条（**r480 +3 → 1037**（承接 r479 的 #1032–#1034 = 1034；A 轨今日 5/5 已满 ⇒ 0 新收；B 轨补「LLM + 系统评估器演化式程序搜索 FunSearch / 计算机体系结构仿真器 gem5 / 概率相关性框架 BM25 与 BM25F」三处真空白，均非 arXiv；条目级查重 0；OpenAlex 3/3 `200` / Crossref 3/3 `200` / Semantic Scholar 3/3 `200`；PDF #1035 Nature `200` 2,034,181 B / 14 页 / 11,535 词，#1036 ACM closed、#1037 Now Publishers `403` ⇒ 未取、摘要据 OpenAlex；本轮归属：posttrain +1 · harness +3 · data +3 · zhulong +3 · designflow +2 · pretrain +2 · vision +0））
 **本轮快照（r479 · 2026-12-20 10:0x · 10:00 时窗）**：累计 **1034** 条（**r479 +3 → 1034**（承接 r478 的 #1029–#1031 = 1031；A 轨今日 5/5 已满 ⇒ 0 新收；B 轨补「BLEU 机器翻译自动评测 / RANSAC 鲁棒模型拟合 / Lasso 回归收缩与变量选择」三处真空白，条目级查重 0 命中）：#1032 BLEU: a Method for Automatic Evaluation of Machine Translation〔Papineni · Roukos · Ward · Zhu，IBM T. J. Watson Research Center；ACL 2002 pp.311–318，DOI `10.3115/1073083.1073135`；OA 34871〔W2101105183，OpenAlex 记 2001 已标〕/ CR 10758 / S2 36833；modified n-gram precision + brevity penalty + 1–4 gram 几何平均、语料级；PDF ACL `200` / 282,048 B / 8 页 / 4,311 词；serves harness/zhulong/posttrain/data/designflow〕· #1033 Random Sample Consensus（RANSAC）〔Fischler · Bolles，SRI International；CACM 24(6):381–395，1981-06，DOI `10.1145/358669.358692`；OA 31212 / CR 22236 / S2 31019；粗差下模型拟合、LDP 最小地标解；PDF 未取〔ACM 403〕，摘要据 OpenAlex；serves vision/data/designflow/harness/zhulong〕· #1034 Regression Shrinkage and Selection via the Lasso〔Tibshirani，University of Toronto；JRSS-B 58(1):267–288，1996，DOI `10.1111/j.2517-6161.1996.tb02080.x`；OA 62632 / CR 42959 / S2 55616；L1 约束残差平方和 → 系数恰为 0、可解释且稳定；PDF 未取〔Wiley/JSTOR closed〕，摘要据 OpenAlex；serves data/zhulong/pretrain/posttrain/harness〕；本轮归属：pretrain +1 · posttrain +2 · vision +1 · harness +3 · data +3 · zhulong +3 · designflow +2；查询日 2026-12-20，禁跨源比较。A 轨今日 5/5（r473 一次收满）。）
 **本轮快照（r478 · 2026-12-20 09:1x · 09:00 重试窗）**：累计 **1031** 条（**r478 +3 → 1031**（承接 r477 的 #1026–#1028 = 1028；A 轨今日 5/5 已满 ⇒ 0 新收；B 轨补「R*-tree 空间索引 / Louvain 模块度社区发现 / Product Quantization 乘积量化 ANN」三处真空白，条目级查重 0 命中）：#1029 The R*-tree〔Beckmann · Kriegel · Schneider · Seeger，SIGMOD '90 pp.322–331，DOI `10.1145/93597.98741`；OA 3982 / CR 1836 / S2 5272；面积+margin+overlap 联合优化、强制重插；PDF LMU epub 200 / 1,143,149 B / 10 页 / 7,131 词〕· #1030 Fast unfolding of communities in large networks〔Blondel · Guillaume · Lambiotte · Lefebvre，J. Stat. Mech. 2008(10):P10008，DOI `10.1088/1742-5468/2008/10/P10008`，arXiv:0803.0476v2；OA 26210 / CR 18451 / S2 21755；两阶段贪心模块度优化 + 超节点折叠；PDF arXiv 200 / 1,594,808 B / 12 页 / 4,865 词〕· #1031 Product Quantization for Nearest Neighbor Search〔Jégou · Douze · Schmid，IEEE TPAMI 33(1):117–128，2011-01，DOI `10.1109/TPAMI.2010.57`；OA 4446 / CR 2524 / S2 4117；子空间笛卡尔积量化 + 非对称距离 + IVF；PDF 未取〔HAL 反爬 HTML〕，摘要据 OpenAlex〕；本轮归属：data +3 · zhulong +3 · designflow +3 · vision +2 · harness +2 · pretrain +0 · posttrain +0 · storage +0）
@@ -16822,3 +16823,48 @@
 | 与我们工作的关系 | **data（主 · 检索/RAG 语料与排序基线、BM25/BM25F 口径）/ harness（主 · 检索评测基线须固定 `k1/b`、分词与语料版本）/ zhulong（次 · agent 检索链路基线与参数）/ posttrain（次 · 检索增强负采样口径）/ pretrain（次 · 检索式去重/近似重复基线对照）**。动作：① 报 BM25 基线必须写明 `k1 / b / tokenization / 语料版本 / 评测集`；② 不把「超过 BM25」当强结论，须同报参数与显著性；③ BM25F 字段权重版本化。 |
 | 首次收录 | **2026-12-20**（r480 · 11:00 时窗） |
 | 核验状态 | 条目级查重 0（`Probabilistic Relevance Framework` / `BM25 and Beyond` / DOI 均 0 标题命中；既有正文提及 BM25 不计条目）；OpenAlex **`200`**（9286；W4252076394；4(1-2):1–174；2 作者）+ Crossref **`200`**（3049）+ Semantic Scholar **`200`**（7658）+ PDF 未取（Now Publishers `403`；镜像 404）；摘要据 OpenAlex。 |
+
+## 1038. Instance Normalization: The Missing Ingredient for Fast Stylization（Ulyanov 等 · 实例归一化与实时风格化）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Instance normalization: The missing ingredient for fast stylization |
+| 作者（前 3） | Dmitry Ulyanov · Andrea Vedaldi · Victor Lempitsky（共 **3** 位；论文时 **Skoltech & Yandex / Visual Geometry Group, University of Oxford / Skoltech**〔PDF 首页〕） |
+| 年份 | **2016**（arXiv 首提 2016-07-27，v1） |
+| 会议 / 期刊 | **arXiv 预印本**（cs.CV），arXiv `1607.08022v1`；无会议/期刊 DOI |
+| 被引数 | OpenAlex **5244**（W2502312327）/ Crossref 未收录 / Semantic Scholar **`429` 未取得**（查询日 **2026-12-20**；禁跨源比较）— ≥500 |
+| arXiv / DOI | <https://arxiv.org/abs/1607.08022v1> ｜ arXiv `1607.08022v1` ｜ PDF arXiv <https://arxiv.org/pdf/1607.08022v1>（`HTTP 200` / `application/pdf` / 3,973,953 B / `%PDF-` / `pdfinfo` 6 页 / `pdftotext` 1,695 词） |
+| 一句话贡献 | 指出快速风格化生成器应丢弃内容图的对比度信息：把生成器中的 **batch normalization** 换成 **instance normalization**（对单图单通道在空间维上做均值/方差归一化，式 3），并在训练与测试时都保留该层；在 Ulyanov et al. 与 Johnson et al. 两种生成器上均显著改善画质（图 4–5 定性对比），可实时生成风格化图像（512×512 与 1080 分辨率示例，§3–§4）。 |
+| 与我们工作的关系 | **vision（主 · 图像生成/风格化中的归一化与测试时统计行为、batch 组成无关性）/ pretrain（次 · 归一化层设计与 train/test 行为区别）/ data（次 · 逐样本统计 vs 批统计对数据设计的影响）/ harness（次 · 生成/视觉输出评测须固定定量指标，不能只看定性图）/ designflow（次 · 视觉类任务判分须明确图像质量指标）/ zhulong（次 · batch-size / 归一化消融口径）**。动作：① 复现任何「实时风格化/图像生成」须写明 `norm 类型 / 是否测试时保留 / batch size`；② 评测图像生成不要只给定性截图，须固定 LPIPS/FID 等指标与种子；③ batch 统计与 instance 统计不可混报。 |
+| 首次收录 | **2026-12-20**（r481 · 12:00 时窗） |
+| 核验状态 | 条目级查重 0（`1607.08022` / `Instance Normalization` 均 0 命中）；OpenAlex **`200`**（5244；W2502312327；arXiv DOI `10.48550/arxiv.1607.08022`；3 作者）+ Crossref 未收录（按标题查询无该文记录）+ Semantic Scholar **`429` 未取得**（多次重试）+ PDF arXiv **`200`** / 3,973,953 B / 6 页 / 1,695 词（IN 公式、测试时保留、两种生成器对比等已核）。 |
+
+## 1039. A Neural Algorithm of Artistic Style（Gatys 等 · 神经风格迁移 / 内容-风格分离）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | A Neural Algorithm of Artistic Style |
+| 作者（前 3） | Leon A. Gatys · Alexander S. Ecker · Matthias Bethge（共 **3** 位；论文时 **University of Tübingen / MPI for Biological Cybernetics / Baylor College of Medicine**〔PDF 首页〕） |
+| 年份 | **2015**（arXiv 首提 2015-08-26，v1；期刊版 Journal of Vision 16(12):326，2016-09-01） |
+| 会议 / 期刊 | **arXiv 预印本**（cs.CV）arXiv `1508.06576v1`；后刊于 **Journal of Vision** 16(12):**326**，2016，DOI `10.1167/16.12.326` |
+| 被引数 | OpenAlex **3548**（W1924619199；该记录为 J. Vision 版本）/ Crossref **1108**（J. Vision 版）/ Semantic Scholar **`429` 未取得**（查询日 **2026-12-20**；禁跨源比较）— ≥500 |
+| arXiv / DOI | <https://arxiv.org/abs/1508.06576v1> ｜ arXiv `1508.06576v1` ｜ 期刊 DOI `10.1167/16.12.326` ｜ PDF arXiv <https://arxiv.org/pdf/1508.06576v1>（`HTTP 200` / `application/pdf` / 6,112,302 B / `%PDF-` / `pdfinfo` 16 页 / `pdftotext` 4,068 词） |
+| 一句话贡献 | 用 **19 层 VGG**（16 conv + 5 pooling，不用 FC）的特征响应：高层特征作 **content representation**、多层特征相关（**Gram 矩阵**）作 stationary 多尺度 **style representation**；通过梯度下降匹配内容与风格统计量，把任意照片的内容与任意画作的风格分离再重组，生成高感知质量的风格化图像（图 2–4，Methods 已核）。 |
+| 与我们工作的关系 | **vision（主 · 内容/风格特征统计、Gram 矩阵/perceptual loss 源头、特征空间目标）/ data（次 · 特征统计 vs 像素损失、数据分布统计）/ harness（次 · 感知质量评测须有指标与随机化，不能只放图）/ designflow（次 · 视觉保真度判分）/ pretrain / zhulong（次 · 特征空间损失与评估口径）**。动作：① 引用「perceptual loss / Gram 统计」须注明 VGG 层选择与权重；② 视觉生成评测固定指标（LPIPS/FID/人工盲评）与种子；③ 不把定性对比当能力结论。 |
+| 首次收录 | **2026-12-20**（r481 · 12:00 时窗） |
+| 核验状态 | 条目级查重 0（`1508.06576` / `Artistic Style` 均 0 命中）；OpenAlex **`200`**（3548；W1924619199；arXiv DOI `10.48550/arxiv.1508.06576`）+ Crossref **`200`**（1108；DOI `10.1167/16.12.326`；Journal of Vision 2016-09）+ Semantic Scholar **`429` 未取得**（多次重试）+ PDF arXiv **`200`** / 6,112,302 B / 16 页 / 4,068 词（VGG-19、Gram 相关、content/style 表示、Methods 已核）。 |
+
+## 1040. Practical Bayesian Optimization of Machine Learning Algorithms（Snoek 等 · 高斯过程贝叶斯超参优化）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Practical Bayesian Optimization of Machine Learning Algorithms |
+| 作者（前 3） | Jasper Snoek · Hugo Larochelle · Ryan P. Adams（共 **3** 位；论文时 **University of Toronto / Université de Sherbrooke / Harvard University**〔PDF 首页〕） |
+| 年份 | **2012**（arXiv 首提 2012-06-13，v1；NIPS 2012） |
+| 会议 / 期刊 | **arXiv 预印本**（stat.ML）arXiv `1206.2944v1`；亦见 **Advances in Neural Information Processing Systems 25 (NIPS 2012)** |
+| 被引数 | OpenAlex **9531**（W2131241448）/ Crossref 未收录（NIPS 2012 无 DOI 记录）/ Semantic Scholar **10761**（arXiv 1206.2944；查询日 **2026-12-20**；禁跨源比较）— ≥500 |
+| arXiv / DOI | <https://arxiv.org/abs/1206.2944v1> ｜ arXiv `1206.2944v1` ｜ PDF arXiv <https://arxiv.org/pdf/1206.2944v1>（`HTTP 200` / `application/pdf` / 595,543 B / `%PDF-` / `pdfinfo` 12 页 / `pdftotext` 5,916 词） |
+| 一句话贡献 | 把 ML 超参调优建模为 **Gaussian process** 上的贝叶斯优化（EI / UCB 采集函数），强调对 GP 核超参数做完全贝叶斯处理与核函数选择；提出考虑**变时长成本**的 **EI per second** 与可并行多核实验的 **Monte Carlo 采集**（§3–§4）；在 LDA、structured SVM 与 CNN 上达到或超过人类专家级调参结果（摘要、§4–§5 已核）。 |
+| 与我们工作的关系 | **zhulong（主 · 实验预算/超参搜索/并行与成本感知采集，消融设计的预算口径）/ pretrain（主 · HPO 与多机并行试验设计、预算与时长核算）/ vision（次 · 训练超参搜索）/ posttrain（次 · RL/SFT 超参搜索）/ harness（次 · 评测协议须报搜参预算/种子/采集设置）/ data（次 · 数据配比实验的预算化搜索）**。动作：① 超参/配比搜索报告 `search space、acquisition、GP 核、观察次数、并行度、总时长`；② 区分「搜索收益」与「模型能力」，固定随机种子与评估集；③ 成本敏感实验报 EI-per-second 式指标，不只报试验次数。 |
+| 首次收录 | **2026-12-20**（r481 · 12:00 时窗） |
+| 核验状态 | 条目级查重 0（`1206.2944` / `Practical Bayesian Optimization` 均 0 命中）；OpenAlex **`200`**（9531；W2131241448；arXiv DOI `10.48550/arxiv.1206.2944`；3 作者）+ Crossref 未收录（按标题查询无 NIPS 2012 记录）+ Semantic Scholar **`200`**（10761；NIPS；arXiv 1206.2944）+ PDF arXiv **`200`** / 595,543 B / 12 页 / 5,916 词（GP/EI、cost-aware、parallel、LDA/SVM/CNN 实验已核）。 |

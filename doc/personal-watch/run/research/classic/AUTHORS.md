@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-20 12:0x · r481 · 12:00 时窗）**：作者 **1610** 人（编号最大 **1610**，本轮 **+9**：#1038 Instance Normalization → **Dmitry Ulyanov** · **Andrea Vedaldi** · **Victor Lempitsky**（3；论文时 Skoltech & Yandex / University of Oxford / Skoltech；PDF 2016 旧邮箱不用于联系 ⇒ 只建档）/ #1039 A Neural Algorithm of Artistic Style → **Leon A. Gatys** · **Alexander S. Ecker** · **Matthias Bethge**（3；论文时 University of Tübingen / MPI for Biological Cybernetics / Baylor College of Medicine；PDF 2015 旧邮箱不用于联系 ⇒ 只建档）/ #1040 Practical Bayesian Optimization of Machine Learning Algorithms → **Jasper Snoek** · **Hugo Larochelle** · **Ryan P. Adams**（3；论文时 University of Toronto / Université de Sherbrooke / Harvard University；只建档）；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+0**：守 §4.5，现有译版候选均已发/同论文 ≤1，本轮新收经典无 xianlun 中文版 ⇒ 不发信；今日 **2/36**）· 实质回信 **22 封 / 21 人 ≈5.35%**（22/411）· 婉拒 **4** · 自动 **1** · 退信 **27** · 无应答(>14d) **32** · 未到期 **325**（22+4+1+27+32+325=411 ✔；IMAP 只读 INBOX 119，无增）
 > **当前计数（2026-12-20 11:0x · r480 · 11:00 时窗）**：作者 **1601** 人（编号最大 **1601**，本轮 **+30**：#1035 FunSearch → **Bernardino Romera-Paredes** · **Mohammadamin Barekatain** · **Alexander Novikov** · **Matej Balog** · **Manish Kumar** · **Emilien Dupont** · **Francisco J. R. Ruiz** · **Jordan S. Ellenberg** · **Pengming Wang** · **Omar Fawzi** · **Pushmeet Kohli** · **Alhussein Fawzi**（12；论文时 Google DeepMind / UW-Madison / Lyon；OpenAlex raw affiliation 见 `brp@google.com` / `pushmeet@google.com` / `afawzi@google.com`〔论文时，未核现行主页 ⇒ 只建档、不用于联系〕）/ #1036 gem5 → **Nathan L. Binkert** · **Bradford M. Beckmann** · **Gabriel Black** · **Steven K. Reinhardt** · **Ali G. Saidi** · **Arkaprava Basu** · **Joel Hestness** · **Derek R. Hower** · **Tushar Krishna** · **Somayeh Sardashti** · **Rathijit Sen** · **Korey Sewell** · **Muhammad Shoaib** · **Nilay Vaish** · **Mark D. Hill** · **David A. Wood**（16；论文时 HP Labs/AMD/Google/ARM/UW-Madison/MIT/UT Austin/U Michigan；只建档）/ #1037 BM25 → **Stephen E. Robertson** · **Hugo Zaragoza**（2；论文时 Microsoft Research UK / Yahoo! Research Spain；只建档）；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+0**：守 §4.5，本轮新收经典无 arXiv/TeX 源码且无 xianlun 中文版 ⇒ 不发信；今日 **2/36**）· 实质回信 **22 封 / 21 人 ≈5.35%**（22/411）· 婉拒 **4** · 自动 **1** · 退信 **27** · 无应答(>14d) **32** · 未到期 **325**（22+4+1+27+32+325=411 ✔；IMAP 只读 INBOX 119，无增）
 > **当前计数（2026-12-20 10:0x · r479 · 10:00 时窗）**：作者 **1571** 人（编号最大 **1571**，本轮 **+7**：#1032 BLEU → **Kishore Papineni**（论文时 IBM T. J. Watson Research Center；只建档）· **Salim Roukos**（论文时 IBM T. J. Watson Research Center；只建档）· **Todd Ward**（论文时 IBM T. J. Watson Research Center；只建档）· **Wei-Jing Zhu**（论文时 IBM T. J. Watson Research Center；只建档） / #1033 RANSAC → **Martin A. Fischler**（论文时 SRI International；只建档）· **Robert C. Bolles**（论文时 SRI International；只建档） / #1034 Lasso → **Robert Tibshirani**（论文时 University of Toronto；现 Stanford University；Stanford profile 页 `200` 未见明文邮箱 ⇒ 只建档）；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+0**：守 §4.5，现有译版候选均已发/同论文 ≤1，本轮新收经典无 arXiv/TeX 源码且无 xianlun 中文版 ⇒ 不发信；今日 **2/36**）· 实质回信 **22 封 / 21 人 ≈5.35%**（22/411）· 婉拒 **4** · 自动 **1** · 退信 **27** · 无应答(>14d) **32** · 未到期 **325**（22+4+1+27+32+325=411 ✔；IMAP 只读 INBOX 119，+1 为 Ollama 营销邮件、非回复）
 > **当前计数（2026-12-20 09:1x · r478 · 09:00 重试窗）**：作者 **1564** 人（编号最大 **1564**，本轮 **+10**：#1029 R*-tree → **Norbert Beckmann**（论文时 Universität Bremen；只建档）· **Ralf Schneider**（论文时 Universität Bremen；只建档）· **Bernhard Seeger**（现 University of Marburg；主页 `https://www.mathematik.uni-marburg.de/~seeger/` `200` / 1,513 B，页内脚本拼出 `seeger@informatik.uni-marburg.de` ⇒ **A 级**；未发信：无 xianlun 中文版）· 既有 **#1491 Hans-Peter Kriegel** 增补 #1029 / #1030 Louvain → **Vincent D. Blondel**（UCLouvain；主页 `https://perso.uclouvain.be/vincent.blondel/` `200` / 6,995 B 明文 `vincent.blondel@uclouvain.be` ⇒ **A 级**；未发信：无 xianlun 中文版）· **Jean-Loup Guillaume**（论文时 LIP6 UPMC / UCLouvain；只建档）· **Renaud Lambiotte**（University of Oxford；主页 `https://www.maths.ox.ac.uk/people/renaud.lambiotte` `200` / 64,233 B 未见明文邮箱 ⇒ 只建档）· **Etienne Lefebvre**（论文时 UCLouvain；只建档） / #1031 Product Quantization → **Hervé Jégou**（论文时 INRIA Rennes；主页本轮 `403` ⇒ 只建档；论文页旧邮箱不用于联系）· **Matthijs Douze**（论文时 INRIA Rhône-Alpes；只建档）· **Cordelia Schmid**（论文时 INRIA Rhône-Alpes；INRIA 页本轮 `200` 未见明文邮箱 ⇒ 只建档）；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+0**：守 §4.5，现有译版候选均已发/同论文 ≤1，本轮新收经典无 arXiv/TeX 源码 ⇒ 不发信；今日 **2/36**）· 实质回信 **22 封 / 21 人 ≈5.35%**（22/411）· 婉拒 **4** · 自动 **1** · 退信 **27** · 无应答(>14d) **32** · 未到期 **325**（22+4+1+27+32+325=411 ✔；IMAP 只读 INBOX 118，无增）
@@ -21466,3 +21467,127 @@
 | 状态 | **待跟踪（只建档）** |
 | 备注 | **概率检索框架 / BM25 / BM25F / 参数优化** → serves **data / harness / zhulong / posttrain / pretrain**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
 
+### 1602. Dmitry Ulyanov（待跟踪（只建档）· Instance Normalization: The Missing Ingredient for Fast Stylization）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Dmitry Ulyanov（`语言=俄语称谓问候 + 英文正文(判据=俄罗斯姓名族属 + 俄罗斯机构 Skoltech；未发信)`） |
+| 机构 | Skoltech & Yandex, Russia（论文时） |
+| 代表论文 | Instance Normalization: The Missing Ingredient for Fast Stylization（**#1038**，arXiv:1607.08022v1，2016） |
+| 邮箱 | PDF 2016 首页明文 `dmitry.ulyanov@skoltech.ru`（旧论文地址不用于联系）⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **实例归一化 / 风格化生成 / 实时图像生成** → serves **vision / pretrain / data / harness / designflow / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+
+### 1603. Andrea Vedaldi（待跟踪（只建档）· Instance Normalization）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Andrea Vedaldi（`语言=意大利语称谓问候 + 英文正文(判据=意大利姓名族属 + 英国机构 Oxford；未发信)`） |
+| 机构 | Visual Geometry Group, University of Oxford, UK（论文时） |
+| 代表论文 | Instance Normalization（**#1038** 二作）；VGG 卷积网络系列（代表作） |
+| 邮箱 | PDF 2016 首页明文 `vedaldi@robots.ox.ac.uk`（旧论文地址不用于联系）⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **视觉表示 / 归一化 / 图像生成** → serves **vision / pretrain / data / harness / designflow**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+
+### 1604. Victor Lempitsky（待跟踪（只建档）· Instance Normalization）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Victor Lempitsky（`语言=俄语称谓问候 + 英文正文(判据=俄罗斯姓名族属 + 俄罗斯机构 Skoltech；未发信)`） |
+| 机构 | Skoltech, Russia（论文时） |
+| 代表论文 | Instance Normalization（**#1038** 三作） |
+| 邮箱 | PDF 2016 作者块所列邮箱与一作相同（疑似排版错误），不用于联系 ⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **图像生成 / 归一化 / 实时风格化** → serves **vision / pretrain / data / harness / designflow / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+
+### 1605. Leon A. Gatys（待跟踪（只建档）· A Neural Algorithm of Artistic Style）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Leon A. Gatys（`语言=德语称谓问候 + 英文正文(判据=德国机构 Tübingen / MPI；未发信)`） |
+| 机构 | University of Tübingen / MPI for Biological Cybernetics, Germany（论文时） |
+| 代表论文 | A Neural Algorithm of Artistic Style（**#1039** 一作，arXiv:1508.06576v1；J. Vision 16(12):326，2016） |
+| 邮箱 | PDF 2015 通讯作者明文 `leon.gatys@bethgelab.org`（旧论文地址不用于联系）⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **神经风格迁移 / 内容-风格分离 / Gram 矩阵特征统计** → serves **vision / data / harness / designflow / pretrain / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+
+### 1606. Alexander S. Ecker（待跟踪（只建档）· A Neural Algorithm of Artistic Style）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alexander S. Ecker（`语言=德语称谓问候 + 英文正文(判据=德国机构 Tübingen / MPI；未发信)`） |
+| 机构 | University of Tübingen / MPI for Biological Cybernetics / Baylor College of Medicine（论文时） |
+| 代表论文 | A Neural Algorithm of Artistic Style（**#1039** 二作） |
+| 邮箱 | 未找到 A 级现行明文页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **计算神经科学 / 视觉表示 / 风格迁移** → serves **vision / data / harness**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+
+### 1607. Matthias Bethge（待跟踪（只建档）· A Neural Algorithm of Artistic Style）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Matthias Bethge（`语言=德语称谓问候 + 英文正文(判据=德国姓名族属 + 德国机构 Tübingen / MPI；未发信)`） |
+| 机构 | University of Tübingen / MPI for Biological Cybernetics / Baylor College of Medicine（论文时） |
+| 代表论文 | A Neural Algorithm of Artistic Style（**#1039** 三作） |
+| 邮箱 | 未找到 A 级现行明文页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **视觉感知 / 神经表示 / 风格迁移** → serves **vision / data / harness**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+
+### 1608. Jasper Snoek（待跟踪（只建档）· Practical Bayesian Optimization of Machine Learning Algorithms）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jasper Snoek（`语言=英文(判据=英语姓名族属 + 加拿大多伦多大学；未发信)`） |
+| 机构 | University of Toronto, Canada（论文时） |
+| 代表论文 | Practical Bayesian Optimization of Machine Learning Algorithms（**#1040** 一作，arXiv:1206.2944v1；NIPS 2012） |
+| 邮箱 | 未找到 A 级现行明文页（PDF 2012 无邮箱）⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **贝叶斯优化 / 超参搜索 / 成本感知与并行试验设计** → serves **zhulong / pretrain / vision / posttrain / harness / data**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+
+### 1609. Hugo Larochelle（待跟踪（只建档）· Practical Bayesian Optimization of Machine Learning Algorithms）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hugo Larochelle（`语言=法语称谓问候 + 英文正文(判据=法语姓名族属 + 加拿大 Université de Sherbrooke；未发信)`） |
+| 机构 | Université de Sherbrooke, Canada（论文时） |
+| 代表论文 | Practical Bayesian Optimization of Machine Learning Algorithms（**#1040** 二作） |
+| 邮箱 | 未找到 A 级现行明文页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **深度学习 / 贝叶斯优化 / 超参搜索** → serves **zhulong / pretrain / vision / posttrain / harness / data**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+
+### 1610. Ryan P. Adams（待跟踪（只建档）· Practical Bayesian Optimization of Machine Learning Algorithms）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ryan P. Adams（`语言=英文(判据=英语姓名族属 + 美国 Harvard；未发信)`） |
+| 机构 | Harvard University, USA（论文时） |
+| 代表论文 | Practical Bayesian Optimization of Machine Learning Algorithms（**#1040** 三作） |
+| 邮箱 | 未找到 A 级现行明文页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **贝叶斯优化 / 高斯过程 / 机器学习实验设计** → serves **zhulong / pretrain / vision / posttrain / harness / data**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
