@@ -10,6 +10,8 @@
 
 > **WAITING: 0**
 
+> 📋 **心跳（16:39·12-20·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——master Step Time **7.70–8.17s / 887–942 TFLOP/s/GPU** 连续刷（末条 16:38:59）·**0 真实 NaN**（grep 命中 3 处均为 config 字面 `check_for_nan_in_loss: true`，非实际 NaN）·`.12` 8 GPU **100%/75G** 全活·ckpt **iter_0548000 ✅**（latest_checkpointed_iteration.txt=548000，下个 550000≈18:5x）·进程全活 ppid=1：relay v2 **693857**·data loop **520833**(子进程 opencode -m deepseek-v4-pro-cloud 正执行 12-20 令)·L1 autoq **1288663**·L2 autoq **2611414**(sleeping 等 550k)·train.sh 1987411/torchrun rank0 2003902 master_addr=10.239.2.12·inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**·git 本地落后 origin/main 1 提交（posttrain 心跳 e784accc13），本线提交走 worktree 隔离。
+
 > 📋 **心跳（16:3x·12-20·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——worker 末条 15:59:26 iter **548790/700000**（lm loss **1.495**·grad-norm **0.091**·lr 1e-3·GBS 256·**0 NaN·0 skip**）·`.12` 8 GPU **58–100%/75G** 全活·ckpt **iter_0548000 ✅**（14:15 落盘·下个 550000≈18:5x）·**L1 540k ✅60.50%**·**L2 540k ✅COMPLETE Avg=22.67%**·进程全活 ppid=1（relay v2 **693857** ops_relay_v2.sh state=.last_run_id.12=366 etime 3d21h·data loop **520833** deepseek-v4-pro-cloud 正执行 12-20 令 A/B/C·L1 autoq **1288663**·L2 autoq **2611414** sleeping 等 550k·train.sh 1987411/torchrun rank0 2003902 master_addr=10.239.2.12/.29 worker node_rank=1 blockwise FP8 flash 700000 iters）·**data 12-20 令红线=pretrain step<8.0s，当前健康未受影响**·inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**·git 0 ahead/0 behind（仅 3 陈旧 index.stash.*.lock 无碍）·工作树仅别线文件 modified 🚫 不 commit。
 
 > 📋 **心跳（16:26·12-20·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——master Step Time **7.70–8.17s / 887–941 TFLOP/s/GPU** 连续刷（8.03/8.10/8.17s 为瞬时尖峰后回落 7.7–8.0s，非持续劣化）·`.12` 8 GPU **97–100%/75G** 全活·ckpt **iter_0548000 ✅**（latest_checkpointed=548000，下个 550000≈18:5x）·进程全活 ppid=1：relay v2 **693857**(etime 3d21h·state=.last_run_id.12=366)·data loop **520833**(etime 3d4h·子进程 opencode -m deepseek-v4-pro-cloud 正执行 12-20 令 A/B/C)·L1 autoq **1288663**·L2 autoq **2611414**(sleeping：530k/540k 已 DONE，等 550k)·launcher 双机活（train.sh 1987411·torchrun rank0 2003902 master_addr=10.239.2.12·.29 worker ssh 1995247·blockwise FP8·flash·700000 iters）·inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**·git HEAD==origin/main **b3dd1c017·0 ahead/0 behind**·⚠️ 共享 index 现 **UU 冲突**（vision 线 `MEMORY_VISION.md`+`daily-memories-vision/2026-12-20.md`，非本线）🚫 不碰，本线提交走 worktree 隔离。
@@ -137,4 +139,4 @@
 
 **当前数据口径**: TSV=`configs/blend_s2_preblend.tsv`(9src) · cursor=`cursor_offsets_350k_120shard.json` · 9src/120shard/web40/code40/math20
 
-**下一步**: 监控训练健康·L1/L2 540k 均 COMPLETE（L1 60.50% / L2 22.67%）·两 autoq sleeping 等 550k ckpt·relay v2/data loop 健康·下个 ckpt 550000(≈18:5x) · 当前 15:42 Dec20
+**下一步**: 监控训练健康·L1/L2 540k 均 COMPLETE（L1 60.50% / L2 22.67%）·两 autoq sleeping 等 550k ckpt·relay v2/data loop 健康·下个 ckpt 550000(≈18:5x) · 当前 16:39 Dec20
