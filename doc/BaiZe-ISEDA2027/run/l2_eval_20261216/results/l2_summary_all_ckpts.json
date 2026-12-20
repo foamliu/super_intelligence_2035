@@ -97,7 +97,8 @@
   "sft_metamath_magicoder_final": {
     "gsm8k": 0.18,
     "math": 0.07,
-    "humaneval": 0.36
+    "humaneval": 0.36,
+    "mbpp": 0.08
   },
   "sft_numinamath_final": {
     "bbh": 0.55,
