@@ -71,6 +71,17 @@
       "run_tag": "1219_doubao_tb6x89",
       "launcher": "launch_terminalbench_6x89_any_model.sh",
       "note": "enableBash 修复后重跑（2026-12-19 用户令）。首轮 1214_doubao_tb6x89 只读不动。enableBash 修复 = eda_platform fork presets.ts act.enableBash false→true（fork dev commit dba7a92b）。"
+    },
+    {
+      "id": "rsi_infra_bench_arm1_arm2",
+      "model": "deepseek-v4-pro-cloud / doubao-seed-2.0-pro-cloud / glm-5.2",
+      "benchmark": "rsi_infra_bench_8tasks",
+      "n_arms": 6,
+      "n_cases": 8,
+      "port_base": 0,
+      "run_tag": "未定（待硬件）",
+      "launcher": "harbor run -p tasks -i <task> --env-file researchboost.env -a <agent> -m <model>",
+      "note": "2026-12-20 用户令：Arm1 模型锁 DeepSeek-V4-Pro-Cloud，harness Cline→OpenCode→Qiming；Arm2 harness 锁 Cline，模型 DS→Doubao→GLM-5.2（Cline×DS 与 Arm1 共享只跑一次 = 5 唯一格）。BLOCKED(GPU)：benchmark 要求 Hopper ≥130GiB（tasks/*/task.toml gpu_types=[\"H200\"]；bagel_sft/nanochat/r3/slime_grpo/slime_opd bootstrap MIN_GPU_MEMORY_GIB=130），本机/.12/.29 均 8×H100 80GiB ⇒ 无法执行。等用户/运维给 H200 级主机或换评测集。评测集来源 github.com/DAGroup-PKU/ResearchBoost-Agent bench 分支（arXiv:2611.24395），已 clone /tmp/opencode/RSI-Infra-Bench。"
     }
   ]
 }
