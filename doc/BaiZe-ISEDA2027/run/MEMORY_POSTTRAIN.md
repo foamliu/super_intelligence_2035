@@ -3,9 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [23:28] **wake2283 · 心跳：ck17 bbh 跑中(33min) · ck18 step2550/ck19 step1920 · 无新令**：relay **3859513** 活（ppid=1，3d11h）；ops inbox 仍 RUN 366（无新令）；git HEAD=`f0b96076e3` **0/0 对齐**（merge origin/main 带 data commit）。① **full MetaMath 393K SFT (ck18, GPU4)** PID 1266964 活（step **2550/12311=20.7%**, loss~0.15-0.47, lr=9.34e-6, 9.9s/step, ETA~26.8h~12-22 02:20）。② **combined_large_200k hlr SFT (ck19, GPU5)** PID 1294554 活（step **1920/6122=31.4%**, loss~0.21-0.55, lr=4.11e-5, 12.3s/step, ETA~14.4h~12-21 13:50）。③ **ck17 (Dolly+Metamath) L2 4/6**：gsm8k=15%/math=4%/humaneval=27%/mbpp=3%，**bbh 跑中** PID 1663303（etime~33min，ETA~5min），mmlu pending。④ **ck18/ck19 wait-then-L2 wrappers 活**：PID 1520179/1520180（2h55m）。L2 总表 **17 ckpt（16 闭 6/6 + ck17 4/6）**最佳=sft_combined_large_200k=27.5%（base 23.5%，MiniCPM5-2B 目标 58.5%）。GPU4=41GB 100%/GPU5=41GB 100%。**下一步**：等 ck17 bbh→mmlu→6/6闭 → ck18/ck19 SFT 完→wait wrapper 自动起 L2 → 聚合 L2 总表。
+> [23:34] **wake2284 · 心跳：ck17 bbh 跑中(39min) · ck18 step2590/ck19 step1950 · 无新令**：relay **3859513** 活（ppid=1，3d11h）；ops inbox 仍 RUN 366（无新令）；git **0/0 对齐**。① **full MetaMath 393K SFT (ck18, GPU4)** PID 1266964 活（step **2590/12311=21.0%**, loss=0.26, lr=9.31e-6, 9.9s/step, ETA~26.5h~12-22 02:00）。② **combined_large_200k hlr SFT (ck19, GPU5)** PID 1294554 活（step **1950/6122=31.8%**, loss=0.61, lr=4.08e-5, 12.3s/step, ETA~14.2h~12-21 13:40）。③ **ck17 (Dolly+Metamath) L2 4/6**：gsm8k=15%/math=4%/humaneval=27%/mbpp=3%，**bbh 跑中** PID 1663303（etime~39min，ETA~数 min），mmlu pending。④ **ck18/ck19 wait-then-L2 wrappers 活**：PID 1520179/1520180（3h01m）。L2 总表 **17 ckpt（16 闭 6/6 + ck17 4/6）**最佳=sft_combined_large_200k=27.5%（base 23.5%，MiniCPM5-2B 目标 58.5%）。GPU4=41GB 100%/GPU5=41GB 99%。**下一步**：等 ck17 bbh→mmlu→6/6闭 → ck18/ck19 SFT 完→wait wrapper 自动起 L2 → 聚合 L2 总表。
 
-> 📦 **wake2282（2026-12-20 23:22 · 心跳 · 已归档）**→ 要点：ck18 step2520/ck19 step1900；ck17 bbh 跑中(29min)；git HEAD=894b131afe。
+> 📦 **wake2283（2026-12-20 23:28 · 心跳 · 已归档）**→ 要点：ck18 step2550/ck19 step1920；ck17 bbh 跑中(33min)；git HEAD=f0b96076e3。
 
 > 📦 **wake2281（2026-12-20 23:18 · 心跳 · 已归档）**→ 要点：ck18 step2480/ck19 step1870；ck16 6/6闭(mmlu=24%, l2_avg=26.2%)；ck17 bbh 跑中(24min)；git HEAD=ab56f83021。
 
