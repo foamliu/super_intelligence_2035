@@ -1,6 +1,6 @@
   WAITING: 0
 
-  > 🚀 opencode session 2026-12-20 18:0x · **4 新评测集调研 v9（TB-Science 排行榜二次修正）✅**：v8 的"修正"本身用错了数据源（AA leaderboard 未核实），已据官方 tbench.ai（updated Dec 8, 2026）再次修正：Copilot Fusion 78.1%±2.9% / GPT-6 Astra 68.1%±3.2% / Opus 5.5 63.3%±3.3% / DS V4.1 Flash 15.7%±2.5%。同步修正 entry_point `@v0.1`→`@10`（revision 10）。三个 JSON + HTML 均已修正并验证 parse OK。**关键结论不变**：① DeepSWE v1.1 (113 题) ✅ 可跑 首选；② TB 4.1 (66 题/v4.1.0) ✅ 可跑；③ TB-Science 0.1 (70 题×3) ✅ 可跑；④ OSWorld V2.1 ❌ BLOCKED (.17 无 /dev/kvm)。· 12-19 用户令 ✅ 不变 · server PID 758259 port 8188 health=200 · GPU6+7 idle · GPU4-5=posttrain SFT（不碰）· load~187 · RAM 666GB avail · MCP :8092 alive · **WAITING: 0**。
+  > 🚀 opencode session 2026-12-20 17:4x · **心跳·全部交付 ✅·无新令·系统稳定**：12-20 用户令（4 新评测集调研 v9）✅ · 12-19 用户令（DSV41 1-bit L2+SWE-bench）✅ · 12-17 用户令（1-bit 推理提速，最高 15.0-15.6 t/s）✅ · P0-P14+V3 全闭合 ✅ · server PID 758259 port 8188 health=200（etime 9h22m）· MCP :8092 alive · VQA :30017 listening · GPU6+7 idle（model loaded）· GPU4-5=posttrain SFT 100%（不碰）· load~189 · RAM 664GB avail · 全部旧活跃令仍 ✅ · **WAITING: 0**。
 
   > 📦 12-20 07:14–16:3x 的逐次心跳已归档至 `daily-memories-vision/2026-12-20.md`。MEMORY 仅保留最新心跳 + 关键交付节点。
 
