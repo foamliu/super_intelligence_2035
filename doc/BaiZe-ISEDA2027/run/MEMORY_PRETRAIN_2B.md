@@ -8,6 +8,8 @@
 
 > **WAITING: 0**
 
+> 📋 **心跳（12:35·12-20·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——GPUs 8/8 **100%(~75G)**·master Step Time **7.65–8.46s / 856–947 TFLOP/s** 连续刷到 **12:34**（实测 master log +52B/78s = ~10 iter@8s 持续增长 ✅）·**0 NaN·0 skip**·loss ~1.47–1.50。⚠️ worker log iteration 行自 **11:54:15(iter 546930)** 后未刷新 = ssh 重定向缓冲（非停滞，master 在推进）·ckpt **546000 ✅**（下个 548000≈14:15）·**L1 540k ✅60.50%**·**L2 540k ✅COMPLETE Avg=22.67%**·进程全活 ppid=1：relay v2 **693857**(ops_relay_v2.sh·state=.last_run_id.12=366)·data loop **520833**(deepseek✅ line30 已确认)·L1 autoq **1288663**·L2 autoq **2611414**(sleeping 等 550k)·inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**·git 0 ahead/0 behind（HEAD=dd062bc9e0）·工作树仅别线文件 modified（posttrain/vision/harness/data/personal-watch）🚫 不 commit·12-16 令三件套闭环。
+
 > 📋 **心跳（12:22·12-20·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——worker 末条 **11:54:15 iter 546930/700000**（lm loss **1.474**·grad-norm **0.082**·lr 1e-3·**0 NaN·0 skip**·step 8.07s）·master Step Time **7.74–8.46s / 856–937 TFLOP/s**（刷到 12:22）·ckpt **546000 ✅**（checkpoints/latest=546000·下个 548000≈14:15）·**L1 540k ✅60.50%**·**L2 540k ✅COMPLETE Avg=22.67%**·进程全活 ppid=1：relay v2 **693857**(ops_relay_v2.sh·state=.last_run_id.12=366)·data loop **520833**(deepseek✅ 2d23h)·L1 autoq **1288663**·L2 autoq **2611414**(sleeping 等 550k)·inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**·git HEAD==origin/main==a668a850·0 ahead/0 behind·工作树仅别线文件 modified 🚫 不 commit。
 
 > 📦 12:16 12-20 心跳已归档（例行巡检·无新令·训练 546930 健康·grad-norm 单点 2.888@546470 已回落·ckpt 546000·step 7.65–8.31s·L1 540k 60.50%·L2 540k COMPLETE 22.67%·relay v2 693857/data 520833 deepseek/L1 autoq 1288663/L2 autoq 2611414 均 ppid=1 健康·12-16 令三件套闭环）→ daily-memories/2026-12-20.md
