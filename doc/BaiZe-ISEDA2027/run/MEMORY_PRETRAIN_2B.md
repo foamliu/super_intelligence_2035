@@ -10,7 +10,7 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（17:23·12-20·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——master Step Time **7.74–8.36s / 867–936 TFLOP/s/GPU** 连续刷至 17:23（`/tmp/baize_s1_baize2b_master.log` 实时刷新）·worker 末条 **16:58:51 iter 549240/700000**（lm loss **1.4938**·lr 1e-3·GBS 256·**0 NaN·0 skip**，每~180 iter 刷·下次~549420≈17:2x）·**nvidia-smi .12 8 卡全 99–100% / ~75GB**·ckpt **548000 ✅**（next 550000≈18:45）·**L1 540k ✅60.50%**·**L2 540k ✅COMPLETE Avg=22.67%**·进程全活 ppid=1：relay v2 **693857**(ops_relay_v2.sh·etime 3d22h·state=.last_run_id.12=366)·data loop **520833**(deepseek✅·17:23 log WAITING=0 无 Forbidden·已推 85ed073fc7)·L1 autoq **1288663**·L2 autoq **2611414**(sleeping 等 550k)·pretrain loop **2403755**·inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**·git **0 ahead/0 behind**·cached 空·工作树仅别线文件 modified（MEMORY_DATA/POSTTRAIN/VISION + harness submodule）🚫 不 commit。
+> 📋 **心跳（17:26·12-20·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——master Step Time **7.75–8.14s / 890–936 TFLOP/s/GPU** 连续刷至 17:26（`/tmp/baize_s1_baize2b_master.log` 实时刷新）·worker 末条 **16:58:51 iter 549240/700000**（lm loss **1.4939**·grad-norm 0.086·lr 1e-3·GBS 256·**0 NaN·0 skip**，每~180 iter 刷·下次~549420）·**nvidia-smi .12 8 卡 95–100% / ~75GB**·ckpt **548000 ✅**（next 550000≈18:45）·**L1 540k ✅60.50%**·**L2 540k ✅COMPLETE Avg=22.67%**·进程全活 ppid=1：relay v2 **693857**(ops_relay_v2.sh·etime 3d22h)·data loop **520833**(deepseek✅·17:25 log 无 Forbidden·已推 85ed073fc7)·L1 autoq **1288663**·L2 autoq **2611414**(sleeping 等 550k)·pretrain loop **2403755**·inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**·git **0 ahead/0 behind**·cached 空·工作树仅别线文件 modified（MEMORY_DATA/POSTTRAIN/VISION + harness submodule）🚫 不 commit。
 
 > 📦 17:10/17:14/17:18 三条例行巡检心跳（均无新令·训练 549240 健康·relay/data/L1L2 autoq 全活）已归档 → daily-memories/2026-12-20.md
 > 📦 16:1x~16:52 共 8 条例行巡检心跳已归档 → daily-memories/2026-12-20.md（均无新令·训练 548790→549060 健康·lm loss 1.49~1.50·0 NaN/0 skip·step 7.7–8.2s·ckpt 548000 ✅·L1 540k 60.50%·L2 540k COMPLETE 22.67%·relay v2 693857/data loop 520833 deepseek/L1 autoq 1288663/L2 autoq 2611414 均 ppid=1 健康·12-16 令三件套闭环）
@@ -133,4 +133,4 @@
 
 **当前数据口径**: TSV=`configs/blend_s2_preblend.tsv`(9src) · cursor=`cursor_offsets_350k_120shard.json` · 9src/120shard/web40/code40/math20
 
-**下一步**: 监控训练健康·L1/L2 540k 均 COMPLETE（L1 60.50% / L2 22.67%）·两 autoq sleeping 等 550k ckpt·relay v2/data loop 健康·下个 ckpt 550000(≈18:45) · 当前 17:0x Dec20
+**下一步**: 监控训练健康·L1/L2 540k 均 COMPLETE（L1 60.50% / L2 22.67%）·两 autoq sleeping 等 550k ckpt·relay v2/data loop 健康·下个 ckpt 550000(≈18:45) · 当前 17:26 Dec20
