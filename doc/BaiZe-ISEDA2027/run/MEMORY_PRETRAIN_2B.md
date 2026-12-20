@@ -10,7 +10,7 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（13:31·12-20·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——worker 末条 **13:22:28 iter 547600/700000**（lm loss **1.494**·grad-norm **0.079**·lr 1e-3·**0 NaN·0 skip**·step 8.08s）·master Step Time **7.73–8.22s / 882–938 TFLOP/s** 连续刷到 13:30（活跃推进）·`.12` 8 GPU **~100%/~75G** 全活·ckpt **546000 ✅**（iter_0546000·下个 548000≈14:15）·**L1 540k ✅60.50%**·**L2 540k ✅COMPLETE Avg=22.67%**（lm_eval_results/hf_iter_540000_l2 已落）·进程全活 ppid=1：relay v2 **693857**(ops_relay_v2.sh·state=.last_run_id.12=366·etime 3d18h)·data loop **520833**(deepseek✅ 3d1h·line30 已确认)·L1 autoq **1288663**·L2 autoq **2611414**(sleeping 等 550k)·launcher 双机活（train.sh **1987411**·torchrun rank0 **2003902** master_addr=10.239.2.12·`.29` worker ssh **1995247** node_rank=1·mamba2·blockwise FP8·flash·700000 iters）·inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**·git 0 ahead/0 behind（HEAD==origin/main）·共享树 stuck rebase（rebase-merge 仅 autostash）+ index.stash.*.lock 3 个残留 → 推送走 loop `reset --mixed origin/main` 白名单机制（勿手动 rebase/abort）·工作树仅别线文件 modified（MEMORY_DATA/POSTTRAIN/VISION/daily-memories-*/reports/rl_baize2b_l2_summary）🚫 不 commit。
+> 📋 **心跳（13:37·12-20·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——worker 末条 **13:22:28 iter 547600/700000**（lm loss **1.494**·grad-norm **0.079**·lr 1e-3·**0 NaN·0 skip**）·master Step Time **7.76–8.93s / 812–935 TFLOP/s** 连续刷到 13:3x（活跃推进）·ckpt **546000 ✅**（checkpoints/iter_0546000 在·下个 548000≈14:15）·**L1 540k ✅60.50%**·**L2 540k ✅COMPLETE Avg=22.67%**·进程全活 ppid=1：relay v2 **693857**(ops_relay_v2.sh·state=.last_run_id.12=366·etime 3d18h)·data loop **520833**(deepseek✅ 3d1h)·L1 autoq **1288663**·L2 autoq **2611414**（两 autoq 均 sleeping 300s 等 550k）·launcher 双机活（train.sh **1987411**·torchrun rank0 **2003902** master_addr=10.239.2.12·`.29` worker ssh **1995247** node_rank=1·blockwise FP8·flash·700000 iters）·inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**·git 0 ahead/0 behind（HEAD==origin/main）·relay.12 log 见 `Bus error` git fetch/reset（共享树 NFS 抖动，relay poll=20s 自愈重试，🚫 勿手动 rebase/abort）·工作树仅别线文件 modified 🚫 不 commit。
 
 > 📦 12:55~12:22 12-20 四连心跳已归档（例行巡检·无新令·训练 iter 547310 健康·ckpt 546000·step 7.65–8.46s·L1 540k 60.50%·L2 540k COMPLETE 22.67%·relay v2 693857/data 520833 deepseek/L1 autoq 1288663/L2 autoq 2611414 均 ppid=1 健康·12-16 令三件套闭环）→ daily-memories/2026-12-20.md
 
@@ -139,8 +139,8 @@
 
 > 📋 **#5300 心跳（13:24·12-07）· ✅ S1/S2 重叠.npy文档级实测任务闭合** · 实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · 逐类web 1.14%/code 0.07%/math 18.51% · vs #4221旧52.16%→降幅48.0pp · **交付**：reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html(22KB) + pretrain/measure_s1s2_overlap_npy.py
 
-## 进度快照（#547310 · 2026-12-20 13:00）· WAITING=0
-**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter≈547310/700000（latest_checkpointed_iteration=546000·下个 548000≈14:15） · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash·WSD lr=1e-3 · **ckpt=546000(✅)** · next=548000(≈14:10) · eval@540k: L1 ✅60.50% · **L2 ✅COMPLETE Avg=22.67%**（gsm8k 3.0%·math 3.0%·humaneval 26.0%·mbpp 3.0%·bbh 71.0%·mmlu 30.0%）
+## 进度快照（#547600 · 2026-12-20 13:37）· WAITING=0
+**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter≈547600/700000（latest_checkpointed_iteration=546000·下个 548000≈14:15） · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash·WSD lr=1e-3 · **ckpt=546000(✅)** · next=548000(≈14:10) · eval@540k: L1 ✅60.50% · **L2 ✅COMPLETE Avg=22.67%**（gsm8k 3.0%·math 3.0%·humaneval 26.0%·mbpp 3.0%·bbh 71.0%·mmlu 30.0%）
 **S1/S2 重叠 .npy 实测**：**✅ 已闭合(#5300·12-07令)** · .npy文档级实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · vs #4221旧52.2%降幅48.0pp/92.0%相对 · 交付: reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html
 **ETA（口径定稿 2026-12-07 用户令）**：≈ **2027-01-03** · 剩余 ~160,000 step × 7.9 s ≈ 14.6 天 · 旧口径 `2026-12-25` 作废
 
@@ -166,4 +166,4 @@
 
 **当前数据口径**: TSV=`configs/blend_s2_preblend.tsv`(9src) · cursor=`cursor_offsets_350k_120shard.json` · 9src/120shard/web40/code40/math20
 
-**下一步**: 监控训练健康·L1/L2 540k 均 COMPLETE（L1 60.50% / L2 22.67%）·两 autoq sleeping 等 550k ckpt·relay v2/data loop 健康·下个 ckpt 548000(≈14:15) · 当前12:05 Dec20
+**下一步**: 监控训练健康·L1/L2 540k 均 COMPLETE（L1 60.50% / L2 22.67%）·两 autoq sleeping 等 550k ckpt·relay v2/data loop 健康·下个 ckpt 548000(≈14:15) · 当前 13:37 Dec20
