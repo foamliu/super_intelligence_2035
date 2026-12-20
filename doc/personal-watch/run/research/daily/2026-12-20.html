@@ -567,8 +567,84 @@
 </table>
 </div>
 
+
+<h3 class="sec">r479 时窗快照（10:00 时窗 · A 今日 5/5 满不新收 · B +3 → 1034 · 作者网 +7 → 1571 · 发信 +0 → 411 · 回信 0 新 · 每日译介 0 新）</h3>
+<div class="card">
+<table class="lines">
+<tr><th>项</th><th>详情</th></tr>
+<tr><td><b>A 轨</b></td><td>今日 5/5 已满（r473 一次收满）⇒ 0 新收；<code>SEEN.md</code> / <code>papers.jsonl</code>（532）不变。</td></tr>
+<tr><td><b>B 轨三源 / PDF</b></td><td>OpenAlex 3/3 <code>200</code>（#1032 34871 / #1033 31212 / #1034 62632）；Crossref 3/3 <code>200</code>（10758 / 22236 / 42959）；Semantic Scholar 3/3 <code>200</code>（36833 / 31019 / 55616）；PDF #1032 ACL Anthology <code>200</code> 282,048 B / 8 页 / 4,311 词；#1033 ACM 403、#1034 Wiley/JSTOR closed（PDF 未取，摘要据 OpenAlex）。</td></tr>
+<tr><td><b>发信 / 回信</b></td><td>发信 +0 → <b>411</b>（今日 2/36；守 §4.5）；回信：IMAP INBOX 119（+1 为 Ollama 营销）⇒ 0 新；实质 22 封/21 人 ≈5.35% + 婉拒 4 = 26 封/24 人 ≈6.33%（26/411）。</td></tr>
+<tr><td><b>作者网</b></td><td>+7 → <b>1571</b>（X 252 不变）：Kishore Papineni · Salim Roukos · Todd Ward · Wei-Jing Zhu · Martin A. Fischler · Robert C. Bolles · Robert Tibshirani（均只建档；无 A 级现行明文邮箱）。</td></tr>
+<tr><td><b>每日译介</b></td><td>本轮 0 新（今日 2 篇达标：<code>2612.26972v1</code> + <code>2612.29384v1</code>）；<code>0807.3917v1</code> BLOCKED 缺 <code>pstricks.tex</code>。</td></tr>
+</table>
+</div>
+
+<h3 class="sec">B 轨 · 经典论文（r479 +3 → 1034 · #1032–#1034）</h3>
+<div class="card">
+<h4>#1032 · BLEU: a Method for Automatic Evaluation of Machine Translation（机器翻译自动评测）</h4>
+<table class="lines">
+<tr><th>作者 / 机构</th><td>Kishore Papineni · Salim Roukos · Todd Ward · Wei-Jing Zhu（IBM T. J. Watson Research Center，论文时）</td></tr>
+<tr><th>年份 / 出处</th><td>2002 · ACL 2002 pp.311–318，DOI <code>10.3115/1073083.1073135</code>（ACL Anthology <code>P02-1040</code>）</td></tr>
+<tr><th>被引数</th><td>OpenAlex <b>34871</b> / Crossref <b>10758</b> / Semantic Scholar <b>36833</b>（查询日 2026-12-20；禁跨源比较）</td></tr>
+<tr><th>一句话贡献</th><td>用 modified n-gram precision（裁剪 n-gram 计数到参考最大出现次数）+ brevity penalty + 1–4 gram 精度几何平均，对候选译文与参考译文做快速、语言无关且与人工评价高度相关的自动评分；语料级聚合。PDF ACL 200，282,048 B / 8 页 / 4,311 词已核。</td></tr>
+<tr><th>与我们工作的关系</th><td><b>harness（主）</b> 生成类任务自动评测口径；<b>zhulong（主）</b> 翻译/摘要类指标与跨模型比较；<b>posttrain / data / designflow（次）</b> 生成质量评估、参考文本版本化、自由文本判分边界。</td></tr>
+<tr><th>核验</th><td>条目级查重 0；三源 200；PDF <code>200</code>（ACL Anthology）。</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h4>#1033 · Random Sample Consensus: A Paradigm for Model Fitting with Applications to Image Analysis and Automated Cartography（RANSAC 鲁棒估计）</h4>
+<table class="lines">
+<tr><th>作者 / 机构</th><td>Martin A. Fischler · Robert C. Bolles（SRI International，论文时）</td></tr>
+<tr><th>年份 / 出处</th><td>1981 · Communications of the ACM 24(6):381–395，DOI <code>10.1145/358669.358692</code></td></tr>
+<tr><th>被引数</th><td>OpenAlex <b>31212</b> / Crossref <b>22236</b> / Semantic Scholar <b>31019</b>（查询日 2026-12-20；禁跨源比较）</td></tr>
+<tr><th>一句话贡献</th><td>提出 RANSAC：在数据含显著比例粗差时仍可拟合模型，适用于基于易出错特征检测器的自动图像分析；用于 Location Determination Problem 并给出最小地标解。</td></tr>
+<tr><th>与我们工作的关系</th><td><b>vision（主）</b> 特征匹配/几何估计鲁棒性；<b>data（主）</b> 含噪测量拟合与外点口径；<b>designflow / harness / zhulong（次）</b> 拟合须报 inlier 阈值/迭代数/随机种子。</td></tr>
+<tr><th>核验</th><td>条目级查重 0；三源 200；PDF 未取（ACM 403，摘要据 OpenAlex）。</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h4>#1034 · Regression Shrinkage and Selection via the Lasso（Lasso 回归收缩与变量选择）</h4>
+<table class="lines">
+<tr><th>作者 / 机构</th><td>Robert Tibshirani（University of Toronto，论文时；现 Stanford University）</td></tr>
+<tr><th>年份 / 出处</th><td>1996 · Journal of the Royal Statistical Society: Series B 58(1):267–288，DOI <code>10.1111/j.2517-6161.1996.tb02080.x</code></td></tr>
+<tr><th>被引数</th><td>OpenAlex <b>62632</b> / Crossref <b>42959</b> / Semantic Scholar <b>55616</b>（查询日 2026-12-20；禁跨源比较）</td></tr>
+<tr><th>一句话贡献</th><td>在系数绝对值之和 ≤ 常数约束下最小化残差平方和：部分系数恰为 0，给出可解释模型，兼有子集选择与岭回归的部分优点，并可推广到广义回归与树模型。</td></tr>
+<tr><th>与我们工作的关系</th><td><b>data（主）</b> 特征选择/稀疏线性基线/指标归因控制变量；<b>zhulong（次）</b> 稀疏回归筛消融变量；<b>pretrain / posttrain / harness（次）</b> 正则化与回归模型须报 CV/λ/支持集。</td></tr>
+<tr><th>核验</th><td>条目级查重 0；三源 200；PDF 未取（Wiley/JSTOR closed，摘要据 OpenAlex）。</td></tr>
+</table>
+</div>
+
+<h3 class="sec">对各线的可执行建议（6 线 · r479 增量 · B 轨 #1032–#1034）</h3>
+<div class="card">
+<table class="lines">
+<tr><th>线</th><th>可执行建议（r479）</th></tr>
+<tr><td><b>pretrain</b></td><td>① 特征重要性/正则化分析用 Lasso 时先标准化并报交叉验证 λ 与支持集，不把非零系数当因果（#1034）；② 生成指标固定 tokenization/大小写/参考数，跨配置不直接比 BLEU（#1032）。</td></tr>
+<tr><td><b>posttrain</b></td><td>① 指令微调后的翻译/摘要生成报告语料级 BLEU + 人工抽检，不单靠自动指标（#1032）；② 奖励/指标回归建模用稀疏正则并报交叉验证与 λ（#1034）。</td></tr>
+<tr><td><b>vision</b></td><td>① 特征匹配/几何估计报告 RANSAC 的 inlier 阈值、最大迭代数、置信度与随机种子，并给失败概率上界（#1033）；② 同时报内点率与残差分布，不把鲁棒拟合输出当无噪声真值。</td></tr>
+<tr><td><b>harness</b></td><td>① 生成评测报告 BLEU 时写明 tokenization/case folding/N=4/参考数/语料级；代码/EDA 任务不得直接拿 BLEU 当质量结论（#1032）；② 含外点拟合的判分固定 RANSAC 参数与种子（#1033）；③ 成本/质量回归模型报 CV 折数、λ 与支持集大小（#1034）。</td></tr>
+<tr><td><b>data</b></td><td>① 含噪测量拟合固定 inlier 阈值与外点比例口径，同时报内点率和残差分布（#1033）；② 特征选择/指标归因用 Lasso 候选 + 稳定性检验，避免相关特征任意选一被当因果（#1034）；③ 参考文本/参考译文数量与质量版本化（#1032）。</td></tr>
+<tr><td><b>zhulong</b></td><td>① 消融变量筛选用稀疏回归并报 λ/支持集，与 ridge/子集选择对照（#1034）；② 翻译/摘要类指标口径固定（tokenization/参考数/语料级），跨模型才可比（#1032）；③ 拟合/消融曲线报 RANSAC 参数或置信设置（#1033）。</td></tr>
+<tr><td><b>designflow</b></td><td>① 自由文本类交付的判分写明自动指标与人工核验边界（BLEU 仅限有参考文本任务）（#1032）；② 从含离群点的仿真/测量数据拟合模型时写明 inlier 阈值（#1033）；③ 指标回归/归因用稀疏基线并报支持集（#1034）。</td></tr>
+</table>
+</div>
+
+<h3 class="sec">附 · 本轮检索与核验（r479 · 10:00 时窗）</h3>
+<div class="card">
+<table class="lines">
+<tr><th>项</th><th>详情</th></tr>
+<tr><td><b>A 轨</b></td><td>今日 5/5 已满（r473 一次收满）⇒ 0 新收；<code>SEEN.md</code> / <code>papers.jsonl</code>（532）不变。</td></tr>
+<tr><td><b>B 轨三源 / PDF</b></td><td>OpenAlex 3/3 <code>200</code>（34871 / 31212 / 62632）；Crossref 3/3 <code>200</code>（10758 / 22236 / 42959）；Semantic Scholar 3/3 <code>200</code>（36833 / 31019 / 55616）；PDF #1032 ACL <code>200</code> 282,048 B / 8 页 / 4,311 词；#1033 ACM 403、#1034 Wiley/JSTOR closed；条目级查重 0。</td></tr>
+<tr><td><b>发信 / 回信</b></td><td>发信 +0 → <b>411</b>（今日 2/36；守 §4.5）；回信：IMAP INBOX 119（+1 Ollama 营销）⇒ 0 新；实质 22 封/21 人 ≈5.35% + 婉拒 4 = 26 封/24 人 ≈6.33%（26/411）。</td></tr>
+<tr><td><b>作者网</b></td><td>+7 → <b>1571</b>（X 252 不变）：Kishore Papineni · Salim Roukos · Todd Ward · Wei-Jing Zhu · Martin A. Fischler · Robert C. Bolles · Robert Tibshirani（均只建档）。</td></tr>
+<tr><td><b>每日译介</b></td><td>本轮 0 新（今日 2 篇达标：<code>2612.26972v1</code> + <code>2612.29384v1</code>）。</td></tr>
+</table>
+</div>
+
 <footer>
-  research 线 · 论文观察日报 · <b>2026-12-20</b>（r472 · 00:00 + r473 · 04:00〔05:00 补齐〕+ r474 · 06:00 + r475 · 07:00 + r476 · 08:00 + r477 · 09:00 + r478 · 09:00 重试）｜ A 轨 5/5 · B 轨 +18 → 1031（#1014–#1031）· 作者网 1564（X 252）· 发信 411（今日 2/36）· 回信 0 新（IMAP 118；实质 22 封/21 人 ≈5.35%）· 🆕 每日译介 2 篇：2612.26972v1（11 页）+ 2612.29384v1（45 页）｜ 生成时间：2026-12-20 09:3x CST ｜ 推荐 = 待读线索，非结论；所有数字为作者自报，未复现。
+  research 线 · 论文观察日报 · <b>2026-12-20</b>（r472 · 00:00 + r473 · 04:00〔05:00 补齐〕+ r474 · 06:00 + r475 · 07:00 + r476 · 08:00 + r477 · 09:00 + r478 · 09:00 重试 + r479 · 10:00）｜ A 轨 5/5 · B 轨 +21 → 1034（#1014–#1034）· 作者网 1571（X 252）· 发信 411（今日 2/36）· 回信 0 新（IMAP 119；实质 22 封/21 人 ≈5.35%）· 🆕 每日译介 2 篇：2612.26972v1（11 页）+ 2612.29384v1（45 页）｜ 生成时间：2026-12-20 10:1x CST ｜ 推荐 = 待读线索，非结论；所有数字为作者自报，未复现。
 </footer>
 </div>
 </body>

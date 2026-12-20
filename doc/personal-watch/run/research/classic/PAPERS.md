@@ -9,6 +9,7 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
+**本轮快照（r479 · 2026-12-20 10:0x · 10:00 时窗）**：累计 **1034** 条（**r479 +3 → 1034**（承接 r478 的 #1029–#1031 = 1031；A 轨今日 5/5 已满 ⇒ 0 新收；B 轨补「BLEU 机器翻译自动评测 / RANSAC 鲁棒模型拟合 / Lasso 回归收缩与变量选择」三处真空白，条目级查重 0 命中）：#1032 BLEU: a Method for Automatic Evaluation of Machine Translation〔Papineni · Roukos · Ward · Zhu，IBM T. J. Watson Research Center；ACL 2002 pp.311–318，DOI `10.3115/1073083.1073135`；OA 34871〔W2101105183，OpenAlex 记 2001 已标〕/ CR 10758 / S2 36833；modified n-gram precision + brevity penalty + 1–4 gram 几何平均、语料级；PDF ACL `200` / 282,048 B / 8 页 / 4,311 词；serves harness/zhulong/posttrain/data/designflow〕· #1033 Random Sample Consensus（RANSAC）〔Fischler · Bolles，SRI International；CACM 24(6):381–395，1981-06，DOI `10.1145/358669.358692`；OA 31212 / CR 22236 / S2 31019；粗差下模型拟合、LDP 最小地标解；PDF 未取〔ACM 403〕，摘要据 OpenAlex；serves vision/data/designflow/harness/zhulong〕· #1034 Regression Shrinkage and Selection via the Lasso〔Tibshirani，University of Toronto；JRSS-B 58(1):267–288，1996，DOI `10.1111/j.2517-6161.1996.tb02080.x`；OA 62632 / CR 42959 / S2 55616；L1 约束残差平方和 → 系数恰为 0、可解释且稳定；PDF 未取〔Wiley/JSTOR closed〕，摘要据 OpenAlex；serves data/zhulong/pretrain/posttrain/harness〕；本轮归属：pretrain +1 · posttrain +2 · vision +1 · harness +3 · data +3 · zhulong +3 · designflow +2；查询日 2026-12-20，禁跨源比较。A 轨今日 5/5（r473 一次收满）。）
 **本轮快照（r478 · 2026-12-20 09:1x · 09:00 重试窗）**：累计 **1031** 条（**r478 +3 → 1031**（承接 r477 的 #1026–#1028 = 1028；A 轨今日 5/5 已满 ⇒ 0 新收；B 轨补「R*-tree 空间索引 / Louvain 模块度社区发现 / Product Quantization 乘积量化 ANN」三处真空白，条目级查重 0 命中）：#1029 The R*-tree〔Beckmann · Kriegel · Schneider · Seeger，SIGMOD '90 pp.322–331，DOI `10.1145/93597.98741`；OA 3982 / CR 1836 / S2 5272；面积+margin+overlap 联合优化、强制重插；PDF LMU epub 200 / 1,143,149 B / 10 页 / 7,131 词〕· #1030 Fast unfolding of communities in large networks〔Blondel · Guillaume · Lambiotte · Lefebvre，J. Stat. Mech. 2008(10):P10008，DOI `10.1088/1742-5468/2008/10/P10008`，arXiv:0803.0476v2；OA 26210 / CR 18451 / S2 21755；两阶段贪心模块度优化 + 超节点折叠；PDF arXiv 200 / 1,594,808 B / 12 页 / 4,865 词〕· #1031 Product Quantization for Nearest Neighbor Search〔Jégou · Douze · Schmid，IEEE TPAMI 33(1):117–128，2011-01，DOI `10.1109/TPAMI.2010.57`；OA 4446 / CR 2524 / S2 4117；子空间笛卡尔积量化 + 非对称距离 + IVF；PDF 未取〔HAL 反爬 HTML〕，摘要据 OpenAlex〕；本轮归属：data +3 · zhulong +3 · designflow +3 · vision +2 · harness +2 · pretrain +0 · posttrain +0 · storage +0）
 **本轮快照（r477 · 2026-12-20 09:0x）**：累计 **1028** 条（**r477 · 2026-12-20 09:00 时窗 +3 → 1028**（承接 r476 的 #1023–#1025 = 1025；A 轨今日 5/5 已满 ⇒ 0 新收；B 轨补「System Deadlocks 死锁综述 / Petri Nets 性质分析与应用 / Similarity Estimation from Rounding Algorithms（随机超平面 LSH / SimHash）」三处真空白，条目级查重 0 命中）：#1026 System Deadlocks〔Coffman · Elphick · Shoshani，ACM CSUR 3(2):67–78，1971，DOI `10.1145/356586.356588`；OA 1028 / CR 631 / S2 842；死锁 deadly-embrace 理论与工程综述；PDF 未取 ACM 403，摘要据 OpenAlex〕· #1027 Petri nets: Properties, analysis and applications〔Tadao Murata，Proc. IEEE 77(4):541–580，1989，DOI `10.1109/5.24143`；OA 12345 / CR 7995 / S2 4213；Petri 网行为/结构性质、三类分析、marked graphs 等子类、可达性判据；PDF 未取 IEEE closed，摘要据 OpenAlex〕· #1028 Similarity estimation techniques from rounding algorithms〔Moses S. Charikar，STOC '02 pp.380–388，DOI `10.1145/509907.509965`；OA 3143 / CR 1585 / S2 2932；LP/SDP 舍入 → LSH、随机超平面 cosine 哈希 t 位指纹（后世常称 SimHash）、EMD 构造；PDF Princeton 200 / 158,779 B / 9 页 / 8,447 词〕；本轮归属：data +2 · harness +2 · designflow +3 · storage +1 · zhulong +2 · pretrain +1）
 **本轮快照（r476 · 2026-12-20 08:0x）**：累计 **1025** 条（**r476 · 2026-12-20 08:00 时窗 +3 → 1025**（承接 r475 的 #1020–#1022 = 1022；A 轨今日 5/5 已满 ⇒ 0 新收；B 轨补「WiscKey 键值分离与 SSD 感知 LSM-tree / Cuckoo Filter 可删除近似成员测试 / Stochastic Parrots 大模型风险与数据策展」三处真空白，条目级查重 0 命中）：WiscKey `10.1145/3033273`（FAST '16 pp.133–148 + ACM TOS 13(1):1–28；OA 345〔TOS W2594680891〕/ OA FAST 257 / CR 271 / S2 401 ⇒ <500 按本领域权威/方法论常青收；PDF USENIX 200 / 2,346,604 B / 17 页〔正文 133–148〕/ 12,202 词；storage/data/zhulong/designflow/harness）· Cuckoo Filter `10.1145/2674005.2674994`（CoNEXT '14 pp.75–88；OA 995 / CR 682 / S2 866；PDF Harvard 200 / 350,605 B / 13 页 / 10,680 词；data/harness/storage/designflow/zhulong）· Stochastic Parrots `10.1145/3442188.3445922`（FAccT '21 pp.610–623；OA 18032 / CR 7129 / S2 10348；PDF 未取〔ACM/UW 403〕，摘要据 OpenAlex；data/pretrain/vision/harness/designflow/zhulong）；查询日 2026-12-20，禁跨源比较。A 轨今日 5/5（r473 一次收满）。）
@@ -16729,3 +16730,49 @@
 | 与我们工作的关系 | **data（主 · 向量索引/去重/检索的 PQ+IVF 成本与召回口径）/ vision（主 · 图像描述子大规模近邻检索）/ harness（次 · RAG/检索评测须同时报召回与码长/内存）/ zhulong（次 · 规模与成本核算）/ designflow（次 · 视觉/检索类题判分基线）**。动作：① 固定 `m 子空间数 / 每子空间质心数 k* / 码长 / 倒排长度` 并报 recall@k 与距离计算次数；② 报告「PQ 码粗召 + 非对称精确重排」两级流程；③ 不把 PQ 近似距离当精确距离。 |
 | 首次收录 | **2026-12-20**（r478 · 09:00 重试窗） |
 | 核验状态 | 条目级查重 0（`tpami.2010.57` 0 命中；`Product Quantization` 仅 #488 正文提及，非独立条目）；OpenAlex **`200`**（4446；W2124509324；TPAMI 33(1):117–128；3 作者）+ Crossref **`200`**（2524；2011-01；vol 33 issue 1 pp.117–128）+ Semantic Scholar **`200`**（4117；DOI）+ HAL API **`200`** 元数据 / HAL 文件端点反爬 HTML ⇒ PDF 未取；摘要据 OpenAlex。 |
+
+
+## 1032. BLEU: a Method for Automatic Evaluation of Machine Translation（Papineni 等 · 机器翻译自动评测）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | BLEU: a Method for Automatic Evaluation of Machine Translation |
+| 作者（前 3） | Kishore Papineni · Salim Roukos · Todd Ward（共 **4** 位；另 Wei-Jing Zhu；论文时 **IBM T. J. Watson Research Center, Yorktown Heights, NY**〔PDF 首页〕） |
+| 年份 | **2002**（ACL 2002；OpenAlex 记 2001 为在线/索引年差异，已标） |
+| 会议 / 期刊 | **Proceedings of the 40th Annual Meeting of the Association for Computational Linguistics (ACL)**, Philadelphia, July 2002, pp. **311–318**，DOI `10.3115/1073083.1073135` ｜ ACL Anthology `P02-1040` |
+| 被引数 | OpenAlex **34871**（W2101105183）/ Crossref **10758** / Semantic Scholar **36833**（查询日 **2026-12-20**；禁跨源比较）— ≥500 |
+| arXiv / DOI | 无 arXiv ｜ DOI `10.3115/1073083.1073135` ｜ PDF ACL Anthology <https://aclanthology.org/P02-1040.pdf>（`HTTP 200` / `application/pdf` / 282,048 B / `%PDF-` / `pdfinfo` 8 页 / `pdftotext` 4,311 词） |
+| 一句话贡献 | 据 PDF（摘要、§2 已核）：提出 BLEU——把候选译文与一个或多个参考译文的 **n-gram 匹配** 作为数值「翻译接近度」；用 **modified n-gram precision**（把每个 n-gram 计数裁剪到参考中最大出现次数，防机器译文靠堆词刷高精度），对 1–4 gram 精度取几何平均，再乘 **brevity penalty**（按整个测试语料的有效参考长度 r 与候选长度 c 统计的长度惩罚）；计算快、语言无关、与人工评价高度相关，适合开发期对系统改动做高频监控。 |
+| 与我们工作的关系 | **harness（主 · 生成类任务的自动评测口径）/ zhulong（主 · 翻译/摘要类任务的指标口径与跨模型比较）/ posttrain（次 · 指令微调后生成质量的自动评估）/ data（次 · 参考译文数量与质量是评测数据资产，需版本化）/ designflow（次 · 自由文本类交付的判分须写明自动指标与人工核验边界）**。动作：① 报告 BLEU 时固定并写明 `tokenization / case folding / N=4 / 参考数 / 语料级聚合`，跨配置不直接比较分数；② BLEU 只对翻译/摘要等有参考文本任务有意义，代码/EDA 任务不得直接拿 BLEU 当质量结论；③ 自动指标与人工抽检或可验证断言并用，不把单指标当最终判据。 |
+| 首次收录 | **2026-12-20**（r479 · 10:00 时窗） |
+| 核验状态 | 条目级查重 0（`Papineni` / `BLEU:` / DOI 均 0 命中；仅作为他条目正文提及）；OpenAlex **`200`**（34871；W2101105183；ACL；4 作者）+ Crossref **`200`**（10758；ACL '02 pp.311–318）+ Semantic Scholar **`200`**（36833；DOI；ACL `P02-1040`）+ PDF ACL `200` / 282,048 B / 8 页 / 4,311 词（modified n-gram precision、brevity penalty、几何平均、语料级已核）。 |
+
+## 1033. Random Sample Consensus: A Paradigm for Model Fitting with Applications to Image Analysis and Automated Cartography（Fischler 与 Bolles · RANSAC 鲁棒估计）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Random sample consensus: a paradigm for model fitting with applications to image analysis and automated cartography |
+| 作者（前 3） | Martin A. Fischler · Robert C. Bolles（共 **2** 位；论文时 **SRI International, Menlo Park, CA**〔Crossref affiliation / OpenAlex〕） |
+| 年份 | **1981**（Communications of the ACM 24(6):381–395，1981-06） |
+| 会议 / 期刊 | **Communications of the ACM (CACM)** 24(6):**381–395**, 1981-06，DOI `10.1145/358669.358692` |
+| 被引数 | OpenAlex **31212**（W2085261163）/ Crossref **22236** / Semantic Scholar **31019**（查询日 **2026-12-20**；禁跨源比较）— ≥500 |
+| arXiv / DOI | 无 arXiv ｜ DOI `10.1145/358669.358692` ｜ PDF **未取**（ACM `dl.acm.org/doi/pdf/...` 返回 `403` HTML 5,085 B；未找到可访问作者镜像）⇒ 摘要据 OpenAlex |
+| 一句话贡献 | 据 OpenAlex 摘要：提出 **Random Sample Consensus（RANSAC）** 模型拟合范式——可在数据含**显著比例粗差（gross errors）**时仍能解释/平滑数据，特别适合基于易出错特征检测器的自动图像分析；文中把 RANSAC 用于 **Location Determination Problem（LDP）**：给定图像中已知位置的地标，确定拍摄点在空间中的位置；并给出「至少需要多少地标才能得到解」的新结论与闭式计算这些最小地标解的方法。 |
+| 与我们工作的关系 | **vision（主 · 特征匹配 / 几何估计 / 含外点拟合的鲁棒性）/ data（主 · 含噪测量拟合、外点比例与阈值口径）/ designflow（次 · 从含离群点的仿真/测量数据拟合模型时须报告 inlier 阈值）/ harness（次 · 随机性拟合结果须固定随机种子与迭代次数）/ zhulong（次 · 消融与拟合曲线报置信/外点设置）**。动作：① 报告 RANSAC 结果固定 `inlier 阈值 / 最大迭代数 / 置信度 / 采样种子` 并给出失败概率上界；② 同时报内点率与残差分布，不能把鲁棒拟合输出当无噪声真值；③ 与最小二乘/岭回归等基线对照。 |
+| 首次收录 | **2026-12-20**（r479 · 10:00 时窗） |
+| 核验状态 | 条目级查重 0（`Fischler` / `Bolles` / DOI 均 0 命中）；OpenAlex **`200`**（31212；W2085261163；CACM 24(6):381–395；2 作者）+ Crossref **`200`**（22236；SRI International affiliation）+ Semantic Scholar **`200`**（31019；DOI）+ PDF 未取（ACM 403）；摘要据 OpenAlex。 |
+
+## 1034. Regression Shrinkage and Selection via the Lasso（Tibshirani · Lasso 回归收缩与变量选择）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Regression Shrinkage and Selection Via the Lasso |
+| 作者（前 3） | Robert Tibshirani（共 **1** 位；论文时 **University of Toronto, Canada**〔Crossref affiliation〕） |
+| 年份 | **1996**（JRSS-B 58(1):267–288，1996-01） |
+| 会议 / 期刊 | **Journal of the Royal Statistical Society: Series B (Methodological)** 58(1):**267–288**, 1996，DOI `10.1111/j.2517-6161.1996.tb02080.x` |
+| 被引数 | OpenAlex **62632**（W2135046866）/ Crossref **42959** / Semantic Scholar **55616**（查询日 **2026-12-20**；禁跨源比较）— ≥500（另有 2011 回顾 W2119862467 3286，系同主题后续回顾，**不合计**） |
+| arXiv / DOI | 无 arXiv ｜ DOI `10.1111/j.2517-6161.1996.tb02080.x` ｜ PDF **未取**（Wiley/JSTOR closed；Toronto/Stanford 作者页本轮 `403`/`502`/`404`）⇒ 摘要据 OpenAlex |
+| 一句话贡献 | 据 OpenAlex 摘要（SUMMARY）：提出在线性模型中做估计的新方法 **lasso**——在「系数绝对值之和 ≤ 常数」约束下最小化残差平方和；该约束会使部分系数**恰好为 0**，从而给出可解释模型；模拟研究显示它兼有子集选择与岭回归的部分优点（像子集选择那样可解释、像岭回归那样稳定），并与 Donoho–Johnstone 自适应函数估计工作存在联系；方法可推广到广义回归与树模型。 |
+| 与我们工作的关系 | **data（主 · 特征选择、稀疏线性基线、数据配比/指标归因的控制变量）/ zhulong（次 · 用稀疏回归筛消融变量并报 λ 与支持集）/ pretrain（次 · 稀疏正则化与特征重要性分析的方法学参照）/ posttrain（次 · 奖励/指标回归建模避免过拟合）/ harness（次 · 成本/质量回归模型须报交叉验证与 λ 选择）**。动作：① 拟合前标准化特征，固定 `λ 选择方式（CV 折数）/ 随机种子 / 支持集大小` 并报告系数路径；② 相关特征下 lasso 会任意选其一，不得把「系数非零」写成因果证据；③ 与 ridge / 子集选择 / 简单基线对照。 |
+| 首次收录 | **2026-12-20**（r479 · 10:00 时窗） |
+| 核验状态 | 条目级查重 0（`Tibshirani` / `Regression Shrinkage` / DOI 均 0 命中）；OpenAlex **`200`**（62632；W2135046866；JRSS-B 58(1):267–288；1 作者）+ Crossref **`200`**（42959；University of Toronto）+ Semantic Scholar **`200`**（55616；DOI）+ PDF 未取（Wiley/JSTOR closed）；摘要据 OpenAlex。 |

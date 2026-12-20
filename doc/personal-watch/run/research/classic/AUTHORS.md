@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-20 10:0x · r479 · 10:00 时窗）**：作者 **1571** 人（编号最大 **1571**，本轮 **+7**：#1032 BLEU → **Kishore Papineni**（论文时 IBM T. J. Watson Research Center；只建档）· **Salim Roukos**（论文时 IBM T. J. Watson Research Center；只建档）· **Todd Ward**（论文时 IBM T. J. Watson Research Center；只建档）· **Wei-Jing Zhu**（论文时 IBM T. J. Watson Research Center；只建档） / #1033 RANSAC → **Martin A. Fischler**（论文时 SRI International；只建档）· **Robert C. Bolles**（论文时 SRI International；只建档） / #1034 Lasso → **Robert Tibshirani**（论文时 University of Toronto；现 Stanford University；Stanford profile 页 `200` 未见明文邮箱 ⇒ 只建档）；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+0**：守 §4.5，现有译版候选均已发/同论文 ≤1，本轮新收经典无 arXiv/TeX 源码且无 xianlun 中文版 ⇒ 不发信；今日 **2/36**）· 实质回信 **22 封 / 21 人 ≈5.35%**（22/411）· 婉拒 **4** · 自动 **1** · 退信 **27** · 无应答(>14d) **32** · 未到期 **325**（22+4+1+27+32+325=411 ✔；IMAP 只读 INBOX 119，+1 为 Ollama 营销邮件、非回复）
 > **当前计数（2026-12-20 09:1x · r478 · 09:00 重试窗）**：作者 **1564** 人（编号最大 **1564**，本轮 **+10**：#1029 R*-tree → **Norbert Beckmann**（论文时 Universität Bremen；只建档）· **Ralf Schneider**（论文时 Universität Bremen；只建档）· **Bernhard Seeger**（现 University of Marburg；主页 `https://www.mathematik.uni-marburg.de/~seeger/` `200` / 1,513 B，页内脚本拼出 `seeger@informatik.uni-marburg.de` ⇒ **A 级**；未发信：无 xianlun 中文版）· 既有 **#1491 Hans-Peter Kriegel** 增补 #1029 / #1030 Louvain → **Vincent D. Blondel**（UCLouvain；主页 `https://perso.uclouvain.be/vincent.blondel/` `200` / 6,995 B 明文 `vincent.blondel@uclouvain.be` ⇒ **A 级**；未发信：无 xianlun 中文版）· **Jean-Loup Guillaume**（论文时 LIP6 UPMC / UCLouvain；只建档）· **Renaud Lambiotte**（University of Oxford；主页 `https://www.maths.ox.ac.uk/people/renaud.lambiotte` `200` / 64,233 B 未见明文邮箱 ⇒ 只建档）· **Etienne Lefebvre**（论文时 UCLouvain；只建档） / #1031 Product Quantization → **Hervé Jégou**（论文时 INRIA Rennes；主页本轮 `403` ⇒ 只建档；论文页旧邮箱不用于联系）· **Matthijs Douze**（论文时 INRIA Rhône-Alpes；只建档）· **Cordelia Schmid**（论文时 INRIA Rhône-Alpes；INRIA 页本轮 `200` 未见明文邮箱 ⇒ 只建档）；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+0**：守 §4.5，现有译版候选均已发/同论文 ≤1，本轮新收经典无 arXiv/TeX 源码 ⇒ 不发信；今日 **2/36**）· 实质回信 **22 封 / 21 人 ≈5.35%**（22/411）· 婉拒 **4** · 自动 **1** · 退信 **27** · 无应答(>14d) **32** · 未到期 **325**（22+4+1+27+32+325=411 ✔；IMAP 只读 INBOX 118，无增）
 > **当前计数（2026-12-20 09:0x · r477 · 09:00 时窗）**：作者 **1554** 人（编号最大 **1554**，本轮 **+5**：#1026 System Deadlocks → **E. G. Coffman**（现 Columbia University Professor Emeritus；主页 `https://www.cs.columbia.edu/~coffman/` `200` 明文 `coffman@cs.columbia.edu` ⇒ **A 级**；未发信：无 xianlun 中文版）· **M. J. Elphick**（论文时 University of Newcastle upon Tyne；无 A 级明文现行页 ⇒ 只建档）· **Arie Shoshani**（论文时 System Development Corporation；LBNL 页本轮 `403` ⇒ 只建档）/ #1027 Petri Nets → **Tadao Murata**（University of Illinois Chicago；官方 profile 页 `https://cs.uic.edu/profiles/tadao-murata/` `200` 明文 `murata@uic.edu` ⇒ **A 级**；未发信：无 xianlun 中文版）/ #1028 Similarity Estimation → **Moses S. Charikar**（Princeton University；PDF 2002 首页明文 `moses@cs.princeton.edu`，现个人页本轮多次 `404` ⇒ 只建档、旧 PDF 地址不用于联系）；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+1**：**#413 Xin Xu**〔`xuxin@cmu.edu`，#2612.29384v1 一作，中文 188 汉字，先核 xianlun 中文版 200 + DO_NOT_EMAIL 0 命中〕；今日 **2/36**）· 实质回信 **22 封 / 21 人 ≈5.35%**（22/411）· 婉拒 **4** · 自动 **1** · 退信 **27** · 无应答(>14d) **32** · 未到期 **325**（22+4+1+27+32+325=411 ✔；IMAP 只读 INBOX 118，无增）
 > **当前计数（2026-12-20 08:0x · r476 · 08:00 时窗）**：作者 **1549** 人（编号最大 **1549**，本轮 **+11**：#1023 WiscKey → **Lanyue Lu**（论文时 University of Wisconsin–Madison；只建档）· **Thanumalayan Sankaranarayana Pillai**（论文时 UW–Madison；只建档）· **Andrea C. Arpaci-Dusseau**（UW–Madison；主页 `https://pages.cs.wisc.edu/~dusseau/` `200` / 5,089 B 无明文邮箱 ⇒ 只建档）· **Remzi H. Arpaci-Dusseau**（UW–Madison；主页 `https://pages.cs.wisc.edu/~remzi/` `200` / 4,505 B 明文 `remzi@cs.wisc.edu` ⇒ **A 级**；未发信：无 xianlun 中文版）· **Hariharan Gopalakrishnan**（TOS 2017 期刊版第三作者；只建档） / #1024 Cuckoo Filter → **Bin Fan**（论文时 CMU；CMU 个人页本轮 `000`、PDF 2014 旧地址不采用 ⇒ 只建档）· **Michael Kaminsky**（论文时 Intel Labs；只建档）· **Michael D. Mitzenmacher**（Harvard University；主页 `https://www.eecs.harvard.edu/~michaelm/` `200` / 7,081 B 去混淆明文 `michaelm at eecs dot harvard dot edu` + PDF 首页明文 ⇒ **A 级**；未发信：无 xianlun 中文版）；既有 **#1201 David G. Andersen** 增补 #1024 / #1025 Stochastic Parrots → **Emily M. Bender**（University of Washington；主页 `https://faculty.washington.edu/ebender/` `200` / 23,450 B 无个人明文邮箱 ⇒ 只建档）· **Angelina McMillan-Major**（论文时 UW；只建档）· **Shmargaret Shmitchell**（论文署名，机构 The Aether；只建档）；既有 **#1524 Timnit Gebru** 增补 #1025；X 已核验 **252**（+0））· 已发信 **410**（本轮 **+0**；守 §4.5：下一候选 `2612.29384` 未译传；今日 **1/36**）· 实质回信 **22 封 / 21 人 ≈5.37%** · 婉拒 **4** · 自动 **1** · 退信 **27** · 无应答(>14d) **32** · 未到期 **324**（IMAP 只读 INBOX 118，无增）
@@ -20982,3 +20983,94 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**大规模视觉检索 / 向量量化** → serves **vision / data / harness / zhulong / designflow**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+### 1565. Kishore Papineni（待跟踪（只建档）· BLEU 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kishore Papineni（`语言=英文(判据=英文/印度裔姓名族属 + 美国 IBM；未发信)`） |
+| 机构 | IBM T. J. Watson Research Center, Yorktown Heights, NY（论文时；PDF 首页 / OpenAlex） |
+| 代表论文 | BLEU: a Method for Automatic Evaluation of Machine Translation（**#1032**，ACL 2002 pp.311–318，一作） |
+| 邮箱 | PDF 首页 2002 旧地址 `papineni@us.ibm.com`（不用于联系）；未找到 A 级现行明文页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**机器翻译自动评测 / 指标口径** → serves **harness / zhulong / posttrain / data / designflow**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+### 1566. Salim Roukos（待跟踪（只建档）· BLEU 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Salim Roukos（`语言=英文(判据=英文/阿拉伯语系姓名族属 + 美国 IBM；未发信)`） |
+| 机构 | IBM T. J. Watson Research Center, Yorktown Heights, NY（论文时；PDF 首页 / OpenAlex） |
+| 代表论文 | BLEU: a Method for Automatic Evaluation of Machine Translation（**#1032**，ACL 2002 pp.311–318，二作） |
+| 邮箱 | PDF 首页 2002 旧地址 `roukos@us.ibm.com`（不用于联系）；未找到 A 级现行明文页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**机器翻译 / 评测与语言建模** → serves **harness / zhulong / posttrain / data / designflow**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+### 1567. Todd Ward（待跟踪（只建档）· BLEU 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Todd Ward（`语言=英文(判据=英文姓名族属 + 美国 IBM；未发信)`） |
+| 机构 | IBM T. J. Watson Research Center, Yorktown Heights, NY（论文时；PDF 首页 / OpenAlex） |
+| 代表论文 | BLEU: a Method for Automatic Evaluation of Machine Translation（**#1032**，ACL 2002 pp.311–318，三作） |
+| 邮箱 | PDF 首页 2002 旧地址 `toddward@us.ibm.com`（不用于联系）；未找到 A 级现行明文页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**机器翻译自动评测** → serves **harness / zhulong / posttrain / data / designflow**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+### 1568. Wei-Jing Zhu（待跟踪（只建档）· BLEU 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Wei-Jing Zhu（`语言=中文(判据=拼音姓名族属；未发信)`） |
+| 机构 | IBM T. J. Watson Research Center, Yorktown Heights, NY（论文时；PDF 首页 / OpenAlex） |
+| 代表论文 | BLEU: a Method for Automatic Evaluation of Machine Translation（**#1032**，ACL 2002 pp.311–318，四作） |
+| 邮箱 | PDF 首页 2002 旧地址 `weijing@us.ibm.com`（不用于联系）；未找到 A 级现行明文页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**机器翻译自动评测** → serves **harness / zhulong / posttrain / data / designflow**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+### 1569. Martin A. Fischler（待跟踪（只建档）· RANSAC 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Martin A. Fischler（`语言=英文(判据=英文姓名族属 + 美国 SRI；未发信)`） |
+| 机构 | SRI International, Menlo Park, CA（论文时；Crossref affiliation / OpenAlex） |
+| 代表论文 | Random Sample Consensus: A Paradigm for Model Fitting with Applications to Image Analysis and Automated Cartography（**#1033**，CACM 24(6):381–395，1981，一作） |
+| 邮箱 | 未找到 A 级现行明文页（PDF 1981 旧地址不采用）⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**鲁棒估计 / RANSAC / 图像分析** → serves **vision / data / designflow / harness / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+### 1570. Robert C. Bolles（待跟踪（只建档）· RANSAC 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Robert C. Bolles（`语言=英文(判据=英文姓名族属 + 美国 SRI；未发信)`） |
+| 机构 | SRI International, Menlo Park, CA（论文时；Crossref affiliation / OpenAlex） |
+| 代表论文 | Random Sample Consensus: A Paradigm for Model Fitting with Applications to Image Analysis and Automated Cartography（**#1033**，CACM 24(6):381–395，1981，二作） |
+| 邮箱 | 未找到 A 级现行明文页（SRI people 页本轮 404；不猜）⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**鲁棒估计 / RANSAC / 机器人视觉** → serves **vision / data / designflow / harness / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+### 1571. Robert Tibshirani（待跟踪（只建档）· Lasso 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Robert Tibshirani（`语言=英文(判据=英文姓名族属 + 加拿大/美国机构；未发信)`） |
+| 机构 | University of Toronto（论文时）；现 Stanford University（Departments of Statistics and Health Research and Policy） |
+| 代表论文 | Regression Shrinkage and Selection via the Lasso（**#1034**，JRSS-B 58(1):267–288，1996，唯一作者） |
+| 邮箱 | Stanford profile 页 `https://profiles.stanford.edu/robert-tibshirani` `200` / 823,451 B 本轮未见明文邮箱；个人页 `statweb.stanford.edu/~tibs/` 本轮 `000`/`502` ⇒ 只建档 |
+| 主页 | <https://profiles.stanford.edu/robert-tibshirani>（`200`；未见明文邮箱，不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**统计学习 / 变量选择 / 高维回归（Lasso、bootstrap、gap statistic）** → serves **data / zhulong / pretrain / posttrain / harness**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
