@@ -2,7 +2,7 @@
 
 WAITING: 0
 
-> ✅ **第1324轮 · 12-21 04:3x · 例行巡检（无新令）**：A/B/C 全量闭环无遗留复核一致（report/survey/expA expB expC JSON 齐 / `.done`×2）；pretrain 健康 iter≈554450/700000、ckpt 554000 ✅（latest_checkpointed_iteration.txt=554000）、Step Time 7.63–8.52s（无三连>8.0s，上沿属 pretrain 自身 556000 ckpt save 窗口，data 0 后台 I/O 无争用）、0 NaN、GPU 8 卡 100% util；relay v2 693857 ppid=1 / data loop 520833 ppid=1 健康单实例；inbox mtime Dec12 08:55 未变、`.last_run_id`=366（RUN_ID 366 = posttrain .17 沙盒探测令，非 data）无 data 新令；S3 0 进程暂停（等 S2 ~2027-01-03）；1-bit UD-IQ1_S 217G 完好（unsloth dir 在）；disk 40/81/90。**无剩余工作，设 WAITING:0**。
+> ✅ **第1325轮 · 12-21 04:4x · 例行巡检（无新令）**：A/B/C 全量闭环无遗留复核一致（report 10950B / survey 19807B / expA expB expC JSON 齐 / `.done`×2 在盘）；pretrain 健康 iter≈554500/700000、ckpt 554000 ✅（latest_checkpointed_iteration=554000@03:32:53，next 556000）、Step Time 7.68–8.52s（上沿属 pretrain 自身 556000 ckpt save 窗口 + L2 550k eval 争用，非 data，无三连>8.0s）、0 NaN、L1 540k 60.50% / L2 540k COMPLETE 19.83%；relay v2 693857 ppid=1 / data loop 520833 ppid=1 健康单实例；data 0 后台 I/O（ckptkit/weightwatcher/modeldelta 精确 NONE，ps 命中仅本循环自身 cmdline 假阳性）；inbox mtime Dec12 08:55 未变、`.last_run_id`=366 无 data 新令；S3 0 进程暂停（等 S2 ~2027-01-03）；1-bit UD-IQ1_S 217G 完好（unsloth_DeepSeek-V4.1-Flash-1214-GGUF）；disk 40/81/90；git 已 merge origin/main 对齐。**无剩余工作，设 WAITING:0**。
 
 > ✅ **第1323轮 · 12-21 04:3x · 例行巡检（无新令）**：A/B/C 全量闭环无遗留复核一致（report 10950B / survey 19807B / expA expB expC JSON 齐 / `.done`×2）；pretrain 健康 iter≈554000/700000、ckpt 550000 ✅、Step Time 7.9s（绿 <8.0s，data 0 后台 I/O 无争用）、0 NaN、lm loss 1.49；relay v2 693857 ppid=1 / data loop 520833 ppid=1 健康单实例；inbox Dec12 08:55 未变 RUN_ID=366 无新令；S3 暂停（等 S2 ~2027-01-03）；1-bit UD-IQ1_S 217G 5 shard 完好（0 incomplete）；disk 40/81/90。**无剩余工作，设 WAITING:0**。
 
