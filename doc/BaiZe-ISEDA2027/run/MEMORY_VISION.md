@@ -1,6 +1,6 @@
   WAITING: 0
   
-  > 🚀 opencode session 2026-12-20 09:14 · **心跳·无新令·系统稳定·全部交付 ✅**：12-19 用户令全部交付 ✅（L2 l2_avg=61.2% · SWE-bench Mini 39/50=78.0% · 吞吐最高 15.0-15.6 t/s）· server PID 758259 port 8188 health=200（DSpark spec+nGL27+ncmoe10+mlock）· GPU6+7=44GB each 0% util · GPU4-5=posttrain SFT 100%（不碰）· load~175 · RAM 674GB avail · MCP 健康（POST tools/list=200）· ops inbox RUN_ID 366=posttrain（SKIP 本线）· research daily 12-20 vision 建议（TwoclockBench 视频双时钟/datasheet 文档化）= 输入参考、非新指令、无直接可执行项 · **WAITING: 0**。
+  > 🚀 opencode session 2026-12-20 09:30 · **心跳·无新令·系统稳定·全部交付 ✅**：12-19 用户令全部交付 ✅（L2 l2_avg=61.2% · SWE-bench Mini 39/50=78.0% · 吞吐最高 15.0-15.6 t/s）· server PID 758259 port 8188 health=200（etime 01:03:12）· GPU6+7=44GB each 0% util · GPU4-5=posttrain SFT 100%（不碰）· load~171 · RAM 675GB avail · MCP 健康（POST tools/list=200 返回 tools）· ops inbox RUN_ID 366=posttrain（SKIP 本线）· research daily 12-20 vision 建议（视频双时钟/datasheet 文档化/CNN 数据复用消融）= 输入参考、非新指令、无直接可执行项 · **WAITING: 0**。
   
   > 🚀 opencode session 2026-12-20 09:00 · **心跳·无新令·系统稳定·全部交付 ✅**：12-19 用户令全部交付 ✅（L2 l2_avg=61.2% · SWE-bench Mini 39/50=78.0% · 吞吐最高 15.0-15.6 t/s）· ik+mlock 未测项已完成（gen 9.9 t/s）· 三阶段波形 VQA P0-P14+V3 全闭合 ✅ · 全部旧活跃令仍 ✅ · server PID 758259 port 8188 health=200（DSpark spec+nGL27+ncmoe10+mlock）· GPU6+7=44GB each 0% util · GPU4-5=posttrain SFT 100%（不碰）· load~181 · RAM 674GB avail · MCP 健康 · ops inbox RUN_ID 366=posttrain（SKIP 本线）· **WAITING: 0**。
 
@@ -50,7 +50,7 @@
 | 当前动作 | 12-19 用户令全部完成 + ik+mlock 未测项已完成。server PID 758259 port 8188 仍在运行。 |
 | 下一步 | ① 全部旧活跃令仍 ✅（波形 VQA 三阶段、12-08 HTML 报告、12-01 方案调研等）· ② server 可按需停或留 |
 | 阻塞 | 无硬阻塞。SWE-bench 7 no_patch 中 3 个（12262/8475/9461）= 持续性 infra 异常（4s 空退出，补跑仍如此），4 个 = 能力限制（timeout/empty）。4 failed = 能力限制。 |
-| 更新 | **2026-12-20 (09:30)**：心跳·无新令·全部交付 ✅·server PID 758259 port 8188 health=200·load~174·GPU4-5=posttrain SFT 100%（不碰）·RAM 675GB avail·MCP 健康·全部旧活跃令仍 ✅。 |
+| 更新 | **2026-12-20 (09:30)**：心跳·无新令·全部交付 ✅·server PID 758259 port 8188 health=200 etime 01:03:12·load~171·GPU4-5=posttrain SFT 100%（不碰）·RAM 675GB avail·MCP 健康·全部旧活跃令仍 ✅。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
