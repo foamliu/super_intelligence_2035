@@ -1,0 +1,1412 @@
+{
+  "model": "/nas_data/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/rl_baize2b_runs/baize2b_sft_combined_large_200k/final",
+  "task": "mmlu",
+  "limit": 100,
+  "accuracy": 0.26,
+  "correct": 26,
+  "total": 100,
+  "method": "logit_lens_5shot",
+  "timestamp": "2026-12-20 08:25:25",
+  "details": [
+    {
+      "idx": 0,
+      "subject": "abstract_algebra",
+      "gt": "B",
+      "pred": "B",
+      "ok": true,
+      "dt": 5.05,
+      "scores": {
+        "A": 18.875,
+        "B": 19.25,
+        "C": 19.25,
+        "D": 18.875
+      }
+    },
+    {
+      "idx": 1,
+      "subject": "abstract_algebra",
+      "gt": "C",
+      "pred": "B",
+      "ok": false,
+      "dt": 4.84,
+      "scores": {
+        "A": 19.0,
+        "B": 19.625,
+        "C": 19.625,
+        "D": 19.125
+      }
+    },
+    {
+      "idx": 2,
+      "subject": "abstract_algebra",
+      "gt": "D",
+      "pred": "B",
+      "ok": false,
+      "dt": 7.76,
+      "scores": {
+        "A": 19.25,
+        "B": 19.375,
+        "C": 19.25,
+        "D": 18.875
+      }
+    },
+    {
+      "idx": 3,
+      "subject": "abstract_algebra",
+      "gt": "B",
+      "pred": "B",
+      "ok": true,
+      "dt": 5.7,
+      "scores": {
+        "A": 18.25,
+        "B": 18.75,
+        "C": 18.75,
+        "D": 18.25
+      }
+    },
+    {
+      "idx": 4,
+      "subject": "abstract_algebra",
+      "gt": "B",
+      "pred": "A",
+      "ok": false,
+      "dt": 5.97,
+      "scores": {
+        "A": 19.875,
+        "B": 19.875,
+        "C": 19.875,
+        "D": 18.875
+      }
+    },
+    {
+      "idx": 5,
+      "subject": "abstract_algebra",
+      "gt": "A",
+      "pred": "B",
+      "ok": false,
+      "dt": 5.66,
+      "scores": {
+        "A": 18.625,
+        "B": 19.125,
+        "C": 19.0,
+        "D": 18.5
+      }
+    },
+    {
+      "idx": 6,
+      "subject": "abstract_algebra",
+      "gt": "A",
+      "pred": "B",
+      "ok": false,
+      "dt": 5.03,
+      "scores": {
+        "A": 18.375,
+        "B": 18.875,
+        "C": 18.75,
+        "D": 18.125
+      }
+    },
+    {
+      "idx": 7,
+      "subject": "abstract_algebra",
+      "gt": "D",
+      "pred": "C",
+      "ok": false,
+      "dt": 4.77,
+      "scores": {
+        "A": 18.5,
+        "B": 18.875,
+        "C": 19.125,
+        "D": 18.5
+      }
+    },
+    {
+      "idx": 8,
+      "subject": "abstract_algebra",
+      "gt": "B",
+      "pred": "B",
+      "ok": true,
+      "dt": 4.54,
+      "scores": {
+        "A": 19.0,
+        "B": 19.375,
+        "C": 19.375,
+        "D": 18.625
+      }
+    },
+    {
+      "idx": 9,
+      "subject": "abstract_algebra",
+      "gt": "C",
+      "pred": "C",
+      "ok": true,
+      "dt": 4.7,
+      "scores": {
+        "A": 18.875,
+        "B": 19.25,
+        "C": 19.375,
+        "D": 19.0
+      }
+    },
+    {
+      "idx": 10,
+      "subject": "abstract_algebra",
+      "gt": "C",
+      "pred": "B",
+      "ok": false,
+      "dt": 5.05,
+      "scores": {
+        "A": 18.25,
+        "B": 18.875,
+        "C": 18.625,
+        "D": 17.875
+      }
+    },
+    {
+      "idx": 11,
+      "subject": "abstract_algebra",
+      "gt": "C",
+      "pred": "B",
+      "ok": false,
+      "dt": 5.34,
+      "scores": {
+        "A": 18.375,
+        "B": 19.125,
+        "C": 19.125,
+        "D": 19.0
+      }
+    },
+    {
+      "idx": 12,
+      "subject": "abstract_algebra",
+      "gt": "A",
+      "pred": "B",
+      "ok": false,
+      "dt": 5.43,
+      "scores": {
+        "A": 19.0,
+        "B": 19.375,
+        "C": 19.375,
+        "D": 19.125
+      }
+    },
+    {
+      "idx": 13,
+      "subject": "abstract_algebra",
+      "gt": "C",
+      "pred": "A",
+      "ok": false,
+      "dt": 8.04,
+      "scores": {
+        "A": 20.375,
+        "B": 20.375,
+        "C": 20.375,
+        "D": 19.5
+      }
+    },
+    {
+      "idx": 14,
+      "subject": "abstract_algebra",
+      "gt": "C",
+      "pred": "C",
+      "ok": true,
+      "dt": 4.77,
+      "scores": {
+        "A": 18.625,
+        "B": 19.125,
+        "C": 19.25,
+        "D": 19.0
+      }
+    },
+    {
+      "idx": 15,
+      "subject": "abstract_algebra",
+      "gt": "B",
+      "pred": "B",
+      "ok": true,
+      "dt": 4.79,
+      "scores": {
+        "A": 18.5,
+        "B": 18.875,
+        "C": 18.875,
+        "D": 18.5
+      }
+    },
+    {
+      "idx": 16,
+      "subject": "abstract_algebra",
+      "gt": "C",
+      "pred": "B",
+      "ok": false,
+      "dt": 5.06,
+      "scores": {
+        "A": 19.375,
+        "B": 19.75,
+        "C": 19.75,
+        "D": 19.375
+      }
+    },
+    {
+      "idx": 17,
+      "subject": "abstract_algebra",
+      "gt": "C",
+      "pred": "B",
+      "ok": false,
+      "dt": 6.11,
+      "scores": {
+        "A": 19.5,
+        "B": 19.75,
+        "C": 19.625,
+        "D": 19.0
+      }
+    },
+    {
+      "idx": 18,
+      "subject": "abstract_algebra",
+      "gt": "D",
+      "pred": "A",
+      "ok": false,
+      "dt": 4.77,
+      "scores": {
+        "A": 19.125,
+        "B": 19.0,
+        "C": 19.0,
+        "D": 18.875
+      }
+    },
+    {
+      "idx": 19,
+      "subject": "abstract_algebra",
+      "gt": "A",
+      "pred": "C",
+      "ok": false,
+      "dt": 5.34,
+      "scores": {
+        "A": 18.5,
+        "B": 18.875,
+        "C": 19.0,
+        "D": 18.5
+      }
+    },
+    {
+      "idx": 20,
+      "subject": "abstract_algebra",
+      "gt": "A",
+      "pred": "B",
+      "ok": false,
+      "dt": 6.21,
+      "scores": {
+        "A": 18.5,
+        "B": 19.0,
+        "C": 19.0,
+        "D": 18.25
+      }
+    },
+    {
+      "idx": 21,
+      "subject": "abstract_algebra",
+      "gt": "A",
+      "pred": "B",
+      "ok": false,
+      "dt": 6.02,
+      "scores": {
+        "A": 19.75,
+        "B": 19.875,
+        "C": 19.75,
+        "D": 18.75
+      }
+    },
+    {
+      "idx": 22,
+      "subject": "abstract_algebra",
+      "gt": "D",
+      "pred": "B",
+      "ok": false,
+      "dt": 5.09,
+      "scores": {
+        "A": 18.375,
+        "B": 18.75,
+        "C": 18.625,
+        "D": 18.0
+      }
+    },
+    {
+      "idx": 23,
+      "subject": "abstract_algebra",
+      "gt": "D",
+      "pred": "B",
+      "ok": false,
+      "dt": 4.44,
+      "scores": {
+        "A": 19.0,
+        "B": 19.5,
+        "C": 19.25,
+        "D": 19.125
+      }
+    },
+    {
+      "idx": 24,
+      "subject": "abstract_algebra",
+      "gt": "B",
+      "pred": "C",
+      "ok": false,
+      "dt": 4.72,
+      "scores": {
+        "A": 18.625,
+        "B": 18.875,
+        "C": 19.0,
+        "D": 18.5
+      }
+    },
+    {
+      "idx": 25,
+      "subject": "abstract_algebra",
+      "gt": "C",
+      "pred": "B",
+      "ok": false,
+      "dt": 4.62,
+      "scores": {
+        "A": 18.375,
+        "B": 18.875,
+        "C": 18.625,
+        "D": 18.5
+      }
+    },
+    {
+      "idx": 26,
+      "subject": "abstract_algebra",
+      "gt": "C",
+      "pred": "B",
+      "ok": false,
+      "dt": 5.28,
+      "scores": {
+        "A": 18.625,
+        "B": 19.0,
+        "C": 19.0,
+        "D": 18.375
+      }
+    },
+    {
+      "idx": 27,
+      "subject": "abstract_algebra",
+      "gt": "B",
+      "pred": "B",
+      "ok": true,
+      "dt": 6.23,
+      "scores": {
+        "A": 19.0,
+        "B": 19.25,
+        "C": 19.125,
+        "D": 18.75
+      }
+    },
+    {
+      "idx": 28,
+      "subject": "abstract_algebra",
+      "gt": "D",
+      "pred": "B",
+      "ok": false,
+      "dt": 6.16,
+      "scores": {
+        "A": 18.25,
+        "B": 18.75,
+        "C": 18.75,
+        "D": 18.125
+      }
+    },
+    {
+      "idx": 29,
+      "subject": "abstract_algebra",
+      "gt": "A",
+      "pred": "B",
+      "ok": false,
+      "dt": 4.7,
+      "scores": {
+        "A": 18.5,
+        "B": 19.0,
+        "C": 19.0,
+        "D": 18.5
+      }
+    },
+    {
+      "idx": 30,
+      "subject": "abstract_algebra",
+      "gt": "B",
+      "pred": "B",
+      "ok": true,
+      "dt": 5.03,
+      "scores": {
+        "A": 18.5,
+        "B": 19.125,
+        "C": 19.0,
+        "D": 18.5
+      }
+    },
+    {
+      "idx": 31,
+      "subject": "abstract_algebra",
+      "gt": "B",
+      "pred": "B",
+      "ok": true,
+      "dt": 4.8,
+      "scores": {
+        "A": 19.0,
+        "B": 19.25,
+        "C": 19.125,
+        "D": 18.875
+      }
+    },
+    {
+      "idx": 32,
+      "subject": "abstract_algebra",
+      "gt": "A",
+      "pred": "B",
+      "ok": false,
+      "dt": 5.05,
+      "scores": {
+        "A": 18.5,
+        "B": 18.75,
+        "C": 18.75,
+        "D": 18.125
+      }
+    },
+    {
+      "idx": 33,
+      "subject": "abstract_algebra",
+      "gt": "C",
+      "pred": "C",
+      "ok": true,
+      "dt": 5.93,
+      "scores": {
+        "A": 18.875,
+        "B": 19.125,
+        "C": 19.25,
+        "D": 19.25
+      }
+    },
+    {
+      "idx": 34,
+      "subject": "abstract_algebra",
+      "gt": "A",
+      "pred": "B",
+      "ok": false,
+      "dt": 9.14,
+      "scores": {
+        "A": 18.625,
+        "B": 19.125,
+        "C": 19.125,
+        "D": 18.25
+      }
+    },
+    {
+      "idx": 35,
+      "subject": "abstract_algebra",
+      "gt": "B",
+      "pred": "B",
+      "ok": true,
+      "dt": 4.37,
+      "scores": {
+        "A": 19.0,
+        "B": 19.375,
+        "C": 19.375,
+        "D": 18.75
+      }
+    },
+    {
+      "idx": 36,
+      "subject": "abstract_algebra",
+      "gt": "D",
+      "pred": "B",
+      "ok": false,
+      "dt": 4.41,
+      "scores": {
+        "A": 19.375,
+        "B": 19.625,
+        "C": 19.375,
+        "D": 18.75
+      }
+    },
+    {
+      "idx": 37,
+      "subject": "abstract_algebra",
+      "gt": "B",
+      "pred": "B",
+      "ok": true,
+      "dt": 5.05,
+      "scores": {
+        "A": 18.875,
+        "B": 19.125,
+        "C": 19.0,
+        "D": 18.625
+      }
+    },
+    {
+      "idx": 38,
+      "subject": "abstract_algebra",
+      "gt": "C",
+      "pred": "C",
+      "ok": true,
+      "dt": 4.26,
+      "scores": {
+        "A": 19.75,
+        "B": 19.875,
+        "C": 20.0,
+        "D": 19.5
+      }
+    },
+    {
+      "idx": 39,
+      "subject": "abstract_algebra",
+      "gt": "D",
+      "pred": "B",
+      "ok": false,
+      "dt": 4.53,
+      "scores": {
+        "A": 18.75,
+        "B": 19.125,
+        "C": 19.0,
+        "D": 18.375
+      }
+    },
+    {
+      "idx": 40,
+      "subject": "abstract_algebra",
+      "gt": "C",
+      "pred": "B",
+      "ok": false,
+      "dt": 4.7,
+      "scores": {
+        "A": 19.375,
+        "B": 19.875,
+        "C": 19.75,
+        "D": 19.125
+      }
+    },
+    {
+      "idx": 41,
+      "subject": "abstract_algebra",
+      "gt": "A",
+      "pred": "C",
+      "ok": false,
+      "dt": 4.37,
+      "scores": {
+        "A": 19.0,
+        "B": 19.375,
+        "C": 19.5,
+        "D": 18.875
+      }
+    },
+    {
+      "idx": 42,
+      "subject": "abstract_algebra",
+      "gt": "B",
+      "pred": "B",
+      "ok": true,
+      "dt": 5.22,
+      "scores": {
+        "A": 18.25,
+        "B": 18.75,
+        "C": 18.75,
+        "D": 18.125
+      }
+    },
+    {
+      "idx": 43,
+      "subject": "abstract_algebra",
+      "gt": "C",
+      "pred": "B",
+      "ok": false,
+      "dt": 5.02,
+      "scores": {
+        "A": 18.625,
+        "B": 19.0,
+        "C": 18.875,
+        "D": 18.25
+      }
+    },
+    {
+      "idx": 44,
+      "subject": "abstract_algebra",
+      "gt": "C",
+      "pred": "B",
+      "ok": false,
+      "dt": 7.35,
+      "scores": {
+        "A": 18.25,
+        "B": 18.875,
+        "C": 18.75,
+        "D": 18.0
+      }
+    },
+    {
+      "idx": 45,
+      "subject": "abstract_algebra",
+      "gt": "C",
+      "pred": "C",
+      "ok": true,
+      "dt": 6.19,
+      "scores": {
+        "A": 18.5,
+        "B": 18.875,
+        "C": 19.0,
+        "D": 18.25
+      }
+    },
+    {
+      "idx": 46,
+      "subject": "abstract_algebra",
+      "gt": "B",
+      "pred": "C",
+      "ok": false,
+      "dt": 4.82,
+      "scores": {
+        "A": 18.5,
+        "B": 18.875,
+        "C": 19.0,
+        "D": 18.375
+      }
+    },
+    {
+      "idx": 47,
+      "subject": "abstract_algebra",
+      "gt": "B",
+      "pred": "C",
+      "ok": false,
+      "dt": 4.47,
+      "scores": {
+        "A": 19.0,
+        "B": 19.25,
+        "C": 19.5,
+        "D": 19.25
+      }
+    },
+    {
+      "idx": 48,
+      "subject": "abstract_algebra",
+      "gt": "C",
+      "pred": "B",
+      "ok": false,
+      "dt": 4.99,
+      "scores": {
+        "A": 18.625,
+        "B": 19.25,
+        "C": 19.125,
+        "D": 18.375
+      }
+    },
+    {
+      "idx": 49,
+      "subject": "abstract_algebra",
+      "gt": "B",
+      "pred": "C",
+      "ok": false,
+      "dt": 4.36,
+      "scores": {
+        "A": 19.0,
+        "B": 19.25,
+        "C": 19.5,
+        "D": 19.0
+      }
+    },
+    {
+      "idx": 50,
+      "subject": "abstract_algebra",
+      "gt": "D",
+      "pred": "B",
+      "ok": false,
+      "dt": 5.43,
+      "scores": {
+        "A": 18.5,
+        "B": 18.875,
+        "C": 18.875,
+        "D": 18.5
+      }
+    },
+    {
+      "idx": 51,
+      "subject": "abstract_algebra",
+      "gt": "B",
+      "pred": "C",
+      "ok": false,
+      "dt": 7.29,
+      "scores": {
+        "A": 19.125,
+        "B": 19.375,
+        "C": 19.625,
+        "D": 19.25
+      }
+    },
+    {
+      "idx": 52,
+      "subject": "abstract_algebra",
+      "gt": "A",
+      "pred": "A",
+      "ok": true,
+      "dt": 4.66,
+      "scores": {
+        "A": 19.875,
+        "B": 19.875,
+        "C": 19.75,
+        "D": 19.125
+      }
+    },
+    {
+      "idx": 53,
+      "subject": "abstract_algebra",
+      "gt": "C",
+      "pred": "B",
+      "ok": false,
+      "dt": 5.03,
+      "scores": {
+        "A": 18.75,
+        "B": 19.0,
+        "C": 19.0,
+        "D": 18.25
+      }
+    },
+    {
+      "idx": 54,
+      "subject": "abstract_algebra",
+      "gt": "B",
+      "pred": "B",
+      "ok": true,
+      "dt": 4.89,
+      "scores": {
+        "A": 19.375,
+        "B": 19.875,
+        "C": 19.5,
+        "D": 18.75
+      }
+    },
+    {
+      "idx": 55,
+      "subject": "abstract_algebra",
+      "gt": "A",
+      "pred": "C",
+      "ok": false,
+      "dt": 4.63,
+      "scores": {
+        "A": 18.75,
+        "B": 19.0,
+        "C": 19.125,
+        "D": 18.5
+      }
+    },
+    {
+      "idx": 56,
+      "subject": "abstract_algebra",
+      "gt": "D",
+      "pred": "B",
+      "ok": false,
+      "dt": 4.71,
+      "scores": {
+        "A": 18.625,
+        "B": 19.0,
+        "C": 18.875,
+        "D": 18.25
+      }
+    },
+    {
+      "idx": 57,
+      "subject": "abstract_algebra",
+      "gt": "B",
+      "pred": "B",
+      "ok": true,
+      "dt": 4.24,
+      "scores": {
+        "A": 19.625,
+        "B": 19.875,
+        "C": 19.875,
+        "D": 19.375
+      }
+    },
+    {
+      "idx": 58,
+      "subject": "abstract_algebra",
+      "gt": "A",
+      "pred": "C",
+      "ok": false,
+      "dt": 4.69,
+      "scores": {
+        "A": 18.625,
+        "B": 18.875,
+        "C": 19.0,
+        "D": 18.5
+      }
+    },
+    {
+      "idx": 59,
+      "subject": "abstract_algebra",
+      "gt": "A",
+      "pred": "B",
+      "ok": false,
+      "dt": 5.01,
+      "scores": {
+        "A": 18.5,
+        "B": 19.0,
+        "C": 19.0,
+        "D": 18.5
+      }
+    },
+    {
+      "idx": 60,
+      "subject": "abstract_algebra",
+      "gt": "D",
+      "pred": "B",
+      "ok": false,
+      "dt": 5.35,
+      "scores": {
+        "A": 18.75,
+        "B": 19.125,
+        "C": 19.125,
+        "D": 18.5
+      }
+    },
+    {
+      "idx": 61,
+      "subject": "abstract_algebra",
+      "gt": "D",
+      "pred": "B",
+      "ok": false,
+      "dt": 6.55,
+      "scores": {
+        "A": 18.5,
+        "B": 18.875,
+        "C": 18.875,
+        "D": 18.125
+      }
+    },
+    {
+      "idx": 62,
+      "subject": "abstract_algebra",
+      "gt": "C",
+      "pred": "C",
+      "ok": true,
+      "dt": 6.14,
+      "scores": {
+        "A": 18.875,
+        "B": 19.125,
+        "C": 19.25,
+        "D": 18.625
+      }
+    },
+    {
+      "idx": 63,
+      "subject": "abstract_algebra",
+      "gt": "B",
+      "pred": "B",
+      "ok": true,
+      "dt": 4.77,
+      "scores": {
+        "A": 18.5,
+        "B": 18.875,
+        "C": 18.75,
+        "D": 18.5
+      }
+    },
+    {
+      "idx": 64,
+      "subject": "abstract_algebra",
+      "gt": "B",
+      "pred": "B",
+      "ok": true,
+      "dt": 4.37,
+      "scores": {
+        "A": 19.375,
+        "B": 19.75,
+        "C": 19.375,
+        "D": 18.625
+      }
+    },
+    {
+      "idx": 65,
+      "subject": "abstract_algebra",
+      "gt": "C",
+      "pred": "B",
+      "ok": false,
+      "dt": 4.53,
+      "scores": {
+        "A": 18.75,
+        "B": 19.125,
+        "C": 19.0,
+        "D": 18.375
+      }
+    },
+    {
+      "idx": 66,
+      "subject": "abstract_algebra",
+      "gt": "D",
+      "pred": "B",
+      "ok": false,
+      "dt": 5.0,
+      "scores": {
+        "A": 18.5,
+        "B": 19.25,
+        "C": 19.25,
+        "D": 18.625
+      }
+    },
+    {
+      "idx": 67,
+      "subject": "abstract_algebra",
+      "gt": "C",
+      "pred": "A",
+      "ok": false,
+      "dt": 4.73,
+      "scores": {
+        "A": 19.125,
+        "B": 19.0,
+        "C": 19.0,
+        "D": 19.0
+      }
+    },
+    {
+      "idx": 68,
+      "subject": "abstract_algebra",
+      "gt": "A",
+      "pred": "B",
+      "ok": false,
+      "dt": 5.03,
+      "scores": {
+        "A": 19.75,
+        "B": 20.0,
+        "C": 20.0,
+        "D": 19.375
+      }
+    },
+    {
+      "idx": 69,
+      "subject": "abstract_algebra",
+      "gt": "A",
+      "pred": "C",
+      "ok": false,
+      "dt": 4.85,
+      "scores": {
+        "A": 18.5,
+        "B": 18.875,
+        "C": 19.125,
+        "D": 18.5
+      }
+    },
+    {
+      "idx": 70,
+      "subject": "abstract_algebra",
+      "gt": "D",
+      "pred": "C",
+      "ok": false,
+      "dt": 4.42,
+      "scores": {
+        "A": 18.875,
+        "B": 19.125,
+        "C": 19.375,
+        "D": 19.0
+      }
+    },
+    {
+      "idx": 71,
+      "subject": "abstract_algebra",
+      "gt": "C",
+      "pred": "B",
+      "ok": false,
+      "dt": 4.31,
+      "scores": {
+        "A": 19.0,
+        "B": 19.375,
+        "C": 19.375,
+        "D": 18.625
+      }
+    },
+    {
+      "idx": 72,
+      "subject": "abstract_algebra",
+      "gt": "D",
+      "pred": "C",
+      "ok": false,
+      "dt": 4.38,
+      "scores": {
+        "A": 20.0,
+        "B": 20.125,
+        "C": 20.375,
+        "D": 19.875
+      }
+    },
+    {
+      "idx": 73,
+      "subject": "abstract_algebra",
+      "gt": "B",
+      "pred": "C",
+      "ok": false,
+      "dt": 4.25,
+      "scores": {
+        "A": 19.125,
+        "B": 19.375,
+        "C": 19.5,
+        "D": 18.875
+      }
+    },
+    {
+      "idx": 74,
+      "subject": "abstract_algebra",
+      "gt": "D",
+      "pred": "C",
+      "ok": false,
+      "dt": 5.0,
+      "scores": {
+        "A": 18.5,
+        "B": 18.875,
+        "C": 19.0,
+        "D": 18.375
+      }
+    },
+    {
+      "idx": 75,
+      "subject": "abstract_algebra",
+      "gt": "B",
+      "pred": "B",
+      "ok": true,
+      "dt": 4.61,
+      "scores": {
+        "A": 18.25,
+        "B": 18.625,
+        "C": 18.625,
+        "D": 17.875
+      }
+    },
+    {
+      "idx": 76,
+      "subject": "abstract_algebra",
+      "gt": "C",
+      "pred": "B",
+      "ok": false,
+      "dt": 4.83,
+      "scores": {
+        "A": 18.5,
+        "B": 18.875,
+        "C": 18.75,
+        "D": 18.125
+      }
+    },
+    {
+      "idx": 77,
+      "subject": "abstract_algebra",
+      "gt": "A",
+      "pred": "B",
+      "ok": false,
+      "dt": 4.35,
+      "scores": {
+        "A": 19.125,
+        "B": 19.5,
+        "C": 19.375,
+        "D": 18.75
+      }
+    },
+    {
+      "idx": 78,
+      "subject": "abstract_algebra",
+      "gt": "D",
+      "pred": "B",
+      "ok": false,
+      "dt": 5.05,
+      "scores": {
+        "A": 18.5,
+        "B": 18.875,
+        "C": 18.875,
+        "D": 18.375
+      }
+    },
+    {
+      "idx": 79,
+      "subject": "abstract_algebra",
+      "gt": "C",
+      "pred": "B",
+      "ok": false,
+      "dt": 5.12,
+      "scores": {
+        "A": 18.5,
+        "B": 18.875,
+        "C": 18.875,
+        "D": 18.25
+      }
+    },
+    {
+      "idx": 80,
+      "subject": "abstract_algebra",
+      "gt": "B",
+      "pred": "B",
+      "ok": true,
+      "dt": 4.56,
+      "scores": {
+        "A": 18.5,
+        "B": 18.875,
+        "C": 18.875,
+        "D": 18.25
+      }
+    },
+    {
+      "idx": 81,
+      "subject": "abstract_algebra",
+      "gt": "D",
+      "pred": "C",
+      "ok": false,
+      "dt": 4.69,
+      "scores": {
+        "A": 18.75,
+        "B": 19.125,
+        "C": 19.25,
+        "D": 18.75
+      }
+    },
+    {
+      "idx": 82,
+      "subject": "abstract_algebra",
+      "gt": "A",
+      "pred": "B",
+      "ok": false,
+      "dt": 4.76,
+      "scores": {
+        "A": 18.75,
+        "B": 19.25,
+        "C": 19.125,
+        "D": 18.5
+      }
+    },
+    {
+      "idx": 83,
+      "subject": "abstract_algebra",
+      "gt": "C",
+      "pred": "B",
+      "ok": false,
+      "dt": 5.68,
+      "scores": {
+        "A": 18.625,
+        "B": 19.25,
+        "C": 19.125,
+        "D": 18.375
+      }
+    },
+    {
+      "idx": 84,
+      "subject": "abstract_algebra",
+      "gt": "D",
+      "pred": "B",
+      "ok": false,
+      "dt": 5.66,
+      "scores": {
+        "A": 18.375,
+        "B": 19.0,
+        "C": 18.875,
+        "D": 18.25
+      }
+    },
+    {
+      "idx": 85,
+      "subject": "abstract_algebra",
+      "gt": "C",
+      "pred": "C",
+      "ok": true,
+      "dt": 4.8,
+      "scores": {
+        "A": 18.5,
+        "B": 18.75,
+        "C": 18.875,
+        "D": 18.25
+      }
+    },
+    {
+      "idx": 86,
+      "subject": "abstract_algebra",
+      "gt": "A",
+      "pred": "B",
+      "ok": false,
+      "dt": 4.93,
+      "scores": {
+        "A": 18.25,
+        "B": 18.75,
+        "C": 18.625,
+        "D": 18.0
+      }
+    },
+    {
+      "idx": 87,
+      "subject": "abstract_algebra",
+      "gt": "A",
+      "pred": "B",
+      "ok": false,
+      "dt": 4.67,
+      "scores": {
+        "A": 19.125,
+        "B": 19.5,
+        "C": 19.125,
+        "D": 18.625
+      }
+    },
+    {
+      "idx": 88,
+      "subject": "abstract_algebra",
+      "gt": "A",
+      "pred": "B",
+      "ok": false,
+      "dt": 4.29,
+      "scores": {
+        "A": 19.5,
+        "B": 19.875,
+        "C": 19.875,
+        "D": 19.125
+      }
+    },
+    {
+      "idx": 89,
+      "subject": "abstract_algebra",
+      "gt": "C",
+      "pred": "B",
+      "ok": false,
+      "dt": 4.63,
+      "scores": {
+        "A": 18.625,
+        "B": 19.0,
+        "C": 18.875,
+        "D": 18.25
+      }
+    },
+    {
+      "idx": 90,
+      "subject": "abstract_algebra",
+      "gt": "D",
+      "pred": "B",
+      "ok": false,
+      "dt": 4.86,
+      "scores": {
+        "A": 18.75,
+        "B": 19.25,
+        "C": 19.125,
+        "D": 18.25
+      }
+    },
+    {
+      "idx": 91,
+      "subject": "abstract_algebra",
+      "gt": "B",
+      "pred": "B",
+      "ok": true,
+      "dt": 4.39,
+      "scores": {
+        "A": 19.5,
+        "B": 19.625,
+        "C": 19.625,
+        "D": 19.25
+      }
+    },
+    {
+      "idx": 92,
+      "subject": "abstract_algebra",
+      "gt": "B",
+      "pred": "C",
+      "ok": false,
+      "dt": 4.83,
+      "scores": {
+        "A": 18.375,
+        "B": 18.5,
+        "C": 18.625,
+        "D": 18.5
+      }
+    },
+    {
+      "idx": 93,
+      "subject": "abstract_algebra",
+      "gt": "A",
+      "pred": "C",
+      "ok": false,
+      "dt": 4.23,
+      "scores": {
+        "A": 18.75,
+        "B": 19.375,
+        "C": 19.625,
+        "D": 19.25
+      }
+    },
+    {
+      "idx": 94,
+      "subject": "abstract_algebra",
+      "gt": "D",
+      "pred": "B",
+      "ok": false,
+      "dt": 4.66,
+      "scores": {
+        "A": 18.625,
+        "B": 18.875,
+        "C": 18.875,
+        "D": 18.125
+      }
+    },
+    {
+      "idx": 95,
+      "subject": "abstract_algebra",
+      "gt": "C",
+      "pred": "B",
+      "ok": false,
+      "dt": 5.71,
+      "scores": {
+        "A": 18.375,
+        "B": 18.875,
+        "C": 18.875,
+        "D": 18.25
+      }
+    },
+    {
+      "idx": 96,
+      "subject": "abstract_algebra",
+      "gt": "B",
+      "pred": "B",
+      "ok": true,
+      "dt": 4.46,
+      "scores": {
+        "A": 19.125,
+        "B": 19.25,
+        "C": 19.125,
+        "D": 18.875
+      }
+    },
+    {
+      "idx": 97,
+      "subject": "abstract_algebra",
+      "gt": "C",
+      "pred": "B",
+      "ok": false,
+      "dt": 4.32,
+      "scores": {
+        "A": 19.5,
+        "B": 20.0,
+        "C": 19.875,
+        "D": 19.25
+      }
+    },
+    {
+      "idx": 98,
+      "subject": "abstract_algebra",
+      "gt": "C",
+      "pred": "B",
+      "ok": false,
+      "dt": 4.32,
+      "scores": {
+        "A": 18.875,
+        "B": 19.375,
+        "C": 19.25,
+        "D": 18.625
+      }
+    },
+    {
+      "idx": 99,
+      "subject": "abstract_algebra",
+      "gt": "C",
+      "pred": "B",
+      "ok": false,
+      "dt": 4.63,
+      "scores": {
+        "A": 18.625,
+        "B": 19.125,
+        "C": 19.125,
+        "D": 18.5
+      }
+    }
+  ]
+}

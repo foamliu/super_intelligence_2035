@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-20 08:0x · r476 · 08:00 时窗）**：作者 **1549** 人（编号最大 **1549**，本轮 **+11**：#1023 WiscKey → **Lanyue Lu**（论文时 University of Wisconsin–Madison；只建档）· **Thanumalayan Sankaranarayana Pillai**（论文时 UW–Madison；只建档）· **Andrea C. Arpaci-Dusseau**（UW–Madison；主页 `https://pages.cs.wisc.edu/~dusseau/` `200` / 5,089 B 无明文邮箱 ⇒ 只建档）· **Remzi H. Arpaci-Dusseau**（UW–Madison；主页 `https://pages.cs.wisc.edu/~remzi/` `200` / 4,505 B 明文 `remzi@cs.wisc.edu` ⇒ **A 级**；未发信：无 xianlun 中文版）· **Hariharan Gopalakrishnan**（TOS 2017 期刊版第三作者；只建档） / #1024 Cuckoo Filter → **Bin Fan**（论文时 CMU；CMU 个人页本轮 `000`、PDF 2014 旧地址不采用 ⇒ 只建档）· **Michael Kaminsky**（论文时 Intel Labs；只建档）· **Michael D. Mitzenmacher**（Harvard University；主页 `https://www.eecs.harvard.edu/~michaelm/` `200` / 7,081 B 去混淆明文 `michaelm at eecs dot harvard dot edu` + PDF 首页明文 ⇒ **A 级**；未发信：无 xianlun 中文版）；既有 **#1201 David G. Andersen** 增补 #1024 / #1025 Stochastic Parrots → **Emily M. Bender**（University of Washington；主页 `https://faculty.washington.edu/ebender/` `200` / 23,450 B 无个人明文邮箱 ⇒ 只建档）· **Angelina McMillan-Major**（论文时 UW；只建档）· **Shmargaret Shmitchell**（论文署名，机构 The Aether；只建档）；既有 **#1524 Timnit Gebru** 增补 #1025；X 已核验 **252**（+0））· 已发信 **410**（本轮 **+0**；守 §4.5：下一候选 `2612.29384` 未译传；今日 **1/36**）· 实质回信 **22 封 / 21 人 ≈5.37%** · 婉拒 **4** · 自动 **1** · 退信 **27** · 无应答(>14d) **32** · 未到期 **324**（IMAP 只读 INBOX 118，无增）
 > **当前计数（2026-12-20 07:2x · r475 · 07:00 时窗）**：作者 **1538** 人（编号最大 **1538**，本轮 **+18**：#1020 Eyeriss → **Yu-Hsin Chen**（论文时 MIT EECS；无 A 级明文现行页 ⇒ 只建档）· **Joel Emer**（现 MIT CSAIL / 论文时兼 NVIDIA Research；`https://www.csail.mit.edu/person/joel-emer` `200` 明文 `emer@csail.mit.edu` ⇒ **A 级**；未发信：无 xianlun 中文版）· **Vivienne Sze**（MIT EECS；`https://www.eecs.mit.edu/people/vivienne-sze/` `200` 明文 `sze@mit.edu` ⇒ **A 级**；未发信） / #1021 Datasheets for Datasets → **Timnit Gebru**（现 DAIR Institute / 论文时 Black in AI `arXiv v8`、CACM 记 DAIR；无个人 A 级明文页 ⇒ 只建档）· **Jamie Morgenstern**（论文时 University of Washington；只建档）· **Briana Vecchione**（论文时 Cornell；只建档）· **Jennifer Wortman Vaughan**（论文时 Microsoft Research；只建档）· **Hanna Wallach**（论文时 Microsoft Research；只建档）· **Hal Daumé III**（论文时 Microsoft Research / University of Maryland；只建档）· **Kate Crawford**（论文时 Microsoft Research / CACM 记 USC Annenberg；主页仅通用 info/press 邮箱 ⇒ 只建档）/ #1022 Model Cards → **Margaret Mitchell**（论文时 Google；只建档）· **Simone Wu** · **Andrew Zaldivar** · **Parker Barnes** · **Lucy Vasserman** · **Ben Hutchinson** · **Elena Spitzer** · **Inioluwa Deborah Raji**（论文时 University of Toronto；只建档）；既有 **Timnit Gebru** 已由 #1021 建檔并增补 #1022；X 已核验 **252**（+0））· 已发信 **410**（本轮 **+0**；守 §4.5：下一候选 `2612.29384` 未译传；今日 **1/36**）· 实质回信 **22 封 / 21 人 ≈5.37%** · 婉拒 **4** · 自动 **1** · 退信 **27** · 无应答(>14d) **32** · 未到期 **324**（IMAP 只读 INBOX 118，无增）
 > **当前计数（2026-12-20 06:0x · r474 · 06:00 时窗）**：作者 **1520** 人（编号最大 **1520**，本轮 **+9**：#1017 POMDP → **Leslie Pack Kaelbling**（MIT CSAIL；`https://people.csail.mit.edu/lpk/` `200` 明文 `lpk@csail.mit.edu` ⇒ **A 级**；未发信：无 xianlun 中文版）· **Michael L. Littman**（现 Brown University；`https://www.littmania.com/` `200` 明文 `mlittman@cs.brown.edu` ⇒ **A 级**；未发信）· **Anthony R. Cassandra**（论文时 MCC；无 A 级明文现行页 ⇒ 只建档）；#1018 TD(λ) → 既有 **#26 Richard S. Sutton** 增补代表作，不重复建档；#1019 Register Allocation via Coloring → **Gregory J. Chaitin / Marc A. Auslander / Ashok K. Chandra / John Cocke / Martin E. Hopkins / Peter W. Markstein**（6；论文时 IBM T. J. Watson Research Center；只建档；Cocke 已故只留史））；X 已核验 **252**（+0）· 已发信 **410**（本轮 **+0**：守 §4.5，下一候选 `2612.29384` 未译传；今日 1/36）· 实质回信 **22 封 / 21 位作者**（22/410 ≈ **5.37%**；🆕 IMAP 只读 INBOX **118** ⇒ +1 实质〔Sökel #407 / #2612.27703〕）· 婉拒 **4** · 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **324** ⇒ 22+4+1+27+32+324 = **410** ✔；回复合计 **26 封 / 24 人 ≈6.34%**（26/410）。
 > **当前计数（2026-12-20 04:0x · r473 · 04:00 时窗）**：作者 **1511** 人（编号最大 **1511**，本轮 **+14**：#1014 Chisel → **Jonathan Bachrach / Huy Vo / Brian Richards / Yunsup Lee / Andrew Waterman / Rimas Avižienis / John Wawrzynek / Krste Asanović**（8；UC Berkeley EECS；PDF 首页分组明文 `@eecs.berkeley.edu` ⇒ **A 级**；未发信：无 xianlun 中文版）· #1015 BMC → **Armin Biere / Alessandro Cimatti / Ofer Strichman / Yunshan Zhu**（4；只建档；既有 **#794 Edmund M. Clarke** 增补 #1015）· #1016 EvalPlus → **Jiawei Liu**（`jiawei6@illinois.edu` A 级 PDF 明文）/ **Yuyao Wang**（`yuyao6@outlook.com` A 级 PDF 明文）（既有 **#243 Lingming Zhang** / **#244 Chunqiu Steven Xia** 增补 #1016））；X 已核验 **252**（+0）· 已发信 **410**（本轮 **+0**；今日 1/36 含 r472 #412 Liang You）· 实质回信 **21 封 / 20 位作者**（21/410 ≈ **5.12%**；IMAP 只读 INBOX **117** ⇒ 0 新）· 婉拒 **4** · 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **325** ⇒ 21+4+1+27+32+325 = **410** ✔；回复合计 **25 封 / 23 人 ≈6.10%**（25/410）。
@@ -16251,7 +16252,7 @@
 |:--|:--|
 | 姓名 | David G. Andersen（`语言=英文(判据=英语姓名族属 + 美国机构 Carnegie Mellon University；2026-12-17 已发信)`） |
 | 机构 | **Carnegie Mellon University**（Computer Science；官方页 `https://www.cs.cmu.edu/~dga/` `200` / 13,221 B，2026-12-17 核验） |
-| 代表论文 | Scaling Distributed Machine Learning with the Parameter Server（**#931**，OSDI '14 pp. 583–598，2014，二作） |
+| 代表论文 | Scaling Distributed Machine Learning with the Parameter Server（**#931**，OSDI '14 pp. 583–598，2014，二作）；Cuckoo Filter: Practically Better Than Bloom（**#1024**，CoNEXT '14 pp.75–88，二作） |
 | 邮箱 | **`dga@cs.cmu.edu`**（**A 级**：CMU 官方页 <https://www.cs.cmu.edu/~dga/> `200` / 13,221 B 页内 `Email: dga@cs.cmu.edu` 明文；页内另提 `dave.andersen at gmail.com`，以官方 CMU 地址为准，2026-12-17 核验） |
 | 主页 | <https://www.cs.cmu.edu/~dga/>（`200` / 13,221 B） |
 | X 账号 | 未找到 X（主页外链 Bluesky `daveandersen.bsky.social`，未读到 X 外链 ⇒ 不猜） |
@@ -20452,7 +20453,7 @@
 |:--|:--|
 | 姓名 | Timnit Gebru（`语言=英文(判据=英文姓名族属 + 美国机构；未发信)`） |
 | 机构 | DAIR Institute（现，Founder / Executive Director；CACM 记 DAIR Institute）· 论文时 arXiv v8 记 Black in AI；Model Cards 论文时 Google（PDF 首页） |
-| 代表论文 | Datasheets for Datasets（**#1021**，CACM 64(12):86–92，2021，一作）；Model Cards for Model Reporting（**#1022**，FAT* '19 pp.220–229，九作） |
+| 代表论文 | Datasheets for Datasets（**#1021**，CACM 64(12):86–92，2021，一作）；Model Cards for Model Reporting（**#1022**，FAT* '19 pp.220–229，九作）；On the Dangers of Stochastic Parrots（**#1025**，FAccT '21 pp.610–623，二作） |
 | 邮箱 | 未找到个人 A 级明文现行页（DAIR 站点仅通用 `contact@dair-institute.org` / `media@dair-institute.org`，非个人）⇒ 只建档 |
 | 主页 | <https://www.dair-institute.org/>（`200`；机构页） |
 | X 账号 | 未找到 X（不猜） |
@@ -20640,3 +20641,146 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**模型卡 / 公平性评测** → serves **harness / vision / data**；未发信：无 A 级明文现行邮箱 + 无 xianlun 中文版。 |
+
+### 1539. Lanyue Lu（待跟踪（只建档）· WiscKey 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Lanyue Lu（`语言=英文/中文(判据=拼音姓名族属 + 美国机构 University of Wisconsin–Madison；未发信)`） |
+| 机构 | 论文时 University of Wisconsin–Madison（PDF 首页 / Crossref） |
+| 代表论文 | WiscKey: Separating Keys from Values in SSD-Conscious Storage（**#1023**，FAST '16 pp.133–148 一作 + ACM TOS 13(1):1–28 一作） |
+| 邮箱 | 未找到 A 级明文现行页（PDF 旧地址不采用）⇒ 只建档 |
+| 主页 | 未找到可访问现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**SSD 感知 KV 存储 / 键值分离** → serves **storage / data / zhulong**；未发信：无 A 级明文现行邮箱 + 无 xianlun 中文版。 |
+
+### 1540. Thanumalayan Sankaranarayana Pillai（待跟踪（只建档）· WiscKey 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Thanumalayan Sankaranarayana Pillai（`语言=英文(判据=印度姓名族属 + 美国机构 University of Wisconsin–Madison；未发信)`） |
+| 机构 | 论文时 University of Wisconsin–Madison（PDF 首页 / Crossref） |
+| 代表论文 | WiscKey: Separating Keys from Values in SSD-Conscious Storage（**#1023**，FAST '16 pp.133–148 二作 + ACM TOS 13(1):1–28 二作） |
+| 邮箱 | 未找到 A 级明文现行页（PDF 旧地址不采用）⇒ 只建档 |
+| 主页 | 未找到可访问现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**SSD 感知存储 / LSM-tree** → serves **storage / data / zhulong**；未发信：无 A 级明文现行邮箱 + 无 xianlun 中文版。 |
+
+### 1541. Andrea C. Arpaci-Dusseau（待跟踪（只建档）· WiscKey 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Andrea C. Arpaci-Dusseau（`语言=英文(判据=英文姓名族属 + 美国机构 University of Wisconsin–Madison；未发信)`） |
+| 机构 | University of Wisconsin–Madison（Computer Sciences；主页 `https://pages.cs.wisc.edu/~dusseau/` `200` / 5,089 B，2026-12-20 核） |
+| 代表论文 | WiscKey: Separating Keys from Values in SSD-Conscious Storage（**#1023**，FAST '16 pp.133–148 三作 / ACM TOS 13(1):1–28 四作） |
+| 邮箱 | 主页无个人明文邮箱 ⇒ 只建档（不猜） |
+| 主页 | <https://pages.cs.wisc.edu/~dusseau/>（`200` / 5,089 B） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**存储系统 / 文件系统 / SSD** → serves **storage / data / zhulong**；未发信：无 A 级明文现行邮箱 + 无 xianlun 中文版。 |
+
+### 1542. Remzi H. Arpaci-Dusseau（待跟踪（A 级邮箱；未发信）· WiscKey 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Remzi H. Arpaci-Dusseau（`语言=英文(判据=英文姓名族属 + 美国机构 University of Wisconsin–Madison；未发信)`） |
+| 机构 | University of Wisconsin–Madison（Computer Sciences；主页 `https://pages.cs.wisc.edu/~remzi/` `200` / 4,505 B，2026-12-20 核） |
+| 代表论文 | WiscKey: Separating Keys from Values in SSD-Conscious Storage（**#1023**，FAST '16 pp.133–148 四作 / ACM TOS 13(1):1–28 五作） |
+| 邮箱 | **`remzi@cs.wisc.edu`**（**A 级**：本人主页 <https://pages.cs.wisc.edu/~remzi/> `200` / 4,505 B 页内明文，2026-12-20 核） |
+| 主页 | <https://pages.cs.wisc.edu/~remzi/>（`200` / 4,505 B） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（A 级邮箱；未发信）** |
+| 备注 | 价值点：**存储系统 / 文件系统 / SSD / LSM-tree** → serves **storage / data / zhulong**；未发信：无 xianlun 中文版。 |
+
+### 1543. Hariharan Gopalakrishnan（待跟踪（只建档）· WiscKey TOS 期刊版三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hariharan Gopalakrishnan（`语言=英文(判据=印度姓名族属 + 美国机构 University of Wisconsin–Madison；未发信)`） |
+| 机构 | 论文时 University of Wisconsin–Madison（Crossref 2017） |
+| 代表论文 | WiscKey: Separating Keys from Values in SSD-Conscious Storage（**#1023**，ACM TOS 13(1):1–28，2017，三作；FAST '16 版未列） |
+| 邮箱 | 未找到 A 级明文现行页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**SSD 感知存储 / LSM-tree** → serves **storage / data**；未发信：无 A 级明文现行邮箱 + 无 xianlun 中文版。 |
+
+### 1544. Bin Fan（待跟踪（只建档）· Cuckoo Filter 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Bin Fan（`语言=英文/中文(判据=拼音姓名族属 + 美国机构 Carnegie Mellon University；未发信)`） |
+| 机构 | 论文时 Carnegie Mellon University（PDF 首页 / Crossref） |
+| 代表论文 | Cuckoo Filter: Practically Better Than Bloom（**#1024**，CoNEXT '14 pp.75–88，一作） |
+| 邮箱 | 未找到 A 级明文现行页（CMU 个人页本轮 `000`；PDF 2014 旧地址不采用）⇒ 只建档 |
+| 主页 | 未找到可访问现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**概率数据结构 / 近似成员测试 / 去重** → serves **data / harness / storage / zhulong**；未发信：无 A 级明文现行邮箱 + 无 xianlun 中文版。 |
+
+### 1545. Michael Kaminsky（待跟踪（只建档）· Cuckoo Filter 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Michael Kaminsky（`语言=英文(判据=英文姓名族属 + 美国机构 Intel Labs；未发信)`） |
+| 机构 | 论文时 Intel Labs（PDF 首页 / Crossref） |
+| 代表论文 | Cuckoo Filter: Practically Better Than Bloom（**#1024**，CoNEXT '14 pp.75–88，三作） |
+| 邮箱 | 未找到 A 级明文现行页（PDF 旧地址不采用）⇒ 只建档 |
+| 主页 | 未找到可访问现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**概率数据结构 / 网络与存储系统** → serves **data / storage / harness**；未发信：无 A 级明文现行邮箱 + 无 xianlun 中文版。 |
+
+### 1546. Michael D. Mitzenmacher（待跟踪（A 级邮箱；未发信）· Cuckoo Filter 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Michael D. Mitzenmacher（`语言=英文(判据=英文姓名族属 + 美国机构 Harvard University；未发信)`） |
+| 机构 | Harvard University（论文时 PDF 首页 / Crossref；主页 `https://www.eecs.harvard.edu/~michaelm/` `200` / 7,081 B，2026-12-20 核） |
+| 代表论文 | Cuckoo Filter: Practically Better Than Bloom（**#1024**，CoNEXT '14 pp.75–88，四作） |
+| 邮箱 | **`michaelm@eecs.harvard.edu`**（**A 级**：本人主页 `200` / 7,081 B 去混淆明文 `michaelm at eecs dot harvard dot edu` + PDF 首页明文，2026-12-20 核） |
+| 主页 | <https://www.eecs.harvard.edu/~michaelm/>（`200` / 7,081 B） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（A 级邮箱；未发信）** |
+| 备注 | 价值点：**概率数据结构 / 算法 / 去重** → serves **data / harness / storage**；未发信：无 xianlun 中文版。 |
+
+### 1547. Emily M. Bender（待跟踪（只建档）· Stochastic Parrots 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Emily M. Bender（`语言=英文(判据=英文姓名族属 + 美国机构 University of Washington；未发信)`） |
+| 机构 | University of Washington（Linguistics；主页 `https://faculty.washington.edu/ebender/` `200` / 23,450 B，2026-12-20 核） |
+| 代表论文 | On the Dangers of Stochastic Parrots: Can Language Models Be Too Big?（**#1025**，FAccT '21 pp.610–623，一作） |
+| 邮箱 | 主页无个人明文邮箱（仅 Mastodon 等外链）⇒ 只建档 |
+| 主页 | <https://faculty.washington.edu/ebender/>（`200` / 23,450 B） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**语言模型风险 / 数据策展与文档化** → serves **data / pretrain / harness**；未发信：无 A 级明文现行邮箱 + 无 xianlun 中文版。 |
+
+### 1548. Angelina McMillan-Major（待跟踪（只建档）· Stochastic Parrots 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Angelina McMillan-Major（`语言=英文(判据=英文姓名族属 + 美国机构 University of Washington；未发信)`） |
+| 机构 | 论文时 University of Washington（PDF / Crossref） |
+| 代表论文 | On the Dangers of Stochastic Parrots: Can Language Models Be Too Big?（**#1025**，FAccT '21 pp.610–623，三作） |
+| 邮箱 | 未找到 A 级明文现行页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**数据文档 / 语料治理** → serves **data / pretrain**；未发信：无 A 级明文现行邮箱 + 无 xianlun 中文版。 |
+
+### 1549. Shmargaret Shmitchell（待跟踪（只建档）· Stochastic Parrots 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Shmargaret Shmitchell（`语言=英文(判据=论文署名；未发信)`；论文作者名单署名，机构 The Aether） |
+| 机构 | 论文时 The Aether（PDF / Crossref） |
+| 代表论文 | On the Dangers of Stochastic Parrots: Can Language Models Be Too Big?（**#1025**，FAccT '21 pp.610–623，四作） |
+| 邮箱 | 未找到 A 级明文现行页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**数据策展 / 模型规模风险** → serves **data / pretrain**；按论文署名原样记录、不改写；未发信：无 A 级明文现行邮箱 + 无 xianlun 中文版。 |

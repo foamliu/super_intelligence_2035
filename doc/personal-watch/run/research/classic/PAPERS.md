@@ -9,6 +9,7 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
+**本轮快照（r476 · 2026-12-20 08:0x）**：累计 **1025** 条（**r476 · 2026-12-20 08:00 时窗 +3 → 1025**（承接 r475 的 #1020–#1022 = 1022；A 轨今日 5/5 已满 ⇒ 0 新收；B 轨补「WiscKey 键值分离与 SSD 感知 LSM-tree / Cuckoo Filter 可删除近似成员测试 / Stochastic Parrots 大模型风险与数据策展」三处真空白，条目级查重 0 命中）：WiscKey `10.1145/3033273`（FAST '16 pp.133–148 + ACM TOS 13(1):1–28；OA 345〔TOS W2594680891〕/ OA FAST 257 / CR 271 / S2 401 ⇒ <500 按本领域权威/方法论常青收；PDF USENIX 200 / 2,346,604 B / 17 页〔正文 133–148〕/ 12,202 词；storage/data/zhulong/designflow/harness）· Cuckoo Filter `10.1145/2674005.2674994`（CoNEXT '14 pp.75–88；OA 995 / CR 682 / S2 866；PDF Harvard 200 / 350,605 B / 13 页 / 10,680 词；data/harness/storage/designflow/zhulong）· Stochastic Parrots `10.1145/3442188.3445922`（FAccT '21 pp.610–623；OA 18032 / CR 7129 / S2 10348；PDF 未取〔ACM/UW 403〕，摘要据 OpenAlex；data/pretrain/vision/harness/designflow/zhulong）；查询日 2026-12-20，禁跨源比较。A 轨今日 5/5（r473 一次收满）。）
 **本轮快照（r475 · 2026-12-20 07:2x）**：累计 **1022** 条（**r475 · 2026-12-20 07:00 时窗 +3 → 1022**（承接 r474 的 #1017–#1019 = 1019；A 轨今日 5/5 已满 ⇒ 0 新收；B 轨补「Eyeriss 行固定数据流 / Datasheets for Datasets 数据集说明卡 / Model Cards 模型报告卡」三处真空白，条目级查重 0 命中）：Eyeriss `10.1109/ISCA.2016.40`（OpenAlex 928 / Crossref 488 / S2 429 未取得；ISCA 2016 pp.367–379；PDF MIT RLE 200 / 2,513,479 B / 13 页 / 10,906 词；designflow/zhulong/vision/posttrain/pretrain）· Datasheets `10.1145/3458723` + arXiv:1803.09010v8（OpenAlex 6727 / Crossref 2249 / S2 4505；CACM 64(12):86–92，2021；PDF arXiv 200 / 554,802 B / 18 页 / 8,420 词；data/harness/designflow/zhulong/vision/pretrain）· Model Cards `10.1145/3287560.3287596` + arXiv:1810.03993v2（OpenAlex 6165 / Crossref 2573 / S2 4028；FAT* '19 pp.220–229；PDF arXiv 200 / 995,470 B / 10 页 / 8,011 词；harness/vision/zhulong/data/designflow/posttrain/pretrain）；查询日 2026-12-20，禁跨源比较。A 轨今日 5/5（r473 一次收满）。）
 **本轮快照（r474 · 2026-12-20 06:0x）**：累计 **1019** 条（**r474 · 2026-12-20 06:00 时窗 +3 → 1019**（承接 r473 的 #1014–#1016 = 1016；A 轨今日 5/5 已满 ⇒ 0 新收；B 轨补「POMDP 规划与信念状态 / TD(λ) 时序差分预测 / 图着色寄存器分配」三处真空白，条目级查重 0 命中）：POMDP `10.1016/S0004-3702(98)00023-X`（OA `429` 未取得 / CR 2756 / S2 5951；Artificial Intelligence 101(1–2):99–134，1998；PDF MIT 作者页 200 / 36 页 / 16,978 词；harness/zhulong/posttrain/designflow/pretrain）· Sutton TD(λ) `10.1007/BF00115009`（OA `429` / CR 2252 / S2 DOI not found；Machine Learning 3(1):9–44，1988；PDF Springer 200 / 36 页 / 16,448 词；pretrain/posttrain/zhulong/harness）· Chaitin 寄存器着色 `10.1016/0096-0551(81)90048-5`（OA `429` / CR 438 / S2 843；Computer Languages 6(1):47–57，1981；按开创范式/本领域权威收；PDF 未取〔Elsevier paywall〕、贡献按标题/领域标准定义记述；designflow/zhulong/harness/data）；查询日 2026-12-20，禁跨源比较。A 轨今日 5/5（r473 一次收满）。）
 **本轮快照（r473 · 2026-12-20 04:0x）**：累计 **1016** 条（**r473 · 2026-12-20 04:00 时窗 +3 → 1016**（承接 r471 的 #1011–#1013 = 1013；r472 仅译传/草稿无 B 轨；B 轨补「Chisel 硬件构造语言 / 有界模型检查 BMC / EvalPlus 代码评测」三处真空白）：Chisel `10.1145/2228360.2228584`（OA 1198 / S2 1196 / CR 887；DAC 2012；PDF Berkeley 200/10 页/7,530 词，designflow/zhulong/harness）/ Bounded Model Checking `10.1016/S0065-2458(03)58003-2`（OA 1183 / S2 1308 / CR 467；Advances in Computers 58:117–148，2003；PDF 未取〔paywall〕，designflow/zhulong/harness）/ EvalPlus `10.52202/075280-0943` + arXiv 2305.01210v3（OA 3101 / CR 265 / S2 429；NeurIPS 2023；PDF arXiv 200/15 页/9,209 词，harness/designflow/zhulong/posttrain/data）；条目级查重 0；三源与 PDF 已核、未取得者如实标；查询日 2026-12-20，禁跨源比较。A 轨今日 5/5（r473 一次收满）。）
@@ -16590,3 +16591,48 @@
 | 与我们工作的关系 | **harness（主 · 评测报告加 intended use / out-of-scope / 分组指标 / evaluation protocol 四栏）/ vision（主 · 视觉模型按场景/域分组评测与使用边界）/ zhulong（主 · 模型版本与分项消融用 1–2 页模型卡记录）/ data（次 · 模型与数据卡配对）/ designflow（次 · 交付模型报告模板）/ posttrain（次 · 对齐与安全评测披露）/ pretrain（次 · 基座能力与限制声明）**。动作：① harness 每份评测报告固定输出「预期用途 / 不适用场景 / 分组指标 / 评测口径」四栏；② vision 视觉模型评估至少按场景/域分桶，缺人口属性时写 N/A 并说明不可推断、不猜测；③ zhulong 消融实验附 1–2 页模型卡（模型版本、配置、分项结果、已知失败模式），与 #1021 的 datasheet 配对使用。 |
 | 首次收录 | **2026-12-20**（r475 · 07:00） |
 | 核验状态 | 条目级查重 0（`Model Cards for Model Reporting` / `1810.03993` / `10.1145/3287560.3287596` 均 0 命中）；OpenAlex **`200`**（6165；W2897042519）+ Crossref **`200`**（2573；FAT* '19 pp.220–229；9 作者）+ Semantic Scholar **`200`**（4028）+ arXiv API **`200`**（9 作者、v2 2019-01-14）+ PDF arXiv **`200`** / 995,470 B / 10 页 / 8,011 词（model cards、disaggregated evaluation、两张示例卡已核）。 |
+
+## 1023. WiscKey: Separating Keys from Values in SSD-Conscious Storage（Lu 等 · 键值分离与 SSD 感知 LSM-tree）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | WiscKey: Separating Keys from Values in SSD-Conscious Storage |
+| 作者（前 3） | Lanyue Lu · Thanumalayan Sankaranarayana Pillai · Andrea C. Arpaci-Dusseau（FAST '16 4 位；+ Remzi H. Arpaci-Dusseau；TOS 2017 期刊版 5 位，+ Hariharan Gopalakrishnan；论文时均 **University of Wisconsin–Madison**〔PDF 首页 + Crossref〕） |
+| 年份 | **2016**（FAST '16，2016-02-22/25，Santa Clara CA；期刊版 **2017**〔ACM TOS 13(1)，2017-02-28〕） |
+| 会议 / 期刊 | **14th USENIX Conference on File and Storage Technologies (FAST '16)**, pp. **133–148**, 2016；扩展期刊版 **ACM Transactions on Storage, Vol. 13, Issue 1**, pp. **1–28**, 2017，DOI `10.1145/3033273` |
+| 被引数 | OpenAlex **345**（TOS 2017，W2594680891）/ OpenAlex FAST 2016 记录 **257** / Crossref **271**（TOS DOI）/ Semantic Scholar **401**（DOI 记录，venue 映到 FAST）（查询日 **2026-12-20**；禁跨源比较）— 三源均 <500 ⇒ **按「本领域权威 / 方法论常青」收**（SSD 感知 KV 存储与键值分离的标志性工作；已如实标 <500） |
+| arXiv / DOI | 无 arXiv ｜ DOI `10.1145/3033273`（TOS 2017）｜ PDF USENIX <https://www.usenix.org/system/files/conference/fast16/fast16-papers-lu.pdf>（`HTTP 200` / `application/pdf` / 2,346,604 B / `%PDF-` / `pdfinfo` 17 页〔1 页封面 + 正文 pp.133–148〕/ `pdftotext` 12,202 词） |
+| 一句话贡献 | 据 PDF（摘要、§1–§2 已核）：提出 **WiscKey**——SSD 感知的持久化 KV 存储，把 **key 与 value 分离**：只把 key 留在 LSM-tree 中排序、value 单独存放在日志中，从而**解耦「key 排序」与「value 垃圾回收」**以降低写放大；利用 SSD 内部并行性处理范围扫描/GC/崩溃一致性；微基准下加载数据库比 LevelDB **2.5×–111×** 快、随机查 **1.6×–14×** 快；6 个 YCSB 负载全部快于 LevelDB 与 RocksDB（并如实指出「小 value 随机写 + 大范围顺序查」时不如 LevelDB）。 |
+| 与我们工作的关系 | **storage（主 · LSM-tree / 键值分离 / SSD 写放大与 GC 成本口径）/ zhulong（主 · I/O 放大与成本核算、消融设计）/ data（主 · 去重/索引/语料存放的写放大与空间放大）/ designflow（次 · 存储/系统类题可执行判分：写放大/吞吐/延迟可复算）/ harness（次 · 评测负载 YCSB 式口径）**。动作：① 海量语料/评测 trace 落盘与去重报告 **write / read / space amplification** 三口径，并注明存储层级（SSD / page cache / DRAM）；② 存储与索引消融把 key/value 布局与 GC 策略作为分离变量，同负载对照 LevelDB/RocksDB 基线；③ 造存储类题固定负载集合（如 YCSB 6 类）与设备并发模型，判分分开正确性与放大代价。 |
+| 首次收录 | **2026-12-20**（r476 · 08:00） |
+| 核验状态 | 条目级查重 0（`WiscKey` / `10.1145/3033273` 均 0 命中）；OpenAlex **`200`**（345；W2594680891；TOS 2017；5 作者）+ OpenAlex 检索另见 FAST 2016 记录（257；4 作者）+ Crossref **`200`**（271；ACM TOS 13(1):1–28；DOI；5 作者）+ Semantic Scholar **`200`**（401；DOI；5 作者）+ PDF USENIX **`200`** / 2,346,604 B / 17 页（正文 16 页）/ 12,202 词（keys/values 分离、写放大、2.5×–111×、1.6×–14×、YCSB 6/6、反例已核）。 |
+
+## 1024. Cuckoo Filter: Practically Better Than Bloom（Fan 等 · 可删除近似成员测试）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Cuckoo Filter: Practically Better Than Bloom |
+| 作者（前 3） | Bin Fan · David G. Andersen · Michael Kaminsky（4 位；+ Michael D. Mitzenmacher；论文时 **Carnegie Mellon University** / **Intel Labs** / **Harvard University**〔PDF 首页 + Crossref〕） |
+| 年份 | **2014**（CoNEXT '14，2014-12-02/05，Sydney Australia） |
+| 会议 / 期刊 | **Proceedings of the 10th ACM International on Conference on emerging Networking Experiments and Technologies (CoNEXT '14)**, pp. **75–88**, 2014，DOI `10.1145/2674005.2674994` |
+| 被引数 | OpenAlex **995**（W1967373117）/ Crossref **682** / Semantic Scholar **866**（查询日 **2026-12-20**；禁跨源比较）— ≥500 |
+| arXiv / DOI | 无 arXiv ｜ DOI `10.1145/2674005.2674994` ｜ PDF Harvard <https://www.eecs.harvard.edu/~michaelm/postscripts/cuckoo-conext2014.pdf>（`HTTP 200` / `application/pdf` / 350,605 B / `%PDF-` / `pdfinfo` 13 页 / `pdftotext` 10,680 词） |
+| 一句话贡献 | 据 PDF（摘要、§1 已核）：提出 **cuckoo filter**——紧凑版 cuckoo hash 表，只为每个元素存**指纹（fingerprint）**；支持**动态插入与删除**、查得比 Bloom filter 更快（装载 95% 仍高热），在目标假阳性率 **<3%** 的许多实际应用中空间比空间优化 Bloom 更省，且在时间与空间上显著优于 counting Bloom / d-left counting Bloom / quotient filter 等支持删除的变体；同时如实指出渐近更差（最小指纹长度随表规模对数增长，大表 per-item 空间高于 Bloom）。 |
+| 与我们工作的关系 | **data（主 · 去重 / seen-set 的近似成员判定；Bloom 不能删，滚动更新评测集/语料重建需要可删结构）/ harness（主 · 评测集去重与版本回滚、负采样容器）/ storage（主 · 数据库/缓存/存储系统成员测试）/ designflow（次 · 大规模 case_id 去重与配额统计）/ zhulong（次 · 多轮评测候选池/已评集合的可删去重）**。动作：① 需要删除或滚动更新的去重集合（评测集回滚、语料增量清洗）用 Cuckoo filter；与 Bloom 预筛 + cuckoo hashing（#824，精确表）做「近似预筛 + 精确复核」分层；② 报告负载率与目标 FPR，并写明适用范围（FPR<3% 常省空间、渐近更差）；③ 成员测试负载报吞吐与 bytes/item 两口径。 |
+| 首次收录 | **2026-12-20**（r476 · 08:00） |
+| 核验状态 | 条目级查重 0（`Cuckoo Filter` / `10.1145/2674005.2674994` 均 0 命中；既有 **#824 Cuckoo Hashing** 为不同论文，已标）；OpenAlex **`200`**（995；W1967373117；CoNEXT 2014；4 作者）+ Crossref **`200`**（682；CoNEXT '14 pp.75–88；DOI；4 作者）+ Semantic Scholar **`200`**（866；DOI）+ PDF Harvard **`200`** / 350,605 B / 13 页 / 10,680 词（fingerprint、动态插删、95% 装载、FPR<3%、对数渐近与三类删除变体已核）。 |
+
+## 1025. On the Dangers of Stochastic Parrots: Can Language Models Be Too Big? 🦜（Bender 等 · 规模扩张的风险与数据策展）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | On the Dangers of Stochastic Parrots: Can Language Models Be Too Big? 🦜 |
+| 作者（前 3） | Emily M. Bender · Timnit Gebru · Angelina McMillan-Major（4 位；+ Shmargaret Shmitchell〔论文署名，机构 The Aether〕；论文时 **University of Washington** / **Black in AI**〔Crossref/OpenAlex〕） |
+| 年份 | **2021**（FAccT '21，2021-03-03；线上） |
+| 会议 / 期刊 | **Proceedings of the 2021 ACM Conference on Fairness, Accountability, and Transparency (FAccT '21)**, pp. **610–623**, 2021，DOI `10.1145/3442188.3445922` |
+| 被引数 | OpenAlex **18032**（W3133702157）/ Crossref **7129** / Semantic Scholar **10348**（查询日 **2026-12-20**；禁跨源比较）— ≥500 |
+| arXiv / DOI | 无 arXiv ｜ DOI `10.1145/3442188.3445922` ｜ PDF **未取**（ACM DL `403`、UW 作者页 `403`；OpenAlex 标 hybrid 但无可下载全文 URL） |
+| 一句话贡献 | 据摘要（OpenAlex 摘要已核，PDF 未取）：回顾近三年越做越大的语言模型（BERT/GPT-2/GPT-3/Switch-C 等）并追问 **「How big is too big?」**，盘点其风险与缓解路径；建议包括：**先权衡环境与财务成本**、把资源投入**数据集策展与文档化**而非无差别抓取全网、开发前评估方案是否契合研发目标与利益相关者价值、鼓励超越「一味做大」的研究方向。 |
+| 与我们工作的关系 | **data（主 · 语料策展/文档化与无差别抓取的代价；与 #1021 Datasheets 呼应）/ pretrain（主 · 规模扩张的成本-收益与环境口径、预训练语料治理）/ vision（次 · 多模态数据与文档化）/ harness（次 · 基准评测偏差与影响评估）/ designflow（次 · 造题数据来源/许可/风险记录）/ zhulong（次 · 规模与成本消融的边界讨论）**。动作：① 预训练/语料扩容前先算清环境与财务成本收益，报告数据来源与文档化；② 数据管线设「为何收这份数据 / 服务什么目标 / 风险与缓解」记录（与 datasheet 字段一致）；③ 评测与论文披露数据采集/使用边界，不把「更大」当唯一目标。 |
+| 首次收录 | **2026-12-20**（r476 · 08:00） |
+| 核验状态 | 条目级查重 0（`Stochastic Parrots` / `10.1145/3442188.3445922` / `Bender` 均 0 命中）；OpenAlex **`200`**（18032；W3133702157；4 作者；FAccT 2021）+ Crossref **`200`**（7129；FAccT '21 pp.610–623；DOI；4 作者）+ Semantic Scholar **`200`**（10348；DOI）+ PDF 未取（ACM DL `403`、UW 作者页 `403`；贡献据 OpenAlex 摘要，未引原文具体数字/页码）。 |
