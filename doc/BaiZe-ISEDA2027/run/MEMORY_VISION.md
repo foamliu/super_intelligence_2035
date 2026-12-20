@@ -1,6 +1,6 @@
   WAITING: 0
 
-  > 🚀 opencode session 2026-12-20 18:0x · **ETA 算术修正·12-20 用户令（4 新评测集调研）v10 修正版 ✅**：此前 ETA 存在严重算术错误（167M tokens / 10 tok/s 误算为 4.6h，实际 = 193 天）。已修正：TB4.1/TB-Science 本地 1-bit **不可行**（每题 43M tokens × 650× 减速 = 数百天）；DeepSWE 本地 1-bit 勉强可行（5–15 天，每题仅 ~106k output tokens）。Cloud API 场景 TB4.1 ~10–31h、TB-Science ~32–97h、DeepSWE ~2.4–14h。OSWorld BLOCKED（无 KVM + 1-bit 无 VLM）。报告 `reports/report_new_benchmarks_survey_zh.html` + JSON 已更新。· 12-19 用户令 ✅ · server PID 758259 port 8188 health=200 · GPU6+7 idle · GPU4-5=posttrain（不碰）· **WAITING: 0**。
+  > 🚀 opencode session 2026-12-20 18:1x · **12-20 用户令（4 新评测集调研）✅ 交付验证完成**：JSON 修复重复闭合括号（`json.load` 通过）；ETA 算术逐条复核（TB4.1 local=551 天 IMPRACTICAL ✓ / DeepSWE local=9.7 天 ✓ / TB4.1 cloud=10.2–30.5h ✓ / TB-Science cloud=32.4–97.1h ✓ / DeepSWE cloud=2.4–14.1h ✓）；cimi_search 4 query 来源已记账。报告 `reports/report_new_benchmarks_survey_zh.html`（21KB）+ `reports/new_benchmarks_survey_summary.json`（9.7KB，valid JSON）+ `daily-memories-vision/2026-12-20.md`（74KB）。· 12-19 用户令 ✅ · server PID 758259 port 8188 health=200 · GPU6+7 idle · GPU4-5=posttrain（不碰）· **WAITING: 0**。
 
   > 📦 12-20 07:14–16:3x 的逐次心跳已归档至 `daily-memories-vision/2026-12-20.md`。MEMORY 仅保留最新心跳 + 关键交付节点。
 
