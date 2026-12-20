@@ -872,8 +872,84 @@
 </div>
 
 
+<h3 class="sec">r483 时窗快照（14:00 时窗 · A 今日 5/5 满不新收 · B +3 → 1046 · 作者网 +4 → 1623 · 发信 +0 → 411 · 回信 0 新 · 每日译介 0 新）</h3>
+<div class="card">
+<table class="lines">
+<tr><th>项</th><th>详情</th></tr>
+<tr><td><b>A 轨</b></td><td>今日 5/5 已满（r473 一次收满）⇒ 0 新收；<code>SEEN.md</code> / <code>papers.jsonl</code>（532）不变。</td></tr>
+<tr><td><b>B 轨三源 / PDF</b></td><td>OpenAlex 3/3 <code>200</code>（#1044 528 / #1045 7852 / #1046 17281）；Crossref 3/3 <code>200</code>（273 / 4625 / 12534）；Semantic Scholar 3/3 <code>200</code>（483 / 5359 / 14835）；PDF #1044/#1045 未取（IEEE / Springer closed），#1045 摘要据 PubMed PMID 7370364 EFetch <code>200</code>、#1044 据 OpenAlex；#1046 UBC 镜像 <code>200</code> / 714,274 B / 16 页 / 13,085 词；条目级查重 0。</td></tr>
+<tr><td><b>发信 / 回信</b></td><td>发信 +0 → <b>411</b>（今日 2/36；守 §4.5）；回信：IMAP INBOX 119（无增）⇒ 0 新；实质 22 封/21 人 ≈5.35% + 婉拒 4 = 26 封/24 人 ≈6.33%（26/411）。</td></tr>
+<tr><td><b>作者网</b></td><td>+4 → <b>1623</b>（X 252 不变）：#1620 Goetz Graefe（只建档）· #1621 Kunihiko Fukushima（只建档）· #1622 David H. Wolpert（A 级 <code>david.h.wolpert@gmail.com</code>；SFI profile 200）· #1623 William G. Macready（只建档）。</td></tr>
+<tr><td><b>每日译介</b></td><td>本轮 0 新（今日 2 篇达标：<code>2612.26972v1</code> + <code>2612.29384v1</code>）；<code>0807.3917v1</code> BLOCKED 缺 <code>pstricks.tex</code>。</td></tr>
+</table>
+</div>
+
+<h3 class="sec">B 轨 · 经典论文（r483 +3 → 1046 · #1044–#1046）</h3>
+<div class="card">
+<h4>#1044 · Volcano—An Extensible and Parallel Query Evaluation System（Graefe · 可扩展并行查询执行系统）</h4>
+<table class="lines">
+<tr><th>作者 / 机构</th><td>Goetz Graefe（论文时 Portland State University, Computer Science Department）</td></tr>
+<tr><th>年份 / 出处</th><td>1994 · IEEE Transactions on Knowledge and Data Engineering 6(1):120–135 · DOI <code>10.1109/69.273032</code></td></tr>
+<tr><th>被引数</th><td>OpenAlex <b>528</b> / Crossref <b>273</b> / Semantic Scholar <b>483</b>（查询日 2026-12-20；禁跨源比较）— OpenAlex ≥500；CR/S2 &lt;500 按「本领域权威 / 方法论常青」收（已标）</td></tr>
+<tr><th>一句话贡献</th><td>面向数据库查询处理中可扩展性与并行性的交互，提出数据流查询执行系统 Volcano：代数算子间标准接口、support function 导入谓词等单元素操作（语义不受限）、choose-plan 等元算子；提供查询优化启发式、并行查询执行与资源分配的研究/教学环境。PDF 未取（IEEE closed），摘要据 OpenAlex 已核。</td></tr>
+<tr><th>与我们工作的关系</th><td><b>data / harness / designflow（主）</b> 查询引擎、评测/清洗流水线算子化、并行与资源口径；<b>zhulong / pretrain（次）</b> 消融/分析流水线与成本核算、数据配比/去重流水线算子化。</td></tr>
+<tr><th>核验</th><td>条目级查重 0；OpenAlex 200；Crossref 200；S2 200；PDF 未取（IEEE closed、镜像未找到）。</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h4>#1045 · Neocognitron（Fukushima · 层级 S/C 细胞与无监督自组织）</h4>
+<table class="lines">
+<tr><th>作者 / 机构</th><td>Kunihiko Fukushima（论文时 NHK Broadcasting Science Research Laboratories, Tokyo）</td></tr>
+<tr><th>年份 / 出处</th><td>1980-04 · Biological Cybernetics 36(4):193–202 · DOI <code>10.1007/BF00344251</code></td></tr>
+<tr><th>被引数</th><td>OpenAlex <b>7852</b> / Crossref <b>4625</b> / Semantic Scholar <b>5359</b>（查询日 2026-12-20；禁跨源比较）— ≥500</td></tr>
+<tr><th>一句话贡献</th><td>提出 neocognitron 视觉模式识别神经网络："learning without a teacher" 自组织、对形状几何相似性识别且不受位置影响；结构类似 Hubel-Wiesel 视觉层级——输入层（photoreceptor array）后接多个模块级联，每模块两层细胞（S-cells 类简单细胞 / C-cells 类复杂细胞），S 细胞传入突触可塑；只需反复呈现刺激模式完成无监督自组织；数字计算机仿真。PDF 未取（Springer closed），摘要据 PubMed PMID 7370364。</td></tr>
+<tr><th>与我们工作的关系</th><td><b>vision / pretrain（主）</b> 卷积/局部感受野与层级特征提取源头、位置不变性口径、层级表征与无监督学习；<b>posttrain / harness / designflow（次）</b> 视觉特征层级参考、位移不变性/分层评测。</td></tr>
+<tr><th>核验</th><td>条目级查重 0；OpenAlex 200（摘要字段空已标）；Crossref 200；S2 200（abstract 空已标）；PubMed EFetch 200（PMID 7370364，摘要已核）；PDF 未取（Springer closed）。</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h4>#1046 · No Free Lunch Theorems for Optimization（Wolpert · Macready · 无免费午餐定理）</h4>
+<table class="lines">
+<tr><th>作者 / 机构</th><td>David H. Wolpert · William G. Macready（论文时 IBM Almaden Research Center, San Jose, CA）</td></tr>
+<tr><th>年份 / 出处</th><td>1997-04 · IEEE Transactions on Evolutionary Computation 1(1):67–82 · DOI <code>10.1109/4235.585893</code></td></tr>
+<tr><th>被引数</th><td>OpenAlex <b>17281</b> / Crossref <b>12534</b> / Semantic Scholar <b>14835</b>（查询日 2026-12-20；禁跨源比较）— ≥500</td></tr>
+<tr><th>一句话贡献</th><td>建立探讨有效优化算法与其所解问题联系的框架，给出若干 NFL 定理：任何算法在一类问题上的性能提升，都会被其在另一类问题上的性能损失抵消；给出「算法为何适合某优化问题」的几何解释；讨论 NFL 在优化信息论与基准度量中的应用、时变优化问题与算法间先验 minimax 区分。PDF UBC 镜像 200 / 16 页 / 13,085 词已核。</td></tr>
+<tr><th>与我们工作的关系</th><td><b>pretrain / posttrain / zhulong / harness（主）</b> 算法/配置比较的评估边界、任务分布与基准定义、消融不跨分布外推；<b>data / designflow / vision（次）</b> 数据配比收益依赖分布、评测题集分布代表性、跨数据集结论限定域。</td></tr>
+<tr><th>核验</th><td>条目级查重 0；OpenAlex 200；Crossref 200；S2 200；PDF UBC 镜像 200 / 714,274 B / 16 页 / 13,085 词。</td></tr>
+</table>
+</div>
+
+<h3 class="sec">对各线的可执行建议（6 线 · r483 增量 · B 轨 #1044–#1046）</h3>
+<div class="card">
+<table class="lines">
+<tr><th>线</th><th>可执行建议（r483）</th></tr>
+<tr><td><b>pretrain</b></td><td>① 训练/超参/数据配方比较报告任务分布与基准定义，不宣称跨分布普适最优（#1046）；② 视觉/多模态编码器引用 CNN 谱系时给出原始出处与年代（#1045）；③ 语料/数据处理流水线算子化并报并行度与资源（#1044）。</td></tr>
+<tr><td><b>posttrain</b></td><td>① RL/后训练算法跨任务比较固定任务分布，写清适用范围（#1046）；② 视觉后训练显式测位移不变性与局部感受野设计（#1045）；③ 评测/过滤流水线用标准算子接口并记录资源（#1044）。</td></tr>
+<tr><td><b>vision</b></td><td>① 视觉编码器报告局部感受野/层级结构与位置不变性测试（#1045）；② 视觉结论限定域与数据集分布，不跨分布宣称普适（#1046）；③ 特征/样本处理流水线算子化与资源口径（#1044）。</td></tr>
+<tr><td><b>harness</b></td><td>① 评测基准报告任务分布组成与度量定义，不外推跨分布最优（#1046）；② 视觉任务加位置平移不变性/分层评测（#1045）；③ 评测流水线算子接口标准化、固定并行度与资源口径（#1044）。</td></tr>
+<tr><td><b>data</b></td><td>① 数据配比收益依赖任务分布，报告问题分布与基准（#1046）；② 图像数据增强/评测加位移不变性检查（#1045）；③ 数据/日志查询与清洗流水线算子标准化并报并行配置（#1044）。</td></tr>
+<tr><td><b>zhulong</b></td><td>① 消融/模型比较明确任务分布与基准，不跨分布外推（#1046）；② 视觉类评测/消融报位置不变性与层级口径（#1045）；③ 查询/分析流水线算子化并记录并行度与资源（#1044）。</td></tr>
+<tr><td><b>designflow</b></td><td>① 造题/评测集分布代表性与基准度量写清（#1046）；② 视觉/波形类题显式考察位移不变性、保留原形态（#1045）；③ 生成/校验流水线算子接口标准化、成本与并行度入账（#1044）。</td></tr>
+</table>
+</div>
+
+<h3 class="sec">附 · 本轮检索与核验（r483 · 14:00 时窗）</h3>
+<div class="card">
+<table class="lines">
+<tr><th>项</th><th>详情</th></tr>
+<tr><td><b>A 轨</b></td><td>今日 5/5 已满（r473 一次收满）⇒ 0 新收；<code>SEEN.md</code> / <code>papers.jsonl</code>（532）不变。</td></tr>
+<tr><td><b>B 轨三源 / PDF</b></td><td>OpenAlex 3/3 <code>200</code>（528 / 7852 / 17281）；Crossref 3/3 <code>200</code>（273 / 4625 / 12534）；Semantic Scholar 3/3 <code>200</code>（483 / 5359 / 14835）；PDF #1044/#1045 未取（IEEE / Springer closed），#1045 摘要据 PubMed PMID 7370364 EFetch <code>200</code>、#1044 据 OpenAlex；#1046 UBC 镜像 <code>200</code> 714,274 B / 16 页 / 13,085 词；条目级查重 0。</td></tr>
+<tr><td><b>发信 / 回信</b></td><td>发信 +0 → <b>411</b>（今日 2/36；守 §4.5）；回信：IMAP INBOX 119（无增）⇒ 0 新；实质 22 封/21 人 ≈5.35% + 婉拒 4 = 26 封/24 人 ≈6.33%（26/411）。</td></tr>
+<tr><td><b>作者网</b></td><td>+4 → <b>1623</b>（X 252 不变）：#1620 Goetz Graefe（只建档）· #1621 Kunihiko Fukushima（只建档）· #1622 David H. Wolpert（A 级 <code>david.h.wolpert@gmail.com</code>）· #1623 William G. Macready（只建档）。</td></tr>
+<tr><td><b>每日译介</b></td><td>本轮 0 新（今日 2 篇达标：<code>2612.26972v1</code> + <code>2612.29384v1</code>）。</td></tr>
+</table>
+</div>
+
+
 <footer>
-  research 线 · 论文观察日报 · <b>2026-12-20</b>（r472 · 00:00 + r473 · 04:00〔05:00 补齐〕+ r474 · 06:00 + r475 · 07:00 + r476 · 08:00 + r477 · 09:00 + r478 · 09:00 重试 + r479 · 10:00 + r480 · 11:00 + r481 · 12:00 + r482 · 13:00）｜ A 轨 5/5 · B 轨 +30 → 1043（#1014–#1043）· 作者网 1619（X 252）· 发信 411（今日 2/36）· 回信 0 新（IMAP 119；实质 22 封/21 人 ≈5.35%）· 🆕 每日译介 2 篇：2612.26972v1（11 页）+ 2612.29384v1（45 页）｜ 生成时间：2026-12-20 13:0x CST ｜ 推荐 = 待读线索，非结论；所有数字为作者自报，未复现。
+  research 线 · 论文观察日报 · <b>2026-12-20</b>（r472 · 00:00 + r473 · 04:00〔05:00 补齐〕+ r474 · 06:00 + r475 · 07:00 + r476 · 08:00 + r477 · 09:00 + r478 · 09:00 重试 + r479 · 10:00 + r480 · 11:00 + r481 · 12:00 + r482 · 13:00 + r483 · 14:00）｜ A 轨 5/5 · B 轨 +33 → 1046（#1014–#1046）· 作者网 1623（X 252）· 发信 411（今日 2/36）· 回信 0 新（IMAP 119；实质 22 封/21 人 ≈5.35%）· 🆕 每日译介 2 篇：2612.26972v1（11 页）+ 2612.29384v1（45 页）｜ 生成时间：2026-12-20 14:0x CST ｜ 推荐 = 待读线索，非结论；所有数字为作者自报，未复现。
 </footer>
 </div>
 </body>

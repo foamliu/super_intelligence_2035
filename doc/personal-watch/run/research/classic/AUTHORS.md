@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-20 14:0x · r483 · 14:00 时窗）**：作者 **1623** 人（编号最大 **1623**，本轮 **+4**：#1044 Volcano → **Goetz Graefe**（论文时 Portland State University；主页 `https://web.cecs.pdx.edu/~graefe/` 本轮 `500` ⇒ 只建档；语言=德文〔判据=姓名族属 Goetz〕）/ #1045 Neocognitron → **Kunihiko Fukushima**（论文时 NHK Broadcasting Science Research Laboratories；无 A 级明文现行页、旧页本轮 `502` ⇒ 只建档；语言=日文〔判据=姓名族属〕）/ #1046 No Free Lunch Theorems → **David H. Wolpert**（现 Santa Fe Institute / 论文时 IBM Almaden；SFI profile `https://www.santafe.edu/people/profile/david-wolpert` `200` / 154,752 B 明文 `david.h.wolpert@gmail.com` ⇒ **A 级**；未发信：无 xianlun 中文版）· **William G. Macready**（论文时 IBM Almaden；LinkedIn 本轮 `451`、无 A 级现行明文页 ⇒ 只建档）；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+0**：守 §4.5，本轮新收经典无 xianlun 中文版 ⇒ 不发信；今日 **2/36**）· 实质回信 **22 封 / 21 人 ≈5.35%**（22/411）· 婉拒 **4** · 自动 **1** · 退信 **27** · 无应答(>14d) **32** · 未到期 **325**（22+4+1+27+32+325=411 ✔；IMAP 只读 INBOX 119，无增）
 > **当前计数（2026-12-20 13:0x · r482 · 13:00 时窗）**：作者 **1619** 人（编号最大 **1619**，本轮 **+9**：#1041 A Few Useful Things to Know About Machine Learning → **Pedro Domingos**（University of Washington；主页 `https://homes.cs.washington.edu/~pedrod/` `200` / 54,486 B 明文 `pedrod@cs.washington.edu` + PDF 尾注明文 ⇒ **A 级**；主页外链 `twitter.com/pmddomingos` 单源未核验；未发信：无 xianlun 中文版）/ #1042 Explaining and Harnessing Adversarial Examples → 3 位作者均既有：**#98 Ian J. Goodfellow** · **#605 Jonathon Shlens** · **#102 Christian Szegedy**（均增补 #1042，不新建档）/ #1043 SIS: A System for Sequential Circuit Synthesis → **Ellen M. Sentovich** · **Kanwar Jit Singh** · **Luciano Lavagno** · **Cho Moon** · **Rajeev Murgai** · **Alexander Saldanha** · **Hamid Savoj** · **Paul R. Stephan**（8；论文时 University of California, Berkeley EECS / ERL；PDF 未含邮箱、未检索 A 级现行页 ⇒ 只建档）；既有 **#664 Robert K. Brayton** / **#748 Alberto L. Sangiovanni-Vincentelli** 增补 #1043；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+0**：守 §4.5，本轮新收经典无 xianlun 中文版 ⇒ 不发信；今日 **2/36**）· 实质回信 **22 封 / 21 人 ≈5.35%**（22/411）· 婉拒 **4** · 自动 **1** · 退信 **27** · 无应答(>14d) **32** · 未到期 **325**（22+4+1+27+32+325=411 ✔；IMAP 只读 INBOX 119，无增）
 > **当前计数（2026-12-20 12:0x · r481 · 12:00 时窗）**：作者 **1610** 人（编号最大 **1610**，本轮 **+9**：#1038 Instance Normalization → **Dmitry Ulyanov** · **Andrea Vedaldi** · **Victor Lempitsky**（3；论文时 Skoltech & Yandex / University of Oxford / Skoltech；PDF 2016 旧邮箱不用于联系 ⇒ 只建档）/ #1039 A Neural Algorithm of Artistic Style → **Leon A. Gatys** · **Alexander S. Ecker** · **Matthias Bethge**（3；论文时 University of Tübingen / MPI for Biological Cybernetics / Baylor College of Medicine；PDF 2015 旧邮箱不用于联系 ⇒ 只建档）/ #1040 Practical Bayesian Optimization of Machine Learning Algorithms → **Jasper Snoek** · **Hugo Larochelle** · **Ryan P. Adams**（3；论文时 University of Toronto / Université de Sherbrooke / Harvard University；只建档）；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+0**：守 §4.5，现有译版候选均已发/同论文 ≤1，本轮新收经典无 xianlun 中文版 ⇒ 不发信；今日 **2/36**）· 实质回信 **22 封 / 21 人 ≈5.35%**（22/411）· 婉拒 **4** · 自动 **1** · 退信 **27** · 无应答(>14d) **32** · 未到期 **325**（22+4+1+27+32+325=411 ✔；IMAP 只读 INBOX 119，无增）
 > **当前计数（2026-12-20 11:0x · r480 · 11:00 时窗）**：作者 **1601** 人（编号最大 **1601**，本轮 **+30**：#1035 FunSearch → **Bernardino Romera-Paredes** · **Mohammadamin Barekatain** · **Alexander Novikov** · **Matej Balog** · **Manish Kumar** · **Emilien Dupont** · **Francisco J. R. Ruiz** · **Jordan S. Ellenberg** · **Pengming Wang** · **Omar Fawzi** · **Pushmeet Kohli** · **Alhussein Fawzi**（12；论文时 Google DeepMind / UW-Madison / Lyon；OpenAlex raw affiliation 见 `brp@google.com` / `pushmeet@google.com` / `afawzi@google.com`〔论文时，未核现行主页 ⇒ 只建档、不用于联系〕）/ #1036 gem5 → **Nathan L. Binkert** · **Bradford M. Beckmann** · **Gabriel Black** · **Steven K. Reinhardt** · **Ali G. Saidi** · **Arkaprava Basu** · **Joel Hestness** · **Derek R. Hower** · **Tushar Krishna** · **Somayeh Sardashti** · **Rathijit Sen** · **Korey Sewell** · **Muhammad Shoaib** · **Nilay Vaish** · **Mark D. Hill** · **David A. Wood**（16；论文时 HP Labs/AMD/Google/ARM/UW-Madison/MIT/UT Austin/U Michigan；只建档）/ #1037 BM25 → **Stephen E. Robertson** · **Hugo Zaragoza**（2；论文时 Microsoft Research UK / Yahoo! Research Spain；只建档）；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+0**：守 §4.5，本轮新收经典无 arXiv/TeX 源码且无 xianlun 中文版 ⇒ 不发信；今日 **2/36**）· 实质回信 **22 封 / 21 人 ≈5.35%**（22/411）· 婉拒 **4** · 自动 **1** · 退信 **27** · 无应答(>14d) **32** · 未到期 **325**（22+4+1+27+32+325=411 ✔；IMAP 只读 INBOX 119，无增）
@@ -21718,3 +21719,57 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | **EDA 时序综合 / 综合工具链** → serves **designflow / harness / zhulong / data / pretrain**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+### 1620. Goetz Graefe（待跟踪（只建档）· Volcano）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Goetz Graefe（`语言=德文/英文(判据=姓名族属 Goetz 德语名 + 美国 Portland State 论文时；未发信)`） |
+| 机构 | Portland State University（Computer Science Department，论文时；OpenAlex） |
+| 代表论文 | Volcano—An Extensible and Parallel Query Evaluation System（**#1044** 独著，IEEE TKDE 6(1):120–135，1994） |
+| 邮箱 | 未找到 A 级现行明文页（`https://web.cecs.pdx.edu/~graefe/` 本轮 `500`）⇒ 只建档 |
+| 主页 | 旧主页 <https://web.cecs.pdx.edu/~graefe/>（本轮 `500`，不猜新地址） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **数据库查询执行 / 算子可扩展性与并行** → serves **data / harness / designflow / zhulong / pretrain**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+
+### 1621. Kunihiko Fukushima（待跟踪（只建档）· Neocognitron）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kunihiko Fukushima（`语言=日文(判据=姓名族属 日本学者；未发信)`） |
+| 机构 | NHK Broadcasting Science Research Laboratories（论文时；OpenAlex） |
+| 代表论文 | Neocognitron: A self-organizing neural network model for a mechanism of pattern recognition unaffected by shift in position（**#1045** 独著，Biological Cybernetics 36(4):193–202，1980） |
+| 邮箱 | 未找到 A 级现行明文页（未取到现行个人页）⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **视觉模式识别 / 层级卷积结构 / 无监督自组织** → serves **vision / pretrain / posttrain / harness / designflow**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+
+### 1622. David H. Wolpert（待跟踪（A 级邮箱已核，未发信）· No Free Lunch Theorems）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | David H. Wolpert（`语言=英文(判据=英文姓名族属 + 美国 Santa Fe Institute；未发信)`） |
+| 机构 | Santa Fe Institute（现；论文时 IBM Almaden Research Center〔OpenAlex / PDF 首页〕） |
+| 代表论文 | No Free Lunch Theorems for Optimization（**#1046** 一作，IEEE TEC 1(1):67–82，1997） |
+| 邮箱 | `david.h.wolpert@gmail.com`（**A 级**：SFI 官方 profile `https://www.santafe.edu/people/profile/david-wolpert` `200` / 154,752 B 明文，2026-12-20 实测） |
+| 主页 | <https://www.santafe.edu/people/profile/david-wolpert> |
+| X 账号 | 未找到 X（页面仅 `twitter.com/intent` / `twitter.com/sfiscience`，无本人 handle；不猜） |
+| 状态 | **待跟踪**（未发信：无 xianlun 中文版，守 §4.5） |
+| 备注 | **优化理论 / 无免费午餐 / 信息论与机器学习基础** → serves **pretrain / posttrain / zhulong / harness / data / designflow / vision**；未发信：无 xianlun 中文版。 |
+
+
+### 1623. William G. Macready（待跟踪（只建档）· No Free Lunch Theorems）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | William G. Macready（`语言=英文(判据=英文姓名族属 + 美国 IBM Almaden 论文时；未发信)`） |
+| 机构 | IBM Almaden Research Center（论文时；OpenAlex / PDF 首页） |
+| 代表论文 | No Free Lunch Theorems for Optimization（**#1046** 二作，IEEE TEC 1(1):67–82，1997） |
+| 邮箱 | 未找到 A 级现行明文页（LinkedIn 本轮 `451`）⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **优化理论 / 无免费午餐 / 启发式优化** → serves **pretrain / posttrain / zhulong / harness / data / designflow / vision**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
