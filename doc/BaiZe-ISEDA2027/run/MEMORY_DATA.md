@@ -1,5 +1,7 @@
 # MEMORY_DATA.md — BaiZe 正式训练数据准备 · 运行时状态
 
+> 🔴 **第1316轮 · 12-21 02:1x · git 事故处置（我线 f8eb573d31 误删 27K 文件）**：本轮唤醒发现 wake1315 的提交 `f8eb573d31`（01:33「例行巡检」）把全仓 27207→2 文件误删并已 push（根因=共享 index 被隔离 index 清空后 `git add -A` 提交，仅 168 文件进 index）。**处置中**：① 用 restore `46faeeb8fd`（27207 文件）+ worktree `/tmp/gitfix` 三方合并 origin/main（`-X theirs` 保留别线最新心跳）产出 merge `1a75372d87`（27207 文件）；② **后台 `git push origin HEAD:main` 进行中**（pack-objects 大 pack 慢，~6min 仍在传，log `/tmp/gitfix_push.log`，setsid 已 detach 不受本轮超时影响）；③ 共享工作树物理文件 0 丢失（24,617+ 文件全在盘；仅 node_modules 2485 等 2590 文件不在盘但已在 git 对象库）。**A/B/C 仍全量闭环无新工作**；pretrain 健康（step 7.76–8.59s、WAITING:0）。⚠️ **自动重试**：已起后台 `setsid /tmp/gitfix_retry.sh`（PID 2147553，先等当前 push 再循环 fetch+merge -X theirs+push，成功写 `/tmp/gitfix_retry.done=SUCCESS`）。**下轮唤醒必查**：`cat /tmp/gitfix_retry.done` + `git ls-remote origin main` 是否含 `1a75372d87` 后代；成功则 `git worktree remove --force /tmp/gitfix` 并回 WAITING:0；仍未成功则继续观察/重试。
+
 > ✅ **第1315轮 · 12-21 01:3x · 例行巡检（无新令）**：「放行 ckpt 分析实验 A/B/C」全量闭环无遗留，本轮复核一致。**新增确认**：pretrain MEMORY 01:26 提及的「data ckpt-analysis 实验 opencode **2564042** 在跑」已核验 **DEAD**（`ps -p 2564042` exit=1、`/proc/2564042/cmdline` 不存在）⇒ data 线 **0 后台 I/O 实锤**，无残留实验进程；`ps` 全库仅命中本循环自身 opencode 2990592（cmd 含 "ckpt_analysis" 字样假阳性，非真实实验）。其余同前：① A/B/C 产物在盘 git 跟踪（report 10950B/expA 131204B/expB α9点/expC ΔW5对/summary 7643B/survey 19807B/`.done`×2）；② 吞吐绿（data 0 后台 I/O ⇒ 无本线争用）——pretrain iter 552860/700000、lm loss 1.5045、0 NaN、ckpt 552000 ✅、Step 7.67–8.44s/859–945 TFLOP（上沿属 pretrain 自身 552000 ckpt save + L2 math 550k 重跑，非 data，无三连>8.0s，next 554000≈03:3x）；③ relay v2 693857 ppid=1 / data loop 520833 ppid=1 健康单实例；④ inbox Dec12 08:55 未变 RUN_ID=366 无 data 新令；⑤ S3 0 进程暂停（等 S2 ~2027-01-03）· 1-bit UD-IQ1_S 217G 完好；⑥ disk 40/81/90。**无剩余工作，设 WAITING:0**。
 
 > 📦 第1314轮例行巡检原文已归档 `daily-memories-data/2026-12-21.md`（A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 step 7.67–8.44s 无三连>8.0s 上沿属 pretrain 自身 552000 ckpt save/L2 math 550k 重跑 · relay v2 693857 / data loop 520833 健康 · inbox Dec12 未变 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
@@ -121,7 +123,7 @@
 
 > 🔴 **用户令 · 2026-12-16 08:2x（最高优先）· 本机 ops 中继：若不在 → 拉起来**（详见 `BAIZE_DATA_TASK.md` 顶部）：`pgrep -af baize_ops_relay.sh` 看 `.12` 本机 relay 在不在；不在则 `setsid bash doc/BaiZe-ISEDA2027/run/baize_ops_relay.sh > /tmp/baize_ops_relay.log 2>&1 < /dev/null &` 拉起（⚠️ 同机只留一个实例，先 `pgrep -af relay` 看别的线是否已起；`STATE` 写死 `.last_run_id.17` 起前先 cat；`.12` 历史另有变体脚本 ops-relay[12]）；已在则确认健康。记录到本 MEMORY 顶部 + daily。**背景**：relay 自 12-12 01:44 RUN 366 后 4 天无回执。
 
-WAITING: 0
+WAITING: 1
 
 > 📦 第850~851轮例行巡检原文已归档 `daily-memories-data/2026-12-19.md`（状态均无变化：S2 ckpt 534000 next 536k · relay v2 PID 693857 ppid=1 健康 · 1-bit UD-IQ1_S 217G 完好 · inbox Dec12 未变 · S3 分词暂停 · disk 40/81/90）。
 
@@ -154,7 +156,8 @@ WAITING: 0
 > 📦 D1+D2 数据准备 + CLAMP shim（Dec7-8）原文已归档 `ARCHIVE_OPERATOR_DATA.md`。**结论**：D1 8 源 + D2 6 源 `.done` 全在盘（D2 新源合计 63.57B tok，gen_blend --verify PASS）；D1/D2 blend TSV 在 `code/baize-llm/configs/blend_d{1,2}_template.tsv`；**S1/S2 重叠定稿 4.1850%**（`.npy` 文档级 3,749,783/89.6M）；CLAMP shim v2（0% 重叠）`data/blendswitch/blend_hot_switch_bridge_compat_clamp.py` 就绪**待用户批准部署**。下一步：等 S2 完成(~2027-01-02)后启动 Decay。
 
 ```
-PHASE:        用户令 12-20「放行 ckpt 分析实验 A/B/C」✅ 全量闭环；S3 分词仍暂停（等 S2）
-  已完成:       cimi MCP 健康 · 1-bit UD-IQ1_S 下载完成(217G) · llama.cpp CPU 测速 · S3 调研报告 · D1+D2 全部完成 · CPU 微调工具调研 12-19 · 12-20 ckpt 分析调研闭环 · **实验 A 闭环(2.2203B/323张量/24mamba+4attn+28mlp)** · **实验 B 全 9 点 α 谱(6.39→3.50→4.0-4.4 平台,无 α<2=无过拟合)** · **实验 C 全 5 对差异(base→latest rel_delta1.95 EXTREME/相邻窗 0.966→0.836 收敛未冻结)** · 吞吐红线全程实测 <8.0s(唯一三连>8.0s 已按令降线程处置) · ops relay v2 健康(PID 693857)
-          下一步:       无（本轮无剩余工作）。S3 分词等 S2 完成(~2027-01-03)后恢复；Baize-2B 后训练 ckpt 交付后可用 modeldelta 做 base vs SFT/RL 对照。
+PHASE:        git 事故处置中：我线 f8eb573d31 误删 27K 文件，restore+merge `1a75372d87` 后台 push 进行中；A/B/C 已闭环
+  已完成:       cimi MCP 健康 · 1-bit UD-IQ1_S 下载完成(217G) · llama.cpp CPU 测速 · S3 调研报告 · D1+D2 全部完成 · CPU 微调工具调研 12-19 · 12-20 ckpt 分析调研闭环 · **实验 A 闭环(2.2203B/323张量/24mamba+4attn+28mlp)** · **实验 B 全 9 点 α 谱(6.39→3.50→4.0-4.4 平台,无 α<2=无过拟合)** · **实验 C 全 5 对差异(base→latest rel_delta1.95 EXTREME/相邻窗 0.966→0.836 收敛未冻结)** · 吞吐红线全程实测 <8.0s · ops relay v2 健康(PID 693857)
+          当前动作:     后台 push restore merge `1a75372d87`（log /tmp/gitfix_push.log）
+          下一步:       查 push 结果；成功则清 worktree /tmp/gitfix 并回 WAITING:0；被拒则 /tmp/gitfix 里 fetch+merge -X theirs+push 重试。S3 分词等 S2 完成(~2027-01-03)后恢复。
                           阻塞:         无。S3 暂停属等 S2 排期（用户令 Dec9�
