@@ -3,9 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [11:08] **wake2207 · 心跳：Magicoder 3025/3125 即将完成 · 无新令**：relay **3859513** 活（ppid=1, 12-17 起）；ops inbox 仍 RUN 366（mtime 12-12, 无新令）；git `0 0` 对齐。① **Magicoder 50K code SFT** PID 4077261 GPU4 step **3025/3125**(96.8%, epoch 2/2, loss=0.29, 15.9s/step, ETA ~11:33, 剩 100 步)。② **MetaMath+Magicoder 100K SFT** PID 326057 GPU5 step **2000/3125**(64.0%, epoch 1/1, loss=0.30, 13.4s/step, ETA ~15:28)。③ 14 ckpt L2 总表不变（最佳 sft_combined_large_200k 27.5% vs MiniCPM5-2B 58.5%）。④ GPU: 4=Magicoder(28GB,100%), 5=MetaMath+Magicoder(45GB,100%), 6-7=vision(44GB,0%)。⑤ 两 wait 脚本在位（PID 4087302/329067），SFT 完自动起 L2。**下一步**：等 Magicoder 完(~11:33)→wait 脚本自动起 L2 六集(第15 ckpt)→MetaMath+Magicoder 完(~15:28)→L2(第16)；无新用户令 ⇒ 心跳退出。
+> [11:17] **wake2208 · 心跳：Magicoder 3050/3125 即将完成 · 无新令**：relay **3859513** 活（ppid=1, 12-17 起, 2d22h）；ops inbox 仍 RUN 366（mtime 12-12, 无新令）；git `0 0` 对齐（pull 1 commit personal-watch 无关）。① **Magicoder 50K code SFT** PID 4077261 GPU4 step **3050/3125**(97.6%, epoch 2/2, loss=0.18, 15.9s/step, ETA ~11:32, 剩 75 步)。② **MetaMath+Magicoder 100K SFT** PID 326057 GPU5 step **2025/3125**(64.8%, epoch 1/1, loss=0.63, 13.4s/step, ETA ~15:22)。③ 14 ckpt L2 总表不变（最佳 sft_combined_large_200k 27.5% vs MiniCPM5-2B 58.5%）。④ GPU: 4=Magicoder(28GB,100%), 5=MetaMath+Magicoder(45GB,99%), 6-7=vision(44GB,0%)。⑤ 两 wait 脚本在位（PID 4087302/329067），SFT 完自动起 L2。**下一步**：等 Magicoder 完(~11:32)→wait 脚本自动起 L2 六集(第15 ckpt)→MetaMath+Magicoder 完(~15:22)→L2(第16)；无新用户令 ⇒ 心跳退出。
 
-> 📦 **wake2206（2026-12-20 11:03 · 心跳 · 已归档）**→ 要点：Magicoder 3000/3125；MetaMath+Magicoder 1975/3125；14 ckpt L2 总表不变。
+> 📦 **wake2207（2026-12-20 11:08 · 心跳 · 已归档）**→ 要点：Magicoder 3025/3125；MetaMath+Magicoder 2000/3125；14 ckpt L2 总表不变。
 
 > 📦 **wake2205（2026-12-20 11:00 · 心跳 · 已归档）**→ 要点：Magicoder 2975/3125；MetaMath+Magicoder 1950/3125；14 ckpt L2 总表不变。
 
