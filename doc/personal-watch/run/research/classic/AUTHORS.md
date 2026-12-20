@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-20 17:0x · r486 · 17:00 时窗）**：作者 **1642** 人（编号最大 **1642**，本轮 **+7**：#1053 Connectionist Temporal Classification → **Santiago Fernández**（论文时 IDSIA〔PDF 首页〕；PDF 仅 2006 旧邮箱、未核现行 ⇒ 只建档；语言=西班牙语〔判据=西语姓名族属；未发信〕）· **Faustino Gomez**（论文时 IDSIA；PDF 仅 2006 旧邮箱 ⇒ 只建档；语言=西班牙语〔判据=西语姓名族属；未发信〕）；既有 **#408 Alex Graves** / **#469 & #660 Jürgen Schmidhuber** 增补 #1053；#1054 Algorithms for Hyper-Parameter Optimization → **James Bergstra**（论文时 The Rowland Institute, Harvard University；PDF 仅 2011 旧邮箱、未核现行 ⇒ 只建档；语言=英文）· **Rémi Bardenet**（论文时 LRI, Université Paris-Sud；只建档；语言=法语称谓问候+英文正文〔判据=法语姓名族属；未发信〕）· **Balázs Kégl**（论文时 LAL, Université Paris-Sud, CNRS；只建档；语言=英文〔判据=匈牙利姓名族属 + 法国机构，英文兜底；未发信〕）；既有 **#110 Yoshua Bengio** 增补 #1054；#1055 Fast Algorithms for Mining Association Rules → **Rakesh Agrawal**（论文时 IBM Almaden Research Center；PDF 无邮箱、未核现行 ⇒ 只建档；语言=英文）· **Ramakrishnan Srikant**（论文时 IBM Almaden Research Center〔PDF 首页注 visiting from Dept. of CS, University of Wisconsin, Madison〕；只建档；语言=英文）；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+0**：守 §4.5，本轮新收经典无 xianlun 中文版 ⇒ 不发信；今日 **2/36**）· 实质回信 **22 封 / 21 人 ≈5.35%**（22/411）· 婉拒 **4** · 自动 **1** · 退信 **27** · 无应答(>14d) **32** · 未到期 **325**（22+4+1+27+32+325=411 ✔；IMAP 只读 INBOX 119，无增）
 > **当前计数（2026-12-20 16:0x · r485 · 16:00 时窗）**：作者 **1635** 人（编号最大 **1635**，本轮 **+6**：#1050 Factorization Machines → **Steffen Rendle**（论文时 Osaka University ISIR〔PDF 首页〕；PDF 首页明文 2010 旧邮箱 `rendle@ar.sanken.osaka-u.ac.jp`，未核现行 ⇒ 只建档；语言=英文〔德国姓名族属 + 日本机构冲突⇒英文兜底〕）/ #1051 Similarity Search in High Dimensions via Hashing → **Aristides Gionis**（论文时 Stanford University CS；PDF 仅 1999 旧邮箱 ⇒ 只建档）· **Piotr Indyk**（论文时 Stanford University CS；PDF 仅 1999 旧邮箱 ⇒ 只建档）· **Rajeev Motwani**（论文时 Stanford University CS；据公开资料 2009 年逝世 ⇒ 只留史）/ #1052 Delving Deep into Rectifiers → **Xiangyu Zhang**（论文时 Microsoft Research；OpenAlex 另记兼 Xi'an Jiaotong University；无 A 级现行明文页 ⇒ 只建档；语言=中文）/ **Jian Sun**（论文时 Microsoft Research；无 A 级现行明文页 ⇒ 只建档；语言=中文）；既有 **#24 Kaiming He** / **#491 Shaoqing Ren** 增补 #1052（不新建档）；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+0**：守 §4.5，本轮新收经典无 xianlun 中文版 ⇒ 不发信；今日 **2/36**）· 实质回信 **22 封 / 21 人 ≈5.35%**（22/411）· 婉拒 **4** · 自动 **1** · 退信 **27** · 无应答(>14d) **32** · 未到期 **325**（22+4+1+27+32+325=411 ✔；IMAP 只读 INBOX 119，无增）
 > **当前计数（2026-12-20 15:0x · r484 · 15:00 时窗）**：作者 **1629** 人（编号最大 **1629**，本轮 **+6**：#1047 k-means++ → **David Arthur**（论文时 Stanford University；`theory.stanford.edu/~darthur/` 本轮 `404`、无 A 级现行明文页 ⇒ 只建档）· **Sergei Vassilvitskii**（论文时 Stanford University；现 Google New York，主页 `https://theory.stanford.edu/~sergei/` `200` / 63,384 B 无明文邮箱 ⇒ 只建档）/ #1048 Affinity Propagation → **Brendan J. Frey**（现 University of Toronto ECE / Biomedical Engineering；官方页 `https://www.ece.utoronto.ca/people/frey-b/` `200` / 87,673 B 明文 `frey@psi.utoronto.ca` ⇒ **A 级**；未发信：无 xianlun 中文版）· **Delbert Dueck**（论文时 University of Toronto；无 A 级明文现行页 ⇒ 只建档）/ #1049 Mean Shift → **Dorin Comaniciu**（论文时 Siemens Corporate Research；无 A 级明文现行页 ⇒ 只建档）· **Peter Meer**（论文时 Rutgers University ECE；Rutgers 官方页本轮 `403` ⇒ 只建档）；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+0**：守 §4.5，本轮新收经典无 xianlun 中文版 ⇒ 不发信；今日 **2/36**）· 实质回信 **22 封 / 21 人 ≈5.35%**（22/411）· 婉拒 **4** · 自动 **1** · 退信 **27** · 无应答(>14d) **32** · 未到期 **325**（22+4+1+27+32+325=411 ✔；IMAP 只读 INBOX 119，无增）
 > **当前计数（2026-12-20 14:0x · r483 · 14:00 时窗）**：作者 **1623** 人（编号最大 **1623**，本轮 **+4**：#1044 Volcano → **Goetz Graefe**（论文时 Portland State University；主页 `https://web.cecs.pdx.edu/~graefe/` 本轮 `500` ⇒ 只建档；语言=德文〔判据=姓名族属 Goetz〕）/ #1045 Neocognitron → **Kunihiko Fukushima**（论文时 NHK Broadcasting Science Research Laboratories；无 A 级明文现行页、旧页本轮 `502` ⇒ 只建档；语言=日文〔判据=姓名族属〕）/ #1046 No Free Lunch Theorems → **David H. Wolpert**（现 Santa Fe Institute / 论文时 IBM Almaden；SFI profile `https://www.santafe.edu/people/profile/david-wolpert` `200` / 154,752 B 明文 `david.h.wolpert@gmail.com` ⇒ **A 级**；未发信：无 xianlun 中文版）· **William G. Macready**（论文时 IBM Almaden；LinkedIn 本轮 `451`、无 A 级现行明文页 ⇒ 只建档）；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+0**：守 §4.5，本轮新收经典无 xianlun 中文版 ⇒ 不发信；今日 **2/36**）· 实质回信 **22 封 / 21 人 ≈5.35%**（22/411）· 婉拒 **4** · 自动 **1** · 退信 **27** · 无应答(>14d) **32** · 未到期 **325**（22+4+1+27+32+325=411 ✔；IMAP 只读 INBOX 119，无增）
@@ -1838,7 +1839,7 @@
 |:--|:--|
 | 姓名 | Yoshua Bengio |
 | 机构 | Université de Montréal · Mila（科学总监）· LawZero（据本人 X bio） |
-| 代表论文 | Deep Learning（Nature 2015，B 轨 #110，二作）· A Neural Probabilistic Language Model（**#882**，JMLR 2003，一作）· Understanding the Difficulty of Training Deep Feedforward Neural Networks（**#985**，AISTATS 2010，二作；Xavier 归一化初始化）· 注意力 / 神经概率语言模型系列 |
+| 代表论文 | Deep Learning（Nature 2015，B 轨 #110，二作）· A Neural Probabilistic Language Model（**#882**，JMLR 2003，一作）· Understanding the Difficulty of Training Deep Feedforward Neural Networks（**#985**，AISTATS 2010，二作；Xavier 归一化初始化）· Algorithms for Hyper-Parameter Optimization（**#1054**，NIPS 2011，三作；TPE/GP）· 注意力 / 神经概率语言模型系列 |
 | 邮箱 | **未找到**（`iro.umontreal.ca/~bengioy/` 返回 **反爬挑战页**（Anubis，`HTTP 200` 但正文是 challenge）；`mila.quebec/en/directory/yoshua-bengio` `200` / 209,040 B 只有**媒体联系人** `medias@mila.quebec`，**非本人邮箱**）⇒ **不猜、不发信** |
 | 主页 | <https://yoshuabengio.org/>（`200` / 48,108 B）· Mila 目录页（`200`） |
 | X 账号 | **@Yoshua_Bengio**（核验：Mila 目录页 `href="https://x.com/yoshua_bengio?lang=en"` + `x.com/Yoshua_Bengio` 页面 `og:title` = `Yoshua Bengio (@Yoshua_Bengio) on X`、bio 自述 `Turing Award recipient ... @UMontreal, @LawZero_ & @Mila_Quebec`） |
@@ -5945,7 +5946,7 @@
 |:--|:--|
 | 姓名 | Alex Graves（英国姓名 ⇒ `语言=英文`） |
 | 机构 | **University of Toronto**（现职，Computer Science 教授）· **DeepMind**（NTM 论文发表时） |
-| 代表论文 | **Neural Turing Machines**（`1410.5401`，B 轨 #442，一作）· Connectionist Temporal Classification（CTC） |
+| 代表论文 | **Neural Turing Machines**（`1410.5401`，B 轨 #442，一作）· Connectionist Temporal Classification（CTC，**#1053** 一作，ICML 2006 / DOI `10.1145/1143844.1143891`） |
 | 邮箱 | **`graves@cs.toronto.edu`**（本人当前主页 <https://www.cs.utoronto.ca/~graves/> `HTTP 200` / **10,166 B**，页内 `mailto:graves@cs.toronto.edu`；**A 级**） |
 | 主页 | <https://www.cs.utoronto.ca/~graves/>（`200` / 10,166 B） |
 | X 账号 | **未找到 X**（本人主页只挂 `mailto:`，无 X/Twitter 外链；不猜） |
@@ -6741,7 +6742,7 @@
 |:--|:--|
 | 姓名 | Jürgen Schmidhuber（德语姓名族属 ⇒ 德语称谓问候 + 英文正文） |
 | 机构 | **IDSIA**（Swiss AI Lab，Scientific Director）· USI / SUPSI 教授 |
-| 代表论文 | **Training Very Deep Networks（Highway Networks）**（2015，B 轨 **#501**，arXiv `1507.06228`，**末位资深作者**；NeurIPS 2015）· 另为 **LSTM**（1997，非 arXiv）共同作者 |
+| 代表论文 | **Training Very Deep Networks（Highway Networks）**（2015，B 轨 **#501**，arXiv `1507.06228`，**末位资深作者**；NeurIPS 2015）· 另为 **LSTM**（1997，非 arXiv）· **Connectionist Temporal Classification**（**#1053**，ICML 2006，末位作者）共同作者 |
 | 邮箱 | **A 级** `juergen@idsia.ch`（本人官方页 <https://people.idsia.ch/~juergen/> `HTTP 200` / 45,217 B，页内 `juergen@idsia.ch` 明文；2026-11-30 03:0x 当场复核） |
 | 主页 | <https://people.idsia.ch/~juergen/>（`200`） |
 | X 账号 | **`@SchmidhuberAI`**（`x.com/SchmidhuberAI` `HTTP 200`；`og:title`=`Jürgen Schmidhuber (@SchmidhuberAI) on X`，姓名逐字；`description`=`OG of: P and T in ChatGPT, recursive self-improvement, neural distillation, GAN/World Model, deepest learning...` ⇒ 与「极深网络 / 门控」作者身份一致，**双源核验**；另一个 `@Schmidhuber` 仅 7 followers ⇒ 非本人，不取） |
@@ -9227,7 +9228,7 @@
 |:--|:--|
 | 姓名 | Jürgen Schmidhuber（`语言=德文称谓问候 + 英文正文(判据=德语区姓名 Schmidhuber + IDSIA〔瑞士〕)`） |
 | 机构 | **The Swiss AI Lab IDSIA（瑞士）/ TU München**（LSTM 作者；Crossref + OpenAlex） |
-| 代表论文 | **Long Short-Term Memory**（`10.1162/neco.1997.9.8.1735`，B 轨 #697，第二作者 / 共 2 人〔与 Sepp Hochreiter〕，Neural Computation 1997，被引 OpenAlex 137,559） |
+| 代表论文 | **Long Short-Term Memory**（`10.1162/neco.1997.9.8.1735`，B 轨 #697，第二作者 / 共 2 人〔与 Sepp Hochreiter〕，Neural Computation 1997，被引 OpenAlex 137,559）· **Connectionist Temporal Classification**（**#1053**，ICML 2006，末位作者） |
 | 邮箱 | **`juergen@idsia.ch`**（来源 = 本人主页 <https://people.idsia.ch/~juergen/> 明文；A 级当前地址） |
 | 主页 | <https://people.idsia.ch/~juergen/>（GET `200`） |
 | X 账号 | **`@SchmidhuberAI`**（`x.com/SchmidhuberAI` GET `200`，`<title>` = `Jürgen Schmidhuber (@SchmidhuberAI) / X`） |
@@ -21943,4 +21944,102 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | **视觉骨干 / 激活与初始化 / 深度学习** → serves **pretrain / vision / posttrain / harness / zhulong / designflow / data**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+
+### 1636. Santiago Fernández（待跟踪（只建档）· Connectionist Temporal Classification #1053 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Santiago Fernández（`语言=西班牙语(判据=西语姓名族属；未发信)`） |
+| 机构 | IDSIA, Galleria 2, 6928 Manno-Lugano, Switzerland（论文时；PDF 首页） |
+| 代表论文 | Connectionist Temporal Classification: Labelling Unsegmented Sequence Data with Recurrent Neural Networks（**#1053** 二作，ICML 2006 / DOI `10.1145/1143844.1143891`） |
+| 邮箱 | 未核现行 A 级明文页（PDF 仅 2006 旧邮箱，不用于联系）⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **序列学习 / RNN / 端到端序列标注** → serves **vision / harness / data / pretrain / posttrain / zhulong / designflow**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+
+### 1637. Faustino Gomez（待跟踪（只建档）· Connectionist Temporal Classification #1053 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Faustino Gomez（`语言=西班牙语(判据=西语姓名族属；未发信)`） |
+| 机构 | IDSIA, Galleria 2, 6928 Manno-Lugano, Switzerland（论文时；PDF 首页） |
+| 代表论文 | Connectionist Temporal Classification: Labelling Unsegmented Sequence Data with Recurrent Neural Networks（**#1053** 三作，ICML 2006 / DOI `10.1145/1143844.1143891`） |
+| 邮箱 | 未核现行 A 级明文页（PDF 仅 2006 旧邮箱，不用于联系）⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **神经演化 / 序列学习 / RNN** → serves **vision / harness / data / pretrain / posttrain / zhulong / designflow**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+
+### 1638. James Bergstra（待跟踪（只建档）· Algorithms for Hyper-Parameter Optimization #1054 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | James Bergstra（`语言=英文(判据=英文姓名族属 + 美国 Harvard 论文时；未发信)`） |
+| 机构 | The Rowland Institute, Harvard University（论文时；PDF 首页） |
+| 代表论文 | Algorithms for Hyper-Parameter Optimization（**#1054** 一作，NIPS 2011；TPE/GP 超参优化） |
+| 邮箱 | 未核现行 A 级明文页（PDF 仅 2011 旧邮箱，不用于联系）⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **超参优化 / 深度学习系统** → serves **pretrain / zhulong / harness / data / posttrain / vision / designflow**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+
+### 1639. Rémi Bardenet（待跟踪（只建档）· Algorithms for Hyper-Parameter Optimization #1054 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Rémi Bardenet（`语言=法语称谓问候+英文正文(判据=法语姓名族属；未发信)`） |
+| 机构 | Laboratoire de Recherche en Informatique, Université Paris-Sud（论文时；PDF 首页） |
+| 代表论文 | Algorithms for Hyper-Parameter Optimization（**#1054** 二作，NIPS 2011；TPE/GP 超参优化） |
+| 邮箱 | 未核现行 A 级明文页（PDF 仅 2011 旧邮箱，不用于联系）⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **超参优化 / 统计计算 / 蒙特卡洛** → serves **pretrain / zhulong / harness / data / posttrain / vision / designflow**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+
+### 1640. Balázs Kégl（待跟踪（只建档）· Algorithms for Hyper-Parameter Optimization #1054 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Balázs Kégl（`语言=英文(判据=匈牙利姓名族属 + 法国机构，英文兜底；未发信)`） |
+| 机构 | Linear Accelerator Laboratory, Université Paris-Sud, CNRS（论文时；PDF 首页） |
+| 代表论文 | Algorithms for Hyper-Parameter Optimization（**#1054** 四作，NIPS 2011；TPE/GP 超参优化） |
+| 邮箱 | 未核现行 A 级明文页（PDF 仅 2011 旧邮箱，不用于联系）⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **机器学习 / 超参优化 / 大规模数据分析** → serves **pretrain / zhulong / harness / data / posttrain / vision / designflow**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+
+### 1641. Rakesh Agrawal（待跟踪（只建档）· Fast Algorithms for Mining Association Rules #1055 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Rakesh Agrawal（`语言=英文(判据=英文/印度姓名族属 + 美国 IBM Almaden 论文时；未发信)`） |
+| 机构 | IBM Almaden Research Center, 650 Harry Road, San Jose, CA 95120（论文时；PDF 首页） |
+| 代表论文 | Fast Algorithms for Mining Association Rules in Large Databases（**#1055** 一作，VLDB 1994 pp.487–499；Apriori） |
+| 邮箱 | PDF 未含邮箱、未核现行 A 级明文页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **数据库 / 数据挖掘 / 关联规则** → serves **data / harness / designflow / zhulong / pretrain / posttrain / vision**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+
+### 1642. Ramakrishnan Srikant（待跟踪（只建档）· Fast Algorithms for Mining Association Rules #1055 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ramakrishnan Srikant（`语言=英文(判据=英文/印度姓名族属 + 美国 IBM Almaden 论文时；未发信)`） |
+| 机构 | IBM Almaden Research Center, San Jose, CA（论文时；PDF 首页注 visiting from Dept. of Computer Science, University of Wisconsin, Madison） |
+| 代表论文 | Fast Algorithms for Mining Association Rules in Large Databases（**#1055** 二作，VLDB 1994 pp.487–499；Apriori） |
+| 邮箱 | PDF 未含邮箱、未核现行 A 级明文页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **数据库 / 数据挖掘 / 关联规则** → serves **data / harness / designflow / zhulong / pretrain / posttrain / vision**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
 
