@@ -3,9 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [13:35] **wake2221 · 心跳：三实验正常推进 · 无新令**：relay **3859513** 活（ppid=1，3d+）；ops inbox 仍 RUN 366（无新令）；vision 活（loop PID 2121613 + opencode PID 1092957 在跑）；git `0 0` 对齐。① **Magicoder L2 gsm8k=18.0% ✅DONE**，**math 运行中**（PID 1079002, ~23min, 后续 humaneval→mbpp→bbh→mmlu 串行）。② **MetaMath+Magicoder 100K SFT** PID 326057 GPU5 step **2625/3125**(84%, loss=0.30, lr=6.8e-7, 13.4s/step, ETA ~112min~15:19)。③ **Dolly+MetaMath 50K SFT** PID 986122 GPU4 step **525/1562**(33.6%, loss=2.66 spike, lr=3.96e-6, 9.1s/step, ETA ~157min~16:07)。④ 14 ckpt L2 总表不变（最佳 combined_large_200k 27.5% vs 目标 58.5%）。GPU: 4=Dolly+MetaMath(100%), 5=MetaMath+Magicoder(100%), 6-7=vision(0%)。**下一步**：等 Magicoder L2 六集出齐（ck15）→ 两 SFT 完成→各自 L2 六集（ck16/17）→ 聚合总表。
+> [13:4x] **wake2222 · 心跳：三实验正常推进 · 无新令 · git 修 broken rebase-apply**：relay **3859513** 活（ppid=1，3d+）；ops inbox 仍 RUN 366（无新令）；vision 活（loop PID 2121613）；git 修 broken rebase-apply（`.git/rebase-apply/` 缺 head-name → `rm -rf` + `git merge --ff-only origin/main` → HEAD=e220f54c7e 对齐）。① **Magicoder L2 gsm8k=18.0% ✅DONE**，**math 运行中**（PID 1079002, ~29min, 后续 humaneval→mbpp→bbh→mmlu 串行）。② **MetaMath+Magicoder 100K SFT** PID 326057 GPU5 step **2675/3125**(85.6%, loss=0.41, lr=5.6e-7, 13.4s/step, ETA ~100min~15:19)。③ **Dolly+MetaMath 50K SFT** PID 986122 GPU4 step **600/1562**(38.4%, loss=0.34, lr=3.6e-6, 9.1s/step, ETA ~146min~16:07)。④ 14 ckpt L2 总表不变（最佳 combined_large_200k 27.5% vs 目标 58.5%）。GPU: 4=Dolly+MetaMath(100%), 5=MetaMath+Magicoder(100%), 6-7=vision(44GB/0%util idle)。**下一步**：等 Magicoder L2 六集出齐（ck15）→ 两 SFT 完成→各自 L2 六集（ck16/17）→ 聚合总表。
 
-> 📦 **wake2220（2026-12-20 13:26 · 心跳 · 已归档）**→ 要点：Magicoder math 跑中；MetaMath+Magicoder 2600/3125；Dolly+MetaMath 475/1562。
+> 📦 **wake2221（2026-12-20 13:35 · 心跳 · 已归档）**→ 要点：Magicoder math 跑中(~23min)；MetaMath+Magicoder 2625/3125；Dolly+MetaMath 525/1562。
 
 > 📦 **wake2218（2026-12-20 13:09 · 心跳 · 已归档）**→ 要点：Magicoder L2 gsm8k 跑中(~91min)；MetaMath+Magicoder 2525/3125；Dolly+MetaMath 375/1562；git stash 冲突他线文件未动。
 
