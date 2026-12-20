@@ -84,9 +84,9 @@ ETA: (实测 2026-12-18 10:27 刷新(T59) · 主窗口 T2=09:52→now + 短窗 T
   执行动作：报告中把 wall>=1790 的题单列一列（标 timeout-budget），从能力结论中剥离（铁律2 infra≠能力）。下一轮是否改 2400s 由用户令决定。 -->
 ```
  PHASE:        Phase 10 · 五组并发评测：✅✅ 4/5 组 SWE-bench + TB 全收口出报告：(A) deepseek-v4-pro 1213（✅ 6 臂全收口+重 eval+报告，最终 61.4/63.6/62.8/62.4/60.4/80.4%，arm5 qiming 修复后 80.4%）· (B) qwen/kimi/glm/flash 4 组（✅ kimi/glm/flash 全完成出报告；🔴 qwen arm5 qiming resume 中 file441 剩~59）· (C) ✅ TB 6×89 首轮(1214) · (D) ✅ TB 2.1 enableBash 重跑(1219) · (E) 🔴 RSI-Infra-Bench 硬阻塞 BLOCKED(H200≥130GiB)
-  当前动作:    12-20 22:40 例行巡检(无新令，WAITING=1 异步 predict 运行中)。✅ qwen arm5 resume 存活(437097，valid json 444/500, 剩~56, 串行硬瓶颈，最新文件 22:41 sympy-15345 仍推进)。✅ relay 4104252 ppid=1 健康。✅ 0 runaway(本线无 >50GB RSS/>800%CPU；高RSS ~59G 全 pretrain_launcher mamba2 别线不碰)。两 12-20 令均已交付(RSI H200 硬阻塞 BLOCKED + qiming RCA)。git HEAD==origin/main(0/0，仅别线文件脏)。ERROR=0。
-   下一步:    ① qwen arm5 resume 收口(剩~56，ETA 12-24~12-25)→ scan --apply 清假 patch(arm5 infra=32 假/空) → eval → 报告。② 巡检 relay+进度+git(防复发)。③ RSI 等用户/运维裁定 H200 主机或换评测集。
-  阻塞:        ① RSI-Infra-Bench 硬阻塞=无 H200 级(≥130GiB) GPU（本机/.12/.29 均 H100 80GB），需用户/运维给硬件或换评测集。② qwen arm5 resume 串行推进（剩~59，sympy 超时题密集，需数天）。
+  当前动作:    12-20 22:47 例行巡检(无新令，WAITING=1 异步 predict 运行中)。✅ qwen arm5 resume 存活(437097，valid json 445/500, 剩~55, 串行硬瓶颈，最新文件 22:46 sympy-15349 仍推进)。✅ relay 4104252 ppid=1 健康。✅ 0 runaway(本线无 >50GB RSS/>800%CPU；高RSS ~59G 全 pretrain_launcher mamba2 别线不碰)。两 12-20 令均已交付(RSI H200 硬阻塞 BLOCKED + qiming RCA)。git HEAD==origin/main(0/0，仅别线文件脏)。ERROR=0。
+    下一步:    ① qwen arm5 resume 收口(剩~55，ETA 12-24~12-25)→ scan --apply 清假 patch(arm5 infra=32 假/空) → eval → 报告。② 巡检 relay+进度+git(防复发)。③ RSI 等用户/运维裁定 H200 主机或换评测集。
+  阻塞:        ① RSI-Infra-Bench 硬阻塞=无 H200 级(≥130GiB) GPU（本机/.12/.29 均 H100 80GB），需用户/运维给硬件或换评测集。② qwen arm5 resume 串行推进（剩~55，sympy 超时题密集，需数天）。
   ERROR_COUNT:  0
 ```
 
