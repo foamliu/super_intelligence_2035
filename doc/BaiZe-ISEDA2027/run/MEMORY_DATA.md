@@ -1,8 +1,8 @@
 # MEMORY_DATA.md — BaiZe 正式训练数据准备 · 运行时状态
 
-> ✅ **第1173轮 · 12-20 · 例行巡检（13:1x · 无新令）**：用户令「放行 ckpt 分析实验 A/B/C」全量闭环无遗留，本轮复核：① **A/B/C 产物在盘**（报告 11KB + `ckpt_expA_structure.json` + `ckpt_expB_alpha/` 9 点(2000~540000) + `ckpt_expC_delta/` 5 对 + `ckpt_expBC_summary.json` + `.done`）；② **吞吐红线 ✅ 绿**——pretrain 13:1x 心跳 iter **547310/700000**、master Step Time **7.76–8.09s/896–935 TFLOP/s**、0 NaN/0 skip、ckpt 546000 ✅（下个 548000≈14:15）、L1 540k 60.50%/L2 540k 22.67%；③ relay v2 **693857 ppid=1** 健康（单实例，etime 3-18:24）；④ inbox mtime Dec12 08:55 未变、无 data 新令（RUN_ID=366）；⑤ S3 分词 0 进程仍暂停（等 S2 ~2027-01-03）；⑥ 1-bit UD-IQ1_S 217G 完好；⑦ git 现 shared-tree 分叉（local HEAD=8b168a9a35 ahead1/behind12），**data 线文件与 origin/main 一致**（diff 空），本轮纯对象库法提交；⑧ disk 40/81/90。**无剩余工作，设 WAITING:0**。
+> ✅ **第1174轮 · 12-20 · 例行巡检（13:19 · 无新令）**：用户令「放行 ckpt 分析实验 A/B/C」全量闭环无遗留，本轮复核一致：① **A/B/C 产物在盘**（报告 11KB + `ckpt_expA_structure.json` + `ckpt_expB_alpha/` 9 点 + `ckpt_expC_delta/` 5 对 + `ckpt_expBC_summary.json` + `.done`）；② **吞吐红线 ✅ 绿**——pretrain 13:15 心跳 iter **547310/700000**、master Step Time **7.79–8.00s/907–930 TFLOP/s**、0 NaN/0 skip、ckpt 546000 ✅（下个 548000≈14:15）、L1 540k 60.50%/L2 540k 22.67%；③ relay v2 **693857 ppid=1** 健康（单实例）；④ inbox mtime Dec12 08:55 未变、无 data 新令（RUN_ID=366）；⑤ S3 分词 0 进程仍暂停（等 S2 ~2027-01-03）；⑥ 1-bit UD-IQ1_S 217G 完好；⑦ git fetch 后 data 线文件（MEMORY_DATA.md/daily/任务书）与 HEAD、origin/main 均 **diff 空**（本轮无新提交，1173 已落 origin/main）；⑧ disk 40/81/90。**无剩余工作，设 WAITING:0**。
 
-> 📦 第1165~1172轮例行巡检原文已归档 `daily-memories-data/2026-12-20.md`。核心（状态全程一致）：A/B/C 三实验全量闭环（报告+9点α+5对ΔW+summary JSON 全在盘）· 吞吐红线绿（pretrain iter 547310/700000、step 7.7–8.2s、0 NaN、ckpt 546000、L1 540k 60.50%/L2 540k 22.67%）· relay v2 693857 ppid=1 健康（单实例）· inbox Dec12 未变 RUN_ID 366 无新令 · 1-bit 217G 完好 · S3 暂停 · disk 40/81/90。
+> 📦 第1165~1173轮例行巡检原文已归档 `daily-memories-data/2026-12-20.md`。核心（状态全程一致）：A/B/C 三实验全量闭环（报告+9点α+5对ΔW+summary JSON 全在盘）· 吞吐红线绿（pretrain iter 547310/700000、step 7.7–8.2s、0 NaN、ckpt 546000、L1 540k 60.50%/L2 540k 22.67%）· relay v2 693857 ppid=1 健康（单实例）· inbox Dec12 未变 RUN_ID 366 无新令 · 1-bit 217G 完好 · S3 暂停 · disk 40/81/90。
 
 > ✅ **第1150轮 · 12-20 用户令「放行实验 A/B/C」全量闭环（11:00 完成）**：B 全 9 点 + C 全 5 对全数落盘，报告 `run/data/ckpt_analysis_experiments_20261220.md` 已更新为全量版。**结果**：① **B α 演化(9 点)**=α 均值 6.389(2000,近随机)→3.502(10000,迅速结构化)→4.0-4.4(50k-540k 平台)，最大变化在**前 10k 步**（attn 11.9→3.4、mlp 6.0→3.5），之后 attn 钉 2.9-3.0/mamba 4.0-4.5/mlp 4.0-4.8，**无 α<2 恶化=无过拟合迹象**；② **C 差异轨迹(5 对)**=base→latest rel_delta 1.95/cosine 0.034(EXTREME, 538k 步全量重写)，相邻 100k 窗 rel_delta 0.966→0.836 递减、cosine 0.489→0.624 递增=**收敛未冻结**；③ **吞吐红线 ⚠️ 触发一次并处置**：4 线程背靠背跑在 10:46 出现 8.72/8.29/8.38 **三连 >8.0s**（B 点 4.4GB safetensors 读抢 NFS I/O），**按令立即 pkill + 降线程 4→2**，其后 7.7-7.95s 仅孤立 8.01/8.06、**无三连**=达标。④ **修复 1148 遗留分类 bug**：`down_proj`(MLP) 在 2000/540000/2000→540000 三份 JSON 被误标 mamba，已重标注并重算 by_class（数值本身正确）。原始 JSON 全落 `run/data/ckpt_exp*`。**设 WAITING:0**（实验全部完成，无阻塞）。
 
@@ -128,7 +128,7 @@ WAITING: 0
 ```
 PHASE:        用户令 12-20「放行 ckpt 分析实验 A/B/C」✅ 全量闭环；S3 分词仍暂停（等 S2）
   已完成:       cimi MCP 健康 · 1-bit UD-IQ1_S 下载完成(217G) · llama.cpp CPU 测速 · S3 调研报告 · D1+D2 全部完成 · CPU 微调工具调研 12-19 · 12-20 ckpt 分析调研闭环 · **实验 A 闭环(2.2203B/323张量/24mamba+4attn+28mlp)** · **实验 B 全 9 点 α 谱(6.39→3.50→4.0-4.4 平台,无 α<2=无过拟合)** · **实验 C 全 5 对差异(base→latest rel_delta1.95 EXTREME/相邻窗 0.966→0.836 收敛未冻结)** · 吞吐红线全程实测 <8.0s(唯一三连>8.0s 已按令降线程处置) · ops relay v2 健康(PID 693857)
-         当前动作:     Dec20(第1170轮) 例行巡检：A/B/C 三实验已全量闭环无遗留，交付物全在盘。无新令、无后台进程、吞吐绿（pretrain step 7.7-8.0s，master 908-941 TFLOP/s，iter 547310）。
+         当前动作:     Dec20(第1174轮) 例行巡检：A/B/C 三实验已全量闭环无遗留，交付物全在盘。无新令、无后台进程、吞吐绿（pretrain step 7.79-8.00s，master 907-930 TFLOP/s，iter 547310）。
        下一步:       无（本轮无剩余工作）。S3 分词等 S2 完成(~2027-01-03)后恢复；Baize-2B 后训练 ckpt 交付后可用 modeldelta 做 base vs SFT/RL 对照。
                           阻塞:         无。S3 暂停属等 S2 排期（用户令 Dec9）。
   ERROR_COUNT:  0
