@@ -6,7 +6,7 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（01:23·12-21·例行巡检·无新令）**：训练健康——master **Step Time 7.67–8.44s / ~859–945 TFLOP/s/GPU**·0 NaN·**worker iteration 552860/700000**(01:02:06)·lm loss 1.5045·grad norm 0.113·skipped 0·nan 0·ckpt **552000 ✅**(23:07 saved)·next **554000≈03:3x**·进程全活 ppid=1：train.sh **1987411**/torchrun rank0 **2003902**(master_addr=10.239.2.12 rank0=.12)+ssh .29 rank1 **1995247**·relay v2 **693857**·data loop **520833**(deepseek ✅)·L1 autoq **1288663**·L2 autoq **2611414**·**L2@550k ✅ COMPLETE Avg=19.83%**·**@550k L1=60.50%**·inbox mtime 12-12 08:55 未变·.last_run_id.12=.17=366·git 0 behind/0 ahead·**无新令**。
+> 📋 **心跳（01:26·12-21·例行巡检·无新令）**：训练健康——master **Step Time 7.67–8.44s / ~859–945 TFLOP/s/GPU**·loss scale 1.0(=0 NaN)·**worker iteration 552860/700000**(01:02:06)·lm loss 1.5045·lr 1e-3·skipped 0·nan 0·ckpt **552000 ✅**(23:07 saved)·next **554000≈03:3x**·进程全活 ppid=1：train.sh **1987411**/torchrun rank0 **2003902**(master_addr=10.239.2.12 rank0=.12)+ssh .29 rank1 **1995247**·relay v2 **693857**·data loop **520833**(deepseek ✅)·L1 autoq **1288663**·L2 autoq **2611414**·**L2@550k ✅ COMPLETE Avg=19.83%**·**@550k L1=60.50%**·inbox mtime 12-12 08:55 未变·.last_run_id.12=.17=366·git 0 behind/0 ahead·无 index.lock/rebase·**无新令**。⚠️ data ckpt-analysis 实验（opencode 2564042，data loop 520833 派发）在跑，step time 偶见 8.0–8.44s 略高于基线 ~7.9s，仍在可接受范围、未持续 >8s 三轮，观察不干预。
 
 > 📦 12-21 00:04~01:05 例行巡检心跳已归档 → daily-memories/2026-12-21.md（均无新令·训练 552300→552560+ 健康·step 7.76–8.30s·0 NaN/0 skip·ckpt 552000 ✅·relay v2 693857/data loop 520833 deepseek/L1 autoq 1288663/L2 autoq 2611414 均 ppid=1·L2 550k 五集 DONE 22.80%·math 崩 OverflowError 已修 + 后台重跑 [87/100] acc 5.7% 推进中）
 
