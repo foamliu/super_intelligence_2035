@@ -3,7 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [16:31] **wake2241 · 心跳：4 进程全活 · MetaMath_full SFT step 30/12311 · 3 L2 eval 跑中无出数 · 无新令**：relay **3859513** 活（ppid=1，3d+）；ops inbox 仍 RUN 366（无新令）；git `0 0` 对齐。① **full MetaMath 393K SFT (ck18, GPU4)** step **30/12311**(0.2%, loss~1.0, 10.1s/step, ETA~34h, PID 1266964 活, 一次 OOM warning 已恢复)。② **Dolly+MetaMath L2 gsm8k (ck17)** 跑中 22min（PID 1257565, wait 989687, 无 results.json 落盘）。③ **Magicoder L2 mbpp (ck15)** 跑中 37min（PID 1243185, wait 4087302, 后续 bbh→mmlu）。④ **MetaMath+Magicoder L2 gsm8k (ck16)** 跑中 1h09m（PID 1211494, wait 329067）。⑤ 14 ckpt L2 总表不变（最佳 combined_large_200k 27.5% vs 目标 58.5%）。GPU: 4=MetaMath_full(100%), 5=idle, 6-7=vision。**下一步**：等 3 L2 eval 出数 → 聚合 17 ckpt 总表 → MetaMath_full 监控。
+> [16:37] **wake2242 · 心跳：4 进程全活 · MetaMath_full SFT step 60/12311 · 3 L2 eval 跑中无出数 · 无新令**：relay **3859513** 活（ppid=1，3d+）；ops inbox 仍 RUN 366（无新令）；git `0 0` 对齐。① **full MetaMath 393K SFT (ck18, GPU4)** step **60/12311**(0.5%, loss~0.88, 10s/step, ETA~34h, PID 1266964 活, OOM @step2 已恢复)。② **Dolly+MetaMath L2 gsm8k (ck17)** 跑中 27min（PID 1257565, 无 results.json）。③ **Magicoder L2 mbpp (ck15)** 跑中 42min（PID 1243185, 后续 bbh→mmlu）。④ **MetaMath+Magicoder L2 gsm8k (ck16)** 跑中 1h14m（PID 1211494）。⑤ 14 ckpt L2 总表不变（最佳 combined_large_200k 27.5% vs 目标 58.5%）。GPU: 4=MetaMath_full(100%), 5=idle, 6-7=vision。**下一步**：等 3 L2 eval 出数 → 聚合 17 ckpt 总表 → MetaMath_full 监控。
+
+> 📦 **wake2241（2026-12-20 16:31 · 心跳 · 已归档）**→ 要点：MetaMath_full SFT step 30/12311；3 L2 eval 跑中无出数。
 
 > 📦 **wake2240（2026-12-20 16:20 · 心跳 · 已归档）**→ 要点：Dolly+MetaMath SFT ✅DONE(16:07)→L2 gsm8k 起跑(ck17)；起 full MetaMath 393K SFT(ck18,GPU4,ETA~34h)；Magicoder L2 humaneval=32%✅→mbpp 起跑；MetaMath+Magicoder L2 gsm8k 跑中。
 
