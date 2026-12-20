@@ -14,10 +14,14 @@
     "terminal_bench_4_1": {
       "official_url": "https://www.tbench.ai/news/terminal-bench-4-1",
       "leaderboard_url": "https://www.tbench.ai/",
-      "github": "harbor-framework/terminal-bench (implies Harbor framework)",
-      "version": "4.1",
+      "github": "harbor-framework/terminal-bench",
+      "version": "4.1.0",
       "release_date": "2026-11-09",
       "task_count": 66,
+      "cpu_only_tasks": 63,
+      "gpu_tasks": 3,
+      "run_command": "harbor run -d terminal-bench/terminal-bench@4.1.0 -a mini-swe-agent -m <model> -n <concurrency> --env docker",
+      "time_limit_per_task": "8 hours",
       "categories": {
         "Software": 18,
         "Science": 14,
