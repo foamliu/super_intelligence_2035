@@ -1,188 +1,208 @@
 {
-  "survey_date": "2026-12-20",
-  "survey_by": "vision agent",
-  "model_under_test": "DeepSeek-V4.1-Flash-1214 1-bit (UD-IQ1_S, 232.98GB)",
-  "local_throughput": {
-    "gen_tok_s_optimistic": "15.0-15.6",
-    "gen_tok_s_conservative": "7.4",
-    "prompt_tok_s": "48.6",
-    "config_optimistic": "ggml-org build-ggml v1.2.0-dev, --load-mode mmap+mlock, ngl 24, ncmoe 8, moe-cache-cpu-share 0.95",
-    "config_conservative": "double-card GPU6+7, ngl 24, ncmoe 8, moe-cache-cpu-share 0.95",
-    "note": "optimistic = ggml-org全优化无需sudo; conservative = 当前双卡最优实测"
+  "meta": {
+    "agent": "vision",
+    "date": "2026-12-20",
+    "task": "调研 4 个新评测集 + 给 ETA",
+    "machine": "10.252.32.17",
+    "load_at_survey": 177.43,
+    "docker_version": "24.0.7",
+    "kvm_available": false,
+    "python_version": "3.10.22",
+    "harbor_installed": false,
+    "gpu_available": "GPU6+7 (A40 46GB each, idle)",
+    "ram_available_gb": 671
   },
   "benchmarks": {
     "terminal_bench_4_1": {
-      "official_url": "https://www.tbench.ai/news/terminal-bench-4-1",
-      "leaderboard_url": "https://www.tbench.ai/",
-      "github": "harbor-framework/terminal-bench",
-      "version": "4.1.0",
-      "release_date": "2026-11-09",
-      "task_count": 66,
-      "cpu_only_tasks": 63,
-      "gpu_tasks": 3,
-      "run_command": "harbor run -d terminal-bench/terminal-bench@4.1.0 -a mini-swe-agent -m <model> -n <concurrency> --env docker",
-      "time_limit_per_task": "8 hours",
-      "categories": {
-        "Software": 18,
-        "Science": 14,
-        "ML": 11,
-        "Operations": 9,
-        "Hardware": 5,
-        "Security": 5,
-        "Media": 4
+      "official_repo": "https://github.com/harbor-framework/terminal-bench",
+      "official_leaderboard": "https://www.tbench.ai/",
+      "version": "v4.1.0",
+      "release_date": "2026-11-03",
+      "task_count_full": 66,
+      "task_count_cpu_only": 63,
+      "categories": "Software 18, Science 14, ML 11, Operations 9, Security 5, Hardware 5, Media 4",
+      "evaluation_form": "沙盒 Docker 容器内完成终端任务（命令行），agent 通过 Bash 操作",
+      "scoring": "task-specific verifier（0/1），resolution rate = 通过任务数/总任务数",
+      "trials_per_task": 5,
+      "harness": "Harbor (harbor run -d terminal-bench/terminal-bench@4.1.0)",
+      "entry_point": "harbor run -d terminal-bench/terminal-bench@4.1.0 -a <agent> -m <model> -n <concurrent> -k 5",
+      "docker_required": true,
+      "gpu_required": "3 tasks require H100（CPU-only 子集 = 63 题可跳过）",
+      "python_required": ">=3.12",
+      "harbor_version_required": ">=0.28.0, <1.0.0",
+      "best_score": "71.2% (Copilot Fusion / GitHub Copilot, max)",
+      "ds_v41_flash_score": "57.0% (Claude Code, max) / 44.95% (mini-SWE-agent)",
+      "sources": [
+        "https://github.com/harbor-framework/terminal-bench/releases/latest",
+        "https://www.tbench.ai/",
+        "https://snorkel.ai/leaderboard/terminal-bench/",
+        "https://evalscope.readthedocs.io/en/latest/benchmarks/terminal_bench_v4_1.html"
+      ],
+      "feasibility": {
+        "docker": "✅ 已装 (v24.0.7)",
+        "python_3_12": "❌ 当前 3.10，需建 3.12 venv",
+        "harbor": "❌ 未装，需 pip install harbor>=0.28.0",
+        "kvm": "N/A（TB 用 Docker 容器不需 KVM）",
+        "gpu": "⚠️ 3 题需 H100，本机仅 A40；用 CPU-only 63 题子集可跑",
+        "disk": "✅ 295GB free /，任务镜像约需 50-100GB",
+        "network": "需代理拉 Docker Hub 镜像",
+        "verdict": "需适配（装 Python 3.12 venv + Harbor + 代理拉镜像），CPU-only 子集可跑"
       },
-      "eval_format": "沙盒终端环境，agent 用 bash 工具完成多步骤真实任务",
-      "harness": "mini-swe-agent (model-agnostic, 单一 bash 工具)",
-      "grading": "task-specific verifier (RewardKit Worker 安全执行), 按 final artifact 判分; 4.1 改进了 anti-reward-hack",
-      "env_dependencies": ["Docker (容器沙盒)", "Harbor framework", "外网(拉取任务镜像)"],
-      "median_expert_hours": 4,
-      "range_expert_hours": "<1 to 60",
-      "reference_tokens_per_run": "43.26M tokens / 66 tasks × 3 runs = ~218k tokens/trial",
-      "feasibility": "能跑 (Docker ✅, 需克隆 Harbor/TB repo + 配 model endpoint)",
-      "blockers": [],
-      "eta_serial_optimistic_hours": 240,
-      "eta_serial_conservative_hours": 490,
-      "eta_3concurrent_optimistic_hours": 80,
-      "eta_3concurrent_conservative_hours": 163,
-      "eta_notes": "66 tasks × ~218k tokens/task; 15.0 tok/s → 66×218k/15/3600=266h(serial); 7.4 tok/s → 539h(serial); 3并发分别 89h/180h. 实际agent有IO等待,可能更快."
+      "eta": {
+        "model": "DS-V4.1 1-bit (local, 7.4 tok/s gen) 或 cloud API",
+        "assumptions": "agent avg 50 turns/task, ~300 output tok/turn, 5 trials",
+        "local_1bit_fast": "66 tasks × 5 trials × ~25 min/trial / 4 concurrent ≈ 14h（乐观，load 低）",
+        "local_1bit_slow": "66 tasks × 5 trials × ~50 min/trial / 4 concurrent ≈ 28h（悲观，load 高）",
+        "cpu_only_63_fast": "63 × 5 × 25min / 4 ≈ 13h",
+        "cpu_only_63_slow": "63 × 5 × 50min / 4 ≈ 26h",
+        "cloud_api_fast": "66 × 5 × ~10min / 4 ≈ 5.5h（doubao-pro 等 ~50 tok/s）",
+        "cloud_api_slow": "66 × 5 × ~20min / 4 ≈ 11h",
+        "note": "leaderboard 实测 Duration/Test 中位数 ~30-55min（含 API 模型），1-bit 本地推理会慢 3-5x"
+      }
     },
     "terminal_bench_science_0_1": {
-      "official_url": "https://www.tbench.ai/news/terminal-bench-science-0-1",
-      "site_url": "https://www.terminal-bench-science.ai/announcement",
-      "github": "harbor-framework/terminal-bench-science",
-      "version": "0.1.0",
+      "official_repo": "https://github.com/harbor-framework/terminal-bench-science",
+      "official_site": "https://www.terminal-bench-science.ai/",
+      "version": "0.1",
       "release_date": "2026-08-27",
-      "led_by": "Stanford University researchers + Terminal-Bench team",
       "task_count": 70,
-      "domains": {
-        "Life Sciences": 19,
-        "Physical Sciences": 17,
-        "Earth Sciences": 8,
-        "Mathematical Sciences": 17,
-        "Engineering Sciences": 9
+      "domains": "Life 19, Physical 17, Earth 8, Mathematical 17, Engineering 9",
+      "task_types": "科学数据分析、统计推断、仿真、优化、定理证明、图像重建、信号处理、逆问题、传感器校准、模型拟合、分类、科学机器学习",
+      "evaluation_form": "终端环境完成科研工作流，与 TB 4.1 同框架（Harbor + Docker）",
+      "scoring": "task-specific tests（确定性），3 trials/task，pass@1",
+      "harness": "Harbor / mini-swe-agent",
+      "entry_point": "harbor run -d terminal-bench-science/terminal-bench-science -a <agent> -m <model> -k 3",
+      "docker_required": true,
+      "gpu_required": "未明确提及 H100 需求",
+      "python_required": ">=3.12 (Harbor)",
+      "relationship_to_tb41": "独立集，不同任务，科学领域；同一 Harbor 框架",
+      "best_score": "78.1% (Copilot Fusion), 68.1% (GPT-6 Astra), 30.0% (Claude Opus 5 原始)",
+      "ds_v41_flash_score": "15.7% (Codex)",
+      "sources": [
+        "https://www.tbench.ai/news/terminal-bench-science-0-1",
+        "https://www.terminal-bench-science.ai/announcement",
+        "https://www.tbench.ai/leaderboard/terminal-bench-science/0.1"
+      ],
+      "feasibility": {
+        "docker": "✅ 已装",
+        "python_3_12": "❌ 需 3.12 venv",
+        "harbor": "❌ 需安装",
+        "verdict": "需适配（同 TB 4.1 前置），基础设施一致"
       },
-      "relationship_to_tb41": "独立集 (不同任务集, 同一 Harbor 框架 + mini-swe-agent harness)",
-      "eval_format": "同 TB 4.1: 沙盒终端, agent 完成科研工作流",
-      "harness": "mini-swe-agent",
-      "grading": "task-specific tests, 可复现的 task-specific verifier",
-      "env_dependencies": ["Docker (容器沙盒)", "Harbor framework", "HF gated dataset (任务文件)", "外网"],
-      "top_score": "Claude Opus 5 = 30.0%",
-      "feasibility": "能跑 (Docker ✅, 需 HF auth + 克隆 repo)",
-      "blockers": ["HF auth 未登录 (需 hf auth login 拉取 gated 任务文件)"],
-      "eta_serial_optimistic_hours": 260,
-      "eta_serial_conservative_hours": 520,
-      "eta_3concurrent_optimistic_hours": 87,
-      "eta_3concurrent_conservative_hours": 173,
-      "eta_notes": "70 tasks × ~218k tokens/task (估, 同TB格式); ETA 同 TB 4.1 量级."
+      "eta": {
+        "assumptions": "70 tasks × 3 trials, agent avg 50 turns, ~300 output tok/turn",
+        "local_1bit_fast": "70 × 3 × ~25min / 4 concurrent ≈ 22h",
+        "local_1bit_slow": "70 × 3 × ~50min / 4 concurrent ≈ 44h",
+        "cloud_api_fast": "70 × 3 × ~10min / 4 ≈ 9h",
+        "cloud_api_slow": "70 × 3 × ~20min / 4 ≈ 18h"
+      }
     },
     "osworld_v2_1": {
-      "official_url": "https://osworld-v2.xlang.ai",
-      "github": "xlang-ai/OSWorld-V2",
-      "release_url": "https://github.com/xlang-ai/OSWorld-V2/releases/tag/osworld-v2.1",
+      "official_repo": "https://github.com/xlang-ai/OSWorld-V2",
+      "official_site": "https://osworld-v2.xlang.ai/",
       "version": "osworld-v2.1",
       "release_date": "2026-09-16",
-      "status": "active (recommended)",
       "task_count": 108,
       "offline_subset": 82,
-      "eval_format": "真实 Ubuntu VM, agent 通过截图+鼠标+键盘完成长周期桌面任务",
-      "harness": "DesktopEnv (Docker or AWS VM), 参考agent: Claude/GPT/Qwen",
-      "grading": "weighted checkpoints (partial credit) 或 strict pass; evaluator 比对文件/UI状态/网站数据",
-      "env_dependencies": [
-        "Python >= 3.12",
-        "uv",
-        "Docker (KVM-capable host) 或 AWS account",
-        "HuggingFace gated dataset (osworld_v2_tasks + osworld_v2_assets_gated)",
-        "imageio-ffmpeg >= 0.6.0",
-        "自托管 mocked websites (Task-Web/OSWorld-web)",
-        "自托管 GitLab (GitLab-backed tasks)",
-        "GUI / VM (Ubuntu 22.04 desktop)"
+      "evaluation_form": "Ubuntu VM (Docker 或 AWS)，agent 通过截图+鼠标+键盘操作桌面应用",
+      "scoring": "weighted checkpoints (partial credit) 或 binary success",
+      "harness": "DesktopEnv (run_multienv_*.py)",
+      "entry_point": "python scripts/python/run_multienv_claude.py --benchmark_release osworld-v2.1",
+      "docker_required": true,
+      "kvm_required": true,
+      "gpu_required": "不需要 GPU 计算（截图由 VM 提供）",
+      "python_required": ">=3.12",
+      "additional_deps": "自托管 OSWorld-web（mocked websites）、GitLab（部分任务）、HF gated dataset 访问权",
+      "best_score": "89.3% (Claude Fable 5.2, partial credit, offline subset)",
+      "ds_v41_flash_score": "83.3% (offline subset, partial credit)",
+      "sources": [
+        "https://github.com/xlang-ai/OSWorld-V2/releases",
+        "https://followagents.com/en/agents/osworld-v2",
+        "http://klu.ai/benchmarks/osworld-2"
       ],
-      "license": "Apache-2.0",
-      "top_score": "Claude Opus 5.5 = 81.8% (full set, partial credit)",
-      "feasibility": "BLOCKED",
-      "blockers": [
-        "无 /dev/kvm (KVM 不可用 → 无法起 Ubuntu VM)",
-        "Python 3.10 < 3.12 要求 (可用 uv 创建 3.12 env 解决)",
-        "HF auth 未登录 (gated dataset)",
-        "无自托管 GitLab 实例",
-        "需要多模态能力 (截图→理解→操作), 1-bit 纯文本模型无法直接做 GUI agent",
-        "GPU 6-7 显存已近满 (各 ~44GB/46GB used)"
-      ],
-      "eta_serial_optimistic_hours": null,
-      "eta_serial_conservative_hours": null,
-      "eta_notes": "BLOCKED: 缺 KVM/GUI/多模态. 无法在 .17 当前环境运行."
+      "feasibility": {
+        "docker": "✅ 已装",
+        "kvm": "❌ /dev/kvm 不存在（CPU 有 vmx 但 KVM 模块未加载/不可用）",
+        "python_3_12": "❌ 当前 3.10",
+        "mocked_websites": "❌ 需自托管 OSWorld-web",
+        "gitlab": "❌ 部分任务需自建 GitLab",
+        "hf_gated_access": "⚠️ 需申请 xlangai/osworld_v2_tasks 访问权",
+        "verdict": "BLOCKED（缺 KVM → Docker VM provider 无法启动；需运维开启 KVM 或用 AWS provider）"
+      },
+      "eta": {
+        "status": "BLOCKED: 缺 KVM",
+        "if_kvm_available": "108 tasks × 3 trials × ~15min/trial / 4 concurrent ≈ 13.5h（cloud API）；1-bit 本地 ≈ 40-80h",
+        "note": "OSWorld 是 GUI 任务，需要 VLM（多模态）模型，1-bit 纯文本模型不适用"
+      }
     },
     "deepswe": {
-      "official_url": "https://deepswe.datacurve.ai",
-      "github": "datacurve-ai/deep-swe",
-      "arxiv": "arXiv:2607.07946",
+      "official_site": "https://deepswe.datacurve.ai/",
+      "official_repo": "https://github.com/datacurve/deepswe",
       "version": "v1.1",
-      "release_date": "2026-05-26 (v1), v1.1 updated 2026-09-22",
-      "by": "Datacurve",
+      "release_date": "2026-06-14 (v1.1)",
       "task_count": 113,
-      "repositories": 91,
-      "languages": ["TypeScript", "Go", "Python", "JavaScript", "Rust"],
-      "relationship_to_swebench": "同 SWE-bench lineage (repo-level, execution-graded), 但任务从零撰写(非挖掘PR), 手写verifier(非继承test), 无污染",
-      "eval_format": "agent 在真实 repo 中工作 (checkout main, 未来git history删除, commit to feature branch); 隔离verifier容器应用diff+跑手写verifier",
-      "harness": "mini-swe-agent",
-      "grading": "isolated verifier container, applies committed diff, hand-written behavior-based verifiers, CTRF report",
-      "env_dependencies": ["Docker (agent container + verifier container)", "外网(克隆91个repo)"],
-      "avg_solution_loc": 668,
-      "avg_prompt_chars": 2158,
-      "top_score": "GPT-6 Astra = 74%, Gemini 3.8 Flash = 74%, Claude Opus 5 = 74%",
-      "reference_tokens": "avg 30k-214k output tokens/task; avg 29-268 steps",
-      "feasibility": "能跑 (Docker ✅, 需克隆 DeepSWE repo + 配 model endpoint)",
-      "blockers": [],
-      "eta_serial_optimistic_hours": 210,
-      "eta_serial_conservative_hours": 425,
-      "eta_3concurrent_optimistic_hours": 70,
-      "eta_3concurrent_conservative_hours": 142,
-      "eta_notes": "113 tasks × ~100k tokens/task (avg); 15.0 tok/s → 113×100k/15/3600=209h(serial); 7.4 tok/s → 425h(serial); 3并发分别 70h/142h. DeepSWE任务更长horizon, 实际可能偏慢."
+      "codebases": 91,
+      "languages": "TypeScript, Go, Python, JavaScript, Rust",
+      "task_nature": "原创长周期软件工程任务（非 SWE-bench 改编），avg 668 lines across 7 files",
+      "evaluation_form": "agent 在真实代码仓库中工作（mini-swe-agent），提交 patch 后在隔离容器中评分",
+      "scoring": "behavioral program verifiers（行为验证，非测试用例匹配），pass@1，4 runs/task",
+      "harness": "mini-swe-agent (by Princeton/Stanford SWE-bench team)",
+      "entry_point": "通过 deepswe.datacurve.ai 提交或本地 mini-swe-agent + Docker",
+      "docker_required": true,
+      "gpu_required": false,
+      "relationship_to_swebench": "独立于 SWE-bench，原创任务无污染；使用同一 mini-swe-agent 工具链",
+      "best_score": "74.1% (GPT-6 Astra, xhigh)",
+      "ds_v41_flash_score": "53% (deepseek-v4-flash, max)",
+      "sources": [
+        "https://deepswe.datacurve.ai/blog/deepswe-v1-1",
+        "https://modelmenu.dev/benchmarks/deepswe",
+        "https://www.datacamp.com/zh/blog/deep-swe"
+      ],
+      "feasibility": {
+        "docker": "✅ 已装",
+        "mini_swe_agent": "⚠️ 需安装配置",
+        "verdict": "需适配（装 mini-swe-agent + 接入模型端点），无 KVM 依赖"
+      },
+      "eta": {
+        "assumptions": "113 tasks × 4 runs, avg 100 steps/task, ~500 output tok/step",
+        "local_1bit_fast": "113 × 4 × ~60min / 4 concurrent ≈ 113h（乐观）",
+        "local_1bit_slow": "113 × 4 × ~120min / 4 concurrent ≈ 226h（悲观）",
+        "cloud_api_fast": "113 × 4 × ~20min / 4 ≈ 38h",
+        "cloud_api_slow": "113 × 4 × ~40min / 4 ≈ 75h",
+        "note": "DeepSWE 任务更重（668 lines vs TB 的单文件），每题耗时更长"
+      }
     }
   },
-  "feasibility_summary": {
-    "terminal_bench_4_1": "能跑",
-    "terminal_bench_science_0_1": "能跑 (需 HF auth)",
-    "osworld_v2_1": "BLOCKED (缺 KVM/GUI/多模态/GitLab)",
-    "deepswe": "能跑"
-  },
-  "cimi_search_queries": [
+  "search_log": [
     {
-      "query": "Terminal Bench 4.1 benchmark official version tasks evaluation",
-      "conclusion": "TB 4.1 = 66 tasks, 7 categories, mini-swe-agent harness, Docker沙盒, Harbor框架, 2026-11-09发布",
-      "source_urls": ["https://www.tbench.ai/news/terminal-bench-4-1", "https://vals-ai.com/benchmarks/terminal-bench-4-1", "https://www.tbench.ai/"]
+      "query": "Terminal Bench 4.1 benchmark version tasks evaluation container scoring",
+      "key_findings": "TB 4.1 = 66 tasks, Harbor harness, Docker, v4.1.0 released 2026-11-03",
+      "sources": ["vals.ai", "tbench.ai", "snorkel.ai", "github.com/harbor-framework/terminal-bench"]
     },
     {
-      "query": "Terminal Bench Science 0.1 benchmark dataset",
-      "conclusion": "TB Science 0.1 = 70 tasks, Stanford主导, 5科学域, 同Harbor+mini-swe-agent, 独立于TB 4.1, 2026-08-27发布",
-      "source_urls": ["https://www.tbench.ai/news/terminal-bench-science-0-1", "https://www.terminal-bench-science.ai/announcement", "https://artificialanalysis.ai/zh/evaluations/terminal-bench-science"]
+      "query": "Terminal Bench Science 0.1 benchmark tasks subjects evaluation",
+      "key_findings": "70 tasks, 5 scientific domains, Stanford-led, same Harbor framework, released 2026-08-27",
+      "sources": ["tbench.ai", "terminal-bench-science.ai", "artificialanalysis.ai"]
     },
     {
-      "query": "OSWorld V2.1 benchmark tasks virtual machine GUI",
-      "conclusion": "OSWorld V2.1 = 108 tasks, Ubuntu VM (Docker/AWS), GUI操作, 需KVM+Python3.12+HF gated+自托管GitLab, 2026-09-16发布",
-      "source_urls": ["https://github.com/xlang-ai/OSWorld-V2/releases", "https://followagents.com/en/agents/osworld-v2", "http://klu.ai/benchmarks/osworld-2"]
+      "query": "OSWorld V2.1 benchmark version tasks GUI VM environment",
+      "key_findings": "108 tasks, Ubuntu VM via Docker(KVM)/AWS, GUI-based, osworld-v2.1 released 2026-09-16",
+      "sources": ["github.com/xlang-ai/OSWorld-V2", "followagents.com", "klu.ai"]
     },
     {
-      "query": "DeepSWE benchmark SWE-bench software engineering agent",
-      "conclusion": "DeepSWE v1.1 = 113 tasks, 91 repos, 5语言, Datacurve出品, 从零撰写(无污染), 手写verifier, mini-swe-agent, Docker容器, arXiv:2607.07946",
-      "source_urls": ["https://deepswe.datacurve.ai/blog/deepswe", "https://deepswe.datacurve.ai/blog/deepswe-v1-1", "https://arxiv.org/abs/2607.07946"]
+      "query": "DeepSWE benchmark harness SWE-bench tasks scoring",
+      "key_findings": "113 tasks, 91 codebases, behavioral verifiers, mini-swe-agent, v1.1, independent from SWE-bench",
+      "sources": ["deepswe.datacurve.ai", "modelmenu.dev", "datacamp.com"]
+    },
+    {
+      "query": "Terminal-Bench 4.1 task count 80 66 how many tasks harbor run docker",
+      "key_findings": "66 tasks (same as 4.0), 63 CPU-only, 3 need H100, Harbor >= 0.28.0, Python >= 3.12",
+      "sources": ["github.com/harbor-framework/terminal-bench/releases/latest", "evalscope.readthedocs.io", "lizard.build"]
+    },
+    {
+      "query": "Terminal-Bench harbor framework run benchmark locally docker setup entry point",
+      "key_findings": "harbor run -d terminal-bench/terminal-bench@4.1.0, Docker required, oracle smoke test available",
+      "sources": ["github.com/harbor-framework/harbor", "harbor-index.org", "evals.report"]
     }
-  ],
-  "local_env_check": {
-    "docker": "✅ v24.0.7, nvidia runtime, 可运行容器",
-    "kvm": "❌ /dev/kvm 不存在",
-    "python": "3.10 (OSWorld需3.12+, 可用uv创建)",
-    "uv": "✅ 0.13.10",
-    "hf_auth": "❌ 未登录 (TB Science / OSWorld 需 gated dataset)",
-    "gitlab": "runner ✅, 但无自托管GitLab实例",
-    "memory_GB": "755 total, 670 available",
-    "gpu": "8× A40, GPU0-3 sglang, GPU4-5 posttrain, GPU6-7 vision (各~44GB/46GB used)",
-    "disk_free_TB": "19TB on /nas_data",
-    "llama_server": "✅ ~/llama.cpp/build-ggml/bin/llama-server",
-    "llama_cli": "✅ ~/llama.cpp/build/bin/llama-cli",
-    "swebench_harness": "✅ run/harness/launch_swebench_6x500_any_model.sh",
-    "l2_eval_scripts": "✅ run/l2_eval_20261216/",
-    "model_1bit": "✅ /nas_data/app.e0031982/models/unsloth_DeepSeek-V4.1-Flash-1214-GGUF/UD-IQ1_S/ (5 shards, 232.98GB)",
-    "load": "175 (高)"
-  }
+  ]
 }
