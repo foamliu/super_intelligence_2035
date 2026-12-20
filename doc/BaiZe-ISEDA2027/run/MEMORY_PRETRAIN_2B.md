@@ -10,6 +10,8 @@
 
 > **WAITING: 0**
 
+> 📋 **心跳（17:14·12-20·例行巡检·无新令·12-16 令三件套闭环）**：复核同 17:10 状态——训练健康：worker 末条 **16:58:51 iter 549240/700000**（lm loss **1.4939**·grad-norm **0.086**·lr 1e-3·GBS 256·**0 NaN·0 skip**）·master Step Time **7.76–8.66s / 838–934 TFLOP/s/GPU** 连续刷（尖峰回落 7.8s）·ckpt **548000 ✅**（下个 550000≈18:45）·**L1 540k ✅60.50%**·**L2 540k ✅COMPLETE Avg=22.67%**·进程全活 ppid=1：relay v2 **693857**(ops_relay_v2.sh state=.last_run_id.12=366)·data loop **520833**(deepseek✅·log 17:13 正 git push commit 1843324fe6 正常)·L1 autoq **1288663**·L2 autoq **2611414**(sleeping 等 550k)·inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**·git 0 ahead/0 behind·工作树仅别线文件 modified（MEMORY_DATA/POSTTRAIN/VISION + harness submodule）🚫 不 commit。
+
 > 📋 **心跳（17:10·12-20·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——worker 末条 **16:58:51 iter 549240/700000**（lm loss **1.4939**·grad-norm **0.086**·lr 1e-3·GBS 256·**0 NaN·0 skip**）·master Step Time **7.76–8.66s / 838–934 TFLOP/s/GPU**（8.66s 为 17:0x 单点尖峰后回落 7.80s，非持续劣化）·ckpt **iter_0548000 ✅**（`/nas_train/.../code/BaiZe-ISEDA2027/nemo_experiments/baize2b/checkpoints`，下个 550000≈18:45）·**L1 540k ✅60.50%**·**L2 540k ✅COMPLETE Avg=22.67%**·进程全活：relay v2 **693857**(ops_relay_v2.sh)·data loop **520833**(deepseek✅·log tail 17:10 WAITING=0 无 Forbidden)·L1 autoq **1288663**·L2 autoq **2611414**(sleeping 等 550k)·inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**·git fetch **0 ahead/0 behind**·无 UU/rebase/index.lock·工作树仅别线文件 modified（MEMORY_DATA/POSTTRAIN/VISION + harness submodule）🚫 不 commit。
 > 📦 16:1x~16:52 共 8 条例行巡检心跳已归档 → daily-memories/2026-12-20.md（均无新令·训练 548790→549060 健康·lm loss 1.49~1.50·0 NaN/0 skip·step 7.7–8.2s·ckpt 548000 ✅·L1 540k 60.50%·L2 540k COMPLETE 22.67%·relay v2 693857/data loop 520833 deepseek/L1 autoq 1288663/L2 autoq 2611414 均 ppid=1 健康·12-16 令三件套闭环）
 
