@@ -1,6 +1,6 @@
   WAITING: 0
 
-  > 🚀 opencode session 2026-12-20 20:06 · **心跳·全部交付 ✅·无新令·系统稳定**：12-20 用户令（4 新评测集调研 v10）✅ report 21291B+JSON 9748B · 12-19 用户令 ✅ 不变 · server PID 758259 port 8188 health=200 · GPU6+7=44GB each 0% util（model loaded idle）· GPU4-5=posttrain SFT 100%（不碰）· load~186 · RAM 667GB avail · MCP :8092 alive（406=protocol expect）· vision loop PID 2121613 运行中 · ops inbox RUN_ID 366=posttrain 沙盒探测（SKIP 本线）· 全部旧活跃令仍 ✅ · **WAITING: 0**。
+  > 🚀 opencode session 2026-12-20 20:22 · **心跳·核验 12-20 令产物完整·无新令·系统稳定**：12-20 用户令（4 新评测集调研 v10）✅ 核验通过（report 21291B + JSON 9748B 结构完整，4 集数据/可行性/ETA 一致，ETA 算术已修正 commit 38548e9165）· 12-19 用户令 ✅ 不变 · server PID 758259 port 8188 · GPU6+7=44GB each 0% util（idle）· GPU4-5=posttrain SFT 100%（不碰）· load~186 · RAM 668GB avail · MCP :8092 alive · vision loop PID 2121613 运行中 · 全部旧活跃令仍 ✅ · **WAITING: 0**。
 
   > 📦 12-20 07:14–16:3x 的逐次心跳已归档至 `daily-memories-vision/2026-12-20.md`。MEMORY 仅保留最新心跳 + 关键交付节点。
 
