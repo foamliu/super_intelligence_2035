@@ -1,0 +1,19 @@
+{
+  "arm": "phi-4-mini-mistral_survey_rerun1",
+  "model": "Phi-4-mini-instruct",
+  "model_path": "/nas_data/app.e0031982/models/Phi-4-mini-instruct",
+  "served_model_name": "phi-4-mini-survey",
+  "endpoint": "http://127.0.0.1:8097/v1",
+  "gpu": "GPU4(:8097)",
+  "parser": "mistral",
+  "serving_engine": "vllm",
+  "run": 1,
+  "n_tasks": 158,
+  "n_pass": 0,
+  "pass_rate_pct": 0.0,
+  "pass_rate_fraction": 0.0,
+  "caliber": "A0_base_ragfix (has-RAG :9003 + sandbox reachable + no_sandbox prompt + cline harness + PreToolUse hook + -p 8 -n + 158 tasks + Pass@1 + 2500s + 1-run)",
+  "infra_fail": true,
+  "infra_reason": "vLLM process died during serve startup after 40s",
+  "timestamp": "2026-12-10T20:33:07+08:00"
+}

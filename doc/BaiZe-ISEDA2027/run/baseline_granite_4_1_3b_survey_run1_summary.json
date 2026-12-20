@@ -1,0 +1,22 @@
+{
+  "arm": "granite_4_1_3b_survey",
+  "model": "granite-4.1-3b",
+  "model_path": "/nas_data/app.e0031982/models/granite-4.1-3b",
+  "served_model_name": "granite-4.1-3b",
+  "endpoint": "http://127.0.0.1:8097/v1",
+  "gpu": "GPU5(8097)",
+  "parser": "granite",
+  "run": 1,
+  "n_tasks": 158,
+  "n_pass": 0,
+  "n_fail": 158,
+  "pass_rate_pct": 0.0,
+  "pass_rate_fraction": 0.0,
+  "caliber": "A0_base_ragfix (has-RAG :9003 + sandbox reachable + no_sandbox prompt + cline harness + PreToolUse hook + -p 8 -n + 158 tasks + Pass@1 + 2500s + 1-run)",
+  "framework": "vLLM 0.33.0 + cu130 + transformers 5.20.2",
+  "venv": "/nas_data/app.e0031982/venvs/vllm_serve",
+  "batch_id": "granite_4_1_3b_survey_run1_2026_1204_110405",
+  "final_report_path": "/nas_data/app.e0031982/posttrain_5run_eval/granite_4_1_3b_survey/run1/final_report.json",
+  "timestamp": "2026-12-05T16:22:22.788821",
+  "note": "model_name in final_report=zhulong_deepseek_v32 is stale label; actual model=granite-4.1-3b per B1 curl verification. 81 generation success / 77 fail / 0 correct."
+}
