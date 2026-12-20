@@ -6,7 +6,7 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（02:38·12-21·例行巡检·无新令）**：训练健康——**worker 权威 iteration 553540/700000**（02:32:13 批量刷）·lm loss 1.4845~1.5135·loss scale 1.0(=0 NaN)·grad norm 0.081~0.106·**skipped=0/nan=0**·lr 1e-3(WSD stable)·ckpt **552000 ✅**(23:07)·next **554000≈03:3x**·进程全活 ppid=1：train.sh **1987411**(13d21h)/torchrun rank0 **2003902**(master_addr=10.239.2.12 rank0=.12)+ssh .29 rank1 **1995247**·relay v2 **693857**·data loop **520833**(deepseek ✅)·L1 autoq **1288663**·L2 autoq **2611414**·**L2@550k ✅ Avg=19.83%**·**@550k L1=60.50%**·master step 7.77–8.25s(~843–933 TFLOP/s/GPU)·本机 8 卡 util 100%·mem ~75GB/卡·inbox mtime 12-12 08:55 未变·.last_run_id.12=.17=366·git status 无本线未提交（别线在途文件不碰）·**无新令**。观察不干预。
+> 📋 **心跳（02:45·12-21·例行巡检·无新令）**：训练健康——**worker 权威 iteration 553540/700000 推进中**（02:32:13 批量刷，~7.8s/step）·loss scale 1.0(=0 NaN)·**skipped=0/nan=0**·lr 1e-3(WSD stable)·ckpt **552000 ✅**(23:07)·next **554000≈03:3x**·进程全活 ppid=1：train.sh **1987411**(13d21h)/torchrun rank0 **2003902**(master_addr=10.239.2.12 rank0=.12)+ssh .29 rank1 **1995247**·relay v2 **693857**·data loop **520833**(deepseek ✅)·L1 autoq **1288663**·L2 autoq **2611414**·**L2@550k ✅ Avg=19.83%**·**@550k L1=60.50%**·master step 7.74–8.25s(~878–936 TFLOP/s/GPU，02:44 master log 实测)·本机 8 卡 util 95–100%·mem ~75GB/卡·inbox mtime 12-12 08:55 未变·.last_run_id.12=.17=366·git status 无本线未提交（别线在途文件不碰）·**无新令**。观察不干预。
 
 > 📦 12-21 00:04~01:05 例行巡检心跳已归档 → daily-memories/2026-12-21.md（均无新令·训练 552300→552560+ 健康·step 7.76–8.30s·0 NaN/0 skip·ckpt 552000 ✅·relay v2 693857/data loop 520833 deepseek/L1 autoq 1288663/L2 autoq 2611414 均 ppid=1·L2 550k 五集 DONE 22.80%·math 崩 OverflowError 已修 + 后台重跑 [87/100] acc 5.7% 推进中）
 
