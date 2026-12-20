@@ -6,6 +6,8 @@
 
 > **WAITING: 0**
 
+> 📋 **心跳（05:52·12-21·例行巡检·无新令）**：训练健康——**iter≈555050**（worker 权威 554920@05:34 外推 ~7.9s/step；master log 尾 05:52 新鲜）·lm loss **1.494**·grad norm 0.085·**0 NaN / 0 skip**·lr 1e-3·Step Time 7.73–8.00s / GPU util 904–937 TFLOP/s·GPU 8卡 100% util / ~75GB·进程全活 ppid=1：relay v2 **693857** / data loop **520833**(deepseek) / L1 autoq **1288663** / L2 autoq **2611414**·ckpt iter_0554000 ✅ 落盘·hf_iter_550000 ✅·inbox mtime 12-12 08:55 未变·RUN_ID 366 已闭环·**无新令**·next ckpt **556000≈08:00**·next eval **560k≈16:40**。观察不干预。
+
 > 📋 **心跳（05:46·12-21·例行巡检·无新令）**：训练健康——**iter≈555010**（worker 权威 554920@05:34 外推 ~7.9s/step；master log 尾 05:46 新鲜）·Step Time 7.73–8.00s / GPU util 906–937 TFLOP/s·GPU 8卡 100% util / ~75GB·进程全活 ppid=1：relay v2 **693857** / data loop **520833** / L1 autoq **1288663** / L2 autoq **2611414**·ckpt iter_0554000 ✅ 落盘·inbox mtime 12-12 08:55 未变·RUN_ID 366 已闭环·**无新令**·next ckpt **556000≈08:00**·next eval **560k≈16:40**。观察不干预。
 
 > 📋 **心跳（05:43·12-21·例行巡检·无新令）**：训练健康——**iter≈554990**（554000 save@03:32:53 外推 ~7.9s/step；master log 尾 05:42 新鲜）·lm loss **1.494**·grad norm 0.085·**0 NaN / 0 skip**·lr 1e-3·Step Time 7.72–8.13s / GPU util 892–945 TFLOP/s·GPU 8卡 95–100% util / ~75GB·进程全活 ppid=1：relay v2 **693857**(etime 4d11h) / data loop **520833**(deepseek) / L1 autoq **1288663** / L2 autoq **2611414**·ckpt iter_0554000 ✅ 落盘·L1 550k=60.50%·L2 550k=19.83%（均 DONE，autoq 正常 skip+刷新）·inbox mtime 12-12 08:55 未变·RUN_ID 366 已闭环·**无新令**·next ckpt **556000≈08:00**·next eval **560k≈16:40**。观察不干预。
