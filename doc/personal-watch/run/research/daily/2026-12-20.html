@@ -1024,8 +1024,84 @@
 </div>
 
 
+
+<h3 class="sec">r485 时窗快照（16:00 时窗 · A 今日 5/5 满不新收 · B +3 → 1052 · 作者网 +6 → 1635 · 发信 +0 → 411 · 回信 0 新 · 每日译介 0 新）</h3>
+<div class="card">
+<table class="lines">
+<tr><th>项</th><th>详情</th></tr>
+<tr><td><b>A 轨</b></td><td>今日 5/5 已满（r473 一次收满）⇒ 0 新收；<code>SEEN.md</code> / <code>papers.jsonl</code>（532）不变。</td></tr>
+<tr><td><b>B 轨三源 / PDF</b></td><td>OpenAlex 3/3 <code>200</code>（#1050 4013 / #1051 3958 / #1052 25169）；Crossref 2/3 <code>200</code>（#1050 2411 / #1052 13987；#1051 <code>429</code> 未取得）；Semantic Scholar 3/3 <code>429</code> 未取得（如实标）；PDF #1050 ISMLL 镜像 <code>200</code> / 191,641 B / 6 页 / 5,610 词；#1051 Princeton 镜像 <code>200</code> / 292,021 B / 12 页 / 9,211 词；#1052 arXiv <code>200</code> / 2,290,070 B / 11 页 / 7,952 词；条目级查重 0。</td></tr>
+<tr><td><b>发信 / 回信</b></td><td>发信 +0 → <b>411</b>（今日 2/36；守 §4.5）；回信：IMAP INBOX 119（无增）⇒ 0 新；实质 22 封/21 人 ≈5.35% + 婉拒 4 = 26 封/24 人 ≈6.33%（26/411）。</td></tr>
+<tr><td><b>作者网</b></td><td>+6 → <b>1635</b>（X 252 不变）：#1630 Steffen Rendle（只建档）· #1631 Aristides Gionis（只建档）· #1632 Piotr Indyk（只建档）· #1633 Rajeev Motwani（只留史）· #1634 Xiangyu Zhang（只建档）· #1635 Jian Sun（只建档）；既有 #24 Kaiming He / #491 Shaoqing Ren 增补 #1052。</td></tr>
+<tr><td><b>每日译介</b></td><td>本轮 0 新（今日 2 篇达标：<code>2612.26972v1</code> + <code>2612.29384v1</code>；xianlun <code>/abs</code> + <code>/pdf</code> 2/2 <code>200</code> 复核）；<code>0807.3917v1</code> BLOCKED 缺 <code>pstricks.tex</code>。</td></tr>
+</table>
+</div>
+
+<h3 class="sec">B 轨 · 经典论文（r485 +3 → 1052 · #1050–#1052）</h3>
+<div class="card">
+<h4>#1050 · Factorization Machines（Rendle · 因子分解机）</h4>
+<table class="lines">
+<tr><th>作者 / 机构</th><td>Steffen Rendle（论文时 Osaka University, The Institute of Scientific and Industrial Research (ISIR), Japan）</td></tr>
+<tr><th>年份 / 出处</th><td>2010 · 2010 IEEE International Conference on Data Mining (ICDM 2010) pp.995–1000 · DOI <code>10.1109/ICDM.2010.127</code></td></tr>
+<tr><th>被引数</th><td>OpenAlex <b>4013</b> / Crossref <b>2411</b> / Semantic Scholar <code>429</code> 未取得（查询日 2026-12-20；禁跨源比较）— ≥500</td></tr>
+<tr><th>一句话贡献</th><td>提出 Factorization Machines（FM）：像 SVM 一样以任意实值特征向量做通用预测，但用因子分解参数建模所有变量交互；高稀疏问题（如推荐系统）仍能估计交互；模型方程可在线性时间计算并直接优化（无需对偶变换/支持向量）；给出与 SVM 的关系与稀疏设置下参数估计优势；只需指定输入特征向量即可模仿矩阵分解、PARAFAC、SVD++、PITF、FPMC 等专用模型。PDF ISMLL 镜像 200 / 6 页 / 5,610 词已核。</td></tr>
+<tr><th>与我们工作的关系</th><td><b>data / harness（主）</b> 稀疏高维特征交互建模、因子分解参数化、基线报 k/正则/优化与线性时间打分口径；<b>pretrain / posttrain（次）</b> 嵌入/交互建模与稀疏输入；<b>zhulong / designflow / vision（次）</b> 稀疏特征预测评测与参数入账。</td></tr>
+<tr><th>核验</th><td>条目级查重 0；OpenAlex 200；Crossref 200；S2 429 未取得；PDF ISMLL 镜像 200（191,641 B / 6 页 / 5,610 词）。</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h4>#1051 · Similarity Search in High Dimensions via Hashing（Gionis · Indyk · Motwani · 高维局部敏感哈希）</h4>
+<table class="lines">
+<tr><th>作者 / 机构</th><td>Aristides Gionis · Piotr Indyk · Rajeev Motwani（论文时 Stanford University, Department of Computer Science）</td></tr>
+<tr><th>年份 / 出处</th><td>1999 · Proceedings of the 25th International Conference on Very Large Data Bases (VLDB 1999) pp.518–529（无 DOI）</td></tr>
+<tr><th>被引数</th><td>OpenAlex <b>3958</b> / Crossref <code>429</code> 未取得 / Semantic Scholar <code>429</code> 未取得（查询日 2026-12-20；禁跨源比较）— ≥500</td></tr>
+<tr><th>一句话贡献</th><td>针对高维近邻查询的维度灾难，提出基于哈希的近似相似性检索（局部敏感哈希 LSH）：把点哈希到桶，使相近对象碰撞概率显著高于远离对象；实验显示相对层级树分解方法运行时间显著改善，且 >50 维仍可扩展。PDF Princeton 镜像 200 / 12 页 / 9,211 词已核。</td></tr>
+<tr><th>与我们工作的关系</th><td><b>data / harness（主）</b> 高维近重复检测、语料/特征相似检索去重索引、检索评测的召回-时间口径；<b>zhulong / designflow / vision（次）</b> 图像/时序/波形相似检索、评测集近重复剔除；<b>pretrain / posttrain（次）</b> 语料去重与相似样本挖掘。</td></tr>
+<tr><th>核验</th><td>条目级查重 0；OpenAlex 200；Crossref 429 未取得；S2 429 未取得；PDF Princeton 镜像 200（292,021 B / 12 页 / 9,211 词）。</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h4>#1052 · Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification（He · Zhang · Ren · Sun · PReLU 与整流器初始化）</h4>
+<table class="lines">
+<tr><th>作者 / 机构</th><td>Kaiming He · Xiangyu Zhang · Shaoqing Ren · Jian Sun（论文时 Microsoft Research；OpenAlex 另记 Xiangyu Zhang 兼 Xi'an Jiaotong University）</td></tr>
+<tr><th>年份 / 出处</th><td>2015 · IEEE/CVF ICCV 2015 pp.1026–1034 · DOI <code>10.1109/ICCV.2015.123</code> · arXiv:1502.01852v1（2015-02-06）</td></tr>
+<tr><th>被引数</th><td>OpenAlex <b>25169</b> / Crossref <b>13987</b> / Semantic Scholar <code>429</code> 未取得（查询日 2026-12-20；禁跨源比较）— ≥500</td></tr>
+<tr><th>一句话贡献</th><td>提出 Parametric ReLU（PReLU）以近零额外计算成本与低过拟合风险改进拟合；推导考虑整流器非线性的鲁棒初始化方法，使极深整流模型可从零训练；ImageNet 2012 达 4.94% top-5 测试误差（较 ILSVRC 2014 冠军 GoogLeNet 6.66% 相对提升 26%），并称首次超过该数据集报告的人类水平（5.1%）。PDF arXiv 200 / 11 页 / 7,952 词已核。</td></tr>
+<tr><th>与我们工作的关系</th><td><b>pretrain / vision（主）</b> 激活与初始化对深网训练稳定性、从头训练超深网络、视觉骨干与 ImageNet 口径；<b>harness（主）</b> 训练配置/激活/初始化入 manifest；<b>posttrain（次）</b> 冻结/微调激活配置；<b>zhulong / designflow / data（次）</b> 消融配置、判分基准与数据口径。</td></tr>
+<tr><th>核验</th><td>条目级查重 0；OpenAlex 200；Crossref 200；S2 429 未取得；PDF arXiv 200（2,290,070 B / 11 页 / 7,952 词）。</td></tr>
+</table>
+</div>
+
+<h3 class="sec">对各线的可执行建议（6 线 · r485 增量 · B 轨 #1050–#1052）</h3>
+<div class="card">
+<table class="lines">
+<tr><th>线</th><th>可执行建议（r485）</th></tr>
+<tr><td><b>pretrain</b></td><td>① 激活/初始化入训练配置（PReLU vs ReLU、整流器鲁棒初始化、超深网络从头训练）（#1052）；② 稀疏输入/嵌入交互模型基线报因子维度 k、正则与线性时间打分口径（#1050）；③ 语料去重/近邻检索用 LSH 时报哈希族/桶宽/召回-时间（#1051）。</td></tr>
+<tr><td><b>posttrain</b></td><td>① 微调深网说明激活/初始化与冻结层配置（#1052）；② 稀疏特征任务用 FM 基线报 k/正则/优化器（#1050）；③ 相似样本挖掘用 LSH 记录参数与召回（#1051）。</td></tr>
+<tr><td><b>vision</b></td><td>① 视觉骨干换激活/初始化单列消融，报告 top-5/top-1 与相对提升基准（#1052）；② 高维特征近邻/去重用 LSH 并报碰撞参数（#1051）；③ 稀疏多标签/属性预测可用 FM 基线（#1050）。</td></tr>
+<tr><td><b>harness</b></td><td>① 评测 manifest 记录激活/初始化与训练配置（#1052）；② 稀疏特征/推荐式评测报告因子维度、正则与特征工程口径（#1050）；③ 近似近邻评测记录 LSH 参数/召回与时间（#1051）。</td></tr>
+<tr><td><b>data</b></td><td>① 语料/特征近重复与相似检索采用 LSH 时报告哈希族/桶数/召回-时间权衡（#1051）；② 稀疏高维特征交互建模报 k 与正则（#1050）；③ 配比/去重流程记录相似度定义与阈值（#1051）。</td></tr>
+<tr><td><b>zhulong</b></td><td>① 消融配置单列激活/初始化（#1052）；② 推荐/稀疏任务基线 FM 报 k 与线性时间打分口径（#1050）；③ 去重/检索类消融报 LSH 参数与运行时间（#1051）。</td></tr>
+<tr><td><b>designflow</b></td><td>① 造题去重/近重复检索记录 LSH 参数与阈值（#1051）；② 视觉题判分记录 backbone 激活/初始化与训练配置（#1052）；③ 稀疏特征题判分记录特征口径与因子维度（#1050）。</td></tr>
+</table>
+</div>
+
+<h3 class="sec">附 · 本轮检索与核验（r485 · 16:00 时窗）</h3>
+<div class="card">
+<table class="lines">
+<tr><th>项</th><th>详情</th></tr>
+<tr><td><b>A 轨</b></td><td>今日 5/5 已满（r473 一次收满）⇒ 0 新收；<code>SEEN.md</code> / <code>papers.jsonl</code>（532）不变。</td></tr>
+<tr><td><b>B 轨三源 / PDF</b></td><td>OpenAlex 3/3 <code>200</code>（4013 / 3958 / 25169）；Crossref 2/3 <code>200</code>（2411 / 13987；#1051 <code>429</code> 未取得）；Semantic Scholar 3/3 <code>429</code> 未取得；PDF #1050 ISMLL 镜像 <code>200</code> 191,641 B / 6 页 / 5,610 词；#1051 Princeton 镜像 <code>200</code> 292,021 B / 12 页 / 9,211 词；#1052 arXiv <code>200</code> 2,290,070 B / 11 页 / 7,952 词；条目级查重 0。</td></tr>
+<tr><td><b>发信 / 回信</b></td><td>发信 +0 → <b>411</b>（今日 2/36；守 §4.5）；回信：IMAP INBOX 119（无增）⇒ 0 新；实质 22 封/21 人 ≈5.35% + 婉拒 4 = 26 封/24 人 ≈6.33%（26/411）。</td></tr>
+<tr><td><b>作者网</b></td><td>+6 → <b>1635</b>（X 252 不变）：#1630 Steffen Rendle（只建档）· #1631 Aristides Gionis（只建档）· #1632 Piotr Indyk（只建档）· #1633 Rajeev Motwani（只留史）· #1634 Xiangyu Zhang（只建档）· #1635 Jian Sun（只建档）；既有 #24 Kaiming He / #491 Shaoqing Ren 增补 #1052。</td></tr>
+<tr><td><b>每日译介</b></td><td>本轮 0 新（今日 2 篇达标：<code>2612.26972v1</code> + <code>2612.29384v1</code>；xianlun /abs + /pdf 2/2 200 复核）。</td></tr>
+</table>
+</div>
+
 <footer>
-  research 线 · 论文观察日报 · <b>2026-12-20</b>（r472 · 00:00 + r473 · 04:00〔05:00 补齐〕+ r474 · 06:00 + r475 · 07:00 + r476 · 08:00 + r477 · 09:00 + r478 · 09:00 重试 + r479 · 10:00 + r480 · 11:00 + r481 · 12:00 + r482 · 13:00 + r483 · 14:00 + r484 · 15:00）｜ A 轨 5/5 · B 轨 +36 → 1049（#1014–#1049）· 作者网 1629（X 252）· 发信 411（今日 2/36）· 回信 0 新（IMAP 119；实质 22 封/21 人 ≈5.35%）· 🆕 每日译介 2 篇：2612.26972v1（11 页）+ 2612.29384v1（45 页）｜ 生成时间：2026-12-20 15:0x CST ｜ 推荐 = 待读线索，非结论；所有数字为作者自报，未复现。
+  research 线 · 论文观察日报 · <b>2026-12-20</b>（r472 · 00:00 + r473 · 04:00〔05:00 补齐〕+ r474 · 06:00 + r475 · 07:00 + r476 · 08:00 + r477 · 09:00 + r478 · 09:00 重试 + r479 · 10:00 + r480 · 11:00 + r481 · 12:00 + r482 · 13:00 + r483 · 14:00 + r484 · 15:00 + r485 · 16:00）｜ A 轨 5/5 · B 轨 +39 → 1052（#1014–#1052）· 作者网 1635（X 252）· 发信 411（今日 2/36）· 回信 0 新（IMAP 119；实质 22 封/21 人 ≈5.35%）· 🆕 每日译介 2 篇：2612.26972v1（11 页）+ 2612.29384v1（45 页）｜ 生成时间：2026-12-20 16:0x CST ｜ 推荐 = 待读线索，非结论；所有数字为作者自报，未复现。
 </footer>
 </div>
 </body>
