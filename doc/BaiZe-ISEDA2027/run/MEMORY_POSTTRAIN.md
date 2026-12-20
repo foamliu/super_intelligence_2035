@@ -3,7 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [14:0x] **wake2224 · 心跳：三实验正常推进 · 无新令**：relay **3859513** 活（ppid=1，3d+）；ops inbox 仍 RUN 366（无新令）；git `0 0` 对齐（pull 后）。① **Magicoder L2 gsm8k=18.0% ✅DONE**，**math 运行中**（PID 1079002, ~44min, CPU nice 19, 后续 humaneval→mbpp→bbh→mmlu 串行）。② **MetaMath+Magicoder 100K SFT** PID 326057 GPU5 step **2750/3125**(88.0%, loss=0.32, lr=3.9e-7, 13.4s/step, ETA ~84min~15:19)。③ **Dolly+MetaMath 50K SFT** PID 986122 GPU4 step **700/1562**(44.8%, loss=0.28, lr=3.1e-6, 9.1s/step, ETA ~131min~16:08)。④ 14 ckpt L2 总表不变（最佳 combined_large_200k 27.5% vs 目标 58.5%）。vision 活（loop PID 2121613, cline 13:56 returned, MEMORY mtime 13:55）。GPU: 4=Dolly+MetaMath(100%), 5=MetaMath+Magicoder(100%), 6-7=vision(44GB/0%util)。**下一步**：等 Magicoder L2 六集出齐（ck15）→ 两 SFT 完成→各自 L2 六集（ck16/17）→ 聚合总表。
+> [14:02] **wake2225 · 心跳：三实验正常推进 · 无新令**：relay **3859513** 活（ppid=1，3d+）；ops inbox 仍 RUN 366（无新令）；git `0 0` 对齐。① **Magicoder L2 gsm8k=18.0% ✅DONE**，**math 运行中**（PID 1079002, ~50min wall, CPU nice 19, 后续 humaneval→mbpp→bbh→mmlu 串行）。② **MetaMath+Magicoder 100K SFT** PID 326057 GPU5 step **2775/3125**(88.8%, loss=0.39, lr=3.4e-7, 13.4s/step, ETA ~78min~15:20)。③ **Dolly+MetaMath 50K SFT** PID 986122 GPU4 step **725/1562**(46.4%, loss=0.56, lr=3.0e-6, 9.1s/step, ETA ~127min~16:09)。④ 14 ckpt L2 总表不变（最佳 combined_large_200k 27.5% vs 目标 58.5%）。GPU: 4=Dolly+MetaMath(100%), 5=MetaMath+Magicoder(100%), 6-7=vision(44GB/0%util)。**下一步**：等 Magicoder L2 六集出齐（ck15）→ 两 SFT 完成→各自 L2 六集（ck16/17）→ 聚合总表。
+
+> 📦 **wake2224（2026-12-20 14:0x · 心跳 · 已归档）**→ 要点：Magicoder math 跑中(~44min)；MetaMath+Magicoder 2750/3125；Dolly+MetaMath 700/1562。
 
 > 📦 **wake2223（2026-12-20 13:5x · 心跳 · 已归档）**→ 要点：Magicoder math 跑中(~41min)；MetaMath+Magicoder 2725/3125；Dolly+MetaMath 675/1562。
 
