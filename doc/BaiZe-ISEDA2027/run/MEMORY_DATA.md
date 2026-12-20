@@ -1,8 +1,8 @@
 # MEMORY_DATA.md — BaiZe 正式训练数据准备 · 运行时状态
 
-> ✅ **第1142轮 · 例行巡检（2026-12-20 09:0x · 状态无变化）**：① ops relay v2 PID 693857 ppid=1 健康（单实例 `ops_relay_v2.sh`，etime 3-14:20）② S2 训练健康（`pretrain_launcher.py --arch mamba2` 双机 16 卡 torchrun 正常，node_rank=0/1 均活，9src/120shard，ckpt 544k next 546000，iter≈545480）③ 1-bit UD-IQ1_S 完好（`/nas_inference/.../unsloth_DeepSeek-V4.1-Flash-1214-GGUF/UD-IQ1_S`，0 `.incomplete`；另见 datasets/ 下 2 个 HF cache `.incomplete` 属 S3 下载缓存残留，与本线 1-bit 无关，不碰）④ inbox mtime Dec12 08:55 未变、无 data 新令（`.last_run_id.12=366`）⑤ S3 分词 0 实际进程仍暂停（等 S2 完成 ~2027-01-03）⑥ disk /nas_inference 40% /nas_user 81% /nas_train 90% ⑦ git：HEAD=3114e2577a(harness wake 12-20 09:02)、main 与 origin/main 同步；⚠️ harness 共享 index 提交曾把 1141 心跳回滚成 1140，本轮用隔离 index 重提交；别线在途（MEMORY_POSTTRAIN/VISION、daily-memories-posttrain/vision、l2_eval、harness submodule、.gitignore 里 posttrain 删 sft_*.jsonl 行）不碰。**设 WAITING:0**。
+> ✅ **第1143轮 · 例行巡检（2026-12-20 09:1x · 状态无变化）**：① ops relay v2 PID 693857 ppid=1 健康（单实例 `ops_relay_v2.sh`）② S2 训练健康（`pretrain_launcher.py --arch mamba2` 双机 16 卡 torchrun 正常，9src/120shard，ckpt 544k next 546000）③ 1-bit UD-IQ1_S 完好（0 `.incomplete`）④ inbox mtime Dec12 08:55 未变、无 data 新令（`.last_run_id.12=366`）⑤ S3 分词 0 实际进程仍暂停（等 S2 完成 ~2027-01-03）⑥ disk /nas_inference 40% /nas_user 81% /nas_train 90% ⑦ git：HEAD=376af173c5(pretrain 09:10)、main 与 origin/main 同步；别线在途（MEMORY_POSTTRAIN/VISION、daily-memories-posttrain/vision、l2_eval、dsv41_1bit_eval、harness submodule、.gitignore）不碰。**设 WAITING:0**。
 
-> 📦 第1123~1139轮例行巡检原文已归档（S2 ckpt 544000 next 546000 · relay v2 PID 693857 健康 · 1-bit UD-IQ1_S 217G 完好 · inbox Dec12 未变 · S3 暂停 · disk 40/81/90 · git 由他线推进）。
+> 📦 第1123~1142轮例行巡检原文已归档（S2 ckpt 544000 next 546000 · relay v2 PID 693857 健康 · 1-bit UD-IQ1_S 217G 完好 · inbox Dec12 未变 · S3 暂停 · disk 40/81/90 · git 由他线推进/隔离 index）。
 
 > 📦 第1121~1122轮例行巡检原文已归档（S2 ckpt 544000 iter ~544.9k next 546000 · relay v2 健康 · 1-bit 完好 · inbox Dec12 未变 · S3 暂停 · disk 40/81/90 · git a7c53a8104→9a4f8fba 由他线推进）。
 
