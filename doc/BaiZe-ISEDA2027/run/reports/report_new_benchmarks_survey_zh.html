@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>新评测集调研报告 — Terminal Bench / OSWorld / DeepSWE</title>
+<style>
+  body { font-family: -apple-system, "Microsoft YaHei", sans-serif; max-width: 1100px; margin: 0 auto; padding: 20px; background: #f8f9fa; color: #222; line-height: 1.6; }
+  h1 { border-bottom: 3px solid #2563eb; padding-bottom: 8px; }
+  h2 { border-bottom: 1px solid #ccc; padding-bottom: 4px; margin-top: 32px; color: #1e40af; }
+  h3 { color: #374151; margin-top: 20px; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; }
+  th, td { border: 1px solid #cbd5e1; padding: 6px 10px; text-align: left; vertical-align: top; }
+  th { background: #e0e7ff; font-weight: 600; }
+  tr:nth-child(even) { background: #f1f5f9; }
+  .ok { color: #16a34a; font-weight: 600; }
+  .blocked { color: #dc2626; font-weight: 600; }
+  .partial { color: #d97706; font-weight: 600; }
+  .small { font-size: 12px; color: #6b7280; }
+  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin: 12px 0; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+  code { background: #f1f5f9; padding: 1px 4px; border-radius: 3px; font-size: 13px; }
+</style>
+</head>
+<body>
+
+<h1>新评测集调研报告</h1>
+<p class="small">调研日期：2026-12-20 · 机器：10.252.32.17 · 模型：DeepSeek-V4.1-Flash-1214 1-bit (UD-IQ1_S, 232.98GB)<br>
+吞吐：15.0–15.6 gen tok/s (ggml-org build-ggml + DSpark spec + mmap+mlock, CPU MoE)</p>
+
+<h2>一、机器能力清单（.17）</h2>
+<table>
+<tr><th>项目</th><th>值</th><th>说明</th></tr>
+<tr><td>CPU</td><td>128 核 (Intel Xeon 8358, AVX-512)</td><td>可支撑多容器并行</td></tr>
+<tr><td>内存</td><td>755GB total / 674GB available</td><td>充裕</td></tr>
+<tr><td>GPU</td><td>8× A40 46GB</td><td>GPU0-3=root sglang；GPU4-5=posttrain SFT；GPU6-7=llama-server (1.5/1.9 GB free, 不可用)</td></tr>
+<tr><td>Docker</td><td><span class="ok">✅ 24.0.7 (docker group)</span></td><td>容器化评测可用</td></tr>
+<tr><td>/dev/kvm</td><td><span class="blocked">❌ 不存在</span></td><td>CPU 有 vmx flag 但无 /dev/kvm 设备 → VM 类评测 BLOCKED</td></tr>
+<tr><td>uv</td><td><span class="ok">✅</span></td><td>DeepSWE 需要</td></tr>
+<tr><td>磁盘</td><td>本地 294GB / NFS 19TB</td><td>充裕</td></tr>
+<tr><td>模型服务</td><td>llama-server port 8188</td><td>DS-V4.1 1-bit, CPU 推理, 15.0-15.6 gen tok/s</td></tr>
+</table>
+
+<h2>二、四集对照总表</h2>
+<table>
+<tr>
+  <th>评测集</th><th>版本</th><th>题量</th><th>框架</th><th>判分</th><th>环境依赖</th>
+  <th>可行性</th><th>ETA（小时）</th>
+</tr>
+<tr>
+  <td><b>Terminal Bench 4.1</b></td><td>4.1 (2026-11-09)</td><td>66</td><td>Harbor + Docker</td>
+  <td>task-specific verifier</td><td>Docker, Python ≥3.12, Harbor ≥0.14.0</td>
+  <td><span class="partial">部分可行 (63/66)</span></td><td>6–24</td>
+</tr>
+<tr>
+  <td><b>Terminal Bench Science 0.1</b></td><td>0.1 (2026-08-27)</td><td>70</td><td>Harbor + Docker</td>
+  <td>task-specific verifier</td><td>同 TB 4.1</td>
+  <td><span class="ok">可行</span></td><td>20–50</td>
+</tr>
+<tr>
+  <td><b>OSWorld V2.1</b></td><td>V2.1 (2026-09-16)</td><td>108 (82 离线)</td><td>GUI/VM (截图+键鼠)</td>
+  <td>UI 状态自动检查</td><td>GUI/VM, Docker+KVM 或 AWS</td>
+  <td><span class="blocked">BLOCKED</span></td><td>—</td>
+</tr>
+<tr>
+  <td><b>DeepSWE</b></td><td>v1.1 (2026-09)</td><td>113</td><td>mini-swe-agent (Harbor 兼容)</td>
+  <td>hand-written behavioral (FP 0.3%, FN 1.1%)</td><td>Docker, uv, git</td>
+  <td><span class="ok">可行</span></td><td>20–50</td>
+</tr>
+</table>
+
+<h2>三、逐集详情</h2>
+
+<div class="card">
+<h3>3.1 Terminal Bench 4.1</h3>
+<table>
+<tr><th width=140>项目</th><th>详情</th></tr>
+<tr><td>官方链接</td><td><code>harbor-framework/terminal-bench</code> · <a href="https://www.tbench.ai/benchmarks">tbench.ai/benchmarks</a></td></tr>
+<tr><td>版本</td><td>4.1（2026-11-09 发布，现行版本）</td></tr>
+<tr><td>题量</td><td>66 道</td></tr>
+<tr><td>评测形态</td><td>终端/容器内 agent 任务（安装包、运行命令、配置系统等）</td></tr>
+<tr><td>判分</td><td>每题自带 task-specific verifier，含 reward hack resistance</td></tr>
+<tr><td>前置要求</td><td>Harbor ≥0.14.0, Python ≥3.12, Docker</td></tr>
+<tr><td>特殊任务</td><td>3 道 require H100 GPU；11 道 use Docker Compose services</td></tr>
+<tr><td><b>可行性</b></td><td><span class="partial"><b>部分可行 — 63/66 道可跑</b></span><br>
+  3 道 H100 任务 BLOCKED：.17 仅有 A40，且 GPU6-7 被 llama-server 占用（1.5/1.9 GB free）。<br>
+  其余 63 道纯 CPU/Docker 任务可跑。</td></tr>
+<tr><td><b>ETA</b></td><td><b>6–24 小时</b><br>
+  假设：63 任务 × 5–20k tokens/task ÷ 15 tok/s + Docker 工具执行开销；2–4 并发（工具执行可重叠，但模型生成串行共享 15 tok/s）。<br>
+  校准基准：SWE-bench Mini 50 题 ≈ 9h sequential（~10k tokens/task at 15 tok/s）。</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h3>3.2 Terminal Bench Science 0.1</h3>
+<table>
+<tr><th width=140>项目</th><th>详情</th></tr>
+<tr><td>官方链接</td><td><a href="https://www.tbench.ai/news/terminal-bench-science-0-1">tbench.ai/news/terminal-bench-science-0-1</a></td></tr>
+<tr><td>版本</td><td>0.1（2026-08-27 发布）</td></tr>
+<tr><td>题量</td><td>70 道</td></tr>
+<tr><td>学科范围</td><td>life / physical / Earth / mathematical / engineering sciences</td></tr>
+<tr><td>框架</td><td>与 TB 4.1 相同（Harbor），但题目集独立</td></tr>
+<tr><td>当前 SOTA</td><td>Claude Opus 5 = 30%</td></tr>
+<tr><td><b>可行性</b></td><td><span class="ok"><b>可行 — 全部 70 道可跑</b></span><br>
+  所有任务为 CPU 科学计算（Python/numpy 等），Docker OK，无特殊硬件需求。</td></tr>
+<tr><td><b>ETA</b></td><td><b>20–50 小时</b><br>
+  假设：70 任务 × 15–40k tokens/task（科学分析任务比终端任务更长）÷ 15 tok/s + 科学计算（numpy/仿真）工具执行开销。<br>
+  注意：科学计算本身可能在容器内耗时较长（Monte Carlo 模拟等），增加 wall time。</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h3>3.3 OSWorld V2.1</h3>
+<table>
+<tr><th width=140>项目</th><th>详情</th></tr>
+<tr><td>官方链接</td><td><code>xlang-ai/OSWorld-V2</code> (branch <code>osworld-v2.1</code>) · <a href="https://github.com/xlang-ai/OSWorld-V2">GitHub</a></td></tr>
+<tr><td>版本</td><td>V2.1（2026-09-16，V2.0 的 bug-fix 版）</td></tr>
+<tr><td>题量</td><td>108 道（其中 82 道离线子集）</td></tr>
+<tr><td>评测形态</td><td>长程计算机操作（GUI 截图 + 鼠标/键盘控制，跨多应用工作流）</td></tr>
+<tr><td>判分</td><td>自动 UI 状态检查</td></tr>
+<tr><td>环境依赖</td><td>GUI/VM (截图+键鼠) · Docker with KVM 或 AWS provider · Gated HF datasets</td></tr>
+<tr><td>额外需求</td><td>mocked 网站需自托管；GitLab 任务需自有实例</td></tr>
+<tr><td><b>可行性</b></td><td><span class="blocked"><b>BLOCKED — 无法在 .17 本地运行</b></span><br>
+  <b>原因</b>：Docker provider 需要 <code>/dev/kvm</code>，.17 上该设备不存在（尽管 CPU 有 vmx flag，但内核未暴露 KVM 设备）。<br>
+  AWS provider 需要云账号 + 花费，非本地方案。<br>
+  <b>解除条件</b>：① 在 .17 上启用 KVM（需 root/运维加载 kvm 模块）；② 或使用 AWS provider（需云预算）。</td></tr>
+<tr><td><b>ETA</b></td><td>—（BLOCKED）</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h3>3.4 DeepSWE</h3>
+<table>
+<tr><th width=140>项目</th><th>详情</th></tr>
+<tr><td>官方链接</td><td><code>datacurve-ai/deep-swe</code> · <a href="https://github.com/datacurve-ai/deep-swe">GitHub</a></td></tr>
+<tr><td>版本</td><td>v1.1（2026-09 更新；v1.0 2026-05 首发）</td></tr>
+<tr><td>题量</td><td>113 道（91 个 repo，5 种语言：TS/Go/Python/JS/Rust）</td></tr>
+<tr><td>框架</td><td>mini-swe-agent（Harbor 兼容，可通过 Pier 运行）</td></tr>
+<tr><td>判分</td><td>hand-written behavioral verifiers（false positive 0.3%, false negative 1.1%）</td></tr>
+<tr><td>前置要求</td><td>Docker, uv, git</td></tr>
+<tr><td>与 SWE-bench 关系</td><td>独立评测集，更广语言覆盖（SWE-bench 仅 Python），同类范式（repo + 行为测试）</td></tr>
+<tr><td><b>可行性</b></td><td><span class="ok"><b>可行 — 全部 113 道可跑</b></span><br>
+  Docker ✅, uv ✅, git ✅；与已在 .17 上成功运行的 SWE-bench Mini 同范式。</td></tr>
+<tr><td><b>ETA</b></td><td><b>20–50 小时</b><br>
+  假设：113 任务 × 10–25k tokens/task ÷ 15 tok/s + Docker build/test 开销。<br>
+  校准基准：SWE-bench Mini 50 题 ≈ 9h sequential（~10k tokens/task）。DeepSWE 题量 2.3×，多语言 repo build 可能更慢。<br>
+  2–4 并发时工具执行可重叠，但模型生成仍串行共享 15 tok/s。</td></tr>
+</table>
+</div>
+
+<h2>四、ETA 计算依据</h2>
+<div class="card">
+<p><b>校准锚点</b>：SWE-bench Verified Mini 50 题，在 .17 上用 DS-V4.1 1-bit (15 tok/s) 顺序执行，耗时 ≈ 9 小时（2026-12-19/20 实测）。
+推算单题平均 ≈ 10k tokens 生成 / 15 tok/s ≈ 11 min/题。</p>
+<p><b>ETA 公式</b>：<code>ETA = 任务数 × 单题tokens ÷ 15 tok/s + 工具执行开销</code></p>
+<p><b>并发说明</b>：llama-server 单实例在 CPU MoE 1-bit 下总吞吐 ≈ 15 tok/s，并发请求共享该吞吐（batching 对 CPU MoE 提升有限）。
+并发的收益主要在于<b>重叠工具执行时间</b>（Docker build、测试运行等非生成阶段），而非提升生成吞吐。</p>
+<p><b>假设条件</b>：load ≤ 200（当前 ~171-200）；模型 server 稳定运行；Docker 镜像拉取/构建无阻塞；无 OOM。</p>
+</div>
+
+<h2>五、结论与建议</h2>
+<table>
+<tr><th>评测集</th><th>可行性</th><th>建议优先级</th><th>备注</th></tr>
+<tr><td>DeepSWE</td><td><span class="ok">✅ 可行</span></td><td>⭐ 高（与 SWE-bench 同范式，链路已验证）</td><td>113 题, ETA 20–50h，直接复用 SWE-bench harness 接入模式</td></tr>
+<tr><td>Terminal Bench 4.1</td><td><span class="partial">⚠️ 部分 (63/66)</span></td><td>⭐ 中高（需装 Harbor）</td><td>3 道 H100 任务跳过；需安装 Harbor ≥0.14.0 + Python 3.12</td></tr>
+<tr><td>Terminal Bench Science 0.1</td><td><span class="ok">✅ 可行</span></td><td>⭐ 中（同 Harbor 框架）</td><td>70 题, ETA 20–50h，科学计算任务可能 wall time 较长</td></tr>
+<tr><td>OSWorld V2.1</td><td><span class="blocked">❌ BLOCKED</span></td><td>—（需运维介入）</td><td>需在 .17 启用 KVM 或使用 AWS provider</td></tr>
+</table>
+
+<p class="small">报告生成：2026-12-20 · 原始数据：reports/new_benchmarks_survey_raw.json</p>
+
+</body>
+</html>
