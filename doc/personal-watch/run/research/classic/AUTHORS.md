@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-21 07:0x · r501 · 07:00 时窗）**：作者 **1740** 人（编号最大 **1740**，本轮 **+16**：#1098 Compressive Transformers → **Jack W. Rae / Anna Potapenko / Siddhant M. Jayakumar / Chloe Hillier / Timothy P. Lillicrap**（5；论文时 DeepMind, London / University College London〔PDF 首页〕；PDF 首页明文旧通讯邮箱 `jwrae@google.com` / `apotapenko@google.com`〔2019，不用于联系〕；均只建档；语言：Rae/Hillier/Lillicrap 英文，Potapenko 斯拉夫语系姓名+英国机构 ⇒ 英文兜底，Jayakumar 南亚姓名+英国机构 ⇒ 英文兜底）· #1099 BitFit → **Elad Ben-Zaken / Shauli Ravfogel / Yoav Goldberg**（3；论文时 Bar-Ilan University / Allen Institute for Artificial Intelligence〔PDF 首页〕；PDF 首页明文 `{benzakenelad, shauli.ravfogel, yoav.goldberg}@gmail.com`〔2021/2022，不用于联系〕；均只建档；语言=英文〔希伯来姓名族属 + 以色列机构；英文兜底〕）· #1100 ZeRO-Offload → **Jie Ren / Samyam Rajbhandari / Reza Yazdani Aminabadi / Olatunji Ruwase / Shuangyan Yang / Minjia Zhang / Dong Li / Yuxiong He**（8；论文时 University of California, Merced / Microsoft〔PDF 首页〕；PDF 首页明文 `{jren6, syang127, dli35}@ucmerced.edu` / `{samyamr, yazdani.reza, olruwase, minjiaz, yuxhe}@microsoft.com`〔2021，不用于联系〕；均只建档；语言：Jie Ren / Shuangyan Yang / Minjia Zhang / Dong Li / Yuxiong He 中文〔拼音姓名族属 + 美国机构〕，其余英文兜底））；X 已核验 **252**（+0）· 已发信 **411**（本轮 **+0**：守 §4.5，新收经典无 xianlun 中文版 ⇒ 只建档；今日 0/36）· 实质回信 **23 封 / 22 位作者**（23/411 ≈ **5.60%**）· 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）· 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **324** ⇒ 23+4+1+27+32+324 = **411** ✔；回复合计 **27 封 / 25 人 ≈6.57%**（27/411）。
 > **当前计数（2026-12-21 06:3x · r500 · 06:30 重试窗）**：作者 **1724** 人（编号最大 **1724**，本轮 **+6**：#1095 SOM → **Teuvo Kohonen**（论文时 Department of Technical Physics, Helsinki University of Technology, Espoo, Finland〔OpenAlex raw affiliation〕；1982 论文、未核现行主页/邮箱 ⇒ 只建档；语言=芬兰语称谓问候+英文正文〔判据=芬兰姓名族属 + 芬兰机构；北欧系口径；未发信〕）；#1096 Prototypical Networks → **Jake Snell**（论文时 University of Toronto；只建档；语言=英文）· **Kevin Swersky**（论文时 Twitter；只建档；语言=英文）· **Richard S. Zemel**（论文时 University of Toronto, Vector Institute；只建档；语言=英文）；#1097 Normalizing Flows → **Danilo Jimenez Rezende** · **Shakir Mohamed**（论文时 Google DeepMind, London〔PDF 首页〕；只建档；语言=英文〔兜底〕）；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+0**：守 §4.5，本轮新收经典无 xianlun 中文版 ⇒ 不发信；今日 **0/36**）· 实质回信 **23 封 / 22 位作者**（23/411 ≈ **5.60%**）· 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）· 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **324** ⇒ 23+4+1+27+32+324 = **411** ✔；回复合计 **27 封 / 25 人 ≈6.57%**（27/411；IMAP 只读 INBOX 117，无增）
 > **当前计数（2026-12-21 06:0x · r499 · 06:00 时窗）**：作者 **1718** 人（编号最大 **1718**，本轮 **+5**：#1092 Eigenfaces → **Matthew A. Turk**（论文时 MIT Media Lab；现 UC Santa Barbara，官方个人页 `https://www.cs.ucsb.edu/~mturk/` `200` 明文 `mturk@ucsb.edu` ⇒ **A 级**；主页外链 `x.com/Matthew_Turk`，X 页仅通用壳无 `og` ⇒ 待核）· **Alex Pentland**（论文时 MIT Media Lab；MIT 个人页 `https://web.media.mit.edu/~pentland/` `200` 明文 `sandy@media.mit.edu` ⇒ **A 级**；主页仅外链 `x.com/medialab`/`share`，非个人 ⇒ 未找到 X）；#1094 Network In Network → **Min Lin** · **Qiang Chen** · **Shuicheng Yan**（论文时 National University of Singapore〔PDF 首页〕；语言=中文〔判据=拼音姓名族属 + 新加坡 NUS；未发信〕；仅 2013 PDF 旧邮箱，不用于联系 ⇒ 只建档）；#1093 Reducing the Dimensionality of Data with Neural Networks → 既有 **#91/#859 Geoffrey E. Hinton** / **#311 Ruslan Salakhutdinov** 增补代表作（不新建档）；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+0**：守 §4.5，本轮新收经典无 xianlun 中文版 ⇒ 不发信；今日 **0/36**）· 实质回信 **23 封 / 22 位作者**（23/411 ≈ **5.60%**）· 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）· 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **324** ⇒ 23+4+1+27+32+324 = **411** ✔；回复合计 **27 封 / 25 人 ≈6.57%**（27/411；IMAP 只读 INBOX 117，无增）
 > **当前计数（2026-12-21 05:0x · r498 · 05:00 时窗）**：作者 **1713** 人（编号最大 **1713**，本轮 **+5**：#1089 Isomap → **Joshua B. Tenenbaum** · **Vin de Silva** · **John C. Langford**（论文时 Stanford Psychology / Stanford Mathematics / CMU CS〔OpenAlex/Crossref raw affiliation〕；无 A 级明文现行邮箱 ⇒ 均只建档；语言=英文〔姓名族属 + 美国机构，兜底〕）；#1090 LIME → 既有 **#568 Marco Tulio Ribeiro** / **#587 Sameer Singh** / **#424 & #591 Carlos Guestrin**（增补 #1090 代表作，不新建档）；#1091 PSO → **James C. Kennedy** · **Russell C. Eberhart**（论文时 Washington, D.C. / Purdue School of Engineering and Technology, Indianapolis〔OpenAlex raw affiliation〕；只建档；语言=英文）；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+0**：守 §4.5，本轮新收经典无 xianlun 中文版 ⇒ 不发信；今日 **0/36**）· 实质回信 **23 封 / 22 位作者**（23/411 ≈ **5.60%**）· 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）· 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **324** ⇒ 23+4+1+27+32+324 = **411** ✔；回复合计 **27 封 / 25 人 ≈6.57%**（27/411；IMAP 只读 INBOX 117，无增）
@@ -23187,3 +23188,211 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**normalizing flows / 可逆变换变分后验 / ELBO 紧度** → serves **pretrain / vision / zhulong / data**；未发信：无 A 级明文现行邮箱 + 无 xianlun 中文版。 |
+
+### 1725. Jack W. Rae（待跟踪（只建档）· Compressive Transformers for Long-Range Sequence Modelling）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jack W. Rae（`语言=英文(判据=英式姓名族属 + 英国 DeepMind/UCL 机构；未发信)`） |
+| 机构 | 论文时 DeepMind, London / University College London〔PDF 首页脚注〕；现况未核 |
+| 代表论文 | Compressive Transformers for Long-Range Sequence Modelling（**#1098** 一作；ICLR 2020，arXiv:1911.05507v1，2019-11-13） |
+| 邮箱 | PDF 首页明文 `jwrae@google.com`（2019 通讯；未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**compressive memory / 长程 Transformer / 记忆压缩** → serves **pretrain / zhulong / harness / data**；未发信：无 A 级明文现行邮箱 + 无 xianlun 中文版。 |
+
+### 1726. Anna Potapenko（待跟踪（只建档）· Compressive Transformers for Long-Range Sequence Modelling）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Anna Potapenko（`语言=英文(判据=斯拉夫语系姓名族属 + 英国 DeepMind/UCL 机构；未同时命中对应国家 ⇒ 英文兜底；未发信)`） |
+| 机构 | 论文时 DeepMind, London / University College London〔PDF 首页脚注〕；现况未核 |
+| 代表论文 | Compressive Transformers for Long-Range Sequence Modelling（**#1098** 二作；ICLR 2020，arXiv:1911.05507v1，2019-11-13） |
+| 邮箱 | PDF 首页明文 `apotapenko@google.com`（2019 通讯；未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**compressive memory / 长程 Transformer / 记忆压缩** → serves **pretrain / zhulong / harness / data**；未发信：无 A 级明文现行邮箱 + 无 xianlun 中文版。 |
+
+### 1727. Siddhant M. Jayakumar（待跟踪（只建档）· Compressive Transformers for Long-Range Sequence Modelling）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Siddhant M. Jayakumar（`语言=英文(判据=南亚姓名族属 + 英国 DeepMind/UCL 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 DeepMind, London / University College London〔PDF 首页脚注〕；现况未核 |
+| 代表论文 | Compressive Transformers for Long-Range Sequence Modelling（**#1098** 三作；ICLR 2020，arXiv:1911.05507v1，2019-11-13） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜；PDF 首页无个人明文） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**compressive memory / 长程 Transformer / 记忆压缩** → serves **pretrain / zhulong / harness / data**；未发信：无 A 级明文现行邮箱 + 无 xianlun 中文版。 |
+
+### 1728. Chloe Hillier（待跟踪（只建档）· Compressive Transformers for Long-Range Sequence Modelling）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chloe Hillier（`语言=英文(判据=英语姓名族属 + 英国 DeepMind 机构；未发信)`） |
+| 机构 | 论文时 DeepMind, London〔PDF 首页〕；现况未核 |
+| 代表论文 | Compressive Transformers for Long-Range Sequence Modelling（**#1098** 四作〔PDF 首页；arXiv/OpenAlex 元数据未列、照实标〕；ICLR 2020，arXiv:1911.05507v1，2019-11-13） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**compressive memory / 长程 Transformer** → serves **pretrain / zhulong**；未发信：无 A 级明文现行邮箱 + 无 xianlun 中文版。 |
+
+### 1729. Timothy P. Lillicrap（待跟踪（只建档）· Compressive Transformers for Long-Range Sequence Modelling）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Timothy P. Lillicrap（`语言=英文(判据=英语姓名族属 + 英国 DeepMind/UCL 机构；未发信)`） |
+| 机构 | 论文时 DeepMind, London / University College London〔PDF 首页脚注〕；现况未核 |
+| 代表论文 | Compressive Transformers for Long-Range Sequence Modelling（**#1098** 五作〔PDF 首页；arXiv/OpenAlex 元数据未列、照实标〕；ICLR 2020，arXiv:1911.05507v1，2019-11-13） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**compressive memory / 长程 Transformer / RL 记忆** → serves **pretrain / zhulong / harness**；未发信：无 A 级明文现行邮箱 + 无 xianlun 中文版。 |
+
+### 1730. Elad Ben-Zaken（待跟踪（只建档）· BitFit: Simple Parameter-efficient Fine-tuning for Transformer-based Masked Language-models）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Elad Ben-Zaken（`语言=英文(判据=希伯来姓名族属 + 以色列 Bar-Ilan University 机构；未列母语模板 ⇒ 英文兜底；未发信)`） |
+| 机构 | 论文时 Computer Science Department, Bar-Ilan University〔PDF 首页〕；现况未核 |
+| 代表论文 | BitFit: Simple Parameter-efficient Fine-tuning for Transformer-based Masked Language-models（**#1099** 一作；ACL 2022 Short pp.1–9，arXiv:2106.10199v5，DOI `10.18653/v1/2022.acl-short.1`） |
+| 邮箱 | PDF 首页明文 `benzakenelad@gmail.com`（2021/2022；未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**BitFit / bias-only PEFT / 稀疏微调** → serves **posttrain / harness / data / zhulong**；未发信：无 A 级明文现行邮箱 + 无 xianlun 中文版。 |
+
+### 1731. Shauli Ravfogel（待跟踪（只建档）· BitFit: Simple Parameter-efficient Fine-tuning for Transformer-based Masked Language-models）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Shauli Ravfogel（`语言=英文(判据=希伯来姓名族属 + 以色列 Bar-Ilan / 美国 AI2 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Bar-Ilan University / Allen Institute for Artificial Intelligence〔PDF 首页〕；现况未核 |
+| 代表论文 | BitFit: Simple Parameter-efficient Fine-tuning for Transformer-based Masked Language-models（**#1099** 二作；ACL 2022 Short pp.1–9，arXiv:2106.10199v5，DOI `10.18653/v1/2022.acl-short.1`） |
+| 邮箱 | PDF 首页明文 `shauli.ravfogel@gmail.com`（2021/2022；未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**BitFit / bias-only PEFT / 稀疏微调** → serves **posttrain / harness / data / zhulong**；未发信：无 A 级明文现行邮箱 + 无 xianlun 中文版。 |
+
+### 1732. Yoav Goldberg（待跟踪（只建档）· BitFit: Simple Parameter-efficient Fine-tuning for Transformer-based Masked Language-models）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yoav Goldberg（`语言=英文(判据=希伯来姓名族属 + 以色列 Bar-Ilan / 美国 AI2 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Bar-Ilan University / Allen Institute for Artificial Intelligence〔PDF 首页〕；现况未核 |
+| 代表论文 | BitFit: Simple Parameter-efficient Fine-tuning for Transformer-based Masked Language-models（**#1099** 三作；ACL 2022 Short pp.1–9，arXiv:2106.10199v5，DOI `10.18653/v1/2022.acl-short.1`） |
+| 邮箱 | PDF 首页明文 `yoav.goldberg@gmail.com`（2021/2022；未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**BitFit / bias-only PEFT / 稀疏微调 / NLP** → serves **posttrain / harness / data / zhulong**；未发信：无 A 级明文现行邮箱 + 无 xianlun 中文版。 |
+
+### 1733. Jie Ren（待跟踪（只建档）· ZeRO-Offload: Democratizing Billion-Scale Model Training）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jie Ren（`语言=中文(判据=拼音姓名族属 + 美国 UC Merced 机构；未发信)`） |
+| 机构 | 论文时 University of California, Merced〔PDF 首页〕；现况未核 |
+| 代表论文 | ZeRO-Offload: Democratizing Billion-Scale Model Training（**#1100** 一作；USENIX ATC 2021〔S2〕，arXiv:2101.06840v1，2021-01-18） |
+| 邮箱 | PDF 首页明文 `jren6@ucmerced.edu`（2021；未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**ZeRO-Offload / CPU offload / 十亿级训练** → serves **pretrain / zhulong / harness / data**；未发信：无 A 级明文现行邮箱 + 无 xianlun 中文版。 |
+
+### 1734. Samyam Rajbhandari（待跟踪（只建档）· ZeRO-Offload: Democratizing Billion-Scale Model Training）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Samyam Rajbhandari（`语言=英文(判据=南亚姓名族属 + Microsoft 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Microsoft〔PDF 首页〕；现况未核 |
+| 代表论文 | ZeRO-Offload: Democratizing Billion-Scale Model Training（**#1100** 二作；USENIX ATC 2021〔S2〕，arXiv:2101.06840v1，2021-01-18） |
+| 邮箱 | PDF 首页明文 `samyamr@microsoft.com`（2021；未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**ZeRO-Offload / CPU offload / 十亿级训练** → serves **pretrain / zhulong / harness / data**；未发信：无 A 级明文现行邮箱 + 无 xianlun 中文版。 |
+
+### 1735. Reza Yazdani Aminabadi（待跟踪（只建档）· ZeRO-Offload: Democratizing Billion-Scale Model Training）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Reza Yazdani Aminabadi（`语言=英文(判据=伊朗/波斯姓名族属 + Microsoft 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Microsoft〔PDF 首页〕；现况未核 |
+| 代表论文 | ZeRO-Offload: Democratizing Billion-Scale Model Training（**#1100** 三作；USENIX ATC 2021〔S2〕，arXiv:2101.06840v1，2021-01-18） |
+| 邮箱 | PDF 首页明文 `yazdani.reza@microsoft.com`（2021；未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**ZeRO-Offload / CPU offload / 十亿级训练** → serves **pretrain / zhulong / harness / data**；未发信：无 A 级明文现行邮箱 + 无 xianlun 中文版。 |
+
+### 1736. Olatunji Ruwase（待跟踪（只建档）· ZeRO-Offload: Democratizing Billion-Scale Model Training）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Olatunji Ruwase（`语言=英文(判据=尼日利亚/约鲁巴姓名族属 + Microsoft 机构；英语兜底；未发信)`） |
+| 机构 | 论文时 Microsoft〔PDF 首页〕；现况未核 |
+| 代表论文 | ZeRO-Offload: Democratizing Billion-Scale Model Training（**#1100** 四作；USENIX ATC 2021〔S2〕，arXiv:2101.06840v1，2021-01-18） |
+| 邮箱 | PDF 首页明文 `olruwase@microsoft.com`（2021；未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**ZeRO-Offload / CPU offload / 十亿级训练** → serves **pretrain / zhulong / harness / data**；未发信：无 A 级明文现行邮箱 + 无 xianlun 中文版。 |
+
+### 1737. Shuangyan Yang（待跟踪（只建档）· ZeRO-Offload: Democratizing Billion-Scale Model Training）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Shuangyan Yang（`语言=中文(判据=拼音姓名族属 + 美国 UC Merced 机构；未发信)`） |
+| 机构 | 论文时 University of California, Merced〔PDF 首页〕；现况未核 |
+| 代表论文 | ZeRO-Offload: Democratizing Billion-Scale Model Training（**#1100** 五作；USENIX ATC 2021〔S2〕，arXiv:2101.06840v1，2021-01-18） |
+| 邮箱 | PDF 首页明文 `syang127@ucmerced.edu`（2021；未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**ZeRO-Offload / CPU offload / 十亿级训练** → serves **pretrain / zhulong / harness / data**；未发信：无 A 级明文现行邮箱 + 无 xianlun 中文版。 |
+
+### 1738. Minjia Zhang（待跟踪（只建档）· ZeRO-Offload: Democratizing Billion-Scale Model Training）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Minjia Zhang（`语言=中文(判据=拼音姓名族属 + Microsoft 机构；未发信)`） |
+| 机构 | 论文时 Microsoft〔PDF 首页〕；现况未核 |
+| 代表论文 | ZeRO-Offload: Democratizing Billion-Scale Model Training（**#1100** 六作；USENIX ATC 2021〔S2〕，arXiv:2101.06840v1，2021-01-18） |
+| 邮箱 | PDF 首页明文 `minjiaz@microsoft.com`（2021；未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**ZeRO-Offload / CPU offload / 十亿级训练** → serves **pretrain / zhulong / harness / data**；未发信：无 A 级明文现行邮箱 + 无 xianlun 中文版。 |
+
+### 1739. Dong Li（待跟踪（只建档）· ZeRO-Offload: Democratizing Billion-Scale Model Training）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Dong Li（`语言=中文(判据=拼音姓名族属 + 美国 UC Merced 机构；未发信)`） |
+| 机构 | 论文时 University of California, Merced〔PDF 首页〕；现况未核 |
+| 代表论文 | ZeRO-Offload: Democratizing Billion-Scale Model Training（**#1100** 七作；USENIX ATC 2021〔S2〕，arXiv:2101.06840v1，2021-01-18） |
+| 邮箱 | PDF 首页明文 `dli35@ucmerced.edu`（2021；未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**ZeRO-Offload / CPU offload / 十亿级训练** → serves **pretrain / zhulong / harness / data**；未发信：无 A 级明文现行邮箱 + 无 xianlun 中文版。 |
+
+### 1740. Yuxiong He（待跟踪（只建档）· ZeRO-Offload: Democratizing Billion-Scale Model Training）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yuxiong He（`语言=中文(判据=拼音姓名族属 + Microsoft 机构；未发信)`） |
+| 机构 | 论文时 Microsoft〔PDF 首页〕；现况未核 |
+| 代表论文 | ZeRO-Offload: Democratizing Billion-Scale Model Training（**#1100** 八作；USENIX ATC 2021〔S2〕，arXiv:2101.06840v1，2021-01-18） |
+| 邮箱 | PDF 首页明文 `yuxhe@microsoft.com`（2021；未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**ZeRO-Offload / CPU offload / 十亿级训练** → serves **pretrain / zhulong / harness / data**；未发信：无 A 级明文现行邮箱 + 无 xianlun 中文版。 |
