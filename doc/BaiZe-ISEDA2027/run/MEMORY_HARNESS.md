@@ -83,11 +83,11 @@ ETA: (实测 2026-12-18 10:27 刷新(T59) · 主窗口 T2=09:52→now + 短窗 T
   中途改会让 6 臂前后不一致（自造口径漂移），代价 > 收益。官方 eval 默认同为 1800s。
   执行动作：报告中把 wall>=1790 的题单列一列（标 timeout-budget），从能力结论中剥离（铁律2 infra≠能力）。下一轮是否改 2400s 由用户令决定。 -->
 ```
-PHASE:        Phase 10 · 五组并发评测并行：(A) deepseek-v4-pro SWE-bench 6×500（1213：arm0-4 报告已出；✅ arm5 qiming 已收口 500/500 且重 eval 进行中 357/482 ETA~21:33）· (B) qwen/kimi/glm/flash 4 组 SWE-bench 6×500（✅ glm/kimi/flash 全完成出报告；🔴 qwen arm5 resume 中 文件437 剩~63）· (C) ✅ TB doubao 6×89 首轮已收口(1214) · (D) ✅ TB 2.1 enableBash 修复后重跑已全收口+eval+对照报告(1219)
- 当前动作:    12-20 21:20 例行巡检(无新令)。✅ 1213 arm5 重 eval 进行中(PID 2103676 docker 8 workers, 357/482 report.json, resolved 307, ~10/min → 剩 125 → ETA ~21:33 收)。✅ qwen arm5 resume 存活(437097, file437, 剩~63, 串行硬瓶颈)。✅ relay 4104252 ppid=1 健康。✅ 0 runaway(本线无 >50GB RSS/>800%CPU；高RSS 55G 全 pt_data_worker pretrain 别线不碰)。mem avail ~220G。两 12-20 令均已交付(RSI H200 硬阻塞 BLOCKED + qiming RCA)。git merge origin/main→d4235d3d3f(落后1已并)。ERROR=0。
- 下一步:    ① 1213 arm5 重 eval 收口(~21:33)→ 生成新 eval_ablate_5 JSON → 重出 1213 报告(18 空 TIMEOUT 单列 infra，不入能力 Pass@1 分母)。② qwen arm5 resume 收口(剩~63)→ scan --apply 清假 patch → eval → 报告。③ 巡检 relay+进度+git(防复发)。④ RSI 等用户/运维裁定 H200 主机或换评测集。
-阻塞:        ① RSI-Infra-Bench 硬阻塞=无 H200 级(≥130GiB) GPU（本机/.12/.29 均 H100 80GB），需用户/运维给硬件或换评测集。② qwen arm5 resume 串行推进（剩~63 需数小时）。③ 1213 arm5 重 eval ~1.8h（已启动，~21:33 收，非阻塞）。
-ERROR_COUNT:  0
+PHASE:        Phase 10 · 五组并发评测：✅✅ 4/5 组 SWE-bench + TB 全收口出报告：(A) deepseek-v4-pro 1213（✅ 6 臂全收口+重 eval+报告，最终 61.4/63.6/62.8/62.4/60.4/80.4%，arm5 qiming 修复后 80.4%）· (B) qwen/kimi/glm/flash 4 组（✅ kimi/glm/flash 全完成出报告；🔴 qwen arm5 qiming resume 中 file439 剩~61）· (C) ✅ TB 6×89 首轮(1214) · (D) ✅ TB 2.1 enableBash 重跑(1219) · (E) 🔴 RSI-Infra-Bench 硬阻塞 BLOCKED(H200≥130GiB)
+  当前动作:    12-20 22:0x 例行巡检(无新令)。✅ 1213 arm5 重 eval 已收口 + 报告重出(21:48 results.json/21:55 summary+HTML；resolved 402/500=80.4%，completed 464/empty 18/error 18)。✅ qwen arm5 resume 存活(437097, file439, 剩~61, 串行硬瓶颈，最新文件 21:59:35 仍推进)。✅ relay 4104252 ppid=1 健康。✅ 0 runaway(本线无 >50GB RSS/>800%CPU；高RSS ~58G 全 pretrain launcher 别线不碰)。两 12-20 令均已交付(RSI H200 硬阻塞 BLOCKED + qiming RCA)。git HEAD==origin/main(0/0)。ERROR=0。
+  下一步:    ① qwen arm5 resume 收口(剩~61，ETA 12-24~12-25)→ scan --apply 清假 patch(arm5 infra=32 假/空) → eval → 报告。② 巡检 relay+进度+git(防复发)。③ RSI 等用户/运维裁定 H200 主机或换评测集。
+  阻塞:        ① RSI-Infra-Bench 硬阻塞=无 H200 级(≥130GiB) GPU（本机/.12/.29 均 H100 80GB），需用户/运维给硬件或换评测集。② qwen arm5 resume 串行推进（剩~61，sympy 超时题密集，需数天）。
+  ERROR_COUNT:  0
 ```
 
 > 📦 wake1517~wake1539 心跳原文（23 条空闲巡检，无新令，6×500 predict 运行中）→ ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-12 wake1517~1536 / wake1537~1539」节
