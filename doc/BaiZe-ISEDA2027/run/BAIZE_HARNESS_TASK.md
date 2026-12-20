@@ -1,5 +1,28 @@
 # BAIZE_HARNESS_TASK.md
 
+> ## 🔴 用户令 · 2026-12-20 — **看 qiming trace，给出低分的原因**
+
+> **用户原话**：「安排 harness 看下 qiming trace，给出低分的原因。」
+>
+> **背景（已有多组证据）**：`MEMORY_HARNESS.md` 已记录 **arm5 qiming 臂连续多组显著低于 arm0-4**：
+> - glm 1214：arm5 **45.6%** vs arm0-4 64.0–73.0%
+> - kimi 1214：arm5 **51.8%** vs arm0-4 63.4–74.2%
+> - flash 1214：arm5 **41.0%** vs arm0-4 61.4–67.4%
+> - 1213 deepseek：arm5 原 25.8%（0-token 假 patch 污染，已删 323 infra 重跑）
+>
+> **要求（逐题拿证据，不猜）**：
+> 1. **读 qiming trace**：对上述各组 arm5 qiming 的 trace / predictions / logs（`predictions_ablate_*_arm5*`、`logs_*arm5*`、`swebench_verified_full/...`）抽样细看，逐条归类 **低分原因**：
+>    - **infra 类**：0-token / 空 body / 403 / 429 / 超时（wall 撞 1800s）/ 端口不通 等；
+>    - **harness 类**：qiming 的 tool 调用失败、命令工具灰、prompt/格式解析失败、patch 产出格式不对；
+>    - **能力类**：有 token、真调了模型、真出了 patch 但测试没过。
+>    给出每类占比 + 具体 case 例子（带路径）。
+> 2. **定位根因**：qiming 臂相对 arm0-4 是否**结构性地**缺功能/受限（如 qiming 是不同 harness、无某些工具、串行硬瓶颈导致 timeout 密集）→ 说清楚「低分是 harness/infra 问题还是能力问题」。
+> 3. **给结论 + 建议**：若要提升 qiming 臂分数，该修什么（harness 层面）；若确认是 qiming harness 系统性劣势，报告里要标注「qiming 臂与 arm0-4 非同质，跨臂比较需谨慎」。
+> 4. **产出**：`reports/report_qiming_trace_rca_zh.html`（中文 HTML：逐组逐类占比 + case 例子 + 结论）+ 落盘统计 JSON；更新 `MEMORY_HARNESS.md` 顶部 + `daily-memories-harness/2026-12-20.md`。
+> 5. **纪律**：不编造数字；不越界改别线文件；只 add harness 白名单。
+>
+> **WAITING: 0（立即执行）**。
+
 > ## 🔴 用户令 · 2026-12-19 — **按计划重跑 TerminalBench 2.1（6×89，doubao-pro，enableBash 修复后）**
 >
 > **用户原话**：「安排 harness 按计划重跑」。

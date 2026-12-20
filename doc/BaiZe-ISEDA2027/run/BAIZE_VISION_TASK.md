@@ -4,6 +4,26 @@
 
 ---
 
+### 🔴 用户令 · 2026-12-20（最新 · 最高优先）· **调研 4 个新评测集 + 给 ETA**
+
+> **用户原话**：「安排 vision 调研一下这几个评测集：Terminal Bench 4.1、Terminal Bench Science 0.1、OSWorld V2.1、DeepSWE，给个 ETA」
+
+> **任务（本轮交付，先调研+ETA，不要求现在开跑）**：
+> 1. **逐个核实这 4 个评测集的官方「现行版本」**（用 cimi_search / cimi_fetch 搜；每条 query 记账：query 原文 + 结论 + 来源 URL；搜不到就写「搜不到」，🚫 不编造）：
+>    - **Terminal Bench 4.1** — 确认官方 repo / benchmark 版本号、题量、评测形态（容器/终端）、判分方式、entry point；
+>    - **Terminal Bench Science 0.1** — 同上（确认与 TB 4.1 的关系、是否独立集、题量、学科范围）；
+>    - **OSWorld V2.1** — 同上（确认 V2.1 是现行版本、任务数、OS/环境依赖、是否需要 GUI / VM）；
+>    - **DeepSWE** — 同上（确认是什么：harness？benchmark？题量、判分口径、与 SWE-bench 的关系）。
+>    对每个集给出：**官方链接 / 版本号 / 题量 / 判分方式 / 运行环境依赖（Docker? VM? GUI?）**。
+> 2. **可行性判定（对 `.17` 本机 + 我们现有链路）**：逐一说明能否接入我们现有 harness（SWE-bench 用 docker、TB 用容器），**缺什么前置**（Docker 权限、VM、GUI、外网、显存等）→ 能跑 / 需适配 / BLOCKED（写清缺哪项）。
+> 3. **给 ETA（必须基于实测速度，🚫 不许拍脑袋）**：按「模型吞吐 / 单题平均耗时 × 题量 × 并发」给每个集的**预估运行时长区间（最快/最慢）**，并标注假设（load、模型 1-bit 吞吐 15.0–15.6 gen tok/s、并发数等）。给不精确值就给有依据区间。
+> 4. **产出**：`reports/report_new_benchmarks_survey_zh.html`（中文 HTML：4 集对照表 + 可行性 + ETA）+ 落盘原始数字 JSON；更新 `MEMORY_VISION.md` 顶部 + `daily-memories-vision/2026-12-20.md`。
+> 5. **纪律**：不编造来源/数字；GPU4-5 不碰；GPU6+7 可用（当前 idle）；`git fetch origin && git checkout origin/main -- <文件>` 后再改 TASK/MEMORY；只 add vision 白名单。
+>
+> **WAITING: 0（立即执行）**。
+
+---
+
 ### 🔴 用户令 · 2026-12-19（最新 · 最高优先）· **用 DeepSeek-V4.1 1-bit 跑 L2 六集 + SWE-bench Verified Mini 评测**
 
 > **用户原话**：「vision 这边吞吐最高多少。安排 vision 评测 DS-V4.1 1-bit 模型，使用 L2-6集、SWE-bench Verified Mini。」
