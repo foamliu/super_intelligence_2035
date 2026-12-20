@@ -1,8 +1,8 @@
 # MEMORY_DATA.md — BaiZe 正式训练数据准备 · 运行时状态
 
-> ✅ **第1127轮 · 例行巡检（2026-12-20 07:56 · 状态无变化）**：① ops relay v2 PID 693857 ppid=1 健康（单实例 `ops_relay_v2.sh`，etime 3-13:09）② S2 训练健康（`pretrain_launcher.py` ×43 活，9src/120shard S2 blend 长跑中）③ 1-bit UD-IQ1_S 完好（`unsloth_DeepSeek-V4.1-Flash-1214-GGUF` 在盘；残留 `.incomplete` 属 monet/Ultra-FineWeb `.hf_cache`，与本线无关、不碰）④ inbox mtime Dec12 08:55 未变、无 data 新令（RUN_ID 366 未推进，`.last_run_id.12/.17` 均=366）⑤ S3 分词 0 实际进程仍暂停（等 S2 完成 ~2027-01-03；产物保留 ~473.3B/1.5T=31.5%）⑥ disk /nas_inference 40% /nas_user 81% /nas_train 90% ⑦ git fetch 后 ahead/behind=0/0，本线 MEMORY_DATA 无脏（仅别线在途，不碰）。**设 WAITING:0**。
+> ✅ **第1128轮 · 例行巡检（2026-12-20 08:0x · 状态无变化）**：① ops relay v2 PID 693857 ppid=1 健康（单实例 `ops_relay_v2.sh`，etime 3-13:1x）② S2 训练健康（`pretrain_launcher.py` ×42 活，9src/120shard S2 blend 长跑中）③ 1-bit UD-IQ1_S 完好（`/nas_inference/app.e0031982/unsloth_DeepSeek-V4.1-Flash-1214-GGUF/UD-IQ1_S/` 5 shard 在盘；残留 `.incomplete` 属 `.hf_cache` 与本线无关、不碰）④ inbox mtime Dec12 08:55 未变、无 data 新令⑤ S3 分词 0 实际进程仍暂停（等 S2 完成 ~2027-01-03；产物保留 ~473.3B/1.5T=31.5%）⑥ disk /nas_inference 40% /nas_user 81% /nas_train 90% ⑦ git HEAD=70ddbfa6f1（上轮 1127 已 push），本线无脏（仅别线在途，不碰）。**设 WAITING:0**。
 
-> 📦 第1123~1126轮例行巡检原文已归档（S2 ckpt 544000 next 546000 · relay v2 健康 · 1-bit 完好 · inbox Dec12 未变 · S3 暂停 · disk 40/81/90 · git 由他线推进）。
+> 📦 第1123~1127轮例行巡检原文已归档（S2 ckpt 544000 next 546000 · relay v2 健康 · 1-bit 完好 · inbox Dec12 未变 · S3 暂停 · disk 40/81/90 · git 由他线推进）。
 
 > 📦 第1121~1122轮例行巡检原文已归档（S2 ckpt 544000 iter ~544.9k next 546000 · relay v2 健康 · 1-bit 完好 · inbox Dec12 未变 · S3 暂停 · disk 40/81/90 · git a7c53a8104→9a4f8fba 由他线推进）。
 
