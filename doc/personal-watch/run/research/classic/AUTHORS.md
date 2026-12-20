@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-21 06:3x · r500 · 06:30 重试窗）**：作者 **1724** 人（编号最大 **1724**，本轮 **+6**：#1095 SOM → **Teuvo Kohonen**（论文时 Department of Technical Physics, Helsinki University of Technology, Espoo, Finland〔OpenAlex raw affiliation〕；1982 论文、未核现行主页/邮箱 ⇒ 只建档；语言=芬兰语称谓问候+英文正文〔判据=芬兰姓名族属 + 芬兰机构；北欧系口径；未发信〕）；#1096 Prototypical Networks → **Jake Snell**（论文时 University of Toronto；只建档；语言=英文）· **Kevin Swersky**（论文时 Twitter；只建档；语言=英文）· **Richard S. Zemel**（论文时 University of Toronto, Vector Institute；只建档；语言=英文）；#1097 Normalizing Flows → **Danilo Jimenez Rezende** · **Shakir Mohamed**（论文时 Google DeepMind, London〔PDF 首页〕；只建档；语言=英文〔兜底〕）；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+0**：守 §4.5，本轮新收经典无 xianlun 中文版 ⇒ 不发信；今日 **0/36**）· 实质回信 **23 封 / 22 位作者**（23/411 ≈ **5.60%**）· 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）· 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **324** ⇒ 23+4+1+27+32+324 = **411** ✔；回复合计 **27 封 / 25 人 ≈6.57%**（27/411；IMAP 只读 INBOX 117，无增）
 > **当前计数（2026-12-21 06:0x · r499 · 06:00 时窗）**：作者 **1718** 人（编号最大 **1718**，本轮 **+5**：#1092 Eigenfaces → **Matthew A. Turk**（论文时 MIT Media Lab；现 UC Santa Barbara，官方个人页 `https://www.cs.ucsb.edu/~mturk/` `200` 明文 `mturk@ucsb.edu` ⇒ **A 级**；主页外链 `x.com/Matthew_Turk`，X 页仅通用壳无 `og` ⇒ 待核）· **Alex Pentland**（论文时 MIT Media Lab；MIT 个人页 `https://web.media.mit.edu/~pentland/` `200` 明文 `sandy@media.mit.edu` ⇒ **A 级**；主页仅外链 `x.com/medialab`/`share`，非个人 ⇒ 未找到 X）；#1094 Network In Network → **Min Lin** · **Qiang Chen** · **Shuicheng Yan**（论文时 National University of Singapore〔PDF 首页〕；语言=中文〔判据=拼音姓名族属 + 新加坡 NUS；未发信〕；仅 2013 PDF 旧邮箱，不用于联系 ⇒ 只建档）；#1093 Reducing the Dimensionality of Data with Neural Networks → 既有 **#91/#859 Geoffrey E. Hinton** / **#311 Ruslan Salakhutdinov** 增补代表作（不新建档）；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+0**：守 §4.5，本轮新收经典无 xianlun 中文版 ⇒ 不发信；今日 **0/36**）· 实质回信 **23 封 / 22 位作者**（23/411 ≈ **5.60%**）· 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）· 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **324** ⇒ 23+4+1+27+32+324 = **411** ✔；回复合计 **27 封 / 25 人 ≈6.57%**（27/411；IMAP 只读 INBOX 117，无增）
 > **当前计数（2026-12-21 05:0x · r498 · 05:00 时窗）**：作者 **1713** 人（编号最大 **1713**，本轮 **+5**：#1089 Isomap → **Joshua B. Tenenbaum** · **Vin de Silva** · **John C. Langford**（论文时 Stanford Psychology / Stanford Mathematics / CMU CS〔OpenAlex/Crossref raw affiliation〕；无 A 级明文现行邮箱 ⇒ 均只建档；语言=英文〔姓名族属 + 美国机构，兜底〕）；#1090 LIME → 既有 **#568 Marco Tulio Ribeiro** / **#587 Sameer Singh** / **#424 & #591 Carlos Guestrin**（增补 #1090 代表作，不新建档）；#1091 PSO → **James C. Kennedy** · **Russell C. Eberhart**（论文时 Washington, D.C. / Purdue School of Engineering and Technology, Indianapolis〔OpenAlex raw affiliation〕；只建档；语言=英文）；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+0**：守 §4.5，本轮新收经典无 xianlun 中文版 ⇒ 不发信；今日 **0/36**）· 实质回信 **23 封 / 22 位作者**（23/411 ≈ **5.60%**）· 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）· 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **324** ⇒ 23+4+1+27+32+324 = **411** ✔；回复合计 **27 封 / 25 人 ≈6.57%**（27/411；IMAP 只读 INBOX 117，无增）
 > **当前计数（2026-12-21 04:0x · r497 · 04:00 时窗）**：作者 **1708** 人（编号最大 **1708**，本轮 **+16**：#1086 On Information and Sufficiency → **Solomon Kullback**（只留史·1907–1994，据 Wikipedia）· **R. A. Leibler**（Richard A. Leibler，只留史·1914–2003，据 Wikipedia）；#1087 MCTS 综述 → **Cameron Browne** · **Edward Powley** · **Daniel Whitehouse** · **Simon Lucas** · **Peter I. Cowling** · **Philipp Rohlfshagen** · **Stephen Tavener** · **Diego Pérez-Liébana**〔Crossref 记 Diego Perez〕· **Spyridon Samothrakis** · **Simon Colton**（10 位；论文时 Imperial College London / University of Bradford / University of Essex；PDF 2012 旧邮箱 ⇒ 均只建档；语言=英文）；#1088 ML Test Score → **Eric Breck** · **Shanqing Cai**（语言=中文〔判据=拼音姓名族属〕）· **Eric Nielsen** · **Michael Salib**（论文时 Google, Inc.；PDF 2017 旧邮箱 ⇒ 均只建档）；既有 #1311 D. Sculley 增补 #1088（不新建档）；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+0**：守 §4.5，本轮新收经典无 xianlun 中文版 ⇒ 不发信；今日 **0/36**）· 实质回信 **23 封 / 22 位作者**（23/411 ≈ **5.60%**）· 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）· 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **324** ⇒ 23+4+1+27+32+324 = **411** ✔；回复合计 **27 封 / 25 人 ≈6.57%**（27/411；IMAP 只读 INBOX 117，无增）
@@ -23108,3 +23109,81 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**mlpconv / 1×1 局部 MLP / 全局平均池化** → serves **vision / pretrain / zhulong / designflow**；未发信：无 xianlun 中文版。 |
+
+### 1719. Teuvo Kohonen（待跟踪（只建档）· SOM #1095 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Teuvo Kohonen（`语言=芬兰语称谓问候+英文正文(判据=芬兰姓名族属 + 芬兰机构；北欧系口径；未发信)`） |
+| 机构 | 论文时 Department of Technical Physics, Helsinki University of Technology, Espoo, Finland〔OpenAlex raw affiliation〕；现况未核 |
+| 代表论文 | Self-organized formation of topologically correct feature maps（**#1095** 一作；Biological Cybernetics 43(1):59–69，1982，DOI `10.1007/BF00337288`） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜；1982 论文、PDF 未取） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**SOM 自组织特征映射 / 拓扑正确特征图 / 无监督聚类降维** → serves **pretrain / vision / data / zhulong**；未发信：无 A 级明文现行邮箱 + 无 xianlun 中文版。 |
+
+### 1720. Jake Snell（待跟踪（只建档）· Prototypical Networks #1096 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jake Snell（`语言=英文(判据=英语姓名族属 + 多伦多大学机构；未发信)`） |
+| 机构 | 论文时 University of Toronto（initial work while at Twitter）〔PDF 首页〕；现况未核 |
+| 代表论文 | Prototypical Networks for Few-shot Learning（**#1096** 一作；NeurIPS 2017，arXiv:1703.05175v2，2017-03-15，DOI `10.48550/arXiv.1703.05175`） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜；PDF 未列明文邮箱） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**prototypical networks / 原型网络 / episodic few-shot 度量学习** → serves **vision / harness / posttrain / data**；未发信：无 A 级明文现行邮箱 + 无 xianlun 中文版。 |
+
+### 1721. Kevin Swersky（待跟踪（只建档）· Prototypical Networks #1096 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kevin Swersky（`语言=英文(判据=英语姓名族属 + 美国 Twitter 机构；未发信)`） |
+| 机构 | 论文时 Twitter〔PDF 首页〕；现况未核 |
+| 代表论文 | Prototypical Networks for Few-shot Learning（**#1096** 二作；NeurIPS 2017，arXiv:1703.05175v2，2017-03-15，DOI `10.48550/arXiv.1703.05175`） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜；PDF 未列明文邮箱） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**prototypical networks / 原型网络 / episodic few-shot 度量学习** → serves **vision / harness / posttrain / data**；未发信：无 A 级明文现行邮箱 + 无 xianlun 中文版。 |
+
+### 1722. Richard S. Zemel（待跟踪（只建档）· Prototypical Networks #1096 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Richard S. Zemel（`语言=英文(判据=英语姓名族属 + 加拿大多伦多大学/Vector Institute 机构；未发信)`） |
+| 机构 | 论文时 University of Toronto, Vector Institute〔PDF 首页〕；现况未核 |
+| 代表论文 | Prototypical Networks for Few-shot Learning（**#1096** 三作；NeurIPS 2017，arXiv:1703.05175v2，2017-03-15，DOI `10.48550/arXiv.1703.05175`） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜；PDF 未列明文邮箱） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**prototypical networks / 原型网络 / episodic few-shot 度量学习** → serves **vision / harness / posttrain / data**；未发信：无 A 级明文现行邮箱 + 无 xianlun 中文版。 |
+
+### 1723. Danilo Jimenez Rezende（待跟踪（只建档）· Normalizing Flows #1097 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Danilo Jimenez Rezende（`语言=英文(判据=姓名族属不明确〔西/葡语系〕+ 英国 Google DeepMind 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Google DeepMind, London〔PDF 首页〕；现况未核 |
+| 代表论文 | Variational Inference with Normalizing Flows（**#1097** 一作；ICML 2015 / PMLR 37:1530–1538，arXiv:1505.05770v6，2015-05-21，DOI `10.48550/arXiv.1505.05770`） |
+| 邮箱 | 未核现行（PDF 首页 2015 旧邮箱 `danilo@google.com`，不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**normalizing flows / 可逆变换变分后验 / ELBO 紧度** → serves **pretrain / vision / zhulong / data**；未发信：无 A 级明文现行邮箱 + 无 xianlun 中文版。 |
+
+### 1724. Shakir Mohamed（待跟踪（只建档）· Normalizing Flows #1097 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Shakir Mohamed（`语言=英文(判据=姓名族属不明确 + 英国 Google DeepMind 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Google DeepMind, London〔PDF 首页〕；现况未核 |
+| 代表论文 | Variational Inference with Normalizing Flows（**#1097** 二作；ICML 2015 / PMLR 37:1530–1538，arXiv:1505.05770v6，2015-05-21，DOI `10.48550/arXiv.1505.05770`） |
+| 邮箱 | 未核现行（PDF 首页 2015 旧邮箱 `shakir@google.com`，不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**normalizing flows / 可逆变换变分后验 / ELBO 紧度** → serves **pretrain / vision / zhulong / data**；未发信：无 A 级明文现行邮箱 + 无 xianlun 中文版。 |

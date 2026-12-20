@@ -9,6 +9,7 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
+**本轮快照（r500 · 2026-12-21 06:3x · 06:30 重试窗）**：累计 **1097** 条（**r500 +3 → 1097**（承接 r499 的 #1092–#1094 = 1094；A 轨今日 5/5 已满 ⇒ 0 新收；B 轨补「Self-organized formation of topologically correct feature maps（Kohonen SOM）/ Prototypical Networks for Few-shot Learning / Variational Inference with Normalizing Flows」三处真空白，条目级查重 0 命中）：#1095 Self-organized formation of topologically correct feature maps〔Teuvo Kohonen，论文时 Helsinki University of Technology；Biological Cybernetics 43(1):59–69，1982，DOI `10.1007/BF00337288`；OA 11545 / CR 7714 / S2 8555；PDF 未取〔Springer closed〕，摘要未取得，贡献据题名与领域公认表述〕· #1096 Prototypical Networks for Few-shot Learning〔Jake Snell · Kevin Swersky · Richard S. Zemel，论文时 University of Toronto / Twitter / University of Toronto, Vector Institute；NeurIPS 2017，arXiv:1703.05175v2，2017-03-15，DOI `10.48550/arXiv.1703.05175`；OA 9322 / CR 404 / S2 429 未取得；PDF arXiv 13 页 / 6,622 词〕· #1097 Variational Inference with Normalizing Flows〔Danilo Jimenez Rezende · Shakir Mohamed，论文时 Google DeepMind, London；ICML 2015 / PMLR 37:1530–1538，arXiv:1505.05770v6，2015-05-21，DOI `10.48550/arXiv.1505.05770`；OA 5781 / CR 404 / S2 429 未取得；PDF arXiv 10 页 / 7,702 词〕；本轮归属：pretrain +3 · posttrain +3 · vision +3 · harness +3 · data +3 · zhulong +3 · designflow +3；查询日 2026-12-21，禁跨源比较。A 轨今日 5/5（r493 一次收满）。）
 **本轮快照（r499 · 2026-12-21 06:0x · 06:00 时窗）**：累计 **1094** 条（**r499 +3 → 1094**（承接 r498 的 #1089–#1091 = 1091；A 轨今日 5/5 已满 ⇒ 0 新收；B 轨补「Eigenfaces for Recognition（PCA 人脸表征）/ Reducing the Dimensionality of Data with Neural Networks（深层自编码器降维）/ Network In Network（mlpconv + 全局平均池化）」三处真空白，条目级查重 0 命中）：#1092 Eigenfaces for Recognition〔Turk · Pentland，论文时 MIT Media Lab / MIT；Journal of Cognitive Neuroscience 3(1):71–86，1991-01-01，DOI `10.1162/jocn.1991.3.1.71`；OA 15270 / CR 10336 / S2 11895；PDF 16 页扫描版〕· #1093 Reducing the Dimensionality of Data with Neural Networks〔Hinton · Salakhutdinov，论文时 University of Toronto；Science 313(5786):504–507，2006-07-28，DOI `10.1126/science.1127647`；OA 25542 / CR 17955 / S2 未取得；PDF Toronto 4 页 / 3,588 词〕· #1094 Network In Network〔Lin · Chen · Yan，论文时 National University of Singapore；arXiv:1312.4400v3，2013-12-16，DOI `10.48550/arXiv.1312.4400`；OA 4869 / CR 未收录（arXiv DOI 404）/ S2 429 未取得；PDF arXiv 10 页 / 4,910 词〕；本轮归属：pretrain +3 · posttrain +3 · vision +3 · harness +3 · data +3 · zhulong +3 · designflow +3；查询日 2026-12-21，禁跨源比较。A 轨今日 5/5（r493 一次收满）。）
 **本轮快照（r498 · 2026-12-21 05:0x · 05:00 时窗）**：累计 **1091** 条（**r498 +3 → 1091**（承接 r497 的 #1086–#1088 = 1088；A 轨今日 5/5 已满 ⇒ 0 新收；B 轨补「Isomap 非线性降维（Tenenbaum · de Silva · Langford，Science 290(5500):2319–2323，2000）/ LIME 局部可解释模型（Ribeiro · Singh · Guestrin，KDD '16 pp.1135–1144，2016）/ Particle Swarm Optimization 粒子群优化（Kennedy & Eberhart，ICNN'95 vol.4:1942–1948，1995）」三处真空白，条目级查重 0 命中；本轮归属：pretrain +3 · posttrain +3 · vision +3 · harness +3 · data +3 · zhulong +3 · designflow +3；核验：OpenAlex 3/3 200〔16088 / 31569 / 65015〕+ Crossref 3/3 200〔10848 / 15608 / 43325〕+ S2 2/3 200〔12839 / 3044；#1090 429 未取得〕+ PDF 1/3 200〔#1090 arXiv 10 页 9,575 词；#1089 Science closed / #1091 IEEE closed 未取〕；作者网 +5 → 1713（X 252）；查询日 2026-12-21，禁跨源比较））
 **本轮快照（r497 · 2026-12-21 04:0x · 04:00 时窗）**：累计 **1088** 条（**r497 +3 → 1088**（承接 r496 的 #1083–#1085 = 1085；A 轨今日 5/5 已满 ⇒ 0 新收；B 轨补「KL 散度/信息与充分性（Kullback & Leibler 1951）/ MCTS 五年综述（Browne 等 2012）/ ML Test Score 生产就绪 28 项测试量表（Breck 等 2017）」三处真空白，条目级查重 0 命中）：#1086 On Information and Sufficiency〔Solomon Kullback · R. A. Leibler；论文时机构未核（OA/CR 无 affiliation）；The Annals of Mathematical Statistics 22(1):79–86，1951-03，DOI `10.1214/aoms/1177729694`；OA **27430** / CR **16922** / S2 **12931**；提出两分布间有向信息散度（后称 KL 散度/相对熵）及与统计充分性的关系；PDF 未取〔Project Euclid/JSTOR 返回 HTML〕，贡献据题名与领域公认表述；serves pretrain/posttrain/zhulong/harness/data/vision/designflow〕· #1087 A Survey of Monte Carlo Tree Search Methods〔Cameron Browne · Edward Powley · Daniel Whitehouse 等 10 位，论文时 Imperial College London / University of Bradford / University of Essex；IEEE TCIAIG 4(1):1–43，2012-03，DOI `10.1109/TCIAIG.2012.2186810`；OA **4333** / CR **2325** / S2 429 未取得；MCTS 前五年综述：树搜索精度+随机采样通用性、UCB/UCT、变体、游戏与非游戏域、开放问题；PDF Essex 200 / 2,465,222 B / 49 页 / 41,452 词；serves harness/zhulong/designflow/posttrain/pretrain/data/vision〕· #1088 The ML Test Score: A Rubric for ML Production Readiness and Technical Debt Reduction〔Eric Breck · Shanqing Cai · Eric Nielsen · Michael Salib · D. Sculley，论文时 Google, Inc.；IEEE BigData 2017 pp.1123–1132，DOI `10.1109/BigData.2017.8258038`；OA **849** / CR **293** / S2 429 未取得；28 项具体测试与监控需求 + 评分量表，量化 ML 生产就绪度与技术债；PDF Google Research 200 / 500,055 B / 10 页 / 8,151 词；serves harness/data/designflow/zhulong/pretrain/posttrain/vision〕；本轮归属：pretrain +3 · posttrain +3 · vision +3 · harness +3 · data +3 · zhulong +3 · designflow +3；查询日 2026-12-21，禁跨源比较。A 轨今日 5/5（r493 一次收满）。）
@@ -17696,3 +17697,48 @@
 | 与我们工作的关系 | **vision（主 · 1×1/局部 MLP 卷积与全局平均池化）/ pretrain（主 · 局部抽象与参数效率）/ zhulong（主 · 结构消融：mlpconv vs 线性卷积、GAP vs FC）/ designflow（次 · 算子/结构替换与搜索）**；**harness / data / posttrain（次 · 参数量/FLOPs 与效率口径）**。动作：① 结构消融须在相同参数量/FLOPs 预算下对照 mlpconv 与线性卷积、GAP 与 FC；② 报参数量、FLOPs 与可解释性指标；③ 不把 2013/2014 CIFAR SOTA 当作当前基线。 |
 | 首次收录 | **2026-12-21**（r499 · 06:00 时窗） |
 | 核验状态 | 条目级查重 0（`Network In Network` / `1312.4400` / `mlpconv` 均 0 命中）；OpenAlex **`200`**（4869；W2963911037；2013；arXiv；3 位作者；摘要已核）+ Crossref `404`（arXiv DOI 未收录）+ Semantic Scholar `429` 未取得 + arXiv API **`200`**（1312.4400v3；published 2013-12-16）+ PDF arXiv **`200`**（595,348 B / 10 页 / 4,910 词）。 |
+
+## 1095. Self-organized formation of topologically correct feature maps（Kohonen · 自组织特征映射 SOM）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Self-organized formation of topologically correct feature maps |
+| 作者（前 3） | Teuvo Kohonen（共 **1** 位；论文时 Department of Technical Physics, Helsinki University of Technology, Espoo, Finland〔OpenAlex raw affiliation〕） |
+| 年份 | **1982**（Biological Cybernetics 43(1):59–69，1982） |
+| 会议 / 期刊 | **Biological Cybernetics** 43(1):59–69；DOI `10.1007/BF00337288` |
+| 被引数 | OpenAlex **11545**（W65738273）/ Crossref **7714** / Semantic Scholar **8555**（查询日 **2026-12-21**；禁跨源比较；S2 记 year=2004 异常照实标；原文 1982 据 OA/CR）— ≥500 |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1007/BF00337288> ｜ PDF 未取（Springer `closed`；OA `is_oa=false` / `oa_url=null`，landing 页无有效摘要），贡献据题名与领域公认表述（摘要未取得） |
+| 一句话贡献 | 据题名与领域公认表述（摘要未取得）：提出自组织特征映射（self-organizing feature maps / SOM）——通过竞争式自适应让输出神经元形成与输入模式空间拓扑对应的「拓扑正确」特征地图，是无监督聚类/降维与拓扑表征的经典奠基工作。 |
+| 与我们工作的关系 | **pretrain（主 · 无监督拓扑表征与自组织学习基线）/ vision（主 · 图像/版图特征聚类与降维可视化）/ data（主 · 高维特征拓扑探索与聚类基线口径）/ zhulong（主 · 表征分解/聚类消融与可视化）**；**harness / designflow / posttrain（次 · 聚类/降维评测与设计特征探索）**。动作：① 用 SOM 作基线时报告网格尺寸、邻域核/半径、学习率与迭代预算；② 与 PCA/t-SNE/UMAP 在相同数据与预算下对照；③ 不把拓扑地图当作因果结构或性能结论（仅作探索/诊断）。 |
+| 首次收录 | **2026-12-21**（r500 · 06:30 重试窗） |
+| 核验状态 | 条目级查重 0（`Self-organized formation` / `Topologically Correct Feature Maps` / `10.1007/BF00337288` / `Kohonen` 均 0 命中）；OpenAlex **`200`**（11545；W65738273；1982；Biological Cybernetics 43(1):59–69；1 位作者；摘要缺失照实标）+ Crossref **`200`**（7714；DOI；1982；43(1):59–69；1 位作者）+ Semantic Scholar **`200`**（8555；S2 year=2004 异常照实标）+ PDF 未取（closed）。 |
+
+## 1096. Prototypical Networks for Few-shot Learning（Snell · Swersky · Zemel · 原型网络 / 小样本度量学习）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Prototypical Networks for Few-shot Learning |
+| 作者（前 3） | Jake Snell · Kevin Swersky · Richard S. Zemel（共 **3** 位；论文时 Jake Snell：University of Toronto（initial work while at Twitter）/ Kevin Swersky：Twitter / Richard S. Zemel：University of Toronto, Vector Institute〔PDF 首页〕） |
+| 年份 | **2017**（NeurIPS 2017 vol.30；arXiv:1703.05175v2：published 2017-03-15 / v2 2017-06-19） |
+| 会议 / 期刊 | **Advances in Neural Information Processing Systems 30 (NeurIPS 2017)**；arXiv:1703.05175v2（cs.LG）；DOI `10.48550/arXiv.1703.05175`（OpenAlex 记录） |
+| 被引数 | OpenAlex **9322**（W2601450892）/ Crossref **`404` 未收录**（NeurIPS 无 DOI；arXiv DOI 未收录）/ Semantic Scholar **`429` 未取得**（查询日 **2026-12-21**；禁跨源比较）— ≥500 |
+| arXiv / DOI | arXiv:1703.05175v2 ｜ <https://arxiv.org/abs/1703.05175> ｜ DOI <https://doi.org/10.48550/arXiv.1703.05175> ｜ PDF arXiv `200` / 584,463 B / 13 页 / 6,622 词（摘要与 §1/§2 已核） |
+| 一句话贡献 | 据摘要/PDF：提出原型网络（prototypical networks）做 few-shot 分类——学习一个度量空间，把每类 support set 嵌入的均值作为类原型（prototype），查询点在嵌入空间中按到各原型的距离（softmax over distances）分类；相比复杂结构/元学习更简单的归纳偏置在少数据下更有利，并扩展到 zero-shot（用类元数据嵌入作原型），在 CU-Birds 报告当时 SOTA。 |
+| 与我们工作的关系 | **vision（主 · 小样本分类/度量学习与嵌入表征）/ harness（主 · episodic N-way K-shot 评测协议、support/query 划分与距离口径）/ posttrain（主 · 少数据适配/微调与类原型分类）/ data（主 · 极少标注下的类样本构造与支持集设计）/ pretrain（次 · 度量学习嵌入预训练）/ zhulong（次 · 小样本消融与距离/归一化口径）**；**designflow（次 · 少样本设计模式/缺陷分类基线）**。动作：① 报告 N-way K-shot、episodes 数、support/query 划分与距离度量（欧氏/余弦，是否归一化）；② 与 Matching Networks/迁移微调在同编码器与同预算下对照；③ 不跨不同 episode 协议直接比较数值。 |
+| 首次收录 | **2026-12-21**（r500 · 06:30 重试窗） |
+| 核验状态 | 条目级查重 0（`Prototypical Networks` / `Few-shot Learning` / `1703.05175` / `Snell` 均 0 命中）；OpenAlex **`200`**（9322；W2601450892；2017；NeurIPS；3 位作者；摘要已核）+ Crossref **`404`**（无 DOI / arXiv DOI 未收录）+ Semantic Scholar **`429` 未取得**（如实标）+ arXiv API **`200`**（1703.05175v2；published 2017-03-15）+ PDF arXiv **`200`**（584,463 B / 13 页 / 6,622 词）。 |
+
+## 1097. Variational Inference with Normalizing Flows（Rezende · Mohamed · 归一化流变分推断）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Variational Inference with Normalizing Flows |
+| 作者（前 3） | Danilo Jimenez Rezende · Shakir Mohamed（共 **2** 位；论文时 Google DeepMind, London〔PDF 首页〕） |
+| 年份 | **2015**（ICML 2015 / PMLR 37:1530–1538；arXiv:1505.05770v6：published 2015-05-21 / v6 2016-06-14） |
+| 会议 / 期刊 | **Proceedings of the 32nd International Conference on Machine Learning (ICML 2015)**，PMLR 37:1530–1538；arXiv:1505.05770v6（stat.ML）；DOI `10.48550/arXiv.1505.05770`（OpenAlex 记录） |
+| 被引数 | OpenAlex **5781**（W2963090522）/ Crossref **`404` 未收录**（PMLR 无 DOI；arXiv DOI 未收录）/ Semantic Scholar **`429` 未取得**（查询日 **2026-12-21**；禁跨源比较）— ≥500 |
+| arXiv / DOI | arXiv:1505.05770v6 ｜ <https://arxiv.org/abs/1505.05770> ｜ DOI <https://doi.org/10.48550/arXiv.1505.05770> ｜ PDF arXiv `200` / 2,901,553 B / 10 页 / 7,702 词（摘要与 §1/§3 已核）；PDF 首页 2015 旧邮箱 `danilo@google.com` / `shakir@google.com`〔不用于联系〕 |
+| 一句话贡献 | 据摘要/PDF：针对变分推断中近似后验族过窄的问题，提出用**归一化流（normalizing flow）**构造灵活、任意复杂且可扩展的近似后验——从简单初始密度出发经一串可逆变换变为复杂密度；给出有限流与无穷小流分类及统一视角，推导带额外线性时间项的更紧变分下界；无穷小流在渐近上可恢复真实后验，实验显示系统优于竞争后验近似方法。 |
+| 与我们工作的关系 | **pretrain（主 · 潜变量/生成式预训练与后验近似、ELBO 口径）/ vision（主 · 生成模型与可逆变换/流模型）/ zhulong（主 · 变分目标消融、流深度/可逆性与下界紧度对照）/ data（主 · 概率建模与后验近似基线）**；**harness / designflow / posttrain（次 · 生成/表征评测与设计分布建模）**。动作：① 用流模型/变分后验时报告流深度、变换类型、可逆性与 log-det 计算成本；② 与 mean-field VAE 在同数据/同预算下对照 ELBO 与下游指标；③ 报告数值稳定性（可逆性误差/梯度方差），不把更紧 ELBO 直接等同于生成质量。 |
+| 首次收录 | **2026-12-21**（r500 · 06:30 重试窗） |
+| 核验状态 | 条目级查重 0（`Variational Inference with Normalizing Flows` / `Normalizing Flows` / `1505.05770` / `Rezende` 均 0 命中）；OpenAlex **`200`**（5781；W2963090522；2015；ICML；2 位作者；摘要已核）+ Crossref **`404`**（PMLR/arXiv DOI 未收录）+ Semantic Scholar **`429` 未取得**（如实标）+ arXiv API **`200`**（1505.05770v6；published 2015-05-21）+ PDF arXiv **`200`**（2,901,553 B / 10 页 / 7,702 词）。 |
