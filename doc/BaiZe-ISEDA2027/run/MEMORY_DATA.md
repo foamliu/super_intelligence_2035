@@ -1,6 +1,8 @@
 # MEMORY_DATA.md — BaiZe 正式训练数据准备 · 运行时状态
 
-> ✅ **第1144轮 · 例行巡检（2026-12-20 09:15 · 状态无变化）**：① ops relay v2 PID 693857 ppid=1 健康（单实例 `ops_relay_v2.sh`，etime 3-14:28）② S2 训练健康（`pretrain_launcher.py --arch mamba2` 双机 16 卡 torchrun 正常，9src/120shard，latest ckpt `iter_0544000` next 546000）③ 1-bit UD-IQ1_S 完好（0 `.incomplete`）④ inbox mtime Dec12 08:55 未变、无 data 新令（`.last_run_id.12=366`）⑤ S3 分词 0 实际进程仍暂停（等 S2 完成 ~2027-01-03）⑥ disk /nas_inference 40% /nas_user 81% /nas_train 90% ⑦ git：HEAD=98c0213602(pretrain 09:15)、behind/ahead=0/0 与 origin/main 同步；别线在途不碰。**设 WAITING:0**。
+> ✅ **第1146轮 · 12-20 用户令「调研 Baize-2B 检查点分析方法」已交付**：产出 `run/data/ckpt_analysis_survey_20261220.md`（8 条 cimi_search query 全记账 + 方法对照表 + 结论 + 3 个 CPU 实验建议）。**核心结论**：① Baize-2B=Nemotron-H 混合 SSM(mamba2+attention)，标准 dense 可解释性工具(CircuitKIT/TransformerLens 本体)用不了；② 本机有 HF SafeTensors 版 ckpt（`nemo_experiments/baize2b/hf_iter_*/model.safetensors`，82 点 2000→540000，单文件 4.4GB）⇒ ckptkit/ckpt-lens/modeldelta/WeightWatcher 全部 CPU 可跑；③ 最可行=结构清单(ckptkit)+训练健康度 α 谱(WeightWatcher)+ckpt 差异轨迹(modeldelta)；④ 机制入口=TransformerLens 官方 TransformerBridge 宣称支持 NemotronH（🔬未本机实测）；⑤ 用户给的 "checkpoint-lens" 真名是 ckpt-lens；"induction heads 2.5-5B" 是 dense 结论不迁移。base vs SFT/RL 对照暂不可做（Baize-2B 尚无 posttrain ckpt）。实验 A/B/C 待用户令放行。**设 WAITING:0**。
+
+> ✅ **第1145轮 · 例行巡检（2026-12-20 09:21 · 状态无变化）**：① ops relay v2 PID 693857 ppid=1 健康（单实例 `ops_relay_v2.sh`，etime 3-14:30）② S2 训练健康（`pretrain_launcher.py --arch mamba2` 双机 16 卡 torchrun 正常，9src/120shard，latest ckpt `iter_0544000` next 546000；pretrain 报 iter~546k）③ 1-bit UD-IQ1_S 完好（`unsloth_DeepSeek-V4.1-Flash-1214-GGUF/` 217G，0 `.incomplete`；另 `datasets/` 下 2 个 `.incomplete` 属他源 HF 下载缓存遗留，与本线 1-bit 模型无关，不碰）④ inbox mtime Dec12 08:55 未变、无 data 新令（`.last_run_id.12=366`）⑤ S3 分词 0 实际进程仍暂停（等 S2 完成 ~2027-01-03）⑥ disk /nas_inference 40% /nas_user 81% /nas_train 90% ⑦ git：HEAD=44700d4eb3(pretrain 09:18)、behind/ahead=0/0 与 origin/main 同步；别线在途不碰。**设 WAITING:0**。
 
 > 📦 第1123~1142轮例行巡检原文已归档（S2 ckpt 544000 next 546000 · relay v2 PID 693857 健康 · 1-bit UD-IQ1_S 217G 完好 · inbox Dec12 未变 · S3 暂停 · disk 40/81/90 · git 由他线推进/隔离 index）。
 
@@ -154,10 +156,10 @@ WAITING: 0
 > 📦 §2026-12-06 21:3x（部署 120-shard cursor JSON）✅ 完成；§2026-12-06 用户三问已答；§2026-12-02 用户令三项放行 ✅；§2026-11-30 用户令（D1+D2 计划书维护）→ 详情均归档 ARCHIVE/daily。
 
 ```
-PHASE:        用户令 12-19 ✅ 已交付（R827 首版 + R828 补齐 + R841/842/843 三步实测）；S3 分词仍暂停
-  已完成:       cimi MCP 健康 · 1-bit UD-IQ1_S 下载完成(217G·0 .incomplete) · llama.cpp CPU 测速完成(0.8/0.4 t/s) · S3 调研报告 · D1+D2全部完成 · S3部分分词(4源~473.3B/1.5T=31.5%) · 模型切 deepseek-v4-pro-cloud · **CPU 微调 Baize-2B 工具调研 12-19 完整闭环(R827调研+R828补齐+R841第0步+R842硬闸门+R843冒烟训练，最推荐 HF+PEFT+TRL 纯CPU fp32 LoRA 实证可行)** · ops relay v2 健康(PID 693857)
-         当前动作:     Dec20(第1144轮) 例行巡检：状态无变化。S2 训练健康(pretrain_launcher 双机16卡 torchrun 正常，9src/120shard 长跑，ckpt 544k next 546k)；relay v2 PID 693857 ppid=1 健康(etime 3-14:28)；1-bit UD-IQ1_S 完好(0 .incomplete)；inbox Dec12 未变无新令(RUN_ID=366)；S3 分词 0 实际进程暂停(等 S2 完成~2027-01-03)；disk 40%/81%/90%；git behind/ahead=0/0 同步。
-       下一步:       无立即任务。S3 分词等 S2 完成后恢复(~2027-01-03)；真实 EDA 小数据 SFT 属 posttrain 模型训练域，data 只做调研+可行性验证已闭环，不擅自起多时 CPU 训练。WAITING:0(60s 短睡)。
-                         阻塞:         无（S3 暂停属等 S2 完成的排期等待，非本线异步任务 running，故 WAITING:0）。
+PHASE:        用户令 12-20 ✅ 已交付（Baize-2B 检查点分析方法调研 `ckpt_analysis_survey_20261220.md`）；S3 分词仍暂停
+  已完成:       cimi MCP 健康 · 1-bit UD-IQ1_S 下载完成(217G·0 .incomplete) · llama.cpp CPU 测速完成 · S3 调研报告 · D1+D2全部完成 · S3部分分词(4源~473.3B/1.5T=31.5%) · CPU 微调 Baize-2B 工具调研 12-19 闭环 · **12-20 ckpt 分析调研闭环(8 query 记账 + 方法对照表 + 3 CPU 实验建议)** · ops relay v2 健康(PID 693857)
+         当前动作:     Dec20(第1146轮) 交付 ckpt 分析调研报告。已盘清本机 ckpt 双格式(NeMo distcp 275点 + HF SafeTensors 82点 2000→540000)；核实 ckptkit/ckpt-lens/modeldelta/WeightWatcher/CircuitKIT/nnviz/ModelMRI/TransformerBridge 真实性与 Nemotron-H 兼容性。S2 训练健康(ckpt 544k next 546k)；relay v2 PID 693857 ppid=1 健康；1-bit 完好；inbox Dec12 未变无新令；S3 暂停；disk 40%/81%/90%。
+       下一步:       等用户令放行实验 A/B/C（A=ckptkit 结构清单 ~10min；B=WeightWatcher α 谱轨迹 ~1-2h；C=modeldelta 差异轨迹 ~1-3h，均纯 CPU nice -n 19 不占 GPU）。S3 分词等 S2 完成后恢复(~2027-01-03)。WAITING:0(60s 短睡)。
+                         阻塞:         无（S3 暂停属等 S2 完成的排期等待；ckpt 分析实验 A/B/C 待用户令放行，非本线异步任务 running，故 WAITING:0）。
   ERROR_COUNT:  0
 ```
