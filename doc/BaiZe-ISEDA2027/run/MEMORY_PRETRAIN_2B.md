@@ -6,7 +6,7 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（03:37·12-21·例行巡检·无新令）**：训练健康——**ckpt 554000 ✅**（`iter_0554000` 在）·8×`pretrain_launcher.py`(.12 rank0, ppid 2003902, `--fp8-recipe blockwise --attention-backend flash` 双机16卡) 全活·GPU 8卡 ~100% util/~75GB/卡·**复核 12-16 令三项全闭环**：① relay v2 **693857** 健康（`git fetch` EXIT=0，Dec17 的 Bus error 为瞬态已恢复）② data OPENCODE_MODEL=deepseek-v4-pro-cloud ✅（data_loop.sh:30）③ data loop 重启在跑（opencode **1800952** deepseek / loop **520833**）·inbox mtime 12-12 08:55 未变·RUN_ID 366 已闭环·**无新令**·next **556000**。观察不干预。
+> 📋 **心跳（03:45·12-21·例行巡检·无新令）**：训练健康——**ckpt 554000 ✅**（`latest_checkpointed_iteration.txt`=554000·`iter_0554000` 在，mtime 03:32）·8×`pretrain_launcher.py`(.12 rank0, ppid 2003902, `--fp8-recipe blockwise --attention-backend flash` 双机16卡) 全活·GPU 8卡 ~100% util/~75GB/卡·进程全活 ppid=1：relay v2 **693857** / data loop **520833**(deepseek) / L1 autoq **1288663** / L2 autoq **2611414**·inbox mtime 12-12 08:55 未变·RUN_ID 366 已闭环·**无新令**·next **556000**。观察不干预。
 
 > 📦 12-21 00:04~03:23 例行巡检心跳已归档 → daily-memories/2026-12-21.md（均无新令·训练 552300→553790+ 健康·step 7.75–8.30s·lm loss 1.49–1.51·0 NaN/0 skip·ckpt 552000 ✅·relay v2 693857/data loop 520833 deepseek/L1 autoq 1288663/L2 autoq 2611414 均 ppid=1·L2 550k 六集 DONE 19.83%·math OverflowError 已修+后台重跑完成）
 
