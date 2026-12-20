@@ -6,6 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-20 23:0x · r492 · 23:00 时窗）**：作者 **1665** 人（编号最大 **1665**，本轮 **+1**：`#1073` A Unified Architecture for NLP → **Ronan Collobert**（论文时 NEC Labs America〔OpenAlex〕；无 A 级明文现行页 ⇒ 只建档；语言=法文〔判据=姓名族属 + 法国/英语机构，母语称谓+英文兜底口径〕）；既有 #858 David E. Rumelhart（留史）/ #859 Geoffrey E. Hinton / #860 Ronald J. Williams / #91 Geoffrey Hinton / #109 Yann LeCun / #110 Yoshua Bengio / #994 Léon Bottou / #1233 Jason Weston / #995 Patrick Haffner 增补 #1071–#1073 代表作（不新建档））；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+0**：守 §4.5，本轮新收经典无 xianlun 中文版 ⇒ 不发信；今日 **2/36**）· 实质回信 **22 封 / 21 人 ≈5.35%**（22/411）· 婉拒 **4** · 自动 **1** · 退信 **27** · 无应答(>14d) **32** · 未到期 **325**（22+4+1+27+32+325=411 ✔；IMAP 只读 INBOX 119，无增）
+> **当前计数（2026-12-20 22:0x · r491 · 22:00 时窗）**：作者 **1664** 人（编号最大 **1664**，本轮 **+5**：#1068 Induction of Decision Trees → **J. R. Quinlan**（论文时 Centre for Advanced Computing Sciences, New South Wales Institute of Technology；无 A 级明文现行页 ⇒ 只建档；语言=英文）· #1069 Rapid Object Detection → **Paul A. Viola**（论文时 Mitsubishi Electric Research Laboratories；MSR 页本轮 `404`、无 A 级明文现行页 ⇒ 只建档）· **Michael Jones**（论文时 Compaq Cambridge Research Laboratory；MERL 页本轮 `200` 仅通用壳、无 A 级明文 ⇒ 只建档）；#1070 Lucas-Kanade → **Bruce D. Lucas**（论文时 Carnegie-Mellon University；CMU 页本轮 `000`、无 A 级明文 ⇒ 只建档）· **Takeo Kanade**（论文时 Carnegie-Mellon University；CMU 页本轮 `000`、无 A 级明文 ⇒ 只建档；语言=日文〔判据=日文姓名族属〕））；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+0**：守 §4.5，本轮新收经典无 xianlun 中文版 ⇒ 不发信；今日 **2/36**）· 实质回信 **22 封 / 21 人 ≈5.35%**（22/411）· 婉拒 **4** · 自动 **1** · 退信 **27** · 无应答(>14d) **32** · 未到期 **325**（22+4+1+27+32+325=411 ✔；IMAP 只读 INBOX 119，无增）
 > **当前计数（2026-12-20 21:0x · r490 · 21:00 时窗）**：作者 **1659** 人（编号最大 **1659**，本轮 **+4**：#1065 Compressed sensing → **David L. Donoho**（论文时 Department of Statistics, Stanford University〔OpenAlex〕；现 Stanford，profiles/统计系页 `200` 均无明文邮箱 ⇒ 只建档；语言=英文）· #1066 Hopfield 网络 → **John J. Hopfield**（论文时机构未核〔PDF 未取、OpenAlex/PubMed 无 affiliation〕；Princeton 相关页 `403/404` ⇒ 只建档；语言=英文）· #1067 The Monte Carlo Method → **Nicholas Metropolis**（论文时 Los Alamos Laboratory〔OpenAlex〕；1915–1999 ⇒ 只留史；语言=英文）· **Stanislaw M. Ulam**（论文时 Los Alamos Laboratory〔OpenAlex〕；1909–1984 ⇒ 只留史；语言=英文））；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+0**：守 §4.5，本轮新收经典无 xianlun 中文版 ⇒ 不发信；今日 **2/36**）· 实质回信 **22 封 / 21 人 ≈5.35%**（22/411）· 婉拒 **4** · 自动 **1** · 退信 **27** · 无应答(>14d) **32** · 未到期 **325**（22+4+1+27+32+325=411 ✔；IMAP 只读 INBOX 119，无增）
 > **当前计数（2026-12-20 20:0x · r489 · 20:00 时窗）**：作者 **1655** 人（编号最大 **1655**，本轮 **+5**：#1062 HOG → **Navneet Dalal**（论文时 INRIA Rhône-Alpes〔PDF 首页〕；无 A 级明文现行页 ⇒ 只建档；语言=英文〔判据=姓名族属非中日韩欧 + 法国 INRIA 机构，英文兜底〕）· **Bill Triggs**（论文时 INRIA Rhône-Alpes；旧 LEAR 页 `200`（2004-03 陈旧）无现行明文邮箱 ⇒ 只建档；语言=英文）；#1063 FP-growth → **Jiawei Han**（论文时 Simon Fraser University；现 UIUC，主页 `https://hanj.cs.illinois.edu/` `200` / 90,837 B，但邮箱为混淆串非明文、无 mailto ⇒ 只建档；语言=中文〔判据=拼音姓名族属〕）· **Jian Pei**（论文时 Simon Fraser University；现 Duke University，Duke Scholars profile `https://scholars.duke.edu/person/jian.pei` `200` / 80,469 B 明文 `j.pei@duke.edu` ⇒ **A 级**；未发信：无 xianlun 中文版；语言=中文〔判据=拼音姓名族属〕）· **Yiwen Yin**（论文时 Simon Fraser University；无 A 级明文现行页 ⇒ 只建档；语言=中文〔判据=拼音姓名族属〕）；#1064 Bagging Predictors → 既有 **#998 Leo Breiman** 增补代表作（已故 2005，只留史）；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+0**：守 §4.5，本轮新收经典无 xianlun 中文版 ⇒ 不发信；今日 **2/36**）· 实质回信 **22 封 / 21 人 ≈5.35%**（22/411）· 婉拒 **4** · 自动 **1** · 退信 **27** · 无应答(>14d) **32** · 未到期 **325**（22+4+1+27+32+325=411 ✔；IMAP 只读 INBOX 119，无增）
 > **当前计数（2026-12-20 19:0x · r488 · 19:00 时窗）**：作者 **1650** 人（编号最大 **1650**，本轮 **+1**：#1059 Greedy Function Approximation → **Jerome H. Friedman**（论文时 Stanford University〔OpenAlex〕；现况/无 A 级明文现行页〔Stanford profile 本轮 404〕⇒ 只建档；语言=英文）；#1060 REINFORCE → 既有 **#860 Ronald J. Williams** 增补代表作（不新建档）；#1061 The Transaction Concept → 既有 **#1087 Jim Gray** 增补代表作（只留史）；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+0**：守 §4.5，本轮新收经典无 xianlun 中文版 ⇒ 不发信；今日 **2/36**）· 实质回信 **22 封 / 21 人 ≈5.35%**（22/411）· 婉拒 **4** · 自动 **1** · 退信 **27** · 无应答(>14d) **32** · 未到期 **325**（22+4+1+27+32+325=411 ✔；IMAP 只读 INBOX 119，无增）
@@ -22284,3 +22286,86 @@
 | 状态 | **待跟踪（只留史）** |
 | 备注 | **蒙特卡洛方法 / 数学物理 / 非线性分析** → serves **harness / zhulong / data / pretrain / posttrain / vision / designflow**；只留史，不发信。 |
 
+
+### 1660. J. R. Quinlan（待跟踪（只建档）· Induction of Decision Trees #1068 独著）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | J. R. Quinlan（Ross Quinlan；`语言=英文(判据=英文姓名族属 + 澳大利亚机构；未发信)`） |
+| 机构 | 论文时 **Centre for Advanced Computing Sciences, New South Wales Institute of Technology, Sydney 2007, Australia**〔PDF 首页〕 |
+| 代表论文 | Induction of Decision Trees（**#1068** 独著；Machine Learning 1(1):81–106，1986-03，DOI `10.1007/BF00116251`） |
+| 邮箱 | 无 A 级明文现行页 ⇒ 只建档（PDF 首页仅 1986 旧地址，不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **决策树归纳 / ID3 / 信息增益 / 规则学习** → serves **data / harness / designflow / pretrain / posttrain / zhulong / vision**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+
+### 1661. Paul A. Viola（待跟踪（只建档）· Rapid Object Detection #1069 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Paul A. Viola（`语言=英文(判据=英文姓名族属 + 美国机构；未发信)`） |
+| 机构 | 论文时 **Mitsubishi Electric Research Laboratories, Cambridge, MA, USA**〔OpenAlex raw affiliation〕 |
+| 代表论文 | Rapid Object Detection using a Boosted Cascade of Simple Features（**#1069** 一作；IEEE CVPR 2001 Vol.1 pp. I-511–I-518，DOI `10.1109/CVPR.2001.990517`） |
+| 邮箱 | 无 A 级明文现行页 ⇒ 只建档（Microsoft Research 人物页本轮 `404`） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **计算机视觉 / 实时目标检测 / 积分图与 AdaBoost 级联 / 人脸检测** → serves **vision / designflow / harness / zhulong / posttrain / pretrain / data**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+
+### 1662. Michael Jones（待跟踪（只建档）· Rapid Object Detection #1069 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Michael Jones（`语言=英文(判据=英文姓名族属 + 美国机构；未发信)`） |
+| 机构 | 论文时 **Compaq Cambridge Research Laboratory, Cambridge, MA, USA**〔OpenAlex raw affiliation〕 |
+| 代表论文 | Rapid Object Detection using a Boosted Cascade of Simple Features（**#1069** 二作；IEEE CVPR 2001 Vol.1 pp. I-511–I-518，DOI `10.1109/CVPR.2001.990517`） |
+| 邮箱 | 无 A 级明文现行页 ⇒ 只建档 |
+| 主页 | MERL 人物页本轮 `200` 仅通用壳（156 B）、无 A 级明文 ⇒ 不采用（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **计算机视觉 / 级联检测 / 实时人脸检测** → serves **vision / designflow / harness / zhulong / posttrain / pretrain / data**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+
+### 1663. Bruce D. Lucas（待跟踪（只建档）· Lucas-Kanade #1070 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Bruce D. Lucas（`语言=英文(判据=英文姓名族属 + 美国机构；未发信)`） |
+| 机构 | 论文时 **Computer Science Department, Carnegie-Mellon University, Pittsburgh, PA**〔PDF 首页〕 |
+| 代表论文 | An Iterative Image Registration Technique with an Application to Stereo Vision（**#1070** 一作；IJCAI'81 pp.674–679，无 DOI，HAL `hal-03697340`） |
+| 邮箱 | 无 A 级明文现行页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（CMU 旧路径本轮 `000`；不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **图像配准 / 光流 / 立体视觉（Lucas-Kanade）** → serves **vision / designflow / harness / zhulong / posttrain / pretrain / data**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+
+### 1664. Takeo Kanade（待跟踪（只建档）· Lucas-Kanade #1070 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Takeo Kanade（`语言=日文(判据=日文姓名族属 + 美国 CMU 机构；未发信)`） |
+| 机构 | 论文时 **Computer Science Department, Carnegie-Mellon University, Pittsburgh, PA**〔PDF 首页〕 |
+| 代表论文 | An Iterative Image Registration Technique with an Application to Stereo Vision（**#1070** 二作；IJCAI'81 pp.674–679，无 DOI，HAL `hal-03697340`） |
+| 邮箱 | 无 A 级明文现行页 ⇒ 只建档（CMU 页本轮 `000`） |
+| 主页 | 未找到可访问现行个人页（CMU 页本轮 `000`；不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **计算机视觉 / 光流 / 相机标定 / 立体视觉** → serves **vision / designflow / harness / zhulong / posttrain / pretrain / data**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+
+### 1665. Ronan Collobert（待跟踪（只建档）· A Unified Architecture for NLP #1073 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ronan Collobert（`语言=法文(判据=姓名族属；未发信)`） |
+| 机构 | 论文时 **NEC Labs America, Princeton, NJ, USA**〔OpenAlex〕 |
+| 代表论文 | A Unified Architecture for Natural Language Processing: Deep Neural Networks with Multitask Learning（**#1073** 一作；ICML 2008 pp.160–167，DOI `10.1145/1390156.1390177`） |
+| 邮箱 | 无 A 级明文现行页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **NLP 统一架构 / 卷积网络 / 多任务与权重共享 / 词表征** → serves **posttrain / pretrain / harness / data / zhulong / designflow / vision**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |

@@ -9,6 +9,8 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
+**本轮快照（r492 · 2026-12-20 23:0x · 23:00 时窗）**：累计 **1073** 条（**r492 +3 → 1073**（承接 r491 的 #1068–#1070 = 1070；A 轨今日 5/5 已满 ⇒ 0 新收；B 轨补「Learning representations by back-propagating errors（反向传播）/ Gradient-based learning applied to document recognition（LeNet-5 文档识别）/ A Unified Architecture for Natural Language Processing（多任务 CNN NLP 统一架构）」三处真空白，条目级查重 0 命中）：#1071 Learning representations by back-propagating errors〔David E. Rumelhart · Geoffrey E. Hinton · Ronald J. Williams，论文时 UC San Diego / Carnegie-Mellon University〔OpenAlex〕；Nature 323(6088):533–536，1986-10，DOI `10.1038/323533a0`；OA 43138 / CR 26927 / S2 34126；通过反向传播误差学习多层网络内部表征、隐藏单元学到有用表征；PDF Toronto 作者镜像 200 / 485,917 B / 4 页 / 文本层仅 20 词〔扫描件，仅存档〕；serves pretrain/posttrain/vision/harness/data/zhulong/designflow〕· #1072 Gradient-based learning applied to document recognition〔Yann LeCun · Léon Bottou · Yoshua Bengio · Patrick Haffner，论文时 AT&T Bell Laboratories / Université de Montréal〔OpenAlex〕；Proceedings of the IEEE 86(11):2278–2324，1998-11，DOI `10.1109/5.726791`；OA 76988 / CR 49635 / S2 65535；梯度学习 + 反向传播、最小预处理分类高维模式（手写字符）、LeNet-5 与文档识别/图变换网络；PDF HAL 200 / 960,457 B / 48 页 / 36,805 词；serves vision/designflow/pretrain/posttrain/harness/data/zhulong〕· #1073 A Unified Architecture for Natural Language Processing: Deep Neural Networks with Multitask Learning〔Ronan Collobert · Jason Weston，论文时 NEC Labs America〔OpenAlex〕；ICML 2008 pp.160–167，2008-07，DOI `10.1145/1390156.1390177`；OA 6834 / CR 3052 / S2 6251；单卷积网络联合输出 POS/chunk/NER/语义角色/相似词/语言模型得分、权重共享多任务联合训练；PDF 作者站 200 / 337,050 B / 8 页 / 5,854 词；serves posttrain/pretrain/harness/data/zhulong/designflow/vision〕；本轮归属：pretrain +2 · posttrain +3 · vision +2 · harness +2 · data +2 · zhulong +3 · designflow +3；查询日 2026-12-20，禁跨源比较。A 轨今日 5/5（r473 一次收满）。）
+**本轮快照（r491 · 2026-12-20 22:0x · 22:00 时窗）**：累计 **1070** 条（**r491 +3 → 1070**（承接 r490 的 #1065–#1067 = 1067；A 轨今日 5/5 已满 ⇒ 0 新收；B 轨补「Induction of Decision Trees（ID3 决策树归纳）/ Rapid Object Detection using a Boosted Cascade of Simple Features（Viola-Jones 积分图 + AdaBoost 级联）/ An Iterative Image Registration Technique with an Application to Stereo Vision（Lucas-Kanade 光流/图像配准）」三处真空白，条目级查重 0 命中）：#1068 Induction of Decision Trees〔J. R. Quinlan，论文时 Centre for Advanced Computing Sciences, New South Wales Institute of Technology, Sydney；Machine Learning 1(1):81–106，1986-03，DOI `10.1007/BF00116251`；OA 27139 / CR 9141 / S2 17689；ID3 + TDIDT 自顶向下归纳决策树、信息论分裂、噪声/不完整数据处理与改进方向；PDF Springer 200 / 1,397,963 B / 26 页 / 12,312 词；serves data/pretrain/posttrain/harness/designflow/zhulong/vision〕· #1069 Rapid Object Detection using a Boosted Cascade of Simple Features〔Paul A. Viola · Michael Jones，论文时 Mitsubishi Electric Research Laboratories / Compaq Cambridge Research Laboratory；IEEE CVPR 2001 Vol.1 pp. I-511–I-518，DOI `10.1109/CVPR.2001.990517`；OA 16521（OA 记 2005-08-24 为 Xplore 上线已标）/ CR 10732 / S2 4614；积分图特征 + AdaBoost 选关键视觉特征 + 级联分类器、实时 15 fps（不靠帧差/肤色）；PDF 未取〔IEEE closed；MERL TR2001-37 实为他文 Brand 已标；镜像均 404〕，摘要据 OpenAlex；serves vision/designflow/harness/zhulong/posttrain/pretrain/data〕· #1070 An Iterative Image Registration Technique with an Application to Stereo Vision〔Bruce D. Lucas · Takeo Kanade，论文时 Carnegie-Mellon University；IJCAI'81 pp.674–679，1981-08，无 DOI，HAL `hal-03697340`；OA 14732 / CR 未收录 / S2 429 未取得；空间强度梯度 + Newton-Raphson 式迭代配准、更少候选匹配、可扩展旋转/缩放/剪切并用于立体视觉；PDF HAL 200 / 897,625 B / 11 页 / 4,989 词；serves vision/designflow/zhulong/harness/pretrain/posttrain/data〕；本轮归属：pretrain +1 · posttrain +1 · vision +3 · harness +3 · data +2 · zhulong +3 · designflow +3；查询日 2026-12-20，禁跨源比较。A 轨今日 5/5（r473 一次收满）。）
 **本轮快照（r490 · 2026-12-20 21:0x · 21:00 时窗）**：累计 **1067** 条（**r490 +3 → 1067**（承接 r489 的 #1062–#1064 = 1064；A 轨今日 5/5 已满 ⇒ 0 新收；B 轨补「Compressed sensing 压缩感知 / Neural networks and physical systems with emergent collective computational abilities（Hopfield 网络）/ The Monte Carlo Method 蒙特卡洛方法」三处真空白，条目级查重 0 命中）：#1065 Compressed sensing〔David L. Donoho，论文时 Department of Statistics, Stanford University〔OpenAlex〕；IEEE Transactions on Information Theory 52(4):1289–1306，2006-04，DOI `10.1109/TIT.2006.871582`；OA 29471 / CR 23723 / S2 1721；可压缩/稀疏 x + 非自适应线性测量、Basis Pursuit 线性规划、n=O(m^{1/4} log^{5/2} m) 图像与非像素采样、n=O(N log m) 稀疏系数、Gelfand n-widths/最优恢复/信息复杂度；PDF 未取〔IEEE closed；Stanford 作者镜像不可达/404〕，摘要据 OpenAlex；serves data/vision/zhulong/harness/designflow/pretrain/posttrain〕· #1066 Neural networks and physical systems with emergent collective computational abilities〔John J. Hopfield，论文时机构未核〔PDF 未取；OpenAlex/PubMed 无 affiliation 字段〕；PNAS 79(8):2554–2558，1982-04，DOI `10.1073/pnas.79.8.2554`；OA 24249 / CR 15277 / S2 20726；大量简单等价神经元涌现集体计算能力、内容可寻址记忆=相空间流、异步并行演化、泛化/熟悉识别/分类/纠错/时间序列保持、对建模细节与单个器件失效弱敏感；PDF 未取〔OpenAlex oa_url=PMC 返回 reCAPTCHA HTML；PNAS 403；Europe PMC 403〕，摘要据 OpenAlex + PubMed EFetch（PMID 6953413，一致）；serves pretrain/posttrain/vision/harness/data/zhulong/designflow〕· #1067 The Monte Carlo Method〔N. Metropolis · Stanislaw M. Ulam，论文时 Los Alamos Laboratory〔OpenAlex〕；Journal of the American Statistical Association 44(247):335–341，1949-09，DOI `10.1080/01621459.1949.10483310`；OA 9421 / CR 6037 / S2 3874；统计方法研究数学物理中的（积分）微分方程类问题的一般性描述；PDF 未取〔JASA closed；OpenAlex/S2 均 CLOSED〕，摘要据 OpenAlex；serves harness/zhulong/data/pretrain/posttrain/vision/designflow〕；本轮归属：pretrain +3 · posttrain +3 · vision +3 · harness +3 · data +3 · zhulong +3 · designflow +3；查询日 2026-12-20，禁跨源比较。A 轨今日 5/5（r473 一次收满）。）
 **本轮快照（r489 · 2026-12-20 20:0x · 20:00 时窗）**：累计 **1064** 条（**r489 +3 → 1064**（承接 r488 的 #1059–#1061 = 1061；A 轨今日 5/5 已满 ⇒ 0 新收；B 轨补「Histograms of Oriented Gradients 方向梯度直方图 / Mining Frequent Patterns without Candidate Generation（FP-tree/FP-growth）/ Bagging Predictors（bootstrap aggregating）」三处真空白，条目级查重 0 命中）：#1062 Histograms of Oriented Gradients for Human Detection〔Navneet Dalal · Bill Triggs，论文时 INRIA Rhône-Alpes；IEEE CVPR 2005 Vol.1 pp.886–893，2005-07-27，DOI `10.1109/CVPR.2005.177`；OA 39389 / CR 20955 / S2 36657；线性 SVM 人体检测 + 网格化 HOG、细尺度梯度/细方向分箱/较粗空间分箱/重叠块局部对比度归一化、MIT 近完美分离 + INRIA 1805 张标注图、miss rate @ 10^-4 FPPW 与 DET；PDF LEAR 作者镜像 200 / 456,138 B / 8 页 / 6,213 词；serves vision/designflow/harness/zhulong/pretrain/posttrain/data〕· #1063 Mining Frequent Patterns without Candidate Generation〔Jiawei Han · Jian Pei · Yiwen Yin，论文时 Simon Fraser University；ACM SIGMOD 2000 pp.1–12，2000-05-16，DOI `10.1145/342009.335372`（SIGMOD Record 版 DOI `10.1145/335191.335372`）；OA 4871（另重复记录 W2064853889 3364 已标，不合计）/ CR 2737 / S2 8197；FP-tree + FP-growth pattern fragment growth、避免候选集生成、条件 FP-tree 分治、比 Apriori 快约一个数量级；PDF UIUC 作者镜像 200 / 271,586 B / 12 页 / 8,692 词；serves data/zhulong/designflow/harness/pretrain/posttrain/vision〕· #1064 Bagging Predictors〔Leo Breiman，论文时 University of California, Berkeley；Machine Learning 24(2):123–140，1996-08，DOI `10.1007/BF00058655`；OA 34321 / CR 13231 / S2 429 未取得（DOI 重复记录不采用）；bootstrap aggregating、不稳定学习器（树/神经网络/子集选择）、分类树误分类率降 20%–47%；PDF Berkeley 作者镜像 TR No. 421（1994-09）200 / 172,892 B / 20 页 / 5,547 词；serves data/posttrain/zhulong/pretrain/vision/harness/designflow〕；本轮归属：pretrain +1 · posttrain +1 · vision +1 · harness +1 · data +2 · zhulong +2 · designflow +2；查询日 2026-12-20，禁跨源比较。A 轨今日 5/5（r473 一次收满）。）
 **本轮快照（r488 · 2026-12-20 19:0x · 19:00 时窗）**：累计 **1061** 条（**r488 +3 → 1061**（承接 r487 的 #1056–#1058 = 1058；A 轨今日 5/5 已满 ⇒ 0 新收；B 轨补「Greedy Function Approximation 梯度提升机 / Simple Statistical Gradient-Following Algorithms（REINFORCE）/ The Transaction Concept 事务概念」三处真空白，条目级查重 0 命中）：#1059 Greedy Function Approximation: A Gradient Boosting Machine〔Friedman，论文时 Stanford University；The Annals of Statistics 29(5):1189–1232，2001-10，DOI `10.1214/aos/1013203451`；OA 42470 / CR 25596 / S2 34836；函数空间数值优化 + 加性展开梯度提升、L2/LAD/Huber/多分类 logistic、TreeBoost 解释；PDF 未取〔Project Euclid 返回 HTML；Stanford 镜像 403/404〕，摘要据 OpenAlex；serves data/zhulong/pretrain/posttrain/harness/designflow/vision〕· #1060 Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning〔Ronald J. Williams，论文时 Northeastern University；Machine Learning 8(3–4):229–256，1992-05，DOI `10.1007/BF00992696`；OA 13188（另重复记录 W4230563027 828 已标，不合计）/ CR 3460 / S2 1239；REINFORCE 梯度估计（Theorem 1/2）、立即/有限延迟强化、与 backprop 结合、baseline/强化比较降方差；PDF Springer 200 / 1,573,051 B / 28 页 / 11,994 词；serves posttrain/zhulong/harness/pretrain/vision/data/designflow〕· #1061 The Transaction Concept: Virtues and Limitations〔Jim Gray，论文时 IBM Research；VLDB 1981 pp.144–154，无 DOI；OA 690（另 1988 版本记录 W2153649450 168 已标，不合计）/ CR 未收录 / S2 429 未取得；ACID 事务/原子性持久性一致性、子事务与长事务；PDF 未取〔VLDB 403；Jim Gray 归档仅 HTML〕，摘要据 OpenAlex；serves data/harness/zhulong/designflow/pretrain/posttrain/vision〕；本轮归属：pretrain +1 · posttrain +2 · vision +0 · harness +3 · data +2 · zhulong +3 · designflow +3；查询日 2026-12-20，禁跨源比较。A 轨今日 5/5（r473 一次收满）。）
@@ -17283,3 +17285,91 @@
 | 首次收录 | **2026-12-20**（r490 · 21:00 时窗） |
 | 核验状态 | 条目级查重 0（标题 / DOI / `Monte Carlo Method` 0 命中；`Metropolis` 仅在 #802「Metropolis 接受准则」语境出现 3 次、非条目）；OpenAlex **`200`**（9421；W2051203581；1949；JASA 44(247):335–341；2 位作者；摘要已核；OA closed）+ Crossref **`200`**（6037；DOI；44(247):335–341）+ Semantic Scholar **`200`**（3874；DOI；JASA；1949；CLOSED）+ PDF 未取（JASA closed；OpenAlex/S2 CLOSED）。 |
 
+## 1068. Induction of Decision Trees（Quinlan · ID3 决策树归纳）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Induction of Decision Trees |
+| 作者（前 3） | J. R. Quinlan（单作者；论文时 Centre for Advanced Computing Sciences, New South Wales Institute of Technology, Sydney 2007, Australia〔PDF 首页〕） |
+| 年份 | **1986**（Machine Learning 1(1):81–106，1986-03〔Crossref / OpenAlex / PDF 页眉〕） |
+| 会议 / 期刊 | **Machine Learning**, **1(1):81–106**, 1986-03；DOI `10.1007/BF00116251` |
+| 被引数 | OpenAlex **27139**（W2149706766）/ Crossref **9141** / Semantic Scholar **17689**（查询日 **2026-12-20**；禁跨源比较）— ≥500 |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1007/BF00116251> ｜ PDF Springer `200` / 1,397,963 B / 26 页 / 12,312 词 |
+| 一句话贡献 | 据 PDF 摘要与正文（§2 TDIDT、§4 ID3、§5–7 扩展）：系统总结**从样例归纳决策树**的 TDIDT 方法与 **ID3** 系统；以**信息论/信息增益**（entropy 下降）选择测试属性，自顶向下递归划分；并讨论对**噪声与不完整信息**的扩展（如处理未知属性值/剪枝思路）及基本算法的局限与两类改进。 |
+| 与我们工作的关系 | **data（主 · 数据划分/特征选择/标注噪声与缺失值处理、规则化归纳）/ harness（主 · 可解释评测规则与树形决策基线）/ designflow（主 · 可解释判分/决策树规则设计）**；**pretrain / posttrain / zhulong / vision（次 · 决策树基线、特征重要性与信息增益口径）**。动作：① 数据/评测管线报告特征选择与缺失值策略（信息增益/剪枝），不把训练集拟合当泛化；② 把决策树/ID3 作为可解释基线并写清噪声与不完整数据处理；③ 讨论规则化归纳时引用 ID3 口径，不把树模型当因果解释。 |
+| 首次收录 | **2026-12-20**（r491 · 22:00 时窗） |
+| 核验状态 | 条目级查重 0（标题 / DOI / `Quinlan` / `Induction of Decision` 0 命中）；OpenAlex **`200`**（27139；W2149706766；1986；Machine Learning 1(1):81–106；1 位作者；OA bronze）+ Crossref **`200`**（9141；DOI；1(1):81–106；1986-03）+ Semantic Scholar **`200`**（17689；DOI；1986）+ PDF Springer **`200`**（1,397,963 B / 26 页 / 12,312 词；摘要与正文已读）。 |
+
+## 1069. Rapid Object Detection using a Boosted Cascade of Simple Features（Viola & Jones · 积分图 + AdaBoost 级联）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Rapid Object Detection using a Boosted Cascade of Simple Features |
+| 作者（前 3） | Paul A. Viola · Michael Jones（共 **2** 位；论文时 Mitsubishi Electric Research Laboratories, Cambridge, MA / Compaq Cambridge Research Laboratory〔OpenAlex raw affiliation〕） |
+| 年份 | **2001**（IEEE CVPR 2001, Vol.1 pp. I-511–I-518〔Crossref / PDF 引用口径〕；OpenAlex 记 publication_date 2005-08-24 为 IEEE Xplore 上线日期，已标） |
+| 会议 / 期刊 | **Proceedings of the 2001 IEEE Computer Society Conference on Computer Vision and Pattern Recognition (CVPR 2001)**, Vol.1, pp. I-511–I-518；DOI `10.1109/CVPR.2001.990517` |
+| 被引数 | OpenAlex **16521**（W2164598857）/ Crossref **10732** / Semantic Scholar **4614**（查询日 **2026-12-20**；禁跨源比较）— ≥500 |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1109/CVPR.2001.990517> ｜ PDF 未取（IEEE closed；MERL TR2001-37 实为 Brand《Morphable 3D models from video》非本文，已标；多个镜像 404） |
+| 一句话贡献 | 据 OpenAlex 摘要（未据 PDF 逐字核）：面向视觉目标检测的极快速高检出方法，三项贡献——① 新图像表示 **integral image** 使特征计算极快；② 基于 **AdaBoost** 的学习算法从大特征池选少量关键视觉特征得到高效分类器；③ 把越来越复杂的分类器组合成 **cascade**，快速丢弃背景区域、把算力留给目标区域；人脸检测中达到与当时最佳系统相当检出率，实时应用达 **15 帧/秒**（无需帧差或肤色检测）。 |
+| 与我们工作的关系 | **vision（主 · 实时目标检测/特征工程基线、级联与难例挖掘）/ designflow（主 · 多模态题必须看图、视觉检测与阈值判分）/ harness（主 · 检测率-误报 FPPW 口径、延迟/帧率实测）**；**zhulong / posttrain / pretrain / data（次 · 视觉基线、级联与特征选择消融、数据难度分层）**。动作：① 视觉检测/波形类任务报告检测率与误报率（FPPW）及延迟，不只报单点准确率；② 保留需要看图的评测形态，不降级为纯文本；③ 引用级联/AdaBoost 时注明其非端到端学习与积分图前提。 |
+| 首次收录 | **2026-12-20**（r491 · 22:00 时窗） |
+| 核验状态 | 条目级查重 0（标题 / DOI / `Boosted Cascade` / `Viola` 0 命中）；OpenAlex **`200`**（16521；W2164598857；2001 CVPR；2 位作者；摘要已核；OA closed）+ Crossref **`200`**（10732；DOI；Vol.1 I-511–I-518）+ Semantic Scholar **`200`**（4614；DOI；CVPR 2001；CLOSED）+ PDF 未取（IEEE closed；MERL TR2001-37 实为他文已排除）。 |
+
+## 1070. An Iterative Image Registration Technique with an Application to Stereo Vision（Lucas & Kanade · 迭代图像配准 / Lucas-Kanade 光流）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | An Iterative Image Registration Technique with an Application to Stereo Vision |
+| 作者（前 3） | Bruce D. Lucas · Takeo Kanade（共 **2** 位；论文时 Computer Science Department, Carnegie-Mellon University, Pittsburgh〔PDF 首页〕） |
+| 年份 | **1981**（IJCAI'81: 7th International Joint Conference on Artificial Intelligence, Vancouver, Canada, 1981-08, pp.674–679〔HAL 著录〕） |
+| 会议 / 期刊 | **IJCAI'81** pp.674–679，1981-08；无 DOI；HAL `hal-03697340`（CC BY 4.0） |
+| 被引数 | OpenAlex **14732**（W2118877769）/ Crossref 未收录（IJCAI'81 无 DOI）/ Semantic Scholar **429** 未取得（查询日 **2026-12-20**；禁跨源比较）— ≥500 |
+| arXiv / DOI | 无 arXiv ｜ 无 DOI ｜ HAL <https://hal.science/hal-03697340> ｜ PDF HAL `200` / 897,625 B / 11 页 / 4,989 词 |
+| 一句话贡献 | 据 PDF 摘要与正文：提出利用图像**空间强度梯度**、以 **Newton-Raphson 式迭代**寻找良好匹配的新图像配准方法；因检查的候选匹配远少于既有方法而更快；可推广到**旋转、缩放与剪切**，并演示如何用于**立体视觉**系统（后世常称 Lucas-Kanade 光流/配准）。 |
+| 与我们工作的关系 | **vision（主 · 光流/图像配准/视觉对应基线、看图的运动线索）/ designflow（主 · 视觉题保留图像对应与运动推理）/ harness（主 · 配准/光流评测口径与迭代收敛、误差与运行时间）**；**zhulong / posttrain / pretrain / data（次 · 视觉表征基线、迭代算法对照、数据位移/干扰鲁棒性）**。动作：① 视觉/视频任务把配准/光流作为可复现对照，报告迭代次数与误差；② 评测运动/位移答案时固定初始化与收敛判据；③ 引用 Lucas-Kanade 时说明其局部线性化与梯度前提，不外推到无纹理/大位移场景不作结论。 |
+| 首次收录 | **2026-12-20**（r491 · 22:00 时窗） |
+| 核验状态 | 条目级查重 0（标题 / `Iterative Image Registration` / `Lucas-Kanade` / `hal-03697340` 0 命中）；OpenAlex **`200`**（14732；W2118877769；1981；HAL；2 位作者；摘要已核；OA green）+ Crossref 未收录（无 DOI）+ Semantic Scholar `429` 未取得 + PDF HAL **`200`**（897,625 B / 11 页 / 4,989 词；摘要与正文已读；含 HAL 封面 1 页已标）。 |
+## 1071. Learning representations by back-propagating errors（Rumelhart · Hinton · Williams · 反向传播）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Learning representations by back-propagating errors |
+| 作者（前 3） | David E. Rumelhart · Geoffrey E. Hinton · Ronald J. Williams（共 **3** 位；论文时 Institute for Cognitive Science, UC San Diego / Department of Computer Science, Carnegie-Mellon University〔OpenAlex〕） |
+| 年份 | **1986**（Nature 323(6088):533–536，1986-10〔Crossref / OpenAlex〕） |
+| 会议 / 期刊 | **Nature**, **323(6088):533–536**, 1986-10；DOI `10.1038/323533a0` |
+| 被引数 | OpenAlex **43138**（W1498436455）/ Crossref **26927** / Semantic Scholar **34126**（查询日 **2026-12-20**；禁跨源比较）— ≥500 |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1038/323533a0> ｜ PDF Toronto 作者镜像 `200` / 485,917 B / 4 页 / 文本层仅 20 词（扫描件，仅存档） |
+| 一句话贡献 | 提出用**反向传播误差**训练多层前馈神经网络：把输出误差逐层反传、计算梯度以调整权重，使**隐藏单元学到对任务有用的内部表征**；是反向传播普及的奠基性工作（据标题/领域共识；PDF 为扫描件无法逐字核摘要）。 |
+| 与我们工作的关系 | **pretrain（主 · 反向传播/梯度训练基础）/ posttrain（主 · 微调与梯度优化口径）**；**vision / harness / data / zhulong / designflow（次 · 训练曲线与梯度检查、可复现随机性、可解释表征）**。动作：① 训练/微调报告梯度裁剪、学习率与随机种子，检查梯度异常；② 复现实验固定初始化与数据顺序；③ 引用反向传播时注明其多层前馈设定，不外推到所有现代架构。 |
+| 首次收录 | **2026-12-20**（r492 · 23:00 时窗） |
+| 核验状态 | 条目级查重 0（标题 / DOI / `back-propagating` 0 命中）；OpenAlex **`200`**（43138；W1498436455；1986；Nature 323(6088):533–536；3 位作者；OA closed）+ Crossref **`200`**（26927；DOI；Nature 1986-10）+ Semantic Scholar **`200`**（34126；DOI；Nature；1986）+ PDF Toronto 作者镜像 **`200`**（485,917 B / 4 页 / 文本层 20 词，扫描件仅存档）。 |
+
+## 1072. Gradient-based learning applied to document recognition（LeCun 等 · LeNet-5 / 文档识别）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Gradient-based learning applied to document recognition |
+| 作者（前 3） | Yann LeCun · Léon Bottou · Yoshua Bengio · Patrick Haffner（共 **4** 位；论文时 Speech and Image Processing Services Research Laboratory, AT&T Research Laboratories / Université de Montréal〔OpenAlex〕） |
+| 年份 | **1998**（Proceedings of the IEEE 86(11):2278–2324，1998-11〔Crossref / OpenAlex〕） |
+| 会议 / 期刊 | **Proceedings of the IEEE**, **86(11):2278–2324**, 1998-11；DOI `10.1109/5.726791` |
+| 被引数 | OpenAlex **76988**（W2112796928）/ Crossref **49635** / Semantic Scholar **65535**（查询日 **2026-12-20**；禁跨源比较）— ≥500 |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1109/5.726791> ｜ PDF HAL `200` / 960,457 B / 48 页 / 36,805 词 |
+| 一句话贡献 | 据 PDF 摘要与正文：用反向传播训练的**多层神经网络**是梯度学习最成功的范例之一，可在**最少预处理**下对高维模式（手写字符）形成复杂决策面；综述手写字符识别方法并在标准任务上比较，提出/评估 **LeNet-5** 及文档识别系统（含图变换网络 GTN 思路，图表读取）。 |
+| 与我们工作的关系 | **vision（主 · CNN 与 LeNet-5 基线、手写/文档图像识别）/ designflow（主 · 视觉题保留必须看图、图像识别题判分）/ harness（主 · 标准数据集与误差口径可复现）**；**pretrain / posttrain / data / zhulong（次 · 卷积与反向传播基线、训练数据与增强口径、消融）**。动作：① 视觉/文档类任务报告预处理、数据划分与测试误差口径；② 保留必须看图的题面，不降级为文本；③ 引用 LeNet-5 时注明其架构与时代数据集前提。 |
+| 首次收录 | **2026-12-20**（r492 · 23:00 时窗） |
+| 核验状态 | 条目级查重 0（标题 / DOI / `Gradient-based learning` 0 命中）；OpenAlex **`200`**（76988；W2112796928；1998；Proc. IEEE 86(11):2278–2324；4 位作者；摘要已核；OA green）+ Crossref **`200`**（49635；DOI；Proc. IEEE 1998）+ Semantic Scholar **`200`**（65535；DOI；1998）+ PDF HAL **`200`**（960,457 B / 48 页 / 36,805 词；摘要与正文已读）。 |
+
+## 1073. A Unified Architecture for Natural Language Processing: Deep Neural Networks with Multitask Learning（Collobert & Weston · 多任务 CNN NLP）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | A Unified Architecture for Natural Language Processing: Deep Neural Networks with Multitask Learning |
+| 作者（前 3） | Ronan Collobert · Jason Weston（共 **2** 位；论文时 NEC Labs America, Princeton, NJ〔OpenAlex〕） |
+| 年份 | **2008**（ICML 2008 pp.160–167，2008-07〔Crossref / OpenAlex〕） |
+| 会议 / 期刊 | **Proceedings of the 25th International Conference on Machine Learning (ICML '08)**, pp.160–167, 2008；DOI `10.1145/1390156.1390177` |
+| 被引数 | OpenAlex **6834**（W2117130368）/ Crossref **3052** / Semantic Scholar **6251**（查询日 **2026-12-20**；禁跨源比较）— ≥500 |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1145/1390156.1390177> ｜ PDF 作者站 `200` / 337,050 B / 8 页 / 5,854 词 |
+| 一句话贡献 | 据 PDF/OpenAlex 摘要：提出**单个卷积神经网络架构**对句子输出多种 NLP 预测——词性（POS）标签、chunk、命名实体、语义角色、语义相似词以及句子是否合理的语言模型概率；整个网络用**权重共享**联合训练（多任务学习），除语言模型外各任务使用标注数据。 |
+| 与我们工作的关系 | **posttrain（主 · 多任务/权重共享与联合训练设计、表征学习）/ pretrain（主 · 预训练表征/迁移）**；**harness / data / zhulong / designflow / vision（次 · 多任务评测口径、标注数据与任务划分、消融）**。动作：① 多任务训练报告各任务权重与共享层设计、分开报分；② 对比预训练/微调时固定任务头与数据口径；③ 引用「统一架构」时注明其任务集合与 2008 年基准。 |
+| 首次收录 | **2026-12-20**（r492 · 23:00 时窗） |
+| 核验状态 | 条目级查重 0（标题 / DOI / `Unified Architecture` / `Collobert` 0 命中）；OpenAlex **`200`**（6834；W2117130368；2008；ICML；2 位作者；摘要已核；OA closed）+ Crossref **`200`**（3052；DOI；ICML '08 pp.160–167；2008）+ Semantic Scholar **`200`**（6251；DOI；ICML；2008）+ PDF 作者站 **`200`**（337,050 B / 8 页 / 5,854 词；已读）。 |
