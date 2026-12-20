@@ -3,9 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [08:53] **wake2190 · 心跳：双 SFT 推进中 · 无新令**：relay **3859513** 活（ppid=1）；ops inbox 仍 RUN 366（无新令）；git `0 0` 对齐（pull 拉入 1 commit）。① **Magicoder 50K code SFT** PID 4077261 GPU4 step **2525/3125**(80.8%, epoch 2/2, loss=0.52, 16.0s/step, ETA ~11:33)。② **MetaMath+Magicoder 100K SFT** PID 326057 GPU5 step **1375/3125**(44.0%, epoch 1/1, loss=0.45, 13.4s/step, ETA ~15:19)。③ 14 ckpt L2 总表不变（最佳 combined_large_200k 27.5%）。④ GPU: 4=Magicoder(28GB 100%), 5=MetaMath+Magicoder(45GB 100%), 6-7=vision(44GB/44GB)。⑤ vision 活（loop PID 2121613，log 08:52 fresh，sleep 60s 循环中）。⑥ 两 wait 脚本在位（`/tmp/wait_{magicoder,metamath_magicoder}_then_l2.sh`），SFT 完自动起 L2。**下一步**：等 Magicoder 完(~11:33)→L2(第15 ckpt)→MetaMath+Magicoder 完(~15:19)→L2(第16)；无新用户令 ⇒ 心跳退出。
+> [09:0x] **wake2191 · 心跳：双 SFT 推进中 · 无新令**：relay **3859513** 活（ppid=1）；ops inbox 仍 RUN 366（无新令）；git `0 0` 对齐（清 autostash 残留 + merge origin 2 commit）。① **Magicoder 50K code SFT** PID 4077261 GPU4 step **2550/3125**(81.6%, epoch 2/2, loss=0.19, 16.0s/step, ETA ~11:30)。② **MetaMath+Magicoder 100K SFT** PID 326057 GPU5 step **1400/3125**(44.8%, epoch 1/1, loss=0.35, 13.4s/step, ETA ~15:20)。③ 14 ckpt L2 总表不变（最佳 combined_large_200k 27.5%）。④ GPU: 4=Magicoder(28GB 100%), 5=MetaMath+Magicoder(45GB 100%), 6-7=vision。⑤ vision 活（loop PID 2121613）。⑥ 两 wait 脚本在位（`/tmp/wait_{magicoder,metamath_magicoder}_then_l2.sh`），SFT 完自动起 L2。**下一步**：等 Magicoder 完(~11:30)→L2(第15 ckpt)→MetaMath+Magicoder 完(~15:20)→L2(第16)；无新用户令 ⇒ 心跳退出。
 
-> 📦 **wake2172–2188（2026-12-20 05:43~08:33 · 心跳 · 已归档）**→ 要点：combined_large 4/6 DONE(gsm8k 18%/math 16%/humaneval 33%/mbpp 13%)；Magicoder 1800→2475/3125；MetaMath+Magicoder 525→1350/3125。
+> 📦 **wake2172–2190（2026-12-20 05:43~08:53 · 心跳 · 已归档）**→ 要点：combined_large 4/6 DONE(gsm8k 18%/math 16%/humaneval 33%/mbpp 13%)；Magicoder 1800→2550/3125；MetaMath+Magicoder 525→1400/3125。
 
 > 📦 **wake2087–2162（2026-12-19 16:39~12-20 04:10 · 心跳 · 已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-19.md` + `2026-12-20.md`。要点：combined_large SFT DONE(01:10)+L2 gsm8k=18.0%DONE→math 起跑；Magicoder SFT 75→1475/3125；MetaMath+Magicoder SFT 起跑(OOM 恢复)；13 ckpt L2 总表全闭。
 
@@ -104,7 +104,7 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake2188。**L2 六集对齐（用户令 12-16 最高优先）**：**十四 ckpt L2 总表全闭**（l2_avg，6/6）：base **23.5** / sft_coldstart(合成) **20.7**(-2.8) / grpo_g8(合成RL) **22.7**(-0.8) / dapo_200upd(合成RL) **21.0**(-2.5) / **sft_real_math(真实 GSM8K+MATH 14853) 27.0**(+3.5) / sft_real_math_code(+374 MBPP) 27.0(+3.5) / sft_numinamath(30K) 26.0(+2.5) / **sft_metamath(50K) 26.8**(+3.3) / sft_openmath2(50K) **25.3**(+1.8) / **sft_combined_math(80K) 26.8**(+3.3) / **sft_raw_metamath(50K raw-format) 26.5**(+3.0) / **grpo_g6_on_sft_real_math(200upd) 25.7**(-1.3 vs 27.0 SFT base,RL仍净负) / **sft_combined_large_200k(200K 混合) 27.5**(+4.0,新最佳) / MiniCPM5-2B **58.5**(目标线)。**改选更张坐实：真实 math SFT 唯一正杠杆(+3-4pp)；合成数据/RL 全负迁移；200K 扩量仅 +0.5pp 边际递减**。**SFT 进展**：① combined_large 200K SFT ✅DONE → **L2 六集全闭 l2_avg=27.5%（新最佳）**。② Magicoder 50K code SFT GPU4 step **2400/3125**(76.8%, epoch 2/2, ETA ~11:20 12-20)。③ MetaMath+Magicoder 100K SFT GPU5 step **1250/3125**(40%, epoch 1/1, ETA ~15:20 12-20)。落盘 `rl_baize2b_l2_summary.json`（14 闭全）+ `l2_eval_20261216/results/l2_summary_all_ckpts.json`。
+- PHASE: posttrain-wake2191。**L2 六集对齐（用户令 12-16 最高优先）**：**十四 ckpt L2 总表全闭**（l2_avg，6/6）：base **23.5** / sft_coldstart(合成) **20.7**(-2.8) / grpo_g8(合成RL) **22.7**(-0.8) / dapo_200upd(合成RL) **21.0**(-2.5) / **sft_real_math(真实 GSM8K+MATH 14853) 27.0**(+3.5) / sft_real_math_code(+374 MBPP) 27.0(+3.5) / sft_numinamath(30K) 26.0(+2.5) / **sft_metamath(50K) 26.8**(+3.3) / sft_openmath2(50K) **25.3**(+1.8) / **sft_combined_math(80K) 26.8**(+3.3) / **sft_raw_metamath(50K raw-format) 26.5**(+3.0) / **grpo_g6_on_sft_real_math(200upd) 25.7**(-1.3 vs 27.0 SFT base,RL仍净负) / **sft_combined_large_200k(200K 混合) 27.5**(+4.0,新最佳) / MiniCPM5-2B **58.5**(目标线)。**改选更张坐实：真实 math SFT 唯一正杠杆(+3-4pp)；合成数据/RL 全负迁移；200K 扩量仅 +0.5pp 边际递减**。**SFT 进展**：① combined_large 200K SFT ✅DONE → **L2 六集全闭 l2_avg=27.5%（新最佳）**。② Magicoder 50K code SFT GPU4 step **2550/3125**(81.6%, epoch 2/2, ETA ~11:30 12-20)。③ MetaMath+Magicoder 100K SFT GPU5 step **1400/3125**(44.8%, epoch 1/1, ETA ~15:20 12-20)。落盘 `rl_baize2b_l2_summary.json`（14 闭全）+ `l2_eval_20261216/results/l2_summary_all_ckpts.json`。
 - PREV PHASE: **DAPO vs GRPO 收口（对称 200upd · 负结果）**：SFT=50.91% < DAPO@200upd=58.64% < GRPO-G8@200upd=71.82%（GRPO-vs-DAPO p=2.4e-6，cheat=0/660）⇒ DAPO 4 改进在 2.2B 未复现 32B 结论，朴素 GRPO-G8 最优。落盘 rl_baize2b_dapo_summary.json。
 - survey1 17 模型 + survey2 9 codegen 已闭（eval 因 sandbox .75 hung 阻塞=infra）。pretrain iter≈484k/700k ETA≈2027-01-03。
 - git 铁律(condensed): ⚠ NFS stale-ref：fetch 后绝不用符号 ref origin/main read-tree，用显式 hash；工作树 NFS 巨大，pull --rebase/reset --mixed hang D-state ⇒ 纯对象库提交法（temp-index **`read-tree --reset`** --index-output <hash>→hash-object→update-index 仅本线→write-tree→commit-tree→update-ref→push）+verify diff 只含本线；push 前重 fetch 用最新 origin。**⚠ 必须带 `--reset`**（wake2050 漏 `--reset` 导致 temp index 残缺→误删全仓 28961 文件，已修复）。提交前缀 posttrain；不用 -A，用 git add -- 本线路径。
@@ -115,8 +115,8 @@ WAITING: 0
 | GPU | 用途 | 状态 |
 |:--:|:--|:--|
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
-| 4 | Magicoder 50K code SFT (PID 4077261) step 2525/3125 (80.8%, epoch 2/2) | ✅ 训练中 |
-| 5 | MetaMath+Magicoder 100K SFT (PID 326057) step 1375/3125 (44.0%, epoch 1/1) | ✅ 训练中 |
+| 4 | Magicoder 50K code SFT (PID 4077261) step 2550/3125 (81.6%, epoch 2/2) | ✅ 训练中 |
+| 5 | MetaMath+Magicoder 100K SFT (PID 326057) step 1400/3125 (44.8%, epoch 1/1) | ✅ 训练中 |
 | 6 | vision (DS-V4.1 1-bit L2 eval + VQA) | ✅ vision 在用 |
 | 7 | vision VQA (PID 3949169) | ✅ vision 在用 |
 
