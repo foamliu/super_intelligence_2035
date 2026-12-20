@@ -6,6 +6,10 @@
 
 > **WAITING: 0**
 
+> 📋 **心跳（05:08·12-21·例行巡检·无新令）**：训练健康——**iter=554550**(worker 权威@04:45:31，~8.16s/step；master log 尾 05:07 新鲜，持续推进)（ckpt 554000 ✅ 落盘，最新 iter_0554000）·lm loss **1.502**·grad norm 0.093·**0 NaN / 0 skip**·lr 1e-3·Step Time 7.59–8.46s / GPU util 856–956 TFLOP/s·GPU 8卡 100% util / ~75GB·进程全活 ppid=1：relay v2 **693857**(etime 4d10h) / data loop **520833**(deepseek) / L1 autoq **1288663** / L2 autoq **2611414**·inbox mtime 12-12 08:55 未变·RUN_ID 366 已闭环·**无新令**·next ckpt **556000≈08:00**·next eval **560k≈16:40**。观察不干预。
+
+> 📋 **心跳（05:05·12-21·例行巡检·无新令）**：训练健康——**iter=554550**(worker 权威@04:45:31，~8.16s/step)（ckpt 554000 ✅ 落盘，最新保存@554000）·lm loss **1.502**·grad norm 0.093·**0 NaN / 0 skip**·lr 1e-3·Step Time 7.59–8.46s / GPU util 856–956 TFLOP/s（master log 尾 05:05 新鲜）·GPU 8卡 100% util / ~75GB·进程全活 ppid=1：relay v2 **693857**(etime 4d10h) / data loop **520833**(deepseek) / L1 autoq **1288663** / L2 autoq **2611414**·inbox mtime 12-12 08:55 未变·RUN_ID 366 已闭环·**无新令**·next ckpt **556000≈08:00**·next eval **560k≈16:40**。观察不干预。
+
 > 📋 **心跳（05:00·12-21·例行巡检·无新令）**：训练健康——**iter=554550**(worker 权威@04:45:31，~8.16s/step)（ckpt 554000 ✅ 落盘）·lm loss **1.502**·grad norm 0.093·**0 NaN / 0 skip**·lr 1e-3·Step Time 7.59–8.44s / GPU util 858–956 TFLOP/s（master log 尾 04:57 新鲜）·GPU 8卡 100% util / ~75GB·进程全活 ppid=1：relay v2 **693857**(etime 4d10h) / data loop **520833**(deepseek) / L1 autoq **1288663** / L2 autoq **2611414**·inbox mtime 12-12 08:55 未变·RUN_ID 366 已闭环·**无新令**·next ckpt **556000≈08:00**·next eval **560k≈16:40**。观察不干预。
 
 > 📋 **心跳（04:54·12-21·例行巡检·无新令）**：训练健康——**iter=554550**(worker 权威@04:45:31，~8.16s/step)（ckpt 554000 ✅ 落盘）·lm loss **1.502**·grad norm 0.093·**0 NaN / 0 skip**·lr 1e-3·Step Time 7.59–8.44s / GPU util 858–956 TFLOP/s（master log 尾 04:53 新鲜）·GPU 8卡 100% util / ~75GB·进程全活 ppid=1：relay v2 **693857**(etime 4d10h) / data loop **520833**(deepseek) / L1 autoq **1288663** / L2 autoq **2611414**·inbox mtime 12-12 08:55 未变·RUN_ID 366 已闭环·**无新令**·next ckpt **556000≈08:00**·next eval **560k≈16:40**。观察不干预。
