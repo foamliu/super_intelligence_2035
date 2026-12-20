@@ -114,7 +114,7 @@
     },
     "deepswe": {
       "official_url": "https://deepswe.datacurve.ai",
-      "github": "datacurve/deepswe (implied)",
+      "github": "datacurve-ai/deep-swe",
       "arxiv": "arXiv:2607.07946",
       "version": "v1.1",
       "release_date": "2026-05-26 (v1), v1.1 updated 2026-09-22",
