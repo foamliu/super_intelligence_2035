@@ -1,5 +1,6 @@
 {
   "survey_date": "2026-12-20",
+  "survey_enhanced": "2026-12-20 10:44 (added detailed search results, arXiv refs, latest leaderboard scores)",
   "machine": "10.252.32.17",
   "model": "DeepSeek-V4.1-Flash-1214 1-bit (Unsloth UD-IQ1_S, 232.98GB, 5 shard)",
   "model_path": "/nas_inference/app.e0031982/unsloth_DeepSeek-V4.1-Flash-1214-GGUF/",
@@ -23,51 +24,73 @@
   "benchmarks": {
     "terminal_bench_4_1": {
       "name": "Terminal Bench 4.1",
-      "version": "4.1",
-      "release_date": "2026-11-09",
+      "version": "4.1.0",
+      "release_date": "2026-11-03 (GitHub release), 2026-11-09 (announcement)",
       "github": "harbor-framework/terminal-bench",
+      "github_tag": "v4.1.0",
       "source_url": "https://www.tbench.ai/benchmarks",
-      "task_count": 66,
-      "framework": "Harbor (>=0.14.0) + Docker containers",
-      "requirements": ["Harbor >= 0.14.0", "Python >= 3.12", "Docker"],
-      "verifier": "task-specific verifiers (reward hack resistance)",
-      "notes": "3 tasks require H100 GPU; 11 tasks use Docker Compose services",
-      "feasibility": "PARTIAL — 63/66 tasks FEASIBLE (3 H100 tasks BLOCKED: .17 has A40, GPU6-7 occupied)",
-      "blocked_reason": "3 tasks need H100 GPU; .17 GPU6-7 are occupied by llama-server (1.5/1.9 GB free)",
+      "zenodo": "10.5281/zenodo.23931164",
+      "task_count_full": 66,
+      "task_count_cpu_only": 63,
+      "cpu_only_dataset": "terminal-bench/terminal-bench-cpu@4.1.0",
+      "framework": "Harbor + Docker containers",
+      "requirements": ["Harbor", "Python >= 3.12", "Docker"],
+      "verifier": "task-specific verifiers (reward-hack hardened: symlink stripping, untrusted-user execution, trusted grader)",
+      "entry_point": "harbor run -d terminal-bench/terminal-bench@4.1.0 (full) or terminal-bench/terminal-bench-cpu@4.1.0 (CPU-only)",
+      "notes": "3 tasks require H100 GPU (jax-speedrun-gpu, fp8-rmsnorm-gemm, vllm-deepseek-streaming); 11 tasks use Docker Compose services; v4.1 re-graded v4.0 tasks with hardened verifiers (134/11550 trials re-scored)",
+      "current_sota": "Copilot Fusion (max) 71.2%±2.9%; DeepSeek V4.1 Flash 1214 (Claude Code max) 57.0%±3.6%",
+      "feasibility": "PARTIAL — 63/66 tasks FEASIBLE via official CPU-only dataset (3 H100 tasks BLOCKED)",
+      "blocked_reason": "3 tasks need H100 GPU; .17 GPU6-7 occupied by llama-server",
       "eta_hours": [6, 24],
-      "eta_assumptions": "63 runnable tasks; 5-20k tokens/task; 15 tok/s gen (CPU MoE 1-bit, single llama-server); 2-4 concurrent (tool exec overlap); no batching speedup expected for CPU MoE"
+      "eta_assumptions": "63 CPU-only tasks; 5-20k tokens/task; 15 tok/s gen; 2-4 concurrent (tool exec overlap); calibrated from SWE-bench Mini 50 tasks ~9h"
     },
     "terminal_bench_science_0_1": {
       "name": "Terminal Bench Science 0.1",
-      "version": "0.1",
+      "version": "0.1.0",
       "release_date": "2026-08-27",
-      "github": "harbor-framework/terminal-bench (science subset)",
-      "source_url": "https://www.tbench.ai/news/terminal-bench-science-0-1",
+      "github": "harbor-framework/terminal-bench-science (release notes at github.com/ZiyaoLi/terminal-bench-science)",
+      "source_url": "https://www.terminal-bench-science.ai/announcement",
+      "zenodo": "10.5281/zenodo.22110254",
       "task_count": 70,
-      "framework": "Harbor (same as TB 4.1)",
-      "requirements": ["Harbor >= 0.14.0", "Python >= 3.12", "Docker"],
-      "verifier": "task-specific verifiers",
-      "notes": "Stanford-led; life/physical/Earth/mathematical/engineering sciences; top score Claude Opus 5 = 30%; independent from TB 4.1 but same framework",
+      "task_domains": {
+        "life_sciences": 19,
+        "physical_sciences": 17,
+        "mathematical_sciences": 17,
+        "engineering_sciences": 9,
+        "earth_sciences": 8
+      },
+      "framework": "Harbor (same as TB 4.1, but INDEPENDENT benchmark, NOT a subset)",
+      "requirements": ["Harbor", "Python >= 3.12", "Docker"],
+      "verifier": "task-specific tests (all tests must pass for task to pass)",
+      "task_types": "scientific data analysis, statistical inference, simulation, optimization, theorem proving, image reconstruction, signal processing, inverse problems, sensor calibration, model fitting, classification, scientific ML",
+      "selection_stats": "920 proposals -> 464 approved -> 386 PRs -> 70 accepted (7.6% acceptance rate)",
+      "current_sota_original": "Claude Opus 5 (Claude Code) 30.0%; GPT-5.6 Sol (Codex) 22.4%",
+      "current_sota_latest": "GPT-6 Astra (max) 63.3%; Claude Opus 5.5 (xhigh) 61.9%; DeepSeek V4.1 Flash 1017 (max) 9.5%; GLM-5.3 (max) 10.0% (Artificial Analysis, Dec 2026)",
       "feasibility": "FEASIBLE — all CPU-based science tasks; Docker OK",
       "blocked_reason": null,
       "eta_hours": [20, 50],
-      "eta_assumptions": "70 tasks; 15-40k tokens/task (science tasks longer than TB); 15 tok/s gen; 2-4 concurrent; science compute (Python/numpy) adds tool exec overhead"
+      "eta_assumptions": "70 tasks; 15-40k tokens/task (science tasks longer than terminal tasks); 15 tok/s gen; science compute (numpy/simulation) adds tool exec overhead"
     },
     "osworld_v2_1": {
       "name": "OSWorld V2.1",
-      "version": "V2.1",
-      "release_date": "2026-09-16 (bug-fix of V2.0)",
-      "github": "xlang-ai/OSWorld-V2 (branch osworld-v2.1)",
+      "version": "osworld-v2.1",
+      "release_date": "2026-09-16 (active recommended; V2.0 = 2026-08-09; V1 = 2026-06-24)",
+      "github": "xlang-ai/OSWorld-V2",
+      "github_tag": "osworld-v2.1",
       "source_url": "https://github.com/xlang-ai/OSWorld-V2",
+      "website": "https://osworld-v2.xlang.ai",
       "task_count": 108,
       "offline_subset": 82,
-      "framework": "Custom (screenshot + mouse/keyboard GUI agent)",
-      "requirements": ["GUI/VM (screenshots + mouse/keyboard)", "Docker with KVM OR AWS provider", "Gated HF datasets"],
-      "verifier": "automated UI state check",
-      "notes": "Mocked websites need self-hosting; GitLab tasks need own instance; long-horizon computer-use workflows",
-      "feasibility": "BLOCKED — Docker provider requires /dev/kvm which is ABSENT on .17; AWS provider needs cloud spend; no alternative local path",
-      "blocked_reason": "/dev/kvm not present on .17 (despite vmx cpu flags in /proc/cpuinfo); Docker provider cannot start VMs; AWS provider requires cloud account + spend",
+      "framework": "Custom (screenshot + mouse/keyboard GUI agent on Ubuntu VM)",
+      "requirements": ["GUI/VM (screenshots + mouse/keyboard)", "Docker with KVM OR AWS provider", "Gated HF datasets (xlangai/osworld_v2_tasks, osworld_v2_assets_gated)", "Python >= 3.12", "uv", "imageio-ffmpeg >= 0.6"],
+      "verifier": "automated UI state check (partial-credit weighted checkpoint reward + binary all-checkpoints completion)",
+      "task_characteristics": "median ~1.6h human time, ~318 tool calls per task (vs ~30 in V1); long-horizon desktop workflows",
+      "additional_needs": "self-hosted mocked websites (Task-Web/OSWorld-web@osworld-v2.1); GitLab tasks need own GitLab instance + private token",
+      "current_sota": "Claude Fable 5.2 (max) 89.3% partial (offline subset); Claude Opus 5.5 (max) 81.8% partial (full set); DeepSeek-V4.1-Flash-1214 83.3% (offline, provider-reported)",
+      "feasibility": "BLOCKED — Docker provider requires /dev/kvm which is ABSENT on .17; AWS provider needs cloud spend",
+      "blocked_reason": "/dev/kvm not present on .17 (despite vmx cpu flags); Docker provider cannot start VMs; AWS provider requires cloud account + spend. Fix: modprobe kvm_intel (needs root) or use AWS or find KVM-enabled machine",
       "eta_hours": null,
+      "eta_if_unblocked": "108 tasks x ~50k tokens/task / 15 tok/s ~ 100h+ (GUI tasks are token-intensive, 500 step limit per task)",
       "eta_assumptions": null
     },
     "deepswe": {
@@ -75,22 +98,65 @@
       "version": "v1.1",
       "release_date": "2026-05 (v1.0), 2026-09 (v1.1 update)",
       "github": "datacurve-ai/deep-swe",
-      "source_url": "https://github.com/datacurve-ai/deep-swe",
+      "arxiv": "2607.07946",
+      "source_url": "https://arxiv.org/abs/2607.07946",
+      "leaderboard": "https://deepswe.datacurve.ai",
       "task_count": 113,
-      "framework": "mini-swe-agent (Harbor-compatible via Pier)",
-      "requirements": ["Docker", "uv", "git"],
-      "verifier": "hand-written behavioral verifiers (false positive 0.3%, false negative 1.1%)",
-      "notes": "91 repos, 5 languages (TS/Go/Python/JS/Rust); similar to SWE-bench but broader language coverage",
-      "feasibility": "FEASIBLE — Docker OK, uv OK, git OK; same paradigm as SWE-bench (already run on .17)",
+      "repo_count": 91,
+      "languages": ["TypeScript", "Go", "Python", "JavaScript", "Rust"],
+      "framework": "mini-swe-agent (model-agnostic, fixed across all models; same bash tool + shared system prompt)",
+      "requirements": ["Docker", "uv", "git", "gated dataset access (apply from Datacurve)"],
+      "verifier": "hand-written behavioral verifiers (checks functional behavior, accepts any correct implementation; LLM judge disagreement 1.4% vs SWE-bench Pro 32.4%)",
+      "task_characteristics": "reference solutions average 668 lines across 7 files (5.5x SWE-bench Pro); prompt avg ~2158 chars (half of SWE-bench Pro); wall-clock timeout 9000s (2.5h); shallow clone (no merged fix hash to prevent contamination)",
+      "relation_to_swebench": "INDEPENDENT benchmark, not a SWE-bench subset. Key differences: 1) tasks written from scratch (no GitHub PR mining) = no contamination; 2) behavioral verifiers (not inherited tests) = accepts any correct impl; 3) multi-language (SWE-bench = Python only); 4) larger reference solutions",
+      "current_sota": "GPT-6 Astra (xhigh) 74%; Claude Opus 5 (max) 74%; Gemini 3.8 Flash (high) 74%; GPT-5.6 Sol (max) 70%; DeepSeek V4.1 Flash + CodeAF senior-dev 77.9%",
+      "feasibility": "FEASIBLE — Docker OK, uv OK, git OK; same paradigm as SWE-bench (already run on .17); gated dataset needs application",
       "blocked_reason": null,
       "eta_hours": [20, 50],
-      "eta_assumptions": "113 tasks; 10-25k tokens/task (calibrated from SWE-bench Mini: 50 tasks ~9h = ~10k tokens/task at 15 tok/s); 15 tok/s gen; 2-4 concurrent; docker build/test overhead"
+      "eta_assumptions": "113 tasks; 10-25k tokens/task (calibrated from SWE-bench Mini: 50 tasks ~9h); 15 tok/s gen; 2-4 concurrent; docker build/test overhead; multi-language repos may build slower"
     }
   },
   "search_queries": [
-    {"query": "Terminal Bench 4.1 benchmark release", "result": "TB 4.1 released 2026-11-09, 66 tasks, Harbor framework, harbor-framework/terminal-bench", "source": "https://www.tbench.ai/benchmarks"},
-    {"query": "Terminal Bench Science 0.1 Stanford", "result": "TB Science 0.1 released 2026-08-27, 70 tasks, Stanford-led, same Harbor framework, top Claude Opus 5 = 30%", "source": "https://www.tbench.ai/news/terminal-bench-science-0-1"},
-    {"query": "OSWorld V2.1 benchmark release", "result": "OSWorld V2.1 bug-fix of V2.0 (2026-09-16), 108 tasks, GUI/VM, xlang-ai/OSWorld-V2 branch osworld-v2.1", "source": "https://github.com/xlang-ai/OSWorld-V2"},
-    {"query": "DeepSWE benchmark Datacurve", "result": "DeepSWE v1.1 by Datacurve, 113 tasks across 91 repos 5 languages, mini-swe-agent framework, datacurve-ai/deep-swe", "source": "https://github.com/datacurve-ai/deep-swe"}
+    {
+      "query": "Terminal Bench 4.1 benchmark version release GitHub",
+      "result": "TB 4.1 = current release, v4.1.0 tag, 66 tasks (full) + 63 (CPU-only), Harbor framework, reward-hack hardening, released 2026-11-03 (GitHub) / 2026-11-09 (announcement). Top: Copilot Fusion 71.2%. DeepSeek V4.1 Flash 1214 = 57.0%.",
+      "source_urls": [
+        "https://www.tbench.ai/benchmarks",
+        "https://github.com/harbor-framework/terminal-bench/releases",
+        "https://zenodo.org/records/23931164",
+        "https://capitalandcompute.net/blog/terminal-bench-4-1/"
+      ]
+    },
+    {
+      "query": "Terminal Bench Science 0.1 benchmark tasks",
+      "result": "TB Science 0.1 = independent benchmark (NOT TB subset), 70 tasks across 5 scientific domains, Stanford-led, same Harbor framework, released 2026-08-27. Selection: 920 proposals -> 70 accepted. Top: Opus 5 = 30% (Aug), GPT-6 Astra = 63.3% (Dec Artificial Analysis).",
+      "source_urls": [
+        "https://www.terminal-bench-science.ai/announcement",
+        "https://github.com/ZiyaoLi/terminal-bench-science/blob/main/release-notes-v0.1.0.md",
+        "https://artificialanalysis.ai/zh/evaluations/terminal-bench-science",
+        "https://www.linkedin.com/posts/stevendillmann_terminal-bench-science-is-now-live-on-artificial-activity-7509110812255502336-Ki5o"
+      ]
+    },
+    {
+      "query": "OSWorld V2.1 benchmark release tasks GUI VM",
+      "result": "OSWorld V2.1 = active recommended, 2026-09-16, 108 tasks (82 offline), GUI/VM benchmark, Docker+KVM or AWS, xlang-ai/OSWorld-V2. Partial-credit + binary scoring. Top: Fable 5.2 = 89.3% partial (offline). DeepSeek-V4.1-Flash-1214 = 83.3% (offline). Median 1.6h human time, 318 tool calls/task.",
+      "source_urls": [
+        "https://github.com/xlang-ai/OSWorld-V2/releases",
+        "https://klu.ai/benchmarks/osworld-2",
+        "https://paperswithcode.co/benchmark/osworld-2-1",
+        "https://followagents.com/zh/agents/osworld-v2",
+        "https://platform.simular.ai/benchmark/osworld-benchmark"
+      ]
+    },
+    {
+      "query": "DeepSWE benchmark SWE-bench agent harness",
+      "result": "DeepSWE = Datacurve benchmark, 113 tasks / 91 repos / 5 languages, mini-swe-agent harness, hand-written behavioral verifiers, arXiv:2607.07946, v1.1. Independent from SWE-bench (no contamination, behavioral grading). Top: GPT-6 Astra / Opus 5 / Gemini 3.8 Flash all = 74%. Also: DeepSWE model (Agentica, Qwen3-32B based) = 59% on SWE-bench Verified (open-weights #1).",
+      "source_urls": [
+        "https://arxiv.org/abs/2607.07946",
+        "https://datacamp.com/zh/blog/deep-swe",
+        "https://agentfield.ai/benchmarks/deepswe",
+        "https://blog.gitcode.com/39af2f2601f62bde2175d67a13b501e4.html"
+      ]
+    }
   ]
 }
