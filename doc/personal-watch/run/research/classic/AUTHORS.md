@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-20 09:0x · r477 · 09:00 时窗）**：作者 **1554** 人（编号最大 **1554**，本轮 **+5**：#1026 System Deadlocks → **E. G. Coffman**（现 Columbia University Professor Emeritus；主页 `https://www.cs.columbia.edu/~coffman/` `200` 明文 `coffman@cs.columbia.edu` ⇒ **A 级**；未发信：无 xianlun 中文版）· **M. J. Elphick**（论文时 University of Newcastle upon Tyne；无 A 级明文现行页 ⇒ 只建档）· **Arie Shoshani**（论文时 System Development Corporation；LBNL 页本轮 `403` ⇒ 只建档）/ #1027 Petri Nets → **Tadao Murata**（University of Illinois Chicago；官方 profile 页 `https://cs.uic.edu/profiles/tadao-murata/` `200` 明文 `murata@uic.edu` ⇒ **A 级**；未发信：无 xianlun 中文版）/ #1028 Similarity Estimation → **Moses S. Charikar**（Princeton University；PDF 2002 首页明文 `moses@cs.princeton.edu`，现个人页本轮多次 `404` ⇒ 只建档、旧 PDF 地址不用于联系）；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+1**：**#413 Xin Xu**〔`xuxin@cmu.edu`，#2612.29384v1 一作，中文 188 汉字，先核 xianlun 中文版 200 + DO_NOT_EMAIL 0 命中〕；今日 **2/36**）· 实质回信 **22 封 / 21 人 ≈5.35%**（22/411）· 婉拒 **4** · 自动 **1** · 退信 **27** · 无应答(>14d) **32** · 未到期 **325**（22+4+1+27+32+325=411 ✔；IMAP 只读 INBOX 118，无增）
 > **当前计数（2026-12-20 08:0x · r476 · 08:00 时窗）**：作者 **1549** 人（编号最大 **1549**，本轮 **+11**：#1023 WiscKey → **Lanyue Lu**（论文时 University of Wisconsin–Madison；只建档）· **Thanumalayan Sankaranarayana Pillai**（论文时 UW–Madison；只建档）· **Andrea C. Arpaci-Dusseau**（UW–Madison；主页 `https://pages.cs.wisc.edu/~dusseau/` `200` / 5,089 B 无明文邮箱 ⇒ 只建档）· **Remzi H. Arpaci-Dusseau**（UW–Madison；主页 `https://pages.cs.wisc.edu/~remzi/` `200` / 4,505 B 明文 `remzi@cs.wisc.edu` ⇒ **A 级**；未发信：无 xianlun 中文版）· **Hariharan Gopalakrishnan**（TOS 2017 期刊版第三作者；只建档） / #1024 Cuckoo Filter → **Bin Fan**（论文时 CMU；CMU 个人页本轮 `000`、PDF 2014 旧地址不采用 ⇒ 只建档）· **Michael Kaminsky**（论文时 Intel Labs；只建档）· **Michael D. Mitzenmacher**（Harvard University；主页 `https://www.eecs.harvard.edu/~michaelm/` `200` / 7,081 B 去混淆明文 `michaelm at eecs dot harvard dot edu` + PDF 首页明文 ⇒ **A 级**；未发信：无 xianlun 中文版）；既有 **#1201 David G. Andersen** 增补 #1024 / #1025 Stochastic Parrots → **Emily M. Bender**（University of Washington；主页 `https://faculty.washington.edu/ebender/` `200` / 23,450 B 无个人明文邮箱 ⇒ 只建档）· **Angelina McMillan-Major**（论文时 UW；只建档）· **Shmargaret Shmitchell**（论文署名，机构 The Aether；只建档）；既有 **#1524 Timnit Gebru** 增补 #1025；X 已核验 **252**（+0））· 已发信 **410**（本轮 **+0**；守 §4.5：下一候选 `2612.29384` 未译传；今日 **1/36**）· 实质回信 **22 封 / 21 人 ≈5.37%** · 婉拒 **4** · 自动 **1** · 退信 **27** · 无应答(>14d) **32** · 未到期 **324**（IMAP 只读 INBOX 118，无增）
 > **当前计数（2026-12-20 07:2x · r475 · 07:00 时窗）**：作者 **1538** 人（编号最大 **1538**，本轮 **+18**：#1020 Eyeriss → **Yu-Hsin Chen**（论文时 MIT EECS；无 A 级明文现行页 ⇒ 只建档）· **Joel Emer**（现 MIT CSAIL / 论文时兼 NVIDIA Research；`https://www.csail.mit.edu/person/joel-emer` `200` 明文 `emer@csail.mit.edu` ⇒ **A 级**；未发信：无 xianlun 中文版）· **Vivienne Sze**（MIT EECS；`https://www.eecs.mit.edu/people/vivienne-sze/` `200` 明文 `sze@mit.edu` ⇒ **A 级**；未发信） / #1021 Datasheets for Datasets → **Timnit Gebru**（现 DAIR Institute / 论文时 Black in AI `arXiv v8`、CACM 记 DAIR；无个人 A 级明文页 ⇒ 只建档）· **Jamie Morgenstern**（论文时 University of Washington；只建档）· **Briana Vecchione**（论文时 Cornell；只建档）· **Jennifer Wortman Vaughan**（论文时 Microsoft Research；只建档）· **Hanna Wallach**（论文时 Microsoft Research；只建档）· **Hal Daumé III**（论文时 Microsoft Research / University of Maryland；只建档）· **Kate Crawford**（论文时 Microsoft Research / CACM 记 USC Annenberg；主页仅通用 info/press 邮箱 ⇒ 只建档）/ #1022 Model Cards → **Margaret Mitchell**（论文时 Google；只建档）· **Simone Wu** · **Andrew Zaldivar** · **Parker Barnes** · **Lucy Vasserman** · **Ben Hutchinson** · **Elena Spitzer** · **Inioluwa Deborah Raji**（论文时 University of Toronto；只建档）；既有 **Timnit Gebru** 已由 #1021 建檔并增补 #1022；X 已核验 **252**（+0））· 已发信 **410**（本轮 **+0**；守 §4.5：下一候选 `2612.29384` 未译传；今日 **1/36**）· 实质回信 **22 封 / 21 人 ≈5.37%** · 婉拒 **4** · 自动 **1** · 退信 **27** · 无应答(>14d) **32** · 未到期 **324**（IMAP 只读 INBOX 118，无增）
 > **当前计数（2026-12-20 06:0x · r474 · 06:00 时窗）**：作者 **1520** 人（编号最大 **1520**，本轮 **+9**：#1017 POMDP → **Leslie Pack Kaelbling**（MIT CSAIL；`https://people.csail.mit.edu/lpk/` `200` 明文 `lpk@csail.mit.edu` ⇒ **A 级**；未发信：无 xianlun 中文版）· **Michael L. Littman**（现 Brown University；`https://www.littmania.com/` `200` 明文 `mlittman@cs.brown.edu` ⇒ **A 级**；未发信）· **Anthony R. Cassandra**（论文时 MCC；无 A 级明文现行页 ⇒ 只建档）；#1018 TD(λ) → 既有 **#26 Richard S. Sutton** 增补代表作，不重复建档；#1019 Register Allocation via Coloring → **Gregory J. Chaitin / Marc A. Auslander / Ashok K. Chandra / John Cocke / Martin E. Hopkins / Peter W. Markstein**（6；论文时 IBM T. J. Watson Research Center；只建档；Cocke 已故只留史））；X 已核验 **252**（+0）· 已发信 **410**（本轮 **+0**：守 §4.5，下一候选 `2612.29384` 未译传；今日 1/36）· 实质回信 **22 封 / 21 位作者**（22/410 ≈ **5.37%**；🆕 IMAP 只读 INBOX **118** ⇒ +1 实质〔Sökel #407 / #2612.27703〕）· 婉拒 **4** · 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **324** ⇒ 22+4+1+27+32+324 = **410** ✔；回复合计 **26 封 / 24 人 ≈6.34%**（26/410）。
@@ -20784,3 +20785,69 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**数据策展 / 模型规模风险** → serves **data / pretrain**；按论文署名原样记录、不改写；未发信：无 A 级明文现行邮箱 + 无 xianlun 中文版。 |
+
+
+### 1550. E. G. Coffman（待跟踪（只建档）· System Deadlocks 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | E. G. Coffman（Edward G. Coffman Jr.；`语言=英文(判据=英文姓名族属 + 美国机构 Columbia University；未发信)`） |
+| 机构 | 论文时 Pennsylvania State University；现 Columbia University（Professor Emeritus，主页 `https://www.cs.columbia.edu/~coffman/` `200`） |
+| 代表论文 | System Deadlocks（**#1026**，ACM CSUR 3(2):67–78，1971，一作） |
+| 邮箱 | `coffman@cs.columbia.edu`（**A 级**：Columbia 个人主页 `200` 明文；页内另注 `egc@ee.columbia.edu`） |
+| 主页 | `https://www.cs.columbia.edu/~coffman/`（`200`，Professor Emeritus） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**死锁综述 / 操作系统调度与资源分配** → serves **harness / designflow / storage**；未发信：无 xianlun 中文版；已荣休（Professor Emeritus），联系须谨慎。 |
+
+### 1551. M. J. Elphick（待跟踪（只建档）· System Deadlocks 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | M. J. Elphick（`语言=英文(判据=英文姓名族属 + 英国机构 University of Newcastle upon Tyne；未发信)`） |
+| 机构 | 论文时 University of Newcastle upon Tyne（OpenAlex） |
+| 代表论文 | System Deadlocks（**#1026**，ACM CSUR 3(2):67–78，1971，二作） |
+| 邮箱 | 未找到 A 级明文现行页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**死锁与系统建模** → serves **harness / designflow**；未发信：无 A 级明文邮箱 + 无 xianlun 中文版。 |
+
+### 1552. Arie Shoshani（待跟踪（只建档）· System Deadlocks 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Arie Shoshani（`语言=英文(判据=英文姓名族属 + 美国机构 System Development Corporation / LBNL；未发信)`） |
+| 机构 | 论文时 System Development Corporation, Santa Monica（OpenAlex）；后 Lawrence Berkeley National Laboratory |
+| 代表论文 | System Deadlocks（**#1026**，ACM CSUR 3(2):67–78，1971，三作） |
+| 邮箱 | 未找到 A 级明文现行页（LBNL 页本轮 `403`）⇒ 只建档 |
+| 主页 | 未找到可访问现行页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**死锁 / 科学数据管理** → serves **harness / data / storage**；未发信：无 A 级明文邮箱 + 无 xianlun 中文版。 |
+
+### 1553. Tadao Murata（待跟踪（只建档）· Petri Nets 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tadao Murata（`语言=英文(判据=日文姓名族属但机构美国 University of Illinois Chicago；未发信)`） |
+| 机构 | University of Illinois Chicago，Dept. of EECS（OpenAlex / 官方 profile） |
+| 代表论文 | Petri nets: Properties, analysis and applications（**#1027**，Proc. IEEE 77(4):541–580，1989，一作） |
+| 邮箱 | `murata@uic.edu`（**A 级**：UIC 官方 profile 页 `https://cs.uic.edu/profiles/tadao-murata/` `200` 明文） |
+| 主页 | `https://cs.uic.edu/profiles/tadao-murata/`（`200`） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**Petri 网 / 并发系统形式化与活性分析** → serves **harness / designflow / zhulong**；未发信：无 xianlun 中文版（若后续发信按日文姓名族属判日本語，但机构美国；待核）。 |
+
+### 1554. Moses S. Charikar（待跟踪（只建档）· Similarity Estimation 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Moses S. Charikar（`语言=英文(判据=英文姓名族属 + 美国机构 Princeton University；未发信)`） |
+| 机构 | Princeton University，Dept. of Computer Science（PDF 首页 / OpenAlex） |
+| 代表论文 | Similarity estimation techniques from rounding algorithms（**#1028**，STOC '02 pp.380–388，一作） |
+| 邮箱 | 论文 PDF 首页明文 `moses@cs.princeton.edu`（2002）；现个人页本轮多次 `404` ⇒ 旧 PDF 地址不用于联系、只建档 |
+| 主页 | 未找到可访问现行页（`~moses/` / `people/profile/*` 本轮 `404`，不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**LSH / 随机超平面 SimHash / 近似最近邻与聚类** → serves **data / designflow / zhulong / harness / vision**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |

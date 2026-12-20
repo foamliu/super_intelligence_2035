@@ -1,0 +1,73 @@
+\section{Related work}
+\label{sec:related}
+
+\paragraph{Failures of coding agents and their harnesses.}
+We hold the model policy fixed to reproduce one class of failure in which a harness operation
+repeats without progress. Empirical studies catalogue bugs in coding tools~\cite{zhang2026engineering},
+at the model--harness boundary~\cite{chen2026understanding}, in agent software and
+frameworks~\cite{zhu2026agent,zhang2026understanding,rahardja2025agents} and in multi-agent
+systems~\cite{cemri2025multi}. Others attribute failures in traces~\cite{deshpande2025trail,zhang2025agent}.
+Islam et al.~\cite{islam2026agents} classify 1{,}268 bug-related posts and code snippets by type,
+root cause and component. Ehsani et al.~\cite{ehsani2026coding} explain why agent-authored pull
+requests go unmerged. Hasan and Biswas~\cite{hasan2026breaks} derive a taxonomy of operational
+safety failures from 185 studies and 547 incidents.
+
+Of the 21 issues that the study of 3{,}864 bugs~\cite{zhang2026engineering} shares with our
+corpus, 5 carry its root cause of infinite loops or recursion, and none of its top-level categories is this class.
+
+Ben Sghaier et al.~\cite{bensghaier2026blame} also hold the model fixed and show across 35 releases of one harness
+that harness updates change agent quality on SWE-bench Verified. They trace changes to architectural decisions. We predict from source
+where one specific loop begins under a scripted policy. Other studies compare
+compaction and retry designs~\cite{rombaut2026scaffold,barbaste2026harness,liu2026dive} or count compactions in
+traces~\cite{liu2026agentic,zhu2026tracelab}.
+
+\paragraph{Testing agents and detecting loops.}
+AgentInspect~\cite{manke2026agentinspect} generates coverage-guided tests for LangChain agents, simulates abnormal tool
+responses and detects six categories of behavioural failure in trajectories. We script cooperative model replies to isolate the effect of harness settings. George et
+al.~\cite{george2026unsupervised} use trajectory structure and semantics to detect futile cycles without supervision.
+Other work flags anomalous traces or repeated calls~\cite{dubey2026real,bui2026building}, stops runs predicted to
+fail~\cite{sadhuka2025evaluator} or restarts failing runs~\cite{wang2026fail}. Since agents assess their own
+progress unreliably~\cite{park2026agent,wang2026unreliable}, our governor counts compactions between external
+signs of progress, and its diagnosis identifies a suspected configuration fault.
+
+\paragraph{Bounds and run-time enforcement.}
+IAL-Scan~\cite{hou2026agents} finds feedback paths without an effective bound in agent applications but excludes
+framework implementations and semantic non-progress. Bounded Loops~\cite{bhardwaj2026bounded}
+shows how repair edges that restore per-node budgets can defeat termination.
+We apply that argument and size-change termination~\cite{lee2001size} to guards in six released
+harnesses. In OpenClaw we isolated the reset to a successful reply and removed it. The local
+recovery cap then stopped the cycle (\S\ref{sec:repro}).
+
+Agent runtimes have been verified for safety
+and resumption~\cite{khan2026stop,khan2026verified,khan2026resume}. Agent protocols are checked with temporal
+logic~\cite{xia2026tracefix,nikolaou2026camelot,allegrini2025formalizing}, and run-time enforcement constrains
+actions~\cite{wang2026agentspec,chen2025shieldagent,miculicich2025veriguard,ray2026enforced}. ProbGuard~\cite{wang2026probguard}
+predicts safety violations from a Markov chain learned over abstract agent states. Our governor bounds compaction epochs without observed progress. Liveness has also been proved for cluster
+controllers~\cite{sun2024anvil}.
+
+\paragraph{Context management and memory hierarchies.}
+Compaction designs let agents compact themselves~\cite{li2026self}, validate summaries~\cite{chen2026slipstream},
+structure eviction~\cite{semenov2026compaction}, keep discarded content addressable~\cite{dang2026addressable} or
+lossless~\cite{ehrlich2026lcm}, or save cost~\cite{nguyen2026cliffcompaction,cim2026parallel,xu2026tokenpilot,song2026cache,lumer2026break,khailo2026keeping}.
+Empirical studies measure what compaction
+loses~\cite{liu2026context,wang2026lost,chen2026governance,saha2026delivery,min2026reliable,mohammadi2026working,mehrotra2026dude}.
+Compaction theory~\cite{tirmazi2026context} bounds a single compaction and leaves repeated compaction open.
+
+Denning's working-set model relates page demand to available
+memory~\cite{denning1968working,denning1970virtual,denning1980working}. In our setting compaction
+itself creates the next demand by removing a file. Even when the files fit in the window, the
+trigger can prevent the model from ever using them together.
+
+Following MemGPT~\cite{packer2023memgpt}, Pichay~\cite{mason2026missing} explains eviction and
+refetching in paged contexts. Other systems learn paging policies~\cite{chen2026neural}.
+ClawVM~\cite{rafique2026clawvm} rules out faults when the required content fits at minimum fidelity.
+We distinguish an eviction the script can recover from (Lemma~\ref{lem:feasibility}, case (3))
+from an eviction that prevents completion. The comparison includes space for records of finished work.
+We used release-specific measurements to register predictions before testing unseen file counts
+and sizes (\S\ref{sec:onset}).
+
+\paragraph{Livelock and metastability in systems.}
+Receive livelock~\cite{mogul1997eliminating}, the domino effect of uncoordinated
+checkpoints~\cite{randell1975system,elnozahy2002survey}, and metastable
+failures~\cite{bronson2021metastable,huang2022metastable,isaacs2025analyzing,majumdar2026learning} all involve a mechanism that sustains the failure it was meant to manage. In pi and Codex we trace the difference between fresh and resumed sessions to the size of
+the summary that replaces the task message.

@@ -414,8 +414,85 @@
 </table>
 </div>
 
+
+<h3 class="sec">r477 时窗快照（09:00 · A 今日 5/5 满不新收 · B +3 → 1028 · 作者网 +5 → 1554 · 发信 +1 → 411 · 回信 0 新 · 每日译介 +1）</h3>
+<div class="card">
+<table class="lines">
+<tr><th>项</th><th>详情</th></tr>
+<tr><td><b>A 轨</b></td><td>今日 5/5 已满（r473 一次收满）⇒ 0 新收；<code>SEEN.md</code> / <code>papers.jsonl</code>（532）不变。</td></tr>
+<tr><td><b>B 轨三源 / PDF</b></td><td>OpenAlex 3/3 <code>200</code>（#1026 1028 / #1027 12345 / #1028 3143）；Crossref 3/3 <code>200</code>（631 / 7995 / 1585）；Semantic Scholar 3/3 <code>200</code>（842 / 4213 / 2932）；PDF #1028 Princeton <code>200</code> 158,779 B / 9 页 / 8,447 词；#1026 ACM <code>403</code>、#1027 IEEE closed（PDF 未取，摘要据 OpenAlex）；条目级查重 0。</td></tr>
+<tr><td><b>发信 / 回信</b></td><td>发信 +1 → <b>411</b>（今日 2/36；<b>#413 Xin Xu</b> <code>xuxin@cmu.edu</code>，#2612.29384v1 一作，中文 188 汉字，<code>SENT OK 09:10:17</code>，先核 xianlun 中文版 200 + DO_NOT_EMAIL 0 命中）。回信：IMAP 只读 INBOX <b>118</b>（无增）⇒ 0 新；实质 <b>22 封/21 人 ≈5.35%</b> + 婉拒 4 = <b>26 封/24 人 ≈6.33%</b>（26/411）；退信 27、无应答 32、未到期 325。</td></tr>
+<tr><td><b>作者网</b></td><td>+5 → <b>1554</b>（X 252 不变）：#1550 E. G. Coffman（A 级 <code>coffman@cs.columbia.edu</code>）· #1551 M. J. Elphick（只建档）· #1552 Arie Shoshani（只建档）· #1553 Tadao Murata（A 级 <code>murata@uic.edu</code>）· #1554 Moses S. Charikar（只建档；PDF 2002 地址不用于联系）。</td></tr>
+<tr><td><b>每日译介</b></td><td>+1：<code>2612.29384v1</code>（LLM 智能体工具框架中的自致活锁；45 页；MD5 <code>19ae48019a790ee138432f0a35cab964</code> 本地/服务器/线上一致，733,958 B；含中文问题旁注；解锁 #413 发信前置）；补 <code>2612.27703v1</code> reply 中文旁注。</td></tr>
+</table>
+</div>
+
+<h3 class="sec">B 轨 · 经典论文（r477 +3 → 1028 · #1026–#1028）</h3>
+
+<div class="card">
+  <h2><span class="tag b">B</span> 1026. System Deadlocks（Coffman 等 · 死锁问题综述与处理）</h2>
+  <table class="kv">
+    <tr><th>作者/机构</th><td>E. G. Coffman · M. J. Elphick · A. Shoshani（论文时 Pennsylvania State University / University of Newcastle upon Tyne / System Development Corporation）</td></tr>
+    <tr><th>年份 / 出处</th><td>1971 · ACM Computing Surveys 3(2):67–78，DOI <code>10.1145/356586.356588</code></td></tr>
+    <tr><th>被引数</th><td>OpenAlex <b>1028</b> / Crossref <b>631</b> / Semantic Scholar <b>842</b>（查询日 2026-12-20；禁跨源比较）</td></tr>
+    <tr><th>一句话贡献</th><td>面向大型多道程序设计系统中的死锁（deadlock / deadly-embrace）问题，从理论与工程实践两方面综述已有处理工作。</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>harness（主）</b> 活性 / 死锁 vs 活锁分类与护栏设计；<b>designflow（主）</b> 失败分类与可验证判据；<b>storage / zhulong（次）</b>。</td></tr>
+    <tr><th>核验</th><td>PDF 未取（ACM <code>403</code>，摘要据 OpenAlex）；条目级查重 0</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2><span class="tag b">B</span> 1027. Petri Nets: Properties, Analysis and Applications（Murata · Petri 网性质、分析与应用综述）</h2>
+  <table class="kv">
+    <tr><th>作者/机构</th><td>Tadao Murata（University of Illinois at Chicago，Dept. of EECS）</td></tr>
+    <tr><th>年份 / 出处</th><td>1989 · Proceedings of the IEEE 77(4):541–580，DOI <code>10.1109/5.24143</code></td></tr>
+    <tr><th>被引数</th><td>OpenAlex <b>12345</b> / Crossref <b>7995</b> / Semantic Scholar <b>4213</b>（查询日 2026-12-20；禁跨源比较）</td></tr>
+    <tr><th>一句话贡献</th><td>综述 Petri 网历史与应用、建模示例、行为与结构性质、三类分析方法、子类（尤其 marked graphs）、随机网与高层网、可达性判据。</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>harness（主）</b> 用 Petri 网/状态转换形式化循环并查活性/有界性；<b>designflow（主）</b> 可执行判据与模型化造题；<b>zhulong / pretrain（次）</b>。</td></tr>
+    <tr><th>核验</th><td>PDF 未取（IEEE closed，摘要据 OpenAlex）；条目级查重 0</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2><span class="tag b">B</span> 1028. Similarity Estimation Techniques from Rounding Algorithms（Charikar · 随机超平面 LSH / SimHash）</h2>
+  <table class="kv">
+    <tr><th>作者/机构</th><td>Moses S. Charikar（Princeton University，Dept. of Computer Science）</td></tr>
+    <tr><th>年份 / 出处</th><td>2002 · STOC '02 pp.380–388，DOI <code>10.1145/509907.509965</code></td></tr>
+    <tr><th>被引数</th><td>OpenAlex <b>3143</b> / Crossref <b>1585</b> / Semantic Scholar <b>2932</b>（查询日 2026-12-20；禁跨源比较）</td></tr>
+    <tr><th>一句话贡献</th><td>把 LP/SDP 舍入算法视为局部敏感哈希（LSH）；对向量用随机超平面（cosine）哈希，t 个 bit 拼成 t 位指纹（后世常称 SimHash），用汉明距离估计相似度；并给出集合相似度与 EMD 等构造。</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>data（主）</b> 语料/去重近重复指纹；<b>designflow（主）</b> 评测集/case_id 近似去重与泄漏检测；<b>zhulong / harness / vision（次）</b>。</td></tr>
+    <tr><th>核验</th><td>PDF Princeton <code>200</code> / 158,779 B / 9 页 / 8,447 词；条目级查重 0</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">对各线的可执行建议（6 线 · r477 增量 · B 轨 #1026–#1028）</h3>
+<div class="card">
+<table class="lines">
+<tr><th>线</th><th>可执行建议（r477）</th></tr>
+<tr><td><b>pretrain</b></td><td>① 训练/评测流程可用 Petri 网/状态机建模并验活性与有界性（#1027）；② 故障分类显式区分 deadlock/livelock/starvation（#1026）；③ 语料去重用 SimHash t 位指纹 + 汉明阈值 + FP/FN 抽检（#1028）。</td></tr>
+<tr><td><b>posttrain</b></td><td>① 后训练流程中的重读/重试循环用活性/有界性论证约束预算（#1027）；② 评测/语料 near-duplicate 去重报告 t/阈值/PR（#1028）；③ 失败分类与最小复现环登记（#1026）。</td></tr>
+<tr><td><b>vision</b></td><td>① 图像/特征近似检索用随机超平面 LSH 指纹（#1028）；② 多模态评测集近似重复/泄漏检测用 SimHash + 精确复核；③ 视觉管线重试/循环状态机检查（#1027）。</td></tr>
+<tr><td><b>harness</b></td><td>① 用 Petri 网/状态转换建模压缩-重读-重试循环，查活性与有界性，护栏不得重置预算边（#1027）；② 失败分类显式 deadlock/livelock/starvation（#1026）；③ 评测集近似去重/污染检测用 SimHash + 精确复核（#1028）。</td></tr>
+<tr><td><b>data</b></td><td>① 语料/评测集 near-duplicate 去重：SimHash t 位指纹 + 汉明阈值 + FP/FN 抽检 + PR 曲线（#1028）；② 与精确哈希（SHA-256）分级使用；③ 数据管线故障分类与资源等待图（#1026）。</td></tr>
+<tr><td><b>zhulong</b></td><td>① 成本/消融设计的状态空间与活性论证（#1027）；② 多轮评测候选池近似去重报 t/汉明阈值（#1028）；③ 消融失败模式登记 deadlock/livelock/starvation（#1026）。</td></tr>
+<tr><td><b>designflow</b></td><td>① 评测流程 Petri 网建模检查可达性/有界性（#1027）；② case_id 近似去重与泄漏检测用 SimHash + 精确复核（#1028）；③ 失败分类表区分 deadlock/livelock/starvation 并给出最小复现环（#1026）。</td></tr>
+</table>
+</div>
+
+<h3 class="sec">附 · 本轮检索与核验（r477 · 09:00 时窗）</h3>
+<div class="card">
+<table class="lines">
+<tr><th>项</th><th>详情</th></tr>
+<tr><td><b>A 轨</b></td><td>今日 5/5 已满（r473 一次收满）⇒ 0 新收；<code>SEEN.md</code> / <code>papers.jsonl</code>（532）不变。</td></tr>
+<tr><td><b>B 轨三源 / PDF</b></td><td>OpenAlex 3/3 <code>200</code>（1028 / 12345 / 3143）；Crossref 3/3 <code>200</code>（631 / 7995 / 1585）；Semantic Scholar 3/3 <code>200</code>（842 / 4213 / 2932）；PDF #1028 Princeton <code>200</code> 158,779 B / 9 页 / 8,447 词；#1026/#1027 PDF 未取；条目级查重 0。</td></tr>
+<tr><td><b>发信 / 回信</b></td><td>发信 +1 → <b>411</b>（今日 2/36；#413 Xin Xu，<code>SENT OK 09:10:17</code>）。回信：IMAP INBOX 118（无增）⇒ 0 新；实质 22 封/21 人 ≈5.35% + 婉拒 4 = 26 封/24 人 ≈6.33%（26/411）。</td></tr>
+<tr><td><b>作者网</b></td><td>+5 → <b>1554</b>（X 252 不变）：E. G. Coffman（A 级 <code>coffman@cs.columbia.edu</code>）· M. J. Elphick · Arie Shoshani · Tadao Murata（A 级 <code>murata@uic.edu</code>）· Moses S. Charikar（只建档）。</td></tr>
+<tr><td><b>每日译介</b></td><td>+1：<code>2612.29384v1</code>（45 页，MD5 <code>19ae48019a790ee138432f0a35cab964</code> 三方一致，733,958 B；acmart acmsmall 原版式；<code>^!</code>=0 / Missing=0 / Overfull=0；含中文问题旁注；解锁 #413 发信前置）；补 <code>2612.27703v1</code> reply 旁注。</td></tr>
+</table>
+</div>
+
 <footer>
-  research 线 · 论文观察日报 · <b>2026-12-20</b>（r472 · 00:00 + r473 · 04:00〔05:00 补齐〕+ r474 · 06:00 + r475 · 07:00 + r476 · 08:00）｜ A 轨 5/5 · B 轨 +12 → 1025（#1014–#1025）· 作者网 1549（X 252）· 发信 410（今日 1/36）· 回信 +1 新（IMAP 118；实质 22 封/21 人 ≈5.37%）· 🆕 每日译介 1 篇：2612.26972v1（StatValidBench，11 页）｜ 生成时间：2026-12-20 08:0x CST ｜ 推荐 = 待读线索，非结论；所有数字为作者自报，未复现。
+  research 线 · 论文观察日报 · <b>2026-12-20</b>（r472 · 00:00 + r473 · 04:00〔05:00 补齐〕+ r474 · 06:00 + r475 · 07:00 + r476 · 08:00 + r477 · 09:00）｜ A 轨 5/5 · B 轨 +15 → 1028（#1014–#1028）· 作者网 1554（X 252）· 发信 411（今日 2/36）· 回信 0 新（IMAP 118；实质 22 封/21 人 ≈5.35%）· 🆕 每日译介 2 篇：2612.26972v1（11 页）+ 2612.29384v1（45 页）｜ 生成时间：2026-12-20 09:1x CST ｜ 推荐 = 待读线索，非结论；所有数字为作者自报，未复现。
 </footer>
 </div>
 </body>

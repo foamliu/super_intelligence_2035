@@ -14,13 +14,14 @@
 | 2026-12-19 | 1710.10903v1 | 图注意力网络（GAT） | arXiv 永久许可 | 10 | `e70f0648deec6dcab28cb9774f51106b` | https://xianlun.cn/abs/1710.10903v1 | 实质回信作者（Veličković）论文；含中文旁注（/pdf/1710.10903v1） |
 | 2026-12-19 | 2612.29125v1 | CuVerFlo：面向形式化验证 Rust CUDA 核函数生成的智能体化工具框架 | CC BY 4.0 | 9 | `c6bf164f126a6afea549d7744fa4eb9c` | https://xianlun.cn/abs/2612.29125v1 | 当日 A 轨 #4；首发；IEEEtran conference 原版式；`^!`/Missing 均 0；Overfull 2（≤6pt）；本地/服务器/线上 MD5 一致；含中文问题旁注（reply 待回信补） |
 | 2026-12-19 | 2611.27196v1 | EDAGoat：面向项目级 GPU 优化的 EDA 感知智能体 | arXiv 永久许可 | 9 | `22f120927d4414cd2c9c237c1979c974` | https://xianlun.cn/abs/2611.27196v1 | 实质回信作者（Chengxi Li）论文；首发；IEEEtran conference 原版式；`^!`/Missing/Overfull 均 0；本地/服务器/线上 MD5 一致；含中文问题+作者回复旁注 |
-| 2026-12-19 | 2612.27703v1 | 面向商品硬件小语言模型的工具框架工程：一种容量替代 | arXiv 永久许可 | 8 | `0f00839d13c92d620291decd57ff6e28` | https://xianlun.cn/abs/2612.27703v1 | 当日 A 轨 #2；首发；elsarticle 5p 原版式；`^!`/Missing/Overfull 均 0；本地/服务器/线上 MD5 一致；含中文问题旁注（reply 待回信补） |
+| 2026-12-19 | 2612.27703v1 | 面向商品硬件小语言模型的工具框架工程：一种容量替代 | arXiv 永久许可 | 8 | `0f00839d13c92d620291decd57ff6e28` | https://xianlun.cn/abs/2612.27703v1 | 当日 A 轨 #2；首发；elsarticle 5p 原版式；`^!`/Missing/Overfull 均 0；本地/服务器/线上 MD5 一致；含中文问题+作者回复旁注（r477 补 reply） |
 | 2026-12-19 | 2010.03768v2 | ALFWorld：对齐文本与具身环境以支持交互式学习 | arXiv 永久许可 | 18 | `50fb512b949f01afdaa035b4624523c0` | https://xianlun.cn/abs/2010.03768v2 | B 轨经典 #995；首发；ICLR 2021 article 原版式；`^!`=0 / Missing=0 / `??`=0；本地/服务器/线上 MD5 一致；含中文问题旁注（reply 待回信补）；解锁 #408 发信前置 |
 
 | 2026-12-19 | 2612.17174v1 | MM-SkillBench 与 MM-SkillRouter：面向智能体的多模态技能基准与路由 | arXiv 永久许可 | 8 | `a5921eb299d0567b5a371920ec50f8bb` | https://xianlun.cn/abs/2612.17174v1 | 补译 A 轨未译论文；首发；acmart sigconf 原版式；`^!`=0 / Missing=0 / `??`=0；本地/线上 MD5 一致；含中文问题旁注；解锁 #409 Tao Mei 发信前置 |
 | 2026-12-19 | 2612.26952v1 | 并非所有点积都相等：隐藏的 MMA 算术设计空间驱动跨架构 LLM 推理差异 | arXiv 永久许可 | 14 | `cb2222e9b9483b1bb5883cdcc88679bb` | https://xianlun.cn/abs/2612.26952v1 | 补译 A 轨未译论文；首发；IEEEtran conference 原版式；`^!`=0 / Missing=0 / Overfull=0 / `??`=0；本地/线上 MD5 一致（969,435 B）；含中文问题旁注；解锁 #410 Jeongwoo Park 发信前置 |
 | 2026-12-19 | 2309.15217v1 | RAGAS：检索增强生成的自动化评估 | CC BY 4.0 | 7 | `677d565cad78d02ed80e3fe63146ca5c` | https://xianlun.cn/abs/2309.15217v1 | B 轨经典 #1005（RAG 评估）；首发；EMNLP2023/ACL article 原版式；`^!`=0 / Missing=0 / Overfull=0 / `??`=0；本地/线上 MD5 一致（271,923 B）；含中文问题旁注（reply 待回信补）；解锁 #411 Shahul Es 发信前置 |
 | 2026-12-20 | 2612.26972v1 | StatValidBench：评估数据分析智能体的统计结论支持度 | arXiv 永久许可 | 11 | `ccfcb57611545ed51e52f3f9c79bbb74` | https://xianlun.cn/abs/2612.26972v1 | 补译 A 轨未译论文；首发；AAAI-2027 原版式；`^!`=0 / Missing=0 / Overfull=0 / `??`=0；本地/服务器/线上 MD5 一致（594,982 B）；含中文问题旁注；解锁 #412 Liang You 发信前置 |
+| 2026-12-20 | 2612.29384v1 | LLM 智能体工具框架中的自致活锁 | arXiv 永久许可 | 45 | `19ae48019a790ee138432f0a35cab964` | https://xianlun.cn/abs/2612.29384v1 | 补译 A 轨未译论文；首发；acmart acmsmall 原版式；`^!`=0 / Missing=0 / Overfull=0；本地/服务器/线上 MD5 一致（733,958 B）；含中文问题旁注；解锁 #413 Xin Xu 发信前置 |
 
 ## 站点事实（2026-12-09 实测）
 
