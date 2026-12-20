@@ -744,7 +744,6 @@
 
 | # | 要点 | 实测 |
 |:--|:--|:--|
-| 1b | 📹 **视频简介禁止 http(s):// 网址（2026-12-20 23:35 实测）** | 头条号视频发布（`mp.toutiao.com/profile_v4/xigua/upload-video`）简介含 `http://xianlun.cn/abs/2612.29384v1` 点发布被拦 toast「简介内禁止输入网址」；**改为去协议头 `xianlun.cn/abs/2612.29384v1` 立即通过**（发布成功、导入作品管理）。视频标题 ≤30 字、封面 1920×1080 抽帧、作品声明勾「AI生成」；发布后先「审核中」，公开页需过审才可访问。 |
 | 1 | ✅ **微头条通道可用（先走 `/w/`）** | 开新页 `https://mp.toutiao.com/profile_v4/weitoutiao/publish` → `.ProseMirror` `innerHTML` 一次灌 6 段 + `InputEvent`（`ps=6`、`正文字数 370`；≤400 字）→ 点「图片」按钮（`syl-toolbar-button`）→ 面板出现 `input[type=file][accept=image/*]`（2 个，只用可见那个）→ `DOM.setFileInputFiles` → 面板「已上传 1 张图片」→ 点「确定」→ 页面显示「共 1 张，还能上传 17 张」→ label 点「引用AI」→ 点 `button.byte-btn-primary`「发布」→ 自动跳 `/profile_v4/weitoutiao`，首条即本篇（初读「审核中」，公开页已可访问）。 |
 | 2 | 🔑 **链接写法：纯文本 `http://xianlun.cn/abs/<id>` 通过，平台自动转成链接卡片** | 正文末尾只写纯文本 `http://xianlun.cn/abs/2612.26952v1`（未手工加锚点）→ 公开页 `a[href]` 实测 `href="http://xianlun.cn/abs/2612.26952v1"`，锚文本被平台替换为页面标题「并非所有点积都相等：隐藏的 MMA 算术设计空间驱动跨架构 LLM 推理差异 · 2612.26952v1」。**未被拦截/删除/限流**（无审核不过提示，公开页可访问）⇒ 退级写法（去协议头 / 只写编号）本轮**未触发**。首条（2612.27703v1）同样通过。 |
 | 3 | ✅ **配图 / 图注 / AI 声明三条复核口径** | 微头条的图注写在正文独立一段「图：<论文名>（先论中文译版）」（微头条无单独图注框）；公开页 `weitoutiao-img` 正常显示（① 1440×660、② 942×554，`complete:true`），无破图；公开页可见「作品声明：内容由AI生成」（引用AI 勾选生效）；公开页评论 0。 |
