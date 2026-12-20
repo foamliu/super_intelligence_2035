@@ -147,8 +147,9 @@
   },
   "running": {},
   "sft_training": {
-    "magicoder_50k": "step 2400/3125 (76.8%, epoch 2/2), 16.0s/step, ETA ~3h ~11:20 12-20, GPU4 PID 4077261",
-    "metamath_magicoder_100k": "step 1250/3125 (40%, epoch 1/1), 13.4s/step, ETA ~7h ~15:20 12-20, GPU5 PID 326057"
+    "magicoder_50k": "DONE 12-20 11:32; L2 gsm8k eval running PID 944478 (~76min, ETA ~13:10)",
+    "metamath_magicoder_100k": "step 2425/3125 (77.6%, epoch 1/1), 13.4s/step, ETA ~15:25 12-20, GPU5 PID 326057",
+    "dolly_metamath_50k": "step 225/1562 (14.4%, epoch 1/1), 9.1s/step, ETA ~16:15 12-20, GPU4 PID 986122"
   },
   "numinamath_30k_l2": {
     "gsm8k": 0.22,
