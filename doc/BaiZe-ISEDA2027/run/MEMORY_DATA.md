@@ -1,5 +1,7 @@
 # MEMORY_DATA.md — BaiZe 正式训练数据准备 · 运行时状态
 
+> ✅ **第1150轮 · 12-20 用户令「放行实验 A/B/C」全量闭环（11:00 完成）**：B 全 9 点 + C 全 5 对全数落盘，报告 `run/data/ckpt_analysis_experiments_20261220.md` 已更新为全量版。**结果**：① **B α 演化(9 点)**=α 均值 6.389(2000,近随机)→3.502(10000,迅速结构化)→4.0-4.4(50k-540k 平台)，最大变化在**前 10k 步**（attn 11.9→3.4、mlp 6.0→3.5），之后 attn 钉 2.9-3.0/mamba 4.0-4.5/mlp 4.0-4.8，**无 α<2 恶化=无过拟合迹象**；② **C 差异轨迹(5 对)**=base→latest rel_delta 1.95/cosine 0.034(EXTREME, 538k 步全量重写)，相邻 100k 窗 rel_delta 0.966→0.836 递减、cosine 0.489→0.624 递增=**收敛未冻结**；③ **吞吐红线 ⚠️ 触发一次并处置**：4 线程背靠背跑在 10:46 出现 8.72/8.29/8.38 **三连 >8.0s**（B 点 4.4GB safetensors 读抢 NFS I/O），**按令立即 pkill + 降线程 4→2**，其后 7.7-7.95s 仅孤立 8.01/8.06、**无三连**=达标。④ **修复 1148 遗留分类 bug**：`down_proj`(MLP) 在 2000/540000/2000→540000 三份 JSON 被误标 mamba，已重标注并重算 by_class（数值本身正确）。原始 JSON 全落 `run/data/ckpt_exp*`。**设 WAITING:0**（实验全部完成，无阻塞）。
+
 > ✅ **第1149轮 · 12-20 用户令「放行实验 A/B/C」补齐 B 全 9 点 + C 全轨迹（10:23 后台启动）**：1148 只跑了 B 2 点(2000/540000)+C 1 对(2000→540000)，**未覆盖用户令完整范围**（B 9 点 + C base→latest+中间对）。本轮启动**后台补齐**（`setsid ckpt_expBC_full_launcher.sh` → `/tmp/baize_ckpt_expBC_full.log`）：**B 补 7 点**（10000/50000/100000/200000/300000/400000/500000）+ **C 补 4 相邻对**（100k→200k、200k→300k、300k→400k、400k→500k），脚本 resumable。全程 `nice -n19` + `ionice -c3` + `CUDA_VISIBLE_DEVICES=""` + `OMP_NUM_THREADS=4` 纯 CPU。**吞吐对照**：启动前 7.72–8.03s（8.03 为 546000 ckpt save 窗口残留）→ 实验中 7.73–7.77s（TFLOP 933–938）**未劣化**。546000 distcp 已落盘（10:21），下一 save 548000≈14:40，本任务(~40min)错峰无冲突。**设 WAITING:1**（后台任务 running，预计 ~11:05 完成，下轮合并全量结果更新报告+JSON 后设 0）。
 
 > ✅ **第1148轮 · 12-20 用户令「放行 ckpt 分析实验 A/B/C」已执行闭环（10:14）**：产出 `run/data/ckpt_analysis_experiments_20261220.md` + `ckpt_expA_structure.json` / `ckpt_expB_alpha/{2000,540000}.json` / `ckpt_expC_delta/2000_to_540000.json` / `ckpt_expBC_summary.json`。**结果**：① **A 结构**=2.2203B 参数/323 张量/56 层(24 mamba+4 attn+28 mlp)全 BF16，header 读 0.2-0.5s；② **B α 谱(WeightWatcher 0.7.7)**=α 均值 **6.39(iter2000)→4.24(iter540000)**，attention 11.9→2.9 塌缩、mlp 6.0→4.6、mamba 稳定 5.0→4.3，std 4.7→1.4 收敛（横向自比，α<2 全是 head_dim=128 小矩阵 attn 层=拟合不稳非过拟合，mamba2 α 无公开基线）；③ **C 差异(modeldelta 口径)**=base→latest **rel_delta 1.95/cosine 0.034=EXTREME**，改动 mlp(2.16)>mamba(1.98)>attention(1.26)>embedding(1.11)；④ **吞吐红线 ✅** step time before 7.78-8.18s → after 7.65-7.79s **未劣化**。工具 venv `/tmp/baize_ckpt_venv`（system-site-packages+weightwatcher，未动共享 py310）。**下一步待放行**：B 补 7 点(50000~500000)出 α 演化曲线 + C 改相邻对定位涌现时间窗。**设 WAITING:0**。
@@ -87,7 +89,7 @@
 
 > 🔴 **用户令 · 2026-12-16 08:2x（最高优先）· 本机 ops 中继：若不在 → 拉起来**（详见 `BAIZE_DATA_TASK.md` 顶部）：`pgrep -af baize_ops_relay.sh` 看 `.12` 本机 relay 在不在；不在则 `setsid bash doc/BaiZe-ISEDA2027/run/baize_ops_relay.sh > /tmp/baize_ops_relay.log 2>&1 < /dev/null &` 拉起（⚠️ 同机只留一个实例，先 `pgrep -af relay` 看别的线是否已起；`STATE` 写死 `.last_run_id.17` 起前先 cat；`.12` 历史另有变体脚本 ops-relay[12]）；已在则确认健康。记录到本 MEMORY 顶部 + daily。**背景**：relay 自 12-12 01:44 RUN 366 后 4 天无回执。
 
-WAITING: 1
+WAITING: 0
 
 > 📦 第850~851轮例行巡检原文已归档 `daily-memories-data/2026-12-19.md`（状态均无变化：S2 ckpt 534000 next 536k · relay v2 PID 693857 ppid=1 健康 · 1-bit UD-IQ1_S 217G 完好 · inbox Dec12 未变 · S3 分词暂停 · disk 40/81/90）。
 
