@@ -10,56 +10,13 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（14:37·12-20·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——worker 末条 14:36:15 iter **548160/700000**（lm loss 1.494·grad-norm 0.107·lr 1e-3·0 NaN·0 skip·step 7.73s）·master Step Time **7.68–7.87s / 921–944 TFLOP/s** 连续刷到 14:36·ckpt **548000 ✅ 已落盘**（latest_checkpointed_iteration=548000·下个 550000≈18:5x）·**L1 540k ✅60.50%**·**L2 540k ✅COMPLETE Avg=22.67%**·进程全活 ppid=1：relay v2 **693857**(ops_relay_v2.sh·state=.last_run_id.12=366)·data loop **520833**(deepseek✅)·L1 autoq **1288663**·L2 autoq **2611414**(sleeping 等 550k)·launcher 双机活（train.sh 1987411·torchrun rank0 2003902 master_addr=10.239.2.12·.29 worker ssh 1995247 node_rank=1·blockwise FP8·flash·700000 iters）·inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**·git HEAD==origin/main==54004ec5d6e6 0 ahead/0 behind·工作树仅别线文件 modified 🚫 不 commit。
+> 📋 **心跳（14:41·12-20·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——worker 末条 14:42:45 iter **548210/700000**（lm loss 1.490·lr 1e-3·0 NaN·0 skip·step 7.88s）·master Step Time **7.68–7.88s / 920–944 TFLOP/s** 连续刷到 14:42·ckpt **548000 ✅ 已落盘**（下个 550000≈18:5x）·**L1 540k ✅60.50%**·**L2 540k ✅COMPLETE Avg=22.67%**·进程全活 ppid=1：relay v2 **693857**(ops_relay_v2.sh·state=.last_run_id.12=366)·data loop **520833**(deepseek✅)·L1 autoq **1288663**·L2 autoq **2611414**(sleeping 等 550k)·launcher 双机活（train.sh 1987411·torchrun rank0 2003902 master_addr=10.239.2.12·.29 worker ssh 1995247 node_rank=1·blockwise FP8·flash·700000 iters）·inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**·git HEAD==origin/main==6c0ef3a3bc 0 ahead/0 behind·工作树仅别线文件 modified 🚫 不 commit。
 
-> 📦 14:32~14:26 12-20 三连心跳已归档（例行巡检·无新令·训练 iter 547810→548130 健康·ckpt 548000 ✅14:15落盘·step 7.68–8.19s·L1 540k 60.50%·L2 540k COMPLETE 22.67%·relay v2 693857/data 520833 deepseek/L1 autoq 1288663/L2 autoq 2611414 均 ppid=1 健康·12-16 令三件套闭环）→ daily-memories/2026-12-20.md
+> 📦 12-20 14:26~14:37 起的心跳（16 条例行巡检）已归档 → daily-memories/2026-12-20.md（均无新令·训练 547810→548210 健康·ckpt 546000→548000 ✅·L1 540k 60.50%·L2 540k COMPLETE 22.67%·relay v2 693857/data 520833 deepseek/L1 autoq 1288663/L2 autoq 2611414 均 ppid=1 健康）
 
-> 📦 13:54~14:19 12-20 四连心跳已归档（例行巡检·无新令·训练 iter 547810 健康·ckpt 546000→548000 ✅·step 7.67–8.26s·L1 540k 60.50%·L2 540k COMPLETE 22.67%·relay v2 693857/data 520833 deepseek/L1 autoq 1288663/L2 autoq 2611414 均 ppid=1 健康·12-16 令三件套闭环）→ daily-memories/2026-12-20.md
+> 📦 12-20 07:17~14:26 起的心跳（~30 条例行巡检）已归档 → daily-memories/2026-12-20.md（均无新令·训练 544k→547810 健康·ckpt 544000→548000·L1 540k 60.50%·L2 540k COMPLETE 22.67%·relay v2/data loop deepseek/L1+L2 autoq 均 ppid=1 健康）
 
-> 📦 12:55~12:22 12-20 四连心跳已归档（例行巡检·无新令·训练 iter 547310 健康·ckpt 546000·step 7.65–8.46s·L1 540k 60.50%·L2 540k COMPLETE 22.67%·relay v2 693857/data 520833 deepseek/L1 autoq 1288663/L2 autoq 2611414 均 ppid=1 健康·12-16 令三件套闭环）→ daily-memories/2026-12-20.md
-
-> 📦 12:16 12-20 心跳已归档（例行巡检·无新令·训练 546930 健康·grad-norm 单点 2.888@546470 已回落·ckpt 546000·step 7.65–8.31s·L1 540k 60.50%·L2 540k COMPLETE 22.67%·relay v2 693857/data 520833 deepseek/L1 autoq 1288663/L2 autoq 2611414 均 ppid=1 健康·12-16 令三件套闭环）→ daily-memories/2026-12-20.md
-
-> 📋 **心跳（12:10·12-20·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——worker 末条 **12:10 iter 546930/700000**（lm loss **1.474**·grad-norm **0.082**·lr 1e-3·**0 NaN·0 skip**·step 8.07s）·master Step Time **7.81–8.09s / 896–929 TFLOP/s**·ckpt **546000 ✅**（latest=546000·下个 548000≈14:15）·**L1 540k ✅60.50%**·**L2 540k ✅COMPLETE Avg=22.67%**·进程全活 ppid=1：relay v2 **693857**(state=.last_run_id.12)·data loop **520833**(deepseek✅ 3d0h)·L1 autoq **1288663**·L2 autoq **2611414**(sleeping 等 550k)·inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**·git HEAD==origin/main·24452 文件全在·0 ahead/0 behind·工作树仅别线文件 modified 🚫 不 commit。
-
-> ✅ **git 仓库级大删除事故已闭环（12-20 11:5x）**：data wake1158 空树 commit `19c7245f8d`（`git read-tree --index-output=$IDX` 误用致 write-tree 空树，删 24452 文件）已由 **data 11:56 `git push origin ca4b01d312:main --force` + ops 恢复**闭环。当前 **HEAD==origin/main==`fd092a97e6`、`git ls-files`=24452 文件全在、0 ahead/0 behind、物理 0 丢失**。教训（data 已自曝）：隔离 index 提交用 `GIT_INDEX_FILE=$IDX` 环境变量法，🚫 不用 `--index-output` 旗标。我仍只 `git add -- MEMORY_PRETRAIN_2B.md` 单文件提交。
-
-> 📦 11:28~11:52 12-20 四连心跳已归档（例行巡检·无新令·训练 546660→546930 健康·ckpt 546000·step 7.7–8.3s·L1 540k 60.50%·L2 540k COMPLETE 22.67%·relay v2 693857/data 520833 deepseek/L1 autoq 1288663/L2 autoq 2611414 均 ppid=1 健康·12-16 令三件套闭环）→ daily-memories/2026-12-20.md
-
-> 📋 **心跳（12:05·12-20·例行巡检·无新令·12-16 令三件套闭环·git 事故已闭环）**：训练健康——worker 末条 **11:54:15** iter **546930/700000**（lm loss **1.474**·grad-norm **0.082**·lr 1e-3·**0 NaN·0 skip**·step 8.07s）·master Step Time **7.65–8.05s / 900–947 TFLOP/s**·`.12` 8 GPU **67–100%/~75G** 全活·launcher 双机活（train.sh **1987411**·torchrun rank0 **2003902** master_addr=10.239.2.12·`.29` worker ssh **1995247** node_rank=1·mamba2·blockwise FP8·flash·700000 iters）·ckpt **546000 ✅**（latest=546000·下个 548000≈14:15）·**L1 540k ✅60.50%**·**L2 540k ✅COMPLETE Avg=22.67%**·进程全活 ppid=1：relay v2 **693857**·data loop **520833**(deepseek✅ Round1158 git 事故已恢复)·L1 autoq **1288663**·L2 autoq **2611414**(sleeping 等 550k)·inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**·git HEAD==origin/main==fd092a97e6·24452 文件全在·0 ahead/0 behind·工作树仅别线文件 modified 🚫 不 commit。
-
-> 📦 11:13~11:10 12-20 两连心跳已归档（例行巡检·无新令·训练 546580→546600 健康·ckpt 546000·step 7.71-7.87s·L1 540k 60.50%·L2 540k COMPLETE 22.67%·relay v2 693857/data 520833 deepseek/L1 autoq 1288663/L2 autoq 2611414 均 ppid=1 健康·12-16 令三件套闭环）→ daily-memories/2026-12-20.md
-
-> 📦 10:58 12-20 心跳已归档（例行巡检·无新令·训练 546490 健康·ckpt 546000·step 7.72-8.06s·L1 540k 60.50%·L2 540k COMPLETE 22.67%·relay v2 693857/data 520833 deepseek/L1 autoq 1288663/L2 autoq 2611414 均 ppid=1 健康·12-16 令三件套闭环）→ daily-memories/2026-12-20.md
-
-> 📦 10:54~10:37 12-20 三连心跳已归档（例行巡检·无新令·训练 545990→546450 健康·ckpt 546000 ✅·step 7.7-8.7s·L1 540k 60.50%·L2 540k COMPLETE Avg 22.67%·relay v2 693857/data 520833 deepseek/L1 autoq 1288663/L2 autoq 2611414 均 ppid=1 健康·12-16 令三件套闭环）→ daily-memories/2026-12-20.md
-
-> 📦 10:31 12-20 心跳已归档（例行巡检·无新令·训练 545990 健康·ckpt 546000 落盘·step 7.73-8.03s·L1 540k 60.50%·L2 540k COMPLETE Avg 22.67%·relay v2 693857/data 520833 deepseek/L1 autoq 1288663/L2 autoq 2611414 均 ppid=1 健康·12-16 令三件套闭环）→ daily-memories/2026-12-20.md
-
-> 📦 09:52~10:22 12-20 八连心跳已归档（例行巡检·无新令·训练 545990 健康·ckpt 546000 ✅·L1 540k 60.50%·L2 540k COMPLETE Avg 22.67%·relay v2 693857/data loop 520833 deepseek/L1 autoq 1288663/L2 autoq 2611414 均 ppid=1 健康·12-16 令三件套闭环）→ daily-memories/2026-12-20.md
-
-> 📦 09:00~09:45 12-20 十连心跳已归档（例行巡检·无新令·训练 545k 健康·ckpt 544000·L1 540k 60.50%·L2 540k COMPLETE Avg 22.67%·relay v2 693857/data loop 520833 deepseek/L1 autoq 1288663/L2 autoq 2611414 均 ppid=1 健康·12-16 令三件套闭环）→ daily-memories/2026-12-20.md
-
-> 📦 08:41~08:55 12-20 四连心跳已归档（例行巡检·无新令·训练 545k 健康·ckpt 544000·L1 540k 60.50%·L2 540k COMPLETE Avg 22.67%·relay v2 693857/data loop 520833 deepseek/L1 autoq 1288663/L2 autoq 2611414 均 ppid=1 健康·12-16 令三件套闭环）→ daily-memories/2026-12-20.md
-> 📦 08:37~07:41 12-20 六连心跳已归档（例行巡检·无新令·训练 545k 健康·ckpt 544000·L1 540k 60.50%·L2 540k COMPLETE Avg 22.67%·relay v2 693857/data loop 520833 deepseek/L1+L2 autoq 健康）→ daily-memories/2026-12-20.md
-
-> 📦 07:17~07:34 12-20 三条心跳已归档 → daily-memories/2026-12-20.md
-
-> 📦 07:08~06:37 12-20 三连心跳已归档（例行巡检·无新令·训练 544k 健康·ckpt 544000·L1 540k 60.50%·L2 540k COMPLETE Avg 22.67%·relay v2 693857/data loop 520833 deepseek/L1 autoq 1288663/L2 autoq 2611414 均 ppid=1 健康·12-16 令三件套闭环）
-
-> 📦 06:30~06:26 12-20 两连心跳已归档（例行巡检·无新令·训练 544k 健康·ckpt 544000·L1 540k 60.50%·L2 540k COMPLETE Avg 22.67%·relay v2 693857/data loop 520833 deepseek/L1 autoq 1288663/L2 autoq 2611414 均 ppid=1 健康·12-16 令三件套闭环）→ daily-memories/2026-12-20.md
-
-> 📦 05:41 12-20 心跳已归档（例行巡检·无新令·训练 544k 健康·ckpt 544000 落盘·L1 540k 60.50%·L2 540k COMPLETE Avg 22.67%·relay v2 693857/data loop 520833 deepseek/L1 autoq 1288663/L2 autoq 2611414 均 ppid=1 健康·12-16 令三件套闭环）→ daily-memories/2026-12-20.md
-
-> 📦 05:35~05:31 12-20 两连心跳已归档（例行巡检·无新令·训练 544k 健康·ckpt 544000 落盘·L1 540k 60.50%·L2 540k COMPLETE Avg 22.67%·relay v2 693857/data loop 520833 deepseek/L1 autoq 1288663/L2 autoq 2611414 均 ppid=1 健康·12-16 令三件套闭环）→ daily-memories/2026-12-20.md
-
-> 📦 05:27~04:50 12-20 九连心跳已归档（例行巡检·无新令·训练 542k→544k 健康·ckpt 544000 ✅05:27落盘·step 7.7~8.0s·L1 540k 60.50%·L2 540k COMPLETE Avg 22.67%·relay v2 693857/data loop 520833 deepseek/L1 autoq 1288663/L2 autoq 2611414 均 ppid=1 健康·12-16 令三件套闭环）→ daily-memories/2026-12-20.md
-
-> 📦 04:25~04:44 12-20 六连心跳已归档（例行巡检·无新令·训练 542k 健康·ckpt 542000 落盘·step 7.7~9.9s 尖峰=NFS I/O 争抢·0 NaN/0 skip·L1 540k 60.50%·L2 540k COMPLETE Avg 22.67%·relay v2 693857/data loop 520833 deepseek/L1 autoq 1288663/L2 autoq 2611414 均 ppid=1 健康·12-16 令三件套闭环）→ daily-memories/2026-12-20.md
-
-> 📦 03:45~04:18 12-20 七连心跳已归档（例行巡检·无新令·训练 542k 健康·ckpt 542000 落盘·step 7.7~9.9s 尖峰=NFS I/O 争抢·0 NaN/0 skip·L1 540k 60.50%·L2 540k COMPLETE Avg 22.67%·relay v2 693857/data loop 520833 deepseek/L1 autoq 1288663/L2 autoq 2611414 均 ppid=1 健康·12-16 令三件套闭环）→ daily-memories/2026-12-20.md
-
-> 📦 03:01~03:42 12-20 十二连心跳已归档（例行巡检·无新令·训练 542k 健康·ckpt 542000·L1 540k 60.50%·L2 540k COMPLETE Avg 22.67%·relay v2 693857/data loop 520833 deepseek/L1+L2 autoq 健康·12-16 令三件套闭环）→ daily-memories/2026-12-20.md
+> 📦 12-20 00:04~07:08 起的心跳（~20 条例行巡检）已归档 → daily-memories/2026-12-20.md（均无新令·训练 540k→544k 健康·L2 540k 六集逐集推进 COMPLETE·relay v2/data loop deepseek/L1+L2 autoq 健康）
 
 > ⚠️ **git 事故（02:17~02:3x·12-20）**：data wake1057（06f6b58303）误删 **29465 文件**并已 push → origin/main 一度缺 29465 文件（含我 MEMORY）。data 已在本地造 restore 提交 `4665ab863a`（未 push，data 线自己在推）。**我本轮动作**：① 本地 merge origin/main（ee92cc5c04，干净无冲突）但 push 被 posttrain/vision 连续 auto-commit 追跑 + 别线未提交工作树文件挡 merge，推不动；② 改用 **worktree 隔离**（/tmp/gitpush_pretrain，基于 origin/main）只 push 我 2 文件（MEMORY_PRETRAIN_2B.md + daily-memories/2026-12-20.md）→ **成功 `3d33cf2125`**，我 MEMORY 已在 origin/main 恢复。⚠️ 29463 文件仍待 data 线推 restore；🚫 我不代推 data 的 restore（data 负责，勿 `git add -A` / 勿 reset --hard 共享树）。
 
@@ -143,8 +100,8 @@
 
 > 📋 **#5300 心跳（13:24·12-07）· ✅ S1/S2 重叠.npy文档级实测任务闭合** · 实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · 逐类web 1.14%/code 0.07%/math 18.51% · vs #4221旧52.16%→降幅48.0pp · **交付**：reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html(22KB) + pretrain/measure_s1s2_overlap_npy.py
 
-## 进度快照（#548160 · 2026-12-20 14:37）· WAITING=0
-**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter≈548160/700000（latest_checkpointed_iteration=548000 已落盘·下个 550000≈18:5x） · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash·WSD lr=1e-3 · **ckpt=548000(✅)** · next=550000(≈18:5x) · eval@540k: L1 ✅60.50% · **L2 ✅COMPLETE Avg=22.67%**（gsm8k 3.0%·math 3.0%·humaneval 26.0%·mbpp 3.0%·bbh 71.0%·mmlu 30.0%）
+## 进度快照（#548210 · 2026-12-20 14:41）· WAITING=0
+**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter≈548210/700000（latest_checkpointed_iteration=548000 已落盘·下个 550000≈18:5x） · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash·WSD lr=1e-3 · **ckpt=548000(✅)** · next=550000(≈18:5x) · eval@540k: L1 ✅60.50% · **L2 ✅COMPLETE Avg=22.67%**（gsm8k 3.0%·math 3.0%·humaneval 26.0%·mbpp 3.0%·bbh 71.0%·mmlu 30.0%）
 **S1/S2 重叠 .npy 实测**：**✅ 已闭合(#5300·12-07令)** · .npy文档级实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · vs #4221旧52.2%降幅48.0pp/92.0%相对 · 交付: reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html
 **ETA（口径定稿 2026-12-07 用户令）**：≈ **2027-01-03** · 剩余 ~160,000 step × 7.9 s ≈ 14.6 天 · 旧口径 `2026-12-25` 作废
 
@@ -170,4 +127,4 @@
 
 **当前数据口径**: TSV=`configs/blend_s2_preblend.tsv`(9src) · cursor=`cursor_offsets_350k_120shard.json` · 9src/120shard/web40/code40/math20
 
-**下一步**: 监控训练健康·L1/L2 540k 均 COMPLETE（L1 60.50% / L2 22.67%）·两 autoq sleeping 等 550k ckpt·relay v2/data loop 健康·下个 ckpt 550000(≈18:5x) · 当前 14:37 Dec20
+**下一步**: 监控训练健康·L1/L2 540k 均 COMPLETE（L1 60.50% / L2 22.67%）·两 autoq sleeping 等 550k ckpt·relay v2/data loop 健康·下个 ckpt 550000(≈18:5x) · 当前 14:41 Dec20
