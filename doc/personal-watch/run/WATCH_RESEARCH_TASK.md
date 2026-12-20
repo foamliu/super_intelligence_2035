@@ -187,6 +187,35 @@
 
 ## 🔧 运维指令区（OPERATOR NOTES）— 每次唤醒必须先读本区
 
+### 🟢 用户令 · 2026-12-20（🎬 **每天做 1 条论文视频 → 上传头条视频（简介带 xianlun 论文链接）**）· 用户直令 · 最高优先
+
+> **用户原话**：「1. 把 paper2video 总结成 skill 给到 research 2. 把这个视频给到 research 3. 安排 research 每天遵循 skill 转一个视频，上传头条视频，简介带上 xianlun 的论文链接 4. 视频长度 2–3min 即可 不必严格 120s」
+
+**① skill 已入仓**：`run/skills/paper2video/`（`SKILL.md` + `scripts/`（env_check / new_project / 01_tts / 02_make_midi / 03_assemble / 04_review / run_all）+ `web/` 公用引擎 + `examples/2612_26095/` 完整参考实现）。**开工前先读 `SKILL.md` 全文**（铁律 / 文案规范 / 时间轴机制 / 图元速查 / 自审判据 / 上传口径都在里面）。
+**② 参考成片已入库**：`research/video/out/2026-12-20_2612.26095.mp4`（119.8s · 1920×1080 · 30fps · 9.24MB）+ 口播稿 `research/video/scripts/2612.26095.md` + 台账 `research/video/out/MANIFEST.md` —— **照它的格式做**。
+
+**每天 1 条，按下面 6 步走（做完当轮做满，别留碎活）：**
+
+1. **选片（每天 1 篇）**：当日 A 轨 5 篇里挑 **最适合视频化** 的 1 篇（科普口径：大众看得懂 + 有反直觉结论/直观画面 + 可讲清）。**硬前置**：该论文的 xianlun 中文版必须已在站上 ——
+   `curl -s -o /dev/null -w "%{http_code}" http://xianlun.cn/abs/<arXiv>v1` == **200**。
+   不是 200 → **先按 `run/skills/xianlun-paper-translate-upload/SKILL.md` 译传**；当天来不及 → 从「近 7 天已译传但还没做过视频」的池子里挑 1 篇（在 `MANIFEST.md` 注明「顺延」）。
+2. **做视频（2–3 分钟，不必卡 120s）**：照 `run/skills/paper2video/SKILL.md`：
+   `new_project.py --dest research/video/projects/<YYYY-MM-DD>_<arXiv>` → 改 `spec.py`（文案）+ `web/scene1..5.js`（画面）→ `run_all.py --project <dir>`。
+   时长口径 **120–180s**（`spec.TARGET_MIN/MAX` 自动配平；别硬塞成 120s）。风格：深色底 + 双色语义 + 缓动动画 + 中文字幕 + 轻配乐（3b1b 风）。
+   🚫 不盗用论文原图（全自绘）；数字必须能追到论文原文（写进口播稿「复现/核验清单」）；示意图标「示意」；明标「论文解读 · 非官方 · 非结论」。
+3. **自审**：`out/review/review.md` 逐项过 SKILL §8（分辨率/时长 120–180s/无削波/无黑帧/字幕在画）。
+4. **上传头条视频**：走 `mp.toutiao.com` **视频发布**（用已登录账号的 Chrome CDP `127.0.0.1:9222`，先 `curl -s http://127.0.0.1:9222/json/version` 自检；🚫 cookie/口令零入库）。
+   - 标题 ≤30 字、钩子式、**不夸大**；封面抽成片 1 帧（🚫 水印/二维码/外链）；勾选「引用 AI」声明。
+   - **简介必须带 xianlun 论文链接**：`http://xianlun.cn/abs/<arXiv>`（纯文本）。被拦 → 降级 `xianlun.cn/abs/<arXiv>` → 仍拦 →「先论空间 xianlun.cn，论文编号 <arXiv>」；实测写进 `news/toutiao/STYLE.md`「先论引流实测」节。
+   - **入口不通 / 账号未登录 / 被限流** → 记 `BLOCKED: <原因>`，把「成片路径 + 标题 + 简介」填到 `MANIFEST.md` 的「待 news 代发」列 → 交 news 下一轮代发（同轮在 daily-memories 记一行）。
+5. **记账**：`research/video/out/<YYYY-MM-DD>_<arXiv>.mp4`（≤20MB 可 `git add -f` 入库；>20MB 只入 MANIFEST 外链）+ `MANIFEST.md` 增 1 行（日期/arXiv/时长/大小/MD5/头条链接/状态）+ `research/video/scripts/<arXiv>.md` + `research/daily/<date>.html` 与 `MEMORY_RESEARCH.md` 各 1 行。
+6. **节律与停止**：每天 **1 条**（建议在当日 **18:00 时窗**做，与日报同期）；**停 / 改频 / 改口径只认用户令**。
+   - 若本机（Linux 服务器）缺 node/Chrome 无法渲染 → 先跑 `env_check.py` 按提示装（`apt install nodejs npm chromium ffmpeg fluidsynth fluid-soundfont-gm fonts-noto-cjk`；`pip install pillow numpy mido edge-tts`；`cd web && npm i puppeteer-core`）；
+     实在装不了 → 只写 `spec.py` + `web/scene*.js` + 口播稿，把项目目录放进 `research/video/projects/`，在 `MANIFEST.md` 标「**待 supervisor 本机代渲**」（Windows 本机工具链已验证），**不空转**。
+   - edge-tts 需联网：服务器上必要时 `export HTTPS_PROXY=http://127.0.0.1:7897`。
+
+> 📌 体积提示：本任务书已 >40KB 红线 → 本线按 §5 自行把最老的已闭合块滚进 `WATCH_RESEARCH_TASK_ARCHIVE.md`（留 1 行指针）。
+
 ### 🟥 用户令 · 2026-12-19（唤醒 1h 一次 + 每日发信 ×3 + 拒绝名单 + 回信论文中文版 / 中文旁注） · 用户直令 · 最高优先
 
 > **六件事，逐条照做。**
