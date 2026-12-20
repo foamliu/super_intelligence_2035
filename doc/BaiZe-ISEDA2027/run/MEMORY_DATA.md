@@ -2,9 +2,9 @@
 
 WAITING: 0
 
-> ✅ **第1348轮 · 12-21 06:4x · 例行巡检（无新令）**：用户令「放行 ckpt 分析实验 A/B/C」持续全量闭环无遗留；data 0 后台 I/O（weightwatcher/modeldelta/ckptkit/ckpt_exp 精确 NONE）；吞吐红线 ✅ 绿（data 无本线争用）——pretrain 健康：iter≈555210→555240/700000、Step Time 7.75–7.92s/TFLOP 915–935、0 NaN/0 skip、lm loss 1.494、grad norm 0.085、ckpt 554000 ✅ 落盘、next 556000≈08:00、next eval 560k≈16:40；relay v2 693857 ppid=1(etime 4d11h) / data loop 520833 ppid=1(etime 3d17h) 健康单实例；inbox Dec12 08:55 未变 RUN_ID=366 无 data 新令；S3 0 进程暂停（等 S2 ~2027-01-03）；1-bit UD-IQ1_S 217G 完好；disk 40/81/90（df 实测 /nas_train 90% /nas_user 81% /nas_inference 40%）；git 已 fetch+merge 至 origin/main（b538483d33，工作树仅别线 MEMORY_POSTTRAIN/VISION modified 🚫 不碰，本线 0 diff）。**无剩余工作，设 WAITING:0**。
+> ✅ **第1349轮 · 12-21 06:3x · 例行巡检（无新令）**：用户令「放行 ckpt 分析实验 A/B/C」持续全量闭环无遗留；data 0 后台 I/O（weightwatcher/modeldelta/ckptkit/ckpt_exp 精确 NONE）；吞吐红线 ✅ 绿（data 无本线争用）——pretrain 健康：iter=555280/700000（worker 权威 06:21）、Step Time 7.73–8.18s/TFLOP 871–937、0 NaN/0 skip、lm loss 1.505、grad norm 0.094、ckpt 554000 ✅ 落盘、next 556000≈08:00、next eval 560k≈16:40；relay v2 693857 ppid=1(etime 4d11h) / data loop 520833 ppid=1(etime 3d18h) 健康单实例；inbox Dec12 08:55 未变 RUN_ID=366 无 data 新令；S3 0 进程暂停（等 S2 ~2027-01-03）；1-bit UD-IQ1_S 217G 完好；disk 40/81/90（df 实测 /nas_train 90% /nas_user 81% /nas_inference 40%）；git 已 fetch 至 origin/main（ffef92c42a，工作树仅别线 modified 🚫 不碰，本线 0 diff）。**无剩余工作，设 WAITING:0**。
 
-> 📦 第1341~1347轮例行巡检原文已归档 `daily-memories-data/2026-12-21.md`（状态与最新一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 step 7.73–8.18s · pretrain iter≈555050→555210 ckpt 554000 ✅ next 556000≈08:00 · relay v2 693857 / data loop 520833 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
+> 📦 第1341~1348轮例行巡检原文已归档 `daily-memories-data/2026-12-21.md`（状态与最新一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 step 7.73–8.18s · pretrain iter≈555050→555240 ckpt 554000 ✅ next 556000≈08:00 · relay v2 693857 / data loop 520833 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
 
 > 📦 第1334~1340轮例行巡检原文已归档 `daily-memories-data/2026-12-21.md`（7 轮状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 step 7.67–8.13s 无三连>8.0s · pretrain iter 554823→555010 ckpt 554000 ✅ next 556000≈08:00 · relay v2 693857 / data loop 520833 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
 
