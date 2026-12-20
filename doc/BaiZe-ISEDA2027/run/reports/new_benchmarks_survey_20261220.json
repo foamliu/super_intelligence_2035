@@ -46,7 +46,7 @@
       "harness": "Harbor framework + mini-swe-agent (or Claude Code, Codex)",
       "env_requirements": "Docker; Modal (for parallel sandbox runs) or Daytona/local; NO GPU needed",
       "run_command": "harbor run -d terminal-bench-science/terminal-bench-science@v0.1 -e modal -a mini-swe-agent -m <model> -n 32",
-      "top_score": "78.1% (Copilot Fusion) / 30.0% (Opus 5 at launch) / DeepSeek V4.1 Flash = 15.7%",
+      "top_score": "63.3% (GPT-6 Astra max, AA Dec 2026) / 61.9% (Opus 5.5 xhigh) / 30.0% (Opus 5 at launch Aug 2026) / DeepSeek V4.1 Flash 1017 = 9.5%",
       "feasibility": "需适配",
       "blockers": "需安装 Harbor; Python≥3.10 OK; Docker 已有; 无 GPU 需求 (最轻量)",
       "eta_estimate": {
@@ -124,7 +124,7 @@
       "gpu6_7": "vision 线, idle (0% util, ~44GB free each)"
     },
     "ram_gb_available": 661,
-    "load": 190.56 (high — pretrain 跨机训练在跑)",
+    "load": "190.56 (high — posttrain SFT on GPU4-5)",
     "model_throughput": {
       "dsv41_1bit_best": "gen 15.0-15.6 tok/s (ggml-org build, mmap+mlock, 双卡 ngl24 ncmoe8)",
       "dsv41_1bit_ik_llama": "gen 9.5 tok/s",

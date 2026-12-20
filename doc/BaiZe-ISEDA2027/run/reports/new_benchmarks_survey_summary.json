@@ -44,7 +44,7 @@
       "entry_point": "harbor run -d terminal-bench-science/terminal-bench-science@v0.1 -e modal -a claude-code -m anthropic/claude-opus-5 -n 32",
       "env_deps": "Docker / Modal / Daytona，Python ≥3.12，uv，Harbor CLI",
       "gpu_required": false,
-      "leaderboard_top": "Copilot Fusion 78.1%, GPT-6 Astra 68.1%, Opus 5.5 63.3%; DeepSeek V4.1 Flash 15.7% (14.9B tokens, $386)",
+      "leaderboard_top": "GPT-6 Astra (max) 63.3%, Opus 5.5 (xhigh) 61.9%, Opus 5.5 (max) 59.0%; DeepSeek V4.1 Flash 1017 = 9.5% (AA leaderboard, Dec 2026); Opus 5 = 30.0% at launch (Aug 2026)",
       "relation_to_tb_4_1": "独立集，与 TB 共享 Harbor 框架但题集完全不同；科研向而非 SWE 向"
     },
     "osworld_v2_1": {
