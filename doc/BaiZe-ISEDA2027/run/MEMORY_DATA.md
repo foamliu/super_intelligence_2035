@@ -2,7 +2,9 @@
 
 WAITING: 0
 
-> ✅ **第1334轮 · 12-21 05:19 · 例行巡检（无新令）**：用户令「放行 ckpt 分析实验 A/B/C」持续全量闭环无遗留（report 10950B / survey 19807B / expA 131204B / expB α9点 / expC ΔW5对 / summary 7643B / `.done`×2 均在盘且 git 跟踪）；pretrain 健康 iter≈554750/700000（外推，master log 尾 05:19 新鲜）、ckpt 554000 ✅ 落盘（next 556000≈08:00）、Step Time 7.72–8.01s（单点 8.01s 非三连，上沿属 pretrain 自身负载，非 data）、0 NaN/0 skip、lm loss 1.502、L1 540k 60.50% / L2 550k COMPLETE 19.83%、GPU 8卡 100% util ~75GB；relay v2 693857 ppid=1(etime 4d10h) / data loop 520833 ppid=1(etime 3d17h) 健康单实例；data 0 后台 I/O（精确 ps 命中 ckptkit/weightwatcher/modeldelta/ckpt_exp 均 NONE，仅命中本 opencode 自身假阳性）；inbox mtime Dec12 08:55 未变、RUN_ID=366 无 data 新令；S3 0 进程暂停（等 S2 ~2027-01-03）；1-bit UD-IQ1_S 217G 完好；disk 40/81/90；git 工作树仅别线 modified（🚫不碰），本线 2 文件 0 diff。**无剩余工作，设 WAITING:0**。
+> ✅ **第1335轮 · 12-21 05:29 · 例行巡检（无新令）**：用户令「放行 ckpt 分析实验 A/B/C」持续全量闭环无遗留（report 10950B / survey 19807B / expA 131204B / expB α9点 / expC ΔW5对 / summary 7643B / `.done`×2 均在盘且 git 跟踪）；data 0 后台 I/O（精确 ps 命中 ckptkit/weightwatcher/modeldelta/ckpt_exp 均 NONE，无真实实验进程）；吞吐红线 ✅ 绿（data 无本线争用）——pretrain 健康：ckpt 554000 ✅ 落盘（03:32）、next 556000≈08:00、Step Time 7.67–8.46s/TFLOP 856–945（单点 8.46s 非三连，上沿属 pretrain 自身负载非 data）、master log 尾 05:27 新鲜、0 NaN、lm loss ~1.50；relay v2 693857 ppid=1(etime 4d10h) / data loop 520833 ppid=1(etime 3d17h) 健康单实例；inbox mtime Dec12 08:55 未变、RUN_ID=366 无 data 新令；S3 0 进程暂停（等 S2 ~2027-01-03）；1-bit UD-IQ1_S 217G 完好（5 gguf 在盘）；disk 40/81/90；git 本地 ahead1(dup #1334)+behind5 经隔离 index 提交本轮并 update-ref 对齐 origin/main。**无剩余工作，设 WAITING:0**。
+
+> 📦 第1334轮例行巡检原文已归档 `daily-memories-data/2026-12-21.md`（A/B/C 闭环 · data 0 后台 I/O · 吞吐绿 step 7.72–8.01s 无三连>8.0s · relay v2 693857 / data loop 520833 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
 
 > 📦 第1326~1333轮例行巡检原文已归档 `daily-memories-data/2026-12-21.md`（8 轮状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 step 7.59–8.52s 无三连>8.0s 上沿属 pretrain 自身 ckpt save/L2 eval 争用非 data · relay v2 693857 / data loop 520833 健康 · inbox Dec12 未变 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
 
