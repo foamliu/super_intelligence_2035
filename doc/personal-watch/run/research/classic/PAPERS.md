@@ -9,6 +9,8 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
+**本轮快照（r488 · 2026-12-20 19:0x · 19:00 时窗）**：累计 **1061** 条（**r488 +3 → 1061**（承接 r487 的 #1056–#1058 = 1058；A 轨今日 5/5 已满 ⇒ 0 新收；B 轨补「Greedy Function Approximation 梯度提升机 / Simple Statistical Gradient-Following Algorithms（REINFORCE）/ The Transaction Concept 事务概念」三处真空白，条目级查重 0 命中）：#1059 Greedy Function Approximation: A Gradient Boosting Machine〔Friedman，论文时 Stanford University；The Annals of Statistics 29(5):1189–1232，2001-10，DOI `10.1214/aos/1013203451`；OA 42470 / CR 25596 / S2 34836；函数空间数值优化 + 加性展开梯度提升、L2/LAD/Huber/多分类 logistic、TreeBoost 解释；PDF 未取〔Project Euclid 返回 HTML；Stanford 镜像 403/404〕，摘要据 OpenAlex；serves data/zhulong/pretrain/posttrain/harness/designflow/vision〕· #1060 Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning〔Ronald J. Williams，论文时 Northeastern University；Machine Learning 8(3–4):229–256，1992-05，DOI `10.1007/BF00992696`；OA 13188（另重复记录 W4230563027 828 已标，不合计）/ CR 3460 / S2 1239；REINFORCE 梯度估计（Theorem 1/2）、立即/有限延迟强化、与 backprop 结合、baseline/强化比较降方差；PDF Springer 200 / 1,573,051 B / 28 页 / 11,994 词；serves posttrain/zhulong/harness/pretrain/vision/data/designflow〕· #1061 The Transaction Concept: Virtues and Limitations〔Jim Gray，论文时 IBM Research；VLDB 1981 pp.144–154，无 DOI；OA 690（另 1988 版本记录 W2153649450 168 已标，不合计）/ CR 未收录 / S2 429 未取得；ACID 事务/原子性持久性一致性、子事务与长事务；PDF 未取〔VLDB 403；Jim Gray 归档仅 HTML〕，摘要据 OpenAlex；serves data/harness/zhulong/designflow/pretrain/posttrain/vision〕；本轮归属：pretrain +1 · posttrain +2 · vision +0 · harness +3 · data +2 · zhulong +3 · designflow +3；查询日 2026-12-20，禁跨源比较。A 轨今日 5/5（r473 一次收满）。）
+**本轮快照（r487 · 2026-12-20 18:0x · 18:00 时窗）**：累计 **1058** 条（**r487 +3 → 1058**（承接 r486 的 #1053–#1055 = 1055；A 轨今日 5/5 已满 ⇒ 0 新收；B 轨补「Conditional Random Fields 条件随机场序列标注 / ROUGE 面向召回摘要自动评估 / VQA 视觉问答任务与数据集」三处真空白，条目级查重 0 命中）：#1056 Conditional Random Fields: Probabilistic Models for Segmenting and Labeling Sequence Data〔Lafferty · McCallum · Pereira，论文时 WhizBang! Labs–Research / CMU / University of Pennsylvania；ICML 2001 pp.282–289，无 DOI；OA 16006 / CR 未收录（2001 ICML 无 DOI）/ S2 429 未取得；条件随机场单指数模型 + 任意观测特征依赖、链式结构矩阵形式、两类基于 IIS 的参数估计与收敛性、合成数据验证 label bias 与 POS 标注；PDF UPenn ScholarlyCommons 200 / 178,164 B / 8 页 / 6,438 词；serves harness/data/pretrain/posttrain/zhulong/designflow〕· #1057 ROUGE: A Package for Automatic Evaluation of Summaries〔Chin-Yew Lin，论文时 USC Information Sciences Institute；ACL-04 Workshop on Text Summarization Branches Out pp.74–81，无 DOI；OA 25651 / CR 未收录 / S2 429 未取得；ROUGE-N/L/W/S/SU 四类召回导向指标（n-gram/LCS/加权 LCS/跳二元组）、DUC 2001–2003 与人工判断相关性（§6 Table 1）；PDF ACL Anthology 200 / 77,520 B / 8 页 / 6,411 词；serves harness/designflow/zhulong/posttrain〕· #1058 VQA: Visual Question Answering〔Antol · Agrawal · Lu · Mitchell · Batra · Zitnick · Parikh，论文时机构未在 PDF 首页列出；ICCV 2015 pp.2425–2433，DOI `10.1109/ICCV.2015.279`，arXiv:1505.00468v7；OA 7033 / CR 3343 / S2 未取得（DOI 404）；约 0.25M 图 / 0.76M 问题 / 10M 答案、开放式+多选、`accuracy=min(#humans/3,1)`、人类看图 83.30%/87.49% vs 最佳模型 deeper LSTM Q + norm I 58.16%（开放式）；PDF arXiv 200 / 9,392,906 B〔>5MB 仅 /tmp〕/ 25 页 / 16,328 词；serves vision/harness/designflow/zhulong/posttrain/data〕；本轮归属：pretrain +1 · posttrain +2 · vision +1 · harness +3 · data +2 · zhulong +3 · designflow +3；查询日 2026-12-20，禁跨源比较。A 轨今日 5/5（r473 一次收满）。）
 **本轮快照（r486 · 2026-12-20 17:0x · 17:00 时窗）**：累计 **1055** 条（**r486 +3 → 1055**（承接 r485 的 #1050–#1052 = 1052；A 轨今日 5/5 已满 ⇒ 0 新收；B 轨补「Connectionist Temporal Classification 端到端序列标注 / Algorithms for Hyper-Parameter Optimization（TPE 与 GP 超参优化）/ Fast Algorithms for Mining Association Rules（Apriori 关联规则挖掘）」三处真空白，条目级查重 0 命中）：#1053 Connectionist Temporal Classification: Labelling Unsegmented Sequence Data with Recurrent Neural Networks〔Graves · Fernández · Gomez · Schmidhuber，论文时 IDSIA / TUM；ICML 2006 pp.369–376，DOI `10.1145/1143844.1143891`；OA 8235 / CR 4376 / S2 429 未取得；CTC blank 标签 + 对齐路径边缘化、免预分割训练与后处理、TIMIT 音素 LER 30.51±0.19%（prefix search）vs CD-HMM 35.21% / CI-HMM 38.85%；PDF Toronto 作者镜像 200 / 267,160 B / 8 页 / 5,182 词；serves vision/harness/data/pretrain/posttrain/zhulong/designflow〕· #1054 Algorithms for Hyper-Parameter Optimization〔Bergstra · Bardenet · Bengio · Kégl，论文时 Rowland Institute Harvard / Université Paris-Sud / Université de Montréal / LAL Paris-Sud CNRS；NIPS 2011，无 DOI；OA 7842 / CR 未收录 / S2 429 未取得；树结构配置空间 + EI 序贯搜索、层次 GP 与 TPE（自适应 Parzen 窗）、随机搜索 32 trials 可匹配人工调参、Table 2 TPE 14.13±0.30%（convex）与 44.55±0.44%（MRBI）；PDF NeurIPS proceedings 200 / 498,521 B / 9 页 / 5,761 词；serves pretrain/zhulong/harness/data/posttrain/vision/designflow〕· #1055 Fast Algorithms for Mining Association Rules in Large Databases〔Agrawal · Srikant，论文时 IBM Almaden Research Center；VLDB 1994 pp.487–499，无 DOI；OA 7659（另有重复记录 W1484413656 6888 / W3039539181 5597 已标，不合计）/ CR 未收录 / S2 429 未取得；Apriori + AprioriTid + AprioriHybrid、support/confidence、小问题快 3× 大问题 >1 个数量级、随事务数线性扩展；PDF VLDB 200 / 1,359,718 B / 13 页 / 8,529 词；serves data/harness/designflow/zhulong/pretrain/posttrain/vision〕；本轮归属：pretrain +2 · posttrain +2 · vision +2 · harness +3 · data +3 · zhulong +3 · designflow +3；查询日 2026-12-20，禁跨源比较。A 轨今日 5/5（r473 一次收满）。）
 **本轮快照（r485 · 2026-12-20 16:0x · 16:00 时窗）**：累计 **1052** 条（**r485 +3 → 1052**（承接 r484 的 #1047–#1049 = 1049；A 轨今日 5/5 已满 ⇒ 0 新收；B 轨补「Factorization Machines 因子分解机 / 高维相似性搜索 LSH / PReLU 与整流器初始化」三处真空白，条目级查重 0 命中）：#1050 Factorization Machines〔Rendle，论文时 Osaka University ISIR；ICDM 2010 pp.995–1000，DOI `10.1109/ICDM.2010.127`；OA 4013 / CR 2411 / S2 429 未取得；SVM 泛化性 + 因子分解参数化交互、线性时间计算、稀疏高维特征、可模仿矩阵分解/SVD++/PITF/FPMC；PDF ISMLL 镜像 200 / 191,641 B / 6 页 / 5,610 词；serves data/harness/pretrain/posttrain/zhulong/designflow/vision〕· #1051 Similarity Search in High Dimensions via Hashing〔Gionis · Indyk · Motwani，论文时 Stanford University；VLDB 1999 pp.518–529，无 DOI；OA 3958 / CR 429 未取得 / S2 429 未取得；局部敏感哈希、近邻碰撞概率显著更高、近似相似性搜索、规模 >50 维优于层级树方法；PDF Princeton 镜像 200 / 292,021 B / 12 页 / 9,211 词；serves data/harness/zhulong/designflow/vision/pretrain/posttrain〕· #1052 Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification〔He · Zhang · Ren · Sun，论文时 Microsoft Research；arXiv:1502.01852v1，2015-02-06；ICCV 2015 pp.1026–1034，DOI `10.1109/ICCV.2015.123`；OA 25169 / CR 13987 / S2 429 未取得；PReLU + 整流器鲁棒初始化、4.94% top-5 error（较 GoogLeNet 6.66% 相对提升 26%）、首次超过报告的人类水平 5.1%；PDF arXiv 200 / 2,290,070 B / 11 页 / 7,952 词；serves pretrain/vision/posttrain/harness/zhulong/designflow/data〕；本轮归属：pretrain +2 · posttrain +2 · vision +2 · harness +3 · data +3 · zhulong +3 · designflow +3；查询日 2026-12-20，禁跨源比较。A 轨今日 5/5（r473 一次收满）。）
 **本轮快照（r484 · 2026-12-20 15:0x · 15:00 时窗）**：累计 **1049** 条（**r484 +3 → 1049**（承接 r483 的 #1044–#1046 = 1046；A 轨今日 5/5 已满 ⇒ 0 新收；B 轨补「k-means++ 随机播种 / Affinity Propagation 近邻消息传递聚类 / Mean Shift 特征空间分析」三处真空白，条目级查重 0 命中）：#1047 k-means++: The Advantages of Careful Seeding〔Arthur · Vassilvitskii，论文时 Stanford University；SODA 2007 pp.1027–1035，无 DOI；OA 13048 / CR 未收录〔检索仅返回他文、无原论文记录〕/ S2 429 未取得；按对势能贡献概率选种子的随机化、Theorem 1.1 `E[φ] ≤ 8(ln k + 2)φ_OPT`、Θ(log k)-competitive（摘要；正文亦写 O(log k)）、可扩展到 k-median、初步实验更快更准；PDF Stanford 作者镜像 200 / 243,228 B / 9 页 / 6,293 词；serves data/zhulong/harness/pretrain/designflow/vision〕· #1048 Clustering by Passing Messages Between Data Points〔Frey · Dueck，论文时 University of Toronto ECE；Science 315(5814):972–976，DOI `10.1126/science.1136800`（OA 记 online 2007-01-12 / CR 记 issue 2007-02-16 已标）；OA 7634 / CR 5690 / S2 429 未取得；affinity propagation：数据点间传递实值消息涌现 exemplars 与聚类、无需预设 k；人脸/微阵列基因/句子/城市航线示例；PDF 未取〔Science closed；psi.toronto.edu 404〕，摘要据 OpenAlex；serves data/vision/designflow/harness/zhulong/pretrain〕· #1049 Mean Shift: A Robust Approach Toward Feature Space Analysis〔Comaniciu · Meer，论文时 Siemens Corporate Research / Rutgers University；IEEE TPAMI 24(5):603–619，2002-05，DOI `10.1109/34.1000236`；OA 13055 / CR 9261 / S2 429 未取得；非参数多峰特征空间分析、mean shift 收敛到最近驻点、与 Nadaraya-Watson/M-estimator 关系、保边平滑与图像分割（唯一用户参数=分析分辨率）；PDF 未取〔IEEE closed；镜像 404/502〕，摘要据 OpenAlex；serves vision/data/harness/designflow/zhulong/pretrain〕；本轮归属：pretrain +1 · posttrain +0 · vision +3 · harness +3 · data +3 · zhulong +3 · designflow +3；查询日 2026-12-20，禁跨源比较。A 轨今日 5/5（r473 一次收满）。）
@@ -17098,4 +17100,94 @@
 | 与我们工作的关系 | **data（主 · 大规模日志/轨迹/特征共现的频繁项集与关联规则挖掘、support/confidence 阈值口径）/ harness（主 · 评测样本/失败模式共现挖掘与阈值审计）/ designflow / zhulong / pretrain / posttrain / vision（次 · 造题去重与模式发现、消融组合共现、数据配比模式）**。动作：① 关联规则/共现挖掘报告 min support、min confidence、候选生成与计数口径；② 不把「发现规则」当因果结论；③ 大规模事务数据先报规模（事务数/项数）与扩展性。 |
 | 首次收录 | **2026-12-20**（r486 · 17:00 时窗） |
 | 核验状态 | 条目级查重 0（`Apriori` / `Fast Algorithms for Mining Association` / `Rakesh Agrawal` 0 命中）；OpenAlex **`200`**（7659；W1506285740；1994；VLDB；2 位作者；摘要已核）+ Crossref 未收录（无 DOI）+ Semantic Scholar **`429` 未取得**（如实标）+ PDF VLDB **`200`** / 1,359,718 B / 13 页 / 8,529 词（pp.487–499 页码与摘要、§1–§2 已核）。 |
+
+## 1056. Conditional Random Fields: Probabilistic Models for Segmenting and Labeling Sequence Data（Lafferty · McCallum · Pereira · CRF 结构化序列标注）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Conditional Random Fields: Probabilistic Models for Segmenting and Labeling Sequence Data |
+| 作者（前 3） | John Lafferty · Andrew McCallum · Fernando Pereira（共 **3** 位；论文时 **WhizBang! Labs–Research, Pittsburgh / School of Computer Science, Carnegie Mellon University / Department of Computer and Information Science, University of Pennsylvania**〔PDF 首页〕） |
+| 年份 | **2001**（ICML 2001 pp.282–289） |
+| 会议 / 期刊 | **Proceedings of the 18th International Conference on Machine Learning (ICML 2001)** pp.**282–289**（无 DOI；OpenAlex 记 ScholarlyCommons UPenn 版本） |
+| 被引数 | OpenAlex **16006**（W2147880316）/ Crossref **未收录**（标题检索仅返回他文；ICML 2001 无 DOI）/ Semantic Scholar **`429` 未取得**（查询日 **2026-12-20**；禁跨源比较）— ≥500 |
+| arXiv / DOI | 无 arXiv ｜ 无 DOI ｜ PDF UPenn ScholarlyCommons <https://repository.upenn.edu/server/api/core/bitstreams/4905e2c0-e9d5-4961-804b-973de8bdfc7c/content>（`HTTP 200` / `application/pdf` / 178,164 B / `%PDF-` / `pdfinfo` 8 页 / `pdftotext` 6,438 词） |
+| 一句话贡献 | 据 PDF（摘要、§1–§5 已核）：提出**条件随机场（CRF）**——给定观测序列 X 对标签序列 Y 建模的条件概率模型 / 无向图模型；相比 HMM 与随机文法放松强独立假设，相比 MEMM 等有向判别模型用**单一指数模型**（不逐状态局部归一化）从而避免 label bias；给出链式结构的矩阵形式、两类基于改进迭代缩放（IIS）的参数估计算法与收敛性论证，并在合成数据与词性标注数据上验证 CRF 对建模假设更稳健、优于 HMM 与 MEMM。 |
+| 与我们工作的关系 | **harness / data / designflow（主 · 序列标注与结构化预测的评测口径、特征依赖与标注数据构造、造题对齐/判分）/ pretrain / posttrain（主 · 序列条件建模与序列任务微调）/ zhulong（主 · 结构化预测基线消融）**。动作：① 序列标注/结构化输出报告特征集、转移/观测特征与解码口径；② 比较 HMM/MEMM/CRF 时不得混比不同特征集；③ 把标签歧义与标注一致性纳入 data 质检。 |
+| 首次收录 | **2026-12-20**（r487 · 18:00 时窗） |
+| 核验状态 | 条目级查重 0（`Conditional Random Fields: Probabilistic` / `Lafferty` / `McCallum` 0 命中）；OpenAlex **`200`**（16006；W2147880316；2001；ICML；3 位作者；摘要已核）+ Crossref 未收录（无 DOI）+ Semantic Scholar **`429` 未取得**（如实标）+ PDF UPenn ScholarlyCommons **`200`** / 178,164 B / 8 页 / 6,438 词（摘要、§2、§4、§5 已核）。 |
+
+## 1057. ROUGE: A Package for Automatic Evaluation of Summaries（Chin-Yew Lin · 面向召回的摘要自动评估）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | ROUGE: A Package for Automatic Evaluation of Summaries |
+| 作者（前 3） | Chin-Yew Lin（共 **1** 位；论文时 **University of Southern California, Information Sciences Institute**〔PDF 首页〕） |
+| 年份 | **2004**（Text Summarization Branches Out: Proceedings of the ACL-04 Workshop pp.74–81） |
+| 会议 / 期刊 | **Text Summarization Branches Out: Proceedings of the ACL-04 Workshop**（ACL 2004 Workshop）pp.**74–81**（无 DOI；ACL Anthology `W04-1013`） |
+| 被引数 | OpenAlex **25651**（W2154652894）/ Crossref **未收录**（标题检索仅返回他文、无原论文记录）/ Semantic Scholar **`429` 未取得**（查询日 **2026-12-20**；禁跨源比较）— ≥500 |
+| arXiv / DOI | 无 arXiv ｜ 无 DOI ｜ PDF ACL Anthology <https://aclanthology.org/W04-1013.pdf>（`HTTP 200` / `application/pdf` / 77,520 B / `%PDF-` / `pdfinfo` 8 页 / `pdftotext` 6,411 词） |
+| 一句话贡献 | 据 PDF（摘要、§2–§6、Table 1 已核）：提出 **ROUGE**（Recall-Oriented Understudy for Gisting Evaluation）自动摘要评估包，含 **ROUGE-N**（n-gram 召回重叠）、**ROUGE-L**（最长公共子序列 LCS 的 F-measure）、**ROUGE-W**（加权 LCS）与 **ROUGE-S/ROUGE-SU**（跳二元组 / 加一元）四类指标；在 DUC 2001–2003 多类摘要任务上计算各 ROUGE 分数与人工摘要评分的相关性（§6 / Table 1–3），并说明召回导向与 BLEU 精确率导向的差别。 |
+| 与我们工作的关系 | **harness / designflow（主 · 摘要/生成评测指标、n-gram/LCS 口径与人工相关性审计）/ zhulong / posttrain（主 · 生成质量与 SFT/RL 后评估、多指标报告）/ data（次 · 参考摘要与多参考评测口径）**。动作：① 报告 ROUGE 具体变体（R-1/R-2/R-L/R-S）、stemming/stopword 处理与参考数；② 不跨变体或跨口径直接比较；③ 生成类评测同时报告与人工判断或可验证指标的相关性。 |
+| 首次收录 | **2026-12-20**（r487 · 18:00 时窗） |
+| 核验状态 | 条目级查重 0（`ROUGE: A Package` / `Chin-Yew` 0 命中）；OpenAlex **`200`**（25651；W2154652894；2004；1 位作者；摘要已核）+ Crossref 未收录（无 DOI）+ Semantic Scholar **`429` 未取得**（如实标）+ PDF ACL Anthology **`200`** / 77,520 B / 8 页 / 6,411 词（摘要、§2–§6、Table 1 已核）。 |
+
+## 1058. VQA: Visual Question Answering（Antol 等 · 开放式视觉问答任务与数据集）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | VQA: Visual Question Answering |
+| 作者（前 3） | Stanislaw Antol · Aishwarya Agrawal · Jiasen Lu（其余 4 位：Margaret Mitchell · Dhruv Batra · C. Lawrence Zitnick · Devi Parikh；共 **7** 位；论文时机构未在 PDF 首页列出〔arXiv:1505.00468v7 首页仅列姓名与 visualqa.org〕） |
+| 年份 | **2015**（ICCV 2015 pp.2425–2433，2015-12；arXiv:1505.00468v7，2016-10-27 更新） |
+| 会议 / 期刊 | **2015 IEEE International Conference on Computer Vision (ICCV)** pp.**2425–2433**，DOI `10.1109/ICCV.2015.279`；arXiv:1505.00468v7 |
+| 被引数 | OpenAlex **7033**（W1933349210）/ Crossref **3343**（DOI 直达）/ Semantic Scholar **未取得**（DOI `404`；标题查询 `429`；查询日 **2026-12-20**；禁跨源比较）— ≥500 |
+| arXiv / DOI | <https://arxiv.org/abs/1505.00468v7> ｜ DOI `10.1109/ICCV.2015.279` ｜ PDF arXiv `200` / 9,392,906 B〔>5MB 仅 /tmp〕/ 25 页 / 16,328 词 |
+| 一句话贡献 | 据 PDF（摘要、§3–§5、Table 1/4/5 已核）：提出自由形式、开放式的**视觉问答（VQA）**任务与大规模数据集——约 **0.25M** 图（MS COCO 真实图 + 50K 抽象场景）、**0.76M** 问题、约 **10M** 答案；给出开放式与 18 选一两种测试设置及 `accuracy = min(#humans that provided that answer / 3, 1)` 指标；人类看图作答 test-standard 准确率为 **83.30%**（真实）/ **87.49%**（抽象场景），最佳基线 deeper LSTM Q + norm I 在 test-standard 为 **58.16%**（开放式）/ **63.09%**（多选）（§5.3 / Table 5），并分析「无图 / 只看描述」的常识依赖。 |
+| 与我们工作的关系 | **vision / harness（主 · 多模态视觉问答任务与数据集、开放式/多选口径及 accuracy 指标入 manifest）/ zhulong / designflow（主 · 多模态基准与造题、判分可验证性）/ posttrain / data（主 · 图文问答数据与视觉/常识依赖分析）/ pretrain（次 · 视觉语言预训练评测）**。动作：① VQA 评测报告开放式 vs 多选、图像来源（真实/抽象）、答案归一化与 `accuracy=min(#humans/3,1)`；② 不用 caption-only 或语言先验代替视觉能力结论；③ 造题做「无图能否答对」检查并保留必须看图的题。 |
+| 首次收录 | **2026-12-20**（r487 · 18:00 时窗） |
+| 核验状态 | 条目级查重 0（`VQA: Visual Question Answering` / `visualqa` 0 命中）；OpenAlex **`200`**（7033；W1933349210；2015；ICCV；7 位作者；摘要已核）+ Crossref **`200`**（3343；DOI；ICCV 2015 pp.2425–2433）+ Semantic Scholar **未取得**（DOI 404 / 标题 429，如实标）+ PDF arXiv **`200`** / 9,392,906 B / 25 页 / 16,328 词（摘要、§3–§5、Table 1/4/5 已核）。 |
+
+## 1059. Greedy Function Approximation: A Gradient Boosting Machine（Friedman · 梯度提升机 / TreeBoost）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Greedy Function Approximation: A Gradient Boosting Machine |
+| 作者（前 3） | Jerome H. Friedman（共 **1** 位；论文时 **Stanford University**〔OpenAlex〕） |
+| 年份 | **2001**（The Annals of Statistics 29(5):1189–1232，2001-10-01〔Crossref〕） |
+| 会议 / 期刊 | **The Annals of Statistics**, **29(5):1189–1232**, 2001；DOI `10.1214/aos/1013203451` |
+| 被引数 | OpenAlex **42470**（W1678356000）/ Crossref **25596**（DOI 直达）/ Semantic Scholar **34836**（查询日 **2026-12-20**；禁跨源比较）— ≥500 |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1214/aos/1013203451> ｜ PDF 未取（Annals / Project Euclid：`is_oa=false`；Project Euclid 返回 HTML 1,164 B，Stanford 镜像 403/404），摘要据 OpenAlex |
+| 一句话贡献 | 据 OpenAlex 摘要（未据 PDF 逐字核）：从**函数空间**（而非参数空间）的数值优化视角研究函数估计/逼近，把逐步加性展开与最速下降联系起来，提出一般梯度下降「boosting」范式（适用于任意拟合准则的加性展开）；给出最小二乘、最小绝对偏差、Huber-M 回归损失与多分类 logistic 似然的特定算法；针对基学习器为回归树推导增强技巧与「TreeBoost」模型解释工具，指出回归树梯度提升对回归/分类都具竞争力、高度稳健、可解释，特别适合挖掘不够干净的数据；讨论与 Freund & Shapire 及 Friedman–Hastie–Tibshirani boosting 方法的联系。 |
+| 与我们工作的关系 | **data（主 · 面向噪声/不干净数据的稳健拟合、特征重要性与模型解释）/ zhulong（主 · boosting 谱系（#897 AdaBoost / #947 LightGBM）与树模型消融基线、树数/深度/学习率报告）/ pretrain / posttrain / harness / designflow / vision（次 · 加性模型梯度下降视角、分类/回归拟合准则与可解释性审计）**。动作：① 回归/分类 baseline 报告拟合准则（L2/L1/Huber/logistic）、树数/深度/学习率与数据划分；② 用 TreeBoost 特征重要性/部分依赖时标注解释方法，不把特征重要性当因果；③ 脏数据上常规性对照组评分（误差+鲁棒性）。 |
+| 首次收录 | **2026-12-20**（r488 · 19:00 时窗） |
+| 核验状态 | 条目级查重 0（`Greedy Function Approximation` / `Jerome H. Friedman` 0 命中）；OpenAlex **`200`**（42470；W1678356000；2001；Annals of Statistics；1 位作者；摘要已核）+ Crossref **`200`**（25596；DOI；29(5):1189–1232）+ Semantic Scholar **`200`**（34836；DOI；openAccessPdf `CLOSED`）+ PDF 未取（closed；Project Euclid 返回 HTML，Stanford 镜像 403/404）。 |
+
+## 1060. Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning（Williams · REINFORCE）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning |
+| 作者（前 3） | Ronald J. Williams（共 **1** 位；论文时 **College of Computer Science, Northeastern University, Boston**〔PDF 首页 / OpenAlex；PDF 首页明文旧邮箱 `rjw@corwin.ccs.northeastern.edu`，不用于联系〕） |
+| 年份 | **1992**（Machine Learning 8(3–4):229–256，1992-05〔Crossref；PDF 首页注 Machine Learning, 8, 229–256 (1992)〕） |
+| 会议 / 期刊 | **Machine Learning**, **8(3–4):229–256**, 1992；DOI `10.1007/BF00992696` |
+| 被引数 | OpenAlex **13188**（W2119717200；另重复记录 W4230563027 828 已标，不合计）/ Crossref **3460**（DOI 直达）/ Semantic Scholar **1239**（查询日 **2026-12-20**；禁跨源比较）— ≥500 |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1007/BF00992696> ｜ PDF Springer **`200`** / `%PDF-` / 1,573,051 B / `pdfinfo` **28** 页 / `pdftotext` **11,994** 词（PDF 首页机器可读，§4–§6 与 Theorem 1/2 已核） |
+| 一句话贡献 | 据 PDF（摘要、§4–§6、Theorem 1/2 已核）：提出并分析一类含随机单元的连接网络中「**REINFORCE**」算法——权重更新方向沿**期望强化（expected reinforcement）的梯度**，覆盖立即强化与某些有限延迟强化任务，且无需显式估计梯度或存储可直接计算梯度的信息；Theorem 1/2 给出期望权重更新与性能梯度内积方向的性质；给出多个具体算法（含 Bernoulli-logistic 单元、强化比较/基线降方差、episodic REINFORCE、多参数分布），并说明可与反向传播自然结合；讨论渐近行为与进一步研究问题。 |
+| 与我们工作的关系 | **posttrain（主 · RL/RLVR/GRPO 的 policy gradient 源头、REINFORCE 基线、baseline/方差缩减与奖励函数设计口径）/ zhulong（主 · RL 消融基线、梯度估计与方差缩减报告）/ harness（主 · agent RL 评测的随机性/探索设定、方差与重复次数）/ pretrain / vision / data / designflow（次 · 随机单元与梯度估计、视觉/序列策略学习、反馈数据用法的理论基础）**。动作：① RL 结果同时报基线（REINFORCE/PPO/GRPO）、baseline/方差缩减与随机种子；② 奖励函数与延迟信用分配口径写清，避免把奖励设计收益写成算法收益；③ 评测重复次数与方差入 manifest。 |
+| 首次收录 | **2026-12-20**（r488 · 19:00 时窗） |
+| 核验状态 | 条目级查重 0（`Simple statistical gradient` / 标题 0 命中）；OpenAlex **`200`**（13188；W2119717200；1992；Machine Learning；1 位作者；重复记录已标）+ Crossref **`200`**（3460；DOI；8(3–4):229–256）+ Semantic Scholar **`200`**（1239；DOI）+ PDF Springer **`200`** / 1,573,051 B / 28 页 / 11,994 词（摘要、§4–§6、Theorem 1/2 已核）。 |
+
+## 1061. The Transaction Concept: Virtues and Limitations（Gray · 事务概念 / ACID）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | The Transaction Concept: Virtues and Limitations (Invited Paper) |
+| 作者（前 3） | Jim Gray（共 **1** 位；论文时 **IBM Research**〔据公开履历；OpenAlex 机构字段为空〕；1998 图灵奖获得者，2007 失踪、2012 宣告死亡 ⇒ 只留史） |
+| 年份 | **1981**（Proceedings of the 7th International Conference on Very Large Data Bases (VLDB 1981) pp.144–154） |
+| 会议 / 期刊 | **Proceedings of the 7th International Conference on Very Large Data Bases (VLDB 1981)** pp.**144–154**（无 DOI） |
+| 被引数 | OpenAlex **690**（W1563849906；另 1988 版本记录 W2153649450 168 已标，不合计）/ Crossref **未收录**（无 DOI；检索无原论文记录）/ Semantic Scholar **`429` 未取得**（查询日 **2026-12-20**；禁跨源比较）— ≥500 |
+| arXiv / DOI | 无 arXiv ｜ 无 DOI ｜ PDF 未取（VLDB <http://www.vldb.org/conf/1981/P144.PDF> 本轮 `403`；Jim Gray archive `transactionconcept.pdf` 仅返回 HTML 壳 461 B），摘要据 OpenAlex |
+| 一句话贡献 | 据 OpenAlex 摘要（未据 PDF 逐字核）：把事务定义为状态变换，具有**原子性**（all or nothing）、**持久性**（effects survive failures）与**一致性**（a correct transformation）三性质；阐述事务概念是数据管理应用结构化的关键、并可能适用于一般编程系统；重述事务概念并将若干实现方法放入统一视角；指出需进一步研究的领域：与抽象数据类型整合、允许事务由子事务组成的机制、以及处理持续数天/数月极长事务的方法。 |
+| 与我们工作的关系 | **data（主 · ACID/事务=状态变换、子事务与长事务、数据管理应用）/ harness（主 · 评测任务/复现实验的事务语义：原子、可回滚、持久）/ zhulong（主 · 实验状态一致性与失败回滚、长实验的子步骤与补偿）/ designflow（次 · 行为保持与可回滚判分）/ pretrain / posttrain / vision（次 · 训练/评测状态与失败恢复）**。动作：① 涉及状态变更的实验/评测报告原子性/可回滚/日志与失败恢复口径（配合 #830 ARIES / #833 Sagas）；② 长任务拆子事务并定义补偿/检查点，避免中途失败污染状态；③ 不把「一致性」写得含糊，明确不变量。 |
+| 首次收录 | **2026-12-20**（r488 · 19:00 时窗） |
+| 核验状态 | 条目级查重 0（`The Transaction Concept` / `Virtues and Limitations` 0 命中）；OpenAlex **`200`**（690；W1563849906；1981；VLDB；pp.144–154；1 位作者；摘要已核；1988 版本记录已标）+ Crossref 未收录（无 DOI；检索无原论文记录）+ Semantic Scholar **`429` 未取得**（如实标）+ PDF 未取（VLDB 403；Jim Gray 归档 HTML）。 |
 
