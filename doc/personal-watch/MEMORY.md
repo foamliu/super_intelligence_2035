@@ -80,8 +80,8 @@ WAITING: 0
       ⚠️ **前置**：新华网 `/politics/…` **403**、`so.news.cn/getNews` **405+WAF**（**须在运行机复测**）；走不通则用**中新网兜底并标注"非新华社"**（🚫 不许冒充）。
 - [x] ⭐ **news N2 → 已升为 P0（第 11 批 · 2026-10-07 用户直派）**：新闻 × **资产价格** —— **十年多资产**（沪指/板块/海外/汇率/利率/**大宗商品**）+ **滞后相关/预测力** + **每日两报**；**N1 语料 ✅ 已就绪**（2,492,230 条）；价格源 ✅ 腾讯 `ifzq` 前复权日K（东财在运行机 ❌）。**规格** `run/NEWS_PRICE_SIGNAL_SPEC.md`。
 - [ ] ⭐ **research TOP-K**：`TOP_K.md`/`TOP_K.jsonl`（**质量 × BaiZe/ZhuLong 相关性**，≤30d）＋ **A 节强化**（加 `takeaway`/`action` + `TAKEAWAYS.md`≤5 条）。
-- [ ] ⭐ **research 视频线 V1/V2**：《两分钟论文》**选题表** + **3 条两分钟口播稿**（`research/video/`）。
-- [ ] ⚠️ **V3 视频生成工具链待确认**：运行机是否有 **TTS / 文生图 / 剪辑**？（我这边有 ComfyUI 系工具，**但不确定运行机可用**）→ **确认后再派**。
+- [x] ⭐ **research 视频线 V1/V2**：《两分钟论文》**选题表** + **3 条两分钟口播稿**（`research/video/`）。
+- [x] ✅ **V3 视频生成工具链已确认（2026-12-20 用户令）**：**代码动画管线**（Canvas+puppeteer/Chrome → edge-tts → mido+FluidSynth → ffmpeg/libass）；已封 skill `run/skills/paper2video/` 并出首片 `research/video/out/2026-12-20_2612.26095.mp4`（119.8s）；**每天 1 条 → 头条视频（简介带 xianlun 链接）**，见 `WATCH_RESEARCH_TASK.md` 运维指令区顶块。
 - [ ] **news T5**：自建 MCP 装进运行机 cline（**非阻塞** —— CLI 直调已可用）；**T7** GDELT 退避。
 
 **待你拍板 / 未来职能**
@@ -107,7 +107,7 @@ WAITING: 0
   - **用户定调**：**L1 必要且是核心**；**L2 可做探索性但 🚫 不声称因果**；**L3 现在不必做**；**冻结 L3、L2 降级、集中火力做 L1 与 N1 语料**。
   - **落地**：§0.0.0 从"三层链"**改写为「三层解耦（三个独立问题）」**（写入**乘法衰减**理由 + 优先级表 + 措辞红线）；**§0.0.2 新增阶段门 G1/G2/G2′/G3** 与**「负面结果可接受」口径**；**N4 改名为「探索性关联分析（⚠️ 非因果）」**，产物 `IMPACT.*` → **`EXPLORE.*`**，**禁用因果措辞**；**N5 标记 ❄️ 冻结**（解冻须 L1 扎实 + supervisor 批准）；当前指令改为 **L1/N1 为焦点**。
 - [ ] 📧 **research 邮件交流**：**已登记、未批准**。启用前须先定：**发件邮箱/身份/署名 · 模板 · 频率上限 · 是否逐封审核**。🚫 **未批准不得发送**。
-- [ ] 🎬 **research V3 视频生成**：**待确认运行机有无 TTS/文生图/剪辑**（我这边有 ComfyUI 系工具链，可补位）。
+- [x] 🎬 **research V3 视频生成**（2026-12-20 已解冻并下发）：管线 = `paper2video` skill；每天 1 条 2–3 分钟；上传头条视频（简介带 xianlun 链接）。
 - [x] ✅ **采集节律（2026-10-07 用户拍板）**：**「research 和 news 在烧我自己的 token」→ 改为每天 2 次：06:00 / 18:00**（≈48 轮/天 → 2 轮/天，且时窗内**零 token**）。落地见 §2 与文末 2026-10-07 条。
 - [ ] **输出形态**：是否需要**周报合订**（把日报并成一份）。
 - [ ] **news 关注清单**是否收敛（现 6 大类）；research 视频栏目**起名**（避免与已有《两分钟论文》混淆）。
@@ -443,3 +443,15 @@ WAITING: 0
   - **红线**：🚫 不盗用论文原图 · 🚫 不夸大（须指出处）· 🚫 不编造数据 · 🚫 不为话题性曲解 · 📦 大文件不入 git · 只 add 本线文件。**V3（生成视频）仍待用户确认工具链 ⇒ 不做**。
   - **档期**：**18:00 时窗内先收口 P0 第 4 批（5/5），再出分镜**；额度紧张时本批 > 常态增量采集。
 - **commit**：`supervisor 派活: research 第5批 每日18:00 分镜脚本 HTML (SCENES/MM_DD.html)`。
+
+---
+
+## 🎬 2026-12-20（用户直派：**paper2video skill + 每日 1 条 2–3 分钟论文视频 → 头条视频（简介带 xianlun 论文链接）**）
+
+- **用户原话**：「1. 把 paper2video 总结成 skill 给到 research 2. 把这个视频给到 research 3. 安排 research 每天遵循 skill 转一个视频，上传头条视频，简介带上 xianlun 的论文链接 4. 视频长度 2–3min 即可 不必严格 120s」
+- **① skill 入仓**：`run/skills/paper2video/`（`SKILL.md` + 通用 `scripts/`（env_check / new_project / spec_template / spec_loader / 01_tts / 02_make_midi / 03_assemble / 04_review / run_all）+ `web/` 公用引擎（lib/lib2/main/index.html/record.mjs）+ `examples/2612_26095/`（spec.py + scene1..5.js 完整参考））。
+- **② 成片交付**：`run/research/video/out/2026-12-20_2612.26095.mp4`（119.8s · 1920×1080 · 30fps · 9.24MB · MD5 `f3a0112e04a472bf49156be4aa186542`）+ 台账 `run/research/video/out/MANIFEST.md` + 口播稿 `run/research/video/scripts/2612.26095.md`。
+- **③ 下发**：`run/WATCH_RESEARCH_TASK.md` 运维指令区**置顶新增「用户令 · 2026-12-20」块**（6 步：选片（前置 = xianlun 中文版 200）→ 做视频 → 自审 → 上传头条视频 → 记账 → 节律；停/改频只认用户令）。`research/video/README.md` 与 `SCENES/README.md` 同步「V3 解冻」。
+- **口径（本令覆盖旧令）**：片长 **120–180s**（`spec.TARGET_MIN/MAX` 自动配平，不硬卡 120s；口播 380–650 汉字）；每天 1 条（建议 18:00 时窗）；**头条视频简介必须带 `http://xianlun.cn/abs/<arXiv>`**（被拦按 news STYLE「先论引流实测」降级）；若 research 侧 CDP/入口不通 → MANIFEST「待 news 代发」列交 news。
+- **工程位置**：Windows 本机工作台 `D:\code\paper_video_2612_26095\`（源码级）；服务器侧缺 node/chrome 的兜底 = 交本机代渲（skill §10）。
+- **commit**：`e70e333af6`（29 files，+2767 行，含成片）。
