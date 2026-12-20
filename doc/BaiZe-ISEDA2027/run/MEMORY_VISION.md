@@ -1,5 +1,7 @@
   WAITING: 0
   
+  > 🚀 opencode session 2026-12-20 11:0x · **心跳·无新令·系统稳定·全部交付 ✅**：12-20 用户令（4 新评测集调研）✅ 交付 · 12-19 用户令（DSV41 1-bit L2+SWE-bench）✅ 交付 · server PID 758259 port 8188 health=200 · VQA server port 30017 health=200 · GPU6+7=44GB each 0% util · GPU4-5=posttrain SFT 100%（不碰）· load~177 · RAM 674GB avail · MCP 健康 · ops inbox RUN_ID 366=posttrain（SKIP 本线）· 全部旧活跃令仍 ✅ · **WAITING: 0**。
+
   > 🚀 opencode session 2026-12-20 09:5x · **心跳·无新令·系统稳定·全部交付 ✅**：12-20 用户令（4 新评测集调研）✅ 交付 · 12-19 用户令（DSV41 1-bit L2+SWE-bench）✅ 交付 · server PID 758259 port 8188 health=200（DSpark spec+nGL27+ncmoe10+mlock, etime ~1h24m）· VQA server PID 3949169 port 30017 运行中 · GPU6+7=44GB each 0% util · GPU4-5=posttrain SFT 100%（不碰）· load~170 · RAM 674GB avail · MCP 健康 · ops inbox RUN_ID 366=posttrain（SKIP 本线）· 全部旧活跃令仍 ✅ · **WAITING: 0**。
 
   > 🚀 opencode session 2026-12-20 10:2x · **12-20 用户令（调研 4 新评测集）✅ 交付**：4 集调研完成 → `reports/report_new_benchmarks_survey_zh.html` + `new_benchmarks_survey_raw.json` 落盘。结论：① **DeepSWE** (113 题, v1.1, mini-swe-agent) = 可行, ETA 20–50h；② **Terminal Bench 4.1** (66 题, Harbor+Docker) = 部分可行 63/66 (3 道 H100 任务 BLOCKED), ETA 6–24h；③ **Terminal Bench Science 0.1** (70 题, Stanford, Harbor) = 可行, ETA 20–50h；④ **OSWorld V2.1** (108 题, GUI/VM) = BLOCKED (.17 无 /dev/kvm, Docker provider 无法起 VM)。ETA 基于 SWE-bench Mini 校准（50 题 9h, ~10k tokens/task @ 15 tok/s）。机器：128 核 / 674GB RAM / Docker ✅ / KVM ❌ / GPU6-7 占用（llama-server）。全部旧活跃令仍 ✅ · server PID 758259 port 8188 health=200 · **WAITING: 0**。
