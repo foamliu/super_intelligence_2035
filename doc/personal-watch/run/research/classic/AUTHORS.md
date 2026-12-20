@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-20 11:0x · r480 · 11:00 时窗）**：作者 **1601** 人（编号最大 **1601**，本轮 **+30**：#1035 FunSearch → **Bernardino Romera-Paredes** · **Mohammadamin Barekatain** · **Alexander Novikov** · **Matej Balog** · **Manish Kumar** · **Emilien Dupont** · **Francisco J. R. Ruiz** · **Jordan S. Ellenberg** · **Pengming Wang** · **Omar Fawzi** · **Pushmeet Kohli** · **Alhussein Fawzi**（12；论文时 Google DeepMind / UW-Madison / Lyon；OpenAlex raw affiliation 见 `brp@google.com` / `pushmeet@google.com` / `afawzi@google.com`〔论文时，未核现行主页 ⇒ 只建档、不用于联系〕）/ #1036 gem5 → **Nathan L. Binkert** · **Bradford M. Beckmann** · **Gabriel Black** · **Steven K. Reinhardt** · **Ali G. Saidi** · **Arkaprava Basu** · **Joel Hestness** · **Derek R. Hower** · **Tushar Krishna** · **Somayeh Sardashti** · **Rathijit Sen** · **Korey Sewell** · **Muhammad Shoaib** · **Nilay Vaish** · **Mark D. Hill** · **David A. Wood**（16；论文时 HP Labs/AMD/Google/ARM/UW-Madison/MIT/UT Austin/U Michigan；只建档）/ #1037 BM25 → **Stephen E. Robertson** · **Hugo Zaragoza**（2；论文时 Microsoft Research UK / Yahoo! Research Spain；只建档）；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+0**：守 §4.5，本轮新收经典无 arXiv/TeX 源码且无 xianlun 中文版 ⇒ 不发信；今日 **2/36**）· 实质回信 **22 封 / 21 人 ≈5.35%**（22/411）· 婉拒 **4** · 自动 **1** · 退信 **27** · 无应答(>14d) **32** · 未到期 **325**（22+4+1+27+32+325=411 ✔；IMAP 只读 INBOX 119，无增）
 > **当前计数（2026-12-20 10:0x · r479 · 10:00 时窗）**：作者 **1571** 人（编号最大 **1571**，本轮 **+7**：#1032 BLEU → **Kishore Papineni**（论文时 IBM T. J. Watson Research Center；只建档）· **Salim Roukos**（论文时 IBM T. J. Watson Research Center；只建档）· **Todd Ward**（论文时 IBM T. J. Watson Research Center；只建档）· **Wei-Jing Zhu**（论文时 IBM T. J. Watson Research Center；只建档） / #1033 RANSAC → **Martin A. Fischler**（论文时 SRI International；只建档）· **Robert C. Bolles**（论文时 SRI International；只建档） / #1034 Lasso → **Robert Tibshirani**（论文时 University of Toronto；现 Stanford University；Stanford profile 页 `200` 未见明文邮箱 ⇒ 只建档）；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+0**：守 §4.5，现有译版候选均已发/同论文 ≤1，本轮新收经典无 arXiv/TeX 源码且无 xianlun 中文版 ⇒ 不发信；今日 **2/36**）· 实质回信 **22 封 / 21 人 ≈5.35%**（22/411）· 婉拒 **4** · 自动 **1** · 退信 **27** · 无应答(>14d) **32** · 未到期 **325**（22+4+1+27+32+325=411 ✔；IMAP 只读 INBOX 119，+1 为 Ollama 营销邮件、非回复）
 > **当前计数（2026-12-20 09:1x · r478 · 09:00 重试窗）**：作者 **1564** 人（编号最大 **1564**，本轮 **+10**：#1029 R*-tree → **Norbert Beckmann**（论文时 Universität Bremen；只建档）· **Ralf Schneider**（论文时 Universität Bremen；只建档）· **Bernhard Seeger**（现 University of Marburg；主页 `https://www.mathematik.uni-marburg.de/~seeger/` `200` / 1,513 B，页内脚本拼出 `seeger@informatik.uni-marburg.de` ⇒ **A 级**；未发信：无 xianlun 中文版）· 既有 **#1491 Hans-Peter Kriegel** 增补 #1029 / #1030 Louvain → **Vincent D. Blondel**（UCLouvain；主页 `https://perso.uclouvain.be/vincent.blondel/` `200` / 6,995 B 明文 `vincent.blondel@uclouvain.be` ⇒ **A 级**；未发信：无 xianlun 中文版）· **Jean-Loup Guillaume**（论文时 LIP6 UPMC / UCLouvain；只建档）· **Renaud Lambiotte**（University of Oxford；主页 `https://www.maths.ox.ac.uk/people/renaud.lambiotte` `200` / 64,233 B 未见明文邮箱 ⇒ 只建档）· **Etienne Lefebvre**（论文时 UCLouvain；只建档） / #1031 Product Quantization → **Hervé Jégou**（论文时 INRIA Rennes；主页本轮 `403` ⇒ 只建档；论文页旧邮箱不用于联系）· **Matthijs Douze**（论文时 INRIA Rhône-Alpes；只建档）· **Cordelia Schmid**（论文时 INRIA Rhône-Alpes；INRIA 页本轮 `200` 未见明文邮箱 ⇒ 只建档）；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+0**：守 §4.5，现有译版候选均已发/同论文 ≤1，本轮新收经典无 arXiv/TeX 源码 ⇒ 不发信；今日 **2/36**）· 实质回信 **22 封 / 21 人 ≈5.35%**（22/411）· 婉拒 **4** · 自动 **1** · 退信 **27** · 无应答(>14d) **32** · 未到期 **325**（22+4+1+27+32+325=411 ✔；IMAP 只读 INBOX 118，无增）
 > **当前计数（2026-12-20 09:0x · r477 · 09:00 时窗）**：作者 **1554** 人（编号最大 **1554**，本轮 **+5**：#1026 System Deadlocks → **E. G. Coffman**（现 Columbia University Professor Emeritus；主页 `https://www.cs.columbia.edu/~coffman/` `200` 明文 `coffman@cs.columbia.edu` ⇒ **A 级**；未发信：无 xianlun 中文版）· **M. J. Elphick**（论文时 University of Newcastle upon Tyne；无 A 级明文现行页 ⇒ 只建档）· **Arie Shoshani**（论文时 System Development Corporation；LBNL 页本轮 `403` ⇒ 只建档）/ #1027 Petri Nets → **Tadao Murata**（University of Illinois Chicago；官方 profile 页 `https://cs.uic.edu/profiles/tadao-murata/` `200` 明文 `murata@uic.edu` ⇒ **A 级**；未发信：无 xianlun 中文版）/ #1028 Similarity Estimation → **Moses S. Charikar**（Princeton University；PDF 2002 首页明文 `moses@cs.princeton.edu`，现个人页本轮多次 `404` ⇒ 只建档、旧 PDF 地址不用于联系）；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+1**：**#413 Xin Xu**〔`xuxin@cmu.edu`，#2612.29384v1 一作，中文 188 汉字，先核 xianlun 中文版 200 + DO_NOT_EMAIL 0 命中〕；今日 **2/36**）· 实质回信 **22 封 / 21 人 ≈5.35%**（22/411）· 婉拒 **4** · 自动 **1** · 退信 **27** · 无应答(>14d) **32** · 未到期 **325**（22+4+1+27+32+325=411 ✔；IMAP 只读 INBOX 118，无增）
@@ -21074,3 +21075,394 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**统计学习 / 变量选择 / 高维回归（Lasso、bootstrap、gap statistic）** → serves **data / zhulong / pretrain / posttrain / harness**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+### 1572. Bernardino Romera-Paredes（待跟踪（只建档）· #1035 一作/通讯）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Bernardino Romera-Paredes（`语言=西班牙语(判据=西班牙语姓名族属 + 英国机构 Google DeepMind；未发信)`） |
+| 机构 | Google DeepMind, London, UK（论文时） |
+| 代表论文 | Mathematical discoveries from program search with large language models（**#1035**，Nature 625(7995):468–475，2024，DOI `10.1038/s41586-023-06924-6`） |
+| 邮箱 | OpenAlex raw affiliation 见 `brp@google.com`（论文时，未核现行主页；不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **LLM + 系统评估器演化程序搜索 / 函数空间搜索** → serves **posttrain / harness / zhulong / designflow / data**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+### 1573. Mohammadamin Barekatain（待跟踪（只建档）· #1035 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mohammadamin Barekatain（`语言=英文(判据=伊朗裔姓名族属 + 英国机构 Google DeepMind；未发信)`） |
+| 机构 | Google DeepMind, London, UK（论文时） |
+| 代表论文 | Mathematical discoveries from program search with large language models（**#1035**，Nature 625(7995):468–475，2024，DOI `10.1038/s41586-023-06924-6`） |
+| 邮箱 | 未找到 A 级现行明文页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **LLM + 系统评估器演化程序搜索 / 函数空间搜索** → serves **posttrain / harness / zhulong / designflow / data**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+### 1574. Alexander Novikov（待跟踪（只建档）· #1035 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alexander Novikov（`语言=俄语(判据=俄语姓名族属 + 英国机构 Google DeepMind；未发信)`） |
+| 机构 | Google DeepMind, London, UK（论文时） |
+| 代表论文 | Mathematical discoveries from program search with large language models（**#1035**，Nature 625(7995):468–475，2024，DOI `10.1038/s41586-023-06924-6`） |
+| 邮箱 | 未找到 A 级现行明文页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **LLM + 系统评估器演化程序搜索 / 函数空间搜索** → serves **posttrain / harness / zhulong / designflow / data**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+### 1575. Matej Balog（待跟踪（只建档）· #1035 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Matej Balog（`语言=英文(判据=姓名族属（非明确映射语言）+ 英国机构 Google DeepMind；未发信)`） |
+| 机构 | Google DeepMind, London, UK（论文时） |
+| 代表论文 | Mathematical discoveries from program search with large language models（**#1035**，Nature 625(7995):468–475，2024，DOI `10.1038/s41586-023-06924-6`） |
+| 邮箱 | 未找到 A 级现行明文页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **LLM + 系统评估器演化程序搜索 / 函数空间搜索** → serves **posttrain / harness / zhulong / designflow / data**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+### 1576. Manish Kumar（待跟踪（只建档）· #1035 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Manish Kumar（`语言=英文(判据=印度姓名族属 + 英国机构 Google DeepMind；未发信)`） |
+| 机构 | Google DeepMind, London, UK（论文时） |
+| 代表论文 | Mathematical discoveries from program search with large language models（**#1035**，Nature 625(7995):468–475，2024，DOI `10.1038/s41586-023-06924-6`） |
+| 邮箱 | 未找到 A 级现行明文页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **LLM + 系统评估器演化程序搜索 / 函数空间搜索** → serves **posttrain / harness / zhulong / designflow / data**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+### 1577. Emilien Dupont（待跟踪（只建档）· #1035 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Emilien Dupont（`语言=法语(判据=法语姓名族属 + 英国机构 Google DeepMind；未发信)`） |
+| 机构 | Google DeepMind, London, UK（论文时） |
+| 代表论文 | Mathematical discoveries from program search with large language models（**#1035**，Nature 625(7995):468–475，2024，DOI `10.1038/s41586-023-06924-6`） |
+| 邮箱 | 未找到 A 级现行明文页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **LLM + 系统评估器演化程序搜索 / 函数空间搜索** → serves **posttrain / harness / zhulong / designflow / data**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+### 1578. Francisco J. R. Ruiz（待跟踪（只建档）· #1035 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Francisco J. R. Ruiz（`语言=西班牙语(判据=西班牙语姓名族属 + 英国机构 Google DeepMind；未发信)`） |
+| 机构 | Google DeepMind, London, UK（论文时） |
+| 代表论文 | Mathematical discoveries from program search with large language models（**#1035**，Nature 625(7995):468–475，2024，DOI `10.1038/s41586-023-06924-6`） |
+| 邮箱 | 未找到 A 级现行明文页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **LLM + 系统评估器演化程序搜索 / 函数空间搜索** → serves **posttrain / harness / zhulong / designflow / data**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+### 1579. Jordan S. Ellenberg（待跟踪（只建档）· #1035 八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jordan S. Ellenberg（`语言=英文(判据=英语姓名族属 + 美国机构；未发信)`） |
+| 机构 | University of Wisconsin–Madison（论文时） |
+| 代表论文 | Mathematical discoveries from program search with large language models（**#1035**，Nature 625(7995):468–475，2024，DOI `10.1038/s41586-023-06924-6`） |
+| 邮箱 | 未找到 A 级现行明文页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **LLM + 系统评估器演化程序搜索 / 函数空间搜索** → serves **posttrain / harness / zhulong / designflow / data**（数学/组合）；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+### 1580. Pengming Wang（待跟踪（只建档）· #1035 九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Pengming Wang（`语言=中文(判据=中文拼音姓名族属 + 美国机构（论文时 Google DeepMind）；未发信)`） |
+| 机构 | Google DeepMind, London, UK（论文时） |
+| 代表论文 | Mathematical discoveries from program search with large language models（**#1035**，Nature 625(7995):468–475，2024，DOI `10.1038/s41586-023-06924-6`） |
+| 邮箱 | 未找到 A 级现行明文页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **LLM + 系统评估器演化程序搜索 / 函数空间搜索** → serves **posttrain / harness / zhulong / designflow / data**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+### 1581. Omar Fawzi（待跟踪（只建档）· #1035 十作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Omar Fawzi（`语言=法语(判据=法语/突尼斯姓名族属 + 法国机构 Lyon；未发信)`） |
+| 机构 | University of Lyon / Inria / ENS Lyon / LIP, France（论文时） |
+| 代表论文 | Mathematical discoveries from program search with large language models（**#1035**，Nature 625(7995):468–475，2024，DOI `10.1038/s41586-023-06924-6`） |
+| 邮箱 | 未找到 A 级现行明文页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **LLM + 系统评估器演化程序搜索 / 函数空间搜索** → serves **posttrain / harness / zhulong / designflow / data**（编码/组合）；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+### 1582. Pushmeet Kohli（待跟踪（只建档）· #1035 十一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Pushmeet Kohli（`语言=英文(判据=印度裔姓名族属 + 英国机构 Google DeepMind；未发信)`） |
+| 机构 | Google DeepMind, London, UK（论文时） |
+| 代表论文 | Mathematical discoveries from program search with large language models（**#1035**，Nature 625(7995):468–475，2024，DOI `10.1038/s41586-023-06924-6`） |
+| 邮箱 | OpenAlex raw affiliation 见 `pushmeet@google.com`（论文时，未核现行主页；不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **LLM + 系统评估器演化程序搜索 / 函数空间搜索** → serves **posttrain / harness / zhulong / designflow / data**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+### 1583. Alhussein Fawzi（待跟踪（只建档）· #1035 十二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alhussein Fawzi（`语言=英文(判据=阿拉伯语系姓名族属 + 英国机构 Google DeepMind；未发信)`） |
+| 机构 | Google DeepMind, London, UK（论文时） |
+| 代表论文 | Mathematical discoveries from program search with large language models（**#1035**，Nature 625(7995):468–475，2024，DOI `10.1038/s41586-023-06924-6`） |
+| 邮箱 | OpenAlex raw affiliation 见 `afawzi@google.com`（论文时，未核现行主页；不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **LLM + 系统评估器演化程序搜索 / 函数空间搜索** → serves **posttrain / harness / zhulong / designflow / data**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+### 1584. Nathan L. Binkert（待跟踪（只建档）· #1036 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Nathan L. Binkert（`语言=英文(判据=英语姓名族属 + 美国机构；未发信)`） |
+| 机构 | Hewlett-Packard Labs, Palo Alto, CA（论文时） |
+| 代表论文 | The gem5 simulator（**#1036**，ACM SIGARCH Computer Architecture News 39(2):1–7，2011，DOI `10.1145/2024716.2024718`） |
+| 邮箱 | 未找到 A 级现行明文页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **全系统体系结构仿真 / 多 ISA / 缓存一致性与互连** → serves **designflow / harness / data / zhulong / pretrain**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+### 1585. Bradford M. Beckmann（待跟踪（只建档）· #1036 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Bradford M. Beckmann（`语言=英文(判据=英语姓名族属 + 美国机构；未发信)`） |
+| 机构 | Advanced Micro Devices, Inc., Bellevue, WA（论文时） |
+| 代表论文 | The gem5 simulator（**#1036**，ACM SIGARCH Computer Architecture News 39(2):1–7，2011，DOI `10.1145/2024716.2024718`） |
+| 邮箱 | 未找到 A 级现行明文页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **全系统体系结构仿真 / 多 ISA / 缓存一致性与互连** → serves **designflow / harness / data / zhulong / pretrain**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+### 1586. Gabriel Black（待跟踪（只建档）· #1036 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Gabriel Black（`语言=英文(判据=英语姓名族属 + 美国机构；未发信)`） |
+| 机构 | Google, Inc., Mountain View, CA（论文时） |
+| 代表论文 | The gem5 simulator（**#1036**，ACM SIGARCH Computer Architecture News 39(2):1–7，2011，DOI `10.1145/2024716.2024718`） |
+| 邮箱 | 未找到 A 级现行明文页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **全系统体系结构仿真 / 多 ISA / 缓存一致性与互连** → serves **designflow / harness / data / zhulong / pretrain**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+### 1587. Steven K. Reinhardt（待跟踪（只建档）· #1036 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Steven K. Reinhardt（`语言=英文(判据=英语姓名族属 + 美国机构；未发信)`） |
+| 机构 | Advanced Micro Devices, Inc., Bellevue, WA（论文时） |
+| 代表论文 | The gem5 simulator（**#1036**，ACM SIGARCH Computer Architecture News 39(2):1–7，2011，DOI `10.1145/2024716.2024718`） |
+| 邮箱 | 未找到 A 级现行明文页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **全系统体系结构仿真 / 多 ISA / 缓存一致性与互连** → serves **designflow / harness / data / zhulong / pretrain**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+### 1588. Ali G. Saidi（待跟踪（只建档）· #1036 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ali G. Saidi（`语言=英文(判据=英语姓名族属 + 美国机构；未发信)`） |
+| 机构 | ARM, Inc., Austin, TX（论文时） |
+| 代表论文 | The gem5 simulator（**#1036**，ACM SIGARCH Computer Architecture News 39(2):1–7，2011，DOI `10.1145/2024716.2024718`） |
+| 邮箱 | 未找到 A 级现行明文页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **全系统体系结构仿真 / 多 ISA / 缓存一致性与互连** → serves **designflow / harness / data / zhulong / pretrain**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+### 1589. Arkaprava Basu（待跟踪（只建档）· #1036 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Arkaprava Basu（`语言=英文(判据=英语姓名族属 + 美国机构；未发信)`） |
+| 机构 | University of Wisconsin–Madison（论文时） |
+| 代表论文 | The gem5 simulator（**#1036**，ACM SIGARCH Computer Architecture News 39(2):1–7，2011，DOI `10.1145/2024716.2024718`） |
+| 邮箱 | 未找到 A 级现行明文页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **全系统体系结构仿真 / 多 ISA / 缓存一致性与互连** → serves **designflow / harness / data / zhulong / pretrain**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+### 1590. Joel Hestness（待跟踪（只建档）· #1036 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Joel Hestness（`语言=英文(判据=英语姓名族属 + 美国机构；未发信)`） |
+| 机构 | University of Texas at Austin（论文时） |
+| 代表论文 | The gem5 simulator（**#1036**，ACM SIGARCH Computer Architecture News 39(2):1–7，2011，DOI `10.1145/2024716.2024718`） |
+| 邮箱 | 未找到 A 级现行明文页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **全系统体系结构仿真 / 多 ISA / 缓存一致性与互连** → serves **designflow / harness / data / zhulong / pretrain**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+### 1591. Derek R. Hower（待跟踪（只建档）· #1036 八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Derek R. Hower（`语言=英文(判据=英语姓名族属 + 美国机构；未发信)`） |
+| 机构 | University of Wisconsin–Madison（论文时） |
+| 代表论文 | The gem5 simulator（**#1036**，ACM SIGARCH Computer Architecture News 39(2):1–7，2011，DOI `10.1145/2024716.2024718`） |
+| 邮箱 | 未找到 A 级现行明文页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **全系统体系结构仿真 / 多 ISA / 缓存一致性与互连** → serves **designflow / harness / data / zhulong / pretrain**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+### 1592. Tushar Krishna（待跟踪（只建档）· #1036 九作；现 Georgia Tech（未逐字核））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tushar Krishna（`语言=英文(判据=英语姓名族属 + 美国机构；未发信)`） |
+| 机构 | Massachusetts Institute of Technology（论文时） |
+| 代表论文 | The gem5 simulator（**#1036**，ACM SIGARCH Computer Architecture News 39(2):1–7，2011，DOI `10.1145/2024716.2024718`） |
+| 邮箱 | 未找到 A 级现行明文页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **全系统体系结构仿真 / 多 ISA / 缓存一致性与互连** → serves **designflow / harness / data / zhulong / pretrain**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+### 1593. Somayeh Sardashti（待跟踪（只建档）· #1036 十作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Somayeh Sardashti（`语言=英文(判据=英语姓名族属 + 美国机构；未发信)`） |
+| 机构 | University of Wisconsin–Madison（论文时） |
+| 代表论文 | The gem5 simulator（**#1036**，ACM SIGARCH Computer Architecture News 39(2):1–7，2011，DOI `10.1145/2024716.2024718`） |
+| 邮箱 | 未找到 A 级现行明文页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **全系统体系结构仿真 / 多 ISA / 缓存一致性与互连** → serves **designflow / harness / data / zhulong / pretrain**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+### 1594. Rathijit Sen（待跟踪（只建档）· #1036 十一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Rathijit Sen（`语言=英文(判据=英语姓名族属 + 美国机构；未发信)`） |
+| 机构 | University of Wisconsin–Madison（论文时） |
+| 代表论文 | The gem5 simulator（**#1036**，ACM SIGARCH Computer Architecture News 39(2):1–7，2011，DOI `10.1145/2024716.2024718`） |
+| 邮箱 | 未找到 A 级现行明文页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **全系统体系结构仿真 / 多 ISA / 缓存一致性与互连** → serves **designflow / harness / data / zhulong / pretrain**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+### 1595. Korey Sewell（待跟踪（只建档）· #1036 十二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Korey Sewell（`语言=英文(判据=英语姓名族属 + 美国机构；未发信)`） |
+| 机构 | University of Michigan, Ann Arbor（论文时） |
+| 代表论文 | The gem5 simulator（**#1036**，ACM SIGARCH Computer Architecture News 39(2):1–7，2011，DOI `10.1145/2024716.2024718`） |
+| 邮箱 | 未找到 A 级现行明文页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **全系统体系结构仿真 / 多 ISA / 缓存一致性与互连** → serves **designflow / harness / data / zhulong / pretrain**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+### 1596. Muhammad Shoaib（待跟踪（只建档）· #1036 十三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Muhammad Shoaib（`语言=英文(判据=英语姓名族属 + 美国机构；未发信)`） |
+| 机构 | University of Wisconsin–Madison（论文时） |
+| 代表论文 | The gem5 simulator（**#1036**，ACM SIGARCH Computer Architecture News 39(2):1–7，2011，DOI `10.1145/2024716.2024718`） |
+| 邮箱 | 未找到 A 级现行明文页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **全系统体系结构仿真 / 多 ISA / 缓存一致性与互连** → serves **designflow / harness / data / zhulong / pretrain**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+### 1597. Nilay Vaish（待跟踪（只建档）· #1036 十四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Nilay Vaish（`语言=英文(判据=英语姓名族属 + 美国机构；未发信)`） |
+| 机构 | University of Wisconsin–Madison（论文时） |
+| 代表论文 | The gem5 simulator（**#1036**，ACM SIGARCH Computer Architecture News 39(2):1–7，2011，DOI `10.1145/2024716.2024718`） |
+| 邮箱 | 未找到 A 级现行明文页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **全系统体系结构仿真 / 多 ISA / 缓存一致性与互连** → serves **designflow / harness / data / zhulong / pretrain**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+### 1598. Mark D. Hill（待跟踪（只建档）· #1036 十五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mark D. Hill（`语言=英文(判据=英语姓名族属 + 美国机构；未发信)`） |
+| 机构 | University of Wisconsin–Madison（论文时） |
+| 代表论文 | The gem5 simulator（**#1036**，ACM SIGARCH Computer Architecture News 39(2):1–7，2011，DOI `10.1145/2024716.2024718`） |
+| 邮箱 | 未找到 A 级现行明文页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **全系统体系结构仿真 / 多 ISA / 缓存一致性与互连** → serves **designflow / harness / data / zhulong / pretrain**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+### 1599. David A. Wood（待跟踪（只建档）· #1036 十六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | David A. Wood（`语言=英文(判据=英语姓名族属 + 美国机构；未发信)`） |
+| 机构 | University of Wisconsin–Madison（论文时） |
+| 代表论文 | The gem5 simulator（**#1036**，ACM SIGARCH Computer Architecture News 39(2):1–7，2011，DOI `10.1145/2024716.2024718`） |
+| 邮箱 | 未找到 A 级现行明文页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **全系统体系结构仿真 / 多 ISA / 缓存一致性与互连** → serves **designflow / harness / data / zhulong / pretrain**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+### 1600. Stephen E. Robertson（待跟踪（只建档）· #1037 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Stephen E. Robertson（`语言=英文(判据=英语姓名族属 + 英国机构 Microsoft Research；未发信)`） |
+| 机构 | Microsoft Research, Cambridge, UK（论文时） |
+| 代表论文 | The Probabilistic Relevance Framework: BM25 and Beyond（**#1037**，Foundations and Trends in Information Retrieval 4(1-2):1–174，2009，DOI `10.1561/1500000019`） |
+| 邮箱 | 未找到 A 级现行明文页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **概率检索框架 / BM25 / BM25F / 参数优化** → serves **data / harness / zhulong / posttrain / pretrain**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+### 1601. Hugo Zaragoza（待跟踪（只建档）· #1037 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hugo Zaragoza（`语言=西班牙语(判据=西班牙语姓名族属 + 西班牙机构 Yahoo! Research；未发信)`） |
+| 机构 | Yahoo! Research, Barcelona, Spain（论文时） |
+| 代表论文 | The Probabilistic Relevance Framework: BM25 and Beyond（**#1037**，Foundations and Trends in Information Retrieval 4(1-2):1–174，2009，DOI `10.1561/1500000019`） |
+| 邮箱 | 未找到 A 级现行明文页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **概率检索框架 / BM25 / BM25F / 参数优化** → serves **data / harness / zhulong / posttrain / pretrain**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
