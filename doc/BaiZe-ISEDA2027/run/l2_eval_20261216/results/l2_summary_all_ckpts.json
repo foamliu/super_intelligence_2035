@@ -97,14 +97,25 @@
       "l2_avg": 0.2683,
       "n_complete": 6
     },
+    "sft_dolly_metamath_final": {
+      "gsm8k": 0.15,
+      "math": null,
+      "humaneval": null,
+      "mbpp": null,
+      "bbh": null,
+      "mmlu": null,
+      "l2_avg": 0.15,
+      "n_complete": 1
+    },
     "sft_magicoder_final": {
       "gsm8k": 0.18,
       "math": 0.03,
       "humaneval": 0.32,
       "mbpp": 0.06,
       "bbh": 0.54,
-      "l2_avg": 0.226,
-      "n_complete": 5
+      "mmlu": 0.2,
+      "l2_avg": 0.2217,
+      "n_complete": 6
     },
     "sft_metamath_final": {
       "gsm8k": 0.22,
@@ -118,6 +129,11 @@
     },
     "sft_metamath_magicoder_final": {
       "gsm8k": 0.18,
+      "math": null,
+      "humaneval": null,
+      "mbpp": null,
+      "bbh": null,
+      "mmlu": null,
       "l2_avg": 0.18,
       "n_complete": 1
     },
