@@ -79,10 +79,10 @@ ETA: (实测 2026-12-18 10:27 刷新(T59) · 主窗口 T2=09:52→now + 短窗 T
   中途改会让 6 臂前后不一致（自造口径漂移），代价 > 收益。官方 eval 默认同为 1800s。
   执行动作：报告中把 wall>=1790 的题单列一列（标 timeout-budget），从能力结论中剥离（铁律2 infra≠能力）。下一轮是否改 2400s 由用户令决定。 -->
 ```
-        PHASE:        Phase 10 · 五组并发评测并行：(A) deepseek-v4-pro SWE-bench 6×500（1213：arm0-4 报告已出；🔴 arm5 qiming 假 patch 删 323 infra resume 重跑中 [280/323] 剩~43）· (B) qwen/kimi/glm/flash 4 组 SWE-bench 6×500（✅ glm/kimi/flash 全完成出报告；🔴 qwen arm5 resume 中 [355/441] 剩~86）· (C) ✅ TB doubao 6×89 首轮已收口(1214) · (D) ✅ TB 2.1 enableBash 修复后重跑已全收口+eval+对照报告(1219)
-                         当前动作:    12-20 11:25 例行巡检(无新令)：两 12-20 令均已交付/定性(RSI-Infra-Bench GPU 硬阻塞 task.toml `gpu_types=["H200"]`+`MIN_GPU_MEMORY_GIB=130` 本机 8×H100 80GiB 必拒；qiming RCA 报告+JSON 已落盘)。✅ relay 4104252 ppid=1 健康(单实例)。✅ 两 qiming arm5 resume 串行推进均真 patch(rc=0/tok_in>0 无 0-token 假 patch)+429 间歇自愈——1213 PID 3603033 文件457 日志[280/323] sphinx-8035 剩~43；qwen PID 437097 文件408 日志[355/441] sphinx-9230 剩~86(TIMEOUT 密集 1920s)。✅ 0 runaway(高 RSS 56GB×N 全 pretrain 别线，qiming RSS 64/220MB 正常)。inbox RUN_ID 仍 366 无新令(mtime 12-12)。ERROR=0。
-                         下一步:    ① RSI-Infra-Bench：等用户/运维裁定 H200 级 GPU 主机或换评测集(硬阻塞，本机无 H200)。② 1213 arm5 resume 收口(剩~43)→ scan 复扫假 patch → arm5 重 eval → 重出 1213 报告。③ qwen arm5 resume 收口(剩~86)→ scan --apply 清假 patch(arm5 infra=32:27 fake+5 empty 0-token + arm0 3 zero_usage) → eval → 报告。④ 巡检 relay+进度。
-                        阻塞:        RSI-Infra-Bench 硬阻塞=无 H200 级(≥130GiB) GPU（本机/.12/.29 均 H100 80GB，源码实锤必拒），需用户/运维给硬件或换评测集。另两 qiming arm5 resume 串行推进(各需数小时~1天)。
+        PHASE:        Phase 10 · 五组并发评测并行：(A) deepseek-v4-pro SWE-bench 6×500（1213：arm0-4 报告已出；🔴 arm5 qiming 假 patch 删 323 infra resume 重跑中 [284/323] 剩~39）· (B) qwen/kimi/glm/flash 4 组 SWE-bench 6×500（✅ glm/kimi/flash 全完成出报告；🔴 qwen arm5 resume 中 [355/441] 剩~86）· (C) ✅ TB doubao 6×89 首轮已收口(1214) · (D) ✅ TB 2.1 enableBash 修复后重跑已全收口+eval+对照报告(1219)
+                          当前动作:    12-20 11:36 例行巡检(无新令)：两 12-20 令均已交付/定性(RSI-Infra-Bench GPU 硬阻塞 task.toml `gpu_types=["H200"]`+`MIN_GPU_MEMORY_GIB=130` 本机 8×H100 80GiB 必拒；qiming RCA 报告+JSON 已落盘)。✅ relay 4104252 ppid=1 健康(单实例)。✅ 两 qiming arm5 resume 串行推进均真 patch(rc=0/tok_in>0 无 0-token 假 patch)+429 间歇自愈——1213 PID 3603033 文件460 日志[284/323] sphinx-8269 剩~39(上题 PATCH 3803B wall=360s)；qwen PID 437097 文件408 日志[355/441] sphinx-9230 剩~86(TIMEOUT 密集 1920s)。✅ 0 runaway(高 RSS 57GB×N 全 pretrain 别线，qiming RSS 64/220MB 正常)。inbox RUN_ID 仍 366 无新令(mtime 12-12)。ERROR=0。
+                          下一步:    ① RSI-Infra-Bench：等用户/运维裁定 H200 级 GPU 主机或换评测集(硬阻塞，本机无 H200)。② 1213 arm5 resume 收口(剩~39)→ scan 复扫假 patch → arm5 重 eval → 重出 1213 报告。③ qwen arm5 resume 收口(剩~86)→ scan --apply 清假 patch(arm5 infra=32:27 fake+5 empty 0-token + arm0 3 zero_usage) → eval → 报告。④ 巡检 relay+进度。
+                          阻塞:        RSI-Infra-Bench 硬阻塞=无 H200 级(≥130GiB) GPU（本机/.12/.29 均 H100 80GB，源码实锤必拒），需用户/运维给硬件或换评测集。另两 qiming arm5 resume 串行推进(各需数小时~1天)。
          ERROR_COUNT:  0
 ```
 
