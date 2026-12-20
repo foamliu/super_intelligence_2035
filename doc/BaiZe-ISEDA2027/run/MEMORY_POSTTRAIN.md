@@ -3,9 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [04:35] **wake2315 · 心跳：ck18/ck19 双 SFT 仍活(GPU4-5 100%) · log 正常刷新 · 无新令 · relay 健康 · vision 活着 · git behind1→merged**：relay **3859513** 活（ppid=1，自 12-17 14:05）；ops inbox 仍 RUN 366（无新令）；git fetch → behind 1 → `git merge origin/main`（5f7a894831..41aa5be7c7，data 灾难恢复 50d67b7c25 落地）→ `0 0` 对齐。① **full MetaMath 393K SFT (ck18, GPU4)** PID 1266964 活（etime 12h14m），step **4390/12311**(35.7%) @04:32 loss=0.2884 lr=7.64e-6 9.9s/step，ETA ~21.8h~12-22 02:16。② **combined_large_200k hlr SFT (ck19, GPU5)** PID 1294554 活（etime 11h46m），step **3410/6122**(55.7%) @04:32 loss=0.2709 lr=2.24e-5 12.3s/step，ETA ~9.3h~12-21 13:50。③ **17 ckpt L2 全闭 6/6**，最佳=sft_combined_large_200k=27.5%（base 23.5%，MiniCPM5-2B 目标 58.5%）。④ **wait-then-L2 wrappers 活**：PID 1520179/1520180。⑤ **vision.17 = 活着**：PID 2121613 活，log mtime 04:32（cline exit 0，push 中）。**下一步**：等 ck19 完（~13:50）→wait wrapper 自动起 L2 → 等 ck18 完（~12-22 02:16）→ L2 → 聚合 L2 总表（17→19 ckpt）。
+> [04:42] **wake2316 · 心跳：ck18/ck19 双 SFT 活(GPU4-5 100%) · 无新令 · relay/vision 健康 · git 0/0**：relay **3859513** 活（ppid=1）；ops inbox 仍 RUN 366（无新令）；git fetch → behind 1（pretrain wake1221-0438）→ merge → `0 0`。① **ck18 full MetaMath 393K (GPU4)** PID 1266964 活（etime 12h24m），step **4450/12311**(36.2%) @04:42 loss=0.2210 lr=7.57e-6 9.9s/step，ETA ~21.6h~12-22 02:20。② **ck19 combined_large hlr (GPU5)** PID 1294554 活（etime 11h55m），step **3450/6122**(56.4%) @04:41 loss=0.1977 lr=2.18e-5 12.3s/step，ETA ~9.1h~12-21 13:45。③ wait-then-L2 wrappers PID 1520179/1520180 活。④ vision PID 2121613 活，log mtime 04:41。**下一步**：等 ck19 完（~13:45）→wait wrapper 自动起 L2 → 等 ck18 完（~12-22 02:20）→ L2 → 聚合 L2 总表（17→19 ckpt）。
 >
-> 📦 **wake2314（2026-12-21 04:20 · 心跳 · 已归档）**→ 要点：ck18 step4320 / ck19 step3350；git synced 51a6d82c95 0/0。
+> 📦 **wake2314–2315（2026-12-21 04:20~04:35 · 心跳 · 已归档）**→ 要点：ck18 step4320→4390 / ck19 step3350→3410；git synced 0/0。
 >
 > 📦 **wake2307–2309（2026-12-21 03:12~03:28 · 心跳 · 已归档）**→ 要点：ck18 step3900→4000 / ck19 step3010→3090；git synced 6722f643e1 0/0。
 >
