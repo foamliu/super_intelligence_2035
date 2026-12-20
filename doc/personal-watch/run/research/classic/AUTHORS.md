@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-20 15:0x · r484 · 15:00 时窗）**：作者 **1629** 人（编号最大 **1629**，本轮 **+6**：#1047 k-means++ → **David Arthur**（论文时 Stanford University；`theory.stanford.edu/~darthur/` 本轮 `404`、无 A 级现行明文页 ⇒ 只建档）· **Sergei Vassilvitskii**（论文时 Stanford University；现 Google New York，主页 `https://theory.stanford.edu/~sergei/` `200` / 63,384 B 无明文邮箱 ⇒ 只建档）/ #1048 Affinity Propagation → **Brendan J. Frey**（现 University of Toronto ECE / Biomedical Engineering；官方页 `https://www.ece.utoronto.ca/people/frey-b/` `200` / 87,673 B 明文 `frey@psi.utoronto.ca` ⇒ **A 级**；未发信：无 xianlun 中文版）· **Delbert Dueck**（论文时 University of Toronto；无 A 级明文现行页 ⇒ 只建档）/ #1049 Mean Shift → **Dorin Comaniciu**（论文时 Siemens Corporate Research；无 A 级明文现行页 ⇒ 只建档）· **Peter Meer**（论文时 Rutgers University ECE；Rutgers 官方页本轮 `403` ⇒ 只建档）；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+0**：守 §4.5，本轮新收经典无 xianlun 中文版 ⇒ 不发信；今日 **2/36**）· 实质回信 **22 封 / 21 人 ≈5.35%**（22/411）· 婉拒 **4** · 自动 **1** · 退信 **27** · 无应答(>14d) **32** · 未到期 **325**（22+4+1+27+32+325=411 ✔；IMAP 只读 INBOX 119，无增）
 > **当前计数（2026-12-20 14:0x · r483 · 14:00 时窗）**：作者 **1623** 人（编号最大 **1623**，本轮 **+4**：#1044 Volcano → **Goetz Graefe**（论文时 Portland State University；主页 `https://web.cecs.pdx.edu/~graefe/` 本轮 `500` ⇒ 只建档；语言=德文〔判据=姓名族属 Goetz〕）/ #1045 Neocognitron → **Kunihiko Fukushima**（论文时 NHK Broadcasting Science Research Laboratories；无 A 级明文现行页、旧页本轮 `502` ⇒ 只建档；语言=日文〔判据=姓名族属〕）/ #1046 No Free Lunch Theorems → **David H. Wolpert**（现 Santa Fe Institute / 论文时 IBM Almaden；SFI profile `https://www.santafe.edu/people/profile/david-wolpert` `200` / 154,752 B 明文 `david.h.wolpert@gmail.com` ⇒ **A 级**；未发信：无 xianlun 中文版）· **William G. Macready**（论文时 IBM Almaden；LinkedIn 本轮 `451`、无 A 级现行明文页 ⇒ 只建档）；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+0**：守 §4.5，本轮新收经典无 xianlun 中文版 ⇒ 不发信；今日 **2/36**）· 实质回信 **22 封 / 21 人 ≈5.35%**（22/411）· 婉拒 **4** · 自动 **1** · 退信 **27** · 无应答(>14d) **32** · 未到期 **325**（22+4+1+27+32+325=411 ✔；IMAP 只读 INBOX 119，无增）
 > **当前计数（2026-12-20 13:0x · r482 · 13:00 时窗）**：作者 **1619** 人（编号最大 **1619**，本轮 **+9**：#1041 A Few Useful Things to Know About Machine Learning → **Pedro Domingos**（University of Washington；主页 `https://homes.cs.washington.edu/~pedrod/` `200` / 54,486 B 明文 `pedrod@cs.washington.edu` + PDF 尾注明文 ⇒ **A 级**；主页外链 `twitter.com/pmddomingos` 单源未核验；未发信：无 xianlun 中文版）/ #1042 Explaining and Harnessing Adversarial Examples → 3 位作者均既有：**#98 Ian J. Goodfellow** · **#605 Jonathon Shlens** · **#102 Christian Szegedy**（均增补 #1042，不新建档）/ #1043 SIS: A System for Sequential Circuit Synthesis → **Ellen M. Sentovich** · **Kanwar Jit Singh** · **Luciano Lavagno** · **Cho Moon** · **Rajeev Murgai** · **Alexander Saldanha** · **Hamid Savoj** · **Paul R. Stephan**（8；论文时 University of California, Berkeley EECS / ERL；PDF 未含邮箱、未检索 A 级现行页 ⇒ 只建档）；既有 **#664 Robert K. Brayton** / **#748 Alberto L. Sangiovanni-Vincentelli** 增补 #1043；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+0**：守 §4.5，本轮新收经典无 xianlun 中文版 ⇒ 不发信；今日 **2/36**）· 实质回信 **22 封 / 21 人 ≈5.35%**（22/411）· 婉拒 **4** · 自动 **1** · 退信 **27** · 无应答(>14d) **32** · 未到期 **325**（22+4+1+27+32+325=411 ✔；IMAP 只读 INBOX 119，无增）
 > **当前计数（2026-12-20 12:0x · r481 · 12:00 时窗）**：作者 **1610** 人（编号最大 **1610**，本轮 **+9**：#1038 Instance Normalization → **Dmitry Ulyanov** · **Andrea Vedaldi** · **Victor Lempitsky**（3；论文时 Skoltech & Yandex / University of Oxford / Skoltech；PDF 2016 旧邮箱不用于联系 ⇒ 只建档）/ #1039 A Neural Algorithm of Artistic Style → **Leon A. Gatys** · **Alexander S. Ecker** · **Matthias Bethge**（3；论文时 University of Tübingen / MPI for Biological Cybernetics / Baylor College of Medicine；PDF 2015 旧邮箱不用于联系 ⇒ 只建档）/ #1040 Practical Bayesian Optimization of Machine Learning Algorithms → **Jasper Snoek** · **Hugo Larochelle** · **Ryan P. Adams**（3；论文时 University of Toronto / Université de Sherbrooke / Harvard University；只建档）；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+0**：守 §4.5，现有译版候选均已发/同论文 ≤1，本轮新收经典无 xianlun 中文版 ⇒ 不发信；今日 **2/36**）· 实质回信 **22 封 / 21 人 ≈5.35%**（22/411）· 婉拒 **4** · 自动 **1** · 退信 **27** · 无应答(>14d) **32** · 未到期 **325**（22+4+1+27+32+325=411 ✔；IMAP 只读 INBOX 119，无增）
@@ -21773,3 +21774,87 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | **优化理论 / 无免费午餐 / 启发式优化** → serves **pretrain / posttrain / zhulong / harness / data / designflow / vision**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+
+### 1624. David Arthur（待跟踪（只建档）· k-means++ #1047 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | David Arthur（`语言=英文(判据=英文姓名族属 + 美国 Stanford 论文时；未发信)`） |
+| 机构 | Stanford University（论文时；PDF 首页脚注 / OpenAlex） |
+| 代表论文 | k-means++: The Advantages of Careful Seeding（**#1047** 一作，SODA 2007 pp.1027–1035） |
+| 邮箱 | 未找到 A 级现行明文页（`https://theory.stanford.edu/~darthur/` 本轮 `404`）⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **聚类 / 随机化播种 / 算法** → serves **data / zhulong / harness / pretrain / designflow / vision**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+
+### 1625. Sergei Vassilvitskii（待跟踪（只建档）· k-means++ #1047 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sergei Vassilvitskii（`语言=英文(判据=美国机构为主（Stanford→Google）；姓氏俄源；未发信)`） |
+| 机构 | Google New York（现，Distinguished Scientist / Senior Research Director〔主页〕）；论文时 Stanford University |
+| 代表论文 | k-means++: The Advantages of Careful Seeding（**#1047** 二作，SODA 2007 pp.1027–1035） |
+| 邮箱 | 主页 `https://theory.stanford.edu/~sergei/` `200` / 63,384 B 未读到明文邮箱（不猜规范地址）⇒ 只建档 |
+| 主页 | <https://theory.stanford.edu/~sergei/> |
+| X 账号 | 未找到 X（页内无个人 handle；不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **聚类 / 算法 / 数据价值与合成数据** → serves **data / zhulong / harness / pretrain / designflow / vision**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+
+### 1626. Brendan J. Frey（待跟踪（A 级邮箱已核，未发信）· Affinity Propagation #1048 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Brendan J. Frey（`语言=英文(判据=英文姓名族属 + 加拿大 University of Toronto；未发信)`） |
+| 机构 | University of Toronto（现，Electrical & Computer Engineering / Biomedical Engineering, Professor）；论文时 University of Toronto ECE |
+| 代表论文 | Clustering by Passing Messages Between Data Points（**#1048** 一作，Science 315(5814):972–976，2007） |
+| 邮箱 | `frey@psi.utoronto.ca`（**A 级**：UofT 官方 ECE 页 `https://www.ece.utoronto.ca/people/frey-b/` `200` / 87,673 B 明文，2026-12-20 实测） |
+| 主页 | <https://www.ece.utoronto.ca/people/frey-b/>（官方页面）；`https://www.cs.toronto.edu/~frey/` 仅 209 B 跳转壳 |
+| X 账号 | 未找到 X（官方页仅 `twitter.com/eceuoft`，无本人 handle；不猜） |
+| 状态 | **待跟踪**（未发信：无 xianlun 中文版，守 §4.5） |
+| 备注 | **聚类 / 概率图模型 / 机器学习** → serves **data / vision / harness / zhulong / designflow / pretrain**；未发信：无 xianlun 中文版。 |
+
+
+### 1627. Delbert Dueck（待跟踪（只建档）· Affinity Propagation #1048 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Delbert Dueck（`语言=英文(判据=英文姓名族属 + 加拿大 Toronto 论文时；未发信)`） |
+| 机构 | University of Toronto, Department of Electrical and Computer Engineering（论文时；OpenAlex） |
+| 代表论文 | Clustering by Passing Messages Between Data Points（**#1048** 二作，Science 315(5814):972–976，2007） |
+| 邮箱 | 未找到 A 级现行明文页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **聚类 / 消息传递 / 机器学习** → serves **data / vision / harness / zhulong / designflow / pretrain**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+
+### 1628. Dorin Comaniciu（待跟踪（只建档）· Mean Shift #1049 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Dorin Comaniciu（`语言=英文(判据=美国机构（论文时 Siemens Corporate Research）；未发信)`） |
+| 机构 | Siemens Corporate Research, Imaging and Visualization Department, Princeton, NJ（论文时；OpenAlex） |
+| 代表论文 | Mean Shift: A Robust Approach Toward Feature Space Analysis（**#1049** 一作，IEEE TPAMI 24(5):603–619，2002） |
+| 邮箱 | 未找到 A 级现行明文页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **计算机视觉 / 图像分割 / 特征空间分析** → serves **vision / data / harness / zhulong / designflow / pretrain**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+
+### 1629. Peter Meer（待跟踪（只建档）· Mean Shift #1049 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Peter Meer（`语言=英文(判据=英文姓名族属 + 美国 Rutgers University；未发信)`） |
+| 机构 | Rutgers, The State University of New Jersey, Electrical and Computer Engineering（论文时；OpenAlex） |
+| 代表论文 | Mean Shift: A Robust Approach Toward Feature Space Analysis（**#1049** 二作，IEEE TPAMI 24(5):603–619，2002） |
+| 邮箱 | 未找到 A 级现行明文页（Rutgers 官方页本轮 `403`）⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **计算机视觉 / 鲁棒估计 / 图像分割** → serves **vision / data / harness / zhulong / designflow / pretrain**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |

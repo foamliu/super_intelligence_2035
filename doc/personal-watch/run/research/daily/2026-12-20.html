@@ -948,8 +948,84 @@
 </div>
 
 
+<h3 class="sec">r484 时窗快照（15:00 时窗 · A 今日 5/5 满不新收 · B +3 → 1049 · 作者网 +6 → 1629 · 发信 +0 → 411 · 回信 0 新 · 每日译介 0 新）</h3>
+<div class="card">
+<table class="lines">
+<tr><th>项</th><th>详情</th></tr>
+<tr><td><b>A 轨</b></td><td>今日 5/5 已满（r473 一次收满）⇒ 0 新收；<code>SEEN.md</code> / <code>papers.jsonl</code>（532）不变。</td></tr>
+<tr><td><b>B 轨三源 / PDF</b></td><td>OpenAlex 3/3 <code>200</code>（#1047 13048 / #1048 7634 / #1049 13055）；Crossref 1/3 <code>200</code>（#1048 5690 / #1049 9261；#1047 检索仅返回他文、无原论文记录）；Semantic Scholar 3/3 <code>429</code> 未取得（多次重试如实标）；PDF #1047 Stanford 作者镜像 <code>200</code> / 243,228 B / 9 页 / 6,293 词；#1048 未取〔Science closed；作者页 404〕、#1049 未取〔IEEE closed；镜像 404/502〕，摘要据 OpenAlex；条目级查重 0。</td></tr>
+<tr><td><b>发信 / 回信</b></td><td>发信 +0 → <b>411</b>（今日 2/36；守 §4.5）；回信：IMAP INBOX 119（无增）⇒ 0 新；实质 22 封/21 人 ≈5.35% + 婉拒 4 = 26 封/24 人 ≈6.33%（26/411）。</td></tr>
+<tr><td><b>作者网</b></td><td>+6 → <b>1629</b>（X 252 不变）：#1624 David Arthur（只建档）· #1625 Sergei Vassilvitskii（只建档）· #1626 Brendan J. Frey（A 级 <code>frey@psi.utoronto.ca</code>）· #1627 Delbert Dueck（只建档）· #1628 Dorin Comaniciu（只建档）· #1629 Peter Meer（只建档）。</td></tr>
+<tr><td><b>每日译介</b></td><td>本轮 0 新（今日 2 篇达标：<code>2612.26972v1</code> + <code>2612.29384v1</code>）；<code>0807.3917v1</code> BLOCKED 缺 <code>pstricks.tex</code>。</td></tr>
+</table>
+</div>
+
+<h3 class="sec">B 轨 · 经典论文（r484 +3 → 1049 · #1047–#1049）</h3>
+<div class="card">
+<h4>#1047 · k-means++: The Advantages of Careful Seeding（Arthur · Vassilvitskii · 随机化播种 k-means）</h4>
+<table class="lines">
+<tr><th>作者 / 机构</th><td>David Arthur · Sergei Vassilvitskii（论文时 Stanford University）</td></tr>
+<tr><th>年份 / 出处</th><td>2007 · Proceedings of SODA 2007 pp.1027–1035（无 DOI；OpenAlex 记 2007-01-07）</td></tr>
+<tr><th>被引数</th><td>OpenAlex <b>13048</b> / Crossref 未收录（检索仅返回他文、无原论文记录） / Semantic Scholar <code>429</code> 未取得（查询日 2026-12-20；禁跨源比较）— ≥500</td></tr>
+<tr><th>一句话贡献</th><td>k-means 的简单随机化播种（按数据点对势能 φ 的贡献概率选取下一个中心）得到 k-means++；Theorem 1.1：E[φ] ≤ 8(ln k + 2)φ_OPT，对所有数据集 Θ(log k)-competitive（摘要；正文亦写 O(log k)-competitive），分析在常数因子内紧且可扩展到 k-median 与任意度量空间；初步实验显示相对标准 k-means 常显著改善精度与速度。PDF Stanford 作者镜像 200 / 9 页 / 6,293 词已核。</td></tr>
+<tr><th>与我们工作的关系</th><td><b>data / zhulong / harness（主）</b> 聚类/子采样/中心选取、聚类对比固定初始化与多 seed、评测记录 seed 与初始化；<b>pretrain / vision / designflow（次）</b> 语料聚类、特征聚类、评测集分桶。</td></tr>
+<tr><th>核验</th><td>条目级查重 0；OpenAlex 200；Crossref 未收录；S2 429 未取得；PDF Stanford 作者镜像 200（243,228 B / 9 页 / 6,293 词）。</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h4>#1048 · Clustering by Passing Messages Between Data Points（Frey · Dueck · Affinity Propagation）</h4>
+<table class="lines">
+<tr><th>作者 / 机构</th><td>Brendan J. Frey · Delbert Dueck（论文时 University of Toronto, Department of Electrical and Computer Engineering）</td></tr>
+<tr><th>年份 / 出处</th><td>2007 · Science 315(5814):972–976 · DOI <code>10.1126/science.1136800</code>（OA 记 online 2007-01-12 / CR 记 issue 2007-02-16 已标）</td></tr>
+<tr><th>被引数</th><td>OpenAlex <b>7634</b> / Crossref <b>5690</b> / Semantic Scholar <code>429</code> 未取得（查询日 2026-12-20；禁跨源比较）— ≥500</td></tr>
+<tr><th>一句话贡献</th><td>提出 affinity propagation：以数据点两两相似度为输入、在数据点间交换实值消息，逐步涌现高质量 exemplars（代表点）与对应聚类；用于人脸图像聚类、微阵列基因发现、手稿代表句与航线城市识别，误差更低且耗时不到对比方法 1/100。PDF 未取（Science closed；作者页镜像 404），摘要据 OpenAlex 已核。</td></tr>
+<tr><th>与我们工作的关系</th><td><b>data / vision / harness（主）</b> exemplar/中心选取（无需预设 k）、图像/波形聚类与代表样本选择、评测集分桶与相似度定义入账；<b>zhulong / designflow / pretrain（次）</b> 消融分桶、造题去重、语料聚类。</td></tr>
+<tr><th>核验</th><td>条目级查重 0；OpenAlex 200；Crossref 200；S2 429 未取得；PDF 未取（Science closed；作者页 404）。</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h4>#1049 · Mean Shift: A Robust Approach Toward Feature Space Analysis（Comaniciu · Meer · 特征空间分析）</h4>
+<table class="lines">
+<tr><th>作者 / 机构</th><td>Dorin Comaniciu · Peter Meer（论文时 Siemens Corporate Research / Rutgers University）</td></tr>
+<tr><th>年份 / 出处</th><td>2002-05 · IEEE TPAMI 24(5):603–619 · DOI <code>10.1109/34.1000236</code></td></tr>
+<tr><th>被引数</th><td>OpenAlex <b>13055</b> / Crossref <b>9261</b> / Semantic Scholar <code>429</code> 未取得（查询日 2026-12-20；禁跨源比较）— ≥500</td></tr>
+<tr><th>一句话贡献</th><td>分析复杂多峰特征空间、刻画任意形状簇的非参数技术：以 mean shift 为基本模块，证明离散数据递归 mean shift 收敛到潜在密度函数最近驻点；建立与 Nadaraya–Watson 核回归、稳健 M-estimator 关系；给出保边平滑与图像分割两种低层视觉应用（唯一用户参数=分析分辨率，灰度/彩色图像均可），并有大量实验。PDF 未取（IEEE closed；镜像 404/502），摘要据 OpenAlex 已核。</td></tr>
+<tr><th>与我们工作的关系</th><td><b>vision / data / harness（主）</b> 特征空间聚类/分割/保边平滑、带宽与模式数口径、多峰分布分析；<b>zhulong / designflow / pretrain（次）</b> 消融分桶、图像题判分参考、特征分布分析。</td></tr>
+<tr><th>核验</th><td>条目级查重 0；OpenAlex 200；Crossref 200；S2 429 未取得；PDF 未取（IEEE closed；镜像 404/502）。</td></tr>
+</table>
+</div>
+
+<h3 class="sec">对各线的可执行建议（6 线 · r484 增量 · B 轨 #1047–#1049）</h3>
+<div class="card">
+<table class="lines">
+<tr><th>线</th><th>可执行建议（r484）</th></tr>
+<tr><td><b>pretrain</b></td><td>① 数据去重/配比分桶聚类固定初始化（k-means++）与 seed，报多 seed 波动（#1047）；② 语料聚类基线写清相似度与 exemplar 数（无需预设 k）（#1048）；③ 特征空间模式检测报带宽/分辨率参数（#1049）。</td></tr>
+<tr><td><b>posttrain</b></td><td>① 小样本划分/聚类分桶固定 seed 与初始化，避免分桶偶然性被当方法提升（#1047）；② 样本代表性选择记录消息模型与偏好参数（#1048）；③ 特征分布分析报告带宽与模式数（#1049）。</td></tr>
+<tr><td><b>vision</b></td><td>① 视觉聚类/分割基线报带宽/分辨率、色彩空间与模式数（#1049）；② 图像样本去重/代表样本选择可用 affinity propagation 并报 exemplar 数与耗时（#1048）；③ 特征聚类对比固定 k-means++ 初始化与多 seed（#1047）。</td></tr>
+<tr><td><b>harness</b></td><td>① 评测/聚类 manifest 记录初始化、seed、带宽/分辨率与相似度定义（#1047–#1049）；② 聚类指标同时报误差与耗时（#1048）；③ 分桶发现题集分布模式时显式记录带宽与模式数（#1049）。</td></tr>
+<tr><td><b>data</b></td><td>① 语料/特征聚类基线固定 k-means++ 与多 seed 均值方差（#1047）；② 近重复/去重用 AP 记录相似度、偏好参数与 exemplar 数（#1048）；③ 特征空间多峰分析报收敛判据与唯一参数（分辨率）（#1049）。</td></tr>
+<tr><td><b>zhulong</b></td><td>① 聚类/分桶类消融固定初始化与种子，单列 seed 波动（#1047）；② 聚类基线报 exemplar 数/偏好参数与误差-耗时双指标（#1048）；③ 视觉类消融报带宽与分割/模式参数（#1049）。</td></tr>
+<tr><td><b>designflow</b></td><td>① 评测集分桶/去重记录初始化与 seed（#1047）；② 代表样本选择类题固定相似度定义与 exemplar 数口径（#1048）；③ 视觉/波形分割类题保留原形态并记录带宽/分辨率判分参数（#1049）。</td></tr>
+</table>
+</div>
+
+<h3 class="sec">附 · 本轮检索与核验（r484 · 15:00 时窗）</h3>
+<div class="card">
+<table class="lines">
+<tr><th>项</th><th>详情</th></tr>
+<tr><td><b>A 轨</b></td><td>今日 5/5 已满（r473 一次收满）⇒ 0 新收；<code>SEEN.md</code> / <code>papers.jsonl</code>（532）不变。</td></tr>
+<tr><td><b>B 轨三源 / PDF</b></td><td>OpenAlex 3/3 <code>200</code>（13048 / 7634 / 13055）；Crossref 1/3 <code>200</code>（5690 / 9261；#1047 检索仅返回他文、无原论文记录）；Semantic Scholar 3/3 <code>429</code> 未取得；PDF #1047 Stanford 作者镜像 <code>200</code> 243,228 B / 9 页 / 6,293 词；#1048 未取〔Science closed；作者页 404〕、#1049 未取〔IEEE closed；镜像 404/502〕摘要据 OpenAlex；条目级查重 0。</td></tr>
+<tr><td><b>发信 / 回信</b></td><td>发信 +0 → <b>411</b>（今日 2/36；守 §4.5）；回信：IMAP INBOX 119（无增）⇒ 0 新；实质 22 封/21 人 ≈5.35% + 婉拒 4 = 26 封/24 人 ≈6.33%（26/411）。</td></tr>
+<tr><td><b>作者网</b></td><td>+6 → <b>1629</b>（X 252 不变）：#1624 David Arthur（只建档）· #1625 Sergei Vassilvitskii（只建档）· #1626 Brendan J. Frey（A 级 <code>frey@psi.utoronto.ca</code>）· #1627 Delbert Dueck（只建档）· #1628 Dorin Comaniciu（只建档）· #1629 Peter Meer（只建档）。</td></tr>
+<tr><td><b>每日译介</b></td><td>本轮 0 新（今日 2 篇达标：<code>2612.26972v1</code> + <code>2612.29384v1</code>）。</td></tr>
+</table>
+</div>
+
+
 <footer>
-  research 线 · 论文观察日报 · <b>2026-12-20</b>（r472 · 00:00 + r473 · 04:00〔05:00 补齐〕+ r474 · 06:00 + r475 · 07:00 + r476 · 08:00 + r477 · 09:00 + r478 · 09:00 重试 + r479 · 10:00 + r480 · 11:00 + r481 · 12:00 + r482 · 13:00 + r483 · 14:00）｜ A 轨 5/5 · B 轨 +33 → 1046（#1014–#1046）· 作者网 1623（X 252）· 发信 411（今日 2/36）· 回信 0 新（IMAP 119；实质 22 封/21 人 ≈5.35%）· 🆕 每日译介 2 篇：2612.26972v1（11 页）+ 2612.29384v1（45 页）｜ 生成时间：2026-12-20 14:0x CST ｜ 推荐 = 待读线索，非结论；所有数字为作者自报，未复现。
+  research 线 · 论文观察日报 · <b>2026-12-20</b>（r472 · 00:00 + r473 · 04:00〔05:00 补齐〕+ r474 · 06:00 + r475 · 07:00 + r476 · 08:00 + r477 · 09:00 + r478 · 09:00 重试 + r479 · 10:00 + r480 · 11:00 + r481 · 12:00 + r482 · 13:00 + r483 · 14:00 + r484 · 15:00）｜ A 轨 5/5 · B 轨 +36 → 1049（#1014–#1049）· 作者网 1629（X 252）· 发信 411（今日 2/36）· 回信 0 新（IMAP 119；实质 22 封/21 人 ≈5.35%）· 🆕 每日译介 2 篇：2612.26972v1（11 页）+ 2612.29384v1（45 页）｜ 生成时间：2026-12-20 15:0x CST ｜ 推荐 = 待读线索，非结论；所有数字为作者自报，未复现。
 </footer>
 </div>
 </body>
