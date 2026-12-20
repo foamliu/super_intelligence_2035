@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZhuLong v7：独立价值评估的研究设计与实验规范</title>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)']],
+    displayMath: [['\\[', '\\]']],
+    processEscapes: true
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+  }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+  :root {
+    --bg: #f7f8fa; --card: #ffffff; --text: #1f2328; --muted: #57606a;
+    --border: #d0d7de; --accent: #0969da; --accent-soft: #ddf4ff;
+    --warn: #9a6700; --warn-soft: #fff8c5; --ok: #1a7f37; --ok-soft: #dafbe1;
+    --danger: #cf222e; --danger-soft: #ffebe9; --purple: #6f42c1; --purple-soft: #f5f0ff;
+    --code-bg: #f6f8fa;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    line-height: 1.75; font-size: 16px; }
+  .wrap { max-width: 1020px; margin: 0 auto; padding: 40px 24px 80px; }
+  header.hero { background: linear-gradient(135deg, #0d1117 0%, #2a1f4f 100%); color: #fff;
+    border-radius: 16px; padding: 40px 36px; margin-bottom: 32px; }
+  header.hero h1 { margin: 0 0 12px; font-size: 25px; line-height: 1.4; }
+  header.hero p { margin: 0; color: #c9d1d9; font-size: 15px; }
+  header.hero .sub { margin-top: 10px; color: #a5b4fc; font-size: 13.5px; }
+  .badge { display: inline-block; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25);
+    color: #fff; border-radius: 999px; padding: 2px 12px; font-size: 12px; margin-bottom: 14px; letter-spacing: 0.5px; }
+  section { background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 26px 30px; margin-bottom: 22px; }
+  h2 { font-size: 20px; margin: 0 0 16px; padding-bottom: 9px; border-bottom: 2px solid var(--accent-soft); color: #0d1117; }
+  h3 { font-size: 16.5px; margin: 22px 0 9px; color: #0d1117; }
+  p { margin: 9px 0; }
+  ul, ol { padding-left: 22px; margin: 9px 0; }
+  li { margin: 5px 0; }
+  strong { color: #0d1117; }
+  code { background: var(--code-bg); border: 1px solid var(--border); border-radius: 5px; padding: 1px 6px;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; font-size: 0.9em; }
+  .callout { border-left: 4px solid var(--accent); background: var(--accent-soft); border-radius: 0 8px 8px 0;
+    padding: 13px 17px; margin: 15px 0; }
+  .callout.warn { border-left-color: var(--warn); background: var(--warn-soft); }
+  .callout.ok { border-left-color: var(--ok); background: var(--ok-soft); }
+  .callout.danger { border-left-color: var(--danger); background: var(--danger-soft); }
+  .callout.purple { border-left-color: var(--purple); background: var(--purple-soft); }
+  .callout p:first-child { margin-top: 0; }
+  .callout p:last-child { margin-bottom: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 14px; }
+  th, td { border: 1px solid var(--border); padding: 9px 12px; text-align: left; vertical-align: top; }
+  th { background: #f0f3f6; font-weight: 600; }
+  tr:nth-child(even) td { background: #fafbfc; }
+  .tag { display: inline-block; border-radius: 999px; padding: 1px 10px; font-size: 11.5px; font-weight: 600; }
+  .tag.ok { background: var(--ok-soft); color: var(--ok); }
+  .tag.warn { background: var(--warn-soft); color: var(--warn); }
+  .tag.danger { background: var(--danger-soft); color: var(--danger); }
+  .tag.purple { background: var(--purple-soft); color: var(--purple); }
+  .tag.blue { background: var(--accent-soft); color: var(--accent); }
+  .claim { background: #0d1117; color: #fff; border-radius: 10px; padding: 16px 20px; margin: 15px 0;
+    font-size: 16px; font-weight: 600; line-height: 1.6; }
+  .claim .small { display: block; font-weight: 400; font-size: 13px; color: #a5b4fc; margin-top: 7px; }
+  .falsify { border: 1px solid var(--danger); background: var(--danger-soft); border-radius: 10px;
+    padding: 13px 17px; margin: 13px 0; }
+  .falsify strong { color: var(--danger); }
+  .support { border: 1px solid var(--ok); background: var(--ok-soft); border-radius: 10px;
+    padding: 13px 17px; margin: 13px 0; }
+  .support strong { color: var(--ok); }
+  .math { font-family: Georgia, "Times New Roman", serif; font-style: italic; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 16px 0; }
+  .pillar { border: 1px solid var(--border); border-radius: 10px; padding: 16px; background: #fafbfc; }
+  .pillar h4 { margin: 0 0 8px; font-size: 14.5px; }
+  .pillar p { margin: 0; font-size: 13px; color: var(--muted); }
+  mjx-container { font-size: 0.95em !important; }
+  footer { text-align: center; color: #57606a; font-size: 13px; margin-top: 32px; }
+  @media (max-width: 860px) {
+    .wrap { padding: 20px 14px 60px; }
+    section { padding: 20px 18px; }
+    header.hero { padding: 28px 22px; }
+    .grid3 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="badge">v7 · 2026 · 研究设计与实验规范</div>
+  <h1>独立价值评估的研究设计与实验规范</h1>
+  <p>价值评估能否成为一种相对于通用语言推理具有功能独立性、可独立测量和训练的决策能力？</p>
+  <div class="sub">v7 不再扩展理论。它把前六轮讨论收敛成一份可执行的实验规范：命题分三层、H1/H2 分开证伪、每个命题配齐"命题→对照→实验→指标→证伪→负结果"六件套、负结果判读合并为六档、ICCAD 明确押 H1。</div>
+</header>
+
+<!-- ============ 1 ============ -->
+<section>
+  <h2>1. 研究命题</h2>
+
+  <div class="claim">
+    价值评估能否成为一种相对于通用语言推理具有功能独立性、可独立测量和训练的决策能力？
+    <span class="small">关键词是"相对于"，不是"完全不使用语言"。命题不研究"价值评估能不能不用语言"，只研究"价值判断能否不必每次重新执行完整的通用语言推理"。</span>
+  </div>
+
+  <h3>1.1 三个层次，不能互相替代</h3>
+  <table>
+    <thead><tr><th>层次</th><th>问题</th><th>反例说明为何不能替代</th></tr></thead>
+    <tbody>
+      <tr><td><strong>A · 表征层</strong></td><td>价值评估是否必须通过语言表征？</td><td>SLM 直读结构化数据，只说明不需要语言输入，不说明不需要推理</td></tr>
+      <tr><td><strong>B · 计算层</strong></td><td>是否必须依赖通用语言推理过程？</td><td>LLM 用自然语言做价值判断，不代表价值评估只是语言生成的副产品</td></tr>
+      <tr><td><strong>C · 能力层</strong></td><td>能否成为可独立测量、训练和改进的能力？</td><td>独立模块有独立指标，不代表认知机制完全独立</td></tr>
+    </tbody>
+  </table>
+  <p>v7 的命题定在 <strong>B 层和 C 层</strong>——"相对于通用语言推理的功能独立性"和"可独立测量、训练的能力"——不追求 A 层的"完全不使用语言"。</p>
+
+  <h3>1.2 H1 与 H2：两个可独立证伪的假设</h3>
+  <table>
+    <thead><tr><th></th><th>H1 · 已知目标下的价值评估</th><th>H2 · 不完全目标下的价值推断</th></tr></thead>
+    <tbody>
+      <tr><td>目标信息</td><td>已知、明确</td><td>不完全、隐含</td></tr>
+      <tr><td>语言语境</td><td>可选</td><td>重要输入</td></tr>
+      <tr><td>主要任务</td><td>条件化价值评估</td><td>目标理解与价值推断</td></tr>
+      <tr><td>主要对手</td><td>结果预测 + 显式效用计算</td><td>通用语言推理 + 显式效用计算</td></tr>
+      <tr><td>主要风险</td><td>价值退化为计算</td><td>价值退化为语言理解</td></tr>
+    </tbody>
+  </table>
+  <div class="callout">
+    <p><strong>\(H1\) 不成立 \(\not\Rightarrow H2\) 不成立；\(H2\) 成立也不能证明 \(H1\) 成立。</strong>两者是相关但可独立证伪的假设，不是先后阶段。\(H1\) 是 ICCAD 的全部内容；\(H2\) 留给后续独立研究。</p>
+  </div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section>
+  <h2>2. 形式化本体</h2>
+  <table>
+    <thead><tr><th>符号</th><th>概念</th><th>定义</th></tr></thead>
+    <tbody>
+      <tr><td>\(x\)</td><td>State</td><td>结构化工程状态（WNS、面积、时序路径、DRC 报告等）</td></tr>
+      <tr><td>\(a\)</td><td>Action</td><td>一个可执行的候选行动</td></tr>
+      <tr><td>\(g\)</td><td>Goal</td><td>显式目标（\(H1\) 中已知；\(H2\) 中部分隐含）</td></tr>
+      <tr><td>\(c\)</td><td>Constraints</td><td>硬约束与软约束</td></tr>
+      <tr><td>\(b\)</td><td>Budget</td><td>时间、计算资源、工具调用预算</td></tr>
+      <tr><td>\(h\)</td><td>History</td><td>已执行行动、历史反馈、项目经验</td></tr>
+      <tr><td>\(\ell\)</td><td>Language context</td><td>工程师表述、历史决策理由、设计文档、讨论记录</td></tr>
+      <tr><td>\(z\)</td><td>Extracted preference</td><td>从 \(\ell\) 和 \(h\) 提取的目标、偏好及约束信息：\(z = G_\eta(\ell, h)\)</td></tr>
+    </tbody>
+  </table>
+  <p>价值函数：\(V_\phi(x, a \mid g, c, b, h, z)\)。语言理解（\(\ell \to z\)）为价值评估提供信息，但价值评估不必每次重新执行完整的通用语言推理。</p>
+
+  <h3>2.1 三个函数，三个问题</h3>
+  <table>
+    <thead><tr><th>函数</th><th>问题</th><th>输出</th></tr></thead>
+    <tbody>
+      <tr><td>Cognition</td><td>What can I do?</td><td>候选行动集合 \(A_t = \pi_\psi(x_t, g_t, h_t)\)</td></tr>
+      <tr><td>Valuation</td><td>What is worth doing?</td><td>价值向量 \(V_t = [V_{\text{goal}}, V_{\text{risk}}, V_{\text{resource}}, V_{\text{information}}, V_{\text{future}}]\)</td></tr>
+      <tr><td>Regulation</td><td>What should I do now?</td><td>行动或调节决策 \(a_t = \mu_\omega(V_t, M_t, b_t)\)</td></tr>
+    </tbody>
+  </table>
+  <p>硬约束由确定性规则生成可行性掩码 \(M(s,a,c) \in \{0,1\}\)，作为 \(V\) 的输入条件而非输出维度；违反硬约束的行动不进入价值比较，不可被其他收益抵消。</p>
+</section>
+
+<!-- ============ 3 ============ -->
+<section>
+  <h2>3. 价值评估的形式化</h2>
+
+  <h3>3.1 结果预测 ≠ 价值评估，但输出空间不同不等于构念不同</h3>
+  <p>结果预测：\(P_\theta(y \mid x, a, e)\)，输出 \(\hat{Y} = \{P(\Delta \text{WNS}), P(\Delta \text{Area}), P(\Delta \text{Power}), P(T), P(\text{Failure})\}\)——一个分布。</p>
+  <p>价值评估：\(V_\phi(x, a \mid g, c, b, h, z)\)——一个五维向量，是对预测分布的条件化评价。</p>
+  <div class="callout danger">
+    <p><strong>输出空间不同，不等于构念不同。</strong>只要存在映射 \(V = F(P(y \mid x,a), g, c, b, h)\)，五维向量依然可能只是预测分布的函数变换。真正要证明的是：在预测分布及显式目标信息充分控制后，独立 Valuation 是否仍有稳定的增量表现。</p>
+  </div>
+
+  <h3>3.2 五个维度与两个关键概念</h3>
+  <table>
+    <thead><tr><th>维度</th><th>含义</th><th>EDA 例子</th></tr></thead>
+    <tbody>
+      <tr><td>\(V_{\text{goal}}\)</td><td>目标收益</td><td>时序、面积、功耗改善</td></tr>
+      <tr><td>\(V_{\text{risk}}\)</td><td>风险价值</td><td>失败概率、回退风险</td></tr>
+      <tr><td>\(V_{\text{resource}}\)</td><td>资源价值</td><td>执行时间、计算资源消耗</td></tr>
+      <tr><td>\(V_{\text{information}}\)</td><td>信息价值</td><td>是否减少对设计状态的不确定性</td></tr>
+      <tr><td>\(V_{\text{future}}\)</td><td>长期价值</td><td>是否为后续优化保留空间</td></tr>
+    </tbody>
+  </table>
+  <p><strong>机会成本：</strong></p>
+  \[
+  \mathrm{OC}(A) = \max_{b \in \mathcal{A} \setminus \{A\}} Q(s,b) - Q(s,A)
+  \]
+  <p>（简化表达，实际需考虑资源消耗和后续状态。）</p>
+  <p><strong>信息价值：</strong></p>
+  \[
+  \mathrm{VOI}(a) = \mathbb{E}_{o \sim P(o \mid s,a)}\left[\max_{a'} Q(s_o, a')\right] - \max_{a'} Q(s, a') - C(a)
+  \]
+  <p>诊断行动即使不立即改善 PPA，也可能因提供关键信息而值得执行。</p>
+
+  <h3>3.3 长期价值与未来选择空间</h3>
+  \[
+  V_{\text{long}}(s,a) = R(s,a) + \gamma \, \mathbb{E}\left[V_{\text{long}}(s', a')\right]
+  \]
+  <p>未来可选行动集合 \(\mathcal{A}_{\text{future}}(s') = \{a' : a' \text{ 在新状态 } s' \text{ 下仍可执行}\}\)。</p>
+  <div class="callout warn">
+    <p><strong>\(V_{\text{option}}\) 现阶段只作为诊断指标，不作为训练目标。</strong>若用 \(V_{\text{option}} = \mathbb{E}\left[\sum_{a' \in \mathcal{A}_{\text{future}}(s')} q(a')\right]\) 训练 Valuation，\(q(a')\) 本身又需要一个价值评估器，会形成新的自我确认回路。先用它做诊断：当前行动是否关闭了某些未来行动？关闭的是高价值还是低价值行动？当前 PPA 收益是否以牺牲未来 ECO 灵活性为代价？证明有预测和解释价值后，再考虑进入训练目标。</p>
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section>
+  <h2>4. 独立性与可证伪性</h2>
+
+  <h3>4.1 四层独立性，不能混为一谈</h3>
+  <table>
+    <thead><tr><th>独立性</th><th>含义</th><th>v7 的处理</th></tr></thead>
+    <tbody>
+      <tr><td>功能独立性</td><td>\(V\) 可被单独定义和测量</td><td><span class="tag ok">阶段 I 检验</span></td></tr>
+      <tr><td>因果贡献独立性</td><td>控制其他因素后，加入 \(V\) 仍改善结果</td><td><span class="tag ok">阶段 I 检验</span></td></tr>
+      <tr><td>计算独立性</td><td>是否需要独立计算模块</td><td><span class="tag warn">架构实验，不作理论前提</span></td></tr>
+      <tr><td>参数独立性</td><td>是否需要独立参数</td><td><span class="tag warn">架构实验，不作理论前提</span></td></tr>
+    </tbody>
+  </table>
+  <p><strong>计算独立性 \(\not\Rightarrow\) 认知独立性。</strong>独立 SLM 可能只是更便宜的预测器；共享模型也可能具有可区分的价值评估能力。</p>
+
+  <h3>4.2 增量贡献与证伪标准</h3>
+  \[
+  \Delta_{\text{val}} = J(\text{Predictor+Valuation}) - J(\text{Predictor+Explicit Utility})
+  \]
+  <p>其中 \(J\) 为预先定义的决策质量指标。</p>
+  <div class="falsify">
+    <p><strong>证伪标准不用"无显著差异"。</strong>正确形式是优效性检验 + 等效性检验：</p>
+    <ul>
+      <li>\(\Delta_{\text{val}} &gt; \varepsilon\) 且显著 → 支持具有实际意义的增量贡献</li>
+      <li>\(\Delta_{\text{val}}\) 的置信区间完全落入 \([-\varepsilon, \varepsilon]\) → 支持工程意义上的等效（即证伪"有独立贡献"）</li>
+      <li>置信区间同时覆盖有意义的正向和负向效应 → <strong>证据不足，不是命题被证伪</strong></li>
+    </ul>
+    <p>\(\varepsilon\) 预先登记，分两类：工程指标 \(\varepsilon\)（Regret、PPA 收益等，领域专家给定并说明依据）与统计指标 \(\varepsilon\)（校准度、表述鲁棒性等，参照文献或 pilot 效应量）。实验结束后不允许修改。</p>
+  </div>
+  <div class="callout">
+    <p><strong>\(\Delta_{\text{val}}\) 不是独立性的充分证明。</strong>它只证明在指定对照条件下某种 Valuation 实现提供了增量贡献。要进一步支持能力可分离性，还需要跨任务泛化、独立训练收益、模块替换或消融等证据。</p>
+  </div>
+  <div class="callout danger">
+    <p><strong>残差不是能力。</strong>不能写 \(V = F(\text{Outcome Prediction}) + \varepsilon\) 然后把 \(\varepsilon\) 叫作 Valuation——\(\varepsilon\) 也可能来自预测误差、信息缺失、目标函数遗漏、分布偏移、测量噪声、模型容量不足。独立价值能力是在控制这些替代解释之后，仍能重复测量、稳定泛化的增量能力。</p>
+  </div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section>
+  <h2>5. 命题—证伪对齐表</h2>
+  <p>每个命题必须在同一位置配齐六件套。填不齐的行，说明该命题尚未准备好进入实验。</p>
+  <table>
+    <thead><tr><th>命题</th><th>对照假设</th><th>实验</th><th>指标</th><th>证伪条件</th><th>负结果档位</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>主命题</strong><br>\(V\) 相对于通用语言推理具有功能独立性</td>
+        <td>\(V\) 只是语言推理的副产品 / 只是结果预测的函数变换</td>
+        <td>实验一（\(H1\)）+ 实验三（语言依赖性）</td>
+        <td>校准度、Regret、表述鲁棒性、冷启动、推理成本</td>
+        <td>控制信息内容后，\(\Delta_{\text{val}}\) 置信区间落入 \([-\varepsilon, \varepsilon]\)（\(H1\) 与实验三均如此）</td>
+        <td>否定 / 削弱 / 证据不足</td>
+      </tr>
+      <tr>
+        <td><strong>\(H1\)</strong><br>已知目标下的独立价值贡献</td>
+        <td>\(V\) 退化为结果预测 + 显式效用计算</td>
+        <td>实验一（四组结构对照）</td>
+        <td>\(\Delta_{\text{val}}\)、校准度、Regret</td>
+        <td>\(\Delta_{\text{val}}\) 置信区间落入 \([-\varepsilon, \varepsilon]\)</td>
+        <td>削弱阶段 I，不否定 \(H2\)</td>
+      </tr>
+      <tr>
+        <td><strong>\(H2\)</strong><br>不完全目标下的价值推断</td>
+        <td>\(V\) 退化为通用语言推理 + 显式效用计算</td>
+        <td>实验二（逐步隐藏目标权重/未来约束/偏好）</td>
+        <td>目标推断校准度、专家偏好一致性、\(\Delta_{\text{val}}\)</td>
+        <td>控制语言语境信息后，\(\Delta_{\text{val}}\) 置信区间落入 \([-\varepsilon, \varepsilon]\)</td>
+        <td>削弱 \(H2\)，不否定 \(H1\)</td>
+      </tr>
+      <tr>
+        <td><strong>功能独立性</strong></td>
+        <td>\(V\) 无法被单独定义和测量</td>
+        <td>实验一 + 实验三</td>
+        <td>校准度、表述鲁棒性</td>
+        <td>四项指标均无法达标</td>
+        <td>否定阶段 I</td>
+      </tr>
+      <tr>
+        <td><strong>因果贡献独立性</strong></td>
+        <td>加入 \(V\) 后系统表现无改善</td>
+        <td>实验一（消融）</td>
+        <td>\(\Delta_{\text{val}}\)、长期任务收益</td>
+        <td>\(\Delta_{\text{val}}\) 置信区间落入 \([-\varepsilon, \varepsilon]\) 且跨项目稳定</td>
+        <td>削弱阶段 I</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============ 6 ============ -->
+<section>
+  <h2>6. 证据与 Ground Truth</h2>
+
+  <h3>6.1 证据三元组：来源 / 质量 / 验证状态，三者分开</h3>
+  <p>\(E = (S, Q, L)\)：\(S\) = Source（Historical / Replay / Intervention）；\(Q\) = Quality（可比性、状态完整性、随机性控制）；\(L\) = Validation（Verified / Inferred / Unresolved）。</p>
+  <div class="callout danger">
+    <p><strong>Verified 不由证据来源决定。</strong>真实干预不天然等于 Verified（随机性、隐藏状态、单次实验无法区分行动效果与环境噪声）；模拟重放也不天然等于 Verified（可能没还原工具内部状态）。最终验证状态取决于具体验证程序。</p>
+  </div>
+  <p><strong>可比性量化：</strong>\(Q_{\text{match}}(A,B) = f(\Delta s, \Delta e, \Delta h, \Delta \xi)\)，其中 \(\Delta s\) 初始状态差异、\(\Delta e\) PDK/工具版本/配置差异、\(\Delta h\) 优化历史差异、\(\Delta \xi\) 随机种子差异。不能只靠一个总分掩盖关键差异——PDK 不一致和轻微随机波动不应被同一个平均分抵消。</p>
+
+  <h3>6.2 四类标签，不能混用</h3>
+  <table>
+    <thead><tr><th>标签</th><th>验证内容</th><th>不能验证</th></tr></thead>
+    <tbody>
+      <tr><td>\(L_{\text{exec}}\)</td><td>API 是否成功执行</td><td>设计目标是否满足</td></tr>
+      <tr><td>\(L_{\text{rule}}\)</td><td>DRC/LVS 等检查是否通过</td><td>这个行动是否是好决策</td></tr>
+      <tr><td>\(L_{\text{outcome}}\)</td><td>PPA 等指标是否改善</td><td>长期收益是否为正</td></tr>
+      <tr><td>\(L_{\text{value}}\)</td><td>行动 \(A\) 是否优于行动 \(B\)</td><td>—（这是需要被验证的对象本身）</td></tr>
+    </tbody>
+  </table>
+  <p>价值标签用成对偏好表达：\(P(A \succ B \mid x, g, c, b, h, z)\)，且允许平局或证据不足：\(L_{\text{value}} \in \{1, 0, ?\}\)——否则模型会被迫对无法区分的两个行动作出虚假的确定判断。</p>
+
+  <h3>6.3 三类 Ground Truth 锚点，三个独立评价对象</h3>
+  <table>
+    <thead><tr><th>锚点</th><th>评价对象</th><th>用途</th></tr></thead>
+    <tbody>
+      <tr><td>工程目标</td><td>是否满足预先登记的设计目标</td><td>硬约束验证、目标收益</td></tr>
+      <tr><td>可比行动</td><td>可比初始状态下 \(A\) 与 \(B\) 的结果差异</td><td>因果效果、相对价值</td></tr>
+      <tr><td>专家偏好</td><td>工程师认为哪个行动更值得</td><td>隐含目标、工程偏好推断</td></tr>
+    </tbody>
+  </table>
+  <p>三者回答的不是同一个问题，不应强行排成优先级，也不应自动压缩为一个 \(L_{\text{value}}\)。只有在决策任务的效用定义明确后，才通过 \(L_{\text{value}} = \mathrm{Adjudicate}(L_{\text{goal}}, L_{\text{causal}}, L_{\text{preference}} \mid \mathcal{D})\) 形成综合标签，其中 \(\mathcal{D}\) 是预先声明的决策规则，不是事后根据实验结果决定的权重。</p>
+  <p><strong>专家偏好标注一致性：</strong>记录多人标注的 Agreement（Cohen's Kappa / Fleiss' Kappa / Krippendorff's Alpha）；低一致性样本保留分歧，不强行多数投票。</p>
+  <p><strong>校准度依赖标签适用范围：</strong>Brier Score 可用于具有明确二元结果的成对比较，不能拿混合了工程结果、因果效果和专家偏好的标签直接计算。</p>
+
+  <h3>6.4 五层仲裁与 Unresolved 的操作定义</h3>
+  <ol>
+    <li>硬约束：\(M(s,a,c)=0 \Rightarrow a \notin \mathcal{A}_{\text{feasible}}\)，不允许其他收益抵消</li>
+    <li>明确工程目标：按预先定义的目标、阈值和评价窗口评价</li>
+    <li>可比行动证据：同初始状态或尽可能接近的状态，估计行动间因果差异</li>
+    <li>专家偏好：目标不完整或存在未显式表达偏好时，作为独立标签保留，不冒充客观结果</li>
+    <li>冲突处理：满足 Unresolved 五条件时标记，不强制生成训练标签</li>
+  </ol>
+  <div class="callout warn">
+    <p><strong>Unresolved 不是"不知道怎么标"。</strong>必须同时满足：① 评价对象相同；② 目标定义和评价窗口相同；③ 约束与证据适用条件一致；④ 证据方向仍然相反；⑤ 预先声明的仲裁规则无法解释或消解冲突。三个锚点针对不同评价维度（如工程目标说 \(A\) 满足 WNS、可比行动说 \(B\) 长期收益更好、专家偏好说 \(A\) 更稳妥）<strong>不是</strong> Unresolved。它的含义是：当前证据体系无法支持唯一判断。</p>
+  </div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section>
+  <h2>7. 实验协议</h2>
+
+  <h3>7.1 实验一：\(H1\)（已知目标，所有模型冻结）</h3>
+  <table>
+    <thead><tr><th>组</th><th>配置</th><th>衡量什么</th></tr></thead>
+    <tbody>
+      <tr><td>A</td><td>LLM + 显式效用计算</td><td>基线</td></tr>
+      <tr><td>B</td><td>LLM + 普通结果预测器 + 显式效用计算</td><td>结果预测的贡献</td></tr>
+      <tr><td>C</td><td>LLM + 独立 Valuation</td><td>价值评估模块的贡献</td></tr>
+      <tr><td>D</td><td>共享模型认知头 + 价值头</td><td>功能分离但参数共享的贡献</td></tr>
+    </tbody>
+  </table>
+  <p>统一输入信息、任务目标、候选行动集合、训练数据来源。<strong>推理预算按总 FLOPs 或总墙钟时间对齐，同时报告 LLM token、SLM 调用次数、通信开销三项分项。</strong>B 组预测器仅接收状态+候选行动，不接收目标/约束信息（否则可能隐式学到价值排序），容量与 C 组 SLM 可比。</p>
+  <div class="callout danger">
+    <p><strong>D 组构念效度限定：</strong>共享双头必须先定义清楚共享到什么程度（共享主干还是只共享 embedding？两个损失怎么平衡？）。配置不当（共享过头导致价值头被认知损失淹没）会让 D 表现差，从而虚假支持 C 的必要性。共享参数与损失平衡方案必须在实验前定稿并公开。</p>
+  </div>
+
+  <h3>7.2 实验二：\(H2\)（目标不完全）</h3>
+  <p>相同工程状态和行动，逐步隐藏部分目标权重、未来约束或工程师偏好：</p>
+  <ul>
+    <li>A：LLM 通用推理 + 显式效用计算</li>
+    <li>B：LLM 结构化目标抽取 + 独立 Valuation</li>
+    <li>C：直接语言条件化的 Valuation</li>
+    <li>D：不使用语言语境的结构化 Valuation</li>
+  </ul>
+  <p>这是独立小规模实验，不与实验一同轮并行——避免"\(H1\) 还没跑完就开始 \(H2\)"的资源分散。</p>
+
+  <h3>7.3 实验三：语言推理依赖性（拆成两个子实验）</h3>
+  <table>
+    <thead><tr><th>子实验</th><th>控制什么</th><th>测什么</th></tr></thead>
+    <tbody>
+      <tr><td><strong>3a · 表达形式效应</strong></td><td>信息内容固定，表达形式变化（表格 / JSON / 自然语言模板）</td><td>形式对判断准确性、稳定性、校准度的影响</td></tr>
+      <tr><td><strong>3b · 语言语境增量信息效应</strong></td><td>只给结构化指标 vs 指标 + 工程师语言语境</td><td>语言语境带来的增量信息价值</td></tr>
+    </tbody>
+  </table>
+  <div class="callout warn">
+    <p><strong>不能把"结构化比自然语言效果好"直接解释为"语言推理不必要"</strong>——可能只是结构化输入消除了信息提取噪声。3a 必须保证不同形式携带的信息等价并报告抽取错误；3b 测的是语言语境本身的增量信息，两者分开才能区分"形式效应"和"语境信息效应"。</p>
+  </div>
+
+  <h3>7.4 第二轮：学习机制（选实验一有代表性的结构）</h3>
+  <table>
+    <thead><tr><th>组</th><th>模型参数</th><th>经验记忆</th><th>测量什么</th></tr></thead>
+    <tbody>
+      <tr><td>Frozen</td><td>固定</td><td>固定</td><td>基线</td></tr>
+      <tr><td>Memory-only</td><td>固定</td><td>持续增加（固定检索策略 + 递增案例库）</td><td>外部记忆的边际收益</td></tr>
+      <tr><td>SFT-update</td><td>持续更新</td><td>固定或统一</td><td>参数学习收益</td></tr>
+      <tr><td>SFT + RL</td><td>持续更新</td><td>持续增加</td><td>联合学习收益</td></tr>
+    </tbody>
+  </table>
+  <div class="callout">
+    <p><strong>衔接条件：</strong>实验一进入第二轮的判据不是"四组有显著差异"，而是"至少一组在构念效度指标（校准度、Regret、表述鲁棒性、冷启动）上达标"。若无一达标，先回到第 3 节重新定义构念或测量方法。</p>
+  </div>
+
+  <h3>7.5 阶段判据（统一数学对象）</h3>
+  <table>
+    <thead><tr><th>阶段</th><th>核心问题</th><th>数学判据</th></tr></thead>
+    <tbody>
+      <tr><td>I · 可测量性</td><td>价值能力能否与结果预测区分？</td><td>\(\Delta_{\text{val}} &gt; \varepsilon\) 且显著</td></tr>
+      <tr><td>II · 可学习性</td><td>训练能否改善价值判断？</td><td>\(\Delta J_{\text{train}} = J(\theta_{\text{updated}}) - J(\theta_{\text{frozen}}) &gt; \varepsilon\)</td></tr>
+      <tr><td>III · 可适应性</td><td>多轮更新能否改善新任务表现？</td><td>\(\Delta J_{\text{OOD}} = J_{\text{new projects}}(\theta_{\text{updated}}) - J_{\text{new projects}}(\theta_{\text{frozen}}) &gt; \varepsilon\)</td></tr>
+    </tbody>
+  </table>
+  <p>三阶段不能混：阶段 I 失败可能是构念无法独立测量；阶段 II 失败可能是监督信号或学习机制不足；阶段 III 失败可能是只学会项目特定经验，不能迁移。</p>
+</section>
+
+<!-- ============ 8 ============ -->
+<section>
+  <h2>8. 负结果判读：六档，预先写死</h2>
+  <div class="callout danger">
+    <p><strong>一次实验失败，不等于理论命题被否定；但如果每次失败都被解释成实现细节不够好，理论也就永远无法被否定。</strong>每轮实验结束前先按六档标注，再决定是否进入下一阶段——不允许"结果不好就改判据"。</p>
+  </div>
+  <table>
+    <thead><tr><th>档位</th><th>判定条件</th><th>含义</th></tr></thead>
+    <tbody>
+      <tr><td><span class="tag ok">支持</span></td><td>\(\Delta_{\text{val}} &gt; \varepsilon\) 且显著，替代解释被排除</td><td>对应命题获正面证据</td></tr>
+      <tr><td><span class="tag purple">等效</span></td><td>\(\Delta_{\text{val}}\) 置信区间完全落入 \([-\varepsilon, \varepsilon]\)</td><td>支持工程意义上的等效，即证伪"有独立贡献"</td></tr>
+      <tr><td><span class="tag warn">削弱</span></td><td>判据部分达标但存在未排除的替代解释</td><td>不否定命题，但证据强度下降</td></tr>
+      <tr><td><span class="tag danger">否定</span></td><td>判据不达标且替代解释被确认</td><td>对应命题被证伪</td></tr>
+      <tr><td><span class="tag blue">设计不足</span></td><td>数据供给、对齐口径或构念定义存在已知缺陷</td><td>结论不可用，需修设计后重跑</td></tr>
+      <tr><td><span class="tag blue">证据不足</span></td><td>置信区间同时覆盖有意义的正向和负向效应（统计功效不足）</td><td>归入设计不足但单独标注；修正路径是加样本或调整 \(\varepsilon\)，不是改数据采集</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============ 9 ============ -->
+<section>
+  <h2>9. ICCAD 定位</h2>
+  <div class="grid3">
+    <div class="pillar">
+      <h4>ICCAD 押 H1</h4>
+      <p>已知目标条件下，独立价值评估是否有超越结果预测与显式效用计算的贡献。</p>
+    </div>
+    <div class="pillar">
+      <h4>H2 留给后续</h4>
+      <p>不完全目标下的价值推断，作为 v7 之后的独立研究，不提前写成已验证结论。</p>
+    </div>
+    <div class="pillar">
+      <h4>标题措辞</h4>
+      <p>ICCAD 标题不用"独立于语言推理"，改为"已知目标下独立价值评估的贡献"类表述，与实验内容一致。</p>
+    </div>
+  </div>
+  <div class="callout">
+    <p><strong>ICCAD 只证明 \(H1\) 所对应的工程主张；\(H2\) 和更强的能力独立性主张，留给后续研究。</strong>这样短期工程成果和长期理论探索不会互相绑架。ICCAD 的 abstract 只能写"我们观察到协作收益不能被推理预算解释，这提示价值评估可能是独立能力，并给出可证伪的后续设计"，不能写"我们证明了价值评估是独立能力"。</p>
+  </div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section>
+  <h2>10. 执行前检查清单</h2>
+  <ol>
+    <li>\(\varepsilon\) 是否已预先登记（工程指标 \(\varepsilon\) + 统计指标 \(\varepsilon\)，附依据）？</li>
+    <li>\(\Delta_{\text{val}}\) 的对照条件是否写明（预测信息、目标信息、语言信息、计算预算的控制条件）？</li>
+    <li>D 组共享双头的参数共享程度与损失平衡方案是否已定稿并公开？</li>
+    <li>B 组普通结果预测器是否仅接收状态+候选行动、容量与 C 组可比？</li>
+    <li>三类 Ground Truth 锚点的仲裁规则 \(\mathcal{D}\) 是否预先声明？</li>
+    <li>Unresolved 五条件是否已写入标注手册？</li>
+    <li>专家偏好标注的 Agreement 指标是否已确定？</li>
+    <li>\(V_{\text{option}}\) 是否仅作为诊断指标、未进入训练损失？</li>
+    <li>六档负结果判读是否在实验方案里预先写死？</li>
+    <li>ICCAD 标题与 abstract 是否与 \(H1\) 的实验内容一致？</li>
+  </ol>
+</section>
+
+<footer>
+  ZhuLong · 独立价值评估的研究设计与实验规范 · v7
+</footer>
+
+</div>
+</body>
+</html>
