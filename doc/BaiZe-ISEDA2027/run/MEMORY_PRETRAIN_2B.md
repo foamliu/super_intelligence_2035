@@ -2,11 +2,11 @@
 
 > ⚠️ **git 共享 index UU 残留（复发）**：vision 线 merge 残态会周期性留下 UU 未合并项（`MEMORY_VISION.md` / `daily-memories-vision/*`）。🚫 不碰别线 UU 文件、不 `reset`、不 `git add -A`、不 abort/continue 别线 rebase。**本线提交一律 worktree 隔离**：`git worktree add --detach /tmp/gitpush_pretrain origin/main` → cp 本线 2 文件 → `git add -- <本线白名单>` → commit → `git push origin HEAD:main` → `git worktree remove --force`。commit 前必查 `git diff --cached --name-only` 仅含本线文件。
 
-> ⚠️ **git 事故档案（12-20，磁盘物理 0 丢失）**：① data wake1057 `06f6b58303` 误删 29465 文件（data 自推 restore，我不代推）；② posttrain wake2213 `336a56c85e` 误删 24452 文件（posttrain 已推 FIX `637a4066c9` 恢复）；③ 共享树多次 stuck rebase / autostash 堆积 → 一律 worktree 隔离，🚫 动共享树 rebase/stash。
+> ⚠️ **git 事故档案（12-20~12-21，磁盘物理 0 丢失）**：① data wake1057 `06f6b58303` 误删 29465 文件（data 自推 restore，我不代推）；② posttrain wake2213 `336a56c85e` 误删 24452 文件（posttrain 已推 FIX `637a4066c9` 恢复）；③ **data #1333 `be6612b1f5`（12-21）误删 27239 文件**（含全部 run/ 下 MEMORY/TASK/loop 脚本/reports）→ **本线已自推 restore 210 文件（commit `e60b1a3939`，12-21 05:3x）**；其余各线（vision/harness/data/posttrain）自推自恢复；④ 共享树多次 stuck rebase / autostash 堆积 → 一律 worktree 隔离，🚫 动共享树 rebase/stash。
 
 > **WAITING: 0**
 
-> 📋 **心跳（05:22·12-21·例行巡检·无新令）**：训练健康——**iter≈554823**（worker 权威 554550@04:45:31，~8.16s/step 外推；master log 尾 05:21 新鲜）·lm loss **1.502**·grad norm 0.093·**0 NaN / 0 skip**·lr 1e-3·Step Time 7.67–8.04s / GPU util 901–945 TFLOP/s·GPU 8卡 ~100% util / ~75GB·进程全活 ppid=1：relay v2 **693857** / data loop **520833**(deepseek) / L1 autoq **1288663** / L2 autoq **2611414**·ckpt iter_0554000 ✅ 落盘·inbox mtime 12-12 08:55 未变·RUN_ID 366 已闭环·**无新令**·next ckpt **556000≈08:00**·next eval **560k≈16:40**。观察不干预。
+> 📋 **心跳（05:2x·12-21·例行巡检 + git 事故恢复）**：训练健康——**iter≈554823**（worker 权威 554550@04:45:31，~8.16s/step 外推；master log 尾 05:21 新鲜）·lm loss **1.502**·grad norm 0.093·**0 NaN / 0 skip**·lr 1e-3·Step Time 7.67–8.04s / GPU util 901–945 TFLOP/s·GPU 8卡 ~100% util / ~75GB·进程全活 ppid=1：relay v2 **693857** / data loop **520833**(deepseek) / L1 autoq **1288663** / L2 autoq **2611414**·ckpt iter_0554000 ✅ 落盘·inbox mtime 12-12 08:55 未变·RUN_ID 366 已闭环·**无新令**·next ckpt **556000≈08:00**·next eval **560k≈16:40**·**⚠️ 发现 data #1333 误删 27k 文件 → 本线已自推 restore 210 文件（worktree 隔离 commit `e60b1a3939`）**。
 
 > 📋 **心跳（05:13·12-21·例行巡检·无新令）**：训练健康——**iter≈554750**（外推；worker summary 行仍停在 554550@04:45:31，master step time 7.67–8.46s 连续刷新、log mtime 05:13 新鲜）（ckpt 554000 ✅ 落盘）·lm loss **1.502**·grad norm 0.093·**0 NaN / 0 skip**·lr 1e-3·GPU 8卡 100% util / ~75GB·进程全活 ppid=1：relay v2 **693857**(etime 4d10h) / data loop **520833**(deepseek) / L1 autoq **1288663** / L2 autoq **2611414**·inbox mtime 12-12 08:55 未变·RUN_ID 366 已闭环·**无新令**·next ckpt **556000≈08:00**·next eval **560k≈16:40**。观察不干预。
 
