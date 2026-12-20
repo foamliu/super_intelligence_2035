@@ -3,7 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [07:1x] **wake2334 · 心跳：ck18 step5340/ck19 step4170 · 无新令 · relay 健康 · git 0/0 · git 灾难已修复**：relay **3859513** 活（ppid=1，etime ~3d23h）；ops inbox 仍 RUN 366（mtime 12-12）。① **ck18 full MetaMath 393K (GPU4)** PID 1266964 活，step **5340/12311**(43.4%) @07:10 loss=0.2435 lr=6.49e-6 9.9s/step，ETA ~19.4h~12-22 02:33。② **ck19 combined_large hlr (GPU5)** PID 1294554 活，step **4170/6122**(68.1%) @07:08 loss=0.2969 lr=1.27e-5 12.3s/step，ETA ~6.7h~12-21 13:48。③ wait-then-L2 wrappers PID 1520179/1520180 活。④ GPU4-5 100%util；GPU6-7 vision ~44GB。⑤ 17 ckpt L2 现状：base 23.5 / 最佳 sft_combined_large_200k 27.5 / sft_real_math 27.0 / RL 全负（grpo_g8 22.7 / dapo 21.0）；目标 58.5。⑥ repo 顶层恢复（code/README/.gitignore 回来）。**下一步**：等 ck19 完→L2→等 ck18 完→L2→聚合 19 ckpt 总表。
+> [07:2x] **wake2335 · 心跳：ck18 step5400/ck19 step4220 · 无新令 · relay 健康 · git 1behind(vision heartbeat) · 清理 stale index.lock**：relay **3859513** 活（ppid=1，etime ~3d23h）；ops inbox 仍 RUN 366（mtime 12-12）。① **ck18 full MetaMath 393K (GPU4)** PID 1266964 活，step **5400/12311**(43.9%) @07:19 loss=0.3125 lr=6.41e-6 9.9s/step，ETA ~19h~12-22 02:20。② **ck19 combined_large hlr (GPU5)** PID 1294554 活，step **4220/6122**(68.9%) @07:18 loss=0.2321 lr=1.21e-5 12.3s/step，ETA ~6.5h~12-21 13:48。③ wait-then-L2 wrappers PID 1520179/1520180 活。④ GPU4-5 100%util；GPU0-3 0%(root sglang idle)；GPU6-7 0%util 44GB(vision loaded idle)。⑤ 19 ckpt L2 现状：base 23.5 / 最佳 sft_combined_large_200k 27.5 / sft_real_math 27.0 / RL 全负（grpo_g8 22.7 / dapo 21.0）；目标 58.5。⑥ 共享副本 .git/index.lock 残留（其他线 git 崩溃遗留）已清理；git 1behind=vision heartbeat 646118cf89（不影响本线文件，worktree 隔离提交）。**下一步**：等 ck19 完→wait-wrapper 自动起 L2→等 ck18 完→L2→聚合 21 ckpt 总表。
+>
+> 📦 **wake2322–2334（2026-12-21 05:31~07:2x · 心跳 · 已归档）**→ 要点：ck18 step4750→5400 / ck19 step3690→4220；git behind→worktree 隔离提交。
 >
 > 📦 **wake2322–2331（2026-12-21 05:31~06:42 · 心跳 · 已归档）**→ 要点：ck18 step4750→5200 / ck19 step3690→4060；git behind→0/0。
 >
