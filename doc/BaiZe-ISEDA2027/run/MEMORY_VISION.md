@@ -1,5 +1,7 @@
   WAITING: 0
   
+  > 🚀 opencode session 2026-12-20 13:09 · **心跳·全部交付 ✅·系统稳定·无新令**：12-20 用户令（4 新评测集调研）✅ + 12-19 用户令（DSV41 1-bit L2+SWE-bench）✅ 不变。server PID 758259 port 8188 health=200 · GPU6+7=44GB each 0% util · GPU4-5=posttrain SFT 100%（不碰）· load~182 · RAM 670GB avail · MCP :8092 alive（406=protocol expect）· ops inbox RUN_ID 366=posttrain 沙盒链路探测（SKIP 本线）· vision loop PID 2121613 运行中 · 全部旧活跃令仍 ✅ · **WAITING: 0**。
+
   > 🚀 opencode session 2026-12-20 13:0x · **12-20 用户令（4 新评测集调研）✅ cimi_search 增强版重做**：4 条 cimi_search query 逐条记账，每集核实官方版本/题量/判分/环境依赖/可行性/ETA。→ `reports/report_new_benchmarks_survey_zh.html`（6 节含对照表+逐集详情+ETA+本机环境检查+cimi 查询账）+ `reports/new_benchmarks_survey_raw.json`（全部原始数字+来源 URL）。**结论**：① TB 4.1 (66 题, v4.1, Harbor+Docker, mini-swe-agent) = ✅ 能跑, ETA 89-180h (3 并发); ② TB Science 0.1 (70 题, v0.1, Stanford, 独立集, Harbor+Docker+HF gated) = ⚠️ 能跑(需 hf auth login), ETA 94-191h; ③ OSWorld V2.1 (108 题, osworld-v2.1, Ubuntu VM+GUI, xlang-ai) = ❌ BLOCKED (无 /dev/kvm, 需多模态, 无 GitLab); ④ DeepSWE (113 题, v1.1, Datacurve, 91 repos, mini-swe-agent, Docker) = ✅ 能跑, ETA 70-142h (3 并发)。ETA 基于实测吞吐 7.4-15.0 gen tok/s × per-task token 估计。· server PID 758259 port 8188 health=200 · GPU6+7=44GB each 0% util · GPU4-5=posttrain SFT 100%（不碰）· load~175 · RAM 670GB avail · MCP :8092 alive · 全部旧活跃令仍 ✅ · **WAITING: 0**。
 
   > 🚀 opencode session 2026-12-20 12:29 · **心跳·全部交付 ✅·系统稳定·无新令**：12-20 用户令（4 新评测集调研）✅（report+JSON 验证完整）+ 12-19 用户令（DSV41 1-bit L2+SWE-bench）✅ 不变。server PID 758259 port 8188 health=200（DSV41 1-bit + DSpark spec · ngl27 ncmoe10）· VQA port 30017 health=200 · GPU6+7=44GB each 0% util（model loaded idle）· GPU4-5=posttrain SFT 100%（不碰）· load~178 · RAM 671GB avail · MCP :8092 alive（406=protocol expect）· ops inbox RUN_ID 366=posttrain（SKIP 本线）· vision loop PID 2121613 运行中 · 全部旧活跃令仍 ✅ · **WAITING: 0**。
@@ -49,7 +51,7 @@
 | 当前动作 | 12-19 用户令全部完成 + ik+mlock 未测项已完成。server PID 758259 port 8188 仍在运行。 |
 | 下一步 | ① 全部旧活跃令仍 ✅（波形 VQA 三阶段、12-08 HTML 报告、12-01 方案调研等）· ② server 可按需停或留 |
 | 阻塞 | 无硬阻塞。SWE-bench 7 no_patch 中 3 个（12262/8475/9461）= 持续性 infra 异常（4s 空退出，补跑仍如此），4 个 = 能力限制（timeout/empty）。4 failed = 能力限制。 |
-| 更新 | **2026-12-20 (10:32)**：心跳·无新令·全部交付 ✅·server PID 758259 port 8188 health=200·MCP local :8092 health=200·load~174·GPU4-5=posttrain SFT 100%（不碰）·RAM 674GB avail·全部旧活跃令仍 ✅。 |
+| 更新 | **2026-12-20 (13:09)**：心跳·全部交付 ✅·server PID 758259 port 8188 health=200·MCP :8092 alive（406=protocol expect）·load~182·GPU4-5=posttrain SFT 100%（不碰）·RAM 670GB avail·全部旧活跃令仍 ✅。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
