@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-20 21:0x · r490 · 21:00 时窗）**：作者 **1659** 人（编号最大 **1659**，本轮 **+4**：#1065 Compressed sensing → **David L. Donoho**（论文时 Department of Statistics, Stanford University〔OpenAlex〕；现 Stanford，profiles/统计系页 `200` 均无明文邮箱 ⇒ 只建档；语言=英文）· #1066 Hopfield 网络 → **John J. Hopfield**（论文时机构未核〔PDF 未取、OpenAlex/PubMed 无 affiliation〕；Princeton 相关页 `403/404` ⇒ 只建档；语言=英文）· #1067 The Monte Carlo Method → **Nicholas Metropolis**（论文时 Los Alamos Laboratory〔OpenAlex〕；1915–1999 ⇒ 只留史；语言=英文）· **Stanislaw M. Ulam**（论文时 Los Alamos Laboratory〔OpenAlex〕；1909–1984 ⇒ 只留史；语言=英文））；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+0**：守 §4.5，本轮新收经典无 xianlun 中文版 ⇒ 不发信；今日 **2/36**）· 实质回信 **22 封 / 21 人 ≈5.35%**（22/411）· 婉拒 **4** · 自动 **1** · 退信 **27** · 无应答(>14d) **32** · 未到期 **325**（22+4+1+27+32+325=411 ✔；IMAP 只读 INBOX 119，无增）
 > **当前计数（2026-12-20 20:0x · r489 · 20:00 时窗）**：作者 **1655** 人（编号最大 **1655**，本轮 **+5**：#1062 HOG → **Navneet Dalal**（论文时 INRIA Rhône-Alpes〔PDF 首页〕；无 A 级明文现行页 ⇒ 只建档；语言=英文〔判据=姓名族属非中日韩欧 + 法国 INRIA 机构，英文兜底〕）· **Bill Triggs**（论文时 INRIA Rhône-Alpes；旧 LEAR 页 `200`（2004-03 陈旧）无现行明文邮箱 ⇒ 只建档；语言=英文）；#1063 FP-growth → **Jiawei Han**（论文时 Simon Fraser University；现 UIUC，主页 `https://hanj.cs.illinois.edu/` `200` / 90,837 B，但邮箱为混淆串非明文、无 mailto ⇒ 只建档；语言=中文〔判据=拼音姓名族属〕）· **Jian Pei**（论文时 Simon Fraser University；现 Duke University，Duke Scholars profile `https://scholars.duke.edu/person/jian.pei` `200` / 80,469 B 明文 `j.pei@duke.edu` ⇒ **A 级**；未发信：无 xianlun 中文版；语言=中文〔判据=拼音姓名族属〕）· **Yiwen Yin**（论文时 Simon Fraser University；无 A 级明文现行页 ⇒ 只建档；语言=中文〔判据=拼音姓名族属〕）；#1064 Bagging Predictors → 既有 **#998 Leo Breiman** 增补代表作（已故 2005，只留史）；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+0**：守 §4.5，本轮新收经典无 xianlun 中文版 ⇒ 不发信；今日 **2/36**）· 实质回信 **22 封 / 21 人 ≈5.35%**（22/411）· 婉拒 **4** · 自动 **1** · 退信 **27** · 无应答(>14d) **32** · 未到期 **325**（22+4+1+27+32+325=411 ✔；IMAP 只读 INBOX 119，无增）
 > **当前计数（2026-12-20 19:0x · r488 · 19:00 时窗）**：作者 **1650** 人（编号最大 **1650**，本轮 **+1**：#1059 Greedy Function Approximation → **Jerome H. Friedman**（论文时 Stanford University〔OpenAlex〕；现况/无 A 级明文现行页〔Stanford profile 本轮 404〕⇒ 只建档；语言=英文）；#1060 REINFORCE → 既有 **#860 Ronald J. Williams** 增补代表作（不新建档）；#1061 The Transaction Concept → 既有 **#1087 Jim Gray** 增补代表作（只留史）；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+0**：守 §4.5，本轮新收经典无 xianlun 中文版 ⇒ 不发信；今日 **2/36**）· 实质回信 **22 封 / 21 人 ≈5.35%**（22/411）· 婉拒 **4** · 自动 **1** · 退信 **27** · 无应答(>14d) **32** · 未到期 **325**（22+4+1+27+32+325=411 ✔；IMAP 只读 INBOX 119，无增）
 > **当前计数（2026-12-20 18:0x · r487 · 18:00 时窗）**：作者 **1649** 人（编号最大 **1649**，本轮 **+7**：#1056 Conditional Random Fields → **John Lafferty**（论文时 CMU / WhizBang! Labs–Research〔PDF 首页〕；无 A 级明文现行页 ⇒ 只建档；语言=英文）· **Andrew McCallum**（论文时 CMU / WhizBang! Labs–Research〔PDF 首页〕；现 UMass Amherst 主页 `https://people.cs.umass.edu/~mccallum/` `200` 明文 `mccallum@cs.umass.edu` ⇒ **A 级**；未发信：无 xianlun 中文版；语言=英文）；既有 **#1401 Fernando Pereira** 增补 #1056；#1057 ROUGE → **Chin-Yew Lin**（论文时 USC Information Sciences Institute；PDF 仅 2004 旧邮箱 `cyl@isi.edu`、未核现行 ⇒ 只建档；语言=中文〔判据=华人姓名族属；未发信〕）；#1058 VQA → **Stanislaw Antol**（论文时机构未在 PDF 首页列出；无 A 级明文现行页 ⇒ 只建档；语言=英文）· **Aishwarya Agrawal**（同上；只建档；语言=英文）· **Jiasen Lu**（同上；只建档；语言=中文〔判据=拼音姓名族属；未发信〕）· **C. Lawrence Zitnick**（同上；只建档；语言=英文）；既有 **#620 Devi Parikh** / **#621 Dhruv Batra** / **#1531 Margaret Mitchell** 增补 #1058（不新建档）；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+0**：守 §4.5，本轮新收经典无 xianlun 中文版 ⇒ 不发信；今日 **2/36**）· 实质回信 **22 封 / 21 人 ≈5.35%**（22/411）· 婉拒 **4** · 自动 **1** · 退信 **27** · 无应答(>14d) **32** · 未到期 **325**（22+4+1+27+32+325=411 ✔；IMAP 只读 INBOX 119，无增）
@@ -22227,4 +22228,59 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | **数据挖掘 / 频繁模式挖掘 / FP-tree 与 FP-growth** → serves **data / zhulong / designflow / harness / pretrain / posttrain / vision**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+### 1656. David L. Donoho（待跟踪（只建档）· Compressed sensing #1065 独著）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | David L. Donoho（`语言=英文(判据=英文姓名族属 + 美国 Stanford 机构；未发信)`） |
+| 机构 | 论文时 **Department of Statistics, Stanford University**〔OpenAlex raw affiliation〕；现 Stanford University |
+| 代表论文 | Compressed sensing（**#1065** 独著；IEEE Trans. Inf. Theory 52(4):1289–1306，2006-04，DOI `10.1109/TIT.2006.871582`） |
+| 邮箱 | 无 A 级明文现行页 ⇒ 只建档（Stanford profiles `https://profiles.stanford.edu/david-donoho` `200` / 25,507 B 无明文邮箱；统计系页 `https://statistics.stanford.edu/people/david-donoho` `200` / 55,482 B 无明文邮箱） |
+| 主页 | `https://profiles.stanford.edu/david-donoho`（`HTTP 200`）；`https://statistics.stanford.edu/people/david-donoho`（`HTTP 200`）；旧 `https://web.stanford.edu/~donoho/` 本轮 `404` |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **稀疏表示 / 压缩感知 / 高维统计与最优恢复** → serves **data / vision / zhulong / harness / designflow / pretrain / posttrain**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+
+### 1657. John J. Hopfield（待跟踪（只建档）· Hopfield 网络 #1066 独著）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | John J. Hopfield（`语言=英文(判据=英文姓名族属 + 美国机构；未发信)`） |
+| 机构 | 论文时 **未核**〔PDF 未取；OpenAlex / PubMed 无 affiliation 字段〕；现况未核（Princeton 页面本轮 `403` / `404`） |
+| 代表论文 | Neural networks and physical systems with emergent collective computational abilities（**#1066** 独著；PNAS 79(8):2554–2558，1982-04，DOI `10.1073/pnas.79.8.2554`） |
+| 邮箱 | 无 A 级明文现行页 ⇒ 只建档（未取得可验证现行明文邮箱） |
+| 主页 | `https://www.princeton.edu/~hopfield/` 本轮 `403`；`https://chemistry.princeton.edu/people/john-j-hopfield/` 本轮 `404`（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **联想记忆 / 吸引子神经网络 / 内容可寻址记忆 / 涌现集体计算** → serves **pretrain / posttrain / vision / harness / data / zhulong / designflow**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+
+### 1658. Nicholas Metropolis（待跟踪（只留史）· Monte Carlo #1067 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Nicholas Metropolis（N. Metropolis；`语言=英文(判据=希腊姓名族属 + 美国机构，非列举母语⇒英文兜底；只留史)`） |
+| 机构 | 论文时 **Los Alamos Laboratory**〔OpenAlex raw affiliation〕；据公开资料 **1915–1999** ⇒ **只留史** |
+| 代表论文 | The Monte Carlo Method（**#1067** 一作；JASA 44(247):335–341，1949-09，DOI `10.1080/01621459.1949.10483310`） |
+| 邮箱 | 不适用（历史人物，只留史） |
+| 主页 | 不适用（只留史；不猜） |
+| X 账号 | 不适用（只留史） |
+| 状态 | **待跟踪（只留史）** |
+| 备注 | **蒙特卡洛方法 / 统计物理 / 数值计算** → serves **harness / zhulong / data / pretrain / posttrain / vision / designflow**；只留史，不发信。 |
+
+
+### 1659. Stanislaw M. Ulam（待跟踪（只留史）· Monte Carlo #1067 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Stanislaw M. Ulam（`语言=英文(判据=波兰姓名族属 + 美国机构，非列举母语⇒英文兜底；只留史)`） |
+| 机构 | 论文时 **Los Alamos Laboratory**〔OpenAlex raw affiliation〕；据公开资料 **1909–1984** ⇒ **只留史** |
+| 代表论文 | The Monte Carlo Method（**#1067** 二作；JASA 44(247):335–341，1949-09，DOI `10.1080/01621459.1949.10483310`） |
+| 邮箱 | 不适用（历史人物，只留史） |
+| 主页 | 不适用（只留史；不猜） |
+| X 账号 | 不适用（只留史） |
+| 状态 | **待跟踪（只留史）** |
+| 备注 | **蒙特卡洛方法 / 数学物理 / 非线性分析** → serves **harness / zhulong / data / pretrain / posttrain / vision / designflow**；只留史，不发信。 |
 
