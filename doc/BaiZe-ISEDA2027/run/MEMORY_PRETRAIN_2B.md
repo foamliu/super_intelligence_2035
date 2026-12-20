@@ -6,6 +6,8 @@
 
 > **WAITING: 0**
 
+> 📋 **心跳（07:19·12-21·例行巡检·无新令）**：训练健康——**iter=555640**（worker 权威@07:09:21，~8.03s/step；master log 尾 07:19 新鲜，外推≈555710）·lm loss **1.515**·grad norm 0.086·loss scale 1.0·**0 NaN / 0 skip**·lr 1e-3·Step Time 7.71–8.66s / GPU util 837–940 TFLOP/s·GPU 8卡 77–100% util / ~75GB·进程全活 ppid=1：relay v2 **693857**(4d12h) / data loop **520833**(deepseek·3d19h) / L1 autoq **1288663** / L2 autoq **2611414**·ckpt iter_0554000 ✅ 落盘（latest=554000）·inbox mtime 12-12 08:55 未变·RUN_ID 366 已闭环·**无新令**·next ckpt **556000≈08:00**·next eval **560k≈16:40**。观察不干预。
+
 > 📋 **心跳（07:13·12-21·例行巡检·无新令）**：训练健康——**iter=555640**（worker 权威@07:09:21，~8.03s/step）·lm loss **1.515**·grad norm 0.086·loss scale 1.0·**0 NaN / 0 skip**·lr 1e-3·Step Time 7.73–8.66s / GPU util 838–938 TFLOP/s·进程全活 ppid=1：relay v2 **693857**(4d12h) / data loop **520833**(deepseek·3d19h) / L1 autoq **1288663** / L2 autoq **2611414**·ckpt **554000** ✅ 落盘（master log「successfully saved checkpoint from iteration 554000」）·inbox mtime 12-12 08:55 未变·RUN_ID 366 已闭环·**无新令**·next ckpt **556000≈08:00**·next eval **560k≈16:40**。观察不干预。
 
 > 📋 **心跳（07:09·12-21·例行巡检·无新令）**：训练健康——**iter=555580**（worker 权威@07:01:27，~7.73–8.66s/step；master/worker log 尾 07:06 新鲜）·lm loss **1.498**·grad norm 0.081·loss scale 1.0·**0 NaN / 0 skip**·lr 1e-3·Step Time 7.73–8.66s / GPU util 838–938 TFLOP/s·GPU 8卡 62–97% util / ~75GB·进程全活 ppid=1：relay v2 **693857**(4d12h) / data loop **520833**(deepseek·3d18h) / L1 autoq **1288663** / L2 autoq **2611414**·data loop push OK@07:06:39（WAITING:0）·ckpt iter_0554000 ✅（latest=554000）·inbox mtime 12-12 08:55 未变·RUN_ID 366 已闭环·**无新令**·next ckpt **556000≈08:00**·next eval **560k≈16:40**。观察不干预。
