@@ -6,6 +6,8 @@
 
 > **WAITING: 0**
 
+> 📋 **心跳（08:37·12-20·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——ckpt **544000 ✅**（latest=544000·iter_0544000·下个 546000≈09:50）·`.12` 8 GPU **93–100%/~75G** 全活（nvidia-smi 实测 0/1/2/4/5/6=100%、3=93%、7=95%）·launcher 双机活（train.sh **1987411**·torchrun rank0 **2003902** node_rank=0 master_addr=10.239.2.12·.29 worker ssh **1995247** node_rank=1·mamba2·blockwise FP8·flash·700000 iters）·**L1 540k 60.50%**·**L2 540k COMPLETE Avg 22.67%**·进程全活 ppid=1：relay v2 **693857**(ops_relay_v2.sh·state=.last_run_id.12·etime 3d13h)·data loop **520833**(deepseek✅·etime 2d20h·wake1135 08:33 自检 S2 健康+push 6f16766dd1)·L1 autoq **1288663**·L2 autoq **2611414**(sleeping 等 550k)·inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**·git 0 ahead/0 behind（HEAD=6f16766dd1 data wake1135）·工作树仅别线文件 modified 🚫 不 commit·我未触碰。
+
 > 📋 **心跳（08:29·12-20·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——ckpt **544000 ✅**（latest_checkpointed_iteration.txt=544000·iter_0544000·下个 546000≈09:50）·`.12` 8 GPU **96–100%/~75G** 全活（nvidia-smi 实测 0/2/3/5/6/7=100%、1=77%、4=96%）·launcher 双机活（train.sh **1987411** ppid=1·torchrun rank0 **2003902** node_rank=0 master_addr=10.239.2.12·.29 worker ssh **1995247** node_rank=1·mamba2·blockwise FP8·flash·700000 iters）·**L1 540k ✅60.50%**·**L2 540k ✅COMPLETE Avg=22.67%**·进程全活 ppid=1：relay v2 **693857**(ops_relay_v2.sh·state=.last_run_id.12·etime 3d13h)·data loop **520833**(deepseek✅·etime 2d20h)·L1 autoq **1288663**·L2 autoq **2611414**(sleeping 等 550k)·inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**·git 0 ahead/0 behind·工作树仅别线文件 modified 🚫 不 commit·我未触碰。
 
 > 📦 08:25~08:20 12-20 两连心跳已归档（例行巡检·无新令·训练 545k 健康·ckpt 544000·L1 540k 60.50%·L2 540k COMPLETE Avg 22.67%·relay v2 693857/data loop 520833 deepseek/L1+L2 autoq 健康）→ daily-memories/2026-12-20.md
