@@ -6,7 +6,7 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（01:05·12-21·例行巡检·无新令）**：训练健康——master **Step Time 7.80–8.30s / ~873–930 TFLOP/s/GPU**(01:03 连续刷)·TB events 01:04 仍写入=训练活跃·loss scale **1.0(=0 NaN)**·ckpt **552000 ✅**(23:07 saved)·next **554000≈03:3x**·进程全活 ppid=1：train.sh **1987411**/torchrun rank0 **2003902**(master_addr=10.239.2.12 rank0=.12)+ssh .29 rank1 **1995247**·relay v2 **693857**·data loop **520833**(deepseek ✅)·L1 autoq **1288663**·L2 autoq **2611414**·**math 550k 重跑中 [87/100] acc 5.7%**(~40s/题·修复版不崩·~01:1x 完成自再生 l2_summary.json 恢复 6 集口径)·inbox mtime 12-12 08:55 未变·.last_run_id.12=.17=366·git 0 behind/0 ahead·**无新令**。
+> 📋 **心跳（01:14·12-21·例行巡检·无新令）**：训练健康——master **Step Time 7.81–8.44s / ~859–928 TFLOP/s/GPU**(01:14 连续刷)·0 NaN·ckpt **552000 ✅**(23:07 saved)·next **554000≈03:3x**·进程全活 ppid=1：train.sh **1987411**/torchrun rank0 **2003902**(master_addr=10.239.2.12 rank0=.12)+ssh .29 rank1 **1995247**·relay v2 **693857**·data loop **520833**(deepseek ✅)·L1 autoq **1288663**·L2 autoq **2611414**·**math 550k 重跑 ✅DONE 01:12:23 acc=5.0%(5/100)**→自再生 l2_summary.json 恢复 6 集口径 **L2@550k Avg=19.83%**·L1 报告已刷新 **@550k L1=60.50%**·inbox mtime 12-12 08:55 未变·.last_run_id.12=.17=366·git 0 behind/0 ahead·**无新令**。
 
 > 📦 12-21 00:04~01:05 例行巡检心跳已归档 → daily-memories/2026-12-21.md（均无新令·训练 552300→552560+ 健康·step 7.76–8.30s·0 NaN/0 skip·ckpt 552000 ✅·relay v2 693857/data loop 520833 deepseek/L1 autoq 1288663/L2 autoq 2611414 均 ppid=1·L2 550k 五集 DONE 22.80%·math 崩 OverflowError 已修 + 后台重跑 [87/100] acc 5.7% 推进中）
 
@@ -39,7 +39,7 @@
 **S1/S2 重叠 .npy 实测**：**✅ 已闭合(#5300·12-07令)** · .npy文档级实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · vs #4221旧52.2%降幅48.0pp/92.0%相对 · 交付: reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html
 **ETA（口径定稿 2026-12-07 用户令）**：≈ **2027-01-03** · 剩余 ~148,000 step × 7.9 s ≈ 13.5 天 · 旧口径 `2026-12-25` 作废
 
-**L1 eval**：**@540k ✅ COMPLETE Avg=60.50%** · L1 trend:410k=59.00%→420k=59.38%→430k=56.38%→440k=54.75%→450k=58.25%→460k=60.00%→470k=61.50%→480k=60.75%→490k=58.50%→500k=60.25%→510k=60.62%→520k=59.50%→530k=59.50%→**540k=60.50%** · 540k逐集: arc_c=29/arc_e=63/boolq=73/hellaswag=54/obqa=41/piqa=76/sciq=85/wino=63 · **@550k next(下次整万 ~00:4x+)**
+**L1 eval**：**@550k ✅ COMPLETE Avg=60.50%** · L1 trend:410k=59.00%→420k=59.38%→430k=56.38%→440k=54.75%→450k=58.25%→460k=60.00%→470k=61.50%→480k=60.75%→490k=58.50%→500k=60.25%→510k=60.62%→520k=59.50%→530k=59.50%→540k=60.50%→**550k=60.50%** · 540k逐集: arc_c=29/arc_e=63/boolq=73/hellaswag=54/obqa=41/piqa=76/sciq=85/wino=63 · **@560k next(下次整万 ~03:3x+)**
 
 **L2 六集 eval（12-07令·每整万ckpt·limit=100）**：
 - **@410k ✅ COMPLETE**: Avg=18.17% · gsm8k=8.0%·math=4.0%·humaneval=18.0%·mbpp=0.0%·bbh=57.0%·mmlu=22.0%
@@ -56,10 +56,10 @@
 - **@520k ✅ COMPLETE**: Avg=21.83% · gsm8k=12.0%·math=4.0%·humaneval=35.0%·mbpp=4.0%·bbh=47.0%·mmlu=29.0%
 - **@530k ✅ COMPLETE**: Avg=18.67% · gsm8k=4.0%·math=4.0%·humaneval=22.0%·mbpp=2.0%·bbh=58.0%·mmlu=22.0%
 - **@540k ✅ COMPLETE**: Avg=22.67% · gsm8k=3.0%·math=3.0%·humaneval=26.0%·mbpp=3.0%·bbh=71.0%·mmlu=30.0%
-- **@550k 跑中**: 五集 DONE gsm8k 5%·humaneval 26%·mbpp 0%·bbh 50%·mmlu 33%（AVG 22.80% 5集口径）· **math 后台重跑中 [87/100] acc 5.7%**（修复版不崩，~01:1x 完成自再生 l2_summary.json 恢复 6 集口径）
+- **@550k ✅ COMPLETE**: Avg=19.83% · gsm8k=5.0%·math=5.0%·humaneval=26.0%·mbpp=0.0%·bbh=50.0%·mmlu=33.0%（math OverflowError 已修 + 后台重跑，01:12:23 完成自再生 l2_summary.json）
 
 **MiniCPM5-2B 参照线**（12-11令·llama.cpp·limit=100）：L1 Avg=66.12% / L2 Avg=58.50% · 交付: pretrain/minicpm5_2b_l1_l2_reference.json · 报告已含参照线虚线
 
 **当前数据口径**: TSV=`configs/blend_s2_preblend.tsv`(9src) · cursor=`cursor_offsets_350k_120shard.json` · 9src/120shard/web40/code40/math20
 
-**下一步**: 监控训练健康·ckpt 552000 ✅已落盘·math 550k 后台重跑中（[87/100] acc 5.7%·~01:1x 完成自再生 l2_summary.json 恢复 6 集口径）·下个 ckpt 554000(≈03:3x 12-21)
+**下一步**: 监控训练健康·ckpt 552000 ✅已落盘·**L2@550k ✅ COMPLETE Avg=19.83%**·下个 ckpt 554000(≈03:3x 12-21)·L1/L2 下个整万点 = 560k
