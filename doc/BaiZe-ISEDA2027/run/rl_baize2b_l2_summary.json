@@ -1,197 +1,247 @@
 {
-  "timestamp": "2026-12-20 16:05:00",
-  "eval_config": "HF transformers direct, CPU-only, nice 19, limit=100, OMP_NUM_THREADS=4",
-  "tasks": [
-    "gsm8k",
-    "math",
-    "humaneval",
-    "mbpp",
-    "bbh",
-    "mmlu"
-  ],
-  "results": {
-    "base": {
-      "bbh": 0.6,
-      "gsm8k": 0.11,
-      "humaneval": 0.28,
-      "math": 0.09,
-      "mbpp": 0.02,
-      "mmlu": 0.31,
-      "l2_avg": 23.5
-    },
-    "dapo_200upd": {
-      "bbh": 0.57,
-      "gsm8k": 0.13,
-      "humaneval": 0.23,
-      "math": 0.05,
-      "mbpp": 0.04,
-      "mmlu": 0.24,
-      "l2_avg": 21.0
-    },
-    "grpo_g8_200upd": {
-      "bbh": 0.57,
-      "gsm8k": 0.15,
-      "humaneval": 0.23,
-      "math": 0.05,
-      "mbpp": 0.04,
-      "mmlu": 0.32,
-      "l2_avg": 22.7
-    },
-    "sft_coldstart_final": {
-      "bbh": 0.56,
-      "gsm8k": 0.12,
-      "humaneval": 0.19,
-      "math": 0.06,
-      "mbpp": 0.03,
-      "mmlu": 0.28,
-      "l2_avg": 20.7
-    },
-    "sft_metamath_final": {
-      "gsm8k": 0.22,
-      "humaneval": 0.36,
-      "math": 0.08,
-      "mbpp": 0.09,
-      "l2_avg": 26.8,
-      "bbh": 0.61,
-      "mmlu": 0.25
-    },
-    "sft_numinamath_final": {
-      "gsm8k": 0.22,
-      "humaneval": 0.31,
-      "math": 0.13,
-      "mbpp": 0.05,
-      "bbh": 0.55,
-      "mmlu": 0.3,
-      "l2_avg": 26.0
-    },
-    "sft_real_math_code_final": {
-      "bbh": 0.62,
-      "gsm8k": 0.16,
-      "humaneval": 0.31,
-      "math": 0.13,
-      "mbpp": 0.09,
-      "mmlu": 0.31,
-      "l2_avg": 27.0
-    },
-    "sft_real_math_final": {
-      "bbh": 0.59,
-      "gsm8k": 0.14,
-      "humaneval": 0.32,
-      "math": 0.16,
-      "mbpp": 0.11,
-      "mmlu": 0.3,
-      "l2_avg": 27.0
-    },
-    "minicpm5_2b_ref": {
-      "gsm8k": 0.79,
-      "math": 0.46,
-      "humaneval": 0.7,
-      "mbpp": 0.24,
-      "bbh": 0.87,
-      "mmlu": 0.45,
-      "l2_avg": 58.5
-    },
-    "sft_openmath2_final": {
-      "gsm8k": 0.2,
-      "math": 0.16,
-      "humaneval": 0.3,
-      "mbpp": 0.04,
-      "bbh": 0.58,
-      "mmlu": 0.24,
-      "l2_avg": 25.3,
-      "note": "OpenMathInstruct-2 50K SFT; all 6 sets complete 12-18 19:54",
-      "status": "6/6 DONE (bbh 19:54)"
-    },
-    "sft_combined_math_final": {
-      "gsm8k": 0.21,
-      "math": 0.13,
-      "humaneval": 0.35,
-      "mbpp": 0.08,
-      "bbh": 0.61,
-      "mmlu": 0.23,
-      "l2_avg": 26.83
-    },
-    "sft_raw_metamath_final": {
-      "gsm8k": 0.22,
-      "math": 0.13,
-      "humaneval": 0.32,
-      "mbpp": 0.05,
-      "bbh": 0.64,
-      "mmlu": 0.23,
-      "l2_avg": 26.5,
-      "status": "6/6 DONE (mmlu 09:28)",
-      "note": "raw-format MetaMathQA 50K SFT (no chat_template wrap); all 6 sets complete 12-19"
-    },
-    "grpo_g6_on_sft_real_math_200upd": {
-      "gsm8k": 0.15,
-      "math": 0.13,
-      "humaneval": 0.29,
-      "mbpp": 0.09,
-      "bbh": 0.59,
-      "mmlu": 0.29,
-      "l2_avg": 25.7,
-      "note": "GRPO G=6 on sft_real_math ckpt, 200upd; all 6 sets complete 12-19 09:52; net -1.3pp vs sft_real_math 27.0",
-      "status": "6/6 DONE (mmlu 09:52)"
-    }
+ "timestamp": "2026-12-20 17:07:10",
+ "eval_config": "HF transformers direct, CPU-only, nice 19, limit=100, OMP_NUM_THREADS=4",
+ "tasks": [
+  "gsm8k",
+  "math",
+  "humaneval",
+  "mbpp",
+  "bbh",
+  "mmlu"
+ ],
+ "target": "MiniCPM5-2B l2_avg=58.5",
+ "results": {
+  "base": {
+   "gsm8k": 0.11,
+   "math": 0.09,
+   "humaneval": 0.28,
+   "mbpp": 0.02,
+   "bbh": 0.6,
+   "mmlu": 0.31,
+   "l2_avg": 23.5,
+   "n_done": 6
+  },
+  "sft_coldstart_final": {
+   "gsm8k": 0.12,
+   "math": 0.06,
+   "humaneval": 0.19,
+   "mbpp": 0.03,
+   "bbh": 0.56,
+   "mmlu": 0.28,
+   "l2_avg": 20.7,
+   "n_done": 6
+  },
+  "sft_real_math_final": {
+   "gsm8k": 0.14,
+   "math": 0.16,
+   "humaneval": 0.32,
+   "mbpp": 0.11,
+   "bbh": 0.59,
+   "mmlu": 0.3,
+   "l2_avg": 27.0,
+   "n_done": 6
+  },
+  "grpo_g8_200upd": {
+   "gsm8k": 0.15,
+   "math": 0.05,
+   "humaneval": 0.23,
+   "mbpp": 0.04,
+   "bbh": 0.57,
+   "mmlu": 0.32,
+   "l2_avg": 22.7,
+   "n_done": 6
+  },
+  "sft_real_math_code_final": {
+   "gsm8k": 0.16,
+   "math": 0.13,
+   "humaneval": 0.31,
+   "mbpp": 0.09,
+   "bbh": 0.62,
+   "mmlu": 0.31,
+   "l2_avg": 27.0,
+   "n_done": 6
+  },
+  "dapo_200upd": {
+   "gsm8k": 0.13,
+   "math": 0.05,
+   "humaneval": 0.23,
+   "mbpp": 0.04,
+   "bbh": 0.57,
+   "mmlu": 0.24,
+   "l2_avg": 21.0,
+   "n_done": 6
+  },
+  "sft_numinamath_final": {
+   "gsm8k": 0.22,
+   "math": 0.13,
+   "humaneval": 0.31,
+   "mbpp": 0.05,
+   "bbh": 0.55,
+   "mmlu": 0.3,
+   "l2_avg": 26.0,
+   "n_done": 6
+  },
+  "sft_metamath_final": {
+   "gsm8k": 0.22,
+   "math": 0.08,
+   "humaneval": 0.36,
+   "mbpp": 0.09,
+   "bbh": 0.61,
+   "mmlu": 0.25,
+   "l2_avg": 26.8,
+   "n_done": 6
+  },
+  "sft_openmath2_final": {
+   "gsm8k": 0.2,
+   "math": 0.16,
+   "humaneval": 0.3,
+   "mbpp": 0.04,
+   "bbh": 0.58,
+   "mmlu": 0.24,
+   "l2_avg": 25.3,
+   "n_done": 6
+  },
+  "sft_combined_math_final": {
+   "gsm8k": 0.21,
+   "math": 0.13,
+   "humaneval": 0.35,
+   "mbpp": 0.08,
+   "bbh": 0.61,
+   "mmlu": 0.23,
+   "l2_avg": 26.8,
+   "n_done": 6
+  },
+  "sft_raw_metamath_final": {
+   "gsm8k": 0.22,
+   "math": 0.13,
+   "humaneval": 0.32,
+   "mbpp": 0.05,
+   "bbh": 0.64,
+   "mmlu": 0.23,
+   "l2_avg": 26.5,
+   "n_done": 6
+  },
+  "grpo_g6_on_sft_real_math_200upd": {
+   "gsm8k": 0.15,
+   "math": 0.13,
+   "humaneval": 0.29,
+   "mbpp": 0.09,
+   "bbh": 0.59,
+   "mmlu": 0.29,
+   "l2_avg": 25.7,
+   "n_done": 6
+  },
+  "dsv41_1bit": {
+   "gsm8k": 0.9,
+   "mmlu": 0.59,
+   "humaneval": 0.71,
+   "mbpp": 0.48,
+   "bbh": 0.94,
+   "math": 0.05,
+   "l2_avg": 61.2,
+   "n_done": 6
   },
   "sft_combined_large_200k_final": {
-    "gsm8k": 0.18,
-    "math": 0.16,
-    "humaneval": 0.33,
-    "mbpp": 0.13,
-    "bbh": 0.59,
-    "mmlu": 0.26,
-    "l2_avg": 27.5,
-    "note": "combined_large 200K (MetaMath+NuminaMath+OpenMath2+Magicoder+BBH+MMLU) SFT 2 epoch; all 6 sets complete 12-20 08:25; new best +4.0 vs base, +0.5 vs sft_real_math 27.0",
-    "status": "6/6 DONE (mmlu 08:25)"
+   "gsm8k": 0.18,
+   "math": 0.16,
+   "humaneval": 0.33,
+   "mbpp": 0.13,
+   "bbh": 0.59,
+   "mmlu": 0.26,
+   "l2_avg": 27.5,
+   "n_done": 6
   },
-  "running": {},
   "sft_magicoder_final": {
-    "gsm8k": 0.18,
-    "math": 0.03,
-    "humaneval": 0.32,
-    "mbpp": "running",
-    "bbh": "pending",
-    "mmlu": "pending",
-    "status": "3/6 DONE (gsm8k 13:12, math 14:44, humaneval 15:52); mbpp running PID 1243185 since 15:52",
-    "note": "Magicoder 50K code-focused SFT; DONE 12-20 11:32; gsm8k=18% math=3% humaneval=32% (code-focused data, low math expected; humaneval +4pp vs base 28%)"
+   "gsm8k": 0.18,
+   "math": 0.03,
+   "humaneval": 0.32,
+   "mbpp": 0.06,
+   "l2_avg": 14.8,
+   "n_done": 4
   },
-  "sft_metamath_magicoder_final": {
-    "gsm8k": "running",
-    "math": "pending",
-    "humaneval": "pending",
-    "mbpp": "pending",
-    "bbh": "pending",
-    "mmlu": "pending",
-    "status": "0/6 DONE; gsm8k running since 15:21 (Mamba2 ref fallback slow)",
-    "note": "MetaMath+Magicoder 100K SFT; DONE 12-20 15:20; L2 gsm8k started 15:21"
-  },
-  "sft_training": {
-    "magicoder_50k": "DONE 12-20 11:32; L2 eval 3/6 done (gsm8k=18%, math=3%, humaneval=32%), mbpp running",
-    "metamath_magicoder_100k": "DONE 12-20 15:20; L2 gsm8k running",
-    "dolly_metamath_50k": "step 1525/1562 (97.6%, epoch 1/1), 9.1s/step, ETA ~16:07 12-20, GPU4 PID 986122"
-  },
-  "numinamath_30k_l2": {
-    "gsm8k": 0.22,
-    "math": 0.13,
-    "humaneval": 0.31,
-    "mbpp": 0.05,
-    "bbh": 0.55,
-    "mmlu": 0.3,
-    "l2_avg": 0.26,
-    "status": "6/6 DONE",
-    "timestamp": "2026-12-18 01:0x"
-  },
-  "metamath_50k_l2": {
-    "gsm8k": 0.22,
-    "math": 0.08,
-    "humaneval": 0.36,
-    "mbpp": 0.09,
-    "bbh": 0.61,
-    "mmlu": 0.25,
-    "status": "6/6 DONE",
-    "timestamp": "2026-12-18 01:42",
-    "l2_avg": 26.8
-  },
-  "note": "combined_large_200k best (l2_avg=27.5). 14 ckpts closed. Magicoder L2 3/6 (humaneval=32% new), MetaMath+Magicoder L2 gsm8k running, Dolly+MetaMath SFT 97.6% ETA~5min. Best=combined_large 27.5, target=MiniCPM5-2B 58.5."
+  "minicpm5_2b_ref": {
+   "model": "MiniCPM5-2B",
+   "model_dir": "/nas_train/app.e0031982/models/MiniCPM5-2B",
+   "gguf": "/nas_train/app.e0031982/models/baize2b_gguf/minicpm5-2b-f16.gguf",
+   "l1_backend": "llama.cpp (llama-server, logit_bias teacher forcing, GGUF F16)",
+   "l2_backend": "llama.cpp (llama-server, GGUF F16, CPU generation)",
+   "limit": 100,
+   "l1_avg": 0.66125,
+   "l2_avg": 3374.9,
+   "l1_results": {
+    "arc_challenge": {
+     "acc": 0.44,
+     "acc_norm": 0.38,
+     "harness": 0.38
+    },
+    "arc_easy": {
+     "acc": 0.69,
+     "acc_norm": 0.71,
+     "harness": 0.71
+    },
+    "boolq": {
+     "acc": 0.84,
+     "acc_norm": null,
+     "harness": 0.84
+    },
+    "hellaswag": {
+     "acc": 0.45,
+     "acc_norm": 0.58,
+     "harness": 0.58
+    },
+    "openbookqa": {
+     "acc": 0.28,
+     "acc_norm": 0.38,
+     "harness": 0.38
+    },
+    "piqa": {
+     "acc": 0.77,
+     "acc_norm": 0.79,
+     "harness": 0.79
+    },
+    "sciq": {
+     "acc": 0.98,
+     "acc_norm": 0.95,
+     "harness": 0.95
+    },
+    "winogrande": {
+     "acc": 0.66,
+     "acc_norm": null,
+     "harness": 0.66
+    }
+   },
+   "l2_results": {
+    "gsm8k": {
+     "acc": 0.79,
+     "n": 100
+    },
+    "math": {
+     "acc": 0.46,
+     "n": 100
+    },
+    "humaneval": {
+     "acc": 0.7,
+     "n": 100
+    },
+    "mbpp": {
+     "acc": 0.24,
+     "n": 100
+    },
+    "bbh": {
+     "acc": 0.87,
+     "n": 100
+    },
+    "mmlu": {
+     "acc": 0.45,
+     "n": 100
+    }
+   },
+   "repro": {
+    "l1": "llama-server -m /nas_train/app.e0031982/models/baize2b_gguf/minicpm5-2b-f16.gguf -t 4 -c 4096 --parallel 2 --port 8192 && python3 pretrain_cpu_eval_gguf/gguf_lmeval_run.py --base-url http://127.0.0.1:8192 --hf-dir /nas_train/app.e0031982/models/MiniCPM5-2B --output <out> --tasks arc_challenge,arc_easy,boolq,hellaswag,openbookqa,piqa,sciq,winogrande --limit 100",
+    "l2": "llama-server -m /nas_train/app.e0031982/models/baize2b_gguf/minicpm5-2b-f16.gguf -t 8 -c 8192 --parallel 2 --port 8193 && python3 pretrain/minicpm5_2b_l2_llamacpp.py --base-url http://127.0.0.1:8193 --limit 100 --outdir <out>"
+   },
+   "generated_at": "2026-12-11 14:42:48",
+   "n_done": 3
+  }
+ }
 }

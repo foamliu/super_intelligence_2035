@@ -3,11 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [16:50] **wake2243 · 心跳：5 进程全活 · MetaMath_full SFT step 140/12311 · 起combined_large_hlr(GPU5,lr5e-5) · 3 L2 eval 仍跑中 · 无新令**：relay **3859513** 活（ppid=1，3d+）；ops inbox 仍 RUN 366（无新令）；git `0 0` 对齐。① **full MetaMath 393K SFT (ck18, GPU4)** step **140/12311**(1.1%, loss~0.75, 10s/step, ETA~34h, PID 1266964 活)。② **combined_large_200k hlr SFT (ck19, GPU5)** 刚起（PID 1294554, 1 epoch, lr **5e-5**(5x原1e-5), 模型加载中, ETA~17h）——测试高 lr 是否优于原 lr=1e-5/2epoch(27.5%)。③ **Dolly+MetaMath L2 gsm8k (ck17)** 跑中 42min（PID 1257565, 无 results.json）。④ **Magicoder L2 mbpp (ck15)** 跑中 58min（PID 1243185, 后续 bbh→mmlu）。⑤ **MetaMath+Magicoder L2 gsm8k (ck16)** 跑中 1h29m（PID 1211494）。⑥ **15 ckpt L2 总表已更新**（落盘 `l2_summary_all_ckpts.json`）：最佳 BaiZe = combined_large_200k **27.5%** vs 目标 58.5%；dsv41_1bit 参照=61.2%。GPU: 4=MetaMath_full(100%), 5=combined_large_hlr(loading), 6-7=vision。**下一步**：等 3 L2 eval 出数 → 聚合 17 ckpt → MetaMath_full + hlr 监控。
+> [17:07] **wake2244 · 心跳：5 进程全活 · MetaMath_full SFT step 230/12311 · combined_large_hlr step 50/6122 · Magicoder L2 mbpp=6%DONE→bbh起跑 · 2 gsm8k eval 仍跑中 · 无新令**：relay **3859513** 活（ppid=1，3d+）；ops inbox 仍 RUN 366（无新令）；git `0 0` 对齐。① **full MetaMath 393K SFT (ck18, GPU4)** step **230/12311**(1.9%, loss~0.35-0.59, 10s/step, ETA~33h, PID 1266964 活)。② **combined_large_200k hlr SFT (ck19, GPU5)** step **50/6122**(0.8%, loss~0.75-0.80, 12.3s/step, ETA~21h, PID 1294554 活, lr 5e-5)。③ **Magicoder L2 mbpp=6%DONE**(ck15, 16:58落盘) → **bbh 起跑**(PID 1306228, 16:58起)；Magicoder 4/6: gsm8k=18/math=3/humaneval=32/mbpp=6, partial l2_avg=14.8%。④ **Dolly+MetaMath L2 gsm8k (ck17)** 跑中 ~1h（PID 1257565, 无 results.json）。⑤ **MetaMath+Magicoder L2 gsm8k (ck16)** 跑中 ~6h（PID 1211494, 无 results.json）。⑥ **16 ckpt L2 总表已更新**（落盘 `l2_summary_all_ckpts.json` + `rl_baize2b_l2_summary.json`）：最佳 BaiZe = combined_large_200k **27.5%** vs 目标 58.5%；dsv41_1bit 参照=61.2%。vision 活（PID 2121613, log fresh 17:07）。GPU: 4=MetaMath_full(100%), 5=combined_large_hlr(100%), 6-7=vision。**下一步**：等 Magicoder bbh→mmlu + 2 gsm8k eval 出数 → MetaMath_full + hlr 监控。
 
-> 📦 **wake2242（2026-12-20 16:37 · 心跳 · 已归档）**→ 要点：MetaMath_full SFT step 60/12311；3 L2 eval 跑中无出数。
-
-> 📦 **wake2241（2026-12-20 16:31 · 心跳 · 已归档）**→ 要点：MetaMath_full SFT step 30/12311；3 L2 eval 跑中无出数。
+> 📦 **wake2241-2243（2026-12-20 16:31~16:50 · 心跳 · 已归档）**→ 要点：MetaMath_full SFT 30→140/12311；combined_large_hlr 起跑；3 L2 eval 跑中无出数。
 
 > 📦 **wake2240（2026-12-20 16:20 · 心跳 · 已归档）**→ 要点：Dolly+MetaMath SFT ✅DONE(16:07)→L2 gsm8k 起跑(ck17)；起 full MetaMath 393K SFT(ck18,GPU4,ETA~34h)；Magicoder L2 humaneval=32%✅→mbpp 起跑；MetaMath+Magicoder L2 gsm8k 跑中。
 
