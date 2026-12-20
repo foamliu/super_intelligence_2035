@@ -36,8 +36,8 @@
 
 <div class="card">
 <b>一句话结论</b>：4 个集中，<b>TB 4.1（CPU-only 63 题）</b>和 <b>TB-Science 0.1（70 题）</b>可在 <code>.17</code> 上适配后跑（需装 Harbor CLI，Docker 已有）；
-<b>DeepSWE（113 题）</b>同样可适配（需装 Pier + mini-swe-agent）；<b>OSWorld V2.1</b> 因 <code>.17</code> 无 <code>/dev/kvm</code> 而 <span class="tag tag-blocked">BLOCKED</span>（需 AWS 或 KVM 主机）。
-ETA 方面，若用 cloud API（doubao-seed 等），TB 4.1 / TB-Science / DeepSWE 各约 <b>0.8–14 小时</b>；若用本地 1-bit 模型（gen 7.4–15.6 tok/s），则各约 <b>16–210 小时</b>。
+<b>DeepSWE（113 题）</b>同样可适配（需装 Pier + mini-swe-agent）；<b>OSWorld V2.1</b> 因 <code>.17</code> 无 <code>/dev/kvm</code> 且 1-bit 模型无 VLM 能力而 <span class="tag tag-blocked">BLOCKED</span>。
+<b>ETA</b>：用 cloud API 时，TB 4.1 / TB-Science / DeepSWE 各约 <b>10 h – 4 天</b>；用本地 1-bit 模型时，TB 4.1 / TB-Science <b>不可行</b>（每题 43M tokens × 650× 减速 = 数百天），仅 DeepSWE 勉强可行（<b>5–15 天</b>，因每题仅 ~106k output tokens）。
 </div>
 
 <h2>一、四集对照总表</h2>
@@ -236,63 +236,77 @@ ETA 方面，若用 cloud API（doubao-seed 等），TB 4.1 / TB-Science / DeepS
 <h2>四、ETA 估算</h2>
 
 <div class="card warn">
-<b>假设</b>：
+<b>假设与关键参照</b>：
 <ul>
-<li><b>Cloud API 场景</b>：使用 doubao-seed-2.0-pro 或同等 cloud API，单题 2–10 min（agentic 任务），并发 4</li>
-<li><b>本地 1-bit 场景</b>：DS-V4.1 1-bit UD-IQ1_S，gen 7.4–15.6 tok/s（dual A40, ngl 24, ncmoe 8），单题 agentic 30–120 min，并发 2（显存/吞吐限制）</li>
-<li><b>注意</b>：ETA 基于排行榜已公开的 token 消耗与步数估算，非实测（我们尚未跑过这 4 个集）。排行榜数据显示，前沿模型在 TB 4.1 上每题约 167M tokens（含 prompt+tool I/O），在 DeepSWE 上每题 30k–214k output tokens / 29–268 步。</li>
+<li><b>Cloud API 场景</b>：使用 doubao-seed-2.0-pro 或同等 cloud API，effective 500–2000 tok/s（agentic sequential calls），并发 4</li>
+<li><b>本地 1-bit 场景</b>：DS-V4.1 1-bit UD-IQ1_S，gen 15.0 tok/s + prompt 48.6 tok/s（dual A40 ngl24 ncmoe8），effective ~30 tok/s mixed，并发 2</li>
+<li><b>关键参照（实测数据来源）</b>：
+  <ul>
+  <li><b>TB 4.1</b>：vals-ai 数据显示 DS-V4.1-Flash-1214（mini-swe-agent）每题 <b>43.26M tokens</b>、wall clock <b>37 min/task</b>，API overall throughput <b>19,500 tok/s</b>。tbench.ai 全量 11.0B tokens / 66 题 × 3 runs = 55.6M tokens/task-run。</li>
+  <li><b>DeepSWE</b>：leaderboard 显示每题 <b>30k–214k output tokens</b> / <b>29–268 步</b>（DS-V4-Pro 参照：106k output / 155 steps）。</li>
+  </ul>
+</li>
+<li><b>⚠️ 算术修正</b>：此前版本的 ETA 存在严重算术错误（167M tokens / 10 tok/s 误算为 4.6h，实际 = 16.7M 秒 = <b>193 天</b>）。已全部修正。</li>
+<li><b>核心结论</b>：本地 1-bit 模型（~30 tok/s effective）vs cloud API（~19,500 tok/s）= <b>~650× slower</b>。TB 4.1 / TB-Science 每题数千万 token → <b>本地 1-bit 不可行</b>（数百天）；DeepSWE 每题数十万 token → <b>本地 1-bit 勉强可行</b>（5–15 天）。</li>
 </ul>
 </div>
 
 <table class="eta-table">
 <thead>
-<tr><th>评测集</th><th>题量 × 轮次</th><th>Cloud API (并发 4)</th><th>本地 1-bit (并发 2)</th><th>备注</th></tr>
+<tr><th>评测集</th><th>题量 × 轮次</th><th>Cloud API (并发 4)</th><th>本地 1-bit (并发 2)</th><th>判定</th></tr>
 </thead>
 <tbody>
 <tr>
-  <td><b>TB 4.1 (CPU-only)</b></td>
-  <td>63 × 1</td>
-  <td class="eta-fast">~45 min – 2.6 h</td>
-  <td class="eta-slow">~15.75 – 63 h</td>
-  <td>CPU-only 子集，无需 GPU</td>
-</tr>
-<tr>
   <td><b>TB 4.1 (Full)</b></td>
   <td>66 × 1</td>
-  <td class="eta-fast">~50 min – 2.75 h</td>
-  <td class="eta-slow">~16.5 – 66 h</td>
-  <td>Full 66 题，部分需 GPU</td>
+  <td class="eta-fast">~10–31 h（0.4–1.3 天）</td>
+  <td class="eta-slow"><b>IMPRACTICAL</b>（~550 天）</td>
+  <td>43M tokens/task × 66 / 2 并发</td>
+</tr>
+<tr>
+  <td><b>TB 4.1 (CPU-only)</b></td>
+  <td>63 × 1</td>
+  <td class="eta-fast">~9.7–29 h</td>
+  <td class="eta-slow"><b>IMPRACTICAL</b></td>
+  <td>同上，去掉 3 道 GPU 题</td>
 </tr>
 <tr>
   <td><b>TB-Science 0.1</b></td>
   <td>70 × 3 = 210</td>
-  <td class="eta-fast">~2.6 – 8.75 h</td>
-  <td class="eta-slow">~52.5 – 210 h (2.2–8.75 天)</td>
-  <td>3 trials/task，无需 GPU</td>
+  <td class="eta-fast">~32–97 h（1.4–4 天）</td>
+  <td class="eta-slow"><b>IMPRACTICAL</b></td>
+  <td>3 trials，每 task token 量同量级</td>
 </tr>
 <tr>
   <td><b>OSWorld V2.1</b></td>
   <td>108 × 1</td>
-  <td colspan="2" class="eta-slow">BLOCKED（无 KVM）</td>
-  <td>若用 AWS：~10–40 h (cloud, 8 并发)</td>
+  <td colspan="2" class="eta-slow"><b>BLOCKED</b>（无 KVM + 1-bit 模型无 VLM 能力）</td>
+  <td>需 AWS + VLM cloud API</td>
 </tr>
 <tr>
   <td><b>DeepSWE</b></td>
   <td>113 × 1</td>
-  <td class="eta-fast">~2.4 – 14 h</td>
-  <td class="eta-slow">~56.5 – 226 h (2.35–9.4 天)</td>
-  <td>mini-swe-agent，需接模型 API</td>
+  <td class="eta-fast">~2.4–14 h</td>
+  <td class="eta-slow">~113–339 h（4.7–14 天）</td>
+  <td>每题 ~106k output / 155 steps</td>
 </tr>
 </tbody>
 </table>
 
 <div class="card">
-<b>ETA 依据</b>：
+<b>ETA 计算过程（透明可复查）</b>：
 <ul>
-<li><b>TB 4.1</b>：排行榜 DS V4.1 Flash 1214 用 11.0B tokens / $68.69 跑完 66 题 = ~167M tokens/题。Cloud API（doubao-seed ~100 tok/s）→ 167M/100 = ~28 min/题，66 题 / 4 并发 ≈ 7.7 h。本地 1-bit（~10 tok/s avg）→ 167M/10 = ~4.6 h/题，66 题 / 2 并发 ≈ 152 h。但弱模型会更快放弃（fewer steps），实际偏快。</li>
-<li><b>TB-Science</b>：3 trials → 3× 时间。DS V4.1 Flash 用 14.9B tokens / $386 = ~213M tokens/题，但 3 trials 含在内。</li>
-<li><b>DeepSWE</b>：排行榜每题 30k–214k output tokens / 29–268 步。Cloud API → 5–30 min/题。本地 1-bit → 60–240 min/题（output token 是主要瓶颈，但 agentic 步骤间的 prompt eval 也需时间）。</li>
-<li><b>OSWorld</b>：每题最多 500 steps，每步含截图+VLM 推理。BLOCKED 于本机。</li>
+<li><b>TB 4.1 — Cloud API</b>：vals-ai 实测 DS-V4.1-Flash-1214 = 43.26M tokens / 37 min = 19,500 tok/s overall。同速 cloud API → 37 min/task × 66 / 4 并发 = <b>10.2 h</b>。若 cloud API 慢 3×（~6,500 tok/s）→ 111 min/task × 66 / 4 = <b>30.6 h</b>。</li>
+<li><b>TB 4.1 — 本地 1-bit</b>：43.26M tokens / 30 tok/s effective = 1,442,000 s = <b>16.7 天/task</b>。66 tasks / 2 并发 = <b>~550 天</b>。<b>不可行</b>。即使只跑 CPU-only 63 题 = ~525 天。</li>
+<li><b>TB-Science — Cloud API</b>：参照 TB 4.1 每题时间，70 题 × 3 trials / 4 并发 = 210 × 37 min / 4 = <b>32.4 h</b>（~1.4 天）。慢 3× → <b>97 h</b>（~4 天）。</li>
+<li><b>DeepSWE — Cloud API</b>：leaderboard 每题 30k–214k output tokens / 29–268 步。Cloud API（gen ~100-200 tok/s）→ 5–30 min/task。113 / 4 并发 = <b>2.4–14 h</b>。</li>
+<li><b>DeepSWE — 本地 1-bit</b>：参照 DS-V4-Pro（106k output / 155 steps）。<br>
+  &nbsp;&nbsp;gen: 106k / 15 tok/s = 7,067 s = 1.96 h<br>
+  &nbsp;&nbsp;prompt: 155 × 2k = 310k / 48.6 tok/s = 6,379 s = 1.77 h<br>
+  &nbsp;&nbsp;tool: 155 × 10 s = 1,550 s = 0.43 h<br>
+  &nbsp;&nbsp;per task = <b>~4.2 h</b>。113 / 2 并发 = <b>~237 h = ~9.9 天</b>。<br>
+  弱模型可能更多 steps → 上限 ~14 天。</li>
+<li><b>OSWorld</b>：BLOCKED。.17 无 /dev/kvm（Docker VM 无法启动）；且 DS-V4.1 1-bit 是 text-only 模型，无法处理 GUI 截图。若用 AWS EC2 + cloud VLM API → 108 题 × 500 steps × (截图+VLM ~3s/step) / 8 并发 = <b>~10–40 h</b>。</li>
 </ul>
 </div>
 

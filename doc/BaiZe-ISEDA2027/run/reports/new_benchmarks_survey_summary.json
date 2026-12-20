@@ -126,32 +126,47 @@
   },
   "eta_estimates": {
     "assumptions": {
-      "scenario_cloud_api": "使用 cloud API（如 doubao-seed-2.0-pro），单题 2-10 min，并发 4-8",
-      "scenario_local_1bit": "本地 DS-V4.1 1-bit，gen 7.4-15.6 tok/s，单题 agentic 30-120 min",
-      "note": "ETA 基于排行榜已公开的 token 消耗与步数估算，非实测（我们尚未跑过这 4 个集）"
+      "scenario_cloud_api": "使用 cloud API（如 doubao-seed-2.0-pro），effective 500-2000 tok/s（agentic sequential calls），并发 4",
+      "scenario_local_1bit": "本地 DS-V4.1 1-bit，gen 15.0 tok/s + prompt 48.6 tok/s（dual A40 ngl24 ncmoe8），effective ~30 tok/s mixed，并发 2",
+      "note": "ETA 基于排行榜公开 token 消耗与 wall clock 时间推算。关键参照：TB4.1 DS-V4.1-Flash API = 43M tokens/task, 37 min/task, 19500 tok/s overall (vals-ai); DeepSWE DS-V4-Pro = 106k output tokens, 155 steps/task (deepswe.datacurve.ai)。本地 1-bit effective speed ~30 tok/s vs API ~19500 tok/s = ~650x slower。",
+      "math_note": "此前版本的 ETA 存在算术错误（167M/10 误算为 4.6h，实际为 193 天），已修正。"
     },
     "terminal_bench_4_1": {
       "tasks": 66,
-      "cloud_api": {"min": "66 × 3 min / 4 并发 = ~50 min", "max": "66 × 10 min / 4 并发 = ~2.75 h"},
-      "local_1bit": {"min": "66 × 30 min / 2 并发 = ~16.5 h", "max": "66 × 120 min / 2 并发 = ~66 h（~2.75 天）"},
-      "cpu_only_63": {"cloud_api": "~45 min - 2.6 h", "local_1bit": "~15.75 - 63 h"}
+      "runs": 1,
+      "tokens_per_task": "43.26M (vals-ai, mini-swe-agent, DS-V4.1-Flash-1214)",
+      "cloud_api": {"min": "37 min/task × 66 / 4 并发 = ~10.2 h（API speed ~19500 tok/s）", "max": "37 min × 3x slower API × 66 / 4 = ~30.6 h（~1.3 天）"},
+      "local_1bit": {"min": "43.26M / 30 tok/s = 1.44M s = ~16.7 天/task × 66 / 2 并发 = ~550 天", "max": "更慢（弱模型更多 steps）", "verdict": "IMPRACTICAL（数百天）"},
+      "cpu_only_63": {"cloud_api": "~9.7 - 29 h", "local_1bit": "IMPRACTICAL"},
+      "verdict": "Cloud API only; local 1-bit impractical due to massive token consumption (43M tokens/task)"
     },
     "terminal_bench_science_0_1": {
       "tasks": 70,
       "trials": 3,
       "total_runs": 210,
-      "cloud_api": {"min": "210 × 3 min / 4 并发 = ~2.6 h", "max": "210 × 10 min / 4 并发 = ~8.75 h"},
-      "local_1bit": {"min": "210 × 30 min / 2 并发 = ~52.5 h（~2.2 天）", "max": "210 × 120 min / 2 并发 = ~210 h（~8.75 天）"}
+      "cloud_api": {"min": "210 × 37 min / 4 并发 = ~32.4 h（~1.4 天）", "max": "210 × 111 min / 4 并发 = ~97 h（~4 天）"},
+      "local_1bit": {"verdict": "IMPRACTICAL（同 TB4.1，每 task 数千万 token × 210 runs）"},
+      "verdict": "Cloud API only; local 1-bit impractical"
     },
     "osworld_v2_1": {
       "tasks": 108,
-      "status": "BLOCKED（无 KVM）",
-      "if_aws": "需 AWS EC2，108 任务 × 500 steps/task，每步含截图+VLM 推理 → 估计 10-40 h（cloud API, 8 并发）"
+      "status": "BLOCKED（无 KVM + 需 VLM）",
+      "if_aws": "需 AWS EC2 + cloud API VLM, 108 任务 × 500 steps/task → 估计 10-40 h（cloud API, 8 并发）",
+      "local_1bit": "BLOCKED（无 KVM；且 1-bit DS-V4.1 是 text-only，无法处理截图）"
     },
     "deepswe": {
       "tasks": 113,
+      "runs": 1,
+      "tokens_per_task_output": "30k-214k (leaderboard avg)",
+      "steps_per_task": "29-268",
       "cloud_api": {"min": "113 × 5 min / 4 并发 = ~2.4 h", "max": "113 × 30 min / 4 并发 = ~14 h"},
-      "local_1bit": {"min": "113 × 60 min / 2 并发 = ~56.5 h（~2.35 天）", "max": "113 × 240 min / 2 并发 = ~226 h（~9.4 天）"}
+      "local_1bit": {
+        "min": "113 × ~2 h / 2 并发 = ~113 h（~4.7 天）",
+        "max": "113 × ~6 h / 2 并发 = ~339 h（~14 天）",
+        "calc": "Per task: 106k output / 15 tok/s = 2.0h gen + 310k input / 48.6 = 1.8h prompt + 0.4h tool = ~4.2h; 113/2 = ~237h = ~9.9 天"
+      },
+      "verdict": "Cloud API practical (~2-14h); local 1-bit marginal (~5-15 天)"
     }
+  }
   }
 }

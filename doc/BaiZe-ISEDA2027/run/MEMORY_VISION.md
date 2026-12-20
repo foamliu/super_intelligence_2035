@@ -1,6 +1,6 @@
   WAITING: 0
 
-  > 🚀 opencode session 2026-12-20 17:4x · **心跳·全部交付 ✅·无新令·系统稳定**：12-20 用户令（4 新评测集调研 v9）✅ · 12-19 用户令（DSV41 1-bit L2+SWE-bench）✅ · 12-17 用户令（1-bit 推理提速，最高 15.0-15.6 t/s）✅ · P0-P14+V3 全闭合 ✅ · server PID 758259 port 8188 health=200（etime 9h22m）· MCP :8092 alive · VQA :30017 listening · GPU6+7 idle（model loaded）· GPU4-5=posttrain SFT 100%（不碰）· load~189 · RAM 664GB avail · 全部旧活跃令仍 ✅ · **WAITING: 0**。
+  > 🚀 opencode session 2026-12-20 18:0x · **ETA 算术修正·12-20 用户令（4 新评测集调研）v10 修正版 ✅**：此前 ETA 存在严重算术错误（167M tokens / 10 tok/s 误算为 4.6h，实际 = 193 天）。已修正：TB4.1/TB-Science 本地 1-bit **不可行**（每题 43M tokens × 650× 减速 = 数百天）；DeepSWE 本地 1-bit 勉强可行（5–15 天，每题仅 ~106k output tokens）。Cloud API 场景 TB4.1 ~10–31h、TB-Science ~32–97h、DeepSWE ~2.4–14h。OSWorld BLOCKED（无 KVM + 1-bit 无 VLM）。报告 `reports/report_new_benchmarks_survey_zh.html` + JSON 已更新。· 12-19 用户令 ✅ · server PID 758259 port 8188 health=200 · GPU6+7 idle · GPU4-5=posttrain（不碰）· **WAITING: 0**。
 
   > 📦 12-20 07:14–16:3x 的逐次心跳已归档至 `daily-memories-vision/2026-12-20.md`。MEMORY 仅保留最新心跳 + 关键交付节点。
 
