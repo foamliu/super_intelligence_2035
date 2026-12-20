@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-19 21:15:00",
+  "timestamp": "2026-12-20 16:05:00",
   "eval_config": "HF transformers direct, CPU-only, nice 19, limit=100, OMP_NUM_THREADS=4",
   "tasks": [
     "gsm8k",
@@ -149,17 +149,27 @@
   "sft_magicoder_final": {
     "gsm8k": 0.18,
     "math": 0.03,
-    "humaneval": "running",
+    "humaneval": 0.32,
+    "mbpp": "running",
+    "bbh": "pending",
+    "mmlu": "pending",
+    "status": "3/6 DONE (gsm8k 13:12, math 14:44, humaneval 15:52); mbpp running PID 1243185 since 15:52",
+    "note": "Magicoder 50K code-focused SFT; DONE 12-20 11:32; gsm8k=18% math=3% humaneval=32% (code-focused data, low math expected; humaneval +4pp vs base 28%)"
+  },
+  "sft_metamath_magicoder_final": {
+    "gsm8k": "running",
+    "math": "pending",
+    "humaneval": "pending",
     "mbpp": "pending",
     "bbh": "pending",
     "mmlu": "pending",
-    "status": "2/6 DONE (gsm8k 13:12, math 14:44); humaneval running PID 1174595 since 14:44",
-    "note": "Magicoder 50K code-focused SFT; DONE 12-20 11:32; gsm8k=18% math=3% (code-focused data, low math expected)"
+    "status": "0/6 DONE; gsm8k running since 15:21 (Mamba2 ref fallback slow)",
+    "note": "MetaMath+Magicoder 100K SFT; DONE 12-20 15:20; L2 gsm8k started 15:21"
   },
   "sft_training": {
-    "magicoder_50k": "DONE 12-20 11:32; L2 eval 2/6 done (gsm8k=18%, math=3%), humaneval running",
-    "metamath_magicoder_100k": "step 3050/3125 (97.6%, epoch 1/1), 13.4s/step, ETA ~15:19 12-20, GPU5 PID 326057",
-    "dolly_metamath_50k": "step 1125/1562 (72.1%, epoch 1/1), 9.1s/step, ETA ~16:09 12-20, GPU4 PID 986122"
+    "magicoder_50k": "DONE 12-20 11:32; L2 eval 3/6 done (gsm8k=18%, math=3%, humaneval=32%), mbpp running",
+    "metamath_magicoder_100k": "DONE 12-20 15:20; L2 gsm8k running",
+    "dolly_metamath_50k": "step 1525/1562 (97.6%, epoch 1/1), 9.1s/step, ETA ~16:07 12-20, GPU4 PID 986122"
   },
   "numinamath_30k_l2": {
     "gsm8k": 0.22,
@@ -183,5 +193,5 @@
     "timestamp": "2026-12-18 01:42",
     "l2_avg": 26.8
   },
-  "note": "combined_large_200k added (l2_avg=27.5, new best). 14 ckpts closed. Magicoder 50K + MetaMath+Magicoder 100K SFT running. Best=combined_large 27.5, target=MiniCPM5-2B 58.5."
+  "note": "combined_large_200k best (l2_avg=27.5). 14 ckpts closed. Magicoder L2 3/6 (humaneval=32% new), MetaMath+Magicoder L2 gsm8k running, Dolly+MetaMath SFT 97.6% ETA~5min. Best=combined_large 27.5, target=MiniCPM5-2B 58.5."
 }
