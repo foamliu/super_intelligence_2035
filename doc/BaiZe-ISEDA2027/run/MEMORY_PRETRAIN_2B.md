@@ -6,6 +6,8 @@
 
 > **WAITING: 0**
 
+> 📋 **心跳（05:35·12-21·例行巡检·无新令）**：训练健康——**iter=554920**（worker 权威@05:34:17，~7.9s/step；master log 尾 05:35 新鲜）·lm loss **1.494**·grad norm 0.085·loss scale 1.0·**0 NaN / 0 skip**·lr 1e-3·Step Time 7.67–8.13s / GPU util 892–945 TFLOP/s·GPU 8卡 ~100% util / ~75GB·进程全活 ppid=1：relay v2 **693857**(etime 4d11h) / data loop **520833**(deepseek) / L1 autoq **1288663** / L2 autoq **2611414**·ckpt iter_0554000 ✅ 落盘·inbox mtime 12-12 08:55 未变·RUN_ID 366 已闭环·**无新令**·next ckpt **556000≈08:00**·next eval **560k≈16:40**。观察不干预。
+
 > 📋 **心跳（05:2x·12-21·例行巡检 + git 事故恢复）**：训练健康——**iter≈554823**（worker 权威 554550@04:45:31，~8.16s/step 外推；master log 尾 05:21 新鲜）·lm loss **1.502**·grad norm 0.093·**0 NaN / 0 skip**·lr 1e-3·Step Time 7.67–8.04s / GPU util 901–945 TFLOP/s·GPU 8卡 ~100% util / ~75GB·进程全活 ppid=1：relay v2 **693857** / data loop **520833**(deepseek) / L1 autoq **1288663** / L2 autoq **2611414**·ckpt iter_0554000 ✅ 落盘·inbox mtime 12-12 08:55 未变·RUN_ID 366 已闭环·**无新令**·next ckpt **556000≈08:00**·next eval **560k≈16:40**·**⚠️ 发现 data #1333 误删 27k 文件 → 本线已自推 restore 210 文件（worktree 隔离 commit `e60b1a3939`）**。
 
 > 📋 **心跳（05:13·12-21·例行巡检·无新令）**：训练健康——**iter≈554750**（外推；worker summary 行仍停在 554550@04:45:31，master step time 7.67–8.46s 连续刷新、log mtime 05:13 新鲜）（ckpt 554000 ✅ 落盘）·lm loss **1.502**·grad norm 0.093·**0 NaN / 0 skip**·lr 1e-3·GPU 8卡 100% util / ~75GB·进程全活 ppid=1：relay v2 **693857**(etime 4d10h) / data loop **520833**(deepseek) / L1 autoq **1288663** / L2 autoq **2611414**·inbox mtime 12-12 08:55 未变·RUN_ID 366 已闭环·**无新令**·next ckpt **556000≈08:00**·next eval **560k≈16:40**。观察不干预。
