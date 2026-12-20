@@ -3,7 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [14:52] **wake2232 · 心跳：Magicoder L2 math=3.0% DONE→humaneval 起跑 · 两 SFT 接近完成 · 无新令**：relay **3859513** 活（ppid=1，3d+）；ops inbox 仍 RUN 366（无新令）；git `0 0` 对齐。① **Magicoder L2** gsm8k=18.0% ✅ + **math=3.0% ✅DONE**（14:44 落盘），**humaneval 起跑中**（14:44 起，wait PID 4087302 管，后续 mbpp→bbh→mmlu）。② **MetaMath+Magicoder 100K SFT** PID 326057 GPU5 step **3000/3125**(96.0%, loss=0.49, lr=4.4e-8, 13.4s/step, ETA ~28min~15:20, wait PID 329067 管后续 L2)。③ **Dolly+MetaMath 50K SFT** PID 986122 GPU4 step **1050/1562**(67.2%, loss=0.50, lr=1.3e-6, 9.1s/step, ETA ~78min~16:07, wait PID 989687 管后续 L2)。④ 14 ckpt L2 总表不变（最佳 combined_large_200k 27.5% vs 目标 58.5%）。GPU: 4=Dolly+MetaMath(100%), 5=MetaMath+Magicoder(100%), 6-7=vision(0%util)。**下一步**：等 Magicoder L2 六集出齐（ck15）→ 两 SFT 完成→各自 L2 六集（ck16/17）→ 聚合总表。
+> [14:57] **wake2233 · 心跳：Magicoder L2 humaneval 跑中 · 两 SFT 推进中 · 无新令**：relay **3859513** 活（ppid=1，3d+）；ops inbox 仍 RUN 366（无新令）；git `0 0` 对齐。① **Magicoder L2** gsm8k=18.0% ✅ + math=3.0% ✅ + **humaneval 跑中**（14:44 起，wait PID 4087302，无 results.json，后续 mbpp→bbh→mmlu）。② **MetaMath+Magicoder 100K SFT** PID 326057 GPU5 step **3025/3125**(96.8%, loss=0.54, lr=2.8e-8, 13.4s/step, ETA ~22min~15:19, wait `/tmp/wait_metamath_magicoder_then_l2.sh` 管后续 L2)。③ **Dolly+MetaMath 50K SFT** PID 986122 GPU4 step **1100/1562**(70.4%, loss=2.81⚠spike, lr=1.1e-6, 9.1s/step, ETA ~70min~16:07, wait `/tmp/wait_dolly_metamath_then_l2.sh` 管后续 L2)。④ 14 ckpt L2 总表不变（最佳 combined_large_200k 27.5% vs 目标 58.5%）。GPU: 4=Dolly+MetaMath(100%), 5=MetaMath+Magicoder(100%), 6=0%, 7=vision。**下一步**：等 Magicoder L2 六集出齐（ck15）→ 两 SFT 完成→各自 L2 六集（ck16/17）→ 聚合总表。
+
+> 📦 **wake2232（2026-12-20 14:52 · 心跳 · 已归档）**→ 要点：Magicoder L2 math=3.0% DONE→humaneval 起；MetaMath+Magicoder 3000/3125；Dolly+MetaMath 1050/1562。
 
 > 📦 **wake2226–2231（2026-12-20 14:0x~14:38 · 心跳 · 已归档）**→ 要点：Magicoder math 跑中→DONE(3.0%)→humaneval 起；MetaMath+Magicoder 2750→2925/3125；Dolly+MetaMath 700→975/1562。
 
