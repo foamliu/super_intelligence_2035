@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>价值评估能否独立于语言推理：面向 EDA Agent 的可证伪研究命题（v6 精简版）</title>
+<style>
+  :root {
+    --bg: #f7f8fa; --card: #ffffff; --text: #1f2328; --muted: #57606a;
+    --border: #d0d7de; --accent: #0969da; --accent-soft: #ddf4ff;
+    --warn: #9a6700; --warn-soft: #fff8c5; --ok: #1a7f37; --ok-soft: #dafbe1;
+    --danger: #cf222e; --danger-soft: #ffebe9; --purple: #6f42c1; --purple-soft: #f5f0ff;
+    --code-bg: #f6f8fa;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    line-height: 1.75; font-size: 16px; }
+  .wrap { max-width: 1020px; margin: 0 auto; padding: 40px 24px 80px; }
+  header.hero { background: linear-gradient(135deg, #0d1117 0%, #2a1f4f 100%); color: #fff;
+    border-radius: 16px; padding: 40px 36px; margin-bottom: 32px; }
+  header.hero h1 { margin: 0 0 12px; font-size: 25px; line-height: 1.4; }
+  header.hero p { margin: 0; color: #c9d1d9; font-size: 15px; }
+  header.hero .sub { margin-top: 10px; color: #a5b4fc; font-size: 13.5px; }
+  .badge { display: inline-block; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25);
+    color: #fff; border-radius: 999px; padding: 2px 12px; font-size: 12px; margin-bottom: 14px; letter-spacing: 0.5px; }
+  section { background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 28px 32px; margin-bottom: 24px; }
+  h2 { font-size: 21px; margin: 0 0 18px; padding-bottom: 10px; border-bottom: 2px solid var(--accent-soft); color: #0d1117; }
+  h3 { font-size: 17px; margin: 24px 0 10px; color: #0d1117; }
+  p { margin: 10px 0; }
+  ul, ol { padding-left: 22px; margin: 10px 0; }
+  li { margin: 6px 0; }
+  strong { color: #0d1117; }
+  code { background: var(--code-bg); border: 1px solid var(--border); border-radius: 5px; padding: 1px 6px;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; font-size: 0.9em; }
+  .callout { border-left: 4px solid var(--accent); background: var(--accent-soft); border-radius: 0 8px 8px 0;
+    padding: 14px 18px; margin: 16px 0; }
+  .callout.warn { border-left-color: var(--warn); background: var(--warn-soft); }
+  .callout.ok { border-left-color: var(--ok); background: var(--ok-soft); }
+  .callout.danger { border-left-color: var(--danger); background: var(--danger-soft); }
+  .callout.purple { border-left-color: var(--purple); background: var(--purple-soft); }
+  .callout p:first-child { margin-top: 0; }
+  .callout p:last-child { margin-bottom: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14.5px; }
+  th, td { border: 1px solid var(--border); padding: 10px 14px; text-align: left; vertical-align: top; }
+  th { background: #f0f3f6; font-weight: 600; }
+  tr:nth-child(even) td { background: #fafbfc; }
+  .svg-box { background: #fafbfc; border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin: 18px 0; overflow-x: auto; }
+  .svg-box svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+  .caption { text-align: center; color: var(--muted); font-size: 13px; margin-top: 8px; }
+  .tag { display: inline-block; border-radius: 999px; padding: 1px 10px; font-size: 11.5px; font-weight: 600; }
+  .tag.ok { background: var(--ok-soft); color: var(--ok); }
+  .tag.warn { background: var(--warn-soft); color: var(--warn); }
+  .tag.danger { background: var(--danger-soft); color: var(--danger); }
+  .tag.purple { background: var(--purple-soft); color: var(--purple); }
+  .tag.blue { background: var(--accent-soft); color: var(--accent); }
+  .claim { background: #0d1117; color: #fff; border-radius: 10px; padding: 18px 22px; margin: 16px 0;
+    font-size: 16.5px; font-weight: 600; line-height: 1.6; }
+  .claim .small { display: block; font-weight: 400; font-size: 13.5px; color: #a5b4fc; margin-top: 8px; }
+  .falsify { border: 1px solid var(--danger); background: var(--danger-soft); border-radius: 10px;
+    padding: 14px 18px; margin: 14px 0; }
+  .falsify strong { color: var(--danger); }
+  .support { border: 1px solid var(--ok); background: var(--ok-soft); border-radius: 10px;
+    padding: 14px 18px; margin: 14px 0; }
+  .support strong { color: var(--ok); }
+  footer { text-align: center; color: #57606a; font-size: 13px; margin-top: 32px; }
+  @media (max-width: 860px) {
+    .wrap { padding: 20px 14px 60px; }
+    section { padding: 20px 18px; }
+    header.hero { padding: 28px 22px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="badge">v6 · 2026 · 精简版</div>
+  <h1>价值评估能否独立于语言推理：<br>面向 EDA Agent 的可证伪研究命题</h1>
+  <p>如果价值判断只是结果预测的下游，这套双系统架构就没有独立存在的必要。我们把全部赌注押在"价值判断能在控制结果预测能力后仍然独立可测"这一条上。</p>
+  <div class="sub">v6 相对 v5 只做一件事：把"独立性"拆成一条可证伪的主线，砍掉四轮讨论中积累的防御性限定。每个主要观点都配"怎么算支持 / 怎么算证伪"。</div>
+</header>
+
+<!-- ============ 1. 命题与赌注 ============ -->
+<section>
+  <h2>1. 核心命题：一句话，和它的命门</h2>
+
+  <div class="claim">
+    价值评估可能是智能系统中一种独立于语言推理的能力——如果成立，它应该能被单独训练、单独测量，并且在真实任务中持续变好。
+    <span class="small">这三个"单独"目前都没有被证明。v6 的任务是把它们变成可证伪的实验。</span>
+  </div>
+
+  <p><strong>命门只有一条：价值判断必须能和结果预测区分开。</strong>如果一个系统能准确预测 WNS、面积、功耗变化，再按给定目标函数排序候选行动，我们不能说它具备了独立的价值评估能力——它可能只是在做结果预测加显式目标函数计算。规则匹配和历史案例检索是弱对手，一句话带过；<strong>结果预测是唯一真正的威胁</strong>，因为它是所有模型（包括纯 LLM）都能做好的事。如果价值判断只是它的下游，双系统架构没有独立存在的必要。</p>
+
+  <div class="falsify">
+    <p><strong>怎么算证伪核心命题：</strong>在控制结果预测能力（相同预测准确度）和目标函数信息（相同权重与约束可见）后，价值判断的排序与纯 LLM 或显式目标函数计算无显著差异——即"独立可测"不成立，整个命题作废。</p>
+  </div>
+  <div class="support">
+    <p><strong>怎么算支持核心命题：</strong>同一预测结果在不同目标/约束下产生不同且合理的价值排序（条件化），且这种排序不能被规则匹配、目标函数计算或历史检索复现——校准度、Regret、表述鲁棒性、冷启动四项指标同时达标。</p>
+  </div>
+
+  <h3>1.1 ICCAD 论文的叙事锚点</h3>
+  <p>ICCAD 论文不需要宣称"我们证明了价值评估是独立能力"。它只需要宣称三件事，而且这三件事全部可被实验检验：</p>
+  <ol>
+    <li><strong>工程主张：</strong>在 EDA Agent 中，大小模型协作的收益不只是推理成本优化，而是认知分工。</li>
+    <li><strong>理论赌注（讨论节，假设性措辞）：</strong>这个收益之所以存在，是因为价值评估可能与结果预测可区分；如果它只是结果预测的下游，协作收益应该能被纯 LLM 的更大规模推理复现——我们的消融实验没有复现，这是对"独立能力"假设的间接支持。</li>
+    <li><strong>边界（限制节）：</strong>Feedback Loop 的内生性、四类验证标签不能混用、负结果四档判读。</li>
+  </ol>
+  <p>v6 的三阶段递进（构念效度 → 可学习性 → 持续适应性）在 ICCAD 论文里不出现——它是长期路线，不是单篇论文的论证结构。ICCAD 只需要阶段 I 的间接证据加阶段 II 的实验设计，阶段 III 是 future work 一段话。</p>
+
+  <div class="callout warn">
+    <p><strong>措辞纪律：</strong>ICCAD 的标题和 abstract 不能写"我们证明了价值评估是独立能力"，只能写"我们观察到协作收益不能被推理预算解释，这提示价值评估可能是独立能力，并给出可证伪的后续设计"。如果你希望 ICCAD 有更强的正面主张，第 2 条（区分结果预测）就必须在 ICCAD 里做成实验而不是讨论——这会让论文变重，但论证更硬。</p>
+  </div>
+</section>
+
+<!-- ============ 2. 四概念结构 ============ -->
+<section>
+  <h2>2. 四概念结构：能力在哪个位置</h2>
+  <p>Cognition / Valuation / Regulation / Environment 四概念结构保留。关键不是四个框，而是三条边：候选行动从认知到价值评估、价值信号从评估到调节、结构化反馈从环境回到评估。<strong>硬约束由确定性规则直接约束 Regulation，不经价值预测</strong>——这是图中唯一一条红色实线箭头，也是"价值评估不能成为最终裁判"的结构表达。</p>
+
+  <div class="svg-box">
+    <svg viewBox="0 0 900 560" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+      <defs>
+        <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#57606a"/></marker>
+        <marker id="arB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0969da"/></marker>
+        <marker id="arG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1a7f37"/></marker>
+        <marker id="arP" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f42c1"/></marker>
+        <marker id="arR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#cf222e"/></marker>
+      </defs>
+
+      <rect x="30" y="14" width="840" height="58" rx="12" fill="#f6f8fa" stroke="#6f42c1" stroke-width="2"/>
+      <text x="450" y="38" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0d1117">Agent Harness · 协作与控制层</text>
+      <text x="450" y="56" text-anchor="middle" font-size="11" fill="#57606a">上下文管理 · 任务路由 · 权限控制 · 状态管理 · 验证与回退 · 决策协调</text>
+
+      <rect x="40" y="104" width="240" height="108" rx="12" fill="#ddf4ff" stroke="#0969da" stroke-width="2"/>
+      <text x="160" y="132" text-anchor="middle" font-size="15" font-weight="700" fill="#0d1117">Cognition · 认知</text>
+      <text x="160" y="154" text-anchor="middle" font-size="11" fill="#57606a">意图理解 · 规划 · 复杂推理</text>
+      <text x="160" y="172" text-anchor="middle" font-size="11" fill="#57606a">全局决策 · 候选行动生成</text>
+      <text x="160" y="194" text-anchor="middle" font-size="10.5" fill="#0969da">LLM · 按需深度推理</text>
+
+      <rect x="325" y="104" width="250" height="108" rx="12" fill="#f5f0ff" stroke="#6f42c1" stroke-width="2"/>
+      <text x="450" y="132" text-anchor="middle" font-size="15" font-weight="700" fill="#0d1117">Valuation · 价值评估</text>
+      <text x="450" y="154" text-anchor="middle" font-size="11" fill="#57606a">目标收益 · 行动后果 · 信息价值</text>
+      <text x="450" y="172" text-anchor="middle" font-size="11" fill="#57606a">风险 · 置信度 · 多目标向量</text>
+      <text x="450" y="194" text-anchor="middle" font-size="10.5" fill="#6f42c1">SLM 载体（当前）· 直读结构化状态</text>
+
+      <rect x="620" y="104" width="240" height="108" rx="12" fill="#dafbe1" stroke="#1a7f37" stroke-width="2"/>
+      <text x="740" y="132" text-anchor="middle" font-size="15" font-weight="700" fill="#0d1117">Regulation · 调节</text>
+      <text x="740" y="154" text-anchor="middle" font-size="11" fill="#57606a">认知资源分配 · 策略调整</text>
+      <text x="740" y="172" text-anchor="middle" font-size="11" fill="#57606a">触发深度推理 · 停止条件</text>
+      <text x="740" y="194" text-anchor="middle" font-size="10.5" fill="#1a7f37">接受价值信号 + 硬约束 + 预算</text>
+
+      <path d="M 160 72 L 160 102" stroke="#6f42c1" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arP)"/>
+      <path d="M 450 72 L 450 102" stroke="#6f42c1" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arP)"/>
+      <path d="M 740 72 L 740 102" stroke="#6f42c1" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arP)"/>
+
+      <path d="M 282 158 L 323 158" stroke="#57606a" stroke-width="2" marker-end="url(#ar)"/>
+      <text x="302" y="148" text-anchor="middle" font-size="9.5" fill="#57606a">候选行动</text>
+      <path d="M 577 158 L 618 158" stroke="#57606a" stroke-width="2" marker-end="url(#ar)"/>
+      <text x="598" y="148" text-anchor="middle" font-size="9.5" fill="#57606a">价值信号</text>
+
+      <rect x="280" y="288" width="340" height="96" rx="12" fill="#fff8c5" stroke="#9a6700" stroke-width="2"/>
+      <text x="450" y="316" text-anchor="middle" font-size="15" font-weight="700" fill="#0d1117">Environment · EDA Runtime</text>
+      <text x="450" y="338" text-anchor="middle" font-size="11" fill="#57606a">API 执行 · 沙盒 · 仿真 · DRC/LVS · 时序</text>
+      <text x="450" y="356" text-anchor="middle" font-size="11" fill="#57606a">五层验证 · 版本/PDK 元数据 · 结构化执行反馈</text>
+      <text x="450" y="374" text-anchor="middle" font-size="10.5" fill="#9a6700">客观反馈，但不是所有事实的最终裁判</text>
+
+      <path d="M 160 212 C 160 268, 260 308, 360 332" stroke="#0969da" stroke-width="2" fill="none" stroke-dasharray="6 4" marker-end="url(#arB)"/>
+      <text x="180" y="280" font-size="10" fill="#0969da">直接调用 Runtime</text>
+
+      <path d="M 450 386 L 450 214" stroke="#1a7f37" stroke-width="2" marker-end="url(#arG)"/>
+      <text x="462" y="262" font-size="10" fill="#1a7f37">结构化执行反馈直读</text>
+
+      <path d="M 740 212 C 740 268, 640 308, 540 332" stroke="#1a7f37" stroke-width="2" fill="none" marker-end="url(#arG)"/>
+      <text x="700" y="280" font-size="10" fill="#1a7f37">调节行动</text>
+
+      <rect x="640" y="288" width="220" height="78" rx="10" fill="#ffebe9" stroke="#cf222e" stroke-width="1.8"/>
+      <text x="750" y="312" text-anchor="middle" font-size="12" font-weight="700" fill="#0d1117">硬性约束 · 确定性规则</text>
+      <text x="750" y="332" text-anchor="middle" font-size="10" fill="#57606a">面积上限 · 时序红线 · 工艺规则</text>
+      <text x="750" y="348" text-anchor="middle" font-size="10" fill="#57606a">直接约束行动，不经价值预测</text>
+      <text x="750" y="360" text-anchor="middle" font-size="9.5" fill="#cf222e">不可被其他收益抵消</text>
+
+      <path d="M 750 288 L 750 214" stroke="#cf222e" stroke-width="2" marker-end="url(#arR)"/>
+      <text x="762" y="256" font-size="10" fill="#cf222e">确定性规则直接约束</text>
+
+      <rect x="100" y="420" width="700" height="110" rx="10" fill="#ffebe9" stroke="#cf222e" stroke-width="1.6" stroke-dasharray="6 4"/>
+      <text x="450" y="446" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0d1117">经验数据与训练闭环</text>
+      <text x="450" y="466" text-anchor="middle" font-size="10.5" fill="#57606a">四元组 · 字段级验证矩阵 · 多目标价值向量 · 版本/PDK 元数据</text>
+      <text x="450" y="484" text-anchor="middle" font-size="10.5" fill="#57606a">反事实：证据来源 × 证据质量 双维度 · policy_source · 策略外样本</text>
+      <text x="450" y="502" text-anchor="middle" font-size="10.5" fill="#57606a">Verified / Inferred / Unresolved 字段级分级 · 数据集按工程环境隔离</text>
+      <text x="450" y="520" text-anchor="middle" font-size="10.5" fill="#cf222e">因果标签未解决前：小规模、带字段级验证，不放量</text>
+
+      <path d="M 450 384 L 450 418" stroke="#cf222e" stroke-width="1.8" marker-end="url(#arR)"/>
+    </svg>
+    <div class="caption">图 1 · 四概念结构：三条边 + 一条硬约束红线 + 训练闭环</div>
+  </div>
+</section>
+
+<!-- ============ 3. 区分结果预测 ============ -->
+<section>
+  <h2>3. 命门：价值判断必须和结果预测区分开</h2>
+  <p>这是整个命题能否成立的唯一关键。以下四种替代解释里，只有第一种是真正的威胁：</p>
+  <table>
+    <thead><tr><th>替代解释</th><th>威胁程度</th><th>为什么</th></tr></thead>
+    <tbody>
+      <tr><td><strong>结果预测</strong></td><td><span class="tag danger">唯一真正威胁</span></td><td>所有模型（含纯 LLM）都能做好；如果价值判断只是它的下游，双系统架构无独立存在必要</td></tr>
+      <tr><td>规则匹配</td><td><span class="tag warn">弱对手</span></td><td>规则未覆盖的多目标冲突场景即失效；一句话带过</td></tr>
+      <tr><td>显式目标函数计算</td><td><span class="tag warn">弱对手</span></td><td>权重未知或动态变化时失效；一句话带过</td></tr>
+      <tr><td>历史案例检索</td><td><span class="tag warn">弱对手</span></td><td>新项目、新 PDK、冷启动场景即失效；一句话带过</td></tr>
+    </tbody>
+  </table>
+
+  <div class="falsify">
+    <p><strong>怎么算证伪：</strong>控制结果预测准确度（相同预测误差）与目标函数信息（相同权重/约束可见）后，价值判断排序与"纯 LLM + 目标函数计算"无显著差异——独立能力不成立。</p>
+  </div>
+  <div class="support">
+    <p><strong>怎么算支持：</strong>同一预测结果在不同目标/约束下产生不同且合理的价值排序（条件化），且四个正面指标同时达标：<strong>评价校准度</strong>（预测价值 vs 实际长期收益）、<strong>决策 Regret</strong>（权重变化下仍低）、<strong>表述鲁棒性</strong>（同状态不同表述判断一致）、<strong>冷启动表现</strong>（无历史相似案例时仍可判断）。</p>
+  </div>
+
+  <h3>3.1 训练目标的拆分：先结果预测，再条件化价值判断</h3>
+  <table>
+    <thead><tr><th>任务</th><th>输入</th><th>输出</th><th>监督数据</th></tr></thead>
+    <tbody>
+      <tr><td><strong>结果预测</strong></td><td>状态 + 候选行动</td><td>WNS/面积/功耗变化、执行时间、工具失败风险</td><td>大量 Runtime 数据</td></tr>
+      <tr><td><strong>价值判断</strong></td><td>目标 + 约束 + 状态 + 候选行动</td><td>是否继续优化 / 是否转向 / 是否停止</td><td>需联系目标函数、硬约束、长期收益</td></tr>
+    </tbody>
+  </table>
+  <div class="callout">
+    <p><strong>Value ≠ Outcome。</strong>价值是给定目标与约束下对可能结果的评价。先结果预测后价值判断是<strong>训练课程</strong>，不是能力依赖——价值判断可能需要联合训练。这个拆分的实验价值：能分别判断模型是"预测不准"还是"预测准确但价值权衡不合理"。</p>
+  </div>
+
+  <h3>3.2 硬约束的接口：掩码是输入条件，不是输出维度</h3>
+  <p>硬约束违反时输出可行性掩码（feasibility mask），但 v6 明确：<strong>mask 由确定性规则生成，作为 V(s,a|g,c) 的输入条件，不是 V 的输出维度</strong>。违反硬约束的候选行动在进入价值比较前就被过滤；软约束作为负向价值维度参与权衡。这样 mask 的监督信号来自规则而非学习，避免"约束违反概率"和"mask"两个信号互相矛盾。</p>
+
+  <h3>3.3 两个并列竞争假设（降级为一段话）</h3>
+  <p>价值评估可能是<strong>模型能力</strong>（独立 SLM 或共享双头可承载，H1），也可能是<strong>系统能力</strong>（模型、记忆、Runtime 反馈、验证机制共同涌现，H2）。H2 不能作为负结果的事后解释——它需要在固定模型结构下改变 Harness（记忆策略、反馈粒度、验证机制）来检验。如果固定模型、只改 Harness 就让表现显著变化，H2 获支持；如果 Harness 变化无影响，H1 获支持。</p>
+</section>
+
+<!-- ============ 4. 训练信号 ============ -->
+<section>
+  <h2>4. 训练信号从哪来：什么被验证了</h2>
+  <p>这是最硬的一刀。v5 的 Verified / Inferred / Unresolved 解决的是标签可信度分类，但没有回答一个更深的问题：<strong>什么东西被验证了？</strong></p>
+  <table>
+    <thead><tr><th>标签类型</th><th>验证了什么</th><th>不能验证什么</th></tr></thead>
+    <tbody>
+      <tr><td>API 调用成功</td><td>接口调用</td><td>设计目标是否满足</td></tr>
+      <tr><td>DRC 通过</td><td>相应设计规则检查</td><td>这个行动是否是好决策</td></tr>
+      <tr><td>WNS 改善</td><td>某个时序指标变化</td><td>长期收益是否为正</td></tr>
+      <tr><td>行动 A 优于行动 B</td><td>决策价值判断（需比较证据）</td><td>—（这是需要被验证的对象本身）</td></tr>
+    </tbody>
+  </table>
+  <div class="callout danger">
+    <p><strong>这四种标签不能混用。</strong>否则 SFT 会把"接口调用成功"当成"价值判断正确"的正样本。字段级验证矩阵必须标注每个字段属于哪一类验证——这是训练闭环不脏的前提。</p>
+  </div>
+
+  <div class="falsify">
+    <p><strong>怎么算证伪训练路径：</strong>字段级验证矩阵建立后，Verified 字段在 EDA 场景下天然稀疏（因为工程检查只验证 API 调用和 DRC，不验证价值判断），导致 SFT 无法获得足够的价值判断正样本——此时需区分是"采集策略问题"还是"EDA 验证层级本身无法提供价值标签"。后者会否定阶段 II 的可行路径，但不否定阶段 I。</p>
+  </div>
+
+  <h3>4.1 四元组与②的验证真空</h3>
+  <p>四元组保留：① 原始判断、② 决策与修正、③ 环境验证、④ 字段级验证矩阵。v6 补一条：<strong>②只记录行为（是否采纳/覆盖/修正），不单独标正确性</strong>——正确性归到①的字段上。因为"LLM 覆盖 SLM 后 Runtime 证明 LLM 对"验证的是①的价值判断，不是②的决策行为本身。训练时②可作为策略学习输入，不作为监督标签。</p>
+
+  <h3>4.2 反事实：来源 × 质量 双维度（细节进附录）</h3>
+  <p>反事实不按可信度排成三层，而拆成两个维度：<strong>证据来源</strong>（历史观察 / 模拟重放 / 真实干预）× <strong>证据质量</strong>（可比性、状态完整性、随机性控制、因果识别可信度）。理由：不会误导读者认为所有真实干预都必然可靠、所有历史反事实都必然低质量。完整组合判据表见附录 A。</p>
+  <p><strong>关键限定：</strong>跨实例相似状态匹配不是真正的反事实实验（结构、约束、工艺库、优化历史可能不同）；参数扰动不一定等于反事实（只有扰动对应可定义候选行动且环境可比时才有意义）。真实反事实留给小规模、高价值校准集，不要求每个训练样本执行多个候选行动。<strong>如果无法获得足够可靠的反事实证据，RL 就不应该被包装成已经解决了长期价值学习问题。</strong></p>
+</section>
+
+<!-- ============ 5. Feedback Loop ============ -->
+<section>
+  <h2>5. Feedback Loop：内生属性，不是可消除的风险</h2>
+  <p>这是全文唯一有认识论分量的判断。只要 SLM 的判断影响 Agent 的行动，行动产生的数据就必然带有 SLM 自身判断的偏差；参数更新后判断偏移，下一轮数据偏差方向也跟着偏移。</p>
+
+  <div class="claim">
+    模型观察到的世界，并不是完整的 EDA 状态空间，而是经过自己行动策略筛选后的世界。它可能逐渐变得更擅长解释自己选择的行动，却没有真正变得更擅长判断什么行动值得选择。
+  </div>
+
+  <p><strong>异步更新只能降低频率，不能消除自指。</strong>因此 v6 把它作为架构约束处理，而不是风险清单里的一项。解耦数据生成策略与学习策略的五条机制：</p>
+  <table>
+    <thead><tr><th>机制</th><th>v6 初始配置</th></tr></thead>
+    <tbody>
+      <tr><td>决策用更新中的 SLM</td><td>生产路径</td></tr>
+      <tr><td>采集保留策略外样本</td><td>随机探索比例 1%（初始），按任务风险动态调整</td></tr>
+      <tr><td>冻结参考模型定期评价</td><td>每周一次独立验证集校准，校准失败则回滚</td></tr>
+      <tr><td>记录样本来源策略</td><td>四元组加 <code>policy_source</code> 字段（on-policy / off-policy / random），策略外样本训练时加权更高</td></tr>
+      <tr><td>更新后独立测试才替换</td><td>校准度 + Regret + 跨项目泛化三项通过</td></tr>
+    </tbody>
+  </table>
+
+  <div class="falsify">
+    <p><strong>怎么算证伪"持续演化"：</strong>多轮参数更新后，模型在训练分布内表现提升，但在策略外样本或新设计项目上不提升甚至下降——说明变强的是自我确认，不是可迁移能力。这是阶段 III 的证伪判据。</p>
+  </div>
+  <div class="support">
+    <p><strong>怎么算支持：</strong>多轮更新后，策略外样本上的校准度与 Regret 同步改善，且跨设计项目泛化，不出现灾难性遗忘——持续适应性成立。</p>
+  </div>
+
+  <p><strong>Task-level Learning 推荐起步</strong>（任务执行期采集、后台训练、独立验证后替换）；Online / Continual Learning 作为后续研究，不预设生产环境实时更新。四类风险（灾难性遗忘、Reward Hacking、分布偏移、Feedback Loop）的完整讨论见附录 B。</p>
+</section>
+
+<!-- ============ 6. 负结果判读 ============ -->
+<section>
+  <h2>6. 负结果判读：预先写死四档</h2>
+  <div class="callout danger">
+    <p><strong>一次实验失败，不等于理论命题被否定；但如果每次失败都被解释成实现细节不够好，理论也就永远无法被否定。</strong></p>
+  </div>
+  <table>
+    <thead><tr><th>观察结果</th><th>合理解释</th><th>判读档次</th></tr></thead>
+    <tbody>
+      <tr><td>价值判断无法与结果预测区分</td><td>构念定义可能不成立</td><td><span class="tag danger">削弱 / 否定阶段 I</span></td></tr>
+      <tr><td>能力可测量，但 SFT/RL 无法改善</td><td>监督信号或学习方法不足；或 Verified 数据供给不足</td><td><span class="tag warn">削弱阶段 II，不否定阶段 I</span></td></tr>
+      <tr><td>离线有效，在线失效；或单项目有效、跨项目失效</td><td>分布偏移、反馈闭环问题、项目特定经验</td><td><span class="tag warn">削弱阶段 III</span></td></tr>
+    </tbody>
+  </table>
+  <p><strong>四档标注预先约定：</strong>① 支持 = 判据达标且替代解释被排除；② 削弱 = 判据部分达标但存在未排除的替代解释；③ 否定 = 判据不达标且替代解释被确认；④ 设计不足 = 数据供给、样本量或对齐口径存在已知缺陷，结论不可用。<strong>每轮实验结束前先按四档标注，再决定是否进入下一阶段——不允许"结果不好就改判据"。</strong></p>
+</section>
+
+<!-- ============ 7. 实验设计 ============ -->
+<section>
+  <h2>7. 实验设计：两轮，不做 12 组笛卡尔积</h2>
+  <p>理论矩阵是 3（结构）× 4（学习机制）= 12 组。完整交叉会引入新的混淆因素（参数量不同、训练成本不同、Memory-only 检索与结构交互、RL 奖励对不同架构适配程度不同），可能得到一堆难以解释的交互效应。改为两轮。</p>
+
+  <h3>7.1 第一轮：能力结构（所有模型冻结）</h3>
+  <table>
+    <thead><tr><th>组</th><th>结构</th><th>衡量什么</th></tr></thead>
+    <tbody>
+      <tr><td>A</td><td>纯 LLM（无独立价值模块）</td><td>基线</td></tr>
+      <tr><td>B</td><td>LLM + 独立 SLM</td><td>独立价值模型的贡献</td></tr>
+      <tr><td>C</td><td>共享模型双头</td><td>功能分离但物理共享的贡献</td></tr>
+    </tbody>
+  </table>
+  <p>统一输入、目标、候选行动集合、训练数据来源。<strong>推理预算按总推理 FLOPs 或总墙钟时间对齐，同时报告 LLM token、SLM 调用次数、通信开销三项分项</strong>。</p>
+  <div class="callout danger">
+    <p><strong>C 组构念效度限定：</strong>共享双头必须先定义清楚共享到什么程度——共享主干还是只共享 embedding？价值头用 Runtime 反馈训练、认知头用任务损失训练，两个损失怎么平衡？<strong>如果 C 组配置不当（共享过头导致价值头被认知损失淹没），C 会表现差，从而虚假支持 B 的必要性。</strong>共享参数与损失平衡方案必须在实验前定稿并公开。</p>
+  </div>
+
+  <h3>7.2 第二轮：学习机制（选第一轮有代表性的结构）</h3>
+  <table>
+    <thead><tr><th>组</th><th>模型参数</th><th>经验记忆</th><th>测量什么</th></tr></thead>
+    <tbody>
+      <tr><td>Frozen</td><td>固定</td><td>固定</td><td>基线</td></tr>
+      <tr><td>Memory-only</td><td>固定</td><td>持续增加</td><td>外部记忆的边际收益</td></tr>
+      <tr><td>SFT-update</td><td>持续更新</td><td>固定或统一</td><td>参数学习收益</td></tr>
+      <tr><td>SFT + RL</td><td>持续更新</td><td>持续增加</td><td>联合学习收益</td></tr>
+    </tbody>
+  </table>
+  <div class="callout warn">
+    <p><strong>Memory-only 操作定义：</strong>固定参数 + 固定检索策略 + 递增案例库。它测的是外部记忆的边际收益，不是参数学习的必要性——后者需要 SFT-update vs Frozen 的直接对比。如果 Memory-only 用 RAG，它和 SFT-update 的对比是"压缩 vs 检索"，不是"参数 vs 经验"的干净对比。</p>
+  </div>
+  <div class="callout">
+    <p><strong>两轮衔接条件：</strong>第一轮进入第二轮的条件不是"三种结构有显著差异"，而是"至少一种结构在构念效度指标（校准度、Regret、表述鲁棒性、冷启动）上达标"。如果第一轮没有任何结构达标，第二轮失去意义——应先回到第 3 节重新定义构念或测量方法。</p>
+  </div>
+
+  <h3>7.3 测试任务与指标</h3>
+  <ul>
+    <li><strong>测试任务：</strong>判断某次优化是否值得继续；时序与面积冲突时选择下一步方向；识别优化收益是否递减；判断异常是否值得中断；评估是否扩大搜索范围；决定是否停止搜索。</li>
+    <li><strong>指标：</strong>长期任务收益、决策 Regret、约束违反率、资源分配效率、触发准确率、评价校准度、表述鲁棒性、探索效率。</li>
+    <li><strong>指标—替代解释对应：</strong>校准度/Regret/表述鲁棒性/冷启动 → 排除结果预测与规则匹配；跨项目泛化 → 阶段 III；长期 Regret 随时间变化 → 核心命题的长期判据。</li>
+  </ul>
+</section>
+
+<!-- ============ 附录 ============ -->
+<section>
+  <h2>附录 A · 反事实双维度组合判据表</h2>
+  <table>
+    <thead><tr><th>来源 × 质量</th><th>可比性高 + 状态完整 + 随机性可控</th><th>中等</th><th>低</th></tr></thead>
+    <tbody>
+      <tr><td>历史观察</td><td><span class="tag warn">Inferred（高权重）</span></td><td><span class="tag warn">Inferred</span></td><td><span class="tag danger">Unresolved</span></td></tr>
+      <tr><td>模拟重放</td><td><span class="tag ok">Verified（需人工审核）</span></td><td><span class="tag warn">Inferred</span></td><td><span class="tag danger">Unresolved</span></td></tr>
+      <tr><td>真实干预</td><td><span class="tag ok">Verified</span></td><td><span class="tag warn">Inferred（需随机性复验）</span></td><td><span class="tag danger">Unresolved</span></td></tr>
+    </tbody>
+  </table>
+  <p><strong>准反事实操作定义：</strong>扰动必须对应候选行动集合中的一个可定义行动，且扰动前后环境状态（PDK、工具版本、设计约束）完全一致，重放窗口不超过 N 步；记录初始设计状态、工具与配置版本、优化历史、随机种子、候选行动及其执行边界、执行前后状态差异。真实反事实留给小规模高价值校准集。</p>
+  <p><strong>分层训练数据策略：</strong>大量历史轨迹学状态识别和初步价值预测 → 一部分准反事实学候选行动间相对差异 → 少量真实反事实校准因果判断和预测偏差。</p>
+</section>
+
+<section>
+  <h2>附录 B · 四类持续学习风险与 Task-level / Online 对比</h2>
+  <table>
+    <thead><tr><th>风险</th><th>机制</th><th>v6 应对</th></tr></thead>
+    <tbody>
+      <tr><td>灾难性遗忘</td><td>新经验覆盖旧能力</td><td>冻结参考模型校准锚点；独立验证集通过才替换</td></tr>
+      <tr><td>Reward Hacking</td><td>模型迎合奖励指标</td><td>奖励来自 Runtime 真实验证而非 LLM 判断；字段级验证分级</td></tr>
+      <tr><td>分布偏移</td><td>设计项目、PDK、工具版本变化</td><td>数据集按工程环境隔离；跨项目泛化作为阶段 III 判据</td></tr>
+      <tr><td>Feedback Loop</td><td>判断影响行动，行动产生偏向自身判断的数据</td><td>策略外样本、policy_source 字段、随机探索比例</td></tr>
+    </tbody>
+  </table>
+  <table>
+    <thead><tr><th>机制</th><th>做法</th><th>v6 态度</th></tr></thead>
+    <tbody>
+      <tr><td>Task-level Learning</td><td>任务执行期采集、后台训练、独立验证后替换</td><td><span class="tag ok">推荐起步</span></td></tr>
+      <tr><td>Online / Continual Learning</td><td>任务执行过程中持续更新参数</td><td><span class="tag warn">后续研究</span> EDA 长延迟反馈、高验证成本，实时更新易不稳定</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>附录 C · 五条不能删的骨架（自检用）</h2>
+  <ol>
+    <li><strong>命题：</strong>价值评估能否成为独立于语言推理、可训练、可验证的能力（第 1 节）。</li>
+    <li><strong>命门：</strong>价值判断必须能和结果预测区分开（第 3 节）。</li>
+    <li><strong>训练信号：</strong>API 成功 / DRC 通过 / WNS 改善 / 行动 A 优于 B 是四种不同标签（第 4 节）。</li>
+    <li><strong>自指：</strong>Feedback Loop 是内生属性，不是可消除的风险（第 5 节）。</li>
+    <li><strong>可证伪性：</strong>一次失败不等于命题被否定；但每次失败都解释成实现细节，理论就永远无法被否定（第 6 节）。</li>
+  </ol>
+  <p>这五条是一条递进依赖链：命题的命门是区分结果预测；要训练这个能力必须先解决训练信号供给；训练后要持续演化必须控制自指；整个链条是否成立取决于负结果能不能被诚实判读。<strong>1→2→3→4→5，不是五个并列议题。</strong></p>
+</section>
+
+<footer>
+  ZhuLong · 价值评估能否独立于语言推理 · v6 精简版
+</footer>
+
+</div>
+</body>
+</html>

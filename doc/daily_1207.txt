@@ -1,0 +1,1 @@
+forge 同步链路 cron 化（9PM 下发 fixing→designflow / 6AM 主仓→Lite→forge + 翻状态，修复 19 条历史漏翻 + PostLayoutFlowVerdict-001 重核问题）+ L0/L1 静态校验标识合并为统一 L1（主仓 2406 case + Lite 498 + check.py 199 + 框架注释 + 文档 + forge DB/前端，三仓已 push）。

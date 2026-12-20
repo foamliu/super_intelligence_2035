@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SLM 在 EDA Agent 大小模型协作中的定位（v3）</title>
+<style>
+  :root {
+    --bg: #f7f8fa; --card: #ffffff; --text: #1f2328; --muted: #57606a;
+    --border: #d0d7de; --accent: #0969da; --accent-soft: #ddf4ff;
+    --warn: #9a6700; --warn-soft: #fff8c5; --ok: #1a7f37; --ok-soft: #dafbe1;
+    --danger: #cf222e; --danger-soft: #ffebe9; --purple: #6f42c1; --purple-soft: #f5f0ff;
+    --code-bg: #f6f8fa;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    line-height: 1.75; font-size: 16px; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 40px 24px 80px; }
+  header.hero { background: linear-gradient(135deg, #0d1117 0%, #1f3a5f 100%); color: #fff;
+    border-radius: 16px; padding: 40px 36px; margin-bottom: 32px; }
+  header.hero h1 { margin: 0 0 12px; font-size: 28px; line-height: 1.35; }
+  header.hero p { margin: 0; color: #c9d1d9; font-size: 15px; }
+  .badge { display: inline-block; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25);
+    color: #fff; border-radius: 999px; padding: 2px 12px; font-size: 12px; margin-bottom: 14px; letter-spacing: 0.5px; }
+  section { background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 28px 32px; margin-bottom: 24px; }
+  h2 { font-size: 21px; margin: 0 0 18px; padding-bottom: 10px; border-bottom: 2px solid var(--accent-soft); color: #0d1117; }
+  h3 { font-size: 17px; margin: 24px 0 10px; color: #0d1117; }
+  p { margin: 10px 0; }
+  ul, ol { padding-left: 22px; margin: 10px 0; }
+  li { margin: 6px 0; }
+  strong { color: #0d1117; }
+  code { background: var(--code-bg); border: 1px solid var(--border); border-radius: 5px; padding: 1px 6px;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; font-size: 0.9em; }
+  pre { background: #0d1117; color: #e6edf3; border-radius: 10px; padding: 18px 20px; overflow-x: auto;
+    font-size: 13.5px; line-height: 1.6; }
+  pre code { background: none; border: none; padding: 0; color: inherit; }
+  .callout { border-left: 4px solid var(--accent); background: var(--accent-soft); border-radius: 0 8px 8px 0;
+    padding: 14px 18px; margin: 16px 0; }
+  .callout.warn { border-left-color: var(--warn); background: var(--warn-soft); }
+  .callout.ok { border-left-color: var(--ok); background: var(--ok-soft); }
+  .callout.danger { border-left-color: var(--danger); background: var(--danger-soft); }
+  .callout.purple { border-left-color: var(--purple); background: var(--purple-soft); }
+  .callout p:first-child { margin-top: 0; }
+  .callout p:last-child { margin-bottom: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14.5px; }
+  th, td { border: 1px solid var(--border); padding: 10px 14px; text-align: left; vertical-align: top; }
+  th { background: #f0f3f6; font-weight: 600; }
+  tr:nth-child(even) td { background: #fafbfc; }
+  .svg-box { background: #fafbfc; border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin: 18px 0; overflow-x: auto; }
+  .svg-box svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+  .caption { text-align: center; color: var(--muted); font-size: 13px; margin-top: 8px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 16px 0; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 16px 0; }
+  .pillar { border: 1px solid var(--border); border-radius: 10px; padding: 16px; background: #fafbfc; }
+  .pillar h4 { margin: 0 0 8px; font-size: 15px; }
+  .pillar p { margin: 0; font-size: 13.5px; color: var(--muted); }
+  .tag { display: inline-block; border-radius: 999px; padding: 1px 10px; font-size: 11.5px; font-weight: 600; }
+  .tag.ok { background: var(--ok-soft); color: var(--ok); }
+  .tag.warn { background: var(--warn-soft); color: var(--warn); }
+  .tag.danger { background: var(--danger-soft); color: var(--danger); }
+  .tag.purple { background: var(--purple-soft); color: var(--purple); }
+  @media (max-width: 760px) {
+    .grid3, .grid4 { grid-template-columns: 1fr; }
+    .wrap { padding: 20px 14px 60px; }
+    section { padding: 20px 18px; }
+    header.hero { padding: 28px 22px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="badge">v3 · 2026</div>
+  <h1>SLM 在 EDA Agent 大小模型协作中的定位</h1>
+  <p>v3 在 v2 基础上吸收了两轮技术评审：Harness 升格为协作控制层，Runtime 细化为五层验证环境，训练闭环升级为四元组与标签质量分级，自主权改为四维决策，新增架构消融实验与综合成本指标，Qiming 能力改为待验证清单，并引入“价值评估型 SLM”——把 SLM 从领域认知模块进一步定位为双系统架构中的内生价值层。</p>
+</header>
+
+<section>
+  <h2>0. 项目目标：从降本到领域模型自主能力</h2>
+  <div class="callout purple">
+    <p><strong>不要把这个项目的目标定义为降低 EDA Agent 的推理成本，而应该定义为建立 EDA 领域模型的自主能力。</strong>成本优化是直接收益，领域数据积累是中期收益，最终形成一个能够独立承担专业任务的 EDA 专用模型，才可能构成长期竞争优势。</p>
+  </div>
+  <p>进一步，v3 提出一个更大的架构假设：<strong>SLM 不一定是 LLM 的小号版本，它可能是智能系统中专门负责评价世界、调节认知和驱动学习的另一种模型。</strong>在 EDA Agent 里，这体现为“价值评估型 SLM”——它不是廉价文本处理器，也不只是领域知识模块，而是对状态、行动和预期结果进行持续评估的内生价值层。</p>
+</section>
+
+<section>
+  <h2>1. 核心判断</h2>
+  <p><strong>大小模型协作 Agent 在 EDA 脚本与工具交互场景中，超越纯大模型 Agent 的概率很高。</strong>协作的价值不止于推理成本优化，更在于<strong>领域模型能力建设</strong>与<strong>认知分工</strong>：EDA 具备专业知识边界明确、工具调用产生大量监督信号、执行结果提供客观反馈三个条件，适合培养专用 SLM。</p>
+  <div class="callout">
+    <p><strong>ZhuLong 数据锚点：</strong>纯 LLM 基线在 EDA-Eval-PyAether 上 Pass@1 仅 <strong>23.6%</strong>，加入沙盒执行后跳到 <strong>75.3%</strong>；移除沙盒执行暴跌 <strong>41.2 个百分点</strong>。工程环境反馈本身就是 Agent 能力的一部分，不是附属品。</p>
+  </div>
+  <p><strong>入口分类是坑，必须排除。</strong>面对人类的第一句话，2B 模型做意图分类一旦判错，用户感知到的不是“路由失误”，而是“这个 Agent 听不懂人话”。第一站必须是大模型，人类可感知的第一响应始终来自大模型，SLM 全程在人类感知盲区工作。</p>
+</section>
+
+<section>
+  <h2>2. 双系统架构：认知层、价值层、现实层</h2>
+  <p>v3 把协作框架从“三极结构”推进为<strong>双系统智能架构</strong>：</p>
+  <div class="grid3">
+    <div class="pillar"><h4>① 认知层（LLM）</h4><p>理解、推理、规划、解决未知问题。开放式认知，按需深度推理。</p></div>
+    <div class="pillar"><h4>② 价值层（SLM）</h4><p>评估状态、预测后果、分配认知资源、调节行动优先级。高频、持续评估。</p></div>
+    <div class="pillar"><h4>③ 现实层（EDA Runtime）</h4><p>提供客观环境、执行结果和工程约束。多层次事实验证。</p></div>
+  </div>
+  <p><strong>LLM、SLM 和 Runtime 是能力分工；Harness 是组织这些能力的机制。</strong>三者不是串行流水线，而是由 Harness 统一协调的三个能力节点：LLM 可以直接调 Runtime 执行复杂脚本，SLM 可以独立检索也可以检查 LLM 生成的代码，Runtime 的结果同时回流给两者，LLM 可以否决 SLM，SLM 也可以根据 Runtime 反馈二次诊断。</p>
+
+  <div class="svg-box">
+    <svg viewBox="0 0 860 560" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+      <defs>
+        <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#57606a"/></marker>
+        <marker id="arB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0969da"/></marker>
+        <marker id="arG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1a7f37"/></marker>
+        <marker id="arP" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f42c1"/></marker>
+      </defs>
+
+      <!-- Harness control layer -->
+      <rect x="30" y="18" width="800" height="70" rx="12" fill="#f6f8fa" stroke="#6f42c1" stroke-width="2"/>
+      <text x="430" y="46" text-anchor="middle" font-size="15" font-weight="700" fill="#0d1117">Agent Harness · 协作与控制层</text>
+      <text x="430" y="68" text-anchor="middle" font-size="12" fill="#57606a">上下文管理 · 任务路由 · 权限控制 · 状态管理 · 验证与回退 · 决策协调</text>
+
+      <!-- LLM -->
+      <rect x="40" y="130" width="240" height="120" rx="12" fill="#ddf4ff" stroke="#0969da" stroke-width="2"/>
+      <text x="160" y="160" text-anchor="middle" font-size="16" font-weight="700" fill="#0d1117">LLM · 开放式认知</text>
+      <text x="160" y="184" text-anchor="middle" font-size="12" fill="#57606a">意图理解 · 规划 · 复杂推理</text>
+      <text x="160" y="204" text-anchor="middle" font-size="12" fill="#57606a">全局决策 · 异常诊断</text>
+      <text x="160" y="228" text-anchor="middle" font-size="11" fill="#0969da">任务分配 · 结果反馈 · 决策协调</text>
+
+      <!-- Value SLM -->
+      <rect x="310" y="130" width="240" height="120" rx="12" fill="#f5f0ff" stroke="#6f42c1" stroke-width="2"/>
+      <text x="430" y="160" text-anchor="middle" font-size="16" font-weight="700" fill="#0d1117">价值评估型 SLM</text>
+      <text x="430" y="184" text-anchor="middle" font-size="12" fill="#57606a">状态评估 · 风险预测 · 优先级排序</text>
+      <text x="430" y="204" text-anchor="middle" font-size="12" fill="#57606a">认知资源分配 · 策略失效检测</text>
+      <text x="430" y="228" text-anchor="middle" font-size="11" fill="#6f42c1">领域检索 · 局部诊断 · 参数检查</text>
+
+      <!-- Runtime -->
+      <rect x="580" y="130" width="240" height="120" rx="12" fill="#fff8c5" stroke="#9a6700" stroke-width="2"/>
+      <text x="700" y="160" text-anchor="middle" font-size="16" font-weight="700" fill="#0d1117">EDA Runtime</text>
+      <text x="700" y="184" text-anchor="middle" font-size="12" fill="#57606a">API 执行 · 沙盒 · 仿真</text>
+      <text x="700" y="204" text-anchor="middle" font-size="12" fill="#57606a">DRC/LVS · 时序 · 设计检查</text>
+      <text x="700" y="228" text-anchor="middle" font-size="11" fill="#9a6700">执行轨迹 · 判断修正 · 验证信号</text>
+
+      <!-- bidirectional arrows: Harness to each -->
+      <path d="M 160 90 L 160 128" stroke="#6f42c1" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arP)"/>
+      <path d="M 430 90 L 430 128" stroke="#6f42c1" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arP)"/>
+      <path d="M 700 90 L 700 128" stroke="#6f42c1" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arP)"/>
+
+      <!-- horizontal coordination arrows -->
+      <path d="M 282 175 L 308 175" stroke="#57606a" stroke-width="2" marker-end="url(#ar)"/>
+      <path d="M 308 205 L 282 205" stroke="#57606a" stroke-width="2" marker-end="url(#ar)"/>
+      <path d="M 552 175 L 578 175" stroke="#57606a" stroke-width="2" marker-end="url(#ar)"/>
+      <path d="M 578 205 L 552 205" stroke="#57606a" stroke-width="2" marker-end="url(#ar)"/>
+
+      <!-- direct LLM-Runtime -->
+      <path d="M 280 250 C 380 300, 560 300, 660 252" stroke="#0969da" stroke-width="2" fill="none" stroke-dasharray="6 4" marker-end="url(#arB)"/>
+      <text x="470" y="308" text-anchor="middle" font-size="11" fill="#0969da">LLM 可直接调用 Runtime 执行复杂脚本</text>
+
+      <!-- Runtime feedback to value SLM -->
+      <path d="M 660 252 C 600 340, 470 340, 440 252" stroke="#1a7f37" stroke-width="2" fill="none" stroke-dasharray="6 4" marker-end="url(#arG)"/>
+      <text x="548" y="372" text-anchor="middle" font-size="11" fill="#1a7f37">Runtime 反馈同时回流</text>
+
+      <!-- Low/high value gate -->
+      <rect x="310" y="400" width="240" height="66" rx="10" fill="#fff" stroke="#6f42c1" stroke-width="1.5"/>
+      <text x="430" y="424" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0d1117">价值门控</text>
+      <text x="430" y="444" text-anchor="middle" font-size="11" fill="#57606a">低价值：局部处理｜高价值：触发 LLM</text>
+
+      <path d="M 430 252 L 430 398" stroke="#6f42c1" stroke-width="2" marker-end="url(#arP)"/>
+      <path d="M 310 433 L 200 433 L 200 252" stroke="#0969da" stroke-width="2" fill="none" stroke-dasharray="5 4" marker-end="url(#arB)"/>
+      <text x="190" y="350" text-anchor="end" font-size="11" fill="#0969da">高价值变化触发深度分析</text>
+
+      <!-- training loop -->
+      <rect x="110" y="486" width="640" height="58" rx="10" fill="#ffebe9" stroke="#cf222e" stroke-width="1.6" stroke-dasharray="6 4"/>
+      <text x="430" y="510" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0d1117">经验数据与训练闭环</text>
+      <text x="430" y="530" text-anchor="middle" font-size="11" fill="#57606a">SFT · 偏好优化 · RL · 离线评测｜四元组落盘 · Verified/Inferred/Unresolved 分级</text>
+
+      <path d="M 430 466 L 430 484" stroke="#cf222e" stroke-width="1.8" marker-end="url(#ar)"/>
+    </svg>
+    <div class="caption">图 1 · 双系统架构：认知层、价值层、现实层由 Harness 统一协调</div>
+  </div>
+</section>
+
+<section>
+  <h2>3. 价值评估型 SLM：存在理由不是省 Token</h2>
+  <p>如果 SLM 存在的主要理由只是降低 LLM 调用成本，这个项目的技术想象力就被限制住了。v3 提出一个更大的定位：<strong>价值评估系统可能是一个真正自主的智能体从“能够思考”走向“能够自主行动”的必要组成部分。</strong></p>
+
+  <h3>3.1 内生价值系统的六个维度</h3>
+  <div class="svg-box">
+    <svg viewBox="0 0 820 340" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+      <defs>
+        <marker id="arv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f42c1"/></marker>
+      </defs>
+      <rect x="280" y="20" width="260" height="70" rx="12" fill="#f5f0ff" stroke="#6f42c1" stroke-width="2"/>
+      <text x="410" y="48" text-anchor="middle" font-size="14" font-weight="700" fill="#0d1117">价值评估器 Value Evaluator</text>
+      <text x="410" y="70" text-anchor="middle" font-size="11.5" fill="#57606a">对状态、候选行动和预期结果持续评估</text>
+
+      <g font-size="11.5" fill="#1f2328">
+        <rect x="30" y="130" width="115" height="52" rx="8" fill="#ddf4ff" stroke="#0969da"/><text x="87" y="152" text-anchor="middle" font-weight="700">Goal Value</text><text x="87" y="170" text-anchor="middle" font-size="10.5" fill="#57606a">目标价值</text>
+        <rect x="160" y="130" width="115" height="52" rx="8" fill="#ffebe9" stroke="#cf222e"/><text x="217" y="152" text-anchor="middle" font-weight="700">Risk</text><text x="217" y="170" text-anchor="middle" font-size="10.5" fill="#57606a">风险</text>
+        <rect x="290" y="130" width="115" height="52" rx="8" fill="#fff8c5" stroke="#9a6700"/><text x="347" y="152" text-anchor="middle" font-weight="700">Uncertainty</text><text x="347" y="170" text-anchor="middle" font-size="10.5" fill="#57606a">不确定性</text>
+        <rect x="420" y="130" width="115" height="52" rx="8" fill="#dafbe1" stroke="#1a7f37"/><text x="477" y="152" text-anchor="middle" font-weight="700">Novelty</text><text x="477" y="170" text-anchor="middle" font-size="10.5" fill="#57606a">新颖性</text>
+        <rect x="550" y="130" width="115" height="52" rx="8" fill="#f5f0ff" stroke="#6f42c1"/><text x="607" y="152" text-anchor="middle" font-weight="700">Progress</text><text x="607" y="170" text-anchor="middle" font-size="10.5" fill="#57606a">进展</text>
+        <rect x="680" y="130" width="115" height="52" rx="8" fill="#ffebe9" stroke="#cf222e"/><text x="737" y="152" text-anchor="middle" font-weight="700">Urgency</text><text x="737" y="170" text-anchor="middle" font-size="10.5" fill="#57606a">紧迫性</text>
+      </g>
+
+      <path d="M 410 90 L 410 106" stroke="#6f42c1" stroke-width="2" marker-end="url(#arv)"/>
+      <path d="M 87 182 L 87 206 L 410 206 L 410 182" stroke="#6f42c1" stroke-width="1.5" fill="none"/>
+      <path d="M 217 182 L 217 206 L 410 206" stroke="#6f42c1" stroke-width="1.5" fill="none"/>
+      <path d="M 347 182 L 347 206 L 410 206" stroke="#6f42c1" stroke-width="1.5" fill="none"/>
+      <path d="M 477 182 L 477 206 L 410 206" stroke="#6f42c1" stroke-width="1.5" fill="none"/>
+      <path d="M 607 182 L 607 206 L 410 206" stroke="#6f42c1" stroke-width="1.5" fill="none"/>
+      <path d="M 737 182 L 737 206 L 410 206" stroke="#6f42c1" stroke-width="1.5" fill="none"/>
+
+      <rect x="250" y="220" width="320" height="56" rx="10" fill="#fff" stroke="#6f42c1" stroke-width="1.8"/>
+      <text x="410" y="244" text-anchor="middle" font-size="13" font-weight="700" fill="#0d1117">认知与行动调节</text>
+      <text x="410" y="264" text-anchor="middle" font-size="11" fill="#57606a">注意力 · 工具选择 · 搜索深度 · 行动优先级 · 记忆写入</text>
+
+      <path d="M 410 206 L 410 218" stroke="#6f42c1" stroke-width="2" marker-end="url(#arv)"/>
+      <text x="410" y="310" text-anchor="middle" font-size="11" fill="#57606a">六维不简单相加：风险高可能更应优先调查；新颖性需结合当前目标</text>
+    </svg>
+    <div class="caption">图 2 · 内生价值评估系统</div>
+  </div>
+
+  <h3>3.2 为什么价值评估可能更适合 SLM 而不是 LLM</h3>
+  <table>
+    <thead><tr><th>维度</th><th>LLM</th><th>价值评估型 SLM</th></tr></thead>
+    <tbody>
+      <tr><td>核心任务</td><td>理解、推理、规划</td><td>评价、排序、调节</td></tr>
+      <tr><td>主要输入</td><td>语言、上下文、任务</td><td>状态、行为、结果、目标</td></tr>
+      <tr><td>主要输出</td><td>解释、方案、行动</td><td>价值信号、优先级、置信度</td></tr>
+      <tr><td>训练重点</td><td>语言与推理能力</td><td>长期结果预测与价值校准</td></tr>
+      <tr><td>运行方式</td><td>按需深度推理</td><td>高频、持续评估</td></tr>
+      <tr><td>主要反馈</td><td>人类反馈、任务结果</td><td>环境反馈、长期目标结果</td></tr>
+    </tbody>
+  </table>
+  <p>LLM 兼任价值评估器存在结构性缺陷：价值判断易受语言表述影响、容易把价值判断变成事后解释、缺乏稳定的内在评价尺度。一个专门训练的 SLM 可以持续接收系统状态，监测异常、识别进展、评估风险，并在出现值得关注的变化时触发 LLM 进行更深入的推理。<strong>它不是 LLM 的廉价替代品，而是 LLM 不擅长、也不适合持续承担的另一类工作。</strong></p>
+
+  <h3>3.3 放到 EDA 场景的具体例子</h3>
+  <div class="callout purple">
+    <p>时序优化中，某次操作让 WNS 改善 10ps，但面积增加 8%。LLM 可以分析原因并提出下一步策略。但价值评估器需要回答：这 10ps 的改善是否值得？面积增加是否突破当前设计约束？这种优化方向是否正在产生边际收益递减？是否应该继续优化时序还是转向面积？当前是否应该停止搜索？</p>
+  </div>
+  <p>这些判断不一定需要一次复杂的语言推理，更像是一个持续学习的领域评价系统。随着训练数据积累，SLM 可能逐渐学会 LLM 不容易稳定掌握的 EDA 局部经验、异常模式、优化方向价值和不同工程约束之间的实际权衡。</p>
+  <div class="callout warn">
+    <p><strong>风险：</strong>价值评估器可能学到错误的代理目标——把“减少报错”学成目标却忽略必要的探索，把“缩短运行时间”学成目标却损害最终设计质量。它不能成为最终裁判，应影响系统决策但接受 LLM、Runtime 和明确工程约束的共同制约。目前这是<strong>待验证的架构假设</strong>，不是已证明的结论：要证明 SLM 在价值评估上优于 LLM，必须在相同信息、相同目标、相同反馈条件下比较长期决策效果，而不只是单次打分准确率。</p>
+  </div>
+</section>
+
+<section>
+  <h2>4. Runtime：多层次工程验证环境，不是所有事实的最终裁判</h2>
+  <p>“在真实 EDA 环境中通过执行验证才产生有价值的信号”这个判断很重要，但需要加一个限定：<strong>程序执行成功，不等于工程任务正确。</strong></p>
+  <table>
+    <thead><tr><th>验证层次</th><th>能证明什么</th><th>可信度</th></tr></thead>
+    <tbody>
+      <tr><td>语法检查</td><td>脚本符合语法</td><td><span class="tag warn">低</span></td></tr>
+      <tr><td>API 检查</td><td>调用形式及参数符合接口要求</td><td><span class="tag warn">中低</span></td></tr>
+      <tr><td>执行检查</td><td>脚本在当前环境中能够运行</td><td><span class="tag warn">中</span></td></tr>
+      <tr><td>工程检查</td><td>仿真、DRC、LVS、时序等满足相应约束</td><td><span class="tag ok">高</span></td></tr>
+      <tr><td>意图检查</td><td>最终结果确实符合用户的设计意图</td><td><span class="tag ok">最高</span></td></tr>
+    </tbody>
+  </table>
+  <p><strong>验证信号的可信度</strong>必须显式建模：API 调用成功与设计目标满足不能被视为同等强度的正反馈，否则 SLM 可能学会优化容易通过检查的表面指标而不是解决真正的工程问题。一个脚本可能成功执行、API 调用完全正确，但它修改了错误的设计对象——这时 Runtime 并没有证明任务完成。</p>
+</section>
+
+<section>
+  <h2>5. 训练闭环：从三元组到四元组，带标签质量分级</h2>
+  <p>harness 即数据采集器，但 <strong>LLM 的判断、修正和 Runtime 的执行结果并不天然构成高质量训练标签</strong>。SLM 认为 API A 最适合，LLM 选了 API B，执行成功——这只能证明 B 在当前场景有效，不能证明 A 错误；LLM 自己也可能判错。</p>
+
+  <h3>5.1 四元组训练样本</h3>
+  <div class="grid4">
+    <div class="pillar"><h4>① 原始判断</h4><p>SLM 的判断、候选方案及置信度。</p></div>
+    <div class="pillar"><h4>② 决策与修正</h4><p>LLM 是否采纳、覆盖或修正，具体理由是什么。</p></div>
+    <div class="pillar"><h4>③ 环境验证</h4><p>Runtime 执行结果、工程检查结果、验证层级。</p></div>
+    <div class="pillar"><h4>④ 标签质量</h4><p>哪些结论得到确定性验证，哪些只是模型推断，哪些未知。</p></div>
+  </div>
+
+  <h3>5.2 标签质量三级分类</h3>
+  <table>
+    <thead><tr><th>类别</th><th>含义</th><th>用途</th></tr></thead>
+    <tbody>
+      <tr><td><span class="tag ok">Verified</span></td><td>有明确执行或工程验证结果</td><td>可直接用于 SFT / 偏好学习</td></tr>
+      <tr><td><span class="tag warn">Inferred</span></td><td>由大模型判断或人工推断，尚未充分验证</td><td>需加权或隔离，不能与 Verified 混训</td></tr>
+      <tr><td><span class="tag danger">Unresolved</span></td><td>现有信息无法确定正确答案</td><td>保留用于不确定性校准，不直接做监督标签</td></tr>
+    </tbody>
+  </table>
+  <div class="callout danger">
+    <p>不要把三类数据混在一起直接做 SFT，否则“持续学习”会变成“持续放大原有偏见”。EDA 环境有版本、PDK、工艺库、工具版本等上下文，训练样本必须保留这些元数据，否则模型可能学到在某个版本成立、换一个版本就失效的 API 使用方式。</p>
+  </div>
+
+  <div class="svg-box">
+    <svg viewBox="0 0 820 500" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+      <defs>
+        <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#57606a"/></marker>
+        <marker id="a2b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0969da"/></marker>
+      </defs>
+      <circle cx="410" cy="250" r="84" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+      <text x="410" y="238" text-anchor="middle" font-size="13" font-weight="700" fill="#0d1117">EDA 大小模型</text>
+      <text x="410" y="258" text-anchor="middle" font-size="13" font-weight="700" fill="#0d1117">协同学习闭环</text>
+      <text x="410" y="282" text-anchor="middle" font-size="10.5" fill="#57606a">四元组 · 标签分级</text>
+
+      <rect x="300" y="24" width="220" height="70" rx="10" fill="#ddf4ff" stroke="#0969da" stroke-width="1.8"/>
+      <text x="410" y="50" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0d1117">大模型</text>
+      <text x="410" y="70" text-anchor="middle" font-size="11" fill="#57606a">意图理解 · 规划 · 复杂诊断</text>
+      <text x="410" y="86" text-anchor="middle" font-size="11" fill="#57606a">任务分解 · 候选决策 · 错误纠正</text>
+
+      <rect x="610" y="190" width="190" height="120" rx="10" fill="#f5f0ff" stroke="#6f42c1" stroke-width="1.8"/>
+      <text x="705" y="216" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0d1117">价值 + 领域 SLM</text>
+      <text x="705" y="238" text-anchor="middle" font-size="11" fill="#57606a">价值评估 · 优先级 · 风险</text>
+      <text x="705" y="256" text-anchor="middle" font-size="11" fill="#57606a">API 选择 · 错误识别</text>
+      <text x="705" y="276" text-anchor="middle" font-size="11" fill="#6f42c1">调用工具 · 接收反馈</text>
+
+      <rect x="300" y="406" width="220" height="70" rx="10" fill="#fff8c5" stroke="#9a6700" stroke-width="1.8"/>
+      <text x="410" y="432" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0d1117">EDA 执行环境</text>
+      <text x="410" y="452" text-anchor="middle" font-size="11" fill="#57606a">MCP · API · 沙盒 · 仿真</text>
+      <text x="410" y="468" text-anchor="middle" font-size="11" fill="#57606a">五层验证 · 版本元数据</text>
+
+      <rect x="20" y="190" width="190" height="120" rx="10" fill="#ffebe9" stroke="#cf222e" stroke-width="1.8"/>
+      <text x="115" y="216" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0d1117">经验沉淀与训练</text>
+      <text x="115" y="238" text-anchor="middle" font-size="11" fill="#57606a">四元组落盘</text>
+      <text x="115" y="256" text-anchor="middle" font-size="11" fill="#57606a">Verified / Inferred / Unresolved</text>
+      <text x="115" y="276" text-anchor="middle" font-size="11" fill="#57606a">版本 · PDK · 工具元数据</text>
+      <text x="115" y="296" text-anchor="middle" font-size="10.5" fill="#cf222e">数据隔离 · 防泄漏</text>
+
+      <path d="M 520 60 C 640 74, 705 120, 705 188" stroke="#57606a" stroke-width="2" fill="none" marker-end="url(#a2)"/>
+      <text x="628" y="112" text-anchor="middle" font-size="10.5" fill="#57606a">任务分解 · 候选决策</text>
+
+      <path d="M 705 312 C 705 380, 640 428, 522 442" stroke="#57606a" stroke-width="2" fill="none" marker-end="url(#a2)"/>
+      <text x="660" y="400" text-anchor="middle" font-size="10.5" fill="#57606a">调用工具 · 接收反馈</text>
+
+      <path d="M 298 442 C 190 428, 115 380, 115 312" stroke="#57606a" stroke-width="2" fill="none" marker-end="url(#a2)"/>
+      <text x="160" y="400" text-anchor="middle" font-size="10.5" fill="#57606a">经验沉淀</text>
+
+      <path d="M 115 188 C 115 120, 180 74, 298 60" stroke="#0969da" stroke-width="2" fill="none" marker-end="url(#a2b)"/>
+      <text x="185" y="112" text-anchor="middle" font-size="10.5" fill="#0969da">SFT / 偏好优化 / RL</text>
+    </svg>
+    <div class="caption">图 3 · 四元组驱动的协同学习闭环</div>
+  </div>
+</section>
+
+<section>
+  <h2>6. 动态自主权：四维决策，不是按模型规模划权限</h2>
+  <table>
+    <thead><tr><th>维度</th><th>核心问题</th></tr></thead>
+    <tbody>
+      <tr><td>任务可分解性</td><td>是否可以拆成明确的局部任务？</td></tr>
+      <tr><td>验证能力</td><td>能否独立、可靠地验证结果？</td></tr>
+      <tr><td>错误成本</td><td>判断错误会造成多大损失？</td></tr>
+      <tr><td>可逆性</td><td>出错后能否恢复？</td></tr>
+    </tbody>
+  </table>
+  <div class="callout warn">
+    <p><strong>SLM 的自主权不应该仅由模型能力决定，而应该由模型能力与任务风险共同决定。</strong>验证能力和错误成本是最重要的两个因素。一个 SLM 能可靠识别参数错误，但如果它有权限直接改关键设计数据库，即使错误概率很低也不该自主执行；反过来，纯诊断建议不产生实际修改，准确率没那么高也可以独立完成。</p>
+  </div>
+</section>
+
+<section>
+  <h2>7. SLM 能力演进四阶段（研究假设，非已验证结论）</h2>
+  <div class="grid4">
+    <div class="pillar"><h4>阶段一 · 信息处理</h4><p>API 检索、日志分类、参数格式检查。<br><span class="tag warn">低自主权</span></p></div>
+    <div class="pillar"><h4>阶段二 · 领域判断</h4><p>API 适用性判断、错误根因分析、调用序列诊断。<br><span class="tag warn">建议型自主权</span></p></div>
+    <div class="pillar"><h4>阶段三 · 局部推理</h4><p>多 API 协同选择、局部脚本修复、下一步诊断规划。<br><span class="tag ok">受控执行权</span></p></div>
+    <div class="pillar"><h4>阶段四 · 局部任务闭环</h4><p>明确任务边界内自主完成诊断、执行、验证和修复。<br><span class="tag ok">有限任务自主权</span></p></div>
+  </div>
+  <p>一开始可能只敢让 2B 模型做 API 排序。经过持续积累高质量数据、专项训练和执行反馈，它可能逐渐具备独立完成某些局部 EDA 任务的能力。这时候，SLM 就不再只是 LLM 的廉价助手，而是一个真正具有专业认知能力的领域模型。<strong>这是能力演进假设，需要实验验证。</strong></p>
+</section>
+
+<section>
+  <h2>8. 实验设计：四组消融 + 综合成本指标</h2>
+  <h3>8.1 架构消融</h3>
+  <table>
+    <thead><tr><th>实验组</th><th>架构</th><th>衡量什么</th></tr></thead>
+    <tbody>
+      <tr><td>A</td><td>纯 LLM Agent</td><td>基线</td></tr>
+      <tr><td>B</td><td>LLM + 通用 SLM</td><td>协作架构的贡献</td></tr>
+      <tr><td>C</td><td>LLM + 领域 SLM</td><td>领域训练的贡献</td></tr>
+      <tr><td>D</td><td>LLM + 领域 SLM + Runtime 验证闭环</td><td>执行反馈的贡献</td></tr>
+    </tbody>
+  </table>
+  <p>另设同等预算的纯 LLM 基线，隔离“模型变小”与“领域训练”的收益来源。</p>
+
+  <h3>8.2 指标：看系统综合成本，不单比模型成本</h3>
+  <ul>
+    <li>端到端任务成功率</li>
+    <li>无效工具调用次数</li>
+    <li>平均修复轮次</li>
+    <li>总推理成本（LLM + SLM）</li>
+    <li>P50 / P95 任务延迟</li>
+    <li>错误被 Runtime 检出的比例</li>
+    <li>SLM 独立完成任务的比例</li>
+  </ul>
+  <div class="callout warn">
+    <p>SLM 的引入可能降低 LLM Token 消耗，却增加总体延迟和工具调用次数。最终应比较<strong>同等任务质量下的系统综合成本</strong>，而不是单独比较模型成本。数据集应按设计项目、设计实例或工程环境隔离，避免训练集和测试集出现高度相似的脚本与调用轨迹。</p>
+  </div>
+</section>
+
+<section>
+  <h2>9. Qiming 落地：四层分离 + 待验证能力清单</h2>
+  <div class="svg-box">
+    <svg viewBox="0 0 820 360" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+      <defs><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#57606a"/></marker></defs>
+      <rect x="40" y="20" width="740" height="64" rx="10" fill="#ddf4ff" stroke="#0969da" stroke-width="1.8"/>
+      <text x="60" y="48" font-size="13.5" font-weight="700" fill="#0d1117">① 大模型规划层</text>
+      <text x="60" y="68" font-size="11.5" fill="#57606a">意图理解 · 任务拆解 · 复杂诊断 — 模型代理 + 主 Agent</text>
+      <path d="M 410 86 L 410 104" stroke="#57606a" stroke-width="2" marker-end="url(#a3)"/>
+      <rect x="40" y="108" width="740" height="64" rx="10" fill="#f5f0ff" stroke="#6f42c1" stroke-width="1.8"/>
+      <text x="60" y="136" font-size="13.5" font-weight="700" fill="#0d1117">② 价值与领域 SLM 层</text>
+      <text x="60" y="156" font-size="11.5" fill="#57606a">价值评估 · 领域检索 · 局部诊断 · 参数校验 — SLM subagent（MCP 权限待验证）</text>
+      <path d="M 410 174 L 410 192" stroke="#57606a" stroke-width="2" marker-end="url(#a3)"/>
+      <rect x="40" y="196" width="740" height="64" rx="10" fill="#fff8c5" stroke="#9a6700" stroke-width="1.8"/>
+      <text x="60" y="224" font-size="13.5" font-weight="700" fill="#0d1117">③ Runtime 验证层</text>
+      <text x="60" y="244" font-size="11.5" fill="#57606a">沙盒执行 · 静态检查 · 断言验证 · 五层验证可信度 — run_code_rmcp + 静态检查器</text>
+      <path d="M 410 262 L 410 280" stroke="#57606a" stroke-width="2" marker-end="url(#a3)"/>
+      <rect x="40" y="284" width="740" height="64" rx="10" fill="#ffebe9" stroke="#cf222e" stroke-width="1.8"/>
+      <text x="60" y="312" font-size="13.5" font-weight="700" fill="#0d1117">④ 数据回流层</text>
+      <text x="60" y="332" font-size="11.5" fill="#57606a">四元组落盘 · 标签质量分级 · 版本元数据 — harness 日志层</text>
+    </svg>
+    <div class="caption">图 4 · Qiming 四层显式分离</div>
+  </div>
+
+  <h3>9.1 Qiming 能力验证清单（实施前必须核实）</h3>
+  <ol>
+    <li>模型代理是否允许按任务动态指定模型，而不是只在 Agent 创建时指定？</li>
+    <li>SLM subagent 是否能获得独立的 MCP 工具权限？</li>
+    <li>主 Agent 是否能够获取 subagent 的完整执行轨迹，而不仅仅是最终文本？</li>
+    <li>Runtime 的执行结果能否被 Harness 统一记录并关联到具体的模型决策？</li>
+    <li>是否可以在不修改主循环的情况下实现模型切换、任务回退和权限控制？</li>
+  </ol>
+  <div class="callout warn">
+    <p>qimingcode 基于 opencode，底层调度循环可能继承“单模型驱动、subagent 工具隔离”的假设。上述能力应列为<strong>待验证清单</strong>，而非已具备能力。真正的自由度取决于改造深度——只改配置和插件，还是连调度循环一起重写。</p>
+  </div>
+
+  <h3>9.2 三阶段演进</h3>
+  <div class="grid3">
+    <div class="pillar"><h4>Phase 1 · API 专业检索模型</h4><p>输入：任务、上下文、API 候选<br>输出：排序、适用性判断、理由<br>评估：Recall@K、NDCG、采纳率<br>切入点：<code>search_apis</code></p></div>
+    <div class="pillar"><h4>Phase 2 · EDA 错误诊断模型</h4><p>输入：脚本、调用序列、执行日志<br>输出：错误类型、原因、证据位置<br>评估：诊断准确率、端到端贡献</p></div>
+    <div class="pillar"><h4>Phase 3 · 价值评估与执行助手</h4><p>价值评估、参数约束推理、调用序列检查、局部修复<br>沙盒验证决定自主范围</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>10. 工具分工与安全原则</h2>
+  <table>
+    <thead><tr><th>工具</th><th>是否交给 SLM</th><th>理由</th></tr></thead>
+    <tbody>
+      <tr><td><code>search_apis</code></td><td>✅ 适合</td><td>检索+粗排，隔离上下文反复查询，中间冗余不污染主对话</td></tr>
+      <tr><td><code>get_api_details</code></td><td>✅ 适合</td><td>与检索配套的细粒度查询</td></tr>
+      <tr><td><code>run_code</code></td><td>❌ 不建议独立执行</td><td>沙盒执行是性能核心驱动，报错信息需主模型诊断决策。SLM 只负责执行前参数校验和执行后日志结构化</td></tr>
+    </tbody>
+  </table>
+  <p>在 Qiming 中，SLM subagent 能否原生持有 MCP 工具需先核实（见 9.1）；<code>run_code</code> 仍由主模型触发或 harness 层统一调度，验证信号从 run_code_rmcp 回流训练数据管道。</p>
+
+  <h3>安全原则（不随 harness 改变）</h3>
+  <ol>
+    <li><strong>人类入口留给大模型</strong>：第一响应质量是用户感知底线。</li>
+    <li><strong>SLM 输出必须经过 Runtime 验证才能被采纳</strong>：执行反馈是能力的一部分。</li>
+    <li><strong>验证失败要能回退到大模型</strong>：错误不能级联放大。</li>
+    <li><strong>价值评估器不能成为最终裁判</strong>：影响决策，但接受 LLM、Runtime 和明确工程约束的共同制约。</li>
+    <li><strong>预筛可回退，反馈双通道</strong>：原始日志完整保留，SLM 摘要只作辅助标注。</li>
+  </ol>
+</section>
+
+<section>
+  <h2>11. 关键设计约束汇总</h2>
+  <ol>
+    <li>入口永远留给大模型，SLM 在人类感知盲区工作。</li>
+    <li>SLM 的技术定位是领域认知模块 + 内生价值层，subagent 只是当前部署形态。</li>
+    <li>LLM、SLM、Runtime 是能力分工，Harness 是组织能力的控制层；三者是协作节点，不是串行流水线。</li>
+    <li>Runtime 是五层验证环境，验证信号有可信度差异；执行成功不等于工程正确。</li>
+    <li>训练样本用四元组，按 Verified / Inferred / Unresolved 分级，保留版本与 PDK 元数据，不混训。</li>
+    <li>自主权由任务可分解性、验证能力、错误成本、可逆性四维决定，不按模型规模划权限。</li>
+    <li>实验设四组消融，指标看同等任务质量下的系统综合成本，数据集按工程环境隔离。</li>
+    <li>Qiming 能力先验证再断言，架构消融与训练闭环并行设计。</li>
+    <li>SLM 能力演进是四阶段研究假设，不预先规定它永远只能辅助。</li>
+    <li>项目目标是建立 EDA 领域模型的自主能力，不是降低推理成本。</li>
+    <li>未来 EDA Agent 的竞争力未必取决于接入最强的大模型，而可能取决于谁拥有更好的领域模型、价值系统、工具执行环境、反馈数据和协作机制。</li>
+  </ol>
+</section>
+
+<footer style="text-align:center; color:#57606a; font-size:13px; margin-top:32px;">
+  ZhuLong · SLM in EDA Agent Collaboration · v3
+</footer>
+
+</div>
+</body>
+</html>

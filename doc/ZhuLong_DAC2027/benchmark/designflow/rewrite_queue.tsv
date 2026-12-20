@@ -1,0 +1,2 @@
+case_id	shard	severity	flag_at	reason	action
+EDA-Eval-DesignFlow-SpecArcXdriveFix-001	A	S1	2026-12-06	r2043	.75 VCS V-2023.12-SP2-3 实跑证伪：题面主张的 `1'bx` X-drive 不复现（buggy DUT 仿真 LIVE_OVERALL_PASS DOUT=abcd），vcs_fail 日志系合成；参考解 `fix_spec_arc_ref.py` 输出 `(posedge CK => DOUT) = (tco_s, tco_s)` 触发 VCS Error-[SMOPMP]（参考解本身不可编译）。锚点伪造 + 核心推理被预喂且基于错误事实。详见 case_review_domains/task_desc_audit/task_desc_audit_A.md	retire_or_rewrite（需回深读 lorikx session 找真实存在的 VCS specify-arc 问题，或退一补一）

@@ -1,0 +1,16 @@
+$DATA1 SOURCE='PrimeSim HSPICE' VERSION='V-2023.12-SP1-1 linux64' PARAM_COUNT=1
+.TITLE '* delay corner ident live probe - sweep multi-row'
+ rv               delay_rise_ns    delay_fall_ns    temper         
+                  alter#          
+  500.0000         3.477e-10        3.486e-10         25.0000       
+                 1               
+  1.000e+03        6.987e-10        6.790e-10         25.0000       
+                 1               
+  1.500e+03        1.036e-09        9.507e-10         25.0000       
+                 1               
+  2.000e+03        1.392e-09        1.124e-09         25.0000       
+                 1               
+  2.500e+03        1.731e-09        1.202e-09         25.0000       
+                 1               
+  3.000e+03        2.084e-09        1.204e-09         25.0000       
+                 1               
