@@ -111,12 +111,11 @@
         "math": 0.04,
         "humaneval": 0.27,
         "mbpp": 0.03,
-        "bbh": null,
+        "bbh": 0.6,
         "mmlu": null
       },
-      "l2_avg": 0.1533,
-      "completed": "4/6",
-      "l2_avg_partial": 0.1225
+      "l2_avg": 0.218,
+      "completed": "5/6"
     },
     "sft_magicoder_final": {
       "scores": {
