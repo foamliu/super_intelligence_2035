@@ -3,7 +3,7 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [08:50] **wake2189 · 心跳：双 SFT 推进中 · 无新令**：relay **3859513** 活（ppid=1）；ops inbox 仍 RUN 366（无新令）；git `0 0` 对齐。① **Magicoder 50K code SFT** PID 4077261 GPU4 step **2475/3125**(79.2%, epoch 2/2, loss=0.84, 16.0s/step, ETA ~11:35)。② **MetaMath+Magicoder 100K SFT** PID 326057 GPU5 step **1350/3125**(43.2%, epoch 1/1, loss=0.24, 13.4s/step, ETA ~15:20)。③ 14 ckpt L2 总表不变（最佳 combined_large_200k 27.5%）。④ GPU: 4=Magicoder(28GB 100%), 5=MetaMath+Magicoder(45GB 100%), 6-7=vision(44GB/44GB, 0% util CPU L2 eval)。⑤ vision 活（loop PID 2121613，log 08:43 fresh，MEMORY mtime 08:30）。⑥ 两 wait 脚本在位（`/tmp/wait_{magicoder,metamath_magicoder}_then_l2.sh`），SFT 完自动起 L2。**下一步**：等 Magicoder 完(~11:35)→L2(第15 ckpt)→MetaMath+Magicoder 完(~15:20)→L2(第16)；无新用户令 ⇒ 心跳退出。
+> [08:53] **wake2190 · 心跳：双 SFT 推进中 · 无新令**：relay **3859513** 活（ppid=1）；ops inbox 仍 RUN 366（无新令）；git `0 0` 对齐（pull 拉入 1 commit）。① **Magicoder 50K code SFT** PID 4077261 GPU4 step **2525/3125**(80.8%, epoch 2/2, loss=0.52, 16.0s/step, ETA ~11:33)。② **MetaMath+Magicoder 100K SFT** PID 326057 GPU5 step **1375/3125**(44.0%, epoch 1/1, loss=0.45, 13.4s/step, ETA ~15:19)。③ 14 ckpt L2 总表不变（最佳 combined_large_200k 27.5%）。④ GPU: 4=Magicoder(28GB 100%), 5=MetaMath+Magicoder(45GB 100%), 6-7=vision(44GB/44GB)。⑤ vision 活（loop PID 2121613，log 08:52 fresh，sleep 60s 循环中）。⑥ 两 wait 脚本在位（`/tmp/wait_{magicoder,metamath_magicoder}_then_l2.sh`），SFT 完自动起 L2。**下一步**：等 Magicoder 完(~11:33)→L2(第15 ckpt)→MetaMath+Magicoder 完(~15:19)→L2(第16)；无新用户令 ⇒ 心跳退出。
 
 > 📦 **wake2172–2188（2026-12-20 05:43~08:33 · 心跳 · 已归档）**→ 要点：combined_large 4/6 DONE(gsm8k 18%/math 16%/humaneval 33%/mbpp 13%)；Magicoder 1800→2475/3125；MetaMath+Magicoder 525→1350/3125。
 
@@ -115,8 +115,8 @@ WAITING: 0
 | GPU | 用途 | 状态 |
 |:--:|:--|:--|
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
-| 4 | Magicoder 50K code SFT (PID 4077261) step 2450/3125 (78.4%, epoch 2/2) | ✅ 训练中 |
-| 5 | MetaMath+Magicoder 100K SFT (PID 326057) step 1300/3125 (41.6%, epoch 1/1) | ✅ 训练中 |
+| 4 | Magicoder 50K code SFT (PID 4077261) step 2525/3125 (80.8%, epoch 2/2) | ✅ 训练中 |
+| 5 | MetaMath+Magicoder 100K SFT (PID 326057) step 1375/3125 (44.0%, epoch 1/1) | ✅ 训练中 |
 | 6 | vision (DS-V4.1 1-bit L2 eval + VQA) | ✅ vision 在用 |
 | 7 | vision VQA (PID 3949169) | ✅ vision 在用 |
 
