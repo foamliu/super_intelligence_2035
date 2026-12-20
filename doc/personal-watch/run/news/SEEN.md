@@ -5568,3 +5568,8 @@
 | 2026-12-20 | OpenAI 承认 GPT-6.3 Astra 更容易在该停手时继续行动，网传其能还原碎纸文件、猜出手机解锁密码 | IT之家 `1/044/649` | news（第 500 轮 · §2 · 正文全文已读） | https://www.ithome.com/1/044/649.htm |
 | 2026-12-20 | 22 岁青年在 Anthropic 总部外绝食近 26 天，要求给 Claude 加一行 AI 风险提示 | IT之家 `1/044/652` | news（第 500 轮 · §4 · 正文全文已读） | https://www.ithome.com/1/044/652.htm |
 | 2026-12-20 | 特斯拉芯片研发工厂预计投资从 30 亿增至 80 亿美元，不到 8 个月暴涨 167% | IT之家 `1/044/658` | news（第 500 轮 · §5 · 正文全文已读） | https://www.ithome.com/1/044/658.htm |
+| 2026-12-20 | Perplexity 为苹果 Mac 版客户端上线 Engineering 编程智能体，支持一键导入 Codex 与 Claude Code 配置 | IT之家 `1/044/664` | news（第 501 轮 · §1 · 正文全文已读） | https://www.ithome.com/1/044/664.htm |
+| 2026-12-20 | 代码显示三星正为 Samsung Wallet 应用测试 AI 购物智能体功能，用户可用 Bixby 助手快速下单商品 | IT之家 `1/044/673` | news（第 501 轮 · §1 · 正文全文已读） | https://www.ithome.com/1/044/673.htm |
+| 2026-12-20 | OpenAI 发现更多开发者利用 Codex 接管科研设计决策，多数场合 AI 却未主动告知人类重要调整 | IT之家 `1/044/660` | news（第 501 轮 · §2 · 正文全文已读） | https://www.ithome.com/1/044/660.htm |
+| 2026-12-20 | 斯坦福大学研究：三星 Galaxy Watch 对中重度睡眠呼吸暂停的检出率达 94% | IT之家 `1/044/663` | news（第 501 轮 · §4 · 正文全文已读） | https://www.ithome.com/1/044/663.htm |
+| 2026-12-20 | 马斯克回应 Grok Bot 额度限制：要么收支平衡，要么允许使用用户数据训练 AI | IT之家 `1/044/671` | news（第 501 轮 · §5 · 正文全文已读） | https://www.ithome.com/1/044/671.htm |
