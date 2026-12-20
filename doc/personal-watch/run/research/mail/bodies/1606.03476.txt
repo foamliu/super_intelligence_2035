@@ -1,0 +1,15 @@
+Dear Professor Ermon,
+
+I am Yang Liu, working on post-training of small LLM agents with verifiable rewards; see https://foamliu.github.io/.
+
+I keep returning to GAIL because it extracts a policy directly from expert demonstrations and shows a GAN-like instantiation can be model-free. We run RL for EDA script agents in a real sandbox, where rule-based rewards are sometimes sparse and a few expert traces are available.
+
+Three questions:
+1. Would you use the learned discriminator as an auxiliary reward alongside a verifiable checker? How do you keep it from being gamed when only a handful of expert trajectories exist?
+2. With expensive rollouts, how does GAIL trade off many model rollouts against few demonstrations? Is there a practical ratio or stopping rule you recommend?
+3. How would you separate genuine task success from "looks like the expert"? Any diagnostic to report alongside pass rate, similar in spirit to a cheat rate?
+
+Your answers would shape how we combine imitation and verifiable-reward RL. Thank you.
+
+Best regards,
+Yang Liu

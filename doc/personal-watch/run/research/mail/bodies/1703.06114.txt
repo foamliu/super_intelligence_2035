@@ -1,0 +1,16 @@
+Dear Professor Salakhutdinov,
+
+I am Yang Liu, a researcher working on LLM agents; you can find my work at https://foamliu.github.io/. I am building set-structured representations for a technical-domain reasoning pipeline, and your Deep Sets paper is the reference I keep returning to for permutation-invariant aggregation.
+
+The sum-decomposition rho(sum phi(x)) with your universality results (sum for countable sets, max for continuous) shaped how I frame the problem. Three questions as I apply it:
+
+1. For sets whose cardinality at inference far exceeds training (thousands of elements with a fixed latent dimension), must the latent size grow with cardinality, or does a max/attention aggregator remove that dependence in practice?
+
+2. Sum aggregation cannot represent higher-order interactions (pairs/triples) that matter in our data, e.g. pairwise constraints. Is there a principled way to add k-order terms while keeping exact permutation invariance and bounded cost?
+
+3. When elements are themselves structured or noisy, is mean versus sum normalization preferable to keep gradients stable as cardinality varies, and how does that interact with the latent bottleneck?
+
+Thank you for the paper.
+
+Best regards,
+Yang Liu

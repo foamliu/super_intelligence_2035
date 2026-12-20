@@ -1,0 +1,16 @@
+Dear Professor Rackoff,
+
+I am Yang Liu; I study how small independent verifiers can check LLM-agent outputs (https://foamliu.github.io/).
+
+Your 1989 SIAM Journal on Computing paper with Goldwasser and Micali on the knowledge complexity of interactive proof systems addresses our problem: confirming claims from an untrusted agent without exposing hidden tests.
+
+Three questions:
+
+1. Zero-knowledge proofs there are for quadratic residuosity and nonresiduosity, languages not known to be efficiently recognizable. When a harness hides its private tests, is interaction with a randomized verifier the right abstraction, or do you favor non-interactive proofs? What soundness-error versus round tradeoff is minimal?
+2. Your theory of proof "knowledge" is defined via the verifier's view and transcripts. In empirical agent evaluation, what artifacts (transcripts, verifier randomness, commitments) must be retained to support a zero-extra-knowledge claim, and which shortcuts (hashing answers, fixed seeds) break the definition?
+3. A fallible LLM prover may hallucinate or replay a witness. Do you see a useful separation between proving a computation's correctness and demonstrating knowledge of a witness, and what minimal protocol would you recommend for hidden-test grading without leaking the test set?
+
+Thank you for your time.
+
+Best regards,
+Yang Liu

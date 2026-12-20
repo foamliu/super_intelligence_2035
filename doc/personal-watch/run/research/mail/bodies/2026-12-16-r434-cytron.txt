@@ -1,0 +1,9 @@
+I am Yang Liu, a researcher working on compilers, program analysis, and LLM-agent tooling (https://foamliu.github.io/). Your TOPLAS 1991 paper on efficiently computing static single assignment form and the control dependence graph is the reference I return to whenever we need a program's def-use structure to be explicit, and I would value your view on where its assumptions strain today.
+
+Three questions about the 1991 construction:
+1. On very large functions or IR modules, which step dominates in practice: placing phi-nodes via dominance frontiers, renaming, or building the control dependence graph? Is dominance-frontier placement still the right default, or do pruned/semi-pruned SSA variants pay off earlier than expected?
+2. When IR is emitted by an LLM or a fragile frontend, malformed uses and unreachable blocks are common. Which SSA invariants (dominance, phi placement, single reaching definition) would you check first as cheap deterministic gates before running optimizations?
+3. For a compact code model that both writes and optimizes IR, is explicit SSA plus control dependence a better intermediate form than surface AST text, or does canonicalization erase the advantage?
+
+Best regards,
+Yang Liu

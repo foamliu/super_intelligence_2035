@@ -1,0 +1,13 @@
+I am Yang Liu; I work on LLM agents and the harnesses that evaluate them, including how long-running agent jobs are coordinated and recovered across processes (https://foamliu.github.io/).
+
+I re-read Raft while thinking about fault-tolerant orchestration for long agent runs. Separating leader election, log replication, and safety makes its failure modes much easier to audit than Paxos.
+
+Three questions:
+1. With non-trivial heartbeat and network jitter, how should the randomized election timeout range be chosen to avoid split votes without slowing failover? Are there practical bounds from your implementations or the user study?
+2. For membership changes, which operational pitfalls are most often underestimated with joint consensus, and when would you prefer the single-server change approach from your dissertation instead?
+3. For read-heavy workloads, when do you recommend ReadIndex or leader leases over appending a log entry, especially when followers lag and snapshots are frequent?
+
+Thank you for making both the algorithm and its evaluation so reproducible.
+
+Best regards,
+Yang Liu

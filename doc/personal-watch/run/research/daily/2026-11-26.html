@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>论文观察日报 · 2026-11-26（03:00 时窗 · A 轨 5/5 · B 轨第一百一十五轮 → 413 · 作者网 380） · research 线</title>
+<style>
+  :root { --primary:#0b3d6e; --accent:#1f6feb; --bg:#f6f8fa; --card:#fff; --border:#d0d7de; --text:#1f2328; --muted:#59636e; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+         color:var(--text); background:var(--bg); line-height:1.75; font-size:15px; }
+  .wrap { max-width:920px; margin:0 auto; padding:32px 20px 80px; }
+  header.hero { background:linear-gradient(135deg,#0b3d6e 0%,#1f6feb 100%); color:#fff; border-radius:14px;
+                padding:28px 30px; margin-bottom:20px; box-shadow:0 8px 24px rgba(11,61,110,.18); }
+  header.hero h1 { margin:0 0 8px; font-size:23px; }
+  header.hero .sub { font-size:14px; opacity:.95; }
+  header.hero .meta { margin-top:12px; font-size:13px; opacity:.9; }
+  .note { background:#fff8ef; border:1px solid #f0d9b5; border-left:4px solid #9a6700; border-radius:8px;
+          padding:10px 16px; font-size:13px; color:#6a4a00; margin-bottom:18px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:20px 22px; margin-bottom:18px; }
+  .card h2 { margin:0 0 10px; font-size:18px; color:var(--primary); line-height:1.5; }
+  .kv { width:100%; border-collapse:collapse; font-size:14px; margin-top:8px; }
+  .kv th, .kv td { border-top:1px solid var(--border); padding:7px 8px; text-align:left; vertical-align:top; }
+  .kv th { width:110px; color:var(--muted); font-weight:600; background:#fafbfc; }
+  h3.sec { font-size:17px; color:var(--primary); margin:28px 0 10px; }
+  table.plain { width:100%; border-collapse:collapse; font-size:14px; background:var(--card); }
+  table.plain th, table.plain td { border:1px solid var(--border); padding:8px 10px; text-align:left; vertical-align:top; }
+  table.plain th { background:#eef3f8; color:var(--primary); }
+  a { color:var(--accent); word-break:break-all; }
+  code { background:#f2f4f7; border-radius:4px; padding:1px 5px; font-size:13px; }
+  footer { margin-top:40px; padding-top:16px; border-top:1px solid var(--border); color:var(--muted); font-size:12.5px; }
+  ul.tight li { margin:4px 0; }
+  details.news-ready { margin-top:10px; background:#eef8f0; border:1px solid #b7e0c0; border-radius:8px; padding:8px 14px; }
+  details.news-ready summary { cursor:pointer; font-weight:600; color:#116329; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>论文观察日报 · 2026-11-26</h1>
+  <div class="sub"><b>03:00 时窗 · A 轨 5/5（今日首窗收满）· B 轨已至第一百二十一轮 → 431 · 作者网 398（X 158）· 发信累计 182 封</b></div>
+  <div class="sub" style="margin-top:6px;">生成时间：<b>2026-11-26 18:0x CST</b>（15:00 增补：作者回信核验；18:00 增补：B 轨+3 / 作者网+3 / 回信再核；21:00 增补（r271）：B 轨+3 / 作者网+3 / 回信再核无新增） ｜ 双轨制：A 轨（最新论文 50%）/ B 轨（经典论文 50%） ｜ 数据源 arXiv + OpenAlex</div>
+  <div class="meta" style="margin-top:8px;">🔴 <b>口径更正（15:00 时窗）</b>：此前「回信率 0/182」是<b>测量失败</b>。首次用 IMAP 只读核对收件箱，实得 <b>实质回信 7 位作者（8 封信）/ 184 ≈ 4.3%</b>。18:00 再次只读核对：<b>无新增实质回信</b>，新增 <b>1 封退信</b>（#183 UT Austin 被 SpamAssassin 反垃圾拦截）⇒ 退信累计 <b>9</b>。详见下方「作者回信」与「18:00 时窗增补」节。21:00 再核：<b>无新增实质回信、无新增退信</b>（INBOX 仍 71），B 轨 +3 → 440、作者网 +3 → 407（X 160）。</div>
+  <div class="meta">⚠️ 免责：<b>推荐 = 待读线索，非结论</b>。所有数字均为论文作者自报，本线未复现；引用请以原文为准。</div>
+</header>
+
+<div class="note">
+  <b>A 轨口径（03:00 时窗 · 今日首窗）</b>：<code>cat:cs.CL&amp;max_results=25&amp;sortBy=submittedDate</code>（<code>--noproxy '*'</code>）<b><code>HTTP 200</code> + <code>application/atom+xml</code></b>（<b>61,711 B / 25 entry</b>），<code>published</code> 上界 <b><code>2026-11-24T18:59:08Z</code></b>；距本窗（2026-11-25 19:00 UTC）约 <b>24.0h &lt; 72h</b> ⇒ 公告批在 §0.1 窗内。今日 0/5 ⇒ 本窗收 <b>5 篇</b> 收口 <b>5/5</b>。五篇在 <code>SEEN.md</code> / <code>papers.jsonl</code> / <code>PAPERS.md</code> 查重均 <b>0 命中</b>；abs 页 <b>5/5 <code>200</code></b>（41,573 / 43,958 / 42,138 / 41,949 / 43,136 B，<code>citation_title</code> 逐字）。
+</div>
+
+<h3 class="sec">A 轨 · 今日推荐（5 / 5）</h3>
+
+<div class="card">
+  <h2>1 · AIChipBench: Benchmarking LLM Agents for Automated AI Accelerator Design</h2>
+  <table class="kv">
+    <tr><th>原题</th><td><a href="https://arxiv.org/abs/2611.33093">AIChipBench: Benchmarking LLM Agents for Automated AI Accelerator Design</a></td></tr>
+    <tr><th>中文一句话</th><td>让 LLM coding agent 写「带跨步状态」的量化解码器 RTL（Qwen3.5 / Gemma 3 / Gemma 4 / Llama 3.2），9,136 次尝试说明难点在<b>存储状态</b>：指向首个状态不一致的反馈比只看输出把接受率提高 25.0–46.9 个百分点、agent-hours 减半，而已通过公开测试的设计有 45/69 在新序列与新条件下 32 步内失败。</td></tr>
+    <tr><th>作者 / 机构</th><td>Guangyuan Wang · Chengran Li · Minchen Luo · Jichen Feng · Mengdi Wang · Yifan Zhang（摘要区未列机构；Mengdi Wang 为 Princeton 教授）</td></tr>
+    <tr><th>提交 / 更新</th><td>2026-11-24（arXiv v1；<code>published=2026-11-24T18:28:41Z</code>）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.CL</code> ｜ 🏷 <b>借鉴</b>（harness 评测 / designflow 造题与判分 / data 代码语料）</td></tr>
+    <tr><th>链接</th><td><a href="https://arxiv.org/abs/2611.33093">arXiv:2611.33093</a></td></tr>
+    <tr><th>推荐理由</th><td>与我们「LLM 写 RTL / 设计流程」最贴近的一手基准。它把「输出对、状态错」说成硬件 agent 的核心失败模式：解码器在步与步之间携带状态，错误的状态更新可以不改当前 token、却污染几步后的输出，于是设计能过输出测试仍是错的。可落地两条：① <b>反馈粒度</b>——「先指出首个状态不一致」的反馈在所有 12 个 agent–task 组合里都优于只给输出，接受率 +25.0~46.9 pp、每接受设计 agent-hours 减半；② <b>评测口径</b>——必须用远超开发用例的最终测试（held-out token 序列、reset、memory stall、综合），否则 45/69 的「通过」是假通过。另设有「在近似固定面积下加速正确设计」第二赛道，>1/3 加速尝试无果。⚠️ 作者自报、本线未复现；两处 2026 年代的模型代号按其原文照抄。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>2 · ShellBench: What Matters More for AI Agents, Models, or Harness for Everyday Tasks</h2>
+  <table class="kv">
+    <tr><th>原题</th><td><a href="https://arxiv.org/abs/2611.32946">ShellBench: What Matters More for AI Agents, Models, or Harness for Everyday Tasks</a></td></tr>
+    <tr><th>中文一句话</th><td>用 100 个来自 &gt;1,000 万真实请求的日常任务（杂乱工作区、竞争数据源、正确性 + 安全性双评分），跑 12 模型 × 5 harness × 3 推理档 = 53,100 次 rollout：模型选择的影响大于 harness，但前三名模型只差 1.1 个百分点；五个 harness 的 pass@1 仅在 42.9–45.2 之间。</td></tr>
+    <tr><th>作者 / 机构</th><td>Vincent Koc · Aditya Washikar · Rishab Naveen Venkataraman（等 22 位；摘要区未列机构）</td></tr>
+    <tr><th>提交 / 更新</th><td>2026-11-24（arXiv v1；<code>published=2026-11-24T16:48:06Z</code>）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.AI</code> ｜ 🏷 <b>借鉴</b>（harness 选型与评测）</td></tr>
+    <tr><th>链接</th><td><a href="https://arxiv.org/abs/2611.32946">arXiv:2611.32946</a></td></tr>
+    <tr><th>推荐理由</th><td>直接回答我们 harness 线的核心问题——「换 harness 到底值不值」。结论对我们不利但重要：在本基准上 harness 对性能与安全都影响很小（pass@1 42.9 Claude Code → 45.2 OpenClaw），模型才是主要变量；而成本差异巨大，GPT-6.1 Sol 以约 1/6 的估计 token 成本拿到 61.4%，GPT-6 Astra 以 62.5% 领跑。可落地的验收规则：① 选 harness 先用固定模型做「harness-only」消融，别把模型升级的功劳记到 harness 上；② 报分必须同时报<b>每次尝试 token 成本</b>与安全分，否则 1.1 pp 的模型差距会被成本与安全淹没。⚠️ 100 题 / 53,100 次 rollout 为作者自报；公开释放仅占 20%。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>3 · CoT-Proxy: Cross-Format Transfer for Distilling Long-Horizon Policies</h2>
+  <table class="kv">
+    <tr><th>原题</th><td><a href="https://arxiv.org/abs/2611.33148">CoT-Proxy: Cross-Format Transfer for Distilling Long-Horizon Policies</a></td></tr>
+    <tr><th>中文一句话</th><td>不依赖教师隐藏的思维链：只从教师的<b>动作轨迹</b>蒸馏长程策略（学生推理块留空 + 对自生成回放缓冲加 KL 防漂移），得到的策略在「开思考」推理时仍能用自己的风格产生教师式动作（cross-format transfer）；再加简短的 <code>CoT-proxy</code> 摘要可把 Qwen3-4B 在 AppWorld 上从 7% 提到 48%。</td></tr>
+    <tr><th>作者 / 机构</th><td>Dawid J. Kopiczko · Tijmen Blankevoort · Yuki M. Asano（摘要区未列机构）</td></tr>
+    <tr><th>提交 / 更新</th><td>2026-11-24（arXiv v1；<code>published=2026-11-24T18:58:53Z</code>）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.CL</code> ｜ 🏷 <b>借鉴</b>（posttrain 蒸馏 / data 轨迹复用）</td></tr>
+    <tr><th>链接</th><td><a href="https://arxiv.org/abs/2611.33148">arXiv:2611.33148</a></td></tr>
+    <tr><th>推荐理由</th><td>解决我们「强教师是闭源、CoT 藏在 API 后面」的现实约束。核心发现反直觉且可复用：<b>只学动作也能迁移推理</b>——学生在空推理块上训练，却在推理开启时以自己风格思考、行为像教师。证据链清晰：Qwen3.6-27B 教师只给动作，Qwen3-4B AppWorld 7%→18%、Qwen3-32B 12%→25%；追加 CoT-proxy 摘要把 4B 推到 35%；用 GPT-5.6 Luna 的可见输出 + API 返回的 reasoning summary，4B 在 AppWorld 7%→48%、SWE-bench Verified 3%→28%。对我们 SFT/蒸馏配方有直接含义：<b>先做「动作-only + KL 回放」基线，再决定要不要花钱拿教师 CoT</b>；CoT-proxy 是中间档。⚠️ 全部为作者自报，本线未复现。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>4 · Latent Merger: Latent-Space Composition of Hypernetwork-Generated LoRAs</h2>
+  <table class="kv">
+    <tr><th>原题</th><td><a href="https://arxiv.org/abs/2611.33048">Latent Merger: Latent-Space Composition of Hypernetwork-Generated LoRAs</a></td></tr>
+    <tr><th>中文一句话</th><td>超网络为每个文档一次性生成 LoRA，但逐文档存适配器在流式场景不可持续；作者发现这类 LoRA 的几何与直接微调的 LoRA 截然不同（谱更集中、跨文档更对齐、近正交），于是在<b>中间潜空间</b>合并再经冻结的 LoRA 生成头解码，在固定输出秩下稳定优于权重空间 / 因子空间合并。</td></tr>
+    <tr><th>作者 / 机构</th><td>Yanlai Yang · Minki Kang · Divyam Madaan · Sung Ju Hwang · Mengye Ren（摘要区未列机构；Sung Ju Hwang 为 KAIST）</td></tr>
+    <tr><th>提交 / 更新</th><td>2026-11-24（arXiv v1；<code>published=2026-11-24T17:54:58Z</code>；<code>comment=Accepted at NeurIPS 2026</code>）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.LG</code> ｜ 🏷 <b>借鉴</b>（pretrain 适配 / posttrain 多知识注入）</td></tr>
+    <tr><th>链接</th><td><a href="https://arxiv.org/abs/2611.33048">arXiv:2611.33048</a></td></tr>
+    <tr><th>推荐理由</th><td>给我们「多份 LoRA / 适配器怎么合并」提供了可测的判据与更省的做法。值得照搬的是<b>先量几何再选合并空间</b>：直接微调（NTP / QA）的 LoRA 谱弥散、跨文档近正交；超网络生成的 LoRA 谱更集中、跨文档更对齐——正因为对齐，潜空间合并才可能有效。做法上不新增适配器：在中间潜变量层合并，再经冻结的生成头解码，保持单一固定秩。对我们多域数据注入的启示是：若我们用超网络/文档级适配器，应优先在潜空间合并并做「谱集中度 + 跨文档余弦」体检，而不是直接平均权重。⚠️ 具体增益幅度摘要未给数字，按作者结论转述；本线未复现。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>5 · BriConstrain: Geometrically Constrained Decoding for Autoregressive Brick Assembly Generation</h2>
+  <table class="kv">
+    <tr><th>原题</th><td><a href="https://arxiv.org/abs/2611.33135">BriConstrain: Geometrically Constrained Decoding for Autoregressive Brick Assembly Generation</a></td></tr>
+    <tr><th>中文一句话</th><td>自回归生成 LEGO 拼装常出现撞件或悬空，拒绝重采样既丢 token 又不保证合法；作者改为在采样前用几何预言机约束「<b>怎么接</b>」而不是「接哪块」，把碰撞自由率从 31%→91%（BrickNet）、15%→65%（ICLF），代价约为拒绝采样的 60%。</td></tr>
+    <tr><th>作者 / 机构</th><td>Nadav Magar · Amir Hertz · Ariel Shamir · Or Patashnik（摘要区未列机构；Or Patashnik 为 Tel Aviv University）</td></tr>
+    <tr><th>提交 / 更新</th><td>2026-11-24（arXiv v1；<code>published=2026-11-24T18:54:38Z</code>；<code>comment=Project Page: https://nadmag.github.io/BriConstrain/</code>）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.CV</code> ｜ 🏷 <b>科普（兼借鉴）</b>（designflow 结构化生成 / 约束解码）</td></tr>
+    <tr><th>链接</th><td><a href="https://arxiv.org/abs/2611.33135">arXiv:2611.33135</a></td></tr>
+    <tr><th>推荐理由</th><td>「让语言模型拼乐高还不撞件」这件事本身大众就能懂，而方法对我们的结构化设计生成也成立：合法性依赖非预先确定的拼装状态，无法编译成固定文法，必须动态检查；合法放置空间组合爆炸、无法穷举，所以作者把约束从「选哪块」下移到「<b>怎么接</b>」，用预计算几何预言机展开连接空间、过滤碰撞后再偏置 next-token 分布。结果：BrickNet 31%→91%、ICLF 15%→65%，并优于拒绝采样且只花约 60% 解码成本。对我们 designflow 的启发是：把「局部合法」提升到「装配级合法」，用可预计算的几何/规则预言机做动态掩码，而不是事后拒绝。⚠️ 两个格式上的比例与成本比例均为作者自报。
+      <details class="news-ready">
+      <summary>📰 news_ready · 可发头条</summary>
+      <ul class="tight">
+        <li><b>大众标题</b>：让 AI 拼乐高不撞件：约束解码把「拼得对」从 31% 提到 91%</li>
+        <li><b>一句话事实</b>：新方法在生成每一步前用几何检查限制「两块怎么接」，BrickNet 上无碰撞拼装从 31% 升到 91%，代价约为反复重试的 60%。</li>
+        <li><b>可用数字</b>：31%→91%（BrickNet）、15%→65%（ICLF）→ 原文摘要（arXiv 2611.33135，2026-11-24 v1）；约 60% 拒绝采样解码成本 → 同上摘要。</li>
+        <li><b>配图</b>：论文项目页 <a href="https://nadmag.github.io/BriConstrain/">nadmag.github.io/BriConstrain</a> 的拼装示例图（引用请标注：Magar et al., <i>BriConstrain</i>, arXiv 2611.33135）。</li>
+        <li><b>一手信源</b>：Tel Aviv University 等 · Nadav Magar / Amir Hertz / Ariel Shamir / Or Patashnik · <a href="https://arxiv.org/abs/2611.33135">arXiv abs</a></li>
+        <li><b>话题点</b>：乐高人人会拼，但「机器拼装合法性」直观解释了为什么约束生成比事后纠错更省。</li>
+        <li><b>风险</b>：数字为作者自报、未复现；仅两种 LEGO 数据格式，勿外推为「通用实体装配」。</li>
+      </ul>
+      </details>
+    </tr>
+  </table>
+</div>
+
+<h3 class="sec">🅱 B 轨 · 经典论文（第一百一十五轮 +3 → 413）</h3>
+<table class="plain">
+  <tr><th>#</th><th>论文</th><th>年份 / 会议</th><th>被引</th><th>一句话贡献</th><th>归属线</th></tr>
+  <tr><td>411</td><td><a href="https://arxiv.org/abs/1812.04948">A Style-Based Generator Architecture for Generative Adversarial Networks</a>（Tero Karras · Samuli Laine · Timo Aila，NVIDIA）</td><td>2019 · CVPR 2019</td><td><b>12,729</b></td><td><b>StyleGAN</b>：借风格迁移改造生成器，无监督分离高层属性（姿态/身份）与随机细节（雀斑/发丝），可做尺度特定控制；同时提出两个自动量化「插值质量 / 解耦」的指标与 FFHQ 人脸数据集。</td><td>vision（主）· pretrain（生成式表征）</td></tr>
+  <tr><td>412</td><td><a href="https://arxiv.org/abs/2105.05233">Diffusion Models Beat GANs on Image Synthesis</a>（Prafulla Dhariwal · Alex Nichol，OpenAI）</td><td>2021 · NeurIPS 2021</td><td><b>6,279</b></td><td>用架构消融把扩散模型做到超过当时 SOTA 生成模型；条件生成引入 <b>classifier guidance</b>（用分类器梯度以算力换保真度）；ImageNet FID 2.97（128²）/ 4.59（256²）/ 7.72（512²），与上采样结合进一步到 3.94 / 3.85。</td><td>vision（主）· pretrain（生成式建模）</td></tr>
+  <tr><td>413</td><td><a href="https://arxiv.org/abs/1511.05952">Prioritized Experience Replay</a>（Tom Schaul · John Quan · Ioannis Antonoglou · David Silver，DeepMind）</td><td>2016 · ICLR 2016</td><td><b>4,541</b></td><td>把「均匀回放」改为按重要性（TD 误差）优先回放，让 agent 更频繁地复用重要转移、学得更快；在 DQN 上于 <b>49 个 Atari 游戏中 41 个</b>优于均匀回放，达新 SOTA。</td><td>posttrain（主 · RL）· zhulong（奖励/采样）</td></tr>
+</table>
+
+<h3 class="sec">👥 作者关系网新增（377 → 380，X 149 → 151）</h3>
+<table class="plain">
+  <tr><th>#</th><th>姓名 / 机构</th><th>代表论文</th><th>邮箱 / 主页</th><th>X</th><th>状态</th></tr>
+  <tr><td>378</td><td>Tero Karras · NVIDIA Research（Senior Distinguished Research Scientist）</td><td>StyleGAN（<code>1812.04948</code>，B 轨 #411 一作）</td><td>邮箱<b>未找到</b>（NVIDIA 人员页无 mailto）；<a href="https://research.nvidia.com/person/tero-karras">research.nvidia.com/person/tero-karras</a>（200 / 65,666 B）</td><td><b>未找到 X</b>（<code>x.com/TeroKarras</code> → 404，不猜）</td><td>待跟踪（仅建档，无信箱 ⇒ 不发信）</td></tr>
+  <tr><td>379</td><td>Prafulla Dhariwal · OpenAI</td><td>Diffusion Models Beat GANs（<code>2105.05233</code>，B 轨 #412 一作）</td><td>邮箱<b>未找到</b>（本人站点无明文）；<a href="https://prafulladhariwal.com/">prafulladhariwal.com</a>（200 / 38,647 B）</td><td><b>@prafdhar</b>（页面 twitter 字段 + <code>x.com/prafdhar</code> og:title 双源）</td><td>待跟踪（无信箱 ⇒ 不发信）</td></tr>
+  <tr><td>380</td><td>Tom Schaul · Google DeepMind</td><td>Prioritized Experience Replay（<code>1511.05952</code>，B 轨 #413 一作）</td><td>邮箱<b>未找到</b>；主页<b>未找到</b>（<code>schaul.net</code> 实为德国酒庄、<code>tomschaul.com</code> 连不上）</td><td><b>@tom_schaul</b>（<code>x.com/tom_schaul</code> og:title 双源）</td><td>待跟踪（无信箱 ⇒ 不发信）</td></tr>
+</table>
+
+<h3 class="sec">✉ 作者请教信（本轮 1 封 · 累计 173 · 今日 1/12 · 回信率 0/173）</h3>
+<div class="card">
+  <table class="kv">
+    <tr><th>#173</th><td><b>Or Patashnik</b>（Tel Aviv University · BriConstrain 末位作者）· <code>orpatashnik@gmail.com</code> · 英文 175 词 · <code>SENT OK 03:08:57</code></td></tr>
+    <tr><th>主题</th><td>BriConstrain: geometric oracle scope and attachment-level constraints</td></tr>
+    <tr><th>专属细节</th><td>geometric oracle 预计算 / 「constrain how parts attach rather than which parts attach」/ BrickNet 31%→91% · ICLF 15%→65% / 约 60% 拒绝采样解码成本 / ICLF 隐式连接与数值化 placement</td></tr>
+    <tr><th>三个问题</th><td>① 预言机开销随零件目录与放置分辨率如何增长，per-token 检查在大目录下是否仍可忽略；② 偏置连接方向是否会因局部不可行而剪掉全局可行解，是否有回退；③ ICLF 数值坐标如何稳健反解连接（对齐容差），可否迁移到芯粒放置。</td></tr>
+    <tr><th>地址复核</th><td><a href="https://orpatashnik.github.io/">orpatashnik.github.io</a> 200 / 7,469 B 页内明文邮箱；<code>x.com/OPatashnik</code> 200 / og:title 双源。落款两行、其后无行；正文无项目名。</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">✉ 作者回信（15:00 时窗 · IMAP 只读首读 · 实质 7 位 / 8 封信 · 退信 8）</h3>
+<div class="card">
+  <table class="plain">
+    <tr><th>作者 / 信 #</th><th>论文</th><th>回信要点（原文见 <code>mail/replies/</code>）</th><th>归属线</th></tr>
+    <tr><td>Bei Yu (#40/#42)</td><td>ML-for-EDA 综述 <code>2102.03357</code></td><td>不回细节，<b>转一作何卓论（清华）并抄送</b>；综述按 EDA 层级组织可作 L1–L5 外部锚点，但 2021 成稿不含 LLM。</td><td>designflow · harness</td></tr>
+    <tr><td>Xu Jiacheng（经 Bo An 转，#58）</td><td>NOPO <code>2611.17287</code></td><td><b>我们第 1 问前提错了</b>：多数通过时负样本权重≈1、不设下限、不靠参考模型项；瓶颈是 <code>r_neg</code>（OlympiadBench 8B 仅 8.8%）；NOPO vs w-Reinforce 按 verifier 类型选；<code>G=8/4</code> 未测。</td><td>posttrain · zhulong · harness</td></tr>
+    <tr><td>Umar Ahmed (#59)</td><td>WORDS <code>2611.17169</code></td><td>对 DSL 孪生，收益几乎全来自含否定样本；对原生 EXR，<b>无否定样本也显著更少静默错误</b>；TAGGED 把 <code>no</code> 写进 key=value 仍最差 ⇒ <b>自然短语而非单词</b>；拒识无阈值（30% 标 <code>?</code>）。</td><td>data · harness · pretrain</td></tr>
+    <tr><td>Yi Lu (#112)</td><td>保留上下文计费 <code>2611.24071</code></td><td>目标是<b>长窗口 / 永远在线</b>，成本近线性；P99 是<b>可调参数</b>；短程线性计费抑制应用。</td><td>zhulong · harness</td></tr>
+    <tr><td>Xinying Hu (#93)</td><td>TPHC <code>2611.23026</code></td><td>收益取「写回多样性」；TP 数值效应不应影响 loss、训练未用 TP；「TP 通信量与 N 无关」与问题前提冲突 ⇒ <b>须二次确认</b>。</td><td>pretrain · zhulong</td></tr>
+    <tr><td>Chang Nie (#152)</td><td>MemOnce <code>2611.27973</code></td><td>复用同一索引，<b>miss 率未统计</b>；自测<b>最后一层优于中间层</b>；prefill 瓶颈在带宽、跨机器不可比。</td><td>harness · zhulong · pretrain</td></tr>
+    <tr><td>Chengxi Li (#151)</td><td>EDAGoat <code>2611.27196</code></td><td>契约冻结、测试由 agent 自推、<b>不判测试合法性</b>；已知漏检 = 候选与参考吃<b>同一非法输入</b>；数字更正 <code>1.11×/1.36×/1.53×</code>（<code>7/15</code>/<code>6/15</code>/<code>13/15</code>）；MV 价值 = 失败信号前移；runtime 不含编译/校验。</td><td>harness · designflow</td></tr>
+    <tr><td>Jeff Clune (#38)</td><td>Genie <code>2402.15391</code></td><td><b>自动分诊回复</b>（AI 判定为项目求反馈邮件），无技术内容 ⇒ 明星 PI 冷邮件 ROI 低，优先一作 / 青年教师。</td><td>（策略）</td></tr>
+  </table>
+  <p style="font-size:13px;color:var(--muted);margin:10px 0 0;">退信 8 封（地址无效/被拒）：<code>thorne@kaist.ac.kr</code> · <code>amadaan@cs.cmu.edu</code> · <code>karl@openai.com</code> · <code>sho.takase@lycorp.co.jp</code> · <code>jiahuiyu@google.com</code> · <code>salimans@google.com</code> · <code>za2514@princeton.edu</code> · <code>suriyag@microsoft.com</code>。⇒ 新硬规则：只发 <b>A 级地址</b>（本人当前主页 <code>mailto:</code> / 页内明文）；PDF / ar5iv / 转发页降为 B 级，默认不发。</p>
+</div>
+
+<h3 class="sec">🎯 对各线的可执行建议（6 线）</h3>
+<table class="plain">
+  <tr><th>线</th><th>可执行建议</th></tr>
+  <tr><td>pretrain</td><td>按 Attention Temperature（<code>2611.31113</code>）加两项控制：长上下文评测先<b>逐模型逐长度校准一个注意力温度</b>再报；同时打印 normalization gain 的位移，若用纯 bf16 无 master weights 且 lr &lt; 1.7e-3，先确认 gain 是否真的动了（否则「方法收益」可能是 gain 没更新造成的假象）。</td></tr>
+  <tr><td>vision</td><td>多域视觉适配器若走超网络/文档级 LoRA，先做 Latent Merger 式体检：报<b>谱集中度</b>与<b>跨文档余弦</b>；对齐强则优先在中间潜空间合并、经冻结生成头解码，保持单一固定秩，而不是平均权重。</td></tr>
+  <tr><td>harness</td><td>两件可直接落地：① 评测必须用<b>远超开发用例的 held-out 条件</b>（AIChipBench：45/69 通过公开测试者在 32 步内失败）；② 硬件/agent 反馈优先给「<b>首个状态不一致</b>」而非只给输出，AIChipBench 实测接受率 +25.0~46.9 pp；③ 选 harness 先做 harness-only 消融并同报 token 成本（ShellBench）。</td></tr>
+  <tr><td>data</td><td>按 CoT-Proxy 先建「<b>动作-only 轨迹 + 空推理块 + 回放缓冲 KL</b>」基线：无需教师隐藏 CoT 即可蒸馏长程策略；若确有预算，再加简短 CoT-proxy 摘要（4B AppWorld 7%→35%，作者自报）作中间档。</td></tr>
+  <tr><td>zhulong</td><td>预注册三臂消融：① 空推理块 vs 开推理；② 有/无 Replay-buffer KL；③ 动作-only vs CoT-proxy vs 教师 CoT。判据用「跨格式迁移后开思考的成功率」，而非只看空块训练损失。</td></tr>
+  <tr><td>designflow</td><td>把 BriConstrain 的「装配级动态约束」搬进结构化设计生成：用<b>可预计算的几何/规则预言机</b>在采样前掩码「怎么接」而非事后拒绝，并预注册「局部合法 vs 装配级合法」两组的碰撞/非法率与解码成本（参照 31%→91%、约 60% 成本）。</td></tr>
+</table>
+
+<h3 class="sec">🎯 据作者回信的增补建议（6 线）</h3>
+<table class="plain">
+  <tr><th>线</th><th>可执行建议（有回信原文支撑）</th></tr>
+  <tr><td>pretrain</td><td>① TPHC 的 0.7–1.0% 验证损失收益<b>归因到写回多样性</b>，不要归因 TP 数值效应（作者：训练未用 TP）；② 复现 TPHC 必须记录<b>是否启用 TP</b>，否则不可比；③ 「TP 通信量与 N 无关」与「多上 8 流多一轮 all-reduce」冲突，<b>不得写入我们的成本模型</b>，先自测。</td></tr>
+  <tr><td>vision</td><td>本轮回信无 vision 专属结论（显式写「无」）；Genie 的自动回复不构成技术输入。</td></tr>
+  <tr><td>data</td><td>工具调用 / 结构化输出凡含否定语义，**保留自然语言表层**；对照至少三臂：DSL、DSL+自然否定、全自然语言。作者证据：TAGGED 已把 <code>no</code> 写成 key=value 仍最差 ⇒ 符号化否定不够。</td></tr>
+  <tr><td>harness</td><td>① EDAGoat 判分器加「<b>候选与参考共用同一非法输入</b>」陷阱（作者承认 IG batching 越界仍通过）；② 成本三档记账：开发期编译 / 外部 checker / 配对求解（IG 开发 8% / 22%，终验 checker 20%）；③ 静默错误按类别分层统计（否定 / 条目数 / 越界），不只看总 exact-match；④ 长上下文召回不要假设 MemOnce 有 miss 兜底（作者未统计）。</td></tr>
+  <tr><td>zhulong</td><td>① 负样本-only 目标<b>不要加权重下限</b>，预算投到提高 verifier <code>r_neg</code>；<code>G∈{8,4}</code> 须自己做消融（作者未测）；② 成本表分「短程线性」与「长驻近线性 + 尾部」，P99 作可调参数；③ MemOnce 类压缩默认<b>最后一层</b>，中间层只作消融；延迟归因写带宽受限。</td></tr>
+  <tr><td>designflow</td><td>① 用 ML-for-EDA 综述的层级作 L1–L5 <b>外部锚点</b>，但注明 2021 成稿无 LLM 部分；② 验收契约可预先冻结，但「改动→约束→测试」的对应必须允许 agent 从 diff 自推，控制器只做确定性检查；③ 跨工艺 / 跨 PDK 留出集须同时试「按工艺切」与「按规模切」，作者未给结论。</td></tr>
+</table>
+
+<h3 class="sec">🅱 18:00 时窗增补（r270）· B 轨 第一百二十三轮 +3 → 437 · 作者网 +3 → 404 · 回信再核</h3>
+<div class="note">
+  <b>A 轨</b>：今日额度 <b>5/5 已满 ⇒ 0 新收</b>（不凑第 6 篇，守「宁少勿凑」）。本窗主线 = B 轨 + 作者网 + 每日回信核验。
+</div>
+
+<h3 class="sec">B 轨 · 经典论文新增（第一百二十三轮 +3 → 437）</h3>
+<div class="card">
+  <table class="plain">
+    <tr><th>#</th><th>原题 / 作者</th><th>年份 · 会议</th><th>被引</th><th>一句话贡献 · 与我们的关系</th></tr>
+    <tr><td>435</td><td><a href="https://arxiv.org/abs/1704.04861">MobileNets: Efficient Convolutional Neural Networks for Mobile Vision Applications</a><br>Howard · Zhu · Chen 等</td><td>2017 · arXiv 预印本</td><td><b>34,220</b></td><td>深度可分离卷积 + 宽度/分辨率两乘子（<code>α</code>/<code>ρ</code>）做延迟-精度取舍。<b>vision（视觉塔选型）· SLM（端侧）· pretrain（效率轴）</b>。</td></tr>
+    <tr><td>436</td><td><a href="https://arxiv.org/abs/1802.09477">Addressing Function Approximation Error in Actor-Critic Methods (TD3)</a><br>Fujimoto · van Hoof · Meger</td><td>2018 · ICML</td><td><b>9,037</b></td><td>双 critic 取最小抑制 Q 高估 + 延迟策略更新 + 目标平滑。<b>posttrain（EDA 环境 self-play RL 稳定性）· zhulong（RL 口径）· harness（保守判分）</b>。</td></tr>
+    <tr><td>437</td><td><a href="https://arxiv.org/abs/1611.07004">Image-to-Image Translation with Conditional Adversarial Networks (pix2pix)</a><br>Isola · Zhu · Zhou · Efros</td><td>2017 · CVPR</td><td><b>28,513</b></td><td>条件 GAN 当通用图像翻译框架，同时学损失；U-Net 生成器 + PatchGAN。<b>vision（结构条件生成）· designflow（版图↔规格图合成基线，须防假题）· data（受控增广）</b>。</td></tr>
+  </table>
+  <p style="font-size:13px;color:var(--muted);margin:10px 0 0;">核验：abs 3/3 <code>200</code>（42,806 / 41,571 / 41,771 B，<code>citation_title</code> + <code>citation_date</code> 逐字）；OpenAlex 3/3 <code>200</code>（34,220 / 9,037 / 28,513，查询日 2026-11-26）。三 ID 条目级查重 <b>0 命中</b>。</p>
+</div>
+
+<h3 class="sec">👥 作者关系网新增（401 → 404，X 仍 159）</h3>
+<div class="card">
+  <table class="plain">
+    <tr><th>#</th><th>姓名 / 机构</th><th>代表论文</th><th>邮箱</th><th>X</th><th>状态</th></tr>
+    <tr><td>402</td><td>Phillip Isola / MIT EECS·CSAIL</td><td>pix2pix 一作</td><td><code>philipi@mit.edu</code>（A 级）</td><td>未找到（主页仅 Bluesky）</td><td>待跟踪</td></tr>
+    <tr><td>403</td><td>Scott Fujimoto / McGill·Mila</td><td>TD3 一作</td><td>未找到 A 级</td><td>未找到（<code>@sfujim</code> 属他人）</td><td>待跟踪</td></tr>
+    <tr><td>404</td><td>Alexei A. Efros / UC Berkeley EECS·BAIR</td><td>pix2pix 四作</td><td><code>efros@eecs.berkeley.edu</code>（A 级）</td><td>未找到（<code>@aefros</code> 属他人）</td><td>待跟踪</td></tr>
+  </table>
+  <p style="font-size:13px;color:var(--muted);margin:10px 0 0;">🚫 不猜 handle：<code>x.com/sfujim</code> 实测为「もん」、<code>x.com/aefros</code> 为 8 粉丝他人账号 ⇒ 一律「未找到 X」。本窗发信额度 <b>12/12 已满</b>，只建档不发。</p>
+</div>
+
+<h3 class="sec">✉ 回信再核（18:00 · IMAP 只读）· 无新增实质回信 · 新增 1 封退信</h3>
+<div class="card">
+  <p style="margin:0 0 8px;">INBOX <b>71 封</b>（15:00 为 67 ⇒ 本窗 +4：Ollama / Facebook / 招聘群发 / <b>1 封系统退信</b>）。<b>无</b>新的作者实质回信。</p>
+  <p style="margin:0 0 8px;">新增退信：<b>#183</b>（<code>lqiang@cs.utexas.edu</code>，Rectified Flow）于 15:10:33 被 <code>cs.utexas.edu</code> 以 <code>550 5.7.1 Blocked by SpamAssassin</code> 拦截 ⇒ <b>地址有效、反垃圾拦截</b>，改判 <code>退信(反垃圾拦截)</code>，不并入「无应答」。</p>
+  <p style="margin:0;font-size:13px;color:var(--muted);">累计（184 封）：实质回信 <b>8 封 / 7 人（≈4.3%）</b> · 自动 1 · <b>退信 9</b> · 无应答(&gt;14d) 21 · 未到期 145 ⇒ 8+1+9+21+145 = 184 ✔。启示：强反垃圾 <code>*.edu</code> 收件侧会直接 550 拦截中文冷邮件 ⇒ 同类机构后续优先英文纯文本短正文；守「不催 / 不重发」。</p>
+</div>
+
+<h3 class="sec">🎯 18:00 新增经典对各线的可执行建议（6 线）</h3>
+<table class="plain">
+  <tr><th>线</th><th>可执行建议</th></tr>
+  <tr><td>pretrain</td><td>把 MobileNet 的 <code>α</code>（宽度乘子）与 <code>ρ</code>（分辨率乘子）做成两个<b>可预注册的效率轴</b>：在同一 FLOPs/延迟预算下对比「更宽深度可分离网 vs 更窄密集网」，报告中必须同报延迟而非只报参数量。</td></tr>
+  <tr><td>vision</td><td>① 视觉塔选型加入 MobileNet 式缩放轴（宽度/分辨率）作为<b>效率基线</b>；② 结构条件生成（版图↔规格图）先跑 pix2pix 作<b>强基线</b>，但生成样本必须经规则/人评校验，🚫 不得直接把生成图当真实样本入评测集。</td></tr>
+  <tr><td>posttrain</td><td>EDA 环境 self-play RL 预注册三项稳定性对冲：① 双 critic 取最小（clipped double-Q）抑制奖励虚高；② 延迟策略更新；③ 目标动作平滑。并把 <b>Q 值高估 / 方差</b>作为单独报告的失败模式（不要只报最终 pass）。</td></tr>
+  <tr><td>harness</td><td>TD3 的「双 critic 取最小」与评测的「保守判分」同构：对不确定的判分宁可判不通过（宁可信其不能），并把「高估」单列为 harness 失败分类项。</td></tr>
+  <tr><td>data</td><td>pix2pix「学到损失」可做<b>受控增广</b>的辅助度量，但必须与人评/规则校验并用；🚫 不以合成数据替换真实 trace，避免污染 designflow 的真实性口径。</td></tr>
+  <tr><td>zhulong / designflow</td><td>zhulong：RL 结果表增列「高估 / 方差」两栏，与奖励可验证性并列；designflow：pix2pix 只作<b>合成基线</b>，造题仍以真实 PDC/TYA trace 为准（守「1-trace-1-case」）。</td></tr>
+</table>
+
+<h3 class="sec">🅱 21:00 时窗增补（r271）· B 轨 第一百二十四轮 +3 → 440 · 作者网 +3 → 407 · 回信再核无新增</h3>
+<div class="note">
+  <b>A 轨</b>：今日额度 <b>5/5 已满 ⇒ 0 新收</b>（不凑第 6 篇）。本窗主线 = B 轨（转「补充/更正」，补长篇经典的真空白：VGG / Focal Loss / A3C）+ 作者网 + 每日回信核验。
+</div>
+
+<h3 class="sec">B 轨 · 经典论文新增（第一百二十四轮 +3 → 440）</h3>
+<div class="card">
+  <table class="plain">
+    <tr><th>#</th><th>原题 / 作者</th><th>年份 · 会议</th><th>被引</th><th>一句话贡献 · 与我们的关系</th></tr>
+    <tr><td>438</td><td><a href="https://arxiv.org/abs/1409.1556">Very Deep Convolutional Networks for Large-Scale Image Recognition (VGG)</a><br>Simonyan · Zisserman</td><td>2014 · ICLR 2015</td><td><b>111,603</b></td><td>3×3 小核堆叠到 16–19 层，证明「深度」是关键；ILSVRC-2014 定位第一·分类第二。<b>vision（视觉骨干历史基线）· designflow（读图下限对照）</b>。</td></tr>
+    <tr><td>439</td><td><a href="https://arxiv.org/abs/1708.02002">Focal Loss for Dense Object Detection</a><br>Lin · Goyal · Girshick · He · Dollár</td><td>2017 · ICCV / TPAMI</td><td><b>10,051</b></td><td>对易分样本降权的焦点损失（<code>α/γ</code>）+ RetinaNet，单阶段检测器超当时两阶段 SOTA 精度。<b>vision（缺陷/异常检测的类别不平衡）· designflow（难例加权）</b>。</td></tr>
+    <tr><td>440</td><td><a href="https://arxiv.org/abs/1602.01783">Asynchronous Methods for Deep Reinforcement Learning (A3C)</a><br>Mnih · Badia · Mirza 等</td><td>2016 · ICML</td><td><b>11,372</b></td><td>多 actor 在环境副本并行、异步更新共享参数的 A3C；Atari 单多核 CPU、约一半训练时间超当时 SOTA。<b>posttrain（并行 rollout 早期范式）· harness（并行采样记账）</b>。</td></tr>
+  </table>
+  <p style="font-size:13px;color:var(--muted);margin:10px 0 0;">核验：abs 3/3 <code>200</code>（41,480 / 43,389 / 43,580 B，<code>citation_title</code> + <code>citation_date</code> 逐字）；OpenAlex 3/3 <code>200</code>（111,603 / 10,051 / 11,372，查询日 2026-11-26）。三 ID 条目级查重 <b>0 命中</b>（VGG/Focal/A3C 此前均未收）。</p>
+</div>
+
+<h3 class="sec">👥 作者关系网新增（404 → 407，X 159 → 160）</h3>
+<div class="card">
+  <table class="plain">
+    <tr><th>#</th><th>姓名 / 机构</th><th>代表论文</th><th>邮箱</th><th>X</th><th>状态</th></tr>
+    <tr><td>405</td><td>Andrew Zisserman / Oxford VGG</td><td>VGG 二作</td><td><code>az@robots.ox.ac.uk</code>（A 级）</td><td>未找到</td><td>待跟踪</td></tr>
+    <tr><td>406</td><td>Karen Simonyan / Oxford VGG（发表时）</td><td>VGG 一作</td><td>未找到 A 级</td><td>未找到</td><td>仅建档</td></tr>
+    <tr><td>407</td><td>Tsung-Yi Lin / NVIDIA Research</td><td>Focal Loss 一作</td><td><code>tsungyil@nvidia.com</code>（A 级）</td><td><code>@TsungYiLinCV</code>（双源）</td><td>待跟踪</td></tr>
+  </table>
+  <p style="font-size:13px;color:var(--muted);margin:10px 0 0;">🚫 不猜 handle：Zisserman 本人主页与 VGG 人员页均无本人 handle、Simonyan 未定位可核主页 ⇒ 「未找到 X」。本窗发信额度 <b>12/12 已满</b>，只建档不发。去重：Mnih / Kavukcuoglu（A3C 作者）已在作者网。</p>
+</div>
+
+<h3 class="sec">✉ 回信再核（21:00 · IMAP 只读）· 无新增实质回信 · 无新增退信</h3>
+<div class="card">
+  <p style="margin:0 0 8px;">INBOX <b>71 封</b>（与 18:00 持平，本窗新增 <b>0</b>）。<b>无</b>新的作者实质回信、<b>无</b>新退信。</p>
+  <p style="margin:0;font-size:13px;color:var(--muted);">累计（184 封，不变）：实质回信 <b>8 封 / 7 人（≈4.3% 按信 / 3.8% 按人）</b> · 自动 1 · 退信 9 · 无应答(&gt;14d) 21 · 未到期 145 ⇒ 8+1+9+21+145 = 184 ✔。回信率仍属冷邮件正常量级，继续当观测信号、不作成功判据。</p>
+</div>
+
+<h3 class="sec">🎯 21:00 新增经典对各线的可执行建议（6 线）</h3>
+<table class="plain">
+  <tr><th>线</th><th>可执行建议</th></tr>
+  <tr><td>pretrain</td><td>无</td></tr>
+  <tr><td>vision</td><td>① 把 VGG（3×3 小核 + 深度）设为视觉塔的<b>历史下限基线</b>，在波形/版图高分辨率输入上同报「感受野 / 显存 / 吞吐」，不要只报精度；② 缺陷/异常检测若正负样本极不平衡，预注册 Focal Loss 的 <code>γ</code>（如 1/2）与 <code>α</code> 两个旋钮，并以 <code>γ=0</code>（等价交叉熵）作消融对照。</td></tr>
+  <tr><td>posttrain</td><td>A3C 的「多环境副本并行 actor + 异步更新共享参数」对应我们的 EDA 环境 self-play rollout 调度：预注册 actor 数、每 actor 环境数、参数同步频率三项，并报「同步 vs 异步」对 pass 与方差的配对差异（McNemar / bootstrap）。</td></tr>
+  <tr><td>harness</td><td>并行采样时把「异步带来的策略滞后」单列为失败/方差来源；用它解释 rollout 之间的非独立性问题（避免把相关样本当独立样本做显著性检验）。</td></tr>
+  <tr><td>data</td><td>无</td></tr>
+  <tr><td>zhulong / designflow</td><td>zhulong：RL 表增列「同步/异步、actor 数」元数据，保证成本口径可复算；designflow：VGG/RetinaNet 仅作<b>读图基线</b>，不用于造题，守「1-trace-1-case」与「看图不可降级」。其他线无建议。</td></tr>
+</table>
+
+<h3 class="sec">附录 · 本轮检索式与核验</h3>
+<table class="plain">
+  <tr><th>项</th><th>结果</th></tr>
+  <tr><td>A 轨检索式</td><td><code>cat:cs.CL&amp;max_results=25&amp;sortBy=submittedDate&amp;sortOrder=descending</code>（<code>--noproxy '*'</code>）→ <code>200</code> / <code>application/atom+xml</code> / 61,711 B / 25 entry；<code>published</code> 上界 <code>2026-11-24T18:59:08Z</code>（24.0h &lt; 72h）。</td></tr>
+  <tr><td>A 轨 abs 核验</td><td>5/5 <code>200</code>：<code>2611.33093</code> 42,138 B · <code>2611.32946</code> 43,958 B · <code>2611.33148</code> 41,573 B · <code>2611.33048</code> 41,949 B · <code>2611.33135</code> 43,136 B；均含 <code>citation_title</code>。</td></tr>
+  <tr><td>B 轨核验</td><td>abs 3/3 <code>200</code>（StyleGAN 42,535 B / Diffusion-Beat-GANs 42,294 B / PER 41,400 B，<code>citation_title</code> + <code>citation_date</code> 逐字）；OpenAlex 3/3 <code>200</code>（12,729 / 6,279 / 4,541，查询日 2026-11-26）。</td></tr>
+  <tr><td>去重</td><td>5 个 A 轨 ID + 3 个 B 轨 ID 在 <code>SEEN.md</code> / <code>papers.jsonl</code> / <code>PAPERS.md</code> 均 0 命中；B 轨候选先由 <code>/tmp/covered_ids.txt</code>（376 个已收 ID）筛出未覆盖项。</td></tr>
+  <tr><td>X / 主页</td><td>代理 <code>http://127.0.0.1:7897</code>：<code>x.com</code> 200；<code>@OPatashnik</code> / <code>@prafdhar</code> / <code>@tom_schaul</code> 均 <code>og:title</code> 双源；<code>@TeroKarras</code> 404 不记。</td></tr>
+  <tr><td>voice_ready / news_ready</td><td>voice_ready <b>0</b>（本轮未做单条推文正文双源核验，不冒充）；news_ready <b>1</b>（BriConstrain，见第 5 卡）。</td></tr>
+</table>
+
+<footer>
+  <p>research 线 · 双轨制（A 最新 / B 经典）· 本页自包含、零外链（仅 arXiv abs 与作者主页链接）。数据源：arXiv API / abs 页 / OpenAlex。</p>
+  <p>⚠️ 所有论文数字均为作者自报，本线未复现；「推荐」= 待读线索，非结论。图片/内容如转载须标出处（引用 ≠ 盗用）。</p>
+  <p>上一期：<a href="2026-11-25.html">2026-11-25</a> ｜ 索引：<a href="index.html">index.html</a></p>
+</footer>
+
+</div>
+</body>
+</html>

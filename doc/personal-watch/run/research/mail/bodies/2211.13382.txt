@@ -1,0 +1,12 @@
+赖尧老师您好：
+
+我是刘杨，做 LLM agent 方向的研究，主页 https://foamliu.github.io/。我们在做 EDA 布局相关的智能体评测，重读了《MaskPlace: Fast Chip Placement via Reinforced Visual Representation Learning》，很受启发，有几个具体问题：
+
+1. 你们把芯片画布表示为像素级掩码图、用全卷积策略网络处理高分辨率画布与巨大动作空间。分辨率提高时，训练成本与可布线性如何权衡？稠密奖励中 wirelength、congestion、density 各占多大比重？
+2. 相比把芯片表示为超图的方法，像素表征在 macro placement 与 standard cell placement 上优势是否一致？有没有哪类布局会退化？
+3. 若迁移到不同工艺或不同网表，策略需要多少再训练？是否已有跨设计迁移的初步结论？
+
+盼复，感谢！
+
+祝好，
+Yang Liu

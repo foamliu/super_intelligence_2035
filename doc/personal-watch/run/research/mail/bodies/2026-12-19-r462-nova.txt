@@ -1,0 +1,15 @@
+Dear Nova-Silicon Team,
+
+I am Yang Liu, researching agent benchmarks for electronic design automation; more at https://foamliu.github.io/.
+
+In AnalogLayoutWorld, 91.1% of attempts produce GDS layouts across 13 model-harness configurations, yet only 21.3% satisfy all acceptance criteria on the 40 expert-reviewed SKY130 tasks. That separation between producing a layout and satisfying verification plus quality metrics is what I find most useful in the paper.
+
+Three things I would like to understand better:
+(a) Among rejected attempts, which gate dominates: DRC, LVS, post-layout simulation, or the layout-quality metrics? Is there a per-gate breakdown showing whether quality scoring filters otherwise electrically valid layouts?
+(b) The aggregate score uses weights (0.10, 0.10, 0.10, 0.20, 0.10, 0.40) with gamma = 2, and the quality metrics were co-designed with experts. How sensitive is the ranking to these weights, and what was the expert agreement?
+(c) Test-time scaling is analyzed under fixed budgets; how is the budget defined across harnesses (tool calls, tokens, wall-clock, or compute)? Which reduced task/model subset would you recommend for a reproducible external replication?
+
+Thank you for sharing this benchmark.
+
+Best regards,
+Yang Liu
