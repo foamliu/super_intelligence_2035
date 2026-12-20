@@ -1,0 +1,28 @@
+{
+  "p8_vs_p7": {
+    "a_name": "P8",
+    "b_name": "P7",
+    "n_common": 113,
+    "a_acc_pct": 69.91,
+    "b_acc_pct": 82.3,
+    "delta_pp": -12.39,
+    "b_count": 17,
+    "c_count": 3,
+    "mcnemar_p": 0.0025768280029296875,
+    "significant": true,
+    "method": "majority vote across 3 runs, exact binomial two-sided"
+  },
+  "p8_vs_p0": {
+    "a_name": "P8",
+    "b_name": "P0",
+    "n_common": 113,
+    "a_acc_pct": 69.91,
+    "b_acc_pct": 76.99,
+    "delta_pp": -7.08,
+    "b_count": 19,
+    "c_count": 11,
+    "mcnemar_p": 0.20048842206597334,
+    "significant": false,
+    "method": "majority vote across 3 runs, exact binomial two-sided"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "p0_mean": 0.7194,
+  "p0_std": 0.1132,
+  "p1_mean": 0.6333,
+  "p1_std": 0.0,
+  "delta": -0.0861,
+  "mcnemar_b": 32,
+  "mcnemar_c": 34,
+  "mcnemar_p": 0.902159,
+  "significant": false,
+  "note": "P1 SFT (mixed real waveform) vs P0 SFT (synthetic only). P1 worse by 8.61pp but NOT significant (p=0.902). Negative result."
+}

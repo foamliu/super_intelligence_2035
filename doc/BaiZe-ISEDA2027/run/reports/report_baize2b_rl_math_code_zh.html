@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BaiZe-2B RL 数学/编程能力强化 · 方法探索报告</title>
+<style>
+  body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; margin: 40px auto; max-width: 980px; line-height: 1.7; color: #1a1a1a; padding: 0 20px; }
+  h1 { border-bottom: 3px solid #2c3e50; padding-bottom: 10px; }
+  h2 { border-left: 5px solid #2c3e50; padding-left: 10px; margin-top: 40px; }
+  table { border-collapse: collapse; width: 100%; margin: 16px 0; font-size: 14px; }
+  th, td { border: 1px solid #ccc; padding: 8px 10px; text-align: center; }
+  th { background: #2c3e50; color: #fff; }
+  .pos { color: #1a7f37; font-weight: bold; }
+  .neg { color: #c0392b; font-weight: bold; }
+  .neu { color: #7f8c8d; }
+  .box { background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 6px; padding: 12px 16px; margin: 12px 0; }
+  .tag { display: inline-block; background: #2c3e50; color: #fff; border-radius: 4px; padding: 2px 8px; font-size: 12px; margin-right: 6px; }
+  .warn { background: #fff8e1; border: 1px solid #ffe082; border-radius: 6px; padding: 10px 14px; margin: 12px 0; }
+  code { background: #f0f0f0; padding: 1px 5px; border-radius: 3px; font-size: 13px; }
+  .small { color: #666; font-size: 13px; }
+</style>
+</head>
+<body>
+
+<h1>BaiZe-2B RL 数学/编程能力强化 · 方法探索报告</h1>
+<div class="small">基模：BaiZe-2B 预训练中间检查点 <code>hf_iter_480000</code>（480k/700k = 68.6%，非最终）｜评测：50 题 held-out（30 math + 20 code）greedy（temp=0）规则 verifier｜生成日期 2026-12-15</div>
+
+<div class="box">
+<b>一句话结论：</b>对 BaiZe-2B（2.2B 预训练中间 ckpt），<span class="pos">「先 SFT 冷启动再 RL」是正确路线</span>，
+且 <span class="pos">朴素 GRPO-G8 是最优 RL 算法</span>。
+裸 base 直接 RL 的 GRPO v1 结果印证：base 没有指令遵循 / 代码输出格式能力，code reward 全程 0、math 基本不涨。
+轻量 SFT 冷启动后 code 通过率 5%→85%（+80pp），总通过率 24%→52%（McNemar p=0.0125，显著）。
+medium 数据双臂（唯一变量=算法，对称 200 更新预算）最终收口：<b>SFT 50.91% → DAPO@200upd 58.64% → GRPO-G8@200upd 71.82%</b>；
+<span class="neg">DAPO 4 项改进未复现 32B 结论（负结果：GRPO-G8 反超 DAPO +13.2pp，McNemar p=2.4e-6）</span>。cheat_rate=0 全程。
+</div>
+
+<h2>1. 实验路线</h2>
+<p>按 2026-12-14 16:5x 用户令「先 SFT 冷启动，再 RL」执行，业界标准路线 base → SFT → RL（DeepSeek-R1 同款）。</p>
+<table>
+<tr><th>阶段</th><th>内容</th><th>数据</th><th>状态</th></tr>
+<tr><td>① 裸 base 直接 RL（GRPO v1）</td><td>GRPO，可验证奖励</td><td>50 题（30 math + 20 code）</td><td class="neg">已完成·诚实负结果</td></tr>
+<tr><td>② SFT 冷启动</td><td>教输出格式 + 初步能力（1 epoch）</td><td>1000 合成例（500 math + 500 code）</td><td class="pos">已完成</td></tr>
+<tr><td>③ RL on SFT ckpt（GRPO v2）</td><td>GRPO 200 step</td><td>50 题</td><td class="pos">已完成</td></tr>
+<tr><td>④ DAPO vs GRPO-G8（medium 数据）</td><td>算法对比（唯一变量=算法）</td><td>3020 题（3000 math medium + 20 code）</td><td class="pos">已完成·GRPO-G8 胜</td></tr>
+</table>
+
+<h2>2. 关键根因诊断（GRPO v1 负结果）</h2>
+<div class="warn">
+GRPO v1 直接用裸 base（iter_480000）跑 RL：code reward <b>全程 0</b>，math reward 偶发 0.25–0.5，无持续梯度。
+根因 = base 是预训练中间 ckpt，<b>没学过指令遵循 / 代码输出格式</b>（不会输出 <code>```python ... ```</code> 代码块）。
+这印证 16:5x 用户令判断——BaiZe-2B 不能像 DAPO 原论文的 Qwen2.5-32B base 那样直接 RL，必须先 SFT 冷启动。
+</div>
+
+<h2>3. SFT 冷启动结果</h2>
+<p>轻量 SFT（1000 合成例，1 epoch，lr=2e-5，final_loss≈6.25e-5），落盘 <code>rl_baize2b_runs/baize2b_sft_coldstart/final/</code>。</p>
+<table>
+<tr><th>指标</th><th>base</th><th>SFT</th><th>Δ</th></tr>
+<tr><td>总体通过率</td><td>24.0%</td><td>52.0%</td><td class="pos">+28.0pp</td></tr>
+<tr><td>数学通过率</td><td>36.7%</td><td>30.0%</td><td class="neg">−6.7pp</td></tr>
+<tr><td>代码通过率</td><td>5.0%</td><td>85.0%</td><td class="pos">+80.0pp</td></tr>
+<tr><td colspan="4">McNemar：b=21 / c=7，<b>p=0.0125（显著）</b>；cheat_rate=0/100</td></tr>
+</table>
+<p class="small">代码 +80pp 是决定性提升（SFT 修好了 base 不会输出可执行代码块的根因）；数学 −6.7pp 属波动范围（30 题小样本），未达显著。</p>
+
+<h2>4. 三档配对结果（闭 GRPO v2 实验）</h2>
+<p>落盘 <code>rl_baize2b_math_code_200_summary.json</code>。同一 50 题 held-out、greedy（temp=0）、v1 规则 verifier。</p>
+<table>
+<tr><th>档位</th><th>总体</th><th>数学</th><th>代码</th><th>n_correct/50</th></tr>
+<tr><td>base</td><td>0.22</td><td>0.333</td><td>0.05</td><td>11</td></tr>
+<tr><td>SFT</td><td>0.52</td><td>0.30</td><td>0.85</td><td>26</td></tr>
+<tr><td>post-RL（GRPO-v2 step200）</td><td class="pos">0.62</td><td class="pos">0.433</td><td class="pos">0.90</td><td>31</td></tr>
+</table>
+<table>
+<tr><th>配对检验</th><th>b</th><th>c</th><th>p 值</th><th>结论</th></tr>
+<tr><td>base vs SFT</td><td>21</td><td>6</td><td class="pos">0.0059</td><td class="pos">显著</td></tr>
+<tr><td>SFT vs post-RL</td><td>5</td><td>0</td><td>0.0625</td><td class="neu">未达 0.05（净 +5 题、0 回退，如实报）</td></tr>
+<tr><td colspan="5">cheat_rate = 0/150</td></tr>
+</table>
+
+<h2>5. GRPO v2 梯度说明（诚实标注）</h2>
+<div class="warn">
+GRPO v2 训练期 <code>frac_positive_adv</code> 多数步 = 0，grad_norm 多数 ~0.1（偶发 spike 2.7–4.9），
+即 <b>训练期无持续梯度</b>。post-RL 的 +10pp（52%→62%）是净增益且 0 回退，但 n=50 下 McNemar p=0.0625 未达 0.05。
+结论：SFT 冷启动的提升是<b>显著且稳健</b>的；GRPO v2 的进一步提升<b>方向正确但证据强度不足</b>，需更大样本 / 更难数据（见 §6 双臂）。
+</div>
+
+<h2>6. DAPO vs GRPO-G8（medium 数据，唯一变量=算法）· 最终收口</h2>
+<p>两轮数据难度校准后：GSM8K 太难（SFT 模型解对率 ≈8.3%，dynamic sampling 全 degenerate）→ 单步合成太易（~85–95%，组内全对无梯度）→ <b>medium（2–3 步整数答案）</b>目标解对率 ~40–60%。</p>
+<table>
+<tr><th>臂</th><th>算法（唯一变量）</th><th>数据</th><th>训练结果</th></tr>
+<tr><td>GRPO-G8 medium</td><td>对称 clip[0.8,1.2] / kl=0.02 / lr=3e-6 / G=8</td><td>3020 medium</td><td class="pos">200 步 DONE（cheat=0/1600）</td></tr>
+<tr><td>DAPO medium</td><td>--dapo（clip[0.8,1.28] / dynamic sampling / token-level PG / overlong filter / kl=0 / lr=1e-6）</td><td>3020 medium</td><td class="neu">134 更新+66 skip（cheat=0/2512）</td></tr>
+<tr><td>DAPO@200upd 对照臂</td><td>同上（--total-steps 400 保证 global_step_200 落盘，消「更新数」confound）</td><td>3020 medium</td><td class="pos">global_step_200 已落盘（cheat=0/4608）</td></tr>
+</table>
+
+<h3>6.1 下游 held-out 评测（对称 200 更新预算，confound 消除）· 权威结果</h3>
+<p>单进程同题严格配对，held-out medium math 200（seed 20261216）+ 20 shared code = 220 题，greedy temp=0，reward v2，cheat_rate=0/660。落盘 <code>rl_baize2b_medium_downstream_3way_200upd_summary.json</code>。</p>
+<table>
+<tr><th>档位</th><th>总体</th><th>数学</th><th>代码</th><th>n_correct/220</th></tr>
+<tr><td>SFT（冷启动）</td><td>50.91%</td><td>47.5%</td><td>85%</td><td>112</td></tr>
+<tr><td>DAPO@200upd</td><td>58.64%</td><td>56.5%</td><td>80%</td><td>129</td></tr>
+<tr><td class="pos">GRPO-G8@200upd</td><td class="pos">71.82%</td><td class="pos">70.5%</td><td>85%</td><td>158</td></tr>
+</table>
+<table>
+<tr><th>配对检验（全配对 McNemar）</th><th>b</th><th>c</th><th>p 值</th><th>结论</th></tr>
+<tr><td>SFT vs GRPO-G8@200upd</td><td>48</td><td>2</td><td class="pos">2.27e-12</td><td class="pos">GRPO-G8 显著胜</td></tr>
+<tr><td>SFT vs DAPO@200upd</td><td>19</td><td>2</td><td class="pos">2.2e-4</td><td class="pos">DAPO 显著胜 SFT</td></tr>
+<tr><td>GRPO-G8@200upd vs DAPO@200upd</td><td>5</td><td>34</td><td class="pos">2.4e-6</td><td class="neg">GRPO-G8 显著胜 DAPO（负结果）</td></tr>
+<tr><td colspan="5">cheat_rate = 0/660</td></tr>
+</table>
+
+<h3>6.2 DAPO 复现结论（诚实负结果）</h3>
+<div class="warn">
+<b>DAPO 4 项改进未在 2.2B 小模型上复现原论文（Qwen2.5-32B）的结论。</b>
+对称 200 更新预算下，朴素 <b>GRPO-G8 = 71.82%</b> 反超 <b>DAPO = 58.64%</b>（+13.2pp，McNemar p=2.4e-6）。
+训练期关键差异：GRPO-G8 有 58% step 无梯度（组内全对/全错退化）但下游仍反超；DAPO 的 dynamic sampling 过滤后 0% 无梯度（代价 33% skip），200 更新后段大部分组 degenerate skip。
+逐项消融（GRPO→+overlong→+clip-higher→+dynamic sampling）未跑，只做了全 DAPO vs 全 GRPO 整臂对比。
+code reward 全程≈0（RL 只训 math，code 为 SFT 水平的共享题）。落盘 <code>rl_baize2b_dapo_summary.json</code>。
+</div>
+
+<h2>7. 反作弊</h2>
+<p>所有臂 anti-cheat 全程开：SFT 冷启动 cheat=0/100、三档配对 cheat=0/150、GRPO-G8 medium 已记录 cheat=0/800。任何 cheat_rate>0 的结果不作主结果。</p>
+
+<h2>8. 落盘文件清单</h2>
+<ul>
+<li><code>rl_baize2b_sft_coldstart_summary.json</code> — SFT 冷启动前后对比（base 24%→SFT 52%，p=0.0125）</li>
+<li><code>rl_baize2b_math_code_200_summary.json</code> — 三档配对（base 0.22→SFT 0.52→postRL 0.62，p=0.0059/0.0625）</li>
+<li><code>rl_baize2b_runs/baize2b_sft_coldstart/final/</code> — SFT 冷启动 ckpt</li>
+<li><code>rl_baize2b_runs/baize2b_grpo_on_sft_v2/global_step_200/</code> — GRPO v2 post-RL ckpt</li>
+<li><code>rl_baize2b_runs/baize2b_grpo_g8_medium/</code>、<code>rl_baize2b_runs/baize2b_dapo_200upd_medium/</code> — medium 双臂（已收口）</li>
+<li><code>rl_baize2b_medium_downstream_3way_200upd_summary.json</code> — 对称 200 更新预算权威对比（SFT 50.91% / DAPO 58.64% / GRPO-G8 71.82%）</li>
+<li><code>rl_baize2b_dapo_summary.json</code> — DAPO 复现结论（负结果：GRPO-G8 反超 DAPO +13.2pp，p=2.4e-6）</li>
+</ul>
+
+<h2>9. 纪律声明</h2>
+<ul>
+<li>负结果照写：GRPO v1 诚实负（code=0 根因 = base 无格式能力）；GRPO v2 无持续梯度如实标注；SFT-vs-postRL p=0.0625 未达显著如实报；<b>DAPO 4 项改进未胜出朴素 GRPO-G8（负结果）如实报</b>。</li>
+<li>代码 SFT/RL 数据与 EDA-Eval-PyAether 158 题隔离（红线），本报告数据为合成 math + 自造 code，不含 EDA 断言。</li>
+<li>本结果为「方法探索」口径（BaiZe-2B 中间 ckpt + 数学/代码可验证奖励），<b>非</b>论文 §5 的 EDA-Eval-PyAether 158 题冻结协议主结果（该主结果仍等 pretrain 收敛 ckpt，ETA≈2027-01）。</li>
+</ul>
+
+<hr>
+<div class="small">footer：posttrain 线 · 2026-12-16 生成（DAPO vs GRPO 最终收口）· sandbox .75 hung 状态不探测（16:0x 令）</div>
+
+</body>
+</html>

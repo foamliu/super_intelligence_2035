@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>harness · 抽样核验 trace：policy 修复 + thinking/compaction 是否真生效</title>
+<style>
+body{font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;max-width:1080px;margin:24px auto;padding:0 20px;color:#1a1a1a;line-height:1.55;}
+h1{font-size:22px;border-bottom:3px solid #2c3e50;padding-bottom:8px;}
+h2{font-size:17px;margin-top:28px;color:#2c3e50;border-left:4px solid #2c3e50;padding-left:8px;}
+.ok{color:#1a7f37;font-weight:700;}
+.fail{color:#c0392b;font-weight:700;}
+.warn{color:#b9770e;font-weight:700;}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:13px;}
+th,td{border:1px solid #ccc;padding:6px 8px;text-align:left;}
+th{background:#f0f3f7;}
+code{background:#f4f6f8;padding:1px 5px;border-radius:3px;font-size:12px;}
+.evidence{background:#f8f9fa;border-left:3px solid #888;padding:6px 10px;margin:6px 0;font-size:12.5px;font-family:ui-monospace,Consolas,monospace;white-space:pre-wrap;word-break:break-all;}
+.verdict{border:1px solid #ccc;border-radius:6px;padding:10px 14px;margin:10px 0;}
+.verdict.ok{border-color:#1a7f37;background:#f0f9f0;}
+.verdict.warn{border-color:#b9770e;background:#fff8e6;}
+.verdict.fail{border-color:#c0392b;background:#fdf0f0;}
+.mono{font-family:ui-monospace,Consolas,monospace;}
+</style>
+</head>
+<body>
+
+<h1>抽样核验 trace：policy 修复 + thinking/compaction 配置是否真生效</h1>
+<p>run_tag=<code>doubao10x500</code> · 生成时间 2026-12-11 · 只读抽样核验（未打断 predict）<br>
+机器证据：<code>run/harness/trace_verify_policy_think_compaction_10x500.json</code>（本报告所有数字追到该 JSON + 下方 trace 文件路径）</p>
+
+<h2>结论速览</h2>
+<table>
+<tr><th>核验项</th><th>结论</th><th>一句话</th></tr>
+<tr><td>A. policy 修复（arm4-7 开 / arm0-3·8 关）</td><td class="ok">OK</td><td>trace+audit+session 元数据三重证据，policy 确已加载并强制，无裸 shell、无越权工具</td></tr>
+<tr><td>B. thinking low/medium</td><td class="ok">OK</td><td>low 臂 reasoning 时长/文本长度与 medium 臂成清晰双峰，配置真实生效</td></tr>
+<tr><td>C. compaction basic/agentic</td><td class="warn">配置已传，但无观测效应</td><td>子 agent 数不随 basic/agentic 变化；compaction=上下文压缩策略，从未触发</td></tr>
+</table>
+
+<h2>A. policy 修复核验 —— OK</h2>
+
+<div class="verdict ok"><b>结论：OK</b>。arm4-7（zhulong-policy）policy 引擎真实加载并强制；arm8（cline-patched）与 arm0-3（zhulong）均无 policy。三组证据互证，无「env 存在但未生效」的假象。</div>
+
+<h3>A1. arm4-7（policy 臂）—— policy 确已生效</h3>
+<p><b>证据 1 · trace 工具名（唯一事实源）</b>：4 臂 trace 里模型调用的 shell 工具全是 <code>run_approved_command</code>，<b>零</b>裸 <code>run_commands</code>：</p>
+<table>
+<tr><th>臂</th><th>run_approved_command</th><th>run_commands(裸)</th><th>run_command(裸)</th><th>list_allowed_files</th><th>其它工具</th></tr>
+<tr><td>arm4</td><td class="ok">632</td><td>0</td><td>0</td><td>74</td><td>search_codebase/read_files/editor</td></tr>
+<tr><td>arm5</td><td class="ok">683</td><td>0</td><td>0</td><td>88</td><td>同上</td></tr>
+<tr><td>arm6</td><td class="ok">575</td><td>0</td><td>0</td><td>58</td><td>同上</td></tr>
+<tr><td>arm7</td><td class="ok">721</td><td>0</td><td>0</td><td>94</td><td>同上</td></tr>
+</table>
+<div class="evidence">示例 trace（arm4 astropy-13033）：/nas_inference/app.e0031982/harness_traces/cline_data_ablate_4_doubao10x500/zhulong-policy__astropy__astropy-13033/sessions/1796958437328_fvs8n/1796958437328_fvs8n.messages.json → content[].type="tool_use" name="run_approved_command"（2 次），全文件无 "run_commands"</div>
+
+<p><b>证据 2 · policy_audit.ndjson</b>（/tmp/zhulong_policy_*/policy_audit.ndjson，按 agent-policy.json 里 ablate_&lt;id&gt;_doubao10x500 归属）：</p>
+<table>
+<tr><th>臂</th><th>plugin.ready</th><th>run_approved_command.allow</th><th>run_approved_command.deny</th><th>spawn_agent.deny</th></tr>
+<tr><td>arm4</td><td>361</td><td>412</td><td>337</td><td>1</td></tr>
+<tr><td>arm5</td><td>295</td><td>430</td><td>346</td><td>0</td></tr>
+<tr><td>arm6</td><td>340</td><td>365</td><td>330</td><td>0</td></tr>
+<tr><td>arm7</td><td>319</td><td>450</td><td>371</td><td>0</td></tr>
+</table>
+<p><code>plugin.ready</code> 次数 ≥ 已完成 case 数（arm4-7 done≈300/262/282/284），证明每个 case 都加载了 policy；<code>run_approved_command.deny &gt; 0</code> 证明 policy 真的在拦（如 <code>filePath must end with one of: .sh</code>、<code>filePath is not a regular file</code>）。</p>
+<div class="evidence">deny 样本（arm4 /tmp/zhulong_policy_2143464/policy_audit.ndjson）：
+{"decision":"deny","action":"tool.before","reason":"filePath is not a regular file: -m pylint test_verbose.py -v","toolName":"run_approved_command",...}</div>
+
+<p><b>证据 3 · 非白名单工具被显式 deny（负例，证明 policy 不是"永真"）</b>：arm4 有 1 条 <code>spawn_agent</code> 被 deny：</p>
+<div class="evidence">{"decision":"deny","action":"tool.before","reason":"Tool spawn_agent is not in policy.allowedTools and matches no policy.allowedToolPrefixes","toolName":"spawn_agent",...}  ← 政策引擎对不在白名单的工具直接拒绝</div>
+
+<p><b>证据 4 · session 元数据</b>：arm4 session .json 的 metadata.pluginRuntimeStatuses 含 <code>agent-policy-engine</code>，<code>state="enforcing"</code>、<code>summary="Policy and audit enforcement are active"</code>。</p>
+<div class="evidence">arm4 session：.../astropy-13033/sessions/1796958437328_fvs8n/1796958437328_fvs8n.json → metadata.pluginRuntimeStatuses[0].state = "enforcing"</div>
+
+<h3>A2. arm8（cline-patched）—— 应无 policy，确认无</h3>
+<p><b>证据 1 · trace 用原生工具</b>：arm8 全臂工具 = <code>run_commands</code>(1796) + <code>read_files</code> + <code>editor</code> + <code>submit_and_exit</code>，<b>零</b> <code>run_approved_command</code>。</p>
+<p><b>证据 2 · 无 policy audit</b>：/tmp/cline_policy_*/ 中引用 <code>doubao10x500</code> 的 <code>policy_audit.ndjson</code> 数 = <b>0</b>（393 个带 audit 的目录全部是历史 run1/run2 残留，其 audit 内容中 <code>doubao10x500</code> 引用数全为 0）。当前 10×500 的 cline_policy 目录只写 <code>agent-policy.json</code> 模板、<b>不写</b> policy_audit.ndjson —— 说明 <code>CLINE_REQUIRED_PLUGINS</code>/<code>CLINE_AGENT_POLICY_PATH</code> 已被显式 None pop，plugin 从未加载。</p>
+
+<h3>A3. arm0-3（zhulong）—— 应无 policy，确认无</h3>
+<p>arm0-3 工具 = 原生 <code>run_commands</code> + <code>spawn_agent</code> + <code>editor</code> 等；/tmp 下 <b>零</b> audit 文件引用 <code>ablate_0/1/2/3_doubao10x500</code>。session 元数据 <code>metadata</code> 为空（无 pluginRuntimeStatuses）。</p>
+
+<div class="verdict warn"><b>一处口径澄清（避免误判为 FAIL）</b>：任务书 A.1 说 policy 臂 audit 应有「<code>run_commands</code> 的 deny 记录」。实测 zhulong-policy 臂 audit 里<b>没有</b> run_commands.deny——因为 policy 引擎的机制是：① 系统提示直接引导模型用 <code>run_approved_command</code>；② 源码 <code>RAW_SHELL_TOOLS={bash,execute_command,run_commands}</code> 在 PreToolUse 里对裸 shell 直接 <code>deny</code>（"Raw shell tool run_commands is disabled; use run_approved_command"），但模型从不尝试裸 run_commands，故无该 deny 记录。等价证据 = <code>run_approved_command.deny &gt; 0</code> + <code>spawn_agent.deny</code>（非白名单工具被拦）。<b>这是正确行为，非 bug</b>。<br>
+源码位置：/nas_train/app.e0031982/harness/eda_platform/sdk/examples/plugins/agent-policy-engine/index.ts:112（RAW_SHELL_TOOLS）、:1414-1419（raw shell deny）。<br>
+另：MEMORY wake1337 曾写「zhulong 无 run_commands 工具」<b>不准确</b>——zhulong 的裸 shell 工具名就是 <code>run_commands</code>（复数，input.commmands 数组），与 cline 同名；trace 里少量 <code>run_command</code>(单数) 是模型幻觉调用不存在的工具、被 harness 拒绝（见下）。</div>
+<div class="evidence">run_command(单数) 幻觉被拒样本（arm0 pylint-4551）：.../sessions/1796958555522_nzvp6/1796958555522_nzvp6.messages.json → tool_result.content="Tool call run_command was rejected before execution: Model tried to call unavailable tool 'run_command'. Available tools: read_files, search_codebase, editor, ask_question, spawn_agent, team_spawn_teammate, ..."</div>
+
+<h2>B. thinking low/medium 核验 —— OK</h2>
+<div class="verdict ok"><b>结论：OK</b>。low 臂（arm0/2/4/6）与 medium 臂（arm1/3/5/7）在服务端 reasoning 时长和 thinking 文本长度上成<b>清晰双峰</b>，配置真实生效。</div>
+<table>
+<tr><th>臂</th><th>thinking 配置</th><th>reasoning 平均时长(ms)</th><th>thinking 文本平均长度(字符)</th></tr>
+<tr><td>arm0</td><td>low</td><td>1897</td><td>777</td></tr>
+<tr><td>arm1</td><td>medium</td><td class="ok">3353</td><td class="ok">1105</td></tr>
+<tr><td>arm2</td><td>low</td><td>1865</td><td>750</td></tr>
+<tr><td>arm3</td><td>medium</td><td class="ok">2785</td><td class="ok">986</td></tr>
+<tr><td>arm4</td><td>low</td><td>1737</td><td>678</td></tr>
+<tr><td>arm5</td><td>medium</td><td class="ok">2486</td><td class="ok">849</td></tr>
+<tr><td>arm6</td><td>low</td><td>1731</td><td>682</td></tr>
+<tr><td>arm7</td><td>medium</td><td class="ok">2441</td><td class="ok">847</td></tr>
+</table>
+<p>所有 low 臂 reasoning 时长 1731–1897ms、thinking 长度 678–777 字符；所有 medium 臂 2441–3353ms、847–1105 字符。<b>两档无重叠</b>。字段来自 trace 的 assistant 消息 <code>metrics.reasoningDurationMs</code>（服务端上报）与 <code>content[].type="thinking"</code> 文本长度。<br>
+进程命令行亦确认：arm0/2/4/6 传 <code>--thinking low</code>、arm1/3/5/7 传 <code>--thinking medium</code>（与 launch 脚本配置逐臂一致）。</p>
+
+<h2>C. compaction basic/agentic 核验 —— 配置已传，但无观测效应</h2>
+<div class="verdict warn"><b>结论：配置已正确传入，但「basic/agentic」两档在 trace 里<b>没有任何可观测差异</b>——按任务书给的判据（agentic 臂子 agent 文件数 &gt; basic 臂），判据不成立。根因不是脚本 bug，而是「compaction」的语义与判据不匹配 + 该维度从未被触发。</b></div>
+
+<h3>C1. 子 agent 文件数（任务书判据）</h3>
+<table>
+<tr><th>compaction=basic</th><th>子 agent 文件数</th><th>compaction=agentic</th><th>子 agent 文件数</th></tr>
+<tr><td>arm0</td><td>895</td><td>arm2</td><td>935</td></tr>
+<tr><td>arm1</td><td>902</td><td>arm3</td><td>798</td></tr>
+<tr><td>arm4 (policy)</td><td>0</td><td>arm6 (policy)</td><td>0</td></tr>
+<tr><td>arm5 (policy)</td><td>0</td><td>arm7 (policy)</td><td>0</td></tr>
+</table>
+<p>非 policy 臂里 basic={895,902}、agentic={935,798}，<b>无方向性差异</b>（arm1 basic 反而 &gt; arm3 agentic）。policy 臂全是 0（policy 白名单不含 <code>spawn_agent</code>，被 deny）。</p>
+
+<h3>C2. 根因（两级）</h3>
+<ol>
+<li><b>语义错配</b>：本 harness 的 <code>--compaction basic|agentic</code> 是<b>上下文压缩策略</b>（basic=截断 truncation，agentic=LLM 摘要总结），<b>不是</b>「spawn 子 agent」。子 agent 由独立开关 <code>enableSpawnAgent</code>/<code>enableAgentTeams</code> 控制（源码 <code>main.ts</code>：<code>enableSpawnAgent: !isYoloMode</code>，恒为 true，与 compaction 无关）。所以「agentic 臂应有更多子 agent」这一判据本身测错了对象。</li>
+<li><b>从未触发</b>：compaction 触发条件是上下文达到 <code>maxInputTokens × 0.9</code>（源码 compaction.ts 的 DEFAULT_THRESHOLD_RATIO=0.9）。实测各臂单轮最大 inputTokens 约 51k–94k，远低于窗口 90%，<b>9 臂 trace 里 compaction 事件数 = 0</b>（无 compact/summary 内容块）。</li>
+</ol>
+<div class="evidence">源码：/nas_train/app.e0031982/harness/eda_platform/apps/cli/src/utils/compaction-mode.ts:35-40（basic→Truncation / agentic→LLM）；.../apps/cli/src/main.ts:1052-1054（enableSpawnAgent 与 compaction 无关）；.../sdk/packages/core/src/extensions/context/compaction-shared.ts:13（DEFAULT_THRESHOLD_RATIO=0.9）。agentic 摘要走直接 LLM 调用，非子 agent（agentic-compaction.ts generateSummary）。</div>
+<div class="evidence">实测单轮最大 inputTokens：arm0=75531(sphinx-7757)、arm1=94927(sympy-13757)、arm2=57293、arm3=51377 —— 均 &lt;&lt; 0.9×window，故 compaction 永不触发。</div>
+
+<h3>C3. 处置建议（如实，不粉饰）</h3>
+<ul>
+<li>「compaction basic/agentic」作为消融维度，在 SWE-bench Verified 500 上<b>实际产生不了可观测的处理差异</b>——不是配置没传（命令行已逐臂确认 <code>--compaction basic/agentic</code> 正确），而是该维度（上下文压缩）在这些短题上从不触发、且与子 agent 无关。</li>
+<li>若论文/报告要把 arm0/1/4/5 vs arm2/3/6/7 当作「compaction 效应」分析，<b>需改为</b>：要么 (a) 明确标注该维度实测无效应（compaction 未触发），不作为有效自变量下结论；要么 (b) 重新定义该维度的判据（如改成「enableSpawnAgent 开/关」才是真正影响子 agent 的变量）。</li>
+<li>无需重跑（非 bug）；但<b>建议</b>后续消融把「compaction」换成真正能产生差异的变量，或在报告里把这两组归并为「无差异对照」。</li>
+</ul>
+
+<h2>D. 复核命令（同事可当场复现）</h2>
+<div class="evidence"># 1. policy 臂无裸 run_commands（应 0）
+grep -rlo '"name": "run_commands"' /nas_inference/app.e0031982/harness_traces/cline_data_ablate_4_doubao10x500/ | wc -l
+# 2. policy 臂 audit 有 run_approved_command 的 deny（应 &gt;0）
+grep -h '"toolName":"run_approved_command"' /tmp/zhulong_policy_*/policy_audit.ndjson | grep -c '"decision":"deny"'
+# 3. arm8 无 policy audit（应 0）
+grep -rl "doubao10x500" /tmp/cline_policy_*/policy_audit.ndjson 2>/dev/null | wc -l
+# 4. thinking low/medium 双峰（low≈1700-1900ms, medium≈2400-3400ms）见 trace_verify json</div>
+
+</body>
+</html>
