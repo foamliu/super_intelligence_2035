@@ -65,10 +65,10 @@ footer { text-align: center; color: #57606a; font-size: 13px; margin-top: 32px; 
 <div class="wrap">
 
 <header class="hero">
-  <div class="badge">v1 · 2026-12-20 · 现状 / 思路 / 问题 / 展望</div>
+  <div class="badge">v1.1 · 2026-12-20 · 现状 / 思路 / 问题 / 展望</div>
   <h1>Baize（SLM）研究现状、研究思路、问题与展望</h1>
-  <p>把 pretrain / posttrain / data / vision / harness 五条线统一成一个 SLM 主线：一个 2B 混合 SSM 基座，如何被造出来、被后训练、被评测、被分析。</p>
-  <div class="sub">参考《ZhuLong v7：独立价值评估的研究设计与实验规范》——其中 <strong>SLM</strong> 被定义为「直读结构化数据、可独立测量/训练的价值评估器」。本文件站在 Baize 这条线回答：这个 SLM 现在做到哪了。数据截至 2026-12-20 10:30。</div>
+  <p>把 pretrain / posttrain / data / vision / harness 五条线统一成一个 SLM 主线：一个 2B 混合 SSM 基座，如何被造出来、被后训练、被评测、被分析——以及它与 ZhuLong「独立价值评估器」命题之间还差什么。</p>
+  <div class="sub">参考《ZhuLong v7：独立价值评估的研究设计与实验规范》——其中 <strong>SLM</strong> 被定义为「直读结构化数据、可独立测量/训练的价值评估器」。v1.1 增补 §6「Valuation 研究主线」并修正定位与先决条件表述。数据截至 2026-12-20 10:30。</div>
 </header>
 
 <!-- ============ 0 ============ -->
@@ -80,7 +80,8 @@ footer { text-align: center; color: #57606a; font-size: 13px; margin-top: 32px; 
     目标是做 EDA Agent 里的「SLM」——由 posttrain 线用「真实数据 SFT 是唯一正杠杆」的经验调出来，
     由 vision 线补上「看图读波形」的多模态能力，由 harness 线在 6×500 SWE-bench 上横评，
     由 data 线管数据与模型体检。
-    <span class="small">一句话：Baize = 自研 2B 基座 + 后训练配方 + 多模态 + 评测 harness + 数据/体检，五条线并发推进。</span>
+    <span class="small">一句话：Baize = 自研 2B 基座 + 后训练配方 + 多模态 + 评测 harness + 数据/体检，五条线并发推进。
+    ⚠️ 但 Baize 现在还不是 Valuation SLM（见 §1）；它与 ZhuLong 命题之间缺的是一条横向的 Valuation 研究主线（见 §6）。</span>
   </div>
 
   <table>
@@ -124,7 +125,20 @@ footer { text-align: center; color: #57606a; font-size: 13px; margin-top: 32px; 
 <section>
   <h2>1. Baize 是谁：它在 ZhuLong 体系里的位置</h2>
 
-  <p>ZhuLong v7 把「SLM」定位成<strong>独立价值评估器</strong>：它直读结构化工程状态（WNS、面积、时序路径、DRC 报告），不必每次重新执行完整的通用语言推理。Baize 就是这条主张的<strong>载体</strong>——一个 2B 级的、可控的、能自己训的 SLM。</p>
+  <p>ZhuLong v7 把「SLM」定位成<strong>独立价值评估器</strong>：它直读结构化工程状态（WNS、面积、时序路径、DRC 报告），不必每次重新执行完整的通用语言推理。Baize 是这条主张的<strong>预期载体</strong>——一个 2B 级的、可控的、能自己训的 SLM。</p>
+
+  <div class="callout warn">
+    <p><strong>定位要克制：Baize 现在还不是 Valuation SLM。</strong>现有证据分三层，只有前两层已建立：</p>
+    <table>
+      <thead><tr><th>层次</th><th>当前证据</th><th>能支持的结论</th></tr></thead>
+      <tbody>
+        <tr><td>模型基础能力</td><td>pretrain、SFT、L2、SWE-bench</td><td>Baize 是否具备基本的语言、代码、推理能力</td></tr>
+        <tr><td>训练与架构</td><td>ckpt 分析、WeightWatcher、modeldelta</td><td>Baize 是否可训练、权重是否变化、架构表现如何</td></tr>
+        <tr><td><strong>价值评估能力</strong></td><td><strong>尚无</strong>（无专门任务 / 数据 / 评测）</td><td><strong>暂时不能判断</strong></td></tr>
+      </tbody>
+    </table>
+    <p>⚠️ 别把前两层的结果读成第三层：27.5% 的 L2 ≠ 价值评估能力 27.5%；SFT 的 +3–4pp ≠ 价值判断提升；权重变化大 ≠ 产生新认知能力；波形理解 ≠ 能评价行动价值。</p>
+  </div>
 
   <div class="callout purple">
     <p><strong>SLM 的正确位置（《SLM in EDA Agent Collaboration》结论）：</strong></p>
@@ -311,7 +325,7 @@ footer { text-align: center; color: #57606a; font-size: 13px; margin-top: 32px; 
 <section>
   <h2>4. 问题：Baize 目前最卡的地方</h2>
 
-  <h3>4.1 能力差距：离目标线还差 30+ 个百分点</h3>
+  <h3>4.1 通用能力差距：离目标线还差 30+ 个百分点 <span class="tag warn">注意：这不是 valuation 准入线</span></h3>
   <table>
     <thead><tr><th>对象</th><th>l2_avg</th><th>差距</th></tr></thead>
     <tbody>
@@ -320,7 +334,7 @@ footer { text-align: center; color: #57606a; font-size: 13px; margin-top: 32px; 
       <tr><td>DS-V4.1 1-bit（参照，大模型）</td><td>61.2</td><td>−33.7</td></tr>
     </tbody>
   </table>
-  <p>这是<strong>最硬的天花板</strong>：后训练能把 base 23.5 抬到 27.5，但离 58.5 还有 31pp。是不是「2B 就是这个量级」、还是「pretrain 数据/预算不够」、还是「评测口径不同」——目前还没定论。</p>
+  <p><strong>这是「通用能力」的天花板，不等于「Valuation 能力」的天花板。</strong>后训练把 base 23.5 抬到 27.5，但离 58.5 还差 31pp。58.5 是通用能力目标线（MiniCPM5-2B），<strong>不是 valuation 准入线</strong>——一个模型完全可能通用 benchmark 中等、却在特定工程评价任务上很强；反过来通用分到 58.5 也不保证能判断行动价值。</p>
 
   <h3>4.2 架构债：混合 SSM 让整个「可解释性工具箱」失效</h3>
   <ul>
@@ -408,17 +422,114 @@ footer { text-align: center; color: #57606a; font-size: 13px; margin-top: 32px; 
         <td>（运维）</td>
         <td>机器层操作，agent 无法自愈</td>
       </tr>
+      <tr>
+        <td>9</td>
+        <td><strong>启动 Valuation 研究主线</strong>（任务定义 / 第一批几十个决策案例 / 三级证据分层）— 见 §6，与上面各项<strong>并行</strong></td>
+        <td>横跨五条线</td>
+        <td>不等 700k 预训练；先用替身模型做方法验证，Baize ckpt 做主结果验证</td>
+      </tr>
     </tbody>
   </table>
 
   <div class="callout ok">
-    <p><strong>长期的一条线（回到 ZhuLong v7）</strong>：Baize 作为「SLM = 独立价值评估器」的载体，要回答的是 v7 的 H1（已知目标下的价值评估是否相对通用语言推理有增量贡献）。在 Baize 真正能作为 valuation 模块跑起来之前，<strong>先解决 4.1 的能力差距</strong>（27.5 → 58.5）和 <strong>4.2 的架构债</strong>（mamba2 的可解释性工具链）。</p>
+    <p><strong>长期的一条线（回到 ZhuLong v7）</strong>：Baize 作为「SLM = 独立价值评估器」的预期载体，最终要回答的是 v7 的 H1（已知目标下的价值评估是否相对通用语言推理有增量贡献）。</p>
+    <p><strong>但不要把它写成先决条件</strong>：「先解决 4.1 通用能力差距 27.5→58.5、再谈 valuation」这个顺序不成立——58.5 是通用能力目标线、不是 valuation 准入线；「先修 4.2 架构债（可解释性工具链）、再谈 valuation」也不成立——机制解释不是能力测量/训练的前置。Valuation 的任务定义、数据与评测应与 Pretrain / Posttrain <strong>并行启动</strong>。</p>
+  </div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section>
+  <h2>6. Valuation 研究主线：贯穿五条线的横向约束</h2>
+
+  <div class="claim">
+    Baize 当前最缺的不是「第六条工程线」，而是一条<strong>横向的研究主线</strong>——
+    它不新增组织/Agent，只是给已有五条线规定一个共同的研究目标。
+    <span class="small">工程线的产出 = 模型 / 数据 / 训练配方 / 评测工具；研究主线的产出 = 关于 Valuation 能力的证据。</span>
+  </div>
+
+  <h3>6.1 它给五条线各提一个要求</h3>
+  <table>
+    <thead><tr><th>现有工作线</th><th>Valuation 对它提出的要求</th></tr></thead>
+    <tbody>
+      <tr><td>Pretrain</td><td>提供基础模型能力，<strong>不以通用 benchmark 分数代替 Valuation 能力</strong></td></tr>
+      <tr><td>Posttrain</td><td>增加 Valuation 专项训练任务，验证 SFT/RL 是否改善价值判断</td></tr>
+      <tr><td>Data</td><td>建立工程状态 / 候选行动 / 目标 / 约束 / 结果 / 专家判断的数据体系</td></tr>
+      <tr><td>Vision</td><td>研究波形、版图等多模态信息是否能改善行动价值判断</td></tr>
+      <tr><td>Harness</td><td>建立 Valuation 专项 Benchmark、对照实验和独立评测</td></tr>
+    </tbody>
+  </table>
+  <p>⚠️ 五条线都在进步，<strong>不等于</strong>在向同一个研究目标收敛：通用能力（GSM8K/HumanEval/MMLU）更强，与 Valuation 能力之间没有必然的单调关系。</p>
+
+  <h3>6.2 三级证据分层（防证据层级混淆）</h3>
+  <table>
+    <thead><tr><th>层级</th><th>实验对象</th><th>能支持的结论</th></tr></thead>
+    <tbody>
+      <tr><td><strong>方法验证</strong></td><td>MiniCPM、现有模型、小型 SLM</td><td>任务定义、标签、指标、实验流程是否成立</td></tr>
+      <tr><td><strong>可行性验证</strong></td><td>当前 Baize checkpoint</td><td>Baize 是否已显现可测量的 Valuation 信号</td></tr>
+      <tr><td><strong>主结果验证</strong></td><td>达到预注册条件的 Baize checkpoint</td><td>Baize 是否具有所检验的 Valuation 能力及增量贡献</td></tr>
+    </tbody>
+  </table>
+  <div class="callout danger">
+    <p><strong>纪律线：方法有效 ≠ 模型有效；模型有效 ≠ 理论命题成立。</strong>
+    替身模型实验属于方法学探索，<strong>不纳入 Baize 主结果统计</strong>，不用于支持或否定 Baize 的 Valuation 能力（同 posttrain 线「MiniCPM5-2B 替身可探方法、不能当主结果」）。</p>
+  </div>
+
+  <h3>6.3 最实的瓶颈：Valuation 数据从哪来</h3>
+  <p><strong>EDA-Flow-Bench 是任务执行数据（会不会做），Valuation Benchmark 是行动决策数据（该不该做）。</strong>两者结构不同，不能直接复用：</p>
+  <table>
+    <thead><tr><th>数据集</th><th>输入</th><th>要回答的问题</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>EDA-Flow-Bench（任务执行）</td>
+        <td>设计文件、脚本、波形、工程要求</td>
+        <td>某个任务是否完成 / 结果是否正确</td>
+      </tr>
+      <tr>
+        <td><strong>Valuation Benchmark（行动决策）</strong></td>
+        <td>工程状态、目标、约束、预算、历史 → 候选行动 A/B/C</td>
+        <td>哪个行动值得执行？为什么？<strong>预算变少 / 目标换向 / 信息不足时，排序是否改变？</strong></td>
+      </tr>
+    </tbody>
+  </table>
+  <table>
+    <thead><tr><th>数据来源</th><th>主要支持</th><th>不足</th></tr></thead>
+    <tbody>
+      <tr><td>A · 真实 EDA Trace</td><td>真实工程行为与结果</td><td>反事实缺失</td></tr>
+      <tr><td>B · 受控实验 Trace</td><td>可比行动的因果差异（最适 H1 起步）</td><td>运行成本高、场景有限</td></tr>
+      <tr><td>C · 专家决策案例</td><td>隐含偏好与经验判断</td><td>主观性、专家分歧</td></tr>
+    </tbody>
+  </table>
+  <div class="callout warn">
+    <p><strong>纪律线：结果 ≠ 价值。</strong>真实 Trace 里某个行动最终成功，不代表当时选它就是最优决策；失败也不代表当时选它错误——行动价值要结合<strong>当时可用的信息、目标和约束</strong>评价。三种来源不能混成一个标签池；也不要只保存人为排序标签，要保存原始状态/行动/结果/证据类型/专家判断/仲裁规则（未来才能重审标签）。</p>
+  </div>
+
+  <h3>6.4 第一版 Benchmark：小，但要有区分度</h3>
+  <p>不要一上来就建大 EDA 决策数据集。第一版只做 <strong>H1（已知目标）</strong>，3 个易产生明确对照的场景：</p>
+  <table>
+    <thead><tr><th>场景</th><th>决策问题</th><th>主要考察</th></tr></thead>
+    <tbody>
+      <tr><td>PPA Trade-off</td><td>时序改善与面积增长如何权衡？</td><td>多目标价值判断</td></tr>
+      <tr><td>ECO 选择</td><td>哪个修改方案更值得执行？</td><td>候选行动排序</td></tr>
+      <tr><td><strong>Stop / Continue</strong></td><td>继续优化，还是停止？</td><td>机会成本与停止价值</td></tr>
+    </tbody>
+  </table>
+  <p>每道题至少要有：明确工程状态 · 目标与硬约束 · 两个以上候选行动 · 可比结果/评价证据 · 资源预算与评价窗口 · 能区分「结果预测」与「行动价值」的评价协议。</p>
+  <div class="callout">
+    <p><strong>规模纪律</strong>：先做<strong>几十个高质量案例</strong>（定位 = 方法验证层，验证任务定义与标签质量），<strong>不下统计结论</strong>；正式结论必须在「配对检验 + 预注册 ε」（见 ZhuLong v7）的许可下由 Baize 自身 ckpt 产生。</p>
+  </div>
+
+  <h3>6.5 更长期：最缺的可能是「持续生产 Valuation 证据的实验系统」</h3>
+  <div class="callout purple">
+    <p>如果每个 EDA 决策案例都能记录：<br>
+    <code>State → Candidate Actions → Predicted Outcomes → Actual Outcomes → Value Evidence</code><br>
+    那么这个系统既给 Baize 供训练数据，也持续积累 ZhuLong 所需的独立评价证据。这条基础设施目前<strong>没有 owner</strong>——它横跨 data（数据结构）/ posttrain（训练）/ harness（评测）/ vision（多模态），是比「要不要加第六条线」更该先明确的一件事。</p>
   </div>
 </section>
 
 <footer>
-  Baize（SLM）研究现状、研究思路、问题与展望 · v1 · 2026-12-20 · 数据来自各线 MEMORY（pretrain/posttrain/data/vision/harness）<br>
-  参考：doc/idea/zhulong-valuation-research-design-v7.html · SLM-in-EDA-Agent-Collaboration.md
+  Baize（SLM）研究现状、研究思路、问题与展望 · v1.1 · 2026-12-20 · 数据来自各线 MEMORY（pretrain/posttrain/data/vision/harness）<br>
+  参考：doc/idea/zhulong-valuation-research-design-v7.html · SLM-in-EDA-Agent-Collaboration.md<br>
+  v1.1 融入了对 v1 的评审意见（定位克制 / Valuation 横向主线 / 三级证据分层 / Valuation 数据来源）
 </footer>
 
 </div>
