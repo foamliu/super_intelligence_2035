@@ -73,7 +73,8 @@
   },
   "sft_dolly_metamath_final": {
     "gsm8k": 0.15,
-    "math": 0.04
+    "math": 0.04,
+    "humaneval": 0.27
   },
   "sft_magicoder_final": {
     "bbh": 0.54,
