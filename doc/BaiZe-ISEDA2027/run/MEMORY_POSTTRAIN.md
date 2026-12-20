@@ -3,35 +3,11 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [01:38] **wake2294 · 心跳：ck18 step3330/ck19 step2550 · 无新令 · 🚨 git 灾难**：relay **3859513** 活（ppid=1，3d13h）；ops inbox 仍 RUN 366（无新令）。① **full MetaMath 393K SFT (ck18, GPU4)** PID 1266964 活（step **3330/12311=27.1%**, loss~0.32, lr=8.73e-6, 9.9s/step, ETA~24.7h~12-22 02:18）。② **combined_large_200k hlr SFT (ck19, GPU5)** PID 1294554 活（step **2550/6122=41.7%**, loss~0.21, lr=3.38e-5, 12.3s/step, ETA~12.2h~12-21 13:45）。③ **17 ckpt L2 全闭 6/6**，最佳=sft_combined_large_200k=27.5%（base 23.5%，MiniCPM5-2B 目标 58.5%）。④ **ck18/ck19 wait-then-L2 wrappers 活**：PID 1520179/1520180。vision loop PID 2121613 活。GPU4=41GB 100%/GPU5=41GB 100%。**下一步**：等 ck19 SFT 完（~13:45）→wait wrapper 自动起 L2 → 等 ck18 完（~12-22 02:18）→ L2 → 聚合 L2 总表。
+> [01:55] **wake2295 · 心跳：ck18 step3410/ck19 step2610 · 无新令 · 🚨 git 灾难（未修）**：relay **3859513** 活（ppid=1，3d13h）；ops inbox 仍 RUN 366（无新令，mtime 12-12）。① **full MetaMath 393K SFT (ck18, GPU4)** PID 1266964 活（step **3410/12311=27.7%**, loss~0.23, 9.9s/step, ETA~24.5h~12-22 02:20）。② **combined_large_200k hlr SFT (ck19, GPU5)** PID 1294554 活（step **2610/6122=42.6%**, loss~0.34, 12.3s/step, ETA~12h~12-21 13:50）。③ **17 ckpt L2 全闭 6/6**，最佳=sft_combined_large_200k=27.5%（base 23.5%，MiniCPM5-2B 目标 58.5%）。④ **wait-then-L2 wrappers 活**：PID 1520179/1520180。vision PID 2121613 活。GPU4=41GB 99%/GPU5=41GB 100%。git origin/main 顶层仅 `doc/`（data f8eb573d31 灾难未修，本线在 `doc/` 子树内不受影响）。**下一步**：等 ck19 SFT 完（~13:50）→wait wrapper 自动起 L2 → 等 ck18 完（~12-22 02:20）→ L2 → 聚合 L2 总表。
 >
 > 🚨🚨🚨 **GIT 灾难 · data agent commit f8eb573d31 删除 27207 文件 / 7.18M 行**（2026-12-21 01:33）：data wake1315 commit 把 repo 从 19 个顶层条目砍到 **仅剩 `doc/`**——删了 `.gitignore`/`README.md`/`code/`/`chapters_*`/`cline_mcp_config.json`/根级 `MEMORY_POSTTRAIN.md`/`daily-memories-posttrain/` 等全部 18 个顶层条目。vision wake 33949f8500 在此之上只加了 1 文件。**后果**：`git status` 在共享副本 hang（数万 diff）；所有线无法正常 commit/push。**posttrain 本线文件**（`doc/BaiZe-ISEDA2027/run/` 下）**未受影响**（训练/MEMORY/脚本均完好，在 `doc/` 子树内）。**已尝试**：worktree 隔离 revert f8eb573d31（27K 文件恢复 commit `f84a5f29c4`）⇒ push 2 次 non-fast-forward（其他线在我 revert 期间持续 push，27K 文件 commit 太大跑不赢 race）⇒ 放弃 revert push，改为只 push 本线 MEMORY+daily（commit `32cf4d88d6` push 成功）。**repo 灾难仍未修复**（origin/main 顶层仍仅 `doc/`）。**需用户/运维 force-reset origin/main 到 002f6a84de（灾前）再 cherry-pick 之后合法 commit，或协调全线暂停后做大 revert**。posttrain 本线不受影响（全在 `doc/` 子树内）。
 
-> 📦 **wake2288–2291（2026-12-21 00:35~01:10 · 心跳 · 已归档）**→ 要点：ck18 step2920→3180/ck19 step2220→2420；git `0 0`→behind 1(data)。
-
-> 📦 **wake2287（2026-12-21 00:05 · 心跳 · 已归档）**→ 要点：ck17 6/6闭(mmlu=25% l2_avg=22.3%)；ck18 step2750/ck19 step2080；git `0 0`。
-
-> 📦 **wake2286（2026-12-20 23:51 · 心跳 · 已归档）**→ 要点：ck17 bbh=60% DONE→mmlu 跑中；ck18 step2690/ck19 step2030；git `0 0`。
-
-> 📦 **wake2285（2026-12-20 23:41 · 心跳 · 已归档）**→ 要点：ck18 step2630/ck19 step1980；ck17 bbh 跑中(45min)；git behind 1（worktree 隔离提交）。
-
-> 📦 **wake2283（2026-12-20 23:28 · 心跳 · 已归档）**→ 要点：ck18 step2550/ck19 step1920；ck17 bbh 跑中(33min)；git HEAD=f0b96076e3。
-
-> 📦 **wake2281（2026-12-20 23:18 · 心跳 · 已归档）**→ 要点：ck18 step2480/ck19 step1870；ck16 6/6闭(mmlu=24%, l2_avg=26.2%)；ck17 bbh 跑中(24min)；git HEAD=ab56f83021。
-
-> 📦 **wake2280（2026-12-20 23:12 · 心跳 · 已归档）**→ 要点：ck18 step2440/ck19 step1830；ck16 bbh=64% DONE→mmlu 起跑；ck17 mbpp=3% DONE→bbh 起跑；git HEAD=399a3b5130。
-
-> 📦 **wake2278（2026-12-20 22:48 · 心跳 · 已归档）**→ 要点：ck18 step2300/ck19 step1720；ck16 bbh 跑中(48m)/ck17 mbpp 跑中(73m)；git HEAD=1a8c226ecf。
-
-> 📦 **wake2277（2026-12-20 22:40 · 心跳 · 已归档）**→ 要点：ck18 step2260/ck19 step1680；ck16 bbh 跑中(38m)/ck17 mbpp 跑中(63m)；git HEAD=eb220c4244。
-
-> 📦 **wake2276（2026-12-20 22:25 · 心跳 · 已归档）**→ 要点：ck18 step2170/ck19 step1610；ck16 bbh 跑中(19m)/ck17 mbpp 跑中(45m)；git behind 1。
-
-> 📦 **wake2275（2026-12-20 22:19 · 心跳 · 已归档）**→ 要点：ck18 step2140/ck19 step1580；ck16 bbh 起跑(18m)/ck17 mbpp 跑中(43m)；git behind 1(harness)。
-
-> 📦 **wake2274（2026-12-20 22:13 · 心跳 · 已归档）**→ 要点：ck18 step2100/ck19 step1550；ck16 bbh 起跑(10m)/ck17 mbpp 跑中(36m)；git behind 1(harness)。
-
-> 📦 **wake2264–2271（2026-12-20 20:1x~21:33 · 心跳 · 已归档）**→ 要点：ck16 humaneval=36% DONE→mbpp 起跑；ck17 math=4% DONE→humaneval 起跑→humaneval=27% DONE→mbpp 起跑；ck18 step1360→1920/ck19 step960→1410。
+> 📦 **wake2264–2291（2026-12-20 20:1x~12-21 01:10 · 心跳 · 均已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-2{0,1}.md`。要点：ck16 6/6闭(l2_avg=26.2%)/ck17 6/6闭(l2_avg=22.3%)；ck18 step1360→3180/ck19 step960→2420；git 多次 behind→worktree 隔离提交。
 
 > 📦 **wake2199–2240（2026-12-20 05:43~16:30 · 心跳流水 · 均已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-20.md`。要点：Dolly+MetaMath SFT DONE→L2 gsm8k 起跑(ck17)；起 full MetaMath 393K SFT(ck18)+combined_large_hlr SFT(ck19)；Magicoder SFT DONE→L2 4/6→6/6 闭(22.2%)；MetaMath+Magicoder SFT DONE→L2 gsm8k 起跑；combined_large 6/6 闭(27.5%最佳)；14→16 ckpt L2 总表逐步补齐；git 修 broken rebase-apply ×2。
 
