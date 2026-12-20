@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-21 00:3x · r494 · 00:00 重试窗）**：作者 **1678** 人（编号最大 **1678**，本轮 **+9**：#1077 Get To The Point → **Abigail See**（论文时 Stanford University〔PDF 首页〕；PDF 首页明文 `abisee@stanford.edu`〔2017 旧邮箱〕⇒ 只建档）；#1078 HotpotQA → **Peng Qi**（论文时 Stanford University；`pengqi@cs.stanford.edu`〔2018 旧邮箱〕⇒ 只建档）· **Saizheng Zhang**（论文时 Mila, Université de Montréal；`saizheng.zhang@umontreal.ca`〔2018 旧邮箱〕⇒ 只建档）· **William W. Cohen**（论文时 Google AI；`wcohen@google.com`〔2018 旧邮箱〕⇒ 只建档）；#1079 ImageBind → **Rohit Girdhar** · **Alaaeldin El-Nouby** · **Mannat Singh** · **Kalyan Vasudev Alwala** · **Armand Joulin**（均论文时 FAIR, Meta AI〔PDF 首页〕；无明文邮箱 ⇒ 只建档）；既有 #292 Peter J. Liu / #459 Christopher D. Manning / #352 & #416 Zhilin Yang / #110 Yoshua Bengio / #311 Ruslan Salakhutdinov / #248 Zhuang Liu / #565 Ishan Misra 增补 #1077–#1079 代表作（不新建档））；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+0**：守 §4.5，本轮新收经典无 xianlun 中文版 ⇒ 不发信；今日 **0/36**）· 实质回信 **22 封 / 21 位作者**（22/411 ≈ **5.35%**）· 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）· 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **325** ⇒ 22+4+1+27+32+325 = **411** ✔；回复合计 **26 封 / 24 人 ≈6.33%**（26/411；IMAP 只读 INBOX 116，无增）
 > **当前计数（2026-12-21 00:0x · r493 · 00:00 时窗）**：作者 **1669** 人（编号最大 **1669**，本轮 **+4**：#1074 PageRank → **Terry A. Winograd**（论文时 Stanford University〔OpenAlex〕；只建档）；#1075 DeepWalk → **Bryan Perozzi** · **Rami Al-Rfou** · **Steven Skiena**（论文时 Stony Brook University〔PDF 首页〕；PDF 首页明文 `@cs.stonybrook.edu`〔2014 旧邮箱〕⇒ 只建档；未发信：无 xianlun 中文版）；既有 #984 Lawrence Page / #983 Sergey Brin / #1633 Rajeev Motwani 增补 #1074，既有 #247 Quoc V. Le / #360 Tomas Mikolov 增补 #1076；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+0**；今日 **0/36**）· 实质回信 **22 封 / 21 位作者**（22/411 ≈ **5.35%**）· 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）· 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **325** ⇒ 22+4+1+27+32+325 = **411** ✔；回复合计 **26 封 / 24 人 ≈6.33%**（26/411）
 > **当前计数（2026-12-20 23:0x · r492 · 23:00 时窗）**：作者 **1665** 人（编号最大 **1665**，本轮 **+1**：`#1073` A Unified Architecture for NLP → **Ronan Collobert**（论文时 NEC Labs America〔OpenAlex〕；无 A 级明文现行页 ⇒ 只建档；语言=法文〔判据=姓名族属 + 法国/英语机构，母语称谓+英文兜底口径〕）；既有 #858 David E. Rumelhart（留史）/ #859 Geoffrey E. Hinton / #860 Ronald J. Williams / #91 Geoffrey Hinton / #109 Yann LeCun / #110 Yoshua Bengio / #994 Léon Bottou / #1233 Jason Weston / #995 Patrick Haffner 增补 #1071–#1073 代表作（不新建档））；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+0**：守 §4.5，本轮新收经典无 xianlun 中文版 ⇒ 不发信；今日 **2/36**）· 实质回信 **22 封 / 21 人 ≈5.35%**（22/411）· 婉拒 **4** · 自动 **1** · 退信 **27** · 无应答(>14d) **32** · 未到期 **325**（22+4+1+27+32+325=411 ✔；IMAP 只读 INBOX 119，无增）
 > **当前计数（2026-12-20 22:0x · r491 · 22:00 时窗）**：作者 **1664** 人（编号最大 **1664**，本轮 **+5**：#1068 Induction of Decision Trees → **J. R. Quinlan**（论文时 Centre for Advanced Computing Sciences, New South Wales Institute of Technology；无 A 级明文现行页 ⇒ 只建档；语言=英文）· #1069 Rapid Object Detection → **Paul A. Viola**（论文时 Mitsubishi Electric Research Laboratories；MSR 页本轮 `404`、无 A 级明文现行页 ⇒ 只建档）· **Michael Jones**（论文时 Compaq Cambridge Research Laboratory；MERL 页本轮 `200` 仅通用壳、无 A 级明文 ⇒ 只建档）；#1070 Lucas-Kanade → **Bruce D. Lucas**（论文时 Carnegie-Mellon University；CMU 页本轮 `000`、无 A 级明文 ⇒ 只建档）· **Takeo Kanade**（论文时 Carnegie-Mellon University；CMU 页本轮 `000`、无 A 级明文 ⇒ 只建档；语言=日文〔判据=日文姓名族属〕））；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+0**：守 §4.5，本轮新收经典无 xianlun 中文版 ⇒ 不发信；今日 **2/36**）· 实质回信 **22 封 / 21 人 ≈5.35%**（22/411）· 婉拒 **4** · 自动 **1** · 退信 **27** · 无应答(>14d) **32** · 未到期 **325**（22+4+1+27+32+325=411 ✔；IMAP 只读 INBOX 119，无增）
@@ -22426,3 +22427,129 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | **算法 / 图表示学习 / 计算语言学** → serves **data / harness / zhulong / designflow / vision / pretrain**；未发信：仅 2014 旧邮箱 + 无 xianlun 中文版。 |
+
+
+### 1670. Abigail See（待跟踪（只建档）· Get To The Point #1077 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Abigail See（`语言=英文(判据=英语姓名族属 + 论文时 Stanford University；未发信)`） |
+| 机构 | 论文时 **Stanford University**〔PDF 首页 + OpenAlex〕 |
+| 代表论文 | Get To The Point: Summarization with Pointer-Generator Networks（**#1077** 一作；ACL 2017 pp.1073–1083，DOI `10.18653/v1/P17-1099`） |
+| 邮箱 | PDF 首页明文 `abisee@stanford.edu`（2017 旧邮箱，未核现行）⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **摘要 / 生成式 NLP / 指针-生成与覆盖机制** → serves **data / zhulong / harness / posttrain / pretrain / vision / designflow**；未发信：仅 2017 旧邮箱 + 无 xianlun 中文版。 |
+
+
+### 1671. Peng Qi（待跟踪（只建档）· HotpotQA #1078 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Peng Qi（`语言=中文(判据=拼音姓名族属；未发信)`） |
+| 机构 | 论文时 **Stanford University**〔PDF 首页 + OpenAlex〕 |
+| 代表论文 | HotpotQA: A Dataset for Diverse, Explainable Multi-hop Question Answering（**#1078** 二作；EMNLP 2018 pp.2369–2380，DOI `10.18653/v1/D18-1259`） |
+| 邮箱 | PDF 首页明文 `pengqi@cs.stanford.edu`（2018 旧邮箱，未核现行）⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **NLP / 问答 / 多跳推理** → serves **harness / data / posttrain / zhulong / designflow / pretrain / vision**；未发信：仅 2018 旧邮箱 + 无 xianlun 中文版。 |
+
+
+### 1672. Saizheng Zhang（待跟踪（只建档）· HotpotQA #1078 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Saizheng Zhang（`语言=中文(判据=拼音姓名族属；未发信)`） |
+| 机构 | 论文时 **Mila, Université de Montréal**〔PDF 首页 + OpenAlex〕 |
+| 代表论文 | HotpotQA: A Dataset for Diverse, Explainable Multi-hop Question Answering（**#1078** 三作；EMNLP 2018 pp.2369–2380，DOI `10.18653/v1/D18-1259`） |
+| 邮箱 | PDF 首页明文 `saizheng.zhang@umontreal.ca`（2018 旧邮箱，未核现行）⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **多跳问答 / 表示学习** → serves **harness / data / zhulong / designflow / pretrain / posttrain / vision**；未发信：仅 2018 旧邮箱 + 无 xianlun 中文版。 |
+
+
+### 1673. William W. Cohen（待跟踪（只建档）· HotpotQA #1078 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | William W. Cohen（`语言=英文(判据=英语姓名族属；未发信)`） |
+| 机构 | 论文时 **Google AI**〔PDF 首页标注 † + `wcohen@google.com`〕 |
+| 代表论文 | HotpotQA: A Dataset for Diverse, Explainable Multi-hop Question Answering（**#1078** 五作；EMNLP 2018 pp.2369–2380，DOI `10.18653/v1/D18-1259`） |
+| 邮箱 | PDF 首页明文 `wcohen@google.com`（2018 旧邮箱，未核现行）⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **信息抽取 / 问答 / 机器学习** → serves **harness / data / posttrain / zhulong / designflow / pretrain / vision**；未发信：仅 2018 旧邮箱 + 无 xianlun 中文版。 |
+
+
+### 1674. Rohit Girdhar（待跟踪（只建档）· ImageBind #1079 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Rohit Girdhar（`语言=英文(判据=印度姓名族属 + 论文时 FAIR, Meta AI；未发信)`） |
+| 机构 | 论文时 **FAIR, Meta AI**〔PDF 首页 + OpenAlex〕 |
+| 代表论文 | ImageBind: One Embedding Space To Bind Them All（**#1079** 一作；CVPR 2023 pp.15180–15190，DOI `10.1109/CVPR52729.2023.01457`） |
+| 邮箱 | PDF 首页无明文邮箱（机构署名）⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **计算机视觉 / 视频理解 / 多模态表示** → serves **vision / data / pretrain / harness / zhulong / designflow / posttrain**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+
+### 1675. Alaaeldin El-Nouby（待跟踪（只建档）· ImageBind #1079 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alaaeldin El-Nouby（`语言=英文(判据=姓名族属不明确 + 论文时 FAIR, Meta AI；英文兜底；未发信)`） |
+| 机构 | 论文时 **FAIR, Meta AI**〔PDF 首页 + OpenAlex〕 |
+| 代表论文 | ImageBind: One Embedding Space To Bind Them All（**#1079** 二作；CVPR 2023 pp.15180–15190，DOI `10.1109/CVPR52729.2023.01457`） |
+| 邮箱 | PDF 首页无明文邮箱（机构署名）⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **多模态表示 / 视觉生成** → serves **vision / data / pretrain / harness / zhulong / designflow / posttrain**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+
+### 1676. Mannat Singh（待跟踪（只建档）· ImageBind #1079 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mannat Singh（`语言=英文(判据=印度姓名族属 + 论文时 FAIR, Meta AI；未发信)`） |
+| 机构 | 论文时 **FAIR, Meta AI**〔PDF 首页 + OpenAlex〕 |
+| 代表论文 | ImageBind: One Embedding Space To Bind Them All（**#1079** 四作；CVPR 2023 pp.15180–15190，DOI `10.1109/CVPR52729.2023.01457`） |
+| 邮箱 | PDF 首页无明文邮箱（机构署名）⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **多模态表示 / 计算机视觉** → serves **vision / data / pretrain / harness / zhulong / designflow / posttrain**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+
+### 1677. Kalyan Vasudev Alwala（待跟踪（只建档）· ImageBind #1079 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kalyan Vasudev Alwala（`语言=英文(判据=印度姓名族属 + 论文时 FAIR, Meta AI；未发信)`） |
+| 机构 | 论文时 **FAIR, Meta AI**〔PDF 首页 + OpenAlex〕 |
+| 代表论文 | ImageBind: One Embedding Space To Bind Them All（**#1079** 五作；CVPR 2023 pp.15180–15190，DOI `10.1109/CVPR52729.2023.01457`） |
+| 邮箱 | PDF 首页无明文邮箱（机构署名）⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **多模态表示 / 计算机视觉** → serves **vision / data / pretrain / harness / zhulong / designflow / posttrain**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+
+### 1678. Armand Joulin（待跟踪（只建档）· ImageBind #1079 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Armand Joulin（`语言=法文(判据=姓名族属；未发信)`） |
+| 机构 | 论文时 **FAIR, Meta AI**〔PDF 首页 + OpenAlex〕 |
+| 代表论文 | ImageBind: One Embedding Space To Bind Them All（**#1079** 六作；CVPR 2023 pp.15180–15190，DOI `10.1109/CVPR52729.2023.01457`） |
+| 邮箱 | PDF 首页无明文邮箱（机构署名）⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **多模态表示 / 视觉-语言模型** → serves **vision / data / pretrain / harness / zhulong / designflow / posttrain**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
