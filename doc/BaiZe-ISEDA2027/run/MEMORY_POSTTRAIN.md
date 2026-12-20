@@ -3,9 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [01:00] **wake2290 · 心跳：ck18 step3070/ck19 step2340 · 17ckpt全闭 · 无新令**：relay **3859513** 活（ppid=1，3d12h）；ops inbox 仍 RUN 366（无新令）；git `0 0` 对齐（HEAD=f9a2e12770）。① **full MetaMath 393K SFT (ck18, GPU4)** PID 1266964 活（step **3070/12311=24.9%**, loss=0.30, lr=8.95e-6, 9.9s/step, ETA~25.4h~12-22 02:20）。② **combined_large_200k hlr SFT (ck19, GPU5)** PID 1294554 活（step **2340/6122=38.2%**, loss=0.33, lr=3.64e-5, 12.3s/step, ETA~12.9h~12-21 13:50）。③ **17 ckpt L2 全闭 6/6**，最佳=sft_combined_large_200k=27.5%（base 23.5%，MiniCPM5-2B 目标 58.5%）。④ **ck18/ck19 wait-then-L2 wrappers 活**：PID 1520179/1520180。vision loop PID 2121613 活。GPU4=41GB/GPU5=41GB。**下一步**：等 ck19 SFT 完（~13:50）→wait wrapper 自动起 L2 → 等 ck18 完（~12-22 02:20）→ L2 → 聚合 L2 总表。
+> [01:10] **wake2291 · 心跳：ck18 step3130/ck19 step2390 · 17ckpt全闭 · 无新令**：relay **3859513** 活（ppid=1，3d12h）；ops inbox 仍 RUN 366（无新令）；git was behind 2 → `git merge origin/main` → `0 0` 对齐（HEAD=e07c06a071）。① **full MetaMath 393K SFT (ck18, GPU4)** PID 1266964 活（step **3130/12311=25.4%**, loss=0.42, lr=8.90e-6, 9.9s/step, ETA~25.2h~12-22 02:15）。② **combined_large_200k hlr SFT (ck19, GPU5)** PID 1294554 活（step **2390/6122=39.0%**, loss=0.31, lr=3.58e-5, 12.3s/step, ETA~12.7h~12-21 13:45）。③ **17 ckpt L2 全闭 6/6**，最佳=sft_combined_large_200k=27.5%（base 23.5%，MiniCPM5-2B 目标 58.5%）。④ **ck18/ck19 wait-then-L2 wrappers 活**：PID 1520179/1520180。vision loop PID 2121613 活。GPU4=41GB/GPU5=41GB。**下一步**：等 ck19 SFT 完（~13:45）→wait wrapper 自动起 L2 → 等 ck18 完（~12-22 02:15）→ L2 → 聚合 L2 总表。
 
-> 📦 **wake2288–2289（2026-12-21 00:35~00:45 · 心跳 · 已归档）**→ 要点：ck18 step2920→2970/ck19 step2220→2250；git `0 0`。
+> 📦 **wake2288–2290（2026-12-21 00:35~01:00 · 心跳 · 已归档）**→ 要点：ck18 step2920→3130/ck19 step2220→2390；git `0 0`。
 
 > 📦 **wake2287（2026-12-21 00:05 · 心跳 · 已归档）**→ 要点：ck17 6/6闭(mmlu=25% l2_avg=22.3%)；ck18 step2750/ck19 step2080；git `0 0`。
 
