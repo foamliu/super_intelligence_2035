@@ -110,12 +110,13 @@
         "gsm8k": 0.15,
         "math": 0.04,
         "humaneval": 0.27,
-        "mbpp": null,
+        "mbpp": 0.03,
         "bbh": null,
         "mmlu": null
       },
       "l2_avg": 0.1533,
-      "completed": "3/6"
+      "completed": "4/6",
+      "l2_avg_partial": 0.1225
     },
     "sft_magicoder_final": {
       "scores": {
@@ -147,11 +148,12 @@
         "math": 0.07,
         "humaneval": 0.36,
         "mbpp": 0.08,
-        "bbh": null,
+        "bbh": 0.64,
         "mmlu": null
       },
       "l2_avg": 0.1725,
-      "completed": "4/6"
+      "completed": "5/6",
+      "l2_avg_partial": 0.266
     },
     "sft_numinamath_final": {
       "scores": {
