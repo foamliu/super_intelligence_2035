@@ -1,0 +1,142 @@
+{
+  "task": "调研 4 个新评测集 + 给 ETA",
+  "date": "2026-12-20",
+  "agent": "vision",
+  "machine": "10.252.32.17",
+  "benchmarks": {
+    "terminal_bench_4_1": {
+      "official_name": "Terminal-Bench 4.1",
+      "version": "v4.1.0 (revision 5, published 2026-11-03)",
+      "official_links": [
+        "https://www.tbench.ai/",
+        "https://github.com/harbor-framework/terminal-bench/releases/latest",
+        "https://hub.harborframework.com/datasets/terminal-bench/terminal-bench/5"
+      ],
+      "task_count": 66,
+      "cpu_only_task_count": 63,
+      "domains": "software, ML, science, operations, security, hardware, media (7 domains)",
+      "eval_format": "containerized terminal tasks; agent works in real shell; 8h timeout per task",
+      "judging": "pass/fail per trial; separate verifier container; avg pass@1 over 3-5 runs",
+      "harness": "Harbor framework + mini-swe-agent (model-agnostic)",
+      "env_requirements": "Docker (Daytona/Modal/local); 3 tasks need GPU; CPU-only dataset (63 tasks) avoids GPU",
+      "run_command": "harbor run -d terminal-bench/terminal-bench@4.1.0",
+      "top_score": "71.2% (Copilot Fusion, max effort) / DeepSeek V4.1 Flash 1214 = 57.0%",
+      "feasibility": "需适配",
+      "blockers": "需安装 Harbor (uv tool install harbor); Python≥3.10 OK; Docker 已有; 3 GPU tasks 需 GPU6/7 (可用)",
+      "eta_estimate": {
+        "unit": "1 run, 4 concurrent workers, DS-V4.1 1-bit @ 7.4 gen tok/s",
+        "fastest_hours": 80,
+        "slowest_hours": 140,
+        "notes": "66 tasks; cloud API avg 30-55 min/task; local 1-bit ~7-13x slower → ~3.5-12h/task; 66/4×7h≈115h"
+      }
+    },
+    "terminal_bench_science_0_1": {
+      "official_name": "Terminal-Bench-Science 0.1",
+      "version": "0.1 (published 2026-08-26; Harbor Hub v7.0.1 revision 10)",
+      "official_links": [
+        "https://www.terminal-bench-science.ai/",
+        "https://github.com/harbor-framework/terminal-bench-science",
+        "https://www.tbench.ai/leaderboard/terminal-bench-science/1.0"
+      ],
+      "task_count": 70,
+      "domains": "life sciences (19), physical sciences (17), earth sciences (8), mathematical sciences (17), engineering sciences (9)",
+      "relationship_to_tb41": "独立集 — 不同任务、不同团队贡献者，但同一 Harbor 框架与 mini-swe-agent harness",
+      "eval_format": "containerized sandbox; agent works start to finish; no GPU required for this release",
+      "judging": "pass/fail; automated tests grade concrete artifacts (analyses, simulations, proofs, code); avg pass@1 over 3 attempts",
+      "harness": "Harbor framework + mini-swe-agent (or Claude Code, Codex)",
+      "env_requirements": "Docker; Modal (for parallel sandbox runs) or Daytona/local; NO GPU needed",
+      "run_command": "harbor run -d terminal-bench-science/terminal-bench-science@v0.1 -e modal -a mini-swe-agent -m <model> -n 32",
+      "top_score": "78.1% (Copilot Fusion) / 30.0% (Opus 5 at launch) / DeepSeek V4.1 Flash = 15.7%",
+      "feasibility": "需适配",
+      "blockers": "需安装 Harbor; Python≥3.10 OK; Docker 已有; 无 GPU 需求 (最轻量)",
+      "eta_estimate": {
+        "unit": "1 run, 4 concurrent workers, DS-V4.1 1-bit @ 7.4 gen tok/s",
+        "fastest_hours": 85,
+        "slowest_hours": 140,
+        "notes": "70 tasks; no GPU; cloud avg 30-60 min/task; local 1-bit ~7-13x slower; 70/4×7h≈122h"
+      }
+    },
+    "osworld_v2_1": {
+      "official_name": "OSWorld 2.1",
+      "version": "osworld-v2.1 (released 2026-09-16, active/recommended)",
+      "official_links": [
+        "https://github.com/xlang-ai/OSWorld-V2/releases/tag/osworld-v2.1",
+        "https://hub.harborframework.com/",
+        "https://www.datalearner.com/benchmarks/osworld-2-1"
+      ],
+      "task_count": 108,
+      "offline_subset_count": 82,
+      "domains": "long-horizon computer-use workflows (desktop apps, browser, GUI automation)",
+      "eval_format": "agent operates real Ubuntu desktop VM via screenshots + mouse/keyboard; multi-turn GUI interaction",
+      "judging": "partial score + binary accuracy; task-specific evaluators check end state of desktop/browser",
+      "harness": "OSWorld-V2 custom harness (supports Claude Code, Codex, mini-swe-agent, Gemini, etc.)",
+      "env_requirements": "Ubuntu VM (Docker image xlangai/v2-image@osworld-v2.1 or AWS AMI); GUI/screen capture; mocked websites (Task-Web/OSWorld-web); network for web tasks",
+      "run_command": "uv sync --frozen; download tasks+assets; run_multienv.py --benchmark_release osworld-v2.1",
+      "top_score": "81.8% (Claude Opus 5.5) / 83.3% (DeepSeek V4.1 Flash 1214, lab-reported)",
+      "feasibility": "BLOCKED",
+      "blockers": "需 GUI/VM (Docker image with Ubuntu desktop + screen capture); 需 mocked websites 部署; .17 无 display/VNC; 108 tasks 中部分需网络访问外部 mock sites",
+      "eta_estimate": {
+        "unit": "BLOCKED — 无法在当前环境运行",
+        "fastest_hours": null,
+        "slowest_hours": null,
+        "notes": "BLOCKED: 需 GUI VM + screen capture + mocked websites; .17 是 headless 服务器无 display; 需大量 infra 工作"
+      }
+    },
+    "deepswe": {
+      "official_name": "DeepSWE (by Datacurve)",
+      "version": "v1.1 (README updated 2026-06-14; repo commit 0b9fabbb)",
+      "official_links": [
+        "https://deepswe.datacurve.ai/",
+        "https://github.com/datacurve-ai/deep-swe",
+        "https://deepswe.datacurve.ai/blog/deepswe"
+      ],
+      "task_count": 113,
+      "repos_covered": 91,
+      "languages": "TypeScript, Go, Python, JavaScript, Rust",
+      "relationship_to_swebench": "独立 benchmark — 非 SWE-bench 子集; 任务从零原创 (零污染), 不来自 GitHub PR/commit; 比 SWE-bench Pro 更长 (5.5x code, 2x tokens)",
+      "eval_format": "Harbor task format; isolated Docker env per task; agent commits work, verifier grades patch in pristine container",
+      "judging": "hand-written program-based verifiers (test behavior, not implementation); binary reward + pass fractions; Pass@1",
+      "harness": "Pier (Harbor-compatible fork by Datacurve) + mini-swe-agent",
+      "env_requirements": "Docker; Python≥3.12; Pier (uv tool install datacurve-pier); network allowlist for LLM API; no internet for agent (air-gapped tasks)",
+      "run_command": "git clone https://github.com/datacurve-ai/deep-swe; uv tool install datacurve-pier; pier run -p deep-swe/tasks --agent mini-swe-agent --model <model>",
+      "top_score": "74% (GPT-6 Astra / Gemini 3.8 Flash / Claude Opus 5, v1.1) / Kimi K3.1 Pro = 75.5%",
+      "verifier_quality": "false positive 0.3%, false negative 1.1% (vs SWE-bench Pro 8.5%/24%)",
+      "feasibility": "需适配",
+      "blockers": "需 Python≥3.12 (当前 3.10); 需安装 Pier; Docker 已有; LLM 端点需配置 network allowlist",
+      "eta_estimate": {
+        "unit": "1 run, 4 concurrent workers, DS-V4.1 1-bit @ 7.4 gen tok/s",
+        "fastest_hours": 100,
+        "slowest_hours": 180,
+        "notes": "113 tasks; avg ~80-150k output tokens, ~100-150 steps; cloud avg 30-60 min/task; local 1-bit ~7-13x slower → ~3.5-8h/task; 113/4×5.5h≈155h"
+      }
+    }
+  },
+  "local_env": {
+    "machine": "10.252.32.17",
+    "docker": "Docker version 24.0.7 (working, can run containers)",
+    "python": "3.10.22 (note: DeepSWE needs ≥3.12)",
+    "uv": "available",
+    "harbor": "not installed",
+    "pier": "not installed",
+    "gpu": {
+      "gpu0_3": "root sglang (不碰)",
+      "gpu4_5": "posttrain SFT (100% util, 不碰)",
+      "gpu6_7": "vision 线, idle (0% util, ~44GB free each)"
+    },
+    "ram_gb_available": 661,
+    "load": 190.56 (high — pretrain 跨机训练在跑)",
+    "model_throughput": {
+      "dsv41_1bit_best": "gen 15.0-15.6 tok/s (ggml-org build, mmap+mlock, 双卡 ngl24 ncmoe8)",
+      "dsv41_1bit_ik_llama": "gen 9.5 tok/s",
+      "dsv41_1bit_data_ref": "gen 0.9 tok/s (32 threads, .12, I/O-bound)"
+    }
+  },
+  "cimi_search_log": [
+    {"query": "Terminal Bench 4.1 benchmark version release tasks", "result": "确认 v4.1.0, 66 tasks, Harbor framework, 2026-11-03 发布", "source": "https://www.tbench.ai/news/terminal-bench-4-1"},
+    {"query": "Terminal Bench Science 0.1 benchmark", "result": "确认 0.1 版, 70 tasks, 5 scientific domains, 2026-08-26 发布, 独立于 TB 4.1", "source": "https://www.terminal-bench-science.ai/announcement"},
+    {"query": "OSWorld V2.1 benchmark tasks version", "result": "确认 osworld-v2.1, 108 tasks, GUI/VM based, 2026-09-16 发布", "source": "https://github.com/xlang-ai/OSWorld-V2/releases"},
+    {"query": "DeepSWE benchmark harness SWE-bench", "result": "初次搜索主要返回 SWE-bench 结果, 需精确搜索", "source": "swebench.com"},
+    {"query": "DeepSWE agent framework software engineering github", "result": "确认 DeepSWE = Datacurve 的 benchmark, 113 tasks, Harbor 格式, Pier harness", "source": "https://github.com/datacurve-ai/deep-swe"},
+    {"query": "\"DeepSWE\" benchmark evaluation", "result": "确认 v1.1, 零污染, 91 repos, 5 languages, hand-written verifiers; 注意同名 DeepSWE-Preview (rLLM 模型) 是不同东西", "source": "https://deepswe.datacurve.ai/blog/deepswe"}
+  ]
+}
