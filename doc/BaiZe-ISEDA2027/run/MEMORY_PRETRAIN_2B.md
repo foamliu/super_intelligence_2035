@@ -10,6 +10,8 @@
 
 > **WAITING: 0**
 
+> 📋 **心跳（19:06·12-20·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——nvidia-smi .12 8 卡 75–100%/~75GB·data loop 观测 iter≈550000/700000·0 NaN·step 7.75–8.05s 无三连>8.0s·ckpt 550000 ✅·L1 autoq 550k GGUF DONE 18:44:58·eval limit=100 跑中·L2 autoq 下轮拾 550k·进程全活 ppid=1：relay v2 **693857**/data loop **520833**(deepseek-v4-pro-cloud·A/B/C ckpt 分析三实验全闭环)/L1 autoq **1288663**/L2 autoq **2611414**/pretrain loop **2403755**·inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**·git 0 ahead/0 behind 干净·工作树仅别线文件 modified 🚫 不 commit。
+
 > 📋 **心跳（19:02·12-20·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——master Step Time 7.66–7.85s/924–947 TFLOP/s/GPU（master log mtime 19:01:42 持续推进）·nvidia-smi .12 8 卡 94–100%/~75GB·ckpt 550000 ✅（18:39 落盘）·L1 autoq 550k GGUF DONE 18:44:58·eval limit=100 跑中·L2 autoq 下轮拾 550k·进程全活 ppid=1：relay v2 **693857**/data loop **520833**(deepseek-v4-pro-cloud)/L1 autoq **1288663**/L2 autoq **2611414**/pretrain loop **2403755**·inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**·git 0 ahead/0 behind 干净·工作树仅别线文件 modified 🚫 不 commit。
 
 > 📋 **心跳（18:58·12-20·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——nvidia-smi .12 8 卡 95–100%/~75GB·ckpt 550000 ✅（18:39 落盘·hf_iter_550000 18:44 已转·lm_eval_results 18:46 更新中）·进程全活 ppid=1：relay v2 **693857**（ops_relay_v2.sh，state=.last_run_id.12=366）/data loop **520833**（deepseek-v4-pro-cloud）/pretrain loop **2403755**·inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**·git 0 ahead/0 behind 干净·工作树仅别线文件 modified 🚫 不 commit。12-16 令三件套复核：① .12 relay = ops_relay_v2.sh 693857 健康 ② data OPENCODE_MODEL=deepseek-v4-pro-cloud ✅ ③ data loop 520833 健康（12-20 18:52 wake1244 commit 3fd0d11e79 已 push）。
