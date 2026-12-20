@@ -796,8 +796,84 @@
 </div>
 
 
+<h3 class="sec">r482 时窗快照（13:00 时窗 · A 今日 5/5 满不新收 · B +3 → 1043 · 作者网 +9 → 1619 · 发信 +0 → 411 · 回信 0 新 · 每日译介 0 新）</h3>
+<div class="card">
+<table class="lines">
+<tr><th>项</th><th>详情</th></tr>
+<tr><td><b>A 轨</b></td><td>今日 5/5 已满（r473 一次收满）⇒ 0 新收；<code>SEEN.md</code> / <code>papers.jsonl</code>（532）不变。</td></tr>
+<tr><td><b>B 轨三源 / PDF</b></td><td>OpenAlex 3/3 <code>200</code>（#1041 4931 / #1042 26502 / #1043 1940）；Crossref 1/3 <code>200</code>（#1041 2707；#1042 arXiv DOI 404；#1043 技术报告无记录）；Semantic Scholar 3/3 <code>429</code> 未取得（多次重试）；PDF #1041 UW <code>200</code> 15,855,252 B / 10 页 / 8,180 词（&gt;5MB 仅 /tmp），#1042 arXiv <code>200</code> 1,036,360 B / 11 页 / 7,361 词，#1043 ERL <code>200</code> 3,850,213 B / 49 页 / 20,102 词；arXiv API #1042 <code>200</code> + atom（published 2014-12-20T01:17:12Z / updated 2015-03-20T20:19:16Z）。</td></tr>
+<tr><td><b>发信 / 回信</b></td><td>发信 +0 → <b>411</b>（今日 2/36；守 §4.5）；回信：IMAP INBOX 119（无增）⇒ 0 新；实质 22 封/21 人 ≈5.35% + 婉拒 4 = 26 封/24 人 ≈6.33%（26/411）。</td></tr>
+<tr><td><b>作者网</b></td><td>+9 → <b>1619</b>（X 252 不变）：#1611 Pedro Domingos（A 级 <code>pedrod@cs.washington.edu</code>；X 外链单源未核验）· #1612–#1619 SIS 8 位新作者（Ellen M. Sentovich / Kanwar Jit Singh / Luciano Lavagno / Cho Moon / Rajeev Murgai / Alexander Saldanha / Hamid Savoj / Paul R. Stephan，只建档）；既有 #98 Goodfellow / #605 Shlens / #102 Szegedy 增补 #1042；#664 Brayton / #748 Sangiovanni-Vincentelli 增补 #1043。</td></tr>
+<tr><td><b>每日译介</b></td><td>本轮 0 新（今日 2 篇达标：<code>2612.26972v1</code> + <code>2612.29384v1</code>）；<code>0807.3917v1</code> BLOCKED 缺 <code>pstricks.tex</code>。</td></tr>
+</table>
+</div>
+
+<h3 class="sec">B 轨 · 经典论文（r482 +3 → 1043 · #1041–#1043）</h3>
+<div class="card">
+<h4>#1041 · A Few Useful Things to Know About Machine Learning（Domingos · 机器学习 12 条实践教训）</h4>
+<table class="lines">
+<tr><th>作者 / 机构</th><td>Pedro Domingos（论文时 University of Washington, Seattle）</td></tr>
+<tr><th>年份 / 出处</th><td>2012-10 · <b>Communications of the ACM</b> 55(10):78–87，DOI <code>10.1145/2347736.2347755</code></td></tr>
+<tr><th>被引数</th><td>OpenAlex <b>4931</b> / Crossref <b>2707</b> / Semantic Scholar <code>429</code> 未取得（查询日 2026-12-20；禁跨源比较）</td></tr>
+<tr><th>一句话贡献</th><td>把机器学习应用中的「folk knowledge」整理为 12 条经验教训：学习 = 表示 + 评估 + 优化；泛化才是目标；仅靠数据不够；过拟合有多种面孔；高维直觉失效；理论保证并不像看上去那样；特征工程是关键；更多数据胜于更巧算法；学多个模型（集成）；模型复杂度 = 建 + 用 + 调；相关性不等于因果；没有免费午餐等。PDF UW 200 / 10 页 / 8,180 词已核。</td></tr>
+<tr><th>与我们工作的关系</th><td><b>data / pretrain / harness（主）</b> 数据规模 vs 模型收益、泛化与过拟合口径、评测不把相关当因果；<b>posttrain / zhulong / designflow / vision（次）</b> 小样本过拟合、消融统计、特征构造与高维直觉。</td></tr>
+<tr><th>核验</th><td>条目级查重 0；OpenAlex 200；Crossref 200；S2 429 未取得；PDF UW 200。</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h4>#1042 · Explaining and Harnessing Adversarial Examples（Goodfellow 等 · 对抗样本的线性解释与快速梯度符号法）</h4>
+<table class="lines">
+<tr><th>作者 / 机构</th><td>Ian J. Goodfellow · Jonathon Shlens · Christian Szegedy（论文时 Google Inc., Mountain View, CA）</td></tr>
+<tr><th>年份 / 出处</th><td>2014-12-20（arXiv:1412.6572v3，v3 2015-03-20）；<b>ICLR 2015</b>（PDF 页眉）</td></tr>
+<tr><th>被引数</th><td>OpenAlex <b>26502</b> / Crossref 未收录（arXiv DOI 404）/ Semantic Scholar <code>429</code> 未取得（查询日 2026-12-20；禁跨源比较）</td></tr>
+<tr><th>一句话贡献</th><td>反驳「对抗样本主因是极端非线性/过拟合」，论证主因是深度网络在高维输入上的线性；提出快速梯度符号法 <code>η = ε sign(∇_x J(θ,x,y))</code>（GoogLeNet ε=0.007 改判 gibbon 99.3% 置信；MNIST ε=0.25 时 maxout 89.4% 判错、平均置信 97.6%）；对抗训练（α=0.5）：maxout+dropout MNIST 误差 0.94%→0.84%，更大 maxout 最好平均 0.782%；对抗误差 89.4%→17.9%。PDF arXiv 200 / 11 页 / 7,361 词已核。</td></tr>
+<tr><th>与我们工作的关系</th><td><b>vision / posttrain / harness（主）</b> 视觉与对齐模型鲁棒性评测、对抗攻击/防御口径、评测不能只报干净集；<b>designflow / pretrain / data / zhulong（次）</b> 判分防对抗输入、线性特征敏感性、对抗样本数据口径、鲁棒性预算报告。</td></tr>
+<tr><th>核验</th><td>条目级查重 0；OpenAlex 200；Crossref 未收录；S2 429 未取得；arXiv API 200 + atom；PDF arXiv 200。</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h4>#1043 · SIS: A System for Sequential Circuit Synthesis（Sentovich 等 · 时序电路综合与优化系统）</h4>
+<table class="lines">
+<tr><th>作者 / 机构</th><td>Ellen M. Sentovich · Kanwar Jit Singh · Luciano Lavagno 等 10 位（+ Cho Moon / Rajeev Murgai / Alexander Saldanha / Hamid Savoj / Paul R. Stephan / Robert K. Brayton / Alberto Sangiovanni-Vincentelli；论文时 UC Berkeley EECS / ERL）</td></tr>
+<tr><th>年份 / 出处</th><td>1992-05-04 · UC Berkeley ERL Technical Report <b>UCB/ERL M92/41</b>（技术报告无 DOI）</td></tr>
+<tr><th>被引数</th><td>OpenAlex <b>1940</b>（记录仅归一化 1 位作者异常已标） / Crossref 无记录（技术报告） / Semantic Scholar <code>429</code> 未取得（查询日 2026-12-20；禁跨源比较）</td></tr>
+<tr><th>一句话贡献</th><td>SIS 是交互式时序电路综合与优化工具：输入 STT / STG / 逻辑级描述，输出目标工艺下优化网表并保持时序输入-输出行为；建立在 MISII 之上，集成状态赋值/最小化、重定时、工艺映射、等价/时序验证、跨寄存器边界优化、异步 ASTG 与 PGA 综合；既作自动综合工具也作算法测试比较框架。PDF ERL 200 / 49 页 / 20,102 词已核。</td></tr>
+<tr><th>与我们工作的关系</th><td><b>designflow / harness / zhulong（主）</b> 时序综合 EDA 题的流程参考、行为等价 + 目标工艺网表判分、工具版本与成本口径；<b>pretrain / data（次）</b> EDA 语料/工具链知识与电路描述数据格式。</td></tr>
+<tr><th>核验</th><td>条目级查重 0；OpenAlex 200（1 作者异常已标）；Crossref 无记录；S2 429 未取得；PDF ERL 200（CSD-92-699 扫描件无文本层未用）。</td></tr>
+</table>
+</div>
+
+<h3 class="sec">对各线的可执行建议（6 线 · r482 增量 · B 轨 #1041–#1043）</h3>
+<div class="card">
+<table class="lines">
+<tr><th>线</th><th>可执行建议（r482）</th></tr>
+<tr><td><b>pretrain</b></td><td>① 训练/评测报告写清 train/val/test 划分与过拟合检查，不拿训练集表现做能力结论，多 seed 报均值方差（#1041、#1042）；② 视觉/多模态预训练评测同时报 clean 与 adversarial accuracy（写清 ε/范数/攻击方法与种子）（#1042）；③ SIS/MISII 等 EDA 工具链语料注明输入格式与工艺库（#1043）。</td></tr>
+<tr><td><b>posttrain</b></td><td>① SFT/RL 小样本报告泛化与过拟合（学习曲线/验证集），避免把相关性写成因果（#1041）；② 对齐/RL 模型安全评测加入对抗扰动测试与对抗训练对照，写清 α、ε、早停集（#1042）。</td></tr>
+<tr><td><b>vision</b></td><td>① 视觉模型评测同时报 clean/adversarial（ε、L∞/L2、FGSM 等攻击、随机种子）（#1042）；② 高维特征/数据规模实验报多 seed 与误差棒，避免低维直觉（#1041）。</td></tr>
+<tr><td><b>harness</b></td><td>① 评测 manifest 记录 train/val/test 划分与防泄漏，报告过拟合检查与不确定性（#1041）；② 视觉/多模态判分加对抗鲁棒性项（攻击方法/ε/种子），不能只跑干净集（#1042）；③ 综合类 EDA 任务以行为等价 + 目标工艺网表判分，固定输入格式与基线工具版本（#1043）。</td></tr>
+<tr><td><b>data</b></td><td>① 数据配比/特征实验同时报数据规模与模型复杂度，避免把「更多数据」收益归给算法（#1041）；② 对抗样本/增强数据生成参数（ε、攻击方法）版本化入账（#1042）；③ 电路描述/基准数据记录 STT/STG/逻辑级格式与工艺库（#1043）。</td></tr>
+<tr><td><b>zhulong</b></td><td>① 消融结论区分相关与因果，报告对照/不确定性/多 seed（#1041）；② 鲁棒性评测报 ε、攻击预算与干净集对照，单独成表（#1042）；③ EDA 综合流程消融固定工具版本与行为等价检查口径（#1043）。</td></tr>
+<tr><td><b>designflow</b></td><td>① 造题/判分避免训练集信息泄漏到评测，报告划分与过拟合检查（#1041）；② 视觉/波形类题判分考虑最坏情形扰动与固定 ε/种子（#1042）；③ 时序综合类题要求行为等价检查 + 目标工艺库 + 输入格式，不给中间步骤提示（#1043）。</td></tr>
+</table>
+</div>
+
+<h3 class="sec">附 · 本轮检索与核验（r482 · 13:00 时窗）</h3>
+<div class="card">
+<table class="lines">
+<tr><th>项</th><th>详情</th></tr>
+<tr><td><b>A 轨</b></td><td>今日 5/5 已满（r473 一次收满）⇒ 0 新收；<code>SEEN.md</code> / <code>papers.jsonl</code>（532）不变。</td></tr>
+<tr><td><b>B 轨三源 / PDF</b></td><td>OpenAlex 3/3 <code>200</code>（4931 / 26502 / 1940）；Crossref 1/3 <code>200</code>（2707；#1042 arXiv DOI 404；#1043 技术报告无记录）；Semantic Scholar 3/3 <code>429</code> 未取得；PDF #1041 UW <code>200</code> 15,855,252 B / 10 页 / 8,180 词（&gt;5MB 仅 /tmp），#1042 arXiv <code>200</code> 1,036,360 B / 11 页 / 7,361 词，#1043 ERL <code>200</code> 3,850,213 B / 49 页 / 20,102 词；条目级查重 0。</td></tr>
+<tr><td><b>发信 / 回信</b></td><td>发信 +0 → <b>411</b>（今日 2/36；守 §4.5）；回信：IMAP INBOX 119（无增）⇒ 0 新；实质 22 封/21 人 ≈5.35% + 婉拒 4 = 26 封/24 人 ≈6.33%（26/411）。</td></tr>
+<tr><td><b>作者网</b></td><td>+9 → <b>1619</b>（X 252 不变）：#1611 Pedro Domingos（A 级）· #1612–#1619 SIS 8 位新作者（只建档）；既有 5 位增补代表作。</td></tr>
+<tr><td><b>每日译介</b></td><td>本轮 0 新（今日 2 篇达标：<code>2612.26972v1</code> + <code>2612.29384v1</code>）。</td></tr>
+</table>
+</div>
+
+
 <footer>
-  research 线 · 论文观察日报 · <b>2026-12-20</b>（r472 · 00:00 + r473 · 04:00〔05:00 补齐〕+ r474 · 06:00 + r475 · 07:00 + r476 · 08:00 + r477 · 09:00 + r478 · 09:00 重试 + r479 · 10:00 + r480 · 11:00 + r481 · 12:00）｜ A 轨 5/5 · B 轨 +27 → 1040（#1014–#1040）· 作者网 1610（X 252）· 发信 411（今日 2/36）· 回信 0 新（IMAP 119；实质 22 封/21 人 ≈5.35%）· 🆕 每日译介 2 篇：2612.26972v1（11 页）+ 2612.29384v1（45 页）｜ 生成时间：2026-12-20 12:0x CST ｜ 推荐 = 待读线索，非结论；所有数字为作者自报，未复现。
+  research 线 · 论文观察日报 · <b>2026-12-20</b>（r472 · 00:00 + r473 · 04:00〔05:00 补齐〕+ r474 · 06:00 + r475 · 07:00 + r476 · 08:00 + r477 · 09:00 + r478 · 09:00 重试 + r479 · 10:00 + r480 · 11:00 + r481 · 12:00 + r482 · 13:00）｜ A 轨 5/5 · B 轨 +30 → 1043（#1014–#1043）· 作者网 1619（X 252）· 发信 411（今日 2/36）· 回信 0 新（IMAP 119；实质 22 封/21 人 ≈5.35%）· 🆕 每日译介 2 篇：2612.26972v1（11 页）+ 2612.29384v1（45 页）｜ 生成时间：2026-12-20 13:0x CST ｜ 推荐 = 待读线索，非结论；所有数字为作者自报，未复现。
 </footer>
 </div>
 </body>

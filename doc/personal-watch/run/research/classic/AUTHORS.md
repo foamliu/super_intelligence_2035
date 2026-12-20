@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-20 13:0x · r482 · 13:00 时窗）**：作者 **1619** 人（编号最大 **1619**，本轮 **+9**：#1041 A Few Useful Things to Know About Machine Learning → **Pedro Domingos**（University of Washington；主页 `https://homes.cs.washington.edu/~pedrod/` `200` / 54,486 B 明文 `pedrod@cs.washington.edu` + PDF 尾注明文 ⇒ **A 级**；主页外链 `twitter.com/pmddomingos` 单源未核验；未发信：无 xianlun 中文版）/ #1042 Explaining and Harnessing Adversarial Examples → 3 位作者均既有：**#98 Ian J. Goodfellow** · **#605 Jonathon Shlens** · **#102 Christian Szegedy**（均增补 #1042，不新建档）/ #1043 SIS: A System for Sequential Circuit Synthesis → **Ellen M. Sentovich** · **Kanwar Jit Singh** · **Luciano Lavagno** · **Cho Moon** · **Rajeev Murgai** · **Alexander Saldanha** · **Hamid Savoj** · **Paul R. Stephan**（8；论文时 University of California, Berkeley EECS / ERL；PDF 未含邮箱、未检索 A 级现行页 ⇒ 只建档）；既有 **#664 Robert K. Brayton** / **#748 Alberto L. Sangiovanni-Vincentelli** 增补 #1043；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+0**：守 §4.5，本轮新收经典无 xianlun 中文版 ⇒ 不发信；今日 **2/36**）· 实质回信 **22 封 / 21 人 ≈5.35%**（22/411）· 婉拒 **4** · 自动 **1** · 退信 **27** · 无应答(>14d) **32** · 未到期 **325**（22+4+1+27+32+325=411 ✔；IMAP 只读 INBOX 119，无增）
 > **当前计数（2026-12-20 12:0x · r481 · 12:00 时窗）**：作者 **1610** 人（编号最大 **1610**，本轮 **+9**：#1038 Instance Normalization → **Dmitry Ulyanov** · **Andrea Vedaldi** · **Victor Lempitsky**（3；论文时 Skoltech & Yandex / University of Oxford / Skoltech；PDF 2016 旧邮箱不用于联系 ⇒ 只建档）/ #1039 A Neural Algorithm of Artistic Style → **Leon A. Gatys** · **Alexander S. Ecker** · **Matthias Bethge**（3；论文时 University of Tübingen / MPI for Biological Cybernetics / Baylor College of Medicine；PDF 2015 旧邮箱不用于联系 ⇒ 只建档）/ #1040 Practical Bayesian Optimization of Machine Learning Algorithms → **Jasper Snoek** · **Hugo Larochelle** · **Ryan P. Adams**（3；论文时 University of Toronto / Université de Sherbrooke / Harvard University；只建档）；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+0**：守 §4.5，现有译版候选均已发/同论文 ≤1，本轮新收经典无 xianlun 中文版 ⇒ 不发信；今日 **2/36**）· 实质回信 **22 封 / 21 人 ≈5.35%**（22/411）· 婉拒 **4** · 自动 **1** · 退信 **27** · 无应答(>14d) **32** · 未到期 **325**（22+4+1+27+32+325=411 ✔；IMAP 只读 INBOX 119，无增）
 > **当前计数（2026-12-20 11:0x · r480 · 11:00 时窗）**：作者 **1601** 人（编号最大 **1601**，本轮 **+30**：#1035 FunSearch → **Bernardino Romera-Paredes** · **Mohammadamin Barekatain** · **Alexander Novikov** · **Matej Balog** · **Manish Kumar** · **Emilien Dupont** · **Francisco J. R. Ruiz** · **Jordan S. Ellenberg** · **Pengming Wang** · **Omar Fawzi** · **Pushmeet Kohli** · **Alhussein Fawzi**（12；论文时 Google DeepMind / UW-Madison / Lyon；OpenAlex raw affiliation 见 `brp@google.com` / `pushmeet@google.com` / `afawzi@google.com`〔论文时，未核现行主页 ⇒ 只建档、不用于联系〕）/ #1036 gem5 → **Nathan L. Binkert** · **Bradford M. Beckmann** · **Gabriel Black** · **Steven K. Reinhardt** · **Ali G. Saidi** · **Arkaprava Basu** · **Joel Hestness** · **Derek R. Hower** · **Tushar Krishna** · **Somayeh Sardashti** · **Rathijit Sen** · **Korey Sewell** · **Muhammad Shoaib** · **Nilay Vaish** · **Mark D. Hill** · **David A. Wood**（16；论文时 HP Labs/AMD/Google/ARM/UW-Madison/MIT/UT Austin/U Michigan；只建档）/ #1037 BM25 → **Stephen E. Robertson** · **Hugo Zaragoza**（2；论文时 Microsoft Research UK / Yahoo! Research Spain；只建档）；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+0**：守 §4.5，本轮新收经典无 arXiv/TeX 源码且无 xianlun 中文版 ⇒ 不发信；今日 **2/36**）· 实质回信 **22 封 / 21 人 ≈5.35%**（22/411）· 婉拒 **4** · 自动 **1** · 退信 **27** · 无应答(>14d) **32** · 未到期 **325**（22+4+1+27+32+325=411 ✔；IMAP 只读 INBOX 119，无增）
 > **当前计数（2026-12-20 10:0x · r479 · 10:00 时窗）**：作者 **1571** 人（编号最大 **1571**，本轮 **+7**：#1032 BLEU → **Kishore Papineni**（论文时 IBM T. J. Watson Research Center；只建档）· **Salim Roukos**（论文时 IBM T. J. Watson Research Center；只建档）· **Todd Ward**（论文时 IBM T. J. Watson Research Center；只建档）· **Wei-Jing Zhu**（论文时 IBM T. J. Watson Research Center；只建档） / #1033 RANSAC → **Martin A. Fischler**（论文时 SRI International；只建档）· **Robert C. Bolles**（论文时 SRI International；只建档） / #1034 Lasso → **Robert Tibshirani**（论文时 University of Toronto；现 Stanford University；Stanford profile 页 `200` 未见明文邮箱 ⇒ 只建档）；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+0**：守 §4.5，现有译版候选均已发/同论文 ≤1，本轮新收经典无 arXiv/TeX 源码且无 xianlun 中文版 ⇒ 不发信；今日 **2/36**）· 实质回信 **22 封 / 21 人 ≈5.35%**（22/411）· 婉拒 **4** · 自动 **1** · 退信 **27** · 无应答(>14d) **32** · 未到期 **325**（22+4+1+27+32+325=411 ✔；IMAP 只读 INBOX 119，+1 为 Ollama 营销邮件、非回复）
@@ -1662,7 +1663,7 @@
 |:--|:--|
 | 姓名 | Ian J. Goodfellow（英文写信） |
 | 机构 | **Aisle**（AI 安全研究实验室，本人 X bio 自述 `Co-founder of stealth startup`；论文时期为 **Université de Montréal**，OpenAlex authorships） |
-| 代表论文 | Generative Adversarial Networks（arXiv `1406.2661`，**一作**，B 轨 **#102**）· Deep Learning with Differential Privacy（**#955**，CCS '16 pp. 308–318，2016，三作，共 7 作者；论文时 Google / 脚注 OpenAI，work done while at Google） |
+| 代表论文 | Generative Adversarial Networks（arXiv `1406.2661`，**一作**，B 轨 **#102**）· Deep Learning with Differential Privacy（**#955**，CCS '16 pp. 308–318，2016，三作，共 7 作者；论文时 Google / 脚注 OpenAI，work done while at Google）· Explaining and Harnessing Adversarial Examples（**#1042**，一作，arXiv `1412.6572v3`，ICLR 2015；论文时 Google） |
 | 邮箱 | **未找到**（无公开个人主页 / CV；未擅自用论文 PDF 上的旧地址） |
 | 主页 | **未找到现行个人主页** |
 | X 账号 | **@goodfellow_ian**（核验：`x.com/goodfellow_ian` `HTTP 200`，`og:title` = `Ian Goodfellow (@goodfellow_ian) on X`，bio = `Co-founder of stealth startup. Inventor of GANs…` ⇒ 身份自证） |
@@ -1722,7 +1723,7 @@
 |:--|:--|
 | 姓名 | Christian Szegedy（英文写信） |
 | 机构 | **Google**（OpenAlex authorships；现职本轮未核） |
-| 代表论文 | Batch Normalization（arXiv `1502.03167`，**二作**，B 轨 **#101**） |
+| 代表论文 | Batch Normalization（arXiv `1502.03167`，**二作**，B 轨 **#101**）· Explaining and Harnessing Adversarial Examples（**#1042**，三作，arXiv `1412.6572v3`，ICLR 2015；论文时 Google） |
 | 邮箱 | **未找到** |
 | 主页 | **未找到现行个人主页** |
 | X 账号 | **未找到 X**（未从任何可访问页面读到 handle） |
@@ -8507,7 +8508,7 @@
 |:--|:--|
 | 姓名 | Jonathon Shlens（英文姓名族属 ⇒ 英文写信） |
 | 机构 | **Google DeepMind**（本人主页自述 senior director of research and distinguished scientist，视觉/语言/物理接地） |
-| 代表论文 | **Rethinking the Inception Architecture for Computer Vision（Inception-v3）**（`1512.00567`，B 轨 **#643**，第 4 作者，2015 arXiv） |
+| 代表论文 | **Rethinking the Inception Architecture for Computer Vision（Inception-v3）**（`1512.00567`，B 轨 **#643**，第 4 作者，2015 arXiv）· Explaining and Harnessing Adversarial Examples（**#1042**，二作，arXiv `1412.6572v3`，ICLR 2015；论文时 Google） |
 | 邮箱 | **shlens@google.com**（A 级：论文 PDF 首页明文 2015；本人主页现署 Google DeepMind、域名一致 ⇒ 本轮据此发信） |
 | 主页 | <https://shlens.github.io/>（经代理 `200`，页面自述 Google DeepMind） |
 | X 账号 | **未找到 X**（`x.com/shlens` 返回 `200` 但无 `og:title` / bio，无法确认同一人 ⇒ 不认定、不猜其它 handle） |
@@ -9275,7 +9276,7 @@
 |:--|:--|
 | 姓名 | Robert K. Brayton（`语言=英文(判据=英文姓名族属 + 美国机构 UC Berkeley；无中文/日韩/欧洲母语信号)`） |
 | 机构 | **University of California, Berkeley（EECS；emeritus / 荣休）**（Espresso 一作；OpenAlex/Crossref 机构核） |
-| 代表论文 | **Logic Minimization Algorithms for VLSI Synthesis**（Espresso，`10.1007/978-1-4613-2821-6`，B 轨 #701，**一作**，Kluwer 1984，被引 OpenAlex 1,976 / Crossref 1,247）；长期贡献：逻辑综合、BDD（与 #699 Randal Bryant 同域）、ABC/ SIS 综合工具链 |
+| 代表论文 | **Logic Minimization Algorithms for VLSI Synthesis**（Espresso，`10.1007/978-1-4613-2821-6`，B 轨 #701，**一作**，Kluwer 1984，被引 OpenAlex 1,976 / Crossref 1,247）· SIS: A System for Sequential Circuit Synthesis（**#1043**，倒数第二作者，UCB/ERL M92/41，1992）；长期贡献：逻辑综合、BDD（与 #699 Randal Bryant 同域）、ABC/SIS 综合工具链 |
 | 邮箱 | 未找到明文（不猜；`people.eecs.berkeley.edu/~brayton/` GET `404`；`www2.eecs.berkeley.edu/Faculty/Homepages/brayton.html` GET `200` 但未读到 `mailto:` 明文） |
 | 主页 | <https://www2.eecs.berkeley.edu/Faculty/Homepages/brayton.html>（GET `200`） |
 | X 账号 | 未找到 X（不猜） |
@@ -10368,7 +10369,7 @@
 |:--|:--|
 | 姓名 | Alberto L. Sangiovanni-Vincentelli |
 | 机构 | University of California, Berkeley（EECS；主页 `people.eecs.berkeley.edu/~alberto/` 明文） |
-| 代表论文 | The TimberWolf placement and routing package（JSSC 1985，#750；通讯）· The Waveform Relaxation Method（IEEE TCAD 1982，#752；末位） |
+| 代表论文 | The TimberWolf placement and routing package（JSSC 1985，#750；通讯）· The Waveform Relaxation Method（IEEE TCAD 1982，#752；末位）· SIS: A System for Sequential Circuit Synthesis（**#1043**，末位作者，UCB/ERL M92/41，1992） |
 | 邮箱 | `alberto@eecs.berkeley.edu`（本人主页 `title.html` 明文，`HTTP 200` / 52,429 B，2026-12-10 实测，**A 级**） |
 | 主页 | <https://people.eecs.berkeley.edu/~alberto/> |
 | X 账号 | 未找到 X（不猜） |
@@ -21591,3 +21592,129 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | **贝叶斯优化 / 高斯过程 / 机器学习实验设计** → serves **zhulong / pretrain / vision / posttrain / harness / data**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+
+### 1611. Pedro Domingos（待跟踪（A 级邮箱已核，未发信）· A Few Useful Things to Know About Machine Learning）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Pedro Domingos（`语言=英文(判据=英文姓名族属 + 美国 University of Washington；未发信)`） |
+| 机构 | University of Washington（Paul G. Allen School of Computer Science & Engineering, Seattle；PDF 尾注 / 主页） |
+| 代表论文 | A Few Useful Things to Know About Machine Learning（**#1041** 独著，CACM 55(10):78–87，2012） |
+| 邮箱 | `pedrod@cs.washington.edu`（**A 级**：本人主页 `https://homes.cs.washington.edu/~pedrod/` `200` / 54,486 B 明文，2026-12-20 实测；PDF 尾注亦明文） |
+| 主页 | <https://homes.cs.washington.edu/~pedrod/> |
+| X 账号 | 主页外链 `twitter.com/pmddomingos`（单源；`x.com/pmddomingos` 经代理返回通用壳、无 `og:title` ⇒ 未核验、不计数） |
+| 状态 | **待跟踪**（未发信：无 xianlun 中文版，守 §4.5） |
+| 备注 | **机器学习方法论 / 概率图模型 / Markov logic networks** → serves **data / pretrain / posttrain / harness / zhulong / designflow / vision**；未发信：无 xianlun 中文版。 |
+
+
+### 1612. Ellen M. Sentovich（待跟踪（只建档）· SIS: A System for Sequential Circuit Synthesis）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ellen M. Sentovich（`语言=英文(判据=英文姓名族属 + 美国 UC Berkeley；未发信)`） |
+| 机构 | University of California, Berkeley（EECS / Electronics Research Laboratory，论文时；PDF 封面） |
+| 代表论文 | SIS: A System for Sequential Circuit Synthesis（**#1043** 一作，UCB/ERL M92/41，1992） |
+| 邮箱 | 未找到 A 级现行明文页（PDF 未含邮箱）⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **EDA 时序综合 / 综合工具链** → serves **designflow / harness / zhulong / data / pretrain**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+
+### 1613. Kanwar Jit Singh（待跟踪（只建档）· SIS）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kanwar Jit Singh（`语言=英文(判据=英文姓名族属 + 美国 UC Berkeley；未发信)`） |
+| 机构 | University of California, Berkeley（EECS，论文时；PDF 封面） |
+| 代表论文 | SIS: A System for Sequential Circuit Synthesis（**#1043** 二作） |
+| 邮箱 | 未找到 A 级现行明文页（PDF 未含邮箱）⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **EDA 时序综合 / 综合工具链** → serves **designflow / harness / zhulong / data / pretrain**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+
+### 1614. Luciano Lavagno（待跟踪（只建档）· SIS）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Luciano Lavagno（`语言=英文/意大利语称谓按后续核(判据=意大利姓名族属 + 论文时 UC Berkeley；未发信)`） |
+| 机构 | University of California, Berkeley（EECS，论文时；PDF 封面；现职未核） |
+| 代表论文 | SIS: A System for Sequential Circuit Synthesis（**#1043** 三作） |
+| 邮箱 | 未找到 A 级现行明文页（PDF 未含邮箱）⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **EDA 时序综合 / 异步电路 / 综合工具链** → serves **designflow / harness / zhulong / data / pretrain**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+
+### 1615. Cho Moon（待跟踪（只建档）· SIS）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Cho Moon（`语言=英文(判据=姓名族属未核 + 美国 UC Berkeley 论文时；未发信)`） |
+| 机构 | University of California, Berkeley（EECS，论文时；PDF 封面） |
+| 代表论文 | SIS: A System for Sequential Circuit Synthesis（**#1043** 四作） |
+| 邮箱 | 未找到 A 级现行明文页（PDF 未含邮箱）⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **EDA 时序综合 / 综合工具链** → serves **designflow / harness / zhulong / data / pretrain**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+
+### 1616. Rajeev Murgai（待跟踪（只建档）· SIS）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Rajeev Murgai（`语言=英文(判据=南亚姓名族属 + 美国 UC Berkeley 论文时；未发信)`） |
+| 机构 | University of California, Berkeley（EECS，论文时；PDF 封面；现职未核） |
+| 代表论文 | SIS: A System for Sequential Circuit Synthesis（**#1043** 五作） |
+| 邮箱 | 未找到 A 级现行明文页（PDF 未含邮箱）⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **EDA 时序综合 / 逻辑优化 / 综合工具链** → serves **designflow / harness / zhulong / data / pretrain**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+
+### 1617. Alexander Saldanha（待跟踪（只建档）· SIS）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alexander Saldanha（`语言=英文(判据=姓名族属未核 + 美国 UC Berkeley 论文时；未发信)`） |
+| 机构 | University of California, Berkeley（EECS，论文时；PDF 封面） |
+| 代表论文 | SIS: A System for Sequential Circuit Synthesis（**#1043** 六作） |
+| 邮箱 | 未找到 A 级现行明文页（PDF 未含邮箱）⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **EDA 时序综合 / 综合工具链** → serves **designflow / harness / zhulong / data / pretrain**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+
+### 1618. Hamid Savoj（待跟踪（只建档）· SIS）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hamid Savoj（`语言=英文(判据=姓名族属未核 + 美国 UC Berkeley 论文时；未发信)`） |
+| 机构 | University of California, Berkeley（EECS，论文时；PDF 封面） |
+| 代表论文 | SIS: A System for Sequential Circuit Synthesis（**#1043** 七作） |
+| 邮箱 | 未找到 A 级现行明文页（PDF 未含邮箱）⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **EDA 时序综合 / 逻辑优化 / 综合工具链** → serves **designflow / harness / zhulong / data / pretrain**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+
+### 1619. Paul R. Stephan（待跟踪（只建档）· SIS）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Paul R. Stephan（`语言=英文(判据=英文姓名族属 + 美国 UC Berkeley 论文时；未发信)`） |
+| 机构 | University of California, Berkeley（EECS，论文时；PDF 封面） |
+| 代表论文 | SIS: A System for Sequential Circuit Synthesis（**#1043** 八作） |
+| 邮箱 | 未找到 A 级现行明文页（PDF 未含邮箱）⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **EDA 时序综合 / 综合工具链** → serves **designflow / harness / zhulong / data / pretrain**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
