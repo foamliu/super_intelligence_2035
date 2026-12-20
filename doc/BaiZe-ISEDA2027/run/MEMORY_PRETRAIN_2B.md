@@ -10,7 +10,7 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（18:41·12-20·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——**ckpt 550000 ✅ 18:40 刚落盘**（latest_checkpointed=550000·iter_0550000 已存 /nas_train/.../code/BaiZe-ISEDA2027/nemo_experiments/baize2b/checkpoints）·master Step Time **7.75–8.05s / 900–936 TFLOP/s/GPU**（log mtime 18:40 持续推进）·worker 末条 iteration **16:58:51 iter 549240/700000**（lm loss 1.4939·grad-norm 0.086·lr 1e-3·GBS 256·**0 NaN·0 skip**；summary 行 ~180 iter 刷一次滞后，实际已到 550000）·**nvidia-smi .12 8 卡 82–100% / ~75GB**·**L1 540k ✅60.50%**·**L2 540k ✅COMPLETE Avg=22.67%**（两 autoq sleeping 300s，550k 下轮 cycle 拾起）·进程全活 ppid=1：relay v2 **693857**·data loop **520833**(deepseek·last push **18:29:07 ✅ 活跃**)·L1 autoq **1288663**·L2 autoq **2611414**·pretrain loop **2403755**·inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**·git **0 ahead/0 behind** 干净·工作树仅别线文件 modified 🚫 不 commit。
+> 📋 **心跳（18:45·12-20·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——**ckpt 550000 ✅ 18:39 落盘**（latest_checkpointed=550000·iter_0550000 + hf_iter_550000 18:44 已转）·**L1 autoq 550k 已启动**（GGUF bz2b-550000-f16.gguf DONE 18:44:58·eval limit=100 跑中）·L2 autoq 下轮 cycle 拾起 550k·nvidia-smi .12 8 卡 94–100%/~75GB·进程全活 ppid=1：relay v2 **693857**·data loop **520833**(deepseek-v4-pro-cloud) ·L1 autoq **1288663**·L2 autoq **2611414**·pretrain loop **2403755**·inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**·git **0 ahead/0 behind** 干净·工作树仅别线文件 modified 🚫 不 commit。
 
 > 📦 18:08/18:24/18:35/18:37 四条例行巡检心跳已归档（均无新令·训练 549240 健康·ckpt 548000·L1 540k 60.50%·L2 540k COMPLETE 22.67%·relay v2 693857/data 520833 deepseek/L1 autoq 1288663/L2 autoq 2611414 均 ppid=1 健康）
 
