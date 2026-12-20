@@ -259,8 +259,70 @@
 </table>
 </div>
 
+
+<h3 class="sec">B 轨 · 经典论文 +3 → 1082（r495 · 01:00 时窗 · #1080–#1082）</h3>
+<div class="card">
+<h4>#1080 · Translating Embeddings for Modeling Multi-relational Data（TransE · 知识图谱平移嵌入）</h4>
+<table class="lines">
+<tr><th>作者 / 机构</th><td>Antoine Bordes · Nicolas Usunier · Alberto García-Durán 等 5 位（Université de Technologie de Compiègne – CNRS / Heudiasyc；Google, New York〔PDF 首页〕）</td></tr>
+<tr><th>年份 / 出处</th><td>2013 · NIPS 2013 pp.1–9 · 无 DOI · HAL <code>hal-00920777v1</code></td></tr>
+<tr><th>被引数</th><td>OpenAlex <b>9729</b> / Crossref 未收录 / Semantic Scholar <code>429</code> 未取得（查询日 2026-12-21；禁跨源比较）— ≥500</td></tr>
+<tr><th>一句话贡献</th><td>提出 TransE：把多关系数据中的关系解释为低维实体嵌入上的平移（h+ℓ≈t），模型简单参数少；在 WordNet/Freebase 链接预测上显著优于当时 SOTA，并可扩展到 1M 实体 / 25k 关系 / 17M+ 训练样本。</td></tr>
+<tr><th>与我们工作的关系</th><td><b>data（主）</b> 多关系/知识库表示与链接预测、实体关系数据建模；<b>zhulong / designflow（次）</b> 候选补全与 filtered 指标口径；<b>harness / pretrain / posttrain（次）</b> 低维表示与负采样协议。</td></tr>
+<tr><th>核验</th><td>条目级查重 0；OpenAlex 200（9729）；Crossref 未收录；S2 429；PDF HAL 200 / 339,019 B / 10 页（含 HAL 封面，正文 9 页）/ 6,165 词。</td></tr>
+</table>
+</div>
+<div class="card">
+<h4>#1081 · Learning Deep Architectures for AI（深度架构与逐层无监督预训练）</h4>
+<table class="lines">
+<tr><th>作者 / 机构</th><td>Yoshua Bengio（论文时 Université de Montréal / Mila〔OpenAlex〕）</td></tr>
+<tr><th>年份 / 出处</th><td>2009 · Foundations and Trends® in Machine Learning 2(1):1–127 · DOI <code>10.1561/2200000006</code></td></tr>
+<tr><th>被引数</th><td>OpenAlex <b>9935</b>（ebook 记录 1145 已标不合计）/ Crossref <b>6117</b> / Semantic Scholar <code>429</code> 未取得（查询日 2026-12-21）— ≥500</td></tr>
+<tr><th>一句话贡献</th><td>讨论深层架构为何能表达高层抽象及搜索其参数空间的困难；评述以单层无监督模型（如 RBM）作积木逐层构建更深模型（如 Deep Belief Networks）的学习算法与动机/原则。</td></tr>
+<tr><th>与我们工作的关系</th><td><b>pretrain（主）</b> 深层架构动机、逐层无监督预训练思想源头；<b>posttrain（主）</b> 预训练→适配两阶段的历史参照；<b>data / harness / zhulong / designflow / vision（次）</b> 层级表示与训练预算口径（2009 历史语境，不作现代 SOTA 依据）。</td></tr>
+<tr><th>核验</th><td>条目级查重 0；OpenAlex 200（9935）；Crossref 200（6117）；S2 429；PDF 未取〔Now Publishers 403；UMontreal 镜像 404〕，摘要据 OpenAlex。</td></tr>
+</table>
+</div>
+<div class="card">
+<h4>#1082 · Generalization through Memorization: Nearest Neighbor Language Models（kNN-LM · 最近邻语言模型）</h4>
+<table class="lines">
+<tr><th>作者 / 机构</th><td>Urvashi Khandelwal · Omer Levy · Dan Jurafsky 等 5 位（Stanford University / Facebook AI Research〔PDF 首页〕）</td></tr>
+<tr><th>年份 / 出处</th><td>2020 · ICLR 2020 · arXiv:1911.00172v2 · DOI <code>10.48550/arxiv.1911.00172</code></td></tr>
+<tr><th>被引数</th><td>OpenAlex <b>1412</b> / Crossref 未收录 / Semantic Scholar <code>429</code> 未取得（查询日 2026-12-21）— ≥500</td></tr>
+<tr><th>一句话贡献</th><td>提出 kNN-LM：把预训练语言模型与 k 近邻模型线性插值（近邻按 LM 嵌入距离检索）；WikiText-103 上无需额外训练达到 PPL 15.79（较此前 SOTA 降 2.9），并可通过更换 datastore 做领域自适应，特别帮助长尾稀有模式。</td></tr>
+<tr><th>与我们工作的关系</th><td><b>data / pretrain（主）</b> datastore 构建与防泄漏、长尾覆盖、PPL 与检索增强对照；<b>posttrain（次）</b> 只换 datastore 不更新参数的领域自适应基线；<b>harness / zhulong / designflow（次）</b> 检索式无训练基线与 PPL 口径；<b>vision（次）</b> 相似度检索思想。</td></tr>
+<tr><th>核验</th><td>条目级查重 0；arXiv API 200（1911.00172v2；published 2019-11-01）；OpenAlex 200（1412）；Crossref 未收录；S2 429；PDF arXiv v2 200 / 451,453 B / 13 页 / 6,660 词。</td></tr>
+</table>
+</div>
+
+<h3 class="sec">对各线的可执行建议（6 线 · r495 增量）</h3>
+<div class="card">
+<table class="lines">
+<tr><th>线</th><th>可执行建议（r495）</th></tr>
+<tr><td><b>pretrain</b></td><td>① 检索增强对照：KNN-LM 的 datastore 规模/k/λ 三轴单独报（#1082）；② 逐层无监督预训练只作历史基线，记录层数/数据量/优化器（#1081）；③ 多关系嵌入可作实体表示对照，但不把 h+ℓ≈t 假设写入通用预训练配方（#1080）。</td></tr>
+<tr><td><b>posttrain</b></td><td>① 领域自适应加「只换 datastore 不更新参数」基线，和 LoRA/全参微调比成本-效果（#1082）；② 预训练→适配历史口径写清年代，不混用 2009 结论（#1081）；③ 关系任务用 TransE 报 filtered MRR/Hits@10 与实体划分（#1080）。</td></tr>
+<tr><td><b>vision</b></td><td>① 最近邻检索可做零训练相似度基线，报 datastore 来源与划分防泄漏（#1082）；② 深层架构/逐层无监督只作表示学习背景，不替代现代自监督对照（#1081）；③ 关系/图嵌入不直接外推到像素级视觉任务（#1080）。</td></tr>
+<tr><td><b>harness</b></td><td>① 评测表加入无训练 kNN 检索基线列，标 datastore/距离/k/λ（#1082）；② 链接预测必报 filtered setting 与负采样数（#1080）；③ 复现记录数据集划分/随机种子/超参（#1081/#1082）。</td></tr>
+<tr><td><b>data</b></td><td>① 构建领域 datastore 按文档/时间隔离，禁止测试题或同分布泄漏（#1082）；② 知识/关系数据报实体数/关系数/三元组数与实体级划分（#1080）；③ 语料统计长尾/稀有模式覆盖，配合检索基线评估（#1082）。</td></tr>
+<tr><td><b>zhulong</b></td><td>① EDA-Flow-Bench 可加 kNN 检索式无训练基线，报 λ/k、datastore、时间成本（#1082）；② 关系/知识型任务若用嵌入，报 filtered MRR/Hits@10 与负采样数（#1080）；③ 论文数字注明 datastore 是否含测试集/同分布数据（#1082）。</td></tr>
+<tr><td><b>designflow</b></td><td>① 造题时若用近邻检索辅助，禁止把测试题本身放进 datastore 判过关（#1082）；② 关系/知识型题判分记录 filtered 设置与负采样口径（#1080）；③ 历史方法数字与现代模型分表，不混比（#1081）。</td></tr>
+</table>
+</div>
+
+<h3 class="sec">附 · 本轮检索与核验（r495 · 01:00 时窗）</h3>
+<div class="card">
+<table class="lines">
+<tr><th>项</th><th>详情</th></tr>
+<tr><td><b>A 轨</b></td><td>今日 5/5 已于 r493 收满 ⇒ 本轮 0 新收；SEEN / papers.jsonl（537）不变。</td></tr>
+<tr><td><b>B 轨三源 / PDF</b></td><td>OpenAlex 3/3 200（9729 / 9935 / 1412）；Crossref 1/3 200（#1081 6117；#1080/#1082 未收录）；Semantic Scholar 3/3 429 未取得；PDF 2/3 200（#1080 HAL 339,019 B / 10 页 / 6,165 词；#1082 arXiv v2 451,453 B / 13 页 / 6,660 词；#1081 未取 Now Publishers 403）；查询日 2026-12-21，禁跨源比较；条目级查重 0。</td></tr>
+<tr><td><b>发信 / 回信</b></td><td>发信 +0 → <b>411</b>（今日 0/36；守 §4.5：本轮新收经典无 xianlun 中文版 ⇒ 不发）；回信：IMAP INBOX <b>116</b>（与 r494 一致、无增）⇒ 0 新；实质 22 封/21 人 ≈5.35% + 婉拒 4 = 26 封/24 人 ≈6.33%（26/411）；退信 27、无应答(&gt;14d) 32、未到期 325 ⇒ 411 ✔。</td></tr>
+<tr><td><b>作者网</b></td><td>+5 → <b>1683</b>（X 252 不变）：#1679 Nicolas Usunier / #1680 Alberto García-Durán / #1681 Oksana Yakhnenko / #1682 Urvashi Khandelwal / #1683 Dan Jurafsky（均只建档）；既有 #1235 Antoine Bordes / #1233 Jason Weston / #110 Yoshua Bengio / #1485 Omer Levy / #228 Luke Zettlemoyer / #231 Mike Lewis 增补 #1080–#1082。</td></tr>
+<tr><td><b>每日译介</b></td><td>本轮 0 新（今日 1 篇达标：<code>2612.28351v1</code>，r493 已上线）；<code>0807.3917v1</code> BLOCKED 缺 <code>pstricks.tex</code>；🎬 每日视频建议 18:00 时窗。</td></tr>
+</table>
+</div>
+
 <footer>
-  research 线 · 论文观察日报 · <b>2026-12-21</b>（r494 · 00:00 重试窗）｜ A 轨 5/5 · B 轨 +6 → 1079（#1074–#1079）· 作者网 1678（X 252）· 发信 411（今日 0/36）· 回信 0 新（IMAP 116；实质 22 封/21 人 ≈5.35%）· 每日译介 1 篇：2612.28351v1（14 页）｜ 生成时间：2026-12-21 00:4x CST ｜ 推荐 = 待读线索，非结论；所有数字为作者自报，未复现。
+  research 线 · 论文观察日报 · <b>2026-12-21</b>（r495 · 01:00 时窗）｜ A 轨 5/5 · B 轨 +9 → 1082（#1074–#1082）· 作者网 1683（X 252）· 发信 411（今日 0/36）· 回信 0 新（IMAP 116；实质 22 封/21 人 ≈5.35%）· 每日译介 1 篇：2612.28351v1（14 页）｜ 生成时间：2026-12-21 01:2x CST ｜ 推荐 = 待读线索，非结论；所有数字为作者自报，未复现。
 </footer>
 </div>
 </body>

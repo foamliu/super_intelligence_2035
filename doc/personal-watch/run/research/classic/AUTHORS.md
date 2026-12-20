@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-21 01:0x · r495 · 01:00 时窗）**：作者 **1683** 人（编号最大 **1683**，本轮 **+5**：#1080 TransE → **Nicolas Usunier**（论文时 Université de Technologie de Compiègne – CNRS, Heudiasyc UMR 7253〔PDF 首页〕；PDF 2013 旧邮箱 `nusunier@utc.fr` ⇒ 只建档；语言=法文）· **Alberto García-Durán**（同上；PDF 2013 旧邮箱 `agarciad@utc.fr` ⇒ 只建档；语言=西班牙语）· **Oksana Yakhnenko**（论文时 Google, New York〔PDF 首页〕；PDF 2013 旧邮箱 `oksana@google.com` ⇒ 只建档；语言=英文）；#1082 kNN-LM → **Urvashi Khandelwal**（论文时 Stanford University〔PDF 首页〕；PDF 2020 旧邮箱 `urvashik@stanford.edu` ⇒ 只建档；语言=英文）· **Dan Jurafsky**（论文时 Stanford University；PDF 2020 旧邮箱 `jurafsky@stanford.edu` ⇒ 只建档；语言=英文）；既有 #1235 Antoine Bordes / #1233 Jason Weston / #110 Yoshua Bengio / #1485 Omer Levy / #228 Luke Zettlemoyer / #231 Mike Lewis 增补 #1080–#1082 代表作（不新建档）；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+0**：守 §4.5，本轮新收经典无 xianlun 中文版 ⇒ 不发信；今日 **0/36**）· 实质回信 **22 封 / 21 人 ≈5.35%**（22/411）· 婉拒 **4** · 自动 **1** · 退信 **27** · 无应答(>14d) **32** · 未到期 **325**（22+4+1+27+32+325=411 ✔；IMAP 只读 INBOX 116，无增）
 > **当前计数（2026-12-21 00:3x · r494 · 00:00 重试窗）**：作者 **1678** 人（编号最大 **1678**，本轮 **+9**：#1077 Get To The Point → **Abigail See**（论文时 Stanford University〔PDF 首页〕；PDF 首页明文 `abisee@stanford.edu`〔2017 旧邮箱〕⇒ 只建档）；#1078 HotpotQA → **Peng Qi**（论文时 Stanford University；`pengqi@cs.stanford.edu`〔2018 旧邮箱〕⇒ 只建档）· **Saizheng Zhang**（论文时 Mila, Université de Montréal；`saizheng.zhang@umontreal.ca`〔2018 旧邮箱〕⇒ 只建档）· **William W. Cohen**（论文时 Google AI；`wcohen@google.com`〔2018 旧邮箱〕⇒ 只建档）；#1079 ImageBind → **Rohit Girdhar** · **Alaaeldin El-Nouby** · **Mannat Singh** · **Kalyan Vasudev Alwala** · **Armand Joulin**（均论文时 FAIR, Meta AI〔PDF 首页〕；无明文邮箱 ⇒ 只建档）；既有 #292 Peter J. Liu / #459 Christopher D. Manning / #352 & #416 Zhilin Yang / #110 Yoshua Bengio / #311 Ruslan Salakhutdinov / #248 Zhuang Liu / #565 Ishan Misra 增补 #1077–#1079 代表作（不新建档））；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+0**：守 §4.5，本轮新收经典无 xianlun 中文版 ⇒ 不发信；今日 **0/36**）· 实质回信 **22 封 / 21 位作者**（22/411 ≈ **5.35%**）· 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）· 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **325** ⇒ 22+4+1+27+32+325 = **411** ✔；回复合计 **26 封 / 24 人 ≈6.33%**（26/411；IMAP 只读 INBOX 116，无增）
 > **当前计数（2026-12-21 00:0x · r493 · 00:00 时窗）**：作者 **1669** 人（编号最大 **1669**，本轮 **+4**：#1074 PageRank → **Terry A. Winograd**（论文时 Stanford University〔OpenAlex〕；只建档）；#1075 DeepWalk → **Bryan Perozzi** · **Rami Al-Rfou** · **Steven Skiena**（论文时 Stony Brook University〔PDF 首页〕；PDF 首页明文 `@cs.stonybrook.edu`〔2014 旧邮箱〕⇒ 只建档；未发信：无 xianlun 中文版）；既有 #984 Lawrence Page / #983 Sergey Brin / #1633 Rajeev Motwani 增补 #1074，既有 #247 Quoc V. Le / #360 Tomas Mikolov 增补 #1076；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+0**；今日 **0/36**）· 实质回信 **22 封 / 21 位作者**（22/411 ≈ **5.35%**）· 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）· 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **325** ⇒ 22+4+1+27+32+325 = **411** ✔；回复合计 **26 封 / 24 人 ≈6.33%**（26/411）
 > **当前计数（2026-12-20 23:0x · r492 · 23:00 时窗）**：作者 **1665** 人（编号最大 **1665**，本轮 **+1**：`#1073` A Unified Architecture for NLP → **Ronan Collobert**（论文时 NEC Labs America〔OpenAlex〕；无 A 级明文现行页 ⇒ 只建档；语言=法文〔判据=姓名族属 + 法国/英语机构，母语称谓+英文兜底口径〕）；既有 #858 David E. Rumelhart（留史）/ #859 Geoffrey E. Hinton / #860 Ronald J. Williams / #91 Geoffrey Hinton / #109 Yann LeCun / #110 Yoshua Bengio / #994 Léon Bottou / #1233 Jason Weston / #995 Patrick Haffner 增补 #1071–#1073 代表作（不新建档））；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+0**：守 §4.5，本轮新收经典无 xianlun 中文版 ⇒ 不发信；今日 **2/36**）· 实质回信 **22 封 / 21 人 ≈5.35%**（22/411）· 婉拒 **4** · 自动 **1** · 退信 **27** · 无应答(>14d) **32** · 未到期 **325**（22+4+1+27+32+325=411 ✔；IMAP 只读 INBOX 119，无增）
@@ -1847,7 +1848,7 @@
 |:--|:--|
 | 姓名 | Yoshua Bengio |
 | 机构 | Université de Montréal · Mila（科学总监）· LawZero（据本人 X bio） |
-| 代表论文 | Deep Learning（Nature 2015，B 轨 #110，二作）· A Neural Probabilistic Language Model（**#882**，JMLR 2003，一作）· Understanding the Difficulty of Training Deep Feedforward Neural Networks（**#985**，AISTATS 2010，二作；Xavier 归一化初始化）· Algorithms for Hyper-Parameter Optimization（**#1054**，NIPS 2011，三作；TPE/GP）· 注意力 / 神经概率语言模型系列 |
+| 代表论文 | Deep Learning（Nature 2015，B 轨 #110，二作）· A Neural Probabilistic Language Model（**#882**，JMLR 2003，一作）· Understanding the Difficulty of Training Deep Feedforward Neural Networks（**#985**，AISTATS 2010，二作；Xavier 归一化初始化）· Learning Deep Architectures for AI（**#1081**，2009，一作；Foundations and Trends in ML 2(1):1–127）· Algorithms for Hyper-Parameter Optimization（**#1054**，NIPS 2011，三作；TPE/GP）· 注意力 / 神经概率语言模型系列 |
 | 邮箱 | **未找到**（`iro.umontreal.ca/~bengioy/` 返回 **反爬挑战页**（Anubis，`HTTP 200` 但正文是 challenge）；`mila.quebec/en/directory/yoshua-bengio` `200` / 209,040 B 只有**媒体联系人** `medias@mila.quebec`，**非本人邮箱**）⇒ **不猜、不发信** |
 | 主页 | <https://yoshuabengio.org/>（`200` / 48,108 B）· Mila 目录页（`200`） |
 | X 账号 | **@Yoshua_Bengio**（核验：Mila 目录页 `href="https://x.com/yoshua_bengio?lang=en"` + `x.com/Yoshua_Bengio` 页面 `og:title` = `Yoshua Bengio (@Yoshua_Bengio) on X`、bio 自述 `Turing Award recipient ... @UMontreal, @LawZero_ & @Mila_Quebec`） |
@@ -3660,7 +3661,7 @@
 |:--|:--|
 | 姓名 | Luke Zettlemoyer（非中/日/韩姓名族属 ⇒ 英文信） |
 | 机构 | **University of Washington**（Paul G. Allen School of Computer Science & Engineering；BART 末位作者，B 轨 #246；论文时期 Facebook AI 兼职） |
-| 代表论文 | **BART: Denoising Sequence-to-Sequence Pre-training**（`1910.13461`，ACL 2020）· 另参与常识推理 / 语义解析多条线 |
+| 代表论文 | **BART: Denoising Sequence-to-Sequence Pre-training**（`1910.13461`，ACL 2020）· Generalization through Memorization: Nearest Neighbor Language Models（**#1082**，ICLR 2020，四作）· 另参与常识推理 / 语义解析多条线 |
 | 邮箱 | **`lsz@cs.washington.edu`**（**B 级**：UW 官方教职页 `https://www.cs.washington.edu/people/faculty/lsz` 实测 `HTTP 200` / 115,720 B，页内明文 `Email: lsz@cs.washington.edu`；🚫 不用 2019 年 PDF 旧地址） |
 | 主页 | <https://www.cs.washington.edu/people/faculty/lsz>（`200`） |
 | X 账号 | **未找到**（`x.com` 直连与代理均 `000`；🚫 不猜 handle） |
@@ -3699,7 +3700,7 @@
 |:--|:--|
 | 姓名 | Mike Lewis（非中/日/韩姓名族属 ⇒ 英文信） |
 | 机构 | **Meta AI（论文时期 Facebook AI Research）**（B 轨 #246 BART 一作） |
-| 代表论文 | **BART**（`1910.13461`，ACL 2020） |
+| 代表论文 | **BART**（`1910.13461`，ACL 2020）· Generalization through Memorization: Nearest Neighbor Language Models（**#1082**，ICLR 2020，五作） |
 | 邮箱 | **未找到**（本轮未核到可确认的现行个人页 / 机构人员页；🚫 不猜 `@fb.com` 地址，🚫 不用 2019 年 PDF 旧地址） |
 | 主页 | **未找到** |
 | X 账号 | **未找到**（`x.com` 不可达；🚫 不猜 handle） |
@@ -16686,7 +16687,7 @@
 |:--|:--|
 | 姓名 | Jason Weston（`语言=英文(判据=英语姓名族属 + 美国机构 Facebook AI Research〔论文时〕；未发信)`） |
 | 机构 | 论文时 **Facebook AI Research, New York**（PDF 首页） |
-| 代表论文 | Memory Networks（**#941**，ICLR 2015，一作） |
+| 代表论文 | **Translating Embeddings for Modeling Multi-relational Data（TransE，#1080，NIPS 2013，四作）** · Memory Networks（**#941**，ICLR 2015，一作） |
 | 邮箱 | 无 A 级明文现行邮箱（PDF 首页仅 2014 年 `jase@fb.com` 旧地址，未核现行）⇒ 不猜、不发信 |
 | 主页 | 未找到（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -16712,7 +16713,7 @@
 |:--|:--|
 | 姓名 | Antoine Bordes（`语言=英文(判据=法语姓名族属 + 美国机构 Facebook AI Research〔论文时〕；未发信)`） |
 | 机构 | 论文时 **Facebook AI Research, New York**（PDF 首页） |
-| 代表论文 | Memory Networks（**#941**，ICLR 2015，三作） |
+| 代表论文 | **Translating Embeddings for Modeling Multi-relational Data（TransE，#1080，NIPS 2013，一作）** · Memory Networks（**#941**，ICLR 2015，三作） |
 | 邮箱 | 无 A 级明文现行邮箱（PDF 首页仅 2014 年 `abordes@fb.com` 旧地址，未核现行）⇒ 不猜、不发信 |
 | 主页 | 未找到（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -19964,7 +19965,7 @@
 |:--|:--|
 | 姓名 | Omer Levy（`语言=英文(判据=以色列姓名族属 + Facebook AI Research；未发信)`） |
 | 机构 | Facebook AI Research（论文时）〔论文 PDF 首页〕 |
-| 代表论文 | code2vec: Learning Distributed Representations of Code（**#1009**，arXiv:1803.09473v5，POPL 2019，三作） |
+| 代表论文 | code2vec: Learning Distributed Representations of Code（**#1009**，arXiv:1803.09473v5，POPL 2019，三作）· Generalization through Memorization: Nearest Neighbor Language Models（**#1082**，ICLR 2020，二作） |
 | 邮箱 | 未找到 A 级明文现行页（`people.csail.mit.edu/omerlevy/` `403` / `omerlevy.net` `000`）⇒ 只建档 |
 | 主页 | 未找到可访问现行页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -22553,3 +22554,72 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | **多模态表示 / 视觉-语言模型** → serves **vision / data / pretrain / harness / zhulong / designflow / posttrain**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+### 1679. Nicolas Usunier（待跟踪（只建档）· TransE #1080 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Nicolas Usunier（`语言=法文(判据=法语姓名族属 + 法国机构；未发信)`） |
+| 机构 | 论文时 **Université de Technologie de Compiègne – CNRS, Heudiasyc UMR 7253, Compiègne, France**〔PDF 首页 + OpenAlex〕 |
+| 代表论文 | Translating Embeddings for Modeling Multi-relational Data（**#1080** 二作；NIPS 2013 pp.1–9，HAL `hal-00920777`） |
+| 邮箱 | PDF 首页明文 `nusunier@utc.fr`（2013 旧邮箱，未核现行）⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **知识图谱嵌入 / 多关系数据 / 自然语言处理** → serves **data / zhulong / designflow / harness / pretrain / posttrain**；未发信：仅 2013 旧邮箱 + 无 xianlun 中文版。 |
+
+
+### 1680. Alberto García-Durán（待跟踪（只建档）· TransE #1080 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alberto García-Durán（`语言=西班牙语(判据=西语姓名族属 + 法国机构；未发信)`） |
+| 机构 | 论文时 **Université de Technologie de Compiègne – CNRS, Heudiasyc UMR 7253, Compiègne, France**〔PDF 首页 + OpenAlex〕 |
+| 代表论文 | Translating Embeddings for Modeling Multi-relational Data（**#1080** 三作；NIPS 2013 pp.1–9，HAL `hal-00920777`） |
+| 邮箱 | PDF 首页明文 `agarciad@utc.fr`（2013 旧邮箱，未核现行）⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **知识图谱嵌入 / 多关系数据 / 机器学习** → serves **data / zhulong / designflow / harness / pretrain / posttrain**；未发信：仅 2013 旧邮箱 + 无 xianlun 中文版。 |
+
+
+### 1681. Oksana Yakhnenko（待跟踪（只建档）· TransE #1080 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Oksana Yakhnenko（`语言=英文(判据=姓名族属不明确 + 美国机构 Google；英文兜底；未发信)`） |
+| 机构 | 论文时 **Google, 111 8th Avenue, New York, NY, USA**〔PDF 首页 + OpenAlex〕 |
+| 代表论文 | Translating Embeddings for Modeling Multi-relational Data（**#1080** 五作；NIPS 2013 pp.1–9，HAL `hal-00920777`） |
+| 邮箱 | PDF 首页明文 `oksana@google.com`（2013 旧邮箱，未核现行）⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **多关系数据表示 / 机器学习** → serves **data / zhulong / designflow / harness / pretrain / posttrain**；未发信：仅 2013 旧邮箱 + 无 xianlun 中文版。 |
+
+
+### 1682. Urvashi Khandelwal（待跟踪（只建档）· kNN-LM #1082 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Urvashi Khandelwal（`语言=英文(判据=印度姓名族属 + 美国机构 Stanford University；英文兜底；未发信)`） |
+| 机构 | 论文时 **Stanford University**〔PDF 首页 + OpenAlex〕 |
+| 代表论文 | Generalization through Memorization: Nearest Neighbor Language Models（**#1082** 一作；ICLR 2020，arXiv:1911.00172v2） |
+| 邮箱 | PDF 首页明文 `urvashik@stanford.edu`（2020 旧邮箱，未核现行）⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **自然语言处理 / 语言模型 / 检索增强与最近邻记忆** → serves **data / pretrain / posttrain / harness / zhulong / designflow / vision**；未发信：仅 2020 旧邮箱 + 无 xianlun 中文版。 |
+
+
+### 1683. Dan Jurafsky（待跟踪（只建档）· kNN-LM #1082 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Dan Jurafsky（`语言=英文(判据=英语姓名族属 + 美国机构 Stanford University；未发信)`） |
+| 机构 | 论文时 **Stanford University**〔PDF 首页 + OpenAlex〕 |
+| 代表论文 | Generalization through Memorization: Nearest Neighbor Language Models（**#1082** 三作；ICLR 2020，arXiv:1911.00172v2） |
+| 邮箱 | PDF 首页明文 `jurafsky@stanford.edu`（2020 旧邮箱，未核现行）⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **自然语言处理 / 语言模型 / 计算语言学** → serves **data / pretrain / posttrain / harness / zhulong / designflow / vision**；未发信：仅 2020 旧邮箱 + 无 xianlun 中文版。 |
