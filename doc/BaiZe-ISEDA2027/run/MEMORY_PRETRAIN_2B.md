@@ -10,7 +10,7 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（19:28·12-20·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——master Step Time **7.75–8.33s / 870–936 TFLOP/s/GPU**（8.33/8.27s 偶发高点非三连）·`.12` 8 GPU **98–100%/~75GB** 全活·ckpt **iter_0550000 ✅**（18:39 落盘·latest_checkpointed=550000）·**L1 autoq 550k eval limit=100 跑中**（GGUF f16 18:44 DONE）·**L2 autoq 550k gsm8k 逐题推进**（HF ~70s/题）·进程全活 ppid=1：relay v2 **693857**(ops_relay_v2.sh·state=.last_run_id.12=366·etime 4d)·data loop **520833**(deepseek-v4-pro-cloud✅)·L1 autoq **1288663**·L2 autoq **2611414**·pretrain loop **2403755**·inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**·git **0 ahead/0 behind**·工作树仅别线文件 modified 🚫 不 commit。
+> 📋 **心跳（19:32·12-20·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——`.12` 8 GPU **100%/~75GB** 全活（8×GPU 训练进程·torchrun rank0·master_addr=10.239.2.12）·master log iteration 行 548000/550000·ckpt **iter_0550000 ✅**（18:39 落盘·GGUF f16 18:44 DONE）·**L1 autoq 550k eval limit=100 跑中**（GGUF DONE 18:44:58）·**L2 autoq 550k gsm8k 37/100 acc=2.7% 逐题推进**（HF ~70s/题）·进程全活 ppid=1：relay v2 **693857**·data loop **520833**(deepseek-v4-pro-cloud✅)·L1 autoq **1288663**·L2 autoq **2611414**·pretrain loop **2403755**·inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**·git **0 ahead/0 behind**·工作树仅别线文件 modified 🚫 不 commit。
 
 > 📋 **心跳（19:24·12-20·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——nvidia-smi .12 8 卡 63–100%/~75GB·ckpt **550000** ✅（18:39 落盘·hf_iter_550000 18:44 已转·GGUF bz2b-550000-f16.gguf 4.2G DONE 18:44）·L1 550k eval limit=100 跑中·L2 550k gsm8k 逐题推进中（32/100 acc=3.1%·HF ~70s/题）·进程全活 ppid=1：relay v2 **693857**(ops_relay_v2.sh, state=.last_run_id.12=366)/data loop **520833**(deepseek-v4-pro-cloud)/L1 autoq **1288663**/L2 autoq **2611414**/pretrain loop **2403755**·inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**·git 0 ahead/0 behind 干净·工作树仅别线文件 modified 🚫 不 commit。
 
