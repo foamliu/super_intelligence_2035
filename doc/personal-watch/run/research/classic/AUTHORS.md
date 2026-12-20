@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-21 03:0x · r496 · 03:00 时窗）**：作者 **1692** 人（编号最大 **1692**，本轮 **+9**：#1083 DARTS → **Hanxiao Liu**（论文时 CMU；PDF 首页明文 `hanxiaol@cs.cmu.com`〔疑似笔误，2018 旧邮箱〕⇒ 只建档；语言=中文〔判据=拼音姓名族属〕）· **Yiming Yang**（论文时 CMU；PDF 明文 `yiming@cs.cmu.edu`〔2018 旧邮箱〕、`https://www.cs.cmu.edu/~yiming/` 本轮 `000` ⇒ 只建档；语言=中文〔判据=拼音姓名族属〕）；既有 #406 Karen Simonyan 增补 #1083；#1084 Hyperband → **Lisha Li**（论文时 CMU；PDF 明文 `lishal@cs.cmu.edu`〔2018 旧邮箱〕⇒ 只建档；语言=中文〔判据=拼音姓名族属〕）· **Kevin Jamieson**（论文时 University of Washington；PDF 明文 `jamieson@cs.washington.edu`〔2018 旧邮箱〕⇒ 只建档；语言=英文）· **Giulia DeSalvo**（论文时 Google Research；PDF 明文 `giuliad@google.com`〔2018 旧邮箱〕⇒ 只建档；语言=英文〔意大利姓名族属，英文兜底〕）· **Afshin Rostamizadeh**（论文时 Google Research；PDF 明文 `rostami@google.com`〔2018 旧邮箱〕⇒ 只建档；语言=英文〔姓名族属不明确，英文兜底〕）· **Ameet Talwalkar**（论文时 CMU / Determined AI；PDF 明文 `talkal@cmu.edu`〔2018 旧邮箱〕⇒ 只建档；语言=英文〔印度姓名族属〕）；#1085 CBMC → **Daniel Kroening**（论文时 CMU；现 Oxford 官方页 `https://www.cs.ox.ac.uk/people/daniel.kroening/` `200` 无个人明文邮箱 ⇒ 只建档；语言=德文称谓问候+英文正文〔判据=德文姓名族属；未发信〕）· **Flavio Lerda**（论文时 CMU；无 A 级明文现行页 ⇒ 只建档；语言=英文〔意大利姓名族属，英文兜底〕）；既有 #794 Edmund M. Clarke 增补 #1085；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+0**：守 §4.5，本轮新收经典无 xianlun 中文版 ⇒ 不发信；今日 **0/36**）· 实质回信 **23 封 / 22 位作者**（23/411 ≈ **5.60%**）· 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）· 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **324** ⇒ 23+4+1+27+32+324 = **411** ✔；回复合计 **27 封 / 25 人 ≈6.57%**（27/411；IMAP 只读 INBOX 117，无增）
 > **当前计数（2026-12-21 02:0x · r495 · 02:00 时窗）**：作者 **1683** 人（编号最大 **1683**，本轮 **+5**：#1080 Geman & Geman → **Stuart Geman**（论文时 Division of Applied Mathematics, Brown University〔PubMed / OpenAlex〕；PDF 未取、无明文邮箱 ⇒ 只建档）· **Donald Geman**（论文时 Department of Mathematics and Statistics, University of Massachusetts Amherst；只建档）；#1081 Kleinberg → **Jon M. Kleinberg**（论文时 Cornell University CS〔PDF 首页〕；PDF 1999 旧邮箱 `kleinber@cs.cornell.edu`、未核现行 ⇒ 只建档）；#1082 McCulloch & Pitts → **Warren S. McCulloch**（论文时 University of Illinois；只留史）· **Walter H. Pitts**（论文时 The University of Chicago；只留史）；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+0**：守 §4.5；今日 **0/36**）· 实质回信 **23 封 / 22 位作者**（23/411 ≈ **5.60%**；🆕 r495 收到 #383 Qimin Xu 许齐敏实质回信 `2612.28436`）· 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）· 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **324** ⇒ 23+4+1+27+32+324 = **411** ✔；回复合计（实质+婉拒）**27 封 / 25 人 ≈6.57%**（27/411；IMAP 只读 INBOX 117，含 12-21 01:12 新实质回信）
 > **当前计数（2026-12-21 00:3x · r494 · 00:00 重试窗）**：作者 **1678** 人（编号最大 **1678**，本轮 **+9**：#1077 Get To The Point → **Abigail See**（论文时 Stanford University〔PDF 首页〕；PDF 首页明文 `abisee@stanford.edu`〔2017 旧邮箱〕⇒ 只建档）；#1078 HotpotQA → **Peng Qi**（论文时 Stanford University；`pengqi@cs.stanford.edu`〔2018 旧邮箱〕⇒ 只建档）· **Saizheng Zhang**（论文时 Mila, Université de Montréal；`saizheng.zhang@umontreal.ca`〔2018 旧邮箱〕⇒ 只建档）· **William W. Cohen**（论文时 Google AI；`wcohen@google.com`〔2018 旧邮箱〕⇒ 只建档）；#1079 ImageBind → **Rohit Girdhar** · **Alaaeldin El-Nouby** · **Mannat Singh** · **Kalyan Vasudev Alwala** · **Armand Joulin**（均论文时 FAIR, Meta AI〔PDF 首页〕；无明文邮箱 ⇒ 只建档）；既有 #292 Peter J. Liu / #459 Christopher D. Manning / #352 & #416 Zhilin Yang / #110 Yoshua Bengio / #311 Ruslan Salakhutdinov / #248 Zhuang Liu / #565 Ishan Misra 增补 #1077–#1079 代表作（不新建档））；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+0**：守 §4.5，本轮新收经典无 xianlun 中文版 ⇒ 不发信；今日 **0/36**）· 实质回信 **22 封 / 21 位作者**（22/411 ≈ **5.35%**）· 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）· 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **325** ⇒ 22+4+1+27+32+325 = **411** ✔；回复合计 **26 封 / 24 人 ≈6.33%**（26/411；IMAP 只读 INBOX 116，无增）
 > **当前计数（2026-12-21 00:0x · r493 · 00:00 时窗）**：作者 **1669** 人（编号最大 **1669**，本轮 **+4**：#1074 PageRank → **Terry A. Winograd**（论文时 Stanford University〔OpenAlex〕；只建档）；#1075 DeepWalk → **Bryan Perozzi** · **Rami Al-Rfou** · **Steven Skiena**（论文时 Stony Brook University〔PDF 首页〕；PDF 首页明文 `@cs.stonybrook.edu`〔2014 旧邮箱〕⇒ 只建档；未发信：无 xianlun 中文版）；既有 #984 Lawrence Page / #983 Sergey Brin / #1633 Rajeev Motwani 增补 #1074，既有 #247 Quoc V. Le / #360 Tomas Mikolov 增补 #1076；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+0**；今日 **0/36**）· 实质回信 **22 封 / 21 位作者**（22/411 ≈ **5.35%**）· 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）· 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **325** ⇒ 22+4+1+27+32+325 = **411** ✔；回复合计 **26 封 / 24 人 ≈6.33%**（26/411）
@@ -5929,7 +5930,7 @@
 |:--|:--|
 | 姓名 | Karen Simonyan（亚美尼亚裔姓名 + 英/美机构 ⇒ `语言=英文`） |
 | 机构 | **University of Oxford / Visual Geometry Group**（VGG 论文发表时，2014；据论文署名） |
-| 代表论文 | **Very Deep Convolutional Networks for Large-Scale Image Recognition**（VGG，`1409.1556`，B 轨 #438，一作） |
+| 代表论文 | **Very Deep Convolutional Networks for Large-Scale Image Recognition**（VGG，`1409.1556`，B 轨 #438，一作）；**DARTS: Differentiable Architecture Search**（arXiv:1806.09055，ICLR 2019，B 轨 **#1083**，二作） |
 | 邮箱 | **未找到**（未定位可核的当前个人主页 / 公开邮箱 ⇒ 按红线不猜地址） |
 | 主页 | **未找到**（未定位当前个人主页） |
 | X 账号 | **未找到 X**（不猜 handle） |
@@ -10980,7 +10981,7 @@
 |:--|:--|
 | 姓名 | Edmund M. Clarke |
 | 机构 | **Carnegie Mellon University**（CMU；论文时 CMU〔未逐字核〕） |
-| 代表论文 | Symbolic Model Checking: 10^20 States and Beyond（Information and Computation 1992，**#780**，二作）；Counterexample-Guided Abstraction Refinement（CAV 2000 LNCS 1855:154–169，**#990**，一作） |
+| 代表论文 | Symbolic Model Checking: 10^20 States and Beyond（Information and Computation 1992，**#780**，二作）；Counterexample-Guided Abstraction Refinement（CAV 2000 LNCS 1855:154–169，**#990**，一作）；A Tool for Checking ANSI-C Programs（TACAS 2004 LNCS 2988:168–176，**#1085**，一作） |
 | 邮箱 | `emc@cs.cmu.edu`（CMU 官方个人页 `https://www.cs.cmu.edu/~emc/` 页内明文，`HTTP 200`，2026-12-11 03:0x 实测；**A 级**） |
 | 主页 | https://www.cs.cmu.edu/~emc/ |
 | X 账号 | 未找到 X（不猜） |
@@ -22623,3 +22624,129 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **只留史** |
 | 备注 | **神经元阈值逻辑 / 网络计算** → serves **pretrain / posttrain / vision / data / harness / zhulong / designflow**；只留史，不发信。 |
+
+
+### 1684. Hanxiao Liu（待跟踪（只建档）· DARTS #1083 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hanxiao Liu（`语言=中文(判据=拼音姓名族属 + 论文时 CMU；未发信)`） |
+| 机构 | 论文时 **Carnegie Mellon University**〔PDF 首页〕 |
+| 代表论文 | DARTS: Differentiable Architecture Search（**#1083** 一作；ICLR 2019，arXiv:1806.09055v2） |
+| 邮箱 | PDF 首页明文 `hanxiaol@cs.cmu.com`〔疑似笔误；2018 旧邮箱，未核现行主页〕⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **可微架构搜索 / 神经网络结构搜索** → serves **pretrain / zhulong / designflow / harness / data / vision / posttrain**；未发信：仅旧/疑似笔误邮箱 + 无 xianlun 中文版。 |
+
+
+### 1685. Yiming Yang（待跟踪（只建档）· DARTS #1083 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yiming Yang（`语言=中文(判据=拼音姓名族属 + 论文时 CMU；未发信)`） |
+| 机构 | 论文时 **Carnegie Mellon University**〔PDF 首页〕 |
+| 代表论文 | DARTS: Differentiable Architecture Search（**#1083** 三作；ICLR 2019，arXiv:1806.09055v2） |
+| 邮箱 | PDF 首页明文 `yiming@cs.cmu.edu`〔2018 旧邮箱〕；`https://www.cs.cmu.edu/~yiming/` 本轮 `000` ⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **机器学习 / 文本挖掘 / 信息检索 / NAS** → serves **pretrain / zhulong / designflow / harness / data / vision / posttrain**；未发信：仅旧邮箱 + 无 xianlun 中文版。 |
+
+
+### 1686. Lisha Li（待跟踪（只建档）· Hyperband #1084 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Lisha Li（`语言=中文(判据=拼音姓名族属 + 论文时 CMU；未发信)`） |
+| 机构 | 论文时 **Carnegie Mellon University**〔PDF 首页〕 |
+| 代表论文 | Hyperband: A Novel Bandit-Based Approach to Hyperparameter Optimization（**#1084** 一作；JMLR 18(185):1–52，2018，arXiv:1603.06560v4） |
+| 邮箱 | PDF 首页明文 `lishal@cs.cmu.edu`〔2018 旧邮箱，未核现行主页〕⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **超参优化 / bandit / 早停与资源分配** → serves **zhulong / harness / pretrain / data / posttrain / vision / designflow**；未发信：仅旧邮箱 + 无 xianlun 中文版。 |
+
+
+### 1687. Kevin Jamieson（待跟踪（只建档）· Hyperband #1084 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kevin Jamieson（`语言=英文(判据=英语姓名族属 + 美国 University of Washington；未发信)`） |
+| 机构 | 论文时 **University of Washington**〔PDF 首页〕 |
+| 代表论文 | Hyperband: A Novel Bandit-Based Approach to Hyperparameter Optimization（**#1084** 二作；JMLR 18(185):1–52，2018，arXiv:1603.06560v4） |
+| 邮箱 | PDF 首页明文 `jamieson@cs.washington.edu`〔2018 旧邮箱，未核现行主页〕⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **bandit / 主动学习 / 超参优化** → serves **zhulong / harness / pretrain / data / posttrain / vision / designflow**；未发信：仅旧邮箱 + 无 xianlun 中文版。 |
+
+
+### 1688. Giulia DeSalvo（待跟踪（只建档）· Hyperband #1084 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Giulia DeSalvo（`语言=英文(判据=意大利姓名族属 + 美国 Google Research；英文兜底；未发信)`） |
+| 机构 | 论文时 **Google Research, New York**〔PDF 首页〕 |
+| 代表论文 | Hyperband: A Novel Bandit-Based Approach to Hyperparameter Optimization（**#1084** 三作；JMLR 18(185):1–52，2018，arXiv:1603.06560v4） |
+| 邮箱 | PDF 首页明文 `giuliad@google.com`〔2018 旧邮箱，未核现行主页〕⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **在线学习 / bandit / 理论分析** → serves **zhulong / harness / pretrain / data / posttrain / vision / designflow**；未发信：仅旧邮箱 + 无 xianlun 中文版。 |
+
+
+### 1689. Afshin Rostamizadeh（待跟踪（只建档）· Hyperband #1084 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Afshin Rostamizadeh（`语言=英文(判据=姓名族属不明确 + 美国 Google Research；英文兜底；未发信)`） |
+| 机构 | 论文时 **Google Research, New York**〔PDF 首页〕 |
+| 代表论文 | Hyperband: A Novel Bandit-Based Approach to Hyperparameter Optimization（**#1084** 四作；JMLR 18(185):1–52，2018，arXiv:1603.06560v4） |
+| 邮箱 | PDF 首页明文 `rostami@google.com`〔2018 旧邮箱，未核现行主页〕⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **机器学习 / 超参优化 / 回归与学习理论** → serves **zhulong / harness / pretrain / data / posttrain / vision / designflow**；未发信：仅旧邮箱 + 无 xianlun 中文版。 |
+
+
+### 1690. Ameet Talwalkar（待跟踪（只建档）· Hyperband #1084 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ameet Talwalkar（`语言=英文(判据=印度姓名族属 + 美国 CMU / Determined AI；未发信)`） |
+| 机构 | 论文时 **Carnegie Mellon University / Determined AI**〔PDF 首页〕 |
+| 代表论文 | Hyperband: A Novel Bandit-Based Approach to Hyperparameter Optimization（**#1084** 五作；JMLR 18(185):1–52，2018，arXiv:1603.06560v4） |
+| 邮箱 | PDF 首页明文 `talkal@cmu.edu`〔2018 旧邮箱，未核现行主页〕⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **机器学习系统 / 超参优化 / 分布式训练** → serves **zhulong / harness / pretrain / data / posttrain / vision / designflow**；未发信：仅旧邮箱 + 无 xianlun 中文版。 |
+
+
+### 1691. Daniel Kroening（待跟踪（只建档）· CBMC #1085 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Daniel Kroening（`语言=德文称谓问候+英文正文(判据=德文姓名族属 + 英国机构；未发信)`） |
+| 机构 | 论文时 **Carnegie Mellon University**〔PDF 首页〕；现 Oxford 官方页 `https://www.cs.ox.ac.uk/people/daniel.kroening/` `200` |
+| 代表论文 | A Tool for Checking ANSI-C Programs（**#1085** 二作；TACAS 2004 LNCS 2988:168–176，DOI `10.1007/978-3-540-24730-2_15`） |
+| 邮箱 | PDF 无明文邮箱；Oxford 官方页本轮 `200` 仅院系通用邮箱、无个人明文 ⇒ 只建档 |
+| 主页 | <https://www.cs.ox.ac.uk/people/daniel.kroening/>（`200`） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **形式验证 / 有界模型检查 / 程序分析 / SAT/SMT** → serves **harness / designflow / zhulong / data / pretrain / posttrain / vision**；未发信：无 A 级现行明文个人邮箱 + 无 xianlun 中文版。 |
+
+
+### 1692. Flavio Lerda（待跟踪（只建档）· CBMC #1085 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Flavio Lerda（`语言=英文(判据=意大利姓名族属 + 美国机构；英文兜底；未发信)`） |
+| 机构 | 论文时 **Carnegie Mellon University**〔PDF 首页〕 |
+| 代表论文 | A Tool for Checking ANSI-C Programs（**#1085** 三作；TACAS 2004 LNCS 2988:168–176，DOI `10.1007/978-3-540-24730-2_15`） |
+| 邮箱 | PDF 无明文邮箱；无 A 级现行明文页 ⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **形式验证 / 软件工程 / 程序分析** → serves **harness / designflow / zhulong / data / pretrain / posttrain / vision**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |

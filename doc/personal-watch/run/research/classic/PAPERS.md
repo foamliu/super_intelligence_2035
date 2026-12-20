@@ -9,6 +9,7 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
+**本轮快照（r496 · 2026-12-21 03:0x · 03:00 时窗）**：累计 **1085** 条（**r496 +3 → 1085**（承接 r495 的 #1080–#1082 = 1082；A 轨今日 5/5 已满 ⇒ 0 新收；B 轨补「DARTS 可微架构搜索 / Hyperband 多臂老虎机超参优化 / CBMC ANSI-C 有界模型检查」三处真空白，条目级查重 0 命中）：#1083 DARTS: Differentiable Architecture Search〔Liu · Simonyan · Yang，论文时 CMU / DeepMind / CMU；ICLR 2019，arXiv:1806.09055v2；OA 5514 / CR 未收录（arXiv DOI 404）/ S2 429 未取得；连续松弛搜索空间 + 梯度下降搜索、CIFAR-10 2.76±0.09% test error（3.3M 参数）、ImageNet 26.7% top-1（mobile）、比非可微 NAS 快数个数量级；PDF arXiv 200 / 636,787 B / 13 页 / 7,409 词；serves pretrain/zhulong/designflow/harness/data/vision/posttrain〕· #1084 Hyperband: A Novel Bandit-Based Approach to Hyperparameter Optimization〔Li · Jamieson · DeSalvo · Rostamizadeh · Talwalkar，论文时 CMU / University of Washington / Google Research；JMLR 18(185):1–52，2018，arXiv:1603.06560v4；OA 2691 / CR 未收录（JMLR 无 DOI）/ S2 429 未取得；纯探索非随机无限臂 bandit + 随机配置自适应资源分配/早停、相对贝叶斯优化最高 >10× 加速；PDF arXiv 200 / 1,799,612 B / 52 页 / 23,030 词；serves zhulong/harness/pretrain/data/posttrain/vision/designflow〕· #1085 A Tool for Checking ANSI-C Programs〔Clarke · Kroening · Lerda，论文时 Carnegie Mellon University；TACAS 2004 LNCS 2988:168–176，DOI 10.1007/978-3-540-24730-2_15；OA 1790 / CR 895 / S2 429 未取得；Bounded Model Checking + 指针/动态内存/递归/浮点支持、unwinding assertions 保证边界充分、SAT 反例提取与 GUI 调试、可与 Verilog 对照；PDF Springer 200 / 417,693 B / 9 页 / 2,792 词；serves harness/designflow/zhulong/data/pretrain/posttrain/vision〕；本轮归属：pretrain +3 · posttrain +3 · vision +3 · harness +3 · data +3 · zhulong +3 · designflow +3；查询日 2026-12-21，禁跨源比较。A 轨今日 5/5（r493 一次收满）。）
 **本轮快照（r495 · 2026-12-21 02:0x · 02:00 时窗）**：累计 **1082** 条（**r495 +3 → 1082**（承接 r494 的 #1077–#1079 = 1079；A 轨今日 5/5 已满 ⇒ 0 新收；B 轨补「Stochastic Relaxation, Gibbs Distributions 与 MAP 图像恢复 / Authoritative Sources in a Hyperlinked Environment（HITS）/ A Logical Calculus of the Ideas Immanent in Nervous Activity（阈值逻辑神经元）」三处真空白，条目级查重 0 命中）：#1080 Stochastic Relaxation, Gibbs Distributions, and the Bayesian Restoration of Images〔Stuart Geman · Donald Geman，论文时 Brown University / University of Massachusetts Amherst；IEEE TPAMI PAMI-6(6):721–741，1984-11，DOI `10.1109/TPAMI.1984.4767596`；OA **21240** / CR **13274** / S2 **20256**；PDF 未取〔IEEE closed〕，摘要据 PubMed PMID 22499653 / OpenAlex；Gibbs/MRF 图像模型 + 退火/Gibbs 松弛 MAP 估计；vision/data/pretrain 主，posttrain/zhulong/harness/designflow 次〕· #1081 Authoritative Sources in a Hyperlinked Environment〔Jon M. Kleinberg，Cornell University；Journal of the ACM 46(5):604–632，1999-09，DOI `10.1145/324133.324140`；OA **9748** / CR **5869** / S2 **11475**；PDF Cornell 200 / 34 页 / 14,496 词；权威-枢纽（HITS）算法与链接图特征向量；data/harness/zhulong/designflow 主，pretrain/posttrain/vision 次〕· #1082 A logical calculus of the ideas immanent in nervous activity〔Warren S. McCulloch · Walter H. Pitts，论文时 University of Illinois / University of Chicago；The Bulletin of Mathematical Biophysics 5(4):115–133，1943-12，DOI `10.1007/BF02478259`；OA **27549** / CR **14431** / S2 未取得；PDF 未取〔Springer closed〕，贡献据题名/公认表述；阈值逻辑神经元与网络计算奠基；pretrain/posttrain/vision 主，data/harness/zhulong/designflow 次〕；本轮归属：pretrain +2 · posttrain +2 · vision +2 · harness +2 · data +2 · zhulong +2 · designflow +2；查询日 2026-12-21，禁跨源比较。A 轨今日 5/5（r493 一次收满）。）
 
 **本轮快照（r494 · 2026-12-21 00:3x · 00:00 重试窗）**：累计 **1079** 条（**r494 +3 → 1079**（承接 r493 的 #1074–#1076 = 1076；A 轨今日 5/5 已满 ⇒ 0 新收；B 轨补「Get To The Point 指针-生成摘要网络 / HotpotQA 多跳可解释问答数据集 / ImageBind 六模态联合嵌入」三处真空白）：#1077 Get To The Point: Summarization with Pointer-Generator Networks〔Abigail See · Peter J. Liu · Christopher D. Manning，Stanford University / Google Brain；ACL 2017 pp.1073–1083，DOI `10.18653/v1/P17-1099`，arXiv:1704.04368v2；OA **4558**（会议版；arXiv 版 1059）/ CR **1632** / S2 **4778**；PDF arXiv 200 / 20 页 / 10,753 词；pointer-generator + coverage，CNN/DM 较当时 abstractive SOTA 至少 +2 ROUGE；data/zhulong/harness/posttrain/pretrain/vision/designflow〕· #1078 HotpotQA: A Dataset for Diverse, Explainable Multi-hop Question Answering〔Zhilin Yang · Peng Qi · Saizheng Zhang 等 7 位，CMU / Stanford / Mila / CIFAR / Google AI；EMNLP 2018 pp.2369–2380，DOI `10.18653/v1/D18-1259`，arXiv:1809.09600v1；OA **5781**（会议版；preprint 1555）/ CR **1232** / S2 **6455**；PDF arXiv 200 / 12 页 / 7,568 词；113k 维基问答对、多文档支撑推理、句子级支撑事实、事实比较题；harness/data/posttrain/zhulong/designflow/pretrain/vision〕· #1079 ImageBind: One Embedding Space To Bind Them All〔Rohit Girdhar · Alaaeldin El-Nouby · Zhuang Liu 等 7 位，FAIR / Meta AI；CVPR 2023 Highlighted Paper pp.15180–15190，DOI `10.1109/CVPR52729.2023.01457`，arXiv:2305.05665v2；OA **2505** / CR **1020** / S2 429 未取得；PDF arXiv v2 200 / 15 页 / 11,349 词〔5,482,135 B >5MB 仅 /tmp〕；六模态联合嵌入、仅图像配对即可绑定、零样本跨模态迁移；vision/data/pretrain/harness/zhulong/designflow/posttrain〕；条目级查重 0；本轮归属：pretrain +3 · posttrain +3 · vision +3 · harness +3 · data +3 · zhulong +3 · designflow +3）
@@ -17512,3 +17513,48 @@
 | 与我们工作的关系 | **pretrain / posttrain / vision（主 · 阈值神经元模型与网络计算的理论源头、历史定位）**；**data / harness / zhulong / designflow（次 · 神经元/逻辑门类比与模型结构背景）**。动作：① 讨论早期神经元模型与现代网络差异时引用原文题名与出处，不把 1943 结论外推为现代深度网络能力；② 需精确论断时先取 PDF 核验；③ 仅作背景/模型史引用，不作现代基准对照。 |
 | 首次收录 | **2026-12-21**（r495 · 02:00 时窗） |
 | 核验状态 | 条目级查重 0（`A logical calculus` / `McCulloch` / `Pitts` 均 0 命中）；OpenAlex **`200`**（27549；W1995341919；1943；5(4):115–133；2 位作者；OA closed）+ Crossref **`200`**（14431；DOI；1943-12）+ Semantic Scholar 未取得（DOI not found）+ PubMed EFetch **`200`**（PMID 2185863 仅书目）+ PDF 未取（Springer closed）。 |
+
+## 1083. DARTS: Differentiable Architecture Search（Liu · Simonyan · Yang · 可微架构搜索 / 连续松弛）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | DARTS: Differentiable Architecture Search |
+| 作者（前 3） | Hanxiao Liu · Karen Simonyan · Yiming Yang（共 **3** 位；论文时 **Carnegie Mellon University** / **DeepMind** / **Carnegie Mellon University**〔PDF 首页〕） |
+| 年份 | **2018**（arXiv:1806.09055v2 提交 2018-06-24 / 更新 2019-04-23；ICLR 2019〔arXiv comment〕） |
+| 会议 / 期刊 | **International Conference on Learning Representations (ICLR 2019)**；OpenAlex 记 DOI `10.48550/arxiv.1806.09055`（arXiv DOI）；Crossref 未收录（DOI 404） |
+| 被引数 | OpenAlex **5514**（W2810075754）/ Crossref 未收录（`10.48550/arxiv.1806.09055` `404`）/ Semantic Scholar `429` 未取得（查询日 **2026-12-21**；禁跨源比较）— ≥500 |
+| arXiv / DOI | arXiv:1806.09055v2 ｜ <https://arxiv.org/abs/1806.09055> ｜ DOI <https://doi.org/10.48550/arxiv.1806.09055> ｜ PDF arXiv `200` / 636,787 B / 13 页 / 7,409 词（已读摘要与首页） |
+| 一句话贡献 | 据 PDF 摘要：把架构搜索表述为**可微**问题——对离散搜索空间做**连续松弛**，用梯度下降高效搜索卷积/循环单元；CIFAR-10 上 2.76±0.09% test error（3.3M 参数）、迁移 ImageNet（mobile 设置）26.7% top-1，比非可微（进化/RL）NAS 快数个数量级。 |
+| 与我们工作的关系 | **pretrain（主 · 架构/单元搜索与迁移、可微松弛思路）/ zhulong（主 · NAS 成本与搜索空间消融口径）/ designflow（主 · 架构搜索/设计空间探索的可微方法参照）/ harness（主 · NAS 评测与计算预算口径）**；**data / vision / posttrain（次 · 单元结构迁移与搜索空间）**。动作：① 若做结构/配置搜索，报告搜索成本（GPU 天/墙钟）与随机基线，不只报最终分数；② 迁移设置需注明源数据集、搜索空间与参数量；③ 不把 CIFAR/ImageNet 结论外推到 EDA/agent 设计空间。 |
+| 首次收录 | **2026-12-21**（r496 · 03:00 时窗） |
+| 核验状态 | 条目级查重 0（`DARTS` / `Differentiable Architecture Search` / `1806.09055` 均 0 命中）；arXiv API **`200`**（1806.09055v2；published 2018-06-24；comment 逐字 `Published at ICLR 2019`）+ OpenAlex **`200`**（5514；W2810075754；2018；3 位作者；摘要已核）+ Crossref `404`（arXiv DOI）+ Semantic Scholar `429` 未取得 + PDF arXiv **`200`**（636,787 B / 13 页 / 7,409 词）。 |
+
+## 1084. Hyperband: A Novel Bandit-Based Approach to Hyperparameter Optimization（Li · Jamieson · DeSalvo · Rostamizadeh · Talwalkar · bandit 早停超参优化）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Hyperband: A Novel Bandit-Based Approach to Hyperparameter Optimization |
+| 作者（前 3） | Lisha Li · Kevin Jamieson · Giulia DeSalvo · Afshin Rostamizadeh · Ameet Talwalkar（共 **5** 位；论文时 **Carnegie Mellon University** / **University of Washington** / **Google Research** / **Google Research** / **Carnegie Mellon University & Determined AI**〔PDF 首页〕） |
+| 年份 | **2018**（JMLR 18(185):1–52，2018-04；arXiv:1603.06560v4 提交 2016-03-21 / 更新 2018-06-18〔Updated to JMLR version〕） |
+| 会议 / 期刊 | **Journal of Machine Learning Research (JMLR)** 18(185):1–52, 2018；无 DOI（JMLR 无 DOI）；相关会议版 ICLR 2017（OpenAlex 另记 205） |
+| 被引数 | OpenAlex **2691**（W2963815651；另 ICLR 2017 记录 W2752331852 记 205，不合计）/ Crossref 未收录（JMLR 无 DOI；检索仅返回他文）/ Semantic Scholar `429` 未取得（查询日 **2026-12-21**；禁跨源比较）— ≥500 |
+| arXiv / DOI | arXiv:1603.06560v4 ｜ <https://arxiv.org/abs/1603.06560> ｜ 无 DOI ｜ PDF arXiv `200` / 1,799,612 B / 52 页 / 23,030 词（已读摘要与首页） |
+| 一句话贡献 | 据 PDF 摘要：把超参优化表述为**纯探索非随机无限臂 bandit**（预定义资源如迭代数/样本数/特征数分配给随机采样配置）；提出 **Hyperband** 用自适应资源分配与早停加速随机搜索并给出理论性质；在深度学习与核方法问题上相对贝叶斯优化最高取得 >10× 加速。 |
+| 与我们工作的关系 | **zhulong（主 · 消融/超参搜索预算与早停口径）/ harness（主 · 资源受限评测与 early-stopping 对照）/ pretrain（主 · 大规模调参资源分配）**；**data / posttrain / vision / designflow（次 · 预算分配与搜索协议）**。动作：① 超参/消融搜索报告资源单位（迭代/样本/token）、早停规则与总预算；② 与随机搜索/贝叶斯优化做同预算对照，不只报最佳配置；③ 不把不同资源定义下的加速倍数直接横比。 |
+| 首次收录 | **2026-12-21**（r496 · 03:00 时窗） |
+| 核验状态 | 条目级查重 0（`Hyperband` / `1603.06560` / `Bandit-Based Approach` 均 0 命中）；arXiv API **`200`**（1603.06560v4；published 2016-03-21；comment 逐字 `Updated to JMLR version`）+ OpenAlex **`200`**（2691；W2963815651；JMLR；5 位作者；摘要已核）+ Crossref 未收录（JMLR 无 DOI）+ Semantic Scholar `429` 未取得 + PDF arXiv **`200`**（1,799,612 B / 52 页 / 23,030 词）。 |
+
+## 1085. A Tool for Checking ANSI-C Programs（Clarke · Kroening · Lerda · CBMC 有界模型检查）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | A Tool for Checking ANSI-C Programs |
+| 作者（前 3） | Edmund Clarke · Daniel Kroening · Flavio Lerda（共 **3** 位；论文时 **Carnegie Mellon University**〔PDF 首页〕） |
+| 年份 | **2004**（TACAS 2004, LNCS 2988, pp.168–176，2004〔PDF 首页 / Crossref〕） |
+| 会议 / 期刊 | **Tools and Algorithms for the Construction and Analysis of Systems (TACAS 2004)**, LNCS 2988, pp.168–176；DOI `10.1007/978-3-540-24730-2_15` |
+| 被引数 | OpenAlex **1790**（W2129538349）/ Crossref **895** / Semantic Scholar `429` 未取得（查询日 **2026-12-21**；禁跨源比较）— ≥500 |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1007/978-3-540-24730-2_15> ｜ PDF Springer `200` / 417,693 B / 9 页 / 2,792 词（已读摘要与首页） |
+| 一句话贡献 | 据 PDF 摘要：给出用**有界模型检查（BMC）**形式化验证 **ANSI-C** 程序的工具（CBMC）：支持指针、动态内存分配、递归、float/double 等；只需输入 BMC 界即可高度自动化；用 **unwinding assertions** 保证展开足够；SAT 提取反例并经 GUI 像调试器一样逐步查看；还可与 Verilog 设计对照验证。 |
+| 与我们工作的关系 | **harness（主 · 形式验证/判分契约与反例可解释性）/ designflow（主 · 程序-电路对照验证、断言与边界检查）**；**zhulong / data / pretrain / posttrain / vision（次 · 验证型任务与反例数据构造）**。动作：① 判分强调可验证（assertion/bound + 反例），报清楚展开界与是否充分；② 程序/电路等价或安全属性题可列 BMC/断言类工具链为判分路径；③ 不把有界验证结论等同于无界证明。 |
+| 首次收录 | **2026-12-21**（r496 · 03:00 时窗） |
+| 核验状态 | 条目级查重 0（`A Tool for Checking ANSI-C Programs` / `978-3-540-24730-2_15` / `ANSI-C Programs` 均 0 命中）；OpenAlex **`200`**（1790；W2129538349；2004；LNCS；3 位作者）+ Crossref **`200`**（895；DOI；TACAS 2004 pp.168–176）+ Semantic Scholar `429` 未取得 + PDF Springer **`200`**（417,693 B / 9 页 / 2,792 词；已读摘要与首页）。 |
