@@ -9,6 +9,7 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
+**本轮快照（r477 · 2026-12-20 09:0x）**：累计 **1028** 条（**r477 · 2026-12-20 09:00 时窗 +3 → 1028**（承接 r476 的 #1023–#1025 = 1025；A 轨今日 5/5 已满 ⇒ 0 新收；B 轨补「System Deadlocks 死锁综述 / Petri Nets 性质分析与应用 / Similarity Estimation from Rounding Algorithms（随机超平面 LSH / SimHash）」三处真空白，条目级查重 0 命中）：#1026 System Deadlocks〔Coffman · Elphick · Shoshani，ACM CSUR 3(2):67–78，1971，DOI `10.1145/356586.356588`；OA 1028 / CR 631 / S2 842；死锁 deadly-embrace 理论与工程综述；PDF 未取 ACM 403，摘要据 OpenAlex〕· #1027 Petri nets: Properties, analysis and applications〔Tadao Murata，Proc. IEEE 77(4):541–580，1989，DOI `10.1109/5.24143`；OA 12345 / CR 7995 / S2 4213；Petri 网行为/结构性质、三类分析、marked graphs 等子类、可达性判据；PDF 未取 IEEE closed，摘要据 OpenAlex〕· #1028 Similarity estimation techniques from rounding algorithms〔Moses S. Charikar，STOC '02 pp.380–388，DOI `10.1145/509907.509965`；OA 3143 / CR 1585 / S2 2932；LP/SDP 舍入 → LSH、随机超平面 cosine 哈希 t 位指纹（后世常称 SimHash）、EMD 构造；PDF Princeton 200 / 158,779 B / 9 页 / 8,447 词〕；本轮归属：data +2 · harness +2 · designflow +3 · storage +1 · zhulong +2 · pretrain +1）
 **本轮快照（r476 · 2026-12-20 08:0x）**：累计 **1025** 条（**r476 · 2026-12-20 08:00 时窗 +3 → 1025**（承接 r475 的 #1020–#1022 = 1022；A 轨今日 5/5 已满 ⇒ 0 新收；B 轨补「WiscKey 键值分离与 SSD 感知 LSM-tree / Cuckoo Filter 可删除近似成员测试 / Stochastic Parrots 大模型风险与数据策展」三处真空白，条目级查重 0 命中）：WiscKey `10.1145/3033273`（FAST '16 pp.133–148 + ACM TOS 13(1):1–28；OA 345〔TOS W2594680891〕/ OA FAST 257 / CR 271 / S2 401 ⇒ <500 按本领域权威/方法论常青收；PDF USENIX 200 / 2,346,604 B / 17 页〔正文 133–148〕/ 12,202 词；storage/data/zhulong/designflow/harness）· Cuckoo Filter `10.1145/2674005.2674994`（CoNEXT '14 pp.75–88；OA 995 / CR 682 / S2 866；PDF Harvard 200 / 350,605 B / 13 页 / 10,680 词；data/harness/storage/designflow/zhulong）· Stochastic Parrots `10.1145/3442188.3445922`（FAccT '21 pp.610–623；OA 18032 / CR 7129 / S2 10348；PDF 未取〔ACM/UW 403〕，摘要据 OpenAlex；data/pretrain/vision/harness/designflow/zhulong）；查询日 2026-12-20，禁跨源比较。A 轨今日 5/5（r473 一次收满）。）
 **本轮快照（r475 · 2026-12-20 07:2x）**：累计 **1022** 条（**r475 · 2026-12-20 07:00 时窗 +3 → 1022**（承接 r474 的 #1017–#1019 = 1019；A 轨今日 5/5 已满 ⇒ 0 新收；B 轨补「Eyeriss 行固定数据流 / Datasheets for Datasets 数据集说明卡 / Model Cards 模型报告卡」三处真空白，条目级查重 0 命中）：Eyeriss `10.1109/ISCA.2016.40`（OpenAlex 928 / Crossref 488 / S2 429 未取得；ISCA 2016 pp.367–379；PDF MIT RLE 200 / 2,513,479 B / 13 页 / 10,906 词；designflow/zhulong/vision/posttrain/pretrain）· Datasheets `10.1145/3458723` + arXiv:1803.09010v8（OpenAlex 6727 / Crossref 2249 / S2 4505；CACM 64(12):86–92，2021；PDF arXiv 200 / 554,802 B / 18 页 / 8,420 词；data/harness/designflow/zhulong/vision/pretrain）· Model Cards `10.1145/3287560.3287596` + arXiv:1810.03993v2（OpenAlex 6165 / Crossref 2573 / S2 4028；FAT* '19 pp.220–229；PDF arXiv 200 / 995,470 B / 10 页 / 8,011 词；harness/vision/zhulong/data/designflow/posttrain/pretrain）；查询日 2026-12-20，禁跨源比较。A 轨今日 5/5（r473 一次收满）。）
 **本轮快照（r474 · 2026-12-20 06:0x）**：累计 **1019** 条（**r474 · 2026-12-20 06:00 时窗 +3 → 1019**（承接 r473 的 #1014–#1016 = 1016；A 轨今日 5/5 已满 ⇒ 0 新收；B 轨补「POMDP 规划与信念状态 / TD(λ) 时序差分预测 / 图着色寄存器分配」三处真空白，条目级查重 0 命中）：POMDP `10.1016/S0004-3702(98)00023-X`（OA `429` 未取得 / CR 2756 / S2 5951；Artificial Intelligence 101(1–2):99–134，1998；PDF MIT 作者页 200 / 36 页 / 16,978 词；harness/zhulong/posttrain/designflow/pretrain）· Sutton TD(λ) `10.1007/BF00115009`（OA `429` / CR 2252 / S2 DOI not found；Machine Learning 3(1):9–44，1988；PDF Springer 200 / 36 页 / 16,448 词；pretrain/posttrain/zhulong/harness）· Chaitin 寄存器着色 `10.1016/0096-0551(81)90048-5`（OA `429` / CR 438 / S2 843；Computer Languages 6(1):47–57，1981；按开创范式/本领域权威收；PDF 未取〔Elsevier paywall〕、贡献按标题/领域标准定义记述；designflow/zhulong/harness/data）；查询日 2026-12-20，禁跨源比较。A 轨今日 5/5（r473 一次收满）。）
@@ -16636,3 +16637,49 @@
 | 与我们工作的关系 | **data（主 · 语料策展/文档化与无差别抓取的代价；与 #1021 Datasheets 呼应）/ pretrain（主 · 规模扩张的成本-收益与环境口径、预训练语料治理）/ vision（次 · 多模态数据与文档化）/ harness（次 · 基准评测偏差与影响评估）/ designflow（次 · 造题数据来源/许可/风险记录）/ zhulong（次 · 规模与成本消融的边界讨论）**。动作：① 预训练/语料扩容前先算清环境与财务成本收益，报告数据来源与文档化；② 数据管线设「为何收这份数据 / 服务什么目标 / 风险与缓解」记录（与 datasheet 字段一致）；③ 评测与论文披露数据采集/使用边界，不把「更大」当唯一目标。 |
 | 首次收录 | **2026-12-20**（r476 · 08:00） |
 | 核验状态 | 条目级查重 0（`Stochastic Parrots` / `10.1145/3442188.3445922` / `Bender` 均 0 命中）；OpenAlex **`200`**（18032；W3133702157；4 作者；FAccT 2021）+ Crossref **`200`**（7129；FAccT '21 pp.610–623；DOI；4 作者）+ Semantic Scholar **`200`**（10348；DOI）+ PDF 未取（ACM DL `403`、UW 作者页 `403`；贡献据 OpenAlex 摘要，未引原文具体数字/页码）。 |
+
+
+## 1026. System Deadlocks（Coffman · Elphick · Shoshani · 死锁问题综述与处理）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | System Deadlocks |
+| 作者（前 3） | E. G. Coffman · M. J. Elphick · A. Shoshani（3 位；论文时 **Pennsylvania State University** / **University of Newcastle upon Tyne** / **System Development Corporation**〔OpenAlex〕；Coffman 现 Columbia University 荣誉教授） |
+| 年份 | **1971**（1971-06） |
+| 会议 / 期刊 | **ACM Computing Surveys (CSUR)**, Vol. **3**, No. **2**, pp. **67–78**, 1971-06，DOI `10.1145/356586.356588` |
+| 被引数 | OpenAlex **1028**（W2294580796）/ Crossref **631** / Semantic Scholar **842**（查询日 **2026-12-20**；禁跨源比较）— ≥500 |
+| arXiv / DOI | 无 arXiv ｜ DOI `10.1145/356586.356588` ｜ PDF **未取**（ACM DL `403`；`oa_locations` 仅 ACM 付费/青铜页） |
+| 一句话贡献 | 据 OpenAlex 摘要：面向大型多道程序设计系统设计中的**死锁（deadlock / deadly-embrace）问题**，从**理论与工程实践**两方面综述已有处理工作（「survey the work that has been done on the treatment of deadlocks from both the theoretical and practical points of view」）。 |
+| 与我们工作的关系 | **harness（主 · 活性 / 死锁 vs 活锁分类、护栏与恢复设计：把资源持有-等待/循环等待检查映射到压缩-重读-重试循环）/ designflow（主 · 失败分类与可验证判据）/ storage（次 · 锁与资源分配）/ zhulong（次 · 消融与失败模式登记）**。动作：① harness 失败分类显式区分 deadlock / livelock / starvation / bounded waste（与 #2612.29384 的 self-induced livelock 对齐）；② 新护栏上线前登记其是否打破「持有并等待 / 无抢占 / 循环等待」中的哪一条；③ 对循环类失败记录最小可复现环与恢复路径。 |
+| 首次收录 | **2026-12-20**（r477 · 09:00） |
+| 核验状态 | 条目级查重 0（`System Deadlocks` / `10.1145/356586.356588` 均 0 命中）；OpenAlex **`200`**（1028；W2294580796；1971；3 作者）+ Crossref **`200`**（631；CSUR 3(2):67–78；DOI；3 作者）+ Semantic Scholar **`200`**（842；CSUR）+ PDF 未取（ACM `403`）；贡献据 OpenAlex 摘要，未引原文页码/图表。 |
+
+## 1027. Petri Nets: Properties, Analysis and Applications（Murata · Petri 网性质、分析与应用综述）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Petri nets: Properties, analysis and applications |
+| 作者（前 3） | Tadao Murata（1 位；论文时 **University of Illinois at Chicago**，Dept. of EECS〔OpenAlex〕） |
+| 年份 | **1989**（1989-04） |
+| 会议 / 期刊 | **Proceedings of the IEEE**, Vol. **77**, No. **4**, pp. **541–580**, 1989-04，DOI `10.1109/5.24143` |
+| 被引数 | OpenAlex **12345**（W1996109622）/ Crossref **7995** / Semantic Scholar **4213**（查询日 **2026-12-20**；禁跨源比较）— ≥500 |
+| arXiv / DOI | 无 arXiv ｜ DOI `10.1109/5.24143` ｜ PDF **未取**（IEEE closed；OpenAlex 无 pdf_url） |
+| 一句话贡献 | 据 OpenAlex 摘要：系统综述 Petri 网的历史与应用领域、建模示例、**行为与结构性质**、**三类分析方法**、Petri 网子类（尤其 **marked graphs** 是并发系统模型中最易分析者）、随机网与高层网；并含可达性判据的近期结果。 |
+| 与我们工作的关系 | **harness（主 · 用 Petri 网 / 状态转换系统形式化压缩-重读-重试循环，检查活性 / 有界性 / 可达性）/ designflow（主 · 可执行判据与模型化造题）/ zhulong（次 · 消融设计中的状态空间论证）/ pretrain（次 · 训练/评测状态机建模）**。动作：① 把 #2612.29384 的 harness 循环抽象为带 guard 的变迁系统，用**活性 + 有界性**两性质描述；② 新护栏 / 限额设计时先标出哪些变迁受界（boundedness），避免重置边（reset edge）把预算清零；③ 复杂评测流程先画可达图或给出可达性判据，再写判分。 |
+| 首次收录 | **2026-12-20**（r477 · 09:00） |
+| 核验状态 | 条目级查重 0（`Petri nets: Properties` / `10.1109/5.24143` 均 0 命中）；OpenAlex **`200`**（12345；W1996109622；1989）+ Crossref **`200`**（7995；Proc. IEEE 77(4):541–580；DOI）+ Semantic Scholar **`200`**（4213；Proc. IEEE）+ PDF 未取（IEEE closed）；贡献据 OpenAlex 摘要，未引原文页码/图。 |
+
+## 1028. Similarity Estimation Techniques from Rounding Algorithms（Charikar · 随机超平面 LSH / SimHash）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Similarity estimation techniques from rounding algorithms |
+| 作者（前 3） | Moses S. Charikar（1 位；论文时 **Princeton University**，Dept. of Computer Science〔PDF 首页 / OpenAlex〕） |
+| 年份 | **2002**（STOC '02，2002-05-19/21，Montréal） |
+| 会议 / 期刊 | **Proceedings of the 34th Annual ACM Symposium on Theory of Computing (STOC '02)**, pp. **380–388**, 2002，DOI `10.1145/509907.509965` |
+| 被引数 | OpenAlex **3143**（W2012833704）/ Crossref **1585** / Semantic Scholar **2932**（查询日 **2026-12-20**；禁跨源比较）— ≥500 |
+| arXiv / DOI | 无 arXiv ｜ DOI `10.1145/509907.509965` ｜ PDF Princeton <https://www.cs.princeton.edu/courses/archive/spr04/cos598B/bib/CharikarEstim.pdf>（`HTTP 200` / `application/pdf` / 158,779 B / `%PDF-` / `pdfinfo` 9 页 / `pdftotext` 8,447 词） |
+| 一句话贡献 | 据 PDF（摘要、§1–§3 已核）：把近似算法中的 **LP/SDP 舍入算法**视为**局部敏感哈希（LSH）**，构造相似度保持的哈希族——对向量用**随机超平面**（cosine 相似度）哈希，每次输出 1 bit、t 个拼接成 t 位指纹（后世常称 **SimHash**），两对象相似度由**汉明距离**估计；并给出集合相似度（min-wise 替代方案）、Earth Mover Distance 分布等 LSH 构造，服务于近似最近邻与聚类。 |
+| 与我们工作的关系 | **data（主 · 海量语料 / 去重 / near-duplicate 的 SimHash 指纹与汉明距离阈值）/ designflow（主 · 评测集 / case_id 近似去重与泄漏检测）/ zhulong（次 · 候选池去重与规模成本）/ harness（次 · 评测集防污染与近似项检测）/ vision（次 · 图像 / 特征近似检索）**。动作：① 对语料与评测题面计算 SimHash / t-bit 指纹，去重报告「指纹位数 t、汉明阈值、FP/FN 抽检」；② 与精确哈希（SHA-256）分级使用：SimHash 粗筛 + 精确/人工复核；③ 在不同 t 下画精确率-召回率曲线，避免把近似去重当精确去重。 |
+| 首次收录 | **2026-12-20**（r477 · 09:00） |
+| 核验状态 | 条目级查重 0（`Similarity Estimation` / `10.1145/509907.509965` 均 0 命中）；OpenAlex **`200`**（3143；W2012833704；STOC 2002）+ Crossref **`200`**（1585；STOC '02 pp.380–388；DOI）+ Semantic Scholar **`200`**（2932；STOC）+ PDF Princeton **`200`** / 158,779 B / 9 页 / 8,447 词（LSH 定义、随机超平面、cosine → Hamming、EMD 等已核）。 |

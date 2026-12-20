@@ -1,0 +1,90 @@
+\section{Introduction}
+\label{sec:intro}
+
+A coding agent can read every file it needs and still never see them together.
+Its \emph{harness} calls a large language model (LLM), runs the tools it requests and adds their results
+to the conversation for the next call. Over hundreds of calls the conversation can outgrow the
+\emph{context window}, the maximum amount of text the model can handle per call. Size is measured in
+tokens, typically pieces of words. To reserve space for a reply, a harness may shorten the conversation
+well before it fills the window.
+
+Consider pi, one of the six open-source harnesses we test. A script must see three files together to
+write a result. By the script's token count, the full request takes 25{,}322 tokens,
+well within the configured 40k-token window. Yet pi never sends it. To leave space for the reply,
+pi subtracts a reserve from the window. The result is the \emph{trigger}, the size above which pi
+shortens the conversation. Here it is $40{,}000 - 16{,}384 = 23{,}616$ tokens.
+After the third read pi's own estimate reaches 25{,}303 tokens. It asks a model (the \emph{summariser}) to replace older messages with a summary.
+This is \emph{compaction}. The recent messages kept verbatim form the \emph{tail}. With a 20{,}000-token
+tail, pi keeps the last two files. The summary omits the contents of the first. Reading that file again triggers compaction and evicts
+another file. In 180 seconds pi performed 2{,}731 compactions and 2{,}730 repeated reads
+without a write (\S\ref{sec:repro}).
+
+We call this a \emph{livelock}. In concurrency, two processes can keep reacting to each other without
+advancing, like two people repeatedly stepping aside in the same direction. Here compaction provokes
+a read and the read provokes compaction. Each operation succeeds in isolation.
+To isolate the harness's role, we use a \emph{cooperative model}, a script that fetches missing inputs,
+acts as soon as they are present, never invents content and never quits early.
+Progress means completing a subgoal such as writing the result. A livelock has endless model calls but
+only finitely many completions. It is \emph{self-induced} if even the cooperative model gets stuck.
+Our experiments observe finite runs, so we check for persistent cycles up to specified limits
+(\S\ref{sec:criteria}).
+
+Local safeguards, or \emph{guards}, missed these cycles for three reasons.
+The tested configurations of the pi and Codex CLI harnesses lacked effective limits on compactions.
+In the OpenClaw harness each recovery from an oversized request
+was attempt 1 of 3 because the first successful reply reset the count. A guard in Hermes checked
+whether compaction freed space, which it did every time in our run.
+
+Prior studies classify agent failures~\cite{islam2026agents,hasan2026breaks},
+compare releases with the model fixed~\cite{bensghaier2026blame}, detect failures in
+traces~\cite{george2026unsupervised} or predict safety violations~\cite{wang2026probguard}.
+We ask whether the harness itself can force a cycle.
+
+Denning calls the pages needed at once the \emph{working set}. If they exceed available memory,
+repeated reloads can cause \emph{thrashing}~\cite{denning1968working}. In pi all files fit, yet compaction prevents the write.
+ClawVM gives conditions for avoiding page faults (requests for missing data)~\cite{rafique2026clawvm}. We predict whether a script
+can finish even if it must reload files. Bounded Loops shows how resets defeat local
+limits~\cite{bhardwaj2026bounded}. We identify the replies that reset guards in released harnesses and
+test the effect of removing a reset in OpenClaw.
+
+We present the tests first in this summary of our four contributions (Figure~\ref{fig:overview}, Table~\ref{tab:terms}).
+\begin{itemize}
+  \item \textbf{RQ3 (\S\ref{sec:testing}). Can we predict which configurations let a script finish?}
+  Predictions registered before testing new file counts or sizes matched 60 of 62 outcomes.
+  We derive the \emph{onset}, the boundary between failure and completion, from code and request
+  sizes measured in calibration runs. A run can compact and still finish.
+  We reproduced loops in six released harnesses at selected settings.
+  Four looped until our timers expired, as in pi above. The other two reached internal limits on
+  agent steps or attempts to recover from oversized requests.
+  On a separate document comparison task we varied pi's trigger around its estimate after the
+  script's last read. GPT-5-mini looped until stopped in 11 of 40 runs below this reference
+  and none of 40 above it.
+
+  \item \textbf{RQ4 (\S\ref{sec:governor}). Can a monitor stop loops without interrupting useful work?}
+  On held-out settings our monitor, the \emph{governor}, stopped all 48 scripted loops and spared all
+  48 controls that finish unguarded. It forwarded 86.8\% to 99.8\% fewer tokens on loops than unguarded runs.
+  It stops forwarding requests after repeated compactions without visible progress.
+  A tool result counts as progress only if the call identifier is new and previously unseen lines
+  supply enough new text. For writes, it checks whether the combination of tool and arguments is new.
+  At a low trigger in pi it stopped ten GPT-5-mini runs. Separate unguarded runs on the same inputs succeeded in six
+  cases. Each run sampled its own replies. The comparison shows a risk of premature stops
+  but cannot measure a false-positive rate.
+
+  \item \textbf{RQ1 (\S\ref{sec:study}). How common are loop reports, and do they persist after fixes?}
+  For 46 of 52 changes we could compare equal periods of at least three weeks before and after the change.
+  Each had later reports of the targeted loop type. Across 20 harnesses we found 2{,}452 loop-related issues.
+  Their share of all issues more than doubled from 2025Q1 to 2026Q3.
+  Two language models independently assessed 60 sampled issues. Both traced the loop to the
+  harness in 35 cases.
+
+  \item \textbf{RQ2 (\S\ref{sec:model}). When can compaction block the next step?}
+  A summary's list of finished subgoals can crowd out the files needed next.
+  In pi our mathematical model predicted how many subgoals would finish in 23 of 23 runs.
+  When the summariser randomly dropped list entries, the script redid forgotten work.
+  We counted rounds of work between compactions to measure the delay. A simulation using the same
+  random draws matched the round of completion or cutoff in 28 of 28 runs.
+  We derive five checks covering input size, summary growth, size estimates, guard resets and
+  lost entries. We map the reproduced loops to the checks they violate.
+\end{itemize}
+
+\noindent Appendices~\ref{s:model}--\ref{s:proofs} give proofs, experimental protocols and detailed results.
