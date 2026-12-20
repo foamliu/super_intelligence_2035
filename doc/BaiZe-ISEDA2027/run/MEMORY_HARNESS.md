@@ -84,9 +84,9 @@ ETA: (实测 2026-12-18 10:27 刷新(T59) · 主窗口 T2=09:52→now + 短窗 T
   执行动作：报告中把 wall>=1790 的题单列一列（标 timeout-budget），从能力结论中剥离（铁律2 infra≠能力）。下一轮是否改 2400s 由用户令决定。 -->
 ```
  PHASE:        Phase 10 · 五组并发评测：✅✅ 4/5 组 SWE-bench + TB 全收口出报告：(A) deepseek-v4-pro 1213（✅ 6 臂全收口+重 eval+报告，最终 61.4/63.6/62.8/62.4/60.4/80.4%，arm5 qiming 修复后 80.4%）· (B) qwen/kimi/glm/flash 4 组（✅ kimi/glm/flash 全完成出报告；🔴 qwen arm5 qiming resume 中 file461 剩~39）· (C) ✅ TB 6×89 首轮(1214) · (D) ✅ TB 2.1 enableBash 重跑(1219) · (E) 🔴 RSI-Infra-Bench 硬阻塞 BLOCKED(H200≥130GiB)
-   当前动作:    12-21 02:55 例行巡检(无新令，WAITING=1 异步 predict 运行中)。✅ qwen arm5 resume 存活(437097 ppid=1，正跑 sympy-18698，最新产物 02:42 sympy-18211；本轮 cycle [408/441])。📊 arm5 qwen 精确计数(自扫)：file 461/500=real 301(有token真patch)+empty 47+zero_tok_fake 27+submodule_tok>0 86 ⇒ 假patch 合计 113(待收口后 scan --apply 清)；missing 39(34 sympy+5 django)，sympy 超时题密集串行瓶颈。✅ arm0-4 已收口(501/501/500/501/501)。✅ relay 4104252 ppid=1 唯一实例存活健康。✅ 0 runaway(本线无 >50GB RSS / >800%CPU；mem avail ~218G，load ~28 主 pretrain)。两 12-20 令均已交付(RSI H200 硬阻塞 BLOCKED + qiming RCA)。1213 arm5 重 eval 已收口+报告重出(80.4%)。git fetch OK、HEAD=origin/main 同步(behind 0)。ERROR=0。
+   当前动作:    12-21 03:08 例行巡检(无新令，WAITING=1 异步 predict 运行中)。✅ qwen arm5 resume 存活(437097 ppid=1，正跑 sympy sqf_list 题，子进程 bun 2872161 etime ~25min 疑似超时题；最新产物 02:42 sympy-18211)。📊 arm5 qwen 精确计数(自扫 ids 差集)：file 461/500，missing 39(34 sympy+5 django)，与上轮一致、串行推进中，sympy 超时题密集(1920s~32min/题)串行瓶颈。✅ arm0-4 已收口(501/501/500/501/501)。✅ relay 4104252 ppid=1 唯一实例存活健康。✅ 0 runaway(本线无 >50GB RSS / >800%CPU；高 RSS ~54G 全 pretrain 别线不碰；mem avail ~218G，load ~25 主 pretrain)。两 12-20 令均已交付(RSI H200 硬阻塞 BLOCKED + qiming RCA)。1213 arm5 重 eval 已收口+报告重出(80.4%)。git HEAD=origin/main(behind 0)。ERROR=0。
      下一步:    ① qwen arm5 resume 收口(剩~39，sympy 超时题密集，收口 ETA 12-21 08:00~12:00)→ scan --apply 清 ~113 假 patch(27 zero-tok+86 submodule) → eval → 报告(ETA 12-21 14:00~18:00)。② 巡检 relay+进度+git(防复发)。③ RSI 等用户/运维裁定 H200 主机或换评测集。
-   阻塞:        ① RSI-Infra-Bench 硬阻塞=无 H200 级(≥130GiB) GPU（本机/.12/.29 均 H100 80GB），需用户/运维给硬件或换评测集。② qwen arm5 resume 串行推进（剩~41，sympy 超时题密集，需数小时）。
+   阻塞:        ① RSI-Infra-Bench 硬阻塞=无 H200 级(≥130GiB) GPU（本机/.12/.29 均 H100 80GB），需用户/运维给硬件或换评测集。② qwen arm5 resume 串行推进（剩~39，sympy 超时题密集，需数小时）。
   ERROR_COUNT:  0
 ```
 
