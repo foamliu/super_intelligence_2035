@@ -10,6 +10,8 @@
 
 > **WAITING: 0**
 
+> 📋 **心跳（14:48·12-20·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——worker 末条 14:42:45 iter **548210/700000**（lm loss 1.4897·lr 1e-3·GBS 256·0 NaN·0 skip·step 7.88s）·master Step Time **7.74–7.99s / 908–937 TFLOP/s**·ckpt **548000 ✅**（下个 550000≈18:5x）·**L1 540k ✅60.50%**·**L2 540k ✅COMPLETE Avg=22.67%**·进程全活 ppid=1：relay v2 **693857**(ops_relay_v2.sh·state=.last_run_id.12=366)·data loop **520833**(deepseek✅)·L1 autoq **1288663**·L2 autoq **2611414**(sleeping 等 550k)·launcher 双机活（train.sh 1987411·torchrun rank0 2003902 master_addr=10.239.2.12·.29 worker ssh 1995247 node_rank=1·blockwise FP8·flash）·inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**·git HEAD==origin/main 0 ahead/0 behind·工作树仅别线文件 modified 🚫 不 commit。
+
 > 📋 **心跳（14:41·12-20·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——worker 末条 14:42:45 iter **548210/700000**（lm loss 1.490·lr 1e-3·0 NaN·0 skip·step 7.88s）·master Step Time **7.68–7.88s / 920–944 TFLOP/s** 连续刷到 14:42·ckpt **548000 ✅ 已落盘**（下个 550000≈18:5x）·**L1 540k ✅60.50%**·**L2 540k ✅COMPLETE Avg=22.67%**·进程全活 ppid=1：relay v2 **693857**(ops_relay_v2.sh·state=.last_run_id.12=366)·data loop **520833**(deepseek✅)·L1 autoq **1288663**·L2 autoq **2611414**(sleeping 等 550k)·launcher 双机活（train.sh 1987411·torchrun rank0 2003902 master_addr=10.239.2.12·.29 worker ssh 1995247 node_rank=1·blockwise FP8·flash·700000 iters）·inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**·git HEAD==origin/main==6c0ef3a3bc 0 ahead/0 behind·工作树仅别线文件 modified 🚫 不 commit。
 
 > 📦 12-20 14:26~14:37 起的心跳（16 条例行巡检）已归档 → daily-memories/2026-12-20.md（均无新令·训练 547810→548210 健康·ckpt 546000→548000 ✅·L1 540k 60.50%·L2 540k COMPLETE 22.67%·relay v2 693857/data 520833 deepseek/L1 autoq 1288663/L2 autoq 2611414 均 ppid=1 健康）
