@@ -1,158 +1,171 @@
 {
-  "base": {
-    "gsm8k": 0.11,
-    "math": 0.09,
-    "humaneval": 0.28,
-    "mbpp": 0.02,
-    "bbh": 0.6,
-    "mmlu": 0.31,
-    "l2_avg": 0.23500000000000001
+  "tasks": [
+    "gsm8k",
+    "math",
+    "humaneval",
+    "mbpp",
+    "bbh",
+    "mmlu"
+  ],
+  "target_minicpm5_2b": {
+    "gsm8k": 0.79,
+    "math": 0.46,
+    "humaneval": 0.7,
+    "mbpp": 0.24,
+    "bbh": 0.87,
+    "mmlu": 0.45,
+    "l2_avg": 0.585
   },
-  "sft_coldstart_final": {
-    "gsm8k": 0.12,
-    "math": 0.06,
-    "humaneval": 0.19,
-    "mbpp": 0.03,
-    "bbh": 0.56,
-    "mmlu": 0.28,
-    "l2_avg": 0.2066666666666667
-  },
-  "grpo_g8_200upd": {
-    "gsm8k": 0.15,
-    "math": 0.05,
-    "humaneval": 0.23,
-    "mbpp": 0.04,
-    "bbh": 0.57,
-    "mmlu": 0.32,
-    "l2_avg": 0.22666666666666668
-  },
-  "dapo_200upd": {
-    "gsm8k": 0.13,
-    "math": 0.05,
-    "humaneval": 0.23,
-    "mbpp": 0.04,
-    "bbh": 0.57,
-    "mmlu": 0.24,
-    "l2_avg": 0.21
-  },
-  "sft_real_math_final": {
-    "gsm8k": 0.14,
-    "math": 0.16,
-    "humaneval": 0.32,
-    "mbpp": 0.11,
-    "bbh": 0.59,
-    "mmlu": 0.3,
-    "l2_avg": 0.27
-  },
-  "sft_real_math_code_final": {
-    "gsm8k": 0.16,
-    "math": 0.13,
-    "humaneval": 0.31,
-    "mbpp": 0.09,
-    "bbh": 0.62,
-    "mmlu": 0.31,
-    "l2_avg": 0.27
-  },
-  "sft_metamath_final": {
-    "gsm8k": 0.22,
-    "math": 0.08,
-    "humaneval": 0.36,
-    "mbpp": 0.09,
-    "bbh": 0.61,
-    "mmlu": 0.25,
-    "l2_avg": 0.2683333333333333
-  },
-  "sft_numinamath_final": {
-    "gsm8k": 0.22,
-    "math": 0.13,
-    "humaneval": 0.31,
-    "mbpp": 0.05,
-    "bbh": 0.55,
-    "mmlu": 0.3,
-    "l2_avg": 0.26
-  },
-  "sft_openmath2_final": {
-    "gsm8k": 0.2,
-    "math": 0.16,
-    "humaneval": 0.3,
-    "mbpp": 0.04,
-    "bbh": 0.58,
-    "mmlu": 0.24,
-    "l2_avg": 0.2533333333333333
-  },
-  "sft_combined_math_final": {
-    "gsm8k": 0.21,
-    "math": 0.13,
-    "humaneval": 0.35,
-    "mbpp": 0.08,
-    "bbh": 0.61,
-    "mmlu": 0.23,
-    "l2_avg": 0.2683333333333333
-  },
-  "sft_combined_large_200k_final": {
-    "gsm8k": 0.18,
-    "math": 0.16,
-    "humaneval": 0.33,
-    "mbpp": 0.13,
-    "bbh": 0.59,
-    "mmlu": 0.26,
-    "l2_avg": 0.275
-  },
-  "dsv41_1bit": {
-    "gsm8k": 0.9,
-    "math": 0.05,
-    "humaneval": 0.71,
-    "mbpp": 0.48,
-    "bbh": 0.94,
-    "mmlu": 0.59,
-    "l2_avg": 0.6116666666666667
-  },
-  "grpo_g6_on_sft_real_math_200upd": {
-    "gsm8k": 0.15,
-    "math": 0.13,
-    "humaneval": 0.29,
-    "mbpp": 0.09,
-    "bbh": 0.59,
-    "mmlu": 0.29,
-    "l2_avg": 0.25666666666666665
-  },
-  "sft_raw_metamath_final": {
-    "gsm8k": 0.22,
-    "math": 0.13,
-    "humaneval": 0.32,
-    "mbpp": 0.05,
-    "bbh": 0.64,
-    "mmlu": 0.23,
-    "l2_avg": 0.26499999999999996
-  },
-  "sft_magicoder_final": {
-    "gsm8k": 0.18,
-    "math": 0.03,
-    "humaneval": 0.32,
-    "mbpp": null,
-    "bbh": null,
-    "mmlu": null,
-    "l2_avg": null,
-    "status": "3/6 done (mbpp running)"
-  },
-  "sft_metamath_magicoder_final": {
-    "gsm8k": null,
-    "math": null,
-    "humaneval": null,
-    "mbpp": null,
-    "bbh": null,
-    "mmlu": null,
-    "l2_avg": null,
-    "status": "0/6 running gsm8k"
-  },
-  "sft_dolly_metamath_final": {
-    "gsm8k": null,
-    "math": null,
-    "humaneval": null,
-    "mbpp": null,
-    "bbh": null,
-    "mmlu": null,
-    "l2_avg": null,
-    "status": "SFT running step 1475/1562"
+  "ckpts": {
+    "base": {
+      "gsm8k": 0.11,
+      "math": 0.09,
+      "humaneval": 0.28,
+      "mbpp": 0.02,
+      "bbh": 0.6,
+      "mmlu": 0.31,
+      "l2_avg": 0.23500000000000001,
+      "n_complete": 6
+    },
+    "dapo_200upd": {
+      "gsm8k": 0.13,
+      "math": 0.05,
+      "humaneval": 0.23,
+      "mbpp": 0.04,
+      "bbh": 0.57,
+      "mmlu": 0.24,
+      "l2_avg": 0.21,
+      "n_complete": 6
+    },
+    "dsv41_1bit": {
+      "gsm8k": 0.9,
+      "math": 0.05,
+      "humaneval": 0.71,
+      "mbpp": 0.48,
+      "bbh": 0.94,
+      "mmlu": 0.59,
+      "l2_avg": 0.6116666666666667,
+      "n_complete": 6
+    },
+    "grpo_g6_on_sft_real_math_200upd": {
+      "gsm8k": 0.15,
+      "math": 0.13,
+      "humaneval": 0.29,
+      "mbpp": 0.09,
+      "bbh": 0.59,
+      "mmlu": 0.29,
+      "l2_avg": 0.25666666666666665,
+      "n_complete": 6
+    },
+    "grpo_g8_200upd": {
+      "gsm8k": 0.15,
+      "math": 0.05,
+      "humaneval": 0.23,
+      "mbpp": 0.04,
+      "bbh": 0.57,
+      "mmlu": 0.32,
+      "l2_avg": 0.22666666666666668,
+      "n_complete": 6
+    },
+    "sft_coldstart_final": {
+      "gsm8k": 0.12,
+      "math": 0.06,
+      "humaneval": 0.19,
+      "mbpp": 0.03,
+      "bbh": 0.56,
+      "mmlu": 0.28,
+      "l2_avg": 0.2066666666666667,
+      "n_complete": 6
+    },
+    "sft_combined_large_200k_final": {
+      "gsm8k": 0.18,
+      "math": 0.16,
+      "humaneval": 0.33,
+      "mbpp": 0.13,
+      "bbh": 0.59,
+      "mmlu": 0.26,
+      "l2_avg": 0.27499999999999997,
+      "n_complete": 6
+    },
+    "sft_combined_math_final": {
+      "gsm8k": 0.21,
+      "math": 0.13,
+      "humaneval": 0.35,
+      "mbpp": 0.08,
+      "bbh": 0.61,
+      "mmlu": 0.23,
+      "l2_avg": 0.2683333333333333,
+      "n_complete": 6
+    },
+    "sft_magicoder_final": {
+      "gsm8k": 0.18,
+      "math": 0.03,
+      "humaneval": 0.32,
+      "mbpp": null,
+      "bbh": null,
+      "mmlu": null,
+      "l2_avg": 0.17666666666666667,
+      "n_complete": 3
+    },
+    "sft_metamath_final": {
+      "gsm8k": 0.22,
+      "math": 0.08,
+      "humaneval": 0.36,
+      "mbpp": 0.09,
+      "bbh": 0.61,
+      "mmlu": 0.25,
+      "l2_avg": 0.2683333333333333,
+      "n_complete": 6
+    },
+    "sft_numinamath_final": {
+      "gsm8k": 0.22,
+      "math": 0.13,
+      "humaneval": 0.31,
+      "mbpp": 0.05,
+      "bbh": 0.55,
+      "mmlu": 0.3,
+      "l2_avg": 0.26,
+      "n_complete": 6
+    },
+    "sft_openmath2_final": {
+      "gsm8k": 0.2,
+      "math": 0.16,
+      "humaneval": 0.3,
+      "mbpp": 0.04,
+      "bbh": 0.58,
+      "mmlu": 0.24,
+      "l2_avg": 0.2533333333333333,
+      "n_complete": 6
+    },
+    "sft_raw_metamath_final": {
+      "gsm8k": 0.22,
+      "math": 0.13,
+      "humaneval": 0.32,
+      "mbpp": 0.05,
+      "bbh": 0.64,
+      "mmlu": 0.23,
+      "l2_avg": 0.26499999999999996,
+      "n_complete": 6
+    },
+    "sft_real_math_code_final": {
+      "gsm8k": 0.16,
+      "math": 0.13,
+      "humaneval": 0.31,
+      "mbpp": 0.09,
+      "bbh": 0.62,
+      "mmlu": 0.31,
+      "l2_avg": 0.27,
+      "n_complete": 6
+    },
+    "sft_real_math_final": {
+      "gsm8k": 0.14,
+      "math": 0.16,
+      "humaneval": 0.32,
+      "mbpp": 0.11,
+      "bbh": 0.59,
+      "mmlu": 0.3,
+      "l2_avg": 0.27,
+      "n_complete": 6
+    }
   }
 }
