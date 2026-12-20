@@ -6,6 +6,8 @@
 
 > **WAITING: 0**
 
+> 📋 **心跳（04:42·12-21·例行巡检·无新令）**：训练健康——**iter≈554500**（latest_checkpointed_iteration.txt=554000；worker 权威 554240@04:04:21 ~7.7s/step 外推）·0 NaN / 0 skip·lm loss 1.508·Step Time 7.59–8.52s / GPU util 850–956 TFLOP/s（`/tmp/baize_s1_baize2b_master.log` 尾 04:42 新鲜）·GPU 8卡 100% util / ~75GB·进程全活 ppid=1：relay v2 **693857**(etime 4d10h，ops_relay_v2.sh 健康) / data loop **520833**(deepseek-v4-pro-cloud) / L1 autoq **1288663** / L2 autoq **2611414**·ckpt iter_0554000 ✅ 落盘·hf ckpt hf_iter_550000 ✅·inbox mtime 12-12 08:55 未变·RUN_ID 366 已闭环·**无新令**·next ckpt **556000≈08:00**·next eval **560k≈16:40**。观察不干预。
+
 > 📋 **心跳（04:38·12-21·例行巡检·无新令）**：训练健康——**iter≈554500**（worker 权威 554240@04:04:21，~7.7s/step 外推；latest_checkpointed_iteration.txt=554000@03:32:53）·lm loss 1.508·loss scale 1.0·grad norm 0.080·skipped 0 / nan 0·lr 1e-3·Step Time 7.68–8.52s / GPU util 850–944 TFLOP/s（`/tmp/baize_s1_baize2b_master.log` 尾，04:36 新鲜）·GPU 8卡 100% util / ~75GB（GPU3 瞬时 5% 属 save/采样波动）·进程全活 ppid=1：relay v2 **693857**(etime 4d10h) / data loop **520833**(deepseek) / L1 autoq **1288663** / L2 autoq **2611414**·ckpt iter_0554000 ✅ 落盘·hf ckpt 已转至 hf_iter_550000（18:44 12-20）·inbox mtime 12-12 08:55 未变·RUN_ID 366 已闭环·**无新令**·next ckpt **556000≈08:00**·next eval **560k≈16:40**·git status 见别线在途文件（posttrain/vision/harness submodule）+ `.git/index.stash.*.lock` 残留（别线 stash，🚫 不碰，本线走 worktree）。观察不干预。
 
 > 📦 12-21 00:04~03:23 例行巡检心跳已归档 → daily-memories/2026-12-21.md（均无新令·训练 552300→553790+ 健康·step 7.75–8.30s·lm loss 1.49–1.51·0 NaN/0 skip·ckpt 552000 ✅·relay v2 693857/data loop 520833 deepseek/L1 autoq 1288663/L2 autoq 2611414 均 ppid=1·L2 550k 六集 DONE 19.83%·math OverflowError 已修+后台重跑完成）
