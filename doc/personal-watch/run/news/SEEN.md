@@ -5580,3 +5580,6 @@
 | 2026-12-20 | 赛迪顾问：2027 年中国 AI 核心产业规模将达 2.1 万亿元 | IT之家 `1/044/694` | news（第 504 轮 · §4 · 正文全文已读） | https://www.ithome.com/1/044/694.htm |
 | 2026-12-20 | a16z：美国 AI 付费家庭占比年内翻番，超三分之二付费家庭选 ChatGPT | IT之家 `1/044/691` | news（第 504 轮 · §4 · 正文全文已读） | https://www.ithome.com/1/044/691.htm |
 | 2026-12-20 | Anthropic 限制外部用户用 Claude 研究 AI 预训练，科技大佬齐反对 | IT之家 `1/044/706` | news（第 505 轮 · §2 · 正文全文已读 · 续报 R499 `645`） | https://www.ithome.com/1/044/706.htm |
+| 2026-12-20 | 开源社区推出“MIT + NO Claude”许可证，限制 Anthropic 使用相关成果 | IT之家 `1/044/724` | news（第 506 轮 · §2 · 正文全文已读） | https://www.ithome.com/1/044/724.htm |
+| 2026-12-20 | 谷歌财经应用登陆 iOS 平台，提供 AI 驱动的金融问答功能 | IT之家 `1/044/723` | news（第 506 轮 · §5 · 正文全文已读） | https://www.ithome.com/1/044/723.htm |
+| 2026-12-20 | 美国券商 Robinhood 推出智能体交易功能，支持 ChatGPT、Muse、Grok Bot 等 | IT之家 `1/044/716` | news（第 506 轮 · §5 · 正文全文已读） | https://www.ithome.com/1/044/716.htm |
