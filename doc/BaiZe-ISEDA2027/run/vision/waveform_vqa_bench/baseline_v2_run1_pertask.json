@@ -1,0 +1,313 @@
+{"qid": "V2-L2-divratio-03-01", "pred": "Looking at the clock divider graph:\n\n- The **clk_in** (blue) signal is high (1.0) for most of the time, but drops to 0.0 at t=1.5, 3.5, 6.5, etc.\n- The **clk_out** (red) signal is high (1.0) when clk_in is high, and low (0.0) when clk_in is low.\n\nLet’s analyze the timing:\n\n- From t=0 to t=1.5: clk_in = 1.0 → clk_out = 1.", "latency_s": 55.53, "ok": true}
+{"qid": "V2-L2-triperiod-07-030", "pred": "Looking at the triangle wave in the plot:\n\n- The wave starts at 0, rises to a peak at approximately t = 0.5, falls to a trough at t = 1.0, rises again to a peak at t = 1.5, and so on.\n- Each full cycle (from one peak to the next, or trough to trough) spans **2 grid divisions**.\n- For example: from t=0.5 (peak) to t=1.5 (next peak) is 1.0 division — but that’s half a cycle.\n- From t=0", "latency_s": 55.9, "ok": true}
+{"qid": "V2-L3-mcd-delay-05-080", "pred": "To determine the **propagation delay** in grid divisions, we need to observe when the **data** signal starts to change after a **rising edge** of the **clk** signal.\n\nLooking at the plot:\n\n- The **clk** (blue) has rising edges at time points: **1, 2, 4, 5, 6, 8, 9** (approximately — let’s verify).\n  \n  Actually, looking more carefully:\n  - At t=1: clk goes from 0→1 → rising edge\n  - At t=2: clk goes from 1", "latency_s": 55.66, "ok": true}
+{"qid": "V2-L3-ctrh-d4-09", "pred": "To determine the final counter value in hexadecimal, we need to analyze the behavior of the counter from the given waveforms.\n\nThe counter is a 4-bit synchronous counter (since there are 4 flip-flops: q0, q1, q2, q3). The counter increments on each clock pulse. We can trace the state of the counter over time.\n\nLet’s list the states of the counter (q3 q2 q1 q0) at key points:\n\nFrom the waveforms:\n\n- At t=0: q3=0, q2=0, q1=0, q0", "latency_s": 64.4, "ok": true}
+{"qid": "V2-L2-duty-03-080", "pred": "To calculate the **duty cycle** of the clock signal, we need to determine the ratio of the time the clock is high to the total period, expressed as a percentage.\n\n---\n\n### Step 1: Understand the waveform\n\nFrom the graph:\n\n- The clock starts at **logic 1.0** (high) from **t = 0** to **t = 2.5** (since it drops to 0.0 at t=2.5).\n- Then it stays low (0.0) from **t = 2.5 to t = 3.25**", "latency_s": 51.72, "ok": true}
+{"qid": "V2-L3-ctrf-u3-08", "pred": "We are given a **3-bit binary up counter** with:\n\n- `q0` = LSB (least significant bit)\n- `q1` = middle bit\n- `q2` = MSB (most significant bit)\n\nThe counter increments by 1 on **each rising edge** of `clk`, starting from an initial value.\n\nFrom the waveform:\n\n- `clk` has a **period of 10 divisions** (from time 0 to 10).\n- Looking at `clk`: it goes high for 5 divisions, then low for 5 → so period = 1", "latency_s": 62.45, "ok": true}
+{"qid": "V2-L3-ctrf-d4-09", "pred": "We are given a **4-bit binary down counter** that decrements by 1 on each **rising edge** of the clock `clk`, starting from an initial value. We are to find the **final counter value in decimal after 9 cycles**.\n\n---\n\n### Step 1: Understand the counter behavior\n\n- It’s a **down counter**, so it counts **down** from its initial value.\n- Clock is rising edge-triggered → decrement happens on each rising edge.\n- After 9 cycles, we have performed 9 decrements.\n\nLet’s denote the initial value as `V_initial`.\n\nAfter", "latency_s": 66.49, "ok": true}
+{"qid": "L2-highfrac-05", "pred": "To determine the fraction of time the signal is **HIGH**, we need to count the number of **high** (1.0) and **low** (0.0) intervals over the total time span.\n\nFrom the graph:\n\n- The x-axis goes from **0 to 10** (in “div” units).\n- The signal is **HIGH** (1.0) during intervals:\n  - [0, 1.5] → 1.5 units\n  - [2, 3.5] → 1.5 units\n  - [4, 5.", "latency_s": 52.72, "ok": true}
+{"qid": "V2-L3-mcd-delay-04-120", "pred": "To determine the **propagation delay** in grid divisions, we need to measure the time it takes for the **data signal (red)** to change after a **rising edge of the clock (blue)**.\n\nLooking at the graph:\n\n- A **rising edge of clk** occurs when the blue line goes from 0 to 1.\n- After that rising edge, the red line (data) should ideally start changing — but here, we see a **fixed delay** before the data changes.\n\nLet’s pick one rising edge of clk and measure the time until the data changes.\n\nTake the first rising edge of clk", "latency_s": 47.72, "ok": true}
+{"qid": "L3-proto-03x44", "pred": "To determine how many successful transfers occur, we need to count the number of time steps (cycles) where **both** `valid` and `ready` are HIGH (i.e., both equal 1.0).\n\nLooking at the graph:\n\n- From time = 0 to 6.5 (approximately), both `valid` and `ready` are at 1.0 → this is a stable high state.\n- At time ≈ 6.5, `ready` drops to 0.0 while `valid` remains 1.0 → no successful transfer.\n- From time ≈ 7.", "latency_s": 51.01, "ok": true}
+{"qid": "V2-L1-cycle-dv-04-040", "pred": "Looking at the waveform labeled **“Signal: clk”**, we can observe a square wave that alternates between **logic 1.0** and **logic 0.0**.\n\nLet’s identify the **rising edges** (where the signal goes from 0 to 1) — these mark the **start of each clock cycle**:\n\n- At **t = 1.0** → rising edge → **Cycle 1 starts**\n- At **t = 2.5** → rising edge → **Cycle 2 starts**\n- At **t = 3.5** → rising edge → **Cycle 3", "latency_s": 50.8, "ok": true}
+{"qid": "V2-L3-mcd-delay-05-040", "pred": "To determine the **propagation delay** in grid divisions, we need to measure the time it takes for the **data signal** to change after a **rising edge** of the **clk** signal.\n\nLooking at the plot:\n\n- The **clk** (blue) has rising edges at approximately **t = 1**, **t = 3**, **t = 5**, **t = 7**, etc.\n- After each rising edge, the **data** (red) should ideally change immediately — but in this case, there’s a visible delay.\n\nLet’s examine the first rising edge of **clk", "latency_s": 49.92, "ok": true}
+{"qid": "L2-periodcmp-0204", "pred": "B", "latency_s": 31.65, "ok": true}
+{"qid": "L3-counter-hex-06", "pred": "To determine the final counter value in hexadecimal, we need to analyze the behavior of the counter from the given state diagrams.\n\nLooking at the diagrams:\n\n- The `clk` signal is a clock that toggles every 1 unit of time (from 0 to 10).\n- The counters `q0`, `q1`, `q2`, `q3` are 4-bit counters (since they go from 0 to 15, which is 4 bits).\n- The transitions occur at specific times:\n  - `q0` changes at t=1.5, t=3", "latency_s": 68.26, "ok": true}
+{"qid": "L1-rise-04", "pred": "Looking at the signal `clk` in the plot:\n\n- A **rising edge** occurs when the signal transitions from **0 to 1**.\n- Let’s identify each transition:\n\n1. From **t = 0 to t ≈ 1.2**: stays at 1 → no edge.\n2. At **t ≈ 1.2**: drops from 1 to 0 → **falling edge**.\n3. From **t ≈ 1.2 to t ≈ 2.4**: stays at 0 → no edge.\n4. At **t ≈ 2.4**: rises", "latency_s": 54.59, "ok": true}
+{"qid": "L3-counter-hex-04", "pred": "We are given a counter with three bits: `q0`, `q1`, and `q2`. The counter is likely a **3-bit binary counter**, incrementing on each clock edge (as implied by the `clk` signal and the behavior of the counters).\n\nLet’s trace the counter values from the graph:\n\n- At time = 0:  \n  q0 = 0, q1 = 0, q2 = 0 → **000**\n\n- At time = 2.5:  \n  q0 jumps to 1 → **001**\n\n- At time =", "latency_s": 62.62, "ok": true}
+{"qid": "V2-L3-glv-pos-06-1", "pred": "Looking at the signal plot:\n\n- The signal is a square wave with two levels: 0.0 and 1.0.\n- We are to identify **glitches** — these are sudden, short-duration deviations from the expected level.\n- Normally, the signal should stay at 0.0 or 1.0 for a full cycle.\n- At **time = 2.5 to 3.0**, the signal jumps from 1.0 to 0.0 and back to 1.0 very quickly — this is a **glitch**.\n\nLet’s count the cycles:", "latency_s": 50.14, "ok": true}
+{"qid": "L3-delay-04", "pred": "To determine the **propagation delay** in grid divisions, we need to measure the time it takes for the **data signal (red)** to change from **0 to 1** after the **rising edge of the clock (blue)**.\n\nLooking at the graph:\n\n- The **clock (blue)** has rising edges at approximately:\n  - t = 1.2\n  - t = 2.5\n  - t = 3.5\n  - t = 6.0\n  - t = 7.5\n\n- For each rising edge of clk, the data (red) should", "latency_s": 46.81, "ok": true}
+{"qid": "V2-L3-mcd-delay-05-030", "pred": "To determine the **propagation delay** in grid divisions, we need to measure the time it takes for the **data signal** to change after a **rising edge** of the **clk** signal.\n\nLooking at the plot:\n\n- The **clk** (blue) has rising edges at approximately **t = 1**, **t = 3**, **t = 5**, **t = 7**, etc.\n- After each rising edge, the **data** (red) should ideally change immediately — but there’s a delay.\n\nLet’s examine the first rising edge of clk:\n\n- **Rising", "latency_s": 53.08, "ok": true}
+{"qid": "L2-duty-04", "pred": "To calculate the **duty cycle** of the clock signal from the given plot, we need to determine:\n\n- The **total period** of the signal (time from one rising edge to the next rising edge).\n- The **high time** (duration the signal is at 1.0).\n- Then compute:  \n  **Duty Cycle = (High Time / Period) × 100%**\n\n---\n\n### Step 1: Identify rising edges\n\nLooking at the plot:\n\n- The signal starts at 1.0 at time = 0.\n- Falls to 0.0 at", "latency_s": 52.61, "ok": true}
+{"qid": "V2-L3-glv-detect-06-1", "pred": "Yes.\n\nThe signal shows a regular square wave pattern with transitions at approximately 0.8, 1.6, 2.4, 3.2, 4.0, 4.8, 5.6, 6.4, 7.2, 8.0, 8.8, and 9.6 — all spaced by 0.8 time units. However, between t=2.4 and t=3.2, there is an unexpected narrow pulse (glitch) that briefly dips to 1.0 around t=2.8, breaking the", "latency_s": 52.81, "ok": true}
+{"qid": "L2-duty-07", "pred": "To calculate the **duty cycle** of the clock signal, we need to determine the ratio of the time the signal is high to the total period, expressed as a percentage.\n\n---\n\n### Step 1: Understand the signal\n\nFrom the plot:\n\n- The clock signal (`clk`) is a square wave.\n- It alternates between **high (1.0)** and **low (0.0)**.\n- We can count the number of **high** and **low** transitions over one full period.\n\nLooking at the x-axis (time in div), let’s identify the **period** — the time", "latency_s": 37.53, "ok": true}
+{"qid": "V2-L2-divcmp-03-01", "pred": "Looking at the graph:\n\n- The **clk_in** (blue) signal has a period of approximately **3.5 divisions** (from t=0 to t=3.5, it goes high then low).\n- The **clk_out** (red) signal has a period of approximately **5 divisions** (from t=0 to t=5, it goes high then low).\n\nSince frequency is inversely proportional to period:\n\n> Higher frequency → shorter period\n\nSo, **clk_in** has a shorter period → **higher frequency**.\n\nAnswer: **A**", "latency_s": 49.38, "ok": true}
+{"qid": "V2-L1-triamp-06-010", "pred": "Looking at the graph:\n\n- The y-axis is labeled “volts (div)” and ranges from -4 to 4 in grid divisions.\n- The triangle wave oscillates between a minimum of **-1 div** and a maximum of **+1 div**.\n- Therefore, the **peak amplitude** is the difference between the maximum and minimum values:  \n  **1 - (-1) = 2 div**\n\nAlternatively, since the wave is symmetric around 0, the peak amplitude is half the total swing:  \n**Total swing = 2 div → Peak amplitude = 1 div?** Wait — no!\n\nWait", "latency_s": 49.79, "ok": true}
+{"qid": "L3-counter-08", "pred": "We are given a 4-bit binary counter that increments by 1 each **rising edge** of the clock `clk`, starting from `0000` (decimal 0). The counter has 8 cycles (from time 0 to 10, with 8 rising edges).\n\nLet’s trace the counter state step by step:\n\n---\n\n**Cycle 0 (t=0 to ~0.5):**  \nStart at 0 → 0000 (0)\n\n**Cycle 1 (t=0.5 to ~1.0):**  \nIncrement → 0001 (", "latency_s": 62.2, "ok": true}
+{"qid": "L1-cycle-08x44", "pred": "Looking at the waveform labeled **“Signal: clk”**, we can observe a square wave that alternates between high (logic 1.0) and low (logic 0.0) states.\n\nThe x-axis is labeled **“time (div)”**, and the grid lines are at integer intervals from 0 to 10. The waveform completes a full cycle (from high to low and back to high) every **2 time units** — for example:\n\n- From t=0 to t=1: high\n- From t=1 to t=2: low\n- From t=2 to t=3:", "latency_s": 46.04, "ok": true}
+{"qid": "V2-L1-triamp-pp-07-015", "pred": "To find the **peak-to-peak amplitude** in grid divisions, we look at the maximum and minimum values of the signal on the y-axis (volts) and measure how many grid divisions apart they are.\n\nFrom the graph:\n\n- The **peak** (maximum value) of the signal is at **+1.5** volts.\n- The **trough** (minimum value) of the signal is at **-1.5** volts.\n\nSo, the peak-to-peak amplitude is:\n\n> **1.5 - (-1.5) = 3.0**\n\nThis corresponds to **3", "latency_s": 48.14, "ok": true}
+{"qid": "V2-L3-mcd-setup-07-025", "pred": "To determine if there is a **setup-time violation**, we need to check whether the data signal (`data`) remains stable (i.e., constant at 0 or 1) for at least **0.3 divisions** after the clock rising edge before it changes again.\n\n---\n\nLet’s examine the **rising edges of the clock (`clk`)** and see when the data (`data`) changes immediately after.\n\nFrom the plot:\n\n- Clock rising edges occur at approximately:\n  - t = 0.5\n  - t = 1.5\n  - t = 2.5\n  -", "latency_s": 48.47, "ok": true}
+{"qid": "L2-periodcmp-0408x44", "pred": "B", "latency_s": 35.71, "ok": true}
+{"qid": "V2-L3-ctrh-u4-05", "pred": "We are given a counter with 4 bits (q3, q2, q1, q0), and we need to determine the **final counter value** in hexadecimal (e.g., 0x5).\n\nFirst, let’s understand the counter behavior from the waveforms:\n\n- The clock `clk` is a square wave with period 10 (from time 0 to 10).\n- The counter increments on each rising edge of `clk`.\n- We can trace the counter values over time:\n\nLet’s list the counter values at key points (rising edges of clk):\n\nAt t=", "latency_s": 65.4, "ok": true}
+{"qid": "V2-L3-glv-pos-05-1", "pred": "Looking at the signal plot:\n\n- The signal is a square wave with logic levels 0 and 1.\n- We need to identify **glitches** — these are sudden, short-duration deviations from the expected level.\n- Normally, the signal should be either 0 or 1 for each cycle.\n- At **time = 5.0**, the signal drops from 1.0 to 0.0, then immediately rises back to 1.0 at time = 5.25 (or so). This is a **glitch** — a transient spike or dip that doesn’t match the", "latency_s": 50.14, "ok": true}
+{"qid": "L2-periodcmp-0408", "pred": "B", "latency_s": 38.1, "ok": true}
+{"qid": "L3-setup-03x44", "pred": "To determine if there is a **setup-time violation**, we need to check whether the **data** (red line) is stable for at least **0.3 divisions** after the **clock rising edge** before it changes.\n\n---\n\n### Step 1: Identify clock rising edges\n\nFrom the plot:\n\n- Clock (`clk`, blue) has rising edges at:\n  - t = 0 → next level is 1.0\n  - t = 3.33 → next level is 1.0\n  - t = 4.0 → next level is 1.0", "latency_s": 50.53, "ok": true}
+{"qid": "V2-L3-protov-03-1", "pred": "To determine how many successful transfers occur, we need to find the number of time steps where **both** `valid` and `ready` are **HIGH** (i.e., 1.0).\n\nLooking at the graph:\n\n- The **blue line (valid)** is HIGH (1.0) from time 0 to 3.25 (approximately), then drops to 0.0 at ~3.25.\n- The **green line (ready)** is LOW (0.0) from time 0 to 6.75, then jumps to 1.0 at ~6.", "latency_s": 48.26, "ok": true}
+{"qid": "V2-L1-sqamp-vh-07-030", "pred": "Looking at the signal plot:\n\n- The y-axis is labeled “volts (div)” and ranges from -0.5 to 4.0.\n- The signal oscillates between two levels:\n  - High level: appears to be at **3.0** volts.\n  - Low level: appears to be at **0.5** volts.\n\nThe question asks for the **HIGH voltage level**, in **grid divisions**.\n\nFrom the graph, the high level aligns with the grid line at **3.0** on the y-axis.\n\nSo, the answer is:\n\n**3**", "latency_s": 48.82, "ok": true}
+{"qid": "V2-L3-glv-detect-10-1", "pred": "Yes", "latency_s": 36.79, "ok": true}
+{"qid": "V2-L3-glv-pos-08-1", "pred": "Looking at the signal plot:\n\n- The signal is a square wave with two levels: 1.0 and 0.0.\n- We are to count cycles starting from 1.\n- A “glitch” is a sudden, unintended transition — in this case, it’s a brief dip from 1.0 to 0.0 that doesn’t match the expected pattern.\n\nLet’s trace the signal:\n\nCycle 1: Starts at 1.0, drops to 0.0 around t=0.5 → ends at 0.0 around t=1.0 → back to", "latency_s": 48.61, "ok": true}
+{"qid": "V2-L1-cycle-dv-05-030", "pred": "Looking at the waveform labeled **“Signal: clk”**, we can observe a square wave that alternates between high (logic 1.0) and low (logic 0.0) states.\n\nA **complete clock cycle** in digital logic typically corresponds to one full period — from one rising edge to the next rising edge, or equivalently, one high level followed by one low level.\n\nLet’s identify the **rising edges** (where the signal goes from 0 to 1):\n\n- At **t ≈ 0.5**\n- At **t ≈ 2.5**\n- At **t ≈", "latency_s": 50.6, "ok": true}
+{"qid": "L3-counter-10", "pred": "We are given a 4-bit binary counter (q0 = LSB, q3 = MSB), clocked by `clk`, incrementing by 1 each **rising edge** from 0.\n\nThe clock `clk` is shown as a square wave with period 10 divisions (from time 0 to 10). Let’s analyze the rising edges of `clk`:\n\nLooking at the `clk` waveform:\n\n- From t=0 to t=1: low\n- t=1 to t=2: high → **rising edge at t=1**\n- t=2 to t=", "latency_s": 64.81, "ok": true}
+{"qid": "V2-L3-mcd-setup-06-120", "pred": "To determine if there is a **setup-time violation**, we need to check whether the **data** (red line) remains stable (i.e., constant at 0 or 1) for at least **0.3 divisions** after the **clock rising edge** before it changes.\n\n---\n\n### Step 1: Identify clock rising edges\n\nLooking at the blue “clk” signal:\n\n- Clock rises at **t = 0** (from 0 to 1)\n- Clock rises again at **t = 1.7** (from 0 to 1)\n- Clock rises again at **", "latency_s": 51.27, "ok": true}
+{"qid": "V2-L2-duty-05-060", "pred": "To calculate the **duty cycle** of the clock signal, we need to determine the ratio of the time the signal is high to the total period, expressed as a percentage.\n\n---\n\n### Step 1: Understand the signal\n\nFrom the plot:\n\n- The clock signal (`clk`) is a square wave.\n- It alternates between **high (1.0)** and **low (0.0)**.\n- Looking at the x-axis (time in divisions), let’s identify the **period** and the **high time**.\n\nThe signal starts at t=0 with high, then goes low at t=", "latency_s": 49.05, "ok": true}
+{"qid": "V2-L2-hf-10-040", "pred": "To determine the fraction of time the signal is HIGH, we need to count the number of high (1.0) and low (0.0) intervals over the total time span.\n\nFrom the plot:\n\n- The x-axis goes from 0 to 10 (in “div” units).\n- The signal is HIGH for each interval from 0 to 1, 1 to 2, 2 to 3, ..., up to 9 to 10.\n- That’s **10 intervals** where the signal is HIGH.\n- The signal is LOW for the same 10", "latency_s": 47.74, "ok": true}
+{"qid": "L1-amp-pp-07", "pred": "To find the **peak-to-peak amplitude** in grid divisions, we look at the vertical distance between the highest and lowest points of the waveform on the graph.\n\nFrom the plot:\n\n- The **maximum voltage** (peak) is at approximately **+3 volts** → this occurs at about 0.5, 1.5, 2.5, etc. → so peak = **3 divisions**\n- The **minimum voltage** (trough) is at approximately **-3 volts** → this occurs at about 0.5, 1.5, 2.5, etc. → so trough", "latency_s": 50.06, "ok": true}
+{"qid": "V2-L1-sqamp-vh-03-010", "pred": "Looking at the signal plot:\n\n- The y-axis is labeled “volts (div)” and ranges from -0.5 to 2.0.\n- The x-axis is labeled “time (div)” and ranges from 0 to 10.\n- The signal is a square wave that alternates between two levels.\n- The **HIGH** level (the upper plateau) is at **1.0 volt**, which corresponds to **1 grid division** above the zero line.\n- The LOW level is at 0.5 volts, corresponding to 0.5 grid divisions.\n\nThe question asks", "latency_s": 50.62, "ok": true}
+{"qid": "V2-L2-divcmp-05-01", "pred": "Looking at the clock divider graph:\n\n- The **clk_in** (blue) signal has a period of **4 divisions** (from 0 to 4, then 4 to 8, etc.).\n- The **clk_out** (red) signal has a period of **10 divisions** (from 0 to 10, then 10 to 20, etc.).\n\nFrequency is inversely proportional to period:  \n→ Higher frequency = shorter period.\n\nSince **clk_in** has a shorter period (4 vs. 10), it has the **higher frequency**.\n\nAnswer:", "latency_s": 50.52, "ok": true}
+{"qid": "V2-L2-divratio-05-01", "pred": "To find the **frequency ratio** of `clk_in` to `clk_out`, we need to compare how many times each signal changes (i.e., how many pulses or transitions occur) over the same time interval.\n\nLooking at the graph:\n\n- The x-axis is labeled “time (div)” and goes from 0 to 10.\n- `clk_in` (blue line) has **5 transitions** (from 0 to 1, then 1 to 0, etc.) — specifically, it goes low at t=1, high at t=2, low at t=3, high", "latency_s": 47.23, "ok": true}
+{"qid": "V2-L2-pulsed-2-027", "pred": "To calculate the **overall duty cycle**, we need:\n\n- Total time the signal is **HIGH** (logic 1)\n- Total time the signal is **LOW** (logic 0)\n- Then compute:  \n  **Duty Cycle = (Total HIGH Time / Total Time) × 100%**\n\n---\n\nFrom the graph:\n\nThe x-axis is labeled “time (div)” and goes from 0 to 10. The grid lines are every 1 unit, so each division = 1 time unit.\n\nThe signal is HIGH (value = 1.0) during these", "latency_s": 48.47, "ok": true}
+{"qid": "V2-L1-sqamp-pp-07-015", "pred": "To find the **peak-to-peak amplitude** in grid divisions, we look at the maximum and minimum values of the signal on the y-axis (volts) and count how many grid divisions apart they are.\n\nFrom the graph:\n\n- The **maximum voltage** (peak) is **1.5 volts** → this occurs at the top of the square waves.\n- The **minimum voltage** (trough) is **0.0 volts** → this occurs at the bottom of the square waves.\n\nSo, peak-to-peak amplitude = max - min = 1.5 - 0.0 =", "latency_s": 49.79, "ok": true}
+{"qid": "V2-L1-cycle-dv-08-020", "pred": "Looking at the waveform labeled **“Signal: clk”**, we can observe a square wave that alternates between logic 0 and logic 1.\n\nA **complete clock cycle** in such a waveform typically corresponds to one full period — from one rising edge (or falling edge) to the next rising edge (or falling edge), including both the high and low states.\n\nLet’s identify the **rising edges** (where the signal goes from 0 to 1):\n\n- At **t ≈ 0.2**\n- At **t ≈ 1.4**\n- At **t ≈ 2.6**", "latency_s": 50.62, "ok": true}
+{"qid": "V2-L1-triamp-pp-03-005", "pred": "", "latency_s": 40.76, "ok": false}
+{"qid": "L3-proto-06", "pred": "", "latency_s": 29.9, "ok": false}
+{"qid": "V2-L1-cycle-dv-05-060", "pred": "", "latency_s": 17.77, "ok": false}
+{"qid": "V2-L2-pulsed-3-018", "pred": "", "latency_s": 15.49, "ok": false}
+{"qid": "V2-L1-triamp-pp-05-005", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L2-duty-10-040", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L2-triperiod-07-015", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L3-proto-05", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L3-mcd-delay-05-120", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L3-counter-05", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L2-hf-08-020", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L3-mcd-delay-07-070", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L2-freqcmp-0408", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L1-rise-04x44", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L2-divratio-04-01", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L3-glv-detect-08-0", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L1-triamp-pp-07-020", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L3-ctrh-u4-10", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L2-duty-08", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L3-counter-06", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L2-hf-08-060", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L3-mcd-delay-06-120", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L1-triamp-03-005", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L3-mcd-setup-05-120", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L2-divratio-04-02", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L1-cycle-dv-10-080", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L2-duty-09x44", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L3-protov-08-5", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L1-sqamp-pp-04-020", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L2-pulsed-4-027", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L1-sqamp-pp-04-025", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L1-triamp-03-030", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L2-pulsew-100", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L3-protov-05-4", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L2-triperiod-03-030", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L1-amp-02", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L2-highfrac-09", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L3-mcd-setup-06-100", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L3-mcd-delay-06-090", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L1-amp-06", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L3-glitch-08x44", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L3-glv-detect-06-0", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L3-mcd-delay-05-035", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L3-counter-hex-05", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L2-duty-09-020", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L1-cycle-dv-10-040", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L1-amp-03", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L3-delay-04x44", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L1-cycle-03", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L3-protov-05-2", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L3-mcd-delay-07-025", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L3-mcd-setup-06-090", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L2-duty-09-070", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L3-glitch-08", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L2-highfrac-07", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L2-duty-03-090", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L1-fall-08x44", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L2-duty-05-040", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L3-mcd-delay-07-150", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L1-triamp-pp-06-010", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L1-cyclesine-06", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L1-cycle-dv-05-040", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L3-counter-06x44", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L3-setup-04x44", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L2-duty-05", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L3-counter-04", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L1-rise-08", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L2-pulsed-4-046", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L1-sqamp-pp-05-015", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L3-mcd-setup-05-030", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L2-duty-04-090", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L3-mcd-setup-03-050", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L2-triperiod-07-020", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L2-duty-09", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L2-highfrac-04", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L1-fall-09", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L3-glv-detect-10-0", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L1-rise-07", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L3-glv-detect-09-0", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L1-cycle-dv-09-070", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L2-hf-05-060", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L1-sqamp-vh-02-030", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L2-freqcmp-0204", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L1-sqamp-vh-05-020", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L1-cycle-dv-03-080", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L1-cycle-04x44", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L1-cyclesine-07", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L1-sqamp-pp-05-020", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L3-ctrf-u4-10", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L3-mcd-delay-03-090", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L2-pulsed-2-022", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L2-freqratio-0204", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L1-cycle-dv-09-090", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L3-mcd-setup-03-090", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L2-highfrac-04x44", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L3-ctrf-u4-05", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L1-fall-05", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L3-protov-08-4", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L1-rise-09", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L3-mcd-setup-05-080", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L1-cycle-dv-05-020", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L1-fall-03", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L2-duty-10-080", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L2-duty-08-060", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L2-hf-10-080", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L1-sqamp-vh-05-015", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L3-protov-07-5", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L1-fall-08", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L2-periodcmp-0206", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L1-cycle-dv-08-060", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L2-triperiod-04-010", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L1-sqamp-pp-06-015", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L1-fall-04", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L2-freqcmp-0206x44", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L2-duty-04x44", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L2-triperiod-03-005", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L2-freqratio-0206x44", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L1-triamp-07-020", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L3-protov-06-4", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L2-periodcmp-0206x44", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L2-hf-09-070", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L3-counter-hex-10", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L3-mcd-delay-05-010", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L1-triamp-02-020", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L3-proto-04", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L1-cycle-dv-03-090", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L3-counter-hex-08", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L1-cycle-04", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L3-setup-06", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L3-delay-03x44", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L1-cyclesine-03", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L3-counter-hex-09", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L2-hf-05-040", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L3-glv-detect-08-1", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L2-hf-03-090", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L3-mcd-setup-07-070", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L2-hf-05-020", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L3-mcd-delay-07-050", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L2-triperiod-06-010", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L3-counter-09", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L2-divcmp-04-02", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L2-triperiod-02-020", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L3-protov-03-2", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L2-freqratio-0206", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L2-highfrac-08", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L1-triamp-07-030", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L2-hf-09-020", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L1-fall-04x44", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L3-delay-06", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L1-sqamp-vh-06-015", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L3-mcd-setup-07-150", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L3-mcd-setup-07-060", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L1-cycle-09", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L1-triamp-pp-04-010", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L2-pulsed-2-032", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L2-duty-05-030", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L2-highfrac-03", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L3-setup-05x44", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L1-sqamp-pp-02-030", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L3-protov-07-4", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L1-cycle-08", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L3-ctrh-u3-08", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L3-mcd-delay-04-015", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L1-triamp-pp-02-020", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L3-protov-07-3", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L1-sqamp-vh-04-020", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L3-ctrh-u3-04", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L3-proto-03", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L3-setup-05", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L3-mcd-setup-05-035", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L2-hf-04-090", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L3-glv-detect-05-0", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L2-periodsine-06", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L2-duty-04-040", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L3-mcd-setup-07-050", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L1-rise-03", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L2-duty-09-090", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L2-pulsed-3-035", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L3-mcd-delay-03-050", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L3-mcd-setup-04-015", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L2-duty-06-060", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L3-glv-pos-07-1", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L1-cycle-dv-09-030", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L3-counter-hex-07", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L3-mcd-setup-05-040", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L2-pulsew-120", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L1-cycle-09x44", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L3-counter-07", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L2-duty-08-020", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L3-glv-detect-07-0", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L1-amp-pp-06", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L1-triamp-07-015", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L3-setup-03", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L1-rise-08x44", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L1-triamp-pp-07-030", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L1-rise-09x44", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L2-hf-05-030", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L3-protov-08-6", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L1-triamp-05-005", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L3-mcd-setup-04-120", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L1-triamp-04-010", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L2-freqratio-0408x44", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L2-hf-03-080", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L2-pulsed-4-045", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L3-mcd-delay-06-100", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L2-pulsed-2-020", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L3-delay-05", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L2-hf-07-020", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L2-hf-06-060", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L3-protov-04-3", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L2-pulsed-3-045", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L1-sqamp-pp-03-010", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L1-fall-07", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L1-cyclesine-02", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L3-delay-05x44", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L2-pulsew-050", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L3-protov-08-2", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L3-glv-detect-07-1", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L1-triamp-pp-03-030", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L3-proto-05x44", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L2-duty-07-020", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L2-periodsine-07", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L2-pulsed-2-030", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L1-cycle-07", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L1-sqamp-pp-02-010", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L1-cycle-dv-04-090", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L2-periodsine-03", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L1-cycle-dv-07-020", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L2-highfrac-09x44", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L1-cycle-05", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L2-freqcmp-0206", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L1-rise-05", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L2-hf-09-090", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L1-fall-09x44", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L1-sqamp-vh-02-010", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L2-hf-04-040", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L3-protov-06-2", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L2-periodsine-02", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L1-sqamp-pp-07-030", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L3-glv-pos-10-1", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L1-amp-pp-03", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L1-cycle-dv-09-020", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L2-freqcmp-0408x44", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L3-mcd-delay-07-060", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L1-amp-pp-02", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L3-setup-04", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L2-duty-03", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L3-counter-hex-06x44", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L2-triperiod-05-005", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L2-hf-09-030", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L1-sqamp-vh-07-015", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L1-sqamp-vh-04-025", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L2-pulsew-150", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L2-duty-09-030", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L3-ctrf-u3-04", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L3-delay-03", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L2-divcmp-04-01", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L3-mcd-setup-05-010", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L1-amp-07", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L1-cycle-dv-06-060", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L3-glv-detect-05-1", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L2-freqratio-0408", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "V2-L2-duty-05-020", "pred": "", "latency_s": 0.0, "ok": false}
+{"qid": "L3-glitchpos-08", "pred": "", "latency_s": 0.0, "ok": false}

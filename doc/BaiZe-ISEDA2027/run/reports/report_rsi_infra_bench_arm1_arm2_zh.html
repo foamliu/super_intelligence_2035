@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RSI-Infra-Bench 双对照实验（Arm1 harness / Arm2 模型）— 评测集确认 + 6 臂矩阵 + ETA + GPU 阻塞</title>
+<style>
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;max-width:1000px;margin:24px auto;padding:0 16px;color:#1a1a1a;line-height:1.6}
+h1{font-size:22px;border-bottom:2px solid #333;padding-bottom:8px}
+h2{font-size:17px;margin-top:26px;border-left:4px solid #c00;padding-left:8px}
+h3{font-size:15px;margin-top:18px}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:13px}
+th,td{border:1px solid #ccc;padding:6px 8px;text-align:center}
+th{background:#f2f2f2}
+.meta{color:#666;font-size:12px}
+.ok{color:#0a0;font-weight:bold}.bad{color:#c00;font-weight:bold}.warn{color:#b80}
+.note{background:#fff7e6;border:1px solid #ffd591;padding:10px 12px;border-radius:4px;font-size:13px}
+.block{background:#fff0f0;border:1px solid #f5a3a3;padding:12px 14px;border-radius:4px;font-size:14px}
+.tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:11px;margin:0 2px;color:#fff}
+.t-infra{background:#e6a23c}.t-cap{background:#909399}.t-harness{background:#409eff}.t-block{background:#c00}
+code{background:#f5f5f5;padding:1px 5px;border-radius:3px;font-size:12px}
+</style>
+</head>
+<body>
+<h1>RSI-Infra-Bench 双对照实验（Arm1 harness / Arm2 模型）</h1>
+<p class="meta">生成时间 2026-12-20 · 状态：<b>评测集确认 + 6 臂矩阵 + ETA 已完成；实验执行 BLOCKED（GPU 不满足）</b> · 数据落盘 <code>harness/experiment_registry.json</code>（id=<code>rsi_infra_bench_arm1_arm2</code>）+ <code>daily-memories-harness/2026-12-20.md</code></p>
+
+<h2>零、一句话结论（先看这里）</h2>
+<div class="block">
+<p><b>RSI-Infra-Bench 已定位并核实</b>：PKU DAGroup「ResearchBoost-Agent」团队的 8 题真实 ML 训练/推理 workload 加速评测（非终端题、非 pass/fail）。<b>但本机及 .12/.29 均为 8× H100 80GB</b>，而 benchmark 在源码层硬性要求 <b>H200 级 ≥130GB</b>（<code>task.toml</code> 明文 <code>gpu_types=["H200"]</code> + <code>bootstrap.py</code> 明文 <code>MIN_GPU_MEMORY_GIB=130</code>）⇒ <b>启动必被拒，Arm1/Arm2 无法在本机执行</b>。</p>
+<p><b>需用户/运维裁定</b>：① 给一台 H200 级（≥130GB）GPU 主机，或 ② 换评测集。6 臂矩阵 + ETA 口径已保留，待硬件落定即可复用。</p>
+</div>
+
+<h2>一、RSI-Infra-Bench 是什么（口径 + 来源）</h2>
+<table>
+<tr><th>项</th><th>口径</th></tr>
+<tr><td>来源</td><td>github.com/DAGroup-PKU/ResearchBoost-Agent（<code>bench</code> 分支）；论文 arXiv:2611.24395</td></tr>
+<tr><td>题量</td><td><b>8 题</b>（llava、yoco、nanochat、bagel_sft、r3、gaussian_splatting、slime_grpo、slime_opd）</td></tr>
+<tr><td>题目形态</td><td>真实 ML 训练/推理 workload <b>加速</b>任务（非终端题、非 pass/fail）；agent 在 Docker 容器内改上游代码提速</td></tr>
+<tr><td>判分方式</td><td>冻结 judge 校验<b>数值等价</b>（N0 bit-identical / N1 3σ）；分数 = ln(speedup)/ln(best) + ECI fit（锚 Opus5.5=40 / K3.1=10）</td></tr>
+<tr><td>时间预算</td><td>每题 10h + 启动准备 1.5–7h/题（首试无 prep-pack）</td></tr>
+<tr><td>依赖</td><td><b>Hopper GPU(H200 级 ≥130GB)×1-4</b>、Docker、harbor==0.24.0、模型权重+数据集 assets、上游代码（构建需 CUDA base/pypi/GitHub）</td></tr>
+<tr><td>入口</td><td><code>git clone --branch bench https://github.com/DAGroup-PKU/ResearchBoost-Agent.git</code>；跑法 <code>harbor run -p tasks -i &lt;task&gt; --env-file researchboost.env -a &lt;agent&gt; -m &lt;model&gt;</code></td></tr>
+</table>
+<div class="note">⚠️ 另有同名「OpenRSI-AI-Infra-Bench」（SGLang-Omni 语音 serving 8 题，1×H100）为<b>不同评测</b>。若用户指那个，须另开一轮重新确认口径。</div>
+
+<h2>二、本地可用性核查（.29 = harness 实机，8×H100）</h2>
+<table>
+<tr><th>项</th><th>状态</th><th>结果</th></tr>
+<tr><td>harbor</td><td class="ok">✅</td><td>0.24.0（正好是 benchmark 要求版本）</td></tr>
+<tr><td>Docker + GPU</td><td class="ok">✅</td><td>27.5.1，<code>--gpus all</code> 通过，有 Docker Hub 外网</td></tr>
+<tr><td>Cline</td><td class="ok">✅</td><td>3.0.61（<code>~/.npm-global/bin/cline</code>）</td></tr>
+<tr><td>OpenCode</td><td class="ok">✅</td><td>1.19.6（<code>~/.npm-global/bin/opencode</code>）</td></tr>
+<tr><td>Qiming</td><td class="ok">✅</td><td>bun 工程 <code>/nas_train/app.e0031982/code/Qiming/</code></td></tr>
+<tr><td><b>GPU</b></td><td class="bad">❌</td><td>8× H100 80GB HBM3（80GiB &lt; 130GiB，name≠H200，compute cap 9.0）</td></tr>
+<tr><td>.17 / .36.15</td><td class="warn">⚠️</td><td>ssh 不通，无法核其 GPU</td></tr>
+</table>
+
+<h2>三、6 臂矩阵（5 个唯一格子，共享 Cline×DeepSeek）</h2>
+<table>
+<tr><th></th><th>DeepSeek-V4-Pro-Cloud</th><th>Doubao-Pro</th><th>GLM-5.2</th></tr>
+<tr><td><b>Cline</b></td><td class="tag t-harness">Arm1① + Arm2①（共享，只跑 1 次）</td><td class="tag t-cap">Arm2②</td><td class="tag t-cap">Arm2③</td></tr>
+<tr><td><b>OpenCode</b></td><td class="tag t-harness">Arm1②</td><td>—</td><td>—</td></tr>
+<tr><td><b>Qiming</b></td><td class="tag t-harness">Arm1③</td><td>—</td><td>—</td></tr>
+</table>
+<ul>
+<li><b>Arm1（harness 维度）</b>：模型锁 DeepSeek-V4-Pro-Cloud，harness = Cline → OpenCode → Qiming。</li>
+<li><b>Arm2（模型维度）</b>：harness 锁 Cline，模型 = DeepSeek-V4-Pro-Cloud → Doubao-Pro → GLM-5.2。</li>
+<li><b>共享格</b>：Cline×DeepSeek 同时是 Arm1① 与 Arm2①，<b>只跑一次</b>，6 臂 → <b>5 个唯一格子</b>，省一次全量 key 开销。</li>
+<li>口径钉死：同一 repo_commit / 同一 8 题集 / 同一 judge / 同参数（时间限制、max tokens、thinking 设置）/ 顺序随机化；唯一变量 = Arm1 的 harness、Arm2 的 model。</li>
+</ul>
+
+<h2>四、每臂 ETA（按 benchmark 定义预算推，非实测——未开跑）</h2>
+<table>
+<tr><th>格</th><th>题数</th><th>单格耗时</th><th>说明</th></tr>
+<tr><td>任意一格</td><td>8 题</td><td>8 ×（10h + ~4h prep）≈ 112h ≈ 4.7 天</td><td>串行，每格独占 host</td></tr>
+<tr><td><b>5 格合计</b></td><td>40 题次</td><td>≈ 560h ≈ <b>23 天</b></td><td>「Run one trial per host at a time」（timing 敏感）</td></tr>
+</table>
+<div class="note"><b>⚠️ ETA 为「预算口径」，非实测速度</b>：因 GPU 阻塞无法跑 canary 题，尚无单题实测耗时。待硬件落定、canary 1 题成功后，按「两个时间点产物差 ÷ 时间差」重出<b>实测 ETA</b>（同 SWE-bench 做法）。🚫 不拍脑袋，当前只给 benchmark 定义的 10h 预算上限。</div>
+
+<h2>五、GPU 硬阻塞（源码实锤，非「风险」）</h2>
+<table>
+<tr><th>证据</th><th>位置</th><th>要求</th></tr>
+<tr><td>HARDWARE 表</td><td><code>scripts/validate_config.py</code></td><td>8 题全 <code>("H200", 1~4 GPU)</code></td></tr>
+<tr><td>GPU 名白名单</td><td>每个 <code>tasks/*/task.toml</code></td><td><code>gpu_types = ["H200"]</code></td></tr>
+<tr><td>显存硬下限</td><td>每个 <code>tasks/*/environment/bootstrap.py</code></td><td><code>MIN_GPU_MEMORY_GIB = 130</code> + 不足即 <code>RuntimeError</code></td></tr>
+<tr><td>compute cap</td><td>slime_opd bootstrap</td><td>9.x 校验</td></tr>
+</table>
+<p>本机 / .12 / .29 实测 = 8× <b>H100 80GB HBM3</b>（80GiB &lt; 130GiB，name≠H200，compute cap 9.0）⇒ <b>双重理由（显存不足 + GPU 名不符）启动必被拒</b>。canary 已无意义（只会白烧镜像构建 + assets 下载）。</p>
+
+<h2>六、判据对照（用户令三.判据 ①–⑥）</h2>
+<table>
+<tr><th>#</th><th>判据</th><th>状态</th></tr>
+<tr><td>①</td><td>RSI-Infra-Bench 口径有落盘出处</td><td class="ok">✅ 本报告 §一 + registry + daily（cimi_search/fetch 已核，来源 URL 已记）</td></tr>
+<tr><td>②</td><td>6 臂矩阵（含共享格说明）</td><td class="ok">✅ 本报告 §三（5 唯一格，Cline×DS 共享）</td></tr>
+<tr><td>③</td><td>每臂 Pass@1 + 样本量</td><td class="bad">BLOCKED（需 H200 主机跑出结果）</td></tr>
+<tr><td>④</td><td>配对检验（McNemar / paired bootstrap）</td><td class="bad">BLOCKED（同上）</td></tr>
+<tr><td>⑤</td><td>infra 单列、cheat 单列</td><td class="bad">BLOCKED（同上）</td></tr>
+<tr><td>⑥</td><td>ETA 由实测速度推出</td><td class="warn">⚠️ 暂为预算口径（§四），待 canary 后换实测 ETA</td></tr>
+</table>
+
+<h2>七、排队 / 并行决定（已定，理由如下）</h2>
+<p>与现有 SWE-bench <b>1213 arm5</b>（剩 ~47）与 <b>qwen arm5</b>（剩 ~88）两个 qiming resume 串行瓶颈共用 .29 的 GPU/内存；RSI 每 trial <b>独占 GPU 且 timing 敏感</b>（benchmark 明令「one trial per host at a time」），<b>不能与 SWE-bench 并行同 host</b>。结论 = 先完成评测集确认（已做）→ 等 GPU 口径裁定后再 canary。key 上 RSI 用 cloud 模型（DS-V4-Pro-Cloud / Doubao-Pro / GLM-5.2）与 SWE 同池，canary 前先确认额度。</p>
+
+<h2>八、下一步（等用户/运维）</h2>
+<ol>
+<li>提供 <b>H200 级（≥130GB）GPU 主机</b>（或确认 .17/.36.15 是否有 H200），或</li>
+<li>裁定 <b>换评测集</b>（如换「OpenRSI-AI-Infra-Bench」SGLang-Omni 语音 serving 8 题，仅需 1×H100），则须重出一轮口径 + 矩阵。</li>
+</ol>
+<p class="meta">数据落盘：<code>harness/experiment_registry.json</code>（<code>rsi_infra_bench_arm1_arm2</code>）· 评测集源码已 clone 到 <code>/tmp/opencode/RSI-Infra-Bench</code>（<code>tasks/</code> 含 8 题 + judge + Dockerfile）· 详情 <code>daily-memories-harness/2026-12-20.md</code>（09:25 / 09:50 两节）</p>
+</body>
+</html>

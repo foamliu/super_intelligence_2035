@@ -1,0 +1,204 @@
+{
+  "survey_date": "2026-12-21",
+  "survey_task": "用户令 2026-12-20: 调研 4 个新评测集 + 给 ETA",
+  "machine": "10.252.32.17",
+  "benchmarks": {
+    "terminal_bench_4_1": {
+      "name": "Terminal-Bench 4.1",
+      "version": "v4.1.0",
+      "release_date": "2026-11-03",
+      "official_repo": "https://github.com/harbor-framework/terminal-bench",
+      "official_page": "https://www.tbench.ai/",
+      "hub": "https://hub.harborframework.com/datasets/terminal-bench/terminal-bench/5",
+      "task_count_full": 66,
+      "task_count_cpu_only": 63,
+      "judging": "每任务独立 verifier 容器（environment_mode=separate），pytest 自动判分，0/1 reward。4.1 加强了 reward-hack 防护（strip symlinks/permissions、untrusted user、trusted grader）",
+      "run_environment": "Docker 容器（每任务一个隔离容器）；Harbor 框架管理。3 个任务需 H100 GPU，11 个含 Docker Compose 服务",
+      "entry_point": "harbor run -d terminal-bench/terminal-bench@4.1.0 -a <agent> -m <model>",
+      "prerequisites": "Python 3.12+, Docker Engine + Docker Compose, Harbor CLI (pip install harbor)",
+      "leaderboard_top": "Copilot Fusion 71.2%, GPT-6.3 Astra 68.2%, Opus 5.5 65.8%",
+      "avg_tokens_per_trial": "~150k (估算: 3.3B tokens / 330 trials for top model)",
+      "avg_wall_per_trial_sec": "~1200 (估算, frontier model)",
+      "relationship_to_others": "TB Science 0.1 是独立姊妹集（不同任务集，同一 Harbor 框架）"
+    },
+    "terminal_bench_science_0_1": {
+      "name": "Terminal-Bench-Science 0.1",
+      "version": "v0.1.0",
+      "release_date": "2026-08-27",
+      "official_repo": "https://github.com/harbor-framework/terminal-bench-science",
+      "official_page": "https://www.terminal-bench-science.ai/",
+      "task_count": 70,
+      "domains": {
+        "life_sciences": 19,
+        "physical_sciences": 17,
+        "earth_sciences": 8,
+        "mathematical_sciences": 17,
+        "engineering_sciences": 9
+      },
+      "judging": "每任务自带测试，agent 在终端完成科研工作流，所有测试通过才算 pass。3 次重复平均 pass@1",
+      "run_environment": "Docker 容器（Harbor 框架），终端环境",
+      "entry_point": "harbor run -d terminal-bench-science@0.1.0 -a <agent> -m <model>",
+      "prerequisites": "Python 3.12+, Docker Engine + Docker Compose, Harbor CLI",
+      "leaderboard_top": "Copilot Fusion 78.1%, GPT-6 Astra 68.1%, Opus 5.5 63.3% (Dec 2026 update; original Aug 2026: Opus 5 30.0%)",
+      "relationship_to_tb41": "独立集（不同任务，不同学科领域），与 TB 4.1 共用 Harbor 框架但任务是科研工作流而非 SWE/Ops"
+    },
+    "osworld_v2_1": {
+      "name": "OSWorld 2.1",
+      "version": "2.1 (bug-fix release of 2.0)",
+      "release_date": "2026-09-16",
+      "official_repo": "https://github.com/xlang-ai/OSWorld-V2",
+      "official_page": "https://snorkel.ai/osworld-2-1-long-horizon-computer-use-evaluation/",
+      "task_count_full": 108,
+      "task_count_offline_subset": 82,
+      "judging": "加权 checkpoint 评分（平均 27.25 checkpoints/task）；binary completion = 全 checkpoint 通过；partial = 平均 checkpoint 奖励",
+      "run_environment": "Ubuntu 桌面 VM（需 KVM 或 AWS）；agent 通过截图看屏幕，用鼠标键盘操作；31 个自托管网站 + 桌面应用（LibreOffice/GIMP/Thunderbird/VS Code/FreeCAD/REAPER）",
+      "entry_point": "需 clone OSWorld-V2 repo，配置 VM，通过官方 harness 运行",
+      "prerequisites": "Linux + KVM (Docker 模式) 或 AWS 账号；gated HuggingFace 数据集（需 accept terms）；自托管网站；GitLab 实例（部分任务）",
+      "leaderboard_top": "Claude Opus 5.5 81.8% (partial), Claude Fable 5.1 80.7%, Claude Sonnet 5.5 80.1%",
+      "avg_steps_per_task": 250,
+      "median_human_time": "1.6 hours",
+      "key_difference_from_v1": "任务时长 48x（1.6h vs 2min），跨应用（2.44 apps/task），authentic artifacts"
+    },
+    "deepswe": {
+      "name": "DeepSWE",
+      "version": "v1.1 (latest, updated 2026-09-22)",
+      "release_date": "2026-05-26 (v1.0), 2026-06-14 (v1.1)",
+      "official_repo": "https://github.com/datacurve-ai/deep-swe",
+      "official_page": "https://deepswe.datacurve.ai/",
+      "paper": "arXiv:2607.07946",
+      "task_count": 113,
+      "repositories": 91,
+      "languages": ["TypeScript", "Go", "Python", "JavaScript", "Rust"],
+      "judging": "手写行为验证器（非测试继承）；agent 提交 git patch，隔离容器中验证；pass@1",
+      "run_environment": "Docker 容器（Pier/Harbor 兼容）；agent 容器 + 独立 verifier 容器；prebuilt images from public ECR",
+      "entry_point": "git clone https://github.com/datacurve-ai/deep-swe && uv tool install datacurve-pier && pier run -p deep-swe/tasks --agent mini-swe-agent --model <model>",
+      "prerequisites": "Docker, Python 3.12+, uv, Pier (datacurve-pier)",
+      "leaderboard_top": "GPT-6 Astra 74%, Gemini 3.8 Flash 74%, Claude Opus 5 74%, GPT-5.6 Sol 73%",
+      "avg_output_tokens_per_trial": "~80000-150000",
+      "avg_steps_per_trial": "~60-170",
+      "relationship_to_swebench": "改进版：无污染（from-scratch 任务）、手写验证器、5.5x 更多代码、91 repos 5 语言"
+    }
+  },
+  "local_env": {
+    "machine": "10.252.32.17",
+    "docker": {
+      "installed": true,
+      "version": "24.0.7",
+      "user_in_docker_group": true,
+      "docker_compose": true,
+      "docker_compose_version": "v2.24.0 (standalone binary docker-compose)",
+      "note": "Docker 24.0.7 + docker-compose v2.24.0 均可用（`docker compose` 子命令不可用但 `docker-compose` 独立命令可用）"
+    },
+    "kvm": {
+      "available": false,
+      "note": "无 /dev/kvm → OSWorld VM 模式不可用"
+    },
+    "python": {
+      "version": "3.10.22",
+      "note": "Harbor 需 Python 3.12+，需另建环境"
+    },
+    "uv": {
+      "available": true,
+      "path": "/nas_data/app.e0031982/venvs/.uvbin/uv"
+    },
+    "cpu_cores": 128,
+    "ram_total_gb": 755,
+    "ram_available_gb": 673,
+    "disk_available_tb": 19,
+    "gpu": {
+      "gpu_0_3": "sglang（不碰）",
+      "gpu_4_5": "posttrain SFT 100%（不碰）",
+      "gpu_6_7": "vision 线，idle (~44GB each)"
+    },
+    "load": 177,
+    "harbor_installed": false,
+    "pier_installed": false
+  },
+  "feasibility": {
+    "terminal_bench_4_1": {
+      "status": "需适配",
+      "blockers": [
+        "Python 3.10 < 3.12（需用 uv 创建 3.12+ 环境）",
+        "Harbor 未安装（pip install harbor）",
+        "3 个任务需 H100 GPU（本机 A40 46GB，可能不够；可用 CPU-only 子集 63 题）",
+        "load ~177 高（容器构建+运行会加剧）"
+      ],
+      "can_run_cpu_only_subset": true,
+      "adapter_needed": "创建 py3.12 venv + pip install harbor（Docker+docker-compose 已就绪）"
+    },
+    "terminal_bench_science_0_1": {
+      "status": "需适配",
+      "blockers": [
+        "同 TB 4.1：缺 Python 3.12 / Harbor",
+        "部分任务可能需特定科研软件（R/Julia/MATLAB 等）"
+      ],
+      "can_run": true,
+      "adapter_needed": "同 TB 4.1（Docker+docker-compose 已就绪）"
+    },
+    "osworld_v2_1": {
+      "status": "BLOCKED",
+      "blockers": [
+        "无 /dev/kvm → 无法运行 Ubuntu 桌面 VM（核心前置）",
+        "需 GUI 环境（screenshot + mouse/keyboard）",
+        "需自托管 31 个网站服务",
+        "部分任务需 GitLab 实例",
+        "gated HuggingFace 数据集需申请审批"
+      ],
+      "workaround": "可考虑 AWS 云端运行（需 AWS 账号+费用），或仅在 .17 上跑 offline subset 的部分不需要 GUI 的任务（极少）"
+    },
+    "deepswe": {
+      "status": "需适配",
+      "blockers": [
+        "Python 3.10 < 3.12（需 uv 创建 3.12+ 环境）",
+        "Pier 未安装（uv tool install datacurve-pier）",
+        "需外网拉取 prebuilt images from public ECR",
+        "load 高"
+      ],
+      "can_run": true,
+      "adapter_needed": "创建 py3.12 venv + install pier + clone deep-swe repo（Docker+docker-compose 已就绪）"
+    }
+  },
+  "eta_estimates": {
+    "assumptions": {
+      "model_local_1bit": "DeepSeek-V4.1 1-bit, gen tok/s = 7.4-15.6（本机实测最优）",
+      "model_cloud_api": "若用云端 API（doubao/deepseek cloud），gen tok/s ≈ 60-100",
+      "concurrency": 4,
+      "note": "ETA 基于 token 吞吐 × 题量 × 并发估算；agent 任务的实际 wall time 高度依赖任务难度和 agent 步数"
+    },
+    "terminal_bench_4_1": {
+      "full_66_tasks": {
+        "local_1bit_fast": {"hours": "96-192", "note": "66 tasks × 5 runs = 330 trials, ~150k tok/trial, 15.6 tok/s, 4 concurrent"},
+        "local_1bit_slow": {"hours": "192-384", "note": "同上但 7.4 tok/s"},
+        "cloud_api": {"hours": "16-32", "note": "60+ tok/s, 4 concurrent"},
+        "cpu_only_63_tasks": {"hours_local": "55-110", "note": "63 tasks 无 GPU 需求，同上比例"}
+      }
+    },
+    "terminal_bench_science_0_1": {
+      "full_70_tasks": {
+        "local_1bit_fast": {"hours": "40-80", "note": "70 tasks × 3 runs = 210 trials, ~100k tok/trial, 15.6 tok/s, 4 concurrent"},
+        "local_1bit_slow": {"hours": "80-160", "note": "同上但 7.4 tok/s"},
+        "cloud_api": {"hours": "8-16", "note": "60+ tok/s, 4 concurrent"}
+      }
+    },
+    "osworld_v2_1": {
+      "status": "BLOCKED（无 KVM）",
+      "if_aws_cloud": {"hours": "200-500", "note": "108 tasks, ~250+ steps each, ~1.6h human time, agent 可能更久；需 AWS 费用"},
+      "note": "本机不可跑"
+    },
+    "deepswe": {
+      "full_113_tasks": {
+        "local_1bit_fast": {"hours": "48-96", "note": "113 tasks, ~80-150k output tok/trial, ~100 steps, 15.6 tok/s, 4 concurrent"},
+        "local_1bit_slow": {"hours": "96-192", "note": "同上但 7.4 tok/s"},
+        "cloud_api": {"hours": "10-20", "note": "60+ tok/s, 4 concurrent"}
+      }
+    }
+  },
+  "cimi_search_queries": [
+    {"query": "Terminal Bench 4.1 benchmark version release GitHub", "result": "找到官方: v4.1.0, 66 tasks, 2026-11-03 发布, Harbor 框架", "source": "https://github.com/harbor-framework/terminal-bench/releases"},
+    {"query": "Terminal Bench Science 0.1 benchmark datasets", "result": "找到官方: v0.1.0, 70 tasks, 2026-08-27 发布, 5 科学领域", "source": "https://www.tbench.ai/news/terminal-bench-science-0-1"},
+    {"query": "OSWorld V2.1 benchmark version tasks computer use", "result": "找到官方: 2.1 = 2.0 bug-fix, 108 tasks, 需 VM+KVM, 2026-09-16", "source": "https://snorkel.ai/osworld-2-1-long-horizon-computer-use-evaluation/"},
+    {"query": "DeepSWE benchmark SWE-bench software engineering agent", "result": "找到官方: v1.1, 113 tasks, 91 repos, 5 langs, Pier/Harbor 兼容", "source": "https://deepswe.datacurve.ai/"},
+    {"query": "Harbor framework terminal-bench install setup requirements Docker", "result": "需 Python 3.12+ / Docker / Docker Compose; pip install harbor", "source": "https://github.com/harbor-framework/docs/blob/main/quickstart.mdx"},
+    {"query": "DeepSWE run benchmark GitHub setup mini-swe-agent Docker installation", "result": "git clone deep-swe + uv tool install datacurve-pier + pier run", "source": "https://deepswe.datacurve.ai/run"}
+  ]
+}
