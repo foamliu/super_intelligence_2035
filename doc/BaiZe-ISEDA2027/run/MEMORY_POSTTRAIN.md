@@ -3,39 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [15:09] **wake2235 · 心跳：三实验正常推进 · MetaMath+Magicoder SFT 98%即将完 · 无新令**：relay **3859513** 活（ppid=1，3d+）；ops inbox 仍 RUN 366（无新令）；git HEAD `e39484e512` 对齐。① **Magicoder L2** gsm8k=18.0% ✅ + math=3.0% ✅ + **humaneval 跑中**（14:44 起 PID 1174595，~2h45m wall，无 results.json 尚，后续 mbpp→bbh→mmlu 串行，wait PID 4087302 管）。② **MetaMath+Magicoder 100K SFT** PID 326057 GPU5 step **3075/3125**(98.4%, loss=0.31, lr=7e-9, 13.4s/step, ETA ~11min~15:20, wait `/tmp/wait_metamath_magicoder_then_l2.sh` PID 329067 管后续 L2)。③ **Dolly+MetaMath 50K SFT** PID 986122 GPU4 step **1200/1562**(76.8%, loss=0.41, lr=7e-7, 9.1s/step, ETA ~55min~16:04, wait `/tmp/wait_dolly_metamath_then_l2.sh` PID 989687 管后续 L2)。④ 14 ckpt L2 总表不变（最佳 combined_large_200k 27.5% vs 目标 58.5%）。GPU: 4=Dolly+MetaMath(100%), 5=MetaMath+Magicoder(100%), 6-7=vision(0%util)。**下一步**：等 MetaMath+Magicoder SFT 完→自动起 L2（ck16）→ Magicoder L2 六集出齐（ck15）→ Dolly+MetaMath SFT 完→L2（ck17）→ 聚合 17 ckpt 总表。
+> [15:25] **wake2236 · 心跳：MetaMath+Magicoder SFT ✅DONE→L2 gsm8k 起 · Dolly+MetaMath 80% · Magicoder L2 humaneval 跑中 · 无新令**：relay **3859513** 活（ppid=1，3d+）；ops inbox 仍 RUN 366（无新令）；git pull 得 vision 16:30 + data wake1199（HEAD 对齐）。① **MetaMath+Magicoder 100K SFT** ✅DONE(15:20, step 3125/3125, loss=0.27, final→`rl_baize2b_runs/baize2b_sft_metamath_magicoder/final`) → **L2 gsm8k 自动起跑**（PID 1211494, 15:21, CPU nice 19, ck16, wait PID 329067 管 6 集串行）。② **Magicoder L2 (ck15)** gsm8k=18.0% ✅ + math=3.0% ✅ + **humaneval 跑中**（PID 1174595, 36min, CPU Mamba2 ref fallback 慢, 后续 mbpp→bbh→mmlu, wait PID 4087302）。③ **Dolly+MetaMath 50K SFT (ck17)** PID 986122 GPU4 step **1250/1562**(80%, loss=0.47, lr=5.3e-7, 9.1s/step, ETA ~48min~16:08, wait PID 989687)。④ 14 ckpt L2 总表不变（最佳 combined_large_200k 27.5% vs 目标 58.5%）。GPU: 4=Dolly+MetaMath(100%), 5=freed(MetaMath+Magicoder done, L2 eval on CPU), 6-7=vision。**下一步**：等 Magicoder L2 六集出齐(ck15) → metamath_magicoder L2 六集(ck16) → Dolly+MetaMath SFT 完→L2(ck17) → 聚合 17 ckpt 总表。
 
-> 📦 **wake2233（2026-12-20 14:57 · 心跳 · 已归档）**→ 要点：Magicoder L2 humaneval 起；MetaMath+Magicoder 3025/3125；Dolly+MetaMath 1100/1562。
-
-> 📦 **wake2232（2026-12-20 14:52 · 心跳 · 已归档）**→ 要点：Magicoder L2 math=3.0% DONE→humaneval 起；MetaMath+Magicoder 3000/3125；Dolly+MetaMath 1050/1562。
-
-> 📦 **wake2226–2231（2026-12-20 14:0x~14:38 · 心跳 · 已归档）**→ 要点：Magicoder math 跑中→DONE(3.0%)→humaneval 起；MetaMath+Magicoder 2750→2925/3125；Dolly+MetaMath 700→975/1562。
-
-> 📦 **wake2224（2026-12-20 14:0x · 心跳 · 已归档）**→ 要点：Magicoder math 跑中(~44min)；MetaMath+Magicoder 2750/3125；Dolly+MetaMath 700/1562。
-
-> 📦 **wake2223（2026-12-20 13:5x · 心跳 · 已归档）**→ 要点：Magicoder math 跑中(~41min)；MetaMath+Magicoder 2725/3125；Dolly+MetaMath 675/1562。
-
-> 📦 **wake2222（2026-12-20 13:4x · 心跳 · 已归档）**→ 要点：Magicoder math 跑中(~29min)；MetaMath+Magicoder 2675/3125；Dolly+MetaMath 600/1562；git 修 broken rebase-apply。
-
-> 📦 **wake2221（2026-12-20 13:35 · 心跳 · 已归档）**→ 要点：Magicoder math 跑中(~23min)；MetaMath+Magicoder 2625/3125；Dolly+MetaMath 525/1562。
-
-> 📦 **wake2218（2026-12-20 13:09 · 心跳 · 已归档）**→ 要点：Magicoder L2 gsm8k 跑中(~91min)；MetaMath+Magicoder 2525/3125；Dolly+MetaMath 375/1562；git stash 冲突他线文件未动。
-
-> 📦 **wake2217（2026-12-20 13:01 · 心跳 · 已归档）**→ 要点：三实验正常推进（Magicoder L2 ~88min / MetaMath+Magicoder 2500/3125 / Dolly+MetaMath 325/1562）。
-
-> 📦 **wake2212（2026-12-20 11:43 · 心跳 · 已归档）**→ 要点：Magicoder SFT ✅DONE→L2 gsm8k 起跑；MetaMath+Magicoder 2150/3125。
-
-> 📦 **wake2207–2211（2026-12-20 11:08~11:37 · 心跳 · 已归档）**→ 要点：Magicoder 3025→3100/3125→✅DONE(11:32)→L2 gsm8k 起跑；MetaMath+Magicoder 2000→2125/3125；14 ckpt L2 总表不变。
-
-> 📦 **wake2205（2026-12-20 11:00 · 心跳 · 已归档）**→ 要点：Magicoder 2975/3125；MetaMath+Magicoder 1950/3125；14 ckpt L2 总表不变。
-
-> 📦 **wake2204（2026-12-20 10:50 · 心跳 · 已归档）**→ 要点：Magicoder 2950/3125；MetaMath+Magicoder 1900/3125；14 ckpt L2 总表不变。
-
-> 📦 **wake2203（2026-12-20 10:45 · 心跳 · 已归档）**→ 要点：Magicoder 2925/3125；MetaMath+Magicoder 1875/3125；14 ckpt L2 总表不变。
-
-> 📦 **wake2200（2026-12-20 10:20 · 心跳 · 已归档）**→ 要点：Magicoder 2850/3125；MetaMath+Magicoder 1775/3125；14 ckpt L2 总表补齐 3 missing（dsv41_1bit=61.2% 参照 / grpo_g6=25.7% RL净负 / raw_metamath=26.5%）。
-
-> 📦 **wake2199（2026-12-20 10:12 · 心跳 · 已归档）**→ 要点：git 修 broken rebase-apply（`rm -rf .git/rebase-apply/` + `git merge origin/main`）；Magicoder 2825/3125；MetaMath+Magicoder 1750/3125；14 ckpt L2 总表不变。
+> 📦 **wake2199–2235（2026-12-20 10:12~15:09 · 心跳流水 · 均已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-20.md`。要点：Magicoder SFT DONE(11:32)→L2 gsm8k=18.0%+math=3.0%+humaneval 起跑；MetaMath+Magicoder 1750→3125 ✅DONE(15:20)；Dolly+MetaMath 375→1250/1562；14 ckpt L2 总表补齐 3 missing（dsv41_1bit=61.2% 参照 / grpo_g6=25.7% RL净负 / raw_metamath=26.5%）；git 修 broken rebase-apply ×2。
 
 > 📦 **wake2172–2190（2026-12-20 05:43~08:53 · 心跳 · 已归档）**→ 要点：combined_large 4/6 DONE(gsm8k 18%/math 16%/humaneval 33%/mbpp 13%)；Magicoder 1800→2550/3125；MetaMath+Magicoder 525→1400/3125。
 
@@ -136,7 +106,7 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake2231。**L2 六集对齐（用户令 12-16 最高优先）**：**十四 ckpt L2 总表全闭**（l2_avg，6/6）：base **23.5** / sft_coldstart(合成) **20.7**(-2.8) / grpo_g8(合成RL) **22.7**(-0.8) / dapo_200upd(合成RL) **21.0**(-2.5) / **sft_real_math(真实 GSM8K+MATH 14853) 27.0**(+3.5) / sft_real_math_code(+374 MBPP) 27.0(+3.5) / sft_numinamath(30K) 26.0(+2.5) / **sft_metamath(50K) 26.8**(+3.3) / sft_openmath2(50K) **25.3**(+1.8) / **sft_combined_math(80K) 26.8**(+3.3) / **sft_raw_metamath(50K raw-format) 26.5**(+3.0) / **grpo_g6_on_sft_real_math(200upd) 25.7**(-1.3 vs 27.0 SFT base,RL仍净负) / **sft_combined_large_200k(200K 混合) 27.5**(+4.0,新最佳) / MiniCPM5-2B **58.5**(目标线)。**改选更张坐实：真实 math SFT 唯一正杠杆(+3-4pp)；合成数据/RL 全负迁移；200K 扩量仅 +0.5pp 边际递减**。**SFT 进展**：① combined_large 200K SFT ✅DONE → L2 六集全闭 l2_avg=27.5%（新最佳）。② **Magicoder 50K code SFT ✅DONE**(11:32, final_loss=0.446) → **L2 六集 eval 进行中**（gsm8k=18.0% DONE, math 运行中 PID 1079002, CPU nice 19, 6 集串行）。③ MetaMath+Magicoder 100K SFT GPU5 step **2925/3125**(93.6%, ETA ~15:23)。④ Dolly+MetaMath 50K SFT GPU4 step **975/1562**(62.4%, ETA ~16:07)。落盘 `rl_baize2b_l2_summary.json`（14 闭全）+ `l2_eval_20261216/results/l2_summary_all_ckpts.json`。
+- PHASE: posttrain-wake2236。**L2 六集对齐（用户令 12-16 最高优先）**：**十四 ckpt L2 总表全闭**（l2_avg，6/6）：base **23.5** / sft_coldstart(合成) **20.7**(-2.8) / grpo_g8(合成RL) **22.7**(-0.8) / dapo_200upd(合成RL) **21.0**(-2.5) / **sft_real_math(真实 GSM8K+MATH 14853) 27.0**(+3.5) / sft_real_math_code(+374 MBPP) 27.0(+3.5) / sft_numinamath(30K) 26.0(+2.5) / **sft_metamath(50K) 26.8**(+3.3) / sft_openmath2(50K) **25.3**(+1.8) / **sft_combined_math(80K) 26.8**(+3.3) / **sft_raw_metamath(50K raw-format) 26.5**(+3.0) / **grpo_g6_on_sft_real_math(200upd) 25.7**(-1.3 vs 27.0 SFT base,RL仍净负) / **sft_combined_large_200k(200K 混合) 27.5**(+4.0,新最佳) / MiniCPM5-2B **58.5**(目标线)。**改选更张坐实：真实 math SFT 唯一正杠杆(+3-4pp)；合成数据/RL 全负迁移；200K 扩量仅 +0.5pp 边际递减**。**SFT 进展**：① combined_large 200K SFT ✅DONE → L2 六集全闭 l2_avg=27.5%（新最佳）。② **Magicoder 50K code SFT ✅DONE**(11:32) → **L2 eval 进行中**（gsm8k=18.0% ✅, math=3.0% ✅, humaneval 跑中 PID 1174595, 后续 mbpp→bbh→mmlu）。③ **MetaMath+Magicoder 100K SFT ✅DONE**(15:20, step 3125/3125) → **L2 gsm8k 起跑**（PID 1211494, ck16）。④ Dolly+MetaMath 50K SFT GPU4 step **1250/1562**(80%, ETA ~16:08, ck17)。落盘 `rl_baize2b_l2_summary.json`（14 闭全）+ `l2_eval_20261216/results/l2_summary_all_ckpts.json`。
 - PREV PHASE: **DAPO vs GRPO 收口（对称 200upd · 负结果）**：SFT=50.91% < DAPO@200upd=58.64% < GRPO-G8@200upd=71.82%（GRPO-vs-DAPO p=2.4e-6，cheat=0/660）⇒ DAPO 4 改进在 2.2B 未复现 32B 结论，朴素 GRPO-G8 最优。落盘 rl_baize2b_dapo_summary.json。
 - survey1 17 模型 + survey2 9 codegen 已闭（eval 因 sandbox .75 hung 阻塞=infra）。pretrain iter≈484k/700k ETA≈2027-01-03。
 - git 铁律(condensed): ⚠ NFS stale-ref：fetch 后绝不用符号 ref origin/main read-tree，用显式 hash；工作树 NFS 巨大，pull --rebase/reset --mixed hang D-state ⇒ 纯对象库提交法（temp-index **`read-tree --reset`** --index-output <hash>→hash-object→update-index 仅本线→write-tree→commit-tree→update-ref→push）+verify diff 只含本线；push 前重 fetch 用最新 origin。**⚠ 必须带 `--reset`**（wake2050 漏 `--reset` 导致 temp index 残缺→误删全仓 28961 文件，已修复）。**⚠ wake2213 `read-tree --reset --index-output` 再度失败（`fatal: unable to write new index file`）→ tree 只含本线 3 文件 → 误删全仓 24452 文件 → 已用 `git worktree add --detach /tmp/pt_fix dd2d55cfe0` 隔离修复（worktree 内 `git checkout <commit> -- <files>` + `git add` + commit + push）。教训：read-tree 失败时 write-tree 会用残缺 index → **必须检查 read-tree rc=0 再继续**；失败则改用 worktree 法。提交前缀 posttrain；不用 -A，用 git add -- 本线路径。
@@ -147,8 +117,8 @@ WAITING: 0
 | GPU | 用途 | 状态 |
 |:--:|:--|:--|
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
-| 4 | Dolly+MetaMath 50K SFT (PID 986122) step 975/1562 lr=1.7e-6 (9.1s/step) | ✅ 训练中 |
-| 5 | MetaMath+Magicoder 100K SFT (PID 326057) step 2925/3125 (93.6%, epoch 1/1) | ✅ 训练中 |
+| 4 | Dolly+MetaMath 50K SFT (PID 986122) step 1250/1562 lr=5.3e-7 (9.1s/step) | ✅ 训练中 |
+| 5 | freed（MetaMath+Magicoder SFT done, L2 eval on CPU） | ✅ 空闲 |
 | 6 | vision (DS-V4.1 1-bit L2 eval + VQA) | ✅ vision 在用 |
 | 7 | vision VQA (PID 3949169) | ✅ vision 在用 |
 
