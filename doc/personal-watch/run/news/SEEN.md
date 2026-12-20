@@ -5602,3 +5602,4 @@
 | 2026-12-20 | 北京市首个人工智能安全产业园在朝阳开园 | 雷峰网 `ZMrMOn4uaNqE7Gni` | news（第 512 轮 · §3 · 正文全文已读） | https://www.leiphone.com/category/industrynews/ZMrMOn4uaNqE7Gni.html |
 | 2026-12-20 | 华硕董事长施崇棠：物理 AI 将是下一波重要发展，华硕将推出人形机器人 | IT之家 `1/044/824` | news（第 512 轮 · §5 · 正文全文已读） | https://www.ithome.com/1/044/824.htm |
 | 2026-12-20 | 比亚迪杨冬生：预判在 2028 年 L3 能上路 | IT之家 `1/044/821` | news（第 512 轮 · §5 · 正文全文已读） | https://www.ithome.com/1/044/821.htm |
+| 2026-12-20 | 消息称 LG 电子正为 Meta 开发 Instagram 视频编码转码 ASIC 芯片 | IT之家 `1/044/828` | news（第 513 轮 · §5 · 正文全文已读） | https://www.ithome.com/1/044/828.htm |
