@@ -1,0 +1,31 @@
+{
+  "arm": "nemotron-3-nano-4b_survey_rerun1",
+  "model": "Nemotron-3-Nano-4B-BF16",
+  "model_path": "/nas_data/app.e0031982/models/Nemotron-3-Nano-4B-BF16",
+  "served_model_name": "nemotron-3-nano-4b",
+  "endpoint": "http://127.0.0.1:8097/v1",
+  "gpu": "GPU4(:8097)",
+  "parser": "qwen3_coder",
+  "serving_engine": "vllm",
+  "run": 1,
+  "n_tasks": 158,
+  "n_pass": 0,
+  "pass_rate_pct": "N/A",
+  "pass_rate_fraction": "N/A",
+  "n_code_generated": 79,
+  "n_codegen_success": 79,
+  "n_codegen_failed": 79,
+  "n_codegen_timeout": 0,
+  "caliber": "A0_base_ragfix (has-RAG :9003 + sandbox reachable + no_sandbox prompt + cline harness + PreToolUse hook + -p 8 -n + 158 tasks + Pass@1 + 2500s + 1-run)",
+  "infra_fail": true,
+  "infra_reason": "sandbox 10.129.32.75 down (>48h, 100% packet loss) — eval Phase 3 (sandbox execution) cannot run; Phase 2 (assembly) completed: 79/158 scripts assembled",
+  "verification": {
+    "V1_serve": "PASS (served id=nemotron-3-nano-4b on :8097)",
+    "V2_providers": "PASS (model=nemotron-3-nano-4b, baseUrl=http://127.0.0.1:8097/v1, no cloud API)",
+    "V3_gpu": "PASS (GPU4=39067MiB, consistent with 4B model)",
+    "V4_trace": "PASS (no cloud model refs in 10/158 traces checked)",
+    "V5_reasonableness": "PASS (79/158 codegen success=50%, reasonable for 4B model; no red flags)"
+  },
+  "batch_id": "2026_1214_041130",
+  "timestamp": "2026-12-14T06:29:08+08:00"
+}

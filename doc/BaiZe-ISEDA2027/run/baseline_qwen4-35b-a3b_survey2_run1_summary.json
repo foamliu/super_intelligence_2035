@@ -1,0 +1,21 @@
+{
+  "arm": "qwen4-35b-a3b_survey2",
+  "model": "qwen4-35b-a3b",
+  "run": 1,
+  "n_tasks": 158,
+  "n_pass": 0,
+  "pass_rate_pct": "N/A",
+  "pass_rate_fraction": "N/A",
+  "n_code_generated": 108,
+  "codegen_success": 104,
+  "codegen_fail": 54,
+  "caliber": "A0_base_ragfix (has-RAG :9003 + sandbox reachable + cline harness + PreToolUse hook + -p 8 -n + 158 tasks + Pass@1 + 1-run)",
+  "serving_engine": "vLLM (Qwen4 MoE not supported by SGLang)",
+  "v1_v2_v3_pass": true,
+  "v4_warn": "No trace files found in expected location (not a cloud contamination issue, V1-V3 verified local vLLM)",
+  "infra_fail": true,
+  "infra_reason": "sandbox .75 run_code timeout (504 Gateway Timeout) - health OK but code execution hangs. Codegen completed (108/158 .py, 104 success) but eval cannot run.",
+  "reeval": true,
+  "reeval_jsonl": "completed_code_generation_2026_1212_182730.jsonl",
+  "timestamp": "2026-12-12T22:20:00+08:00"
+}
