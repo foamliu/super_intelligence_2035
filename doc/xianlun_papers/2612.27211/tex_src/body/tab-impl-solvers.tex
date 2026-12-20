@@ -1,0 +1,36 @@
+\begin{table}[t]
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{minipage}[t]{0.43\columnwidth}
+\caption{Simulators provided by category.}
+\label{tab:impl-solvers}
+\centering
+\begin{tabular}{@{}ll@{}}
+\toprule
+Category & Simulators \\
+\midrule
+DC & ngspice~\cite{ngspice}, \\
+ & Xyce~\cite{xyce} \\
+Quasi-static & ngspice, \\
+ & Xyce \\
+Full-wave & openEMS~\cite{openems}, \\
+ & Palace~\cite{palace} \\
+Thermal & Elmer~\cite{elmer} \\
+\bottomrule
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.54\columnwidth}
+\caption{Instrument classes by driver.}
+\label{tab:impl-instruments}
+\centering
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.665\linewidth}@{}}
+\toprule
+Driver & Classes \\
+\midrule
+SCPI & Multimeter, LCR meter, supply, oscilloscope, network and spectrum analyzers, signal generator, thermal sensor \\
+PyMeasure & Spectrum analyzer \\
+UHD & SDR \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\end{table}

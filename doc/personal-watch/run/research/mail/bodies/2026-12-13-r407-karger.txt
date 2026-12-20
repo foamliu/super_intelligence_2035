@@ -1,0 +1,14 @@
+Dear Professor Karger,
+
+I am Yang Liu, a researcher working on LLM agents; you can find my work at https://foamliu.github.io/. I have been rereading your STOC'97 paper on consistent hashing and random trees, because we shard a few hundred evaluation cases across heterogeneous workers and cache partial results between runs. I want the sharding to survive a worker joining or leaving in the middle of a run.
+
+Two questions:
+
+1. Your analysis adds virtual nodes to control variance. In practice, how did you set the replica count (the O(log n) factor), and did you tune for the average load or the maximum, hot-spot load? In our runs the tail, not the mean, produces most stragglers.
+
+2. When the item set changes, for example when near-duplicate cases are deduplicated, is consistent hashing still the right primitive, or did you find rendezvous hashing better at minimizing reassignment? Did you ever compare them?
+
+Thank you for the paper. Any pointer on a sharding criterion would directly help us.
+
+Best regards,
+Yang Liu

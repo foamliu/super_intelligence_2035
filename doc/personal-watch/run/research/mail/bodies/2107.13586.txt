@@ -1,0 +1,14 @@
+刘鹏飞老师，您好：
+
+我是刘杨，做 LLM agent 方向的研究，主页 https://foamliu.github.io/。
+
+拜读了您与 Neubig 等人的《Pre-train, Prompt, and Predict》综述。我们用其中的「模板 + verbalizer」框架统一梳理了面向 EDA 脚本任务的小模型少样本基线，发现模板选择对结论影响很大，因此想请教几个细节。
+
+1. 在分类任务里，verbalizer 的候选词个数与标签语义距离，哪一个对 few-shot 稳定性影响更大？有没有可复现的消融建议？
+2. 综述把 prompt tuning 与 full fine-tuning 的公平比较列为难点；在 1B 以下的小模型上，您建议如何固定预算才不掩盖两者差异？
+3. 对结构化输出（代码/工具调用）任务，模板化 prompt 是否仍优于直接指令微调？若会劣化，主要来自哪一环？
+
+感谢您维护 NLPedia 与论文清单，对我们的整理帮助很大。
+
+祝好，
+Yang Liu

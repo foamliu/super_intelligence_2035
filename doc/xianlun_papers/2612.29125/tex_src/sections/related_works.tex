@@ -1,0 +1,35 @@
+\section{Related Work}\label{sec:related}
+
+
+KernelBench and KernelBench-Verified judge a kernel by its agreement with PyTorch on sampled inputs~\cite{ouyang2025kernelbench,zhang2026kernelbenchverified}; KernelBench-Verified adds hardened inputs after finding reward hacks. VeriContest and VeruSAGE benchmark proof generation in Verus on programming problems and systems code, with GPU kernels outside their scope~\cite{xie2026vericontest,yang2025verusage}. fe2o3 also applies Verus to Rust kernels for AMD GPUs~\cite{fe2o32026compiler,fe2o32026kernels}. Of the systems in Table~\ref{tab}, only CuVerFlo has agents prove single-precision specifications on the same Rust source that is compiled and run on the GPU.
+
+\begin{table}[t]
+\caption{Systems that formally verify GPU kernels. Columns 3--6 from~\cite{browne2026velvetvercors} for the systems it covers.}
+\label{tab}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}L{0.22\columnwidth}L{0.18\columnwidth}cccL{0.19\columnwidth}@{}}
+\toprule
+System & Proves & \shortstack{High-\\level ref.} & \shortstack{IEEE\\FP} & Agentic & Backend \\
+\midrule
+GPUVerify~\cite{betts2012gpuverify} & race freedom & $\times$ & $\times$ & $\times$ & Boogie / Z3 \\
+M2K~\cite{he2026m2k} & memory safety & $\times$ & $\times$ & $\times$ & cuKLEE \\
+VOLTA~\cite{driscoll2026volta} & equals a reference kernel & $\times$ & $\times$ & $\times$ & custom symbolic evaluator \\
+ProofWright~\cite{chatterjee2025proofwright} & safety; some equivalence & $\checkmark$ & $\times$ & $\checkmark$ & VerCors + Rocq \\
+Browne et al.~\cite{browne2026velvetvercors} & equals the PyTorch program & $\checkmark$ & $\checkmark$ & $\checkmark$ & VerCors + Velvet / Lean \\
+Kuiper~\cite{martinez2026kuiper,martinez2026kuiperbench} & the real-number formula, up to an assumed $\approx$ & $\checkmark$ & partly & $\checkmark$ & F$^\star$ / Pulse (Z3) \\
+fe2o3~\cite{fe2o32026compiler,fe2o32026kernels} & equals a CPU version of the kernel & $\times$ & $\times$ & $\times$ & Verus \\
+\textbf{CuVerFlo (Ours)} & equals the PyTorch program up to summation order & $\checkmark$ & $\checkmark$ & $\checkmark$ & Verus / Z3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Browne et al.\ observe a cost similar to the one found in RQ3~\cite{browne2026velvetvercors}. Their
+prover re-proved one bookkeeping fact about the output array in more than fifty problem runs: that
+a single write preserves the postcondition of the cells already written. On reductions and on
+matrix multiplications with a fused epilogue, they attribute much of the gap between their two
+models to the weaker model failing to re-prove such standard facts within its budget, not to the
+kernels it wrote. In our study, one obligation on the ownership of output writes accounts
+for more than half of the failed proofs (Section~\ref{sec:rq3}). In both studies, the obligation
+that recurs most concerns writes to the output, not floating-point arithmetic.

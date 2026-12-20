@@ -1,0 +1,18 @@
+Dear Dr. Lee,
+
+I am Yang Liu, a researcher working on LLM agents; you can find my work at https://foamliu.github.io/.
+
+I have been studying your paper "RLAIF vs. RLHF", especially the finding that RLAIF matches RLHF across summarization, helpful dialogue, and harmless dialogue, and that d-RLAIF obtains rewards directly from an off-the-shelf LLM during RL instead of training a reward model. This is directly relevant to how we design verifiable rewards and anti-reward-hacking checks for small-model post-training.
+
+I have three questions:
+
+1. In d-RLAIF, how do you stabilize the direct-LLM reward during PPO (reward scaling, baseline, prompt or anonymization choices)? Does it avoid reward hacking as well as a separately trained reward model?
+2. When the AI labeler is the same size or even the same checkpoint as the policy, what prevents self-reinforcing bias or diversity collapse, and which diagnostic (KL, entropy, label agreement) would you monitor before scaling it?
+3. How much do position bias and prompt phrasing of the AI labeler change the resulting preference labels and final policy quality?
+
+These would help us decide between a trained reward model and direct LLM-as-judge rewards.
+
+Thank you for your time.
+
+Best regards,
+Yang Liu

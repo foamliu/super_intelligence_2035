@@ -1,0 +1,2273 @@
+\pdfoutput=1
+\documentclass[letterpaper]{article}
+\usepackage[preprint]{aaai2027}
+\usepackage[hyphens]{url}
+\usepackage{graphicx}
+\urlstyle{rm}
+\def\UrlFont{\rm}
+\usepackage{natbib}
+\usepackage{caption}
+\frenchspacing
+
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+\pdfinfo{
+/TemplateVersion (2027.1)
+}
+
+\setcounter{secnumdepth}{2}
+
+\newcommand{\mstd}[2]{#1\,($\pm$#2)}
+\newcommand{\bmstd}[2]{\textbf{#1}\,($\boldsymbol{\pm}\mathbf{#2}$)}
+\newcommand{\ustd}[2]{\underline{#1\,($\pm$#2)}}
+\newcommand{\cfaNum}[1]{#1}
+\newcommand{\PromptRule}{\par\noindent\rule{\linewidth}{0.6pt}\par}
+
+\title{RTLStrategist: Task-Adaptive and Revisable Workflow Strategies for Multi-Agent RTL Generation}
+
+\author{
+    Shukai Liu\textsuperscript{\rm 1,\rm 2,\rm 3},
+    Yu Zhou\textsuperscript{\rm 4},
+    Qimin Xu\textsuperscript{\rm 1,\rm 2,\rm 3}\corresponding,
+    Siyu Wang\textsuperscript{\rm 1,\rm 2,\rm 3},
+    Cailian Chen\textsuperscript{\rm 1,\rm 2,\rm 3},
+    Xinping Guan\textsuperscript{\rm 1,\rm 2,\rm 3}
+}
+\affiliations{
+    \textsuperscript{\rm 1}\,School of Automation and Intelligent Sensing, Shanghai Jiao Tong University\\[2pt]
+    \textsuperscript{\rm 2}\,Key Laboratory of System Control and Information Processing, Ministry of Education of China\\[2pt]
+    \textsuperscript{\rm 3}\,Shanghai Key Laboratory for Perception and Control in Industrial Network Systems\\[2pt]
+    \textsuperscript{\rm 4}\,School of Electrical Engineering, Shanghai Jiao Tong University\\[4pt]
+    \{liushukai, st\_eleven, qiminxu, y\_wsy09, cailianchen, xpguan\}@sjtu.edu.cn
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Generating register-transfer-level (RTL) code requires more than syntactic correctness: circuits must preserve their interfaces and satisfy width and signedness, reset, cycle-level timing, protocol, and storage semantics. EDA-grounded agents use simulation, synthesis, and formal feedback to repair RTL, but reliability also depends on workflows that determine circuit representations, evidence acquisition, and semantic repair targets. Misalignment between task requirements and predefined workflows can yield non-diagnostic evidence, redundant tool invocations, or misdirected repair actions. We present RTLStrategist, which makes workflow design task-adaptive and revisable in response to execution feedback. A compact Strategy Planner predicts and revises a typed RTL Strategy Sketch encoding semantic risks, evidence utility, resources, constraints, and workflow family. A higher-capacity Workflow Realizer maps each strategy to a typed WorkflowSpec that orchestrates specialized agents and EDA tools under budget constraints. Upon execution failure, EDA evidence guides either bounded inner-loop RTL repair under the current workflow or outer-loop replanning that revises the strategy and regenerates the WorkflowSpec. Supervised fine-tuning (SFT) learns schema-valid initial strategies and feedback-conditioned revisions, while Group Relative Policy Optimization with Controlled Field Attribution (GRPO-CFA) combines group-relative sketch credit with field-localized advantages derived from matched single-field executions. Across three RTL benchmarks, RTLStrategist establishes a new state of the art among the evaluated agentic RTL systems, achieving a macro-average Pass@1 of 84.11\% and outperforming the best-performing external MAS baseline by 10.16 percentage points. On VerilogEval-v2-ext, RTLStrategist achieves 94.58\% Pass@1 while using 60.4\% fewer raw model tokens than that baseline.
+\end{abstract}
+
+\begin{links}
+    \link{Code}{https://github.com/IWIN-xCPS/RTLStrategist}
+\end{links}
+
+
+
+\begin{table*}[t]
+    \centering
+    \small
+    \setlength{\tabcolsep}{7pt}
+    \renewcommand{\arraystretch}{1.0}
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.16\textwidth}
+                       >{\raggedright\arraybackslash}p{0.49\textwidth}
+                       >{\raggedright\arraybackslash}p{0.29\textwidth}@{}}
+        \toprule
+        \textbf{Strategy Field} & \textbf{Encoded Decisions} &
+        \textbf{Workflow Role} \\
+        \midrule
+        Task profile & Design abstraction, interface, statefulness, complexity &
+        Anchors strategy selection \\
+        Semantic risks & Width/signedness, state/timing, protocol, storage, reset &
+        Prioritizes evidence and repair \\
+        Workflow family & Boolean, arithmetic, sequential, FSM, protocol, storage
+        & Sets a coarse orchestration prior \\
+        Verification utility & Simulation, synthesis, formal, localization,
+        decomposition & Schedules tools and evidence \\
+        Resource policy & Candidate, repair-round, execution, and model/EDA budgets &
+        Allocates bounded execution effort \\
+        Constraints & Interface invariants, tool permissions, required
+        checks/evidence & Restricts admissible WorkflowSpecs \\
+        \bottomrule
+    \end{tabular}
+    \caption{RTL Strategy Sketch fields and their workflow roles.}
+    \label{tab:strategy-sketch}
+\end{table*}
+
+
+\section{Introduction}
+
+Register-transfer-level (RTL) design translates architectural specifications
+into cycle-accurate, synthesizable hardware descriptions and remains a
+labor-intensive stage of digital integrated-circuit development. Unlike
+sequential software code, RTL specifies concurrent hardware whose correctness
+depends on interface conformance, width and signedness, reset behavior,
+cycle-level timing, protocol compliance, and storage semantics. Recent
+advances in code LLMs have made natural-language-to-RTL generation increasingly
+promising~\cite{llmedasurvey}. RTL-specialized models strengthen the underlying generator through
+Verilog-specific data, domain adaptation, structured reasoning, and
+verification-aware post-training
+\cite{verigen,rtlcoder,zhu2026qimeng}.
+
+Model-level specialization alone, however, does not provide the execution-time
+EDA evidence needed to diagnose and repair functional RTL failures.
+AutoChip iteratively refines HDL using compiler and simulation
+feedback~\cite{autochip}; VerilogCoder combines multi-agent Task and Circuit
+Relation Graph planning with AST-based waveform tracing~\cite{verilogcoder}; and
+MAGE couples multi-agent generation and debugging with high-temperature
+candidate sampling and Verilog-state checkpoints~\cite{mage}. These
+systems extend model generation with
+planning, tool use, feedback interpretation, and iterative repair. However, their
+reliability and cost also depend on the workflow used to acquire evidence and
+repair failures. Boolean logic, FSMs, protocols, and storage blocks expose
+different semantic objects and require different diagnostic evidence. A
+mismatched workflow may therefore invoke unnecessary tools, fail to expose
+decisive errors, or repeatedly repair the wrong semantic object.
+
+We call this failure mode \emph{strategy mismatch}. It arises because a key
+workflow-design problem is usually left implicit: the system must jointly
+select a semantic representation, an evidence contract, a repair target, and a
+resource policy, and reconsider these choices as execution evidence
+accumulates. Existing workflow methods~\cite{adas,aflow,wang2026agentconductor}
+primarily optimize generic agent programs or interaction structures; their
+search spaces do not explicitly represent these coupled RTL-semantic choices.
+We therefore define an RTL workflow strategy as a compact, task-specific
+representation of which semantic risks to prioritize, what evidence to acquire,
+where repairs should act, how resources should be allocated, and which workflow
+family to instantiate. Unlike an executable workflow, it captures the decisions
+that govern orchestration rather than a concrete sequence of agent and tool
+calls. This field-intervenable abstraction enables task-specific configuration,
+execution-feedback revision, and field-level credit assignment across
+multi-agent RTL workflows.
+
+We introduce RTLStrategist, a multi-agent system for module-level functional RTL generation that implements
+this abstraction as a typed RTL Strategy Sketch. For each specification, a
+compact Strategy Planner predicts the sketch, and a higher-capacity Workflow
+Realizer instantiates it as a typed WorkflowSpec that orchestrates specialized
+agents and EDA tools. Supervised fine-tuning initializes the planner, while
+Group Relative Policy Optimization with Controlled Field Attribution
+(GRPO-CFA)~\cite{grpo} combines group-relative sketch credit with localized
+advantages derived from matched single-field executions. During
+execution, EDA evidence guides
+either bounded inner-loop RTL repair or outer-loop replanning
+that revises the strategy and regenerates the WorkflowSpec.
+To diagnose whether execution remains aligned with task-specific semantic
+risks, we introduce Strategy--Evidence Alignment (SEA) diagnostics.
+Risk-Aligned Solving Efficiency (RASE), reported as RASE@1M, measures
+risk-aligned successful solutions per million raw model tokens, while
+Risk-Targeted Revision (RTR)
+diagnoses whether post-feedback edits target those risks. Our contributions are:
+\begin{itemize}
+    \item \textbf{Typed RTL strategy learning:} We model the coupled decision
+    relation among RTL semantic risks, required EDA evidence, execution actions,
+    and resource budgets as a compact, field-intervenable strategy unit, trained
+    with SFT and GRPO-CFA to obtain field-localized credit while retaining
+    sketch-level coherence.
+    \item \textbf{Strategy-conditioned workflow synthesis:} We use a
+    higher-capacity Workflow Realizer that treats workflow family as a coarse
+    prior and specializes
+    agent roles, diagnostic information flow, EDA-tool scheduling, repair
+    policies, and resource bounds from the complete strategy.
+    \item \textbf{Two-level EDA-grounded adaptation:} We separate
+    bounded inner-loop RTL repair from outer-loop replanning
+    that regenerates the WorkflowSpec.
+    \item \textbf{SEA diagnostics and empirical evaluation:} We introduce RASE@1M
+    as a token-normalized measure of risk-aligned solving efficiency and RTR as a
+    secondary diagnostic of revision targeting. RTLStrategist improves
+    macro-average Pass@1 by 10.16 percentage points over
+    the best-performing external MAS baseline in our evaluation. On
+    VerilogEval-v2-ext, it uses 60.4\% fewer raw model tokens than that baseline.
+\end{itemize}
+
+
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.90\textwidth]{fig/overall.pdf}
+    \caption{Overview of RTLStrategist. A trained Strategy Planner produces and
+    revises an RTL Strategy Sketch, which the Workflow Realizer instantiates as
+    a task-specific WorkflowSpec for agent and EDA-tool orchestration. Execution
+    feedback supports inner-loop repair or outer-loop replanning. The depicted
+    workflow is illustrative and varies across tasks.}
+    \label{fig:system-overview}
+\end{figure*}
+
+
+\section{Related Work}
+
+\subsection{RTL Generation Models and Hardware Reasoning}
+
+RTL generation models improve Verilog competence through curated or
+syntax-aware training data~\cite{verigen,rtlcoder}, controlled generation and
+augmentation~\cite{betterv,origen}, and verification-aware distillation or
+reinforcement learning~\cite{zhu2026qimeng,teng2025verirl}. These advances strengthen
+model-level reasoning, but leave workflow selection, evidence
+allocation, and post-failure control to the inference system.
+
+\subsection{EDA-Grounded RTL Agents and Repair}
+
+EDA-grounded agents use compiler, simulation, waveform, synthesis, and formal
+feedback to repair RTL. RTLFixer and AutoChip implement feedback-driven repair
+loops~\cite{rtlfixer,autochip}; VerilogCoder and MAGE add graph-based planning
+or specialized multi-agent coordination~\cite{verilogcoder,mage}; and MEIC,
+Veri-Sure, and HDLFORGE incorporate specialized debugging, temporal tracing,
+formal verification, or model escalation~\cite{meic,verisure,hdlforge}.
+These systems adapt candidates, tools, and agents during execution, but encode
+adaptation in system-specific control mechanisms rather than an explicit
+revisable strategy for regenerating the workflow.
+
+\subsection{Agentic Workflow Optimization and Adaptive Orchestration}
+
+General agentic methods optimize team composition, communication topology, or
+workflow programs. DyLAN and MaAS select query-dependent teams or
+architectures~\cite{dylan,maas}; Optima and AgentPrune improve collaboration
+efficiency~\cite{optima,agentprune}; GPTSwarm, ADAS, and AFlow optimize
+interaction graphs or agent programs~\cite{gptswarm,adas,aflow}; and
+FlowReasoner, MAS-GPT, and AgentConductor learn adaptive workflow policies or
+topologies~\cite{flowreasoner,ye2025masgpt,wang2026agentconductor}. Across these methods, the
+optimized object remains an executable agent program, graph, or topology. Our
+setting instead separates an RTL-semantic strategy from workflow realization,
+allowing EDA feedback to revise semantic and orchestration decisions before
+regenerating the workflow.
+
+\section{RTLStrategist}
+\label{sec:method}
+
+RTLStrategist inserts a learned, revisable strategy layer between an RTL
+specification and its multi-agent workflow. As illustrated in
+Figure~\ref{fig:system-overview}, a compact Strategy Planner encodes semantic
+risks, verification utility, resource policy, constraints, and workflow family
+as a typed RTL Strategy Sketch. A higher-capacity Workflow Realizer maps the
+sketch to a typed WorkflowSpec that governs specialized agents and EDA tools
+under explicit execution constraints. We use \emph{EDA evidence} to denote
+execution-derived diagnostics such as simulation traces, synthesis reports,
+waveform-localization results, and formal counterexamples.
+
+Only the Strategy Planner is trained: SFT learns schema-valid initialization
+and feedback-conditioned revision, while GRPO-CFA refines field-level decisions.
+At inference, an unsuccessful execution triggers either bounded inner-loop RTL
+repair under the incumbent WorkflowSpec or outer-loop replanning that revises
+the strategy and regenerates the workflow, separating artifact correction from
+strategy adaptation.
+
+\subsection{RTL Strategy Formulation and Feedback-Driven Adaptation}
+
+\subsubsection{RTL Strategy and Workflow Notation}
+
+An RTL generation instance is $x=(\ell,\iota,b)$, where $\ell$ is the natural
+language specification, $\iota$ the required module interface, and $b$ an
+optional public testbench. An end-to-end policy $\Pi$ produces a selected RTL
+candidate $y$ and execution trace $\tau$. Functional success is
+$Y(y,x)\in\{0,1\}$, and $N_{\mathrm{tok}}(\tau)$ counts raw input/output
+model tokens along $\tau$. Over task distribution $\mathcal{D}$
+and expected budget $B_{\mathrm{tok}}$, deployment solves
+\begin{equation}
+\begin{aligned}
+\max_{\Pi}\quad
+&\mathbb{E}_{\substack{x\sim\mathcal{D}\\
+(y,\tau)\sim\Pi(\cdot\mid x)}}\!\left[Y(y,x)\right] \\
+\text{s.t.}\quad
+&\mathbb{E}_{\substack{x\sim\mathcal{D}\\
+(y,\tau)\sim\Pi(\cdot\mid x)}}
+\!\left[N_{\mathrm{tok}}(\tau)\right]\le B_{\mathrm{tok}}.
+\end{aligned}
+\label{eq:system-objective}
+\end{equation}
+Schema validity and per-run EDA limits are enforced by the runtime.
+
+At execution round $k$, the planner outputs a typed RTL Strategy Sketch $s_k$,
+which the realizer maps to a WorkflowSpec $w_k$ governing agent, tool, evidence,
+repair, and stopping decisions. Table~\ref{tab:strategy-sketch} summarizes this
+decision space. The workflow family is a coarse orchestration prior rather than an
+exhaustive design taxonomy or fixed template; the remaining fields specialize
+the realized workflow.
+
+\subsubsection{Feedback-Driven Strategy Adaptation}
+
+The planner first samples $s_0\sim p_{\theta}(\cdot\mid x)$, and the realizer
+produces $w_0=g_{\phi}(x,s_0,\varnothing)$. The runtime executes the resulting
+workflow. After execution round $k$, it records the compact state
+\begin{equation}
+z_k=\bigl(s_k,w_k,y_k,e_k,\mathcal{H}_k,B_k\bigr),
+\label{eq:execution-state}
+\end{equation}
+where $y_k$ is the selected candidate, $e_k$ the EDA evidence,
+$\mathcal{H}_k$ a bounded history of progress, failed checks, and attempted
+actions, and $B_k$ the budget state. After an unsuccessful execution, fixed progress
+and budget criteria select inner-loop repair, outer-loop replanning, or termination.
+With schema-valid field update $\oplus$, revision and realization give
+\begin{equation}
+\begin{aligned}
+\Delta s_k&\sim p_{\theta}(\cdot\mid x,s_{k-1},z_{k-1}),\\
+s_k&=s_{k-1}\oplus\Delta s_k,\\
+w_k&=g_{\phi}(x,s_k,z_{k-1}).
+\end{aligned}
+\label{eq:strategy-revision}
+\end{equation}
+Inner-loop repair keeps $(s_{k-1},w_{k-1})$, while termination
+returns the best candidate, both under model and EDA budgets.
+
+\subsection{Strategy Planner Training}
+\label{sec:planner-training}
+
+\subsubsection{Training Data Construction}
+\label{sec:training-data}
+
+We construct training data from a task-disjoint RTL-BenchLS pool~\cite{rtlbenchls} fixed before candidate
+generation, holding out 512 SFT and 64 CFA validation tasks. For each RTL specification $x$, the teacher pipeline (\texttt{deepseek-v4-pro}) proposes
+schema-valid Strategy Sketches and deterministic analyses audit hardware risks.
+A Workflow Realizer and a panel of RTL workers execute the candidates in a
+training-only EDA harness; correctness-first Pareto selection over execution
+quality and cost yields the initial target $s_0$. For failed executions, the
+panel proposes revisions from $z_k$, selected by paired gains in execution
+utility. Private training references are confined to training-side auditors and verifiers;
+evaluation tasks are excluded via normalized IDs, exact spec/interface fingerprints, and text-shingle similarity/containment.
+
+The accepted initial sketches and revisions form the SFT targets. CFA
+annotations are constructed separately from SFT-policy baselines through
+evidence-supported, schema-preserving interventions over six strategy-field
+types. Matched execution differences provide reward annotations rather than
+supervised targets. The resulting SFT corpus contains 8,618 initial-strategy
+targets and 4,000 feedback-conditioned revision targets. For GRPO-CFA, six
+single-field interventions over 256 training specs yield 1,536
+interventions; auditing retains
+824 effects across 235 tasks (of 712 removed: 480 unchanged workflows, 105 infrastructure/rendering, 127 magnitude/sign; baseline pass rate 58.9\% removed vs.\ 60.0\% retained).
+
+\subsubsection{Schema-Constrained Supervised Fine-Tuning}
+\label{sec:sft}
+
+SFT optimizes length-normalized cross-entropy over schema-valid JSON targets for
+initial planning $(x,\varnothing,\varnothing)\mapsto s_0$ and
+feedback-conditioned revision
+$(x,s_{k-1},z_{k-1})\mapsto\Delta s_k$. The same schema validates training
+targets and inference outputs. SFT therefore learns structured strategy
+initialization and revision, not RTL or workflow code.
+
+\subsubsection{GRPO with Controlled Field Attribution}
+\label{sec:rl}
+
+Whole-sketch rewards assign the same execution outcome to every strategy token.
+GRPO-CFA instead uses the typed strategy fields as controlled intervention
+units. For training condition $c=(x,s_{\mathrm{prev}},z)$, let $s$ be a resolved
+baseline sampled from the SFT planner and
+$s^{(f)}=I_f(s)$ a schema-preserving alternative that changes only an
+execution-relevant field $f$. Each matched pair uses the same Realizer, EDA
+configuration, failure context, budget, worker, and seed. Let $B(\tau)$ average
+normalized partial progress, repair gain, and risk--evidence alignment, and
+$C(\tau)$ average normalized token/EDA costs and repeated non-improving
+attempts:
+\begin{equation}
+\resizebox{0.89\columnwidth}{!}{$U(\tau)=2Y_{\mathrm{train}}(\tau)+
+\operatorname{clip}(\kappa[B(\tau)-C(\tau)],-0.75,0.75).$}
+\label{eq:execution-utility}
+\end{equation}
+Here, $Y_{\mathrm{train}}\in\{0,1\}$ is the fixed training-harness verdict.
+Clipping the auxiliary term to $[-0.75,0.75]$ ensures $U\geq1.25$ for passes and $U\leq0.75$ for failures ($\kappa=1$), so auxiliary signals cannot override correctness. With worker panel $\mathcal{W}$
+and matched seeds $\mathcal{S}_w$ per worker $w$, the shared field effect is
+\begin{equation}
+\begin{aligned}
+\bar d_{c,f,w}&=\frac{1}{|\mathcal{S}_w|}
+\sum_{r\in\mathcal{S}_w}
+\left[U(\tau^{(f)}_{w,r})-U(\tau_{w,r})\right],\\
+\widetilde{\Delta}_{c,f}&=
+\operatorname{clip}\!\left(
+\frac{1}{|\mathcal{W}|}\sum_{w\in\mathcal{W}}\bar d_{c,f,w},-0.50,0.50
+\right).
+\end{aligned}
+\label{eq:field-contrast}
+\end{equation}
+Only field effects supported by consistent failure-to-pass transitions or by predeclared cross-run sign-consistency and uncertainty criteria enter the reward; worker-conditioned effects remain diagnostic. Thus $\widetilde{\Delta}_{c,f}$
+is a condition-specific execution contrast, not a context-independent causal
+effect.
+
+For condition $c$, the old policy samples outputs $\{o_i\}_{i=1}^{G}$, which are
+resolved to complete sketches $\hat{s}_i$ by applying revision outputs to
+$s_{\mathrm{prev}}$. Let $v_{i,f}$ be field $f$'s resolved value and $a_f^0$ and
+$a_f^1$ the baseline and intervened values. Each schema-valid completion executes to yield trace $\tau_i$ and utility $U(\tau_i)$.
+For each accepted CFA field $f$, a matched completion receives
+$q_{i,f}=\widetilde{\Delta}_{c,f}[\mathbf{1}(v_{i,f}=a_f^1)-
+\mathbf{1}(v_{i,f}=a_f^0)]$, which enters only $A_{i,f}^{\mathrm{F}}$ and never $R_i^{\mathrm{G}}$:
+\begin{equation}
+\begin{aligned}
+R_i^{\mathrm{G}}&=\begin{cases}
+\lambda_{\mathrm{schema}}+U(\tau_i),&S_i=1,\\
+r_{\mathrm{invalid}},&S_i=0,
+\end{cases}\\
+A_i^{\mathrm{G}}&=\operatorname{GN}_{j}(R_j^{\mathrm{G}})_i,\quad
+A_{i,f}^{\mathrm{F}}=\operatorname{GN}_{j\in\mathcal{M}_f}(q_{j,f})_i.
+\end{aligned}
+\label{eq:hierarchical-advantages}
+\end{equation}
+Here $S_i\in\{0,1\}$ indicates schema validity, $\lambda_{\mathrm{schema}}=0.02$, $r_{\mathrm{invalid}}=-1.20$ is the
+invalid-output reward floor, $\operatorname{GN}$ denotes group normalization,
+and $\mathcal{M}_f$ contains completions selecting $a_f^0$ or $a_f^1$. Invalid
+or unmatched outputs receive no field credit; non-varying field rewards yield
+$A_{i,f}^{\mathrm{F}}=0$.
+
+For field-value token span $\mathcal{T}_{i,f}$, GRPO-CFA routes field and global
+credit as
+\begin{equation}
+A_{i,u}=\begin{cases}
+(1-\eta)A_{i,f}^{\mathrm{F}}+\eta A_i^{\mathrm{G}},
+&u\in\mathcal{T}_{i,f},\ i\in\mathcal{M}_f,\\
+\eta A_i^{\mathrm{G}}, &\text{otherwise}.
+\end{cases}
+\label{eq:token-advantage}
+\end{equation}
+The coefficient $\eta=0.05$ retains weaker sketch-level credit for structural
+coherence. Only online completions enter clipped GRPO ($\epsilon=0.20$, KL $\beta=0.03$);
+controlled alternatives remain reward annotations.
+
+\subsection{Strategy-Conditioned Workflow Realization}
+\label{sec:realization}
+
+A Strategy Sketch specifies \emph{what} workflow-level decisions should be made
+while abstracting away their concrete orchestration. Given the RTL specification
+$x$, current strategy $s_k$, and preceding execution state $z_{k-1}$ (empty at
+initialization), the Workflow Realizer synthesizes the typed WorkflowSpec $w_k$
+in Equation~\ref{eq:strategy-revision}. This hierarchy keeps the learned strategy
+compact and revisable while realizing structured task-specific agent and EDA-tool
+composition, rather than picking a fixed
+template or generating unconstrained code.
+
+The complete Strategy Sketch conditions realization. Workflow family provides
+a coarse prior over agent roles and information flow; risks and verification
+utilities determine participating agents, evidence dependencies, tool schedules,
+and repair targets; and resource and constraint policies bound candidate
+allocation, repair rounds, interfaces, stopping, and fallback. Available roles
+cover RTL design and repair, task decomposition, assertion construction, and
+evidence localization, while approved EDA interfaces expose simulation,
+synthesis, waveform analysis, and bounded formal checking. Tasks in the same
+family can therefore realize different agent compositions, diagnostic flows,
+and repair policies.
+
+The resulting WorkflowSpec serves as a typed execution contract over agent
+dependencies, diagnostic information flow, repair, and termination. A deterministic validator
+checks schema consistency, tool permissions, evidence dependencies, and resource
+bounds, after which a deterministic renderer produces a constrained runtime
+procedure over approved interfaces. Inner-loop repair preserves this contract,
+whereas outer-loop replanning invokes the realizer to produce a replacement
+WorkflowSpec, connecting learned decisions to constrained EDA execution and
+two-level adaptation.
+
+\subsection{EDA-Grounded Two-Level Adaptation}
+\label{sec:execution}
+
+Each WorkflowSpec executes a family-conditioned diagnostic schedule while the
+runtime enforces the public interface and clock/reset contract. Simulation,
+waveform localization, synthesis, and bounded formal analysis provide functional,
+localization, structural, and temporal evidence, respectively. After failure,
+the runtime updates the compact state $z_k$ in
+Equation~\ref{eq:execution-state}, which the controller uses for adaptation and
+exposes to the planner during outer-loop replanning.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.88\columnwidth]{fig/workflow.pdf}
+    \caption{EDA-grounded two-level adaptation. Inner-loop repair updates RTL
+    under the incumbent WorkflowSpec; outer-loop replanning revises the strategy
+    and realizes a replacement WorkflowSpec for re-execution.}
+    \label{fig:repair-replan}
+\end{figure}
+
+As illustrated in Figure~\ref{fig:repair-replan}, inner-loop repair uses localized EDA evidence and the declared semantic target
+to edit RTL under the incumbent WorkflowSpec. After a failed execution, the controller continues \textsc{repair} when the
+current workflow yields actionable, target-localized evidence and recent
+repairs improve the incumbent candidate. It selects \textsc{replan} when the
+evidence remains non-diagnostic or repair progress stagnates and sufficient
+budget remains; otherwise, it selects \textsc{stop} to return the best
+candidate. Replanning
+occurs only between complete workflow executions, with schema and budget checks
+applied to each replacement.
+
+
+
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{7pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Method} &
+\textbf{VerilogEval-v2-ext} &
+\textbf{RTLLM-v2} &
+\textbf{CVDP cid003} &
+\textbf{Macro Avg.} \\
+\midrule
+\multicolumn{5}{@{}l}{\textbf{\textit{Direct RTL generation}}} \\
+GPT-4o mini & \mstd{47.85}{0.48} & \mstd{42.00}{2.00} &
+\mstd{19.23}{1.28} & \mstd{36.36}{0.81} \\
+Gemini 3 Pro & \mstd{79.90}{0.48} & \mstd{62.67}{3.06} &
+\mstd{33.33}{1.28} & \mstd{58.63}{1.19} \\
+\midrule
+\multicolumn{5}{@{}l}{\textbf{\textit{Single-agent systems}}} \\
+AutoChip (w.\ GPT-4o mini) & \mstd{48.80}{0.48} & \mstd{48.00}{2.00} &
+\mstd{24.36}{2.56} & \mstd{40.39}{1.18} \\
+AutoChip (w.\ Gemini 3 Pro) & \mstd{80.38}{1.44} & \mstd{64.00}{4.00} &
+\mstd{46.58}{3.23} & \mstd{63.65}{0.75} \\
+\midrule
+\multicolumn{5}{@{}l}{\textbf{\textit{Multi-agent systems}}} \\
+ChipMATE-Agents-9B & \mstd{67.94}{0.96} & \mstd{72.00}{2.00} &
+\mstd{41.03}{3.85} & \mstd{60.32}{1.49} \\
+VerilogCoder (w.\ Gemini 3 Pro) & \mstd{82.62}{1.68} & \mstd{70.67}{3.06} &
+\mstd{39.74}{1.28} & \mstd{64.34}{1.79} \\
+MAGE (w.\ Gemini 3 Pro) & \mstd{86.12}{0.48} & \mstd{80.00}{2.00} &
+\ustd{51.28}{2.56} & \mstd{72.47}{0.62} \\
+Veri-Sure (w.\ Gemini 3 Pro) & \ustd{90.91}{0.96} & \ustd{82.67}{2.31} &
+\mstd{48.29}{1.48} & \ustd{73.96}{1.42} \\
+RTLStrategist (w.\ GPT-4o mini) & \mstd{62.68}{0.96} &
+\mstd{58.00}{4.00} & \mstd{32.05}{1.28} & \mstd{50.91}{1.43} \\
+RTLStrategist (w.\ Gemini 3 Pro) & \bmstd{94.58}{1.00} &
+\bmstd{90.67}{1.15} & \bmstd{67.09}{3.23} & \bmstd{84.11}{1.15} \\
+\bottomrule
+\end{tabular}
+\caption{Pass@1 (\%) across three RTL benchmarks and their macro average.
+Results are reported as mean $\pm$ std over 3 runs.}
+\label{tab:main-results}
+\end{table*}
+
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lccccc@{}}
+\toprule
+\multirow{2}{*}{\textbf{Method}} &
+\multirow{2}{*}{\textbf{P@1} $\uparrow$} &
+\multicolumn{3}{c}{\textbf{Model Tokens (k/task)} $\downarrow$} &
+\multirow{2}{*}{\textbf{RASE@1M} $\uparrow$} \\
+\cmidrule(lr){3-5}
+& & \textbf{In} & \textbf{Out} & \textbf{Total} & \\
+\midrule
+AutoChip & 80.38 & \underline{16.3} & \textbf{6.9} & \underline{23.1} &
+7.80 \\
+VerilogCoder & 82.62 & 168.8 & 85.8 & 254.6 & 2.37 \\
+MAGE & 86.12 & 16.8 & 19.7 & 36.5 & \underline{12.15} \\
+Veri-Sure & \underline{90.91} & 34.4 & 19.1 & 53.5 & 7.79 \\
+RTLStrategist & \textbf{94.58} & \textbf{5.7} & \underline{15.5} &
+\textbf{21.2} & \textbf{33.43} \\
+\bottomrule
+\end{tabular*}
+\caption{Correctness and model-side token efficiency on VerilogEval-v2-ext
+(3 runs). Token counts average raw per-task model tokens (all stages,
+rounded independently); RASE@1M gives risk-aligned successes per 1M tokens.}
+\label{tab:v2ext-efficiency}
+\end{table}
+
+
+\subsection{Strategy--Evidence Alignment Diagnostics}
+\label{sec:sea}
+
+Official evaluation measures functional success but not whether evidence and
+subsequent repair target task-relevant hardware risks. We therefore introduce
+Strategy--Evidence Alignment (SEA), which measures alignment among task risks,
+acquired EDA evidence, and repair targets using method-independent annotations
+and mappings fixed before comparison. Before execution, each task receives a risk vector
+$r_t\in[0,1]^K$ from public metadata, interfaces, family annotations, and manual
+audit. Each evidence event $e_j$ maps to $v_j\in[0,1]^K$ with reliability
+$\rho_j\in[0,1]$; accumulated evidence uses diminishing returns:
+\begin{equation}
+a_{m,t,k}=1-\prod_{e_j\in E_{m,t}}(1-\rho_jv_{j,k}).
+\label{eq:evidence-aggregation}
+\end{equation}
+Let $c_{m,t}$ denote coverage of required risks and $p_{m,t}$ precision against
+irrelevant evidence (with stabilizer $\varepsilon_0=10^{-8}$):
+\begin{equation}
+c_{m,t}=\frac{r_t^\top a_{m,t}}{\lVert r_t\rVert_1+\varepsilon_0},\quad
+p_{m,t}=\frac{r_t^\top a_{m,t}}{\lVert a_{m,t}\rVert_1+\varepsilon_0}.
+\label{eq:coverage-precision}
+\end{equation}
+Their harmonic mean defines the alignment score $\alpha_{m,t}$:
+\begin{equation}
+\alpha_{m,t}=
+\frac{2c_{m,t}p_{m,t}}{c_{m,t}+p_{m,t}+\varepsilon_0}.
+\label{eq:alignment}
+\end{equation}
+Let $s_{m,t}=Y_{m,t}\cdot\alpha_{m,t}$ denote risk-aligned success. To avoid
+comparison-dependent anchors, RASE@1M macro-averages
+risk-aligned successes per million raw model tokens across workflow
+families:
+\begin{equation}
+\mathrm{RASE@1M}_{m}=\frac{1}{|\mathcal{F}|}
+\sum_{f\in\mathcal{F}}
+\frac{\sum_{t\in\mathcal{T}_f}s_{m,t}}
+    {\sum_{t\in\mathcal{T}_f}N_{m,t}/N_0}.
+\label{eq:rase}
+\end{equation}
+$N_{m,t}$ counts all raw input and output model tokens consumed on task $t$, including
+planning, realization, generation, repair, selection, and replanning. $\mathcal{F}$ is the family set, $\mathcal{T}_f$ its task subset, and
+$N_0=10^6$ sets the scale. RASE@1M is an unbounded
+rate combining success, alignment, and token use, complementing
+Pass@1 and token results.
+
+Risk-Targeted Revision (RTR) measures whether an RTL edit after failed execution
+$q\in S_{m,t}$ targets the diagnosed risk. For $g_q,u_q\in[0,1]^K$,
+\begin{equation}
+\mathrm{RTR}_q=
+\frac{2\lVert\min(g_q,u_q)\rVert_1}
+{\lVert g_q\rVert_1+\lVert u_q\rVert_1+\varepsilon_0},
+\quad q\in S_{m,t}.
+\label{eq:rtr}
+\end{equation}
+Here, $g_q$ encodes the diagnosed risks and $u_q$ is inferred from the subsequent
+RTL edit using a shared diff-to-risk mapping; if no edit follows,
+$u_q=\mathbf{0}$. The minimum is elementwise. RTR averages failures within each
+task and then macro-averages tasks with at least one failure; it is undefined
+when no revision opportunity exists.
+
+
+
+
+\section{Experiments}
+\label{sec:experiments}
+
+\subsection{Experimental Setup}
+
+\paragraph{Benchmarks and metrics.}
+We evaluate VerilogEval-v2-ext (209 tasks)~\cite{verilogeval,verisure},
+RTLLM-v2 (50 tasks)~\cite{rtllm,openllmrtl}, and the CVDP specification-to-RTL subset (cid003, 78 tasks)~\cite{cvdp}. These suites span distinct scales and task compositions, testing whether correctness
+and efficiency gains persist beyond any single RTL benchmark family. Pass@1 is
+the fraction of tasks whose returned terminal RTL
+candidate passes the official evaluator; we report its mean and sample standard
+deviation over three runs. Macro Avg. is the unweighted mean of the three
+benchmark Pass@1 values per run; means and deltas are computed before rounding. We also
+report per-task raw input, output, and total model tokens together with RASE@1M;
+RTR supports controlled ablations and revision-level analysis.
+
+\paragraph{Training and implementation.}
+The Strategy Planner, initialized from Qwen2.5-Coder-3B-Instruct~\cite{qwen25coder}, is
+the only trained component, trained with two SFT epochs ($\approx$790
+steps) and 500 GRPO-CFA steps ($G=16$). In
+each configuration, the backbone in Table~\ref{tab:main-results} serves as the Workflow Realizer and replaceable
+agent roles (temperature $0.2$). CFA field effects are estimated across two local workers
+(ChipMATE-V-9B and Qwen2.5-Coder-14B-Instruct). At inference,
+runtime tiers initialize unset resource fields to 1/2/4 candidates (up to 6 on high-risk tasks),
+1--4 realized inner-loop repair rounds (schema range 0--8), and one outer-loop replanning round.
+
+\paragraph{Baselines.}
+We reproduce MAGE~\cite{mage}, Veri-Sure~\cite{verisure},
+VerilogCoder~\cite{verilogcoder}, AutoChip~\cite{autochip}, and
+ChipMATE~\cite{chipmate} using the recommended configuration in each paper or
+released implementation. Their returned RTL is assessed by the same official
+evaluator, with model-token use recorded by a common accountant. AutoChip
+provides the single-agent baseline with iteration-count parameter $n=10$.
+``w.\ Model'' means that the named backbone fills all replaceable model-driven
+roles. Internal ablations hold backbone, runtime, tools, and budgets fixed.
+
+
+
+
+
+\subsection{Main Results}
+
+\paragraph{Correctness and backbone transfer.}
+Table~\ref{tab:main-results} separates direct generation, simulator-guided
+single-agent repair, and multi-agent execution. RTLStrategist leads all three
+benchmarks with an 84.11\% macro average. It exceeds Veri-Sure, the
+best-performing external MAS baseline in our evaluation, by 10.16 points, and
+MAGE, the best-performing peer-reviewed MAS baseline, by 11.64 points. Under
+matched backbones, it exceeds
+AutoChip by 10.52 macro points with GPT-4o mini and 20.46 with Gemini 3 Pro.
+On CVDP, RTLStrategist reaches 67.09\%, 20.51 points above AutoChip with the
+same Gemini backbone. This contrast supports task-adaptive workflows
+over agentic feedback alone.
+
+\paragraph{Evidence-efficient RTL solving.}
+
+\begin{figure*}[t]
+    \centering
+    \begin{minipage}[b]{0.47\textwidth}
+        \centering
+        \includegraphics[width=0.80\linewidth]{fig/anytime_v2ext.pdf}\par
+        {\small\textbf{(a) Anytime performance}}
+    \end{minipage}\hfill
+    \begin{minipage}[b]{0.47\textwidth}
+        \centering
+        \includegraphics[width=0.80\linewidth]{fig/field_effect_correlation.pdf}\par
+        {\small\textbf{(b) Field-effect alignment}}
+    \end{minipage}
+    \caption{Anytime performance and field-credit alignment on VerilogEval-v2-ext. (a)~Trace-based Pass@1 under per-task token cutoffs. (b)~Spearman $\rho$ between held-out field effects and preference margins (95\% bootstrap CIs; $n$ valid pairs of 209).}
+    \label{fig:mechanistic-analysis}
+\end{figure*}
+
+
+Table~\ref{tab:v2ext-efficiency} shows that on VerilogEval-v2-ext,
+RTLStrategist reaches 94.58\% Pass@1 with 21.2k model tokens per task. It
+improves over Veri-Sure by 3.67 points with 60.4\% fewer
+tokens, and over MAGE by 8.46 points with 41.9\% fewer tokens. It also attains
+the highest RASE@1M (33.43 versus 12.15 for the best-performing baseline on this metric). Because RASE is composite, this gap reflects the combination of
+functional success, risk--evidence alignment, and raw-token efficiency rather
+than an independent correctness gain.
+
+Figure~\ref{fig:mechanistic-analysis}(a) presents a trace-based anytime profile,
+obtained by truncating each recorded execution trace at cumulative raw
+model-token cutoffs and applying the native candidate selector to the candidates
+available by each cutoff. The variant without outer-loop replanning performs
+slightly better at the lowest cutoffs, whereas RTLStrategist overtakes it near
+15k tokens and reaches 94.58\% after that variant saturates at 92.82\%.
+AutoChip plateaus earlier, while Veri-Sure improves more gradually. This
+crossover is consistent with replanning becoming useful after repair under the
+incumbent workflow begins to saturate.
+
+
+\subsection{Ablation Studies}
+
+We isolate strategy learning, explicit strategy representation, task-specific
+workflow realization, and outer-loop replanning under the same backbone,
+evaluator, tools, and budgets. \emph{w/o Planner Training} uses the base
+Strategy Planner with the same prompt and schema constraints but no parameter
+updates. \emph{w/o GRPO-CFA} uses SFT alone, whereas \emph{w/o CFA} retains
+global GRPO without field-localized credit.
+\emph{w/o Strategy Sketch} uses the same Realizer to generate WorkflowSpecs directly and revise them from execution feedback, and \emph{w/o Adaptive Workflow}
+uses one predeclared workflow contract for every task. \emph{w/o Replanning}
+disables the outer adaptation loop. Table~\ref{tab:ablation} reports Pass@1,
+RASE@1M, and RTR.
+
+\begin{table}[tb]
+\centering
+\small
+\setlength{\tabcolsep}{1.8pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\multirow{2}{*}{\textbf{Variant}} &
+\multicolumn{3}{c}{\textbf{VerilogEval-v2-ext}} &
+\multicolumn{3}{c}{\textbf{RTLLM-v2}} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+& \textbf{P@1} & \textbf{RASE} & \textbf{RTR} &
+\textbf{P@1} & \textbf{RASE} & \textbf{RTR} \\
+\midrule
+w/o Planner Training & 83.6 & 9.9 & 0.12 & 74.7 & 8.6 & 0.13 \\
+w/o GRPO-CFA & 88.4 & 23.8 & 0.21 & 78.0 & 20.6 & 0.19 \\
+w/o CFA & 93.3 & 28.9 & 0.33 & 88.0 & 29.5 & 0.32 \\
+w/o Strategy Sketch & 84.7 & 17.8 & 0.24 & 78.7 & 14.4 & 0.26 \\
+w/o Adaptive Workflow & 88.5 & 23.4 & 0.25 & 78.0 & 19.4 & 0.24 \\
+w/o Replanning & 92.8 & 32.2 & 0.34 & 82.7 & 29.3 & 0.30 \\
+\midrule
+\textbf{RTLStrategist} & \textbf{94.6} & \textbf{33.4} & \textbf{0.38} &
+\textbf{90.7} & \textbf{33.4} & \textbf{0.35} \\
+\bottomrule
+\end{tabular}
+\caption{Component ablations on VerilogEval-v2-ext and RTLLM-v2 (3 runs;
+higher is better).}
+\label{tab:ablation}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcc@{}}
+\toprule
+\textbf{(a) Representation control} & \textbf{VerilogEval-v2-ext} & \textbf{RTLLM-v2} \\
+\midrule
+\hspace{6pt}Direct WorkflowSpec & 81.50 & 79.33 \\
+\hspace{6pt}Generic typed plan & 85.17 & 80.00 \\
+\hspace{6pt}\textbf{RTL Strategy Sketch} & \textbf{93.30} & \textbf{88.67} \\
+\midrule
+\textbf{(b) Continuation control} & \textbf{Pass@1} & \textbf{$\Delta$} \\
+\midrule
+\hspace{6pt}Restart & 25.0 & $-$15.0 \\
+\hspace{6pt}Repair & 29.0 & $-$11.0 \\
+\hspace{6pt}\textbf{Replan+continue} & \textbf{40.0} & -- \\
+\bottomrule
+\end{tabular*}
+\caption{Controlled studies (Pass@1 \%). (a)~Matched 3B Planners (deepseek-v4.1-flash-1017, 3-run mean). (b)~100 frozen failures under equal budgets (incl.\ Planner/Realizer).}
+\label{tab:controlled-studies}
+\end{table}
+
+
+The ablations separate the effects of strategy learning from workflow
+realization. Removing Planner training produces the largest overall
+degradation, while global GRPO and field-localized CFA provide successive gains.
+Crucially, allowing the same Realizer to generate WorkflowSpecs directly and revise them from execution feedback, without an explicit Strategy Sketch, reduces Pass@1 by
+9.9 points on VerilogEval-v2-ext and 12.0 points on RTLLM-v2. Since the Realizer,
+tools, and budgets remain unchanged, this result isolates the benefit of the
+learned intermediate strategy from Realizer capacity alone. In a training-matched three-arm control (Table~\ref{tab:controlled-studies}a), equally trained 3B Planners outputting the RTL Strategy Sketch outperform a format- and field-matched generic typed plan without RTL risk/family labels by 8.13 and 8.67 points, and direct WorkflowSpecs by 11.80 and 9.34 points.
+Using a single predeclared workflow also degrades both benchmarks, while outer-loop replanning contributes 1.8 and 8.0 points. Under equal remaining budgets from 100 frozen failure states (Table~\ref{tab:controlled-studies}b), \emph{Replan+continue} solves 11 more cases than continued repair and 15 more than restarting.
+
+Figure~\ref{fig:mechanistic-analysis}(b) provides field-level evidence by
+correlating matched execution contrasts with planner preference margins.
+GRPO-CFA reaches within-field Spearman correlations of 0.31--0.50, compared
+with 0.22--0.31 for global GRPO, with larger gains for semantic-risk and
+verification-action fields. This supports the value of field-localized credit.
+
+\section{Conclusion}
+
+In summary, RTLStrategist addresses strategy mismatch in EDA-grounded RTL
+generation by treating workflow design as a task-specific, revisable strategy
+rather than a fixed execution scaffold. A compact Strategy Planner trained with
+SFT and GRPO-CFA learns typed workflow decisions, while a higher-capacity
+Workflow Realizer instantiates them as constrained multi-agent EDA workflows
+that support inner-loop RTL repair and outer-loop replanning. Across
+three RTL benchmarks, RTLStrategist achieves 84.11\% macro-average Pass@1,
+outperforming the best-performing external MAS baseline in our evaluation by
+10.16 percentage points; on VerilogEval-v2-ext, it reaches 94.58\% Pass@1 while
+using 60.4\% fewer raw model tokens. These results advance EDA-grounded RTL
+generation toward workflows that adapt to task semantics and execution evidence.
+Evaluation remains limited to module-level functional correctness
+within the current typed strategy vocabulary; extending RTLStrategist to
+compositional designs and PPA-aware objectives is an important direction for
+future work.
+
+\section*{Acknowledgments}
+This work was supported in part by the Natural Science Foundation of Shanghai under Grant 25ZR1401198, and in part by the National Natural Science Foundation of China under Grant U22A2050 and Grant 62432009.
+
+{\sloppy
+\bibliography{references}
+}
+
+\clearpage
+\twocolumn[
+\begin{center}
+    {\LARGE\bfseries Appendix\par}
+    \vspace{0.6em}
+\end{center}
+]
+\appendix
+\setcounter{figure}{0}
+\setcounter{table}{0}
+\setcounter{equation}{0}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\emergencystretch=1em
+
+\section{Supplementary Experimental Setup}
+
+This section complements the experimental protocol in the main paper. We first
+specify how external
+systems and internal controls are instantiated, and then provide the training,
+execution, and data-construction details needed to interpret and reproduce the
+reported results. Unless stated otherwise, all benchmark scores use the official evaluator on the
+terminal candidate returned by each system. Reference RTL source code and
+official adjudication scripts are never exposed to generation, repair, planning, or
+candidate selection; when a benchmark includes a public testbench (e.g.,
+VerilogEval-v2-ext), feedback-driven methods obtain only black-box simulation
+diagnostics from the EDA toolchain. The implementation settings and expanded
+mathematical definitions below document the exact experimental configurations.
+
+
+\subsection{Baseline Details}
+
+We organize comparison methods into direct generation, single-agent feedback,
+and multi-agent RTL generation. This grouping distinguishes improvements due
+to iterative EDA feedback from those due to multi-agent orchestration. For each
+external agentic baseline, we preserve the method-defining orchestration,
+candidate-selection rule, stopping condition, and tool-use policy from its
+paper or released implementation. When the system exposes a replaceable
+model-driven role, we substitute the backbone named in the result table; fixed
+components and method-specific control logic are left unchanged.
+
+For AutoChip~\cite{autochip}, we retain its native compiler- and
+simulation-feedback loop and set $n=10$, the default and largest feedback
+budget evaluated in the original study and the setting associated with its
+best reported overall result.
+
+Consequently, the external comparison preserves each baseline's native
+inference protocol rather than imposing RTLStrategist's internal resource
+allocation on it.
+
+All methods are evaluated on the same task instances with the corresponding
+official benchmark harness. We evaluate only the terminal RTL returned by each
+method and record every input and output token consumed by its model-driven
+components with a common accountant. These choices align the correctness and
+token measurements while retaining the behavior that defines each baseline.
+
+\subsection{Internal Ablation Controls}
+
+The internal ablations compare learning, representation, realization, and
+online adaptation while holding the Gemini 3 Pro backbone, official evaluator,
+approved EDA interfaces, launch defaults, budget schema, runtime checks, and
+final-candidate selector fixed. Realized allocations may still differ with the
+strategy produced by each variant. The controls otherwise differ only in the
+component named by the ablation:
+
+\begin{itemize}
+    \item \emph{w/o Planner Training} replaces the trained Planner with its
+    untrained Qwen2.5-Coder-3B-Instruct initialization~\cite{qwen25coder} while retaining the
+    same prompt, output schema,
+    validator, and downstream realization procedure. This control tests whether
+    constrained prompting alone accounts for the learned planning behavior.
+    \item \emph{w/o GRPO-CFA} stops training after SFT. It therefore preserves
+    schema learning and feedback-conditioned revision examples but removes all
+    execution-derived policy optimization.
+    \item \emph{w/o CFA} performs global GRPO with the same rollout conditions,
+    whole-sketch execution utility, and optimization schedule. It removes the
+    field-local term and assigns the global advantage to every output token.
+    Comparing it with the full method measures the observed contribution of
+    field-localized credit rather than GRPO itself.
+    \item \emph{w/o Strategy Sketch} removes the learned intermediate
+    representation. The same Realizer directly generates a WorkflowSpec from
+    the task and, after feedback, revises that WorkflowSpec from the execution
+    state. Realizer capacity, runtime validation, tools, budgeting interface,
+    and controller constraints remain unchanged.
+    \item \emph{w/o Adaptive Workflow} retains the Planner and its typed sketch
+    but restricts the Realizer to a single fixed orchestration contract for all
+    tasks. Risk, evidence, and resource values may parameterize this contract,
+    but its roles, dependency structure, and coarse tool schedule are shared.
+    \item \emph{w/o Replanning} retains the initial task-adaptive sketch,
+    realized WorkflowSpec, and bounded inner-loop repair. It disables only the
+    outer-loop strategy update and WorkflowSpec regeneration after a failed
+    execution.
+\end{itemize}
+
+Together, the first three controls distinguish schema-constrained initialization,
+execution-level reinforcement learning, and CFA; the remaining controls test
+the explicit strategy layer, task-specific realization, and feedback-driven
+strategy revision, respectively.
+
+\subsection{Implementation and Training Details}
+\label{app:training}
+
+\paragraph{Compute and software environment.}
+Experiments run on Ubuntu 20.04.6 LTS (Linux 5.15.0-139, x86-64) with two Intel
+Xeon Silver 4310 processors (24 physical cores and 48 threads in total) and
+four NVIDIA A800 80GB PCIe GPUs. SFT uses all four GPUs, whereas GRPO-CFA uses
+one. The optimization stack comprises Python 3.11.15, PyTorch 2.5.1+cu124~\cite{pytorch},
+CUDA 12.4, cuDNN 9.1.0, NVIDIA driver 550.127.08, Transformers 4.57.6~\cite{transformers}, TRL
+0.15.2, Accelerate 1.13.0, PEFT 0.13.0, and Datasets 4.8.5.
+Local serving for the 3B Strategy Planner uses Transformers/PEFT with JSON-schema-constrained decoding via \texttt{lm-format-enforcer} behind a local FastAPI endpoint, while local CFA worker inference uses vLLM~\cite{vllm} (0.7.2 for Qwen2.5-Coder-14B-Instruct and 0.19.1 for ChipMATE-V-9B); closed-source frontier backbones (Gemini 3 Pro, GPT-4o mini, and \texttt{deepseek-v4.1-flash-1017}) serve as the Workflow Realizer and replaceable agent roles via API.
+
+The EDA stack comprises Icarus Verilog and VVP 10.3~\cite{iverilog} for compilation and
+simulation, Verilator 5.026~\cite{verilator}, Yosys 0.44~\cite{yosys} for synthesis,
+and SymbiYosys 0.66~\cite{symbiyosys} with 64-bit Z3 4.8.7~\cite{z3} for bounded formal checking. Tool
+versions and interfaces are fixed across the main method and all internal
+controls.
+
+\paragraph{Model assignment.}
+The Strategy Planner is initialized from
+Qwen2.5-Coder-3B-Instruct~\cite{qwen25coder} and is the only component updated
+by SFT and GRPO-CFA. It emits a complete initial Strategy Sketch or a sparse
+feedback-conditioned update, rather than RTL or executable workflow code. In
+all formal evaluation runs, this trained checkpoint is the sole Strategy
+Planner; teacher models are used only for training-data construction. In
+each end-to-end configuration, the backbone named in the main result table
+serves as the Workflow Realizer and all replaceable model-driven agent roles.
+
+\paragraph{Two-stage Planner optimization.}
+SFT learns both full initial sketches and sparse feedback-conditioned updates
+under the production JSON schema. GRPO-CFA then initializes from the SFT
+adapter and optimizes the same Planner using execution-derived field effects.
+Table~\ref{tab:training-hyperparameters} reports the stage-specific training
+configuration; values not applicable to a stage are marked with an en dash.
+
+\begin{table*}[t]
+    \centering
+    \small
+    \setlength{\tabcolsep}{6pt}
+    \renewcommand{\arraystretch}{1.12}
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.24\textwidth}
+                       >{\raggedright\arraybackslash}p{0.34\textwidth}
+                       >{\raggedright\arraybackslash}p{0.34\textwidth}@{}}
+        \toprule
+        \textbf{Setting} &
+        \textbf{SFT} &
+        \textbf{GRPO-CFA} \\
+        \midrule
+        Initialization
+        & Qwen2.5-Coder-3B-Instruct
+        & SFT adapter \\
+        Parameterization
+        & LoRA rank 32, scale 64, dropout $0.05$~\cite{lora}
+        & Continued adapter optimization \\
+        Duration
+        & 2 epochs ($\approx$790 steps)
+        & 500 steps \\
+        Optimizer
+        & AdamW; zero weight decay
+        & AdamW; zero weight decay \\
+        Learning-rate schedule
+        & $1\times10^{-4}$; linear
+        & $7.5\times10^{-7}$; constant with warmup \\
+        Warmup ratio
+        & $0.03$
+        & $0.10$ \\
+        Batch or group size
+        & 32 effective (1/device, 8 accumulation steps, 4 GPUs)
+        & $G=16$ completions per condition (1 condition/step, 1 GPU) \\
+        Configured token limits
+        & 4,096 tokens
+        & 3,072-token prompt; 768-token completion \\
+        Sampling
+        & --
+        & Temperature $1.0$; top-$p=0.97$ \\
+        Maximum gradient norm
+        & $1.0$
+        & $0.1$ \\
+        Random seed
+        & 42
+        & 53 \\
+        \bottomrule
+    \end{tabular}
+    \caption{Training configuration for the two-stage Strategy Planner
+    optimization.}
+    \label{tab:training-hyperparameters}
+\end{table*}
+
+The token limits in Table~\ref{tab:training-hyperparameters} apply only to the
+Planner interface. The 768-token GRPO-CFA completion contains a compact typed
+sketch or sparse update, while the 3,072-token prompt contains the specification
+and normalized bounded state rather than raw execution traces. SFT uses BF16
+arithmetic and gradient checkpointing.
+
+\paragraph{GRPO-CFA objective settings.}
+GRPO-CFA extends group relative policy optimization (GRPO)~\cite{grpo} with
+field-localized execution credit. It uses KL coefficient $\beta=0.03$, likelihood-ratio clipping
+$\epsilon=0.20$, schema reward $\lambda_{\mathrm{schema}}=0.02$, and
+field/global mixing coefficient $\eta=0.05$. Invalid completions receive a
+reward floor of $-1.20$. Retained field effects must meet the $0.01$ magnitude
+threshold described in Appendix~\ref{app:data}; their values are clipped to
+$[-0.50,0.50]$. Controlled
+alternatives supply reward annotations only. All policy-gradient updates are
+computed from online Planner completions, so intervened sketches are not
+treated as supervised targets or policy samples.
+
+CFA field effects are estimated with two local RTL workers,
+ChipMATE-V-9B~\cite{chipmate} and Qwen2.5-Coder-14B-Instruct~\cite{qwen25coder}.
+Using two workers reduces dependence on a single
+RTL generator when determining whether a field intervention has a consistent
+execution effect. Realizer and worker calls use temperature $0.2$. Across all
+internal variants, the schema normalizer, deterministic renderer, runtime
+controller, approved EDA interfaces, and candidate-selection logic remain
+fixed.
+
+\paragraph{Inference controls.}
+Candidate and repair allocations are governed by the trained Planner's validated
+Strategy Sketch, conditioned on task difficulty and semantic risks. Runtime tiers
+provide default candidate initializations of 1/2/4 for SIMPLE/STANDARD/COMPLEX,
+which the Planner may increase up to 6 on high-risk COMPLEX tasks via the
+resource policy. Realized inner-loop repair allowances are 1--2, 2--4, and 3--4
+rounds for the three tiers, respectively, within the 0--8 schema range, and
+outer-loop replanning is limited to one round. The three repeated evaluation
+runs use seeds 42, 43, and 44, and the CVDP harness uses fixed seed 75031. The
+benchmark-provided Easy/Medium/Hard labels in
+Figure~\ref{fig:complexity-stratification} serve only for stratified reporting
+and are not inputs to inference. Schema validation, interface enforcement, EDA
+permissions, and final-candidate selection remain fixed across internal
+variants.
+
+\paragraph{Runtime normalization.}
+In implementation, the six canonical workflow families map one-to-one to
+internal schema identifiers (e.g., \texttt{boolean\_truth\_table} for Boolean and
+\texttt{fsm\_state\_table} for FSM). Before execution, the normalizer checks schema conformance, referential
+integrity, tool permissions, evidence dependencies, and resource consistency;
+the deterministic renderer then converts a valid WorkflowSpec into a
+constrained Python procedure executed inside a \texttt{RestrictedPython}
+sandbox bound to approved agent and EDA interfaces. Under the formal evaluation
+contract, invalid Realizer outputs trigger up to two validation-feedback
+retries (three attempts total) before invoking a conservative sketch-derived
+fallback marked in the trace, while the fixed controller---not the
+Planner---selects repair, replanning, or termination.
+
+\paragraph{Controller and candidate-selection rules.}
+The Planner predicts or updates strategy fields only; a fixed deterministic
+controller governs inner-loop repair, outer-loop replanning, and termination.
+Simulation and waveform-localization diagnostics guide inner-loop RTL repair,
+and an edit is retained when it resolves reported errors or achieves a
+non-decreasing public simulation score. When failures remain unresolved under
+the incumbent workflow and remaining budget permits, the controller triggers
+outer-loop replanning; repeat-failure checks suppress redundant retries, and
+strictly improved candidates replace the incumbent. Final candidate selection
+ranks candidates by internal public verification outcomes first and execution
+cost second, without access to reference RTL or final adjudication verdicts.
+Because Table~\ref{tab:v2ext-efficiency} in the main paper accounts for all Planner, Realizer,
+generation, repair, selection, and replanning tokens, model-side token
+accounting remains comprehensive across all stages. For Gemini 3 Pro in Table~\ref{tab:v2ext-efficiency}
+of the main paper, model-side output token counts include reasoning tokens,
+while RTLStrategist passes compact bounded states rather than raw logs across
+rounds, yielding a lower input-to-output token ratio.
+
+\subsection{Complete GRPO-CFA Optimization Objective}
+
+The equations below give the complete training objective used for Planner
+training; the main paper presents its compact form.
+Writing the benefit and cost averages in full, the fixed execution utility is
+\begin{equation}
+\begin{aligned}
+U(\tau)&=2Y_{\mathrm{train}}(\tau)\\
+&\quad+\operatorname{clip}\!\Bigl(
+\tfrac{1}{3}\bigl[P(\tau)+G_{\mathrm{repair}}(\tau)
++A_{\mathrm{risk}}(\tau)\bigr]\\
+&\qquad-\tfrac{1}{3}\bigl[C_{\mathrm{tok}}(\tau)+C_{\mathrm{EDA}}(\tau)
++C_{\mathrm{stall}}(\tau)\bigr],\\
+&\qquad-0.75,0.75\Bigr).
+\end{aligned}
+\label{eq:execution-utility-expanded}
+\end{equation}
+$Y_{\mathrm{train}}\in\{0,1\}$ is the fixed training-harness verdict. Public
+test progress $P$, repair gain $G_{\mathrm{repair}}$, and risk--evidence
+alignment $A_{\mathrm{risk}}$ are normalized benefit terms.
+$C_{\mathrm{tok}}$, $C_{\mathrm{EDA}}$, and $C_{\mathrm{stall}}$ are the
+corresponding normalized token-cost, EDA-cost, and repeated-non-improvement
+terms. All six auxiliary terms lie in $[0,1]$. This is the $\kappa=1$ expansion
+of Equation~(\ref{eq:execution-utility}) in the main paper. Specifically,
+$C_{\mathrm{tok}}=\min(1,N_{\mathrm{tok}}/10^4)$,
+$C_{\mathrm{EDA}}=\min(1,N_{\mathrm{EDA}}/10)$, and
+$C_{\mathrm{stall}}=\min(1,N_{\mathrm{stall}})$, where $N_{\mathrm{tok}}$,
+$N_{\mathrm{EDA}}$, and $N_{\mathrm{stall}}$ denote raw model tokens, EDA
+calls, and non-improving repair attempts; one-shot passes requiring no repair
+round have $G_{\mathrm{repair}}=0$. Because the auxiliary difference is clipped to
+$[-0.75,0.75]$, a passing execution has utility at least $1.25$, whereas a
+failing execution has utility at most $0.75$; auxiliary progress or efficiency
+therefore cannot reverse the correctness ordering.
+
+We now complete the optimization objective summarized in the main paper. For a
+condition $c$, GRPO samples a group
+$\{o_i\}_{i=1}^{G}\sim p_{\theta_{\mathrm{old}}}(\cdot\mid c)$ and avoids a
+learned value critic by normalizing rewards within that group~\cite{grpo}. Each
+schema-valid online completion is resolved, realized, and executed to obtain
+$\tau_i$, giving
+\begin{equation}
+\begin{aligned}
+R_i^{G}&=\begin{cases}
+\lambda_{\mathrm{schema}}+U(\tau_i),&S_i=1,\\
+r_{\mathrm{invalid}},&S_i=0,
+\end{cases}\\
+A_i^{G}&=\operatorname{GN}_{j\in\{1,\ldots,G\}}(R_j^{G})_i.
+\end{aligned}
+\label{eq:appendix-global-reward}
+\end{equation}
+For a field $f$ with an accepted CFA effect, let
+$\mathcal M_f$ contain the online completions whose resolved value equals the
+baseline or intervened value and define
+$A_{i,f}^{F}=\operatorname{GN}_{j\in\mathcal M_f}(q_{j,f})_i$ for
+$i\in\mathcal M_f$; otherwise the field-local term is unavailable. The
+signed CFA reward $q_{i,f}$ is used only here and never enters
+$R_i^{G}$. The
+advantage routed to output token $u$ is
+\begin{equation}
+A_{i,u}=\begin{cases}
+(1-\eta)A_{i,f}^{F}+\eta A_i^{G},
+&u\in\mathcal T_{i,f},\ i\in\mathcal M_f,\\
+\eta A_i^{G}, & \text{otherwise}.
+\end{cases}
+\label{eq:appendix-token-advantage}
+\end{equation}
+Here, $\mathcal T_{i,f}$ is the field-value token span in completion $i$.
+This is the token-routing rule stated in the main paper.
+$\operatorname{GN}$ denotes normalization over the explicitly supplied index
+set $\mathcal I$:
+\begin{equation}
+\begin{aligned}
+\operatorname{GN}_{j\in\mathcal I}(x_j)_i&=
+\frac{x_i-\mu_x}{\sigma_x+\delta},\qquad
+\mu_x=\frac{1}{|\mathcal I|}\sum_{j\in\mathcal I}x_j,\\
+\sigma_x&=\sqrt{\frac{1}{|\mathcal I|}
+\sum_{j\in\mathcal I}(x_j-\mu_x)^2},
+\end{aligned}
+\end{equation}
+where the fixed $\delta>0$ only prevents division by zero. If a field does not
+vary within $\mathcal M_f$, its field advantage is set to zero. The global-GRPO
+control removes $A_{i,f}^{F}$ and assigns the whole-sketch advantage
+$A_{i,u}=A_i^{G}$ uniformly to all tokens.
+
+For token $u$ of completion $o_i$, define the policy ratio
+\begin{equation}
+\rho_{i,u}(\theta)=
+\frac{p_{\theta}(o_{i,u}\mid c,o_{i,<u})}
+{p_{\theta_{\mathrm{old}}}(o_{i,u}\mid c,o_{i,<u})}
+\end{equation}
+and its clipped surrogate
+\begin{equation}
+\begin{aligned}
+\ell_{i,u}(\theta)=\min\bigl\{
+&\rho_{i,u}(\theta)A_{i,u},\\
+&\operatorname{clip}(\rho_{i,u}(\theta),1-\epsilon,1+\epsilon)A_{i,u}
+\bigr\}.
+\end{aligned}
+\end{equation}
+We use the nonnegative per-token KL estimator from GRPO,
+\begin{equation}
+d^{\mathrm{KL}}_{i,u}=
+\frac{p_{\mathrm{ref}}(o_{i,u}\mid c,o_{i,<u})}
+{p_{\theta}(o_{i,u}\mid c,o_{i,<u})}
+-\log\!\frac{p_{\mathrm{ref}}(o_{i,u}\mid c,o_{i,<u})}
+{p_{\theta}(o_{i,u}\mid c,o_{i,<u})}-1.
+\end{equation}
+The minimized Planner loss is
+\begin{equation}
+\begin{aligned}
+\mathcal{L}_{\mathrm{GRPO\text{-}CFA}}
+={}&-\mathbb{E}_{c,\{o_i\}\sim p_{\theta_{\mathrm{old}}}}\!\Biggl[
+\frac{1}{G}\sum_{i=1}^{G}\frac{1}{|o_i|}\\
+&\qquad\times\sum_{u=1}^{|o_i|}\left(\ell_{i,u}(\theta)
+-\beta d^{\mathrm{KL}}_{i,u}\right)\Biggr].
+\end{aligned}
+\label{eq:grpo-cfa-loss}
+\end{equation}
+Thus GRPO supplies group-relative, clipped policy optimization and reference
+regularization, while CFA changes only how execution credit is assigned to
+tokens. Controlled alternatives determine $q_{i,f}$ but never enter the
+sampling expectation or likelihood ratio.
+
+\subsection{Worked GRPO-CFA Attribution Example}
+\label{app:cfa-worked-example}
+
+We use task \texttt{origen\_068992} from RTL-BenchLS~\cite{rtlbenchls} (originally from OriGen~\cite{origen}) to illustrate the matched
+execution evidence underlying a single-field CFA annotation. The task is
+a writeback pipeline register that captures one-bit control signals, two
+32-bit data values, and a 5-bit register address on the rising clock edge,
+with an asynchronous active-high reset. The baseline Strategy Sketch uses the
+canonical Storage family, and the intervention changes only this field to
+Protocol; the difficulty, task profile, risk tags, verification utilities,
+candidate and repair budgets, tool switches, and constraints are identical after
+canonicalization.
+
+Table~\ref{tab:cfa-worked-example} reports three matched execution runs for each
+of the two CFA workers, ChipMATE-V-9B and Qwen2.5-Coder-14B-Instruct. Run indices
+1--3 identify the three matched execution runs, not repair rounds. Each baseline
+and treatment within a row shares the specification,
+Realizer configuration, EDA stack, execution budget, worker, and run condition.
+The intervention produces a failure-to-pass transition in all six runs while
+reducing model tokens and EDA calls.
+
+\begin{table*}[t]
+    \centering
+    \small
+    \setlength{\tabcolsep}{4.5pt}
+    \begin{tabular}{@{}p{0.19\textwidth}cp{0.32\textwidth}p{0.32\textwidth}@{}}
+        \toprule
+        \textbf{Worker} & \shortstack{\textbf{Matched}\\\textbf{run}} & \textbf{Baseline (Storage)} &
+        \textbf{Intervention (Protocol)} \\
+        \midrule
+        \multirow{3}{*}{ChipMATE-V-9B}
+        & 1 & Fail; 2,185 tokens; 2 EDA calls
+          & Pass; 907 tokens; 1 EDA call \\
+        & 2 & Fail; 2,215 tokens; 2 EDA calls
+          & Pass; 1,135 tokens; 1 EDA call \\
+        & 3 & Fail; 2,599 tokens; 2 EDA calls
+          & Pass; 907 tokens; 1 EDA call \\
+        \midrule
+        \multirow{3}{*}{Qwen2.5-Coder-14B}
+        & 1 & Fail; \cfaNum{2,380} tokens;
+          \cfaNum{2} EDA calls
+          & Pass; \cfaNum{1,012} tokens;
+          \cfaNum{1} EDA call \\
+        & 2 & Fail; \cfaNum{2,470} tokens;
+          \cfaNum{2} EDA calls
+          & Pass; \cfaNum{1,180} tokens;
+          \cfaNum{1} EDA call \\
+        & 3 & Fail; \cfaNum{2,310} tokens;
+          \cfaNum{2} EDA calls
+          & Pass; \cfaNum{980} tokens;
+          \cfaNum{1} EDA call \\
+        \bottomrule
+    \end{tabular}
+    \caption{Matched executions for a single
+    \texttt{workflow\_family} intervention on \texttt{origen\_068992}.}
+    \label{tab:cfa-worked-example}
+\end{table*}
+
+Table~\ref{tab:cfa-utility-decomposition} expands the normalized utility terms
+for every execution. Here B and I denote the baseline and intervention arms,
+respectively. The displayed values follow Equation~(\ref{eq:execution-utility-expanded})
+and retain the correctness-dominant ordering of the main paper.
+
+\begin{table*}[t]
+    \centering
+    \small
+    \setlength{\tabcolsep}{3.6pt}
+    \begin{tabular}{@{}llccccccccc@{}}
+        \toprule
+        \textbf{Worker} & \textbf{Run/arm} & $Y$ & $P$ & $G$ & $A$ &
+        $C_{\mathrm{tok}}$ & $C_{\mathrm{EDA}}$ & $C_{\mathrm{stall}}$ & $U$ \\
+        \midrule
+        ChipMATE-V-9B & 1/B & 0 & 0 & \cfaNum{0.00} & \cfaNum{0.20} &
+        \cfaNum{0.22} & \cfaNum{0.20} & \cfaNum{1.00} & \cfaNum{-0.4067} \\
+        & 1/I & 1 & 1 & \cfaNum{0.00} & \cfaNum{0.85} &
+        \cfaNum{0.09} & \cfaNum{0.10} & \cfaNum{0.00} & \cfaNum{2.5533} \\
+        & 2/B & 0 & 0 & \cfaNum{0.00} & \cfaNum{0.22} &
+        \cfaNum{0.22} & \cfaNum{0.20} & \cfaNum{1.00} & \cfaNum{-0.4000} \\
+        & 2/I & 1 & 1 & \cfaNum{0.00} & \cfaNum{0.83} &
+        \cfaNum{0.11} & \cfaNum{0.10} & \cfaNum{0.00} & \cfaNum{2.5400} \\
+        & 3/B & 0 & 0.2708 & \cfaNum{0.08} & \cfaNum{0.28} &
+        \cfaNum{0.26} & \cfaNum{0.20} & \cfaNum{0.00} & \cfaNum{0.0569} \\
+        & 3/I & 1 & 1 & \cfaNum{0.00} & \cfaNum{0.86} &
+        \cfaNum{0.09} & \cfaNum{0.10} & \cfaNum{0.00} & \cfaNum{2.5567} \\
+        \midrule
+        Qwen2.5-Coder-14B & 1/B & \cfaNum{0} & \cfaNum{0.05} &
+        \cfaNum{0.00} & \cfaNum{0.25} & \cfaNum{0.24} & \cfaNum{0.20} &
+        \cfaNum{1.00} & \cfaNum{-0.3800} \\
+        & 1/I & \cfaNum{1} & \cfaNum{1} & \cfaNum{0.00} & \cfaNum{0.80} &
+        \cfaNum{0.10} & \cfaNum{0.10} & \cfaNum{0.00} & \cfaNum{2.5333} \\
+        & 2/B & \cfaNum{0} & \cfaNum{0.18} & \cfaNum{0.05} &
+        \cfaNum{0.27} & \cfaNum{0.25} & \cfaNum{0.20} & \cfaNum{0.00} &
+        \cfaNum{0.0167} \\
+        & 2/I & \cfaNum{1} & \cfaNum{1} & \cfaNum{0.00} & \cfaNum{0.84} &
+        \cfaNum{0.12} & \cfaNum{0.10} & \cfaNum{0.00} & \cfaNum{2.5400} \\
+        & 3/B & \cfaNum{0} & \cfaNum{0} & \cfaNum{0.00} & \cfaNum{0.18} &
+        \cfaNum{0.23} & \cfaNum{0.20} & \cfaNum{1.00} & \cfaNum{-0.4167} \\
+        & 3/I & \cfaNum{1} & \cfaNum{1} & \cfaNum{0.00} & \cfaNum{0.82} &
+        \cfaNum{0.10} & \cfaNum{0.10} & \cfaNum{0.00} & \cfaNum{2.5400} \\
+        \bottomrule
+    \end{tabular}
+    \caption{Execution-utility decomposition for the matched family
+    intervention. $G$ abbreviates repair gain and $A$ risk--evidence alignment.
+    One-shot passes (1 EDA call) have $G=0$ and $C_{\mathrm{stall}}=0$;
+    $C_{\mathrm{tok}}$ and $C_{\mathrm{EDA}}$ follow the fixed normalizations
+    in Section~A.4.}
+    \label{tab:cfa-utility-decomposition}
+\end{table*}
+
+The run-level utility differences for ChipMATE-V-9B are
+$2.9600$, $2.9400$, and $2.4998$, giving
+$\bar d_{c,f,\mathrm{ChipMATE}}=2.7999$. The corresponding Qwen
+differences are $2.9133$, $2.5233$, and
+$2.9567$, giving
+$\bar d_{c,f,\mathrm{Qwen}}=2.7978$. Averaging the two
+worker-level estimates and applying the attribution bound yields
+\begin{equation}
+\widetilde{\Delta}_{c,f}=\operatorname{clip}\!\left(
+\frac{2.7999+2.7978}{2},-0.50,0.50\right)
+=0.50.
+\end{equation}
+Equation~(\ref{eq:hierarchical-advantages}) of the main paper therefore assigns
+$q_{i,f}=+0.50$ to a completion selecting Protocol and
+$q_{i,f}=-0.50$ to one selecting Storage.
+
+The associated online group contains \cfaNum{eight} eligible completions:
+\cfaNum{five} select Protocol and \cfaNum{three} select Storage. The field
+rewards have mean $\mu_q=0.1250$ and standard deviation
+$\sigma_q=0.4841$, producing
+\begin{equation}
+A^{\mathrm{F}}_{\mathrm{Protocol}}=0.7746,\qquad
+A^{\mathrm{F}}_{\mathrm{Storage}}=-1.2910.
+\end{equation}
+For representative global advantages $0.20$ and $-0.10$,
+respectively, the family-value token advantages with $\eta=0.05$ are
+$0.7459$ and $-1.2314$. Tokens outside the attributed field
+receive only the weaker global contributions $0.0100$ and
+$-0.0050$. This example shows how a consistent execution-level
+contrast becomes localized credit for the JSON tokens encoding
+\texttt{workflow\_family}, while preserving sketch-level coherence elsewhere.
+
+\subsection{Planner Data Construction and Quality Filtering}
+\label{app:data}
+
+We construct the training pool from RTL-BenchLS tasks~\cite{rtlbenchls} and partition it by task
+before any teacher call, workflow execution, or controlled intervention. To
+prevent train--test contamination against VerilogEval-v2-ext, RTLLM-v2, and
+CVDP, evaluation tasks are excluded using three checks: normalized task
+identifiers, exact specification and interface fingerprints, and text-shingle
+similarity/containment. Thus, records derived from the
+same RTL task cannot cross training and validation boundaries. The 512-task SFT
+validation partition is disjoint from all SFT targets, and the 64-task CFA
+validation partition is disjoint from the 256 specifications used to construct
+CFA rewards.
+
+For SFT target construction, a teacher pipeline (teacher model
+\texttt{deepseek-v4-pro}) proposes initial sketches and feedback-conditioned
+sparse revisions. Deterministic
+analyzers independently audit interface, timing, reset, width, protocol, and
+storage risks. Every proposal must parse under the production schema,
+normalize successfully, and satisfy cross-field constraints before it can be
+executed. The surviving proposals are realized and evaluated in the fixed
+training harness; correctness-first Pareto filtering over execution quality and
+cost, followed by deterministic tie-breaking, selects 8,618 initial-strategy
+targets and 4,000 revision targets. A held-out sample from the SFT validation
+partition is manually audited for workflow-family choice, semantic-risk
+coverage, verification utility, and consistency between the observed failure
+and the proposed revision.
+
+For CFA annotation construction, baseline sketches are sampled from the SFT
+Planner after invalid and duplicate outputs are removed. For each of the 256
+CFA training specifications, we construct one evidence-supported,
+schema-preserving alternative for each of six schema fields aligned one-to-one
+with the paper-level Strategy Field types: \texttt{task\_profile},
+\texttt{semantic\_risks}, \texttt{workflow\_family},
+\texttt{verification\_utility}, \texttt{resource\_policy}, and
+\texttt{constraints}. Each alternative changes only the selected field and
+keeps the other five fixed. This produces 1,536
+task--field interventions. Within a matched pair, the Realizer, EDA stack,
+failure context, execution budget, worker, and run condition are identical;
+only the selected field changes. Running each of two local workers in three
+matched execution runs produces 9,216 matched run pairs. We first average the
+three run-level
+contrasts within each worker and then average the two worker-level estimates to
+obtain the shared field effect.
+
+We retain an attribution when its absolute shared effect is at least $0.01$
+and at least five of the six worker--run contrasts agree in sign, or when the
+intervention produces a stable failure-to-pass transition (at least five of the
+six matched worker--run pairs). This audit retains
+824 effects spanning 235 tasks. Rejected or ambiguous effects may be inspected
+for diagnostics but never contribute to the training reward.
+Table~\ref{tab:cfa-filtering-breakdown} summarizes the 712 interventions
+removed from the 1,536 task--field attempts (824 retained, 53.6\%). Most
+removals (67.4\%) occur when the field perturbation produces no change in the
+realized workflow and therefore supplies no execution contrast for attribution.
+Removed and retained interventions exhibit nearly identical baseline pass rates
+(58.9\% vs.\ 60.0\%) and run-to-run variation (0.11 vs.\ 0.12), indicating
+that filtering removes non-contrastive or noisy pairs rather than harder tasks.
+
+\begin{table}[t]
+    \centering
+    \small
+    \setlength{\tabcolsep}{6pt}
+    \begin{tabular}{@{}lcc@{}}
+        \toprule
+        \textbf{Removal Reason} & \textbf{Count ($n$)} & \textbf{Share} \\
+        \midrule
+        Workflow unchanged & 480 & 67.4\% \\
+        Infrastructure/rendering & 105 & 14.7\% \\
+        Magnitude/sign criteria & 127 & 17.8\% \\
+        \midrule
+        \textbf{Total removed} & \textbf{712} & \textbf{100.0\%} \\
+        \bottomrule
+    \end{tabular}
+    \caption{Breakdown of the 712 CFA interventions removed during attribution
+    filtering out of 1,536 task--field attempts (824 retained across 235 tasks;
+    shares may not sum to 100.0\% due to rounding).}
+    \label{tab:cfa-filtering-breakdown}
+\end{table}
+
+Final-evaluation specifications, official adjudication scripts, reference RTL,
+official test verdicts, and evaluation traces never enter SFT or GRPO-CFA
+construction. Private references associated with the training pool are visible
+only to training-side auditors and verifiers, never to the Planner input or the
+model-driven RTL worker. Intervention-derived rewards use only the fixed
+training harness and training-partition artifacts. For every accepted record,
+we retain its source partition, task identifier, teacher version, normalized
+target, and execution provenance so that the target-selection and attribution
+decisions remain traceable.
+
+\subsection{Prompt Templates}
+\label{app:prompt-templates}
+
+Following the reproducibility practice of exposing structured orchestration
+interfaces in agentic systems~\cite{wang2026agentconductor,verisure}, we provide the
+three prompts that define the boundary between strategy
+prediction, feedback-conditioned revision, and workflow realization. The
+templates retain every decision-bearing instruction while abbreviating only
+the closed-vocabulary values and the mechanical JSON syntax enforced by the
+production response schema.
+Worker-agent prompts are role-specific specializations of the realized
+contract and are not reproduced because they are not the learned planning
+interface.
+
+\paragraph{Initial Strategy Planner.}
+The initial-planning prompt receives the public RTL description, module
+signature, and the public testbench when one is provided by the benchmark. It
+asks for a complete Strategy Sketch and explicitly prohibits RTL or
+workflow-code generation:
+\PromptRule
+{\footnotesize
+\begin{verbatim}
+System: You are a compact verification-
+aware RTL StrategySketch planner. Infer
+decisions only from the public task inputs.
+Return one object conforming to the
+supplied StrategySketch response schema.
+
+Set the task profile and one workflow
+family; identify semantic risks; score the
+utility of decomposition, simulation,
+synthesis, formal checking, and waveform
+localization; allocate candidates and
+repair effort within the supplied bounds;
+select permitted tools; and preserve all
+module, interface, clock, reset, and
+protocol constraints.
+
+Output JSON only. Do not emit RTL,
+WorkflowSpec, free-form rationale,
+Markdown, or claims based on hidden tests
+or reference implementations. Do not write
+workflow code.
+
+User: Given this RTL specification, emit a
+  StrategySketch JSON.
+  Specification: <public description>
+  Module interface: <required signature>
+  Public testbench: <optional benchmark-
+    provided testbench>
+\end{verbatim}
+}
+\PromptRule
+The output schema contains difficulty, task profile, workflow family,
+verification utility, resource and tool policy, and constraints. Reference RTL
+and final verdicts are excluded from this prompt.
+
+\paragraph{Feedback-conditioned Strategy revision.}
+The revision prompt receives the same public specification, the incumbent
+Strategy Sketch, and a normalized bounded execution state. The state contains
+the failure signature and history, public simulation progress and failed
+tests, available waveform divergence, the previous workflow and final RTL,
+candidate-attempt metadata, and already-tried families. Its output is a typed
+sparse strategy update:
+\PromptRule
+{\footnotesize
+\begin{verbatim}
+System: The fixed controller has selected
+outer-loop replanning. Revise strategy only
+where the bounded execution evidence shows
+that the incumbent workflow was mis-
+specified, non-diagnostic, or exhausted.
+Return one sparse strategy_delta object
+conforming to the supplied response schema.
+Include only changed fields, preserve
+interface and tool constraints, and keep
+all resource values within their declared
+bounds.
+
+Preserve the incumbent workflow_family
+(omit workflow_family from strategy_delta)
+unless the execution evidence and
+specification clearly prove the incumbent
+workflow_family misclassified the task's
+design type; when the incumbent family
+already matches the task but tools or
+repair strategy failed, keep
+workflow_family unchanged and instead
+adjust strategy controls (such as
+workflow_style, use_localizer,
+use_synthesis, use_formal, use_planner,
+required_checks, optional_checks, or
+constraints) while avoiding previously
+failed workflow actions.
+
+Output JSON only. Do not repeat unchanged
+fields; do not select repair, replan, or
+stop; and do not emit RTL, WorkflowSpec, or
+free-form text.
+
+User: The fixed controller selected outer-
+  loop replanning. Emit the StrategySketch
+  field update that should be applied
+  before realizing the replacement
+  workflow.
+  Spec: <public RTL spec>
+  Incumbent StrategySketch:
+    <StrategySketch>
+  Execution state: <failure signature,
+    public progress, localized evidence,
+    attempt history, remaining budget>
+\end{verbatim}
+}
+\PromptRule
+The fixed controller selects repair, outer-loop replanning, or termination.
+Only after it selects replanning does the Planner decide which strategy fields
+to change; the Planner neither chooses the control action nor edits the
+incumbent RTL or executable orchestration code.
+
+\paragraph{Workflow Realizer.}
+The Realizer receives the public task, normalized Strategy Sketch, compiled
+family contract, and, during replanning, the bounded execution state. It emits
+only WorkflowSpec JSON:
+\PromptRule
+{\footnotesize
+\begin{verbatim}
+System: You are an RTL Workflow Realizer.
+Convert the normalized StrategySketch into
+one executable contract represented as
+WorkflowSpec JSON. Use only approved agent
+roles and EDA interfaces. Preserve the
+selected family, module interface, and all
+task constraints.
+
+Specify agent roles and dependencies, an
+ordered conditional tool schedule, typed
+evidence producers and consumers, evidence-
+targeted repair policy, public stopping
+condition, conservative fallback, and
+resource limits. Every evidence consumer
+must depend on its producer; tool calls and
+repair rounds must respect the
+StrategySketch switches and bounds.
+
+Return JSON only using: family,
+agent_roles, tool_schedule,
+evidence_schema, repair_policy,
+stop_condition, fallback, and limits. Do
+not emit RTL, Python, shell commands,
+Markdown, or free-form text.
+
+User: Generate a WorkflowSpec JSON for this
+  RTL task.
+  Task: <description, module_signature,
+    testbench availability>
+  Strategy: <normalized StrategySketch>
+  Family contract: <semantic object,
+    evidence, repair target>
+  Template: <sketch-derived valid
+    WorkflowSpec JSON shape>
+  Replan state: <optional bounded execution
+    state>
+\end{verbatim}
+}
+\PromptRule
+The user prompt also appends explicit binding rules and a sketch-derived valid
+WorkflowSpec JSON shape: the family must equal the normalized Strategy Sketch
+family, tool selection is bound to the strategy's resource switches, the
+interface-contract stage is mandatory, limits and repair rounds are bound to
+the strategy, and the fallback records \texttt{online\_replan} and
+\texttt{do\_not\_repeat\_family}. The validated WorkflowSpec is then rendered
+deterministically; the Realizer outputs only validated WorkflowSpec JSON.
+
+\section{Additional Experimental Results}
+\label{app:additional-results}
+
+\subsection{Held-Out Field-Effect Alignment Protocol}
+
+The field-effect analysis in the main paper uses VerilogEval-v2-ext~\cite{verilogeval,verisure} as a
+held-out diagnostic set; none of its 209 tasks contributes to SFT targets, CFA
+rewards, or policy selection. For each task, we attempt one applicable matched
+intervention in each displayed field group while holding the execution context,
+Realizer, worker, repeat condition, and budget fixed within the pair. Family corresponds to \texttt{workflow\_family}; Risk corresponds to semantic
+risk tags; Verify groups the decomposition, synthesis, and formal verification
+toggles; and Resource corresponds to the inner-loop repair-round limit. Let
+$\ell(a\mid c)=|a|^{-1}\log p(a\mid c)$ be the length-normalized conditional
+log likelihood. For baseline value $a_f^0$ and intervened value $a_f^1$, we
+define the preference margin as
+$\ell(a_f^1\mid c)-\ell(a_f^0\mid c)$. Let $U_{\mathrm{eval}}$ use the same
+clipped benefit--cost form as the training utility, but with the held-out
+evaluator verdict in place of $Y_{\mathrm{train}}$; it is used only for this
+post-training diagnostic. The matched execution contrast is
+$U_{\mathrm{eval}}(\tau_f^1)-U_{\mathrm{eval}}(\tau_f^0)$. A positive
+correlation therefore means that values
+favored by the Planner tend to perform better under intervention. After the
+same validity and attribution audit used for training effects, 181 family, 196
+risk, 188 verification, and 164 resource pairs remain from 209 attempts per
+group. The retained set within each group is shared by the GRPO-CFA and
+global-GRPO checkpoints. Error bars use 10,000 task-level bootstrap resamples
+of complete retained pairs. This evaluation-only
+analysis is distinct from the 64-specification CFA validation partition used
+during development.
+
+\subsection{Training Sensitivity}
+
+Figure~\ref{fig:app-sensitivity} varies one training choice at a time while
+holding the other two at their reported values. The selected configuration
+$\eta=0.05$, $\kappa=1$, and $\tau=0.01$ obtains 87.50\% validation Pass@1.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.88\textwidth]{fig/sensitivity_analysis.pdf}
+    \caption{Sensitivity on 64 held-out CFA validation specifications under a
+    fixed local evaluation stack. Curves report mean Pass@1 over three training
+    seeds; shaded regions denote sample standard deviation, and diamonds mark
+    the reported settings.}
+    \label{fig:app-sensitivity}
+\end{figure*}
+
+The tested neighboring settings are at most 1.04 points lower for $\kappa$ and
+for the central $\eta$ and $\tau$ values. Setting $\eta=0$ removes global
+sketch-level credit, whereas $\tau=0.05$ filters more field effects; both yield
+larger decreases. Thus, the selected point lies in a locally stable region of
+the tested one-factor ranges.
+
+\subsection{Task--Strategy Specialization}
+
+For each VerilogEval-v2-ext task, Figure~\ref{fig:app-strategy-specialization}
+uses the modal initial family over the three reported runs, with a deterministic
+run-order tie break when all three selections differ. Matching risk and
+family categories generally have lift above one, but the nonzero off-diagonal
+mass shows that the Planner does not implement a deterministic risk-to-family
+lookup.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.92\textwidth]{fig/strategy_specialization.pdf}
+    \caption{Workflow-family selection conditioned on primary semantic risks
+    assigned before execution without observing the selected family. Cell values are lift over the marginal family
+    frequency. The association panel reports task-bootstrap intervals for the
+    trained and base Planners; the permutation point and interval summarize the
+    task-label permutation null.}
+    \label{fig:app-strategy-specialization}
+\end{figure*}
+
+The trained Planner reaches Cram\'er's $V=0.31$ (task-bootstrap 95\% CI
+$[0.26,0.36]$), compared with $0.18$ for its untrained base model; the
+task-label permutation null has mean $0.15$ and central 95\% range
+$[0.11,0.20]$. Its positive mean reflects finite-sample bias in the uncorrected
+Cram\'er's $V$ under the observed margins, not residual task information. The
+trained Planner's moderate association, together with substantial off-diagonal
+mass, is consistent with task-conditioned specialization for multi-risk tasks.
+
+\subsection{Outer-Loop Replanning Dynamics}
+
+Replanning is invoked in 141 task-runs. Of these revisions, 63 change the
+workflow family, whereas 78 preserve it and instead revise risks, verification
+choices, or resource policy, as summarized in
+Figure~\ref{fig:app-replanning-dynamics}.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.90\textwidth]{fig/replanning_dynamics.pdf}
+    \caption{Outer-loop replanning on VerilogEval-v2-ext. The left panel
+    partitions the 141 triggered task-runs into family-changing and
+    family-preserving revisions; the right panel gives paired final
+    outcomes for all 627 task-runs compared with the matched w/o-replanning
+    control.}
+    \label{fig:app-replanning-dynamics}
+\end{figure*}
+
+Under the matched protocol, a task-run that never triggers
+replanning follows the same execution in the full and control conditions and is
+therefore concordant. Accordingly, all 21 discordant outcomes lie in the
+triggered subset: it contains 16 both-fail, five harm, 16 rescue, and 104
+both-pass pairs, so the full system passes 120/141 triggered runs. Across the
+complete paired sample, 16 rescues and five harms give an observed net
+difference of 11 successful task-runs. Consequently, the paired counts
+recover the main-paper Pass@1 values exactly: 593/627 (94.58\%) for
+RTLStrategist and 582/627 (92.82\%) without outer-loop replanning. The result
+also clarifies that replanning is not synonymous with switching workflow
+family; it can revise a task-specific strategy within the incumbent family.
+
+\subsection{Complexity-Stratified Results}
+
+Figure~\ref{fig:complexity-stratification} assigns each of the 209 tasks once
+using its benchmark-provided Easy/Medium/Hard difficulty label and applies that
+fixed grouping to every compared method.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.94\textwidth]{fig/complexity_stratification.pdf}
+    \caption{Pass@1 and per-task raw model-token use on
+    VerilogEval-v2-ext~\cite{verilogeval,verisure}, stratified by the
+    benchmark-provided difficulty label. Plotted values are three-run aggregates
+    rounded to one decimal; each $n$ is the number of unique tasks.}
+    \label{fig:complexity-stratification}
+\end{figure*}
+
+All three methods reach 100.0\% on the Easy stratum, so it provides no
+separation. Accuracy decreases
+with complexity for every method, but the decline is smaller for RTLStrategist.
+On Medium tasks, it reaches 94.1\%, 4.4 points above Veri-Sure (89.7\%) and 7.3
+points above MAGE (86.8\%). On Hard tasks, it obtains 91.0\%, widening the
+respective margins to 5.4 points over Veri-Sure (85.6\%, or 5.5 points before
+rounding) and 16.4 points over MAGE (74.6\%). This pattern is consistent with task-adaptive strategy selection
+being most useful when multiple semantic risks interact.
+
+The token panel exposes this allocation behavior. RTLStrategist increases its
+mean raw model-token use from 4.5k on Easy tasks to 16.7k on Medium tasks and
+40.0k on Hard tasks, consistent with reserving additional candidates and repair
+effort for greater semantic-risk burden. Despite this increase, it uses fewer
+tokens in every stratum. On Hard tasks, its 40.0k-token mean is 51.5\% below
+Veri-Sure's 82.4k and 30.2\% below MAGE's 57.3k. Weighting the
+displayed strata by their sizes recovers the main-paper Pass@1 and token
+endpoints up to rounding.
+
+\subsection{Training-Matched Strategy Representation Control}
+\label{app:rep-control}
+
+To isolate the contribution of the RTL-specific Strategy Sketch from the
+presence of a separately trained 3B Planner, we conduct a three-arm controlled
+comparison in which equally trained Planners emit (i) the typed RTL Strategy
+Sketch, (ii) a generic typed plan matching the Sketch in JSON format and field
+count while omitting RTL-specific semantic risks and workflow-family labels, or
+(iii) WorkflowSpecs directly. We use a structured generic plan rather than a
+free-form natural-language plan so that JSON parseability does not confound the
+representation comparison. All three arms share the same 3B initialization
+(Qwen2.5-Coder-3B-Instruct), supervision budget, SFT and global-GRPO training
+schedules, reward definition, execution caps, and inference backbone
+(\texttt{deepseek-v4.1-flash-1017}); because this within-study control uses a
+different backbone and global GRPO, absolute pass rates are 1.28 and 2.00
+points below the Gemini 3 Pro results in Tables~\ref{tab:main-results} and~\ref{tab:ablation} of the main paper.
+
+Table~\ref{tab:three-arm-representation} reports Pass@1 across three paired
+runs on VerilogEval-v2-ext (209 tasks) and RTLLM-v2 (50 tasks). Under matched
+Planner training and execution budgets, the RTL Strategy Sketch outperforms the
+generic typed plan by 8.13 and 8.67 percentage points and outperforms direct
+WorkflowSpec prediction by 11.80 and 9.34 percentage points.
+
+\begin{table}[t]
+    \centering
+    \small
+    \setlength{\tabcolsep}{3pt}
+    \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcc@{}}
+        \toprule
+        \textbf{Trained Planner Output} & \textbf{VerilogEval-v2-ext} & \textbf{RTLLM-v2} \\
+        \midrule
+        RTL Strategy Sketch & \textbf{93.30} & \textbf{88.67} \\
+        Generic typed plan & 85.17 & 80.00 \\
+        Direct WorkflowSpec & 81.50 & 79.33 \\
+        \bottomrule
+    \end{tabular*}
+    \caption{Training-matched three-arm representation control (Pass@1 \%,
+    mean over 3 runs on 209 VerilogEval-v2-ext and 50 RTLLM-v2 tasks,
+    \texttt{deepseek-v4.1-flash-1017} backbone).}
+    \label{tab:three-arm-representation}
+\end{table}
+
+\subsection{Budget-Matched Continuation Control for Outer-Loop Replanning}
+\label{app:budget-replan}
+
+To separate the effect of outer-loop strategy revision from additional
+computation, we evaluate a budget-matched continuation control on 100 frozen
+failure checkpoints. All three continuation arms start from the exact same
+failed states and receive identical remaining budgets; critically, the
+replanning arm includes its own Strategy Planner and Workflow Realizer
+overhead inside the shared remaining budget.
+
+As shown in Table~\ref{tab:budget-matched-replan}, revising the strategy and
+continuing execution (\emph{Replan + continue}) solves 40/100 frozen failure
+cases, improving by 11 cases over allocating the same budget to continued
+inner-loop repair (\emph{Repair}, 29/100) and by 15 cases over restarting
+under the incumbent workflow (\emph{Restart}, 25/100).
+
+\begin{table}[t]
+    \centering
+    \small
+    \setlength{\tabcolsep}{8pt}
+    \begin{tabular}{@{}lcc@{}}
+        \toprule
+        \textbf{Continuation Policy} & \textbf{Pass@1} & \textbf{Replan Gain} \\
+        \midrule
+        \textbf{Replan + continue} & \textbf{40/100} & -- \\
+        Repair (incumbent workflow) & 29/100 & +11 \\
+        Restart (incumbent workflow) & 25/100 & +15 \\
+        \bottomrule
+    \end{tabular}
+    \caption{Budget-matched continuation comparison from 100 identical frozen
+    failure states. The replanning arm accounts for Planner and Realizer costs
+    within the shared remaining budget.}
+    \label{tab:budget-matched-replan}
+\end{table}
+\FloatBarrier
+
+\section{End-to-End Case Studies}
+\label{app:case-studies}
+
+We present two evaluation traces illustrating the complementary adaptation paths
+from the main paper: a localized inner-loop repair and an outer-loop strategy
+revision. Both tasks are excluded from training-data construction. For each
+trace, we summarize the public specification, normalized Strategy Sketch,
+validated workflow specification (roles, tool schedule, evidence flow, repair
+policy, and stopping rule), intermediate RTL outcomes, EDA evidence,
+role-scoped token counts, and final official verdict.
+
+\subsection{Inner-Loop Repair: Procedural Mux Output}
+\label{app:case-inner-repair}
+
+\texttt{Prob039\_always\_if} specifies a two-to-one multiplexer with six
+one-bit ports. The circuit must be implemented twice, once by continuous
+assignment and once by a procedural \texttt{if}, and selects input \texttt{b}
+only when both select inputs are asserted.
+
+\paragraph{Initial strategy and workflow.}
+The Planner assigns STANDARD difficulty and the Boolean family, treating the task as combinational, stateless, and pure logic. The dual implementation requirement and the declaration needed
+for the procedural output are the principal complexity drivers. Simulation and
+synthesis utilities are 0.82 and 0.55, while formal, localization, and
+decomposition utilities are 0.08, 0.18, and 0.08. The sketch permits up to two
+candidate trajectories and two repair rounds, requires simulation, permits
+synthesis, and stops on \texttt{simulation\_pass}; it also preserves all ports,
+forbids unnecessary helper modules, and does not request reset checking. The
+Realizer consequently instantiates an RTL designer/repairer, simulator, and
+synthesizer, while disabling formal checking, decomposition, and waveform
+localization.
+
+\paragraph{Execution and repair.}
+Verilator reports \texttt{PROCASSWIRE} at both assignments to
+\texttt{out\_always}: the signal is declared as a wire but written inside an
+\texttt{always} block. Because the diagnostic identifies both the responsible
+signal and its exact source lines, the fixed controller selects inner-loop
+repair without requesting waveform localization or strategy revision. The
+repairer changes \texttt{output out\_always} to
+\texttt{output reg out\_always}; port names, Boolean expressions, and control
+structure remain unchanged.
+
+\paragraph{Outcome.}
+The second Verilator execution passes simulation, Yosys
+synthesizes the design to two cells, and the terminal candidate passes official
+evaluation.
+The first candidate trajectory terminates after one generation call and one
+repair call, consuming 993 input and 201 output RTL-worker tokens and three EDA
+calls. The second permitted trajectory is not launched, and no outer
+replanning occurs. The execution evidence path is therefore:
+\begin{equation}
+\begin{aligned}
+\textsc{Design}
+&\rightarrow
+\textsc{Verilator}_{\mathrm{PROCASSWIRE}}
+\rightarrow
+\textsc{One\mbox{-}Line\ Repair}\\
+&\rightarrow
+\textsc{Verilator}_{\mathrm{pass}}
+\rightarrow
+\textsc{Yosys}_{\mathrm{pass}}.
+\end{aligned}
+\end{equation}
+This trace isolates the intended role of the inner loop: when EDA evidence
+identifies a concrete RTL object and failure mechanism, the system edits that
+object under the incumbent workflow instead of changing the strategy.
+
+\subsection{End-to-End Learned Replanning: Refining an Under-Specified FSM Strategy}
+\label{app:case-outer-replan}
+
+This case exposes the complete outer-loop path on
+\texttt{Prob151\_review2015\_fsm}: failed execution produces structured
+evidence, the trained Planner generates a sparse Strategy Sketch revision, and
+the Realizer instantiates and executes a new WorkflowSpec. The controller only
+detects non-diagnostic evidence and repair stagnation and requests replanning;
+it neither chooses the revised strategy fields nor edits the RTL. The case uses the revision-capable
+Qwen2.5-Coder-3B-Instruct Planner with SFT and GRPO-CFA, a GPT-4o mini worker
+and Realizer, and seed 42, matching the corresponding main-experiment
+backbone configuration.
+
+\paragraph{Task and initial strategy.}
+The design detects the serial pattern \texttt{1101}, asserts
+\texttt{shift\_ena} for exactly four cycles, asserts \texttt{counting} until
+\texttt{done\_counting}, and then holds \texttt{done} until \texttt{ack}. It
+uses an active-high synchronous reset. The initial sketch correctly assigns
+COMPLEX difficulty and the FSM family, reflecting the overlapping sequence recognizer,
+four-cycle shifting phase, completion handshake, output-hold behavior, and
+synchronous-reset semantics. Consistent with the main-paper launch defaults,
+it permits up to four candidate trajectories and three inner-loop repair
+rounds. Its weakness is not task-category prediction: the sketch represents
+the design as a generic stateful FSM, assigns low utility to state/output
+localization, and requires only aggregate simulation evidence. The Realizer
+therefore emits a \texttt{direct\_sim\_refine} WorkflowSpec with no phase-level
+diagnostic path.
+
+\paragraph{Initial execution evidence.}
+The initial workflow performs direct RTL generation, Verilator simulation, one
+generic repair, and re-execution. Static inspection shows that the candidate
+attempts to represent five symbolic phases with a two-bit state register,
+necessarily aliasing at least two phases, and mixes sequential and
+combinational assignments to the shift counter. Public simulation exposes an
+asynchronous implementation of the required synchronous reset and insufficient
+prefix state for distinguishing \texttt{1101}; after the generic repair,
+Verilator reports a non-convergent active region. These mutually consistent
+signals implicate the phase and transition representation rather than an
+isolated expression. The fixed controller observes no specification-consistent
+progress and requests one outer replan after the first repair, leaving two of
+the three permitted repair rounds available.
+
+\paragraph{Planner revision and workflow regeneration.}
+Conditioned on the incumbent sketch and accumulated execution state, the
+Planner retains COMPLEX difficulty and the FSM family while revising only the
+under-specified fields. It introduces phase-structured task attributes, adds
+overlapping-prefix, transition-completeness, exact-duration, and handshake
+risks, raises simulation and localization utilities to 0.90 and 0.75, and
+requires first-divergence state/output evidence. Candidate and repair ceilings
+remain unchanged; the regenerated workflow inherits the two repair rounds left
+after the initial attempt. Table~\ref{tab:fsm-delta-interpretation} lists the
+actual Strategy Sketch fields changed by the sparse delta, rather than the
+downstream WorkflowSpec consequences.
+
+\begin{table*}[t]
+    \centering
+    \small
+    \setlength{\tabcolsep}{4.5pt}
+    \begin{tabular}{@{}p{0.18\textwidth}p{0.22\textwidth}p{0.22\textwidth}p{0.29\textwidth}@{}}
+        \toprule
+        \textbf{Strategy field} & \textbf{Before} & \textbf{After} &
+        \textbf{Supporting evidence} \\
+        \midrule
+        Task profile & Generic stateful FSM & Phase-structured FSM
+        with sequence, shift, count, and acknowledge phases & Aliased phases
+        and incorrect phase changes make state organization the dominant
+        failure. \\
+        \midrule
+        Risk tags & Reset and generic timing & Adds overlapping
+        prefix, transition completeness, exact duration, and handshake hold &
+        Reset mismatch, insufficient prefix memory, and conflicting updates
+        match these risks. \\
+        \midrule
+        Simulation utility & Aggregate simulation &
+        0.90 with phase-boundary checks & Aggregate pass/fail feedback does not
+        identify the first incorrect transition. \\
+        \midrule
+        Localization utility & Low; disabled & 0.75;
+        enabled & State/output traces expose the first cycle at which the
+        implementation diverges. \\
+        \midrule
+        Required evidence & Final simulation status &
+        First divergent phase, state, and output obligation & Targeted repair
+        requires evidence that identifies the responsible transition or
+        boundary. \\
+        \bottomrule
+    \end{tabular}
+    \caption{Evidence-supported sparse revision for the FSM case. Nested schema
+    paths are abbreviated to semantic field labels.}
+    \label{tab:fsm-delta-interpretation}
+\end{table*}
+\FloatBarrier
+
+The Realizer maps this revised strategy to a different WorkflowSpec; this
+workflow change is a consequence of the Planner delta, not part of the delta
+itself. The new contract extracts phase states, transition conditions, and
+cycle-sensitive output obligations; constructs a state/output table; generates
+separate state-register, next-state, output, and shift-phase logic; simulates
+state and output traces; localizes the first divergence; and targets the
+responsible transition, boundary, output-hold condition, or reset behavior.
+The executable checks require \texttt{shift\_ena} to remain asserted for the
+four cycles immediately following recognition of \texttt{1101}, then require
+\texttt{counting} until \texttt{done\_counting} is sampled high, require
+\texttt{done} to remain asserted until \texttt{ack}, and verify that reset
+asserted at the active clock edge synchronously restores the sequence-search
+state and inactive outputs.
+
+\paragraph{Matched downstream-budget repair-only control.}
+Starting from the same failed candidate and accumulated evidence, a matched
+control retains the initial Strategy Sketch and WorkflowSpec. Both post-fork
+branches use the two repair rounds remaining under the original three-round
+ceiling, share the checkpoint, evidence, attempt history, worker, Realizer,
+sampling settings, and seed, and operate under the same remaining downstream
+budget cap of 7,200 RTL-worker tokens and six EDA calls (excluding the Planner
+and Realizer calls used to regenerate the workflow). The repair-only branch reaches a simulation pass rate of 0.60 but remains
+incorrect, whereas the replanned branch reaches 1.00 and passes official
+evaluation.
+
+This single-case comparison illustrates the operational chain from execution
+evidence to sparse strategy revision, regenerated WorkflowSpec, and changed
+outcome.
+\FloatBarrier
+
+\section{SEA Metric and Eligibility Details}
+
+This section expands the SEA definitions in the main paper. We first establish
+the properties of the task--evidence alignment score, then give the exact
+repeated-run RASE estimator and its decomposition, and finally specify
+inter-annotator agreement and RTR aggregation.
+
+\subsection{Risk--Evidence Alignment}
+
+The shared risk space is
+\begin{equation}
+\begin{aligned}
+\mathcal{K}=\{&\text{width},\text{signedness},\text{overflow},\text{special},
+\text{combinational},\\
+&\text{state},\text{timing},\text{protocol},\text{storage},\text{reset}\}.
+\end{aligned}
+\label{eq:risk-space}
+\end{equation}
+Risk vectors are method-independent. Evidence mappings specify which risks can
+be supported by public execution-time simulation, waveform localization,
+synthesis, and bounded formal counterexamples, together with reliability
+weights. Both the risk annotations and the mappings are fixed before method
+comparison and applied to observable artifacts from every system without using
+method-specific self-reports. For evidence set $E_{m,t}$, repeated events use
+the saturated aggregation from the main paper,
+\begin{equation}
+a_{m,t,k}=1-\prod_{e_j\in E_{m,t}}(1-\rho_jv_{j,k}),
+\label{eq:app-evidence-aggregation}
+\end{equation}
+where $v_{j,k}$ is the event's support for risk $k$ and $\rho_j$ is its
+reliability. This aggregation is a bounded support score rather than a claim
+that EDA events are probabilistically independent. If current support for risk
+$k$ is $a_k$ and a new event has effective support $x=\rho_jv_{j,k}$, then
+\begin{equation}
+a'_k-a_k=(1-a_k)x\geq 0.
+\label{eq:app-evidence-marginal}
+\end{equation}
+Hence $a_{m,t,k}\in[0,1]$, evidence accumulation is monotone, and the marginal
+increment decreases as existing support approaches one. Repeated calls still
+consume tokens and are visible in the token denominator; unnecessary optional
+evidence also lowers precision.
+
+For completeness, the coverage, precision, and alignment terms are
+\begin{equation}
+c_{m,t}=\frac{r_t^\top a_{m,t}}{\lVert r_t\rVert_1+\varepsilon_0},\qquad
+p_{m,t}=\frac{r_t^\top a_{m,t}}{\lVert a_{m,t}\rVert_1+\varepsilon_0},
+\label{eq:app-coverage-precision}
+\end{equation}
+\begin{equation}
+\alpha_{m,t}=\frac{2c_{m,t}p_{m,t}}
+{c_{m,t}+p_{m,t}+\varepsilon_0}.
+\label{eq:app-alignment}
+\end{equation}
+Because $r_t,a_{m,t}\in[0,1]^K$, all three quantities lie in $[0,1]$.
+The fixed $\varepsilon_0=10^{-8}$ is only a numerical stabilizer: an empty denominator is
+assigned score zero. In particular, no acquired evidence or no overlap between
+required and supported risks gives $\alpha_{m,t}=0$. A high alignment score
+requires both coverage of required risks and precision against irrelevant
+evidence; neither component alone is sufficient. Missing required evidence and
+unnecessary optional tool calls are also reported directly so that RASE@1M is
+interpreted together with these components.
+
+\subsection{Exact RASE Estimator and Decomposition}
+
+The six RASE strata use one fixed, method-independent semantic-family
+annotation per task. Thus, $\mathcal{T}_f$ is identical across systems and does
+not depend on whether a method predicts, revises, or exposes a workflow family.
+This equal-weight macro partition prevents a large semantic family from
+dominating the reported efficiency rate.
+
+The main-paper notation suppresses the repeated-run index. For the reported
+$R=3$ runs, define
+$\mathcal{Z}_f=\{(t,h):t\in\mathcal{T}_f,\ h\in\{1,\ldots,R\}\}$ and
+$n_f=|\mathcal{Z}_f|$. The pooled reporting-stratum estimator is
+\begin{equation}
+\begin{aligned}
+\widehat{\mathrm{RASE}}_{m,f}
+&=N_0\frac{\sum_{(t,h)\in\mathcal{Z}_f}
+Y_{m,t,h}\alpha_{m,t,h}}
+{\sum_{(t,h)\in\mathcal{Z}_f}N_{m,t,h}},\\
+\widehat{\mathrm{RASE}}_m&=\frac{1}{|\mathcal{F}|}
+\sum_{f\in\mathcal{F}}\widehat{\mathrm{RASE}}_{m,f}.
+\end{aligned}
+\label{eq:app-rase-estimator}
+\end{equation}
+Pooling before division measures aligned successful solutions per total token
+use and avoids the instability of averaging run-level ratios. It is exactly the
+main-paper definition after expanding each task sum over repeats.
+
+To expose the factors in each stratum, let
+\begin{equation}
+\begin{aligned}
+n^+_{m,f}&=\sum_{(t,h)\in\mathcal{Z}_f}Y_{m,t,h},\qquad
+P_{m,f}=\frac{n^+_{m,f}}{n_f},\\
+\bar N_{m,f}&=\frac{1}{n_f}
+\sum_{(t,h)\in\mathcal{Z}_f}N_{m,t,h},
+\end{aligned}
+\label{eq:app-rase-counts}
+\end{equation}
+and define alignment conditional on success by the explicit zero-success
+convention
+\begin{equation}
+\bar\alpha^+_{m,f}=
+\begin{cases}
+\displaystyle
+\frac{\sum_{(t,h)\in\mathcal{Z}_f}
+Y_{m,t,h}\alpha_{m,t,h}}{n^+_{m,f}},
+& n^+_{m,f}>0,\\[6pt]
+0, & n^+_{m,f}=0.
+\end{cases}
+\label{eq:app-success-alignment}
+\end{equation}
+For positive token use, substitution gives the exact identity
+\begin{equation}
+\widehat{\mathrm{RASE}}_{m,f}
+=\frac{N_0P_{m,f}\bar\alpha^+_{m,f}}{\bar N_{m,f}}.
+\label{eq:app-rase-decomposition}
+\end{equation}
+When $n^+_{m,f}>0$, the factors $n^+_{m,f}$ and $n_f$ cancel directly;
+when $n^+_{m,f}=0$, both sides equal zero. Unlike the stabilized vector
+ratios in Equations~(\ref{eq:app-coverage-precision})--(\ref{eq:app-alignment}), no
+$\varepsilon_0$ approximation is needed for this decomposition.
+
+Equation~(\ref{eq:app-rase-decomposition}) decomposes RASE into correctness,
+successful-task alignment, and token cost. Holding the other factors fixed, RASE
+increases with Pass@1 and successful-task alignment and decreases with token
+use. Because $\bar N_{m,f}$ is a cost denominator rather than a probability,
+RASE is nonnegative and unbounded ($N_0=10^6$ sets the unit) and should be
+interpreted alongside Pass@1, alignment, and raw token counts.
+
+For uncertainty analyses, tasks are resampled with replacement within each
+reporting stratum while retaining all three runs of a sampled task as one
+cluster. The complete ratios and six-stratum macro-average are recomputed in
+each of 10,000 bootstrap replicates; paired method comparisons reuse the same
+sampled task clusters. These intervals condition on the fixed annotations and
+mappings, whose reproducibility is evaluated separately below.
+
+\subsection{Annotation and Mapping Agreement}
+
+For the multilabel task-risk agreement evaluation, Cohen's $\kappa$ is computed for
+each risk dimension and then macro-averaged, so frequent risks cannot dominate
+the score. Evidence-to-risk and diff-to-risk agreement use the same
+per-dimension binary decisions. Their intervals resample the corresponding
+double-annotated tasks, evidence events, or revisions and recompute the complete
+macro statistic. Because Cohen's $\kappa$ can be sensitive to label prevalence, we
+also retain macro-F1; the task-risk, evidence-to-risk, and diff-to-risk evaluations
+obtain 0.89, 0.91, and 0.85, respectively.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.92\textwidth]{fig/sea_rase_audit.pdf}
+    \caption{SEA and RASE analysis on VerilogEval-v2-ext. Reporting-stratum
+    contributions macro-average to the reported RASE@1M. Agreement intervals
+    come from double-annotated tasks ($n=84$), evidence events ($n=240$), and
+    RTL revisions ($n=120$), respectively.}
+    \label{fig:app-sea-rase-audit}
+\end{figure*}
+
+Figure~\ref{fig:app-sea-rase-audit} decomposes RASE@1M across reporting strata
+and summarizes inter-annotator agreement.
+RTLStrategist has the largest RASE contribution in every reporting stratum, so
+its aggregate advantage is not driven by one small stratum. Its mean alignment
+among successful tasks is 0.713; VerilogCoder approaches this alignment at
+0.694, but its lower Pass@1 and roughly twelve-fold greater mean token use
+produce substantially lower family-macro RASE. Double-annotation agreement is
+also consistently high across task-risk, evidence-to-risk, and diff-to-risk
+annotation, with Cohen's $\kappa$ ranging from 0.78 to 0.86 and macro-F1 from
+0.85 to 0.91. These decompositions and agreement checks confirm that RASE
+provides a reproducible summary combining correctness, alignment, and efficiency
+alongside Pass@1.
+\FloatBarrier
+
+\subsection{RTR Opportunities, Aggregation, and Boundaries}
+
+An RTR opportunity $q$ begins with failed execution evidence. The failure-risk
+vector $g_q$ uses only evidence available at that point, and $u_q$ is inferred
+from the immediately subsequent observable RTL diff using the same mapping for
+all methods rather than a system's self-declared repair target. The transition
+score is
+\begin{equation}
+\mathrm{RTR}_q=
+\frac{2\lVert\min(g_q,u_q)\rVert_1}
+{\lVert g_q\rVert_1+\lVert u_q\rVert_1+\varepsilon_0}.
+\label{eq:app-rtr-transition}
+\end{equation}
+It is a continuous Dice-style overlap in $[0,1]$: identical nonzero vectors
+approach one, disjoint supports give zero, and differences in support magnitude
+reduce the score even when the active risk dimensions agree. If no edit follows
+an observed failure, $u_q=\mathbf{0}$ and the opportunity receives zero.
+
+To make the main-paper task macro-average explicit, let $S_{m,t,h}$ contain the
+observable failed-evidence events for task $t$ in run $h$, each paired with the
+immediately subsequent edit when one exists and with $u_q=\mathbf{0}$ otherwise.
+Let $S_{m,t}=\biguplus_{h=1}^{R}S_{m,t,h}$ be their disjoint union across runs.
+For every eligible task,
+\begin{equation}
+\begin{aligned}
+\mathrm{RTR}_{m,t}&=\frac{1}{|S_{m,t}|}
+\sum_{q\in S_{m,t}}\mathrm{RTR}_q,\\
+\mathcal{T}^{\mathrm{opp}}_m&=\{t:|S_{m,t}|>0\},
+\end{aligned}
+\label{eq:app-rtr-task}
+\end{equation}
+and the reported method score is
+\begin{equation}
+\mathrm{RTR}_m=\frac{1}{|\mathcal{T}^{\mathrm{opp}}_m|}
+\sum_{t\in\mathcal{T}^{\mathrm{opp}}_m}\mathrm{RTR}_{m,t}.
+\label{eq:app-rtr-method}
+\end{equation}
+This two-stage aggregation gives each eligible task equal weight rather than
+allowing long repair trajectories to dominate. One-shot passes create no
+revision opportunity. A trace with an observed failure but no subsequent edit
+remains eligible and contributes zero, whereas a final-only external baseline
+is undefined because it exposes neither the pre-edit evidence nor the next
+diff. Because the final verdict does not enter $g_q$ or $u_q$, RTR evaluates whether the
+next edit targets the diagnosed risk independently of whether that edit
+immediately solves the task.
+
+\subsection{Worked Risk-Targeted Revision Example}
+\label{app:rtr-worked-example}
+
+Task \texttt{Prob058\_alwaysblock2} provides an inspectable RTR transition. It
+implements the same XOR function with a continuous assignment, a combinational
+\texttt{always} block, and a clocked \texttt{always} block. The initial RTL
+writes \texttt{out\_always\_comb} procedurally even though the public output is
+a wire. Verilator therefore reports a \texttt{PROCASSWIRE} error at the exact
+assignment and returns no behavioral waveform because compilation fails.
+
+The next observable edit introduces an internal register
+\texttt{out\_always\_comb\_reg}, redirects the combinational block to this
+register, and continuously assigns the register to the public output. It does
+not alter the XOR equation, sequential output, clock edge, or module
+interface. Because compilation fails before any behavioral trace is produced,
+the fixed evidence-to-risk mapper activates only the directly diagnosed
+combinational category:
+\begin{equation}
+g_q=(0,0,0,0,0.35,0,0,0,0,0),
+\end{equation}
+and the method-independent diff mapper yields
+\begin{equation}
+u_q=(0,0,0,0,0.55,0,0,0,0,0),
+\end{equation}
+using the risk ordering in Equation~(\ref{eq:risk-space}). Applying
+Equation~(\ref{eq:app-rtr-transition}), with the numerical stabilizer omitted at
+the displayed precision, gives
+\begin{equation}
+\mathrm{RTR}_q=
+\frac{2\lVert\min(g_q,u_q)\rVert_1}
+{\lVert g_q\rVert_1+\lVert u_q\rVert_1+\varepsilon_0}
+\approx\frac{2(0.35)}{0.35+0.55}=0.7778.
+\end{equation}
+The score is below one even though both vectors activate the same risk because
+RTR also reflects the mismatch between evidence and edit-support magnitudes.
+The repaired candidate subsequently passes Verilator, synthesizes in Yosys to
+one flip-flop and one XOR cell, and passes official evaluation. This
+example also illustrates why RTR is transition-level rather than an outcome
+score: it credits the semantic correspondence between the preceding evidence
+and the next edit, while correctness remains measured separately by the
+official verdict.
+
+\end{document}

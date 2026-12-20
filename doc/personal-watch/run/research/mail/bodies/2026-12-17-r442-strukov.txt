@@ -1,0 +1,13 @@
+Уважаемый профессор Струков,
+
+I am Yang Liu (https://foamliu.github.io/); I have been re-reading your 2008 Nature paper on the missing memristor—especially the analytical example in which memristance emerges from coupled electronic and ionic transport in nanoscale TiO2 cross-point switches. That coupling is a useful test case for how we check compact device models before trusting circuit-level claims.
+
+Three questions:
+1. In the paper's TiO2 drift picture, which assumptions—dopant drift mobility, R_on/R_off, and boundary motion—dominate the predicted switching time versus the hysteresis width?
+2. For cross-point memory or in-memory-computing experiments, what minimal characterization set (nonlinearity, retention, endurance, sneak-path behavior) should a benchmark require before reporting a system-level gain?
+3. With hindsight, which experimental signatures best separate genuine memristive coupling from other hysteretic or filamentary switching mechanisms?
+
+Thank you for any comments.
+
+Best regards,
+Yang Liu

@@ -1,0 +1,4 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+We presented \sys, a harness that gives circuit boards unit tests. Evaluated against a bare agent on 15 open-source boards, \sys checked 2.8 times as many parts, quoted every limit from the page it cited and took 25 times as many verdicts from validated simulators. Its bench plans would leave 0.1\% of the risk (vs.\ 82\%) in less than half the person-minutes, with no step that could damage the board. Per decided cell, it used 39\% of the bare agent's agent-minutes and 53\% of its tokens. On HackRF One, 42 of its 45 violations are real. On four private boards that no model has seen, it decided 91\% of the cells, and on our FMCW radar board it found a fault we had missed on the built board.

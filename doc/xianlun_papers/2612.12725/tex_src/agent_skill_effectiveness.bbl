@@ -1,0 +1,727 @@
+%%% -*-BibTeX-*-
+%%% Do NOT edit. File created by BibTeX with style
+%%% ACM-Reference-Format-Journals [18-Jan-2012].
+
+\begin{thebibliography}{40}
+
+%%% ====================================================================
+%%% NOTE TO THE USER: you can override these defaults by providing
+%%% customized versions of any of these macros before the \bibliography
+%%% command.  Each of them MUST provide its own final punctuation,
+%%% except for \shownote{}, \showDOI{}, and \showURL{}.  The latter two
+%%% do not use final punctuation, in order to avoid confusing it with
+%%% the Web address.
+%%%
+%%% To suppress output of a particular field, define its macro to expand
+%%% to an empty string, or better, \unskip, like this:
+%%%
+%%% \newcommand{\showDOI}[1]{\unskip}   % LaTeX syntax
+%%%
+%%% \def \showDOI #1{\unskip}           % plain TeX syntax
+%%%
+%%% ====================================================================
+
+\ifx \showCODEN    \undefined \def \showCODEN     #1{\unskip}     \fi
+\ifx \showDOI      \undefined \def \showDOI       #1{#1}\fi
+\ifx \showISBNx    \undefined \def \showISBNx     #1{\unskip}     \fi
+\ifx \showISBNxiii \undefined \def \showISBNxiii  #1{\unskip}     \fi
+\ifx \showISSN     \undefined \def \showISSN      #1{\unskip}     \fi
+\ifx \showLCCN     \undefined \def \showLCCN      #1{\unskip}     \fi
+\ifx \shownote     \undefined \def \shownote      #1{#1}          \fi
+\ifx \showarticletitle \undefined \def \showarticletitle #1{#1}   \fi
+\ifx \showURL      \undefined \def \showURL       {\relax}        \fi
+% The following commands are used for tagged output and should be
+% invisible to TeX
+\providecommand\bibfield[2]{#2}
+\providecommand\bibinfo[2]{#2}
+\providecommand\natexlab[1]{#1}
+\providecommand\showeprint[2][]{arXiv:#2}
+
+\bibitem[Aleithan et~al\mbox{.}(2024)]%
+        {aleithan2024swebenchplus}
+\bibfield{author}{\bibinfo{person}{R. Aleithan}, \bibinfo{person}{H. Xue},
+  \bibinfo{person}{M.~M. Mohajer}, \bibinfo{person}{E. Nnorom},
+  \bibinfo{person}{G. Uddin}, {and} \bibinfo{person}{S. Wang}.}
+  \bibinfo{year}{2024}\natexlab{}.
+\newblock \bibinfo{title}{{SWE-Bench+}: Enhanced Coding Benchmark for {LLMs}}.
+\newblock
+\newblock
+\showeprint[arxiv]{2410.06992}~[cs.SE]
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2410.06992}
+\showURL{%
+\tempurl}
+
+
+\bibitem[{Anthropic}(2025a)]%
+        {anthropic2025equipping}
+\bibfield{author}{\bibinfo{person}{{Anthropic}}.}
+  \bibinfo{year}{2025}\natexlab{a}.
+\newblock \bibinfo{booktitle}{\emph{Equipping Agents for the Real World with
+  Agent Skills}}.
+\newblock Anthropic Engineering.
+\newblock
+\urldef\tempurl%
+\url{https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills}
+\showURL{%
+\tempurl}
+
+
+\bibitem[{Anthropic}(2025b)]%
+        {anthropic2025introducing}
+\bibfield{author}{\bibinfo{person}{{Anthropic}}.}
+  \bibinfo{year}{2025}\natexlab{b}.
+\newblock \bibinfo{booktitle}{\emph{Introducing Agent Skills}}.
+\newblock Claude by Anthropic.
+\newblock
+\urldef\tempurl%
+\url{https://claude.com/blog/skills}
+\showURL{%
+\tempurl}
+
+
+\bibitem[{Anthropic}(nd)]%
+        {anthropic_skills_docs}
+\bibfield{author}{\bibinfo{person}{{Anthropic}}.}
+  \bibinfo{year}{n.d}\natexlab{}.
+\newblock \bibinfo{booktitle}{\emph{Agent Skills}}.
+\newblock Claude Platform Docs.
+\newblock
+\urldef\tempurl%
+\url{https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview}
+\showURL{%
+Retrieved September 18, 2026 from \tempurl}
+
+
+\bibitem[Cemri et~al\mbox{.}(2025)]%
+        {cemri2025multiagent}
+\bibfield{author}{\bibinfo{person}{M. Cemri}, \bibinfo{person}{M.~Z. Pan},
+  \bibinfo{person}{S. Yang}, \bibinfo{person}{L.~A. Agrawal},
+  \bibinfo{person}{B. Chopra}, \bibinfo{person}{R. Tiwari}, \bibinfo{person}{K.
+  Keutzer}, \bibinfo{person}{A. Parameswaran}, \bibinfo{person}{D. Klein},
+  \bibinfo{person}{K. Ramchandran}, \bibinfo{person}{M. Zaharia},
+  \bibinfo{person}{J.~E. Gonzalez}, {and} \bibinfo{person}{I. Stoica}.}
+  \bibinfo{year}{2025}\natexlab{}.
+\newblock \bibinfo{title}{Why Do Multi-Agent {LLM} Systems Fail?}
+\newblock
+\newblock
+\showeprint[arxiv]{2503.13657}~[cs.AI]
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2503.13657}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Chen et~al\mbox{.}(2021)]%
+        {chen2021codex}
+\bibfield{author}{\bibinfo{person}{M. Chen}, \bibinfo{person}{J. Tworek},
+  \bibinfo{person}{H. Jun}, \bibinfo{person}{Q. Yuan}, \bibinfo{person}{H.~P.
+  de~O. Pinto}, \bibinfo{person}{J. Kaplan}, \bibinfo{person}{H. Edwards},
+  \bibinfo{person}{Y. Burda}, \bibinfo{person}{N. Joseph}, \bibinfo{person}{G.
+  Brockman}, \bibinfo{person}{A. Ray}, \bibinfo{person}{R. Puri},
+  \bibinfo{person}{G. Krueger}, \bibinfo{person}{M. Petrov},
+  \bibinfo{person}{H. Khlaaf}, \bibinfo{person}{G. Sastry}, \bibinfo{person}{P.
+  Mishkin}, \bibinfo{person}{B. Chan}, \bibinfo{person}{S. Gray},
+  {et~al\mbox{.}}} \bibinfo{year}{2021}\natexlab{}.
+\newblock \bibinfo{title}{Evaluating Large Language Models Trained on Code}.
+\newblock
+\newblock
+\showeprint[arxiv]{2107.03374}~[cs.LG]
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2107.03374}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Chowdhury et~al\mbox{.}(2024)]%
+        {chowdhury2024verified}
+\bibfield{author}{\bibinfo{person}{N. Chowdhury}, \bibinfo{person}{J. Aung},
+  \bibinfo{person}{C.~J. Shern}, \bibinfo{person}{O. Jaffe},
+  \bibinfo{person}{D. Sherburn}, \bibinfo{person}{G. Starace},
+  \bibinfo{person}{E. Mays}, \bibinfo{person}{R. Dias}, \bibinfo{person}{M.
+  Aljubeh}, \bibinfo{person}{M. Glaese}, \bibinfo{person}{C.~E. Jimenez},
+  \bibinfo{person}{J. Yang}, \bibinfo{person}{L. Ho}, \bibinfo{person}{T.
+  Patwardhan}, \bibinfo{person}{K. Liu}, {and} \bibinfo{person}{A. Madry}.}
+  \bibinfo{year}{2024}\natexlab{}.
+\newblock \bibinfo{booktitle}{\emph{Introducing {SWE-bench Verified}}}.
+\newblock OpenAI.
+\newblock
+\urldef\tempurl%
+\url{https://openai.com/index/introducing-swe-bench-verified/}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Jain et~al\mbox{.}(2025a)]%
+        {jain2025livecodebench}
+\bibfield{author}{\bibinfo{person}{N. Jain}, \bibinfo{person}{K. Han},
+  \bibinfo{person}{A. Gu}, \bibinfo{person}{W.-D. Li}, \bibinfo{person}{F.
+  Yan}, \bibinfo{person}{T. Zhang}, \bibinfo{person}{S. Wang},
+  \bibinfo{person}{A. Solar-Lezama}, \bibinfo{person}{K. Sen}, {and}
+  \bibinfo{person}{I. Stoica}.} \bibinfo{year}{2025}\natexlab{a}.
+\newblock \showarticletitle{{LiveCodeBench}: Holistic and Contamination Free
+  Evaluation of Large Language Models for Code}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the Thirteenth International
+  Conference on Learning Representations (ICLR 2025)}}.
+  \bibinfo{publisher}{OpenReview.net}.
+\newblock
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2403.07974}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Jain et~al\mbox{.}(2025b)]%
+        {jain2025r2egym}
+\bibfield{author}{\bibinfo{person}{N. Jain}, \bibinfo{person}{J. Singh},
+  \bibinfo{person}{M. Shetty}, \bibinfo{person}{L. Zheng}, \bibinfo{person}{K.
+  Sen}, {and} \bibinfo{person}{I. Stoica}.} \bibinfo{year}{2025}\natexlab{b}.
+\newblock \showarticletitle{{R2E-Gym}: Procedural Environment Generation and
+  Hybrid Verifiers for Scaling Open-Weights {SWE} Agents}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the Second Conference on Language
+  Modeling (COLM 2025)}}. \bibinfo{publisher}{OpenReview.net}.
+\newblock
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2504.07164}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Jimenez et~al\mbox{.}(2024)]%
+        {jimenez2024swebench}
+\bibfield{author}{\bibinfo{person}{C.~E. Jimenez}, \bibinfo{person}{J. Yang},
+  \bibinfo{person}{A. Wettig}, \bibinfo{person}{S. Yao}, \bibinfo{person}{K.
+  Pei}, \bibinfo{person}{O. Press}, {and} \bibinfo{person}{K.~R. Narasimhan}.}
+  \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{{SWE-bench}: Can Language Models Resolve Real-World
+  {GitHub} Issues?}. In \bibinfo{booktitle}{\emph{Proceedings of the Twelfth
+  International Conference on Learning Representations (ICLR 2024)}}.
+  \bibinfo{publisher}{OpenReview.net}.
+\newblock
+\urldef\tempurl%
+\url{https://openreview.net/forum?id=VTF8yNQM66}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Jin et~al\mbox{.}(2026)]%
+        {jin2026primitives}
+\bibfield{author}{\bibinfo{person}{H. Jin}, \bibinfo{person}{K. Peng},
+  \bibinfo{person}{Y. Yu}, \bibinfo{person}{X. Yuan}, {and} \bibinfo{person}{H.
+  Wang}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{Agent Primitives: Reusable Latent Building Blocks for
+  Multi-Agent Systems}.
+\newblock
+\newblock
+\showeprint[arxiv]{2602.03695}
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2602.03695}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Li et~al\mbox{.}(2026)]%
+        {li2026skillsbench}
+\bibfield{author}{\bibinfo{person}{X. Li}, \bibinfo{person}{Y. Liu},
+  \bibinfo{person}{W. Chen}, \bibinfo{person}{B. You}, \bibinfo{person}{Z. Di},
+  \bibinfo{person}{Y. He}, \bibinfo{person}{S. Zheng}, \bibinfo{person}{K.~W.
+  Choe}, \bibinfo{person}{J. Sun}, \bibinfo{person}{S. Wang},
+  \bibinfo{person}{C. Tao}, \bibinfo{person}{B. Li}, \bibinfo{person}{X. Zhao},
+  \bibinfo{person}{H. Geng}, \bibinfo{person}{X. Wu}, \bibinfo{person}{J.
+  Zhou}, \bibinfo{person}{X. Chen}, \bibinfo{person}{H. Xing},
+  \bibinfo{person}{Y. Li}, {et~al\mbox{.}}} \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{{SkillsBench}: Benchmarking How Well Agent Skills
+  Work Across Diverse Tasks}.
+\newblock
+\newblock
+\showeprint[arxiv]{2602.12670}
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2602.12670}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Lin et~al\mbox{.}(2017)]%
+        {lin2017quixbugs}
+\bibfield{author}{\bibinfo{person}{D. Lin}, \bibinfo{person}{J. Koppel},
+  \bibinfo{person}{A. Chen}, {and} \bibinfo{person}{A. Solar-Lezama}.}
+  \bibinfo{year}{2017}\natexlab{}.
+\newblock \showarticletitle{{QuixBugs}: A Multi-Lingual Program Repair
+  Benchmark Set Based on the {Quixey} Challenge}. In
+  \bibinfo{booktitle}{\emph{Proceedings Companion of the 2017 ACM SIGPLAN
+  International Conference on Systems, Programming, Languages, and
+  Applications: Software for Humanity}} \emph{(\bibinfo{series}{SPLASH
+  Companion 2017})}. \bibinfo{publisher}{Association for Computing Machinery},
+  \bibinfo{address}{New York, NY, USA}, \bibinfo{pages}{55--56}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.1145/3135932.3135941}
+\showDOI{\tempurl}
+
+
+\bibitem[Ling et~al\mbox{.}(2026)]%
+        {ling2026agentskills}
+\bibfield{author}{\bibinfo{person}{G. Ling}, \bibinfo{person}{S. Zhong}, {and}
+  \bibinfo{person}{R. Huang}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{Agent Skills: A Data-Driven Analysis of {Claude}
+  Skills for Extending Large Language Model Functionality}.
+\newblock
+\newblock
+\showeprint[arxiv]{2602.08004}
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2602.08004}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Liu et~al\mbox{.}(2025)]%
+        {liu2025agentsse}
+\bibfield{author}{\bibinfo{person}{J. Liu}, \bibinfo{person}{K. Wang},
+  \bibinfo{person}{Y. Chen}, \bibinfo{person}{X. Peng}, \bibinfo{person}{Z.
+  Chen}, \bibinfo{person}{L. Zhang}, {and} \bibinfo{person}{Y. Lou}.}
+  \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{Large Language Model-Based Agents for Software
+  Engineering: A Survey}.
+\newblock \bibinfo{journal}{\emph{ACM Transactions on Software Engineering and
+  Methodology}} (\bibinfo{year}{2025}).
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.1145/3796507}
+\showDOI{\tempurl}
+
+
+\bibitem[Liu et~al\mbox{.}(2026a)]%
+        {liu2026context}
+\bibfield{author}{\bibinfo{person}{S. Liu}, \bibinfo{person}{B. Jiang},
+  \bibinfo{person}{J. Yang}, \bibinfo{person}{Y. Li}, \bibinfo{person}{J. Guo},
+  \bibinfo{person}{X. Liu}, {and} \bibinfo{person}{B. Dai}.}
+  \bibinfo{year}{2026}\natexlab{a}.
+\newblock \showarticletitle{Context as a Tool: Context Management for
+  Long-Horizon {SWE}-Agents}. In \bibinfo{booktitle}{\emph{Findings of the
+  Association for Computational Linguistics: ACL 2026}}.
+  \bibinfo{publisher}{Association for Computational Linguistics},
+  \bibinfo{pages}{20604--20617}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.18653/v1/2026.findings-acl.1032}
+\showDOI{\tempurl}
+
+
+\bibitem[Liu et~al\mbox{.}(2023)]%
+        {liu2023agentbench}
+\bibfield{author}{\bibinfo{person}{X. Liu}, \bibinfo{person}{H. Yu},
+  \bibinfo{person}{H. Zhang}, \bibinfo{person}{Y. Xu}, \bibinfo{person}{X.
+  Lei}, \bibinfo{person}{H. Lai}, \bibinfo{person}{Y. Gu}, \bibinfo{person}{H.
+  Ding}, \bibinfo{person}{K. Men}, \bibinfo{person}{K. Yang},
+  \bibinfo{person}{S. Zhang}, \bibinfo{person}{X. Deng}, \bibinfo{person}{A.
+  Zeng}, \bibinfo{person}{Z. Du}, \bibinfo{person}{C. Zhang},
+  \bibinfo{person}{S. Shen}, \bibinfo{person}{T. Zhang}, \bibinfo{person}{Y.
+  Su}, \bibinfo{person}{H. Sun}, {et~al\mbox{.}}}
+  \bibinfo{year}{2023}\natexlab{}.
+\newblock \bibinfo{title}{{AgentBench}: Evaluating {LLMs} as Agents}.
+\newblock
+\newblock
+\showeprint[arxiv]{2308.03688}~[cs.AI]
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2308.03688}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Liu et~al\mbox{.}(2026b)]%
+        {liu2026skillsinwild}
+\bibfield{author}{\bibinfo{person}{Y. Liu}, \bibinfo{person}{W. Wang},
+  \bibinfo{person}{R. Feng}, \bibinfo{person}{Y. Zhang}, \bibinfo{person}{G.
+  Xu}, \bibinfo{person}{G. Deng}, \bibinfo{person}{Y. Li}, {and}
+  \bibinfo{person}{L. Zhang}.} \bibinfo{year}{2026}\natexlab{b}.
+\newblock \bibinfo{title}{Agent Skills in the Wild: An Empirical Study of
+  Security Vulnerabilities at Scale}.
+\newblock
+\newblock
+\showeprint[arxiv]{2601.10338}
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2601.10338}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Madaan et~al\mbox{.}(2023)]%
+        {madaan2023selfrefine}
+\bibfield{author}{\bibinfo{person}{A. Madaan}, \bibinfo{person}{N. Tandon},
+  \bibinfo{person}{P. Gupta}, \bibinfo{person}{S. Hallinan},
+  \bibinfo{person}{L. Gao}, \bibinfo{person}{S. Wiegreffe}, \bibinfo{person}{U.
+  Alon}, \bibinfo{person}{N. Dziri}, \bibinfo{person}{S. Prabhumoye},
+  \bibinfo{person}{Y. Yang}, \bibinfo{person}{S. Gupta}, \bibinfo{person}{B.~P.
+  Majumder}, \bibinfo{person}{K. Hermann}, \bibinfo{person}{S. Welleck},
+  \bibinfo{person}{A. Yazdanbakhsh}, {and} \bibinfo{person}{P. Clark}.}
+  \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{Self-Refine: Iterative Refinement with
+  Self-Feedback}. In \bibinfo{booktitle}{\emph{Advances in Neural Information
+  Processing Systems 36 (NeurIPS 2023)}}. \bibinfo{publisher}{Curran
+  Associates, Inc.}, \bibinfo{address}{Red Hook, NY, USA}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.52202/075280-2019}
+\showDOI{\tempurl}
+
+
+\bibitem[Sapkota et~al\mbox{.}(2025)]%
+        {sapkota2025agents}
+\bibfield{author}{\bibinfo{person}{R. Sapkota}, \bibinfo{person}{K.~I.
+  Roumeliotis}, {and} \bibinfo{person}{M. Karkee}.}
+  \bibinfo{year}{2025}\natexlab{}.
+\newblock \bibinfo{title}{{AI} Agents vs. Agentic {AI}: A Conceptual Taxonomy,
+  Applications and Challenges}.
+\newblock
+\newblock
+\showeprint[arxiv]{2505.10468}~[cs.AI]
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2505.10468}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Schick et~al\mbox{.}(2023)]%
+        {schick2023toolformer}
+\bibfield{author}{\bibinfo{person}{T. Schick}, \bibinfo{person}{J. Dwivedi-Yu},
+  \bibinfo{person}{R. Dess{\`\i}}, \bibinfo{person}{R. Raileanu},
+  \bibinfo{person}{M. Lomeli}, \bibinfo{person}{E. Hambro}, \bibinfo{person}{L.
+  Zettlemoyer}, \bibinfo{person}{N. Cancedda}, {and} \bibinfo{person}{T.
+  Scialom}.} \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{Toolformer: Language Models Can Teach Themselves to
+  Use Tools}. In \bibinfo{booktitle}{\emph{Advances in Neural Information
+  Processing Systems 36 (NeurIPS 2023)}}. \bibinfo{publisher}{Curran
+  Associates, Inc.}, \bibinfo{address}{Red Hook, NY, USA}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.52202/075280-2997}
+\showDOI{\tempurl}
+
+
+\bibitem[Schmotz et~al\mbox{.}(2025)]%
+        {schmotz2025injection}
+\bibfield{author}{\bibinfo{person}{D. Schmotz}, \bibinfo{person}{S. Abdelnabi},
+  {and} \bibinfo{person}{M. Andriushchenko}.} \bibinfo{year}{2025}\natexlab{}.
+\newblock \bibinfo{title}{Agent Skills Enable a New Class of Realistic and
+  Trivially Simple Prompt Injections}.
+\newblock
+\newblock
+\showeprint[arxiv]{2510.26328}~[cs.CR]
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2510.26328}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Shinn et~al\mbox{.}(2023)]%
+        {shinn2023reflexion}
+\bibfield{author}{\bibinfo{person}{N. Shinn}, \bibinfo{person}{F. Cassano},
+  \bibinfo{person}{A. Gopinath}, \bibinfo{person}{K. Narasimhan}, {and}
+  \bibinfo{person}{S. Yao}.} \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{Reflexion: Language Agents with Verbal
+  Reinforcement Learning}. In \bibinfo{booktitle}{\emph{Advances in Neural
+  Information Processing Systems 36 (NeurIPS 2023)}}.
+  \bibinfo{publisher}{Curran Associates, Inc.}, \bibinfo{address}{Red Hook, NY,
+  USA}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.52202/075280-0377}
+\showDOI{\tempurl}
+
+
+\bibitem[Wang et~al\mbox{.}(2023)]%
+        {wang2023voyager}
+\bibfield{author}{\bibinfo{person}{G. Wang}, \bibinfo{person}{Y. Xie},
+  \bibinfo{person}{Y. Jiang}, \bibinfo{person}{A. Mandlekar},
+  \bibinfo{person}{C. Xiao}, \bibinfo{person}{Y. Zhu}, \bibinfo{person}{L.
+  Fan}, {and} \bibinfo{person}{A. Anandkumar}.}
+  \bibinfo{year}{2023}\natexlab{}.
+\newblock \bibinfo{title}{Voyager: An Open-Ended Embodied Agent with Large
+  Language Models}.
+\newblock
+\newblock
+\showeprint[arxiv]{2305.16291}~[cs.AI]
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2305.16291}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Wang et~al\mbox{.}(2024a)]%
+        {wang2024survey}
+\bibfield{author}{\bibinfo{person}{L. Wang}, \bibinfo{person}{C. Ma},
+  \bibinfo{person}{X. Feng}, \bibinfo{person}{Z. Zhang}, \bibinfo{person}{H.
+  Yang}, \bibinfo{person}{J. Zhang}, \bibinfo{person}{Z. Chen},
+  \bibinfo{person}{J. Tang}, \bibinfo{person}{X. Chen}, \bibinfo{person}{Y.
+  Lin}, \bibinfo{person}{W.~X. Zhao}, \bibinfo{person}{Z. Wei}, {and}
+  \bibinfo{person}{J.-R. Wen}.} \bibinfo{year}{2024}\natexlab{a}.
+\newblock \showarticletitle{A Survey on Large Language Model Based Autonomous
+  Agents}.
+\newblock \bibinfo{journal}{\emph{Frontiers of Computer Science}}
+  \bibinfo{volume}{18}, \bibinfo{number}{6} (\bibinfo{year}{2024}),
+  \bibinfo{pages}{186345}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.1007/s11704-024-40231-1}
+\showDOI{\tempurl}
+
+
+\bibitem[Wang et~al\mbox{.}(2025)]%
+        {wang2025openhands}
+\bibfield{author}{\bibinfo{person}{X. Wang}, \bibinfo{person}{B. Li},
+  \bibinfo{person}{Y. Song}, \bibinfo{person}{F.~F. Xu}, \bibinfo{person}{X.
+  Tang}, \bibinfo{person}{M. Zhuge}, \bibinfo{person}{J. Pan},
+  \bibinfo{person}{Y. Song}, \bibinfo{person}{B. Li}, \bibinfo{person}{J.
+  Singh}, \bibinfo{person}{H.~H. Tran}, \bibinfo{person}{F. Li},
+  \bibinfo{person}{R. Ma}, \bibinfo{person}{M. Zheng}, \bibinfo{person}{B.
+  Qian}, \bibinfo{person}{Y. Shao}, \bibinfo{person}{N. Muennighoff},
+  \bibinfo{person}{Y. Zhang}, \bibinfo{person}{B. Hui}, {et~al\mbox{.}}}
+  \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{{OpenHands}: An Open Platform for {AI} Software
+  Developers as Generalist Agents}. In \bibinfo{booktitle}{\emph{Proceedings of
+  the Thirteenth International Conference on Learning Representations (ICLR
+  2025)}}. \bibinfo{publisher}{OpenReview.net}.
+\newblock
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2407.16741}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Wang et~al\mbox{.}(2022)]%
+        {wang2022selfconsistency}
+\bibfield{author}{\bibinfo{person}{X. Wang}, \bibinfo{person}{J. Wei},
+  \bibinfo{person}{D. Schuurmans}, \bibinfo{person}{Q. Le}, \bibinfo{person}{E.
+  Chi}, \bibinfo{person}{S. Narang}, \bibinfo{person}{A. Chowdhery}, {and}
+  \bibinfo{person}{D. Zhou}.} \bibinfo{year}{2022}\natexlab{}.
+\newblock \bibinfo{title}{Self-Consistency Improves Chain of Thought Reasoning
+  in Language Models}.
+\newblock
+\newblock
+\showeprint[arxiv]{2203.11171}~[cs.CL]
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2203.11171}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Wang et~al\mbox{.}(2024b)]%
+        {wang2024awm}
+\bibfield{author}{\bibinfo{person}{Z. Wang}, \bibinfo{person}{J. Mao},
+  \bibinfo{person}{D. Fried}, {and} \bibinfo{person}{G. Neubig}.}
+  \bibinfo{year}{2024}\natexlab{b}.
+\newblock \bibinfo{title}{Agent Workflow Memory}.
+\newblock
+\newblock
+\showeprint[arxiv]{2409.07429}~[cs.CL]
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2409.07429}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Wang et~al\mbox{.}(2026)]%
+        {wang2026effiskill}
+\bibfield{author}{\bibinfo{person}{Z. Wang}, \bibinfo{person}{Y. Shi},
+  \bibinfo{person}{M. Li}, \bibinfo{person}{Z. Liu}, \bibinfo{person}{J.~M.
+  Zhang}, \bibinfo{person}{C. Wan}, {and} \bibinfo{person}{X. Gu}.}
+  \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{{EffiSkill}: Agent Skill Based Automated Code
+  Efficiency Optimization}.
+\newblock
+\newblock
+\showeprint[arxiv]{2603.27850}
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2603.27850}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Wei et~al\mbox{.}(2022)]%
+        {wei2022cot}
+\bibfield{author}{\bibinfo{person}{J. Wei}, \bibinfo{person}{X. Wang},
+  \bibinfo{person}{D. Schuurmans}, \bibinfo{person}{M. Bosma},
+  \bibinfo{person}{B. Ichter}, \bibinfo{person}{F. Xia}, \bibinfo{person}{E.
+  Chi}, \bibinfo{person}{Q.~V. Le}, {and} \bibinfo{person}{D. Zhou}.}
+  \bibinfo{year}{2022}\natexlab{}.
+\newblock \showarticletitle{Chain-of-Thought Prompting Elicits Reasoning in
+  Large Language Models}. In \bibinfo{booktitle}{\emph{Advances in Neural
+  Information Processing Systems 35 (NeurIPS 2022)}}.
+  \bibinfo{publisher}{Curran Associates, Inc.}, \bibinfo{address}{Red Hook, NY,
+  USA}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.52202/068431-1800}
+\showDOI{\tempurl}
+
+
+\bibitem[Xia et~al\mbox{.}(2025)]%
+        {xia2025agentless}
+\bibfield{author}{\bibinfo{person}{C.~S. Xia}, \bibinfo{person}{Y. Deng},
+  \bibinfo{person}{S. Dunn}, {and} \bibinfo{person}{L. Zhang}.}
+  \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{Demystifying {LLM}-Based Software Engineering
+  Agents}.
+\newblock \bibinfo{journal}{\emph{Proceedings of the ACM on Software
+  Engineering}} \bibinfo{volume}{2}, \bibinfo{number}{FSE}
+  (\bibinfo{year}{2025}).
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.1145/3715754}
+\showDOI{\tempurl}
+
+
+\bibitem[Xu et~al\mbox{.}(2026)]%
+        {xu2026responses}
+\bibfield{author}{\bibinfo{person}{B. Xu}, \bibinfo{person}{D. Zhang}, {and}
+  \bibinfo{person}{R. Arunachalam}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{booktitle}{\emph{From Model to Agent: Equipping the
+  {Responses API} with a Computer Environment}}.
+\newblock OpenAI.
+\newblock
+\urldef\tempurl%
+\url{https://openai.com/index/equip-responses-api-computer-environment/}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Yang et~al\mbox{.}(2024)]%
+        {yang2024sweagent}
+\bibfield{author}{\bibinfo{person}{J. Yang}, \bibinfo{person}{C.~E. Jimenez},
+  \bibinfo{person}{A. Wettig}, \bibinfo{person}{K. Lieret}, \bibinfo{person}{S.
+  Yao}, \bibinfo{person}{K. Narasimhan}, {and} \bibinfo{person}{O. Press}.}
+  \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{{SWE-agent}: Agent-Computer Interfaces Enable
+  Automated Software Engineering}. In \bibinfo{booktitle}{\emph{Advances in
+  Neural Information Processing Systems 37 (NeurIPS 2024)}}.
+  \bibinfo{publisher}{Curran Associates, Inc.}, \bibinfo{address}{Red Hook, NY,
+  USA}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.52202/079017-1601}
+\showDOI{\tempurl}
+
+
+\bibitem[Yao et~al\mbox{.}(2023a)]%
+        {yao2023tot}
+\bibfield{author}{\bibinfo{person}{S. Yao}, \bibinfo{person}{D. Yu},
+  \bibinfo{person}{J. Zhao}, \bibinfo{person}{I. Shafran},
+  \bibinfo{person}{T.~L. Griffiths}, \bibinfo{person}{Y. Cao}, {and}
+  \bibinfo{person}{K. Narasimhan}.} \bibinfo{year}{2023}\natexlab{a}.
+\newblock \showarticletitle{Tree of Thoughts: Deliberate Problem Solving with
+  Large Language Models}. In \bibinfo{booktitle}{\emph{Advances in Neural
+  Information Processing Systems 36 (NeurIPS 2023)}}.
+  \bibinfo{publisher}{Curran Associates, Inc.}, \bibinfo{address}{Red Hook, NY,
+  USA}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.52202/075280-0517}
+\showDOI{\tempurl}
+
+
+\bibitem[Yao et~al\mbox{.}(2023b)]%
+        {yao2023react}
+\bibfield{author}{\bibinfo{person}{S. Yao}, \bibinfo{person}{J. Zhao},
+  \bibinfo{person}{D. Yu}, \bibinfo{person}{N. Du}, \bibinfo{person}{I.
+  Shafran}, \bibinfo{person}{K.~R. Narasimhan}, {and} \bibinfo{person}{Y.
+  Cao}.} \bibinfo{year}{2023}\natexlab{b}.
+\newblock \showarticletitle{{ReAct}: Synergizing Reasoning and Acting in
+  Language Models}. In \bibinfo{booktitle}{\emph{Proceedings of the Eleventh
+  International Conference on Learning Representations (ICLR 2023)}}.
+  \bibinfo{publisher}{OpenReview.net}.
+\newblock
+\urldef\tempurl%
+\url{https://openreview.net/forum?id=WE_vluYUL-X}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Zhang et~al\mbox{.}(2024)]%
+        {zhang2024autocoderover}
+\bibfield{author}{\bibinfo{person}{Y. Zhang}, \bibinfo{person}{H. Ruan},
+  \bibinfo{person}{Z. Fan}, {and} \bibinfo{person}{A. Roychoudhury}.}
+  \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{{AutoCodeRover}: Autonomous Program Improvement}.
+  In \bibinfo{booktitle}{\emph{Proceedings of the 33rd ACM SIGSOFT
+  International Symposium on Software Testing and Analysis}}
+  \emph{(\bibinfo{series}{ISSTA 2024})}. \bibinfo{publisher}{Association for
+  Computing Machinery}, \bibinfo{address}{New York, NY, USA},
+  \bibinfo{pages}{1592--1604}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.1145/3650212.3680384}
+\showDOI{\tempurl}
+
+
+\bibitem[Zheng et~al\mbox{.}(2025)]%
+        {zheng2025skillweaver}
+\bibfield{author}{\bibinfo{person}{B. Zheng}, \bibinfo{person}{M.~Y. Fatemi},
+  \bibinfo{person}{X. Jin}, \bibinfo{person}{Z.~Z. Wang}, \bibinfo{person}{A.
+  Gandhi}, \bibinfo{person}{Y. Song}, \bibinfo{person}{Y. Gu},
+  \bibinfo{person}{J. Srinivasa}, \bibinfo{person}{G. Liu}, \bibinfo{person}{G.
+  Neubig}, {and} \bibinfo{person}{Y. Su}.} \bibinfo{year}{2025}\natexlab{}.
+\newblock \bibinfo{title}{{SkillWeaver}: Web Agents Can Self-Improve by
+  Discovering and Honing Skills}.
+\newblock
+\newblock
+\showeprint[arxiv]{2504.07079}~[cs.AI]
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2504.07079}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Zhou et~al\mbox{.}(2023)]%
+        {zhou2023leasttomost}
+\bibfield{author}{\bibinfo{person}{D. Zhou}, \bibinfo{person}{N. Sch{\"a}rli},
+  \bibinfo{person}{L. Hou}, \bibinfo{person}{J. Wei}, \bibinfo{person}{N.
+  Scales}, \bibinfo{person}{X. Wang}, \bibinfo{person}{D. Schuurmans},
+  \bibinfo{person}{C. Cui}, \bibinfo{person}{O. Bousquet}, \bibinfo{person}{Q.
+  Le}, {and} \bibinfo{person}{E. Chi}.} \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{Least-to-Most Prompting Enables Complex Reasoning
+  in Large Language Models}. In \bibinfo{booktitle}{\emph{Proceedings of the
+  Eleventh International Conference on Learning Representations (ICLR 2023)}}.
+  \bibinfo{publisher}{OpenReview.net}.
+\newblock
+\urldef\tempurl%
+\url{https://openreview.net/forum?id=WZH7099tgfM}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Zhou et~al\mbox{.}(2024b)]%
+        {zhou2024webarena}
+\bibfield{author}{\bibinfo{person}{S. Zhou}, \bibinfo{person}{F.~F. Xu},
+  \bibinfo{person}{H. Zhu}, \bibinfo{person}{X. Zhou}, \bibinfo{person}{R. Lo},
+  \bibinfo{person}{A. Sridhar}, \bibinfo{person}{X. Cheng}, \bibinfo{person}{T.
+  Ou}, \bibinfo{person}{Y. Bisk}, \bibinfo{person}{D. Fried},
+  \bibinfo{person}{U. Alon}, {and} \bibinfo{person}{G. Neubig}.}
+  \bibinfo{year}{2024}\natexlab{b}.
+\newblock \showarticletitle{{WebArena}: A Realistic Web Environment for
+  Building Autonomous Agents}. In \bibinfo{booktitle}{\emph{Proceedings of the
+  Twelfth International Conference on Learning Representations (ICLR 2024)}}.
+  \bibinfo{publisher}{OpenReview.net}.
+\newblock
+\urldef\tempurl%
+\url{https://openreview.net/forum?id=oKn9c6ytLx}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Zhou et~al\mbox{.}(2024a)]%
+        {zhou2024vulnrepair}
+\bibfield{author}{\bibinfo{person}{X. Zhou}, \bibinfo{person}{S. Cao},
+  \bibinfo{person}{X. Sun}, {and} \bibinfo{person}{D. Lo}.}
+  \bibinfo{year}{2024}\natexlab{a}.
+\newblock \bibinfo{title}{Large Language Model for Vulnerability Detection and
+  Repair: Literature Review and the Road Ahead}.
+\newblock
+\newblock
+\showeprint[arxiv]{2404.02525}~[cs.SE]
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2404.02525}
+\showURL{%
+\tempurl}
+
+
+\end{thebibliography}

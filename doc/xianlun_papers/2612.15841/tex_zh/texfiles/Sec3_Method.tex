@@ -1,0 +1,222 @@
+% \vspace{-20pt}
+\section{\texttt{VeriTune} 框架}
+\label{sec:VeriTune}
+
+
+\subsection{问题形式化}
+\label{sec:problem_formulation}
+
+
+给定自然语言规格 $x$，RTL 生成要产出一个可综合的实现 $y$，其语言例如 Verilog。
+RTL 设计可能因语法错误之外的
+原因而无法综合，包括结构性问题（如未驱动的
+信号与组合环路），以及仅用于仿真的构造（如
+延时语句与 \textit{initial} 块）。
+与语法检查器不同，综合工具可以把 RTL 编译为门级网表并返回确定性判定，从而检测出这些问题。
+\textbf{因此，综合工具是可综合性的真值判定器，
+不依赖学习式预测或人工判断。}
+
+
+
+令 $\texttt{Synth}: y \rightarrow \{0,1\}$：若设计通过综合且无错误则返回 1，
+否则返回 0。给定 $\mathcal{D} = \{(x_i, y_i)\}_{i=1}^{N}$，样本按综合结果标注为
+可取或不可取：
+\begin{align}
+    \mathcal{D}^{+} &= \{(x, y) \in \mathcal{D} : \texttt{Synth}(y) = 1\} \\
+    \mathcal{D}^{-} &= \{(x, y) \in \mathcal{D} : \texttt{Synth}(y) = 0\}
+\end{align}
+
+
+目标是得到一个策略 $\pi_\theta$，使可综合设计的似然最大、不可综合设计的似然最小。这些标签天然是非成对的，因此可直接与各类非成对偏好优化技术相容。
+
+
+\subsection{以 KTO 作为训练目标}
+\label{sec:kto_objective}
+
+
+给定来自判定器的非成对二值标签，本文采用 Kahneman-Tversky
+优化（KTO）~\cite{ethayarajh2024kto} 作为训练目标。
+令 $\pi_\theta$ 表示被训练的策略，
+$\pi_{\text{ref}}$ 表示由同一检查点初始化的冻结参考策略。隐式偏好分数（奖励）为对数似然比：
+\begin{equation}
+    r_{\theta}(x, y) = \log \frac{\pi_\theta(y \mid x)}{\pi_{\text{ref}}(y \mid x)}
+\end{equation}
+其中 $\pi_\theta(y \mid x)$ 是模型在给定规格 $x$ 的条件下对序列
+$y$ 赋予的似然。
+在简化形式下，KTO 通过引入综合标签的前景理论效用
+来变换该分数：
+% \vspace{-5pt}
+\begin{equation}
+    v(x, y) \propto 
+    \begin{cases} 
+      \lambda_D \cdot \sigma(r_\theta(x, y)) & \text{if } y \text{ synthesizable} \\
+      \lambda_U \cdot \sigma(-r_\theta(x, y)) & \text{if } y \text{ non-synthesizable}
+    \end{cases}
+\end{equation}
+其中 $\sigma$ 为 logistic 函数，$\lambda_D$、$\lambda_U$ 分别对可取
+与不可取结果加权。KTO 在数据集上优化期望效用，提高
+可综合样本的似然、降低不可综合样本的似然。
+令 $\lambda_U > \lambda_D$ 可引入\textit{损失厌恶}，对
+失败的惩罚重于对成功的奖励。这使模型向可综合性对齐，
+而无需成对偏好或学习式奖励模型。
+
+
+\subsection{阶段 1：离线综合引导对齐}
+\label{sec:stage1}
+
+
+遵循第~\ref{sec:problem_formulation} 节，我们通过对现有 RTL 数据集运行综合来构建离线偏好
+数据集，把每个样本标注为可取
+（$\mathcal{D}^{+}$）或不可取（$\mathcal{D}^{-}$）。
+
+
+
+由于综合错误类型的分布高度不均衡，随机划分会
+使稀有类型占比过低。因此，我们把标注数据集按错误类别、代码规模与设计类型
+（时序 vs.\ 组合）分层，划分为训练集
+（$\mathcal{D}_{\text{train}}$）、预留的挖掘集（$\mathcal{D}_{\text{mine}}$，
+第~\ref{sec:stage2} 节）与测试集（$\mathcal{D}_{\text{test}}$，不参与任何训练）。
+这样稀有错误类型与复杂设计就能按比例出现在训练中，而不是只出现最高频的模式。
+
+
+分层之后，我们进行初始的预热对齐（图~\ref{fig:VeriTune_framework}，阶段 1），以 KTO 目标在 $\mathcal{D}_{\text{train}}$ 上训练基座模型 $\pi_0$。这得到一个
+具备基本 Verilog 流畅度与可综合性模式的中间模型 $\pi_1$。然而在此阶段，失败来自外部，可能与
+$\pi_1$ 自身的生成行为相去甚远，于是模型学到规避它或许很少犯的错误，而真正的盲点仍未被触及。这被形式化为挑战~\circled{1}。
+
+\subsection{阶段 2：同策略难负样本挖掘}
+\label{sec:stage2}
+ 
+
+
+\indent\textbf{挑战~\circled{1} 离策略分布失配。} 偏好优化方法（\textit{例如} KTO）假设训练中的不可取样本能代表生成时实际产生的错误~\cite{tajwar2024preference}。然而，离线失败
+分布 $p_{\text{data}}^{-}(y)$ 可能不同于模型自身的
+$p_{\pi_1}^{-}(y)$。图~\ref{fig:on_policy_vs_off_policy} 在 $\mathcal{D}_{\text{mine}}$ 上证实了
+这一点。接触过离线数据集之后，$\pi_1$ 会规避其主导错误类别（\textit{例如}缺失层次模块），而 $\pi_1$ 频繁产生的错误（\textit{例如}语法错误）在 $\mathcal{D}_{\text{mine}}$ 中却很稀疏。因此，仅靠离策略负样本无法解决模型真正的盲点。
+
+
+\begin{figure}[t]
+\centering
+    \includegraphics[width=0.87\linewidth]{figures/veriTune_framework.drawio.pdf}
+    \smallerspacecaption
+    \caption{\texttt{VeriTune}（三阶段训练）流程总览。}
+    \label{fig:VeriTune_framework}
+    
+\end{figure}
+ 
+
+
+
+
+\textbf{解决方案~\circled{1} 同策略难负样本挖掘。} 为应对这一挑战，\texttt{VeriTune}
+把分类任务中的难负样本挖掘~\cite{shrivastava2016hardnegMining} 迁移过来——
+在分类中，模型通过训练那些最难与正样本区分的负样本来改进。我们在 $\mathcal{D}_{\text{mine}}$ 上探测
+$\pi_1$ 的知识（图~\ref{fig:VeriTune_framework}，阶段 2a）：对每个提示生成一个 RTL 样本
+并通过综合逐一评估，得到挖掘出的负样本
+$\mathcal{D}_{\text{on}}^{-}$ 与正样本 $\mathcal{D}_{\text{on}}^{+}$。
+
+我们把\textit{难负样本}定义为预热后模型（$\pi_1$）以较高似然生成的、
+策略特有的综合失败输出（\textit{即}在低温采样下）。%but that fail. 
+标准的离线训练
+让模型接触的是\textit{易负样本}，其模式与模型自身的失败分布相距甚远。
+改为挖掘模型自身的失败并在其上训练，相当于施加\emph{定向的负梯度}，在模型易错处精修决策边界。
+
+
+
+\textbf{挑战~\circled{2} 形式语言中的序列级惩罚。}
+同策略难负样本虽然提供了精确的学习信号，但把挖掘到的全部失败都加入
+训练集，对 Verilog 这类形式语言并不合适，因为 KTO 的负梯度会均匀作用于所生成的整个 token 序列。
+在自然语言中，单个 token 的错误很少使整段输出失效；
+而在 Verilog 中，一个位置错误的 token 就会使整个设计失败。
+一个结构正确的模块会因一处语法错误而被整体惩罚，其中也包括
+占多数的合法 Verilog token。反复暴露会削弱模型的基础 Verilog 词汇能力。把挖掘到的全部语法失败都纳入训练，
+会使语法错误率回升到接近基线的水平
+（第~\ref{sec:main_results} 节），证实了这一效应。
+ 
+
+\textbf{解决方案~\circled{2} 语法—综合分区与正样本锚定。}
+为应对这一挑战，\texttt{VeriTune} 把挖掘到的失败 $\mathcal{D}_{\text{on}}^{-}$ 划分为综合失败
+（$\mathcal{D}_{\text{on, synth}}^{-}$）与语法失败
+（$\mathcal{D}_{\text{on, syntax}}^{-}$）。综合失败代表从根本上
+错误的硬件模式（\textit{例如}多驱动网络、缺失模块），对整段序列施加惩罚是合理的，因此全部加入。对语法
+失败，只保留与综合失败数量相匹配的均衡子集，
+以在不侵蚀模型 Verilog 词汇能力的前提下提供负向反馈。为进一步防止这种退化，我们引入\textit{正样本锚定}，其灵感来自
+经验回放~\cite{lin1992experiencereplay}：从模型自身
+可综合的生成结果（$\mathcal{D}_{\text{on}}^{+}$）中采样，把模型锚定到
+它本已正确产出的模式上。这平衡了难负样本，在解决结构性盲点的同时保持 Verilog 的流畅性。
+
+\begin{figure}
+    \centering
+% \end{figure}
+    \includegraphics[width=0.985\linewidth]{figures/error_distribution_hetch.pdf}
+    \smallerspacecaption
+    \caption{错误分布：同一批提示上，离策略数据（$p_{\text{data}}^{-}$）与 $\pi_1$ 的同策略失败（$p_{\pi_1}^{-}$）对比。}
+    \label{fig:on_policy_vs_off_policy}
+
+\vspace{5pt}
+% \begin{figure}
+    \includegraphics[width=0.9\linewidth]{figures/two_panel_failures_final.pdf}
+     \smallerspacecaption
+    \caption{阶段 1 之后的跨模型失败分析。(a)~按错误类型统计的失败次数。(b)~各错误类别的综合失败画像。}
+    \label{fig:cross_model_profiles}
+\end{figure}
+
+\subsection{跨模型知识迁移}
+\label{sec:cross_model}
+
+
+\indent\textbf{挑战~\circled{3} 单一模型的失败覆盖有限。}
+同策略挖掘本质上受限于目标模型的假设空间。
+图~\ref{fig:cross_model_profiles} 展示了三个阶段 1
+模型（$\pi_1$）的失败画像，它们都在相同的 $\mathcal{D}_{\text{train}}$ 上对齐。各模型的画像
+仍然彼此不同：Qwen-7B 以未解析参数为主，Llama-3.1-8B 以错误的端口声明为主，QwenCoder-7B 以缺失层次结构为主。相同的对齐
+数据并没有让它们的失败模式趋同，这些差异反映的是预训练与架构上的差异。此外，当某模型在某提示上持续失败时，
+自我挖掘只能告诉它该避免什么，却提供不了可供学习的正确实现。
+
+
+\textbf{解决方案~\circled{3} 跨模型知识迁移。} 为把学习信号扩展到单一模型的经验之外，
+\texttt{VeriTune} 借助多个架构与预训练各异的开源 LLM
+（图~\ref{fig:VeriTune_framework}，阶段 2b），按如下方式同时应对上述两个局限。
+
+
+
+\noindent\textbf{预防性负样本注入。} 
+辅助模型提供的，是目标模型尚未犯过的失败。目标模型自身的失败已由其同策略挖掘捕捉，而这里的缺口在于那些目标模型通过、
+但辅助模型失败的提示。我们把这些辅助模型的失败注入训练池，
+让目标模型接触它可能产生却尚未产生的非法结构模式，
+从而学会预防性地规避它们。
+
+
+
+\noindent\textbf{跨模型成功迁移。} 与自然语言中跨模型迁移可能带来风格不一致不同，Verilog 的形式化语法使得任何可综合的设计都是有效的训练信号。
+因此，在目标模型失败而辅助模型成功的提示上，我们把辅助模型的可综合输出作为可取样本、把目标模型的失败作为不可取样本。
+二者各自独立进入 KTO 目标，从而在无需成对偏好的情况下实现迁移。
+
+\subsection{阶段 3：增广重训练}
+\label{sec:stage3}
+
+
+
+
+\indent\textbf{挑战~\circled{4} 迭代优化下的不稳定性。}
+同策略增广数据构造成
+% \vspace{-10pt}
+\begin{equation}
+\mathcal{D}_{\text{on}} = \mathcal{D}_{\text{on, synth}}^{-} \cup \text{Sample}(\mathcal{D}_{\text{on, syntax}}^{-}) \cup \text{Sample}(\mathcal{D}_{\text{on}}^{+})
+\end{equation}
+一种直观做法是从 $\pi_1$ 出发，用
+$\mathcal{D}_{\text{on}} \cup \mathcal{D}_{\text{cross}}$ 继续做偏好优化，其中
+$\mathcal{D}_{\text{cross}}$ 表示跨模型迁移数据。然而，这些
+负样本来自模型自身，会把惩罚集中在其当前的
+生成模式上。若没有足够的正样本相抗衡，模型会学到：
+避免被综合拒绝的最佳方式就是干脆不生成功能代码。这种\textit{生成坍缩}会产生自然语言指令与
+仅含注释的骨架（\textit{例如} \texttt{//...}）而非 Verilog，其量化结果见第~\ref{sec:stability} 节。
+
+
+
+\textbf{解决方案~\circled{4} 从基座模型重训练。} 我们构造最终
+训练集
+$\mathcal{D}_{\text{aug}} = \mathcal{D}_{\text{train}} \cup \mathcal{D}_{\text{on}} \cup \mathcal{D}_{\text{cross}}$，
+丢弃中间权重，从基座模型 $\pi_0$ 重新训练
+（图~\ref{fig:VeriTune_framework}，阶段 3）。这样可把模型重新锚定到其
+预训练知识（第~\ref{sec:kto_objective} 节中的 $\pi_\text{ref}$），并让可取样本继续作为主动学习信号，
+在避免迭代微调不稳定性的同时，把原始训练数据与挖掘到的综合反馈结合起来。

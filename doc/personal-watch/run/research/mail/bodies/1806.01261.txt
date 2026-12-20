@@ -1,0 +1,14 @@
+Dear Dr. Battaglia,
+
+I am Yang Liu, a researcher working on LLM agents (https://foamliu.github.io/). Your 2018 paper gave us a vocabulary for something we kept rediscovering while turning circuit netlists into graphs: design choices that look like architecture are really relational inductive biases.
+
+We are building graph-structured tasks (packages as nodes, nets as edges, whole design as a global attribute) and want to use your Graph Network block as the shared primitive. Three questions:
+
+1. In the GN block, is the edge→node→global update order (versus a symmetric node→edge order, or extra recurrent message-passing steps) what matters most when a task depends on long-range connectivity such as clock or power nets?
+2. For small graphs (hundreds to a few thousand nodes), do you recommend tying parameters across message-passing steps, or unrolling with separate per-step parameters?
+3. What is a practical early signal that a task exceeds the 1-WL-style expressiveness of simple message passing, so we know to pay for higher-order structure rather than just adding layers?
+
+Understanding these will directly shape how we design and score our EDA graph tasks. Thank you for reading.
+
+Best regards,
+Yang Liu

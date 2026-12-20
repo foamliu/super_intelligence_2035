@@ -1,0 +1,16 @@
+Dear Professor Friedman,
+
+I am Yang Liu, and I build execution-verifiable EDA benchmarks for LLM coding agents (homepage: https://foamliu.github.io/). I have been re-reading your Proceedings of the IEEE review "Clock distribution networks in synchronous digital integrated circuits" while defining how a clock-tree task should be scoreable rather than judged by a script's exit code.
+
+Three questions on that review:
+
+1) When a design moves from a buffered H-tree to a clock mesh/grid, the review frames the trade-off through skew and jitter budgets. In your experience, what single measurable quantity best signals that an H-tree has become insufficient under on-chip variation - worst-case skew alone, or the skew-to-insertion-delay ratio?
+
+2) Your skew/jitter decomposition is very clean conceptually. For a reproducible check, can observed skew be separated into a systematic (RC/tree imbalance) part and a random (process variation) part with only public data, or does that split need foundry statistics?
+
+3) Does low-power clock gating meaningfully change the insertion-delay/skew budget, or is it largely orthogonal to the distribution topology?
+
+Thank you for your time.
+
+Best regards,
+Yang Liu

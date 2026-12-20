@@ -1,0 +1,56 @@
+\section{The EDAGoat Optimization Workflow}
+\label{sec:method}
+Figure~\ref{fig:method} follows the agent from the original project and frozen skill library to one independently evaluated build. Each skill pairs an optimization pattern with a validation template. Mandatory validation (MV) mode retains optimization enhancement (OE) and adds controller-enforced checks.
+
+\subsection{Starting a Search from the Original Project}
+Each search starts from its own copy of $B_0$ in a CLI harness with tools to edit, build, run, and profile. All agents receive the same task contract (Table~\ref{tab:tasks}); \ours\ agents also get the frozen library as read-only files. A deterministic rule-based controller, not an LLM judge, records the source and build hash of each candidate and charges builds, profiling, and tests to the search budget.
+
+\subsection{Cross-Project Optimization Patterns and Validation Templates}
+\label{sec:patterns}
+We distill general GPU acceleration priors and early diagnostic traces on public inputs into four \emph{cross-project optimization patterns} and a set of \emph{generalizable validation templates} (Fig.~\ref{fig:method}(b)). We freeze the same library for all five projects before evaluation. It contains no project names, file paths, function signatures, source patches, or descriptions of a particular codebase. The agent inspects the solver, checks a pattern's preconditions, and chooses the representation and thread mapping. The agents produced the examples below.
+
+\textbf{Bounded-state register specialization.} When local state has a known bound, the agent can replace dynamic indexing with fixed register slots or a packed integer. In CULS it kept up to four cut leaves in registers in truth-variable order. In XP it packed the bid and tie-breaking bidder ID into one integer whose ordering preserves the auction winner.
+
+\textbf{Dependency-tracked incremental reuse.} The agent traces reads and writes to determine which state a local change invalidates. It reused cumulative cost prefixes on unaffected IG tracks, logic-level boundaries for narrow CULS levels, and buffers across DP calls after checking which outputs remained live. In each case, the next consumer determines when an invalidated value must be refreshed.
+
+\textbf{Competitive-selection state compaction.} When only the winner survives a bidding round, one record per item can replace a dense bid matrix. The agent applied this pattern in both DP and XP, preserving bid order and deterministic tie-breaking in each placer.
+
+\textbf{Warp/block-cooperative subproblem partitioning.} The agent assigns an irregular object or dense submatrix to cooperating lanes that share on-chip state. In DP it split force accumulation across four lanes for cells spanning more than 64 bins. In GCS it mapped independent RC or stage matrix inversions to blocks, with warps sharing pivot data and broadcasting elimination coefficients. Participating lanes must see the pivot row before updating dependent rows. Matrices that exceed on-chip capacity take the original path.
+
+\textbf{Validation templates} specify how to test an invariant against a trusted reference. For cache reuse, a test populates the cache, changes one dependency, and compares the next output with a fresh computation. The template applies to routing costs and placement density maps alike. The agent writes the native driver, chooses a legal input that exercises the edit, and checks the affected outputs.
+
+\subsection{The Optimization Loop and Its Validation Requirements}
+\label{sec:modes}
+In Fig.~\ref{fig:method}(c), OE lets the agent decide what to test and retain. MV strengthens two steps: \emph{Validate/measure} requires evidence from the current build, and \emph{Repair/retain} uses that evidence to decide whether the build can advance.
+
+\subsubsection{Optimization Enhancement Mode}
+\textbf{Read and profile.} The agent uses a skill to identify a suspected bottleneck and inspects the relevant stage, profiling it when needed. In CULS, the rewrite kernel indexes cut leaves dynamically even though a cut has at most four leaves (Fig.~\ref{fig:cut-skill}(a)). The agent checks the bound at the callers before changing the representation.
+
+\textbf{Edit and build.} The agent traces each cut from construction through comparison to truth-table evaluation. Four explicit register slots replace dynamic indexing, but every writer and reader must preserve leaf position and sign (Fig.~\ref{fig:cut-skill}(b)). The mapping in panel~(c) gives one lane ownership of the mutable cut set; disjoint slot ownership is also valid.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.91\columnwidth]{figures/ordered-cut-skill.pdf}
+\caption{\textbf{CULS ordered-cut optimization.} (a) A bounded cut (\& is AND; circles are inversions). (b) Register slots keep truth-variable order. (c) Ownership and combinational equivalence checking (CEC) guard the rewrite.}
+\label{fig:cut-skill}
+\end{figure}
+
+\textbf{Validate and measure.} On public circuits, the agent checks combinational equivalence and the bounds on AND count and depth. It may add its own diagnostics and times the complete rewrite to see whether faster leaf access speeds up the solver.
+
+\textbf{Repair or retain.} Failed checks send the agent back to the affected code. In one CULS search, Astra compared further loop unrolling with the retained register-cut build, swapped their timing order to rule out run-order bias, and discarded the extra unrolling. The next edit started from the faster retained build.
+
+\subsubsection{Mandatory Validation Mode}
+\label{sec:mandatory}
+
+\textbf{Validate and measure.} The agent checks each property its edit could violate, comparing against $B_0$ or an independent reference. The cut in Fig.~\ref{fig:cut-skill}(a) computes $(\neg a \land b) \land (c \land d)$. On input $(0,1,1,1)$ it returns~1; with $a$ and $b$ swapped, it returns~0. Comparing all 16 assignments checks the complete truth table. The controller marks the current build \texttt{READY} only if the recorded tests ran successfully on its source tree and build hash, cover each changed component as the project policy requires, and leave no earlier failure unresolved; otherwise it returns \texttt{INCOMPLETE}.
+
+Each project policy is derived from Table~\ref{tab:tasks} and frozen before evaluation. \emph{CULS} gates nomination on equivalence, AND count, and depth for all four public circuits. The agent chooses targeted checks for edits such as cut reordering. \emph{IG} requires a \texttt{READY} assessment tied to successful current-build executions before profiling, evaluation, comparison, or nomination. A cached routing prefix needs a legal update sequence and a reference that exposes stale costs. Storage edits need a peak-memory bound and a fallback for larger inputs.
+
+\emph{DP} checks CUDA density output against a reference on clipped bin overlaps. Buffer reuse requires successive calls with changed input and checks of outputs that must survive the second call. \emph{XP} compares parsed database fields with $B_0$. A reorder edit requires cases that distinguish duplicate-pin order from the limit on collected pin occurrences. Before measurement or nomination, both project policies require tests of the changed component on the current build. A test must compare all supplied outputs and reject a deliberately incorrect result; the agent must account for earlier failures before advancing.
+
+\emph{GCS} links each changed timing function to the test entry points that execute it. Tests follow the producer and consumer of each changed matrix, covering its orientation, both signal transitions, and the timing fields that depend on them. The controller withholds performance timings from correctness and repair feedback until the build is \texttt{READY}.
+
+\textbf{Repair or retain.} An \texttt{INCOMPLETE} assessment identifies missing evidence or a failed relation. The agent can repair the implementation, fix a faulty test driver, or revert to an earlier validated build. After a source edit, the agent must rerun the affected checks on the revised build. A later failure reopens validation. Complete-solve timing then guides retention or nomination. Diagnostics, builds, and repairs count against the search budget.
+
+\subsection{Final Candidate Submission and Evaluation}
+The agent uses development checks and timing to select one build $P$ as its final candidate. Nomination closes the search and fixes the build for independent evaluation (Fig.~\ref{fig:method}(d)).

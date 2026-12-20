@@ -1,0 +1,291 @@
+%%
+%% This is file `sigconf.tex',
+%% generated with the docstrip utility.
+%%
+%% The original source files were:
+%%
+%% samples.dtx  (with options: `all,proceedings,sigconf')
+%% 
+%% IMPORTANT NOTICE:
+%% 
+%% For the copyright see the source file.
+%% 
+%% Any modified versions of this file must be renamed
+%% with new filenames distinct from sigconf.tex.
+%% 
+%% For distribution of the original source see the terms
+%% for copying and modification in the file samples.dtx.
+%% 
+%% This generated file may be distributed as long as the
+%% original source files, as listed above, are part of the
+%% same distribution. (The sources need not necessarily be
+%% in the same archive or directory.)
+%%
+%%
+%% Commands for TeXCount
+%TC:macro \cite [option:text,text]
+%TC:macro \citep [option:text,text]
+%TC:macro \citet [option:text,text]
+%TC:envir table 0 1
+%TC:envir table* 0 1
+%TC:envir tabular [ignore] word
+%TC:envir displaymath 0 word
+%TC:envir math 0 word
+%TC:envir comment 0 0
+%%
+%% The first command in your LaTeX source must be the \documentclass
+%% command.
+%%
+%% For submission and review of your manuscript please change the
+%% command to \documentclass[manuscript, screen, review]{acmart}.
+%%
+%% When submitting camera ready or to TAPS, please change the command
+%% to \documentclass[sigconf]{acmart} or whichever template is required
+%% for your publication.
+%%
+%%
+\documentclass[sigconf]{acmart}
+%%
+%% \BibTeX command to typeset BibTeX logo in the docs
+\AtBeginDocument{%
+  \providecommand\BibTeX{{%
+    Bib\TeX}}}
+
+%% Rights management information.  This information is sent to you
+%% when you complete the rights form.  These commands have SAMPLE
+%% values in them; it is your responsibility as an author to replace
+%% the commands and values with those provided to you when you
+%% complete the rights form.
+% \setcopyright{acmlicensed}
+
+\copyrightyear{2026}
+\acmYear{2026}
+\setcopyright{cc}
+\setcctype{by-nc-nd}
+\acmConference[AMI '26]{The 1st International Workshop on Agentic Multimodal Intelligence: Models, Benchmarks, and Applications}{November 10--14, 2026}{Rio de Janeiro, Brazil}
+\acmBooktitle{The 1st International Workshop on Agentic Multimodal Intelligence: Models, Benchmarks, and Applications (AMI '26), November 10--14, 2026, Rio de Janeiro, Brazil}
+\acmDOI{10.1145/3841452.3841490}
+\acmISBN{979-8-4007-2941-6/2026/11}
+
+\usepackage{pifont}
+
+\newcommand{\cmark}{\ding{51}}
+\newcommand{\xmark}{\ding{55}}
+%%
+%% Submission ID.
+%% Use this when submitting an article to a sponsored event. You'll
+%% receive a unique submission ID from the organizers
+%% of the event, and this ID should be used as the parameter to this command.
+%%\acmSubmissionID{123-A56-BU3}
+
+%%
+%% For managing citations, it is recommended to use bibliography
+%% files in BibTeX format.
+%%
+%% You can then either use BibTeX with the ACM-Reference-Format style,
+%% or BibLaTeX with the acmnumeric or acmauthoryear sytles, that include
+%% support for advanced citation of software artefact from the
+%% biblatex-software package, also separately available on CTAN.
+%%
+%% Look at the sample-*-biblatex.tex files for templates showcasing
+%% the biblatex styles.
+%%
+%%
+%% The majority of ACM publications use numbered citations and
+%% references.  The command \citestyle{authoryear} switches to the
+%% "author year" style.
+%%
+%% If you are preparing content for an event
+%% sponsored by ACM SIGGRAPH, you must use the "author year" style of
+%% citations and references.
+%% Uncommenting
+%% the next command will enable that style.
+%%\citestyle{acmauthoryear}
+
+
+%%
+
+% ---------------- 中文适配（唯一允许的新增）----------------
+\usepackage{xeCJK}
+\setCJKmainfont{Noto Serif CJK SC}[BoldFont=Noto Sans CJK SC]
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\xeCJKsetup{CJKecglue={\hskip 0.08em plus 0.04em minus 0.02em}}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+\AtBeginDocument{\renewcommand{\refname}{参考文献}\renewcommand{\abstractname}{摘要}\renewcommand{\figurename}{图}\renewcommand{\tablename}{表}}
+
+%% end of the preamble, start of the body of the document source.
+\begin{document}
+
+%%
+%% The "title" command has an optional parameter,
+%% allowing the author to define a "short title" to be used in page headers.
+\title{MM-SkillBench 与 MM-SkillRouter：面向智能体的多模态技能基准与路由}
+\titlenote{本工作完成于 HiDream.ai。}
+%%
+%% The "author" command and its associated commands are used to define
+%% the authors and their affiliations.
+%% Of note is the shared affiliation of the first two authors, and the
+%% "authornote" and "authornotemark" commands
+%% used to denote shared contribution to the research.
+\author{Siqi Wan}
+\affiliation{%
+  \institution{University of Science and Technology of China}
+  % \authornote{This work was performed at HiDream.ai.}
+  \city{Hefei}
+  %\state{Ohio}
+  \country{China}
+}
+\email{wansiqi4789@mail.ustc.edu.cn}
+\orcid{0009-0003-7958-3041}
+
+
+\author{Jingwen Chen}
+\affiliation{%
+  \institution{HiDream.ai Inc.}
+  \city{Beijing}
+  \country{China}
+}
+\email{chenjingwen@hidream.ai}
+\orcid{0000-0002-7917-6003}
+
+
+\author{Yehao Li}
+\affiliation{%
+  \institution{HiDream.ai Inc.}
+  \city{Beijing}
+  \country{China}
+}
+\email{liyehao@hidream.ai}
+\orcid{0000-0002-9603-1113}
+
+\author{Yingwei Pan}
+\affiliation{%
+  \institution{HiDream.ai Inc.}
+  \city{Beijing}
+  \country{China}
+}
+\email{pandy@hidream.ai}
+\orcid{0000-0002-4344-8898}
+
+\author{Ting Yao}
+\affiliation{%
+  \institution{HiDream.ai Inc.}
+  \city{Beijing}
+  \country{China}
+}
+\email{tiyao@hidream.ai}
+\orcid{0000-0001-7587-101X}
+
+\author{Tao Mei}
+\affiliation{%
+  \institution{HiDream.ai Inc.}
+  \city{Beijing}
+  \country{China}
+}
+\email{tmei@hidream.ai}
+\orcid{0000-0002-5990-7307}
+
+%%
+%% By default, the full list of authors will be used in the page
+%% headers. Often, this list is too long, and will overlap
+%% other information printed in the page headers. This command allows
+%% the author to define a more concise list
+%% of authors' names for this purpose.
+\renewcommand{\shortauthors}{Siqi Wan et al.}
+
+%%
+%% The abstract is a short summary of the work to be presented in the
+%% article.
+\begin{abstract}
+智能体的性能日益取决于理解、选择与复用外部技能的能力。
+%
+近期的技能路由方法开始通过将每个技能编码为文本表示，再为给定用户请求检索最相关技能，从而为智能体配备合适技能。
+% 
+然而，仅使用文本的技能可能不足以捕获智能体执行所需的全部信息。
+% 
+尤其对于多模态任务，这种纯文本形式会削弱检索信号，并限制多模态智能体依据视觉语境选择技能的能力。
+% 
+尽管技能路由最近取得进展，面向智能体的多模态技能检索学习仍很大程度上未被探索。
+% 
+为填补这一空白，我们提出 MM-SkillBench，一个大规模多模态技能基准。
+MM-SkillBench 包含 34,421 条多模态技能训练样本，以及覆盖 13 个类别的 500 条评测查询。
+为支持多模态技能检索，我们首先为每个技能配备视觉技能卡、文本技能摘要与结构化模式，以检索友好的形式组织其意图、输入、输出、约束、执行流程与视觉语义。
+随后，我们识别需要多模态查询的技能样本（例如涉及截图、视觉示例或基于图像的观测的请求），并为这些样本合成带有视觉输入的对应查询。
+在此基准之上，我们提出 MM-SkillRouter，首个面向多模态智能体的技能路由器。
+MM-SkillRouter 首先利用多模态技能表示检索候选技能，再对它们进行重排以实现细粒度的查询--技能匹配。
+实验表明，MM-SkillRouter 持续提升多模态技能选择，达到 0.698\% Hit@1，并优于基线 24.2\%，这说明多模态技能形式化提供了额外且更强的技能表示，并为更准确的多模态智能体技能路由提供了可行路径。
+\end{abstract}
+
+
+
+%%
+%% The code below is generated by the tool at http://dl.acm.org/ccs.cfm.
+%% Please copy and paste the code instead of the example below.
+%%
+\begin{CCSXML}
+<ccs2012>
+   <concept>
+       <concept_id>10010147.10010178.10010224</concept_id>
+       <concept_desc>Computing methodologies~Computer vision</concept_desc>
+       <concept_significance>500</concept_significance>
+       </concept>
+ </ccs2012>
+\end{CCSXML}
+
+\ccsdesc[500]{Computing methodologies~Computer vision}
+
+%%
+%% Keywords. The author(s) should pick words that accurately describe
+%% the work being presented. Separate the keywords with commas.
+\keywords{多模态大语言模型, 智能体, 技能路由}
+%% A "teaser" image appears between the author and affiliation
+%% information and the body of the document, and typically spans the
+%% page.
+% \begin{teaserfigure}
+%  \includegraphics[width=\textwidth]{sampleteaser}
+%   \caption{Seattle Mariners at Spring Training, 2010.}
+%   \Description{Enjoying the baseball game from the third-base
+%   seats. Ichiro Suzuki preparing to bat.}
+%   \label{fig:teaser}
+% \end{teaserfigure}
+
+% \received{20 February 2007}
+% \received[revised]{12 March 2009}
+% \received[accepted]{5 June 2009}
+
+%%
+%% This command processes the author and affiliation and title
+%% information and builds the first part of the formatted document.
+\maketitle
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=1.0\linewidth]{figs/intro.pdf}
+  \vspace{-0.25in}
+  \caption{先前的技能路由器以纯文本形式为用户查询检索外部技能，限制了实际多模态任务中的路由准确率。
+  MM-SkillBench 通过将每个技能表示为视觉技能卡、文本技能摘要与模式来解决这一问题。
+  在此基准之上，MM-SkillRouter 通过两阶段检索框架学习多模态查询--技能匹配，从而在大规模技能池上实现准确的技能路由。
+}
+  \label{fig:intro}
+  \vspace{-0.2in}
+\end{figure}
+
+
+\input{sections/intro}
+\input{sections/relatedwork}
+\input{sections/tech}
+% \input{sections/dataset}
+\input{sections/exp}
+\input{sections/conclusion}
+
+
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{ref}
+
+\end{document}
+\endinput
+%%
+%% End of file `sigconf.tex'.

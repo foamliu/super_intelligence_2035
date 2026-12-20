@@ -1,0 +1,14 @@
+曾老师，您好：
+
+我是刘杨，做 LLM agent 方向的研究，主页 https://foamliu.github.io/。
+
+读了你们的《AgentTuning》。我们正用真实环境的交互轨迹做后训练，想在提升 agent 能力的同时不牺牲通用能力，你们把 AgentInstruct 与通用指令混合微调的思路很契合我们的问题。
+
+1. AgentInstruct 与通用指令的混合比例，你们测过 agent 能力与 MMLU/GSM8K 的折中曲线吗？是否需要对通用数据 replay 才能压住遗忘？
+2. 用 Task Derivation + Self-Instruct 构造轨迹时，如何判定一条轨迹「成功且可学」？失败或含错误步骤的轨迹保留吗、比例多少？
+3. AgentLM-70B 在「未见 agent 任务」上接近 GPT-3.5-turbo——这里「未见」按任务类型还是按工具/环境划分？跨环境迁移有何经验？
+
+感谢你们开源 AgentInstruct 与模型，让复现可行。
+
+祝好，
+Yang Liu

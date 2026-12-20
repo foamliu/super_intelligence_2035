@@ -1,0 +1,64 @@
+\usepackage{xspace}
+\usepackage{subcaption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,shapes.geometric,shapes.misc,decorations.pathreplacing,patterns}
+\usepackage{pgfplots}
+\usepgfplotslibrary{fillbetween,groupplots}
+\pgfplotsset{compat=1.18}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\newcommand{\sys}{PCBUnit\xspace}
+\newcommand{\nosection}[1]{\addvspace{3pt}\noindent\textbf{#1}}
+
+\newcommand{\riskEnd}{24.2}
+
+\newcommand{\riskBenchEnd}{24.2}
+\newcommand{\riskListed}{118}
+\newcommand{\hrAuditTotal}{45}
+\newcommand{\hrAuditTrue}{42}
+
+\newcommand{\hrAuditAbsMax}{7}
+
+\newcommand{\tiersCpuThree}{4.55}
+\newcommand{\simbCpu}{25,900}
+\newcommand{\simbRatio}{5,710}
+\newcommand{\simbAllPct}{21\%}
+
+\input{figure/style/palette.tex}
+\definecolor{cNavy}{HTML}{1B2F4E}
+\colorlet{cNeutral}{cInkSoft}
+
+\pgfplotsset{
+  bl/.style={
+    axis line style={cNavy,line width=.5pt},
+    tick style={cNavy,line width=.4pt},
+    tick align=outside,
+    every tick label/.append style={font=\scriptsize,text=cNavy},
+    label style={font=\scriptsize,text=cNavy},
+    title style={font=\scriptsize\bfseries,text=cNavy},
+    legend style={font=\scriptsize,draw=none,fill=none},
+    grid style={cGrid,line width=.3pt},
+    /pgf/number format/1000 sep={,}},
+}
+\tikzset{
+  blbox/.style={draw=cNavy,line width=.5pt,rounded corners=1.5pt,fill=white,font=\scriptsize,align=center,inner sep=2.5pt},
+  bldark/.style={draw=cNavy,fill=cNavy,text=white,rounded corners=1.5pt,font=\scriptsize\bfseries,align=center,inner sep=2.5pt},
+  blarrow/.style={-{Latex[length=3.5pt,width=3pt]},cNavy,line width=.6pt},
+  bltag/.style={font=\scriptsize\itshape,text=cNeutral},
+}
+
+\setlength{\emergencystretch}{1.5em}
+
+\setlength{\textfloatsep}{6pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{6pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\dblfloatsep}{6pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\captionsetup{skip=3pt}
+
+\settopmatter{printfolios=true}

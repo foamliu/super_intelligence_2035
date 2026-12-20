@@ -1,0 +1,13 @@
+肖老师您好：
+
+我是刘杨，做 LLM agent 评测相关研究（https://foamliu.github.io/）。读到您的 AI coding-agent guard 执行完整性工作，AEIF 把 guard 决策、host 中介与工具实际效果分开核验，正对应我们关心的 PreToolUse 白名单边界。
+
+想请教三点：
+1. 在 2,639 个公开 hook 脚本中发现 422 个静态 fail-open（16.0%）与 10 个 hook-time injection；这些失效更多源于 guard 权限过大、宿主未强制执行拒绝，还是 hook 解析嵌套 JSON 出错？
+2. Strict Decision–Effect Inconsistency 用 aeif_tracer 逐调用把未授权效果归因到被拒调用，实践中它最难覆盖的是哪类副作用（后台进程、异步写入、网络请求）？
+3. 对短生命周期、按任务隔离的沙箱，应优先把 guard 权限降到最小，还是在宿主侧加统一中介？可观测性覆盖不足时如何避免把 INCONCLUSIVE 误报成通过？
+
+感谢您的工作。
+
+祝好，
+Yang Liu

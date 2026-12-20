@@ -1,0 +1,335 @@
+\section{Experiments}
+\label{sec:experiments}
+
+
+
+\subsection{Experimental Setup}
+
+\noindent \textbf{Benchmark and Evaluation Protocol.}
+We evaluate all methods on MM-SkillBench.
+%, which contains 34,421 training instances and 500 held-out evaluation queries across 13 skill categories, as shown in Fig.~\ref{fig:categories}.
+Each evaluation query is associated with one target skill, and all methods retrieve from the same complete skill pool.
+Following the formulation in Sec.~\ref{sec:benchmark}, a query may contain text, an image, or both, while a skill may be represented using its textual summary, structured schema, visual skill card, or their combination.
+Unless otherwise specified, we adopt the full multimodal setting:
+\begin{equation}
+q_i=(x_i,I_i),
+\qquad
+m_j=
+\left(
+t_j,
+\mathrm{Serialize}(z_j),
+v_j^{*}
+\right),
+\end{equation}
+where $x_i$ and $I_i$ denote the textual and visual components of query $q_i$, either of which may be absent.
+The skill representation $m_j$ consists of the textual summary $t_j$, the serialized structured schema $\mathrm{Serialize}(z_j)$, and the selected visual skill card $v_j^{*}$.
+
+
+\noindent \textbf{Evaluation Metrics.}
+We evaluate our skill routing using Hit@1, MRR@10, and Recall@K for
+$K\in\{10,20,50\}$.
+Hit@1 measures the proportion of evaluation queries for which the correct target skill is successfully ranked in the first position.
+MRR@10 measures the reciprocal rank of the target skill when it appears within the top 10 retrieved results, thereby reflecting its overall ranking position.
+Recall@K measures the proportion of evaluation queries for which the target skill is successfully included among the top $K$ retrieved candidate skills.
+Higher values consistently indicate better retrieval and ranking performance for all reported evaluation metrics.
+
+
+\noindent \textbf{Baselines.}
+We compare MM-SkillRouter with general-purpose multimodal embedding models, including VLM2Vec-V2~\cite{meng2025vlm2vecv2}, Ops-MM-Embedding~\cite{opensearchai2025opsmmembedding}, UniME-V2~\cite{gu2025unimev2}, ColNomic-Embed-Multimodal~\cite{nomicai2025colnomic}.
+We also compare against widely used text embedding models and existing skill-routing methods, including Qwen3-Embedding~\cite{zhang2025qwen3embedding} and SkillRouter~\cite{zheng2026skillrouter}.
+All methods are evaluated on MM-SkillBench under a unified retrieval protocol, using the same routing targets and the complete candidate skill pool.
+Multimodal methods are evaluated using the original benchmark inputs, which preserve both textual and visual information.
+For text-only methods, we construct a corresponding image-free evaluation setting by removing visual inputs from both the query and skill representations, while retaining exactly the same evaluation queries, target skills, candidate skills, and full-pool retrieval setting.
+
+
+\noindent \textbf{Implementation Details.}
+We initialize MMSR-Emb from a pretrained Qwen3-VL embedding model.
+For each query, we construct ten hard negatives using semantically similar skills, skills with overlapping lexical content, and skills from the same category.
+The retriever is trained for one epoch with an in-batch InfoNCE objective.
+To train MMSR-Rank, the trained retriever first retrieves the top-20 candidates for each training query.
+The cross-encoder then jointly scores the query and each candidate and is optimized using listwise cross-entropy over the retrieved candidate set.
+During inference, all skill embeddings are precomputed.
+MMSR-Emb retrieves an initial candidate set from the complete skill pool, after which MMSR-Rank produces the final ordering of the top-20 candidates.
+
+
+
+
+
+\begin{table}[t]
+% \vspace{-10pt}
+\centering
+\small
+\resizebox{0.49\textwidth}{!}{
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+\textbf{Model} & 
+\textbf{Params} &
+\textbf{Hit@1} & 
+\textbf{MRR@10} &
+\textbf{R@10} &
+\textbf{R@20} &
+\textbf{R@50} \\
+\midrule
+VLM2Vec-V2 \cite{meng2025vlm2vecv2} & 2B & 0.270 & 0.339 & 0.514 & 0.604 & 0.726 \\
+Ops-MM-Emb \cite{opensearchai2025opsmmembedding}& 8B & 0.392 & 0.485 & 0.692 & 0.772 & 0.848 \\
+UniME-V2 \cite{gu2025unimev2}& --  & 0.286 & 0.362 & 0.554 & 0.618 & 0.736 \\
+
+ColNomic-Embed \cite{nomicai2025colnomic}& -- & 0.250 & 0.349 & 0.554 & 0.611 & 0.704\\
+\textbf{MMSR-Emb} & 2B & \textbf{0.588} & \textbf{0.668} & \textbf{0.833} & \textbf{0.907} & \textbf{0.952} \\
+
+% \textbf{MM-SkillRouter-8B} & 8B \\
+\bottomrule
+\end{tabular}
+}
+\caption{
+Main multimodal retrieval results on MM-SkillBench.
+The default setting uses multimodal queries and multimodal skill representations.
+Higher is better for all metrics.
+}
+\label{tab:encoder_results_main}
+\vspace{-0.1in}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\resizebox{0.49\textwidth}{!}{
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+\textbf{Model} &
+\textbf{Hit@1} &
+\textbf{MRR@10} &
+\textbf{R@10} &
+\textbf{R@20} &
+\textbf{R@50} \\
+\midrule
+Qwen3-Emb-0.6B \cite{zhang2025qwen3embedding}& 0.502 & 0.586 & 0.770 & 0.826 & 0.874 \\
+Qwen3-Emb-8B \cite{zhang2025qwen3embedding} & 0.508 & 0.597 & 0.786 & 0.838 & 0.890 \\
+SR-Emb-0.6B \cite{zheng2026skillrouter} & 0.542 & 0.623 & 0.796 & 0.848 & 0.890 \\
+
+\midrule
+Qwen3VL-Emb-2B \cite{li2026qwen3vlembedding} (Text-only)
+ & 0.418 & 0.504 & 0.682 & 0.744 & 0.828 \\
+\textbf{MMSR-Emb-2B (Text-only)}
+& \textbf{0.563}
+& \textbf{0.645}
+& \textbf{0.818}
+& \textbf{0.854}
+& \textbf{0.951} \\
+\bottomrule
+\end{tabular}
+}
+\caption{Embedding retrieval performance on the text-only version of MM-SkillBench. Visual inputs/contexts are removed from both queries and skills.}
+\label{tab:text_only_emb}
+\vspace{-0.1in}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{0.45\textwidth}{!}{
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+\textbf{Query} &
+\textbf{Model} &
+\textbf{H@1} & 
+\textbf{MRR} &
+\textbf{R@10} &
+\textbf{R@20} &
+\textbf{R@50} \\
+\midrule
+Text-only
+& Base Emb
+& 0.418 & 0.505 & 0.703 & 0.757 & 0.824 \\
+Text-only
+& MMSR-Emb & 0.550 & 0.649 & 0.802 & 0.887 &0.937\\
+% \midrule
+
+
+Multimodal & MMSR-Emb & \textbf{0.588} & \textbf{0.668}
+& \textbf{0.833} & \textbf{0.907} & \textbf{0.952} \\
+
+\bottomrule
+\end{tabular}
+}
+% \color{red}
+\caption{
+Effect of query modality on skill retrieval.
+Text-only queries contain natural-language instructions, while multimodal queries contain visual evidence.
+}
+\label{tab:query_modality}
+\vspace{-0.2in}
+\end{table}
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+\textbf{Retriever + Reranker} &
+\textbf{Hit@1} &
+\textbf{MRR@10} &
+\textbf{R@10} &
+\textbf{R@20} &
+\textbf{R@50} \\
+\midrule
+UniME-V2-Emb-2B + UniME-V2-Rank-2B \cite{gu2025unimev2} & 
+0.425 & 0.502 & 0.662 & 0.680 &0.750 \\
+
+LamRA-Emb-8B + LamRA-Rank-8B \cite{liu2025lamra} &
+0.488 & 0.564 & 0.683 &0.686 & 0.842 \\
+
+Qwen3-VL-Emb-2B + Qwen3-VL-Rank-2B \cite{li2026qwen3vlembedding} &
+0.535 & 0.621 & 0.732 &0.787 &0.830 \\
+
+\textbf{MMSR-Emb-2B + MMSR-Rank-2B} & \textbf{0.698} & \textbf{0.777} & \textbf{0.842} & \textbf{0.890} & \textbf{0.942} \\
+\bottomrule
+\end{tabular}
+\caption{Retrieval + Reranking results on the multimodal version of MM-SkillBench.}
+\label{tab:mm_rerank}
+\vspace{-0.2in}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+\textbf{Retriever + Reranker} &
+\textbf{Hit@1} &
+\textbf{MRR@10} &
+\textbf{R@10} &
+\textbf{R@20} &
+\textbf{R@50} \\
+\midrule
+Qwen3-Emb-0.6B + Qwen3-Rank-0.6B \cite{zhang2025qwen3embedding}
+& 0.478 & 0.565 & 0.752& 0.804& 0.874 \\
+
+Qwen3-Emb-8B + Qwen3-Rank-8B \cite{zhang2025qwen3embedding}
+& 0.523 & 0.605 & 0.801& 0.855& 0.906 \\
+
+SR-Emb-0.6B + SR-Rank-0.6B \cite{zheng2026skillrouter}
+& 0.464 & 0.574 & 0.814 & 0.866 & 0.890 \\
+
+Qwen3-VL-Emb-2B + Qwen3-VL-Rank-2B \cite{li2026qwen3vlembedding} (Text-only)
+& 0.326 & 0.457 & 0.688 & 0.724 &0.828 \\
+
+\textbf{MMSR-Emb-2B + MMSR-Rank-2B (Text-only)}
+& \textbf{0.584} & \textbf{0.657} & \textbf{0.816} & \textbf{0.870} & \textbf{0.928} \\
+\bottomrule
+\end{tabular}
+\caption{Retrieval + Reranking results on the text-only version of MM-SkillBench.}
+\label{tab:text_only_rerank}
+\vspace{-0.2in}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Skill Representation} &
+\textbf{Hit@1} & 
+\textbf{MRR@10} &
+\textbf{R@10} &
+\textbf{R@20} &
+\textbf{R@50} \\
+\midrule
+
+Raw Skill Sources
+& 0.548 & 0.634 & 0.810 & 0.873 & 0.936 \\
+
+Text Summary ($t_j$)
+&0.562 & 0.640 & 0.815 & 0.888 & 0.942 \\
+
+
+
+Text Summary $t_j$ + Schema $z_j$
+& 0.563 & 0.645 & 0.818 & 0.854 & 0.951 \\
+
+Text Summary $t_j$ + Schema $z_j$ + Visual Card $v_j$
+& \textbf{0.588} & \textbf{0.668} & \textbf{0.833} & \textbf{0.907} & \textbf{0.952} \\
+
+\bottomrule
+\end{tabular}
+\caption{
+Effect of Text Summary $t_j$, Schema $z_j$, and Visual Card $v_j$ on skill retrieval.
+}
+
+\label{tab:skill_representation}
+\vspace{-0.2in}
+\end{table*}
+
+
+
+
+\subsection{Main Results}
+
+\noindent \textbf{Multimodal Skill Retrieval.}
+Table~\ref{tab:encoder_results_main} reports the retrieval results under the default MM-SkillBench setting, where both queries and skill representations contain multimodal information.
+MMSR-Emb achieves the best performance across all five metrics, reaching 0.588 Hit@1, 0.668 MRR@10, 0.833 R@10, 0.907 R@20, and 0.952 R@50.
+Compared with Ops-MM-Emb, the strongest general-purpose baseline in this setting, MMSR-Emb improves Hit@1 and MRR@10 by 19.6 and 18.3 percentage points, respectively.
+The gains remain consistent at larger retrieval cutoffs, with improvements of 14.1 points in R@10, 13.5 points in R@20, and 10.4 points in R@50.
+Notably, MMSR-Emb uses only 2B parameters but substantially outperforms the 8B Ops-MM-Emb model, indicating that the improvement does not result from a larger model size.
+Instead, the results suggest that training on multimodal query--skill pairs produces representations that are more suitable for skill-level relevance estimation than general-purpose multimodal embedding objectives.
+The particularly large gains in Hit@1 and MRR@10 show that MMSR-Emb not only retrieves the target skill within a broader candidate set, but also places it closer to the top of the ranking.
+
+\noindent \textbf{Text-only Skill Retrieval.}
+Table~\ref{tab:text_only_emb} evaluates retrieval after removing visual information from both queries and skills, allowing us to examine whether the improvement of MMSR-Emb depends entirely on multimodal inputs.
+Under this setting, MMSR-Emb-2B improves its pretrained Qwen3VL-Emb-2B backbone from 0.418 to 0.563 in Hit@1 and from 0.504 to 0.645 in MRR@10, corresponding to gains of 14.5 and 14.1 percentage points.
+It also raises R@10, R@20, and R@50 by 13.6, 11.0, and 12.3 points, respectively.
+These improvements show that routing-oriented training substantially changes embedding space even when only textual inputs are available.
+MMSR-Emb-2B also outperforms existing text embedding and skill-routing baselines.
+Compared with SR-Emb-0.6B, the strongest text-only baseline in Hit@1, MMSR-Emb improves Hit@1 and MRR@10 by 2.1 and 2.2 points.
+It further improves R@10, R@20, and R@50 by 2.2, 0.6, and 6.1 points, respectively.
+MMSR-Emb also surpasses the larger Qwen3-Emb-8B model across all reported metrics, despite using substantially fewer parameters.
+These results suggest that the gains of MMSR are not solely produced by visual skill cards.
+Rather, the query--skill supervision in MM-SkillBench also provides useful training signals for distinguishing semantically similar skills from textual descriptions alone.
+
+\noindent \textbf{Multimodal Skill Reranking.}
+Table~\ref{tab:mm_rerank} compares complete two-stage systems in which an embedding model first retrieves candidate skills and a reranker then refines their ordering.
+Among the baselines, Qwen3-VL-Emb-2B combined with Qwen3-VL-Rank-2B achieves the highest Hit@1, MRR@10, R@10, and R@20, while the LamRA combination obtains the highest baseline R@50.
+In comparison, MMSR-Emb-2B combined with MMSR-Rank-2B achieves 0.698 Hit@1 and 0.777 MRR@10, outperforming the strongest corresponding baseline results by 16.3 and 15.6 percentage points.
+This margin is larger than the difference among the general-purpose reranking systems, showing that the MMSR pipeline provides a clear improvement in top-ranked skill selection.
+The MMSR combination also achieves 0.842 R@10, 0.890 R@20, and 0.942 R@50.
+Relative to the strongest baseline for each recall metric, these results correspond to improvements of 11.0 points in R@10, 10.3 points in R@20, and 10.0 points in R@50.
+The consistent gains across both ranking accuracy and candidate recall indicate that MMSR-Rank does not improve Hit@1 merely by promoting a small subset of candidates.
+Instead, the complete pipeline maintains stronger coverage across multiple retrieval depths while assigning higher ranks to the target skills.
+This result suggests that jointly comparing a query with the textual summary, structured schema, and visual skill card provides more useful relevance signals than reranking general-purpose multimodal representations.
+
+\noindent \textbf{Text-only Skill Reranking.}
+Table~\ref{tab:text_only_rerank} evaluates two-stage systems on the text-only version of MM-SkillBench.
+MMSR-Emb-2B combined with MMSR-Rank-2B achieves the strongest overall performance, reaching 0.584 Hit@1, 0.657 MRR@10, 0.816 R@10, 0.870 R@20, and 0.928 R@50.
+Compared with the strongest competing result for each metric, the MMSR pipeline improves Hit@1 by 6.1 percentage points, MRR@10 by 5.2 points, R@10 by 0.2 points, R@20 by 0.4 points, and R@50 by 2.2 points.
+The larger improvements in Hit@1 and MRR@10 than in recall indicate that the primary benefit of MMSR-Rank in the text-only setting is more accurate ordering among already retrieved candidates.
+Compared with the text-only MMSR-Emb retriever in Table~\ref{tab:text_only_emb}, adding MMSR-Rank increases Hit@1 from 0.563 to 0.584 and MRR@10 from 0.645 to 0.657.
+However, the changes in recall are not uniformly positive: R@20 increases from 0.854 to 0.870, while R@10 decreases slightly from 0.818 to 0.816 and R@50 decreases from 0.951 to 0.928.
+This behavior indicates that reranking mainly concentrates relevant skills near the top of the ranking rather than uniformly improving recall at every cutoff.
+In contrast, several general-purpose rerankers substantially reduce Hit@1 relative to their corresponding embedding retrievers.
+For example, Qwen3-VL-Emb-2B obtains .418 Hit@1 before reranking, whereas its text-only retriever--reranker combination obtains only 0.326.
+Similarly, the SR combination decreases Hit@1 from 0.542 to 0.464.
+These results show that a general-purpose reranker may disrupt an already useful retrieval order when its relevance objective is not aligned with skill routing, whereas MMSR-Rank consistently improves the most important top-ranking metrics.
+
+
+
+\subsection{Ablation Study}
+
+\noindent \textbf{Effect of Query Modality.}
+Table~\ref{tab:query_modality} evaluates MMSR-Emb under text-only and multimodal query settings.
+For text-only queries, MMSR-Emb substantially outperforms the base encoder across all metrics, improving Hit@1 from 0.418 to 0.550 and MRR@10 from 0.505 to 0.649.
+Recall also increases from 0.703, 0.757, and 0.824 to 0.802, 0.887, and 0.937 at cutoffs 10, 20, and 50, respectively.
+When visual evidence is included in the query, MMSR-Emb achieves further improvements, reaching 0.588 Hit@1 and 0.668 MRR@10.
+Compared with its text-only query results, the multimodal setting improves Hit@1 by 3.8 percentage points and yields consistent gains across all recall cutoffs.
+These results show that MMSR-Emb remains effective when only textual queries are available, while visual query information provides additional gains in retrieval performance.
+
+\noindent \textbf{Effect of Skill Representation.}
+Table~\ref{tab:skill_representation} examines how different skill representations affect retrieval performance.
+Replacing the raw skill sources with the text summary consistently improves all metrics, increasing Hit@1 from 0.548 to 0.562 and MRR@10 from 0.634 to 0.640.
+Adding the structured schema yields further gains in Hit@1, MRR@10, R@10, and R@50, although its effect on R@20 is not consistent.
+When the visual skill card is further incorporated, the complete representation $(t_j,z_j,v_j)$ achieves the best performance across all five metrics, reaching 0.588 Hit@1, 0.668 MRR@10, and 0.907 R@20.
+Compared with the text-and-schema representation, the visual card improves Hit@1 and MRR@10 by 2.5 and 2.3 percentage points, respectively, while also increasing recall at all reported cutoffs.
+Overall, the complete multimodal representation improves Hit@1 and MRR@10 by 4.0 and 3.4 percentage points over the raw skill sources.
+These results show that summarizing and structuring the original skill content provides a stronger textual representation for retrieval, while the visual skill card contributes additional information that further improves both top-ranked prediction and candidate recall.
+
+
