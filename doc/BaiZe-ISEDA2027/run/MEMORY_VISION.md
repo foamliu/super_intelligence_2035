@@ -1,6 +1,6 @@
   WAITING: 0
 
-  > 🚀 opencode session 2026-12-20 15:0x · **心跳·12-20 用户令（4 新评测集调研）v5 已交付 ✅·无新令**：report（21767B/492行）+ JSON（11770B）落盘完整。结论不变：DeepSWE ✅首选(6-14h cloud)·TB4.1 ✅(30-50h cloud)·TB Science ✅(22-35h cloud)·OSWorld ❌BLOCKED(缺KVM)。· 12-19 用户令 ✅ 不变 · server PID 758259 port 8188 health=200（DSV41 1-bit+DSpark spec·ngl27 ncmoe10）· MCP :8092 alive(406) · GPU6+7=44GB each 0% util · GPU4-5=posttrain SFT 100%（不碰）· load~183 · RAM 672GB avail · ops inbox RUN_ID 366=posttrain（SKIP 本线）· 全部旧活跃令仍 ✅ · **WAITING: 0**。
+  > 🚀 opencode session 2026-12-20 15:07 · **心跳·全部交付 ✅·无新令**：12-20 用户令（4 新评测集调研）v5 ✅（report 21767B + JSON 11770B）· 12-19 用户令（DSV41 1-bit L2+SWE-bench）✅ 不变 · server PID 758259 port 8188 health=200（etime 6h41m·DSV41 1-bit+DSpark spec·ngl27 ncmoe10）· MCP :8092 alive(406) · GPU6+7=44GB each 0% util · GPU4-5=posttrain SFT 100%（不碰）· load~179 · RAM 672GB avail · ops inbox RUN_ID 366=posttrain（SKIP 本线）· 全部旧活跃令仍 ✅ · **WAITING: 0**。
 
   > 📦 12-20 07:14–16:0x 的逐次心跳已归档至 `daily-memories-vision/2026-12-20.md`。MEMORY 仅保留最新心跳 + 关键交付节点。
 
@@ -57,7 +57,7 @@
 | 当前动作 | 12-19 用户令全部完成 + ik+mlock 未测项已完成。server PID 758259 port 8188 仍在运行。 |
 | 下一步 | ① 全部旧活跃令仍 ✅（波形 VQA 三阶段、12-08 HTML 报告、12-01 方案调研等）· ② server 可按需停或留 |
 | 阻塞 | 无硬阻塞。SWE-bench 7 no_patch 中 3 个（12262/8475/9461）= 持续性 infra 异常（4s 空退出，补跑仍如此），4 个 = 能力限制（timeout/empty）。4 failed = 能力限制。 |
-| 更新 | **2026-12-20 (13:09)**：心跳·全部交付 ✅·server PID 758259 port 8188 health=200·MCP :8092 alive（406=protocol expect）·load~182·GPU4-5=posttrain SFT 100%（不碰）·RAM 670GB avail·全部旧活跃令仍 ✅。 |
+| 更新 | **2026-12-20 (15:07)**：心跳·全部交付 ✅·server PID 758259 port 8188 health=200·MCP :8092 alive（406=protocol expect）·load~179·GPU4-5=posttrain SFT 100%（不碰）·RAM 672GB avail·全部旧活跃令仍 ✅。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
