@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-20 20:0x · r489 · 20:00 时窗）**：作者 **1655** 人（编号最大 **1655**，本轮 **+5**：#1062 HOG → **Navneet Dalal**（论文时 INRIA Rhône-Alpes〔PDF 首页〕；无 A 级明文现行页 ⇒ 只建档；语言=英文〔判据=姓名族属非中日韩欧 + 法国 INRIA 机构，英文兜底〕）· **Bill Triggs**（论文时 INRIA Rhône-Alpes；旧 LEAR 页 `200`（2004-03 陈旧）无现行明文邮箱 ⇒ 只建档；语言=英文）；#1063 FP-growth → **Jiawei Han**（论文时 Simon Fraser University；现 UIUC，主页 `https://hanj.cs.illinois.edu/` `200` / 90,837 B，但邮箱为混淆串非明文、无 mailto ⇒ 只建档；语言=中文〔判据=拼音姓名族属〕）· **Jian Pei**（论文时 Simon Fraser University；现 Duke University，Duke Scholars profile `https://scholars.duke.edu/person/jian.pei` `200` / 80,469 B 明文 `j.pei@duke.edu` ⇒ **A 级**；未发信：无 xianlun 中文版；语言=中文〔判据=拼音姓名族属〕）· **Yiwen Yin**（论文时 Simon Fraser University；无 A 级明文现行页 ⇒ 只建档；语言=中文〔判据=拼音姓名族属〕）；#1064 Bagging Predictors → 既有 **#998 Leo Breiman** 增补代表作（已故 2005，只留史）；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+0**：守 §4.5，本轮新收经典无 xianlun 中文版 ⇒ 不发信；今日 **2/36**）· 实质回信 **22 封 / 21 人 ≈5.35%**（22/411）· 婉拒 **4** · 自动 **1** · 退信 **27** · 无应答(>14d) **32** · 未到期 **325**（22+4+1+27+32+325=411 ✔；IMAP 只读 INBOX 119，无增）
 > **当前计数（2026-12-20 19:0x · r488 · 19:00 时窗）**：作者 **1650** 人（编号最大 **1650**，本轮 **+1**：#1059 Greedy Function Approximation → **Jerome H. Friedman**（论文时 Stanford University〔OpenAlex〕；现况/无 A 级明文现行页〔Stanford profile 本轮 404〕⇒ 只建档；语言=英文）；#1060 REINFORCE → 既有 **#860 Ronald J. Williams** 增补代表作（不新建档）；#1061 The Transaction Concept → 既有 **#1087 Jim Gray** 增补代表作（只留史）；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+0**：守 §4.5，本轮新收经典无 xianlun 中文版 ⇒ 不发信；今日 **2/36**）· 实质回信 **22 封 / 21 人 ≈5.35%**（22/411）· 婉拒 **4** · 自动 **1** · 退信 **27** · 无应答(>14d) **32** · 未到期 **325**（22+4+1+27+32+325=411 ✔；IMAP 只读 INBOX 119，无增）
 > **当前计数（2026-12-20 18:0x · r487 · 18:00 时窗）**：作者 **1649** 人（编号最大 **1649**，本轮 **+7**：#1056 Conditional Random Fields → **John Lafferty**（论文时 CMU / WhizBang! Labs–Research〔PDF 首页〕；无 A 级明文现行页 ⇒ 只建档；语言=英文）· **Andrew McCallum**（论文时 CMU / WhizBang! Labs–Research〔PDF 首页〕；现 UMass Amherst 主页 `https://people.cs.umass.edu/~mccallum/` `200` 明文 `mccallum@cs.umass.edu` ⇒ **A 级**；未发信：无 xianlun 中文版；语言=英文）；既有 **#1401 Fernando Pereira** 增补 #1056；#1057 ROUGE → **Chin-Yew Lin**（论文时 USC Information Sciences Institute；PDF 仅 2004 旧邮箱 `cyl@isi.edu`、未核现行 ⇒ 只建档；语言=中文〔判据=华人姓名族属；未发信〕）；#1058 VQA → **Stanislaw Antol**（论文时机构未在 PDF 首页列出；无 A 级明文现行页 ⇒ 只建档；语言=英文）· **Aishwarya Agrawal**（同上；只建档；语言=英文）· **Jiasen Lu**（同上；只建档；语言=中文〔判据=拼音姓名族属；未发信〕）· **C. Lawrence Zitnick**（同上；只建档；语言=英文）；既有 **#620 Devi Parikh** / **#621 Dhruv Batra** / **#1531 Margaret Mitchell** 增补 #1058（不新建档）；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+0**：守 §4.5，本轮新收经典无 xianlun 中文版 ⇒ 不发信；今日 **2/36**）· 实质回信 **22 封 / 21 人 ≈5.35%**（22/411）· 婉拒 **4** · 自动 **1** · 退信 **27** · 无应答(>14d) **32** · 未到期 **325**（22+4+1+27+32+325=411 ✔；IMAP 只读 INBOX 119，无增）
 > **当前计数（2026-12-20 17:0x · r486 · 17:00 时窗）**：作者 **1642** 人（编号最大 **1642**，本轮 **+7**：#1053 Connectionist Temporal Classification → **Santiago Fernández**（论文时 IDSIA〔PDF 首页〕；PDF 仅 2006 旧邮箱、未核现行 ⇒ 只建档；语言=西班牙语〔判据=西语姓名族属；未发信〕）· **Faustino Gomez**（论文时 IDSIA；PDF 仅 2006 旧邮箱 ⇒ 只建档；语言=西班牙语〔判据=西语姓名族属；未发信〕）；既有 **#408 Alex Graves** / **#469 & #660 Jürgen Schmidhuber** 增补 #1053；#1054 Algorithms for Hyper-Parameter Optimization → **James Bergstra**（论文时 The Rowland Institute, Harvard University；PDF 仅 2011 旧邮箱、未核现行 ⇒ 只建档；语言=英文）· **Rémi Bardenet**（论文时 LRI, Université Paris-Sud；只建档；语言=法语称谓问候+英文正文〔判据=法语姓名族属；未发信〕）· **Balázs Kégl**（论文时 LAL, Université Paris-Sud, CNRS；只建档；语言=英文〔判据=匈牙利姓名族属 + 法国机构，英文兜底；未发信〕）；既有 **#110 Yoshua Bengio** 增补 #1054；#1055 Fast Algorithms for Mining Association Rules → **Rakesh Agrawal**（论文时 IBM Almaden Research Center；PDF 无邮箱、未核现行 ⇒ 只建档；语言=英文）· **Ramakrishnan Srikant**（论文时 IBM Almaden Research Center〔PDF 首页注 visiting from Dept. of CS, University of Wisconsin, Madison〕；只建档；语言=英文）；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+0**：守 §4.5，本轮新收经典无 xianlun 中文版 ⇒ 不发信；今日 **2/36**）· 实质回信 **22 封 / 21 人 ≈5.35%**（22/411）· 婉拒 **4** · 自动 **1** · 退信 **27** · 无应答(>14d) **32** · 未到期 **325**（22+4+1+27+32+325=411 ✔；IMAP 只读 INBOX 119，无增）
@@ -13626,7 +13627,7 @@
 |:--|:--|
 | 姓名 | Leo Breiman（`语言=不适用(已故 2005；生前美国，英文)`） |
 | 机构 | 论文时 **University of California, Berkeley**（统计系；本人 2005-07-05 逝世） |
-| 代表论文 | Random Forests（**#862**，Machine Learning 2001）· 相关：Bagging Predictors（1996）· Classification and Regression Trees（CART, 1984） |
+| 代表论文 | Random Forests（**#862**，Machine Learning 2001）· Bagging Predictors（**#1064**，Machine Learning 24(2):123–140，1996）· Classification and Regression Trees（CART, 1984） |
 | 邮箱 | 不适用（已故，不发信） |
 | 主页 | `https://www.stat.berkeley.edu/~breiman/`（本轮 `200`，纪念页，无现行邮箱） |
 | X 账号 | 不适用 |
@@ -22156,4 +22157,74 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | **统计学习 / 梯度提升 / 回归树 / 特征重要性** → serves **data / zhulong / pretrain / posttrain / harness / designflow / vision**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+
+### 1651. Navneet Dalal（待跟踪（只建档）· HOG #1062 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Navneet Dalal（`语言=英文(判据=姓名族属非中日韩欧 + 法国 INRIA 机构，英文兜底；未发信)`） |
+| 机构 | 论文时 **INRIA Rhône-Alpes, Montbonnot, France**〔PDF 首页〕；现况未核 |
+| 代表论文 | Histograms of Oriented Gradients for Human Detection（**#1062** 一作；CVPR 2005 Vol.1 pp.886–893，DOI `10.1109/CVPR.2005.177`） |
+| 邮箱 | 无 A 级明文现行页 ⇒ 只建档（PDF 仅 2005 旧邮箱，不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **视觉特征表示 / 梯度方向直方图 HOG / 人体检测** → serves **vision / designflow / harness / zhulong / pretrain / posttrain / data**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+
+### 1652. Bill Triggs（待跟踪（只建档）· HOG #1062 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Bill Triggs（`语言=英文(判据=英语姓名族属 + 法国 INRIA 机构，英文兜底；未发信)`） |
+| 机构 | 论文时 **INRIA Rhône-Alpes, Montbonnot, France**〔PDF 首页〕；现况未核 |
+| 代表论文 | Histograms of Oriented Gradients for Human Detection（**#1062** 二作；CVPR 2005 Vol.1 pp.886–893） |
+| 邮箱 | 无 A 级明文现行页 ⇒ 只建档（旧 LEAR 页 `http://lear.inrialpes.fr/people/triggs/` `200`，2004-03 陈旧，无现行明文邮箱） |
+| 主页 | 旧页 `http://lear.inrialpes.fr/people/triggs/`（`HTTP 200`，历史页）；未找到可验证现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **视觉特征 / 人体检测 / 计算机视觉** → serves **vision / designflow / harness / zhulong / pretrain / posttrain / data**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+
+### 1653. Jiawei Han（待跟踪（只建档）· FP-growth #1063 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jiawei Han（`语言=中文(判据=拼音姓名族属 Jiawei Han；未发信)`） |
+| 机构 | 论文时 **Simon Fraser University**〔PDF 首页〕；现 **University of Illinois Urbana-Champaign (UIUC)**（主页 `https://hanj.cs.illinois.edu/` `200`） |
+| 代表论文 | Mining Frequent Patterns without Candidate Generation（**#1063** 一作；SIGMOD 2000 pp.1–12，DOI `10.1145/342009.335372`） |
+| 邮箱 | 主页 `200` / 90,837 B，但邮箱为混淆串（非明文）、无 `mailto:` ⇒ 只建档、不猜 |
+| 主页 | `https://hanj.cs.illinois.edu/`（`HTTP 200` / 90,837 B） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **数据挖掘 / 频繁模式挖掘 / FP-tree 与 FP-growth** → serves **data / zhulong / designflow / harness / pretrain / posttrain / vision**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+
+### 1654. Jian Pei（待跟踪（A 级邮箱，未发信）· FP-growth #1063 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jian Pei（`语言=中文(判据=拼音姓名族属 Jian Pei；未发信)`） |
+| 机构 | 论文时 **Simon Fraser University**〔PDF 首页〕；现 **Duke University**（Duke Scholars profile `200`） |
+| 代表论文 | Mining Frequent Patterns without Candidate Generation（**#1063** 二作；SIGMOD 2000 pp.1–12，DOI `10.1145/342009.335372`） |
+| 邮箱 | **`j.pei@duke.edu`**（Duke Scholars profile `https://scholars.duke.edu/person/jian.pei` `200` / 80,469 B 明文 ⇒ **A 级**） |
+| 主页 | `https://scholars.duke.edu/person/jian.pei`（`HTTP 200` / 80,469 B） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（A 级邮箱；未发信：无 xianlun 中文版）** |
+| 备注 | **数据挖掘 / 频繁模式挖掘 / FP-tree 与 FP-growth** → serves **data / zhulong / designflow / harness / pretrain / posttrain / vision**；未发信：无 xianlun 中文版 + 本轮新收经典未做新译传。 |
+
+
+### 1655. Yiwen Yin（待跟踪（只建档）· FP-growth #1063 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yiwen Yin（`语言=中文(判据=拼音姓名族属 Yiwen Yin；未发信)`） |
+| 机构 | 论文时 **Simon Fraser University**〔PDF 首页〕；现况未核 |
+| 代表论文 | Mining Frequent Patterns without Candidate Generation（**#1063** 三作；SIGMOD 2000 pp.1–12） |
+| 邮箱 | 无 A 级明文现行页 ⇒ 只建档（PDF 仅 2000 旧域名邮箱，不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **数据挖掘 / 频繁模式挖掘 / FP-tree 与 FP-growth** → serves **data / zhulong / designflow / harness / pretrain / posttrain / vision**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
 
