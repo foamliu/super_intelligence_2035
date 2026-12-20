@@ -1,6 +1,6 @@
   WAITING: 0
 
-  > 🚀 opencode session 2026-12-20 15:45 · **心跳·全部交付 ✅·无新令**：12-20 用户令（4 新评测集调研）v5 ✅（report 21767B + JSON 11770B 验证存在）· 12-19 用户令（DSV41 1-bit L2+SWE-bench）✅ 不变 · server PID 758259 port 8188 health=200 · MCP :8092 alive(406) · GPU6+7=44GB each 0% util · GPU4=posttrain SFT 75%util（不碰）· load~185 · RAM 669GB avail · ops inbox RUN_ID 366=posttrain（SKIP 本线）· vision loop PID 2121613 运行中 · 全部旧活跃令仍 ✅ · **WAITING: 0**。
+  > 🚀 opencode session 2026-12-20 22:0x · **4 新评测集调研 HTML report 重建 ✅**：完整 463 行 HTML（6 节：四集对照表+逐集详情+可行性判定+ETA 推导+cimi 查询清单）写入 `reports/report_new_benchmarks_survey_zh.html`；raw JSON 同步修正 TB-Science repo URL（ZiyaoLi/terminal-bench-science）+ DOI。**结论不变**：① DeepSWE=首选(6-14h cloud) ② TB4.1=可跑CPU-only63题(30-60h cloud) ③ TB-Science=可跑(22-35h cloud) ④ OSWorld=BLOCKED(缺KVM)。· 12-19 用户令 ✅ 不变 · server PID 758259 port 8188 · GPU6+7 idle · GPU4-5=posttrain（不碰）· load~177 · RAM 671GB · MCP :8092 alive · **WAITING: 0**。
 
   > 📦 12-20 07:14–16:0x 的逐次心跳已归档至 `daily-memories-vision/2026-12-20.md`。MEMORY 仅保留最新心跳 + 关键交付节点。
 
