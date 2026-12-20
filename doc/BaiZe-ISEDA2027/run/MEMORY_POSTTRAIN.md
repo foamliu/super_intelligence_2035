@@ -3,9 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [11:37] **wake2211 · 心跳：Magicoder SFT ✅DONE→L2 eval 已起 · MetaMath+Magicoder 68% · 无新令**：relay **3859513** 活（ppid=1, 12-17 起, 3d）；ops inbox 仍 RUN 366（mtime 12-12, 无新令）；git `0 0` 对齐；vision 活（PID 2121613, MEMORY mtime 11:28）。① **Magicoder 50K code SFT ✅DONE**（11:32, final_loss=0.446, 2 epoch/3125 step, 49878s）→ **wait 脚本自动起 L2 六集**（PID 944478, gsm8k 运行中 ~3min, CPU nice 19, 6 集串行, ETA ~20h+）；落盘 `rl_baize2b_runs/baize2b_sft_magicoder/final/` + `sft_coldstart_summary.json`。② **MetaMath+Magicoder 100K SFT** PID 326057 GPU5 step **2125/3125**(68.0%, epoch 1/1, loss=0.31, 13.4s/step, ETA ~15:20)；wait 脚本 PID 329067 在位。③ 14 ckpt L2 总表不变（最佳 sft_combined_large_200k 27.5% vs MiniCPM5-2B 58.5%）。④ GPU: 4=空闲(SFT完), 5=MetaMath+Magicoder(45GB,99%), 6-7=vision(44GB,0%)。**下一步**：等 Magicoder L2 六集出齐(第15 ckpt)→MetaMath+Magicoder 完(~15:20)→L2(第16)；无新用户令 ⇒ 心跳退出。
+> [11:43] **wake2212 · 心跳：Magicoder L2 gsm8k 跑中(13min) · MetaMath+Magicoder 68.8% · 无新令**：relay **3859513** 活（ppid=1, 12-17 起, 3d）；ops inbox 仍 RUN 366（mtime 12-12, 无新令）；git `0 0` 对齐；vision 活（PID 2121613 + VQA server 3949169, MEMORY mtime 11:41）。① **Magicoder 50K SFT ✅DONE**（11:32）→ **L2 六集 eval 进行中**：gsm8k PID 944478 etime 12:47, results dir 空(CPU Mamba2 慢, 6 集串行 ETA ~20h+)；wait_magicoder PID 4087302 在位。② **MetaMath+Magicoder 100K SFT** PID 326057 GPU5 step **2150/3125**(68.8%, epoch 1/1, loss=0.37, 13.4s/step, ETA ~15:20)；wait 脚本 PID 329067 在位。③ 14 ckpt L2 总表不变（最佳 sft_combined_large_200k 27.5% vs MiniCPM5-2B 58.5%）。④ GPU: 4=空闲, 5=MetaMath+Magicoder(45GB,100%), 6-7=vision(44GB)。**下一步**：等 Magicoder L2 六集出齐(第15 ckpt)→MetaMath+Magicoder 完(~15:20)→L2(第16)；无新用户令 ⇒ 心跳退出。
 
-> 📦 **wake2207–2210（2026-12-20 11:08~11:28 · 心跳 · 已归档）**→ 要点：Magicoder 3025→3100/3125→✅DONE(11:32)；MetaMath+Magicoder 2000→2075/3125；14 ckpt L2 总表不变。
+> 📦 **wake2207–2211（2026-12-20 11:08~11:37 · 心跳 · 已归档）**→ 要点：Magicoder 3025→3100/3125→✅DONE(11:32)→L2 gsm8k 起跑；MetaMath+Magicoder 2000→2125/3125；14 ckpt L2 总表不变。
 
 > 📦 **wake2205（2026-12-20 11:00 · 心跳 · 已归档）**→ 要点：Magicoder 2975/3125；MetaMath+Magicoder 1950/3125；14 ckpt L2 总表不变。
 
