@@ -2,9 +2,9 @@
 
 WAITING: 0
 
-> ✅ **第1365轮 · 12-21 07:3x · 例行巡检（无新令）**：用户令「放行 ckpt 分析实验 A/B/C」全量闭环无遗留，本轮复核一致——① A/B/C 产物在盘 git 跟踪（report 10950B/survey 19807B/expA 131204B/expB α9点/expC ΔW5对/summary 7643B/`.done`×2）；② data 0 后台 I/O（weightwatcher/modeldelta/ckptkit 精确 NONE，ps 过滤 opencode 后 0 命中）；③ 吞吐红线 ✅ 绿——pretrain 健康（pretrain 07:34 心跳）：iter≈555790/700000、lm loss 1.515、grad norm 0.086、Step Time 7.74–8.17s（上沿属 pretrain 自身 save/采样瞬时 非 data）/GPU util 86–100%、0 NaN/0 skip、ckpt 554000 ✅、next 556000≈08:00、next eval 560k≈16:40；④ relay v2 693857 ppid=1(4d12h) / data loop 520833 ppid=1(3d19h) 健康单实例；⑤ inbox Dec12 08:55 未变 RUN_ID=366 无 data 新令；⑥ S3 0 进程暂停（等 S2 ~2027-01-03）；⑦ 1-bit UD-IQ1_S 217G 0 incomplete 完好；⑧ disk 90/81/40（df 实测 /nas_train 90% /nas_user 81% /nas_inference 40%）；⑨ git HEAD==origin/main（8ece16d7b0 pretrain 07:34 推进），工作树仅别线 modified（🚫 不碰）。设 WAITING:0。
+> ✅ **第1366轮 · 12-21 07:4x · 例行巡检（无新令）**：用户令「放行 ckpt 分析实验 A/B/C」全量闭环无遗留，本轮复核一致——① A/B/C 产物在盘 git 跟踪（report 10950B/survey 19807B/expA 131204B/expB α9点/expC ΔW5对/summary 7643B/`.done`×2）；② data 0 后台 I/O（weightwatcher/modeldelta/ckptkit 精确 NONE，ps 过滤 opencode 后 0 命中）；③ 吞吐红线 ✅ 绿——pretrain 健康（pretrain 07:38 心跳）：iter≈555850/700000、lm loss 1.515、grad norm 0.086、Step Time 7.71–8.52s（上沿属 pretrain 自身 save/采样瞬时 非 data）/TFLOP 850–940、0 NaN/0 skip、ckpt 554000 ✅、next 556000≈08:00、next eval 560k≈16:40；④ relay v2 693857 ppid=1(4d12h) / data loop 520833 ppid=1(3d19h) 健康单实例；⑤ inbox Dec12 08:55 未变 RUN_ID=366 无 data 新令；⑥ S3 0 进程暂停（等 S2 ~2027-01-03）；⑦ 1-bit UD-IQ1_S 217G 0 incomplete 完好；⑧ disk 90/81/40（df 实测 /nas_train 90% /nas_user 81% /nas_inference 40%）；⑨ ⚠️ 本线 4 个 untracked 残留物理在盘待择机重跟踪（data/s5_01_loss_curve.csv 84K + contamination/blacklist_ngrams.json 28M + d1_scan_agenttrove.json 22M + d1_scan_openmathinstruct.json 77M；agent-data-protocol/ 为嵌套仓🚫不碰）；git 共享 HEAD 已发散（HEAD=7767660927 harness 本地、origin/main 领先 4 commit 含本线 1365），本线文件与 origin/main 0 diff，本轮走隔离 worktree 提交。设 WAITING:0。
 
-> 📦 第1334~1363轮例行巡检原文已归档 `daily-memories-data/2026-12-21.md`（30 轮状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 step 7.67–8.66s 上沿属 pretrain 自身 save/L2 eval 争用非 data · pretrain iter 554823→555640 ckpt 554000 ✅ next 556000≈08:00 · relay v2 693857 / data loop 520833 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
+> 📦 第1334~1365轮例行巡检原文已归档 `daily-memories-data/2026-12-21.md`（32 轮状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 step 7.67–8.66s 上沿属 pretrain 自身 save/L2 eval 争用非 data · pretrain iter 554823→555850 ckpt 554000 ✅ next 556000≈08:00 · relay v2 693857 / data loop 520833 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
 
 > 📦 第1326~1333轮例行巡检原文已归档 `daily-memories-data/2026-12-21.md`（8 轮状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 step 7.59–8.52s 无三连>8.0s 上沿属 pretrain 自身 ckpt save/L2 eval 争用非 data · relay v2 693857 / data loop 520833 健康 · inbox Dec12 未变 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
 
@@ -164,7 +164,7 @@ WAITING: 0
 ```
 PHASE:        例行巡检（A/B/C 已闭环，无新令）
   已完成:       ckpt 分析实验 A/B/C 全量闭环(2.2203B/323张量 · α 9点6.39→3.50→4.0-4.4无α<2 · ΔW 5对rel_delta1.95收敛未冻结) · git 事故恢复 SUCCESS(44c934620b) · cimi MCP 健康 · 1-bit UD-IQ1_S 下载(217G) · llama.cpp CPU 测速 · S3 调研报告 · D1+D2 全部完成 · CPU 微调工具调研 12-19 · ops relay v2 健康(PID 693857)
-           当前动作:     例行巡检（无新令·第1365轮）：复核 A/B/C 产物 + pretrain 吞吐(iter 555790 step 7.74-8.17s 绿) + relay/loop 健康
+           当前动作:     例行巡检（无新令·第1366轮）：复核 A/B/C 产物 + pretrain 吞吐(iter 555850 step 7.71-8.52s 绿) + relay/loop 健康
            下一步:       等新用户令；S3 分词等 S2 完成(~2027-01-03)后恢复；1-bit 保持不动
            阻塞:         无
 ```
