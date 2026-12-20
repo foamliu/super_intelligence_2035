@@ -6,6 +6,8 @@
 
 > **WAITING: 0**
 
+> 📋 **心跳（07:46·12-21·例行巡检·无新令）**：训练健康——**iter≈555920**（worker 权威 555640@07:09:21，~8.03s/step 外推；master log 尾 07:45 新鲜 Step Time 7.72–8.17s）·lm loss **1.515**·grad norm 0.086·loss scale 1.0·**0 NaN / 0 skip**·lr 1e-3·GPU util 887–939 TFLOP/s·进程全活 ppid=1：relay v2 **693857**(4d13h) / data loop **520833**(deepseek·3d19h) / L1 autoq **1288663** / L2 autoq **2611414**·ckpt **554000** ✅（latest=554000；next **556000≈08:00**）·inbox mtime 12-12 08:55 未变·RUN_ID 366 已闭环·**无新令**·next eval **560k≈16:40**。观察不干预。
+
 > 📋 **心跳（07:42·12-21·例行巡检·无新令）**：训练健康——**iter≈555890**（worker 权威 555640@07:09:21，~8.03s/step 外推；master/worker log 尾 07:41 新鲜）·lm loss **1.515**·grad norm 0.086·loss scale 1.0·**0 NaN / 0 skip**·lr 1e-3·Step Time 7.72–8.52s / GPU util 850–939 TFLOP/s·进程全活 ppid=1：relay v2 **693857**(4d13h) / data loop **520833**(deepseek·3d19h) / L1 autoq **1288663** / L2 autoq **2611414**·ckpt **554000** ✅（latest=checkpoints/latest_checkpointed_iteration.txt；next **556000≈08:00**）·inbox mtime 12-12 08:55 未变·RUN_ID 366 已闭环·**无新令**·next eval **560k≈16:40**。观察不干预。
 
 > 📋 **心跳（07:38·12-21·例行巡检·无新令）**：训练健康——**iter≈555850**（worker 权威 555640@07:09:21，~8.03s/step 外推；master log 尾 07:36 新鲜）·lm loss **1.515**·grad norm 0.086·loss scale 1.0·**0 NaN / 0 skip**·lr 1e-3·Step Time 7.71–8.52s / GPU util 850–940 TFLOP/s·GPU 8卡 88–100% util / ~75GB·进程全活 ppid=1：relay v2 **693857** / data loop **520833**(deepseek) / L1 autoq **1288663** / L2 autoq **2611414**·ckpt **554000** ✅（latest；next **556000≈08:00**）·inbox mtime 12-12 08:55 未变·RUN_ID 366 已闭环·**无新令**·next eval **560k≈16:40**。观察不干预。
