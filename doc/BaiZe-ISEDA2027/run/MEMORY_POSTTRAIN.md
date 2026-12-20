@@ -3,9 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [05:20] **wake2321 · 心跳：ck18/ck19 双 SFT 活(GPU4-5) · 无新令 · relay/vision 健康 · git 0/0**：relay **3859513** 活；ops inbox 仍 RUN 366（mtime 12-12，无新令）；git fetch → 0/0（synced）。① **ck18 full MetaMath 393K (GPU4)** PID 1266964 活（etime 13h01m），step **4670/12311**(38.0%) @05:18 loss=0.1923 lr=7.32e-6 9.9s/step，ETA ~21.0h~12-22 02:18。② **ck19 combined_large hlr (GPU5)** PID 1294554 活（etime 12h32m），step **3640/6122**(59.5%) @05:19 loss=0.3696 lr=1.93e-5 12.3s/step，ETA ~8.5h~12-21 13:48。③ wait-then-L2 wrappers PID 1520179/1520180 活（waiting）。④ vision VQA server PID 3949169 活。**下一步**：等 ck19 完（~13:48）→wait wrapper 自动起 L2 → 等 ck18 完（~12-22 02:18）→ L2 → 聚合 L2 总表（17→19 ckpt）。
+> [05:3x] **wake2322 · 心跳：ck18 step4750/ck19 step3690 · 无新令 · relay/vision 健康 · git 0/0**：relay **3859513** 活（ppid=1）；ops inbox 仍 RUN 366（mtime 12-12，无新令）；git fetch → 0/0（synced）。① **ck18 full MetaMath 393K (GPU4)** PID 1266964 活（etime 13h11m），step **4750/12311**(38.6%) @05:31 loss=0.2001 lr=7.22e-6 9.9s/step，ETA ~20.8h~12-22 02:20。② **ck19 combined_large hlr (GPU5)** PID 1294554 活（etime 12h41m），step **3690/6122**(60.3%) @05:29 loss=0.2896 lr=1.86e-5 12.3s/step，ETA ~8.3h~12-21 13:50。③ wait-then-L2 wrappers PID 1520179/1520180 活（waiting）。④ vision loop PID 2121613 活（log mtime 05:31 fresh，正在做 4-benchmark survey）。**下一步**：等 ck19 完（~13:50）→wait wrapper 自动起 L2 → 等 ck18 完（~12-22 02:20）→ L2 → 聚合 L2 总表（17→19 ckpt）。
 >
-> 📦 **wake2320（2026-12-21 05:17 · 心跳 · 已归档）**→ 要点：ck18 step4660 / ck19 step3620；git 0/0。
+> 📦 **wake2321（2026-12-21 05:20 · 心跳 · 已归档）**→ 要点：ck18 step4670 / ck19 step3640；git 0/0。
 >
 > 📦 **wake2319（2026-12-21 05:10 · 心跳 · 已归档）**→ 要点：ck18 step4610 / ck19 step3580；git 0/0。
 >
@@ -112,7 +112,7 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake2314。**L2 六集对齐（用户令 12-16 最高优先）**：**十七 ckpt L2 总表**（全闭 6/6）：base **23.5** / sft_coldstart(合成) **20.7**(-2.8) / grpo_g8(合成RL) **22.7**(-0.8) / dapo_200upd(合成RL) **21.0**(-2.5) / **sft_real_math(真实 GSM8K+MATH 14853) 27.0**(+3.5) / sft_real_math_code(+374 MBPP) 27.0(+3.5) / sft_numinamath(30K) 26.0(+2.5) / **sft_metamath(50K) 26.8**(+3.3) / sft_openmath2(50K) **25.3**(+1.8) / **sft_combined_math(80K) 26.8**(+3.3) / **sft_raw_metamath(50K raw-format) 26.5**(+3.0) / **grpo_g6_on_sft_real_math(200upd) 25.7**(-1.3 vs 27.0 SFT base,RL仍净负) / **sft_combined_large_200k(200K 混合) 27.5**(+4.0,最佳) / **sft_magicoder(50K code-only) 22.2**(6/6闭, -1.3, code SFT 净负) / **sft_metamath+magicoder(100K) 6/6闭**(l2_avg=26.2%) / **sft_dolly+metamath 6/6闭**(l2_avg=22.3%, -1.2pp 净负) / MiniCPM5-2B **58.5**(目标线)。**改选更张坐实：真实 math SFT 唯一正杠杆(+3-4pp)；合成数据/RL 全负迁移；200K 扩量仅 +0.5pp 边际递减**。**SFT 进展**：① combined_large 200K SFT ✅DONE→27.5%。② Magicoder 50K ✅DONE→22.2%。③ MetaMath+Magicoder 100K ✅DONE→26.2%。④ Dolly+MetaMath ✅DONE→22.3%。⑤ **full MetaMath 393K SFT (ck18)** GPU4 step **4610/12311**(37.5%, ETA~21.2h~12-22 02:15, wait-then-L2 wrapper PID 1520179)。⑥ **combined_large_200k hlr SFT (ck19)** GPU5 step **3580/6122**(58.5%, ETA~8.7h~12-21 13:50, wait-then-L2 wrapper PID 1520180)。落盘 `rl_baize2b_l2_summary.json`（17 ckpt 全闭 6/6）。
+- PHASE: posttrain-wake2322。**L2 六集对齐（用户令 12-16 最高优先）**：**十七 ckpt L2 总表**（全闭 6/6）：base **23.5** / sft_coldstart(合成) **20.7**(-2.8) / grpo_g8(合成RL) **22.7**(-0.8) / dapo_200upd(合成RL) **21.0**(-2.5) / **sft_real_math(真实 GSM8K+MATH 14853) 27.0**(+3.5) / sft_real_math_code(+374 MBPP) 27.0(+3.5) / sft_numinamath(30K) 26.0(+2.5) / **sft_metamath(50K) 26.8**(+3.3) / sft_openmath2(50K) **25.3**(+1.8) / **sft_combined_math(80K) 26.8**(+3.3) / **sft_raw_metamath(50K raw-format) 26.5**(+3.0) / **grpo_g6_on_sft_real_math(200upd) 25.7**(-1.3 vs 27.0 SFT base,RL仍净负) / **sft_combined_large_200k(200K 混合) 27.5**(+4.0,最佳) / **sft_magicoder(50K code-only) 22.2**(6/6闭, -1.3, code SFT 净负) / **sft_metamath+magicoder(100K) 6/6闭**(l2_avg=26.2%) / **sft_dolly+metamath 6/6闭**(l2_avg=22.3%, -1.2pp 净负) / MiniCPM5-2B **58.5**(目标线)。**改选更张坐实：真实 math SFT 唯一正杠杆(+3-4pp)；合成数据/RL 全负迁移；200K 扩量仅 +0.5pp 边际递减**。**SFT 进展**：① combined_large 200K SFT ✅DONE→27.5%。② Magicoder 50K ✅DONE→22.2%。③ MetaMath+Magicoder 100K ✅DONE→26.2%。④ Dolly+MetaMath ✅DONE→22.3%。⑤ **full MetaMath 393K SFT (ck18)** GPU4 step **4750/12311**(38.6%, ETA~20.8h~12-22 02:20, wait-then-L2 wrapper PID 1520179)。⑥ **combined_large_200k hlr SFT (ck19)** GPU5 step **3690/6122**(60.3%, ETA~8.3h~12-21 13:50, wait-then-L2 wrapper PID 1520180)。落盘 `rl_baize2b_l2_summary.json`（17 ckpt 全闭 6/6）。
 - PREV PHASE: **DAPO vs GRPO 收口（对称 200upd · 负结果）**：SFT=50.91% < DAPO@200upd=58.64% < GRPO-G8@200upd=71.82%（GRPO-vs-DAPO p=2.4e-6，cheat=0/660）⇒ DAPO 4 改进在 2.2B 未复现 32B 结论，朴素 GRPO-G8 最优。落盘 rl_baize2b_dapo_summary.json。
 - survey1 17 模型 + survey2 9 codegen 已闭（eval 因 sandbox .75 hung 阻塞=infra）。pretrain iter≈484k/700k ETA≈2027-01-03。
 - git 铁律(condensed): ⚠ NFS stale-ref：fetch 后绝不用符号 ref origin/main read-tree，用显式 hash；工作树 NFS 巨大，pull --rebase/reset --mixed hang D-state ⇒ 纯对象库提交法（temp-index **`read-tree --reset`** --index-output <hash>→hash-object→update-index 仅本线→write-tree→commit-tree→update-ref→push）+verify diff 只含本线；push 前重 fetch 用最新 origin。**⚠ 必须带 `--reset`**（wake2050 漏 `--reset` 导致 temp index 残缺→误删全仓 28961 文件，已修复）。**⚠ wake2213 `read-tree --reset --index-output` 再度失败（`fatal: unable to write new index file`）→ tree 只含本线 3 文件 → 误删全仓 24452 文件 → 已用 `git worktree add --detach /tmp/pt_fix dd2d55cfe0` 隔离修复（worktree 内 `git checkout <commit> -- <files>` + `git add` + commit + push）。教训：read-tree 失败时 write-tree 会用残缺 index → **必须检查 read-tree rc=0 再继续**；失败则改用 worktree 法。提交前缀 posttrain；不用 -A，用 git add -- 本线路径。
@@ -123,8 +123,8 @@ WAITING: 0
 | GPU | 用途 | 状态 |
 |:--:|:--|:--|
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
-| 4 | full MetaMath 393K SFT (PID 1266964) step 4610/12311 lr=7.39e-6 (9.9s/step ETA~21.2h) + wait-L2 wrapper 1520179 | ✅ 训练中 |
-| 5 | combined_large 200K hlr SFT (PID 1294554) step 3580/6122 lr=2.01e-5 (12.3s/step ETA~8.7h) + wait-L2 wrapper 1520180 | ✅ 训练中 |
+| 4 | full MetaMath 393K SFT (PID 1266964) step 4750/12311 lr=7.22e-6 (9.9s/step ETA~20.8h) + wait-L2 wrapper 1520179 | ✅ 训练中 |
+| 5 | combined_large 200K hlr SFT (PID 1294554) step 3690/6122 lr=1.86e-5 (12.3s/step ETA~8.3h) + wait-L2 wrapper 1520180 | ✅ 训练中 |
 | 6 | vision (DS-V4.1 1-bit L2 eval + VQA) | ✅ vision 在用 |
 | 7 | vision VQA (PID 3949169) | ✅ vision 在用 |
 
