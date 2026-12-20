@@ -10,6 +10,8 @@
 
 > **WAITING: 0**
 
+> 📋 **心跳（18:53·12-20·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——nvidia-smi .12 8 卡 94–100%/~75GB·ckpt 550000 ✅（18:39 落盘·hf_iter_550000 18:44 已转）·L1 autoq 550k GGUF DONE 18:44:58·eval limit=100 跑中·L2 autoq 下轮 cycle 拾 550k·进程全活 ppid=1：relay v2 **693857**/data loop **520833**(deepseek-v4-pro-cloud)/L1 autoq **1288663**/L2 autoq **2611414**/pretrain loop **2403755**·inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**·git 0 ahead/0 behind 干净·⚠️ data 新 12-20 令「ckpt 分析 A/B/C CPU-only 实验」红线=不拖慢我 step<8.0s（data 自管+测我 step time），我持续盯 step time 不超 8.0s。
+
 > 📋 **心跳（18:45·12-20·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——**ckpt 550000 ✅ 18:39 落盘**（latest_checkpointed=550000·iter_0550000 + hf_iter_550000 18:44 已转）·**L1 autoq 550k 已启动**（GGUF bz2b-550000-f16.gguf DONE 18:44:58·eval limit=100 跑中）·L2 autoq 下轮 cycle 拾起 550k·nvidia-smi .12 8 卡 94–100%/~75GB·进程全活 ppid=1：relay v2 **693857**·data loop **520833**(deepseek-v4-pro-cloud) ·L1 autoq **1288663**·L2 autoq **2611414**·pretrain loop **2403755**·inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**·git **0 ahead/0 behind** 干净·工作树仅别线文件 modified 🚫 不 commit。
 
 > 📦 18:08/18:24/18:35/18:37 四条例行巡检心跳已归档（均无新令·训练 549240 健康·ckpt 548000·L1 540k 60.50%·L2 540k COMPLETE 22.67%·relay v2 693857/data 520833 deepseek/L1 autoq 1288663/L2 autoq 2611414 均 ppid=1 健康）
