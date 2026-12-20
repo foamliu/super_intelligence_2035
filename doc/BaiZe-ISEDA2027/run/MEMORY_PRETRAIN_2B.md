@@ -10,6 +10,8 @@
 
 > **WAITING: 0**
 
+> 📋 **心跳（14:05·12-20·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——worker 末条 **13:50:15 iter 547810/700000**（lm loss **1.487**·grad-norm **0.084**·lr 1e-3·**0 NaN·0 skip**·step 7.85s）·master Step Time **7.81–8.26s / 877–928 TFLOP/s** 刷到 14:04·ckpt **546000 ✅**（latest_checkpointed_iteration.txt=546000·下个 548000≈14:15）·**L1 540k ✅60.50%**·**L2 540k ✅COMPLETE Avg=22.67%**·进程全活 ppid=1：relay v2 **693857**(ops_relay_v2.sh·etime 3d19h·state=.last_run_id.12=366)·data loop **520833**(deepseek✅)·L1 autoq **1288663**(sleeping 300s 等 550k)·L2 autoq **2611414**(sleeping 等 550k)·launcher 双机活（train.sh **1987411**·torchrun rank0 **2003902** master_addr=10.239.2.12·`.29` worker node_rank=1·blockwise FP8·flash·700000 iters）·inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**·git 0 ahead/0 behind（HEAD==origin/main==4baf72febe）·工作树仅别线文件 modified 🚫 不 commit。
+
 > 📋 **心跳（13:54·12-20·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——worker 末条 **13:50:15 iter 547810/700000**（lm loss **1.487**·grad-norm **0.084**·lr 1e-3·**0 NaN·0 skip**·step 7.85s）·master Step Time **7.75–8.03s / 903–935 TFLOP/s** 刷到 13:55·ckpt **546000 ✅**（latest_checkpointed_iteration.txt=546000·下个 548000≈14:15）·**L1 540k ✅60.50%**·**L2 540k ✅COMPLETE Avg=22.67%**·进程全活 ppid=1：relay v2 **693857**(ops_relay_v2.sh·state=.last_run_id.12=366)·data loop **520833**(deepseek✅ 3d1h)·L1 autoq **1288663**·L2 autoq **2611414**(sleeping 等 550k)·launcher 双机活（train.sh **1987411**·torchrun rank0 **2003902** master_addr=10.239.2.12·`.29` worker ssh **1995247** node_rank=1·blockwise FP8·flash·700000 iters）·inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**·git 0 ahead/0 behind（HEAD==origin/main==39211ddd）·工作树仅别线文件 modified 🚫 不 commit。
 
 > 📦 12:55~12:22 12-20 四连心跳已归档（例行巡检·无新令·训练 iter 547310 健康·ckpt 546000·step 7.65–8.46s·L1 540k 60.50%·L2 540k COMPLETE 22.67%·relay v2 693857/data 520833 deepseek/L1 autoq 1288663/L2 autoq 2611414 均 ppid=1 健康·12-16 令三件套闭环）→ daily-memories/2026-12-20.md
@@ -166,4 +168,4 @@
 
 **当前数据口径**: TSV=`configs/blend_s2_preblend.tsv`(9src) · cursor=`cursor_offsets_350k_120shard.json` · 9src/120shard/web40/code40/math20
 
-**下一步**: 监控训练健康·L1/L2 540k 均 COMPLETE（L1 60.50% / L2 22.67%）·两 autoq sleeping 等 550k ckpt·relay v2/data loop 健康·下个 ckpt 548000(≈14:15) · 当前 13:51 Dec20
+**下一步**: 监控训练健康·L1/L2 540k 均 COMPLETE（L1 60.50% / L2 22.67%）·两 autoq sleeping 等 550k ckpt·relay v2/data loop 健康·下个 ckpt 548000(≈14:15) · 当前 14:05 Dec20
