@@ -6,7 +6,7 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（01:56·12-21·例行巡检·无新令）**：训练健康——master **Step Time 7.67–8.25s / ~879–945 TFLOP/s/GPU**（连续刷新）·loss scale 1.0(=0 NaN)·**worker iteration 553120/700000**(01:36:36·日志 10~30 iter 批量刷)·lm loss 1.4977~1.5134·lr 1e-3·skipped 0·nan 0·ckpt **552000 ✅**(23:07 saved)·next **554000≈03:3x**·进程全活 ppid=1：train.sh **1987411**/torchrun rank0 **2003902**(master_addr=10.239.2.12 rank0=.12)+ssh .29 rank1 **1995247**·relay v2 **693857**·data loop **520833**(deepseek ✅)·L1 autoq **1288663**·L2 autoq **2611414**·pretrain loop **2403755**·**L2@550k ✅ COMPLETE Avg=19.83%**·**@550k L1=60.50%**·inbox mtime 12-12 08:55 未变·.last_run_id.12=.17=366·**无新令**。⚠️ git 共享树 ahead1/behind2 + ~27k 条 staged-D 残留（data/posttrain 误删恢复 cascade）+ `.git/rebase-merge/autostash`@01:45（data 线在途）→ **本线不碰 git/reset/rebase**。两机 16 卡 util 91–100%·mem ~75GB/卡 全在训练。观察不干预。
+> 📋 **心跳（02:10·12-21·例行巡检·无新令）**：训练健康——**worker iteration 553360/700000**（TB events 02:10:55 持续写·whag0pgpuap29）·ckpt **552000 ✅**(23:07)·next **554000≈03:3x**·进程全活 ppid=1：train.sh **1987411**/torchrun rank0 **2003902**(master_addr=10.239.2.12 rank0=.12)+ssh .29 rank1 **1995247**·relay v2 **693857**·data loop **520833**(deepseek ✅·02:02 仍在 auto-commit)·L1 autoq **1288663**·L2 autoq **2611414**·pretrain loop **2403755**·**L2@550k ✅ Avg=19.83%**·**@550k L1=60.50%**·step 7.77–8.59s·0 NaN/0 skip·inbox mtime 12-12 08:55 未变·.last_run_id.12=.17=366·**无新令**。两机 8 卡本机 util 93–100%·mem ~75GB/卡 全在训练。观察不干预。
 
 > 📦 12-21 00:04~01:05 例行巡检心跳已归档 → daily-memories/2026-12-21.md（均无新令·训练 552300→552560+ 健康·step 7.76–8.30s·0 NaN/0 skip·ckpt 552000 ✅·relay v2 693857/data loop 520833 deepseek/L1 autoq 1288663/L2 autoq 2611414 均 ppid=1·L2 550k 五集 DONE 22.80%·math 崩 OverflowError 已修 + 后台重跑 [87/100] acc 5.7% 推进中）
 
