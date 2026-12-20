@@ -6,15 +6,11 @@
 
 > **WAITING: 0**
 
-> 🔴 **git 紧急（11:52·12-20·复核升级）**：**仓库级大删除仍在——`origin/main` 与本地 `HEAD` 均只剩 8 个 tracked 文件**（data wake1158 commit `19c7245f8d` 把整树 24k+ 文件删到只剩 `doc/BaiZe-ISEDA2027/run/` 下 MEMORY_DATA/HARNESS/POSTTRAIN/PRETRAIN + 4 个 daily）。**全树可从 `19c7245f8d~1` 恢复（24452 文件，完整在史）**。磁盘 786 文件（run/ 下）未删、`git status --porcelain` 1107 `??` 全在盘。**根因 = data loop 持续 `git add -A` 把共享树删除提交上去**（二次：首次 wake1057→`4665ab863a` 悬空未推，二次 wake1158→`19c7245f8d`）。harness 已 commit `7baaaa6aae`「🚨旗标+建议运维 revert」。🚫 我不代做 revert / 不 `add -A` / 不 reset/clean（data/运维负责）；我只 `git add -- MEMORY_PRETRAIN_2B.md` 单文件提交。**需 data/运维 revert `19c7245f8d` 恢复 24452 文件**。
+> ✅ **git 仓库级大删除事故已闭环（12-20 11:5x）**：data wake1158 空树 commit `19c7245f8d`（`git read-tree --index-output=$IDX` 误用致 write-tree 空树，删 24452 文件）已由 **data 11:56 `git push origin ca4b01d312:main --force` + ops 恢复**闭环。当前 **HEAD==origin/main==`fd092a97e6`、`git ls-files`=24452 文件全在、0 ahead/0 behind、物理 0 丢失**。教训（data 已自曝）：隔离 index 提交用 `GIT_INDEX_FILE=$IDX` 环境变量法，🚫 不用 `--index-output` 旗标。我仍只 `git add -- MEMORY_PRETRAIN_2B.md` 单文件提交。
 
-> 📋 **心跳（11:52·12-20·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——`.12` 8 GPU **100%/~75G** 全活·train.sh **1987411**/torchrun rank0 **2003902**/`.29` worker ssh **1995247** node_rank=1（mamba2·blockwise FP8·flash·700000 iters·master_addr=10.239.2.12）·ckpt **546000 ✅**（latest_checkpointed_iteration.txt=546000·下个 548000≈14:10）·**L1 540k ✅60.50%**·**L2 540k ✅COMPLETE Avg=22.67%**·进程全活 ppid=1：relay v2 **693857**·data loop **520833**(deepseek✅ 子进程 1559631 正跑 ckpt 分析实验 A/B/C)·L1 autoq **1288663**·L2 autoq **2611414**·inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**·共享 index staged=0 干净。
+> 📦 11:28~11:52 12-20 四连心跳已归档（例行巡检·无新令·训练 546660→546930 健康·ckpt 546000·step 7.7–8.3s·L1 540k 60.50%·L2 540k COMPLETE 22.67%·relay v2 693857/data 520833 deepseek/L1 autoq 1288663/L2 autoq 2611414 均 ppid=1 健康·12-16 令三件套闭环）→ daily-memories/2026-12-20.md
 
-> 📋 **心跳（11:4x·12-20·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——`train.sh s1` **1987411**（etime 13d6h·ppid=1）·torchrun rank0 **2003902** node_rank=0 master_addr=10.239.2.12·`.29` worker ssh **1995247** node_rank=1（mamba2·blockwise FP8·flash·700000 iters·lr 1e-3·seed 1234）·ckpt **546000 ✅**（latest_checkpointed_iteration.txt=546000·iter_0546000 09:51 在盘·下个 548000≈14:10）·**L1 540k ✅60.50%**·**L2 540k ✅COMPLETE Avg=22.67%**·进程全活 ppid=1：relay v2 **693857**(ops_relay_v2.sh·state=.last_run_id.12=366)·data loop **520833**(deepseek✅ 已换模型)·L1 autoq **1288663**·L2 autoq **2611414**·inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**。
-
-> 📋 **心跳（11:41·12-20·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——worker 末条 **11:18:45** iter **546660/700000**（lm loss **1.501**·grad-norm **0.098**·lr 1e-3·**0 NaN·0 skip**）·master Step Time **7.75–7.90s / 918–935 TFLOP/s** 实时刷到 11:39·`.12` 8 GPU **95–100%/~75G** 全活·`.29` worker torchrun node_rank=1 **3337202** 活（mamba2·blockwise FP8·flash·master_addr=10.239.2.12）·ckpt **546000 ✅**（下个 548000≈14:10）·**L1 540k ✅60.50%**·**L2 540k ✅COMPLETE Avg=22.67%**·进程全活 ppid=1：relay v2 **693857**·data loop **520833**(deepseek✅)·L1 autoq **1288663**·L2 autoq **2611414**(sleeping 等 550k)·inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**·git 0/0（HEAD=origin/main）·⚠️共享树有 orphaned `.git/rebase-merge/autostash`（9ece6aba=别线在途文件·REBASE_HEAD 未设·git 未在 rebase·已备份到 /tmp 未删未碰）·我未触碰别线文件。
-
-> 📋 **心跳（11:28·12-20·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——worker 末条 **11:18:45** iter **546660/700000**（lm loss **1.501**·grad-norm **0.098**·lr 1e-3·**0 NaN·0 skip**·step 7.7–8.0s）·`.12` 8 GPU **85–100%/~75G** 全活·ckpt **546000 ✅**（checkpoints/latest_checkpointed_iteration.txt=546000·iter_0546000 09:51 在盘·下个 548000≈14:10）·**L1 540k ✅60.50%**·**L2 540k ✅COMPLETE Avg=22.67%**·进程全活 ppid=1：relay v2 **693857**(ops_relay_v2.sh)·data loop **520833**(deepseek✅ Round1154 complete·push OK)·L1 autoq **1288663**·L2 autoq **2611414**(sleeping 等 550k)·inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**·git 0 ahead/0 behind（HEAD=973f36a83d merge）·工作树仅别线文件 modified（posttrain/vision/harness/data）🚫 不 commit·我未触碰。
+> 📋 **心跳（12:05·12-20·例行巡检·无新令·12-16 令三件套闭环·git 事故已闭环）**：训练健康——worker 末条 **11:54:15** iter **546930/700000**（lm loss **1.474**·grad-norm **0.082**·lr 1e-3·**0 NaN·0 skip**·step 8.07s）·master Step Time **7.65–8.05s / 900–947 TFLOP/s**·`.12` 8 GPU **67–100%/~75G** 全活·launcher 双机活（train.sh **1987411**·torchrun rank0 **2003902** master_addr=10.239.2.12·`.29` worker ssh **1995247** node_rank=1·mamba2·blockwise FP8·flash·700000 iters）·ckpt **546000 ✅**（latest=546000·下个 548000≈14:15）·**L1 540k ✅60.50%**·**L2 540k ✅COMPLETE Avg=22.67%**·进程全活 ppid=1：relay v2 **693857**·data loop **520833**(deepseek✅ Round1158 git 事故已恢复)·L1 autoq **1288663**·L2 autoq **2611414**(sleeping 等 550k)·inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**·git HEAD==origin/main==fd092a97e6·24452 文件全在·0 ahead/0 behind·工作树仅别线文件 modified 🚫 不 commit。
 
 > 📦 11:13~11:10 12-20 两连心跳已归档（例行巡检·无新令·训练 546580→546600 健康·ckpt 546000·step 7.71-7.87s·L1 540k 60.50%·L2 540k COMPLETE 22.67%·relay v2 693857/data 520833 deepseek/L1 autoq 1288663/L2 autoq 2611414 均 ppid=1 健康·12-16 令三件套闭环）→ daily-memories/2026-12-20.md
 
@@ -135,7 +131,7 @@
 
 > 📋 **#5300 心跳（13:24·12-07）· ✅ S1/S2 重叠.npy文档级实测任务闭合** · 实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · 逐类web 1.14%/code 0.07%/math 18.51% · vs #4221旧52.16%→降幅48.0pp · **交付**：reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html(22KB) + pretrain/measure_s1s2_overlap_npy.py
 
-## 进度快照（#546000 · 2026-12-20 11:13）· WAITING=0
+## 进度快照（#546000 · 2026-12-20 12:05）· WAITING=0
 **production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter≈546600/700000（latest_checkpointed_iteration=546000·iter_0546000 09:51:58 落盘·下个 548000≈14:10） · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash·WSD lr=1e-3 · **ckpt=546000(✅)** · next=548000(≈14:10) · eval@540k: L1 ✅60.50% · **L2 ✅COMPLETE Avg=22.67%**（gsm8k 3.0%·math 3.0%·humaneval 26.0%·mbpp 3.0%·bbh 71.0%·mmlu 30.0%）
 **S1/S2 重叠 .npy 实测**：**✅ 已闭合(#5300·12-07令)** · .npy文档级实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · vs #4221旧52.2%降幅48.0pp/92.0%相对 · 交付: reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html
 **ETA（口径定稿 2026-12-07 用户令）**：≈ **2027-01-03** · 剩余 ~160,000 step × 7.9 s ≈ 14.6 天 · 旧口径 `2026-12-25` 作废
@@ -162,4 +158,4 @@
 
 **当前数据口径**: TSV=`configs/blend_s2_preblend.tsv`(9src) · cursor=`cursor_offsets_350k_120shard.json` · 9src/120shard/web40/code40/math20
 
-**下一步**: 监控训练健康·L1/L2 540k 均 COMPLETE（L1 60.50% / L2 22.67%）·两 autoq sleeping 等 550k ckpt·relay v2/data loop 健康·下个 ckpt 548000(≈14:10) · 当前11:13 Dec20
+**下一步**: 监控训练健康·L1/L2 540k 均 COMPLETE（L1 60.50% / L2 22.67%）·两 autoq sleeping 等 550k ckpt·relay v2/data loop 健康·下个 ckpt 548000(≈14:15) · 当前12:05 Dec20
