@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-21 05:0x · r498 · 05:00 时窗）**：作者 **1713** 人（编号最大 **1713**，本轮 **+5**：#1089 Isomap → **Joshua B. Tenenbaum** · **Vin de Silva** · **John C. Langford**（论文时 Stanford Psychology / Stanford Mathematics / CMU CS〔OpenAlex/Crossref raw affiliation〕；无 A 级明文现行邮箱 ⇒ 均只建档；语言=英文〔姓名族属 + 美国机构，兜底〕）；#1090 LIME → 既有 **#568 Marco Tulio Ribeiro** / **#587 Sameer Singh** / **#424 & #591 Carlos Guestrin**（增补 #1090 代表作，不新建档）；#1091 PSO → **James C. Kennedy** · **Russell C. Eberhart**（论文时 Washington, D.C. / Purdue School of Engineering and Technology, Indianapolis〔OpenAlex raw affiliation〕；只建档；语言=英文）；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+0**：守 §4.5，本轮新收经典无 xianlun 中文版 ⇒ 不发信；今日 **0/36**）· 实质回信 **23 封 / 22 位作者**（23/411 ≈ **5.60%**）· 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）· 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **324** ⇒ 23+4+1+27+32+324 = **411** ✔；回复合计 **27 封 / 25 人 ≈6.57%**（27/411；IMAP 只读 INBOX 117，无增）
 > **当前计数（2026-12-21 04:0x · r497 · 04:00 时窗）**：作者 **1708** 人（编号最大 **1708**，本轮 **+16**：#1086 On Information and Sufficiency → **Solomon Kullback**（只留史·1907–1994，据 Wikipedia）· **R. A. Leibler**（Richard A. Leibler，只留史·1914–2003，据 Wikipedia）；#1087 MCTS 综述 → **Cameron Browne** · **Edward Powley** · **Daniel Whitehouse** · **Simon Lucas** · **Peter I. Cowling** · **Philipp Rohlfshagen** · **Stephen Tavener** · **Diego Pérez-Liébana**〔Crossref 记 Diego Perez〕· **Spyridon Samothrakis** · **Simon Colton**（10 位；论文时 Imperial College London / University of Bradford / University of Essex；PDF 2012 旧邮箱 ⇒ 均只建档；语言=英文）；#1088 ML Test Score → **Eric Breck** · **Shanqing Cai**（语言=中文〔判据=拼音姓名族属〕）· **Eric Nielsen** · **Michael Salib**（论文时 Google, Inc.；PDF 2017 旧邮箱 ⇒ 均只建档）；既有 #1311 D. Sculley 增补 #1088（不新建档）；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+0**：守 §4.5，本轮新收经典无 xianlun 中文版 ⇒ 不发信；今日 **0/36**）· 实质回信 **23 封 / 22 位作者**（23/411 ≈ **5.60%**）· 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）· 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **324** ⇒ 23+4+1+27+32+324 = **411** ✔；回复合计 **27 封 / 25 人 ≈6.57%**（27/411；IMAP 只读 INBOX 117，无增）
 > **当前计数（2026-12-21 03:0x · r496 · 03:00 时窗）**：作者 **1692** 人（编号最大 **1692**，本轮 **+9**：#1083 DARTS → **Hanxiao Liu**（论文时 CMU；PDF 首页明文 `hanxiaol@cs.cmu.com`〔疑似笔误，2018 旧邮箱〕⇒ 只建档；语言=中文〔判据=拼音姓名族属〕）· **Yiming Yang**（论文时 CMU；PDF 明文 `yiming@cs.cmu.edu`〔2018 旧邮箱〕、`https://www.cs.cmu.edu/~yiming/` 本轮 `000` ⇒ 只建档；语言=中文〔判据=拼音姓名族属〕）；既有 #406 Karen Simonyan 增补 #1083；#1084 Hyperband → **Lisha Li**（论文时 CMU；PDF 明文 `lishal@cs.cmu.edu`〔2018 旧邮箱〕⇒ 只建档；语言=中文〔判据=拼音姓名族属〕）· **Kevin Jamieson**（论文时 University of Washington；PDF 明文 `jamieson@cs.washington.edu`〔2018 旧邮箱〕⇒ 只建档；语言=英文）· **Giulia DeSalvo**（论文时 Google Research；PDF 明文 `giuliad@google.com`〔2018 旧邮箱〕⇒ 只建档；语言=英文〔意大利姓名族属，英文兜底〕）· **Afshin Rostamizadeh**（论文时 Google Research；PDF 明文 `rostami@google.com`〔2018 旧邮箱〕⇒ 只建档；语言=英文〔姓名族属不明确，英文兜底〕）· **Ameet Talwalkar**（论文时 CMU / Determined AI；PDF 明文 `talkal@cmu.edu`〔2018 旧邮箱〕⇒ 只建档；语言=英文〔印度姓名族属〕）；#1085 CBMC → **Daniel Kroening**（论文时 CMU；现 Oxford 官方页 `https://www.cs.ox.ac.uk/people/daniel.kroening/` `200` 无个人明文邮箱 ⇒ 只建档；语言=德文称谓问候+英文正文〔判据=德文姓名族属；未发信〕）· **Flavio Lerda**（论文时 CMU；无 A 级明文现行页 ⇒ 只建档；语言=英文〔意大利姓名族属，英文兜底〕）；既有 #794 Edmund M. Clarke 增补 #1085；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+0**：守 §4.5，本轮新收经典无 xianlun 中文版 ⇒ 不发信；今日 **0/36**）· 实质回信 **23 封 / 22 位作者**（23/411 ≈ **5.60%**）· 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）· 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **324** ⇒ 23+4+1+27+32+324 = **411** ✔；回复合计 **27 封 / 25 人 ≈6.57%**（27/411；IMAP 只读 INBOX 117，无增）
 > **当前计数（2026-12-21 02:0x · r495 · 02:00 时窗）**：作者 **1683** 人（编号最大 **1683**，本轮 **+5**：#1080 Geman & Geman → **Stuart Geman**（论文时 Division of Applied Mathematics, Brown University〔PubMed / OpenAlex〕；PDF 未取、无明文邮箱 ⇒ 只建档）· **Donald Geman**（论文时 Department of Mathematics and Statistics, University of Massachusetts Amherst；只建档）；#1081 Kleinberg → **Jon M. Kleinberg**（论文时 Cornell University CS〔PDF 首页〕；PDF 1999 旧邮箱 `kleinber@cs.cornell.edu`、未核现行 ⇒ 只建档）；#1082 McCulloch & Pitts → **Warren S. McCulloch**（论文时 University of Illinois；只留史）· **Walter H. Pitts**（论文时 The University of Chicago；只留史）；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+0**：守 §4.5；今日 **0/36**）· 实质回信 **23 封 / 22 位作者**（23/411 ≈ **5.60%**；🆕 r495 收到 #383 Qimin Xu 许齐敏实质回信 `2612.28436`）· 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）· 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **324** ⇒ 23+4+1+27+32+324 = **411** ✔；回复合计（实质+婉拒）**27 封 / 25 人 ≈6.57%**（27/411；IMAP 只读 INBOX 117，含 12-21 01:12 新实质回信）
@@ -8288,7 +8289,7 @@
 |:--|:--|
 | 姓名 | Sameer Singh（`语言=英文(判据=印度裔姓名族属 + 美国 UC Irvine；无中日韩信号)`） |
 | 机构 | **UC Irvine**（Bren School of ICS 教授）；另 Meta AI（安全方向，X bio 自述） |
-| 代表论文 | DROP: A Reading Comprehension Benchmark Requiring Discrete Reasoning Over Paragraphs（arXiv `1903.00161`，B 轨 **#624**，**共同作者**，2019） |
+| 代表论文 | DROP: A Reading Comprehension Benchmark Requiring Discrete Reasoning Over Paragraphs（arXiv `1903.00161`，B 轨 **#624**，**共同作者**，2019）· "Why Should I Trust You?"（LIME，B 轨 **#1090**，二作，KDD 2016） |
 | 邮箱 | **`sameer@uci.edu`**（本人主页 <https://sameersingh.org/> 明文，A 级；同页亦写 `sameer{AT}uci.edu`） |
 | 主页 | **`https://sameersingh.org/`**（`200` / 62,878 B；页内含 `twitter.com/sameer_` 外链） |
 | X 账号 | **`@sameer_`**（双源：本人主页 `href` + 代理抓 `x.com/sameer_` `200`，`og:title`=`Sameer Singh (@sameer_) on X`、`og:description`=`Safety at @AIatMeta and Prof at @UCIrvine, prev Cofounder @SpiffyAI ... reliable LLMs ...`） |
@@ -22975,3 +22976,69 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | **ML 测试 / 生产系统可靠性 / 技术债** → serves **harness / data / designflow / zhulong / pretrain / posttrain / vision**；未发信：仅旧邮箱 + 无 xianlun 中文版。 |
+
+
+### 1709. Joshua B. Tenenbaum（待跟踪（只建档）· Isomap #1089 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Joshua B. Tenenbaum（`语言=英文(判据=英语姓名族属 + 美国机构；未发信)`） |
+| 机构 | 论文时 **Department of Psychology, Stanford University**〔OpenAlex/Crossref raw affiliation〕 |
+| 代表论文 | A Global Geometric Framework for Nonlinear Dimensionality Reduction（**#1089** 一作；Science 290(5500):2319–2323，2000-12-22，DOI `10.1126/science.290.5500.2319`）；另 #538 共同作者 |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜；PDF 未取） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **非线性降维 / 流形学习（Isomap）** → serves **vision / data / pretrain / zhulong / harness / designflow / posttrain**；未发信：无 A 级明文现行邮箱 + 无 xianlun 中文版。 |
+
+### 1710. Vin de Silva（待跟踪（只建档）· Isomap #1089 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Vin de Silva（`语言=英文(判据=姓名族属不明确 + 美国机构；英文兜底；未发信)`） |
+| 机构 | 论文时 **Department of Mathematics, Stanford University**〔OpenAlex/Crossref raw affiliation〕 |
+| 代表论文 | A Global Geometric Framework for Nonlinear Dimensionality Reduction（**#1089** 二作；Science 290(5500):2319–2323，2000-12-22，DOI `10.1126/science.290.5500.2319`） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜；PDF 未取） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **非线性降维 / 流形学习（Isomap）** → serves **vision / data / pretrain / zhulong / harness / designflow / posttrain**；未发信：无 A 级明文现行邮箱 + 无 xianlun 中文版。 |
+
+### 1711. John C. Langford（待跟踪（只建档）· Isomap #1089 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | John C. Langford（`语言=英文(判据=英语姓名族属 + 美国机构；未发信)`） |
+| 机构 | 论文时 **Department of Computer Science, Carnegie Mellon University**〔OpenAlex/Crossref raw affiliation〕 |
+| 代表论文 | A Global Geometric Framework for Nonlinear Dimensionality Reduction（**#1089** 三作；Science 290(5500):2319–2323，2000-12-22，DOI `10.1126/science.290.5500.2319`） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜；PDF 未取） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **非线性降维 / 流形学习（Isomap）** → serves **vision / data / pretrain / zhulong / harness / designflow / posttrain**；未发信：无 A 级明文现行邮箱 + 无 xianlun 中文版。 |
+
+### 1712. James C. Kennedy（待跟踪（只建档）· PSO #1091 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | James C. Kennedy（`语言=英文(判据=英语姓名族属 + 美国机构；未发信)`） |
+| 机构 | 论文时 **Washington, D.C.**〔OpenAlex raw affiliation〕 |
+| 代表论文 | Particle Swarm Optimization（**#1091** 一作；Proceedings of ICNN'95，vol.4:1942–1948，1995，DOI `10.1109/ICNN.1995.488968`） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜；PDF 未取） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **粒子群优化 / 群体智能与连续优化** → serves **designflow / zhulong / harness / pretrain / posttrain / vision / data**；未发信：无 A 级明文现行邮箱 + 无 xianlun 中文版。 |
+
+### 1713. Russell C. Eberhart（待跟踪（只建档）· PSO #1091 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Russell C. Eberhart（`语言=英文(判据=英语姓名族属 + 美国机构；未发信)`） |
+| 机构 | 论文时 **Purdue School of Engineering and Technology, Indianapolis**〔OpenAlex raw affiliation〕 |
+| 代表论文 | Particle Swarm Optimization（**#1091** 二作；Proceedings of ICNN'95，vol.4:1942–1948，1995，DOI `10.1109/ICNN.1995.488968`） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜；PDF 未取） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | **粒子群优化 / 群体智能与连续优化** → serves **designflow / zhulong / harness / pretrain / posttrain / vision / data**；未发信：无 A 级明文现行邮箱 + 无 xianlun 中文版。 |
