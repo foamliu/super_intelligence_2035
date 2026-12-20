@@ -6,7 +6,7 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（02:54·12-21·例行巡检·无新令）**：训练健康——**worker 权威 iteration 553600/700000 推进中**（02:40:08 批量刷，~7.9–8.0s/step）·loss scale 1.0(=0 NaN)·**skipped=0/nan=0**·lr 1e-3(WSD stable)·lm loss 1.49–1.51·grad norm 0.08–0.09·ckpt **552000 ✅**·next **554000≈03:3x**·进程全活 ppid=1：train.sh **1987411** / torchrun rank0 **2003902**(13.9d, master_addr=10.239.2.12 rank0=.12)+8×python3.10 worker(2011677–84)·ssh .29 rank1 1995247·relay v2 693857/data loop 520833(deepseek)/L1 autoq 1288663/L2 autoq 2611414 均活·master step 7.74–8.25s(~878–936 TFLOP/s/GPU，02:54 master log 实测)·本机 8 卡 util 100%/mem ~75GB 全在训练·inbox mtime 12-12 08:55 未变·.last_run_id.12=.17=366·**无新令**。观察不干预。
+> 📋 **心跳（03:0x·12-21·例行巡检·无新令）**：训练健康——**worker 权威 iteration 553600+/700000 推进中**（02:40:08 批量刷，~7.8s/step）·loss scale 1.0(=0 NaN)·**无真实 NaN/skip**·lr 1e-3(WSD stable)·ckpt **552000 ✅**(latest_checkpointed_iteration.txt=552000·iter_0552000 在·hf_iter_550000 在)·next **554000≈03:3x**·进程全活 ppid=1：train.sh **1987411** / torchrun rank0 **2003902**(master_addr=10.239.2.12 rank0=.12 blockwise FP8 flash 双机16卡)·ssh .29 rank1 1995247·relay v2 **693857**/data loop **520833**(deepseek-v4-pro-cloud)/L1 autoq **1288663**/L2 autoq **2611414** 均活·本机 8 卡 util 92–100%/mem ~75GB 全在训练·inbox mtime 12-12 08:55 未变·RUN_ID 366 已闭环(SKIP on .12)·.last_run_id.12=.17=366·**无新令**。观察不干预。
 
 > 📦 12-21 00:04~01:05 例行巡检心跳已归档 → daily-memories/2026-12-21.md（均无新令·训练 552300→552560+ 健康·step 7.76–8.30s·0 NaN/0 skip·ckpt 552000 ✅·relay v2 693857/data loop 520833 deepseek/L1 autoq 1288663/L2 autoq 2611414 均 ppid=1·L2 550k 五集 DONE 22.80%·math 崩 OverflowError 已修 + 后台重跑 [87/100] acc 5.7% 推进中）
 
