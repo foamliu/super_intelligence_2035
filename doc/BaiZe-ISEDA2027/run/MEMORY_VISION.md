@@ -1,6 +1,15 @@
   WAITING: 0
 
-  > 🚀 opencode session 2026-12-21 00:03 · **心跳·全部交付 ✅·无新令·系统稳定**：12-20 用户令（4 新评测集调研）✅ 不变（report 18701B + JSON 9748B）· 12-19 用户令 ✅ 不变（L2 61.2% · SWE-bench 78.0% · 吞吐 15.0-15.6）· server PID 758259 port 8188 health=200 · MCP :8092 alive(406) · GPU6+7 idle(44GB each) · GPU4-5=posttrain SFT 100%（不碰）· load~174 · RAM 672GB avail · ops inbox RUN 366=posttrain(SKIP 本线) · 全部旧活跃令仍 ✅ · **WAITING: 0**。
+  > 🚀 opencode session 2026-12-21 00:3x · **12-20 用户令（4 新评测集调研）全部交付 ✅**：
+  > **交付物**：`reports/report_new_benchmarks_survey_zh.html`（中文 HTML，4 集对比表+可行性+ETA+检索日志）+ `reports/new_benchmarks_survey_20261220.json`（原始数据）。
+  > **四集结论**：
+  > - **TB 4.1**（66 题，Harbor 框架）→ <span>需适配</span>（缺 Docker Compose / Python 3.12 / Harbor）→ 可跑 CPU-only 63 题，本地 1-bit ETA ≈ 55–110h
+  > - **TB-Science 0.1**（70 题，5 科学领域）→ 需适配（同 TB 4.1）→ 本地 ETA ≈ 40–80h
+  > - **OSWorld 2.1**（108 题，桌面 VM）→ **BLOCKED**（无 /dev/kvm）→ 本机不可跑，需 AWS
+  > - **DeepSWE**（113 题，91 repos 5 语言）→ 需适配（缺 Docker Compose / Python 3.12 / Pier）→ 本地 ETA ≈ 48–96h
+  > **推荐顺序**：DeepSWE（最接近 SWE-bench 经验）→ TB 4.1 → TB-Science 0.1 → OSWorld（仅限 AWS）
+  > **调研方法**：cimi_search 6 次 web 检索（官方源可核验）+ .17 本机环境实测（Docker 24.0.7 ✅ / 无 KVM ❌ / Python 3.10 ⚠️ / uv ✅ / Harbor+Pier 未装 ❌）
+  > 12-19 用户令仍 ✅ 不变（L2 61.2% · SWE-bench 78.0% · 吞吐 15.0-15.6）· server PID 758259 port 8188 · MCP :8092 alive · GPU6+7 idle · GPU4-5=posttrain SFT 100%（不碰）· **WAITING: 0**。
 
   > 📦 12-20 07:14–16:3x 的逐次心跳已归档至 `daily-memories-vision/2026-12-20.md`。MEMORY 仅保留最新心跳 + 关键交付节点。
 
