@@ -1,5 +1,36 @@
 # BAIZE_HARNESS_TASK.md
 
+> ## 🔴 用户令 · 2026-12-20（最新 · 最高优先）· **用 RSI-Infra-Bench 做 2 个对照实验（Arm1 harness 变化 / Arm2 模型变化）**
+>
+> **用户原话**：「给 harness 安排一个新任务，是排队还是并行由 agent 自己决定。使用 RSI-Infra-Bench 做评测：
+> Arm1：模型锁定 DeepSeek-V4-Pro-Cloud，harness 变化：Cline -> OpenCode -> Qiming
+> Arm2：Harness 锁定 Cline，模型变化：DeepSeek-V4-Pro-Cloud -> Doubao-Pro -> GLM-5.2」
+>
+> **一、先搞清 RSI-Infra-Bench 是什么（本轮第一步，🚫 不许假设）**
+> 1. 在 `.17` 上定位/确认 **RSI-Infra-Bench**：`ls`/`find` 找评测集目录、README、题量、任务格式、判分脚本、入口；若本机没有 → 用 cimi_search / cimi_fetch 搜官方定义（记 query 原文 + 来源 URL；搜不到写「搜不到」）或问运维 → **没找到就写 BLOCKED 与原因，不要硬造**。
+> 2. 记录口径：**题量 / 每题形态（终端？容器？文件？）/ 判分方式 / 依赖（Docker、VM、外网、key）**。
+> 3. 确认 **OpenCode、Cline、Qiming** 三个 harness 在 `.17` 上是否都可用（各自入口、版本、能否接入同一套评测链路）。
+>
+> **二、两个对照实验（Arm1 / Arm2）**
+> - **Arm1（harness 维度）**：模型锁定 **DeepSeek-V4-Pro-Cloud**，harness 三档：**Cline → OpenCode → Qiming**。
+> - **Arm2（模型维度）**：harness 锁定 **Cline**，模型三档：**DeepSeek-V4-Pro-Cloud → Doubao-Pro → GLM-5.2**。
+> - **口径必须钉死**（否则结果不可比）：同一评测集版本（同一 `repo_commit`/数据快照）、同一题集（全量或明确的固定子集）、同一判分脚本、同参数（时间限制、max tokens、thinking 设置）、顺序随机化；**唯一变量** = Arm1 的 harness / Arm2 的 model。把 6 个臂的「模型 × harness」矩阵写出来，**能复用的格子（如 Arm1 的 Cline×DeepSeek 与 Arm2 的 Cline×DeepSeek）只跑一次共享**，别重复烧 key。
+> - **排队还是并行由你决定**：按 key 额度/并发上限、`.17` 的 GPU/RAM、是否和现有 SWE-bench qiming resume（1213/qwen arm5）抢 key 来定 —— 定了就把理由写进 `MEMORY_HARNESS.md`（例如「先排队等 arm5 收口，再起 Arm1」或「Arm2 用空闲 key 并行」）。**不要求现在开全量；先出「评测集确认 + 6 臂矩阵 + 每臂 ETA」**，再起跑。
+> - **ETA 要求**：按实测速度（同 SWE-bench 的做法：两个时间点文件数差 ÷ 时间差）给每臂**收口 ETA + 报告 ETA**，含假设（key 限流、并发上限、单题耗时）。🚫 不许拍脑袋。
+> - **反作弊**：逐题扫 trace（若评测集有联网/反查 case_id 路径）；`cheat rate > 0` 的结果不当主结果。
+> - **infra ≠ 能力**：环境故障/429/超时/0-token 记 infra 单列，不计入 Pass@1 能力结论。
+>
+> **三、产出**
+> - `reports/report_rsi_infra_bench_arm1_arm2_zh.html`（中文 HTML：评测集口径 + 6 臂矩阵 + Arm1/Arm2 结果表（Pass@1 或该集官方指标）+ 配对比较（同题 McNemar/paired bootstrap）+ 结论：harness 影响 vs model 影响哪个更大） + 落盘原始数字 JSON/summary。
+> - `MEMORY_HARNESS.md` 顶部 + `daily-memories-harness/2026-12-20.md` + `experiment_registry.json` 加条目。
+> - 判据：① RSI-Infra-Bench 口径有落盘出处；② 6 臂矩阵（含共享格说明）；③ 每臂 Pass@1 + 样本量；④ 配对检验；⑤ infra 单列、cheat 单列；⑥ ETA 由实测速度推出。
+>
+> **纪律**：不编造数字/来源；不越界改别线文件；只 add harness 白名单；`git fetch origin && git checkout origin/main -- <文件>` 后再改 TASK/MEMORY。
+>
+> **WAITING: 0（立即执行）**。
+>
+> ---
+
 > ## 🔴 用户令 · 2026-12-20 — **看 qiming trace，给出低分的原因**
 
 > **用户原话**：「安排 harness 看下 qiming trace，给出低分的原因。」
