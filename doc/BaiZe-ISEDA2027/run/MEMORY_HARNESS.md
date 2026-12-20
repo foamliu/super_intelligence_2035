@@ -84,9 +84,9 @@ ETA: (实测 2026-12-18 10:27 刷新(T59) · 主窗口 T2=09:52→now + 短窗 T
   执行动作：报告中把 wall>=1790 的题单列一列（标 timeout-budget），从能力结论中剥离（铁律2 infra≠能力）。下一轮是否改 2400s 由用户令决定。 -->
 ```
         PHASE:        Phase 10 · 五组并发评测并行：(A) deepseek-v4-pro SWE-bench 6×500（1213：arm0-4 报告已出；🔴 arm5 qiming 假 patch 删 323 infra resume 重跑中 文件492 剩~7）· (B) qwen/kimi/glm/flash 4 组 SWE-bench 6×500（✅ glm/kimi/flash 全完成出报告；🔴 qwen arm5 resume 中 文件433 剩~61）· (C) ✅ TB doubao 6×89 首轮已收口(1214) · (D) ✅ TB 2.1 enableBash 修复后重跑已全收口+eval+对照报告(1219)
- 当前动作:    12-20 19:39 例行巡检(无新令，无实质变化)。两 12-20 令均已交付/定性(RSI H200 硬阻塞；qiming RCA)。✅ relay 4104252 ppid=1 健康。✅ 两 qiming arm5 resume 串行推进且均存活：1213 PID 3603033 [317/323](sympy-20916 预测中 19:33 起，上题 sympy-20801 已完成 PATCH 1425B 19:33:38，file 493) 剩~6(429/TIMEOUT 间歇，逐题 2-30min 或 1920s 撞墙)；qwen PID 437097 [380/441](sympy-13798 预测中 19:19 起，上题 sympy-13757 撞 TIMEOUT 19:19:32，file 433) 剩~61(串行硬瓶颈，429/TIMEOUT 密集)。⚠️ 收口后 scan 须把「TIMEOUT stub patch(EMPTY 0B 撞 1920s)」+「Subproject 占位」+「0-token」一并判 infra 单列。✅ 0 runaway(高 RSS 全 pretrain 别线不碰)。RSI H200 硬阻塞复核仍成立(本机 8×H100 80GB)。inbox RUN_ID 仍 366(只读 posttrain 沙盒探测，非 harness 令)无新令。ERROR=0。
-下一步:    ① 1213 arm5 resume 收口(剩~7)→ scan 复扫(Subproject 占位 + TIMEOUT stub 都判 infra) → arm5 重 eval → 重出 1213 报告。② qwen arm5 resume 收口(剩~61)→ scan --apply 清假 patch → eval → 报告。③ 巡检 relay+进度+git(防复发)。④ RSI 等用户/运维裁定 H200 主机或换评测集。
-阻塞:        ① RSI-Infra-Bench 硬阻塞=无 H200 级(≥130GiB) GPU（本机/.12/.29 均 H100 80GB），需用户/运维给硬件或换评测集。② 两 qiming arm5 resume 串行推进（1213 剩~7 最快收口、qwen 剩~61 需数小时）。
+ 当前动作:    12-20 19:55 例行巡检(无新令，无实质变化)。两 12-20 令均已交付/定性(RSI H200 硬阻塞；qiming RCA)。✅ relay 4104252 ppid=1 健康。✅ 两 qiming arm5 resume 串行推进且均存活：1213 PID 3603033 [318/323](sympy-21379 预测中 19:42 起，上题 sympy-20916 已 PATCH 2359B 19:42:07，file 494) 剩~5(429/TIMEOUT 间歇，逐题 2-30min 或 1920s 撞墙)；qwen PID 437097 [380/441](sympy-13798 预测中 19:19 起，上题 sympy-13757 撞 TIMEOUT 19:19:32，file 433) 剩~61(串行硬瓶颈，429/TIMEOUT 密集)。⚠️ 收口后 scan 须把「TIMEOUT stub patch(EMPTY 0B 撞 1920s)」+「Subproject 占位」+「0-token」一并判 infra 单列。✅ 0 runaway(高 RSS 全 pretrain 别线不碰)。RSI H200 硬阻塞复核仍成立(本机 8×H100 80GB)。inbox RUN_ID 仍 366(只读 posttrain 沙盒探测，非 harness 令)无新令。ERROR=0。
+ 下一步:    ① 1213 arm5 resume 收口(剩~5)→ scan 复扫(Subproject 占位 + TIMEOUT stub 都判 infra) → arm5 重 eval → 重出 1213 报告。② qwen arm5 resume 收口(剩~61)→ scan --apply 清假 patch → eval → 报告。③ 巡检 relay+进度+git(防复发)。④ RSI 等用户/运维裁定 H200 主机或换评测集。
+ 阻塞:        ① RSI-Infra-Bench 硬阻塞=无 H200 级(≥130GiB) GPU（本机/.12/.29 均 H100 80GB），需用户/运维给硬件或换评测集。② 两 qiming arm5 resume 串行推进（1213 剩~5 最快收口、qwen 剩~61 需数小时）。
          ERROR_COUNT:  0
 ```
 
