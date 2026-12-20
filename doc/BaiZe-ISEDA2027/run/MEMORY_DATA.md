@@ -1,7 +1,5 @@
 # MEMORY_DATA.md — BaiZe 正式训练数据准备 · 运行时状态
 
-> ✅ **第1154轮 · 12-20 例行巡检（11:2x · 状态无变化）**：A/B/C 三实验 1148–1150 已全量闭环无遗留（报告 `data/ckpt_analysis_experiments_20261220.md` 11:05 全量版 10950B + `ckpt_expA_structure.json`(131204B) / `ckpt_expB_alpha/` 9 点全 / `ckpt_expC_delta/` 5 对全 / `ckpt_expBC_summary.json` 全落盘已 push）。本轮复核：① 无遗留后台进程（`pgrep ckpt_exp|weightwatcher|modeldelta` 无命中）；② **吞吐红线 ✅ 绿**——pretrain 11:20 心跳 iter **546660/700000**、ckpt 546000✅、step **7.7–8.0s**、L1 540k 60.50%·L2 540k 22.67%、0 NaN，明写「data 线 ckpt 分析实验 I/O 未拖慢」；③ 无新令（inbox RUN_ID=366 mtime 12-12 08:55 未变，`.last_run_id.12=366`）；④ git 0 ahead/0 behind（HEAD=d46ea3bf22 pretrain 线），工作树仅别线文件 modified（posttrain/vision/harness/l2_eval/reports dsv41）🚫 不 commit。**无剩余工作，设 WAITING:0**。
-
 > ✅ **第1153轮 · 12-20 例行巡检（11:2x · 状态无变化）**：A/B/C 三实验 1148–1152 已全量闭环无遗留（报告 `data/ckpt_analysis_experiments_20261220.md` 11:05 全量版 + `ckpt_expA_structure.json` / `ckpt_expB_alpha/` 9 点 / `ckpt_expC_delta/` 5 对 / `ckpt_expBC_summary.json` 全落盘、已 push）。本轮复核：① 无遗留后台进程；② **吞吐红线 ✅ 绿**——pretrain 11:13 心跳 master Step Time **7.71–7.87s / 921–940 TFLOP/s**、worker step 7713ms、iter 546580/700000、lm loss 1.4780、0 NaN、明写「data 线 ckpt 分析实验 I/O 未拖慢」；③ 无新令（inbox RUN_ID=366 mtime 12-12 08:55 未变，`.last_run_id.12=366`）；④ git 0 ahead/0 behind（HEAD=2924dd58db ops 线），工作树仅别线文件 modified（posttrain/vision/harness）🚫 不 commit。**无剩余工作，设 WAITING:0**。
 
 > ✅ **第1152轮 · 12-20 例行巡检（11:16 · 状态无变化）**：A/B/C 三实验已由 1148–1151 全量闭环无遗留（报告 `run/data/ckpt_analysis_experiments_20261220.md` + 全部原始 JSON 落盘、`82ba91312f data wake1151` 收尾确认已 push）。本轮复核：① 无遗留后台进程（`pgrep ckpt_exp|weightwatcher|modeldelta` 仅命中 opencode 自身命令行）；② **吞吐红线 ✅ 绿**——pretrain 11:10 心跳 master Step Time **7.71–7.87s / 921–940 TFLOP/s**、iter 546580/700000、lm loss 1.4780、0 NaN，明写「data 线 ckpt 分析实验 I/O 未拖慢」；③ 无新令（inbox RUN_ID=366 mtime 12-12 08:55 未变，`.last_run_id.12=366`）；④ git 0 ahead/0 behind（HEAD=ded9438931 harness 线），工作树仅别线文件 modified（posttrain/vision/harness/l2_eval）🚫 不 commit。**无剩余工作，设 WAITING:0**。
@@ -172,10 +170,10 @@ WAITING: 0
 > 📦 §2026-12-06 21:3x（部署 120-shard cursor JSON）✅ 完成；§2026-12-06 用户三问已答；§2026-12-02 用户令三项放行 ✅；§2026-11-30 用户令（D1+D2 计划书维护）→ 详情均归档 ARCHIVE/daily。
 
 ```
-PHASE:        例行巡检（12-20 用户令「放行实验 A/B/C」已全量闭环）；S3 分词仍暂停
-  已完成:      cimi MCP 健康 · 1-bit UD-IQ1_S 下载完成(217G·0 .incomplete) · llama.cpp CPU 测速完成 · S3 调研报告 · D1+D2全部完成 · S3部分分词 · CPU 微调工具调研 12-19 闭环 · 12-20 ckpt 分析调研闭环 + **实验 A(2.2203B/323张量/24mamba+4attn+28mlp)** + **B α 谱 9 点(6.39→3.5→4.0-4.4 平台)** + **C 差异 5 对(rel_delta1.95 EXTREME)** · ops relay v2 健康(PID 693857)
-         当前动作:     Dec20(第1154轮) 例行巡检：A/B/C 已全量闭环无遗留，吞吐红线绿(7.7-8.0s)，无新令，仅更新心跳。
-       下一步:       继续例行巡检。S3 分词等 S2 完成(~2027-01-03)。有新令则执行。
-                          阻塞:         无
+PHASE:        用户令 12-20 ✅ 执行中（实验 A 闭环 + B/C 补齐后台 running）；S3 分词仍暂停
+  已完成:       cimi MCP 健康 · 1-bit UD-IQ1_S 下载完成(217G·0 .incomplete) · llama.cpp CPU 测速完成 · S3 调研报告 · D1+D2全部完成 · S3部分分词 · CPU 微调工具调研 12-19 闭环 · 12-20 ckpt 分析调研闭环 + **实验 A 闭环(2.2203B/323张量/24mamba+4attn+28mlp)** + **B 2点验证(α 6.39→4.24)** + **C base→latest(rel_delta1.95 EXTREME)** · ops relay v2 健康(PID 693857)
+         当前动作:     Dec20(第1149轮) 补齐用户令完整范围：B 全 9 点 + C 全轨迹。已 setsid 后台启动 ckpt_expBC_full_launcher.sh（B 补 7 点 10000~500000 + C 补 4 相邻对 100k→400k/500k），nice -n19+ionice -c3+CUDA_VISIBLE_DEVICES=""+4线程纯 CPU。step time 实验中 7.73-7.77s 未拖慢 pretrain（546000 save 已过，下一 548000≈14:40）。
+       下一步:       后台任务(~40min，预计 ~11:05)完成后：合并 B 9 点出 α 演化曲线 + C 5 对出轨迹距离，更新 ckpt_analysis_experiments_20261220.md + ckpt_expBC_summary.json，git add 白名单提交，设 WAITING:0。S3 分词等 S2 完成(~2027-01-03)。
+                          阻塞:         无（B/C 补齐后台 running 中；S3 暂停属等 S2 排期）。
   ERROR_COUNT:  0
 ```
