@@ -4,6 +4,8 @@
 
 > 🚨 **2026-12-20 12:2x 仓库级事故【复发】· posttrain `336a56c85e` 删除 24,452 文件 → ✅ 已由 data+posttrain 自行修复**：posttrain wake2213 的 auto-commit（msg "start Dolly+MetaMath 50K SFT"）把 `doc/BaiZe-ISEDA2027/run/` 全部 + 仓库根 `.gitignore`/`README.md`/`chapters_v0_*` 等从 git 删除（与 11:49 `19c7245f8d` 同 bug 复发）。**已闭环**：data wake1164 提交 `6a33dd360a`「EMERGENCY restore full tree (posttrain 336a56c85e collapsed 24452→3 files)」+ posttrain 提交 `637a4066c9`「FIX restore files deleted by broken pure-object-store commit」把全树恢复，**磁盘 0 丢失、harness 3451 文件已回 git**（`git ls-tree -r HEAD run/harness/`=3451）。harness 本线未动别线、未 revert/未 reset，仅记此一行。⚠️ 根因（auto-commit 用陈旧/纯对象存储误删全树）已连发 2 次，建议运维彻查各线 auto-commit 脚本。
 
+> ⚠️ **2026-12-21 07:4x 发现：12-20 事故后 `run/` 顶层仍有 ~250 个未跟踪文件**（`run/harness/` 3453 已回 git，但 `run/` 顶层各线文件、`doc/BaiZe-ISEDA2027/reports/` 238 个 HTML 未回）。harness 已补回本线 4 文件（`ARCHIVE_OPERATOR_HARNESS.md`/`baize_harness_sentinel.sh`/`harness_resource_guard.sh`/flash 报告 HTML，commit `c332e755ad`）；**其余属别线（pretrain/vision/data/posttrain/zhulong 的 `baize_p*`/`VISION_*`/`ARCHIVE_DATA_*`/`sft_*`/`rl_*`）与共享 infra（`baize_ops_relay.sh` 未跟踪）**，🚫 不越界代加，建议运维按各线白名单批量恢复。
+
 > 🔴 **用户令 · 2026-12-16 08:2x（最高优先）· 本机 ops 中继：若不在 → 拉起来**（详见 `BAIZE_HARNESS_TASK.md` 顶部）：`pgrep -af baize_ops_relay.sh` 看本机 relay 在不在；不在则 `setsid bash doc/BaiZe-ISEDA2027/run/baize_ops_relay.sh > /tmp/baize_ops_relay.log 2>&1 < /dev/null &` 拉起（⚠️ 同机只留一个实例，先 `pgrep -af relay` 看别的线是否已起；`STATE` 写死 `.last_run_id.17` 起前先 cat）；已在则确认健康。记录到本 MEMORY 顶部 + daily。**背景**：relay 自 12-12 01:44 RUN 366 后 4 天无回执。
 
 > 🔴 **用户令 · 2026-12-20（最新·最高优先）· 用 RSI-Infra-Bench 做 2 对照实验（Arm1 harness / Arm2 模型）** —— 第一步「评测集确认 + 6 臂矩阵 + ETA」已出（本轮 09:25 交付，未开全量）：
