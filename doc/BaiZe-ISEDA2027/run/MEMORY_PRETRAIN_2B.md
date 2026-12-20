@@ -10,7 +10,7 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（13:00·12-20·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——master Step Time **7.74–8.22s / 882–937 TFLOP/s** 连续刷到 13:00·GPUs 8/8 ~100%(~75G)·worker 末条 **12:44:20 iter 547310/700000**（lm loss **1.491**·grad-norm **0.079**·lr 1e-3·**0 NaN·0 skip**·step 7.83s；iteration 行缓冲滞后非停滞，master Step Time+GPUs 双证推进）·ckpt **546000 ✅**（latest=546000·下个 548000≈14:15）·**L1 540k ✅60.50%**·**L2 540k ✅COMPLETE Avg=22.67%**·进程全活 ppid=1：relay v2 **693857**(ops_relay_v2.sh·state=.last_run_id.12=366)·data loop **520833**(deepseek✅ line30 已确认)·L1 autoq **1288663**·L2 autoq **2611414**(sleeping 等 550k)·inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**·git 0 ahead/0 behind·工作树仅别线文件 modified 🚫 不 commit。
+> 📋 **心跳（13:1x·12-20·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——master Step Time **7.76–8.09s / 896–935 TFLOP/s** 刷到 13:0x·GPUs 8/8 **93–100%(~75G)** 全活·worker 末条 **12:44:20 iter 547310/700000**（lm loss **1.491**·grad-norm **0.079**·lr 1e-3·**0 NaN·0 skip**·step 7.83s）·ckpt **546000 ✅**（下个 548000≈14:15）·**L1 540k ✅60.50%**·**L2 540k ✅COMPLETE Avg=22.67%**·进程全活 ppid=1：relay v2 **693857**(ops_relay_v2.sh·state=.last_run_id.12=366)·data loop **520833**(deepseek✅)·L1 autoq **1288663**·L2 autoq **2611414**(sleeping 等 550k)·inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**·git 共享树 stuck rebase（rebase-merge 仅 autostash·206 stash）→ 推送走 worktree 隔离·工作树仅别线文件 modified 🚫 不 commit。
 
 > 📦 12:55~12:22 12-20 四连心跳已归档（例行巡检·无新令·训练 iter 547310 健康·ckpt 546000·step 7.65–8.46s·L1 540k 60.50%·L2 540k COMPLETE 22.67%·relay v2 693857/data 520833 deepseek/L1 autoq 1288663/L2 autoq 2611414 均 ppid=1 健康·12-16 令三件套闭环）→ daily-memories/2026-12-20.md
 
