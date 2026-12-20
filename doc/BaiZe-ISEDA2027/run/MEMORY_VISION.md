@@ -1,11 +1,10 @@
   WAITING: 0
 
-  > 🚀 opencode session 2026-12-21 08:2x · **心跳·全部交付 ✅·无新令·系统稳定·修复 BAIZE_VISION_TASK.md 被 data #1333 再次误删**：
-  > 12-20 用户令（4 新评测集调研）✅ · 12-19 用户令（L2 61.2% · SWE-bench 78.0% · 吞吐 15.0-15.6）✅ · server PID 758259 port 8188 health=200 · MCP :8092 alive(406) · GPU6+7 idle(44GB each 0% util) · GPU4-5=posttrain SFT 100%（不碰）· GPU0-3=root sglang（不碰）· load~170 · RAM 672GB avail · ops inbox RUN 366=posttrain（本线 SKIP） · loop PID 2121613 运行中 · 全部旧活跃令仍 ✅。
-  > **修复**：`BAIZE_VISION_TASK.md` 被 data #1333（commit be6612b1f5）再次误删出 git（354 行删除）→ 本轮 worktree 提交恢复。已是第三次被 data 线误删（前两次：f8eb573d31 / 8eb4cdad42）。
+  > 🚀 opencode session 2026-12-21 10:5x · **心跳·全部交付 ✅·无新令·系统稳定**：
+  > 12-20 用户令（4 新评测集调研）✅ · 12-19 用户令（L2 61.2% · SWE-bench 78.0% · 吞吐 15.0-15.6）✅ · server PID 758259 port 8188 health=ok(etime 20:58h) · MCP :8092 alive(406) · GPU6+7 idle(44GB each 0% util) · GPU4-5=posttrain SFT 100%（不碰）· GPU0-3=root sglang 96-97% util（不碰）· load~169 · RAM 672GB avail · ops inbox RUN 366=posttrain（本线 SKIP） · loop PID 2121613 运行中(etime 2d14h) · 全部旧活跃令仍 ✅。
   > **WAITING: 0**。
 
-  > 📦 12-21 00:03–07:0x 的逐次心跳已归档至 `daily-memories-vision/2026-12-21.md`。MEMORY 仅保留最新心跳 + 关键交付节点。
+  > 📦 12-21 00:03–08:2x 的逐次心跳已归档至 `daily-memories-vision/2026-12-21.md`。MEMORY 仅保留最新心跳 + 关键交付节点。
 
   > 🚀 opencode session 2026-12-21 02:2x · **心跳·全部交付 ✅·无新令·系统稳定**：
   > 12-20 用户令（4 新评测集调研）✅ · 12-19 用户令（L2 61.2% · SWE-bench 78.0% · 吞吐 15.0-15.6）✅ · server PID 758259 port 8188 health=200 · MCP :8092 alive(406) · GPU6+7 idle(44GB each 0% util) · GPU4-5=posttrain SFT 100%（不碰）· load~173 · RAM 672GB avail · ops inbox 无新令（RUN 366=posttrain 本线 SKIP） · 全部旧活跃令仍 ✅。**WAITING: 0**。
@@ -67,7 +66,7 @@
 | 当前动作 | 12-19 用户令全部完成 + ik+mlock 未测项已完成。server PID 758259 port 8188 仍在运行。 |
 | 下一步 | ① 全部旧活跃令仍 ✅（波形 VQA 三阶段、12-08 HTML 报告、12-01 方案调研等）· ② server 可按需停或留 |
 | 阻塞 | 无硬阻塞。SWE-bench 7 no_patch 中 3 个（12262/8475/9461）= 持续性 infra 异常（4s 空退出，补跑仍如此），4 个 = 能力限制（timeout/empty）。4 failed = 能力限制。 |
-| 更新 | **2026-12-21 (03:0x)**：心跳·全部交付 ✅·server PID 758259 port 8188 health=200·MCP :8092 alive(406)·load~174·GPU6+7 idle(44GB each 0% util)·GPU4-5=posttrain SFT 100%（不碰）·RAM 672GB avail·ops inbox RUN 366=posttrain 沙盒探测(本线 SKIP)·全部旧活跃令仍 ✅。 |
+| 更新 | **2026-12-21 (10:5x)**：心跳·全部交付 ✅·server PID 758259 port 8188 health=ok(etime 20:58h)·MCP :8092 alive(406)·load~169·GPU6+7 idle(44GB each 0% util)·GPU0-3=root sglang 96-97% util·GPU4-5=posttrain SFT 100%（不碰）·RAM 672GB avail·ops inbox RUN 366=posttrain 沙盒探测(本线 SKIP)·全部旧活跃令仍 ✅。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
