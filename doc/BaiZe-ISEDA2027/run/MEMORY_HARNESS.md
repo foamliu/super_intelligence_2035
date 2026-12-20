@@ -69,10 +69,10 @@ ETA: (实测 2026-12-18 10:27 刷新(T59) · 主窗口 T2=09:52→now + 短窗 T
   中途改会让 6 臂前后不一致（自造口径漂移），代价 > 收益。官方 eval 默认同为 1800s。
   执行动作：报告中把 wall>=1790 的题单列一列（标 timeout-budget），从能力结论中剥离（铁律2 infra≠能力）。下一轮是否改 2400s 由用户令决定。 -->
 ```
-        PHASE:        Phase 10 · 五组并发评测并行：(A) deepseek-v4-pro SWE-bench 6×500（1213：arm0-4 报告已出；🔴 arm5 qiming 假 patch 删 323 infra resume 重跑中 [270/323] 剩~53）· (B) qwen/kimi/glm/flash 4 组 SWE-bench 6×500（✅ glm/kimi/flash 全完成出报告；🔴 qwen arm5 resume 中 [346/441] 剩~95）· (C) ✅ TB doubao 6×89 首轮已收口(1214) · (D) ✅ TB 2.1 enableBash 修复后重跑已全收口+eval+对照报告(1219)
-                       当前动作:    12-20 08:57 例行巡检(无新令，续 08:51)：✅ relay 4104252 ppid=1 健康(单实例)。✅ 两 qiming arm5 resume 均活跃推进——1213 arm5 PID 3603033=446 文件、日志 [270/323] sphinx-11510 预测中(08:48 起，前题 sphinx-11445 出真 patch 3948B/rc=0/tok_in 2657716/429 已落地，剩 ~53)、qwen arm5 PID 437097=399 文件、日志 [346/441] sphinx-8475 预测中(08:52 起，前题 sphinx-8459 出 patch 3721B/rc=0/tok_in 1507217/429 已落地，剩 ~95)，均串行+1800s、sphinx 题 TIMEOUT 密集属正常。✅ 0 harness runaway(高 RSS 全 pretrain 别线，无本线 >50GB/>8000%CPU；内存 231G 可用、load 32 主 pretrain)。ops/inbox.md 无新令(mtime 12-12 08:55)。ERROR=0。
-                       下一步:    ① 1213 arm5 resume 收口(剩 ~53)→ scan 复扫假 patch → arm5 重 eval → 重出 1213 报告(qiming 臂新 Pass@1)。② qwen arm5 resume 收口(剩 ~95)→ scan --apply 清假 patch(arm5 infra=32+arm0 3 zero_usage)→ eval → 报告。③ 巡检 relay+进度+提防别线 `git add -A`。
-                       阻塞:        无硬阻塞。仅剩 1213 剩 ~53、qwen 剩 ~95 两臂 qiming 串行推进(TIMEOUT 密集，各需数小时)。
+        PHASE:        Phase 10 · 五组并发评测并行：(A) deepseek-v4-pro SWE-bench 6×500（1213：arm0-4 报告已出；🔴 arm5 qiming 假 patch 删 323 infra resume 重跑中 [270/323] 剩~53）· (B) qwen/kimi/glm/flash 4 组 SWE-bench 6×500（✅ glm/kimi/flash 全完成出报告；🔴 qwen arm5 resume 中 [348/441] 剩~93）· (C) ✅ TB doubao 6×89 首轮已收口(1214) · (D) ✅ TB 2.1 enableBash 修复后重跑已全收口+eval+对照报告(1219)
+                       当前动作:    12-20 09:02 例行巡检(无新令，续 08:57)：✅ relay 4104252 ppid=1 健康(单实例)。✅ 两 qiming arm5 resume 均活跃推进——1213 arm5 PID 3603033=446 文件、日志 [270/323] sphinx-11510 预测中(08:48 起，前题 sphinx-11445 出真 patch 3948B/rc=0/tok_in 2657716/429 已落地，剩 ~53)、qwen arm5 PID 437097=401 文件、日志 [348/441] sphinx-8551 预测中(09:01:17 起，前题 sphinx-8548 出真 patch 8088B/rc=0/tok_in 291410、429 已被 adaptive 吸收，剩 ~93)，均串行+1800s、sphinx 题 TIMEOUT 密集属正常。✅ 0 harness runaway(高 RSS ~56GB×pt_data_worker 全 pretrain 别线，无本线 >50GB/>8000%CPU；内存 231G 可用、load 32 主 pretrain)。ops/inbox.md 无新令(mtime 12-12 08:55)。ERROR=0。
+                       下一步:    ① 1213 arm5 resume 收口(剩 ~53)→ scan 复扫假 patch → arm5 重 eval → 重出 1213 报告(qiming 臂新 Pass@1)。② qwen arm5 resume 收口(剩 ~93)→ scan --apply 清假 patch(arm5 infra=32+arm0 3 zero_usage)→ eval → 报告。③ 巡检 relay+进度+提防别线 `git add -A`。
+                       阻塞:        无硬阻塞。仅剩 1213 剩 ~53、qwen 剩 ~93 两臂 qiming 串行推进(TIMEOUT 密集，各需数小时)。
          ERROR_COUNT:  0
 ```
 
