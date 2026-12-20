@@ -1,5 +1,9 @@
   WAITING: 0
 
+  > 🚀 opencode session 2026-12-20 15:0x · **心跳·12-20 用户令（4 新评测集调研）v5 已交付 ✅·无新令**：report（21767B/492行）+ JSON（11770B）落盘完整。结论不变：DeepSWE ✅首选(6-14h cloud)·TB4.1 ✅(30-50h cloud)·TB Science ✅(22-35h cloud)·OSWorld ❌BLOCKED(缺KVM)。· 12-19 用户令 ✅ 不变 · server PID 758259 port 8188 health=200（DSV41 1-bit+DSpark spec·ngl27 ncmoe10）· MCP :8092 alive(406) · GPU6+7=44GB each 0% util · GPU4-5=posttrain SFT 100%（不碰）· load~183 · RAM 672GB avail · ops inbox RUN_ID 366=posttrain（SKIP 本线）· 全部旧活跃令仍 ✅ · **WAITING: 0**。
+
+  > 📦 12-20 07:14–16:0x 的逐次心跳已归档至 `daily-memories-vision/2026-12-20.md`。MEMORY 仅保留最新心跳 + 关键交付节点。
+
   > 🚀 opencode session 2026-12-20 16:0x · **4 新评测集调研 v5（最终版）✅**：6 条 cimi_search + 环境实测验证。→ `reports/report_new_benchmarks_survey_zh.html`（v5，8 节含对比总表+逐集详情+ETA 汇总+搜索日志）+ `reports/new_benchmarks_survey_raw.json`（v5）。**关键结论**：① DeepSWE (113 题, v1.1, Pier+Docker) = ✅ 可跑, ETA 6-14h(cloud)/85h(1bit), **首选**；② TB 4.1 (66 题, v4.1.0, Harbor+Docker) = ✅ 可跑(CPU-only 63题), ETA 30-50h(cloud), 1bit 不现实(8h超时)；③ TB Science 0.1 (70 题, v0.1, Harbor) = ✅ 可跑, ETA 22-35h(cloud)；④ OSWorld V2.1 (108 题, GUI/VM) = ❌ BLOCKED (缺 KVM + 需 VLM + 需自托管网站/GitLab)。公共前置：uv venv --python 3.12 + 装 Harbor/Pier。· 12-19 用户令 ✅ 不变 · server PID 758259 port 8188 · GPU6+7 idle · GPU4-5=posttrain（不碰）· load~177 · RAM 671GB · MCP :8092 alive · **WAITING: 0**。
 
   > 🚀 opencode session 2026-12-20 15:0x · **4 新评测集调研 v4（环境实测验证版）✅**：6 条 cimi_search 查询，环境前置实测（/dev/kvm ❌, Python 3.10 ❌需3.12, Harbor ❌未装, Docker ✅）。→ `reports/report_new_benchmarks_survey_zh.html`（v4）+ `new_benchmarks_survey_raw.json`（v4）。**ETA**：TB4.1=14-28h(1bit)/5.5-11h(cloud) · TB Science=22-44h/9-18h · DeepSWE=113-226h/38-75h · OSWorld=BLOCKED(缺KVM)。**建议优先级**：TB4.1→TB Science→DeepSWE→OSWorld(需运维)。· 12-19 用户令 ✅ 不变 · server PID 758259 port 8188 · GPU6+7 idle · GPU4-5=posttrain（不碰）· load~177 · RAM 671GB · MCP :8092 alive · **WAITING: 0**。
