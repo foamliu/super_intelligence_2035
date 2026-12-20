@@ -3,9 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [08:33] **wake2188 · 心跳：双 SFT 推进中 · 无新令**：relay **3859513** 活（ppid=1）；ops inbox 仍 RUN 366（无新令）；git merge origin/main → `0 0` 对齐（behind 3=data/pretrain 提交，merge 成功）。① **Magicoder 50K code SFT** PID 4077261 GPU4 step **2450/3125**(78.4%, epoch 2/2, loss=0.43, 16.0s/step, ETA ~11:33)。② **MetaMath+Magicoder 100K SFT** PID 326057 GPU5 step **1300/3125**(41.6%, epoch 1/1, loss=0.37, 13.4s/step, ETA ~15:20)。③ 14 ckpt L2 总表不变（最佳 combined_large_200k 27.5%）。④ GPU: 4=Magicoder(28GB 100%), 5=MetaMath+Magicoder(45GB 100%), 6=vision(44GB 0%), 7=vision VQA(6.2GB)。⑤ vision 活（loop PID 2121613 + GPU6-7 有进程）。**下一步**：等 Magicoder 完(~11:33)→L2(第15 ckpt)→MetaMath+Magicoder 完(~15:20)→L2(第16)；无新用户令 ⇒ 心跳退出。
+> [08:50] **wake2189 · 心跳：双 SFT 推进中 · 无新令**：relay **3859513** 活（ppid=1）；ops inbox 仍 RUN 366（无新令）；git `0 0` 对齐。① **Magicoder 50K code SFT** PID 4077261 GPU4 step **2475/3125**(79.2%, epoch 2/2, loss=0.84, 16.0s/step, ETA ~11:35)。② **MetaMath+Magicoder 100K SFT** PID 326057 GPU5 step **1350/3125**(43.2%, epoch 1/1, loss=0.24, 13.4s/step, ETA ~15:20)。③ 14 ckpt L2 总表不变（最佳 combined_large_200k 27.5%）。④ GPU: 4=Magicoder(28GB 100%), 5=MetaMath+Magicoder(45GB 100%), 6-7=vision(44GB/44GB, 0% util CPU L2 eval)。⑤ vision 活（loop PID 2121613，log 08:43 fresh，MEMORY mtime 08:30）。⑥ 两 wait 脚本在位（`/tmp/wait_{magicoder,metamath_magicoder}_then_l2.sh`），SFT 完自动起 L2。**下一步**：等 Magicoder 完(~11:35)→L2(第15 ckpt)→MetaMath+Magicoder 完(~15:20)→L2(第16)；无新用户令 ⇒ 心跳退出。
 
-> 📦 **wake2172–2185（2026-12-20 05:43~08:0x · 心跳 · 已归档）**→ 要点：combined_large 4/6 DONE(gsm8k 18%/math 16%/humaneval 33%/mbpp 13%)；Magicoder 1800→2325/3125；MetaMath+Magicoder 525→1175/3125。
+> 📦 **wake2172–2188（2026-12-20 05:43~08:33 · 心跳 · 已归档）**→ 要点：combined_large 4/6 DONE(gsm8k 18%/math 16%/humaneval 33%/mbpp 13%)；Magicoder 1800→2475/3125；MetaMath+Magicoder 525→1350/3125。
 
 > 📦 **wake2087–2162（2026-12-19 16:39~12-20 04:10 · 心跳 · 已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-19.md` + `2026-12-20.md`。要点：combined_large SFT DONE(01:10)+L2 gsm8k=18.0%DONE→math 起跑；Magicoder SFT 75→1475/3125；MetaMath+Magicoder SFT 起跑(OOM 恢复)；13 ckpt L2 总表全闭。
 
