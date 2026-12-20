@@ -1,26 +1,11 @@
   WAITING: 0
 
-  > 🚀 opencode session 2026-12-21 05:1x · **心跳·全部交付 ✅·无新令·系统稳定**：
-  > 12-20 用户令（4 新评测集调研）✅ · 12-19 用户令（L2 61.2% · SWE-bench 78.0% · 吞吐 15.0-15.6）✅ · server PID 758259 port 8188 health=200（etime 20:47h）· MCP :8092 alive · GPU6+7=44GB each 0% util · GPU4-5=posttrain SFT 100%（不碰）· GPU0-3=root sglang（不碰）· load~177 · RAM 672GB avail · ops inbox RUN 366=posttrain（本线 SKIP） · loop PID 2121613 etime 2-13:51h · research daily 12-20 无 vision 相关新建议 · 全部旧活跃令仍 ✅。**WAITING: 0**。
-
-  > 📦 12-21 00:03–05:0x 的逐次心跳已归档至 `daily-memories-vision/2026-12-21.md`。MEMORY 仅保留最新心跳 + 关键交付节点。
-
-  > 🚀 opencode session 2026-12-21 07:0x · **心跳·全部交付 ✅·无新令·系统稳定**：
-  > 12-20 用户令（4 新评测集调研）✅ · 12-19 用户令（L2 61.2% · SWE-bench 78.0% · 吞吐 15.0-15.6）✅ · server PID 758259 port 8188 health=200 · MCP :8092 alive(406) · GPU6+7 idle(44GB each 0% util) · GPU4-5=posttrain SFT 100%（不碰）· GPU0-3=root sglang（不碰）· load~176 · RAM 672GB avail · ops inbox RUN 366=posttrain（本线 SKIP） · loop PID 2121613 etime 2-13h · research daily 12-20 vision 建议（视频时钟敏感度/CNN 消融数据流/图文 datasheet）与当前 1-bit 推理+SWE-bench 线无直接关联，暂不纳入 · 全部旧活跃令仍 ✅。**WAITING: 0**。
-
-  > 📦 12-21 00:03–06:0x 的逐次心跳已归档至 `daily-memories-vision/2026-12-21.md`。MEMORY 仅保留最新心跳 + 关键交付节点。
-
-  > 🚀 opencode session 2026-12-21 02:4x · **心跳·全部交付 ✅·无新令·系统稳定·修复 BAIZE_VISION_TASK.md 被 data wake1315 误删**：
-  > 12-20 用户令（4 新评测集调研）✅ · 12-19 用户令（L2 61.2% · SWE-bench 78.0% · 吞吐 15.0-15.6）✅ · server PID 758259 port 8188 health=200 · MCP :8092 alive(404) · GPU6+7 idle(44GB each 0% util) · GPU4-5=posttrain SFT 100%（不碰）· load~174 · RAM 672GB avail · ops inbox RUN_ID 366=posttrain（本线 SKIP） · 全部旧活跃令仍 ✅。
-  > **修复**：`BAIZE_VISION_TASK.md` 被 data wake1315（commit f8eb573d31）误删出 git → 本轮 worktree 提交恢复（文件在磁盘一直存在，只是 untracked）。
-  > **注意**：共享树有 stale `rebase-apply/`（仅 autostash 文件，02:44 遗留，非本线所致）—— 不触碰，worktree 提交不受影响。
+  > 🚀 opencode session 2026-12-21 08:2x · **心跳·全部交付 ✅·无新令·系统稳定·修复 BAIZE_VISION_TASK.md 被 data #1333 再次误删**：
+  > 12-20 用户令（4 新评测集调研）✅ · 12-19 用户令（L2 61.2% · SWE-bench 78.0% · 吞吐 15.0-15.6）✅ · server PID 758259 port 8188 health=200 · MCP :8092 alive(406) · GPU6+7 idle(44GB each 0% util) · GPU4-5=posttrain SFT 100%（不碰）· GPU0-3=root sglang（不碰）· load~170 · RAM 672GB avail · ops inbox RUN 366=posttrain（本线 SKIP） · loop PID 2121613 运行中 · 全部旧活跃令仍 ✅。
+  > **修复**：`BAIZE_VISION_TASK.md` 被 data #1333（commit be6612b1f5）再次误删出 git（354 行删除）→ 本轮 worktree 提交恢复。已是第三次被 data 线误删（前两次：f8eb573d31 / 8eb4cdad42）。
   > **WAITING: 0**。
 
-  > 🚀 opencode session 2026-12-21 04:1x · **调研报告修正：docker-compose 已装（v2.24.0），原报告误报缺失已修复**：
-  > 12-20 用户令（4 新评测集调研）✅ — 复核发现原报告将 Docker Compose 标为"缺失"，实测 `docker-compose --version` = v2.24.0（独立命令可用）。
-  > 已修正 JSON + HTML 报告 + daily：3 个"需适配"benchmark（TB4.1/TB-Sci/DeepSWE）移除"缺 Docker Compose"blocker，适配步骤简化为"建 py3.12 venv + 装 Harbor/Pier"。
-  > OSWorld 不受影响（BLOCKED = 无 KVM）。其余结论不变。
-  > 12-19 用户令仍 ✅（L2 61.2% · SWE-bench 78.0% · 吞吐 15.0-15.6）· server PID 758259 port 8188 · MCP :8092 alive · GPU6+7 idle · GPU4-5=posttrain SFT 100%（不碰）· **WAITING: 0**。
+  > 📦 12-21 00:03–07:0x 的逐次心跳已归档至 `daily-memories-vision/2026-12-21.md`。MEMORY 仅保留最新心跳 + 关键交付节点。
 
   > 🚀 opencode session 2026-12-21 02:2x · **心跳·全部交付 ✅·无新令·系统稳定**：
   > 12-20 用户令（4 新评测集调研）✅ · 12-19 用户令（L2 61.2% · SWE-bench 78.0% · 吞吐 15.0-15.6）✅ · server PID 758259 port 8188 health=200 · MCP :8092 alive(406) · GPU6+7 idle(44GB each 0% util) · GPU4-5=posttrain SFT 100%（不碰）· load~173 · RAM 672GB avail · ops inbox 无新令（RUN 366=posttrain 本线 SKIP） · 全部旧活跃令仍 ✅。**WAITING: 0**。
