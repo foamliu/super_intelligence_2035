@@ -1,0 +1,46 @@
+diff --git a/mamba2_hybrid_2b/recipe.py b/mamba2_hybrid_2b/recipe.py
+--- a/mamba2_hybrid_2b/recipe.py
++++ b/mamba2_hybrid_2b/recipe.py
+@@ -261,6 +261,9 @@ def pretrain_config(
+     # Override checkpoint load directory (for loading weights from a different run)
+     load_dir: Optional[str] = None,
++    # D2 packing: document boundary isolation (default False = S1/S2 behavior)
++    reset_position_ids: bool = False,
++    reset_attention_mask: bool = False,
++    eod_mask_loss: bool = False,
+ ) -> ConfigContainer:
+     """Create a pre-training configuration for the Mamba Hybrid ~2B model."""
+@@ -370,9 +373,9 @@ def pretrain_config(
+         dataset=GPTDatasetConfig(
+             random_seed=seed,
+-            reset_attention_mask=False,
+-            reset_position_ids=False,
+-            eod_mask_loss=False,
++            reset_attention_mask=reset_attention_mask,
++            reset_position_ids=reset_position_ids,
++            eod_mask_loss=eod_mask_loss,
+             sequence_length=seq_length,
+             num_dataset_builder_threads=1,
+             blend=blend,
+diff --git a/pretrain_launcher.py b/pretrain_launcher.py
+--- a/pretrain_launcher.py
++++ b/pretrain_launcher.py
+@@ -268,6 +268,15 @@ def main() -> None:
+     p.add_argument("--load-dir", default=None,
+                    help="Override checkpoint load directory (for loading weights from a different run, "
+                         "e.g. loading stable phase weights into a decay phase run).")
++    # D2 packing: document boundary isolation (default False = S1/S2 behavior)
++    p.add_argument("--reset-position-ids", action="store_true",
++                   help="Reset position IDs at EOD boundaries (D2 packing)")
++    p.add_argument("--reset-attention-mask", action="store_true",
++                   help="Block cross-document attention at EOD (D2 packing)")
++    p.add_argument("--eod-mask-loss", action="store_true",
++                   help="Mask loss on EOD tokens (D2 packing)")
+     args = p.parse_args()
+@@ -192,6 +201,9 @@ def build_config(args, pretrain_config_fn):
+         overlap_param_gather_with_optimizer_step=args.overlap_param_gather_with_optimizer_step,
++        reset_position_ids=args.reset_position_ids,
++        reset_attention_mask=args.reset_attention_mask,
++        eod_mask_loss=args.eod_mask_loss,
+     )
+     # RoPE theta (ABF). 仅在显式传入时透传——mamba2 recipe 接受 rotary_base；

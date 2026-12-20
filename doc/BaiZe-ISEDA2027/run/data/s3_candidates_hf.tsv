@@ -1,0 +1,27 @@
+category	repo_id	name	license	language	scale_hf	gated	est_download_gb	est_download_hours	notes	already_on_disk	overlap_risk
+web	HuggingFaceFW/fineweb	FineWeb	ODC-By 1.0	English	15T tok	No	~8000 (sample-10BT=~50GB)	500+	Refined CC, 96 snapshots; too large for S3, use sample-100BT subset	No (FineWeb-Edu is on disk)	Medium (same CC snapshots as Ultra-FineWeb)
+web	HuggingFaceFW/fineweb-edu	FineWeb-Edu	ODC-By 1.0	English	1.3T tok	No	1300	100	Educational subset, Llama-3-70B classifier score>=3	Yes (/nas_train)	Low (independent from Ultra-FineWeb)
+web	togethercomputer/RedPajama-Data-V2	RedPajama-V2	CC terms	5 lang	30T tok	No	~6000 (sample subset available)	400+	40+ pre-computed quality filters; use filtered subsets	No	Low (different pipeline)
+web	allenai/dolma	Dolma	AI2 ImpACT	English	3T tok	No	1500	120	Web+code+books+papers; OLMo dataset; transparent provenance	No	Low
+web	DataComp-LM/dclm-baseline-1.0	DCLM-Baseline	CC-BY-4.0	English	4T tok	No	2000	150	4T token standardized CC pool; strong MMLU results	No	Low
+web	tiiuae/falcon-refinedweb	RefinedWeb	ODC-By 1.0	English	5T tok (600B public)	No	600 (public extract)	50	Aggressive dedup; behind Falcon series	No	Low
+web	Zyphra/Zyda-2	Zyda-2	ODC-By 1.0	English	5T tok	No	2500	200	Cross-dedup of DCLM+FineWeb-Edu+others	No	Medium (contains FineWeb-Edu)
+web	LLM360/TxT360	TxT360	ODC-By 1.0	English	5T tok	No	2500	200	99 CC snapshots globally deduped	No	Low
+web	EssentialAI/essential-web-v1.0	Essential-Web v1.0	ODC-By 1.0	English	24T tok	No	~12000	800+	Very large; use subsets	No	Low
+web	nvidia/Nemotron-CC	Nemotron-CC v2	NVIDIA Data Agreement	English	9.1T tok	No	~4500	300	Multi-classifier + synthetic rewrite; 6.3T unique tok	No	Low
+code	HuggingFaceCode/stack-v3-train	The Stack v3 Train	ODC-By 1.0	713 lang	4.9T tok	No	15900	1000+	Already partially used (stackv3_filt in S2/D1); unused subsets available	Partially (stackv3_filt used)	Medium (partial overlap with S2 stackv3_filt)
+code	bigcode/the-stack-v2	The Stack v2	per-file	618 lang	550B tok	No	2000	150	Predecessor to v3; v3 supersedes	No	High (v3 is superset)
+code	bigcode/starcoderdata	StarCoderData	mixed	86 lang	250B tok	No	800	60	Pre-cleaned Stack subset; Jupyter+GitHub issues	No	Medium
+code	nvidia/OpenCodeInstruct	OpenCodeInstruct	TBD	English	~2B tok est	No	6.4	1	Code instruction SFT; 5M rows	Yes	Low
+code	IFM/Code-Reasoning	IFM Code-Reasoning	TBD	English	~2.4T tok (ref)	No	3000	200	Synthetic code reasoning; 7 subsets; text+token_count schema	Yes	Low
+code	codeparrot/codeparrot-clean	CodeParrot Clean	MIT	Python	~50B tok	No	150	10	Python-only; older but clean	No	Low
+code	open-r1/OpenCodeReasoning	OpenCodeReasoning	CC-BY-4.0	English	~33GB	No	33	2	Already used in D1 (open-r1 version); nvidia mirror on disk	Partially (D1 used open-r1)	High (D1 used same data)
+math	LLM360/MegaMath	MegaMath	Apache-2.0	English	371B tok	No	200	15	Math web+code+synthetic; already partially used (megamath_pb/megamath_web in D1)	Partially (megamath subsets used in D1)	Medium
+math	HuggingFaceTB/finemath	finemath	ODC-By 1.0	English	~50B tok	No	50	5	Already used in S2/D1 (finemath)	Yes (used)	High
+math	nvidia/Nemotron-CC-Math-v1	Nemotron-CC-Math	ODC-By 1.0	English	~40B tok	No	40	4	Already used in S2/D1 (nemotron)	Yes (used)	High
+math	AI-MO/NuminaMath-CoT	NuminaMath-CoT	CC-BY-NC-4.0	English	~2.5GB	No	2.5	0.5	Already used in D1	Yes (used)	High
+math	AI-MO/NuminaMath-1.5	NuminaMath-1.5	Apache-2.0/CC-BY-NC	English	~0.5GB	No	0.5	0.1	Improved NuminaMath; 896K rows; on disk	Yes	Low (different version from D1)
+math	nvidia/OpenMathInstruct-2	OpenMathInstruct-2	CC-BY-4.0	English	~26GB	No	26	3	Already used in D1	Yes (used)	High
+math	IFM/Math-Reasoning	IFM Math-Reasoning	TBD	English	~3.5T tok (ref)	No	4100	300	Synthetic math reasoning; 5 subsets; massive	Yes	Low
+math	open-r1/OpenMath2-Plus	OpenMath2-Plus	TBD	English	TBD	No	TBD	TBD	Math reasoning traces from R1	No	Low
+math	GAIR/MathPile	MathPile	TBD	English	~2B tok	No	10	1	Academic math corpus	No	Low

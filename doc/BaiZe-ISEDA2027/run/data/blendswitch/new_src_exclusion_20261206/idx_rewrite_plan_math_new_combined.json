@@ -1,0 +1,88 @@
+{
+  "source": "math_new_combined",
+  "original_dir": "/nas_user/app.e0031982/datasets/pre-blend-120/math_new_combined",
+  "rewritten_dir": "/nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/data/blendswitch/new_src_exclusion_20261206/rewritten_idx_math_new_combined",
+  "method": "If overlap detected: create new .idx excluding consumed doc-ids, symlink .bin. Since cross-source overlap = 0 (different data origins), no rewrite needed.",
+  "shards": [
+    {
+      "shard_name": "math_new_combined_s000",
+      "original_idx": "/nas_user/app.e0031982/datasets/pre-blend-120/math_new_combined/math_new_combined_s000.idx",
+      "original_bin": "/nas_user/app.e0031982/datasets/pre-blend-120/math_new_combined/math_new_combined_s000.bin",
+      "rewritten_idx": "/nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/data/blendswitch/new_src_exclusion_20261206/rewritten_idx_math_new_combined/math_new_combined_s000.idx",
+      "rewritten_bin": "/nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/data/blendswitch/new_src_exclusion_20261206/rewritten_idx_math_new_combined/math_new_combined_s000.bin",
+      "action": "symlink_original (no exclusion needed)"
+    },
+    {
+      "shard_name": "math_new_combined_s001",
+      "original_idx": "/nas_user/app.e0031982/datasets/pre-blend-120/math_new_combined/math_new_combined_s001.idx",
+      "original_bin": "/nas_user/app.e0031982/datasets/pre-blend-120/math_new_combined/math_new_combined_s001.bin",
+      "rewritten_idx": "/nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/data/blendswitch/new_src_exclusion_20261206/rewritten_idx_math_new_combined/math_new_combined_s001.idx",
+      "rewritten_bin": "/nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/data/blendswitch/new_src_exclusion_20261206/rewritten_idx_math_new_combined/math_new_combined_s001.bin",
+      "action": "symlink_original (no exclusion needed)"
+    },
+    {
+      "shard_name": "math_new_combined_s002",
+      "original_idx": "/nas_user/app.e0031982/datasets/pre-blend-120/math_new_combined/math_new_combined_s002.idx",
+      "original_bin": "/nas_user/app.e0031982/datasets/pre-blend-120/math_new_combined/math_new_combined_s002.bin",
+      "rewritten_idx": "/nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/data/blendswitch/new_src_exclusion_20261206/rewritten_idx_math_new_combined/math_new_combined_s002.idx",
+      "rewritten_bin": "/nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/data/blendswitch/new_src_exclusion_20261206/rewritten_idx_math_new_combined/math_new_combined_s002.bin",
+      "action": "symlink_original (no exclusion needed)"
+    },
+    {
+      "shard_name": "math_new_combined_s003",
+      "original_idx": "/nas_user/app.e0031982/datasets/pre-blend-120/math_new_combined/math_new_combined_s003.idx",
+      "original_bin": "/nas_user/app.e0031982/datasets/pre-blend-120/math_new_combined/math_new_combined_s003.bin",
+      "rewritten_idx": "/nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/data/blendswitch/new_src_exclusion_20261206/rewritten_idx_math_new_combined/math_new_combined_s003.idx",
+      "rewritten_bin": "/nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/data/blendswitch/new_src_exclusion_20261206/rewritten_idx_math_new_combined/math_new_combined_s003.bin",
+      "action": "symlink_original (no exclusion needed)"
+    },
+    {
+      "shard_name": "math_new_combined_s004",
+      "original_idx": "/nas_user/app.e0031982/datasets/pre-blend-120/math_new_combined/math_new_combined_s004.idx",
+      "original_bin": "/nas_user/app.e0031982/datasets/pre-blend-120/math_new_combined/math_new_combined_s004.bin",
+      "rewritten_idx": "/nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/data/blendswitch/new_src_exclusion_20261206/rewritten_idx_math_new_combined/math_new_combined_s004.idx",
+      "rewritten_bin": "/nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/data/blendswitch/new_src_exclusion_20261206/rewritten_idx_math_new_combined/math_new_combined_s004.bin",
+      "action": "symlink_original (no exclusion needed)"
+    },
+    {
+      "shard_name": "math_new_combined_s005",
+      "original_idx": "/nas_user/app.e0031982/datasets/pre-blend-120/math_new_combined/math_new_combined_s005.idx",
+      "original_bin": "/nas_user/app.e0031982/datasets/pre-blend-120/math_new_combined/math_new_combined_s005.bin",
+      "rewritten_idx": "/nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/data/blendswitch/new_src_exclusion_20261206/rewritten_idx_math_new_combined/math_new_combined_s005.idx",
+      "rewritten_bin": "/nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/data/blendswitch/new_src_exclusion_20261206/rewritten_idx_math_new_combined/math_new_combined_s005.bin",
+      "action": "symlink_original (no exclusion needed)"
+    },
+    {
+      "shard_name": "math_new_combined_s006",
+      "original_idx": "/nas_user/app.e0031982/datasets/pre-blend-120/math_new_combined/math_new_combined_s006.idx",
+      "original_bin": "/nas_user/app.e0031982/datasets/pre-blend-120/math_new_combined/math_new_combined_s006.bin",
+      "rewritten_idx": "/nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/data/blendswitch/new_src_exclusion_20261206/rewritten_idx_math_new_combined/math_new_combined_s006.idx",
+      "rewritten_bin": "/nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/data/blendswitch/new_src_exclusion_20261206/rewritten_idx_math_new_combined/math_new_combined_s006.bin",
+      "action": "symlink_original (no exclusion needed)"
+    },
+    {
+      "shard_name": "math_new_combined_s007",
+      "original_idx": "/nas_user/app.e0031982/datasets/pre-blend-120/math_new_combined/math_new_combined_s007.idx",
+      "original_bin": "/nas_user/app.e0031982/datasets/pre-blend-120/math_new_combined/math_new_combined_s007.bin",
+      "rewritten_idx": "/nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/data/blendswitch/new_src_exclusion_20261206/rewritten_idx_math_new_combined/math_new_combined_s007.idx",
+      "rewritten_bin": "/nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/data/blendswitch/new_src_exclusion_20261206/rewritten_idx_math_new_combined/math_new_combined_s007.bin",
+      "action": "symlink_original (no exclusion needed)"
+    },
+    {
+      "shard_name": "math_new_combined_s008",
+      "original_idx": "/nas_user/app.e0031982/datasets/pre-blend-120/math_new_combined/math_new_combined_s008.idx",
+      "original_bin": "/nas_user/app.e0031982/datasets/pre-blend-120/math_new_combined/math_new_combined_s008.bin",
+      "rewritten_idx": "/nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/data/blendswitch/new_src_exclusion_20261206/rewritten_idx_math_new_combined/math_new_combined_s008.idx",
+      "rewritten_bin": "/nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/data/blendswitch/new_src_exclusion_20261206/rewritten_idx_math_new_combined/math_new_combined_s008.bin",
+      "action": "symlink_original (no exclusion needed)"
+    },
+    {
+      "shard_name": "math_new_combined_s009",
+      "original_idx": "/nas_user/app.e0031982/datasets/pre-blend-120/math_new_combined/math_new_combined_s009.idx",
+      "original_bin": "/nas_user/app.e0031982/datasets/pre-blend-120/math_new_combined/math_new_combined_s009.bin",
+      "rewritten_idx": "/nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/data/blendswitch/new_src_exclusion_20261206/rewritten_idx_math_new_combined/math_new_combined_s009.idx",
+      "rewritten_bin": "/nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/data/blendswitch/new_src_exclusion_20261206/rewritten_idx_math_new_combined/math_new_combined_s009.bin",
+      "action": "symlink_original (no exclusion needed)"
+    }
+  ]
+}

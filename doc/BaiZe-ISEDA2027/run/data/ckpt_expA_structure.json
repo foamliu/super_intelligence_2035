@@ -1,0 +1,6226 @@
+{
+  "hf_iter_540000": {
+    "path": "/nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_experiments/baize2b/hf_iter_540000/model.safetensors",
+    "n_tensors": 323,
+    "total_params": 2220268032,
+    "total_params_B": 2.2203,
+    "dtype_params": {
+      "BF16": 2220263424,
+      "F32": 4608
+    },
+    "dtype_tensors": {
+      "BF16": 251,
+      "F32": 72
+    },
+    "layer_class_params": {
+      "embedding": 265027584,
+      "mamba": 708529152,
+      "other": 1536,
+      "norm": 215040,
+      "mlp": 939524096,
+      "attention": 41943040,
+      "lm_head": 265027584
+    },
+    "layer_class_tensors": {
+      "embedding": 1,
+      "mamba": 144,
+      "other": 24,
+      "norm": 81,
+      "mlp": 56,
+      "attention": 16,
+      "lm_head": 1
+    },
+    "read_seconds": 0.484,
+    "tensors": [
+      {
+        "name": "backbone.embeddings.weight",
+        "shape": [
+          129408,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 265027584,
+        "class": "embedding"
+      },
+      {
+        "name": "backbone.layers.0.mixer.A_log",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.0.mixer.D",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "other"
+      },
+      {
+        "name": "backbone.layers.0.mixer.conv1d.bias",
+        "shape": [
+          6144
+        ],
+        "dtype": "BF16",
+        "n_params": 6144,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.0.mixer.conv1d.weight",
+        "shape": [
+          6144,
+          1,
+          4
+        ],
+        "dtype": "BF16",
+        "n_params": 24576,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.0.mixer.dt_bias",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.0.mixer.in_proj.weight",
+        "shape": [
+          10304,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 21102592,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.0.mixer.norm.weight",
+        "shape": [
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 4096,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.0.mixer.out_proj.weight",
+        "shape": [
+          2048,
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 8388608,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.0.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.1.mixer.down_proj.weight",
+        "shape": [
+          2048,
+          8192
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.1.mixer.up_proj.weight",
+        "shape": [
+          8192,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.1.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.10.mixer.k_proj.weight",
+        "shape": [
+          512,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 1048576,
+        "class": "attention"
+      },
+      {
+        "name": "backbone.layers.10.mixer.o_proj.weight",
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 4194304,
+        "class": "attention"
+      },
+      {
+        "name": "backbone.layers.10.mixer.q_proj.weight",
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 4194304,
+        "class": "attention"
+      },
+      {
+        "name": "backbone.layers.10.mixer.v_proj.weight",
+        "shape": [
+          512,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 1048576,
+        "class": "attention"
+      },
+      {
+        "name": "backbone.layers.10.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.11.mixer.down_proj.weight",
+        "shape": [
+          2048,
+          8192
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.11.mixer.up_proj.weight",
+        "shape": [
+          8192,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.11.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.12.mixer.A_log",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.12.mixer.D",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "other"
+      },
+      {
+        "name": "backbone.layers.12.mixer.conv1d.bias",
+        "shape": [
+          6144
+        ],
+        "dtype": "BF16",
+        "n_params": 6144,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.12.mixer.conv1d.weight",
+        "shape": [
+          6144,
+          1,
+          4
+        ],
+        "dtype": "BF16",
+        "n_params": 24576,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.12.mixer.dt_bias",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.12.mixer.in_proj.weight",
+        "shape": [
+          10304,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 21102592,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.12.mixer.norm.weight",
+        "shape": [
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 4096,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.12.mixer.out_proj.weight",
+        "shape": [
+          2048,
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 8388608,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.12.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.13.mixer.down_proj.weight",
+        "shape": [
+          2048,
+          8192
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.13.mixer.up_proj.weight",
+        "shape": [
+          8192,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.13.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.14.mixer.A_log",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.14.mixer.D",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "other"
+      },
+      {
+        "name": "backbone.layers.14.mixer.conv1d.bias",
+        "shape": [
+          6144
+        ],
+        "dtype": "BF16",
+        "n_params": 6144,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.14.mixer.conv1d.weight",
+        "shape": [
+          6144,
+          1,
+          4
+        ],
+        "dtype": "BF16",
+        "n_params": 24576,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.14.mixer.dt_bias",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.14.mixer.in_proj.weight",
+        "shape": [
+          10304,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 21102592,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.14.mixer.norm.weight",
+        "shape": [
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 4096,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.14.mixer.out_proj.weight",
+        "shape": [
+          2048,
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 8388608,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.14.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.15.mixer.down_proj.weight",
+        "shape": [
+          2048,
+          8192
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.15.mixer.up_proj.weight",
+        "shape": [
+          8192,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.15.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.16.mixer.A_log",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.16.mixer.D",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "other"
+      },
+      {
+        "name": "backbone.layers.16.mixer.conv1d.bias",
+        "shape": [
+          6144
+        ],
+        "dtype": "BF16",
+        "n_params": 6144,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.16.mixer.conv1d.weight",
+        "shape": [
+          6144,
+          1,
+          4
+        ],
+        "dtype": "BF16",
+        "n_params": 24576,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.16.mixer.dt_bias",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.16.mixer.in_proj.weight",
+        "shape": [
+          10304,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 21102592,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.16.mixer.norm.weight",
+        "shape": [
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 4096,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.16.mixer.out_proj.weight",
+        "shape": [
+          2048,
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 8388608,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.16.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.17.mixer.down_proj.weight",
+        "shape": [
+          2048,
+          8192
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.17.mixer.up_proj.weight",
+        "shape": [
+          8192,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.17.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.18.mixer.A_log",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.18.mixer.D",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "other"
+      },
+      {
+        "name": "backbone.layers.18.mixer.conv1d.bias",
+        "shape": [
+          6144
+        ],
+        "dtype": "BF16",
+        "n_params": 6144,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.18.mixer.conv1d.weight",
+        "shape": [
+          6144,
+          1,
+          4
+        ],
+        "dtype": "BF16",
+        "n_params": 24576,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.18.mixer.dt_bias",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.18.mixer.in_proj.weight",
+        "shape": [
+          10304,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 21102592,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.18.mixer.norm.weight",
+        "shape": [
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 4096,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.18.mixer.out_proj.weight",
+        "shape": [
+          2048,
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 8388608,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.18.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.19.mixer.down_proj.weight",
+        "shape": [
+          2048,
+          8192
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.19.mixer.up_proj.weight",
+        "shape": [
+          8192,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.19.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.2.mixer.A_log",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.2.mixer.D",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "other"
+      },
+      {
+        "name": "backbone.layers.2.mixer.conv1d.bias",
+        "shape": [
+          6144
+        ],
+        "dtype": "BF16",
+        "n_params": 6144,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.2.mixer.conv1d.weight",
+        "shape": [
+          6144,
+          1,
+          4
+        ],
+        "dtype": "BF16",
+        "n_params": 24576,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.2.mixer.dt_bias",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.2.mixer.in_proj.weight",
+        "shape": [
+          10304,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 21102592,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.2.mixer.norm.weight",
+        "shape": [
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 4096,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.2.mixer.out_proj.weight",
+        "shape": [
+          2048,
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 8388608,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.2.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.20.mixer.down_proj.weight",
+        "shape": [
+          2048,
+          8192
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.20.mixer.up_proj.weight",
+        "shape": [
+          8192,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.20.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.21.mixer.A_log",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.21.mixer.D",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "other"
+      },
+      {
+        "name": "backbone.layers.21.mixer.conv1d.bias",
+        "shape": [
+          6144
+        ],
+        "dtype": "BF16",
+        "n_params": 6144,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.21.mixer.conv1d.weight",
+        "shape": [
+          6144,
+          1,
+          4
+        ],
+        "dtype": "BF16",
+        "n_params": 24576,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.21.mixer.dt_bias",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.21.mixer.in_proj.weight",
+        "shape": [
+          10304,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 21102592,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.21.mixer.norm.weight",
+        "shape": [
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 4096,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.21.mixer.out_proj.weight",
+        "shape": [
+          2048,
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 8388608,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.21.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.22.mixer.k_proj.weight",
+        "shape": [
+          512,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 1048576,
+        "class": "attention"
+      },
+      {
+        "name": "backbone.layers.22.mixer.o_proj.weight",
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 4194304,
+        "class": "attention"
+      },
+      {
+        "name": "backbone.layers.22.mixer.q_proj.weight",
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 4194304,
+        "class": "attention"
+      },
+      {
+        "name": "backbone.layers.22.mixer.v_proj.weight",
+        "shape": [
+          512,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 1048576,
+        "class": "attention"
+      },
+      {
+        "name": "backbone.layers.22.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.23.mixer.down_proj.weight",
+        "shape": [
+          2048,
+          8192
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.23.mixer.up_proj.weight",
+        "shape": [
+          8192,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.23.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.24.mixer.A_log",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.24.mixer.D",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "other"
+      },
+      {
+        "name": "backbone.layers.24.mixer.conv1d.bias",
+        "shape": [
+          6144
+        ],
+        "dtype": "BF16",
+        "n_params": 6144,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.24.mixer.conv1d.weight",
+        "shape": [
+          6144,
+          1,
+          4
+        ],
+        "dtype": "BF16",
+        "n_params": 24576,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.24.mixer.dt_bias",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.24.mixer.in_proj.weight",
+        "shape": [
+          10304,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 21102592,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.24.mixer.norm.weight",
+        "shape": [
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 4096,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.24.mixer.out_proj.weight",
+        "shape": [
+          2048,
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 8388608,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.24.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.25.mixer.down_proj.weight",
+        "shape": [
+          2048,
+          8192
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.25.mixer.up_proj.weight",
+        "shape": [
+          8192,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.25.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.26.mixer.A_log",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.26.mixer.D",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "other"
+      },
+      {
+        "name": "backbone.layers.26.mixer.conv1d.bias",
+        "shape": [
+          6144
+        ],
+        "dtype": "BF16",
+        "n_params": 6144,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.26.mixer.conv1d.weight",
+        "shape": [
+          6144,
+          1,
+          4
+        ],
+        "dtype": "BF16",
+        "n_params": 24576,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.26.mixer.dt_bias",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.26.mixer.in_proj.weight",
+        "shape": [
+          10304,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 21102592,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.26.mixer.norm.weight",
+        "shape": [
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 4096,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.26.mixer.out_proj.weight",
+        "shape": [
+          2048,
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 8388608,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.26.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.27.mixer.down_proj.weight",
+        "shape": [
+          2048,
+          8192
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.27.mixer.up_proj.weight",
+        "shape": [
+          8192,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.27.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.28.mixer.A_log",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.28.mixer.D",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "other"
+      },
+      {
+        "name": "backbone.layers.28.mixer.conv1d.bias",
+        "shape": [
+          6144
+        ],
+        "dtype": "BF16",
+        "n_params": 6144,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.28.mixer.conv1d.weight",
+        "shape": [
+          6144,
+          1,
+          4
+        ],
+        "dtype": "BF16",
+        "n_params": 24576,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.28.mixer.dt_bias",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.28.mixer.in_proj.weight",
+        "shape": [
+          10304,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 21102592,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.28.mixer.norm.weight",
+        "shape": [
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 4096,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.28.mixer.out_proj.weight",
+        "shape": [
+          2048,
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 8388608,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.28.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.29.mixer.down_proj.weight",
+        "shape": [
+          2048,
+          8192
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.29.mixer.up_proj.weight",
+        "shape": [
+          8192,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.29.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.3.mixer.down_proj.weight",
+        "shape": [
+          2048,
+          8192
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.3.mixer.up_proj.weight",
+        "shape": [
+          8192,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.3.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.30.mixer.A_log",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.30.mixer.D",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "other"
+      },
+      {
+        "name": "backbone.layers.30.mixer.conv1d.bias",
+        "shape": [
+          6144
+        ],
+        "dtype": "BF16",
+        "n_params": 6144,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.30.mixer.conv1d.weight",
+        "shape": [
+          6144,
+          1,
+          4
+        ],
+        "dtype": "BF16",
+        "n_params": 24576,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.30.mixer.dt_bias",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.30.mixer.in_proj.weight",
+        "shape": [
+          10304,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 21102592,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.30.mixer.norm.weight",
+        "shape": [
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 4096,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.30.mixer.out_proj.weight",
+        "shape": [
+          2048,
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 8388608,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.30.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.31.mixer.down_proj.weight",
+        "shape": [
+          2048,
+          8192
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.31.mixer.up_proj.weight",
+        "shape": [
+          8192,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.31.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.32.mixer.A_log",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.32.mixer.D",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "other"
+      },
+      {
+        "name": "backbone.layers.32.mixer.conv1d.bias",
+        "shape": [
+          6144
+        ],
+        "dtype": "BF16",
+        "n_params": 6144,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.32.mixer.conv1d.weight",
+        "shape": [
+          6144,
+          1,
+          4
+        ],
+        "dtype": "BF16",
+        "n_params": 24576,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.32.mixer.dt_bias",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.32.mixer.in_proj.weight",
+        "shape": [
+          10304,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 21102592,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.32.mixer.norm.weight",
+        "shape": [
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 4096,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.32.mixer.out_proj.weight",
+        "shape": [
+          2048,
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 8388608,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.32.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.33.mixer.k_proj.weight",
+        "shape": [
+          512,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 1048576,
+        "class": "attention"
+      },
+      {
+        "name": "backbone.layers.33.mixer.o_proj.weight",
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 4194304,
+        "class": "attention"
+      },
+      {
+        "name": "backbone.layers.33.mixer.q_proj.weight",
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 4194304,
+        "class": "attention"
+      },
+      {
+        "name": "backbone.layers.33.mixer.v_proj.weight",
+        "shape": [
+          512,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 1048576,
+        "class": "attention"
+      },
+      {
+        "name": "backbone.layers.33.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.34.mixer.down_proj.weight",
+        "shape": [
+          2048,
+          8192
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.34.mixer.up_proj.weight",
+        "shape": [
+          8192,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.34.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.35.mixer.down_proj.weight",
+        "shape": [
+          2048,
+          8192
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.35.mixer.up_proj.weight",
+        "shape": [
+          8192,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.35.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.36.mixer.A_log",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.36.mixer.D",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "other"
+      },
+      {
+        "name": "backbone.layers.36.mixer.conv1d.bias",
+        "shape": [
+          6144
+        ],
+        "dtype": "BF16",
+        "n_params": 6144,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.36.mixer.conv1d.weight",
+        "shape": [
+          6144,
+          1,
+          4
+        ],
+        "dtype": "BF16",
+        "n_params": 24576,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.36.mixer.dt_bias",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.36.mixer.in_proj.weight",
+        "shape": [
+          10304,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 21102592,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.36.mixer.norm.weight",
+        "shape": [
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 4096,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.36.mixer.out_proj.weight",
+        "shape": [
+          2048,
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 8388608,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.36.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.37.mixer.down_proj.weight",
+        "shape": [
+          2048,
+          8192
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.37.mixer.up_proj.weight",
+        "shape": [
+          8192,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.37.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.38.mixer.A_log",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.38.mixer.D",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "other"
+      },
+      {
+        "name": "backbone.layers.38.mixer.conv1d.bias",
+        "shape": [
+          6144
+        ],
+        "dtype": "BF16",
+        "n_params": 6144,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.38.mixer.conv1d.weight",
+        "shape": [
+          6144,
+          1,
+          4
+        ],
+        "dtype": "BF16",
+        "n_params": 24576,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.38.mixer.dt_bias",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.38.mixer.in_proj.weight",
+        "shape": [
+          10304,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 21102592,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.38.mixer.norm.weight",
+        "shape": [
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 4096,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.38.mixer.out_proj.weight",
+        "shape": [
+          2048,
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 8388608,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.38.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.39.mixer.down_proj.weight",
+        "shape": [
+          2048,
+          8192
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.39.mixer.up_proj.weight",
+        "shape": [
+          8192,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.39.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.4.mixer.A_log",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.4.mixer.D",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "other"
+      },
+      {
+        "name": "backbone.layers.4.mixer.conv1d.bias",
+        "shape": [
+          6144
+        ],
+        "dtype": "BF16",
+        "n_params": 6144,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.4.mixer.conv1d.weight",
+        "shape": [
+          6144,
+          1,
+          4
+        ],
+        "dtype": "BF16",
+        "n_params": 24576,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.4.mixer.dt_bias",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.4.mixer.in_proj.weight",
+        "shape": [
+          10304,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 21102592,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.4.mixer.norm.weight",
+        "shape": [
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 4096,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.4.mixer.out_proj.weight",
+        "shape": [
+          2048,
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 8388608,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.4.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.40.mixer.A_log",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.40.mixer.D",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "other"
+      },
+      {
+        "name": "backbone.layers.40.mixer.conv1d.bias",
+        "shape": [
+          6144
+        ],
+        "dtype": "BF16",
+        "n_params": 6144,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.40.mixer.conv1d.weight",
+        "shape": [
+          6144,
+          1,
+          4
+        ],
+        "dtype": "BF16",
+        "n_params": 24576,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.40.mixer.dt_bias",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.40.mixer.in_proj.weight",
+        "shape": [
+          10304,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 21102592,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.40.mixer.norm.weight",
+        "shape": [
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 4096,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.40.mixer.out_proj.weight",
+        "shape": [
+          2048,
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 8388608,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.40.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.41.mixer.down_proj.weight",
+        "shape": [
+          2048,
+          8192
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.41.mixer.up_proj.weight",
+        "shape": [
+          8192,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.41.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.42.mixer.A_log",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.42.mixer.D",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "other"
+      },
+      {
+        "name": "backbone.layers.42.mixer.conv1d.bias",
+        "shape": [
+          6144
+        ],
+        "dtype": "BF16",
+        "n_params": 6144,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.42.mixer.conv1d.weight",
+        "shape": [
+          6144,
+          1,
+          4
+        ],
+        "dtype": "BF16",
+        "n_params": 24576,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.42.mixer.dt_bias",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.42.mixer.in_proj.weight",
+        "shape": [
+          10304,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 21102592,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.42.mixer.norm.weight",
+        "shape": [
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 4096,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.42.mixer.out_proj.weight",
+        "shape": [
+          2048,
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 8388608,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.42.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.43.mixer.down_proj.weight",
+        "shape": [
+          2048,
+          8192
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.43.mixer.up_proj.weight",
+        "shape": [
+          8192,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.43.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.44.mixer.A_log",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.44.mixer.D",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "other"
+      },
+      {
+        "name": "backbone.layers.44.mixer.conv1d.bias",
+        "shape": [
+          6144
+        ],
+        "dtype": "BF16",
+        "n_params": 6144,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.44.mixer.conv1d.weight",
+        "shape": [
+          6144,
+          1,
+          4
+        ],
+        "dtype": "BF16",
+        "n_params": 24576,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.44.mixer.dt_bias",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.44.mixer.in_proj.weight",
+        "shape": [
+          10304,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 21102592,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.44.mixer.norm.weight",
+        "shape": [
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 4096,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.44.mixer.out_proj.weight",
+        "shape": [
+          2048,
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 8388608,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.44.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.45.mixer.k_proj.weight",
+        "shape": [
+          512,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 1048576,
+        "class": "attention"
+      },
+      {
+        "name": "backbone.layers.45.mixer.o_proj.weight",
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 4194304,
+        "class": "attention"
+      },
+      {
+        "name": "backbone.layers.45.mixer.q_proj.weight",
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 4194304,
+        "class": "attention"
+      },
+      {
+        "name": "backbone.layers.45.mixer.v_proj.weight",
+        "shape": [
+          512,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 1048576,
+        "class": "attention"
+      },
+      {
+        "name": "backbone.layers.45.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.46.mixer.down_proj.weight",
+        "shape": [
+          2048,
+          8192
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.46.mixer.up_proj.weight",
+        "shape": [
+          8192,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.46.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.47.mixer.A_log",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.47.mixer.D",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "other"
+      },
+      {
+        "name": "backbone.layers.47.mixer.conv1d.bias",
+        "shape": [
+          6144
+        ],
+        "dtype": "BF16",
+        "n_params": 6144,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.47.mixer.conv1d.weight",
+        "shape": [
+          6144,
+          1,
+          4
+        ],
+        "dtype": "BF16",
+        "n_params": 24576,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.47.mixer.dt_bias",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.47.mixer.in_proj.weight",
+        "shape": [
+          10304,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 21102592,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.47.mixer.norm.weight",
+        "shape": [
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 4096,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.47.mixer.out_proj.weight",
+        "shape": [
+          2048,
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 8388608,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.47.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.48.mixer.down_proj.weight",
+        "shape": [
+          2048,
+          8192
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.48.mixer.up_proj.weight",
+        "shape": [
+          8192,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.48.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.49.mixer.down_proj.weight",
+        "shape": [
+          2048,
+          8192
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.49.mixer.up_proj.weight",
+        "shape": [
+          8192,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.49.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.5.mixer.down_proj.weight",
+        "shape": [
+          2048,
+          8192
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.5.mixer.up_proj.weight",
+        "shape": [
+          8192,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.5.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.50.mixer.A_log",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.50.mixer.D",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "other"
+      },
+      {
+        "name": "backbone.layers.50.mixer.conv1d.bias",
+        "shape": [
+          6144
+        ],
+        "dtype": "BF16",
+        "n_params": 6144,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.50.mixer.conv1d.weight",
+        "shape": [
+          6144,
+          1,
+          4
+        ],
+        "dtype": "BF16",
+        "n_params": 24576,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.50.mixer.dt_bias",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.50.mixer.in_proj.weight",
+        "shape": [
+          10304,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 21102592,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.50.mixer.norm.weight",
+        "shape": [
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 4096,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.50.mixer.out_proj.weight",
+        "shape": [
+          2048,
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 8388608,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.50.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.51.mixer.down_proj.weight",
+        "shape": [
+          2048,
+          8192
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.51.mixer.up_proj.weight",
+        "shape": [
+          8192,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.51.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.52.mixer.A_log",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.52.mixer.D",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "other"
+      },
+      {
+        "name": "backbone.layers.52.mixer.conv1d.bias",
+        "shape": [
+          6144
+        ],
+        "dtype": "BF16",
+        "n_params": 6144,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.52.mixer.conv1d.weight",
+        "shape": [
+          6144,
+          1,
+          4
+        ],
+        "dtype": "BF16",
+        "n_params": 24576,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.52.mixer.dt_bias",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.52.mixer.in_proj.weight",
+        "shape": [
+          10304,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 21102592,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.52.mixer.norm.weight",
+        "shape": [
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 4096,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.52.mixer.out_proj.weight",
+        "shape": [
+          2048,
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 8388608,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.52.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.53.mixer.down_proj.weight",
+        "shape": [
+          2048,
+          8192
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.53.mixer.up_proj.weight",
+        "shape": [
+          8192,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.53.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.54.mixer.A_log",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.54.mixer.D",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "other"
+      },
+      {
+        "name": "backbone.layers.54.mixer.conv1d.bias",
+        "shape": [
+          6144
+        ],
+        "dtype": "BF16",
+        "n_params": 6144,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.54.mixer.conv1d.weight",
+        "shape": [
+          6144,
+          1,
+          4
+        ],
+        "dtype": "BF16",
+        "n_params": 24576,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.54.mixer.dt_bias",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.54.mixer.in_proj.weight",
+        "shape": [
+          10304,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 21102592,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.54.mixer.norm.weight",
+        "shape": [
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 4096,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.54.mixer.out_proj.weight",
+        "shape": [
+          2048,
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 8388608,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.54.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.55.mixer.down_proj.weight",
+        "shape": [
+          2048,
+          8192
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.55.mixer.up_proj.weight",
+        "shape": [
+          8192,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.55.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.6.mixer.down_proj.weight",
+        "shape": [
+          2048,
+          8192
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.6.mixer.up_proj.weight",
+        "shape": [
+          8192,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.6.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.7.mixer.A_log",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.7.mixer.D",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "other"
+      },
+      {
+        "name": "backbone.layers.7.mixer.conv1d.bias",
+        "shape": [
+          6144
+        ],
+        "dtype": "BF16",
+        "n_params": 6144,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.7.mixer.conv1d.weight",
+        "shape": [
+          6144,
+          1,
+          4
+        ],
+        "dtype": "BF16",
+        "n_params": 24576,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.7.mixer.dt_bias",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.7.mixer.in_proj.weight",
+        "shape": [
+          10304,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 21102592,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.7.mixer.norm.weight",
+        "shape": [
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 4096,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.7.mixer.out_proj.weight",
+        "shape": [
+          2048,
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 8388608,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.7.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.8.mixer.down_proj.weight",
+        "shape": [
+          2048,
+          8192
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.8.mixer.up_proj.weight",
+        "shape": [
+          8192,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.8.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.9.mixer.A_log",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.9.mixer.D",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "other"
+      },
+      {
+        "name": "backbone.layers.9.mixer.conv1d.bias",
+        "shape": [
+          6144
+        ],
+        "dtype": "BF16",
+        "n_params": 6144,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.9.mixer.conv1d.weight",
+        "shape": [
+          6144,
+          1,
+          4
+        ],
+        "dtype": "BF16",
+        "n_params": 24576,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.9.mixer.dt_bias",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.9.mixer.in_proj.weight",
+        "shape": [
+          10304,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 21102592,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.9.mixer.norm.weight",
+        "shape": [
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 4096,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.9.mixer.out_proj.weight",
+        "shape": [
+          2048,
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 8388608,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.9.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.norm_f.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "lm_head.weight",
+        "shape": [
+          129408,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 265027584,
+        "class": "lm_head"
+      }
+    ]
+  },
+  "hf_iter_2000": {
+    "path": "/nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_experiments/baize2b/hf_iter_2000/model.safetensors",
+    "n_tensors": 323,
+    "total_params": 2220268032,
+    "total_params_B": 2.2203,
+    "dtype_params": {
+      "BF16": 2220263424,
+      "F32": 4608
+    },
+    "dtype_tensors": {
+      "BF16": 251,
+      "F32": 72
+    },
+    "layer_class_params": {
+      "embedding": 265027584,
+      "mamba": 708529152,
+      "other": 1536,
+      "norm": 215040,
+      "mlp": 939524096,
+      "attention": 41943040,
+      "lm_head": 265027584
+    },
+    "layer_class_tensors": {
+      "embedding": 1,
+      "mamba": 144,
+      "other": 24,
+      "norm": 81,
+      "mlp": 56,
+      "attention": 16,
+      "lm_head": 1
+    },
+    "read_seconds": 0.201,
+    "tensors": [
+      {
+        "name": "backbone.embeddings.weight",
+        "shape": [
+          129408,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 265027584,
+        "class": "embedding"
+      },
+      {
+        "name": "backbone.layers.0.mixer.A_log",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.0.mixer.D",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "other"
+      },
+      {
+        "name": "backbone.layers.0.mixer.conv1d.bias",
+        "shape": [
+          6144
+        ],
+        "dtype": "BF16",
+        "n_params": 6144,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.0.mixer.conv1d.weight",
+        "shape": [
+          6144,
+          1,
+          4
+        ],
+        "dtype": "BF16",
+        "n_params": 24576,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.0.mixer.dt_bias",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.0.mixer.in_proj.weight",
+        "shape": [
+          10304,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 21102592,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.0.mixer.norm.weight",
+        "shape": [
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 4096,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.0.mixer.out_proj.weight",
+        "shape": [
+          2048,
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 8388608,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.0.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.1.mixer.down_proj.weight",
+        "shape": [
+          2048,
+          8192
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.1.mixer.up_proj.weight",
+        "shape": [
+          8192,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.1.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.10.mixer.k_proj.weight",
+        "shape": [
+          512,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 1048576,
+        "class": "attention"
+      },
+      {
+        "name": "backbone.layers.10.mixer.o_proj.weight",
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 4194304,
+        "class": "attention"
+      },
+      {
+        "name": "backbone.layers.10.mixer.q_proj.weight",
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 4194304,
+        "class": "attention"
+      },
+      {
+        "name": "backbone.layers.10.mixer.v_proj.weight",
+        "shape": [
+          512,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 1048576,
+        "class": "attention"
+      },
+      {
+        "name": "backbone.layers.10.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.11.mixer.down_proj.weight",
+        "shape": [
+          2048,
+          8192
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.11.mixer.up_proj.weight",
+        "shape": [
+          8192,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.11.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.12.mixer.A_log",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.12.mixer.D",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "other"
+      },
+      {
+        "name": "backbone.layers.12.mixer.conv1d.bias",
+        "shape": [
+          6144
+        ],
+        "dtype": "BF16",
+        "n_params": 6144,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.12.mixer.conv1d.weight",
+        "shape": [
+          6144,
+          1,
+          4
+        ],
+        "dtype": "BF16",
+        "n_params": 24576,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.12.mixer.dt_bias",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.12.mixer.in_proj.weight",
+        "shape": [
+          10304,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 21102592,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.12.mixer.norm.weight",
+        "shape": [
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 4096,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.12.mixer.out_proj.weight",
+        "shape": [
+          2048,
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 8388608,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.12.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.13.mixer.down_proj.weight",
+        "shape": [
+          2048,
+          8192
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.13.mixer.up_proj.weight",
+        "shape": [
+          8192,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.13.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.14.mixer.A_log",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.14.mixer.D",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "other"
+      },
+      {
+        "name": "backbone.layers.14.mixer.conv1d.bias",
+        "shape": [
+          6144
+        ],
+        "dtype": "BF16",
+        "n_params": 6144,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.14.mixer.conv1d.weight",
+        "shape": [
+          6144,
+          1,
+          4
+        ],
+        "dtype": "BF16",
+        "n_params": 24576,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.14.mixer.dt_bias",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.14.mixer.in_proj.weight",
+        "shape": [
+          10304,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 21102592,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.14.mixer.norm.weight",
+        "shape": [
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 4096,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.14.mixer.out_proj.weight",
+        "shape": [
+          2048,
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 8388608,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.14.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.15.mixer.down_proj.weight",
+        "shape": [
+          2048,
+          8192
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.15.mixer.up_proj.weight",
+        "shape": [
+          8192,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.15.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.16.mixer.A_log",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.16.mixer.D",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "other"
+      },
+      {
+        "name": "backbone.layers.16.mixer.conv1d.bias",
+        "shape": [
+          6144
+        ],
+        "dtype": "BF16",
+        "n_params": 6144,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.16.mixer.conv1d.weight",
+        "shape": [
+          6144,
+          1,
+          4
+        ],
+        "dtype": "BF16",
+        "n_params": 24576,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.16.mixer.dt_bias",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.16.mixer.in_proj.weight",
+        "shape": [
+          10304,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 21102592,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.16.mixer.norm.weight",
+        "shape": [
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 4096,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.16.mixer.out_proj.weight",
+        "shape": [
+          2048,
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 8388608,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.16.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.17.mixer.down_proj.weight",
+        "shape": [
+          2048,
+          8192
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.17.mixer.up_proj.weight",
+        "shape": [
+          8192,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.17.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.18.mixer.A_log",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.18.mixer.D",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "other"
+      },
+      {
+        "name": "backbone.layers.18.mixer.conv1d.bias",
+        "shape": [
+          6144
+        ],
+        "dtype": "BF16",
+        "n_params": 6144,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.18.mixer.conv1d.weight",
+        "shape": [
+          6144,
+          1,
+          4
+        ],
+        "dtype": "BF16",
+        "n_params": 24576,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.18.mixer.dt_bias",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.18.mixer.in_proj.weight",
+        "shape": [
+          10304,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 21102592,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.18.mixer.norm.weight",
+        "shape": [
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 4096,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.18.mixer.out_proj.weight",
+        "shape": [
+          2048,
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 8388608,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.18.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.19.mixer.down_proj.weight",
+        "shape": [
+          2048,
+          8192
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.19.mixer.up_proj.weight",
+        "shape": [
+          8192,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.19.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.2.mixer.A_log",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.2.mixer.D",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "other"
+      },
+      {
+        "name": "backbone.layers.2.mixer.conv1d.bias",
+        "shape": [
+          6144
+        ],
+        "dtype": "BF16",
+        "n_params": 6144,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.2.mixer.conv1d.weight",
+        "shape": [
+          6144,
+          1,
+          4
+        ],
+        "dtype": "BF16",
+        "n_params": 24576,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.2.mixer.dt_bias",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.2.mixer.in_proj.weight",
+        "shape": [
+          10304,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 21102592,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.2.mixer.norm.weight",
+        "shape": [
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 4096,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.2.mixer.out_proj.weight",
+        "shape": [
+          2048,
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 8388608,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.2.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.20.mixer.down_proj.weight",
+        "shape": [
+          2048,
+          8192
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.20.mixer.up_proj.weight",
+        "shape": [
+          8192,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.20.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.21.mixer.A_log",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.21.mixer.D",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "other"
+      },
+      {
+        "name": "backbone.layers.21.mixer.conv1d.bias",
+        "shape": [
+          6144
+        ],
+        "dtype": "BF16",
+        "n_params": 6144,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.21.mixer.conv1d.weight",
+        "shape": [
+          6144,
+          1,
+          4
+        ],
+        "dtype": "BF16",
+        "n_params": 24576,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.21.mixer.dt_bias",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.21.mixer.in_proj.weight",
+        "shape": [
+          10304,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 21102592,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.21.mixer.norm.weight",
+        "shape": [
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 4096,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.21.mixer.out_proj.weight",
+        "shape": [
+          2048,
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 8388608,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.21.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.22.mixer.k_proj.weight",
+        "shape": [
+          512,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 1048576,
+        "class": "attention"
+      },
+      {
+        "name": "backbone.layers.22.mixer.o_proj.weight",
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 4194304,
+        "class": "attention"
+      },
+      {
+        "name": "backbone.layers.22.mixer.q_proj.weight",
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 4194304,
+        "class": "attention"
+      },
+      {
+        "name": "backbone.layers.22.mixer.v_proj.weight",
+        "shape": [
+          512,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 1048576,
+        "class": "attention"
+      },
+      {
+        "name": "backbone.layers.22.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.23.mixer.down_proj.weight",
+        "shape": [
+          2048,
+          8192
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.23.mixer.up_proj.weight",
+        "shape": [
+          8192,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.23.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.24.mixer.A_log",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.24.mixer.D",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "other"
+      },
+      {
+        "name": "backbone.layers.24.mixer.conv1d.bias",
+        "shape": [
+          6144
+        ],
+        "dtype": "BF16",
+        "n_params": 6144,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.24.mixer.conv1d.weight",
+        "shape": [
+          6144,
+          1,
+          4
+        ],
+        "dtype": "BF16",
+        "n_params": 24576,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.24.mixer.dt_bias",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.24.mixer.in_proj.weight",
+        "shape": [
+          10304,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 21102592,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.24.mixer.norm.weight",
+        "shape": [
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 4096,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.24.mixer.out_proj.weight",
+        "shape": [
+          2048,
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 8388608,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.24.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.25.mixer.down_proj.weight",
+        "shape": [
+          2048,
+          8192
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.25.mixer.up_proj.weight",
+        "shape": [
+          8192,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.25.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.26.mixer.A_log",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.26.mixer.D",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "other"
+      },
+      {
+        "name": "backbone.layers.26.mixer.conv1d.bias",
+        "shape": [
+          6144
+        ],
+        "dtype": "BF16",
+        "n_params": 6144,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.26.mixer.conv1d.weight",
+        "shape": [
+          6144,
+          1,
+          4
+        ],
+        "dtype": "BF16",
+        "n_params": 24576,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.26.mixer.dt_bias",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.26.mixer.in_proj.weight",
+        "shape": [
+          10304,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 21102592,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.26.mixer.norm.weight",
+        "shape": [
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 4096,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.26.mixer.out_proj.weight",
+        "shape": [
+          2048,
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 8388608,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.26.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.27.mixer.down_proj.weight",
+        "shape": [
+          2048,
+          8192
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.27.mixer.up_proj.weight",
+        "shape": [
+          8192,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.27.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.28.mixer.A_log",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.28.mixer.D",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "other"
+      },
+      {
+        "name": "backbone.layers.28.mixer.conv1d.bias",
+        "shape": [
+          6144
+        ],
+        "dtype": "BF16",
+        "n_params": 6144,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.28.mixer.conv1d.weight",
+        "shape": [
+          6144,
+          1,
+          4
+        ],
+        "dtype": "BF16",
+        "n_params": 24576,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.28.mixer.dt_bias",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.28.mixer.in_proj.weight",
+        "shape": [
+          10304,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 21102592,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.28.mixer.norm.weight",
+        "shape": [
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 4096,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.28.mixer.out_proj.weight",
+        "shape": [
+          2048,
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 8388608,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.28.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.29.mixer.down_proj.weight",
+        "shape": [
+          2048,
+          8192
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.29.mixer.up_proj.weight",
+        "shape": [
+          8192,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.29.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.3.mixer.down_proj.weight",
+        "shape": [
+          2048,
+          8192
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.3.mixer.up_proj.weight",
+        "shape": [
+          8192,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.3.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.30.mixer.A_log",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.30.mixer.D",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "other"
+      },
+      {
+        "name": "backbone.layers.30.mixer.conv1d.bias",
+        "shape": [
+          6144
+        ],
+        "dtype": "BF16",
+        "n_params": 6144,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.30.mixer.conv1d.weight",
+        "shape": [
+          6144,
+          1,
+          4
+        ],
+        "dtype": "BF16",
+        "n_params": 24576,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.30.mixer.dt_bias",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.30.mixer.in_proj.weight",
+        "shape": [
+          10304,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 21102592,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.30.mixer.norm.weight",
+        "shape": [
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 4096,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.30.mixer.out_proj.weight",
+        "shape": [
+          2048,
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 8388608,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.30.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.31.mixer.down_proj.weight",
+        "shape": [
+          2048,
+          8192
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.31.mixer.up_proj.weight",
+        "shape": [
+          8192,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.31.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.32.mixer.A_log",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.32.mixer.D",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "other"
+      },
+      {
+        "name": "backbone.layers.32.mixer.conv1d.bias",
+        "shape": [
+          6144
+        ],
+        "dtype": "BF16",
+        "n_params": 6144,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.32.mixer.conv1d.weight",
+        "shape": [
+          6144,
+          1,
+          4
+        ],
+        "dtype": "BF16",
+        "n_params": 24576,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.32.mixer.dt_bias",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.32.mixer.in_proj.weight",
+        "shape": [
+          10304,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 21102592,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.32.mixer.norm.weight",
+        "shape": [
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 4096,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.32.mixer.out_proj.weight",
+        "shape": [
+          2048,
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 8388608,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.32.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.33.mixer.k_proj.weight",
+        "shape": [
+          512,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 1048576,
+        "class": "attention"
+      },
+      {
+        "name": "backbone.layers.33.mixer.o_proj.weight",
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 4194304,
+        "class": "attention"
+      },
+      {
+        "name": "backbone.layers.33.mixer.q_proj.weight",
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 4194304,
+        "class": "attention"
+      },
+      {
+        "name": "backbone.layers.33.mixer.v_proj.weight",
+        "shape": [
+          512,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 1048576,
+        "class": "attention"
+      },
+      {
+        "name": "backbone.layers.33.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.34.mixer.down_proj.weight",
+        "shape": [
+          2048,
+          8192
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.34.mixer.up_proj.weight",
+        "shape": [
+          8192,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.34.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.35.mixer.down_proj.weight",
+        "shape": [
+          2048,
+          8192
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.35.mixer.up_proj.weight",
+        "shape": [
+          8192,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.35.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.36.mixer.A_log",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.36.mixer.D",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "other"
+      },
+      {
+        "name": "backbone.layers.36.mixer.conv1d.bias",
+        "shape": [
+          6144
+        ],
+        "dtype": "BF16",
+        "n_params": 6144,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.36.mixer.conv1d.weight",
+        "shape": [
+          6144,
+          1,
+          4
+        ],
+        "dtype": "BF16",
+        "n_params": 24576,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.36.mixer.dt_bias",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.36.mixer.in_proj.weight",
+        "shape": [
+          10304,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 21102592,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.36.mixer.norm.weight",
+        "shape": [
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 4096,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.36.mixer.out_proj.weight",
+        "shape": [
+          2048,
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 8388608,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.36.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.37.mixer.down_proj.weight",
+        "shape": [
+          2048,
+          8192
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.37.mixer.up_proj.weight",
+        "shape": [
+          8192,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.37.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.38.mixer.A_log",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.38.mixer.D",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "other"
+      },
+      {
+        "name": "backbone.layers.38.mixer.conv1d.bias",
+        "shape": [
+          6144
+        ],
+        "dtype": "BF16",
+        "n_params": 6144,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.38.mixer.conv1d.weight",
+        "shape": [
+          6144,
+          1,
+          4
+        ],
+        "dtype": "BF16",
+        "n_params": 24576,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.38.mixer.dt_bias",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.38.mixer.in_proj.weight",
+        "shape": [
+          10304,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 21102592,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.38.mixer.norm.weight",
+        "shape": [
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 4096,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.38.mixer.out_proj.weight",
+        "shape": [
+          2048,
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 8388608,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.38.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.39.mixer.down_proj.weight",
+        "shape": [
+          2048,
+          8192
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.39.mixer.up_proj.weight",
+        "shape": [
+          8192,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.39.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.4.mixer.A_log",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.4.mixer.D",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "other"
+      },
+      {
+        "name": "backbone.layers.4.mixer.conv1d.bias",
+        "shape": [
+          6144
+        ],
+        "dtype": "BF16",
+        "n_params": 6144,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.4.mixer.conv1d.weight",
+        "shape": [
+          6144,
+          1,
+          4
+        ],
+        "dtype": "BF16",
+        "n_params": 24576,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.4.mixer.dt_bias",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.4.mixer.in_proj.weight",
+        "shape": [
+          10304,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 21102592,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.4.mixer.norm.weight",
+        "shape": [
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 4096,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.4.mixer.out_proj.weight",
+        "shape": [
+          2048,
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 8388608,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.4.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.40.mixer.A_log",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.40.mixer.D",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "other"
+      },
+      {
+        "name": "backbone.layers.40.mixer.conv1d.bias",
+        "shape": [
+          6144
+        ],
+        "dtype": "BF16",
+        "n_params": 6144,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.40.mixer.conv1d.weight",
+        "shape": [
+          6144,
+          1,
+          4
+        ],
+        "dtype": "BF16",
+        "n_params": 24576,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.40.mixer.dt_bias",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.40.mixer.in_proj.weight",
+        "shape": [
+          10304,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 21102592,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.40.mixer.norm.weight",
+        "shape": [
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 4096,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.40.mixer.out_proj.weight",
+        "shape": [
+          2048,
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 8388608,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.40.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.41.mixer.down_proj.weight",
+        "shape": [
+          2048,
+          8192
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.41.mixer.up_proj.weight",
+        "shape": [
+          8192,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.41.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.42.mixer.A_log",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.42.mixer.D",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "other"
+      },
+      {
+        "name": "backbone.layers.42.mixer.conv1d.bias",
+        "shape": [
+          6144
+        ],
+        "dtype": "BF16",
+        "n_params": 6144,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.42.mixer.conv1d.weight",
+        "shape": [
+          6144,
+          1,
+          4
+        ],
+        "dtype": "BF16",
+        "n_params": 24576,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.42.mixer.dt_bias",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.42.mixer.in_proj.weight",
+        "shape": [
+          10304,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 21102592,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.42.mixer.norm.weight",
+        "shape": [
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 4096,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.42.mixer.out_proj.weight",
+        "shape": [
+          2048,
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 8388608,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.42.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.43.mixer.down_proj.weight",
+        "shape": [
+          2048,
+          8192
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.43.mixer.up_proj.weight",
+        "shape": [
+          8192,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.43.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.44.mixer.A_log",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.44.mixer.D",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "other"
+      },
+      {
+        "name": "backbone.layers.44.mixer.conv1d.bias",
+        "shape": [
+          6144
+        ],
+        "dtype": "BF16",
+        "n_params": 6144,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.44.mixer.conv1d.weight",
+        "shape": [
+          6144,
+          1,
+          4
+        ],
+        "dtype": "BF16",
+        "n_params": 24576,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.44.mixer.dt_bias",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.44.mixer.in_proj.weight",
+        "shape": [
+          10304,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 21102592,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.44.mixer.norm.weight",
+        "shape": [
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 4096,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.44.mixer.out_proj.weight",
+        "shape": [
+          2048,
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 8388608,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.44.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.45.mixer.k_proj.weight",
+        "shape": [
+          512,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 1048576,
+        "class": "attention"
+      },
+      {
+        "name": "backbone.layers.45.mixer.o_proj.weight",
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 4194304,
+        "class": "attention"
+      },
+      {
+        "name": "backbone.layers.45.mixer.q_proj.weight",
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 4194304,
+        "class": "attention"
+      },
+      {
+        "name": "backbone.layers.45.mixer.v_proj.weight",
+        "shape": [
+          512,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 1048576,
+        "class": "attention"
+      },
+      {
+        "name": "backbone.layers.45.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.46.mixer.down_proj.weight",
+        "shape": [
+          2048,
+          8192
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.46.mixer.up_proj.weight",
+        "shape": [
+          8192,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.46.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.47.mixer.A_log",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.47.mixer.D",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "other"
+      },
+      {
+        "name": "backbone.layers.47.mixer.conv1d.bias",
+        "shape": [
+          6144
+        ],
+        "dtype": "BF16",
+        "n_params": 6144,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.47.mixer.conv1d.weight",
+        "shape": [
+          6144,
+          1,
+          4
+        ],
+        "dtype": "BF16",
+        "n_params": 24576,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.47.mixer.dt_bias",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.47.mixer.in_proj.weight",
+        "shape": [
+          10304,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 21102592,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.47.mixer.norm.weight",
+        "shape": [
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 4096,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.47.mixer.out_proj.weight",
+        "shape": [
+          2048,
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 8388608,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.47.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.48.mixer.down_proj.weight",
+        "shape": [
+          2048,
+          8192
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.48.mixer.up_proj.weight",
+        "shape": [
+          8192,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.48.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.49.mixer.down_proj.weight",
+        "shape": [
+          2048,
+          8192
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.49.mixer.up_proj.weight",
+        "shape": [
+          8192,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.49.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.5.mixer.down_proj.weight",
+        "shape": [
+          2048,
+          8192
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.5.mixer.up_proj.weight",
+        "shape": [
+          8192,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.5.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.50.mixer.A_log",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.50.mixer.D",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "other"
+      },
+      {
+        "name": "backbone.layers.50.mixer.conv1d.bias",
+        "shape": [
+          6144
+        ],
+        "dtype": "BF16",
+        "n_params": 6144,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.50.mixer.conv1d.weight",
+        "shape": [
+          6144,
+          1,
+          4
+        ],
+        "dtype": "BF16",
+        "n_params": 24576,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.50.mixer.dt_bias",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.50.mixer.in_proj.weight",
+        "shape": [
+          10304,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 21102592,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.50.mixer.norm.weight",
+        "shape": [
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 4096,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.50.mixer.out_proj.weight",
+        "shape": [
+          2048,
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 8388608,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.50.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.51.mixer.down_proj.weight",
+        "shape": [
+          2048,
+          8192
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.51.mixer.up_proj.weight",
+        "shape": [
+          8192,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.51.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.52.mixer.A_log",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.52.mixer.D",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "other"
+      },
+      {
+        "name": "backbone.layers.52.mixer.conv1d.bias",
+        "shape": [
+          6144
+        ],
+        "dtype": "BF16",
+        "n_params": 6144,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.52.mixer.conv1d.weight",
+        "shape": [
+          6144,
+          1,
+          4
+        ],
+        "dtype": "BF16",
+        "n_params": 24576,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.52.mixer.dt_bias",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.52.mixer.in_proj.weight",
+        "shape": [
+          10304,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 21102592,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.52.mixer.norm.weight",
+        "shape": [
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 4096,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.52.mixer.out_proj.weight",
+        "shape": [
+          2048,
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 8388608,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.52.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.53.mixer.down_proj.weight",
+        "shape": [
+          2048,
+          8192
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.53.mixer.up_proj.weight",
+        "shape": [
+          8192,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.53.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.54.mixer.A_log",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.54.mixer.D",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "other"
+      },
+      {
+        "name": "backbone.layers.54.mixer.conv1d.bias",
+        "shape": [
+          6144
+        ],
+        "dtype": "BF16",
+        "n_params": 6144,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.54.mixer.conv1d.weight",
+        "shape": [
+          6144,
+          1,
+          4
+        ],
+        "dtype": "BF16",
+        "n_params": 24576,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.54.mixer.dt_bias",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.54.mixer.in_proj.weight",
+        "shape": [
+          10304,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 21102592,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.54.mixer.norm.weight",
+        "shape": [
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 4096,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.54.mixer.out_proj.weight",
+        "shape": [
+          2048,
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 8388608,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.54.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.55.mixer.down_proj.weight",
+        "shape": [
+          2048,
+          8192
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.55.mixer.up_proj.weight",
+        "shape": [
+          8192,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.55.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.6.mixer.down_proj.weight",
+        "shape": [
+          2048,
+          8192
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.6.mixer.up_proj.weight",
+        "shape": [
+          8192,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.6.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.7.mixer.A_log",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.7.mixer.D",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "other"
+      },
+      {
+        "name": "backbone.layers.7.mixer.conv1d.bias",
+        "shape": [
+          6144
+        ],
+        "dtype": "BF16",
+        "n_params": 6144,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.7.mixer.conv1d.weight",
+        "shape": [
+          6144,
+          1,
+          4
+        ],
+        "dtype": "BF16",
+        "n_params": 24576,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.7.mixer.dt_bias",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.7.mixer.in_proj.weight",
+        "shape": [
+          10304,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 21102592,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.7.mixer.norm.weight",
+        "shape": [
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 4096,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.7.mixer.out_proj.weight",
+        "shape": [
+          2048,
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 8388608,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.7.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.8.mixer.down_proj.weight",
+        "shape": [
+          2048,
+          8192
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.8.mixer.up_proj.weight",
+        "shape": [
+          8192,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 16777216,
+        "class": "mlp"
+      },
+      {
+        "name": "backbone.layers.8.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.9.mixer.A_log",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.9.mixer.D",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "other"
+      },
+      {
+        "name": "backbone.layers.9.mixer.conv1d.bias",
+        "shape": [
+          6144
+        ],
+        "dtype": "BF16",
+        "n_params": 6144,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.9.mixer.conv1d.weight",
+        "shape": [
+          6144,
+          1,
+          4
+        ],
+        "dtype": "BF16",
+        "n_params": 24576,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.9.mixer.dt_bias",
+        "shape": [
+          64
+        ],
+        "dtype": "F32",
+        "n_params": 64,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.9.mixer.in_proj.weight",
+        "shape": [
+          10304,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 21102592,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.9.mixer.norm.weight",
+        "shape": [
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 4096,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.layers.9.mixer.out_proj.weight",
+        "shape": [
+          2048,
+          4096
+        ],
+        "dtype": "BF16",
+        "n_params": 8388608,
+        "class": "mamba"
+      },
+      {
+        "name": "backbone.layers.9.norm.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "backbone.norm_f.weight",
+        "shape": [
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 2048,
+        "class": "norm"
+      },
+      {
+        "name": "lm_head.weight",
+        "shape": [
+          129408,
+          2048
+        ],
+        "dtype": "BF16",
+        "n_params": 265027584,
+        "class": "lm_head"
+      }
+    ]
+  }
+}

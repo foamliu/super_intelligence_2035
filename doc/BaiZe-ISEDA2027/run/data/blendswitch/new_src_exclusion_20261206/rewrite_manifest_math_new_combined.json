@@ -1,0 +1,122 @@
+{
+  "source": "math_new_combined",
+  "mode": "dry-run",
+  "original_dir": "/nas_user/app.e0031982/datasets/pre-blend-120/math_new_combined",
+  "output_dir": "/nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/data/blendswitch/new_src_exclusion_20261206/rewritten_idx_math_new_combined",
+  "excluded_doc_ids_count": 0,
+  "total_original_seqs": 398203225,
+  "total_remaining_seqs": 398203225,
+  "total_excluded": 0,
+  "shards": [
+    {
+      "shard": "math_new_combined_s000",
+      "original_idx": "/nas_user/app.e0031982/datasets/pre-blend-120/math_new_combined/math_new_combined_s000.idx",
+      "original_md5_prefix": "53b4835cbc053f931177e8e0e166b31f",
+      "orig_seqs": 37441706,
+      "excluded": 0,
+      "remaining": 37441706,
+      "output_idx": "(dry-run)",
+      "output_md5_prefix": "(dry-run)",
+      "elapsed_sec": 0.78
+    },
+    {
+      "shard": "math_new_combined_s001",
+      "original_idx": "/nas_user/app.e0031982/datasets/pre-blend-120/math_new_combined/math_new_combined_s001.idx",
+      "original_md5_prefix": "6081bc34271b878eed89a08496389401",
+      "orig_seqs": 43500675,
+      "excluded": 0,
+      "remaining": 43500675,
+      "output_idx": "(dry-run)",
+      "output_md5_prefix": "(dry-run)",
+      "elapsed_sec": 0.98
+    },
+    {
+      "shard": "math_new_combined_s002",
+      "original_idx": "/nas_user/app.e0031982/datasets/pre-blend-120/math_new_combined/math_new_combined_s002.idx",
+      "original_md5_prefix": "f2e2ab98038ba8d686ffd185ab76f2df",
+      "orig_seqs": 49392580,
+      "excluded": 0,
+      "remaining": 49392580,
+      "output_idx": "(dry-run)",
+      "output_md5_prefix": "(dry-run)",
+      "elapsed_sec": 1.16
+    },
+    {
+      "shard": "math_new_combined_s003",
+      "original_idx": "/nas_user/app.e0031982/datasets/pre-blend-120/math_new_combined/math_new_combined_s003.idx",
+      "original_md5_prefix": "f663cd0f44dcfee97b722f0610ee1d91",
+      "orig_seqs": 44310989,
+      "excluded": 0,
+      "remaining": 44310989,
+      "output_idx": "(dry-run)",
+      "output_md5_prefix": "(dry-run)",
+      "elapsed_sec": 0.74
+    },
+    {
+      "shard": "math_new_combined_s004",
+      "original_idx": "/nas_user/app.e0031982/datasets/pre-blend-120/math_new_combined/math_new_combined_s004.idx",
+      "original_md5_prefix": "60eb2fb22fff450a918519d471f74fa2",
+      "orig_seqs": 36296159,
+      "excluded": 0,
+      "remaining": 36296159,
+      "output_idx": "(dry-run)",
+      "output_md5_prefix": "(dry-run)",
+      "elapsed_sec": 0.59
+    },
+    {
+      "shard": "math_new_combined_s005",
+      "original_idx": "/nas_user/app.e0031982/datasets/pre-blend-120/math_new_combined/math_new_combined_s005.idx",
+      "original_md5_prefix": "3258f8af938fbed270de8cac72e0f699",
+      "orig_seqs": 37903676,
+      "excluded": 0,
+      "remaining": 37903676,
+      "output_idx": "(dry-run)",
+      "output_md5_prefix": "(dry-run)",
+      "elapsed_sec": 0.84
+    },
+    {
+      "shard": "math_new_combined_s006",
+      "original_idx": "/nas_user/app.e0031982/datasets/pre-blend-120/math_new_combined/math_new_combined_s006.idx",
+      "original_md5_prefix": "1a0263e1642a8526433da4f481928bc5",
+      "orig_seqs": 36461553,
+      "excluded": 0,
+      "remaining": 36461553,
+      "output_idx": "(dry-run)",
+      "output_md5_prefix": "(dry-run)",
+      "elapsed_sec": 0.77
+    },
+    {
+      "shard": "math_new_combined_s007",
+      "original_idx": "/nas_user/app.e0031982/datasets/pre-blend-120/math_new_combined/math_new_combined_s007.idx",
+      "original_md5_prefix": "127bd0f29bec14953b5abc058ef41375",
+      "orig_seqs": 38013102,
+      "excluded": 0,
+      "remaining": 38013102,
+      "output_idx": "(dry-run)",
+      "output_md5_prefix": "(dry-run)",
+      "elapsed_sec": 0.84
+    },
+    {
+      "shard": "math_new_combined_s008",
+      "original_idx": "/nas_user/app.e0031982/datasets/pre-blend-120/math_new_combined/math_new_combined_s008.idx",
+      "original_md5_prefix": "cca5633dbb333df58cc2c132aa6585a8",
+      "orig_seqs": 36983206,
+      "excluded": 0,
+      "remaining": 36983206,
+      "output_idx": "(dry-run)",
+      "output_md5_prefix": "(dry-run)",
+      "elapsed_sec": 0.86
+    },
+    {
+      "shard": "math_new_combined_s009",
+      "original_idx": "/nas_user/app.e0031982/datasets/pre-blend-120/math_new_combined/math_new_combined_s009.idx",
+      "original_md5_prefix": "d634c836c1239e45180538a6fc7b7e78",
+      "orig_seqs": 37899579,
+      "excluded": 0,
+      "remaining": 37899579,
+      "output_idx": "(dry-run)",
+      "output_md5_prefix": "(dry-run)",
+      "elapsed_sec": 0.6
+    }
+  ]
+}
