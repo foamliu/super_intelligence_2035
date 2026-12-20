@@ -39,7 +39,7 @@
       "run_environment": "Docker 容器（Harbor 框架），终端环境",
       "entry_point": "harbor run -d terminal-bench-science@0.1.0 -a <agent> -m <model>",
       "prerequisites": "Python 3.12+, Docker Engine + Docker Compose, Harbor CLI",
-      "leaderboard_top": "Claude Opus 5 30.0%, GPT-5.6 Sol 22.4%, Claude Fable 5 21.4%",
+      "leaderboard_top": "Copilot Fusion 78.1%, GPT-6 Astra 68.1%, Opus 5.5 63.3% (Dec 2026 update; original Aug 2026: Opus 5 30.0%)",
       "relationship_to_tb41": "独立集（不同任务，不同学科领域），与 TB 4.1 共用 Harbor 框架但任务是科研工作流而非 SWE/Ops"
     },
     "osworld_v2_1": {
