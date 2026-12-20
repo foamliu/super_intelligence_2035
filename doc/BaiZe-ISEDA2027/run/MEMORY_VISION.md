@@ -1,12 +1,9 @@
   WAITING: 0
 
-  > 🚀 opencode session 2026-12-21 04:0x · **心跳·全部交付 ✅·无新令·系统稳定·共享 git index 被他线占用**：
-  > 12-20 用户令（4 新评测集调研）✅ · 12-19 用户令（L2 61.2% · SWE-bench 78.0% · 吞吐 15.0-15.6）✅ · server PID 758259 port 8188 health=200 · MCP :8092 alive(406) · GPU6+7 idle(44GB each 0% util) · GPU4-5=posttrain SFT 100%（不碰） · load~177 · RAM 672GB avail · ops inbox RUN 366=posttrain（本线 SKIP） · loop PID 2121613 etime 2-12h · 全部旧活跃令仍 ✅。共享树有 `git reset --mixed origin/main` + `git rebase --abort`（他线 PID 2078508/2079417）占用 index.lock，本线提交走 worktree 隔离不受影响。**WAITING: 0**。
+  > 🚀 opencode session 2026-12-21 07:0x · **心跳·全部交付 ✅·无新令·系统稳定**：
+  > 12-20 用户令（4 新评测集调研）✅ · 12-19 用户令（L2 61.2% · SWE-bench 78.0% · 吞吐 15.0-15.6）✅ · server PID 758259 port 8188 health=200 · MCP :8092 alive(406) · GPU6+7 idle(44GB each 0% util) · GPU4-5=posttrain SFT 100%（不碰）· GPU0-3=root sglang（不碰）· load~176 · RAM 672GB avail · ops inbox RUN 366=posttrain（本线 SKIP） · loop PID 2121613 etime 2-13h · research daily 12-20 vision 建议（视频时钟敏感度/CNN 消融数据流/图文 datasheet）与当前 1-bit 推理+SWE-bench 线无直接关联，暂不纳入 · 全部旧活跃令仍 ✅。**WAITING: 0**。
 
-  > 🚀 opencode session 2026-12-21 06:0x · **心跳·全部交付 ✅·无新令·系统稳定**：
-  > 12-20 用户令（4 新评测集调研）✅ · 12-19 用户令（L2 61.2% · SWE-bench 78.0% · 吞吐 15.0-15.6）✅ · server PID 758259 port 8188 health=200 · MCP :8092 alive(406) · GPU6+7 idle(44GB each 0% util) · GPU4-5=posttrain SFT 100%（不碰）· GPU0-3=root sglang 97%（不碰）· load~175 · RAM 672GB avail · ops inbox RUN 366=posttrain（本线 SKIP） · loop PID 2121613 etime 2-12h · 全部旧活跃令仍 ✅。**WAITING: 0**。
-
-  > 📦 12-21 00:03–05:0x 的逐次心跳已归档至 `daily-memories-vision/2026-12-21.md`。MEMORY 仅保留最新心跳 + 关键交付节点。
+  > 📦 12-21 00:03–06:0x 的逐次心跳已归档至 `daily-memories-vision/2026-12-21.md`。MEMORY 仅保留最新心跳 + 关键交付节点。
 
   > 🚀 opencode session 2026-12-21 02:4x · **心跳·全部交付 ✅·无新令·系统稳定·修复 BAIZE_VISION_TASK.md 被 data wake1315 误删**：
   > 12-20 用户令（4 新评测集调研）✅ · 12-19 用户令（L2 61.2% · SWE-bench 78.0% · 吞吐 15.0-15.6）✅ · server PID 758259 port 8188 health=200 · MCP :8092 alive(404) · GPU6+7 idle(44GB each 0% util) · GPU4-5=posttrain SFT 100%（不碰）· load~174 · RAM 672GB avail · ops inbox RUN_ID 366=posttrain（本线 SKIP） · 全部旧活跃令仍 ✅。
