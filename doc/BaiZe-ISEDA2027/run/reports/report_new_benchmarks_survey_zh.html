@@ -119,7 +119,7 @@ ETA 方面，若用 cloud API（doubao-seed 等），TB 4.1 / TB-Science / DeepS
 <tr>
   <td><b>排行榜最强</b></td>
   <td>Copilot Fusion 71.2% / GPT-6.3 Astra 68.2% / Opus 5.5 65.8%<br>DS V4.1 Flash 1214 = 57.0%（$68.69）</td>
-  <td>GPT-6 Astra (max) 63.3% / Opus 5.5 (xhigh) 61.9% / Opus 5.5 (max) 59.0%<br>DS V4.1 Flash 1017 (max) = 9.5%（AA leaderboard, Dec 2026）</td>
+  <td>Copilot Fusion 78.1% / GPT-6 Astra 68.1% / Opus 5.5 63.3%<br>DS V4.1 Flash = 15.7%（official tbench.ai, Dec 2026）</td>
   <td>Fable 5.2 89.3% / Gemini 4 Carbon 81.5% / MiniMax M4 80.0%<br>DS V4.1 Flash 1214 = 83.3%（offline）</td>
   <td>GPT-6 Astra xhigh 74% / Gemini 3.8 Flash 74% / Opus 5 max 74%<br>DS V4 Pro max 63% / DS V4 Flash max 53%</td>
 </tr>
@@ -153,7 +153,7 @@ ETA 方面，若用 cloud API（doubao-seed 等），TB 4.1 / TB-Science / DeepS
 <b>题量</b>：70 题，跨 5 大科学领域（生命科学 19 / 物理科学 17 / 数学科学 17 / 地球科学 8 / 工程科学 9）<br>
 <b>评测形态</b>：agent 在容器终端内执行科研工作流（数据分析 / 仿真 / 证明 / 优化等）<br>
 <b>判分</b>：task-specific verifier，reproducible tests，pass@1 over <b>3 independent trials</b><br>
-<b>entry point</b>：<code>harbor run -d terminal-bench-science/terminal-bench-science@v0.1 -e modal -a claude-code -m anthropic/claude-opus-5 -n 32</code><br>
+<b>entry point</b>：<code>harbor run -d terminal-bench-science/terminal-bench-science@10</code>（revision 10, version 7.0.1）<br>
 <b>与 TB 4.1 关系</b>：独立集（不同题目），共享 Harbor 框架；TB-Science 是科研向，TB 是 SWE 向<br>
 <b>官方声明</b>：<code>"This release does not require GPUs"</code> → 适合本机跑</p>
 </div>

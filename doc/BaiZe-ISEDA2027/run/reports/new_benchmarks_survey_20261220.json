@@ -45,8 +45,8 @@
       "judging": "pass/fail; automated tests grade concrete artifacts (analyses, simulations, proofs, code); avg pass@1 over 3 attempts",
       "harness": "Harbor framework + mini-swe-agent (or Claude Code, Codex)",
       "env_requirements": "Docker; Modal (for parallel sandbox runs) or Daytona/local; NO GPU needed",
-      "run_command": "harbor run -d terminal-bench-science/terminal-bench-science@v0.1 -e modal -a mini-swe-agent -m <model> -n 32",
-      "top_score": "63.3% (GPT-6 Astra max, AA Dec 2026) / 61.9% (Opus 5.5 xhigh) / 30.0% (Opus 5 at launch Aug 2026) / DeepSeek V4.1 Flash 1017 = 9.5%",
+      "run_command": "harbor run -d terminal-bench-science/terminal-bench-science@10 -e modal -a mini-swe-agent -m <model> -n 32",
+      "top_score": "78.1% (Copilot Fusion, Nov 2026) / 68.1% (GPT-6 Astra) / 63.3% (Opus 5.5) / 15.7% (DeepSeek V4.1 Flash) — official tbench.ai leaderboard, updated Dec 8, 2026; Opus 5 = 30.0% at launch Aug 2026",
       "feasibility": "需适配",
       "blockers": "需安装 Harbor; Python≥3.10 OK; Docker 已有; 无 GPU 需求 (最轻量)",
       "eta_estimate": {

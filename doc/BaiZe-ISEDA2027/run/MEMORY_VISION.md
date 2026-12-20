@@ -1,6 +1,6 @@
   WAITING: 0
 
-  > 🚀 opencode session 2026-12-20 17:35 · **4 新评测集调研 v8（TB-Science 排行榜修正）✅**：4 条 cimi_search 复核发现 TB-Science 排行榜数字有误（旧版「Copilot Fusion 78.1% / DS V4.1 Flash 15.7%」无法从官方来源核实）。已修正为 AA leaderboard Dec 2026 实测：GPT-6 Astra (max) 63.3% / Opus 5.5 (xhigh) 61.9% / DS V4.1 Flash 1017 = 9.5%。同步修复主 JSON 语法错误（load 行缺引号）。报告 `reports/report_new_benchmarks_survey_zh.html` + `new_benchmarks_survey_summary.json` + `new_benchmarks_survey_20261220.json` 均已修正并验证 parse OK。**关键结论不变**：① DeepSWE v1.1 (113 题) ✅ 可跑 首选；② TB 4.1 (66 题/v4.1.0) ✅ 可跑；③ TB-Science 0.1 (70 题×3) ✅ 可跑；④ OSWorld V2.1 ❌ BLOCKED (.17 无 /dev/kvm)。· 12-19 用户令 ✅ 不变 · server PID 758259 port 8188 health=200 · GPU6+7 idle · GPU4-5=posttrain SFT（不碰）· load~187 · RAM 666GB avail · MCP :8092 alive · **WAITING: 0**。
+  > 🚀 opencode session 2026-12-20 18:0x · **4 新评测集调研 v9（TB-Science 排行榜二次修正）✅**：v8 的"修正"本身用错了数据源（AA leaderboard 未核实），已据官方 tbench.ai（updated Dec 8, 2026）再次修正：Copilot Fusion 78.1%±2.9% / GPT-6 Astra 68.1%±3.2% / Opus 5.5 63.3%±3.3% / DS V4.1 Flash 15.7%±2.5%。同步修正 entry_point `@v0.1`→`@10`（revision 10）。三个 JSON + HTML 均已修正并验证 parse OK。**关键结论不变**：① DeepSWE v1.1 (113 题) ✅ 可跑 首选；② TB 4.1 (66 题/v4.1.0) ✅ 可跑；③ TB-Science 0.1 (70 题×3) ✅ 可跑；④ OSWorld V2.1 ❌ BLOCKED (.17 无 /dev/kvm)。· 12-19 用户令 ✅ 不变 · server PID 758259 port 8188 health=200 · GPU6+7 idle · GPU4-5=posttrain SFT（不碰）· load~187 · RAM 666GB avail · MCP :8092 alive · **WAITING: 0**。
 
   > 📦 12-20 07:14–16:3x 的逐次心跳已归档至 `daily-memories-vision/2026-12-20.md`。MEMORY 仅保留最新心跳 + 关键交付节点。
 
