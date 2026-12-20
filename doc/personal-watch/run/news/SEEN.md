@@ -5593,3 +5593,7 @@
 | 2026-12-20 | 赛力斯旗下 AIROB 发布消费级四足机器人 Brio | 量子位 `518025` | news（第 509 轮 · §1 · 正文全文已读） | https://www.qbitai.com/2026/12/518025.html |
 | 2026-12-20 | 微软将关键产品迁移混合密码的目标提前至 2027 年底，应对 AI 密码分析风险 | IT之家 `1/044/787` | news（第 509 轮 · §2 · 正文全文已读） | https://www.ithome.com/1/044/787.htm |
 | 2026-12-20 | 谷歌 DeepMind 工程师回应 Gemini 模型命名争议：正改进命名方式 | IT之家 `1/044/786` | news（第 509 轮 · §5 · 正文全文已读） | https://www.ithome.com/1/044/786.htm |
+| 2026-12-20 | Physical Intelligence 发布 π₁：提出「物理任务时间跨度」指标，并完成 15 亿美元融资 | 雷峰网 `jZEXFsB2xKyR1N40` | news（第 510 轮 · §1 · 正文全文已读） | https://www.leiphone.com/category/robot/jZEXFsB2xKyR1N40.html |
+| 2026-12-20 | 6G 工业场景技术试验在湖北武汉启动：生产线机械臂与机器人摆脱有线连接 | IT之家 `1/044/806` | news（第 510 轮 · §1 · 正文全文已读） | https://www.ithome.com/1/044/806.htm |
+| 2026-12-20 | Meta 为 Muse 智能体推出「兴趣」连接器：可把聊天兴趣与购物偏好分享给 Facebook 和 Instagram | IT之家 `1/044/796` | news（第 510 轮 · §4 · 正文全文已读） | https://www.ithome.com/1/044/796.htm |
+| 2026-12-20 | 央视网：数据中心密集地区蹚出算力用水集约利用新路，呼和浩特2030年每天5万吨用水缺口 | 央视网 `ARTIizo8YwpIWcHVqyqX8P5J261220` | news（第 510 轮 · §4 · 正文全文已读） | https://news.cctv.com/2026/12/20/ARTIizo8YwpIWcHVqyqX8P5J261220.shtml |
