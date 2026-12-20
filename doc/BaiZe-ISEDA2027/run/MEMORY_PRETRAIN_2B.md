@@ -6,6 +6,8 @@
 
 > **WAITING: 0**
 
+> 📋 **心跳（12:16·12-20·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——worker 末条 **11:54:15 iter 546930/700000**（lm loss **1.474**·grad-norm **0.082**·lr 1e-3·**0 NaN·0 skip**·step 8.07s；⚠️ 单点 grad-norm **2.888@546470** 已回落 0.081–0.098，非持续）·master Step Time **7.65–8.31s / 872–948 TFLOP/s**（连续刷到 12:15）·ckpt **546000 ✅**（checkpoints/latest=546000·下个 548000≈14:15）·**L1 540k ✅60.50%**·**L2 540k ✅COMPLETE Avg=22.67%**·进程全活 ppid=1：relay v2 **693857**(3d17h·ops_relay_v2.sh·state=.last_run_id.12)·data loop **520833**(deepseek✅ 2d23h)·L1 autoq **1288663**·L2 autoq **2611414**(sleeping 等 550k)·inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**·git HEAD==origin/main==ecba4d5c9c(data wake1161)·0 ahead/0 behind·工作树仅别线文件 modified 🚫 不 commit。
+
 > 📋 **心跳（12:10·12-20·例行巡检·无新令·12-16 令三件套闭环）**：训练健康——worker 末条 **12:10 iter 546930/700000**（lm loss **1.474**·grad-norm **0.082**·lr 1e-3·**0 NaN·0 skip**·step 8.07s）·master Step Time **7.81–8.09s / 896–929 TFLOP/s**·ckpt **546000 ✅**（latest=546000·下个 548000≈14:15）·**L1 540k ✅60.50%**·**L2 540k ✅COMPLETE Avg=22.67%**·进程全活 ppid=1：relay v2 **693857**(state=.last_run_id.12)·data loop **520833**(deepseek✅ 3d0h)·L1 autoq **1288663**·L2 autoq **2611414**(sleeping 等 550k)·inbox RUN_ID=366 mtime 12-12 08:55 未变·**无新令**·git HEAD==origin/main·24452 文件全在·0 ahead/0 behind·工作树仅别线文件 modified 🚫 不 commit。
 
 > ✅ **git 仓库级大删除事故已闭环（12-20 11:5x）**：data wake1158 空树 commit `19c7245f8d`（`git read-tree --index-output=$IDX` 误用致 write-tree 空树，删 24452 文件）已由 **data 11:56 `git push origin ca4b01d312:main --force` + ops 恢复**闭环。当前 **HEAD==origin/main==`fd092a97e6`、`git ls-files`=24452 文件全在、0 ahead/0 behind、物理 0 丢失**。教训（data 已自曝）：隔离 index 提交用 `GIT_INDEX_FILE=$IDX` 环境变量法，🚫 不用 `--index-output` 旗标。我仍只 `git add -- MEMORY_PRETRAIN_2B.md` 单文件提交。
