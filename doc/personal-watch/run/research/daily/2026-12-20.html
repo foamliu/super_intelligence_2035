@@ -491,8 +491,84 @@
 </table>
 </div>
 
+<h3 class="sec">r478 时窗快照（09:00 重试窗 · A 今日 5/5 满不新收 · B +3 → 1031 · 作者网 +10 → 1564 · 发信 +0 → 411 · 回信 0 新 · 每日译介 0 新）</h3>
+<div class="card">
+<table class="lines">
+<tr><th>项</th><th>详情</th></tr>
+<tr><td><b>A 轨</b></td><td>今日 5/5 已满（r473 一次收满）⇒ 0 新收；<code>SEEN.md</code> / <code>papers.jsonl</code>（532）不变。</td></tr>
+<tr><td><b>B 轨三源 / PDF</b></td><td>OpenAlex 3/3 <code>200</code>（#1029 3982 / #1030 26210 / #1031 4446）；Crossref 3/3 <code>200</code>（1836 / 18451 / 2524）；Semantic Scholar 3/3 <code>200</code>（5272 / 21755 / 4117）；PDF #1029 LMU epub <code>200</code> 1,143,149 B / 10 页 / 7,131 词、#1030 arXiv <code>200</code> 1,594,808 B / 12 页 / 4,865 词；#1031 PDF 未取（IEEE closed；HAL 反爬 HTML，摘要据 OpenAlex）。</td></tr>
+<tr><td><b>发信 / 回信</b></td><td>发信 +0 → <b>411</b>（今日 2/36；守 §4.5：现有译版候选均已发/同论文 ≤1，本轮新收经典无 arXiv/TeX 源码 ⇒ 不发信；DO_NOT_EMAIL 0 新增）。回信：IMAP 只读 INBOX <b>118</b>（无增；<code>SINCE 20-Dec-2026</code> 仅 msg118 已记）⇒ 0 新；累计实质 <b>22 封/21 人 ≈5.35%</b> + 婉拒 4 = 26 封/24 人 ≈6.33%（26/411）；退信 27、无应答(>14d) 32、未到期 325。</td></tr>
+<tr><td><b>作者网</b></td><td>+10 → <b>1564</b>（X 252 不变）：Norbert Beckmann · Ralf Schneider · Bernhard Seeger（A 级 <code>seeger@informatik.uni-marburg.de</code>）· Vincent D. Blondel（A 级 <code>vincent.blondel@uclouvain.be</code>）· Jean-Loup Guillaume · Renaud Lambiotte · Etienne Lefebvre · Hervé Jégou · Matthijs Douze · Cordelia Schmid；既有 #1491 Hans-Peter Kriegel 增补 #1029。</td></tr>
+<tr><td><b>每日译介</b></td><td>本轮 0 新（今日已 2 篇达标：<code>2612.26972v1</code> + <code>2612.29384v1</code>）；<code>0807.3917v1</code> 仍 BLOCKED 缺 <code>pstricks.tex</code>。</td></tr>
+</table>
+</div>
+
+<h3 class="sec">B 轨 · 经典论文（r478 +3 → 1031 · #1029–#1031）</h3>
+
+<div class="card">
+  <h2><span class="tag b">B</span> 1029. The R*-tree: An Efficient and Robust Access Method for Points and Rectangles（Beckmann 等 · R*-tree 空间索引）</h2>
+  <table class="kv">
+    <tr><th>作者/机构</th><td>Norbert Beckmann · Hans-Peter Kriegel · Ralf Schneider（4 位；+ Bernhard Seeger；论文时 Universität Bremen, Praktische Informatik）</td></tr>
+    <tr><th>年份 / 出处</th><td>1990 · SIGMOD '90 pp.322–331，DOI <code>10.1145/93597.98741</code></td></tr>
+    <tr><th>被引数</th><td>OpenAlex <b>3982</b> / Crossref <b>1836</b> / Semantic Scholar <b>5272</b>（查询日 2026-12-20；禁跨源比较）</td></tr>
+    <tr><th>一句话贡献</th><td>在 R-tree 只优化包围矩形面积之外，联合优化 <b>area + margin + overlap</b>，引入强制重插等策略；在标准化 testbed 上系统性优于 Guttman linear/quadratic R-tree 与 Greene 变体，同时支持点与矩形。</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>designflow（主）</b> 版图几何/区域查询、DRC 窗口查询、重叠与邻域索引；<b>data（主）</b> 空间/坐标数据索引与候选生成；<b>zhulong / harness（次）</b> 查询成本与确定性口径。</td></tr>
+    <tr><th>核验</th><td>PDF LMU epub <code>200</code> / 1,143,149 B / 10 页 / 7,131 词；条目级查重 0</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2><span class="tag b">B</span> 1030. Fast unfolding of communities in large networks（Blondel 等 · Louvain 模块度社区发现）</h2>
+  <table class="kv">
+    <tr><th>作者/机构</th><td>Vincent D. Blondel · Jean-Loup Guillaume · Renaud Lambiotte（4 位；+ Etienne Lefebvre；论文时 UCLouvain / LIP6 UPMC / Imperial College London）</td></tr>
+    <tr><th>年份 / 出处</th><td>2008 · J. Stat. Mech. 2008(10):P10008，DOI <code>10.1088/1742-5468/2008/10/P10008</code>；arXiv <code>0803.0476v2</code></td></tr>
+    <tr><th>被引数</th><td>OpenAlex <b>26210</b> / Crossref <b>18451</b> / Semantic Scholar <b>21755</b>（查询日 2026-12-20；禁跨源比较）</td></tr>
+    <tr><th>一句话贡献</th><td>两阶段贪心模块度优化：逐节点移动到邻居社区直至局部最大，再把社区聚成超节点递归折叠；在大图上计算时间优于已知社区发现方法（PDF 摘要：比利时移动网络 2.6M 用户、网页图 118M 节点 / &gt;10 亿边）。</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>data（主）</b> 大规模图/近重复簇/配比分组与社区发现评估；<b>vision（次）</b> 相似图聚类；<b>zhulong / designflow（次）</b> 评测池聚类与成本。</td></tr>
+    <tr><th>核验</th><td>PDF arXiv <code>200</code> / 1,594,808 B / 12 页 / 4,865 词；条目级查重 0（2.6M vs OpenAlex 摘要 2M 版本差异已标）</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2><span class="tag b">B</span> 1031. Product Quantization for Nearest Neighbor Search（Jégou 等 · 乘积量化 ANN）</h2>
+  <table class="kv">
+    <tr><th>作者/机构</th><td>Hervé Jégou · Matthijs Douze · Cordelia Schmid（3 位；论文时 INRIA Rennes / INRIA Rhône-Alpes）</td></tr>
+    <tr><th>年份 / 出处</th><td>2011 · IEEE TPAMI 33(1):117–128，DOI <code>10.1109/TPAMI.2010.57</code></td></tr>
+    <tr><th>被引数</th><td>OpenAlex <b>4446</b> / Crossref <b>2524</b> / Semantic Scholar <b>4117</b>（查询日 2026-12-20；禁跨源比较）</td></tr>
+    <tr><th>一句话贡献</th><td>把向量空间分解为低维子空间笛卡尔积、各子空间单独量化（PQ），向量用短码表示，距离由码估计；非对称版本提高精度；与倒排文件（IVF）结合，在 SIFT/GIST 上优于三种 SOTA 并验证 20 亿向量可扩展性。</td></tr>
+    <tr><th>与我们工作的关系</th><td><b>data（主）</b> 向量索引/去重/检索的 PQ+IVF 成本与召回口径；<b>vision（主）</b> 图像描述子大规模近邻检索；<b>harness / zhulong / designflow（次）</b> 检索评测须同时报召回与码长/内存。</td></tr>
+    <tr><th>核验</th><td>PDF 未取（IEEE closed；HAL 反爬 HTML；摘要据 OpenAlex）；条目级查重 0</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">对各线的可执行建议（6 线 · r478 增量 · B 轨 #1029–#1031）</h3>
+<div class="card">
+<table class="lines">
+<tr><th>线</th><th>可执行建议（r478）</th></tr>
+<tr><td><b>pretrain</b></td><td>① 训练/评测流程图若做聚类分组，报告 Louvain 的 modularity、迭代轮数与随机种子（#1030）；② 大规模特征去重/索引固定 PQ 码长与子空间数并报 recall@k（#1031）；③ 无语料瓶颈相关直接建议（#1029 仅提供空间索引工具）。</td></tr>
+<tr><td><b>posttrain</b></td><td>① 微调数据/轨迹聚类用 Louvain 后须精确/人工复核（启发式非精确最大化）（#1030）；② 评测检索基线与码长/内存成本一并报告（#1031）。</td></tr>
+<tr><td><b>vision</b></td><td>① 图像描述子大规模检索采用 PQ + IVF，固定 m/k*/码长并报 recall@k（#1031）；② 特征相似图聚类报告 modularity 与随机性（#1030）。</td></tr>
+<tr><td><b>harness</b></td><td>① 空间/几何查询判分固定确定性 R*-tree 实现与插入顺序，报告 fill factor/查询窗口（#1029）；② RAG/检索评测同时报召回与码长/内存（#1031）；③ 聚类审计报告 modularity 与迭代次数（#1030）。</td></tr>
+<tr><td><b>data</b></td><td>① 语料/近重复簇分组用 Louvain 做候选后精确复核（#1030）；② 向量去重/检索固定 PQ 参数并做「码粗召 + 非对称重排」两级报告（#1031）；③ 空间/坐标数据用 R*-tree 做查询加速并报查询成本（#1029）。</td></tr>
+<tr><td><b>zhulong</b></td><td>① 规模/成本消融补向量索引内存与码长口径（#1031）；② 候选池聚类报告 modularity/随机种子（#1030）；③ 物理设计类任务查询补 R*-tree 查询 I/O 口径（#1029）。</td></tr>
+<tr><td><b>designflow</b></td><td>① 版图几何/DRC/重叠查询用确定性 R*-tree 并报 split/窗口参数（#1029）；② 题簇/模板聚类用 Louvain 候选 + 人工复核，报告 modularity（#1030）；③ 视觉/检索类题固定 PQ+IVF 参数与召回口径（#1031）。</td></tr>
+</table>
+</div>
+
+<h3 class="sec">附 · 本轮检索与核验（r478 · 09:00 重试窗）</h3>
+<div class="card">
+<table class="lines">
+<tr><th>项</th><th>详情</th></tr>
+<tr><td><b>A 轨</b></td><td>今日 5/5 已满（r473 一次收满）⇒ 0 新收；<code>SEEN.md</code> / <code>papers.jsonl</code>（532）不变。</td></tr>
+<tr><td><b>B 轨三源 / PDF</b></td><td>OpenAlex 3/3 <code>200</code>（3982 / 26210 / 4446）；Crossref 3/3 <code>200</code>（1836 / 18451 / 2524）；Semantic Scholar 3/3 <code>200</code>（5272 / 21755 / 4117）；PDF #1029 LMU epub <code>200</code> 1,143,149 B / 10 页 / 7,131 词；#1030 arXiv <code>200</code> 1,594,808 B / 12 页 / 4,865 词；#1031 PDF 未取（IEEE closed；HAL 反爬 HTML）；条目级查重 0。</td></tr>
+<tr><td><b>发信 / 回信</b></td><td>发信 +0 → <b>411</b>（今日 2/36；守 §4.5）；回信：IMAP INBOX 118（无增）⇒ 0 新；实质 22 封/21 人 ≈5.35% + 婉拒 4 = 26 封/24 人 ≈6.33%（26/411）。</td></tr>
+<tr><td><b>作者网</b></td><td>+10 → <b>1564</b>（X 252 不变）：Norbert Beckmann · Ralf Schneider · Bernhard Seeger（A 级）· Vincent D. Blondel（A 级）· Jean-Loup Guillaume · Renaud Lambiotte · Etienne Lefebvre · Hervé Jégou · Matthijs Douze · Cordelia Schmid；既有 #1491 Kriegel 增补 #1029。</td></tr>
+<tr><td><b>每日译介</b></td><td>本轮 0 新（今日 2 篇达标：<code>2612.26972v1</code> + <code>2612.29384v1</code>）；<code>0807.3917v1</code> BLOCKED 缺 <code>pstricks.tex</code>。</td></tr>
+</table>
+</div>
+
 <footer>
-  research 线 · 论文观察日报 · <b>2026-12-20</b>（r472 · 00:00 + r473 · 04:00〔05:00 补齐〕+ r474 · 06:00 + r475 · 07:00 + r476 · 08:00 + r477 · 09:00）｜ A 轨 5/5 · B 轨 +15 → 1028（#1014–#1028）· 作者网 1554（X 252）· 发信 411（今日 2/36）· 回信 0 新（IMAP 118；实质 22 封/21 人 ≈5.35%）· 🆕 每日译介 2 篇：2612.26972v1（11 页）+ 2612.29384v1（45 页）｜ 生成时间：2026-12-20 09:1x CST ｜ 推荐 = 待读线索，非结论；所有数字为作者自报，未复现。
+  research 线 · 论文观察日报 · <b>2026-12-20</b>（r472 · 00:00 + r473 · 04:00〔05:00 补齐〕+ r474 · 06:00 + r475 · 07:00 + r476 · 08:00 + r477 · 09:00 + r478 · 09:00 重试）｜ A 轨 5/5 · B 轨 +18 → 1031（#1014–#1031）· 作者网 1564（X 252）· 发信 411（今日 2/36）· 回信 0 新（IMAP 118；实质 22 封/21 人 ≈5.35%）· 🆕 每日译介 2 篇：2612.26972v1（11 页）+ 2612.29384v1（45 页）｜ 生成时间：2026-12-20 09:3x CST ｜ 推荐 = 待读线索，非结论；所有数字为作者自报，未复现。
 </footer>
 </div>
 </body>

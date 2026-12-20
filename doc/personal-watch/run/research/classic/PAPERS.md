@@ -9,6 +9,7 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
+**本轮快照（r478 · 2026-12-20 09:1x · 09:00 重试窗）**：累计 **1031** 条（**r478 +3 → 1031**（承接 r477 的 #1026–#1028 = 1028；A 轨今日 5/5 已满 ⇒ 0 新收；B 轨补「R*-tree 空间索引 / Louvain 模块度社区发现 / Product Quantization 乘积量化 ANN」三处真空白，条目级查重 0 命中）：#1029 The R*-tree〔Beckmann · Kriegel · Schneider · Seeger，SIGMOD '90 pp.322–331，DOI `10.1145/93597.98741`；OA 3982 / CR 1836 / S2 5272；面积+margin+overlap 联合优化、强制重插；PDF LMU epub 200 / 1,143,149 B / 10 页 / 7,131 词〕· #1030 Fast unfolding of communities in large networks〔Blondel · Guillaume · Lambiotte · Lefebvre，J. Stat. Mech. 2008(10):P10008，DOI `10.1088/1742-5468/2008/10/P10008`，arXiv:0803.0476v2；OA 26210 / CR 18451 / S2 21755；两阶段贪心模块度优化 + 超节点折叠；PDF arXiv 200 / 1,594,808 B / 12 页 / 4,865 词〕· #1031 Product Quantization for Nearest Neighbor Search〔Jégou · Douze · Schmid，IEEE TPAMI 33(1):117–128，2011-01，DOI `10.1109/TPAMI.2010.57`；OA 4446 / CR 2524 / S2 4117；子空间笛卡尔积量化 + 非对称距离 + IVF；PDF 未取〔HAL 反爬 HTML〕，摘要据 OpenAlex〕；本轮归属：data +3 · zhulong +3 · designflow +3 · vision +2 · harness +2 · pretrain +0 · posttrain +0 · storage +0）
 **本轮快照（r477 · 2026-12-20 09:0x）**：累计 **1028** 条（**r477 · 2026-12-20 09:00 时窗 +3 → 1028**（承接 r476 的 #1023–#1025 = 1025；A 轨今日 5/5 已满 ⇒ 0 新收；B 轨补「System Deadlocks 死锁综述 / Petri Nets 性质分析与应用 / Similarity Estimation from Rounding Algorithms（随机超平面 LSH / SimHash）」三处真空白，条目级查重 0 命中）：#1026 System Deadlocks〔Coffman · Elphick · Shoshani，ACM CSUR 3(2):67–78，1971，DOI `10.1145/356586.356588`；OA 1028 / CR 631 / S2 842；死锁 deadly-embrace 理论与工程综述；PDF 未取 ACM 403，摘要据 OpenAlex〕· #1027 Petri nets: Properties, analysis and applications〔Tadao Murata，Proc. IEEE 77(4):541–580，1989，DOI `10.1109/5.24143`；OA 12345 / CR 7995 / S2 4213；Petri 网行为/结构性质、三类分析、marked graphs 等子类、可达性判据；PDF 未取 IEEE closed，摘要据 OpenAlex〕· #1028 Similarity estimation techniques from rounding algorithms〔Moses S. Charikar，STOC '02 pp.380–388，DOI `10.1145/509907.509965`；OA 3143 / CR 1585 / S2 2932；LP/SDP 舍入 → LSH、随机超平面 cosine 哈希 t 位指纹（后世常称 SimHash）、EMD 构造；PDF Princeton 200 / 158,779 B / 9 页 / 8,447 词〕；本轮归属：data +2 · harness +2 · designflow +3 · storage +1 · zhulong +2 · pretrain +1）
 **本轮快照（r476 · 2026-12-20 08:0x）**：累计 **1025** 条（**r476 · 2026-12-20 08:00 时窗 +3 → 1025**（承接 r475 的 #1020–#1022 = 1022；A 轨今日 5/5 已满 ⇒ 0 新收；B 轨补「WiscKey 键值分离与 SSD 感知 LSM-tree / Cuckoo Filter 可删除近似成员测试 / Stochastic Parrots 大模型风险与数据策展」三处真空白，条目级查重 0 命中）：WiscKey `10.1145/3033273`（FAST '16 pp.133–148 + ACM TOS 13(1):1–28；OA 345〔TOS W2594680891〕/ OA FAST 257 / CR 271 / S2 401 ⇒ <500 按本领域权威/方法论常青收；PDF USENIX 200 / 2,346,604 B / 17 页〔正文 133–148〕/ 12,202 词；storage/data/zhulong/designflow/harness）· Cuckoo Filter `10.1145/2674005.2674994`（CoNEXT '14 pp.75–88；OA 995 / CR 682 / S2 866；PDF Harvard 200 / 350,605 B / 13 页 / 10,680 词；data/harness/storage/designflow/zhulong）· Stochastic Parrots `10.1145/3442188.3445922`（FAccT '21 pp.610–623；OA 18032 / CR 7129 / S2 10348；PDF 未取〔ACM/UW 403〕，摘要据 OpenAlex；data/pretrain/vision/harness/designflow/zhulong）；查询日 2026-12-20，禁跨源比较。A 轨今日 5/5（r473 一次收满）。）
 **本轮快照（r475 · 2026-12-20 07:2x）**：累计 **1022** 条（**r475 · 2026-12-20 07:00 时窗 +3 → 1022**（承接 r474 的 #1017–#1019 = 1019；A 轨今日 5/5 已满 ⇒ 0 新收；B 轨补「Eyeriss 行固定数据流 / Datasheets for Datasets 数据集说明卡 / Model Cards 模型报告卡」三处真空白，条目级查重 0 命中）：Eyeriss `10.1109/ISCA.2016.40`（OpenAlex 928 / Crossref 488 / S2 429 未取得；ISCA 2016 pp.367–379；PDF MIT RLE 200 / 2,513,479 B / 13 页 / 10,906 词；designflow/zhulong/vision/posttrain/pretrain）· Datasheets `10.1145/3458723` + arXiv:1803.09010v8（OpenAlex 6727 / Crossref 2249 / S2 4505；CACM 64(12):86–92，2021；PDF arXiv 200 / 554,802 B / 18 页 / 8,420 词；data/harness/designflow/zhulong/vision/pretrain）· Model Cards `10.1145/3287560.3287596` + arXiv:1810.03993v2（OpenAlex 6165 / Crossref 2573 / S2 4028；FAT* '19 pp.220–229；PDF arXiv 200 / 995,470 B / 10 页 / 8,011 词；harness/vision/zhulong/data/designflow/posttrain/pretrain）；查询日 2026-12-20，禁跨源比较。A 轨今日 5/5（r473 一次收满）。）
@@ -16683,3 +16684,48 @@
 | 与我们工作的关系 | **data（主 · 海量语料 / 去重 / near-duplicate 的 SimHash 指纹与汉明距离阈值）/ designflow（主 · 评测集 / case_id 近似去重与泄漏检测）/ zhulong（次 · 候选池去重与规模成本）/ harness（次 · 评测集防污染与近似项检测）/ vision（次 · 图像 / 特征近似检索）**。动作：① 对语料与评测题面计算 SimHash / t-bit 指纹，去重报告「指纹位数 t、汉明阈值、FP/FN 抽检」；② 与精确哈希（SHA-256）分级使用：SimHash 粗筛 + 精确/人工复核；③ 在不同 t 下画精确率-召回率曲线，避免把近似去重当精确去重。 |
 | 首次收录 | **2026-12-20**（r477 · 09:00） |
 | 核验状态 | 条目级查重 0（`Similarity Estimation` / `10.1145/509907.509965` 均 0 命中）；OpenAlex **`200`**（3143；W2012833704；STOC 2002）+ Crossref **`200`**（1585；STOC '02 pp.380–388；DOI）+ Semantic Scholar **`200`**（2932；STOC）+ PDF Princeton **`200`** / 158,779 B / 9 页 / 8,447 词（LSH 定义、随机超平面、cosine → Hamming、EMD 等已核）。 |
+
+## 1029. The R*-tree: An Efficient and Robust Access Method for Points and Rectangles（Beckmann 等 · R*-tree 空间索引）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | The R*-tree: an efficient and robust access method for points and rectangles |
+| 作者（前 3） | Norbert Beckmann · Hans-Peter Kriegel · Ralf Schneider（共 **4** 位；另 Bernhard Seeger；论文时 **Praktische Informatik, Universität Bremen**〔PDF 首页 / OpenAlex〕） |
+| 年份 | **1990**（SIGMOD '90，1990-05） |
+| 会议 / 期刊 | **Proceedings of the 1990 ACM SIGMOD International Conference on Management of Data**, pp. **322–331**, 1990，DOI `10.1145/93597.98741` |
+| 被引数 | OpenAlex **3982**（W2151135734）/ Crossref **1836** / Semantic Scholar **5272**（查询日 **2026-12-20**；禁跨源比较）— ≥500 |
+| arXiv / DOI | 无 arXiv ｜ DOI `10.1145/93597.98741` ｜ PDF LMU epub <https://epub.ub.uni-muenchen.de/4256/1/31.pdf>（`HTTP 200` / `application/pdf` / 1,143,149 B / `%PDF-` / `pdfinfo` 10 页 / `pdftotext` 7,131 词；扫描件 OCR 文本可读） |
+| 一句话贡献 | 据 PDF（摘要、§1 已核）：R-tree 只启发式优化内结点包围矩形的**面积**；R*-tree 联合优化**面积（area）、周长（margin）与重叠（overlap）**，并引入**强制重插（forced reinsert）**等分裂/插入策略；在标准化 testbed 的大量数据、查询与操作上系统性优于 Guttman linear/quadratic R-tree 与 Greene 变体，同时支持点与矩形数据、实现成本仅略高于其他 R-tree。 |
+| 与我们工作的关系 | **designflow（主 · 版图几何/区域查询、DRC 窗口查询、布局布线重叠与邻域索引）/ data（主 · 大规模空间/坐标数据索引与候选生成）/ zhulong（次 · 物理设计类任务的规模与查询成本口径）/ harness（次 · 空间查询判分与确定性口径）**。动作：① 图元/edge/bbox 查询固定确定性 R*-tree 实现与插入顺序，报告 `fill factor / split policy / 查询窗口`；② 与 R-tree / BVH 基线对比命中数与 query I/O，作为几何题成本口径；③ 造题不假设均匀分布，保留真实版图的 skew。 |
+| 首次收录 | **2026-12-20**（r478 · 09:00 重试窗） |
+| 核验状态 | 条目级查重 0（`93597.98741` / `R*-tree` 均 0 命中；既有 #838 为 Guttman R-tree）；OpenAlex **`200`**（3982；W2151135734；SIGMOD 1990；4 作者）+ Crossref **`200`**（1836；pp.322–331）+ Semantic Scholar **`200`**（5272；DOI）+ PDF LMU epub **`200`** / 1,143,149 B / 10 页 / 7,131 词（area/margin/overlap、强制重插、对比 R-tree 等已核）。 |
+
+## 1030. Fast unfolding of communities in large networks（Blondel 等 · Louvain 模块度社区发现）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Fast unfolding of communities in large networks |
+| 作者（前 3） | Vincent D. Blondel · Jean-Loup Guillaume · Renaud Lambiotte（共 **4** 位；另 Etienne Lefebvre；论文时 **Université catholique de Louvain / LIP6 UPMC / Imperial College London**〔PDF 首页 / OpenAlex〕） |
+| 年份 | **2008**（arXiv 首提 2008-03-04 / v2 2008-07-25；J. Stat. Mech. 2008-10） |
+| 会议 / 期刊 | **Journal of Statistical Mechanics: Theory and Experiment** 2008(10):**P10008**，2008-10，DOI `10.1088/1742-5468/2008/10/P10008` ｜ arXiv `0803.0476v2` |
+| 被引数 | OpenAlex **26210**（W2131681506）/ Crossref **18451** / Semantic Scholar **21755**（查询日 **2026-12-20**；禁跨源比较）— ≥500 |
+| arXiv / DOI | <https://arxiv.org/abs/0803.0476> ｜ arXiv `0803.0476v2` ｜ 期刊 DOI `10.1088/1742-5468/2008/10/P10008` ｜ PDF arXiv <https://arxiv.org/pdf/0803.0476v2>（`HTTP 200` / `application/pdf` / 1,594,808 B / `%PDF-` / 12 页 / 4,865 词） |
+| 一句话贡献 | 据 PDF（摘要、§2 已核）：提出 Louvain 两阶段贪心模块度优化——① 逐节点尝试移到邻居社区以提升模块度，直到局部最大（节点可多次移动）；② 把社区聚成超节点递归折叠，重复直到模块度不再上升；在大型网络上计算时间优于已知社区发现方法（PDF 摘要：比利时移动电话网络 2.6M 用户、网页图 118M 节点 / >10 亿边），并在 ad hoc 模块网络上验证精度。（⚠️ PDF 摘要记 2.6 million，OpenAlex 摘要记 2 million，版本差异已标） |
+| 与我们工作的关系 | **data（主 · 大规模图/近重复簇/数据配比分组与社区发现评估）/ vision（次 · 特征相似图聚类）/ zhulong（次 · 评测池聚类与规模成本）/ designflow（次 · 题簇/模板聚类与覆盖度审计）**。动作：① 图聚类/去重分组报告 `modularity、迭代轮数、随机种子/节点顺序`；② Louvain 是启发式优化 ⇒ 候选簇必须精确/人工复核；③ 与 Leiden 等后续方法对照时标注方法版本与随机性。 |
+| 首次收录 | **2026-12-20**（r478 · 09:00 重试窗） |
+| 核验状态 | 条目级查重 0（`Fast unfolding` / `0803.0476` / `1742-5468` 均 0 命中）；OpenAlex **`200`**（26210；W2131681506；J. Stat. Mech. 2008；4 作者）+ Crossref **`200`**（18451；vol 2008 issue 10 P10008）+ Semantic Scholar **`200`**（21755；arXiv 0803.0476）+ arXiv API/abs **`200`** + PDF arXiv **`200`** / 1,594,808 B / 12 页 / 4,865 词（模块度、两阶段、118M/2.6M 已核）。 |
+
+## 1031. Product Quantization for Nearest Neighbor Search（Jégou 等 · 乘积量化 ANN）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Product Quantization for Nearest Neighbor Search |
+| 作者（前 3） | Hervé Jégou · Matthijs Douze · Cordelia Schmid（共 **3** 位；论文时 **INRIA Rennes / INRIA Rhône-Alpes**〔OpenAlex raw affiliation / 论文页〕） |
+| 年份 | **2011**（IEEE TPAMI 33(1):117–128，2011-01；OpenAlex 记 2010，卷期/在线差异已标） |
+| 会议 / 期刊 | **IEEE Transactions on Pattern Analysis and Machine Intelligence** 33(1):**117–128**, 2011-01，DOI `10.1109/TPAMI.2010.57` |
+| 被引数 | OpenAlex **4446**（W2124509324）/ Crossref **2524** / Semantic Scholar **4117**（查询日 **2026-12-20**；禁跨源比较）— ≥500 |
+| arXiv / DOI | 无 arXiv（按 OpenAlex 记录）｜ DOI `10.1109/TPAMI.2010.57` ｜ PDF **未取**（IEEE closed；HAL `inria-00514462v2` 端点返回反爬 HTML `Making sure you're not a bot!` 12,508 B，非 PDF） |
+| 一句话贡献 | 据 OpenAlex 摘要：把向量空间分解为低维子空间的笛卡尔积，每个子空间**单独量化**（乘积量化 PQ），向量表示为短码（各子空间量化索引）；两向量欧氏距离可由码高效估计，**非对称版本**（查询向量 vs 码）提高精度；与**倒排文件系统（IVF）**结合高效检索，在 SIFT/GIST 描述子上优于三种当时 SOTA，并在 **20 亿向量**数据集上验证可扩展性。 |
+| 与我们工作的关系 | **data（主 · 向量索引/去重/检索的 PQ+IVF 成本与召回口径）/ vision（主 · 图像描述子大规模近邻检索）/ harness（次 · RAG/检索评测须同时报召回与码长/内存）/ zhulong（次 · 规模与成本核算）/ designflow（次 · 视觉/检索类题判分基线）**。动作：① 固定 `m 子空间数 / 每子空间质心数 k* / 码长 / 倒排长度` 并报 recall@k 与距离计算次数；② 报告「PQ 码粗召 + 非对称精确重排」两级流程；③ 不把 PQ 近似距离当精确距离。 |
+| 首次收录 | **2026-12-20**（r478 · 09:00 重试窗） |
+| 核验状态 | 条目级查重 0（`tpami.2010.57` 0 命中；`Product Quantization` 仅 #488 正文提及，非独立条目）；OpenAlex **`200`**（4446；W2124509324；TPAMI 33(1):117–128；3 作者）+ Crossref **`200`**（2524；2011-01；vol 33 issue 1 pp.117–128）+ Semantic Scholar **`200`**（4117；DOI）+ HAL API **`200`** 元数据 / HAL 文件端点反爬 HTML ⇒ PDF 未取；摘要据 OpenAlex。 |
