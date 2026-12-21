@@ -6,7 +6,7 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（10:29·12-21·例行巡检·无新令）**：训练健康——**iter≈557165/700000**（外推自 557010@10:09:59，~7.9s/step）·loss scale 1.0·**0 NaN / 0 skip**·lr 1e-3·Step Time 7.82–8.04s / GPU util 902–927 TFLOP/s·两机 16 卡全活（.12 8卡 ~100% util / ~75GB；.29 node_rank1 8卡 ~100% util / ~75GB）·pretrain_launcher.py 8 worker 全活（blockwise FP8·flash·WSD·700k iters 配置核验 ✅）·进程全活 ppid=1：relay v2 **693857**(4d15h 健康) / data loop **3569874**(deepseek-v4-pro-cloud ✅) / L1 autoq **1288663** / L2 autoq **2611414**·ckpt iter_0556000 ✅（latest_checkpointed_iteration.txt=556000）·pretrain+data OPENCODE_MODEL 均=deepseek-v4-pro-cloud ✅·inbox 12-12 08:55 未变（RUN_ID 366 已闭环，.last_run_id.12=.17=366）·**无新令**·next ckpt **558000≈12:20**·next eval **560k≈16:40**。观察不干预。
+> 📋 **心跳（10:34·12-21·例行巡检·无新令）**：训练健康——**iter≈557190/700000**（外推自 557010@10:09:59，~7.9s/step）·**0 NaN / 0 skip**·lr 1e-3·两机 16 卡全活（.12 8卡 ~100% util / ~75GB；.29 node_rank1 8卡 ~100% util / ~75GB）·pretrain_launcher 8 worker 全活（blockwise FP8·flash·WSD·train-iters 700000 配置核验 ✅，cwd=/nas_train/app.e0031982/code/BaiZe-ISEDA2027）·进程全活 ppid=1：relay v2 **693857**(4d15h 健康) / data loop **3569874**(deepseek-v4-pro-cloud ✅，~09:20 重启) / L1 autoq **1288663** / L2 autoq **2611414**·ckpt iter_0556000 ✅（latest=556000）·pretrain+data OPENCODE_MODEL 均=deepseek-v4-pro-cloud ✅·inbox 12-12 08:55 未变（RUN_ID 366 已闭环，.last_run_id.12=.17=366）·**无新令**·next ckpt **558000≈12:20**·next eval **560k≈16:40**。观察不干预。
 
 > 📦 12-21 07:52~08:57 例行巡检心跳已归档 → daily-memories/2026-12-21.md（均无新令·训练 555950→556330 健康·0NaN·relay/data loop/L1+L2 autoq 均 ppid=1）
 
