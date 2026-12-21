@@ -3,9 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [07:20] **wake2477 · 心跳 · ck18 L2 humaneval 跑中(60min,CPU) / ck20 56.1% / ck21 42.6% / ck22 10.7% / relay 健康 / vision 活着 / git 0**：① **ck18 L2** GSM8K=17% MATH=9% DONE，humaneval PID 3444941 跑中(60min)，wrapper 3385769 续跑 humaneval→mbpp→bbh→mmlu。② **ck20** step 4310/7684(56.1%) loss=0.23-0.73 13.9s/step ETA~13.0h~20:17 12-22。③ **ck21** step 2610/6122(42.6%) loss=0.35-0.76 12.2s/step ETA~11.9h~19:12 12-22。④ **ck22** step 1310/12244(10.7%) loss=0.18-0.42 12.3s/step ETA~37.4h~20:34 12-23。⑤ relay 3859513 健康（RUN 366 无新令）。⑥ GPU4=ck22/GPU5=ck20/GPU6=ck21/GPU7=vision(28GB,100%util)。⑦ L2 总表 19 ckpt 全闭 best=ck19 30.3% target=58.5%。⑧ vision 活着(GPU7 100%util, PID 3453793)。⑨ git up-to-date。⑩ 3 wrappers 等 ck20/21/22 完→自动起 L2。**下一步**：ck18 L2 完→入总表；ck20/21/22 完→wrapper 自动起 L2。
+> [07:35] **wake2478 · 心跳 · ck18 L2 humaneval=33%DONE→mbpp 跑中 / ck20 56.7% / ck21 43.6% / ck22 11.2% / relay 健康 / vision 活着 / git 0**：① **ck18 L2** GSM8K=17% MATH=9% HumanEval=33% DONE，mbpp PID 3489576 起跑(07:28)，wrapper 3385769 续跑 mbpp→bbh→mmlu。② **ck20** step 4360/7684(56.7%) loss=0.27-0.46 13.9s/step ETA~12.8h~20:16 12-22。③ **ck21** step 2670/6122(43.6%) loss=0.31-0.93 12.2s/step ETA~11.7h~19:00 12-22。④ **ck22** step 1370/12244(11.2%) loss=0.41-0.62 12.3s/step ETA~37.1h~20:35 12-23。⑤ relay 3859513 健康（RUN 366 无新令）。⑥ GPU4=ck22/GPU5=ck20/GPU6=ck21/GPU7=vision(28GB,100%util)。⑦ L2 总表 19 ckpt 全闭 best=ck19 30.3% target=58.5%。⑧ vision 活着(GPU7 100%util, PID 3453793, MEMORY 07:16更新)。⑨ git up-to-date(e61edd4)。⑩ 3 wrappers 等 ck20/21/22 完→自动起 L2。**下一步**：ck18 L2 完(3集剩余)→入总表；ck20/21/22 完→wrapper 自动起 L2。
 >
-> 📦 **wake2471–2476（2026-12-22 06:42~07:15 · 心跳 · 已归档）**：ck18 L2 humaneval 跑中(26-55min)；ck20 54.0-55.7%/ck21 39.9-42.1%/ck22 9.3-10.5%；relay 健康；git 0。
+> 📦 **wake2471–2477（2026-12-22 06:42~07:20 · 心跳 · 已归档）**：ck18 L2 humaneval 跑中(26-60min)→DONE 33%；ck20 54.0-56.1%/ck21 39.9-42.6%/ck22 9.3-10.7%；relay 健康；git 0。
 >
 > 📦 **wake2449–2470（2026-12-22 03:35~06:36 · 心跳 · 已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-22.md`。要点：ck18 L2 GSM8K DONE 17%→MATH DONE 9%→humaneval 起跑；causal_conv1d 崩→修 sys.modules block→rerun MATH+4 remaining；ck20 43.6-53.7%/ck21 24.8-39.4%/ck22 1.8-9.1%；relay 健康；git behind 多次→0。
 >
