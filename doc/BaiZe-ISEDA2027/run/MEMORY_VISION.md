@@ -1,10 +1,11 @@
   WAITING: 0
 
-  > 🚀 opencode session 2026-12-22 06:5x · **🔴 12-21 用户令·MLLM 训练进行中**：
-  > **Stage 1（projector alignment）训练中**：PID 3453793 · GPU7 · step 700/5997 (11.7%) · loss 3.0-4.6（下降中）· 1.9 samples/s · 23988 samples · batch_size=4 · lr=1e-3 · ETA ~3h · mamba_ssm 未装（fallback 慢但可跑）· save_steps=1000（首个 ckpt @ step 1000）。
-  > **数据下载**：Stage 1 ✅ (5 tars, 32GB) · Stage 1.5 下载中 (54/72 tars, 18 incomplete, 186GB) · Stage 2 下载中 (78/88 tars, 10 incomplete, 144GB) · 3 下载进程运行中 (PIDs 3391954/3392036/3439039)。
-  > **代码修复**：train.py --stage 支持 1.5（原仅 int 1/2）· eval_baize_mllm.py 改用 model.py 的 LlavaBaiZe（原 baize_mllm.py 的 BaizeMLLM projector key 不匹配 + base_model.embeddings 不适配 NemotronH）· 新建 run_stage1.5.sh / run_stage2.sh。
-  > **12-21 13:39 心跳**：12-20/12-19 用户令全部 ✅ · GPU4-5=posttrain SFT 100%（不碰）· GPU0-3=root sglang（不碰）· GPU6=posttrain PID 3178031 · GPU7=MLLM 训练 PID 3453793。
+  > 🚀 opencode session 2026-12-22 07:1x · **🔴 12-21 用户令·MLLM 训练进行中**：
+  > **Stage 1（projector alignment）训练中**：PID 3453793 · GPU7 · step 1200/5997 (20%) · loss 3.0-4.3（下降中）· 1.9-2.0 samples/s · 23988 samples · batch_size=4 · lr=1e-3 · ETA ~2.5h · checkpoint-1000 已保存（stage1/checkpoint-1000/）· mamba_ssm 后台编译中（PID 3481015，代理 pypi）。
+  > **数据下载**：Stage 1 ✅ (5 tars, 14.7GB, 24K samples, 无 incomplete) · Stage 1.5 下载中 (54 tars + 1 incomplete, 188GB, pretrain32454-32472, MsDataset PID 3391954 运行中) · Stage 2 ✅ 基本完成 (78 tars, 145GB, pretrain-0~77, MsDataset PID 3392036 运行中但可能已近完成) · 冗余 snapshot_download (PID 3439039) 已 kill + datasets/ 目录已清理。
+  > **代码修复**：train.py --stage 支持 1.5 · eval_baize_mllm.py 改用 model.py 的 LlavaBaiZe · 新建 run_stage1.5.sh / run_stage2.sh（LoRA r=64, lr=2e-5）。
+  > **架构**：SigLIP-so400m-patch14-384 (vision) → MLP projector (1152→2048) → NemotronHForCausalLM (baize2b, 56层 hybrid Mamba-Transformer) · forward: image tokens 替换为 vision features 后送 LLM inputs_embeds。
+  > **GPU**：GPU0-3=root sglang（不碰）· GPU4-5=posttrain SFT 100%（不碰）· GPU6=posttrain PID 3178031 · GPU7=MLLM 训练 PID 3453793 (28GB used)。
   > **WAITING: 0**。
 
   > 📦 12-21 00:03–11:24 的逐次心跳已归档至 `daily-memories-vision/2026-12-21.md`。MEMORY 仅保留最新心跳 + 关键交付节点。
