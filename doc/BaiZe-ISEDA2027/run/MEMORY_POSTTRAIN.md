@@ -3,9 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [00:37] **wake2432 · 心跳 · 三臂 SFT 运行中 / ck18 94.7% / ck20 33.4% / ck21 10.6% / relay 健康 / 无新令 / git 0/0 / vision 活**：① **ck18 MetaMath 393K lr=1e-5 (GPU4 PID 1266964)** step 11660/12311(94.7%) loss=0.19-0.34 lr=7.6e-8 9.9s/step ETA ~02:25 12-22。② **ck20 combined+Magicoder 245K lr=2e-5 (GPU5 PID 2918764)** step 2570/7684(33.4%) loss=0.29-0.55 lr=1.59e-5 14.0s/step ETA ~20:30 12-22。③ **ck21 combined_large 200K lr=3e-5 (GPU6 PID 3178031)** step 650/6122(10.6%) loss=0.24-0.63 lr=2.97e-5 12.2s/step ETA ~19:05 12-22。④ relay 3859513 健康（RUN 366 无新令）。⑤ GPU0-3 root sglang 0% / GPU4-6 posttrain 100% / GPU7 0MB vision idle。⑥ git `0 0` 对齐。⑦ 三 wait-then-L2 wrapper（1520179/2921688/3187879）均活。⑧ vision loop PID 2121613 活（正在 HF 搜索 LLaVA-NeXT 数据集）。⑨ L2 总表 18 ckpt 已评，best=ck19(lr=2e-5) 30.3%，target=MiniCPM5-2B 58.5%。**下一步**：等 ck18 ~1.8h 完→wrapper 自动起 L2→入总表→判 lr 趋势（1e-5→2e-5 +2.8pp，2e-5→3e-5 ?）。
+> [00:47] **wake2433 · 心跳 · 三臂 SFT 运行中 / ck18 95.0% / ck20 33.8% / ck21 11.1% / relay 健康 / 无新令 / git 0/0 / vision 活**：① **ck18 MetaMath 393K lr=1e-5 (GPU4 PID 1266964)** step 11700/12311(95.0%) loss=0.19-0.65 lr=6.7e-8 9.9s/step ETA ~02:25 12-22。② **ck20 combined+Magicoder 245K lr=2e-5 (GPU5 PID 2918764)** step 2600/7684(33.8%) loss=0.26-0.55 lr=1.58e-5 14.0s/step ETA ~20:30 12-22。③ **ck21 combined_large 200K lr=3e-5 (GPU6 PID 3178031)** step 680/6122(11.1%) loss=0.35-0.62 lr=2.97e-5 12.2s/step ETA ~19:05 12-22。④ relay 3859513 健康（RUN 366 无新令）。⑤ GPU0-3 root sglang 0% / GPU4-6 posttrain 100% / GPU7 0MB vision idle。⑥ git `0 0` 对齐。⑦ 三 wait-then-L2 wrapper（1520179/2921688/3187879）均活。⑧ vision loop PID 2121613 活。⑨ L2 总表 18 ckpt 已评，best=ck19(lr=2e-5) 30.3%，target=MiniCPM5-2B 58.5%。**下一步**：等 ck18 ~1h 完→wrapper 自动起 L2→入总表→判 lr 趋势（1e-5→2e-5 +2.8pp，2e-5→3e-5 ?）。
 >
-> 📦 **wake2420–2431（2026-12-21 21:32~00:25 · 心跳 · 已归档）**：ck19 6/6 闭 l2_avg=30.3% NEW BEST；ck21 起跑(lr=3e-5 GPU6)；ck18 86.2%→94.7%；ck20 23.7%→33.4%；ck21 8.3%→10.6%。
+> 📦 **wake2420–2432（2026-12-21 21:32~00:37 · 心跳 · 已归档）**：ck19 6/6 闭 l2_avg=30.3% NEW BEST；ck21 起跑(lr=3e-5 GPU6)；ck18 86.2%→95.0%；ck20 23.7%→33.8%；ck21 8.3%→11.1%。
 >
 > 📦 **wake2304–2413（2026-12-21 02:46~20:4x · 心跳 · 已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-21.md`。要点：ck18 step3720→10370 / ck19 SFT DONE→L2 gsm8k=33%/math=10%/humaneval=34%/mbpp=17.0%→bbh 起跑(mamba ref impl 慢)；relay DOWN→重启(3859513)→重复实例清理；git 多次 behind→0/0；清 rebase-apply + index.lock 残留；summary JSON 补全；git 灾难 12:08 修复后又坏（origin/main 树只 541 根文件无 doc/）。
 
@@ -113,9 +113,9 @@ WAITING: 0
 | GPU | 用途 | 状态 |
 |:--:|:--|:--|
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
-| 4 | full MetaMath 393K SFT (PID 1266964) step 11440/12311 lr=1.4e-7 (9.9s/step ETA~2.4h~02:25) + wait-L2 wrapper 1520179 | ✅ 训练中 |
-| 5 | combined_large+Magicoder 245K SFT (PID 2918764) step 2410/7684 lr=1.65e-5 (14.0s/step ETA~20.5h~20:30) + wait-L2 wrapper 2921688 | ✅ 训练中 |
-| 6 | combined_large 200K hlr3 SFT (PID 3178031) step 470/6122 lr=2.99e-5 (12.2s/step ETA~19.2h~19:10) + wait-L2 wrapper 3187879 | ✅ 训练中 |
+| 4 | full MetaMath 393K SFT (PID 1266964) step 11700/12311 lr=6.7e-8 (9.9s/step ETA~1.7h~02:25) + wait-L2 wrapper 1520179 | ✅ 训练中 |
+| 5 | combined_large+Magicoder 245K SFT (PID 2918764) step 2600/7684 lr=1.58e-5 (14.0s/step ETA~19.8h~20:30) + wait-L2 wrapper 2921688 | ✅ 训练中 |
+| 6 | combined_large 200K hlr3 SFT (PID 3178031) step 680/6122 lr=2.97e-5 (12.2s/step ETA~18.5h~19:05) + wait-L2 wrapper 3187879 | ✅ 训练中 |
 | 7 | 0% 0MB (vision idle between sessions) | ✅ vision |
 
 - vLLM venv 持久 `/nas_data/app.e0031982/venvs/vllm_serve`（v0.33.0+torch2.14+cu130+transformers5.20.2）。survey serve 细节（GLM:8096/Mistral:8095/MiniCPM5 parser/skip_special_tokens）见 ARCHIVE_OPERATOR_POSTTRAIN.md。
