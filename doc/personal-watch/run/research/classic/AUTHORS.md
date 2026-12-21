@@ -6,6 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-21 11:0x · r505 · 11:00 时窗）**：作者 **1791** 人（编号最大 **1791**，本轮 **+16**：#1110 8-bit Optimizers → **Sam Shleifer**（1；论文时 Facebook AI Research〔PDF 首页〕；PDF 首页 2021 旧邮箱 `sshleifer@fb.com`〔不用于联系〕⇒ 只建档；语言=英文〔判据=英文姓名族属 + 美国机构〕）；既有 #87 Tim Dettmers / #231 Mike Lewis / #228 Luke Zettlemoyer 增补 #1110 · #1111 InCoder → **Daniel Fried / Armen Aghajanyan / Jessy Lin / Sida Wang / Freda Shi / Ruiqi Zhong**（6；论文时 CMU / FAIR / UC Berkeley / TTI-Chicago / UW〔PDF 首页〕；PDF 旧邮箱 `dfried@cs.cmu.edu` / `{armenag,mikelewis}@fb.com`〔不用于联系〕⇒ 均只建档；语言：Daniel Fried / Armen Aghajanyan 英文，Jessy Lin / Sida Wang / Freda Shi / Ruiqi Zhong 中文〔判据=华人/拼音姓名族属 + 美国机构〕；既有 #168 Eric Wallace / #232 Wen-tau Yih / #228 Luke Zettlemoyer / #231 Mike Lewis 增补 #1111）· #1112 Galactica → **Ross Taylor / Marcin Kardas / Guillem Cucurull / Thomas Scialom / Anthony Hartshorn / Elvis Saravia / Andrew Poulton / Viktor Kerkez / Robert Stojnic**（9；论文时 Meta AI〔PDF 首页〕；PDF 未见邮箱明文 ⇒ 均只建档；语言：Ross Taylor / Anthony Hartshorn / Andrew Poulton 英文；Guillem Cucurull / Elvis Saravia 西班牙语称谓问候+英文正文〔判据=西语姓名族属〕；Thomas Scialom 法文称谓问候+英文正文〔判据=法文姓名族属〕；Marcin Kardas / Viktor Kerkez / Robert Stojnic 英文兜底〔非列明欧洲母语姓名族属 + 美国 Meta 机构〕））· X 已核验 **252**（+0）· 已发信 **411**（本轮 **+0**：守 §4.5，今日 0/36；本轮新收三篇均无 xianlun 中文版 ⇒ 不发信；DO_NOT_EMAIL 0 新增）· 实质回信 **23 封 / 22 人 ≈5.60%** + 婉拒 4 = **27 封 / 25 人 ≈6.57%**（IMAP INBOX 118 无增）。
+
 > **当前计数（2026-12-21 10:0x · r504 · 10:00 时窗）**：作者 **1775** 人（编号最大 **1775**，本轮 **+10**：#1107 CoOp → **Kaiyang Zhou / Jingkang Yang / Chen Change Loy**（3；论文时 S-Lab, Nanyang Technological University, Singapore〔PDF 首页〕；PDF 2022 旧邮箱 `{kaiyang.zhou, jingkang001, ccloy}@ntu.edu.sg`〔不用于联系〕⇒ 均只建档；既有 #290 & #552 Ziwei Liu 增补 #1107）· #1108 VICReg → **Adrien Bardes / Jean Ponce**（2；论文时 Facebook AI Research / Inria, ENS, CNRS, PSL / NYU〔PDF 首页〕；PDF 未见邮箱明文 ⇒ 均只建档；既有 #109 Yann LeCun 增补 #1108）· #1109 REPLUG → **Weijia Shi / Sewon Min / Michihiro Yasunaga / Minjoon Seo / Rich James**（5；论文时 University of Washington / Stanford University / KAIST / Meta AI〔PDF 首页〕；PDF 首页通讯旧邮箱 `swj0419@uw.edu`〔2023，不用于联系〕⇒ 均只建档；既有 #231 Mike Lewis / #228 Luke Zettlemoyer / #232 Wen-tau Yih 增补 #1109）；X 已核验 **252**（+0）· 已发信 **411**（本轮 **+0**：守 §4.5，新收经典无 xianlun 中文版〔`/abs` 2109.01134 / 2105.04906 / 2301.12652 均 404〕⇒ 只建档；今日 0/36）· 实质回信 **23 封 / 22 位作者**（23/411 ≈ **5.60%**）· 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）· 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **324** ⇒ 23+4+1+27+32+324 = **411** ✔；回复合计 **27 封 / 25 人 ≈6.57%**（27/411）。
 
 > **当前计数（2026-12-21 09:0x · r503 · 09:00 时窗）**：作者 **1765** 人（编号最大 **1765**，本轮 **+17**：#1104 Deep Double Descent → **Preetum Nakkiran / Gal Kaplun / Yamini Bansal / Tristan Yang / Boaz Barak**（5；论文时 Harvard University〔PDF 首页〕；PDF 仅通讯旧邮箱 `preetum@cs.harvard.edu`〔2019，不用于联系〕⇒ 均只建档；既有 #25 Ilya Sutskever 增补 #1104）· #1105 Extracting Training Data → **Nicholas Carlini / Florian Tramèr / Matthew Jagielski / Ariel Herbert-Voss / Adam Roberts / Dawn Song / Úlfar Erlingsson / Alina Oprea**（8；论文时 Google / Stanford / Northeastern / OpenAI / Harvard / UC Berkeley / Apple〔PDF 首页脚注〕；PDF 未见邮箱明文 ⇒ 均只建档；既有 #168 Eric Wallace / #120 Katherine Lee / #23 Tom B. Brown / #88 Colin Raffel 增补 #1105）· #1106 Membership Inference → **Reza Shokri / Marco Stronati / Congzheng Song / Vitaly Shmatikov**（4；论文时 Cornell Tech / INRIA / Cornell〔PDF 首页〕；PDF 首页 2016/2017 旧邮箱仅记录、不用于联系 ⇒ 均只建档）；X 已核验 **252**（+0）· 已发信 **411**（本轮 **+0**：守 §4.5，新收经典无 xianlun 中文版〔`/abs` 1912.02292 / 2012.07805 / 1610.05820 均 404〕⇒ 只建档；今日 0/36）· 实质回信 **23 封 / 22 位作者**（23/411 ≈ **5.60%**）· 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）· 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **324** ⇒ 23+4+1+27+32+324 = **411** ✔；回复合计 **27 封 / 25 人 ≈6.57%**（27/411）。
@@ -1532,7 +1534,7 @@
 |:--|:--|
 | 姓名 | Tim Dettmers（按英文写） |
 | 机构 | Carnegie Mellon University（助理教授）· Allen Institute for AI（Ai2，研究科学家） |
-| 代表论文 | QLoRA（arXiv `2305.14314`，B 轨 #80，一作）· bitsandbytes（维护者） |
+| 代表论文 | QLoRA（arXiv `2305.14314`，B 轨 #80，一作）· bitsandbytes（维护者）· **8-bit Optimizers via Block-wise Quantization（#1110，一作；arXiv:2110.02861v2 / ICLR 2022 spotlight）** |
 | 邮箱 | **dettmers@cmu.edu**（来源：本人主页 `timdettmers.com/about/` 实测 `HTTP 200`，页面反爬写法 `lastname@cmu.edu` + 文中自述姓名 ⇒ 按页面规则还原；**非论文 PDF 旧地址**） |
 | 主页 | <https://timdettmers.com>（实测 `HTTP 200` / 39,862 B；`<meta name="twitter:site" content="@Tim_Dettmers">`） |
 | X 账号 | **@Tim_Dettmers**（双重核验：本人主页 `twitter:site` + X 页 bio `Creator of bitsandbytes. Professor @CarnegieMellon and Research Scientist @allen_ai`） |
@@ -2889,7 +2891,7 @@
 |:--|:--|
 | 姓名 | Eric Wallace（英语姓名 ⇒ 英文信） |
 | 机构 | **OpenAI**（X bio 原文 `research @openai`；本人主页 <https://www.ericswallace.com/> 2026-11-16 `200` / 42,734 B，自述 `co-lead a team named "Alignment Training"`）· PhD UC Berkeley（Dan Klein / Dawn Song） |
-| 代表论文 | **The False Promise of Imitating Proprietary LLMs**（arXiv `2305.15717`，**第 2 作者**，B 轨 #180）· **Extracting Training Data from Large Language Models（#1105，三作；arXiv:2012.07805v2 / USENIX Security 2021）** · 主页另有 alignment / memorization 方向论文（未逐条核） |
+| 代表论文 | **The False Promise of Imitating Proprietary LLMs**（arXiv `2305.15717`，**第 2 作者**，B 轨 #180）· **Extracting Training Data from Large Language Models（#1105，三作；arXiv:2012.07805v2 / USENIX Security 2021）** · **InCoder: A Generative Model for Code Infilling and Synthesis（#1111，五作；arXiv:2204.05999v3 / ICLR 2023）** · 主页另有 alignment / memorization 方向论文（未逐条核） |
 | 邮箱 | ⚠️ **未取到现行机构邮箱**：主页无 `mailto:`；主页所挂 `CV.pdf`（`200` / 179,967 B，`application/pdf`）内写 `E-mail: ericwallace@berkeley.edu` —— **Berkeley 域名与其现职 OpenAI 不一致**，按本表第 1 条纪律**记录但不建议直接发**（可能已不读） |
 | 主页 | <https://www.ericswallace.com/> |
 | X 账号 | **`@Eric_Wallace_`**（核验：主页 `href` 指向 `twitter.com/Eric_Wallace_`；`x.com/Eric_Wallace_` `200` / 191,343 B，`og:title` = `Eric Wallace (@Eric_Wallace_) on X`，`og:description` = `research @openai` ⇒ 双源一致） |
@@ -3672,7 +3674,7 @@
 |:--|:--|
 | 姓名 | Luke Zettlemoyer（非中/日/韩姓名族属 ⇒ 英文信） |
 | 机构 | **University of Washington**（Paul G. Allen School of Computer Science & Engineering；BART 末位作者，B 轨 #246；论文时期 Facebook AI 兼职） |
-| 代表论文 | **BART: Denoising Sequence-to-Sequence Pre-training**（`1910.13461`，ACL 2020）· **REPLUG: Retrieval-Augmented Black-Box Language Models（#1109，七作；arXiv:2301.12652v4 / NAACL 2024）** · 另参与常识推理 / 语义解析多条线 |
+| 代表论文 | **BART: Denoising Sequence-to-Sequence Pre-training**（`1910.13461`，ACL 2020）· **REPLUG: Retrieval-Augmented Black-Box Language Models（#1109，七作；arXiv:2301.12652v4 / NAACL 2024）** · **8-bit Optimizers via Block-wise Quantization（#1110，末位；arXiv:2110.02861v2 / ICLR 2022 spotlight）** · **InCoder: A Generative Model for Code Infilling and Synthesis（#1111，九作；arXiv:2204.05999v3 / ICLR 2023）** · 另参与常识推理 / 语义解析多条线 |
 | 邮箱 | **`lsz@cs.washington.edu`**（**B 级**：UW 官方教职页 `https://www.cs.washington.edu/people/faculty/lsz` 实测 `HTTP 200` / 115,720 B，页内明文 `Email: lsz@cs.washington.edu`；🚫 不用 2019 年 PDF 旧地址） |
 | 主页 | <https://www.cs.washington.edu/people/faculty/lsz>（`200`） |
 | X 账号 | **未找到**（`x.com` 直连与代理均 `000`；🚫 不猜 handle） |
@@ -3711,7 +3713,7 @@
 |:--|:--|
 | 姓名 | Mike Lewis（非中/日/韩姓名族属 ⇒ 英文信） |
 | 机构 | **Meta AI（论文时期 Facebook AI Research）**（B 轨 #246 BART 一作） |
-| 代表论文 | **BART**（`1910.13461`，ACL 2020）· **REPLUG: Retrieval-Augmented Black-Box Language Models（#1109，六作；arXiv:2301.12652v4 / NAACL 2024）** |
+| 代表论文 | **BART**（`1910.13461`，ACL 2020）· **REPLUG: Retrieval-Augmented Black-Box Language Models（#1109，六作；arXiv:2301.12652v4 / NAACL 2024）** · **8-bit Optimizers via Block-wise Quantization（#1110，二作；arXiv:2110.02861v2 / ICLR 2022 spotlight）** · **InCoder: A Generative Model for Code Infilling and Synthesis（#1111，末位；arXiv:2204.05999v3 / ICLR 2023）** |
 | 邮箱 | **未找到**（本轮未核到可确认的现行个人页 / 机构人员页；🚫 不猜 `@fb.com` 地址，🚫 不用 2019 年 PDF 旧地址） |
 | 主页 | **未找到** |
 | X 账号 | **未找到**（`x.com` 不可达；🚫 不猜 handle） |
@@ -3724,7 +3726,7 @@
 |:--|:--|
 | 姓名 | Wen-tau Yih（易文韬；华人姓名族属 ⇒ **中文信**） |
 | 机构 | **Meta AI（FAIR）**（B 轨 #251 DPR 末位作者；2020 年时为 Facebook AI Research） |
-| 代表论文 | **DPR**（`2004.04906`，EMNLP 2020）· **REPLUG: Retrieval-Augmented Black-Box Language Models（#1109，末位；arXiv:2301.12652v4 / NAACL 2024）** |
+| 代表论文 | **DPR**（`2004.04906`，EMNLP 2020）· **REPLUG: Retrieval-Augmented Black-Box Language Models（#1109，末位；arXiv:2301.12652v4 / NAACL 2024）** · **InCoder: A Generative Model for Code Infilling and Synthesis（#1111，八作；arXiv:2204.05999v3 / ICLR 2023）** |
 | 邮箱 | **scottyih@meta.com**（来源：本人主页 `https://scottyih.org/` 的 `mailto:` 明文，`HTTP 200` / 18,867 B；**A 级**；**未用** 2020 年论文 PDF 的 `{...}@fb.com` 旧写法） |
 | 主页 | <https://scottyih.org/>（`200` / 18,867 B） |
 | X 账号 | **未找到**（`x.com` 直连与经 `127.0.0.1:7897` 均 `000`；🚫 不猜 handle） |
@@ -23857,3 +23859,211 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**检索增强 / 语言模型** → serves **data / harness**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1776. Sam Shleifer（待跟踪（只建档）· 8-bit Optimizers #1110 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sam Shleifer（`语言=英文(判据=英文姓名族属 + 美国机构；未发信)`） |
+| 机构 | 论文时 Facebook AI Research〔PDF 首页〕；现况未核 |
+| 代表论文 | 8-bit Optimizers via Block-wise Quantization（**#1110** 三作；arXiv:2110.02861v2 / ICLR 2022 spotlight） |
+| 邮箱 | PDF 2021 旧邮箱 `sshleifer@fb.com`（未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**8-bit 优化器 / 分块动态量化 / 显存节省** → serves **pretrain / zhulong / harness**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1777. Daniel Fried（待跟踪（只建档）· InCoder #1111 共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Daniel Fried（`语言=英文(判据=英文姓名族属 + 美国 CMU/FAIR 机构；未发信)`） |
+| 机构 | 论文时 Carnegie Mellon University / Facebook AI Research〔PDF 首页〕；现况未核 |
+| 代表论文 | InCoder: A Generative Model for Code Infilling and Synthesis（**#1111** 共同一作；arXiv:2204.05999v3 / ICLR 2023） |
+| 邮箱 | PDF 2022/2023 旧邮箱 `dfried@cs.cmu.edu`（未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**代码填空 / 因果掩码 / 代码编辑** → serves **harness / data / pretrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1778. Armen Aghajanyan（待跟踪（只建档）· InCoder #1111 共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Armen Aghajanyan（`语言=英文(判据=亚美尼亚裔姓名族属 + 美国 FAIR 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Facebook AI Research〔PDF 首页〕；现况未核 |
+| 代表论文 | InCoder: A Generative Model for Code Infilling and Synthesis（**#1111** 共同一作；arXiv:2204.05999v3 / ICLR 2023） |
+| 邮箱 | PDF 2022/2023 旧邮箱 `armenag@fb.com`（未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**代码生成模型 / causal masking 预训练目标** → serves **harness / data / pretrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1779. Jessy Lin（待跟踪（只建档）· InCoder #1111 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jessy Lin（`语言=中文(判据=华人姓氏 Lin + 美国 UC Berkeley 机构；未发信)`） |
+| 机构 | 论文时 University of California, Berkeley〔PDF 首页〕；现况未核 |
+| 代表论文 | InCoder: A Generative Model for Code Infilling and Synthesis（**#1111** 三作；arXiv:2204.05999v3 / ICLR 2023） |
+| 邮箱 | 未找到 A 级明文现行邮箱（PDF 仅通讯一作邮箱；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**代码填空 / LLM 评估** → serves **harness / data / pretrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1780. Sida Wang（待跟踪（只建档）· InCoder #1111 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sida Wang（`语言=中文(判据=拼音姓名族属 + 美国 FAIR 机构；未发信)`） |
+| 机构 | 论文时 Facebook AI Research〔PDF 首页〕；现况未核 |
+| 代表论文 | InCoder: A Generative Model for Code Infilling and Synthesis（**#1111** 四作；arXiv:2204.05999v3 / ICLR 2023） |
+| 邮箱 | 未找到 A 级明文现行邮箱（PDF 仅通讯一作邮箱；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**代码 infilling / 自然语言处理** → serves **harness / data / pretrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1781. Freda Shi（待跟踪（只建档）· InCoder #1111 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Freda Shi（`语言=中文(判据=华人姓氏 Shi + 美国 TTI-Chicago 机构；未发信)`） |
+| 机构 | 论文时 Toyota Technological Institute at Chicago（TTI-Chicago）〔PDF 首页〕；现况未核 |
+| 代表论文 | InCoder: A Generative Model for Code Infilling and Synthesis（**#1111** 六作；arXiv:2204.05999v3 / ICLR 2023） |
+| 邮箱 | 未找到 A 级明文现行邮箱（PDF 仅通讯一作邮箱；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**代码填空 / 语义解析** → serves **harness / data**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1782. Ruiqi Zhong（待跟踪（只建档）· InCoder #1111 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ruiqi Zhong（`语言=中文(判据=拼音姓名族属 + 美国 UC Berkeley 机构；未发信)`） |
+| 机构 | 论文时 University of California, Berkeley〔PDF 首页〕；现况未核 |
+| 代表论文 | InCoder: A Generative Model for Code Infilling and Synthesis（**#1111** 七作；arXiv:2204.05999v3 / ICLR 2023） |
+| 邮箱 | 未找到 A 级明文现行邮箱（PDF 仅通讯一作邮箱；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**代码生成与评估 / 诊断** → serves **harness / data**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1783. Ross Taylor（待跟踪（只建档）· Galactica #1112 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ross Taylor（`语言=英文(判据=英文姓名族属 + Meta AI 机构；未发信)`） |
+| 机构 | 论文时 Meta AI〔PDF 首页〕；现况未核 |
+| 代表论文 | Galactica: A Large Language Model for Science（**#1112** 一作；arXiv:2211.09085v1） |
+| 邮箱 | PDF 未见邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**科学语料策展 / 专用 token / 科学 LLM** → serves **data / pretrain / harness**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1784. Marcin Kardas（待跟踪（只建档）· Galactica #1112 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Marcin Kardas（`语言=英文(判据=波兰语姓名族属 + 美国 Meta 机构；非列明欧洲母语 ⇒ 英文兜底；未发信)`） |
+| 机构 | 论文时 Meta AI〔PDF 首页〕；现况未核 |
+| 代表论文 | Galactica: A Large Language Model for Science（**#1112** 二作；arXiv:2211.09085v1） |
+| 邮箱 | PDF 未见邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**科学语料 / 语言模型训练** → serves **data / pretrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1785. Guillem Cucurull（待跟踪（只建档）· Galactica #1112 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Guillem Cucurull（`语言=西班牙语称谓问候+英文正文(判据=西语姓名族属 + Meta AI 机构；未发信)`） |
+| 机构 | 论文时 Meta AI〔PDF 首页〕；现况未核 |
+| 代表论文 | Galactica: A Large Language Model for Science（**#1112** 三作；arXiv:2211.09085v1） |
+| 邮箱 | PDF 未见邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**科学多模态 token / 科学语料** → serves **data / vision / pretrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1786. Thomas Scialom（待跟踪（只建档）· Galactica #1112 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Thomas Scialom（`语言=法文称谓问候+英文正文(判据=法文姓名族属 + Meta AI 机构；未发信)`） |
+| 机构 | 论文时 Meta AI〔PDF 首页〕；现况未核 |
+| 代表论文 | Galactica: A Large Language Model for Science（**#1112** 四作；arXiv:2211.09085v1） |
+| 邮箱 | PDF 未见邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**领域语料 / LLM 训练与评估** → serves **data / pretrain / posttrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1787. Anthony Hartshorn（待跟踪（只建档）· Galactica #1112 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Anthony Hartshorn（`语言=英文(判据=英文姓名族属 + Meta AI 机构；未发信)`） |
+| 机构 | 论文时 Meta AI〔PDF 首页〕；现况未核 |
+| 代表论文 | Galactica: A Large Language Model for Science（**#1112** 五作；arXiv:2211.09085v1） |
+| 邮箱 | PDF 未见邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**科学语料工程 / 训练基础设施** → serves **data / pretrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1788. Elvis Saravia（待跟踪（只建档）· Galactica #1112 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Elvis Saravia（`语言=西班牙语称谓问候+英文正文(判据=西语姓名族属 + Meta AI 机构；未发信)`） |
+| 机构 | 论文时 Meta AI〔PDF 首页〕；现况未核 |
+| 代表论文 | Galactica: A Large Language Model for Science（**#1112** 六作；arXiv:2211.09085v1） |
+| 邮箱 | PDF 未见邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**科学知识评测 / 语料** → serves **data / harness**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1789. Andrew Poulton（待跟踪（只建档）· Galactica #1112 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Andrew Poulton（`语言=英文(判据=英文姓名族属 + Meta AI 机构；未发信)`） |
+| 机构 | 论文时 Meta AI〔PDF 首页〕；现况未核 |
+| 代表论文 | Galactica: A Large Language Model for Science（**#1112** 七作；arXiv:2211.09085v1） |
+| 邮箱 | PDF 未见邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**科学语料 / 训练系统** → serves **data / pretrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1790. Viktor Kerkez（待跟踪（只建档）· Galactica #1112 八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Viktor Kerkez（`语言=英文(判据=斯拉夫语系姓名族属 + Meta AI 机构；非列明欧洲母语 ⇒ 英文兜底；未发信)`） |
+| 机构 | 论文时 Meta AI〔PDF 首页〕；现况未核 |
+| 代表论文 | Galactica: A Large Language Model for Science（**#1112** 八作；arXiv:2211.09085v1） |
+| 邮箱 | PDF 未见邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**科学语料工程** → serves **data / pretrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1791. Robert Stojnic（待跟踪（只建档）· Galactica #1112 末位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Robert Stojnic（`语言=英文(判据=斯拉夫语系姓名族属 + Meta AI 机构；非列明欧洲母语 ⇒ 英文兜底；未发信)`） |
+| 机构 | 论文时 Meta AI〔PDF 首页〕；现况未核 |
+| 代表论文 | Galactica: A Large Language Model for Science（**#1112** 末位；arXiv:2211.09085v1） |
+| 邮箱 | PDF 未见邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**科学语料 / 知识组织** → serves **data / pretrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
