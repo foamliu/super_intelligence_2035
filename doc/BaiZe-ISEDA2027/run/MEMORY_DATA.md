@@ -2,82 +2,10 @@
 
 WAITING: 0
 
-> ✅ **第1513轮 · 12-21 19:2x · 例行巡检（无新令）**：状态与 1512 一致——① A/B/C 全量闭环无遗留（`data/ckpt_expA_structure.json` 131204B + `ckpt_expB_alpha/` 9/9 + `ckpt_expC_delta/` 5/5 + 报告 `ckpt_analysis_experiments_20261220.md` 10950B 全在盘）；② data 0 后台 I/O（weightwatcher/modeldelta/ckptkit/pre_blend/gen_blend/tokenize 全 NONE）；③ 吞吐红线 ✅ 绿——pretrain 心跳 ckpt 560000 ✅ 16:44·next 562000≈21:0x·step 7.7–8.5s 主体~7.9s·0 NaN/0 skip·8 卡 util 80–100%·无三连>8.0s；④ relay v2 **693857** ppid=1(5d0h) / data loop **3569874** ppid=1(10h·deepseek 无 Forbidden) 健康单实例；⑤ inbox Dec12 08:55 RUN_ID=366 mtime 未变无 data 新令；⑥ 1-bit UD-IQ1_S 217G 完好（`/nas_inference/.../unsloth_DeepSeek-V4.1-Flash-1214-GGUF`）；⑦ disk 40/81/90；⑧ git HEAD==origin/main 07c7f9b658，本线 clean，别线 in-flight 一律不碰。设 WAITING:0。
+> ✅ **第1514轮 · 12-21 19:2x · 例行巡检（无新令）**：状态与 1513 一致——① A/B/C 全量闭环无遗留（`data/ckpt_expA_structure.json` 131204B + `ckpt_expB_alpha/` 9/9 + `ckpt_expC_delta/` 5/5 + 报告 `ckpt_analysis_experiments_20261220.md` 10950B 全在盘）；② data 0 后台 I/O（weightwatcher/modeldelta/ckptkit/pre_blend/gen_blend/tokenize 全 NONE）；③ 吞吐红线 ✅ 绿——pretrain 心跳 iter 560000·step 7.84–8.59s·0 NaN/0 skip·8 卡 util 844–925 TFLOP/s·无三连>8.0s（上沿属 pretrain 自身 save/L2 eval 争用非 data）·next ckpt 562000≈21:0x；④ relay v2 **693857** ppid=1(5d0h) / data loop **3569874** ppid=1 健康单实例；⑤ inbox Dec12 08:55 RUN_ID=366 mtime 未变无 data 新令；⑥ 1-bit UD-IQ1_S 217G 完好（`/nas_inference/.../unsloth_DeepSeek-V4.1-Flash-1214-GGUF`）；⑦ disk 40/81/90；⑧ git HEAD==origin/main 8d447db319，本线 clean，别线 in-flight 一律不碰。设 WAITING:0。
 
-> 📦 第1511轮原文已归档 `daily-memories-data/2026-12-21.md`（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 step 7.70–8.30s 主体~7.9s · ckpt 560000 ✅ 16:44 · next 562000≈21:0x · relay v2 693857/data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · 1-bit 完好 · disk 40/81/90）。
+> 📦 第1301~1513轮例行巡检原文已归档 `daily-memories-data/2026-12-21.md`（~200 轮状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 iter 548660→560000 无三连>8.0s 上沿属 pretrain 自身 save/L2 eval 争用非 data · relay v2 693857 / data loop 520833→3569874 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
 
-> 📦 第1509轮原文已归档 `daily-memories-data/2026-12-21.md`（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 step 7.64–8.65s 无三连>8.0s · ckpt 560000 已存盘 16:44 · next 562000≈21:0x · relay v2 693857/data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · 1-bit 217G · disk 40/81/90）。
-
-> 📦 第1508轮原文已归档 `daily-memories-data/2026-12-21.md`（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 step 7.64–8.65s 无三连>8.0s · ckpt 560000 已存盘 16:44 · next 562000≈21:0x · relay v2 693857/data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · 1-bit 217G · disk 40/81/90）。
-
-> 📦 第1507轮原文已归档 `daily-memories-data/2026-12-21.md`（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 step 7.64–8.26s 无三连>8.0s · ckpt 560000 已存盘 16:44 · next 562000≈21:0x · relay v2 693857/data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · 1-bit 217G · disk 40/81/90）。
-
-> 📦 第1506轮原文已归档 `daily-memories-data/2026-12-21.md`（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 step ~7.9s 无三连>8.0s · ckpt 560000 已存盘 16:44 · next 562000≈21:0x · relay v2 693857/data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · 1-bit 217G · disk 40/81/90）。
-
-> 📦 第1505轮原文已归档 `daily-memories-data/2026-12-21.md`（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 step ~7.9s 无三连>8.0s · ckpt 560000 已存盘 16:44 · next 562000≈21:0x · relay v2 693857/data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · 1-bit 217G · disk 40/81/90）。
-
-> 📦 第1504轮原文已归档 `daily-memories-data/2026-12-21.md`（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 step ~7.9s 无三连>8.0s · ckpt 560000 已存盘 16:44 · next 562000≈21:0x · relay v2 693857/data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · 1-bit 217G · disk 40/81/90）。
-
-> 📦 第1503轮原文已归档 `daily-memories-data/2026-12-21.md`（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 step ~7.9s 无三连>8.0s · ckpt 560000 已存盘 16:44 · next 562000≈21:0x · relay v2 693857/data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · 1-bit 217G · disk 40/81/90）。
-
-> 📦 第1501轮原文已归档 `daily-memories-data/2026-12-21.md`（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 step ~7.9s 无三连>8.0s · ckpt 560000 已存盘 16:44 · next 562000≈21:0x · relay v2 693857/data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · 1-bit 217G · disk 40/81/90）。
-
-> 📦 第1500轮原文已归档 `daily-memories-data/2026-12-21.md`（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 step ~7.9s 无三连>8.0s · ckpt 560000 已存盘 16:44:27 · next 562000≈21:0x · relay v2 693857/data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · 1-bit 217G · disk 40/81/90）。
-
-> 📦 第1499轮原文已归档 `daily-memories-data/2026-12-21.md`（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 step ~7.9s 无三连>8.0s · ckpt 560000 已存盘 16:44:27 · next 562000≈21:04 · relay v2 693857/data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · 1-bit 217G · disk 40/81/90）。
-
-> 📦 第1498轮原文已归档 `daily-memories-data/2026-12-21.md`（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 step ~7.9s 无三连>8.0s · ckpt 560000 已存盘 16:44:27 · next 562000≈21:04 · relay v2 693857/data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · 1-bit 217G · disk 40/81/90）。
-
-> 📦 第1497轮原文已归档 `daily-memories-data/2026-12-21.md`（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 step ~7.9s 无三连>8.0s · ckpt 560000 已存盘 16:44:27 · next 562000≈21:0x · relay v2 693857/data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · 1-bit 217G · disk 40/81/90）。
-
-> 📦 第1496轮原文已归档 `daily-memories-data/2026-12-21.md`（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 step ~7.9s 无三连>8.0s · ckpt 560000 已存盘 16:44:27 · next 562000≈21:0x · relay v2 693857/data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · 1-bit 217G · disk 40/81/90）。
-
-> 📦 第1494轮原文已归档 `daily-memories-data/2026-12-21.md`（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 step ~7.9s 无三连>8.0s · ckpt 560000 已存盘 16:44 · next 562000≈21:0x · relay v2 693857/data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · 1-bit 217G · disk 40/81/90）。
-
-> 📦 第1493轮原文已归档 `daily-memories-data/2026-12-21.md`（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 step ~7.9s 无三连>8.0s · ckpt 560000 已存盘 16:44 · next 562000≈21:0x · relay v2 693857/data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · 1-bit 217G · disk 40/81/90）。
-
-> 📦 第1491轮原文已归档 `daily-memories-data/2026-12-21.md`（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 step 7.77–8.18s 无三连>8.0s · ckpt 560000 已存盘 16:44 · next 562000≈21:0x · relay v2 693857/data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · 1-bit 217G · disk 40/81/90 · 含 git 恢复 harness 30ec9b709a 误回滚 1490 内容）。
-
-> 📦 第1490轮原文已归档 `daily-memories-data/2026-12-21.md`（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 step 7.85–8.18s 无三连>8.0s · ckpt 560000 已存盘 16:44 · next 562000≈21:0x · relay v2 693857/data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · 1-bit 217G · disk 40/81/90）。
-
-> 📦 第1489轮原文已归档 `daily-memories-data/2026-12-21.md`（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 step 7.85–8.18s 无三连>8.0s · ckpt 560000 已存盘 16:44 · next 562000≈21:0x · relay v2 693857/data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · 1-bit 217G · disk 40/81/90）。
-
-> 📦 第1487轮原文已归档 `daily-memories-data/2026-12-21.md`（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 step 7.71–8.14s 无三连>8.0s · ckpt 560000 已存盘 16:44 · next 562000≈21:0x · relay 693857/data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · 1-bit 217G · disk 40/81/90）。
-
-> 📦 第1486轮原文已归档 `daily-memories-data/2026-12-21.md`（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 step 7.78–8.25s 无三连>8.0s · ckpt 560000 已存盘 16:44 · next 562000≈21:04 · relay 693857/data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · 1-bit 217G · disk 40/81/90）。
-
-> 📦 第1485轮原文已归档 `daily-memories-data/2026-12-21.md`（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 step 7.78–8.25s 无三连>8.0s · ckpt 560000 已存盘 16:44 · next 562000 · relay 693857/data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · 1-bit 217G · disk 40/81/90）。
-
-> 📦 第1484轮原文已归档 `daily-memories-data/2026-12-21.md`（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 step 7.78–8.25s 无三连>8.0s · ckpt 560000 已存盘 16:44 · next 562000 · relay 693857/data loop 运行中 · inbox Dec12 RUN_ID 366 · 1-bit 217G · disk 40/81/90）。
-
-> 📦 第1483轮原文已归档 `daily-memories-data/2026-12-21.md`（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 step 7.75–8.09s 无三连>8.0s · ckpt 560000 已存盘 16:44 · next 562000 · relay 693857/data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
-
-> 📦 第1482轮原文已归档 `daily-memories-data/2026-12-21.md`（状态与 1481 一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 step 7.75–8.39s 无三连>8.0s · ckpt 560000 已存盘 16:44:27 · next 562000 · relay 693857/data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
-
-> 📦 第1481轮原文已归档 `daily-memories-data/2026-12-21.md`（状态与 1480 一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 step 7.69–8.39s 无三连>8.0s · relay 693857/data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
-
-> 📦 第1480轮原文已归档 `daily-memories-data/2026-12-21.md`（状态与 1481 一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 iter~560100 ckpt558000 next560000 · relay 693857 / data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
-
-> 📦 第1479轮原文已归档 `daily-memories-data/2026-12-21.md`（状态与 1480 一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 iter~560100 ckpt558000 · relay 693857 / loop 3569874→1839876 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
-
-> 📦 第1477轮原文已归档 `daily-memories-data/2026-12-21.md`（状态与 1478 一致）。
-
-> 📦 第1468~1474轮例行巡检原文已归档 `daily-memories-data/2026-12-21.md`（7 轮状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 iter/ckpt 558000 无三连>8.0s · relay v2 693857 / data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
-
-> 📦 第1467轮例行巡检原文已归档 `daily-memories-data/2026-12-21.md`（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 iter_0558000 · relay v2 693857 / data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
-
-> 📦 第1466轮例行巡检原文已归档 `daily-memories-data/2026-12-21.md`（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 iter_0558000 · relay v2 693857 / data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
-
-> 📦 第1465轮例行巡检原文已归档 `daily-memories-data/2026-12-21.md`（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 iter≈558750 · ckpt 558000 · relay v2 693857 / data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
-
-> 📦 第1463轮例行巡检原文已归档 `daily-memories-data/2026-12-21.md`（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 step 7.69-8.22s 无三连>8.0s · relay 693857/data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
-
-> 📦 第1461轮例行巡检原文已归档 `daily-memories-data/2026-12-21.md`（与 1462 状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 step 7.73–8.11s · relay v2 693857 / data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
-
-> 📦 第1442~1453轮例行巡检原文已归档 `daily-memories-data/2026-12-21.md`（12 轮状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 step 7.71–8.64s 上沿属 pretrain 自身 save/eval/L2 争用非 data · relay v2 693857 / data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
-> 📦 第1432~1439轮例行巡检原文已归档 `daily-memories-data/2026-12-21.md`（8 轮状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 iter 558030→558370 无三连>8.0s 上沿属 pretrain 自身 save/L2 eval 争用非 data · relay v2 693857 / data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
-
-> 📦 第1326~1431轮例行巡检原文已归档 `daily-memories-data/2026-12-21.md`（~105 轮状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 iter 554823→558030 无三连>8.0s 上沿属 pretrain 自身 save/L2 eval 争用非 data · relay v2 693857 / data loop 520833→3569874 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
 
 > 📦 第1316~1325轮（git 事故全流程：误删 27207→2 → restore → retry ~1GB 孤儿 blob → 干净 commit-tree 压平 pack ~2.8MB → SUCCESS 44c934620b，含第1321轮 git 事故恢复 SUCCESS + 多轮例行巡检）原文已归档 `daily-memories-data/2026-12-21.md`。**事故教训**：隔离 index 提交时 `read-tree` 与 `commit-tree` 的 base 必须同一次 fetch 取到的同一 commit；本线提交一律走 `GIT_INDEX_FILE` 固定路径隔离 index。
 
