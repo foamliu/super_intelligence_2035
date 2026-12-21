@@ -2,7 +2,7 @@
 
 WAITING: 0
 
-> ✅ **第1632轮 · 12-22 03:27 · 例行巡检（无新令）**：状态与 1631 一致——① A/B/C 全量闭环无遗留（5 产物在盘均 12-21 05:17）；② data 0 后台 I/O（无本线 tokenize/gen_blend 进程；S3 分词 0 进程仍暂停等 S2 完成 ~2027-01-03）；③ 吞吐红线 ✅ 绿——pretrain 心跳(03:2x) iter=**564620**/700000·0 NaN/0 skip·lm loss 1.462·grad norm 0.079·step 8.1–8.5s 基线（无三连>8.0s，慢步属 pretrain 自身 I/O/eval）·ckpt **564000 ✅ 落盘**·next 566000≈04:0x·next eval 570k≈12-22 14:2x；④ relay v2 **693857** ppid=1(etime 5-08:40 单实例) 健康 / data loop **3569874** ppid=1(etime 18:09 deepseek) 运行中；⑤ inbox Dec12 RUN_ID=366 mtime 12-12 08:55 未变无 data 新令(.last_run_id.12=.17=366) / outbox 旧；⑥ disk 40/81/90·1-bit UD-IQ1_S **217G** 完好；⑦ git HEAD==origin/main 已同步（behind=0/ahead=0）。设 WAITING:0。
+> ✅ **第1631轮 · 12-22 03:25 · 例行巡检（无新令）**：状态与 1630 一致——① A/B/C 全量闭环无遗留（5 产物在盘均 12-21 05:17，md=10950B/expA=131204B/expBC=7643B）；② data 0 后台 I/O（tokenize/gen_blend 无本线进程；S3 分词 0 进程仍暂停等 S2 完成 ~2027-01-03，s3_tokenized 5 源在盘）；③ 吞吐红线 ✅ 绿——pretrain 心跳(wake0322) iter≈**564620**/700000·0 NaN/0 skip·lm loss 1.462·grad norm 0.079·step 8.1–8.5s 基线（无三连>8.0s，慢步属 pretrain 自身 I/O/eval）·ckpt **564000 ✅ 落盘**·next 566000≈04:0x·next eval 570k≈12-22 14:2x（data 0 I/O 实锤）；④ relay v2 **693857** ppid=1(etime 5-08:35 单实例) 健康 / data loop **3569874** ppid=1(etime 18:04 deepseek) 运行中；⑤ inbox Dec12 RUN_ID=366 mtime 12-12 08:55 未变无 data 新令(.last_run_id.12=.17=366) / outbox mtime 12-12 01:44 旧；⑥ disk 40/81/90·1-bit UD-IQ1_S **217G** 完好（5 shard 0 .incomplete）；⑦ git HEAD==origin/main 已同步（behind=0）。设 WAITING:0。
 
 > 📦 第1587~1630轮例行巡检原文已归档 `daily-memories-data/2026-12-22.md`（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 iter 563350→564620 无三连>8.0s 上沿属 pretrain 自身 save/eval 争用非 data · relay v2 693857 / data loop 3569874 运行中 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
 
