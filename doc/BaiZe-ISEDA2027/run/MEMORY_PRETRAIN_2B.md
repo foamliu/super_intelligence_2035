@@ -6,7 +6,7 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（08:33·12-21·例行巡检·无新令）**：训练健康——**iter=556250**（worker 权威@08:29:38，7.78s/step）·lm loss **1.508**·grad norm 0.260·loss scale 1.0·**0 NaN / 0 skip**·lr 1e-3·Step Time 7.71–8.00s / GPU util 906–940 TFLOP/s·两机 16 卡全活：.12 8卡 95–100% / ~75GB、.29 worker node_rank1 8卡 100% / ~75GB·torchrun master=.12 node_rank0 ✅·进程全活 ppid=1：relay v2 **693857** / data loop **520833**(deepseek) / L1 autoq **1288663** / L2 autoq **2611414**·ckpt **556000** ✅（latest；next **558000≈12:20**）·inbox mtime 12-12 08:55 未变·RUN_ID 366 已闭环·**无新令**·next eval **560k≈16:40**。观察不干预。
+> 📋 **心跳（08:40·12-21·例行巡检·无新令）**：训练健康——**iter≈556330**（worker 权威 556250@08:29:38，~7.8s/step 外推；master log mtime 08:40:02 新鲜）·lm loss **1.508**·grad norm 0.260·loss scale 1.0·**0 NaN / 0 skip**（log 里 "NaN/nan" 匹配全为 `check_for_nan_in_grad/loss` 配置项，非真实 NaN）·lr 1e-3·Step Time 7.71–8.00s / GPU util 906–940 TFLOP/s·两机 16 卡全活：.12 8卡 94–100% / ~75GB、.29 worker node_rank1 8卡 100% / ~75GB·torchrun master=.12 node_rank0 ✅（PID 2003902，etime 14d）·进程全活 ppid=1：relay v2 **693857**(etime 4d13h) / data loop **520833**(deepseek) / L1 autoq **1288663** / L2 autoq **2611414**·ckpt **556000** ✅（latest；next **558000≈12:20**）·inbox mtime 12-12 08:55 未变·RUN_ID 366 已闭环·**无新令**·next eval **560k≈16:40**。观察不干预。
 
 > 📦 12-21 07:52~08:26 例行巡检心跳已归档 → daily-memories/2026-12-21.md（均无新令·训练 555950→556250 健康·0NaN·relay/data loop/L1+L2 autoq 均 ppid=1）
 
