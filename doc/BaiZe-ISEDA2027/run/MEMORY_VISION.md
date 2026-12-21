@@ -1,13 +1,10 @@
   WAITING: 0
 
-  > 🚀 opencode session 2026-12-21 13:0x · **心跳·全部交付 ✅·无新令·系统稳定**：
-  > 12-20 用户令（4 新评测集调研）✅（TB4.1 66题需适配 / TB-Science 70题需适配 / OSWorld 108题 BLOCKED(无KVM) / DeepSWE 113题需适配）· 12-19 用户令（L2 61.2% · SWE-bench 78.0% · 吞吐 15.0-15.6）✅ · server PID 758259 port 8188 health=200（etime 1d02h）· MCP :8092 alive(406) · GPU6+7 idle(44GB each 0% util) · GPU4-5=posttrain SFT 100%（不碰）· GPU0-3=root sglang(0% util idle，不碰) · load~178 · RAM 671GB avail · ops inbox 无新 RUN · loop PID 2121613 运行中(2d19h) · TASK/MEMORY 在 git ✅（已 fetch+checkout origin/main） · 全部旧活跃令仍 ✅。
+  > 🚀 opencode session 2026-12-21 10:3x · **心跳·全部交付 ✅·无新令·系统稳定**：
+  > 12-20 用户令（4 新评测集调研）✅（TB4.1 66题需适配 / TB-Science 70题需适配 / OSWorld 108题 BLOCKED(无KVM) / DeepSWE 113题需适配）· 12-19 用户令（L2 61.2% · SWE-bench 78.0% · 吞吐 15.0-15.6）✅ · server PID 758259 port 8188 health=200（etime ~26h）· MCP :8092 alive(406) · GPU6+7 idle(44GB each 0% util) · GPU4-5=posttrain SFT 100%（不碰）· GPU0-3=root sglang(0% util idle，不碰) · load~173 · RAM 671GB avail · ops inbox 无新 RUN · loop PID 2121613 运行中(2d19h) · TASK/MEMORY 在 git ✅（已 fetch+checkout origin/main） · 全部旧活跃令仍 ✅。
   > **WAITING: 0**。
 
-  > 📦 12-21 00:03–12:1x 的逐次心跳已归档至 `daily-memories-vision/2026-12-21.md`。MEMORY 仅保留最新心跳 + 关键交付节点。
-
-  > 🚀 opencode session 2026-12-21 11:0x · **心跳·全部交付 ✅·无新令·系统稳定**：
-  > 12-20 用户令（4 新评测集调研）✅（TB4.1 66题需适配 / TB-Science 70题需适配 / OSWorld 108题 BLOCKED(无KVM) / DeepSWE 113题需适配）· 12-19 用户令（L2 61.2% · SWE-bench 78.0% · 吞吐 15.0-15.6）✅ · server PID 758259 port 8188 health=200（etime 1d01h）· MCP :8092 alive(406) · GPU6+7 idle(44GB each 0% util) · GPU4-5=posttrain SFT 85-100%（不碰）· GPU0-3=root sglang(0% util idle，不碰) · load~176 · RAM 670GB avail · ops inbox 无新 RUN（RUN 366=posttrain 已 SKIP） · loop PID 2121613 运行中(2d18h) · TASK/MEMORY 在 git ✅（已 fetch+checkout origin/main） · 全部旧活跃令仍 ✅。
+  > 📦 12-21 00:03–10:2x 的逐次心跳已归档至 `daily-memories-vision/2026-12-21.md`。MEMORY 仅保留最新心跳 + 关键交付节点。
   > **WAITING: 0**。
 
   > 📦 12-21 00:03–10:3x 的逐次心跳已归档至 `daily-memories-vision/2026-12-21.md`。MEMORY 仅保留最新心跳 + 关键交付节点。
