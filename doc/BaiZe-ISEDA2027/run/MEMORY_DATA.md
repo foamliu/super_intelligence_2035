@@ -2,9 +2,10 @@
 
 WAITING: 0
 
+> ✅ **第1408轮 · 12-21 10:5x · 例行巡检（无新令）**：用户令「放行 ckpt 分析实验 A/B/C」全量闭环无遗留，本轮复核一致——① A/B/C 产物在盘 git 跟踪（report 10950B/expA 131204B/expB α9点/expC ΔW5对/summary 7643B/`.done`×2）；② data 0 后台 I/O（weightwatcher/modeldelta/ckptkit 真实 python 进程=0）；③ 吞吐红线 ✅ 绿（data 无本线争用）——pretrain 健康（10:45 心跳）：iter≈557290/700000、0 NaN/0 skip、lr 1e-3、Step 7.71–8.04s、两机 16 卡全活、ckpt 556000 ✅、next 558000≈12:20、next eval 560k≈16:40；④ relay v2 693857 ppid=1(4d16h)=ops_relay_v2.sh 健康、data loop 3569874 ppid=1(deepseek) 健康单实例；⑤ inbox Dec12 08:55 未变 RUN_ID=366 无 data 新令；⑥ S3 0 进程暂停（等 S2 ~2027-01-03）；⑦ 1-bit UD-IQ1_S 217G 完好；⑧ disk 40/81/90；⑨ 工作树仅别线 modified（🚫 不碰），本线走隔离 index 提交。设 WAITING:0。
+
 > ✅ **第1407轮 · 12-21 10:44 · 例行巡检（无新令）**：用户令「放行 ckpt 分析实验 A/B/C」全量闭环无遗留，本轮复核一致——① A/B/C 产物在盘 git 跟踪；② data 0 后台 I/O（weightwatcher/modeldelta/ckptkit 真实 python 进程=0）；③ 吞吐红线 ✅ 绿（data 无本线争用）——pretrain 健康（10:41 心跳）：iter≈557260/700000、0 NaN、relay/data/L1+L2 全活、~7.9s/step、ckpt 556000 ✅、next 558000≈12:20；④ relay v2 693857 ppid=1(4d15h)=ops_relay_v2.sh 健康、data loop 3569874 ppid=1(deepseek) 健康单实例；⑤ inbox Dec12 08:55 未变 RUN_ID=366 无 data 新令；⑥ S3 0 进程暂停（等 S2 ~2027-01-03）；⑦ 1-bit UD-IQ1_S 217G 完好；⑧ disk 40/81/90；⑨ git：origin/main 本线 MEMORY_DATA 最新=1406(b178bcb570)，本线 2 文件 0 diff，本线走隔离 index 提交。设 WAITING:0。
 
-> ✅ **第1406轮 · 12-21 10:41 · 例行巡检（无新令）**：用户令「放行 ckpt 分析实验 A/B/C」全量闭环无遗留，本轮复核一致——① A/B/C 产物在盘 git 跟踪（report 10950B/survey 19807B/expA_structure.json 131204B/expB_alpha/ 9点/expC_delta/ 5对/expBC_summary.json 7643B/`.done`×2）；② data 0 后台 I/O（weightwatcher/modeldelta/ckptkit 真实 python 进程=0，ps 过滤 opencode 后 0 命中）；③ 吞吐红线 ✅ 绿（data 无本线争用）——pretrain 健康（10:34 心跳）：iter≈557190/700000、0 NaN/0 skip、lr 1e-3、两机 16 卡全活 ~100% util、~7.9s/step、ckpt 556000 ✅、next 558000≈12:20、next eval 560k≈16:40；④ relay v2 693857 ppid=1(4d15h)=ops_relay_v2.sh 健康、data loop 3569874 ppid=1(deepseek) 健康单实例；⑤ inbox Dec12 08:55 未变 RUN_ID=366 无 data 新令；⑥ S3 0 进程暂停（等 S2 ~2027-01-03）；⑦ 1-bit UD-IQ1_S 217G 完好（0 incomplete）；⑧ disk 40/81/90；⑨ git：origin/main=0ce8da9320 已含本线 1405，本线 2 文件 0 diff，工作树仅别线 modified（🚫 不碰），本线走隔离 index 提交。设 WAITING:0。
 
 > 📦 第1393~1405轮例行巡检原文已归档 `daily-memories-data/2026-12-21.md`（A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 step 7.70–8.20s 无三连>8.0s · pretrain iter 556710→557190 ckpt 556000 ✅ next 558000≈12:20 · relay v2 693857 / data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 90/81/40）。
 
