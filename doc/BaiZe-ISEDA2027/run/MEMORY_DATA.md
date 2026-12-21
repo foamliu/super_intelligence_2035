@@ -2,7 +2,7 @@
 
 WAITING: 0
 
-> ✅ **第1666轮 · 12-22 05:51 · 例行巡检（无新令）**：状态与 1665 一致——① A/B/C 全量闭环无遗留（5 交付文件全在盘）；② data 0 后台 I/O（S3 分词/下载 0 进程，仅 pretrain_launcher 命令行含 tokenizer/pre-blend 字样误匹配，属 pretrain 训练非 data；暂停等 S2 ~2027-01-03）；③ 吞吐绿 pretrain 心跳(05:3x) iter=**565560+**/700000·lm loss 1.474·0 NaN/0 skip·ckpt **564000 ✅ 落盘**·next **566000**≈06:2x·next eval 570k≈14:2x（L1/L2 560k 全评完 L1 60.75%·L2 Avg 22.5%）；④ relay v2 **693857** ppid=1 健康 / data loop **3569874** ppid=1(deepseek) 运行中；⑤ inbox Dec12 mtime 12-12 08:55 未变无 data 新令(RUN_ID 366 属 posttrain 只读探测)；⑥ disk 40/81/90·1-bit UD-IQ1_S **217G** 5 gguf 0 `.incomplete` 完好；⑦ git HEAD==origin/main 0/0 本线文件无脏（他线在途 MEMORY_POSTTRAIN 等不碰）。设 WAITING:0。
+> ✅ **第1667轮 · 12-22 05:55 · 例行巡检（无新令）**：状态与 1666 一致——① A/B/C 全量闭环无遗留（5 交付文件全在盘：ckpt_analysis_experiments 10950B / survey 19807B / expA_structure 131204B / expBC_summary 7643B / cpu_finetune_survey 31072B）；② data 0 后台 I/O（S3 分词/下载 0 进程，仅 pretrain_launcher 命令行含 tokenizer/pre-blend 字样误匹配，属 pretrain 训练非 data；暂停等 S2 ~2027-01-03）；③ 吞吐绿最新 ckpt **564000 ✅ 落盘**·next **566000**≈06:2x·next eval 570k≈14:2x（L1/L2 560k 全评完 L1 60.75%·L2 Avg 22.5%）；④ relay v2 **693857** ppid=1 etime 5d11h 健康 / data loop **3569874** ppid=1(deepseek) 运行中；⑤ inbox Dec12 mtime 12-12 08:55 未变无 data 新令(RUN_ID 366 属 posttrain 只读探测)；⑥ disk 40/81/90·1-bit UD-IQ1_S **217G** 5 gguf 0 `.incomplete` 完好；⑦ git HEAD==origin/main 本线文件无脏（他线在途 MEMORY_POSTTRAIN 等不碰）。设 WAITING:0。
 
 > 📦 第1637~1665轮例行巡检原文已归档 `daily-memories-data/2026-12-22.md`（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 iter 564760→565560 · 0NaN/0skip · ckpt 564000 ✅ · L1/L2 560k 全评完 L1 60.75%/L2 Avg 22.5% · relay v2 693857 / data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
 
