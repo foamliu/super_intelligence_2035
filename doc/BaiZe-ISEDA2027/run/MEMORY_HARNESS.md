@@ -95,9 +95,9 @@ ETA: (实测 2026-12-18 10:27 刷新(T59) · 主窗口 T2=09:52→now + 短窗 T
   中途改会让 6 臂前后不一致（自造口径漂移），代价 > 收益。官方 eval 默认同为 1800s。
   执行动作：报告中把 wall>=1790 的题单列一列（标 timeout-budget），从能力结论中剥离（铁律2 infra≠能力）。下一轮是否改 2400s 由用户令决定。 -->
 ```
-   PHASE:        Phase 10 · 五组并发评测 ✅ 收口 + 🔴 新令 qiming 语言消融(flash zh vs en)已起跑：4/5 组 SWE-bench + TB 全收口出报告(deepseek 1213 61.4/63.6/62.8/62.4/60.4/80.4% · kimi/glm/flash 全完成 · qwen arm5 481/500 串行 · TB 6×89 + enableBash 重跑)；🔴 flash --lang en 60 题重跑(PID 3108701)16:24 起跑；🔴 RSI 硬阻塞 BLOCKED(H200≥130GiB)
-        当前动作:    12-21 17:10 巡检复核(排障后)：flash --lang en 已因 429 quota 耗尽暂挂，resume waiter /tmp/resume_qiming_lang_en_1221.sh 存活(PID 1650178 ppid=1，sleep 至 18:07 后 exec launch 续跑 60 题)。✅ 已核 predictions_qiming_langablation_flash_en_1221/ 0 文件(3 个 429 污染 django-11149/11734/11815 已删干净)、ids 60 题齐、launch 脚本 --lang en + model=deepseek-v4-flash + GW_PROXY_PORT=9145 隔离正确。qwen arm5 resume3 存活(PID 3954096)483/500(剩 17 题 django 尾段)。relay 4104252 健康。0 runaway。ERROR=0。
-       下一步:   ① 18:07 resume waiter 自动 relaunch flash en 60 题 → 收口(~10-12h)→ eval → McNemar → 报告 report_qiming_lang_ablation_zh.html。② 等 qwen arm5 收口(剩 17 题)→ eval ~6h → 报告。③ 夜间错峰重跑 arm0 quota 题。④ 推心跳(只 add 本线，worktree 隔离 push)。⑤ RSI 等 H200 裁定。
+   PHASE:        Phase 10 · 五组并发评测 ✅ 收口 + 🔴 新令 qiming 语言消融(flash zh vs en)已起跑：4/5 组 SWE-bench + TB 全收口出报告(deepseek 1213 61.4/63.6/62.8/62.4/60.4/80.4% · kimi/glm/flash 全完成 · qwen arm5 484/500 串行 · TB 6×89 + enableBash 重跑)；🔴 flash --lang en 60 题挂 resume waiter(18:07 relaunch)；🔴 RSI 硬阻塞 BLOCKED(H200≥130GiB)
+        当前动作:    12-21 17:15 巡检复核：flash --lang en resume waiter 存活(PID 1650178 ppid=1，17:02 起，sleep 至 18:07 后 exec launch 续跑 60 题)。✅ 已核 launch 脚本 --lang en + model=deepseek-v4-flash + GW_PROXY_PORT=9145 + QIMING_WORKDIRS/HOME_ROOT/USAGE_LOG 全隔离正确；manifest 50 主样本(25 empty+25 eval_error)+10 负对照+3 排除 infra 齐。qwen arm5(PID 3954096)484/500(剩 17 题 django 尾段，17:12 仍活跃产出 django-11095)。relay 4104252 健康。0 runaway(高 RSS ~23G 均 pretrain py310 别线)。ERROR=0。
+        下一步:   ① 18:07 resume waiter 自动 relaunch flash en 60 题 → 收口(~10-12h)→ eval → McNemar → 报告 report_qiming_lang_ablation_zh.html。② 等 qwen arm5 收口(剩 17 题)→ eval ~6h → 报告。③ 夜间错峰重跑 arm0 quota 题(psf__requests-6028)。④ 推心跳(只 add 本线，worktree 隔离 push)。⑤ RSI 等 H200 裁定。
    阻塞:        ① RSI-Infra-Bench 硬阻塞=无 H200 级(≥130GiB) GPU（本机/.12/.29 均 H100 80GB），需用户/运维给硬件或换评测集。② qwen arm0 残余 1 quota 题(psf__requests-6028，夜间错峰重跑)。③ arm5 resume3 串行推进(剩 20 题)。④ arm2 sphinx-8638 已 3 次 1800s 超时 infra ⇒ BLOCKED 单列(不再重跑)。
  ERROR_COUNT:  0
 ```
