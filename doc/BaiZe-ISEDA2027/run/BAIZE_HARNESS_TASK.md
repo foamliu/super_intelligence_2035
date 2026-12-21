@@ -1,112 +1,43 @@
 # BAIZE_HARNESS_TASK.md
 
-> ## 🔴 用户令 · 2026-12-20（最新 · 最高优先）· **用 RSI-Infra-Bench 做 2 个对照实验（Arm1 harness 变化 / Arm2 模型变化）**
+> ## 🔴 用户令 · 2026-12-21 — **qiming prompt 语言消融对照实验（zh vs en）**
 >
-> **用户原话**：「给 harness 安排一个新任务，是排队还是并行由 agent 自己决定。使用 RSI-Infra-Bench 做评测：
-> Arm1：模型锁定 DeepSeek-V4-Pro-Cloud，harness 变化：Cline -> OpenCode -> Qiming
-> Arm2：Harness 锁定 Cline，模型变化：DeepSeek-V4-Pro-Cloud -> Doubao-Pro -> GLM-5.2」
+> **目的**：验证「中文 system prompt 是否 glm/kimi/flash 在 qiming 臂低分的原因」。qiming 已新增 `--lang <zh|en>` 参数（commit `08a3ec3`，默认 zh，内容逐字等价翻译）。
 >
-> **一、先搞清 RSI-Infra-Bench 是什么（本轮第一步，🚫 不许假设）**
-> 1. 在 `.17` 上定位/确认 **RSI-Infra-Bench**：`ls`/`find` 找评测集目录、README、题量、任务格式、判分脚本、入口；若本机没有 → 用 cimi_search / cimi_fetch 搜官方定义（记 query 原文 + 来源 URL；搜不到写「搜不到」）或问运维 → **没找到就写 BLOCKED 与原因，不要硬造**。
-> 2. 记录口径：**题量 / 每题形态（终端？容器？文件？）/ 判分方式 / 依赖（Docker、VM、外网、key）**。
-> 3. 确认 **OpenCode、Cline、Qiming** 三个 harness 在 `.17` 上是否都可用（各自入口、版本、能否接入同一套评测链路）。
+> **假设**：若中文 prompt 是主因，英文 prompt 重跑同一批失败题 Pass@1 应显著回升；若不回升，主因是「极简无引导」（与语言无关）。
 >
-> **二、两个对照实验（Arm1 / Arm2）**
-> - **Arm1（harness 维度）**：模型锁定 **DeepSeek-V4-Pro-Cloud**，harness 三档：**Cline → OpenCode → Qiming**。
-> - **Arm2（模型维度）**：harness 锁定 **Cline**，模型三档：**DeepSeek-V4-Pro-Cloud → Doubao-Pro → GLM-5.2**。
-> - **口径必须钉死**（否则结果不可比）：同一评测集版本（同一 `repo_commit`/数据快照）、同一题集（全量或明确的固定子集）、同一判分脚本、同参数（时间限制、max tokens、thinking 设置）、顺序随机化；**唯一变量** = Arm1 的 harness / Arm2 的 model。把 6 个臂的「模型 × harness」矩阵写出来，**能复用的格子（如 Arm1 的 Cline×DeepSeek 与 Arm2 的 Cline×DeepSeek）只跑一次共享**，别重复烧 key。
-> - **排队还是并行由你决定**：按 key 额度/并发上限、`.17` 的 GPU/RAM、是否和现有 SWE-bench qiming resume（1213/qwen arm5）抢 key 来定 —— 定了就把理由写进 `MEMORY_HARNESS.md`（例如「先排队等 arm5 收口，再起 Arm1」或「Arm2 用空闲 key 并行」）。**不要求现在开全量；先出「评测集确认 + 6 臂矩阵 + 每臂 ETA」**，再起跑。
-> - **ETA 要求**：按实测速度（同 SWE-bench 的做法：两个时间点文件数差 ÷ 时间差）给每臂**收口 ETA + 报告 ETA**，含假设（key 限流、并发上限、单题耗时）。🚫 不许拍脑袋。
-> - **反作弊**：逐题扫 trace（若评测集有联网/反查 case_id 路径）；`cheat rate > 0` 的结果不当主结果。
-> - **infra ≠ 能力**：环境故障/429/超时/0-token 记 infra 单列，不计入 Pass@1 能力结论。
+> **前置（先做）**：`run_qiming_predict.py` 加 `--lang` 透传（qiming CLI 的 `--lang zh|en`，默认 zh，环境变量或命令行参数均可）；改完 commit + push，并在 MEMORY 记一行。
 >
-> **三、产出**
-> - `reports/report_rsi_infra_bench_arm1_arm2_zh.html`（中文 HTML：评测集口径 + 6 臂矩阵 + Arm1/Arm2 结果表（Pass@1 或该集官方指标）+ 配对比较（同题 McNemar/paired bootstrap）+ 结论：harness 影响 vs model 影响哪个更大） + 落盘原始数字 JSON/summary。
-> - `MEMORY_HARNESS.md` 顶部 + `daily-memories-harness/2026-12-20.md` + `experiment_registry.json` 加条目。
-> - 判据：① RSI-Infra-Bench 口径有落盘出处；② 6 臂矩阵（含共享格说明）；③ 每臂 Pass@1 + 样本量；④ 配对检验；⑤ infra 单列、cheat 单列；⑥ ETA 由实测速度推出。
+> **设计（唯一自变量 = prompt 语言，其余全冻结）**：
+> 1. **模型**：flash（qiming 41.0% vs arm0-4 64.5%，差异最大）。若显著再扩 glm/kimi。
+> 2. **题集**：从 flash arm5 的 `rca_qiming_arm5_3group_20261221.json` 分类里抽 **50 题** = empty patch 25 + eval-error 坏 patch 25（这两类是 harness 抽取失败，最可能被语言改善）。
+> 3. **英文重跑**：同一 50 题，`--lang en`，其余参数（model/timeout/max_turns/判分）与中文轮**完全一致**。串行 ~4-5 题/h ⇒ ~10-12h。
+> 4. **负对照**：抽 flash arm5 中文下已 pass 的 10 题，也用 `--lang en` 重跑，确认英文不退化。
+> 5. **配对比较**：中文 baseline（这 50 题全 fail=0%）vs 英文重跑救回率，McNemar。
 >
-> **纪律**：不编造数字/来源；不越界改别线文件；只 add harness 白名单；`git fetch origin && git checkout origin/main -- <文件>` 后再改 TASK/MEMORY。
+> **判据（预注册，先写 MEMORY 再跑，跑完不许改）**：
+> - 救回率 ≥20% 且 McNemar p<0.05 ⇒ 语言是重要变量；
+> - 救回率 <10% ⇒ 语言非主因（主因=极简无引导）；
+> - 10-20% ⇒ 次要变量，扩样本；
+> - 负对照 10 题 ≥8/10 仍 pass（否则英文本身有损）。
 >
-> **WAITING: 0（立即执行）**。
+> **反作弊**：英文 prompt 逐字等价翻译（🚫 趁机改措辞/加引导）；同一批题/同一 check.py/同参数；数字带口径（模型/题数/run 数/语言）。
 >
-> ---
-
-> ## 🔴 用户令 · 2026-12-20 — **看 qiming trace，给出低分的原因**
-
-> **用户原话**：「安排 harness 看下 qiming trace，给出低分的原因。」
->
-> **背景（已有多组证据）**：`MEMORY_HARNESS.md` 已记录 **arm5 qiming 臂连续多组显著低于 arm0-4**：
-> - glm 1214：arm5 **45.6%** vs arm0-4 64.0–73.0%
-> - kimi 1214：arm5 **51.8%** vs arm0-4 63.4–74.2%
-> - flash 1214：arm5 **41.0%** vs arm0-4 61.4–67.4%
-> - 1213 deepseek：arm5 原 25.8%（0-token 假 patch 污染，已删 323 infra 重跑）
->
-> **要求（逐题拿证据，不猜）**：
-> 1. **读 qiming trace**：对上述各组 arm5 qiming 的 trace / predictions / logs（`predictions_ablate_*_arm5*`、`logs_*arm5*`、`swebench_verified_full/...`）抽样细看，逐条归类 **低分原因**：
->    - **infra 类**：0-token / 空 body / 403 / 429 / 超时（wall 撞 1800s）/ 端口不通 等；
->    - **harness 类**：qiming 的 tool 调用失败、命令工具灰、prompt/格式解析失败、patch 产出格式不对；
->    - **能力类**：有 token、真调了模型、真出了 patch 但测试没过。
->    给出每类占比 + 具体 case 例子（带路径）。
-> 2. **定位根因**：qiming 臂相对 arm0-4 是否**结构性地**缺功能/受限（如 qiming 是不同 harness、无某些工具、串行硬瓶颈导致 timeout 密集）→ 说清楚「低分是 harness/infra 问题还是能力问题」。
-> 3. **给结论 + 建议**：若要提升 qiming 臂分数，该修什么（harness 层面）；若确认是 qiming harness 系统性劣势，报告里要标注「qiming 臂与 arm0-4 非同质，跨臂比较需谨慎」。
-> 4. **产出**：`reports/report_qiming_trace_rca_zh.html`（中文 HTML：逐组逐类占比 + case 例子 + 结论）+ 落盘统计 JSON；更新 `MEMORY_HARNESS.md` 顶部 + `daily-memories-harness/2026-12-20.md`。
-> 5. **纪律**：不编造数字；不越界改别线文件；只 add harness 白名单。
+> **交付**：`reports/report_qiming_lang_ablation_zh.html`（救回率 + McNemar + 逐题对照表）+ 回写 MEMORY/daily。
 >
 > **WAITING: 0（立即执行）**。
 
-> ## 🔴 用户令 · 2026-12-19 — **按计划重跑 TerminalBench 2.1（6×89，doubao-pro，enableBash 修复后）**
->
-> **用户原话**：「安排 harness 按计划重跑」。
->
-> **背景**：TB 2.1 首轮 6×89 已收口（`1214_doubao_tb6x89`，报告 `run/harness/reports/report_terminalbench_6x89_1214_doubao_tb6x89_zh.html`）。RCA（`ARCHIVE_OPERATOR_HARNESS.md` L7005–7019）结论：**zhulong-none 低分 = harness 缺陷（TB 容器内 zhulong 无命令工具），非能力失败**；`enableBash` 修复后重跑另计（依赖 SWE 收口）。
-> 前序链路（`MEMORY_HARNESS.md` L75）：`全部 SWE-bench 收口 → 翻 fork act enableBash→true → 重跑 TB 6×89 → eval 重出数`。
->
-> **现在执行**：
-> 1. **翻 enableBash**：从 SWE-bench 收口判据看是否已满足「全部 SWE-bench 收口」；**未满足也要先做 enableBash 修复本身与 canary**，SWE 未收口时按「错峰」并行（不抢 key/内存），SWE 收口后立即放量。翻完把「enableBash 修复 = 已落盘（文件/commit）」写清。
-> 2. **起 TB 2.1 重跑**（新 run_tag，带日期前缀，如 `1219_doubao_tb6x89`；沿用 `launch_terminalbench_6x89_any_model.sh` + `eval_terminalbench_6x89.sh`，端口 9150–9155，**模型 doubao-seed-2.0-pro-cloud**，**6 臂与 SWE-bench 6×500 同构**：arm0/1 zhulong 无policy low/medium、arm2/3 zhulong-policy low/medium、arm4 cline-patched medium、arm5 qiming N/A，**89 题**）。
->    - **先 canary**（每臂 1 题，确认 TB 容器内 zhulong 有命令工具 / 能跑 bash）→ canary 干净再放全量。
->    - **首轮产物保全**：`1214_doubao_tb6x89` 保持只读不动；新 run_tag 隔离 trace/predictions。
-> 3. **eval + 出报告**：按 `eval_terminalbench_6x89.sh` 出数，`reports/report_terminalbench_6x89_<new run_tag>_zh.html`（沿用精简模板）；报告列「首轮 4.5%/5.6% → 重跑 X%/Y%」对照，并标注「首轮为 harness 缺陷（RCA 已收口），重跑为修复后口径」。
-> 4. **记录**：`MEMORY_HARNESS.md` 顶部 `TB 6x89:` 行 + `daily-memories-harness/2026-12-19.md` + `experiment_registry.json` 加一条（`run_tag`/`n_cases=89`/`note=enableBash 修复后重跑`）。
-> 5. **判据**：① enableBash 修复有落盘证据；② 新 run_tag 的 canary 证据（每臂 1 题）；③ 89 题全量（dedup/valid ≤ 89）；④ 重跑 Pass@1 有对照表；⑤ 首轮产物未被覆盖。
->
-> **WAITING: 0（立即执行）**。
+> 📦 用户令（2026-12-21 · 排查 kimi/flash/glm 三组 arm5 qiming 低分根因）· ✅ 已交付（结论：三组 qiming 低分=结构性非 infra；kimi 0 / glm 0 / flash 3 infra）→ 原文见 ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-21」节。**常驻保留**：qiming 臂与 arm0-4 非同质，跨臂比较需谨慎。
 
-> ## 🔴 用户令 · 2026-12-18 — **排查 1213 deepseek qiming 臂(arm5) Pass@1 25.8% 低分根因 + 修口径 + 重跑假 patch**
->
-> **来源**：用户质疑「1213 qiming arm5 仅 25.8%，远低于 arm0-4 的 61.4~63.6%，是否 infra？」运维已初查（下方线索），**结论=疑似 infra（0-token 假 patch），要求 harness 逐题拿证据确认并处置**。
->
-> **一、已核实线索（别重复，去验证+补证据）**
-> 1. **319/500(63.8%) case 是 0-token 静默失败**：`input_tokens=0 / n_api_calls=0`（模型 API 完全没被调用）却 `has_patch=true`。
-> 2. **假 patch 形态**：这些 case 的 `model_patch` = `Subproject commit <sha>` 的 git submodule 占位（如 `diff --git a/alibi-detect ... +Subproject commit 98b73a88...`），不是 issue 修复。
-> 3. **时间聚类**：284/319 集中在 **12-14**（deepseek key 错误、空 body 403 期，12-15 才换 key `...785e`）；余 12-15(9)/12-16(18)/12-17(8)。
-> 4. **真实能力**：有 token 的 181 case → resolved 126/181=**69.6%**（与 arm0-4 同档）；0-token 的 319 case 仅 3/319=0.9%。
-> 5. 证据：`run/harness/reports/ablation_6way_deepseek_v4_pro_500_1213_deepseek6x500_summary.json`（usage_info 的 input_tokens=0 项）、`swebench_verified_full/predictions_ablate_arm5_1213_deepseek6x500/qiming__*.json`（Subproject 占位）、`.../logs/evaluation/verified_full_ablate_arm5_1213_deepseek6x500/results.json`。
->
-> **二、要求 harness 做（逐题拿证据，不猜）**
-> 1. **确认根因**：扫 arm5 全部 500 个 `qiming__*.json`，统计 `input_tokens=0` 且 patch 含 `Subproject commit` 的 case 数（对齐 319/284）；查 `logs_deepseek_pro/arm5_qiming_1213_deepseek6x500.log` 确认这些 case 当时的报错（403/空 body/超时）。
-> 2. **修判定口径**：补一条——`model_patch 非空` 但 `total_tokens=0` ⇒ 判 **infra 失败**（不是有效、不是能力失败）。这是对用户令 12-14「`model_patch 空 且 total_tokens=0 ⇒ infra`」的补漏（现在是「非空但 0-token」漏判）。
-> 3. **重跑 284 个假 patch**（12-14 key 错误期 0-token case）：新 key resume 补跑，不重跑已有效的 181 case；重跑后 qiming 臂重出 Pass@1。
-> 4. **回写**：排查结论 + 口径改动 + 重跑数 + 新 Pass@1 → `daily-memories-harness/2026-12-18.md` + `MEMORY_HARNESS.md` 心跳。
->
-> **判据**：① 每结论带落盘路径；② 给「重跑前 25.8% → 重跑后 X%」对照；③ 口径改动后 arm0-4 不受影响（若也有 0-token 一并标记）。
->
-> **WAITING: 0（立即执行）**。
+> 📦 用户令（2026-12-20 · RSI-Infra-Bench 对照实验 Arm1/Arm2）· ✅ 已交付（6 臂矩阵 + ETA + GPU 硬阻塞 BLOCKED：需 H200≥130GiB）→ 原文见 ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-21」节。
 
-> ## 🔴 用户令 · 2026-12-17 — **补一份各评测组收口 ETA（基于实测速度，🚫 不许拍脑袋）**
->
-> **来源**：用户问「harness 评测有没有 ETA？难道遥遥无期了吗？」——当前 `MEMORY_HARNESS.md` 只有各臂文件数快照、**无 ETA**。要求 harness 本轮补出**可核验 ETA**。
->
-> **要求（本轮立即执行，结果回写 `MEMORY_HARNESS.md` 顶部，新增 `ETA:` 行）**：
-> 1. **实测速度**：对 5 组 SWE-bench（1213/qwen/kimi/glm/flash）+ TB，取**两个真实时间点**的 `predictions_ablate_*_<run_tag>/` 有效文件数差 ÷ 时间差，算每组每臂**实测题/h**。速度必须来自落盘数据（两个时间戳 + 两个文件数，路径写进心跳），🚫 不许用「经验值/大约」。
-> 2. **逐臂剩余**：`剩余 = 500 − 有效完成数`（有效口径 = 非空 patch 且非 infra；infra 空 patch 按 resume 队列 pending 另算）。逐组逐臂列出剩余，**点名瓶颈臂**（当前 glm arm0/arm3、arm5 qiming 的 qwen 臂）。
-> 3. **给 ETA**：按「剩余 ÷ 实测速度」推每组 6 臂**收口时间点**，再叠加 eval + gen_report 固定耗时 → 每组**出报告 ETA**。给不出精确值就按实测速度给「最快/最慢」区间，区间也要由速度推出来。
-> 4. **标假设**：显式列出影响 ETA 的假设（白天同事抢 key→429 降并发；arm5 qiming 串行硬瓶颈；resume 队列二次拉长等），每条标注对 ETA 的**提前/延后**方向。
-> 5. **回写**：`MEMORY_HARNESS.md` 顶部新增 `ETA:` 行（格式「组名→收口时间→报告时间→瓶颈臂→依据」）+ `daily-memories-harness/2026-12-17.md` 一行。
->
-> **判据（做完自查）**：① 每个速度能追到两个时间点文件数 + 时间戳（路径写进心跳）；② 瓶颈识别与当前快照一致（glm、arm5 qiming）；③ 🚫 不出现「无法估计 / 遥遥无期」——给不出精确值就给**有依据区间**。
->
-> **WAITING: 0（立即执行）**。
+> 📦 用户令（2026-12-20 · 看 qiming trace 给低分原因）· ✅ 已交付（报告 report_qiming_trace_rca_zh.html）→ 原文见 ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-21」节。**结论保留**：deepseek 1213 arm5 25.8%=infra（重跑后 80.4%）；glm/kimi/flash arm5=结构性 harness 劣势。
+
+> 📦 用户令（2026-12-19 · TB 2.1 enableBash 重跑）· ✅ 已交付（首轮→重跑 arm0 4.5%→25.8% / arm1 5.6%→32.6% / arm4 25.8%→34.8%）→ 原文见 ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-21」节。
+
+> 📦 用户令（2026-12-18 · 排查 1213 qiming 低分根因 + 修口径 + 重跑假 patch）· ✅ 已交付（1213 qiming 重跑后 25.8%→80.4%，全组最高；修口径「非空但 0-token ⇒ infra」已落地）→ 原文见 ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-21」节。**常驻保留**：`model_patch 非空 且 total_tokens=0 ⇒ 判 infra 失败`。
+
+> 📦 用户令（2026-12-17 · 补 ETA）· ✅ 已交付 → 原文见 ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-21」节。**常驻保留**：ETA 块由 eta_compute.py 持续刷新，证据 manifests/eta_t4_20261217.json。
 
 > ## 🔴 用户令 · 2026-12-16 08:2x — **本机 ops 中继：若不在 → 拉起来**（详见 `MEMORY_HARNESS.md` 顶部）
 > 做法见 `MEMORY_HARNESS.md` 顶部一行 · **WAITING: 0**
@@ -115,23 +46,7 @@
 
 ---
 
-### 🔴 用户令（2026-12-15 · **最新**）· **deepseek-v4-pro 换新 key，恢复 1213 组**
-
-> **用户原话**：「key 不对的话应该修改：... -k 02_...e13f4f37-836a-48a5-b149-044c8aa0785e ... -m deepseek-v4-pro-cloud」
-
-**情况说明（运维已定位 + 已修）**：
-1. 之前 1213 组的 deepseek-v4-pro 用错了 key（`...3dd97aea...`，那是 doubao 的 key，被 `cline auth` 覆盖到 deepseek 条目上），导致空 body 403、卡了 >20h。
-2. **已修正**：
-   - `~/.cline/data/settings/providers.json` 里 deepseek 的 apiKey 已改为 `...e13f4f37-836a-48a5-b149-044c8aa0785e`（实测 HTTP 200，模型 `deepseek-v4-pro-260813`）。
-   - `~/.cline/data/settings/model_keys.json` 已新增 `deepseek-v4-pro-cloud` 条目（同 key）。
-
-**要求 harness**：
-1. 确认 deepseek-v4-pro 新 key 已生效（`python3 -c` 读 model_keys.json / providers.json 核对，再 curl 探 HTTP 200）。
-2. **恢复 1213 组**：arm0-4 之前因 quota 403 已退出、剩 ~70-90 题（arm5 qiming 已收口 500）。用新 key 重跑这些 pending 题（checkpoint resume 补跑，不重跑已完成的）。
-3. 1213 组用新 key 后，429 自适应回退重新按 run_tag=1213 的状态跑（之前 current 停在 1，换 key 后可适当恢复）。
-4. 完成后照常 eval → gen_report（4 部分精简 + 有效口径）。
-
-**WAITING: 0（立即执行）**。先验证新 key 200，再补跑 1213 pending，其余 5 组（TB/qwen/kimi/glm/flash）不受影响继续。
+> 📦 用户令（2026-12-15 · deepseek-v4-pro 换新 key）· ✅ 已执行（key tail4=785e 生效，1213 组恢复并最终 Pass@1 61.4/63.6/62.8/62.4/60.4/80.4%）→ 原文见 ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-21」节。
 
 ---
 

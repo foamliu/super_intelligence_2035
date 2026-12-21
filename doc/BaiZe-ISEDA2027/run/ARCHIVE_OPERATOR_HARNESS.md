@@ -7019,3 +7019,67 @@ checkpoint 会接着已完成的题继续，不会重跑。
 **✅ 最终结论（RCA 已收口）**：TB 6×89 zhulong-none 低分 = **harness 缺陷（TB 容器内 zhulong 无命令工具）**，非能力失败。后续 enableBash 修复后重跑另计（依赖 SWE 收口）。
 
 ---
+
+
+### [归档 2026-12-21] 已交付令原文搬移（腾任务书体积）——TB 重跑 / ETA / deepseek 换 key
+
+#### 用户令 · 2026-12-19 · 按计划重跑 TerminalBench 2.1（6×89，doubao-pro，enableBash 修复后）· ✅ 已交付（12-20 01:2x）
+
+> **用户原话**：「安排 harness 按计划重跑」。
+> **背景**：TB 2.1 首轮 6×89 已收口（1214_doubao_tb6x89）。RCA 结论：zhulong-none 低分 = harness 缺陷（TB 容器内 zhulong 无命令工具），非能力失败；enableBash 修复后重跑另计。
+> **执行**：① 翻 enableBash（fork commit dba7a92b69）；② 起 TB 2.1 重跑（run_tag 1219_doubao_tb6x89，端口 9150-9155，doubao-seed-2.0-pro-cloud，6 臂同构，89 题，先 canary）；③ eval+出对照报告；④ 记 MEMORY+registry；⑤ 判据：enableBash 落盘 / canary 证据 / 89 题 dedup / 重跑 Pass@1 对照 / 首轮产物未覆盖。
+> **✅ 交付**：首轮→重跑 Pass@1(分母89)：arm0 4.5%→25.8%(+21.3)、arm1 5.6%→32.6%(+27.0)、arm2 19.1%→23.6%、arm3 23.6%→22.5%、arm4 25.8%→34.8%、arm5 25.8%→23.6%。enableBash 修复生效。报告 report_terminalbench_6x89_1219_doubao_tb6x89_zh.html。
+
+#### 用户令 · 2026-12-17 · 补各评测组收口 ETA（基于实测速度）· ✅ 已交付（09:52）
+
+> 来源：用户问「有没有 ETA？难道遥遥无期？」要求补可核验 ETA。
+> 要求：① 实测速度（两时间点文件数差÷时长）；② 逐臂剩余；③ 给 ETA（剩余÷速度 + eval/gen_report）；④ 标假设；⑤ 回写 MEMORY 顶部 ETA 行。
+> **✅ 交付**：manifest `manifests/eta_measured_20261217.json`；ETA 块在 MEMORY_HARNESS.md 顶部持续刷新（eta_compute.py）。
+
+#### 用户令 · 2026-12-15 · deepseek-v4-pro 换新 key，恢复 1213 组 · ✅ 已执行
+
+> **用户原话**：「key 不对的话应该修改：-k ...e13f4f37-836a-48a5-b149-044c8aa0785e -m deepseek-v4-pro-cloud」
+> 情况：之前 1213 组 deepseek 用错 key（doubao key），空 body 403 卡 >20h。已修正 providers.json/model_keys.json。
+> 要求：① 确认新 key 生效；② 恢复 1213 组（resume 补跑 pending）；③ 429 自适应回退按 run_tag=1213 重跑；④ eval+gen_report。
+> **✅ 已执行**：新 key tail4=785e 生效，1213 组恢复并最终收口（Pass@1 61.4/63.6/62.8/62.4/60.4/80.4%）。
+
+#### 用户令 · 2026-12-21 · 排查 kimi/flash/glm 三组 arm5 qiming 低分根因（先排 infra 再析结构性）· ✅ 已交付（15:0x）
+
+> **背景**：qiming 臂在 kimi 51.8% / flash 41.0% / glm 45.6%，显著低于 arm0-4（60~75%）；而 deepseek qiming 修复假 patch 后 80.4%（全组最高）。⇒ qiming 低分**不是必然**，需对 kimi/flash/glm 三组逐题查清「是 infra 还是结构性」，并给出结构性原因。
+> **要求（逐题拿证据，不猜）**：
+> 1. **先排 infra**：三组 arm5 qiming 逐题复核 0-token / 429 / 超时 / container_unavailable / quota，列出各组 infra 例数与 case_id。
+> 2. **逐题失败分类**：把三组 arm5 的 failed 题按失败模式分桶——(a) empty patch；(b) 坏 patch（eval error：missing_module / no_tests_collected / 无 reason）；(c) token 循环失控（input>1M）；(d) 能力不足（patch 真实但测试没过）。每组每桶计数 + 占比。
+> 3. **同题对照**：抽 McNemar「qiming 错、zhulong(arm0-4) 对」的题，对比两侧 trace，定位结构性劣势机制。
+> 4. **已有线索（12-20 RCA，验证并补全）**：flash arm5 empty 72 vs 16、eval error 100 vs 1、72 空 patch 全 token>0 且 61/72 input>1M、100 error 里 83 无 reason。qiming=极简 bash-only harness（~400 token prompt / 唯一工具 bash / 无结构化 patch 抽取）。
+> 5. **结论 + 回写**：写进 daily-memories-harness/2026-12-21.md + MEMORY 心跳；产中文 HTML 报告到 reports/。
+> **判据**：① 每组每桶计数追到落盘 eval JSON + prediction；② infra 与结构性分界清晰（infra 题列 case_id + 重跑计划）；③ 结构性结论能解释「为什么 deepseek qiming 80.4% 而 flash 只有 41.0%」。
+> **✅ 交付**（落盘 `harness/swebench_verified_full/reports/rca_qiming_arm5_3group_20261221.json` + `rca_qiming_arm5_3group.py` + `reports/report_qiming_trace_rca_3group_zh.html`）：四向互斥分桶（resolved/empty/error/unresolved=500）。
+> ① **infra 几乎为零**：kimi 0 / glm 0 / flash 仅 3 例 container_unavailable（django__django-11095/14434/14500，单列不入能力 Pass@1，可错峰重跑）；三组 0 例 0-token 假 patch、0 例 429/quota。
+> ② **结构性失分主因 = patch 抽取失败**：kimi 13+104=117（23.4%，arm0 仅 14）、glm 64+83=147（29.4%，arm0 49）、flash 72+100=172 中 169 非 infra（33.8%，arm0 17）；deepseek 1213 arm5 仅 18+18=36（7.2%）⇒ 80.4% 反超。坏 patch 中 97~103 例「无 reason」= patch 无法 apply/破坏评测；有 reason 的（missing_module 6/3/5、no_tests_collected 4/8/9）落在 ambiguous 子集=patch 破坏 import/pytest 收集。
+> ③ **token 循环是放大因子**（flash arm5 失败中 262/295 input>1M，单题最高 17.85M/552 次调用），非 arm5 独有（arm0 也大量 >1M），落地形态=空 patch+坏 patch。
+> ④ **为什么 deepseek 80.4% vs flash 41%**：harness 不变（同一 bash-only 极简 harness），Pass@1 = 模型强度×harness 抽取能力的交互——强模型早产出干净 patch（抽取失败率 7.2%），弱模型跑飞（33.8%）；arm0-4 用结构化 patch 抽取压到 ~1 例 error。
+> **判定：三组 qiming 低分=结构性（harness×弱模型交互），非 infra**；qiming 臂与 arm0-4 非同质，跨臂比较需谨慎。修正 12-20 RCA 口径：missing_module/no_tests_collected 属 ambiguous 子集（⊂unresolved），error 本体 97~103 例无 reason。
+
+#### 用户令 · 2026-12-20 · 用 RSI-Infra-Bench 做 2 对照实验（Arm1 harness 变化 / Arm2 模型变化）· ✅ 已交付（第一步，BLOCKED 报告）
+
+> **用户原话**：「给 harness 安排一个新任务，是排队还是并行由 agent 自己决定。使用 RSI-Infra-Bench 做评测：Arm1：模型锁定 DeepSeek-V4-Pro-Cloud，harness 变化：Cline -> OpenCode -> Qiming；Arm2：Harness 锁定 Cline，模型变化：DeepSeek-V4-Pro-Cloud -> Doubao-Pro -> GLM-5.2」
+> **一、先搞清 RSI-Infra-Bench**（不许假设）：.17 定位/搜官方定义；记录口径（题量/形态/判分/依赖）；确认 OpenCode/Cline/Qiming 三 harness 可用性。
+> **二、两对照实验**：Arm1 锁模型变 harness（Cline→OpenCode→Qiming）；Arm2 锁 harness 变模型（DS→Doubao→GLM）。口径钉死（同版本/题集/判分/参数，唯一变量=harness/model）；6 臂矩阵、共享格只跑一次；排队/并行自定；ETA 由实测速度推出；反作弊逐题扫 trace；infra≠能力。
+> **三、产出**：report_rsi_infra_bench_arm1_arm2_zh.html + MEMORY 顶部 + daily + experiment_registry.json。判据 6 条。
+> **✅ 交付**（第一步「评测集确认+6臂矩阵+ETA」，未开全量）：
+> ① **RSI-Infra-Bench**（cimi_search/fetch 已核，来源 github.com/DAGroup-PKU/ResearchBoost-Agent `bench` 分支，arXiv:2611.24395）：**8 题**（llava/yoco/nanochat/bagel_sft/r3/gaussian_splatting/slime_grpo/slime_opd），每题=真实 ML 训练/推理 workload 加速；agent 在 Docker 容器改上游代码提速，冻结 judge 校验数值等价，判分=ln(speedup)/ln(best)+ECI fit。每题 10h 预算+准备 1.5-7h。依赖 H200 GPU(≥130GB)、Docker、harbor 0.24.0、权重+数据集 assets。
+> ② **本地可用性**：harbor 0.24.0 ✅、Docker 27.5.1+GPU ✅、Cline 3.0.61/OpenCode 1.19.6/Qiming ✅。任务获取=`git clone --branch bench`（非 harbor download）。
+> ③ **6 臂矩阵（5 唯一格子，共享 Cline×DeepSeek）**：Arm1=Cline×DS/OpenCode×DS/Qiming×DS；Arm2=Cline×DS(共享)/Cline×Doubao/Cline×GLM。
+> ④ **ETA（按 benchmark 定义预算推，未实测）**：每格 8 题×(10h+~4h prep)≈112h≈4.7 天；5 格≈23 天串行；「Run one trial per host at a time」无法靠 8 GPU 并行。
+> ⑤ **🔴 GPU 硬阻塞（源码实锤）**：task.toml 明文 `gpu_types=["H200"]` + bootstrap.py `MIN_GPU_MEMORY_GIB=130` + compute cap 9.x 校验；本机/.12/.29 均 8×H100 80GB（<130GiB）⇒ 启动必被拒。需用户/运维给 H200 级主机或裁定换评测集。
+> ⑥ 落盘：daily-memories-harness/2026-12-20.md + reports/report_rsi_infra_bench_arm1_arm2_zh.html（BLOCKED 报告）。
+
+#### 用户令 · 2026-12-20 · 看 qiming trace，给出低分的原因 · ✅ 已交付（09:30）
+
+> **用户原话**：「安排 harness 看下 qiming trace，给出低分的原因。」
+> **背景**：arm5 qiming 臂连续多组显著低于 arm0-4：glm 45.6% vs 64.0-73.0%、kimi 51.8% vs 63.4-74.2%、flash 41.0% vs 61.4-67.4%、1213 deepseek 25.8%（0-token 假 patch 污染）。
+> **要求**：读 qiming trace 抽样归类低分原因（infra/harness/能力三类 + 占比 + case 例子）；定位根因；给结论+建议；产报告。
+> **✅ 交付**：reports/report_qiming_trace_rca_zh.html + harness/reports/qiming_trace_rca_zh.json。
+> **结论**：① 1213 deepseek arm5 25.8%=**infra**（319/500 0-token 假 patch，12-14 key 错误，resume 重跑后 **80.4%**）；② glm/kimi/flash arm5 45.6/51.8/41.0%=**结构性 harness 劣势为主**（flash 逐项：empty 72 vs 16、eval error 100 vs 1、infra 仅 3；72 空 patch 全 token>0 且 61/72 输入>1M；100 error 中 container_unavailable=3(infra)、missing_module=6+no_tests_collected=8(能力)、83 无 reason）。qiming=极简 bash-only harness（~400 token prompt/唯一工具 bash/无结构化 patch 抽取）。**qiming 臂与 arm0-4 非同质，跨臂比较需谨慎**。
+
+---

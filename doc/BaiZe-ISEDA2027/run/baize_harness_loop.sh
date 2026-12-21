@@ -80,13 +80,11 @@ git_sync_and_push() {
     ahead="$(echo "$counts" | awk '{print $2}')"
     echo "[push] ahead=${ahead:-0} behind=${behind:-0}"
     if [ "${behind:-0}" -gt 0 ]; then
-        if git pull --rebase --autostash origin main; then
-            echo "[push] pull --rebase OK."
-        else
-            echo "[push] pull --rebase FAILED (conflict?) - aborting rebase, skip this cycle."
-            git rebase --abort >/dev/null 2>&1 || true
-            return
-        fi
+        # 2026-12-21 fix: 共享副本上 `git pull --rebase --autostash` 会 stash 别线/用户未提交改动再 rebase，
+        # pop 冲突或失败会丢文件（曾误伤 doc/idea 等非本线目录）。改为 `reset --mixed origin/main`：
+        # 只对齐 HEAD/index，不动工作树；本线未提交改动仍在工作树，随后白名单 add + commit 重新落盘。
+        git reset --mixed origin/main >/dev/null 2>&1 || return
+        echo "[push] reset --mixed origin/main OK (behind was ${behind})."
     fi
 
     # 2) 只提交本任务自己的文件（共享工作副本：git add -A 会卷入其他任务的在途文件）
