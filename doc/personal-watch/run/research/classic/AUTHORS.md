@@ -6,6 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-21 13:0x · r508 · 13:00 时窗）**：作者 **1814** 人（编号最大 **1814**，本轮 **+4**：#1119 Policy Gradient Methods → **David McAllester / Satinder Pal Singh / Yishay Mansour**（3；论文时 AT&T Labs–Research, Florham Park, NJ〔PDF 首页〕；PDF 首页未见邮箱明文 ⇒ 均只建档；语言：David McAllester / Satinder Pal Singh 英文〔判据=英文/印度姓名族属 + 美国机构〕、Yishay Mansour 英文〔判据=希伯来姓名族属 + 美国机构；英文兜底〕；既有 #26 Richard S. Sutton 增补 #1119）· #1120 A Natural Policy Gradient → **Sham M. Kakade**（1；论文时 Gatsby Computational Neuroscience Unit, London〔PDF 首页；2001 旧邮箱 `sham@gatsby.ucl.ac.uk` 不用于联系〕⇒ 只建档；语言=英文〔判据=印度姓名族属 + 英国机构；英文兜底〕）；#1121 Approximately Optimal Approximate RL → 既有 #1711 John C. Langford 增补 #1121，同 Sham M. Kakade #1814）· X 已核验 **252**（+0）· 已发信 **411**（本轮 **+0**：守 §4.5，本轮新收三篇均无 xianlun 中文版〔非 arXiv、无 arXiv ID ⇒ 不适用/均无〕⇒ 不发信；DO_NOT_EMAIL 0 新增）· 实质回信 **23 封 / 22 人 ≈5.60%** + 婉拒 4 = **27 封 / 25 人 ≈6.57%**（IMAP INBOX 119 较 r507 +1：msg119 Medium 营销，非回复；msg117 Qimin Xu 回 #383 已记）。
+
 > **当前计数（2026-12-21 12:2x · r507 · 12:15 重试窗）**：作者 **1810** 人（编号最大 **1810**，本轮 **+7**：#1116 Intriguing properties of neural networks → **Wojciech Zaremba / Joan Bruna / Dumitru Erhan**（3；论文时 New York University / Google Inc.〔PDF 首页〕；首页未见邮箱明文 ⇒ 均只建档；语言：Wojciech Zaremba 英文〔判据=波兰语系姓名族属 + 美国 NYU 机构；英文兜底〕、Joan Bruna 英文〔判据=加泰/西语系姓名族属 + 美国 NYU 机构；判据不明确 ⇒ 英文兜底〕、Dumitru Erhan 英文〔判据=罗马尼亚语系姓名族属 + 美国 Google 机构；英文兜底〕；既有 #25 Ilya Sutskever / #98 Ian Goodfellow / #102 Christian Szegedy / #1798 Rob Fergus 增补 #1116）· #1117 Deep Leakage from Gradients → **Ligeng Zhu / Zhijian Liu**（2；论文时 MIT〔PDF 首页〕；PDF 首页 2019 旧邮箱 `{ligeng,zhijian,songhan}@mit.edu`〔不用于联系〕⇒ 均只建档；语言=中文〔判据=拼音姓名族属 + 美国机构〕；既有 #134 Song Han 增补 #1117）· #1118 BadNets → **Tianyu Gu / Brendan Dolan-Gavitt**（2；论文时 New York University, Brooklyn〔PDF 首页〕；PDF 首页 2017 旧邮箱 `tg1553@nyu.edu` / `brendandg@nyu.edu`〔不用于联系〕⇒ 均只建档；语言：Tianyu Gu 中文〔判据=拼音姓名族属 + 美国机构〕，Brendan Dolan-Gavitt 英文〔判据=英文姓名族属 + 美国机构〕；既有 #497 Siddharth Garg 增补 #1118））· X 已核验 **252**（+0）· 已发信 **411**（本轮 **+0**：守 §4.5，今日 0/36；本轮新收三篇均无 xianlun 中文版〔`/abs/1312.6199v1/`、`/abs/1906.08935v1/`、`/abs/1708.06733v1/` 及 `/pdf/…v1` 均 404〕⇒ 不发信；DO_NOT_EMAIL 0 新增）· 实质回信 **23 封 / 22 人 ≈5.60%** + 婉拒 4 = **27 封 / 25 人 ≈6.57%**（IMAP INBOX 118 无增）。
 
 > **当前计数（2026-12-21 12:0x · r506 · 12:00 时窗）**：作者 **1803** 人（编号最大 **1803**，本轮 **+12**：#1113 ImageNet → **Wei Dong / Li-Jia Li / Kai Li / Fei-Fei Li**（4；论文时 Department of Computer Science, Princeton University〔OpenAlex / Crossref〕；PDF 未取〔IEEE closed〕⇒ 均只建档；语言：Wei Dong / Li-Jia Li / Kai Li / Fei-Fei Li 中文〔判据=拼音/华人姓名族属 + 美国机构〕；既有 #308 Jia Deng / #1028 Richard Socher 增补 #1113）· #1114 End-To-End Memory Networks → **Sainbayar Sukhbaatar / Arthur Szlam / Rob Fergus**（3；论文时 NYU Courant / Facebook AI Research, New York〔PDF 首页〕；PDF 2015 旧邮箱 `sainbar@cs.nyu.edu` / `{aszlam,jase,robfergus}@fb.com`〔不用于联系〕⇒ 均只建档；语言=英文〔Sainbayar 蒙古姓名族属 + 美国机构、Szlam / Fergus 英文姓名族属 ⇒ 英文兜底〕；既有 #1233 Jason Weston 增补 #1114）· #1115 SPIN → **Zixiang Chen / Yihe Deng / Huizhuo Yuan / Kaixuan Ji / Quanquan Gu**（5；论文时 Department of Computer Science, UCLA〔PDF 首页 / OpenAlex〕；PDF 通讯 `qgu@cs.ucla.edu`〔2024，不用于联系〕、其余未见明文 ⇒ 均只建档；语言=中文〔判据=拼音姓名族属 + 美国机构〕））· X 已核验 **252**（+0）· 已发信 **411**（本轮 **+0**：守 §4.5，今日 0/36；本轮新收三篇均无 xianlun 中文版〔`/abs/1503.08895v1/`、`/abs/2401.01335v1/`、`/abs/CVPR.2009.5206848/` 均 404〕⇒ 不发信；DO_NOT_EMAIL 0 新增）· 实质回信 **23 封 / 22 人 ≈5.60%** + 婉拒 4 = **27 封 / 25 人 ≈6.57%**（IMAP INBOX 118 无增）。
@@ -726,7 +728,7 @@
 |:--|:--|
 | 姓名 | Richard S. Sutton（按英文写） |
 | 机构 | University of Alberta（教授荣休）· **Keen Technologies**（联合创始人）· amii |
-| 代表论文 | Dyna（1991，单作者）· Learning to Predict by the Methods of Temporal Differences（**#1018**，Machine Learning 3(1):9–44，1988，单作者）· 《Reinforcement Learning: An Introduction》（教材）· TD 学习系列 |
+| 代表论文 | Dyna（1991，单作者）· Learning to Predict by the Methods of Temporal Differences（**#1018**，Machine Learning 3(1):9–44，1988，单作者）· Policy Gradient Methods for Reinforcement Learning with Function Approximation（**#1119** 一作；NIPS 12:1057–1063，1999；无 arXiv/DOI）· 《Reinforcement Learning: An Introduction》（教材）· TD 学习系列 |
 | 邮箱 | **未找到**（`http://incompleteideas.net/` 实测 `200`，页内仅有 amii 行政信箱 `lynda.vang@amii.ca`，**非本人** ⇒ 不写、不发） |
 | 主页 | <http://incompleteideas.net/>（实测 `200` / 16,719 B） |
 | X 账号 | **@RichardSSutton**（核验：`x.com/RichardSSutton` 实测 `200`，`bio` 含 `UAlberta, amii, The Royal Society, Turing Award`） |
@@ -23024,7 +23026,7 @@
 |:--|:--|
 | 姓名 | John C. Langford（`语言=英文(判据=英语姓名族属 + 美国机构；未发信)`） |
 | 机构 | 论文时 **Department of Computer Science, Carnegie Mellon University**〔OpenAlex/Crossref raw affiliation〕 |
-| 代表论文 | A Global Geometric Framework for Nonlinear Dimensionality Reduction（**#1089** 三作；Science 290(5500):2319–2323，2000-12-22，DOI `10.1126/science.290.5500.2319`） |
+| 代表论文 | A Global Geometric Framework for Nonlinear Dimensionality Reduction（**#1089** 三作；Science 290(5500):2319–2323，2000-12-22，DOI `10.1126/science.290.5500.2319`）· Approximately Optimal Approximate Reinforcement Learning（**#1121** 二作；ICML 2002 pp.267–274，2002；无 arXiv/DOI） |
 | 邮箱 | 未找到 A 级明文现行邮箱（不猜；PDF 未取） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -24319,3 +24321,55 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**系统安全 / 二进制分析 / ML 供应链** → serves **harness / designflow / data**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1811. David McAllester（待跟踪（只建档）· Policy Gradient Methods #1119 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | David McAllester（`语言=英文(判据=英文姓名族属 + 美国 AT&T Labs 机构；未发信)`） |
+| 机构 | 论文时 AT&T Labs–Research, Florham Park, NJ〔PDF 首页〕；现况未核 |
+| 代表论文 | Policy Gradient Methods for Reinforcement Learning with Function Approximation（**#1119** 二作；NIPS 12:1057–1063，1999；无 arXiv/DOI） |
+| 邮箱 | PDF 首页未见邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**策略梯度定理 / 兼容函数逼近 / actor-critic** → serves **posttrain / zhulong / pretrain / harness / data / designflow**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1812. Satinder Pal Singh（待跟踪（只建档）· Policy Gradient Methods #1119 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Satinder Pal Singh（`语言=英文(判据=印度姓名族属 + 美国 AT&T Labs 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 AT&T Labs–Research, Florham Park, NJ〔PDF 首页〕；现况未核 |
+| 代表论文 | Policy Gradient Methods for Reinforcement Learning with Function Approximation（**#1119** 三作；NIPS 12:1057–1063，1999；无 arXiv/DOI） |
+| 邮箱 | PDF 首页未见邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**策略梯度 / 强化学习与函数逼近** → serves **posttrain / zhulong / pretrain / harness / data / designflow**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1813. Yishay Mansour（待跟踪（只建档）· Policy Gradient Methods #1119 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yishay Mansour（`语言=英文(判据=希伯来姓名族属 + 美国 AT&T Labs 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 AT&T Labs–Research, Florham Park, NJ〔PDF 首页〕；现况未核 |
+| 代表论文 | Policy Gradient Methods for Reinforcement Learning with Function Approximation（**#1119** 四作；NIPS 12:1057–1063，1999；无 arXiv/DOI） |
+| 邮箱 | PDF 首页未见邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**策略梯度 / 在线学习与强化学习理论** → serves **posttrain / zhulong / pretrain / harness / data / designflow**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1814. Sham M. Kakade（待跟踪（只建档）· A Natural Policy Gradient #1120 独著 / Approximately Optimal Approximate RL #1121 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sham M. Kakade（`语言=英文(判据=印度姓名族属 + 英国 Gatsby 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Gatsby Computational Neuroscience Unit, 17 Queen Square, London, UK WC1N 3AR〔#1120 PDF 首页〕；#1121 论文时机构未核（OpenAlex 未列 / PDF 乱码） |
+| 代表论文 | A Natural Policy Gradient（**#1120** 独著；NIPS 14:1531–1538，2001；无 arXiv/DOI）· Approximately Optimal Approximate Reinforcement Learning（**#1121** 一作；ICML 2002 pp.267–274，2002；无 arXiv/DOI） |
+| 邮箱 | PDF 首页 2001 旧邮箱 `sham@gatsby.ucl.ac.uk`（不用于联系）；未找到 A 级明文现行邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**自然梯度 / Fisher 信息矩阵 / 策略梯度 / 保守策略迭代（TRPO、RLHF、GRPO 的理论源头）** → serves **posttrain / zhulong / pretrain / harness / data / designflow**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
