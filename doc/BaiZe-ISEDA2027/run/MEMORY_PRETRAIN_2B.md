@@ -6,7 +6,7 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（17:51·12-21·例行巡检·无新令）**：训练健康——torchrun master **2003902**(.12 rank0) 全活·**TB events 17:51:05 活跃写入**(87MB·证训练在跑)·blockwise FP8·flash·0 NaN·**ckpt 560000 已存盘 16:44:27**（`iter_0560000`+`hf_iter_560000` ✅·`latest_checkpointed_iteration.txt`=560000）·进程全活 ppid=1：relay v2 **693857** / data loop **3569874**(deepseek·无 Forbidden·push OK) / L1 autoq **1288663**（560k GGUF DONE 16:46·eval [5/6]）/ L2 autoq **2611414**（560k gsm8k [34/100] 进行中·acc 0/34·CPU mamba ~70-85s/条）/ pretrain loop **2403755**·inbox 空（仅 RUN 366 只读旧令·.12 SKIP）·git 已同步 origin/main·next ckpt **562000≈21:0x**·next eval 570k（12-22 14:2x）。
+> 📋 **心跳（17:53·12-21·例行巡检·无新令）**：训练健康——torchrun master **2003902**(.12 rank0) 全活·**TB events 17:53 活跃写入**(证训练在跑)·blockwise FP8·flash·0 NaN·**ckpt 560000 已存盘 16:44:27**（`iter_0560000`+`hf_iter_560000` ✅·`latest_checkpointed_iteration.txt`=560000）·进程全活 ppid=1：relay v2 **693857** / data loop **3569874**(deepseek·无 Forbidden·exit 0·sleep 60s) / L1 autoq **1288663**（560k GGUF DONE 16:46·eval [5/6]）/ L2 autoq **2611414**（560k gsm8k [37/100] 进行中·acc 0/37·CPU mamba ~70-80s/条）/ pretrain loop **2403755**·inbox 空（仅 RUN 365/366 只读旧令·.12 SKIP）·git 已同步 origin/main·next ckpt **562000≈21:0x**·next eval 570k（12-22 14:2x）。
 
 > 📦 12-21 07:52~08:57 例行巡检心跳已归档 → daily-memories/2026-12-21.md（均无新令·训练 555950→556330 健康·0NaN·relay/data loop/L1+L2 autoq 均 ppid=1）
 
