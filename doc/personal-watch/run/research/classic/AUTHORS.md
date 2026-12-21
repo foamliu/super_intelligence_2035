@@ -6,6 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-21 09:0x · r503 · 09:00 时窗）**：作者 **1765** 人（编号最大 **1765**，本轮 **+17**：#1104 Deep Double Descent → **Preetum Nakkiran / Gal Kaplun / Yamini Bansal / Tristan Yang / Boaz Barak**（5；论文时 Harvard University〔PDF 首页〕；PDF 仅通讯旧邮箱 `preetum@cs.harvard.edu`〔2019，不用于联系〕⇒ 均只建档；既有 #25 Ilya Sutskever 增补 #1104）· #1105 Extracting Training Data → **Nicholas Carlini / Florian Tramèr / Matthew Jagielski / Ariel Herbert-Voss / Adam Roberts / Dawn Song / Úlfar Erlingsson / Alina Oprea**（8；论文时 Google / Stanford / Northeastern / OpenAI / Harvard / UC Berkeley / Apple〔PDF 首页脚注〕；PDF 未见邮箱明文 ⇒ 均只建档；既有 #168 Eric Wallace / #120 Katherine Lee / #23 Tom B. Brown / #88 Colin Raffel 增补 #1105）· #1106 Membership Inference → **Reza Shokri / Marco Stronati / Congzheng Song / Vitaly Shmatikov**（4；论文时 Cornell Tech / INRIA / Cornell〔PDF 首页〕；PDF 首页 2016/2017 旧邮箱仅记录、不用于联系 ⇒ 均只建档）；X 已核验 **252**（+0）· 已发信 **411**（本轮 **+0**：守 §4.5，新收经典无 xianlun 中文版〔`/abs` 1912.02292 / 2012.07805 / 1610.05820 均 404〕⇒ 只建档；今日 0/36）· 实质回信 **23 封 / 22 位作者**（23/411 ≈ **5.60%**）· 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）· 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **324** ⇒ 23+4+1+27+32+324 = **411** ✔；回复合计 **27 封 / 25 人 ≈6.57%**（27/411）。
+
 > **当前计数（2026-12-21 08:0x · r502 · 08:00 时窗）**：作者 **1748** 人（编号最大 **1748**，本轮 **+8**：#1101 ViViT → **Anurag Arnab / Georg Heigold / Chen Sun / Mario Lučić**（4；论文时 Google Research〔PDF 首页〕；PDF 首页明文旧邮箱 `{aarnab, dehghani, heigold, chensun, lucic, cordelias}@google.com`〔2021，不用于联系〕；均只建档；语言：Chen Sun 中文〔判据=拼音姓名族属 + 美国机构〕，Georg Heigold 德文称谓问候+英文正文〔判据=德文姓名族属〕，其余英文兜底）；既有 #338 Mostafa Dehghani / #1564 Cordelia Schmid 增补 #1101 · #1102 Foundation Models → **Rishi Bommasani / Drew A. Hudson / Ehsan Adeli**（3；论文时 CRFM / Stanford HAI / Stanford University〔PDF 首页〕；共 114 位作者，仅新建前 3 位、其余未逐一建档；通讯 Percy Liang 既有 #62/#524 增补；PDF 第 1 页通讯邮箱 `pliang@cs.stanford.edu`〔2021/2022，不用于联系〕；均只建档；语言=英文兜底）· #1103 Data Statements → **Batya Friedman**（1；论文时 The Information School, University of Washington〔PDF 首页〕；PDF 首页明文旧邮箱 `batya@uw.edu`〔2018，不用于联系〕；只建档；语言=英文）；既有 #1547 Emily M. Bender 增补 #1103）；X 已核验 **252**（+0）· 已发信 **411**（本轮 **+0**：守 §4.5，新收经典无 xianlun 中文版 ⇒ 只建档；今日 0/36）· 实质回信 **23 封 / 22 位作者**（23/411 ≈ **5.60%**）· 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）· 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **324** ⇒ 23+4+1+27+32+324 = **411** ✔；回复合计 **27 封 / 25 人 ≈6.57%**（27/411）。
 > **当前计数（2026-12-21 07:0x · r501 · 07:00 时窗）**：作者 **1740** 人（编号最大 **1740**，本轮 **+16**：#1098 Compressive Transformers → **Jack W. Rae / Anna Potapenko / Siddhant M. Jayakumar / Chloe Hillier / Timothy P. Lillicrap**（5；论文时 DeepMind, London / University College London〔PDF 首页〕；PDF 首页明文旧通讯邮箱 `jwrae@google.com` / `apotapenko@google.com`〔2019，不用于联系〕；均只建档；语言：Rae/Hillier/Lillicrap 英文，Potapenko 斯拉夫语系姓名+英国机构 ⇒ 英文兜底，Jayakumar 南亚姓名+英国机构 ⇒ 英文兜底）· #1099 BitFit → **Elad Ben-Zaken / Shauli Ravfogel / Yoav Goldberg**（3；论文时 Bar-Ilan University / Allen Institute for Artificial Intelligence〔PDF 首页〕；PDF 首页明文 `{benzakenelad, shauli.ravfogel, yoav.goldberg}@gmail.com`〔2021/2022，不用于联系〕；均只建档；语言=英文〔希伯来姓名族属 + 以色列机构；英文兜底〕）· #1100 ZeRO-Offload → **Jie Ren / Samyam Rajbhandari / Reza Yazdani Aminabadi / Olatunji Ruwase / Shuangyan Yang / Minjia Zhang / Dong Li / Yuxiong He**（8；论文时 University of California, Merced / Microsoft〔PDF 首页〕；PDF 首页明文 `{jren6, syang127, dli35}@ucmerced.edu` / `{samyamr, yazdani.reza, olruwase, minjiaz, yuxhe}@microsoft.com`〔2021，不用于联系〕；均只建档；语言：Jie Ren / Shuangyan Yang / Minjia Zhang / Dong Li / Yuxiong He 中文〔拼音姓名族属 + 美国机构〕，其余英文兜底））；X 已核验 **252**（+0）· 已发信 **411**（本轮 **+0**：守 §4.5，新收经典无 xianlun 中文版 ⇒ 只建档；今日 0/36）· 实质回信 **23 封 / 22 位作者**（23/411 ≈ **5.60%**）· 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）· 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **324** ⇒ 23+4+1+27+32+324 = **411** ✔；回复合计 **27 封 / 25 人 ≈6.57%**（27/411）。
 > **当前计数（2026-12-21 06:3x · r500 · 06:30 重试窗）**：作者 **1724** 人（编号最大 **1724**，本轮 **+6**：#1095 SOM → **Teuvo Kohonen**（论文时 Department of Technical Physics, Helsinki University of Technology, Espoo, Finland〔OpenAlex raw affiliation〕；1982 论文、未核现行主页/邮箱 ⇒ 只建档；语言=芬兰语称谓问候+英文正文〔判据=芬兰姓名族属 + 芬兰机构；北欧系口径；未发信〕）；#1096 Prototypical Networks → **Jake Snell**（论文时 University of Toronto；只建档；语言=英文）· **Kevin Swersky**（论文时 Twitter；只建档；语言=英文）· **Richard S. Zemel**（论文时 University of Toronto, Vector Institute；只建档；语言=英文）；#1097 Normalizing Flows → **Danilo Jimenez Rezende** · **Shakir Mohamed**（论文时 Google DeepMind, London〔PDF 首页〕；只建档；语言=英文〔兜底〕）；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+0**：守 §4.5，本轮新收经典无 xianlun 中文版 ⇒ 不发信；今日 **0/36**）· 实质回信 **23 封 / 22 位作者**（23/411 ≈ **5.60%**）· 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）· 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **324** ⇒ 23+4+1+27+32+324 = **411** ✔；回复合计 **27 封 / 25 人 ≈6.57%**（27/411；IMAP 只读 INBOX 117，无增）
@@ -677,7 +679,7 @@
 |:--|:--|
 | 姓名 | Tom B. Brown（GPT-3 一作；署名 `Tom B. Brown`，常被检索为 `Tom Brown`） |
 | 机构 | **未核实**（发表时 OpenAI；OpenAlex 的机构映射把 30/31 位作者记为 Johns Hopkins University —— **明显错误，不采用**） |
-| 代表论文 | GPT-3 / Language Models are Few-Shot Learners（`2005.14165`，一作） |
+| 代表论文 | GPT-3 / Language Models are Few-Shot Learners（`2005.14165`，一作）· **Extracting Training Data from Large Language Models（#1105，八作；arXiv:2012.07805v2 / USENIX Security 2021）** |
 | 邮箱 | **未找到** |
 | 主页 | **未找到**（未命中可访问个人页） |
 | X 账号 | **未找到 X** |
@@ -703,7 +705,7 @@
 |:--|:--|
 | 姓名 | Ilya Sutskever（按英文写） |
 | 机构 | **SSI**（Safe Superintelligence Inc.，联合创始人；seq2seq 发表时 Google） |
-| 代表论文 | seq2seq（arXiv `1409.3215`，一作）· AlexNet（2012，二作）· **CLIP（arXiv `2103.00020`，末位作者，B 轨 #77）** · GPT 系列早期工作 |
+| 代表论文 | seq2seq（arXiv `1409.3215`，一作）· AlexNet（2012，二作）· **CLIP（arXiv `2103.00020`，末位作者，B 轨 #77）** · GPT 系列早期工作 · **Deep Double Descent（#1104，末位；arXiv:1912.02292v1 / J. Stat. Mech. 2021）** |
 | 邮箱 | **未找到**（无公开个人主页 / 未见 `mailto:` ⇒ 按纪律不猜、不发信） |
 | 主页 | 未找到（无公开个人站；机构站无个人页） |
 | X 账号 | **@ilyasut**（核验：`x.com/ilyasut` 实测 `200`，`name` = `Ilya Sutskever (@ilyasut) / X`，`bio` = `SSI @SSI`） |
@@ -1541,7 +1543,7 @@
 |:--|:--|
 | 姓名 | Colin Raffel（按英文写） |
 | 机构 | University of Toronto（Associate Professor）· Vector Institute（Associate Research Director）· Hugging Face（Faculty Researcher） |
-| 代表论文 | T5（arXiv `1910.10683`，B 轨 #81，一作） |
+| 代表论文 | T5（arXiv `1910.10683`，B 轨 #81，一作）· **Extracting Training Data from Large Language Models（#1105，末位；arXiv:2012.07805v2 / USENIX Security 2021）** |
 | 邮箱 | **未找到**（主页 `colinraffel.com` 实测 `HTTP 200` / 2,635 B，**无 `mailto:`**；`cv.html` 经代理 `200` / 121,811 B，页内亦无邮箱 ⇒ 按纪律不猜 `first.last@utoronto.ca`） |
 | 主页 | <https://colinraffel.com>（实测 `HTTP 200`；直连偶发超时，代理 `200`） |
 | X 账号 | **未找到 X**（`x.com/colinraffel` 实测 **`404`**；主页无 X 链接 ⇒ 不查不猜） |
@@ -1985,7 +1987,7 @@
 |:--|:--|
 | 姓名 | Katherine Lee（英文信） |
 | 机构 | Google（论文发表时；**现行职位本线未核**） |
-| 代表论文 | Deduplicating Training Data Makes Language Models Better（ACL 2022，**一作**，B 轨 #119） |
+| 代表论文 | Deduplicating Training Data Makes Language Models Better（ACL 2022，**一作**，B 轨 #119）· **Extracting Training Data from Large Language Models（#1105，六作；arXiv:2012.07805v2 / USENIX Security 2021）** |
 | 邮箱 | **未找到**（ACL Anthology 论文页 `HTTP 200` / 42,877 B 无邮箱；作者页标记 `unverified` ⇒ 🚫 不猜） |
 | 主页 | 未找到 |
 | X 账号 | **未找到 X** |
@@ -2885,7 +2887,7 @@
 |:--|:--|
 | 姓名 | Eric Wallace（英语姓名 ⇒ 英文信） |
 | 机构 | **OpenAI**（X bio 原文 `research @openai`；本人主页 <https://www.ericswallace.com/> 2026-11-16 `200` / 42,734 B，自述 `co-lead a team named "Alignment Training"`）· PhD UC Berkeley（Dan Klein / Dawn Song） |
-| 代表论文 | **The False Promise of Imitating Proprietary LLMs**（arXiv `2305.15717`，**第 2 作者**，B 轨 #180）· 主页另有 alignment / memorization 方向论文（未逐条核） |
+| 代表论文 | **The False Promise of Imitating Proprietary LLMs**（arXiv `2305.15717`，**第 2 作者**，B 轨 #180）· **Extracting Training Data from Large Language Models（#1105，三作；arXiv:2012.07805v2 / USENIX Security 2021）** · 主页另有 alignment / memorization 方向论文（未逐条核） |
 | 邮箱 | ⚠️ **未取到现行机构邮箱**：主页无 `mailto:`；主页所挂 `CV.pdf`（`200` / 179,967 B，`application/pdf`）内写 `E-mail: ericwallace@berkeley.edu` —— **Berkeley 域名与其现职 OpenAI 不一致**，按本表第 1 条纪律**记录但不建议直接发**（可能已不读） |
 | 主页 | <https://www.ericswallace.com/> |
 | X 账号 | **`@Eric_Wallace_`**（核验：主页 `href` 指向 `twitter.com/Eric_Wallace_`；`x.com/Eric_Wallace_` `200` / 191,343 B，`og:title` = `Eric Wallace (@Eric_Wallace_) on X`，`og:description` = `research @openai` ⇒ 双源一致） |
@@ -23501,3 +23503,224 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**data statements / 数据伦理与价值敏感设计 / 数据文档化** → serves **data / harness / designflow / zhulong**；未发信：无 A 级明文现行邮箱 + 无 xianlun 中文版。 |
+
+### 1749. Preetum Nakkiran（待跟踪（只建档）· Deep Double Descent #1104 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Preetum Nakkiran（`语言=英文(判据=英文姓名族属 + 美国 Harvard 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Harvard University〔PDF 首页〕；现况未核 |
+| 代表论文 | Deep Double Descent: Where Bigger Models and More Data Hurt（**#1104** 一作；arXiv:1912.02292v1 / J. Stat. Mech. 2021(12):124003；DOI `10.1088/1742-5468/ac3a74`） |
+| 邮箱 | PDF 仅 2019 通讯邮箱 `preetum@cs.harvard.edu`（未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**双下降 / 有效模型复杂度 / 样本非单调性** → serves **pretrain / harness / data / zhulong**；未发信：无 A 级明文现行邮箱 + 无 xianlun 中文版。 |
+
+### 1750. Gal Kaplun（待跟踪（只建档）· Deep Double Descent #1104 共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Gal Kaplun（`语言=英文(判据=希伯来姓名族属 + 美国 Harvard 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Harvard University〔PDF 首页〕；现况未核 |
+| 代表论文 | Deep Double Descent: Where Bigger Models and More Data Hurt（**#1104** 共同一作；arXiv:1912.02292v1） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜；PDF 未列邮箱） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**双下降 / 训练时长与有效复杂度** → serves **pretrain / zhulong / harness**；未发信：无邮箱 + 无 xianlun 中文版。 |
+
+### 1751. Yamini Bansal（待跟踪（只建档）· Deep Double Descent #1104 共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yamini Bansal（`语言=英文(判据=印度姓名族属 + 美国 Harvard 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Harvard University〔PDF 首页〕；现况未核 |
+| 代表论文 | Deep Double Descent: Where Bigger Models and More Data Hurt（**#1104** 共同一作；arXiv:1912.02292v1） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜；PDF 未列邮箱） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**双下降 / 样本量与标签噪声** → serves **pretrain / data / zhulong**；未发信：无邮箱 + 无 xianlun 中文版。 |
+
+### 1752. Tristan Yang（待跟踪（只建档）· Deep Double Descent #1104）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tristan Yang（`语言=英文(判据=英文名 + 拼音姓氏族属不明确 + 美国 Harvard 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Harvard University〔PDF 首页〕；现况未核 |
+| 代表论文 | Deep Double Descent: Where Bigger Models and More Data Hurt（**#1104**；arXiv:1912.02292v1） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜；PDF 未列邮箱） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**双下降 / 临界区间** → serves **pretrain / harness**；未发信：无邮箱 + 无 xianlun 中文版。 |
+
+### 1753. Boaz Barak（待跟踪（只建档）· Deep Double Descent #1104）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Boaz Barak（`语言=英文(判据=希伯来姓名族属 + 美国 Harvard 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Harvard University〔PDF 首页〕；现况未核 |
+| 代表论文 | Deep Double Descent: Where Bigger Models and More Data Hurt（**#1104**；arXiv:1912.02292v1） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜；PDF 未列邮箱） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**复杂度度量 / 学习理论** → serves **pretrain / harness / zhulong**；未发信：无邮箱 + 无 xianlun 中文版。 |
+
+### 1754. Nicholas Carlini（待跟踪（只建档）· Extracting Training Data from LLMs #1105 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Nicholas Carlini（`语言=英文(判据=英文姓名族属 + 美国 Google 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Google〔PDF 首页〕；现况未核 |
+| 代表论文 | Extracting Training Data from Large Language Models（**#1105** 一作；arXiv:2012.07805v2 / USENIX Security 2021） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜；PDF 未见作者邮箱） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**训练数据抽取 / 记忆化 / 隐私审计** → serves **data / harness / pretrain / zhulong**；未发信：无邮箱 + 无 xianlun 中文版。 |
+
+### 1755. Florian Tramèr（待跟踪（只建档）· Extracting Training Data from LLMs #1105 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Florian Tramèr（`语言=法文称谓问候+英文正文(判据=法语姓名族属；未发信)`） |
+| 机构 | 论文时 Stanford University〔PDF 首页〕；现况未核 |
+| 代表论文 | Extracting Training Data from Large Language Models（**#1105** 二作；arXiv:2012.07805v2 / USENIX Security 2021） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜；PDF 未见作者邮箱） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**LLM 隐私/记忆化/安全** → serves **data / pretrain / harness / zhulong**；未发信：无邮箱 + 无 xianlun 中文版。 |
+
+### 1756. Matthew Jagielski（待跟踪（只建档）· Extracting Training Data from LLMs #1105）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Matthew Jagielski（`语言=英文(判据=英文姓名族属 + 美国 Northeastern 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Northeastern University〔PDF 首页〕；现况未核 |
+| 代表论文 | Extracting Training Data from Large Language Models（**#1105**；arXiv:2012.07805v2 / USENIX Security 2021） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜；PDF 未见作者邮箱） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**隐私攻击与差分隐私** → serves **data / harness / pretrain**；未发信：无邮箱 + 无 xianlun 中文版。 |
+
+### 1757. Ariel Herbert-Voss（待跟踪（只建档）· Extracting Training Data from LLMs #1105）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ariel Herbert-Voss（`语言=英文(判据=英文姓名族属 + 美国 OpenAI/Harvard 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 OpenAI / Harvard University〔PDF 首页脚注〕；现况未核 |
+| 代表论文 | Extracting Training Data from Large Language Models（**#1105**；arXiv:2012.07805v2 / USENIX Security 2021） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜；PDF 未见作者邮箱） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**LLM 训练数据隐私** → serves **data / pretrain / harness**；未发信：无邮箱 + 无 xianlun 中文版。 |
+
+### 1758. Adam Roberts（待跟踪（只建档）· Extracting Training Data from LLMs #1105）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Adam Roberts（`语言=英文(判据=英文姓名族属 + 美国 Google 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Google〔PDF 首页〕；现况未核 |
+| 代表论文 | Extracting Training Data from Large Language Models（**#1105**；arXiv:2012.07805v2 / USENIX Security 2021） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜；PDF 未见作者邮箱） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**语言模型评估/数据** → serves **data / pretrain / harness**；未发信：无邮箱 + 无 xianlun 中文版。 |
+
+### 1759. Dawn Song（宋晓冬）（待跟踪（只建档）· Extracting Training Data from LLMs #1105）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Dawn Song（宋晓冬；`语言=中文(判据=华人姓名族属 + 美国 UC Berkeley 机构；未发信)`） |
+| 机构 | 论文时 UC Berkeley〔PDF 首页〕；现况未核 |
+| 代表论文 | Extracting Training Data from Large Language Models（**#1105**；arXiv:2012.07805v2 / USENIX Security 2021） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜；PDF 未见作者邮箱） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**安全与隐私 / LLM 数据泄漏** → serves **data / harness / pretrain / zhulong**；未发信：无邮箱 + 无 xianlun 中文版。 |
+
+### 1760. Úlfar Erlingsson（待跟踪（只建档）· Extracting Training Data from LLMs #1105）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Úlfar Erlingsson（`语言=北欧语称谓问候+英文正文(判据=冰岛姓名族属；未发信)`） |
+| 机构 | 论文时 Apple〔PDF 首页〕；现况未核 |
+| 代表论文 | Extracting Training Data from Large Language Models（**#1105**；arXiv:2012.07805v2 / USENIX Security 2021） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜；PDF 未见作者邮箱） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**隐私与数据安全** → serves **data / harness / pretrain**；未发信：无邮箱 + 无 xianlun 中文版。 |
+
+### 1761. Alina Oprea（待跟踪（只建档）· Extracting Training Data from LLMs #1105）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alina Oprea（`语言=英文(判据=罗马尼亚姓名族属 + 美国 Northeastern 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Northeastern University〔PDF 首页〕；现况未核 |
+| 代表论文 | Extracting Training Data from Large Language Models（**#1105**；arXiv:2012.07805v2 / USENIX Security 2021） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜；PDF 未见作者邮箱） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**安全/隐私与机器学习** → serves **data / harness / pretrain**；未发信：无邮箱 + 无 xianlun 中文版。 |
+
+### 1762. Reza Shokri（待跟踪（只建档）· Membership Inference Attacks #1106 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Reza Shokri（`语言=英文(判据=伊朗/波斯姓名族属 + 美国 Cornell Tech 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Cornell Tech〔PDF 首页〕；现况未核 |
+| 代表论文 | Membership Inference Attacks Against Machine Learning Models（**#1106** 一作；IEEE S&P 2017 pp.3–18；arXiv:1610.05820v2；DOI `10.1109/SP.2017.41`） |
+| 邮箱 | PDF 2016/2017 旧邮箱 `shokri@cornell.edu`（未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**成员推断 / 隐私审计 / shadow models** → serves **data / harness / pretrain / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1763. Marco Stronati（待跟踪（只建档）· Membership Inference Attacks #1106 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Marco Stronati（`语言=意大利语称谓问候+英文正文(判据=意大利姓名族属；未发信)`） |
+| 机构 | 论文时 INRIA〔PDF 首页；研究完成于 Cornell Tech〕；现况未核 |
+| 代表论文 | Membership Inference Attacks Against Machine Learning Models（**#1106** 二作；IEEE S&P 2017 pp.3–18；arXiv:1610.05820v2） |
+| 邮箱 | PDF 2016/2017 旧邮箱 `marco@stronati.org`（未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**成员推断 / 隐私** → serves **data / harness**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1764. Congzheng Song（待跟踪（只建档）· Membership Inference Attacks #1106 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Congzheng Song（`语言=中文(判据=拼音姓名族属 + 美国 Cornell 机构；未发信)`） |
+| 机构 | 论文时 Cornell University〔PDF 首页〕；现况未核 |
+| 代表论文 | Membership Inference Attacks Against Machine Learning Models（**#1106** 三作；IEEE S&P 2017 pp.3–18；arXiv:1610.05820v2） |
+| 邮箱 | PDF 2016/2017 旧邮箱 `cs2296@cornell.edu`（未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**成员推断 / 隐私与模型泄漏** → serves **data / harness / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1765. Vitaly Shmatikov（待跟踪（只建档）· Membership Inference Attacks #1106 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Vitaly Shmatikov（`语言=俄语称谓问候+英文正文(判据=俄语姓名族属；未发信)`） |
+| 机构 | 论文时 Cornell Tech〔PDF 首页〕；现况未核 |
+| 代表论文 | Membership Inference Attacks Against Machine Learning Models（**#1106** 四作；IEEE S&P 2017 pp.3–18；arXiv:1610.05820v2） |
+| 邮箱 | PDF 2016/2017 旧邮箱 `shmat@cs.cornell.edu`（未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**隐私/安全与 ML** → serves **data / harness / pretrain / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
