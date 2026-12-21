@@ -2,9 +2,9 @@
 
 WAITING: 0
 
-> ✅ **第1515轮 · 12-21 19:3x · 例行巡检（无新令）**：状态与 1514 一致——① A/B/C 全量闭环无遗留（`data/ckpt_expA_structure.json` 131204B + `ckpt_expB_alpha/` 9/9 + `ckpt_expC_delta/` 5/5 + 报告 `ckpt_analysis_experiments_20261220.md` 10950B 全在盘）；② data 0 后台 I/O（weightwatcher/modeldelta/ckptkit/pre_blend/gen_blend/tokenize 全 NONE）；③ 吞吐红线 ✅ 绿——pretrain 心跳 iter~561300·step~7.9s·0 NaN/0 skip·无三连>8.0s（上沿属 pretrain 自身 save/L2 eval 争用非 data）·ckpt 560000✅；④ relay v2 **693857** ppid=1(5d0h) / data loop **3569874** ppid=1 健康单实例；⑤ inbox Dec12 08:55 RUN_ID=366 mtime 未变无 data 新令；⑥ 1-bit UD-IQ1_S 217G 完好（0 `.incomplete`）；⑦ disk 40/81/90；⑧ git HEAD==origin/main 8d447db319，本线 clean，别线 in-flight 一律不碰。设 WAITING:0。
+> ✅ **第1516轮 · 12-21 19:4x · 例行巡检（无新令）**：状态与 1515 一致——① A/B/C 全量闭环无遗留（`data/ckpt_expA_structure.json` 131204B + `ckpt_expB_alpha/` 9/9 + `ckpt_expC_delta/` 5/5 + 报告 `ckpt_analysis_experiments_20261220.md` 10950B 全在盘）；② data 0 后台 I/O（weightwatcher/modeldelta/ckptkit/pre_blend/gen_blend/tokenize 全 NONE）；③ 吞吐红线 ✅ 绿——pretrain 心跳 iter~561350·step~7.9s·0 NaN/0 skip·无三连>8.0s（上沿属 pretrain 自身 save/L2 eval 争用非 data）·ckpt 560000✅；④ relay v2 **693857** ppid=1(5d0h) / data loop **3569874** ppid=1 健康单实例；⑤ inbox Dec12 08:55 RUN_ID=366 mtime 未变无 data 新令；⑥ 1-bit UD-IQ1_S 217G 完好（0 `.incomplete`）；⑦ disk 40/81/90；⑧ git HEAD==origin/main 487072c0da，本线 clean，别线 in-flight 一律不碰。设 WAITING:0。
 
-> 📦 第1301~1514轮例行巡检原文已归档 `daily-memories-data/2026-12-21.md`（~200 轮状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 iter 548660→561300 无三连>8.0s 上沿属 pretrain 自身 save/L2 eval 争用非 data · relay v2 693857 / data loop 520833→3569874 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
+> 📦 第1301~1515轮例行巡检原文已归档 `daily-memories-data/2026-12-21.md`（~200 轮状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 iter 548660→561350 无三连>8.0s 上沿属 pretrain 自身 save/L2 eval 争用非 data · relay v2 693857 / data loop 520833→3569874 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
 
 
 > 📦 第1316~1325轮（git 事故全流程：误删 27207→2 → restore → retry ~1GB 孤儿 blob → 干净 commit-tree 压平 pack ~2.8MB → SUCCESS 44c934620b，含第1321轮 git 事故恢复 SUCCESS + 多轮例行巡检）原文已归档 `daily-memories-data/2026-12-21.md`。**事故教训**：隔离 index 提交时 `read-tree` 与 `commit-tree` 的 base 必须同一次 fetch 取到的同一 commit；本线提交一律走 `GIT_INDEX_FILE` 固定路径隔离 index。
