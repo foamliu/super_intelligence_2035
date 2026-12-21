@@ -6,6 +6,8 @@
 
 > **WAITING: 0**
 
+> 📋 **心跳（23:00·12-21·例行巡检·无新令）**：训练健康——iter=**562760**/700000（worker 权威 562760@22:58:49·elapsed 8324.6ms）·lm loss **1.4751**·grad norm 0.089·loss scale 1.0·**0 NaN / 0 skip**（3490 条迭代日志 nan/skip 全 0）·lr 1e-3(WSD stable)·blockwise FP8·flash·Step Time 7.85–8.35s / GPU 868–924 TFLOP/s·两机 16 卡全活（.12 8卡 util 94–100% / mem ~75G）·train.sh 1987411(.12 rank0) + torchrun 2003902(node_rank=0·master_addr 10.239.2.12 ✅) + .29 rank1 1995247 全活·进程全活 ppid=1：relay v2 **693857** / data loop **3569874**(deepseek ✅) / L1 autoq **1288663**(560k ✅60.50%) / L2 autoq **2611414**(560k ✅ COMPLETE Avg 22.5%·sleep 待 570k) / pretrain loop **2403755**·ckpt **562000 ✅**（checkpoints/iter_0562000·save 21:11）·inbox 未变（mtime 12-12 08:55·last_run_id.17=366·无新令）·next ckpt **564000≈12-22 01:4x**（更正原记 04:3x 偏晚）·next eval **570k≈12-22 14:2x**。观察不干预。
+
 > 📋 **心跳（22:56·12-21·例行巡检·无新令）**：训练健康——iter≈**562700**/700000(worker 最后迭代行 562240@21:44:30·lm loss **1.4589**·grad norm 0.081·0 nan/0 skip·master log 22:55–22:56 Step Time 8.53–9.99s·GPU 616–850 TFLOP/s/GPU)·lr 1e-3(WSD stable)·blockwise FP8·flash·**ckpt 562000 ✅**·nvidia-smi 本机 8 卡 util 86–100%·mem ~75G/卡·进程全活：relay v2 **693857**(ppid=1·5d4h) / data loop **3569874**(deepseek·ppid=1·无 Forbidden) / L1 autoq **1288663**(560k ✅60.50%) / L2 autoq **2611414**(560k ✅COMPLETE Avg 22.5%·sleep 待 570k) / pretrain loop 2403755·train.sh 1987411(.12 rank0)+torchrun 2003902(master_addr 10.239.2.12)+.29 rank1(ssh 1995247) 全活·inbox 无新令(RUN 366 只读·.12 SKIP·last_run_id.17=366·mtime 12-12)·git behind=0 已同步·next ckpt **564000≈12-22 04:3x**·next eval 570k(12-22 14:2x)。
 
 > 📋 **心跳（22:55·12-21·例行巡检·无新令）**：训练健康——iter≈**562700**/700000(worker 最后迭代行 562240@21:44:30·lm loss **1.4589**·grad norm 0.081·0 nan/0 skip·master log 22:51 仍写 Step Time 8.7–12.8s·GPU 566–834 TFLOP/s/GPU·瞬时 I/O 尖峰非持续)·lr 1e-3(WSD stable)·blockwise FP8·flash·**ckpt 562000 ✅**·nvidia-smi 本机 8 卡 util 89–96%·mem ~75G/卡·进程全活：relay v2 **693857**(ppid=1·5d4h) / data loop **3569874**(deepseek·ppid=1) / L1 autoq **1288663**(560k ✅60.50%) / L2 autoq **2611414**(560k ✅COMPLETE Avg 22.5%·sleep 待 570k) / pretrain loop 2403755·train.sh 1987411(.12 rank0)+torchrun 2003902(master_addr 10.239.2.12)+.29 rank1(ssh 1995247) 全活·inbox 无新令(RUN 366 只读·.12 SKIP·last_run_id.17=366·mtime 12-12)·git behind=0 已同步·next ckpt **564000≈12-22 04:3x**·next eval 570k(12-22 14:2x)。
@@ -79,4 +81,4 @@
 
 **当前数据口径**: TSV=`configs/blend_s2_preblend.tsv`(9src) · cursor=`cursor_offsets_350k_120shard.json` · 9src/120shard/web40/code40/math20
 
-**下一步**: 监控训练健康·ckpt 562000 ✅已落盘(21:11)·下个 ckpt 564000(≈12-22 04:3x)·L1/L2 560k 已全评完(L1 60.50%·L2 Avg 22.5%)·下下个整万点 = 570k(≈12-22 14:2x)·无新令·例行巡检即可
+**下一步**: 监控训练健康·ckpt 562000 ✅已落盘(21:11)·下个 ckpt 564000(≈12-22 01:4x)·L1/L2 560k 已全评完(L1 60.50%·L2 Avg 22.5%)·下下个整万点 = 570k(≈12-22 14:2x)·无新令·例行巡检即可
