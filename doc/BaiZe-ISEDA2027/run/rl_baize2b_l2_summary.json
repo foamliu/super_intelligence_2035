@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-21 02:55:00",
+  "timestamp": "2026-12-22 02:56:05",
   "eval_config": "HF transformers direct, CPU-only, nice 19, limit=100, OMP_NUM_THREADS=4",
   "tasks": [
     "gsm8k",
@@ -169,7 +169,7 @@
       "l2_backend": "llama.cpp (llama-server, GGUF F16, CPU generation)",
       "limit": 100,
       "l1_avg": 0.66125,
-      "l2_avg": 3374.9,
+      "l2_avg": 58.5,
       "l1_results": {
         "arc_challenge": {
           "acc": 0.44,
@@ -243,7 +243,7 @@
         "l2": "llama-server -m /nas_train/app.e0031982/models/baize2b_gguf/minicpm5-2b-f16.gguf -t 8 -c 8192 --parallel 2 --port 8193 && python3 pretrain/minicpm5_2b_l2_llamacpp.py --base-url http://127.0.0.1:8193 --limit 100 --outdir <out>"
       },
       "generated_at": "2026-12-11 14:42:48",
-      "n_done": 3
+      "n_done": 6
     },
     "sft_metamath_magicoder_final": {
       "gsm8k": 0.18,
@@ -263,6 +263,16 @@
       "bbh": 0.6,
       "mmlu": 0.25,
       "l2_avg": 22.3,
+      "n_done": 6
+    },
+    "sft_combined_large_hlr_final": {
+      "gsm8k": 0.33,
+      "math": 0.1,
+      "humaneval": 0.34,
+      "mbpp": 0.17,
+      "bbh": 0.63,
+      "mmlu": 0.25,
+      "l2_avg": 30.3,
       "n_done": 6
     }
   },
