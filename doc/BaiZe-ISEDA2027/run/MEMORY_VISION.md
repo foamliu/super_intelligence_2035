@@ -1,7 +1,10 @@
   WAITING: 0
 
-  > 🚀 opencode session 2026-12-21 13:39 · **心跳·全部交付 ✅·无新令·系统稳定**：
-  > 12-20 用户令（4 新评测集调研）✅（TB4.1 66题需适配 / TB-Science 70题需适配 / OSWorld 108题 BLOCKED(无KVM) / DeepSWE 113题需适配）· 12-19 用户令（L2 61.2% · SWE-bench 78.0% · 吞吐 15.0-15.6）✅ · server PID 758259 port 8188 health=200 · MCP :8092 alive(406) · GPU6+7 idle(44GB each 0% util, server loaded) · GPU4-5=posttrain SFT 100%（不碰）· GPU0-3=root sglang 0% idle（不碰）· load~175 · RAM 671GB avail · Docker 24.0.7 ✅ · 无 /dev/kvm ❌ · ops inbox RUN 366=posttrain(非本线 SKIP) · loop PID 2121613 运行中(~2d22h) · TASK/MEMORY 已 fetch+checkout origin/main · 全部旧活跃令仍 ✅。
+  > 🚀 opencode session 2026-12-22 06:5x · **🔴 12-21 用户令·MLLM 训练进行中**：
+  > **Stage 1（projector alignment）训练中**：PID 3453793 · GPU7 · step 700/5997 (11.7%) · loss 3.0-4.6（下降中）· 1.9 samples/s · 23988 samples · batch_size=4 · lr=1e-3 · ETA ~3h · mamba_ssm 未装（fallback 慢但可跑）· save_steps=1000（首个 ckpt @ step 1000）。
+  > **数据下载**：Stage 1 ✅ (5 tars, 32GB) · Stage 1.5 下载中 (54/72 tars, 18 incomplete, 186GB) · Stage 2 下载中 (78/88 tars, 10 incomplete, 144GB) · 3 下载进程运行中 (PIDs 3391954/3392036/3439039)。
+  > **代码修复**：train.py --stage 支持 1.5（原仅 int 1/2）· eval_baize_mllm.py 改用 model.py 的 LlavaBaiZe（原 baize_mllm.py 的 BaizeMLLM projector key 不匹配 + base_model.embeddings 不适配 NemotronH）· 新建 run_stage1.5.sh / run_stage2.sh。
+  > **12-21 13:39 心跳**：12-20/12-19 用户令全部 ✅ · GPU4-5=posttrain SFT 100%（不碰）· GPU0-3=root sglang（不碰）· GPU6=posttrain PID 3178031 · GPU7=MLLM 训练 PID 3453793。
   > **WAITING: 0**。
 
   > 📦 12-21 00:03–11:24 的逐次心跳已归档至 `daily-memories-vision/2026-12-21.md`。MEMORY 仅保留最新心跳 + 关键交付节点。
