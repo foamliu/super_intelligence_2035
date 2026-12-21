@@ -6,7 +6,7 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（12:21·12-21·例行巡检·无新令）**：训练健康——**iter≈557950/700000**（worker 权威 557950@12:13:33·7.78s/step·lm loss 1.4874·grad norm 0.083）·**0 NaN / 0 skip**·lr 1e-3·Step Time 7.75–8.25s / GPU util 878–936 TFLOP/s·train.sh 1987411 + torchrun 2003902(node_rank=0·master_addr=10.239.2.12 ✅) + .29 worker ssh 1995247(node_rank=1) 全活（blockwise FP8·flash·WSD·train-iters 700000 ✅）·进程全活 ppid=1：relay v2 **693857**(4d17h) / data loop **3569874**(deepseek ✅·last push 12-21 12:14·正常) / L1 autoq **1288663** / L2 autoq **2611414** / pretrain loop **2403755**·**ckpt 558000 刚存盘成功**（master 尾 `successfully saved checkpoint from iteration 558000`，`latest_checkpointed_iteration.txt=556000` 将刷新为 558000）·inbox 未变（mtime 12-12 08:55·.last_run_id.12=.17=366·RUN 366 已闭环不属本线）·**无新令**·next ckpt **560000**·next eval **560k**。别线在途改动一律不碰。观察不干预。
+> 📋 **心跳（12:24·12-21·例行巡检·无新令）**：训练健康——**iter≈558030/700000**（master 尾 `successfully saved checkpoint from iteration 558000`@12:20·Step Time 7.77–8.25s / GPU util 878–933 TFLOP/s·lm loss 1.49 区）·**0 NaN / 0 skip / 0 overflow**（tail 300 行 grep nan|skipped|overflow=0）·lr 1e-3·train.sh 1987411 + torchrun 2003902(node_rank=0·master_addr=10.239.2.12 ✅) + .29 worker ssh 1995247(node_rank=1) 全活（blockwise FP8·flash·WSD·train-iters 700000 ✅）·进程全活 ppid=1：relay v2 **693857**(4d17h) / data loop **3569874**(deepseek ✅) / L1 autoq **1288663** / L2 autoq **2611414** / pretrain loop **2403755**·**ckpt 558000 存盘成功**（`latest_checkpointed_iteration.txt=558000` 已刷新 ✅）·inbox 未变（mtime 12-12 08:55·.last_run_id.12=.17=366·RUN 366 已闭环不属本线）·**无新令**·next ckpt **560000**·next eval **560k**。别线在途改动一律不碰。观察不干预。
 
 > 📦 12-21 07:52~08:57 例行巡检心跳已归档 → daily-memories/2026-12-21.md（均无新令·训练 555950→556330 健康·0NaN·relay/data loop/L1+L2 autoq 均 ppid=1）
 
