@@ -6,7 +6,7 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（21:38·12-21·例行巡检·无新令）**：训练健康并确认推进中——iter=**~562300**/700000(worker 最后迭代行 561820@20:47:28·lm loss **1.4666**·grad norm 0.089·0 nan/0 skip；master log 21:36 step 7.89–8.42s 连续·GPU util ~861–919 TFLOP/s/GPU·8 卡 ~100%)·lr 1e-3(WSD stable)·blockwise FP8·flash·**ckpt 562000 ✅ 已存盘**(checkpoints/iter_0562000@21:11+latest_checkpointed_iteration.txt=562000)+hf_iter_560000)·进程全活：relay v2 **693857**(ppid=1·etime 5d·.12 state=366 无新令) / data loop **3569874**(deepseek·无 Forbidden) / L1 autoq **1288663**(560k L1 已评完·Avg 60.50%) / L2 autoq **2611414**(560k L2 进行中·gsm8k ✅·math ✅·humaneval ✅ 34.6%·**mbpp 进行中 [67/100]·pass@1=4.5%**·mmlu/bbh 待跑) / pretrain loop **2403755**·inbox 无新令(RUN 366/365 只读·.12 state=366)·git behind=0/ahead=0·next ckpt **564000≈12-22 04:3x**·next eval 570k(12-22 14:2x)。
+> 📋 **心跳（21:42·12-21·例行巡检·无新令）**：训练健康并确认推进中——iter=**562210**/700000(worker 最后迭代行 562210@21:40:26·lm loss **1.4671**·grad norm 0.084·0 nan/0 skip；master log 21:42 step 7.86–9.13s·GPU util ~794–923 TFLOP/s/GPU·8 卡 ~100%)·lr 1e-3(WSD stable)·blockwise FP8·flash·**ckpt 562000 ✅ 已存盘**(latest_checkpointed_iteration.txt=562000)+hf_iter_560000 ✅)·进程全活：relay v2 **693857**(.12 state=366 无新令) / data loop **3569874**(deepseek·无 Forbidden) / L1 autoq **1288663**(560k L1 已评完·Avg 60.50%) / L2 autoq **2611414**(560k L2 进行中·gsm8k ✅·math ✅·**humaneval ✅ 28.0%**(21:06)·**mbpp 进行中 [80/100]·pass@1=3.8%**·mmlu/bbh 待跑) / pretrain loop **2403755**·inbox 无新令(RUN 366 只读·inbox mtime 12-12)·git behind=0/ahead=0·next ckpt **564000≈12-22 04:3x**·next eval 570k(12-22 14:2x)。
 
 > 📦 12-21 07:52~08:57 例行巡检心跳已归档 → daily-memories/2026-12-21.md（均无新令·训练 555950→556330 健康·0NaN·relay/data loop/L1+L2 autoq 均 ppid=1）
 
@@ -66,4 +66,4 @@
 
 **当前数据口径**: TSV=`configs/blend_s2_preblend.tsv`(9src) · cursor=`cursor_offsets_350k_120shard.json` · 9src/120shard/web40/code40/math20
 
-**下一步**: 监控训练健康·ckpt 562000 ✅已落盘(21:11)·下个 ckpt 564000(≈12-22 04:3x)·L1/L2 560k 评测 autoq 进行中(L1 已评完 60.50%·L2 MBPP 进行中[54/100] pass@1=5.6%·mmlu/bbh 待跑)·下下个整万点 = 570k(≈12-22 14:2x)·无新令·例行巡检即可
+**下一步**: 监控训练健康·ckpt 562000 ✅已落盘(21:11)·下个 ckpt 564000(≈12-22 04:3x)·L1/L2 560k 评测 autoq 进行中(L1 已评完 60.50%·L2 MBPP 进行中[80/100] pass@1=3.8%·mmlu/bbh 待跑)·下下个整万点 = 570k(≈12-22 14:2x)·无新令·例行巡检即可
