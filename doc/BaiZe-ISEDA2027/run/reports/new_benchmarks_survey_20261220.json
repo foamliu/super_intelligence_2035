@@ -19,6 +19,7 @@
       "gpu6_used_mib": 44217,
       "gpu7_used_mib": 43788,
       "load_avg": "172.40 / 174.22 / 175.64"
+    }
   },
   "benchmarks": {
     "terminal_bench_4_1": {
