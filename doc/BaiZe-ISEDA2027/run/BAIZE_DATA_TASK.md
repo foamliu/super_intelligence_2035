@@ -1,61 +1,8 @@
 # BAIZE_DATA_TASK.md
 
-> ## 🔴 用户令 · 2026-12-20（最新 · 最高优先）· **放行 ckpt 分析实验 A / B / C —— ⚠️ 不得影响 pretrain 吞吐**
+> 📦 **§用户令 · 2026-12-20（放行 ckpt 分析实验 A/B/C）· ✅ 已交付闭环** → 原文归档 `ARCHIVE_OPERATOR_DATA.md`「归档 2026-12-20」。交付 `data/ckpt_analysis_experiments_20261220.md`(10950B) + `data/ckpt_expA_structure.json`(131204B·A=2.2203B/323 张量) + `data/ckpt_expBC_summary.json`(7643B·B α 9 点 6.39→3.50→4.0-4.4 无 α<2 / C base→latest rel_delta 1.95 EXTREME)。**锚点：A/B/C 已闭环 · 吞吐红线 step<8.0s 全程实测无三连>8.0s**。
 >
-> **用户原话**：「放行 data 的 3 个实验，注意不要影响 pretrain 的吞吐」
->
-> **背景**：`run/data/ckpt_analysis_survey_20261220.md` §4 已给出 3 个 CPU-only 实验（A/B/C）。**本轮放行，直接执行**。
->
-> **一、硬约束：不能拖慢 pretrain（这是本轮第一红线）**
-> - **可接受判据**：pretrain 的 step time 保持 **< 8.0s**（当前实测 ~7.7–8.0s，master Step Time 7.69/7.86s、TFLOP 923–943 为健康参照）。
-> - **强约束措施（必须做）**：
->   1. 全部实验 `nice -n 19` + `ionice -c 3` + **`CUDA_VISIBLE_DEVICES=""`**（纯 CPU，🚫 不碰任何 GPU）。
->   2. **限线程**：CPU 线程数**宁低勿高**（建议 ≤8 线程起步；如 step time 上升就继续降）；不要开满 200+ 核。
->   3. **错峰 I/O**：读 hf_iter 的 `model.safetensors`（单文件 4.4GB，顺序读）要**避开 pretrain 的 ckpt save 窗口**（每 2000 步 ≈4h，下一个 546000 ≈ 09:50 前后）；**大文件读取串行**，不做并发多读。
->   4. **每做完一步就测一次 pretrain step time**：watch `pretrain` 的 step time / TFLOP / GPU util（或看 TB）；**若 step time > 8.0s 持续（连续 3 轮）→ 立即降并发/降线程，仍不行就暂停自己的实验**，把现象记进 MEMORY 再择机继续。
->   5. **不可接受的代价**：任何让 pretrain 的 step time 明显劣化（>8.0s）或 GPU util 掉下来的行为都算违规，要立刻收回。
-> - 在 MEMORY 与报告里**如实记**：实验期间 pretrain step time 的实测值（做之前/做之中/做之后），证明没有拖慢。
->
-> **二、实验内容（全部 CPU-only，本机可做）**
-> - **实验 A — 结构清单 + 完整性校验（~10 分钟）**：`ckptkit`（独立 venv，不碰共享 py310）对 `hf_iter_540000/model.safetensors` 跑 `info --json` / `stats` / `validate`，再对 `hf_iter_2000` 对照。产出：参数总量（应≈2.22B）、张量数、dtype 分布、mamba(24)/attn(4)/mlp(28) 层张量/参数占比、shard 校验结果。
-> - **实验 B — 训练健康度 α 谱轨迹（~1–2 小时 CPU）**：`weightwatcher`，遍历 `hf_iter` 子集（建议 2000/10000/50000/100000/200000/300000/400000/500000/540000 共 9 个点；**先跑 2 个点验证再全跑**），对每个 Linear 层 `analyze(min_evals=50)` 取 α/α_weighted/D/num_spikes（bf16→fp32）。叠加 L1/L2 已有 eval 曲线（540k=60.50%/22.67%）做对齐图。产出：α 随 step 演化曲线 + 逐层 α 热图 + 相关陷阱计数。
-> - **实验 C — ckpt 差异 + 轨迹距离（~1–3 小时 CPU）**：`modeldelta`，跑 `hf_iter_2000 → hf_iter_540000`，以及 2~3 个中间对（如 100k→200k、200k→300k、300k→400k）。产出：逐层 ΔW/‖W‖、余弦、SVD 有效秩、诊断标签、U 形层剖面、mamba vs attn vs mlp 三类层改动对比。
-> - **说明**：三实验可**串行推进**（便于每步测 pretrain 吞吐）、也可小步并行，**由你决定，但必须守住红线**。
->
-> **三、产出**
-> - 落盘：`run/data/ckpt_analysis_experiments_20261220.md`（中文报告：A/B/C 各自结果 + **pretrain step time 对照证据** + 结论）+ 原始数字 JSON（α 谱、ΔW、诊断标签等）。
-> - `MEMORY_DATA.md` 顶部 + `daily-memories-data/2026-12-20.md`。
-> - 判据：① A/B/C 各有落盘数字；② **pretrain step time 全程有实测记录且 <8.0s**（写清测量时间点）；③ 负结果/不显著照实写（α 判据对 mamba2 只能横向自比，不套绝对阈值）。
->
-> **纪律**：不编造数字；只 add data 白名单；改 TASK/MEMORY 前先 `git fetch origin && git checkout origin/main -- <文件>`。
->
-> **WAITING: 0（立即执行）**。
->
-> ---
-
-> ## 🔴 用户令 · 2026-12-20（最新 · 最高优先）· **调研「对 Baize-2B 检查点做分析」的现成方法与能得出的结论**
->
-> **用户原话**：「安排 data 调研一下对 Baize-2B 检查点进行分析有什么现成方法，能够得出什么样的结论」
->
-> **用户给的参考线索（DeepSeek 报告，供参考、**需用 cimi_search/cimi_fetch 核实**，🚫 不照抄不编造）**：
-> - **工程检视**：`ckptkit`（只读 SafeTensors 头部元数据，毫秒级报参数总量/张量名/形状/dtype，无需 GPU）、`checkpoint-lens`（从张量键名推断架构）、`modeldelta`（比较两 ckpt 每层权重变化范数、余弦相似度、有效秩，给诊断标签）
-> - **权重谱分析**：`WeightWatcher`（逐层拟合权重矩阵特征值的幂律分布，α 指数：α<2 过拟合/记忆化、α≈2 最佳泛化、α>6 近随机噪声；可做随机化谱分析、比较基座 vs 微调权重距离）
-> - **可解释性/机制探测**：`CircuitKIT`（定位注意力头+MLP 电路、支持剪枝/量化/编辑后导出新 ckpt）、**训练轨迹分析**（比多个中间 ckpt 看能力涌现时间窗，如 induction heads 约 2.5–5B token 形成；跨层交叉修补区分微调变化来源）、`nnviz`（3D 权重视图，reveal massive activations）、`ModelMRI`（推理时看注意力权重、加载 SAE 操控概念特征）
-> - 三档入口：快速了解构成/改动 → ckptkit/modeldelta；诊断训练健康度 → WeightWatcher α 谱；关心机制/能力形成 → CircuitKIT + 多检查点轨迹分析
->
-> **要求（本轮交付调研报告，先调研+给结论，不要求立刻跑全量实验）**：
-> 1. **核实上述工具/方法是否真实存在、现行可用**：逐个用 cimi_search/cimi_fetch 查（**每条 query 记账：query 原文 + 结论 + 来源 URL**；查不到就写「搜不到」，🚫 不编造；区分「确认的事实」与「推断」）。至少覆盖：ckptkit / checkpoint-lens / modeldelta / WeightWatcher / CircuitKIT / nnviz / ModelMRI，外加你能搜到的其余现成方法（如 lm-eval、transformer-lens、SAE 工具、ckpt 差异工具等）。
-> 2. **每个方法给一张卡片**：仓库/链接 · 是否维护中 · 是否支持 PyTorch/SafeTensors · 是否支持 **Nemotron-H（mamba2+attention 混合、非标准 dense transformer）** · 是否需要 GPU · 对 **Baize-2B 检查点**（`.12` 上 S2 训练 ckpt：**244k/300k/.../544k 等多中间检查点**，以及 base 与各 SFT/RL ckpt 对照）的可行性 · 能得出什么样的结论 · 风险/局限。
-> 3. **重点：能得出什么结论（对 Baize-2B 现状最有用的问题）**：
->    - **训练健康度诊断**：WeightWatcher α 谱能否用在这些 ckpt 上（mamba2 的 in_proj/out_proj 是 Linear，attention 也是）→ 能否看是否过拟合/欠拟合/退化（可对照已观测的 L1 60.50% / L2 22.67% 曲线）；
->    - **中间检查点轨迹**：S2 有大量中间 ckpt（每 2000 step 一个）→ 能否做能力涌现/权重谱演化分析（如 α 随 step 的变化、loss 曲线 vs 谱指标）；
->    - **ckpt 差异对比**（基座 vs 各 posttrain SFT/RL ckpt）：能看什么、能得到什么结论；
->    - **结构检视**：元信息/参数量/张量结构（Nemotron-H 有 mamba2 的 in_proj/conv1d/out_proj 等；checkpoint-lens 这类推断工具是否兼容）。
-> 4. **给出「值得做的 2–3 个最可行分析实验」**：基于本机可用资源（`.12` 上 data 有权限、CPU 可用）+ Baize-2B ckpt 的可得性，给最小可行的下一步（含预计耗时、需要读哪些 ckpt 路径）。**纯 CPU 不占 GPU**（GPU4-5 是 posttrain SFT、GPU6-7 是 vision，🚫 不碰）。
-> 5. **产出**：`run/data/ckpt_analysis_survey_20261220.md`（调研报告，含方法对照表 + query 记账 + 结论 + 下一步建议）+ 落盘 query 记账；更新 `MEMORY_DATA.md` 顶部 + `daily-memories-data/2026-12-20.md`。
-> 6. **纪律**：不编造来源/数字；参照数据要标注；只 add data 白名单；改 TASK/MEMORY 前先 `git fetch origin && git checkout origin/main -- <文件>`。
->
-> **WAITING: 0（立即执行）**。
+> 📦 **§用户令 · 2026-12-20（调研 Baize-2B 检查点分析方法）· ✅ 已交付闭环** → 原文归档 `ARCHIVE_OPERATOR_DATA.md`「归档 2026-12-20」。交付 `data/ckpt_analysis_survey_20261220.md`(19807B·方法对照表+query 记账)。**锚点：ckptkit/modeldelta/WeightWatcher/CircuitKIT/nnviz/ModelMRI 逐条 cimi_search 核实 · Nemotron-H 兼容性 · 纯 CPU 不占 GPU**。
 >
 > ---
 
