@@ -6,7 +6,7 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（09:20·12-21·例行巡检·无新令）**：训练健康——**iter 556590/700000**（worker 权威@09:14:25，~8.02s/step）·lm loss **1.5086**·grad norm 0.087·loss scale 1.0·**0 NaN / 0 skip**·lr 1e-3·两机 16 卡全活·torchrun master=.12 rank0 ✅·.29 worker ssh ✅·进程全活 ppid=1：relay v2 **693857**(4d14h, ops_relay_v2.sh) / L1 autoq **1288663** / L2 autoq **2611414**·data loop 换新 PID（旧 520833 已回收，data 线自重启，最新 commit `e6bd0d5251` data #1388@09:13，`/tmp/baize_data_loop.log` mtime 09:16 活跃）·ckpt iter_0556000 ✅（latest=556000，checkpoints/ 已落盘）·git HEAD==origin/main **a9880b36cb** 0 behind·inbox 12-12 08:55 未变·RUN_ID 366 已闭环·**无新令**·next ckpt **558000≈12:20**·next eval **560k≈16:40**。观察不干预。
+> 📋 **心跳（09:2x·12-21·例行巡检·无新令）**：训练健康——**iter 556590/700000**·lm loss 1.5086·**0 NaN / 0 skip**·两机 16 卡全活·torchrun master=.12 rank0 ✅·.29 worker ssh ✅·relay v2 **693857**(4d14h) / L1 autoq **1288663** / L2 autoq **2611414** 均 ppid=1·**data loop 3569874 跑 deepseek-v4-pro-cloud ✅（12-16 令已闭环：换模型 + 重启均完成）**，09:22 自推 commit `b135d8ca61`·ckpt iter_0556000 ✅（latest=556000）·git HEAD==origin/main **b135d8ca61** 0 behind·inbox 未变（RUN_ID 366 已闭环）·**无新令**·next ckpt 558000≈12:20·next eval 560k≈16:40。观察不干预。
 
 > 📦 12-21 07:52~08:57 例行巡检心跳已归档 → daily-memories/2026-12-21.md（均无新令·训练 555950→556330 健康·0NaN·relay/data loop/L1+L2 autoq 均 ppid=1）
 
