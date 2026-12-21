@@ -93,37 +93,10 @@ ETA: (实测 2026-12-18 10:27 刷新(T59) · 主窗口 T2=09:52→now + 短窗 T
   执行动作：报告中把 wall>=1790 的题单列一列（标 timeout-budget），从能力结论中剥离（铁律2 infra≠能力）。下一轮是否改 2400s 由用户令决定。 -->
 ```
             PHASE:        Phase 10 · 五组并发评测 ✅ 4/5 收口(qwen 收尾) + 🔴 qiming 语言消融(flash zh vs en) pause 中(quota 429)→23:15 resume + 🔴 qwen 6×500 predict 全收口 → eval 已起跑(22:13)：4/5 组 SWE-bench + TB 全收口出报告(deepseek 1213 61.4/63.6/62.8/62.4/60.4/80.4% · kimi/glm/flash 全完成 · TB 6×89 enableBash 重跑)；🔴 qwen arm5 22:07 全收口(500/500) → eval 22:13 起；🔴 flash --lang en 60 题(10/60 有效，quota 429 停等 23:15)；🔴 RSI 硬阻塞 BLOCKED(H200≥130GiB)
-                当前动作:    12-21 22:44 例行巡检(无新令，续 22:39)：🔴 qwen eval 运行中(PID 3031394 ppid=1 活，~31min，子进程 3042968 → docker 版 swebench.harness.run_evaluation arm0 逐题推进 max_workers=8，~500 instance，正常)。🔴 flash --lang en 60 题 pause 中：predict 目录 10 文件(mtime 最新 20:46 django-14580；9 真 patch + 1 能力失败 django-11734 + 0 infra)；无 qiming predict 进程在跑(paused 正确)；resume 脚本 2737703(ppid=1) sleep 至 23:15 自动 exec launch(/tmp/resume_qiming_lang_en_1221_r2.sh target=23:15 已核)。relay 4104252(ppid=1) 健康唯一。0 本线 runaway(CPU>8000% 或 RSS>50GB 均无；内存 avail 200G)。ERROR=0。
+                当前动作:    12-21 22:54 例行巡检(无新令，续 22:44)：🔴 qwen eval 运行中(PID 3031394 ppid=1 活，~41min，子进程 3042968 → run_verified_full.py eval --harness zhulong arm0 进行中，正常推进)。🔴 flash --lang en 60 题 pause 中：predict 目录 10 文件(9 真 patch + 1 能力失败 django-11734 TIMEOUT + 0 infra，mtime 最新 20:46 django-14580)；无 qiming predict 进程在跑(paused 正确)；resume 脚本 2737703(ppid=1) sleep 至 23:15 自动 exec launch(/tmp/resume_qiming_lang_en_1221_r2.sh target=23:15 已核)。relay 4104252(ppid=1) 健康唯一。0 本线 runaway(CPU>8000% 或 RSS>50GB 均无；内存 avail 200G)。ERROR=0。
                 下一步:   ① 23:15 resume 自动重启 flash en 60 题(跳过 10 有效 + 重跑 2 infra 空)→ 串行收口(~15-24h，ETA 12-22 白天/夜间)→ eval → McNemar 救回率 → 报告 report_qiming_lang_ablation_zh.html（预注册判据：救回率≥20%+p<0.05=语言重要 / <10%=语言非主因 / 10-20%=次要扩样本 / 负对照 10 题 ≥8/10 仍 pass）。② qwen eval ~6h(ETD 12-22 04:15)→ gen_report → report_harness_6way_qwen。③ 夜间错峰重跑 arm0 quota 题(psf__requests-6028，已 rerun 1 次仍 rate_limited，模型名显示异常 zhulong-glm-5.3-flash 待查)。④ 推心跳(只 add 本线，worktree 隔离 push)。⑤ RSI 等 H200 裁定。
      阻塞:        ① RSI-Infra-Bench 硬阻塞=无 H200 级(≥130GiB) GPU（本机/.12/.29 均 H100 80GB），需用户/运维给硬件或换评测集。② qwen arm0 残余 1 quota 题(psf__requests-6028，已 rerun 1 次仍 rate_limited + model_name 显示 zhulong-glm-5.3-flash 异常)。③ flash key 429 quota 周期(白天同事抢，夜间 ~2h 窗口放 ~8-10 题；23:15 resume 后须持续盯，再耗尽再 pause)。④ qwen arm2 policy preflight FAIL(7 例无 policy，报告 selfcheck 标未过)。⑤ arm2 sphinx-8638 已 3 次 1800s 超时 infra ⇒ BLOCKED 单列(不再重跑)。
  ERROR_COUNT:  0
 ```
 
-> 📦 wake1517~wake1539 心跳原文（23 条空闲巡检，无新令，6×500 predict 运行中）→ ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-12 wake1517~1536 / wake1537~1539」节
-> 📦 wake1540~wake1545 心跳原文（6 条空闲巡检，无新令，6×500 predict 运行中）→ ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-12 wake1540~1545」节
-
-> 📦 wake1546~wake1555 心跳原文（9 条空闲巡检，无新令，6×500 predict 运行中）→ ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-12 wake1546~1555」节
-
-> 📦 wake1511~wake1516 心跳原文（6 条空闲巡检，无新令，6×500 predict 运行中）→ ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-12 wake1511~1516」节
-
-> 📦 wake1510~wake1502 心跳原文（9 条空闲巡检，无新令，6×500 predict 运行中）→ ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-12 wake1502~1510」节
-
-> 📦 wake1501 心跳原文（空闲巡检，无新令，6×500 predict 运行中）→ ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-12 wake1501」节
-> 📦 wake1500~wake1496 心跳原文（5 条空闲巡检，无新令，6×500 predict 运行中）→ ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-12 wake1496~1500」节
-
-> 📦 wake1495~wake1485 心跳原文（11 条空闲巡检，无新令，6×500 predict 运行中）→ ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-12 wake1485~1495」节
-
-> 📦 wake1484~wake1483 心跳原文（2 条空闲巡检，无新令，6×500 predict 运行中）→ ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-11 wake1483~1484」节
-
-> 📦 wake1556~wake1557 心跳原文（2 条空闲巡检，无新令，6×500 predict 运行中）→ ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-12 wake1556~1557」节
-> 📦 wake1558~wake1559 心跳原文（2 条空闲巡检，无新令，6×500 predict 运行中）→ ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-12 wake1558~1559」节
-
-> 📦 wake1560~wake1563 心跳原文（4 条空闲巡检，无新令，6×500 predict 运行中）→ ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-12 wake1560~1563」节
-
-> 📦 wake1564 心跳原文 → ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-12 wake1560~1563」节
-
-> 📦 wake1575~wake1596 心跳原文（22 条空闲巡检，无新令，6×500 predict 运行中）→ ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-12 wake1575~1596」节
-
-> 📦 已闭合历史段（trace 核验 6 臂 / ETA 预测 / wake1482·1481 / wake1418·1417 = 6 臂重启与 run_tag 日期前缀交付）→ ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-13 wake1876」节。
-
-<!-- 📦 wake 心跳原文 ×1 条（例行巡检/已归档）→ daily-memories-harness/2026-12-13.md -->
+> 📦 wake1483~wake1596 心跳原文（~110 条空闲巡检，无新令，6×500 predict 运行中）+ 已闭合历史段（trace 核验 6 臂 / ETA 预测 / 6 臂重启与 run_tag 日期前缀交付）→ ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-11/12/13」各节 + daily-memories-harness/2026-12-13.md
