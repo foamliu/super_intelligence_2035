@@ -86,9 +86,9 @@ ETA: (实测 2026-12-18 10:27 刷新(T59) · 主窗口 T2=09:52→now + 短窗 T
   执行动作：报告中把 wall>=1790 的题单列一列（标 timeout-budget），从能力结论中剥离（铁律2 infra≠能力）。下一轮是否改 2400s 由用户令决定。 -->
 ```
  PHASE:        Phase 10 · 五组并发评测：✅✅ 4/5 组 SWE-bench + TB 全收口出报告：(A) deepseek-v4-pro 1213（✅ 6 臂全收口+重 eval+报告，最终 61.4/63.6/62.8/62.4/60.4/80.4%，arm5 qiming 修复后 80.4%）· (B) qwen/kimi/glm/flash 4 组（✅ kimi/glm/flash 全完成出报告；🔴 qwen arm5 qiming resume 中 file481 剩19）· (C) ✅ TB 6×89 首轮(1214) · (D) ✅ TB 2.1 enableBash 重跑(1219) · (E) 🔴 RSI-Infra-Bench 硬阻塞 BLOCKED(H200≥130GiB)
-  当前动作:    12-21 08:40 例行巡检(无新令，WAITING=1 异步 predict 运行中)。✅ qwen arm5 resume 存活(437097 ppid=1，bun 子进程 2852174 正跑 sympy Contains.as_set case，~8min，1920s 预算内)。📊 file **488/500**(485→488，sympy-23413/23534/23824 已落盘)；resume 队列串行推进，剩 ~9 题 sympy 超时题密集。✅ arm0-4 已收口(501/501/500/501/501)。✅ relay 4104252 ppid=1 唯一健康。🧹 上轮已清 1 真 runaway 孤儿(python 3220006 sympy dmp_factor_list 100%CPU 4.5h)。✅ 0 runaway(mem 186G avail/load 28)。两 12-20 令均已交付(RSI H200 BLOCKED + qiming RCA)。1213 arm5 已收口(80.4%)。⚠️ git：本轮 push 曾用 reset --hard 误伤别线在途改动，已自纠(见顶部🔴)并改用 worktree 隔离 push。git HEAD==origin/main。ERROR=0。
- 下一步:    ① qwen arm5 resume 收口(resume 队列剩9，sympy 超时题密集，收口 ETA 12-21 10:00~11:30)→ scan --apply 清 ~113 假 patch(27 zero-tok+86 submodule) → eval → 报告(ETA 12-21 16:00~21:00)。② 推本轮心跳(只 add 本线 MEMORY+daily，显式 pathspec，🚫 裸 commit)。③ 巡检 relay+进度+git(防复发)。④ RSI 等用户/运维裁定 H200 主机或换评测集。
- 阻塞:        ① RSI-Infra-Bench 硬阻塞=无 H200 级(≥130GiB) GPU（本机/.12/.29 均 H100 80GB），需用户/运维给硬件或换评测集。② qwen arm5 resume 串行推进（剩13，sympy 超时题密集，需数小时）。
+  当前动作:    12-21 08:51 例行巡检(无新令，WAITING=1 异步 predict 运行中)。✅ qwen arm5 qiming resume 存活(437097 ppid=1，串行)。📊 file **489/500**(08:45 488→08:51 489，最近写 sympy-23950@08:44:35)；剩 11 题(6 sympy 24066/24213/24443/24539/24562/24661 + 5 django 11790/11880/12325/12741/12858)，sympy 超时题密集。✅ arm0-4 收口(501/501/500/501/501)。✅ relay 4104252 ppid=1 唯一健康。✅ 0 runaway(高 RSS 全 pretrain pt_data_worker 别线，mem 213G avail/load 26)。其余 5 组(1213/kimi/glm/flash/TB 6x89)已全收口+出报告。git HEAD==origin/main。ERROR=0。
+ 下一步:    ① 等 qwen arm5 resume 收口(剩 11，sympy 超时题密集，收口 ETA 12-21 10:00~11:30)→ scan --apply 清假 patch → eval → 报告(ETA 12-21 16:00~21:00)。② 推本轮心跳(只 add 本线 MEMORY+daily，显式 pathspec)。③ 巡检 relay+进度+git。④ RSI 等用户/运维裁定 H200 主机或换评测集。
+ 阻塞:        ① RSI-Infra-Bench 硬阻塞=无 H200 级(≥130GiB) GPU（本机/.12/.29 均 H100 80GB），需用户/运维给硬件或换评测集。② qwen arm5 resume 串行推进（剩 11，sympy 超时题密集，需 1~2h）。
  ERROR_COUNT:  0
 ```
 
