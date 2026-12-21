@@ -6,7 +6,7 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（16:37·12-21·例行巡检·无新令）**：训练健康——master log mtime 16:36 仍刷新·step 7.69–8.39s / GPU 864–942 TFLOP/s（主体 ~7.8–7.9s）·**0 skip/0 nan**（worker 权威 iter 558750@13:58:51·估当前 ~559960）·lm loss 1.490·grad norm 0.096·lr 1e-3·ckpt `latest_checkpointed_iteration.txt=558000`（`iter_0558000` 在·master log 确认 544000→558000 均 successful save）·torchrun master `2003902`(node_rank=0·.12) + rank1 `.29` ssh `1995247` + pretrain_launcher `2011677/2011678` 全活（blockwise FP8·flash·WSD·train-iters 700000 ✅）·进程全活：relay v2 **693857**(4d21h) / data loop **3569874**(deepseek ✅) / L1 autoq **1288663** / L2 autoq **2611414**(等 560k) / pretrain loop **2403755**·**ckpt 560000 未落盘**（≈16:42-16:45 存）·inbox 未变（mtime 12-12 08:55·无新令·`.last_run_id.12`=`.17`=366 闭环）·next ckpt **560000≈16:45**·next eval **560k 同步**。别线在途改动一律不碰，观察不干预。
+> 📋 **心跳（16:45·12-21·例行巡检·无新令）**：训练健康——master log mtime 16:44:27 仍刷新·step 7.75–8.39s / GPU 864–935 TFLOP/s（主体 ~7.8s）·**0 skip/0 nan**（worker 权威 iter 558750@13:58:51·lm loss 1.490·grad norm 0.096·lr 1e-3）·**ckpt 560000 已成功存盘 16:44:27**（master log 确认 544000→560000 均 successful save·checkpoints/iter_0560000 在）·torchrun master `2003902`(node_rank=0·.12) + pretrain_launcher `2011677/2011678/2011679` 全活（blockwise FP8·flash·WSD·train-iters 700000 ✅）·进程全活：relay v2 **693857**(4d22h) / data loop **3569874**(deepseek ✅) / L1 autoq **1288663** / L2 autoq **2611414**(等 560k 已就绪) / pretrain loop **2403755**·inbox 空（无新令）·git 与 origin/main 同步（0/0）·next ckpt **562000≈~04:4x**·next eval **560k**（L1+L2 autoq 自动触发）。别线在途改动（vision/data/posttrain/harness MEMORY/TASK）一律不碰，观察不干预。
 
 > 📦 12-21 07:52~08:57 例行巡检心跳已归档 → daily-memories/2026-12-21.md（均无新令·训练 555950→556330 健康·0NaN·relay/data loop/L1+L2 autoq 均 ppid=1）
 
@@ -66,4 +66,4 @@
 
 **当前数据口径**: TSV=`configs/blend_s2_preblend.tsv`(9src) · cursor=`cursor_offsets_350k_120shard.json` · 9src/120shard/web40/code40/math20
 
-**下一步**: 监控训练健康·ckpt 558000 ✅已落盘(12:20)·下个 ckpt 560000(≈16:45)·L1/L2 下个整万点 = 560k·无新令·例行巡检即可
+**下一步**: 监控训练健康·ckpt 560000 ✅已落盘(16:44:27)·下个 ckpt 562000(≈04:4x)·L1/L2 下个整万点 = 560k（autoq 自动触发）·无新令·例行巡检即可
