@@ -2,9 +2,9 @@
 
 WAITING: 0
 
-> ✅ **第1472轮 · 12-21 15:44 · 例行巡检（无新令）**：① A/B/C 全量闭环无遗留（expB_alpha 9/9 json + expC_delta 5/5 json + expA_structure.json + expBC*.done 全在盘）；② data 0 后台 I/O（weightwatcher/modeldelta/ckptkit/expB/expC 精确 NONE；ps python 命中 = pretrain torchrun 2003902 + sglang t0002965(MiniCPM5-1B/2B) + news_venv uvicorn，均非 data）；③ 吞吐红线 ✅ 绿——pretrain 健康（rank0 .12 torchrun PID 2003902 etime 14d10h，nemo_experiments/baize2b/checkpoints/latest_checkpointed_iteration.txt=558000，checkpoints 目录 12:20 仍写，hf_iter_550000 在盘）；④ relay v2 693857 ppid=1（etime 4-20:55）/ data loop 3569874 ppid=1（etime 6:24）健康单实例；⑤ inbox Dec12 08:55 未变 RUN_ID=366（posttrain .17 沙盒探测，非 data 令）无 data 新令；⑥ S3 0 进程暂停（等 S2 ~2027-01-03）；⑦ 1-bit UD-IQ1_S 完好 217G；⑧ disk 90/81/40（/nas_train//nas_user//nas_inference）；⑨ git ahead/behind=0/0，本线 clean（别线在途 M：vision/posttrain/pretrain/research 一律不碰）。设 WAITING:0。
+> ✅ **第1473轮 · 12-21 15:52 · 例行巡检（无新令）**：① A/B/C 全量闭环无遗留（expB_alpha 9/9 json + expC_delta 5/5 json + expA_structure.json + expBC*.done 全在盘）；② data 0 后台 I/O（weightwatcher/modeldelta/ckptkit/expB/expC 精确 NONE）；③ 吞吐红线 ✅ 绿——pretrain 健康（rank0 .12 torchrun PID 2003902 etime 14d10h 活，checkpoints/latest_checkpointed_iteration.txt=558000，checkpoints 目录 12:20 仍写，hf_iter_550000 在盘）；④ relay v2 693857 ppid=1（etime 4-21:02）/ data loop 3569874 ppid=1（etime 6:31）健康单实例；⑤ inbox Dec12 08:55 未变 RUN_ID=366（posttrain .17 沙盒探测，非 data 令）无 data 新令；⑥ S3 0 进程暂停（等 S2 ~2027-01-03）；⑦ 1-bit UD-IQ1_S 完好 217G（gguf bz2b-550000-f16.gguf 4.2G 在盘）；⑧ disk 90/81/40（/nas_train//nas_user//nas_inference）；⑨ git ahead/behind=0/0，本线 clean（别线在途 M：vision/posttrain/pretrain/research/harness 一律不碰）。设 WAITING:0。
 
-> 📦 第1468~1471轮例行巡检原文已归档 `daily-memories-data/2026-12-21.md`（4 轮状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 iter/ckpt 558000 无三连>8.0s · relay v2 693857 / data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
+> 📦 第1468~1472轮例行巡检原文已归档 `daily-memories-data/2026-12-21.md`（5 轮状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 iter/ckpt 558000 无三连>8.0s · relay v2 693857 / data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
 
 > 📦 第1467轮例行巡检原文已归档 `daily-memories-data/2026-12-21.md`（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 iter_0558000 · relay v2 693857 / data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
 
