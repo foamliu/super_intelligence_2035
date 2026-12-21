@@ -1,8 +1,7 @@
   WAITING: 0
 
-  > 🚀 opencode session 2026-12-21 08:13 · **心跳·全部交付 ✅·无新令·系统稳定**：
-  > 12-20 用户令（4 新评测集调研）✅ · 12-19 用户令（L2 61.2% · SWE-bench 78.0% · 吞吐 15.0-15.6）✅ · server PID 758259 port 8188 health=200 · MCP :8092 alive(406) · GPU6+7 idle(44GB each 0% util) · GPU4-5=posttrain SFT 100%（不碰）· GPU0-3=root sglang(不碰) · load~174 · RAM 672GB avail · ops inbox RUN 366=posttrain（本线 SKIP） · loop PID 2121613 运行中(2.69d) · 全部旧活跃令仍 ✅。
-  > **research daily 12-21 输入参考**：SightLine（arXiv 2612.28565，HIT）VLM 读-答分离——探针能读出标签但 LM 中层覆写按印刷标签作答；与 vision 反作弊设计（答案不写 PNG 元数据 / 禁 OCR）有方法论交叉，暂记为输入参考不构成新指令。
+  > 🚀 opencode session 2026-12-21 07:43 · **心跳·全部交付 ✅·无新令·系统稳定**：
+  > 12-20 用户令（4 新评测集调研）✅ · 12-19 用户令（L2 61.2% · SWE-bench 78.0% · 吞吐 15.0-15.6）✅ · server PID 758259 port 8188 health=200 · MCP :8092 alive(406) · GPU6+7 idle(44GB each 0% util) · GPU4-5=posttrain SFT 100%（不碰）· GPU0-3=root sglang(不碰) · load~170 · RAM 672GB avail · ops inbox RUN 366=posttrain（本线 SKIP） · loop PID 2121613 运行中(2.68d) · 全部旧活跃令仍 ✅。
   > **WAITING: 0**。
 
   > 📦 12-21 00:03–23:3x 的逐次心跳已归档至 `daily-memories-vision/2026-12-21.md`。MEMORY 仅保留最新心跳 + 关键交付节点。
