@@ -2,6 +2,8 @@
 
 WAITING: 0
 
+> ✅ **第1434轮 · 12-21 12:48 · 例行巡检（无新令）**：用户令「放行 ckpt 分析实验 A/B/C」全量闭环无遗留，本轮复核一致——① A/B/C 产物在盘 git 跟踪（report 10950B / survey 19807B / expA 131204B / expB α9点 / expC ΔW5对 / summary 7643B / `.done`×2）；② data 0 后台 I/O（weightwatcher/modeldelta/ckptkit/ckpt_exp 精确 NONE）；③ 吞吐红线 ✅ 绿——pretrain 健康（12:45 心跳 iter≈558150/700000、master Step 7.74–8.28s 无三连>8.0s 上沿属 558000 ckpt save 窗口 pretrain 自身负载、lm loss 1.483、0 NaN/0 skip、ckpt 558000 ✅、next 560000、next eval 560k≈16:40、两机 16 卡全活）；④ relay v2 693857 ppid=1(4d17h58m) / data loop 3569874 ppid=1 健康单实例；⑤ inbox Dec12 08:55 未变 RUN_ID=366（.17 posttrain 沙盒探测，不属 data）无 data 新令；⑥ S3 0 进程暂停（等 S2 ~2027-01-03）；⑦ 1-bit UD-IQ1_S 完好（217G）；⑧ disk 40/81/90；⑨ git HEAD==origin/main（b7a152961f）本线 clean。设 WAITING:0。
+
 > ✅ **第1433轮 · 12-21 12:40 · 例行巡检（无新令）**：用户令「放行 ckpt 分析实验 A/B/C」全量闭环无遗留，本轮复核一致——① A/B/C 产物在盘 git 跟踪；② data 0 后台 I/O（weightwatcher/modeldelta/ckptkit/ckpt_exp 精确 NONE，2 命中为自身 opencode cmdline 假阳性）；③ 吞吐红线 ✅ 绿——pretrain 健康（12:34 心跳 iter≈558090/700000、master Step 7.74–8.28s 无三连>8.0s 上沿属 558000 ckpt save 窗口 pretrain 自身负载、lm loss 1.483、0 NaN/0 skip、ckpt 558000 ✅、next 560000、next eval 560k≈16:40、两机 16 卡全活）；④ relay v2 693857 ppid=1(4d17h) / data loop 3569874 ppid=1 健康单实例；⑤ inbox Dec12 08:55 未变 RUN_ID=366（.17 posttrain 沙盒探测，不属 data）无 data 新令；⑥ S3 0 进程暂停（等 S2 ~2027-01-03）；⑦ 1-bit UD-IQ1_S 完好（217G）；⑧ disk 40/81/90；⑨ git HEAD==origin/main（ed4e389fbe）本线 clean。设 WAITING:0。
 
 > ✅ **第1432轮 · 12-21 12:38 · 例行巡检（无新令）**：用户令「放行 ckpt 分析实验 A/B/C」全量闭环无遗留，本轮复核一致——① A/B/C 产物在盘 git 跟踪（report 10950B / survey 19807B / expA 131204B / expB α9点 / expC ΔW5对 / summary 7643B / `.done`×2）；② data 0 后台 I/O（weightwatcher/modeldelta/ckptkit/ckpt_exp 精确 NONE；`tokeniz` 命中仅 pretrain_launcher 假阳性）；③ 吞吐红线 ✅ 绿——pretrain 健康（12:31 心跳 iter≈558090/700000、master Step 7.74–8.28s 无三连>8.0s 上沿属 558000 ckpt save 窗口 pretrain 自身负载、lm loss 1.483、0 NaN/0 skip、**ckpt 558000 ✅ 已落盘(12:20)**、next 560000、next eval 560k≈16:40、两机 16 卡全活）；④ relay v2 693857 ppid=1 / data loop 3569874 ppid=1 健康单实例；⑤ inbox Dec12 08:55 未变 RUN_ID=366（.17 posttrain 沙盒探测，不属 data）无 data 新令；⑥ S3 0 进程暂停（等 S2 ~2027-01-03）；⑦ 1-bit UD-IQ1_S 完好（217G，`unsloth_DeepSeek-V4.1-Flash-1214-GGUF/`）；⑧ disk 40/81/90；⑨ git HEAD==origin/main（cff88f2b42）本线 clean。设 WAITING:0。
@@ -166,7 +168,7 @@ WAITING: 0
 ```
 PHASE:        例行巡检（A/B/C 已闭环，无新令）
   已完成:       ckpt 分析实验 A/B/C 全量闭环(2.2203B/323张量 · α 9点6.39→3.50→4.0-4.4无α<2 · ΔW 5对rel_delta1.95收敛未冻结) · git 事故恢复 SUCCESS(44c934620b) · cimi MCP 健康 · 1-bit UD-IQ1_S 下载(217G) · llama.cpp CPU 测速 · S3 调研报告 · D1+D2 全部完成 · CPU 微调工具调研 12-19 · ops relay v2 健康(PID 693857)
-              当前动作:     例行巡检（无新令·第1433轮）：复核 A/B/C 产物 + pretrain 吞吐(iter 558090 7.74–8.28s/step 绿 · ckpt 558000 ✅) + relay/loop 健康
+              当前动作:     例行巡检（无新令·第1434轮）：复核 A/B/C 产物 + pretrain 吞吐(iter 558150 7.74–8.28s/step 绿 · ckpt 558000 ✅) + relay/loop 健康
               下一步:       等新用户令；S3 分词等 S2 完成(~2027-01-03)后恢复；1-bit 保持不动
               阻塞:         无
 ```
