@@ -6,7 +6,7 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（12:59·12-21·例行巡检·无新令）**：训练健康——**iter≈558200/700000**（worker 权威 `iteration 558090/700000`@12:31:59·lm loss 1.483·loss scale 1.0·grad norm 0.087·**0 skip / 0 nan** ✅）·master 尾 Step Time 7.62–8.32s（大部分 7.7–7.9s，偶发 8.25/8.28/8.32 与 ckpt save 窗口重叠，无三连>8.0s）/ GPU util 872–951 TFLOP/s·**8 卡全忙**（util 87–96%·~75GB 显存）·lr 1e-3·train.sh 1987411 + torchrun 2003902(node_rank=0·master_addr=10.239.2.12 ✅) + .29 worker ssh 1995247(node_rank=1) + 4× pretrain_launcher 全活（blockwise FP8·flash·WSD·train-iters 700000 ✅）·进程全活 ppid=1：relay v2 **693857** / data loop **3569874**(deepseek ✅) / L1 autoq **1288663** / L2 autoq **2611414** / pretrain loop **2403755**·**ckpt 558000 存盘成功**（`latest_checkpointed_iteration.txt=558000` ✅·12:20）·inbox 未变（mtime 12-12 08:55·.last_run_id.12=.17=366·RUN 366 已闭环不属本线）·**无新令**·next ckpt **560000≈16:40**·next eval **560k≈16:40**。别线在途改动一律不碰。观察不干预。
+> 📋 **心跳（13:05·12-21·例行巡检·无新令）**：训练健康——**iter≈558300/700000**（worker 权威 `iteration 558090/700000`@12:31:59·lm loss 1.483·loss scale 1.0·grad norm 0.087·**0 skip / 0 nan** ✅·master Step Time 持续刷到 13:03 = 7.62–8.32s）/ GPU util 872–951 TFLOP/s·lr 1e-3·pretrain_launcher 4× 全活（blockwise FP8·flash·WSD·train-iters 700000 ✅）·进程全活 ppid=1：relay v2 **693857**（etime 4d18h ✅）/ data loop **3569874**(deepseek ✅) / L1 autoq / L2 autoq / pretrain loop·**ckpt 558000 存盘成功**（12:20 ✅）·inbox 未变（mtime 12-12 08:55·.last_run_id.12=.17=366·RUN 366 已闭环不属本线）·**无新令**·next ckpt **560000≈16:40**·next eval **560k≈16:40**。别线在途改动一律不碰。观察不干预。
 
 > 📦 12-21 07:52~08:57 例行巡检心跳已归档 → daily-memories/2026-12-21.md（均无新令·训练 555950→556330 健康·0NaN·relay/data loop/L1+L2 autoq 均 ppid=1）
 
