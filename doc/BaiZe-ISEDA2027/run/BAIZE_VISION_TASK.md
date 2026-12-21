@@ -4,7 +4,56 @@
 
 ---
 
-### 🔴 用户令 · 2026-12-20（最新 · 最高优先）· **调研 4 个新评测集 + 给 ETA**
+### 🔴 用户令 · 2026-12-21（最新 · 最高优先）· **把 baize2b 训练成 MLLM（LLaVA-OneVision-2.5 方法 · 三阶段）**
+
+> **用户原话**：「安排 vision 使用 LLaVA-OneVision-2.5 的数据和方法，把 /nas_data/app.e0031982/models/baize2b 训练成 MLLM，进行评测吧。LLaVA-OneVision-2.5 的训练数据太大，可以先从下面三个开始：stage-1：LLaVA-558K-Webdataset, stage-1.5:LLaVA-OneVision-1.5-Mid-Training-Webdataset-Quick-Start-3M, stage-2：LLaVA-NeXT-780k-webdataset」
+
+> **背景**：baize2b 是 BaiZe 预训练的 2B 模型（NemotronHForCausalLM，hybrid Mamba-Transformer，56 层，hidden_size=2048，vocab_size=129408），位于 `/nas_data/app.e0031982/models/baize2b/hf_iter_480000/`（4.2GB safetensors）。目标：用 LLaVA-OneVision-2.5 的方法把它训练成多模态模型（MLLM），然后评测。
+
+> **任务**：
+>
+> #### 1. 环境准备
+> - **GPU6-7 已释放**（llama-server PID 758259 已 kill，GPU6=45.7GB free，GPU7~39.5GB free 待残余释放）
+> - **Python 环境**：`/nas_data/app.e0031982/venvs/vllm_serve/`（Python 3.13 + torch 2.14.0+cu130 + transformers 5.20.2 + pillow + einops），但**无 pip/uv**。需要安装 `accelerate`、`peft`、`datasets`、`webdataset`、`timm` 等。自行解决 uv 安装（可从 modelscope 下载 uv 二进制，或用 `python -m ensurepip` 给 venv 装 pip）。
+> - **网络**：HuggingFace **不可达**（proxy `172.19.92.23:13128` 对 HF 超时）；**ModelScope 可达**。数据集和 vision encoder 需从 ModelScope 或其他可达源下载。
+> - **磁盘**：/nas_data 有 19TB 可用
+>
+> #### 2. 下载训练数据（三阶段，webdataset 格式）
+> 从 HF 或 ModelScope 下载以下三个数据集（HF repo 名 → 搜索 ModelScope 镜像）：
+> - **Stage 1**：`LLaVA-558K-Webdataset`（projector alignment，只训 projector）
+> - **Stage 1.5**：`LLaVA-OneVision-1.5-Mid-Training-Webdataset-Quick-Start-3M`（mid-training）
+> - **Stage 2**：`LLaVA-NeXT-780k-webdataset`（instruction tuning）
+>
+> #### 3. 下载 Vision Encoder
+> - LLaVA-OneVision-2.5 使用 **SigLIP**（`google/siglip-so400m-patch14-384`）作为视觉编码器
+> - 从 ModelScope 搜索下载（`AI-ModelScope/siglip-so400m-patch14-384` 或类似）
+>
+> #### 4. 训练（三阶段，逐阶段执行）
+> - **架构适配**：baize2b 是 NemotronHForCausalLM（hybrid Mamba-Transformer），**不是标准 Transformer**。transformers 5.20.2 支持 NemotronH。需要确认 LLaVA 训练框架能否适配此架构——可能需要自定义 LlavaMultiModalProjector + 修改 forward 以接入 vision tokens。
+> - **Stage 1**（558K）：冻结 LLM + 冻结 vision encoder，只训 projector（MLP align），lr ~1e-3，batch ~16，1 epoch
+> - **Stage 1.5**（3M）：冻结 vision encoder，微调 LLM + projector（或 LoRA），lr ~2e-5，1 epoch
+> - **Stage 2**（780K）：同 1.5 但 instruction tuning 数据，lr ~2e-5，1 epoch
+> - **显存策略**：2B 模型 + SigLIP ~0.4B + projector，2×A100 46GB（92GB total）足够 full fine-tune；如 OOM 则用 LoRA + gradient checkpointing + bf16
+> - **checkpoint**：每阶段存 ckpt 到 `/nas_data/app.e0031982/models/baize2b_mllm/stage{1,1.5,2}/`
+>
+> #### 5. 评测
+> - 训练完成后，在以下基准上评测 MLLM 能力：
+>   - **MMBench** / **MMStar** / **TextVQA** / **GQA** / **VQAv2**（标准 VLM benchmark）
+>   - 也可用 WaveView 子集（已有 EDA 波形图评测集）测领域视觉能力
+>   - 报告：中文 HTML `reports/report_baize2b_mllm_eval_zh.html` + 原始 JSON
+>
+> #### 6. 交付判据
+> - [ ] 三阶段训练全部完成，每阶段有 loss 曲线 + checkpoint
+> - [ ] 评测出分（各 benchmark Pass@1 / accuracy），带口径（model / stage / benchmark / shot / 评测脚本路径）
+> - [ ] 中文 HTML 报告 + JSON 落盘
+> - [ ] 负结果照写（如果某阶段 loss 不收敛或评测分数极低，如实记录）
+> - [ ] `MEMORY_VISION.md` 顶部更新 + daily 记录
+>
+> **WAITING: 0（立即执行）**。
+
+---
+
+### 🔴 用户令 · 2026-12-20（已交付 ✅）· **调研 4 个新评测集 + 给 ETA**
 
 > **用户原话**：「安排 vision 调研一下这几个评测集：Terminal Bench 4.1、Terminal Bench Science 0.1、OSWorld V2.1、DeepSWE，给个 ETA」
 
@@ -24,7 +73,7 @@
 
 ---
 
-### 🔴 用户令 · 2026-12-19（最新 · 最高优先）· **用 DeepSeek-V4.1 1-bit 跑 L2 六集 + SWE-bench Verified Mini 评测**
+### 🔴 用户令 · 2026-12-19（已交付 ✅）· **用 DeepSeek-V4.1 1-bit 跑 L2 六集 + SWE-bench Verified Mini 评测**
 
 > **用户原话**：「vision 这边吞吐最高多少。安排 vision 评测 DS-V4.1 1-bit 模型，使用 L2-6集、SWE-bench Verified Mini。」
 >
