@@ -2,7 +2,7 @@
 
 WAITING: 0
 
-> ✅ **第1600轮 · 12-22 01:1x · 例行巡检（无新令）**：状态与 1599 一致——① A/B/C 全量闭环无遗留（4 产物全在盘 + cpu_finetune survey 12-19 31KB）；② data 0 后台 I/O（tokenize/pre_blend/gen_blend 真实进程 0；ps 仅 sglang::detoken 非本线；S3 分词 0 进程仍暂停等 S2 完成 ~2027-01-03）；③ 吞吐红线 ✅ 绿——pretrain 心跳(01:07 12-22) iter=**~563700**/700000·0 NaN/0 skip·step 7.84–8.41s 无三连>8.0s（上沿属 pretrain 自身 save/eval 争用非 data）·lr 1e-3 WSD stable·两机 16 卡全活·ckpt 562000 ✅·next ckpt **564000≈12-22 01:4x**·next eval 570k≈12-22 14:2x；④ relay v2 **693857** ppid=1(etime 5-06:21·单实例) 健康 / data loop 3569874 运行中(deepseek)；⑤ inbox Dec12 RUN_ID=366 mtime 12-12 08:55 未变无 data 新令；⑥ disk 40/81/90·1-bit UD 217G 0 .incomplete 完好；⑦ git behind=0 已同步(HEAD=origin/main 5a4843622b，共享树他线在途改动不碰)。设 WAITING:0。
+> ✅ **第1601轮 · 12-22 01:1x · 例行巡检（无新令）**：状态与 1600 一致——① A/B/C 全量闭环无遗留（4 产物全在盘 + cpu_finetune survey 12-19 31KB）；② data 0 后台 I/O（实测 /proc cmdline 逐进程扫 pre_blend/gen_blend/tokenize/hf_download 命中=0；S3 分词 0 进程仍暂停等 S2 完成 ~2027-01-03）；③ 吞吐红线 ✅ 绿——pretrain 心跳(01:07 12-22) iter=**~563700**/700000·0 NaN/0 skip·step 7.84–8.41s 无三连>8.0s（上沿属 pretrain 自身 save/eval 争用非 data）·lr 1e-3 WSD stable·16 卡全活·ckpt 562000 ✅·next ckpt 564000≈12-22 01:4x·next eval 570k≈12-22 14:2x；④ relay v2 **693857** ppid=1(etime~5.27d·单实例) 健康 / data loop **3569874** ppid=1(etime~16h) 运行中(deepseek)；⑤ inbox Dec12 RUN_ID=366 mtime 12-12 08:55 未变无 data 新令；⑥ disk 40/81/90·1-bit UD 217G 0 .incomplete 完好；⑦ git behind=0 已同步(HEAD=origin/main 6421761010，共享树他线在途改动不碰)。设 WAITING:0。
 
 > 📦 第1587~1598轮例行巡检原文已归档 `daily-memories-data/2026-12-22.md`（12 轮状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 iter 563350→563490 无三连>8.0s 上沿属 pretrain 自身 save/eval 争用非 data · relay v2 693857 / data loop 运行中 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
 
