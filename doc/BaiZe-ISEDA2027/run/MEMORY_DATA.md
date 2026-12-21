@@ -2,7 +2,9 @@
 
 WAITING: 0
 
-> ✅ **第1485轮 · 12-21 17:1x · 例行巡检（无新令）**：① A/B/C 全量闭环无遗留（`data/ckpt_expA_structure.json` 131204B ✓ + `data/ckpt_expB_alpha/` 9/9 ✓ + `data/ckpt_expC_delta/` 5/5 ✓ + `ckpt_expBC{,_full}.done` 在盘 ✓）；② data 0 后台 I/O（weightwatcher/modeldelta/ckptkit 精确 NONE、S3 0 进程）；③ 吞吐红线 ✅ 绿——pretrain 健康（pretrain MEMORY 17:10 心跳：step 7.78–8.25s·主体 ~7.9s · GPU 878–932 TFLOP/s · 0skip/0nan · worker 权威 iter 558750@13:58 · lm loss 1.490 · **ckpt 560000 已存盘 16:44** · next 562000≈21:04 · L1/L2 560k 评测进行中）；④ relay v2 693857 ppid=1 etime 4-22:24 健康单实例 / data loop (deepseek) 运行中；⑤ inbox Dec12 08:55 未变 RUN_ID=366（posttrain 沙盒探测，非 data 令）无 data 新令；⑥ 1-bit UD-IQ1_S 完好 217G（5 shard gguf，0 .incomplete）；⑦ disk 40/81/90；⑧ git HEAD==origin/main(2e73d2079a) 本线 clean（别线 vision/posttrain/pretrain/harness/research in-flight 改动一律不碰）。设 WAITING:0。
+> ✅ **第1486轮 · 12-21 17:1x · 例行巡检（无新令）**：状态与 1485 一致——① A/B/C 全量闭环无遗留（`data/ckpt_expA_structure.json` 131204B + `data/ckpt_expB_alpha/` 9/9 + `data/ckpt_expC_delta/` 5/5 + `ckpt_expBC{,_full}.done` 在盘）；② data 0 后台 I/O（weightwatcher/modeldelta/ckptkit 精确 NONE、S3 0 进程）；③ 吞吐红线 ✅ 绿——pretrain 健康（17:10 心跳 step 7.78–8.25s·主体~7.9s·GPU 878–932 TFLOP/s·0skip/0nan·worker iter 558750@13:58·lm loss 1.490·ckpt 560000 已存盘 16:44·next 562000≈21:04·L1/L2 560k 评测进行中）；④ relay v2 693857 ppid=1 etime 4-22:2x 健康单实例 / data loop 3569874 ppid=1 健康；⑤ inbox Dec12 08:55 未变 RUN_ID=366（posttrain 沙盒探测，非 data 令）无 data 新令；⑥ 1-bit UD-IQ1_S 完好 217G；⑦ disk 40/81/90；⑧ git HEAD==origin/main 0/0（HEAD 3ba3568b7a，本线 clean，别线 in-flight 改动一律不碰）。设 WAITING:0。
+
+> 📦 第1485轮原文已归档 `daily-memories-data/2026-12-21.md`（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 step 7.78–8.25s 无三连>8.0s · ckpt 560000 已存盘 16:44 · next 562000 · relay 693857/data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · 1-bit 217G · disk 40/81/90）。
 
 > 📦 第1484轮原文已归档 `daily-memories-data/2026-12-21.md`（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 step 7.78–8.25s 无三连>8.0s · ckpt 560000 已存盘 16:44 · next 562000 · relay 693857/data loop 运行中 · inbox Dec12 RUN_ID 366 · 1-bit 217G · disk 40/81/90）。
 
