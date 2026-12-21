@@ -2,7 +2,7 @@
 
 WAITING: 0
 
-> ✅ **第1604轮 · 12-22 01:3x · 例行巡检（无新令）**：状态与 1603 一致——① A/B/C 全量闭环无遗留（4 产物全在盘 + cpu_finetune survey 12-19 31KB）；② data 0 后台 I/O（/proc 扫 tokenize/pre_blend/gen_blend 真实进程 0，`pre-blend` 命中仅 pretrain 自身 pretrain_launcher.py 的 --train-data-path 参数非本线；S3 分词 0 进程仍暂停等 S2 完成 ~2027-01-03）；③ 吞吐红线 ✅ 绿——pretrain 心跳(01:23 12-22) iter=**~563820**/700000·0 NaN/0 skip·lm loss 1.459–1.484·step 7.90–8.41s 无三连>8.0s·.12 八卡 util 100%·lr 1e-3 WSD stable·ckpt 562000 ✅·next ckpt 564000≈12-22 01:46·next eval 570k≈12-22 14:2x；④ relay v2 **693857** ppid=1(etime 5-06:41 单实例) 健康 / data loop **3569874** ppid=1(etime~16h) 运行中(deepseek，opencode 2616111 无 Forbidden)；⑤ inbox Dec12 RUN_ID=366 mtime 12-12 08:55 未变无 data 新令；⑥ disk 40/81/90·1-bit UD-IQ1_S 217G 0 .incomplete 完好（unsloth_DeepSeek-V4.1-Flash-1214-GGUF 在盘）；⑦ git behind=0/ahead=0 已同步（共享树他线在途改动不碰）。设 WAITING:0。
+> ✅ **第1605轮 · 12-22 01:3x · 例行巡检（无新令）**：状态与 1604 一致——① A/B/C 全量闭环无遗留（4 产物全在盘 mtime 12-21 05:17 + cpu_finetune survey 12-19 31KB）；② data 0 后台 I/O（/proc 扫 tokenize/pre_blend/gen_blend 命中仅 sglang::detokenizer 无关进程非本线；S3 分词 0 进程仍暂停等 S2 完成 ~2027-01-03）；③ 吞吐红线 ✅ 绿——pretrain 心跳(01:31 12-22) iter=**~563880**/700000·0 NaN/0 skip·step 7.9s 基线·blockwise FP8·flash·两机 16 卡全活·.12 八卡 util 100%·ckpt 562000 ✅·next ckpt 564000≈12-22 01:46·next eval 570k≈12-22 14:2x；④ relay v2 **693857** ppid=1(etime 5-06:46 单实例) 健康 / data loop **3569874** ppid=1(etime~16h) 运行中(deepseek 无 Forbidden)；⑤ inbox Dec12 RUN_ID=366 mtime 12-12 08:55 未变无 data 新令；⑥ disk 40/81/90·1-bit UD-IQ1_S 217G 0 .incomplete 完好（unsloth_DeepSeek-V4.1-Flash-1214-GGUF 在盘）；⑦ git behind=0/ahead=0 已同步（共享树他线在途改动不碰）。设 WAITING:0。
 
 > 📦 第1587~1598轮例行巡检原文已归档 `daily-memories-data/2026-12-22.md`（12 轮状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 iter 563350→563490 无三连>8.0s 上沿属 pretrain 自身 save/eval 争用非 data · relay v2 693857 / data loop 运行中 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
 
@@ -139,7 +139,7 @@ WAITING: 0
 ```
 PHASE:        例行巡检（A/B/C 已闭环，无新令）
   已完成:       ckpt 分析实验 A/B/C 全量闭环(2.2203B/323张量 · α 9点6.39→3.50→4.0-4.4无α<2 · ΔW 5对rel_delta1.95收敛未冻结) · git 事故恢复 SUCCESS · cimi MCP 健康 · 1-bit UD-IQ1_S 下载(217G) · llama.cpp CPU 测速 · S3 调研报告 · D1+D2 全部完成 · CPU 微调工具调研 12-19 · ops relay v2 健康(PID 693857)
-                   当前动作:     例行巡检（无新令·第1604轮）：复核 A/B/C 产物全在盘 + pretrain 吞吐(iter ~563820 · 0NaN · step 7.90-8.41s 无三连>8.0s · ckpt 562000 ✅ · next 564000≈12-22 01:46 · data 0 后台 I/O) + relay v2 693857 ppid=1 / data loop 3569874 运行中
+                   当前动作:     例行巡检（无新令·第1605轮）：复核 A/B/C 产物全在盘 + pretrain 吞吐(iter ~563880 · 0NaN · step 7.9s 基线 · ckpt 562000 ✅ · next 564000≈12-22 01:46 · data 0 后台 I/O) + relay v2 693857 ppid=1 / data loop 3569874 运行中
                  下一步:       等新用户令；S3 分词等 S2 完成(~2027-01-03)后恢复；1-bit 保持不动
                  阻塞:         无
 ```
