@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-21 17:0x · r511 · 17:00 时窗）**：作者 **1847** 人（编号最大 **1847**，本轮 **+8**：`#1128 Deterministic Policy Gradient Algorithms` → **Guy Lever / Nicolas Heess / Thomas Degris / Martin Riedmiller**（4；论文时 University College London / DeepMind Technologies〔PDF 首页〕；均只建档；既有 #35 David Silver / #1836 Daan Wierstra 增补代表作）；`#1129 Bag of Tricks for Efficient Text Classification` → **Edouard Grave**（1；论文时 Facebook AI Research〔PDF 首页〕；只建档；既有 #1678 Armand Joulin / #1839 Piotr Bojanowski / #360 Tomas Mikolov 增补代表作）；`#1130 Feature Hashing for Large Scale Multitask Learning` → **Anirban Dasgupta / Josh Attenberg / John Langford**（3；论文时 Yahoo! Research〔PDF 首页〕；均只建档；既有 #593 Kilian Weinberger / #598 Alexander Smola 增补代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-21 16:0x · r510 · 16:00 时窗）**：作者 **1839** 人（编号最大 **1839**，本轮 **+14**：`#1125 Visual Genome` → **Ranjay Krishna / Yuke Zhu / Oliver Groth / Kenji Hata / Joshua Kravitz / Stephanie Chen / Yannis Kalantidis / David A. Shamma / Michael S. Bernstein**（9；论文时 Stanford University / TU Dresden / Yahoo Inc. / Snapchat Inc.〔PDF 首页〕；均只建档；既有 #1815 Justin Johnson / #1793 Li-Jia Li / #1795 Fei-Fei Li 增补代表作）；`#1126 Matching Networks` → **Timothy Lillicrap / Daan Wierstra**（2；论文时 Google DeepMind〔PDF 首页〕；均只建档；既有 #36 Oriol Vinyals / #603 Charles Blundell / #31 Koray Kavukcuoglu 增补代表作）；`#1127 SwAV` → **Julien Mairal / Priya Goyal / Piotr Bojanowski**（3；论文时 Inria / Facebook AI Research〔PDF 首页〕；均只建档；既有 #147 Mathilde Caron / #565 Ishan Misra / #1678 Armand Joulin 增补代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 
 > **当前计数（2026-12-21 15:0x · r509 · 15:00 时窗）**：作者 **1825** 人（编号最大 **1825**，本轮 **+11**：#1122 CLEVR → **Justin Johnson**（1；论文时 Stanford University / Facebook AI Research〔PDF 首页〕；既有 #506 Bharath Hariharan / #1362 Laurens J. P. van der Maaten / #1795 Fei-Fei Li / #1649 C. Lawrence Zitnick / #271 Ross Girshick 增补代表作）；#1123 K-FAC → **James Martens / Roger Grosse**（2；论文时 Department of Computer Science, University of Toronto〔PDF 首页〕；PDF 首页明文 `jmartens@cs.toronto.edu` / `rgrosse@cs.toronto.edu`〔v7 2020 旧邮箱，仅记录不用于联系〕）；#1124 Long Range Arena → **Yi Tay / Samira Abnar / Yikang Shen / Dara Bahri / Philip Pham / Jinfeng Rao / Liu Yang / Donald Metzler**（8；论文时 Google Research / Google DeepMind〔PDF 首页〕；既有 #338 Mostafa Dehghani / #234 Sebastian Ruder 增补 #1124）；均只建档；X 252 不变）
@@ -853,7 +854,7 @@
 |:--|:--|
 | 姓名 | David Silver |
 | 机构 | **Google DeepMind**（AlphaGo / AlphaGo Zero 一作；DQN 三作） |
-| 代表论文 | AlphaGo（Nature 2016）· AlphaGo Zero（Nature 2017） |
+| 代表论文 | AlphaGo（Nature 2016）· AlphaGo Zero（Nature 2017）· **Deterministic Policy Gradient Algorithms**（**#1128** 一作；ICML 2014 / PMLR 32(1):387–395） |
 | 邮箱 | **未找到**（个人站 `https://www.davidsilver.uk/` 实测 `HTTP 200` / 96,600 B，页内无 `mailto:`；无当前机构个人页可核） |
 | 主页 | <https://www.davidsilver.uk/>（实测 `200`；只有博客/文章，无联系方式区块） |
 | X 账号 | **未找到 X**（个人站无 x/twitter 链接；🚫 未猜 `@davidsilver` 之类常见 handle） |
@@ -5353,7 +5354,7 @@
 |:--|:--|
 | 姓名 | Tomas Mikolov（`语言=英文兜底(判据=捷克姓名族属；无中文/日文/韩文信号 ⇒ 英文；若将来可发，按东欧姓名用一句母语问候 + 英文正文)`） |
 | 机构 | **CIIRC / Czech Technical University**（背景；word2vec 论文期为 Google） |
-| 代表论文 | **Distributed Representations of Words and Phrases and their Compositionality**（`1310.4546`，B 轨 #393，一作）· **Efficient Estimation of Word Representations in Vector Space**（`1301.3781`，B 轨表内，一作） |
+| 代表论文 | **Distributed Representations of Words and Phrases and their Compositionality**（`1310.4546`，B 轨 #393，一作）· **Efficient Estimation of Word Representations in Vector Space**（`1301.3781`，B 轨表内，一作）· **Bag of Tricks for Efficient Text Classification**（**#1129** 末位；EACL 2017 pp.427–431，DOI `10.18653/v1/E17-2068`） |
 | 邮箱 | **未找到当前明文**（`fit.vut.cz/person/imikolov/` 跟随后 `HTTP 404`；`cs.cmu.edu/~imikolov/` `404`；`tomasmikolov.com` `000`；未发现可核当前个人主页 ⇒ 不用论文旧地址、不猜） |
 | 主页 | **未找到当前可核主页**（上述三个候选均 `404/000`；不猜） |
 | X 账号 | **未找到 X**（历史核验 `x.com/tmikolov` / `x.com/MikolovTomas` 均 `404`；本轮未再猜 handle） |
@@ -8387,12 +8388,12 @@
 |:--|:--|
 | 姓名 | Kilian Weinberger（`语言=德文称谓问候+英文正文(判据=德/奥姓名族属 Kilian Weinberger + 美国 Cornell)`） |
 | 机构 | **Cornell University**（Computer Science 教授）；论文时为 Cornell |
-| 代表论文 | Deep Networks with Stochastic Depth（arXiv `1603.09382`，B 轨 **#630**，**末位资深作者**，ECCV 2016） |
+| 代表论文 | Deep Networks with Stochastic Depth（arXiv `1603.09382`，B 轨 **#630**，**末位资深作者**，ECCV 2016）· **Feature Hashing for Large Scale Multitask Learning**（**#1130** 一作；ICML 2009 pp.1113–1120，DOI `10.1145/1553374.1553516`，arXiv:0902.2206v5） |
 | 邮箱 | **`kilian@cornell.edu`**（本人主页 <https://www.cs.cornell.edu/~kilian/> `200`，页内明文 `kilian () cornell.edu`〔反爬写法〕，A 级） |
 | 主页 | **`https://www.cs.cornell.edu/~kilian/`**（`200` / 64,401 B） |
 | X 账号 | 未找到 X（本人主页无 X 外链；`x.com/kilianweinberger` 实测 **404**；不猜） |
 | 状态 | **已发信**（#267，2026-12-05，Stochastic Depth `1603.09382`，德文问候 + 英文正文；见台账） |
-| 备注 | 语言=**德文称谓问候 + 英文正文**。深度正则 / 训练加速 / 度量学习 → **pretrain/vision**。 |
+| 备注 | 语言=**德文称谓问候 + 英文正文**。深度正则 / 训练加速 / 度量学习 → **pretrain/vision**。⚠️ **DO_NOT_EMAIL #1**（Stochastic Depth 婉拒，2026-12-09）⇒ 不再发信；#1130 仅建档与代表作登记。 |
 
 ### 594. Rafael Müller
 
@@ -8453,7 +8454,7 @@
 |:--|:--|
 | 姓名 | Alexander Smola（Alex Smola；`语言=德/奥地利姓名族属 + 美国机构 ⇒ 未来发信走「德文问候 + 英文正文」`） |
 | 机构 | **Boson AI**（X bio 自述 `AI for humans`）· Deep Sets 发表时为 Carnegie Mellon University / Google Research |
-| 代表论文 | **Deep Sets**（`1703.06114`，B 轨 **#635**，**末位**，NIPS 2017）· **Scaling Distributed Machine Learning with the Parameter Server**（**#931**，OSDI '14 pp. 583–598，2014，共同作者；论文时 CMU and Google） |
+| 代表论文 | **Deep Sets**（`1703.06114`，B 轨 **#635**，**末位**，NIPS 2017）· **Scaling Distributed Machine Learning with the Parameter Server**（**#931**，OSDI '14 pp. 583–598，2014，共同作者；论文时 CMU and Google）· **Feature Hashing for Large Scale Multitask Learning**（**#1130** 末位；ICML 2009 pp.1113–1120，DOI `10.1145/1553374.1553516`） |
 | 邮箱 | 未找到（`smola.ai` `000`、`cs.cmu.edu/~smola` `404` 均实测 ⇒ 不猜） |
 | 主页 | 未核到（同上） |
 | X 账号 | **@smolix**（`x.com/smolix` 经代理 `200`；`og:title` = `Alex Smola (@smolix) on X`；bio = `AI for humans at ... AutoML at ..., learn ML with ...` ⇒ 姓名 + 领域/履历一致） |
@@ -22571,7 +22572,7 @@
 |:--|:--|
 | 姓名 | Armand Joulin（`语言=法文(判据=姓名族属；未发信)`） |
 | 机构 | 论文时 **FAIR, Meta AI**〔PDF 首页 + OpenAlex〕 |
-| 代表论文 | ImageBind: One Embedding Space To Bind Them All（**#1079** 六作；CVPR 2023 pp.15180–15190，DOI `10.1109/CVPR52729.2023.01457`）· **Unsupervised Learning of Visual Features by Contrasting Cluster Assignments (SwAV)**（**#1127** 末位；NeurIPS 2020 33:9912–9924，arXiv:2006.09882v5） |
+| 代表论文 | ImageBind: One Embedding Space To Bind Them All（**#1079** 六作；CVPR 2023 pp.15180–15190，DOI `10.1109/CVPR52729.2023.01457`）· **Unsupervised Learning of Visual Features by Contrasting Cluster Assignments (SwAV)**（**#1127** 末位；NeurIPS 2020 33:9912–9924，arXiv:2006.09882v5）· **Bag of Tricks for Efficient Text Classification**（**#1129** 一作；EACL 2017 pp.427–431，DOI `10.18653/v1/E17-2068`） |
 | 邮箱 | PDF 首页无明文邮箱（机构署名）⇒ 只建档 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -24657,7 +24658,7 @@
 |:--|:--|
 | 姓名 | Daan Wierstra（`语言=荷兰语称谓问候+英文正文(判据=荷兰姓名族属 + 英国 Google DeepMind 机构；未发信)`） |
 | 机构 | 论文时 Google DeepMind〔PDF 首页〕；现况未核 |
-| 代表论文 | Matching Networks for One Shot Learning（**#1126** 五作；NeurIPS 2016 29:3637–3645，arXiv:1606.04080v2） |
+| 代表论文 | Matching Networks for One Shot Learning（**#1126** 五作；NeurIPS 2016 29:3637–3645，arXiv:1606.04080v2）· **Deterministic Policy Gradient Algorithms**（**#1128** 五作；ICML 2014 / PMLR 32(1):387–395） |
 | 邮箱 | PDF 首页明文 2016 旧邮箱 `wierstra@google.com`（仅记录，不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -24696,9 +24697,113 @@
 |:--|:--|
 | 姓名 | Piotr Bojanowski（`语言=英文(判据=波兰姓名族属 + 法国 Inria / 美国 FAIR 机构；英文兜底；未发信)`） |
 | 机构 | 论文时 Facebook AI Research〔PDF 首页〕；现况未核 |
-| 代表论文 | Unsupervised Learning of Visual Features by Contrasting Cluster Assignments (SwAV)（**#1127** 五作；NeurIPS 2020 33:9912–9924，arXiv:2006.09882v5） |
+| 代表论文 | Unsupervised Learning of Visual Features by Contrasting Cluster Assignments (SwAV)（**#1127** 五作；NeurIPS 2020 33:9912–9924，arXiv:2006.09882v5）· **Bag of Tricks for Efficient Text Classification**（**#1129** 三作；EACL 2017 pp.427–431，DOI `10.18653/v1/E17-2068`） |
 | 邮箱 | PDF v5 首页未见其个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**自监督表征 / 聚类对比学习 / 多模态** → serves **vision / pretrain / data / zhulong / harness / posttrain / designflow**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1840. Guy Lever（待跟踪（只建档）· DPG #1128 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Guy Lever（`语言=英文(判据=英语姓名族属 + 英国 University College London / DeepMind；未发信)`） |
+| 机构 | 论文时 University College London, UK〔PDF 首页〕；现况未核 |
+| 代表论文 | Deterministic Policy Gradient Algorithms（**#1128** 二作；ICML 2014 / PMLR 32(1):387–395） |
+| 邮箱 | PDF 首页明文 2014 旧邮箱 `guy.lever@ucl.ac.uk`（仅记录，不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**确定性策略梯度 / off-policy actor-critic / 连续控制** → serves **posttrain / zhulong / pretrain / harness / data / designflow**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1841. Nicolas Heess（待跟踪（只建档）· DPG #1128 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Nicolas Heess（`语言=德文称谓问候+英文正文(判据=德文姓名族属 + 英国 Google DeepMind；未发信)`） |
+| 机构 | 论文时 DeepMind Technologies, London, UK〔PDF 首页〕；现况未核 |
+| 代表论文 | Deterministic Policy Gradient Algorithms（**#1128** 三作；ICML 2014 / PMLR 32(1):387–395） |
+| 邮箱 | PDF 首页仅分组明文 `*@deepmind.com`（2014 旧邮箱，不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**深度 RL / 连续控制 / 确定性策略优化** → serves **posttrain / zhulong / pretrain / vision / harness / data / designflow**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1842. Thomas Degris（待跟踪（只建档）· DPG #1128 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Thomas Degris（`语言=法文称谓问候+英文正文(判据=法文姓名族属 + 英国 DeepMind / 法国 INRIA 背景；未发信)`） |
+| 机构 | 论文时 DeepMind Technologies, London, UK〔PDF 首页；OpenAlex 另记 Flowers team / ENSTA ParisTech 已标〕；现况未核 |
+| 代表论文 | Deterministic Policy Gradient Algorithms（**#1128** 四作；ICML 2014 / PMLR 32(1):387–395） |
+| 邮箱 | PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**off-policy actor-critic / 策略梯度 / 强化学习** → serves **posttrain / zhulong / pretrain / harness / data / designflow**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1843. Martin Riedmiller（待跟踪（只建档）· DPG #1128 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Martin Riedmiller（`语言=德文称谓问候+英文正文(判据=德文姓名族属 + 英国 DeepMind；未发信)`） |
+| 机构 | 论文时 DeepMind Technologies, London, UK〔PDF 首页〕；现况未核 |
+| 代表论文 | Deterministic Policy Gradient Algorithms（**#1128** 六作；ICML 2014 / PMLR 32(1):387–395） |
+| 邮箱 | PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**RL / 连续控制 / actor-critic** → serves **posttrain / zhulong / pretrain / harness / data / designflow**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1844. Edouard Grave（待跟踪（只建档）· Bag of Tricks #1129 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Edouard Grave（`语言=法文称谓问候+英文正文(判据=法文姓名族属 + 美国 Facebook AI Research；未发信)`） |
+| 机构 | 论文时 Facebook AI Research〔PDF 首页〕；现况未核 |
+| 代表论文 | Bag of Tricks for Efficient Text Classification（**#1129** 二作；EACL 2017 pp.427–431，DOI `10.18653/v1/E17-2068`，arXiv:1607.01759v1） |
+| 邮箱 | PDF 首页明文 2017 旧邮箱 `egrave@fb.com`（仅记录，不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**文本分类 / fastText / 词表示与大规模训练** → serves **data / pretrain / harness / posttrain / zhulong / designflow**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1845. Anirban Dasgupta（待跟踪（只建档）· Feature Hashing #1130 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Anirban Dasgupta（`语言=英文(判据=印度姓名族属 + 美国 Yahoo! Research；英文兜底；未发信)`） |
+| 机构 | 论文时 Yahoo! Research, Santa Clara, CA〔PDF 首页〕；现况未核 |
+| 代表论文 | Feature Hashing for Large Scale Multitask Learning（**#1130** 二作；ICML 2009 pp.1113–1120，DOI `10.1145/1553374.1553516`，arXiv:0902.2206v5） |
+| 邮箱 | PDF 首页明文 2009 旧邮箱 `anirban@yahoo-inc.com`（仅记录，不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**特征哈希 / 集中不等式 / 多任务学习** → serves **data / pretrain / harness / zhulong / posttrain / designflow**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1846. Josh Attenberg（待跟踪（只建档）· Feature Hashing #1130 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Josh Attenberg（`语言=英文(判据=英语姓名族属 + 美国 Yahoo! Research；未发信)`） |
+| 机构 | 论文时 Yahoo! Research〔PDF 首页〕；现况未核 |
+| 代表论文 | Feature Hashing for Large Scale Multitask Learning（**#1130** 三作；ICML 2009 pp.1113–1120，DOI `10.1145/1553374.1553516`，arXiv:0902.2206v5） |
+| 邮箱 | PDF 首页明文 2009 旧邮箱 `josh@cis.poly.edu`（仅记录，不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**特征哈希 / 大规模学习 / 多任务** → serves **data / pretrain / harness / zhulong / designflow**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1847. John Langford（待跟踪（只建档）· Feature Hashing #1130 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | John Langford（`语言=英文(判据=英语姓名族属 + 美国 Yahoo! Research；未发信)`） |
+| 机构 | 论文时 Yahoo! Research〔PDF 首页〕；现况未核 |
+| 代表论文 | Feature Hashing for Large Scale Multitask Learning（**#1130** 四作；ICML 2009 pp.1113–1120，DOI `10.1145/1553374.1553516`，arXiv:0902.2206v5） |
+| 邮箱 | PDF 首页明文 2009 旧邮箱 `jl@hunch.net`（仅记录，不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**在线学习 / 特征哈希 / 多任务与 Vowpal Wabbit** → serves **data / pretrain / harness / posttrain / zhulong / designflow**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
