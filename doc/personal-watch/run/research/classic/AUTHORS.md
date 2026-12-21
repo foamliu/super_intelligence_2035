@@ -6,6 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-21 22:0x · r515 · 22:00 时窗）**：作者 **1931** 人（编号最大 **1931**，本轮 **+15**：`#1140 FixMatch` → **Kihyuk Sohn / David Berthelot / Chun-Liang Li / Zizhao Zhang / Ekin D. Cubuk / Alexey Kurakin**（6；论文时 Google Research〔PDF 首页〕；均只建档；既有 #88 Colin Raffel / #581 Han Zhang / #1754 Nicholas Carlini 增补代表作）；`#1141 mT5` → **Linting Xue / Noah Constant / Mihir Sanjay Kale / Aditya Siddhant / Aditya Barua**（5；论文时 Google Research〔PDF 首页〕；均只建档；既有 #88 Colin Raffel / #1668 Rami Al-Rfou / #1758 Adam Roberts 增补代表作）；`#1142 PointNet++` → **Charles R. Qi / Li Yi / Hao Su / Leonidas J. Guibas**（4；论文时 Stanford University〔PDF 首页〕；均只建档）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
+
 > **当前计数（2026-12-21 21:0x · r514 · 21:00 时窗）**：作者 **1916** 人（编号最大 **1916**，本轮 **+29**：`#1137 GraphCodeBERT` → **Shuo Ren / Shuai Lu / Zhangyin Feng / Duyu Tang / Shujie Liu / Nan Duan / Alexey Svyatkovskiy / Shengyu Fu / Michele Tufano / Shao Kun Deng / Colin Clement / Dawn Drain / Neel Sundaresan / Jian Yin / Daxin Jiang / Ming Zhou**（16；论文时 Sun Yat-sen University / Beihang / PKU / HIT / Microsoft Research Asia / Microsoft DevDiv / Microsoft STCA〔PDF 首页〕；均只建档；既有 #240 Daya Guo / #163 Long Zhou 增补代表作）；`#1138 UniLM` → **Nan Yang / Xiaodong Liu / Yu Wang / Jianfeng Gao / Hsiao-Wuen Hon**（5；论文时 Microsoft Research〔PDF 首页〕；均只建档；既有 #485 Li Dong / #354 Wenhui Wang / #139 Furu Wei 增补代表作）；`#1139 Model soups` → **Gabriel Ilharco / Samir Yitzhak Gadre / Rebecca Roelofs / Raphael Gontijo-Lopes / Ari S. Morcos / Hongseok Namkoong / Yair Carmon / Ludwig Schmidt**（8；论文时 University of Washington / Columbia / Google Research Brain / Meta AI / Tel Aviv University〔PDF 首页〕；均只建档；既有 #208 Mitchell Wortsman / #205 Ali Farhadi / #595 Simon Kornblith 增补代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 
 > **当前计数（2026-12-21 20:0x · r513 · 20:00 时窗）**：作者 **1887** 人（编号最大 **1887**，本轮 **+29**：`#1134 Natural Questions: A Benchmark for Question Answering Research` → **Tom Kwiatkowski / Jennimaria Palomaki / Olivia Redfield / Michael Collins / Ankur Parikh / Chris Alberti / Danielle Epstein / Illia Polosukhin / Kenton Lee / Kristina Toutanova / Llion Jones / Matthew Kelcey / Andrew M. Dai / Jakob Uszkoreit / Slav Petrov**（15；论文时 Google Research〔PDF 首页〕；均只建档；既有 #85 Jacob Devlin / #86 Ming-Wei Chang / #247 & #446 Quoc V. Le 增补代表作）；`#1135 Spider` → **Tao Yu / Rui Zhang / Kai Yang / Dongxu Wang / Zifan Li / James Ma / Irene Li / Qingning Yao / Shanelle Roman / Zilin Zhang / Dragomir R. Radev**（11；论文时 Yale University〔PDF 首页〕；均只建档；既有 #1773 Michihiro Yasunaga 增补代表作）；`#1136 Neural Tangent Kernel` → **Arthur Jacot / Franck Gabriel / Clément Hongler**（3；论文时 EPFL / Imperial College London〔PDF 首页〕；均只建档）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
@@ -1564,7 +1566,7 @@
 |:--|:--|
 | 姓名 | Colin Raffel（按英文写） |
 | 机构 | University of Toronto（Associate Professor）· Vector Institute（Associate Research Director）· Hugging Face（Faculty Researcher） |
-| 代表论文 | T5（arXiv `1910.10683`，B 轨 #81，一作）· **Extracting Training Data from Large Language Models（#1105，末位；arXiv:2012.07805v2 / USENIX Security 2021）** |
+| 代表论文 | T5（arXiv `1910.10683`，B 轨 #81，一作）· **Extracting Training Data from Large Language Models（#1105，末位；arXiv:2012.07805v2 / USENIX Security 2021）** · FixMatch（**#1140**，末位；arXiv:2001.07685v2 / NeurIPS 2020）· mT5（**#1141**，末位；arXiv:2010.11934v3 / NAACL-HLT 2021） |
 | 邮箱 | **未找到**（主页 `colinraffel.com` 实测 `HTTP 200` / 2,635 B，**无 `mailto:`**；`cv.html` 经代理 `200` / 121,811 B，页内亦无邮箱 ⇒ 按纪律不猜 `first.last@utoronto.ca`） |
 | 主页 | <https://colinraffel.com>（实测 `HTTP 200`；直连偶发超时，代理 `200`） |
 | X 账号 | **未找到 X**（`x.com/colinraffel` 实测 **`404`**；主页无 X 链接 ⇒ 不查不猜） |
@@ -8238,7 +8240,7 @@
 |:--|:--|
 | 姓名 | Han Zhang（`语言=中文(判据=拼音姓名族属 + 美国机构 Rutgers/Google；具体汉字未逐字核，不臆造)`） |
 | 机构 | **Rutgers University · Google Brain**（SAGAN `1805.08318` 一作；PDF 首页「Department of Computer Science, Rutgers University / Google Research, Brain Team」逐字） |
-| 代表论文 | Self-Attention Generative Adversarial Networks（SAGAN，arXiv `1805.08318`，B 轨 **#618**，**一作**，ICML 2019） |
+| 代表论文 | Self-Attention Generative Adversarial Networks（SAGAN，arXiv `1805.08318`，B 轨 **#618**，**一作**，ICML 2019）· FixMatch: Simplifying Semi-Supervised Learning with Consistency and Confidence（**#1140**，末位；arXiv:2001.07685v2 / NeurIPS 2020；PDF 2020 邮箱 `zhanghan@google.com` 与 SAGAN 相同） |
 | 邮箱 | **A 级** `zhanghan@google.com`（SAGAN PDF 首页明文；2026-12-04 21:0x 复核 PDF `200` / 6,338,711 B / `%PDF-` / `pdftotext` 5,369 词） |
 | 主页 | **未验证**（不臆造） |
 | X 账号 | **未找到 X**（同名人多、未定位强绑定本人 handle ⇒ 不猜） |
@@ -22438,7 +22440,7 @@
 |:--|:--|
 | 姓名 | Rami Al-Rfou（`语言=英文(判据=论文时美国 Stony Brook University；未发信)`） |
 | 机构 | 论文时 **Stony Brook University, Department of Computer Science**〔PDF 首页〕 |
-| 代表论文 | DeepWalk: Online Learning of Social Representations（**#1075** 二作；KDD 2014 pp.701–710，DOI `10.1145/2623330.2623732`） |
+| 代表论文 | DeepWalk: Online Learning of Social Representations（**#1075** 二作；KDD 2014 pp.701–710，DOI `10.1145/2623330.2623732`）· mT5: A Massively Multilingual Pre-trained Text-to-Text Transformer（**#1141** 五作；NAACL-HLT 2021，arXiv:2010.11934v3） |
 | 邮箱 | PDF 首页明文 `{bperozzi, ralrfou, skiena}@cs.stonybrook.edu`（2014 旧邮箱，未核现行）⇒ 只建档 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -23596,7 +23598,7 @@
 |:--|:--|
 | 姓名 | Nicholas Carlini（`语言=英文(判据=英文姓名族属 + 美国 Google 机构；英文兜底；未发信)`） |
 | 机构 | 论文时 Google〔PDF 首页〕；现况未核 |
-| 代表论文 | Extracting Training Data from Large Language Models（**#1105** 一作；arXiv:2012.07805v2 / USENIX Security 2021） |
+| 代表论文 | Extracting Training Data from Large Language Models（**#1105** 一作；arXiv:2012.07805v2 / USENIX Security 2021）· FixMatch: Simplifying Semi-Supervised Learning with Consistency and Confidence（**#1140** 五作；arXiv:2001.07685v2 / NeurIPS 2020） |
 | 邮箱 | 未找到 A 级明文现行邮箱（不猜；PDF 未见作者邮箱） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -23622,7 +23624,7 @@
 |:--|:--|
 | 姓名 | Matthew Jagielski（`语言=英文(判据=英文姓名族属 + 美国 Northeastern 机构；英文兜底；未发信)`） |
 | 机构 | 论文时 Northeastern University〔PDF 首页〕；现况未核 |
-| 代表论文 | Extracting Training Data from Large Language Models（**#1105**；arXiv:2012.07805v2 / USENIX Security 2021） |
+| 代表论文 | Extracting Training Data from Large Language Models（**#1105**；arXiv:2012.07805v2 / USENIX Security 2021）· mT5: A Massively Multilingual Pre-trained Text-to-Text Transformer（**#1141** 三作 / 共同一作；arXiv:2010.11934v3 / NAACL-HLT 2021） |
 | 邮箱 | 未找到 A 级明文现行邮箱（不猜；PDF 未见作者邮箱） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -25710,3 +25712,198 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**微调权重平均（model soups）与 OOD 鲁棒性** → serves **vision / posttrain / zhulong / harness / pretrain / designflow**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1917. Kihyuk Sohn（待跟踪（只建档）· FixMatch: Simplifying Semi-Supervised Learning with Consistency and Confidence（**#1140** 一作 / 共同一作；NeurIPS 2020，arXiv:2001.07685v2））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kihyuk Sohn（`语言=한국어(判据=韩文姓名族属 + 美国 Google Research 机构；未发信)`） |
+| 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
+| 代表论文 | FixMatch: Simplifying Semi-Supervised Learning with Consistency and Confidence（**#1140** 一作 / 共同一作；NeurIPS 2020，arXiv:2001.07685v2） |
+| 邮箱 | PDF 首页明文 2020 旧邮箱 `kihyuks@google.com`（仅记录，不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**半监督学习 / 伪标签 / 一致性正则** → serves **data / vision / harness / zhulong / posttrain / pretrain / designflow**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1918. David Berthelot（待跟踪（只建档）· FixMatch: Simplifying Semi-Supervised Learning with Consistency and Confidence（**#1140** 二作 / 共同一作；NeurIPS 2020，arXiv:2001.07685v2））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | David Berthelot（`语言=法文称谓问候+英文正文(判据=法语姓名族属 + 美国 Google Research 机构；未发信)`） |
+| 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
+| 代表论文 | FixMatch: Simplifying Semi-Supervised Learning with Consistency and Confidence（**#1140** 二作 / 共同一作；NeurIPS 2020，arXiv:2001.07685v2） |
+| 邮箱 | PDF 首页明文 2020 旧邮箱 `dberth@google.com`（仅记录，不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**半监督学习 / 伪标签 / 一致性正则** → serves **data / vision / harness / zhulong / posttrain / pretrain / designflow**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1919. Chun-Liang Li（待跟踪（只建档）· FixMatch: Simplifying Semi-Supervised Learning with Consistency and Confidence（**#1140** 三作；NeurIPS 2020，arXiv:2001.07685v2））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chun-Liang Li（`语言=中文(判据=拼音/华人姓名族属 + 美国 Google Research 机构；具体汉字未逐字核，不臆造；未发信)`） |
+| 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
+| 代表论文 | FixMatch: Simplifying Semi-Supervised Learning with Consistency and Confidence（**#1140** 三作；NeurIPS 2020，arXiv:2001.07685v2） |
+| 邮箱 | PDF 首页明文 2020 旧邮箱 `chunliang@google.com`（仅记录，不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**半监督学习 / 伪标签 / 一致性正则** → serves **data / vision / harness / zhulong / posttrain / pretrain / designflow**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1920. Zizhao Zhang（待跟踪（只建档）· FixMatch: Simplifying Semi-Supervised Learning with Consistency and Confidence（**#1140** 四作；NeurIPS 2020，arXiv:2001.07685v2））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zizhao Zhang（`语言=中文(判据=拼音姓名族属 + 美国 Google Research 机构；具体汉字未逐字核，不臆造；未发信)`） |
+| 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
+| 代表论文 | FixMatch: Simplifying Semi-Supervised Learning with Consistency and Confidence（**#1140** 四作；NeurIPS 2020，arXiv:2001.07685v2） |
+| 邮箱 | PDF 首页明文 2020 旧邮箱 `zizhaoz@google.com`（仅记录，不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**半监督学习 / 伪标签 / 一致性正则** → serves **data / vision / harness / zhulong / posttrain / pretrain / designflow**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1921. Ekin D. Cubuk（待跟踪（只建档）· FixMatch: Simplifying Semi-Supervised Learning with Consistency and Confidence（**#1140** 六作；NeurIPS 2020，arXiv:2001.07685v2））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ekin D. Cubuk（`语言=英文(判据=土耳其姓名族属 + 美国 Google Research 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
+| 代表论文 | FixMatch: Simplifying Semi-Supervised Learning with Consistency and Confidence（**#1140** 六作；NeurIPS 2020，arXiv:2001.07685v2） |
+| 邮箱 | PDF 首页明文 2020 旧邮箱 `cubuk@google.com`（仅记录，不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**半监督学习 / 数据增广（AutoAugment/RandAugment 系）** → serves **data / vision / harness / zhulong / posttrain / pretrain / designflow**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1922. Alexey Kurakin（待跟踪（只建档）· FixMatch: Simplifying Semi-Supervised Learning with Consistency and Confidence（**#1140** 七作；NeurIPS 2020，arXiv:2001.07685v2））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alexey Kurakin（`语言=俄文称谓问候+英文正文(判据=俄语姓名族属 + 美国 Google Research 机构；未发信)`） |
+| 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
+| 代表论文 | FixMatch: Simplifying Semi-Supervised Learning with Consistency and Confidence（**#1140** 七作；NeurIPS 2020，arXiv:2001.07685v2） |
+| 邮箱 | PDF 首页明文 2020 旧邮箱 `kurakin@google.com`（仅记录，不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**半监督学习 / 对抗样本与鲁棒性** → serves **data / vision / harness / zhulong / posttrain / pretrain / designflow**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1923. Linting Xue（待跟踪（只建档）· mT5: A Massively Multilingual Pre-trained Text-to-Text Transformer（**#1141** 一作 / 共同一作；NAACL-HLT 2021，arXiv:2010.11934v3））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Linting Xue（`语言=中文(判据=拼音姓名族属 + 美国 Google Research 机构；具体汉字未逐字核，不臆造；未发信)`） |
+| 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
+| 代表论文 | mT5: A Massively Multilingual Pre-trained Text-to-Text Transformer（**#1141** 一作 / 共同一作；NAACL-HLT 2021，arXiv:2010.11934v3） |
+| 邮箱 | PDF 首页明文 2020/2021 旧邮箱 `lintingx@google.com`（仅记录，不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**多语言预训练 / mC4 语料 / 语言采样** → serves **pretrain / data / harness / zhulong / posttrain / designflow**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1924. Noah Constant（待跟踪（只建档）· mT5: A Massively Multilingual Pre-trained Text-to-Text Transformer（**#1141** 二作 / 共同一作；NAACL-HLT 2021，arXiv:2010.11934v3））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Noah Constant（`语言=英文(判据=英文姓名族属 + 美国 Google Research 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
+| 代表论文 | mT5: A Massively Multilingual Pre-trained Text-to-Text Transformer（**#1141** 二作 / 共同一作；NAACL-HLT 2021，arXiv:2010.11934v3） |
+| 邮箱 | PDF 首页明文 2020/2021 旧邮箱 `nconstant@google.com`（仅记录，不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**多语言预训练 / mC4 语料 / 语言采样** → serves **pretrain / data / harness / zhulong / posttrain / designflow**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1925. Mihir Sanjay Kale（待跟踪（只建档）· mT5: A Massively Multilingual Pre-trained Text-to-Text Transformer（**#1141** 四作；NAACL-HLT 2021，arXiv:2010.11934v3））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mihir Sanjay Kale（`语言=英文(判据=印度姓名族属 + 美国 Google Research 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
+| 代表论文 | mT5: A Massively Multilingual Pre-trained Text-to-Text Transformer（**#1141** 四作；NAACL-HLT 2021，arXiv:2010.11934v3） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**多语言预训练 / 文本生成评测** → serves **pretrain / data / harness / zhulong / posttrain / designflow**；未发信：无 A 级明文邮箱 + 无 xianlun 中文版。 |
+
+### 1926. Aditya Siddhant（待跟踪（只建档）· mT5: A Massively Multilingual Pre-trained Text-to-Text Transformer（**#1141** 六作；NAACL-HLT 2021，arXiv:2010.11934v3））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Aditya Siddhant（`语言=英文(判据=印度姓名族属 + 美国 Google Research 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
+| 代表论文 | mT5: A Massively Multilingual Pre-trained Text-to-Text Transformer（**#1141** 六作；NAACL-HLT 2021，arXiv:2010.11934v3） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**多语言预训练 / 零样本跨语言迁移** → serves **pretrain / data / harness / zhulong / posttrain / designflow**；未发信：无 A 级明文邮箱 + 无 xianlun 中文版。 |
+
+### 1927. Aditya Barua（待跟踪（只建档）· mT5: A Massively Multilingual Pre-trained Text-to-Text Transformer（**#1141** 七作；NAACL-HLT 2021，arXiv:2010.11934v3））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Aditya Barua（`语言=英文(判据=印度/孟加拉姓名族属 + 美国 Google Research 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
+| 代表论文 | mT5: A Massively Multilingual Pre-trained Text-to-Text Transformer（**#1141** 七作；NAACL-HLT 2021，arXiv:2010.11934v3） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**多语言预训练 / 数据管线** → serves **pretrain / data / harness / zhulong / posttrain / designflow**；未发信：无 A 级明文邮箱 + 无 xianlun 中文版。 |
+
+### 1928. Charles R. Qi（待跟踪（只建档）· PointNet++: Deep Hierarchical Feature Learning on Point Sets in a Metric Space（**#1142** 一作；NeurIPS 2017，arXiv:1706.02413v1））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Charles R. Qi（`语言=中文(判据=华人姓名族属 Qi（Charles Ruizhongtai Qi）+ 美国 Stanford 机构；具体汉字未逐字核，不臆造；未发信)`） |
+| 机构 | 论文时 Stanford University〔PDF 首页〕；现况未核 |
+| 代表论文 | PointNet++: Deep Hierarchical Feature Learning on Point Sets in a Metric Space（**#1142** 一作；NeurIPS 2017，arXiv:1706.02413v1） |
+| 邮箱 | PDF 首页未见邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**点云 / 3D 层级特征学习 / 密度自适应** → serves **vision / designflow / data / harness / zhulong / pretrain / posttrain**；未发信：无 A 级明文邮箱 + 无 xianlun 中文版。 |
+
+### 1929. Li Yi（待跟踪（只建档）· PointNet++: Deep Hierarchical Feature Learning on Point Sets in a Metric Space（**#1142** 二作；NeurIPS 2017，arXiv:1706.02413v1））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Li Yi（`语言=中文(判据=拼音姓名族属 + 美国 Stanford 机构；具体汉字未逐字核，不臆造；未发信)`） |
+| 机构 | 论文时 Stanford University〔PDF 首页〕；现况未核 |
+| 代表论文 | PointNet++: Deep Hierarchical Feature Learning on Point Sets in a Metric Space（**#1142** 二作；NeurIPS 2017，arXiv:1706.02413v1） |
+| 邮箱 | PDF 首页未见邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**点云 / 3D 层级特征学习 / 部件分割** → serves **vision / designflow / data / harness / zhulong / pretrain / posttrain**；未发信：无 A 级明文邮箱 + 无 xianlun 中文版。 |
+
+### 1930. Hao Su（待跟踪（只建档）· PointNet++: Deep Hierarchical Feature Learning on Point Sets in a Metric Space（**#1142** 三作；NeurIPS 2017，arXiv:1706.02413v1））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hao Su（`语言=中文(判据=拼音姓名族属 + 美国 Stanford / Johns Hopkins 机构；具体汉字未逐字核，不臆造；未发信)`） |
+| 机构 | 论文时 Stanford University / Johns Hopkins University〔PDF 首页 / OpenAlex〕；现况未核 |
+| 代表论文 | PointNet++: Deep Hierarchical Feature Learning on Point Sets in a Metric Space（**#1142** 三作；NeurIPS 2017，arXiv:1706.02413v1） |
+| 邮箱 | PDF 首页未见邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**点云 / 3D 几何深度学习** → serves **vision / designflow / data / harness / zhulong / pretrain / posttrain**；未发信：无 A 级明文邮箱 + 无 xianlun 中文版。 |
+
+### 1931. Leonidas J. Guibas（待跟踪（只建档）· PointNet++: Deep Hierarchical Feature Learning on Point Sets in a Metric Space（**#1142** 末位；NeurIPS 2017，arXiv:1706.02413v1））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Leonidas J. Guibas（`语言=英文(判据=希腊姓名族属 + 美国 Stanford 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Stanford University〔PDF 首页〕；现况未核 |
+| 代表论文 | PointNet++: Deep Hierarchical Feature Learning on Point Sets in a Metric Space（**#1142** 末位；NeurIPS 2017，arXiv:1706.02413v1） |
+| 邮箱 | PDF 首页未见邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**计算几何 / 3D 点集表示学习** → serves **vision / designflow / data / harness / zhulong / pretrain / posttrain**；未发信：无 A 级明文邮箱 + 无 xianlun 中文版。 |
