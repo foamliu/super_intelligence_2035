@@ -6,6 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-21 15:0x · r509 · 15:00 时窗）**：作者 **1825** 人（编号最大 **1825**，本轮 **+11**：#1122 CLEVR → **Justin Johnson**（1；论文时 Stanford University / Facebook AI Research〔PDF 首页〕；既有 #506 Bharath Hariharan / #1362 Laurens J. P. van der Maaten / #1795 Fei-Fei Li / #1649 C. Lawrence Zitnick / #271 Ross Girshick 增补代表作）；#1123 K-FAC → **James Martens / Roger Grosse**（2；论文时 Department of Computer Science, University of Toronto〔PDF 首页〕；PDF 首页明文 `jmartens@cs.toronto.edu` / `rgrosse@cs.toronto.edu`〔v7 2020 旧邮箱，仅记录不用于联系〕）；#1124 Long Range Arena → **Yi Tay / Samira Abnar / Yikang Shen / Dara Bahri / Philip Pham / Jinfeng Rao / Liu Yang / Donald Metzler**（8；论文时 Google Research / Google DeepMind〔PDF 首页〕；既有 #338 Mostafa Dehghani / #234 Sebastian Ruder 增补 #1124）；均只建档；X 252 不变）
+
 > **当前计数（2026-12-21 13:0x · r508 · 13:00 时窗）**：作者 **1814** 人（编号最大 **1814**，本轮 **+4**：#1119 Policy Gradient Methods → **David McAllester / Satinder Pal Singh / Yishay Mansour**（3；论文时 AT&T Labs–Research, Florham Park, NJ〔PDF 首页〕；PDF 首页未见邮箱明文 ⇒ 均只建档；语言：David McAllester / Satinder Pal Singh 英文〔判据=英文/印度姓名族属 + 美国机构〕、Yishay Mansour 英文〔判据=希伯来姓名族属 + 美国机构；英文兜底〕；既有 #26 Richard S. Sutton 增补 #1119）· #1120 A Natural Policy Gradient → **Sham M. Kakade**（1；论文时 Gatsby Computational Neuroscience Unit, London〔PDF 首页；2001 旧邮箱 `sham@gatsby.ucl.ac.uk` 不用于联系〕⇒ 只建档；语言=英文〔判据=印度姓名族属 + 英国机构；英文兜底〕）；#1121 Approximately Optimal Approximate RL → 既有 #1711 John C. Langford 增补 #1121，同 Sham M. Kakade #1814）· X 已核验 **252**（+0）· 已发信 **411**（本轮 **+0**：守 §4.5，本轮新收三篇均无 xianlun 中文版〔非 arXiv、无 arXiv ID ⇒ 不适用/均无〕⇒ 不发信；DO_NOT_EMAIL 0 新增）· 实质回信 **23 封 / 22 人 ≈5.60%** + 婉拒 4 = **27 封 / 25 人 ≈6.57%**（IMAP INBOX 119 较 r507 +1：msg119 Medium 营销，非回复；msg117 Qimin Xu 回 #383 已记）。
 
 > **当前计数（2026-12-21 12:2x · r507 · 12:15 重试窗）**：作者 **1810** 人（编号最大 **1810**，本轮 **+7**：#1116 Intriguing properties of neural networks → **Wojciech Zaremba / Joan Bruna / Dumitru Erhan**（3；论文时 New York University / Google Inc.〔PDF 首页〕；首页未见邮箱明文 ⇒ 均只建档；语言：Wojciech Zaremba 英文〔判据=波兰语系姓名族属 + 美国 NYU 机构；英文兜底〕、Joan Bruna 英文〔判据=加泰/西语系姓名族属 + 美国 NYU 机构；判据不明确 ⇒ 英文兜底〕、Dumitru Erhan 英文〔判据=罗马尼亚语系姓名族属 + 美国 Google 机构；英文兜底〕；既有 #25 Ilya Sutskever / #98 Ian Goodfellow / #102 Christian Szegedy / #1798 Rob Fergus 增补 #1116）· #1117 Deep Leakage from Gradients → **Ligeng Zhu / Zhijian Liu**（2；论文时 MIT〔PDF 首页〕；PDF 首页 2019 旧邮箱 `{ligeng,zhijian,songhan}@mit.edu`〔不用于联系〕⇒ 均只建档；语言=中文〔判据=拼音姓名族属 + 美国机构〕；既有 #134 Song Han 增补 #1117）· #1118 BadNets → **Tianyu Gu / Brendan Dolan-Gavitt**（2；论文时 New York University, Brooklyn〔PDF 首页〕；PDF 首页 2017 旧邮箱 `tg1553@nyu.edu` / `brendandg@nyu.edu`〔不用于联系〕⇒ 均只建档；语言：Tianyu Gu 中文〔判据=拼音姓名族属 + 美国机构〕，Brendan Dolan-Gavitt 英文〔判据=英文姓名族属 + 美国机构〕；既有 #497 Siddharth Garg 增补 #1118））· X 已核验 **252**（+0）· 已发信 **411**（本轮 **+0**：守 §4.5，今日 0/36；本轮新收三篇均无 xianlun 中文版〔`/abs/1312.6199v1/`、`/abs/1906.08935v1/`、`/abs/1708.06733v1/` 及 `/pdf/…v1` 均 404〕⇒ 不发信；DO_NOT_EMAIL 0 新增）· 实质回信 **23 封 / 22 人 ≈5.60%** + 婉拒 4 = **27 封 / 25 人 ≈6.57%**（IMAP INBOX 118 无增）。
@@ -3758,7 +3760,7 @@
 |:--|:--|
 | 姓名 | Sebastian Ruder（德文姓名族属 ⇒ 若发信应为「德文问候 + 英文正文」；本轮未发） |
 | 机构 | **Google DeepMind**（B 轨 #250 ULMFiT 二作；2018 年时为 Insight Centre / NUI Galway） |
-| 代表论文 | **ULMFiT**（`1801.06146`，ACL 2018） |
+| 代表论文 | **ULMFiT**（`1801.06146`，ACL 2018）· **Long Range Arena: A Benchmark for Efficient Transformers**（**#1124** 九作；ICLR 2021，arXiv:2011.04006v1） |
 | 邮箱 | **未找到现行**（本人博客 `https://www.ruder.io/` `HTTP 200` / 42,928 B，页内**无 `mailto:`**；仅 2018 年 PDF 首页印有 `sebastian@ruder.io` ⇒ 按「先查现行页」纪律**不用旧地址**） |
 | 主页 | <https://www.ruder.io/>（`200`） |
 | X 账号 | **未找到**（博客只挂 Mastodon / Bluesky 链接，`x.com` 亦不可达 ⇒ 🚫 不猜） |
@@ -4182,7 +4184,7 @@
 |:--|:--|
 | 姓名 | Ross Girshick（`rbg`；英语姓名族属 ⇒ 英文） |
 | 机构 | **未从主页核到**（`https://www.rossgirshick.info/` `200` / 7,882 B，页面极简无 affiliation 文本；论文时期为 Facebook AI Research，**本轮未核现状** ⇒ 不写现雇主） |
-| 代表论文 | **Faster R-CNN**（`1506.01497`，B 轨 #290，三作）· **Mask R-CNN**（#291，末位）· **Fast R-CNN**（`1504.08083`，B 轨 #1003，ICCV 2015，一作）· R-CNN 系列 |
+| 代表论文 | **Faster R-CNN**（`1506.01497`，B 轨 #290，三作）· **Mask R-CNN**（#291，末位）· **Fast R-CNN**（`1504.08083`，B 轨 #1003，ICCV 2015，一作）· R-CNN 系列 · **CLEVR: A Diagnostic Dataset for Compositional Language and Elementary Visual Reasoning**（**#1122** 六作；CVPR 2017 pp.1988–1997，arXiv:1612.06890v1，论文时 Facebook AI Research） |
 | 邮箱 | `ross.girshick@gmail.com`（**A 级**：主页页内明文） |
 | 主页 | <https://www.rossgirshick.info/> |
 | X 账号 | **未找到**（主页无 X 外链；🚫 不猜） |
@@ -5061,7 +5063,7 @@
 |:--|:--|
 | 姓名 | Mostafa Dehghani（`语言=英文(判据=姓名族属波斯/伊朗，不属中/日/韩；机构 Google DeepMind ⇒ 英文)`） |
 | 机构 | **Google DeepMind**（论文署名时为 Google Research / Brain；本轮**未独立核验当前人员页**） |
-| 代表论文 | **UL2: Unifying Language Learning Paradigms**（`2205.05131`，B 轨 #371，共同一作 / 第二作者）；ViViT: A Video Vision Transformer（**#1101** 二作〔共同一作 *〕；ICCV 2021 pp.6816–6826，arXiv:2103.15691v2，DOI `10.1109/ICCV48922.2021.00676`） |
+| 代表论文 | **UL2: Unifying Language Learning Paradigms**（`2205.05131`，B 轨 #371，共同一作 / 第二作者）；ViViT: A Video Vision Transformer（**#1101** 二作〔共同一作 *〕；ICCV 2021 pp.6816–6826，arXiv:2103.15691v2，DOI `10.1109/ICCV48922.2021.00676`）· **Long Range Arena: A Benchmark for Efficient Transformers**（**#1124** 二作〔共同一作 *〕；ICLR 2021，arXiv:2011.04006v1） |
 | 邮箱 | **dehghani@google.com**（来源：ar5iv 全文 `2205.05131` `200` / 633,921 B 首页明文，出现 **6** 次；⚠️ **单源、2022 年论文页地址**，未找到独立主页二次核实 ⇒ 发信前须再核） |
 | 主页 | **未找到**（`mostafadehghani.com` 实测 `200` 但为**同名商业站**（`/business/`、`/contact/`），非研究者本人 ⇒ 不采用、不引用其 `contact@` 地址） |
 | X 账号 | **未找到**（`x.com/m_dehghani` 经代理 `200` 但 `og:description` = `1 followers · 3 following` ⇒ 判为他人账号；不记、不猜） |
@@ -7251,7 +7253,7 @@
 |:--|:--|
 | 姓名 | Bharath Hariharan（`语言=英文(判据=英文姓名族属 + 美国机构)`） |
 | 机构 | **Cornell University**（CS 副教授；主页自述 2027 秋起转 University of Michigan；FPN `1612.03144` 第 5 作者） |
-| 代表论文 | Feature Pyramid Networks for Object Detection（arXiv `1612.03144`，B 轨 **#541**，第 5 作者；共 6 位） |
+| 代表论文 | Feature Pyramid Networks for Object Detection（arXiv `1612.03144`，B 轨 **#541**，第 5 作者；共 6 位）· **CLEVR: A Diagnostic Dataset for Compositional Language and Elementary Visual Reasoning**（**#1122** 二作；CVPR 2017 pp.1988–1997，arXiv:1612.06890v1，论文时 Facebook AI Research） |
 | 邮箱 | **未找到 A 级明文**（本人主页 <https://www.cs.cornell.edu/~bharathh/> `200` / 17,952 B 无明文邮箱；不猜地址 ⇒ 不发信） |
 | 主页 | <https://www.cs.cornell.edu/~bharathh/>（`200`；`bharathh.github.io` `404`） |
 | X 账号 | **未找到 X**（不猜 handle） |
@@ -18383,7 +18385,7 @@
 |:--|:--|
 | 姓名 | Laurens J. P. van der Maaten（`语言=英文(判据=荷兰姓名族属 + 荷兰机构；未发信；若发信应用荷兰语称谓+英文正文)`） |
 | 机构 | 论文时 **TiCC, Tilburg University**（P.O. Box 90153, 5000 LE Tilburg, The Netherlands〔PDF 首页〕） |
-| 代表论文 | Visualizing Data using t-SNE（**#961**，JMLR 9:2579–2605，2008-11，一作，共 2 作者） |
+| 代表论文 | Visualizing Data using t-SNE（**#961**，JMLR 9:2579–2605，2008-11，一作，共 2 作者）· **CLEVR: A Diagnostic Dataset for Compositional Language and Elementary Visual Reasoning**（**#1122** 三作；CVPR 2017 pp.1988–1997，arXiv:1612.06890v1，论文时 Facebook AI Research） |
 | 邮箱 | 无 A 级明文现行页 ⇒ 只建档、不猜（PDF 2008 旧 `lvdmaaten@gmail.com` 不用于联系） |
 | 主页 | 未检索（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -22162,7 +22164,7 @@
 |:--|:--|
 | 姓名 | C. Lawrence Zitnick（`语言=英文(判据=英语姓名族属 + 论文时机构未列；未发信)`） |
 | 机构 | 论文时机构未在 PDF 首页列出（arXiv:1505.00468v7）；现况未核 |
-| 代表论文 | VQA: Visual Question Answering（**#1058** 六作，ICCV 2015 pp.2425–2433） |
+| 代表论文 | VQA: Visual Question Answering（**#1058** 六作，ICCV 2015 pp.2425–2433）· **CLEVR: A Diagnostic Dataset for Compositional Language and Elementary Visual Reasoning**（**#1122** 五作；CVPR 2017 pp.1988–1997，arXiv:1612.06890v1，论文时 Facebook AI Research） |
 | 邮箱 | 无 A 级明文现行页 ⇒ 只建档 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -24119,7 +24121,7 @@
 |:--|:--|
 | 姓名 | Fei-Fei Li（`语言=中文(判据=华人姓名族属 + 美国 Princeton 机构；未发信)`） |
 | 机构 | 论文时 Department of Computer Science, Princeton University〔OpenAlex / Crossref〕；现况未核 |
-| 代表论文 | ImageNet: A Large-Scale Hierarchical Image Database（**#1113** 末位；CVPR 2009 pp.248–255） |
+| 代表论文 | ImageNet: A Large-Scale Hierarchical Image Database（**#1113** 末位；CVPR 2009 pp.248–255）· **CLEVR: A Diagnostic Dataset for Compositional Language and Elementary Visual Reasoning**（**#1122** 四作；CVPR 2017 pp.1988–1997，arXiv:1612.06890v1） |
 | 邮箱 | PDF 未取（IEEE closed；不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -24373,3 +24375,146 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**自然梯度 / Fisher 信息矩阵 / 策略梯度 / 保守策略迭代（TRPO、RLHF、GRPO 的理论源头）** → serves **posttrain / zhulong / pretrain / harness / data / designflow**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1815. Justin Johnson（待跟踪（只建档）· CLEVR #1122 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Justin Johnson（`语言=英文(判据=英语姓名族属 + 美国 Stanford / FAIR 机构；未发信)`） |
+| 机构 | 论文时 Stanford University / Facebook AI Research〔PDF 首页〕；第一作者标注工作完成于 FAIR 实习期间；现况未核 |
+| 代表论文 | CLEVR: A Diagnostic Dataset for Compositional Language and Elementary Visual Reasoning（**#1122** 一作；CVPR 2017 pp.1988–1997，arXiv:1612.06890v1） |
+| 邮箱 | PDF 首页未见邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（`web.eecs.umich.edu/~justincj/` 本轮 `404` / `justinjohnson.org` 超时；不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**组合式视觉推理 / 诊断数据集 / 功能程序与去偏** → serves **vision / data / harness / designflow / posttrain / zhulong / pretrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1816. James Martens（待跟踪（只建档）· K-FAC #1123 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | James Martens（`语言=英文(判据=英语姓名族属 + 加拿大多伦多大学机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Department of Computer Science, University of Toronto〔PDF 首页〕；现况未核 |
+| 代表论文 | Optimizing Neural Networks with Kronecker-factored Approximate Curvature（**#1123** 一作；ICML 2015 / PMLR 37:2408–2417，arXiv:1503.05671v7） |
+| 邮箱 | PDF v7 首页明文 `jmartens@cs.toronto.edu`（仅记录，不用于联系）；未找到 A 级现行明文邮箱 |
+| 主页 | <https://www.cs.toronto.edu/~jmartens/>（本轮 `200` / 2,901 B；页内无明文邮箱） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**二阶优化 / 自然梯度 / Fisher 信息矩阵 / K-FAC** → serves **pretrain / posttrain / zhulong / harness / data / designflow / vision**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1817. Roger Grosse（待跟踪（只建档）· K-FAC #1123 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Roger Grosse（`语言=英文(判据=德裔姓名族属 + 加拿大多伦多大学机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Department of Computer Science, University of Toronto〔PDF 首页〕；现况未核 |
+| 代表论文 | Optimizing Neural Networks with Kronecker-factored Approximate Curvature（**#1123** 二作；ICML 2015 / PMLR 37:2408–2417，arXiv:1503.05671v7） |
+| 邮箱 | PDF v7 首页明文 `rgrosse@cs.toronto.edu`（仅记录，不用于联系）；未找到 A 级现行明文邮箱 |
+| 主页 | <https://www.cs.toronto.edu/~rgrosse/>（本轮 `200` / 9,569 B；页内无明文邮箱） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**二阶优化 / 自然梯度 / 曲率近似 / 深度学习训练** → serves **pretrain / posttrain / zhulong / harness / data / designflow / vision**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1818. Yi Tay（待跟踪（只建档）· Long Range Arena #1124 一作〔共同一作〕）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yi Tay（`语言=中文(判据=华人姓名族属〔Tay 为闽南语姓氏罗马化 + Yi〕 + Google Research 美国机构；未发信)`） |
+| 机构 | 论文时 Google Research〔PDF 首页 / OpenAlex〕；现况未核 |
+| 代表论文 | Long Range Arena: A Benchmark for Efficient Transformers（**#1124** 一作〔共同一作 *〕；ICLR 2021，arXiv:2011.04006v1） |
+| 邮箱 | PDF 首页 2020 旧邮箱 `yitay@google.com`（仅记录，不用于联系）；未找到 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**长上下文高效 Transformer / 统一基准 / 注意力跨度与效率评测** → serves **pretrain / harness / zhulong / vision / data / designflow / posttrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1819. Samira Abnar（待跟踪（只建档）· Long Range Arena #1124 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Samira Abnar（`语言=英文(判据=非中/日/韩姓名族属 + Google Research / University of Amsterdam 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Google Research / University of Amsterdam〔PDF 首页 / OpenAlex〕；现况未核 |
+| 代表论文 | Long Range Arena: A Benchmark for Efficient Transformers（**#1124** 三作；ICLR 2021，arXiv:2011.04006v1） |
+| 邮箱 | PDF 首页未见邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**高效 Transformer / 长上下文基准 / 可解释性** → serves **pretrain / harness / zhulong / vision / data / designflow / posttrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1820. Yikang Shen（待跟踪（只建档）· Long Range Arena #1124 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yikang Shen（`语言=中文(判据=拼音姓名族属 + Google Research / Université de Montréal 机构；未发信)`） |
+| 机构 | 论文时 Google Research / Université de Montréal〔PDF 首页 / OpenAlex〕；现况未核 |
+| 代表论文 | Long Range Arena: A Benchmark for Efficient Transformers（**#1124** 四作；ICLR 2021，arXiv:2011.04006v1） |
+| 邮箱 | PDF 首页未见邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**高效 Transformer / 长上下文基准 / 结构化推理** → serves **pretrain / harness / zhulong / vision / data / designflow / posttrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1821. Dara Bahri（待跟踪（只建档）· Long Range Arena #1124 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Dara Bahri（`语言=英文(判据=非中/日/韩姓名族属 + Google Research 美国机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Google Research〔PDF 首页 / OpenAlex〕；现况未核 |
+| 代表论文 | Long Range Arena: A Benchmark for Efficient Transformers（**#1124** 五作；ICLR 2021，arXiv:2011.04006v1） |
+| 邮箱 | PDF 首页未见邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**高效 Transformer / 长上下文基准** → serves **pretrain / harness / zhulong / vision / data / designflow / posttrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1822. Philip Pham（待跟踪（只建档）· Long Range Arena #1124 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Philip Pham（`语言=英文(判据=越南姓名族属 + Google Research 美国机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Google Research〔PDF 首页 / OpenAlex〕；现况未核 |
+| 代表论文 | Long Range Arena: A Benchmark for Efficient Transformers（**#1124** 六作；ICLR 2021，arXiv:2011.04006v1） |
+| 邮箱 | PDF 首页未见邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**高效 Transformer / 长上下文基准** → serves **pretrain / harness / zhulong / vision / data / designflow / posttrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1823. Jinfeng Rao（待跟踪（只建档）· Long Range Arena #1124 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jinfeng Rao（`语言=中文(判据=拼音姓名族属 + Google Research / University of Maryland 机构；未发信)`） |
+| 机构 | 论文时 Google Research / University of Maryland, College Park〔PDF 首页 / OpenAlex〕；现况未核 |
+| 代表论文 | Long Range Arena: A Benchmark for Efficient Transformers（**#1124** 七作；ICLR 2021，arXiv:2011.04006v1） |
+| 邮箱 | PDF 首页未见邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**高效 Transformer / 长上下文检索与文档匹配基准** → serves **pretrain / harness / zhulong / data / vision / designflow / posttrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1824. Liu Yang（待跟踪（只建档）· Long Range Arena #1124 八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Liu Yang（`语言=中文(判据=拼音姓名族属 + Google Research 美国机构；未发信)`） |
+| 机构 | 论文时 Google Research〔PDF 首页 / OpenAlex〕；现况未核 |
+| 代表论文 | Long Range Arena: A Benchmark for Efficient Transformers（**#1124** 八作；ICLR 2021，arXiv:2011.04006v1） |
+| 邮箱 | PDF 首页未见邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**高效 Transformer / 长上下文基准 / 信息检索** → serves **pretrain / harness / zhulong / data / vision / designflow / posttrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1825. Donald Metzler（待跟踪（只建档）· Long Range Arena #1124 末位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Donald Metzler（`语言=英文(判据=英语姓名族属 + Google Research 美国机构；未发信)`） |
+| 机构 | 论文时 Google Research〔PDF 首页 / OpenAlex〕；现况未核 |
+| 代表论文 | Long Range Arena: A Benchmark for Efficient Transformers（**#1124** 末位；ICLR 2021，arXiv:2011.04006v1） |
+| 邮箱 | PDF 首页未见邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**信息检索 / 长上下文高效 Transformer / 评测基准** → serves **pretrain / harness / zhulong / data / vision / designflow / posttrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
