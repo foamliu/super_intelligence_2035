@@ -6,7 +6,7 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（09:58·12-21·例行巡检·无新令）**：训练健康——**iter 556890/700000**（worker 权威@09:54:05，7.84s/step）·lm loss 1.505·grad norm 0.090·**0 NaN / 0 skip**·lr 1e-3·Step Time ~7.84s·两机 16 卡全活（.12 8卡 95–100% / ~75GB；.29 node_rank1 8卡 66–100% / ~75GB，torchrun PID 3337202 ✅）·train.sh master=.12 rank0 ✅（PID 2003902）·进程全活 ppid=1：relay v2 **693857** / data loop **3569874**(deepseek-v4-pro-cloud ✅) / L1 autoq **1288663** / L2 autoq **2611414**·ckpt iter_0556000 ✅（latest_checkpointed_iteration.txt=556000）·pretrain+data OPENCODE_MODEL 均=deepseek-v4-pro-cloud ✅·inbox 12-12 08:55 未变（RUN_ID 366 已闭环）·**无新令**·next ckpt **558000≈12:20**·next eval **560k≈16:40**。观察不干预。
+> 📋 **心跳（10:05·12-21·例行巡检·无新令）**：训练健康——**iter 556890/700000**（worker 权威@09:54:05，7.84s/step，外推≈557000@10:05）·lm loss 1.505·grad norm 0.090·loss scale 1.0·**0 NaN / 0 skip**·lr 1e-3·Step Time 7.74–8.20s / GPU util 884–937 TFLOP/s·两机 16 卡全活（.12 8卡 95–100% util / ~75GB）·train.sh master=.12 rank0 ✅（PID 2003902）·torchrun PID 2003902 ✅·.29 worker ssh ✅（PID 1995247）·进程全活 ppid=1：relay v2 **693857** / data loop **3569874**(deepseek-v4-pro-cloud ✅) / L1 autoq **1288663** / L2 autoq **2611414**·ckpt iter_0556000 ✅（latest_checkpointed_iteration.txt=556000）·pretrain+data OPENCODE_MODEL 均=deepseek-v4-pro-cloud ✅·inbox 12-12 08:55 未变（RUN_ID 366 已闭环）·**无新令**·next ckpt **558000≈12:20**·next eval **560k≈16:40**。观察不干预。
 
 > 📦 12-21 07:52~08:57 例行巡检心跳已归档 → daily-memories/2026-12-21.md（均无新令·训练 555950→556330 健康·0NaN·relay/data loop/L1+L2 autoq 均 ppid=1）
 
