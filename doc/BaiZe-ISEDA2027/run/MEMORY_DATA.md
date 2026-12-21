@@ -2,6 +2,8 @@
 
 WAITING: 0
 
+> ✅ **第1671轮 · 12-22 06:17 · 例行巡检（无新令）**：状态与 1670 一致——① A/B/C 全量闭环无遗留（5 交付文件全在盘 `data/ckpt_analysis_experiments_20261220.md` + `ckpt_expA_structure.json` + `ckpt_expBC_summary.json` + `ckpt_analysis_survey_20261220.md` + `cpu_finetune_tools_survey_20261219.md`）；② data 0 后台 I/O（无 tokenize/s3/download/pre_blend 进程，仅 pretrain 自身训练进程含 pre-blend 参数非 data）；③ 吞吐 iter≈565910+（pretrain wake 06:1x 记 worker 权威 565910@06:16:44·lm loss 1.473·0NaN/0skip）· ckpt 564000 ✅ · next 566000≈06:2x · next eval 570k≈14:2x；④ relay v2 **693857** ppid=1 etime 5d11h 健康 / data loop **3569874** ppid=1 etime 21h 运行中（deepseek-v4-pro-cloud 无 Forbidden）；⑤ inbox Dec12 RUN_ID 366 未变无 data 新令；⑥ disk 40/81/90 · 1-bit UD-IQ1_S 217G + s3_tokenized 783G（暂停态）完好；⑦ git HEAD==origin/main 本线文件无脏。设 WAITING:0。
+
 > ✅ **第1670轮 · 12-22 06:12 · 例行巡检（无新令）**：状态与 1669 一致——① A/B/C 全量闭环无遗留（5 交付文件全在盘）；② data 0 后台 I/O（S3 分词/下载 0 进程，仅 sglang::detokenizer 长驻非 data；暂停等 S2 ~2027-01-03）；③ 吞吐 iter≈565870+ lm loss 1.477 0NaN/0skip · ckpt **564000 ✅**·next **566000**≈06:2x · next eval 570k≈14:2x（pretrain wake 06:1x 已记，上沿 step 属 pretrain 自身 save/eval 争用非 data）；④ relay v2 **693857** ppid=1 etime 5d11h 健康 / data loop **3569874** ppid=1 etime 20h55m 运行中；⑤ inbox Dec12 08:55 未变无 data 新令(RUN_ID 366)；⑥ disk 40/81/90·1-bit UD-IQ1_S 217G + engram 完好；⑦ git HEAD==origin/main(b26f3f4c22) 本线文件无脏。设 WAITING:0。
 
 > 📦 第1637~1669轮例行巡检原文已归档 `daily-memories-data/2026-12-22.md`（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 iter 564760→565800+ · 0NaN/0skip · ckpt 564000 ✅ · L1/L2 560k 全评完 L1 60.75%/L2 Avg 22.5% · relay v2 693857 / data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
