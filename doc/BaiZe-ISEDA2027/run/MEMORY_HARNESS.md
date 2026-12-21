@@ -21,7 +21,7 @@
 > <!-- 📦 12-22 01:44~03:01 例行巡检心跳原文 ×7 条（无新令，flash en 20→23/60 串行推进 + qwen eval arm0→arm2 done/arm3 进行中，原文已归档）→ daily-memories-harness/2026-12-22.md -->
 > <!-- 📦 12-22 03:05~03:13 例行巡检心跳原文 ×2 条（无新令，flash en 23→24/60 推进 + qwen eval arm3 进行中，原文已归档）→ daily-memories-harness/2026-12-22.md -->
 > <!-- 📦 12-22 04:12~04:30 例行巡检心跳原文 ×4 条（无新令，flash en 27/60 串行推进 + qwen eval arm4 进行中 173→258/500，原文已归档）→ daily-memories-harness/2026-12-22.md -->
-> - 🔴 **04:38 · 例行巡检（无新令，续 04:30）**：flash en **27/60**（PID 2737703 ppid=1 活 `--lang en` etime 7:25，实扫 27 文件 = 24 真 patch / 3 empty(tok>0 能力失败 django-11734/15695/17084) / 0 infra 0-token；log 进度 [19/50] django-12209 predicting，串行 ~4 题/h 夜间推进，empty_patch 桶救回倾向持续，剩 33 题 ETA 12-22 白天）。qwen eval **arm4(cline-patched) 进行中**（03:50:12 起 PID 967402 max_workers=8，~48min，report.json **308/500 ~62%**，04:30→04:38 增 ~50 例提速健康）：arm0 273/arm1 254/arm2 258(499)/arm3 284 全 done，arm5(qiming) 待跑，ETD ~06:30。relay 4104252(ppid=1) 健康唯一。内存 avail ~195G。0 本线 runaway。inbox 无新令。ERROR=0。
+> - 🔴 **05:10 · 例行巡检（无新令，续 04:38）**：flash en **30/60**（PID 2737703 ppid=1 活 `--lang en` etime 8:00，实扫 30 文件 = 27 真 patch / 3 empty(tok>0 能力失败 django-11734/15695/17084) / 0 infra 0-token；log 进度 [22/50] django-13837 predicting 05:05:24，串行 ~4-5 题/h 夜间推进，empty_patch 桶救回倾向持续，剩 30 题 ETA 12-22 白天下午）。qwen eval **arm5(qiming) 收尾臂进行中**（05:06:25 起，最后一臂；arm0 273/arm1 254/arm2 258(499)/arm3 284/arm4 312 全 done，arm5 qiming 已 16 report.json 起跑），ETD ~07:00 后自动出报告。relay 4104252(ppid=1) 健康唯一。内存 avail ~196G。0 本线 runaway。inbox 无新令。ERROR=0。
 > - **交付**：`reports/report_qiming_lang_ablation_zh.html`（救回率+McNemar+逐题对照）+ 回写 MEMORY/daily。eval 需等 predict 收口（~18-24h）后另跑。
 
 WAITING: 1
