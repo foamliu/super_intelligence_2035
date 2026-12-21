@@ -1,0 +1,13 @@
+I am Yang Liu; I work on LLM agents and evaluation systems, homepage https://foamliu.github.io/.
+
+I have been re-reading your 2001 Chord paper while designing a sharded cache and job-routing layer for a few dozen heterogeneous workers. The way the paper separates correctness of the successor ring from the lazily maintained finger table n+2^{i-1}, with stabilization and successor lists of length r, is unusually clear; I want to confirm whether I am applying it in the right regime.
+
+Three questions:
+1. In a churny cluster, how do you trade off successor-list length r and the stabilization interval against stale finger entries? Is forwarding through successors usually preferable to blocking until a finger is refreshed?
+2. When requests are heavily skewed toward a few hot keys, does the ring plus virtual-node placement still give useful load balance, or do the finger tables mainly help lookup latency rather than hotspot relief?
+3. For only tens of workers, when does Chord's O(log N) finger routing actually beat a simple gossip-style full routing table, given stabilization overhead?
+
+Thank you for reading; I understand this is far from your current work.
+
+Best regards,
+Yang Liu

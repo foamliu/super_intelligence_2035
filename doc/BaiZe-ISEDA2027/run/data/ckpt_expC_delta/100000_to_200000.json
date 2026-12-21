@@ -1,0 +1,1626 @@
+{
+ "summary": {
+  "iter_a": "100000",
+  "iter_b": "200000",
+  "n_linear": 122,
+  "wall_seconds": 37.5,
+  "mean_rel_delta": 0.965862,
+  "max_rel_delta": 1.130772,
+  "mean_cosine": 0.489045,
+  "diagnostic_label": "EXTREME",
+  "by_class": {
+   "mamba": {
+    "n": 48,
+    "rel_delta_mean": 0.931601,
+    "rel_delta_max": 1.121489,
+    "cosine_mean": 0.545445
+   },
+   "attention": {
+    "n": 16,
+    "rel_delta_mean": 1.040448,
+    "rel_delta_max": 1.130772,
+    "cosine_mean": 0.286027
+   },
+   "mlp": {
+    "n": 56,
+    "rel_delta_mean": 0.982113,
+    "rel_delta_max": 1.102412,
+    "cosine_mean": 0.490721
+   },
+   "embedding": {
+    "n": 2,
+    "rel_delta_mean": 0.736438,
+    "rel_delta_max": 0.930807,
+    "cosine_mean": 0.712674
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "backbone.embeddings.weight",
+   "class": "embedding",
+   "shape": [
+    129408,
+    2048
+   ],
+   "||W_a||": 162.5239,
+   "||W_b||": 161.6422,
+   "rel_delta": 0.930807,
+   "cosine": 0.569189,
+   "svd_top1_frac": 0.0992
+  },
+  {
+   "name": "lm_head.weight",
+   "class": "embedding",
+   "shape": [
+    129408,
+    2048
+   ],
+   "||W_a||": 245.3558,
+   "||W_b||": 241.4024,
+   "rel_delta": 0.542069,
+   "cosine": 0.856159,
+   "svd_top1_frac": 0.1263
+  },
+  {
+   "name": "backbone.layers.0.mixer.in_proj.weight",
+   "class": "mamba",
+   "shape": [
+    10304,
+    2048
+   ],
+   "||W_a||": 108.9208,
+   "||W_b||": 105.7756,
+   "rel_delta": 0.861627,
+   "cosine": 0.618204,
+   "svd_top1_frac": 0.1238
+  },
+  {
+   "name": "backbone.layers.0.mixer.out_proj.weight",
+   "class": "mamba",
+   "shape": [
+    2048,
+    4096
+   ],
+   "||W_a||": 84.7514,
+   "||W_b||": 80.2789,
+   "rel_delta": 0.911127,
+   "cosine": 0.563227,
+   "svd_top1_frac": 0.076
+  },
+  {
+   "name": "backbone.layers.1.mixer.down_proj.weight",
+   "class": "mlp",
+   "shape": [
+    2048,
+    8192
+   ],
+   "||W_a||": 74.2341,
+   "||W_b||": 72.1865,
+   "rel_delta": 1.102412,
+   "cosine": 0.375412,
+   "svd_top1_frac": 0.0772
+  },
+  {
+   "name": "backbone.layers.1.mixer.up_proj.weight",
+   "class": "mlp",
+   "shape": [
+    8192,
+    2048
+   ],
+   "||W_a||": 80.9149,
+   "||W_b||": 72.7977,
+   "rel_delta": 1.059863,
+   "cosine": 0.381228,
+   "svd_top1_frac": 0.1654
+  },
+  {
+   "name": "backbone.layers.2.mixer.in_proj.weight",
+   "class": "mamba",
+   "shape": [
+    10304,
+    2048
+   ],
+   "||W_a||": 86.6634,
+   "||W_b||": 83.0179,
+   "rel_delta": 1.121489,
+   "cosine": 0.344305,
+   "svd_top1_frac": 0.119
+  },
+  {
+   "name": "backbone.layers.2.mixer.out_proj.weight",
+   "class": "mamba",
+   "shape": [
+    2048,
+    4096
+   ],
+   "||W_a||": 66.8841,
+   "||W_b||": 63.4048,
+   "rel_delta": 1.044744,
+   "cosine": 0.425688,
+   "svd_top1_frac": 0.0858
+  },
+  {
+   "name": "backbone.layers.3.mixer.down_proj.weight",
+   "class": "mlp",
+   "shape": [
+    2048,
+    8192
+   ],
+   "||W_a||": 76.2995,
+   "||W_b||": 72.657,
+   "rel_delta": 1.088002,
+   "cosine": 0.379565,
+   "svd_top1_frac": 0.0503
+  },
+  {
+   "name": "backbone.layers.3.mixer.up_proj.weight",
+   "class": "mlp",
+   "shape": [
+    8192,
+    2048
+   ],
+   "||W_a||": 90.9696,
+   "||W_b||": 85.338,
+   "rel_delta": 1.048145,
+   "cosine": 0.416407,
+   "svd_top1_frac": 0.1569
+  },
+  {
+   "name": "backbone.layers.4.mixer.in_proj.weight",
+   "class": "mamba",
+   "shape": [
+    10304,
+    2048
+   ],
+   "||W_a||": 98.6396,
+   "||W_b||": 94.0515,
+   "rel_delta": 1.075035,
+   "cosine": 0.395046,
+   "svd_top1_frac": 0.1102
+  },
+  {
+   "name": "backbone.layers.4.mixer.out_proj.weight",
+   "class": "mamba",
+   "shape": [
+    2048,
+    4096
+   ],
+   "||W_a||": 71.4758,
+   "||W_b||": 67.754,
+   "rel_delta": 1.007956,
+   "cosine": 0.465489,
+   "svd_top1_frac": 0.1025
+  },
+  {
+   "name": "backbone.layers.5.mixer.down_proj.weight",
+   "class": "mlp",
+   "shape": [
+    2048,
+    8192
+   ],
+   "||W_a||": 78.7497,
+   "||W_b||": 74.0028,
+   "rel_delta": 1.073284,
+   "cosine": 0.388932,
+   "svd_top1_frac": 0.059
+  },
+  {
+   "name": "backbone.layers.5.mixer.up_proj.weight",
+   "class": "mlp",
+   "shape": [
+    8192,
+    2048
+   ],
+   "||W_a||": 95.6434,
+   "||W_b||": 90.0947,
+   "rel_delta": 1.031229,
+   "cosine": 0.437246,
+   "svd_top1_frac": 0.1425
+  },
+  {
+   "name": "backbone.layers.6.mixer.down_proj.weight",
+   "class": "mlp",
+   "shape": [
+    2048,
+    8192
+   ],
+   "||W_a||": 81.4903,
+   "||W_b||": 76.9452,
+   "rel_delta": 1.089106,
+   "cosine": 0.373455,
+   "svd_top1_frac": 0.0567
+  },
+  {
+   "name": "backbone.layers.6.mixer.up_proj.weight",
+   "class": "mlp",
+   "shape": [
+    8192,
+    2048
+   ],
+   "||W_a||": 97.4476,
+   "||W_b||": 91.5025,
+   "rel_delta": 1.057611,
+   "cosine": 0.406296,
+   "svd_top1_frac": 0.137
+  },
+  {
+   "name": "backbone.layers.7.mixer.in_proj.weight",
+   "class": "mamba",
+   "shape": [
+    10304,
+    2048
+   ],
+   "||W_a||": 100.957,
+   "||W_b||": 95.2964,
+   "rel_delta": 1.065343,
+   "cosine": 0.400445,
+   "svd_top1_frac": 0.1068
+  },
+  {
+   "name": "backbone.layers.7.mixer.out_proj.weight",
+   "class": "mamba",
+   "shape": [
+    2048,
+    4096
+   ],
+   "||W_a||": 72.6996,
+   "||W_b||": 68.6471,
+   "rel_delta": 0.99174,
+   "cosine": 0.480792,
+   "svd_top1_frac": 0.0614
+  },
+  {
+   "name": "backbone.layers.8.mixer.down_proj.weight",
+   "class": "mlp",
+   "shape": [
+    2048,
+    8192
+   ],
+   "||W_a||": 83.1983,
+   "||W_b||": 78.449,
+   "rel_delta": 1.077056,
+   "cosine": 0.386507,
+   "svd_top1_frac": 0.056
+  },
+  {
+   "name": "backbone.layers.8.mixer.up_proj.weight",
+   "class": "mlp",
+   "shape": [
+    8192,
+    2048
+   ],
+   "||W_a||": 94.6738,
+   "||W_b||": 89.1476,
+   "rel_delta": 1.072455,
+   "cosine": 0.390998,
+   "svd_top1_frac": 0.1318
+  },
+  {
+   "name": "backbone.layers.9.mixer.in_proj.weight",
+   "class": "mamba",
+   "shape": [
+    10304,
+    2048
+   ],
+   "||W_a||": 101.1094,
+   "||W_b||": 96.5941,
+   "rel_delta": 1.029713,
+   "cosine": 0.446074,
+   "svd_top1_frac": 0.1151
+  },
+  {
+   "name": "backbone.layers.9.mixer.out_proj.weight",
+   "class": "mamba",
+   "shape": [
+    2048,
+    4096
+   ],
+   "||W_a||": 75.7777,
+   "||W_b||": 72.1703,
+   "rel_delta": 0.947958,
+   "cosine": 0.529371,
+   "svd_top1_frac": 0.0619
+  },
+  {
+   "name": "backbone.layers.10.mixer.k_proj.weight",
+   "class": "attention",
+   "shape": [
+    512,
+    2048
+   ],
+   "||W_a||": 22.4624,
+   "||W_b||": 20.4449,
+   "rel_delta": 0.942905,
+   "cosine": 0.516035,
+   "svd_top1_frac": 0.1982
+  },
+  {
+   "name": "backbone.layers.10.mixer.o_proj.weight",
+   "class": "attention",
+   "shape": [
+    2048,
+    2048
+   ],
+   "||W_a||": 52.7902,
+   "||W_b||": 48.6291,
+   "rel_delta": 1.063546,
+   "cosine": 0.389399,
+   "svd_top1_frac": 0.089
+  },
+  {
+   "name": "backbone.layers.10.mixer.q_proj.weight",
+   "class": "attention",
+   "shape": [
+    2048,
+    2048
+   ],
+   "||W_a||": 40.8556,
+   "||W_b||": 38.9941,
+   "rel_delta": 0.892096,
+   "cosine": 0.584168,
+   "svd_top1_frac": 0.1734
+  },
+  {
+   "name": "backbone.layers.10.mixer.v_proj.weight",
+   "class": "attention",
+   "shape": [
+    512,
+    2048
+   ],
+   "||W_a||": 37.234,
+   "||W_b||": 34.5748,
+   "rel_delta": 0.89272,
+   "cosine": 0.573629,
+   "svd_top1_frac": 0.1056
+  },
+  {
+   "name": "backbone.layers.11.mixer.down_proj.weight",
+   "class": "mlp",
+   "shape": [
+    2048,
+    8192
+   ],
+   "||W_a||": 85.7917,
+   "||W_b||": 79.921,
+   "rel_delta": 1.073259,
+   "cosine": 0.38418,
+   "svd_top1_frac": 0.0517
+  },
+  {
+   "name": "backbone.layers.11.mixer.up_proj.weight",
+   "class": "mlp",
+   "shape": [
+    8192,
+    2048
+   ],
+   "||W_a||": 89.3935,
+   "||W_b||": 84.0854,
+   "rel_delta": 1.075801,
+   "cosine": 0.386582,
+   "svd_top1_frac": 0.1179
+  },
+  {
+   "name": "backbone.layers.12.mixer.in_proj.weight",
+   "class": "mamba",
+   "shape": [
+    10304,
+    2048
+   ],
+   "||W_a||": 98.3963,
+   "||W_b||": 93.2464,
+   "rel_delta": 1.066268,
+   "cosine": 0.40154,
+   "svd_top1_frac": 0.0994
+  },
+  {
+   "name": "backbone.layers.12.mixer.out_proj.weight",
+   "class": "mamba",
+   "shape": [
+    2048,
+    4096
+   ],
+   "||W_a||": 71.7601,
+   "||W_b||": 68.2788,
+   "rel_delta": 0.998634,
+   "cosine": 0.477129,
+   "svd_top1_frac": 0.0826
+  },
+  {
+   "name": "backbone.layers.13.mixer.down_proj.weight",
+   "class": "mlp",
+   "shape": [
+    2048,
+    8192
+   ],
+   "||W_a||": 83.1632,
+   "||W_b||": 77.7726,
+   "rel_delta": 1.043672,
+   "cosine": 0.419788,
+   "svd_top1_frac": 0.0481
+  },
+  {
+   "name": "backbone.layers.13.mixer.up_proj.weight",
+   "class": "mlp",
+   "shape": [
+    8192,
+    2048
+   ],
+   "||W_a||": 90.0279,
+   "||W_b||": 84.6576,
+   "rel_delta": 1.048986,
+   "cosine": 0.416721,
+   "svd_top1_frac": 0.1255
+  },
+  {
+   "name": "backbone.layers.14.mixer.in_proj.weight",
+   "class": "mamba",
+   "shape": [
+    10304,
+    2048
+   ],
+   "||W_a||": 96.5377,
+   "||W_b||": 91.7262,
+   "rel_delta": 1.043623,
+   "cosine": 0.428092,
+   "svd_top1_frac": 0.0997
+  },
+  {
+   "name": "backbone.layers.14.mixer.out_proj.weight",
+   "class": "mamba",
+   "shape": [
+    2048,
+    4096
+   ],
+   "||W_a||": 69.2675,
+   "||W_b||": 65.7988,
+   "rel_delta": 0.987637,
+   "cosine": 0.487845,
+   "svd_top1_frac": 0.047
+  },
+  {
+   "name": "backbone.layers.15.mixer.down_proj.weight",
+   "class": "mlp",
+   "shape": [
+    2048,
+    8192
+   ],
+   "||W_a||": 81.6648,
+   "||W_b||": 76.3542,
+   "rel_delta": 1.036793,
+   "cosine": 0.427322,
+   "svd_top1_frac": 0.0488
+  },
+  {
+   "name": "backbone.layers.15.mixer.up_proj.weight",
+   "class": "mlp",
+   "shape": [
+    8192,
+    2048
+   ],
+   "||W_a||": 88.8803,
+   "||W_b||": 83.3822,
+   "rel_delta": 1.04662,
+   "cosine": 0.418134,
+   "svd_top1_frac": 0.1225
+  },
+  {
+   "name": "backbone.layers.16.mixer.in_proj.weight",
+   "class": "mamba",
+   "shape": [
+    10304,
+    2048
+   ],
+   "||W_a||": 96.6209,
+   "||W_b||": 92.1779,
+   "rel_delta": 1.024936,
+   "cosine": 0.450484,
+   "svd_top1_frac": 0.0967
+  },
+  {
+   "name": "backbone.layers.16.mixer.out_proj.weight",
+   "class": "mamba",
+   "shape": [
+    2048,
+    4096
+   ],
+   "||W_a||": 68.2724,
+   "||W_b||": 65.1878,
+   "rel_delta": 0.970456,
+   "cosine": 0.507842,
+   "svd_top1_frac": 0.0547
+  },
+  {
+   "name": "backbone.layers.17.mixer.down_proj.weight",
+   "class": "mlp",
+   "shape": [
+    2048,
+    8192
+   ],
+   "||W_a||": 79.6988,
+   "||W_b||": 74.7952,
+   "rel_delta": 1.041286,
+   "cosine": 0.42425,
+   "svd_top1_frac": 0.0497
+  },
+  {
+   "name": "backbone.layers.17.mixer.up_proj.weight",
+   "class": "mlp",
+   "shape": [
+    8192,
+    2048
+   ],
+   "||W_a||": 87.5976,
+   "||W_b||": 82.3535,
+   "rel_delta": 1.043763,
+   "cosine": 0.422417,
+   "svd_top1_frac": 0.1218
+  },
+  {
+   "name": "backbone.layers.18.mixer.in_proj.weight",
+   "class": "mamba",
+   "shape": [
+    10304,
+    2048
+   ],
+   "||W_a||": 100.2276,
+   "||W_b||": 95.147,
+   "rel_delta": 1.022149,
+   "cosine": 0.451002,
+   "svd_top1_frac": 0.1027
+  },
+  {
+   "name": "backbone.layers.18.mixer.out_proj.weight",
+   "class": "mamba",
+   "shape": [
+    2048,
+    4096
+   ],
+   "||W_a||": 68.9856,
+   "||W_b||": 66.0509,
+   "rel_delta": 0.969354,
+   "cosine": 0.510196,
+   "svd_top1_frac": 0.0497
+  },
+  {
+   "name": "backbone.layers.19.mixer.down_proj.weight",
+   "class": "mlp",
+   "shape": [
+    2048,
+    8192
+   ],
+   "||W_a||": 76.9267,
+   "||W_b||": 72.6984,
+   "rel_delta": 1.049703,
+   "cosine": 0.418526,
+   "svd_top1_frac": 0.0475
+  },
+  {
+   "name": "backbone.layers.19.mixer.up_proj.weight",
+   "class": "mlp",
+   "shape": [
+    8192,
+    2048
+   ],
+   "||W_a||": 84.1299,
+   "||W_b||": 79.6938,
+   "rel_delta": 1.042728,
+   "cosine": 0.427482,
+   "svd_top1_frac": 0.071
+  },
+  {
+   "name": "backbone.layers.20.mixer.down_proj.weight",
+   "class": "mlp",
+   "shape": [
+    2048,
+    8192
+   ],
+   "||W_a||": 76.3017,
+   "||W_b||": 72.7851,
+   "rel_delta": 1.05357,
+   "cosine": 0.419206,
+   "svd_top1_frac": 0.0493
+  },
+  {
+   "name": "backbone.layers.20.mixer.up_proj.weight",
+   "class": "mlp",
+   "shape": [
+    8192,
+    2048
+   ],
+   "||W_a||": 85.3913,
+   "||W_b||": 81.0529,
+   "rel_delta": 1.043,
+   "cosine": 0.428239,
+   "svd_top1_frac": 0.1178
+  },
+  {
+   "name": "backbone.layers.21.mixer.in_proj.weight",
+   "class": "mamba",
+   "shape": [
+    10304,
+    2048
+   ],
+   "||W_a||": 98.0544,
+   "||W_b||": 94.1161,
+   "rel_delta": 1.000835,
+   "cosine": 0.478984,
+   "svd_top1_frac": 0.1006
+  },
+  {
+   "name": "backbone.layers.21.mixer.out_proj.weight",
+   "class": "mamba",
+   "shape": [
+    2048,
+    4096
+   ],
+   "||W_a||": 67.8355,
+   "||W_b||": 65.8179,
+   "rel_delta": 0.957453,
+   "cosine": 0.527997,
+   "svd_top1_frac": 0.0551
+  },
+  {
+   "name": "backbone.layers.22.mixer.k_proj.weight",
+   "class": "attention",
+   "shape": [
+    512,
+    2048
+   ],
+   "||W_a||": 10.4881,
+   "||W_b||": 6.1648,
+   "rel_delta": 1.048844,
+   "cosine": 0.208776,
+   "svd_top1_frac": 0.2955
+  },
+  {
+   "name": "backbone.layers.22.mixer.o_proj.weight",
+   "class": "attention",
+   "shape": [
+    2048,
+    2048
+   ],
+   "||W_a||": 21.8315,
+   "||W_b||": 13.7691,
+   "rel_delta": 1.108097,
+   "cosine": 0.134678,
+   "svd_top1_frac": 0.15
+  },
+  {
+   "name": "backbone.layers.22.mixer.q_proj.weight",
+   "class": "attention",
+   "shape": [
+    2048,
+    2048
+   ],
+   "||W_a||": 16.5225,
+   "||W_b||": 10.704,
+   "rel_delta": 1.078858,
+   "cosine": 0.197394,
+   "svd_top1_frac": 0.2051
+  },
+  {
+   "name": "backbone.layers.22.mixer.v_proj.weight",
+   "class": "attention",
+   "shape": [
+    512,
+    2048
+   ],
+   "||W_a||": 10.9936,
+   "||W_b||": 7.0102,
+   "rel_delta": 1.032428,
+   "cosine": 0.267159,
+   "svd_top1_frac": 0.1843
+  },
+  {
+   "name": "backbone.layers.23.mixer.down_proj.weight",
+   "class": "mlp",
+   "shape": [
+    2048,
+    8192
+   ],
+   "||W_a||": 76.5923,
+   "||W_b||": 72.7583,
+   "rel_delta": 1.041592,
+   "cosine": 0.430187,
+   "svd_top1_frac": 0.0467
+  },
+  {
+   "name": "backbone.layers.23.mixer.up_proj.weight",
+   "class": "mlp",
+   "shape": [
+    8192,
+    2048
+   ],
+   "||W_a||": 82.8907,
+   "||W_b||": 78.7666,
+   "rel_delta": 1.035496,
+   "cosine": 0.437021,
+   "svd_top1_frac": 0.1166
+  },
+  {
+   "name": "backbone.layers.24.mixer.in_proj.weight",
+   "class": "mamba",
+   "shape": [
+    10304,
+    2048
+   ],
+   "||W_a||": 93.9777,
+   "||W_b||": 90.967,
+   "rel_delta": 1.018482,
+   "cosine": 0.464645,
+   "svd_top1_frac": 0.0997
+  },
+  {
+   "name": "backbone.layers.24.mixer.out_proj.weight",
+   "class": "mamba",
+   "shape": [
+    2048,
+    4096
+   ],
+   "||W_a||": 66.1895,
+   "||W_b||": 64.4524,
+   "rel_delta": 0.956894,
+   "cosine": 0.530141,
+   "svd_top1_frac": 0.0488
+  },
+  {
+   "name": "backbone.layers.25.mixer.down_proj.weight",
+   "class": "mlp",
+   "shape": [
+    2048,
+    8192
+   ],
+   "||W_a||": 73.827,
+   "||W_b||": 70.5988,
+   "rel_delta": 1.033308,
+   "cosine": 0.442636,
+   "svd_top1_frac": 0.0455
+  },
+  {
+   "name": "backbone.layers.25.mixer.up_proj.weight",
+   "class": "mlp",
+   "shape": [
+    8192,
+    2048
+   ],
+   "||W_a||": 80.7766,
+   "||W_b||": 76.9883,
+   "rel_delta": 1.021205,
+   "cosine": 0.453979,
+   "svd_top1_frac": 0.1199
+  },
+  {
+   "name": "backbone.layers.26.mixer.in_proj.weight",
+   "class": "mamba",
+   "shape": [
+    10304,
+    2048
+   ],
+   "||W_a||": 92.5896,
+   "||W_b||": 89.9474,
+   "rel_delta": 1.005353,
+   "cosine": 0.480148,
+   "svd_top1_frac": 0.1029
+  },
+  {
+   "name": "backbone.layers.26.mixer.out_proj.weight",
+   "class": "mamba",
+   "shape": [
+    2048,
+    4096
+   ],
+   "||W_a||": 64.7395,
+   "||W_b||": 63.257,
+   "rel_delta": 0.938661,
+   "cosine": 0.549352,
+   "svd_top1_frac": 0.0513
+  },
+  {
+   "name": "backbone.layers.27.mixer.down_proj.weight",
+   "class": "mlp",
+   "shape": [
+    2048,
+    8192
+   ],
+   "||W_a||": 72.9908,
+   "||W_b||": 70.2944,
+   "rel_delta": 1.027818,
+   "cosine": 0.452154,
+   "svd_top1_frac": 0.0481
+  },
+  {
+   "name": "backbone.layers.27.mixer.up_proj.weight",
+   "class": "mlp",
+   "shape": [
+    8192,
+    2048
+   ],
+   "||W_a||": 79.8148,
+   "||W_b||": 76.587,
+   "rel_delta": 1.011274,
+   "cosine": 0.467874,
+   "svd_top1_frac": 0.1239
+  },
+  {
+   "name": "backbone.layers.28.mixer.in_proj.weight",
+   "class": "mamba",
+   "shape": [
+    10304,
+    2048
+   ],
+   "||W_a||": 86.6588,
+   "||W_b||": 84.397,
+   "rel_delta": 1.00664,
+   "cosine": 0.480056,
+   "svd_top1_frac": 0.0989
+  },
+  {
+   "name": "backbone.layers.28.mixer.out_proj.weight",
+   "class": "mamba",
+   "shape": [
+    2048,
+    4096
+   ],
+   "||W_a||": 61.9115,
+   "||W_b||": 60.8161,
+   "rel_delta": 0.939331,
+   "cosine": 0.55099,
+   "svd_top1_frac": 0.0677
+  },
+  {
+   "name": "backbone.layers.29.mixer.down_proj.weight",
+   "class": "mlp",
+   "shape": [
+    2048,
+    8192
+   ],
+   "||W_a||": 72.0986,
+   "||W_b||": 70.1507,
+   "rel_delta": 1.032261,
+   "cosine": 0.452711,
+   "svd_top1_frac": 0.0483
+  },
+  {
+   "name": "backbone.layers.29.mixer.up_proj.weight",
+   "class": "mlp",
+   "shape": [
+    8192,
+    2048
+   ],
+   "||W_a||": 79.361,
+   "||W_b||": 76.5175,
+   "rel_delta": 1.014735,
+   "cosine": 0.466602,
+   "svd_top1_frac": 0.1237
+  },
+  {
+   "name": "backbone.layers.30.mixer.in_proj.weight",
+   "class": "mamba",
+   "shape": [
+    10304,
+    2048
+   ],
+   "||W_a||": 89.4701,
+   "||W_b||": 87.4858,
+   "rel_delta": 0.982844,
+   "cosine": 0.50625,
+   "svd_top1_frac": 0.1065
+  },
+  {
+   "name": "backbone.layers.30.mixer.out_proj.weight",
+   "class": "mamba",
+   "shape": [
+    2048,
+    4096
+   ],
+   "||W_a||": 64.2081,
+   "||W_b||": 62.819,
+   "rel_delta": 0.916232,
+   "cosine": 0.571165,
+   "svd_top1_frac": 0.0531
+  },
+  {
+   "name": "backbone.layers.31.mixer.down_proj.weight",
+   "class": "mlp",
+   "shape": [
+    2048,
+    8192
+   ],
+   "||W_a||": 69.9331,
+   "||W_b||": 67.5242,
+   "rel_delta": 1.018545,
+   "cosine": 0.463305,
+   "svd_top1_frac": 0.046
+  },
+  {
+   "name": "backbone.layers.31.mixer.up_proj.weight",
+   "class": "mlp",
+   "shape": [
+    8192,
+    2048
+   ],
+   "||W_a||": 76.0526,
+   "||W_b||": 72.8863,
+   "rel_delta": 0.995566,
+   "cosine": 0.483712,
+   "svd_top1_frac": 0.1125
+  },
+  {
+   "name": "backbone.layers.32.mixer.in_proj.weight",
+   "class": "mamba",
+   "shape": [
+    10304,
+    2048
+   ],
+   "||W_a||": 84.2981,
+   "||W_b||": 82.3683,
+   "rel_delta": 0.961335,
+   "cosine": 0.527317,
+   "svd_top1_frac": 0.0882
+  },
+  {
+   "name": "backbone.layers.32.mixer.out_proj.weight",
+   "class": "mamba",
+   "shape": [
+    2048,
+    4096
+   ],
+   "||W_a||": 60.8931,
+   "||W_b||": 60.2228,
+   "rel_delta": 0.886405,
+   "cosine": 0.602779,
+   "svd_top1_frac": 0.0672
+  },
+  {
+   "name": "backbone.layers.33.mixer.k_proj.weight",
+   "class": "attention",
+   "shape": [
+    512,
+    2048
+   ],
+   "||W_a||": 9.7941,
+   "||W_b||": 6.0509,
+   "rel_delta": 1.091616,
+   "cosine": 0.153823,
+   "svd_top1_frac": 0.2798
+  },
+  {
+   "name": "backbone.layers.33.mixer.o_proj.weight",
+   "class": "attention",
+   "shape": [
+    2048,
+    2048
+   ],
+   "||W_a||": 19.6802,
+   "||W_b||": 12.5289,
+   "rel_delta": 1.111705,
+   "cosine": 0.133029,
+   "svd_top1_frac": 0.1594
+  },
+  {
+   "name": "backbone.layers.33.mixer.q_proj.weight",
+   "class": "attention",
+   "shape": [
+    2048,
+    2048
+   ],
+   "||W_a||": 15.4768,
+   "||W_b||": 10.1129,
+   "rel_delta": 1.042093,
+   "cosine": 0.260966,
+   "svd_top1_frac": 0.2451
+  },
+  {
+   "name": "backbone.layers.33.mixer.v_proj.weight",
+   "class": "attention",
+   "shape": [
+    512,
+    2048
+   ],
+   "||W_a||": 10.6785,
+   "||W_b||": 6.5004,
+   "rel_delta": 1.051533,
+   "cosine": 0.217542,
+   "svd_top1_frac": 0.3397
+  },
+  {
+   "name": "backbone.layers.34.mixer.down_proj.weight",
+   "class": "mlp",
+   "shape": [
+    2048,
+    8192
+   ],
+   "||W_a||": 69.5567,
+   "||W_b||": 66.9931,
+   "rel_delta": 1.000012,
+   "cosine": 0.481474,
+   "svd_top1_frac": 0.0458
+  },
+  {
+   "name": "backbone.layers.34.mixer.up_proj.weight",
+   "class": "mlp",
+   "shape": [
+    8192,
+    2048
+   ],
+   "||W_a||": 75.3424,
+   "||W_b||": 72.4238,
+   "rel_delta": 0.976766,
+   "cosine": 0.504432,
+   "svd_top1_frac": 0.1075
+  },
+  {
+   "name": "backbone.layers.35.mixer.down_proj.weight",
+   "class": "mlp",
+   "shape": [
+    2048,
+    8192
+   ],
+   "||W_a||": 69.0479,
+   "||W_b||": 66.5126,
+   "rel_delta": 0.993089,
+   "cosine": 0.488703,
+   "svd_top1_frac": 0.0523
+  },
+  {
+   "name": "backbone.layers.35.mixer.up_proj.weight",
+   "class": "mlp",
+   "shape": [
+    8192,
+    2048
+   ],
+   "||W_a||": 75.7368,
+   "||W_b||": 72.5414,
+   "rel_delta": 0.974344,
+   "cosine": 0.505259,
+   "svd_top1_frac": 0.1028
+  },
+  {
+   "name": "backbone.layers.36.mixer.in_proj.weight",
+   "class": "mamba",
+   "shape": [
+    10304,
+    2048
+   ],
+   "||W_a||": 82.7847,
+   "||W_b||": 80.8194,
+   "rel_delta": 0.951059,
+   "cosine": 0.536975,
+   "svd_top1_frac": 0.091
+  },
+  {
+   "name": "backbone.layers.36.mixer.out_proj.weight",
+   "class": "mamba",
+   "shape": [
+    2048,
+    4096
+   ],
+   "||W_a||": 59.2021,
+   "||W_b||": 58.3378,
+   "rel_delta": 0.854296,
+   "cosine": 0.629736,
+   "svd_top1_frac": 0.0769
+  },
+  {
+   "name": "backbone.layers.37.mixer.down_proj.weight",
+   "class": "mlp",
+   "shape": [
+    2048,
+    8192
+   ],
+   "||W_a||": 68.3553,
+   "||W_b||": 65.9176,
+   "rel_delta": 0.981502,
+   "cosine": 0.50109,
+   "svd_top1_frac": 0.0432
+  },
+  {
+   "name": "backbone.layers.37.mixer.up_proj.weight",
+   "class": "mlp",
+   "shape": [
+    8192,
+    2048
+   ],
+   "||W_a||": 74.8613,
+   "||W_b||": 71.6883,
+   "rel_delta": 0.960577,
+   "cosine": 0.519076,
+   "svd_top1_frac": 0.1082
+  },
+  {
+   "name": "backbone.layers.38.mixer.in_proj.weight",
+   "class": "mamba",
+   "shape": [
+    10304,
+    2048
+   ],
+   "||W_a||": 85.2593,
+   "||W_b||": 82.6471,
+   "rel_delta": 0.919698,
+   "cosine": 0.564138,
+   "svd_top1_frac": 0.096
+  },
+  {
+   "name": "backbone.layers.38.mixer.out_proj.weight",
+   "class": "mamba",
+   "shape": [
+    2048,
+    4096
+   ],
+   "||W_a||": 61.4197,
+   "||W_b||": 60.3782,
+   "rel_delta": 0.818092,
+   "cosine": 0.659681,
+   "svd_top1_frac": 0.0595
+  },
+  {
+   "name": "backbone.layers.39.mixer.down_proj.weight",
+   "class": "mlp",
+   "shape": [
+    2048,
+    8192
+   ],
+   "||W_a||": 68.6204,
+   "||W_b||": 66.1092,
+   "rel_delta": 0.954188,
+   "cosine": 0.528084,
+   "svd_top1_frac": 0.0469
+  },
+  {
+   "name": "backbone.layers.39.mixer.up_proj.weight",
+   "class": "mlp",
+   "shape": [
+    8192,
+    2048
+   ],
+   "||W_a||": 74.2467,
+   "||W_b||": 70.9445,
+   "rel_delta": 0.935156,
+   "cosine": 0.543335,
+   "svd_top1_frac": 0.127
+  },
+  {
+   "name": "backbone.layers.40.mixer.in_proj.weight",
+   "class": "mamba",
+   "shape": [
+    10304,
+    2048
+   ],
+   "||W_a||": 81.706,
+   "||W_b||": 79.4356,
+   "rel_delta": 0.927459,
+   "cosine": 0.55796,
+   "svd_top1_frac": 0.0646
+  },
+  {
+   "name": "backbone.layers.40.mixer.out_proj.weight",
+   "class": "mamba",
+   "shape": [
+    2048,
+    4096
+   ],
+   "||W_a||": 58.7812,
+   "||W_b||": 57.7929,
+   "rel_delta": 0.813459,
+   "cosine": 0.663571,
+   "svd_top1_frac": 0.0587
+  },
+  {
+   "name": "backbone.layers.41.mixer.down_proj.weight",
+   "class": "mlp",
+   "shape": [
+    2048,
+    8192
+   ],
+   "||W_a||": 68.7458,
+   "||W_b||": 66.3395,
+   "rel_delta": 0.927964,
+   "cosine": 0.55438,
+   "svd_top1_frac": 0.047
+  },
+  {
+   "name": "backbone.layers.41.mixer.up_proj.weight",
+   "class": "mlp",
+   "shape": [
+    8192,
+    2048
+   ],
+   "||W_a||": 74.0687,
+   "||W_b||": 70.6157,
+   "rel_delta": 0.908812,
+   "cosine": 0.567891,
+   "svd_top1_frac": 0.1289
+  },
+  {
+   "name": "backbone.layers.42.mixer.in_proj.weight",
+   "class": "mamba",
+   "shape": [
+    10304,
+    2048
+   ],
+   "||W_a||": 80.9791,
+   "||W_b||": 78.1612,
+   "rel_delta": 0.892653,
+   "cosine": 0.587789,
+   "svd_top1_frac": 0.092
+  },
+  {
+   "name": "backbone.layers.42.mixer.out_proj.weight",
+   "class": "mamba",
+   "shape": [
+    2048,
+    4096
+   ],
+   "||W_a||": 58.6716,
+   "||W_b||": 57.3945,
+   "rel_delta": 0.784766,
+   "cosine": 0.685402,
+   "svd_top1_frac": 0.0603
+  },
+  {
+   "name": "backbone.layers.43.mixer.down_proj.weight",
+   "class": "mlp",
+   "shape": [
+    2048,
+    8192
+   ],
+   "||W_a||": 69.1567,
+   "||W_b||": 66.9529,
+   "rel_delta": 0.904406,
+   "cosine": 0.57801,
+   "svd_top1_frac": 0.0469
+  },
+  {
+   "name": "backbone.layers.43.mixer.up_proj.weight",
+   "class": "mlp",
+   "shape": [
+    8192,
+    2048
+   ],
+   "||W_a||": 74.0803,
+   "||W_b||": 70.6793,
+   "rel_delta": 0.883085,
+   "cosine": 0.592339,
+   "svd_top1_frac": 0.1267
+  },
+  {
+   "name": "backbone.layers.44.mixer.in_proj.weight",
+   "class": "mamba",
+   "shape": [
+    10304,
+    2048
+   ],
+   "||W_a||": 78.5852,
+   "||W_b||": 75.971,
+   "rel_delta": 0.883624,
+   "cosine": 0.596694,
+   "svd_top1_frac": 0.0818
+  },
+  {
+   "name": "backbone.layers.44.mixer.out_proj.weight",
+   "class": "mamba",
+   "shape": [
+    2048,
+    4096
+   ],
+   "||W_a||": 56.7517,
+   "||W_b||": 54.9751,
+   "rel_delta": 0.779156,
+   "cosine": 0.687095,
+   "svd_top1_frac": 0.0631
+  },
+  {
+   "name": "backbone.layers.45.mixer.k_proj.weight",
+   "class": "attention",
+   "shape": [
+    512,
+    2048
+   ],
+   "||W_a||": 9.2362,
+   "||W_b||": 6.3924,
+   "rel_delta": 1.056319,
+   "cosine": 0.262391,
+   "svd_top1_frac": 0.2341
+  },
+  {
+   "name": "backbone.layers.45.mixer.o_proj.weight",
+   "class": "attention",
+   "shape": [
+    2048,
+    2048
+   ],
+   "||W_a||": 16.5207,
+   "||W_b||": 11.1897,
+   "rel_delta": 1.130772,
+   "cosine": 0.132934,
+   "svd_top1_frac": 0.1597
+  },
+  {
+   "name": "backbone.layers.45.mixer.q_proj.weight",
+   "class": "attention",
+   "shape": [
+    2048,
+    2048
+   ],
+   "||W_a||": 15.1732,
+   "||W_b||": 10.6157,
+   "rel_delta": 1.046836,
+   "cosine": 0.281307,
+   "svd_top1_frac": 0.2506
+  },
+  {
+   "name": "backbone.layers.45.mixer.v_proj.weight",
+   "class": "attention",
+   "shape": [
+    512,
+    2048
+   ],
+   "||W_a||": 8.6084,
+   "||W_b||": 5.9792,
+   "rel_delta": 1.056797,
+   "cosine": 0.2632,
+   "svd_top1_frac": 0.2324
+  },
+  {
+   "name": "backbone.layers.46.mixer.down_proj.weight",
+   "class": "mlp",
+   "shape": [
+    2048,
+    8192
+   ],
+   "||W_a||": 69.3153,
+   "||W_b||": 67.0783,
+   "rel_delta": 0.884922,
+   "cosine": 0.595857,
+   "svd_top1_frac": 0.046
+  },
+  {
+   "name": "backbone.layers.46.mixer.up_proj.weight",
+   "class": "mlp",
+   "shape": [
+    8192,
+    2048
+   ],
+   "||W_a||": 73.9235,
+   "||W_b||": 70.6988,
+   "rel_delta": 0.858582,
+   "cosine": 0.615521,
+   "svd_top1_frac": 0.1245
+  },
+  {
+   "name": "backbone.layers.47.mixer.in_proj.weight",
+   "class": "mamba",
+   "shape": [
+    10304,
+    2048
+   ],
+   "||W_a||": 77.8217,
+   "||W_b||": 74.7939,
+   "rel_delta": 0.862253,
+   "cosine": 0.613949,
+   "svd_top1_frac": 0.0776
+  },
+  {
+   "name": "backbone.layers.47.mixer.out_proj.weight",
+   "class": "mamba",
+   "shape": [
+    2048,
+    4096
+   ],
+   "||W_a||": 56.0753,
+   "||W_b||": 53.6202,
+   "rel_delta": 0.764686,
+   "cosine": 0.695184,
+   "svd_top1_frac": 0.0654
+  },
+  {
+   "name": "backbone.layers.48.mixer.down_proj.weight",
+   "class": "mlp",
+   "shape": [
+    2048,
+    8192
+   ],
+   "||W_a||": 69.2968,
+   "||W_b||": 67.1134,
+   "rel_delta": 0.867107,
+   "cosine": 0.612264,
+   "svd_top1_frac": 0.047
+  },
+  {
+   "name": "backbone.layers.48.mixer.up_proj.weight",
+   "class": "mlp",
+   "shape": [
+    8192,
+    2048
+   ],
+   "||W_a||": 73.9487,
+   "||W_b||": 70.819,
+   "rel_delta": 0.835783,
+   "cosine": 0.636152,
+   "svd_top1_frac": 0.0997
+  },
+  {
+   "name": "backbone.layers.49.mixer.down_proj.weight",
+   "class": "mlp",
+   "shape": [
+    2048,
+    8192
+   ],
+   "||W_a||": 69.0803,
+   "||W_b||": 66.8998,
+   "rel_delta": 0.863872,
+   "cosine": 0.615134,
+   "svd_top1_frac": 0.0473
+  },
+  {
+   "name": "backbone.layers.49.mixer.up_proj.weight",
+   "class": "mlp",
+   "shape": [
+    8192,
+    2048
+   ],
+   "||W_a||": 74.2823,
+   "||W_b||": 71.04,
+   "rel_delta": 0.833418,
+   "cosine": 0.637772,
+   "svd_top1_frac": 0.1265
+  },
+  {
+   "name": "backbone.layers.50.mixer.in_proj.weight",
+   "class": "mamba",
+   "shape": [
+    10304,
+    2048
+   ],
+   "||W_a||": 80.8954,
+   "||W_b||": 78.1074,
+   "rel_delta": 0.832735,
+   "cosine": 0.641468,
+   "svd_top1_frac": 0.0813
+  },
+  {
+   "name": "backbone.layers.50.mixer.out_proj.weight",
+   "class": "mamba",
+   "shape": [
+    2048,
+    4096
+   ],
+   "||W_a||": 55.8908,
+   "||W_b||": 53.7304,
+   "rel_delta": 0.763173,
+   "cosine": 0.697793,
+   "svd_top1_frac": 0.067
+  },
+  {
+   "name": "backbone.layers.51.mixer.down_proj.weight",
+   "class": "mlp",
+   "shape": [
+    2048,
+    8192
+   ],
+   "||W_a||": 69.2118,
+   "||W_b||": 67.2938,
+   "rel_delta": 0.85171,
+   "cosine": 0.62727,
+   "svd_top1_frac": 0.0528
+  },
+  {
+   "name": "backbone.layers.51.mixer.up_proj.weight",
+   "class": "mlp",
+   "shape": [
+    8192,
+    2048
+   ],
+   "||W_a||": 74.083,
+   "||W_b||": 71.1487,
+   "rel_delta": 0.815162,
+   "cosine": 0.654788,
+   "svd_top1_frac": 0.1362
+  },
+  {
+   "name": "backbone.layers.52.mixer.in_proj.weight",
+   "class": "mamba",
+   "shape": [
+    10304,
+    2048
+   ],
+   "||W_a||": 78.7422,
+   "||W_b||": 76.3943,
+   "rel_delta": 0.822313,
+   "cosine": 0.651993,
+   "svd_top1_frac": 0.096
+  },
+  {
+   "name": "backbone.layers.52.mixer.out_proj.weight",
+   "class": "mamba",
+   "shape": [
+    2048,
+    4096
+   ],
+   "||W_a||": 54.8793,
+   "||W_b||": 52.5823,
+   "rel_delta": 0.766168,
+   "cosine": 0.694528,
+   "svd_top1_frac": 0.1038
+  },
+  {
+   "name": "backbone.layers.53.mixer.down_proj.weight",
+   "class": "mlp",
+   "shape": [
+    2048,
+    8192
+   ],
+   "||W_a||": 69.3487,
+   "||W_b||": 67.8918,
+   "rel_delta": 0.843452,
+   "cosine": 0.636801,
+   "svd_top1_frac": 0.0738
+  },
+  {
+   "name": "backbone.layers.53.mixer.up_proj.weight",
+   "class": "mlp",
+   "shape": [
+    8192,
+    2048
+   ],
+   "||W_a||": 74.5279,
+   "||W_b||": 71.745,
+   "rel_delta": 0.80297,
+   "cosine": 0.665757,
+   "svd_top1_frac": 0.1326
+  },
+  {
+   "name": "backbone.layers.54.mixer.in_proj.weight",
+   "class": "mamba",
+   "shape": [
+    10304,
+    2048
+   ],
+   "||W_a||": 81.1235,
+   "||W_b||": 78.9456,
+   "rel_delta": 0.815482,
+   "cosine": 0.658663,
+   "svd_top1_frac": 0.1097
+  },
+  {
+   "name": "backbone.layers.54.mixer.out_proj.weight",
+   "class": "mamba",
+   "shape": [
+    2048,
+    4096
+   ],
+   "||W_a||": 56.2985,
+   "||W_b||": 54.6047,
+   "rel_delta": 0.755535,
+   "cosine": 0.706137,
+   "svd_top1_frac": 0.1285
+  },
+  {
+   "name": "backbone.layers.55.mixer.down_proj.weight",
+   "class": "mlp",
+   "shape": [
+    2048,
+    8192
+   ],
+   "||W_a||": 72.7555,
+   "||W_b||": 72.4882,
+   "rel_delta": 0.815583,
+   "cosine": 0.666107,
+   "svd_top1_frac": 0.1104
+  },
+  {
+   "name": "backbone.layers.55.mixer.up_proj.weight",
+   "class": "mlp",
+   "shape": [
+    8192,
+    2048
+   ],
+   "||W_a||": 78.2992,
+   "||W_b||": 75.8935,
+   "rel_delta": 0.79571,
+   "cosine": 0.673795,
+   "svd_top1_frac": 0.1362
+  }
+ ]
+}

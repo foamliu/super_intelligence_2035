@@ -1,0 +1,98 @@
+{
+  "cline-patched": {
+    "files": 500,
+    "has_usage": 500,
+    "has_patch": 499,
+    "input_tokens": 671769166,
+    "output_tokens": 12789370,
+    "total_tokens": 684558536,
+    "n_api_calls": 41087,
+    "resolved": 312,
+    "eval_n": 499,
+    "pass_at_1": 62.4
+  },
+  "codex": {
+    "files": 500,
+    "has_usage": 500,
+    "has_patch": 497,
+    "input_tokens": 794638009,
+    "output_tokens": 14512825,
+    "total_tokens": 809150834,
+    "n_api_calls": 46814,
+    "resolved": 220,
+    "eval_n": 497,
+    "pass_at_1": 44.0
+  },
+  "opencode": {
+    "files": 500,
+    "has_usage": 500,
+    "has_patch": 499,
+    "input_tokens": 300377198,
+    "output_tokens": 5417836,
+    "total_tokens": 305795034,
+    "n_api_calls": 16967,
+    "resolved": 321,
+    "eval_n": 499,
+    "pass_at_1": 64.2
+  },
+  "pi": {
+    "files": 500,
+    "has_usage": 500,
+    "has_patch": 500,
+    "input_tokens": 689109846,
+    "output_tokens": 13061008,
+    "total_tokens": 702170854,
+    "n_api_calls": 42080,
+    "resolved": 331,
+    "eval_n": 500,
+    "pass_at_1": 66.2
+  },
+  "claude-code": {
+    "files": 500,
+    "has_usage": 500,
+    "has_patch": 500,
+    "input_tokens": 710838191,
+    "output_tokens": 13477519,
+    "total_tokens": 724315710,
+    "n_api_calls": 43365,
+    "resolved": 316,
+    "eval_n": 500,
+    "pass_at_1": 63.2
+  },
+  "hermes": {
+    "files": 500,
+    "has_usage": 500,
+    "has_patch": 497,
+    "input_tokens": 783133787,
+    "output_tokens": 14588651,
+    "total_tokens": 797722438,
+    "n_api_calls": 46916,
+    "resolved": 300,
+    "eval_n": 497,
+    "pass_at_1": 60.0
+  },
+  "deepseek-harness": {
+    "files": 500,
+    "has_usage": 500,
+    "has_patch": 490,
+    "input_tokens": 771354761,
+    "output_tokens": 14418084,
+    "total_tokens": 785772845,
+    "n_api_calls": 46102,
+    "resolved": 224,
+    "eval_n": 490,
+    "pass_at_1": 44.8
+  },
+  "zhulong": {
+    "files": 499,
+    "has_usage": 499,
+    "has_patch": 494,
+    "input_tokens": 352113987,
+    "output_tokens": 6402694,
+    "total_tokens": 358516681,
+    "n_api_calls": 19735,
+    "resolved": 325,
+    "eval_n": 494,
+    "pass_at_1": 65.0
+  }
+}

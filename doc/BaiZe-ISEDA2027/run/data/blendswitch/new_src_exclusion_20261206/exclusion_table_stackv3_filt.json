@@ -1,0 +1,31 @@
+{
+  "source": "stackv3_filt",
+  "domain": "code",
+  "s1_shared_sources": [
+    "code_l2",
+    "code_l3"
+  ],
+  "s1_consumed_detail": {
+    "code_l2": {
+      "total_consumed_samples": 13440000,
+      "per_shard_estimate": 840001,
+      "n_shards": 16,
+      "consumed_doc_ids_count": 8853728,
+      "cache_total_samples": 51446577
+    },
+    "code_l3": {
+      "total_consumed_samples": 3584000,
+      "per_shard_estimate": 224001,
+      "n_shards": 16,
+      "consumed_doc_ids_count": 2615440,
+      "cache_total_samples": 15701074
+    }
+  },
+  "s1_total_consumed_doc_ids": 10281380,
+  "new_source_total_seqs": 328547845,
+  "cross_source_overlap": 0,
+  "cross_source_method": "N/A - doc-ids are per-source positional indices, cross-source matching requires content-level dedup",
+  "note": "Cross-source doc-id matching is not applicable (per-source positional IDs). Content-level dedup (minhash) would be needed for real overlap detection. New sources are from different data origins, expected overlap = 0.",
+  "excluded_doc_ids": [],
+  "excluded_count": 0
+}

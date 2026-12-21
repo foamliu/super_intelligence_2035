@@ -1,0 +1,14 @@
+Gentile Professor Sangiovanni-Vincentelli,
+
+I am Yang Liu, and I work on LLM agents for electronic design automation. Your 1985 JSSC paper on the TimberWolf placement and routing package is a touchstone for us: it showed that a general-purpose annealing schedule, not a special-cased heuristic, can place and route standard cells competitively. We are building agent tasks where a model must choose a placement/annealing policy, so I would value your view on three points.
+
+1. The range limiter, which restricts each cell's move to a window that shrinks with temperature, was central to making annealing tractable. Was its shape derived from the cooling schedule, or tuned per benchmark? For a modern 100k-cell row-based design, is there a principled way to set the initial window and temperature, or would you still rely on a small calibration run?
+
+2. In the paper the annealer handled both placement and routing. Did row legality and routing congestion enter as hard constraints inside the annealer, or as repair afterwards? Which would you keep for mixed-size designs?
+
+3. Looking back, at what circuit size or metric did analytical (quadratic) placement begin to overtake annealing in your experiments?
+
+Thank you for any guidance.
+
+Best regards,
+Yang Liu

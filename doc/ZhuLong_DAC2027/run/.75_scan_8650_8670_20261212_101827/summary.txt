@@ -1,0 +1,38 @@
+[0] host=hfeg0tedaap02 date=2026-12-12 10:18:27 target=10.129.32.75
+== A. 存活判定（先确认主机是否在线，避免把「主机宕」误报成「端口全关」）==
+--- 10.129.32.75 ping statistics ---
+3 packets transmitted, 0 received, 100% packet loss, time 2086ms
+
+-- 22 端口（基线）--
+  22 closed/timeout
+== B. 8650-8670 逐端口扫描（TCP connect，2s 超时）==
+  8650 closed
+  8651 closed
+  8652 closed
+  8653 closed
+  8654 closed
+  8655 closed
+  8656 closed
+  8657 closed
+  8658 closed
+  8659 closed
+  8660 closed
+  8661 closed
+  8662 closed
+  8663 closed
+  8664 closed
+  8665 closed
+  8666 closed
+  8667 closed
+  8668 closed
+  8669 closed
+  8670 closed
+== C. 结果汇总 ==
+  RESULT: 21/21 全 closed（无端口漂移）
+== D. 对 OPEN 端口做指纹（HTTP banner / 服务类型）==
+== E. 对照：本地已知服务端口（看是否只有 .75 挂了）==
+  localhost:8670 closed
+  localhost:8664 closed
+  localhost:8653 closed
+  localhost:8669 closed
+=== DONE | 2026-12-12 10:19:18 | artifacts in .75_scan_8650_8670_20261212_101827 ===

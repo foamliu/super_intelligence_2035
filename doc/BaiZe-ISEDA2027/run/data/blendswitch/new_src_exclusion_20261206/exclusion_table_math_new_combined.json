@@ -1,0 +1,31 @@
+{
+  "source": "math_new_combined",
+  "domain": "math",
+  "s1_shared_sources": [
+    "math_l1",
+    "math_l3"
+  ],
+  "s1_consumed_detail": {
+    "math_l1": {
+      "total_consumed_samples": 4480000,
+      "per_shard_estimate": 280001,
+      "n_shards": 16,
+      "consumed_doc_ids_count": 2977196,
+      "cache_total_samples": 10036444
+    },
+    "math_l3": {
+      "total_consumed_samples": 1792000,
+      "per_shard_estimate": 112001,
+      "n_shards": 16,
+      "consumed_doc_ids_count": 1520984,
+      "cache_total_samples": 4757633
+    }
+  },
+  "s1_total_consumed_doc_ids": 3691535,
+  "new_source_total_seqs": 398203225,
+  "cross_source_overlap": 0,
+  "cross_source_method": "N/A - doc-ids are per-source positional indices, cross-source matching requires content-level dedup",
+  "note": "Cross-source doc-id matching is not applicable (per-source positional IDs). Content-level dedup (minhash) would be needed for real overlap detection. New sources are from different data origins, expected overlap = 0.",
+  "excluded_doc_ids": [],
+  "excluded_count": 0
+}

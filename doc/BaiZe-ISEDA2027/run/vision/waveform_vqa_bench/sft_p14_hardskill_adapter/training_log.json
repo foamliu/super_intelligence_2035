@@ -1,0 +1,14 @@
+{
+  "seed": 42,
+  "epochs": 1,
+  "lr": 1.5e-05,
+  "rank": 16,
+  "alpha": 32,
+  "n_records": 4305,
+  "n_steps": 4305,
+  "final_loss_avg10": 0.0053,
+  "total_time_s": 30960.9,
+  "adapter_dir": "/nas_data/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/vision/waveform_vqa_bench/sft_p14_hardskill_adapter",
+  "base_adapter": "/nas_data/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/vision/waveform_vqa_bench/sft_p13_balanced_adapter",
+  "ts": "2026-12-14T03:55:20"
+}

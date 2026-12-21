@@ -1,0 +1,145 @@
+{
+  "evidence_type": "s2_runtime_offset_evidence",
+  "timestamp": "2026-12-07 04:10:30",
+  "run_id": "r2_restart_20261207_0357",
+  "log_file": "/tmp/baize_s1_baize2b_master.log",
+  "machine": "10.239.2.12 (rank-0/master)",
+  "restart_time": "2026-12-07 03:57:27",
+  "total_offset_lines_in_log": 100,
+  "unique_sources_logged": 100,
+  "expected_total_sources": 120,
+  "expected_shared_nonzero": 100,
+  "expected_new_zero": 20,
+  "actual_shared_nonzero": 100,
+  "actual_new_zero_logged": 0,
+  "note_on_missing": "Shim only logs non-zero offset sources. New sources (stackv3_filt, math_new_combined) loaded but not logged.",
+  "di_shape_line": "[blend-hot-switch] Cursor offsets applied. di.shape=(179200088,)",
+  "cache_saved_line": "[blend-hot-switch] Saved offset cache: /tmp/baize_index_cache/dcca9294a93504e917b6a639f2c79fae-BlendedDataset-train-dataset_sample_index_offset.npy",
+  "wrapping_sources": 52,
+  "overlap_samples_from_wrapping": 4344085,
+  "total_samples": 121856064,
+  "overlap_pct": 3.56,
+  "corrected_json_deployed": false,
+  "corrected_json_note": "cursor_offsets_350k_120shard_corrected.json prepared but NOT deployed (night order forbids changing s1.env). Same 120shard JSON with 52 wrapping sources.",
+  "oom_fix_deployed": true,
+  "oom_fix_details": "BAIZE_INDEX_CACHE_DIR=/tmp/baize_index_cache + BAIZE_NUM_WORKERS=4. .npy cache saved to disk instead of Anon. AnonPages=172GB vs previous 1.8TB at crash.",
+  "first_3_samples": [
+    {
+      "log_line": 2796,
+      "source_idx": 0,
+      "source_name": "en_v1_4/en_v1_4_pb_s000",
+      "offset": 3640001,
+      "ds_size": 8304861,
+      "samples": 3920002,
+      "wrapped": 3640001,
+      "wrap_occurs": false,
+      "overflow": 0
+    },
+    {
+      "log_line": 2797,
+      "source_idx": 1,
+      "source_name": "en_v1_4/en_v1_4_pb_s001",
+      "offset": 3640001,
+      "ds_size": 8565654,
+      "samples": 3920002,
+      "wrapped": 3640001,
+      "wrap_occurs": false,
+      "overflow": 0
+    },
+    {
+      "log_line": 2798,
+      "source_idx": 2,
+      "source_name": "en_v1_4/en_v1_4_pb_s002",
+      "offset": 3640001,
+      "ds_size": 7726125,
+      "samples": 3920002,
+      "wrapped": 3640001,
+      "wrap_occurs": false,
+      "overflow": 0
+    }
+  ],
+  "wrapping_sources_list": [
+    {
+      "source_idx": 14,
+      "source_name": "en_v1_4/en_v1_4_pb_s014",
+      "offset": 3640001,
+      "ds_size": 7535778,
+      "samples": 3920002,
+      "overflow": 24225
+    },
+    {
+      "source_idx": 16,
+      "source_name": "ufw_l1_en_hq/ufw_l1_en_hq_pb_s000",
+      "offset": 280001,
+      "ds_size": 586885,
+      "samples": 336000,
+      "overflow": 29116
+    },
+    {
+      "source_idx": 17,
+      "source_name": "ufw_l1_en_hq/ufw_l1_en_hq_pb_s001",
+      "offset": 280001,
+      "ds_size": 586840,
+      "samples": 336000,
+      "overflow": 29161
+    },
+    {
+      "source_idx": 18,
+      "source_name": "ufw_l1_en_hq/ufw_l1_en_hq_pb_s002",
+      "offset": 280001,
+      "ds_size": 586608,
+      "samples": 336000,
+      "overflow": 29393
+    },
+    {
+      "source_idx": 19,
+      "source_name": "ufw_l1_en_hq/ufw_l1_en_hq_pb_s003",
+      "offset": 280001,
+      "ds_size": 586403,
+      "samples": 336000,
+      "overflow": 29598
+    },
+    {
+      "source_idx": 20,
+      "source_name": "ufw_l1_en_hq/ufw_l1_en_hq_pb_s004",
+      "offset": 280001,
+      "ds_size": 586098,
+      "samples": 336000,
+      "overflow": 29903
+    },
+    {
+      "source_idx": 21,
+      "source_name": "ufw_l1_en_hq/ufw_l1_en_hq_pb_s005",
+      "offset": 280001,
+      "ds_size": 586481,
+      "samples": 336000,
+      "overflow": 29520
+    },
+    {
+      "source_idx": 22,
+      "source_name": "ufw_l1_en_hq/ufw_l1_en_hq_pb_s006",
+      "offset": 280001,
+      "ds_size": 586892,
+      "samples": 336000,
+      "overflow": 29109
+    },
+    {
+      "source_idx": 23,
+      "source_name": "ufw_l1_en_hq/ufw_l1_en_hq_pb_s007",
+      "offset": 280001,
+      "ds_size": 586958,
+      "samples": 336000,
+      "overflow": 29043
+    },
+    {
+      "source_idx": 24,
+      "source_name": "ufw_l1_en_hq/ufw_l1_en_hq_pb_s008",
+      "offset": 280001,
+      "ds_size": 586658,
+      "samples": 336000,
+      "overflow": 29343
+    }
+  ],
+  "canary_pass": false,
+  "canary_fail_reason": "52 wrapping sources (3.56% overlap). Corrected JSON not deployed. Zero-overlap not achieved."
+}

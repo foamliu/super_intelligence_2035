@@ -1,0 +1,14 @@
+Dear Professor Cook,
+
+I am Yang Liu, a researcher working on LLM agents for EDA (homepage: https://foamliu.github.io/). I am writing about your 1971 paper "The Complexity of Theorem-Proving Procedures," which introduced NP-completeness and proved that satisfiability is NP-complete.
+
+We are building a benchmark of executable EDA tasks (RTL synthesis, equivalence checking, placement) and want to characterize which tasks are genuinely hard for agents rather than merely slow for our current solver. Your notion of polynomial-time reduction is what we rely on to avoid overclaiming hardness, and I have three questions:
+
+1) When a practical EDA problem is shown NP-hard by reduction, what is a scientifically sound way to state its hardness without implying that typical instances are intractable?
+2) Is it meaningful to separate "hard for a class of agents" from "hard in the worst case," and how would you formalize the former?
+3) For a benchmark, is grounding difficulty in a reduction from a known NP-complete problem preferable to empirical calibration, and why?
+
+Thank you for your time and for the foundational work.
+
+Best regards,
+Yang Liu

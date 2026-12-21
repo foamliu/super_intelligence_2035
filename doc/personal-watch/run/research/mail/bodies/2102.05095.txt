@@ -1,0 +1,18 @@
+Dear Professor Bertasius,
+
+My name is Yang Liu; I work on LLM agents and long-sequence modeling (https://foamliu.github.io/).
+
+I keep returning to TimeSformer because your ablation over attention schemes isolates the shape of self-attention rather than model size. The result that divided attention, separate temporal and spatial attention within each block, beats joint space-time and sparse local-global what I would like to reuse on non-video temporal data such as oscilloscope traces, where the time axis and the channel axis are physically different.
+
+Three questions:
+
+First, in that scheme ablation, was compute (MAdds or FLOPs) held constant across divided, joint and sparse variants, or does part of divided's edge come from a cheaper per-block budget?
+
+Second, for a small model of a few hundred million to about 2B parameters trained on less data than Kinetics, does divided attention still win, or does the advantage depend on large-scale pretraining?
+
+Third, you report much higher test-time efficiency at a small accuracy drop and clips over one minute. At long clip length, what dominates cost, temporal attention or the patch tokenizer, and where is the first place to cut?
+
+Thank you for releasing the code and models.
+
+Best regards,
+Yang Liu

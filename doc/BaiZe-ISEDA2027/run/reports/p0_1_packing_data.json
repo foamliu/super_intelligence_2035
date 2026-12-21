@@ -1,0 +1,412 @@
+{
+  "s1": {
+    "label": "S1 (code20%/7src/100shard)",
+    "tsv": "/nas_train/app.e0031982/code/baize-llm/configs/blend_s1_preblend.tsv",
+    "n_sources": 6,
+    "sampled_total": 960000,
+    "per_source": [
+      {
+        "key": "en_v1_4",
+        "prop": 0.65,
+        "total_docs": 2538051553,
+        "sampled": 650000,
+        "stats": {
+          "n_docs": 650000,
+          "mean": 880.3783738461539,
+          "median": 474.0,
+          "p10": 141.0,
+          "p90": 1730.0,
+          "p99": 7709.0,
+          "max": 141434,
+          "frac_lt256": 0.2711815384615385,
+          "frac_lt1024": 0.7840169230769231,
+          "frac_lt4096": 0.9731523076923076,
+          "frac_gt16384": 0.0014953846153846154
+        },
+        "pack": {
+          "total_tokens": 572245943,
+          "n_packs": 34927,
+          "fill_rate": 1.0000034513251523,
+          "tokens_used": 572243968,
+          "tokens_dropped": 1975,
+          "docs_per_sample_mean": 18.610186961376584,
+          "docs_per_sample_p50": 19.0,
+          "docs_per_sample_p90": 27.0,
+          "docs_per_sample_max": 42
+        }
+      },
+      {
+        "key": "ufw_l1_en_hq",
+        "prop": 0.05,
+        "total_docs": 144908921,
+        "sampled": 50000,
+        "stats": {
+          "n_docs": 50000,
+          "mean": 1031.06626,
+          "median": 696.0,
+          "p10": 200.0,
+          "p90": 2193.0,
+          "p99": 5693.150000000031,
+          "max": 11816,
+          "frac_lt256": 0.1545,
+          "frac_lt1024": 0.6663,
+          "frac_lt4096": 0.9755,
+          "frac_gt16384": 0.0
+        },
+        "pack": {
+          "total_tokens": 51553313,
+          "n_packs": 3146,
+          "fill_rate": 1.0001794387031648,
+          "tokens_used": 51544064,
+          "tokens_dropped": 9249,
+          "docs_per_sample_mean": 15.89065479974571,
+          "docs_per_sample_p50": 16.0,
+          "docs_per_sample_p90": 21.0,
+          "docs_per_sample_max": 29
+        }
+      },
+      {
+        "key": "math_l1",
+        "prop": 0.05,
+        "total_docs": 86032552,
+        "sampled": 50000,
+        "stats": {
+          "n_docs": 50000,
+          "mean": 1906.71408,
+          "median": 749.0,
+          "p10": 178.0,
+          "p90": 4197.0,
+          "p99": 16994.160000000033,
+          "max": 278703,
+          "frac_lt256": 0.17024,
+          "frac_lt1024": 0.60092,
+          "frac_lt4096": 0.89694,
+          "frac_gt16384": 0.01076
+        },
+        "pack": {
+          "total_tokens": 95335704,
+          "n_packs": 5818,
+          "fill_rate": 1.0001425902103387,
+          "tokens_used": 95322112,
+          "tokens_dropped": 13592,
+          "docs_per_sample_mean": 8.591612237882433,
+          "docs_per_sample_p50": 9.0,
+          "docs_per_sample_p90": 16.0,
+          "docs_per_sample_max": 28
+        }
+      },
+      {
+        "key": "math_l3",
+        "prop": 0.02,
+        "total_docs": 81446050,
+        "sampled": 20000,
+        "stats": {
+          "n_docs": 20000,
+          "mean": 956.92765,
+          "median": 796.0,
+          "p10": 348.0,
+          "p90": 1645.1000000000022,
+          "p99": 3554.029999999995,
+          "max": 27549,
+          "frac_lt256": 0.05755,
+          "frac_lt1024": 0.6727,
+          "frac_lt4096": 0.99295,
+          "frac_gt16384": 0.0001
+        },
+        "pack": {
+          "total_tokens": 19138553,
+          "n_packs": 1168,
+          "fill_rate": 1.0001066547550568,
+          "tokens_used": 19136512,
+          "tokens_dropped": 2041,
+          "docs_per_sample_mean": 17.12071917808219,
+          "docs_per_sample_p50": 17.0,
+          "docs_per_sample_p90": 21.0,
+          "docs_per_sample_max": 28
+        }
+      },
+      {
+        "key": "code_l2",
+        "prop": 0.15,
+        "total_docs": 266878376,
+        "sampled": 150000,
+        "stats": {
+          "n_docs": 150000,
+          "mean": 1568.58898,
+          "median": 652.0,
+          "p10": 138.0,
+          "p90": 3253.0,
+          "p99": 14742.15000000014,
+          "max": 789117,
+          "frac_lt256": 0.22998666666666667,
+          "frac_lt1024": 0.6399933333333333,
+          "frac_lt4096": 0.9268733333333333,
+          "frac_gt16384": 0.008373333333333333
+        },
+        "pack": {
+          "total_tokens": 235288347,
+          "n_packs": 14360,
+          "fill_rate": 1.0000599598154052,
+          "tokens_used": 235274240,
+          "tokens_dropped": 14107,
+          "docs_per_sample_mean": 10.445543175487465,
+          "docs_per_sample_p50": 11.0,
+          "docs_per_sample_p90": 18.0,
+          "docs_per_sample_max": 34
+        }
+      },
+      {
+        "key": "code_l3",
+        "prop": 0.04,
+        "total_docs": 81205105,
+        "sampled": 40000,
+        "stats": {
+          "n_docs": 40000,
+          "mean": 1583.83305,
+          "median": 1289.0,
+          "p10": 754.0,
+          "p90": 2614.0,
+          "p99": 5049.010000000002,
+          "max": 242221,
+          "frac_lt256": 0.0,
+          "frac_lt1024": 0.3098,
+          "frac_lt4096": 0.977925,
+          "frac_gt16384": 0.000525
+        },
+        "pack": {
+          "total_tokens": 63353322,
+          "n_packs": 3866,
+          "fill_rate": 1.0002017349266845,
+          "tokens_used": 63340544,
+          "tokens_dropped": 12778,
+          "docs_per_sample_mean": 10.344283497154683,
+          "docs_per_sample_p50": 11.0,
+          "docs_per_sample_p90": 13.0,
+          "docs_per_sample_max": 17
+        }
+      }
+    ],
+    "blend_weighted": {
+      "mean_len": 1080.1199812499997,
+      "docs_per_sample": 16.2955750797366,
+      "fill_rate": 1.000039105491149,
+      "frac_lt1024": 0.7237677083333331
+    },
+    "global_pack": {
+      "total_tokens": 1036915182,
+      "n_packs": 63288,
+      "fill_rate": 1.0000044266111614,
+      "tokens_used": 1036910592,
+      "tokens_dropped": 4590,
+      "docs_per_sample_mean": 15.168689166982682,
+      "docs_per_sample_p50": 16.0,
+      "docs_per_sample_p90": 23.0,
+      "docs_per_sample_max": 40
+    },
+    "global_stats": {
+      "n_docs": 960000,
+      "mean": 1080.11998125,
+      "median": 557.0,
+      "p10": 149.0,
+      "p90": 2127.0,
+      "p99": 9257.0,
+      "max": 789117,
+      "frac_lt256": 0.23766041666666668,
+      "frac_lt1024": 0.7237677083333334,
+      "frac_lt4096": 0.9626854166666666,
+      "frac_gt16384": 0.0029052083333333334
+    }
+  },
+  "s2": {
+    "label": "S2 (code40%/5src/50shard)",
+    "tsv": "/nas_train/app.e0031982/code/baize-llm/configs/blend_s2_preblend_5src.tsv",
+    "n_sources": 5,
+    "sampled_total": 1000000,
+    "per_source": [
+      {
+        "key": "en_v1_4",
+        "prop": 0.35,
+        "total_docs": 2538051553,
+        "sampled": 350000,
+        "stats": {
+          "n_docs": 350000,
+          "mean": 874.5639142857143,
+          "median": 473.0,
+          "p10": 141.0,
+          "p90": 1723.0,
+          "p99": 7621.0,
+          "max": 97485,
+          "frac_lt256": 0.2725457142857143,
+          "frac_lt1024": 0.7843857142857142,
+          "frac_lt4096": 0.9732114285714286,
+          "frac_gt16384": 0.0014342857142857143
+        },
+        "pack": {
+          "total_tokens": 306097370,
+          "n_packs": 18682,
+          "fill_rate": 1.0000375123468612,
+          "tokens_used": 306085888,
+          "tokens_dropped": 11482,
+          "docs_per_sample_mean": 18.733914998394177,
+          "docs_per_sample_p50": 19.0,
+          "docs_per_sample_p90": 27.0,
+          "docs_per_sample_max": 41
+        }
+      },
+      {
+        "key": "ufw_l1_en_hq",
+        "prop": 0.03,
+        "total_docs": 144908921,
+        "sampled": 30000,
+        "stats": {
+          "n_docs": 30000,
+          "mean": 1041.3508,
+          "median": 699.0,
+          "p10": 201.0,
+          "p90": 2240.0,
+          "p99": 5646.05999999999,
+          "max": 11732,
+          "frac_lt256": 0.1565,
+          "frac_lt1024": 0.6623666666666667,
+          "frac_lt4096": 0.9743,
+          "frac_gt16384": 0.0
+        },
+        "pack": {
+          "total_tokens": 31240524,
+          "n_packs": 1906,
+          "fill_rate": 1.0004041257459995,
+          "tokens_used": 31227904,
+          "tokens_dropped": 12620,
+          "docs_per_sample_mean": 15.734522560335781,
+          "docs_per_sample_p50": 16.0,
+          "docs_per_sample_p90": 21.0,
+          "docs_per_sample_max": 29
+        }
+      },
+      {
+        "key": "ufw_zh",
+        "prop": 0.02,
+        "total_docs": 131006462,
+        "sampled": 20000,
+        "stats": {
+          "n_docs": 20000,
+          "mean": 868.462,
+          "median": 533.0,
+          "p10": 177.0,
+          "p90": 1743.0,
+          "p99": 6039.089999999986,
+          "max": 31576,
+          "frac_lt256": 0.1967,
+          "frac_lt1024": 0.77055,
+          "frac_lt4096": 0.98015,
+          "frac_gt16384": 0.001
+        },
+        "pack": {
+          "total_tokens": 17369240,
+          "n_packs": 1060,
+          "fill_rate": 1.0001266767393868,
+          "tokens_used": 17367040,
+          "tokens_dropped": 2200,
+          "docs_per_sample_mean": 18.866037735849055,
+          "docs_per_sample_p50": 19.0,
+          "docs_per_sample_p90": 26.0,
+          "docs_per_sample_max": 40
+        }
+      },
+      {
+        "key": "code_combined",
+        "prop": 0.4,
+        "total_docs": 676631326,
+        "sampled": 400000,
+        "stats": {
+          "n_docs": 400000,
+          "mean": 1526.0523825,
+          "median": 567.0,
+          "p10": 98.0,
+          "p90": 2643.0,
+          "p99": 13626.040000000037,
+          "max": 691620,
+          "frac_lt256": 0.2980625,
+          "frac_lt1024": 0.67417,
+          "frac_lt4096": 0.946995,
+          "frac_gt16384": 0.007915
+        },
+        "pack": {
+          "total_tokens": 610420953,
+          "n_packs": 37257,
+          "fill_rate": 1.0000037105679176,
+          "tokens_used": 610418688,
+          "tokens_dropped": 2265,
+          "docs_per_sample_mean": 10.73615696379204,
+          "docs_per_sample_p50": 11.0,
+          "docs_per_sample_p90": 21.0,
+          "docs_per_sample_max": 38
+        }
+      },
+      {
+        "key": "math_combined",
+        "prop": 0.2,
+        "total_docs": 565681827,
+        "sampled": 200000,
+        "stats": {
+          "n_docs": 200000,
+          "mean": 1289.417645,
+          "median": 671.0,
+          "p10": 218.0,
+          "p90": 2142.0,
+          "p99": 11778.060000000056,
+          "max": 630856,
+          "frac_lt256": 0.1252,
+          "frac_lt1024": 0.72612,
+          "frac_lt4096": 0.95521,
+          "frac_gt16384": 0.00458
+        },
+        "pack": {
+          "total_tokens": 257883529,
+          "n_packs": 15739,
+          "fill_rate": 1.00006108944764,
+          "tokens_used": 257867776,
+          "tokens_dropped": 15753,
+          "docs_per_sample_mean": 12.706842874388462,
+          "docs_per_sample_p50": 14.0,
+          "docs_per_sample_p90": 21.0,
+          "docs_per_sample_max": 35
+        }
+      }
+    ],
+    "blend_weighted": {
+      "mean_len": 1223.011616,
+      "docs_per_sample": 14.242058041359526,
+      "fill_rate": 1.0000414887452642,
+      "frac_lt1024": 0.724709
+    },
+    "global_pack": {
+      "total_tokens": 1223011616,
+      "n_packs": 74646,
+      "fill_rate": 1.0000094456250168,
+      "tokens_used": 1223000064,
+      "tokens_dropped": 11552,
+      "docs_per_sample_mean": 13.396471344747207,
+      "docs_per_sample_p50": 14.0,
+      "docs_per_sample_p90": 23.0,
+      "docs_per_sample_max": 41
+    },
+    "global_stats": {
+      "n_docs": 1000000,
+      "mean": 1223.011616,
+      "median": 565.0,
+      "p10": 131.0,
+      "p90": 2193.0,
+      "p99": 10359.0,
+      "max": 691620,
+      "frac_lt256": 0.248285,
+      "frac_lt1024": 0.724709,
+      "frac_lt4096": 0.959296,
+      "frac_gt16384": 0.004604
+    }
+  },
+  "delta_fill_rate_pp": 0.0002383254115168043,
+  "delta_docs_per_sample": -2.053517038377075,
+  "delta_mean_len": 142.89163475000032,
+  "verdict_fill": "S2 fill 不低 => 另找"
+}

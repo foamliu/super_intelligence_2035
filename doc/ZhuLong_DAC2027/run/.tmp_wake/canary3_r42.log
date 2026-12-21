@@ -1,0 +1,39 @@
+=== 3-case canary start Thu Dec 10 07:33:53 PM CST 2026 ===
+  --sample 3: 从 lite 随机抽取
+[run_batch] source=lite jsonl=/nasdata/app.e0031982/code/EDA-Flow-Bench/benchmarks/EDA-Eval-DesignFlow/EDA-Eval-DesignFlow.jsonl
+[run_batch] lite: /nasdata/app.e0031982/code/EDA-Flow-Bench/eval/cases_lite.txt (500 条高质量子集, 用 --full 跑全集)
+[run_batch] 共 3 条 case, 3 路并发, timeout=2400s, model=doubao-seed-2.0-pro-cloud thinking=low
+[run_batch] status -> /nasdata/app.e0031982/code/EDA-Flow-Bench/eval/status_canary3_r42.jsonl
+[run_batch] batch dir: /nasdata/app.e0031982/code/EDA-Flow-Bench/eval/run_batch_20261210_193353
+[run_batch] 启动 3 个 worker ...
+[worker 2] START EDA-Eval-DesignFlow-DummyDeck-001
+[worker 1] START EDA-Eval-DesignFlow-VirtuosoLaunchScriptProduce-001
+[worker 3] START EDA-Eval-DesignFlow-DbcVaractorSpTestGen-001
+[1/3] [██████░░░░░░░░░░░░░░] 33% | PASS:0 FAIL:0 | 1:27<2:54, 0.01/s, 87.0s/it | running: EDA-Eval-DesignFlow-DummyDeck-001, EDA-Eval-DesignFlow-DbcVaractorSpTestGen-001 | EDA-Eval-DesignFlow-VirtuosoLaunchScriptProduce-001 -> rc=1
+[2/3] [█████████████░░░░░░░] 66% | PASS:1 FAIL:0 | 2:13<1:06, 0.02/s, 66.5s/it | running: EDA-Eval-DesignFlow-DummyDeck-001 | EDA-Eval-DesignFlow-DbcVaractorSpTestGen-001 -> PASS
+[3/3] [████████████████████] 100% | PASS:1 FAIL:1 | 2:27<0:00, 0.02/s, 49.0s/it | running: none | EDA-Eval-DesignFlow-DummyDeck-001 -> FAIL
+
+========== 批次汇总 ==========
+batch: /nasdata/app.e0031982/code/EDA-Flow-Bench/eval/run_batch_20261210_193353
+jsonl: /nasdata/app.e0031982/code/EDA-Flow-Bench/benchmarks/EDA-Eval-DesignFlow/EDA-Eval-DesignFlow.jsonl
+total: 3 cases, 3 workers
+结果: {'ABSENT': 1, 'PASS': 1, 'FAIL': 1}
+通过率: 1/3 = 33.3%
+
+明细:
+  ABSENT EDA-Eval-DesignFlow-VirtuosoLaunchScriptProduce-001  (82s) early exit
+  PASS   EDA-Eval-DesignFlow-DbcVaractorSpTestGen-001  (125s) L1+L2.live all PASS
+  FAIL   EDA-Eval-DesignFlow-DummyDeck-001  (141s) candidate did not exit 0 / produce report_B.json
+==============================
+=== canary exit_code=1 Thu Dec 10 07:36:20 PM CST 2026 ===
+=== status content ===
+{"ts": "2026-12-10T11:33:58Z", "task_id": "EDA-Eval-DesignFlow-VirtuosoLaunchScriptProduce-001", "harness": "cline", "model": "doubao-seed-2.0-pro-cloud", "thinking": "low", "shard": "auto", "dur_sec": 82, "cline_exit": 0, "verdict": "ABSENT", "reason": "early exit", "fail_stage": null, "infra_fail": 0, "hook": "PreToolUse", "hook_blocks": 0, "workdir": "/nasdata/app.e0031982/.cache/cline_eval/EDA-Eval-DesignFlow-VirtuosoLaunchScriptProduce-001/20261210_193358", "scope": "/home/app.e0031982/.cline/hooks/hook_scope.txt"}
+{"ts": "2026-12-10T11:33:57Z", "task_id": "EDA-Eval-DesignFlow-DbcVaractorSpTestGen-001", "harness": "cline", "model": "doubao-seed-2.0-pro-cloud", "thinking": "low", "shard": "B", "dur_sec": 125, "cline_exit": 0, "verdict": "PASS", "reason": "L1+L2.live all PASS", "fail_stage": null, "infra_fail": 0, "hook": "PreToolUse", "hook_blocks": 0, "workdir": "/nasdata/app.e0031982/.cache/cline_eval/EDA-Eval-DesignFlow-DbcVaractorSpTestGen-001/20261210_193357", "scope": "/home/app.e0031982/.cline/hooks/hook_scope.txt"}
+{"ts": "2026-12-10T11:33:58Z", "task_id": "EDA-Eval-DesignFlow-DummyDeck-001", "harness": "cline", "model": "doubao-seed-2.0-pro-cloud", "thinking": "low", "shard": "C", "dur_sec": 141, "cline_exit": 0, "verdict": "FAIL", "reason": "candidate did not exit 0 / produce report_B.json", "fail_stage": "L1.semantic", "infra_fail": 0, "hook": "PreToolUse", "hook_blocks": 0, "workdir": "/nasdata/app.e0031982/.cache/cline_eval/EDA-Eval-DesignFlow-DummyDeck-001/20261210_193358", "scope": "/home/app.e0031982/.cline/hooks/hook_scope.txt"}
+=== verdict tally ===
+ABSENT
+PASS
+FAIL
+=== FUSE check ===
+0
+0

@@ -1,0 +1,15 @@
+Dear Professor Fekete,
+
+My name is Yang Liu; I work on LLM-agent evaluation harnesses and shared result ledgers — https://foamliu.github.io/.
+
+I have been reading your SIGMOD 2008 paper "Serializable isolation for snapshot databases" (with Cahill and Röhm). Our harnesses run concurrent scoring and ledger-writing steps, so your runtime detection of dangerous structures is directly relevant.
+
+Three questions:
+1. The algorithm tracks in/out conflict flags and aborts a pivot with two rw-conflict edges, while SIREAD locks are kept after commit and never block writers. When long read-only evaluation transactions scan a large case table, what workload statistic best predicts when SIREAD false positives outweigh the throughput gain?
+2. In your implementation and performance study, which mechanism dominated the gap from snapshot-isolation throughput under higher contention: retained SIREAD state, pivot aborts, or false positives? What minimal benchmark and metrics would reproduce that comparison today?
+3. For a harness logging case metadata, verdicts, and aggregate scores across concurrent workers, would you recommend runtime dangerous-structure detection over pairwise static analysis or mixed isolation levels, and what minimal fields (snapshot start/commit, rw-conflict edges) should the ledger keep for a post-hoc audit?
+
+Thank you for your time.
+
+Best regards,
+Yang Liu
