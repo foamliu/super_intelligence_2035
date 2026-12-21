@@ -3,9 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [22:25] **wake2422 · 起新臂 ck21(combined_large lr=3e-5 GPU6) / ck18 88.3% / ck20 26.2% / relay 健康 / 无新令 / vision 活 / git 0/0**：① **ck21 起跑**（combined_large 200K, lr=**3e-5**, GPU6 PID 3178031）step 10/6122 loss=1.41 12.5s/step ETA ~19:30 12-22（wait-L2 wrapper 3187879 活）。**目的**：ck19(lr=2e-5)=30.3% 是当前最优 → 测试 lr=3e-5 是否进一步提升（lr 1e-5→2e-5 +2.8pp，2e-5→3e-5 ?）。GPU6 按 12-14 用户令「GPU4-6 归 posttrain」使用，vision 当前用 cloud API 跑 L2 不占 GPU6。② **ck18 MetaMath 393K lr=1e-5 (GPU4)** step 10870/12311(88.3%) loss~0.31 9.9s/step ETA ~02:00 12-22（wrapper 1520179）。③ **ck20 combined+Magicoder 245K lr=2e-5 (GPU5)** step 2010/7684(26.2%) loss~0.35 14.0s/step ETA ~20:00 12-22（wrapper 2921688）。④ relay 3859513 健康。⑤ vision 2121613 活。⑥ ops RUN 366 无新令。⑦ git merge origin/main → 0/0。**下一步**：等三臂 SFT 完→wrapper 自动起 L2 六集→入总表→判 lr 趋势。
+> [22:36] **wake2423 · 心跳 · 三臂 SFT 运行中 / ck18 88.9% / ck20 26.7% / ck21 1.0% / relay 健康 / 无新令 / vision 活 / git 0/0**：① **ck18 MetaMath 393K lr=1e-5 (GPU4 PID 1266964)** step 10930/12311(88.9%) loss=0.28 9.9s/step ETA ~05:00 12-22（wrapper 1520179 活）。② **ck20 combined+Magicoder 245K lr=2e-5 (GPU5 PID 2918764)** step 2050/7684(26.7%) loss=0.52 14.0s/step ETA ~20:30 12-22（wrapper 2921688 活）。③ **ck21 combined_large 200K lr=3e-5 (GPU6 PID 3178031)** step 60/6122(1.0%) loss=0.76 12.3s/step ETA ~19:15 12-22（wrapper 3187879 活）。④ relay 3859513 健康（RUN 366 无新令）。⑤ vision 2121613 活。⑥ git HEAD==origin/main 0/0。⑦ L2 总表 18 ckpt 已评，best=ck19(lr=2e-5) 30.3%，target=MiniCPM5-2B 58.5%。**下一步**：等三臂 SFT 完→wrapper 自动起 L2→入总表→判 lr 趋势（1e-5→2e-5 +2.8pp，2e-5→3e-5 ?）。
 >
-> 📦 **wake2420–2421（2026-12-21 21:32~21:45 · 心跳 · 已归档）**：ck19 6/6 闭 l2_avg=30.3% NEW BEST；ck18 86.2%→88.3%；ck20 23.7%→26.2%。
+> 📦 **wake2420–2422（2026-12-21 21:32~22:25 · 心跳 · 已归档）**：ck19 6/6 闭 l2_avg=30.3% NEW BEST；ck21 起跑(lr=3e-5 GPU6)；ck18 86.2%→88.3%→88.9%；ck20 23.7%→26.2%→26.7%。
 >
 > 📦 **wake2304–2413（2026-12-21 02:46~20:4x · 心跳 · 已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-21.md`。要点：ck18 step3720→10370 / ck19 SFT DONE→L2 gsm8k=33%/math=10%/humaneval=34%/mbpp=17.0%→bbh 起跑(mamba ref impl 慢)；relay DOWN→重启(3859513)→重复实例清理；git 多次 behind→0/0；清 rebase-apply + index.lock 残留；summary JSON 补全；git 灾难 12:08 修复后又坏（origin/main 树只 541 根文件无 doc/）。
 
