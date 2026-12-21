@@ -6,7 +6,7 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（13:59·12-21·例行巡检·无新令）**：训练健康——**iter≈558750/700000**（worker 权威 `iteration 558750/700000`@13:58:51·elapsed 7792.1ms·lm loss 1.4905·loss scale 1.0·grad norm 0.096·**0 skip/0 nan**·lr 1e-3）·master 尾 Step Time 7.79–8.64s / GPU util 839–935 TFLOP/s（worker/master log mtime 13:58 均连续刷新·.12 8 卡 util 100% ~75GB）·torchrun master **2003902**（`--nnodes=2 --node_rank=0 --master_addr=10.239.2.12 --master_port=29581`·8 proc/node·blockwise FP8·flash·WSD·train-iters 700000 ✅）+ worker ssh 1995247（.29 rank1）·进程全活 ppid=1：relay v2 **693857**（etime 4d19h ✅）/ data loop **3569874**(deepseek) / L1 autoq 1288663 / L2 autoq 2611414 / pretrain loop 2403755·**ckpt 558000 已存盘**（checkpoints/iter_0558000 ✅·Dec21 12:20）·560000 未落盘·hf ckpt hf_iter_550000 ✅·inbox 未变（mtime 12-12 08:55·无新令·RUN 366 已闭环·`.last_run_id.12`=`17`=366）·next ckpt **560000≈16:40**·next eval **560k≈16:40**。⚠️ 观察：relay v2 的 git_sync 在共享 NFS 副本上偶发 `Bus error (core dumped)`（git fetch/reset·log 尾 12-17 记录），但脚本 `|| return 0` 容错、进程 ppid=1 存活、无新令故不影响投递——暂不 kill（AGENTS 令）。别线在途改动一律不碰。观察不干预。
+> 📋 **心跳（14:03·12-21·例行巡检·无新令）**：训练健康——**iter≈558800/700000**（worker 权威 `iteration 558750/700000`@13:58:51·elapsed 7792.1ms·lm loss 1.4905·grad norm 0.096·**0 skip/0 nan**·lr 1e-3；master 尾 Step Time 7.79–8.15s / GPU util 889–930 TFLOP/s，master/worker/loop log mtime 14:01–14:03 连续刷新）·torchrun master **2003902**（`--nnodes=2 --node_rank=0 --master_addr=10.239.2.12 --master_port=29581`·blockwise FP8·flash·WSD·train-iters 700000 ✅）+ worker ssh 1995247（.29 rank1）·进程全活 ppid=1：relay v2 **693857** / data loop **3569874**(deepseek-v4-pro-cloud ✅) / L1 autoq 1288663 / L2 autoq 2611414·**ckpt 558000 已存盘**（iter_0558000 ✅·Dec21 12:20）·560000 未落盘·inbox 未变（mtime 12-12 08:55·无新令·RUN 366 闭环·`.last_run_id.12`=`17`=366）·next ckpt **560000≈16:40**·next eval **560k≈16:40**。别线在途改动一律不碰，观察不干预。
 
 > 📦 12-21 07:52~08:57 例行巡检心跳已归档 → daily-memories/2026-12-21.md（均无新令·训练 555950→556330 健康·0NaN·relay/data loop/L1+L2 autoq 均 ppid=1）
 
@@ -38,8 +38,8 @@
 
 > 📋 **#5300 心跳（13:24·12-07）· ✅ S1/S2 重叠.npy文档级实测任务闭合** · 实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · 逐类web 1.14%/code 0.07%/math 18.51% · vs #4221旧52.16%→降幅48.0pp · **交付**：reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html + pretrain/measure_s1s2_overlap_npy.py
 
-## 进度快照（#558600 · 2026-12-21 13:40）· WAITING=0
-**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter ≈558600/700000(worker 权威 558470@13:21:44·ckpt 558000 存盘成功@12:20·Step Time 7.85–8.11s·0 skip/0 nan) · master Step Time 7.85–8.11s / GPU util 894–923 TFLOP/s · **ckpt 558000 已存盘成功**(12:20) · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash·WSD lr=1e-3 · next=560000≈16:40 · eval@550k: L1 ✅60.50% · **L2 ✅COMPLETE Avg=19.83%**（gsm8k 5.0%·math 5.0%·humaneval 26.0%·mbpp 0.0%·bbh 50.0%·mmlu 33.0%）
+## 进度快照（#558800 · 2026-12-21 14:03）· WAITING=0
+**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter ≈558800/700000(worker 权威 558750@13:58:51·ckpt 558000 存盘成功@12:20·Step Time 7.79–8.15s·0 skip/0 nan) · master Step Time 7.79–8.15s / GPU util 889–930 TFLOP/s · **ckpt 558000 已存盘成功**(12:20) · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash·WSD lr=1e-3 · next=560000≈16:40 · eval@550k: L1 ✅60.50% · **L2 ✅COMPLETE Avg=19.83%**（gsm8k 5.0%·math 5.0%·humaneval 26.0%·mbpp 0.0%·bbh 50.0%·mmlu 33.0%）
 **S1/S2 重叠 .npy 实测**：**✅ 已闭合(#5300·12-07令)** · .npy文档级实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · vs #4221旧52.2%降幅48.0pp/92.0%相对 · 交付: reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html
 **ETA（口径定稿 2026-12-07 用户令）**：≈ **2027-01-03** · 剩余 ~148,000 step × 7.9 s ≈ 13.5 天 · 旧口径 `2026-12-25` 作废
 
