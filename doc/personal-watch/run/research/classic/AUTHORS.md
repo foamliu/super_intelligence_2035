@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-21 08:0x · r502 · 08:00 时窗）**：作者 **1748** 人（编号最大 **1748**，本轮 **+8**：#1101 ViViT → **Anurag Arnab / Georg Heigold / Chen Sun / Mario Lučić**（4；论文时 Google Research〔PDF 首页〕；PDF 首页明文旧邮箱 `{aarnab, dehghani, heigold, chensun, lucic, cordelias}@google.com`〔2021，不用于联系〕；均只建档；语言：Chen Sun 中文〔判据=拼音姓名族属 + 美国机构〕，Georg Heigold 德文称谓问候+英文正文〔判据=德文姓名族属〕，其余英文兜底）；既有 #338 Mostafa Dehghani / #1564 Cordelia Schmid 增补 #1101 · #1102 Foundation Models → **Rishi Bommasani / Drew A. Hudson / Ehsan Adeli**（3；论文时 CRFM / Stanford HAI / Stanford University〔PDF 首页〕；共 114 位作者，仅新建前 3 位、其余未逐一建档；通讯 Percy Liang 既有 #62/#524 增补；PDF 第 1 页通讯邮箱 `pliang@cs.stanford.edu`〔2021/2022，不用于联系〕；均只建档；语言=英文兜底）· #1103 Data Statements → **Batya Friedman**（1；论文时 The Information School, University of Washington〔PDF 首页〕；PDF 首页明文旧邮箱 `batya@uw.edu`〔2018，不用于联系〕；只建档；语言=英文）；既有 #1547 Emily M. Bender 增补 #1103）；X 已核验 **252**（+0）· 已发信 **411**（本轮 **+0**：守 §4.5，新收经典无 xianlun 中文版 ⇒ 只建档；今日 0/36）· 实质回信 **23 封 / 22 位作者**（23/411 ≈ **5.60%**）· 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）· 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **324** ⇒ 23+4+1+27+32+324 = **411** ✔；回复合计 **27 封 / 25 人 ≈6.57%**（27/411）。
 > **当前计数（2026-12-21 07:0x · r501 · 07:00 时窗）**：作者 **1740** 人（编号最大 **1740**，本轮 **+16**：#1098 Compressive Transformers → **Jack W. Rae / Anna Potapenko / Siddhant M. Jayakumar / Chloe Hillier / Timothy P. Lillicrap**（5；论文时 DeepMind, London / University College London〔PDF 首页〕；PDF 首页明文旧通讯邮箱 `jwrae@google.com` / `apotapenko@google.com`〔2019，不用于联系〕；均只建档；语言：Rae/Hillier/Lillicrap 英文，Potapenko 斯拉夫语系姓名+英国机构 ⇒ 英文兜底，Jayakumar 南亚姓名+英国机构 ⇒ 英文兜底）· #1099 BitFit → **Elad Ben-Zaken / Shauli Ravfogel / Yoav Goldberg**（3；论文时 Bar-Ilan University / Allen Institute for Artificial Intelligence〔PDF 首页〕；PDF 首页明文 `{benzakenelad, shauli.ravfogel, yoav.goldberg}@gmail.com`〔2021/2022，不用于联系〕；均只建档；语言=英文〔希伯来姓名族属 + 以色列机构；英文兜底〕）· #1100 ZeRO-Offload → **Jie Ren / Samyam Rajbhandari / Reza Yazdani Aminabadi / Olatunji Ruwase / Shuangyan Yang / Minjia Zhang / Dong Li / Yuxiong He**（8；论文时 University of California, Merced / Microsoft〔PDF 首页〕；PDF 首页明文 `{jren6, syang127, dli35}@ucmerced.edu` / `{samyamr, yazdani.reza, olruwase, minjiaz, yuxhe}@microsoft.com`〔2021，不用于联系〕；均只建档；语言：Jie Ren / Shuangyan Yang / Minjia Zhang / Dong Li / Yuxiong He 中文〔拼音姓名族属 + 美国机构〕，其余英文兜底））；X 已核验 **252**（+0）· 已发信 **411**（本轮 **+0**：守 §4.5，新收经典无 xianlun 中文版 ⇒ 只建档；今日 0/36）· 实质回信 **23 封 / 22 位作者**（23/411 ≈ **5.60%**）· 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）· 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **324** ⇒ 23+4+1+27+32+324 = **411** ✔；回复合计 **27 封 / 25 人 ≈6.57%**（27/411）。
 > **当前计数（2026-12-21 06:3x · r500 · 06:30 重试窗）**：作者 **1724** 人（编号最大 **1724**，本轮 **+6**：#1095 SOM → **Teuvo Kohonen**（论文时 Department of Technical Physics, Helsinki University of Technology, Espoo, Finland〔OpenAlex raw affiliation〕；1982 论文、未核现行主页/邮箱 ⇒ 只建档；语言=芬兰语称谓问候+英文正文〔判据=芬兰姓名族属 + 芬兰机构；北欧系口径；未发信〕）；#1096 Prototypical Networks → **Jake Snell**（论文时 University of Toronto；只建档；语言=英文）· **Kevin Swersky**（论文时 Twitter；只建档；语言=英文）· **Richard S. Zemel**（论文时 University of Toronto, Vector Institute；只建档；语言=英文）；#1097 Normalizing Flows → **Danilo Jimenez Rezende** · **Shakir Mohamed**（论文时 Google DeepMind, London〔PDF 首页〕；只建档；语言=英文〔兜底〕）；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+0**：守 §4.5，本轮新收经典无 xianlun 中文版 ⇒ 不发信；今日 **0/36**）· 实质回信 **23 封 / 22 位作者**（23/411 ≈ **5.60%**）· 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）· 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **324** ⇒ 23+4+1+27+32+324 = **411** ✔；回复合计 **27 封 / 25 人 ≈6.57%**（27/411；IMAP 只读 INBOX 117，无增）
 > **当前计数（2026-12-21 06:0x · r499 · 06:00 时窗）**：作者 **1718** 人（编号最大 **1718**，本轮 **+5**：#1092 Eigenfaces → **Matthew A. Turk**（论文时 MIT Media Lab；现 UC Santa Barbara，官方个人页 `https://www.cs.ucsb.edu/~mturk/` `200` 明文 `mturk@ucsb.edu` ⇒ **A 级**；主页外链 `x.com/Matthew_Turk`，X 页仅通用壳无 `og` ⇒ 待核）· **Alex Pentland**（论文时 MIT Media Lab；MIT 个人页 `https://web.media.mit.edu/~pentland/` `200` 明文 `sandy@media.mit.edu` ⇒ **A 级**；主页仅外链 `x.com/medialab`/`share`，非个人 ⇒ 未找到 X）；#1094 Network In Network → **Min Lin** · **Qiang Chen** · **Shuicheng Yan**（论文时 National University of Singapore〔PDF 首页〕；语言=中文〔判据=拼音姓名族属 + 新加坡 NUS；未发信〕；仅 2013 PDF 旧邮箱，不用于联系 ⇒ 只建档）；#1093 Reducing the Dimensionality of Data with Neural Networks → 既有 **#91/#859 Geoffrey E. Hinton** / **#311 Ruslan Salakhutdinov** 增补代表作（不新建档）；X 已核验 **252**（+0））· 已发信 **411**（本轮 **+0**：守 §4.5，本轮新收经典无 xianlun 中文版 ⇒ 不发信；今日 **0/36**）· 实质回信 **23 封 / 22 位作者**（23/411 ≈ **5.60%**）· 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）· 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **324** ⇒ 23+4+1+27+32+324 = **411** ✔；回复合计 **27 封 / 25 人 ≈6.57%**（27/411；IMAP 只读 INBOX 117，无增）
@@ -1193,7 +1194,7 @@
 |:--|:--|
 | 姓名 | Percy Liang |
 | 机构 | **Stanford University**（Computer Science 教授；Stanford NLP / CRFM；X bio 自述 `professor of computer science @Stanford @stanfordnlp, co-founder of @togethercompute, ...`） |
-| 代表论文 | Lost in the Middle（`2307.03172`，**末位作者**）· Marin 开源模型系列（X 自述，未收录为论文条目） |
+| 代表论文 | Lost in the Middle（`2307.03172`，**末位作者**）· Marin 开源模型系列（X 自述，未收录为论文条目）· On the Opportunities and Risks of Foundation Models（**#1102** 末位 / 通讯〔共同贡献 *〕；Stanford CRFM/HAI，arXiv:2108.07258v3，214 页） |
 | 邮箱 | **未找到**（本人主页 <https://cs.stanford.edu/~pliang/> 实测 `HTTP 200` / 4,395 B，页内**无可读邮箱**；`profiles.stanford.edu/percy-liang` 实测 `200` / 17,851 B，仅见**他人**信箱（页面维护者）⇒ 按令**不猜**） |
 | 主页 | <https://cs.stanford.edu/~pliang/>（实测 `HTTP 200` / 4,395 B，2026-11-12 21:0x） |
 | X 账号 | **@percyliang**（核验：`x_fetch.py` 实测 `200`，`og:description` 自述 `professor of computer science @Stanford @stanfordnlp, co-founder of @togethercompute`） |
@@ -5048,7 +5049,7 @@
 |:--|:--|
 | 姓名 | Mostafa Dehghani（`语言=英文(判据=姓名族属波斯/伊朗，不属中/日/韩；机构 Google DeepMind ⇒ 英文)`） |
 | 机构 | **Google DeepMind**（论文署名时为 Google Research / Brain；本轮**未独立核验当前人员页**） |
-| 代表论文 | **UL2: Unifying Language Learning Paradigms**（`2205.05131`，B 轨 #371，共同一作 / 第二作者） |
+| 代表论文 | **UL2: Unifying Language Learning Paradigms**（`2205.05131`，B 轨 #371，共同一作 / 第二作者）；ViViT: A Video Vision Transformer（**#1101** 二作〔共同一作 *〕；ICCV 2021 pp.6816–6826，arXiv:2103.15691v2，DOI `10.1109/ICCV48922.2021.00676`） |
 | 邮箱 | **dehghani@google.com**（来源：ar5iv 全文 `2205.05131` `200` / 633,921 B 首页明文，出现 **6** 次；⚠️ **单源、2022 年论文页地址**，未找到独立主页二次核实 ⇒ 发信前须再核） |
 | 主页 | **未找到**（`mostafadehghani.com` 实测 `200` 但为**同名商业站**（`/business/`、`/contact/`），非研究者本人 ⇒ 不采用、不引用其 `contact@` 地址） |
 | X 账号 | **未找到**（`x.com/m_dehghani` 经代理 `200` 但 `og:description` = `1 followers · 3 following` ⇒ 判为他人账号；不记、不猜） |
@@ -20777,7 +20778,7 @@
 |:--|:--|
 | 姓名 | Emily M. Bender（`语言=英文(判据=英文姓名族属 + 美国机构 University of Washington；未发信)`） |
 | 机构 | University of Washington（Linguistics；主页 `https://faculty.washington.edu/ebender/` `200` / 23,450 B，2026-12-20 核） |
-| 代表论文 | On the Dangers of Stochastic Parrots: Can Language Models Be Too Big?（**#1025**，FAccT '21 pp.610–623，一作） |
+| 代表论文 | On the Dangers of Stochastic Parrots: Can Language Models Be Too Big?（**#1025**，FAccT '21 pp.610–623，一作）· Data Statements for Natural Language Processing（**#1103** 一作；TACL 6:587–604，2018，DOI `10.1162/tacl_a_00041`） |
 | 邮箱 | 主页无个人明文邮箱（仅 Mastodon 等外链）⇒ 只建档 |
 | 主页 | <https://faculty.washington.edu/ebender/>（`200` / 23,450 B） |
 | X 账号 | 未找到 X（不猜） |
@@ -20999,7 +21000,7 @@
 |:--|:--|
 | 姓名 | Cordelia Schmid（`语言=德文称谓问候 + 英文正文(判据=德文姓名族属 + 德国/法国机构；未发信)`） |
 | 机构 | INRIA Rhône-Alpes, Saint Ismier（论文时；OpenAlex raw affiliation） |
-| 代表论文 | Product Quantization for Nearest Neighbor Search（**#1031**，IEEE TPAMI 33(1):117–128，三作） |
+| 代表论文 | Product Quantization for Nearest Neighbor Search（**#1031**，IEEE TPAMI 33(1):117–128，三作）· ViViT: A Video Vision Transformer（**#1101** 末位〔共同指导 †〕；ICCV 2021 pp.6816–6826，arXiv:2103.15691v2） |
 | 邮箱 | INRIA 页 `https://www.inria.fr/en/cordelia-schmid` 本轮 `200` / 4,724 B 未见明文邮箱（旧论文地址不用于联系）⇒ 只建档 |
 | 主页 | 本轮 `200` 为机构介绍页，未见个人明文邮箱（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -23396,3 +23397,107 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**ZeRO-Offload / CPU offload / 十亿级训练** → serves **pretrain / zhulong / harness / data**；未发信：无 A 级明文现行邮箱 + 无 xianlun 中文版。 |
+
+### 1741. Anurag Arnab（待跟踪（只建档）· ViViT: A Video Vision Transformer）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Anurag Arnab（`语言=英文(判据=南亚姓名族属 + 美国 Google Research 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
+| 代表论文 | ViViT: A Video Vision Transformer（**#1101** 一作〔共同一作 *〕；ICCV 2021 pp.6816–6826，arXiv:2103.15691v2，DOI `10.1109/ICCV48922.2021.00676`） |
+| 邮箱 | PDF 首页明文 `aarnab@google.com`（2021；未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**ViViT / 视频 Transformer / 时空 token 与分解注意力** → serves **vision / designflow / harness / zhulong**；未发信：无 A 级明文现行邮箱 + 无 xianlun 中文版。 |
+
+### 1742. Georg Heigold（待跟踪（只建档）· ViViT: A Video Vision Transformer）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Georg Heigold（`语言=德文称谓问候+英文正文(判据=德文姓名族属 + 美国 Google Research / 兼 DFKI 机构；未发信)`） |
+| 机构 | 论文时 Google Research〔PDF 首页〕；OpenAlex 另记 German Research Centre for AI (DFKI)；现况未核 |
+| 代表论文 | ViViT: A Video Vision Transformer（**#1101** 三作；ICCV 2021 pp.6816–6826，arXiv:2103.15691v2，DOI `10.1109/ICCV48922.2021.00676`） |
+| 邮箱 | PDF 首页明文 `heigold@google.com`（2021；未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**ViViT / 视频 Transformer / 语音与视觉序列建模** → serves **vision / designflow / harness / zhulong**；未发信：无 A 级明文现行邮箱 + 无 xianlun 中文版。 |
+
+### 1743. Chen Sun（待跟踪（只建档）· ViViT: A Video Vision Transformer）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chen Sun（`语言=中文(判据=拼音姓名族属 + 美国 Google Research / Brown University 机构；未发信)`） |
+| 机构 | 论文时 Google Research〔PDF 首页〕；OpenAlex 另记 Brown University；现况未核 |
+| 代表论文 | ViViT: A Video Vision Transformer（**#1101** 四作；ICCV 2021 pp.6816–6826，arXiv:2103.15691v2，DOI `10.1109/ICCV48922.2021.00676`） |
+| 邮箱 | PDF 首页明文 `chensun@google.com`（2021；未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**ViViT / 视频 Transformer / 视频理解与表征** → serves **vision / designflow / harness / zhulong**；未发信：无 A 级明文现行邮箱 + 无 xianlun 中文版。 |
+
+### 1744. Mario Lučić（待跟踪（只建档）· ViViT: A Video Vision Transformer）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mario Lučić（`语言=英文(判据=克罗地亚/塞尔维亚语系姓名族属 + 美国 Google Research 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
+| 代表论文 | ViViT: A Video Vision Transformer（**#1101** 五作〔共同指导 †〕；ICCV 2021 pp.6816–6826，arXiv:2103.15691v2，DOI `10.1109/ICCV48922.2021.00676`） |
+| 邮箱 | PDF 首页明文 `lucic@google.com`（2021；未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**ViViT / 视频 Transformer / 生成模型与视觉骨干** → serves **vision / designflow / harness / zhulong**；未发信：无 A 级明文现行邮箱 + 无 xianlun 中文版。 |
+
+### 1745. Rishi Bommasani（待跟踪（只建档）· On the Opportunities and Risks of Foundation Models）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Rishi Bommasani（`语言=英文(判据=印度姓名族属 + 美国 Stanford 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Center for Research on Foundation Models (CRFM), Stanford HAI / Stanford University〔PDF 首页；OpenAlex raw affiliation〕；现况未核 |
+| 代表论文 | On the Opportunities and Risks of Foundation Models（**#1102** 一作〔共同贡献 *〕；arXiv:2108.07258v3，2021-08-16 / v3 2022-07-12，DOI `10.48550/arXiv.2108.07258`；共 114 位作者） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜；PDF 首页仅通讯 Percy Liang `pliang@cs.stanford.edu`〔不用于联系〕） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**foundation models 报告 / CRFM 基础模型政策与技术** → serves **pretrain / harness / data / zhulong / designflow**；未发信：无 A 级明文现行邮箱 + 无 xianlun 中文版。 |
+
+### 1746. Drew A. Hudson（待跟踪（只建档）· On the Opportunities and Risks of Foundation Models）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Drew A. Hudson（`语言=英文(判据=英文姓名族属 + 美国 Stanford 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Center for Research on Foundation Models (CRFM), Stanford HAI / Stanford University〔PDF 首页〕；现况未核 |
+| 代表论文 | On the Opportunities and Risks of Foundation Models（**#1102** 二作；arXiv:2108.07258v3，2021-08-16 / v3 2022-07-12，DOI `10.48550/arXiv.2108.07258`；共 114 位作者） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜；PDF 首页仅通讯 Percy Liang `pliang@cs.stanford.edu`〔不用于联系〕） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**foundation models 报告 / CRFM 基础模型技术与评测** → serves **pretrain / harness / data / zhulong / designflow**；未发信：无 A 级明文现行邮箱 + 无 xianlun 中文版。 |
+
+### 1747. Ehsan Adeli（待跟踪（只建档）· On the Opportunities and Risks of Foundation Models）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ehsan Adeli（`语言=英文(判据=伊朗/波斯姓名族属 + 美国 Stanford 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Center for Research on Foundation Models (CRFM), Stanford HAI / Stanford University〔PDF 首页〕；现况未核 |
+| 代表论文 | On the Opportunities and Risks of Foundation Models（**#1102** 三作；arXiv:2108.07258v3，2021-08-16 / v3 2022-07-12，DOI `10.48550/arXiv.2108.07258`；共 114 位作者） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜；PDF 首页仅通讯 Percy Liang `pliang@cs.stanford.edu`〔不用于联系〕） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**foundation models 报告 / 医疗与多模态应用评测** → serves **pretrain / harness / data / vision / zhulong / designflow**；未发信：无 A 级明文现行邮箱 + 无 xianlun 中文版。 |
+
+### 1748. Batya Friedman（待跟踪（只建档）· Data Statements for Natural Language Processing: Toward Mitigating System Bias and Enabling Better Science）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Batya Friedman（`语言=英文(判据=希伯来姓名族属 + 美国 University of Washington 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 The Information School, University of Washington〔PDF 首页；OpenAlex raw affiliation〕；现况未核 |
+| 代表论文 | Data Statements for Natural Language Processing: Toward Mitigating System Bias and Enabling Better Science（**#1103** 二作；TACL 6:587–604，2018-12，DOI `10.1162/tacl_a_00041`） |
+| 邮箱 | PDF 首页明文 `batya@uw.edu`（2018；未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**data statements / 数据伦理与价值敏感设计 / 数据文档化** → serves **data / harness / designflow / zhulong**；未发信：无 A 级明文现行邮箱 + 无 xianlun 中文版。 |
