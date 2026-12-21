@@ -2,7 +2,7 @@
 
 WAITING: 0
 
-> ✅ **第1565轮 · 12-21 22:5x · 例行巡检（无新令）**：状态与 1564 一致——① A/B/C 全量闭环无遗留（4 产物全在盘，mtime 12-21 05:17 未变）；② data 0 后台 I/O（weightwatcher/modeldelta/ckptkit 全 NONE）；③ 吞吐红线 ✅ 绿——pretrain 22:50 心跳 iter≈**562700**/700000·lm loss 1.4589·0 nan/0 skip·ckpt 562000 ✅·next 564000≈12-22 04:3x（data 0 IO，上沿 step 属 pretrain 自身 save/L2 560k eval 争用，无三连>8.0s 可归因 data）；④ relay v2 **693857** ppid=1(5d4h1m) / data loop **3569874** ppid=1(deepseek,13h30m) 健康单实例；⑤ inbox Dec12 08:55 RUN_ID=366（posttrain，非 data）mtime 未变无 data 新令（`.last_run_id.12`=366）；⑥ disk 40/81/90·1-bit UD-IQ1_S 217G 完好 0 .incomplete；⑦ git fetch 后 behind=0/ahead=0 HEAD==origin/main 本线文件干净（M/?? 仅他线在途不碰）。设 WAITING:0。
+> ✅ **第1566轮 · 12-21 22:5x · 例行巡检（无新令）**：状态与 1565 一致——① A/B/C 全量闭环无遗留（4 产物全在盘，mtime 12-21 05:17 未变）；② data 0 后台 I/O（weightwatcher/modeldelta/ckptkit 全 NONE，S3 分词 0 进程仍暂停等 S2 完成 ~2027-01-03）；③ 吞吐红线 ✅ 绿——pretrain 22:50 心跳 iter≈**562700**/700000·lm loss 1.4589·0 nan/0 skip·ckpt 562000 ✅·next 564000≈12-22 04:3x（data 0 IO，master log 22:48 Step 8.5–11.8s 上沿属 pretrain 自身 save/L2 560k eval 争用，无三连>8.0s 可归因 data）；④ relay v2 **693857** ppid=1(5d4h4m) / data loop **3569874** Ss 健康单实例；⑤ inbox Dec12 08:55 RUN_ID=366（posttrain，非 data）mtime 未变无 data 新令（`.last_run_id.12`=366）；⑥ disk 40/81/90·1-bit UD-IQ1_S 217G 完好 0 .incomplete；⑦ git fetch 后 behind=0/ahead=0 HEAD==origin/main 本线文件干净（M/?? 仅他线在途不碰）。设 WAITING:0。
 
 > 📦 第1557~1560轮例行巡检原文已归档 `daily-memories-data/2026-12-21.md`（4 轮状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 iter 562240 无三连>8.0s 上沿属 pretrain 自身 save/L2 eval 争用非 data · relay v2 693857 / data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
 
