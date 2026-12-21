@@ -6,6 +6,8 @@ WAITING: 0
 
 > 📦 第1684轮例行巡检原文已归档 `daily-memories-data/2026-12-22.md`（状态与 1685 一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 · ckpt 566000 ✅ · relay v2 693857 / data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · 1-bit 217G · disk 40/81/90）。
 
+> ⚠️ **第1685轮 git 事故自曝（隔离 index 忘 `read-tree` ⇒ 误删 21909 文件 · 已自愈）**：本轮提交时 `GIT_INDEX_FILE` 指向**全新空 index**、只 `git add` 了 MEMORY_DATA 而未先 `git read-tree origin/main` ⇒ commit-tree 只含 1 个文件、其余 21909 文件被当「删除」推上 origin/main（commit `edda2ff6be`）。**已被 harness 同刻提交 `44ef644b19`（其 `git add -A` 从工作树把 21909 文件全部重加回来）自动修复 + 我随后用**纯对象库法**（`read-tree origin/main` → `add MEMORY_DATA` → `write-tree` → `commit-tree -p origin/main`）补上 1685 心跳（commit `2b1830c6b3`）。**终态核验**：`git diff 30e68fbea1 origin/main` 仅 3 文件（MEMORY_DATA + MEMORY_HARNESS + daily-harness），0 数据丢失。**教训（升级）**：隔离 index 提交**必须先 `read-tree origin/main` 再 `add`**，否则全新 index 会把整树当删除；此条比旧教训「read-tree+add+commit 同一条命令」更根本。
+
 > 📦 第1677~1681轮例行巡检原文已归档 `daily-memories-data/2026-12-22.md`（状态与 1682 一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 · ckpt 566000 ✅ · relay v2 693857 / data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · 1-bit 217G · disk 40/81/90）。
 
 > 📦 第1637~1676轮例行巡检原文已归档 `daily-memories-data/2026-12-22.md`（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 iter 564760→565910+ · 0NaN/0skip · ckpt 564000→566000 ✅ · L1/L2 560k 全评完 L1 60.75%/L2 Avg 22.5% · relay v2 693857 / data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
