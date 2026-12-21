@@ -75,7 +75,7 @@ class BaizeMLLM(nn.Module):
         has_image = (
             pixel_values is not None
             and image_token_id is not None
-            and image_token_id in input_ids
+            and (input_ids == image_token_id).any()
         )
         if has_image:
             image_features = self.encode_images(pixel_values)
@@ -102,7 +102,7 @@ class BaizeMLLM(nn.Module):
         has_image = (
             pixel_values is not None
             and image_token_id is not None
-            and image_token_id in input_ids
+            and (input_ids == image_token_id).any()
         )
         if has_image:
             image_features = self.encode_images(pixel_values)

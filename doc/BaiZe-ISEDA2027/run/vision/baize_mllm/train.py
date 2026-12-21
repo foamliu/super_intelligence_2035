@@ -23,7 +23,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from model import BaizeMLLM, LlavaMultiModalProjector
 
 LLM_PATH = "/nas_data/app.e0031982/models/baize2b/hf_iter_480000"
-VISION_ENCODER_PATH = "/nas_data/app.e0031982/models/baize2b_mllm/siglip_encoder"
+VISION_ENCODER_PATH = "/nas_data/app.e0031982/models/baize2b_mllm/siglip"
 OUTPUT_BASE = "/nas_data/app.e0031982/models/baize2b_mllm"
 
 NUM_IMAGE_TOKENS = 729  # SigLIP 384/14=27 -> 27x27
@@ -40,35 +40,53 @@ def add_image_token_to_tokenizer(tokenizer):
 def build_conversations_stage1_5(sample):
     """Parse Stage 1 & 1.5 webdataset samples.
 
-    Format: json with 'captions' (list), 'prompts' (list), 'images' (list of names)
-    Images stored as img0.jpg, img1.jpg, etc.
+    Format: json with 'captions' (list), 'prompts' (list)
+    Images stored as img0.jpg, img1.jpg, etc. in the sample dict (already decoded by wds).
+    Each sample has multiple (image, prompt, caption) pairs - pick one randomly.
     """
+    import random
     meta = sample['json']
     captions = meta.get('captions', [])
     prompts = meta.get('prompts', [])
 
-    images = []
-    for i in range(len(meta.get('images', []))):
-        img_key = f'img{i}.jpg'
-        if img_key in sample:
-            images.append(Image.open(io.BytesIO(sample[img_key])).convert('RGB'))
+    # Count available images
+    n_images = 0
+    while f'img{n_images}.jpg' in sample:
+        n_images += 1
 
-    if not images or not captions:
+    if n_images == 0 or not captions:
         return None
 
-    conversations = []
-    for i, caption in enumerate(captions):
-        prompt = prompts[i] if i < len(prompts) else "Describe this image."
-        conversations.append({'role': 'user', 'content': prompt})
-        conversations.append({'role': 'assistant', 'content': caption})
+    # Pick one random pair
+    idx = random.randint(0, min(n_images, len(captions)) - 1)
+    img_key = f'img{idx}.jpg'
+    img = sample[img_key]
+    if isinstance(img, (bytes, bytearray)):
+        img = Image.open(io.BytesIO(img)).convert('RGB')
+    elif isinstance(img, Image.Image):
+        img = img.convert('RGB')
+    else:
+        img = Image.open(io.BytesIO(img)).convert('RGB')
 
-    return {'images': images, 'conversations': conversations}
+    prompt = prompts[idx] if idx < len(prompts) else "Describe this image."
+    caption = captions[idx]
+    prompt = prompt.replace('<image>', '').strip()
+    if not prompt:
+        prompt = "Describe this image."
+
+    conversations = [
+        {'role': 'user', 'content': prompt},
+        {'role': 'assistant', 'content': caption},
+    ]
+
+    return {'images': [img], 'conversations': conversations}
 
 
 def build_conversations_stage2(sample):
     """Parse Stage 2 (LLaVA-NeXT-780k) webdataset samples.
 
     Format: json with 'texts' (list of {role, content}), 'media', 'name'
+    Images are decoded by wds, so sample[name] is already a PIL Image.
     """
     meta = sample['json']
 
@@ -83,20 +101,19 @@ def build_conversations_stage2(sample):
         conversations.append({'role': role, 'content': content})
 
     images = []
-    if meta.get('media') == 'image':
-        for name in meta.get('name', []):
-            if name in sample:
-                try:
-                    images.append(Image.open(io.BytesIO(sample[name])).convert('RGB'))
-                except Exception:
-                    pass
-    elif meta.get('media') == 'video':
-        for name in meta.get('name', []):
-            if name in sample:
-                try:
-                    images.append(Image.open(io.BytesIO(sample[name])).convert('RGB'))
-                except Exception:
-                    pass
+    for name in meta.get('name', []):
+        if name in sample:
+            try:
+                img = sample[name]
+                if isinstance(img, (bytes, bytearray)):
+                    img = Image.open(io.BytesIO(img)).convert('RGB')
+                elif isinstance(img, Image.Image):
+                    img = img.convert('RGB')
+                else:
+                    img = Image.open(io.BytesIO(img)).convert('RGB')
+                images.append(img)
+            except Exception:
+                pass
 
     if not images or not conversations:
         return None
@@ -391,7 +408,7 @@ def main():
 
     stage_configs = {
         "1": {
-            "data_dir": f"{OUTPUT_BASE}/data_stage1",
+            "data_dir": f"{OUTPUT_BASE}/data/stage1",
             "output_dir": f"{OUTPUT_BASE}/stage1",
             "lr": 1e-3,
             "freeze_llm": True,
@@ -401,7 +418,7 @@ def main():
             "use_lora": False,
         },
         "1.5": {
-            "data_dir": f"{OUTPUT_BASE}/data_stage1.5",
+            "data_dir": f"{OUTPUT_BASE}/data/stage1.5",
             "output_dir": f"{OUTPUT_BASE}/stage1.5",
             "lr": 2e-5,
             "freeze_llm": False,
@@ -411,7 +428,7 @@ def main():
             "use_lora": True,
         },
         "2": {
-            "data_dir": f"{OUTPUT_BASE}/data_stage2",
+            "data_dir": f"{OUTPUT_BASE}/data/stage2",
             "output_dir": f"{OUTPUT_BASE}/stage2",
             "lr": 2e-5,
             "freeze_llm": False,
