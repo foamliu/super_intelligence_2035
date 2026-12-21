@@ -86,7 +86,7 @@ ETA: (实测 2026-12-18 10:27 刷新(T59) · 主窗口 T2=09:52→now + 短窗 T
   执行动作：报告中把 wall>=1790 的题单列一列（标 timeout-budget），从能力结论中剥离（铁律2 infra≠能力）。下一轮是否改 2400s 由用户令决定。 -->
 ```
    PHASE:        Phase 10 · 五组并发评测：✅✅ 4/5 组 SWE-bench + TB 全收口出报告：(A) deepseek-v4-pro 1213（✅ 6 臂全收口+重 eval+报告，最终 61.4/63.6/62.8/62.4/60.4/80.4%，arm5 qiming 修复后 80.4%）· (B) qwen/kimi/glm/flash 4 组（✅ kimi/glm/flash 全完成出报告；🔴 qwen arm5 qiming resume 中 file492 剩8）· (C) ✅ TB 6×89 首轮(1214) · (D) ✅ TB 2.1 enableBash 重跑(1219) · (E) 🔴 RSI-Infra-Bench 硬阻塞 BLOCKED(H200≥130GiB)
-   当前动作:    12-21 10:03 例行巡检：✅ qwen arm5 qiming resume2(PID 187352，09:54:32 起) 存活，file 496/500，正跑 pending[1/10] django__django-11790。✅ arm0-4 收口(501/501/500/501/501)。✅ relay 4104252 唯一健康。✅ 0 runaway(本线无 >8000%CPU/>50GB RSS；高 RSS 全 pretrain 别线，avail 212G)。其余 5 组(1213/kimi/glm/flash/TB 6x89)已全收口+出报告。ERROR=0。
+   当前动作:    12-21 10:14 例行巡检：✅ qwen arm5 qiming resume2(PID 187352，09:54:32 起，etime 14min) 存活且**实证实跑未卡死**——django__django-11790 已到 turn 12（session.log 10:10:07 仍更新、transcript.json 400KB 增长、bun child 187388 逐轮调 bash+API，~16.5k tokens context），file 496/500 pending[1/10]。✅ arm0-4 收口(501/501/500/501/501)。✅ relay 4104252 唯一健康。✅ 0 runaway。其余 5 组(1213/kimi/glm/flash/TB 6x89)已全收口+出报告。git 与 origin/main 0/0 同步。ERROR=0。
    下一步:    ① 等 qwen arm5 resume2 收口(剩 10，django 5~10min/题，收口 ETA 12-21 11:30~12:30)→ scan --apply 清假 patch → eval → 报告(ETA 12-21 17:00~21:00)。② 推本轮心跳(只 add 本线 MEMORY+daily，worktree 隔离 push)。③ 巡检 relay+进度+git。④ RSI 等用户/运维裁定 H200 主机或换评测集。
    阻塞:        ① RSI-Infra-Bench 硬阻塞=无 H200 级(≥130GiB) GPU（本机/.12/.29 均 H100 80GB），需用户/运维给硬件或换评测集。② qwen arm5 resume2 串行推进（剩 10，django 5~10min/题，需 ~1.5h）。
  ERROR_COUNT:  0
