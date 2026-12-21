@@ -2,9 +2,9 @@
 
 WAITING: 0
 
-> ✅ **第1569轮 · 12-21 23:0x · 例行巡检（无新令）**：状态与 1568 一致——① A/B/C 全量闭环无遗留（4 产物全在盘 mtime 12-21 05:17 未变）；② data 0 后台 I/O（weightwatcher/modeldelta/ckptkit 精确排除自身 opencode argv 后 0 真实进程，S3 分词 0 进程仍暂停等 S2 完成 ~2027-01-03）；③ 吞吐红线 ✅ 绿——pretrain 23:00 心跳 iter≈**562760**/700000·lm loss 1.4751·grad norm 0.089·0 nan/0 skip·ckpt 562000 ✅·next 564000≈12-22 01:4x（data 0 IO，step 7.85–8.35s 无三连>8.0s 可归因 data）；④ relay v2 **693857** ppid=1(5d4h) / data loop **3569874** deepseek·ppid=1 健康单实例；⑤ inbox Dec12 RUN_ID=366（posttrain，非 data）mtime 12-12 08:55 未变无 data 新令（`.last_run_id.12`=366）；⑥ disk 40/81/90·1-bit UD-IQ1_S 217G 完好 0 .incomplete；⑦ git behind=0/ahead=0 HEAD==origin/main 本线文件干净（M/?? 仅他线在途不碰）。设 WAITING:0。
+> ✅ **第1570轮 · 12-21 23:1x · 例行巡检（无新令）**：状态与 1569 一致——① A/B/C 全量闭环无遗留（4 产物全在盘 mtime 12-21 05:17 未变）；② data 0 后台 I/O（weightwatcher/modeldelta/ckptkit 精确排除自身 opencode argv 后 0 真实进程，S3 分词 0 进程仍暂停等 S2 完成 ~2027-01-03）；③ 吞吐红线 ✅ 绿——pretrain 23:00 心跳 iter≈**562760**/700000·lm loss 1.4751·grad norm 0.089·0 nan/0 skip·ckpt 562000 ✅·next 564000≈12-22 01:4x（data 0 IO，step 7.85–8.35s 无三连>8.0s 可归因 data）；④ relay v2 **693857** ppid=1(5d4h20m) / data loop **3569874** deepseek·ppid=1 健康单实例；⑤ inbox Dec12 RUN_ID=366（posttrain，非 data）mtime 12-12 08:55 未变无 data 新令（`.last_run_id.12`=366）；⑥ disk 40/81/90·1-bit UD-IQ1_S 217G 完好 0 .incomplete；⑦ git behind=0/ahead=0 HEAD==origin/main 本线文件干净（M/?? 仅他线在途不碰）。设 WAITING:0。
 
-> 📦 第1557~1568轮例行巡检原文已归档 `daily-memories-data/2026-12-21.md`（12 轮状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 iter 562240→562760 无三连>8.0s 上沿属 pretrain 自身 save/L2 eval 争用非 data · relay v2 693857 / data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
+> 📦 第1557~1569轮例行巡检原文已归档 `daily-memories-data/2026-12-21.md`（13 轮状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 iter 562240→562760 无三连>8.0s 上沿属 pretrain 自身 save/L2 eval 争用非 data · relay v2 693857 / data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
 
 > 📦 第1527~1549轮例行巡检原文已归档 `daily-memories-data/2026-12-21.md`（23 轮状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 iter 561350→562240 无三连>8.0s 上沿属 pretrain 自身 save/L2 eval 争用非 data · relay v2 693857 / data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90；其中 1527 含 git 追回仓库根幽灵文件修复）。
 
