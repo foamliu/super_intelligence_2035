@@ -237,7 +237,7 @@ def is_predicted(out_dir: Path, iid: str) -> bool:
         return False
 
 
-def predict_one(inst: dict, out_dir: Path, timeout: int) -> dict:
+def predict_one(inst: dict, out_dir: Path, timeout: int, lang: str = "zh") -> dict:
     iid = inst["instance_id"]
     bc = inst["base_commit"]
     repo = inst["repo"]
@@ -269,6 +269,7 @@ def predict_one(inst: dict, out_dir: Path, timeout: int) -> dict:
         str(QIMING_REPO / "packages" / "cli" / "src" / "index.ts"),
         "-p", ps,
         "--cwd", str(workdir),
+        "--lang", lang,
         "--json",
     ]
 
@@ -348,6 +349,8 @@ def main():
     ap.add_argument("--shard-id", type=int, default=0, help="shard index (0-based)")
     ap.add_argument("--num-shards", type=int, default=1, help="total number of shards")
     ap.add_argument("--run-tag", default="", help="run tag for trace isolation (appends to QIMING_HOME_ROOT)")
+    ap.add_argument("--lang", default="zh", choices=["zh", "en"],
+                    help="qiming system prompt language (zh default, en opt-in; verbatim-equivalent translation)")
     args = ap.parse_args()
 
     global QIMING_HOME_ROOT
@@ -416,7 +419,7 @@ def main():
                 continue
 
         log(f"[{idx+1}/{len(pending)}] {iid} predicting...")
-        r = predict_one(inst, out_dir, args.timeout)
+        r = predict_one(inst, out_dir, args.timeout, lang=args.lang)
         results.append(r)
 
         patch_status = "PATCH" if r["model_patch_len"] > 0 else "EMPTY"
