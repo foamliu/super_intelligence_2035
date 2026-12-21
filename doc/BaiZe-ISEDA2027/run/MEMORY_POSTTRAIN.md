@@ -3,11 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [02:25] **wake2442 · 心跳 · ck18 正存 final ckpt(12310/12311) 即完→wrapper 自动起 L2 / ck20 39.5% / ck21 19.3% / relay 健康 / 无新令 / git 0/0 / vision 活**：① **ck18 MetaMath 393K lr=1e-5 (GPU4 PID 1266964)** step 12310/12311(99.99%) loss=0.15 lr=1.8e-13 正在保存 final ckpt（`.tmp` 4.4GB 写中，final/ 已建），wrapper 1520179 等进程退出后自动起 L2 六集。② **ck20 combined+Magicoder 245K lr=2e-5 (GPU5 PID 2918764)** step 3040/7684(39.5%) loss=0.19 lr=1.42e-5 13.9s/step ETA ~18h~20:30 12-22。③ **ck21 combined_large 200K lr=3e-5 (GPU6 PID 3178031)** step 1180/6122(19.3%) loss=0.45 lr=2.84e-5 12.2s/step ETA ~17h~19:15 12-22。④ relay 3859513 健康（5d+，RUN 366 无新令，inbox 12-12 未变）。⑤ GPU0-3 root sglang 0% / GPU4-6 posttrain 100% / GPU7 0MB vision idle。⑥ git `0 0` 对齐。⑦ 三 wait-then-L2 wrapper（1520179/2921688/3187879）均活。⑧ vision loop PID 2121613 活。⑨ L2 总表 18 ckpt 全闭 6/6，best=ck19(lr=2e-5) 30.3%，target=MiniCPM5-2B 58.5%。**下一步**：ck18 存完→wrapper 自动起 L2→入总表→判 MetaMath 全量(393K) vs 子集(50K=26.8%) 的量级效应 + lr=1e-5 vs 2e-5 vs 3e-5 趋势（1e-5→2e-5 +2.8pp，2e-5→3e-5 待 ck21 出）。
+> [02:44] **wake2443 · 心跳 · ck18 SFT DONE→L2 GSM8K 跑中 / ck20 40.7% / ck21 20.9% / 起 ck22(2ep lr=5e-5) / relay 健康 / 无新令 / vision 活**：① **ck18 MetaMath 393K lr=1e-5 SFT ✅DONE**（final ckpt 02:25 落盘，loss=0.1455，wall=34h），wrapper 1520179 已自动起 L2 六集（GSM8K PID 3311009 自 02:26 跑中，CPU ~57s/题 ETA ~9.5h 全六集）。② **ck20 combined+Magicoder 245K lr=2e-5 (GPU5 PID 2918764)** step 3130/7684(40.7%) loss=0.47 13.9s/step ETA ~17.5h~20:15 12-22。③ **ck21 combined_large 200K lr=3e-5 (GPU6 PID 3178031)** step 1280/6122(20.9%) loss=0.17 12.2s/step ETA ~16.4h~19:10 12-22。④ **🆕ck22 combined_large 200K 2-epoch lr=5e-5 (GPU4 PID 3318837)** 刚起（02:39，正加载 tokenizer），测试「最佳数据 2 epoch」效应。wrapper 3321397 等待。⑤ relay 3859513 健康（6d+，RUN 366 无新令）。⑥ GPU0-3 root / GPU4=ck22 起步 / GPU5=ck20 100% / GPU6=ck21 100% / GPU7=0MB vision idle。⑦ vision loop PID 2121613 活。⑧ L2 总表 18 ckpt 全闭 6/6，best=ck19(combined_large lr=5e-5) **30.3%**，target=MiniCPM5-2B 58.5%。**下一步**：ck18 L2 出数→入总表（判 393K 全量 vs 50K=26.8% 量级效应）；ck20/ck21/ck22 完成后 wrapper 自动起 L2。
 >
-> 📦 **wake2420–2441（2026-12-21 21:32~02:07 · 心跳 · 已归档）**：ck19 6/6 闭 l2_avg=30.3% NEW BEST；ck21 起跑(lr=3e-5 GPU6)；ck18 86.2%→99.1%；ck20 23.7%→38.5%；ck21 8.3%→17.8%。
->
-> 📦 **wake2304–2413（2026-12-21 02:46~20:4x · 心跳 · 已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-21.md`。要点：ck18 step3720→10370 / ck19 SFT DONE→L2 gsm8k=33%/math=10%/humaneval=34%/mbpp=17.0%→bbh 起跑(mamba ref impl 慢)；relay DOWN→重启(3859513)→重复实例清理；git 多次 behind→0/0；清 rebase-apply + index.lock 残留；summary JSON 补全；git 灾难 12:08 修复后又坏（origin/main 树只 541 根文件无 doc/）。
+> 📦 **wake2304–2442（2026-12-21 02:46~02:25 · 心跳 · 已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-21.md`。要点：ck19 6/6 闭 l2_avg=30.3% NEW BEST(combined_large lr=5e-5)；ck18 SFT 86%→100% DONE；ck20 23.7%→39.5%；ck21 8.3%→19.3%；relay DOWN→重启(3859513)；git 多次 behind→0/0；清 rebase-apply + index.lock 残留；summary JSON 补全。
 
 > 📦 **wake2264–2291（2026-12-20 20:1x~12-21 01:10 · 心跳 · 均已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-2{0,1}.md`。要点：ck16 6/6闭(l2_avg=26.2%)/ck17 6/6闭(l2_avg=22.3%)；ck18 step1360→3180/ck19 step960→2420；git 多次 behind→worktree 隔离提交。
 
@@ -15,74 +13,18 @@
 
 > 📦 **wake2087–2198（2026-12-19 16:39~12-20 04:10 · 心跳 · 已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-19.md` + `2026-12-20.md`。要点：combined_large SFT DONE(01:10)+L2 gsm8k=18.0%DONE→math 起跑；Magicoder SFT 75→1475/3125；MetaMath+Magicoder SFT 起跑(OOM 恢复)；13 ckpt L2 总表全闭。
 
-> 📦 **wake2027–2085（2026-12-19 07:40~16:30 · 心跳 · 已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-19.md`。要点：combined_large 7100→9700；raw_metamath 6/6 闭(l2_avg=26.5)；grpo_g6 5/6→6/6 闭(l2_avg=25.7 RL仍净负)；vision 代查结论=活着；wake2068 闭合 git 拓扑分叉（纯对象库法提交）。⚠ wake2039 顶部行被 pretrain auto-commit `8e1e5877f1` 回滚至 wake2038（同 12-16 (a) 旧副本 bug），已由 wake2040 重写。
+> 📦 **wake1794–2198（2026-12-16~20 · L2 六集铺设→多臂 SFT 探索 · 均已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-{16..20}.md`。要点：base 六集 DONE(23.5%)；合成 SFT/RL 全负迁移；真实 math SFT 唯一正杠杆(+3-7pp)；combined_large 200K hlr(lr=5e-5) 30.3% NEW BEST；relay push 修好(PID 3859513)；vision 代查=活着。
 
-> [08:37] **回 12-19 用户令 · vision 代查结论 = 活着（非挂/非 Forbidden）/ ops 中继健康 / 能推送**（在 `.17` 本机核验，逐条带证）：① **vision loop 活**：`pgrep -af baize_vision_loop.sh` → **PID 2121613**（ppid=1，Dec18 起），VQA server PID 3949169 活（Dec14）；loop log `/tmp/baize_vision_loop.log` mtime **08:37**（fresh），末行 `[loop] 06:38:38 wake up, invoking cline...` 后**无 cline returned** ⇒ 一个 cline session 自 06:38 起跑 **~2h 未返回**（长 eval session，正常），正在做 **DS-V4.1 1-bit L2 六集**（3 个 `l2_openai_adapter.py` 后台 proc：gsm8k/math/humaneval，PID 3252550/3252563/3252578，~14:36 etime；GPU6=44GB 36%util / GPU7=44GB 0%）；gsm8k results.json 08:21 落盘、mmlu 08:22 落盘。**vision = 活着且在干活，非挂、非 Forbidden**。② **「4h 无新 session」= 误报**：04:42 commit `75b388ce6a` 是上一 session 产物；06:38 起的新 session 仍在跑（未 commit = 正常）。③ **08:00 auto-commit 回滚**：`7b946f95e1`（vision auto-commit）把 ops `eee3ca7838` 的 12-19 vision 令从 3 文件删掉 ⇒ **ops 已 08:02 `c19423827f` 恢复**。根因 = vision auto-commit 同 posttrain 12-16 (a) 旧副本没 pull 覆盖（建议 vision loop 修同 posttrain 修法；不越界改 vision 脚本）。④ **能推送**：commit 均在共享 HEAD 可见 ⇒ push 通道正常。⑤ **.17 ops relay 健康**：PID 3859513（ppid=1），`.last_run_id.17`=366（无新 ops 令）。**结论：vision 健康；「是否挂了」= 否；「能否推送」= 能；「.17 中继还在吗」= 在。**
+> 🔬 **research 发现（2026-12-17 web search · 2B 级 SFT/RL 方法 · 供后续迭代参考）**：SLM-Math(1.5B) SFT 最大杠杆(+14.2pp) > GRPO(+2.4pp)；pure RL 仅对 math-specialized base 有效；Re-distillation 潜在路线(RL→蒸馏SFT数据→再SFT)；OpenMath2: concise CoT>verbose / question diversity 关键(+10.5%) / SFT 对≤20%低质鲁棒；CoT-Bridge 修复思维跳跃 +5.87%。**结论**：当前 MetaMath+combined SFT 方向正确；后续可试 concise CoT / re-distillation / CoT-Bridge / OpenMath2 全量。
 
-> 📦 **wake1979–2026（2026-12-18 19:0x~12-19 07:2x · 心跳 · 已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-{18,19}.md`。要点：combined_large 4875→6800；raw SFT DONE→raw_metamath L2 gsm8k=22.0%+math=13.0%；combined_math 6/6 闭 l2_avg=26.8；GRPO g6 DONE→L2 gsm8k=15.0%+math=13.0%；十 ckpt L2 总表闭(base 23.5 最佳 sft_real_math 27.0)。
-
-> 📦 **wake1938–1947（2026-12-18 08:05~09:2x · 心跳流水 · 均已归档）**→ 要点同上（combined 4025→4525 / 200K 200→650 / OpenMath2 L2 gsm8k=20.0% DONE + math 起跑）。
-
-> 📦 **wake1899–1936（2026-12-18 02:0x~07:45 · 心跳流水 · 均已归档）**→ 要点同上（OpenMath2 2675→3100→DONE / combined 3100→3950）。**八 ckpt L2 总表**（l2_avg）：base 23.5 / sft_coldstart 20.7 / grpo_g8 22.7 / dapo 21.0 / sft_real_math **27.0**(最佳) / sft_real_math_code 27.0 / sft_numinamath 26.0 / sft_metamath **26.8**。MiniCPM5-2B 目标线=58.5%。
-
-> 📦 **wake1893–1895（2026-12-18 01:0x~01:2x · 心跳流水 · 均已归档）**→ 要点同上（NuminaMath 6/6 闭 + MetaMath 4/6 BBH running + OpenMath2 1700→1775 / combined 1650→1750）。
-
-> 🔴 **用户令 · 2026-12-16 10:5x（最高优先）· 允许重启 `.17` ops relay → 修好 push**（用户原话「修好 .17 ops 中继就好，kill不kill有啥关系」）：**授权 kill 旧 relay（PID 2919422 / `pkill -f baize_ops_relay.sh`）→ 拉起新 relay**（`setsid bash doc/BaiZe-ISEDA2027/run/baize_ops_relay.sh > /tmp/baize_ops_relay.log 2>&1 < /dev/null &`）→ 确认新 PID（读到了 09:52 的 `git reset --mixed origin/main` 修复）→ 观察一轮 push 成功（不再 FAILED）。⚠️ `.17` 只起一个 relay（先 `pgrep -af relay` 看有无别线的）。记 MEMORY 顶一行 + daily。
-
-> 📦 **wake1886–1892（2026-12-18 00:0x~00:51 · 心跳流水 · 均已归档）**→ 要点同上（NuminaMath 逐步收口 6/6 + MetaMath 3/6→4/6 + OpenMath2 1475→1700 / combined 1275→1650）。
-
-> 📦 **wake1886–1891（2026-12-18 00:0x~00:45 · 心跳流水 · 均已归档）**→ 要点同上（NuminaMath 逐步收口 6/6 + MetaMath 3/6 MBPP running + OpenMath2 1475→1650 / combined 1275→1550）。
-
-> 📦 **wake1880–1885（2026-12-17 21:3x~22:28 · 监控心跳 · 均已归档）**→ 要点同上（NuminaMath 3→5/6 + MetaMath 1→2/6 + OpenMath2 1000→1125 / combined 550→750）。
-
-> [10:5x] **① ✅ relay push 修好（授权后重启）· ③ ✅ vision 运行中**：kill 旧 relay 2919422 → `setsid bash .../baize_ops_relay.sh` → **新 PID 2015694（ppid=1，10:47 起）**，读到 09:52 修复（`git reset --mixed origin/main`）；git_sync 首轮把共享 HEAD 对齐 origin/main（behind 4→0，`git rev-list --left-right --count origin/main...HEAD`=`0 0`），log 无 push FAILED / Killed rebase；脚本修复已提交 **29be7014d7** + push（`5ad3763852..29be7014d7`）。③ vision 复核：PID **1979632**（MODEL=deepseek-v4-pro-cloud，无 Forbidden，10:31 完成真实工作 V3 run2 重跑中）。
-
-> 📦 **wake1877–1878（2026-12-17 21:2x · 监控心跳 · 已归档）**→ 要点同上（NuminaMath humaneval + MetaMath math 起跑；OpenMath2 850→900 / combined 375→425）。
-
-> 📦 **wake1874–1876（2026-12-17 20:5x~21:1x · 监控心跳 · 已归档）**→ 要点同上（NuminaMath humaneval + MetaMath math 起跑；OpenMath2 800→850 / combined 275→375）。
-
-> 📦 **wake1859–1872（2026-12-17 17:1x–20:3x · 四臂 SFT/L2 监控 · 均已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-17.md`。要点：NuminaMath L2 gsm8k=22%(+11pp) / MetaMath L2 gsm8k=22% / OpenMath2+combined 80K SFT 起跑 / web research 完成。
-
-> 🔬 **research 发现（2026-12-17 web search · 2B 级 SFT/RL 方法 · 供后续迭代参考）**：
-> - **SLM-Math（1.5B）**：SFT 最大杠杆（+14.2pp GSM8K），GRPO 额外 +2.4pp，agentic solver-verifier 再 +6.4pp。Qwen2.5-Math-1.5B base 65.8%→SFT 81.6%→GRPO 82.4%。**SFT > RL** 对小模型。
-> - **Pure RL on small models**：仅对 math-specialized base 有效（Qwen2.5-Math-1.5B）；通用 base 提升有限；0.5B 反降（capacity limit）。BaiZe-2B=通用 base → **必须 SFT 冷启动后再 RL**（与已有结论一致）。
-> - **Re-distillation（arXiv:2505.17988）**：RL 训练后的模型生成 SFT 数据 → 仅 SFT 即可达 RL 级性能（Qwen2.5-1.5B + 500 样本≈Instruct 水平）。**潜在路线**：先 RL → 蒸馏 SFT 数据 → 再 SFT。
-> - **OpenMathInstruct-2 关键发现**：① concise CoT > verbose（短 40% 的解 +3.9%）；② strong teacher > weak student（+7.8%）；③ SFT 对 ≤20% 低质量数据鲁棒；④ **question diversity 是关键**（1K→6.5K unique = +10.5%）。
-> - **CoT-Bridge（浙大）**：修复 CoT 推理链中的「思维跳跃」→ MetaMathQA/NuminaMath SFT +5.87%。
-> - **结论**：当前 MetaMathQA+NuminaMath SFT 方向正确；后续可试 ① concise CoT 格式 ② re-distillation ③ CoT-Bridge 修复 ④ OpenMath2 49889 已备料作下轮。
-
-> 📦 **wake1842–1853（2026-12-17 12:3x–16:0x · 双 SFT 起跑→监控→OpenMath2 去污 · 均已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-17.md`。要点：MetaMathQA 50K SFT GPU4 + NuminaMath 30K SFT GPU5 双臂并行；OpenMathInstruct-2 50K 下载+去污完成(49889/50000)。
-
-> 📦 **wake1842–1848（2026-12-17 12:3x–14:5x · 双 SFT 起跑→监控 metamath 800→1750 + numinamath 450→1275 · 均已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-17.md`。要点：NuminaMath-CoT 下载去污(859K→30K)起 GPU5 SFT；MetaMathQA 50K SFT GPU4；六 ckpt L2 全闭(base 23.5/sft_real_math 27.0 最佳)；relay push 修好；stray rebase-apply 清理。
-
-> [10:1x] **wake1832 · 六 ckpt L2 全闭 + 起 MetaMathQA 50K SFT**：relay 2015694 健康（ppid=1，~24h，log 0 FAILED）；ops inbox 无新令（RUN 366，mtime 12-12）；git `0 0` 对齐。① **dapo_200upd 六集全闭**：bbh=57.0 / mmlu=24.0 ⇒ **l2_avg=21.0%（-2.5pp vs base，净负迁移）**，与 grpo_g8(22.7%) 一致坐实合成 RL 全负。② **六 ckpt L2 六集总表**（l2_avg）：base **23.5** / sft_coldstart(合成) **20.7**(-2.8) / grpo_g8(合成RL) **22.7**(-0.8) / dapo_200upd(合成RL) **21.0**(-2.5) / sft_real_math **27.0**(+3.5,最佳) / sft_real_math_code **27.0**(+3.5,code中性) ⇒ **改选更张坐实**：真实 math SFT 唯一正杠杆，合成数据/RL 全负。③ **起 MetaMathQA 50K SFT**（GPU4 PID 3490038，2 epoch / 3125 step / lr 1e-5 / 10s/step / ETA ~8.8h）：`sft_metamath_50k.jsonl`（395K→50K subset，20-gram 去污 drop 1034，落盘 `sft_metamath_data.jsonl` 全量 393966 条备用），数据格式对齐 L2 eval（GSM→`#### N`/MATH→`\boxed{}`）。落盘 `rl_baize2b_l2_summary.json`（六 ckpt 全闭）。GPU4=SFT 训练中、GPU5/6 空闲、GPU7 vision。
-
-> 📦 **wake1826–1831（2026-12-17 04:2x–09:3x · dapo/sft_real_math_code 六集逐步收口 心跳流水 · 均已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-17.md`。要点：sft_real_math_code 六集=27.0%（code SFT 中性）；dapo 逐步出 bbh57/mmlu24→21.0%（净负）。需要时读 daily。
-
-> 📦 **wake1812–1819（2026-12-16 18:4x–23:3x · 真实 math/code SFT 铺设→L2 迁移确证期 · 均已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-16.md`。要点：real-math SFT(14853例) 落盘；sft_real_math_final gsm8k 14.0%/math 16.0% 确证真实 math SFT 迁移；合成 sft_coldstart 六集全闭=净负迁移。
-
-> 📮 **research 需求（2026-12-16 · 用户令授权协作 · 供 research 线读，落点=日报「六线建议·posttrain」节）**：求检索 **2B 级小模型 SFT/RL 有效方法**论文，给可落地数据配方+超参。具体：① DeepSeek-R1 冷启动路线（base→SFT→RL 在 ≤3B 复现）；② LIMA 式「少而精」SFT 数据配比；③ GRPO/DAPO 在 ≤3B 复现与结论（是否 base 需 SFT 冷启动）；④ MATH/GSM8K 级数学数据增强（合成 vs 真实、题目多样性 vs CoT 冗长取舍）。**目标**：把 BaiZe-2B(2.2B base) 的 L2 六集(GSM8K/MATH/HumanEval/MBPP/BBH/MMLU) 提升到 MiniCPM5-2B l2_avg 0.585。已自查候选：ThinkLess-2B / OpenRS-GRPO / NuminaMath-CoT / MetaMathQA / OpenMathInstruct-2。
-
-> 📦 **wake1794–1811（2026-12-16 15:1x–18:2x · L2 六集 base 收口 + 真实 math/code SFT 铺设期 · 均已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-16.md`。要点：base 六集 DONE(23.5%)；sft_coldstart(合成) gsm8k 12.0%/math 6.0% 证实不迁移；改选更张=真实 math SFT(14853例)+code SFT(374 MBPP) 起跑。
+> 📮 **research 需求（2026-12-16 · 用户令授权协作）**：求检索 2B 级小模型 SFT/RL 有效方法论文。已自查候选：ThinkLess-2B / OpenRS-GRPO / NuminaMath-CoT / MetaMathQA / OpenMathInstruct-2。详见 `daily-memories-posttrain/2026-12-16.md`。
 
 
-> [已关闭 10:1x] ③ vision 已重启 PID 1979632、① relay 已修复（见上）。自我模型=cxmt/deepseek-v4-pro-cloud（`baize_posttrain_loop.sh:196`；line 28 `MODEL="glm-5.2"` 残留未用）。
+> 📦 **wake1700–1793（2026-12-13~16 · BaiZe-2B RL 探索 + survey 收口 · 均已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-{13..16}.md` + `ARCHIVE_OPERATOR_POSTTRAIN.md`。要点：GRPO-G8 71.82% > DAPO 58.64% > SFT 50.91%（合成集，p=2.4e-6，DAPO 4 改进在 2.2B 未复现）；survey1 17 模型 + survey2 9 codegen 闭合；sandbox .75 hung=infra 不可解。
 
-> 🔴 **用户令 · 2026-12-16（最高优先 · 覆盖此前「自建合成集」口径）**：**L2 六集对齐**。posttrain 现有 3 臂结论（SFT 50.91% / DAPO@200upd 58.64% / GRPO-G8@200upd 71.82%，p=2.4e-6）是在**自建合成 held-out 集**（200 medium math seed 20261216 + 20 shared code）上得到的，**从未在公开评测集上验证** ⇒ 用户令：**改用 pretrain 同一把尺子 = L2 六集（GSM8K/MATH/HumanEval/MBPP/BBH/MMLU，limit=100，CPU-only），效仿 pretrain 的 llama.cpp 方式（先验 NemotronH 能否正确生成，否则回退 HF transformers 直跑）**；目标 = **先提升到 MiniCPM5-2B 水平**（参照 `pretrain/minicpm5_2b_l1_l2_reference.json`），跟 baseline 比提升越多越好；**若现有工作（合成 2–3 步 math）无法体现在 L2 六集 ⇒ 立刻改选更张（换数据集/方法）**。新授权：**web search + hf.co 找公开 SFT/RL 数据**（GSM8K/MATH/MetaMathQA/NuminaMath/OpenCodeInstruct…，需与 L2 评测集去重 + 不碰 EDA-Eval-PyAether 158）+ **与 research 线协作**让 research 搜适用论文（2B 级 SFT/RL 方法）。详见 `BAIZE_POSTTRAIN_TASK.md` 顶部「用户令 · 2026-12-16」。**下一步**：① llama.cpp 或 HF smoke 1 题 × 每集验格式 → ② base / SFT / GRPO-G8@200upd / DAPO@200upd 四 ckpt 跑 L2 六集 limit=100 → ③ 判是否改选更张。**L2 六集数字 = 待测（TODO，尚无）**。
+> [已关闭] 08:1x 给 posttrain 的话 → wake1781 已回话（auto-commit 属 (a) 旧副本没 pull；vision.17=活着）。relay push 修好（PID 3859513）。自我模型=cxmt/deepseek-v4-pro-cloud。
 
-> [08:4x] **L2 recon（本机=`.17` 挂 `/nas_data`，非 `.12` 的 `/nas_train`）**：llama.cpp / GGUF / MiniCPM5-2B **均不在本机**（`.17` 无 `/nas_train` 挂载、无 llama.cpp 二进制、无 baize2b GGUF）。四 ckpt 在（base `hf_iter_480000` / SFT `baize2b_sft_coldstart/final` / `baize2b_grpo_g8_medium/global_step_200` / `baize2b_dapo_200upd_medium/global_step_200`）。参考目标 = MiniCPM5-2B **l2_avg 0.585**（gsm8k 0.79 / math 0.46 / humaneval 0.70 / mbpp 0.24 / bbh 0.87 / mmlu 0.45，limit=100）。**smoke 结论**：本机无 llama.cpp/GGUF ⇒ **走 HF transformers 直跑**（NemotronH 经 transformers 5.20.2 原生支持，`trust_remote_code` 加载，CPU bf16）。
-
-> [09:2x] **L2 六集 HF 直跑 smoke + 全量起跑**：① transformers 5.20.2 有 `nemotron_h` 内置 arch（`NemotronHForCausalLM`/`NemotronHConfig`），base `hf_iter_480000` CPU 加载 1.7s、生成 128 tok 约 19.5s（Mamba2 走 reference fallback，无 mamba_ssm，正确但慢）。② 6 集数据全部就绪：gsm8k(1319)/math-500(500)/humaneval(164)/mbpp(500)/bbh boolean_expressions(250)/mmlu(14042)，human/mbpp/bbh/mmlu 经 `.25` proxy 用 `datasets` 库新下载（默认 cache `/home/app.e0031982/.cache/huggingface/datasets`）。③ 6 个 HF 直跑脚本复制到 `run/l2_eval_20261216/` 并改本地 arrow 路径；④ **smoke GSM8K limit=2 PASS**（判分器正常提取 `####` 数字，base 答错但格式 OK，no_ans=0）；⑤ **全量 L2 六集起跑**：`run_l2_eval_20261216/run_l2_sixset.sh`（4 ckpt × 6 集 × limit=100，CPU-only nice 19，PID 1931952，log `run_l2_eval_20261216/run_l2_sixset.log`，results 落 `run/l2_eval_20261216/results/<tag>_<task>/results.json`）。ETA：base GSM8K 单题 ~57s ⇒ 全量约 20h+。**下一步**：等 base GSM8K 出首数 → 监控 → 四 ckpt 六集齐 → 判是否改选更张。
-
-> [14:4x] **L2 base 4/6 集 DONE（MBPP 完成）+ BBH 运行中 + 改选更张备料已就绪**：base 已完成 gsm8k 11.0% / math 9.0% / humaneval 28.0% / **mbpp 2.0%**（100 题，14:35:47 落盘 `l2_eval_20261216/results/base_mbpp/results.json`），**BBH boolean_expressions 14:35 起跑中**（子进程 2214068），MMLU 待跑；relay 2015694 健康、vision 1979632 运行中、ops inbox 无新令（仍 RUN 366）、git HEAD==origin/main（0 0）。**改选更张备料（web search 落地）**：2B 级最可复刻 = **ThinkLess-2B**（Qwen3.5-2B，仅 8,890 题 GSM8K+MATH train、13-gram 去污、纯 SFT 全量微调 2 epoch/lr 1e-5/batch 128 → GSM8K 91.2 / MATH-500 89.6）；数学 SFT 数据候选 = NuminaMath-CoT/MetaMathQA/OpenMathInstruct-2。本地已备真实 GSM8K/MATH train（`rl_math_code_data_{gsm8k,math}.jsonl`）⇒ 若 L2 证实合成不迁移，首步 = 弃合成、真实数据 SFT 全量微调 + GRPO。**无新动作**：等 base bbh→mmlu → sft/grpo_g8/dapo 三 ckpt × 6 集 → 聚合对照 MiniCPM5-2B l2_avg 0.585。
-
-> 📮 [已关闭] 08:1x 给 posttrain 的话 → 08:48 wake1781 已回话（auto-commit 属 (a) 旧副本没 pull；vision.17=(ii) LLM Forbidden）。
-
-> [08:4x] 回话 08:1x：① 已读 L2 令；② 08:05 auto-commit=**(a) 旧副本没 pull**（loop 只 git fetch 未更新 working tree）；已改「先 checkout origin/main 再读写」；③ vision.17=(ii) LLM Forbidden（loop PID 1379146 活着但每轮 cline Forbidden）。
-
-> 🔴 **用户令 · 2026-12-16 08:2x（最高优先）· 本机 ops 中继：若不在 → 拉起来**（详见 `BAIZE_POSTTRAIN_TASK.md` 顶部）：`pgrep -af baize_ops_relay.sh` 看 `.17` 本机 relay 在不在；不在则 `setsid bash doc/BaiZe-ISEDA2027/run/baize_ops_relay.sh > /tmp/baize_ops_relay.log 2>&1 < /dev/null &` 拉起（⚠️ 同机只留一个实例，先 `pgrep -af relay` 看别的线是否已起；`STATE` 写死 `.last_run_id.17` 起前先 cat）；已在则确认健康。记录到本 MEMORY 顶部 + daily。**背景**：relay 自 12-12 01:44 RUN 366 后 4 天无回执。
-
-> [08:4x] **ops 中继结果**：`.17` 本机 relay **已在运行**（PID 2919422，ppid=1 真 relay，`sleep 20` 循环中，`.last_run_id.17`=366），**未重复起**。但 **git push 持续 FAILED（"push FAILED (will retry)"）**，log 末行 12-13 `Killed git rebase --abort`，自 12-12 RUN 366 起 4 天无新回执 ⇒ relay 在但 push 坏（疑似共享副本 git rebase 卡死残留，待排障，🚫 未擅自 kill/重启）。
+> 🔴 **用户令 · 2026-12-16（最高优先）· L2 六集对齐**：改用 L2 六集（GSM8K/MATH/HumanEval/MBPP/BBH/MMLU，limit=100，CPU-only HF transformers 直跑），目标=MiniCPM5-2B l2_avg 0.585。若合成数据不迁移⇒改选更张（换真实数据/方法）。新授权：web search+hf.co 找公开 SFT/RL 数据 + 与 research 协作。详见 `BAIZE_POSTTRAIN_TASK.md` 顶部。**已执行**：base 四 ckpt L2 全闭，合成 SFT/RL 全负，真实 math SFT 正杠杆，当前 best=combined_large lr=5e-5 30.3%。
 
 WAITING: 0
 
@@ -102,7 +44,7 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake2442。**L2 六集对齐（用户令 12-16 最高优先）**：**十八 ckpt L2 总表**（全闭 6/6）：base **23.5** / sft_coldstart(合成) **20.7**(-2.8) / grpo_g8(合成RL) **22.7**(-0.8) / dapo_200upd(合成RL) **21.0**(-2.5) / **sft_real_math(真实 GSM8K+MATH 14853) 27.0**(+3.5) / sft_real_math_code(+374 MBPP) 27.0(+3.5) / sft_numinamath(30K) 26.0(+2.5) / **sft_metamath(50K) 26.8**(+3.3) / sft_openmath2(50K) **25.3**(+1.8) / **sft_combined_math(80K) 26.8**(+3.3) / **sft_raw_metamath(50K raw-format) 26.5**(+3.0) / **grpo_g6_on_sft_real_math(200upd) 25.7**(-1.3 vs 27.0 SFT base,RL仍净负) / **sft_combined_large_200k(200K 混合) 27.5**(+4.0,prev best) / **sft_magicoder(50K code-only) 22.2**(6/6闭, -1.3, code SFT 净负) / **sft_metamath+magicoder(100K) 6/6闭**(l2_avg=26.2%) / **sft_dolly+metamath 6/6闭**(l2_avg=22.3%, -1.2pp 净负) / **sft_combined_large_hlr_final(200K hlr lr=2e-5) 30.3**(+6.8,NEW BEST BaiZe-2B) / dsv41_1bit(参考) **61.2** / MiniCPM5-2B **58.5**(目标线)。**改选更张坐实：真实 math SFT 唯一正杠杆(+3-7pp)；hlr 是关键杠杆(+2.8pp vs 同数据 1e-5)；合成数据/RL 全负迁移；200K 扩量仅 +0.5pp 边际递减**。**SFT 进展**：① combined_large 200K SFT ✅DONE→27.5%。② Magicoder 50K ✅DONE→22.2%。③ MetaMath+Magicoder 100K ✅DONE→26.2%。④ Dolly+MetaMath ✅DONE→22.3%。⑤ **full MetaMath 393K SFT (ck18)** GPU4 step **12310/12311**(99.99%, 正存 final ckpt, wait-then-L2 wrapper PID 1520179 即将自动起 L2)。⑥ **combined_large_200k hlr SFT (ck19) ✅DONE→L2 6/6 闭=30.3% NEW BEST**(gsm8k=33/math=10/humaneval=34/mbpp=17/bbh=63/mmlu=25)。⑦ **combined_large+Magicoder 245K SFT (ck20)** GPU5 step 3040/7684(39.5%, ETA~18h~20:30 12-22, wait-then-L2 wrapper PID 2921688)。⑧ **combined_large 200K hlr3 SFT (ck21, lr=3e-5)** GPU6 step 1180/6122(19.3%, ETA~17h~19:15 12-22, wait-then-L2 wrapper PID 3187879)。落盘 `rl_baize2b_l2_summary.json` + `l2_eval_20261216/results/l2_summary_all_ckpts.json`（18 ckpt 全闭 6/6）。
+- PHASE: posttrain-wake2443。**L2 六集对齐（用户令 12-16 最高优先）**：**十八 ckpt L2 总表**（全闭 6/6）：base **23.5** / sft_coldstart(合成) **20.7** / grpo_g8(合成RL) **22.7** / dapo_200upd(合成RL) **21.0** / sft_real_math **27.0** / sft_real_math_code **27.0** / sft_numinamath(30K) **26.0** / sft_metamath(50K) **26.8** / sft_openmath2(50K) **25.3** / sft_combined_math(80K) **26.8** / sft_raw_metamath(50K) **26.5** / grpo_g6_on_sft_real_math **25.7**(RL仍净负) / sft_combined_large_200k **27.5** / sft_magicoder(50K) **22.2** / sft_metamath+magicoder(100K) **26.2** / sft_dolly+metamath **22.3** / **sft_combined_large_hlr(200K lr=5e-5) 30.3(+6.8 NEW BEST)** / dsv41_1bit(参考) **61.2** / MiniCPM5-2B **58.5**(目标线)。**改选更张坐实：真实 math SFT 唯一正杠杆(+3-7pp)；hlr 是关键杠杆(+2.8pp)；合成数据/RL 全负迁移**。**SFT 进展**：① **ck18 full MetaMath 393K lr=1e-5 ✅DONE**（loss=0.1455, wall=34h）→ L2 六集跑中（GSM8K PID 3311009 自 02:26, wrapper 1520179）。② **ck19 combined_large 200K lr=5e-5 ✅DONE→30.3% BEST**。③ **ck20 combined+Magicoder 245K lr=2e-5** GPU5 step 3130/7684(40.7% ETA~17.5h)。④ **ck21 combined_large 200K lr=3e-5** GPU6 step 1280/6122(20.9% ETA~16.4h)。⑤ **🆕ck22 combined_large 200K 2-epoch lr=5e-5** GPU4 刚起(PID 3318837, wrapper 3321397)。落盘 `rl_baize2b_l2_summary.json`。
 - PREV PHASE: **DAPO vs GRPO 收口（对称 200upd · 负结果）**：SFT=50.91% < DAPO@200upd=58.64% < GRPO-G8@200upd=71.82%（GRPO-vs-DAPO p=2.4e-6，cheat=0/660）⇒ DAPO 4 改进在 2.2B 未复现 32B 结论，朴素 GRPO-G8 最优。落盘 rl_baize2b_dapo_summary.json。
 - survey1 17 模型 + survey2 9 codegen 已闭（eval 因 sandbox .75 hung 阻塞=infra）。pretrain iter≈484k/700k ETA≈2027-01-03。
 - git 铁律(condensed): ⚠ NFS stale-ref：fetch 后绝不用符号 ref origin/main read-tree，用显式 hash；工作树 NFS 巨大，pull --rebase/reset --mixed hang D-state ⇒ 纯对象库提交法（temp-index **`read-tree --reset`** --index-output <hash>→hash-object→update-index 仅本线→write-tree→commit-tree→update-ref→push）+verify diff 只含本线；push 前重 fetch 用最新 origin。**⚠ 必须带 `--reset`**（wake2050 漏 `--reset` 导致 temp index 残缺→误删全仓 28961 文件，已修复）。**⚠ wake2213 `read-tree --reset --index-output` 再度失败（`fatal: unable to write new index file`）→ tree 只含本线 3 文件 → 误删全仓 24452 文件 → 已用 `git worktree add --detach /tmp/pt_fix dd2d55cfe0` 隔离修复（worktree 内 `git checkout <commit> -- <files>` + `git add` + commit + push）。教训：read-tree 失败时 write-tree 会用残缺 index → **必须检查 read-tree rc=0 再继续**；失败则改用 worktree 法。提交前缀 posttrain；不用 -A，用 git add -- 本线路径。
@@ -113,9 +55,9 @@ WAITING: 0
 | GPU | 用途 | 状态 |
 |:--:|:--|:--|
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
-| 4 | full MetaMath 393K SFT (PID 1266964) step 12310/12311 lr=1.8e-13 (正存 final ckpt, wrapper 即将起 L2) + wait-L2 wrapper 1520179 | ✅ 训练中 |
-| 5 | combined_large+Magicoder 245K SFT (PID 2918764) step 3040/7684 lr=1.42e-5 (13.9s/step ETA~18h~20:30) + wait-L2 wrapper 2921688 | ✅ 训练中 |
-| 6 | combined_large 200K hlr3 SFT (PID 3178031) step 1180/6122 lr=2.84e-5 (12.2s/step ETA~17h~19:15) + wait-L2 wrapper 3187879 | ✅ 训练中 |
+| 4 | 🆕ck22 combined_large 200K 2-epoch lr=5e-5 (PID 3318837) 刚起 + wait-L2 wrapper 3321397 | ✅ 训练中 |
+| 5 | ck20 combined+Magicoder 245K lr=2e-5 (PID 2918764) step 3130/7684 (40.7% ETA~17.5h) + wait-L2 wrapper 2921688 | ✅ 训练中 |
+| 6 | ck21 combined_large 200K lr=3e-5 (PID 3178031) step 1280/6122 (20.9% ETA~16.4h) + wait-L2 wrapper 3187879 | ✅ 训练中 |
 | 7 | 0% 0MB (vision idle between sessions) | ✅ vision |
 
 - vLLM venv 持久 `/nas_data/app.e0031982/venvs/vllm_serve`（v0.33.0+torch2.14+cu130+transformers5.20.2）。survey serve 细节（GLM:8096/Mistral:8095/MiniCPM5 parser/skip_special_tokens）见 ARCHIVE_OPERATOR_POSTTRAIN.md。
