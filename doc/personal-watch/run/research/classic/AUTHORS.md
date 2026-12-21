@@ -6,6 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-22 00:0x · r516 · 00:00 时窗）**：作者 **1936** 人（编号最大 **1936**，本轮 **+5**：`#1143 Curriculum Learning` → **Jérôme Louradour**（1；论文时 Université de Montréal / A2iA SA；只建档；既有 #110 Yoshua Bengio / #1233 Jason Weston / #1665 Ronan Collobert 增补代表作）；`#1144 Learning both Weights and Connections for Efficient Neural Networks` → **Jeff Pool / John Tran**（2；论文时 NVIDIA；均只建档；既有 #134 & #441 Song Han / #810 William J. Dally 增补代表作）；`#1145 Sequence-Level Knowledge Distillation` → **Yoon Kim / Alexander M. Rush**（2；论文时 Harvard SEAS；均只建档）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
+
 > **当前计数（2026-12-21 22:0x · r515 · 22:00 时窗）**：作者 **1931** 人（编号最大 **1931**，本轮 **+15**：`#1140 FixMatch` → **Kihyuk Sohn / David Berthelot / Chun-Liang Li / Zizhao Zhang / Ekin D. Cubuk / Alexey Kurakin**（6；论文时 Google Research〔PDF 首页〕；均只建档；既有 #88 Colin Raffel / #581 Han Zhang / #1754 Nicholas Carlini 增补代表作）；`#1141 mT5` → **Linting Xue / Noah Constant / Mihir Sanjay Kale / Aditya Siddhant / Aditya Barua**（5；论文时 Google Research〔PDF 首页〕；均只建档；既有 #88 Colin Raffel / #1668 Rami Al-Rfou / #1758 Adam Roberts 增补代表作）；`#1142 PointNet++` → **Charles R. Qi / Li Yi / Hao Su / Leonidas J. Guibas**（4；论文时 Stanford University〔PDF 首页〕；均只建档）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 
 > **当前计数（2026-12-21 21:0x · r514 · 21:00 时窗）**：作者 **1916** 人（编号最大 **1916**，本轮 **+29**：`#1137 GraphCodeBERT` → **Shuo Ren / Shuai Lu / Zhangyin Feng / Duyu Tang / Shujie Liu / Nan Duan / Alexey Svyatkovskiy / Shengyu Fu / Michele Tufano / Shao Kun Deng / Colin Clement / Dawn Drain / Neel Sundaresan / Jian Yin / Daxin Jiang / Ming Zhou**（16；论文时 Sun Yat-sen University / Beihang / PKU / HIT / Microsoft Research Asia / Microsoft DevDiv / Microsoft STCA〔PDF 首页〕；均只建档；既有 #240 Daya Guo / #163 Long Zhou 增补代表作）；`#1138 UniLM` → **Nan Yang / Xiaodong Liu / Yu Wang / Jianfeng Gao / Hsiao-Wuen Hon**（5；论文时 Microsoft Research〔PDF 首页〕；均只建档；既有 #485 Li Dong / #354 Wenhui Wang / #139 Furu Wei 增补代表作）；`#1139 Model soups` → **Gabriel Ilharco / Samir Yitzhak Gadre / Rebecca Roelofs / Raphael Gontijo-Lopes / Ari S. Morcos / Hongseok Namkoong / Yair Carmon / Ludwig Schmidt**（8；论文时 University of Washington / Columbia / Google Research Brain / Meta AI / Tel Aviv University〔PDF 首页〕；均只建档；既有 #208 Mitchell Wortsman / #205 Ali Farhadi / #595 Simon Kornblith 增补代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
@@ -1880,7 +1882,7 @@
 |:--|:--|
 | 姓名 | Yoshua Bengio |
 | 机构 | Université de Montréal · Mila（科学总监）· LawZero（据本人 X bio） |
-| 代表论文 | Deep Learning（Nature 2015，B 轨 #110，二作）· A Neural Probabilistic Language Model（**#882**，JMLR 2003，一作）· Understanding the Difficulty of Training Deep Feedforward Neural Networks（**#985**，AISTATS 2010，二作；Xavier 归一化初始化）· Algorithms for Hyper-Parameter Optimization（**#1054**，NIPS 2011，三作；TPE/GP）· 注意力 / 神经概率语言模型系列 |
+| 代表论文 | Deep Learning（Nature 2015，B 轨 #110，二作）· A Neural Probabilistic Language Model（**#882**，JMLR 2003，一作）· Understanding the Difficulty of Training Deep Feedforward Neural Networks（**#985**，AISTATS 2010，二作；Xavier 归一化初始化）· Algorithms for Hyper-Parameter Optimization（**#1054**，NIPS 2011，三作；TPE/GP）· Curriculum Learning（**#1143**，ICML 2009 pp.41–48，一作）· 注意力 / 神经概率语言模型系列 |
 | 邮箱 | **未找到**（`iro.umontreal.ca/~bengioy/` 返回 **反爬挑战页**（Anubis，`HTTP 200` 但正文是 challenge）；`mila.quebec/en/directory/yoshua-bengio` `200` / 209,040 B 只有**媒体联系人** `medias@mila.quebec`，**非本人邮箱**）⇒ **不猜、不发信** |
 | 主页 | <https://yoshuabengio.org/>（`200` / 48,108 B）· Mila 目录页（`200`） |
 | X 账号 | **@Yoshua_Bengio**（核验：Mila 目录页 `href="https://x.com/yoshua_bengio?lang=en"` + `x.com/Yoshua_Bengio` 页面 `og:title` = `Yoshua Bengio (@Yoshua_Bengio) on X`、bio 自述 `Turing Award recipient ... @UMontreal, @LawZero_ & @Mila_Quebec`） |
@@ -2461,7 +2463,7 @@
 |:--|:--|
 | 姓名 | Song Han（韩松；华人姓名族属 ⇒ **中文全文**） |
 | 机构 | **Massachusetts Institute of Technology**（EECS 副教授；Han Lab / MIT-IBM Watson AI Lab） |
-| 代表论文 | AWQ（arXiv `2306.00978`，末位 / 通讯，MLSys 2024 Best Paper，B 轨 #137）· Deep Compression / Efficient Inference 系列 · Deep Leakage from Gradients（**#1117**，末位 / 通讯，arXiv `1906.08935v2`，NeurIPS 2019；论文时 MIT） |
+| 代表论文 | AWQ（arXiv `2306.00978`，末位 / 通讯，MLSys 2024 Best Paper，B 轨 #137）· Deep Compression / Efficient Inference 系列 · Deep Leakage from Gradients（**#1117**，末位 / 通讯，arXiv `1906.08935v2`，NeurIPS 2019；论文时 MIT）· Learning both Weights and Connections for Efficient Neural Networks（**#1144**，NeurIPS 2015 pp.1135–1143，一作） |
 | 邮箱 | **hanlab@mit.edu**（来源：本人主页 `songhan.mit.edu` → `hanlab.mit.edu/songhan`（`200` / 230,568 B）页脚 `Contact: hanlab@mit.edu`）⚠️ **实验室公共邮箱，非个人地址**；个人地址未公开 ⇒ 按「不猜地址」纪律不用猜测地址，正文首段已写「若您不便，烦请转交」 |
 | 主页 | <https://hanlab.mit.edu/songhan>（`200` / 230,568 B） |
 | X 账号 | **@songhan_mit**（`x.com/songhan_mit` `200` / 210,216 B，`og:title` = `Song Han (@songhan_mit) on X`，11,380 followers；主页 `href` 同时给出 `twitter.com/SongHan_MIT` 与 `x.com/songhan_mit` ⇒ 双源一致） |
@@ -11220,7 +11222,7 @@
 |:--|:--|
 | 姓名 | William J. Dally |
 | 机构 | **Stanford University**（论文时；现亦 NVIDIA，未逐字核） |
-| 代表论文 | Route Packets, Not Wires: On-Chip Interconnection Networks（DAC 2001，**#785**，一作） |
+| 代表论文 | Route Packets, Not Wires: On-Chip Interconnection Networks（DAC 2001，**#785**，一作）· Learning both Weights and Connections for Efficient Neural Networks（**#1144**，NeurIPS 2015 pp.1135–1143，末位） |
 | 邮箱 | 未核（Stanford profile `https://profiles.stanford.edu/william-dally` `200` 但页面无明文邮箱；`web.stanford.edu/~dally/` `403` ⇒ 不猜） |
 | 主页 | https://profiles.stanford.edu/william-dally |
 | X 账号 | 未找到 X（不猜） |
@@ -16719,7 +16721,7 @@
 |:--|:--|
 | 姓名 | Jason Weston（`语言=英文(判据=英语姓名族属 + 美国机构 Facebook AI Research〔论文时〕；未发信)`） |
 | 机构 | 论文时 **Facebook AI Research, New York**（PDF 首页） |
-| 代表论文 | Memory Networks（**#941**，ICLR 2015，一作）· End-To-End Memory Networks（**#1114**，NeurIPS 2015 vol.28 pp.2440–2448，三作） |
+| 代表论文 | Memory Networks（**#941**，ICLR 2015，一作）· End-To-End Memory Networks（**#1114**，NeurIPS 2015 vol.28 pp.2440–2448，三作）· Curriculum Learning（**#1143**，ICML 2009 pp.41–48，四作） |
 | 邮箱 | 无 A 级明文现行邮箱（PDF 首页仅 2014 年 `jase@fb.com` 旧地址，未核现行）⇒ 不猜、不发信 |
 | 主页 | 未找到（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -22398,7 +22400,7 @@
 |:--|:--|
 | 姓名 | Ronan Collobert（`语言=法文(判据=姓名族属；未发信)`） |
 | 机构 | 论文时 **NEC Labs America, Princeton, NJ, USA**〔OpenAlex〕 |
-| 代表论文 | A Unified Architecture for Natural Language Processing: Deep Neural Networks with Multitask Learning（**#1073** 一作；ICML 2008 pp.160–167，DOI `10.1145/1390156.1390177`） |
+| 代表论文 | A Unified Architecture for Natural Language Processing: Deep Neural Networks with Multitask Learning（**#1073** 一作；ICML 2008 pp.160–167，DOI `10.1145/1390156.1390177`）· Curriculum Learning（**#1143**，ICML 2009 pp.41–48，三作） |
 | 邮箱 | 无 A 级明文现行页 ⇒ 只建档 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -25907,3 +25909,68 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**计算几何 / 3D 点集表示学习** → serves **vision / designflow / data / harness / zhulong / pretrain / posttrain**；未发信：无 A 级明文邮箱 + 无 xianlun 中文版。 |
+
+### 1932. Jérôme Louradour（待跟踪（只建档）· Curriculum Learning #1143 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jérôme Louradour（`语言=法文(判据=法语姓名族属 + 加拿大 Université de Montréal / 法国 A2iA 机构；未发信)`） |
+| 机构 | 论文时 Université de Montréal / A2iA SA（Paris, France）〔PDF 首页〕 |
+| 代表论文 | Curriculum Learning（**#1143** 二作；ICML 2009 pp.41–48，DOI `10.1145/1553374.1553380`） |
+| 邮箱 | PDF 首页明文 2009 旧邮箱 `jeromelouradour@gmail.com`〔仅记录，不用于联系〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**课程学习 / 难度调度 / 序列与语音识别** → serves **data / pretrain / zhulong / harness / designflow**；未发信：无现行 A 级明文邮箱 + 无 xianlun 中文版。 |
+
+### 1933. Jeff Pool（待跟踪（只建档）· Learning both Weights and Connections #1144 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jeff Pool（`语言=英文(判据=英语姓名族属 + 美国 NVIDIA 机构；未发信)`） |
+| 机构 | 论文时 NVIDIA〔PDF 首页〕；现况未核 |
+| 代表论文 | Learning both Weights and Connections for Efficient Neural Networks（**#1144** 二作；NeurIPS 2015 pp.1135–1143，arXiv:1506.02626v3） |
+| 邮箱 | PDF 首页明文 2015 旧邮箱 `jpool@nvidia.com`〔仅记录，不用于联系〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**网络剪枝 / 稀疏化 / 高效训练与推理** → serves **SLM / pretrain / zhulong / harness / designflow**；未发信：无现行 A 级明文邮箱 + 无 xianlun 中文版。 |
+
+### 1934. John Tran（待跟踪（只建档）· Learning both Weights and Connections #1144 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | John Tran（`语言=英文(判据=英语姓名族属 + 美国 NVIDIA 机构；未发信)`） |
+| 机构 | 论文时 NVIDIA〔PDF 首页〕；现况未核 |
+| 代表论文 | Learning both Weights and Connections for Efficient Neural Networks（**#1144** 三作；NeurIPS 2015 pp.1135–1143，arXiv:1506.02626v3） |
+| 邮箱 | PDF 首页明文 2015 旧邮箱 `johntran@nvidia.com`〔仅记录，不用于联系〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**网络剪枝 / 稀疏化 / 高效推理** → serves **SLM / pretrain / zhulong / harness / designflow**；未发信：无现行 A 级明文邮箱 + 无 xianlun 中文版。 |
+
+### 1935. Yoon Kim（待跟踪（只建档）· Sequence-Level Knowledge Distillation #1145 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yoon Kim（`语言=한국어(判据=韩文姓名族属 Kim + 美国 Harvard 机构；具体韩文名未核；未发信)`） |
+| 机构 | 论文时 School of Engineering and Applied Sciences, Harvard University〔PDF 首页〕；现况未核 |
+| 代表论文 | Sequence-Level Knowledge Distillation（**#1145** 一作；EMNLP 2016 pp.1317–1327，DOI `10.18653/v1/D16-1139`） |
+| 邮箱 | PDF 首页明文 2016 旧邮箱 `yoonkim@seas.harvard.edu`〔仅记录，不用于联系〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**知识蒸馏 / NMT / 序列级训练目标** → serves **posttrain / SLM / data / harness / zhulong / designflow**；未发信：无现行 A 级明文邮箱 + 无 xianlun 中文版。 |
+
+### 1936. Alexander M. Rush（待跟踪（只建档）· Sequence-Level Knowledge Distillation #1145 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alexander M. Rush（`语言=英文(判据=英语姓名族属 + 美国 Harvard 机构；未发信)`） |
+| 机构 | 论文时 School of Engineering and Applied Sciences, Harvard University〔PDF 首页〕；现况未核 |
+| 代表论文 | Sequence-Level Knowledge Distillation（**#1145** 二作；EMNLP 2016 pp.1317–1327，DOI `10.18653/v1/D16-1139`） |
+| 邮箱 | PDF 首页明文 2016 旧邮箱 `srush@seas.harvard.edu`〔仅记录，不用于联系〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**NLP 生成 / 蒸馏 / 结构化预测** → serves **posttrain / SLM / data / harness / zhulong / designflow**；未发信：无现行 A 级明文邮箱 + 无 xianlun 中文版。 |

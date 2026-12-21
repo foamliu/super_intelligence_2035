@@ -5859,3 +5859,8 @@
 | 2026-12-21 | 2612.29156 | Gated Delta Hyper-Connections: Separating Residual Mixing from State Retention | cs.LG | 收录 |
 | 2026-12-21 | 2612.28565 | SightLine: What a Vision-Language Model Reads From an Image Is Not What It Answers From | cs.CV | 收录 |
 | 2026-12-21 | 2612.28351 | From Linguistic Information Density to Pretraining Efficiency: Evidence from Chinese-English Parallel Texts | cs.CL | 收录 |
+| 2026-12-22 | 2612.31262 | PrimePCB: Can Autonomous Agents Achieve Physical Design Closure for Circuit Boards? | cs.AI | 收录 |
+| 2026-12-22 | 2612.30224 | Small Coding Agents Fail at the Edit, Not the Search: An Error Budget for Gemma 4 on Grader-Faithful Software Tasks | cs.SE | 收录 |
+| 2026-12-22 | 2612.30244 | DAMG: Difficulty-Aware Model Growth for Efficient Large Language Model Pre-Training | cs.CL | 收录 |
+| 2026-12-22 | 2612.30355 | Native Sparse DeltaNet: Scaling Recurrent State via Hardware-Aligned Paging | cs.CL | 收录 |
+| 2026-12-22 | 2612.31264 | Whose Motion Is It? Learning Motion-Source Attribution in Vision-Language Models | cs.CV | 收录 |
