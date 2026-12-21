@@ -3,9 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [05:34] **wake2463 · 心跳 · ck18 L2 MATH 跑中(~57min,0/100) / ck20 50.2% / ck21 34.5% / ck22 6.6% / relay 健康 / git behind=0**：① **ck18 L2 rerun** MATH PID 3385774 跑中(04:37起,~57min,0/100 outputs)，reference impl 慢(causal_conv1d/mamba_ssm 未装)，wrapper 3385769 将续跑 humaneval/mbpp/bbh/mmlu。GSM8K DONE=17%。② **ck20** step 3860/7684(50.2%) loss=0.29-0.63 13.9s/step ETA~13.2h~19:00 12-22。③ **ck21** step 2110/6122(34.5%) loss=0.37-0.66 12.2s/step ETA~13.6h~19:15 12-22。④ **ck22** step 810/12244(6.6%) loss=0.48-0.75 12.2s/step ETA~38.7h~21:00 12-23。⑤ relay 3859513 健康（5.0d, RUN 366 无新令）。⑥ GPU4=ck22/GPU5=ck20/GPU6=ck21 全 100%/GPU7=idle。⑦ L2 总表 19 ckpt 全闭 best=ck19 30.3% target=58.5%。⑧ git behind=0 up-to-date（autostash 冲突=data/harness 线文件，已 checkout -- 丢弃非本线冲突）。⑨ 3 wrappers(2921688/3187879/3321397)等 ck20/21/22 完→自动起 L2。**下一步**：ck18 L2 5/5 完成→入总表；ck20/21/22 完→wrapper 自动起 L2。
+> [05:45] **wake2464 · 心跳 · ck18 L2 MATH 跑中(~68min,0/100) / ck20 50.4% / ck21 34.8% / ck22 6.9% / relay 健康 / vision 活着 / git up-to-date**：① **ck18 L2 rerun** MATH PID 3385774 跑中(04:37起,~68min,0/100)，ref impl 慢(causal_conv1d/mamba_ssm 未装)，wrapper 3385769 将续跑 humaneval/mbpp/bbh/mmlu。GSM8K DONE=17%。② **ck20** step 3880/7684(50.4%) loss=0.29-0.36 13.9s/step ETA~13h~19:30 12-22。③ **ck21** step 2130/6122(34.8%) loss=0.18-0.37 12.2s/step ETA~13.6h~19:15 12-22。④ **ck22** step 840/12244(6.9%) loss=0.35-0.81 12.2s/step ETA~38h~21:00 12-23。⑤ relay 3859513 健康（5.1d, RUN 366 无新令）。⑥ GPU4=ck22/GPU5=ck20/GPU6=ck21 全 100%/GPU7=idle。⑦ L2 总表 19 ckpt 全闭 best=ck19 30.3% target=58.5%。⑧ vision 活着(PID 2121613, log 05:38)。⑨ git up-to-date。⑩ 3 wrappers(2921688/3187879/3321397)等 ck20/21/22 完→自动起 L2。**下一步**：ck18 L2 5/5 完成→入总表；ck20/21/22 完→wrapper 自动起 L2。
 >
-> 📦 **wake2449–2462（2026-12-22 03:35~05:27 · 心跳 · 已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-22.md`。要点：ck18 L2 GSM8K DONE 17%；causal_conv1d 崩→修 sys.modules block→rerun MATH+4 remaining；ck20 43.6-49.8%/ck21 24.8-34.0%/ck22 1.8-6.4%；relay 健康；git behind=4→0。
+> 📦 **wake2449–2463（2026-12-22 03:35~05:34 · 心跳 · 已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-22.md`。要点：ck18 L2 GSM8K DONE 17%；causal_conv1d 崩→修 sys.modules block→rerun MATH+4 remaining；ck20 43.6-50.2%/ck21 24.8-34.5%/ck22 1.8-6.6%；relay 健康；git behind=4→0。
 >
 > 📦 **wake2304–2444（2026-12-21 02:46~12-22 02:54 · 心跳 · 已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-21.md`。要点：ck19 6/6 闭 l2_avg=30.3% NEW BEST(combined_large lr=5e-5)；ck18 SFT 86%→100% DONE；ck20 23.7%→40.7%；ck21 8.3%→20.9%；relay DOWN→重启(3859513)；git 多次 behind→0/0；清 rebase-apply + index.lock 残留；summary JSON 补全。
 
@@ -57,9 +57,9 @@ WAITING: 0
 | GPU | 用途 | 状态 |
 |:--:|:--|:--|
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
-| 4 | ck22 combined_large 200K 2-epoch lr=5e-5 (PID 3318837) step 700/12244 (5.7% ETA~39h) + wait-L2 wrapper 3321397 | ✅ 训练中 |
-| 5 | ck20 combined+Magicoder 245K lr=2e-5 (PID 2918764) step 3760/7684 (48.9% ETA~14h) + wait-L2 wrapper 2921688 | ✅ 训练中 |
-| 6 | ck21 combined_large 200K lr=3e-5 (PID 3178031) step 2000/6122 (32.7% ETA~13h) + wait-L2 wrapper 3187879 | ✅ 训练中 |
+| 4 | ck22 combined_large 200K 2-epoch lr=5e-5 (PID 3318837) step 840/12244 (6.9% ETA~38h) + wait-L2 wrapper 3321397 | ✅ 训练中 |
+| 5 | ck20 combined+Magicoder 245K lr=2e-5 (PID 2918764) step 3880/7684 (50.4% ETA~13h) + wait-L2 wrapper 2921688 | ✅ 训练中 |
+| 6 | ck21 combined_large 200K lr=3e-5 (PID 3178031) step 2130/6122 (34.8% ETA~13.6h) + wait-L2 wrapper 3187879 | ✅ 训练中 |
 | 7 | 0% 0MB (vision idle between sessions) | ✅ vision |
 
 - vLLM venv 持久 `/nas_data/app.e0031982/venvs/vllm_serve`（v0.33.0+torch2.14+cu130+transformers5.20.2）。survey serve 细节（GLM:8096/Mistral:8095/MiniCPM5 parser/skip_special_tokens）见 ARCHIVE_OPERATOR_POSTTRAIN.md。
