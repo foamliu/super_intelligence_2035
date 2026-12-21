@@ -6,6 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-21 19:2x · r512 · 18:00 时窗）**：作者 **1858** 人（编号最大 **1858**，本轮 **+11**：`#1131 Fine-Tuning Language Models with Just Forward Passes（MeZO）` → **Sadhika Malladi / Tianyu Gao / Eshaan Nichani / Alex Damian / Jason D. Lee / Sanjeev Arora**（6；论文时 Princeton University〔PDF 首页〕；均只建档；既有 #58/#548 Danqi Chen 增补代表作）；`#1132 Sinkhorn Distances` → **Marco Cuturi**（1；论文时 Graduate School of Informatics, Kyoto University〔PDF 末页〕；只建档）；`#1133 Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture（I-JEPA）` → **Mahmoud Assran / Quentin Duval / Michael Rabbat / Nicolas Ballas**（4；论文时 Meta AI (FAIR) / McGill / Mila / NYU〔PDF 首页〕；均只建档；既有 #565 Ishan Misra / #1839 Piotr Bojanowski / #1053 Pascal Vincent / #109 Yann LeCun 增补代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
+
 > **当前计数（2026-12-21 17:0x · r511 · 17:00 时窗）**：作者 **1847** 人（编号最大 **1847**，本轮 **+8**：`#1128 Deterministic Policy Gradient Algorithms` → **Guy Lever / Nicolas Heess / Thomas Degris / Martin Riedmiller**（4；论文时 University College London / DeepMind Technologies〔PDF 首页〕；均只建档；既有 #35 David Silver / #1836 Daan Wierstra 增补代表作）；`#1129 Bag of Tricks for Efficient Text Classification` → **Edouard Grave**（1；论文时 Facebook AI Research〔PDF 首页〕；只建档；既有 #1678 Armand Joulin / #1839 Piotr Bojanowski / #360 Tomas Mikolov 增补代表作）；`#1130 Feature Hashing for Large Scale Multitask Learning` → **Anirban Dasgupta / Josh Attenberg / John Langford**（3；论文时 Yahoo! Research〔PDF 首页〕；均只建档；既有 #593 Kilian Weinberger / #598 Alexander Smola 增补代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-21 16:0x · r510 · 16:00 时窗）**：作者 **1839** 人（编号最大 **1839**，本轮 **+14**：`#1125 Visual Genome` → **Ranjay Krishna / Yuke Zhu / Oliver Groth / Kenji Hata / Joshua Kravitz / Stephanie Chen / Yannis Kalantidis / David A. Shamma / Michael S. Bernstein**（9；论文时 Stanford University / TU Dresden / Yahoo Inc. / Snapchat Inc.〔PDF 首页〕；均只建档；既有 #1815 Justin Johnson / #1793 Li-Jia Li / #1795 Fei-Fei Li 增补代表作）；`#1126 Matching Networks` → **Timothy Lillicrap / Daan Wierstra**（2；论文时 Google DeepMind〔PDF 首页〕；均只建档；既有 #36 Oriol Vinyals / #603 Charles Blundell / #31 Koray Kavukcuoglu 增补代表作）；`#1127 SwAV` → **Julien Mairal / Priya Goyal / Piotr Bojanowski**（3；论文时 Inria / Facebook AI Research〔PDF 首页〕；均只建档；既有 #147 Mathilde Caron / #565 Ishan Misra / #1678 Armand Joulin 增补代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 
@@ -1159,7 +1161,7 @@
 |:--|:--|
 | 姓名 | Danqi Chen（陈丹琦） |
 | 机构 | **Princeton University**（Princeton Language and Intelligence / CS；X bio 自证 `Associate professor @princetonPLI @PrincetonCS`） |
-| 代表论文 | SimPO（`2405.14734`，**三作 / 通讯**）· 另：SimCSE / REALM 等（本线未逐条核验，不引用） |
+| 代表论文 | SimPO（`2405.14734`，**三作 / 通讯**）· 另：SimCSE / REALM 等（本线未逐条核验，不引用）· **Fine-Tuning Language Models with Just Forward Passes（MeZO）**（**#1131** 六作；NeurIPS 36:53038–53075，2023，arXiv:2305.17333v3） |
 | 邮箱 | **danqic@cs.princeton.edu**（来源：本人主页 <https://www.cs.princeton.edu/~danqic/> 明文，2026-11-12 18:0x 实测 `HTTP 200` / 4,734 B；**非论文 PDF 旧地址**） |
 | 主页 | <https://www.cs.princeton.edu/~danqic/>（实测 `HTTP 200` / 4,734 B，主页外链即 `twitter.com/danqi_chen`） |
 | X 账号 | **@danqi_chen**（核验：`x_fetch.py` 实测 `200`，`og:description` = `Associate professor @princetonPLI @PrincetonCS` ⇒ 身份可证） |
@@ -1859,7 +1861,7 @@
 |:--|:--|
 | 姓名 | Yann LeCun（法国籍 ⇒ 信按英文写） |
 | 机构 | New York University（Silver Professor）· AMI Labs（Founder/Chair，据本人 X bio）· Meta（Ex-Chief AI Scientist，据本人 X bio） |
-| 代表论文 | Deep Learning（Nature 2015，B 轨 #110，一作）· CNN / LeNet 系列（本表未单收）· **VICReg: Variance-Invariance-Covariance Regularization for Self-Supervised Learning（#1108，末位；arXiv:2105.04906v3 / ICLR 2022）** |
+| 代表论文 | Deep Learning（Nature 2015，B 轨 #110，一作）· CNN / LeNet 系列（本表未单收）· **VICReg: Variance-Invariance-Covariance Regularization for Self-Supervised Learning（#1108，末位；arXiv:2105.04906v3 / ICLR 2022）** · **Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture（I-JEPA）**（**#1133** 七作；CVPR 2023 pp.15619–15629，arXiv:2301.08243v3） |
 | 邮箱 | **未找到**（本人主页 `https://cs.nyu.edu/~yann/` 实测 `HTTP 200` / 94,524 B，页内**无 `mailto:`**、无明文邮箱；`yann.lecun.com` 直连与走代理均 `000`）⇒ 按纪律**不猜邮箱、不发信** |
 | 主页 | <https://cs.nyu.edu/~yann/>（`200` / 94,524 B） |
 | X 账号 | **@ylecun**（核验：本人主页明文 `Twitter/X: @ylecun`（同页说明「I retweet and comment, but I no longer write posts on X」）+ `x.com/ylecun` 页面 `og:title` = `Yann LeCun (@ylecun) on X`） |
@@ -7803,7 +7805,7 @@
 |:--|:--|
 | 姓名 | Danqi Chen 陈丹琦（`语言=中文(判据=拼音姓名可还原中文名「陈丹琦」+华裔族属；X bio 明列清华 Tsinghua 出身；机构 Princeton)`） |
 | 机构 | **Princeton University**（CS 副教授，Princeton NLP / PLI；论文时） |
-| 代表论文 | QuRating: Selecting High-Quality Data for Training Language Models（arXiv `2402.09739`，B 轨 **#582**，**末位/通讯**，ICML 2024；共 4 位） |
+| 代表论文 | QuRating: Selecting High-Quality Data for Training Language Models（arXiv `2402.09739`，B 轨 **#582**，**末位/通讯**，ICML 2024；共 4 位）· **Fine-Tuning Language Models with Just Forward Passes（MeZO）**（**#1131** 六作；NeurIPS 36:53038–53075，2023，arXiv:2305.17333v3） |
 | 邮箱 | **A 级** `danqic@cs.princeton.edu`（本人主页 <https://www.cs.princeton.edu/~danqic/> `HTTP 200` / 4,734 B 明文；2026-12-03 复核） |
 | 主页 | <https://www.cs.princeton.edu/~danqic/>（`200` / 4,734 B；`og:description`=`Associate Professor of Computer Science at Princeton University. Natural language processing and large language models.`） |
 | X 账号 | **`@danqi_chen`**（双源：本人主页外链 `twitter.com/danqi_chen` + 代理抓 `x.com/danqi_chen` `200`，`og:title`=`Danqi Chen (@danqi_chen) on X`、bio=`Associate professor @princetonPLI @PrincetonCS … Previously … @Tsinghua_Uni`） |
@@ -8024,7 +8026,7 @@
 |:--|:--|
 | 姓名 | Ishan Misra（印度姓名族属） |
 | 机构 | **Meta AI / FAIR**（Barlow Twins 作者块） |
-| 代表论文 | Barlow Twins（arXiv `2103.03230`，B 轨 **#602**，共同作者，ICML 2021）；CLIP 共同作者 · **Unsupervised Learning of Visual Features by Contrasting Cluster Assignments (SwAV)**（**#1127** 二作；NeurIPS 2020 33:9912–9924，arXiv:2006.09882v5） |
+| 代表论文 | Barlow Twins（arXiv `2103.03230`，B 轨 **#602**，共同作者，ICML 2021）；CLIP 共同作者 · **Unsupervised Learning of Visual Features by Contrasting Cluster Assignments (SwAV)**（**#1127** 二作；NeurIPS 2020 33:9912–9924，arXiv:2006.09882v5）· **Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture（I-JEPA）**（**#1133** 三作；CVPR 2023 pp.15619–15629，arXiv:2301.08243v3） |
 | 邮箱 | **未找到明文邮箱**（该版 PDF 首页未给个人邮箱；不臆造） |
 | 主页 | **未验证**（不臆造） |
 | X 账号 | **未找到 X**（未发现可核验账号；不猜 handle） |
@@ -14371,7 +14373,7 @@
 |:--|:--|
 | 姓名 | Pascal Vincent（`语言=法文称谓+英文正文(判据=法语姓名族属 + 加拿大法语机构；未发信)`） |
 | 机构 | **Université de Montréal**（论文时；现况本轮未逐字核） |
-| 代表论文 | A Neural Probabilistic Language Model（**#882**，JMLR 3:1137–1155，2003，三作） |
+| 代表论文 | A Neural Probabilistic Language Model（**#882**，JMLR 3:1137–1155，2003，三作）· **Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture（I-JEPA）**（**#1133** 五作；CVPR 2023 pp.15619–15629，arXiv:2301.08243v3） |
 | 邮箱 | 未核（本人旧页 `https://www.iro.umontreal.ca/~vincentp/` 返回 Anubis 反爬挑战页，无 A 级明文现行邮箱；论文 PDF 内 `vincentp@iro.umontreal.ca` 为旧地址，**不据 PDF 邮箱发送**） |
 | 主页 | 未取到可读个人页（反爬 challenge） |
 | X 账号 | 未找到 X（不猜） |
@@ -24697,7 +24699,7 @@
 |:--|:--|
 | 姓名 | Piotr Bojanowski（`语言=英文(判据=波兰姓名族属 + 法国 Inria / 美国 FAIR 机构；英文兜底；未发信)`） |
 | 机构 | 论文时 Facebook AI Research〔PDF 首页〕；现况未核 |
-| 代表论文 | Unsupervised Learning of Visual Features by Contrasting Cluster Assignments (SwAV)（**#1127** 五作；NeurIPS 2020 33:9912–9924，arXiv:2006.09882v5）· **Bag of Tricks for Efficient Text Classification**（**#1129** 三作；EACL 2017 pp.427–431，DOI `10.18653/v1/E17-2068`） |
+| 代表论文 | Unsupervised Learning of Visual Features by Contrasting Cluster Assignments (SwAV)（**#1127** 五作；NeurIPS 2020 33:9912–9924，arXiv:2006.09882v5）· **Bag of Tricks for Efficient Text Classification**（**#1129** 三作；EACL 2017 pp.427–431，DOI `10.18653/v1/E17-2068`）· **Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture（I-JEPA）**（**#1133** 四作；CVPR 2023 pp.15619–15629，arXiv:2301.08243v3） |
 | 邮箱 | PDF v5 首页未见其个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -24807,3 +24809,146 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**在线学习 / 特征哈希 / 多任务与 Vowpal Wabbit** → serves **data / pretrain / harness / posttrain / zhulong / designflow**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1848. Sadhika Malladi（待跟踪（只建档）· MeZO #1131 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sadhika Malladi（`语言=英文(判据=印度姓名族属 + 美国 Princeton 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Princeton University〔PDF 首页〕；现况未核 |
+| 代表论文 | Fine-Tuning Language Models with Just Forward Passes（MeZO）（**#1131** 一作；NeurIPS 36:53038–53075，2023，arXiv:2305.17333v3） |
+| 邮箱 | PDF 首页明文 2024 旧邮箱 `smalladi@princeton.edu`（仅记录，不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**零阶/内存高效微调、LLM 优化** → serves **posttrain / pretrain / zhulong / harness / data**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1849. Tianyu Gao（待跟踪（只建档）· MeZO #1131 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tianyu Gao（`语言=中文(判据=拼音姓名族属 + 美国 Princeton 机构；未发信)`） |
+| 机构 | 论文时 Princeton University〔PDF 首页〕；现况未核 |
+| 代表论文 | Fine-Tuning Language Models with Just Forward Passes（MeZO）（**#1131** 二作；NeurIPS 36:53038–53075，2023，arXiv:2305.17333v3） |
+| 邮箱 | PDF 首页明文 2024 旧邮箱 `tianyug@princeton.edu`（仅记录，不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**内存高效微调、零阶优化、LLM 训练** → serves **posttrain / pretrain / zhulong / harness / data**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1850. Eshaan Nichani（待跟踪（只建档）· MeZO #1131 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Eshaan Nichani（`语言=英文(判据=印度姓名族属 + 美国 Princeton 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Princeton University〔PDF 首页〕；现况未核 |
+| 代表论文 | Fine-Tuning Language Models with Just Forward Passes（MeZO）（**#1131** 三作；NeurIPS 36:53038–53075，2023，arXiv:2305.17333v3） |
+| 邮箱 | PDF 首页明文 2024 旧邮箱 `eshnich@princeton.edu`（仅记录，不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**零阶优化理论、内存高效微调** → serves **posttrain / pretrain / zhulong / harness / data**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1851. Alex Damian（待跟踪（只建档）· MeZO #1131 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alex Damian（`语言=英文(判据=英语姓名族属 + 美国 Princeton 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Princeton University〔PDF 首页〕；现况未核 |
+| 代表论文 | Fine-Tuning Language Models with Just Forward Passes（MeZO）（**#1131** 四作；NeurIPS 36:53038–53075，2023，arXiv:2305.17333v3） |
+| 邮箱 | PDF 首页明文 2024 旧邮箱 `ad27@princeton.edu`（仅记录，不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**优化理论、零阶微调** → serves **posttrain / pretrain / zhulong / harness / data**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1852. Jason D. Lee（待跟踪（只建档）· MeZO #1131 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jason D. Lee（`语言=한국어(判据=韩文姓氏 Lee + 美国 Princeton 机构；未发信)`） |
+| 机构 | 论文时 Princeton University〔PDF 首页〕；现况未核 |
+| 代表论文 | Fine-Tuning Language Models with Just Forward Passes（MeZO）（**#1131** 五作；NeurIPS 36:53038–53075，2023，arXiv:2305.17333v3） |
+| 邮箱 | PDF 首页明文 2024 旧邮箱 `jasonlee@princeton.edu`（仅记录，不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**统计学习理论、非凸优化、零阶微调** → serves **posttrain / pretrain / zhulong / harness / data**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1853. Sanjeev Arora（待跟踪（只建档）· MeZO #1131 末位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sanjeev Arora（`语言=英文(判据=印度姓名族属 + 美国 Princeton 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Princeton University〔PDF 首页〕；现况未核 |
+| 代表论文 | Fine-Tuning Language Models with Just Forward Passes（MeZO）（**#1131** 末位；NeurIPS 36:53038–53075，2023，arXiv:2305.17333v3） |
+| 邮箱 | PDF 首页明文 2024 旧邮箱 `arora@princeton.edu`（仅记录，不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**理论机器学习、优化、零阶微调理论** → serves **posttrain / pretrain / zhulong / harness / data**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1854. Marco Cuturi（待跟踪（只建档）· Sinkhorn Distances #1132 独作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Marco Cuturi（`语言=意大利文称谓问候+英文正文(判据=意大利姓名族属 + 日本京都大学机构；未发信)`） |
+| 机构 | 论文时 Graduate School of Informatics, Kyoto University〔PDF 末页〕；现况未核 |
+| 代表论文 | Sinkhorn Distances: Lightspeed Computation of Optimal Transportation Distances（**#1132** 独作；NeurIPS 26:2292–2300，2013，arXiv:1306.0895v1） |
+| 邮箱 | PDF 末页明文 2013 旧邮箱 `mcuturi@i.kyoto-u.ac.jp`（仅记录，不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**最优传输 / 熵正则 / Sinkhorn-Knopp / 分布对齐** → serves **vision / pretrain / data / harness / zhulong / posttrain / designflow**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1855. Mahmoud Assran（待跟踪（只建档）· I-JEPA #1133 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mahmoud Assran（`语言=英文(判据=阿拉伯姓名族属 + 加拿大/美国 Meta FAIR / McGill 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Meta AI (FAIR) / McGill University / Mila〔PDF 首页〕；现况未核 |
+| 代表论文 | Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture（I-JEPA）（**#1133** 一作；CVPR 2023 pp.15619–15629，arXiv:2301.08243v3） |
+| 邮箱 | PDF 首页明文 2023 旧邮箱 `massran@meta.com`（仅记录，不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**表征空间自监督 / JEPA / 视觉预训练** → serves **vision / pretrain / data / harness / zhulong / posttrain / designflow**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1856. Quentin Duval（待跟踪（只建档）· I-JEPA #1133 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Quentin Duval（`语言=法文称谓问候+英文正文(判据=法语姓名族属 + 加拿大/美国 Meta FAIR / Mila 机构；未发信)`） |
+| 机构 | 论文时 Meta AI (FAIR) / Mila〔PDF 首页〕；现况未核 |
+| 代表论文 | Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture（I-JEPA）（**#1133** 二作；CVPR 2023 pp.15619–15629，arXiv:2301.08243v3） |
+| 邮箱 | PDF 首页未见邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**自监督视觉表征学习 / 预训练** → serves **vision / pretrain / data / harness / zhulong / posttrain / designflow**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1857. Michael Rabbat（待跟踪（只建档）· I-JEPA #1133 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Michael Rabbat（`语言=英文(判据=英语姓名族属 + 加拿大 McGill / Mila 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 McGill University / Mila〔PDF 首页〕；现况未核 |
+| 代表论文 | Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture（I-JEPA）（**#1133** 六作；CVPR 2023 pp.15619–15629，arXiv:2301.08243v3） |
+| 邮箱 | PDF 首页未见邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**分布式优化 / 自监督学习 / 预训练** → serves **vision / pretrain / data / harness / zhulong / posttrain / designflow**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1858. Nicolas Ballas（待跟踪（只建档）· I-JEPA #1133 末位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Nicolas Ballas（`语言=英文(判据=判据不足 + 加拿大/美国 Meta FAIR 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Meta AI (FAIR)〔PDF 首页〕；现况未核 |
+| 代表论文 | Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture（I-JEPA）（**#1133** 末位；CVPR 2023 pp.15619–15629，arXiv:2301.08243v3） |
+| 邮箱 | PDF 首页未见邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**表征空间自监督 / JEPA / 视觉预训练** → serves **vision / pretrain / data / harness / zhulong / posttrain / designflow**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
