@@ -6,7 +6,7 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（08:44·12-21·例行巡检·无新令）**：训练健康——**iter 556330/700000**（master log 最后一行 @08:40:02；worker 权威 556250@08:29:38，~7.8s/step）·lm loss **1.494**·grad norm 0.083·loss scale 1.0·**0 NaN / 0 skip**·lr 1e-3·Step Time 7.65–8.04s / GPU util 901–951 TFLOP/s·两机 16 卡全活·torchrun master=.12 node_rank0 ✅（PID 2003902，etime 14d）·进程全活 ppid=1：relay v2 **693857**(etime 4d13h) / data loop **520833**(deepseek) / L1 autoq **1288663** / L2 autoq **2611414**·ckpt **556000** ✅（latest；next **558000≈12:20**）·inbox mtime 12-12 08:55 未变·RUN_ID 366 已闭环·**无新令**·next eval **560k≈16:40**。观察不干预。
+> 📋 **心跳（08:50·12-21·例行巡检·无新令）**：训练健康——**iter 556330/700000**（worker 权威@08:40:02，~7.75s/step；worker log mtime 08:50 新鲜）·lm loss **1.494**·grad norm 0.083·loss scale 1.0·**0 NaN / 0 skip**·lr 1e-3·Step Time 7.65–8.04s / GPU util 914–948 TFLOP/s·两机 16 卡全活·torchrun master=.12 node_rank0 ✅（PID 2003902，etime 14d）·进程全活 ppid=1：relay v2 **693857**(etime 4d14h) / data loop **520833**(deepseek) / L1 autoq **1288663** / L2 autoq **2611414**·ckpt iter_0556000 ✅ 落盘（latest=556000；next **558000≈12:20**）·inbox mtime 12-12 08:55 未变·RUN_ID 366 已闭环·**无新令**·next eval **560k≈16:40**。观察不干预。
 
 > 📦 12-21 07:52~08:26 例行巡检心跳已归档 → daily-memories/2026-12-21.md（均无新令·训练 555950→556250 健康·0NaN·relay/data loop/L1+L2 autoq 均 ppid=1）
 
