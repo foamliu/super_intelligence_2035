@@ -28,6 +28,7 @@
 > - ✅ **里程碑（06:33:46）· qwen 1214 6×500 闭合**：Pass@1 = arm0 273/arm1 254/arm2 258/arm3 284/arm4 312/arm5 280 = 54.6%/50.8%/51.6%/56.8%/62.4%/56.0%；报告 `reports/report_harness_6way_qwen3_8_27b_500_1214_qwen3827b6x500_zh.html` + summary JSON；trace 422.0MB sha256 47b9eae4。⚠️ qwen 是 5 组中唯一 arm5 qiming(56.0%) 未显著低于 arm0-4 的组。
 > <!-- 📦 12-22 06:32 心跳原文（qwen eval arm5 382/500 进行中 ETD~07:00）→ daily-memories-harness/2026-12-22.md -->
 > - **交付**：`reports/report_qiming_lang_ablation_zh.html`（救回率+McNemar+逐题对照）+ 回写 MEMORY/daily。eval 需等 predict 收口（~18-24h）后另跑。
+> - 🔴 **07:58 · 例行巡检（无新令，续 07:48）**：✅ flash en 60 题串行稳定推进，pos48 sympy-15875 预测中（bun etime ~26.5min 逼近 1800s wall，若 TIMEOUT 记能力型 wall 超时不入 infra）。对账不变 45/60 JSON=42 真 + 3 empty(tok>0 能力失败) + 2 infra 0-token 无落盘 matplotlib-25311(pos19)/25775(pos42) 待 rerun。剩 ~15 题串行 ⇒ ETA 12-22 下午。relay 4104252(ppid=1) 健康唯一、内存 avail ~195G、0 本线 runaway、inbox 无新令。ERROR=0。WAITING=1（真外部阻塞：flash en 串行 predict 运行中）。
 
 WAITING: 1
 ETA: (实测 2026-12-18 10:27 刷新(T59) · 主窗口 T2=09:52→now + 短窗 T3=19:57→now · 速度=两时间点有效文件数差÷时长；有效=model_patch 非空；剩余工作=pending+infra(待 resume) · 证据 manifests/eta_t4_20261217.json + eta_compute.py)
