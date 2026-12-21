@@ -6,9 +6,9 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（08:57·12-21·例行巡检·无新令）**：训练健康——**iter 556330/700000**（worker 权威@08:40:02，~7.75s/step；master/worker log mtime 08:55 新鲜）·lm loss **1.494**·grad norm 0.083·loss scale 1.0·**0 NaN / 0 skip**·lr 1e-3·Step Time 7.65–8.09s（偶发 8.57s 瞬态已回落）/ GPU util 903–948 TFLOP/s·两机 16 卡全活·torchrun master=.12 node_rank0 ✅（PID 2003902）·.29 worker 经 ssh（PID 1995247，node_rank=1）✅·进程全活 ppid=1：relay v2 **693857**(etime 4d14h) / data loop **520833**(deepseek) / L1 autoq **1288663** / L2 autoq **2611414**·ckpt iter_0556000 ✅ 落盘（latest=556000；next **558000≈12:20**）·inbox mtime 12-12 08:55 未变·RUN_ID 366 已闭环·**无新令**·next eval **560k≈16:40**。观察不干预。
+> 📋 **心跳（09:0x·12-21·例行巡检·无新令）**：训练健康——**iter 556330/700000**（worker 权威@08:40:02；master/worker log mtime 08:59 新鲜）·lm loss **1.494**·grad norm 0.083·loss scale 1.0·**0 NaN / 0 skip**·lr 1e-3·Step Time 7.71–8.04s·.12 8卡 util 82–100% / ~75GB·torchrun master=.12 rank0 ✅（PID 2003902，MASTER_ADDR=10.239.2.12:29581）·进程全活 ppid=1：relay v2 **693857**(4d14h) / data loop **520833**(deepseek) / L1 autoq **1288663** / L2 autoq **2611414**·ckpt 556000 ✅（master 已落盘；next **558000≈12:20**）·git HEAD==origin/main **41f99d7da8** 对齐·inbox 12-12 08:55 未变·RUN_ID 366 已闭环·**无新令**·next eval **560k≈16:40**。观察不干预。
 
-> 📦 12-21 07:52~08:26 例行巡检心跳已归档 → daily-memories/2026-12-21.md（均无新令·训练 555950→556250 健康·0NaN·relay/data loop/L1+L2 autoq 均 ppid=1）
+> 📦 12-21 07:52~08:57 例行巡检心跳已归档 → daily-memories/2026-12-21.md（均无新令·训练 555950→556330 健康·0NaN·relay/data loop/L1+L2 autoq 均 ppid=1）
 
 > 📦 12-21 04:50~07:01 例行巡检心跳已归档 → daily-memories/2026-12-21.md（均无新令·训练 554550→555640 健康·0NaN·relay/data loop/L1+L2 autoq 均 ppid=1）
 
