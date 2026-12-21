@@ -2,7 +2,9 @@
 
 WAITING: 0
 
-> ✅ **第1504轮 · 12-21 18:44 · 例行巡检（无新令）**：状态与 1503 一致——① A/B/C 全量闭环无遗留（`data/ckpt_expA_structure.json` 131204B + `data/ckpt_expB_alpha/` 9/9 + `data/ckpt_expC_delta/` 5/5 + 报告 `data/ckpt_analysis_experiments_20261220.md` 10950B 全在盘）；② data 0 后台 I/O（weightwatcher/modeldelta/ckptkit/pre_blend/gen_blend 精确 NONE，ps 命中仅 opencode 自身 cmdline 含 TASK 文本）；③ 吞吐红线 ✅ 绿——pretrain 18:36 心跳：iter~560940·step 7.64–8.65s(主体~7.9s)·GPU 838–949 TFLOP/s·16 卡全忙·0 NaN/0 skip·ckpt 560000 ✅ 16:44·next 562000≈21:0x·L2 560k gsm8k[72/100]·无三连>8.0s（上沿属 pretrain 自身 save/eval 争用）；④ relay v2 693857 ppid=1 / data loop 3569874 ppid=1(deepseek) 健康单实例；⑤ inbox Dec12 08:55 RUN_ID=366（posttrain 沙盒探测，非 data 令）mtime 未变无 data 新令；⑥ 1-bit UD-IQ1_S 完好 217G（5 GGUF 全在）；⑦ disk 40/81/90（/nas_inference 40% 28T 可用 / /nas_user 81% / /nas_train 90%）；⑧ git fetch 后 0/0 本线 clean，别线 in-flight（harness wake 6e88f42431 / vision / posttrain / zhulong / research）一律不碰。设 WAITING:0。
+> ✅ **第1505轮 · 12-21 18:45 · 例行巡检（无新令）**：状态与 1504 一致——① A/B/C 全量闭环无遗留（`data/ckpt_expA_structure.json` 131204B + `data/ckpt_expB_alpha/` 9/9 + `data/ckpt_expC_delta/` 5/5 + 报告 `data/ckpt_analysis_experiments_20261220.md` 10950B 全在盘）；② data 0 后台 I/O（weightwatcher/modeldelta/ckptkit/pre_blend/gen_blend 精确 NONE，ps 命中 pre_blend/tokenized 仅 pretrain_launcher 进程 cmdline 路径参数，非 data）；③ 吞吐红线 ✅ 绿——pretrain 18:45 心跳：iter~561040·step 7.64–8.65s(主体~7.9s)·GPU 838–949 TFLOP/s·16 卡全忙·0 NaN/0 skip·ckpt 560000 ✅ 16:44·next 562000≈21:0x·L2 560k gsm8k[77/100]·无三连>8.0s（上沿属 pretrain 自身 save/eval 争用）；④ relay v2 693857 ppid=1 / data loop 3569874 ppid=1(deepseek) 健康单实例；⑤ inbox Dec12 08:55 RUN_ID=366（posttrain 沙盒探测，非 data 令）mtime 未变无 data 新令；⑥ 1-bit UD-IQ1_S 完好 217G（5 GGUF 全在）；⑦ disk 40/81/90（/nas_inference 40% 28T 可用 / /nas_user 81% / /nas_train 90%）；⑧ git fetch 后 0/0 本线 clean，别线 in-flight（pretrain wake 1dab8f4182 / harness / vision / posttrain / zhulong / research）一律不碰。设 WAITING:0。
+
+> 📦 第1504轮原文已归档 `daily-memories-data/2026-12-21.md`（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 step ~7.9s 无三连>8.0s · ckpt 560000 已存盘 16:44 · next 562000≈21:0x · relay v2 693857/data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · 1-bit 217G · disk 40/81/90）。
 
 > 📦 第1503轮原文已归档 `daily-memories-data/2026-12-21.md`（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 step ~7.9s 无三连>8.0s · ckpt 560000 已存盘 16:44 · next 562000≈21:0x · relay v2 693857/data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · 1-bit 217G · disk 40/81/90）。
 
@@ -191,7 +193,7 @@ WAITING: 0
 ```
 PHASE:        例行巡检（A/B/C 已闭环，无新令）
   已完成:       ckpt 分析实验 A/B/C 全量闭环(2.2203B/323张量 · α 9点6.39→3.50→4.0-4.4无α<2 · ΔW 5对rel_delta1.95收敛未冻结) · git 事故恢复 SUCCESS(44c934620b) · cimi MCP 健康 · 1-bit UD-IQ1_S 下载(217G) · llama.cpp CPU 测速 · S3 调研报告 · D1+D2 全部完成 · CPU 微调工具调研 12-19 · ops relay v2 健康(PID 693857)
-                当前动作:     例行巡检（无新令·第1503轮）：复核 A/B/C 产物(9/9+5/5+structure+报告 全在盘) + pretrain 吞吐(iter~560880 · ckpt 560000 ✅ 16:44 · step 7.64–8.26s 主体~7.9s 无三连>8.0s · L2 gsm8k[66/100] · data 0 后台 I/O) + relay v2 693857 ppid=1 / data loop 3569874 ppid=1 健康
+                当前动作:     例行巡检（无新令·第1505轮）：复核 A/B/C 产物(9/9+5/5+structure+报告 全在盘) + pretrain 吞吐(iter~561040 · ckpt 560000 ✅ 16:44 · step 7.64–8.65s 主体~7.9s 无三连>8.0s · L2 gsm8k[77/100] · data 0 后台 I/O) + relay v2 693857 ppid=1 / data loop 3569874 ppid=1 健康
                下一步:       等新用户令；S3 分词等 S2 完成(~2027-01-03)后恢复；1-bit 保持不动
               阻塞:         无
 ```
