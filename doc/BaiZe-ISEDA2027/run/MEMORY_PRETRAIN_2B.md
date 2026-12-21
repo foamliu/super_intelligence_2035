@@ -6,7 +6,7 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（10:53·12-21·例行巡检·无新令）**：训练健康——**iter 557330/700000**（worker 权威 557330@10:51:59）·lm loss **1.490**·grad norm 0.077·loss scale 1.0·**0 NaN / 0 skip**（实测 "skipped iterations:0 | nan iterations:0"）·lr 1e-3·Step Time 7.77–7.97s / GPU util ~880–946 TFLOP/s·两机 16 卡全活（.12 8卡 100% util / ~75GB）·train.sh PID 1987411 + torchrun 2003902 + 8 rank worker 全活（blockwise FP8·flash·WSD·train-iters 700000 ✅，master log=/tmp/baize_s1_baize2b_master.log）·进程全活 ppid=1：relay v2 **693857**(4d16h 健康) / data loop **3569874**(deepseek-v4-pro-cloud ✅) / L1 autoq **1288663** / L2 autoq **2611414**·ckpt iter_0556000 ✅（latest=556000）·pretrain+data OPENCODE_MODEL 均=deepseek-v4-pro-cloud ✅·inbox 未变（RUN_ID 366 已闭环，.last_run_id.12=.17=366；无 pretrain 新令）·**无新令**·next ckpt **558000≈12:20**·next eval **560k≈16:40**。观察不干预。
+> 📋 **心跳（11:00·12-21·例行巡检·无新令）**：训练健康——**iter≈557390/700000**（外推自 557330@10:53，~7.8s/step）·lm loss ~1.49·loss scale 1.0·**0 NaN / 0 skip**·lr 1e-3·Step Time 7.71–8.10s / GPU util ~895–941 TFLOP/s·.12 8卡 94–100% util / ~75GB（nvidia-smi 实测）·train.sh PID 1987411(etime 14d) + torchrun 2003902 + 8 rank worker 全活（blockwise FP8·flash·WSD·train-iters 700000 ✅）·进程全活 ppid=1：relay v2 **693857**(4d16h 健康) / data loop **3569874**(deepseek-v4-pro-cloud ✅, etime 1h39m) / L1 autoq **1288663** / L2 autoq **2611414**·ckpt iter_0556000 ✅（latest=556000）·pretrain+data OPENCODE_MODEL 均=deepseek-v4-pro-cloud ✅·inbox 未变（RUN_ID 366/365 均他线，.last_run_id.12=.17=366；无 pretrain 新令）·**无新令**·next ckpt **558000≈12:20**·next eval **560k≈16:40**。观察不干预。
 
 > 📦 12-21 07:52~08:57 例行巡检心跳已归档 → daily-memories/2026-12-21.md（均无新令·训练 555950→556330 健康·0NaN·relay/data loop/L1+L2 autoq 均 ppid=1）
 
