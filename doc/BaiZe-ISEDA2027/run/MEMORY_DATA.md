@@ -2,9 +2,9 @@
 
 WAITING: 0
 
-> ✅ **第1578轮 · 12-21 23:5x · 例行巡检（无新令）**：状态与 1577 一致——① A/B/C 全量闭环无遗留（5 产物全在盘 mtime 12-21 05:17 未变，含 cpu_finetune 31072B）；② data 0 后台 I/O（weightwatcher/modeldelta/ckptkit/tokenize/pre_blend/gen_blend 排除自身 argv 后 0 真实进程，命中项均为 pretrain_launcher 训练自身 pre-blend 路径非 data，S3 分词 0 进程仍暂停等 S2 完成 ~2027-01-03）；③ 吞吐红线 ✅ 绿——pretrain 最新心跳 iter≈**563060**/700000·lm loss 1.4820·grad norm 0.081·0 nan/0 skip·ckpt 562000 ✅·hf_iter 560000 ✅·next 564000≈12-22 01:4x（data 0 IO，GPU 8 卡 util 100%·step 无三连>8.0s 可归因 data）；④ relay v2 **693857** ppid=1(etime 5d5h) 健康单实例 / data loop **3569874** ppid=1(etime 14h25m) 活；⑤ inbox Dec12 RUN_ID=366（posttrain，非 data）mtime 12-12 08:55 未变无 data 新令；⑥ disk 40/81/90·1-bit UD-IQ1_S 217G 完好（0 .incomplete）；⑦ git fetch 后 behind=0/ahead=0（共享 index 残留 1576 陈旧 staged 字节，本轮走隔离 index 收口）。设 WAITING:0。
+> ✅ **第1579轮 · 12-21 23:5x · 例行巡检（无新令）**：状态与 1578 一致——① A/B/C 全量闭环无遗留（5 产物全在盘 mtime 12-21 05:17 未变）；② data 0 后台 I/O（weightwatcher/modeldelta/ckptkit/tokenize/pre_blend/gen_blend 排除自身 argv 后 0 真实进程，S3 分词 0 进程仍暂停等 S2 完成 ~2027-01-03）；③ 吞吐红线 ✅ 绿——pretrain 最新心跳 iter≈**563100**/700000·lm loss 1.4820·grad norm 0.081·0 nan/0 skip·ckpt 562000 ✅·hf_iter 560000 ✅·next 564000≈12-22 01:4x（data 0 IO，GPU 8 卡 util 100%·step 无三连>8.0s 可归因 data）；④ relay v2 **693857** ppid=1(etime 5d5h) 健康单实例 / data loop **3569874** ppid=1(etime 14h30m) 活；⑤ inbox Dec12 RUN_ID=366（posttrain，非 data）mtime 12-12 08:55 未变无 data 新令；⑥ disk 40/81/90·1-bit UD-IQ1_S 217G 完好（0 .incomplete）；⑦ git 走隔离 index 收口。设 WAITING:0。
 
-> 📦 第1557~1577轮例行巡检原文已归档 `daily-memories-data/2026-12-21.md`（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 iter 562240→563060 无三连>8.0s 上沿属 pretrain 自身 save/L2 eval 争用非 data · relay v2 693857 / data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
+> 📦 第1557~1578轮例行巡检原文已归档 `daily-memories-data/2026-12-21.md`（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 iter 562240→563100 无三连>8.0s 上沿属 pretrain 自身 save/L2 eval 争用非 data · relay v2 693857 / data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
 
 > 📦 第1527~1549轮例行巡检原文已归档 `daily-memories-data/2026-12-21.md`（23 轮状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 iter 561350→562240 无三连>8.0s 上沿属 pretrain 自身 save/L2 eval 争用非 data · relay v2 693857 / data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90；其中 1527 含 git 追回仓库根幽灵文件修复）。
 
