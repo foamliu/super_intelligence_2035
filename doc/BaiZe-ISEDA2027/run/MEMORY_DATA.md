@@ -2,11 +2,9 @@
 
 WAITING: 0
 
-> ✅ **第1665轮 · 12-22 05:49 · 例行巡检（无新令）**：状态与 1664 一致——① A/B/C 全量闭环无遗留（5 交付文件全在盘）；② data 0 后台 I/O（S3 分词/下载 0 进程，仅 sglang detokenizer×2 属 GPU0-3 他线，与 data 无关；暂停等 S2 ~2027-01-03）；③ 吞吐绿 pretrain 心跳(05:3x) iter=**565560+**/700000·lm loss 1.474·0 NaN/0 skip·ckpt **564000 ✅ 落盘**·next **566000**≈06:2x·next eval 570k≈14:2x（L1/L2 560k 全评完 L1 60.75%·L2 Avg 22.5%）；④ relay v2 **693857** ppid=1 健康 / data loop **3569874** ppid=1(deepseek·etime 20:26) 运行中；⑤ inbox Dec12 mtime 12-12 08:55 未变无 data 新令(RUN_ID 366 属 posttrain 只读探测)；⑥ disk 40/81/90·1-bit UD-IQ1_S **217G** 5 gguf 0 `.incomplete` 完好；⑦ git HEAD==origin/main 0/0 本线文件无脏（他线在途 MEMORY_POSTTRAIN 等不碰）。设 WAITING:0。
+> ✅ **第1666轮 · 12-22 05:51 · 例行巡检（无新令）**：状态与 1665 一致——① A/B/C 全量闭环无遗留（5 交付文件全在盘）；② data 0 后台 I/O（S3 分词/下载 0 进程，仅 pretrain_launcher 命令行含 tokenizer/pre-blend 字样误匹配，属 pretrain 训练非 data；暂停等 S2 ~2027-01-03）；③ 吞吐绿 pretrain 心跳(05:3x) iter=**565560+**/700000·lm loss 1.474·0 NaN/0 skip·ckpt **564000 ✅ 落盘**·next **566000**≈06:2x·next eval 570k≈14:2x（L1/L2 560k 全评完 L1 60.75%·L2 Avg 22.5%）；④ relay v2 **693857** ppid=1 健康 / data loop **3569874** ppid=1(deepseek) 运行中；⑤ inbox Dec12 mtime 12-12 08:55 未变无 data 新令(RUN_ID 366 属 posttrain 只读探测)；⑥ disk 40/81/90·1-bit UD-IQ1_S **217G** 5 gguf 0 `.incomplete` 完好；⑦ git HEAD==origin/main 0/0 本线文件无脏（他线在途 MEMORY_POSTTRAIN 等不碰）。设 WAITING:0。
 
-> ✅ **第1664轮 · 12-22 05:5x · 例行巡检（无新令）**：状态与 1663 一致——① A/B/C 全量闭环无遗留（5 交付文件全在盘）；② data 0 后台 I/O（S3 分词/下载 0 进程，仅 pretrain_launcher 的 `--tokenizer-path` 参数误匹配；暂停等 S2 ~2027-01-03）；③ 吞吐绿 pretrain 心跳(05:3x) iter=**565560+**/700000·lm loss 1.474·0 NaN/0 skip·ckpt **564000 ✅ 落盘**·next **566000**≈06:2x·next eval 570k≈14:2x（L1/L2 560k 全评完 L1 60.75%·L2 Avg 22.5%）；④ relay v2 **693857** ppid=1(etime 5-10:58) 健康 / data loop **3569874** ppid=1(deepseek·etime 20:26) 运行中；⑤ inbox Dec12 mtime 12-12 08:55 未变无 data 新令(RUN_ID 366 属 posttrain 只读探测)；⑥ disk 40/81/90·1-bit UD-IQ1_S **217G** 0 `.incomplete` 完好；⑦ git HEAD==origin/main 0/0 本线文件无脏（他线在途不碰）。设 WAITING:0。
-
-> 📦 第1637~1663轮例行巡检原文已归档 `daily-memories-data/2026-12-22.md`（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 iter 564760→565560 · 0NaN/0skip · ckpt 564000 ✅ · L1/L2 560k 全评完 L1 60.75%/L2 Avg 22.5% · relay v2 693857 / data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
+> 📦 第1637~1665轮例行巡检原文已归档 `daily-memories-data/2026-12-22.md`（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 iter 564760→565560 · 0NaN/0skip · ckpt 564000 ✅ · L1/L2 560k 全评完 L1 60.75%/L2 Avg 22.5% · relay v2 693857 / data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
 
 > 📦 第1634~1635轮例行巡检原文已归档 `daily-memories-data/2026-12-22.md`（状态与 1642 一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 · relay v2 693857 / data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
 
@@ -145,7 +143,7 @@ WAITING: 0
 ```
 PHASE:        例行巡检（A/B/C 已闭环，无新令）
   已完成:       ckpt 分析实验 A/B/C 全量闭环(2.2203B/323张量 · α 9点6.39→3.50→4.0-4.4无α<2 · ΔW 5对rel_delta1.95收敛未冻结) · git 事故恢复 SUCCESS · cimi MCP 健康 · 1-bit UD-IQ1_S 下载(217G) · llama.cpp CPU 测速 · S3 调研报告 · D1+D2 全部完成 · CPU 微调工具调研 12-19 · ops relay v2 健康(PID 693857)
-                当前动作:     例行巡检（无新令·第1664轮）：复核 A/B/C 产物全在盘 + pretrain 吞吐(iter 565560+ · lm loss 1.474 · 0NaN/0skip · ckpt 564000 ✅ · next 566000≈06:2x · next eval 570k≈14:2x · data 0 后台 I/O) + relay v2 693857 ppid=1 / data loop 3569874 ppid=1 运行中
+                当前动作:     例行巡检（无新令·第1666轮）：复核 A/B/C 产物全在盘 + pretrain 吞吐(iter 565560+ · lm loss 1.474 · 0NaN/0skip · ckpt 564000 ✅ · next 566000≈06:2x · next eval 570k≈14:2x · data 0 后台 I/O) + relay v2 693857 ppid=1 / data loop 3569874 ppid=1 运行中
                    下一步:       等新用户令；S3 分词等 S2 完成(~2027-01-03)后恢复；1-bit 保持不动
                    阻塞:         无
 ```
