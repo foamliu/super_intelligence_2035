@@ -2,6 +2,8 @@
 
 WAITING: 0
 
+> ✅ **第1588轮 · 12-22 00:25 · 例行巡检（无新令）**：状态与 1587 一致——① A/B/C 全量闭环无遗留（4 产物全在盘）；② data 0 后台 I/O（tokenize/pre_blend/gen_blend 精确匹配 0 真实进程，仅 sglang detokenizer 属 GPU0-3 非本线；S3 分词 0 进程仍暂停等 S2 完成 ~2027-01-03）；③ 吞吐红线 ✅ 绿——pretrain iter≈**563350**/700000·lm loss ~1.46·step ~7.68s·两机 16 卡全活·next ckpt 564000≈12-22 01:4x（无三连>8.0s，上沿属 pretrain 自身 save/eval 争用非 data）；④ relay v2 **693857** ppid=1(etime 5d5h) 健康 / data loop **3569874** ppid=1(etime 15h) 活；⑤ inbox Dec12 RUN_ID=366 mtime 12-12 08:55 未变无 data 新令；⑥ disk 40/81/90·1-bit UD 217G 完好（UD-IQ1_S 5 文件）；⑦ git behind=0/ahead=0 已同步。设 WAITING:0。
+
 > ✅ **第1587轮 · 12-22 00:3x · 例行巡检（无新令）**：状态与 1586 一致——① A/B/C 全量闭环无遗留（4 产物全在盘）；② data 0 后台 I/O（tokenize/pre_blend/gen_blend 精确匹配 0 真实进程，S3 分词 0 进程仍暂停等 S2 完成 ~2027-01-03）；③ 吞吐红线 ✅ 绿——pretrain 心跳(00:21 12-22) iter≈**563350**/700000(worker 权威 563350@00:20:29)·lm loss 1.4810·grad norm 1.353(瞬时尖峰·前两轮 0.082/0.093)·0 NaN/0 skip·lr 1e-3(WSD stable)·step 7.82–8.16s·两机 16 卡全活·ckpt 562000 ✅·next ckpt **564000≈12-22 01:4x**·next eval 570k≈12-22 14:2x（上沿 8.16s 属 pretrain 自身 save/eval 争用非 data，data 0 IO 实锤）；④ relay v2 **693857** ppid=1(etime 5d5h) 健康 / data loop **3569874** ppid=1(etime 15h·deepseek 无 Forbidden) 活；⑤ inbox Dec12 RUN_ID=366 mtime 12-12 08:55 未变无 data 新令；⑥ disk 40/81/90·1-bit UD 217G 完好（0 .incomplete）；⑦ git behind=0/ahead=0 已同步。设 WAITING:0。
 
 > 📦 第1557~1581轮例行巡检原文已归档 `daily-memories-data/2026-12-21.md`（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 iter 562240→562700 无三连>8.0s 上沿属 pretrain 自身 save/L2 eval 争用非 data · relay v2 693857 / data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
