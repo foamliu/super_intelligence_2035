@@ -6,7 +6,7 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（18:08·12-21·例行巡检·无新令）**：训练健康——torchrun master **2003902**(.12 rank0) 全活·blockwise FP8·flash·0 NaN/0 skip·**ckpt 560000 已存盘 16:44:27**（`iter_0560000`+`hf_iter_560000`+`bz2b-560000-f16.gguf` 16:46 ✅·`latest_checkpointed_iteration.txt`=560000）·step ~7.9s·GPU util 885-931 TFLOP/s·16 卡全忙(mem ~75G/卡)·进程全活 ppid=1：relay v2 **693857** / data loop **3569874**(deepseek·exit 0·无 Forbidden·已推 a4adc5fc5f) / L1 autoq **1288663**（560k eval [5/6]）/ L2 autoq **2611414**（560k gsm8k [49/100]·acc 2.0%）/ pretrain loop **2403755**·inbox 空（仅 RUN 365/366 只读旧令·.12 SKIP）·next ckpt **562000≈21:0x**·next eval 570k（12-22 14:2x）。
+> 📋 **心跳（18:12·12-21·例行巡检·无新令）**：训练健康——torchrun master **2003902**(.12 rank0)+.29 node_rank=1 torchrun 3337202 全活·blockwise FP8·flash·0 NaN/0 skip·lm loss 1.490·**ckpt 560000 已存盘 16:44:27**（`iter_0560000`+`hf_iter_560000`+GGUF ✅·`latest_checkpointed_iteration.txt`=560000）·step 7.77–8.15s(主体~7.9s)·GPU util 885-932 TFLOP/s·16 卡全忙(mem ~75G/卡)·进程全活 ppid=1：relay v2 **693857** / data loop **3569874**(deepseek·无 Forbidden) / L1 autoq **1288663**（560k eval [5/6]）/ L2 autoq **2611414**（560k gsm8k [~49/100]·acc 2.0%）/ pretrain loop **2403755**·inbox 空（仅 RUN 365/366 只读旧令·.12 SKIP）·git 0/0·next ckpt **562000≈21:0x**·next eval 570k（12-22 14:2x）。
 
 > 📦 12-21 07:52~08:57 例行巡检心跳已归档 → daily-memories/2026-12-21.md（均无新令·训练 555950→556330 健康·0NaN·relay/data loop/L1+L2 autoq 均 ppid=1）
 
