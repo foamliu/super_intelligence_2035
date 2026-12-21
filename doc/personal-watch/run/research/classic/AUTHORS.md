@@ -6,6 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-21 16:0x · r510 · 16:00 时窗）**：作者 **1839** 人（编号最大 **1839**，本轮 **+14**：`#1125 Visual Genome` → **Ranjay Krishna / Yuke Zhu / Oliver Groth / Kenji Hata / Joshua Kravitz / Stephanie Chen / Yannis Kalantidis / David A. Shamma / Michael S. Bernstein**（9；论文时 Stanford University / TU Dresden / Yahoo Inc. / Snapchat Inc.〔PDF 首页〕；均只建档；既有 #1815 Justin Johnson / #1793 Li-Jia Li / #1795 Fei-Fei Li 增补代表作）；`#1126 Matching Networks` → **Timothy Lillicrap / Daan Wierstra**（2；论文时 Google DeepMind〔PDF 首页〕；均只建档；既有 #36 Oriol Vinyals / #603 Charles Blundell / #31 Koray Kavukcuoglu 增补代表作）；`#1127 SwAV` → **Julien Mairal / Priya Goyal / Piotr Bojanowski**（3；论文时 Inria / Facebook AI Research〔PDF 首页〕；均只建档；既有 #147 Mathilde Caron / #565 Ishan Misra / #1678 Armand Joulin 增补代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
+
 > **当前计数（2026-12-21 15:0x · r509 · 15:00 时窗）**：作者 **1825** 人（编号最大 **1825**，本轮 **+11**：#1122 CLEVR → **Justin Johnson**（1；论文时 Stanford University / Facebook AI Research〔PDF 首页〕；既有 #506 Bharath Hariharan / #1362 Laurens J. P. van der Maaten / #1795 Fei-Fei Li / #1649 C. Lawrence Zitnick / #271 Ross Girshick 增补代表作）；#1123 K-FAC → **James Martens / Roger Grosse**（2；论文时 Department of Computer Science, University of Toronto〔PDF 首页〕；PDF 首页明文 `jmartens@cs.toronto.edu` / `rgrosse@cs.toronto.edu`〔v7 2020 旧邮箱，仅记录不用于联系〕）；#1124 Long Range Arena → **Yi Tay / Samira Abnar / Yikang Shen / Dara Bahri / Philip Pham / Jinfeng Rao / Liu Yang / Donald Metzler**（8；论文时 Google Research / Google DeepMind〔PDF 首页〕；既有 #338 Mostafa Dehghani / #234 Sebastian Ruder 增补 #1124）；均只建档；X 252 不变）
 
 > **当前计数（2026-12-21 13:0x · r508 · 13:00 时窗）**：作者 **1814** 人（编号最大 **1814**，本轮 **+4**：#1119 Policy Gradient Methods → **David McAllester / Satinder Pal Singh / Yishay Mansour**（3；论文时 AT&T Labs–Research, Florham Park, NJ〔PDF 首页〕；PDF 首页未见邮箱明文 ⇒ 均只建档；语言：David McAllester / Satinder Pal Singh 英文〔判据=英文/印度姓名族属 + 美国机构〕、Yishay Mansour 英文〔判据=希伯来姓名族属 + 美国机构；英文兜底〕；既有 #26 Richard S. Sutton 增补 #1119）· #1120 A Natural Policy Gradient → **Sham M. Kakade**（1；论文时 Gatsby Computational Neuroscience Unit, London〔PDF 首页；2001 旧邮箱 `sham@gatsby.ucl.ac.uk` 不用于联系〕⇒ 只建档；语言=英文〔判据=印度姓名族属 + 英国机构；英文兜底〕）；#1121 Approximately Optimal Approximate RL → 既有 #1711 John C. Langford 增补 #1121，同 Sham M. Kakade #1814）· X 已核验 **252**（+0）· 已发信 **411**（本轮 **+0**：守 §4.5，本轮新收三篇均无 xianlun 中文版〔非 arXiv、无 arXiv ID ⇒ 不适用/均无〕⇒ 不发信；DO_NOT_EMAIL 0 新增）· 实质回信 **23 封 / 22 人 ≈5.60%** + 婉拒 4 = **27 封 / 25 人 ≈6.57%**（IMAP INBOX 119 较 r507 +1：msg119 Medium 营销，非回复；msg117 Qimin Xu 回 #383 已记）。
@@ -797,7 +799,7 @@
 |:--|:--|
 | 姓名 | Koray Kavukcuoglu |
 | 机构 | **Google DeepMind**（SVP）· Google 首席 AI 架构师 |
-| 代表论文 | DQN（Nature 2015，**二作**）· 早期 CNN 特征学习（NIPS 2013） |
+| 代表论文 | DQN（Nature 2015，**二作**）· 早期 CNN 特征学习（NIPS 2013）· **Matching Networks for One Shot Learning**（**#1126** 四作；NeurIPS 2016 29:3637–3645，arXiv:1606.04080v2） |
 | 邮箱 | **未找到**（无公开个人邮箱） |
 | 主页 | 未找到 |
 | X 账号 | **@koraykv**（核验：X 页 `og:description` = `SVP, Google DeepMind / Chief AI Architect, Google.`；`HTTP 200`） |
@@ -864,7 +866,7 @@
 |:--|:--|
 | 姓名 | Oriol Vinyals |
 | 机构 | **Discovery Loop**（联合创始人 & CTO，X bio 自述）· **224 Ventures** 合伙人；发表时 Google DeepMind VP、Gemini TL（1.0–4.0） |
-| 代表论文 | Sequence to Sequence Learning（arXiv `1409.3215`，二作）· Gemini（arXiv `2312.11805`，Gemini TL）· AlphaStar（X bio 自述参与） |
+| 代表论文 | Sequence to Sequence Learning（arXiv `1409.3215`，二作）· Gemini（arXiv `2312.11805`，Gemini TL）· AlphaStar（X bio 自述参与）· **Matching Networks for One Shot Learning**（**#1126** 一作；NeurIPS 2016 29:3637–3645，arXiv:1606.04080v2） |
 | 邮箱 | **未找到**（`research.google/people/oriolvinyals/` 实测 `404`；无个人主页可核 ⇒ 不发信） |
 | 主页 | 未找到（同上） |
 | X 账号 | **@OriolVinyalsML**（`200`；bio = `Co-founder & CTO of Discovery Loop; Partner, 224 Ventures / Past: Google DeepMind VP, Gemini TL (1.0 to 4.0), Alpha{Fold,Star,Code}, seq2seq, distillation` ⇒ 与 seq2seq / Gemini 作者身份一致） |
@@ -2620,7 +2622,7 @@
 |:--|:--|
 | 姓名 | Mathilde Caron（法文姓名族属 ⇒ 法文称谓问候 + 英文正文） |
 | 机构 | **Google Research**（IEEE Xplore 作者档案 affiliation = `Google Research`；DINO 发表时为 Inria / Facebook AI Research） |
-| 代表论文 | DINO / Emerging Properties in Self-Supervised Vision Transformers（arXiv `2104.14294`，**一作**，B 轨 #153） |
+| 代表论文 | DINO / Emerging Properties in Self-Supervised Vision Transformers（arXiv `2104.14294`，**一作**，B 轨 #153）· **Unsupervised Learning of Visual Features by Contrasting Cluster Assignments (SwAV)**（**#1127** 一作；NeurIPS 2020 33:9912–9924，arXiv:2006.09882v5） |
 | 邮箱 | **未采用**：仅论文 PDF 首页 `mathilde@fb.com`（2021 年旧域；她现已离开 Meta/FAIR ⇒ 视为失效，🚫 不发信）。**未找到现行个人邮箱** |
 | 主页 | **未找到个人主页**（`mathilde-caron.github.io` 实测 **`404`**） |
 | X 账号 | **未找到 X**（本轮未检索到可核实 handle，不猜） |
@@ -8021,7 +8023,7 @@
 |:--|:--|
 | 姓名 | Ishan Misra（印度姓名族属） |
 | 机构 | **Meta AI / FAIR**（Barlow Twins 作者块） |
-| 代表论文 | Barlow Twins（arXiv `2103.03230`，B 轨 **#602**，共同作者，ICML 2021）；CLIP 共同作者 |
+| 代表论文 | Barlow Twins（arXiv `2103.03230`，B 轨 **#602**，共同作者，ICML 2021）；CLIP 共同作者 · **Unsupervised Learning of Visual Features by Contrasting Cluster Assignments (SwAV)**（**#1127** 二作；NeurIPS 2020 33:9912–9924，arXiv:2006.09882v5） |
 | 邮箱 | **未找到明文邮箱**（该版 PDF 首页未给个人邮箱；不臆造） |
 | 主页 | **未验证**（不臆造） |
 | X 账号 | **未找到 X**（未发现可核验账号；不猜 handle） |
@@ -8516,7 +8518,7 @@
 |:--|:--|
 | 姓名 | Charles Blundell（英文姓名族属 ⇒ 英文信） |
 | 机构 | **Google DeepMind**（London, UK） |
-| 代表论文 | **PonderNet: Learning to Ponder**（`2107.05407`，B 轨 **#639**，末位作者，8th ICML Workshop on AutoML 2021） |
+| 代表论文 | **PonderNet: Learning to Ponder**（`2107.05407`，B 轨 **#639**，末位作者，8th ICML Workshop on AutoML 2021）· **Matching Networks for One Shot Learning**（**#1126** 二作；NeurIPS 2016 29:3637–3645，arXiv:1606.04080v2） |
 | 邮箱 | **cblundell@deepmind.com**（A 级：论文 PDF 首页明文，2026-12-05 提取；同论文已发一作 Banino ⇒ 本论文只建档不发） |
 | 主页 | 未定位个人主页（`charlesblundell.com` 经代理 `000`；不猜） |
 | X 账号 | **待核不认定**（`x.com/charlesblundell` 返回 `200`、`og:title`=`charles blundell (@charlesblundell) on X`，但仅 **8 followers**、无机构 bio ⇒ 无法强绑定 DeepMind 的 Charles Blundell，**不计数**） |
@@ -22569,7 +22571,7 @@
 |:--|:--|
 | 姓名 | Armand Joulin（`语言=法文(判据=姓名族属；未发信)`） |
 | 机构 | 论文时 **FAIR, Meta AI**〔PDF 首页 + OpenAlex〕 |
-| 代表论文 | ImageBind: One Embedding Space To Bind Them All（**#1079** 六作；CVPR 2023 pp.15180–15190，DOI `10.1109/CVPR52729.2023.01457`） |
+| 代表论文 | ImageBind: One Embedding Space To Bind Them All（**#1079** 六作；CVPR 2023 pp.15180–15190，DOI `10.1109/CVPR52729.2023.01457`）· **Unsupervised Learning of Visual Features by Contrasting Cluster Assignments (SwAV)**（**#1127** 末位；NeurIPS 2020 33:9912–9924，arXiv:2006.09882v5） |
 | 邮箱 | PDF 首页无明文邮箱（机构署名）⇒ 只建档 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -24095,7 +24097,7 @@
 |:--|:--|
 | 姓名 | Li-Jia Li（`语言=中文(判据=拼音姓名族属 + 美国 Princeton 机构；未发信)`） |
 | 机构 | 论文时 Department of Computer Science, Princeton University〔OpenAlex / Crossref〕；现况未核 |
-| 代表论文 | ImageNet: A Large-Scale Hierarchical Image Database（**#1113** 四作；CVPR 2009 pp.248–255） |
+| 代表论文 | ImageNet: A Large-Scale Hierarchical Image Database（**#1113** 四作；CVPR 2009 pp.248–255）· **Visual Genome: Connecting Language and Vision Using Crowdsourced Dense Image Annotations**（**#1125** 九作；IJCV 123(1):32–73，2017，arXiv:1602.07332v1） |
 | 邮箱 | PDF 未取（IEEE closed；不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -24121,7 +24123,7 @@
 |:--|:--|
 | 姓名 | Fei-Fei Li（`语言=中文(判据=华人姓名族属 + 美国 Princeton 机构；未发信)`） |
 | 机构 | 论文时 Department of Computer Science, Princeton University〔OpenAlex / Crossref〕；现况未核 |
-| 代表论文 | ImageNet: A Large-Scale Hierarchical Image Database（**#1113** 末位；CVPR 2009 pp.248–255）· **CLEVR: A Diagnostic Dataset for Compositional Language and Elementary Visual Reasoning**（**#1122** 四作；CVPR 2017 pp.1988–1997，arXiv:1612.06890v1） |
+| 代表论文 | ImageNet: A Large-Scale Hierarchical Image Database（**#1113** 末位；CVPR 2009 pp.248–255）· **CLEVR: A Diagnostic Dataset for Compositional Language and Elementary Visual Reasoning**（**#1122** 四作；CVPR 2017 pp.1988–1997，arXiv:1612.06890v1）· **Visual Genome: Connecting Language and Vision Using Crowdsourced Dense Image Annotations**（**#1125** 末位；IJCV 123(1):32–73，2017，arXiv:1602.07332v1） |
 | 邮箱 | PDF 未取（IEEE closed；不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -24382,7 +24384,7 @@
 |:--|:--|
 | 姓名 | Justin Johnson（`语言=英文(判据=英语姓名族属 + 美国 Stanford / FAIR 机构；未发信)`） |
 | 机构 | 论文时 Stanford University / Facebook AI Research〔PDF 首页〕；第一作者标注工作完成于 FAIR 实习期间；现况未核 |
-| 代表论文 | CLEVR: A Diagnostic Dataset for Compositional Language and Elementary Visual Reasoning（**#1122** 一作；CVPR 2017 pp.1988–1997，arXiv:1612.06890v1） |
+| 代表论文 | CLEVR: A Diagnostic Dataset for Compositional Language and Elementary Visual Reasoning（**#1122** 一作；CVPR 2017 pp.1988–1997，arXiv:1612.06890v1）· **Visual Genome: Connecting Language and Vision Using Crowdsourced Dense Image Annotations**（**#1125** 四作；IJCV 123(1):32–73，2017，arXiv:1602.07332v1） |
 | 邮箱 | PDF 首页未见邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（`web.eecs.umich.edu/~justincj/` 本轮 `404` / `justinjohnson.org` 超时；不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -24518,3 +24520,185 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**信息检索 / 长上下文高效 Transformer / 评测基准** → serves **pretrain / harness / zhulong / data / vision / designflow / posttrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1826. Ranjay Krishna（待跟踪（只建档）· Visual Genome #1125 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ranjay Krishna（`语言=英文(判据=印度姓名族属 + 美国 Stanford 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Stanford University〔PDF 首页〕；现况未核 |
+| 代表论文 | Visual Genome: Connecting Language and Vision Using Crowdsourced Dense Image Annotations（**#1125** 一作；IJCV 123(1):32–73，2017，arXiv:1602.07332v1） |
+| 邮箱 | PDF 首页明文 2016 旧邮箱 `ranjaykrishna@cs.stanford.edu`（仅记录，不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**密集视觉标注 / 场景图 / 视觉问答** → serves **vision / data / harness / designflow / posttrain / zhulong / pretrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1827. Yuke Zhu（待跟踪（只建档）· Visual Genome #1125 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yuke Zhu（`语言=中文(判据=拼音姓名族属 + 美国 Stanford 机构；未发信)`） |
+| 机构 | 论文时 Stanford University〔PDF 首页〕；现况未核 |
+| 代表论文 | Visual Genome: Connecting Language and Vision Using Crowdsourced Dense Image Annotations（**#1125** 二作；IJCV 123(1):32–73，2017，arXiv:1602.07332v1） |
+| 邮箱 | PDF 首页未见邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**机器人视觉 / 密集场景理解 / 场景图** → serves **vision / data / harness / designflow / posttrain / zhulong / pretrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1828. Oliver Groth（待跟踪（只建档）· Visual Genome #1125 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Oliver Groth（`语言=德文称谓问候+英文正文(判据=德文姓名族属 + 德国 TU Dresden 机构；未发信)`） |
+| 机构 | 论文时 Technische Universität Dresden（Dresden University of Technology）〔PDF 首页〕；现况未核 |
+| 代表论文 | Visual Genome: Connecting Language and Vision Using Crowdsourced Dense Image Annotations（**#1125** 三作；IJCV 123(1):32–73，2017，arXiv:1602.07332v1） |
+| 邮箱 | PDF 首页未见邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**视觉关系 / 密集标注 / 场景图** → serves **vision / data / harness / designflow / posttrain / zhulong / pretrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1829. Kenji Hata（待跟踪（只建档）· Visual Genome #1125 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kenji Hata（`语言=日文(判据=日语姓名族属 + 美国 Stanford 机构；未发信)`） |
+| 机构 | 论文时 Stanford University〔PDF 首页〕；现况未核 |
+| 代表论文 | Visual Genome: Connecting Language and Vision Using Crowdsourced Dense Image Annotations（**#1125** 五作；IJCV 123(1):32–73，2017，arXiv:1602.07332v1） |
+| 邮箱 | PDF 首页未见邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**密集图像标注 / 视觉问答数据** → serves **vision / data / harness / designflow / posttrain / zhulong / pretrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1830. Joshua Kravitz（待跟踪（只建档）· Visual Genome #1125 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Joshua Kravitz（`语言=英文(判据=英语姓名族属 + 美国 Stanford 机构；未发信)`） |
+| 机构 | 论文时 Stanford University〔PDF 首页〕；现况未核 |
+| 代表论文 | Visual Genome: Connecting Language and Vision Using Crowdsourced Dense Image Annotations（**#1125** 六作；IJCV 123(1):32–73，2017，arXiv:1602.07332v1） |
+| 邮箱 | PDF 首页未见邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**密集视觉标注 / 场景图数据** → serves **vision / data / harness / designflow / posttrain / zhulong / pretrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1831. Stephanie Chen（待跟踪（只建档）· Visual Genome #1125 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Stephanie Chen（`语言=中文(判据=华裔姓氏 Chen + 美国 Stanford 机构；未发信)`） |
+| 机构 | 论文时 Stanford University〔PDF 首页〕；现况未核 |
+| 代表论文 | Visual Genome: Connecting Language and Vision Using Crowdsourced Dense Image Annotations（**#1125** 七作；IJCV 123(1):32–73，2017，arXiv:1602.07332v1） |
+| 邮箱 | PDF 首页未见邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**密集视觉标注 / 场景图数据** → serves **vision / data / harness / designflow / posttrain / zhulong / pretrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1832. Yannis Kalantidis（待跟踪（只建档）· Visual Genome #1125 八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yannis Kalantidis（`语言=英文(判据=希腊姓名族属 + 美国 Yahoo 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Yahoo Inc.〔PDF 首页〕；现况未核 |
+| 代表论文 | Visual Genome: Connecting Language and Vision Using Crowdsourced Dense Image Annotations（**#1125** 八作；IJCV 123(1):32–73，2017，arXiv:1602.07332v1） |
+| 邮箱 | PDF 首页未见邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**视觉检索 / 密集标注 / 场景图** → serves **vision / data / harness / designflow / posttrain / zhulong / pretrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1833. David A. Shamma（待跟踪（只建档）· Visual Genome #1125 十作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | David A. Shamma（`语言=英文(判据=中东姓名族属 + 美国 Yahoo 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Yahoo Inc.〔PDF 首页〕；现况未核 |
+| 代表论文 | Visual Genome: Connecting Language and Vision Using Crowdsourced Dense Image Annotations（**#1125** 十作；IJCV 123(1):32–73，2017，arXiv:1602.07332v1） |
+| 邮箱 | PDF 首页未见邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**多媒体 / 视觉数据与标注** → serves **vision / data / harness / designflow / posttrain / zhulong / pretrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1834. Michael S. Bernstein（待跟踪（只建档）· Visual Genome #1125 十一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Michael S. Bernstein（`语言=英文(判据=英语姓名族属 + 美国 Stanford 机构；未发信)`） |
+| 机构 | 论文时 Stanford University〔PDF 首页〕；现况未核 |
+| 代表论文 | Visual Genome: Connecting Language and Vision Using Crowdsourced Dense Image Annotations（**#1125** 十一作；IJCV 123(1):32–73，2017，arXiv:1602.07332v1） |
+| 邮箱 | PDF 首页未见邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**人机交互 / 众包标注 / 数据质量** → serves **data / harness / designflow / vision / posttrain / zhulong / pretrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1835. Timothy Lillicrap（待跟踪（只建档）· Matching Networks #1126 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Timothy Lillicrap（`语言=英文(判据=英语姓名族属 + 英国 Google DeepMind 机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind〔PDF 首页〕；现况未核 |
+| 代表论文 | Matching Networks for One Shot Learning（**#1126** 三作；NeurIPS 2016 29:3637–3645，arXiv:1606.04080v2） |
+| 邮箱 | PDF v2 首页明文 2016/2017 旧邮箱 `countzero@google.com`（仅记录，不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**深度 RL / 注意力记忆 / 小样本学习** → serves **posttrain / vision / harness / pretrain / zhulong / data / designflow**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1836. Daan Wierstra（待跟踪（只建档）· Matching Networks #1126 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Daan Wierstra（`语言=荷兰语称谓问候+英文正文(判据=荷兰姓名族属 + 英国 Google DeepMind 机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind〔PDF 首页〕；现况未核 |
+| 代表论文 | Matching Networks for One Shot Learning（**#1126** 五作；NeurIPS 2016 29:3637–3645，arXiv:1606.04080v2） |
+| 邮箱 | PDF 首页明文 2016 旧邮箱 `wierstra@google.com`（仅记录，不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**强化学习 / 生成模型 / 变分推断 / 注意力与记忆** → serves **posttrain / pretrain / zhulong / vision / harness / data / designflow**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1837. Julien Mairal（待跟踪（只建档）· SwAV #1127 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Julien Mairal（`语言=法文称谓问候+英文正文(判据=法文姓名族属 + 法国 Inria 机构；未发信)`） |
+| 机构 | 论文时 Inria（Univ. Grenoble Alpes, Inria, CNRS, Grenoble INP, LJK）〔PDF 首页〕；现况未核 |
+| 代表论文 | Unsupervised Learning of Visual Features by Contrasting Cluster Assignments (SwAV)（**#1127** 三作；NeurIPS 2020 33:9912–9924，arXiv:2006.09882v5） |
+| 邮箱 | PDF v5 首页仅通讯邮箱 `mathilde@fb.com`〔2021 旧邮箱，不用于联系〕；个人明文邮箱未见（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**自监督表征 / 在线聚类 / 优化与稀疏编码** → serves **vision / pretrain / data / zhulong / harness / posttrain / designflow**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1838. Priya Goyal（待跟踪（只建档）· SwAV #1127 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Priya Goyal（`语言=英文(判据=印度姓名族属 + 美国 Facebook AI Research 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Facebook AI Research〔PDF 首页〕；现况未核 |
+| 代表论文 | Unsupervised Learning of Visual Features by Contrasting Cluster Assignments (SwAV)（**#1127** 四作；NeurIPS 2020 33:9912–9924，arXiv:2006.09882v5） |
+| 邮箱 | PDF v5 首页未见其个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**大规模训练工程 / 自监督视觉 / 分布式训练** → serves **vision / pretrain / harness / data / zhulong / posttrain / designflow**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1839. Piotr Bojanowski（待跟踪（只建档）· SwAV #1127 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Piotr Bojanowski（`语言=英文(判据=波兰姓名族属 + 法国 Inria / 美国 FAIR 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Facebook AI Research〔PDF 首页〕；现况未核 |
+| 代表论文 | Unsupervised Learning of Visual Features by Contrasting Cluster Assignments (SwAV)（**#1127** 五作；NeurIPS 2020 33:9912–9924，arXiv:2006.09882v5） |
+| 邮箱 | PDF v5 首页未见其个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**自监督表征 / 聚类对比学习 / 多模态** → serves **vision / pretrain / data / zhulong / harness / posttrain / designflow**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
