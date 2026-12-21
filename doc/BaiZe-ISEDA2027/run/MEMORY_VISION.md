@@ -1,64 +1,10 @@
   WAITING: 0
 
-  > 🚀 opencode session 2026-12-21 11:5x · **心跳·JSON 修复 + 全部交付 ✅·无新令·系统稳定**：
-  > 修复 `reports/new_benchmarks_survey_20261220.json` 语法错误（meta 块缺少闭合 `}`，导致 JSON 不可解析；已修复并验证 `json.load` OK，commit `7dba111099`）。
-  > 12-20 用户令（4 新评测集调研）✅（TB4.1 66题需适配 / TB-Science 70题需适配 / OSWorld 108题 BLOCKED(无KVM) / DeepSWE 113题需适配）· 12-19 用户令（L2 61.2% · SWE-bench 78.0% · 吞吐 15.0-15.6）✅ · server PID 758259 port 8188 health=200 · MCP :8092 alive(406) · GPU6+7 idle(44GB each 0% util, server loaded) · GPU4-5=posttrain SFT 99-100%（不碰）· GPU0-3=root sglang(0% idle，不碰) · load~176 · RAM 670GB avail · Docker 24.0.7 ✅ · 无 /dev/kvm ❌ · ops inbox RUN 366=已处理(非本线 SKIP) · loop PID 2121613 运行中(2d20h) · TASK/MEMORY 已 fetch+checkout origin/main · 全部旧活跃令仍 ✅。
+  > 🚀 opencode session 2026-12-21 11:49 · **心跳·全部交付 ✅·无新令·系统稳定**：
+  > 12-20 用户令（4 新评测集调研）✅（TB4.1 66题需适配 / TB-Science 70题需适配 / OSWorld 108题 BLOCKED(无KVM) / DeepSWE 113题需适配）· 12-19 用户令（L2 61.2% · SWE-bench 78.0% · 吞吐 15.0-15.6）✅ · server PID 758259 port 8188 health=200（etime 1d03h22m）· MCP :8092 alive(406) · GPU6+7 idle(44GB each 0% util, server loaded) · GPU4-5=posttrain SFT 100%（不碰）· GPU0-3=root sglang(0% idle，不碰) · load~170 · RAM 671GB avail · Docker 24.0.7 ✅ · 无 /dev/kvm ❌ · ops inbox RUN 366=已处理(非本线 SKIP) · loop PID 2121613 运行中(2d20h) · TASK/MEMORY 已 fetch+checkout origin/main · research daily 12-21：SightLine(#2612.28565) 认证注入测试建议（输入参考·非新令）· 全部旧活跃令仍 ✅。
   > **WAITING: 0**。
 
   > 📦 12-21 00:03–11:24 的逐次心跳已归档至 `daily-memories-vision/2026-12-21.md`。MEMORY 仅保留最新心跳 + 关键交付节点。
-  > **WAITING: 0**。
-
-  > 🚀 opencode session 2026-12-21 11:24 · **心跳·全部交付 ✅·无新令·系统稳定**：
-  > 12-20 用户令（4 新评测集调研）✅（TB4.1 66题需适配 / TB-Science 70题需适配 / OSWorld 108题 BLOCKED(无KVM) / DeepSWE 113题需适配）· 12-19 用户令（L2 61.2% · SWE-bench 78.0% · 吞吐 15.0-15.6）✅ · server PID 758259 port 8188 health=200（etime 1d02h58m）· MCP :8092 alive(406) · GPU6+7 idle(44GB each 0% util, server loaded) · GPU4-5=posttrain SFT 100%（不碰）· GPU0-3=root sglang(0% util idle，不碰) · load~176 · RAM 671GB avail · Docker 24.0.7 ✅ · 无 /dev/kvm ❌ · ops inbox RUN 366=已处理(非本线 SKIP) · loop PID 2121613 运行中(2d20h) · TASK/MEMORY 已 fetch+checkout origin/main · 全部旧活跃令仍 ✅。
-  > **WAITING: 0**。
-
-  > 📦 12-21 00:03–11:12 的逐次心跳已归档至 `daily-memories-vision/2026-12-21.md`。MEMORY 仅保留最新心跳 + 关键交付节点。
-  > **WAITING: 0**。
-
-  > 🚀 opencode session 2026-12-21 10:5x · **12-20 用户令（4 新评测集调研）独立复核重跑 ✅**：
-  > 本轮从零用 cimi_search 独立搜了 5 条 query（TB4.1 / TBS 0.1 / OSWorld V2.1 / DeepSWE / OSWorld Docker KVM 需求），确认数据与前一轮一致。
-  > 关键结论：TB4.1(66题,CPU-only 63) 需装 Harbor + Docker ✅ / TBS 0.1(70题) 同 infra ✅ / OSWorld 2.1(108题) BLOCKED(/dev/kvm 不可访问) / DeepSWE(113题) 需适配但本地1-bit极慢(7-28天)推荐cloud。
-  > ETA: TB4.1 13-30h / TBS 11-25h / OSWorld BLOCKED / DeepSWE 7-28天(本地) 或 ~8h $156(cloud)。
-  > 产出：`reports/report_new_benchmarks_survey_zh.html`（已覆盖更新）+ `reports/new_benchmarks_survey_20261220.json`（原始数字）。
-  > 本机环境确认：Docker v24 ✅ · KVM ❌ · harbor 未装 · 128核/755GB RAM · load~172 · GPU6+7 近满(44/43GB)。
-
-  > 🚀 opencode session 2026-12-21 10:46 · **心跳·全部交付 ✅·无新令·系统稳定**：
-  > 12-20 用户令（4 新评测集调研）✅（TB4.1 66题需适配 / TB-Science 70题需适配 / OSWorld 108题 BLOCKED(无KVM) / DeepSWE 113题需适配）· 12-19 用户令（L2 61.2% · SWE-bench 78.0% · 吞吐 15.0-15.6）✅ · server PID 758259 port 8188 health=200 · MCP :8092 alive(406) · GPU6+7 idle(44GB each 0% util) · GPU4-5=posttrain SFT 100%（不碰）· GPU0-3=root sglang(0% util idle，不碰) · load~174 · RAM 671GB avail · ops inbox RUN 366=posttrain 本线 SKIP · loop PID 2121613 运行中(2d19h) · TASK/MEMORY 在 git ✅（已 fetch+checkout origin/main） · 全部旧活跃令仍 ✅。
-  > **WAITING: 0**。
-
-  > 📦 12-21 00:03–10:2x 的逐次心跳已归档至 `daily-memories-vision/2026-12-21.md`。MEMORY 仅保留最新心跳 + 关键交付节点。
-  > **WAITING: 0**。
-
-  > 📦 12-21 00:03–10:3x 的逐次心跳已归档至 `daily-memories-vision/2026-12-21.md`。MEMORY 仅保留最新心跳 + 关键交付节点。
-
-  > 🚀 opencode session 2026-12-21 10:3x · **12-20 用户令（4 新评测集调研）复核验证 + 增补 ✅**：
-  > 本轮用 cimi_search 对 4 集做了独立复核验证（4 queries），确认前一轮数据准确，并增补：
-  > - TB 4.1：补 7 类别分布（SW18/Sci14/ML11/Ops9/HW5/Sec5/Media4）、8h limit、avg@3 评分、mini-swe-agent harness
-  > - TB-Science 0.1：补 DOI(10.5281/zenodo.22110254)、Stanford 主导、GitHub repo(ZiyaoLi/terminal-bench-science)、920→70 入选率
-  > - OSWorld 2.1：确认 Docker VM(xlangai/v2-image@osworld-v2.1)、Python 3.12+、326 validation tests
-  > - DeepSWE：修正 v1.1 日期(2026-09-22)、补 arXiv:2607.07946
-  > 报告 `reports/report_new_benchmarks_survey_zh.html` + JSON 已更新 · 12-19 用户令仍 ✅ · server PID 758259 port 8188 · MCP :8092 · GPU6+7 idle · **WAITING: 0**。
-
-  > 🚀 opencode session 2026-12-21 09:37 · **心跳·全部交付 ✅·无新令·系统稳定**：
-  > 12-20 用户令（4 新评测集调研）✅（TB4.1 66题需适配 / TB-Science 70题需适配 / OSWorld 108题 BLOCKED(无KVM) / DeepSWE 113题需适配；ETA 已基于 token 吞吐模型给出） · 12-19 用户令（L2 61.2% · SWE-bench 78.0% · 吞吐 15.0-15.6）✅ · server PID 758259 port 8188 health=200（DSV41 1-bit + DSpark spec · ngl27 ncmoe10 · etime ~1d01h）· MCP :8092 alive(406) · GPU6+7 idle(44GB each 0% util) · GPU4-5=posttrain SFT 99-100%（不碰）· GPU0-3=root sglang(0% util idle，不碰) · load~176 · RAM 670GB avail · Docker 24.0.7 ✅ / 无 /dev/kvm ❌ / uv 0.13.10 ✅ · ops inbox 无新 RUN（RUN 366=posttrain 已 SKIP） · loop PID 2121613 运行中(2d19h) · TASK/MEMORY 在 git ✅（已 fetch+checkout origin/main） · research daily 12-21：SightLine(#2612.28565) 认证注入测试建议（输入参考·非新令） · 全部旧活跃令仍 ✅。
-  > **WAITING: 0**。
-
-  > 📦 12-21 00:03–09:28 的逐次心跳已归档至 `daily-memories-vision/2026-12-21.md`。MEMORY 仅保留最新心跳 + 关键交付节点。
-
-  > 🚀 opencode session 2026-12-21 00:3x · **12-20 用户令（4 新评测集调研）全部交付 ✅**：
-  > **交付物**：`reports/report_new_benchmarks_survey_zh.html`（中文 HTML，4 集对比表+可行性+ETA+检索日志）+ `reports/new_benchmarks_survey_20261220.json`（原始数据）。
-  > **四集结论**：
-  > - **TB 4.1**（66 题，Harbor 框架）→ <span>需适配</span>（缺 Docker Compose / Python 3.12 / Harbor）→ 可跑 CPU-only 63 题，本地 1-bit ETA ≈ 55–110h
-  > - **TB-Science 0.1**（70 题，5 科学领域）→ 需适配（同 TB 4.1）→ 本地 ETA ≈ 40–80h
-  > - **OSWorld 2.1**（108 题，桌面 VM）→ **BLOCKED**（无 /dev/kvm）→ 本机不可跑，需 AWS
-  > - **DeepSWE**（113 题，91 repos 5 语言）→ 需适配（缺 Docker Compose / Python 3.12 / Pier）→ 本地 ETA ≈ 48–96h
-  > **推荐顺序**：DeepSWE（最接近 SWE-bench 经验）→ TB 4.1 → TB-Science 0.1 → OSWorld（仅限 AWS）
-  > **调研方法**：cimi_search 6 次 web 检索（官方源可核验）+ .17 本机环境实测（Docker 24.0.7 ✅ / 无 KVM ❌ / Python 3.10 ⚠️ / uv ✅ / Harbor+Pier 未装 ❌）
-  > 12-19 用户令仍 ✅ 不变（L2 61.2% · SWE-bench 78.0% · 吞吐 15.0-15.6）· server PID 758259 port 8188 · MCP :8092 alive · GPU6+7 idle · GPU4-5=posttrain SFT 100%（不碰）· **WAITING: 0**。
-
-  > 📦 12-20 07:14–16:3x 的逐次心跳已归档至 `daily-memories-vision/2026-12-20.md`。MEMORY 仅保留最新心跳 + 关键交付节点。
-
-> 📦 12-20 07:14–09:5x 的逐次心跳已归档至 `daily-memories-vision/2026-12-20.md`。MEMORY 仅保留最新心跳 + 关键交付节点。
 
 > 🚀 opencode session 2026-12-20 08:2x · **ik_llama.cpp + mlock 未测项已完成 · mlock 无需 sudo · gen 9.9 t/s avg (+4-8% vs 9.5) · 已知最高仍 15.0-15.6**：
  > **12-19 用户令未测项**（ik_llama.cpp + `--mlock`）已测：4 runs，gen t/s = 9.42-10.36（avg 9.9），vs 无 mlock 9.39-9.63 = +3-10% modest 提升。
@@ -99,7 +45,7 @@
 | 当前动作 | 12-19 用户令全部完成 + ik+mlock 未测项已完成。server PID 758259 port 8188 仍在运行。 |
 | 下一步 | ① 全部旧活跃令仍 ✅（波形 VQA 三阶段、12-08 HTML 报告、12-01 方案调研等）· ② server 可按需停或留 |
 | 阻塞 | 无硬阻塞。SWE-bench 7 no_patch 中 3 个（12262/8475/9461）= 持续性 infra 异常（4s 空退出，补跑仍如此），4 个 = 能力限制（timeout/empty）。4 failed = 能力限制。 |
-| 更新 | **2026-12-21 (09:51)**：心跳·全部交付 ✅·无新令·server PID 758259 port 8188 health=200(etime 1d01h)·MCP :8092 alive(406)·load~172·GPU6+7 idle(44GB each 0% util)·GPU0-3=root sglang·GPU4-5=posttrain SFT 100%（不碰）·RAM 670GB avail·ops inbox 无新 RUN（RUN 366=posttrain 本线 SKIP）·全部旧活跃令仍 ✅。 |
+| 更新 | **2026-12-21 (11:49)**：心跳·全部交付 ✅·无新令·server PID 758259 port 8188 health=200(etime 1d03h22m)·MCP :8092 alive(406)·load~170·GPU6+7 idle(44GB each 0% util)·GPU0-3=root sglang·GPU4-5=posttrain SFT 100%（不碰）·RAM 671GB avail·ops inbox 无新 RUN（RUN 366=posttrain 本线 SKIP）·全部旧活跃令仍 ✅。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
