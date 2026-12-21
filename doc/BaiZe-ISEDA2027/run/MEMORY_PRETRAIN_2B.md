@@ -6,6 +6,8 @@
 
 > **WAITING: 0**
 
+> 📋 **心跳（08:04·12-21·例行巡检·无新令）**：训练健康——**iter=556050**（worker 权威@08:03:29，7.71s/step）·lm loss **1.508**·grad norm 0.119·loss scale 1.0·**0 NaN / 0 skip**·lr 1e-3·Step Time 7.67–8.15s / GPU util 889–945 TFLOP/s·两机 16 卡 94–100% util / ~75GB（.12/.29 均健康）·进程全活 ppid=1：relay v2 **693857**(4d13h) / data loop **520833**(deepseek·3d19h) / L1 autoq **1288663** / L2 autoq **2611414**·ckpt **556000** ✅（latest；next **558000≈08:15**）·inbox mtime 12-12 08:55 未变·RUN_ID 366 已闭环·**无新令**·next eval **560k≈16:40**·⚠️ 共享树 stuck rebase（`.git/rebase-merge` 仅 autostash，别线残留）→ 按纪律不动，本线 worktree 隔离推送。观察不干预。
+
 > 📋 **心跳（07:59·12-21·例行巡检·无新令）**：训练健康——**iter=556020**（worker 权威@07:59:34，7.91s/step）·lm loss **1.516**·grad norm 0.085·loss scale 1.0·**0 NaN / 0 skip**·lr 1e-3·Step Time 7.67–8.12s / GPU util 893–945 TFLOP/s·进程全活 ppid=1：relay v2 **693857**(4d13h) / data loop **520833**(deepseek·3d19h) / L1 autoq **1288663** / L2 autoq **2611414**·ckpt **556000** ✅（07:56 落盘；next **558000≈08:15**）·inbox mtime 12-12 08:55 未变·RUN_ID 366 已闭环·**无新令**·next eval **560k≈16:40**。观察不干预。
 
 > 📋 **心跳（07:52·12-21·例行巡检·无新令）**：训练健康——**iter≈555950**（worker 权威 555640@07:09:21，~7.9s/step 外推；master log 尾 07:50 新鲜 Step Time 7.71–8.66s）·lm loss **1.515**·grad norm 0.086·loss scale 1.0·**0 NaN / 0 skip**·lr 1e-3·GPU util 837–940 TFLOP/s·进程全活 ppid=1：relay v2 **693857**(4d13h) / data loop **520833**(deepseek·3d19h) / L1 autoq **1288663** / L2 autoq **2611414**·ckpt **554000** ✅（latest；next **556000≈08:00**）·inbox mtime 12-12 08:55 未变·RUN_ID 366 已闭环·**无新令**·next eval **560k≈16:40**。观察不干预。
