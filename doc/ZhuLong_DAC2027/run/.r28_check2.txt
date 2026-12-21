@@ -1,0 +1,10 @@
+===roster sha===
+11a4e1d14f519f8915e8f5620a452dfae46172272bfae58482626ca664fa0cde  /nasdata/app.e0031982/code/EDA-Flow-Bench/eval/cases_lite.txt
+===EDA-Flow-Bench HEAD===
+da409bb7246a5ab0d06b9ec18e427b13fc166fe6
+===FUSE check in log===
+0
+===zhulong_loop PID===
+    PID     ELAPSED CMD
+1469376 10-18:49:00 bash /nasdata/app.e0031982/code/super_intelligence_2035/doc/ZhuLong_DAC2027/run/zhulong_loop.sh
+===status verdicts===
