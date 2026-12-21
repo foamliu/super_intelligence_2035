@@ -243,11 +243,11 @@ report_bytes: $REPORT_BYTES
 EOF
 echo "[finalize] FINALIZE_DONE.txt written"
 
-# git 提交推送（仅本线文件；先 pull --rebase --autostash 避免冲突）
+# git 提交推送（仅本线文件；先 reset --mixed 对齐远端，避免 pull --rebase --autostash 丢别线在途文件）
 cd "$REPO"
-echo "[finalize] git pull --rebase --autostash ..."
-https_proxy="$PROXY" http_proxy="$PROXY" git pull --rebase --autostash origin main 2>&1 | tail -3 || \
-  echo "[finalize] WARN: git pull failed (continue to commit)"
+echo "[finalize] git reset --mixed origin/main ..."
+https_proxy="$PROXY" http_proxy="$PROXY" git reset --mixed origin/main 2>&1 | tail -3 || \
+  echo "[finalize] WARN: git reset failed (continue to commit)"
 git add -- \
   doc/BaiZe-ISEDA2027/run/data/DATA_MAPPING.md \
   doc/BaiZe-ISEDA2027/reports/report_data_mapping_zh.html \
