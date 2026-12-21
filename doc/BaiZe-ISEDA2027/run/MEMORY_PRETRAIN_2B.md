@@ -6,7 +6,7 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（01:07·12-22·例行巡检·无新令）**：训练健康——iter=**~563700**/700000（worker 权威 563490@00:38:58，master log 01:05 仍连续写 Step Time 7.84–8.41s·GPU 862–924 TFLOP/s·迭代持续推进无停滞）·**0 NaN/0 skip**·lr 1e-3(WSD stable)·loss scale 1.0·blockwise FP8·flash·两机 16 卡全活（.12 8卡 util 53–100%·mem ~75G/卡）·**ckpt 562000 ✅**（latest_checkpointed_iteration.txt=562000·iter_0562000+iter_0560000+hf_iter_560000 ✅）·进程全活 ppid=1：relay v2 **693857**(5d6h·state=366) / data loop **3569874**(deepseek·无 Forbidden) / L1 autoq **1288663**(560k ✅60.75%·sleep) / L2 autoq **2611414**(560k ✅Avg 22.5%·sleep 待 570k) / pretrain loop **2403755**·train.sh 1987411(.12 rank0·torchrun 2003902·master_addr 10.239.2.12)+.29 rank1 全活·inbox 无新令(RUN 366 只读·mtime 12-12·last_run_id .12=.17=366)·HEAD=origin/main 5e71cc357c 已同步·next ckpt **564000≈12-22 01:4x**·next eval 570k(12-22 14:2x)。
+> 📋 **心跳（01:17·12-22·例行巡检·无新令）**：训练健康——iter=**~563780**/700000（worker 权威 563490@00:38:58·外推 +288 步@7.9s·master log 01:14 仍连续写 Step Time 7.74–8.41s·GPU 862–936 TFLOP/s）·**0 NaN/0 skip**·lm loss 1.466–1.484·grad norm 0.075–0.105(瞬时尖峰已回落)·lr 1e-3(WSD stable)·loss scale 1.0·blockwise FP8·flash·**两机 16 卡全活实测**（.12 8卡 util 94–100%·mem ~75G/卡；.29 8卡 util 96–100%·mem ~75G/卡）·**ckpt 562000 ✅**（latest_checkpointed_iteration.txt=562000·iter_0562000+iter_0560000+hf_iter_560000 ✅）·进程全活 ppid=1：relay v2 **693857**(5d6h·state=366) / data loop **3569874**(deepseek·无 Forbidden) / L1 autoq **1288663**(560k ✅60.75%·sleep 300s) / L2 autoq **2611414**(560k ✅Avg 22.5%·sleep 300s 待 570k) / pretrain loop **2403755**·train.sh 1987411(.12 rank0)+torchrun 2003902(master_addr 10.239.2.12)+.29 rank1 全活·inbox 无新令(RUN 366 只读·mtime 12-12·last_run_id .12=.17=366)·git behind=0 已同步·next ckpt **564000≈01:46**·next eval 570k(12-22 14:2x)。
 
 > 📦 12-22 00:03 + 12-21 22:28~23:56 例行巡检心跳已归档 → daily-memories/2026-12-{21,22}.md（均无新令·训练 562240→563280 健康·0NaN/0skip·lm loss 1.46-1.48·ckpt 562000 ✅·relay v2 693857/data loop 3569874 deepseek/L1 autoq 1288663 560k 60.75%/L2 autoq 2611414 560k Avg 22.5% 均 ppid=1）
 
@@ -40,8 +40,8 @@
 
 > 📋 **#5300 心跳（13:24·12-07）· ✅ S1/S2 重叠.npy文档级实测任务闭合** · 实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · 逐类web 1.14%/code 0.07%/math 18.51% · vs #4221旧52.16%→降幅48.0pp · **交付**：reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html + pretrain/measure_s1s2_overlap_npy.py
 
-## 进度快照（#563490 · 2026-12-22 01:00）· WAITING=0
-**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · worker 权威迭代行 563490@00:38:58·lm loss 1.4692·grad norm 0.075·loss-scale 1.0 · Step Time ~7.9s 基线(7.74–8.34s·GPU 869–936 TFLOP/s)·0 skip/0 nan · 两机 16 卡全活（.12 8卡 + .29 8卡） · **ckpt 562000 已存盘成功**(`checkpoints/iter_0562000`+`latest_checkpointed_iteration.txt=562000`·`hf_iter_560000` ✅) · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash·WSD lr=1e-3 · next=564000(≈12-22 01:4x) · **@560k L1 ✅60.75% / L2 ✅COMPLETE Avg=22.5%**（gsm8k 1.0%·math 7.0%·humaneval 28.0%·mbpp 5.0%·bbh 69.0%·mmlu 25.0%）
+## 进度快照（#563780 · 2026-12-22 01:17）· WAITING=0
+**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · worker 权威迭代行 563490@00:38:58(摘要行缓冲滞后)·外推 ~563780 · lm loss 1.466–1.484·grad norm 0.075–0.105·loss-scale 1.0 · Step Time ~7.9s 基线(7.74–8.41s·GPU 862–936 TFLOP/s)·0 skip/0 nan · 两机 16 卡全活实测（.12 8卡 util 94–100% + .29 8卡 util 96–100%·mem ~75G/卡） · **ckpt 562000 已存盘成功**(`checkpoints/iter_0562000`+`latest_checkpointed_iteration.txt=562000`·`hf_iter_560000` ✅) · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash·WSD lr=1e-3 · next=564000(≈01:46) · **@560k L1 ✅60.75% / L2 ✅COMPLETE Avg=22.5%**（gsm8k 1.0%·math 7.0%·humaneval 28.0%·mbpp 5.0%·bbh 69.0%·mmlu 25.0%）
 **S1/S2 重叠 .npy 实测**：**✅ 已闭合(#5300·12-07令)** · .npy文档级实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · vs #4221旧52.2%降幅48.0pp/92.0%相对 · 交付: reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html
 **ETA（口径定稿 2026-12-07 用户令）**：≈ **2027-01-03** · 剩余 ~148,000 step × 7.9 s ≈ 13.5 天 · 旧口径 `2026-12-25` 作废
 
@@ -69,4 +69,4 @@
 
 **当前数据口径**: TSV=`configs/blend_s2_preblend.tsv`(9src) · cursor=`cursor_offsets_350k_120shard.json` · 9src/120shard/web40/code40/math20
 
-**下一步**: 监控训练健康·ckpt 562000 ✅已落盘·下个 ckpt 564000(≈12-22 01:4x)·L1/L2 560k 已全评完(L1 60.75%·L2 Avg 22.5%)·下个整万点 = 570k(≈12-22 14:2x)·无新令·例行巡检即可
+**下一步**: 监控训练健康·ckpt 562000 ✅已落盘·下个 ckpt 564000(≈01:46)·L1/L2 560k 已全评完(L1 60.75%·L2 Avg 22.5%)·下个整万点 = 570k(≈12-22 14:2x)·无新令·例行巡检即可
