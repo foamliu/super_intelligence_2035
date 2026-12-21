@@ -6,6 +6,8 @@
 
 > **WAITING: 0**
 
+> 📋 **心跳（08:15·12-21·例行巡检·无新令）**：训练健康——**iter=556120**（worker 权威@08:12:37，8.04s/step）·lm loss **1.498**·grad norm 0.092·loss scale 1.0·**0 NaN / 0 skip**·lr 1e-3·两机 16 卡 64–100% util / ~75GB（.12/.29 均健康）·进程全活 ppid=1：relay v2 **693857** / data loop **520833**(deepseek) / L1 autoq **1288663** / L2 autoq **2611414**·ckpt **556000** ✅（latest；next **558000≈12:20**）·inbox mtime 12-12 08:55 未变·RUN_ID 366 已闭环·**无新令**·next eval **560k≈16:40**。观察不干预。
+
 > 📋 **心跳（08:08·12-21·例行巡检·无新令）**：训练健康——**iter=556050**（worker 权威@08:03:29，7.71s/step）·lm loss **1.508**·grad norm 0.119·loss scale 1.0·**0 NaN / 0 skip**·lr 1e-3·Step Time 7.62–8.15s / GPU util 889–951 TFLOP/s·两机 16 卡 85–100% util / ~75GB·进程全活 ppid=1：relay v2 **693857**(4d13h) / data loop **520833**(deepseek·3d20h) / L1 autoq **1288663** / L2 autoq **2611414**·ckpt **556000** ✅（latest；next **558000≈12:20**）·inbox mtime 12-12 08:55 未变·RUN_ID 366 已闭环·**无新令**·next eval **560k≈16:40**·⚠️ 共享树仅残留 `.git/rebase-merge/autostash`（无 active rebase），本线 worktree 隔离推送。观察不干预。
 
 > 📋 **心跳（08:04·12-21·例行巡检·无新令）**：训练健康——**iter=556050**（worker 权威@08:03:29，7.71s/step）·lm loss **1.508**·grad norm 0.119·loss scale 1.0·**0 NaN / 0 skip**·lr 1e-3·Step Time 7.67–8.15s / GPU util 889–945 TFLOP/s·两机 16 卡 94–100% util / ~75GB（.12/.29 均健康）·进程全活 ppid=1：relay v2 **693857**(4d13h) / data loop **520833**(deepseek·3d19h) / L1 autoq **1288663** / L2 autoq **2611414**·ckpt **556000** ✅（latest；next **558000≈08:15**）·inbox mtime 12-12 08:55 未变·RUN_ID 366 已闭环·**无新令**·next eval **560k≈16:40**·⚠️ 共享树 stuck rebase（`.git/rebase-merge` 仅 autostash，别线残留）→ 按纪律不动，本线 worktree 隔离推送。观察不干预。
