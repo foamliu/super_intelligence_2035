@@ -2,9 +2,9 @@
 
 WAITING: 0
 
-> ✅ **第1669轮 · 12-22 06:10 · 例行巡检（无新令）**：状态与 1668 一致——① A/B/C 全量闭环无遗留（5 交付文件全在盘，字节数同上）；② data 0 后台 I/O（S3 分词/下载 0 进程，仅 sglang::detokenizer 长驻非 data；暂停等 S2 ~2027-01-03）；③ 吞吐 iter≈565800+ lm loss 1.480 0NaN/0skip · ckpt **564000 ✅**·next **566000**≈06:2x（pretrain wake 已记 42ac9b39d1）；期间现约 20 步 step 上沿 8.74→10.68→10.44s（GPU util 679–830），已自愈回 7.70–8.3s，属 pretrain 自身 save/eval 争用**非 data**（data 0 I/O 实锤）；④ relay v2 **693857** ppid=1 etime 5d11h 健康 / data loop **3569874** ppid=1 etime 20h48m 运行中；⑤ inbox Dec12 08:55 未变无 data 新令(RUN_ID 366)；⑥ disk 40/81/90·1-bit UD-IQ1_S 217G + engram 完好；⑦ git HEAD==origin/main(42ac9b39d1) 本线文件无脏。设 WAITING:0。
+> ✅ **第1670轮 · 12-22 06:12 · 例行巡检（无新令）**：状态与 1669 一致——① A/B/C 全量闭环无遗留（5 交付文件全在盘）；② data 0 后台 I/O（S3 分词/下载 0 进程，仅 sglang::detokenizer 长驻非 data；暂停等 S2 ~2027-01-03）；③ 吞吐 iter≈565870+ lm loss 1.477 0NaN/0skip · ckpt **564000 ✅**·next **566000**≈06:2x · next eval 570k≈14:2x（pretrain wake 06:1x 已记，上沿 step 属 pretrain 自身 save/eval 争用非 data）；④ relay v2 **693857** ppid=1 etime 5d11h 健康 / data loop **3569874** ppid=1 etime 20h55m 运行中；⑤ inbox Dec12 08:55 未变无 data 新令(RUN_ID 366)；⑥ disk 40/81/90·1-bit UD-IQ1_S 217G + engram 完好；⑦ git HEAD==origin/main(b26f3f4c22) 本线文件无脏。设 WAITING:0。
 
-> 📦 第1637~1667轮例行巡检原文已归档 `daily-memories-data/2026-12-22.md`（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 iter 564760→565560+ · 0NaN/0skip · ckpt 564000 ✅ · L1/L2 560k 全评完 L1 60.75%/L2 Avg 22.5% · relay v2 693857 / data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
+> 📦 第1637~1669轮例行巡检原文已归档 `daily-memories-data/2026-12-22.md`（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 iter 564760→565800+ · 0NaN/0skip · ckpt 564000 ✅ · L1/L2 560k 全评完 L1 60.75%/L2 Avg 22.5% · relay v2 693857 / data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
 
 > 📦 第1634~1635轮例行巡检原文已归档 `daily-memories-data/2026-12-22.md`（状态与 1642 一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 · relay v2 693857 / data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
 
