@@ -14,9 +14,9 @@
 >
 > #### 1. 环境准备
 > - **GPU6-7 已释放**（llama-server PID 758259 已 kill，GPU6=45.7GB free，GPU7~39.5GB free 待残余释放）
-> - **Python 环境**：`/nas_data/app.e0031982/venvs/vllm_serve/`（Python 3.13 + torch 2.14.0+cu130 + transformers 5.20.2 + pillow + einops），但**无 pip/uv**。需要安装 `accelerate`、`peft`、`datasets`、`webdataset`、`timm` 等。自行解决 uv 安装（可从 modelscope 下载 uv 二进制，或用 `python -m ensurepip` 给 venv 装 pip）。
+> - **🚨 不要用 NFS 上的 venv（`/nas_data/app.e0031982/venvs/vllm_serve/`）**——NFS 高负载下 torch import 需 98s+，极慢。**改用 `~/miniforge3/envs/py310`**（本地盘，Python 3.10），已装好：torch 2.9.1 + transformers 5.20.2 + accelerate 1.15.0 + peft 0.21.2 + datasets 5.1.0 + modelscope 1.40.3 + timm 1.0.16 + pillow + einops。**唯一缺 `webdataset`**，用 `pip install webdataset` 装上即可。本地盘 289GB free。
 > - **网络**：HuggingFace **不可达**（proxy `172.19.92.23:13128` 对 HF 超时）；**ModelScope 可达**。数据集和 vision encoder 需从 ModelScope 或其他可达源下载。
-> - **磁盘**：/nas_data 有 19TB 可用
+> - **磁盘**：/nas_data 有 19TB 可用（存模型 ckpt）；本地盘 289GB（存代码/数据集缓存）
 >
 > #### 2. 下载训练数据（三阶段，webdataset 格式）
 > 从 HF 或 ModelScope 下载以下三个数据集（HF repo 名 → 搜索 ModelScope 镜像）：
