@@ -2,9 +2,9 @@
 
 WAITING: 0
 
-> ✅ **第1593轮 · 12-22 00:4x · 例行巡检（无新令）**：状态与 1592 一致——① A/B/C 全量闭环无遗留（4 产物全在盘）；② data 0 后台 I/O（tokenize/pre_blend/gen_blend 精确匹配 0 真实进程，`pre-blend` 命中均为 pretrain 自身 pretrain_launcher.py/pt_data_worker 读 train-data-path 非本线；S3 分词 0 进程仍暂停等 S2 完成 ~2027-01-03）；③ 吞吐红线 ✅ 绿——pretrain 心跳(00:38 12-22) iter=**563480**/700000·lm loss 1.4593·grad norm 0.088·0 NaN/0 skip·lr 1e-3 WSD stable·两机 16 卡全活·ckpt 562000 ✅·next ckpt **564000≈12-22 01:4x**·next eval 570k≈12-22 14:2x（无三连>8.0s 上沿属 pretrain 自身 save/eval 争用非 data）；④ relay v2 **693857** ppid=1(etime 5d5h·`ops_relay_v2.sh` 单实例) 健康 / data loop **3569874** ppid=1(etime 15h·deepseek 无 Forbidden) 活；⑤ inbox Dec12 RUN_ID=366 mtime 12-12 08:55 未变无 data 新令；⑥ disk 40/81/90·1-bit UD 217G 完好；⑦ git behind=0/ahead=0 已同步（共享树有他线在途改动，不碰）。设 WAITING:0。
+> ✅ **第1594轮 · 12-22 00:4x · 例行巡检（无新令）**：状态与 1593 一致——① A/B/C 全量闭环无遗留（4 产物全在盘）；② data 0 后台 I/O（tokenize/pre_blend/gen_blend 真实进程 0，`pre-blend` 命中均为 pretrain 自身 pretrain_launcher.py 读 train-data-path 非本线；S3 分词 0 进程仍暂停等 S2 完成 ~2027-01-03）；③ 吞吐红线 ✅ 绿——pretrain 心跳(00:43 12-22) iter=**563490**/700000·lm loss 1.4692·grad norm 0.075·0 NaN/0 skip·lr 1e-3 WSD stable·两机 16 卡全活·ckpt 562000 ✅·next ckpt **564000≈12-22 01:4x**·next eval 570k≈12-22 14:2x（master Step 7.74–8.34s 上沿属 pretrain 自身 save/eval 争用非 data）；④ relay v2 **693857** ppid=1(etime 5d6h·`ops_relay_v2.sh` 单实例) 健康 / data loop **3569874** ppid=1(deepseek 无 Forbidden) 活；⑤ inbox Dec12 RUN_ID=366 mtime 12-12 08:55 未变无 data 新令；⑥ disk 40/81/90·1-bit UD 217G 0 .incomplete 完好；⑦ git behind=0/ahead=0 已同步（共享树有他线在途改动，不碰）。设 WAITING:0。
 
-> 📦 第1587~1592轮例行巡检原文已归档 `daily-memories-data/2026-12-22.md`（6 轮状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 iter 563350→563480 无三连>8.0s 上沿属 pretrain 自身 save/eval 争用非 data · relay v2 693857 / data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
+> 📦 第1587~1593轮例行巡检原文已归档 `daily-memories-data/2026-12-22.md`（7 轮状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 iter 563350→563490 无三连>8.0s 上沿属 pretrain 自身 save/eval 争用非 data · relay v2 693857 / data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
 
 > 📦 第1557~1581轮例行巡检原文已归档 `daily-memories-data/2026-12-21.md`（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 iter 562240→562700 无三连>8.0s 上沿属 pretrain 自身 save/L2 eval 争用非 data · relay v2 693857 / data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
 
@@ -139,7 +139,7 @@ WAITING: 0
 ```
 PHASE:        例行巡检（A/B/C 已闭环，无新令）
   已完成:       ckpt 分析实验 A/B/C 全量闭环(2.2203B/323张量 · α 9点6.39→3.50→4.0-4.4无α<2 · ΔW 5对rel_delta1.95收敛未冻结) · git 事故恢复 SUCCESS · cimi MCP 健康 · 1-bit UD-IQ1_S 下载(217G) · llama.cpp CPU 测速 · S3 调研报告 · D1+D2 全部完成 · CPU 微调工具调研 12-19 · ops relay v2 健康(PID 693857)
-                 当前动作:     例行巡检（无新令·第1593轮）：复核 A/B/C 产物全在盘 + pretrain 吞吐(iter 563480 · lm loss 1.4593 · 0NaN · ckpt 562000 ✅ · next 564000≈12-22 01:4x · data 0 后台 I/O) + relay v2 693857 ppid=1 / data loop 3569874 ppid=1 运行中
+                 当前动作:     例行巡检（无新令·第1594轮）：复核 A/B/C 产物全在盘 + pretrain 吞吐(iter 563490 · lm loss 1.4692 · 0NaN · ckpt 562000 ✅ · next 564000≈12-22 01:4x · data 0 后台 I/O) + relay v2 693857 ppid=1 / data loop 3569874 ppid=1 运行中
                下一步:       等新用户令；S3 分词等 S2 完成(~2027-01-03)后恢复；1-bit 保持不动
                阻塞:         无
 ```
