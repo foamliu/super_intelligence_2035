@@ -6,6 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-21 10:0x · r504 · 10:00 时窗）**：作者 **1775** 人（编号最大 **1775**，本轮 **+10**：#1107 CoOp → **Kaiyang Zhou / Jingkang Yang / Chen Change Loy**（3；论文时 S-Lab, Nanyang Technological University, Singapore〔PDF 首页〕；PDF 2022 旧邮箱 `{kaiyang.zhou, jingkang001, ccloy}@ntu.edu.sg`〔不用于联系〕⇒ 均只建档；既有 #290 & #552 Ziwei Liu 增补 #1107）· #1108 VICReg → **Adrien Bardes / Jean Ponce**（2；论文时 Facebook AI Research / Inria, ENS, CNRS, PSL / NYU〔PDF 首页〕；PDF 未见邮箱明文 ⇒ 均只建档；既有 #109 Yann LeCun 增补 #1108）· #1109 REPLUG → **Weijia Shi / Sewon Min / Michihiro Yasunaga / Minjoon Seo / Rich James**（5；论文时 University of Washington / Stanford University / KAIST / Meta AI〔PDF 首页〕；PDF 首页通讯旧邮箱 `swj0419@uw.edu`〔2023，不用于联系〕⇒ 均只建档；既有 #231 Mike Lewis / #228 Luke Zettlemoyer / #232 Wen-tau Yih 增补 #1109）；X 已核验 **252**（+0）· 已发信 **411**（本轮 **+0**：守 §4.5，新收经典无 xianlun 中文版〔`/abs` 2109.01134 / 2105.04906 / 2301.12652 均 404〕⇒ 只建档；今日 0/36）· 实质回信 **23 封 / 22 位作者**（23/411 ≈ **5.60%**）· 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）· 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **324** ⇒ 23+4+1+27+32+324 = **411** ✔；回复合计 **27 封 / 25 人 ≈6.57%**（27/411）。
+
 > **当前计数（2026-12-21 09:0x · r503 · 09:00 时窗）**：作者 **1765** 人（编号最大 **1765**，本轮 **+17**：#1104 Deep Double Descent → **Preetum Nakkiran / Gal Kaplun / Yamini Bansal / Tristan Yang / Boaz Barak**（5；论文时 Harvard University〔PDF 首页〕；PDF 仅通讯旧邮箱 `preetum@cs.harvard.edu`〔2019，不用于联系〕⇒ 均只建档；既有 #25 Ilya Sutskever 增补 #1104）· #1105 Extracting Training Data → **Nicholas Carlini / Florian Tramèr / Matthew Jagielski / Ariel Herbert-Voss / Adam Roberts / Dawn Song / Úlfar Erlingsson / Alina Oprea**（8；论文时 Google / Stanford / Northeastern / OpenAI / Harvard / UC Berkeley / Apple〔PDF 首页脚注〕；PDF 未见邮箱明文 ⇒ 均只建档；既有 #168 Eric Wallace / #120 Katherine Lee / #23 Tom B. Brown / #88 Colin Raffel 增补 #1105）· #1106 Membership Inference → **Reza Shokri / Marco Stronati / Congzheng Song / Vitaly Shmatikov**（4；论文时 Cornell Tech / INRIA / Cornell〔PDF 首页〕；PDF 首页 2016/2017 旧邮箱仅记录、不用于联系 ⇒ 均只建档）；X 已核验 **252**（+0）· 已发信 **411**（本轮 **+0**：守 §4.5，新收经典无 xianlun 中文版〔`/abs` 1912.02292 / 2012.07805 / 1610.05820 均 404〕⇒ 只建档；今日 0/36）· 实质回信 **23 封 / 22 位作者**（23/411 ≈ **5.60%**）· 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）· 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **324** ⇒ 23+4+1+27+32+324 = **411** ✔；回复合计 **27 封 / 25 人 ≈6.57%**（27/411）。
 
 > **当前计数（2026-12-21 08:0x · r502 · 08:00 时窗）**：作者 **1748** 人（编号最大 **1748**，本轮 **+8**：#1101 ViViT → **Anurag Arnab / Georg Heigold / Chen Sun / Mario Lučić**（4；论文时 Google Research〔PDF 首页〕；PDF 首页明文旧邮箱 `{aarnab, dehghani, heigold, chensun, lucic, cordelias}@google.com`〔2021，不用于联系〕；均只建档；语言：Chen Sun 中文〔判据=拼音姓名族属 + 美国机构〕，Georg Heigold 德文称谓问候+英文正文〔判据=德文姓名族属〕，其余英文兜底）；既有 #338 Mostafa Dehghani / #1564 Cordelia Schmid 增补 #1101 · #1102 Foundation Models → **Rishi Bommasani / Drew A. Hudson / Ehsan Adeli**（3；论文时 CRFM / Stanford HAI / Stanford University〔PDF 首页〕；共 114 位作者，仅新建前 3 位、其余未逐一建档；通讯 Percy Liang 既有 #62/#524 增补；PDF 第 1 页通讯邮箱 `pliang@cs.stanford.edu`〔2021/2022，不用于联系〕；均只建档；语言=英文兜底）· #1103 Data Statements → **Batya Friedman**（1；论文时 The Information School, University of Washington〔PDF 首页〕；PDF 首页明文旧邮箱 `batya@uw.edu`〔2018，不用于联系〕；只建档；语言=英文）；既有 #1547 Emily M. Bender 增补 #1103）；X 已核验 **252**（+0）· 已发信 **411**（本轮 **+0**：守 §4.5，新收经典无 xianlun 中文版 ⇒ 只建档；今日 0/36）· 实质回信 **23 封 / 22 位作者**（23/411 ≈ **5.60%**）· 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）· 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **324** ⇒ 23+4+1+27+32+324 = **411** ✔；回复合计 **27 封 / 25 人 ≈6.57%**（27/411）。
@@ -1844,7 +1846,7 @@
 |:--|:--|
 | 姓名 | Yann LeCun（法国籍 ⇒ 信按英文写） |
 | 机构 | New York University（Silver Professor）· AMI Labs（Founder/Chair，据本人 X bio）· Meta（Ex-Chief AI Scientist，据本人 X bio） |
-| 代表论文 | Deep Learning（Nature 2015，B 轨 #110，一作）· CNN / LeNet 系列（本表未单收） |
+| 代表论文 | Deep Learning（Nature 2015，B 轨 #110，一作）· CNN / LeNet 系列（本表未单收）· **VICReg: Variance-Invariance-Covariance Regularization for Self-Supervised Learning（#1108，末位；arXiv:2105.04906v3 / ICLR 2022）** |
 | 邮箱 | **未找到**（本人主页 `https://cs.nyu.edu/~yann/` 实测 `HTTP 200` / 94,524 B，页内**无 `mailto:`**、无明文邮箱；`yann.lecun.com` 直连与走代理均 `000`）⇒ 按纪律**不猜邮箱、不发信** |
 | 主页 | <https://cs.nyu.edu/~yann/>（`200` / 94,524 B） |
 | X 账号 | **@ylecun**（核验：本人主页明文 `Twitter/X: @ylecun`（同页说明「I retweet and comment, but I no longer write posts on X」）+ `x.com/ylecun` 页面 `og:title` = `Yann LeCun (@ylecun) on X`） |
@@ -3670,7 +3672,7 @@
 |:--|:--|
 | 姓名 | Luke Zettlemoyer（非中/日/韩姓名族属 ⇒ 英文信） |
 | 机构 | **University of Washington**（Paul G. Allen School of Computer Science & Engineering；BART 末位作者，B 轨 #246；论文时期 Facebook AI 兼职） |
-| 代表论文 | **BART: Denoising Sequence-to-Sequence Pre-training**（`1910.13461`，ACL 2020）· 另参与常识推理 / 语义解析多条线 |
+| 代表论文 | **BART: Denoising Sequence-to-Sequence Pre-training**（`1910.13461`，ACL 2020）· **REPLUG: Retrieval-Augmented Black-Box Language Models（#1109，七作；arXiv:2301.12652v4 / NAACL 2024）** · 另参与常识推理 / 语义解析多条线 |
 | 邮箱 | **`lsz@cs.washington.edu`**（**B 级**：UW 官方教职页 `https://www.cs.washington.edu/people/faculty/lsz` 实测 `HTTP 200` / 115,720 B，页内明文 `Email: lsz@cs.washington.edu`；🚫 不用 2019 年 PDF 旧地址） |
 | 主页 | <https://www.cs.washington.edu/people/faculty/lsz>（`200`） |
 | X 账号 | **未找到**（`x.com` 直连与代理均 `000`；🚫 不猜 handle） |
@@ -3709,7 +3711,7 @@
 |:--|:--|
 | 姓名 | Mike Lewis（非中/日/韩姓名族属 ⇒ 英文信） |
 | 机构 | **Meta AI（论文时期 Facebook AI Research）**（B 轨 #246 BART 一作） |
-| 代表论文 | **BART**（`1910.13461`，ACL 2020） |
+| 代表论文 | **BART**（`1910.13461`，ACL 2020）· **REPLUG: Retrieval-Augmented Black-Box Language Models（#1109，六作；arXiv:2301.12652v4 / NAACL 2024）** |
 | 邮箱 | **未找到**（本轮未核到可确认的现行个人页 / 机构人员页；🚫 不猜 `@fb.com` 地址，🚫 不用 2019 年 PDF 旧地址） |
 | 主页 | **未找到** |
 | X 账号 | **未找到**（`x.com` 不可达；🚫 不猜 handle） |
@@ -3722,7 +3724,7 @@
 |:--|:--|
 | 姓名 | Wen-tau Yih（易文韬；华人姓名族属 ⇒ **中文信**） |
 | 机构 | **Meta AI（FAIR）**（B 轨 #251 DPR 末位作者；2020 年时为 Facebook AI Research） |
-| 代表论文 | **DPR**（`2004.04906`，EMNLP 2020） |
+| 代表论文 | **DPR**（`2004.04906`，EMNLP 2020）· **REPLUG: Retrieval-Augmented Black-Box Language Models（#1109，末位；arXiv:2301.12652v4 / NAACL 2024）** |
 | 邮箱 | **scottyih@meta.com**（来源：本人主页 `https://scottyih.org/` 的 `mailto:` 明文，`HTTP 200` / 18,867 B；**A 级**；**未用** 2020 年论文 PDF 的 `{...}@fb.com` 旧写法） |
 | 主页 | <https://scottyih.org/>（`200` / 18,867 B） |
 | X 账号 | **未找到**（`x.com` 直连与经 `127.0.0.1:7897` 均 `000`；🚫 不猜 handle） |
@@ -4421,7 +4423,7 @@
 |:--|:--|
 | 姓名 | Ziwei Liu（中文名刘子纬；拼音族属判定） |
 | 机构 | **南洋理工大学 NTU**（X 页 `og:description` 明文 `Associate Professor @NTUsg`） |
-| 代表论文 | **LLaVA-OneVision**（`2408.03326`，B 轨 #308，末位）· 另有 S-Lab 多模态与生成系列 |
+| 代表论文 | **LLaVA-OneVision**（`2408.03326`，B 轨 #308，末位）· **Learning to Prompt for Vision-Language Models（#1107，末位/通讯；arXiv:2109.01134v6 / IJCV 2022）** · 另有 S-Lab 多模态与生成系列 |
 | 邮箱 | **未找到**（`https://liuziwei7.github.io/` `200` / 39,458 B 页内无 `mailto:` 与明文邮箱；🚫 不猜） |
 | 主页 | <https://liuziwei7.github.io/> |
 | X 账号 | **@liuziwei7**（双源核验 2026-11-21 09:0x：X 页 `og:title` = `Ziwei Liu (@liuziwei7) on X`、`og:description` = `Associate Professor @NTUsg …`；`x.com/liuziwei7` `200` / 217,370 B 经代理） |
@@ -7827,7 +7829,7 @@
 |:--|:--|
 | 姓名 | Kai Chen（`语言=中文(判据=拼音姓名 + 华人研究者；机构 Shanghai AI Lab)`） |
 | 机构 | **Shanghai AI Laboratory**（OpenGVLab；MMBench 通讯作者之一） |
-| 代表论文 | MMBench: Is Your Multi-modal Model an All-around Player?（arXiv `2307.06281`，B 轨 **#586**，**通讯作者**，ECCV 2024） |
+| 代表论文 | MMBench: Is Your Multi-modal Model an All-around Player?（arXiv `2307.06281`，B 轨 **#586**，**通讯作者**，ECCV 2024）· **Learning to Prompt for Vision-Language Models（#1107，末位/通讯；arXiv:2109.01134v6 / IJCV 2022）** |
 | 邮箱 | **A 级** `chenkai@pjlab.org.cn`（本人主页 <https://chenkai.site/> `HTTP 200` / 60,954 B `mailto:` 明文；2026-12-03 复核） |
 | 主页 | <https://chenkai.site/>（`200` / 60,954 B） |
 | X 账号 | **未找到 X**（本人主页无 x/twitter 外链；不猜 handle） |
@@ -23724,3 +23726,134 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**隐私/安全与 ML** → serves **data / harness / pretrain / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+
+### 1766. Kaiyang Zhou（待跟踪（只建档）· CoOp #1107 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kaiyang Zhou（`语言=中文(判据=拼音姓名族属 + 新加坡 NTU 机构；未发信)`） |
+| 机构 | 论文时 S-Lab, Nanyang Technological University, Singapore〔PDF 首页〕；现况未核 |
+| 代表论文 | Learning to Prompt for Vision-Language Models（**#1107** 一作；arXiv:2109.01134v6 / IJCV 130(9):2337–2348，2022；DOI `10.1007/s11263-022-01653-1`） |
+| 邮箱 | PDF 2022 旧邮箱 `kaiyang.zhou@ntu.edu.sg`（未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**CoOp 上下文提示学习 / 冻结 CLIP 轻量适配** → serves **vision / posttrain / harness / data**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1767. Jingkang Yang（待跟踪（只建档）· CoOp #1107 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jingkang Yang（`语言=中文(判据=拼音姓名族属 + 新加坡 NTU 机构；未发信)`） |
+| 机构 | 论文时 S-Lab, Nanyang Technological University, Singapore〔PDF 首页〕；现况未核 |
+| 代表论文 | Learning to Prompt for Vision-Language Models（**#1107** 二作；arXiv:2109.01134v6 / IJCV 2022） |
+| 邮箱 | PDF 2022 旧邮箱 `jingkang001@ntu.edu.sg`（未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**VLM 提示学习 / 多模态基准** → serves **vision / harness / data**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1768. Chen Change Loy（待跟踪（只建档）· CoOp #1107 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chen Change Loy（`语言=中文(判据=中文姓名族属 + 新加坡 NTU 机构；未发信)`） |
+| 机构 | 论文时 S-Lab, Nanyang Technological University, Singapore〔PDF 首页〕；现况未核 |
+| 代表论文 | Learning to Prompt for Vision-Language Models（**#1107** 三作；arXiv:2109.01134v6 / IJCV 2022） |
+| 邮箱 | PDF 2022 旧邮箱 `ccloy@ntu.edu.sg`（未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**视觉识别 / 提示学习 / 域泛化** → serves **vision / posttrain / designflow**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1769. Adrien Bardes（待跟踪（只建档）· VICReg #1108 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Adrien Bardes（`语言=法文称谓问候+英文正文(判据=法文姓名族属 + 法国 Inria/ENS 机构；未发信)`） |
+| 机构 | 论文时 Facebook AI Research / Inria, École normale supérieure, CNRS, PSL Research University〔PDF 首页〕；现况未核 |
+| 代表论文 | VICReg: Variance-Invariance-Covariance Regularization for Self-Supervised Learning（**#1108** 一作；arXiv:2105.04906v3 / ICLR 2022） |
+| 邮箱 | 未找到 A 级明文现行邮箱（PDF 未见邮箱明文；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**无负样本自监督 / 防坍塌正则** → serves **vision / pretrain / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1770. Jean Ponce（待跟踪（只建档）· VICReg #1108 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jean Ponce（`语言=法文称谓问候+英文正文(判据=法文姓名族属 + 法国 Inria/ENS/NYU 机构；未发信)`） |
+| 机构 | 论文时 Inria, École normale supérieure, CNRS, PSL Research University / Center for Data Science, New York University〔PDF 首页〕；现况未核 |
+| 代表论文 | VICReg: Variance-Invariance-Covariance Regularization for Self-Supervised Learning（**#1108** 二作；arXiv:2105.04906v3 / ICLR 2022） |
+| 邮箱 | 未找到 A 级明文现行邮箱（PDF 未见邮箱明文；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**计算机视觉 / 表示学习** → serves **vision / pretrain / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1771. Weijia Shi（待跟踪（只建档）· REPLUG #1109 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Weijia Shi（`语言=中文(判据=拼音姓名族属 + 美国 UW 机构；未发信)`） |
+| 机构 | 论文时 University of Washington〔PDF 首页；工作完成于 Meta AI 实习〕；现况未核 |
+| 代表论文 | REPLUG: Retrieval-Augmented Black-Box Language Models（**#1109** 一作/通讯；arXiv:2301.12652v4 / NAACL 2024 pp.8371–8384） |
+| 邮箱 | PDF 2023 通讯旧邮箱 `swj0419@uw.edu`（未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**黑盒检索增强 / 检索器监督 LSR** → serves **data / harness / pretrain / posttrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1772. Sewon Min（待跟踪（只建档）· REPLUG #1109 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sewon Min（`语言=韩文(判据=韩语姓名族属 + 美国 UW 机构；未发信)`） |
+| 机构 | 论文时 University of Washington〔PDF 首页〕；现况未核 |
+| 代表论文 | REPLUG: Retrieval-Augmented Black-Box Language Models（**#1109** 二作；arXiv:2301.12652v4 / NAACL 2024） |
+| 邮箱 | 未找到 A 级明文现行邮箱（PDF 仅通讯邮箱；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**检索增强 / 知识密集任务** → serves **data / harness / pretrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1773. Michihiro Yasunaga（待跟踪（只建档）· REPLUG #1109 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Michihiro Yasunaga（`语言=日文(判据=日文姓名族属 + 美国 Stanford 机构；未发信)`） |
+| 机构 | 论文时 Stanford University〔PDF 首页〕；现况未核 |
+| 代表论文 | REPLUG: Retrieval-Augmented Black-Box Language Models（**#1109** 三作；arXiv:2301.12652v4 / NAACL 2024） |
+| 邮箱 | 未找到 A 级明文现行邮箱（PDF 仅通讯邮箱；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**检索增强 / 生物医学文本** → serves **data / harness / designflow**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1774. Minjoon Seo（待跟踪（只建档）· REPLUG #1109 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Minjoon Seo（`语言=韩文(判据=韩语姓名族属 + 韩国 KAIST 机构；未发信)`） |
+| 机构 | 论文时 KAIST〔PDF 首页〕；现况未核 |
+| 代表论文 | REPLUG: Retrieval-Augmented Black-Box Language Models（**#1109** 四作；arXiv:2301.12652v4 / NAACL 2024） |
+| 邮箱 | 未找到 A 级明文现行邮箱（PDF 仅通讯邮箱；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**检索增强 / 开放域问答** → serves **data / harness / pretrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1775. Rich James（待跟踪（只建档）· REPLUG #1109 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Rich James（`语言=英文(判据=英文姓名族属 + 美国 Meta 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Meta AI〔PDF 首页〕；现况未核 |
+| 代表论文 | REPLUG: Retrieval-Augmented Black-Box Language Models（**#1109** 五作；arXiv:2301.12652v4 / NAACL 2024） |
+| 邮箱 | 未找到 A 级明文现行邮箱（PDF 仅通讯邮箱；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**检索增强 / 语言模型** → serves **data / harness**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
