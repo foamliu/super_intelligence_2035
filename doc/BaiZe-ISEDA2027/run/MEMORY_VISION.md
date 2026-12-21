@@ -1,5 +1,13 @@
   WAITING: 0
 
+  > 🚀 opencode session 2026-12-21 10:3x · **12-20 用户令（4 新评测集调研）复核验证 + 增补 ✅**：
+  > 本轮用 cimi_search 对 4 集做了独立复核验证（4 queries），确认前一轮数据准确，并增补：
+  > - TB 4.1：补 7 类别分布（SW18/Sci14/ML11/Ops9/HW5/Sec5/Media4）、8h limit、avg@3 评分、mini-swe-agent harness
+  > - TB-Science 0.1：补 DOI(10.5281/zenodo.22110254)、Stanford 主导、GitHub repo(ZiyaoLi/terminal-bench-science)、920→70 入选率
+  > - OSWorld 2.1：确认 Docker VM(xlangai/v2-image@osworld-v2.1)、Python 3.12+、326 validation tests
+  > - DeepSWE：修正 v1.1 日期(2026-09-22)、补 arXiv:2607.07946
+  > 报告 `reports/report_new_benchmarks_survey_zh.html` + JSON 已更新 · 12-19 用户令仍 ✅ · server PID 758259 port 8188 · MCP :8092 · GPU6+7 idle · **WAITING: 0**。
+
   > 🚀 opencode session 2026-12-21 09:37 · **心跳·全部交付 ✅·无新令·系统稳定**：
   > 12-20 用户令（4 新评测集调研）✅（TB4.1 66题需适配 / TB-Science 70题需适配 / OSWorld 108题 BLOCKED(无KVM) / DeepSWE 113题需适配；ETA 已基于 token 吞吐模型给出） · 12-19 用户令（L2 61.2% · SWE-bench 78.0% · 吞吐 15.0-15.6）✅ · server PID 758259 port 8188 health=200（DSV41 1-bit + DSpark spec · ngl27 ncmoe10 · etime ~1d01h）· MCP :8092 alive(406) · GPU6+7 idle(44GB each 0% util) · GPU4-5=posttrain SFT 99-100%（不碰）· GPU0-3=root sglang(0% util idle，不碰) · load~176 · RAM 670GB avail · Docker 24.0.7 ✅ / 无 /dev/kvm ❌ / uv 0.13.10 ✅ · ops inbox 无新 RUN（RUN 366=posttrain 已 SKIP） · loop PID 2121613 运行中(2d19h) · TASK/MEMORY 在 git ✅（已 fetch+checkout origin/main） · research daily 12-21：SightLine(#2612.28565) 认证注入测试建议（输入参考·非新令） · 全部旧活跃令仍 ✅。
   > **WAITING: 0**。

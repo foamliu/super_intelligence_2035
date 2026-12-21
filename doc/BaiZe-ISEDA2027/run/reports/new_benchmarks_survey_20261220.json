@@ -25,7 +25,7 @@
       "name": "Terminal-Bench-Science 0.1",
       "version": "v0.1.0",
       "release_date": "2026-08-27",
-      "official_repo": "https://github.com/harbor-framework/terminal-bench-science",
+      "official_repo": "https://github.com/ZiyaoLi/terminal-bench-science",
       "official_page": "https://www.terminal-bench-science.ai/",
       "task_count": 70,
       "domains": {
@@ -62,7 +62,7 @@
     "deepswe": {
       "name": "DeepSWE",
       "version": "v1.1 (latest, updated 2026-09-22)",
-      "release_date": "2026-05-26 (v1.0), 2026-06-14 (v1.1)",
+      "release_date": "2026-05-26 (v1.0), 2026-09-22 (v1.1 leaderboard update)",
       "official_repo": "https://github.com/datacurve-ai/deep-swe",
       "official_page": "https://deepswe.datacurve.ai/",
       "paper": "arXiv:2607.07946",
@@ -194,11 +194,9 @@
     }
   },
   "cimi_search_queries": [
-    {"query": "Terminal Bench 4.1 benchmark version release GitHub", "result": "找到官方: v4.1.0, 66 tasks, 2026-11-03 发布, Harbor 框架", "source": "https://github.com/harbor-framework/terminal-bench/releases"},
-    {"query": "Terminal Bench Science 0.1 benchmark datasets", "result": "找到官方: v0.1.0, 70 tasks, 2026-08-27 发布, 5 科学领域", "source": "https://www.tbench.ai/news/terminal-bench-science-0-1"},
-    {"query": "OSWorld V2.1 benchmark version tasks computer use", "result": "找到官方: 2.1 = 2.0 bug-fix, 108 tasks, 需 VM+KVM, 2026-09-16", "source": "https://snorkel.ai/osworld-2-1-long-horizon-computer-use-evaluation/"},
-    {"query": "DeepSWE benchmark SWE-bench software engineering agent", "result": "找到官方: v1.1, 113 tasks, 91 repos, 5 langs, Pier/Harbor 兼容", "source": "https://deepswe.datacurve.ai/"},
-    {"query": "Harbor framework terminal-bench install setup requirements Docker", "result": "需 Python 3.12+ / Docker / Docker Compose; pip install harbor", "source": "https://github.com/harbor-framework/docs/blob/main/quickstart.mdx"},
-    {"query": "DeepSWE run benchmark GitHub setup mini-swe-agent Docker installation", "result": "git clone deep-swe + uv tool install datacurve-pier + pier run", "source": "https://deepswe.datacurve.ai/run"}
+    {"query": "Terminal Bench 4.1 benchmark version release tasks evaluation", "result": "v4.1.0, 66 tasks (7 类别: SW18/Sci14/ML11/Ops9/HW5/Sec5/Media4), 8h limit, avg@3, mini-swe-agent, Harbor+Daytona", "source": "vals-ai.com/benchmarks/terminal-bench-4-1, tbench.ai"},
+    {"query": "Terminal Bench Science 0.1 benchmark version tasks", "result": "v0.1.0, 70 tasks, Stanford 主导, DOI 10.5281/zenodo.22110254, GitHub: ZiyaoLi/terminal-bench-science, 920→70 入选", "source": "terminal-bench-science.ai, github.com/ZiyaoLi/terminal-bench-science"},
+    {"query": "OSWorld V2.1 benchmark version tasks GUI VM evaluation 2026", "result": "2.1 = 2.0 bug-fix (2026-09-16), 108 tasks, Docker VM xlangai/v2-image@osworld-v2.1, Python 3.12+, 326 tests passed", "source": "github.com/xlang-ai/OSWorld-V2/releases, paperswithcode.com"},
+    {"query": "DeepSWE benchmark harness SWE-bench software engineering agent evaluation", "result": "v1.1 (Sep 2026 update), 113 tasks, 91 repos, 5 langs, arXiv:2607.07946, mini-swe-agent, Pier/Harbor", "source": "deepswe.datacurve.ai, arxiv.org/abs/2607.07946"}
   ]
 }

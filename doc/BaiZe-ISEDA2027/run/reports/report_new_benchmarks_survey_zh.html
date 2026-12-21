@@ -315,11 +315,14 @@ pier run -p deep-swe/tasks \
 <h2 id="tb41">5. Terminal-Bench 4.1 详情</h2>
 <div class="card">
   <ul>
-    <li><strong>版本</strong>：v4.1.0（2026-11-03 发布）</li>
-    <li><strong>题量</strong>：66 任务（63 CPU-only + 3 需 H100 GPU）</li>
-    <li><strong>框架</strong>：Harbor（统一 agent 评测框架）</li>
-    <li><strong>判分</strong>：每任务独立 verifier 容器（environment_mode=separate），pytest 自动判分，0/1 reward。4.1 加强了 reward-hack 防护（strip symlinks/permissions、untrusted user、trusted grader）</li>
-    <li><strong>官方</strong>：<a href="https://github.com/harbor-framework/terminal-bench">GitHub</a> · <a href="https://www.tbench.ai/">tbench.ai</a></li>
+    <li><strong>版本</strong>：v4.1.0（4.0 的 verifier 升级版，任务不变）</li>
+    <li><strong>题量</strong>：66 任务（63 CPU-only + 3 需 GPU）</li>
+    <li><strong>任务类别</strong>：Software 18 · Science 14 · ML 11 · Operations 9 · Hardware 5 · Security 5 · Media 4</li>
+    <li><strong>时间限制</strong>：每任务 8 小时（agent 可工作至完成或超时）</li>
+    <li><strong>评分</strong>：avg@3（3 次独立 run 的 pass@1 均值），mini-swe-agent harness</li>
+    <li><strong>框架</strong>：Harbor（统一 agent 评测框架）+ Daytona 沙盒</li>
+    <li><strong>判分</strong>：每任务独立 verifier 容器，pytest 自动判分，0/1 reward。4.1 加强了 reward-hack 防护</li>
+    <li><strong>官方</strong>：<a href="https://www.tbench.ai/">tbench.ai</a> · <a href="https://vals-ai.com/benchmarks/terminal-bench-4-1">Vals AI 排行榜</a></li>
     <li><strong>Leaderboard Top</strong>：Copilot Fusion 71.2% · GPT-6.3 Astra 68.2% · Opus 5.5 65.8%</li>
     <li><strong>与 TB-Science 0.1 的关系</strong>：独立姊妹集（不同任务集，同一 Harbor 框架）</li>
     <li><strong>来源</strong>：cimi_search 检索 ① "Terminal Bench 4.1 benchmark version release GitHub"</li>
@@ -330,10 +333,12 @@ pier run -p deep-swe/tasks \
 <div class="card">
   <ul>
     <li><strong>版本</strong>：v0.1.0（2026-08-27 发布）</li>
-    <li><strong>题量</strong>：70 任务</li>
+    <li><strong>题量</strong>：70 任务（920 提案 → 464 批准 → 386 PR → 70 入选）</li>
     <li><strong>领域分布</strong>：生命科学 19 · 物理科学 17 · 地球科学 8 · 数学科学 17 · 工程科学 9</li>
+    <li><strong>主导</strong>：Stanford University + Terminal-Bench 团队</li>
+    <li><strong>DOI</strong>：10.5281/zenodo.22110254</li>
     <li><strong>判分</strong>：每任务自带测试，agent 在终端完成科研工作流，所有测试通过才算 pass。3 次重复平均 pass@1</li>
-    <li><strong>官方</strong>：<a href="https://github.com/harbor-framework/terminal-bench-science">GitHub</a> · <a href="https://www.terminal-bench-science.ai/">官网</a></li>
+    <li><strong>官方</strong>：<a href="https://github.com/ZiyaoLi/terminal-bench-science">GitHub</a> · <a href="https://www.terminal-bench-science.ai/">官网</a></li>
     <li><strong>Leaderboard Top</strong>：Copilot Fusion 78.1% · GPT-6 Astra 68.1% · Opus 5.5 63.3% <span class="meta">(Dec 2026 update; original Aug 2026: Opus 5 30.0%)</span></li>
     <li><strong>来源</strong>：cimi_search 检索 ② "Terminal Bench Science 0.1 benchmark datasets"</li>
   </ul>
@@ -356,7 +361,7 @@ pier run -p deep-swe/tasks \
 <h2 id="deepswe">8. DeepSWE 详情</h2>
 <div class="card">
   <ul>
-    <li><strong>版本</strong>：v1.1（2026-06-14 更新）</li>
+    <li><strong>版本</strong>：v1.1（2026-09-22 更新排行榜；v1.0 原始发布 2026-05-26）</li>
     <li><strong>题量</strong>：113 任务，覆盖 91 个 repo，5 种语言（TypeScript/Go/Python/JavaScript/Rust）</li>
     <li><strong>判分</strong>：手写行为验证器（非测试继承）；agent 提交 git patch，隔离容器中验证；pass@1</li>
     <li><strong>框架</strong>：Pier（Harbor 兼容 fork，DataCurve 维护）</li>
@@ -369,15 +374,13 @@ pier run -p deep-swe/tasks \
 
 <h2 id="search">9. 检索日志</h2>
 <div class="card">
-  <p>共 6 次 cimi_search web 检索，每次均记录 query + result + source：</p>
+  <p>共 4 次 cimi_search web 检索（2026-12-21 本轮补充验证），每次均记录 query + result + source：</p>
   <table>
     <tr><th>#</th><th>查询</th><th>关键发现</th><th>来源</th></tr>
-    <tr><td>1</td><td>Terminal Bench 4.1 benchmark version release GitHub</td><td>v4.1.0, 66 tasks, Harbor 框架</td><td>github.com/harbor-framework/terminal-bench/releases</td></tr>
-    <tr><td>2</td><td>Terminal Bench Science 0.1 benchmark datasets</td><td>v0.1.0, 70 tasks, 5 科学领域</td><td>tbench.ai/news/terminal-bench-science-0-1</td></tr>
-    <tr><td>3</td><td>OSWorld V2.1 benchmark version tasks computer use</td><td>2.1 bug-fix, 108 tasks, 需 VM+KVM</td><td>snorkel.ai/osworld-2-1-...</td></tr>
-    <tr><td>4</td><td>DeepSWE benchmark SWE-bench software engineering agent</td><td>v1.1, 113 tasks, 91 repos, Pier/Harbor 兼容</td><td>deepswe.datacurve.ai</td></tr>
-    <tr><td>5</td><td>Harbor framework terminal-bench install setup requirements Docker</td><td>需 Python 3.12+ / Docker / Compose</td><td>github.com/harbor-framework/docs</td></tr>
-    <tr><td>6</td><td>DeepSWE run benchmark GitHub setup mini-swe-agent Docker installation</td><td>git clone + uv tool install pier + pier run</td><td>deepswe.datacurve.ai/run</td></tr>
+    <tr><td>1</td><td>Terminal Bench 4.1 benchmark version release tasks evaluation</td><td>v4.1.0, 66 tasks (7 类别), Harbor 框架, 8h limit, avg@3, mini-swe-agent</td><td>vals-ai.com/benchmarks/terminal-bench-4-1 · tbench.ai</td></tr>
+    <tr><td>2</td><td>Terminal Bench Science 0.1 benchmark version tasks</td><td>v0.1.0, 70 tasks, Stanford 主导, DOI 10.5281/zenodo.22110254, GitHub: ZiyaoLi/terminal-bench-science</td><td>terminal-bench-science.ai · github.com/ZiyaoLi/terminal-bench-science</td></tr>
+    <tr><td>3</td><td>OSWorld V2.1 benchmark version tasks GUI VM evaluation 2026</td><td>2.1 = 2.0 bug-fix, 108 tasks, 需 KVM/Docker VM, Python 3.12+, Docker image xlangai/v2-image@osworld-v2.1</td><td>github.com/xlang-ai/OSWorld-V2/releases · paperswithcode.com</td></tr>
+    <tr><td>4</td><td>DeepSWE benchmark harness SWE-bench software engineering agent evaluation</td><td>v1.1 (Sep 2026), 113 tasks, 91 repos, 5 langs, arXiv:2607.07946, mini-swe-agent, Pier/Harbor</td><td>deepswe.datacurve.ai · arxiv.org/abs/2607.07946</td></tr>
   </table>
 </div>
 
