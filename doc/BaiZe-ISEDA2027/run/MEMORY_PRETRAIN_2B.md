@@ -6,7 +6,7 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（15:42·12-21·例行巡检·无新令）**：训练健康——master log `/tmp/baize_s1_baize2b_master.log` mtime 15:40 仍刷新·step 7.71–8.21s / GPU 883–941 TFLOP/s·**0 skip/0 nan**·torchrun master `2003902`(node_rank=0·.12) + rank1 `.29` ssh `1995247` + 8× pretrain_launcher 全活（etime 14d10h·blockwise FP8·flash·WSD·train-iters 700000 ✅）·进程全活：relay v2 **693857** / data loop **3569874**(deepseek ✅) / L1 autoq 1288663 / L2 autoq 2611414(等 560k) / pretrain loop·**ckpt 558000 已存盘**（checkpoints/latest_checkpointed_iteration.txt=558000·12:20 存盘）·hf_iter_550000 ✅·560000 未落盘·inbox 未变（mtime 12-12 08:55·无新令·`.last_run_id.12`=`.17`=366 闭环）·next ckpt **560000≈16:45**·next eval **560k 同步**。别线在途改动一律不碰，观察不干预。
+> 📋 **心跳（15:49·12-21·例行巡检·无新令）**：训练健康——master log mtime 15:48 仍刷新·step 7.71–8.12s / GPU 893–941 TFLOP/s·**0 skip/0 nan**（仅配置行含 nan/skip 字样，无运行时异常）·log 最新 `iteration 558000`·ckpt 目录 `latest_checkpointed_iteration.txt=558000`（12:20 存盘）·torchrun master `2003902`(pt_elastic·node_rank=0·.12) + rank1 `.29` ssh `1995247` + 8× pretrain_launcher 全活（etime 14d10h·blockwise FP8·flash·WSD·train-iters 700000 ✅）·进程全活：relay v2 **693857**(ppid=1·4d21h) / data loop **3569874**(deepseek ✅) / L1 autoq **1288663** / L2 autoq **2611414**(等 560k) / pretrain loop **2403755**·**ckpt 558000 已存盘**·560000 未落盘·inbox 未变（mtime 12-12 08:55·无新令·`.last_run_id.12`=`.17`=366 闭环）·next ckpt **560000≈16:45**·next eval **560k 同步**。别线在途改动一律不碰，观察不干预。
 
 > 📦 12-21 07:52~08:57 例行巡检心跳已归档 → daily-memories/2026-12-21.md（均无新令·训练 555950→556330 健康·0NaN·relay/data loop/L1+L2 autoq 均 ppid=1）
 
