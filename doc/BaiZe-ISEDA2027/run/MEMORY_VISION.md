@@ -1,5 +1,12 @@
   WAITING: 0
 
+  > 🚀 opencode session 2026-12-21 11:05 · **心跳·全部交付 ✅·无新令·系统稳定**：
+  > 12-20 用户令（4 新评测集调研）✅（TB4.1 66题需适配 / TB-Science 70题需适配 / OSWorld 108题 BLOCKED(无KVM) / DeepSWE 113题需适配）· 12-19 用户令（L2 61.2% · SWE-bench 78.0% · 吞吐 15.0-15.6）✅ · server PID 758259 port 8188 health=200 · MCP :8092 alive(406) · GPU6+7 idle(44GB each 0% util) · GPU4-5=posttrain SFT 100%（不碰）· GPU0-3=root sglang(0% util idle，不碰) · load~184 · RAM 671GB avail · Docker 24.0.7 ✅ · 无 /dev/kvm ❌ · ops inbox RUN 366/365=非本线 SKIP · loop PID 2121613 运行中(3d01h) · TASK/MEMORY 已 fetch+checkout origin/main · 全部旧活跃令仍 ✅。
+  > **WAITING: 0**。
+
+  > 📦 12-21 00:03–10:5x 的逐次心跳已归档至 `daily-memories-vision/2026-12-21.md`。MEMORY 仅保留最新心跳 + 关键交付节点。
+  > **WAITING: 0**。
+
   > 🚀 opencode session 2026-12-21 10:5x · **12-20 用户令（4 新评测集调研）独立复核重跑 ✅**：
   > 本轮从零用 cimi_search 独立搜了 5 条 query（TB4.1 / TBS 0.1 / OSWorld V2.1 / DeepSWE / OSWorld Docker KVM 需求），确认数据与前一轮一致。
   > 关键结论：TB4.1(66题,CPU-only 63) 需装 Harbor + Docker ✅ / TBS 0.1(70题) 同 infra ✅ / OSWorld 2.1(108题) BLOCKED(/dev/kvm 不可访问) / DeepSWE(113题) 需适配但本地1-bit极慢(7-28天)推荐cloud。
