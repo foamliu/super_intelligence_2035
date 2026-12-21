@@ -15,7 +15,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from model import BaizeMLLM
 
 LLM_PATH = "/nas_data/app.e0031982/models/baize2b/hf_iter_480000"
-VISION_ENCODER_PATH = "/nas_data/app.e0031982/models/baize2b_mllm/siglip_encoder"
+VISION_ENCODER_PATH = "/nas_data/app.e0031982/models/baize2b_mllm/siglip"
 OUTPUT_BASE = "/nas_data/app.e0031982/models/baize2b_mllm"
 IMAGE_TOKEN = "<image>"
 NUM_IMAGE_TOKENS = 729
