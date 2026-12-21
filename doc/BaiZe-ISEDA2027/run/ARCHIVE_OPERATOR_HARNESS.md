@@ -7019,3 +7019,28 @@ checkpoint 会接着已完成的题继续，不会重跑。
 **✅ 最终结论（RCA 已收口）**：TB 6×89 zhulong-none 低分 = **harness 缺陷（TB 容器内 zhulong 无命令工具）**，非能力失败。后续 enableBash 修复后重跑另计（依赖 SWE 收口）。
 
 ---
+
+
+### [归档 2026-12-21] 已交付令原文搬移（腾任务书体积）——TB 重跑 / ETA / deepseek 换 key
+
+#### 用户令 · 2026-12-19 · 按计划重跑 TerminalBench 2.1（6×89，doubao-pro，enableBash 修复后）· ✅ 已交付（12-20 01:2x）
+
+> **用户原话**：「安排 harness 按计划重跑」。
+> **背景**：TB 2.1 首轮 6×89 已收口（1214_doubao_tb6x89）。RCA 结论：zhulong-none 低分 = harness 缺陷（TB 容器内 zhulong 无命令工具），非能力失败；enableBash 修复后重跑另计。
+> **执行**：① 翻 enableBash（fork commit dba7a92b69）；② 起 TB 2.1 重跑（run_tag 1219_doubao_tb6x89，端口 9150-9155，doubao-seed-2.0-pro-cloud，6 臂同构，89 题，先 canary）；③ eval+出对照报告；④ 记 MEMORY+registry；⑤ 判据：enableBash 落盘 / canary 证据 / 89 题 dedup / 重跑 Pass@1 对照 / 首轮产物未覆盖。
+> **✅ 交付**：首轮→重跑 Pass@1(分母89)：arm0 4.5%→25.8%(+21.3)、arm1 5.6%→32.6%(+27.0)、arm2 19.1%→23.6%、arm3 23.6%→22.5%、arm4 25.8%→34.8%、arm5 25.8%→23.6%。enableBash 修复生效。报告 report_terminalbench_6x89_1219_doubao_tb6x89_zh.html。
+
+#### 用户令 · 2026-12-17 · 补各评测组收口 ETA（基于实测速度）· ✅ 已交付（09:52）
+
+> 来源：用户问「有没有 ETA？难道遥遥无期？」要求补可核验 ETA。
+> 要求：① 实测速度（两时间点文件数差÷时长）；② 逐臂剩余；③ 给 ETA（剩余÷速度 + eval/gen_report）；④ 标假设；⑤ 回写 MEMORY 顶部 ETA 行。
+> **✅ 交付**：manifest `manifests/eta_measured_20261217.json`；ETA 块在 MEMORY_HARNESS.md 顶部持续刷新（eta_compute.py）。
+
+#### 用户令 · 2026-12-15 · deepseek-v4-pro 换新 key，恢复 1213 组 · ✅ 已执行
+
+> **用户原话**：「key 不对的话应该修改：-k ...e13f4f37-836a-48a5-b149-044c8aa0785e -m deepseek-v4-pro-cloud」
+> 情况：之前 1213 组 deepseek 用错 key（doubao key），空 body 403 卡 >20h。已修正 providers.json/model_keys.json。
+> 要求：① 确认新 key 生效；② 恢复 1213 组（resume 补跑 pending）；③ 429 自适应回退按 run_tag=1213 重跑；④ eval+gen_report。
+> **✅ 已执行**：新 key tail4=785e 生效，1213 组恢复并最终收口（Pass@1 61.4/63.6/62.8/62.4/60.4/80.4%）。
+
+---
