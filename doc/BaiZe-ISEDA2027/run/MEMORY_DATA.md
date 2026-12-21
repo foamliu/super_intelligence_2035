@@ -2,7 +2,9 @@
 
 WAITING: 0
 
-> ✅ **第1465轮 · 12-21 15:11 · 例行巡检（无新令）**：① A/B/C 全量闭环无遗留；② data 0 后台 I/O（weightwatcher/modeldelta/ckptkit 精确 NONE，pgrep 命中的均为 pretrain_launcher.py×N 与自身 grep 假阳性，非 data）；③ 吞吐红线 ✅ 绿——pretrain 健康（latest ckpt iter_0558000，训练 iter≈558750/700000，data 无 GPU/CPU 负载红线天然满足）；④ relay v2 693857 ppid=1（etime 4.8d）/ data loop 3569874 ppid=1（etime 5.9h，本轮子进程 4033686/87 即本次 wake）健康单实例；⑤ inbox Dec12 08:55 未变 RUN_ID=366 无 data 新令；⑥ S3 0 进程暂停（等 S2 ~2027-01-03）；⑦ 1-bit UD-IQ1_S 完好 217G（5 shard）；⑧ disk 40/81/90；⑨ git ahead/behind=0/0，本线 clean（别线在途 M 一律不碰）。设 WAITING:0。
+> ✅ **第1466轮 · 12-21 15:16 · 例行巡检（无新令）**：① A/B/C 全量闭环无遗留；② data 0 后台 I/O（weightwatcher/modeldelta/ckptkit 精确 NONE）；③ 吞吐红线 ✅ 绿——pretrain 健康（rank0 .12 torchrun PID 2003902 + rank1 .29 ssh 1995247，×8 worker 活，latest ckpt iter_0558000，data 无 GPU/CPU 负载红线天然满足）；④ relay v2 693857 ppid=1（etime 4-20:28）/ data loop 3569874 ppid=1（etime 5:57，本轮子进程 129875/129887）健康单实例；⑤ inbox Dec12 08:55 未变 RUN_ID=366 无 data 新令；⑥ S3 0 进程暂停（等 S2 ~2027-01-03）；⑦ 1-bit UD-IQ1_S 完好 217G；⑧ disk 40/81/90；⑨ git ahead/behind=0/0，本线 clean（别线在途 M 一律不碰）。设 WAITING:0。
+
+> 📦 第1465轮例行巡检原文已归档 `daily-memories-data/2026-12-21.md`（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 iter≈558750 · ckpt 558000 · relay v2 693857 / data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
 
 > 📦 第1463轮例行巡检原文已归档 `daily-memories-data/2026-12-21.md`（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 step 7.69-8.22s 无三连>8.0s · relay 693857/data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
 
@@ -169,7 +171,7 @@ WAITING: 0
 ```
 PHASE:        例行巡检（A/B/C 已闭环，无新令）
   已完成:       ckpt 分析实验 A/B/C 全量闭环(2.2203B/323张量 · α 9点6.39→3.50→4.0-4.4无α<2 · ΔW 5对rel_delta1.95收敛未冻结) · git 事故恢复 SUCCESS(44c934620b) · cimi MCP 健康 · 1-bit UD-IQ1_S 下载(217G) · llama.cpp CPU 测速 · S3 调研报告 · D1+D2 全部完成 · CPU 微调工具调研 12-19 · ops relay v2 健康(PID 693857)
-               当前动作:     例行巡检（无新令·第1465轮）：复核 A/B/C 产物 + pretrain 吞吐(iter≈558750 · ckpt 558000 · data 0 后台 I/O) + relay v2 693857/loop 3569874 健康
+               当前动作:     例行巡检（无新令·第1466轮）：复核 A/B/C 产物 + pretrain 吞吐(iter≈558750+ · ckpt 558000 · data 0 后台 I/O) + relay v2 693857/loop 3569874 健康
                下一步:       等新用户令；S3 分词等 S2 完成(~2027-01-03)后恢复；1-bit 保持不动
               阻塞:         无
 ```
