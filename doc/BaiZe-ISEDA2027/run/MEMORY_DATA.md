@@ -2,9 +2,9 @@
 
 WAITING: 0
 
-> ✅ **第1656轮 · 12-22 05:0x · 例行巡检（无新令）**：状态与 1655 一致——① A/B/C 全量闭环无遗留（`data/ckpt_expA_structure.json` 131204B·`ckpt_expBC_summary.json` 7643B·`ckpt_analysis_experiments_20261220.md` 10950B·`ckpt_analysis_survey_20261220.md` 19807B·`cpu_finetune_tools_survey_20261219.md` 31072B 全在盘）；② data 0 后台 I/O（无本线 gen_blend/hf_transfer/S3 进程；S3 分词 0 进程暂停等 S2 ~2027-01-03）；③ 吞吐绿 pretrain 心跳 iter=**565350**/700000·lm loss **1.468**·step 7.88–8.17s·0 NaN/0 skip·ckpt **564000 ✅ 落盘**（`latest_checkpointed_iteration.txt`→564000）·next **566000**≈06:2x·next eval 570k≈12-22 14:2x（L1/L2 560k 已全评完 L1 60.75%·L2 Avg 22.5%）；④ relay v2 **693857** ppid=1 etime 5-10:14:41 健康 / data loop **3569874** ppid=1(deepseek) 运行中；⑤ inbox Dec12 RUN_ID=366 mtime 12-12 08:55 未变无 data 新令 / outbox 旧；⑥ disk 40/81/90·1-bit UD-IQ1_S **217G** 0 .incomplete 完好；⑦ git 本地 behind 0/ahead 0（fetch 后），本线文件无脏。设 WAITING:0。
+> ✅ **第1657轮 · 12-22 05:2x · 例行巡检（无新令）**：状态与 1656 一致——① A/B/C 全量闭环无遗留（`data/ckpt_expA_structure.json` 131204B·`ckpt_expBC_summary.json` 7643B·`ckpt_analysis_experiments_20261220.md` 10950B·`ckpt_analysis_survey_20261220.md` 19807B·`cpu_finetune_tools_survey_20261219.md` 31072B 全在盘）；② data 0 后台 I/O（PRECISE_DATA_IO=0，无本线 gen_blend/hf_transfer/S3 进程；S3 分词 0 进程暂停等 S2 ~2027-01-03）；③ 吞吐绿 pretrain 心跳 iter=**565390**/700000·lm loss **1.479**·grad norm 0.075-0.113·step 7.88–8.27s·0 NaN/0 skip·ckpt **564000 ✅ 落盘**（`latest_checkpointed_iteration.txt`→564000）·next **566000**≈06:2x·next eval 570k≈12-22 14:2x（L1/L2 560k 已全评完 L1 60.75%·L2 Avg 22.5%）；④ relay v2 **693857** ppid=1 etime 5-10:18 健康 / data loop **3569874** ppid=1(deepseek) 运行中；⑤ inbox Dec12 RUN_ID=366 mtime 12-12 08:55 未变无 data 新令 / outbox 旧；⑥ disk 40/81/90·1-bit UD-IQ1_S **217G** 5 分片 0 .incomplete 完好；⑦ git 本地 behind 0/ahead 0（fetch 后），本线文件无脏。设 WAITING:0。
 
-> 📦 第1637~1655轮例行巡检原文已归档 `daily-memories-data/2026-12-22.md`（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 iter 564760→565330 · 0NaN/0skip · lm loss 1.468-1.483 · ckpt 564000 ✅ · L1/L2 560k 全评完 L1 60.75%/L2 Avg 22.5% · relay v2 693857 / data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
+> 📦 第1637~1656轮例行巡检原文已归档 `daily-memories-data/2026-12-22.md`（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 iter 564760→565390 · 0NaN/0skip · lm loss 1.468-1.483 · ckpt 564000 ✅ · L1/L2 560k 全评完 L1 60.75%/L2 Avg 22.5% · relay v2 693857 / data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
 
 > 📦 第1634~1635轮例行巡检原文已归档 `daily-memories-data/2026-12-22.md`（状态与 1642 一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 · relay v2 693857 / data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
 
@@ -143,7 +143,7 @@ WAITING: 0
 ```
 PHASE:        例行巡检（A/B/C 已闭环，无新令）
   已完成:       ckpt 分析实验 A/B/C 全量闭环(2.2203B/323张量 · α 9点6.39→3.50→4.0-4.4无α<2 · ΔW 5对rel_delta1.95收敛未冻结) · git 事故恢复 SUCCESS · cimi MCP 健康 · 1-bit UD-IQ1_S 下载(217G) · llama.cpp CPU 测速 · S3 调研报告 · D1+D2 全部完成 · CPU 微调工具调研 12-19 · ops relay v2 健康(PID 693857)
-                当前动作:     例行巡检（无新令·第1656轮）：复核 A/B/C 产物全在盘 + pretrain 吞吐(iter 565350 · lm loss 1.468 · 0NaN/0skip · ckpt 564000 ✅ 落盘 · next 566000≈06:2x · next eval 570k≈14:2x · data 0 后台 I/O 实锤) + relay v2 693857 ppid=1 / data loop 3569874 ppid=1 运行中
+                当前动作:     例行巡检（无新令·第1657轮）：复核 A/B/C 产物全在盘 + pretrain 吞吐(iter 565390 · lm loss 1.479 · grad norm 0.075-0.113 · 0NaN/0skip · ckpt 564000 ✅ 落盘 · next 566000≈06:2x · next eval 570k≈14:2x · data 0 后台 I/O 实锤) + relay v2 693857 ppid=1 / data loop 3569874 ppid=1 运行中
                    下一步:       等新用户令；S3 分词等 S2 完成(~2027-01-03)后恢复；1-bit 保持不动
                    阻塞:         无
 ```
