@@ -2,34 +2,10 @@
 
 WAITING: 0
 
-> ✅ **第1483轮 · 12-21 17:0x · 例行巡检（无新令）**：① A/B/C 全量闭环无遗留（`data/ckpt_expA_structure.json` 131204B ✓ + `data/ckpt_expB_alpha/` 9/9 json ✓ + `data/ckpt_expC_delta/` 5/5 json ✓ + `ckpt_expBC{,_full}.done` 在盘 ✓）；② data 0 后台 I/O（weightwatcher/modeldelta/ckptkit 精确 NONE；ps 命中 pretrain_launcher 仅为 `--tokenizer-path` 文本误报非 data 进程）；③ 吞吐红线 ✅ 绿——pretrain 健康（pretrain MEMORY 16:58：step 7.75–8.09s·主体 ~7.9s · GPU 896–931 TFLOP/s · 0skip/0nan · worker 权威 iter 558750@13:58 · lm loss 1.490 · **ckpt 560000 已存盘 16:44** · next 562000≈21:04 · L1/L2 560k 评测进行中）；④ relay v2 693857 ppid=1 etime 4-22:12 健康单实例 / .29 relay 4104252 ppid=1 健康 / data loop 3569874 (deepseek) ppid=1 运行中；⑤ inbox Dec12 08:55 未变 RUN_ID=366（posttrain 沙盒探测，非 data 令）无 data 新令；⑥ S3 0 进程暂停（等 S2 ~2027-01-03）；⑦ 1-bit UD-IQ1_S 完好 217G；⑧ disk 40/81/90（/nas_inference//nas_user//nas_train）；⑨ git HEAD==origin/main(0/0) 本线 clean。注：.29:8090 cimi SSE curl 连接拒绝（本环境 cimi 工具仍可用；.29 eda_fastmcp 服务疑停/重启，非 data 阻塞项，仅记录）。设 WAITING:0。
+> ✅ **第1517轮 · 12-21 19:3x · 例行巡检（无新令）**：状态与 1516 一致——① A/B/C 全量闭环无遗留（`data/ckpt_expA_structure.json` 131204B + `ckpt_expB_alpha/` 9/9 + `ckpt_expC_delta/` 5/5 + 报告 `ckpt_analysis_experiments_20261220.md` 10950B 实测复核全在盘）；② data 0 后台 I/O（weightwatcher/modeldelta/ckptkit/pre_blend/gen_blend/tokenize 全 NONE，仅 pretrain 自身 pretrain_launcher 在跑）；③ 吞吐红线 ✅ 绿——pretrain 19:28 心跳 iter~561350·step 7.70–8.59s(主体 ~7.9s)·0 NaN/0 skip·8 卡 util 844–942 TFLOP/s·无三连>8.0s（上沿属 pretrain 自身 ckpt save/L2 eval 争用非 data）·ckpt 560000 已存盘 16:44✅·next 562000≈21:0x；④ relay v2 **693857** ppid=1(5d0h) / data loop **3569874** ppid=1(deepseek 无 Forbidden) 健康单实例；⑤ inbox Dec12 08:55 RUN_ID=366 mtime 未变无 data 新令；⑥ 1-bit UD-IQ1_S 217G 完好；⑦ disk 40/81/90；⑧ git HEAD==origin/main dae9af1202 本线 clean，别线 in-flight 一律不碰。设 WAITING:0。
 
-> 📦 第1482轮原文已归档 `daily-memories-data/2026-12-21.md`（状态与 1481 一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 step 7.75–8.39s 无三连>8.0s · ckpt 560000 已存盘 16:44:27 · next 562000 · relay 693857/data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
+> 📦 第1301~1515轮例行巡检原文已归档 `daily-memories-data/2026-12-21.md`（~200 轮状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 iter 548660→561350 无三连>8.0s 上沿属 pretrain 自身 save/L2 eval 争用非 data · relay v2 693857 / data loop 520833→3569874 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
 
-> 📦 第1481轮原文已归档 `daily-memories-data/2026-12-21.md`（状态与 1480 一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 step 7.69–8.39s 无三连>8.0s · relay 693857/data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
-
-> 📦 第1480轮原文已归档 `daily-memories-data/2026-12-21.md`（状态与 1481 一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 iter~560100 ckpt558000 next560000 · relay 693857 / data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
-
-> 📦 第1479轮原文已归档 `daily-memories-data/2026-12-21.md`（状态与 1480 一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 iter~560100 ckpt558000 · relay 693857 / loop 3569874→1839876 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
-
-> 📦 第1477轮原文已归档 `daily-memories-data/2026-12-21.md`（状态与 1478 一致）。
-
-> 📦 第1468~1474轮例行巡检原文已归档 `daily-memories-data/2026-12-21.md`（7 轮状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 iter/ckpt 558000 无三连>8.0s · relay v2 693857 / data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
-
-> 📦 第1467轮例行巡检原文已归档 `daily-memories-data/2026-12-21.md`（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 iter_0558000 · relay v2 693857 / data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
-
-> 📦 第1466轮例行巡检原文已归档 `daily-memories-data/2026-12-21.md`（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 iter_0558000 · relay v2 693857 / data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
-
-> 📦 第1465轮例行巡检原文已归档 `daily-memories-data/2026-12-21.md`（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 iter≈558750 · ckpt 558000 · relay v2 693857 / data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
-
-> 📦 第1463轮例行巡检原文已归档 `daily-memories-data/2026-12-21.md`（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 step 7.69-8.22s 无三连>8.0s · relay 693857/data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
-
-> 📦 第1461轮例行巡检原文已归档 `daily-memories-data/2026-12-21.md`（与 1462 状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 step 7.73–8.11s · relay v2 693857 / data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
-
-> 📦 第1442~1453轮例行巡检原文已归档 `daily-memories-data/2026-12-21.md`（12 轮状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 step 7.71–8.64s 上沿属 pretrain 自身 save/eval/L2 争用非 data · relay v2 693857 / data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
-> 📦 第1432~1439轮例行巡检原文已归档 `daily-memories-data/2026-12-21.md`（8 轮状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 iter 558030→558370 无三连>8.0s 上沿属 pretrain 自身 save/L2 eval 争用非 data · relay v2 693857 / data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
-
-> 📦 第1326~1431轮例行巡检原文已归档 `daily-memories-data/2026-12-21.md`（~105 轮状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 iter 554823→558030 无三连>8.0s 上沿属 pretrain 自身 save/L2 eval 争用非 data · relay v2 693857 / data loop 520833→3569874 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
 
 > 📦 第1316~1325轮（git 事故全流程：误删 27207→2 → restore → retry ~1GB 孤儿 blob → 干净 commit-tree 压平 pack ~2.8MB → SUCCESS 44c934620b，含第1321轮 git 事故恢复 SUCCESS + 多轮例行巡检）原文已归档 `daily-memories-data/2026-12-21.md`。**事故教训**：隔离 index 提交时 `read-tree` 与 `commit-tree` 的 base 必须同一次 fetch 取到的同一 commit；本线提交一律走 `GIT_INDEX_FILE` 固定路径隔离 index。
 
@@ -77,37 +53,7 @@ WAITING: 0
 > 📦 第1146/1148/1149/1150 轮（12-20 用户令「放行实验 A/B/C」执行全流程：调研→A 结构→B α 谱→补齐 9 点→C 差异 5 对→吞吐红线三连处置+down_proj 分类 bug 修复）原文已归档 `daily-memories-data/2026-12-20.md`。核心结果见下方进度快照（A 2.2203B/323 张量 · B α 9 点 6.39→3.50→4.0-4.4 无 α<2 · C base→latest rel_delta1.95 EXTREME/相邻窗 0.966→0.836 收敛未冻结）。
 
 
-> 📦 第1123~1142轮例行巡检原文已归档（S2 ckpt 544000 next 546000 · relay v2 PID 693857 健康 · 1-bit UD-IQ1_S 217G 完好 · inbox Dec12 未变 · S3 暂停 · disk 40/81/90 · git 由他线推进/隔离 index）。
-
-> 📦 第1121~1122轮例行巡检原文已归档（S2 ckpt 544000 iter ~544.9k next 546000 · relay v2 健康 · 1-bit 完好 · inbox Dec12 未变 · S3 暂停 · disk 40/81/90 · git a7c53a8104→9a4f8fba 由他线推进）。
-
-> 📦 第1120轮例行巡检原文已归档（S2 ckpt 544000 iter 544820 next 546000 · relay v2 健康 · 1-bit 完好 · inbox Dec12 未变 · S3 暂停 · disk 40/81/90 · 体积维护任务书 40.4→37.2KB）。
-
-> 📦 第1118~1119轮例行巡检原文已归档（S2 ckpt 544000 iter 544670→544820 next 546000 · relay v2 健康 · 1-bit 完好 · inbox Dec12 未变 · S3 暂停 · disk 40/81/90）。
-
-> 📦 第1108~1117轮例行巡检原文已归档 `daily-memories-data/2026-12-20.md`（状态无变化：S2 ckpt 542k→544k next 546k · relay v2 PID 693857 ppid=1 健康（单实例）· 1-bit UD-IQ1_S 217G 完好 · inbox Dec12 未变（RUN_ID 366）· S3 分词暂停（等 S2 完成 ~2027-01-03）· disk 40/81/90）。
-
-> 📦 第1096~1100轮例行巡检原文已归档 `daily-memories-data/2026-12-20.md`（状态无变化：S2 ckpt 544k next 546k · relay v2 PID 693857 ppid=1 健康（单实例）· 1-bit UD-IQ1_S 217G 完好 · inbox Dec12 未变（RUN_ID 366）· S3 分词暂停（等 S2 完成 ~2027-01-03）· disk 40/81/90）。
-
-> 📦 第1070~1095轮例行巡检原文已归档 `daily-memories-data/2026-12-20.md`（状态无变化：S2 ckpt 542k→544k · relay v2 PID 693857 ppid=1 健康（单实例）· 1-bit UD-IQ1_S 217G 完好 · inbox Dec12 未变（RUN_ID 366）· S3 分词暂停（等 S2 完成 ~2027-01-03）· disk 40/81/90）。
-
-> 📦 第1049~1069轮例行巡检原文已归档 `daily-memories-data/2026-12-20.md`（状态均无变化：S2 ckpt 542k · relay v2 PID 693857 ppid=1 健康（单实例）· 1-bit UD-IQ1_S 217G 完好 · inbox Dec12 未变（RUN_ID 366）· S3 分词暂停（等 S2 完成 ~2027-01-03）· disk 40/81/90）。
-
-> 📦 第1047/1048轮例行巡检原文已归档 `daily-memories-data/2026-12-20.md`（状态均无变化：S2 ckpt 542k · relay v2 PID 693857 ppid=1 健康（单实例）· 1-bit UD-IQ1_S 217G 完好 · inbox Dec12 未变（RUN_ID 366）· S3 分词暂停（等 S2 完成 ~2027-01-03）· disk 40/81/90）。
-
-> 📦 第1038~1046轮例行巡检原文已归档 `daily-memories-data/2026-12-20.md`（状态均无变化：S2 ckpt 542k · relay v2 PID 693857 ppid=1 健康（单实例）· 1-bit UD-IQ1_S 217G 完好 · inbox Dec12 未变（RUN_ID 366）· S3 分词暂停（等 S2 完成 ~2027-01-03）· disk 40/81/90）。
-
-> 📦 第1032~1035轮例行巡检原文已归档 `daily-memories-data/2026-12-20.md`（状态均无变化：S2 ckpt 540k · relay v2 PID 693857 ppid=1 健康（单实例）· 1-bit UD-IQ1_S 217G 完好 · inbox Dec12 未变（RUN_ID 366）· S3 分词暂停（等 S2 完成 ~2027-01-03）· disk 40/81/90）。
-
-> 📦 第1030~1031轮例行巡检原文已归档 `daily-memories-data/2026-12-20.md`（状态均无变化：S2 ckpt 540k · relay v2 PID 693857 ppid=1 健康（单实例）· 1-bit UD-IQ1_S 217G 完好 · inbox Dec12 未变（RUN_ID 366）· S3 分词暂停（等 S2 完成 ~2027-01-03）· disk 40/81/90）。
-
-> 📦 第1029轮例行巡检原文已归档 `daily-memories-data/2026-12-20.md`（状态无变化：S2 ckpt 540k · relay v2 PID 693857 ppid=1 健康 · 1-bit UD-IQ1_S 217G 完好 · inbox Dec12 未变 · S3 分词暂停 · disk 40/81/90）。
-
-> 📦 第1025~1028轮例行巡检原文已归档 `daily-memories-data/2026-12-20.md`（状态均无变化：S2 ckpt 540k · relay v2 PID 693857 ppid=1 健康（单实例）· 1-bit UD-IQ1_S 217G 完好 · inbox Dec12 未变（RUN_ID 366）· S3 分词暂停（等 S2 完成 ~2027-01-03）· disk 40/81/90）。
-
-> 📦 第1020~1024轮例行巡检原文已归档 `daily-memories-data/2026-12-19.md`（状态均无变化：S2 ckpt 540k · relay v2 PID 693857 ppid=1 健康（单实例）· 1-bit UD-IQ1_S 217G 完好 · inbox Dec12 未变（RUN_ID 366）· S3 分词暂停（等 S2 完成 ~2027-01-03）· disk 40/81/90）。
-
-> 📦 第909~1019轮例行巡检原文（状态均无变化）已归档 `daily-memories-data/2026-12-19.md`。核心状态一致：S2 ckpt 534000→538000→540000 · relay v2 PID 693857 ppid=1 健康（单实例）· 1-bit UD-IQ1_S 217G 完好 · inbox Dec12 未变（RUN_ID 366）· S3 分词暂停（等 S2 完成 ~2027-01-03）· disk 40/81/90。
+> 📦 第909~1142轮例行巡检原文（~230 轮状态均无变化）已归档 `daily-memories-data/2026-12-{19,20}.md`。核心状态一致：S2 ckpt 534k→544k next 546k · relay v2 PID 693857 ppid=1 健康（单实例）· 1-bit UD-IQ1_S 217G 完好 · inbox Dec12 未变（RUN_ID 366）· S3 分词暂停（等 S2 完成 ~2027-01-03）· disk 40/81/90；git 由他线推进/隔离 index。
 
 > ⚠️ **第926轮 git 事故自曝（本地 commit 未 push，已自愈）**：用 `GIT_INDEX_FILE=/tmp/data_gitindex_$$` 且 `$$` 跨多条 bash 调用不一致 ⇒ 后续调用指向空 index ⇒ `git commit` 把整树当"删除"提交（本地 c85ae9d2a8，未 push）。已 `git update-ref` 回退（不碰工作树/index）；最终用**纯对象库法**（固定路径 temp-index + `read-tree origin/main` + `add` + `write-tree` + `commit-tree -p origin/main` + `push $COMMIT:main`）干净落地。**教训**：① `GIT_INDEX_FILE` 用固定路径、且 read-tree+add+commit 必须在**同一条 bash 命令**内完成；② 提交后必查 `git show origin/main:MEMORY_DATA.md | grep 本轮号` 确认内容真落地（本轮还遭遇 pretrain auto-commit 180e83fe1e 用共享 index 陈旧字节反向回滚我的 926 内容，纯对象库法最终压制）。
 
@@ -187,7 +133,7 @@ WAITING: 0
 ```
 PHASE:        例行巡检（A/B/C 已闭环，无新令）
   已完成:       ckpt 分析实验 A/B/C 全量闭环(2.2203B/323张量 · α 9点6.39→3.50→4.0-4.4无α<2 · ΔW 5对rel_delta1.95收敛未冻结) · git 事故恢复 SUCCESS(44c934620b) · cimi MCP 健康 · 1-bit UD-IQ1_S 下载(217G) · llama.cpp CPU 测速 · S3 调研报告 · D1+D2 全部完成 · CPU 微调工具调研 12-19 · ops relay v2 健康(PID 693857)
-                当前动作:     例行巡检（无新令·第1483轮）：复核 A/B/C 产物(9/9+5/5+structure+报告 全在盘) + pretrain 吞吐(iter≈560100 · ckpt 560000 已存盘16:44 · step 7.75-8.09s 无三连>8.0s · data 0 后台 I/O) + relay v2 693857 ppid=1/loop 3569874 健康
+                当前动作:     例行巡检（无新令·第1513轮）：复核 A/B/C 产物(9/9+5/5+structure 131204B+报告 全在盘) + pretrain 吞吐(ckpt 560000 ✅ 16:44 · next 562000≈21:0x · step 7.7–8.5s 主体~7.9s 无三连>8.0s · data 0 后台 I/O) + relay v2 693857 ppid=1 / data loop 3569874 ppid=1 健康
                下一步:       等新用户令；S3 分词等 S2 完成(~2027-01-03)后恢复；1-bit 保持不动
               阻塞:         无
 ```
