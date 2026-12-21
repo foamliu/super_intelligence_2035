@@ -1,73 +1,10 @@
 # BAIZE_HARNESS_TASK.md
 
-> ## 🔴 用户令 · 2026-12-21 — **排查 kimi/flash/glm 三组 arm5 qiming 低分根因（先排 infra，再析结构性）**
->
-> **背景**：qiming 臂在 kimi 51.8% / flash 41.0% / glm 45.6%，显著低于 arm0-4（60~75%）；而 deepseek qiming 修复假 patch 后 80.4%（全组最高）。⇒ qiming 低分**不是必然**，需对 kimi/flash/glm 三组逐题查清「是 infra 还是结构性」，并给出结构性原因。
->
-> **要求（逐题拿证据，不猜）**：
-> 1. **先排 infra**：三组 arm5 qiming 逐题复核 0-token / 429 / 超时 / container_unavailable / quota，列出各组 infra 例数与 case_id（flash 报告已披露 0 infra，glm/kimi 同，需再确认）。
-> 2. **逐题失败分类**：把三组 arm5 的 failed 题按失败模式分桶——(a) empty patch（无 patch）；(b) 坏 patch（有 patch 但 eval error：missing_module / no_tests_collected / 无 reason）；(c) token 循环失控（input>1M 超长循环）；(d) 能力不足（patch 真实但测试没过）。每组每桶计数 + 占比。
-> 3. **同题对照**：抽 McNemar「qiming 错、zhulong(arm0-4) 对」的题，对比两侧 trace（tool 调用数、token、是否真执行、patch 抽取方式），定位 qiming 结构性劣势的具体机制。
-> 4. **已有线索（12-20 RCA，验证并补全）**：flash arm5 empty patch 72 vs 16、eval error 100 vs 1、72 空 patch 全 token>0 且 61/72 input>1M 超长循环、100 error 里 83 无 reason。qiming=极简 bash-only harness（~400 token prompt / 唯一工具 bash / 无结构化 patch 抽取）→ 空 patch+坏 patch+token 循环。
-> 5. **结论 + 回写**：给出「三组 qiming 低分 = 结构性（哪几个机制、各占多少）还是 infra（哪些题）」，写进 `daily-memories-harness/2026-12-21.md` + `MEMORY_HARNESS.md` 心跳；产中文 HTML 报告到 `reports/`（可复用 qiming_trace_rca 模板）。
->
-> **判据**：① 每组每桶计数能追到落盘 eval JSON + prediction 文件；② infra 与结构性分界清晰（infra 题列 case_id + 重跑计划）；③ 结构性结论要能解释「为什么 deepseek qiming 能 80.4% 而 flash 只有 41.0%」。
->
-> **WAITING: 0（立即执行）**。
+> 📦 用户令（2026-12-21 · 排查 kimi/flash/glm 三组 arm5 qiming 低分根因）· ✅ 已交付（结论：三组 qiming 低分=结构性非 infra；kimi 0 / glm 0 / flash 3 infra）→ 原文见 ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-21」节。**常驻保留**：qiming 臂与 arm0-4 非同质，跨臂比较需谨慎。
 
-> ## 🔴 用户令 · 2026-12-20（最新 · 最高优先）· **用 RSI-Infra-Bench 做 2 个对照实验（Arm1 harness 变化 / Arm2 模型变化）**
->
-> **用户原话**：「给 harness 安排一个新任务，是排队还是并行由 agent 自己决定。使用 RSI-Infra-Bench 做评测：
-> Arm1：模型锁定 DeepSeek-V4-Pro-Cloud，harness 变化：Cline -> OpenCode -> Qiming
-> Arm2：Harness 锁定 Cline，模型变化：DeepSeek-V4-Pro-Cloud -> Doubao-Pro -> GLM-5.2」
->
-> **一、先搞清 RSI-Infra-Bench 是什么（本轮第一步，🚫 不许假设）**
-> 1. 在 `.17` 上定位/确认 **RSI-Infra-Bench**：`ls`/`find` 找评测集目录、README、题量、任务格式、判分脚本、入口；若本机没有 → 用 cimi_search / cimi_fetch 搜官方定义（记 query 原文 + 来源 URL；搜不到写「搜不到」）或问运维 → **没找到就写 BLOCKED 与原因，不要硬造**。
-> 2. 记录口径：**题量 / 每题形态（终端？容器？文件？）/ 判分方式 / 依赖（Docker、VM、外网、key）**。
-> 3. 确认 **OpenCode、Cline、Qiming** 三个 harness 在 `.17` 上是否都可用（各自入口、版本、能否接入同一套评测链路）。
->
-> **二、两个对照实验（Arm1 / Arm2）**
-> - **Arm1（harness 维度）**：模型锁定 **DeepSeek-V4-Pro-Cloud**，harness 三档：**Cline → OpenCode → Qiming**。
-> - **Arm2（模型维度）**：harness 锁定 **Cline**，模型三档：**DeepSeek-V4-Pro-Cloud → Doubao-Pro → GLM-5.2**。
-> - **口径必须钉死**（否则结果不可比）：同一评测集版本（同一 `repo_commit`/数据快照）、同一题集（全量或明确的固定子集）、同一判分脚本、同参数（时间限制、max tokens、thinking 设置）、顺序随机化；**唯一变量** = Arm1 的 harness / Arm2 的 model。把 6 个臂的「模型 × harness」矩阵写出来，**能复用的格子（如 Arm1 的 Cline×DeepSeek 与 Arm2 的 Cline×DeepSeek）只跑一次共享**，别重复烧 key。
-> - **排队还是并行由你决定**：按 key 额度/并发上限、`.17` 的 GPU/RAM、是否和现有 SWE-bench qiming resume（1213/qwen arm5）抢 key 来定 —— 定了就把理由写进 `MEMORY_HARNESS.md`（例如「先排队等 arm5 收口，再起 Arm1」或「Arm2 用空闲 key 并行」）。**不要求现在开全量；先出「评测集确认 + 6 臂矩阵 + 每臂 ETA」**，再起跑。
-> - **ETA 要求**：按实测速度（同 SWE-bench 的做法：两个时间点文件数差 ÷ 时间差）给每臂**收口 ETA + 报告 ETA**，含假设（key 限流、并发上限、单题耗时）。🚫 不许拍脑袋。
-> - **反作弊**：逐题扫 trace（若评测集有联网/反查 case_id 路径）；`cheat rate > 0` 的结果不当主结果。
-> - **infra ≠ 能力**：环境故障/429/超时/0-token 记 infra 单列，不计入 Pass@1 能力结论。
->
-> **三、产出**
-> - `reports/report_rsi_infra_bench_arm1_arm2_zh.html`（中文 HTML：评测集口径 + 6 臂矩阵 + Arm1/Arm2 结果表（Pass@1 或该集官方指标）+ 配对比较（同题 McNemar/paired bootstrap）+ 结论：harness 影响 vs model 影响哪个更大） + 落盘原始数字 JSON/summary。
-> - `MEMORY_HARNESS.md` 顶部 + `daily-memories-harness/2026-12-20.md` + `experiment_registry.json` 加条目。
-> - 判据：① RSI-Infra-Bench 口径有落盘出处；② 6 臂矩阵（含共享格说明）；③ 每臂 Pass@1 + 样本量；④ 配对检验；⑤ infra 单列、cheat 单列；⑥ ETA 由实测速度推出。
->
-> **纪律**：不编造数字/来源；不越界改别线文件；只 add harness 白名单；`git fetch origin && git checkout origin/main -- <文件>` 后再改 TASK/MEMORY。
->
-> **WAITING: 0（立即执行）**。
->
-> ---
+> 📦 用户令（2026-12-20 · RSI-Infra-Bench 对照实验 Arm1/Arm2）· ✅ 已交付（6 臂矩阵 + ETA + GPU 硬阻塞 BLOCKED：需 H200≥130GiB）→ 原文见 ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-21」节。
 
-> ## 🔴 用户令 · 2026-12-20 — **看 qiming trace，给出低分的原因**
-
-> **用户原话**：「安排 harness 看下 qiming trace，给出低分的原因。」
->
-> **背景（已有多组证据）**：`MEMORY_HARNESS.md` 已记录 **arm5 qiming 臂连续多组显著低于 arm0-4**：
-> - glm 1214：arm5 **45.6%** vs arm0-4 64.0–73.0%
-> - kimi 1214：arm5 **51.8%** vs arm0-4 63.4–74.2%
-> - flash 1214：arm5 **41.0%** vs arm0-4 61.4–67.4%
-> - 1213 deepseek：arm5 原 25.8%（0-token 假 patch 污染，已删 323 infra 重跑）
->
-> **要求（逐题拿证据，不猜）**：
-> 1. **读 qiming trace**：对上述各组 arm5 qiming 的 trace / predictions / logs（`predictions_ablate_*_arm5*`、`logs_*arm5*`、`swebench_verified_full/...`）抽样细看，逐条归类 **低分原因**：
->    - **infra 类**：0-token / 空 body / 403 / 429 / 超时（wall 撞 1800s）/ 端口不通 等；
->    - **harness 类**：qiming 的 tool 调用失败、命令工具灰、prompt/格式解析失败、patch 产出格式不对；
->    - **能力类**：有 token、真调了模型、真出了 patch 但测试没过。
->    给出每类占比 + 具体 case 例子（带路径）。
-> 2. **定位根因**：qiming 臂相对 arm0-4 是否**结构性地**缺功能/受限（如 qiming 是不同 harness、无某些工具、串行硬瓶颈导致 timeout 密集）→ 说清楚「低分是 harness/infra 问题还是能力问题」。
-> 3. **给结论 + 建议**：若要提升 qiming 臂分数，该修什么（harness 层面）；若确认是 qiming harness 系统性劣势，报告里要标注「qiming 臂与 arm0-4 非同质，跨臂比较需谨慎」。
-> 4. **产出**：`reports/report_qiming_trace_rca_zh.html`（中文 HTML：逐组逐类占比 + case 例子 + 结论）+ 落盘统计 JSON；更新 `MEMORY_HARNESS.md` 顶部 + `daily-memories-harness/2026-12-20.md`。
-> 5. **纪律**：不编造数字；不越界改别线文件；只 add harness 白名单。
->
-> **WAITING: 0（立即执行）**。
+> 📦 用户令（2026-12-20 · 看 qiming trace 给低分原因）· ✅ 已交付（报告 report_qiming_trace_rca_zh.html）→ 原文见 ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-21」节。**结论保留**：deepseek 1213 arm5 25.8%=infra（重跑后 80.4%）；glm/kimi/flash arm5=结构性 harness 劣势。
 
 > 📦 用户令（2026-12-19 · TB 2.1 enableBash 重跑）· ✅ 已交付（首轮→重跑 arm0 4.5%→25.8% / arm1 5.6%→32.6% / arm4 25.8%→34.8%）→ 原文见 ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-21」节。
 
