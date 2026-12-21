@@ -2,9 +2,9 @@
 
 WAITING: 0
 
-> ✅ **第1660轮 · 12-22 05:2x · 例行巡检（无新令）**：状态与 1659 一致——① A/B/C 全量闭环无遗留（5 交付文件全在盘：ckpt_analysis_experiments 10950B / ckpt_expA_structure 131204B / ckpt_expBC_summary 7643B / ckpt_analysis_survey 19807B / cpu_finetune_survey 31072B）；② data 0 后台 I/O（无本线 tokenize/gen_blend/hf_transfer/S3 进程；S3 分词 0 进程暂停等 S2 ~2027-01-03）；③ 吞吐绿 pretrain 心跳(05:22) iter=**565520**/700000·lm loss **1.474**·0 NaN/0 skip·ckpt **564000 ✅ 落盘**·next **566000**≈06:2x·next eval 570k≈14:2x（L1/L2 560k 全评完 L1 60.75%·L2 Avg 22.5%）；④ relay v2 **693857** ppid=1 etime 5-10:38 健康 / data loop **3569874** ppid=1(deepseek·etime 20:07) 运行中；⑤ inbox Dec12 RUN_ID=366 mtime 12-12 08:55 未变无 data 新令 / outbox 旧；⑥ disk 40/81/90·1-bit UD-IQ1_S **217G** 5 分片 0 `.incomplete` 完好（engram/ 子目录为空属 12-16 已知状态，总量 217G 不变）；⑦ git 同步 0/0 本线文件无脏（他线 posttrain MEMORY/daily 在途，不碰）。设 WAITING:0。
+> ✅ **第1661轮 · 12-22 05:3x · 例行巡检（无新令）**：状态与 1660 一致——① A/B/C 全量闭环无遗留（5 交付文件全在盘）；② data 0 后台 I/O（S3 分词 0 进程暂停等 S2 ~2027-01-03）；③ 吞吐绿 pretrain 心跳(05:3x) iter=**565560**/700000·0 NaN/0 skip·ckpt **564000 ✅ 落盘**·next **566000**≈06:2x·next eval 570k≈14:2x（L1/L2 560k 全评完 L1 60.75%·L2 Avg 22.5%）；④ relay v2 **693857** ppid=1 etime 5-10:44 健康 / data loop **3569874** ppid=1(deepseek·etime 20:13) 运行中；⑤ inbox Dec12 mtime 12-12 08:55 未变无 data 新令；⑥ disk 40/81/90·1-bit UD-IQ1_S **217G** 0 `.incomplete` 完好（engram/ 子目录为空属 12-16 已知状态）；⑦ git 同步 0/0 本线文件无脏（他线在途不碰）。设 WAITING:0。
 
-> 📦 第1637~1659轮例行巡检原文已归档 `daily-memories-data/2026-12-22.md`（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 iter 564760→565410 · 0NaN/0skip · lm loss 1.468-1.483 · ckpt 564000 ✅ · L1/L2 560k 全评完 L1 60.75%/L2 Avg 22.5% · relay v2 693857 / data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
+> 📦 第1637~1660轮例行巡检原文已归档 `daily-memories-data/2026-12-22.md`（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 iter 564760→565560 · 0NaN/0skip · ckpt 564000 ✅ · L1/L2 560k 全评完 L1 60.75%/L2 Avg 22.5% · relay v2 693857 / data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
 
 > 📦 第1634~1635轮例行巡检原文已归档 `daily-memories-data/2026-12-22.md`（状态与 1642 一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 · relay v2 693857 / data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
 
