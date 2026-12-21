@@ -3,7 +3,7 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [13:17] **wake2377 · 心跳：ck18 step7550(61.3%)/ck19 step5960(97.3%) · 无新令 · relay 健康 · git 0/0 · vision 活**：relay **3859513** 活（ppid=1，12-17 14:05 起）；ops inbox 仍 RUN 366（无新令）。① **ck18 full MetaMath 393K (GPU4)** PID 1266964 活（20h52m），step **7550/12311**(61.3%) @13:15 loss=0.37 lr=3.56e-6 9.9s/step，ETA ~13.1h~12-22 02:22。② **ck19 combined_large hlr (GPU5)** PID 1294554 活（20h24m），step **5960/6122**(97.3%) @13:15 loss=0.56 lr=9.57e-08 12.3s/step，ETA ~33min~12-21 13:50。③ wait-then-L2 wrappers PID 1520179/1520180 活。④ GPU4-5 满载；vision loop PID 2121613 活（log mtime 13:17 fresh，GPU6-7 有 DS-V4.1+VQA 进程）。⑤ **19 BaiZe-2B ckpt L2 全闭**（best=sft_combined_large_200k 27.5% / base 23.5% / target MiniCPM5-2B 58.5%）。⑥ git `0 0` 对齐 origin/main。**下一步**：等 ck19 完(~13:50)→wait-wrapper 自动起 L2→等 ck18 完(~02:22 12-22)→L2→聚合 21 ckpt 总表。
+> [13:25] **wake2378 · 心跳：ck18 step7610(61.8%)/ck19 step6000(98.0%) · 无新令 · relay 健康 · git 0/0 · vision 活**：relay **3859513** 活（ppid=1，12-17 14:05 起，4d01h）；ops inbox 仍 RUN 366（无新令）。① **ck18 full MetaMath 393K (GPU4)** PID 1266964 活（21h07m），step **7610/12311**(61.8%) @13:25 loss=0.38 lr=3.48e-6 9.9s/step，ETA ~12.9h~12-22 02:20。② **ck19 combined_large hlr (GPU5)** PID 1294554 活（20h39m），step **6000/6122**(98.0%) @13:24 loss=0.47 lr=5.43e-08 12.3s/step，ETA ~25min~12-21 13:50。③ wait-then-L2 wrappers PID 1520179/1520180 活（16h53m）。④ GPU4-5 100%util 满载；vision loop PID 2121613 活（log mtime 13:25 fresh，GPU6-7 有 DS-V4.1+VQA 进程）。⑤ **19 BaiZe-2B ckpt L2 全闭**（best=sft_combined_large_200k 27.5% / base 23.5% / target MiniCPM5-2B 58.5%）。⑥ git `0 0` 对齐 origin/main（rebase-apply 残留已清）。**下一步**：等 ck19 完(~13:50)→wait-wrapper 自动起 L2→等 ck18 完(~02:20 12-22)→L2→聚合 21 ckpt 总表。
 >
 > 📦 **wake2304–2376（2026-12-21 02:46~13:08 · 心跳 · 已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-21.md`。要点：ck18 step3720→7550 / ck19 step2860→5960；git 多次 behind→0/0；清 rebase-apply 残留；summary JSON 补全 sft_metamath_magicoder + sft_dolly_metamath + sft_magicoder 6/6；git 灾难已修复核验。
 >
@@ -113,8 +113,8 @@ WAITING: 0
 | GPU | 用途 | 状态 |
 |:--:|:--|:--|
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
-| 4 | full MetaMath 393K SFT (PID 1266964) step 7310/12311 lr=3.87e-6 (9.9s/step ETA~13.7h) + wait-L2 wrapper 1520179 | ✅ 训练中 |
-| 5 | combined_large 200K hlr SFT (PID 1294554) step 5770/6122 lr=4.51e-7 (12.3s/step ETA~1.2h) + wait-L2 wrapper 1520180 | ✅ 训练中 |
+| 4 | full MetaMath 393K SFT (PID 1266964) step 7610/12311 lr=3.48e-6 (9.9s/step ETA~12.9h~02:20) + wait-L2 wrapper 1520179 | ✅ 训练中 |
+| 5 | combined_large 200K hlr SFT (PID 1294554) step 6000/6122 lr=5.43e-8 (12.3s/step ETA~25min~13:50) + wait-L2 wrapper 1520180 | ✅ 训练中 |
 | 6 | vision (DS-V4.1 1-bit L2 eval + VQA) | ✅ vision 在用 |
 | 7 | vision VQA (PID 3949169) | ✅ vision 在用 |
 
