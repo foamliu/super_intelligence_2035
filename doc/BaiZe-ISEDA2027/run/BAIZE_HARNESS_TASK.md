@@ -1,5 +1,32 @@
 # BAIZE_HARNESS_TASK.md
 
+> ## 🔴 用户令 · 2026-12-21 — **qiming prompt 语言消融对照实验（zh vs en）**
+>
+> **目的**：验证「中文 system prompt 是否 glm/kimi/flash 在 qiming 臂低分的原因」。qiming 已新增 `--lang <zh|en>` 参数（commit `08a3ec3`，默认 zh，内容逐字等价翻译）。
+>
+> **假设**：若中文 prompt 是主因，英文 prompt 重跑同一批失败题 Pass@1 应显著回升；若不回升，主因是「极简无引导」（与语言无关）。
+>
+> **前置（先做）**：`run_qiming_predict.py` 加 `--lang` 透传（qiming CLI 的 `--lang zh|en`，默认 zh，环境变量或命令行参数均可）；改完 commit + push，并在 MEMORY 记一行。
+>
+> **设计（唯一自变量 = prompt 语言，其余全冻结）**：
+> 1. **模型**：flash（qiming 41.0% vs arm0-4 64.5%，差异最大）。若显著再扩 glm/kimi。
+> 2. **题集**：从 flash arm5 的 `rca_qiming_arm5_3group_20261221.json` 分类里抽 **50 题** = empty patch 25 + eval-error 坏 patch 25（这两类是 harness 抽取失败，最可能被语言改善）。
+> 3. **英文重跑**：同一 50 题，`--lang en`，其余参数（model/timeout/max_turns/判分）与中文轮**完全一致**。串行 ~4-5 题/h ⇒ ~10-12h。
+> 4. **负对照**：抽 flash arm5 中文下已 pass 的 10 题，也用 `--lang en` 重跑，确认英文不退化。
+> 5. **配对比较**：中文 baseline（这 50 题全 fail=0%）vs 英文重跑救回率，McNemar。
+>
+> **判据（预注册，先写 MEMORY 再跑，跑完不许改）**：
+> - 救回率 ≥20% 且 McNemar p<0.05 ⇒ 语言是重要变量；
+> - 救回率 <10% ⇒ 语言非主因（主因=极简无引导）；
+> - 10-20% ⇒ 次要变量，扩样本；
+> - 负对照 10 题 ≥8/10 仍 pass（否则英文本身有损）。
+>
+> **反作弊**：英文 prompt 逐字等价翻译（🚫 趁机改措辞/加引导）；同一批题/同一 check.py/同参数；数字带口径（模型/题数/run 数/语言）。
+>
+> **交付**：`reports/report_qiming_lang_ablation_zh.html`（救回率 + McNemar + 逐题对照表）+ 回写 MEMORY/daily。
+>
+> **WAITING: 0（立即执行）**。
+
 > 📦 用户令（2026-12-21 · 排查 kimi/flash/glm 三组 arm5 qiming 低分根因）· ✅ 已交付（结论：三组 qiming 低分=结构性非 infra；kimi 0 / glm 0 / flash 3 infra）→ 原文见 ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-21」节。**常驻保留**：qiming 臂与 arm0-4 非同质，跨臂比较需谨慎。
 
 > 📦 用户令（2026-12-20 · RSI-Infra-Bench 对照实验 Arm1/Arm2）· ✅ 已交付（6 臂矩阵 + ETA + GPU 硬阻塞 BLOCKED：需 H200≥130GiB）→ 原文见 ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-21」节。
