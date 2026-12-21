@@ -6,6 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-21 12:0x · r506 · 12:00 时窗）**：作者 **1803** 人（编号最大 **1803**，本轮 **+12**：#1113 ImageNet → **Wei Dong / Li-Jia Li / Kai Li / Fei-Fei Li**（4；论文时 Department of Computer Science, Princeton University〔OpenAlex / Crossref〕；PDF 未取〔IEEE closed〕⇒ 均只建档；语言：Wei Dong / Li-Jia Li / Kai Li / Fei-Fei Li 中文〔判据=拼音/华人姓名族属 + 美国机构〕；既有 #308 Jia Deng / #1028 Richard Socher 增补 #1113）· #1114 End-To-End Memory Networks → **Sainbayar Sukhbaatar / Arthur Szlam / Rob Fergus**（3；论文时 NYU Courant / Facebook AI Research, New York〔PDF 首页〕；PDF 2015 旧邮箱 `sainbar@cs.nyu.edu` / `{aszlam,jase,robfergus}@fb.com`〔不用于联系〕⇒ 均只建档；语言=英文〔Sainbayar 蒙古姓名族属 + 美国机构、Szlam / Fergus 英文姓名族属 ⇒ 英文兜底〕；既有 #1233 Jason Weston 增补 #1114）· #1115 SPIN → **Zixiang Chen / Yihe Deng / Huizhuo Yuan / Kaixuan Ji / Quanquan Gu**（5；论文时 Department of Computer Science, UCLA〔PDF 首页 / OpenAlex〕；PDF 通讯 `qgu@cs.ucla.edu`〔2024，不用于联系〕、其余未见明文 ⇒ 均只建档；语言=中文〔判据=拼音姓名族属 + 美国机构〕））· X 已核验 **252**（+0）· 已发信 **411**（本轮 **+0**：守 §4.5，今日 0/36；本轮新收三篇均无 xianlun 中文版〔`/abs/1503.08895v1/`、`/abs/2401.01335v1/`、`/abs/CVPR.2009.5206848/` 均 404〕⇒ 不发信；DO_NOT_EMAIL 0 新增）· 实质回信 **23 封 / 22 人 ≈5.60%** + 婉拒 4 = **27 封 / 25 人 ≈6.57%**（IMAP INBOX 118 无增）。
+
 > **当前计数（2026-12-21 11:0x · r505 · 11:00 时窗）**：作者 **1791** 人（编号最大 **1791**，本轮 **+16**：#1110 8-bit Optimizers → **Sam Shleifer**（1；论文时 Facebook AI Research〔PDF 首页〕；PDF 首页 2021 旧邮箱 `sshleifer@fb.com`〔不用于联系〕⇒ 只建档；语言=英文〔判据=英文姓名族属 + 美国机构〕）；既有 #87 Tim Dettmers / #231 Mike Lewis / #228 Luke Zettlemoyer 增补 #1110 · #1111 InCoder → **Daniel Fried / Armen Aghajanyan / Jessy Lin / Sida Wang / Freda Shi / Ruiqi Zhong**（6；论文时 CMU / FAIR / UC Berkeley / TTI-Chicago / UW〔PDF 首页〕；PDF 旧邮箱 `dfried@cs.cmu.edu` / `{armenag,mikelewis}@fb.com`〔不用于联系〕⇒ 均只建档；语言：Daniel Fried / Armen Aghajanyan 英文，Jessy Lin / Sida Wang / Freda Shi / Ruiqi Zhong 中文〔判据=华人/拼音姓名族属 + 美国机构〕；既有 #168 Eric Wallace / #232 Wen-tau Yih / #228 Luke Zettlemoyer / #231 Mike Lewis 增补 #1111）· #1112 Galactica → **Ross Taylor / Marcin Kardas / Guillem Cucurull / Thomas Scialom / Anthony Hartshorn / Elvis Saravia / Andrew Poulton / Viktor Kerkez / Robert Stojnic**（9；论文时 Meta AI〔PDF 首页〕；PDF 未见邮箱明文 ⇒ 均只建档；语言：Ross Taylor / Anthony Hartshorn / Andrew Poulton 英文；Guillem Cucurull / Elvis Saravia 西班牙语称谓问候+英文正文〔判据=西语姓名族属〕；Thomas Scialom 法文称谓问候+英文正文〔判据=法文姓名族属〕；Marcin Kardas / Viktor Kerkez / Robert Stojnic 英文兜底〔非列明欧洲母语姓名族属 + 美国 Meta 机构〕））· X 已核验 **252**（+0）· 已发信 **411**（本轮 **+0**：守 §4.5，今日 0/36；本轮新收三篇均无 xianlun 中文版 ⇒ 不发信；DO_NOT_EMAIL 0 新增）· 实质回信 **23 封 / 22 人 ≈5.60%** + 婉拒 4 = **27 封 / 25 人 ≈6.57%**（IMAP INBOX 118 无增）。
 
 > **当前计数（2026-12-21 10:0x · r504 · 10:00 时窗）**：作者 **1775** 人（编号最大 **1775**，本轮 **+10**：#1107 CoOp → **Kaiyang Zhou / Jingkang Yang / Chen Change Loy**（3；论文时 S-Lab, Nanyang Technological University, Singapore〔PDF 首页〕；PDF 2022 旧邮箱 `{kaiyang.zhou, jingkang001, ccloy}@ntu.edu.sg`〔不用于联系〕⇒ 均只建档；既有 #290 & #552 Ziwei Liu 增补 #1107）· #1108 VICReg → **Adrien Bardes / Jean Ponce**（2；论文时 Facebook AI Research / Inria, ENS, CNRS, PSL / NYU〔PDF 首页〕；PDF 未见邮箱明文 ⇒ 均只建档；既有 #109 Yann LeCun 增补 #1108）· #1109 REPLUG → **Weijia Shi / Sewon Min / Michihiro Yasunaga / Minjoon Seo / Rich James**（5；论文时 University of Washington / Stanford University / KAIST / Meta AI〔PDF 首页〕；PDF 首页通讯旧邮箱 `swj0419@uw.edu`〔2023，不用于联系〕⇒ 均只建档；既有 #231 Mike Lewis / #228 Luke Zettlemoyer / #232 Wen-tau Yih 增补 #1109）；X 已核验 **252**（+0）· 已发信 **411**（本轮 **+0**：守 §4.5，新收经典无 xianlun 中文版〔`/abs` 2109.01134 / 2105.04906 / 2301.12652 均 404〕⇒ 只建档；今日 0/36）· 实质回信 **23 封 / 22 位作者**（23/411 ≈ **5.60%**）· 婉拒 **4**（Weinberger · Kernighan · Saltzer · Leveson）· 自动 1 · 退信 **27** · 无应答(>14d) **32** · 未到期 **324** ⇒ 23+4+1+27+32+324 = **411** ✔；回复合计 **27 封 / 25 人 ≈6.57%**（27/411）。
@@ -4659,7 +4661,7 @@
 |:--|:--|
 | 姓名 | Jia Deng 邓嘉（拼音姓名族属 ⇒ 中文发信） |
 | 机构 | **Princeton University**（ILSVRC 二作；本人主页 `cs.princeton.edu/~jiadeng/` 现行在岗） |
-| 代表论文 | **ImageNet Large Scale Visual Recognition Challenge**（`1409.0575`，B 轨 #338，二作） |
+| 代表论文 | **ImageNet Large Scale Visual Recognition Challenge**（`1409.0575`，B 轨 #338，二作）· ImageNet: A Large-Scale Hierarchical Image Database（**#1113**，CVPR 2009 pp.248–255，一作） |
 | 邮箱 | **jiadeng@princeton.edu**（来源：本人主页 `https://www.cs.princeton.edu/~jiadeng/` `200` / 5,495 B，页内 JS `showemail('princeton.edu','jiadeng')` 明文可还原，非图片混淆） |
 | 主页 | <https://www.cs.princeton.edu/~jiadeng/>（`200` / 5,495 B） |
 | X 账号 | **未找到**（主页本轮未见 X 链接；🚫 不猜 handle） |
@@ -14036,7 +14038,7 @@
 |:--|:--|
 | 姓名 | Richard Socher（`语言=英文(判据=德语姓名族属但现机构美国 / 论文 Stanford 属美国机构；判据冲突按英文兜底)`） |
 | 机构 | 论文时 **Stanford University**；现 you.com；个人主页 `socher.org`（2026-12-15 `HTTP 200`） |
-| 代表论文 | GloVe: Global Vectors for Word Representation（**#876**，EMNLP 2014 pp. 1532–1543，二作） |
+| 代表论文 | GloVe: Global Vectors for Word Representation（**#876**，EMNLP 2014 pp. 1532–1543，二作）· ImageNet: A Large-Scale Hierarchical Image Database（**#1113**，CVPR 2009 pp.248–255，三作） |
 | 邮箱 | **`richard@socher.org`**（A 级：本人主页 `https://www.socher.org/` 页内明文；`HTTP 200` / 294,143 B，2026-12-15 复核；已发信 #348） |
 | 主页 | <https://www.socher.org/>（`HTTP 200` / 294,143 B，2026-12-15） |
 | X 账号 | **`@RichardSocher`**（本人主页外链 `https://twitter.com/RichardSocher`；`https://x.com/RichardSocher` `200` / 188,424 B，title=`Richard Socher (@RichardSocher) / X`，双源核验，2026-12-15） |
@@ -16700,7 +16702,7 @@
 |:--|:--|
 | 姓名 | Jason Weston（`语言=英文(判据=英语姓名族属 + 美国机构 Facebook AI Research〔论文时〕；未发信)`） |
 | 机构 | 论文时 **Facebook AI Research, New York**（PDF 首页） |
-| 代表论文 | Memory Networks（**#941**，ICLR 2015，一作） |
+| 代表论文 | Memory Networks（**#941**，ICLR 2015，一作）· End-To-End Memory Networks（**#1114**，NeurIPS 2015 vol.28 pp.2440–2448，三作） |
 | 邮箱 | 无 A 级明文现行邮箱（PDF 首页仅 2014 年 `jase@fb.com` 旧地址，未核现行）⇒ 不猜、不发信 |
 | 主页 | 未找到（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -24067,3 +24069,159 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**科学语料 / 知识组织** → serves **data / pretrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1792. Wei Dong（待跟踪（只建档）· ImageNet #1113 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Wei Dong（`语言=中文(判据=拼音姓名族属 + 美国 Princeton 机构；未发信)`） |
+| 机构 | 论文时 Department of Computer Science, Princeton University〔OpenAlex / Crossref〕；现况未核 |
+| 代表论文 | ImageNet: A Large-Scale Hierarchical Image Database（**#1113** 二作；CVPR 2009 pp.248–255） |
+| 邮箱 | PDF 未取（IEEE closed；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**WordNet 层级图像数据库 / 众包标注** → serves **vision / data / harness**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1793. Li-Jia Li（待跟踪（只建档）· ImageNet #1113 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Li-Jia Li（`语言=中文(判据=拼音姓名族属 + 美国 Princeton 机构；未发信)`） |
+| 机构 | 论文时 Department of Computer Science, Princeton University〔OpenAlex / Crossref〕；现况未核 |
+| 代表论文 | ImageNet: A Large-Scale Hierarchical Image Database（**#1113** 四作；CVPR 2009 pp.248–255） |
+| 邮箱 | PDF 未取（IEEE closed；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**层级图像数据 / 图像分类与聚类** → serves **vision / data / harness**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1794. Kai Li（待跟踪（只建档）· ImageNet #1113 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kai Li（`语言=中文(判据=拼音姓名族属 + 美国 Princeton 机构；未发信)`） |
+| 机构 | 论文时 Department of Computer Science, Princeton University〔OpenAlex / Crossref〕；现况未核 |
+| 代表论文 | ImageNet: A Large-Scale Hierarchical Image Database（**#1113** 五作；CVPR 2009 pp.248–255） |
+| 邮箱 | PDF 未取（IEEE closed；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**图像数据库工程 / 数据组织** → serves **data / vision / harness**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1795. Fei-Fei Li（待跟踪（只建档）· ImageNet #1113 末位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Fei-Fei Li（`语言=中文(判据=华人姓名族属 + 美国 Princeton 机构；未发信)`） |
+| 机构 | 论文时 Department of Computer Science, Princeton University〔OpenAlex / Crossref〕；现况未核 |
+| 代表论文 | ImageNet: A Large-Scale Hierarchical Image Database（**#1113** 末位；CVPR 2009 pp.248–255） |
+| 邮箱 | PDF 未取（IEEE closed；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**大规模视觉数据集 / 分层本体** → serves **vision / data / pretrain / harness**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1796. Sainbayar Sukhbaatar（待跟踪（只建档）· End-To-End Memory Networks #1114 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sainbayar Sukhbaatar（`语言=英文(判据=蒙古姓名族属 + 美国 NYU 机构；非列明母语 ⇒ 英文兜底；未发信)`） |
+| 机构 | 论文时 Courant Institute, New York University〔PDF 首页〕；现况未核 |
+| 代表论文 | End-To-End Memory Networks（**#1114** 一作；arXiv:1503.08895v5 / NeurIPS 2015） |
+| 邮箱 | PDF 2015 旧邮箱 `sainbar@cs.nyu.edu`（不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**多跳外部记忆 / 端到端注意力** → serves **harness / posttrain / zhulong / pretrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1797. Arthur Szlam（待跟踪（只建档）· End-To-End Memory Networks #1114 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Arthur Szlam（`语言=英文(判据=英文/不明确姓名族属 + 美国 Facebook AI Research 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Facebook AI Research, New York〔PDF 首页〕；现况未核 |
+| 代表论文 | End-To-End Memory Networks（**#1114** 二作；arXiv:1503.08895v5 / NeurIPS 2015） |
+| 邮箱 | PDF 2015 旧邮箱 `aszlam@fb.com`（不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**记忆网络 / 表示学习** → serves **harness / posttrain / pretrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1798. Rob Fergus（待跟踪（只建档）· End-To-End Memory Networks #1114 末位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Rob Fergus（`语言=英文(判据=英文姓名族属 + 美国 Facebook AI Research 机构；未发信)`） |
+| 机构 | 论文时 Facebook AI Research, New York〔PDF 首页〕；现况未核 |
+| 代表论文 | End-To-End Memory Networks（**#1114** 末位；arXiv:1503.08895v5 / NeurIPS 2015） |
+| 邮箱 | PDF 2015 旧邮箱 `robfergus@fb.com`（不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**记忆网络 / 注意力与表示学习** → serves **harness / posttrain / pretrain / vision**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1799. Zixiang Chen（待跟踪（只建档）· SPIN #1115 共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zixiang Chen（`语言=中文(判据=拼音姓名族属 + 美国 UCLA 机构；未发信)`） |
+| 机构 | 论文时 Department of Computer Science, University of California, Los Angeles〔PDF 首页 / OpenAlex〕；现况未核 |
+| 代表论文 | Self-Play Fine-Tuning Converts Weak Language Models to Strong Language Models（**#1115** 共同一作；arXiv:2401.01335v3 / ICML 2024） |
+| 邮箱 | PDF 未见个人明文（仅通讯 Gu；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**自对弈微调 / 迭代偏好优化** → serves **posttrain / zhulong / harness**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1800. Yihe Deng（待跟踪（只建档）· SPIN #1115 共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yihe Deng（`语言=中文(判据=拼音姓名族属 + 美国 UCLA 机构；未发信)`） |
+| 机构 | 论文时 Department of Computer Science, University of California, Los Angeles〔PDF 首页 / OpenAlex〕；现况未核 |
+| 代表论文 | Self-Play Fine-Tuning Converts Weak Language Models to Strong Language Models（**#1115** 共同一作；arXiv:2401.01335v3 / ICML 2024） |
+| 邮箱 | PDF 未见个人明文（仅通讯 Gu；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**自对弈微调 / LLM 对齐** → serves **posttrain / zhulong / harness / data**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1801. Huizhuo Yuan（待跟踪（只建档）· SPIN #1115 共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Huizhuo Yuan（`语言=中文(判据=拼音姓名族属 + 美国 UCLA 机构；未发信)`） |
+| 机构 | 论文时 Department of Computer Science, University of California, Los Angeles〔PDF 首页 / OpenAlex〕；现况未核 |
+| 代表论文 | Self-Play Fine-Tuning Converts Weak Language Models to Strong Language Models（**#1115** 共同一作；arXiv:2401.01335v3 / ICML 2024） |
+| 邮箱 | PDF 未见个人明文（仅通讯 Gu；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**自对弈微调 / 优化理论** → serves **posttrain / zhulong / pretrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1802. Kaixuan Ji（待跟踪（只建档）· SPIN #1115 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kaixuan Ji（`语言=中文(判据=拼音姓名族属 + 美国 UCLA 机构；未发信)`） |
+| 机构 | 论文时 Department of Computer Science, University of California, Los Angeles〔PDF 首页 / OpenAlex〕；现况未核 |
+| 代表论文 | Self-Play Fine-Tuning Converts Weak Language Models to Strong Language Models（**#1115** 四作；arXiv:2401.01335v3 / ICML 2024） |
+| 邮箱 | PDF 未见个人明文（仅通讯 Gu；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**自对弈微调 / LLM posttrain** → serves **posttrain / zhulong / harness**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1803. Quanquan Gu（待跟踪（只建档）· SPIN #1115 末位 / 通讯）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Quanquan Gu（`语言=中文(判据=拼音姓名族属 + 美国 UCLA 机构；未发信)`） |
+| 机构 | 论文时 Department of Computer Science, University of California, Los Angeles〔PDF 首页 / OpenAlex〕；现况未核 |
+| 代表论文 | Self-Play Fine-Tuning Converts Weak Language Models to Strong Language Models（**#1115** 末位 / 通讯；arXiv:2401.01335v3 / ICML 2024） |
+| 邮箱 | PDF 通讯邮箱 `qgu@cs.ucla.edu`（2024，未核现行主页；不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**自对弈微调 / 优化与学习理论 / LLM posttrain** → serves **posttrain / zhulong / pretrain / harness**；未发信：无 A 级现行明文邮箱核实 + 无 xianlun 中文版。 |
