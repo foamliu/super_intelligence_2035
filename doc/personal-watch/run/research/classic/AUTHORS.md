@@ -6,6 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-21 12:2x · r507 · 12:15 重试窗）**：作者 **1810** 人（编号最大 **1810**，本轮 **+7**：#1116 Intriguing properties of neural networks → **Wojciech Zaremba / Joan Bruna / Dumitru Erhan**（3；论文时 New York University / Google Inc.〔PDF 首页〕；首页未见邮箱明文 ⇒ 均只建档；语言：Wojciech Zaremba 英文〔判据=波兰语系姓名族属 + 美国 NYU 机构；英文兜底〕、Joan Bruna 英文〔判据=加泰/西语系姓名族属 + 美国 NYU 机构；判据不明确 ⇒ 英文兜底〕、Dumitru Erhan 英文〔判据=罗马尼亚语系姓名族属 + 美国 Google 机构；英文兜底〕；既有 #25 Ilya Sutskever / #98 Ian Goodfellow / #102 Christian Szegedy / #1798 Rob Fergus 增补 #1116）· #1117 Deep Leakage from Gradients → **Ligeng Zhu / Zhijian Liu**（2；论文时 MIT〔PDF 首页〕；PDF 首页 2019 旧邮箱 `{ligeng,zhijian,songhan}@mit.edu`〔不用于联系〕⇒ 均只建档；语言=中文〔判据=拼音姓名族属 + 美国机构〕；既有 #134 Song Han 增补 #1117）· #1118 BadNets → **Tianyu Gu / Brendan Dolan-Gavitt**（2；论文时 New York University, Brooklyn〔PDF 首页〕；PDF 首页 2017 旧邮箱 `tg1553@nyu.edu` / `brendandg@nyu.edu`〔不用于联系〕⇒ 均只建档；语言：Tianyu Gu 中文〔判据=拼音姓名族属 + 美国机构〕，Brendan Dolan-Gavitt 英文〔判据=英文姓名族属 + 美国机构〕；既有 #497 Siddharth Garg 增补 #1118））· X 已核验 **252**（+0）· 已发信 **411**（本轮 **+0**：守 §4.5，今日 0/36；本轮新收三篇均无 xianlun 中文版〔`/abs/1312.6199v1/`、`/abs/1906.08935v1/`、`/abs/1708.06733v1/` 及 `/pdf/…v1` 均 404〕⇒ 不发信；DO_NOT_EMAIL 0 新增）· 实质回信 **23 封 / 22 人 ≈5.60%** + 婉拒 4 = **27 封 / 25 人 ≈6.57%**（IMAP INBOX 118 无增）。
+
 > **当前计数（2026-12-21 12:0x · r506 · 12:00 时窗）**：作者 **1803** 人（编号最大 **1803**，本轮 **+12**：#1113 ImageNet → **Wei Dong / Li-Jia Li / Kai Li / Fei-Fei Li**（4；论文时 Department of Computer Science, Princeton University〔OpenAlex / Crossref〕；PDF 未取〔IEEE closed〕⇒ 均只建档；语言：Wei Dong / Li-Jia Li / Kai Li / Fei-Fei Li 中文〔判据=拼音/华人姓名族属 + 美国机构〕；既有 #308 Jia Deng / #1028 Richard Socher 增补 #1113）· #1114 End-To-End Memory Networks → **Sainbayar Sukhbaatar / Arthur Szlam / Rob Fergus**（3；论文时 NYU Courant / Facebook AI Research, New York〔PDF 首页〕；PDF 2015 旧邮箱 `sainbar@cs.nyu.edu` / `{aszlam,jase,robfergus}@fb.com`〔不用于联系〕⇒ 均只建档；语言=英文〔Sainbayar 蒙古姓名族属 + 美国机构、Szlam / Fergus 英文姓名族属 ⇒ 英文兜底〕；既有 #1233 Jason Weston 增补 #1114）· #1115 SPIN → **Zixiang Chen / Yihe Deng / Huizhuo Yuan / Kaixuan Ji / Quanquan Gu**（5；论文时 Department of Computer Science, UCLA〔PDF 首页 / OpenAlex〕；PDF 通讯 `qgu@cs.ucla.edu`〔2024，不用于联系〕、其余未见明文 ⇒ 均只建档；语言=中文〔判据=拼音姓名族属 + 美国机构〕））· X 已核验 **252**（+0）· 已发信 **411**（本轮 **+0**：守 §4.5，今日 0/36；本轮新收三篇均无 xianlun 中文版〔`/abs/1503.08895v1/`、`/abs/2401.01335v1/`、`/abs/CVPR.2009.5206848/` 均 404〕⇒ 不发信；DO_NOT_EMAIL 0 新增）· 实质回信 **23 封 / 22 人 ≈5.60%** + 婉拒 4 = **27 封 / 25 人 ≈6.57%**（IMAP INBOX 118 无增）。
 
 > **当前计数（2026-12-21 11:0x · r505 · 11:00 时窗）**：作者 **1791** 人（编号最大 **1791**，本轮 **+16**：#1110 8-bit Optimizers → **Sam Shleifer**（1；论文时 Facebook AI Research〔PDF 首页〕；PDF 首页 2021 旧邮箱 `sshleifer@fb.com`〔不用于联系〕⇒ 只建档；语言=英文〔判据=英文姓名族属 + 美国机构〕）；既有 #87 Tim Dettmers / #231 Mike Lewis / #228 Luke Zettlemoyer 增补 #1110 · #1111 InCoder → **Daniel Fried / Armen Aghajanyan / Jessy Lin / Sida Wang / Freda Shi / Ruiqi Zhong**（6；论文时 CMU / FAIR / UC Berkeley / TTI-Chicago / UW〔PDF 首页〕；PDF 旧邮箱 `dfried@cs.cmu.edu` / `{armenag,mikelewis}@fb.com`〔不用于联系〕⇒ 均只建档；语言：Daniel Fried / Armen Aghajanyan 英文，Jessy Lin / Sida Wang / Freda Shi / Ruiqi Zhong 中文〔判据=华人/拼音姓名族属 + 美国机构〕；既有 #168 Eric Wallace / #232 Wen-tau Yih / #228 Luke Zettlemoyer / #231 Mike Lewis 增补 #1111）· #1112 Galactica → **Ross Taylor / Marcin Kardas / Guillem Cucurull / Thomas Scialom / Anthony Hartshorn / Elvis Saravia / Andrew Poulton / Viktor Kerkez / Robert Stojnic**（9；论文时 Meta AI〔PDF 首页〕；PDF 未见邮箱明文 ⇒ 均只建档；语言：Ross Taylor / Anthony Hartshorn / Andrew Poulton 英文；Guillem Cucurull / Elvis Saravia 西班牙语称谓问候+英文正文〔判据=西语姓名族属〕；Thomas Scialom 法文称谓问候+英文正文〔判据=法文姓名族属〕；Marcin Kardas / Viktor Kerkez / Robert Stojnic 英文兜底〔非列明欧洲母语姓名族属 + 美国 Meta 机构〕））· X 已核验 **252**（+0）· 已发信 **411**（本轮 **+0**：守 §4.5，今日 0/36；本轮新收三篇均无 xianlun 中文版 ⇒ 不发信；DO_NOT_EMAIL 0 新增）· 实质回信 **23 封 / 22 人 ≈5.60%** + 婉拒 4 = **27 封 / 25 人 ≈6.57%**（IMAP INBOX 118 无增）。
@@ -711,7 +713,7 @@
 |:--|:--|
 | 姓名 | Ilya Sutskever（按英文写） |
 | 机构 | **SSI**（Safe Superintelligence Inc.，联合创始人；seq2seq 发表时 Google） |
-| 代表论文 | seq2seq（arXiv `1409.3215`，一作）· AlexNet（2012，二作）· **CLIP（arXiv `2103.00020`，末位作者，B 轨 #77）** · GPT 系列早期工作 · **Deep Double Descent（#1104，末位；arXiv:1912.02292v1 / J. Stat. Mech. 2021）** |
+| 代表论文 | seq2seq（arXiv `1409.3215`，一作）· AlexNet（2012，二作）· **CLIP（arXiv `2103.00020`，末位作者，B 轨 #77）** · GPT 系列早期工作 · **Deep Double Descent（#1104，末位；arXiv:1912.02292v1 / J. Stat. Mech. 2021）** · **Intriguing properties of neural networks（#1116，三作；arXiv:1312.6199v4 / ICLR 2014；论文时 Google Inc.）** |
 | 邮箱 | **未找到**（无公开个人主页 / 未见 `mailto:` ⇒ 按纪律不猜、不发信） |
 | 主页 | 未找到（无公开个人站；机构站无个人页） |
 | X 账号 | **@ilyasut**（核验：`x.com/ilyasut` 实测 `200`，`name` = `Ilya Sutskever (@ilyasut) / X`，`bio` = `SSI @SSI`） |
@@ -1691,7 +1693,7 @@
 |:--|:--|
 | 姓名 | Ian J. Goodfellow（英文写信） |
 | 机构 | **Aisle**（AI 安全研究实验室，本人 X bio 自述 `Co-founder of stealth startup`；论文时期为 **Université de Montréal**，OpenAlex authorships） |
-| 代表论文 | Generative Adversarial Networks（arXiv `1406.2661`，**一作**，B 轨 **#102**）· Deep Learning with Differential Privacy（**#955**，CCS '16 pp. 308–318，2016，三作，共 7 作者；论文时 Google / 脚注 OpenAI，work done while at Google）· Explaining and Harnessing Adversarial Examples（**#1042**，一作，arXiv `1412.6572v3`，ICLR 2015；论文时 Google） |
+| 代表论文 | Generative Adversarial Networks（arXiv `1406.2661`，**一作**，B 轨 **#102**）· Deep Learning with Differential Privacy（**#955**，CCS '16 pp. 308–318，2016，三作，共 7 作者；论文时 Google / 脚注 OpenAI，work done while at Google）· Explaining and Harnessing Adversarial Examples（**#1042**，一作，arXiv `1412.6572v3`，ICLR 2015；论文时 Google）· Intriguing properties of neural networks（**#1116**，六作，arXiv `1312.6199v4`，ICLR 2014；论文时 Université de Montréal） |
 | 邮箱 | **未找到**（无公开个人主页 / CV；未擅自用论文 PDF 上的旧地址） |
 | 主页 | **未找到现行个人主页** |
 | X 账号 | **@goodfellow_ian**（核验：`x.com/goodfellow_ian` `HTTP 200`，`og:title` = `Ian Goodfellow (@goodfellow_ian) on X`，bio = `Co-founder of stealth startup. Inventor of GANs…` ⇒ 身份自证） |
@@ -1751,7 +1753,7 @@
 |:--|:--|
 | 姓名 | Christian Szegedy（英文写信） |
 | 机构 | **Google**（OpenAlex authorships；现职本轮未核） |
-| 代表论文 | Batch Normalization（arXiv `1502.03167`，**二作**，B 轨 **#101**）· Explaining and Harnessing Adversarial Examples（**#1042**，三作，arXiv `1412.6572v3`，ICLR 2015；论文时 Google） |
+| 代表论文 | Batch Normalization（arXiv `1502.03167`，**二作**，B 轨 **#101**）· Explaining and Harnessing Adversarial Examples（**#1042**，三作，arXiv `1412.6572v3`，ICLR 2015；论文时 Google）· Intriguing properties of neural networks（**#1116**，一作，arXiv `1312.6199v4`，ICLR 2014；论文时 Google Inc.） |
 | 邮箱 | **未找到** |
 | 主页 | **未找到现行个人主页** |
 | X 账号 | **未找到 X**（未从任何可访问页面读到 handle） |
@@ -2444,7 +2446,7 @@
 |:--|:--|
 | 姓名 | Song Han（韩松；华人姓名族属 ⇒ **中文全文**） |
 | 机构 | **Massachusetts Institute of Technology**（EECS 副教授；Han Lab / MIT-IBM Watson AI Lab） |
-| 代表论文 | AWQ（arXiv `2306.00978`，末位 / 通讯，MLSys 2024 Best Paper，B 轨 #137）· Deep Compression / Efficient Inference 系列 |
+| 代表论文 | AWQ（arXiv `2306.00978`，末位 / 通讯，MLSys 2024 Best Paper，B 轨 #137）· Deep Compression / Efficient Inference 系列 · Deep Leakage from Gradients（**#1117**，末位 / 通讯，arXiv `1906.08935v2`，NeurIPS 2019；论文时 MIT） |
 | 邮箱 | **hanlab@mit.edu**（来源：本人主页 `songhan.mit.edu` → `hanlab.mit.edu/songhan`（`200` / 230,568 B）页脚 `Contact: hanlab@mit.edu`）⚠️ **实验室公共邮箱，非个人地址**；个人地址未公开 ⇒ 按「不猜地址」纪律不用猜测地址，正文首段已写「若您不便，烦请转交」 |
 | 主页 | <https://hanlab.mit.edu/songhan>（`200` / 230,568 B） |
 | X 账号 | **@songhan_mit**（`x.com/songhan_mit` `200` / 210,216 B，`og:title` = `Song Han (@songhan_mit) on X`，11,380 followers；主页 `href` 同时给出 `twitter.com/SongHan_MIT` 与 `x.com/songhan_mit` ⇒ 双源一致） |
@@ -7130,7 +7132,7 @@
 |:--|:--|
 | 姓名 | Siddharth Garg（印度姓名族属 ⇒ 英文信） |
 | 机构 | **New York University**（Tandon School of Engineering, Electrical and Computer Engineering，副教授；Hardware Eval `2405.02326` 二作） |
-| 代表论文 | Evaluating LLMs for Hardware Design and Test（arXiv `2405.02326`，B 轨 **#530**，**二作**）· 研究方向 = ML / 硬件安全 / 计算机硬件 |
+| 代表论文 | Evaluating LLMs for Hardware Design and Test（arXiv `2405.02326`，B 轨 **#530**，**二作**）· BadNets: Identifying Vulnerabilities in the Machine Learning Model Supply Chain（**#1118**，末位，arXiv `1708.06733v2`，2017；论文时 NYU）· 研究方向 = ML / 硬件安全 / 计算机硬件 |
 | 邮箱 | **A 级** `sg175@nyu.edu`（NYU 官方人员页 <https://engineering.nyu.edu/faculty/siddharth-garg> `HTTP 200` / 145,852 B，页内明文；2026-12-01 06:0x 复核） |
 | 主页 | <https://engineering.nyu.edu/faculty/siddharth-garg>（`HTTP 200`） |
 | X 账号 | **`@sg1753`**（NYU 页外链 `twitter.com/sg1753` + 代理抓 `x.com/sg1753` `200` / `og:title`=`Siddharth Garg 🌈 (@sg1753) on X`、`og:description`=`@NYU assoc. professor; #ML, #cybersecurity, and computer hardware researcher…` 双源核验） |
@@ -24154,7 +24156,7 @@
 |:--|:--|
 | 姓名 | Rob Fergus（`语言=英文(判据=英文姓名族属 + 美国 Facebook AI Research 机构；未发信)`） |
 | 机构 | 论文时 Facebook AI Research, New York〔PDF 首页〕；现况未核 |
-| 代表论文 | End-To-End Memory Networks（**#1114** 末位；arXiv:1503.08895v5 / NeurIPS 2015） |
+| 代表论文 | End-To-End Memory Networks（**#1114** 末位；arXiv:1503.08895v5 / NeurIPS 2015）· Intriguing properties of neural networks（**#1116** 末位；arXiv:1312.6199v4 / ICLR 2014；论文时 NYU / Facebook Inc.） |
 | 邮箱 | PDF 2015 旧邮箱 `robfergus@fb.com`（不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -24225,3 +24227,95 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**自对弈微调 / 优化与学习理论 / LLM posttrain** → serves **posttrain / zhulong / pretrain / harness**；未发信：无 A 级现行明文邮箱核实 + 无 xianlun 中文版。 |
+
+
+### 1804. Wojciech Zaremba（待跟踪（只建档）· Intriguing properties of neural networks #1116 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Wojciech Zaremba（`语言=英文(判据=波兰语系姓名族属 + 美国 NYU 机构；非列明欧洲母语 ⇒ 英文兜底；未发信)`） |
+| 机构 | 论文时 New York University〔PDF 首页〕；现况未核 |
+| 代表论文 | Intriguing properties of neural networks（**#1116** 二作；arXiv:1312.6199v4 / ICLR 2014） |
+| 邮箱 | PDF 首页未见邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**对抗样本 / 激活空间表征 / 深度学习安全** → serves **harness / vision / pretrain / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1805. Joan Bruna（待跟踪（只建档）· Intriguing properties of neural networks #1116 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Joan Bruna（`语言=英文(判据=加泰/西语系姓名族属 + 美国 NYU 机构；判据不明确 ⇒ 英文兜底；未发信)`） |
+| 机构 | 论文时 New York University〔PDF 首页〕；现况未核 |
+| 代表论文 | Intriguing properties of neural networks（**#1116** 四作；arXiv:1312.6199v4 / ICLR 2014） |
+| 邮箱 | PDF 首页未见邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**表示学习 / 信号与图神经网络 / 对抗样本** → serves **pretrain / vision / harness**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1806. Dumitru Erhan（待跟踪（只建档）· Intriguing properties of neural networks #1116 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Dumitru Erhan（`语言=英文(判据=罗马尼亚语系姓名族属 + 美国 Google 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Google Inc.〔PDF 首页〕；现况未核 |
+| 代表论文 | Intriguing properties of neural networks（**#1116** 五作；arXiv:1312.6199v4 / ICLR 2014） |
+| 邮箱 | PDF 首页未见邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**对抗样本 / 视觉表征可解释性** → serves **vision / harness / pretrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1807. Ligeng Zhu（待跟踪（只建档）· Deep Leakage from Gradients #1117 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ligeng Zhu（`语言=中文(判据=拼音姓名族属 + 美国 MIT 机构；未发信)`） |
+| 机构 | 论文时 Massachusetts Institute of Technology〔PDF 首页〕；现况未核 |
+| 代表论文 | Deep Leakage from Gradients（**#1117** 一作；arXiv:1906.08935v2 / NeurIPS 2019） |
+| 邮箱 | PDF 首页 2019 旧邮箱 `ligeng@mit.edu`（不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**梯度泄漏 / 隐私攻击 / 分布式训练安全** → serves **data / harness / pretrain / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1808. Zhijian Liu（待跟踪（只建档）· Deep Leakage from Gradients #1117 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhijian Liu（`语言=中文(判据=拼音姓名族属 + 美国 MIT 机构；未发信)`） |
+| 机构 | 论文时 Massachusetts Institute of Technology〔PDF 首页〕；现况未核 |
+| 代表论文 | Deep Leakage from Gradients（**#1117** 二作；arXiv:1906.08935v2 / NeurIPS 2019） |
+| 邮箱 | PDF 首页 2019 旧邮箱 `zhijian@mit.edu`（不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**梯度隐私 / 高效模型与视觉系统** → serves **vision / data / harness / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1809. Tianyu Gu（待跟踪（只建档）· BadNets #1118 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tianyu Gu（`语言=中文(判据=拼音姓名族属 + 美国 NYU 机构；未发信)`） |
+| 机构 | 论文时 New York University, Brooklyn〔PDF 首页〕；现况未核 |
+| 代表论文 | BadNets: Identifying Vulnerabilities in the Machine Learning Model Supply Chain（**#1118** 一作；arXiv:1708.06733v2 / 2017） |
+| 邮箱 | PDF 首页 2017 旧邮箱 `tg1553@nyu.edu`（不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**后门攻击 / 模型供应链安全** → serves **data / harness / zhulong / vision**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 1810. Brendan Dolan-Gavitt（待跟踪（只建档）· BadNets #1118 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Brendan Dolan-Gavitt（`语言=英文(判据=英文姓名族属 + 美国 NYU 机构；未发信)`） |
+| 机构 | 论文时 New York University, Brooklyn〔PDF 首页〕；现况未核 |
+| 代表论文 | BadNets: Identifying Vulnerabilities in the Machine Learning Model Supply Chain（**#1118** 二作；arXiv:1708.06733v2 / 2017） |
+| 邮箱 | PDF 首页 2017 旧邮箱 `brendandg@nyu.edu`（不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**系统安全 / 二进制分析 / ML 供应链** → serves **harness / designflow / data**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
