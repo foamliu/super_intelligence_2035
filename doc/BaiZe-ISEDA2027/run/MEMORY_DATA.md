@@ -2,9 +2,9 @@
 
 WAITING: 0
 
-> ✅ **第1683轮 · 12-22 07:3x · 例行巡检（无新令）**：状态与 1682 一致——① A/B/C 全量闭环无遗留（5 交付文件全在盘）；② data 0 后台 I/O（无 data 系分词/download/blend 进程，`pgrep` 命中的 pre-blend 路径均属 pretrain_launcher 训练进程非 data）；③ 吞吐绿 · iter≈**566480+**/700000 · 0NaN/0skip · ckpt **566000** ✅（`latest_checkpointed_iteration.txt`=566000 · `checkpoints/iter_0566000` 在盘）· next 568000 · next eval 570k；④ relay v2 **693857** ppid=1 etime 5d12h 健康(state=S) / data loop **3569874** ppid=1 etime 22h19m 运行中（deepseek-v4-pro-cloud 无 Forbidden）；⑤ inbox Dec12 08:55 未变 RUN_ID 366（无 data 新令）；⑥ disk 40/81/90 · 1-bit UD-IQ1_S 217G 完好（5 shard 全在盘 0 `.incomplete`）；⑦ git HEAD=origin/main（e582059072，fetch 后已无 behind），本线 tracked 文件无脏（他线 posttrain/vision/harness 在途，data 不越界）。设 WAITING:0。
+> ✅ **第1684轮 · 12-22 07:4x · 例行巡检（无新令）**：状态与 1683 一致——① A/B/C 全量闭环无遗留（5 交付文件全在盘，逐条 `ls -la` 复验：`ckpt_analysis_experiments_20261220.md` 10950B / `ckpt_expA_structure.json` 131204B / `ckpt_expBC_summary.json` 7643B / `ckpt_analysis_survey_20261220.md` 19807B / `cpu_finetune_tools_survey_20261219.md` 31072B）；② data 0 后台 I/O（`pgrep` 命中仅 sglang detokenizer + opencode 自身，无 data 系分词/download/pre-blend 进程）；③ 1-bit 模型**实测复验** `/nas_inference/app.e0031982/unsloth_DeepSeek-V4.1-Flash-1214-GGUF/UD-IQ1_S` = 217G / 5 shard / 0 `.incomplete`（shard 00001~00005 字节 5.8M/49.1G/48.9G/24.4G/110.6G 全在盘）；④ relay v2 **693857** ppid=1 etime 5d12h+ 健康 / data loop **3569874** ppid=1 运行中；⑤ inbox Dec12 08:55 未变 RUN_ID 366（无 data 新令）；⑥ disk 40/81/90（/nas_inference 40% · /nas_user 81% · /nas_train 90%）；⑦ git fetch 后 behind=0，HEAD=origin/main（现 8e63cde712 系 harness 在途提交，非 data），本线 tracked 文件无脏（他线 posttrain/vision/harness 在途，data 不越界）。设 WAITING:0。
 
-> 📦 第1682轮例行巡检原文已归档 `daily-memories-data/2026-12-22.md`（状态与 1683 一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 iter 566450+ · 0NaN/0skip · ckpt 566000 ✅ · relay v2 693857 / data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · 1-bit 217G · disk 40/81/90）。
+> 📦 第1683轮例行巡检原文已归档 `daily-memories-data/2026-12-22.md`（状态与 1684 一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 · ckpt 566000 ✅ · relay v2 693857 / data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · 1-bit 217G · disk 40/81/90）。
 
 > 📦 第1677~1681轮例行巡检原文已归档 `daily-memories-data/2026-12-22.md`（状态与 1682 一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 · ckpt 566000 ✅ · relay v2 693857 / data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · 1-bit 217G · disk 40/81/90）。
 
