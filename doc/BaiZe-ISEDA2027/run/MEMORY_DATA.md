@@ -2,7 +2,7 @@
 
 WAITING: 0
 
-> ✅ **第1675轮 · 12-22 06:4x · 例行巡检（无新令）**：状态与 1674 一致——① A/B/C 全量闭环无遗留（5 交付文件全在盘，字节 10950/131204/7643/19807/31072 均 OK）；② data 0 后台 I/O（无 tokenize/s3/download/pre_blend 进程）；③ 吞吐绿（pretrain 训练进程多活，en_v1_4/code/math/stackv3 多源 blend 在跑）· ckpt **566000** ✅（latest_checkpointed_iteration.txt=566000）· next 568000 · next eval 570k；④ relay v2 **693857** ppid=1 etime 5d11h 健康 / data loop **3569874** ppid=1 etime 21h 运行中（deepseek-v4-pro-cloud）；⑤ inbox Dec12 08:55 未变无 data 新令(RUN_ID 366)；⑥ disk 40/81/90 · 1-bit UD-IQ1_S 217G 完好（0 .incomplete）；⑦ git HEAD==origin/main 本线文件无脏。设 WAITING:0。
+> ✅ **第1676轮 · 12-22 07:0x · 例行巡检（无新令）**：状态与 1675 一致——① A/B/C 全量闭环无遗留（5 交付文件全在盘，字节 10950/131204/7643/19807/31072 均 OK）；② data 0 后台 I/O（无 tokenize/s3/download/pre_blend 进程）；③ 吞吐绿（pretrain 训练进程多活，en_v1_4/code/math/stackv3 多源 blend 在跑）· ckpt **566000** ✅（latest_checkpointed_iteration.txt=566000）· next 568000 · next eval 570k；④ relay v2 **693857** ppid=1 etime 5d11h 健康 / data loop **3569874** ppid=1 etime 21h 运行中（deepseek-v4-pro-cloud）；⑤ inbox Dec12 08:55 未变无 data 新令(RUN_ID 366)；⑥ disk 40/81/90 · 1-bit UD-IQ1_S 217G 完好（0 .incomplete）；⑦ git 本线文件无脏（HEAD ahead-1 属 harness 未推提交 ee5352b493，data 不越界不碰）。设 WAITING:0。
 
 > 📦 第1637~1674轮例行巡检原文已归档 `daily-memories-data/2026-12-22.md`（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 iter 564760→565910+ · 0NaN/0skip · ckpt 564000→566000 ✅ · L1/L2 560k 全评完 L1 60.75%/L2 Avg 22.5% · relay v2 693857 / data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
 
@@ -143,7 +143,7 @@ WAITING: 0
 ```
 PHASE:        例行巡检（A/B/C 已闭环，无新令）
   已完成:       ckpt 分析实验 A/B/C 全量闭环(2.2203B/323张量 · α 9点6.39→3.50→4.0-4.4无α<2 · ΔW 5对rel_delta1.95收敛未冻结) · git 事故恢复 SUCCESS · cimi MCP 健康 · 1-bit UD-IQ1_S 下载(217G) · llama.cpp CPU 测速 · S3 调研报告 · D1+D2 全部完成 · CPU 微调工具调研 12-19 · ops relay v2 健康(PID 693857)
-                 当前动作:     例行巡检（无新令·第1675轮）：复核 A/B/C 产物全在盘(5文件字节OK) + pretrain 吞吐(训练进程多活 · ckpt 566000 ✅ · next 568000 · next eval 570k · data 0 后台 I/O) + relay v2 693857 ppid=1 / data loop 3569874 ppid=1 运行中
+                 当前动作:     例行巡检（无新令·第1676轮）：复核 A/B/C 产物全在盘(5文件字节OK) + pretrain 吞吐(训练进程多活 · ckpt 566000 ✅ · next 568000 · next eval 570k · data 0 后台 I/O) + relay v2 693857 ppid=1 / data loop 3569874 ppid=1 运行中
                    下一步:       等新用户令；S3 分词等 S2 完成(~2027-01-03)后恢复；1-bit 保持不动
                    阻塞:         无
 ```
