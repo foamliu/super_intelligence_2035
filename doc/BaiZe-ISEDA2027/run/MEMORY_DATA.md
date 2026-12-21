@@ -2,7 +2,7 @@
 
 WAITING: 0
 
-> ✅ **第1552轮 · 12-21 22:0x · 例行巡检（无新令）**：状态与 1551 一致——① A/B/C 全量闭环无遗留（`data/ckpt_expA_structure.json` 131204B + `ckpt_expBC_summary.json` 7643B + `ckpt_analysis_experiments_20261220.md` 10950B + `ckpt_analysis_survey_20261220.md` 19807B 全在盘，mtime 12-21 05:17 未变）；② data 0 后台 I/O（ps 实测 weightwatcher/modeldelta/ckptkit 全 NONE）；③ 吞吐红线 ✅ 绿——pretrain 心跳 iter=**562240**/700000·step 7.85–7.95s 无三连>8.0s 由 data 引起（data 0 IO，上沿属 pretrain 自身 save/L2 eval 争用）；④ relay v2 **693857** ppid=1(5d3h) / data loop **3569874** ppid=1(12h45m·deepseek) 健康单实例；⑤ inbox Dec12 08:55 RUN_ID=366 只读(.12 SKIP) mtime 未变无 data 新令；⑥ disk 40/81/90·1-bit 217G/16 文件完好（/nas_inference）；⑦ git fetch 后 behind=0/ahead=0 HEAD==origin/main 本线文件干净（M/?? 态仅他线在途，🚫 不碰）。设 WAITING:0。
+> ✅ **第1553轮 · 12-21 22:1x · 例行巡检（无新令）**：状态与 1552 一致——① A/B/C 全量闭环无遗留（`data/ckpt_expA_structure.json` 131204B + `ckpt_expBC_summary.json` 7643B + `ckpt_analysis_experiments_20261220.md` 10950B + `ckpt_analysis_survey_20261220.md` 19807B 全在盘）；② data 0 后台 I/O（ps 实测 weightwatcher/modeldelta/ckptkit 全 NONE）；③ 吞吐红线 ✅ 绿——pretrain 心跳 iter=**562240**/700000·step 7.85–7.95s 无三连>8.0s（data 0 IO，上沿属 pretrain 自身 save/L2 eval 争用）；④ relay v2 **693857** ppid=1 / data loop **3569874** ppid=1(deepseek) 健康单实例；⑤ inbox Dec12 08:55 RUN_ID=366 只读(.12 SKIP) mtime 未变无 data 新令；⑥ disk 40/81/90·1-bit 217G（/nas_inference unsloth_DeepSeek-V4.1 GGUF 在盘）完好；⑦ git fetch 后 behind=0/ahead=0 本线文件干净（M/?? 态仅他线在途，🚫 不碰）。设 WAITING:0。
 
 > 📦 第1527~1549轮例行巡检原文已归档 `daily-memories-data/2026-12-21.md`（23 轮状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 iter 561350→562240 无三连>8.0s 上沿属 pretrain 自身 save/L2 eval 争用非 data · relay v2 693857 / data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90；其中 1527 含 git 追回仓库根幽灵文件修复）。
 
