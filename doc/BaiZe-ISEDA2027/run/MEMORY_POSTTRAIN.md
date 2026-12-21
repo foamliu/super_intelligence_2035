@@ -3,7 +3,7 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [14:45] **wake2384 · 心跳：ck18 step8090(65.8%)/ck20 step40(0.5%)/ck19 L2 gsm8k 生成中 · 无新令 · relay 健康**：relay **3859513** 活（ppid=1）；ops inbox 仍 RUN 366（无新令）；git `0 0` 对齐。① **ck18 full MetaMath 393K (GPU4)** PID 1266964 活，step **8090/12311**(65.8%) @14:45 loss=0.21 lr=2.88e-6 9.9s/step，ETA ~11.6h~02:24 12-22。② **ck19 combined_large_hlr L2 gsm8k eval 运行中**（PID 2878435 @13:51，CPU-only，~55min，results.json 未落盘，ETA ~15:25）。③ **ck20 combined_large+Magicoder 245K SFT**（GPU5 PID 2918764，step 40/7684(0.5%)，loss=0.96，13.9s/step，ETA ~29.5h~20:20 12-22；step 1 OOM warning 已自动恢复）；wait-then-L2 wrapper PID 2921688 活。④ ck18/ck19 wait wrappers 活（PID 1520179/1520180）。⑤ GPU4=100% ck18 / GPU5=100% ck20 / GPU6=0% / GPU7=6GB vision。⑥ **18 ckpt L2 全闭**（best=combined_large_200k 27.5% / base 23.5% / target 58.5%）。**下一步**：等 ck19 L2 gsm8k 出数→续跑其余 5 集；等 ck18 完(~02:24 12-22)→L2；等 ck20 完(~20:20 12-22)→L2。
+> [14:55] **wake2385 · 心跳：ck18 step8150(66.2%)/ck20 step80(1.0%)/ck19 L2 gsm8k 生成中 · 无新令 · relay 健康**：relay **3859513** 活（ppid=1）；ops inbox 仍 RUN 366（无新令）；git `0 0` 对齐。① **ck18 full MetaMath 393K (GPU4)** PID 1266964 活，step **8150/12311**(66.2%) @14:55 loss=0.31 lr=2.81e-6 9.9s/step，ETA ~11.4h~02:20 12-22。② **ck19 combined_large_hlr L2 gsm8k eval 运行中**（PID 2878435 @13:51，CPU-only，~1h04m，results.json 未落盘，ETA ~15:25）。③ **ck20 combined_large+Magicoder 245K SFT**（GPU5 PID 2918764，step 80/7684(1.0%)，loss=0.89，13.9s/step，ETA ~29.4h~20:15 12-22）；wait-then-L2 wrapper PID 2921688 活。④ ck18/ck19 wait wrappers 活（PID 1520179/1520180）。⑤ GPU4=100% ck18 / GPU5=100% ck20 / GPU6=0% / GPU7=6GB vision。⑥ **18 ckpt L2 全闭**（best=combined_large_200k 27.5% / base 23.5% / target 58.5%）。**下一步**：等 ck19 L2 gsm8k 出数→续跑其余 5 集；等 ck18 完(~02:20 12-22)→L2；等 ck20 完(~20:15 12-22)→L2。
 >
 > 📦 **wake2304–2381（2026-12-21 02:46~14:0x · 心跳 · 已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-21.md`。要点：ck18 step3720→7850 / ck19 step2860→DONE(SFT完成→L2起跑)；git 多次 behind→0/0；清 rebase-apply + index.lock 残留；summary JSON 补全 sft_metamath_magicoder + sft_dolly_metamath + sft_magicoder 6/6；git 灾难已修复核验。
 >
@@ -114,7 +114,7 @@ WAITING: 0
 |:--:|:--|:--|
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
 | 4 | full MetaMath 393K SFT (PID 1266964) step 7850/12311 lr=3.18e-6 (9.9s/step ETA~12.3h~02:23) + wait-L2 wrapper 1520179 | ✅ 训练中 |
-| 5 | **空闲**（ck19 SFT DONE，L2 eval 在 CPU 跑） | ⬜ 可用 |
+| 5 | combined_large+Magicoder 245K SFT (PID 2918764) step 80/7684 lr=4.17e-6 (13.9s/step ETA~29.4h~20:15) + wait-L2 wrapper 2921688 | ✅ 训练中 |
 | 6 | vision (DS-V4.1 1-bit L2 eval + VQA) | ✅ vision 在用 |
 | 7 | vision VQA (PID 3949169) | ✅ vision 在用 |
 
