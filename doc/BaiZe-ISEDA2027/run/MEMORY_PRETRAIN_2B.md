@@ -6,7 +6,7 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（21:11·12-21·例行巡检·无新令）**：训练健康并确认推进中——iter=**~562000**/700000(worker 最后迭代行 561820@20:47:28·lm loss **1.4666**·grad norm 0.089·0 nan/0 skip；master log 21:10 step 7.79–8.28s 连续·GPU util ~875–930 TFLOP/s/GPU·8 卡 ~100%)·lr 1e-3(WSD stable)·blockwise FP8·flash·**ckpt 560000 ✅**(checkpoints/iter_0560000+hf_iter_560000)·进程全活：relay v2 **693857** / data loop **3569874**(deepseek·无 Forbidden) / L1 autoq **1288663**(560k L1 已评完·Avg 60.50%) / L2 autoq **2611414**(560k L2 进行中·gsm8k ✅·math ✅·humaneval ✅ 34.6%·**mbpp 进行中 [10/100]**) / pretrain loop **2403755**·inbox 无新令(RUN 366/365 只读·.12 SKIP)·git behind=0·next ckpt **562000≈21:11 落盘中**·next eval 570k(12-22 14:2x)。
+> 📋 **心跳（21:16·12-21·例行巡检·无新令）**：训练健康并确认推进中——iter=**~562000**/700000(worker 最后迭代行 561820@20:47:28·lm loss **1.4666**·grad norm 0.089·0 nan/0 skip；master log 21:15 step 7.83–8.55s 连续·GPU util ~848–926 TFLOP/s/GPU·8 卡 ~100%)·lr 1e-3(WSD stable)·blockwise FP8·flash·**ckpt 562000 ✅ 已存盘**(checkpoints/iter_0562000@21:11+latest_checkpointed_iteration.txt=562000)+hf_iter_560000)·进程全活：relay v2 **693857** / data loop **3569874**(deepseek·无 Forbidden) / L1 autoq **1288663**(560k L1 已评完·Avg 60.50%) / L2 autoq **2611414**(560k L2 进行中·gsm8k ✅·math ✅·humaneval ✅ 34.6%·**mbpp 进行中 [21/100]**) / pretrain loop **2403755**·inbox 无新令(RUN 366/365 只读·.12 SKIP)·git behind=0·next ckpt **564000≈12-22 04:3x**·next eval 570k(12-22 14:2x)。
 
 > 📦 12-21 07:52~08:57 例行巡检心跳已归档 → daily-memories/2026-12-21.md（均无新令·训练 555950→556330 健康·0NaN·relay/data loop/L1+L2 autoq 均 ppid=1）
 
@@ -38,8 +38,8 @@
 
 > 📋 **#5300 心跳（13:24·12-07）· ✅ S1/S2 重叠.npy文档级实测任务闭合** · 实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · 逐类web 1.14%/code 0.07%/math 18.51% · vs #4221旧52.16%→降幅48.0pp · **交付**：reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html + pretrain/measure_s1s2_overlap_npy.py
 
-## 进度快照（#~562000 · 2026-12-21 21:11）· WAITING=0
-**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · worker 最后迭代行 561820(worker log 20:47:28)·lm loss 1.4666·grad norm 0.089·loss-scale 1.0 · Step Time ~8.0s(master log 21:10 连续)·0 skip/0 nan · GPU util ~900 TFLOP/s/GPU · **ckpt 560000 已存盘成功**(`checkpoints/iter_0560000`+`hf_iter_560000` ✅) · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1(torchrun 2003902)·blockwise FP8·flash·WSD lr=1e-3 · next=562000(≈21:11 落盘中) · eval@550k: L1 ✅60.50% · **L2 ✅COMPLETE Avg=19.83%**（gsm8k 5.0%·math 5.0%·humaneval 26.0%·mbpp 0.0%·bbh 50.0%·mmlu 33.0%）· **@560k L1 已评完(60.50%) / L2 评测进行中**（gsm8k ✅·math ✅·HumanEval ✅ 34.6%·MBPP 进行中 [10/100]）
+## 进度快照（#~562000 · 2026-12-21 21:16）· WAITING=0
+**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · worker 最后迭代行 561820(worker log 20:47:28)·lm loss 1.4666·grad norm 0.089·loss-scale 1.0 · Step Time ~8.0s(master log 21:15 连续 7.83–8.55s)·0 skip/0 nan · GPU util ~848–926 TFLOP/s/GPU · **ckpt 562000 已存盘成功**(`checkpoints/iter_0562000`@21:11+`latest_checkpointed_iteration.txt=562000`·`hf_iter_560000` ✅) · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1(torchrun 2003902)·blockwise FP8·flash·WSD lr=1e-3 · next=564000(≈12-22 04:3x) · eval@550k: L1 ✅60.50% · **L2 ✅COMPLETE Avg=19.83%**（gsm8k 5.0%·math 5.0%·humaneval 26.0%·mbpp 0.0%·bbh 50.0%·mmlu 33.0%）· **@560k L1 已评完(60.50%) / L2 评测进行中**（gsm8k ✅·math ✅·HumanEval ✅ 34.6%·MBPP 进行中 [21/100]）
 **S1/S2 重叠 .npy 实测**：**✅ 已闭合(#5300·12-07令)** · .npy文档级实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · vs #4221旧52.2%降幅48.0pp/92.0%相对 · 交付: reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html
 **ETA（口径定稿 2026-12-07 用户令）**：≈ **2027-01-03** · 剩余 ~148,000 step × 7.9 s ≈ 13.5 天 · 旧口径 `2026-12-25` 作废
 
@@ -66,4 +66,4 @@
 
 **当前数据口径**: TSV=`configs/blend_s2_preblend.tsv`(9src) · cursor=`cursor_offsets_350k_120shard.json` · 9src/120shard/web40/code40/math20
 
-**下一步**: 监控训练健康·ckpt 560000 ✅已落盘(16:44:27)·下个 ckpt 562000(≈21:11 落盘中)·L1/L2 560k 评测 autoq 进行中(L1 已评完 60.50%·L2 MBPP 进行中)·下下个整万点 = 570k(≈12-22 14:2x)·无新令·例行巡检即可
+**下一步**: 监控训练健康·ckpt 562000 ✅已落盘(21:11)·下个 ckpt 564000(≈12-22 04:3x)·L1/L2 560k 评测 autoq 进行中(L1 已评完 60.50%·L2 MBPP 进行中)·下下个整万点 = 570k(≈12-22 14:2x)·无新令·例行巡检即可
