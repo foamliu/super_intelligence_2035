@@ -2,9 +2,9 @@
 
 WAITING: 0
 
-> ✅ **第1419轮 · 12-21 11:4x · 例行巡检（无新令）**：用户令「放行 ckpt 分析实验 A/B/C」仍全量闭环无遗留，本轮复核一致——① A/B/C 产物在盘 git 跟踪（report/survey/expA JSON/expB α 9 点/expC ΔW 5 对/summary/`.done`×2）；② data 0 后台 I/O（weightwatcher/modeldelta/ckptkit 真实进程=0，仅命中本循环 opencode cmd 假阳性）；③ 吞吐红线 ✅ 绿——pretrain 健康（11:36 心跳）：iter≈557670/700000、master Step Time 7.78–7.88s、0 NaN/0 skip、lm loss 1.490、grad norm 0.077、GPU 920–932 TFLOP/s、ckpt 556000 ✅、next 558000≈12:20、next eval 560k≈16:40；④ relay v2 693857 ppid=1(4d16h) 健康、data loop 3569874 ppid=1(deepseek 2h21m) 健康单实例；⑤ inbox Dec12 08:55 未变 RUN_ID=366 无 data 新令；⑥ S3 0 进程暂停（等 S2 ~2027-01-03）；⑦ 1-bit UD-IQ1_S 完好（217G，0 `.incomplete`）；⑧ disk 40/81/90；⑨ git 工作树仅别线 modified（🚫 不碰），本线文件 clean，走隔离 index 提交。设 WAITING:0。
+> ✅ **第1420轮 · 12-21 11:4x · 例行巡检（无新令）**：用户令「放行 ckpt 分析实验 A/B/C」仍全量闭环无遗留，本轮复核一致——① A/B/C 产物在盘 git 跟踪（report 10950B/survey 19807B/expA 131204B/expB α 9 点/expC ΔW 5 对/summary 7643B/`.done`×2）；② data 0 后台 I/O（weightwatcher/modeldelta/ckptkit 真实进程=0，仅命中 root nic.sh 与 loop 自身 opencode cmd 假阳性）；③ 吞吐红线 ✅ 绿——pretrain 健康（11:36 心跳）：iter≈557670/700000、master Step Time 7.78–7.88s、0 NaN/0 skip、lm loss 1.490、grad norm 0.077、GPU 920–932 TFLOP/s、ckpt 556000 ✅、next 558000≈12:20、next eval 560k≈16:40；④ relay v2 693857 ppid=1(4d16h) 健康、data loop 3569874 ppid=1(deepseek 2h26m) 健康单实例；⑤ inbox Dec12 08:55 未变 RUN_ID=366 无 data 新令；⑥ S3 0 进程暂停（等 S2 ~2027-01-03）；⑦ 1-bit UD-IQ1_S 完好（217G/5 shard，0 `.incomplete`）；⑧ disk 40/81/90；⑨ git 工作树仅别线 modified（🚫 不碰），本线文件 clean，走隔离 index 提交。设 WAITING:0。
 
-> 📦 第1416~1418轮例行巡检原文已归档 `daily-memories-data/2026-12-21.md`（A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 iter 557600→557670 7.71–8.04s · relay v2 693857 / data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
+> 📦 第1416~1419轮例行巡检原文已归档 `daily-memories-data/2026-12-21.md`（A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 iter 557600→557670 7.71–8.04s · relay v2 693857 / data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
 
 > 📦 第1414轮例行巡检原文已归档 `daily-memories-data/2026-12-21.md`（状态与 1415 一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 · pretrain iter 557480 ckpt 556000 ✅ · relay v2 693857 / data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · S3 暂停 · 1-bit 217G · disk 40/81/90）。
 
