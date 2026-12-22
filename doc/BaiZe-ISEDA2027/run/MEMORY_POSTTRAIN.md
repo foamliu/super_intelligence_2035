@@ -3,9 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [11:25] **wake2505 · 心跳 · ck20 69.6% / ck21 61.9% / ck22 20.3% / relay 健康 / git 0**：① **ck20** step 5350/7684(69.6%) loss=0.34 13.9s/step ETA~9.0h~20:20 12-22。② **ck21** step 3790/6122(61.9%) loss=0.37 12.2s/step ETA~7.9h~19:15 12-22。③ **ck22** step 2490/12244(20.3%) loss=0.30 12.3s/step ETA~33.3h~20:35 12-23。④ relay 健康(PID 3859513, RUN 366 无新令)。⑤ GPU4=ck22(PID 3318837)/GPU5=ck20(PID 2918764)/GPU6=ck21(PID 3178031) 全 100% util; GPU7=vision(38GB)。⑥ wait_l2 wrappers 全活着(2921688/3187879/3321397, ppid=1)。⑦ L2 总表 20 ckpt 全闭 best=ck19 30.3% target=58.5%。⑧ git up-to-date。⑨ 无新用户令/ops 令。**下一步**：ck20/21 完(~19-20:00)→wait_l2 wrapper 自动起 L2；ck22 完(~12-23 20:35)→同理。
+> [11:30] **wake2506 · 心跳 · ck20 69.9% / ck21 62.4% / ck22 20.5% / relay 健康 / git 0**：① **ck20** step 5370/7684(69.9%) loss=0.44 13.9s/step ETA~8.9h~20:15 12-22。② **ck21** step 3820/6122(62.4%) loss=0.55 12.2s/step ETA~7.8h~19:10 12-22。③ **ck22** step 2510/12244(20.5%) loss=0.34 12.3s/step ETA~33.3h~20:45 12-23。④ relay 健康(PID 3859513, RUN 366 无新令)。⑤ GPU4=ck22(PID 3318837)/GPU5=ck20(PID 2918764)/GPU6=ck21(PID 3178031) 全 100% util; GPU7=vision(38GB)。⑥ wait_l2 wrappers 全活着(2921688/3187879/3321397, ppid=1)。⑦ L2 总表 20 ckpt 全闭 best=ck19 30.3% target=58.5%。⑧ git up-to-date。⑨ 无新用户令/ops 令。**下一步**：ck20/21 完(~19-20:00)→wait_l2 wrapper 自动起 L2；ck22 完(~12-23 20:45)→同理。
 >
-> 📦 **wake2495–2503（2026-12-22 09:55~11:00 · 心跳 · 已归档）**：ck20 64.8-68.6%/ck21 55.2-60.6%/ck22 17.0-19.6%；relay 健康；git 0。
+> 📦 **wake2495–2505（2026-12-22 09:55~11:25 · 心跳 · 已归档）**：ck20 64.8-69.6%/ck21 55.2-61.9%/ck22 17.0-20.3%；relay 健康；git 0。
 >
 > 📦 **wake2495–2501（2026-12-22 09:55~10:42 · 心跳 · 已归档）**：ck20 64.8-67.4%/ck21 55.2-58.9%/ck22 17.0-18.8%；relay 健康；git 0。
 >
@@ -52,7 +52,7 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake2495。**L2 六集对齐（用户令 12-16 最高优先）**：**二十 ckpt L2 总表**（全闭 6/6）：base **23.5** / sft_coldstart(合成) **20.7** / grpo_g8(合成RL) **22.7** / dapo_200upd(合成RL) **21.0** / sft_real_math **27.0** / sft_real_math_code **27.0** / sft_numinamath(30K) **26.0** / sft_metamath(50K) **26.8** / sft_openmath2(50K) **25.3** / sft_combined_math(80K) **26.8** / sft_raw_metamath(50K) **26.5** / grpo_g6_on_sft_real_math **25.7**(RL仍净负) / sft_combined_large_200k **27.5** / sft_magicoder(50K) **22.2** / sft_metamath+magicoder(100K) **26.2** / sft_dolly+metamath **22.3** / **sft_combined_large_hlr(200K lr=5e-5) 30.3(+6.8 BEST)** / sft_metamath_full(393K lr=1e-5) **26.0** / dsv41_1bit(参考) **61.2** / MiniCPM5-2B **58.5**(目标线)。**改选更张坐实：真实 math SFT 唯一正杠杆(+3-7pp)；hlr 是关键杠杆(+2.8pp)；合成数据/RL 全负迁移；full 393K 反而不如 200K hlr（lr 太低=1e-5）**。**SFT 进展**：① **ck18 full MetaMath 393K lr=1e-5 ✅DONE→L2 6/6 闭 26.0%**。② **ck19 combined_large 200K lr=5e-5 ✅DONE→30.3% BEST**。③ **ck20 combined+Magicoder 245K lr=2e-5** GPU5 step 5090/7684(66.2% ETA~10.0h~20:17 12-22)。④ **ck21 combined_large 200K lr=3e-5** GPU6 step 3500/6122(57.2% ETA~8.9h~19:09 12-22)。⑤ **ck22 combined_large 200K 2-epoch lr=5e-5** GPU4 step 2200/12244(18.0% ETA~34.3h~20:35 12-23)。落盘 `rl_baize2b_l2_summary.json`。
+- PHASE: posttrain-wake2495。**L2 六集对齐（用户令 12-16 最高优先）**：**二十 ckpt L2 总表**（全闭 6/6）：base **23.5** / sft_coldstart(合成) **20.7** / grpo_g8(合成RL) **22.7** / dapo_200upd(合成RL) **21.0** / sft_real_math **27.0** / sft_real_math_code **27.0** / sft_numinamath(30K) **26.0** / sft_metamath(50K) **26.8** / sft_openmath2(50K) **25.3** / sft_combined_math(80K) **26.8** / sft_raw_metamath(50K) **26.5** / grpo_g6_on_sft_real_math **25.7**(RL仍净负) / sft_combined_large_200k **27.5** / sft_magicoder(50K) **22.2** / sft_metamath+magicoder(100K) **26.2** / sft_dolly+metamath **22.3** / **sft_combined_large_hlr(200K lr=5e-5) 30.3(+6.8 BEST)** / sft_metamath_full(393K lr=1e-5) **26.0** / dsv41_1bit(参考) **61.2** / MiniCPM5-2B **58.5**(目标线)。**改选更张坐实：真实 math SFT 唯一正杠杆(+3-7pp)；hlr 是关键杠杆(+2.8pp)；合成数据/RL 全负迁移；full 393K 反而不如 200K hlr（lr 太低=1e-5）**。**SFT 进展**：① **ck18 full MetaMath 393K lr=1e-5 ✅DONE→L2 6/6 闭 26.0%**。② **ck19 combined_large 200K lr=5e-5 ✅DONE→30.3% BEST**。③ **ck20 combined+Magicoder 245K lr=2e-5** GPU5 step 5370/7684(69.9% ETA~8.9h~20:15 12-22)。④ **ck21 combined_large 200K lr=3e-5** GPU6 step 3820/6122(62.4% ETA~7.8h~19:10 12-22)。⑤ **ck22 combined_large 200K 2-epoch lr=5e-5** GPU4 step 2510/12244(20.5% ETA~33.3h~20:45 12-23)。落盘 `rl_baize2b_l2_summary.json`。
 - PREV PHASE: **DAPO vs GRPO 收口（对称 200upd · 负结果）**：SFT=50.91% < DAPO@200upd=58.64% < GRPO-G8@200upd=71.82%（GRPO-vs-DAPO p=2.4e-6，cheat=0/660）⇒ DAPO 4 改进在 2.2B 未复现 32B 结论，朴素 GRPO-G8 最优。落盘 rl_baize2b_dapo_summary.json。
 - survey1 17 模型 + survey2 9 codegen 已闭（eval 因 sandbox .75 hung 阻塞=infra）。pretrain iter≈484k/700k ETA≈2027-01-03。
 - git 铁律(condensed): ⚠ NFS stale-ref：fetch 后绝不用符号 ref origin/main read-tree，用显式 hash；工作树 NFS 巨大，pull --rebase/reset --mixed hang D-state ⇒ 纯对象库提交法（temp-index **`read-tree --reset`** --index-output <hash>→hash-object→update-index 仅本线→write-tree→commit-tree→update-ref→push）+verify diff 只含本线；push 前重 fetch 用最新 origin。**⚠ 必须带 `--reset`**（wake2050 漏 `--reset` 导致 temp index 残缺→误删全仓 28961 文件，已修复）。**⚠ wake2213 `read-tree --reset --index-output` 再度失败（`fatal: unable to write new index file`）→ tree 只含本线 3 文件 → 误删全仓 24452 文件 → 已用 `git worktree add --detach /tmp/pt_fix dd2d55cfe0` 隔离修复（worktree 内 `git checkout <commit> -- <files>` + `git add` + commit + push）。教训：read-tree 失败时 write-tree 会用残缺 index → **必须检查 read-tree rc=0 再继续**；失败则改用 worktree 法。提交前缀 posttrain；不用 -A，用 git add -- 本线路径。
@@ -63,9 +63,9 @@ WAITING: 0
 | GPU | 用途 | 状态 |
 |:--:|:--|:--|
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
-| 4 | ck22 combined_large 200K 2-epoch lr=5e-5 (PID 3318837) step 2400/12244 (19.6% ETA~33.6h) + wait-L2 wrapper 3321397 | ✅ 训练中 |
-| 5 | ck20 combined+Magicoder 245K lr=2e-5 (PID 2918764) step 5270/7684 (68.6% ETA~9.3h) + wait-L2 wrapper 2921688 | ✅ 训练中 |
-| 6 | ck21 combined_large 200K lr=3e-5 (PID 3178031) step 3710/6122 (60.6% ETA~8.2h) + wait-L2 wrapper 3187879 | ✅ 训练中 |
+| 4 | ck22 combined_large 200K 2-epoch lr=5e-5 (PID 3318837) step 2510/12244 (20.5% ETA~33.3h) + wait-L2 wrapper 3321397 | ✅ 训练中 |
+| 5 | ck20 combined+Magicoder 245K lr=2e-5 (PID 2918764) step 5370/7684 (69.9% ETA~8.9h) + wait-L2 wrapper 2921688 | ✅ 训练中 |
+| 6 | ck21 combined_large 200K lr=3e-5 (PID 3178031) step 3820/6122 (62.4% ETA~7.8h) + wait-L2 wrapper 3187879 | ✅ 训练中 |
 | 7 | vision MLLM stage1.5 train (PID 3579599, 37GB) | ✅ vision |
 
 - vLLM venv 持久 `/nas_data/app.e0031982/venvs/vllm_serve`（v0.33.0+torch2.14+cu130+transformers5.20.2）。survey serve 细节（GLM:8096/Mistral:8095/MiniCPM5 parser/skip_special_tokens）见 ARCHIVE_OPERATOR_POSTTRAIN.md。
