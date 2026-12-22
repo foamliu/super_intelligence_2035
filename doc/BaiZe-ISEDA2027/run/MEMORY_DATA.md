@@ -2,6 +2,8 @@
 
 WAITING: 0
 
+> ✅ **第1865轮 · 12-22 23:49 · 例行巡检（无新令）**：ckpt 分析 A/B/C 报告闭环（`reports/report_ckpt_analysis_abc_zh.html` 23,879B 完好）· data 0 后台 I/O（无 tokenize/pre_blend/gen_blend/ckpt_exp 进程；pgrep 命中系 pretrain_launcher 命令行含 pre-blend 路径的误报，非 data I/O）· relay v2 **693857** ppid=1 健康（单实例，etime 6-05:00）/ data loop **3569874** ppid=1 健康（etime 1-14:29）· pretrain 活（rank0=.12 2003902 双机 torchrun + rank1=.29 ssh，next 574000）· inbox RUN_ID 366 未变（mtime Dec12 08:55，posttrain 令非 data）· disk train 90% / user 81% / inference 40% · git HEAD==origin/main（ab347c4911）· 他线脏文件不碰。设 WAITING:0。
+
 > ✅ **第1864轮 · 12-22 23:46 · 例行巡检（无新令）**：ckpt 分析 A/B/C 报告闭环（`reports/report_ckpt_analysis_abc_zh.html` 23,879B 完好）· data 0 后台 I/O（无 tokenize/pre_blend/gen_blend/ckpt_exp 进程；pgrep 命中系 pretrain_launcher 命令行含 pre-blend 路径的误报，非 data I/O）· relay v2 **693857** ppid=1 健康（单实例，etime 6-04:58）/ data loop **3569874** ppid=1 健康（etime 1-14:26）· pretrain 活（rank0=.12 双机 torchrun，ckpt 目录 iter_0568000/0570000/0572000 齐全，latest_train_state.pt mtime Dec22 19:58，next 574000）· inbox RUN_ID 366 未变（mtime Dec12 08:55，posttrain 令非 data）· disk train 90% / user 81% / inference 40% · git HEAD==origin/main（1b221d52df5e）· 他线脏文件不碰。设 WAITING:0。
 
 > ✅ **第1863轮 · 12-22 23:44 · 例行巡检（无新令）**：ckpt 分析 A/B/C 报告闭环（`reports/report_ckpt_analysis_abc_zh.html` 23,879B 完好）· data 0 后台 I/O（无 tokenize/pre_blend/gen_blend/ckpt_exp 进程；pgrep 命中系 opencode 命令行含任务书文本的误报，非 data I/O）· relay v2 **693857** ppid=1 健康（单实例，etime 6-04:54）/ data loop **3569874** ppid=1 健康（etime 1-14:23）· pretrain 活（rank0=.12 2003902 双机 torchrun，ckpt 目录 iter_0568000/0570000/0572000 齐全，latest_train_state.pt mtime Dec22 19:58，next 574000）· inbox RUN_ID 366 未变（mtime Dec12 08:55，posttrain 令非 data）· disk train 90% / user 81% / inference 40% · git HEAD==origin/main（b4a99ad46f）· 他线脏文件不碰。设 WAITING:0。
@@ -136,7 +138,7 @@ WAITING: 0
 ```
 PHASE:        例行巡检（A/B/C 已闭环，无新令）
   已完成:       ckpt 分析实验 A/B/C 全量闭环(2.2203B/323张量 · α 9点6.39→3.50→4.0-4.4无α<2 · ΔW 5对rel_delta1.95收敛未冻结) · **A/B/C 中文 HTML 报告(内联SVG) 12-22 ✅** · git 事故恢复 SUCCESS · cimi MCP 健康 · 1-bit UD-IQ1_S 下载(217G) · llama.cpp CPU 测速 · S3 调研报告 · D1+D2 全部完成 · CPU 微调工具调研 12-19 · ops relay v2 健康(PID 693857)
-                 当前动作:     例行巡检（第1861轮）：A/B/C 报告已闭环 + pretrain 训练进程活(mamba2 700k 双机 · ckpt 572000 ✅ next 574000) + relay v2 693857 / data loop 3569874 健康 · data 0 后台 I/O
+                 当前动作:     例行巡检（第1865轮）：A/B/C 报告已闭环 + pretrain 训练进程活(mamba2 700k 双机 · next 574000) + relay v2 693857 / data loop 3569874 健康 · data 0 后台 I/O
                 下一步:       等新用户令；S3 分词等 S2 完成(~2027-01-03)后恢复；1-bit 保持不动
               阻塞:         无
 ```
