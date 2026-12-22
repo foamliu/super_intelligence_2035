@@ -3,7 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [09:55] **wake2495 · 心跳 · ck18 L2 6/6 闭 l2_avg=26.0% / ck20 64.8% / ck21 55.2% / ck22 17.0% / relay 健康 / git 0**：① **ck18 L2 全闭 6/6**：GSM8K=17% MATH=9% HumanEval=33% MBPP=12% BBH=60% MMLU=25% → **l2_avg=26.0%**（低于 best ck19 30.3%；已入 summary JSON）。② **ck20** step 4980/7684(64.8%) loss=0.21-0.59 13.9s/step ETA~10.4h~20:17 12-22。③ **ck21** step 3380/6122(55.2%) loss=0.24-0.56 12.2s/step ETA~9.3h~19:12 12-22。④ **ck22** step 2080/12244(17.0%) loss=0.19-0.45 12.3s/step ETA~34.8h~20:40 12-23。⑤ relay 健康(PID 3859513, RUN 366 无新令)。⑥ GPU4=ck22/GPU5=ck20/GPU6=ck21 全 100% util; GPU7=vision(28GB,100%util)。⑦ L2 总表 **20 ckpt 全闭** best=ck19 30.3% target=58.5%。⑧ git 0 behind。⑨ 无新用户令/ops 令。**下一步**：ck20/21/22 完→wait_l2 wrapper 自动起 L2。
+> [10:00] **wake2496 · 心跳 · ck20 65.2% / ck21 55.7% / ck22 17.2% / relay 健康 / git 0**：① **ck20** step 5010/7684(65.2%) loss=0.39 13.9s/step ETA~10.3h~20:17 12-22。② **ck21** step 3410/6122(55.7%) loss=0.29 12.2s/step ETA~9.2h~19:14 12-22。③ **ck22** step 2110/12244(17.2%) loss=0.36 12.3s/step ETA~34.7h~20:40 12-23。④ relay 健康(PID 3859513, RUN 366 无新令)。⑤ GPU4=ck22/GPU5=ck20/GPU6=ck21 全 100% util; GPU7=vision(11GB,0%util)。⑥ L2 总表 20 ckpt 全闭 best=ck19 30.3% target=58.5%。⑦ git 0 behind。⑧ 无新用户令/ops 令。**下一步**：ck20/21/22 完→wait_l2 wrapper 自动起 L2。
+>
+> 📦 **wake2495（2026-12-22 09:55 · 心跳 · 已归档）**：ck18 L2 6/6 闭 l2_avg=26.0%；ck20 64.8%/ck21 55.2%/ck22 17.0%；relay 健康；git 0。
 >
 > 📦 **wake2471–2493（2026-12-22 06:42~09:36 · 心跳 · 已归档）**：ck18 L2 humaneval DONE 33%→mbpp DONE 12%→bbh DONE 60%→mmlu 起跑；ck20 54.0-63.7%/ck21 39.9-53.6%/ck22 9.3-16.2%；relay 健康；git 0。
 >
