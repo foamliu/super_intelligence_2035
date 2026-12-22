@@ -1,7 +1,7 @@
   WAITING: 0
 
-  > 🚀 opencode session 2026-12-23 04:0x · **🔴 12-21 用户令·MLLM Stage 1.5 v8 运行中 (step 27550/59000, 46.7%, 1.7 samples/s, ETA ~09:00) · 🔴 Stage 2 data.py 关键 bug 修复 + eval MC/VQA 解析修复**：
-  > **Stage 1.5 v8**：step 27550/59000 · loss avg ~1.59 (flat, 稳定不发散) · 1.7 samples/s · GPU7=38GB @100% · 无 OOM · ETA Dec 23 ~09:00 · checkpoint-26000 已存 · train.py 完成时存 stage1.5_final → pipeline find_ckpt 自动衔接 Stage 2。
+  > 🚀 opencode session 2026-12-23 04:3x · **🔴 12-21 用户令·MLLM Stage 1.5 v8 运行中 (step 29250/59000, 49.6%, 1.7 samples/s, ETA ~09:15) · 🔴 Stage 2 data.py 关键 bug 修复 + eval MC/VQA 解析修复**：
+  > **Stage 1.5 v8**：step 29250/59000 · loss avg ~1.5 (flat, 稳定不发散) · 1.7 samples/s · GPU7=38GB @99% · 无 OOM · ETA Dec 23 ~09:15 · checkpoint-28000 已存 · train.py 完成时存 stage1.5_final → pipeline find_ckpt 自动衔接 Stage 2。
   > **🔴 关键 bug 修复 — Stage 2 data.py 分组逻辑**：Stage 2 tar 命名 = `{key}.{id}.jpg`（如 `image_0.0_000000406340.jpg`），旧代码仅处理 Stage 1.5 的 `{key}.imgN.jpg` 模式 → **Stage 2 所有 sample 的图片与 JSON 分不到同一组 → 0 张图片 → 全部 return None → Stage 2 等于空跑 24h**。修复：两遍扫描（先收 JSON keys，再 prefix-match 图片到对应 key）。验证：Stage 2 pretrain-0.tar 10000 samples → 9499 with images (95%)。Stage 1.5 回归验证 100% 通过。
   > **eval 脚本修复**（4 处）：① MC 答案提取改为 regex 多 pattern 匹配（不再只取首字符）；② MC 题目格式化（加 choices + "Answer with letter only"）；③ VQA 匹配改为 word-level 而非 substring；④ MC max_new_tokens=128。
   > **⚠️ mamba_ssm**：TRITON_INTERPRET=1 也 hang（120s timeout），已放弃。Stage 2 用 reference PyTorch 实现（1.7 samples/s，与 Stage 1.5 一致）。
@@ -46,13 +46,13 @@
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | **🔴 12-21 用户令·MLLM 训练 Stage 1 ✅ · Stage 1.5 v8 运行中 (step 25400/59000, 43.1%, 1.7 samples/s, ETA ~09:11) · 5-benchmark dataset 全部就绪** · 12-19 用户令全部交付 ✅ |
+| PHASE | **🔴 12-21 用户令·MLLM 训练 Stage 1 ✅ · Stage 1.5 v8 运行中 (step 29250/59000, 49.6%, 1.7 samples/s, ETA ~09:15) · 5-benchmark dataset 全部就绪** · 12-19 用户令全部交付 ✅ |
 | WAITING | 0 |
-| 已完成 | **Stage 1 ✅** (5997 steps, loss 3.17) · Stage 1.5 v8 (step 20250/59000) · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
-| 当前动作 | Stage 1.5 v8 LoRA 训练 (PID 260426, GPU7, step 25400/59000) · Pipeline v8 (PID 260416) 自动链 Stage 1.5→2→eval · **5 集 dataset 全部缓存就绪** (MMStar/TextVQA/GQA/MMBench/VQAv2, 47GB) · eval script + run_full_eval.sh 就绪 |
-| 下一步 | ① Stage 1.5 v8 ETA Dec 23 ~09:11 · ② Stage 2 自动启动 (reference impl, ~1.7 samples/s, max_samples=150K, ~24h) · ③ 评测 (3集 pipeline + 5集 run_full_eval.sh) · ④ 旧活跃令仍 ✅ |
-| 阻塞 | 无。mamba_ssm 已禁用（import 挂起问题），Stage 2 用 reference 实现。5 集 dataset 全部就绪。 |
-| 更新 | **2026-12-23 03:42**：Stage 1.5 step 25400/59000 (43.1%) · checkpoint-24000 已存 · GPU7=38GB 100% · load~186 · RAM 620GB avail · eval 待 pipeline 完成。 |
+| 已完成 | **Stage 1 ✅** (5997 steps, loss 3.17) · Stage 1.5 v8 (step 29250/59000) · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
+| 当前动作 | Stage 1.5 v8 LoRA 训练 (PID 260426, GPU7, step 29250/59000) · Pipeline v8 (PID 260416) 自动链 Stage 1.5→2→eval · **eval script + run_full_eval.sh 就绪** (ModelScope MsDataset.load, 5 集) |
+| 下一步 | ① Stage 1.5 v8 ETA Dec 23 ~09:15 · ② Stage 2 自动启动 (reference impl, ~1.7 samples/s, max_samples=150K, ~24h) · ③ 评测 (3集 pipeline + 5集 run_full_eval.sh) · ④ 旧活跃令仍 ✅ |
+| 阻塞 | 无。mamba_ssm 已禁用（import 挂起问题），Stage 2 用 reference 实现。eval 数据集走 ModelScope（HF 不可达）。 |
+| 更新 | **2026-12-23 04:30**：Stage 1.5 step 29250/59000 (49.6%) · checkpoint-28000 已存 · GPU7=38GB 99% · load~186 · RAM 620GB avail · eval 待 pipeline 完成。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
