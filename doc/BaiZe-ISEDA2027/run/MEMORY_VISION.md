@@ -1,14 +1,15 @@
   WAITING: 0
 
-  > 🚀 opencode session 2026-12-23 04:35 · **🔴 12-21 用户令·MLLM Stage 1.5 v8 运行中 (step 30300/59000, 51.4%, 1.7 samples/s, ETA ~09:12) · 🔴 Stage 2 data.py 关键 bug 修复 + eval MC/VQA 解析修复**：
-  > **Stage 1.5 v8**：step 30300/59000 · loss avg ~1.5 (flat, 稳定不发散) · 1.7 samples/s · GPU7=39GB @100% · 无 OOM · ETA Dec 23 ~09:12 · checkpoint-30000 已存 · train.py 完成时存 stage1.5_final → pipeline find_ckpt 自动衔接 Stage 2。
-  > **🔴 关键 bug 修复 — Stage 2 data.py 分组逻辑**：Stage 2 tar 命名 = `{key}.{id}.jpg`（如 `image_0.0_000000406340.jpg`），旧代码仅处理 Stage 1.5 的 `{key}.imgN.jpg` 模式 → **Stage 2 所有 sample 的图片与 JSON 分不到同一组 → 0 张图片 → 全部 return None → Stage 2 等于空跑 24h**。修复：两遍扫描（先收 JSON keys，再 prefix-match 图片到对应 key）。验证：Stage 2 pretrain-0.tar 10000 samples → 9499 with images (95%)。Stage 1.5 回归验证 100% 通过。
-  > **eval 脚本修复**（4 处）：① MC 答案提取改为 regex 多 pattern 匹配（不再只取首字符）；② MC 题目格式化（加 choices + "Answer with letter only"）；③ VQA 匹配改为 word-level 而非 substring；④ MC max_new_tokens=128。
-  > **⚠️ mamba_ssm**：TRITON_INTERPRET=1 也 hang（120s timeout），已放弃。Stage 2 用 reference PyTorch 实现（1.7 samples/s，与 Stage 1.5 一致）。
-  > **Stage 1 ✅ 完成**：step 5997/5997 · avg loss 3.1668 · checkpoint-5997 · ~3.4h。
-  > **Pipeline v8** (PID 260416, train PID 260426)：Stage 1.5 → 自动 Stage 2 (data.py 已修复，150K samples, ~24h) → 评测 · eval 后用 run_full_eval.sh 补跑 5 集。
-  > **架构**：SigLIP-so400m-patch14-384 (729 patches) → MLP projector (1152→2048→2048) → NemotronHForCausalLM (baize2b, 56层 hybrid Mamba-Transformer, 2.26B params) · **LoRA**：r=64, alpha=128 · trainable 46.7M/2.7B (1.7%)。
-  > **GPU**：GPU0-3=root sglang · GPU4-5=posttrain SFT · GPU6=posttrain coldstart · GPU7=MLLM Stage 1.5 v8 (38GB)。
+  > 🚀 opencode session 2026-12-23 04:42 · **🔴 12-21 用户令·MLLM Stage 1.5 v8 运行中 (step ~31540/59000, 53.5%, ETA ~09:12) · ✅ eval modelscope/datasets 兼容性修复 · Pipeline 全链路就绪**：
+  > **Stage 1.5 v8**：step ~31540/59000 (53.5%) · ~100 steps/min · checkpoint-30000 @04:27 → next ~04:47 · GPU7=39GB @97% · 无 OOM · ETA Dec 23 ~09:12 · train.py 完成时存 stage1.5_final → pipeline find_ckpt 自动衔接 Stage 2。
+  > **✅ eval modelscope/datasets 兼容性修复**：modelscope 1.40.3 向 `DatasetBuilder.as_dataset()` 传 `verification_mode`，但 datasets 5.1.0 已移除此参数 → `MsDataset.load()` 报错。已 patch hf_datasets_util.py 删除 `as_dataset()` 的 `verification_mode` 参数。验证：MMStar(1500)/TextVQA(34602)/GQA(1590) 全部加载成功。
+  > **🔴 关键 bug 修复 — Stage 2 data.py 分组逻辑**：Stage 2 tar 命名 = `{key}.{id}.jpg`，旧代码仅处理 Stage 1.5 的 `{key}.imgN.jpg` 模式 → Stage 2 全部空跑。修复：两遍扫描。验证：9499/10000 (95%)。
+  > **eval 脚本修复**（4 处）：① MC 答案 regex 多 pattern；② MC choices 格式化；③ VQA word-level 匹配；④ MC max_new_tokens=128。
+  > **⚠️ mamba_ssm**：已放弃。Stage 1.5/2 用 reference PyTorch 实现（1.7 samples/s）。
+  > **Stage 1 ✅ 完成**：step 5997/5997 · avg loss 3.1668 · ~3.4h。
+  > **Pipeline v8** (PID 260416, train PID 260426)：Stage 1.5 → 自动 Stage 2 (150K samples, ~24h) → 评测 (3集 pipeline + 5集 run_full_eval.sh)。
+  > **架构**：SigLIP-so400m-patch14-384 (729 patches) → MLP projector (1152→2048→2048) → NemotronHForCausalLM (baize2b, 56层 hybrid Mamba-Transformer, 2.26B) · LoRA r=64 α=128 · trainable 46.7M/2.7B (1.7%)。
+  > **GPU**：GPU0-3=root sglang · GPU4-5=posttrain SFT · GPU6=posttrain coldstart · GPU7=MLLM Stage 1.5 v8 (39GB)。
   > **WAITING: 0**。
 
   > 📦 12-21 00:03–22:00 的逐次心跳已归档至 `daily-memories-vision/2026-12-21.md` + `daily-memories-vision/2026-12-22.md`。MEMORY 仅保留最新心跳 + 关键交付节点。
@@ -46,13 +47,13 @@
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | **🔴 12-21 用户令·MLLM 训练 Stage 1 ✅ · Stage 1.5 v8 运行中 (step 29700/59000, 50.3%, 1.7 samples/s, ETA ~09:12) · 5-benchmark dataset 全部就绪** · 12-19 用户令全部交付 ✅ |
+| PHASE | **🔴 12-21 用户令·MLLM 训练 Stage 1 ✅ · Stage 1.5 v8 运行中 (step ~31540/59000, 53.5%, ETA ~09:12) · eval modelscope 兼容性修复 ✅ · 全链路就绪** · 12-19 用户令全部交付 ✅ |
 | WAITING | 0 |
-| 已完成 | **Stage 1 ✅** (5997 steps, loss 3.17) · Stage 1.5 v8 (step 29700/59000) · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
-| 当前动作 | Stage 1.5 v8 LoRA 训练 (PID 260426, GPU7, step 29700/59000) · Pipeline v8 (PID 260416) 自动链 Stage 1.5→2→eval · **eval script + run_full_eval.sh 就绪** (ModelScope MsDataset.load, 5 集) · **pipeline 链路 + Stage 2 data.py 修复已验证** |
-| 下一步 | ① Stage 1.5 v8 ETA Dec 23 ~09:12 · ② Stage 2 自动启动 (reference impl, ~1.7 samples/s, max_samples=150K, ~24h) · ③ 评测 (3集 pipeline + 5集 run_full_eval.sh) · ④ 旧活跃令仍 ✅ |
-| 阻塞 | 无。mamba_ssm 已禁用（import 挂起问题），Stage 2 用 reference 实现。eval 数据集走 ModelScope（HF 不可达）。 |
-| 更新 | **2026-12-23 04:24**：Stage 1.5 step 29700/59000 (50.3%) · checkpoint-28000 已存 · GPU7=39GB 100% · load~186 · RAM 620GB avail · pipeline 链路验证通过 · eval 待 pipeline 完成。 |
+| 已完成 | **Stage 1 ✅** (5997 steps, loss 3.17) · Stage 1.5 v8 (step ~31540/59000) · **eval modelscope/datasets 兼容性修复 ✅** · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
+| 当前动作 | Stage 1.5 v8 LoRA 训练 (PID 260426, GPU7, step ~31540/59000) · Pipeline v8 (PID 260416) 自动链 Stage 1.5→2→eval · eval 脚本就绪 (modelscope 修复已验证 MMStar/TextVQA/GQA) |
+| 下一步 | ① Stage 1.5 v8 ETA Dec 23 ~09:12 · ② Stage 2 自动启动 (~1.7 samples/s, 150K samples, ~24h) · ③ 评测 (3集 pipeline + 5集 run_full_eval.sh) · ④ 旧活跃令仍 ✅ |
+| 阻塞 | 无。mamba_ssm 已禁用，Stage 2 用 reference 实现。eval modelscope 兼容性已修复。 |
+| 更新 | **2026-12-23 04:42**：Stage 1.5 step ~31540/59000 (53.5%) · eval modelscope/datasets `verification_mode` 兼容性 patch 完成 + 验证 · GPU7=39GB 97% · load~186 · RAM 620GB avail。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
