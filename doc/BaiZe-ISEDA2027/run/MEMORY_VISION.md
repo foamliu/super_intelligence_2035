@@ -1,15 +1,12 @@
   WAITING: 0
 
-  > 🚀 opencode session 2026-12-22 23:3x · **🔴 12-21 用户令·MLLM 训练 Stage 1.5 v8 运行中 (bs=1, step 50/59000, 1.5 samples/s, GPU7=36GB) · v6 崩溃已修复重启**：
-  > **v6 崩溃原因**：Stage 1.5 step 3221 CUDA OOM (34 MiB short) → `next(dataloader)` TypeError crash (DataLoader 不是 iterator)。
-  > **v7 失败**：`expandable_segments:True` 改变了内存分配模式 → step 0 即 OOM（even single-sample）。
-  > **v8 修复**：batch_size=1 (halve activation memory) + train.py 修复 (iter(dataloader) + single-sample OOM fallback) → **稳定运行**：step 50 loss=1.2642 · 1.5 samples/s · GPU7=36GB (vs v6 的 45.7GB) · 无 OOM。
+  > 🚀 opencode session 2026-12-23 00:1x · **🔴 12-21 用户令·MLLM Stage 1.5 v8 运行中 (step 4250/59000, 7.2%, 1.7 samples/s, ETA ~09:00) · mamba_ssm+causal_conv1d 已修复（为 Stage 2 提速 ~2x）**：
+  > **Stage 1.5 v8**：step 4250/59000 · loss ~1.36 · 1.7 samples/s · GPU7=38GB · 无 OOM · ETA Dec 23 ~09:00。
+  > **mamba_ssm 修复**：pip reinstall mamba-ssm+causal-conv1d + patch __init__.py (try/except selective_scan_cuda OSError) → transformers 5.20.2 triton kernel 路径可用（不依赖 selective_scan_cuda.so，只需 causal_conv1d_fn+triton）→ Stage 2 新进程预期 1.7→~3.2 samples/s。
   > **Stage 1 ✅ 完成**：step 5997/5997 · avg loss 3.1668 · checkpoint-5997 · ~3.4h。
-  > **Stage 1.5 v8 运行中**：从 checkpoint-2000 恢复 (effective step ~10000) · max_steps=59000 · batch_size=1 · ETA ~11h (Dec 23 ~10:30)。
-  > **Pipeline v8** (PID 260416, train PID 260426)：Stage 1.5 (bs=1, PyTorch Mamba fallback) → 自动 Stage 2 → 评测 (mmstar/textvqa/gqa)。
+  > **Pipeline v8** (PID 260416, train PID 260426)：Stage 1.5 (bs=1) → 自动 Stage 2 → 评测 (mmstar/textvqa/gqa)。
   > **架构**：SigLIP-so400m-patch14-384 (729 patches) → MLP projector (1152→2048→2048) → NemotronHForCausalLM (baize2b, 56层 hybrid Mamba-Transformer, 2.26B params) · **LoRA**：r=64, alpha=128, target=q/k/v/o/gate/up/down_proj · trainable 46.7M/2.7B (1.7%)。
-  > **mamba_ssm + causal_conv1d 均损坏**：pip install 超时于高负载 · PyTorch fallback 稳定但慢 (1.5 vs 3.2 samples/s)。
-  > **GPU**：GPU0-3=root sglang · GPU4-5=posttrain SFT · GPU6=posttrain coldstart · GPU7=MLLM Stage 1.5 v8 (36GB, 80%)。
+  > **GPU**：GPU0-3=root sglang · GPU4-5=posttrain SFT · GPU6=posttrain coldstart · GPU7=MLLM Stage 1.5 v8 (38GB)。
   > **WAITING: 0**。
 
   > 📦 12-21 00:03–22:00 的逐次心跳已归档至 `daily-memories-vision/2026-12-21.md` + `daily-memories-vision/2026-12-22.md`。MEMORY 仅保留最新心跳 + 关键交付节点。
