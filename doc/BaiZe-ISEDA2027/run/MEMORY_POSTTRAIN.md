@@ -3,7 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [18:23] **wake2561 · 心跳 · ck20 93.4% / ck21 95.9% / ck22 37.3% / relay 健康(3990509) / wait_l2 wrappers 3个均活 / git behind6→worktree**：① **ck20** step 7180/7684(93.4%) loss=0.25 13.9s/step ETA~18:34。② **ck21** step 5870/6122(95.9%) loss=0.52 12.3s/step ETA~18:27。③ **ck22** step 4570/12244(37.3%) loss=0.32 12.3s/step ETA~21:00。④ relay PID 3990509 健康(RUN 366 无新令)。⑤ wait_l2 wrappers PID 3929328/3932409/3934024 均 active。⑥ L2 总表 20 ckpt 全闭 best=ck19 30.3% target=58.5%。⑦ git behind6→worktree 隔离提交。⑧ 无新用户令/ops 令。**下一步**：ck21~5min 后完→wrapper 自动起 L2；ck20~12min 后完→同理；ck22~2.5h 后完→同理。
+> [18:30] **wake2562 · 心跳 · ck20 93.8% / ck21 96.4% / ck22 37.6% / relay 健康(3990509) / wait_l2 wrappers 3个均活 / git 0/0**：① **ck20** step 7210/7684(93.8%) loss=0.46 13.9s/step ETA~20:20。② **ck21** step 5900/6122(96.4%) loss=0.42 12.3s/step ETA~19:16。③ **ck22** step 4600/12244(37.6%) loss=0.36 12.3s/step ETA~20:33 12-23。④ relay PID 3990509 健康(RUN 366 无新令)。⑤ wait_l2 wrappers PID 3929328/3932409/3934024 均 active。⑥ L2 总表 20 ckpt 全闭 best=ck19 30.3% target=58.5%。⑦ git 0/0。⑧ vision.17 loop alive(PID 2121613) GPU7 idle。⑨ 无新用户令/ops 令。**下一步**：ck21~46min 后完→wrapper 自动起 L2；ck20~110min 后完→同理；ck22~26h 后完→同理。
+>
+> 📦 **wake2561（2026-12-22 18:23 · 心跳 · 已归档）**：ck20 93.4%/ck21 95.9%/ck22 37.3%；relay 健康(3990509)；wait_l2 wrappers 均 active；git behind6→worktree。
 >
 > 📦 **wake2559（2026-12-22 18:09 · 心跳 · 已归档）**：ck20 92.5%/ck21 94.6%/ck22 36.7%；relay 健康(3990509)；wait_l2 wrappers 均 active；git 0/0。
 >
@@ -84,7 +86,7 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake2549。**L2 六集对齐（用户令 12-16 最高优先）**：**二十 ckpt L2 总表**（全闭 6/6）：base **23.5** / sft_coldstart(合成) **20.7** / grpo_g8(合成RL) **22.7** / dapo_200upd(合成RL) **21.0** / sft_real_math **27.0** / sft_real_math_code **27.0** / sft_numinamath(30K) **26.0** / sft_metamath(50K) **26.8** / sft_openmath2(50K) **25.3** / sft_combined_math(80K) **26.8** / sft_raw_metamath(50K) **26.5** / grpo_g6_on_sft_real_math **25.7**(RL仍净负) / sft_combined_large_200k **27.5** / sft_magicoder(50K) **22.2** / sft_metamath+magicoder(100K) **26.2** / sft_dolly+metamath **22.3** / **sft_combined_large_hlr(200K lr=5e-5) 30.3(+6.8 BEST)** / sft_metamath_full(393K lr=1e-5) **26.0** / dsv41_1bit(参考) **61.2** / MiniCPM5-2B **58.5**(目标线)。**改选更张坐实：真实 math SFT 唯一正杠杆(+3-7pp)；hlr 是关键杠杆(+2.8pp)；合成数据/RL 全负迁移；full 393K 反而不如 200K hlr（lr 太低=1e-5）**。**SFT 进展**：① **ck18 full MetaMath 393K lr=1e-5 ✅DONE→L2 6/6 闭 26.0%**。② **ck19 combined_large 200K lr=5e-5 ✅DONE→30.3% BEST**。③ **ck20 combined+Magicoder 245K lr=2e-5** GPU5 step 6650/7684(86.6% ETA~20:22 12-22)。④ **ck21 combined_large 200K lr=3e-5** GPU6 step 5280/6122(86.2% ETA~19:15 12-22)。⑤ **ck22 combined_large 200K 2-epoch lr=5e-5** GPU4 step 3980/12244(32.5% ETA~20:30 12-23)。落盘 `rl_baize2b_l2_summary.json`。
+- PHASE: posttrain-wake2549。**L2 六集对齐（用户令 12-16 最高优先）**：**二十 ckpt L2 总表**（全闭 6/6）：base **23.5** / sft_coldstart(合成) **20.7** / grpo_g8(合成RL) **22.7** / dapo_200upd(合成RL) **21.0** / sft_real_math **27.0** / sft_real_math_code **27.0** / sft_numinamath(30K) **26.0** / sft_metamath(50K) **26.8** / sft_openmath2(50K) **25.3** / sft_combined_math(80K) **26.8** / sft_raw_metamath(50K) **26.5** / grpo_g6_on_sft_real_math **25.7**(RL仍净负) / sft_combined_large_200k **27.5** / sft_magicoder(50K) **22.2** / sft_metamath+magicoder(100K) **26.2** / sft_dolly+metamath **22.3** / **sft_combined_large_hlr(200K lr=5e-5) 30.3(+6.8 BEST)** / sft_metamath_full(393K lr=1e-5) **26.0** / dsv41_1bit(参考) **61.2** / MiniCPM5-2B **58.5**(目标线)。**改选更张坐实：真实 math SFT 唯一正杠杆(+3-7pp)；hlr 是关键杠杆(+2.8pp)；合成数据/RL 全负迁移；full 393K 反而不如 200K hlr（lr 太低=1e-5）**。**SFT 进展**：① **ck18 full MetaMath 393K lr=1e-5 ✅DONE→L2 6/6 闭 26.0%**。② **ck19 combined_large 200K lr=5e-5 ✅DONE→30.3% BEST**。③ **ck20 combined+Magicoder 245K lr=2e-5** GPU5 step 7210/7684(93.8% ETA~20:20 12-22)。④ **ck21 combined_large 200K lr=3e-5** GPU6 step 5900/6122(96.4% ETA~19:16 12-22)。⑤ **ck22 combined_large 200K 2-epoch lr=5e-5** GPU4 step 4600/12244(37.6% ETA~20:33 12-23)。落盘 `rl_baize2b_l2_summary.json`。
 - PREV PHASE: **DAPO vs GRPO 收口（对称 200upd · 负结果）**：SFT=50.91% < DAPO@200upd=58.64% < GRPO-G8@200upd=71.82%（GRPO-vs-DAPO p=2.4e-6，cheat=0/660）⇒ DAPO 4 改进在 2.2B 未复现 32B 结论，朴素 GRPO-G8 最优。落盘 rl_baize2b_dapo_summary.json。
 - survey1 17 模型 + survey2 9 codegen 已闭（eval 因 sandbox .75 hung 阻塞=infra）。pretrain iter≈484k/700k ETA≈2027-01-03。
 - git 铁律(condensed): ⚠ NFS stale-ref：fetch 后绝不用符号 ref origin/main read-tree，用显式 hash；工作树 NFS 巨大，pull --rebase/reset --mixed hang D-state ⇒ 纯对象库提交法（temp-index **`read-tree --reset`** --index-output <hash>→hash-object→update-index 仅本线→write-tree→commit-tree→update-ref→push）+verify diff 只含本线；push 前重 fetch 用最新 origin。**⚠ 必须带 `--reset`**（wake2050 漏 `--reset` 导致 temp index 残缺→误删全仓 28961 文件，已修复）。**⚠ wake2213 `read-tree --reset --index-output` 再度失败（`fatal: unable to write new index file`）→ tree 只含本线 3 文件 → 误删全仓 24452 文件 → 已用 `git worktree add --detach /tmp/pt_fix dd2d55cfe0` 隔离修复（worktree 内 `git checkout <commit> -- <files>` + `git add` + commit + push）。教训：read-tree 失败时 write-tree 会用残缺 index → **必须检查 read-tree rc=0 再继续**；失败则改用 worktree 法。提交前缀 posttrain；不用 -A，用 git add -- 本线路径。
@@ -95,9 +97,9 @@ WAITING: 0
 | GPU | 用途 | 状态 |
 |:--:|:--|:--|
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
-| 4 | ck22 combined_large 200K 2-epoch lr=5e-5 (PID 3318837) step 4440/12244 (36.3% ETA~20:37 12-23) + wait-L2 wrapper 3934024 | ✅ 训练中 |
-| 5 | ck20 combined+Magicoder 245K lr=2e-5 (PID 2918764) step 7060/7684 (91.9% ETA~20:21 12-22) + wait-L2 wrapper 3929328 | ✅ 训练中 |
-| 6 | ck21 combined_large 200K lr=3e-5 (PID 3178031) step 5740/6122 (93.8% ETA~19:15 12-22) + wait-L2 wrapper 3932409 | ✅ 训练中 |
+| 4 | ck22 combined_large 200K 2-epoch lr=5e-5 (PID 3318837) step 4600/12244 (37.6% ETA~20:33 12-23) + wait-L2 wrapper 3934024 | ✅ 训练中 |
+| 5 | ck20 combined+Magicoder 245K lr=2e-5 (PID 2918764) step 7210/7684 (93.8% ETA~20:20 12-22) + wait-L2 wrapper 3929328 | ✅ 训练中 |
+| 6 | ck21 combined_large 200K lr=3e-5 (PID 3178031) step 5900/6122 (96.4% ETA~19:16 12-22) + wait-L2 wrapper 3932409 | ✅ 训练中 |
 | 7 | vision loop alive (PID 2121613) but GPU idle (0MiB, old PID 3890398 gone) | ⚠️ vision |
 
 - vLLM venv 持久 `/nas_data/app.e0031982/venvs/vllm_serve`（v0.33.0+torch2.14+cu130+transformers5.20.2）。survey serve 细节（GLM:8096/Mistral:8095/MiniCPM5 parser/skip_special_tokens）见 ARCHIVE_OPERATOR_POSTTRAIN.md。
