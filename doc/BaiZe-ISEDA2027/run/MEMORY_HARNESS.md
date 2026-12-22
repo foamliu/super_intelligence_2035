@@ -28,6 +28,7 @@
 > - ✅ **里程碑（06:33:46）· qwen 1214 6×500 闭合**：Pass@1 = arm0 273/arm1 254/arm2 258/arm3 284/arm4 312/arm5 280 = 54.6%/50.8%/51.6%/56.8%/62.4%/56.0%；报告 `reports/report_harness_6way_qwen3_8_27b_500_1214_qwen3827b6x500_zh.html` + summary JSON；trace 422.0MB sha256 47b9eae4。⚠️ qwen 是 5 组中唯一 arm5 qiming(56.0%) 未显著低于 arm0-4 的组。
 > <!-- 📦 12-22 06:32 心跳原文（qwen eval arm5 382/500 进行中 ETD~07:00）→ daily-memories-harness/2026-12-22.md -->
 > - ✅ **交付（12-22 12:2x 闭合）**：`reports/report_qiming_lang_ablation_zh.html`（8683B，救回率+McNemar+逐题对照）。证据链：en eval `swebench_verified_full/reports/eval_ablate_lang_ablation_flash_en_1221.json`（resolved=43/failed=17/infra=0，n=60，由 `logs/evaluation/verified_full_qiming_lang_en_1221/results.json` 提取；gitignore 不入库）+ 中文基线 `eval_ablate_5_1214_deepseekv4flash6x500_qiming.json`（resolved=205/failed=295）。配对有效性已核：主样本 50 全在 zh_failed(0 在 zh_resolved)、负对照 10 全在 zh_resolved。**结论**：中文 system prompt 是 flash qiming 臂低分的重要变量，英文逐字等价翻译重跑即显著救回（70%）；主因非「极简无引导」。
+> <!-- 📦 12-22 13:34 例行巡检心跳原文（无新令，消融已闭环）→ daily-memories-harness/2026-12-22.md -->
 > <!-- 📦 12-22 10:05~10:06 例行巡检心跳原文 ×2 条（无新令，flash en r3 收口 60/60=53real+2ability+5infra-403 · 起 r4 resume PID 859043 重跑 5 infra，原文已归档）→ daily-memories-harness/2026-12-22.md -->
 > <!-- 📦 10:13 心跳原文 → daily-memories-harness/2026-12-22.md -->
 > <!-- 📦 10:20/10:28/10:34 例行巡检心跳原文 ×3 条（r4 resume 起跑/备好 eval+报告脚本/60 题口径修正 54real+2ability+4infra，原文已归档）→ daily-memories-harness/2026-12-22.md -->
@@ -102,7 +103,7 @@ ETA: (实测 2026-12-18 10:27 刷新(T59) · 主窗口 T2=09:52→now + 短窗 T
   执行动作：报告中把 wall>=1790 的题单列一列（标 timeout-budget），从能力结论中剥离（铁律2 infra≠能力）。下一轮是否改 2400s 由用户令决定。 -->
 ```
                         PHASE:        Phase 10 · 五组并发评测 ✅ 5/5 全收口出报告(deepseek 1213 61.4/63.6/62.8/62.4/60.4/80.4% · kimi/glm/flash/qwen 全完成 · TB 6×89 enableBash 重跑) + 🔴 qiming 语言消融(flash zh vs en) ✅ 已交付(救回率70% p≈0 语言重要) + 🔴 RSI 硬阻塞 BLOCKED(H200≥130GiB)
-                          当前动作:    12-22 13:32 例行巡检(无新令)：qiming 语言消融已闭环交付(救回率70% p≈0 语言重要)、relay 4104252 健康唯一(ppid=1)、0 本线 runaway(predict/eval 全无在跑；gw_proxy 40 + adaptive_429_watcher 7 均空闲 daemon)、inbox 无本线新令(旧 RUN 365/366 均 posttrain/data 只读探测)。整机 available≈191G、load≈24(主 pretrain)。ERROR=0。
+                          当前动作:    12-22 13:34 例行巡检(无新令)：qiming 语言消融已闭环交付(救回率70% p≈0 语言重要)、relay 4104252 健康唯一(ppid=1)、0 本线 runaway(predict/eval 全无在跑；gw_proxy 40 + adaptive_429_watcher 7 均空闲 daemon)、inbox 无本线新令(旧 RUN 365/366 均 posttrain/data 只读探测)。整机 available≈191G、load≈24(主 pretrain)。ERROR=0。
                           下一步:   空闲巡检。RSI-Infra-Bench 等 H200 级(≥130GiB) GPU 裁定；语言消融已够判据(flash 单独成结论)，除非用户令扩 glm/kimi 再动。
           阻塞:        ① RSI-Infra-Bench 硬阻塞=无 H200 级(≥130GiB) GPU（本机/.12/.29 均 H100 80GB），需用户/运维给硬件或换评测集。② flash key 白天同事抢 429（消融实验已收口，不再阻塞）。③ qwen arm0 残余 1 quota 题(psf__requests-6028) 已单列不入分母。④ qwen arm2 policy preflight FAIL(7 例无 policy，报告 selfcheck 标未过)。
     ERROR_COUNT:  0
