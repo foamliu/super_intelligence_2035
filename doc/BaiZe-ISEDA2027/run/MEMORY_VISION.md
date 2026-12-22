@@ -1,7 +1,7 @@
   WAITING: 0
 
-  > 🚀 opencode session 2026-12-23 04:24 · **🔴 12-21 用户令·MLLM Stage 1.5 v8 运行中 (step 29700/59000, 50.3%, 1.7 samples/s, ETA ~09:12) · 🔴 Stage 2 data.py 关键 bug 修复 + eval MC/VQA 解析修复**：
-  > **Stage 1.5 v8**：step 29700/59000 · loss avg ~1.5 (flat, 稳定不发散) · 1.7 samples/s · GPU7=39GB @100% · 无 OOM · ETA Dec 23 ~09:12 · checkpoint-28000 已存 · train.py 完成时存 stage1.5_final → pipeline find_ckpt 自动衔接 Stage 2。
+  > 🚀 opencode session 2026-12-23 04:35 · **🔴 12-21 用户令·MLLM Stage 1.5 v8 运行中 (step 30300/59000, 51.4%, 1.7 samples/s, ETA ~09:12) · 🔴 Stage 2 data.py 关键 bug 修复 + eval MC/VQA 解析修复**：
+  > **Stage 1.5 v8**：step 30300/59000 · loss avg ~1.5 (flat, 稳定不发散) · 1.7 samples/s · GPU7=39GB @100% · 无 OOM · ETA Dec 23 ~09:12 · checkpoint-30000 已存 · train.py 完成时存 stage1.5_final → pipeline find_ckpt 自动衔接 Stage 2。
   > **🔴 关键 bug 修复 — Stage 2 data.py 分组逻辑**：Stage 2 tar 命名 = `{key}.{id}.jpg`（如 `image_0.0_000000406340.jpg`），旧代码仅处理 Stage 1.5 的 `{key}.imgN.jpg` 模式 → **Stage 2 所有 sample 的图片与 JSON 分不到同一组 → 0 张图片 → 全部 return None → Stage 2 等于空跑 24h**。修复：两遍扫描（先收 JSON keys，再 prefix-match 图片到对应 key）。验证：Stage 2 pretrain-0.tar 10000 samples → 9499 with images (95%)。Stage 1.5 回归验证 100% 通过。
   > **eval 脚本修复**（4 处）：① MC 答案提取改为 regex 多 pattern 匹配（不再只取首字符）；② MC 题目格式化（加 choices + "Answer with letter only"）；③ VQA 匹配改为 word-level 而非 substring；④ MC max_new_tokens=128。
   > **⚠️ mamba_ssm**：TRITON_INTERPRET=1 也 hang（120s timeout），已放弃。Stage 2 用 reference PyTorch 实现（1.7 samples/s，与 Stage 1.5 一致）。
