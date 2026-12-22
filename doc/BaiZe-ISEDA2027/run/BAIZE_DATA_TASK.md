@@ -1,22 +1,6 @@
 # BAIZE_DATA_TASK.md
 
-> ## 🔴 用户令 · 2026-12-22 — 生成 ckpt 分析 A/B/C 的中文 HTML 报告（图片用内联 SVG）· ✅ 已交付（wake1758）
->
-> ✅ 交付：`run/reports/report_ckpt_analysis_abc_zh.html`（23,879B · 3 张内联 SVG · 0 `<script>` · 0 CDN/外链/外图，唯一 `http://` 为 SVG 命名空间 `w3.org/2000/svg`）。① B α 谱 log-x 折线（α 均值+attention/mamba/mlp 4 线 9 点，含 α=2 参考虚线 + attention(2000)=11.91 离群标注）② C 相邻 4 窗 rel_delta/cosine 双轴折线（0.966→0.836 递减 / 0.489→0.624 递增）③ A 层分类参数占比条形（mlp 939.5M / mamba 708.5M / emb+lm_head 530.1M / attention 41.9M）。表格 A 结构/B α/C 轨迹/吞吐对照 4 表，数字全追 `ckpt_expA_structure.json` + `ckpt_expBC_summary.json` 字段。含「α 判据对 mamba2 仅同架构横向自比、不套 dense 绝对阈值」局限声明。纯 CPU 生成（只读 JSON）。
->
-> **用户原话**：「安排 data 生成中文HTML报告 图片使用内联SVG」
->
-> **要做的**：把已闭环的 ckpt 分析实验 A/B/C 重做成一份**中文 HTML 报告**。
-> 数据源（只读引用，不重算）：`data/ckpt_analysis_experiments_20261220.md` + `data/ckpt_expA_structure.json` + `data/ckpt_expBC_summary.json` + `data/ckpt_expB_alpha/`（9 点）+ `data/ckpt_expC_delta/`（5 对）。
->
-> **格式硬要求（图片一律内联 SVG）**：
-> 1. 所有图表用**纯 Python 内联 SVG**（`<svg>…</svg>` 直接嵌进 HTML，参考 pretrain 线 `reports/s2_training_health_check_zh.html` 的 `make_svg_line_chart` 口径）；不依赖 CDN（Chart.js/ECharts）、不引用外部图片/JS/CSS，无网也能完整渲染。
-> 2. 至少出这些图：① B 实验 α 谱随 step 折线图（9 点 2000→540000：α 均值 + attention/mamba/mlp 分块三条线）② C 实验相邻窗 rel_delta 与 cosine 折线图（100k→200k 起 4 窗）③ 实验 A 层分类参数占比条形图（mamba/mlp/attention/embedding+lm_head）。
-> 3. 表格（A 结构清单、B α 表、C 轨迹表、吞吐对照表）随正文保留，数字与 JSON 字段一一对应。
->
-> **交付物**：`run/reports/report_ckpt_analysis_abc_zh.html`；每个数字可追到 `ckpt_exp*` JSON 字段。报告须含「α 判据对 mamba2 仅同架构横向自比、不套 dense 绝对阈值」这一局限声明。
->
-> **纪律**：纯 CPU（不占 GPU）、不估不猜、负结果照写。
+> 📦 **§用户令 · 2026-12-22（生成 ckpt 分析 A/B/C 中文 HTML 报告·内联 SVG）· ✅ 已交付（wake1758）** → 交付 `run/reports/report_ckpt_analysis_abc_zh.html`（23,879B · 3 内联 SVG · 0 script/CDN/外链/外图 · 数字全追 `ckpt_expA_structure.json`+`ckpt_expBC_summary.json` · 含「α 判据对 mamba2 仅同架构横向自比、不套 dense 绝对阈值」局限声明 · 纯 CPU 只读 JSON）。原文归档 `ARCHIVE_OPERATOR_DATA.md`「归档 2026-12-22」。锚点：B α 9 点 6.39→3.50→4.0-4.4 无 α<2 / C 相邻窗 rel_delta 0.966→0.836 · cosine 0.489→0.624 / A 参数 mlp 939.5M·mamba 708.5M·emb+lm_head 530.1M·attention 41.9M。
 
 > 📦 **§用户令 · 2026-12-20（放行 ckpt 分析实验 A/B/C）· ✅ 已交付闭环** → 原文归档 `ARCHIVE_OPERATOR_DATA.md`「归档 2026-12-20」。交付 `data/ckpt_analysis_experiments_20261220.md`(10950B) + `data/ckpt_expA_structure.json`(131204B·A=2.2203B/323 张量) + `data/ckpt_expBC_summary.json`(7643B·B α 9 点 6.39→3.50→4.0-4.4 无 α<2 / C base→latest rel_delta 1.95 EXTREME)。**锚点：A/B/C 已闭环 · 吞吐红线 step<8.0s 全程实测无三连>8.0s**。
 >
