@@ -6,7 +6,7 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（04:50·12-23·例行巡检·无新令）**：训练健康·**0 nan/0 skip**(loss-scale=1.0·grad norm 有限⇒无 NaN)·拓扑核验 ✅ master_addr=10.239.2.12·node_rank0=.12·node_rank1=.29·blockwise FP8·flash·WSD lr=1e-3·--train-iters 700000·step ~8.0s·batch 256·当前 iter≈**5759xx**·**.12 本机 GPU 0-7 util 75-100%·~75GB/81.5GB**·**ckpt 574000 ✅ 已落盘**(latest_checkpointed=574000·iter_0570000/0572000/0574000 在盘·iter_0576000 未落盘)·next **576000**·**L1 570k ✅ COMPLETE Avg=58.75%**(autoq 等 580k)·**L2 570k gsm8k [70/100] acc 1.4%**(CPU ~522-745s/题·pred 恒退化=2=560k 同款·非新故障·推进中)·进程全活 ppid=1：relay v2 **693857**(6d9h·state=366·健康)·data loop **3569874** deepseek✅/pretrain loop **2403755**/L1 autoq **1288663**/L2 autoq **2611414**/train.sh **1987411**+torchrun rank0 2003902(.12 master 10.239.2.12)+.29 ssh worker 1995247·inbox 无 .12 新令(RUN 366=.17 已 SKIP·inbox mtime 12-12 08:55 未变)·git HEAD=origin/main 0 behind·无 UU/无 lock(仅别线 posttrain/vision/harness 在途文件，不碰)。
+> 📋 **心跳（04:52·12-23·例行巡检·无新令）**：训练健康·**0 nan/0 skip**(master log grep NaN=0·inf=0·仅 config 词 check_for_nan)·拓扑核验 ✅ master_addr=10.239.2.12·node_rank0=.12·node_rank1=.29·blockwise FP8·flash·WSD lr=1e-3·--train-iters 700000·step ~8.0s(7.83-9.67)·batch 256·当前 iter≈**5759xx**·**.12 本机 GPU 0-7 util 93-100%·~75GB/81.5GB**·**ckpt 574000 ✅ 已落盘**(latest_checkpointed=574000·iter_0570000/0572000/0574000 在盘·iter_0576000 未落盘)·next **576000**·**L1 570k ✅ COMPLETE Avg=58.75%**(autoq 等 580k)·**L2 570k gsm8k [71/100] acc 1.4%**(CPU ~522-770s/题·pred 恒退化=2/14/500/5000/600=560k 同款·非新故障·推进中)·进程全活 ppid=1：relay v2 **693857**(6d6h·state=366·健康)·data loop **3569874** deepseek✅/pretrain loop **2403755**/L1 autoq **1288663**/L2 autoq **2611414**/train.sh **1987411**+torchrun rank0 2003902(.12 master 10.239.2.12)+.29 ssh worker 1995247·inbox 无 .12 新令(inbox mtime 12-12 08:55 未变·RUN 366=.17 已 SKIP)·git HEAD=origin/main 0 behind·无 UU/无 index.lock(3 陈旧 stash.lock 不碰·仅别线 posttrain/vision/harness 在途文件不碰)。
 
 > 📦 12-22 23:52 心跳已归档（见 daily-memories/2026-12-22.md 尾部；本轮 00:0x 续上）
 
@@ -45,7 +45,7 @@
 
 > 📋 **#5300 心跳（13:24·12-07）· ✅ S1/S2 重叠.npy文档级实测任务闭合** · 实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · 逐类web 1.14%/code 0.07%/math 18.51% · vs #4221旧52.16%→降幅48.0pp · **交付**：reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html + pretrain/measure_s1s2_overlap_npy.py
 
-## 进度快照（#575830 · 2026-12-23 04:40）· WAITING=0
+## 进度快照（#5759xx · 2026-12-23 04:52）· WAITING=0
 **production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter≈**575830**(tb 末次 step 575752@04:30·step ~8.0s) · 0 skip/0 nan · lm loss 1.4-1.6 · grad norm 0.089 · **ckpt 574000 ✅ 已落盘(checkpoints/latest_checkpointed_iteration.txt=574000)** · **L1 570k eval ✅ COMPLETE Avg=58.75%** · **L2 570k autoq 进行中(gsm8k [70/100] acc 1.4%·pred恒退化=560k同款·非新故障)** · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash·WSD lr=1e-3 · next=576000 · **@560k L1 ✅60.75% / L2 ✅COMPLETE Avg=22.5%**（gsm8k 1.0%·math 7.0%·humaneval 28.0%·mbpp 5.0%·bbh 69.0%·mmlu 25.0%）
 **S1/S2 重叠 .npy 实测**：**✅ 已闭合(#5300·12-07令)** · .npy文档级实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · vs #4221旧52.2%降幅48.0pp/92.0%相对 · 交付: reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html
 **ETA（口径定稿 2026-12-07 用户令）**：≈ **2027-01-03** · 剩余 ~148,000 step × 7.9 s ≈ 13.5 天 · 旧口径 `2026-12-25` 作废
