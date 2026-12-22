@@ -6,6 +6,8 @@
 
 > **WAITING: 0**
 
+> 📋 **心跳（15:24·12-22·例行巡检·无新令）**：**ckpt 570000 ✅ 已落盘（15:20，master log 显示 successfully saved）**·L1 autoq 已自动接管 570k：GGUF convert DONE(15:21)→eval limit=100 进行中·训练健康·worker 权威 iter 569550@14:20:15·step 8.0-8.2s·0 nan/0 skip·`.12` 8 卡 util 78-100% mem~75G·进程全活 ppid=1：relay v2 **693857**/data loop **3569874**(deepseek)/L1 autoq **1288663**/L2 autoq **2611414**/train.sh **1987411**/torchrun **2003902**(rank0 master 10.239.2.12)·**inbox 空·无新令**(RUN_ID 366 已处理·last_run_id=366)·git 0/0。
+
 > 📋 **心跳（15:18·12-22·例行巡检·无新令）**：训练健康·GPU 0-7 util **95-100%**·torchrun 2003902(.12 rank0 master 10.239.2.12)+16 pretrain_launcher worker 全活(etime 15d10h)·**step 7.66-8.50s**·TFLOP/s 852-946·**0 nan/0 skip**·ckpt **568000 ✅**(latest_checkpointed_iteration.txt=568000)·next ckpt **570000 即将**(每2000步·step~7.9s)·inbox 空·进程全活 ppid=1：relay v2 **693857**(5d20h)/data loop **3569874**(deepseek)/L1 autoq **1288663**(560k 60.75% 待570k)/L2 autoq **2611414**(560k Avg22.5% 待570k)/train.sh **1987411**/pretrain loop **2403755**·自身模型 **deepseek-v4-pro-cloud** ✅(process 3605562)·git 0/0·12-16 两令已闭环。
 
 > 📋 **心跳（15:05·12-22·例行巡检·无新令）**：训练健康 iter≈**569900**/700000（worker 权威 569550@14:20:15·lm loss 1.5019·grad norm 0.094·0 skip/0 nan·loss scale 1.0·lr 1e-3 WSD stable）·master rank0 活跃·**0 nan/0 skip**·tb 最新 events 写入 **Dec22 15:06**(whag0pgpuap29)证明仍在 stepping·`.12` 8 卡 util **93-100%**·mem ~75G/卡·**ckpt 568000 ✅ 已落盘(10:55)**·latest_checkpointed_iteration.txt=568000·next ckpt **570000≈15:2x**·进程全活 ppid=1：relay v2 **693857**(etime 5d20h 健康)/data loop **3569874**(deepseek)/L1 autoq **1288663**(560k 60.75% sleep 待 570k)/L2 autoq **2611414**(560k Avg 22.5% sleep 待 570k)/train.sh **1987411**(etime 15d9h)+torchrun **2003902**(.12 rank0 master_addr 10.239.2.12)·**inbox 空·无新令**·next ckpt 570000≈15:2x·next eval 570k(~15:3x)。
@@ -44,12 +46,12 @@
 
 > 📋 **#5300 心跳（13:24·12-07）· ✅ S1/S2 重叠.npy文档级实测任务闭合** · 实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · 逐类web 1.14%/code 0.07%/math 18.51% · vs #4221旧52.16%→降幅48.0pp · **交付**：reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html + pretrain/measure_s1s2_overlap_npy.py
 
-## 进度快照（#569900 · 2026-12-22 15:18）· WAITING=0
-**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter≈569800（worker 权威 569550@14:20:15·lm loss 1.5019） · loss-scale 1.0 · 0 skip/0 nan · **ckpt 568000 ✅ 已落盘** · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash·WSD lr=1e-3 · next=570000(≈15:2x) · **@560k L1 ✅60.75% / L2 ✅COMPLETE Avg=22.5%**（gsm8k 1.0%·math 7.0%·humaneval 28.0%·mbpp 5.0%·bbh 69.0%·mmlu 25.0%）
+## 进度快照（#570000 · 2026-12-22 15:24）· WAITING=0
+**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter≈570000（worker 权威 569550@14:20:15） · 0 skip/0 nan · **ckpt 570000 ✅ 已落盘(15:20)** · **L1 570k eval 进行中(GGUF convert DONE 15:21)** · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash·WSD lr=1e-3 · next=572000 · **@560k L1 ✅60.75% / L2 ✅COMPLETE Avg=22.5%**（gsm8k 1.0%·math 7.0%·humaneval 28.0%·mbpp 5.0%·bbh 69.0%·mmlu 25.0%）
 **S1/S2 重叠 .npy 实测**：**✅ 已闭合(#5300·12-07令)** · .npy文档级实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · vs #4221旧52.2%降幅48.0pp/92.0%相对 · 交付: reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html
 **ETA（口径定稿 2026-12-07 用户令）**：≈ **2027-01-03** · 剩余 ~148,000 step × 7.9 s ≈ 13.5 天 · 旧口径 `2026-12-25` 作废
 
-**L1 eval**：**@560k ✅ COMPLETE Avg=60.75%** · L1 trend:410k=59.00%→420k=59.38%→430k=56.38%→440k=54.75%→450k=58.25%→460k=60.00%→470k=61.50%→480k=60.75%→490k=58.50%→500k=60.25%→510k=60.62%→520k=59.50%→530k=59.50%→540k=60.50%→**550k=60.50%→560k=60.75%** · 540k逐集: arc_c=29/arc_e=63/boolq=73/hellaswag=54/obqa=41/piqa=76/sciq=85/wino=63 · **@570k next(下次整万 ~12-22 14:2x)**
+**L1 eval**：**@560k ✅ COMPLETE Avg=60.75%** · L1 trend:410k=59.00%→420k=59.38%→430k=56.38%→440k=54.75%→450k=58.25%→460k=60.00%→470k=61.50%→480k=60.75%→490k=58.50%→500k=60.25%→510k=60.62%→520k=59.50%→530k=59.50%→540k=60.50%→**550k=60.50%→560k=60.75%** · 540k逐集: arc_c=29/arc_e=63/boolq=73/hellaswag=54/obqa=41/piqa=76/sciq=85/wino=63 · **@570k eval 进行中(GGUF DONE 15:21)**
 
 **L2 六集 eval（12-07令·每整万ckpt·limit=100）**：
 - **@410k ✅ COMPLETE**: Avg=18.17% · gsm8k=8.0%·math=4.0%·humaneval=18.0%·mbpp=0.0%·bbh=57.0%·mmlu=22.0%
@@ -73,4 +75,4 @@
 
 **当前数据口径**: TSV=`configs/blend_s2_preblend.tsv`(9src) · cursor=`cursor_offsets_350k_120shard.json` · 9src/120shard/web40/code40/math20
 
-**下一步**: 监控训练健康·ckpt 568000 ✅已落盘·下个 ckpt 570000(即将落盘)·L1/L2 560k 已全评完(L1 60.75%·L2 Avg 22.5%)·下个整万点 = 570k·无新令·例行巡检即可
+**下一步**: 监控训练健康·ckpt 570000 ✅已落盘(15:20)·L1 570k eval 进行中·L2 570k autoq 待启动·下个 ckpt 572000·无新令·例行巡检即可
