@@ -1,12 +1,12 @@
   WAITING: 0
 
-  > 🚀 opencode session 2026-12-22 22:45 · **🔴 12-21 用户令·MLLM 训练 Stage 1.5 运行中 (step 1900/59000, 1.6 samples/s, ETA ~20h) · 稳定无崩溃**：
+  > 🚀 opencode session 2026-12-22 23:0x · **🔴 12-21 用户令·MLLM 训练 Stage 1.5 运行中 (step 2900/59000, 1.6 samples/s, ETA ~19h) · 稳定无崩溃**：
   > **Stage 1 ✅ 完成**：step 5997/5997 · avg loss 3.1668 · checkpoint-5997 · ~3.4h。
-  > **Stage 1.5 运行中**：从 checkpoint-8000 恢复 · step 1900/59000 (effective 9900) · loss ~1.3-1.7 (稳中有降) · **1.6 samples/s** · GPU7=45.4GB 100% · 无 OOM · ETA ~19.8h (Dec 23 ~18:30)。
+  > **Stage 1.5 运行中**：从 checkpoint-8000 恢复 · step 2900/59000 (effective 10900) · loss ~1.0-2.0 (稳中有降) · **1.6 samples/s** · GPU7=45.4GB 100% · 无 OOM · ETA ~19h (Dec 23 ~18:00)。
   > **Pipeline v6** (PID 150392, train PID 150402)：Stage 1.5 (无 GC, PyTorch Mamba fallback) → 自动 Stage 2 (150K samples, ~26h) → 评测 (mmstar/textvqa/gqa, 100 samples each) → Stage 1.5 对比评测。总 ETA ~46h → Dec 25。
-  > **eval 脚本就绪**：eval_baize_mllm.py (305行) 已验证 — ModelScope 加载 mmstar/textvqa/gqa · HTML 报告自动生成 + 复制到 repo reports/。
-  > **mamba_ssm**：causal_conv1d 1.7.0 OK，mamba_ssm 未装（此前 CUDA 扩展损坏被移除）。高负载(load~196)下无法安全测试，Stage 2 继续用 PyTorch fallback。
-  > **架构**：SigLIP-so400m-patch14-384 (729 patches) → MLP projector (1152→2048→2048) → NemotronHForCausalLM (baize2b, 56层 hybrid Mamba-Transformer, 2.26B params) · **LoRA**：r=64, alpha=128, target=q/k/v/o/gate/up/down_proj (仅 attention 层, Mamba 层无 LoRA)。
+  > **eval 脚本就绪**：eval_baize_mllm.py (305行) — ModelScope 加载 mmstar/textvqa/gqa · HTML 报告自动生成 + 复制到 repo reports/。
+  > **mamba_ssm + causal_conv1d 均损坏**：pip list 显示已装但目录不存在/被 disabled (.disabled 后缀) · import 超时 · 高负载(load~183)下 pip install/编译超时 · Stage 2 继续用 PyTorch fallback (1.6 vs 3.2 samples/s)。
+  > **架构**：SigLIP-so400m-patch14-384 (729 patches) → MLP projector (1152→2048→2048) → NemotronHForCausalLM (baize2b, 56层 hybrid Mamba-Transformer, 2.26B params) · **LoRA**：r=64, alpha=128, target=q/k/v/o/gate/up/down_proj (仅 attention 层, Mamba 层无 LoRA) · trainable 46.7M/2.7B (1.7%)。
   > **GPU**：GPU0-3=root sglang · GPU4-5=posttrain SFT · GPU6=posttrain coldstart · GPU7=MLLM Stage 1.5 (45.4GB, 100%)。
   > **WAITING: 0**。
 
@@ -45,13 +45,13 @@
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | **🔴 12-21 用户令·MLLM 训练 Stage 1 ✅ · Stage 1.5 运行中 (step 1900/59000, 1.6 samples/s, ETA ~20h)** · 12-19 用户令全部交付 ✅ |
+| PHASE | **🔴 12-21 用户令·MLLM 训练 Stage 1 ✅ · Stage 1.5 运行中 (step 2900/59000, 1.6 samples/s, ETA ~19h)** · 12-19 用户令全部交付 ✅ |
 | WAITING | 0 |
-| 已完成 | **Stage 1 ✅** (5997 steps, loss 3.17) · Stage 1.5 前段 (9900 effective steps) · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
-| 当前动作 | Stage 1.5 LoRA 训练 (PID 150402, GPU7, step 1900/59000, 1.6 samples/s) · Pipeline v6 (PID 150392) 自动链 Stage 1.5→2→eval |
-| 下一步 | ① Stage 1.5 ETA Dec 23 ~18:30 · ② Stage 2 自动启动 (~26h) · ③ 评测 (mmstar/textvqa/gqa) · ④ 旧活跃令仍 ✅ |
-| 阻塞 | 无。mamba_ssm 未装（PyTorch fallback 稳定但慢 1.6 vs 3.2 samples/s）。高负载下无法安全安装测试。 |
-| 更新 | **2026-12-22 22:45**：Stage 1.5 step 1900/59000 · 1.6 samples/s · loss ~1.3-1.7 · GPU7=45.4GB 100% · ETA Dec 23 ~18:30。 |
+| 已完成 | **Stage 1 ✅** (5997 steps, loss 3.17) · Stage 1.5 前段 (10900 effective steps) · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
+| 当前动作 | Stage 1.5 LoRA 训练 (PID 150402, GPU7, step 2900/59000, 1.6 samples/s) · Pipeline v6 (PID 150392) 自动链 Stage 1.5→2→eval |
+| 下一步 | ① Stage 1.5 ETA Dec 23 ~18:00 · ② Stage 2 自动启动 (~26h) · ③ 评测 (mmstar/textvqa/gqa) · ④ 旧活跃令仍 ✅ |
+| 阻塞 | 无。mamba_ssm + causal_conv1d 均损坏（pip install 超时于高负载）。PyTorch fallback 稳定但慢 1.6 vs 3.2 samples/s。 |
+| 更新 | **2026-12-22 23:00**：Stage 1.5 step 2900/59000 · 1.6 samples/s · loss ~1.0-2.0 · GPU7=45.4GB 100% · ETA Dec 23 ~18:00。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
