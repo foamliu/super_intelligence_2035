@@ -3,9 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [17:32] **wake2556 · 心跳 · ck20 90.6% / ck21 91.8% / ck22 35.3% / relay 单实例(3990509, 副本3895556已kill) / wait_l2 wrappers 3个均活 / git 0/0**：① **ck20** step 6960/7684(90.6%) loss=0.41 13.9s/step ETA~20:19 12-22。② **ck21** step 5620/6122(91.8%) loss=0.19 12.3s/step ETA~19:14 12-22。③ **ck22** step 4320/12244(35.3%) loss=0.64 12.3s/step ETA~20:31 12-23。④ relay 单实例 PID 3990509 健康(RUN 366 无新令)；旧副本 3895556 已 kill。⑤ wait_l2 wrappers PID 3929328/3932409/3934024 均 active。⑥ L2 总表 20 ckpt 全闭 best=ck19 30.3% target=58.5%。⑦ git 0/0。⑧ 无新用户令/ops 令。**下一步**：ck21~1.7h/ck20~2.8h 后完→wrapper 自动起 L2；ck22~27h 后完→同理。
+> [17:39] **wake2557 · 心跳 · ck20 91.0% / ck21 92.5% / ck22 35.6% / relay 健康(3990509) / wait_l2 wrappers 3个均活 / git 0/0**：① **ck20** step 6990/7684(91.0%) loss=0.50 13.9s/step ETA~20:22 12-22。② **ck21** step 5660/6122(92.5%) loss=0.32 12.3s/step ETA~19:15 12-22。③ **ck22** step 4360/12244(35.6%) loss=0.35 12.3s/step ETA~20:36 12-23。④ relay PID 3990509 健康(RUN 366 无新令)。⑤ wait_l2 wrappers PID 3929328/3932409/3934024 均 active。⑥ L2 总表 20 ckpt 全闭 best=ck19 30.3% target=58.5%。⑦ git 0/0(stash dropped=他线旧文件)。⑧ 无新用户令/ops 令。**下一步**：ck21~1.6h/ck20~2.7h 后完→wrapper 自动起 L2；ck22~27h 后完→同理。
 >
-> 📦 **wake2555（2026-12-22 17:17 · 心跳 · 已归档）**：ck20 89.6%/ck21 90.6%/ck22 34.7%；relay 重启(3990509)；wait_l2 wrappers 均 active；git 0/0。
+> 📦 **wake2556（2026-12-22 17:32 · 心跳 · 已归档）**：ck20 90.6%/ck21 91.8%/ck22 35.3%；relay 单实例(3990509)；wait_l2 wrappers 均 active；git 0/0。
 >
 > 📦 **wake2554（2026-12-22 17:03 · 心跳 · 已归档）**：ck20 88.9%/ck21 89.5%/ck22 34.1%；relay 健康；git behind1→rebase-apply清理→0/0。
 >
