@@ -6,7 +6,7 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（13:35·12-22·例行巡检·无新令）**：训练健康 iter≈**569210**/700000（外推自 worker 权威 568630@12:18:00 +~77min@8s·master rank0 **活跃 stepping** Step Time 7.73-8.24s·GPU util 879-938 TFLOP/s/GPU·**0 nan/0 skip**·master.log 23445 行仍在写·blockwise FP8·flash·lr 1e-3 WSD stable）·`.12` 8 卡 util 94-100%·mem ~75G/卡·**ckpt 568000 ✅ 已落盘**(latest_checkpointed_iteration.txt=568000·checkpoints/iter_0568000 在盘·master.log "successfully saved checkpoint 568000")·进程全活 ppid=1：relay v2 **693857**(etime 5d18h·state=366·无新 RUN)/data loop **3569874**(deepseek·无 Forbidden·wake 推 9fd49a0088)/L1 autoq **1288663**(560k 60.75% sleep 待 570k)/L2 autoq **2611414**(560k Avg 22.5% sleep 待 570k)/train.sh **1987411**(etime 15d)+torchrun **2003902**(.12 rank0 master_addr 10.239.2.12)+.29 rank1 ssh **1995247**·**OPENCODE_MODEL pretrain+data 均 deepseek-v4-pro-cloud（12-16 令 ①②③ 全闭环）**·inbox 无新令(RUN 366·last_run_id .12=.17=366)·git HEAD=origin/main(HEAD=b771ba5d5d·harness wake 13:32)·⚠️ 共享树 stuck rebase 别线残留🚫 不动·next ckpt **570000≈15:2x**·next eval 570k(12-22 ~15:3x)。
+> 📋 **心跳（13:42·12-22·例行巡检·无新令）**：训练健康 iter≈**569250**/700000（worker 权威 **569250@13:40:05**·consumed 145728000·elapsed 8035.9ms·lr 1e-3 WSD stable·lm loss 1.5026·grad norm 正常·**0 nan/0 skip**·master rank0 活跃 stepping Step Time 7.73-8.24s·GPU util 879-938 TFLOP/s/GPU）·`.12` 8 卡 util 62-100%·mem ~75G/卡·**ckpt 568000 ✅ 已落盘**(latest_checkpointed_iteration.txt=568000·checkpoints/iter_0568000 在盘·master.log "successfully saved checkpoint 568000")·进程全活 ppid=1：relay v2 **693857**(etime 5d18h·state=366·无新 RUN)/data loop **3569874**(deepseek·无 Forbidden)/L1 autoq **1288663**(560k 60.75% sleep 待 570k)/L2 autoq **2611414**(560k Avg 22.5% sleep 待 570k)/train.sh **1987411**(etime 15d)+torchrun **2003902**(.12 rank0 master_addr 10.239.2.12)+.29 rank1 ssh **1995247**·**OPENCODE_MODEL pretrain+data 均 deepseek-v4-pro-cloud（12-16 令 ①②③ 全闭环）**·inbox 无新令(RUN 366·last_run_id .12=.17=366)·git HEAD=origin/main(HEAD=dd5ad39ced·harness wake 13:4x)·next ckpt **570000≈15:0x**·next eval 570k(12-22 ~15:1x)。
 
 > 📦 12-22 00:03 + 12-21 22:28~23:56 例行巡检心跳已归档 → daily-memories/2026-12-{21,22}.md（均无新令·训练 562240→563280 健康·0NaN/0skip·lm loss 1.46-1.48·ckpt 562000 ✅·relay v2 693857/data loop 3569874 deepseek/L1 autoq 1288663 560k 60.75%/L2 autoq 2611414 560k Avg 22.5% 均 ppid=1）
 
@@ -40,8 +40,8 @@
 
 > 📋 **#5300 心跳（13:24·12-07）· ✅ S1/S2 重叠.npy文档级实测任务闭合** · 实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · 逐类web 1.14%/code 0.07%/math 18.51% · vs #4221旧52.16%→降幅48.0pp · **交付**：reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html + pretrain/measure_s1s2_overlap_npy.py
 
-## 进度快照（#569050 · 2026-12-22 13:14）· WAITING=0
-**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter≈569010（master rank0 活跃 stepping·Step Time 7.73-8.19s·GPU util 885-938 TFLOP/s） · loss-scale 1.0 · 0 skip/0 nan · **ckpt 568000 ✅ 已落盘** · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash·WSD lr=1e-3 · next=570000(≈15:1x) · **@560k L1 ✅60.75% / L2 ✅COMPLETE Avg=22.5%**（gsm8k 1.0%·math 7.0%·humaneval 28.0%·mbpp 5.0%·bbh 69.0%·mmlu 25.0%）
+## 进度快照（#569250 · 2026-12-22 13:42）· WAITING=0
+**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter≈569250（worker 权威 569250@13:40:05·lm loss 1.5026·elapsed 8035.9ms） · loss-scale 1.0 · 0 skip/0 nan · **ckpt 568000 ✅ 已落盘** · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash·WSD lr=1e-3 · next=570000(≈15:0x) · **@560k L1 ✅60.75% / L2 ✅COMPLETE Avg=22.5%**（gsm8k 1.0%·math 7.0%·humaneval 28.0%·mbpp 5.0%·bbh 69.0%·mmlu 25.0%）
 **S1/S2 重叠 .npy 实测**：**✅ 已闭合(#5300·12-07令)** · .npy文档级实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · vs #4221旧52.2%降幅48.0pp/92.0%相对 · 交付: reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html
 **ETA（口径定稿 2026-12-07 用户令）**：≈ **2027-01-03** · 剩余 ~148,000 step × 7.9 s ≈ 13.5 天 · 旧口径 `2026-12-25` 作废
 
