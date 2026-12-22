@@ -2,6 +2,8 @@
 
 WAITING: 0
 
+> ✅ **第1957轮 · 12-23 07:17 · 例行巡检（无新令）**：A/B/C 报告闭环完好 · data 0 后台 I/O（无 tokenize/gen_blend/pre_blend/ckpt_exp 真任务）· relay v2 **693857** ppid=1 健康（单实例，etime≈563382s）/ data loop **3569874** ppid=1 健康（etime≈165522s）· pretrain 活（mamba2 700k，`pretrain_launcher.py` 多进程 · iter≈576860 · ckpt **576000** ✅ next **578000**）· inbox RUN_ID **366** 未变（mtime Dec12 08:55，posttrain 令非 data）· disk train 90% / user 81% / inference 40% · 1-bit UD-IQ1_S 217G 完好 · S3 分词暂停 · git HEAD==origin/main（32afc41d46，他线脏文件 MEMORY_POSTTRAIN/MEMORY_VISION/daily-posttrain 不碰）。设 WAITING:0。
+
 > ✅ **第1956轮 · 12-23 07:13 · 例行巡检（无新令）**：A/B/C 报告闭环完好（`reports/report_ckpt_analysis_abc_zh.html` 23,879B）· data 0 后台 I/O（无 tokenize/gen_blend/pre_blend/ckpt_exp 真任务）· relay v2 **693857** ppid=1 健康（etime 6-12:21 单实例）/ data loop **3569874** ppid=1 健康（etime 1-21:50）· pretrain 活（mamba2 700k 双机 rank0=.12 2003902 / rank1=.29 1995247 · iter≈576860 · ckpt **576000** ✅ next **578000**）· inbox RUN_ID **366** 未变（mtime Dec12 08:55，posttrain 令非 data）· disk train 90% / user 81% / inference 40% · 1-bit UD-IQ1_S 217G 完好 · S3 分词暂停 · git HEAD==origin/main（253e33f8c8，0/0）。设 WAITING:0。
 
 > 📦 第1955轮例行巡检原文（状态一致：A/B/C 闭环 · data 0 后台 I/O · ckpt 576000 ✅ next 578000 · relay 693857 / loop 3569874 健康 · inbox 366 非 data · disk 40/81/90）已并入归档。
@@ -146,7 +148,7 @@ WAITING: 0
 ```
 PHASE:        例行巡检（A/B/C 已闭环，无新令）
   已完成:       ckpt 分析实验 A/B/C 全量闭环(2.2203B/323张量 · α 9点6.39→3.50→4.0-4.4无α<2 · ΔW 5对rel_delta1.95收敛未冻结) · **A/B/C 中文 HTML 报告(内联SVG) 12-22 ✅** · git 事故恢复 SUCCESS · cimi MCP 健康 · 1-bit UD-IQ1_S 下载(217G) · llama.cpp CPU 测速 · S3 调研报告 · D1+D2 全部完成 · CPU 微调工具调研 12-19 · ops relay v2 健康(PID 693857)
-                     当前动作:     例行巡检（第1955轮）：A/B/C 报告已闭环 + pretrain 训练进程活(mamba2 700k · ckpt 576000 ✅ next 578000) + relay v2 693857 / data loop 3569874 健康 · data 0 后台 I/O
+                     当前动作:     例行巡检（第1957轮）：A/B/C 报告已闭环 + pretrain 训练进程活(mamba2 700k · ckpt 576000 ✅ next 578000) + relay v2 693857 / data loop 3569874 健康 · data 0 后台 I/O
                      下一步:       等新用户令；S3 分词等 S2 完成(~2027-01-03)后恢复；1-bit 保持不动
                 阻塞:         无
 ```
