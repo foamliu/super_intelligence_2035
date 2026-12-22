@@ -1,13 +1,14 @@
   WAITING: 0
 
-  > 🚀 opencode session 2026-12-23 03:47 · **🔴 12-21 用户令·MLLM Stage 1.5 v8 运行中 (step 25800/59000, 43.7%, 1.7 samples/s, ETA ~09:11) · 5-benchmark dataset 全部就绪**：
-  > **Stage 1.5 v8**：step 25800/59000 · loss ~1.0-2.5 (稳定不发散) · 1.7 samples/s · GPU7=38GB @100% · 无 OOM · ETA Dec 23 ~09:11 · checkpoint-24000 已存 · train.py 完成时存 stage1.5_final → pipeline find_ckpt 自动衔接 Stage 2。
-  > **⚠️ mamba_ssm 修复更正**：01:12 session 声称「mamba_ssm + causal_conv1d 修复完成，Stage 2 预期 3.2 samples/s」——**实测不成立**。mamba_ssm import 挂起（triton kernel 编译卡死，timeout 300s），会导致 Stage 2 新进程启动即 hang。本 session 已 `mv mamba_ssm → mamba_ssm.disabled`，确保 transformers 回退到 reference PyTorch 实现（与当前 Stage 1.5 一致，1.7 samples/s）。causal_conv1d 的 .so 和 Python 包存在且 import 成功（需 torch 先加载，load ~190 下 torch import 需 ~90-120s），但 mamba_ssm 挂起问题无法绕过。
-  > **eval 5-benchmark 准备**：eval_baize_mllm.py 修复 mmbench 数据源（open-compass→lmms-lab）· run_full_eval.sh 创建（5集独立脚本）· **全部 5 集 dataset 已缓存**：MMStar(43M) / TextVQA(1.6G) / GQA(250M) / MMBench(50M) / VQAv2(214K samples, ~10min download) · eval 脚本就绪待 pipeline 完成后执行。
+  > 🚀 opencode session 2026-12-23 04:0x · **🔴 12-21 用户令·MLLM Stage 1.5 v8 运行中 (step 27550/59000, 46.7%, 1.7 samples/s, ETA ~09:00) · eval 脚本已修复 MC/VQA 解析**：
+  > **Stage 1.5 v8**：step 27550/59000 · loss avg ~1.59 (flat, 稳定不发散) · 1.7 samples/s · GPU7=38GB @100% · 无 OOM · ETA Dec 23 ~09:00 · checkpoint-26000 已存 · train.py 完成时存 stage1.5_final → pipeline find_ckpt 自动衔接 Stage 2。
+  > **eval 脚本修复**（本 session）：① MC 答案提取改为 regex 多 pattern 匹配（不再只取首字符）；② MC 题目格式化（加 choices + "Answer with letter only"）；③ VQA 匹配改为 word-level 而非 substring；④ MC max_new_tokens=128（减少冗余输出）。
+  > **⚠️ mamba_ssm**：TRITON_INTERPRET=1 也 hang（120s timeout），已放弃。Stage 2 用 reference PyTorch 实现（1.7 samples/s，与 Stage 1.5 一致）。
+  > **eval 5-benchmark 准备**：全部 5 集 dataset 已缓存 · eval_baize_mllm.py + run_full_eval.sh 就绪。
   > **Stage 1 ✅ 完成**：step 5997/5997 · avg loss 3.1668 · checkpoint-5997 · ~3.4h。
-  > **Pipeline v8** (PID 260416, train PID 260426)：Stage 1.5 (bs=1, max_steps=59000) → 自动 Stage 2 (max_samples=150000) → 评测 (mmstar/textvqa/gqa, max_samples=100) · eval 后用 run_full_eval.sh 补跑 5 集。
+  > **Pipeline v8** (PID 260416, train PID 260426)：Stage 1.5 (bs=1, max_steps=59000) → 自动 Stage 2 (max_samples=150000) → 评测 (mmstar/textvqa/gqa) · eval 后用 run_full_eval.sh 补跑 5 集。
   > **架构**：SigLIP-so400m-patch14-384 (729 patches) → MLP projector (1152→2048→2048) → NemotronHForCausalLM (baize2b, 56层 hybrid Mamba-Transformer, 2.26B params) · **LoRA**：r=64, alpha=128, target=q/k/v/o/gate/up/down_proj · trainable 46.7M/2.7B (1.7%)。
-  > **GPU**：GPU0-3=root sglang · GPU4-5=posttrain SFT · GPU6=posttrain coldstart · GPU7=MLLM Stage 1.5 v8 (34GB)。
+  > **GPU**：GPU0-3=root sglang · GPU4-5=posttrain SFT · GPU6=posttrain coldstart · GPU7=MLLM Stage 1.5 v8 (38GB)。
   > **WAITING: 0**。
 
   > 📦 12-21 00:03–22:00 的逐次心跳已归档至 `daily-memories-vision/2026-12-21.md` + `daily-memories-vision/2026-12-22.md`。MEMORY 仅保留最新心跳 + 关键交付节点。
