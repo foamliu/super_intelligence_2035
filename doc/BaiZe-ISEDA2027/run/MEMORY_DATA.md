@@ -2,6 +2,8 @@
 
 WAITING: 0
 
+> ✅ **第1813轮 · 12-22 20:0x · 例行巡检（无新令）**：状态与 1812 一致——ckpt 分析 A/B/C 报告闭环（`reports/report_ckpt_analysis_abc_zh.html`）· data 0 后台 I/O（长参命中仅 `pretrain_launcher.py --arch mamba2` 700k 双机 rank0 .12/rank1 .29，非 data 进程）· relay v2 **693857** ppid=1（etime 6-01:15:46 单实例）/ data loop **3569874** ppid=1（etime 1-10:44:45）健康 · pretrain 活（mamba2 700k 双机 · **ckpt 572000 ✅**（新落盘，前轮为 570000）· next 574000 · 吞吐绿）· inbox mtime Dec12 08:55 未变 RUN_ID 366（posttrain 沙盒四跳探测，非 data 令）· disk train 23T/90 · user 22T/81 · inference 28T/40 · git behind1 仅 pretrain 心跳 d725b11bc1（不触 data）。设 WAITING:0。
+
 > ✅ **第1812轮 · 12-22 19:53 · 例行巡检（无新令）**：状态与 1811 一致——ckpt 分析 A/B/C 报告闭环（`reports/report_ckpt_analysis_abc_zh.html` 23,879B · 3 内联 SVG · 0 script/CDN/外链，`http://` 仅 SVG 命名空间 w3.org）· data 0 后台 I/O（长参命中仅 `pretrain_launcher.py --arch mamba2 --name baize2b` 700k 双机 rank0 .12/rank1 .29，非 data 进程）· relay v2 **693857** ppid=1（`ops_relay_v2.sh` etime 6-01:09:20 单实例）/ data loop **3569874** ppid=1（etime 1-10:38:19）健康 · pretrain 活（mamba2 700k 双机 · ckpt 570000 ✅ next 572000 · 吞吐绿）· inbox mtime Dec12 08:55 未变 RUN_ID 366（非 data 令）· 1-bit UD-IQ1_S 217G 完好（0 `.incomplete`，另 2 个 `.incomplete` 在 datasets/.cache 属 S3 下载残留非 1-bit）· disk train 23T/90 · user 22T/81 · inference 28T/40 · git behind1 仅 pretrain 心跳 d725b11bc1（不触 data）。设 WAITING:0。
 
 > 📦 第1810~1811轮例行巡检原文已归档 `daily-memories-data/2026-12-22.md`（状态与本轮一致：A/B/C 全量闭环 · data 0 后台 I/O · ckpt 570000 ✅ next 572000 · relay v2 693857 / data loop 3569874 健康 · inbox RUN_ID 366 非 data 令 · 1-bit 217G · disk 40/81/90）。
