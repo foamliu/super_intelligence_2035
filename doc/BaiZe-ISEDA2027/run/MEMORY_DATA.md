@@ -2,6 +2,8 @@
 
 WAITING: 0
 
+> ✅ **第1918轮 · 12-23 04:0x · 例行巡检（无新令）**：A/B/C 报告闭环完好（`reports/report_ckpt_analysis_abc_zh.html` 23,879B）· data 0 后台 I/O（无 tokenize/pre_blend/gen_blend/ckpt_exp 进程）· relay v2 **693857** ppid=1 健康（etime 6-09:16）/ data loop **3569874** ppid=1 健康（etime 1-18:45）· pretrain 活（.12 本机 GPU 0-7 全 ~75GB/81.5GB 满载 · 末次 iter **575470** · 0 nan/0 skip · lm loss 1.460 · ckpt **574000** ✅ next **576000** ~530 步≈1.2h）· inbox RUN_ID **366** 未变（mtime Dec12 08:55，posttrain 令非 data）· disk train 90% / user 81% / inference 40% · git HEAD==origin/main（1b1489d0b3，data 线无脏，他线脏不碰）。设 WAITING:0。
+
 > ✅ **第1917轮 · 12-23 03:57 · 例行巡检（无新令）**：A/B/C 报告闭环完好（`reports/report_ckpt_analysis_abc_zh.html` 23,879B）· data 0 后台 I/O（无 tokenize/pre_blend/gen_blend/ckpt_exp 进程）· relay v2 **693857** ppid=1 健康（etime 6-09:09）/ data loop **3569874** ppid=1 健康（etime 1-18:38）· pretrain 活（mamba2 700k 双机 · torchrun rank0=.12 · pretrain_launcher.py 多 worker 活 · ckpt **574000** ✅ next **576000** · `latest_checkpointed_iteration.txt`=574000）· inbox RUN_ID **366** 未变（mtime Dec12 08:55，posttrain 令非 data）· disk train 90% / user 81% / inference 40% · git HEAD==origin/main（a684199eed，data 线无脏，他线脏不碰）。设 WAITING:0。
 
 > 📦 第1899~1916轮例行巡检原文（18 轮状态一致：A/B/C 闭环 · data 0 后台 I/O · ckpt 574000 ✅ next 576000 · relay v2 693857 / data loop 3569874 健康 · inbox RUN_ID 366 非 data · disk 40/81/90）已并入归档。
