@@ -2,6 +2,8 @@
 
 WAITING: 0
 
+> ✅ **第1895轮 · 12-23 02:12 · 例行巡检（无新令）**：ckpt 分析 A/B/C 报告闭环（`reports/report_ckpt_analysis_abc_zh.html` 23,879B 完好）· data 0 后台 I/O（无真实 pre_blend.py/gen_blend.py/ckpt_exp 进程；pgrep 命中系 pretrain_launcher 命令行含 pre-blend 路径的误报，非 data I/O）· relay v2 **693857** ppid=1 健康（etime 6-07:24 单实例）/ data loop **3569874** ppid=1 健康（etime 1-16:53）· pretrain 活（launcher **2003902** rank0=.12 + worker **1995247** .29 · mamba2 700k 双机 · ckpt **574000** mtime 00:35 · next 576000 正常推进中）· inbox RUN_ID **366** 未变（mtime Dec12 08:55，posttrain 令非 data）· disk train 90% / user 81% / inference 40% · git HEAD==origin/main（0/0）· 他线脏文件不碰。设 WAITING:0。
+
 > ✅ **第1894轮 · 12-23 02:1x · 例行巡检（无新令）**：ckpt 分析 A/B/C 报告闭环（`reports/report_ckpt_analysis_abc_zh.html` 23,879B 完好）· data 0 后台 I/O（无真实 pre_blend.py/gen_blend.py/ckpt_exp 进程）· relay v2 **693857** ppid=1 健康（etime 544854≈6.3d 单实例）/ data loop **3569874** ppid=1 健康（etime 146993≈1.7d）· pretrain 活（launcher **2003902** rank0=.12 + worker **1995247** .29 · mamba2 700k 双机 · ckpt **574000** mtime 00:35 · next 576000 正常推进中）· inbox RUN_ID **366** 未变（mtime Dec12 08:55，posttrain 令非 data）· disk train 90% / user 81% / inference 40% · git HEAD==origin/main（8edae7df87，0/0）· 他线脏文件不碰。设 WAITING:0。
 
 > ✅ **第1893轮 · 12-23 02:0x · 例行巡检（无新令）**：ckpt 分析 A/B/C 报告闭环（`reports/report_ckpt_analysis_abc_zh.html` 23,879B 完好）· data 0 后台 I/O（ps 全量核对：无真实 pre_blend.py/gen_blend.py/ckpt_exp 进程）· relay v2 **693857** ppid=1 健康（etime 6-07:14 单实例）/ data loop **3569874** ppid=1 健康（etime 1-16:43）· pretrain 活（launcher **2003902** rank0=.12 + worker **1995247** .29 · mamba2 700k 双机）· inbox RUN_ID **366** 未变（mtime Dec12 08:55，posttrain 令非 data）/ `.last_run_id.12=366` · disk train 90% / user 81% / inference 40% · git HEAD==origin/main（e2887e6963，0/0）· 他线脏文件不碰。设 WAITING:0。
@@ -18,21 +20,13 @@ WAITING: 0
 
 > 📦 第1878~1880轮例行巡检原文（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · ckpt 574000 ✅ next 576000 · relay v2 693857 / data loop 3569874 健康 · inbox RUN_ID 366 非 data 令 · disk 40/81/90）已并入归档。
 
-> ✅ **第1877轮 · 12-23 00:44 · 例行巡检（无新令）**：ckpt 分析 A/B/C 报告闭环（`reports/report_ckpt_analysis_abc_zh.html` 23,879B 完好）· data 0 后台 I/O（无 tokenize/pre_blend/gen_blend/ckpt_exp 进程）· relay v2 **693857** ppid=1 健康（etime 6-05:56 单实例）/ data loop **3569874** ppid=1 健康（etime 1-15:25）· pretrain 活（pretrain wake d9f1dd8ffb：iter~574000 · ckpt **574000** ✅ next 576000 · L1 570k 58.75% · L2 570k gsm8k[50/100] 推进中）· inbox RUN_ID 366 未变（mtime Dec12 08:55，posttrain 令非 data）· disk train 90% / user 81% / inference 40% · git HEAD==origin/main（d9f1dd8ffb，behind=0）· 他线脏文件不碰。设 WAITING:0。
-
-> ✅ **第1876轮 · 12-23 00:4x · 例行巡检（无新令）**：ckpt 分析 A/B/C 报告闭环（`reports/report_ckpt_analysis_abc_zh.html` 23,879B 完好）· data 0 后台 I/O（无 tokenize/pre_blend/gen_blend/ckpt_exp 进程）· relay v2 **693857** ppid=1 健康（etime 6-05:51 单实例）/ data loop **3569874** ppid=1 健康（etime 1-15:20）· pretrain 活（mamba2 700k 双机 · ckpt **574000** ✅ next 576000 · `latest_checkpointed_iteration.txt=574000` mtime 00:35）· inbox RUN_ID 366 未变（mtime Dec12 08:55，posttrain 令非 data）· disk train 90% / user 81% / inference 40% · git HEAD==origin/main（1a4bcf3de2，behind=0）· 他线脏文件不碰。设 WAITING:0。
-
-> ✅ **第1875轮 · 12-23 00:3x · 例行巡检（无新令）**：ckpt 分析 A/B/C 报告闭环（`reports/report_ckpt_analysis_abc_zh.html` 23,879B 完好）· data 0 后台 I/O（无 tokenize/pre_blend/gen_blend/ckpt_exp 进程）· relay v2 **693857** ppid=1 健康（etime 6-05:46 单实例）/ data loop **3569874** ppid=1 健康（etime 1-15:15）· pretrain 活（`latest_checkpointed_iteration.txt=572000` ✅ next 574000 · checkpoints 目录 iter_0570000/0572000 齐全）· inbox RUN_ID 366 未变（mtime Dec12 08:55，posttrain 令非 data）· disk train 90% / user 81% / inference 40% · git HEAD==origin/main（c7a5dc0c1a，behind=0）· 他线脏文件不碰。设 WAITING:0。
+> 📦 第1875/1876/1877轮例行巡检原文已归档 `daily-memories-data/2026-12-22.md`（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · ckpt 572000→574000 ✅ next 574000→576000 · relay v2 693857 / data loop 3569874 健康 · inbox RUN_ID 366 非 data 令 · disk 40/81/90）。
 
 > 📦 第1872/1873/1874轮例行巡检原文（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · ckpt 572000 ✅ next 574000 · relay v2 693857 / data loop 3569874 健康 · inbox RUN_ID 366 非 data 令 · 1-bit UD-IQ1_S 217G · disk 40/81/90）已并入归档。
 
 > 📦 第1870/1871轮例行巡检原文（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · ckpt 572000 ✅ next 574000 · relay v2 693857 / data loop 3569874 健康 · inbox RUN_ID 366 非 data 令 · disk 40/81/90）已并入归档。
 
-> ✅ **第1869轮 · 12-23 00:04 · 例行巡检（无新令）**：ckpt 分析 A/B/C 报告闭环（`reports/report_ckpt_analysis_abc_zh.html` 23,879B 完好）· data 0 后台 I/O（无 tokenize/pre_blend/gen_blend/ckpt_exp 进程）· relay v2 **693857** ppid=1 健康（etime 537331≈6.2d 单实例）/ data loop **3569874** ppid=1 健康（etime 139470≈1.6d）· pretrain 活（`latest_checkpointed_iteration=572000` ✅ next 574000 · torchrun 双机在跑）· inbox RUN_ID 366 未变（mtime Dec12 08:55，posttrain 令非 data）· disk train 90% / user 81% / inference 40% · git HEAD==origin/main（behind=0）· 任务书体积 40545→38806B（归档 12-22 令原文，回 40KB 硬限内）· 他线脏文件不碰。设 WAITING:0。
-
-> ✅ **第1868轮 · 12-22 23:57 · 例行巡检（无新令）**：ckpt 分析 A/B/C 报告闭环（`reports/report_ckpt_analysis_abc_zh.html` 23,879B 完好）· data 0 后台 I/O（无 tokenize/pre_blend/gen_blend/ckpt_exp 进程）· relay v2 **693857** ppid=1 健康（etime 6-05:09 单实例）/ data loop **3569874** ppid=1 健康（etime 1-14:38）· pretrain 活（MEMORY_PRETRAIN 23:52 心跳：worker 末次 572750 · ckpt 572000 ✅ next 574000 · 0 nan/0 skip）· inbox RUN_ID 366 未变（mtime Dec12 08:55，posttrain 令非 data）· disk train 90% / user 81% / inference 40% · git HEAD==origin/main（233577efd7，behind=0）· 他线脏文件不碰。设 WAITING:0。
-
-> ✅ **第1867轮 · 12-22 23:53 · 例行巡检（无新令）**：ckpt 分析 A/B/C 报告闭环（`reports/report_ckpt_analysis_abc_zh.html` 23,879B 完好）· data 0 后台 I/O（无 tokenize/pre_blend/gen_blend/ckpt_exp 进程；pgrep 命中系 pretrain_launcher 命令行含 pre-blend 路径的误报，非 data I/O）· relay v2 **693857** ppid=1 健康（单实例，etime 6-05:06）/ data loop **3569874** ppid=1 健康（etime 1-14:35）· pretrain 活（ckpt 目录 iter_0562000…0572000 齐全，next 574000）· inbox RUN_ID 366 未变（mtime Dec12 08:55，posttrain 令非 data）· disk train 90% / user 81% / inference 40% · git HEAD==origin/main（f9aa005363，fetch 后 behind=0）· 他线脏文件不碰。设 WAITING:0。
+> 📦 第1867/1868/1869轮例行巡检原文已归档 `daily-memories-data/2026-12-22.md`（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · ckpt 572000 ✅ next 574000 · relay v2 693857 / data loop 3569874 健康 · inbox RUN_ID 366 非 data 令 · 1-bit 217G · disk 40/81/90）。
 
 > 📦 第1852~1866轮例行巡检原文（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · ckpt 572000 ✅ next 574000 · relay v2 693857 / data loop 3569874 健康 · inbox RUN_ID 366 非 data 令 · disk 40/81/90）已并入归档。
 
