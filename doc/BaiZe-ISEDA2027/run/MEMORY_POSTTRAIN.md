@@ -3,7 +3,7 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [00:1x] **wake2587 · 心跳 · 3 SFT running + 5 eval procs running · 无新令**：① ck22 step 6280/12244(51.3% ETA~20:30 12-23) loss=0.39。② ck23/hlr4 step 1420/6122(23.2% ETA~15:30 12-23) loss=0.32。③ ck24/balanced step 2560/9247(27.7% ETA~09:30 12-23) loss=0.56。④ **hlr3 L2 4/6** (gsm8k=27%/math=7%/bbh=59%/mmlu=21%), humaneval+mbpp running(PIDs 245150/245195)。⑤ **magicoder L2 3/6** (gsm8k=19%/math=10%/mmlu=23%), bbh+mbpp running(PIDs 245305/245272)+humaneval(wrapper PID 306747)。⑥ **killed dup magicoder humaneval PID 245235**(manual rerun from Dec22, conflicted with wrapper's 306747 same outdir)。⑦ relay PID 3990509 健康。⑧ ops inbox RUN_ID 366 无新令。⑨ git 0/0 behind。**下一步**：等 5 eval procs 完→aggregate hlr3+magicoder 6/6→对比 ck19 30.3%；ck24 先完(~09:30)→GPU5 释放→起 MiniCPM5-2B 蒸馏。
+> [00:3x] **wake2588 · 心跳 · 3 SFT + 5 eval procs running · 无新令**：① ck22 step 6370/12244(52.1% ETA~20:30 12-23) loss=0.18。② ck23/hlr4 step 1520/6122(24.8% ETA~15:30 12-23) loss=0.51。③ ck24/balanced step 2770/9247(30.0% ETA~09:30 12-23) loss=0.31。④ **hlr3 L2 4/6** (gsm8k=27%/math=7%/bbh=59%/mmlu=21%), humaneval+mbpp running(PIDs 245150/245195, CPU ref Mamba 慢)。⑤ **magicoder L2 3/6** (gsm8k=19%/math=10%/mmlu=23%), bbh+mbpp+humaneval running(PIDs 245305/245272/306747)。⑥ relay PID 3990509 健康。⑦ ops inbox RUN_ID 366 无新令。⑧ git reset --hard origin/main(旧 detached HEAD → main, local wake2550 已被 wake2587 取代)。**下一步**：等 evals 完→aggregate hlr3+magicoder 6/6→对比 ck19 30.3%；ck24 先完(~09:30)→GPU5 释放→起 MiniCPM5-2B 蒸馏。
 >
 > 📦 **wake2586（2026-12-23 00:1x · 心跳 · 已归档）**：ck22 51.1%/ck23 22.9%/ck24 27.0%; hlr3 4/6; magicoder 3/6(math=10%NEW); relay 健康; git 0/0。
 >
