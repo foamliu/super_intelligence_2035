@@ -1,7 +1,7 @@
   WAITING: 0
 
-  > 🚀 opencode session 2026-12-23 02:52 · **🔴 12-21 用户令·MLLM Stage 1.5 v8 运行中 (step 20250/59000, 34.3%, 1.7 samples/s, ETA ~09:10) · 5-benchmark dataset 全部就绪**：
-  > **Stage 1.5 v8**：step 20250/59000 · loss ~1.2-2.0 (稳定不发散) · 1.7 samples/s · GPU7=36GB @100% · 无 OOM · ETA Dec 23 ~09:10 · checkpoint-20000 已存 · train.py 完成时存 stage1.5_final → pipeline find_ckpt 自动衔接 Stage 2。
+  > 🚀 opencode session 2026-12-23 03:42 · **🔴 12-21 用户令·MLLM Stage 1.5 v8 运行中 (step 25400/59000, 43.1%, 1.7 samples/s, ETA ~09:11) · 5-benchmark dataset 全部就绪**：
+  > **Stage 1.5 v8**：step 25400/59000 · loss ~1.0-2.3 (稳定不发散) · 1.7 samples/s · GPU7=38GB @100% · 无 OOM · ETA Dec 23 ~09:11 · checkpoint-24000 已存 · train.py 完成时存 stage1.5_final → pipeline find_ckpt 自动衔接 Stage 2。
   > **⚠️ mamba_ssm 修复更正**：01:12 session 声称「mamba_ssm + causal_conv1d 修复完成，Stage 2 预期 3.2 samples/s」——**实测不成立**。mamba_ssm import 挂起（triton kernel 编译卡死，timeout 300s），会导致 Stage 2 新进程启动即 hang。本 session 已 `mv mamba_ssm → mamba_ssm.disabled`，确保 transformers 回退到 reference PyTorch 实现（与当前 Stage 1.5 一致，1.7 samples/s）。causal_conv1d 的 .so 和 Python 包存在且 import 成功（需 torch 先加载，load ~190 下 torch import 需 ~90-120s），但 mamba_ssm 挂起问题无法绕过。
   > **eval 5-benchmark 准备**：eval_baize_mllm.py 修复 mmbench 数据源（open-compass→lmms-lab）· run_full_eval.sh 创建（5集独立脚本）· **全部 5 集 dataset 已缓存**：MMStar(43M) / TextVQA(1.6G) / GQA(250M) / MMBench(50M) / VQAv2(214K samples, ~10min download) · eval 脚本就绪待 pipeline 完成后执行。
   > **Stage 1 ✅ 完成**：step 5997/5997 · avg loss 3.1668 · checkpoint-5997 · ~3.4h。
@@ -45,13 +45,13 @@
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | **🔴 12-21 用户令·MLLM 训练 Stage 1 ✅ · Stage 1.5 v8 运行中 (step 20250/59000, 34.3%, 1.7 samples/s, ETA ~09:10) · 5-benchmark dataset 全部就绪** · 12-19 用户令全部交付 ✅ |
+| PHASE | **🔴 12-21 用户令·MLLM 训练 Stage 1 ✅ · Stage 1.5 v8 运行中 (step 25400/59000, 43.1%, 1.7 samples/s, ETA ~09:11) · 5-benchmark dataset 全部就绪** · 12-19 用户令全部交付 ✅ |
 | WAITING | 0 |
 | 已完成 | **Stage 1 ✅** (5997 steps, loss 3.17) · Stage 1.5 v8 (step 20250/59000) · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
-| 当前动作 | Stage 1.5 v8 LoRA 训练 (PID 260426, GPU7, step 20250/59000) · Pipeline v8 (PID 260416) 自动链 Stage 1.5→2→eval · **5 集 dataset 全部缓存就绪** (MMStar/TextVQA/GQA/MMBench/VQAv2, 47GB) · eval script + run_full_eval.sh 就绪 |
-| 下一步 | ① Stage 1.5 v8 ETA Dec 23 ~09:10 · ② Stage 2 自动启动 (reference impl, ~1.7 samples/s, max_samples=150K, ~24h) · ③ 评测 (3集 pipeline + 5集 run_full_eval.sh) · ④ 旧活跃令仍 ✅ |
+| 当前动作 | Stage 1.5 v8 LoRA 训练 (PID 260426, GPU7, step 25400/59000) · Pipeline v8 (PID 260416) 自动链 Stage 1.5→2→eval · **5 集 dataset 全部缓存就绪** (MMStar/TextVQA/GQA/MMBench/VQAv2, 47GB) · eval script + run_full_eval.sh 就绪 |
+| 下一步 | ① Stage 1.5 v8 ETA Dec 23 ~09:11 · ② Stage 2 自动启动 (reference impl, ~1.7 samples/s, max_samples=150K, ~24h) · ③ 评测 (3集 pipeline + 5集 run_full_eval.sh) · ④ 旧活跃令仍 ✅ |
 | 阻塞 | 无。mamba_ssm 已禁用（import 挂起问题），Stage 2 用 reference 实现。5 集 dataset 全部就绪。 |
-| 更新 | **2026-12-23 02:52**：Stage 1.5 step 20250/59000 (34.3%) · checkpoint-20000 已存 · GPU7=36GB 100% · load~186 · RAM 620GB avail · eval 待 pipeline 完成。 |
+| 更新 | **2026-12-23 03:42**：Stage 1.5 step 25400/59000 (43.1%) · checkpoint-24000 已存 · GPU7=38GB 100% · load~186 · RAM 620GB avail · eval 待 pipeline 完成。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
