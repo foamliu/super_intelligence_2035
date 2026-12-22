@@ -3,9 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [19:01] **wake2566 · 心跳 · ck20 95.4% / ck21 98.8% / ck22 38.8% / relay 健康(3990509) / wait_l2 wrappers 3个均活 / git 0/0**：① **ck20** step 7330/7684(95.4%) loss=0.27-0.38 13.9s/step ETA~19:02。② **ck21** step 6050/6122(98.8%) loss=0.29-0.49 12.3s/step ETA~19:01。③ **ck22** step 4750/12244(38.8%) loss=0.17-0.47 12.3s/step ETA~20:35 12-23。④ relay PID 3990509 健康(RUN 366 无新令)。⑤ wait_l2 wrappers PID 3929328/3932409/3934024 均 active。⑥ L2 总表 20 ckpt 全闭 best=ck19 30.3% target=58.5%。⑦ git 0/0(HEAD=origin/main=4d481bf0d8)。⑧ GPU4-6 100% GPU7 idle。⑨ 无新用户令/ops 令。**下一步**：ck20+ck21 即将完成→wait_l2 wrapper 自动起 L2 六集评测；ck22~25h 后完→同理。
+> [19:16] **wake2567 · 心跳 · ck21 ✅DONE→L2 gsm8k 起跑 / ck20 96.3% / ck22 39.4% / relay 健康(3990509) / git 0/0**：① **ck21** (hlr3 lr=3e-5) ✅DONE final_loss=0.3144 6122步 20.9h → wait_l2 wrapper 检测到→起 L2 gsm8k 评测(PID 4138588, 192s, CPU)。② **ck20** (magicoder 245K lr=2e-5) step 7400/7684(96.3%) loss=0.27-0.44 13.9s/step ETA~20:20。③ **ck22** (2ep 200K lr=5e-5) step 4830/12244(39.4%) loss=0.22-0.35 12.3s/step ETA~20:33 12-23。④ relay PID 3990509 健康(误起副本 4138933 已 kill)。⑤ wait_l2 wrappers 3929328/3934024 active(3932409 已触发 ck21 L2)。⑥ L2 总表 20 ckpt 全闭 best=ck19 30.3% target=58.5%。⑦ git 0/0(HEAD=origin/main=042dd1ff68)。⑧ GPU4=ck22 100%/GPU5=ck20 100%/GPU6=idle(ck21 done)/GPU7=vision 100%。⑨ 无新用户令/ops 令(RUN 366 已处理)。**下一步**：ck21 L2 六集评测自动推进(等 gsm8k→math→humaneval→...)；ck20~1h 后完→同理；ck22~25h。
 >
-> 📦 **wake2564–2565（2026-12-22 18:43~18:51 · 心跳 · 已归档）**：ck20 94.6→95.0%/ck21 97.5→98.0%/ck22 38.1→38.5%；relay 健康(3990509)；wait_l2 wrappers 均 active；git 0/0。
+> 📦 **wake2564–2566（2026-12-22 18:43~19:01 · 心跳 · 已归档）**：ck20 94.6→96.3%/ck21 97.5→✅DONE/ck22 38.1→39.4%；relay 健康(3990509)；wait_l2 wrappers 均 active；git 0/0。
 >
 > 📦 **wake2495–2563（2026-12-22 09:55~18:37 · 心跳 · 已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-22.md`。要点：ck20 64.8→94.2%/ck21 55.2→97.0%/ck22 17.0→37.9%；ck18 L2 humaneval=33%→mbpp=12%→bbh=60%→mmlu 起跑；relay 3859513→3895556→3990509(重启×2)；wait_l2 wrappers 16:22 重启(通用版)；git 多次 behind→worktree→0/0。
 >
