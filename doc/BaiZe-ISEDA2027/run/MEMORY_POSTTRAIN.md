@@ -3,7 +3,7 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [08:00] **wake2481 · 心跳 · ck18 L2 mbpp 跑中(32min) / ck20 58.4% / ck21 46.1% / ck22 12.4% / relay 健康 / vision 活着 / git 0**：① **ck18 L2** GSM8K=17% MATH=9% HumanEval=33% DONE，mbpp PID 3489576 跑中(07:28起,~32min)，wrapper 3385769 续跑 mbpp→bbh→mmlu。② **ck20** step 4490/7684(58.4%) loss=0.25-0.54 13.9s/step ETA~12.3h~20:17 12-22。③ **ck21** step 2820/6122(46.1%) loss=0.21-0.50 12.2s/step ETA~11.2h~19:10 12-22。④ **ck22** step 1520/12244(12.4%) loss=0.34-0.73 12.2s/step ETA~36.3h~20:30 12-23。⑤ relay 3859513 健康（RUN 366 无新令）。⑥ GPU4=ck22/GPU5=ck20/GPU6=ck21/GPU7=vision(28GB,100%util)。⑦ L2 总表 19 ckpt 全闭 best=ck19 30.3% target=58.5%。⑧ vision 活着(GPU7 100%util)。⑨ git up-to-date(edda2ff6be)。⑩ loop PID 2121250 健康；3 wait-L2 wrappers(2921688/3187879/3321397)待命。**下一步**：ck18 L2 mbpp/bbh/mmlu 完→入总表；ck20/21/22 完→wrapper 自动起 L2。
+> [08:12] **wake2482 · 心跳 · ck18 L2 mbpp 跑中(44min) / ck20 59.0% / ck21 47.0% / ck22 12.9% / relay 健康 / vision 活着 / git 0**：① **ck18 L2** GSM8K=17% MATH=9% HumanEval=33% DONE，mbpp PID 3489576 跑中(07:28起,~44min,CPU ref impl)，wrapper 3385769 续跑 mbpp→bbh→mmlu。② **ck20** step 4540/7684(59.0%) loss=0.35-0.67 13.9s/step ETA~12.1h~20:16 12-22。③ **ck21** step 2880/6122(47.0%) loss=0.22-0.27 12.2s/step ETA~11.0h~19:10 12-22。④ **ck22** step 1580/12244(12.9%) loss=0.29-0.61 12.3s/step ETA~36.5h~20:42 12-23。⑤ relay 3859513 健康（RUN 366 无新令）。⑥ GPU4=ck22/GPU5=ck20/GPU6=ck21/GPU7=vision(28GB,100%util)。⑦ L2 总表 19 ckpt 全闭 best=ck19 30.3% target=58.5%。⑧ vision 活着(GPU7 100%util,MLLM stage1 train PID 3453793)。⑨ git up-to-date(9e4da167a0)。⑩ loop PID 2121250 健康；3 wait-L2 wrappers(2921688/3187879/3321397)待命。**下一步**：ck18 L2 mbpp/bbh/mmlu 完→入总表；ck20/21/22 完→wrapper 自动起 L2。
 >
 > 📦 **wake2471–2480（2026-12-22 06:42~07:50 · 心跳 · 已归档）**：ck18 L2 humaneval 跑中(26-60min)→DONE 33%→mbpp 起跑；ck20 54.0-57.8%/ck21 39.9-46.1%/ck22 9.3-12.0%；relay 健康；git 0。
 >
@@ -59,9 +59,9 @@ WAITING: 0
 | GPU | 用途 | 状态 |
 |:--:|:--|:--|
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
-| 4 | ck22 combined_large 200K 2-epoch lr=5e-5 (PID 3318837) step 1310/12244 (10.7% ETA~37.4h) + wait-L2 wrapper 3321397 | ✅ 训练中 |
-| 5 | ck20 combined+Magicoder 245K lr=2e-5 (PID 2918764) step 4310/7684 (56.1% ETA~13.0h) + wait-L2 wrapper 2921688 | ✅ 训练中 |
-| 6 | ck21 combined_large 200K lr=3e-5 (PID 3178031) step 2610/6122 (42.6% ETA~11.9h) + wait-L2 wrapper 3187879 | ✅ 训练中 |
+| 4 | ck22 combined_large 200K 2-epoch lr=5e-5 (PID 3318837) step 1580/12244 (12.9% ETA~36.5h) + wait-L2 wrapper 3321397 | ✅ 训练中 |
+| 5 | ck20 combined+Magicoder 245K lr=2e-5 (PID 2918764) step 4540/7684 (59.0% ETA~12.1h) + wait-L2 wrapper 2921688 | ✅ 训练中 |
+| 6 | ck21 combined_large 200K lr=3e-5 (PID 3178031) step 2880/6122 (47.0% ETA~11.0h) + wait-L2 wrapper 3187879 | ✅ 训练中 |
 | 7 | vision MLLM stage1 train (PID 3453793, 28GB) | ✅ vision |
 
 - vLLM venv 持久 `/nas_data/app.e0031982/venvs/vllm_serve`（v0.33.0+torch2.14+cu130+transformers5.20.2）。survey serve 细节（GLM:8096/Mistral:8095/MiniCPM5 parser/skip_special_tokens）见 ARCHIVE_OPERATOR_POSTTRAIN.md。
