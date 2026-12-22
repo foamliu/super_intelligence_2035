@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-23 01:16:13",
+  "timestamp": "2026-12-23 01:42:00",
   "eval_config": "HF transformers direct, CPU-only, nice 19, limit=100, OMP_NUM_THREADS=4",
   "tasks": [
     "gsm8k",
@@ -300,13 +300,13 @@
     "sft_combined_large_magicoder_final": {
       "gsm8k": 0.19,
       "math": 0.1,
-      "humaneval": null,
+      "humaneval": 0.32,
       "mbpp": 0.07,
       "bbh": 0.67,
       "mmlu": 0.23,
-      "l2_avg": null,
-      "n_done": 5,
-      "status": "5/6 (humaneval running)",
+      "l2_avg": 26.33,
+      "n_done": 6,
+      "status": "6/6",
       "note": "combined_large+magicoder 245k lr=2e-5 SFT final, ck20"
     }
   },
