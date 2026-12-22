@@ -2,7 +2,7 @@
 
 WAITING: 0
 
-> ✅ **第1837轮 · 12-22 21:47 · 例行巡检（无新令）**：ckpt 分析 A/B/C 报告闭环（`reports/report_ckpt_analysis_abc_zh.html` 23,879B 完好）· data 0 后台 I/O（无 baize_tokenize/pre_blend/ckpt_exp 进程）· relay v2 **693857** ppid=1 健康（`ops_relay_v2.sh` etime 6-02:59）/ data loop **3569874** ppid=1 健康（etime 1-12:28）· pretrain 活（`pretrain_launcher.py --arch mamba2` 700k 双机 torchrun · ckpt **572000** ✅ next 574000 · iter≈572750）· inbox mtime Dec12 08:55 未变 RUN_ID 366（非 data 令）· 1-bit UD-IQ1_S 217G 完好 · disk train 90% / user 81% / inference 40% · 本轮走隔离 index 提交（不碰他线文件）。设 WAITING:0。
+> ✅ **第1838轮 · 12-22 21:53 · 例行巡检（无新令）**：ckpt 分析 A/B/C 报告闭环（`reports/report_ckpt_analysis_abc_zh.html` 23,879B 完好）· data 0 后台 I/O（无 baize_tokenize/pre_blend/ckpt_exp 进程）· relay v2 **693857** ppid=1 健康（`ops_relay_v2.sh` etime 6-03:05）/ data loop **3569874** ppid=1 健康（etime 1-12:34）· pretrain 活（`pretrain_launcher.py --arch mamba2` 700k 双机 torchrun rank0=.12(2003902)/rank1=.29(1995247) · ckpt **572000** ✅ next 574000 · latest_checkpointed_iteration=572000）· inbox mtime Dec12 08:55 未变 RUN_ID 366（非 data 令）· 1-bit UD-IQ1_S 217G 完好 · disk train 90% / user 81% / inference 40% · 本轮走隔离 index 提交（不碰他线文件）。设 WAITING:0。
 
 > 📦 第1764~1830轮例行巡检原文已归档 `daily-memories-data/2026-12-22.md`（~67 轮状态一致：A/B/C 全量闭环 · data 0 后台 I/O · ckpt 570000→572000 ✅ next 574000 · relay v2 693857 / data loop 3569874 健康 · inbox RUN_ID 366 非 data 令 · 1-bit 217G · disk 40/81/90）。
 
