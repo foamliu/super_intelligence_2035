@@ -2,9 +2,9 @@
 
 WAITING: 0
 
-> ✅ **第1783轮 · 12-22 17:4x · 例行巡检（无新令）**：状态与 1782 一致——ckpt 分析 A/B/C 报告已交付闭环（`reports/report_ckpt_analysis_abc_zh.html` 23,879B 完好）· data 0 后台 I/O（仅 pretrain torchrun 命中 `--train-data-path` 长参，非 data 进程）· relay v2 **693857** ppid=1 健康（etime 5-22:42 单实例）/ data loop **3569874** ppid=1 健康（`baize_data_loop.sh` etime 1-08:11）· pretrain 活（torchrun mamba2 双机 · ckpt **570000** ✅ 15:20 保存 · L2 570k 进行中：gguf 8set results.json 17:29 / hf gsm8k 15:23）· 吞吐 step **7.98–8.93s**（上沿>8.0s 属 pretrain 自身 570k L2 eval + ckpt save 争用，data 0 I/O 实锤非 data）· inbox mtime Dec12 08:55 未变 RUN_ID 366（posttrain 沙盒探测，非 data 令）· disk 40/81/90 · git fetch 后 HEAD==origin/main（共享 index 有他线在途改动 🚫 不碰）。设 WAITING:0。
+> ✅ **第1784轮 · 12-22 17:5x · 例行巡检（无新令）**：状态与 1783 一致——ckpt 分析 A/B/C 报告已交付闭环（`reports/report_ckpt_analysis_abc_zh.html` 23,879B 完好 + 3 JSON/MD 数据源全在）· data 0 后台 I/O · relay v2 **693857** ppid=1 健康（etime ~5-22:47 单实例）/ data loop **3569874** ppid=1 健康（`baize_data_loop.sh` etime ~1-08:16）· pretrain 活（MEMORY_PRETRAIN 顶行无新令，torchrun mamba2 双机）· inbox mtime Dec12 08:55 未变 RUN_ID 366（posttrain 沙盒探测，非 data 令）· disk 40/81/90 · git fetch 后 HEAD==origin/main（`c5aa9459b`，共享 index 有他线在途改动 🚫 不碰）。设 WAITING:0。
 
-> 📦 第1780~1782轮例行巡检原文已归档 `daily-memories-data/2026-12-22.md`（状态与本轮一致：A/B/C 全量闭环 · data 0 后台 I/O · ckpt 570000 ✅ · relay v2 693857 / data loop 3569874 健康 · inbox RUN_ID 366 非 data 令 · disk 40/81/90）。
+> 📦 第1780~1783轮例行巡检原文已归档 `daily-memories-data/2026-12-22.md`（状态与本轮一致：A/B/C 全量闭环 · data 0 后台 I/O · ckpt 570000 ✅ · relay v2 693857 / data loop 3569874 健康 · inbox RUN_ID 366 非 data 令 · disk 40/81/90）。
 
 > 📦 第1772~1779轮例行巡检原文已归档 `daily-memories-data/2026-12-22.md`（状态与本轮一致：A/B/C 全量闭环 · data 0 后台 I/O · ckpt 570000 ✅ · relay v2 693857 / data loop 3569874 健康 · inbox RUN_ID 366/365 非 data 令 · disk 40/81/90）。
 
