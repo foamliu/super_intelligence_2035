@@ -2,9 +2,9 @@
 
 WAITING: 0
 
-> ✅ **第1777轮 · 12-22 17:1x · 例行巡检（无新令）**：状态与 1776 一致——ckpt 分析 A/B/C 报告已交付闭环（`reports/report_ckpt_analysis_abc_zh.html` 23,879B · 3 内联 SVG · 0 script/CDN，mtime 12-22 15:42 完好）· data 0 后台 I/O（ps 命中 `tokenize` 关键词者仅 sglang::detokenizer 与 pretrain launcher 长参，非 data 的 tokenize/pre_blend/hf_download 进程）· relay v2 **693857** ppid=1 健康（脚本=`ops_relay_v2.sh`）/ data loop **3569874** ppid=1 健康（`baize_data_loop.sh`）· pretrain 活（iter **570490**/700000 ✅ 0 nan/skip · ckpt 570000 ✅ next 572000 · L1 570k eval + L2 570k gsm8k 进行中）· inbox mtime Dec12 08:55 未变 RUN_ID 366/365 非 data 令 · disk 40/81/90 · git HEAD==origin/main（共享 index 有他线在途改动 🚫 不碰）。设 WAITING:0。
+> ✅ **第1778轮 · 12-22 17:2x · 例行巡检（无新令）**：状态与 1777 一致——ckpt 分析 A/B/C 报告已交付闭环（`reports/report_ckpt_analysis_abc_zh.html` 23,879B · 3 内联 SVG · 0 script/CDN，mtime 12-22 15:42 完好）· data 0 后台 I/O（ps 命中 `tokenize`/`datasets` 关键词者仅 pretrain_launcher 的 `pt_data_worker` 长参，非 data 的 tokenize/pre_blend/hf_download 进程）· relay v2 **693857** ppid=1 健康（脚本=`ops_relay_v2.sh`）/ data loop **3569874** ppid=1 健康（`baize_data_loop.sh`）· pretrain 活（iter **570799+**/700000 ✅ 0 nan/skip · lm loss 1.4481 · ckpt 570000 ✅ next 572000 · L1/L2 570k eval 进行中）· inbox mtime Dec12 08:55 未变 RUN_ID 366/365 非 data 令 · disk 40/81/90 · git HEAD==origin/main（共享 index 有他线在途改动 🚫 不碰）。设 WAITING:0。
 
-> 📦 第1772~1776轮例行巡检原文已归档 `daily-memories-data/2026-12-22.md`（状态与本轮一致：A/B/C 全量闭环 · data 0 后台 I/O · ckpt 570000 ✅ · relay v2 693857 / data loop 3569874 健康 · inbox RUN_ID 366/365 非 data 令 · disk 40/81/90）。
+> 📦 第1772~1777轮例行巡检原文已归档 `daily-memories-data/2026-12-22.md`（状态与本轮一致：A/B/C 全量闭环 · data 0 后台 I/O · ckpt 570000 ✅ · relay v2 693857 / data loop 3569874 健康 · inbox RUN_ID 366/365 非 data 令 · disk 40/81/90）。
 
 > 📦 第1764~1771轮例行巡检原文已归档 `daily-memories-data/2026-12-22.md`（状态与本轮一致：A/B/C 全量闭环 · data 0 后台 I/O · ckpt 570000 ✅ · relay v2 693857 / data loop 3569874 健康 · inbox RUN_ID 366/365 非 data 令 · 1-bit 217G · disk 40/81/90）。
 
