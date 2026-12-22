@@ -2,6 +2,8 @@
 
 WAITING: 0
 
+> ✅ **第1858轮 · 12-22 23:21 · 例行巡检（无新令）**：ckpt 分析 A/B/C 报告闭环（`reports/report_ckpt_analysis_abc_zh.html` 23,879B 完好）· data 0 后台 I/O（无 tokenize/pre_blend/gen_blend/ckpt_exp 进程；sglang::detokenizer 系误报）· relay v2 **693857** ppid=1 健康（单实例，etime 6-04:33）/ data loop **3569874** ppid=1 健康（etime 1-14:02）· pretrain 活（rank0=.12 双机 torchrun，`latest_checkpointed_iteration=572000` ✅ next 574000，master stepping 7.88-7.93s 0 nan/0 skip）· inbox RUN_ID 366 未变（mtime Dec12 08:55，posttrain 令非 data）· disk train 90% / user 81% / inference 40% · git HEAD==origin/main（5a4bb49429，0/0）· 他线脏文件不碰。设 WAITING:0。
+
 > ✅ **第1857轮 · 12-22 23:17 · 例行巡检（无新令）**：ckpt 分析 A/B/C 报告闭环（`reports/report_ckpt_analysis_abc_zh.html` 23,879B 完好）· data 0 后台 I/O（无 tokenize/pre_blend/gen_blend/ckpt_exp 进程）· relay v2 **693857** ppid=1 健康（单实例，etime 6-04:28）/ data loop **3569874** ppid=1 健康（etime 1-13:57）· pretrain 活（rank0=.12 2003902 双机 torchrun，`latest_checkpointed_iteration=572000` ✅ next 574000，ckpt 目录 iter_0568000/0570000/0572000 齐全）· inbox RUN_ID 366 未变（mtime Dec12 08:55，posttrain 令非 data）· disk train 90% / user 81% / inference 40% · git HEAD==origin/main（0019d5477f）· 他线脏文件不碰。设 WAITING:0。
 
 > ✅ **第1856轮 · 12-22 23:14 · 例行巡检（无新令）**：ckpt 分析 A/B/C 报告闭环（`reports/report_ckpt_analysis_abc_zh.html` 23,879B 完好）· data 0 后台 I/O（无 tokenize/pre_blend/gen_blend/ckpt_exp 进程）· relay v2 **693857** ppid=1 健康（单实例）/ data loop **3569874** ppid=1 健康 · pretrain 活（`latest_checkpointed_iteration=572000` ✅ next 574000，ckpt 目录 iter_0568000/0570000/0572000 齐全）· inbox RUN_ID 366 未变（mtime Dec12 08:55，posttrain 令非 data）· disk train 90% / user 81% / inference 40% · git HEAD==origin/main（b792be9440）· 他线脏文件不碰。设 WAITING:0。
