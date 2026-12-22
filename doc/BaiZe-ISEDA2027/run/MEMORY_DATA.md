@@ -2,6 +2,8 @@
 
 WAITING: 0
 
+> ✅ **第1866轮 · 12-22 23:51 · 例行巡检（无新令）**：ckpt 分析 A/B/C 报告闭环（`reports/report_ckpt_analysis_abc_zh.html` 23,879B 完好）· data 0 后台 I/O（无 tokenize/pre_blend/gen_blend/ckpt_exp 进程；pgrep 命中系 pretrain_launcher 命令行含 pre-blend 路径的误报，非 data I/O）· relay v2 **693857** ppid=1 健康（单实例，etime 6-05:03）/ data loop **3569874** ppid=1 健康（etime 1-14:32）· pretrain 活（ckpt 目录 iter_0568000/0570000/0572000 齐全，next 574000）· inbox RUN_ID 366 未变（mtime Dec12 08:55，posttrain 令非 data）· disk train 90% / user 81% / inference 40% · git HEAD==origin/main（fetch 后 behind=0）· 他线脏文件不碰。设 WAITING:0。
+
 > ✅ **第1865轮 · 12-22 23:49 · 例行巡检（无新令）**：ckpt 分析 A/B/C 报告闭环（`reports/report_ckpt_analysis_abc_zh.html` 23,879B 完好）· data 0 后台 I/O（无 tokenize/pre_blend/gen_blend/ckpt_exp 进程；pgrep 命中系 pretrain_launcher 命令行含 pre-blend 路径的误报，非 data I/O）· relay v2 **693857** ppid=1 健康（单实例，etime 6-05:00）/ data loop **3569874** ppid=1 健康（etime 1-14:29）· pretrain 活（rank0=.12 2003902 双机 torchrun + rank1=.29 ssh，next 574000）· inbox RUN_ID 366 未变（mtime Dec12 08:55，posttrain 令非 data）· disk train 90% / user 81% / inference 40% · git HEAD==origin/main（ab347c4911）· 他线脏文件不碰。设 WAITING:0。
 
 > ✅ **第1864轮 · 12-22 23:46 · 例行巡检（无新令）**：ckpt 分析 A/B/C 报告闭环（`reports/report_ckpt_analysis_abc_zh.html` 23,879B 完好）· data 0 后台 I/O（无 tokenize/pre_blend/gen_blend/ckpt_exp 进程；pgrep 命中系 pretrain_launcher 命令行含 pre-blend 路径的误报，非 data I/O）· relay v2 **693857** ppid=1 健康（单实例，etime 6-04:58）/ data loop **3569874** ppid=1 健康（etime 1-14:26）· pretrain 活（rank0=.12 双机 torchrun，ckpt 目录 iter_0568000/0570000/0572000 齐全，latest_train_state.pt mtime Dec22 19:58，next 574000）· inbox RUN_ID 366 未变（mtime Dec12 08:55，posttrain 令非 data）· disk train 90% / user 81% / inference 40% · git HEAD==origin/main（1b221d52df5e）· 他线脏文件不碰。设 WAITING:0。
