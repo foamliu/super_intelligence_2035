@@ -3,7 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [02:57] **wake2602 · 心跳**：① ck22 step 7070/12244(57.8% ETA~20:30 12-23) loss=0.16-0.37 12.3s/step。② ck23/hlr4 step 2240/6122(36.6% ETA~15:40 12-23) loss=0.40-0.49 11.8s/step。③ ck24/balanced step 4540/9247(49.1% ETA~09:20 12-23) loss=0.45-0.62 4.9s/step。④ magicoder 6/6闭 26.33%确认(mbpp rerun PID 420205 已完=7%不变; BBH rerun PID 504971 在跑但已有结果67%不变)。⑤ hlr3 6/6闭 28.33%确认(mbpp rerun=18%不变)。⑥ 蒸馏 wrapper PID 354378 等 ck24 完。⑦ 3个 wait_l2 wrapper 全活(68237/68284/68329)。⑧ relay PID 3990509 健康。⑨ ops inbox RUN_ID 366 无新令。⑩ git behind 2(vision+data心跳), 本线 clean。**下一步**：等 ck24完(~09:20)→蒸馏pipeline自动启动；等 ck22/ck23完后L2。
+> [03:01] **wake2603 · 心跳**：① ck22 step 7090/12244(57.9% ETA~20:36 12-23) loss=0.13-0.19 12.3s/step。② ck23/hlr4 step 2270/6122(37.1% ETA~15:37 12-23) loss=0.23-0.64 11.8s/step。③ ck24/balanced step 4610/9247(49.8% ETA~09:18 12-23) loss=0.21-0.52 4.9s/step。④ 蒸馏 wrapper PID 354378 等 ck24 完。⑤ 3个 wait_l2 wrapper 全活(68237/68284/68329)。⑥ relay PID 3990509 健康。⑦ ops inbox RUN_ID 366 无新令。⑧ git 0/0 clean。**下一步**：等 ck24完(~09:18)→蒸馏pipeline自动启动；等 ck22/ck23完后L2。
+>
+> 📦 **wake2602（2026-12-23 02:57 · 心跳 · 已归档）**：ck22 57.8%/ck23 36.6%/ck24 49.1%; magicoder 6/6闭(26.33%); hlr3 6/6闭(28.33%); relay 健康; git behind 2→clean。
 >
 > 📦 **wake2601（2026-12-23 02:55 · 心跳 · 已归档）**：ck22 57.5%/ck23 36.1%/ck24 48.3%; magicoder 6/6闭(26.33%); hlr3 6/6闭(28.33%); relay 健康; git clean。
 >
