@@ -2,6 +2,8 @@
 
 WAITING: 0
 
+> ✅ **第1765轮 · 12-22 16:2x · 例行巡检（无新令）**：状态与 1764 一致——ckpt 分析 A/B/C 报告已闭环（`reports/report_ckpt_analysis_abc_zh.html` 23,879B · 3 内联 SVG · 0 script/CDN）· data 0 后台 I/O（S3 分词暂停，本轮 ps 实测仅 pretrain 自家 lm_eval 进程 gguf/hf_570000 在跑，非 data 无 tokenize/pre_blend/hf_download）· 1-bit UD-IQ1_S 217G 完好（`unsloth_DeepSeek-V4.1-Flash-1214-GGUF` 0 `.incomplete`）· relay v2 **693857** ppid=1 / data loop **3569874** ppid=1 健康 · inbox 仅 RUN_ID 366（posttrain .17 沙盒探测，非 data 令）· pretrain 活（train.sh s1 双机 · **ckpt iter_0570000 ✅ next 572000** · hf_iter_570000 在盘，lm_eval 在跑）· disk 40/81/90 · git HEAD=origin/main 同步无脏（共享 index 有他线在途改动 🚫 不碰）。设 WAITING:0。
+
 > ✅ **第1764轮 · 12-22 16:1x · 例行巡检（无新令）**：状态与 1763 一致——ckpt 分析 A/B/C 报告已交付闭环（`reports/report_ckpt_analysis_abc_zh.html` 23,879B · 3 内联 SVG · 0 script/CDN · 数字全追 ckpt_exp* JSON，实核在盘）· data 0 后台 I/O（S3 分词暂停，无 pre_blend/tokenize/hf_download）· 1-bit UD-IQ1_S 217G 完好（`unsloth_DeepSeek-V4.1-Flash-1214-GGUF` 0 `.incomplete`）· relay v2 **693857** ppid=1（etime 5-21:25:00）/ data loop **3569874** ppid=1（etime 1-06:53:59）健康 · inbox 仅 RUN_ID 366（posttrain .17 沙盒探测，非 data 令）· pretrain 活（train.sh s1 双机 rank0=.12/rank1=.29 · **ckpt iter_0570000 ✅ next 572000** · hf_iter_570000 在盘，lm_eval_results 在跑）· disk 40/81/90 · git 本线无脏（共享 index 有 posttrain/vision/harness 在途改动，🚫 不碰）。设 WAITING:0。
 
 > 📦 第1758轮交付原文已归档：交付 ckpt 分析 A/B/C 中文 HTML 报告（用户令 12-22 wake1758，commit `a596b5c70f`）——`reports/report_ckpt_analysis_abc_zh.html` 23,879B · 3 内联 SVG · 0 script/CDN/外链 · 数字全追 `ckpt_expA_structure.json`+`ckpt_expBC_summary.json` 字段 · 含 mamba2 α 局限声明 · 纯 CPU 只读 JSON。
