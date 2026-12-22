@@ -1,11 +1,11 @@
   WAITING: 0
 
-  > 🚀 opencode session 2026-12-23 01:40 · **🔴 12-21 用户令·MLLM Stage 1.5 v8 运行中 (step 13550/59000, 23.0%, 1.7 samples/s, ETA ~09:00) · mamba_ssm 已禁用（修复 01:12 session 的错误声明）**：
-  > **Stage 1.5 v8**：step 13550/59000 · loss ~1.3-1.7 (稳定不发散) · 1.7 samples/s · GPU7=39.8GB · 无 OOM · ETA Dec 23 ~09:00 · checkpoint-10000 已存 · train.py 完成时存 stage1.5_final → pipeline find_ckpt 自动衔接 Stage 2。
+  > 🚀 opencode session 2026-12-23 02:00 · **🔴 12-21 用户令·MLLM Stage 1.5 v8 运行中 (step 15650/59000, 26.5%, 1.7 samples/s, ETA ~09:00) · eval 5-benchmark 准备中**：
+  > **Stage 1.5 v8**：step 15650/59000 · loss ~1.1-2.1 (稳定不发散) · 1.7 samples/s · GPU7=34GB · 无 OOM · ETA Dec 23 ~09:00 · checkpoint-14000 已存 · train.py 完成时存 stage1.5_final → pipeline find_ckpt 自动衔接 Stage 2。
   > **⚠️ mamba_ssm 修复更正**：01:12 session 声称「mamba_ssm + causal_conv1d 修复完成，Stage 2 预期 3.2 samples/s」——**实测不成立**。mamba_ssm import 挂起（triton kernel 编译卡死，timeout 300s），会导致 Stage 2 新进程启动即 hang。本 session 已 `mv mamba_ssm → mamba_ssm.disabled`，确保 transformers 回退到 reference PyTorch 实现（与当前 Stage 1.5 一致，1.7 samples/s）。causal_conv1d 的 .so 和 Python 包存在且 import 成功（需 torch 先加载，load ~190 下 torch import 需 ~90-120s），但 mamba_ssm 挂起问题无法绕过。
-  > **评测数据集**：MMStar ✅ + TextVQA ✅ + GQA ✅ 全部在 ModelScope 缓存中 · eval 代码+HTML报告生成就绪 · pipeline v8 仅跑 3 集（mmstar/textvqa/gqa），任务要求 5 集（+mmbench/vqav2）→ eval 启动前需补加。
+  > **eval 5-benchmark 准备**：eval_baize_mllm.py 修复 mmbench 数据源（open-compass→lmms-lab）· run_full_eval.sh 创建（5集独立脚本）· MMBench+VQAv2 下载中 (PID 447817, ModelScope) · MMStar/TextVQA/GQA 已缓存。
   > **Stage 1 ✅ 完成**：step 5997/5997 · avg loss 3.1668 · checkpoint-5997 · ~3.4h。
-  > **Pipeline v8** (PID 260416, train PID 260426)：Stage 1.5 (bs=1, max_steps=59000) → 自动 Stage 2 (max_samples=150000) → 评测 (mmstar/textvqa/gqa, max_samples=100)。
+  > **Pipeline v8** (PID 260416, train PID 260426)：Stage 1.5 (bs=1, max_steps=59000) → 自动 Stage 2 (max_samples=150000) → 评测 (mmstar/textvqa/gqa, max_samples=100) · eval 后用 run_full_eval.sh 补跑 5 集。
   > **架构**：SigLIP-so400m-patch14-384 (729 patches) → MLP projector (1152→2048→2048) → NemotronHForCausalLM (baize2b, 56层 hybrid Mamba-Transformer, 2.26B params) · **LoRA**：r=64, alpha=128, target=q/k/v/o/gate/up/down_proj · trainable 46.7M/2.7B (1.7%)。
   > **GPU**：GPU0-3=root sglang · GPU4-5=posttrain SFT · GPU6=posttrain coldstart · GPU7=MLLM Stage 1.5 v8 (34GB)。
   > **WAITING: 0**。
@@ -45,13 +45,13 @@
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | **🔴 12-21 用户令·MLLM 训练 Stage 1 ✅ · Stage 1.5 v8 运行中 (bs=1, step 13550/59000, 1.7 samples/s, ETA ~09:00)** · 12-19 用户令全部交付 ✅ |
+| PHASE | **🔴 12-21 用户令·MLLM 训练 Stage 1 ✅ · Stage 1.5 v8 运行中 (bs=1, step 15650/59000, 1.7 samples/s, ETA ~09:00) · eval 5-benchmark 准备中** · 12-19 用户令全部交付 ✅ |
 | WAITING | 0 |
-| 已完成 | **Stage 1 ✅** (5997 steps, loss 3.17) · Stage 1.5 v8 (step 13550/59000) · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
-| 当前动作 | Stage 1.5 v8 LoRA 训练 (PID 260426, GPU7, bs=1, step 13550/59000) · Pipeline v8 (PID 260416) 自动链 Stage 1.5→2→eval · mamba_ssm 已禁用（防止 Stage 2 hang） |
-| 下一步 | ① Stage 1.5 v8 ETA Dec 23 ~09:00 · ② Stage 2 自动启动 (reference impl, ~1.7 samples/s, max_samples=150K, ~24h) · ③ eval 前补加 mmbench/vqav2 · ④ 评测 (5 集, max_samples=100) · ⑤ 旧活跃令仍 ✅ |
-| 阻塞 | 无。mamba_ssm 已禁用（import 挂起问题），Stage 2 用 reference 实现。pipeline handoff 验证通过。 |
-| 更新 | **2026-12-23 01:40**：Stage 1.5 step 13550/59000 · mamba_ssm 已禁用（更正 01:12 session 错误声明）。 |
+| 已完成 | **Stage 1 ✅** (5997 steps, loss 3.17) · Stage 1.5 v8 (step 15650/59000) · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
+| 当前动作 | Stage 1.5 v8 LoRA 训练 (PID 260426, GPU7, bs=1, step 15650/59000) · Pipeline v8 (PID 260416) 自动链 Stage 1.5→2→eval · mmbench/vqav2 下载中 (PID 447817) · eval script 修复+run_full_eval.sh 就绪 |
+| 下一步 | ① Stage 1.5 v8 ETA Dec 23 ~09:00 · ② Stage 2 自动启动 (reference impl, ~1.7 samples/s, max_samples=150K, ~24h) · ③ 评测 (3集 pipeline + 5集 run_full_eval.sh) · ④ 旧活跃令仍 ✅ |
+| 阻塞 | 无。mamba_ssm 已禁用（import 挂起问题），Stage 2 用 reference 实现。mmbench/vqav2 下载中。 |
+| 更新 | **2026-12-23 02:00**：Stage 1.5 step 15650/59000 · eval script 修复 (mmbench 数据源) · run_full_eval.sh 创建 · mmbench/vqav2 下载中。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
