@@ -102,8 +102,8 @@ ETA: (实测 2026-12-18 10:27 刷新(T59) · 主窗口 T2=09:52→now + 短窗 T
   执行动作：报告中把 wall>=1790 的题单列一列（标 timeout-budget），从能力结论中剥离（铁律2 infra≠能力）。下一轮是否改 2400s 由用户令决定。 -->
 ```
                         PHASE:        Phase 10 · 五组并发评测 ✅ 5/5 全收口出报告(deepseek 1213 61.4/63.6/62.8/62.4/60.4/80.4% · kimi/glm/flash/qwen 全完成 · TB 6×89 enableBash 重跑) + 🔴 qiming 语言消融(flash zh vs en) ✅ 已交付(救回率70% p≈0 语言重要) + 🔴 RSI 硬阻塞 BLOCKED(H200≥130GiB)
-                         当前动作:    12-22 12:2x 例行巡检(无新令)：🔴 qiming 语言消融全闭环——r4 resume 5 infra 全救回(django-17084/matplotlib-25311/25775/23476/scikit-learn-25232 真 patch) → scan 终扫 0 例 0-token → eval(11:42 起 workers=4，58 题 ~37min 收口 resolved=43/unresolved=14/empty=2/err=1/ambig=2/infra=0) → 提取 en eval JSON → gen_report 出报告(8683B)。✅ 结果：救回率 70.0%(35/50) McNemar p≈0 ⇒ 语言是重要变量；负对照 8/10 仍 pass(英文不退化)。en 2 empty(django-11734 tok1.96M/django-15695 tok3.43M) 能力失败非 infra、1 err(scikit-learn-14710 timeout) 主样本。relay 健康唯一、0 runaway、inbox 无新令。ERROR=0。
-                         下一步:   ① 推心跳(只 add 本线：MEMORY+daily+报告 HTML)。② 无新令则进入空闲巡检。③ RSI 等 H200 裁定。④ 可选：若用户令要求把语言消融扩到 glm/kimi 再动（当前仅 flash 已够判据）。
+                         当前动作:    12-22 12:27 例行巡检(无新令)：qiming 语言消融(zh vs en)已全闭环交付(commit 197706f44e)，报告 reports/report_qiming_lang_ablation_zh.html 落地(9067B)。relay 4104252 健康唯一(ppid=1)、0 本线 runaway(仅 gw_proxy 常驻低 RSS)、inbox 无新令(RUN_ID 366 属 posttrain .17 只读探测，与本线无关)。git 已 pull 同步。ERROR=0。
+                         下一步:   空闲巡检。RSI-Infra-Bench 等 H200 级(≥130GiB) GPU 裁定；语言消融已够判据(flash 单独成结论)，除非用户令扩 glm/kimi 再动。
           阻塞:        ① RSI-Infra-Bench 硬阻塞=无 H200 级(≥130GiB) GPU（本机/.12/.29 均 H100 80GB），需用户/运维给硬件或换评测集。② flash key 白天同事抢 429（消融实验已收口，不再阻塞）。③ qwen arm0 残余 1 quota 题(psf__requests-6028) 已单列不入分母。④ qwen arm2 policy preflight FAIL(7 例无 policy，报告 selfcheck 标未过)。
     ERROR_COUNT:  0
 ```
