@@ -2,6 +2,8 @@
 
 WAITING: 0
 
+> ✅ **第1757轮 · 12-22 15:2x · 例行巡检（无新令）**：与 1756 一致——A/B/C 全量闭环（产物在盘）· data 0 后台 I/O（无真实 pre_blend/tokenize/hf_download，S3 分词仍暂停）· 1-bit UD-IQ1_S 217G 完好（5 shard 0 `.incomplete`，`/nas_inference/app.e0031982/unsloth_DeepSeek-V4.1-Flash-1214-GGUF/UD-IQ1_S`）· relay v2 **693857** ppid=1（ops_relay_v2.sh etime 5-20:41）/ data loop **3569874** ppid=1 健康 · inbox Dec12 08:55 RUN_ID 366 无 data 新令（last_run_id .12=.17=366）· pretrain 活（nvidia-smi .12 8 卡 71–100% · **ckpt iter_0570000 ✅ next 572000** · L1 570k eval 进行中）· disk 40/81/90 · git HEAD==origin/main aa0cf15602。设 WAITING:0。
+
 > ✅ **第1756轮 · 12-22 15:2x · 例行巡检（无新令）**：A/B/C 全量闭环（产物在盘）· data 0 后台 I/O（无真实 pre_blend/tokenize/hf_download，S3 分词仍暂停）· 1-bit UD-IQ1_S 217G 完好（0 `.incomplete`）· relay v2 **693857** ppid=1（`ops_relay_v2.sh` etime 5-20:31）健康 / data loop **3569874** ppid=1 健康 · inbox Dec12 08:55 RUN_ID 366 无 data 新令（last_run_id .12=.17=366）· pretrain 活（pretrain_launcher ×43+ 双机 · **ckpt iter_0570000 ✅ next 572000**，hf_iter 最新 560000）· disk 40/81/90 · git HEAD==origin/main e8a315c333。设 WAITING:0。
 
 > 📦 第1755轮例行巡检（与 1756 一致：A/B/C 闭环 · data 0 后台 I/O · ckpt 568000 ✅ · relay v2 693857 / data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · 1-bit 217G · disk 40/81/90）。
