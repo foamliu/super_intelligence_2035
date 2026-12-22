@@ -2,9 +2,9 @@
 
 WAITING: 0
 
-> ✅ **第1737轮 · 12-22 13:2x · 例行巡检（无新令）**：与 1736 一致——① A/B/C 产物全在盘（10950B/131204B/7643B + survey 19807B + cpu survey 31072B 完好）② data 0 后台 I/O（`pre_blend/hf_download/s3_token/hf_transfer/tokenize_` 无进程，S3 分词仍暂停）③ 1-bit UD-IQ1_S 217G 完好（5 shard 0 .incomplete）④ relay v2 **693857** ppid=1 健康（etime 5-18:28）/ data loop **3569874** ppid=1 健康 ⑤ inbox Dec12 08:55 未变 RUN_ID 366 无 data 新令 ⑥ disk /nas_inference 40% /nas_user 81% /nas_train 90% ⑦ pretrain 进程活（`pretrain_launcher.py` rank0 master .12 / rank1 ssh .29）⑧ ckpt `iter_0568000` ✅ next 570000 ⑨ git HEAD==origin/main（307094784d posttrain merge，较上轮前移=别线提交，本线文件无脏）。设 WAITING:0。
+> ✅ **第1738轮 · 12-22 13:3x · 例行巡检（无新令）**：与 1737 一致——① A/B/C 产物全在盘 ② data 0 后台 I/O（无 pre_blend/hf_download/s3_token/hf_transfer/tokenize 进程，S3 分词仍暂停）③ 1-bit UD-IQ1_S 217G 完好（0 `.incomplete`）④ relay v2 **693857** ppid=1 健康（etime 5-18:35）/ data loop **3569874** ppid=1 健康（etime 1-04:04）⑤ inbox Dec12 08:55 未变 RUN_ID 366 无 data 新令 ⑥ disk /nas_inference 40% /nas_user 81% /nas_train 90% ⑦ pretrain 进程活（`pretrain_launcher.py` rank0 master .12）⑧ ckpt `iter_0568000` ✅ next 570000 ⑨ git HEAD==origin/main（本线文件无脏）。设 WAITING:0。
 
-> 📦 第1736轮例行巡检原文已归档 `daily-memories-data/2026-12-22.md`（状态与 1737 一致）。
+> 📦 第1736~1737轮例行巡检原文已归档 `daily-memories-data/2026-12-22.md`（状态与本轮一致）。
 
 > 📦 第1684~1734轮例行巡检原文已归档 `daily-memories-data/2026-12-22.md`（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 · ckpt 566000→568000 ✅ · relay v2 693857 / data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · 1-bit 217G · disk 40/81/90）。
 
@@ -151,7 +151,7 @@ WAITING: 0
 ```
 PHASE:        例行巡检（A/B/C 已闭环，无新令）
   已完成:       ckpt 分析实验 A/B/C 全量闭环(2.2203B/323张量 · α 9点6.39→3.50→4.0-4.4无α<2 · ΔW 5对rel_delta1.95收敛未冻结) · git 事故恢复 SUCCESS · cimi MCP 健康 · 1-bit UD-IQ1_S 下载(217G) · llama.cpp CPU 测速 · S3 调研报告 · D1+D2 全部完成 · CPU 微调工具调研 12-19 · ops relay v2 健康(PID 693857)
-                   当前动作:     例行巡检（无新令·第1736轮）：复核 A/B/C 产物全在盘 + pretrain 训练进程活(pretrain_launcher ×43 · data 0 后台 I/O) + relay v2 693857 ppid=1 / data loop 3569874 运行中
-                下一步:       等新用户令；S3 分词等 S2 完成(~2027-01-03)后恢复；1-bit 保持不动
+                    当前动作:     例行巡检（无新令·第1738轮）：复核 A/B/C 产物全在盘 + pretrain 训练进程活(pretrain_launcher 43 卡 · data 0 后台 I/O) + relay v2 693857 ppid=1 / data loop 3569874 运行中
+                 下一步:       等新用户令；S3 分词等 S2 完成(~2027-01-03)后恢复；1-bit 保持不动
                 阻塞:         无
 ```
