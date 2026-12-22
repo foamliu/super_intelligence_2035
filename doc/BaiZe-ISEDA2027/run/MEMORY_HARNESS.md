@@ -111,8 +111,8 @@ ETA: (实测 2026-12-18 10:27 刷新(T59) · 主窗口 T2=09:52→now + 短窗 T
   执行动作：报告中把 wall>=1790 的题单列一列（标 timeout-budget），从能力结论中剥离（铁律2 infra≠能力）。下一轮是否改 2400s 由用户令决定。 -->
 ```
                         PHASE:        Phase 10 · 五组并发评测 ✅ 5/5 全收口出报告(deepseek 1213 61.4/63.6/62.8/62.4/60.4/80.4% · kimi/glm/flash/qwen 全完成 · TB 6×89 enableBash 重跑) + 🔴 qiming 语言消融(flash zh vs en) ✅ 已交付(救回率70% p≈0 语言重要) + 🔴🔴 新增 arm6=qiming 英文 500×5 组(7×500) 已启动五组全量 --lang en 跑中 + 🔴 RSI 硬阻塞 BLOCKED(H200≥130GiB)
-                            当前动作:    12-22 15:39 arm6 五组首检：五组全量 --lang en 稳定起跑(15:19 启动)，gw_proxy 9160-9164 全 UP，各带 bun 子进程解题；进度 deepseek 2/glm 2/flash 1/qwen 0/kimi 0（串行正常）。relay 4104252 健康(ppid=1)。0 本线 runaway。内存 189G 可用/load 28。ERROR=0。
-                            下一步:   例行巡检 arm6 五组推进(白天 429 配额需盯；infra 空 patch 进 resume)。收口后 eval + 报告(7×500 矩阵 + arm6 vs arm5 逐组配对救回率 + McNemar)。RSI 仍等 H200。
+                             当前动作:    12-22 15:45 arm6 五组例行巡检：五组全量 --lang en 稳定推进，gw_proxy 9160-9164 全 UP，各带 bun 子进程解题；进度 deepseek 3/glm 3/qwen 0(首题 astropy separability 进行中)/kimi 1/flash 1（串行正常，qwen/kimi 首题贴 1800s）。relay 4104252 健康(ppid=1)。0 本线 runaway。内存 189G 可用/load 28。ERROR=0。
+                             下一步:   例行巡检 arm6 五组推进(白天 429 配额需盯；infra 空 patch 进 resume)。收口后 eval + 报告(7×500 矩阵 + arm6 vs arm5 逐组配对救回率 + McNemar)。RSI 仍等 H200。
             阻塞:        ① RSI-Infra-Bench 硬阻塞=无 H200 级(≥130GiB) GPU（本机/.12/.29 均 H100 80GB），需用户/运维给硬件或换评测集。② arm6 五组白天 429 配额风险(尤其 deepseek-pro/flash 历史 429 重，需盯)。③ qwen arm2 policy preflight FAIL(7 例无 policy，报告 selfcheck 标未过)。④ qwen arm0 残余 1 quota 题已单列不入分母。
     ERROR_COUNT:  0
 ```
