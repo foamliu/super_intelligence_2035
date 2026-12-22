@@ -42,6 +42,7 @@
 
 > <!-- 📦 12-22 15:12~16:37 例行巡检心跳原文 ×11 条（arm6 五组稳定串行推进 + git 自纠 ×2 教训，无新令）→ daily-memories-harness/2026-12-22.md。关键保留：🚫 唤醒同步只用 git fetch + 本线文件 checkout，绝不用 --autostash（两犯均卷入别线 posttrain 在途改动） -->
 > - 🔴 **12-22 17:07 · arm6 五组例行巡检（无新令）**：五父进程全活 ppid=1（deepseek 3316226/qwen 3315942/kimi 3328529/glm 3316315/flash 3316522）、均 `--lang en`、gw_proxy 9160-9164 全 LISTEN。进度（predict json/500，串行）：deepseek 9/glm 8/qwen 5/kimi 4/flash 5（较 16:58 glm 7→8、qwen 4→5、kimi 3→4，五组均推进，最新 json mtime 16:43~17:03）。relay 4104252 健康唯一(ppid=1)。0 本线 runaway（高 RSS ~54G 全别线 pretrain_launcher 🚫不碰）。内存 183G 可用/load 35（pretrain 16 卡拉高非本线）。inbox RUN 366 只读 posttrain(.17) 非本线。ERROR=0。WAITING=1(真外部阻塞：arm6 五组串行 ~4-5 天，白天 429 配额需盯)。
+> - 🔴 **12-22 17:16 · arm6 五组例行巡检（无新令）**：五父进程全活 ppid=1、均 `--lang en`、gw_proxy 9160-9164 全 LISTEN。进度（predict json/500，串行）：deepseek 11/glm 11/qwen 5/kimi 4/flash 6（较 17:12 deepseek 9→11、glm 10→11、flash 5→6，最新 json mtime 17:14~17:16；qwen/kimi astropy 长题在跑未超时）。relay 4104252 健康唯一(ppid=1)。0 本线 runaway。内存 182G 可用/load 33(pretrain 16 卡拉高非本线)。inbox RUN 366 只读 posttrain(.17) 非本线。ERROR=0。WAITING=1(真外部阻塞：arm6 五组串行 ~4-5 天，白天 429 配额需盯)。
 > - 🔴 **12-22 17:12 · arm6 五组例行巡检（无新令）**：五父进程全活 ppid=1、均 `--lang en`、gw_proxy 9160-9164 全 LISTEN。进度（predict json/500，串行）：deepseek 9/glm 10/qwen 5/kimi 4/flash 5（较 17:07 glm 8→10，最新 json mtime 16:43~17:12；kimi astropy-13453 长题 17:03 在跑未超时）。relay 4104252 健康唯一(ppid=1)。0 本线 runaway（父进程 ~50-55MB RSS，轻量）。内存 184G 可用/load 33(pretrain 16 卡拉高非本线)。inbox RUN 366 只读 posttrain(.17) 非本线。ERROR=0。WAITING=1(真外部阻塞：arm6 五组串行 ~4-5 天，白天 429 配额需盯)。
 > <!-- 📦 12-22 16:41~17:03 arm6 五组例行巡检心跳原文 ×4 条（无新令，五组串行推进 deepseek 6→9/glm 6→8/qwen 3→5/kimi 3/flash 4→5，kimi astropy 长题 ~31min 未超时）→ daily-memories-harness/2026-12-22.md -->
 WAITING: 1
@@ -74,7 +75,7 @@ ETA: (实测 2026-12-18 10:27 刷新(T59) · 主窗口 T2=09:52→now + 短窗 T
   执行动作：报告中把 wall>=1790 的题单列一列（标 timeout-budget），从能力结论中剥离（铁律2 infra≠能力）。下一轮是否改 2400s 由用户令决定。 -->
 ```
                         PHASE:        Phase 10 · 五组并发评测 ✅ 5/5 全收口出报告(deepseek 1213 61.4/63.6/62.8/62.4/60.4/80.4% · kimi/glm/flash/qwen 全完成 · TB 6×89 enableBash 重跑) + 🔴 qiming 语言消融(flash zh vs en) ✅ 已交付(救回率70% p≈0 语言重要) + 🔴🔴 新增 arm6=qiming 英文 500×5 组(7×500) 已启动五组全量 --lang en 跑中 + 🔴 RSI 硬阻塞 BLOCKED(H200≥130GiB)
-                             当前动作:    12-22 17:12 arm6 五组例行巡检：五组全量 --lang en 稳定推进，gw_proxy 9160-9164 全 LISTEN；进度（predict json/500）deepseek 9/glm 10/qwen 5/kimi 4/flash 5（较 17:07 glm 8→10，五组均推进）。relay 4104252 健康(ppid=1)。0 本线 runaway。内存 184G 可用/load 33(pretrain 拉高非本线)。ERROR=0。
+                             当前动作:    12-22 17:16 arm6 五组例行巡检：五组全量 --lang en 稳定推进，gw_proxy 9160-9164 全 LISTEN；进度（predict json/500）deepseek 11/glm 11/qwen 5/kimi 4/flash 6（较 17:12 deepseek 9→11、glm 10→11、flash 5→6）。relay 4104252 健康(ppid=1)。0 本线 runaway。内存 182G 可用/load 33(pretrain 拉高非本线)。ERROR=0。
                              下一步:   例行巡检 arm6 五组推进(白天 429 配额需盯；infra 空 patch 进 resume)。收口后 eval + 报告(7×500 矩阵 + arm6 vs arm5 逐组配对救回率 + McNemar)。RSI 仍等 H200。
             阻塞:        ① RSI-Infra-Bench 硬阻塞=无 H200 级(≥130GiB) GPU（本机/.12/.29 均 H100 80GB），需用户/运维给硬件或换评测集。② arm6 五组白天 429 配额风险(尤其 deepseek-pro/flash 历史 429 重，需盯)。③ qwen arm2 policy preflight FAIL(7 例无 policy，报告 selfcheck 标未过)。④ qwen arm0 残余 1 quota 题已单列不入分母。
     ERROR_COUNT:  0
