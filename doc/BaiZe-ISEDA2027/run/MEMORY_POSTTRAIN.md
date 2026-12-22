@@ -3,9 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [04:35] **wake2618 · 心跳**：① ck22/2ep step 7540/12244(61.6% ETA~20:30 12-23) loss=0.08-0.23 12.3s/step。② ck23/hlr4 step 2730/6122(44.6% ETA~15:45 12-23) loss=0.23-0.57 11.8s/step。③ ck24/balanced step 5740/9247(62.1% ETA~09:15 12-23) loss=0.18-0.68 4.9s/step。④ 蒸馏 wrapper PID 354378 等 ck24完→自动 distill+SFT+L2（脚本/依赖已验存在）。⑤ 3个 wait_l2 wrapper 全活(68237/68284/68329)。⑥ relay PID 3990509 健康。⑦ ops inbox RUN_ID 366 无新令。⑧ vision.17 活着(GPU7 32855MiB)。⑨ git behind 0 本线 clean。**下一步**：等 ck24完(~09:15)→蒸馏pipeline自动启动；等 ck22/ck23完后L2。
+> [04:42] **wake2619 · 心跳**：① ck22/2ep step 7570/12244(61.8% ETA~20:35 12-23) loss=0.18-0.48 12.3s/step。② ck23/hlr4 step 2770/6122(45.2% ETA~15:35 12-23) loss=0.18-0.35 11.8s/step。③ ck24/balanced step 5830/9247(63.1% ETA~09:18 12-23) loss=0.37-1.19 4.9s/step。④ 蒸馏 wrapper PID 354378 等 ck24完→自动 distill+SFT+L2。⑤ 3个 wait_l2 wrapper 全活(68237/68284/68329)。⑥ relay PID 3990509 健康。⑦ ops inbox RUN_ID 366 无新令。⑧ vision.17 活着(baize2b_mllm train PID 260426/265086 GPU7)。⑨ git behind 0 本线 clean。**下一步**：等 ck24完(~09:18)→蒸馏pipeline自动启动；等 ck22/ck23完后L2。
 >
-> 📦 **wake2617（2026-12-23 04:28 · 心跳 · 已归档）**：ck22 61.4%/ck23 44.3%/ck24 61.5%; relay 健康; vision 活着; git 0/0 clean。
+> 📦 **wake2618（2026-12-23 04:35 · 心跳 · 已归档）**：ck22 61.6%/ck23 44.6%/ck24 62.1%; relay 健康; vision 活着; git 0/0 clean。
 >
 > 📦 **wake2615（2026-12-23 04:20 · 心跳 · 已归档）**：ck22 61.0%/ck23 43.4%/ck24 60.1%; relay 健康; vision 活着; git 0/0 clean。
 >
