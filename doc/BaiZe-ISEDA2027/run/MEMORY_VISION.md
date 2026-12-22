@@ -1,13 +1,13 @@
   WAITING: 0
 
-  > 🚀 opencode session 2026-12-23 04:0x · **🔴 12-21 用户令·MLLM Stage 1.5 v8 运行中 (step 27550/59000, 46.7%, 1.7 samples/s, ETA ~09:00) · eval 脚本已修复 MC/VQA 解析**：
+  > 🚀 opencode session 2026-12-23 04:0x · **🔴 12-21 用户令·MLLM Stage 1.5 v8 运行中 (step 27550/59000, 46.7%, 1.7 samples/s, ETA ~09:00) · 🔴 Stage 2 data.py 关键 bug 修复 + eval MC/VQA 解析修复**：
   > **Stage 1.5 v8**：step 27550/59000 · loss avg ~1.59 (flat, 稳定不发散) · 1.7 samples/s · GPU7=38GB @100% · 无 OOM · ETA Dec 23 ~09:00 · checkpoint-26000 已存 · train.py 完成时存 stage1.5_final → pipeline find_ckpt 自动衔接 Stage 2。
-  > **eval 脚本修复**（本 session）：① MC 答案提取改为 regex 多 pattern 匹配（不再只取首字符）；② MC 题目格式化（加 choices + "Answer with letter only"）；③ VQA 匹配改为 word-level 而非 substring；④ MC max_new_tokens=128（减少冗余输出）。
+  > **🔴 关键 bug 修复 — Stage 2 data.py 分组逻辑**：Stage 2 tar 命名 = `{key}.{id}.jpg`（如 `image_0.0_000000406340.jpg`），旧代码仅处理 Stage 1.5 的 `{key}.imgN.jpg` 模式 → **Stage 2 所有 sample 的图片与 JSON 分不到同一组 → 0 张图片 → 全部 return None → Stage 2 等于空跑 24h**。修复：两遍扫描（先收 JSON keys，再 prefix-match 图片到对应 key）。验证：Stage 2 pretrain-0.tar 10000 samples → 9499 with images (95%)。Stage 1.5 回归验证 100% 通过。
+  > **eval 脚本修复**（4 处）：① MC 答案提取改为 regex 多 pattern 匹配（不再只取首字符）；② MC 题目格式化（加 choices + "Answer with letter only"）；③ VQA 匹配改为 word-level 而非 substring；④ MC max_new_tokens=128。
   > **⚠️ mamba_ssm**：TRITON_INTERPRET=1 也 hang（120s timeout），已放弃。Stage 2 用 reference PyTorch 实现（1.7 samples/s，与 Stage 1.5 一致）。
-  > **eval 5-benchmark 准备**：全部 5 集 dataset 已缓存 · eval_baize_mllm.py + run_full_eval.sh 就绪。
   > **Stage 1 ✅ 完成**：step 5997/5997 · avg loss 3.1668 · checkpoint-5997 · ~3.4h。
-  > **Pipeline v8** (PID 260416, train PID 260426)：Stage 1.5 (bs=1, max_steps=59000) → 自动 Stage 2 (max_samples=150000) → 评测 (mmstar/textvqa/gqa) · eval 后用 run_full_eval.sh 补跑 5 集。
-  > **架构**：SigLIP-so400m-patch14-384 (729 patches) → MLP projector (1152→2048→2048) → NemotronHForCausalLM (baize2b, 56层 hybrid Mamba-Transformer, 2.26B params) · **LoRA**：r=64, alpha=128, target=q/k/v/o/gate/up/down_proj · trainable 46.7M/2.7B (1.7%)。
+  > **Pipeline v8** (PID 260416, train PID 260426)：Stage 1.5 → 自动 Stage 2 (data.py 已修复，150K samples, ~24h) → 评测 · eval 后用 run_full_eval.sh 补跑 5 集。
+  > **架构**：SigLIP-so400m-patch14-384 (729 patches) → MLP projector (1152→2048→2048) → NemotronHForCausalLM (baize2b, 56层 hybrid Mamba-Transformer, 2.26B params) · **LoRA**：r=64, alpha=128 · trainable 46.7M/2.7B (1.7%)。
   > **GPU**：GPU0-3=root sglang · GPU4-5=posttrain SFT · GPU6=posttrain coldstart · GPU7=MLLM Stage 1.5 v8 (38GB)。
   > **WAITING: 0**。
 
