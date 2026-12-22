@@ -3,9 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [06:21] **wake2639 · 心跳**：① ck22/2ep step 8060/12244(65.8% ETA~20:35 12-23) loss=0.34 12.3s/step。② ck23/hlr4 step 3290/6122(53.7% ETA~15:35 12-23) loss=0.22 11.8s/step。③ ck24/balanced step 7100/9247(76.8% ETA~09:15 12-23) loss=0.71 4.9s/step。④ 蒸馏 wrapper PID 354378 等 ck24完→自动 distill+SFT+L2。⑤ 3个 wait_l2 wrapper 全活(68237/68284/68329)。⑥ relay PID 3990509 健康。⑦ ops inbox RUN_ID 366 无新令。⑧ git 0/0 clean。⑨ vision train PIDs(260426/265086/265099)活着。**下一步**：等 ck24完(~09:15)→蒸馏pipeline自动启动；等 ck22/ck23完后L2。
+> [06:33] **wake2640 · 心跳**：① ck22/2ep step 8120/12244(66.3% ETA~20:35 12-23) loss=0.23 12.3s/step。② ck23/hlr4 step 3350/6122(54.7% ETA~15:35 12-23) loss=0.22 11.8s/step。③ ck24/balanced step 7250/9247(78.4% ETA~09:15 12-23) loss=0.65 4.9s/step。④ 蒸馏 wrapper PID 354378 等 ck24完→自动 distill+SFT+L2。⑤ 3个 wait_l2 wrapper 全活(68237/68284/68329)。⑥ relay PID 3990509 健康。⑦ ops inbox RUN_ID 366 无新令。⑧ git pull --rebase --autostash 冲突(MEMORY_DATA 非本线)已解决/本线 0/0。⑨ vision train PIDs(260426/265086/265099)活着。**下一步**：等 ck24完(~09:15)→蒸馏pipeline自动启动；等 ck22/ck23完后L2。
 >
-> 📦 **wake2638（2026-12-23 06:15 · 心跳 · 已归档）**：ck22 65.6%/ck23 53.2%/ck24 76.0%; relay 健康; vision 活着; git 0/0。
+> 📦 **wake2639（2026-12-23 06:21 · 心跳 · 已归档）**：ck22 65.8%/ck23 53.7%/ck24 76.8%; relay 健康; vision 活着; git 0/0。
 >
 > 📦 **wake2630（2026-12-23 05:33 · 心跳 · 已归档）**：ck22 63.9%/ck23 49.7%/ck24 70.3%; relay 健康; vision 活着; git 0/0。
 >
