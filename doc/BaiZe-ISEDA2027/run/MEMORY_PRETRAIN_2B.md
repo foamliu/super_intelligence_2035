@@ -6,7 +6,7 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（00:55·12-23·例行巡检·无新令）**：训练健康·**0 nan/0 skip**(master log `/tmp/baize_s1_baize2b_master.log` grep nan/skip 全为 config 词·无实际 loss NaN)·Step Time 7.82-8.71s·832-926 TFLOP/s/GPU·持续 stepping·**ckpt 574000 ✅ 已落盘**(iter_0574000 在盘·latest_checkpointed_iteration.txt=574000·master log「successfully saved checkpoint 574000」)·**L1 570k ✅ COMPLETE Avg=58.75%**(L1 autoq next=580k)·**L2 570k gsm8k [51/100] acc 2.0%**(CPU ~590-690s/题·pred 恒退化=560k 同款·非新故障·推进中)·进程全活 ppid=1：relay v2 **693857**(6d6h·state=366)/data loop **3569874** deepseek✅/pretrain loop **2403755**/L1 autoq **1288663**/L2 autoq **2611414**/train.sh **1987411**(15d20h)+torchrun rank0 **2003902**(.12 master 10.239.2.12)+.29 ssh worker **1995247**·inbox 无 .12 新令(83725B Dec12·last_run_id .12=.17=366)·git HEAD=origin/main(0 behind)·next ckpt 576000。
+> 📋 **心跳（00:58·12-23·例行巡检·无新令）**：训练健康·**0 nan/0 skip**(master log `/tmp/baize_s1_baize2b_master.log` 无实际 loss NaN·仅 config 词)·Step Time 7.76-8.22s·905-935 TFLOP/s/GPU·持续 stepping·**ckpt 574000 ✅ 已落盘**(last save 574000·master log「successfully saved checkpoint 574000」)·**L1 570k ✅ COMPLETE Avg=58.75%**(next=580k)·**L2 570k gsm8k [51/100] acc 2.0%**(CPU ~620-690s/题·pred 恒退化=560k 同款·非新故障·推进中)·进程全活 ppid=1：relay v2 **693857**(6d6h·state=366)/data loop **3569874** deepseek✅/pretrain loop **2403755**/L1 autoq **1288663**/L2 autoq **2611414**/train.sh **1987411**(15d20h)+torchrun rank0 **2003902**(.12 master 10.239.2.12)+.29 ssh worker **1995247**·inbox 无 .12 新令(last_run_id .12=.17=366)·git HEAD=origin/main·next ckpt 576000。
 
 > 📦 12-22 23:52 心跳已归档（见 daily-memories/2026-12-22.md 尾部；本轮 00:0x 续上）
 
