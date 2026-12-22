@@ -6,7 +6,7 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（09:13·12-22·例行巡检·无新令）**：训练健康 iter≈**5673xx**/700000（worker 权威 566930@08:32:59 后 stdout 缓冲未刷新·**TB 事件 09:12 仍在写**(events.1796591644 .29 91081312B 增长中)证实推进·**0 skipped/0 nan**(grep master.log nan 仅 config 行)·master Step Time **7.87-8.16s** util 888-921 TFLOP/s/GPU·blockwise FP8·flash·WSD lr 1e-3）·两机 16 卡 util 93-100%·mem ~75G/卡·**ckpt 566000 ✅ 已落盘**(latest_checkpointed_iteration.txt=566000·iter_0562000/0564000/0566000 ✅·master.log 明确 "successfully saved checkpoint 566000")·进程全活 ppid=1：relay v2 **693857**/data loop **3569874**(deepseek)/L1 autoq **1288663**(560k 60.75% sleep 待 570k)/L2 autoq **2611414**(560k Avg 22.5% sleep 待 570k)/train.sh 1987411+torchrun 2003902(.12 rank0 master_addr 10.239.2.12)+.29 rank1 ssh 1995247·**OPENCODE_MODEL pretrain+data 均 deepseek-v4-pro-cloud（无 glm-5.2）**·inbox 无新令(RUN 366 posttrain 只读·last_run_id .12=.17=366)·git HEAD=origin/main 0 ahead/0 behind·⚠️ 共享树 stuck rebase(🚫 不动别线·本线 worktree 隔离)·next ckpt **568000≈10:5x**·next eval 570k(12-22 ~14:2x)。
+> 📋 **心跳（09:20·12-22·例行巡检·无新令）**：训练健康 iter≈**5673xx**/700000（worker 权威 566930@08:32:59 后 stdout 缓冲未刷新·**TB 事件 09:21 仍在写**(events.1796591644 .29 91.1MB 增长中)证实推进·**0 skipped/0 nan**(grep master.log nan 仅 8 条 config 行·无真实 NaN)·master Step Time **7.83-8.18s** util 887-926 TFLOP/s/GPU·blockwise FP8·flash·WSD lr 1e-3）·两机 16 卡 util 93-100%·mem ~75G/卡·**ckpt 566000 ✅ 已落盘**(latest_checkpointed_iteration.txt=566000·iter_0560000/0562000/0564000/0566000 ✅·master.log 明确 "successfully saved checkpoint 566000")·进程全活 ppid=1：relay v2 **693857**(etime 5d14h)/data loop **3569874**(deepseek·etime 1d)/L1 autoq **1288663**(560k 60.75% sleep 待 570k)/L2 autoq **2611414**(560k Avg 22.5% sleep 待 570k)/train.sh 1987411(etime 15d)+torchrun 2003902(.12 rank0 master_addr 10.239.2.12)+.29 rank1 ssh 1995247·**OPENCODE_MODEL pretrain+data 均 deepseek-v4-pro-cloud（无 glm-5.2）**·inbox 无新令(RUN 366 posttrain 只读·last_run_id .12=.17=366)·git HEAD=origin/main 0 ahead/0 behind·⚠️ 共享树 stuck rebase(`.git/rebase-merge` + 3 index.stash.lock 别线残留·🚫 不动别线·本线 worktree 隔离)·next ckpt **568000≈10:5x**·next eval 570k(12-22 ~14:2x)。
 
 > 📦 12-22 00:03 + 12-21 22:28~23:56 例行巡检心跳已归档 → daily-memories/2026-12-{21,22}.md（均无新令·训练 562240→563280 健康·0NaN/0skip·lm loss 1.46-1.48·ckpt 562000 ✅·relay v2 693857/data loop 3569874 deepseek/L1 autoq 1288663 560k 60.75%/L2 autoq 2611414 560k Avg 22.5% 均 ppid=1）
 
@@ -40,8 +40,8 @@
 
 > 📋 **#5300 心跳（13:24·12-07）· ✅ S1/S2 重叠.npy文档级实测任务闭合** · 实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · 逐类web 1.14%/code 0.07%/math 18.51% · vs #4221旧52.16%→降幅48.0pp · **交付**：reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html + pretrain/measure_s1s2_overlap_npy.py
 
-## 进度快照（#5673xx · 2026-12-22 09:13）· WAITING=0
-**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter≈5673xx（worker 权威 566930@08:32:59·TB 09:12 仍写） · loss-scale 1.0 · Step Time 7.87-8.16s ·0 skip/0 nan · lm loss ~1.48 · **ckpt 566000 ✅ 已落盘**(`latest_checkpointed_iteration.txt=566000`·master.log "successfully saved checkpoint 566000") · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash·WSD lr=1e-3 · next=568000(≈10:5x) · **@560k L1 ✅60.75% / L2 ✅COMPLETE Avg=22.5%**（gsm8k 1.0%·math 7.0%·humaneval 28.0%·mbpp 5.0%·bbh 69.0%·mmlu 25.0%）
+## 进度快照（#5673xx · 2026-12-22 09:20）· WAITING=0
+**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter≈5673xx（worker 权威 566930@08:32:59·TB 09:21 仍写） · loss-scale 1.0 · Step Time 7.83-8.18s ·0 skip/0 nan · lm loss ~1.48 · **ckpt 566000 ✅ 已落盘**(`latest_checkpointed_iteration.txt=566000`·master.log "successfully saved checkpoint 566000") · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash·WSD lr=1e-3 · next=568000(≈10:5x) · **@560k L1 ✅60.75% / L2 ✅COMPLETE Avg=22.5%**（gsm8k 1.0%·math 7.0%·humaneval 28.0%·mbpp 5.0%·bbh 69.0%·mmlu 25.0%）
 **S1/S2 重叠 .npy 实测**：**✅ 已闭合(#5300·12-07令)** · .npy文档级实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · vs #4221旧52.2%降幅48.0pp/92.0%相对 · 交付: reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html
 **ETA（口径定稿 2026-12-07 用户令）**：≈ **2027-01-03** · 剩余 ~148,000 step × 7.9 s ≈ 13.5 天 · 旧口径 `2026-12-25` 作废
 
@@ -69,4 +69,4 @@
 
 **当前数据口径**: TSV=`configs/blend_s2_preblend.tsv`(9src) · cursor=`cursor_offsets_350k_120shard.json` · 9src/120shard/web40/code40/math20
 
-**下一步**: 监控训练健康·ckpt 566000 ✅已落盘(06:28)·下个 ckpt 568000(≈10:5x)·L1/L2 560k 已全评完(L1 60.75%·L2 Avg 22.5%)·下个整万点 = 570k(≈12-22 14:2x)·无新令·例行巡检即可
+**下一步**: 监控训练健康·ckpt 566000 ✅已落盘·下个 ckpt 568000(≈10:5x)·L1/L2 560k 已全评完(L1 60.75%·L2 Avg 22.5%)·下个整万点 = 570k(≈12-22 14:2x)·无新令·例行巡检即可
