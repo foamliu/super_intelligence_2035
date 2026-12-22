@@ -2,6 +2,8 @@
 
 WAITING: 0
 
+> ✅ **第1931轮 · 12-23 05:14 · 例行巡检（无新令）**：A/B/C 报告闭环完好（`reports/report_ckpt_analysis_abc_zh.html` 23,879B）· data 0 后台 I/O（无 tokenize/gen_blend/ckpt_exp/pre_blend 进程；ps 命中仅 `sglang::detokenizer` 属 .17 root sglang 非本线）· relay v2 **693857** ppid=1 健康（etime 6-10:29）/ data loop **3569874** ppid=1 健康（etime 1-19:58）· pretrain 活（rank0 **2003902** 双机 torchrun mamba2 700k · ckpt **576000** ✅ next **578000**）· inbox RUN_ID **366** 未变（mtime Dec12 08:55，posttrain 令非 data）· disk train 90% / user 81% / inference 40% · 1-bit UD-IQ1_S 217G 完好 · S3 分词暂停 · git HEAD==origin/main（32fa63125e，data 线 0 脏）。设 WAITING:0。
+
 > ✅ **第1930轮 · 12-23 05:08 · 例行巡检（无新令）**：A/B/C 报告闭环完好（`reports/report_ckpt_analysis_abc_zh.html` 23,879B）· data 0 后台 I/O（无 tokenize/gen_blend/ckpt_exp/pre_blend 进程；ps 命中仅自身 opencode 进程与 pretrain cmdline 含 "pre-blend" train-data-path，均非 data 后台任务）· relay v2 **693857** ppid=1 健康（etime 6-10:23）/ data loop **3569874** ppid=1 健康（etime 1-19:51）· pretrain 活（rank0 **2003902** 双机 torchrun mamba2 700k · ckpt **576000** ✅ next **578000**）· inbox RUN_ID **366** 未变（mtime Dec12 08:55，posttrain 令非 data）· disk train 90% / user 81% / inference 40% · 1-bit UD-IQ1_S 217G 完好（5 shard）· S3 分词暂停（s3_tokenized 保留）· git HEAD==origin/main（6b2af95c78，data 线 0 脏）。设 WAITING:0。
 
 > 📦 第1929轮 + 1928/1927/1926/1923/1924轮巡检原文已并入归档（12-23 04:29~05:04：状态一致 · A/B/C 闭环 · data 0 后台 I/O · ckpt 574000→576000 ✅ next 578000 · relay 693857 / loop 3569874 健康 · inbox 366 非 data · disk 40/81/90）。
