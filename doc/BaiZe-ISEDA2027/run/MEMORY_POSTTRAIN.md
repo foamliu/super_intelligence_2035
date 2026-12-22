@@ -3,7 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [16:01] **wake2547 · 心跳 · ck20 85.5% / ck21 84.6% / ck22 31.7% / relay 健康 / git 0/0**：① **ck20** step 6570/7684(85.5%) loss=0.54 14.7s/step ETA~20:30 12-22。② **ck21** step 5180/6122(84.6%) loss=0.63 13.2s/step ETA~19:30 12-22。③ **ck22** step 3880/12244(31.7%) loss=0.62 12.1s/step ETA~20:00 12-23。④ relay PID 3895556 健康(RUN 366 无新令)。⑤ GPU4=ck22/GPU5=ck20/GPU6=ck21 全满载; GPU7=vision(PID 3890398 6GB 活着)。⑥ wait_l2 wrappers 全活着(2921688/3187879/3321397)。⑦ L2 总表 20 ckpt 全闭 best=ck19 30.3% target=58.5%。⑧ git 0/0。⑨ 无新用户令/ops 令。**下一步**：ck20/ck21 约 3-4h 后完→wait_l2 wrapper 自动起 L2；ck22 约 28h 后完→同理。
+> [16:13] **wake2548 · 心跳 · ck20 86.2% / ck21 85.4% / ck22 32.1% / relay 单实例 / git 0/0**：① **ck20** step 6620/7684(86.2%) loss=0.36 13.9s/step ETA~20:20 12-22。② **ck21** step 5230/6122(85.4%) loss=0.17 12.3s/step ETA~19:15 12-22。③ **ck22** step 3930/12244(32.1%) loss=0.23 12.3s/step ETA~20:30 12-23。④ relay 杀旧(3859513 5.1d stale)→单实例 3895556 健康(RUN 366 无新令)。⑤ GPU4=ck22/GPU5=ck20/GPU6=ck21 全满载; GPU7=0MiB(vision loop PID 2121613 活但 GPU idle, 旧 PID 3890398 已不在)。⑥ wait_l2 wrappers 全活着(2921688/3187879/3321397)。⑦ L2 总表 20 ckpt 全闭 best=ck19 30.3% target=58.5%。⑧ git 0/0。⑨ 无新用户令/ops 令。**下一步**：ck20/ck21 约 3-4h 后完→wait_l2 wrapper 自动起 L2；ck22 约 28h 后完→同理。
+>
+> 📦 **wake2547（2026-12-22 16:01 · 心跳 · 已归档）**：ck20 85.5%/ck21 84.6%/ck22 31.7%；relay 健康(PID 3895556)；git 0/0。
 >
 > 📦 **wake2546（2026-12-22 15:54 · 心跳 · 已归档）**：ck20 85.1%/ck21 84.0%/ck22 31.4%；relay 重启(PID 3895556)；git 0/0。
 >
@@ -82,7 +84,7 @@ WAITING: 0
 | 4 | ck22 combined_large 200K 2-epoch lr=5e-5 (PID 3318837) step 3880/12244 (31.7% ETA~20:00 12-23) + wait-L2 wrapper 3321397 | ✅ 训练中 |
 | 5 | ck20 combined+Magicoder 245K lr=2e-5 (PID 2918764) step 6570/7684 (85.5% ETA~20:30 12-22) + wait-L2 wrapper 2921688 | ✅ 训练中 |
 | 6 | ck21 combined_large 200K lr=3e-5 (PID 3178031) step 5180/6122 (84.6% ETA~19:30 12-22) + wait-L2 wrapper 3187879 | ✅ 训练中 |
-| 7 | vision MLLM (PID 3890398, 6GB, 活着, loop log 15:53 活跃) | ✅ vision |
+| 7 | vision loop alive (PID 2121613) but GPU idle (0MiB, old PID 3890398 gone) | ⚠️ vision |
 
 - vLLM venv 持久 `/nas_data/app.e0031982/venvs/vllm_serve`（v0.33.0+torch2.14+cu130+transformers5.20.2）。survey serve 细节（GLM:8096/Mistral:8095/MiniCPM5 parser/skip_special_tokens）见 ARCHIVE_OPERATOR_POSTTRAIN.md。
 
