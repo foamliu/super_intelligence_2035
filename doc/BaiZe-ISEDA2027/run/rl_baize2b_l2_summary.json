@@ -274,6 +274,16 @@
       "mmlu": 0.25,
       "l2_avg": 30.3,
       "n_done": 6
+    },
+    "sft_metamath_full_final": {
+      "gsm8k": 0.17,
+      "math": 0.09,
+      "humaneval": 0.33,
+      "mbpp": 0.12,
+      "bbh": 0.6,
+      "mmlu": 0.25,
+      "l2_avg": 26.0,
+      "n_done": 6
     }
   },
   "sft_combined_large_hlr_final": {
