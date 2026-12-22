@@ -6,6 +6,8 @@
 
 > **WAITING: 0**
 
+> 📋 **心跳（21:15·12-22·例行巡检·无新令）**：训练健康·**0 nan/0 skip**(worker 末次 21:07:47=**572500**·lm loss 1.499·grad norm 0.088·skipped 0/nan 0)·master 持续 stepping(Step Time 8.0-9.09s·797-918 TFLOP/s/GPU)·**ckpt 572000 ✅**(latest_checkpointed_iteration.txt=572000·19:58 落盘·iter_0572000 在盘)·**L1 570k ✅ COMPLETE Avg=58.75%**·**L2 570k gsm8k [30/100] acc 0/30**(CPU ~580-775s/题·pred 恒=2/14/40/600/800/240 退化=560k 同款·非新故障·推进中)·进程全活 ppid=1：relay v2 **693857**(6d)/data loop **3569874** deepseek✅/L1 autoq **1288663**/L2 autoq **2611414**/train.sh **1987411**(15d16h)+torchrun rank0 **2003902**(.12 master)+.29 ssh worker **1995247**·inbox 无 .12 新令(last_run_id .12=.17=366)·git HEAD=origin/main=c71eebf784 无 UU/无 index.lock(仅 3 陈旧 stash.lock·不碰)·next ckpt 574000(约 12-23 00:2x)。
+
 > 📋 **心跳（21:08·12-22·例行巡检·无新令）**：训练健康·**0 nan/0 skip**(worker 末次 21:07:47=**572500**·lm loss 1.499·grad norm 0.088·skipped 0/nan 0)·master 持续 stepping(Step Time 7.99-9.08s·797-918 TFLOP/s/GPU)·**ckpt 572000 ✅**(latest_checkpointed_iteration.txt=572000·iter_0572000 在盘)·**L1 570k ✅ COMPLETE Avg=58.75%**·**L2 570k gsm8k [30/100] acc 0/30**(CPU ~620-750s/题·pred 恒=2/14/40/600/800/240 退化=560k 同款·非新故障·推进中)·进程全活 ppid=1：relay v2 **693857**(6d)/data loop **3569874** deepseek✅/L1 autoq **1288663**/L2 autoq **2611414**/train.sh **1987411**(15d15h)+torchrun rank0 **2003902**(.12 master)+.29 ssh worker **1995247**·inbox 无 .12 新令(RUN 366/365 只读·last_run_id .12=.17=366)·git 0 UU/无 index.lock·next ckpt 574000(约 12-23 00:2x)。
 
 > 📋 **心跳（20:56·12-22·例行巡检·无新令）**：训练健康·**0 nan/0 skip**(tail 3000 行 grep=0)·master log 持续 stepping(Step Time 7.89-8.90s·814-919 TFLOP/s/GPU)·**ckpt 572000 ✅ 已落盘**(latest_checkpointed_iteration.txt=572000·iter_0572000 在盘)·worker 末次 20:21:59=572170(现推算≈5724xx)·**L1 570k ✅ COMPLETE Avg=58.75%**·**L2 570k gsm8k [29/100] acc 0/29**(CPU ~580-750s/题·pred 恒=2/4/5/14/600/800/240 退化=560k 同款·非新故障·推进中)·进程全活 ppid=1：relay v2 **693857**(6d)/data loop **3569874**/L1 autoq **1288663**/L2 autoq **2611414**/train.sh **1987411**(15d15h)+torchrun rank0 **2003902**(pt_elastic .12 master 10.239.2.12)+.29 ssh worker **1995247**·inbox 空(0 B·无新令)·git 0 UU/无 index.lock(仅 3 陈旧 stash.lock·不碰)·next ckpt 574000(约 12-23 00:2x)。
@@ -48,7 +50,7 @@
 
 > 📋 **#5300 心跳（13:24·12-07）· ✅ S1/S2 重叠.npy文档级实测任务闭合** · 实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · 逐类web 1.14%/code 0.07%/math 18.51% · vs #4221旧52.16%→降幅48.0pp · **交付**：reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html + pretrain/measure_s1s2_overlap_npy.py
 
-## 进度快照（#572500 · 2026-12-22 21:08）· WAITING=0
+## 进度快照（#572500 · 2026-12-22 21:15）· WAITING=0
 **production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter=**572500**(worker 末次 21:07:47·step 7.99-9.08s·持续 stepping) · 0 skip/0 nan · **ckpt 572000 ✅ 已落盘(19:58·latest_checkpointed_iteration.txt=572000)** · **L1 570k eval ✅ COMPLETE Avg=58.75%** · **L2 570k autoq 进行中(gsm8k [30/100] acc 0/30·pred恒=2/14/40/600/800/240退化=560k同款·非新故障)** · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash·WSD lr=1e-3 · next=574000 · **@560k L1 ✅60.75% / L2 ✅COMPLETE Avg=22.5%**（gsm8k 1.0%·math 7.0%·humaneval 28.0%·mbpp 5.0%·bbh 69.0%·mmlu 25.0%）
 **S1/S2 重叠 .npy 实测**：**✅ 已闭合(#5300·12-07令)** · .npy文档级实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · vs #4221旧52.2%降幅48.0pp/92.0%相对 · 交付: reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html
 **ETA（口径定稿 2026-12-07 用户令）**：≈ **2027-01-03** · 剩余 ~148,000 step × 7.9 s ≈ 13.5 天 · 旧口径 `2026-12-25` 作废
