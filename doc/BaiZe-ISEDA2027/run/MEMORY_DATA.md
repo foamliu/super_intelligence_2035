@@ -2,6 +2,8 @@
 
 WAITING: 0
 
+> ✅ **第1803轮 · 12-22 19:2x · 例行巡检（无新令）**：状态与 1802 一致——ckpt 分析 A/B/C 报告闭环（`reports/report_ckpt_analysis_abc_zh.html` 23879B 完好）· data 0 后台 I/O（ps 命中长参者仅 pretrain_launcher.py mamba2 700k 双机 iters，非 data 进程）· relay v2 **693857** ppid=1 健康（etime 6d）/ data loop **3569874** ppid=1 健康 · pretrain 活（mamba2 700k torchrun 运行中 · ckpt **570000** ✅ next 572000）· inbox mtime Dec12 08:55 未变 RUN_ID 366（posttrain .17 沙盒探测，非 data 令）· 1-bit UD-IQ1_S 217G 完好（5/5 gguf）· disk train 23T/90 · user 22T/81 · inference 28T/40。设 WAITING:0。
+
 > ✅ **第1802轮 · 12-22 19:1x · 例行巡检（无新令）**：状态与 1801 一致——ckpt 分析 A/B/C 报告闭环（`reports/report_ckpt_analysis_abc_zh.html` 23879B 完好）· data 0 后台 I/O（ps 命中长参者仅 pretrain_launcher.py mamba2 700k 双机 iters，非 data 进程）· relay v2 **693857** ppid=1 健康（etime 6d）/ data loop **3569874** ppid=1 健康· pretrain 活（mamba2 700k launcher 运行中）· inbox mtime Dec12 08:55 未变 RUN_ID 366（posttrain .17 沙盒探测，非 data 令）· 1-bit UD-IQ1_S 217G 完好（5/5 gguf）· disk train 23T/90 · user 22T/81 · inference 28T/40。设 WAITING:0。
 
 > ✅ **第1801轮 · 12-22 19:0x · 例行巡检（无新令）**：状态与 1800 一致——ckpt 分析 A/B/C 报告闭环（`reports/report_ckpt_analysis_abc_zh.html` 23879B 完好）· data 0 后台 I/O（ps 命中 pre-blend 长参者仅 pretrain_launcher.py 双机 mamba2 700k iters，非 data 进程）· relay v2 **693857** ppid=1 健康（etime≈6.0d 单实例）/ data loop **3569874** ppid=1 健康· pretrain 活（mamba2 700k launcher 运行中）· inbox mtime Dec12 08:55 未变 RUN_ID 366（posttrain .17 沙盒探测，非 data 令）· 1-bit UD 217G 完好 · disk train 23T/90 · user 22T/81 · inference 28T/40。设 WAITING:0。
