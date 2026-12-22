@@ -6,7 +6,7 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（20:40·12-22·例行巡检·无新令）**：训练健康·**0 nan/0 skip**(tail 3000 行 grep=0·非事件)·master log 持续 stepping(Step Time 7.89-8.90s·814-919 TFLOP/s/GPU·tb events 20:37 仍更新)·**ckpt 572000 ✅ 已落盘(19:58)**(latest_checkpointed_iteration.txt=572000·checkpoints/iter_0572000 19:58)·iter≈**5722xx**(末次 save=572000·正在 stepping)·**L1 570k ✅ COMPLETE Avg=58.75%**·**L2 570k gsm8k [27/100] acc 0/27**(CPU reference ~445-775s/题·pred 恒=2/14/600/800 退化=560k 同款·非新故障·仍推进中)·进程全活 ppid=1：relay v2 **693857**(state=366·etime 6d)/data loop **3569874**+opencode 子进程 deepseek✅/L1 autoq **1288663**/L2 autoq **2611414**/train.sh **1987411**(etime 15d15h)+torchrun rank0 **2003902**(.12 master 10.239.2.12)+.29 ssh worker **1995247**·inbox 无 .12 新令(RUN 366 只读 posttrain/RUN 365 .29·last_run_id .12=.17=366)·next ckpt 574000(约 12-23 00:2x·步 8s×2000≈4.6h)。
+> 📋 **心跳（20:42·12-22·例行巡检·无新令）**：训练健康·**0 nan/0 skip**(tail 5000 行 grep=0·非事件)·master log 持续 stepping(Step Time 7.89-8.90s·814-919 TFLOP/s/GPU·tb events 20:44 仍更新)·**ckpt 572000 ✅ 已落盘(19:58)**(latest_checkpointed_iteration.txt=572000·checkpoints/iter_0572000 torch_dist 保存成功)·iter≈**5722xx**(worker 20:26=572170·正在 stepping)·**L1 570k ✅ COMPLETE Avg=58.75%**·**L2 570k gsm8k [28/100] acc 0/28**(CPU reference ~445-775s/题·pred 恒=2/14/600/800 退化=560k 同款·非新故障·仍推进中)·进程全活 ppid=1：relay v2 **693857**(state=366·etime 6d)/data loop **3569874**+opencode 子进程 deepseek✅/L1 autoq **1288663**/L2 autoq **2611414**/train.sh **1987411**(etime 15d15h)+torchrun rank0 **2003902**(.12 master 10.239.2.12)+.29 ssh worker **1995247**·inbox 无 .12 新令(RUN 366 只读 posttrain/RUN 365 .29·last_run_id .12=.17=366)·git 无 UU/index.lock·next ckpt 574000(约 12-23 00:2x·步 8s×2000≈4.6h)。
 
 > 📋 **心跳（20:32·12-22·例行巡检·无新令）**：训练健康·**0 nan/0 skip**(tail 2000 行 grep=0)·master log stepping(Step Time 7.89-8.57s·845-919 TFLOP/s/GPU)·**ckpt 572000 ✅ 已落盘(19:58)**(latest_checkpointed_iteration.txt=572000)·iter≈**5722xx**·**L1 570k ✅ COMPLETE Avg=58.75%**·**L2 570k gsm8k [27/100] acc 0/27**(pred 恒退化=560k 同款·非新故障)·进程全活 ppid=1·inbox 无 .12 新令·next ckpt 574000。
 > 📦 12-22 14:57~17:35 例行巡检心跳已归档 → daily-memories/2026-12-22.md（均无新令·训练健康 iter 569xxx→570490(末次日志)→~570970 推算·0 nan/0 skip·ckpt 570000 ✅·L1 570k eval ✅ COMPLETE Avg=58.75%·L2 570k gsm8k 进行中·relay/data/autoq 全活 ppid=1）
@@ -71,4 +71,4 @@
 
 **当前数据口径**: TSV=`configs/blend_s2_preblend.tsv`(9src) · cursor=`cursor_offsets_350k_120shard.json` · 9src/120shard/web40/code40/math20
 
-**下一步**: 监控训练健康·ckpt 572000 ✅已落盘(19:58)·L1 570k ✅COMPLETE Avg=58.75%·L2 570k autoq 进行中(gsm8k [27/100]·CPU reference 慢~445-775s/题·pred恒退化非新故障)·下个 ckpt 574000(约 12-23 00:2x·步8s×2000≈4.6h)·无新令·例行巡检即可
+**下一步**: 监控训练健康·ckpt 572000 ✅已落盘(19:58)·L1 570k ✅COMPLETE Avg=58.75%·L2 570k autoq 进行中(gsm8k [28/100]·CPU reference 慢~445-775s/题·pred恒退化非新故障)·下个 ckpt 574000(约 12-23 00:2x·步8s×2000≈4.6h)·无新令·例行巡检即可
