@@ -1,9 +1,9 @@
   WAITING: 0
 
-  > 🚀 opencode session 2026-12-23 02:13 · **🔴 12-21 用户令·MLLM Stage 1.5 v8 运行中 (step 16550/59000, 28.1%, 1.7 samples/s, ETA ~09:13) · VQAv2 下载中 (77%) · eval 5-benchmark 就绪**：
-  > **Stage 1.5 v8**：step 16550/59000 · loss ~1.3-2.1 (稳定不发散) · 1.7 samples/s · GPU7=42GB · 无 OOM · ETA Dec 23 ~09:13 · checkpoint-16000 已存 · train.py 完成时存 stage1.5_final → pipeline find_ckpt 自动衔接 Stage 2。
+  > 🚀 opencode session 2026-12-23 02:28 · **🔴 12-21 用户令·MLLM Stage 1.5 v8 运行中 (step 17650/59000, 29.9%, 1.7 samples/s, ETA ~08:40) · 5-benchmark dataset 全部就绪**：
+  > **Stage 1.5 v8**：step 17650/59000 · loss ~1.1-1.6 (稳定不发散) · 1.7 samples/s · GPU7=42GB · 无 OOM · ETA Dec 23 ~08:40 · checkpoint-16000 已存 · train.py 完成时存 stage1.5_final → pipeline find_ckpt 自动衔接 Stage 2。
   > **⚠️ mamba_ssm 修复更正**：01:12 session 声称「mamba_ssm + causal_conv1d 修复完成，Stage 2 预期 3.2 samples/s」——**实测不成立**。mamba_ssm import 挂起（triton kernel 编译卡死，timeout 300s），会导致 Stage 2 新进程启动即 hang。本 session 已 `mv mamba_ssm → mamba_ssm.disabled`，确保 transformers 回退到 reference PyTorch 实现（与当前 Stage 1.5 一致，1.7 samples/s）。causal_conv1d 的 .so 和 Python 包存在且 import 成功（需 torch 先加载，load ~190 下 torch import 需 ~90-120s），但 mamba_ssm 挂起问题无法绕过。
-  > **eval 5-benchmark 准备**：eval_baize_mllm.py 修复 mmbench 数据源（open-compass→lmms-lab）· run_full_eval.sh 创建（5集独立脚本）· MMBench 已缓存 (50MB) · VQAv2 下载中 (PID 458260, 77%, 103MB) · MMStar/TextVQA/GQA 已缓存。
+  > **eval 5-benchmark 准备**：eval_baize_mllm.py 修复 mmbench 数据源（open-compass→lmms-lab）· run_full_eval.sh 创建（5集独立脚本）· **全部 5 集 dataset 已缓存**：MMStar(43M) / TextVQA(1.6G) / GQA(250M) / MMBench(50M) / VQAv2(214K samples, ~10min download) · eval 脚本就绪待 pipeline 完成后执行。
   > **Stage 1 ✅ 完成**：step 5997/5997 · avg loss 3.1668 · checkpoint-5997 · ~3.4h。
   > **Pipeline v8** (PID 260416, train PID 260426)：Stage 1.5 (bs=1, max_steps=59000) → 自动 Stage 2 (max_samples=150000) → 评测 (mmstar/textvqa/gqa, max_samples=100) · eval 后用 run_full_eval.sh 补跑 5 集。
   > **架构**：SigLIP-so400m-patch14-384 (729 patches) → MLP projector (1152→2048→2048) → NemotronHForCausalLM (baize2b, 56层 hybrid Mamba-Transformer, 2.26B params) · **LoRA**：r=64, alpha=128, target=q/k/v/o/gate/up/down_proj · trainable 46.7M/2.7B (1.7%)。
@@ -45,13 +45,13 @@
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | **🔴 12-21 用户令·MLLM 训练 Stage 1 ✅ · Stage 1.5 v8 运行中 (bs=1, step 15650/59000, 1.7 samples/s, ETA ~09:00) · eval 5-benchmark 准备中** · 12-19 用户令全部交付 ✅ |
+| PHASE | **🔴 12-21 用户令·MLLM 训练 Stage 1 ✅ · Stage 1.5 v8 运行中 (step 17650/59000, 1.7 samples/s, ETA ~08:40) · 5-benchmark dataset 全部就绪** · 12-19 用户令全部交付 ✅ |
 | WAITING | 0 |
 | 已完成 | **Stage 1 ✅** (5997 steps, loss 3.17) · Stage 1.5 v8 (step 15650/59000) · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
-| 当前动作 | Stage 1.5 v8 LoRA 训练 (PID 260426, GPU7, bs=1, step 15650/59000) · Pipeline v8 (PID 260416) 自动链 Stage 1.5→2→eval · mmbench/vqav2 下载中 (PID 447817) · eval script 修复+run_full_eval.sh 就绪 |
-| 下一步 | ① Stage 1.5 v8 ETA Dec 23 ~09:00 · ② Stage 2 自动启动 (reference impl, ~1.7 samples/s, max_samples=150K, ~24h) · ③ 评测 (3集 pipeline + 5集 run_full_eval.sh) · ④ 旧活跃令仍 ✅ |
-| 阻塞 | 无。mamba_ssm 已禁用（import 挂起问题），Stage 2 用 reference 实现。mmbench/vqav2 下载中。 |
-| 更新 | **2026-12-23 02:00**：Stage 1.5 step 15650/59000 · eval script 修复 (mmbench 数据源) · run_full_eval.sh 创建 · mmbench/vqav2 下载中。 |
+| 当前动作 | Stage 1.5 v8 LoRA 训练 (PID 260426, GPU7, step 17650/59000) · Pipeline v8 (PID 260416) 自动链 Stage 1.5→2→eval · **5 集 dataset 全部缓存就绪** (MMStar/TextVQA/GQA/MMBench/VQAv2) · eval script + run_full_eval.sh 就绪 |
+| 下一步 | ① Stage 1.5 v8 ETA Dec 23 ~08:40 · ② Stage 2 自动启动 (reference impl, ~1.7 samples/s, max_samples=150K, ~24h) · ③ 评测 (3集 pipeline + 5集 run_full_eval.sh) · ④ 旧活跃令仍 ✅ |
+| 阻塞 | 无。mamba_ssm 已禁用（import 挂起问题），Stage 2 用 reference 实现。5 集 dataset 全部就绪。 |
+| 更新 | **2026-12-23 02:28**：Stage 1.5 step 17650/59000 · VQAv2 下载完成 (214K samples) · 5 集 dataset 全部就绪 · eval 待 pipeline 完成。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
