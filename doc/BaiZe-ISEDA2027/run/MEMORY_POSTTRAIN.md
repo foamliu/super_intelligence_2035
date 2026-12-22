@@ -3,7 +3,7 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [21:55] **wake2576 · 3 L2 proc alive(hlr3 bbh+math rerun / magicoder gsm8k) / hlr3 math+humaneval+mbpp crashed(mamba_ssm CUDA race) → rerun script active / ck22 45.5% / ck23 11.3% / ck24 9.0% / relay 健康 / git 0/0 / 无新令**：① **hlr3 L2 进度**：gsm8k DONE=27%（lr=3e-5 确实不如 lr=5e-5 的 33%/30.3%avg）。math/humaneval/mbpp 首轮全崩（mamba_ssm triton CUDA race：sys.modules block 非必生效→偶尔走 triton→exchangeDevice 崩）；rerun script（PID 122150）正在重跑 math（PID 122154 用 PyTorch fallback 正常），后续自动 humaneval+mbpp。bbh 首轮也崩→wrapper 自动 retry（PID 116570 用 PyTorch fallback 正常）。wrapper bbh 完→自动 mmlu。② **magicoder L2**：gsm8k PID 27759 运行 1.5h+（PyTorch fallback 慢），预计 ~22:15 完；wrapper 后续自动 5 set。combined_magicoder final/ 不存在→跳过。③ ck22 step 5580/12244(45.5% ETA~21:00 12-23)。④ ck23/hlr4 step 690/6122(11.3% ETA~16:00 12-23)。⑤ ck24 step 830/9247(9.0% 4.9s/step ETA~13h)。⑥ relay PID 3990509 健康。⑦ git up to date 0/0。⑧ ops inbox 无新令(RUN_ID 366)。**下一步**：等 hlr3 6/6 + magicoder 6/6 完→aggregate→看是否超 ck19 30.3%；ck22/23/24 训完→wait_pid_then_l2 自动起 L2。
+> [22:03] **wake2577 · 3 L2 proc alive(hlr3 bbh PID 116570 ~1.5h / hlr3 math PID 122154 ~1.2h rerun / magicoder gsm8k PID 27759 ~5.8h 极慢) / hlr3 gsm8k=27% DONE / ck22 45.9% / ck23 12.1% / ck24 10.3% / relay 健康 / git 0/0 / 无新令**：① **hlr3 L2**：gsm8k DONE=27%。bbh PID 116570 跑 1.5h（PyTorch fallback, 99% CPU, 正常）。math PID 122154 跑 1.2h（PyTorch fallback, rerun script PID 122150 后续自动 humaneval+mbpp）。mmlu 待 wrapper(bbh 完后自动)。② **magicoder L2**：gsm8k PID 27759 跑 5.8h（PyTorch fallback 极慢, 356% CPU, log 自 20:29 无新输出=在生成中, 100 题预计总时长 ~8-10h）。wrapper 后续自动 5 set。③ ck22 step 5630/12244(45.9% 12.3s/step ETA~21:00 12-23)。④ ck23/hlr4 step 740/6122(12.1% 11.8s/step ETA~16:00 12-23)。⑤ ck24 step 950/9247(10.3% 4.9s/step ETA~13h)。⑥ relay PID 3990509 健康。⑦ git fetch+merge origin/main(1 commit: data wake1839)→0/0。⑧ ops inbox 无新令(RUN_ID 366)。**下一步**：等 hlr3 6/6 + magicoder 6/6 完→aggregate→看是否超 ck19 30.3%；ck22/23/24 训完→wait_pid_then_l2 自动起 L2。
 >
 > 📦 **wake2574（2026-12-22 20:50 · L2 并行化 · 已归档）**：12 proc 并行启动 / wait_l2.sh 改并行版 / mamba_ssm CPU-only 无效 / ck22 43% / ck23 5.7% / ck24 0.1%。
 >
@@ -63,9 +63,9 @@ WAITING: 0
 | GPU | 用途 | 状态 |
 |:--:|:--|:--|
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
-| 4 | ck22 combined_large 200K 2-epoch lr=5e-5 (PID 3318837) step 5580/12244 (45.5% ETA~21:00 12-23) + wait-L2 wrapper 68237 | ✅ 训练中 |
-| 5 | ck24 balanced_295k (math+code+general) lr=5e-5 (PID 37361) step 830/9247 (9.0% ETA~13h) + wait-L2 wrapper 68329 | ✅ 训练中 |
-| 6 | ck23/hlr4 combined_large 200K lr=7e-5 (PID 4152469) step 690/6122 (11.3% ETA~16:00 12-23) + wait-L2 wrapper 68284 | ✅ 训练中 |
+| 4 | ck22 combined_large 200K 2-epoch lr=5e-5 (PID 3318837) step 5630/12244 (45.9% ETA~21:00 12-23) + wait-L2 wrapper 68237 | ✅ 训练中 |
+| 5 | ck24 balanced_295k (math+code+general) lr=5e-5 (PID 37361) step 950/9247 (10.3% ETA~13h) + wait-L2 wrapper 68329 | ✅ 训练中 |
+| 6 | ck23/hlr4 combined_large 200K lr=7e-5 (PID 4152469) step 740/6122 (12.1% ETA~16:00 12-23) + wait-L2 wrapper 68284 | ✅ 训练中 |
 | 7 | vision (0 MiB — GPU7 free) | ⬜ free |
 
 - vLLM venv 持久 `/nas_data/app.e0031982/venvs/vllm_serve`（v0.33.0+torch2.14+cu130+transformers5.20.2）。survey serve 细节（GLM:8096/Mistral:8095/MiniCPM5 parser/skip_special_tokens）见 ARCHIVE_OPERATOR_POSTTRAIN.md。
