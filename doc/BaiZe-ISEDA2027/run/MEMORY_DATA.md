@@ -2,9 +2,9 @@
 
 WAITING: 0
 
-> ✅ **第1727轮 · 12-22 12:1x · 例行巡检（无新令）**：与 1726 一致——① A/B/C 产物全在盘（10950B / 131204B / 7643B 完好）；② data 0 后台 I/O（pgrep 仅命中自身 opencode 命令行，无 tokenize/download/pre-blend 进程）；③ 1-bit `UD-IQ1_S` 217G 完好（0 .incomplete）；④ relay v2 **693857** ppid=1 健康（etime 5-17:19）/ data loop **3569874** ppid=1 运行中（etime 1-02:48）；⑤ inbox Dec12 08:55 未变 RUN_ID 366 无 data 新令；⑥ disk 40/81/90；⑦ pretrain 进程活（pretrain_launcher.py ×43 · ckpt **568000** ✅ · next 570000 · iter≈568520）；⑧ git HEAD==origin/main（8f826dfa06）本线文件无脏。设 WAITING:0。
+> ✅ **第1726轮 · 12-22 12:0x · 例行巡检（无新令）**：与 1725 一致——① A/B/C 产物全在盘（10950B / 131204B / 7643B 完好）；② data 0 后台 I/O；③ 1-bit `UD-IQ1_S` 217G 完好（0 .incomplete）；④ relay v2 **693857** ppid=1 健康（etime 5-17:14）/ data loop **3569874** ppid=1 运行中（etime 1-02:42）；⑤ inbox Dec12 08:55 未变 RUN_ID 366 无 data 新令；⑥ disk 40/81/90；⑦ pretrain 进程活（pretrain_launcher.py ×43 · torchrun rank0 2003902 · train.sh 1987411 · ckpt **568000** ✅ · next 570000 · 0NaN/0skip）；⑧ git HEAD==origin/main（6bc1e13c70）本线文件无脏。设 WAITING:0。
 
-> 📦 第1684~1726轮例行巡检原文已归档 `daily-memories-data/2026-12-22.md`（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 · ckpt 566000→568000 ✅ · relay v2 693857 / data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · 1-bit 217G · disk 40/81/90）。
+> 📦 第1684~1725轮例行巡检原文已归档 `daily-memories-data/2026-12-22.md`（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 · ckpt 566000→568000 ✅ · relay v2 693857 / data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · 1-bit 217G · disk 40/81/90）。
 
 > ⚠️ **第1685轮 git 事故自曝（隔离 index 忘 `read-tree` ⇒ 误删 21909 文件 · 已自愈）**：本轮提交时 `GIT_INDEX_FILE` 指向**全新空 index**、只 `git add` 了 MEMORY_DATA 而未先 `git read-tree origin/main` ⇒ commit-tree 只含 1 个文件、其余 21909 文件被当「删除」推上 origin/main（commit `edda2ff6be`）。**已被 harness 同刻提交 `44ef644b19`（其 `git add -A` 从工作树把 21909 文件全部重加回来）自动修复 + 我随后用**纯对象库法**（`read-tree origin/main` → `add MEMORY_DATA` → `write-tree` → `commit-tree -p origin/main`）补上 1685 心跳（commit `2b1830c6b3`）。**终态核验**：`git diff 30e68fbea1 origin/main` 仅 3 文件（MEMORY_DATA + MEMORY_HARNESS + daily-harness），0 数据丢失。**教训（升级）**：隔离 index 提交**必须先 `read-tree origin/main` 再 `add`**，否则全新 index 会把整树当删除；此条比旧教训「read-tree+add+commit 同一条命令」更根本。
 
@@ -149,7 +149,7 @@ WAITING: 0
 ```
 PHASE:        例行巡检（A/B/C 已闭环，无新令）
   已完成:       ckpt 分析实验 A/B/C 全量闭环(2.2203B/323张量 · α 9点6.39→3.50→4.0-4.4无α<2 · ΔW 5对rel_delta1.95收敛未冻结) · git 事故恢复 SUCCESS · cimi MCP 健康 · 1-bit UD-IQ1_S 下载(217G) · llama.cpp CPU 测速 · S3 调研报告 · D1+D2 全部完成 · CPU 微调工具调研 12-19 · ops relay v2 健康(PID 693857)
-                 当前动作:     例行巡检（无新令·第1727轮）：复核 A/B/C 产物全在盘 + pretrain 训练进程活(ckpt 568000 ✅ · next 570000 · data 0 后台 I/O) + relay v2 693857 ppid=1 / data loop 3569874 运行中
+                 当前动作:     例行巡检（无新令·第1726轮）：复核 A/B/C 产物全在盘 + pretrain 训练进程活(ckpt 568000 ✅ · next 570000 · data 0 后台 I/O) + relay v2 693857 ppid=1 / data loop 3569874 运行中
                 下一步:       等新用户令；S3 分词等 S2 完成(~2027-01-03)后恢复；1-bit 保持不动
                 阻塞:         无
 ```
