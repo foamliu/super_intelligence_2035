@@ -3,7 +3,7 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [03:09] **wake2604 · 心跳**：① ck22 step 7130/12244(58.2% ETA~20:40 12-23) loss=0.14-0.30 12.3s/step。② ck23/hlr4 step 2310/6122(37.7% ETA~15:40 12-23) loss=0.29-0.36 11.8s/step。③ ck24/balanced step 4700/9247(50.8% ETA~09:20 12-23) loss=0.32-0.51 4.9s/step。④ 蒸馏 wrapper PID 354378 活。⑤ 3个 wait_l2 wrapper 全活(68237/68284/68329)。⑥ relay PID 3990509 健康。⑦ ops inbox RUN_ID 366 无新令。⑧ git autostash冲突(pretrain文件)→drop→clean。**下一步**：等 ck24完(~09:20)→蒸馏pipeline自动启动；等 ck22/ck23完后L2。
+> [03:15] **wake2605 · 心跳**：① ck22 step 7160/12244(58.5% ETA~20:30 12-23) loss=0.12-0.44 12.3s/step。② ck23/hlr4 step 2340/6122(38.2% ETA~15:30 12-23) loss=0.23-0.51 11.8s/step。③ ck24/balanced step 4780/9247(51.7% ETA~06:20 12-23) loss=0.31-0.71 4.9s/step。④ 蒸馏 wrapper PID 354378 活。⑤ 3个 wait_l2 wrapper 全活(68237/68284/68329)。⑥ relay PID 3990509 健康。⑦ ops inbox RUN_ID 366 无新令。⑧ git behind 2(harness/pretrain非本线)。**下一步**：等 ck24完(~06:20)→蒸馏pipeline自动启动；等 ck22/ck23完后L2。
 >
 > 📦 **wake2603（2026-12-23 03:01 · 心跳 · 已归档）**：ck22 57.9%/ck23 37.1%/ck24 49.8%; relay 健康; git 0/0 clean。
 >
