@@ -2,9 +2,9 @@
 
 WAITING: 0
 
-> ✅ **第1752轮 · 12-22 14:5x · 例行巡检（无新令）**：A/B/C 全量闭环（产物在盘）· data 0 后台 I/O（ps 过滤仅命中 sglang::detokenizer + pretrain 命令行内嵌 pre-blend 路径，无真实 pre_blend/tokenize/hf_download 进程，S3 分词仍暂停）· 1-bit UD-IQ1_S 217G 完好（5 shard 0 `.incomplete`）· relay v2 **693857** ppid=1（etime 5-20:07）/ data loop **3569874** ppid=1（etime 1-05:36）健康 · inbox Dec12 08:55 RUN_ID 366 无 data 新令（last_run_id .12=.17=366）· pretrain 活（pretrain_launcher ×42 双机 rank0=.12/rank1=.29 · ckpt 568000 ✅ next 570000，latest_checkpointed_iteration=568000）· disk 40/81/90 · git HEAD==origin/main 8bfc1b3c12。设 WAITING:0。
+> ✅ **第1753轮 · 12-22 15:0x · 例行巡检（无新令）**：A/B/C 全量闭环（产物在盘：ckpt_analysis_experiments 10950B / expA 131204B / expBC 7643B / cpu_finetune_survey 31072B / cpu_infer_test 1619B）· data 0 后台 I/O（ps 仅命中 poll_mpt3sas3_s 内核线程 + sglang::detokenizer ×2，无真实 pre_blend/tokenize/hf_download，S3 分词仍暂停）· 1-bit UD-IQ1_S 217G 完好（16 文件 0 `.incomplete`；另见 datasets 下 jasperai/monet + openbmb/Ultra-FineWeb 两处 .cache .incomplete 属 HF 缓存残留非本线产物不碰）· relay v2 **693857** ppid=1（etime 5-20:11）/ data loop **3569874** ppid=1（etime 1-05:40）健康 · inbox Dec12 08:55 RUN_ID 366 无 data 新令（last_run_id .12=.17=366）· pretrain 活（pretrain_launcher ×45 双机 rank0=.12/rank1=.29 · iter 569760 · ckpt 568000 ✅ next 570000）· disk 40/81/90 · git HEAD==origin/main 1105c2523c（别线在途脏：MEMORY_POSTTRAIN/VISION + daily 不碰）。设 WAITING:0。
 
-> 📦 第1740~1750轮例行巡检原文已归档 `daily-memories-data/2026-12-22.md`（状态与本轮一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 · ckpt 568000 ✅ · relay v2 693857 / data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · 1-bit 217G · disk 40/81/90）。
+> 📦 第1740~1752轮例行巡检原文已归档 `daily-memories-data/2026-12-22.md`（状态与本轮一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 · ckpt 568000 ✅ · relay v2 693857 / data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · 1-bit 217G · disk 40/81/90）。
 
 > 📦 第1684~1734轮例行巡检原文已归档 `daily-memories-data/2026-12-22.md`（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 · ckpt 566000→568000 ✅ · relay v2 693857 / data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · 1-bit 217G · disk 40/81/90）。
 
