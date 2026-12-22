@@ -2,9 +2,9 @@
 
 WAITING: 0
 
-> ✅ **第1934轮 · 12-23 05:26 · 例行巡检（无新令）**：A/B/C 报告闭环完好（`reports/report_ckpt_analysis_abc_zh.html` 23,879B）· data 0 后台 I/O（无 tokenize/gen_blend/ckpt_exp/pre_blend 进程）· relay v2 **693857** ppid=1 健康 / data loop **3569874** ppid=1 健康（etime 1-20:08）· pretrain 活（rank0 双机 torchrun mamba2 700k · `latest_checkpointed_iteration=576000` ✅ next **578000**）· inbox RUN_ID **366** 未变（mtime Dec12 08:55，posttrain 令非 data）· disk train 90% / user 81% / inference 40% · 1-bit UD-IQ1_S 217G 完好 · S3 分词暂停 · git HEAD==origin/main（32b04d6338，data 线 0 脏）。设 WAITING:0。
+> ✅ **第1935轮 · 12-23 05:29 · 例行巡检（无新令）**：A/B/C 报告闭环完好（`reports/report_ckpt_analysis_abc_zh.html` 23,879B）· data 0 后台 I/O（无 tokenize/gen_blend/ckpt_exp/pre_blend 进程）· relay v2 **693857** ppid=1 健康 / data loop **3569874** ppid=1 健康（etime 1-20:11）· pretrain 活（rank0 双机 torchrun 2003902 · ckpt 576000 ✅ next **578000** · iter≈5761xx · step 7.77-8.36s 无三连>8.0s）· inbox RUN_ID **366** 未变（mtime Dec12 08:55，posttrain 令非 data）· disk train 90% / user 81% / inference 40% · 1-bit UD-IQ1_S 217G 完好 · S3 分词暂停 · git HEAD==origin/main（405a5b271c，0 behind/0 ahead）。设 WAITING:0。
 
-> 📦 第1933轮巡检原文已并入归档（状态一致：A/B/C 闭环 · data 0 后台 I/O · ckpt 576000 ✅ next 578000 · relay 693857 / loop 3569874 健康 · inbox 366 非 data · 1-bit 217G · S3 暂停 · disk 40/81/90）。
+> 📦 第1933/1934轮巡检原文已并入归档（状态一致：A/B/C 闭环 · data 0 后台 I/O · ckpt 576000 ✅ next 578000 · relay 693857 / loop 3569874 健康 · inbox 366 非 data · 1-bit 217G · S3 暂停 · disk 40/81/90）。
 
 > 📦 第1930/1931轮巡检原文已并入归档（状态一致：A/B/C 闭环 · data 0 后台 I/O · ckpt 576000 ✅ next 578000 · relay 693857 / loop 3569874 健康 · inbox 366 非 data · 1-bit 217G · S3 暂停 · disk 40/81/90）。
 
