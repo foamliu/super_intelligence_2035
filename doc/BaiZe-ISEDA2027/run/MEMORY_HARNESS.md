@@ -43,6 +43,8 @@
 > - 🔴 **12-22 15:52 · arm6 五组例行巡检（无新令）+ git 自纠**：arm6 五组串行推进正常（predict/500：deepseek 3 / glm 3 / flash 2 / qwen 1 / kimi 1，均 `--lang en`，gw_proxy 9160-9164 全 UP）。五父进程全活 ppid=1。relay 4104252 健康唯一(ppid=1，etime 6d，RUN 366 只读 posttrain 非本线)。0 本线 runaway。内存 189G 可用/load 28。⚠️ **git 自纠（本线操作失误已诚实记录）**：本轮 `git pull --rebase --autostash` 把别线 posttrain 的 MEMORY 在途改动卷入冲突（`UU MEMORY_POSTTRAIN.md`），已用 `git checkout --ours` 取 origin/main 最新（wake2545）解决 + drop 我的 autostash stash@{0}；其余 MEMORY_VISION/daily-posttrain/daily-vision 已 restore --staged 回 unstaged 在途态。**教训**：共享 NFS 副本上 🚫 用 `--autostash`（会把别线在途改动 stash 再回放）；唤醒同步应 `git fetch` + 只对本线文件 `git checkout origin/main -- <pathspec>`，或 plain `git pull`（fast-forward，遇脏文件会拒绝而非 stash）。ERROR=0。WAITING=1(真外部阻塞：arm6 五组串行 ~4-5 天)。
 
 > - 🔴 **12-22 16:04 · arm6 五组例行巡检（无新令）**：五组父进程全活 ppid=1（deepseek 3316226/qwen 3315942/kimi 3328529/glm 3316315/flash 3316522）、均 `--lang en` 透传、gw_proxy 9160-9164 全响应(HTTP 403=网关在，非故障)。进度（predict json/500，串行 ~7-10min/题）：deepseek 4/glm 3/flash 3/qwen 2/kimi 1（较 16:00 快照 flash 2→3、qwen 1→2，正常推进非停滞）。relay 4104252 健康唯一(ppid=1)。0 本线 runaway(高 RSS ~52G 全 pretrain_launcher 别线 🚫不碰)。内存 177G 可用/load ~31。inbox 无新令(RUN 366 只读 posttrain 非本线)。ERROR=0。WAITING=1(真外部阻塞：arm6 五组串行 ~4-5 天，白天 429 配额需盯)。
+
+> - 🔴 **12-22 16:09 · arm6 五组例行巡检（无新令）+ MEMORY 体积整理**：五组父进程全活 ppid=1、均 `--lang en`、gw_proxy 9160-9164 全响应(HTTP 403=网关在)。进度同 16:04（deepseek 4/qwen 2/kimi 1/glm 3/flash 3，串行 ~7-10min/题，5min 无增量属正常非停滞）。relay 4104252 健康唯一(ppid=1，etime 6d，RUN 366 只读 posttrain 非本线)。0 本线 runaway(高 RSS 全 pretrain_launcher 别线 🚫不碰)。内存 179G 可用/load 37(主 pretrain)。inbox 无新令。**体积整理**：MEMORY 37KB→29KB（已归档 ~500 条 wake 指针合并为 1 行，原文均在 daily-memories-harness/12-15~18 + ARCHIVE）。ERROR=0。WAITING=1(真外部阻塞：arm6 五组串行 ~4-5 天)。
 WAITING: 1
 ETA: (实测 2026-12-18 10:27 刷新(T59) · 主窗口 T2=09:52→now + 短窗 T3=19:57→now · 速度=两时间点有效文件数差÷时长；有效=model_patch 非空；剩余工作=pending+infra(待 resume) · 证据 manifests/eta_t4_20261217.json + eta_compute.py)
           1213_deepseek: ✅✅ **全组收口 + arm5 重 eval 完成 + 报告重出（12-20 21:48，本轮闭合）**：arm5 qiming 重 eval 收口（scan 终扫 0-token=0 / fake patch=0 / empty=18(TIMEOUT wall=1920s output>0) / real=482；旧污染 eval resolved=129=25.8% 已备份 `.BAK_polluted_20261220_204307`）→ `eval_deepseek_6x500.sh` 6 臂全 OK → 报告 `reports/report_harness_6way_deepseek_v4_pro_500_1213_deepseek6x500_zh.html`(7658B) + summary JSON 21:48。**最终 Pass@1 = arm0 307/arm1 318/arm2 314/arm3 312/arm4 302/arm5 402 = 61.4%/63.6%/62.8%/62.4%/60.4%/80.4%**。🔴 **重要反转：deepseek qiming 臂修复后 = 80.4%（全 6 臂最高，比 arm3 高 +18.0pp）** —— 此前 25.8% 系纯 infra（12-14 key 错误 0-token 假 patch 284 例），非 qiming 结构性劣势；qiming「结构性劣势」结论仅对 glm/kimi/flash 成立（45.6%/51.8%/41.0%）。另修 `gen_report_6way_doubao_pro_500.py` 结论措辞（arm5 vs arm3 由硬编码「低」改为带符号「高 ±pp」，避免 qiming 反超时出现「低 -18.0pp」歧义）。
@@ -53,45 +55,7 @@ ETA: (实测 2026-12-18 10:27 刷新(T59) · 主窗口 T2=09:52→now + 短窗 T
                                TB 6x89:      ✅ **12-19 用户令「按计划重跑」· 已全收口+eval+对照报告（12-20 01:2x 交付）**：首轮 1214 只读不动(4.5%/5.6%/19.1%/23.6%/25.8%/25.8%，report 7826B intact)。enableBash 修复=fork commit `dba7a92b69e3f833e7069a2df439a201a4d70839`。✅ 全 6 臂 89/89 dedup 收口(arm5 qiming 串行瓶颈 01:21 收口)。✅ 新增 `gen_report_tb_6x89_rerun.py` 出对照报告 `reports/report_terminalbench_6x89_1219_doubao_tb6x89_zh.html`(5507B)。**首轮→重跑 Pass@1(分母89)：arm0 4.5%→25.8%(+21.3pp)、arm1 5.6%→32.6%(+27.0pp)、arm2 19.1%→23.6%、arm3 23.6%→22.5%、arm4 25.8%→34.8%、arm5 25.8%→23.6%** ⇒ enableBash 修复生效(zhulong-none 大幅回升)。infra 单列(超时为主 arm5=22)，不入能力 Pass@1。12-19 判据①-⑤全达标。
        区间口径: 最快=T2→now 主窗口题/h / 最慢=T3→now 短窗题/h(短窗噪声大，为0退主窗口)；eval+gen_report 固定≈6h(1211 实测 5.7h)。1213 报告已出；kimi eval 中；glm/flash/qwen 依次收口后逐组 eval(错峰：避免多组 docker eval 抢内存)。
                假设(对 ETA 方向): ①白天同事抢 key→429 降并发=延后，夜间爬坡=提前；②arm5 qiming 串行硬瓶颈=延后(qwen 最重 wr267，最大不确定项)；③infra 空patch 二次 resume=延后(已计入 wr)；④key 稳定=提前。逐臂 valid/剩余/速度全表见 manifests/eta_t4_20261217.json。
-          <!-- 📦 wake2643~wake2681 心跳原文 ×39 条（例行巡检，无新令，原文已归档）→ daily-memories-harness/2026-12-18.md。关键保留：glm arm5 infra 实测=28(25 fake 0-token+3 empty 0-token)；glm/flash/qwen arm5 收口后必须 scan --apply 清假 patch(仅 patch+0tok/empty+0tok/empty+0out，🚫 不删 empty+output>0 能力失败) 再 eval。 -->
-          <!-- 📦 wake2682~wake2703 心跳原文 ×22 条（例行巡检，无新令，原文已归档）→ daily-memories-harness/2026-12-18.md 与 2026-12-19.md -->
-          <!-- 📦 wake2705~wake2706 心跳原文 → daily-memories-harness/2026-12-19.md -->
-          <!-- 📦 wake2737~wake2738 心跳原文 → daily-memories-harness/2026-12-19.md -->
-        <!-- 📦 wake2630~wake2633 心跳原文 ×4 条（例行巡检，原文已归档）→ daily-memories-harness/2026-12-18.md -->
-     <!-- 📦 wake2619~wake2633 心跳原文 ×15 条（例行巡检，原文已归档）→ daily-memories-harness/2026-12-18.md -->
-
-<!-- 📦 wake2571~wake2586 心跳原文 ×16 条（例行巡检，原文已归档）→ daily-memories-harness/2026-12-18.md -->
-<!-- 📦 wake2550 关键保留：kept valid 集有 18 例 token>0 但纯 submodule 占位 patch(astropy×14+django×4)⇒ 原 eval 全 not resolved(0/18)=能力失败非 0-token infra，不需重跑，重跑后 Pass@1 报告须披露此 18 例。 -->
-<!-- 📦 wake2545~wake2546 心跳原文（例行巡检，原文已归档）→ daily-memories-harness/2026-12-18.md -->
-    <!-- 📦 wake2538~wake2543 心跳原文 ×6 条（例行巡检，原文已归档）→ daily-memories-harness/2026-12-18.md -->
-<!-- 📦 wake2531~wake2537 心跳原文 ×7 条（例行巡检，原文已归档）→ daily-memories-harness/2026-12-18.md -->
-<!-- 📦 wake2525~wake2530 心跳原文 ×6 条（例行巡检，原文已归档）→ daily-memories-harness/2026-12-18.md -->
-<!-- 📦 wake2524 心跳原文（例行巡检，无新令，续 wake2523：修复 qwen arm2 停滞(同 arm0/arm1 模式)——arm2 1263684 已退出留 63 infra 0-token 空 patch +1 pending ⇒ scan_rerun_queue --arms 2 --apply 删 63 → 重启 run_verified_full(zhulong-policy/low/9112) PID 3723287 resume loaded 500 重跑 64 题；glm arm4 3159395 已正常收口(473+27cap=500 0infra)；1213 eval 5/6 done arm5 qiming docker 版 06:15:56 起 ~16min@06:25 ~13s/it → ~1.7h → 报告 ETA ~08:15；ETA T45 06:25 复测(eta_compute.py)：kimi wr3(0.5h)/glm wr71(18.9~19.0h)/flash wr117(31.4~38.8h)/qwen wr276(144.4~166.8h)、progress 1213 433/439/455/441/406+a5=496✅·qwen 343/323/380/406/405+a5=207·kimi 487/444/496/474/475+a5=417·glm 436/432/469/478/473+a5=375·flash 456/462/485/478/491+a5=339）→ daily-memories-harness/2026-12-18.md -->
-<!-- 📦 wake2523 心跳原文（例行巡检，无新令，续 wake2522：1213 eval 5/6 done arm0-4 全收(resolved 307/318/314/312/302)、arm5 qiming 06:15:56 起 docker 版 swebench eval 进行中(15/496@06:19 ~13s/it → ~1.7h → ~08:05 收)→报告 ETA ~08:15；ETA T44 06:19 复测(eta_compute.py)：kimi wr5(0.8h)/glm wr71(18.9h)/flash wr117(31.1~38.6h)/qwen wr276(143.1~166.0h)、progress 同 wake2522）→ daily-memories-harness/2026-12-18.md -->
-<!-- 📦 wake2522 心跳原文（例行巡检，无新令，续 wake2521：1213 eval 4/6 done arm4 cline-patched 05:12:29 起 PID 1978365 进行中 ~63min 近收、arm5 qiming 将起 ~62min → 报告 ETA ~07:30；ETA 不重测(T43 05:40 后 36min 同口径无实质变化)、progress 同 wake2521）→ daily-memories-harness/2026-12-18.md -->
-<!-- 📦 wake2521 心跳原文（例行巡检，无新令，续 wake2520：1213 eval 4/6 done arm4 cline-patched 05:12:29 起 PID 1978365 进行中 ~59min(将 06:15 收)、arm5 qiming 06:15 起 ~62min 收 → 报告 ETA ~07:30；ETA 不重测(T43 05:40 后 31min 同口径无实质变化)、progress 同 wake2520）→ daily-memories-harness/2026-12-18.md -->
-<!-- 📦 wake2520 心跳原文（例行巡检，无新令，续 wake2519：1213 eval 4/6 done arm4 cline-patched 05:12:29 起进行中 ~26min、T43 05:40 复测 eta_compute.py 刷新 manifests/eta_t4_20261217.json → kimi wr7(1.2h)/glm wr76(20.3~20.5h)/flash wr120(30.7~38.9h)/qwen wr279(150.5~172.6h)、progress 1213 433/439/455/441/406+a5=496✅·qwen 341/321/377/403/405+a5=205·kimi 487/444/496/474/475+a5=414·glm 433/429/469/478/472+a5=372·flash 451/462/485/478/491+a5=338、同口径无实质变化）→ daily-memories-harness/2026-12-18.md -->
-<!-- 📦 wake2519 心跳原文（例行巡检，无新令，续 wake2518：1213 eval 4/6 done arm4 cline-patched 05:12:29 起进行中 ~20min、T42 05:32 复测 eta_compute.py 刷新 manifests/eta_t4_20261217.json → kimi wr8(1.3h)/glm wr76(20.2~20.3h)/flash wr120(30.3~38.7h)/qwen wr279(148.8~171.6h)、progress 1213 433/439/455/441/406+a5=496✅·qwen 341/319/377/402/405+a5=205·kimi 487/444/496/474/475+a5=413·glm 432/429/469/478/471+a5=372·flash 450/462/485/478/491+a5=338、同口径无实质变化）→ daily-memories-harness/2026-12-18.md -->
- <!-- 📦 wake2507~wake2518 心跳原文 ×12 条（例行巡检，原文已归档）→ daily-memories-harness/2026-12-18.md -->
-                                                          <!-- 📦 wake2340~wake2340 心跳原文 ×1 条（例行巡检，原文已归档）→ daily-memories-harness/2026-12-16.md -->
-                                                          <!-- 📦 wake2341~wake2488 心跳原文 ×52 条（例行巡检，原文已归档）→ daily-memories-harness/2026-12-17.md -->
-                                                          <!-- 📦 wake2489~wake2506 心跳原文 ×18 条（例行巡检，原文已归档）→ daily-memories-harness/2026-12-18.md -->
-        <!-- 📦 wake2430~wake2441 心跳原文（12 条例行巡检/已归档）→ daily-memories-harness/2026-12-17.md -->
-         <!-- ✅ 2026-12-17 18:12 wake2441：例行巡检(无新令，续 wake2440)。ETA 用户令(12-17)已交付、TB zhulong-none RCA 已收口不动。✅ ops relay 健康(1 实例)。✅ predict 全活(9 run_verified_full + 5 run_qiming arm5 + 6 adaptive watcher + 38 gw_proxy，均 ppid=1)。0 runaway(本线无 >50GB RSS / >800%CPU，高RSS ~60G 全 pretrain py310 别线)。内存 ~293G 可用、load ~28(主 pretrain)。📊 进度(文件数，收口≈500；a2/a3=zhulong-policy、a4=cline-patched、a5=qiming)：1213 501/501/496/500/501+a5=491(arm0/1/3/4 收口、arm2 剩4、arm5 剩9=最接近收口)、qwen 492/497/464/467/471+a5=195(arm5 剩305 串行硬瓶颈)、kimi 501×5+a5=418(arm0-4 收口、arm5 剩82)、glm 501/449/501/501/417+a5=380(arm1/4/5 瓶颈)、flash 483/484/501/501/501+a5=377(arm0/1/5 瓶颈)。无组 6 臂全收口→不触发 eval(1213 最接近：arm2 剩4 + arm5 剩9)。ERROR=0。WAITING=0。 -->
-        <!-- 📦 wake2437~wake2439 心跳原文(例行巡检，无新令)→ daily-memories-harness/2026-12-17.md -->
-      <!-- 📦 wake2414~wake2429 心跳原文（16 条例行巡检/已归档）→ daily-memories-harness/2026-12-17.md -->
-
-      <!-- 📦 wake2409~wake2413 心跳原文（例行巡检/已归档）→ daily-memories-harness/2026-12-17.md -->
-      <!-- 📦 wake2401~wake2408 心跳原文（例行巡检/已归档）→ daily-memories-harness/2026-12-17.md -->
-<!-- 📦 wake2379~wake2393 心跳原文（例行巡检/已归档）→ daily-memories-harness/2026-12-17.md -->
-<!-- 📦 wake2369~wake2378 心跳原文（例行巡检/已归档）→ daily-memories-harness/2026-12-17.md -->
-<!-- 📦 wake2357~wake2358 心跳原文（例行巡检/已归档）→ daily-memories-harness/2026-12-17.md -->
-<!-- 📦 wake2351~wake2356 心跳原文（例行巡检/已归档）→ daily-memories-harness/2026-12-17.md -->
-<!-- 📦 wake2345~wake2350 心跳原文（例行巡检/已归档）→ daily-memories-harness/2026-12-17.md -->
-<!-- 📦 wake2315~wake2339 心跳原文（例行巡检/已归档）→ daily-memories-harness/2026-12-16.md -->
-<!-- 📦 wake222~wake2314 心跳原文 ×140 条（例行巡检/已归档）→ daily-memories-harness/2026-12-15 与 2026-12-16.md -->
-<!-- 📦 wake2121 归档 → daily-memories-harness/2026-12-15.md -->
-<!-- 📦 wake1851~wake2120 心跳原文 ×12 条（例行巡检/已归档）→ daily-memories-harness/2026-12-13 与 2026-12-14 与 2026-12-15 与 2026-12-16.md -->
+            <!-- 📦 wake1851~wake2681 心跳原文（~500 条例行巡检，均已归档）→ daily-memories-harness/2026-12-15~18.md + ARCHIVE_OPERATOR_HARNESS.md（关键保留：glm arm5 infra=28 已 scan --apply；18 例 submodule 占位=能力失败已披露；ETA 系列复测均过期） -->
 <!-- 📦 方案A 落地详情原文（wake1623/⚡扩并发/ops RUN_ID 367/HEALTH/wake1621/wake1622）→ ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-13 wake1845」节。核心结论：方案A 落地成功，arm1=20/arm0=14/arm5=3shard，六臂 gw_proxy 累计 429=960/1009/522/800/918/161（历史+间歇，非活跃限流），arm1 09:55 一次真实限流被 adaptive 吸收未回滚。-->
 <!-- ⚠️ 历史 policy 口径作废（2026-12-10）：arm4-7 修复前 policy 引擎未加载(轴1)、arm8 误带 policy(轴2)。run3/run1/run2 policy 结论作废已加 INVALID 水印。RCA: reports/report_harness_policy_config_rca_zh.html（B1-B5 VERIFIED；B6 追溯式 PARTIAL） -->
 <!-- 🟡 2026-12-12 用户令 · timeout 口径核实（1800s vs 2400s）— 结论：保持 1800s，影响可控
@@ -111,7 +75,7 @@ ETA: (实测 2026-12-18 10:27 刷新(T59) · 主窗口 T2=09:52→now + 短窗 T
   执行动作：报告中把 wall>=1790 的题单列一列（标 timeout-budget），从能力结论中剥离（铁律2 infra≠能力）。下一轮是否改 2400s 由用户令决定。 -->
 ```
                         PHASE:        Phase 10 · 五组并发评测 ✅ 5/5 全收口出报告(deepseek 1213 61.4/63.6/62.8/62.4/60.4/80.4% · kimi/glm/flash/qwen 全完成 · TB 6×89 enableBash 重跑) + 🔴 qiming 语言消融(flash zh vs en) ✅ 已交付(救回率70% p≈0 语言重要) + 🔴🔴 新增 arm6=qiming 英文 500×5 组(7×500) 已启动五组全量 --lang en 跑中 + 🔴 RSI 硬阻塞 BLOCKED(H200≥130GiB)
-                             当前动作:    12-22 16:04 arm6 五组例行巡检：五组全量 --lang en 稳定推进，gw_proxy 9160-9164 全响应；进度 deepseek 4/glm 3/flash 3/qwen 2/kimi 1（串行正常）。relay 4104252 健康(ppid=1)。0 本线 runaway。内存 177G 可用/load 31。ERROR=0。
+                             当前动作:    12-22 16:09 arm6 五组例行巡检：五组全量 --lang en 稳定推进，gw_proxy 9160-9164 全响应；进度 deepseek 4/qwen 2/kimi 1/glm 3/flash 3（串行正常）。relay 4104252 健康(ppid=1)。0 本线 runaway。内存 179G 可用/load 37。ERROR=0。
                              下一步:   例行巡检 arm6 五组推进(白天 429 配额需盯；infra 空 patch 进 resume)。收口后 eval + 报告(7×500 矩阵 + arm6 vs arm5 逐组配对救回率 + McNemar)。RSI 仍等 H200。
             阻塞:        ① RSI-Infra-Bench 硬阻塞=无 H200 级(≥130GiB) GPU（本机/.12/.29 均 H100 80GB），需用户/运维给硬件或换评测集。② arm6 五组白天 429 配额风险(尤其 deepseek-pro/flash 历史 429 重，需盯)。③ qwen arm2 policy preflight FAIL(7 例无 policy，报告 selfcheck 标未过)。④ qwen arm0 残余 1 quota 题已单列不入分母。
     ERROR_COUNT:  0
