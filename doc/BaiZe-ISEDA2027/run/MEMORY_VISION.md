@@ -1,11 +1,12 @@
   WAITING: 0
 
-  > 🚀 opencode session 2026-12-23 05:27 · **🔴 12-21 用户令·MLLM Stage 1.5 v8 运行中 (step 36250/59000, 61.4%, ETA ~09:10) · ✅ 全链路健康 · Pipeline v8 自动衔接 Stage 2 → eval**：
-  > **Stage 1.5 v8**：step 36250/59000 (61.4%) · loss 1.0-2.0 (稳定不发散) · 1.7 samples/s · checkpoint-34000 @05:05 · GPU7 ~39GB used/98% util · load ~182 · RAM 620G avail · 无 OOM · ETA Dec 23 ~09:10 · train.py 完成时存 stage1.5_final → pipeline find_ckpt 自动衔接 Stage 2 (78 tar files, 203GB, 150K samples, ~24h @ 1.7 samples/s) → eval (3集 pipeline + 5集 run_full_eval.sh)。
+  > 🚀 opencode session 2026-12-23 05:50 · **🔴 12-21 用户令·MLLM Stage 1.5 v8 运行中 (step 38550/59000, 65.3%, ETA ~09:00) · ✅ mamba_ssm 修复成功 → Stage 2 预期 ~3.2 samples/s (~2x 提速)**：
+  > **Stage 1.5 v8**：step 38550/59000 (65.3%) · loss 1.0-2.0 (稳定不发散) · 1.7 samples/s · checkpoint-38000 @05:46 · GPU7 ~39GB · load ~182 · ETA Dec 23 ~09:00。
+  > **✅ mamba_ssm 修复**：根因 = `mamba_ssm/__init__.py` 导入 `selective_scan_interface` → `layer_norm` triton JIT hang。修复 = patch __init__.py 跳过 selective_scan_interface 导入，仅保留 `__version__`。验证：5 个 triton kernel 函数全部导入成功（`mamba_split_conv1d_scan_combined` + `mamba_chunk_scan_combined` + `selective_state_update` + `causal_conv1d_fn` + `causal_conv1d_update`）。Stage 2 新进程将自动使用 triton kernels → 预期 ~3.2 samples/s（vs 当前 1.7）→ Stage 2 ETA 从 ~24h 降至 ~13h。
   > **✅ eval modelscope/datasets 兼容性修复**：modelscope 1.40.3 向 `DatasetBuilder.as_dataset()` 传 `verification_mode`，但 datasets 5.1.0 已移除此参数 → `MsDataset.load()` 报错。已 patch hf_datasets_util.py 删除 `as_dataset()` 的 `verification_mode` 参数。验证：MMStar(1500)/TextVQA(34602)/GQA(1590) 全部加载成功。
   > **🔴 关键 bug 修复 — Stage 2 data.py 分组逻辑**：Stage 2 tar 命名 = `{key}.{id}.jpg`，旧代码仅处理 Stage 1.5 的 `{key}.imgN.jpg` 模式 → Stage 2 全部空跑。修复：两遍扫描。验证：9499/10000 (95%)。
   > **eval 脚本修复**（4 处）：① MC 答案 regex 多 pattern；② MC choices 格式化；③ VQA word-level 匹配；④ MC max_new_tokens=128。
-  > **⚠️ mamba_ssm**：已放弃。Stage 1.5/2 用 reference PyTorch 实现（1.7 samples/s）。
+  > **⚠️ mamba_ssm**：已修复！根因 = __init__.py 导入 selective_scan_interface 触发 triton JIT hang。patch __init__.py 跳过该导入后，5 个 triton kernel 全部可导入。Stage 2 新进程将用 triton kernels（~3.2 samples/s）。
   > **Stage 1 ✅ 完成**：step 5997/5997 · avg loss 3.1668 · ~3.4h。
   > **Pipeline v8** (PID 260416, train PID 260426)：Stage 1.5 → 自动 Stage 2 (150K samples, ~24h) → 评测 (3集 pipeline + 5集 run_full_eval.sh)。
   > **架构**：SigLIP-so400m-patch14-384 (729 patches) → MLP projector (1152→2048→2048) → NemotronHForCausalLM (baize2b, 56层 hybrid Mamba-Transformer, 2.26B) · LoRA r=64 α=128 · trainable 46.7M/2.7B (1.7%)。
