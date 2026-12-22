@@ -3,7 +3,7 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [20:33] **wake2573 · ck20 DONE+L2 跑中 / 🔧修 wait_l2 路径 bug / 🆕ck24 balanced_295k(math+code+general) launched GPU5 / ck21 L2 gsm8k ~5h 无结果(CPU Mamba 极慢) / ck22 42.5% / ck23 4.7% / relay 健康(3990509) / git 0/0 / 无新令**：① **ck20** (magicoder 245K lr=2e-5) ✅DONE step 7684/7684。wait_l2 wrapper 因 **RUN_ROOT 路径 bug**（`SCRIPT_DIR/..` 多上一级 → L2DIR 少 `run/` → 6 tasks 全 `can't open file`）静默失败。**已修** `wait_pid_then_l2.sh`（L2DIR=SCRIPT_DIR/l2_eval_20261216）。手动重起 ck20 L2 eval（PID 34950, gsm8k 跑中）。② **ck21** (hlr3 lr=3e-5) L2 gsm8k PID 4138588 跑中 ~5h 无 results.json（CPU Mamba fallback 无 mamba_ssm/causal_conv1d 极慢，log 停在 loading weights）。③ **ck22** (2ep 200K lr=5e-5) GPU4 step 5200/12244(42.5%) loss=0.57 12.3s/step ETA~20:30 12-23。④ **ck23** (hlr4 lr=7e-5) GPU6 step 290/6122(4.7%) loss=0.39 11.8s/step ETA~16:00 12-23。⑤ **🆕ck24** (balanced_295k = math 195K + magicoder 50K + openhermes 50K, lr=5e-5) GPU5 PID 37361 loading tokenizer。目的=防 MMLU 回退(ck19 mmlu 0.31→0.25)。downloaded OpenHermes-2.5(1M) → sft_openhermes_50k.jsonl → sft_balanced_295k.jsonl。wait_l2 wrapper PID 37362(已修版)。⑥ relay PID 3990509 健康。⑦ L2 总表 20 ckpt 全闭 best=ck19(hlr lr=5e-5) 30.3% target=58.5%。⑧ git 0/0, ops RUN_ID=366 无新令。⑨ GPU4=ck22/GPU5=ck24 loading/GPU6=ck23/GPU7=mllm(非本线)。**下一步**：ck24 训完→wait_l2(已修)自动 L2；ck20 L2 gsm8k 完→推进 5 集；ck21 gsm8k 若仍无结果→考虑 kill+用 GPU 跑。
+> [20:50] **wake2574 · L2 并行化加速 / ck20+ck21 各 6 set 并行跑中(12 proc) / wait_l2.sh 改并行+skip done / mamba_ssm 已装但 CPU-only 无效 / ck22 43% / ck23 5.7% / ck24 0.1% / relay 健康 / git behind1→0 / 无新令**：① **L2 并行化**：ck20(magicoder)+ck21(hlr3) 原各只跑 gsm8k 串行 → **手动并行启动剩余 5 set×2 ckpt = 10 新 proc**（共 12 L2 proc 并行，各 4 OMP thread=48 thread / 128 core OK）。② **wait_pid_then_l2.sh 已改并行版**：6 set 同时跑 + skip 已有 results.json；ck22/23/24 旧 wrapper 已 kill+重起（PID 68237/68284/68329）。③ **mamba_ssm-2.3.2 已装** 但 L2 脚本设 `CUDA_VISIBLE_DEVICES=""` + `sys.modules["causal_conv1d"]=None` ⇒ CPU-only 模式 mamba_ssm 无法 import（需 CUDA）⇒ **仍走 PyTorch fallback 极慢**，并行化是唯一加速手段。④ ck22 step 5260/12244(43%) ETA~20:30 12-23。⑤ ck23 step 350/6122(5.7%) ETA~16:00 12-23。⑥ ck24 step 10/9247(0.1%) ETA~30h+。⑦ relay PID 3990509 健康 RUN_ID=366。⑧ L2 总表 20 ckpt 全闭 best=ck19 30.3% target=58.5%。⑨ git behind 1→pull→0/0。**下一步**：等 12 L2 proc 完→aggregate→看 ck20/ck21 结果；ck22/23/24 训完→parallel L2 auto。
 >
 > 📦 **wake2564–2572（2026-12-22 18:43~20:09 · 心跳 · 已归档）**：ck20 94.6→✅DONE/ck21 97.5→✅DONE→L2 gsm8k 起跑/ck22 38.1→42.5%/ck23 launched→step290；relay 健康(3990509)；git behind 4→0/0。
 >
@@ -61,10 +61,10 @@ WAITING: 0
 | GPU | 用途 | 状态 |
 |:--:|:--|:--|
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
-| 4 | ck22 combined_large 200K 2-epoch lr=5e-5 (PID 3318837) step 5200/12244 (42.5% ETA~20:30 12-23) + wait-L2 wrapper 3934024 | ✅ 训练中 |
-| 5 | ck24 balanced_295k (math+code+general) lr=5e-5 (PID 37361) loading + wait-L2 wrapper 37362(已修版) | ✅ 训练中 |
-| 6 | ck23/hlr4 combined_large 200K lr=7e-5 (PID 4152469) step 290/6122 (4.7% ETA~16:00 12-23) + wait-L2 wrapper 4170944 | ✅ 训练中 |
-| 7 | vision (0 MiB, 0% util) | ⚠️ vision idle |
+| 4 | ck22 combined_large 200K 2-epoch lr=5e-5 (PID 3318837) step 5260/12244 (43% ETA~20:30 12-23) + wait-L2 wrapper 68237(并行版) | ✅ 训练中 |
+| 5 | ck24 balanced_295k (math+code+general) lr=5e-5 (PID 37361) step 10/9247 + wait-L2 wrapper 68329(并行版) | ✅ 训练中 |
+| 6 | ck23/hlr4 combined_large 200K lr=7e-5 (PID 4152469) step 350/6122 (5.7% ETA~16:00 12-23) + wait-L2 wrapper 68284(并行版) | ✅ 训练中 |
+| 7 | vision (21.4GB 100% util) | ⚠️ vision active |
 
 - vLLM venv 持久 `/nas_data/app.e0031982/venvs/vllm_serve`（v0.33.0+torch2.14+cu130+transformers5.20.2）。survey serve 细节（GLM:8096/Mistral:8095/MiniCPM5 parser/skip_special_tokens）见 ARCHIVE_OPERATOR_POSTTRAIN.md。
 

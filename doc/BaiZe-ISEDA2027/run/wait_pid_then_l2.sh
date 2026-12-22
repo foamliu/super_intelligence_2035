@@ -33,18 +33,29 @@ TASKS[mbpp]="baize_l2_hf_mbpp_direct.py"
 TASKS[bbh]="baize_l2_hf_bbh_direct.py"
 TASKS[mmlu]="baize_l2_hf_mmlu_direct.py"
 
+PIDS=()
 for task in gsm8k math humaneval mbpp bbh mmlu; do
   script="${TASKS[$task]}"
   outdir="$OUTBASE/${TAG}_${task}"
   mkdir -p "$outdir"
-  echo "[$(date '+%F %T')] START $TAG $task" >> "$L2LOG"
+  if [ -f "$outdir/results.json" ]; then
+    echo "[$(date '+%F %T')] SKIP $TAG $task (already has results.json)" >> "$L2LOG"
+    continue
+  fi
+  echo "[$(date '+%F %T')] START(parallel) $TAG $task" >> "$L2LOG"
   extra=()
   if [ "$task" = "bbh" ]; then
     extra=(--subtasks boolean_expressions)
   fi
-  CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=4 nice -n 19 python3 "$L2DIR/$script" \
-    --model_path "$MPATH" --limit 100 --outdir "$outdir" "${extra[@]}" >> "$L2LOG" 2>&1
-  echo "[$(date '+%F %T')] DONE $TAG $task rc=$?" >> "$L2LOG"
+  setsid bash -c "CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=4 nice -n 19 python3 '$L2DIR/$script' --model_path '$MPATH' --limit 100 --outdir '$outdir' ${extra[@]:-}" >> "$L2LOG" 2>&1 < /dev/null &
+  PIDS+=($!)
+  sleep 2
+done
+
+echo "[$(date '+%F %T')] Waiting for ${#PIDS[@]} parallel L2 tasks..." >> "$L2LOG"
+for p in "${PIDS[@]}"; do
+  wait "$p"
+  echo "[$(date '+%F %T')] task PID=$p done rc=$?" >> "$L2LOG"
 done
 
 echo "[$(date '+%F %T')] ALL DONE $TAG" >> "$L2LOG"
