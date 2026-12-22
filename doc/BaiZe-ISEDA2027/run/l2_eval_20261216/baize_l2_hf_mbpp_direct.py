@@ -7,7 +7,7 @@ CPU only, nice 19, OMP_NUM_THREADS=4 — must not affect training.
 """
 import argparse, json, os, re, subprocess, sys, time
 os.environ["CUDA_VISIBLE_DEVICES"] = ""
-import sys; sys.modules["causal_conv1d"] = None; sys.modules["causal_conv1d_cuda"] = None
+import sys; sys.modules["causal_conv1d"] = None; sys.modules["causal_conv1d_cuda"] = None; sys.modules["mamba_ssm"] = None
 import pyarrow.ipc as ipc
 import torch
 torch.set_num_threads(8)
