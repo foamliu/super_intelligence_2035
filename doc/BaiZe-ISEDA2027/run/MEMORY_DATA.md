@@ -2,9 +2,9 @@
 
 WAITING: 0
 
-> ✅ **第1961轮 · 12-23 07:36 · 例行巡检（无新令）**：A/B/C 报告闭环完好 · data 0 后台 I/O（无 tokenize/gen_blend/pre_blend/ckpt_exp/hf_transfer 进程）· relay v2 **693857** ppid=1 健康（单实例，etime 6-12:47）/ data loop **3569874** ppid=1 健康（etime 1-22:16）· pretrain 活（mamba2 700k 双机 rank0=.12 2003902 · ckpt 最新 **576000** ✅ next **578000**）· inbox RUN_ID **366** 未变（mtime Dec12 08:55，posttrain 令非 data · .last_run_id.12=366）· disk train 90% / user 81% / inference 40% · 1-bit UD-IQ1_S 217G 5 shard 0 incomplete 完好 · S3 分词暂停 · git HEAD==origin/main（bb26b2937f，他线脏文件不碰）。设 WAITING:0。
+> ✅ **第1962轮 · 12-23 07:40 · 例行巡检（无新令）**：A/B/C 报告闭环完好 · data 0 后台 I/O（无 tokenize/gen_blend/pre_blend/ckpt_exp 进程）· relay v2 **693857** ppid=1 健康（单实例，etime 6-12:54）/ data loop **3569874** ppid=1 健康（etime 1-22:23）· pretrain 活（mamba2 700k 双机 rank0=.12 2003902 · ckpt 最新 **576000** ✅ next **578000**）· inbox RUN_ID **366** 未变（mtime Dec12 08:55，posttrain 令非 data）· disk train 90% / user 81% / inference 40% · 1-bit UD-IQ1_S 完好（/nas_inference 18T，0 .incomplete）· S3 分词暂停 · git HEAD==origin/main（0/0，他线脏文件不碰）。设 WAITING:0。
 
-> 📦 第1955~1960轮例行巡检原文已并入归档（6 轮状态一致：A/B/C 闭环 · data 0 后台 I/O · ckpt 576000 ✅ next 578000 · relay 693857 / loop 3569874 健康 · inbox 366 非 data · 1-bit 217G · S3 暂停 · disk 40/81/90）。
+> 📦 第1955~1961轮例行巡检原文已并入归档（7 轮状态一致：A/B/C 闭环 · data 0 后台 I/O · ckpt 576000 ✅ next 578000 · relay 693857 / loop 3569874 健康 · inbox 366 非 data · 1-bit 217G · S3 暂停 · disk 40/81/90）。
 
 > 📦 第1940~1951轮例行巡检原文已并入归档（12 轮状态一致：A/B/C 闭环 · data 0 后台 I/O · ckpt 576000 ✅ next 578000 · relay 693857 / loop 3569874 健康 · inbox 366 非 data · 1-bit 217G · S3 暂停 · disk 40/81/90）。
 
@@ -146,7 +146,7 @@ WAITING: 0
 ```
 PHASE:        例行巡检（A/B/C 已闭环，无新令）
   已完成:       ckpt 分析实验 A/B/C 全量闭环(2.2203B/323张量 · α 9点6.39→3.50→4.0-4.4无α<2 · ΔW 5对rel_delta1.95收敛未冻结) · **A/B/C 中文 HTML 报告(内联SVG) 12-22 ✅** · git 事故恢复 SUCCESS · cimi MCP 健康 · 1-bit UD-IQ1_S 下载(217G) · llama.cpp CPU 测速 · S3 调研报告 · D1+D2 全部完成 · CPU 微调工具调研 12-19 · ops relay v2 健康(PID 693857)
-                     当前动作:     例行巡检（第1961轮）：A/B/C 报告已闭环 + pretrain 训练进程活(mamba2 700k · ckpt 576000 ✅ next 578000) + relay v2 693857 / data loop 3569874 健康 · data 0 后台 I/O
+                     当前动作:     例行巡检（第1962轮）：A/B/C 报告已闭环 + pretrain 训练进程活(mamba2 700k · ckpt 576000 ✅ next 578000) + relay v2 693857 / data loop 3569874 健康 · data 0 后台 I/O
                      下一步:       等新用户令；S3 分词等 S2 完成(~2027-01-03)后恢复；1-bit 保持不动
                 阻塞:         无
 ```
