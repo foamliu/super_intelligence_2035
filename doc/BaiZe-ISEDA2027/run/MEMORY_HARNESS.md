@@ -31,7 +31,7 @@
 > <!-- 📦 12-22 10:05~10:06 例行巡检心跳原文 ×2 条（无新令，flash en r3 收口 60/60=53real+2ability+5infra-403 · 起 r4 resume PID 859043 重跑 5 infra，原文已归档）→ daily-memories-harness/2026-12-22.md -->
 > <!-- 📦 10:13 心跳原文 → daily-memories-harness/2026-12-22.md -->
 > <!-- 📦 10:20/10:28/10:34 例行巡检心跳原文 ×3 条（r4 resume 起跑/备好 eval+报告脚本/60 题口径修正 54real+2ability+4infra，原文已归档）→ daily-memories-harness/2026-12-22.md -->
-> - 🔴 **10:45 · 例行巡检（无新令）**：r4 自协调 resume(PID 859043 ppid=1，子进程 859057 run_qiming_predict --lang en)活 attempt 1/48，**已救回 2/5**：django-17084(71436B rc=0) + matplotlib-25311(3711B 但 wall=1920s TIMEOUT，patch 非空仍计入救回)。当前 [3/5] matplotlib-25775 预测中(10:43:07 起)。剩 3 infra(matplotlib-25775/23476 + scikit-learn-25232)。对账 60/60 = **55 real + 2 ability + 3 infra**。relay 4104252 健康唯一、内存 avail ~194G、0 本线 runaway(高 RSS 全 pretrain/torch 别线)、inbox 无新令(RUN_ID 366 旧已闭)。ERROR=0。WAITING=1(真外部阻塞：r4 resume 串行重跑 + flash key 403 quota)。
+> - 🔴 **10:57 · 例行巡检（无新令）**：r4 自协调 resume(PID 859043 ppid=1，子进程 859057 run_qiming_predict --lang en)活 attempt 1/48，**已救回 2/5**：django-17084(71436B rc=0) + matplotlib-25311(3711B 但 wall=1920s TIMEOUT，patch 非空仍计入救回)。当前 [3/5] matplotlib-25775 预测中(10:43:07 起，timeout 1800s ⇒ ~11:13 出)。剩 3 infra(matplotlib-25775/23476 + scikit-learn-25232)。对账 60/60 = **55 real + 2 ability + 3 infra**。relay 4104252 健康唯一(ppid=1)、内存 avail ~197G、0 本线 runaway(859057 仅 47MB RSS)、inbox 无新令(RUN_ID 366 旧已闭)。ERROR=0。WAITING=1(真外部阻塞：r4 resume 串行重跑 + flash key 403 quota)。
 
 WAITING: 1
 ETA: (实测 2026-12-18 10:27 刷新(T59) · 主窗口 T2=09:52→now + 短窗 T3=19:57→now · 速度=两时间点有效文件数差÷时长；有效=model_patch 非空；剩余工作=pending+infra(待 resume) · 证据 manifests/eta_t4_20261217.json + eta_compute.py)
