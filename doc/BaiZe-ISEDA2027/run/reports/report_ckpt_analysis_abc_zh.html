@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Baize-2B 检查点分析实验 A/B/C 报告</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; margin: 20px; background: #f5f5f5; color: #333; }
+.container { max-width: 1200px; margin: 0 auto; }
+h1 { color: #1a1a2e; border-bottom: 3px solid #16213e; padding-bottom: 10px; }
+h2 { color: #16213e; margin-top: 32px; }
+.summary-box { background: white; border-radius: 8px; padding: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin: 15px 0; }
+table { width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin: 12px 0; font-size: 13px; }
+th, td { padding: 8px 12px; text-align: center; border-bottom: 1px solid #eee; }
+th { background: #16213e; color: white; font-weight: 600; }
+tr:hover { background: #f8f9fa; }
+.chart-container { background: white; border-radius: 8px; padding: 18px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin: 15px 0; }
+.info-box { background: #e8f4f8; border-left: 4px solid #3498db; padding: 12px 15px; margin: 10px 0; border-radius: 0 6px 6px 0; font-size: 14px; }
+.warn-box { background: #fff3cd; border-left: 4px solid #f1c40f; padding: 12px 15px; margin: 10px 0; border-radius: 0 6px 6px 0; font-size: 14px; }
+code { background: #f0f0f0; padding: 2px 6px; border-radius: 3px; font-size: 12px; }
+ul { line-height: 1.7; }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Baize-2B 检查点分析实验 A/B/C 报告</h1>
+<div class="info-box">
+<b>生成时间</b>: 2026-12-22<br>
+<b>数据来源</b>（只读引用，不重算）：<code>data/ckpt_expA_structure.json</code> · <code>data/ckpt_expBC_summary.json</code>（B 9 点 + C 5 对）· 原始分点 <code>data/ckpt_expB_alpha/{9 点}.json</code> · <code>data/ckpt_expC_delta/{5 对}.json</code><br>
+<b>实验范围</b>: A 结构清单（2.2203B / 323 张量）· B α 谱（WeightWatcher 0.7.7，9 点 2000→540000）· C 差异轨迹（modeldelta 口径，5 对）<br>
+<b>操作类型</b>: 纯 CPU（<code>nice -n 19</code> + <code>ionice -c 3</code> + <code>CUDA_VISIBLE_DEVICES=""</code>），不占 GPU
+</div>
+
+<div class="summary-box">
+<h2>一句话结论</h2>
+<ul>
+<li><b>实验 A（结构）</b>：Baize-2B = <b>2.2203B 参数 / 323 张量 / 56 层</b>（24 mamba2 + 4 attention + 28 mlp），全 BF16（仅 mamba D 向量 F32）。参数占比 mlp 42.3% &gt; mamba 31.9% &gt; embedding+lm_head 23.9% &gt; attention 1.9%。</li>
+<li><b>实验 B（α 谱）</b>：α 均值 <b>6.39（iter 2000 近随机）→ 3.50（iter 10000 迅速结构化）→ 3.9–4.4（50k–540k 平台）</b>，std 4.7→~1.2。最大变化在前 10k 步；之后无 α&lt;2 持续恶化 = 无过拟合迹象。</li>
+<li><b>实验 C（差异）</b>：base(2000)→latest(540000) = <b>rel_delta 1.95 / cosine 0.034</b>（538k 步全量重写，EXTREME）。相邻 100k 窗 rel_delta <b>0.97→0.84 递减、cosine 0.49→0.62 递增</b> = 收敛信号明确但尚未冻结。</li>
+<li><b>吞吐红线</b>：实验 B 4 线程曾在 10:46 触发一次 3 连 &gt;8.0s，已降线程 4→2，其后无三连 &gt;8.0、未造成持续劣化。</li>
+</ul>
+</div>
+
+<h2>1. 实验 A — 结构清单</h2>
+<p>工具：本机 <code>safetensors</code>（header-only 读）。两个端点（hf_iter_540000 / hf_iter_2000）结构逐字节一致，各 <b>323</b> 张量、<b>2.2203B</b>（2,220,268,032）参数、读 header 0.484s。</p>
+<table><thead><tr><th>层分类（JSON 字段）</th><th>张量数</th><th>参数量</th><th>备注</th></tr></thead><tbody><tr><td>mlp（up/down_proj）</td><td>56</td><td>939.5M</td><td>28 层 × (up 2048×8192 + down 8192×2048)</td></tr><tr><td>mamba（SSM 投影+小向量）</td><td>144</td><td>708.5M</td><td>24 层；主体为 in_proj 10304×2048 + out_proj 2048×4096，另有 conv1d/A_log/D/dt_bias/norm 小张量</td></tr><tr><td>embedding</td><td>1</td><td>265.0M</td><td>129408×2048</td></tr><tr><td>lm_head</td><td>1</td><td>265.0M</td><td>129408×2048（与 embedding 同参数量）</td></tr><tr><td>attention（q/k/v/o_proj）</td><td>16</td><td>41.9M</td><td>4 层；q 2048×2048(16 头)、k/v 512×2048(4 头 GQA)</td></tr><tr><td>norm（RMSNorm）</td><td>81</td><td>0.2M</td><td>层归一化，参数量可忽略</td></tr><tr><td>other</td><td>24</td><td>0.0M</td><td>mamba D 向量等，BF16/F32 混合</td></tr></tbody></table>
+<div class="chart-container">
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="360" viewBox="0 0 920 360" style="background:white;border-radius:8px;">
+<text x="460.0" y="24" text-anchor="middle" font-size="15" font-weight="bold" fill="#16213e">实验 A · 层分类参数量（M = 10⁶；总 2.2203B / 2,220,268,032）</text>
+<line x1="86" y1="300.0" x2="820" y2="300.0" stroke="#e0e0e0" stroke-width="1"/>
+<text x="78" y="304.0" text-anchor="end" font-size="10" fill="#666">0M</text>
+<line x1="86" y1="249.2" x2="820" y2="249.2" stroke="#e0e0e0" stroke-width="1"/>
+<text x="78" y="253.2" text-anchor="end" font-size="10" fill="#666">200M</text>
+<line x1="86" y1="198.4" x2="820" y2="198.4" stroke="#e0e0e0" stroke-width="1"/>
+<text x="78" y="202.4" text-anchor="end" font-size="10" fill="#666">400M</text>
+<line x1="86" y1="147.6" x2="820" y2="147.6" stroke="#e0e0e0" stroke-width="1"/>
+<text x="78" y="151.6" text-anchor="end" font-size="10" fill="#666">600M</text>
+<line x1="86" y1="96.8" x2="820" y2="96.8" stroke="#e0e0e0" stroke-width="1"/>
+<text x="78" y="100.8" text-anchor="end" font-size="10" fill="#666">800M</text>
+<line x1="86" y1="46.0" x2="820" y2="46.0" stroke="#e0e0e0" stroke-width="1"/>
+<text x="78" y="50.0" text-anchor="end" font-size="10" fill="#666">1000M</text>
+<rect x="127.3" y="61.4" width="100.9" height="238.6" fill="#2ecc71" rx="3"/>
+<text x="177.8" y="55.4" text-anchor="middle" font-size="11" font-weight="bold" fill="#333">939.5M</text>
+<text x="177.8" y="318" text-anchor="middle" font-size="10.5" fill="#444">mlp</text>
+<text x="177.8" y="331" text-anchor="middle" font-size="9.5" fill="#888">42.32%</text>
+<rect x="310.8" y="120.0" width="100.9" height="180.0" fill="#3498db" rx="3"/>
+<text x="361.2" y="114.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#333">708.5M</text>
+<text x="361.2" y="318" text-anchor="middle" font-size="10.5" fill="#444">mamba</text>
+<text x="361.2" y="331" text-anchor="middle" font-size="9.5" fill="#888">31.91%</text>
+<rect x="494.3" y="165.4" width="100.9" height="134.6" fill="#9b59b6" rx="3"/>
+<text x="544.8" y="159.4" text-anchor="middle" font-size="11" font-weight="bold" fill="#333">530.1M</text>
+<text x="544.8" y="318" text-anchor="middle" font-size="10.5" fill="#444">embedding+lm_head</text>
+<text x="544.8" y="331" text-anchor="middle" font-size="9.5" fill="#888">23.87%</text>
+<rect x="677.8" y="289.3" width="100.9" height="10.7" fill="#e74c3c" rx="3"/>
+<text x="728.2" y="283.3" text-anchor="middle" font-size="11" font-weight="bold" fill="#333">41.9M</text>
+<text x="728.2" y="318" text-anchor="middle" font-size="10.5" fill="#444">attention</text>
+<text x="728.2" y="331" text-anchor="middle" font-size="9.5" fill="#888">1.89%</text>
+</svg>
+</div>
+
+<h2>2. 实验 B — 训练健康度 α 谱</h2>
+<p>方法：<code>weightwatcher.WeightWatcher().analyze(min_evals=50, max_N=50000, svd_method='fast')</code>，对每个 Linear 层拟合 ESD 幂律 α。9 个采样点。</p>
+<table><thead><tr><th>iter</th><th>α 均值</th><th>α std</th><th>α<2</th><th>2≤α<6</th><th>α>6</th><th>attention(16)</th><th>mamba(48)</th><th>mlp(56)</th></tr></thead><tbody><tr><td>2,000</td><td>6.389</td><td>4.717</td><td>4</td><td>64</td><td>52</td><td>11.91</td><td>4.99</td><td>6.01</td></tr><tr><td>10,000</td><td>3.502</td><td>1.067</td><td>4</td><td>115</td><td>1</td><td>3.44</td><td>3.54</td><td>3.49</td></tr><tr><td>50,000</td><td>3.961</td><td>0.956</td><td>5</td><td>112</td><td>3</td><td>3.01</td><td>4.25</td><td>3.99</td></tr><tr><td>100,000</td><td>4.295</td><td>1.108</td><td>4</td><td>106</td><td>10</td><td>2.98</td><td>4.36</td><td>4.62</td></tr><tr><td>200,000</td><td>4.315</td><td>1.301</td><td>6</td><td>100</td><td>14</td><td>2.96</td><td>4.43</td><td>4.61</td></tr><tr><td>300,000</td><td>4.319</td><td>1.326</td><td>7</td><td>98</td><td>15</td><td>2.89</td><td>4.43</td><td>4.64</td></tr><tr><td>400,000</td><td>4.432</td><td>1.334</td><td>7</td><td>97</td><td>16</td><td>3.02</td><td>4.51</td><td>4.76</td></tr><tr><td>500,000</td><td>3.893</td><td>1.167</td><td>6</td><td>104</td><td>10</td><td>2.92</td><td>3.99</td><td>4.09</td></tr><tr><td>540,000</td><td>4.243</td><td>1.386</td><td>8</td><td>97</td><td>15</td><td>2.92</td><td>4.29</td><td>4.58</td></tr></tbody></table>
+<div class="chart-container">
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="420" viewBox="0 0 920 420" style="background:white;border-radius:8px;">
+<text x="460.0" y="24" text-anchor="middle" font-size="15" font-weight="bold" fill="#16213e">实验 B · α 谱随训练步数演化（x 轴 log10(iter)）</text>
+<line x1="78" y1="330.0" x2="890" y2="330.0" stroke="#e0e0e0" stroke-width="1"/>
+<text x="70" y="334.0" text-anchor="end" font-size="10" fill="#666">α=0</text>
+<line x1="78" y1="286.3" x2="890" y2="286.3" stroke="#e0e0e0" stroke-width="1"/>
+<text x="70" y="290.3" text-anchor="end" font-size="10" fill="#666">α=2</text>
+<line x1="78" y1="242.6" x2="890" y2="242.6" stroke="#e0e0e0" stroke-width="1"/>
+<text x="70" y="246.6" text-anchor="end" font-size="10" fill="#666">α=4</text>
+<line x1="78" y1="198.9" x2="890" y2="198.9" stroke="#e0e0e0" stroke-width="1"/>
+<text x="70" y="202.9" text-anchor="end" font-size="10" fill="#666">α=6</text>
+<line x1="78" y1="155.2" x2="890" y2="155.2" stroke="#e0e0e0" stroke-width="1"/>
+<text x="70" y="159.2" text-anchor="end" font-size="10" fill="#666">α=8</text>
+<line x1="78" y1="111.5" x2="890" y2="111.5" stroke="#e0e0e0" stroke-width="1"/>
+<text x="70" y="115.5" text-anchor="end" font-size="10" fill="#666">α=10</text>
+<line x1="78" y1="67.8" x2="890" y2="67.8" stroke="#e0e0e0" stroke-width="1"/>
+<text x="70" y="71.8" text-anchor="end" font-size="10" fill="#666">α=12</text>
+<line x1="78.0" y1="330" x2="78.0" y2="335" stroke="#999" stroke-width="1"/>
+<text x="78.0" y="350" text-anchor="middle" font-size="9.5" fill="#555">2k</text>
+<line x1="311.4" y1="330" x2="311.4" y2="335" stroke="#999" stroke-width="1"/>
+<text x="311.4" y="350" text-anchor="middle" font-size="9.5" fill="#555">10k</text>
+<line x1="544.9" y1="330" x2="544.9" y2="335" stroke="#999" stroke-width="1"/>
+<text x="544.9" y="350" text-anchor="middle" font-size="9.5" fill="#555">50k</text>
+<line x1="645.4" y1="330" x2="645.4" y2="335" stroke="#999" stroke-width="1"/>
+<text x="645.4" y="350" text-anchor="middle" font-size="9.5" fill="#555">100k</text>
+<line x1="745.9" y1="330" x2="745.9" y2="335" stroke="#999" stroke-width="1"/>
+<text x="745.9" y="350" text-anchor="middle" font-size="9.5" fill="#555">200k</text>
+<line x1="804.7" y1="330" x2="804.7" y2="335" stroke="#999" stroke-width="1"/>
+<text x="804.7" y="350" text-anchor="middle" font-size="9.5" fill="#555">300k</text>
+<line x1="846.5" y1="330" x2="846.5" y2="335" stroke="#999" stroke-width="1"/>
+<text x="846.5" y="350" text-anchor="middle" font-size="9.5" fill="#555">400k</text>
+<line x1="878.8" y1="330" x2="878.8" y2="335" stroke="#999" stroke-width="1"/>
+<text x="878.8" y="350" text-anchor="middle" font-size="9.5" fill="#555">500k</text>
+<line x1="890.0" y1="330" x2="890.0" y2="335" stroke="#999" stroke-width="1"/>
+<text x="890.0" y="350" text-anchor="middle" font-size="9.5" fill="#555">540k</text>
+<line x1="78" y1="286.3" x2="890" y2="286.3" stroke="#e74c3c" stroke-width="1" stroke-dasharray="4,4"/>
+<text x="82" y="282.3" font-size="9.5" fill="#e74c3c">α=2（过拟合区下沿·仅 dense 经验，不套 mamba2）</text>
+<polyline points="78.0,69.7 311.4,254.9 544.9,264.2 645.4,264.9 745.9,265.4 804.7,266.9 846.5,264.0 878.8,266.3 890.0,266.3" fill="none" stroke="#e74c3c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="78.0,221.0 311.4,252.8 544.9,237.2 645.4,234.7 745.9,233.3 804.7,233.3 846.5,231.4 878.8,242.9 890.0,236.3" fill="none" stroke="#3498db" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="78.0,198.7 311.4,253.7 544.9,242.9 645.4,229.2 745.9,229.3 804.7,228.7 846.5,225.9 878.8,240.6 890.0,229.9" fill="none" stroke="#2ecc71" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="78.0,190.4 311.4,253.5 544.9,243.5 645.4,236.2 745.9,235.7 804.7,235.6 846.5,233.2 878.8,244.9 890.0,237.3" fill="none" stroke="#16213e" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="78.0" cy="69.7" r="2.2" fill="#16213e"/>
+<circle cx="311.4" cy="254.9" r="2.2" fill="#16213e"/>
+<circle cx="544.9" cy="264.2" r="2.2" fill="#16213e"/>
+<circle cx="645.4" cy="264.9" r="2.2" fill="#16213e"/>
+<circle cx="745.9" cy="265.4" r="2.2" fill="#16213e"/>
+<circle cx="804.7" cy="266.9" r="2.2" fill="#16213e"/>
+<circle cx="846.5" cy="264.0" r="2.2" fill="#16213e"/>
+<circle cx="878.8" cy="266.3" r="2.2" fill="#16213e"/>
+<circle cx="890.0" cy="266.3" r="2.2" fill="#16213e"/>
+<circle cx="78.0" cy="221.0" r="2.2" fill="#16213e"/>
+<circle cx="311.4" cy="252.8" r="2.2" fill="#16213e"/>
+<circle cx="544.9" cy="237.2" r="2.2" fill="#16213e"/>
+<circle cx="645.4" cy="234.7" r="2.2" fill="#16213e"/>
+<circle cx="745.9" cy="233.3" r="2.2" fill="#16213e"/>
+<circle cx="804.7" cy="233.3" r="2.2" fill="#16213e"/>
+<circle cx="846.5" cy="231.4" r="2.2" fill="#16213e"/>
+<circle cx="878.8" cy="242.9" r="2.2" fill="#16213e"/>
+<circle cx="890.0" cy="236.3" r="2.2" fill="#16213e"/>
+<circle cx="78.0" cy="198.7" r="2.2" fill="#16213e"/>
+<circle cx="311.4" cy="253.7" r="2.2" fill="#16213e"/>
+<circle cx="544.9" cy="242.9" r="2.2" fill="#16213e"/>
+<circle cx="645.4" cy="229.2" r="2.2" fill="#16213e"/>
+<circle cx="745.9" cy="229.3" r="2.2" fill="#16213e"/>
+<circle cx="804.7" cy="228.7" r="2.2" fill="#16213e"/>
+<circle cx="846.5" cy="225.9" r="2.2" fill="#16213e"/>
+<circle cx="878.8" cy="240.6" r="2.2" fill="#16213e"/>
+<circle cx="890.0" cy="229.9" r="2.2" fill="#16213e"/>
+<circle cx="78.0" cy="190.4" r="2.2" fill="#16213e"/>
+<circle cx="311.4" cy="253.5" r="2.2" fill="#16213e"/>
+<circle cx="544.9" cy="243.5" r="2.2" fill="#16213e"/>
+<circle cx="645.4" cy="236.2" r="2.2" fill="#16213e"/>
+<circle cx="745.9" cy="235.7" r="2.2" fill="#16213e"/>
+<circle cx="804.7" cy="235.6" r="2.2" fill="#16213e"/>
+<circle cx="846.5" cy="233.2" r="2.2" fill="#16213e"/>
+<circle cx="878.8" cy="244.9" r="2.2" fill="#16213e"/>
+<circle cx="890.0" cy="237.3" r="2.2" fill="#16213e"/>
+<line x1="84" y1="44" x2="106" y2="44" stroke="#16213e" stroke-width="3"/>
+<text x="112" y="48" font-size="11" fill="#333">α 均值</text>
+<line x1="214" y1="44" x2="236" y2="44" stroke="#e74c3c" stroke-width="3"/>
+<text x="242" y="48" font-size="11" fill="#333">attention(16)</text>
+<line x1="344" y1="44" x2="366" y2="44" stroke="#3498db" stroke-width="3"/>
+<text x="372" y="48" font-size="11" fill="#333">mamba(48)</text>
+<line x1="474" y1="44" x2="496" y2="44" stroke="#2ecc71" stroke-width="3"/>
+<text x="502" y="48" font-size="11" fill="#333">mlp(56)</text>
+<text x="84.0" y="63.7" font-size="9.5" fill="#e74c3c">attention(2000)=11.91 近随机</text>
+</svg>
+</div>
+<div class="warn-box">
+<b>⚠️ 大前提（必须写）</b>：WeightWatcher 的 α 判据在 <b>dense transformer</b> 上验证；<b>mamba2 的 in/out_proj 是 SSM 投影，其 ESD 幂律行为无公开结论</b>。因此本实验只做「同架构不同 step 横向自比」，不套「α≈2 最优」绝对线。attention 层 α≈2.9 接近 dense 经验最优区，但这是 dense 结论，对 Nemotron-H 混合架构不作外推。
+</div>
+<div class="warn-box">
+<b>500k 轻微回落（mamba 4.51→3.99、mlp 4.76→4.09）</b>：幅度 &lt; 本点 α std（~1.2），判为噪声级波动，不作"能力退化"结论。α&lt;2 的层数始终 ≤8/120，且全是 head_dim=128 的小 attention 矩阵，属拟合不稳而非过拟合。
+</div>
+
+<h2>3. 实验 C — ckpt 差异轨迹</h2>
+<p>方法：native safetensors 流式逐张量读（等价 modeldelta 的 ΔW/‖W‖ + 余弦 + 有效秩）。诊断标签按 modeldelta 阈值（&lt;1.5% SURGICAL / 1.5-5% STANDARD / 5-12% HEAVY / &gt;12% EXTREME）。</p>
+<table><thead><tr><th>区间</th><th>mean rel_delta</th><th>max rel_delta</th><th>mean cosine</th><th>标签</th><th>mlp(56)</th><th>mamba(48)</th><th>attention(16)</th></tr></thead><tbody><tr><td>100k→200k</td><td>0.966</td><td>1.131</td><td>0.4890</td><td>EXTREME</td><td>0.982</td><td>0.932</td><td>1.040</td></tr><tr><td>200k→300k</td><td>0.920</td><td>1.328</td><td>0.5707</td><td>EXTREME</td><td>0.911</td><td>0.866</td><td>1.140</td></tr><tr><td>300k→400k</td><td>0.887</td><td>1.250</td><td>0.5759</td><td>EXTREME</td><td>0.879</td><td>0.837</td><td>1.095</td></tr><tr><td>400k→500k</td><td>0.836</td><td>1.227</td><td>0.6237</td><td>EXTREME</td><td>0.828</td><td>0.777</td><td>1.062</td></tr><tr><td>2000→540k（全量 538k 步）</td><td>1.952</td><td>3.523</td><td>0.0336</td><td>EXTREME</td><td>2.159</td><td>1.975</td><td>1.263</td></tr></tbody></table>
+<div class="chart-container">
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="420" viewBox="0 0 920 420" style="background:white;border-radius:8px;">
+<text x="460.0" y="24" text-anchor="middle" font-size="15" font-weight="bold" fill="#16213e">实验 C · 相邻 100k 窗权重差异轨迹（rel_delta 左轴 / cosine 右轴）</text>
+<line x1="86" y1="330.0" x2="820" y2="330.0" stroke="#e0e0e0" stroke-width="1"/>
+<text x="78" y="334.0" text-anchor="end" font-size="10" fill="#3498db">0.80</text>
+<line x1="86" y1="259.0" x2="820" y2="259.0" stroke="#e0e0e0" stroke-width="1"/>
+<text x="78" y="263.0" text-anchor="end" font-size="10" fill="#3498db">0.85</text>
+<line x1="86" y1="188.0" x2="820" y2="188.0" stroke="#e0e0e0" stroke-width="1"/>
+<text x="78" y="192.0" text-anchor="end" font-size="10" fill="#3498db">0.90</text>
+<line x1="86" y1="117.0" x2="820" y2="117.0" stroke="#e0e0e0" stroke-width="1"/>
+<text x="78" y="121.0" text-anchor="end" font-size="10" fill="#3498db">0.95</text>
+<line x1="86" y1="46.0" x2="820" y2="46.0" stroke="#e0e0e0" stroke-width="1"/>
+<text x="78" y="50.0" text-anchor="end" font-size="10" fill="#3498db">1.00</text>
+<text x="828" y="334.0" font-size="10" fill="#e67e22">0.45</text>
+<text x="828" y="272.3" font-size="10" fill="#e67e22">0.50</text>
+<text x="828" y="210.5" font-size="10" fill="#e67e22">0.55</text>
+<text x="828" y="148.8" font-size="10" fill="#e67e22">0.60</text>
+<text x="828" y="87.0" font-size="10" fill="#e67e22">0.65</text>
+<text x="177.8" y="350" text-anchor="middle" font-size="10" fill="#555">100k→200k</text>
+<text x="361.2" y="350" text-anchor="middle" font-size="10" fill="#555">200k→300k</text>
+<text x="544.8" y="350" text-anchor="middle" font-size="10" fill="#555">300k→400k</text>
+<text x="728.2" y="350" text-anchor="middle" font-size="10" fill="#555">400k→500k</text>
+<polyline points="177.8,94.5 361.2,160.2 544.8,206.2 728.2,279.2" fill="none" stroke="#3498db" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="177.8,281.8 361.2,181.0 544.8,174.6 728.2,115.5" fill="none" stroke="#e67e22" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="177.8" cy="94.5" r="3" fill="#3498db"/>
+<text x="177.75" y="87.5" text-anchor="middle" font-size="9.5" fill="#3498db">46.966</text>
+<circle cx="361.2" cy="160.2" r="3" fill="#3498db"/>
+<text x="361.25" y="153.2" text-anchor="middle" font-size="9.5" fill="#3498db">46.920</text>
+<circle cx="544.8" cy="206.2" r="3" fill="#3498db"/>
+<text x="544.75" y="199.2" text-anchor="middle" font-size="9.5" fill="#3498db">46.887</text>
+<circle cx="728.2" cy="279.2" r="3" fill="#3498db"/>
+<text x="728.25" y="272.2" text-anchor="middle" font-size="9.5" fill="#3498db">46.836</text>
+<circle cx="177.8" cy="281.8" r="3" fill="#e67e22"/>
+<circle cx="361.2" cy="181.0" r="3" fill="#e67e22"/>
+<circle cx="544.8" cy="174.6" r="3" fill="#e67e22"/>
+<circle cx="728.2" cy="115.5" r="3" fill="#e67e22"/>
+<text x="177.75" y="86.5" text-anchor="middle" font-size="9.5" fill="#3498db">0.966</text>
+<text x="177.75" y="295.8" text-anchor="middle" font-size="9.5" fill="#e67e22">0.489</text>
+<text x="361.25" y="152.2" text-anchor="middle" font-size="9.5" fill="#3498db">0.920</text>
+<text x="361.25" y="195.0" text-anchor="middle" font-size="9.5" fill="#e67e22">0.571</text>
+<text x="544.75" y="198.2" text-anchor="middle" font-size="9.5" fill="#3498db">0.887</text>
+<text x="544.75" y="188.6" text-anchor="middle" font-size="9.5" fill="#e67e22">0.576</text>
+<text x="728.25" y="271.2" text-anchor="middle" font-size="9.5" fill="#3498db">0.836</text>
+<text x="728.25" y="129.5" text-anchor="middle" font-size="9.5" fill="#e67e22">0.624</text>
+<line x1="86" y1="44" x2="108" y2="44" stroke="#3498db" stroke-width="3"/>
+<text x="114" y="48" font-size="11" fill="#333">mean rel_delta（左轴，↓=改动减小）</text>
+<line x1="336" y1="44" x2="358" y2="44" stroke="#e67e22" stroke-width="3"/>
+<text x="364" y="48" font-size="11" fill="#333">mean cosine（右轴，↑=方向趋稳）</text>
+</svg>
+</div>
+<div class="warn-box">
+<b>modeldelta "EXTREME" 标签对预训练 ckpt 不适用</b>：该阈值是为「基座 vs 微调」的微小 ΔW 校准的；预训练 100k 步权重本应大幅变动，故标签统一 EXTREME 无区分度。真正有信息量的是 rel_delta/cosine 的<b>跨窗趋势</b>，不是标签。另外相邻窗分块排序反转为 attention 最大（rel_delta 1.04–1.14），但 attention 仅 16 张量且 k/v 为 512×2048 小矩阵，<b>不能排除小矩阵/小样本效应</b>，此项仅作观察不作强结论。
+</div>
+
+<h2>4. pretrain 吞吐对照（红线）</h2>
+<table><thead><tr><th>阶段</th><th>时点</th><th>Step Time 实测（master log）</th></tr></thead><tbody><tr><td>实验前基线（1148）</td><td>09:52</td><td>7.78s / 8.18s（8.18 为 546000 ckpt save 残留）</td></tr><tr><td>4 线程全量跑</td><td>10:23–10:48</td><td>主体 7.7–7.9s；10:46 出现 8.72/8.29/8.38 三连 >8.0（B 点 safetensors 读 I/O 尖峰）</td></tr><tr><td>降线程 4→2 后</td><td>10:52–11:00</td><td>7.7–7.95s，仅孤立 8.01/8.06s，无三连 >8.0</td></tr></tbody></table>
+<p>结论：未造成 pretrain step time 持续劣化；偶发 I/O 尖峰在降线程后收敛到噪声级，GPU util/TFLOP 未现趋势性下降。全程 <code>nice -n 19</code> + <code>ionice -c 3</code> + 纯 CPU + 串行读，已错开 ckpt save 窗口。</p>
+
+<h2>5. 结论与局限</h2>
+<ul>
+<li><b>训练健康</b>：α 谱显示模型在 ~10k 步内从"近随机初始化"完成结构化，之后稳定在健康区（α 3.9–4.4、无过拟合迹象）。</li>
+<li><b>尚未收敛但趋稳</b>：相邻 100k 窗权重仍在显著更新（cosine≈0.6），但改动幅度单调递减 —— 为「是否值得继续 / 何时停」提供谱学证据。</li>
+<li><b>mamba2 无公开基线</b>：α 判据对 mamba2 只能同架构横向自比，不可与 dense transformer 绝对阈值混用（本报告全部 α 解读均遵守此边界）。</li>
+</ul>
+<p style="color:#888;font-size:12px;">本报告所有数字可追 <code>ckpt_expA_structure.json</code> 与 <code>ckpt_expBC_summary.json</code> 字段（iter / alpha_mean / alpha_std / n_lt2 / n_2_6 / n_gt6 / by_class / mean_rel_delta / max_rel_delta / mean_cosine / label / layer_class_params / layer_class_tensors）。负结果与不显著照实写；不估不猜。</p>
+</div>
+</body>
+</html>
