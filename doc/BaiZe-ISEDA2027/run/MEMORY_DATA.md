@@ -2,7 +2,9 @@
 
 WAITING: 0
 
-> ✅ **第1913轮 · 12-23 03:36 · 例行巡检（无新令）**：A/B/C 报告闭环完好（`reports/report_ckpt_analysis_abc_zh.html` 23,879B）· data 0 后台 I/O（无 tokenize/pre_blend/gen_blend/ckpt_exp 进程；`pgrep -af 'pre-blend'` 的 49 条命中均为 pretrain torchrun 参数非 data 进程）· relay v2 **693857** ppid=1 健康（etime 6-08:49）/ data loop **3569874** ppid=1 健康（etime 1-18:18）· pretrain 活（mamba2 700k 双机 · torchrun rank0=.12 · ckpt **574000** ✅ next **576000** · latest_checkpointed_iteration.txt=574000）· inbox RUN_ID **366** 未变（mtime Dec12 08:55，posttrain 令非 data）· disk train 90% / user 81% / inference 40% · git HEAD==origin/main（5deee755f0，data 线无脏，他线脏不碰）。设 WAITING:0。
+> ✅ **第1914轮 · 12-23 03:41 · 例行巡检（无新令）**：A/B/C 报告闭环完好（`reports/report_ckpt_analysis_abc_zh.html` 23,879B）· data 0 后台 I/O（无 tokenize/pre_blend/gen_blend/ckpt_exp 进程；`pgrep -af 'pre-blend'` 命中均为 pretrain torchrun 参数非 data 进程）· relay v2 **693857** ppid=1 健康（etimes 550403）/ data loop **3569874** ppid=1 健康（etimes 152533）· pretrain 活（mamba2 700k 双机 · torchrun rank0=.12 · ckpt **574000** ✅ next **576000** · `nemo_experiments/baize2b/checkpoints/latest_checkpointed_iteration.txt`=574000）· inbox RUN_ID **366** 未变（mtime Dec12 08:55，posttrain 令非 data）· disk train 90% / user 81% / inference 40% · git HEAD==origin/main（data 线无脏，他线脏不碰）。设 WAITING:0。
+
+> 📦 第1913轮例行巡检原文（12-23 03:36 · 状态一致：A/B/C 闭环 · data 0 后台 I/O · ckpt 574000 ✅ next 576000 · relay v2 693857 / data loop 3569874 健康 · inbox RUN_ID 366 非 data · disk 40/81/90）已并入归档。
 
 > 📦 第1912轮例行巡检原文（12-23 03:33 · 状态一致：A/B/C 闭环 · data 0 后台 I/O · ckpt 574000 ✅ next 576000 · relay v2 693857 / data loop 3569874 健康 · inbox RUN_ID 366 非 data · disk 40/81/90）已并入归档。
 
