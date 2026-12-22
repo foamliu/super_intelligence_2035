@@ -1,5 +1,40 @@
 # BAIZE_HARNESS_TASK.md
 
+> ## 🔴 用户令 · 2026-12-22 — **新增 arm6 = qiming + 英文（500 题 × 五组）**
+>
+> **目的**：在 Phase 10 五组并发评测（arm0-5，arm5=qiming 中文）基础上，新增 arm6 = qiming + 英文 system prompt，检验「语言」在 qiming 臂上的**跨模型普适性**（是否仅 flash 单独成立，还是 glm/kimi/qwen/deepseek 各组都受语言影响）。
+>
+> **范围**：全部五组 —— deepseek-v4-pro（1213）/ kimi-k2.6（1214）/ glm-5.2（1214）/ deepseek-v4-flash（1214）/ qwen3.8-27b（1214）。
+>
+> **设计（唯一自变量 = system prompt 语言，其余全冻结）**：
+> 1. 每组 N=500（`verified_500_ids.txt`），与同组 arm0-5 完全对齐，即各组成 7×500；
+> 2. arm6 = qiming harness + `--lang en`（逐字等价翻译，commit 08a3ec3，已核 zh/en 结构逐字一致、无加引导）；
+> 3. 其余参数（model / timeout 1800 / maxTurns / check.py / 判分）与同组 arm5（qiming 中文）**逐字一致**；
+> 4. arm6 每组 1 个 gw_proxy 端口（9160-9164）；trace 落 `qiming_arm6_sessions_<run_tag>`（NFS，按 run_tag 隔离，与 arm5 trace 不混）。
+>
+> **执行清单（五组）**：
+> | 模型 | arm6 run_tag | 端口 | 原组 arm5 中文 tag |
+> |:--|:--|:--|:--|
+> | deepseek-v4-pro | `1222_deepseek6x500_arm6_en` | 9160 | 1213_deepseek6x500 |
+> | qwen3.8-27b | `1222_qwen3827b6x500_arm6_en` | 9161 | 1214_qwen3827b6x500 |
+> | kimi-k2.6-cloud | `1222_kimik266x500_arm6_en` | 9162 | 1214_kimik266x500 |
+> | glm-5.2 | `1222_glm526x500_arm6_en` | 9163 | 1214_glm526x500 |
+> | deepseek-v4-flash | `1222_deepseekv4flash6x500_arm6_en` | 9164 | 1214_deepseekv4flash6x500 |
+>
+> **预注册判据（先写死，跑完不改）**：
+> - 每组 arm6 vs 同组 arm5 做 **McNemar 配对检验**（同批 500 题 zh vs en，配对题 = 同 instance_id）；
+> - 某组「救回率」（arm5 fail → arm6 pass）显著且 McNemar p<0.05 ⇒ 语言在该组也是重要变量；
+> - 仅 flash 显著、其余组不显著 ⇒ 语言是 flash 组特有变量（与 12-22 flash 消融救回率 70% 一致），普适性不成立；
+> - 全部/多数组显著 ⇒ 语言是 qiming 臂跨模型的普适变量（结论升级）。
+>
+> **反作弊**：英文 prompt 逐字等价翻译（🚫 趁机改措辞/加引导）；同一批题 / 同 check.py / 同参数；数字带口径（模型 / run_tag / N / 语言）。
+>
+> **启动器**：`run/harness/launch_qiming_arm6_en.sh`（先 canary 1 题验 gw_proxy 路由 + 模型身份 + `--lang en` 生效，通过后放 500 全量）。
+>
+> **交付**：五组 arm6 收口 + eval + 报告（7×500 矩阵 + arm6 vs arm5 逐组配对救回率 + McNemar）。
+>
+> **WAITING: 0（立即执行）**。
+
 > ## 🔴 用户令 · 2026-12-21 — **qiming prompt 语言消融对照实验（zh vs en）**
 >
 > **目的**：验证「中文 system prompt 是否 glm/kimi/flash 在 qiming 臂低分的原因」。qiming 已新增 `--lang <zh|en>` 参数（commit `08a3ec3`，默认 zh，内容逐字等价翻译）。
