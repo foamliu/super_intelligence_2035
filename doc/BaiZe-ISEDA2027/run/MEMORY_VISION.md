@@ -1,11 +1,12 @@
   WAITING: 0
 
-  > 🚀 opencode session 2026-12-22 17:0x · **🔴 12-21 用户令·MLLM 训练 Stage 1.5 运行中 (step 3550/67000, 3.1 samples/s) + eval 脚本修复 + mamba 内核安装**：
+  > 🚀 opencode session 2026-12-22 17:3x · **🔴 12-21 用户令·MLLM 训练 Stage 1.5 运行中 (step 4800/67000, 3.1 samples/s, ETA ~12h) + 架构兼容性验证通过**：
   > **Stage 1 ✅ 完成**：step 5997/5997 · avg loss 3.1668 · checkpoint-5997 · 耗时 12207s (~3.4h)。
-  > **Stage 1.5 运行中**：step 3550/67000 · loss ~1.6-1.9 · **3.1 samples/s**（持续爬升：0.6→2.8→3.1）· GPU7 33.5GB 100% · 无 OOM · ETA ~11h (Dec 23 ~04:00)。
-  > **Pipeline v2**：run_pipeline_v2.sh (PID 3927097) · Stage 1.5 (无 GC) → 自动 Stage 2 (无 GC) → 评测 (mmstar/textvqa/gqa)。
-  > **mamba 内核已安装** ✅：causal_conv1d 1.7.0 + mamba_ssm 2.3.2.post1 装入本地 site-packages (`/home/app.e0031982/miniforge3/envs/py310/lib/python3.10/site-packages/`)。Stage 1.5 进程不受影响（已加载），**Stage 2 新进程将受益**（Mamba 层用优化内核而非 PyTorch fallback）。
-  > **eval 脚本修复** ✅：① ModelScope 数据集名修正（`AI-ModelScope/*` → `evalscope/MMStar` / `lmms-lab/textvqa` / `lmms-lab/GQA`）；② split 名修正（MMStar=val, TextVQA=val, GQA=challenge）；③ 代理设置（`os.environ.setdefault('https_proxy', ...)`）；④ 空 answers 过滤（TextVQA test split 答案隐藏）；⑤ 报告自动复制到 repo `reports/` 目录。
+  > **Stage 1.5 运行中**：step 4800/67000 · loss ~1.5-2.0 · **3.1 samples/s** · GPU7 33.5GB 100% · 无 OOM · ETA ~11.9h (Dec 23 ~06:00)。
+  > **Pipeline v2**：run_pipeline_v2.sh (PID 3927097) · Stage 1.5 (无 GC) → 自动 Stage 2 (无 GC, mamba_ssm 加速) → 评测 (mmstar/textvqa/gqa) → Stage 1.5 对比评测。总 ETA ~26h → Dec 23-24。
+  > **mamba 内核已安装** ✅：causal_conv1d 1.7.0 + mamba_ssm 2.3.2.post1。Stage 1.5 进程不受影响（已加载），**Stage 2 新进程将受益**。
+  > **架构兼容性** ✅：NemotronHForCausalLM 支持 `inputs_embeds` in forward + `prepare_inputs_for_generation` + `create_masks_for_generate`（hybrid Mamba+Attention）。eval 脚本 `generate(inputs_embeds=...)` 路径可用。
+  > **eval 脚本修复** ✅：ModelScope 数据集名/split/代理/空 answers 过滤/报告复制到 repo reports/。
   > **数据**：Stage 1 ✅ (5 tars, 24K, 32GB) · Stage 1.5 ✅ (54 tars, 407K, 285GB) · Stage 2 ✅ (78 tars, 780K, 203GB)。
   > **SigLIP** ✅ (3.3GB) · **架构**：SigLIP-so400m-patch14-384 (729 patches) → MLP projector (1152→2048→2048) → NemotronHForCausalLM (baize2b, 56层 hybrid Mamba-Transformer, 2.26B params) · **LoRA**：r=64, alpha=128。
   > **GPU**：GPU0-3=root sglang · GPU4-5=posttrain SFT · GPU6=posttrain coldstart (41GB) · GPU7=MLLM Stage 1.5 (33.5GB, 100% util)。
@@ -46,13 +47,13 @@
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | **🔴 12-21 用户令·MLLM 训练 Stage 1 ✅ · Stage 1.5 运行中 (step 3550/67000, 3.1 samples/s, 无 GC)** · 12-19 用户令全部交付 ✅ |
+| PHASE | **🔴 12-21 用户令·MLLM 训练 Stage 1 ✅ · Stage 1.5 运行中 (step 4800/67000, 3.1 samples/s, 无 GC, ETA ~12h)** · 12-19 用户令全部交付 ✅ |
 | WAITING | 0 |
 | 已完成 | **Stage 1 ✅** (5997 steps, loss 3.17) · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
-| 当前动作 | Stage 1.5 LoRA 训练 (PID 3927101, GPU7, 3.1 samples/s, 无 GC) · Pipeline v2 (PID 3927097) 自动链 Stage 1.5→2→eval · eval 脚本修复 (数据集名+split+代理) · mamba 内核已装 (Stage 2 受益) |
-| 下一步 | ① Stage 1.5 完成后自动 Stage 2 (无 GC, mamba 内核加速) · ② Stage 2 完成后自动评测 (mmstar/textvqa/gqa) · ③ 旧活跃令仍 ✅ |
-| 阻塞 | 无。gradient_checkpointing 与 NemotronH+LoRA 不兼容已修复（移除 GC, 46GB 显存充足）。eval 脚本数据集名/split/代理已修复。 |
-| 更新 | **2026-12-22 17:0x**：Stage 1.5 step 3550/67000 · 3.1 samples/s · loss ~1.6 · GPU7=33.5GB 100% · ETA ~11h。mamba 内核已装。eval 脚本已修复。 |
+| 当前动作 | Stage 1.5 LoRA 训练 (PID 3927101, GPU7, 3.1 samples/s, 无 GC) · Pipeline v2 (PID 3927097) 自动链 Stage 1.5→2→eval · 架构兼容性验证通过 (NemotronH generate+inputs_embeds) · mamba 内核已装 (Stage 2 受益) |
+| 下一步 | ① Stage 1.5 ETA ~12h (Dec 23 ~06:00) · ② Stage 2 自动启动 (~13h, mamba_ssm 加速) · ③ 评测 (mmstar/textvqa/gqa) · ④ 旧活跃令仍 ✅ |
+| 阻塞 | 无。gradient_checkpointing 与 NemotronH+LoRA 不兼容已修复（移除 GC, 46GB 显存充足）。eval 脚本数据集名/split/代理已修复。架构兼容性已验证。 |
+| 更新 | **2026-12-22 17:3x**：Stage 1.5 step 4800/67000 · 3.1 samples/s · loss ~1.5-2.0 · GPU7=33.5GB 100% · ETA ~12h。总 pipeline ETA ~26h。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
