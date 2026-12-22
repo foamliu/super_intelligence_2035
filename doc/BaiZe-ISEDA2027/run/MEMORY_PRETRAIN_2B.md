@@ -6,7 +6,7 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（00:23·12-23·例行巡检·无新令）**：训练健康·**0 nan/0 skip**·master log step 7.97-8.59s·tb events 更新至 00:23(持续 stepping)·.12 本机 GPU 0-7 全 75-100%(~75GB/81.5GB)·**ckpt 572000 ✅**(latest_checkpointed_iteration.txt=572000·iter_0572000 在盘·master log 已 print 成功保存)·**L1 570k ✅ COMPLETE Avg=58.75%**·**L2 570k gsm8k [48/100] acc 2.1%**(CPU ~590-680s/题·pred 恒=2/4/6/14/40/100/140/240/600/800/2000 退化=560k 同款·非新故障·推进中)·进程全活 ppid=1：relay v2 **693857**(6d5h)/data loop **3569874** deepseek✅/pretrain loop **2403755**/L1 autoq **1288663**/L2 autoq **2611414**/train.sh **1987411**(15d19h)+torchrun rank0 **2003902**(.12 master 10.239.2.12)+.29 ssh worker **1995247**·inbox 无 .12 新令(83725B Dec12·last_run_id .12=.17=366)·git HEAD=origin/main(0 behind)·next ckpt 574000(步~8s×2000≈4.6h 自 572000@19:58·接近落盘)。
+> 📋 **心跳（00:28·12-23·例行巡检·无新令）**：训练健康·**0 nan/0 skip**·master log Step Time 7.83-8.59s·844-926 TFLOP/s/GPU·log mtime 00:28 持续 stepping·**ckpt 572000 ✅**(latest_checkpointed_iteration.txt=572000·iter_0572000 在盘)·**L1 570k ✅ COMPLETE Avg=58.75%**·**L2 570k gsm8k [48/100] acc 2.1%**(CPU ~590-690s/题·pred 恒=2/4/6/14/40/100/140/240/600/800/2000 退化=560k 同款·非新故障·推进中·PID 349447)·进程全活 ppid=1：relay v2 **693857**(6d5h·state=366)/data loop **3569874** deepseek✅/pretrain loop **2403755**/L1 autoq **1288663**/L2 autoq **2611414**/train.sh **1987411**(15d19h)+torchrun rank0 **2003902**(.12 master 10.239.2.12)+.29 ssh worker **1995247**·inbox 无 .12 新令(83725B Dec12·last_run_id .12=.17=366)·git HEAD=origin/main(0 behind)·next ckpt 574000(接近落盘)。
 
 > 📦 12-22 23:52 心跳已归档（见 daily-memories/2026-12-22.md 尾部；本轮 00:0x 续上）
 
