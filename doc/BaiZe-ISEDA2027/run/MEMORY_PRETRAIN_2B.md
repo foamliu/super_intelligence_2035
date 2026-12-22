@@ -6,7 +6,7 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（20:2x·12-22·例行巡检·无新令）**：训练健康·**0 nan/0 skip**(tail 2000 行 grep=0)·master log stepping(Step Time 7.92-8.90s·814-916 TFLOP/s/GPU)·**ckpt 572000 ✅ 已落盘(19:58)**(checkpoints/iter_0572000 torch_dist 保存成功)·iter≈572165 推算(19:58 落盘后 8s/步)·**L1 570k ✅ COMPLETE Avg=58.75%**·**L2 570k gsm8k [26/100] acc 0/26**(CPU reference ~445-775s/题·pred 恒=2 退化=560k 同款·非新故障)·hf_iter_572000 未转换=正常·进程全活 ppid=1：relay v2 **693857**(state=366·etime 6d)/data loop **3569874**(deepseek✅)/L1 autoq **1288663**/L2 autoq **2611414**/train.sh **1987411**(etime 15d15h)+torchrun rank0 **2003902**(.12 master 10.239.2.12)+.29 ssh worker **1995247**(8 GPU 100%·~75G/81G)·inbox 空无新令(last_run_id .12=.17=366)·next ckpt 574000。
+> 📋 **心跳（20:32·12-22·例行巡检·无新令）**：训练健康·**0 nan/0 skip**(tail 2000 行 grep=0·全文 8 nan/5 skip 均系 config 文本如 check_for_nan_in_grad:true·非事件)·master log stepping(Step Time 7.89-8.57s·845-919 TFLOP/s/GPU)·**ckpt 572000 ✅ 已落盘(19:58)**(latest_checkpointed_iteration.txt=572000·checkpoints/iter_0572000)·iter≈**5722xx** 推算(worker 20:26=572170)·**L1 570k ✅ COMPLETE Avg=58.75%**·**L2 570k gsm8k [27/100] acc 0/27**(CPU reference ~623-710s/题·pred 恒=2/14/600/800 退化=560k 同款·非新故障)·hf_iter_572000 未转换=正常·进程全活 ppid=1：relay v2 **693857**(state=366·etime 6d)/data loop **3569874**(deepseek✅·12-22 令已交付)/L1 autoq **1288663**/L2 autoq **2611414**/train.sh **1987411**(etime 15d15h)+torchrun rank0 **2003902**(.12 master 10.239.2.12)+.29 ssh worker **1995247**·inbox 无 .12 新令(RUN 366 只读 posttrain·last_run_id .12=.17=366)·next ckpt 574000(约 12-23 00:2x·步 8s×2000≈4.6h)。
 > 📦 12-22 14:57~17:35 例行巡检心跳已归档 → daily-memories/2026-12-22.md（均无新令·训练健康 iter 569xxx→570490(末次日志)→~570970 推算·0 nan/0 skip·ckpt 570000 ✅·L1 570k eval ✅ COMPLETE Avg=58.75%·L2 570k gsm8k 进行中·relay/data/autoq 全活 ppid=1）
 > 📦 12-22 00:03 + 12-21 22:28~23:56 例行巡检心跳已归档 → daily-memories/2026-12-{21,22}.md（均无新令·训练 562240→563280 健康·0NaN/0skip·lm loss 1.46-1.48·ckpt 562000 ✅·relay v2 693857/data loop 3569874 deepseek/L1 autoq 1288663 560k 60.75%/L2 autoq 2611414 560k Avg 22.5% 均 ppid=1）
 
@@ -40,8 +40,8 @@
 
 > 📋 **#5300 心跳（13:24·12-07）· ✅ S1/S2 重叠.npy文档级实测任务闭合** · 实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · 逐类web 1.14%/code 0.07%/math 18.51% · vs #4221旧52.16%→降幅48.0pp · **交付**：reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html + pretrain/measure_s1s2_overlap_npy.py
 
-## 进度快照（#572165 · 2026-12-22 20:2x）· WAITING=0
-**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter≈572165(ckpt 572000 已落盘@19:58·step 7.9-8.9s·持续 stepping) · 0 skip/0 nan · **ckpt 572000 ✅ 已落盘(19:58)** · **L1 570k eval ✅ COMPLETE Avg=58.75%** · **L2 570k autoq 进行中(gsm8k [26/100] acc 0/26·pred恒=2退化非新故障)** · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash·WSD lr=1e-3 · next=574000 · **@560k L1 ✅60.75% / L2 ✅COMPLETE Avg=22.5%**（gsm8k 1.0%·math 7.0%·humaneval 28.0%·mbpp 5.0%·bbh 69.0%·mmlu 25.0%）
+## 进度快照（#5722xx · 2026-12-22 20:32）· WAITING=0
+**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter≈5722xx(ckpt 572000 已落盘@19:58·step 7.89-8.57s·持续 stepping) · 0 skip/0 nan · **ckpt 572000 ✅ 已落盘(19:58)** · **L1 570k eval ✅ COMPLETE Avg=58.75%** · **L2 570k autoq 进行中(gsm8k [27/100] acc 0/27·pred恒=2/14/600/800退化非新故障)** · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash·WSD lr=1e-3 · next=574000 · **@560k L1 ✅60.75% / L2 ✅COMPLETE Avg=22.5%**（gsm8k 1.0%·math 7.0%·humaneval 28.0%·mbpp 5.0%·bbh 69.0%·mmlu 25.0%）
 **S1/S2 重叠 .npy 实测**：**✅ 已闭合(#5300·12-07令)** · .npy文档级实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · vs #4221旧52.2%降幅48.0pp/92.0%相对 · 交付: reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html
 **ETA（口径定稿 2026-12-07 用户令）**：≈ **2027-01-03** · 剩余 ~148,000 step × 7.9 s ≈ 13.5 天 · 旧口径 `2026-12-25` 作废
 
@@ -69,4 +69,4 @@
 
 **当前数据口径**: TSV=`configs/blend_s2_preblend.tsv`(9src) · cursor=`cursor_offsets_350k_120shard.json` · 9src/120shard/web40/code40/math20
 
-**下一步**: 监控训练健康·ckpt 572000 ✅已落盘(19:58)·L1 570k ✅COMPLETE Avg=58.75%·L2 570k autoq 进行中(gsm8k [26/100]·CPU reference 慢~445-775s/题·pred恒=2退化非新故障)·下个 ckpt 574000(约 20:4x)·无新令·例行巡检即可
+**下一步**: 监控训练健康·ckpt 572000 ✅已落盘(19:58)·L1 570k ✅COMPLETE Avg=58.75%·L2 570k autoq 进行中(gsm8k [27/100]·CPU reference 慢~623-710s/题·pred恒退化非新故障)·下个 ckpt 574000(约 12-23 00:2x·步8s×2000≈4.6h)·无新令·例行巡检即可
