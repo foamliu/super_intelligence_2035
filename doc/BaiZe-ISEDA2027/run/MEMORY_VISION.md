@@ -1,14 +1,15 @@
   WAITING: 0
 
-  > 🚀 opencode session 2026-12-22 14:3x · **🔴 12-21 用户令·MLLM 训练 Stage 1 ✅ · Stage 1.5 进行中 (step 5900/75K, 7.9%) · mamba_ssm 重编译中**：
-  > **Stage 1 ✅ 完成**：step 5997/5997 · avg loss 3.1668 · checkpoint-5997 保存（model.safetensors 4.2GB + projector.pt 13MB）· 耗时 12207s (~3.4h) · 2.0 samples/s。
-  > **Stage 1.5 训练中**：PID 3579729 · GPU7 · step 5900/75000 (7.9%) · loss 2.4→1.5→2.3（波动下降，均值 ~1.85）· 0.7 samples/s · batch_size=2 · lr=2e-5 · LoRA r=64 · grad_ckpt · max_samples=150K · ETA ~54h (Dec 24-25)。
-  > **数据**：Stage 1 ✅ (5 tars, 24K) · Stage 1.5 ✅ (54 tars, 407K, 285GB) · Stage 2 ✅ (78 tars, 780K, 203GB, 0 incomplete)。
-  > **mamba_ssm**：第一次编译失败（系统 g++ 9.4 不支持 C++20 `<compare>`）· **第二次用 conda g++ 12.4 编译中**（PID 3789042, /tmp/install_mamba_ssm.sh）· causal-conv1d ✅ 已装 · mamba-ssm CUDA kernels 编译中 · 若成功可加速 NemotronH Mamba 层（当前 PyTorch fallback）。
-  > **Pipeline 自动链**：run_mllm_pipeline.sh (PID 3528298) · Stage 1 done → Stage 1.5 running → 自动 Stage 2 → 评测 (mmstar/textvqa/gqa, ModelScope 在线下载)。
-  > **架构**：SigLIP-so400m-patch14-384 (729 patches) → MLP projector (1152→2048→2048) → NemotronHForCausalLM (baize2b, 56层 hybrid Mamba-Transformer)。
-  > **GPU**：GPU0-3=root sglang · GPU4-5=posttrain SFT · GPU6=posttrain coldstart PID 3318837 (41GB) · GPU7=MLLM Stage 1.5 PID 3579729 (30GB, 100% util)。
-  > **ETA**：Stage 1.5 ~54h (0.7 samples/s, Dec 24-25) · Stage 2 ~54h (Dec 26-27) · 评测 ~1h · 总计 ~110h。
+  > 🚀 opencode session 2026-12-22 16:2x · **🔴 12-21 用户令·MLLM 训练 Stage 1.5 恢复运行 (无 gradient_checkpointing, 1.8+ samples/s = 2.5x 提速)**：
+  > **Stage 1 ✅ 完成**：step 5997/5997 · avg loss 3.1668 · checkpoint-5997 · 耗时 12207s (~3.4h)。
+  > **Stage 1.5 修复并恢复**：前一 run（带 `--gradient_checkpointing`）从 ckpt-8000 恢复时报 `'NoneType' object is not callable`（10240 次连续失败 at step 0）→ **移除 `--gradient_checkpointing`** 后恢复正常。当前 step 250+ · loss 1.6→1.9 · **1.8 samples/s**（vs 旧 0.7 = 2.5x）· GPU7 84% 32GB · 无 OOM（46GB 充足）· max_steps=67000 · ETA ~18-20h (Dec 23 ~12:00)。
+  > **数据**：Stage 1 ✅ (5 tars, 24K, 32GB) · Stage 1.5 ✅ (54 tars, 407K, 285GB) · Stage 2 ✅ (78 tars, 780K, 203GB)。
+  > **SigLIP** ✅ 下载完成 (3.3GB, model.safetensors)。
+  > **架构**：SigLIP-so400m-patch14-384 (729 patches) → MLP projector (1152→2048→2048) → NemotronHForCausalLM (baize2b, 56层 hybrid Mamba-Transformer, 2.26B params)。
+  > **LoRA**：r=64, alpha=128, target=q/k/v/o/gate/up/down_proj, trainable=46.7M/2.7B (1.7%)。
+  > **Pipeline v2**：run_pipeline_v2.sh (PID 3927097) · Stage 1.5 (无 GC) → 自动 Stage 2 (无 GC) → 评测 (mmstar/textvqa/gqa)。
+  > **eval 脚本修复**：eval_baize_mllm.py 的 LoRA 加载路径修正（原找 `lora_adapter/` 子目录，改为也检查 checkpoint 根目录的 `adapter_model.safetensors`）。
+  > **GPU**：GPU0-3=root sglang · GPU4-5=posttrain SFT · GPU6=posttrain coldstart (41GB) · GPU7=MLLM Stage 1.5 (33GB, 84% util)。
   > **WAITING: 0**。
 
   > 📦 12-21 00:03–11:24 的逐次心跳已归档至 `daily-memories-vision/2026-12-21.md`。MEMORY 仅保留最新心跳 + 关键交付节点。
@@ -46,13 +47,13 @@
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | **🔴 12-21 用户令·MLLM 训练 Stage 1 ✅ · Stage 1.5 进行中** (step 5900/75K, 7.9%, loss ~1.85) · 12-19 用户令全部交付 ✅ |
+| PHASE | **🔴 12-21 用户令·MLLM 训练 Stage 1 ✅ · Stage 1.5 恢复运行 (无 GC, 1.8 samples/s, step 250+/67000)** · 12-19 用户令全部交付 ✅ |
 | WAITING | 0 |
 | 已完成 | **Stage 1 ✅** (5997 steps, loss 3.17) · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
-| 当前动作 | Stage 1.5 LoRA 训练中 (PID 3579729, GPU7, step 5900/75K, 0.7 samples/s, ETA ~54h) · Pipeline (PID 3528298) 自动链 Stage 1.5→2→eval · mamba_ssm 编译中 (conda g++12.4, PID 3789042) |
-| 下一步 | ① mamba_ssm 装好 → Stage 2 可用优化内核提速 · ② Stage 1.5 完成后自动 Stage 2 · ③ Stage 2 完成后自动评测 (mmstar/textvqa/gqa) · ④ 旧活跃令仍 ✅ |
-| 阻塞 | 无硬阻塞。mamba_ssm 编译中（causal-conv1d ✅ 已装，mamba-ssm CUDA kernels 编译中）。当前 PyTorch fallback 正常 0.7 samples/s。 |
-| 更新 | **2026-12-22 14:3x**：Stage 1.5 step 5900/75K (7.9%) loss ~1.85 · 0.7 samples/s · mamba_ssm 用 conda g++12.4 重编译中 · load~182 · GPU7=30GB 100% · RAM 562GB avail。 |
+| 当前动作 | Stage 1.5 LoRA 训练恢复 (PID 3927101, GPU7, 1.8 samples/s, 无 GC) · Pipeline v2 (PID 3927097) 自动链 Stage 1.5→2→eval · eval 脚本 LoRA 加载修复 |
+| 下一步 | ① Stage 1.5 完成后自动 Stage 2 (无 GC) · ② Stage 2 完成后自动评测 (mmstar/textvqa/gqa) · ③ 旧活跃令仍 ✅ |
+| 阻塞 | 无。gradient_checkpointing 与 NemotronH+LoRA 不兼容已修复（移除 GC, 46GB 显存充足）。 |
+| 更新 | **2026-12-22 16:2x**：Stage 1.5 恢复 step 250+/67000 · 1.8 samples/s (无 GC, 2.5x 提速) · loss ~1.7 · GPU7=33GB 84% · ETA ~18-20h。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
