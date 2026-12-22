@@ -1,7 +1,8 @@
   WAITING: 0
 
-  > 🚀 opencode session 2026-12-23 00:2x · **🔴 12-21 用户令·MLLM Stage 1.5 v8 运行中 (step 5800/59000, 9.8%, 1.7 samples/s, ETA ~09:10) · mamba_ssm+causal_conv1d 修复已完成（为 Stage 2 提速 ~2x）**：
-  > **Stage 1.5 v8**：step 5800/59000 · loss ~1.4 (noisy 1.2-2.0) · 1.7 samples/s · GPU7=38GB · 无 OOM · ETA Dec 23 ~09:10。
+  > 🚀 opencode session 2026-12-23 01:0x · **🔴 12-21 用户令·MLLM Stage 1.5 v8 运行中 (step 7850/59000, 13.3%, 1.7 samples/s, ETA ~09:30) · 评测数据集预缓存中**：
+  > **Stage 1.5 v8**：step 7850/59000 · loss ~1.5 (noisy 1.0-2.2, 稳定不发散) · 1.7 samples/s · GPU7=38GB · 无 OOM · ETA Dec 23 ~09:30。
+  > **评测准备**：MMStar + TextVQA 已在 ModelScope 缓存中 ✅ · GQA 后台预下载中 (PID 358310) · eval 代码+HTML报告生成就绪。
   > **mamba_ssm + causal_conv1d 修复（本 session 重新完成）**：mamba_ssm 之前被 `.disabled`，causal_conv1d 未安装。本 session：① 从 pip cache wheel 手动安装 causal_conv1d 1.7.0（.so + py 文件复制到 site-packages）② mv mamba_ssm.disabled → mamba_ssm（__init__.py 已有 try/except selective_scan_cuda）③ 验证 triton kernel 路径（ops.triton.ssd_combined）不依赖 selective_scan_cuda.so，只需 causal_conv1d_fn+triton → Stage 2 新进程预期 1.7→~3.2 samples/s。
   > **Stage 1 ✅ 完成**：step 5997/5997 · avg loss 3.1668 · checkpoint-5997 · ~3.4h。
   > **Pipeline v8** (PID 260416, train PID 260426)：Stage 1.5 (bs=1, max_steps=59000) → 自动 Stage 2 (max_samples=150000) → 评测 (mmstar/textvqa/gqa, max_samples=100)。
@@ -44,13 +45,13 @@
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | **🔴 12-21 用户令·MLLM 训练 Stage 1 ✅ · Stage 1.5 v8 运行中 (bs=1, step 5800/59000, 1.7 samples/s, ETA ~09:10)** · 12-19 用户令全部交付 ✅ |
+| PHASE | **🔴 12-21 用户令·MLLM 训练 Stage 1 ✅ · Stage 1.5 v8 运行中 (bs=1, step 7850/59000, 1.7 samples/s, ETA ~09:30)** · 12-19 用户令全部交付 ✅ |
 | WAITING | 0 |
 | 已完成 | **Stage 1 ✅** (5997 steps, loss 3.17) · Stage 1.5 前段 (~10000 effective steps, v6 crashed at 11221) · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
-| 当前动作 | Stage 1.5 v8 LoRA 训练 (PID 260426, GPU7, bs=1, step 5800/59000) · Pipeline v8 (PID 260416) 自动链 Stage 1.5→2→eval · mamba_ssm+causal_conv1d 已修复 |
-| 下一步 | ① Stage 1.5 v8 ETA Dec 23 ~09:10 · ② Stage 2 自动启动 (预期 3.2 samples/s with triton kernels) · ③ 评测 (mmstar/textvqa/gqa) · ④ 旧活跃令仍 ✅ |
-| 阻塞 | 无。v6 OOM 已修复 (bs=1)。mamba_ssm+causal_conv1d 已安装（triton kernel 路径为 Stage 2 就绪）。 |
-| 更新 | **2026-12-23 00:2x**：mamba_ssm 重新启用 + causal_conv1d 手动安装 · Stage 1.5 step 5800/59000 · ETA ~09:10。 |
+| 当前动作 | Stage 1.5 v8 LoRA 训练 (PID 260426, GPU7, bs=1, step 7850/59000) · Pipeline v8 (PID 260416) 自动链 Stage 1.5→2→eval · GQA 后台预下载 (PID 358310) |
+| 下一步 | ① Stage 1.5 v8 ETA Dec 23 ~09:30 · ② Stage 2 自动启动 (预期 3.2 samples/s with triton kernels, max_samples=150K, ~24h) · ③ 评测 (mmstar/textvqa/gqa, max_samples=100) · ④ 旧活跃令仍 ✅ |
+| 阻塞 | 无。v6 OOM 已修复 (bs=1)。mamba_ssm+causal_conv1d 已安装（triton kernel 路径为 Stage 2 就绪）。MMStar+TextVQA 已缓存，GQA 预下载中。 |
+| 更新 | **2026-12-23 01:0x**：Stage 1.5 step 7850/59000 · 评测数据集预缓存 · GQA 后台下载。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
