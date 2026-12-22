@@ -2,9 +2,9 @@
 
 WAITING: 0
 
-> ✅ **第1746轮 · 12-22 14:1x · 例行巡检（无新令）**：A/B/C 全量闭环（产物在盘）· data 0 后台 I/O（排除 pretrain/opencode/sglang 后无 pre_blend/hf_download/s3_token/hf_transfer/tokenize，S3 分词仍暂停）· 1-bit UD-IQ1_S 217G 完好（unsloth_DeepSeek-V4.1-Flash-1214-GGUF · 0 `.incomplete`）· relay v2 **693857** ppid=1（etime 5-19:28）/ data loop **3569874** ppid=1（etime 1-04:57）健康 · inbox Dec12 08:55 RUN_ID 366 无 data 新令（last_run_id .12=.17=366）· pretrain 活（pretrain_launcher ×45 · data 0 后台 I/O）· disk 40/81/90 · git HEAD==origin/main 39a71f02c1。设 WAITING:0。
+> ✅ **第1747轮 · 12-22 14:2x · 例行巡检（无新令）**：A/B/C 全量闭环（产物在盘）· data 0 后台 I/O（S3 分词仍暂停）· 1-bit UD-IQ1_S 217G 完好（unsloth_DeepSeek-V4.1-Flash-1214-GGUF · 0 `.incomplete`）· relay v2 **693857** ppid=1（etime 5-19:34）/ data loop **3569874** ppid=1（etime 1-05:03）健康 · inbox Dec12 08:55 RUN_ID 366 无 data 新令（last_run_id .12=.17=366）· pretrain 活（双机 mamba2 · iter≈569550 · ckpt 568000 ✅ next 570000）· disk 40/81/90 · git HEAD==origin/main 1bdd281327。设 WAITING:0。
 
-> 📦 第1740~1744轮例行巡检原文已归档 `daily-memories-data/2026-12-22.md`（状态与本轮一致）。
+> 📦 第1740~1746轮例行巡检原文已归档 `daily-memories-data/2026-12-22.md`（状态与本轮一致）。
 
 > 📦 第1684~1734轮例行巡检原文已归档 `daily-memories-data/2026-12-22.md`（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 · ckpt 566000→568000 ✅ · relay v2 693857 / data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · 1-bit 217G · disk 40/81/90）。
 
