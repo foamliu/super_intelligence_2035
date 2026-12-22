@@ -2,9 +2,9 @@
 
 WAITING: 0
 
-> ✅ **第1741轮 · 12-22 13:5x · 例行巡检（无新令）**：与 1740 一致——① A/B/C 产物全在盘（`ckpt_analysis_experiments_20261220.md`/`ckpt_analysis_survey_20261220.md`/`ckpt_expA_structure.json`/`ckpt_expBC_summary.json`/`cpu_finetune_tools_survey_20261219.md` 全在）② data 0 后台 I/O（严格 ps 过滤无 pre_blend/hf_download/s3_token/hf_transfer/tokenize 进程；盘上 `tokenize`/`pre-blend` 命中均属 pretrain_launcher 训练 worker `--tokenizer-path`/`--train-data-path` cmdline 引用非 data，S3 分词仍暂停）③ 1-bit UD-IQ1_S 217G 完好（0 `.incomplete`，`unsloth_DeepSeek-V4.1-Flash-1214-GGUF`）④ relay v2 **693857** ppid=1 健康（etime 5-18:57）/ data loop **3569874** ppid=1 健康（etime 1-04:26）/ pretrain_launcher ×43 活 ⑤ inbox Dec12 08:55 未变 RUN_ID 366 无 data 新令 ⑥ disk /nas_inference 40% /nas_user 81% /nas_train 90% ⑦ ckpt 568000 ✅（`latest_checkpointed_iteration.txt`=568000 mtime 10:55 · next 570000）。设 WAITING:0。
+> ✅ **第1742轮 · 12-22 13:5x · 例行巡检（无新令）**：A/B/C 全量闭环（产物在盘）· data 0 后台 I/O（严格 ps 过滤无 pre_blend/hf_download/s3_token/hf_transfer/tokenize，仅 `sglang::detokenizer` 非 data，S3 分词仍暂停）· 1-bit UD-IQ1_S 217G 完好（0 `.incomplete`）· relay v2 **693857** ppid=1（ops_relay_v2.sh）/ data loop **3569874** ppid=1 健康 · inbox Dec12 08:55 RUN_ID 366 无 data 新令（last_run_id .12=.17=366）· pretrain 活 iter≈569340/700000（worker 569250@13:40 · 0 nan/0 skip · lm loss 1.5026 · ckpt 568000 ✅ · next 570000≈15:0x）· disk 40/81/90 · git HEAD==origin/main 0afdcac203。设 WAITING:0。
 
-> 📦 第1736~1739轮例行巡检原文已归档 `daily-memories-data/2026-12-22.md`（状态与本轮一致）。
+> 📦 第1740~1741轮例行巡检原文已归档 `daily-memories-data/2026-12-22.md`（状态与本轮一致）。
 
 > 📦 第1684~1734轮例行巡检原文已归档 `daily-memories-data/2026-12-22.md`（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 · ckpt 566000→568000 ✅ · relay v2 693857 / data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · 1-bit 217G · disk 40/81/90）。
 
