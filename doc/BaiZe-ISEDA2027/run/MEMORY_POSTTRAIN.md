@@ -3,9 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [22:50] **wake2581 · 监控心跳 · 3 SFT + 2 L2 eval running · 8 GPU busy · 无新令**：① ck22 step~5900/12244(48% ETA~20:40 12-23)。② ck23/hlr4 step~950/6122(15.5% ETA~15:25 12-23)。③ ck24/balanced step~1450/9247(15.7% ETA~09:15 12-23)。④ hlr3 L2 3/6 DONE: gsm8k=27%✅ bbh=59%✅ mmlu=21%✅(100/100 complete, crash log was post-save); math rerun(PID 122154, 4h25m, CPU mamba-fix OK)→humaneval→mbpp queued(PID 122150 rerun_hlr3_failed_l2.sh alive)。⑤ magicoder L2 1/6: gsm8k=19%✅ math running(PID 160815, 2h23m CPU)→humaneval→mbpp→bbh→mmlu queued(wrapper PID 2921688 alive)。⑥ relay PID 3990509 健康。⑦ ops inbox RUN_ID 366 无新令。⑧ git 0/0 behind。⑨ **8 GPU 全满**。**下一步**：等 hlr3 6/6 + magicoder 6/6 完→aggregate→看是否超 ck19 30.3%；ck24 先完(~09:15)→GPU5 释放→**起 MiniCPM5-2B 蒸馏数据生成**。
+> [23:02] **wake2582 · 监控心跳 · 3 SFT + 2 L2 eval running · 8 GPU busy · 无新令**：① ck22 step~5930/12244(48.4% ETA~20:00 12-23)。② ck23/hlr4 step~1050/6122(17.2% ETA~15:30 12-23)。③ ck24/balanced step~1710/9247(18.5% ETA~09:10 12-23)。④ hlr3 L2 3/6 DONE: gsm8k=27%✅ bbh=59%✅ mmlu=21%✅; math rerun(PID 122154, 5h13m CPU)→humaneval→mbpp queued(PID 122150 alive)。⑤ magicoder L2 1/6: gsm8k=19%✅ math running(PID 160815, 3h11m CPU)→humaneval→mbpp→bbh→mmlu queued(PID 2921688 alive)。⑥ relay PID 3990509 健康。⑦ ops inbox RUN_ID 366 无新令。⑧ git 0/0 behind。⑨ **8 GPU 全满**。**下一步**：等 hlr3 6/6 + magicoder 6/6 完→aggregate→看是否超 ck19 30.3%；ck24 先完(~09:10)→GPU5 释放→**起 MiniCPM5-2B 蒸馏数据生成**。
 >
-> 📦 **wake2580（2026-12-22 22:38 · 心跳 · 已归档）**：ck22 47.5%/ck23 15.2%/ck24 15.4%；hlr3 gsm8k=27%+bbh=59%+math rerun+mmlu running；magicoder gsm8k=19%+math running。
+> 📦 **wake2581（2026-12-22 22:50 · 心跳 · 已归档）**：ck22 48%/ck23 15.5%/ck24 15.7%；hlr3 3/6(gsm8k=27%/bbh=59%/mmlu=21%); magicoder 1/6(gsm8k=19%)。
 >
 > 🔬 **蒸馏计划（next round · 等 GPU5 释放后执行）**：用 MiniCPM5-2B（本地 `/nas_data/app.e0031982/models/MiniCPM5-2B/`，L2=58.5%）对 GSM8K train(7473)+MATH train(7500) 生成 CoT 解答→格式化为 SFT 数据→decontaminate（去 L2 test 100 题）→SFT BaiZe-2B。**理由**：当前 best=30.3%，gap=28.2pp；MetaMath/OpenMath2 等第三方增强数据仅 +3-7pp；直接用目标模型蒸馏可教 BaiZe-2B 模仿 MiniCPM5-2B 的推理分布，最弱项 gsm8k(33% vs 79%) 和 math(10% vs 46%) 有最大提升空间。**步骤**：① GPU5 释放后 serve MiniCPM5-2B(vLLM/SGLang) ② 批量生成 GSM8K+MATH train CoT ③ 格式化+decontaminate ④ SFT BaiZe-2B（lr=5e-5, 200K-300K samples）⑤ L2 六集评测。
 >
