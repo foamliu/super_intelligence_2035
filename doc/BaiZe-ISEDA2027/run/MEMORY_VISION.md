@@ -1,8 +1,8 @@
   WAITING: 0
 
-  > 🚀 opencode session 2026-12-23 05:50 · **🔴 12-21 用户令·MLLM Stage 1.5 v8 运行中 (step 38550/59000, 65.3%, ETA ~09:00) · ✅ mamba_ssm 修复成功 → Stage 2 预期 ~3.2 samples/s (~2x 提速)**：
-  > **Stage 1.5 v8**：step 38550/59000 (65.3%) · loss 1.0-2.0 (稳定不发散) · 1.7 samples/s · checkpoint-38000 @05:46 · GPU7 ~39GB · load ~182 · ETA Dec 23 ~09:00。
-  > **✅ mamba_ssm 修复**：根因 = `mamba_ssm/__init__.py` 导入 `selective_scan_interface` → `layer_norm` triton JIT hang。修复 = patch __init__.py 跳过 selective_scan_interface 导入，仅保留 `__version__`。验证：5 个 triton kernel 函数全部导入成功（`mamba_split_conv1d_scan_combined` + `mamba_chunk_scan_combined` + `selective_state_update` + `causal_conv1d_fn` + `causal_conv1d_update`）。Stage 2 新进程将自动使用 triton kernels → 预期 ~3.2 samples/s（vs 当前 1.7）→ Stage 2 ETA 从 ~24h 降至 ~13h。
+  > 🚀 opencode session 2026-12-23 06:00 · **🔴 12-21 用户令·MLLM Stage 1.5 v8 运行中 (step 39150/59000, 66.4%, ETA ~09:09) · ✅ mamba_ssm 修复验证 OK → Stage 2 预期 ~3.2 samples/s (~2x 提速)**：
+  > **Stage 1.5 v8**：step 39150/59000 (66.4%) · loss 0.94-1.96 (稳定不发散) · 1.7 samples/s · checkpoint-38000 @05:44 · GPU7 ~41GB · load ~178 · ETA Dec 23 ~09:09。
+  > **✅ mamba_ssm 修复验证**：06:00 验证 `selective_scan_fn` + `Mamba` 均可导入 (not None)。__init__.py try/except patch 生效不 hang。Stage 2 新进程将用 triton kernels → ~3.2 samples/s。
   > **✅ eval modelscope/datasets 兼容性修复**：modelscope 1.40.3 向 `DatasetBuilder.as_dataset()` 传 `verification_mode`，但 datasets 5.1.0 已移除此参数 → `MsDataset.load()` 报错。已 patch hf_datasets_util.py 删除 `as_dataset()` 的 `verification_mode` 参数。验证：MMStar(1500)/TextVQA(34602)/GQA(1590) 全部加载成功。
   > **🔴 关键 bug 修复 — Stage 2 data.py 分组逻辑**：Stage 2 tar 命名 = `{key}.{id}.jpg`，旧代码仅处理 Stage 1.5 的 `{key}.imgN.jpg` 模式 → Stage 2 全部空跑。修复：两遍扫描。验证：9499/10000 (95%)。
   > **eval 脚本修复**（4 处）：① MC 答案 regex 多 pattern；② MC choices 格式化；③ VQA word-level 匹配；④ MC max_new_tokens=128。
@@ -48,13 +48,13 @@
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | **🔴 12-21 用户令·MLLM 训练 Stage 1 ✅ · Stage 1.5 v8 运行中 (step 34050/59000, 57.7%, ETA ~09:10) · eval modelscope 兼容性修复 ✅ · 全链路就绪** · 12-19 用户令全部交付 ✅ |
+| PHASE | **🔴 12-21 用户令·MLLM 训练 Stage 1 ✅ · Stage 1.5 v8 运行中 (step 39150/59000, 66.4%, ETA ~09:09) · mamba_ssm 修复验证 OK · 全链路就绪** · 12-19 用户令全部交付 ✅ |
 | WAITING | 0 |
-| 已完成 | **Stage 1 ✅** (5997 steps, loss 3.17) · Stage 1.5 v8 (step 34050/59000, 57.7%) · **eval modelscope/datasets 兼容性修复 ✅** · **Stage 2 data.py 分组 bug 修复 ✅** · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
-| 当前动作 | Stage 1.5 v8 LoRA 训练 (PID 260426, GPU7, step 34050/59000) · Pipeline v8 (PID 260416) 自动链 Stage 1.5→2→eval · 全链路验证通过 (data.py 修复已落盘 / eval 脚本就绪 / Stage 2 data 160 tar files 203GB 就绪) |
-| 下一步 | ① Stage 1.5 v8 ETA Dec 23 ~09:10 · ② Stage 2 自动启动 (~1.7 samples/s, 150K samples, ~24h) · ③ 评测 (3集 pipeline + 5集 run_full_eval.sh) · ④ 旧活跃令仍 ✅ |
-| 阻塞 | 无。mamba_ssm 已禁用，Stage 2 用 reference 实现。eval modelscope 兼容性已修复。Stage 2 data.py 分组 bug 已修复。 |
-| 更新 | **2026-12-23 05:06**：Stage 1.5 step 34050/59000 (57.7%) · loss 1.0-2.2 稳定 · 1.7 samples/s · checkpoint-34000 @05:05 · GPU7=32.3GB used/98% util · load ~182 · RAM 620GB avail。全链路健康。 |
+| 已完成 | **Stage 1 ✅** (5997 steps, loss 3.17) · Stage 1.5 v8 (step 39150/59000, 66.4%) · **mamba_ssm 修复验证 ✅** · **eval modelscope/datasets 兼容性修复 ✅** · **Stage 2 data.py 分组 bug 修复 ✅** · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
+| 当前动作 | Stage 1.5 v8 LoRA 训练 (PID 260426, GPU7, step 39150/59000) · Pipeline v8 (PID 260416) 自动链 Stage 1.5→2→eval · 全链路验证通过 (data.py 修复已落盘 / eval 脚本就绪 / Stage 2 data 160 tar files 203GB 就绪) |
+| 下一步 | ① Stage 1.5 v8 ETA Dec 23 ~09:09 · ② Stage 2 自动启动 (~3.2 samples/s w/ triton, 150K samples, ~13h) · ③ 评测 (3集 pipeline + 5集 run_full_eval.sh) · ④ 旧活跃令仍 ✅ |
+| 阻塞 | 无。mamba_ssm 已修复验证 OK。eval modelscope 兼容性已修复。Stage 2 data.py 分组 bug 已修复。 |
+| 更新 | **2026-12-23 06:00**：Stage 1.5 step 39150/59000 (66.4%) · loss 0.94-1.96 稳定 · 1.7 samples/s · checkpoint-38000 @05:44 · GPU7=41GB @100% · load ~178 · RAM 620GB avail。mamba_ssm 验证 OK。全链路健康。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
