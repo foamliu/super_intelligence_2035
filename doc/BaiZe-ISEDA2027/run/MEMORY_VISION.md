@@ -1,15 +1,14 @@
   WAITING: 0
 
-  > 🚀 opencode session 2026-12-22 08:3x · **🔴 12-21 用户令·MLLM 训练进行中**：
-  > **Stage 1（projector alignment）训练中**：PID 3453793 · GPU7 · step 2850/5997 (48%) · loss 2.6-4.1（从 ~4.6 稳步下降到 ~3.1 均值）· 1.9-2.0 samples/s · 23988 samples · batch_size=4 · lr=5.4e-4 · ETA ~1.5h · checkpoint-1000 + checkpoint-2000 已保存。
-  > **数据下载**：Stage 1 ✅ (5 tars, 14.7GB, 24K samples) · Stage 1.5 下载中 (54 tars, 134GB complete + 80GB in downloads/, PID 3391954, ~4MB/s) · Stage 2 下载中 (78 tars, 101GB complete + 69GB in downloads/, PID 3392036)。
-  > **mamba_ssm**：未安装（pip install 超时/编译慢）·训练用纯 PyTorch Mamba fallback 运行正常·后台重试安装中 PID 3503174。
+  > 🚀 opencode session 2026-12-22 08:15 · **🔴 12-21 用户令·MLLM 训练进行中**：
+  > **Stage 1（projector alignment）训练中**：PID 3453793 · GPU7 · step 3100/5997 (52%) · loss 2.6-3.5（从 ~4.6 稳步下降到 ~3.1 均值）· 2.0 samples/s · 23988 samples · batch_size=4 · lr=4.7e-4 · ETA ~1.6h · checkpoint-1000/2000/3000 已保存。
+  > **数据下载**：Stage 1 ✅ (5 tars, 24K samples) · Stage 1.5 下载中 (54 tars complete=407K samples, 18 incomplete in downloads/, PID 3391954, ~4MB/s) · Stage 2 下载中 (78 tars complete=780K samples, PID 3392036)。Stage 1.5/2 数据已够 max_samples=150000 上限。
+  > **mamba_ssm**：未安装（pip install 超时/编译慢，PID 3503174 已退出）· 训练用纯 PyTorch Mamba fallback 运行正常。
   > **Stage 1.5/2 准备就绪**：run_stage1.5.sh / run_stage2.sh 已写好（LoRA r=64, lr=2e-5, max_samples=150000, load_checkpoint 从上一阶段 final）· LoRA target_modules=q/k/v/o/gate/up/down_proj（仅 Transformer 层，Mamba 层不适配——标准做法）。
-  > **Pipeline 自动链**：run_mllm_pipeline.sh (PID 3484787) 正在运行，等 Stage 1 完成后自动执行 Stage 1.5 → Stage 2 → 评测。
-  > **架构**：SigLIP-so400m-patch14-384 (vision) → MLP projector (1152→2048) → NemotronHForCausalLM (baize2b, 56层 hybrid Mamba-Transformer, hybrid_override_pattern=M-M-M--M-M*-M-M-M-M--M*...) · forward: image tokens 替换为 vision features 后送 LLM inputs_embeds。
-  > **GPU**：GPU0-3=root sglang（不碰）· GPU4-5=posttrain SFT 100%（不碰）· GPU6=posttrain PID 3178031 (40GB) · GPU7=MLLM 训练 PID 3453793 (28GB used)。
-  > **ETA**：Stage 1 ~1.5h · Stage 1.5 ~21h (150K samples) · Stage 2 ~21h (150K samples) · 评测 ~1h · 总计 ~44h。
-  > **注意**：data agent commit edda2ff6be 误删 MEMORY_VISION.md，已从 d5557eac24 恢复。
+  > **Pipeline 自动链**：run_mllm_pipeline.sh (PID 3484787) 正在运行，等 Stage 1 完成后自动执行 Stage 1.5 → Stage 2 → 评测（mmstar/textvqa/gqa, max_samples=100）。
+  > **架构**：SigLIP-so400m-patch14-384 (vision, 729 patches) → MLP projector (1152→2048→2048) → NemotronHForCausalLM (baize2b, 56层 hybrid Mamba-Transformer) · forward: image tokens 替换为 vision features 后送 LLM inputs_embeds。
+  > **GPU**：GPU0-3=root sglang（不碰）· GPU4-5=posttrain SFT 100%（不碰）· GPU6=PID 3318837 (40GB) · GPU7=MLLM 训练 PID 3453793 (28GB, 100% util)。
+  > **ETA**：Stage 1 ~1.6h · Stage 1.5 ~28h (150K samples, bs=2, LoRA+grad_ckpt) · Stage 2 ~28h · 评测 ~1h · 总计 ~59h。
   > **WAITING: 0**。
 
   > 📦 12-21 00:03–11:24 的逐次心跳已归档至 `daily-memories-vision/2026-12-21.md`。MEMORY 仅保留最新心跳 + 关键交付节点。
@@ -47,13 +46,13 @@
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | **🔴 12-21 用户令·MLLM 训练 Stage 1 进行中** (step 2350/5997, 39%) · 12-19 用户令全部交付 ✅ · L2 ✅ · SWE-bench Mini ✅ · 吞吐优化已闭合 · P0-P14+V3 全闭合 ✅ |
+| PHASE | **🔴 12-21 用户令·MLLM 训练 Stage 1 进行中** (step 3100/5997, 52%) · 12-19 用户令全部交付 ✅ · L2 ✅ · SWE-bench Mini ✅ · 吞吐优化已闭合 · P0-P14+V3 全闭合 ✅ |
 | WAITING | 0 |
 | 已完成 | **L2 六集 ✅**：gsm8k=90% · math=5% · humaneval=71% · mbpp=48% · bbh=94% · mmlu=59% · l2_avg=61.2% · **吞吐优化 ✅**：15.0-15.6 t/s · **SWE-bench Mini ✅**：39/50 (78.0%) · P0-P14+V3 全闭合 ✅ |
-| 当前动作 | MLLM Stage 1 projector alignment 训练中 (PID 3453793, GPU7, step 2350/5997, ETA ~2h) · Stage 1.5 数据下载中 · mamba_ssm 后台安装中 |
-| 下一步 | ① Stage 1 完成后启动 Stage 1.5 (run_stage1.5.sh) · ② Stage 1.5 完成后启动 Stage 2 (run_stage2.sh) · ③ 全部训练完成后评测 (eval_baize_mllm.py) · ④ 旧活跃令仍 ✅ |
-| 阻塞 | 无硬阻塞。mamba_ssm 未安装（训练正常用 PyTorch fallback）。Stage 1.5 数据部分下载（54 tars 已够 150K samples 上限）。 |
-| 更新 | **2026-12-22 07:5x**：Stage 1 step 2350/5997 (39%) loss 2.3-3.5 · checkpoint-2000 已保存 · Stage 1.5/2 脚本就绪 · load~190 · GPU7=MLLM 28GB · RAM 665GB avail · data commit 误删 MEMORY 已恢复。 |
+| 当前动作 | MLLM Stage 1 projector alignment 训练中 (PID 3453793, GPU7, step 3100/5997, ETA ~1.6h) · Pipeline (PID 3484787) 等 Stage 1 完成后自动链 Stage 1.5→2→eval |
+| 下一步 | ① Stage 1 完成后 Pipeline 自动启动 Stage 1.5 (LoRA r=64, 150K samples) · ② Stage 1.5 完成后自动启动 Stage 2 · ③ 全部训练完成后自动评测 (mmstar/textvqa/gqa) · ④ 旧活跃令仍 ✅ |
+| 阻塞 | 无硬阻塞。mamba_ssm 未安装（训练正常用 PyTorch fallback）。Stage 1.5 数据 54 tars (407K samples) 已够 150K 上限。 |
+| 更新 | **2026-12-22 08:15**：Stage 1 step 3100/5997 (52%) loss ~3.1 · checkpoint-3000 已保存 · 数据下载仍在进行但已够用 · load~190 · GPU7=MLLM 28GB 100% · RAM 665GB avail。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
