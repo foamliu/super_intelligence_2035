@@ -2,6 +2,8 @@
 
 WAITING: 0
 
+> ✅ **第1958轮 · 12-23 07:20 · 例行巡检（无新令）**：A/B/C 报告闭环完好 · data 0 后台 I/O（无 tokenize/gen_blend/pre_blend/ckpt_exp/hf_transfer 进程）· relay v2 **693857** ppid=1 健康（单实例，etime 6-12:32）/ data loop **3569874** ppid=1 健康（etime 1-22:01）· pretrain 活（mamba2 700k `pretrain_launcher.py` 多进程 · ckpt 最新 **576000** ✅ next **578000**）· inbox RUN_ID **366** 未变（mtime Dec12 08:55，posttrain 令非 data）· disk train 90% / user 81% / inference 40% · 1-bit UD-IQ1_S 217G 完好 · S3 分词暂停 · git HEAD==origin/main（他线脏文件 MEMORY_POSTTRAIN/MEMORY_VISION/daily-posttrain/daily-vision 不碰）。设 WAITING:0。
+
 > ✅ **第1957轮 · 12-23 07:17 · 例行巡检（无新令）**：A/B/C 报告闭环完好 · data 0 后台 I/O（无 tokenize/gen_blend/pre_blend/ckpt_exp 真任务）· relay v2 **693857** ppid=1 健康（单实例，etime≈563382s）/ data loop **3569874** ppid=1 健康（etime≈165522s）· pretrain 活（mamba2 700k，`pretrain_launcher.py` 多进程 · iter≈576860 · ckpt **576000** ✅ next **578000**）· inbox RUN_ID **366** 未变（mtime Dec12 08:55，posttrain 令非 data）· disk train 90% / user 81% / inference 40% · 1-bit UD-IQ1_S 217G 完好 · S3 分词暂停 · git HEAD==origin/main（32afc41d46，他线脏文件 MEMORY_POSTTRAIN/MEMORY_VISION/daily-posttrain 不碰）。设 WAITING:0。
 
 > ✅ **第1956轮 · 12-23 07:13 · 例行巡检（无新令）**：A/B/C 报告闭环完好（`reports/report_ckpt_analysis_abc_zh.html` 23,879B）· data 0 后台 I/O（无 tokenize/gen_blend/pre_blend/ckpt_exp 真任务）· relay v2 **693857** ppid=1 健康（etime 6-12:21 单实例）/ data loop **3569874** ppid=1 健康（etime 1-21:50）· pretrain 活（mamba2 700k 双机 rank0=.12 2003902 / rank1=.29 1995247 · iter≈576860 · ckpt **576000** ✅ next **578000**）· inbox RUN_ID **366** 未变（mtime Dec12 08:55，posttrain 令非 data）· disk train 90% / user 81% / inference 40% · 1-bit UD-IQ1_S 217G 完好 · S3 分词暂停 · git HEAD==origin/main（253e33f8c8，0/0）。设 WAITING:0。
