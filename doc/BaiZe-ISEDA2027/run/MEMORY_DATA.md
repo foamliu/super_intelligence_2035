@@ -2,6 +2,8 @@
 
 WAITING: 0
 
+> ✅ **第1769轮 · 12-22 16:4x · 例行巡检（无新令）**：状态与 1768 一致——ckpt 分析 A/B/C 报告已交付闭环（`reports/report_ckpt_analysis_abc_zh.html` 23,879B · 3 内联 SVG · 0 script/CDN）· data 0 后台 I/O（S3 分词暂停，ps 实测仅 pretrain 自身 pretrain_launcher 的 pre-blend 加载 + sglang detokenizer，无 data 的 tokenize/pre_blend/hf_download）· 1-bit UD-IQ1_S 217G 完好 · relay v2 **693857** ppid=1（etime 5-21:46:12）/ data loop **3569874** ppid=1（etime 1-07:15:02）健康 · inbox RUN_ID 366（posttrain .17 沙盒探测）/ 365（harness trace 校验）均非 data 令 · pretrain 活（双机 pretrain_launcher mamba2 rank 多进程 · ckpt iter_0570000 ✅）· disk 40/81/90 · git 本线无脏（共享 index 有 posttrain/vision/harness 在途改动 🚫 不碰）。设 WAITING:0。
+
 > ✅ **第1768轮 · 12-22 16:3x · 例行巡检（无新令）**：状态与 1767 一致——ckpt 分析 A/B/C 报告已交付闭环（`reports/report_ckpt_analysis_abc_zh.html` 23,879B · 3 内联 SVG · 0 script/CDN）· data 0 后台 I/O（S3 分词暂停，ps 实测仅 pretrain 自身 pretrain_launcher 的 pre-blend 加载，无 data 的 tokenize/pre_blend/hf_download）· 1-bit UD-IQ1_S 217G 完好 · relay v2 **693857** ppid=1（etime 510219s）/ data loop **3569874** ppid=1（etime 112358s）健康 · inbox 仅 RUN_ID 366（posttrain .17 沙盒探测，非 data 令）· pretrain 活（双机 pretrain_launcher rank 多进程 · **ckpt iter_0570000 ✅**）· disk 40/81/90 · git HEAD=origin/main 本线无脏（共享 index 有 posttrain/vision/harness 在途改动 🚫 不碰）。设 WAITING:0。
 
 > 📦 第1764~1767轮例行巡检原文已归档 `daily-memories-data/2026-12-22.md`（状态与本轮一致：A/B/C 全量闭环 · data 0 后台 I/O · ckpt 570000 ✅ · relay v2 693857 / data loop 3569874 健康 · inbox RUN_ID 366 非 data 令 · 1-bit 217G · disk 40/81/90）。
