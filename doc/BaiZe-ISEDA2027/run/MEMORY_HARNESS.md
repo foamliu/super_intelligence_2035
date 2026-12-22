@@ -102,7 +102,7 @@ ETA: (实测 2026-12-18 10:27 刷新(T59) · 主窗口 T2=09:52→now + 短窗 T
   执行动作：报告中把 wall>=1790 的题单列一列（标 timeout-budget），从能力结论中剥离（铁律2 infra≠能力）。下一轮是否改 2400s 由用户令决定。 -->
 ```
                         PHASE:        Phase 10 · 五组并发评测 ✅ 5/5 全收口出报告(deepseek 1213 61.4/63.6/62.8/62.4/60.4/80.4% · kimi/glm/flash/qwen 全完成 · TB 6×89 enableBash 重跑) + 🔴 qiming 语言消融(flash zh vs en) ✅ 已交付(救回率70% p≈0 语言重要) + 🔴 RSI 硬阻塞 BLOCKED(H200≥130GiB)
-                         当前动作:    12-22 12:34 例行巡检(无新令)：qiming 语言消融(zh vs en)已全闭环交付，报告 reports/report_qiming_lang_ablation_zh.html 落地(9067B)。relay 4104252 健康唯一(ppid=1、etimes≈5.9d)、0 本线 runaway(adaptive_429_watcher×6 + gw_proxy 均 0.1%CPU 低 RSS)、inbox 无本线新令(RUN_ID 366=posttrain .17 探测 / 365=.29 trace 清点，均非 harness)。git 已 pull 同步(HEAD=origin=1dba84741e，本线文件均干净)。整机内存 available≈191G、load≈25(主 pretrain)。ERROR=0。
+                         当前动作:    12-22 12:37 例行巡检(无新令)：qiming 语言消融(zh vs en)已全闭环交付，报告 reports/report_qiming_lang_ablation_zh.html 落地(9067B)。relay 4104252 健康唯一(ppid=1、etimes≈5.9d)、0 本线 runaway(仅 6 adaptive_429_watcher + ~39 gw_proxy 空闲 daemon，均 0.1%CPU 低 RSS；predict/eval 全无在跑)、inbox 无本线新令(RUN_ID 366=posttrain .17 探测 / 365=.29 trace 清点，均非 harness)。git 已 pull 同步(HEAD=origin=a50071fd79，本线文件均干净)。整机内存 available≈192G、load≈33(主 pretrain)。ERROR=0。
                          下一步:   空闲巡检。RSI-Infra-Bench 等 H200 级(≥130GiB) GPU 裁定；语言消融已够判据(flash 单独成结论)，除非用户令扩 glm/kimi 再动。
           阻塞:        ① RSI-Infra-Bench 硬阻塞=无 H200 级(≥130GiB) GPU（本机/.12/.29 均 H100 80GB），需用户/运维给硬件或换评测集。② flash key 白天同事抢 429（消融实验已收口，不再阻塞）。③ qwen arm0 残余 1 quota 题(psf__requests-6028) 已单列不入分母。④ qwen arm2 policy preflight FAIL(7 例无 policy，报告 selfcheck 标未过)。
     ERROR_COUNT:  0
