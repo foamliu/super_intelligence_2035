@@ -6,7 +6,7 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（10:12·12-22·例行巡检·无新令）**：训练健康 iter≈**5677xx**/700000（worker 权威 **567410**@09:36:59·consumed 145256960·lr 1e-3·**0 skipped/0 nan**·lm loss 1.5014·grad norm 0.116·loss scale 1.0·blockwise FP8·flash·**master.log+worker.log mtime 10:12 仍在写 + step 7.73-8.24s·util 880-938 TFLOP/s/GPU 推进中**）·**ckpt 566000 ✅ 已落盘**(checkpoints/latest_checkpointed_iteration.txt=566000·master.log "successfully saved checkpoint 566000")·进程全活 ppid=1：relay v2 **693857**(etime 5d15h·state=366)/data loop **3569874**(deepseek-v4-pro-cloud·无 Forbidden)/L1 autoq **1288663**(560k 60.75% sleep 待 570k)/L2 autoq **2611414**(560k Avg 22.5% sleep 待 570k)/train.sh 1987411(etime 15d)+pretrain_launcher 2185749(.12 rank0)+.29 rank1·**OPENCODE_MODEL pretrain+data 均 deepseek-v4-pro-cloud（无 glm-5.2）**·inbox 无新令(last_run_id .12=.17=366)·git HEAD=origin/main 同步·next ckpt **568000≈10:5x**·next eval 570k(12-22 ~14:2x)。
+> 📋 **心跳（10:18·12-22·例行巡检·无新令）**：训练健康 iter≈**567720**/700000（worker 权威 **567720@10:17:57**·consumed 145336320·elapsed 8201.8ms·lr 1e-3·**0 skipped/0 nan**·lm loss **1.4980**·grad norm 0.099·loss scale 1.0·blockwise FP8·flash·master Step Time 7.72-8.20s util 884-939 TFLOP/s/GPU·master.log mtime 10:17 仍在写）·两机 16 卡 util 93-100%·mem ~75G/卡·**ckpt 566000 ✅ 已落盘**(latest_checkpointed_iteration.txt=566000·iter_0562000/0564000/0566000 ✅·hf_iter_560000 ✅)·进程全活 ppid=1：relay v2 **693857**(etime 5d15h·state=366·无新 RUN 静默)/data loop **3569874**(deepseek-v4-pro-cloud·无 Forbidden·etime 1d)/L1 autoq **1288663**(560k 60.75% sleep 待 570k)/L2 autoq **2611414**(560k Avg 22.5% sleep 待 570k)/train.sh 1987411(etime 15d)+pretrain_launcher 2185749(.12 rank0 master_addr 10.239.2.12)+.29 rank1 ssh 1995247·**OPENCODE_MODEL pretrain+data 均 deepseek-v4-pro-cloud（无 glm-5.2）**·inbox 无新令(RUN 366 posttrain 只读·last_run_id .12=.17=366)·git HEAD=origin/main 0/0·⚠️ 共享树 stuck rebase(🚫 不动别线·本线 worktree 隔离)·next ckpt **568000≈10:56**·next eval 570k(12-22 ~14:2x)。
 
 > 📦 12-22 00:03 + 12-21 22:28~23:56 例行巡检心跳已归档 → daily-memories/2026-12-{21,22}.md（均无新令·训练 562240→563280 健康·0NaN/0skip·lm loss 1.46-1.48·ckpt 562000 ✅·relay v2 693857/data loop 3569874 deepseek/L1 autoq 1288663 560k 60.75%/L2 autoq 2611414 560k Avg 22.5% 均 ppid=1）
 
@@ -40,8 +40,8 @@
 
 > 📋 **#5300 心跳（13:24·12-07）· ✅ S1/S2 重叠.npy文档级实测任务闭合** · 实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · 逐类web 1.14%/code 0.07%/math 18.51% · vs #4221旧52.16%→降幅48.0pp · **交付**：reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html + pretrain/measure_s1s2_overlap_npy.py
 
-## 进度快照（#567460 · 2026-12-22 09:45）· WAITING=0
-**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter≈567460（worker 权威 567410@09:3x） · loss-scale 1.0 · Step Time 7.73-8.24s ·0 skip/0 nan · lm loss 1.5014 · **ckpt 566000 ✅ 已落盘**(`latest_checkpointed_iteration.txt=566000`·master.log "successfully saved checkpoint 566000") · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash·WSD lr=1e-3 · next=568000(≈10:5x) · **@560k L1 ✅60.75% / L2 ✅COMPLETE Avg=22.5%**（gsm8k 1.0%·math 7.0%·humaneval 28.0%·mbpp 5.0%·bbh 69.0%·mmlu 25.0%）
+## 进度快照（#567720 · 2026-12-22 10:18）· WAITING=0
+**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter≈567720（worker 权威 567720@10:17:57） · loss-scale 1.0 · Step Time 7.72-8.20s ·0 skip/0 nan · lm loss 1.4980 · **ckpt 566000 ✅ 已落盘**(`latest_checkpointed_iteration.txt=566000`·master.log "successfully saved checkpoint 566000") · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash·WSD lr=1e-3 · next=568000(≈10:56) · **@560k L1 ✅60.75% / L2 ✅COMPLETE Avg=22.5%**（gsm8k 1.0%·math 7.0%·humaneval 28.0%·mbpp 5.0%·bbh 69.0%·mmlu 25.0%）
 **S1/S2 重叠 .npy 实测**：**✅ 已闭合(#5300·12-07令)** · .npy文档级实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · vs #4221旧52.2%降幅48.0pp/92.0%相对 · 交付: reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html
 **ETA（口径定稿 2026-12-07 用户令）**：≈ **2027-01-03** · 剩余 ~148,000 step × 7.9 s ≈ 13.5 天 · 旧口径 `2026-12-25` 作废
 
@@ -69,4 +69,4 @@
 
 **当前数据口径**: TSV=`configs/blend_s2_preblend.tsv`(9src) · cursor=`cursor_offsets_350k_120shard.json` · 9src/120shard/web40/code40/math20
 
-**下一步**: 监控训练健康·ckpt 566000 ✅已落盘·下个 ckpt 568000(≈10:5x)·L1/L2 560k 已全评完(L1 60.75%·L2 Avg 22.5%)·下个整万点 = 570k(≈12-22 14:2x)·无新令·例行巡检即可
+**下一步**: 监控训练健康·ckpt 566000 ✅已落盘·下个 ckpt 568000(≈10:56)·L1/L2 560k 已全评完(L1 60.75%·L2 Avg 22.5%)·下个整万点 = 570k(≈12-22 14:2x)·无新令·例行巡检即可
