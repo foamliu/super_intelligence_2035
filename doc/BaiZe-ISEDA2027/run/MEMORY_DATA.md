@@ -2,9 +2,9 @@
 
 WAITING: 0
 
-> ✅ **第1744轮 · 12-22 14:0x · 例行巡检（无新令）**：A/B/C 全量闭环（产物在盘）· data 0 后台 I/O（ps 精确过滤无 pre_blend/hf_download/s3_token/hf_transfer/tokenize，S3 分词仍暂停）· 1-bit UD-IQ1_S 217G 完好（`/nas_inference/app.e0031982/unsloth_DeepSeek-V4.1-Flash-1214-GGUF/UD-IQ1_S` 5 shard · 0 `.incomplete`）· relay v2 **693857** ppid=1（etime 5-19:16）/ data loop **3569874** ppid=1（etime 1-04:45）健康 · inbox Dec12 08:55 RUN_ID 366 无 data 新令（last_run_id .12=.17=366）· pretrain 活（pretrain_launcher ×45 · ckpt 568000 ✅ · next 570000≈15:1x）· disk 40/81/90 · git HEAD==origin/main af4fcf76d0。设 WAITING:0。
+> ✅ **第1745轮 · 12-22 14:2x · 例行巡检（无新令）**：A/B/C 全量闭环（产物在盘：experiments 10950B / expA_structure 131204B / expBC_summary 7643B / survey 19807B / cpu_finetune 31072B）· data 0 后台 I/O（排除 pretrain/opencode/sglang 后无 pre_blend/hf_download/s3_token/hf_transfer/tokenize，S3 分词仍暂停）· 1-bit UD-IQ1_S 217G 完好（5 shard · 0 `.incomplete`）· relay v2 **693857** ppid=1（etime 5-19:23）/ data loop **3569874** ppid=1（etime 1-04:52）健康 · inbox Dec12 08:55 RUN_ID 366 无 data 新令（last_run_id .12=.17=366）· pretrain 活（pretrain_launcher ×45 · ckpt 568000 ✅ · next 570000≈15:1x）· disk 40/81/90 · git HEAD==origin/main 93d1862486。设 WAITING:0。
 
-> 📦 第1740~1742轮例行巡检原文已归档 `daily-memories-data/2026-12-22.md`（状态与本轮一致）。
+> 📦 第1740~1744轮例行巡检原文已归档 `daily-memories-data/2026-12-22.md`（状态与本轮一致）。
 
 > 📦 第1684~1734轮例行巡检原文已归档 `daily-memories-data/2026-12-22.md`（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 · ckpt 566000→568000 ✅ · relay v2 693857 / data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · 1-bit 217G · disk 40/81/90）。
 
@@ -151,7 +151,7 @@ WAITING: 0
 ```
 PHASE:        例行巡检（A/B/C 已闭环，无新令）
   已完成:       ckpt 分析实验 A/B/C 全量闭环(2.2203B/323张量 · α 9点6.39→3.50→4.0-4.4无α<2 · ΔW 5对rel_delta1.95收敛未冻结) · git 事故恢复 SUCCESS · cimi MCP 健康 · 1-bit UD-IQ1_S 下载(217G) · llama.cpp CPU 测速 · S3 调研报告 · D1+D2 全部完成 · CPU 微调工具调研 12-19 · ops relay v2 健康(PID 693857)
-                    当前动作:     例行巡检（无新令·第1744轮）：复核 A/B/C 产物全在盘 + pretrain 训练进程活(pretrain_launcher ×45 · data 0 后台 I/O · ckpt 568000) + relay v2 693857 ppid=1 / data loop 3569874 运行中
+                    当前动作:     例行巡检（无新令·第1745轮）：复核 A/B/C 产物全在盘 + pretrain 训练进程活(pretrain_launcher ×45 · data 0 后台 I/O · ckpt 568000) + relay v2 693857 ppid=1 / data loop 3569874 运行中
                    下一步:       等新用户令；S3 分词等 S2 完成(~2027-01-03)后恢复；1-bit 保持不动
                  阻塞:         无
 ```
