@@ -2,7 +2,7 @@
 
 WAITING: 0
 
-> ✅ **第1712轮 · 12-22 10:3x · 例行巡检（无新令）**：状态与 1711 一致——① A/B/C 全量闭环无遗留；② data 0 后台 I/O（无本线 pre_blend/hf_transfer/tokenize 进程，pgrep 命中均属 pretrain_launcher rank0 `.12` PID 2003902 + rank1 ssh `.29` 的 `--train-data-path ...pre-blend...` cmdline 路径引用非 data）；③ 1-bit `UD-IQ1_S` 217G / 0 `.incomplete`（`unsloth_DeepSeek-V4.1-Flash-1214-GGUF/UD-IQ1_S`；盘上 2 个 `.incomplete` 属旧 S3 下载 HF cache 残留 jasperai/monet + Ultra-FineWeb，非 1-bit，不动）；④ relay v2 **693857** ppid=1 健康（etime 5-15:49 单实例）/ data loop **3569874** ppid=1 运行中（etime 1-01:18）；⑤ inbox Dec12 08:55 未变 RUN_ID 366 无 data 新令；⑥ disk 40/81/90；⑦ pretrain 进程活（pretrain_launcher.py 训练在跑 · ckpt **566000** ✅ `checkpoints/latest_checkpointed_iteration.txt=566000` · checkpoints 目录 12-22 06:28 落盘 · next 568000 · save-interval 2000）；⑧ git fetch 后 HEAD==origin/main（behind 0 ahead 0），本线文件无脏（他线 posttrain/vision/harness/l2_eval 在途不碰）。设 WAITING:0。
+> ✅ **第1713轮 · 12-22 10:4x · 例行巡检（无新令）**：状态与 1712 一致——① A/B/C 全量闭环无遗留；② data 0 后台 I/O（无本线 pre_blend/hf_transfer/tokenize 进程，唯一命中 `sglang::detokenizer` 属 `.17` root sglang GPU0-3 非 data）；③ 1-bit `UD-IQ1_S` 217G / 0 `.incomplete`；④ relay v2 **693857** ppid=1 健康（etime 5-15:56 单实例 `ops_relay_v2.sh`）/ data loop **3569874** ppid=1 运行中（etime 1-01:25）；⑤ inbox Dec12 08:55 未变 RUN_ID 366 无 data 新令；⑥ disk 40/81/90；⑦ pretrain 进程活（rank0 `.12` PID 2003902 + rank1 ssh `.29` PID 1995247 训练在跑 · ckpt **566000** ✅ · next 568000 · save-interval 2000）；⑧ git fetch 后 HEAD==origin/main（behind 0 ahead 0），本线文件无脏（他线 posttrain/vision/harness/l2_eval 在途不碰）。设 WAITING:0。
 
 > 📦 第1684~1706轮例行巡检原文已归档 `daily-memories-data/2026-12-22.md`（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 · ckpt 566000 ✅ · relay v2 693857 / data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · 1-bit 217G · disk 40/81/90）。
 
@@ -149,7 +149,7 @@ WAITING: 0
 ```
 PHASE:        例行巡检（A/B/C 已闭环，无新令）
   已完成:       ckpt 分析实验 A/B/C 全量闭环(2.2203B/323张量 · α 9点6.39→3.50→4.0-4.4无α<2 · ΔW 5对rel_delta1.95收敛未冻结) · git 事故恢复 SUCCESS · cimi MCP 健康 · 1-bit UD-IQ1_S 下载(217G) · llama.cpp CPU 测速 · S3 调研报告 · D1+D2 全部完成 · CPU 微调工具调研 12-19 · ops relay v2 健康(PID 693857)
-                   当前动作:     例行巡检（无新令·第1712轮）：复核 A/B/C 产物全在盘 + pretrain 训练进程活(ckpt 566000 ✅ · next 568000 · data 0 后台 I/O) + relay v2 693857 ppid=1 / data loop 3569874 运行中
+                    当前动作:     例行巡检（无新令·第1713轮）：复核 A/B/C 产物全在盘 + pretrain 训练进程活(ckpt 566000 ✅ · next 568000 · data 0 后台 I/O) + relay v2 693857 ppid=1 / data loop 3569874 运行中
                        下一步:       等新用户令；S3 分词等 S2 完成(~2027-01-03)后恢复；1-bit 保持不动
                        阻塞:         无
 ```
