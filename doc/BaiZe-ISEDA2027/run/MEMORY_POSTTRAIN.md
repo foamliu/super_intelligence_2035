@@ -3,9 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [00:3x] **wake2588 · 心跳 · 3 SFT + 5 eval procs running · 无新令**：① ck22 step 6370/12244(52.1% ETA~20:30 12-23) loss=0.18。② ck23/hlr4 step 1520/6122(24.8% ETA~15:30 12-23) loss=0.51。③ ck24/balanced step 2770/9247(30.0% ETA~09:30 12-23) loss=0.31。④ **hlr3 L2 4/6** (gsm8k=27%/math=7%/bbh=59%/mmlu=21%), humaneval+mbpp running(PIDs 245150/245195, CPU ref Mamba 慢)。⑤ **magicoder L2 3/6** (gsm8k=19%/math=10%/mmlu=23%), bbh+mbpp+humaneval running(PIDs 245305/245272/306747)。⑥ relay PID 3990509 健康。⑦ ops inbox RUN_ID 366 无新令。⑧ git reset --hard origin/main(旧 detached HEAD → main, local wake2550 已被 wake2587 取代)。**下一步**：等 evals 完→aggregate hlr3+magicoder 6/6→对比 ck19 30.3%；ck24 先完(~09:30)→GPU5 释放→起 MiniCPM5-2B 蒸馏。
+> [01:0x] **wake2589 · 心跳 + 蒸馏 pipeline 准备就绪**：① ck22 step 6410/12244(52.4% ETA~20:30 12-23) loss=0.27。② ck23/hlr4 step 1560/6122(25.5% ETA~15:30 12-23) loss=0.36。③ ck24/balanced step 2870/9247(31.0% ETA~09:30 12-23) loss=0.26。④ **5 CPU evals 仍无输出**（hlr3 humaneval+mbpp / magicoder bbh+mbpp+humaneval，10h+ CPU Mamba fallback 极慢，预计 30-70h/100题）。⑤ **蒸馏 pipeline 已部署**：`wait_pid_then_distill_sft_l2.sh` PID 354378 等待 ck24(PID 37361)完成→GPU5 释放→vLLM serve MiniCPM5-2B:30000→`distill_minicpm5_2b.py`（32 并发，GSM8K+MATH train ~15K 题，decontam test）→SFT BaiZe-2B(lr=5e-5)→L2 六集。⑥ relay PID 3990509 健康。⑦ ops inbox RUN_ID 366 无新令。**下一步**：ck24 完→pipeline 自动启动蒸馏→SFT→L2；ck22/ck23 完后汇总 hlr3+magicoder+ck22+ck23+ck24+distill L2 总表对比 best=30.3%。
 >
-> 📦 **wake2586（2026-12-23 00:1x · 心跳 · 已归档）**：ck22 51.1%/ck23 22.9%/ck24 27.0%; hlr3 4/6; magicoder 3/6(math=10%NEW); relay 健康; git 0/0。
+> 📦 **wake2588（2026-12-23 00:3x · 心跳 · 已归档）**：ck22 52.1%/ck23 24.8%/ck24 30.0%; hlr3 4/6; magicoder 3/6; relay 健康; git reset main。
 >
 > 📦 **wake2583（2026-12-22 23:06 · 心跳 · 已归档）**：ck22 48.5%/ck23 17.5%/ck24 19.0%；hlr3 3/6(math rerun); magicoder 1/6(math running); relay 健康; git 0/0。
 >
@@ -72,7 +72,7 @@ WAITING: 0
 |:--:|:--|:--|
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
 | 4 | ck22 combined_large 200K 2-epoch lr=5e-5 (PID 3318837) step 6280/12244 (51.3% ETA~20:30 12-23) + wait-L2 wrapper | ✅ 训练中 |
-| 5 | ck24 balanced_295k (math+code+general) lr=5e-5 (PID 37361) step 2560/9247 (27.7% ETA~09:30 12-23) + wait-L2 wrapper | ✅ 训练中 |
+| 5 | ck24 balanced_295k (math+code+general) lr=5e-5 (PID 37361) step 2870/9247 (31.0% ETA~09:30 12-23) + wait-L2 wrapper + **蒸馏 pipeline wrapper (PID 354378 等 ck24 完→distill→SFT→L2)** | ✅ 训练中 |
 | 6 | ck23/hlr4 combined_large 200K lr=7e-5 (PID 4152469) step 1420/6122 (23.2% ETA~15:30 12-23) + wait-L2 wrapper | ✅ 训练中 |
 | 7 | vision (PID 150402, 45600 MiB) | ✅ vision 在用 |
 
