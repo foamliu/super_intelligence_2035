@@ -1,18 +1,19 @@
   WAITING: 0
 
-  > 🚀 opencode session 2026-12-22 17:5x · **🔴 12-21 用户令·MLLM 训练 Stage 1.5 运行中 (step 5750/67000, 3.2 samples/s, ETA ~10.6h) + 架构兼容性验证通过**：
+  > 🚀 opencode session 2026-12-22 22:0x · **🔴 12-21 用户令·MLLM 训练 Stage 1.5 恢复运行 (step 700/59000, 1.6 samples/s, ETA ~20h) · mamba_ssm 已卸载修复崩溃**：
+  > **崩溃根因已修复**：mamba_ssm 2.3.2.post1 安装后 `causal_conv1d.cpp_functions` CUDA 扩展损坏 → `causal_conv1d_fwd_function=None` → step 0 crash (`TypeError: 'NoneType' object is not callable`)。**卸载 mamba_ssm**（mv /tmp/mamba → /tmp/mamba_bak）后 transformers 回退 PyTorch Mamba 实现（同 v2 工作配置）。
   > **Stage 1 ✅ 完成**：step 5997/5997 · avg loss 3.1668 · checkpoint-5997 · 耗时 12207s (~3.4h)。
-  > **Stage 1.5 运行中**：step 5750/67000 · loss ~1.3-2.2 (波动, 稳中有降) · **3.2 samples/s** · GPU7 33.5GB 100% · 无 OOM · ETA ~10.6h (Dec 23 ~04:00)。
-  > **Pipeline v2**：run_pipeline_v2.sh (PID 3927097) · Stage 1.5 (无 GC) → 自动 Stage 2 (无 GC, mamba_ssm 加速) → 评测 (mmstar/textvqa/gqa) → Stage 1.5 对比评测。总 ETA ~24h → Dec 23-24。
-  > **mamba 内核已安装** ✅：causal_conv1d 1.7.0 + mamba_ssm 2.3.2.post1。Stage 1.5 进程不受影响（已加载），**Stage 2 新进程将受益**。
+  > **Stage 1.5 运行中**：从 checkpoint-8000 恢复 · step 700/59000 · loss ~1.2-2.1 (稳中有降) · **1.6 samples/s** · GPU7 44.9GB 100% · 无 OOM · ETA ~20h (Dec 23 ~18:00)。
+  > **Pipeline v6**：run_pipeline_v6.sh (PID 150392) · Stage 1.5 (无 GC, PyTorch Mamba fallback) → 自动 Stage 2 (无 GC) → 评测 (mmstar/textvqa/gqa) → Stage 1.5 对比评测。总 ETA ~40h → Dec 24-25。
+  > **mamba_ssm 已卸载** ⚠️：causal_conv1d 1.7.0 + mamba_ssm 2.3.2.post1 安装后导致崩溃（CUDA 扩展损坏）。已卸载 mamba_ssm，transformers 回退 PyTorch 实现（慢但稳定，同 v2）。causal_conv1d 仍装着但 cpp_functions 不可用，transformers 忽略它用 PyTorch fallback。
   > **架构兼容性** ✅：NemotronHForCausalLM 支持 `inputs_embeds` in forward + `prepare_inputs_for_generation` + `create_masks_for_generate`（hybrid Mamba+Attention）。eval 脚本 `generate(inputs_embeds=...)` 路径可用。
   > **eval 脚本修复** ✅：ModelScope 数据集名/split/代理/空 answers 过滤/报告复制到 repo reports/。
   > **数据**：Stage 1 ✅ (5 tars, 24K, 32GB) · Stage 1.5 ✅ (54 tars, 407K, 285GB) · Stage 2 ✅ (78 tars, 780K, 203GB)。
   > **SigLIP** ✅ (3.3GB) · **架构**：SigLIP-so400m-patch14-384 (729 patches) → MLP projector (1152→2048→2048) → NemotronHForCausalLM (baize2b, 56层 hybrid Mamba-Transformer, 2.26B params) · **LoRA**：r=64, alpha=128。
-  > **GPU**：GPU0-3=root sglang · GPU4-5=posttrain SFT · GPU6=posttrain coldstart (41GB) · GPU7=MLLM Stage 1.5 (33.5GB, 100% util)。
+  > **GPU**：GPU0-3=root sglang · GPU4-5=posttrain SFT · GPU6=posttrain coldstart · GPU7=MLLM Stage 1.5 (44.9GB, 100% util)。
   > **WAITING: 0**。
 
-  > 📦 12-21 00:03–11:24 的逐次心跳已归档至 `daily-memories-vision/2026-12-21.md`。MEMORY 仅保留最新心跳 + 关键交付节点。
+  > 📦 12-21 00:03–22:00 的逐次心跳已归档至 `daily-memories-vision/2026-12-21.md` + `daily-memories-vision/2026-12-22.md`。MEMORY 仅保留最新心跳 + 关键交付节点。
 
 > 🚀 opencode session 2026-12-20 08:2x · **ik_llama.cpp + mlock 未测项已完成 · mlock 无需 sudo · gen 9.9 t/s avg (+4-8% vs 9.5) · 已知最高仍 15.0-15.6**：
  > **12-19 用户令未测项**（ik_llama.cpp + `--mlock`）已测：4 runs，gen t/s = 9.42-10.36（avg 9.9），vs 无 mlock 9.39-9.63 = +3-10% modest 提升。
@@ -47,13 +48,13 @@
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | **🔴 12-21 用户令·MLLM 训练 Stage 1 ✅ · Stage 1.5 运行中 (step 5750/67000, 3.2 samples/s, 无 GC, ETA ~10.6h)** · 12-19 用户令全部交付 ✅ |
+| PHASE | **🔴 12-21 用户令·MLLM 训练 Stage 1 ✅ · Stage 1.5 恢复运行 (step 700/59000, 1.6 samples/s, 无 GC, PyTorch Mamba fallback, ETA ~20h)** · 12-19 用户令全部交付 ✅ |
 | WAITING | 0 |
-| 已完成 | **Stage 1 ✅** (5997 steps, loss 3.17) · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
-| 当前动作 | Stage 1.5 LoRA 训练 (PID 3927101, GPU7, 3.2 samples/s, 无 GC) · Pipeline v2 (PID 3927097) 自动链 Stage 1.5→2→eval · 架构兼容性验证通过 (NemotronH generate+inputs_embeds) · mamba 内核已装 (Stage 2 受益) |
-| 下一步 | ① Stage 1.5 ETA ~10.6h (Dec 23 ~04:00) · ② Stage 2 自动启动 (~13h, mamba_ssm 加速) · ③ 评测 (mmstar/textvqa/gqa) · ④ 旧活跃令仍 ✅ |
-| 阻塞 | 无。gradient_checkpointing 与 NemotronH+LoRA 不兼容已修复（移除 GC, 46GB 显存充足）。eval 脚本数据集名/split/代理已修复。架构兼容性已验证。 |
-| 更新 | **2026-12-22 17:5x**：Stage 1.5 step 5750/67000 · 3.2 samples/s · loss ~1.3-2.2 · GPU7=33.5GB 100% · ETA ~10.6h。总 pipeline ETA ~24h。 |
+| 已完成 | **Stage 1 ✅** (5997 steps, loss 3.17) · Stage 1.5 前段 (8000 steps) · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
+| 当前动作 | Stage 1.5 LoRA 训练恢复 (PID 150402, GPU7, 1.6 samples/s, 无 GC, PyTorch Mamba fallback) · Pipeline v6 (PID 150392) 自动链 Stage 1.5→2→eval · mamba_ssm 已卸载修复崩溃 |
+| 下一步 | ① Stage 1.5 ETA ~20h (Dec 23 ~18:00) · ② Stage 2 自动启动 · ③ 评测 (mmstar/textvqa/gqa) · ④ 旧活跃令仍 ✅ |
+| 阻塞 | 无。mamba_ssm 导致崩溃已修复（卸载 mamba_ssm, 回退 PyTorch Mamba 实现）。gradient_checkpointing 与 NemotronH+LoRA 不兼容已修复（移除 GC, 46GB 显存充足）。 |
+| 更新 | **2026-12-22 22:0x**：Stage 1.5 step 700/59000 · 1.6 samples/s · loss ~1.2-2.1 · GPU7=44.9GB 100% · ETA ~20h。总 pipeline ETA ~40h。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
