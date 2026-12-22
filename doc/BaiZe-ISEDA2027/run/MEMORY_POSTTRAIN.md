@@ -3,11 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [10:22] **wake2499 · 心跳 · ck20 66.3% / ck21 57.4% / ck22 18.0% / relay 健康 / git 0**：① **ck20** step 5100/7684(66.3%) loss=0.62 13.9s/step ETA~9.9h~20:18 12-22。② **ck21** step 3520/6122(57.4%) loss=0.61 12.2s/step ETA~8.8h~19:06 12-22。③ **ck22** step 2210/12244(18.0%) loss=0.53 12.3s/step ETA~34.2h~20:35 12-23。④ relay 健康(PID 3859513, RUN 366 无新令)。⑤ GPU4=ck22(PID 3318837)/GPU5=ck20(PID 2918764)/GPU6=ck21(PID 3178031) 全 100% util; GPU7=vision(38GB)。⑥ L2 总表 20 ckpt 全闭 best=ck19 30.3% target=58.5%。⑦ git 0 behind。⑧ 无新用户令/ops 令。**下一步**：ck20/21/22 完→wait_l2 wrapper 自动起 L2。
+> [10:35] **wake2500 · 心跳 · ck20 67.0% / ck21 58.5% / ck22 18.5% / relay 健康 / git 0**：① **ck20** step 5150/7684(67.0%) loss=0.26 13.9s/step ETA~9.8h~20:15 12-22。② **ck21** step 3580/6122(58.5%) loss=0.34 12.2s/step ETA~8.6h~19:10 12-22。③ **ck22** step 2270/12244(18.5%) loss=0.64 12.3s/step ETA~34.1h~20:35 12-23。④ relay 健康(PID 3859513, RUN 366 无新令)。⑤ GPU4=ck22(PID 3318837)/GPU5=ck20(PID 2918764)/GPU6=ck21(PID 3178031) 全 97-100% util; GPU7=vision(44GB)。⑥ wait_l2 wrappers 全活着(2921688/3187879/3321397)。⑦ L2 总表 20 ckpt 全闭 best=ck19 30.3% target=58.5%。⑧ git 0 behind。⑨ 无新用户令/ops 令。**下一步**：ck20/21/22 完→wait_l2 wrapper 自动起 L2。
 >
-> [10:18] **wake2498 · 心跳 · ck20 66.2% / ck21 57.2% / ck22 18.0% / relay 健康 / git 0**：① **ck20** step 5090/7684(66.2%) loss=0.49 13.9s/step ETA~10.0h~20:17 12-22。② **ck21** step 3500/6122(57.2%) loss=0.61 12.2s/step ETA~8.9h~19:09 12-22。③ **ck22** step 2200/12244(18.0%) loss=0.43 12.3s/step ETA~34.3h~20:35 12-23。④ relay 健康(PID 3859513, RUN 366 无新令)。⑤ GPU4=ck22(PID 3318837)/GPU5=ck20(PID 2918764)/GPU6=ck21(PID 3178031) 全 100% util; GPU7=vision(37GB)。⑥ L2 总表 20 ckpt 全闭 best=ck19 30.3% target=58.5%。⑦ git 0 behind。⑧ 无新用户令/ops 令。**下一步**：ck20/21/22 完→wait_l2 wrapper 自动起 L2。
->
-> 📦 **wake2497（2026-12-22 10:05 · 心跳 · 已归档）**：ck20 65.4%/ck21 56.2%/ck22 17.4%；relay 健康；git 0。
+> 📦 **wake2497–2499（2026-12-22 10:05~10:22 · 心跳 · 已归档）**：ck20 65.4-66.3%/ck21 56.2-57.4%/ck22 17.4-18.0%；relay 健康；git 0。
 >
 > 📦 **wake2496（2026-12-22 10:00 · 心跳 · 已归档）**：ck20 65.2%/ck21 55.7%/ck22 17.2%；relay 健康；git 0。
 >
