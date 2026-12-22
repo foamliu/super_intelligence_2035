@@ -1,7 +1,7 @@
   WAITING: 0
 
-  > 🚀 opencode session 2026-12-23 05:06 · **🔴 12-21 用户令·MLLM Stage 1.5 v8 运行中 (step 34050/59000, 57.7%, ETA ~09:10) · ✅ 全链路健康 · Pipeline v8 自动衔接 Stage 2 → eval**：
-  > **Stage 1.5 v8**：step 34050/59000 (57.7%) · loss 1.0-2.2 (稳定不发散) · 1.7 samples/s · checkpoint-34000 @05:05 · GPU7=32.3GB used/98% util · load ~182 · RAM 620G avail · 无 OOM · ETA Dec 23 ~09:10 · train.py 完成时存 stage1.5_final → pipeline find_ckpt 自动衔接 Stage 2 (160 tar files, 203GB, 150K samples, ~24h @ 1.7 samples/s) → eval (3集 pipeline + 5集 run_full_eval.sh)。
+  > 🚀 opencode session 2026-12-23 05:27 · **🔴 12-21 用户令·MLLM Stage 1.5 v8 运行中 (step 36250/59000, 61.4%, ETA ~09:10) · ✅ 全链路健康 · Pipeline v8 自动衔接 Stage 2 → eval**：
+  > **Stage 1.5 v8**：step 36250/59000 (61.4%) · loss 1.0-2.0 (稳定不发散) · 1.7 samples/s · checkpoint-34000 @05:05 · GPU7 ~39GB used/98% util · load ~182 · RAM 620G avail · 无 OOM · ETA Dec 23 ~09:10 · train.py 完成时存 stage1.5_final → pipeline find_ckpt 自动衔接 Stage 2 (78 tar files, 203GB, 150K samples, ~24h @ 1.7 samples/s) → eval (3集 pipeline + 5集 run_full_eval.sh)。
   > **✅ eval modelscope/datasets 兼容性修复**：modelscope 1.40.3 向 `DatasetBuilder.as_dataset()` 传 `verification_mode`，但 datasets 5.1.0 已移除此参数 → `MsDataset.load()` 报错。已 patch hf_datasets_util.py 删除 `as_dataset()` 的 `verification_mode` 参数。验证：MMStar(1500)/TextVQA(34602)/GQA(1590) 全部加载成功。
   > **🔴 关键 bug 修复 — Stage 2 data.py 分组逻辑**：Stage 2 tar 命名 = `{key}.{id}.jpg`，旧代码仅处理 Stage 1.5 的 `{key}.imgN.jpg` 模式 → Stage 2 全部空跑。修复：两遍扫描。验证：9499/10000 (95%)。
   > **eval 脚本修复**（4 处）：① MC 答案 regex 多 pattern；② MC choices 格式化；③ VQA word-level 匹配；④ MC max_new_tokens=128。
