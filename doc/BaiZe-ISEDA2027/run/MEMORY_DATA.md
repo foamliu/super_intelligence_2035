@@ -2,7 +2,7 @@
 
 WAITING: 0
 
-> ✅ **第1731轮 · 12-22 12:3x · 例行巡检（无新令）**：与 1730 一致——① A/B/C 产物全在盘（10950B/131204B/7643B 完好）② data 0 后台 I/O（无 tokenize/download/pre-blend 真实进程）③ 1-bit UD-IQ1_S 217G 完好（0 .incomplete）④ relay v2 `ops_relay_v2.sh` **693857** ppid=1 健康 / data loop **3569874** ppid=1 健康 ⑤ inbox Dec12 08:55 未变 RUN_ID 366 无 data 新令 ⑥ disk 40/81/90 ⑦ pretrain 进程活（rank0 2003902 .12 master / rank1 ssh .29 1995247 · iter **568630** · ckpt **568000** ✅ · next 570000）⑧ git HEAD==origin/main（f38aea81cd）本线文件无脏。设 WAITING:0。
+> ✅ **第1732轮 · 12-22 12:4x · 例行巡检（无新令）**：与 1731 一致——① A/B/C 产物全在盘（10950B/131204B/7643B 完好）② data 0 后台 I/O（无 tokenize/download/pre-blend 真实进程，`ps` 仅见 84 天陈年 python 非 data 属 infra）③ 1-bit UD-IQ1_S 217G 完好（`unsloth_DeepSeek-V4.1-Flash-1214-GGUF` 0 .incomplete）④ relay v2 **693857** ppid=1 健康 / data loop **3569874** ppid=1 健康 ⑤ inbox Dec12 08:55 未变 RUN_ID 366 无 data 新令 ⑥ disk /nas_inference 40% /nas_user 81% /nas_train 90% ⑦ pretrain 进程活（rank0 .12 / rank1 ssh .29 1995247 · 训练长跑中）⑧ git HEAD==origin/main 本线文件无脏。设 WAITING:0。
 
 > 📦 第1684~1730轮例行巡检原文已归档 `daily-memories-data/2026-12-22.md`（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · 吞吐绿 · ckpt 566000→568000 ✅ · relay v2 693857 / data loop 3569874 健康 · inbox Dec12 RUN_ID 366 · 1-bit 217G · disk 40/81/90）。
 
@@ -149,7 +149,7 @@ WAITING: 0
 ```
 PHASE:        例行巡检（A/B/C 已闭环，无新令）
   已完成:       ckpt 分析实验 A/B/C 全量闭环(2.2203B/323张量 · α 9点6.39→3.50→4.0-4.4无α<2 · ΔW 5对rel_delta1.95收敛未冻结) · git 事故恢复 SUCCESS · cimi MCP 健康 · 1-bit UD-IQ1_S 下载(217G) · llama.cpp CPU 测速 · S3 调研报告 · D1+D2 全部完成 · CPU 微调工具调研 12-19 · ops relay v2 健康(PID 693857)
-                  当前动作:     例行巡检（无新令·第1731轮）：复核 A/B/C 产物全在盘 + pretrain 训练进程活(iter 568630 · ckpt 568000 ✅ · next 570000 · data 0 后台 I/O) + relay v2 693857 ppid=1 / data loop 3569874 运行中
+                  当前动作:     例行巡检（无新令·第1732轮）：复核 A/B/C 产物全在盘 + pretrain 训练进程活(rank0 .12 / rank1 .29 · data 0 后台 I/O) + relay v2 693857 ppid=1 / data loop 3569874 运行中
                 下一步:       等新用户令；S3 分词等 S2 完成(~2027-01-03)后恢复；1-bit 保持不动
                 阻塞:         无
 ```
