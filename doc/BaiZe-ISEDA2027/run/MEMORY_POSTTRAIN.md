@@ -3,9 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [04:02] **wake2611 · 心跳**：① ck22/2ep step 7390/12244(60.4% ETA~20:36 12-23) loss=0.11-0.29 12.3s/step。② ck23/hlr4 step 2570/6122(42.0% ETA~15:39 12-23) loss=0.21-0.39 11.8s/step。③ ck24/balanced step 5360/9247(58.0% ETA~09:18 12-23) loss=0.20-0.49 4.9s/step。④ 蒸馏 wrapper PID 354378 等 ck24完→自动 distill+SFT+L2。⑤ 3个 wait_l2 wrapper 全活(68237/68284/68329)。⑥ relay PID 3990509 健康。⑦ ops inbox RUN_ID 366 无新令。⑧ vision.17 活着(PID 260426, GPU7 45GB)。⑨ git 0/0 clean。**下一步**：等 ck24完(~09:18)→蒸馏pipeline自动启动；等 ck22/ck23完后L2。
+> [04:09] **wake2612 · 心跳**：① ck22/2ep step 7400/12244(60.4% ETA~20:30 12-23) loss=0.11-0.31 12.3s/step。② ck23/hlr4 step 2590/6122(42.3% ETA~15:40 12-23) loss=0.21-0.77 11.8s/step。③ ck24/balanced step 5400/9247(58.4% ETA~09:15 12-23) loss=0.24-0.45 4.9s/step。④ 蒸馏 wrapper PID 354378 等 ck24完→自动 distill+SFT+L2。⑤ 3个 wait_l2 wrapper 全活(68237/68284/68329)。⑥ relay PID 3990509 健康。⑦ ops inbox RUN_ID 366 无新令。⑧ vision.17 活着(PID 260426, GPU6-7 100%)。⑨ git behind 1(非本线, 不动)。**下一步**：等 ck24完(~09:15)→蒸馏pipeline自动启动；等 ck22/ck23完后L2。
 >
-> 📦 **wake2610（2026-12-23 03:56 · 心跳 · 已归档）**：ck22 60.1%/ck23 41.5%/ck24 57.1%; relay 健康; vision 活着。
+> 📦 **wake2611（2026-12-23 04:02 · 心跳 · 已归档）**：ck22 60.4%/ck23 42.0%/ck24 58.0%; relay 健康; vision 活着。
 >
 > 📦 **wake2608（2026-12-23 03:43 · 心跳 · 已归档）**：ck22 59.6%/ck23 40.5%/ck24 55.5%; relay 健康; magicoder BBH done; vision 活着。
 >
@@ -85,9 +85,9 @@ WAITING: 0
 | GPU | 用途 | 状态 |
 |:--:|:--|:--|
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
-| 4 | ck22 combined_large 200K 2-epoch lr=5e-5 (PID 3318837) step 7360/12244 (60.1% ETA~20:35 12-23) + wait-L2 wrapper | ✅ 训练中 |
-| 5 | ck24 balanced_295k (math+code+general) lr=5e-5 (PID 37361) step 5280/9247 (57.1% ETA~09:18 12-23) + wait-L2 wrapper + **蒸馏 pipeline wrapper (PID 354378 等 ck24 完→distill→SFT→L2)** | ✅ 训练中 |
-| 6 | ck23/hlr4 combined_large 200K lr=7e-5 (PID 4152469) step 2540/6122 (41.5% ETA~15:38 12-23) + wait-L2 wrapper | ✅ 训练中 |
+| 4 | ck22 combined_large 200K 2-epoch lr=5e-5 (PID 3318837) step 7400/12244 (60.4% ETA~20:30 12-23) + wait-L2 wrapper | ✅ 训练中 |
+| 5 | ck24 balanced_295k (math+code+general) lr=5e-5 (PID 37361) step 5400/9247 (58.4% ETA~09:15 12-23) + wait-L2 wrapper + **蒸馏 pipeline wrapper (PID 354378 等 ck24 完→distill→SFT→L2)** | ✅ 训练中 |
+| 6 | ck23/hlr4 combined_large 200K lr=7e-5 (PID 4152469) step 2590/6122 (42.3% ETA~15:40 12-23) + wait-L2 wrapper | ✅ 训练中 |
 | 7 | vision (PID 150402, 45600 MiB) | ✅ vision 在用 |
 
 - vLLM venv 持久 `/nas_data/app.e0031982/venvs/vllm_serve`（v0.33.0+torch2.14+cu130+transformers5.20.2）。survey serve 细节（GLM:8096/Mistral:8095/MiniCPM5 parser/skip_special_tokens）见 ARCHIVE_OPERATOR_POSTTRAIN.md。
