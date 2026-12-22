@@ -104,7 +104,7 @@ ETA: (实测 2026-12-18 10:27 刷新(T59) · 主窗口 T2=09:52→now + 短窗 T
   执行动作：报告中把 wall>=1790 的题单列一列（标 timeout-budget），从能力结论中剥离（铁律2 infra≠能力）。下一轮是否改 2400s 由用户令决定。 -->
 ```
                         PHASE:        Phase 10 · 五组并发评测 ✅ 5/5 全收口出报告(deepseek 1213 61.4/63.6/62.8/62.4/60.4/80.4% · kimi/glm/flash/qwen 全完成 · TB 6×89 enableBash 重跑) + 🔴 qiming 语言消融(flash zh vs en) ✅ 已交付(救回率70% p≈0 语言重要) + 🔴 扩样 glm/kimi 英文重跑 12-22 起跑中 + 🔴 RSI 硬阻塞 BLOCKED(H200≥130GiB)
-                           当前动作:    12-22 14:40 已触发「若显著再扩 glm/kimi」：flash 消融显著(70% p≈0)⇒ 起 glm/kimi 英文重跑(各 60 题=50 主样本+10 负对照，seed=42，--lang en)。glm PID 3678787(端口 9135)、kimi PID 3892093(9125) 并行串行跑，均 gw_proxy 200+身份核验通过。glm 题1 django-14089 已出 921B patch(wall 52s，带 429 标志但 patch 非空)。预注册判据已写死(MEMORY 顶部)。relay 4104252 健康唯一(ppid=1)。git 已 pull 同步。0 runaway。ERROR=0。
+                           当前动作:    12-22 14:46 例行巡检(无新令)：glm/kimi 英文重跑串行推进正常。glm PID 3678787(9135)=1/60 done(django-14089 921B patch wall52s)+题2 django-12273 预测中；kimi PID 3892093(9125)=1/60 django-16950 预测中。均 --lang en 透传正确、gw_proxy 200。relay 4104252 健康唯一(ppid=1)。0 runaway(glm/kimi ~48MB RSS)。内存 190G 可用/load 26.7(主 pretrain)。inbox 无新令。ERROR=0。
                            下一步:   例行巡检 glm/kimi 推进(白天 429 配额需盯；infra 空 patch 进 resume)。收口后 parameterize eval(`run_qiming_lang_ablation_eval.sh`)+报告脚本出 glm/kimi 两份 HTML(救回率+McNemar+逐题对照)。RSI 仍等 H200。
            阻塞:        ① RSI-Infra-Bench 硬阻塞=无 H200 级(≥130GiB) GPU（本机/.12/.29 均 H100 80GB），需用户/运维给硬件或换评测集。② glm/kimi 白天 429 配额风险(全新 key 无历史包袱，但白天同事抢，需盯)。③ qwen arm2 policy preflight FAIL(7 例无 policy，报告 selfcheck 标未过)。④ qwen arm0 残余 1 quota 题已单列不入分母。
     ERROR_COUNT:  0
