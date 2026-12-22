@@ -2,6 +2,8 @@
 
 WAITING: 0
 
+> ✅ **第1775轮 · 12-22 16:5x · 例行巡检（无新令）**：状态与 1774 一致——ckpt 分析 A/B/C 报告已交付闭环（`reports/report_ckpt_analysis_abc_zh.html` 23,879B · 3 内联 SVG · 0 script/CDN，mtime 12-22 15:42 完好）· data 0 后台 I/O（无 data 的 tokenize/pre_blend/hf_download 进程）· relay v2 **693857** ppid=1（etime 5-22:05:11）/ data loop **3569874** ppid=1（etime 1-07:40）健康（relay 脚本=`ops_relay_v2.sh`）· pretrain 活（pretrain_launcher mamba2 双机 · **iter 570490/700000** ✅ 0 nan/skip）· inbox mtime Dec12 08:55 未变 RUN_ID 366/365 非 data 令 · disk 40/81/90 · git HEAD==origin/main（共享 index 有他线在途改动 🚫 不碰）。设 WAITING:0。
+
 > ✅ **第1774轮 · 12-22 16:5x · 例行巡检（无新令）**：状态与 1773 一致——ckpt 分析 A/B/C 报告已交付闭环（`reports/report_ckpt_analysis_abc_zh.html` 23,879B · 3 内联 SVG · 0 script/CDN）· data 0 后台 I/O（ps 命中关键词者均为 pretrain 自身 pretrain_launcher 的 `--train-data-path` 长参，非 data 的 tokenize/pre_blend/hf_download）· relay v2 **693857** ppid=1（etime 5-22:xx）/ data loop **3569874** ppid=1（etime 1-07:xx）健康（relay 脚本=`ops_relay_v2.sh`）· pretrain 活（pretrain_launcher mamba2 双机 · ckpt **iter_0570000** ✅ next 572000）· inbox mtime Dec12 08:55 未变 RUN_ID 366/365 非 data 令 · disk 40/81/90 · git HEAD==origin/main 66ebba1049（共享 index 有他线在途改动 🚫 不碰）。设 WAITING:0。
 
 > ✅ **第1773轮 · 12-22 16:5x · 例行巡检（无新令）**：状态与 1772 一致——ckpt 分析 A/B/C 报告已交付闭环（`reports/report_ckpt_analysis_abc_zh.html` 23,879B · 3 内联 SVG · 0 script/CDN）· data 0 后台 I/O（S3 分词暂停，无 data 的 tokenize/pre_blend/hf_download 进程）· relay v2 **693857** ppid=1（etime 5-22:03:55）/ data loop **3569874** ppid=1（etime 1-07:32）健康（relay 脚本实为 `ops_relay_v2.sh`，非 baize_ops_relay.sh）· pretrain 活（pretrain_launcher mamba2 双机 · ckpt **iter_0570000** ✅ next 572000）· inbox mtime Dec12 08:55 未变 RUN_ID 366 非 data 令 · disk 40/81/90 · git HEAD==origin/main 5e05f12760（共享 index 有他线 4 文件在途改动 🚫 不碰）。设 WAITING:0。
