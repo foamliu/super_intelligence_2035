@@ -1,7 +1,7 @@
   WAITING: 0
 
-  > 🚀 opencode session 2026-12-23 03:42 · **🔴 12-21 用户令·MLLM Stage 1.5 v8 运行中 (step 25400/59000, 43.1%, 1.7 samples/s, ETA ~09:11) · 5-benchmark dataset 全部就绪**：
-  > **Stage 1.5 v8**：step 25400/59000 · loss ~1.0-2.3 (稳定不发散) · 1.7 samples/s · GPU7=38GB @100% · 无 OOM · ETA Dec 23 ~09:11 · checkpoint-24000 已存 · train.py 完成时存 stage1.5_final → pipeline find_ckpt 自动衔接 Stage 2。
+  > 🚀 opencode session 2026-12-23 03:47 · **🔴 12-21 用户令·MLLM Stage 1.5 v8 运行中 (step 25800/59000, 43.7%, 1.7 samples/s, ETA ~09:11) · 5-benchmark dataset 全部就绪**：
+  > **Stage 1.5 v8**：step 25800/59000 · loss ~1.0-2.5 (稳定不发散) · 1.7 samples/s · GPU7=38GB @100% · 无 OOM · ETA Dec 23 ~09:11 · checkpoint-24000 已存 · train.py 完成时存 stage1.5_final → pipeline find_ckpt 自动衔接 Stage 2。
   > **⚠️ mamba_ssm 修复更正**：01:12 session 声称「mamba_ssm + causal_conv1d 修复完成，Stage 2 预期 3.2 samples/s」——**实测不成立**。mamba_ssm import 挂起（triton kernel 编译卡死，timeout 300s），会导致 Stage 2 新进程启动即 hang。本 session 已 `mv mamba_ssm → mamba_ssm.disabled`，确保 transformers 回退到 reference PyTorch 实现（与当前 Stage 1.5 一致，1.7 samples/s）。causal_conv1d 的 .so 和 Python 包存在且 import 成功（需 torch 先加载，load ~190 下 torch import 需 ~90-120s），但 mamba_ssm 挂起问题无法绕过。
   > **eval 5-benchmark 准备**：eval_baize_mllm.py 修复 mmbench 数据源（open-compass→lmms-lab）· run_full_eval.sh 创建（5集独立脚本）· **全部 5 集 dataset 已缓存**：MMStar(43M) / TextVQA(1.6G) / GQA(250M) / MMBench(50M) / VQAv2(214K samples, ~10min download) · eval 脚本就绪待 pipeline 完成后执行。
   > **Stage 1 ✅ 完成**：step 5997/5997 · avg loss 3.1668 · checkpoint-5997 · ~3.4h。
