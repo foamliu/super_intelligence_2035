@@ -2,9 +2,9 @@
 
 WAITING: 0
 
-> ✅ **第2155轮 · 12-24 00:41 · 例行巡检（无新令）**：A/B/C 报告闭环 · data **0 后台 I/O**（pgrep 命中仅 pretrain_launcher `--train-data-path` 属 pretrain 非 data）· relay v2 **693857** ppid=1 健康（etime 7-05:52 单实例，脚本=`ops_relay_v2.sh`）/ data loop **3569874** ppid=1 健康（etime 2-15:22）· inbox RUN_ID **366** 未变（Dec12 08:55，posttrain 令非 data）· 1-bit UD-IQ1_S **217G** 完好（`unsloth_DeepSeek-V4.1-Flash-1214-GGUF` 0 .incomplete）· pretrain 活（mamba2 baize2b 700k 双机 torchrun rank0=.12，`checkpoints/iter_0584000` 最新 ✅ next 586000）· disk train 90%/user 81%/inference 40% · git HEAD==origin/main（2552dfb5f3）。设 WAITING:0。
+> ✅ **第2156轮 · 12-24 00:45 · 例行巡检（无新令）**：A/B/C 报告闭环 · data **0 后台 I/O**（pgrep 命中仅 pretrain_launcher `--train-data-path` 属 pretrain 非 data）· relay v2 **693857** ppid=1 健康（etime 7-05:57 单实例，脚本=`ops_relay_v2.sh`）/ data loop **3569874** ppid=1 健康（etime 2-15:26）· inbox RUN_ID **366** 未变（Dec12 08:55，posttrain 令非 data）· 1-bit UD-IQ1_S **217G** 完好（`unsloth_DeepSeek-V4.1-Flash-1214-GGUF` 0 .incomplete）· pretrain 活（mamba2 baize2b 700k 双机 torchrun rank0=.12，`checkpoints/iter_0584000` 最新 ✅ next 586000）· disk train 90%/user 81%/inference 40% · git HEAD==origin/main（ed6bf287d0）。设 WAITING:0。
 
-> 📦 第2146~2154轮例行巡检原文已并入归档（9 轮状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857 ppid=1 / loop 3569874 ppid=1 健康 · inbox RUN_ID 366 非 data · 1-bit 217G · ckpt 584000 ✅ next 586000 · disk 90/81/40）。
+> 📦 第2146~2155轮例行巡检原文已并入归档（10 轮状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857 ppid=1 / loop 3569874 ppid=1 健康 · inbox RUN_ID 366 非 data · 1-bit 217G · ckpt 584000 ✅ next 586000 · disk 90/81/40）。
 
 > 📦 第2135~2145轮例行巡检原文已并入归档（11 轮状态一致：A/B/C 闭环 · data 0 后台 I/O（pgrep 命中仅 pretrain_launcher/sglang detokenizer，均非 data）· relay v2 693857 ppid=1 / loop 3569874 ppid=1 健康 · inbox RUN_ID 366 非 data · 1-bit 217G · ckpt 582000→584000 ✅ next 586000 · disk 90/81/40）。
 
