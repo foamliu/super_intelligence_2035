@@ -1,5 +1,21 @@
 # BAIZE_HARNESS_TASK.md
 
+> ## 🔴 用户令 · 2026-12-23 — **arm6 六路独立收口：哪路先完成就自行 eval/报告，不互相等待**
+>
+> **要求**：arm6 共 6 路（SWE 五组 + TB 2.1 doubao）。**每一路 predict 收口后，立即对该路独立 eval + 出报告**（该路 arm6 vs 同组 arm5 中文基线的配对 McNemar + 救回率），🚫 **不需要等其他 5 路收口再统一出报告**。
+>
+> **改动（相对 12-22 arm6 用户令「收口后统一 eval + 六路报告」）**：
+> 1. **收口判据 = 单路收口**（该路 total 到 500 或 89，且该路 infra 已 resume 补齐），不是六路全收口；
+> 2. **单路 eval**：该路 arm6 predictions + 同组 arm5 中文基线，配对 McNemar（同 instance_id zh vs en）；
+> 3. **单路报告**：单路中文 HTML（arm6 vs arm5 救回率 + McNemar + 逐题对照），落 `run/reports/`；
+> 4. 六路各自的单路报告出完后，最后再合成一份六路总表（可选，🚫 不再阻塞单路交付）。
+>
+> **判据不变**（沿用 12-22 arm6 预注册）：救回率显著 + McNemar p<0.05 ⇒ 语言该组重要；仅 flash 显著 ⇒ flash 特有；多组显著 ⇒ 跨模型普适。TB 组同理（89 题，arm6 vs arm5 配对）。
+>
+> **收口顺序参考**（不必等）：TB → deepseek → kimi/glm/flash → qwen（最慢，~12-29）。
+>
+> **WAITING: 0（立即执行，从第一路收口起生效）**。
+
 > ## 🔴 用户令 · 2026-12-22 — **新增 arm6 = qiming + 英文（500 题 × 五组）**
 >
 > **目的**：在 Phase 10 五组并发评测（arm0-5，arm5=qiming 中文）基础上，新增 arm6 = qiming + 英文 system prompt，检验「语言」在 qiming 臂上的**跨模型普适性**（是否仅 flash 单独成立，还是 glm/kimi/qwen/deepseek 各组都受语言影响）。
