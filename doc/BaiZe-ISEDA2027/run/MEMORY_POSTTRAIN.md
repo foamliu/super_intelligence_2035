@@ -3,9 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [10:15] **wake2662 · 心跳 + infra 发现**：① ck22/2ep step 9200/12244(75.1% ETA~17:00 12-23) loss=0.24 12.3s/step。② ck23/hlr4 step 4470/6122(73.0% ETA~15:30 12-23) loss=0.27 11.8s/step。③ **ck24 L2 eval**: MMLU=25%✅DONE; gsm8k/math/humaneval/mbpp 仍在跑(1h+, CPU-only mamba fallback 慢); **BBH 死亡**(wait_l2.sh 的 `${extra[@]:-}` 在 bash -c 内展开失败→`--subtasks` 无参数→argparse 报错退出; 手动重启后因 torch import hang 再次死亡)。④ **🔴 INFRA: NFS 网卡 ens11f0 unrecoverable**(dmesg: tx_timeout level 173294, device in unrecoverable state)→`import torch` 对新进程 hang(>90s 无输出)→vLLM/SGLang serve MiniCPM5-2B 全失败(0 byte log, 进程 D state→死); 蒸馏 pipeline PID 354378+1005567 已死。**已有训练(ck22/ck23)+L2 eval(4 tasks)不受影响**(torch 已在内存)**。⑤ relay PID 3990509 健康**(RUN_ID 367=通知 exit=126 push FAILED will retry)。⑥ loop PID 2121250 活着。⑦ ops inbox RUN_ID 367=通知新 ckpt `hf_iter_570000` 已就绪(infra 阻塞暂无法用)。⑧ git 0/0 clean。⑨ vision MLLM 训练(PID 1000411 GPU7 21.9GB)活着。**下一步**：等 ck24 L2 4 tasks 出结果→更新总表；BBH 等 infra 恢复后重跑；蒸馏等 infra 恢复后用 SGLang(非 vLLM, 用户 12-07 令)从 /tmp 启动(避免 NFS cwd D-state)；等 ck22/ck23 完后自动 L2。
+> [10:25] **wake2663 · 心跳**：① ck22/2ep step 9240/12244(75.5% ETA~20:30 12-23) loss=0.26 12.3s/step。② ck23/hlr4 step 4520/6122(73.8% ETA~15:45 12-23) loss=0.49 11.8s/step。③ **ck24 L2 eval**: MMLU=25%✅DONE; gsm8k/math/humaneval/mbpp 运行 1h12m(R state 380-750% CPU, 0 intermediate files, CPU mamba fallback 极慢); **BBH 重启成功**(PID 1022407 运行 30m, R state 273% CPU)。④ **🔴 INFRA 仍在**: ens11f0 tx_timeout level 173387 unrecoverable; `import torch` 5s timeout 仍 hang→无法起新 torch 进程。⑤ relay PID 3990509 健康。⑥ loop PID 2121250 活着。⑦ wait_l2.sh PID 68237(ck22)+68284(ck23) 等着训练完后自动起 L2。⑧ vision GPU7 95% 活着。⑨ git origin/main 有 data+pretrain 新提交但不影响本线。**下一步**：等 ck24 L2 5 tasks 出结果→更新总表；等 ck22/ck23 完后自动 L2；infra 恢复前无法蒸馏/用新 ckpt 570k。
 >
-> 📦 **wake2660（2026-12-23 09:16 · 心跳 · 已归档）**：ck22 72.7%/ck23 68.1%; ck24 DONE→L2 起跑; 蒸馏 pipeline 起跑(vLLM PID 974296); relay 健康; git behind1。
+> 📦 **wake2662（2026-12-23 10:15 · 心跳 · 已归档）**：ck22 75.1%/ck23 73.0%; ck24 L2 MMLU=25% 4tasks running BBH dead; distill BLOCKED infra(NFS ens11f0); relay 健康; git 0/0。
 >
 > 📦 **wake2658（2026-12-23 08:55 · 心跳 · 已归档）**：ck22 71.9%/ck23 66.5%/ck24 97.6%; relay 健康; vision 活着; git 0/0。
 >
