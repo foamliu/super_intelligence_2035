@@ -6,7 +6,7 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（18:15·12-23·例行巡检·无新令）**：训练健康·**0 nan/0 skip**（master log 18:14 持续写 Step Time·worker 末次 **581330**(17:00:38)→推算 ~5819xx·lm loss 1.4776·lr 1e-3 WSD stable·step 7.72-8.23s·GPU 880-940 TFLOP/s/GPU）·ckpt **580000 ✅**（14:04 torch_dist + hf_iter_580000 + GGUF）·下个 ckpt 582000（save-interval 2000·预计 ~18:40）·**L1 580k ✅ Avg=61.0%**·L2 570k DONE AVG 21.50%·**L2 580k gsm8k ✅ 5.0% + math ✅ 8.0%(18:10) + humaneval 进行中 [14/100] 6/14=42.9%**（后续 mbpp/bbh/mmlu）·进程全活 ppid=1：relay v2 693857/data loop 3569874 deepseek✅/pretrain loop 2403755/L1 autoq 1288663/L2 autoq 2611414/train.sh 1987411·.12 8 卡 100%(~75GB)·inbox 无新令（mtime 12-12 08:55·RUN 366·last_run_id.12=.17=366）·git 本线走 worktree 隔离提交。
+> 📋 **心跳（18:2x·12-23·例行巡检·无新令）**：训练健康·**0 nan/0 skip**（真实 NaN=0·master log 18:20 持续写 Step Time 7.84-8.14s·GPU 891-925 TFLOP/s/GPU·worker 末次 **581330**(17:00:38)→推算 ~5819xx·lr 1e-3 WSD stable）·ckpt **580000 ✅**·下个 ckpt 582000（save-interval 2000·预计 ~18:40）·**L1 580k ✅ Avg=61.0%**·**L2 580k gsm8k ✅ 5.0% + math ✅ 8.0%(18:10) + humaneval 进行中 [28/100] 9/28=32.1%**（后续 mbpp/bbh/mmlu）·进程全活 ppid=1：relay v2 693857/data loop 3569874 deepseek✅/pretrain loop 2403755/L1 autoq 1288663/L2 autoq 2611414/train.sh 1987411·.12 8 卡 95-100%(~75GB)·inbox 无新令（mtime 12-12 08:55·RUN 366·last_run_id.12=.17=366）·git 本线走 worktree 隔离提交。
 
 > 📦 12-23 17:53 例行巡检心跳已归档 → daily-memories/2026-12-23.md
 
