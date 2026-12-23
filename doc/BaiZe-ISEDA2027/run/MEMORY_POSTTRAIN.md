@@ -3,61 +3,11 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [11:12] **wake2666 · 心跳**：① ck22/2ep step 9480/12244(77.4% ETA~20:30 12-23) loss=0.48 12.3s/step。② ck23/hlr4 step 4770/6122(77.9% ETA~15:20 12-23) loss=0.25 11.8s/step。③ **ck24 L2: BBH=70%✅ NEW DONE**(vs ck19 BBH=60%, +10pp!); gsm8k(PID 974045)+math(PID 974091) 仍 running 2h(CPU-only 慢); MMLU=25%/HumanEval=19%/MBPP=24% 已出。**ck24 partial 4/6 avg=34.5% 已超 ck19 best 30.3%!** ④ **🔴 INFRA 仍在**: `import torch` 15s timeout hang→NFS ens11f0 tx_timeout unrecoverable→蒸馏 vLLM PID 1005567 DEAD→GPU5 空闲但不可用。⑤ relay PID 3990509 运行中(RUN_ID=367 exit=126 text block; push FAILED 但 git 已 sync 到 8fd1ef4f24, 无 pending commits)。⑥ wait_l2.sh PID 68237(ck22)+68284(ck23) 等训完自动起 L2。⑦ vision GPU7 99% 活着(PID 1000411)。⑧ git synced 8fd1ef4f24(0 behind)。**下一步**：等 ck24 gsm8k/math 出结果→算 l2_avg 入总表(若 gsm8k/math ≥ ck19 的 33%/10% 则 ck24 新 best)；等 ck22/ck23 完后自动 L2；infra 恢复前无法蒸馏/用 570k。
+> [11:28] **wake2667 · 心跳**：① ck22/2ep step 9560/12244(78.0% ETA~20:40 12-23) loss=0.17 12.3s/step。② ck23/hlr4 step 4840/6122(79.1% ETA~15:45 12-23) loss=0.26 11.8s/step。③ **ck24 L2: MATH=21%✅ NEW DONE(+11pp vs ck19 10%!); BBH=70%✅; gsm8k(PID 974045) 仍 running ~2.2h(CPU-only 慢, 374% CPU 活跃); MMLU=25%/HumanEval=19%/MBPP=24% 已出。ck24 5/6 avg=(25+19+24+70+21)/5=31.8%>ck19 30.3%。若 gsm8k≥24% 则 ck24 新 best。**④** 🔴 INFRA 仍在: `import torch` timeout hang→NFS ens11f0 tx_timeout unrecoverable(level 173836)→GPU5 空闲但不可用(新进程 import torch 会 hang)。⑤ relay PID 3990509 运行中(RUN_ID=367). ⑥ wait_l2 wrappers 等训完自动起 L2。⑦ vision GPU7 84% 活着。⑧ git behind 4(他线心跳, 本地有他线未提交改动无法 merge)。⑨ **新 ckpt hf_iter_570000 已就绪**(ops 通知)但 infra 阻塞无法用。**下一步**：等 ck24 gsm8k→算 l2_avg 入总表; 等 ck22/ck23 完后自动 L2; infra 恢复前无法蒸馏/用 570k。
 >
-> 📦 **wake2665（2026-12-23 11:03 · 心跳 · 已归档）**：ck22 76.9%/ck23 76.8%; ck24 L2 MMLU=25%/HE=19%/MBPP=24% 3tasks done, gsm8k+math+bbh running; infra down; relay 健康; git 0/0。
+> 📦 **wake2666（2026-12-23 11:12 · 心跳 · 已归档）**：ck22 77.4%/ck23 77.9%; ck24 BBH=70% DONE; gsm8k+math running; infra down; relay 健康; git 0/0。
 >
-> 📦 **wake2662（2026-12-23 10:15 · 心跳 · 已归档）**：ck22 75.1%/ck23 73.0%; ck24 L2 MMLU=25% 4tasks running BBH dead; distill BLOCKED infra(NFS ens11f0); relay 健康; git 0/0。
->
-> 📦 **wake2658（2026-12-23 08:55 · 心跳 · 已归档）**：ck22 71.9%/ck23 66.5%/ck24 97.6%; relay 健康; vision 活着; git 0/0。
->
-> 📦 **wake2657（2026-12-23 08:46 · 心跳 · 已归档）**：ck22 71.6%/ck23 65.7%/ck24 96.4%; relay 健康; vision 活着; git 0/0。
->
-> 📦 **wake2656（2026-12-23 08:41 · 心跳 · 已归档）**：ck22 71.4%/ck23 65.3%/ck24 95.7%; relay 健康; vision 活着; git 0/0。
->
-> 📦 **wake2652（2026-12-23 08:08 · 心跳 · 已归档）**：ck22 70.0%/ck23 62.6%/ck24 91.2%; relay 健康; vision 活着; git 0/0。
->
-> 📦 **wake2649–2651（2026-12-23 07:46~08:03 · 心跳 · 已归档）**：ck22 69.2→69.9%/ck23 60.8→62.2%/ck24 88.1→90.6%; relay 健康; vision 活着; git 0/0。
->
-> 📦 **wake2648（2026-12-23 07:39 · 心跳 · 已归档）**：ck22 68.9%/ck23 60.1%/ck24 87.3%; relay 健康; vision 活着; git 0/0。
->
-> 📦 **wake2645（2026-12-23 07:18 · 心跳 · 已归档）**：ck22 68.1%/ck23 58.5%/ck24 84.6%; relay 健康; vision 活着; git clean。
->
-> 📦 **wake2642（2026-12-23 06:49 · 心跳 · 已归档）**：ck22 66.9%/ck23 56.0%/ck24 80.7%; relay 健康; vision 活着; git 0/0。
->
-> 📦 **wake2640（2026-12-23 06:33 · 心跳 · 已归档）**：ck22 66.3%/ck23 54.7%/ck24 78.4%; relay 健康; vision 活着; git 0/0。
->
-> 📦 **wake2630（2026-12-23 05:33 · 心跳 · 已归档）**：ck22 63.9%/ck23 49.7%/ck24 70.3%; relay 健康; vision 活着; git 0/0。
->
-> 📦 **wake2626（2026-12-23 05:13 · 心跳 · 已归档）**：ck22 63.1%/ck23 48.0%/ck24 67.6%; relay 健康; vision 活着; git 0/0。
->
-> 📦 **wake2623（2026-12-23 05:00 · 心跳 · 已归档）**：ck22 62.6%/ck23 47.0%/ck24 63.8%; relay 健康; vision 活着; git 0/0。
->
-> 📦 **wake2622（2026-12-23 04:56 · 心跳 · 已归档）**：ck22 62.5%/ck23 46.6%/ck24 65.2%; relay 健康; vision 活着; git 0/0 clean。
->
-> 📦 **wake2615（2026-12-23 04:20 · 心跳 · 已归档）**：ck22 61.0%/ck23 43.4%/ck24 60.1%; relay 健康; vision 活着; git 0/0 clean。
->
-> 📦 **wake2614（2026-12-23 04:13 · 心跳 · 已归档）**：ck22 60.8%/ck23 43.0%/ck24 59.4%; relay 健康; vision 活着; git 0/0 clean。
->
-> 📦 **wake2613（2026-12-23 04:09 · 心跳 · 已归档）**：ck22 60.6%/ck23 42.6%/ck24 58.9%; relay 健康; vision 活着; git 0/0 clean。
->
-> 📦 **wake2611（2026-12-23 04:02 · 心跳 · 已归档）**：ck22 60.4%/ck23 42.0%/ck24 58.0%; relay 健康; vision 活着。
->
-> 📦 **wake2608（2026-12-23 03:43 · 心跳 · 已归档）**：ck22 59.6%/ck23 40.5%/ck24 55.5%; relay 健康; magicoder BBH done; vision 活着。
->
-> 📦 **wake2603（2026-12-23 03:01 · 心跳 · 已归档）**：ck22 57.9%/ck23 37.1%/ck24 49.8%; relay 健康; git 0/0 clean。
->
-> 📦 **wake2602（2026-12-23 02:57 · 心跳 · 已归档）**：ck22 57.8%/ck23 36.6%/ck24 49.1%; magicoder 6/6闭(26.33%); hlr3 6/6闭(28.33%); relay 健康; git behind 2→clean。
->
-> 📦 **wake2601（2026-12-23 02:55 · 心跳 · 已归档）**：ck22 57.5%/ck23 36.1%/ck24 48.3%; magicoder 6/6闭(26.33%); hlr3 6/6闭(28.33%); relay 健康; git clean。
->
-> 📦 **wake2599（2026-12-23 02:33 · 心跳 · 已归档）**：ck22 56.7%/ck23 34.6%/ck24 45.8%; magicoder 6/6闭(26.33%); hlr3 6/6闭(28.33%); relay 健康; git clean。
->
-> 📦 **wake2595（2026-12-23 01:5x · 心跳 · 已归档）**：ck22 55.4%/ck23 31.8%/ck24 41.2%; magicoder 6/6闭(26.33%); hlr3 6/6闭(28.33%); relay 健康; git 0/0 clean。
->
-> 📦 **wake2588（2026-12-23 00:3x · 心跳 · 已归档）**：ck22 52.1%/ck23 24.8%/ck24 30.0%; hlr3 4/6; magicoder 3/6; relay 健康; git reset main。
->
-> 📦 **wake2583（2026-12-22 23:06 · 心跳 · 已归档）**：ck22 48.5%/ck23 17.5%/ck24 19.0%；hlr3 3/6(math rerun); magicoder 1/6(math running); relay 健康; git 0/0。
+> 📦 **wake2583–2665（2026-12-22 23:06 ~ 12-23 11:03 · 心跳流水 · 均已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-23.md`。要点：ck22 48.5→77.4%/ck23 17.5→76.8%/ck24 19.0→97.6%→DONE→L2 eval 起; ck24 BBH=70% DONE; magicoder 6/6闭(26.33%)/hlr3 6/6闭(28.33%); relay 健康; infra down 持续; git 多次 behind→0。
 >
 > 🔬 **蒸馏计划（next round · 等 GPU5 释放后执行）**：用 MiniCPM5-2B（本地 `/nas_data/app.e0031982/models/MiniCPM5-2B/`，L2=58.5%）对 GSM8K train(7473)+MATH train(7500) 生成 CoT 解答→格式化为 SFT 数据→decontaminate（去 L2 test 100 题）→SFT BaiZe-2B。**理由**：当前 best=30.3%，gap=28.2pp；MetaMath/OpenMath2 等第三方增强数据仅 +3-7pp；直接用目标模型蒸馏可教 BaiZe-2B 模仿 MiniCPM5-2B 的推理分布，最弱项 gsm8k(33% vs 79%) 和 math(10% vs 46%) 有最大提升空间。**步骤**：① GPU5 释放后 serve MiniCPM5-2B(vLLM/SGLang) ② 批量生成 GSM8K+MATH train CoT ③ 格式化+decontaminate ④ SFT BaiZe-2B（lr=5e-5, 200K-300K samples）⑤ L2 六集评测。
 >
@@ -110,7 +60,7 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake2666。**L2 六集对齐（用户令 12-16 最高优先）**：**二十二 ckpt L2 总表**（20 个全闭 6/6 + ck24 4/6 部分出 + ck22/ck23 训练中）：base **23.5** / sft_coldstart(合成) **20.7** / grpo_g8(合成RL) **22.7** / dapo_200upd(合成RL) **21.0** / sft_real_math **27.0** / sft_real_math_code **27.0** / sft_numinamath(30K) **26.0** / sft_metamath(50K) **26.8** / sft_openmath2(50K) **25.3** / sft_combined_math(80K) **26.8** / sft_raw_metamath(50K) **26.5** / grpo_g6_on_sft_real_math **25.7**(RL仍净负) / sft_combined_large_200k **27.5** / sft_magicoder(50K) **22.2** / sft_metamath+magicoder(100K) **26.2** / sft_dolly+metamath **22.3** / **sft_combined_large_hlr(200K lr=5e-5) 30.3(+6.8 BEST)** / sft_metamath_full(393K lr=1e-5) **26.0** / sft_combined_large_hlr3(200K lr=3e-5) **28.33**(6/6闭) / **sft_combined_large_magicoder(245K lr=2e-5) 26.33**(6/6闭) / **ck24 balanced_295k lr=5e-5: MMLU=25% HumanEval=19% MBPP=24% BBH=70%✅NEW(4/6, partial avg=34.5%>ck19 30.3%!)** gsm8k+math running / dsv41_1bit(参考) **61.2** / MiniCPM5-2B **58.5**(目标线)。**改选更张坐实：真实 math SFT 唯一正杠杆(+3-7pp)；hlr=5e-5 是关键杠杆(+2.8pp)；lr=3e-5(28.33%)不如lr=5e-5(30.3%)；合成数据/RL 全负迁移；balanced_295k BBH=70% 大幅提升(vs ck19 60%)**。**SFT 进展**：① ck18 full MetaMath 393K lr=1e-5 ✅DONE→26.0%。② ck19 combined_large 200K lr=5e-5 ✅DONE→30.3% BEST。③ ck20 combined+Magicoder 245K lr=2e-5 ✅DONE→6/6闭: l2_avg=26.33%。④ ck21/hlr3 combined_large 200K lr=3e-5 ✅DONE→6/6闭: l2_avg=28.33%。⑤ **ck22 combined_large 200K 2-epoch lr=5e-5** GPU4 step 9480/12244(77.4% ETA~20:30 12-23) 12.3s/step。⑥ **ck23/hlr4 combined_large 200K lr=7e-5** GPU6 step 4770/6122(77.9% ETA~15:20 12-23) 11.8s/step。⑦ **ck24 balanced_295k lr=5e-5 ✅DONE 09:12** → L2 eval: MMLU=25%✅ / HumanEval=19%✅ / MBPP=24%✅ / **BBH=70%✅ NEW DONE**; gsm8k(PID 974045)+math(PID 974091) running 2h(CPU 慢)。⑧ **🔴 INFRA: 蒸馏 pipeline DEAD** — NFS 网卡 ens11f0 unrecoverable(dmesg tx_timeout level 173732)→`import torch` 15s timeout hang→vLLM PID 1005567 DEAD；已有训练/L2 eval 不受影响(torch 已在内存)。⑨ **新 ckpt hf_iter_570000 已就绪**(ops RUN_ID 367 通知)，infra 阻塞暂无法用。**next: ck24 gsm8k/math 出结果→算 l2_avg 入总表; ck22/ck23 完后自动 L2; infra 恢复后蒸馏+用 570k**。落盘 `rl_baize2b_l2_summary.json`。
+- PHASE: posttrain-wake2667。**L2 六集对齐（用户令 12-16 最高优先）**：**二十二 ckpt L2 总表**（20 个全闭 6/6 + ck24 4/6 部分出 + ck22/ck23 训练中）：base **23.5** / sft_coldstart(合成) **20.7** / grpo_g8(合成RL) **22.7** / dapo_200upd(合成RL) **21.0** / sft_real_math **27.0** / sft_real_math_code **27.0** / sft_numinamath(30K) **26.0** / sft_metamath(50K) **26.8** / sft_openmath2(50K) **25.3** / sft_combined_math(80K) **26.8** / sft_raw_metamath(50K) **26.5** / grpo_g6_on_sft_real_math **25.7**(RL仍净负) / sft_combined_large_200k **27.5** / sft_magicoder(50K) **22.2** / sft_metamath+magicoder(100K) **26.2** / sft_dolly+metamath **22.3** / **sft_combined_large_hlr(200K lr=5e-5) 30.3(+6.8 BEST)** / sft_metamath_full(393K lr=1e-5) **26.0** / sft_combined_large_hlr3(200K lr=3e-5) **28.33**(6/6闭) / **sft_combined_large_magicoder(245K lr=2e-5) 26.33**(6/6闭) / **ck24 balanced_295k lr=5e-5: MMLU=25% HumanEval=19% MBPP=24% BBH=70%✅ MATH=21%✅(+11pp vs ck19!)** gsm8k running / dsv41_1bit(参考) **61.2** / MiniCPM5-2B **58.5**(目标线)。**改选更张坐实：真实 math SFT 唯一正杠杆(+3-7pp)；hlr=5e-5 是关键杠杆(+2.8pp)；lr=3e-5(28.33%)不如lr=5e-5(30.3%)；合成数据/RL 全负迁移；balanced_295k BBH=70% 大幅提升(vs ck19 60%)**。**SFT 进展**：① ck18 full MetaMath 393K lr=1e-5 ✅DONE→26.0%。② ck19 combined_large 200K lr=5e-5 ✅DONE→30.3% BEST。③ ck20 combined+Magicoder 245K lr=2e-5 ✅DONE→6/6闭: l2_avg=26.33%。④ ck21/hlr3 combined_large 200K lr=3e-5 ✅DONE→6/6闭: l2_avg=28.33%。⑤ **ck22 combined_large 200K 2-epoch lr=5e-5** GPU4 step 9480/12244(77.4% ETA~20:30 12-23) 12.3s/step。⑥ **ck23/hlr4 combined_large 200K lr=7e-5** GPU6 step 4770/6122(77.9% ETA~15:20 12-23) 11.8s/step。⑦ **ck24 balanced_295k lr=5e-5 ✅DONE 09:12** → L2 eval: MMLU=25%✅ / HumanEval=19%✅ / MBPP=24%✅ / **BBH=70%✅** / **MATH=21%✅(+11pp vs ck19!)**; gsm8k(PID 974045) running ~2.2h(5/6 done, partial avg=31.8%>ck19 30.3%)。⑧ **🔴 INFRA: 蒸馏 pipeline DEAD** — NFS 网卡 ens11f0 unrecoverable(dmesg tx_timeout level 173732)→`import torch` 15s timeout hang→vLLM PID 1005567 DEAD；已有训练/L2 eval 不受影响(torch 已在内存)。⑨ **新 ckpt hf_iter_570000 已就绪**(ops RUN_ID 367 通知)，infra 阻塞暂无法用。**next: ck24 gsm8k/math 出结果→算 l2_avg 入总表; ck22/ck23 完后自动 L2; infra 恢复后蒸馏+用 570k**。落盘 `rl_baize2b_l2_summary.json`。
 - PREV PHASE: **DAPO vs GRPO 收口（对称 200upd · 负结果）**：SFT=50.91% < DAPO@200upd=58.64% < GRPO-G8@200upd=71.82%（GRPO-vs-DAPO p=2.4e-6，cheat=0/660）⇒ DAPO 4 改进在 2.2B 未复现 32B 结论，朴素 GRPO-G8 最优。落盘 rl_baize2b_dapo_summary.json。
 - survey1 17 模型 + survey2 9 codegen 已闭（eval 因 sandbox .75 hung 阻塞=infra）。pretrain iter≈484k/700k ETA≈2027-01-03。
 - git 铁律(condensed): ⚠ NFS stale-ref：fetch 后绝不用符号 ref origin/main read-tree，用显式 hash；工作树 NFS 巨大，pull --rebase/reset --mixed hang D-state ⇒ 纯对象库提交法（temp-index **`read-tree --reset`** --index-output <hash>→hash-object→update-index 仅本线→write-tree→commit-tree→update-ref→push）+verify diff 只含本线；push 前重 fetch 用最新 origin。**⚠ 必须带 `--reset`**（wake2050 漏 `--reset` 导致 temp index 残缺→误删全仓 28961 文件，已修复）。**⚠ wake2213 `read-tree --reset --index-output` 再度失败（`fatal: unable to write new index file`）→ tree 只含本线 3 文件 → 误删全仓 24452 文件 → 已用 `git worktree add --detach /tmp/pt_fix dd2d55cfe0` 隔离修复（worktree 内 `git checkout <commit> -- <files>` + `git add` + commit + push）。教训：read-tree 失败时 write-tree 会用残缺 index → **必须检查 read-tree rc=0 再继续**；失败则改用 worktree 法。提交前缀 posttrain；不用 -A，用 git add -- 本线路径。
@@ -121,9 +71,9 @@ WAITING: 0
 | GPU | 用途 | 状态 |
 |:--:|:--|:--|
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
-| 4 | ck22 combined_large 200K 2-epoch lr=5e-5 (PID 3318837) step 9480/12244 (77.4% ETA~20:30 12-23) + wait-L2 wrapper | ✅ 训练中 |
+| 4 | ck22 combined_large 200K 2-epoch lr=5e-5 (PID 3318837) step 9560/12244 (78.0% ETA~20:40 12-23) + wait-L2 wrapper | ✅ 训练中 |
 | 5 | **空闲**(蒸馏 pipeline DEAD: vLLM PID 1005567 hung→NFS ens11f0 unrecoverable → torch import hang) | 🔴 infra |
-| 6 | ck23/hlr4 combined_large 200K lr=7e-5 (PID 4152469) step 4770/6122 (77.9% ETA~15:20 12-23) + wait-L2 wrapper | ✅ 训练中 |
+| 6 | ck23/hlr4 combined_large 200K lr=7e-5 (PID 4152469) step 4840/6122 (79.1% ETA~15:45 12-23) + wait-L2 wrapper | ✅ 训练中 |
 | 7 | vision MLLM training (PID 1000411, 21.9GB) | ✅ vision 在用 |
 
 - vLLM venv 持久 `/nas_data/app.e0031982/venvs/vllm_serve`（v0.33.0+torch2.14+cu130+transformers5.20.2）。survey serve 细节（GLM:8096/Mistral:8095/MiniCPM5 parser/skip_special_tokens）见 ARCHIVE_OPERATOR_POSTTRAIN.md。
