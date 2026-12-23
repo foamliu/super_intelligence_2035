@@ -3,9 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [11:54] **wake2670 · 心跳**：① ck22/2ep step 9690/12244(79.1% ETA~20:40 12-23) loss=0.33 12.3s/step。② ck23/hlr4 step 4980/6122(81.3% ETA~15:40 12-23) loss=0.40 11.8s/step。③ ck24=33.0% BEST 仍保持。④ 🔴 INFRA 仍在: GPU5 0%/4MiB（NFS ens11f0 tx_timeout→torch import hang）。⑤ relay PID 3990509 运行中(RUN_ID=367, push FAILED 已知)。⑥ wait_l2 wrappers 在位（PID 68237/68284）。⑦ vision GPU7 86% 活着(mllm stage2 PID 1000411)。⑧ git behind=2（他线心跳 harness/data wake, 无新令）。**下一步**：等 ck22/ck23 完后自动 L2 eval；infra 恢复后蒸馏+用 570k。
+> [12:02] **wake2671 · 心跳**：① ck22/2ep step 9720/12244(79.3% ETA~20:36 12-23) loss=0.37 12.3s/step。② ck23/hlr4 step 5020/6122(82.0% ETA~15:37 12-23) loss=0.37 11.8s/step。③ ck24=33.0% BEST 仍保持。④ 🔴 INFRA 仍在: GPU5 0%/4MiB。⑤ relay PID 3990509 运行中(RUN_ID=367, push FAILED 已知)。⑥ wait_l2 wrappers 在位（PID 68237/68284）。⑦ vision GPU7 89% 活着。⑧ git 0/0（HEAD=origin/main=dcc53a3）。⑨ hf_iter_570000 已就绪待 infra 恢复后使用。**下一步**：等 ck22/ck23 完后自动 L2 eval；infra 恢复后蒸馏+用 570k。
 >
-> 📦 **wake2669（2026-12-23 11:47 · 心跳 · 已归档）**：ck22 78.9%/ck23 80.9%; ck24=33.0% BEST 保持; infra down; relay 健康; git 0/0。
+> 📦 **wake2670（2026-12-23 11:54 · 心跳 · 已归档）**：ck22 79.1%/ck23 81.3%; ck24=33.0% BEST 保持; infra down; relay push FAILED 已知; git behind=2(他线)。
 >
 > 📦 **wake2668（2026-12-23 11:42 · ck24 新 BEST 33.0% · 已归档）**：ck22 78.5%/ck23 80.2%; ck24 balanced_295k 6/6 全闭 l2_avg=33.0% NEW BEST; infra down; relay push FAILED; git 0/0。
 >
