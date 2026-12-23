@@ -2,6 +2,8 @@
 
 WAITING: 0
 
+> ✅ **第1975轮 · 12-23 08:56 · 例行巡检（无新令）**：A/B/C 报告闭环完好（`reports/report_ckpt_analysis_abc_zh.html` 23,879B · 3 内联 SVG）· data **0 后台 I/O**（`ps` 精确检查 `pre_blend.py|gen_blend.py|ckpt_exp|baize_tokenize` 零命中，仅 opencode 自身 task 文本假阳性）· relay v2 **693857** ppid=1 健康（etime 6-14:08 单实例，子进程仅 sleep 轮询）/ data loop **3569874** ppid=1 健康（etime 1-23:37）· pretrain 活（mamba2 700k 双机 · `nemo_experiments/.../checkpoints` 最新 **iter_0576000** ✅ next 578000，save-interval 2000）· inbox RUN_ID **366** 未变（mtime Dec12 08:55，posttrain 令非 data）· 1-bit UD-IQ1_S **217G** 完好（5 gguf · 0 `.incomplete`）· S3 分词暂停 · disk 90/81/40 · git HEAD==origin/main（fd0cd3200e，0/0）。设 WAITING:0。
+
 > ✅ **第1974轮 · 12-23 08:47 · 例行巡检（无新令）**：A/B/C 报告闭环完好（`reports/report_ckpt_analysis_abc_zh.html` 23,879B）· data **0 后台 I/O**（`ps` 精确检查 `pre_blend.py|gen_blend.py|ckpt_exp|baize_tokenize|tokenize_` 零命中，仅 pretrain launcher 假阳性）· relay v2 **693857** ppid=1 健康（etime 6-13:59 单实例）/ data loop **3569874** ppid=1 健康（etime 1-23:28）· pretrain 活（mamba2 700k 双机，`latest_checkpointed_iteration.txt=576000` ✅ next 578000，save-interval 2000）· inbox RUN_ID **366** 未变（mtime Dec12 08:55，posttrain 令非 data）· 1-bit UD-IQ1_S **217G** 完好 · S3 分词暂停 · disk 90/81/40 · git HEAD==origin/main（139ca82ed9，0/0）。设 WAITING:0。
 
 > ✅ **第1973轮 · 12-23 08:43 · 例行巡检（无新令）**：A/B/C 报告闭环完好（`reports/report_ckpt_analysis_abc_zh.html` 23,879B）· data **0 后台 I/O**（`pgrep pre_blend.py|gen_blend|ckpt_exp` 零命中，无真实分词/预混/blend 任务）· relay v2 **693857** ppid=1 健康（etime 6-13:55 单实例）/ data loop **3569874** ppid=1 健康（etime 1-23:24）· pretrain 活（`.12` 8 GPU 全 ~75GB 满载，ckpt 最新 **iter_0576000** ✅ next 578000）· inbox RUN_ID **366** 未变（mtime Dec12 08:55，posttrain 令非 data）· 1-bit UD-IQ1_S **217G** 完好 · S3 分词暂停 · disk 90/81/40。设 WAITING:0。
