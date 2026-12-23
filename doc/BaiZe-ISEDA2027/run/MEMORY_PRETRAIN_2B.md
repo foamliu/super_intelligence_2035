@@ -10,7 +10,9 @@
 
 > 📦 12-23 22:55 例行巡检心跳已归档 → daily-memories/2026-12-23.md
 
-> 📋 **心跳（23:02·12-23·例行巡检·无新令）**：训练健康·**0 nan/0 skip**（worker 末次 582890@20:27 skipped=0 nan=0·lm loss 1.456·grad norm 0.078·LR 1e-3·master log 23:00 持续写 Step Time 7.68-8.72s·GPU 831-944 TFLOP/s/GPU）·**iter ≈ 584100**（584000 save 22:53 后继续·口径 7.85s/步）·**ckpt 584000 ✅ 已落盘**（`latest_checkpointed_iteration.txt`=584000·iter_0584000·successfully saved checkpoint 584000·下个 586000 ETA ~4.4h）·**L1 580k ✅ Avg=61.0%**·**L2 580k ✅ 六集全 DONE AVG=19.5%**（L1/L2 下轮 590k·autoq sleeping 待命）·hf ckpt hf_iter_580000 ✅·进程全活 ppid=1：relay v2 693857(7d)/data loop 3569874 deepseek✅/pretrain loop 2403755/L1 autoq 1288663/L2 autoq 2611414/train.sh 1987411(torchrun rank0 2003902 .12 + .29 ssh worker 1995247)·GPU .12 8卡全 100%/75GB·inbox 无新令（mtime 12-12 08:55·RUN 366·last_run_id.12=.17=366）·本地未提交均为别线在途（posttrain/vision/harness 等）🚫不碰。
+> 📋 **心跳（23:09·12-23·例行巡检·无新令）**：训练健康·**0 nan/0 skip**（master log 23:08 持续写 Step Time 7.68-8.72s·GPU 831-944 TFLOP/s/GPU·日志 8 处 nan/skip 均为配置字符串 skipping initialization/check_for_nan_in_grad 等·无实际事件）·**iter ≈ 584125**（584000 save 22:53 后继续·口径 7.85s/步）·**ckpt 584000 ✅ 已落盘**（`latest_checkpointed_iteration.txt`=584000·iter_0584000·successfully saved checkpoint 584000·下个 586000 ETA ~4.3h）·**L1 580k ✅ Avg=61.0%**·**L2 580k ✅ 六集全 DONE AVG=19.5%**（L1/L2 下轮 590k 边界·autoq sleeping 待命）·hf ckpt hf_iter_580000 ✅·进程全活 ppid=1：relay v2 693857(7d)/data loop 3569874 deepseek✅(子 opencode 347903 本轮刚唤醒)/pretrain loop 2403755/L1 autoq 1288663/L2 autoq 2611414/train.sh 1987411(torchrun rank0 2003902 .12 + .29 ssh worker 1995247)·GPU .12 8卡全 100%/75GB·inbox 无新令（mtime 12-12 08:55·RUN 366·last_run_id.12=.17=366）·本地未提交均为别线在途（posttrain/vision/harness 等）🚫不碰。
+
+> 📦 12-23 23:02 例行巡检心跳已归档 → daily-memories/2026-12-23.md
 
 > 📦 12-23 22:33 例行巡检心跳已归档 → daily-memories/2026-12-23.md
 > 📦 12-23 22:17 例行巡检心跳已归档 → daily-memories/2026-12-23.md
