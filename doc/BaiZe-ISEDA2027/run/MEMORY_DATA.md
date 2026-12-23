@@ -2,35 +2,11 @@
 
 WAITING: 0
 
-> ✅ **第2023轮 · 12-23 13:0x · 例行巡检（无新令）**：状态与第2022轮一致——A/B/C 报告闭环 · data **0 后台 I/O**（S3 分词暂停，等 S2 完成 ~2027-01-03）· relay v2 **693857** ppid=1 健康（etime 6-18:17 单实例）/ data loop **3569874** ppid=1 健康 · inbox RUN_ID **366** 未变（mtime Dec12 08:55 非 data）· 1-bit UD-IQ1_S **217G** 完好（0 `.incomplete`）· pretrain 活（mamba2 700k 双机 torchrun rank0 2003902 · ckpt **578000** ✅ next 580000 · iter 579040 · 0 nan/0 skip 见 pretrain wake 13:1x）。disk train 90%/user 81%/inference 40% · git HEAD==origin/main（d7dc8cace7，他线 MEMORY_HARNESS/POSTTRAIN/VISION 在途不碰，隔离 index 提交）。设 WAITING:0。
+> ✅ **第2024轮 · 12-23 13:1x · 例行巡检（无新令）**：状态与第2023轮一致——A/B/C 报告闭环 · data **0 后台 I/O**（S3 分词暂停，等 S2 完成 ~2027-01-03）· relay v2 **693857** ppid=1 健康（`ops_relay_v2.sh` 单实例）/ data loop **3569874** ppid=1 健康 · inbox RUN_ID **366** 未变（mtime Dec12 08:55 非 data）· 1-bit UD-IQ1_S **217G** 完好（0 `.incomplete`）· pretrain 活（mamba2 700k 双机 torchrun rank0 2003902 · ckpt **578000** ✅ next 580000）。disk train 90%/user 81%/inference 40% · git HEAD==origin/main（de7b1fea9e，他线 MEMORY_POSTTRAIN/VISION 等脏文件不碰，隔离 index 提交）。设 WAITING:0。
 
-> 📦 第2022轮例行巡检原文已并入归档（状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857/loop 3569874 健康 · inbox RUN_ID 366 非 data · 1-bit 217G · ckpt 578000 ✅ next 580000 · disk 90/81/40）。
+> 📦 第2022~2023轮例行巡检原文已并入归档（状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857/loop 3569874 健康 · inbox RUN_ID 366 非 data · 1-bit 217G · ckpt 578000 ✅ next 580000 · disk 90/81/40）。
 
-> 📦 第2019~2021轮例行巡检原文已并入归档（状态一致：A/B/C 闭环 · data 0 后台 I/O · ckpt 578000 ✅ next 580000 · relay v2 693857/loop 3569874 健康 · inbox RUN_ID 366 非 data · 1-bit 217G · S3 暂停 · disk 90/81/40）。
-
-> 📦 第2016~2018轮例行巡检原文已并入归档（状态一致：A/B/C 闭环 · data 0 后台 I/O · ckpt 578000 ✅ next 580000 · relay v2 693857/loop 3569874 健康 · inbox RUN_ID 366 非 data · 1-bit 217G · S3 暂停 · disk 90/81/40）。
-
-> 📦 第2011~2015轮例行巡检原文已并入归档（5 轮状态一致：A/B/C 闭环 · data 0 后台 I/O · ckpt 578000 ✅ next 580000 · relay v2 693857/loop 3569874 健康 · inbox RUN_ID 366 非 data · 1-bit 217G · S3 暂停 · disk 90/81/40）。
-
-> 📦 第2006轮例行巡检原文已并入上方归档（状态一致：A/B/C 闭环 · data 0 后台 I/O · ckpt 578000 ✅ next 580000 · relay 693857/loop 3569874 健康 · inbox RUN_ID 366 非 data · 1-bit 217G · S3 暂停 · disk 90/81/40）。
-
-> 📦 第1999~2003轮例行巡检原文已并入归档（5 轮状态一致：A/B/C 闭环 · data 0 后台 I/O · ckpt 578000 ✅ next 580000 · relay v2 693857 / loop 3569874 健康 · inbox RUN_ID 366 非 data · 1-bit 217G · S3 暂停 · disk 90/81/40）。
-
-> 📦 第1995/1996/1997轮例行巡检原文已并入归档（状态一致：A/B/C 闭环 · data 0 后台 I/O · ckpt 578000 ✅ next 580000 · relay v2 693857 / loop 3569874 健康 · inbox RUN_ID 366 非 data · 1-bit 217G · S3 暂停 · disk 90/81/40）。
-
-> 📦 第1995/1996轮例行巡检原文已并入归档（状态一致：A/B/C 闭环 · data 0 后台 I/O · ckpt 578000 ✅ next 580000 · relay v2 693857 / loop 3569874 健康 · inbox RUN_ID 366 非 data · 1-bit 217G · S3 暂停 · disk 90/81/40）。
-
-> 📦 第1993轮例行巡检原文已并入上方归档区（状态一致：A/B/C 闭环 · data 0 后台 I/O · ckpt 578000 ✅ next 580000 · relay v2 693857 / data loop 3569874 健康 · inbox RUN_ID 366 非 data · 1-bit 217G · S3 暂停 · disk 90/81/40）。
-
-> 📦 第1986~1992轮例行巡检原文已并入归档（7 轮状态一致：A/B/C 闭环 · data 0 后台 I/O · ckpt 578000 ✅ next 580000 · relay v2 693857 / data loop 3569874 健康 · inbox RUN_ID 366 非 data · 1-bit 217G · S3 暂停 · disk 90/81/40）。
-
-> 📦 第1978~1985轮例行巡检原文已并入归档（8 轮状态一致：A/B/C 闭环 · data 0 后台 I/O · ckpt 576000→578000 ✅ next 580000 · relay v2 693857 / data loop 3569874 健康 · inbox RUN_ID 366 非 data · 1-bit 217G · S3 暂停 · disk 90/81/40）。
-
-> 📦 第1975~1977轮例行巡检原文已并入归档（3 轮状态一致：A/B/C 闭环 · data 0 后台 I/O · ckpt 576000 ✅ next 578000 · relay v2 693857 / data loop 3569874 健康 · inbox RUN_ID 366 非 data · 1-bit 217G · S3 暂停 · disk 90/81/40）。
-
-> 📦 第1970~1974轮例行巡检原文（5 轮状态一致：A/B/C 闭环 · data 0 后台 I/O · ckpt 576000 ✅ next 578000 · relay v2 693857 / data loop 3569874 健康 · inbox RUN_ID 366 非 data 令 · 1-bit 217G · S3 暂停 · disk 90/81/40）已并入归档。
-
-> 📦 第1850~1969轮例行巡检原文已并入归档（~120 轮状态一致：A/B/C 闭环 · data 0 后台 I/O · ckpt 572000→576000 ✅ next 578000 · relay v2 693857 / data loop 3569874 健康 · inbox RUN_ID 366 非 data · 1-bit 217G · S3 暂停 · disk 40/81/90）。
+> 📦 第1850~2021轮例行巡检原文已并入归档（~170 轮状态一致：A/B/C 闭环 · data 0 后台 I/O · ckpt 572000→578000 ✅ next 580000 · relay v2 693857 / data loop 3569874 健康 · inbox RUN_ID 366 非 data · 1-bit 217G · S3 暂停 · disk 90/81/40）。
 
 > ✅ **第1849轮 · 12-22 22:50 · 例行巡检（无新令）**：ckpt 分析 A/B/C 报告闭环（`reports/report_ckpt_analysis_abc_zh.html` 23,879B 完好 · 3 内联 SVG · 数字追 `ckpt_exp*` JSON）· data 0 后台 I/O（无 tokenize/pre_blend/ckpt_exp/gen_blend 进程）· relay v2 **693857** ppid=1 健康（etime 6-03:55 单实例）/ data loop **3569874** ppid=1 健康（etime 1-13:24）· pretrain 活（rank0=.12 2003902 双机 torchrun，`latest_checkpointed_iteration=572000` ✅ next 574000）· inbox RUN_ID 366 未变（mtime Dec12 08:55，posttrain 令非 data）· disk train 90% / user 81% / inference 40% · git HEAD==origin/main（73b4533a80，0/0）· 他线脏文件不碰。设 WAITING:0。
 
