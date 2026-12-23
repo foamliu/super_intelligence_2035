@@ -3,7 +3,7 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [16:17] **wake2695 · 心跳 · 4 链全在 · ck23/hlr4 L2 eval 5/6 并行跑中**：① ck22 GPU4 step 10970/12244(89.6% ETA~20:35) 12.3s/step 健康 PID 3318837。② ck23/hlr4 L2 eval: mmlu=24% DONE, gsm8k/math/humaneval/mbpp/bbh 5 个并行跑中(PID 1521120+1521182+1521248+1521419+1554447)。③ 570k SFT GPU6 step 100/9247(1.1% ETA~36h) 14.4s/step 健康 PID 1519427。④ 蒸馏 6822/14971(45.6% ETA~19:25) GPU5 PID 1305558。⑤ 自动链全在：ck22→L2(1237130)、蒸馏→SFT→L2(1305550)、570k SFT→L2(1519423)。⑥ ck24=33.0% BEST 保持。⑦ relay PID 3990509(RUN_ID=367, push FAILED 已知)。⑧ vision GPU7 97% util PID 1000411 活着(28GB,6h42m)。⑨ ops inbox 无新令。⑩ git 0/0。**下一步**：ck23/hlr4 L2 出分→更新 summary；蒸馏完→SFT→L2；ck22完→L2；570k SFT 长跑。
+> [16:40] **wake2696 · ops RUN_ID 368 执行：停 MiniCPM5-2B 蒸馏→改用 GLM-5.2 云蒸馏 · 5 链全在**：① ops inbox RUN_ID 368 用户令「蒸馏不应蒸馏 MiniCPM5-2B，应蒸馏 GLM-5.2/DeepSeek-V4-Pro 等强模型」⇒ **已 kill MiniCPM5-2B 蒸馏 PID 1305558/1305550**（7131/14971 已生成数据保留为 `sft_distill_minicpm5_2b.jsonl`）。② **新启动 GLM-5.2 云蒸馏**（PID 1595668, `distill_cloud_strong.py --model glm-5.2 --workers 16 --max-tokens 2048`，CPU-only 无需 GPU，API @ agi-gateway.cxmt.com/cloud/v1，输出 `sft_distill_glm52.jsonl`，186/14971 已生成，rate~1.5/s ETA~2.7h）。DeepSeek-V4-Pro 429 额度耗尽→回退 GLM-5.2。③ **watcher 已启动**（`wait_distill_then_sft_l2.sh` PID 1599583）：蒸馏完→自动 SFT BaiZe-2B(GPU5)→L2 六集。④ ck22 GPU4 step 11070/12244(90.4% ETA~24min) 健康 PID 3318837。⑤ ck23/hlr4 L2 eval 5/6 并行跑中(mmlu=24% DONE, 其余 running)。⑥ 570k SFT GPU6 step 100/9247 健康 PID 1519427。⑦ relay PID 3990509(RUN_ID=368 executed exit=0)。⑧ ck24=33.0% BEST 保持。⑨ git behind=0。**下一步**：等 GLM-5.2 蒸馏完→自动 SFT→L2；ck22/ck23 L2 出分→更新 summary。
 >
 > 📦 **wake2694（2026-12-23 16:10 · 心跳 · 已归档）**：ck22 89.3%/ck23 L2 mmlu=24%; 蒸馏 43.8%; 4 链全在; relay 健康; git behind=5(他线)。
 > 📦 **wake2691（2026-12-23 15:35 · 心跳 · 已归档）**：ck22 87.9%/ck23 99.5%; 蒸馏 32.6%; 4 链全在; relay 健康; git 0/0。
@@ -88,7 +88,7 @@ WAITING: 0
 |:--:|:--|:--|
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
 | 4 | ck22 combined_large 200K 2-epoch lr=5e-5 (PID 3318837) step 10970/12244 (89.6% ETA~20:35) + wait-L2 wrapper (PID 1237130) | ✅ 训练中 |
-| 5 | **蒸馏 pipeline v2** (PID 1305558): HF MiniCPM5-2B CoT 生成 (batch=32, max_tokens=768, greedy, --resume). 6822/14971(45.6%), rate~0.7batch/s, ETA~19:25. 完后自动 SFT→L2 | ✅ 蒸馏中 |
+| 5 | **GLM-5.2 云蒸馏** (PID 1595668): API CoT 生成 (CPU-only, 16 workers, --resume). 186/14971, rate~1.5/s, ETA~2.7h. 完后 wait_distill→SFT→L2 (PID 1599583) | ✅ 蒸馏中 |
 | 6 | **570k SFT** (PID 1519427): hf_iter_570000 + balanced_295k, lr=5e-5, 1epoch. step 100/9247(1.1% ETA~36h). 完后自动 L2 eval | ✅ 训练中 |
 | 7 | vision MLLM training (PID 1000411, 28GB, 6h42m) | ✅ vision 在用 |
 
