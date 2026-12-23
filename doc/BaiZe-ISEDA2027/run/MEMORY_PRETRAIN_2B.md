@@ -6,8 +6,9 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（22:26·12-23·例行巡检·无新令）**：训练健康·**0 nan/0 skip**（worker 末次 582890 skipped=0 nan=0·lm loss 1.456·grad norm 0.078·LR 1e-3·master log 22:26 持续写 Step Time 7.70-8.16s·GPU 888-942 TFLOP/s/GPU）·**iter ≈ 583805**（582890@20:27 后推算 ~2h·口径 7.8s/步）·**.12 8 GPU 全 ~100% util ~75GB/卡**（nvidia-smi 实测 0-7 全 100%）·.29 8 GPU 全活（torchrun node_rank=1 via ssh PID 1995247）·**ckpt 582000 ✅ 已落盘**（`latest_checkpointed_iteration.txt`=582000·iter_0582000·下个 584000 ETA ~25min）·**L1 580k ✅ Avg=61.0%**·**L2 580k ✅ 六集全 DONE AVG=19.5%**：gsm8k 5.0%·math 8.0%·humaneval 20.0%·mbpp 0.0%·bbh 56.0%·mmlu 28.0%（L1/L2 下轮 590k 边界·autoq sleeping 待命）·hf ckpt hf_iter_580000 ✅·进程全活 ppid=1：relay v2 693857/data loop 3569874 deepseek✅/pretrain loop 2403755/L1 autoq 1288663/L2 autoq 2611414/train.sh 1987411(torchrun rank0 2003902 .12 + .29 worker 1995247)·inbox 无新令（mtime 12-12 08:55·RUN 366）·git fetch 后 origin/main behind=0。
+> 📋 **心跳（22:37·12-23·例行巡检·无新令）**：训练健康·**0 nan/0 skip**（worker 末次 582890@20:27 skipped=0 nan=0·lm loss 1.456·grad norm 0.078·LR 1e-3·master log 22:37 持续写 Step Time 7.70-8.72s·GPU 831-942 TFLOP/s/GPU）·**iter ≈ 583880**（582890@20:27 后推算 ~2h10m·口径 7.8s/步）·**ckpt 582000 ✅ 已落盘**（`checkpoints/latest_checkpointed_iteration.txt`=582000·iter_0582000·下个 584000 ETA ~16min·master log 暂无 584000 save 触发）·**L1 580k ✅ Avg=61.0%**·**L2 580k ✅ 六集全 DONE AVG=19.5%**：gsm8k 5.0%·math 8.0%·humaneval 20.0%·mbpp 0.0%·bbh 56.0%·mmlu 28.0%（L1/L2 下轮 590k 边界·autoq sleeping 待命）·hf ckpt hf_iter_580000 ✅·进程全活 ppid=1：relay v2 693857/data loop 3569874 deepseek✅/pretrain loop 2403755/L1 autoq 1288663/L2 autoq 2611414/train.sh 1987411(torchrun rank0 2003902 .12 + .29 ssh worker 1995247)·inbox 无新令（mtime 12-12 08:55·RUN 366·last_run_id.12=.17=366）·git fetch 后 HEAD==origin/main（83b9e94a82 harness wake·仅动别线 MEMORY）·behind=0。
 
+> 📦 12-23 22:33 例行巡检心跳已归档 → daily-memories/2026-12-23.md
 > 📦 12-23 22:17 例行巡检心跳已归档 → daily-memories/2026-12-23.md
 > 📦 12-23 22:13 例行巡检心跳已归档 → daily-memories/2026-12-23.md
 > 📦 12-23 22:0x 例行巡检心跳已归档 → daily-memories/2026-12-23.md
