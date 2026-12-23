@@ -2,17 +2,9 @@
 
 WAITING: 0
 
-> ✅ **第1991轮 · 12-23 10:27 · 例行巡检（无新令）**：A/B/C 报告闭环完好（`reports/report_ckpt_analysis_abc_zh.html` 23,879B · 3 内联 SVG）· data **0 后台 I/O**（`pre_blend.py|gen_blend.py|ckpt_exp|tokenize_eod` 零命中）· relay v2 **693857** ppid=1 健康（etime 6-15:36 单实例）/ data loop **3569874** ppid=1 健康（etime 2-01:05）· pretrain 活（mamba2 700k 双机 torchrun rank0=2003902 `.12`，cwd=`/nas_train/app.e0031982/code/BaiZe-ISEDA2027`，ckpt 最新 **iter_0578000** ✅ next 580000，save-interval 2000）· inbox RUN_ID **366** 未变（mtime Dec12 08:55，posttrain 令非 data）· 1-bit UD-IQ1_S **217G** 完好（0 incomplete）· S3 分词暂停（783G 保留）· disk 90/81/40 · git 与 origin/main 同步（HEAD `2fb8edc612`，0/0）。设 WAITING:0。
+> ✅ **第1992轮 · 12-23 10:31 · 例行巡检（无新令）**：A/B/C 报告闭环完好（`reports/report_ckpt_analysis_abc_zh.html` 23,879B · 3 内联 SVG）· data **0 后台 I/O**（`pre_blend.py|gen_blend.py|ckpt_exp|tokenize_eod|baize_tokenize` 零命中）· relay v2 **693857** ppid=1 健康（etime 6-15:43 单实例）/ data loop **3569874** ppid=1 健康（etime 2-01:12）· pretrain 活（mamba2 700k 双机 torchrun rank0=2003902 `.12`，ckpt 最新 **iter_0578000** ✅ next 580000，save-interval 2000）· inbox RUN_ID **366** 未变（mtime Dec12 08:55，posttrain 令非 data）· 1-bit UD-IQ1_S **217G** 完好（0 incomplete）· S3 分词暂停（783G 保留）· disk 90/81/40 · git 与 origin/main 同步。设 WAITING:0。
 
-> ✅ **第1990轮 · 12-23 10:22 · 例行巡检（无新令）**：A/B/C 报告闭环完好（`reports/report_ckpt_analysis_abc_zh.html` 23,879B · 3 内联 SVG）· data **0 后台 I/O**（`pre_blend.py|gen_blend.py|ckpt_exp|tokenize_eod` 零命中）· relay v2 **693857** ppid=1 健康（etime 6-15:31 单实例）/ data loop **3569874** ppid=1 健康（etime 2-01:00）· pretrain 活（mamba2 700k 双机 torchrun rank0=2003902 `.12`，ckpt 最新 **iter_0578000** ✅ next 580000，save-interval 2000）· inbox RUN_ID **366** 未变（mtime Dec12 08:55，posttrain 令非 data）· 1-bit UD-IQ1_S **217G** 完好（0 incomplete）· S3 分词暂停（783G 保留）· disk 90/81/40 · git 与 origin/main 同步。设 WAITING:0。
-
-> ✅ **第1989轮 · 12-23 10:14 · 例行巡检（无新令）**：A/B/C 报告闭环完好（`reports/report_ckpt_analysis_abc_zh.html` 23,879B · 3 内联 SVG）· data **0 后台 I/O**（`pre_blend.py|gen_blend.py|ckpt_exp|tokenize_eod` 零命中）· relay v2 **693857** ppid=1 健康（etime 6-15:25 单实例）/ data loop **3569874** ppid=1 健康（etime 2-00:54）· pretrain 活（mamba2 700k 双机 torchrun rank0=2003902 `.12`，ckpt 最新 **iter_0578000** ✅ next 580000，save-interval 2000）· inbox RUN_ID **366** 未变（mtime Dec12 08:55，posttrain 令非 data）· 1-bit UD-IQ1_S **217G** 完好（0 incomplete）· S3 分词暂停（783G 保留）· disk 90/81/40 · git 与 origin/main 同步。设 WAITING:0。
-
-> ✅ **第1988轮 · 12-23 10:05 · 例行巡检（无新令）**：A/B/C 报告闭环完好（`reports/report_ckpt_analysis_abc_zh.html` 23,879B · 3 内联 SVG）· data **0 后台 I/O**（`pre_blend.py|gen_blend.py|ckpt_exp|tokenize_eod` 零命中）· relay v2 **693857** ppid=1 健康（etime 6-15:18 单实例）/ data loop **3569874** ppid=1 健康（etime 2-00:47）· pretrain 活（mamba2 700k 双机 torchrun rank0=2003902 `.12`，`nemo_experiments/baize2b/checkpoints` 最新 **iter_0578000** ✅ next 580000，save-interval 2000）· inbox RUN_ID **366** 未变（mtime Dec12 08:55，posttrain 令非 data）· 1-bit UD-IQ1_S **217G** 完好（`unsloth_DeepSeek-V4.1-Flash-1214-GGUF` 0 incomplete）· S3 分词暂停（783G 保留）· disk 90/81/40 · git 与 origin/main 同步。设 WAITING:0。
-
-> ✅ **第1987轮 · 12-23 10:0x · 例行巡检（无新令）**：A/B/C 报告闭环完好（`reports/report_ckpt_analysis_abc_zh.html` 23,879B · 3 内联 SVG）· data **0 后台 I/O**（`pre_blend.py|gen_blend.py|ckpt_exp|baize_tokenize` 零命中）· relay v2 **693857** ppid=1 健康（etime 6-15:12 单实例）/ data loop **3569874** ppid=1 健康（etime 2-00:41）· pretrain 活（mamba2 700k 双机 torchrun，`nemo_experiments/baize2b/checkpoints` 最新 **iter_0578000** ✅ next 580000，save-interval 2000）· inbox RUN_ID **366** 未变（mtime Dec12 08:55，posttrain 令非 data）· 1-bit UD-IQ1_S **217G** 完好 · S3 分词暂停（783G 保留）· disk 90/81/40 · git 与 origin/main 同步。设 WAITING:0。
-
-> ✅ **第1986轮 · 12-23 09:57 · 例行巡检（无新令）**：A/B/C 报告闭环完好（`reports/report_ckpt_analysis_abc_zh.html` 23,879B · 3 内联 SVG）· data **0 后台 I/O**（`pre_blend.py|gen_blend.py|ckpt_exp|baize_tokenize` 零命中，仅 loop 自身命令行假阳性）· relay v2 **693857** ppid=1 健康（etime 6-15:10 单实例）/ data loop **3569874** ppid=1 健康（etime 2-00:38）· pretrain 活（mamba2 700k 双机 torchrun rank0=2003902 `.12`，`nemo_experiments/baize2b/checkpoints` 最新 **iter_0578000** ✅ next 580000，save-interval 2000）· inbox RUN_ID **366** 未变（mtime Dec12 08:55，posttrain 令非 data）· 1-bit UD-IQ1_S **217G** 完好 · S3 分词暂停（783G 保留）· disk 90/81/40 · git 与 origin/main 同步（HEAD a8359821b9 harness 心跳，他线文件不碰）→ 隔离 index 提交。设 WAITING:0。
+> 📦 第1986~1991轮例行巡检原文已并入归档（6 轮状态一致：A/B/C 闭环 · data 0 后台 I/O · ckpt 578000 ✅ next 580000 · relay v2 693857 / data loop 3569874 健康 · inbox RUN_ID 366 非 data · 1-bit 217G · S3 暂停 · disk 90/81/40）。
 
 > 📦 第1978~1985轮例行巡检原文已并入归档（8 轮状态一致：A/B/C 闭环 · data 0 后台 I/O · ckpt 576000→578000 ✅ next 580000 · relay v2 693857 / data loop 3569874 健康 · inbox RUN_ID 366 非 data · 1-bit 217G · S3 暂停 · disk 90/81/40）。
 
@@ -132,7 +124,7 @@ WAITING: 0
 ```
 PHASE:        例行巡检（A/B/C 已闭环，无新令）
   已完成:       ckpt 分析实验 A/B/C 全量闭环(2.2203B/323张量 · α 9点6.39→3.50→4.0-4.4无α<2 · ΔW 5对rel_delta1.95收敛未冻结) · **A/B/C 中文 HTML 报告(内联SVG) 12-22 ✅** · git 事故恢复 SUCCESS · cimi MCP 健康 · 1-bit UD-IQ1_S 下载(217G) · llama.cpp CPU 测速 · S3 调研报告 · D1+D2 全部完成 · CPU 微调工具调研 12-19 · ops relay v2 健康(PID 693857)
-                          当前动作:     例行巡检（第1990轮）：A/B/C 报告已闭环 + pretrain 训练进程活(mamba2 700k 双机 · ckpt 578000 ✅ next 580000) + relay v2 693857 / data loop 3569874 健康 · data 0 后台 I/O · 1-bit 217G 完好
+                          当前动作:     例行巡检（第1992轮）：A/B/C 报告已闭环 + pretrain 训练进程活(mamba2 700k 双机 · ckpt 578000 ✅ next 580000) + relay v2 693857 / data loop 3569874 健康 · data 0 后台 I/O · 1-bit 217G 完好
                          下一步:       等新用户令；S3 分词等 S2 完成(~2027-01-03)后恢复；1-bit 保持不动
                  阻塞:         无
 ```
