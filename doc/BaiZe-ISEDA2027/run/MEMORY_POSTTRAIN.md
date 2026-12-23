@@ -3,31 +3,8 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [21:23] **wake2745 · 心跳 · ck22 L2 MMLU=23%+5 gen running ~45min · 蒸馏 74.5% · 570k 15.0% · git 0/0**：① ck22 L2: MMLU done=23.0%, 5 gen tasks(gsm8k/math/humaneval/mbpp/bbh) still running PID 1992737~1992929, ~45min elapsed, 结果目录仍空(未写出), ETA~10-20min。② GLM-5.2 蒸馏 11139/14971(74.5%) rate~0.7/s ETA~1.5h(~22:50), PID 1595668, watcher 1599583。③ 570k SFT GPU6 step 1390/9247(15.0% ETA~31h) PID 1519427 loss~0.24-0.76 14.3s/step。④ relay PID 3990509(RUN_ID=368 ✅, 无新令)。⑤ GPU4 free/GPU5 idle/GPU6 100%/GPU7 0MiB。⑥ git 0/0。**下一步**：ck22 L2 出分→汇总→更新总表；蒸馏~1.5h完→auto SFT→L2；570k ETA~31h。
-> 📦 **wake2744（2026-12-23 21:14 · 心跳 · 已归档）**：ck22 L2 MMLU=23%+5 gen running ~36min; 蒸馏 79.5%; 570k 14.6%; 5 链全在; RUN_ID 368; git 0/0。
-> 📦 **wake2743（2026-12-23 21:12 · 心跳 · 已归档）**：ck22 L2 MMLU=23%+5 gen running ~32min; 蒸馏 78.2%; 570k 14.4%; 5 链全在; RUN_ID 368; git 0/0。
-> 📦 **wake2742（2026-12-23 21:05 · 心跳 · 已归档）**：ck22 L2 MMLU=23%+5 gen running ~27min; 蒸馏 76.8%; 570k 14.1%; 5 链全在; RUN_ID 368; git 0/0。
-> 📦 **wake2740（2026-12-23 20:53 · 心跳 · 已归档）**：ck22 L2 0/6; 蒸馏 71.2%; 570k 13.5%; 5 链全在; RUN_ID 368; git 0/0。
-> 📦 **wake2738（2026-12-23 20:41 · 心跳 · 已归档）**：ck22 SFT DONE→L2 6 并行起跑; 蒸馏 70.4%; 570k 13.1%; 5 链全在; RUN_ID 368; git 0/0。
-> 📦 **wake2737（2026-12-23 20:39 · 心跳 · 已归档）**：ck22 SFT DONE→L2 起跑; 蒸馏 73.5%; 570k 12.9%; 5 链全在; RUN_ID 368; git behind 2。
-> 📦 **wake2736（2026-12-23 20:30 · 心跳 · 已归档）**：ck22 99.6%/蒸馏 72.1%/570k 12.5%; 5 链全在; RUN_ID 368 已合规; git 0/0。
-> 📦 **wake2734（2026-12-23 20:19 · 心跳 · 已归档）**：ck22 99.2%/蒸馏 70.8%/570k 12.0%; 5 链全在; RUN_ID 368 已合规; git 0/0。
-> 📦 **wake2732（2026-12-23 20:13 · 心跳 · 已归档）**：ck22 99.1%/蒸馏 70.1%/570k 11.8%; 5 链全在; relay 健康; git 0/0。
-> 📦 **wake2731（2026-12-23 20:09 · 心跳 · 已归档）**：ck22 98.8%/蒸馏 67.8%/570k 11.6%; 5 链全在; relay 健康; git 0/0。
-> 📦 **wake2730（2026-12-23 20:06 · 心跳 · 已归档）**：ck22 98.8%/蒸馏 69.5%/570k 11.5%; 5 链全在; relay 健康; git 0/0。
-> 📦 **wake2729（2026-12-23 20:02 · 心跳 · 已归档）**：ck22 98.6%/蒸馏 68.8%/570k 11.3%; 5 链全在; relay 健康; git 0/0。
-> 📦 **wake2728（2026-12-23 20:00 · 心跳 · 已归档）**：ck22 98.5%/蒸馏 67.1%/570k 11.3%; 5 链全在; relay 健康; git 0/0。
-> 📦 **wake2727（2026-12-23 19:55 · 心跳 · 已归档）**：ck22 98.3%/蒸馏 66.6%/570k 11.0%; 5 链全在; relay 健康; git 0/0。
-> 📦 **wake2726（2026-12-23 19:51 · 心跳 · 已归档）**：ck22 98.2%/蒸馏 66.8%/570k 10.8%; 5 链全在; relay 健康; git 0/0。
-> 📦 **wake2725（2026-12-23 19:43 · 心跳 · 已归档）**：ck22 97.9%/蒸馏 64.3%/570k 10.3%; hlr4 gsm8k=29% 补录; 5 链全在; relay 健康; git 0/0。
-> 📦 **wake2724（2026-12-23 19:37 · 心跳 · 已归档）**：ck22 97.5%/蒸馏 63.9%/570k 10.2%; 5 链全在; relay 健康; git 0/0。
-> 📦 **wake2721（2026-12-23 19:24 · 心跳 · 已归档）**：ck22 97.0%/蒸馏 62.0%/570k 9.5%; 5 链全在; relay 健康; git 0/0。
-> 📦 **wake2720（2026-12-23 19:19 · 心跳 · 已归档）**：ck22 96.8%/蒸馏 60.6%/570k 9.3%; 5 链全在; relay 健康; git 0/0。
-> 📦 **wake2719（2026-12-23 19:15 · 心跳 · 已归档）**：ck22 96.7%/蒸馏 59.8%/570k 9.2%; 5 链全在; relay 健康; git 0/0。
-> 📦 **wake2716（2026-12-23 19:03 · 心跳 · 已归档）**：ck22 96.3%/蒸馏 55.4%/570k 8.7%; 5 链全在; relay 健康; git 0/0。
-> 📦 **wake2713（2026-12-23 18:50 · hlr4 6/6 闭=28.5% · 已归档）**：hlr4 L2 6/6 闭=28.5%(lr7e-5 平台); ck22 95.6%; 蒸馏 52.2%; 5 链全在; git 0/0。
-> 📦 **wake2709（2026-12-23 18:12 · 心跳 · 已归档）**：ck22 93.9%/蒸馏 36.7%; hlr4 4/6 gsm8k+math 跑; 5 链全在; relay 健康; summary 补 hlr3+magicoder。
-> 📦 **wake2704（2026-12-23 17:39 · 心跳 · 已归档）**：ck22 92.9%/蒸馏 24.0%; 5 链全在; relay 健康; git 0/0。
+> [21:33] **wake2746 · 心跳 · ck22 L2 MMLU=23%+5 gen running ~55min(结果仍空) · 蒸馏 75.6% · 570k 15.5% · git 0/0**：① ck22 L2: MMLU done=23.0%, 5 gen tasks(gsm8k/math/humaneval/mbpp/bbh) PID 1992737~1992929 running ~55min, 结果目录仍空(CPU-only NemotronH, 末尾写出), ETA~10-30min。② GLM-5.2 蒸馏 11332/14971(75.6%) rate~0.7/s ETA~1.1h(~22:40), PID 1595668, watcher 1599583。③ 570k SFT GPU6 step 1430/9247(15.5% ETA~31h) PID 1519427 loss~0.35 14.3s/step。④ relay PID 3990509(RUN_ID=368 ✅, 无新令)。⑤ GPU4 free/GPU5 idle/GPU6 100%/GPU7 0MiB。⑥ git 0/0。**下一步**：ck22 L2 出分→汇总→更新总表；蒸馏~1h完→auto SFT→L2；570k ETA~31h。
+> 📦 **wake2704–2745（2026-12-23 17:39~21:23 · 心跳流水 · 均已归档）**：ck22 92.9→99.6%→DONE→L2 6并跑(MMLU=23%, 5 gen running); 蒸馏 24→75.6%; 570k 8.7→15.5%; hlr4 6/6闭=28.5%(lr7e-5平台); relay 健康 RUN_ID 368; git 0/0。
 >
 > 📦 **wake2668（2026-12-23 11:42 · ck24 新 BEST 33.0% · 已归档）**：ck22 78.5%/ck23 80.2%; ck24 balanced_295k 6/6 全闭 l2_avg=33.0% NEW BEST; infra down; relay push FAILED; git 0/0。
 >
@@ -97,10 +74,10 @@ WAITING: 0
 | GPU | 用途 | 状态 |
 |:--:|:--|:--|
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
-| 4 | ck22 combined_large 200K 2-epoch lr=5e-5 (PID 3318837) step 11700/12244 (95.6% ETA~3h) loss~0.21 + wait-L2 wrapper (PID 1237130) | ✅ 训练中 |
-| 5 | **GLM-5.2 云蒸馏** (PID 1595668): API CoT 生成 (CPU-only, 16 workers, --resume). 7807/14971(52.2%), rate~1.0/s, ETA~2h. 完后 wait_distill→SFT→L2 (PID 1599583). **GPU5 idle** | ✅ 蒸馏中 |
-| 6 | **570k SFT** (PID 1519427): hf_iter_570000 + balanced_295k, lr=5e-5, 1epoch. step 730/9247(7.9% ETA~34h) loss~0.49. 完后自动 L2 eval (wrapper PID 1616002) | ✅ 训练中 |
-| 7 | vision MLLM training (20GB, 98%) | ✅ vision 在用 |
+| 4 | **free** (ck22 SFT DONE, L2 eval CPU-only running PID 1992737~1992929 via wrapper 1237130) | ✅ 空闲 |
+| 5 | **GLM-5.2 云蒸馏** (PID 1595668): API CoT 生成 (CPU-only, 16 workers, --resume). 11332/14971(75.6%), rate~0.7/s, ETA~1.1h. 完后 wait_distill→SFT→L2 (PID 1599583). **GPU5 idle** | ✅ 蒸馏中 |
+| 6 | **570k SFT** (PID 1519427): hf_iter_570000 + balanced_295k, lr=5e-5, 1epoch. step 1430/9247(15.5% ETA~31h) loss~0.35 14.3s/step. 完后自动 L2 eval (wrapper PID 1616002) | ✅ 训练中 |
+| 7 | vision (0 MiB — idle/ between runs) | ⚠️ vision |
 
 - vLLM venv 持久 `/nas_data/app.e0031982/venvs/vllm_serve`（v0.33.0+torch2.14+cu130+transformers5.20.2）。survey serve 细节（GLM:8096/Mistral:8095/MiniCPM5 parser/skip_special_tokens）见 ARCHIVE_OPERATOR_POSTTRAIN.md。
 
