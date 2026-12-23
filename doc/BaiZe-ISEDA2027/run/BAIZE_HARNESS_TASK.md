@@ -6,6 +6,8 @@
 >
 > **范围**：全部五组 —— deepseek-v4-pro（1213）/ kimi-k2.6（1214）/ glm-5.2（1214）/ deepseek-v4-flash（1214）/ qwen3.8-27b（1214）。
 >
+> **范围边界（2026-12-23 用户确认）**：arm6 = **5 路 SWE-bench 五组 + 1 路 TB 2.1 + doubao（89 题）**，共 6 路。TB 2.1 走 harbor 框架（`terminalbench.agents.qiming:QimingTB`，89 题），需先给 `QimingTB` 加 `--lang` 选项（复用 qiming CLI 的 `--lang zh|en`，与 SWE-bench `run_qiming_predict.py` 同源），再以 arm6 身份跑 `--lang en`。
+>
 > **设计（唯一自变量 = system prompt 语言，其余全冻结）**：
 > 1. 每组 N=500（`verified_500_ids.txt`），与同组 arm0-5 完全对齐，即各组成 7×500；
 > 2. arm6 = qiming harness + `--lang en`（逐字等价翻译，commit 08a3ec3，已核 zh/en 结构逐字一致、无加引导）；
