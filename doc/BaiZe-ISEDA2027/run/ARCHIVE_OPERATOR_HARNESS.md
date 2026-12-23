@@ -7083,3 +7083,20 @@ checkpoint 会接着已完成的题继续，不会重跑。
 > **结论**：① 1213 deepseek arm5 25.8%=**infra**（319/500 0-token 假 patch，12-14 key 错误，resume 重跑后 **80.4%**）；② glm/kimi/flash arm5 45.6/51.8/41.0%=**结构性 harness 劣势为主**（flash 逐项：empty 72 vs 16、eval error 100 vs 1、infra 仅 3；72 空 patch 全 token>0 且 61/72 输入>1M；100 error 中 container_unavailable=3(infra)、missing_module=6+no_tests_collected=8(能力)、83 无 reason）。qiming=极简 bash-only harness（~400 token prompt/唯一工具 bash/无结构化 patch 抽取）。**qiming 臂与 arm0-4 非同质，跨臂比较需谨慎**。
 
 ---
+
+#### 归档 · 2026-12-23 · ETA 五组已闭合报告 + timeout 口径核实（从 MEMORY 移入以控体积）
+
+**五组 SWE 6×500 + TB 6×89 最终 Pass@1（Phase 10 全闭合，报告见 run/reports/*.html + summary JSON）**：
+- 1213_deepseek: arm0 307/arm1 318/arm2 314/arm3 312/arm4 302/arm5 402 = 61.4/63.6/62.8/62.4/60.4/80.4%（arm5 qiming 80.4% 系 12-20 重 eval 修复，此前 25.8% 纯 infra）
+- kimi1214: 345/317/366/347/371/259 = 69.0/63.4/73.2/69.4/74.2/51.8%
+- glm1214: 320/331/336/338/365/228 = 64.0/66.2/67.2/67.6/73.0/45.6%
+- flash1214: 323/307/328/318/337/205 = 64.6/61.4/65.6/63.6/67.4/41.0%
+- qwen1214: 273/254/258/284/312/280 = 54.6/50.8/51.6/56.8/62.4/56.0%（唯一 arm5 qiming 未显著低于 arm0-4 的组）
+- TB 6×89 enableBash 重跑: arm0 4.5→25.8 / arm1 5.6→32.6 / arm2 19.1→23.6 / arm3 23.6→22.5 / arm4 25.8→34.8 / arm5 25.8→23.6
+
+**timeout 口径核实（1800s vs 2400s）· 结论：保持 1800s，影响可控**
+- 1800s = SWE-bench 官方 swebench/harness/run_evaluation.py --timeout default=1800（eval 阶段）；SWEBENCH_DOCKER_TIMEOUT=1800。
+- 2400s 是 AgentCompass mini-SWE-agent tool_timeout_seconds=2400（单条终端命令时限），非 SWE-bench 官方规定、与本线 --timeout 1800（整题墙钟）不同维度。
+- 本仓 run_verified_full.py L41 TIMEOUT_RUN=1800 / L257 timeout=+120 ⇒ 1920s 硬杀。
+- 影响：改 2400s 增益上限 ≤3.6%（cline 超时卡死 18/500），多数踩线题已产出；撞墙丢 patch ≤0.75% 且多为能力型空答。
+- 执行动作：报告把 wall>=1790 的题单列标 timeout-budget 从能力结论剥离。下一轮是否改 2400s 由用户令决定。
