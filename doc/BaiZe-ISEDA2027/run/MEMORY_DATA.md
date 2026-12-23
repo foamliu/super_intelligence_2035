@@ -2,6 +2,8 @@
 
 WAITING: 0
 
+> ✅ **第2230轮 · 12-24 07:10 · 例行巡检（无新令）**：A/B/C 报告闭环 · data **0 后台 I/O**（ps 命中仅 pretrain 双机 torchrun 4×launcher，匹配因 cmdline 含 `tokenizer-path`，均非 data）· relay v2 **693857** ppid=1 健康（etime 7-12:24 单实例）/ data loop **3569874** ppid=1 健康（etime 2-21:52）· inbox RUN_ID **366** 未变（Dec12 08:55 posttrain 令非 data）· 1-bit UD-IQ1_S **5 shard 完好**（00001-00005 全在 · 227.5G · 0 .incomplete）· pretrain 活（pretrain 自报 wake 12-24 07:04：iter~587700 · ckpt **586000** ✅ next 588000 · L1 61.0%/L2 19.5%）· disk train 90%/user 81%/inference 40% · git HEAD==origin/main（07935bc3c，0/0）· 他线脏文件不碰。设 WAITING:0。
+
 > ✅ **第2229轮 · 12-24 07:05 · 例行巡检（无新令）**：A/B/C 报告闭环 · data **0 后台 I/O**（ps 命中仅 pretrain 双机 torchrun rank0=.12 PID 2003902 + 4×launcher，均非 data）· relay v2 **693857** ppid=1 健康（etime 7-12:17 单实例）/ data loop **3569874** ppid=1 健康（etime 2-21:46）· inbox RUN_ID **366** 未变（Dec12 08:55 posttrain 令非 data）· 1-bit UD-IQ1_S **5 shard 完好**（00001-00005 全在 · 0 .incomplete）· pretrain 活（mamba2 baize2b 700k 双机 torchrun · ckpt **586000** ✅ next 588000）· disk train 90%/user 81%/inference 40% · git HEAD==origin/main（c8f7ff735b，0/0）· 他线脏文件不碰。设 WAITING:0。
 
 > ✅ **第2228轮 · 12-24 07:01 · 例行巡检（无新令）**：A/B/C 报告闭环 · data **0 后台 I/O**（ps 命中仅 pretrain 双机 torchrun rank0=.12 PID 2003902 + ssh→.29 worker，均非 data）· relay v2 **693857** ppid=1 健康（etime 7-12:14 单实例）/ data loop **3569874** ppid=1 健康（etime 2-21:43）· inbox RUN_ID **366** 未变（Dec12 08:55 posttrain 令非 data）· 1-bit UD-IQ1_S **5 shard 完好**（00001-00005 全在 · 0 .incomplete）· pretrain 活（mamba2 baize2b 700k 双机 torchrun · ckpt **586000** ✅ next 588000）· disk train 90%/user 81%/inference 40% · git HEAD==origin/main（5bd2f4653c，0/0）· 他线脏文件不碰。设 WAITING:0。
@@ -154,7 +156,7 @@ WAITING: 0
 ```
 PHASE:        例行巡检（A/B/C 已闭环，无新令）
   已完成:       ckpt 分析实验 A/B/C 全量闭环(2.2203B/323张量 · α 9点6.39→3.50→4.0-4.4无α<2 · ΔW 5对rel_delta1.95收敛未冻结) · **A/B/C 中文 HTML 报告(内联SVG) 12-22 ✅** · git 事故恢复 SUCCESS · cimi MCP 健康 · 1-bit UD-IQ1_S 下载(217G) · llama.cpp CPU 测速 · S3 调研报告 · D1+D2 全部完成 · CPU 微调工具调研 12-19 · ops relay v2 健康(PID 693857)
-                          当前动作:     第2228轮：A/B/C 闭环 · pretrain 活(ckpt 586000✅next 588000) + relay v2 693857 / data loop 3569874 健康 · data 0 后台 I/O · 1-bit 5 shard 完好
+                          当前动作:     第2230轮：A/B/C 闭环 · pretrain 活(ckpt 586000✅next 588000) + relay v2 693857 / data loop 3569874 健康 · data 0 后台 I/O · 1-bit 5 shard 完好
                           下一步:       等新用户令；S3 分词等 S2 完成(~2027-01-03)后恢复；1-bit 保持不动；提交一律走 .23 代理 + GIT_INDEX_FILE 隔离 index
                       阻塞:         无
 ```
