@@ -3,8 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [19:43] **wake2725 · 心跳 · 5 链全在 · ck22 97.9% · 蒸馏 64.3% · 570k SFT 10.3% · hlr4 gsm8k 补录 · git 0/0**：① GLM-5.2 云蒸馏 PID 1595668 健康，9633/14971(64.3%) rate~1.0/s ETA~1.5h(~21:10)。② watcher PID 1599583 待蒸馏完→自动 SFT→L2(GPU5)。③ ck22 GPU4 step 11970/12244(97.9% ETA~56min ~20:38) loss~0.10-0.36 PID 3318837 + wait-L2 wrapper PID 1237130。④ hlr4 L2 6/6 全闭=28.5%(gsm8k=29% 刚完成, summary JSON 已补录)。⑤ 570k SFT GPU6 step 950/9247(10.3% ETA~33h) PID 1519427(健康, loss~0.69)。⑥ relay PID 3990509(RUN_ID=368 ✅,无新令)。⑦ GPU5 idle(蒸馏纯 CPU)。⑧ vision GPU7 活着(25GB,99%)。⑨ git 0/0。**下一步**：ck22~56min完→自动L2；蒸馏~1.5h完→自动SFT→L2；570k SFT ETA~33h。
+> [19:49] **wake2726 · 心跳 · 5 链全在 · ck22 98.1% · 蒸馏 65.6% · 570k SFT 10.7% · git 0/0**：① GLM-5.2 云蒸馏 PID 1595668 健康，9833/14971(65.6%) rate~1.0/s ETA~1.4h(~21:14)。② watcher PID 1599583 待蒸馏完→自动 SFT→L2(GPU5)。③ ck22 GPU4 step 12010/12244(98.1% ETA~48min ~20:36) loss~0.21 12.3s/step PID 3318837 + wait-L2 wrapper PID 1237130。④ hlr4 L2 6/6 全闭=28.5%。⑤ 570k SFT GPU6 step 990/9247(10.7% ETA~33h) PID 1519427(健康, loss~0.68 14.3s/step)。⑥ relay PID 3990509(RUN_ID=368 ✅,无新令)。⑦ GPU5 idle(蒸馏纯 CPU)。⑧ vision GPU7 活着(25GB,99%)。⑨ git 0/0。**下一步**：ck22~48min完→自动L2；蒸馏~1.4h完→自动SFT→L2；570k SFT ETA~33h。
 >
+> 📦 **wake2725（2026-12-23 19:43 · 心跳 · 已归档）**：ck22 97.9%/蒸馏 64.3%/570k 10.3%; hlr4 gsm8k=29% 补录; 5 链全在; relay 健康; git 0/0。
 > 📦 **wake2724（2026-12-23 19:37 · 心跳 · 已归档）**：ck22 97.5%/蒸馏 63.9%/570k 10.2%; 5 链全在; relay 健康; git 0/0。
 > 📦 **wake2721（2026-12-23 19:24 · 心跳 · 已归档）**：ck22 97.0%/蒸馏 62.0%/570k 9.5%; 5 链全在; relay 健康; git 0/0。
 > 📦 **wake2720（2026-12-23 19:19 · 心跳 · 已归档）**：ck22 96.8%/蒸馏 60.6%/570k 9.3%; 5 链全在; relay 健康; git 0/0。
