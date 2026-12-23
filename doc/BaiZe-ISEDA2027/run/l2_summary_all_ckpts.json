@@ -312,8 +312,10 @@
       "mbpp": 0.22,
       "bbh": 0.57,
       "mmlu": 0.24,
-      "n_done": 4,
-      "l2_avg": "PARTIAL"
+      "n_done": 5,
+      "l2_avg": "PARTIAL",
+      "math": 0.13,
+      "l2_avg_partial5": 28.4
     }
   }
 }
