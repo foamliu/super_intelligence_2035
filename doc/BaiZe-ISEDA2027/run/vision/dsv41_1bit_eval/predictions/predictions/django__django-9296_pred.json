@@ -1,7 +1,0 @@
-[
-  {
-    "instance_id": "django__django-9296",
-    "model_name_or_path": "DSV41-1bit-IQ1_S",
-    "model_patch": "diff --git a/django/core/paginator.py b/django/core/paginator.py\nindex 1f92da5d4f..f7800f1ee2 100644\n--- a/django/core/paginator.py\n+++ b/django/core/paginator.py\n@@ -106,6 +106,10 @@ class Paginator:\n         \"\"\"\n         return range(1, self.num_pages + 1)\n \n+    def __iter__(self):\n+        for page_number in self.page_range:\n+            yield self.page(page_number)\n+\n     def _check_object_list_is_ordered(self):\n         \"\"\"\n         Warn if self.object_list is unordered (typically a QuerySet).\ndiff --git a/tests/pagination/tests.py b/tests/pagination/tests.py\nindex ef6e355e8d..b713c14ef4 100644\n--- a/tests/pagination/tests.py\n+++ b/tests/pagination/tests.py\n@@ -265,6 +265,12 @@ class PaginationTests(SimpleTestCase):\n         \"\"\"\n         self.assertIsInstance(Paginator([1, 2, 3], 2).page_range, type(range(0)))\n \n+    def test_paginator_iteration(self):\n+        paginator = Paginator([1, 2, 3], 2)\n+        page_iterator = iter(paginator)\n+        for page, expected_page in zip(page_iterator, paginator.page_range):\n+            self.assertEqual(page.number, expected_page)\n+\n     def test_get_page(self):\n         \"\"\"\n         Paginator.get_page() returns a valid page even with invalid page\n"
-  }
-]
