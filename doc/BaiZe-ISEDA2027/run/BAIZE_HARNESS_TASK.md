@@ -14,7 +14,7 @@
 > 3. 其余参数（model / timeout 1800 / maxTurns / check.py / 判分）与同组 arm5（qiming 中文）**逐字一致**；
 > 4. arm6 每组 1 个 gw_proxy 端口（9160-9164）；trace 落 `qiming_arm6_sessions_<run_tag>`（NFS，按 run_tag 隔离，与 arm5 trace 不混）。
 >
-> **执行清单（五组）**：
+> **执行清单（六路）**：
 > | 模型 | arm6 run_tag | 端口 | 原组 arm5 中文 tag |
 > |:--|:--|:--|:--|
 > | deepseek-v4-pro | `1222_deepseek6x500_arm6_en` | 9160 | 1213_deepseek6x500 |
@@ -22,6 +22,7 @@
 > | kimi-k2.6-cloud | `1222_kimik266x500_arm6_en` | 9162 | 1214_kimik266x500 |
 > | glm-5.2 | `1222_glm526x500_arm6_en` | 9163 | 1214_glm526x500 |
 > | deepseek-v4-flash | `1222_deepseekv4flash6x500_arm6_en` | 9164 | 1214_deepseekv4flash6x500 |
+> | **doubao（TB 2.1，89 题）** | `1222_doubao_tb6x89_arm6_en` | 9156 | 1219_doubao_tb6x89（arm5 qiming） |
 >
 > **预注册判据（先写死，跑完不改）**：
 > - 每组 arm6 vs 同组 arm5 做 **McNemar 配对检验**（同批 500 题 zh vs en，配对题 = 同 instance_id）；
@@ -31,7 +32,9 @@
 >
 > **反作弊**：英文 prompt 逐字等价翻译（🚫 趁机改措辞/加引导）；同一批题 / 同 check.py / 同参数；数字带口径（模型 / run_tag / N / 语言）。
 >
-> **启动器**：`run/harness/launch_qiming_arm6_en.sh`（先 canary 1 题验 gw_proxy 路由 + 模型身份 + `--lang en` 生效，通过后放 500 全量）。
+> **启动器**：SWE-bench 五组 = `run/harness/launch_qiming_arm6_en.sh`；TB 2.1 = `run/harness/launch_tb_arm6_en.sh`（harbor 框架，需先给 `terminalbench/agents/qiming.py` 加 `--lang` 支持）。均先 canary 1 题验 gw_proxy 路由 + 模型身份 + `--lang en` 生效，通过后放全量。
+>
+> **TB 2.1 已启动（2026-12-23 09:1x）**：`QimingTB` 已加 `--lang`（`QimingOptions.lang` + `__init__` 解析 + `run()` cmd 透传 `--lang {self._lang}`，默认 zh 兼容 arm5）；canary `adaptive-rejection-sampler` reward=1.0 通过（qiming CLI 命令行 `--lang en` + 英文 prompt 已核）；89 题全量已起（jobs_dir `terminalbench/jobs_arm6_1222_doubao_tb6x89_arm6_en`，端口 9156）。
 >
 > **交付**：五组 arm6 收口 + eval + 报告（7×500 矩阵 + arm6 vs arm5 逐组配对救回率 + McNemar）。
 >
