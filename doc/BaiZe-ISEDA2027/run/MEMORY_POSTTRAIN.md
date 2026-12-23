@@ -3,9 +3,8 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [04:00] **wake2803 · 心跳 · 三 SFT 健康 · 无新令**：① GPU4 balanced_distill_combined step1210/9667(12.5%) loss~0.27-0.69 14.2s/step ETA~33h。② GPU5 distill_glm52_3ep epoch2/3 step800/1260(63.5%) loss~0.12-0.19 13.5s/step ETA~1.7h(~05:40)。③ GPU6 570k SFT step260/9247(2.8%) loss~0.47-1.10 14.2s/step ETA~35h。④ watchers 全活: 3ep(2474638)、code-SFT(2449216)、combined(2226868)。⑤ relay PID 3990509 健康(RUN_ID=368); ops inbox 无新令。⑥ HEAD=origin/main(0 behind); 工作树 clean。**下一步**: 等 3ep SFT ~1.7h→GPU5 free→code-SFT watcher 自动起→3ep L2 eval；等 balanced_distill_combined/570k SFT 完→L2 eval。
-> 📦 **wake2793–2802（2026-12-24 03:1x~03:58 · 心跳 · 已归档）**：三 SFT 健康; distill_glm52 L2 6/6 全闭 l2_avg=26.67%(低于 best 33.0%); 杀重复 relay; 无新令。
-> 📦 **wake2793–2801（2026-12-24 03:1x~03:53 · 心跳 · 已归档）**：三 SFT 健康; distill_glm52 L2 6/6 全闭 l2_avg=26.67%(低于 best 33.0%); 杀重复 relay; 无新令。
+> [04:05] **wake2804 · 心跳 · 三 SFT 健康 · 无新令**：① GPU4 balanced_distill_combined step1230/9667(12.7%) loss~0.33-0.48 14.2s/step ETA~33h。② GPU5 distill_glm52_3ep epoch2/3 step820/1260(65.1%) loss~0.17-0.19 13.5s/step ETA~1.6h(~05:45)。③ GPU6 570k SFT step280/9247(3.0%) loss~0.51-0.65 14.3s/step ETA~35h。④ watchers 全活: 3ep(2474638)、code-SFT(2449216)、combined(2226868)。⑤ relay PID 3990509 健康(RUN_ID=368); ops inbox 无新令。⑥ HEAD=origin/main(b49503b93d, 0 behind); 工作树 clean。**下一步**: 等 3ep SFT ~1.6h→GPU5 free→code-SFT watcher 自动起→3ep L2 eval；等 balanced_distill_combined/570k SFT 完→L2 eval。
+> 📦 **wake2793–2803（2026-12-24 03:1x~04:00 · 心跳 · 已归档）**：三 SFT 健康; distill_glm52 L2 6/6 全闭 l2_avg=26.67%(低于 best 33.0%); 杀重复 relay; 无新令。
 > 📦 **wake2788（2026-12-24 02:49 · 心跳 · 已归档）**：三 SFT 健康; distill_glm52 L2 4/6 DONE(+humaneval=0.25+mbpp=0.03); relay 报健康(实际将死); 无新令。
 > 📦 **wake2787（2026-12-24 02:42 · 心跳 · 已归档）**：三 SFT 健康; distill_glm52 L2 2/6 DONE(mmlu=0.33,bbh=0.62) 4/6 CPU running; relay 健康; 无新令。
 > 📦 **wake2771–2784（2026-12-24 01:05~02:27 · 已归档）**：code distill DONE(427 verified)+combined dataset READY(313K)；distill_glm52 L2 mmlu=0.33+bbh=0.62 DONE(2/6); 3ep SFT GPU5 step20→430；570k step2180→2700；combined step330→850；relay 健康；code-SFT watcher 已起；wake2776 worktree 隔离提交；wake2777 stash 误回滚→手动修复；wake2778~2784 心跳无新令。
