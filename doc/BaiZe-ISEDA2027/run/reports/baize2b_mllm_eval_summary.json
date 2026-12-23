@@ -1,0 +1,38 @@
+{
+  "timestamp": "2026-12-23T09:21:02.875340",
+  "training_info": {
+    "stage1": {
+      "status": "completed",
+      "steps": 5997,
+      "avg_loss": 3.1668,
+      "duration": "~3.4h"
+    },
+    "stage1.5": {
+      "status": "completed",
+      "max_steps": 59000,
+      "lr": "2e-5",
+      "speed": "1.7 samples/s",
+      "last_log": "=== Epoch 0 done | Avg loss: 1.5675 | Time: 34913.7s ==="
+    },
+    "stage2": {
+      "status": "pending",
+      "max_samples": 150000,
+      "lr": "2e-5"
+    },
+    "architecture": {
+      "llm": "NemotronHForCausalLM (baize2b, 56-layer hybrid Mamba-Transformer, 2.26B)",
+      "vision_encoder": "SigLIP-so400m-patch14-384 (729 patches, 1152 hidden)",
+      "projector": "MLP (1152→2048→2048, GELU)",
+      "lora": "r=64, alpha=128, trainable 46.7M/2.7B (1.7%)"
+    },
+    "data": {
+      "stage1": "LLaVA-558K-Webdataset (projector alignment)",
+      "stage1.5": "LLaVA-OneVision-1.5-Mid-Training-3M (150K subset)",
+      "stage2": "LLaVA-NeXT-780k-webdataset (150K subset)"
+    }
+  },
+  "stage15_eval": {},
+  "stage15_waveview": {},
+  "stage2_eval": {},
+  "stage2_waveview": {}
+}

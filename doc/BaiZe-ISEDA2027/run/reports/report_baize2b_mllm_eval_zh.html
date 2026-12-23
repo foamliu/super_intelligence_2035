@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>BaiZe2B MLLM 训练与评测报告</title>
+<style>
+body { font-family: -apple-system, "Microsoft YaHei", sans-serif; max-width: 1000px; margin: 0 auto; padding: 20px; line-height: 1.6; }
+h1 { color: #333; border-bottom: 2px solid #4CAF50; padding-bottom: 10px; }
+h2 { color: #4CAF50; margin-top: 30px; }
+h3 { color: #555; margin-top: 20px; }
+table { margin: 10px 0; }
+th { background-color: #4CAF50; color: white; }
+td, th { text-align: left; }
+code { background: #f4f4f4; padding: 2px 6px; border-radius: 3px; }
+.note { background: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+.negative { background: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+</style>
+</head>
+<body>
+<h1>BaiZe2B MLLM 训练与评测报告</h1>
+<p>生成时间: 2026-12-23 09:21:02</p>
+
+<h2>1. 概述</h2>
+<p>本报告记录了使用 LLaVA-OneVision-2.5 方法将 BaiZe 预训练的 2B 模型 (baize2b) 训练成多模态大语言模型 (MLLM) 的完整过程与评测结果。</p>
+
+<h2>2. 模型架构</h2>
+<table border="1" cellpadding="8" cellspacing="0" style="border-collapse:collapse;">
+<tr><th>组件</th><th>规格</th></tr>
+<tr><td>LLM 基座</td><td>NemotronHForCausalLM (baize2b, 56-layer hybrid Mamba-Transformer, 2.26B)</td></tr>
+<tr><td>视觉编码器</td><td>SigLIP-so400m-patch14-384 (729 patches, 1152 hidden)</td></tr>
+<tr><td>投影层</td><td>MLP (1152→2048→2048, GELU)</td></tr>
+<tr><td>LoRA</td><td>r=64, alpha=128, trainable 46.7M/2.7B (1.7%)</td></tr>
+</table>
+
+<h2>3. 训练数据</h2>
+<table border="1" cellpadding="8" cellspacing="0" style="border-collapse:collapse;">
+<tr><th>阶段</th><th>数据集</th><th>说明</th></tr>
+<tr><td>Stage 1</td><td>LLaVA-558K-Webdataset (projector alignment)</td><td>投影层对齐，冻结 LLM + 视觉编码器</td></tr>
+<tr><td>Stage 1.5</td><td>LLaVA-OneVision-1.5-Mid-Training-3M (150K subset)</td><td>中间训练，LoRA 微调 LLM + 投影层</td></tr>
+<tr><td>Stage 2</td><td>LLaVA-NeXT-780k-webdataset (150K subset)</td><td>指令微调，LoRA 微调 LLM + 投影层</td></tr>
+</table>
+
+<h2>4. 训练过程</h2>
+<table border="1" cellpadding="8" cellspacing="0" style="border-collapse:collapse;">
+<tr><th>阶段</th><th>状态</th><th>步数</th><th>学习率</th><th>速度</th><th>说明</th></tr>
+<tr><td>Stage 1</td><td>✅ 完成</td><td>5997</td><td>1e-3</td><td>-</td><td>avg loss 3.1668, ~3.4h</td></tr>
+<tr><td>Stage 1.5</td><td>completed</td><td>59000</td><td>2e-5</td><td>1.7 samples/s</td><td>=== Epoch 0 done | Avg loss: 1.5675 | Time: 34913.7s ===</td></tr>
+<tr><td>Stage 2</td><td>pending</td><td>150000 samples</td><td>2e-5</td><td>~1.7 samples/s</td><td>指令微调</td></tr>
+</table>
+
+<div class="note">
+<b>注</b>：baize2b 是 NemotronHForCausalLM（hybrid Mamba-Transformer），非标准 Transformer。
+<code>mamba_ssm 2.3.2</code> + <code>causal_conv1d</code> 已安装：Stage 1.5 使用 PyTorch reference 实现（1.7 samples/s，安装前启动）；
+Stage 2 新进程使用 triton kernels（预期 ~3.2 samples/s，约 2x 提速）。
+</div>
+
+<h2>5. 评测结果</h2>
+<p><b>口径</b>：模型 = baize2b MLLM (各阶段 checkpoint) | benchmark = MMBench/MMStar/TextVQA/GQA/VQAv2 (max 100 samples each) + WaveView (120 items) | 评测脚本 = <code>eval_baize_mllm.py</code> + <code>eval_waveview.py</code> | device = GPU7 (cuda:0)</p>
+
+<h3>5.1 Stage 2 (最终) — 标准 VLM Benchmarks</h3><p>未找到评测结果</p>
+<h3>5.2 Stage 2 (最终) — WaveView 波形 VQA</h3><p>未找到 WaveView 评测结果</p>
+<h3>5.3 Stage 1.5 — 标准 VLM Benchmarks (对照)</h3><p>未找到评测结果</p>
+<h3>5.4 Stage 1.5 — WaveView 波形 VQA (对照)</h3><p>未找到 WaveView 评测结果</p>
+
+<h2>6. 口径与复现</h2>
+<ul>
+<li><b>模型路径</b>: <code>/nas_data/app.e0031982/models/baize2b/hf_iter_480000/</code> (NemotronHForCausalLM, 2.26B)</li>
+<li><b>视觉编码器</b>: <code>/nas_data/app.e0031982/models/siglip-so400m-patch14-384/</code></li>
+<li><b>训练代码</b>: <code>/nas_data/app.e0031982/models/baize2b_mllm/code/train.py</code></li>
+<li><b>评测代码</b>: <code>/nas_data/app.e0031982/models/baize2b_mllm/code/eval_baize_mllm.py</code> + <code>eval_waveview.py</code></li>
+<li><b>Pipeline</b>: <code>/nas_data/app.e0031982/models/baize2b_mllm/code/run_pipeline_v8.sh</code></li>
+<li><b>Checkpoint</b>: <code>/nas_data/app.e0031982/models/baize2b_mllm/stage(1, 1.5, 2)/</code></li>
+<li><b>环境</b>: <code>~/miniforge3/envs/py310</code> (torch 2.14.1 + transformers 5.20.2 + peft 0.21.2 + mamba_ssm 2.3.2)</li>
+</ul>
+
+<h2>7. 已知限制</h2>
+<ul>
+<li>mamba_ssm 已安装 (2.3.2 + causal_conv1d)：Stage 1.5 用 PyTorch reference (1.7 samples/s)，Stage 2 用 triton kernels (~3.2 samples/s)</li>
+<li>Stage 1.5/2 使用 150K 样本子集（非完整 3M/780K），受 GPU 资源限制</li>
+<li>标准 VLM benchmark 每集最多 100 samples（快速评测），非全量</li>
+<li>baize2b 是 hybrid Mamba-Transformer 架构，与标准 Transformer 的 LLaVA 训练框架有差异</li>
+</ul>
+
+<hr>
+<p>报告生成: baize2b_mllm report generator | 2026-12-23 09:21:02</p>
+</body>
+</html>
