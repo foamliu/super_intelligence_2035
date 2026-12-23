@@ -7,7 +7,7 @@ Uses sglang env (transformers 5.18.0, pyarrow). CPU only, nice 19.
 """
 import argparse, json, os, re, time
 os.environ["CUDA_VISIBLE_DEVICES"] = ""
-import sys; sys.modules["causal_conv1d"] = None; sys.modules["causal_conv1d_cuda"] = None; sys.modules["mamba_ssm"] = None
+import sys; sys.modules["causal_conv1d"] = None; sys.modules["causal_conv1d_cuda"] = None
 import pyarrow.ipc as ipc
 import torch
 torch.set_num_threads(4)

@@ -20,7 +20,7 @@ import time
 
 # Force CPU
 os.environ["CUDA_VISIBLE_DEVICES"] = ""
-import sys; sys.modules["causal_conv1d"] = None; sys.modules["causal_conv1d_cuda"] = None; sys.modules["mamba_ssm"] = None
+import sys; sys.modules["causal_conv1d"] = None; sys.modules["causal_conv1d_cuda"] = None
 
 import torch
 torch.set_num_threads(8)
