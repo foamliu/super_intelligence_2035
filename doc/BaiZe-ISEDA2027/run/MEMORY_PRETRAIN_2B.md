@@ -6,9 +6,9 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（20:08·12-23·例行巡检·无新令）**：训练健康·**0 nan/0 skip**（master log 20:08 持续写 Step Time 7.73-8.10s·GPU 895-937 TFLOP/s/GPU·latest_checkpointed_iteration=582000）·**ckpt 582000 ✅ 已落盘(checkpoints/iter_0582000)**·**两机 16 卡全健康**（.12 8卡 80-100% ~75GB）·hf_iter_582000 待转换（非 10k 边界·L2 走 hf_iter_580000@14:05）·**L1 580k ✅ Avg=61.0%**·**L2 580k gsm8k ✅5.0% + math ✅8.0% + humaneval ✅20.0%(20/100) + mbpp ✅DONE 0.0% + bbh ✅DONE 56%(56/100) + mmlu 进行中 [11/100] acc 45.5%(20:08)**（mbpp pred 恒退化=560k 同款·非新故障）·进程全活 ppid=1：relay v2 693857/data loop 3569874 deepseek✅/pretrain loop 2403755/L1 autoq 1288663/L2 autoq 2611414/train.sh 1987411(torchrun rank0 2003902 .12 + .29 worker 1995247)·inbox 无新令（mtime 12-12 08:55·RUN 366·last_run_id.12=.17=366）·git 已 fetch·origin/main behind=1（data wake2107 心跳 99a80fddf6·仅动 data 文件·与本线无重叠）·别线在途文件不碰（本线走 worktree 隔离提交）。
+> 📋 **心跳（20:12·12-23·例行巡检·无新令）**：训练健康·**0 nan/0 skip**（master log 20:12:33 持续写 Step Time 7.7-8.5s·GPU 891-939 TFLOP/s/GPU·latest_checkpointed_iteration=582000）·**ckpt 582000 ✅ 已落盘(checkpoints/iter_0582000)**·**两机 16 卡全健康**（.12 8卡 100% ~75GB）·**L2 580k ✅ 六集全 DONE AVG=19.5%(20:10)**：gsm8k 5.0%·math 8.0%·humaneval 20.0%·mbpp 0.0%·bbh 56.0%·mmlu 28.0%（mbpp pred 恒退化=560k 同款·非新故障）·**L1 580k ✅ Avg=61.0%**·hf ckpt hf_iter_580000 ✅（下个 ckpt 584000·L2 580k 已收口）·进程全活 ppid=1：relay v2 693857/data loop 3569874 deepseek✅/pretrain loop 2403755/L1 autoq 1288663/L2 autoq 2611414/train.sh 1987411(torchrun rank0 2003902 .12 + .29 worker 1995247)·inbox 无新令（mtime 12-12 08:55·RUN 366·last_run_id.12=.17=366）·git 已 fetch·origin/main behind=1（data wake2107 心跳 99a80fddf6·仅动 data 文件·与本线无重叠）·别线在途文件不碰（本线走 worktree 隔离提交）。
 
-> 📦 12-23 19:57 + 19:45 + 19:4x + 19:3x + 19:2x + 19:1x + 19:0x + 18:5x + 18:44 例行巡检心跳已归档 → daily-memories/2026-12-23.md
+> 📦 12-23 20:08 + 19:57 + 19:45 + 19:4x + 19:3x + 19:2x + 19:1x + 19:0x + 18:5x + 18:44 例行巡检心跳已归档 → daily-memories/2026-12-23.md
 
 > 📦 12-23 18:39 例行巡检心跳已归档 → daily-memories/2026-12-23.md
 
@@ -105,8 +105,8 @@
 
 > 📋 **#5300 心跳（13:24·12-07）· ✅ S1/S2 重叠.npy文档级实测任务闭合** · 实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · 逐类web 1.14%/code 0.07%/math 18.51% · vs #4221旧52.16%→降幅48.0pp · **交付**：reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html + pretrain/measure_s1s2_overlap_npy.py
 
-## 进度快照（#580000 已落盘 · 2026-12-23 15:3x）· WAITING=0
-**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter≈**5805xx**(ckpt 580000 已 saved@14:04·worker 末次 iter 580480@15:08:39·master log 持续写 Step Time@15:34) · 0 skip/0 nan · lm loss ~1.48 · **ckpt 580000 ✅ 已落盘(checkpoints/iter_0580000 + hf_iter_580000 + GGUF bz2b-580000-f16.gguf)** · **L1 570k eval ✅ COMPLETE Avg=58.75%** · **L1 580k eval ✅ COMPLETE(15:32:26) Avg=61.0%** · **L2 570k autoq ✅ 六集全 DONE AVG=21.50%(14:53:24)：gsm8k 2.0% · math 2.0% · humaneval 29.0% · mbpp 0.0% · bbh 66.0% · mmlu 30.0%** · **L2 580k autoq gsm8k [80/100] acc=5/80=6.2% 进行中(CPU)** · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash·WSD lr=1e-3 · next=582000 · **@560k L1 ✅60.75% / L2 ✅COMPLETE Avg=22.5%**（gsm8k 1.0%·math 7.0%·humaneval 28.0%·mbpp 5.0%·bbh 69.0%·mmlu 25.0%）
+## 进度快照（#582000 已落盘 · 2026-12-23 20:12）· WAITING=0
+**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter≈**582xxx**(ckpt 582000 已 saved·master log 持续写 Step Time 7.7-8.5s@20:12) · 0 skip/0 nan · lm loss ~1.48 · **ckpt 582000 ✅ 已落盘(checkpoints/iter_0582000)** · **L1 580k eval ✅ COMPLETE Avg=61.0%** · **L2 580k autoq ✅ 六集全 DONE AVG=19.5%(20:10)：gsm8k 5.0% · math 8.0% · humaneval 20.0% · mbpp 0.0% · bbh 56.0% · mmlu 28.0%** · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash·WSD lr=1e-3 · next=584000 · **@570k L2 ✅COMPLETE Avg=21.50%**
 **S1/S2 重叠 .npy 实测**：**✅ 已闭合(#5300·12-07令)** · .npy文档级实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · vs #4221旧52.2%降幅48.0pp/92.0%相对 · 交付: reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html
 **ETA（口径定稿 2026-12-07 用户令）**：≈ **2027-01-03** · 剩余 ~148,000 step × 7.9 s ≈ 13.5 天 · 旧口径 `2026-12-25` 作废
 
@@ -129,9 +129,11 @@
 - **@540k ✅ COMPLETE**: Avg=22.67% · gsm8k=3.0%·math=3.0%·humaneval=26.0%·mbpp=3.0%·bbh=71.0%·mmlu=30.0%
 - **@550k ✅ COMPLETE**: Avg=19.83% · gsm8k=5.0%·math=5.0%·humaneval=26.0%·mbpp=0.0%·bbh=50.0%·mmlu=33.0%（math OverflowError 已修 + 后台重跑，01:12:23 完成自再生 l2_summary.json）
 - **@560k ✅ COMPLETE**: Avg=22.5% · gsm8k=1.0%·math=7.0%·humaneval=28.0%·mbpp=5.0%·bbh=69.0%·mmlu=25.0%（mmlu done@22:27:46·六集全落盘 `lm_eval_results/hf_iter_560000_l2/`）
+- **@570k ✅ COMPLETE**: Avg=21.50% · gsm8k=2.0%·math=2.0%·humaneval=29.0%·mbpp=0.0%·bbh=66.0%·mmlu=30.0%
+- **@580k ✅ COMPLETE**: Avg=19.5% · gsm8k=5.0%·math=8.0%·humaneval=20.0%·mbpp=0.0%·bbh=56.0%·mmlu=28.0%（六集全 DONE@20:10 落盘 `lm_eval_results/hf_iter_580000_l2/`）
 
 **MiniCPM5-2B 参照线**（12-11令·llama.cpp·limit=100）：L1 Avg=66.12% / L2 Avg=58.50% · 交付: pretrain/minicpm5_2b_l1_l2_reference.json · 报告已含参照线虚线
 
 **当前数据口径**: TSV=`configs/blend_s2_preblend.tsv`(9src) · cursor=`cursor_offsets_350k_120shard.json` · 9src/120shard/web40/code40/math20
 
-**下一步**: 监控训练健康·ckpt 580000 ✅已落盘(14:04)·L1 580k ✅ COMPLETE Avg=61.0%(15:32)·L2 570k ✅六集全 DONE AVG=21.50%·L2 580k autoq 进行中(gsm8k 5.0%✅·math 8.0%✅ DONE 18:10·后续 humaneval/mbpp/bbh/mmlu·pred 恒退化=560k 同款·非新故障)·下个 ckpt 582000·L2 580k 待 autoq 完成·无新令·例行巡检即可·git 本线走 worktree 隔离提交
+**下一步**: 监控训练健康·ckpt 582000 ✅已落盘·L1 580k ✅ Avg=61.0%·L2 580k ✅六集全 DONE AVG=19.5%(20:10 收口)·下个 ckpt 584000（L1/L2 下轮 590k 边界）·无新令·例行巡检即可·git 本线走 worktree 隔离提交
