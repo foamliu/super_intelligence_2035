@@ -44,11 +44,11 @@ for task in gsm8k math humaneval mbpp bbh mmlu; do
     continue
   fi
   echo "[$(date '+%F %T')] START(parallel) $TAG $task" >> "$L2LOG"
-  extra=()
+  EXTRA_ARGS=""
   if [ "$task" = "bbh" ]; then
-    extra=(--subtasks boolean_expressions)
+    EXTRA_ARGS="--subtasks boolean_expressions"
   fi
-  setsid bash -c "CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=4 nice -n 19 python3 '$L2DIR/$script' --model_path '$MPATH' --limit 100 --outdir '$outdir' ${extra[@]:-}" >> "$L2LOG" 2>&1 < /dev/null &
+  setsid bash -c "CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=4 nice -n 19 python3 '$L2DIR/$script' --model_path '$MPATH' --limit 100 --outdir '$outdir' $EXTRA_ARGS" >> "$L2LOG" 2>&1 < /dev/null &
   PIDS+=($!)
   sleep 2
 done
