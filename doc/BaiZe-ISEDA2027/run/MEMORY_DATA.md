@@ -2,9 +2,9 @@
 
 WAITING: 0
 
-> ✅ **第2173轮 · 12-24 02:12 · 例行巡检（无新令）**：A/B/C 报告闭环 · data **0 后台 I/O**（无 tokenize/pre_blend/gen_blend/ckpt_exp 进程；ps 命中仅 pretrain `pretrain_launcher.py` mamba2 baize2b 与 sglang detokenizer，均非 data）· relay v2 **693857** ppid=1 健康（etime 7-07:21 ops_relay_v2.sh 单实例）/ data loop **3569874** ppid=1 健康（etime 2-16:50）· inbox RUN_ID **366** 未变（mtime Dec12 08:55，posttrain 令非 data）· 1-bit UD-IQ1_S **217G** 完好（`/nas_inference/app.e0031982/unsloth_DeepSeek-V4.1-Flash-1214-GGUF`）· pretrain 活（mamba2 baize2b 700k · `latest_checkpointed_iteration=584000` ✅ next 586000）· disk train 90%/user 81%/inference 40% · git：pull 因他线脏文件被拒，本线提交走 worktree 隔离。设 WAITING:0。
+> ✅ **第2174轮 · 12-24 02:12 · 例行巡检（无新令）**：A/B/C 报告闭环 · data **0 后台 I/O**（无 tokenize/pre_blend/gen_blend/ckpt_exp 进程；ps 命中仅 pretrain `pretrain_launcher.py` mamba2 baize2b，均非 data）· relay v2 **693857** ppid=1 健康（etime 7-07:24 ops_relay_v2.sh 单实例）/ data loop **3569874** ppid=1 健康（etime 2-16:53）· inbox RUN_ID **366** 未变（mtime Dec12 08:55，posttrain 令非 data）· 1-bit UD-IQ1_S **217G** 完好 · pretrain 活（mamba2 baize2b 700k · `latest_checkpointed_iteration=584000` ✅ next 586000）· disk train 90%/user 81%/inference 40% · git HEAD==origin/main（0/0，他线脏文件不碰，本线提交走隔离 index）。research 日报 12-22 建议均为课程/剪枝/蒸馏参考项，无新增执行令。设 WAITING:0。
 
-> 📦 第2172轮例行巡检原文已并入归档（状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857 ppid=1 / loop 3569874 ppid=1 健康 · inbox RUN_ID 366 非 data · 1-bit 217G · ckpt 584000 ✅ next 586000 · disk 90/81/40）。
+> 📦 第2173轮例行巡检原文已并入归档（状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857 ppid=1 / loop 3569874 ppid=1 健康 · inbox RUN_ID 366 非 data · 1-bit 217G · ckpt 584000 ✅ next 586000 · disk 90/81/40）。
 
 > 📦 第2164~2171轮例行巡检原文已并入归档（状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857 ppid=1 / loop 3569874 ppid=1 健康 · inbox RUN_ID 366 非 data · 1-bit 217G · ckpt 584000 ✅ next 586000 · disk 90/81/40）。
 
