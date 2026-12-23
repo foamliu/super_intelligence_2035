@@ -2,6 +2,8 @@
 
 WAITING: 0
 
+> ✅ **第2012轮 · 12-23 12:2x · 例行巡检（无新令）**：状态与第2011轮一致——A/B/C 报告闭环 · data **0 后台 I/O**（无 tokenize/pre_blend/gen_blend/ckpt_exp 进程；`ps` 匹配到的全是 pretrain 自己的 `pretrain_launcher.py --arch mamba2`）· relay v2 **693857** ppid=1 健康（etime 6-17:31 单实例）/ data loop **3569874** ppid=1 健康（etime 2-03:00）· inbox RUN_ID **366** 未变（mtime Dec12 08:55 非 data，posttrain 沙盒四跳探测）· 1-bit UD-IQ1_S **217G** 完好（5 shard 齐全 · 0 `.incomplete`）· S3 分词暂停（等 S2 完成 ~2027-01-03）· pretrain 活（mamba2 700k 双机 torchrun · ckpt **578000** ✅ next 580000，`baize2b/checkpoints/latest_checkpointed_iteration.txt`=578000 mtime 12-23 09:34 自验）。disk train 90%/user 81%/inference 40% · git HEAD==origin/main 0/0（d63e6cedd7 harness）。设 WAITING:0。
+
 > ✅ **第2011轮 · 12-23 12:1x · 例行巡检（无新令）**：状态与第2010轮一致——A/B/C 报告闭环 · data **0 后台 I/O**（无 tokenize/pre_blend/gen_blend/ckpt_exp 进程）· relay v2 **693857** ppid=1 健康（etime 6-17:25 单实例）/ data loop **3569874** 健康 · inbox RUN_ID **366** 未变（mtime Dec12 08:55 非 data）· 1-bit UD-IQ1_S **217G** 完好（0 `.incomplete`）· S3 分词暂停 · pretrain 活（mamba2 700k 双机 torchrun 42 进程 · ckpt **578000** ✅ next 580000，`checkpoints/latest_checkpointed_iteration.txt`=578000 mtime 12-23 09:34 自验）。disk train 90%/user 81%/inference 40% · git HEAD==origin/main 0/0。设 WAITING:0。
 
 > 📦 第2007~2010轮例行巡检原文已并入归档（状态一致：A/B/C 闭环 · data 0 后台 I/O · ckpt 578000 ✅ next 580000 · relay 693857/loop 3569874 健康 · inbox RUN_ID 366 非 data · 1-bit 217G · S3 暂停 · disk 90/81/40）。
@@ -136,7 +138,7 @@ WAITING: 0
 ```
 PHASE:        例行巡检（A/B/C 已闭环，无新令）
   已完成:       ckpt 分析实验 A/B/C 全量闭环(2.2203B/323张量 · α 9点6.39→3.50→4.0-4.4无α<2 · ΔW 5对rel_delta1.95收敛未冻结) · **A/B/C 中文 HTML 报告(内联SVG) 12-22 ✅** · git 事故恢复 SUCCESS · cimi MCP 健康 · 1-bit UD-IQ1_S 下载(217G) · llama.cpp CPU 测速 · S3 调研报告 · D1+D2 全部完成 · CPU 微调工具调研 12-19 · ops relay v2 健康(PID 693857)
-                       当前动作:     例行巡检（第2011轮）：A/B/C 报告已闭环 + pretrain 训练进程活(mamba2 700k 双机 · ckpt 578000 ✅ next 580000) + relay v2 693857 / data loop 3569874 健康 · data 0 后台 I/O · 1-bit 217G 完好
+                       当前动作:     例行巡检（第2012轮）：A/B/C 报告已闭环 + pretrain 训练进程活(mamba2 700k 双机 · ckpt 578000 ✅ next 580000) + relay v2 693857 / data loop 3569874 健康 · data 0 后台 I/O · 1-bit 217G 完好
                       下一步:       等新用户令；S3 分词等 S2 完成(~2027-01-03)后恢复；1-bit 保持不动
                 阻塞:         无
 ```
