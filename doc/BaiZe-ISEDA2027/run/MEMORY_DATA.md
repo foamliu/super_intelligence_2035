@@ -2,7 +2,9 @@
 
 WAITING: 0
 
-> ✅ **第2102轮 · 12-23 19:5x · 例行巡检（无新令）**：A/B/C 报告闭环 · data **0 后台 I/O**（无本线 tokenize/pre_blend/gen_blend/ckpt_exp/s3 进程）· relay v2 **693857** ppid=1 健康（etime 7-00:55 单实例）/ data loop **3569874** ppid=1 健康（etime 2-10:24）· inbox RUN_ID **366** 未变（mtime Dec12 08:55，posttrain 令非 data）· 1-bit UD-IQ1_S **217G** 完好（0 .incomplete，`UD-IQ1_S` 5 shard 全在）· pretrain 活（43 proc，ckpt **582000 ✅** 已落盘 next 584000，worker 末次 582160 lm loss 1.4806 0 nan/skip）· disk train 90%/user 81%/inference 40% · git HEAD==origin/main（f5198ac3f2）。设 WAITING:0。
+> ✅ **第2103轮 · 12-23 19:4x · 例行巡检（无新令）**：A/B/C 报告闭环 · data **0 后台 I/O**（无本线 tokenize/pre_blend/gen_blend/ckpt_exp/s3 进程）· relay v2 **693857** ppid=1 健康（etime 7-01:00 单实例）/ data loop **3569874** ppid=1 健康 · inbox RUN_ID **366** 未变（mtime Dec12 08:55，posttrain 令非 data）· 1-bit UD-IQ1_S **217G** 完好（0 .incomplete）· pretrain 活（ckpt **582000 ✅** 已落盘 next 584000）· disk train 90%/user 81%/inference 40% · git HEAD==origin/main（4838d25016）。设 WAITING:0。
+
+> 📦 第2102轮例行巡检原文已并入归档（状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857/loop 3569874 健康 · inbox RUN_ID 366 非 data · 1-bit 217G · ckpt 582000 ✅ next 584000 · disk 90/81/40）。
 
 > 📦 第2100/2101轮例行巡检原文已并入归档（状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857/loop 3569874 健康 · inbox RUN_ID 366 非 data · 1-bit 217G · ckpt 582000 ✅ next 584000 · disk 90/81/40）。
 
@@ -130,7 +132,7 @@ WAITING: 0
 ```
 PHASE:        例行巡检（A/B/C 已闭环，无新令）
   已完成:       ckpt 分析实验 A/B/C 全量闭环(2.2203B/323张量 · α 9点6.39→3.50→4.0-4.4无α<2 · ΔW 5对rel_delta1.95收敛未冻结) · **A/B/C 中文 HTML 报告(内联SVG) 12-22 ✅** · git 事故恢复 SUCCESS · cimi MCP 健康 · 1-bit UD-IQ1_S 下载(217G) · llama.cpp CPU 测速 · S3 调研报告 · D1+D2 全部完成 · CPU 微调工具调研 12-19 · ops relay v2 健康(PID 693857)
-                          当前动作:     例行巡检（第2101轮）：A/B/C 报告已闭环 + pretrain 训练进程活(42 proc, ckpt 582000 ✅ next 584000) + relay v2 693857 / data loop 3569874 健康 · data 0 后台 I/O · 1-bit 217G 完好
+                          当前动作:     例行巡检（第2103轮）：A/B/C 报告已闭环 + pretrain 训练进程活(ckpt 582000 ✅ next 584000) + relay v2 693857 / data loop 3569874 健康 · data 0 后台 I/O · 1-bit 217G 完好
                           下一步:       等新用户令；S3 分词等 S2 完成(~2027-01-03)后恢复；1-bit 保持不动
                  阻塞:         无
 ```
