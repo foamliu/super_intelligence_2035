@@ -286,6 +286,34 @@
       "l2_avg": 30.3,
       "n_done": 6,
       "note": "combined_large_200k lr=2e-5 hlr, ck19"
+    },
+    "sft_combined_large_hlr3_final": {
+      "gsm8k": 0.27,
+      "math": 0.07,
+      "humaneval": 0.38,
+      "mbpp": 0.18,
+      "bbh": 0.59,
+      "mmlu": 0.21,
+      "l2_avg": 28.3,
+      "n_done": 6
+    },
+    "sft_combined_large_magicoder_final": {
+      "gsm8k": 0.19,
+      "math": 0.1,
+      "humaneval": 0.32,
+      "mbpp": 0.07,
+      "bbh": 0.67,
+      "mmlu": 0.23,
+      "l2_avg": 26.3,
+      "n_done": 6
+    },
+    "sft_combined_large_hlr4_final": {
+      "humaneval": 0.26,
+      "mbpp": 0.22,
+      "bbh": 0.57,
+      "mmlu": 0.24,
+      "n_done": 4,
+      "l2_avg": "PARTIAL"
     }
   }
 }
