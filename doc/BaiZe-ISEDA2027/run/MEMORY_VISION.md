@@ -1,8 +1,8 @@
   WAITING: 0
 
-> 🚀 opencode session 2026-12-24 05:3x · **心跳 · 全部活跃令已交付 ✅ · inbox 无 vision 新令（368/367 均 posttrain）· 等待新用户令**：
-> GPU0-3=root sglang(0% util) · GPU4-6=posttrain SFT(100%) · **GPU7=空闲(0 MiB)** · load=182 · RAM 682GB avail · /nas_data 17TB free。
-> vision loop PID 1848345 存活(etime ~10h) · git index 曾被别线 `git reset --mixed` 损坏 → 已 `git read-tree origin/main` 重建 · HEAD behind origin/main 3 commits（别线在途提交）。
+> 🚀 opencode session 2026-12-24 05:45 · **心跳 · 全部活跃令已交付 ✅ · inbox 无 vision 新令（368/367 均 posttrain）· 等待新用户令**：
+> GPU0-3=root sglang(0% util) · GPU4-6=posttrain SFT(100%) · **GPU7=空闲(0 MiB)** · load=202 · RAM 675GB avail · /nas_data 17TB free。
+> vision loop PID 1848345 存活(etime ~10.6h) · git index 0-byte 损坏已 `git read-tree HEAD` 重建 · MEMORY/TASK 已 `checkout origin/main` 刷新至最新。
 > research 日报 12-22 vision 建议（MoSA 四态视频 VLM eval）为输入参考、需用户令才纳入计划。全部旧活跃令仍 ✅。**WAITING: 0**。
 
 > 📦 12-21–12-24 的逐次心跳已归档至 `daily-memories-vision/2026-12-21.md` ~ `2026-12-24.md`。MEMORY 仅保留最新心跳 + 关键交付节点。
