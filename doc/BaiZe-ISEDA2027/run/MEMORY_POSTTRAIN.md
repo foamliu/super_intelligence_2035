@@ -5,6 +5,7 @@
 
 > [19:06] **wake2717 · 心跳 · 5 链全在 · ck22 96.3% · 蒸馏 56.1% · 570k SFT 8.8% · git 2behind(他线)→worktree**：① GLM-5.2 云蒸馏 PID 1595668 健康，8400/14971(56.1%) rate~1.0/s ETA~1.8h。② watcher PID 1599583 待蒸馏完→自动 SFT→L2(GPU5)。③ ck22 GPU4 step 11790/12244(96.3% ETA~1.6h) loss~0.09 PID 3318837 + wait-L2 wrapper PID 1237130。④ hlr4 L2 6/6 已闭=28.5%。⑤ 570k SFT GPU6 step 810/9247(8.8% ETA~33.5h) PID 1519427(健康, loss~0.29)。⑥ relay PID 3990509(RUN_ID=368 ✅,无新令)。⑦ GPU5 idle(蒸馏纯 CPU)。⑧ vision GPU7 活着(13.9GB,74%)。⑨ git fetch后2behind(pretrain+data他线)→posttrain文件无diff→worktree隔离提交。**下一步**：ck22~1.6h完→自动L2；蒸馏~1.8h完→自动SFT→L2；570k SFT ETA~33.5h。
 >
+> 📦 **wake2716（2026-12-23 19:03 · 心跳 · 已归档）**：ck22 96.3%/蒸馏 55.4%/570k 8.7%; 5 链全在; relay 健康; git 0/0。
 > 📦 **wake2715（2026-12-23 18:55 · 心跳 · 已归档）**：ck22 95.9%/蒸馏 53.4%/570k 8.3%; 5 链全在; relay 健康; git 0/0。
 > 📦 **wake2714（2026-12-23 18:52 · 心跳 · 已归档）**：ck22 95.7%/蒸馏 52.1%/570k 8.1%; 5 链全在; relay 健康; git 0/0。
 > 📦 **wake2713（2026-12-23 18:50 · hlr4 6/6 闭=28.5% · 已归档）**：hlr4 L2 6/6 闭=28.5%(lr7e-5 平台); ck22 95.6%; 蒸馏 52.2%; 5 链全在; git 0/0。
