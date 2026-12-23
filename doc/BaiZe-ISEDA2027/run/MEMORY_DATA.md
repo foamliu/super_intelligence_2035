@@ -2,6 +2,8 @@
 
 WAITING: 0
 
+> ✅ **第2227轮 · 12-24 06:55 · 例行巡检（无新令）**：A/B/C 报告闭环 · data **0 后台 I/O**（无 pre_blend/gen_blend/ckpt_exp/hf_transfer/tokenize 进程；ps 命中仅 pretrain_launcher 双机 torchrun，均非 data）· relay v2 **693857** ppid=1 健康（etime 7-12:08 单实例 ops_relay_v2.sh）/ data loop **3569874** ppid=1 健康（etime 2-21:37）· inbox RUN_ID **366** 未变（Dec12 08:55 posttrain 令非 data，.last_run_id.12/17=366）· 1-bit UD-IQ1_S **5 shard 完好**（00001-00005 全在 · `/nas_inference/app.e0031982/unsloth_DeepSeek-V4.1-Flash-1214-GGUF/UD-IQ1_S` 0 .incomplete）· pretrain 活（mamba2 baize2b 700k 双机 torchrun rank0=.12 · iter 587630 · ckpt **586000** ✅ next 588000）· disk train 90%/user 81%/inference 40% · git HEAD==origin/main（aff44b1318，0/0）· 他线脏文件不碰。设 WAITING:0。
+
 > ✅ **第2226轮 · 12-24 06:5x · 例行巡检（无新令）**：A/B/C 报告闭环 · data **0 后台 I/O**（无 pre_blend/gen_blend/ckpt_exp/hf_transfer/tokenize 进程；ps 命中仅 pretrain 双机 torchrun 活，均非 data）· relay v2 **693857** ppid=1 健康（etime 7-12:03 单实例）/ data loop **3569874** ppid=1 健康（etime 2-21:32）· inbox RUN_ID **366** 未变（mtime Dec12 08:55，posttrain 令非 data，.last_run_id.12/17=366）· 1-bit UD-IQ1_S **5 shard 完好**（00001-00005 全在 · 217G · 0 .incomplete）· pretrain 活（mamba2 baize2b 700k 双机 torchrun rank0=.12 2003902 · ckpt **586000** ✅ next 588000）· disk train 90%/user 81%/inference 40% · git HEAD==origin/main（b49302c8aff 0/0）· 他线脏文件不碰。设 WAITING:0。
 
 > 📦 第2214~2225轮例行巡检已并入归档（12 轮状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857 ppid=1/loop 3569874 ppid=1 健康 · inbox RUN_ID 366 非 data · 1-bit UD-IQ1_S 5 shard 217G · ckpt 586000 ✅ next 588000 · disk 90/81/40）。
