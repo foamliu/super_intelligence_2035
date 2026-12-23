@@ -1,0 +1,14 @@
+刘老师您好，
+
+我是刘杨，做 LLM agent 方向的研究，主页 https://foamliu.github.io/。
+
+我们在 2B 规模预训练里一直用 AdamW 配 2000 步 warmup，看到 RAdam 把 warmup 解释成早期自适应学习率方差的缩减，很受启发。有三个问题想请教：
+
+1. 你们实验里 warmup 长度与 RAdam 收益是什么关系？在 2B 这种规模下，RAdam 能否明显缩短甚至取消 warmup，还是收益主要体现在小模型或小 batch？
+2. 我们后训练是 self-play RL，reward 方差大、batch 偏小；RAdam 的 rectification 在这种场景还成立吗，有没有 batch 或学习率的下限？
+3. 实现上 ρ_t 与 ρ_∞ 用默认 β2=0.999 时，高学习率下是否需要调 β2 或加 eps 保护？
+
+答复会直接影响我们预训练的优化器选型和 warmup 预算，非常感谢。
+
+祝好，
+Yang Liu

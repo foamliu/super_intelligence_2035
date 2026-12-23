@@ -1,0 +1,127 @@
+{
+  "model": "Qwen3.5-2B+p13_balanced_adapter",
+  "server": "http://127.0.0.1:30015",
+  "bench": "/nas_data/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/vision/waveform_vqa_bench/bench_v2.jsonl",
+  "n_runs": 3,
+  "n_questions": 313,
+  "run_accuracies": [
+    0.7284,
+    0.7284,
+    0.7284
+  ],
+  "mean_accuracy": 0.7284,
+  "std_accuracy": 0.0,
+  "cheat_rate": 0.0,
+  "by_level": {
+    "L3": {
+      "correct": 85,
+      "total": 115,
+      "acc": 0.7391
+    },
+    "L2": {
+      "correct": 68,
+      "total": 103,
+      "acc": 0.6602
+    },
+    "L1": {
+      "correct": 75,
+      "total": 95,
+      "acc": 0.7895
+    }
+  },
+  "by_skill": {
+    "protocol_ack": {
+      "correct": 9,
+      "total": 20,
+      "acc": 0.45
+    },
+    "freq_ratio": {
+      "correct": 7,
+      "total": 9,
+      "acc": 0.7778
+    },
+    "period_compare": {
+      "correct": 5,
+      "total": 5,
+      "acc": 1.0
+    },
+    "freq_compare": {
+      "correct": 8,
+      "total": 9,
+      "acc": 0.8889
+    },
+    "cycle_count": {
+      "correct": 28,
+      "total": 31,
+      "acc": 0.9032
+    },
+    "rise_edge_count": {
+      "correct": 8,
+      "total": 9,
+      "acc": 0.8889
+    },
+    "fall_edge_count": {
+      "correct": 8,
+      "total": 9,
+      "acc": 0.8889
+    },
+    "duty_cycle": {
+      "correct": 21,
+      "total": 37,
+      "acc": 0.5676
+    },
+    "high_time_fraction": {
+      "correct": 16,
+      "total": 26,
+      "acc": 0.6154
+    },
+    "delay_measure": {
+      "correct": 22,
+      "total": 29,
+      "acc": 0.7586
+    },
+    "setup_violation": {
+      "correct": 22,
+      "total": 25,
+      "acc": 0.88
+    },
+    "counter_final_value": {
+      "correct": 8,
+      "total": 13,
+      "acc": 0.6154
+    },
+    "counter_hex": {
+      "correct": 8,
+      "total": 13,
+      "acc": 0.6154
+    },
+    "glitch_detect": {
+      "correct": 13,
+      "total": 13,
+      "acc": 1.0
+    },
+    "glitch_position": {
+      "correct": 3,
+      "total": 6,
+      "acc": 0.5
+    },
+    "amplitude_read": {
+      "correct": 19,
+      "total": 23,
+      "acc": 0.8261
+    },
+    "amplitude_pp": {
+      "correct": 12,
+      "total": 23,
+      "acc": 0.5217
+    },
+    "period_read": {
+      "correct": 11,
+      "total": 13,
+      "acc": 0.8462
+    }
+  },
+  "adapter_dir": "/nas_data/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/vision/waveform_vqa_bench/sft_p13_balanced_adapter",
+  "base_adapter": "/nas_data/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/vision/waveform_vqa_bench/sft_p7_targeted_adapter",
+  "ts": "2026-12-13T17:30:58"
+}

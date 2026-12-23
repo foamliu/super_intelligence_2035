@@ -1,0 +1,12 @@
+Dear Professor Parikh,
+
+I am Yang Liu, a researcher working on LLM agents for chip design (https://foamliu.github.io/). I am trying to audit why a vision-language agent makes a particular pass/fail call on a waveform image, and Grad-CAM is the first tool I reach for. Two questions on using it for a generative model.
+
+First, Grad-CAM assumes a scalar class score y^c and averages the gradient into the last convolutional feature maps, alpha_k^c = (1/Z) sum_{i,j} d y^c / d A^k_{ij}, followed by ReLU(sum_k alpha_k^c A^k). An autoregressive VLM has no class score; the decision is a generated token. If I take y^c as the logit of the first answer token, does the gradient through cross-attention still localize, or does it accumulate attention weights unrelated to the image?
+
+Second, the weights rely on global average pooling over spatial positions. With patch-token features instead of a conv map, does that pooling wash out a small but decisive region, such as one edge of a waveform? Finally, since Grad-CAM can highlight plausible regions even for wrong predictions, would you trust the plain map, or only the Guided Grad-CAM product with Guided Backprop?
+
+Thank you for your time.
+
+Best regards,
+Yang Liu

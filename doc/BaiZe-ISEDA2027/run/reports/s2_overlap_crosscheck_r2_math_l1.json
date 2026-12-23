@@ -1,0 +1,43 @@
+{
+  "source": "math_l1",
+  "domain": "math",
+  "method": "set-intersection (read actual shuffle_index values, build doc-ID sets, check intersection)",
+  "s1_consumed": 4480000,
+  "s2_need": 4032000,
+  "status": "DONE",
+  "num_shards": 112,
+  "total_docs": 70255108,
+  "remaining_after_s1": 65775108,
+  "wrap": false,
+  "s1_ids_count": 4480000,
+  "s2_ids_count": 4032000,
+  "s1_unique_composite_keys": 4480000,
+  "s2_unique_composite_keys": 4032000,
+  "s1_permutation_valid": true,
+  "s2_permutation_valid": true,
+  "intersection_count": 0,
+  "overlap_rate_vs_s2_pct": 0.0,
+  "overlap_rate_vs_s1_pct": 0.0,
+  "boundary_shards": [
+    {
+      "shard_idx": 6,
+      "s1_local_range": [
+        0,
+        437860
+      ],
+      "s2_local_range": [
+        437860,
+        673690
+      ],
+      "s1_count": 437860,
+      "s2_count": 235830
+    }
+  ],
+  "random_sample_1pct": {
+    "sample_size": 40320,
+    "overlap_in_sample": 0,
+    "sample_rate_pct": 1.0
+  },
+  "pass": true,
+  "elapsed_sec": 2.86
+}

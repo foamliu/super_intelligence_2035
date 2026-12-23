@@ -1,0 +1,13 @@
+{
+  "audit_type": "document_identity_crosscheck_29",
+  "machine": "whag0pgpuap29",
+  "timestamp": "2026-12-06 20:51:36",
+  "cursor_json": "/nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/data/blendswitch/cursor_offsets_350k_120shard.json",
+  "shards_checked": 100,
+  "s1_docs_sampled": 18592000,
+  "s2_docs_sampled": 18112406,
+  "total_overlap": 0,
+  "all_pass": true,
+  "elapsed_sec": 10.63,
+  "seed": 42
+}

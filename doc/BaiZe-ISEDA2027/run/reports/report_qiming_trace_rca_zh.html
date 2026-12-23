@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>qiming 臂(arm5) 低分根因分析 (RCA)</title>
+<style>
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;max-width:1000px;margin:24px auto;padding:0 16px;color:#1a1a1a;line-height:1.6}
+h1{font-size:22px;border-bottom:2px solid #333;padding-bottom:8px}
+h2{font-size:17px;margin-top:26px;border-left:4px solid #c00;padding-left:8px}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:13px}
+th,td{border:1px solid #ccc;padding:6px 8px;text-align:center}
+th{background:#f2f2f2}
+.meta{color:#666;font-size:12px}
+.ok{color:#0a0;font-weight:bold}.bad{color:#c00;font-weight:bold}.warn{color:#b80}
+.note{background:#fff7e6;border:1px solid #ffd591;padding:10px 12px;border-radius:4px;font-size:13px}
+.tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:11px;margin:0 2px;color:#fff}
+.t-infra{background:#e6a23c}.t-cap{background:#909399}.t-harness{background:#409eff}
+code{background:#f5f5f5;padding:1px 5px;border-radius:3px;font-size:12px}
+</style>
+</head>
+<body>
+<h1>qiming 臂(arm5) 低分根因分析（RCA）</h1>
+<p class="meta">生成时间 2026-12-20 09:30 · 数据源见 <code>harness/reports/qiming_trace_rca_zh.json</code> · 逐题证据落盘在 <code>swebench_verified_full/</code></p>
+
+<h2>一、问题背景</h2>
+<p>qiming 臂（arm5）在已收口的多组 SWE-bench Verified 6×500 评测中，Pass@1 连续显著低于 arm0-4（zhulong×2 / zhulong-policy×2 / cline-patched）：</p>
+<table>
+<tr><th>组</th><th>arm5 qiming Pass@1</th><th>arm0-4 区间</th><th>差距</th></tr>
+<tr><td>glm 1214</td><td class="bad">45.6% (228/500)</td><td>64.0–73.0%</td><td class="bad">−18~27pp</td></tr>
+<tr><td>kimi 1214</td><td class="bad">51.8% (259/500)</td><td>63.4–74.2%</td><td class="bad">−12~22pp</td></tr>
+<tr><td>flash 1214</td><td class="bad">41.0% (205/500)</td><td>61.4–67.4%</td><td class="bad">−20~26pp</td></tr>
+<tr><td>deepseek 1213</td><td class="bad">25.8%（污染）</td><td>61.4–63.6%</td><td class="bad">−36pp（已修）</td></tr>
+</table>
+
+<h2>二、低分原因分类（逐题拿证据）</h2>
+<h3>2.1 deepseek 1213 arm5（25.8%）→ 根因 = infra（已修复）</h3>
+<div class="note">319/500（63.8%）case 是 <b>0-token 静默失败</b>：<code>input_tokens=0 / n_api_calls=0</code>（模型 API 完全没被调用），但 <code>model_patch</code> 为 <code>Subproject commit &lt;sha&gt;</code> 的 git submodule 占位假 patch。时间聚类 284/319 集中在 <b>12-14</b>（deepseek key 错误、空 body 403 期）。有 token 的 181 case → resolved 126/181=<b>69.6%</b>（与 arm0-4 同档）；0-token 的 319 case 仅 3/319=0.9%。已删 323 infra 假 patch 并 resume 补跑，重出 Pass@1 后更新。</div>
+
+<h3>2.2 flash 1214 arm5（41.0%，infra=0，最干净的对照组）→ 逐项分解</h3>
+<table>
+<tr><th>分类</th><th>arm0 zhulong</th><th>arm5 qiming</th><th>qiming 多出</th><th>判定</th></tr>
+<tr><td>resolved（Pass）</td><td>323 (64.6%)</td><td>205 (41.0%)</td><td class="bad">−118</td><td>—</td></tr>
+<tr><td>unresolved（测试未过）</td><td>160</td><td>123</td><td>−37</td><td class="tag t-cap">能力</td></tr>
+<tr><td>empty patch（无 patch）</td><td>16</td><td>72</td><td class="bad">+56</td><td class="tag t-cap">能力</td></tr>
+<tr><td>eval error（评测无判定）</td><td>1</td><td>100</td><td class="bad">+99</td><td class="tag t-harness">混合</td></tr>
+<tr><td>infra failure</td><td>0</td><td>3</td><td>+3</td><td class="tag t-infra">infra</td></tr>
+</table>
+
+<h4>（a）72 个空 patch → 能力失败（非 infra）</h4>
+<ul>
+<li>全部 72 例 <b>0-token = 0</b>（模型有真实调用），<code>output_tokens &gt; 0</code> = 72/72。</li>
+<li>其中 <b>61/72 例 input_tokens &gt; 1M</b>：模型在 bash-only 极简 harness 下反复调用工具、超长循环，最终 1800s 超时或耗尽轮次却<b>未产出有效 patch</b>。</li>
+</ul>
+
+<h4>（b）100 个 eval error → 以能力为主，少量 infra</h4>
+<ul>
+<li>100 例<b>全部有 model_patch + 真实 token</b>（样例 astropy-13033：input_tokens=17.85M、n_api_calls=552），但评测未能给出 resolved/unresolved 判定。</li>
+<li>17/100 有明确 <code>failure_reasons</code>：<code>container_unavailable</code>=3（<span class="tag t-infra">infra</span>）、<code>missing_module</code>=6 + <code>no_tests_collected</code>=8（<span class="tag t-cap">能力</span>：patch 破坏测试 import / 使 pytest 收集不到用例）。</li>
+<li>83/100 无记录 reason，需逐题深挖 eval 日志（本轮未完成，留 TODO）。</li>
+</ul>
+
+<h2>三、根因定位：结构性 harness 劣势，非 infra</h2>
+<div class="note">
+<p><b>qiming</b> 是极简 agent harness：系统提示词约 400 token、<b>唯一工具 = bash</b>、无 plan/todo/审批、上下文由模型自己编辑 <code>transcript.json</code>、无结构化 patch 抽取。对比 arm0-4 的 zhulong / cline-patched（有文件编辑工具 + 结构化 patch 输出）。</p>
+<p>这导致三个结构性问题，正好对应上表三类多出的失败：</p>
+<ol>
+<li><b>空 patch 更多</b>（72 vs 16）：缺乏结构化"产出 patch"的通道，模型在纯 bash 下容易放弃/跑偏。</li>
+<li><b>坏 patch 更多</b>（100 vs 1 个 eval error）：bash-only 编辑易破坏模块结构（<code>missing_module</code> / <code>no_tests_collected</code>）。</li>
+<li><b>token 循环失控</b>（61/72 空 patch 输入&gt;1M token、单题 552 次 API 调用）：撞 1800s 超时。</li>
+</ol>
+<p><b>结论</b>：qiming 臂低分主要是 <b>harness 结构劣势 + 能力</b>，<b>不是 infra</b>（唯一 infra 事件 = 1213 deepseek 0-token key 错误，已修复重跑）。</p>
+</div>
+
+<h2>四、结论与建议</h2>
+<ol>
+<li><b>若想提升 qiming 臂分数</b>：给 qiming 补一个「结构化 patch 抽取 + 轻量文件编辑」能力（或复用 zhulong 的 patch 收口逻辑），可预期显著减少空 patch 与坏 patch。</li>
+<li><b>报告口径</b>：qiming 臂与 arm0-4 <b>非同质</b>（工具集 / 上下文机制不同），跨臂比较须在报告标注「qiming 为极简 harness，与 zhulong/cline-patched 非同质，比较需谨慎」。</li>
+<li><b>待补</b>：83 个无 reason 的 eval error 需逐题读 eval 日志再细分（本轮留 TODO）。</li>
+</ol>
+
+<p class="meta">数据落盘：<code>harness/reports/qiming_trace_rca_zh.json</code> · 原始 results.json：<code>swebench_verified_full/logs/evaluation/verified_full_ablate_arm5_1214_deepseekv4flash6x500/results.json</code></p>
+</body>
+</html>

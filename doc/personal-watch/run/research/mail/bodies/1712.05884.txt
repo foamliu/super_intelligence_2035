@@ -1,0 +1,12 @@
+沈老师您好：
+
+我是刘杨，做 LLM agent 方向研究，主页 https://foamliu.github.io/。我们在为科普视频搭旁白合成链路，重读了您的 Tacotron 2（1712.05884），有三个具体问题想请教。
+
+1）用 mel 频谱替代语言学特征（duration/F0）作 WaveNet 条件，消融里 MOS 只差一点。mel 这一层的主要收益是「更紧凑的声学中间表示」，还是省去前端对齐？若 G2P/时长已很准，还值得换成 mel 吗？
+2）reduction factor 与自回归解码：我们遇到 stop token 偶尔提前触发致截断，你们当时如何缓解（teacher forcing 比例、stop 判定）？
+3）字符级输入对中文多音字不友好；迁到中文时，建议在 embedding 前做分词/注音，还是直接扩多音字词表？
+
+期待您的一点经验，非常感谢！
+
+祝好，
+Yang Liu

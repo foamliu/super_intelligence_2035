@@ -1,0 +1,13 @@
+I am Yang Liu, a researcher working on LLM agents and evaluation systems; my homepage is https://foamliu.github.io/.
+
+I have been re-reading your 1992 log-structured file system paper while designing an append-heavy log path for agent evaluation traces. The result that Sprite LFS can use 70% of disk bandwidth for writing versus 5-10% for Unix file systems, even with cleaning overhead included, is the part I keep returning to: I want to confirm whether that gap comes mainly from the sequential log write or from the surrounding in-memory cache and delayed-write policy.
+
+Three questions:
+1. When sizing segments and choosing the threshold for the cost-benefit cleaner, what utilization level do you consider a sensible default for mixed small appends and occasional large writes? For a modern storage layer, would you judge cleaning by disk bandwidth or by write amplification and tail latency?
+2. How much of Sprite LFS's 70% write bandwidth came from the log's sequential layout versus its in-memory file cache and delayed writes? If one rebuilds only the logging layer, which of those matters first?
+3. For crash recovery, how do you bound recovery time as the log keeps growing: is periodic checkpointing plus roll-forward from the trailing log enough, or do large datasets need occasional snapshots?
+
+Thank you for reading this note from a reader many years later.
+
+Best regards,
+Yang Liu

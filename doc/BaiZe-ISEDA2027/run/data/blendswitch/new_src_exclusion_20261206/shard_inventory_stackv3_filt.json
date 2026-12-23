@@ -1,0 +1,78 @@
+{
+  "source": "stackv3_filt",
+  "dir": "/nas_user/app.e0031982/datasets/pre-blend-120/stackv3_filt",
+  "n_shards": 10,
+  "total_seqs": 328547845,
+  "shards": [
+    {
+      "shard_name": "stackv3_filt_s000",
+      "seq_count": 40890151,
+      "doc_count": 40890152,
+      "bin_size_mb": 232701.25,
+      "idx_md5": "c814e38d1a81bbcc1b646764a892c588"
+    },
+    {
+      "shard_name": "stackv3_filt_s001",
+      "seq_count": 41500933,
+      "doc_count": 41500934,
+      "bin_size_mb": 233046.68,
+      "idx_md5": "b512a3ed359c40e57e151b60656d76b3"
+    },
+    {
+      "shard_name": "stackv3_filt_s002",
+      "seq_count": 40743337,
+      "doc_count": 40743338,
+      "bin_size_mb": 235596.6,
+      "idx_md5": "beea2b9542803c3246ed67d46ebee741"
+    },
+    {
+      "shard_name": "stackv3_filt_s003",
+      "seq_count": 41213616,
+      "doc_count": 41213617,
+      "bin_size_mb": 240132.42,
+      "idx_md5": "52ebe54b738fe8443b1a2937acf46877"
+    },
+    {
+      "shard_name": "stackv3_filt_s004",
+      "seq_count": 40883851,
+      "doc_count": 40883852,
+      "bin_size_mb": 240398.19,
+      "idx_md5": "76bf28857f04c3df35de5f386b9a57ef"
+    },
+    {
+      "shard_name": "stackv3_filt_s005",
+      "seq_count": 41310681,
+      "doc_count": 41310682,
+      "bin_size_mb": 251022.99,
+      "idx_md5": "f80779c436196b9343c6827280943626"
+    },
+    {
+      "shard_name": "stackv3_filt_s006",
+      "seq_count": 20174957,
+      "doc_count": 20174958,
+      "bin_size_mb": 116987.17,
+      "idx_md5": "2c560cfe9163a9f213becb3800c203cb"
+    },
+    {
+      "shard_name": "stackv3_filt_s007",
+      "seq_count": 21510071,
+      "doc_count": 21510072,
+      "bin_size_mb": 118383.18,
+      "idx_md5": "f653d114c14686c63da9166d034c5e00"
+    },
+    {
+      "shard_name": "stackv3_filt_s008",
+      "seq_count": 20126157,
+      "doc_count": 20126158,
+      "bin_size_mb": 116459.31,
+      "idx_md5": "19face7327212790b20fad9ad4f49ea2"
+    },
+    {
+      "shard_name": "stackv3_filt_s009",
+      "seq_count": 20194091,
+      "doc_count": 20194092,
+      "bin_size_mb": 118425.32,
+      "idx_md5": "832148ca8a6ccb448c74f3a54037fa66"
+    }
+  ]
+}
