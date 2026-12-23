@@ -6,7 +6,7 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（17:0x·12-23·例行巡检·无新令）**：训练健康·**0 nan/0 skip**（master log `/tmp/baize_s1_baize2b_master.log` Step Time 7.85-8.14s·GPU 890-924 TFLOP/s/GPU·mtime 17:00:38 持续写）·ckpt **580000 ✅**（14:04）·hf_iter_580000 ✅·GGUF ✅·下个 ckpt 582000·**L1 580k ✅ Avg=61.0%**·L2 570k DONE AVG 21.50%·**L2 580k gsm8k [99/100] acc=5/99=5.1% 收尾中**（CPU·~70s/题·pred 恒退化=560k 同款·非新故障·gsm8k 后将续 math/humaneval/mbpp/bbh/mmlu）·进程全活 ppid=1：relay v2 693857(etime 6d22h)/data loop 3569874 deepseek✅/pretrain loop 2403755/L1 autoq 1288663/L2 autoq 2611414/train.sh 1987411+torchrun rank0 2003902(.12)+.29 worker 1995247·inbox 无新令（mtime 12-12 08:55·RUN 366 已 SKIP）·disk 90%（23T free）·git pull 被 data 线 MEMORY_DATA.md 本地改动挡住（非本线，不碰），本线提交走 worktree 隔离。
+> 📋 **心跳（17:09·12-23·例行巡检·无新令）**：训练健康·**0 nan/0 skip**（master log `/tmp/baize_s1_baize2b_master.log` Step Time 7.86-8.05s·GPU 900-922 TFLOP/s/GPU·mtime 17:09 持续写·iter~580000）·ckpt **580000 ✅**（14:04）·hf_iter_580000 ✅·GGUF ✅·下个 ckpt 582000·**L1 580k ✅ Avg=61.0%**·L2 570k DONE AVG 21.50%·**L2 580k gsm8k ✅ DONE 5/100=5.0%**（17:01:23）·**math 进行中 [12/100] acc=1/12=8.3%**（CPU ~40s/题·pred 恒退化=560k 同款·非新故障·后续 humaneval/mbpp/bbh/mmlu）·进程全活 ppid=1：relay v2 693857(ops_relay_v2.sh)/data loop deepseek✅/pretrain loop/L1 autoq/L2 autoq/train.sh+torchrun(.12 rank0)+.29 worker·inbox 无新令（mtime 12-12 08:55·RUN 366 已 SKIP）·disk 90%（23T free）·git 本线走 worktree 隔离提交。
 
 > 📦 12-23 16:53 例行巡检心跳已归档 → daily-memories/2026-12-23.md
 
