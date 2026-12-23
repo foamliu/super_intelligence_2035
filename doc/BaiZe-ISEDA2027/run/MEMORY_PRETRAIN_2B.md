@@ -6,7 +6,7 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（10:51·12-23·例行巡检·无新令）**：训练健康·**0 nan/0 skip**(worker log 10:27:09 iter **578390**/700000·lm loss 1.483·grad norm 0.089·skipped=0·nan=0·lr 1e-3·consumed 148067840·master log Step Time 活跃到 10:51·7.93-8.11s·GPU 894-915 TFLOP/s/GPU)·batch 256·当前 iter≈**5786xx**(578390@10:27 后持续 ~8s/step 推算 ~57865x)·**ckpt 578000 ✅ 已落盘**(latest_checkpointed_iteration.txt=578000·iter_0578000 在盘 09:34)·next 580000·L1 570k ✅ COMPLETE Avg=58.75%(autoq sleeping 300s 等 580k)·L2 570k **gsm8k ✅ DONE 100/100 acc 2.0%**·**math [17/100] 进行中**(CPU ~57-76s/题·pred 恒退化=560k 同款·非新故障)·进程全活 ppid=1：relay v2 693857(健康·state=366)/data loop 3569874 deepseek✅(config 行30)/pretrain loop 2403755/L1 autoq 1288663/L2 autoq 2611414/train.sh 1987411+torchrun rank0 2003902(.12 master 10.239.2.12)+.29 ssh worker 1995247·inbox 无新令(mtime 12-12 08:55 未变·RUN 366 已 SKIP)·git HEAD==origin/main 0/0·别线在途文件不碰(MEMORY_DATA/POSTTRAIN/VISION/HARNESS 均他线 M/D)。
+> 📋 **心跳（11:0x·12-23·例行巡检·无新令）**：训练健康·**0 nan/0 skip**(worker log 10:27:09 iter **578390**/700000·lm loss 1.483·grad norm 0.089·skipped=0·nan=0·lr 1e-3·consumed 148067840·master log Step Time 活跃到 11:07·7.84-8.34s·GPU 869-925 TFLOP/s/GPU)·当前 iter≈**5787xx**(578390@10:27 后持续 ~8s/step·master/worker log mtime 11:07:43 活跃)·**ckpt 578000 ✅ 已落盘**(latest=578000·iter_0578000 在盘 09:34)·next 580000·L1 570k ✅ COMPLETE Avg=58.75%(autoq sleeping 300s 等 580k)·L2 570k **gsm8k ✅ DONE 100/100 acc 2.0%**·**math [32/100] 进行中**(CPU ~62-74s/题·acc 0/32·pred 恒退化=560k 同款·非新故障)·进程全活 ppid=1：relay v2 693857(健康·state=366)/data loop 3569874 deepseek✅/pretrain loop 2403755/L1 autoq 1288663/L2 autoq 2611414/train.sh 1987411+torchrun rank0 2003902(.12 master 10.239.2.12)+.29 ssh worker 1995247·inbox 无新令(mtime 12-12 08:55 未变·RUN 366 已 SKIP)·git HEAD==origin/main 0/0·别线在途文件不碰(MEMORY_DATA/POSTTRAIN/VISION/HARNESS 均他线 M/D)。
 
 > 📦 12-23 10:25~08:46 例行巡检心跳已归档 → daily-memories/2026-12-23.md（均无新令·训练健康 577080→578390·0 nan/0 skip·ckpt 578000 ✅·L1 570k 58.75%·L2 570k gsm8k 91→99/100→DONE 2.0%·全进程 ppid=1 健康）
 
@@ -66,8 +66,8 @@
 
 > 📋 **#5300 心跳（13:24·12-07）· ✅ S1/S2 重叠.npy文档级实测任务闭合** · 实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · 逐类web 1.14%/code 0.07%/math 18.51% · vs #4221旧52.16%→降幅48.0pp · **交付**：reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html + pretrain/measure_s1s2_overlap_npy.py
 
-## 进度快照（#578000 已落盘 · 2026-12-23 10:51）· WAITING=0
-**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter≈**5786xx**(worker log 10:27:09 iter 578390·master log Step Time 活跃到 10:51·step 7.93-8.11s) · 0 skip/0 nan · lm loss 1.483 · grad norm 0.089 · **ckpt 578000 ✅ 已落盘(latest_checkpointed_iteration.txt=578000·iter_0578000 在盘 09:34)** · **L1 570k eval ✅ COMPLETE Avg=58.75%** · **L2 570k autoq：gsm8k ✅ DONE 100/100 acc 2.0% → math [17/100] 进行中(pred恒退化=560k同款·非新故障)** · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash·WSD lr=1e-3 · next=580000 · **@560k L1 ✅60.75% / L2 ✅COMPLETE Avg=22.5%**（gsm8k 1.0%·math 7.0%·humaneval 28.0%·mbpp 5.0%·bbh 69.0%·mmlu 25.0%）
+## 进度快照（#578000 已落盘 · 2026-12-23 11:02）· WAITING=0
+**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter≈**5786xx**(worker log 10:27:09 iter 578390·master log Step Time 活跃到 11:02·step 7.81-8.12s) · 0 skip/0 nan · lm loss 1.483 · grad norm 0.089 · **ckpt 578000 ✅ 已落盘(latest_checkpointed_iteration.txt=578000·iter_0578000 在盘 09:34)** · **L1 570k eval ✅ COMPLETE Avg=58.75%** · **L2 570k autoq：gsm8k ✅ DONE 100/100 acc 2.0% → math [32/100] 进行中(pred恒退化=560k同款·非新故障)** · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash·WSD lr=1e-3 · next=580000 · **@560k L1 ✅60.75% / L2 ✅COMPLETE Avg=22.5%**（gsm8k 1.0%·math 7.0%·humaneval 28.0%·mbpp 5.0%·bbh 69.0%·mmlu 25.0%）
 **S1/S2 重叠 .npy 实测**：**✅ 已闭合(#5300·12-07令)** · .npy文档级实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · vs #4221旧52.2%降幅48.0pp/92.0%相对 · 交付: reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html
 **ETA（口径定稿 2026-12-07 用户令）**：≈ **2027-01-03** · 剩余 ~148,000 step × 7.9 s ≈ 13.5 天 · 旧口径 `2026-12-25` 作废
 
@@ -95,4 +95,4 @@
 
 **当前数据口径**: TSV=`configs/blend_s2_preblend.tsv`(9src) · cursor=`cursor_offsets_350k_120shard.json` · 9src/120shard/web40/code40/math20
 
-**下一步**: 监控训练健康·ckpt 578000 ✅已落盘·L1 570k ✅COMPLETE Avg=58.75%·L2 570k autoq 进行中(math [17/100]·pred恒退化=560k同款·非新故障)·下个 ckpt 580000·L1 580k 待 autoq 触发(等 580k 落盘)·无新令·例行巡检即可·git 本线走 worktree 隔离提交
+**下一步**: 监控训练健康·ckpt 578000 ✅已落盘·L1 570k ✅COMPLETE Avg=58.75%·L2 570k autoq 进行中(math [32/100]·pred恒退化=560k同款·非新故障)·下个 ckpt 580000·L1 580k 待 autoq 触发(等 580k 落盘)·无新令·例行巡检即可·git 本线走 worktree 隔离提交
