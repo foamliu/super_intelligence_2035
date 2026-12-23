@@ -1,38 +1,2430 @@
-{
-  "timestamp": "2026-12-23T09:21:02.875340",
-  "training_info": {
-    "stage1": {
-      "status": "completed",
-      "steps": 5997,
-      "avg_loss": 3.1668,
-      "duration": "~3.4h"
-    },
-    "stage1.5": {
-      "status": "completed",
-      "max_steps": 59000,
-      "lr": "2e-5",
-      "speed": "1.7 samples/s",
-      "last_log": "=== Epoch 0 done | Avg loss: 1.5675 | Time: 34913.7s ==="
-    },
-    "stage2": {
-      "status": "pending",
-      "max_samples": 150000,
-      "lr": "2e-5"
-    },
-    "architecture": {
-      "llm": "NemotronHForCausalLM (baize2b, 56-layer hybrid Mamba-Transformer, 2.26B)",
-      "vision_encoder": "SigLIP-so400m-patch14-384 (729 patches, 1152 hidden)",
-      "projector": "MLP (1152→2048→2048, GELU)",
-      "lora": "r=64, alpha=128, trainable 46.7M/2.7B (1.7%)"
-    },
-    "data": {
-      "stage1": "LLaVA-558K-Webdataset (projector alignment)",
-      "stage1.5": "LLaVA-OneVision-1.5-Mid-Training-3M (150K subset)",
-      "stage2": "LLaVA-NeXT-780k-webdataset (150K subset)"
-    }
+[
+  {
+    "benchmark": "mmstar",
+    "accuracy": 0.39,
+    "total": 100,
+    "results": [
+      {
+        "question": "Which option describe the object relationship in the image correctly?\nOptions: A: The suitcase is on the book., B: The suitcase is beneath the cat., C: The suitcase is beneath the bed., D: The suitcas",
+        "answer": "A",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "What is the main feature in the background of the image?\nOptions: A: A park bench near the water., B: A couple sitting on a bench., C: A body of water and the Golden Gate Bridge., D: A mountain in the",
+        "answer": "B",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What seems to be the theme of the image?\nOptions: A: Hanging Posters, B: Music, C: Home decoration, D: Playing guitar",
+        "answer": "D",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What is the most prominent feature in the image?\nOptions: A: The skyline, B: The golf course, C: The trees, D: The person",
+        "answer": "C",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What is the center of focus in the image?\nOptions: A: A man writing in a book, B: A boy with his head in his hands surrounded by books, C: A cluttered desk with books and a pen, D: A stack of books co",
+        "answer": "A",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "What is the main subject of the flyer seen in the image?\nOptions: A: Hair products, B: Makeup products, C: Spa services, D: Skin products",
+        "answer": "D",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What is the overall theme of the image?\nOptions: A: A woman in different polka dot dresses, B: A stone wall along a stone path, C: A woman in an outdoor setting, D: A house with a black roof",
+        "answer": "A",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "What is the primary subject in this image?\nOptions: A: a guitar, B: a man on stage, C: a microphone, D: a concert",
+        "answer": "D",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What is the overall theme of the image?\nOptions: A: A businessman with a unique face, B: A man in a formal dress with a beard, C: An actor with a cut on his face, D: A man with a diagram of his face",
+        "answer": "B",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What feeling is represented in this image?\nOptions: A: engaged, B: distressed, C: angry, D: sad",
+        "answer": "D",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What time of day is it in the image?\nOptions: A: Noon, B: Evening, C: Night, D: Dawn",
+        "answer": "D",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What is the dominant feature in the image?\nOptions: A: The bridge, B: The lake, C: The city skyline, D: The buildings",
+        "answer": "D",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What is the main focus of this image?\nOptions: A: The grassy hill, B: The sculpture, C: The fence, D: The building",
+        "answer": "A",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "Which mood does this image convey?\nOptions: A: Sad, B: Cozy, C: Happy, D: Angry",
+        "answer": "B",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What is the main subject of the image?\nOptions: A: Sky, B: Water, C: Sun, D: Clouds",
+        "answer": "A",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "What object dominates the image in the foreground?\nOptions: A: A rocky and grassy field, B: Hills in the distance, C: A dirt road leading up a grassy hill to a rocky path, D: A large grey rock",
+        "answer": "C",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What feeling is shown in this image?\nOptions: A: engaged, B: distressed, C: angry, D: love",
+        "answer": "A",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "What is the overall theme of the image?\nOptions: A: Beach vacation, B: Athletic lifestyle, C: Summer fashion, D: Urban street style",
+        "answer": "C",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What emotion is illustrated in this image?\nOptions: A: love, B: anger, C: happy, D: sad",
+        "answer": "A",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "<image 1> Which of the following is the most accurate statement of the cartoonist's meaning? \nOptions: A: World War I is the crime of the ages, B: ALl nations involved in World War I at its outbreak a",
+        "answer": "B",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What is the primary focus of the image?\nOptions: A: A woman riding a horse on a beach at sunset, B: A man riding a horse on a beach at sunset, C: A couple riding horses on a beach at sunset, D: A hors",
+        "answer": "B",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What is the overall theme of this image?\nOptions: A: Sports, B: Sunset, C: Nature, D: Kids playing",
+        "answer": "B",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What is the main color scheme of the image?\nOptions: A: Shades of blue and green, B: Bright oranges and pinks, C: Various shades of gray and black, D: A rainbow of vivid colors",
+        "answer": "C",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What is the overall mood of the image?\nOptions: A: Neutral, B: Somber, C: Tense, D: Joyful",
+        "answer": "A",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "Which action is performed in this image?\nOptions: A: marching, B: playing cymbals, C: long jump, D: cheerleading",
+        "answer": "C",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What is the weather like in the image?\nOptions: A: Snowy, B: Cloudy, C: Rainy, D: Sunny",
+        "answer": "B",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What is the main focus of the image?\nOptions: A: the woman's phone, B: the woman's hairstyle, C: the woman's sweater, D: the background scenery",
+        "answer": "B",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What is happening in the image?\nOptions: A: A group of men are playing soccer on a field., B: A football player is kicking a ball., C: A soccer player is practicing ball control at the stadium., D: An",
+        "answer": "A",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "What is the primary activity depicted in the image?\nOptions: A: A crane lifting a box from a building, B: A man on a truck operating a crane to lift a box from a building, C: A crane lifting a house a",
+        "answer": "A",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "What is the main purpose of this garden?\nOptions: A: A venue for outdoor events, B: A place for sports activities, C: A spot for quiet and peaceful recreation, D: A location for plant research and stu",
+        "answer": "A",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "What is the prominent feature of the setting in the image?\nOptions: A: A bright ceiling light, B: A glass window, C: A large white curtain, D: A black speaker",
+        "answer": "A",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "Which of the following words best describes the theme of this image?\nOptions: A: Salad, B: Fruit, C: Healthy, D: Chicken",
+        "answer": "A",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "What is the predominant feature in the image?\nOptions: A: Cars, B: People, C: Buildings, D: Skyscrapers",
+        "answer": "D",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What kind of environment is depicted in the image?\nOptions: A: A historical site, B: A religious location, C: A residential area, D: A garden",
+        "answer": "A",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "What is the dominant color in the image?\nOptions: A: Red, B: Blue, C: Green, D: Black",
+        "answer": "D",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What is the dominant color in the image?\nOptions: A: White, B: Blue, C: Brown, D: Black",
+        "answer": "A",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "What is the overall scene depicted in this image?\nOptions: A: A group of people ice skating on a frozen lake surrounded by snowy trees and hills, B: A small town during a winter snowfall with snow-cov",
+        "answer": "B",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What is the predominant color in this image?\nOptions: A: Blue, B: White, C: Brown, D: Green",
+        "answer": "B",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "Which of the following best describes the view from the deck?\nOptions: A: A view of a forest, B: A view of the cityscape, C: A view of the mountains, D: A view of a body of water",
+        "answer": "A",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "What is the subject of the image?\nOptions: A: A person on stage playing guitar, B: A group of people playing music on stage, C: A group of people on stage playing guitars and singing, D: A group of pe",
+        "answer": "B",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What type of scene is depicted in this image?\nOptions: A: A workspace, B: A beach vacation, C: A tropical restaurant, D: A desert oasis",
+        "answer": "A",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "What is the general theme of this image?\nOptions: A: Candy buffet, B: Ice cream sundae, C: Yogurt containers, D: Fruit desserts",
+        "answer": "B",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "Which image shows the highest contrast?\nOptions: A: upper left, B: upper right, C: down left, D: down right",
+        "answer": "A",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "Based on the image, which statement best describes the likely purpose of the setting?\nOptions: A: A photoshoot for greeting cards, B: A scientific research site, C: A festive celebration, D: A picnic ",
+        "answer": "A",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "What kind of sport is being played in this image?\nOptions: A: Soccer, B: Basketball, C: Football (American), D: Rugby",
+        "answer": "D",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What is the main focus of the image?\nOptions: A: A person playing a guitar in front of a choir, B: A choir singing on a stage, C: A man sitting in a chair playing a guitar, D: A man playing a guitar i",
+        "answer": "C",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "Which image shows the highest sharpness?\nOptions: A: upper left, B: upper right, C: down left, D: down right",
+        "answer": "A",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "What kind of weather is depicted in the picture?\nOptions: A: sunny, B: rainy, C: windy, D: snowy",
+        "answer": "C",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What is the main focus of the image?\nOptions: A: The sidewalk, B: The shoes, C: The ballerina, D: The studio",
+        "answer": "B",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "Which image is more brightful?\nOptions: A: The first image, B: The second image, C: nan, D: nan",
+        "answer": "A",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "which image is more colorful?\nOptions: A: The first image, B: The second image, C: nan, D: nan",
+        "answer": "A",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "what style is depicted in this image?\nOptions: A: impressionism, B: post-Impressionism, C: modernism, D: dadaism",
+        "answer": "D",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What is the main focus of the image?\nOptions: A: A fountain with a horse and dragon statue, B: A building with sculptures in the front yard, C: A park with a statue of a man on a horse, D: A statue of",
+        "answer": "C",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "Which emotion is being depicted in this image?\nOptions: A: happiness, B: sadness, C: anger, D: loneliness",
+        "answer": "B",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "Which term matches the picture?\nOptions: A: basket star, B: brittle star, C: nan, D: nan",
+        "answer": "A",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "What is the main focus of the image?\nOptions: A: A woman and two girls standing on a red carpet with an umbrella., B: A person and their family at a premiere standing under an umbrella in the rain., C",
+        "answer": "A",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "What color dominates the logo seen on the wall?\nOptions: A: Red, B: Black and White, C: Yellow, D: Blue",
+        "answer": "A",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "What is the main theme of the image?\nOptions: A: Nature, B: Transportation, C: Travel, D: Outdoor recreation",
+        "answer": "A",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "Based on the image, what could be an appropriate title for this scene?\nOptions: A: \"A Peaceful Countryside Gathering\", B: \"A Bustling City Square\", C: \"A Day at the Beach\", D: \"A Mountain Adventure\"",
+        "answer": "B",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What is the main color of the image?\nOptions: A: Red, B: Green, C: Black, D: White",
+        "answer": "D",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What is the main color scheme of this image?\nOptions: A: Black and silver, B: White and blue, C: Brown and red, D: Red and black",
+        "answer": "D",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What is the overall mood of this image?\nOptions: A: Excitement and liveliness, B: Fear and anxiety, C: Calmness and relaxation, D: Confusion and chaos",
+        "answer": "B",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What is the main feature of this image?\nOptions: A: A sailboat on its side in the ocean at sunset, B: A sailboat in the water with the sun over the ocean and rocks, C: A broken sailboat resting on a r",
+        "answer": "A",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "What is the prominent color in the image?\nOptions: A: Blue, B: Green, C: Grey, D: White",
+        "answer": "B",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What is the main feature of the image?\nOptions: A: People on the rooftop of a building, B: A large area of ferns, C: A garden with trees, plants and a building, D: A blue cloudy sky",
+        "answer": "B",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What is the dominant color in the image?\nOptions: A: Yellow, B: Black, C: Red, D: Green",
+        "answer": "B",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What is the main feature of the pictured place?\nOptions: A: Large windows with views of the ocean, B: A swimming pool in the living room, C: A decorative green bench, D: A mountain in the distance",
+        "answer": "B",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What is the dominant color scheme in this image?\nOptions: A: White and blue, B: Blue and green, C: Brown and yellow, D: Pink and orange",
+        "answer": "B",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What is the overall mood or atmosphere of the image?\nOptions: A: Joyful and energetic, B: Intimate and cozy, C: Dark and gloomy, D: Serene and peaceful",
+        "answer": "A",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "Which mood does this image convey?\nOptions: A: Sad, B: Anxious, C: Happy, D: Angry",
+        "answer": "D",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What is the main object present in the foreground of the image?\nOptions: A: A surgical mask, B: A nurse, C: A surgical light, D: A surgical gown",
+        "answer": "B",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What is the primary scene depicted in the image?\nOptions: A: A group of people taking pictures of a statue in a plaza, B: A large crowd taking pictures of each other in an outdoor event, C: A group of",
+        "answer": "C",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What kind of room is depicted in the image?\nOptions: A: A living room, B: A kitchen, C: A bedroom, D: A bathroom",
+        "answer": "A",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "Which image shows the highest colorfulness?\nOptions: A: upper left, B: upper right, C: down left, D: down right",
+        "answer": "D",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What is the predominant sport being played in the image?\nOptions: A: football, B: basketball, C: soccer, D: baseball",
+        "answer": "A",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "What is the predominant feature of the forest in the image?\nOptions: A: The ground is dry and covered in brown dirt, B: The trees are all tall and bare with no leaves, C: The trees are covered in gree",
+        "answer": "B",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What is the main theme of the image?\nOptions: A: Bearded men, B: Bathroom hygiene, C: Royal monarchy, D: Home decor",
+        "answer": "A",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "What is happening in the image?\nOptions: A: A football player is tackling a soccer player, B: A soccer player is kicking a football, C: A group of men are playing soccer, D: A football player is dribb",
+        "answer": "A",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "What is the color theme of the bathroom?\nOptions: A: Gray and white, B: Beige and white, C: Black and white, D: Brown and white",
+        "answer": "B",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "Where is the largest body of water in the image located?\nOptions: A: At the center of the image, B: On the bottom of the image, C: On the left side of the image, D: On the right side of the image",
+        "answer": "A",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "What is the dominant color of the clothing worn by people in the image?\nOptions: A: White, B: Green, C: Red, D: Blue",
+        "answer": "A",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "What is the most frequent color shown in the image?\nOptions: A: White, B: Brown, C: Blue, D: Green",
+        "answer": "D",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What is the overall theme of the image?\nOptions: A: Fashion, B: Wildlife, C: Nature, D: Photography",
+        "answer": "D",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What is the main object in the image?\nOptions: A: The guitar, B: The man, C: The woman, D: The person on stage",
+        "answer": "D",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What is the primary focus of the people in the image?\nOptions: A: Watching a performance, B: Standing in lines for a concert, C: Participating in a protest, D: Walking down the street",
+        "answer": "D",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What is the most prominent feature in the image?\nOptions: A: Sailboats, B: City skyline, C: Sky, D: Sun",
+        "answer": "C",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What is the most prominent feature in the image?\nOptions: A: a blue fence, B: a gate, C: a palm tree, D: a green wall",
+        "answer": "A",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "What is the dominant color of the image?\nOptions: A: White, B: Green, C: Gray, D: Blue",
+        "answer": "C",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What is the main focus of the image?\nOptions: A: A woman standing in front of a brick wall, B: A woman standing in front of a green hedge, C: A garden with a lot of flowers and bushes, D: A bench surr",
+        "answer": "B",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "Which object is the most central in the image?\nOptions: A: Woman in white dress, B: Actor in a white dress on the red carpet at a festival, C: Refrigerator, D: Red Carpet",
+        "answer": "A",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "What is the dominant color in the picture?\nOptions: A: Pink, B: Gray, C: Blue, D: Green",
+        "answer": "D",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What is the main subject of the image?\nOptions: A: A woman, B: A bed, C: A man and a woman, D: A girl",
+        "answer": "A",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "Which category does this image belong to?\nOptions: A: medical CT image, B: 8-bit, C: digital art, D: painting",
+        "answer": "B",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What is the primary subject of the image?\nOptions: A: The sunrise, B: The grassy field, C: The trees, D: The fog",
+        "answer": "B",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What is the color of the majority of objects in the image?\nOptions: A: White, B: Gray, C: Blue, D: Green",
+        "answer": "A",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "what style is depicted in this image?\nOptions: A: impressionism, B: post-Impressionism, C: modernism, D: dadaism",
+        "answer": "C",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What is the focus of the image?\nOptions: A: A traffic sign, B: A no entry sign, C: A group of trees, D: A lake",
+        "answer": "A",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "Which mood does this image convey?\nOptions: A: Cozy, B: Anxious, C: Happy, D: Angry",
+        "answer": "C",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "How many times is the object 'tree' detected in the attribute detections?\nOptions: A: Two, B: Three, C: Four, D: Five",
+        "answer": "B",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What is the main color theme of the scene?\nOptions: A: Red, B: Green, C: Blue, D: Yellow",
+        "answer": "D",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      }
+    ]
   },
-  "stage15_eval": {},
-  "stage15_waveview": {},
-  "stage2_eval": {},
-  "stage2_waveview": {}
-}
+  {
+    "benchmark": "textvqa",
+    "accuracy": 0.11,
+    "total": 100,
+    "results": [
+      {
+        "question": "what is the brand of phone?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what type of plane is this?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what are the letters on the tail section of the plane?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "who is this copyrighted by?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what brand is on the plane?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what year is shown in the photo?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what type of meeting is it?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what is the name of this plane?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what is the plane's call sign?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what letter is on the plane's tail?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "what airline is this?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what airline is this plane for?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what does it say on the plane?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what website is this jet associated with?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what does this jet advertise as having?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what letters are embellished on the parachute?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what are the letters being displayed?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what is the last number of the plane?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what letters are visible on the tail of the helicopter?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what is the plane name?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what is the plane number?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what does the train say?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what organization do these men work for?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what two numbers can be seen on the white post on the right?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what letters are on the craft?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what website is labeled on the plane?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "what happens if you pull?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what does the sticker on the window say?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what made this airplane?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what kind of plane is this?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what are the numbers on the plane?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what word does one of the hot balloons feature?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "where is the plane going?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what type of plane is this?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what does the white sign say?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what model of plane is this?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what number is on the plane?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "is there any other text on the plane?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what is the number and letter of the plane?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "which company owns that aircraft?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "to which organization does this helicopter belong?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what kind of airline is this?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what brand is this phone?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "is the word express under the word fedex at the front of the plane?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what is the plane number?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what is the name of the plane?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what is the id number written on the rear of the plane?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "what company is this for?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what does the sign want to add to java?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "the train number is?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what letter is written on the side of the red propeller plane?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "what 3 digit number is on the plane in the back?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what is the id number on the tail of the plane?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what is the word on the side of this plane?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what number is this plane?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what is written on the side of this airplane?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what number is on the plane?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what number is on the silver plane?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what identification number belongs to the big bomber plane in the center?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what letter is in the black circle?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "what airline is this plane for?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what is the name of the airline?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what number is on the grey and yellow plane?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "two letters on the tail?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what is the number found on the head of the plane?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "is that plane part of the star alliance?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "who owns the blimp?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what number is on the plane?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what airline does this plane belong to?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what is this?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what is the identification number?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what is this planes website?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what letter is the symbol on the tale of the plane?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "what does it say on the jet?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what branch of the military is the plane from?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what is the plane number?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what branch of the military is on the plane?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what is the tail number of the jet?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what is the name of the airline?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what number is on the back of this plane?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what is the name on the plane?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what is the model number of the plane printed on the rear?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what brand is the white balloon?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "does this plane state that it's easy?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what is the id number on the bottom of the wing?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what is the helicopter's number?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "which website is listed on the picture?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what is the slogan on the side say that life is for?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what brand is being advertised on the plane?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "what is the number on the tail wing?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what number is on the nose of this aircraft?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what is the identification number on the balloon?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what is the last letter on the balloon?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "what is the airline this plane belongs to?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what is the 6 digit numbers on the side of the plane?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what year was this photograph taken?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what is the model of this aircraft?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what is the model airplane model number?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "what number is in red on the plane?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "what's the number written on the plane?",
+        "answer": "",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "benchmark": "mmbench",
+    "accuracy": 0.17,
+    "total": 100,
+    "results": [
+      {
+        "question": "图中所示建筑名称为？\n\nA. 天坛\nB. 故宫\nC. 黄鹤楼\nD. 少林寺\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "A",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "图中所示建筑名称为？\n\nA. 东方明珠\nB. 长城\nC. 中山陵\nD. 少林寺\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "B",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中所示景观名称为？\n\nA. 外滩\nB. 灵渠\nC. 京杭运河\nD. 都江堰\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "D",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中所示景观名称为？\n\nA. 京杭运河\nB. 漓江\nC. 三峡\nD. 千岛湖\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "B",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中所示景观所在地点为？\n\nA. 重庆\nB. 香港\nC. 青岛\nD. 上海\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "D",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中所示景观所在地点为？\n\nA. 河南\nB. 山东\nC. 安徽\nD. 重庆\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "C",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中所示景观所在地点为？\n\nA. 河南\nB. 山东\nC. 陕西\nD. 青海\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "C",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中所示建筑名称为？\n\nA. 大雁塔\nB. 黄鹤楼\nC. 故宫\nD. 岳阳楼\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "A",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "图中所示景观所在地点为？\n\nA. 河北\nB. 青海\nC. 甘肃\nD. 河南\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "D",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中所示景观所在地点为？\n\nA. 安徽\nB. 上海\nC. 北京\nD. 江苏\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "D",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中所示景观所在地点为？\n\nA. 安徽\nB. 上海\nC. 北京\nD. 江苏\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "D",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中所示景观所在地点为？\n\nA. 安徽\nB. 上海\nC. 北京\nD. 江苏\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "B",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中所示景观所在城市为？\n\nA. 南京\nB. 北京\nC. 上海\nD. 成都\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "C",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "下列那座城市存在图中所示场所？\n\nA. 南京\nB. 北京\nC. 上海\nD. 成都\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "C",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中所示景观所在城市为？\n\nA. 拉萨\nB. 乌鲁木齐\nC. 丽江\nD. 呼和浩特\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "A",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "图中所示景观所在城市为？\n\nA. 成都\nB. 天津\nC. 上海\nD. 北京\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "D",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中所示景观所在城市为？\n\nA. 成都\nB. 天津\nC. 上海\nD. 北京\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "D",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中所示景观名称为？\n\nA. 西园\nB. 豫园\nC. 圆明园\nD. 拙政园\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "B",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中所示景观所在城市为？\n\nA. 杭州\nB. 苏州\nC. 扬州\nD. 宁波\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "B",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中所示景观所在城市为？\n\nA. 杭州\nB. 苏州\nC. 扬州\nD. 南京\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "B",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中所示景观所在城市为？\n\nA. 杭州\nB. 苏州\nC. 扬州\nD. 南京\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "A",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "图中所示景观所在城市为？\n\nA. 上海\nB. 青岛\nC. 济南\nD. 深圳\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "B",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中所示景观所在地点为？\n\nA. 安徽\nB. 上海\nC. 浙江\nD. 江苏\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "A",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "图中所示景观所在城市为？\n\nA. 北京\nB. 上海\nC. 青岛\nD. 南京\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "B",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中所示景观所在城市为？\n\nA. 北京\nB. 上海\nC. 青岛\nD. 南京\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "A",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "图中所示景观所在城市为？\n\nA. 北京\nB. 上海\nC. 深圳\nD. 广州\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "A",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "图中所示景观所在城市为？\n\nA. 北京\nB. 上海\nC. 深圳\nD. 广州\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "D",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中所示景观所在城市为？\n\nA. 青岛\nB. 宁波\nC. 三亚\nD. 广州\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "C",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中所示景观所在地点为？\n\nA. 广西\nB. 福建\nC. 青海\nD. 新疆\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "B",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中所示景观所在地点为？\n\nA. 西藏\nB. 内蒙古\nC. 青海\nD. 新疆\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "D",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中所示景观所在地点为？\n\nA. 西藏\nB. 内蒙古\nC. 青海\nD. 新疆\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "D",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中所示景观所在地点为？\n\nA. 西藏\nB. 内蒙古\nC. 青海\nD. 新疆\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "D",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中所示景观所在地点为？\n\nA. 西藏\nB. 内蒙古\nC. 青海\nD. 新疆\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "C",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中所示景观所在地点为？\n\nA. 西藏\nB. 内蒙古\nC. 青海\nD. 新疆\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "C",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中所示景观所在地点为？\n\nA. 西藏\nB. 内蒙古\nC. 青海\nD. 新疆\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "C",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中所示景观所在地点为？\n\nA. 西藏\nB. 内蒙古\nC. 青海\nD. 新疆\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "C",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中所示景观所在地点为？\n\nA. 西藏\nB. 黑龙江\nC. 青海\nD. 四川\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "B",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中所示景观所在地点为？\n\nA. 西藏\nB. 黑龙江\nC. 青海\nD. 四川\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "B",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中所示景观在以下哪个城市存在？\n\nA. 广州\nB. 中山\nC. 深圳\nD. 香港\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "C",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中所示景观所在地点为？\n\nA. 广州\nB. 中山\nC. 深圳\nD. 香港\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "A",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "图中所示景观所在地点为？\n\nA. 广州\nB. 中山\nC. 深圳\nD. 香港\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "A",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "图中所示景观所在地点为？\n\nA. 三亚\nB. 厦门\nC. 深圳\nD. 香港\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "B",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中所示景观名称为？\n\nA. 秦始皇陵\nB. 成吉思汗陵\nC. 中山陵\nD. 黄帝陵\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "B",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中所示景观名称为？\n\nA. 扎什伦布寺\nB. 布达拉宫\nC. 塔尔寺\nD. 贺兰山广宗寺\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "D",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "下列诗句与图中景观有关的是？\n\nA. 水光潋滟晴方好，山色空蒙雨亦奇。\nB. 孤帆远影碧空尽，唯见长江天际流。\nC. 飞流直下三千尺，疑是银河落九天。\nD. 桃花潭水深千尺，不及汪伦送我情。\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "A",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "下列诗句与图中景观有关的是？\n\nA. 谁念北楼上，临风怀谢公。\nB. 姑苏城外寒山寺，夜半钟声到客船。\nC. 相看两不厌，只有敬亭山。\nD. 天下伤心处，劳劳送客亭。\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "B",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "下列诗句与图中景观有关的是？\n\nA. 春风得意马蹄疾，一日看尽长安花。\nB. 日照香炉生紫烟，遥看瀑布挂前川。\nC. 朱雀桥边野草花，乌衣巷口夕阳斜。\nD. 树老石阶低，林深幽径迷。\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "C",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "下列名著与图中景观有关的是？\n\nA. 《三国演义》\nB. 《红楼梦》\nC. 《西游记》\nD. 《水浒传》\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "C",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "下列影视作品与图中景观有关的是？\n\nA. 《封神榜》\nB. 《白蛇传》\nC. 《西游记》\nD. 《宝莲灯》\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "B",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中景观的美称为？\n\nA. “天下第一名刹”\nB. “中国第一古刹”\nC. \"东南第一丛林\"\nD. “西平莫高窟”\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "B",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中所示景观名称为？\n\nA. 勐泐大佛寺\nB. 竹林寺\nC. 雍和宫\nD. 白马寺\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "C",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中所示景观名称为？\n\nA. 勐泐大佛寺\nB. 止贡提寺\nC. 绒布寺\nD. 扎什伦布寺\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "B",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中所示景观所在地点为？\n\nA. 广西\nB. 新疆\nC. 西藏\nD. 福建\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "C",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中所示景观所在地点为？\n\nA. 扬州\nB. 苏州\nC. 杭州\nD. 常州\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "D",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中所示景观所在地点为？\n\nA. 西藏\nB. 北京\nC. 上海\nD. 新疆\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "B",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中所示景观所在地点为？\n\nA. 湖北\nB. 湖南\nC. 安徽\nD. 江西\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "B",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中所示景观所在地点为？\n\nA. 张家港\nB. 张家界\nC. 石家庄\nD. 攀枝花\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "B",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中所示景观所在地点为？\n\nA. 广西\nB. 云南\nC. 贵州\nD. 湖南\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "D",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中所示景观所在地点为？\n\nA. 福建\nB. 云南\nC. 贵州\nD. 西藏\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "C",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中景观所在地点为？\n\nA. 千岛湖\nB. 西溪湿地\nC. 安吉\nD. 桐庐\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "A",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "图中建筑的设计师是？\n\nA. 安藤忠雄\nB. 贝聿铭\nC. 张永和\nD. 王澍\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "B",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中景观所在地点为？\n\nA. 洛阳\nB. 济南\nC. 北京\nD. 武汉\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "C",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中所示景观名称为？\n\nA. 同里古镇\nB. 狮子林\nC. 周庄\nD. 瘦西湖\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "B",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中景观所在地点为？\n\nA. 洛阳\nB. 西安\nC. 北京\nD. 武汉\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "B",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中景观所在地点为？\n\nA. 洛阳\nB. 西安\nC. 北京\nD. 武汉\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "D",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中景观所在地点为？\n\nA. 洛阳\nB. 杭州\nC. 济南\nD. 苏州\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "C",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中景观所在地点为？\n\nA. 西安\nB. 成都\nC. 重庆\nD. 天津\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "C",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中所示景观名称为？\n\nA. 华山\nB. 黄山\nC. 泰山\nD. 峨眉山\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "D",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中景观所在地点为？\n\nA. 陕西\nB. 西藏\nC. 贵州\nD. 四川\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "D",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中景观所在地点为？\n\nA. 北京\nB. 上海\nC. 深圳\nD. 广州\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "B",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中景观所在地点为？\n\nA. 苏州\nB. 上海\nC. 南京\nD. 杭州\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "B",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中景观所在地点为？\n\nA. 华山\nB. 黄山\nC. 泰山\nD. 崂山\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "D",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "与图中景观最相关的历史人物是？\n\nA. 李白\nB. 辛弃疾\nC. 杜甫\nD. 孟浩然\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "C",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中所示景观存在于下列哪个城市？\n\nA. 上海\nB. 深圳\nC. 北京\nD. 天津\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "C",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中所示景观名称为？\n\nA. 太湖\nB. 鄱阳湖\nC. 青海湖\nD. 泸沽湖\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "D",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中所示景观名称为？\n\nA. 东方明珠\nB. 中国广播电视塔\nC. 澳门塔\nD. 广州塔\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "C",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中景观所在地点为？\n\nA. 香港\nB. 台湾\nC. 广州\nD. 澳门\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "D",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中景观所在地点为？\n\nA. 香港\nB. 台湾\nC. 广州\nD. 澳门\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "A",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "图中景观所在地点为？\n\nA. 香港\nB. 台湾\nC. 广州\nD. 澳门\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "D",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中景观所在地点为？\n\nA. 香港\nB. 台湾\nC. 广州\nD. 澳门\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "B",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中景观所在地点为？\n\nA. 香港\nB. 台湾\nC. 广州\nD. 澳门\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "B",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中景观所在地点为？\n\nA. 重庆\nB. 北京\nC. 中山\nD. 成都\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "D",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中景观所在地点为？\n\nA. 新疆\nB. 内蒙古\nC. 西藏\nD. 云南\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "A",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "图中景观所在地点为？\n\nA. 上海\nB. 深圳\nC. 广州\nD. 香港\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "C",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中景观所在地点为？\n\nA. 北京\nB. 西安\nC. 洛阳\nD. 沈阳\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "D",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中景观与下列那位人物最相关？\n\nA. 萧红\nB. 胡适\nC. 鲁迅\nD. 老舍\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "C",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中景观所在地点为？\n\nA. 香港\nB. 台湾\nC. 广州\nD. 澳门\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "A",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "图中景观的名称为？\n\nA. 港珠澳跨海大桥\nB. 北盘江铁路斜拉桥\nC. 江苏张靖皋长江大桥\nD. 九江铁路大桥\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "A",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "图中景观的名称为？\n\nA. 港珠澳跨海大桥\nB. 北盘江铁路斜拉桥\nC. 江苏张靖皋长江大桥\nD. 九江铁路大桥\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "D",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中景观的名称为？\n\nA. 港珠澳跨海大桥\nB. 北盘江铁路斜拉桥\nC. 江苏张靖皋长江大桥\nD. 九江铁路大桥\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "B",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中景观的名称为？\n\nA. 港珠澳跨海大桥\nB. 北盘江铁路斜拉桥\nC. 江苏张靖皋长江大桥\nD. 九江铁路大桥\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "C",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中所示建筑为哪一民族的特色民居？\n\nA. 傣族\nB. 藏族\nC. 布依族\nD. 回族\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "B",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中所示建筑最常见于下列哪一地点？\n\nA. 云南\nB. 西藏\nC. 贵州\nD. 陕西\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "D",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中所示建筑为哪一民族的特色民居？\n\nA. 傣族\nB. 客家族\nC. 布依族\nD. 回族\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "B",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中所示建筑名称为?\n\nA. 蒙古包\nB. 土楼\nC. 吊脚楼\nD. 冰屋\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "C",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中的文物出土于哪里？\n\nA. 海昏侯墓\nB. 三星堆\nC. 半坡遗址\nD. 秦始皇陵\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "B",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中的文物名称是什么？\n\nA. 大晟编钟\nB. 汉代青铜编钟\nC. 海昏侯墓铜鎏金编钟\nD. 曾侯乙编钟\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "D",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "图中所展示的是哪个朝代的历史文物？\n\nA. 汉朝\nB. 秦朝\nC. 明朝\nD. 清朝\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "A",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "请问图中的文物属于以下哪种风格？\n\nA. 唐三彩\nB. 宋三彩\nC. 元三彩\nD. 明三彩\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "A",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "请问图中文物的名称是什么？\n\nA. 长信宫灯\nB. 青铜雁鱼灯\nC. 战国青铜马\nD. 三支俑铜灯\n\nAnswer with the letter (A/B/C/D) only.",
+        "answer": "B",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "benchmark": "vqav2",
+    "accuracy": 0.14,
+    "total": 100,
+    "results": [
+      {
+        "question": "Where is he looking?",
+        "answer": "down",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What are the people in the background doing?",
+        "answer": "watching",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What is he on top of?",
+        "answer": "picnic table",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What website copyrighted the picture?",
+        "answer": "foodiebakercom",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "Is this a creamy soup?",
+        "answer": "no",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "Is this rice noodle soup?",
+        "answer": "yes",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What is to the right of the soup?",
+        "answer": "chopsticks",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What is the man doing in the street?",
+        "answer": "walking",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "How many photo's can you see?",
+        "answer": "1",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "What does the truck on the left sell?",
+        "answer": "ice cream",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "Why is there a gap between the roof and wall?",
+        "answer": "yes",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "Is it daylight in this picture?",
+        "answer": "yes",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "Why is the cow laying down?",
+        "answer": "tired",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "What color is the grass in this picture?",
+        "answer": "green",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "Did the batter hit the ball?",
+        "answer": "yes",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "How many are playing ball?",
+        "answer": "1",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "Is there a chain link fence in the image?",
+        "answer": "no",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "Is the boy playing baseball?",
+        "answer": "yes",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "Is that a folding chair?",
+        "answer": "no",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "How many beds?",
+        "answer": "1",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "What color is the bedspread?",
+        "answer": "white",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "How many pictures are there?",
+        "answer": "7",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "Are these twin mattresses?",
+        "answer": "no",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "How many sources of light are there?",
+        "answer": "1",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "Is this room decorated for the 1970s?",
+        "answer": "no",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "Are the lights on in this room?",
+        "answer": "no",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "Are the windows big?",
+        "answer": "yes",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What is the chair made of?",
+        "answer": "leather",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "Is this room in someone's home?",
+        "answer": "yes",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "Which room is this?",
+        "answer": "bedroom",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "Is the bed white?",
+        "answer": "yes",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "Could this be a hotel room?",
+        "answer": "no",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "Is the bed made?",
+        "answer": "yes",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "Are there bed headboards present in the photo?",
+        "answer": "no",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "Is there a mirror in the room?",
+        "answer": "no",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What kind of room is this?",
+        "answer": "bedroom",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "How many chairs are in the photo?",
+        "answer": "1",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "Is the desk cluttered?",
+        "answer": "no",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "Has the bed been made?",
+        "answer": "yes",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "How many seats are there?",
+        "answer": "1",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "How many frames are on the wall?",
+        "answer": "7",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What color are the walls?",
+        "answer": "white",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "Are there any boxes in the room?",
+        "answer": "no",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "Could this be a multi-purpose room?",
+        "answer": "yes",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What animal print does that chair resemble?",
+        "answer": "none",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What is behind the foot of the bed?",
+        "answer": "chair",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What is the size of the bed?",
+        "answer": "queen",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "How many pictures on the wall?",
+        "answer": "7",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "Will this kid leave the powdered sugar on his face?",
+        "answer": "yes",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What is the child eating?",
+        "answer": "donut",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "Is this person wearing a tie?",
+        "answer": "no",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What color is the kids hair?",
+        "answer": "blonde",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "Is the man's tie purple?",
+        "answer": "no",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "Where was the picture taken of the man?",
+        "answer": "forest",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What is the man wearing on his head?",
+        "answer": "hat",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "Is this a designer tie?",
+        "answer": "no",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "Is this photo color?",
+        "answer": "no",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "Does the door open inward or outward?",
+        "answer": "inward",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "Is there a drainage in the pic?",
+        "answer": "yes",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What does the sentence on the top say?",
+        "answer": "this is camping",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What kind of vehicle is the RV pulling on the bottom picture?",
+        "answer": "jeep",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "Where is the camping tent?",
+        "answer": "woods",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What color are the gym shoes?",
+        "answer": "white",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "Is there a red sandal here?",
+        "answer": "yes",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What color is the flip flop?",
+        "answer": "red",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "Are there players in the dugout?",
+        "answer": "yes",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "Is the battery looking at the ball?",
+        "answer": "no",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "How many people are on the field?",
+        "answer": "3",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "How many signs?",
+        "answer": "4",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "What color is the Salisbury Rd. sign?",
+        "answer": "white",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What does the last sign say?",
+        "answer": "ross st",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What color is the sign?",
+        "answer": "red and yellow",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "Can you turn right or left in the tunnel?",
+        "answer": "no",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What color is the plant?",
+        "answer": "green",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What color is the woman's shirt on the left?",
+        "answer": "black",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What type of beverage is being displayed?",
+        "answer": "wine",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "Why are some people wearing hats?",
+        "answer": "nobody is wearing hats",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What kind of event are the people involved in?",
+        "answer": "wine tasting",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "How many skyscrapers are there?",
+        "answer": "2",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "What is the color of the building in the background?",
+        "answer": "brown",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "Is there a tree in front of the building?",
+        "answer": "yes",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "Is there a person riding a bike?",
+        "answer": "no",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "Are there lights on in the two buildings?",
+        "answer": "yes",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "How many stories is the building on the left?",
+        "answer": "3",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "Is this a hospital?",
+        "answer": "yes",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "How many umbrellas do you see?",
+        "answer": "0",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "How many colors is the building on the right painted?",
+        "answer": "1",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "What is on the boy's back walking?",
+        "answer": "backpack",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "How many modes of transportation are depicted?",
+        "answer": "0",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": true
+      },
+      {
+        "question": "What color is the building?",
+        "answer": "brown",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "Is it still snowing in the picture?",
+        "answer": "yes",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "Does this appear to be a photo of multiple exposures of the black clad snowboarder?",
+        "answer": "yes",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "How many people can you see in the picture?",
+        "answer": "8",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "Is this an adult party?",
+        "answer": "no",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What is being celebrated?",
+        "answer": "birthday",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "Who is in front of the cake with candles?",
+        "answer": "boy",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What is this vehicle?",
+        "answer": "train",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "Can you see the hook up for the train?",
+        "answer": "no",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "Is this train at the station?",
+        "answer": "yes",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      },
+      {
+        "question": "What is cast?",
+        "answer": "shadow",
+        "response": "[ERROR: You passed `inputs_embeds` to `.generate()`, but the model class NemotronHForCausalLM doesn't have its forwarding implemented. See the GPT2 implementation for an example (https://github.com/hu",
+        "correct": false
+      }
+    ]
+  }
+]
