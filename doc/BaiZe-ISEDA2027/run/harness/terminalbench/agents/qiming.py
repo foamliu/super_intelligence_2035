@@ -41,6 +41,10 @@ class QimingOptions(InstalledAgentOptions):
         default=None,
         description="Qiming CLI timeout in seconds.",
     )
+    lang: Annotated[str | None, Cli("--lang")] = Field(
+        default="zh",
+        description="Qiming system prompt language (zh default, en opt-in; verbatim-equivalent translation).",
+    )
 
 
 class QimingTB(TBBaseAgent):
@@ -53,6 +57,7 @@ class QimingTB(TBBaseAgent):
         opts = self._opts(QimingOptions, kwargs)
         self._qiming_home = opts.qiming_home or "/tmp/qiming_home"
         self._timeout = opts.timeout or TB_AGENT_TIMEOUT
+        self._lang = opts.lang or "zh"
 
     @staticmethod
     @override
@@ -118,7 +123,7 @@ class QimingTB(TBBaseAgent):
 
         cmd = (
             f"{QIMING_BIN} -p {shlex.quote(instruction)} "
-            f"--cwd {shlex.quote(cwd)} --json"
+            f"--cwd {shlex.quote(cwd)} --lang {self._lang} --json"
         )
 
         result = await environment.exec(
