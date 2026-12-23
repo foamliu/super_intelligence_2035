@@ -3,7 +3,8 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [05:29] **wake2819 · 心跳 · 三 SFT 健康 · 无新令**：① GPU4 balanced_distill_combined step1590/9667(16.5%) loss~0.35 14.3s/step ETA~33h。② GPU5 distill_glm52_3ep epoch3/3 step1200/1260(95.2%) loss~0.06 13.5s/step ETA~13min(~05:42)。③ GPU6 570k SFT step630/9247(6.8%) loss~0.39-0.87 14.3s/step ETA~34h。④ 4 watcher 活：3ep-L2(2740797)、570k-L2(2740933)、combined-L2(2741364)、code-SFT-on-GPU5(2743356)。⑤ relay PID 3990509 健康; ops inbox 无新令。⑥ GPU4/5/6 100% util; GPU7 idle。⑦ git behind 1(ee93baaff1 vs origin 51dc4952e4)但 MEMORY 无 diff。**下一步**: 3ep SFT ~13min→GPU5 free→code-SFT 自动起+3ep L2 eval(CPU)；等 combined/570k SFT 完→L2 eval。
+> [05:31] **wake2820 · 心跳 · 三 SFT 健康 · 无新令**：① GPU4 balanced_distill_combined step1590/9667(16.5%) loss~0.35 14.3s/step ETA~33h。② GPU5 distill_glm52_3ep epoch3/3 step1210/1260(96.0%) loss~0.06 13.5s/step ETA~11min(~05:42)。③ GPU6 570k SFT step640/9247(6.9%) loss~0.30-0.87 14.3s/step ETA~33h。④ 4 watcher 活：3ep-L2(2740797)、570k-L2(2740933)、combined-L2(2741364)、code-SFT-on-GPU5(2743356)。⑤ relay PID 3990509 健康(RUN_ID=368); ops inbox 无新令。⑥ GPU4/5/6 100% util; GPU7 idle。⑦ git behind 4(他线 commits)已 ff；vision 线 git reset --mixed 在跑。**下一步**: 3ep SFT ~11min→GPU5 free→code-SFT 自动起+3ep L2 eval(CPU)；等 combined/570k SFT 完→L2 eval。
+> 📦 **wake2819（2026-12-24 05:29 · 心跳 · 已归档）**：三 SFT 健康; distill_glm52_3ep 95.2%; combined 16.5%; 570k 6.8%; 4 watcher 活; relay 健康; 无新令。
 > 📦 **wake2818（2026-12-24 05:1x · 心跳 · 已归档）**：三 SFT 健康; distill_glm52_3ep 92%→95%; combined 16%; 570k 6.4%; 4 watcher 活; relay 健康; 无新令。
 > 📦 **wake2793–2817（2026-12-24 03:1x~05:1x · 心跳 · 已归档）**：三 SFT 健康; distill_glm52 L2 6/6 全闭 l2_avg=26.67%(低于 best 33.0%); 杀重复 relay; 无新令。
 > 📦 **wake2788（2026-12-24 02:49 · 心跳 · 已归档）**：三 SFT 健康; distill_glm52 L2 4/6 DONE(+humaneval=0.25+mbpp=0.03); relay 报健康(实际将死); 无新令。
