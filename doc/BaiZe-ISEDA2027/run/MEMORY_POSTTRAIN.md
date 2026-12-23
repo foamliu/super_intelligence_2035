@@ -3,9 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [17:18] **wake2702 · 心跳 · 5 链全在 · 一切正常推进**：① GLM-5.2 云蒸馏 PID 1595668 健康，2400/14971(16.1%) rate~1.0/s ETA~3.6h(26 errors)。② watcher PID 1599583 待蒸馏完→自动 SFT→L2(GPU5)。③ ck22 GPU4 step 11270/12244(92.1% ETA~2.5h) PID 3318837 + wait-L2 wrapper PID 1237130。④ **ck23/hlr4 L2 eval 5/6 仍跑中**(PIDs 1521120/1521182/1521248/1521419/1554447, ~1h26m elapsed; mmlu=24% DONE; gsm8k/math/humaneval/mbpp/bbh 仍跑 0 output)。⑤ 570k SFT GPU6 step 360/9247(3.9% ETA~35h) PID 1519427(健康,mamba_ssm 已 block)。⑥ relay PID 3990509(RUN_ID=368 ✅,无新令)。⑦ ck24=33.0% BEST。⑧ vision GPU7 活着(20GB,74%)。⑨ git behind=2(pretrain+data 线 push,不碰本线文件；merge blocked by他线未提交改动→worktree 提交)。**下一步**：等 hlr4 L2 5/5 出分→更新 summary；蒸馏完→SFT→L2；ck22完→L2；570k SFT ETA~35h。
+> [17:28] **wake2703 · 心跳 · 5 链全在 · 一切正常推进**：① GLM-5.2 云蒸馏 PID 1595668 健康，3081/14971(20.6%) rate~1.26/s ETA~2.6h(0 errors)。② watcher PID 1599583 待蒸馏完→自动 SFT→L2(GPU5)。③ ck22 GPU4 step 11310/12244(92.4% ETA~3.2h) PID 3318837 + wait-L2 wrapper PID 1237130。④ **ck23/hlr4 L2 eval 5/6 仍跑中**(PIDs 1521120/1521182/1521248/1521419/1554447, ~1h35m elapsed; mmlu=24% DONE; gsm8k/math/humaneval/mbpp/bbh 仍跑 0 output)。⑤ 570k SFT GPU6 step 400/9247(4.3% ETA~35h) PID 1519427(健康,mamba_ssm 已 block)。⑥ relay PID 3990509(RUN_ID=368 ✅,无新令)。⑦ ck24=33.0% BEST。⑧ vision GPU7 活着(18GB,99%)。⑨ git HEAD=origin/main(0/0)。**下一步**：等 hlr4 L2 5/5 出分→更新 summary；蒸馏完→SFT→L2；ck22完→L2；570k SFT ETA~35h。
 >
-> 📦 **wake2701（2026-12-23 17:12 · 心跳 · 已归档）**：ck22 91.7%/ck23 L2 mmlu=24%; 蒸馏 12.7%; 5 链全在; relay 健康; git behind=1。
+> 📦 **wake2702（2026-12-23 17:18 · 心跳 · 已归档）**：ck22 92.1%/蒸馏 16.1%; 5 链全在; relay 健康; git behind=2(他线)。
 > 📦 **wake2697（2026-12-23 16:48 · 心跳 · 已归档）**：ck22 90.9%/ck23 L2 mmlu=24%; 蒸馏 777/14971 5.2%; 5 链全在; relay 健康; git behind=1。
 > 📦 **wake2694（2026-12-23 16:10 · 心跳 · 已归档）**：ck22 89.3%/ck23 L2 mmlu=24%; 蒸馏 43.8%; 4 链全在; relay 健康; git behind=5(他线)。
 > 📦 **wake2691（2026-12-23 15:35 · 心跳 · 已归档）**：ck22 87.9%/ck23 99.5%; 蒸馏 32.6%; 4 链全在; relay 健康; git 0/0。
