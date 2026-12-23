@@ -3,9 +3,8 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [20:53] **wake2740 · 心跳 · ck22 L2 eval 6 并行~15min(0/6出分) · 蒸馏 71.2% · 570k 13.5% · git 0/0**：① ck22 L2 6 并行(PID 1237130 + 6 children, 运行~15min, 0/6 results.json, CPU 400-840%/proc, load avg 217, mamba_ssm fallback 慢, ETA~10-15min)。② GLM-5.2 蒸馏 10674/14971(71.2%) rate~0.7-0.8/s ETA~1.4h(~22:15), watcher PID 1599583。③ 570k SFT GPU6 step 1250/9247(13.5% ETA~31h) PID 1519427 loss~0.27-0.77 14.3s/step。④ relay PID 3990509(RUN_ID=368 ✅, 无新令)。⑤ GPU4 free/GPU5 idle/GPU6 100%/GPU7 vision。⑥ git 0/0。**下一步**：ck22 L2 即将出分→汇总；蒸馏~1.4h完→SFT→L2；570k ETA~31h。
->
-> 📦 **wake2739（2026-12-23 20:50 · 心跳 · 已归档）**：ck22 L2 0/6; 蒸馏 71.0%; 570k 13.4%; 5 链全在; RUN_ID 368; git 0/0。
+> [20:59] **wake2741 · 心跳 · ck22 L2 MMLU=23.0% DONE+5 gen running ~21min · 蒸馏 70.2% · 570k 13.8% · git 0/0**：① ck22 L2: MMLU done=23.0%, 5 gen tasks(gsm8k/math/humaneval/mbpp/bbh) still running PID 1992737/1992789/1992838/1992879/1992929, ~21min elapsed, CPU 370-740%/proc, load 217, mamba_ssm fallback, ETA~10-30min。② GLM-5.2 蒸馏 10497/14971(70.2%) rate~0.7/s ETA~1.3h, PID 1595668, watcher 1599583。③ 570k SFT GPU6 step 1280/9247(13.8% ETA~31h) PID 1519427 loss~0.27-0.57 14.3s/step。④ relay PID 3990509(RUN_ID=368 ✅, 无新令)。⑤ GPU4 free/GPU5 idle/GPU6 100%/GPU7 idle。⑥ git 0/0。**下一步**：ck22 L2 出分→汇总；蒸馏~1.3h完→SFT→L2；570k ETA~31h。
+> 📦 **wake2740（2026-12-23 20:53 · 心跳 · 已归档）**：ck22 L2 0/6; 蒸馏 71.2%; 570k 13.5%; 5 链全在; RUN_ID 368; git 0/0。
 > 📦 **wake2738（2026-12-23 20:41 · 心跳 · 已归档）**：ck22 SFT DONE→L2 6 并行起跑; 蒸馏 70.4%; 570k 13.1%; 5 链全在; RUN_ID 368; git 0/0。
 > 📦 **wake2737（2026-12-23 20:39 · 心跳 · 已归档）**：ck22 SFT DONE→L2 起跑; 蒸馏 73.5%; 570k 12.9%; 5 链全在; RUN_ID 368; git behind 2。
 > 📦 **wake2736（2026-12-23 20:30 · 心跳 · 已归档）**：ck22 99.6%/蒸馏 72.1%/570k 12.5%; 5 链全在; RUN_ID 368 已合规; git 0/0。
