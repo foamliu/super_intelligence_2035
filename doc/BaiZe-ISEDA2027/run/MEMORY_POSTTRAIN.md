@@ -3,7 +3,7 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [22:48] **wake2753 · ck22 L2 6/6 全闭=30.33% · 蒸馏 14900/14971(99.5%) 即将完 · 570k step1740(18.8%) · 全健康无新令**：① **ck22 L2 6/6 DONE**: gsm8k=35% MATH=10% HumanEval=30% MBPP=27% BBH=57% MMLU=23% → **l2_avg=30.33%**（=ck19 1ep 30.3%，2ep≈1ep 无增益，已更新 l2_summary_all_ckpts.json）。② GLM-5.2 蒸馏 14900/14971(99.5%) rate=0.7/s ETA~0, 27 errors, PID 1595668健康, watcher 1599583→完后自动 SFT(GPU5)→L2。③ 570k SFT GPU6 step1740/9247(18.8% ETA~29h) loss~0.31~0.75 14.3s/step PID 1519427。④ relay PID 3990509(RUN_ID=368✅ inbox无新令)。⑤ GPU4 free/GPU5 idle(蒸馏API CPU-only)/GPU6 100%/GPU7 vision。⑥ git HEAD=09fc23e4db 本地, origin/main=387c50d064(behind 1, 别线 harness 提交)。**下一步**：蒸馏完→auto SFT(GPU5)→L2; 570k ETA~29h; best仍 ck24=33.0%。
+> [23:01] **wake2754 · 用户令 RUN_ID 368 已读=蒸馏须用强模型(已满足·GLM-5.2 cloud) · distill DONE 13446 samples · SFT(distill_glm52) RUNNING GPU5 step20/420 ETA~98min · 570k SFT GPU6 step1740/9247(18.8%) · relay 健康**：① **RUN_ID 368 用户令**：「蒸馏也不应该蒸馏 MiniCPM5-2B，应该蒸馏 GLM-5.2/DeepSeek-V4-Pro」→ **已满足**：当前 pipeline 本就用的 GLM-5.2 cloud（`distill_cloud_strong.py`→`sft_distill_glm52.jsonl`），非 MiniCPM5-2B（旧 MEMORY 段措辞有误已修正）。② **GLM-5.2 蒸馏 DONE**：13446 samples，22:51 完成。**SFT RUNNING**：PID 2191843 GPU5 step20/420 loss~0.5 14s/step ETA~98min，完后 watcher(1599583) 自动 L2 eval。③ 570k SFT GPU6 step1740/9247(18.8% ETA~29h) PID 1519427 健康。④ relay PID 3990509 RUN_ID=368 已执行。⑤ GPU4 free/GPU5 100%(distill_glm52 SFT)/GPU6 100%(570k SFT)/GPU7 0MiB。⑥ git HEAD=64971c6fab(本地), origin/main=64971c6fab(同步)。**下一步**：distill_glm52 SFT 完→auto L2; 570k ETA~29h; best仍 ck24=33.0%。
 > 📦 **wake2704–2752（2026-12-23 17:39~22:47 · 心跳流水 · 均已归档）**：ck22 92.9→DONE→L2 6并跑→6/6闭=30.33%(2ep≈1ep); 蒸馏 24→99.5%; 570k 8.7→18.8%; hlr4 6/6闭=28.5%(lr7e-5平台); relay 健康 RUN_ID 368; git rebase 残留→merge 修复。
 >
 > 📦 **wake2668（2026-12-23 11:42 · ck24 新 BEST 33.0% · 已归档）**：ck22 78.5%/ck23 80.2%; ck24 balanced_295k 6/6 全闭 l2_avg=33.0% NEW BEST; infra down; relay push FAILED; git 0/0。
@@ -12,7 +12,7 @@
 >
 > 📦 **wake2583–2665（2026-12-22 23:06 ~ 12-23 11:03 · 心跳流水 · 均已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-23.md`。要点：ck22 48.5→77.4%/ck23 17.5→76.8%/ck24 19.0→97.6%→DONE→L2 eval 起; ck24 BBH=70% DONE; magicoder 6/6闭(26.33%)/hlr3 6/6闭(28.33%); relay 健康; infra down 持续; git 多次 behind→0。
 >
-> 🔬 **蒸馏计划（IN PROGRESS · GPU5 · PID 1267693）**：用 MiniCPM5-2B（本地 `/nas_data/app.e0031982/models/MiniCPM5-2B/`，L2=58.5%）对 GSM8K train(7473)+MATH train(7500) 生成 CoT 解答→格式化为 SFT 数据→decontaminate（去 L2 test 100 题）→SFT BaiZe-2B。**理由**：当前 best=33.0%，gap=25.5pp；MetaMath/OpenMath2 等第三方增强数据仅 +3-7pp；直接用目标模型蒸馏可教 BaiZe-2B 模仿 MiniCPM5-2B 的推理分布，最弱项 gsm8k(39% vs 79%) 和 math(21% vs 46%) 有最大提升空间。**执行中**：HF transformers batch generate（vLLM venv 也在 NFS→hang，改用 HF 直跑），batch=16，rate≈0.1batch/s，ETA≈1.7h。脚本 `distill_minicpm5_2b_hf.py` + pipeline `distill_sft_l2_hf.sh`。
+> 🔬 **GLM-5.2 云蒸馏→SFT（DONE distill · SFT RUNNING GPU5 · PID 2191843）**：用 **GLM-5.2 cloud**（强模型 L2≈61%，非 MiniCPM5-2B）对 GSM8K train(7473)+MATH train(7500) 生成 CoT 解答→格式化为 SFT 数据→decontaminate→SFT BaiZe-2B。**理由**：当前 best=33.0%，gap=25.5pp；从同级 2B 蒸馏无意义，须用更强 teacher（用户令 RUN_ID 368 确认此路线）。**蒸馏 DONE**：`distill_cloud_strong.py` 产出 `sft_distill_glm52.jsonl`（13446 samples，22:51 完成）。**SFT RUNNING**：PID 2191843，GPU5，step20/420 loss~0.5 14s/step ETA~98min，完后 watcher 自动 L2 eval。pipeline `wait_distill_then_sft_l2.sh`。
 >
 > 📦 **wake2578（2026-12-22 22:18 · 心跳 · 已归档）**：ck22 46.6%/ck23 13.6%/ck24 12.5%；hlr3 gsm8k=27%+bbh running+math rerun；magicoder gsm8k=19%+math running。
 
