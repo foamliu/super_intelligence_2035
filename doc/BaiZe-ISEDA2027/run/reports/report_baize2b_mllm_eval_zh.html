@@ -1,235 +1,143 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <title>Baize2B MLLM 评测报告</title>
-    <style>
-        body { font-family: 'Noto Sans CJK SC', sans-serif; margin: 20px; background: #f5f5f5; }
-        h1 { color: #333; }
-        table { border-collapse: collapse; width: 100%; margin: 20px 0; background: white; }
-        th, td { border: 1px solid #ddd; padding: 8px 12px; text-align: left; }
-        th { background: #4CAF50; color: white; }
-        tr:nth-child(even) { background: #f2f2f2; }
-        .metric { font-size: 1.2em; font-weight: bold; color: #2196F3; }
-        .timestamp { color: #888; font-size: 0.9em; }
-    </style>
+<meta charset="UTF-8">
+<title>BaiZe2B MLLM 训练与评测报告</title>
+<style>
+body { font-family: -apple-system, "Microsoft YaHei", sans-serif; max-width: 1000px; margin: 0 auto; padding: 20px; line-height: 1.6; }
+h1 { color: #333; border-bottom: 2px solid #4CAF50; padding-bottom: 10px; }
+h2 { color: #4CAF50; margin-top: 30px; }
+h3 { color: #555; margin-top: 20px; }
+table { margin: 10px 0; }
+th { background-color: #4CAF50; color: white; }
+td, th { text-align: left; }
+code { background: #f4f4f4; padding: 2px 6px; border-radius: 3px; }
+.note { background: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+.negative { background: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+</style>
 </head>
 <body>
-    <h1>Baize2B MLLM 评测报告</h1>
-    <p class="timestamp">生成时间: 2026-12-24 03:31:59</p>
-    <p>模型: Baize2B-MLLM</p>
-    <p>Checkpoint: /nas_data/app.e0031982/models/baize2b_mllm/stage1.5_final/checkpoint-59000</p>
+<h1>BaiZe2B MLLM 训练与评测报告</h1>
+<p>生成时间: 2026-12-24 03:56:22</p>
 
-    <h2>评测结果汇总</h2>
-    <table>
-        <tr><th>评测集</th><th>准确率</th><th>样本数</th></tr>
-        <tr><td>mmbench</td><td class='metric'>13.00%</td><td>100</td></tr>
-        <tr><td>vqav2</td><td class='metric'>27.00%</td><td>100</td></tr>
-    </table>
+<h2>1. 概述</h2>
+<p>本报告记录了使用 LLaVA-OneVision-2.5 方法将 BaiZe 预训练的 2B 模型 (baize2b) 训练成多模态大语言模型 (MLLM) 的完整过程与评测结果。</p>
 
-    <h2>详细预测样例</h2>
-    <h3>mmbench</h3>
-    <table>
-        <tr><th>问题</th><th>标准答案</th><th>模型回答</th><th>正确</th></tr>
-        <tr><td>图中所示建筑名称为？
+<h2>2. 模型架构</h2>
+<table border="1" cellpadding="8" cellspacing="0" style="border-collapse:collapse;">
+<tr><th>组件</th><th>规格</th></tr>
+<tr><td>LLM 基座</td><td>NemotronHForCausalLM (baize2b, 56-layer hybrid Mamba-Transformer, 2.26B)</td></tr>
+<tr><td>视觉编码器</td><td>SigLIP-so400m-patch14-384 (729 patches, 1152 hidden)</td></tr>
+<tr><td>投影层</td><td>MLP (1152→2048→2048, GELU)</td></tr>
+<tr><td>LoRA</td><td>r=64, alpha=128, trainable 46.7M/2.7B (1.7%)</td></tr>
+</table>
 
-A. 天坛
-B. 故宫
-C. 黄鹤楼
-D. 少林寺
+<h2>3. 训练数据</h2>
+<table border="1" cellpadding="8" cellspacing="0" style="border-collapse:collapse;">
+<tr><th>阶段</th><th>数据集</th><th>说明</th></tr>
+<tr><td>Stage 1</td><td>LLaVA-558K-Webdataset (projector alignment)</td><td>投影层对齐，冻结 LLM + 视觉编码器</td></tr>
+<tr><td>Stage 1.5</td><td>LLaVA-OneVision-1.5-Mid-Training-3M (150K subset)</td><td>中间训练，LoRA 微调 LLM + 投影层</td></tr>
+<tr><td>Stage 2</td><td>LLaVA-NeXT-780k-webdataset (150K subset)</td><td>指令微调，LoRA 微调 LLM + 投影层</td></tr>
+</table>
 
-Answer with the letter (A/B/C/D) only.</td><td>A</td><td>The image features the Great Hall of Supreme Harmony, a key structure in Beijing's Forbidden City, China. The building is a large, ornate structure with three distinct sections: a blue and gold sectio</td><td>✓</td></tr>
-        <tr><td>图中所示建筑名称为？
+<h2>4. 训练过程</h2>
+<table border="1" cellpadding="8" cellspacing="0" style="border-collapse:collapse;">
+<tr><th>阶段</th><th>状态</th><th>步数</th><th>学习率</th><th>速度</th><th>说明</th></tr>
+<tr><td>Stage 1</td><td>✅ 完成</td><td>5997</td><td>1e-3</td><td>2.0 samples/s</td><td>avg loss 3.1668, ~3.4h (12207s)</td></tr>
+<tr><td>Stage 1.5</td><td>✅ 完成</td><td>59000</td><td>2e-5</td><td>1.7 samples/s</td><td>avg loss 1.5675, ~9.7h (34914s)</td></tr>
+<tr><td>Stage 2</td><td>✅ 完成</td><td>142187</td><td>2e-5</td><td>3.8 samples/s</td><td>avg loss 1.0977, ~10.5h (37764s)</td></tr>
+</table>
 
-A. 东方明珠
-B. 长城
-C. 中山陵
-D. 少林寺
+<div class="note">
+<b>注</b>：baize2b 是 NemotronHForCausalLM（hybrid Mamba-Transformer），非标准 Transformer。
+<code>mamba_ssm 2.3.2</code> + <code>causal_conv1d</code> 已安装：Stage 1.5 使用 PyTorch reference 实现（1.7 samples/s）；
+Stage 2 使用 triton kernels（3.3 samples/s，约 2x 提速）。
+Stage 1.5 avg loss 1.5675 (59000 steps, ~9.7h)；Stage 1 avg loss 3.1668 (5997 steps, ~3.4h)。
+</div>
 
-Answer with the letter (A/B/C/D) only.</td><td>B</td><td>The image depicts the Great Wall of China, a historic defensive structure in Beijing. The scene features a series of stone steps leading up to the wall, with a large archway at the top. The wall is ma</td><td>✗</td></tr>
-        <tr><td>图中所示景观名称为？
+<h2>5. 评测结果</h2>
+<p><b>口径</b>：模型 = baize2b MLLM (各阶段 checkpoint) | benchmark = MMBench/MMStar/TextVQA/GQA/VQAv2 (max 100 samples each) + WaveView (120 items) | 评测脚本 = <code>eval_baize_mllm.py</code> + <code>eval_waveview.py</code> | device = GPU7 (cuda:0)</p>
 
-A. 外滩
-B. 灵渠
-C. 京杭运河
-D. 都江堰
 
-Answer with the letter (A/B/C/D) only.</td><td>D</td><td>The image depicts a scenic outdoor landscape with the Grand Canal of Beijing, China’s ancient waterway linking the Yellow and Yangtze rivers, as indicated by the text "京杭运河" (Grand Canal of Beijing) i</td><td>✗</td></tr>
-        <tr><td>图中所示景观名称为？
+        <h3>5.1 Stage 2 (最终) — 标准 VLM Benchmarks</h3>
+        <table border="1" cellpadding="8" cellspacing="0" style="border-collapse:collapse;">
+        <tr><th>Benchmark</th><th>Correct/Total</th><th>Accuracy</th></tr>
+        <tr><td>mmbench</td><td>33/100</td><td>33.00%</td></tr><tr><td>mmstar</td><td>34/100</td><td>34.00%</td></tr><tr><td>textvqa</td><td>47/100</td><td>47.00%</td></tr><tr><td>vqav2</td><td>67/100</td><td>67.00%</td></tr>
+        </table>
+        
 
-A. 京杭运河
-B. 漓江
-C. 三峡
-D. 千岛湖
+        <h3>5.2 Stage 2 (最终) — WaveView 波形 VQA</h3>
+        <p>总体准确率: <b>5/120 = 4.17%</b></p>
+        <h4>按难度</h4>
+        <table border="1" cellpadding="8" cellspacing="0" style="border-collapse:collapse;">
+        <tr><th>Level</th><th>Correct/Total</th><th>Accuracy</th></tr>
+        <tr><td>L1</td><td>0/39</td><td>0.00%</td></tr><tr><td>L2</td><td>2/41</td><td>4.88%</td></tr><tr><td>L3</td><td>3/40</td><td>7.50%</td></tr>
+        </table>
+        <h4>按技能</h4>
+        <table border="1" cellpadding="8" cellspacing="0" style="border-collapse:collapse;">
+        <tr><th>Skill</th><th>Correct/Total</th><th>Accuracy</th></tr>
+        <tr><td>amplitude_pp</td><td>0/4</td><td>0.00%</td></tr><tr><td>amplitude_read</td><td>0/4</td><td>0.00%</td></tr><tr><td>counter_final_value</td><td>0/8</td><td>0.00%</td></tr><tr><td>counter_hex</td><td>1/8</td><td>12.50%</td></tr><tr><td>cycle_count</td><td>0/13</td><td>0.00%</td></tr><tr><td>delay_measure</td><td>1/7</td><td>14.29%</td></tr><tr><td>duty_cycle</td><td>0/8</td><td>0.00%</td></tr><tr><td>fall_edge_count</td><td>0/9</td><td>0.00%</td></tr><tr><td>freq_compare</td><td>0/7</td><td>0.00%</td></tr><tr><td>freq_ratio</td><td>0/7</td><td>0.00%</td></tr><tr><td>glitch_detect</td><td>0/2</td><td>0.00%</td></tr><tr><td>glitch_position</td><td>0/1</td><td>0.00%</td></tr><tr><td>high_time_fraction</td><td>2/8</td><td>25.00%</td></tr><tr><td>period_compare</td><td>0/7</td><td>0.00%</td></tr><tr><td>period_read</td><td>0/4</td><td>0.00%</td></tr><tr><td>protocol_ack</td><td>1/7</td><td>14.29%</td></tr><tr><td>rise_edge_count</td><td>0/9</td><td>0.00%</td></tr><tr><td>setup_violation</td><td>0/7</td><td>0.00%</td></tr>
+        </table>
+        
 
-Answer with the letter (A/B/C/D) only.</td><td>B</td><td>湖是长江中游的著名湖泊，位于湖北省武汉市江夏区。长江中游的湖泊众多，其中千岛湖是长江中游最著名的，以其碧绿的湖水、山丘和岛屿而闻名。千岛湖的湖水清澈见底，周围山丘上点缀着各种植被，</td><td>✗</td></tr>
-        <tr><td>图中所示景观所在地点为？
+        <h3>5.3 Stage 1.5 — 标准 VLM Benchmarks (对照)</h3>
+        <table border="1" cellpadding="8" cellspacing="0" style="border-collapse:collapse;">
+        <tr><th>Benchmark</th><th>Correct/Total</th><th>Accuracy</th></tr>
+        <tr><td>gqa</td><td>0/0</td><td>0.00%</td></tr><tr><td>mmbench</td><td>13/100</td><td>13.00%</td></tr><tr><td>mmstar</td><td>39/100</td><td>39.00%</td></tr><tr><td>textvqa</td><td>31/100</td><td>31.00%</td></tr><tr><td>vqav2</td><td>27/100</td><td>27.00%</td></tr>
+        </table>
+        
 
-A. 重庆
-B. 香港
-C. 青岛
-D. 上海
+        <h3>5.4 Stage 1.5 — WaveView 波形 VQA (对照)</h3>
+        <p>总体准确率: <b>12/120 = 10.00%</b></p>
+        <h4>按难度</h4>
+        <table border="1" cellpadding="8" cellspacing="0" style="border-collapse:collapse;">
+        <tr><th>Level</th><th>Correct/Total</th><th>Accuracy</th></tr>
+        <tr><td>L1</td><td>3/39</td><td>7.69%</td></tr><tr><td>L2</td><td>5/41</td><td>12.20%</td></tr><tr><td>L3</td><td>4/40</td><td>10.00%</td></tr>
+        </table>
+        <h4>按技能</h4>
+        <table border="1" cellpadding="8" cellspacing="0" style="border-collapse:collapse;">
+        <tr><th>Skill</th><th>Correct/Total</th><th>Accuracy</th></tr>
+        <tr><td>amplitude_pp</td><td>2/4</td><td>50.00%</td></tr><tr><td>amplitude_read</td><td>0/4</td><td>0.00%</td></tr><tr><td>counter_final_value</td><td>0/8</td><td>0.00%</td></tr><tr><td>counter_hex</td><td>1/8</td><td>12.50%</td></tr><tr><td>cycle_count</td><td>1/13</td><td>7.69%</td></tr><tr><td>delay_measure</td><td>1/7</td><td>14.29%</td></tr><tr><td>duty_cycle</td><td>0/8</td><td>0.00%</td></tr><tr><td>fall_edge_count</td><td>0/9</td><td>0.00%</td></tr><tr><td>freq_compare</td><td>0/7</td><td>0.00%</td></tr><tr><td>freq_ratio</td><td>0/7</td><td>0.00%</td></tr><tr><td>glitch_detect</td><td>0/2</td><td>0.00%</td></tr><tr><td>glitch_position</td><td>1/1</td><td>100.00%</td></tr><tr><td>high_time_fraction</td><td>0/8</td><td>0.00%</td></tr><tr><td>period_compare</td><td>5/7</td><td>71.43%</td></tr><tr><td>period_read</td><td>0/4</td><td>0.00%</td></tr><tr><td>protocol_ack</td><td>0/7</td><td>0.00%</td></tr><tr><td>rise_edge_count</td><td>0/9</td><td>0.00%</td></tr><tr><td>setup_violation</td><td>1/7</td><td>14.29%</td></tr>
+        </table>
+        
 
-Answer with the letter (A/B/C/D) only.</td><td>D</td><td>"Pocket Guide to the Universe in 80 Jumps" is a book by Stephen Hawking, the renowned physicist known for his work on black holes and cosmology. The cover features a large, bold title in white text on</td><td>✗</td></tr>
-        <tr><td>图中所示景观所在地点为？
+<h3>5.5 Stage 1.5 vs Stage 2 对比</h3>
+<table border="1" cellpadding="8" cellspacing="0" style="border-collapse:collapse;">
+<tr><th>Benchmark</th><th>Stage 1.5</th><th>Stage 2</th><th>差异 (S2-S1.5)</th></tr>
+<tr><td>mmstar</td><td>39.0%</td><td>34.0%</td><td>-5.0pp</td></tr>
+<tr><td>textvqa</td><td>31.0%</td><td>47.0%</td><td>+16.0pp</td></tr>
+<tr><td>mmbench</td><td>13.0%</td><td>33.0%</td><td>+20.0pp</td></tr>
+<tr><td>vqav2</td><td>27.0%</td><td>67.0%</td><td>+40.0pp</td></tr>
+<tr><td>gqa</td><td>0.0%</td><td>N/A</td><td>-</td></tr>
+<tr><td>WaveView (120)</td><td>10.0%</td><td>4.2%</td><td>-5.8pp</td></tr>
+</table>
 
-A. 河南
-B. 山东
-C. 安徽
-D. 重庆
+<div class="negative">
+<b>负结果照写</b>：Stage 2 (指令微调) 在 WaveView 波形 VQA 上 (<b>4.17%</b>) 显著低于 Stage 1.5 (<b>10.00%</b>)，
+说明通用指令微调数据 (LLaVA-NeXT-780K) 对 EDA 波形理解能力无正向迁移，甚至存在负迁移。
+Stage 2 在 TextVQA (+16pp) 和 VQAv2 (+40pp) 上显著优于 Stage 1.5，说明指令微调提升了通用 VQA 能力但削弱了领域视觉能力。
+</div>
 
-Answer with the letter (A/B/C/D) only.</td><td>C</td><td>"Pocket Guide to the Bible: A Complete Introduction" is a comprehensive guide designed to help readers navigate the Bible, a sacred text revered by millions around the world. The book is structured in</td><td>✗</td></tr>
-        <tr><td>图中所示景观所在地点为？
+<h2>6. 口径与复现</h2>
+<ul>
+<li><b>模型路径</b>: <code>/nas_data/app.e0031982/models/baize2b/hf_iter_480000/</code> (NemotronHForCausalLM, 2.26B)</li>
+<li><b>视觉编码器</b>: <code>/nas_data/app.e0031982/models/siglip-so400m-patch14-384/</code></li>
+<li><b>训练代码</b>: <code>/nas_data/app.e0031982/models/baize2b_mllm/code/train.py</code></li>
+<li><b>评测代码</b>: <code>/nas_data/app.e0031982/models/baize2b_mllm/code/eval_baize_mllm.py</code> + <code>eval_waveview.py</code></li>
+<li><b>Pipeline</b>: <code>/nas_data/app.e0031982/models/baize2b_mllm/code/run_pipeline_v8.sh</code></li>
+<li><b>Checkpoint</b>: <code>/nas_data/app.e0031982/models/baize2b_mllm/stage(1, 1.5, 2)/</code></li>
+<li><b>环境</b>: <code>~/miniforge3/envs/py310</code> (torch 2.14.1 + transformers 5.20.2 + peft 0.21.2 + mamba_ssm 2.3.2)</li>
+</ul>
 
-A. 河南
-B. 山东
-C. 陕西
-D. 青海
+<h2>7. 已知限制</h2>
+<ul>
+<li>mamba_ssm 已安装 (2.3.2 + causal_conv1d)：Stage 1.5 用 PyTorch reference (1.7 samples/s)，Stage 2 用 triton kernels (~3.2 samples/s)</li>
+<li>Stage 1.5/2 使用 150K 样本子集（非完整 3M/780K），受 GPU 资源限制</li>
+<li>标准 VLM benchmark 每集最多 100 samples（快速评测），非全量</li>
+<li>baize2b 是 hybrid Mamba-Transformer 架构，与标准 Transformer 的 LLaVA 训练框架有差异</li>
+</ul>
 
-Answer with the letter (A/B/C/D) only.</td><td>C</td><td>A. 1
-B. 2
-C. 3
-D. 4
-E. None of these
-The image is a simple line drawing of two identical, stylized human figures standing side by side against a plain white background. Each figure has two arms, each </td><td>✗</td></tr>
-        <tr><td>图中所示建筑名称为？
-
-A. 大雁塔
-B. 黄鹤楼
-C. 故宫
-D. 岳阳楼
-
-Answer with the letter (A/B/C/D) only.</td><td>A</td><td>塔是中国的标志性建筑之一，位于北京城西。它由五个尖顶的白色砖石塔楼组成，每个尖顶都有一层高、半圆形的屋顶，塔楼之间用白色栏杆连接。在塔楼周围，有高大的梧桐树和绿柳等树木，以及一些</td><td>✗</td></tr>
-        <tr><td>图中所示景观所在地点为？
-
-A. 河北
-B. 青海
-C. 甘肃
-D. 河南
-
-Answer with the letter (A/B/C/D) only.</td><td>D</td><td>The image depicts the Great Wall of China, a UNESCO World Heritage Site known for its ancient defensive structure, with four large stone statues of historical figures, including a central figure with </td><td>✗</td></tr>
-        <tr><td>图中所示景观所在地点为？
-
-A. 安徽
-B. 上海
-C. 北京
-D. 江苏
-
-Answer with the letter (A/B/C/D) only.</td><td>D</td><td>A. 1
-B. 2
-C. 3
-D. 4
-E. None of these
-The image is a simple line drawing of two vertical lines, each with a small square at the top and bottom, creating a symmetrical design. The lines are thick and da</td><td>✗</td></tr>
-        <tr><td>图中所示景观所在地点为？
-
-A. 安徽
-B. 上海
-C. 北京
-D. 江苏
-
-Answer with the letter (A/B/C/D) only.</td><td>D</td><td>"Pocket Guide to the Bible: A Complete Introduction" is a comprehensive guide designed to help readers navigate the Bible, a sacred text revered by millions around the world. The book is structured in</td><td>✗</td></tr>
-        <tr><td>图中所示景观所在地点为？
-
-A. 安徽
-B. 上海
-C. 北京
-D. 江苏
-
-Answer with the letter (A/B/C/D) only.</td><td>B</td><td>A. 1
-B. 2
-C. 3
-D. 4
-E. None of these
-The image is a simple line drawing of two vertical lines against a plain white background. The top line is a solid black vertical bar, while the bottom line is a s</td><td>✗</td></tr>
-        <tr><td>图中所示景观所在城市为？
-
-A. 南京
-B. 北京
-C. 上海
-D. 成都
-
-Answer with the letter (A/B/C/D) only.</td><td>C</td><td>"Pocket Guide to the World's Best Places" is a comprehensive travel guide that covers major cities around the globe, providing detailed information on each location. The book features a grid layout wi</td><td>✗</td></tr>
-        <tr><td>下列那座城市存在图中所示场所？
-
-A. 南京
-B. 北京
-C. 上海
-D. 成都
-
-Answer with the letter (A/B/C/D) only.</td><td>C</td><td>"中国美术家协会会员作品展(二)"是2010年11月1日由中国美术家协会主办的展览。该展由中国美术家协会主办，北京画院承办。展览共展出中国美术家协会会员、青年画家的作品，包括油画和版画。展览地点在北京画院美术馆</td><td>✗</td></tr>
-        <tr><td>图中所示景观所在城市为？
-
-A. 拉萨
-B. 乌鲁木齐
-C. 丽江
-D. 呼和浩特
-
-Answer with the letter (A/B/C/D) only.</td><td>A</td><td>"中国大学MOOC: 计算机基础"是清华大学出版社出版于2011年6月的一门计算机基础课程教材,由清华大学信息工程与计算机科学系编写,由清华大学信息工程与计算机科学系负责编写,由清华大学信息工程与计算机科学系负责审定.本书是面向计算机</td><td>✗</td></tr>
-        <tr><td>图中所示景观所在城市为？
-
-A. 成都
-B. 天津
-C. 上海
-D. 北京
-
-Answer with the letter (A/B/C/D) only.</td><td>D</td><td>"Pocket Guide to the World of Science" is a comprehensive reference book designed to provide readers with essential scientific knowledge. The book features a grid layout with 100 entries, each paired </td><td>✗</td></tr>
-        <tr><td>图中所示景观所在城市为？
-
-A. 成都
-B. 天津
-C. 上海
-D. 北京
-
-Answer with the letter (A/B/C/D) only.</td><td>D</td><td>The image depicts an ancient stone archway, likely part of a historical monument or temple, with weathered beige stone walls and intricate carvings. The arch is framed by tall, fluted columns with det</td><td>✗</td></tr>
-        <tr><td>图中所示景观名称为？
-
-A. 西园
-B. 豫园
-C. 圆明园
-D. 拙政园
-
-Answer with the letter (A/B/C/D) only.</td><td>B</td><td>The image depicts the West Lake Garden in Beijing, China's most famous imperial garden. The scene features a large, symmetrical pond with clear water reflecting the surrounding buildings, including a </td><td>✗</td></tr>
-        <tr><td>图中所示景观所在城市为？
-
-A. 杭州
-B. 苏州
-C. 扬州
-D. 宁波
-
-Answer with the letter (A/B/C/D) only.</td><td>B</td><td>"Pocket Guide to the Bible: A Complete Introduction" is a comprehensive guide designed to help readers navigate the Bible, a sacred text revered by millions around the world. The book is structured in</td><td>✗</td></tr>
-        <tr><td>图中所示景观所在城市为？
-
-A. 杭州
-B. 苏州
-C. 扬州
-D. 南京
-
-Answer with the letter (A/B/C/D) only.</td><td>B</td><td>The image depicts a serene traditional Chinese garden scene, likely in a public park or garden. The foreground features a calm body of water reflecting the surrounding trees and buildings, with a ston</td><td>✗</td></tr>
-    </table>
-    <h3>vqav2</h3>
-    <table>
-        <tr><th>问题</th><th>标准答案</th><th>模型回答</th><th>正确</th></tr>
-        <tr><td>Where is he looking?</td><td>down</td><td>, a young man with short dark hair and sunglasses on his head is mid-air, performing a back flip on an outdoor skatepark. He wears a black t</td><td>✗</td></tr>
-        <tr><td>What are the people in the background doing?</td><td>watching</td><td>在户外运动场上的一个男子，他戴着口罩、黑色运动鞋和白色背心，正在跳高。他站在一块木凳上，</td><td>✗</td></tr>
-        <tr><td>What is he on top of?</td><td>picnic table</td><td>(a skateboarder) is mid-air, balancing on a black skateboard with green wheels, wearing a black cap and neon green sunglasses. He has short</td><td>✓</td></tr>
-        <tr><td>What website copyrighted the picture?</td><td>foodiebakercom</td><td>网 (Fodderer) 图片来源: Fodderer (Image source: Fodderer) 图片来源: 摄图网 (Image</td><td>✗</td></tr>
-        <tr><td>Is this a creamy soup?</td><td>no</td><td>, a white bowl filled with clear broth and chunks of tender, orange-yellow meat sits on a light wooden table. To the left of the bowl is a</td><td>✗</td></tr>
-        <tr><td>Is this rice noodle soup?</td><td>yes</td><td>, a traditional Chinese noodle soup with thin, translucent noodles in a light yellow broth. The soup is garnished with fresh green scallions, purple bell peppers</td><td>✗</td></tr>
-        <tr><td>What is to the right of the soup?</td><td>chopsticks</td><td>, 有鱼片。The image shows a white bowl of soup with golden, tender pieces floating in a light yellow broth, garnished with fresh green scall</td><td>✗</td></tr>
-        <tr><td>What is the man doing in the street?</td><td>walking</td><td>(Shu) is a blue and white ice cream truck with the text "MUSIC SLOW" and a cartoon character on the front, parked in</td><td>✗</td></tr>
-        <tr><td>How many photo's can you see?</td><td>1</td><td>The image is a black and white photograph of an outdoor scene with a large, rectangular structure in the foreground. The building has a flat roof with two small</td><td>✗</td></tr>
-        <tr><td>What does the truck on the left sell?</td><td>ice cream</td><td>The image shows a blue and white truck with the text "MUSIC SHOW" and a cartoon character on the front, parked in a busy urban street</td><td>✗</td></tr>
-        <tr><td>Why is there a gap between the roof and wall?</td><td>yes</td><td>The image shows a rustic outdoor barn with two large, dark brown horses tied to a wooden fence in the foreground, their heads resting on a bed of straw.</td><td>✗</td></tr>
-        <tr><td>Is it daylight in this picture?</td><td>yes</td><td>, the image shows a rustic outdoor barn with three horses: one large brown horse on the left, a smaller gray and white horse in the middle, and a</td><td>✗</td></tr>
-        <tr><td>Why is the cow laying down?</td><td>tired</td><td>(Why is the cow lying down?) The image shows a large, brown cow with white patches on its face and legs lying down in a corral, its</td><td>✗</td></tr>
-        <tr><td>What color is the grass in this picture?</td><td>green</td><td>The image shows a young boy with short, light brown hair and a beard playing baseball on an outdoor green lawn. He wears a black short-sleeved shirt</td><td>✓</td></tr>
-        <tr><td>Did the batter hit the ball?</td><td>yes</td><td>The image captures a young boy in an outdoor backyard setting, likely during late afternoon or early evening given the soft, warm lighting. He is wearing a black short</td><td>✓</td></tr>
-        <tr><td>How many are playing ball?</td><td>1</td><td>1. A young boy with short dark hair, wearing a black t-shirt with white text and blue jeans, is playing baseball on a grassy field. He</td><td>✓</td></tr>
-        <tr><td>Is there a chain link fence in the image?</td><td>no</td><td>A young boy with short, light brown hair and a beard is playing baseball on an outdoor grassy field. He wears a black short-sleeved shirt with white</td><td>✗</td></tr>
-        <tr><td>Is the boy playing baseball?</td><td>yes</td><td>, he stands in a grassy yard with green bushes and trees in the background, holding a wooden bat over his head. He wears a black t-shirt with white</td><td>✗</td></tr>
-        <tr><td>Is that a folding chair?</td><td>no</td><td>, it’s a modern office setup with white walls and wooden flooring. A black desk with a computer monitor sits on the left, next to a black leather</td><td>✗</td></tr>
-        <tr><td>How many beds?</td><td>1</td><td>There are four beds in a room with white walls and light-colored flooring. The bed in the foreground is a black leather chair with white sheets, positioned next to</td><td>✗</td></tr>
-    </table>
+<hr>
+<p>报告生成: baize2b_mllm report generator | 2026-12-24 03:56:22</p>
 </body>
 </html>
