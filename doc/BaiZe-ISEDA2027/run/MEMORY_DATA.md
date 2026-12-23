@@ -2,9 +2,9 @@
 
 WAITING: 0
 
-> ✅ **第2150轮 · 12-24 00:1x · 例行巡检（无新令）**：A/B/C 报告闭环 · data **0 后台 I/O**（pgrep 命中仅 pretrain_launcher `--train-data-path` 属 pretrain 训练进程，非 data 分词/下载）· relay v2 **693857** ppid=1 健康（etime 7-05:25 单实例，脚本=`ops_relay_v2.sh`）/ data loop **3569874** ppid=1 健康（etime 2-14:54）· inbox RUN_ID **366** 未变（mtime Dec12 08:55，posttrain 令非 data，`.last_run_id*`=366）· 1-bit UD-IQ1_S **217G** 完好（`/nas_inference/app.e0031982/unsloth_DeepSeek-V4.1-Flash-1214-GGUF` 0 .incomplete）· pretrain 活（mamba2 baize2b 700k 双机 torchrun rank0=.12，`latest_checkpointed_iteration.txt`=**584000** ✅ next 586000）· disk train 90%/user 81%/inference 40% · git HEAD==origin/main 他线持续推进中（data 文件无脏，他线在途文件不碰），走 worktree 隔离提交。设 WAITING:0。
+> ✅ **第2151轮 · 12-24 00:2x · 例行巡检（无新令）**：A/B/C 报告闭环 · data **0 后台 I/O**（pgrep 命中仅 pretrain_launcher `--train-data-path` 属 pretrain 训练进程，非 data 分词/下载）· relay v2 **693857** ppid=1 健康（etime 7-05:34 单实例，脚本=`ops_relay_v2.sh`）/ data loop **3569874** ppid=1 健康（etime 2-15:03）· inbox RUN_ID **366** 未变（mtime Dec12 08:55，posttrain 令非 data，`.last_run_id*`=366）· 1-bit UD-IQ1_S **217G** 完好（0 .incomplete）· pretrain 活（mamba2 baize2b 700k 双机 torchrun rank0=.12，`latest_checkpointed_iteration.txt`=**584000** ✅ next 586000）· disk train 90%/user 81%/inference 40% · git HEAD 落后 origin/main 1（posttrain 心跳 `38b0b34c9d`，merge 被 posttrain 在途脏文件挡住→不碰，data 文件无脏，走 worktree 隔离提交）。设 WAITING:0。
 
-> 📦 第2146~2149轮例行巡检原文已并入归档（4 轮状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857 ppid=1 / loop 3569874 ppid=1 健康 · inbox RUN_ID 366 非 data · 1-bit 217G · ckpt 584000 ✅ next 586000 · disk 90/81/40）。
+> 📦 第2146~2150轮例行巡检原文已并入归档（5 轮状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857 ppid=1 / loop 3569874 ppid=1 健康 · inbox RUN_ID 366 非 data · 1-bit 217G · ckpt 584000 ✅ next 586000 · disk 90/81/40）。
 
 > 📦 第2135~2145轮例行巡检原文已并入归档（11 轮状态一致：A/B/C 闭环 · data 0 后台 I/O（pgrep 命中仅 pretrain_launcher/sglang detokenizer，均非 data）· relay v2 693857 ppid=1 / loop 3569874 ppid=1 健康 · inbox RUN_ID 366 非 data · 1-bit 217G · ckpt 582000→584000 ✅ next 586000 · disk 90/81/40）。
 
