@@ -2,9 +2,9 @@
 
 WAITING: 0
 
-> ✅ **第2024轮 · 12-23 13:1x · 例行巡检（无新令）**：状态与第2023轮一致——A/B/C 报告闭环 · data **0 后台 I/O**（S3 分词暂停，等 S2 完成 ~2027-01-03）· relay v2 **693857** ppid=1 健康（`ops_relay_v2.sh` 单实例）/ data loop **3569874** ppid=1 健康 · inbox RUN_ID **366** 未变（mtime Dec12 08:55 非 data）· 1-bit UD-IQ1_S **217G** 完好（0 `.incomplete`）· pretrain 活（mamba2 700k 双机 torchrun rank0 2003902 · ckpt **578000** ✅ next 580000）。disk train 90%/user 81%/inference 40% · git HEAD==origin/main（de7b1fea9e，他线 MEMORY_POSTTRAIN/VISION 等脏文件不碰，隔离 index 提交）。设 WAITING:0。
+> ✅ **第2025轮 · 12-23 13:2x · 例行巡检（无新令）**：状态与第2024轮一致——A/B/C 报告闭环 · data **0 后台 I/O**（S3 分词暂停，等 S2 完成 ~2027-01-03）· relay v2 **693857** ppid=1 健康（`ops_relay_v2.sh` 单实例）/ data loop **3569874** ppid=1 健康 · inbox RUN_ID **366** 未变（mtime Dec12 08:55 非 data）· 1-bit UD-IQ1_S **217G** 完好（0 `.incomplete`）· pretrain 活（mamba2 700k 双机 torchrun rank0 2003902 · ckpt **578000** ✅ next 580000）。disk train 90%/user 81%/inference 40% · 他线 harness/posttrain/vision 推进中，本线 MEMORY_DATA 脏文件不碰、隔离 index 提交。设 WAITING:0。
 
-> 📦 第2022~2023轮例行巡检原文已并入归档（状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857/loop 3569874 健康 · inbox RUN_ID 366 非 data · 1-bit 217G · ckpt 578000 ✅ next 580000 · disk 90/81/40）。
+> 📦 第2022~2024轮例行巡检原文已并入归档（状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857/loop 3569874 健康 · inbox RUN_ID 366 非 data · 1-bit 217G · ckpt 578000 ✅ next 580000 · disk 90/81/40）。
 
 > 📦 第1850~2021轮例行巡检原文已并入归档（~170 轮状态一致：A/B/C 闭环 · data 0 后台 I/O · ckpt 572000→578000 ✅ next 580000 · relay v2 693857 / data loop 3569874 健康 · inbox RUN_ID 366 非 data · 1-bit 217G · S3 暂停 · disk 90/81/40）。
 
