@@ -1,8 +1,8 @@
   WAITING: 0
 
-  > 🚀 opencode session 2026-12-23 12:47 · **🔴 12-21 用户令·MLLM Stage 2 运行中 (step 37500/150000, 25.0%, 3.5 samples/s, ETA ~Dec 23 21:45) · 全自动 pipeline 运行中**：
-  > **Stage 2**：step 37500/150000 · 3.5 samples/s · loss 正常波动 (0.17–3.75, instruction tuning diverse data) · checkpoint-36000 已存 · 剩余 112500 step ≈ 8.9h → ETA Dec 23 ~21:45（训练）+ eval 1-2h → 全 pipeline ~Dec 24 00:30。
-  > **全自动 pipeline** `run_stage2_and_eval.sh` (PID 997668, ppid=1)：Stage 2 train → 5-benchmark eval (MMStar/TextVQA/GQA/MMBench/VQAv2, max 100 each) → WaveView eval (120 items) → Stage 1.5 对照 eval → `generate_report.py` → `reports/report_baize2b_mllm_eval_zh.html`。无需人工干预。
+  > 🚀 opencode session 2026-12-23 13:16 · **🔴 12-21 用户令·MLLM Stage 2 运行中 (step 44000/150000, 29.3%, 3.6 samples/s, ETA ~Dec 23 21:30) · 全自动 pipeline 运行中**：
+  > **Stage 2**：step 44000/150000 · 3.6 samples/s · loss 正常波动 (0.17–2.54, instruction tuning diverse data) · checkpoint-44000 已存 (stage2.0/) · 剩余 106000 step ≈ 8.2h → ETA Dec 23 ~21:30（训练）+ eval 1-2h → 全 pipeline ~Dec 24 00:00。
+  > **全自动 pipeline** `run_stage2_and_eval.sh` (PID 997668, ppid=1, etime 3h42m)：Stage 2 train → 5-benchmark eval (MMStar/TextVQA/GQA/MMBench/VQAv2, max 100 each) → WaveView eval (120 items) → Stage 1.5 对照 eval → `generate_report.py` → `reports/report_baize2b_mllm_eval_zh.html`。无需人工干预。
   > **Benchmark 预下载**：mmstar ✅ / gqa ✅ / mmbench ✅ / textvqa ✅ / vqav2 ⏳ (40/68 files, ~10GB, ETA ~5min)。训练完成前全部就绪。
   > **Stage 1.5 ✅ 完成**：step 59000/59000 · avg loss 1.5675 · ~9.7h · checkpoint-59000。
   > **Stage 1 ✅ 完成**：step 5997/5997 · avg loss 3.1668 · ~3.4h · checkpoint-5997。
@@ -46,13 +46,13 @@
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | **🔴 12-21 用户令·MLLM Stage 1 ✅ · Stage 1.5 ✅ · Stage 2 运行中 (step 37500/150000, 25.0%, 3.5 samples/s, ETA ~Dec 23 21:45) · 全自动 pipeline (train→eval→report) · 12-19 用户令全部交付 ✅** |
+| PHASE | **🔴 12-21 用户令·MLLM Stage 1 ✅ · Stage 1.5 ✅ · Stage 2 运行中 (step 44000/150000, 29.3%, 3.6 samples/s, ETA ~Dec 23 21:30) · 全自动 pipeline (train→eval→report) · 12-19 用户令全部交付 ✅** |
 | WAITING | 0 |
-| 已完成 | **Stage 1 ✅** (5997 steps, loss 3.17) · **Stage 1.5 ✅** (59000 steps, loss 1.57, ~9.7h) · Stage 2 (step 37500/150000, checkpoint-36000) · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
-| 当前动作 | Stage 2 LoRA 训练 (PID 997668 pipeline / 训练子进程 PID 1000411 在 GPU7, step 37500/150000, 3.5 samples/s) · benchmark 预下载 4/5 done (vqav2 40/68 files) · `run_stage2_and_eval.sh` 全自动：train→5-benchmark eval→WaveView eval→Stage 1.5 对照→report |
-| 下一步 | ① Stage 2 ETA Dec 23 ~21:45 · ② 自动 5-benchmark eval (MMStar/TextVQA/GQA/MMBench/VQAv2) · ③ 自动 WaveView eval · ④ 自动 Stage 1.5 对照 eval · ⑤ 自动 `generate_report.py` → `reports/report_baize2b_mllm_eval_zh.html` · ⑥ 旧活跃令仍 ✅ |
-| 阻塞 | 无。fast triton kernels 已生效 (3.5 samples/s)。全自动 pipeline 运行中。 |
-| 更新 | **2026-12-23 12:47**：Stage 2 step 37500/150000 (25.0%) · 3.5 samples/s · loss 正常 (0.17–3.75) · checkpoint-36000 · GPU7 (21.8GB, 99% util) · load~174 · RAM 657GB avail · /nas_data 18TB free · pipeline PID 997668 全自动运行中。 |
+| 已完成 | **Stage 1 ✅** (5997 steps, loss 3.17) · **Stage 1.5 ✅** (59000 steps, loss 1.57, ~9.7h) · Stage 2 (step 44000/150000, checkpoint-44000 in stage2.0/) · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
+| 当前动作 | Stage 2 LoRA 训练 (PID 997668 pipeline / 训练子进程 PID 1000411 在 GPU7, step 44000/150000, 3.6 samples/s) · benchmark 预下载 4/5 done (vqav2 40/68 files) · `run_stage2_and_eval.sh` 全自动：train→5-benchmark eval→WaveView eval→Stage 1.5 对照→report |
+| 下一步 | ① Stage 2 ETA Dec 23 ~21:30 · ② 自动 5-benchmark eval (MMStar/TextVQA/GQA/MMBench/VQAv2) · ③ 自动 WaveView eval · ④ 自动 Stage 1.5 对照 eval · ⑤ 自动 `generate_report.py` → `reports/report_baize2b_mllm_eval_zh.html` · ⑥ 旧活跃令仍 ✅ |
+| 阻塞 | 无。fast triton kernels 已生效 (3.6 samples/s)。全自动 pipeline 运行中。 |
+| 更新 | **2026-12-23 13:16**：Stage 2 step 44000/150000 (29.3%) · 3.6 samples/s · loss 正常 (0.17–2.54) · checkpoint-44000 (stage2.0/) · GPU7 (13.4GB, 100% util) · load~180 · RAM 657GB avail · /nas_data 18TB free · pipeline PID 997668 全自动运行中。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
