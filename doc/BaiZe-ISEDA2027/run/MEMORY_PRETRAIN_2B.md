@@ -6,7 +6,7 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（17:19·12-23·例行巡检·无新令）**：训练健康·**0 nan/0 skip**（master log `/tmp/baize_s1_baize2b_master.log` Step Time 7.75-8.03s·GPU 903-935 TFLOP/s/GPU·mtime 17:19 持续写·iter~581k 推算·0 NaN/0 Inf）·ckpt **580000 ✅**（14:04）·hf_iter_580000 ✅·GGUF ✅·下个 ckpt 582000·**L1 580k ✅ Avg=61.0%**·L2 570k DONE AVG 21.50%·**L2 580k gsm8k ✅ DONE 5/100=5.0%**（17:01:23）·**math 进行中 [25/100] acc=1/25=4.0%**（CPU ~40s/题·pred 恒退化=560k 同款·非新故障·后续 humaneval/mbpp/bbh/mmlu）·进程全活 ppid=1：relay v2 693857(ops_relay_v2.sh)/data loop 3569874 deepseek✅/pretrain loop 2403755/L1 autoq 1288663/L2 autoq 2611414/train.sh 1987411+torchrun rank0 2003902(.12)+.29 worker 1995247·inbox 无新令（mtime 12-12 08:55·RUN 366 已 SKIP）·disk 90%（23T free）·git 本线走 worktree 隔离提交。
+> 📋 **心跳（17:25·12-23·例行巡检·无新令）**：训练健康·**0 nan/0 skip**（master log `/tmp/baize_s1_baize2b_master.log` Step Time 7.70-8.38s·GPU 865-941 TFLOP/s/GPU·mtime 17:21:49 持续写·iter~581k 推算·0 NaN/0 Inf）·ckpt **580000 ✅**（14:04）·hf_iter_580000 ✅·GGUF ✅·下个 ckpt 582000·**L1 580k ✅ Avg=61.0%**·L2 570k DONE AVG 21.50%·**L2 580k gsm8k ✅ DONE 5/100=5.0%**（17:01:23）·**math 进行中 [31/100] acc=1/31=3.2%**（CPU ~40s/题·pred 恒退化=560k 同款·非新故障·后续 humaneval/mbpp/bbh/mmlu）·进程全活 ppid=1：relay v2 693857(ops_relay_v2.sh)/data loop 3569874 deepseek✅/pretrain loop 2403755/L1 autoq 1288663/L2 autoq 2611414/train.sh 1987411+torchrun rank0 2003902(.12)+.29 worker 1995247·inbox 无新令（mtime 12-12 08:55·RUN 366 已 SKIP）·disk 90%（23T free）·git 本线走 worktree 隔离提交。
 
 > 📦 12-23 17:16 例行巡检心跳已归档 → daily-memories/2026-12-23.md
 
@@ -124,4 +124,4 @@
 
 **当前数据口径**: TSV=`configs/blend_s2_preblend.tsv`(9src) · cursor=`cursor_offsets_350k_120shard.json` · 9src/120shard/web40/code40/math20
 
-**下一步**: 监控训练健康·ckpt 580000 ✅已落盘(14:04)·L1 580k ✅ COMPLETE Avg=61.0%(15:32)·L2 570k ✅六集全 DONE AVG=21.50%·L2 580k autoq 进行中(gsm8k [80/100] acc=5/80·后续 math/humaneval/mbpp/bbh/mmlu·pred 恒退化=560k 同款·非新故障)·下个 ckpt 582000·L2 580k 待 autoq 完成·无新令·例行巡检即可·git 本线走 worktree 隔离提交
+**下一步**: 监控训练健康·ckpt 580000 ✅已落盘(14:04)·L1 580k ✅ COMPLETE Avg=61.0%(15:32)·L2 570k ✅六集全 DONE AVG=21.50%·L2 580k autoq 进行中(gsm8k 5.0%✅·math [31/100] acc=3.2%·后续 humaneval/mbpp/bbh/mmlu·pred 恒退化=560k 同款·非新故障)·下个 ckpt 582000·L2 580k 待 autoq 完成·无新令·例行巡检即可·git 本线走 worktree 隔离提交
