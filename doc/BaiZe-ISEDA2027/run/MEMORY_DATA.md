@@ -2,7 +2,7 @@
 
 WAITING: 0
 
-> ✅ **第2157轮 · 12-24 00:51 · 例行巡检（无新令）**：A/B/C 报告闭环 · data **0 后台 I/O**（`pgrep tokenize|pre_blend|ckpt_exp|gen_blend` 命中仅 sglang::detokenizer ×2 + 本进程自身，均非 data）· relay v2 **693857** ppid=1 健康（etime 7-06:02 单实例）/ data loop **3569874** ppid=1 健康（etime 2-15:32）· inbox RUN_ID **366** 未变（Dec12 08:55，posttrain 令非 data）· 1-bit UD-IQ1_S **217G** 完好（GGUF 目录 0 .incomplete；全盘 2 个 .incomplete 属旧 HF cache jasperai/monet + Ultra-FineWeb，与 1-bit 无关）· pretrain 活（`iter_0584000` 最新 ✅ latest_checkpointed_iteration=584000 next 586000）· disk train 90%/user 81%/inference 40% · git HEAD==origin/main（8dc9c185ce，harness 已推进）。设 WAITING:0。
+> ✅ **第2158轮 · 12-24 00:59 · 例行巡检（无新令）**：A/B/C 报告闭环 · data **0 后台 I/O**（`pgrep tokenize|pre_blend|ckpt_exp|gen_blend` 命中仅 pretrain_launcher.py ×N（args 含 pre-blend 路径）+ 本进程自身，均非 data）· relay v2 **693857** ppid=1 健康（etime 7-06:08 单实例）/ data loop **3569874** ppid=1 健康（etime 2-15:37）· inbox RUN_ID **366** 未变（Dec12 08:55，posttrain 令非 data）· 1-bit UD-IQ1_S **217G** 完好（`/nas_inference/app.e0031982/unsloth_DeepSeek-V4.1-Flash-1214-GGUF/`）· pretrain 活（`latest_checkpointed_iteration=584000` ✅ next 586000，pretrain 心跳 iter~584920）· disk train 90%/user 81%/inference 40% · git HEAD==origin/main（6391d88164，harness 已推进）。设 WAITING:0。
 
 > 📦 第2146~2156轮例行巡检原文已并入归档（11 轮状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857 ppid=1 / loop 3569874 ppid=1 健康 · inbox RUN_ID 366 非 data · 1-bit 217G · ckpt 584000 ✅ next 586000 · disk 90/81/40）。
 
