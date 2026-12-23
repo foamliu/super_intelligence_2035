@@ -2,9 +2,9 @@
 
 WAITING: 0
 
-> ✅ **第2074轮 · 12-23 17:18 · 例行巡检（无新令）**：A/B/C 报告闭环 · data **0 后台 I/O**（无本线 tokenize/pre_blend/ckpt_exp/gen_blend 进程）· relay v2 **693857** ppid=1 健康（etime 6-22:30:39 单实例）/ data loop **3569874** ppid=1 健康 · inbox RUN_ID **366** 未变（Dec12 08:55 非 data 令，`.last_run_id.12`=366）· 1-bit UD-IQ1_S **217G** 完好（`/nas_inference/.../unsloth_DeepSeek-V4.1-Flash-1214-GGUF`）· pretrain 活（mamba2 700k 双机 torchrun rank0=2003902，hf_iter **580000** ✅ next 582000，checkpoints 292 目录）· disk train 90%/user 81%/inference 40% · git 已 `merge origin/main` 到 **659b5c72a7**（vision wake），behind=0，data 线文件干净他线脏不碰。设 WAITING:0。
+> ✅ **第2075轮 · 12-23 17:24 · 例行巡检（无新令）**：A/B/C 报告闭环 · data **0 后台 I/O**（无本线 tokenize/pre_blend/ckpt_exp/gen_blend 进程）· relay v2 **693857** ppid=1 健康（etime 6-22:36:51 单实例）/ data loop **3569874** ppid=1 健康（etime 2-08:05:50）· inbox RUN_ID **366** 未变（Dec12 08:55 非 data 令，`.last_run_id.12`=366）· 1-bit UD-IQ1_S **217G** 完好（`/nas_inference/app.e0031982/unsloth_DeepSeek-V4.1-Flash-1214-GGUF`）· pretrain 活（mamba2 700k 双机 torchrun，iter~581k，ckpt **580000** ✅ next 582000，L2 580k math 进行中 31/100=3.2%，0 nan/0 skip）· disk train 90%/user 81%/inference 40% · git HEAD==origin/main（**4e80ff9036**，behind=0，data 线文件干净他线脏不碰）。设 WAITING:0。
 
-> 📦 第2064~2073轮例行巡检原文已并入归档（10 轮状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857/loop 3569874 健康 · inbox RUN_ID 366 非 data · 1-bit 217G · ckpt 580000 ✅ next 582000 · disk 90/81/40；含 2070 轮 git 事故自曝与心跳重推）。
+> 📦 第2064~2074轮例行巡检原文已并入归档（11 轮状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857/loop 3569874 健康 · inbox RUN_ID 366 非 data · 1-bit 217G · ckpt 580000 ✅ next 582000 · disk 90/81/40；含 2070 轮 git 事故自曝与心跳重推）。
 
 > ⚠️ **第2070轮 git 事故自曝（隔离 index 仍卷进他线陈旧在途文件 · 已核终态无损 · 心跳重推）**：本轮用 `GIT_INDEX_FILE=/tmp/data_gitindex_2070` 隔离 index（read-tree origin/main + add MEMORY_DATA.md）提交，commit 结果仍含 3 文件——`MEMORY_VISION.md`（16:50→16:40 回滚）与 `daily-memories-vision/2026-12-23.md`（-11 行）被他线 vision 的**陈旧在途字节**卷进（根因待查：疑 `git commit` 对工作树 stat-dirty 文件隐式 add 或共享 `.git/index` 被并发污染）。**连锁**：harness 随后 `git add -A` 提交 `a231b373eb` ① 把 vision 两文件**重新修回** 16:50 正确态（`git diff 6a46412fd8 origin/main -- MEMORY_VISION.md daily-memories-vision/2026-12-23.md` = 空）② 但用其陈旧工作树把**我的 2070 心跳反向回滚成 2069**。**终态核验**：origin/main 上 vision 文件正确无损；我的 2070 心跳需重推（本轮用 worktree 隔离补推）。**教训（升级）**：本线提交改走 `git worktree add --detach /tmp/gitpush_data origin/main`（独立 worktree+index，完全隔离共享工作树），只 `git add -- <本线路径>` 后 commit+push；🚫 不再用共享工作树的 `GIT_INDEX_FILE` 直接 commit。
 
@@ -24,17 +24,7 @@ WAITING: 0
 
 > ✅ **第1849轮 · 12-22 22:50 · 例行巡检（无新令）**：ckpt 分析 A/B/C 报告闭环（`reports/report_ckpt_analysis_abc_zh.html` 23,879B 完好 · 3 内联 SVG · 数字追 `ckpt_exp*` JSON）· data 0 后台 I/O（无 tokenize/pre_blend/ckpt_exp/gen_blend 进程）· relay v2 **693857** ppid=1 健康（etime 6-03:55 单实例）/ data loop **3569874** ppid=1 健康（etime 1-13:24）· pretrain 活（rank0=.12 2003902 双机 torchrun，`latest_checkpointed_iteration=572000` ✅ next 574000）· inbox RUN_ID 366 未变（mtime Dec12 08:55，posttrain 令非 data）· disk train 90% / user 81% / inference 40% · git HEAD==origin/main（73b4533a80，0/0）· 他线脏文件不碰。设 WAITING:0。
 
-> 📦 第1848轮例行巡检原文（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · ckpt 572000 ✅ next 574000 · relay v2 693857 / data loop 3569874 健康 · inbox RUN_ID 366 非 data 令 · disk 40/81/90）已并入归档。
-
-> 📦 第1845/1846/1847轮例行巡检原文（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · ckpt 572000 ✅ next 574000 · relay v2 693857 / data loop 3569874 健康 · inbox RUN_ID 366 非 data 令 · disk 40/81/90）已并入下方归档指针。
-
-> 📦 第1844轮例行巡检原文（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · ckpt 572000 ✅ next 574000 · relay v2 693857 / data loop 3569874 健康 · inbox RUN_ID 366 非 data 令 · 1-bit 217G · disk 40/81/90）。
-
-> 📦 第1843轮例行巡检原文已归档 `daily-memories-data/2026-12-22.md`（状态一致：A/B/C 全量闭环 · data 0 后台 I/O · ckpt 572000 ✅ next 574000 · relay v2 693857 / data loop 3569874 健康 · inbox RUN_ID 366 非 data 令 · 1-bit 217G · disk 40/81/90）。
-
-> 📦 第1838~1840轮例行巡检原文已归档 `daily-memories-data/2026-12-22.md`（3 轮状态一致：A/B/C 全量闭环 · data 0 后台 I/O · ckpt 572000 ✅ next 574000 · relay v2 693857 / data loop 3569874 健康 · inbox RUN_ID 366 非 data 令 · 1-bit 217G · disk 40/81/90）。
-
-> 📦 第1764~1830轮例行巡检原文已归档 `daily-memories-data/2026-12-22.md`（~67 轮状态一致：A/B/C 全量闭环 · data 0 后台 I/O · ckpt 570000→572000 ✅ next 574000 · relay v2 693857 / data loop 3569874 健康 · inbox RUN_ID 366 非 data 令 · 1-bit 217G · disk 40/81/90）。
+> 📦 第1764~1848轮例行巡检原文已归档 `daily-memories-data/2026-12-22.md`（~85 轮状态一致：A/B/C 全量闭环 · data 0 后台 I/O · ckpt 570000→572000 ✅ next 574000 · relay v2 693857 / data loop 3569874 健康 · inbox RUN_ID 366 非 data 令 · 1-bit 217G · disk 40/81/90）。
 
 > 📦 第1758轮交付原文已归档：交付 ckpt 分析 A/B/C 中文 HTML 报告（用户令 12-22 wake1758，commit `a596b5c70f`）——`reports/report_ckpt_analysis_abc_zh.html` 23,879B · 3 内联 SVG · 0 script/CDN/外链 · 数字全追 `ckpt_expA_structure.json`+`ckpt_expBC_summary.json` 字段 · 含 mamba2 α 局限声明 · 纯 CPU 只读 JSON。
 
@@ -132,7 +122,7 @@ WAITING: 0
 ```
 PHASE:        例行巡检（A/B/C 已闭环，无新令）
   已完成:       ckpt 分析实验 A/B/C 全量闭环(2.2203B/323张量 · α 9点6.39→3.50→4.0-4.4无α<2 · ΔW 5对rel_delta1.95收敛未冻结) · **A/B/C 中文 HTML 报告(内联SVG) 12-22 ✅** · git 事故恢复 SUCCESS · cimi MCP 健康 · 1-bit UD-IQ1_S 下载(217G) · llama.cpp CPU 测速 · S3 调研报告 · D1+D2 全部完成 · CPU 微调工具调研 12-19 · ops relay v2 健康(PID 693857)
-                          当前动作:     例行巡检（第2074轮）：A/B/C 报告已闭环 + pretrain 训练进程活(mamba2 700k 双机, ckpt 580000 next 582000) + relay v2 693857 / data loop 3569874 健康 · data 0 后台 I/O · 1-bit 217G 完好
+                          当前动作:     例行巡检（第2075轮）：A/B/C 报告已闭环 + pretrain 训练进程活(mamba2 700k 双机, iter~581k, ckpt 580000 next 582000) + relay v2 693857 / data loop 3569874 健康 · data 0 后台 I/O · 1-bit 217G 完好
                          下一步:       等新用户令；S3 分词等 S2 完成(~2027-01-03)后恢复；1-bit 保持不动
                  阻塞:         无
 ```
