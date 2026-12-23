@@ -6,6 +6,8 @@
 
 > **WAITING: 0**
 
+> 📋 **心跳（02:17·12-24·例行巡检·无新令）**：训练健康·**0 nan/0 skip**（worker 末条 01:07:54 iter 585020·lm loss 1.4749·grad norm 0.085·LR 1.000e-3 WSD stable·skipped 0·nan 0）·**iter ≈ 585530**（口径 7.85s/步·master Step Time 7.63-8.57s·GPU 846-950 TFLOP/s/GPU）·ckpt 584000 ✅ 最新（`latest_checkpointed_iteration`=584000·iter_0584000·下个 586000 ETA ~1.0h）·hf_iter_580000 ✅·L1 580k ✅ Avg=61.0% / L2 580k ✅ 六集全 DONE AVG=19.5%（下轮 590k 边界·autoq sleeping 待命）·进程全活 ppid=1：relay v2 693857/data loop 3569874 deepseek✅/pretrain loop 2403755/L1 autoq 1288663/L2 autoq 2611414/train.sh 1987411→torchrun 2003902(.12 rank0)+.29 worker 1995247·GPU .12 8卡全 100%/75GB·model pretrain+data 均 deepseek-v4-pro-cloud ✅·inbox 无新令（RUN 366·mtime 12-12 08:55·last_run_id.12=.17=366）·本地未提交均为别线在途🚫不碰。
+
 > 📦 02:02·12-24 例行巡检心跳已归档 → daily-memories/2026-12-24.md
 
 > 📦 02:07·12-24 例行巡检心跳已归档 → daily-memories/2026-12-24.md
