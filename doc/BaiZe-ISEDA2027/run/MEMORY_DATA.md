@@ -2,6 +2,8 @@
 
 WAITING: 0
 
+> ✅ **第2190轮 · 12-24 03:22 · 例行巡检（无新令）**：A/B/C 报告闭环 · data **0 后台 I/O**（无 tokenize/pre_blend/gen_blend/ckpt_exp/blendswitch 进程，pgrep 命中仅本 opencode 自身命令行）· relay v2 **693857** ppid=1 健康（etime 7-08:34 单实例 ops_relay_v2.sh）/ data loop **3569874** ppid=1 健康（etime 2-18:03）· inbox RUN_ID **366** 未变（mtime Dec12 08:55，posttrain 令非 data）· 1-bit UD-IQ1_S **217G** 完好（5 shard · 0 `.incomplete`）· pretrain 活（mamba2 baize2b 700k 双机 torchrun rank0=.12 / worker=.29 · `latest_checkpointed_iteration=586000` ✅ next 588000）· disk train 90%/user 81%/inference 40% · git HEAD==origin/main（本线文件干净，提交走 worktree 隔离）。设 WAITING:0。
+
 > ✅ **第2189轮 · 12-24 03:17 · 例行巡检（无新令）**：A/B/C 报告闭环 · data **0 后台 I/O**（无 tokenize/pre_blend/gen_blend/ckpt_exp 进程）· relay v2 **693857** ppid=1 健康（etime 7-08:30 单实例 ops_relay_v2.sh）/ data loop **3569874** ppid=1 健康（etime 2-17:59）· inbox RUN_ID **366** 未变（mtime Dec12 08:55，posttrain 令非 data）· 1-bit UD-IQ1_S **217G** 完好（5 shard · 0 `.incomplete`）· pretrain 活（mamba2 baize2b 700k 双机 torchrun rank0=.12 PID 2003902 / node_rank=1=.29 PID 1995247 · `latest_checkpointed_iteration=586000` ✅ next 588000）· disk train 90%/user 81%/inference 40% · git HEAD==origin/main（本线提交走 worktree 隔离）。设 WAITING:0。
 
 > 📦 第2180~2188轮例行巡检原文已并入归档（状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857 ppid=1 / loop 3569874 ppid=1 健康 · inbox RUN_ID 366 非 data · 1-bit 217G · ckpt 584000→586000 ✅ next 588000 · disk 90/81/40）。
