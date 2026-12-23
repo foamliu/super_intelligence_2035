@@ -2,6 +2,8 @@
 
 WAITING: 0
 
+> ✅ **第2214轮 · 12-24 05:4x · 例行巡检（无新令）**：A/B/C 报告闭环 · data **0 后台 I/O**（无 tokenize/pre_blend/gen_blend/ckpt_exp/hf_transfer 进程，pgrep 命中仅 pretrain_launcher 与自身 opencode 非 data）· relay v2 **693857** ppid=1 健康（etime 7-10:53 单实例）/ data loop **3569874** ppid=1 健康（etime 2-20:22）· inbox RUN_ID **366** 未变（mtime Dec12 08:55，posttrain 令非 data）· 1-bit UD-IQ1_S **5 shard 完好**（0 .incomplete · 217G，00001-00005 全在）· pretrain 活（mamba2 baize2b 700k 双机 torchrun rank0=.12 · ckpt **586000** ✅ next 588000）· disk train 90%/user 81%/inference 40% · git HEAD==origin/main（0/0）· 他线脏文件不碰。设 WAITING:0。
+
 > ✅ **第2213轮 · 12-24 05:4x · 例行巡检（无新令）**：A/B/C 报告闭环 · data **0 后台 I/O**（无 tokenize/pre_blend/gen_blend/ckpt_exp/hf_transfer 进程）· relay v2 **693857** ppid=1 健康（单实例）/ data loop **3569874** ppid=1 健康 · inbox RUN_ID **366** 未变（mtime Dec12 08:55，posttrain 令非 data）· 1-bit UD-IQ1_S **5 shard 完好**（0 .incomplete · 227GB 总字节）· pretrain 活（mamba2 baize2b 700k 双机 torchrun rank0=.12 2003902 · ckpt **586000** ✅ next 588000）· disk train 90%/user 81%/inference 40% · git HEAD==origin/main（0/0）· 他线脏文件不碰。设 WAITING:0。
 
 > ✅ **第2212轮 · 12-24 05:3x · 例行巡检（无新令）**：A/B/C 报告闭环 · data **0 后台 I/O**（无 tokenize/pre_blend/gen_blend/ckpt_exp/hf_transfer 进程，pgrep 命中仅 pretrain_launcher 非 data）· relay v2 **693857** ppid=1 健康（单实例）/ data loop **3569874** ppid=1 健康 · inbox RUN_ID **366** 未变（mtime Dec12 08:55，posttrain 令非 data）· 1-bit UD-IQ1_S **217G** 完好（0 .incomplete）· pretrain 活（mamba2 baize2b 700k 双机 torchrun rank0=.12 · iter~587010 · ckpt **586000** ✅ next 588000）· disk train 90%/user 81%/inference 40% · git HEAD==origin/main（4de947ab21，0/0）· 他线脏文件不碰。设 WAITING:0。
