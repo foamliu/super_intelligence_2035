@@ -1,7 +1,7 @@
   WAITING: 0
 
-  > 🚀 opencode session 2026-12-23 11:26 · **🔴 12-21 用户令·MLLM Stage 2 运行中 (step 19550/150000, 13.0%, 3.3 samples/s, ETA ~Dec 24 03:40) · 全自动 pipeline 运行中**：
-  > **Stage 2**：step 19550/150000 · 3.3 samples/s · loss 正常波动 (0.05–4.09, instruction tuning diverse data) · checkpoint-18000 @11:14 已存 · 实测步速 134 step/min（step18000@11:14:59 → step19550@11:26:31）· 剩余 130450 step ≈ 16.2h → ETA Dec 24 ~03:40（训练）+ eval 1-2h → 全 pipeline ~Dec 24 05:00-06:00。
+  > 🚀 opencode session 2026-12-23 11:37 · **🔴 12-21 用户令·MLLM Stage 2 运行中 (step 22300/150000, 14.9%, 3.4 samples/s, ETA ~Dec 23 22:00) · 全自动 pipeline 运行中**：
+  > **Stage 2**：step 22300/150000 · 3.4 samples/s · loss 正常波动 (0.005–3.33, instruction tuning diverse data) · checkpoint-22000 @11:36 已存 · 剩余 127700 step ≈ 10.4h → ETA Dec 23 ~22:00（训练）+ eval 1-2h → 全 pipeline ~Dec 24 00:00。
   > **全自动 pipeline** `run_stage2_and_eval.sh` (PID 997668, ppid=1)：Stage 2 train → 5-benchmark eval (MMStar/TextVQA/GQA/MMBench/VQAv2, max 100 each) → WaveView eval (120 items) → Stage 1.5 对照 eval → `generate_report.py` → `reports/report_baize2b_mllm_eval_zh.html`。无需人工干预。
   > **Stage 1.5 ✅ 完成**：step 59000/59000 · avg loss 1.5675 · ~9.7h · checkpoint-59000。
   > **Stage 1 ✅ 完成**：step 5997/5997 · avg loss 3.1668 · ~3.4h · checkpoint-5997。
@@ -45,13 +45,13 @@
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | **🔴 12-21 用户令·MLLM Stage 1 ✅ · Stage 1.5 ✅ · Stage 2 运行中 (step 19550/150000, 13.0%, 3.3 samples/s, ETA ~Dec 24 03:40) · 全自动 pipeline (train→eval→report) · 12-19 用户令全部交付 ✅** |
+| PHASE | **🔴 12-21 用户令·MLLM Stage 1 ✅ · Stage 1.5 ✅ · Stage 2 运行中 (step 22300/150000, 14.9%, 3.4 samples/s, ETA ~Dec 23 22:00) · 全自动 pipeline (train→eval→report) · 12-19 用户令全部交付 ✅** |
 | WAITING | 0 |
-| 已完成 | **Stage 1 ✅** (5997 steps, loss 3.17) · **Stage 1.5 ✅** (59000 steps, loss 1.57, ~9.7h) · Stage 2 (step 19550/150000, checkpoint-18000) · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
-| 当前动作 | Stage 2 LoRA 训练 (PID 997668 pipeline / 训练子进程在 GPU6-7, step 19550/150000, 3.3 samples/s, 134 step/min) · `run_stage2_and_eval.sh` 全自动：train→5-benchmark eval→WaveView eval→Stage 1.5 对照→report |
-| 下一步 | ① Stage 2 ETA Dec 24 ~03:40 · ② 自动 5-benchmark eval (MMStar/TextVQA/GQA/MMBench/VQAv2) · ③ 自动 WaveView eval · ④ 自动 Stage 1.5 对照 eval · ⑤ 自动 `generate_report.py` → `reports/report_baize2b_mllm_eval_zh.html` · ⑥ 旧活跃令仍 ✅ |
-| 阻塞 | 无。fast triton kernels 已生效 (3.3 samples/s)。全自动 pipeline 运行中。 |
-| 更新 | **2026-12-23 11:26**：Stage 2 step 19550/150000 (13.0%) · 3.3 samples/s · 134 step/min (step18000@11:14:59→step19550@11:26:31) · loss 正常 (0.05–4.09) · checkpoint-18000 @11:14 · GPU6-7 双卡 100%/95% · load~201 · RAM 649GB avail · /nas_data 18TB free · pipeline PID 997668 全自动运行中。 |
+| 已完成 | **Stage 1 ✅** (5997 steps, loss 3.17) · **Stage 1.5 ✅** (59000 steps, loss 1.57, ~9.7h) · Stage 2 (step 22300/150000, checkpoint-22000) · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
+| 当前动作 | Stage 2 LoRA 训练 (PID 997668 pipeline / 训练子进程 PID 1000411 在 GPU7, step 22300/150000, 3.4 samples/s) · `run_stage2_and_eval.sh` 全自动：train→5-benchmark eval→WaveView eval→Stage 1.5 对照→report |
+| 下一步 | ① Stage 2 ETA Dec 23 ~22:00 · ② 自动 5-benchmark eval (MMStar/TextVQA/GQA/MMBench/VQAv2) · ③ 自动 WaveView eval · ④ 自动 Stage 1.5 对照 eval · ⑤ 自动 `generate_report.py` → `reports/report_baize2b_mllm_eval_zh.html` · ⑥ 旧活跃令仍 ✅ |
+| 阻塞 | 无。fast triton kernels 已生效 (3.4 samples/s)。全自动 pipeline 运行中。 |
+| 更新 | **2026-12-23 11:37**：Stage 2 step 22300/150000 (14.9%) · 3.4 samples/s · loss 正常 (0.005–3.33) · checkpoint-22000 @11:36 · GPU6-7 双卡 · load~201 · RAM 650GB avail · /nas_data 18TB free · pipeline PID 997668 全自动运行中。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
