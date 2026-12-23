@@ -22,6 +22,10 @@ import sys
 import time
 from pathlib import Path
 
+sys.modules["mamba_ssm"] = None
+sys.modules["causal_conv1d"] = None
+sys.modules["causal_conv1d_cuda"] = None
+
 import torch
 import torch.nn.functional as F
 from torch.utils.data import Dataset, DataLoader

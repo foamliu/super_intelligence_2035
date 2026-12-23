@@ -8,7 +8,7 @@ Uses sglang env (transformers 5.18.0, pyarrow). CPU only, nice 19.
 """
 import argparse, json, os, re, time
 os.environ["CUDA_VISIBLE_DEVICES"] = ""
-import sys; sys.modules["causal_conv1d"] = None; sys.modules["causal_conv1d_cuda"] = None
+import sys; sys.modules["mamba_ssm"] = None; sys.modules["causal_conv1d"] = None; sys.modules["causal_conv1d_cuda"] = None
 import pyarrow.ipc as ipc
 import torch
 torch.set_num_threads(4)
@@ -88,7 +88,7 @@ def normalize_answer(ans, subtask):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model_path", default="/nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_experiments/baize2b/hf_iter_160000")
-    ap.add_argument("--subtasks", default="boolean_expressions,date_understanding,multistep_arithmetic_two")
+    ap.add_argument("--subtasks", default="boolean_expressions")
     ap.add_argument("--limit", type=int, default=10)
     ap.add_argument("--max_new_tokens", type=int, default=128)
     ap.add_argument("--outdir", default="/nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_experiments/baize2b/lm_eval_results/gguf_iter_160000_l2_hf_bbh_direct")

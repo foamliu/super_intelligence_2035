@@ -7,7 +7,7 @@ CPU only, nice 19, OMP_NUM_THREADS=4 — must not affect training.
 """
 import argparse, json, os, re, sys, time
 os.environ["CUDA_VISIBLE_DEVICES"] = ""
-import sys; sys.modules["causal_conv1d"] = None; sys.modules["causal_conv1d_cuda"] = None
+import sys; sys.modules["mamba_ssm"] = None; sys.modules["causal_conv1d"] = None; sys.modules["causal_conv1d_cuda"] = None
 import pyarrow.ipc as ipc
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer

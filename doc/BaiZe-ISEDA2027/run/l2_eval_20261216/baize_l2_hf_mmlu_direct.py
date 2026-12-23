@@ -8,7 +8,7 @@ Mamba2 degenerate generation on CPU where model emits special tokens).
 """
 import argparse, json, os, re, time
 os.environ["CUDA_VISIBLE_DEVICES"] = ""
-import sys; sys.modules["causal_conv1d"] = None; sys.modules["causal_conv1d_cuda"] = None
+import sys; sys.modules["mamba_ssm"] = None; sys.modules["causal_conv1d"] = None; sys.modules["causal_conv1d_cuda"] = None
 import pyarrow.ipc as ipc
 import torch
 torch.set_num_threads(8)
