@@ -2,7 +2,7 @@
 
 WAITING: 0
 
-> ✅ **第2002轮 · 12-23 11:2x · 例行巡检（无新令）**：A/B/C 报告闭环完好（`reports/report_ckpt_analysis_abc_zh.html` 23,879B · 3 内联 SVG）· data **0 后台 I/O**（pre_blend/gen_blend/ckpt_exp/tokenize 零命中，仅 sglang::detokenizer ×2 + pretrain launcher ×N 假阳性）· relay v2 **693857** ppid=1 健康（etime 6-16:40 单实例）/ data loop **3569874** ppid=1 健康（etime 2-02:09）· inbox RUN_ID **366** 未变（mtime Dec12 08:55，posttrain 令非 data）· 1-bit UD-IQ1_S **217G** 完好（`unsloth_DeepSeek-V4.1-Flash-1214-GGUF` 目录在）· S3 分词暂停 · disk train90%/user81%/infer40% · pretrain 活（torchrun rank0 PID 2003902 etime 16-06:15 mamba2 700k 双机 · ckpt **578000** ✅ next 580000）。设 WAITING:0。
+> ✅ **第2003轮 · 12-23 11:3x · 例行巡检（无新令）**：A/B/C 报告闭环完好（`reports/report_ckpt_analysis_abc_zh.html` 23,879B · 3 内联 SVG）· data **0 后台 I/O**（tokenize/pre_blend/gen_blend/ckpt_exp 零命中；`pre-blend` 路径在 pretrain_launcher 命令行里为假阳性，sglang::detokenizer ×2 亦非 data）· relay v2 **693857** ppid=1 健康（etime 6-16:44 单实例）/ data loop **3569874** ppid=1 健康（etime 2-02:13）· inbox RUN_ID **366** 未变（mtime Dec12 08:55，posttrain 令非 data）· 1-bit UD-IQ1_S **217G** 完好（0 `.incomplete`）· S3 分词暂停 · disk train90%/user81%/infer40% · pretrain 活（mamba2 700k 双机 · ckpt **578000** ✅ next 580000）。设 WAITING:0。
 
 > 📦 第1999/2000/2001轮例行巡检原文已并入归档（3 轮状态一致：A/B/C 闭环 · data 0 后台 I/O · ckpt 578000 ✅ next 580000 · relay v2 693857 / loop 3569874 健康 · inbox RUN_ID 366 非 data · 1-bit 217G · S3 暂停 · disk 90/81/40）。
 
