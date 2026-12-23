@@ -3,9 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [09:16] **wake2660 · 心跳**：① ck22/2ep step 8900/12244(72.7% ETA~20:30 12-23) loss=0.22 12.3s/step。② ck23/hlr4 step 4170/6122(68.1% ETA~15:30 12-23) loss=0.30 11.8s/step。③ **ck24/balanced_295k ✅DONE 09:12** final_loss=0.44 295K samples 1ep lr=5e-5 wall=12.5h → model saved `rl_baize2b_runs/baize2b_sft_balanced_295k/final`。④ **L2 eval for ck24 已启动**(6 tasks parallel CPU-only, started 09:13, no results yet)。⑤ **蒸馏 pipeline PID 354378 已启动**: vLLM serve MiniCPM5-2B on GPU5:30000 (PID 974296, still loading model ~3min)。⑥ relay PID 3990509 健康(RUN_ID 367 executed exit=126 push FAILED will retry)。⑦ loop PID 2121250 活着。⑧ ops inbox RUN_ID 367=通知新 ckpt `hf_iter_570000` 已就绪(供后续 SFT/RL 基座)。⑨ git behind1(pretrain心跳)。⑩ vision MLLM训练(PID 975623 GPU7 5.6GB)活着，MEMORY_VISION.md 08:45更新。**下一步**：等 ck24 L2 results(~30min)→更新总表；等 vLLM ready→蒸馏pipeline自动 distill→SFT→L2；等 ck22/ck23完后L2。
+> [09:40] **wake2661 · 心跳**：① ck22/2ep step 8980/12244(73.4% ETA~20:30 12-23) loss=0.14 12.3s/step GPU4。② ck23/hlr4 step 4240/6122(69.3% ETA~15:30 12-23) loss=0.31 11.8s/step GPU6。③ ck24/balanced_295k DONE L2 eval running(6 tasks CPU parallel, MMLU=25% done, 5 still running ~20min in)。④ **蒸馏 pipeline vLLM stuck D-state ×3 attempts**(even with /dev/shm model copy, vLLM Python imports from NFS hang)→infra issue, GPU5 free, will retry next wake。⑤ relay PID 3990509 健康(RUN_ID 367 exit=126 push FAILED will retry)。⑥ loop PID 2121250 活着。⑦ ops inbox RUN_ID 367=通知新 ckpt `hf_iter_570000` 已就绪。⑧ git behind 8(other lines, can't merge: uncommitted changes from data/harness/pretrain in WT)。⑨ vision GPU7=0MB(MLLM training was 95.1%@08:45, likely finished Stage1.5, no vision procs found)。**下一步**：等 ck24 L2 results(~30min)→更新总表；retry distill pipeline(vLLM D-state infra)；等 ck22/ck23完后L2；评估是否切换到 hf_iter_570000 基座。
 >
-> 📦 **wake2658（2026-12-23 08:55 · 心跳 · 已归档）**：ck22 71.9%/ck23 66.5%/ck24 97.6%; relay 健康; vision 活着; git 0/0。
+> 📦 **wake2660（2026-12-23 09:16 · 心跳 · 已归档）**：ck22 72.7%/ck23 68.1%/ck24 DONE; distill pipeline started; relay 健康; vision 活着。
 >
 > 📦 **wake2657（2026-12-23 08:46 · 心跳 · 已归档）**：ck22 71.6%/ck23 65.7%/ck24 96.4%; relay 健康; vision 活着; git 0/0。
 >
