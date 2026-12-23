@@ -2,6 +2,8 @@
 
 WAITING: 0
 
+> ✅ **第2184轮 · 12-24 02:57 · 例行巡检（无新令）**：A/B/C 报告闭环 · data **0 后台 I/O**（无 tokenize/pre_blend/gen_blend/ckpt_exp 进程）· relay v2 **693857** ppid=1 健康（etime 7-08:09 单实例）/ data loop **3569874** ppid=1 健康（etime 2-17:38）· inbox RUN_ID **366** 未变（mtime Dec12 08:55，posttrain 令非 data）· 1-bit UD-IQ1_S **217G** 完好（0 `.incomplete`）· pretrain 活（mamba2 baize2b 700k 双机 torchrun rank0=.12 PID 2003902 · `latest_checkpointed_iteration=584000` ✅ next 586000）· disk train 90%/user 81%/inference 40% · git main==origin/main 0 behind 0 ahead。设 WAITING:0。
+
 > ✅ **第2183轮 · 12-24 02:56 · 例行巡检（无新令）**：A/B/C 报告闭环 · data **0 后台 I/O**（无 tokenize/pre_blend/gen_blend/ckpt_exp 进程）· relay v2 **693857** ppid=1 健康（etime 7-08:05 单实例 ops_relay_v2.sh）/ data loop **3569874** ppid=1 健康（etime 2-17:34）· inbox RUN_ID **366** 未变（mtime Dec12 08:55，posttrain 令非 data）· 1-bit UD-IQ1_S **217G** 完好（模型目录 0 `.incomplete`）· pretrain 活（mamba2 baize2b 700k 双机 torchrun rank0=.12 · `latest_checkpointed_iteration=584000` ✅ next 586000）· disk train 90%/user 81%/inference 40% · git main==origin/main 0 behind（他线脏文件不碰，本线提交走 worktree 隔离）。设 WAITING:0。
 
 > ✅ **第2182轮 · 12-24 02:50 · 例行巡检（无新令）**：A/B/C 报告闭环 · data **0 后台 I/O**（无 tokenize/pre_blend/gen_blend/ckpt_exp 进程）· relay v2 **693857** ppid=1 健康（etime 7-08:02 单实例 ops_relay_v2.sh）/ data loop **3569874** ppid=1 健康（etime 2-17:31）· inbox RUN_ID **366** 未变（mtime Dec12 08:55，posttrain 令非 data）· 1-bit UD-IQ1_S **217G** 完好（0 `.incomplete`）· pretrain 活（mamba2 baize2b 700k 双机 torchrun rank0=.12 · `latest_checkpointed_iteration=584000` ✅ next 586000）· disk train 90%/user 81%/inference 40% · git 走 worktree 隔离提交。设 WAITING:0。
