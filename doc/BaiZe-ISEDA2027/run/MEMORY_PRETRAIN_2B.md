@@ -6,8 +6,6 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（12:3x·12-23·例行巡检·无新令）**：训练健康·**0 nan/0 skip**(worker log 末次 11:54:45 iter **579040**/700000·lm loss 1.4718·grad norm 0.085·lr 1e-3·consumed 148234240·master log Step Time 7.86-8.48s·GPU 854-922 TFLOP/s/GPU **持续写 step 到 12:31**·即训练在跑 iter≈579k+ 逼近 580k)·batch 256·**ckpt 578000 ✅ 在盘**(iter_0578000)·next 580000·L1 570k ✅ COMPLETE Avg=58.75%(autoq sleeping 等 580k)·L2 570k **gsm8k ✅ DONE 2.0% · math ✅ DONE 2.0%(12:21) · humaneval [18/100] pass@1=8/18=44.4% 进行中**(后续 mbpp/bbh/mmlu)·进程全活 ppid=1：relay v2 693857(state=366 健康)/data loop 3569874 deepseek✅/pretrain loop 2403755/L1 autoq 1288663/L2 autoq 2611414/train.sh 1987411(.12 rank0)+.29 worker 1995247·inbox 无新令(mtime 12-12 08:55 未变)·git HEAD==origin/main 0 behind·别线在途文件不碰。
-
 > 📋 **心跳（12:2x·12-23·例行巡检·无新令）**：训练健康·**0 nan/0 skip**(worker log 11:54:45 iter **579040**/700000·lm loss 1.4718·grad norm 0.085·skipped=0·nan=0·lr 1e-3·consumed 148234240·master log Step Time 7.87-8.48s·GPU 854-921 TFLOP/s/GPU 活跃到 12:22)·.12 8卡全 73-100% ~75GB·batch 256·**ckpt 578000 ✅ 已落盘**(iter_0578000 在盘 checkpoints/)·next 580000·L1 570k ✅ COMPLETE Avg=58.75%(autoq sleeping 等 580k)·L2 570k **gsm8k ✅ DONE 2.0% · math ✅ DONE 2.0%(12:21) · humaneval [2/100] 进行中**(pred 恒退化=560k 同款·非新故障)·进程全活 ppid=1：relay v2 693857(健康·state=366·etime 6d18h)/data loop 3569874 deepseek✅/pretrain loop 2403755/L1 autoq 1288663/L2 autoq 2611414/train.sh 1987411+pretrain_launcher(.12 rank0 master 10.239.2.12)+.29 worker 1995247·inbox 无新令(mtime 12-12 08:55 未变·RUN 366 已 SKIP)·git HEAD==origin/main 353adabb83 0 behind·别线在途文件不碰。
 
 > 📦 12-23 10:25~08:46 例行巡检心跳已归档 → daily-memories/2026-12-23.md（均无新令·训练健康 577080→578390·0 nan/0 skip·ckpt 578000 ✅·L1 570k 58.75%·L2 570k gsm8k 91→99/100→DONE 2.0%·全进程 ppid=1 健康）
