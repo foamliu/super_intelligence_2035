@@ -3,8 +3,8 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [00:10] **wake2765 · 心跳 · 三 SFT 全健康 · 无新令**：① distill_glm52 (GPU5 PID 2191843) step340/420(81%) loss~0.24-0.48 13.5s/step ETA~18min(~00:27)，watcher(1599583) auto L2。② 570k (GPU6 PID 1519427) step2090/9247(22.6% ETA~28h) loss~0.29-0.63 14.3s/step，watcher(1616002) auto L2。③ balanced_distill_combined (GPU4 PID 2223697) step240/9667(2.5% ETA~37h) loss~0.33-1.26 14.2s/step，watcher(2226868) auto L2。④ relay PID 3990509 RUN_ID=368 健康(1d06h)。⑤ GPU4/5/6 100% / GPU7 0MiB。⑥ ops inbox 无新令(RUN_ID 368 已执行)。⑦ git 0/0 同步。**下一步**：等 distill_glm52 完→watcher 自动 L2(最先出结果~00:27); best仍 ck24=33.0%。
-> 📦 **wake2755–2763（2026-12-23 23:02~00:00 · 心跳 · 已归档）**：三 SFT 并行启动；relay 健康；git 冲突修复+wake2760 ship；wake2763 心跳。
+> [00:12] **wake2766 · 心跳 · 三 SFT 全健康 · 无新令**：① distill_glm52 (GPU5 PID 2191843) step360/420(85.7%) loss=0.3625 13.5s/step ETA~13min(~00:26)，watcher(1599583) auto L2。② 570k (GPU6 PID 1519427) step2100/9247(22.7% ETA~28h) loss=0.4996 14.3s/step，watcher(1616002) auto L2。③ balanced_distill_combined (GPU4 PID 2223697) step260/9667(2.7% ETA~37h) loss=0.6590 14.2s/step，watcher(2226868) auto L2。④ relay PID 3990509 RUN_ID=368 健康(1d06h)。⑤ GPU4/5/6 100% / GPU7 0MiB。⑥ ops inbox 无新令(RUN_ID 368 已执行)。⑦ git 0/0。**下一步**：等 distill_glm52 完→watcher 自动 L2(最先出结果~00:26); best仍 ck24=33.0%。
+> 📦 **wake2764–2765（2026-12-24 00:02~00:10 · 心跳 · 已归档）**：三 SFT 并行启动；relay 健康；git 0/0。
 > 📦 **wake2704–2752（2026-12-23 17:39~22:47 · 心跳流水 · 均已归档）**：ck22 92.9→DONE→L2 6并跑→6/6闭=30.33%(2ep≈1ep); 蒸馏 24→99.5%; 570k 8.7→18.8%; hlr4 6/6闭=28.5%(lr7e-5平台); relay 健康 RUN_ID 368; git rebase 残留→merge 修复。
 >
 > 📦 **wake2668（2026-12-23 11:42 · ck24 新 BEST 33.0% · 已归档）**：ck22 78.5%/ck23 80.2%; ck24 balanced_295k 6/6 全闭 l2_avg=33.0% NEW BEST; infra down; relay push FAILED; git 0/0。
