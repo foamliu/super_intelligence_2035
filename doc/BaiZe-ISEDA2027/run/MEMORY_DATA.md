@@ -2,6 +2,8 @@
 
 WAITING: 0
 
+> ✅ **第2164轮 · 12-24 01:4x · 例行巡检（无新令）**：A/B/C 报告闭环 · data **0 后台 I/O**（无 tokenize/pre_blend/gen_blend/ckpt_exp 进程；ps 命中 `pt_data_worker` 系 pretrain 数据加载 worker，非 data）· relay v2 **693857** ppid=1 健康（etime 7d6h 单实例）/ data loop **3569874** ppid=1 健康（etime 2d16h）· inbox RUN_ID **366** 未变（mtime Dec12 08:55，posttrain 令非 data）· 1-bit UD-IQ1_S **217G** 完好（0 .incomplete）· pretrain 活（mamba2 baize2b 700k 双机 torchrun，rank0=2003902/.12 + rank1=1995247/.29，`latest_checkpointed_iteration=584000` ✅ next 586000）· disk train 90%/user 81%/inference 40% · git HEAD==origin/main（39c456b52f，0/0）· 共享 WT 他线脏文件不碰，本轮走 worktree 隔离提交。设 WAITING:0。
+
 > ✅ **第2163轮 · 12-24 01:2x · 例行巡检（无新令）**：A/B/C 报告闭环 · data **0 后台 I/O**（无 tokenize/pre_blend/gen_blend/ckpt_exp 进程，pgrep 命中仅 sglang detokenizer + 自身 opencode，均非 data）· relay v2 **693857** ppid=1 健康（etime 628321s 单实例）/ data loop **3569874** ppid=1 健康（etime 230460s）· inbox RUN_ID **366** 未变（mtime Dec12 08:55，posttrain 令非 data）· 1-bit UD-IQ1_S **217G** 完好（0 .incomplete）· pretrain 活（mamba2 baize2b 700k 双机 torchrun，`latest_checkpointed_iteration=584000` ✅ next 586000）· disk train 90%/user 81%/inference 40% · git HEAD==origin/main（7530c5be8d，0/0）· 共享 WT 他线脏文件不碰，本轮走 worktree 隔离提交。设 WAITING:0。
 
 > 📦 第2146~2162轮例行巡检原文已并入归档（17 轮状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857 ppid=1 / loop 3569874 ppid=1 健康 · inbox RUN_ID 366 非 data · 1-bit 217G · ckpt 584000 ✅ next 586000 · disk 90/81/40）。
