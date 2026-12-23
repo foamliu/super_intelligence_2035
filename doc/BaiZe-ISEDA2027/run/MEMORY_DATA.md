@@ -2,9 +2,9 @@
 
 WAITING: 0
 
-> ✅ **第2084轮 · 12-23 18:0x · 例行巡检（无新令）**：A/B/C 报告闭环 · data **0 后台 I/O**（无本线 tokenize/pre_blend/gen_blend/ckpt_exp 进程；`/nas_inference/app.e0031982/datasets/` 仅 2 个 0 字节陈旧 `.incomplete` = jasperai/monet + Ultra-FineWeb HF 缓存残留，非活跃下载）· relay v2 **693857** ppid=1 健康（etime 6-23:16 单实例）/ data loop **3569874** ppid=1 健康（etime 2-08:45）· inbox RUN_ID **366** 未变（Dec12 08:55 posttrain 令非 data）· 1-bit UD-IQ1_S **217G** 完好（0 .incomplete）· pretrain 活（mamba2 700k 双机 torchrun rank0=.12 2003902，`latest_checkpointed_iteration.txt`=580000 ✅ next 582000）· disk train 90%/user 81%/inference 40% · git 走 worktree 隔离提交。设 WAITING:0。
+> ✅ **第2085轮 · 12-23 18:1x · 例行巡检（无新令）**：A/B/C 报告闭环 · data **0 后台 I/O**（无本线 tokenize/pre_blend/gen_blend/ckpt_exp 进程）· relay v2 **693857** ppid=1 健康（etime 6-23:22 单实例）/ data loop **3569874** ppid=1 健康（etime 2-08:51）· inbox RUN_ID **366** 未变（Dec12 08:55 posttrain 令非 data）· 1-bit UD-IQ1_S **217G** 完好（0 .incomplete）· pretrain 活（mamba2 700k 双机 torchrun rank0=.12 2003902，`latest_checkpointed_iteration.txt`=580000 ✅ next 582000）· disk train 90%/user 81%/inference 40% · git 走 worktree 隔离提交。设 WAITING:0。
 
-> 📦 第2076~2083轮例行巡检原文已并入归档（8 轮状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857/loop 3569874 健康 · inbox RUN_ID 366 非 data · 1-bit 217G · ckpt 580000 ✅ next 582000 · disk 90/81/40）。
+> 📦 第2076~2084轮例行巡检原文已并入归档（9 轮状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857/loop 3569874 健康 · inbox RUN_ID 366 非 data · 1-bit 217G · ckpt 580000 ✅ next 582000 · disk 90/81/40）。
 
 > 📦 第2064~2074轮例行巡检原文已并入归档（11 轮状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857/loop 3569874 健康 · inbox RUN_ID 366 非 data · 1-bit 217G · ckpt 580000 ✅ next 582000 · disk 90/81/40；含 2070 轮 git 事故自曝与心跳重推）。
 
