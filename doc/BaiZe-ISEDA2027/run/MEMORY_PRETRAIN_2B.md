@@ -6,7 +6,7 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（18:0x·12-23·例行巡检·无新令）**：训练健康·**0 nan/0 skip**（master log mtime 17:57 持续写·worker 末次 **581330**(17:00:38)·step 7.72-8.23s·GPU 880-939 TFLOP/s/GPU）·ckpt **580000 ✅**（14:04）·hf_iter_580000 ✅·下个 ckpt 582000（save-interval 2000 将在 582000 触发）·**L1 580k ✅ Avg=61.0%**·L2 570k DONE AVG 21.50%·**L2 580k gsm8k ✅ DONE 5/100=5.0%**·**math 进行中 [82/100] acc=6/82=7.3%**（CPU ~40s/题·pred 恒退化=560k 同款·非新故障·后续 humaneval/mbpp/bbh/mmlu）·进程全活 ppid=1：relay v2 693857/data loop 3569874 deepseek✅/pretrain loop 2403755/L1 autoq 1288663/L2 autoq 2611414/train.sh 1987411+torchrun rank0 2003902(.12)+.29 worker 1995247·.12 8 卡 93-100%(~75GB)·.29 8 卡 94-100%(~75GB)·inbox 无新令（mtime 12-12 08:55·RUN 366 已 SKIP·last_run_id.12=.17=366）·git 本线走 worktree 隔离提交。
+> 📋 **心跳（18:0x·12-23·例行巡检·无新令）**：训练健康·**0 nan/0 skip**（master log mtime 18:00 持续写·worker 末次 **581330**(17:00:38)·lm loss 1.4777·step 7.72-8.33s·GPU 880-939 TFLOP/s/GPU）·ckpt **580000 ✅**（14:04 torch_dist + hf_iter_580000 + GGUF）·下个 ckpt 582000（save-interval 2000）·**L1 580k ✅ Avg=61.0%**·L2 570k DONE AVG 21.50%·**L2 580k gsm8k ✅ DONE 5/100=5.0%**·**math 进行中 [87/100] acc=7/87=8.0%**（CPU ~40s/题·pred 恒退化=560k 同款·非新故障·后续 humaneval/mbpp/bbh/mmlu）·进程全活 ppid=1：relay v2 693857/data loop 3569874 deepseek✅/pretrain loop 2403755/L1 autoq 1288663/L2 autoq 2611414/train.sh 1987411+torchrun rank0 2003902(.12)+.29 worker 1995247·.12 8 卡 100%(~75GB)·.29 8 卡 ~100%(~75GB)·inbox 无新令（mtime 12-12 08:55·RUN 366 已 SKIP·last_run_id.12=.17=366）·git 本线走 worktree 隔离提交。
 
 > 📦 12-23 17:53 例行巡检心跳已归档 → daily-memories/2026-12-23.md
 
