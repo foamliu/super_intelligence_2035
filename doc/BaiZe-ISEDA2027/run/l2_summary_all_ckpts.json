@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-21 11:19:03",
+  "timestamp": "2026-12-23 11:41:54",
   "eval_config": "HF transformers direct, CPU-only, nice 19, limit=100, OMP_NUM_THREADS=4",
   "tasks": [
     "gsm8k",
@@ -264,6 +264,28 @@
       "mmlu": 0.25,
       "l2_avg": 22.3,
       "n_done": 6
+    },
+    "sft_balanced_295k_final": {
+      "gsm8k": 0.39,
+      "math": 0.21,
+      "humaneval": 0.19,
+      "mbpp": 0.24,
+      "bbh": 0.7,
+      "mmlu": 0.25,
+      "l2_avg": 33.0,
+      "n_done": 6,
+      "note": "balanced_295k lr=5e-5, ck24 — NEW BEST"
+    },
+    "sft_combined_large_hlr_final": {
+      "gsm8k": 0.33,
+      "math": 0.1,
+      "humaneval": 0.34,
+      "mbpp": 0.17,
+      "bbh": 0.63,
+      "mmlu": 0.25,
+      "l2_avg": 30.3,
+      "n_done": 6,
+      "note": "combined_large_200k lr=2e-5 hlr, ck19"
     }
   }
 }
