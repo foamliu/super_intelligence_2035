@@ -7,6 +7,7 @@ TAG="$2"
 MPATH="$3"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 L2DIR="$SCRIPT_DIR/l2_eval_20261216"
+export PYTHONPATH="/home/app.e0031982/miniforge3/envs/py310/lib/python3.10/site-packages${PYTHONPATH:+:$PYTHONPATH}"
 OUTBASE="$L2DIR/results"
 LOG="/tmp/wait_l2_${TAG}.log"
 
