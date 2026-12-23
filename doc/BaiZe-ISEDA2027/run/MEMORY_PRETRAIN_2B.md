@@ -6,7 +6,11 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（05:50·12-24·例行巡检·无新令）**：训练健康·**0 nan/0 skip**（worker 末条 `iteration 586350/700000`@04:05:05·lm loss 1.4692·grad norm 0.091·LR 1.0e-3 WSD stable·master log 05:47 持续写 Step Time 7.75-8.70s·GPU 833-936 TFLOP/s/GPU·无实际 nan/skip 事件）·**ckpt 586000 ✅ 已落盘**（`successfully saved checkpoint 586000`·下个 588000）·**iter ≈ 587150**（口径 7.9s/步·586350@04:05 后推 ~800 步）·hf_iter_580000 ✅（滞后 1 ckpt）·L1 580k ✅ Avg=61.0% / L2 580k ✅ 六集全 DONE AVG=19.5%（autoq sleeping 300s 待 590k 边界）·进程全活 ppid=1：relay v2 693857(7d10h)/data loop 3569874 deepseek✅/pretrain loop 2403755/L1 autoq 1288663/L2 autoq 2611414/train.sh 1987411→torchrun rank0 2003902(.12)+.29 worker 1995247·GPU .12 8卡全 100%/75GB·inbox 无新令（mtime 12-12 08:55·RUN 366·last_run_id.12=.17=366）·git behind 1（posttrain 60fdc3be73）worktree 隔离推🚫不碰。
+> 📋 **心跳（06:01·12-24·例行巡检·无新令）**：训练健康·**0 nan/0 skip**（worker 末条 `consumed samples 150105600`=iter 586350·lm loss 1.4692·grad norm 0.091·skipped=0·nan=0·LR 1.0e-3 WSD stable·master log 06:01 持续写 Step Time 7.77-8.18s·GPU 886-933 TFLOP/s/GPU）·**ckpt 586000 ✅ 已落盘**（`checkpoints/latest_checkpointed_iteration.txt`=586000·iter_0586000·下个 588000 ETA ~1.7h）·**iter ≈ 587230**（口径 7.9s/步·586350@04:05 后推 ~116min ≈ +880 步）·hf_iter_580000 ✅（滞后 1 ckpt）·L1 580k ✅ Avg=61.0% / L2 580k ✅ 六集全 DONE AVG=19.5%（autoq sleeping 300s 待 590k 边界·距 ~2770 步≈6.1h）·进程全活 ppid=1：relay v2 693857/data loop 3569874 deepseek✅/pretrain loop 2403755/L1 autoq 1288663/L2 autoq 2611414/train.sh 1987411→torchrun rank0 2003902(.12)+.29 worker 1995247·GPU .12 8卡 91-100%/75GB·model pretrain+data 均 deepseek-v4-pro-cloud ✅·inbox 无新令（mtime 12-12 08:55·RUN 366·last_run_id.12=.17=366）·git HEAD==origin/main 84f4b6af2d ✅（0 behind/0 ahead·无 pretrain 文件在途·本地改动均别线）🚫不碰。
+
+> 📦 05:56·12-24 例行巡检心跳已归档 → daily-memories/2026-12-24.md
+
+> 📦 05:50·12-24 例行巡检心跳已归档 → daily-memories/2026-12-24.md
 
 > 📦 05:38·12-24 例行巡检心跳已归档 → daily-memories/2026-12-24.md
 
