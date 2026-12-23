@@ -18,7 +18,7 @@ code { background: #f4f4f4; padding: 2px 6px; border-radius: 3px; }
 </head>
 <body>
 <h1>BaiZe2B MLLM 训练与评测报告</h1>
-<p>生成时间: 2026-12-24 03:56:22</p>
+<p>生成时间: 2026-12-23 09:21:02</p>
 
 <h2>1. 概述</h2>
 <p>本报告记录了使用 LLaVA-OneVision-2.5 方法将 BaiZe 预训练的 2B 模型 (baize2b) 训练成多模态大语言模型 (MLLM) 的完整过程与评测结果。</p>
@@ -43,80 +43,24 @@ code { background: #f4f4f4; padding: 2px 6px; border-radius: 3px; }
 <h2>4. 训练过程</h2>
 <table border="1" cellpadding="8" cellspacing="0" style="border-collapse:collapse;">
 <tr><th>阶段</th><th>状态</th><th>步数</th><th>学习率</th><th>速度</th><th>说明</th></tr>
-<tr><td>Stage 1</td><td>✅ 完成</td><td>5997</td><td>1e-3</td><td>2.0 samples/s</td><td>avg loss 3.1668, ~3.4h (12207s)</td></tr>
-<tr><td>Stage 1.5</td><td>✅ 完成</td><td>59000</td><td>2e-5</td><td>1.7 samples/s</td><td>avg loss 1.5675, ~9.7h (34914s)</td></tr>
-<tr><td>Stage 2</td><td>✅ 完成</td><td>142187</td><td>2e-5</td><td>3.8 samples/s</td><td>avg loss 1.0977, ~10.5h (37764s)</td></tr>
+<tr><td>Stage 1</td><td>✅ 完成</td><td>5997</td><td>1e-3</td><td>-</td><td>avg loss 3.1668, ~3.4h</td></tr>
+<tr><td>Stage 1.5</td><td>completed</td><td>59000</td><td>2e-5</td><td>1.7 samples/s</td><td>=== Epoch 0 done | Avg loss: 1.5675 | Time: 34913.7s ===</td></tr>
+<tr><td>Stage 2</td><td>pending</td><td>150000 samples</td><td>2e-5</td><td>~1.7 samples/s</td><td>指令微调</td></tr>
 </table>
 
 <div class="note">
 <b>注</b>：baize2b 是 NemotronHForCausalLM（hybrid Mamba-Transformer），非标准 Transformer。
-<code>mamba_ssm 2.3.2</code> + <code>causal_conv1d</code> 已安装：Stage 1.5 使用 PyTorch reference 实现（1.7 samples/s）；
-Stage 2 使用 triton kernels（3.3 samples/s，约 2x 提速）。
-Stage 1.5 avg loss 1.5675 (59000 steps, ~9.7h)；Stage 1 avg loss 3.1668 (5997 steps, ~3.4h)。
+<code>mamba_ssm 2.3.2</code> + <code>causal_conv1d</code> 已安装：Stage 1.5 使用 PyTorch reference 实现（1.7 samples/s，安装前启动）；
+Stage 2 新进程使用 triton kernels（预期 ~3.2 samples/s，约 2x 提速）。
 </div>
 
 <h2>5. 评测结果</h2>
 <p><b>口径</b>：模型 = baize2b MLLM (各阶段 checkpoint) | benchmark = MMBench/MMStar/TextVQA/GQA/VQAv2 (max 100 samples each) + WaveView (120 items) | 评测脚本 = <code>eval_baize_mllm.py</code> + <code>eval_waveview.py</code> | device = GPU7 (cuda:0)</p>
 
-
-        <h3>5.1 Stage 2 (最终) — 标准 VLM Benchmarks</h3>
-        <table border="1" cellpadding="8" cellspacing="0" style="border-collapse:collapse;">
-        <tr><th>Benchmark</th><th>Correct/Total</th><th>Accuracy</th></tr>
-        <tr><td>mmbench</td><td>33/100</td><td>33.00%</td></tr><tr><td>mmstar</td><td>34/100</td><td>34.00%</td></tr><tr><td>textvqa</td><td>47/100</td><td>47.00%</td></tr><tr><td>vqav2</td><td>67/100</td><td>67.00%</td></tr>
-        </table>
-        
-
-        <h3>5.2 Stage 2 (最终) — WaveView 波形 VQA</h3>
-        <p>总体准确率: <b>5/120 = 4.17%</b></p>
-        <h4>按难度</h4>
-        <table border="1" cellpadding="8" cellspacing="0" style="border-collapse:collapse;">
-        <tr><th>Level</th><th>Correct/Total</th><th>Accuracy</th></tr>
-        <tr><td>L1</td><td>0/39</td><td>0.00%</td></tr><tr><td>L2</td><td>2/41</td><td>4.88%</td></tr><tr><td>L3</td><td>3/40</td><td>7.50%</td></tr>
-        </table>
-        <h4>按技能</h4>
-        <table border="1" cellpadding="8" cellspacing="0" style="border-collapse:collapse;">
-        <tr><th>Skill</th><th>Correct/Total</th><th>Accuracy</th></tr>
-        <tr><td>amplitude_pp</td><td>0/4</td><td>0.00%</td></tr><tr><td>amplitude_read</td><td>0/4</td><td>0.00%</td></tr><tr><td>counter_final_value</td><td>0/8</td><td>0.00%</td></tr><tr><td>counter_hex</td><td>1/8</td><td>12.50%</td></tr><tr><td>cycle_count</td><td>0/13</td><td>0.00%</td></tr><tr><td>delay_measure</td><td>1/7</td><td>14.29%</td></tr><tr><td>duty_cycle</td><td>0/8</td><td>0.00%</td></tr><tr><td>fall_edge_count</td><td>0/9</td><td>0.00%</td></tr><tr><td>freq_compare</td><td>0/7</td><td>0.00%</td></tr><tr><td>freq_ratio</td><td>0/7</td><td>0.00%</td></tr><tr><td>glitch_detect</td><td>0/2</td><td>0.00%</td></tr><tr><td>glitch_position</td><td>0/1</td><td>0.00%</td></tr><tr><td>high_time_fraction</td><td>2/8</td><td>25.00%</td></tr><tr><td>period_compare</td><td>0/7</td><td>0.00%</td></tr><tr><td>period_read</td><td>0/4</td><td>0.00%</td></tr><tr><td>protocol_ack</td><td>1/7</td><td>14.29%</td></tr><tr><td>rise_edge_count</td><td>0/9</td><td>0.00%</td></tr><tr><td>setup_violation</td><td>0/7</td><td>0.00%</td></tr>
-        </table>
-        
-
-        <h3>5.3 Stage 1.5 — 标准 VLM Benchmarks (对照)</h3>
-        <table border="1" cellpadding="8" cellspacing="0" style="border-collapse:collapse;">
-        <tr><th>Benchmark</th><th>Correct/Total</th><th>Accuracy</th></tr>
-        <tr><td>gqa</td><td>0/0</td><td>0.00%</td></tr><tr><td>mmbench</td><td>13/100</td><td>13.00%</td></tr><tr><td>mmstar</td><td>39/100</td><td>39.00%</td></tr><tr><td>textvqa</td><td>31/100</td><td>31.00%</td></tr><tr><td>vqav2</td><td>27/100</td><td>27.00%</td></tr>
-        </table>
-        
-
-        <h3>5.4 Stage 1.5 — WaveView 波形 VQA (对照)</h3>
-        <p>总体准确率: <b>12/120 = 10.00%</b></p>
-        <h4>按难度</h4>
-        <table border="1" cellpadding="8" cellspacing="0" style="border-collapse:collapse;">
-        <tr><th>Level</th><th>Correct/Total</th><th>Accuracy</th></tr>
-        <tr><td>L1</td><td>3/39</td><td>7.69%</td></tr><tr><td>L2</td><td>5/41</td><td>12.20%</td></tr><tr><td>L3</td><td>4/40</td><td>10.00%</td></tr>
-        </table>
-        <h4>按技能</h4>
-        <table border="1" cellpadding="8" cellspacing="0" style="border-collapse:collapse;">
-        <tr><th>Skill</th><th>Correct/Total</th><th>Accuracy</th></tr>
-        <tr><td>amplitude_pp</td><td>2/4</td><td>50.00%</td></tr><tr><td>amplitude_read</td><td>0/4</td><td>0.00%</td></tr><tr><td>counter_final_value</td><td>0/8</td><td>0.00%</td></tr><tr><td>counter_hex</td><td>1/8</td><td>12.50%</td></tr><tr><td>cycle_count</td><td>1/13</td><td>7.69%</td></tr><tr><td>delay_measure</td><td>1/7</td><td>14.29%</td></tr><tr><td>duty_cycle</td><td>0/8</td><td>0.00%</td></tr><tr><td>fall_edge_count</td><td>0/9</td><td>0.00%</td></tr><tr><td>freq_compare</td><td>0/7</td><td>0.00%</td></tr><tr><td>freq_ratio</td><td>0/7</td><td>0.00%</td></tr><tr><td>glitch_detect</td><td>0/2</td><td>0.00%</td></tr><tr><td>glitch_position</td><td>1/1</td><td>100.00%</td></tr><tr><td>high_time_fraction</td><td>0/8</td><td>0.00%</td></tr><tr><td>period_compare</td><td>5/7</td><td>71.43%</td></tr><tr><td>period_read</td><td>0/4</td><td>0.00%</td></tr><tr><td>protocol_ack</td><td>0/7</td><td>0.00%</td></tr><tr><td>rise_edge_count</td><td>0/9</td><td>0.00%</td></tr><tr><td>setup_violation</td><td>1/7</td><td>14.29%</td></tr>
-        </table>
-        
-
-<h3>5.5 Stage 1.5 vs Stage 2 对比</h3>
-<table border="1" cellpadding="8" cellspacing="0" style="border-collapse:collapse;">
-<tr><th>Benchmark</th><th>Stage 1.5</th><th>Stage 2</th><th>差异 (S2-S1.5)</th></tr>
-<tr><td>mmstar</td><td>39.0%</td><td>34.0%</td><td>-5.0pp</td></tr>
-<tr><td>textvqa</td><td>31.0%</td><td>47.0%</td><td>+16.0pp</td></tr>
-<tr><td>mmbench</td><td>13.0%</td><td>33.0%</td><td>+20.0pp</td></tr>
-<tr><td>vqav2</td><td>27.0%</td><td>67.0%</td><td>+40.0pp</td></tr>
-<tr><td>gqa</td><td>0.0%</td><td>N/A</td><td>-</td></tr>
-<tr><td>WaveView (120)</td><td>10.0%</td><td>4.2%</td><td>-5.8pp</td></tr>
-</table>
-
-<div class="negative">
-<b>负结果照写</b>：Stage 2 (指令微调) 在 WaveView 波形 VQA 上 (<b>4.17%</b>) 显著低于 Stage 1.5 (<b>10.00%</b>)，
-说明通用指令微调数据 (LLaVA-NeXT-780K) 对 EDA 波形理解能力无正向迁移，甚至存在负迁移。
-Stage 2 在 TextVQA (+16pp) 和 VQAv2 (+40pp) 上显著优于 Stage 1.5，说明指令微调提升了通用 VQA 能力但削弱了领域视觉能力。
-</div>
+<h3>5.1 Stage 2 (最终) — 标准 VLM Benchmarks</h3><p>未找到评测结果</p>
+<h3>5.2 Stage 2 (最终) — WaveView 波形 VQA</h3><p>未找到 WaveView 评测结果</p>
+<h3>5.3 Stage 1.5 — 标准 VLM Benchmarks (对照)</h3><p>未找到评测结果</p>
+<h3>5.4 Stage 1.5 — WaveView 波形 VQA (对照)</h3><p>未找到 WaveView 评测结果</p>
 
 <h2>6. 口径与复现</h2>
 <ul>
@@ -138,6 +82,6 @@ Stage 2 在 TextVQA (+16pp) 和 VQAv2 (+40pp) 上显著优于 Stage 1.5，说明
 </ul>
 
 <hr>
-<p>报告生成: baize2b_mllm report generator | 2026-12-24 03:56:22</p>
+<p>报告生成: baize2b_mllm report generator | 2026-12-23 09:21:02</p>
 </body>
 </html>
