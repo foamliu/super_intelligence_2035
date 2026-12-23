@@ -3,7 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [08:08] **wake2652 · 心跳**：① ck22/2ep step 8580/12244(70.0% ETA~20:38 12-23) loss=0.09-0.26 12.3s/step。② ck23/hlr4 step 3830/6122(62.6% ETA~15:38 12-23) loss=0.28-0.92 11.8s/step。③ ck24/balanced step 8430/9247(91.2% ETA~09:13 12-23) loss=0.24-1.24 4.9s/step。④ 蒸馏 wrapper PID 354378 等 ck24完→自动 distill+SFT+L2。⑤ 3个 wait_l2 wrapper 全活(68237/68284/68329)。⑥ relay PID 3990509 健康(ppid=1)。⑦ loop PID 2121250 活着。⑧ ops inbox RUN_ID 366 无新令。⑨ git 0/0 (pull--rebase后同步)。⑩ vision MLLM训练(PID 260426 GPU7)活着; MEMORY_VISION mtime 07:32。**下一步**：等 ck24完(~09:13,~1h)→蒸馏pipeline自动启动；等 ck22/ck23完后L2。
+> [08:23] **wake2653 · 心跳**：① ck22/2ep step 8660/12244(70.7% ETA~20:37 12-23) loss=0.12-0.27 12.3s/step。② ck23/hlr4 step 3910/6122(63.9% ETA~15:38 12-23) loss=0.08-0.61 11.8s/step。③ ck24/balanced step 8640/9247(93.4% ETA~09:13 12-23) loss=0.14-0.68 4.9s/step。④ 蒸馏 wrapper PID 354378 等 ck24完→自动 distill+SFT+L2。⑤ 3个 wait_l2 wrapper 全活(68237/68284/68329)。⑥ relay PID 3990509 健康(ppid=1)。⑦ loop PID 2121250 活着。⑧ ops inbox RUN_ID 366 无新令。⑨ git pull--rebase 有harness文件冲突(非本线)→已用ours解决；worktree隔离提交。⑩ vision MLLM训练(PID 260426 GPU7 96%util)活着。**下一步**：等 ck24完(~09:13,~50min)→蒸馏pipeline自动启动；等 ck22/ck23完后L2。
+>
+> 📦 **wake2652（2026-12-23 08:08 · 心跳 · 已归档）**：ck22 70.0%/ck23 62.6%/ck24 91.2%; relay 健康; vision 活着; git 0/0。
 >
 > 📦 **wake2649–2651（2026-12-23 07:46~08:03 · 心跳 · 已归档）**：ck22 69.2→69.9%/ck23 60.8→62.2%/ck24 88.1→90.6%; relay 健康; vision 活着; git 0/0。
 >
