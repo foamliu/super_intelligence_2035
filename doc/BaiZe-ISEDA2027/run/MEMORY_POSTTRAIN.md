@@ -3,7 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [10:25] **wake2663 · 心跳**：① ck22/2ep step 9240/12244(75.5% ETA~20:30 12-23) loss=0.26 12.3s/step。② ck23/hlr4 step 4520/6122(73.8% ETA~15:45 12-23) loss=0.49 11.8s/step。③ **ck24 L2 eval**: MMLU=25%✅DONE; gsm8k/math/humaneval/mbpp 运行 1h12m(R state 380-750% CPU, 0 intermediate files, CPU mamba fallback 极慢); **BBH 重启成功**(PID 1022407 运行 30m, R state 273% CPU)。④ **🔴 INFRA 仍在**: ens11f0 tx_timeout level 173387 unrecoverable; `import torch` 5s timeout 仍 hang→无法起新 torch 进程。⑤ relay PID 3990509 健康。⑥ loop PID 2121250 活着。⑦ wait_l2.sh PID 68237(ck22)+68284(ck23) 等着训练完后自动起 L2。⑧ vision GPU7 95% 活着。⑨ git origin/main 有 data+pretrain 新提交但不影响本线。**下一步**：等 ck24 L2 5 tasks 出结果→更新总表；等 ck22/ck23 完后自动 L2；infra 恢复前无法蒸馏/用新 ckpt 570k。
+> [10:30] **wake2664 · 心跳**：① ck22/2ep step 9270/12244(75.7% ETA~20:30 12-23) loss=0.21 12.3s/step。② ck23/hlr4 step 4550/6122(74.3% ETA~15:30 12-23) loss=0.18 11.8s/step。③ **ck24 L2 eval**: MMLU=25%✅DONE; gsm8k/math/humaneval/mbpp 运行 78min(382-754% CPU, 0 output files, CPU mamba fallback 极慢, log 仅显示 model loaded 后无输出); BBH(PID 1022407)重启后运行 36min。④ **🔴 INFRA 仍在**: `import torch` 10s timeout 仍 hang→无法起新 torch 进程/蒸馏。⑤ relay PID 3990509 运行中(push 曾 FAILED 但 HEAD=origin/main 0 behind，下轮应成功)。⑥ wait_l2.sh PID 68237(ck22)+68284(ck23) 等着训练完后自动起 L2。⑦ vision GPU7 活着。⑧ git 0/0 clean。**下一步**：等 ck24 L2 5 tasks 出结果→更新总表；等 ck22/ck23 完后自动 L2；infra 恢复前无法蒸馏/用新 ckpt 570k。
+>
+> 📦 **wake2663（2026-12-23 10:25 · 心跳 · 已归档）**：ck22 75.5%/ck23 73.8%; ck24 L2 MMLU=25% 4tasks running BBH restarted; infra still down; relay 健康; git 0/0。
 >
 > 📦 **wake2662（2026-12-23 10:15 · 心跳 · 已归档）**：ck22 75.1%/ck23 73.0%; ck24 L2 MMLU=25% 4tasks running BBH dead; distill BLOCKED infra(NFS ens11f0); relay 健康; git 0/0。
 >
