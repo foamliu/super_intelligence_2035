@@ -3,8 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [13:42] **wake2678 · 蒸馏优化 5x + 570k SFT 排队**：① **蒸馏优化**：原蒸馏（batch=16, max_tokens=2048, temp=0.7）太慢（0.08 samples/s → 52h ETA）。Killed + 优化为 batch=32, max_tokens=768, temp=0.0(greedy), prompt 加"Be concise"。新 rate ~1.25 samples/s, ETA ~3.3h(~17:00)。254/14971 已生成（含 163 旧样本）。Pipeline 自动 SFT→L2。② **570k SFT 排队**：新 ckpt hf_iter_570000 已就绪（同架构 NemotronH 2B）。创建 `wait_ck23_then_sft_570k_balanced.sh`（PID 1314525）：等 ck23 完→GPU6 上 SFT 570k+balanced_295k(lr=5e-5,1epoch)→L2 eval。③ ck22 step 10210/12244(83.4% ETA~20:40)。④ ck23 step 5510/6122(90.0% ETA~15:40)。⑤ ck24=33.0% BEST 保持。⑥ relay PID 3990509(RUN_ID=367, push FAILED 已知)。⑦ vision 活着(GPU7 MLLM training PID 1000411, MEMORY_VISION.md 13:24 更新)。⑧ git behind=0。**下一步**：ck23完后 GPU6 自动起 570k SFT；蒸馏完后自动 SFT→L2；ck22完后自动 L2 eval。
+> [13:55] **wake2679 · 心跳 + 570k queue 确认存活**：① ck22 step 10260/12244(83.9% ETA~20:30 12-23)。② ck23 step 5570/6122(91.0% ETA~15:38 12-23)。③ 蒸馏 699/14971, rate=0.7batch/s(batch=32), ETA~5.3h(~19:00), pipeline 自动 SFT→L2。④ **570k SFT queue 确认存活**(PID 1314528, ppid=1, 11min; 之前 MEMORY 记的 PID 1314525 不对, 实际是 1314528; 误起 dup 1331596 已 kill)。⑤ ck24=33.0% BEST 保持。⑥ relay PID 3990509(RUN_ID=367, push FAILED 已知)。⑦ vision 活着(GPU7 16.6GB, 88% util)。⑧ hf_iter_570000 已确认存在(6 files)。⑨ git behind=0。**下一步**：ck23完后 GPU6 自动起 570k SFT(1314528)；蒸馏完后自动 SFT→L2(1305550)；ck22完后自动 L2 eval(1237130)；ck23完后自动 L2 eval(1237176)。
 >
+> 📦 **wake2678（2026-12-23 13:42 · 蒸馏优化 5x + 570k SFT 排队 · 已归档）**：蒸馏 batch=32/greedy/768tok rate 0.08→1.25 samples/s; 570k SFT 排队; ck22 83.4%/ck23 90.0%; git 0/0。
 > 📦 **wake2677（2026-12-23 13:15 · INFRA FIX + 蒸馏启动 · 已归档）**：PYTHONPATH fix for torch import; GPU5 恢复; 蒸馏启动(原慢版); ck22 81.6%/ck23 86.4%; git 0/0。
 > 📦 **wake2672（2026-12-23 12:06 · 心跳 · 已归档）**：ck22 79.6%/ck23 82.3%; ck24=33.0% BEST 保持; infra down; relay push FAILED 已知; git behind=1(他线)。
 >
