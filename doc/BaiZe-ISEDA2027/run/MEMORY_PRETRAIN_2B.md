@@ -6,7 +6,9 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（17:25·12-23·例行巡检·无新令）**：训练健康·**0 nan/0 skip**（master log `/tmp/baize_s1_baize2b_master.log` Step Time 7.70-8.38s·GPU 865-941 TFLOP/s/GPU·mtime 17:21:49 持续写·iter~581k 推算·0 NaN/0 Inf）·ckpt **580000 ✅**（14:04）·hf_iter_580000 ✅·GGUF ✅·下个 ckpt 582000·**L1 580k ✅ Avg=61.0%**·L2 570k DONE AVG 21.50%·**L2 580k gsm8k ✅ DONE 5/100=5.0%**（17:01:23）·**math 进行中 [31/100] acc=1/31=3.2%**（CPU ~40s/题·pred 恒退化=560k 同款·非新故障·后续 humaneval/mbpp/bbh/mmlu）·进程全活 ppid=1：relay v2 693857(ops_relay_v2.sh)/data loop 3569874 deepseek✅/pretrain loop 2403755/L1 autoq 1288663/L2 autoq 2611414/train.sh 1987411+torchrun rank0 2003902(.12)+.29 worker 1995247·inbox 无新令（mtime 12-12 08:55·RUN 366 已 SKIP）·disk 90%（23T free）·git 本线走 worktree 隔离提交。
+> 📋 **心跳（17:27·12-23·例行巡检·无新令）**：训练健康·**0 nan/0 skip**（master log `/tmp/baize_s1_baize2b_master.log` Step Time 7.70-8.38s·GPU 865-941 TFLOP/s/GPU·mtime 17:25:45 持续写·iter~581k 推算·3 条 NCCL "Connected all trees" 非 NaN）·ckpt **580000 ✅**（14:04）·hf_iter_580000 ✅·GGUF ✅·下个 ckpt 582000·**L1 580k ✅ Avg=61.0%**·L2 570k DONE AVG 21.50%·**L2 580k gsm8k ✅ DONE 5/100=5.0%**（17:01:25）·**math 进行中 [38/100] acc=1/38=2.6%**（CPU ~40s/题·pred 恒退化=560k 同款·非新故障·后续 humaneval/mbpp/bbh/mmlu）·进程全活 ppid=1：relay v2 693857(ops_relay_v2.sh)/data loop 3569874 deepseek✅/pretrain loop 2403755/L1 autoq 1288663/L2 autoq 2611414/train.sh 1987411+torchrun rank0 2003902(.12)+.29 worker 1995247·.12 8 卡全 100%(~75GB)·inbox 无新令（mtime 12-12 08:55·RUN 366 已 SKIP）·disk 90%（23T free）·git 本线走 worktree 隔离提交。
+
+> 📦 12-23 17:25 例行巡检心跳已归档 → daily-memories/2026-12-23.md
 
 > 📦 12-23 17:16 例行巡检心跳已归档 → daily-memories/2026-12-23.md
 
