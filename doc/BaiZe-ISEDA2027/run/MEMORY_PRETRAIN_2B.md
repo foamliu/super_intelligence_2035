@@ -6,7 +6,9 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（16:47·12-23·例行巡检·无新令）**：训练健康·**0 nan/0 skip**（master log `/tmp/baize_s1_baize2b_master.log` Step Time 7.75-8.06s·GPU 899-935 TFLOP/s/GPU·mtime 16:44 持续写·`.12` 8卡 util 79-100% 显存 ~75G/卡）·lm loss ~1.47-1.49·ckpt **580000 ✅**（14:04）·hf_iter_580000 ✅·GGUF ✅·下个 ckpt 582000·**L1 580k ✅ Avg=61.0%**·L2 570k DONE AVG 21.50%·**L2 580k gsm8k [88/100] acc=5/88=5.7% 进行中**（CPU·~70-80s/题·pred 恒退化=560k 同款·非新故障）·进程全活 ppid=1：relay v2 693857(etime 6d21h)/data loop 3569874 deepseek✅/pretrain loop 2403755/L1 autoq 1288663/L2 autoq 2611414/train.sh 1987411+torchrun rank0 2003902(.12)+.29 worker 1995247·inbox 无新令（mtime 12-12 08:55·RUN 366 已 SKIP）·disk 90%（23T free）。
+> 📋 **心跳（16:58·12-23·例行巡检·无新令）**：训练健康·**0 nan/0 skip**（master log `/tmp/baize_s1_baize2b_master.log` Step Time 7.75-8.24s·GPU 880-935 TFLOP/s/GPU·mtime 16:55 持续写）·lm loss ~1.47-1.49·ckpt **580000 ✅**（14:04）·hf_iter_580000 ✅·GGUF ✅·下个 ckpt 582000·**L1 580k ✅ Avg=61.0%**·L2 570k DONE AVG 21.50%·**L2 580k gsm8k [97/100] acc=5/97=5.2% 收尾中**（CPU·~70s/题·pred 恒退化=560k 同款·非新故障）·进程全活 ppid=1：relay v2 693857(etime 6d22h)/data loop 3569874 deepseek✅/pretrain loop 2403755/L1 autoq 1288663/L2 autoq 2611414/train.sh 1987411+torchrun rank0 2003902(.12)+.29 worker 1995247·inbox 无新令（mtime 12-12 08:55·RUN 366 已 SKIP）·disk 90%（23T free）。
+
+> 📦 12-23 16:53 例行巡检心跳已归档 → daily-memories/2026-12-23.md
 
 > 📦 12-23 16:42 例行巡检心跳已归档 → daily-memories/2026-12-23.md
 
