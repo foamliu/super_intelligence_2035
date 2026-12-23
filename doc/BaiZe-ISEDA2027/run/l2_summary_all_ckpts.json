@@ -274,7 +274,7 @@
       "mmlu": 0.25,
       "l2_avg": 33.0,
       "n_done": 6,
-      "note": "balanced_295k lr=5e-5, ck24 — NEW BEST"
+      "note": "balanced_295k lr=5e-5, ck24 \u2014 NEW BEST"
     },
     "sft_combined_large_hlr_final": {
       "gsm8k": 0.33,
@@ -308,14 +308,15 @@
       "n_done": 6
     },
     "sft_combined_large_hlr4_final": {
+      "math": 0.13,
       "humaneval": 0.26,
       "mbpp": 0.22,
       "bbh": 0.57,
       "mmlu": 0.24,
+      "gsm8k": null,
+      "partial5_avg": 28.4,
       "n_done": 5,
-      "l2_avg": "PARTIAL",
-      "math": 0.13,
-      "l2_avg_partial5": 28.4
+      "note": "gsm8k still running (PID 1521120)"
     }
   }
 }
