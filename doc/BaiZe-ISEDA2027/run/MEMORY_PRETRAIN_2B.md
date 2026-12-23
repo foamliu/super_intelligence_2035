@@ -6,7 +6,7 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（16:0x·12-23·例行巡检·无新令）**：训练健康·**0 nan/0 skip**（master log `/tmp/baize_s1_baize2b_master.log` Step Time 7.75-8.19s·GPU 885-935 TFLOP/s/GPU·mtime 16:00 持续写）·worker 末次 iter 580480@15:08:39（log mtime 16:00 持续写·推算 ~5807xx）·lm loss ~1.48·ckpt **580000 ✅**（14:04）·hf_iter_580000 ✅·GGUF ✅·下个 ckpt 582000·**L1 580k eval ✅ COMPLETE Avg=61.0%**·L2 570k DONE AVG 21.50%·**L2 580k gsm8k [49/100] acc=3/49=6.1% 进行中**（CPU·pred 恒退化=560k 同款·非新故障）·进程全活 ppid=1：relay v2 693857(state=366)/data loop 3569874 deepseek✅/pretrain loop 2403755/L1 autoq 1288663/L2 autoq 2611414/train.sh 1987411+torchrun rank0 2003902(.12)+.29 worker 1995247·inbox 无新令（mtime 12-12 08:55·RUN 366 已 SKIP）·git 本地 behind 1（harness 在途文件不碰·本线走 worktree 隔离提交）。
+> 📋 **心跳（16:0x·12-23·例行巡检·无新令）**：训练健康·**0 nan/0 skip**（master log `/tmp/baize_s1_baize2b_master.log` Step Time 7.81-7.94s·GPU 913-929 TFLOP/s/GPU·mtime 16:04 持续写·`.12` 8卡 util 93-100%）·worker 末次 iter 580480@15:08:39（log mtime 16:05 持续写·推算 ~5807xx）·lm loss ~1.47-1.49·ckpt **580000 ✅**（14:04）·hf_iter_580000 ✅·GGUF ✅·下个 ckpt 582000·**L1 580k eval ✅ COMPLETE Avg=61.0%**·L2 570k DONE AVG 21.50%·**L2 580k gsm8k [53/100] acc=3/53=5.7% 进行中**（CPU·pred 恒退化=560k 同款·非新故障）·进程全活 ppid=1：relay v2 693857(state=366)/data loop 3569874 deepseek✅/pretrain loop 2403755/L1 autoq 1288663/L2 autoq 2611414/train.sh 1987411+torchrun rank0 2003902(.12)+.29 worker 1995247·inbox 无新令（mtime 12-12 08:55·RUN 366 已 SKIP）·git 共享树含别线在途文件不碰·本线走 worktree 隔离提交。
 
 > 📦 12-23 15:5x 例行巡检心跳已归档 → daily-memories/2026-12-23.md
 
