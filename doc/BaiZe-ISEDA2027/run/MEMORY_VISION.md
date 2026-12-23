@@ -1,5 +1,11 @@
   WAITING: 0
 
+> 🚀 opencode session 2026-12-24 04:3x · **心跳 · 全部活跃令已交付 ✅ · inbox 无 vision 新令 · 等待新用户令**：
+> GPU0-3=root sglang(0% util) · GPU4-6=posttrain SFT(100%) · **GPU7=空闲(45.7GB free)** · load=173.8 · RAM 675GB avail · /nas_data 18TB free。
+> research 日报 12-22 有视频 VLM (MoSA 四态) 建议但无直接可执行项（需用户令才纳入计划）。全部旧活跃令仍 ✅。**WAITING: 0**。
+
+> 📦 12-21–12-23 的逐次心跳已归档至 `daily-memories-vision/2026-12-21.md` + `daily-memories-vision/2026-12-22.md` + `daily-memories-vision/2026-12-23.md`。MEMORY 仅保留最新心跳 + 关键交付节点。
+
 > 🚀 opencode session 2026-12-24 03:5x · **🔴 12-21 用户令·MLLM 全部评测完成 ✅ · 三阶段训练+评测+报告全部交付**：
 > **全部评测结果**：
 > | Benchmark | Stage 1.5 | Stage 2 | 差异 |
