@@ -3,7 +3,7 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [23:07] **wake2756 · 心跳 · 两 SFT 健康 · relay 重启 · 无新令**：① distill_glm52 SFT (GPU5 PID 2191843) step60/420 loss~0.59 13.7s/step ETA~82min，完后 watcher(1599583) auto L2。② 570k SFT (GPU6 PID 1519427) step1820/9247(19.7% ETA~29h) loss~0.47 健康。③ relay DOWN→已重启(新 PID pending)。④ GPU4 free/GPU5 100%/GPU6 100%/GPU7 0MiB。⑤ git behind 2(origin 有 data/pretrain/harness 提交)。**下一步**：distill_glm52 SFT 完→auto L2; 570k ETA~29h; best仍 ck24=33.0%。
+> [23:07] **wake2756 · 心跳 · 两 SFT 健康 · relay 已在 · 无新令**：① distill_glm52 SFT (GPU5 PID 2191843) step60/420 loss~0.59 13.7s/step ETA~82min，完后 watcher(1599583) auto L2。② 570k SFT (GPU6 PID 1519427) step1820/9247(19.7% ETA~29h) loss~0.47 健康。③ relay PID 3990509 RUN_ID=368 健康（误判 DOWN 起了副本已 kill）。④ GPU4 free/GPU5 100%/GPU6 100%/GPU7 0MiB。⑤ git pushed fec48a47c1。**下一步**：distill_glm52 SFT 完→auto L2; 570k ETA~29h; best仍 ck24=33.0%。
 > 📦 **wake2755（2026-12-23 23:02 · 心跳 · 已归档）**：两 SFT 健康(distill step40/570k step1800)，relay RUN_ID=368 健康，git 同步。
 > 📦 **wake2704–2752（2026-12-23 17:39~22:47 · 心跳流水 · 均已归档）**：ck22 92.9→DONE→L2 6并跑→6/6闭=30.33%(2ep≈1ep); 蒸馏 24→99.5%; 570k 8.7→18.8%; hlr4 6/6闭=28.5%(lr7e-5平台); relay 健康 RUN_ID 368; git rebase 残留→merge 修复。
 >
