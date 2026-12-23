@@ -6,7 +6,7 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（11:5x·12-23·例行巡检·无新令）**：训练健康·**0 nan/0 skip**(worker log 11:41:30 iter **578940**/700000·lm loss 1.470·grad norm 0.086·lr 1e-3·consumed 148208640·step 7.88-8.13s·.12 8卡全 100% ~75GB)·batch 256·**ckpt 578000 ✅ 已落盘**(latest_checkpointed=578000·iter_0578000 在盘)·next 580000·L1 570k ✅ COMPLETE Avg=58.75%(autoq sleeping 等 580k)·L2 570k **gsm8k ✅ DONE 100/100 acc 2.0%**·**math [72/100] 进行中**(CPU ~57-75s/题·acc 2/72=2.8%·pred 恒退化=560k 同款·非新故障)·进程全活 ppid=1：relay v2 693857(健康·state=366)/data loop 3569874 deepseek✅/pretrain loop 2403755/L1 autoq 1288663/L2 autoq 2611414/train.sh 1987411+torchrun rank0 2003902(.12 master)+.29 ssh worker 1995247·inbox 无新令(mtime 12-12 08:55 未变·RUN 366 已 SKIP)·git HEAD==origin/main 0 behind(HEAD d8da6a68d1)·别线在途文件不碰(MEMORY_DATA/POSTTRAIN/VISION/HARNESS 均他线 M/D)。
+> 📋 **心跳（11:5x·12-23·例行巡检·无新令）**：训练健康·**0 nan/0 skip**(worker log 11:54:45 iter **579040**/700000·lm loss 1.472·grad norm 0.085·lr 1e-3·consumed 148234240·step 7.88s·batch 256)·**ckpt 578000 ✅ 已落盘**(latest_checkpointed=578000·iter_0578000 在盘)·next 580000·L1 570k ✅ COMPLETE Avg=58.75%(autoq sleeping 等 580k)·L2 570k **gsm8k ✅ DONE 100/100 acc 2.0%**·**math [77/100] 进行中**(CPU ~59-70s/题·acc 2/77=2.6%·pred 恒退化=560k 同款·非新故障)·进程全活 ppid=1：relay v2 693857(健康·state=366)/data loop 3569874 deepseek✅/pretrain loop 2403755/L1 autoq 1288663/L2 autoq 2611414/train.sh 1987411+torchrun rank0 2003902(.12 master)+.29 ssh worker 1995247·inbox 无新令(mtime 12-12 08:55 未变·RUN 366 已 SKIP)·git HEAD==origin/main 0 behind(HEAD 0f2d19ad26)·别线在途文件不碰(MEMORY_DATA/POSTTRAIN/VISION/HARNESS 均他线 M/D)。
 
 > 📦 12-23 10:25~08:46 例行巡检心跳已归档 → daily-memories/2026-12-23.md（均无新令·训练健康 577080→578390·0 nan/0 skip·ckpt 578000 ✅·L1 570k 58.75%·L2 570k gsm8k 91→99/100→DONE 2.0%·全进程 ppid=1 健康）
 
@@ -66,8 +66,8 @@
 
 > 📋 **#5300 心跳（13:24·12-07）· ✅ S1/S2 重叠.npy文档级实测任务闭合** · 实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · 逐类web 1.14%/code 0.07%/math 18.51% · vs #4221旧52.16%→降幅48.0pp · **交付**：reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html + pretrain/measure_s1s2_overlap_npy.py
 
-## 进度快照（#578000 已落盘 · 2026-12-23 11:47）· WAITING=0
-**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter≈**578940**(worker log 11:41:30 iter 578940·step 7.88-8.13s) · 0 skip/0 nan · lm loss 1.470 · grad norm 0.086 · **ckpt 578000 ✅ 已落盘(latest_checkpointed_iteration.txt=578000·iter_0578000 在盘 checkpoints/)** · **L1 570k eval ✅ COMPLETE Avg=58.75%** · **L2 570k autoq：gsm8k ✅ DONE 100/100 acc 2.0% → math [67/100] 进行中(acc 1/67=1.5%·pred恒退化=560k同款·非新故障)** · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash·WSD lr=1e-3 · next=580000 · **@560k L1 ✅60.75% / L2 ✅COMPLETE Avg=22.5%**（gsm8k 1.0%·math 7.0%·humaneval 28.0%·mbpp 5.0%·bbh 69.0%·mmlu 25.0%）
+## 进度快照（#578000 已落盘 · 2026-12-23 11:57）· WAITING=0
+**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter≈**579040**(worker log 11:54:45 iter 579040·step 7.88s) · 0 skip/0 nan · lm loss 1.472 · grad norm 0.085 · **ckpt 578000 ✅ 已落盘(latest_checkpointed_iteration.txt=578000·iter_0578000 在盘 checkpoints/)** · **L1 570k eval ✅ COMPLETE Avg=58.75%** · **L2 570k autoq：gsm8k ✅ DONE 100/100 acc 2.0% → math [77/100] 进行中(acc 2/77=2.6%·pred恒退化=560k同款·非新故障)** · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash·WSD lr=1e-3 · next=580000 · **@560k L1 ✅60.75% / L2 ✅COMPLETE Avg=22.5%**（gsm8k 1.0%·math 7.0%·humaneval 28.0%·mbpp 5.0%·bbh 69.0%·mmlu 25.0%）
 **S1/S2 重叠 .npy 实测**：**✅ 已闭合(#5300·12-07令)** · .npy文档级实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · vs #4221旧52.2%降幅48.0pp/92.0%相对 · 交付: reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html
 **ETA（口径定稿 2026-12-07 用户令）**：≈ **2027-01-03** · 剩余 ~148,000 step × 7.9 s ≈ 13.5 天 · 旧口径 `2026-12-25` 作废
 
@@ -95,4 +95,4 @@
 
 **当前数据口径**: TSV=`configs/blend_s2_preblend.tsv`(9src) · cursor=`cursor_offsets_350k_120shard.json` · 9src/120shard/web40/code40/math20
 
-**下一步**: 监控训练健康·ckpt 578000 ✅已落盘·L1 570k ✅COMPLETE Avg=58.75%·L2 570k autoq 进行中(math [72/100]·pred恒退化=560k同款·非新故障)·下个 ckpt 580000·L1 580k 待 autoq 触发(等 580k 落盘)·无新令·例行巡检即可·git 本线走 worktree 隔离提交
+**下一步**: 监控训练健康·ckpt 578000 ✅已落盘·L1 570k ✅COMPLETE Avg=58.75%·L2 570k autoq 进行中(math [77/100]·pred恒退化=560k同款·非新故障)·下个 ckpt 580000·L1 580k 待 autoq 触发(等 580k 落盘)·无新令·例行巡检即可·git 本线走 worktree 隔离提交
