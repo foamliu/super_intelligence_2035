@@ -3,8 +3,8 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [03:40] **wake2798 · 心跳 · 三 SFT 健康 · 无新令**：① GPU4 balanced_distill_combined step1130/9667(11.7%) loss~0.40 14.3s/step ETA~34h。② GPU5 distill_glm52_3ep epoch2/3 step720/1260(57.1%) loss~0.35 13.6s/step ETA~2h(~05:45)。③ GPU6 570k SFT step170/9247(1.8%) loss~0.55 14.4s/step ETA~36h(02:58 重启后)。④ watchers 全活: 3ep(2474638)、code-SFT(2449216)、combined(2226868)。⑤ relay PID 3990509 健康(1d10h, RUN_ID=368); ops inbox 无新令。⑥ git 0/0。**下一步**: 等 3ep SFT ~2h→GPU5 free→code-SFT watcher 自动起→3ep L2 eval；等 balanced_distill_combined/570k SFT 完→L2 eval。
-> 📦 **wake2793–2797（2026-12-24 03:1x~03:36 · 心跳 · 已归档）**：三 SFT 健康; distill_glm52 L2 6/6 全闭 l2_avg=26.67%(低于 best 33.0%); 杀重复 relay; 无新令。
+> [03:48] **wake2800 · 心跳 · 三 SFT 健康 · 无新令**：① GPU4 balanced_distill_combined step1160/9667(12.0%) loss~0.35 14.3s/step ETA~33h。② GPU5 distill_glm52_3ep epoch2/3 step750/1260(59.5%) loss~0.11 13.5s/step ETA~1.9h(~05:45)。③ GPU6 570k SFT step210/9247(2.3%) loss~0.51-0.75 14.3s/step ETA~36h。④ watchers 全活: 3ep(2474638,2h)、code-SFT(2449216,2.3h)、combined(2226868,4.6h)。⑤ relay PID 3990509 健康(1d10h, RUN_ID=368); ops inbox 无新令(RUN_ID 368 已执行)。⑥ git detached@f837985528(他线 wake 提交); 工作树仅他线改动。**下一步**: 等 3ep SFT ~1.9h→GPU5 free→code-SFT watcher 自动起→3ep L2 eval；等 balanced_distill_combined/570k SFT 完→L2 eval。
+> 📦 **wake2793–2799（2026-12-24 03:1x~03:47 · 心跳 · 已归档）**：三 SFT 健康; distill_glm52 L2 6/6 全闭 l2_avg=26.67%(低于 best 33.0%); 杀重复 relay; 无新令。
 > 📦 **wake2788（2026-12-24 02:49 · 心跳 · 已归档）**：三 SFT 健康; distill_glm52 L2 4/6 DONE(+humaneval=0.25+mbpp=0.03); relay 报健康(实际将死); 无新令。
 > 📦 **wake2787（2026-12-24 02:42 · 心跳 · 已归档）**：三 SFT 健康; distill_glm52 L2 2/6 DONE(mmlu=0.33,bbh=0.62) 4/6 CPU running; relay 健康; 无新令。
 > 📦 **wake2771–2784（2026-12-24 01:05~02:27 · 已归档）**：code distill DONE(427 verified)+combined dataset READY(313K)；distill_glm52 L2 mmlu=0.33+bbh=0.62 DONE(2/6); 3ep SFT GPU5 step20→430；570k step2180→2700；combined step330→850；relay 健康；code-SFT watcher 已起；wake2776 worktree 隔离提交；wake2777 stash 误回滚→手动修复；wake2778~2784 心跳无新令。
