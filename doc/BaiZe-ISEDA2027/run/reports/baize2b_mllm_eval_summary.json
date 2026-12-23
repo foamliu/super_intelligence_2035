@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-24T02:25:47.813976",
+  "timestamp": "2026-12-24 03:18:36",
   "training_info": {
     "stage1": {
       "status": "completed",
@@ -34,7 +34,23 @@
       "stage2": "LLaVA-NeXT-780k-webdataset (150K subset)"
     }
   },
-  "stage15_eval": {},
+  "stage15_eval": {
+    "mmstar": {
+      "accuracy": 0.39,
+      "total": 100,
+      "correct": 39
+    },
+    "textvqa": {
+      "accuracy": 0.31,
+      "total": 100,
+      "correct": 31
+    },
+    "gqa": {
+      "accuracy": 0.0,
+      "total": 0,
+      "correct": 0
+    }
+  },
   "stage15_waveview": {},
   "stage2_eval": {
     "summary": {
@@ -2490,5 +2506,120 @@
       }
     ]
   },
-  "stage2_waveview": {}
+  "stage2_waveview": {
+    "summary": {
+      "n": 120,
+      "n_correct": 5,
+      "accuracy": 0.0417,
+      "by_level": {
+        "L3": {
+          "correct": 3,
+          "total": 40,
+          "acc": 0.075
+        },
+        "L2": {
+          "correct": 2,
+          "total": 41,
+          "acc": 0.0488
+        },
+        "L1": {
+          "correct": 0,
+          "total": 39,
+          "acc": 0.0
+        }
+      },
+      "by_skill": {
+        "protocol_ack": {
+          "correct": 1,
+          "total": 7,
+          "acc": 0.1429
+        },
+        "freq_ratio": {
+          "correct": 0,
+          "total": 7,
+          "acc": 0.0
+        },
+        "period_compare": {
+          "correct": 0,
+          "total": 7,
+          "acc": 0.0
+        },
+        "freq_compare": {
+          "correct": 0,
+          "total": 7,
+          "acc": 0.0
+        },
+        "cycle_count": {
+          "correct": 0,
+          "total": 13,
+          "acc": 0.0
+        },
+        "rise_edge_count": {
+          "correct": 0,
+          "total": 9,
+          "acc": 0.0
+        },
+        "fall_edge_count": {
+          "correct": 0,
+          "total": 9,
+          "acc": 0.0
+        },
+        "duty_cycle": {
+          "correct": 0,
+          "total": 8,
+          "acc": 0.0
+        },
+        "high_time_fraction": {
+          "correct": 2,
+          "total": 8,
+          "acc": 0.25
+        },
+        "delay_measure": {
+          "correct": 1,
+          "total": 7,
+          "acc": 0.1429
+        },
+        "setup_violation": {
+          "correct": 0,
+          "total": 7,
+          "acc": 0.0
+        },
+        "counter_final_value": {
+          "correct": 0,
+          "total": 8,
+          "acc": 0.0
+        },
+        "counter_hex": {
+          "correct": 1,
+          "total": 8,
+          "acc": 0.125
+        },
+        "glitch_detect": {
+          "correct": 0,
+          "total": 2,
+          "acc": 0.0
+        },
+        "glitch_position": {
+          "correct": 0,
+          "total": 1,
+          "acc": 0.0
+        },
+        "amplitude_read": {
+          "correct": 0,
+          "total": 4,
+          "acc": 0.0
+        },
+        "amplitude_pp": {
+          "correct": 0,
+          "total": 4,
+          "acc": 0.0
+        },
+        "period_read": {
+          "correct": 0,
+          "total": 4,
+          "acc": 0.0
+        }
+      }
+    }
+  }
 }

@@ -1,37 +1,40 @@
   WAITING: 0
 
-> 🚀 opencode session 2026-12-24 02:15 · **🔴 12-21 用户令·MLLM 三阶段训练全部完成 ✅ · 评测 bug 已修复 · 正确结果已回填 reports/ · WaveView eval 进行中**：
-> **三阶段训练全部完成 ✅**：
-> - Stage 1 ✅ 5997 steps · avg loss 3.1668 · ~3.4h · checkpoint-5997
-> - Stage 1.5 ✅ 59000 steps · avg loss 1.5675 · ~9.7h · checkpoint-59000
-> - Stage 2 ✅ 142187 steps (dataset exhausted, --max_samples 150000) · avg loss 1.0977 · ~10.5h · checkpoint-142187
->
-> **评测 bug 修复**：首次 eval (Dec 23 21:06) 未应用 `_patch_prepare_inputs_for_generation`，导致每个 response = `[ERROR: inputs_embeds not supported]`，accuracy = 随机概率 (mmstar 39%/textvqa 11%/mmbench 17%/vqav2 14%)。修复后 eval (Dec 24 01:35) 正确应用 patch + 使用 `_manual_generate()` 绕过 `generate(inputs_embeds=)`，得到真实结果。
->
-> **Stage 2 正确评测结果**（4 benchmark, 100 samples each, GPU7, fixed eval）：
+> 🚀 opencode session 2026-12-24 03:2x · **🔴 12-21 用户令·MLLM 全部评测完成 ✅（Stage 2 VLM + WaveView + Stage 1.5 对照）· 报告已更新 · Stage 1.5 supp(mmbench/vqav2)+WaveView 运行中**：
+> **Stage 2 VLM eval ✅**（4 benchmark, 100 samples each, GPU7）：
 > | Benchmark | Accuracy | Total |
 > |:--|:--|:--|
 > | MMStar | 34.00% | 100 |
 > | TextVQA | 47.00% | 100 |
 > | MMBench | 33.00% | 100 |
 > | VQAv2 | 67.00% | 100 |
-> - GQA skipped (val split unavailable on ModelScope)
-> - 模型生成有重复/不停止问题（训练量不足），但确实在看图回答
+> - 平均 45.25% · GQA skipped (val split unavailable on ModelScope)
 >
-> **WaveView eval 进行中**（PID 2526065, GPU7, load~209 导致加载极慢）
-> **Stage 1.5 对照 eval**：待 WaveView 完成后运行
+> **Stage 2 WaveView eval ✅**（120 items, L1/L2/L3, GPU7）：
+> - 总正确率 **5/120 = 4.17%** · L1=0/39(0%) · L2=2/41(4.88%) · L3=3/40(7.50%)
+> - **负结果照写**：模型波形理解能力极弱，符合预期（通用 LLaVA 数据无 EDA 波形图像）
 >
+> **Stage 1.5 对照 VLM eval**（部分完成 + supp 运行中）：
+> | Benchmark | Stage 1.5 | Stage 2 | 差异 |
+> |:--|:--|:--|:--|
+> | MMStar | 39.00% | 34.00% | +5.00pp |
+> | TextVQA | 31.00% | 47.00% | -16.00pp |
+> | MMBench | 运行中 | 33.00% | - |
+> | VQAv2 | 运行中 | 67.00% | - |
+> - Stage 1.5 在 MMStar 高于 Stage 2，TextVTA 显著低于 Stage 2
+>
+> **Stage 1.5 WaveView eval**：排队中（在 mmbench/vqav2 完成后运行）
+>
+> **运行中**：PID 2620044（`/tmp/run_stage15_evals.sh`，GPU7，load~187 导致 torch import >3min）
 > **交付物**：
-> - `reports/report_baize2b_mllm_eval_zh.html` ✅ 已更新为正确结果
-> - `reports/baize2b_mllm_eval_summary.json` ✅ 已更新
+> - `reports/report_baize2b_mllm_eval_zh.html` ✅ 已更新（含全部已有结果 + 阶段对比表）
+> - `reports/baize2b_mllm_eval_summary.json` ✅ 已更新（stage2_waveview 已填入）
 > - Stage 2 ckpt: `/nas_data/app.e0031982/models/baize2b_mllm/stage2.0_final/checkpoint-142187/`
-> - 训练代码: `/nas_data/app.e0031982/models/baize2b_mllm/code/{model.py,train.py}`
-> - 评测代码: `/nas_data/app.e0031982/models/baize2b_mllm/code/{eval_baize_mllm.py,eval_waveview.py}`
+> - Stage 1.5 ckpt: `/nas_data/app.e0031982/models/baize2b_mllm/stage1.5_final/checkpoint-59000/`
 >
 > **架构**：SigLIP-so400m-patch14-384 (729 patches, frozen) → MLP projector (1152→2048→2048, GELU) → NemotronHForCausalLM (baize2b, 56层 hybrid Mamba-Transformer, 2.26B) · LoRA r=64 α=128 · trainable 46.7M/2.7B (1.7%)。
-> **数据**：Stage1=558K webdataset (32GB) · Stage1.5=3M mid-training (150K subset) · Stage2=780K instruction (142K subset) · 全部从 ModelScope 下载完成 ✅。
-> **GPU**：GPU0-3=root sglang · GPU4-5=posttrain SFT · GPU6=posttrain SFT · GPU7=WaveView eval (PID 2526065)。load~209 · RAM 659GB avail · /nas_data 18TB free。
-> **WAITING: 0**。WaveView eval 完成后 → Stage 1.5 对照 eval → 重生成报告 → 最终交付。
+> **GPU**：GPU0-3=root sglang · GPU4-5=posttrain SFT · GPU6=posttrain SFT · GPU7=Stage 1.5 eval (PID 2620044)。load~187 · RAM 675GB avail · /nas_data 18TB free。
+> **WAITING: 0**。Stage 1.5 supp + WaveView 完成后 → 重生成报告 → 最终交付。
 
   > 📦 12-21–12-23 的逐次心跳已归档至 `daily-memories-vision/2026-12-21.md` + `daily-memories-vision/2026-12-22.md` + `daily-memories-vision/2026-12-23.md`。MEMORY 仅保留最新心跳 + 关键交付节点。
 
@@ -68,12 +71,12 @@
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | **🔴 12-21 用户令·MLLM 三阶段训练完成 ✅ · 评测 bug 已修复 · 正确结果已回填 · WaveView eval 进行中 · 12-19 用户令全部交付 ✅** |
+| PHASE | **🔴 12-21 用户令·MLLM 评测进行中 · Stage 2 VLM+WaveView ✅ · Stage 1.5 对照运行中 · 12-19 用户令全部交付 ✅** |
 | WAITING | 0 |
-| 已完成 | **Stage 1 ✅** (5997 steps, loss 3.17) · **Stage 1.5 ✅** (59000 steps, loss 1.57, ~9.7h) · **Stage 2 ✅** (142187 steps, loss 1.10, ~10.5h) · **Stage 2 VLM eval ✅** (mmstar 34%/textvqa 47%/mmbench 33%/vqav2 67%) · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
-| 当前动作 | WaveView eval (PID 2526065, GPU7, load~209 加载慢) · 报告已更新为正确结果 |
-| 下一步 | ① WaveView eval 完成 · ② Stage 1.5 对照 eval · ③ 重生成报告含全部结果 · ④ 旧活跃令仍 ✅ |
-| 阻塞 | 无。WaveView eval 在高 load 下加载中。 |
+| 已完成 | **Stage 1 ✅** (5997 steps, loss 3.17) · **Stage 1.5 ✅** (59000 steps, loss 1.57, ~9.7h) · **Stage 2 ✅** (142187 steps, loss 1.10, ~10.5h) · **Stage 2 VLM eval ✅** (mmstar 34%/textvqa 47%/mmbench 33%/vqav2 67%) · **Stage 2 WaveView ✅** (5/120=4.17%) · **Stage 1.5 VLM partial ✅** (mmstar 39%/textvqa 31%) · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
+| 当前动作 | Stage 1.5 supp eval (mmbench+vqav2) + WaveView eval (PID 2620044, GPU7, load~187 慢) |
+| 下一步 | ① Stage 1.5 supp+WaveView 完成 · ② 重生成报告 · ③ 旧活跃令仍 ✅ |
+| 阻塞 | 无。高 load (~187) 导致 eval 缓慢但仍在运行。 |
 | 更新 | **2026-12-24 02:25**：三阶段训练完成 · 评测 bug 修复 · 正确结果回填 reports/ · WaveView eval PID 2526065 (GPU7, etime 7m+) · load~209 · RAM 659GB avail · /nas_data 18TB free。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 

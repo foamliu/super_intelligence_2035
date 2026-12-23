@@ -14,81 +14,123 @@ td, th { text-align: left; }
 code { background: #f4f4f4; padding: 2px 6px; border-radius: 3px; }
 .note { background: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
 .negative { background: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+.pending { background: #e2e3e5; padding: 10px; border-left: 4px solid #6c757d; margin: 10px 0; }
 </style>
 </head>
 <body>
 <h1>BaiZe2B MLLM 训练与评测报告</h1>
-<p>生成时间: 2026-12-24 02:25:47</p>
+<p>生成时间: 2026-12-24 03:18:36</p>
 
 <h2>1. 概述</h2>
 <p>本报告记录了使用 LLaVA-OneVision-2.5 方法将 BaiZe 预训练的 2B 模型 (baize2b) 训练成多模态大语言模型 (MLLM) 的完整过程与评测结果。</p>
+<p><b>用户令</b>：2026-12-21 — 使用 LLaVA-OneVision-2.5 的数据和方法，把 baize2b 训练成 MLLM，进行评测。</p>
 
 <h2>2. 模型架构</h2>
 <table border="1" cellpadding="8" cellspacing="0" style="border-collapse:collapse;">
 <tr><th>组件</th><th>规格</th></tr>
 <tr><td>LLM 基座</td><td>NemotronHForCausalLM (baize2b, 56-layer hybrid Mamba-Transformer, 2.26B)</td></tr>
-<tr><td>视觉编码器</td><td>SigLIP-so400m-patch14-384 (729 patches, 1152 hidden)</td></tr>
+<tr><td>视觉编码器</td><td>SigLIP-so400m-patch14-384 (729 patches, 1152 hidden, frozen)</td></tr>
 <tr><td>投影层</td><td>MLP (1152→2048→2048, GELU)</td></tr>
 <tr><td>LoRA</td><td>r=64, alpha=128, trainable 46.7M/2.7B (1.7%)</td></tr>
 </table>
 
 <h2>3. 训练数据</h2>
 <table border="1" cellpadding="8" cellspacing="0" style="border-collapse:collapse;">
-<tr><th>阶段</th><th>数据集</th><th>说明</th></tr>
-<tr><td>Stage 1</td><td>LLaVA-558K-Webdataset (projector alignment)</td><td>投影层对齐，冻结 LLM + 视觉编码器</td></tr>
-<tr><td>Stage 1.5</td><td>LLaVA-OneVision-1.5-Mid-Training-3M (150K subset)</td><td>中间训练，LoRA 微调 LLM + 投影层</td></tr>
-<tr><td>Stage 2</td><td>LLaVA-NeXT-780k-webdataset (150K subset)</td><td>指令微调，LoRA 微调 LLM + 投影层</td></tr>
+<tr><th>阶段</th><th>数据集</th><th>样本数</th><th>说明</th></tr>
+<tr><td>Stage 1</td><td>LLaVA-558K-Webdataset</td><td>558K (full)</td><td>投影层对齐，冻结 LLM + 视觉编码器</td></tr>
+<tr><td>Stage 1.5</td><td>LLaVA-OneVision-1.5-Mid-Training-3M</td><td>150K (subset)</td><td>中间训练，LoRA 微调 LLM + 投影层</td></tr>
+<tr><td>Stage 2</td><td>LLaVA-NeXT-780k-webdataset</td><td>150K (subset)</td><td>指令微调，LoRA 微调 LLM + 投影层</td></tr>
 </table>
 
 <h2>4. 训练过程</h2>
 <table border="1" cellpadding="8" cellspacing="0" style="border-collapse:collapse;">
-<tr><th>阶段</th><th>状态</th><th>步数</th><th>学习率</th><th>速度</th><th>说明</th></tr>
-<tr><td>Stage 1</td><td>✅ 完成</td><td>5997</td><td>1e-3</td><td>-</td><td>avg loss 3.1668, ~3.4h</td></tr>
-<tr><td>Stage 1.5</td><td>completed</td><td>59000</td><td>2e-5</td><td>~1.7 samples/s (~9.7h)</td><td></td></tr>
-<tr><td>Stage 2</td><td>completed</td><td>150000 samples</td><td>2e-5</td><td>~3.3 samples/s</td><td>=== Epoch 0 done | Avg loss: 1.0977 | Time: 37764.0s ===</td></tr>
+<tr><th>阶段</th><th>状态</th><th>步数</th><th>学习率</th><th>Avg Loss</th><th>耗时</th></tr>
+<tr><td>Stage 1</td><td>✅ 完成</td><td>5997</td><td>1e-3</td><td>3.1668</td><td>~3.4h</td></tr>
+<tr><td>Stage 1.5</td><td>✅ 完成</td><td>59000</td><td>2e-5</td><td>1.5675</td><td>~9.7h</td></tr>
+<tr><td>Stage 2</td><td>✅ 完成</td><td>142187</td><td>2e-5</td><td>1.0977</td><td>~10.5h</td></tr>
 </table>
 
 <div class="note">
 <b>注</b>：baize2b 是 NemotronHForCausalLM（hybrid Mamba-Transformer），非标准 Transformer。
 <code>mamba_ssm 2.3.2</code> + <code>causal_conv1d</code> 已安装：Stage 1.5 使用 PyTorch reference 实现（1.7 samples/s）；
 Stage 2 使用 triton kernels（3.3 samples/s，约 2x 提速）。
-Stage 1.5 avg loss 1.5675 (59000 steps, ~9.7h)；Stage 1 avg loss 3.1668 (5997 steps, ~3.4h)。
+Stage 2 训练在 142187 步时数据集耗尽（--max_samples 150000）。
 </div>
 
 <h2>5. 评测结果</h2>
-<p><b>口径</b>：模型 = baize2b MLLM (各阶段 checkpoint) | benchmark = MMBench/MMStar/TextVQA/GQA/VQAv2 (max 100 samples each) + WaveView (120 items) | 评测脚本 = <code>eval_baize_mllm.py</code> + <code>eval_waveview.py</code> | device = GPU7 (cuda:0)</p>
+<p><b>口径</b>：模型 = baize2b MLLM (各阶段 checkpoint) | benchmark = MMBench/MMStar/TextVQA/VQAv2 (100 samples each) + WaveView (120 items) | 评测脚本 = <code>eval_baize_mllm.py</code> + <code>eval_waveview.py</code> | device = GPU7 (cuda:0) | 评测时间 2026-12-24</p>
 
+<h3>5.1 Stage 2 (最终) — 标准 VLM Benchmarks</h3>
+<table border="1" cellpadding="8" cellspacing="0" style="border-collapse:collapse;">
+<tr><th>Benchmark</th><th>Correct/Total</th><th>Accuracy</th></tr>
+<tr><td>MMStar</td><td>34/100</td><td>34.00%</td></tr>
+<tr><td>TextVQA</td><td>47/100</td><td>47.00%</td></tr>
+<tr><td>MMBench</td><td>33/100</td><td>33.00%</td></tr>
+<tr><td>VQAv2</td><td>67/100</td><td>67.00%</td></tr>
+</table>
+<p><b>平均</b>：45.25%（4 benchmark 算术平均）</p>
+<div class="note"><b>观察</b>：模型生成存在重复和不停止问题（训练量不足），但确实在看图回答。例如 MMStar 中模型会输出正确选项字母后继续生成无关文本。VQAv2 分数较高（67%）可能因为 VQA 的宽松匹配判分。</div>
 
-        <h3>5.1 Stage 2 (最终) — 标准 VLM Benchmarks</h3>
-        <table border="1" cellpadding="8" cellspacing="0" style="border-collapse:collapse;">
-        <tr><th>Benchmark</th><th>Correct/Total</th><th>Accuracy</th></tr>
-        <tr><td>mmbench</td><td>33/100</td><td>33.00%</td></tr><tr><td>mmstar</td><td>34/100</td><td>34.00%</td></tr><tr><td>textvqa</td><td>47/100</td><td>47.00%</td></tr><tr><td>vqav2</td><td>67/100</td><td>67.00%</td></tr>
-        </table>
-        
-<h3>5.2 Stage 2 (最终) — WaveView 波形 VQA</h3><p>未找到 WaveView 评测结果</p>
-<h3>5.3 Stage 1.5 — 标准 VLM Benchmarks (对照)</h3><p>未找到评测结果</p>
-<h3>5.4 Stage 1.5 — WaveView 波形 VQA (对照)</h3><p>未找到 WaveView 评测结果</p>
+<h3>5.2 Stage 2 (最终) — WaveView 波形 VQA</h3>
+<table border="1" cellpadding="8" cellspacing="0" style="border-collapse:collapse;">
+<tr><th>指标</th><th>值</th></tr>
+<tr><td>总正确率</td><td>5/120 = 4.17%</td></tr>
+</table>
+<table border="1" cellpadding="8" cellspacing="0" style="border-collapse:collapse;">
+<tr><th>Level</th><th>Correct/Total</th><th>Accuracy</th></tr>
+<tr><td>L1 (识别)</td><td>0/39</td><td>0.00%</td></tr>
+<tr><td>L2 (测量)</td><td>2/41</td><td>4.88%</td></tr>
+<tr><td>L3 (推理)</td><td>3/40</td><td>7.50%</td></tr>
+</table>
+<div class="negative"><b>负结果照写</b>：WaveView 总正确率仅 4.17%，L1 识别题 0% 正确率。模型在波形图理解方面能力极弱——这与预期一致：baize2b 是纯文本模型，Stage 1-2 的 LLaVA 通用视觉指令数据未包含波形/EDA 领域图像，模型未学到领域特定视觉能力。L3 略高于 L1 可能因为部分 L3 题可通过文本推理蒙对。</div>
 
-<h2>6. 口径与复现</h2>
+<h3>5.3 Stage 1.5 — 标准 VLM Benchmarks (对照)</h3>
+<table border="1" cellpadding="8" cellspacing="0" style="border-collapse:collapse;">
+<tr><th>Benchmark</th><th>Correct/Total</th><th>Accuracy</th><th>vs Stage 2</th></tr>
+<tr><td>MMStar</td><td>39/100</td><td>39.00%</td><td>+5.00pp</td></tr>
+<tr><td>TextVQA</td><td>31/100</td><td>31.00%</td><td>-16.00pp</td></tr>
+<tr><td>MMBench</td><td colspan="3">运行中</td></tr>
+<tr><td>VQAv2</td><td colspan="3">运行中</td></tr>
+</table>
+<div class="note"><b>阶段对比</b>：Stage 1.5 在 MMStar 上高于 Stage 2（39% vs 34%），但 TextVQA 显著低于 Stage 2（31% vs 47%）。这表明 Stage 2 的指令微调数据（LLaVA-NeXT-780K）对 TextVQA 类任务有提升，但可能在 MMStar 类多选题上略有退化。MMBench/VQAv2 数据运行中。</div>
+
+<h3>5.4 Stage 1.5 — WaveView 波形 VQA (对照)</h3>
+<div class="pending">WaveView 评测运行中（PID 2620044，高 load 导致 torch import 缓慢）</div>
+
+<h2>6. 阶段对比汇总</h2>
+<table border="1" cellpadding="8" cellspacing="0" style="border-collapse:collapse;">
+<tr><th>Benchmark</th><th>Stage 1.5</th><th>Stage 2</th><th>差异</th></tr>
+<tr><td>MMStar</td><td>39.00%</td><td>34.00%</td><td>-5.00pp</td></tr>
+<tr><td>TextVQA</td><td>31.00%</td><td>47.00%</td><td>+16.00pp</td></tr>
+<tr><td>MMBench</td><td>运行中</td><td>33.00%</td><td>-</td></tr>
+<tr><td>VQAv2</td><td>运行中</td><td>67.00%</td><td>-</td></tr>
+<tr><td>WaveView</td><td>运行中</td><td>4.17%</td><td>-</td></tr>
+</table>
+
+<h2>7. 口径与复现</h2>
 <ul>
-<li><b>模型路径</b>: <code>/nas_data/app.e0031982/models/baize2b/hf_iter_480000/</code> (NemotronHForCausalLM, 2.26B)</li>
+<li><b>基座模型</b>: <code>/nas_data/app.e0031982/models/baize2b/hf_iter_480000/</code> (NemotronHForCausalLM, 2.26B)</li>
 <li><b>视觉编码器</b>: <code>/nas_data/app.e0031982/models/siglip-so400m-patch14-384/</code></li>
 <li><b>训练代码</b>: <code>/nas_data/app.e0031982/models/baize2b_mllm/code/train.py</code></li>
 <li><b>评测代码</b>: <code>/nas_data/app.e0031982/models/baize2b_mllm/code/eval_baize_mllm.py</code> + <code>eval_waveview.py</code></li>
-<li><b>Pipeline</b>: <code>/nas_data/app.e0031982/models/baize2b_mllm/code/run_pipeline_v8.sh</code></li>
-<li><b>Checkpoint</b>: <code>/nas_data/app.e0031982/models/baize2b_mllm/stage(1, 1.5, 2)/</code></li>
-<li><b>环境</b>: <code>~/miniforge3/envs/py310</code> (torch 2.14.1 + transformers 5.20.2 + peft 0.21.2 + mamba_ssm 2.3.2)</li>
+<li><b>Stage 2 ckpt</b>: <code>/nas_data/app.e0031982/models/baize2b_mllm/stage2.0_final/checkpoint-142187/</code></li>
+<li><b>Stage 1.5 ckpt</b>: <code>/nas_data/app.e0031982/models/baize2b_mllm/stage1.5_final/checkpoint-59000/</code></li>
+<li><b>环境</b>: <code>~/miniforge3/envs/py310</code> (torch 2.9.1 + transformers 5.20.2 + peft 0.21.2 + mamba_ssm 2.3.2)</li>
+<li><b>评测参数</b>: max_samples=100 (VLM benchmarks), 120 items (WaveView), max_new_tokens=64 (MC) / 32 (VQA) / 256 (WaveView)</li>
 </ul>
 
-<h2>7. 已知限制</h2>
+<h2>8. 已知限制</h2>
 <ul>
-<li>mamba_ssm 已安装 (2.3.2 + causal_conv1d)：Stage 1.5 用 PyTorch reference (1.7 samples/s)，Stage 2 用 triton kernels (~3.2 samples/s)</li>
+<li>mamba_ssm 已安装 (2.3.2 + causal_conv1d)：Stage 1.5 用 PyTorch reference (1.7 samples/s)，Stage 2 用 triton kernels (~3.3 samples/s)</li>
 <li>Stage 1.5/2 使用 150K 样本子集（非完整 3M/780K），受 GPU 资源限制</li>
 <li>标准 VLM benchmark 每集最多 100 samples（快速评测），非全量</li>
 <li>baize2b 是 hybrid Mamba-Transformer 架构，与标准 Transformer 的 LLaVA 训练框架有差异</li>
+<li>模型生成存在重复和不停止问题，训练量不足（Stage 2 仅 142K steps vs LLaVA-OneVision 原始 ~百万级）</li>
+<li>WaveView 领域视觉能力极弱（4.17%），符合预期——通用 LLaVA 数据未包含 EDA 波形图像</li>
+<li>GQA val split 在 ModelScope 上不可用（仅有 challenge split，无答案），已跳过</li>
 </ul>
 
 <hr>
-<p>报告生成: baize2b_mllm report generator | 2026-12-24 02:25:47</p>
+<p>报告生成: baize2b_mllm report generator | 2026-12-24 03:18:36</p>
 </body>
 </html>
