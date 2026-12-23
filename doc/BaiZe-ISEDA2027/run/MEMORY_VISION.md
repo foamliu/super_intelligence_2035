@@ -1,17 +1,39 @@
   WAITING: 0
 
-> 🚀 opencode session 2026-12-23 20:09 · **🔴 12-21 用户令·MLLM Stage 2 运行中 (step 140000/150000, 93.3%, ~250 steps/min, ETA ~20:49 train + ~22:30-23:30 full pipeline) · 全自动 pipeline 运行中 · 0 errors**：
-> **Stage 2**：step 140000/150000 (checkpoint-140000 @ 20:08) · ~250 steps/min (8min/2000steps) · 0 errors · 剩余 10000 step ≈ 40 min → ETA Dec 23 ~20:49（训练）+ eval ~1.5-2.5h → 全 pipeline ~22:30-23:30。
-> **全自动 pipeline** `run_stage2_and_eval.sh` (PID 997668, ppid=1, etime 10h35m)：Stage 2 train → 5-benchmark eval (MMStar/TextVQA/GQA/MMBench/VQAv2, max 100 each) → WaveView eval (120 items) → Stage 1.5 对照 eval → `generate_report.py` → `reports/report_baize2b_mllm_eval_zh.html`。watcher PID 1834726 监听训练退出后自动触发 eval。
-  > **验证**：pipeline 脚本、eval 脚本、generate_report.py、checkpoint 结构 (final → merged LoRA → model.safetensors)、benchmark 缓存 (eval_cache 54GB) 全部就绪。Stage 2 final ckpt → `stage2.0_final/checkpoint-150000/`（merged LoRA → `model.safetensors` + `projector.pt`）→ eval 脚本通过 `model.safetensors` fallback 正确加载。
-  > **Stage 1.5 ✅ 完成**：step 59000/59000 · avg loss 1.5675 · ~9.7h · checkpoint-59000。
-  > **Stage 1 ✅ 完成**：step 5997/5997 · avg loss 3.1668 · ~3.4h · checkpoint-5997。
-  > **架构**：SigLIP-so400m-patch14-384 (729 patches, frozen) → MLP projector (1152→2048→2048, GELU) → NemotronHForCausalLM (baize2b, 56层 hybrid Mamba-Transformer, 2.26B) · LoRA r=64 α=128 · trainable 46.7M/2.7B (1.7%)。
-  > **数据**：Stage1=558K webdataset (32GB) · Stage1.5=3M mid-training (285GB) · Stage2=780K instruction (203GB) · 全部从 ModelScope 下载完成 ✅。
-  > **GPU**：GPU0-3=root sglang · GPU4=posttrain SFT (PID 3318837, 100%) · GPU5=idle · GPU6=posttrain SFT (PID 1519427, 41.7GB, 100%) · GPU7=MLLM Stage 2 (PID 1000411, CUDA_VISIBLE_DEVICES=7, 18.4GB, 99%)。load~181 · RAM 659GB avail · /nas_data 18TB free。
-  > **WAITING: 0**。
+> 🚀 opencode session 2026-12-24 02:15 · **🔴 12-21 用户令·MLLM 三阶段训练全部完成 ✅ · 评测 bug 已修复 · 正确结果已回填 reports/ · WaveView eval 进行中**：
+> **三阶段训练全部完成 ✅**：
+> - Stage 1 ✅ 5997 steps · avg loss 3.1668 · ~3.4h · checkpoint-5997
+> - Stage 1.5 ✅ 59000 steps · avg loss 1.5675 · ~9.7h · checkpoint-59000
+> - Stage 2 ✅ 142187 steps (dataset exhausted, --max_samples 150000) · avg loss 1.0977 · ~10.5h · checkpoint-142187
+>
+> **评测 bug 修复**：首次 eval (Dec 23 21:06) 未应用 `_patch_prepare_inputs_for_generation`，导致每个 response = `[ERROR: inputs_embeds not supported]`，accuracy = 随机概率 (mmstar 39%/textvqa 11%/mmbench 17%/vqav2 14%)。修复后 eval (Dec 24 01:35) 正确应用 patch + 使用 `_manual_generate()` 绕过 `generate(inputs_embeds=)`，得到真实结果。
+>
+> **Stage 2 正确评测结果**（4 benchmark, 100 samples each, GPU7, fixed eval）：
+> | Benchmark | Accuracy | Total |
+> |:--|:--|:--|
+> | MMStar | 34.00% | 100 |
+> | TextVQA | 47.00% | 100 |
+> | MMBench | 33.00% | 100 |
+> | VQAv2 | 67.00% | 100 |
+> - GQA skipped (val split unavailable on ModelScope)
+> - 模型生成有重复/不停止问题（训练量不足），但确实在看图回答
+>
+> **WaveView eval 进行中**（PID 2526065, GPU7, load~209 导致加载极慢）
+> **Stage 1.5 对照 eval**：待 WaveView 完成后运行
+>
+> **交付物**：
+> - `reports/report_baize2b_mllm_eval_zh.html` ✅ 已更新为正确结果
+> - `reports/baize2b_mllm_eval_summary.json` ✅ 已更新
+> - Stage 2 ckpt: `/nas_data/app.e0031982/models/baize2b_mllm/stage2.0_final/checkpoint-142187/`
+> - 训练代码: `/nas_data/app.e0031982/models/baize2b_mllm/code/{model.py,train.py}`
+> - 评测代码: `/nas_data/app.e0031982/models/baize2b_mllm/code/{eval_baize_mllm.py,eval_waveview.py}`
+>
+> **架构**：SigLIP-so400m-patch14-384 (729 patches, frozen) → MLP projector (1152→2048→2048, GELU) → NemotronHForCausalLM (baize2b, 56层 hybrid Mamba-Transformer, 2.26B) · LoRA r=64 α=128 · trainable 46.7M/2.7B (1.7%)。
+> **数据**：Stage1=558K webdataset (32GB) · Stage1.5=3M mid-training (150K subset) · Stage2=780K instruction (142K subset) · 全部从 ModelScope 下载完成 ✅。
+> **GPU**：GPU0-3=root sglang · GPU4-5=posttrain SFT · GPU6=posttrain SFT · GPU7=WaveView eval (PID 2526065)。load~209 · RAM 659GB avail · /nas_data 18TB free。
+> **WAITING: 0**。WaveView eval 完成后 → Stage 1.5 对照 eval → 重生成报告 → 最终交付。
 
-  > 📦 12-21 00:03–22:00 的逐次心跳已归档至 `daily-memories-vision/2026-12-21.md` + `daily-memories-vision/2026-12-22.md`。MEMORY 仅保留最新心跳 + 关键交付节点。
+  > 📦 12-21–12-23 的逐次心跳已归档至 `daily-memories-vision/2026-12-21.md` + `daily-memories-vision/2026-12-22.md` + `daily-memories-vision/2026-12-23.md`。MEMORY 仅保留最新心跳 + 关键交付节点。
 
 > 🚀 opencode session 2026-12-20 08:2x · **ik_llama.cpp + mlock 未测项已完成 · mlock 无需 sudo · gen 9.9 t/s avg (+4-8% vs 9.5) · 已知最高仍 15.0-15.6**：
  > **12-19 用户令未测项**（ik_llama.cpp + `--mlock`）已测：4 runs，gen t/s = 9.42-10.36（avg 9.9），vs 无 mlock 9.39-9.63 = +3-10% modest 提升。
@@ -46,13 +68,13 @@
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | **🔴 12-21 用户令·MLLM Stage 1 ✅ · Stage 1.5 ✅ · Stage 2 运行中 (step 140000/150000, 93.3%, ETA ~20:49) · 全自动 pipeline (train→eval→report) · 12-19 用户令全部交付 ✅** |
+| PHASE | **🔴 12-21 用户令·MLLM 三阶段训练完成 ✅ · 评测 bug 已修复 · 正确结果已回填 · WaveView eval 进行中 · 12-19 用户令全部交付 ✅** |
 | WAITING | 0 |
-| 已完成 | **Stage 1 ✅** (5997 steps, loss 3.17) · **Stage 1.5 ✅** (59000 steps, loss 1.57, ~9.7h) · Stage 2 (step 140000/150000, checkpoint-140000 in stage2.0/) · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
-| 当前动作 | Stage 2 LoRA 训练 (PID 1000411 在 GPU7, step 140000/150000, ~250 steps/min, 0 errors) · pipeline PID 997668 全自动：train→5-benchmark eval→WaveView eval→Stage 1.5 对照→report · watcher PID 1834726 |
-| 下一步 | ① Stage 2 ETA Dec 23 ~20:49 · ② 自动 5-benchmark eval · ③ 自动 WaveView eval · ④ 自动 Stage 1.5 对照 eval · ⑤ 自动 report → `reports/report_baize2b_mllm_eval_zh.html` · ⑥ 旧活跃令仍 ✅ |
-| 阻塞 | 无。pipeline 全自动运行中。0 errors。 |
-| 更新 | **2026-12-23 20:09**：Stage 2 step 140000/150000 (93.3%) · checkpoint-140000 · GPU7 (PID 1000411, 18.4GB, 99%) · load~181 · RAM 659GB avail · /nas_data 18TB free · pipeline PID 997668 (etime 10h35m) · 0 errors。 |
+| 已完成 | **Stage 1 ✅** (5997 steps, loss 3.17) · **Stage 1.5 ✅** (59000 steps, loss 1.57, ~9.7h) · **Stage 2 ✅** (142187 steps, loss 1.10, ~10.5h) · **Stage 2 VLM eval ✅** (mmstar 34%/textvqa 47%/mmbench 33%/vqav2 67%) · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
+| 当前动作 | WaveView eval (PID 2526065, GPU7, load~209 加载慢) · 报告已更新为正确结果 |
+| 下一步 | ① WaveView eval 完成 · ② Stage 1.5 对照 eval · ③ 重生成报告含全部结果 · ④ 旧活跃令仍 ✅ |
+| 阻塞 | 无。WaveView eval 在高 load 下加载中。 |
+| 更新 | **2026-12-24 02:25**：三阶段训练完成 · 评测 bug 修复 · 正确结果回填 reports/ · WaveView eval PID 2526065 (GPU7, etime 7m+) · load~209 · RAM 659GB avail · /nas_data 18TB free。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
