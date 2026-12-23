@@ -6,7 +6,9 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（01:28·12-24·例行巡检·无新令）**：训练健康·**0 nan/0 skip**（master log 01:28 持续写 Step Time 7.78-8.06s·GPU 899-932 TFLOP/s/GPU·worker 末条 `iteration 585020/700000`@01:07:54·lm loss 1.475·grad norm 0.085·skipped 0·nan 0）·**iter ≈ 585180**（口径 7.85s/步·ckpt 584000 ✅@22:53·`latest_checkpointed_iteration.txt`=584000·下个 586000 ETA ~1.6h）·**L1 580k ✅ Avg=61.0% / L2 580k ✅ AVG=19.5%**（六集全 DONE·L1/L2 autoq sleeping 待 590k）·hf_iter_580000 ✅·进程全活 ppid=1：relay v2 693857(7d6h)/data loop 3569874 deepseek✅/pretrain loop 2403755/L1 autoq 1288663/L2 autoq 2611414/train.sh 1987411→torchrun 2003902(.12 rank0)+.29 worker·**GPU .12 8卡全 100%/75GB**·**model：pretrain+data 均 deepseek-v4-pro-cloud ✅**·inbox 无新令（mtime 12-12 08:55·RUN 366·last_run_id.12=.17=366）·本地未提交均为别线在途🚫不碰。
+> 📋 **心跳（01:34·12-24·例行巡检·无新令）**：训练健康·**0 nan/0 skip**（master log 01:33 持续写 Step Time 7.64-8.08s·GPU 897-949 TFLOP/s/GPU·worker 末条 `iteration 585020/700000`@01:07:54·lm loss 1.475·grad norm 0.085·skipped 0·nan 0）·**iter ≈ 585225**（口径 7.85s/步·ckpt 584000 ✅@22:53·`latest_checkpointed_iteration.txt`=584000·下个 586000 ETA ~1.7h）·**L1 580k ✅ Avg=61.0% / L2 580k ✅ AVG=19.5%**（六集全 DONE·L1/L2 autoq sleeping 待 590k）·hf_iter_580000 ✅·进程全活 ppid=1：relay v2 693857(7d6h)/data loop 3569874 deepseek✅/pretrain loop 2403755/L1 autoq 1288663/L2 autoq 2611414/train.sh 1987411→torchrun 2003902(.12 rank0)+.29 worker·**GPU .12 8卡全 100%/75GB**·**model：pretrain+data 均 deepseek-v4-pro-cloud ✅**·inbox 无新令（mtime 12-12 08:55·RUN 366·last_run_id.12=.17=366）·本地未提交均为别线在途🚫不碰。
+
+> 📦 01:28·12-24 例行巡检心跳已归档 → daily-memories/2026-12-24.md
 
 > 📦 01:22·12-24 例行巡检心跳已归档 → daily-memories/2026-12-24.md
 
@@ -180,4 +182,4 @@
 
 **当前数据口径**: TSV=`configs/blend_s2_preblend.tsv`(9src) · cursor=`cursor_offsets_350k_120shard.json` · 9src/120shard/web40/code40/math20
 
-**下一步**: 监控训练健康·iter≈584720·ckpt 584000 ✅已落盘·L1 580k ✅ Avg=61.0%·L2 580k ✅六集全 DONE AVG=19.5%·下个 ckpt 586000（ETA ~2.7h）（L1/L2 下轮 590k 边界）·无新令·例行巡检即可·git 本线走 worktree 隔离提交
+**下一步**: 监控训练健康·iter≈585225·ckpt 584000 ✅已落盘·L1 580k ✅ Avg=61.0%·L2 580k ✅六集全 DONE AVG=19.5%·下个 ckpt 586000（ETA ~1.7h）（L1/L2 下轮 590k 边界）·无新令·例行巡检即可·git 本线走 worktree 隔离提交
