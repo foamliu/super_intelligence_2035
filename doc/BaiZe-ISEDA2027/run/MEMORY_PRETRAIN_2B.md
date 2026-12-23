@@ -6,7 +6,7 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（18:3x·12-23·例行巡检·无新令）**：训练健康·**0 nan/0 skip/0 overflow**（master log 18:32 持续写 Step Time 7.81-8.14s·GPU 891-929 TFLOP/s/GPU·check_for_nan_in_loss/grad 均 true 无触发）·**ckpt 582000 ✅ 已落盘(18:29 torch_dist `iter_0582000`)**·hf_iter_582000 待转换·**L1 580k ✅ Avg=61.0%**·**L2 580k gsm8k ✅5.0% + math ✅8.0% + humaneval 进行中 [59/100] 19/59=32.2%**（后续 mbpp/bbh/mmlu）·进程全活 ppid=1：relay v2 693857/data loop 3569874 deepseek✅/pretrain loop 2403755/L1 autoq 1288663/L2 autoq 2611414/train.sh 1987411(torchrun rank0 .12 + .29 worker ssh)·.12 8 卡 94-100%(~75GB)·inbox 无新令（mtime 12-12 08:55·RUN 366·last_run_id.12=.17=366）·git behind=0 本线走 worktree 隔离提交。
+> 📋 **心跳（18:39·12-23·例行巡检·无新令）**：训练健康·**0 nan/0 skip/0 overflow**（master log 18:37 持续写 Step Time 7.76-8.14s·GPU 891-934 TFLOP/s/GPU）·**ckpt 582000 ✅ 已落盘(18:29 torch_dist `iter_0582000`)**·hf_iter_582000 待转换（现仅 hf_iter_580000）·**L1 580k ✅ Avg=61.0%**·**L2 580k gsm8k ✅5.0% + math ✅8.0% + humaneval 进行中 [71/100] 20/71=28.2%**（后续 mbpp/bbh/mmlu）·进程全活 ppid=1：relay v2 693857/data loop 3569874 deepseek✅/pretrain loop 2403755/L1 autoq 1288663/L2 autoq 2611414/train.sh 1987411(torchrun rank0 .12 + .29 worker ssh)·inbox 无新令（mtime 12-12 08:55·RUN 366·last_run_id.12=.17=366）·git behind=0 本线走 worktree 隔离提交。
 
 > 📦 12-23 18:26 例行巡检心跳已归档 → daily-memories/2026-12-23.md
 
