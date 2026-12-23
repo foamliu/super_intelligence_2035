@@ -6,7 +6,9 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（06:08·12-24·例行巡检·无新令）**：训练健康·**0 nan/0 skip**（worker 末条 `iteration 587250/700000`@06:04:37·consumed samples 150336000·lm loss 1.4935·grad norm 0.092·skipped=0·nan=0·LR 1.0e-3 WSD stable·master log 06:08 持续写 Step Time 7.77-8.25s·GPU 879-933 TFLOP/s/GPU·无实际 nan/skip 事件）·**ckpt 586000 ✅ 已落盘@03:18**（`latest_checkpointed_iteration.txt`=586000·`successfully saved checkpoint 586000`·iter_0586000·下个 588000 ETA ~1.6h）·**iter ≈ 587276**（口径 7.9s/步·587250@06:04 后推 ~3.4min）·hf_iter_580000 ✅（滞后 1 ckpt）·L1 580k ✅ Avg=61.0% / L2 580k ✅ 六集全 DONE AVG=19.5%（autoq sleeping 待 590k 边界·距 ~2724 步≈6.0h）·进程全活 ppid=1：relay v2 693857(7d11h)/data loop 3569874 deepseek✅/pretrain loop 2403755/L1 autoq 1288663/L2 autoq 2611414/train.sh 1987411→torchrun rank0 2003902(.12 master_addr=10.239.2.12)+.29 worker 1995247·GPU .12 8卡 93-100%/75GB·model pretrain+data 均 deepseek-v4-pro-cloud ✅·inbox 无新令（mtime 12-12 08:55·RUN 366·last_run_id.12=.17=366）·git HEAD==origin/main 2985bd2515 ✅（0 behind/0 ahead·无 pretrain 文件在途·本地改动均别线）🚫不碰。
+> 📦 06:08·12-24 例行巡检心跳已归档 → daily-memories/2026-12-24.md
+
+> 📋 **心跳（06:15·12-24·例行巡检·无新令）**：训练健康·**0 nan/0 skip**（worker 末条 `iteration 587250/700000`@06:04:37·consumed samples 150336000·lm loss 1.4935·grad norm 0.092·skipped=0·nan=0·LR 1.0e-3 WSD stable·master log 06:15 持续写 Step Time 7.88-8.31s·GPU 873-920 TFLOP/s/GPU·无实际 nan/skip 事件）·**ckpt 586000 ✅ 已落盘@03:18**（`latest_checkpointed_iteration.txt`=586000·iter_0586000·下个 588000 ETA ~1.5h）·**iter ≈ 587330**（口径 7.9s/步·587250@06:04 后推）·hf_iter_580000 ✅·L1 580k ✅ Avg=61.0% / L2 580k ✅ 六集全 DONE AVG=19.5%（autoq sleeping 待 590k 边界·距 ~2670 步≈5.9h）·进程全活 ppid=1：relay v2 693857/data loop 3569874 deepseek✅/pretrain loop 2403755/L1 autoq 1288663/L2 autoq 2611414/train.sh 1987411→torchrun rank0 2003902(.12 master_addr=10.239.2.12)+.29 worker 1995247·GPU .12 8卡 91-100%/75GB·model pretrain+data 均 deepseek-v4-pro-cloud ✅·inbox 无新令（mtime 12-12 08:55·RUN 366·last_run_id.12=.17=366）·git HEAD==origin/main 81613c5960 ✅（0 behind/0 ahead·无 pretrain 文件在途·本地改动均别线）🚫不碰。
 
 > 📦 06:01·12-24 例行巡检心跳已归档 → daily-memories/2026-12-24.md
 
@@ -225,4 +227,4 @@
 
 **当前数据口径**: TSV=`configs/blend_s2_preblend.tsv`(9src) · cursor=`cursor_offsets_350k_120shard.json` · 9src/120shard/web40/code40/math20
 
-**下一步**: 监控训练健康·iter≈587060·ckpt 586000 ✅已落盘·L1 580k ✅ Avg=61.0%·L2 580k ✅六集全 DONE AVG=19.5%·下个 ckpt 588000（ETA ~2.5h）（L1/L2 下轮 590k 边界）·无新令·例行巡检即可·git 本线走 worktree 隔离提交
+**下一步**: 监控训练健康·iter≈587330·ckpt 586000 ✅已落盘·L1 580k ✅ Avg=61.0%·L2 580k ✅六集全 DONE AVG=19.5%·下个 ckpt 588000（ETA ~1.5h）（L1/L2 下轮 590k 边界）·无新令·例行巡检即可·git 本线走 worktree 隔离提交
