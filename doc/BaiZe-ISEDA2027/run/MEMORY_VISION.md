@@ -1,11 +1,10 @@
   WAITING: 0
 
-> 🚀 opencode session 2026-12-24 06:55 · **心跳 · 全部活跃令已交付 ✅ · inbox 无 vision 新令 · 等待新用户令**：
-> GPU0-3=root sglang(0% util, ~45GB each) · GPU4-6=posttrain SFT(100%) · **GPU7=空闲(0 MiB, 46GB free)** · load=211 · RAM 672GB avail · /nas_data 17TB free(87%)。
-> vision loop PID 1848345 存活(etime ~12h) · MEMORY/TASK 已 `git pull` 刷新至最新 · inbox 最新 RUN_ID 368/367/366 均 pretrain/data/harness/posttrain，无 vision 指令。
+> 🚀 opencode session 2026-12-24 06:59 · **心跳 · 全部活跃令已交付 ✅ · inbox 无 vision 新令 · 等待新用户令**：
+> GPU0-3=root sglang(0% util, ~45GB each) · GPU4-6=posttrain SFT(100%) · **GPU7=空闲(0 MiB, 46GB free)** · load=217 · RAM 671GB avail · /nas_data 17TB free(87%)。
+> vision loop PID 1848345 存活 · `git fetch` 拉取 origin/main 最新（data 315e2a1 / pretrain aff44b1，无 vision 相关）· inbox 最新 RUN_ID 368=posttrain 蒸馏令（非 vision）。
 > research 日报 12-22 vision 建议（MoSA 四态视频 VLM eval）为输入参考、需用户令才纳入计划。全部旧活跃令仍 ✅。**WAITING: 0**。
 
-> 📦 12-21–12-23 的逐次心跳已归档至 `daily-memories-vision/2026-12-21.md` ~ `2026-12-23.md`。MEMORY 仅保留最新心跳 + 关键交付节点。
 
 > 📦 12-21–12-24 的逐次心跳已归档至 `daily-memories-vision/2026-12-21.md` ~ `2026-12-24.md`。MEMORY 仅保留最新心跳 + 关键交付节点。
 
