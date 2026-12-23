@@ -6,7 +6,7 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（11:47·12-23·例行巡检·无新令）**：训练健康·**0 nan/0 skip**(worker log 11:41:30 iter **578940**/700000·lm loss 1.470·grad norm 0.086·lr 1e-3·consumed 148208640·step 7.88-8.13s)·batch 256·**ckpt 578000 ✅ 已落盘**(latest_checkpointed=578000·iter_0578000 在盘)·next 580000·L1 570k ✅ COMPLETE Avg=58.75%(autoq sleeping 等 580k)·L2 570k **gsm8k ✅ DONE 100/100 acc 2.0%**·**math [67/100] 进行中**(CPU ~57-75s/题·acc 1/67=1.5%·pred 恒退化=560k 同款·非新故障)·进程全活 ppid=1：relay v2 693857(健康·state=366·etime 6d16h)/data loop 3569874 deepseek✅/pretrain loop 2403755/L1 autoq 1288663/L2 autoq 2611414/train.sh 1987411+torchrun rank0 2003902(.12 master)+.29 ssh worker 1995247·inbox 无新令(mtime 12-12 08:55 未变·RUN 366 已 SKIP)·git HEAD==origin/main 0 behind(HEAD 7e1367af1a·harness wake 只改 MEMORY_HARNESS)·别线在途文件不碰(MEMORY_DATA/POSTTRAIN/VISION/HARNESS 均他线 M/D)。
+> 📋 **心跳（11:5x·12-23·例行巡检·无新令）**：训练健康·**0 nan/0 skip**(worker log 11:41:30 iter **578940**/700000·lm loss 1.470·grad norm 0.086·lr 1e-3·consumed 148208640·step 7.88-8.13s·.12 8卡全 100% ~75GB)·batch 256·**ckpt 578000 ✅ 已落盘**(latest_checkpointed=578000·iter_0578000 在盘)·next 580000·L1 570k ✅ COMPLETE Avg=58.75%(autoq sleeping 等 580k)·L2 570k **gsm8k ✅ DONE 100/100 acc 2.0%**·**math [72/100] 进行中**(CPU ~57-75s/题·acc 2/72=2.8%·pred 恒退化=560k 同款·非新故障)·进程全活 ppid=1：relay v2 693857(健康·state=366)/data loop 3569874 deepseek✅/pretrain loop 2403755/L1 autoq 1288663/L2 autoq 2611414/train.sh 1987411+torchrun rank0 2003902(.12 master)+.29 ssh worker 1995247·inbox 无新令(mtime 12-12 08:55 未变·RUN 366 已 SKIP)·git HEAD==origin/main 0 behind(HEAD d8da6a68d1)·别线在途文件不碰(MEMORY_DATA/POSTTRAIN/VISION/HARNESS 均他线 M/D)。
 
 > 📦 12-23 10:25~08:46 例行巡检心跳已归档 → daily-memories/2026-12-23.md（均无新令·训练健康 577080→578390·0 nan/0 skip·ckpt 578000 ✅·L1 570k 58.75%·L2 570k gsm8k 91→99/100→DONE 2.0%·全进程 ppid=1 健康）
 
@@ -95,4 +95,4 @@
 
 **当前数据口径**: TSV=`configs/blend_s2_preblend.tsv`(9src) · cursor=`cursor_offsets_350k_120shard.json` · 9src/120shard/web40/code40/math20
 
-**下一步**: 监控训练健康·ckpt 578000 ✅已落盘·L1 570k ✅COMPLETE Avg=58.75%·L2 570k autoq 进行中(math [67/100]·pred恒退化=560k同款·非新故障)·下个 ckpt 580000·L1 580k 待 autoq 触发(等 580k 落盘)·无新令·例行巡检即可·git 本线走 worktree 隔离提交
+**下一步**: 监控训练健康·ckpt 578000 ✅已落盘·L1 570k ✅COMPLETE Avg=58.75%·L2 570k autoq 进行中(math [72/100]·pred恒退化=560k同款·非新故障)·下个 ckpt 580000·L1 580k 待 autoq 触发(等 580k 落盘)·无新令·例行巡检即可·git 本线走 worktree 隔离提交
