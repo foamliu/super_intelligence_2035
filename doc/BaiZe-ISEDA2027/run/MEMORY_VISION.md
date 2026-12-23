@@ -1,7 +1,8 @@
   WAITING: 0
 
-  > 🚀 opencode session 2026-12-23 10:30 · **🔴 12-21 用户令·MLLM Stage 2 运行中 (step 7250/150000, 4.8%, 3.2 samples/s, ETA ~Dec 23 22:50) · 全自动 pipeline 运行中**：
-  > **Stage 2**：step 7250/150000 · 3.2 samples/s (fast triton kernels) · loss 正常波动 (0.1–4.2, instruction tuning diverse data) · GPU7 ~26GB · checkpoint-6000 @10:19 已存 · 剩余 142750 step / 3.2 s/s ≈ 12.4h → ETA Dec 23 ~22:50（训练）+ eval 1-2h → 全 pipeline ~Dec 24 00:30-01:00。
+  > 🚀 opencode session 2026-12-23 10:42 · **🔴 12-21 用户令·MLLM Stage 2 运行中 (step 10550/150000, 7.0%, 3.3 samples/s, ETA ~Dec 23 22:30) · 全自动 pipeline 运行中**：
+  > **Stage 2**：step 10550/150000 · 3.3 samples/s (fast triton kernels) · loss 正常波动 (0.1–2.1, instruction tuning diverse data) · GPU7 ~26GB · checkpoint-10000 @10:39 已存 · 剩余 139450 step / 3.3 s/s ≈ 11.7h → ETA Dec 23 ~22:30（训练）+ eval 1-2h → 全 pipeline ~Dec 24 00:00-01:00。
+  > **✅ benchmark datasets 已在 ModelScope 缓存**（MMStar/GQA/MMBench/TextVQA/VQAv2 全部 cached），eval 步骤无需等待下载。
   > **✅ checkpoint path bug 已修复**：`run_stage2_and_eval.sh` 已加 `stage2.0_final/` + `stage2.0/` 查找。
   > **全自动 pipeline** `run_stage2_and_eval.sh` (PID 997668, ppid=1)：Stage 2 train → 5-benchmark eval (MMStar/TextVQA/GQA/MMBench/VQAv2, max 100 each) → WaveView eval → Stage 1.5 对照 eval → `generate_report.py`。无需人工干预。
   > **Stage 1.5 ✅ 完成**：step 59000/59000 · avg loss 1.5675 · ~9.7h。
@@ -45,13 +46,13 @@
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | **🔴 12-21 用户令·MLLM Stage 1 ✅ · Stage 1.5 ✅ · Stage 2 运行中 (step 7250/150000, 4.8%, 3.2 samples/s, ETA ~Dec 23 22:50) · 全自动 pipeline (train→eval→report) · checkpoint path bug 已修复** · 12-19 用户令全部交付 ✅ |
+| PHASE | **🔴 12-21 用户令·MLLM Stage 1 ✅ · Stage 1.5 ✅ · Stage 2 运行中 (step 10550/150000, 7.0%, 3.3 samples/s, ETA ~Dec 23 22:30) · 全自动 pipeline (train→eval→report) · benchmark datasets cached** · 12-19 用户令全部交付 ✅ |
 | WAITING | 0 |
 | 已完成 | **Stage 1 ✅** (5997 steps, loss 3.17) · **Stage 1.5 ✅** (59000 steps, loss 1.57, ~9.7h) · Stage 2 (step 7250/150000, checkpoint-6000) · **checkpoint path bug 修复 ✅** · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
-| 当前动作 | Stage 2 LoRA 训练 (PID 1000411, GPU7, step 7250/150000, 3.2 samples/s) · `run_stage2_and_eval.sh` (PID 997668) 全自动：train→5-benchmark eval→WaveView eval→Stage 1.5 对照→report |
+| 当前动作 | Stage 2 LoRA 训练 (PID 1000411, GPU7, step 10550/150000, 3.3 samples/s) · `run_stage2_and_eval.sh` (PID 997668) 全自动：train→5-benchmark eval→WaveView eval→Stage 1.5 对照→report |
 | 下一步 | ① Stage 2 ETA Dec 23 ~22:50 · ② 自动 5-benchmark eval (MMStar/TextVQA/GQA/MMBench/VQAv2) · ③ 自动 WaveView eval · ④ 自动 Stage 1.5 对照 eval · ⑤ 自动 `generate_report.py` → `reports/report_baize2b_mllm_eval_zh.html` · ⑥ 旧活跃令仍 ✅ |
 | 阻塞 | 无。fast triton kernels 已生效 (3.2 samples/s)。checkpoint path bug 已修复。全自动 pipeline 运行中。benchmark 预下尝试因 NFS load 下 modelscope import 慢 (>90s) 未成；pipeline eval 步骤以子进程跑（无超时），到时会自行下载。 |
-| 更新 | **2026-12-23 10:30**：Stage 2 step 7250/150000 · 3.2 samples/s · loss 正常 (0.1–4.2) · checkpoint-6000 @10:19 · GPU7=26GB · load~209 · RAM 645GB avail · pipeline PID 997668 全自动运行中。⚠️ GPU6 被 posttrain coldstart 占用（任务书假设 GPU6-7 已释放，实际仅 GPU5+GPU7 可用；vision 训练已在 GPU7 上正常跑）。 |
+| 更新 | **2026-12-23 10:42**：Stage 2 step 10550/150000 · 3.3 samples/s · loss 正常 (0.1–2.1) · checkpoint-10000 @10:39 · GPU7=26GB · load~209 · RAM 645GB avail · pipeline PID 997668 全自动运行中 · benchmark datasets 已 cached (ModelScope)。⚠️ GPU6 被 posttrain coldstart 占用（任务书假设 GPU6-7 已释放，实际仅 GPU5+GPU7 可用；vision 训练已在 GPU7 上正常跑）。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
