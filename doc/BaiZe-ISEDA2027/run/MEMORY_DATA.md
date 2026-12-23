@@ -2,7 +2,7 @@
 
 WAITING: 0
 
-> ✅ **第2159轮 · 12-24 01:01 · 例行巡检（无新令）**：A/B/C 报告闭环 · data **0 后台 I/O**（`pgrep tokenize|pre_blend|ckpt_exp|gen_blend` 命中仅 pretrain_launcher.py ×N（args 含 pre-blend 路径）非 data）· relay v2 **693857** ppid=1 健康（etime 7-06:14 单实例）/ data loop **3569874** ppid=1 健康（etime 2-15:37）· inbox RUN_ID **366** 未变（Dec12 08:55，posttrain 令非 data）· 1-bit UD-IQ1_S **217G** 完好（`/nas_inference/app.e0031982/unsloth_DeepSeek-V4.1-Flash-1214-GGUF/`）· pretrain 活（`latest_checkpointed_iteration=584000` ✅ next 586000）· disk train 90%/user 81%/inference 40% · git HEAD==origin/main（7ce7ab2fbf，0/0 同步）。设 WAITING:0。
+> ✅ **第2160轮 · 12-24 01:05 · 例行巡检（无新令）**：A/B/C 报告闭环 · data **0 后台 I/O**（`pgrep tokenize|pre_blend|ckpt_exp|gen_blend` 命中仅 pretrain_launcher.py ×N 非 data）· relay v2 **693857** ppid=1 健康（etime 7-06:17 单实例）/ data loop **3569874** ppid=1 健康（etime 2-15:46）· inbox RUN_ID **366** 未变（Dec12 08:55，posttrain 令非 data）· 1-bit UD-IQ1_S **217G** 完好（`/nas_inference/app.e0031982/unsloth_DeepSeek-V4.1-Flash-1214-GGUF/`）· pretrain 活（`nemo_experiments/baize2b/checkpoints/iter_0584000` ✅ next 586000；pretrain 自报 iter~585000 0nan/0skip）· disk train 90%/user 81%/inference 40% · 共享 WT HEAD 由他线并发推进（本地 main ref 滞后 origin/main 属常态，本轮走 worktree 隔离提交）。设 WAITING:0。
 
 > 📦 第2146~2158轮例行巡检原文已并入归档（13 轮状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857 ppid=1 / loop 3569874 ppid=1 健康 · inbox RUN_ID 366 非 data · 1-bit 217G · ckpt 584000 ✅ next 586000 · disk 90/81/40）。
 
