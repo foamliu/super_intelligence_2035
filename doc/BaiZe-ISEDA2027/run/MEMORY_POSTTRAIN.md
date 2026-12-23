@@ -74,9 +74,9 @@ WAITING: 0
 | GPU | 用途 | 状态 |
 |:--:|:--|:--|
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
-| 4 | **free** (ck22 gsm8k eval CPU-only: PID 1992737 still running via wrapper 1237130; math DONE=10%) | ✅ 空闲 |
-| 5 | **GLM-5.2 云蒸馏** (PID 1595668): API CoT 生成 (CPU-only, 16 workers, --resume). ~14800/14971(98.9%), rate~0.7/s, ETA~4min. 完后 wait_distill→SFT→L2 (PID 1599583). **GPU5 idle** | ✅ 蒸馏近完 |
-| 6 | **570k SFT** (PID 1519427): hf_iter_570000 + balanced_295k, lr=5e-5, 1epoch. step 1730/9247(18.7% ETA~24h) loss~0.63 14.3s/step. 完后自动 L2 eval (wrapper PID 1616002) | ✅ 训练中 |
+| 4 | **free** (ck22 L2 eval all DONE: gsm8k=35% math=10%) | ✅ 空闲 |
+| 5 | **GLM-5.2 云蒸馏** (PID 1595668): 14900/14971(99.5%), ETA~0. 完后 wait_distill→SFT→L2 (PID 1599583). **GPU5 idle** | ✅ 蒸馏即将完 |
+| 6 | **570k SFT** (PID 1519427): hf_iter_570000 + balanced_295k, lr=5e-5, 1epoch. step1740/9247(18.8% ETA~29h) loss~0.31~0.75 14.3s/step. 完后自动 L2 eval | ✅ 训练中 |
 | 7 | vision (0 MiB — idle/ between runs) | ⚠️ vision |
 
 - vLLM venv 持久 `/nas_data/app.e0031982/venvs/vllm_serve`（v0.33.0+torch2.14+cu130+transformers5.20.2）。survey serve 细节（GLM:8096/Mistral:8095/MiniCPM5 parser/skip_special_tokens）见 ARCHIVE_OPERATOR_POSTTRAIN.md。
