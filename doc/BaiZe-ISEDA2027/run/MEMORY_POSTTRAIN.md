@@ -3,7 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [08:41] **wake2656 · 心跳**：① ck22/2ep step 8740/12244(71.4% ETA~20:40 12-23) loss=0.30-0.46 12.3s/step。② ck23/hlr4 step 4000/6122(65.3% ETA~15:40 12-23) loss=0.22-0.60 11.8s/step。③ ck24/balanced step 8850/9247(95.7% ETA~09:12 12-23) loss=0.22-0.29 4.9s/step **~32min到**。④ 蒸馏 wrapper PID 354378 等 ck24完→自动 distill+SFT+L2。⑤ relay PID 3990509 健康。⑥ loop PID 2121250 活着。⑦ ops inbox RUN_ID 366 无新令。⑧ git 0/0 clean。⑨ vision MLLM训练(PID 260426 GPU7 100%util 22h45m)活着，MEMORY_VISION.md 08:29更新。**下一步**：等 ck24完(~09:12,~32min)→蒸馏pipeline自动启动；等 ck22/ck23完后L2。
+> [08:46] **wake2657 · 心跳**：① ck22/2ep step 8770/12244(71.6% ETA~20:40 12-23) loss=0.10-0.15 12.3s/step。② ck23/hlr4 step 4020/6122(65.7% ETA~15:38 12-23) loss=0.22-0.40 11.8s/step。③ ck24/balanced step 8910/9247(96.4% ETA~09:12 12-23) loss=0.28-0.47 4.9s/step **~27min到**。④ 蒸馏 wrapper PID 354378 等 ck24完→自动 distill+SFT+L2。⑤ relay PID 3990509 健康。⑥ loop PID 2121250 活着。⑦ ops inbox RUN_ID 366 无新令。⑧ git 0/0 本线clean。⑨ vision MLLM训练(PID 260426 GPU7 97%util 23h)活着，MEMORY_VISION.md 08:45更新。**下一步**：等 ck24完(~09:12,~27min)→蒸馏pipeline自动启动；等 ck22/ck23完后L2。
+>
+> 📦 **wake2656（2026-12-23 08:41 · 心跳 · 已归档）**：ck22 71.4%/ck23 65.3%/ck24 95.7%; relay 健康; vision 活着; git 0/0。
 >
 > 📦 **wake2652（2026-12-23 08:08 · 心跳 · 已归档）**：ck22 70.0%/ck23 62.6%/ck24 91.2%; relay 健康; vision 活着; git 0/0。
 >
