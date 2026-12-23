@@ -2,7 +2,9 @@
 
 WAITING: 0
 
-> ✅ **第2195轮 · 12-24 03:49 · 例行巡检（无新令）**：A/B/C 报告闭环 · data **0 后台 I/O**（pgrep 命中仅为 pretrain 自身 `pre-blend` 数据路径，非 data tokenize/pre_blend/gen_blend/ckpt_exp/hf_transfer 进程）· relay v2 **693857** ppid=1 健康（etime 7-09:01 单实例）/ data loop **3569874** ppid=1 健康（etime 2-18:30）· inbox RUN_ID **366** 未变（mtime Dec12 08:55，posttrain 令非 data）· 1-bit UD-IQ1_S **217G** 完好（5 shard 0 `.incomplete`）· pretrain 活（mamba2 baize2b 700k · ckpt **586000** ✅ next 588000）· disk train 90%/user 81%/inference 40% · git HEAD==origin/main（data 文件干净，他线在途不碰）。设 WAITING:0。
+> ✅ **第2196轮 · 12-24 03:55 · 例行巡检（无新令）**：A/B/C 报告闭环 · data **0 后台 I/O**（pgrep 命中仅为 pretrain 自身 `pre-blend` 数据路径 + `nic.sh`（ens3f0np0 含 "s3" 子串误报），非 data tokenize/pre_blend/gen_blend/ckpt_exp/hf_transfer 进程）· relay v2 **693857** ppid=1 健康（etime 7-09:12 单实例）/ data loop **3569874** ppid=1 健康（etime 2-18:41）· inbox RUN_ID **366** 未变（mtime Dec12 08:55，posttrain 令非 data）· 1-bit UD-IQ1_S **217G** 完好（0 `.incomplete`）· pretrain 活（mamba2 baize2b 700k · iter_0586000 为最新 ckpt ✅ next 588000）· disk train 90%/user 81%/inference 40% · git HEAD==origin/main（data 文件干净，他线在途不碰）。设 WAITING:0。
+
+> 📦 第2195轮例行巡检已并入归档（状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857 ppid=1/loop 3569874 ppid=1 健康 · inbox RUN_ID 366 非 data · 1-bit 217G · ckpt 586000 ✅ next 588000 · disk 90/81/40）。
 
 > 📦 第2189~2194轮例行巡检已并入归档（状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857 ppid=1/loop 3569874 ppid=1 健康 · inbox RUN_ID 366 非 data · 1-bit 217G · ckpt 586000 ✅ next 588000 · disk 90/81/40）。
 
