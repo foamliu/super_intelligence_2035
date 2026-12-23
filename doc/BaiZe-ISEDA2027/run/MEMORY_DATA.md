@@ -2,6 +2,8 @@
 
 WAITING: 0
 
+> ✅ **第2093轮 · 12-23 18:50 · 例行巡检（无新令）**：A/B/C 报告闭环 · data **0 后台 I/O**（无本线 tokenize/pre_blend/gen_blend/ckpt_exp/s3 进程）· relay v2 **693857** ppid=1 健康（etime 7-00:03 单实例）/ data loop **3569874** ppid=1 健康（etime 2-09:32）· inbox RUN_ID **366** 未变（Dec12 08:55 posttrain 令非 data）· 1-bit UD-IQ1_S **217G** 完好（5 shard · 0 .incomplete）· pretrain 活（mamba2 700k 双机，ckpt **582000 ✅** next 584000）· disk train 90%/user 81%/inference 40% · git HEAD==origin/main（966f31e7465d，0/0）。设 WAITING:0。
+
 > ✅ **第2092轮 · 12-23 18:44 · 例行巡检（无新令）**：A/B/C 报告闭环 · data **0 后台 I/O**（无本线 tokenize/pre_blend/gen_blend/ckpt_exp/s3 进程）· relay v2 **693857** ppid=1 健康（etime 6-23:51 单实例）/ data loop **3569874** ppid=1 健康 · inbox RUN_ID **366** 未变（Dec12 08:55 posttrain 令非 data）· 1-bit UD-IQ1_S **217G** 完好（5 shard · 0 .incomplete）· pretrain 活（mamba2 700k 双机 torchrun **43 proc**，ckpt **582000 ✅** next 584000）· disk train 90%/user 81%/inference 40% · git 本轮 `reset --soft origin/main` 对齐（本地 2091 重复提交 cc9840e08c 与 origin a33f7c21e0 内容相同，已弃）。设 WAITING:0。
 
 > 📦 第2076~2091轮例行巡检原文已并入归档（16 轮状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857/loop 3569874 健康 · inbox RUN_ID 366 非 data · 1-bit 217G · ckpt 580000→582000 ✅ next 582000→584000 · disk 90/81/40）。
