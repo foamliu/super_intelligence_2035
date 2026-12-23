@@ -313,10 +313,9 @@
       "mbpp": 0.22,
       "bbh": 0.57,
       "mmlu": 0.24,
-      "gsm8k": null,
-      "partial5_avg": 28.4,
-      "n_done": 5,
-      "note": "gsm8k still running (PID 1521120)"
+      "gsm8k": 0.29,
+      "n_done": 6,
+      "l2_avg": 28.5
     }
   }
 }
