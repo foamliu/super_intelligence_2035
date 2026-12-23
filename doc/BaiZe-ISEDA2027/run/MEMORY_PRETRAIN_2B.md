@@ -6,7 +6,7 @@
 
 > **WAITING: 0**
 
-> 📋 **心跳（19:5x·12-23·例行巡检·无新令）**：训练健康·**0 nan/0 skip**（master log 19:48 持续写 Step Time 7.72-8.13s·GPU 891-939 TFLOP/s/GPU·latest_checkpointed_iteration=582000·worker 末次 582160@18:50）·**ckpt 582000 ✅ 已落盘(18:29)**·**两机 16 卡全健康**（.12 8 卡 100% util ~75GB）·hf_iter_582000 待转换（非 10k 边界·L2 走 hf_iter_580000）·**L1 580k ✅ Avg=61.0%**·**L2 580k gsm8k ✅5.0% + math ✅8.0% + humaneval ✅20.0%(20/100) + mbpp ✅DONE 0.0% + bbh 进行中 [43/100] acc 39.5%(19:50)**（mbpp pred 恒退化=560k 同款·非新故障）·后续 mmlu·进程全活 ppid=1：relay v2 693857/data loop 3569874 deepseek✅/pretrain loop 2403755/L1 autoq 1288663/L2 autoq 2611414/train.sh 1987411(torchrun rank0 2003902 .12 + .29 worker)·inbox 无新令（mtime 12-12 08:55·RUN 366·last_run_id.12=.17=366）·git HEAD==origin/main behind=0/ahead=0·别线在途文件不碰（本线走 worktree 隔离提交）。
+> 📋 **心跳（19:57·12-23·例行巡检·无新令）**：训练健康·**0 nan/0 skip**（master log 19:59 持续写 Step Time 7.72-8.13s·GPU 891-939 TFLOP/s/GPU·latest_checkpointed_iteration=582000）·**ckpt 582000 ✅ 已落盘(18:29 torch_dist iter_0582000)**·**两机 16 卡全健康**（.12 8卡 95-100% ~75GB）·hf_iter_582000 待转换（非 10k 边界·L2 走 hf_iter_580000@14:05）·**L1 580k ✅ Avg=61.0%**·**L2 580k gsm8k ✅5.0% + math ✅8.0% + humaneval ✅20.0%(20/100) + mbpp ✅DONE 0.0% + bbh 进行中 [76/100] acc 52.6%(19:59)**（mbpp pred 恒退化=560k 同款·非新故障）·后续 mmlu·进程全活 ppid=1：relay v2 693857/data loop 3569874 deepseek✅/pretrain loop 2403755/L1 autoq 1288663/L2 autoq 2611414/train.sh 1987411(torchrun rank0 2003902 .12 + .29 worker 1995247)·inbox 无新令（mtime 12-12 08:55·RUN 366·last_run_id.12=.17=366）·git HEAD==origin/main behind=0/ahead=0·别线在途文件不碰（本线走 worktree 隔离提交）。
 
 > 📦 12-23 19:45 + 19:4x + 19:3x + 19:2x + 19:1x + 19:0x + 18:5x + 18:44 例行巡检心跳已归档 → daily-memories/2026-12-23.md
 
