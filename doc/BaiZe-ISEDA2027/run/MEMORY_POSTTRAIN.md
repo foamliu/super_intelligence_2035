@@ -3,7 +3,7 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [23:01] **wake2754 · 用户令 RUN_ID 368 已读=蒸馏须用强模型(已满足·GLM-5.2 cloud) · distill DONE 13446 samples · SFT(distill_glm52) RUNNING GPU5 step20/420 ETA~98min · 570k SFT GPU6 step1740/9247(18.8%) · relay 健康**：① **RUN_ID 368 用户令**：「蒸馏也不应该蒸馏 MiniCPM5-2B，应该蒸馏 GLM-5.2/DeepSeek-V4-Pro」→ **已满足**：当前 pipeline 本就用的 GLM-5.2 cloud（`distill_cloud_strong.py`→`sft_distill_glm52.jsonl`），非 MiniCPM5-2B（旧 MEMORY 段措辞有误已修正）。② **GLM-5.2 蒸馏 DONE**：13446 samples，22:51 完成。**SFT RUNNING**：PID 2191843 GPU5 step20/420 loss~0.5 14s/step ETA~98min，完后 watcher(1599583) 自动 L2 eval。③ 570k SFT GPU6 step1740/9247(18.8% ETA~29h) PID 1519427 健康。④ relay PID 3990509 RUN_ID=368 已执行。⑤ GPU4 free/GPU5 100%(distill_glm52 SFT)/GPU6 100%(570k SFT)/GPU7 0MiB。⑥ git HEAD=64971c6fab(本地), origin/main=64971c6fab(同步)。**下一步**：distill_glm52 SFT 完→auto L2; 570k ETA~29h; best仍 ck24=33.0%。
+> [23:02] **wake2755 · 心跳 · 两 SFT 健康 · 无新令**：① distill_glm52 SFT (GPU5 PID 2191843) step40/420 loss~0.39 13.7s/step ETA~87min，完后 watcher(1599583) auto L2。② 570k SFT (GPU6 PID 1519427) step1800/9247(19.5% ETA~29h) loss~0.24 健康。③ relay PID 3990509 RUN_ID=368 健康。④ GPU4 free/GPU5 100%/GPU6 100%/GPU7 0MiB。⑤ git HEAD=0c2e897118=origin/main(同步)。**下一步**：distill_glm52 SFT 完→auto L2; 570k ETA~29h; best仍 ck24=33.0%。
 > 📦 **wake2704–2752（2026-12-23 17:39~22:47 · 心跳流水 · 均已归档）**：ck22 92.9→DONE→L2 6并跑→6/6闭=30.33%(2ep≈1ep); 蒸馏 24→99.5%; 570k 8.7→18.8%; hlr4 6/6闭=28.5%(lr7e-5平台); relay 健康 RUN_ID 368; git rebase 残留→merge 修复。
 >
 > 📦 **wake2668（2026-12-23 11:42 · ck24 新 BEST 33.0% · 已归档）**：ck22 78.5%/ck23 80.2%; ck24 balanced_295k 6/6 全闭 l2_avg=33.0% NEW BEST; infra down; relay push FAILED; git 0/0。
