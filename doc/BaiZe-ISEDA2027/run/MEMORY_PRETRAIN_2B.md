@@ -6,9 +6,9 @@
 
 > **WAITING: 0**
 
-> 📦 06:15·12-24 例行巡检心跳已归档 → daily-memories/2026-12-24.md
+> 📦 06:21·12-24 例行巡检心跳已归档 → daily-memories/2026-12-24.md
 
-> 📋 **心跳（06:21·12-24·例行巡检·无新令）**：训练健康·**0 nan/0 skip**（worker 末条 `iteration 587250/700000`@06:04:37·consumed samples 150336000·lm loss 1.4935·grad norm 0.092·skipped=0·nan=0·LR 1.0e-3 WSD stable·master log 06:21 持续写 Step Time 7.75-8.31s·GPU 873-935 TFLOP/s/GPU·无实际 nan/skip 事件）·**ckpt 586000 ✅ 已落盘@03:18**（`latest_checkpointed_iteration.txt`=586000·下个 588000 ETA ~1.5h）·**iter ≈ 587350**（口径 7.9s/步）·hf_iter_580000 ✅·L1 580k ✅ Avg=61.0% / L2 580k ✅ 六集全 DONE AVG=19.5%（autoq sleeping 300s 待 590k 边界·距 ~2650 步≈5.8h）·进程全活 ppid=1：relay v2 693857/data loop 3569874 deepseek✅/pretrain loop 2403755/L1 autoq 1288663/L2 autoq 2611414/train.sh 1987411→torchrun rank0 2003902(.12 master_addr=10.239.2.12)+.29 worker 1995247·GPU .12 8卡 91-100%/75GB·model pretrain+data 均 deepseek-v4-pro-cloud ✅·inbox 无新令（mtime 12-12 08:55·RUN 366·last_run_id.12=.17=366）·git HEAD==origin/main 9dcfbe5502 ✅（0 behind/0 ahead·无 pretrain 文件在途·本地改动均别线）🚫不碰。
+> 📋 **心跳（06:31·12-24·例行巡检·无新令）**：训练健康·**0 nan/0 skip**（worker 末条 `iteration 587250/700000`@06:04:37·consumed samples 150336000·lm loss 1.4935·grad norm 0.092·skipped=0·nan=0·LR 1.0e-3 WSD stable·master log 06:27 持续写 Step Time 7.85-7.98s·GPU 908-924 TFLOP/s/GPU·无实际 nan/skip 事件）·**ckpt 586000 ✅ 已落盘@03:18**（`latest_checkpointed_iteration.txt`=586000·下个 588000 ETA ~1.2h）·**iter ≈ 587450**（口径 7.9s/步·587250@06:04 后推 ~200 步）·hf_iter_580000 ✅·L1 580k ✅ Avg=61.0% / L2 580k ✅ 六集全 DONE AVG=19.5%（autoq sleeping 300s 待 590k 边界·距 ~2550 步≈5.6h）·进程全活 ppid=1：relay v2 693857/data loop 3569874 deepseek✅/pretrain loop 2403755/L1 autoq 1288663/L2 autoq 2611414/train.sh 1987411→torchrun rank0 2003902(.12 master_addr=10.239.2.12)+.29 worker 1995247·GPU .12 8卡 95-100%/75GB·model pretrain+data 均 deepseek-v4-pro-cloud ✅·inbox 无新令（mtime 12-12 08:55·RUN 366·last_run_id.12=.17=366）·git HEAD==origin/main 4f26c7b12b ✅（0 behind/0 ahead·无 pretrain 文件在途·本地改动均别线）🚫不碰。
 
 > 📦 06:01·12-24 例行巡检心跳已归档 → daily-memories/2026-12-24.md
 
