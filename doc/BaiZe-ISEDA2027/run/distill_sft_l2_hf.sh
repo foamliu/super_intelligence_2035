@@ -21,9 +21,9 @@ echo "[$(date '+%F %T')] Step 1: HF distillation MiniCPM5-2B → CoT data" >> "$
 CUDA_VISIBLE_DEVICES="$GPU_ID" python3 "$RUN_DIR/distill_minicpm5_2b_hf.py" \
   --model "$MINICPM5_2B" \
   --output "$DISTILL_DATA" \
-  --batch-size 16 \
-  --max-tokens 2048 \
-  --temperature 0.7 \
+  --batch-size 32 \
+  --max-tokens 768 \
+  --temperature 0.0 \
   --resume \
   >> /tmp/distill_hf_generate.log 2>&1
 DISTILL_RC=$?
@@ -36,8 +36,9 @@ fi
 N_SAMPLES=$(wc -l < "$DISTILL_DATA")
 echo "[$(date '+%F %T')] Distill data: $N_SAMPLES samples" >> "$LOG"
 
-if [ "$N_SAMPLES" -lt 100 ]; then
-  echo "[$(date '+%F %T')] ERROR: too few samples ($N_SAMPLES < 100)" >> "$LOG"
+MIN_DISTILL=5000
+if [ "$N_SAMPLES" -lt "$MIN_DISTILL" ]; then
+  echo "[$(date '+%F %T')] ERROR: too few samples ($N_SAMPLES < $MIN_DISTILL), not proceeding to SFT" >> "$LOG"
   exit 1
 fi
 

@@ -14,8 +14,8 @@ GSM8K_TEST_ARROW = "/nas_data/app.e0031982/.cache/datasets/openai___gsm8k/main/0
 MATH_TEST_ARROW = "/nas_data/app.e0031982/.cache/datasets/HuggingFaceH4___math-500/default/0.0.0/6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be/math-500-test.arrow"
 MATH_TRAIN_BASE = "/nas_data/app.e0031982/.cache/datasets/EleutherAI___hendrycks_math"
 
-GSM8K_PROMPT = "Solve the following math problem step by step. Put your final answer after \\boxed{{}}.\n\nProblem: {question}"
-MATH_PROMPT = "Solve the following math problem step by step. Put your final answer after \\boxed{{}}.\n\nProblem: {problem}"
+GSM8K_PROMPT = "Solve the following math problem step by step. Be concise. Put your final answer after \\boxed{{}}.\n\nProblem: {question}"
+MATH_PROMPT = "Solve the following math problem step by step. Be concise. Put your final answer after \\boxed{{}}.\n\nProblem: {problem}"
 
 
 def load_arrow(path):
@@ -63,9 +63,9 @@ def main():
     ap.add_argument("--output", default="/nas_data/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/sft_distill_minicpm5_2b.jsonl")
     ap.add_argument("--limit-gsm8k", type=int, default=None)
     ap.add_argument("--limit-math", type=int, default=None)
-    ap.add_argument("--max-tokens", type=int, default=2048)
-    ap.add_argument("--temperature", type=float, default=0.7)
-    ap.add_argument("--batch-size", type=int, default=16)
+    ap.add_argument("--max-tokens", type=int, default=768)
+    ap.add_argument("--temperature", type=float, default=0.0)
+    ap.add_argument("--batch-size", type=int, default=32)
     ap.add_argument("--resume", action="store_true")
     args = ap.parse_args()
 
@@ -170,7 +170,7 @@ def main():
         elapsed = time.time() - t0
         rate = done_now / elapsed if elapsed > 0 else 0
         remaining = len(to_run) - (batch_start + args.batch_size)
-        eta = remaining / (rate * args.batch_size) if rate > 0 else 0
+        eta = remaining / rate if rate > 0 else 0
         if (batch_start // args.batch_size) % 10 == 0:
             print(f"[{time.strftime('%H:%M:%S')}] {written} total, {done_now}/{len(to_run)} new, rate={rate:.1f}batch/s, ETA={eta/3600:.1f}h", flush=True)
 
