@@ -1,14 +1,13 @@
   WAITING: 0
 
-  > 🚀 opencode session 2026-12-23 08:45 · **🔴 12-21 用户令·MLLM Stage 1.5 v8 运行中 (step 56100/59000, 95.1%, ETA ~09:13) · ✅ eval generate 已修复为 DeepSeek chat format · ✅ mamba_ssm + causal_conv1d 验证 OK → Stage 2 将用 fast kernels**：
-  > **Stage 1.5 v8**：step 56100/59000 (95.1%) · checkpoint-56000 @08:43 · 1.7 samples/s (fallback kernels) · GPU7 ~32GB · ETA ~09:13 · 剩余 2900 step ÷ 1.7 = ~28min。
-  > **✅ eval generate 已修复**：model.py `generate()` 从 `<image>\n{prompt}` 改为 `<｜User｜><image>\n{prompt}<｜Assistant｜>`（匹配 stage 2 训练格式），提升 eval 质量。
-  > **✅ mamba_ssm 2.3.2.post1 + causal_conv1d 全部验证 OK**：Stage 2 新进程将自动加载 fast kernels → 预期 ~3.2 samples/s（vs 当前 1.7）。
-  > **✅ Watcher 已启动** (PID 916464)：监控 pipeline v8 (PID 260416) 完成后自动执行 `run_post_pipeline_eval.sh` (5集 + WaveView) + `generate_report.py`，无需人工干预。
-  > **Pipeline v8** (PID 260416, train PID 260426)：Stage 1.5 (ETA ~09:13) → 自动 Stage 2 (150K samples, ~13h with fast kernels) → eval (3集) → watcher 自动 `run_post_pipeline_eval.sh` (5集 + WaveView) → `generate_report.py`。
+  > 🚀 opencode session 2026-12-23 10:10 · **🔴 12-21 用户令·MLLM Stage 2 运行中 (step 3000/150000, 2.0%, 3.0 samples/s, ETA ~Dec 23 23:40) · ✅ checkpoint path bug 已修复**：
+  > **Stage 2**：step 3000/150000 · 3.0 samples/s (fast triton kernels, vs Stage 1.5 的 1.7 = **1.8x 提速**) · loss 正常波动 (0.3–3.8, instruction tuning diverse data) · GPU7 ~21GB · checkpoint-2000 @09:59 已存 · ETA ~13.6h → Dec 23 ~23:40。
+  > **✅ checkpoint path bug 已修复**：`run_stage2_and_eval.sh` 原查找 `stage2_final/` 但 `--stage` 是 float=2.0 → 实际目录 `stage2.0_final/`；已加 `stage2.0_final/` + `stage2.0/` 查找，否则训练完会 fallback 到 Stage 1.5 ckpt 做 eval。
+  > **全自动 pipeline** `run_stage2_and_eval.sh` (PID 997668, ppid=1)：Stage 2 train → 5-benchmark eval (MMStar/TextVQA/GQA/MMBench/VQAv2, max 100 each) → WaveView eval → Stage 1.5 对照 eval → `generate_report.py`。无需人工干预。
+  > **Stage 1.5 ✅ 完成**：step 59000/59000 · avg loss 1.5675 · 34914s (~9.7h) · checkpoint-59000 @09:12 存入 `stage1.5_final/`。
   > **Stage 1 ✅ 完成**：step 5997/5997 · avg loss 3.1668 · ~3.4h。
   > **架构**：SigLIP-so400m-patch14-384 (729 patches) → MLP projector (1152→2048→2048) → NemotronHForCausalLM (baize2b, 56层 hybrid Mamba-Transformer, 2.26B) · LoRA r=64 α=128 · trainable 46.7M/2.7B (1.7%)。
-  > **GPU**：GPU0-3=root sglang · GPU4-5=posttrain SFT · GPU6=posttrain coldstart · GPU7=MLLM Stage 1.5 v8 (32GB)。load~182。
+  > **GPU**：GPU0-3=root sglang · GPU4-5=posttrain SFT · GPU6=posttrain coldstart · GPU7=MLLM Stage 2 (21GB)。load~206。
   > **WAITING: 0**。
 
   > 📦 12-21 00:03–22:00 的逐次心跳已归档至 `daily-memories-vision/2026-12-21.md` + `daily-memories-vision/2026-12-22.md`。MEMORY 仅保留最新心跳 + 关键交付节点。
@@ -46,13 +45,13 @@
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | **🔴 12-21 用户令·MLLM 训练 Stage 1 ✅ · Stage 1.5 v8 运行中 (step 56100/59000, 95.1%, ETA ~09:13) · eval generate 已修复为 chat format · mamba_ssm + causal_conv1d 验证 OK → Stage 2 将用 fast kernels · watcher 已启动自动 post-pipeline eval** · 12-19 用户令全部交付 ✅ |
+| PHASE | **🔴 12-21 用户令·MLLM Stage 1 ✅ · Stage 1.5 ✅ · Stage 2 运行中 (step 3000/150000, 2.0%, 3.0 samples/s, ETA ~Dec 23 23:40) · 全自动 pipeline (train→eval→report) · checkpoint path bug 已修复** · 12-19 用户令全部交付 ✅ |
 | WAITING | 0 |
-| 已完成 | **Stage 1 ✅** (5997 steps, loss 3.17) · Stage 1.5 v8 (step 56100/59000, 95.1%) · **eval generate chat format 修复 ✅** · **causal_conv1d_cuda.so 已安装验证 ✅** · **eval modelscope/datasets 兼容性修复 ✅** · **Stage 2 data.py 分组 bug 修复 ✅** · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
-| 当前动作 | Stage 1.5 v8 LoRA 训练 (PID 260426, GPU7, step 56100/59000, 95.1%) · Pipeline v8 (PID 260416) 自动链 Stage 1.5→2→eval · Watcher (PID 916464) 监控 pipeline 完成后自动跑 post-pipeline eval + report |
-| 下一步 | ① Stage 1.5 v8 ETA Dec 23 ~09:13 · ② Stage 2 自动启动 (fast kernels, 150K samples, ~13h) · ③ Pipeline eval (3集) · ④ Watcher 自动 `run_post_pipeline_eval.sh` (5集 + WaveView) + `generate_report.py` · ⑤ 生成 `reports/report_baize2b_mllm_eval_zh.html` · ⑥ 旧活跃令仍 ✅ |
-| 阻塞 | 无。eval generate 已修复。causal_conv1d_cuda.so 已安装。eval modelscope 兼容性已修复。Stage 2 data.py 分组 bug 已修复。 |
-| 更新 | **2026-12-23 08:45**：Stage 1.5 step 56100/59000 (95.1%) · checkpoint-56000 @08:43 · 1.7 samples/s (fallback) · GPU7=32GB · load~182 · eval generate 改为 DeepSeek chat format · mamba_ssm 2.3.2.post1 + causal_conv1d 全部验证 OK · watcher (PID 916464) 已启动自动 post-pipeline eval + report。全链路健康。 |
+| 已完成 | **Stage 1 ✅** (5997 steps, loss 3.17) · **Stage 1.5 ✅** (59000 steps, loss 1.57, ~9.7h) · Stage 2 (step 3000/150000) · **checkpoint path bug 修复 ✅** · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
+| 当前动作 | Stage 2 LoRA 训练 (PID 1000411, GPU7, step 3000/150000, 3.0 samples/s) · `run_stage2_and_eval.sh` (PID 997668) 全自动：train→5-benchmark eval→WaveView eval→Stage 1.5 对照→report |
+| 下一步 | ① Stage 2 ETA Dec 23 ~23:40 · ② 自动 5-benchmark eval (MMStar/TextVQA/GQA/MMBench/VQAv2) · ③ 自动 WaveView eval · ④ 自动 Stage 1.5 对照 eval · ⑤ 自动 `generate_report.py` → `reports/report_baize2b_mllm_eval_zh.html` · ⑥ 旧活跃令仍 ✅ |
+| 阻塞 | 无。fast triton kernels 已生效 (3.0 samples/s)。checkpoint path bug 已修复。全自动 pipeline 运行中。 |
+| 更新 | **2026-12-23 10:10**：Stage 2 step 3000/150000 · 3.0 samples/s (fast kernels, 1.8x vs Stage 1.5) · loss 正常波动 (0.3–3.8) · checkpoint-2000 @09:59 · GPU7=21GB · load~206 · pipeline PID 997668 全自动运行中 · checkpoint path bug 修复 (stage2.0_final vs stage2_final)。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
