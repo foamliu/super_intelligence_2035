@@ -6,6 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-24 21:0x · r528 · 21:00 时窗）**：作者 **2066** 人（编号最大 **2066**，本轮 **+5**：`#1179 Listen, Attend and Spell` → **William Chan #2062 / Navdeep Jaitly #2063**（2；论文时 Carnegie Mellon University / Google Brain〔PDF 首页〕；只建档；既有 **Quoc V. Le #247/#446 / Oriol Vinyals #36/#171/#468** 增补 #1179 代表作）；`#1180 Universal Adversarial Triggers for Attacking and Analyzing NLP` → **Shi Feng #2064 / Nikhil Kandpal #2065**（2；论文时 University of Maryland / Independent Researcher〔PDF 首页〕；只建档；既有 **Eric Wallace #168 / Matt Gardner #589 / Sameer Singh #587** 增补 #1180 代表作）；`#1181 Perceptual Losses for Real-Time Style Transfer and Super-Resolution` → **Alexandre Alahi #2066**（1；论文时 Stanford University〔PDF 首页〕；只建档；既有 **Justin Johnson #1815 / Fei-Fei Li #1795** 增补 #1181 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
+
 > **当前计数（2026-12-24 20:0x · r527 · 20:00 时窗）**：作者 **2061** 人（编号最大 **2061**，本轮 **+20**：`#1176 ERNIE: Enhanced Representation through Knowledge Integration` → **Yu Sun / Shuohuan Wang / Yukun Li / Shikun Feng / Xuyi Chen / Han Zhang / Xin Tian / Danxiang Zhu / Hao Tian / Hua Wu**（10；论文时 Baidu Inc.〔PDF 首页；10 位均新建 #2042–#2051；⚠️ 与既有 #325 Yu Sun（Stanford/UC Berkeley）及 #581 Han Zhang（Rutgers/Google）同名不同人，未合并〕；只建档）；`#1177 FCOS: Fully Convolutional One-Stage Object Detection` → **Zhi Tian / Chunhua Shen / Hao Chen / Tong He**（4；论文时 The University of Adelaide, Australia〔PDF 首页；通讯 Chunhua Shen〕；只建档）；`#1178 Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection` → **Kai Greshake / Sahar Abdelnabi / Shailesh Mishra / Christoph Endres / Thorsten Holz / Mario Fritz**（6；论文时 Saarland University / sequire technology GmbH / CISPA Helmholtz Center for Information Security〔PDF 首页；前 2 共同一作〕；只建档）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 
 > **当前计数（2026-12-24 19:0x · r526 · 19:00 时窗）**：作者 **2041** 人（编号最大 **2041**，本轮 **+11**：`#1173 EfficientDet: Scalable and Efficient Object Detection` → **Ruoming Pang**（1；论文时 Google Research, Brain Team〔PDF 首页〕；只建档；既有 **Mingxing Tan #395 / Quoc V. Le #247/#446** 增补 #1173 代表作）；`#1174 CodeBERT: A Pre-Trained Model for Programming and Natural Languages` → **Xiaocheng Feng / Ming Gong / Linjun Shou / Bing Qin / Ting Liu**（5；论文时 Harbin Institute of Technology / Microsoft Search Technology Center Asia〔PDF 首页〕；只建档；既有 **Zhangyin Feng #1890 / Daya Guo #240 / Duyu Tang #1891 / Nan Duan #1893 / Daxin Jiang #1902 / Ming Zhou #1903** 增补 #1174 代表作）；`#1175 Large Language Models Cannot Self-Correct Reasoning Yet` → **Jie Huang / Swaroop Mishra / Huaixiu Steven Zheng / Adams Wei Yu / Xinying Song**（5；论文时 Google DeepMind / UIUC〔PDF 首页；前 2 共同一作〕；只建档；既有 **Xinyun Chen #507 / Denny Zhou #17** 增补 #1175 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
@@ -27621,3 +27623,68 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：AI 安全 / 多模态与隐私 / 注入防御 → serves **harness / designflow / zhulong / pretrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2062. William Chan（待跟踪（只建档）· LAS #1179 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | William Chan（`语言=中文(判据=华人姓氏族属 Chan + 美国机构 CMU / Google Brain；未发信)`） |
+| 机构 | 论文时 Carnegie Mellon University / Google Brain〔PDF 首页〕；现况未核 |
+| 代表论文 | Listen, Attend and Spell（**#1179** 一作；ICASSP 2016，arXiv:1508.01211v2） |
+| 邮箱 | PDF 首页明文 2015 旧邮箱 `williamchan@cmu.edu`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：端到端语音识别 / 字符级 seq2seq / 金字塔编码与注意力 → serves **pretrain / posttrain / harness / data / SLM / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2063. Navdeep Jaitly（待跟踪（只建档）· LAS #1179 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Navdeep Jaitly（`语言=英文(判据=印度/旁遮普姓名族属 + 美国机构 Google Brain；未发信)`） |
+| 机构 | 论文时 Google Brain〔PDF 首页〕；现况未核 |
+| 代表论文 | Listen, Attend and Spell（**#1179** 二作；ICASSP 2016，arXiv:1508.01211v2） |
+| 邮箱 | PDF 首页明文 2015 旧组邮箱 `ndjaitly@google.com`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：端到端语音识别 / pBLSTM 编码器 → serves **pretrain / posttrain / harness / data / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2064. Shi Feng（待跟踪（只建档）· UAT #1180 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Shi Feng（`语言=中文(判据=拼音姓名族属 + 美国机构 University of Maryland；未发信)`） |
+| 机构 | 论文时 University of Maryland〔PDF 首页〕；现况未核 |
+| 代表论文 | Universal Adversarial Triggers for Attacking and Analyzing NLP（**#1180** 二作；EMNLP-IJCNLP 2019，arXiv:1908.07125v3） |
+| 邮箱 | PDF 未见个人明文邮箱（不猜）；未找到 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：NLP 对抗攻击 / 触发器搜索 → serves **harness / data / zhulong / pretrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2065. Nikhil Kandpal（待跟踪（只建档）· UAT #1180 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Nikhil Kandpal（`语言=英文(判据=印度姓名族属 + Independent Researcher〔美国〕；未发信)`） |
+| 机构 | 论文时 Independent Researcher〔PDF 首页〕；现况未核 |
+| 代表论文 | Universal Adversarial Triggers for Attacking and Analyzing NLP（**#1180** 三作；EMNLP-IJCNLP 2019，arXiv:1908.07125v3） |
+| 邮箱 | PDF 未见个人明文邮箱（不猜）；未找到 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：NLP 对抗攻击 / 通用触发器 → serves **harness / data / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2066. Alexandre Alahi（待跟踪（只建档）· Perceptual Losses #1181 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alexandre Alahi（`语言=法文称谓问候+英文正文(判据=法文姓名族属 Alexandre + 美国 Stanford / 瑞士 EPFL；未发信)`） |
+| 机构 | 论文时 Department of Computer Science, Stanford University〔PDF 首页〕；现况未核 |
+| 代表论文 | Perceptual Losses for Real-Time Style Transfer and Super-Resolution（**#1181** 二作；ECCV 2016，arXiv:1603.08155v1） |
+| 邮箱 | PDF 首页明文 2016 旧邮箱 `alahi@cs.stanford.edu`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：感知损失 / 图像变换 / 视觉生成 → serves **vision / posttrain / harness / zhulong / data**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
