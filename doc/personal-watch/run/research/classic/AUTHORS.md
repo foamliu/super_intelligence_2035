@@ -6,6 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-24 17:0x · r524 · 17:00 时窗）**：作者 **2026** 人（编号最大 **2026**，本轮 **+5**：`#1167 Dynamic Routing Between Capsules` → **Sara Sabour / Nicholas Frosst**（2；论文时 Google Brain, Toronto〔PDF 首页〕；只建档；既有 **Geoffrey E. Hinton #91/#859** 增补 #1167 代表作）；`#1168 Rethinking the Value of Network Pruning` → **Tinghui Zhou**（1；论文时 UC Berkeley / Tsinghua University〔PDF 首页〕；只建档；既有 **Zhuang Liu #248 / Mingjie Sun #626 / Gao Huang #387 / Trevor Darrell #508** 增补 #1168 代表作）；`#1169 Self-training with Noisy Student improves ImageNet classification` → **Qizhe Xie / Eduard Hovy**（2；论文时 Google Research, Brain Team / Carnegie Mellon University〔PDF 首页〕；只建档；既有 **Minh-Thang Luong #631 / Quoc V. Le #247/#446** 增补 #1169 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
+
 > **当前计数（2026-12-24 16:0x · r523 · 16:00 时窗）**：作者 **2021** 人（编号最大 **2021**，本轮 **+12**：`#1164 Once-for-All: Train One Network and Specialize it for Efficient Deployment` → **Han Cai / Chuang Gan / Tianzhe Wang / Zhekai Zhang**（4；论文时 MIT / MIT-IBM Watson AI Lab〔PDF 首页〕；只建档；既有 **Song Han #134/#441** 增补 #1164 代表作）；`#1165 ST-MoE: Designing Stable and Transferable Sparse Expert Models` → **Sameer Kumar / Yanping Huang**（2；论文时 Google Brain / Google / Google Research〔PDF 首页〕；只建档；既有 **Barret Zoph #445/#622 / Irwan Bello #488 / Nan Du #483 / Jeff Dean #92 / Noam Shazeer #4/#356 / William (Liam) Fedus #474** 增补 #1165 代表作）；`#1166 Vision Mamba: Efficient Visual Representation Learning with Bidirectional State Space Model` → **Lianghui Zhu / Bencheng Liao / Qian Zhang / Xinlong Wang / Wenyu Liu / Xinggang Wang**（6；论文时 HUST / Horizon Robotics / BAAI〔PDF 首页〕；只建档）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 
 > **当前计数（2026-12-24 15:0x · r522 · 15:00 时窗）**：作者 **2009** 人（编号最大 **2009**，本轮 **+12**：`#1161 Conformer: Convolution-augmented Transformer for Speech Recognition` → **Anmol Gulati / James Qin / Chung-Cheng Chiu / Yu Zhang / Wei Han**（5；论文时 Google Inc.〔PDF 首页〕；只建档；既有 **Niki Parmar #5 / Jiahui Yu #305** 增补 #1161 代表作）；`#1163 data2vec: A General Framework for Self-supervised Learning in Speech, Vision and Language` → **Qiantong Xu / Arun Babu / Jiatao Gu**（3；论文时 Meta AI / SambaNova〔Qiantong Xu：work done while at Meta AI〕；只建档；既有 **Alexei Baevski #141 / Wei-Ning Hsu #143 / Michael Auli #415** 增补 #1163 代表作）；`#1162 High Fidelity Neural Audio Compression` → **Alexandre Défossez / Jade Copet / Gabriel Synnaeve / Yossi Adi**（4；论文时 Meta AI, FAIR Team, Paris / Tel-Aviv〔PDF 首页〕；只建档）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
@@ -1620,7 +1622,7 @@
 |:--|:--|
 | 姓名 | Geoffrey Hinton（按英文写） |
 | 机构 | University of Toronto（计算机科学系荣休教授；Google 荣誉研究员，据其主页自述） |
-| 代表论文 | Distilling the Knowledge in a Neural Network（arXiv `1503.02531`，B 轨 #84，一作）· AlexNet（2012） |
+| 代表论文 | Distilling the Knowledge in a Neural Network（arXiv `1503.02531`，B 轨 #84，一作）· AlexNet（2012）· **Dynamic Routing Between Capsules**（arXiv `1710.09829`，B 轨 **#1167**，末位；NIPS 2017） |
 | 邮箱 | **geoffrey.hinton@gmail.com**（来源：本人当前主页 `https://www.cs.toronto.edu/~hinton/` 实测 `HTTP 200` / 30,693 B，页面原文 `Email: geoffrey [dot] hinton [at] gmail [dot] com` ⇒ 按页面规则还原；**非论文 PDF 旧地址**） |
 | 主页 | <https://www.cs.toronto.edu/~hinton/>（实测 `HTTP 200` / 30,693 B） |
 | X 账号 | **@geoffreyhinton**（核验：`x.com/geoffreyhinton` 实测 `HTTP 200` / 160,021 B，`og:title` = `Geoffrey Hinton (@geoffreyhinton) on X`，bio = `deep learning`） |
@@ -3958,7 +3960,7 @@
 |:--|:--|
 | 姓名 | Quoc V. Le（越南裔，机构美国 ⇒ 英文） |
 | 机构 | **Google DeepMind**（Gemini 团队；Transformer-XL 末位作者，署名时属 Google Brain） |
-| 代表论文 | **Transformer-XL**（`1901.02860`，B 轨 #265 末位作者）· Natural Questions（**#1134** 十七作；TACL 7:453–466，2019）· seq2seq / Neural Architecture Search / T5 系列 |
+| 代表论文 | **Transformer-XL**（`1901.02860`，B 轨 #265 末位作者）· Natural Questions（**#1134** 十七作；TACL 7:453–466，2019）· **Self-training with Noisy Student improves ImageNet classification**（`1911.04252`，B 轨 **#1169** 末位；CVPR 2020）· seq2seq / Neural Architecture Search / T5 系列 |
 | 邮箱 | **qvl@google.com** / **C**（**2019 年论文 ar5iv 作者块**明文；⚠️ 未在现行个人 / 机构页复核，按 C 级记，发信前必须先找 A/B 级地址） |
 | 主页 | **未找到可核现行个人主页**（本轮未取到；🚫 不猜） |
 | X 账号 | **未找到**（🚫 不猜） |
@@ -3971,7 +3973,7 @@
 |:--|:--|
 | 姓名 | Zhuang Liu（刘壮） |
 | 机构 | **Princeton University**（Department of Computer Science，Assistant Professor；发表 ConvNeXt 时在 Meta AI / UC Berkeley） |
-| 代表论文 | **ConvNeXt / A ConvNet for the 2020s**（`2201.03545`，B 轨 #270，一作）· ConvNeXt V2 |
+| 代表论文 | **ConvNeXt / A ConvNet for the 2020s**（`2201.03545`，B 轨 #270，一作）· ConvNeXt V2 · **Rethinking the Value of Network Pruning**（`1810.05270`，B 轨 **#1168**，共同一作；ICLR 2019） |
 | 邮箱 | **zhuangl@princeton.edu** / **A**（**本人主页** `https://liuzhuang13.github.io/` 页内明文 `zhuangl [at] princeton [dot] edu`，2026-11-20 实测 `200` / 42,671 B） |
 | 主页 | <https://liuzhuang13.github.io/>（`200` / 42,671 B） |
 | X 账号 | **@liuzhuang1234**（取自本人主页外链；⚠️ 本轮**未**做 `og:title` + profile `full_text` 双源核验 ⇒ 只登记、不据此引用言论） |
@@ -5730,7 +5732,7 @@
 |:--|:--|
 | 姓名 | Gao Huang（`语言=中文(判据=拼音姓名可还原「黄高」+ 清华大学机构)`） |
 | 机构 | **清华大学**（DenseNet 发表时为 Cornell；本人主页明文 `gaohuang AT tsinghua.edu.cn`） |
-| 代表论文 | **Densely Connected Convolutional Networks**（`1608.06993`，B 轨 #421，一作；CVPR 2017） |
+| 代表论文 | **Densely Connected Convolutional Networks**（`1608.06993`，B 轨 #421，一作；CVPR 2017）· **Rethinking the Value of Network Pruning**（`1810.05270`，B 轨 **#1168**，四作；ICLR 2019） |
 | 邮箱 | **`gaohuang@tsinghua.edu.cn`**（本人主页 `HTTP 200` / 84,746 B 明文 `gaohuang AT tsinghua.edu.cn`，2026-11-26 复核） |
 | 主页 | <https://gaohuang-net.github.io/>（`200` / 84,746 B；`gaohuang.github.io` 亦 301 到此处） |
 | X 账号 | **未找到 X**（主页无本人 X 外链；页内 `twitter.com/EU_RESEARCH` 为无关嵌入；`x.com/gaohuang` 404 ⇒ 不登记） |
@@ -6499,7 +6501,7 @@
 |:--|:--|
 | 姓名 | Quoc V. Le（越南姓名族属；机构美国 ⇒ 英文兜底） |
 | 机构 | **Discovery Loop**（联合创始人；前 Google Fellow） |
-| 代表论文 | **Neural Architecture Search with Reinforcement Learning**（2016 预印本，末位/资深作者，B 轨 **#479**）· Natural Questions（**#1134** 十七作；TACL 7:453–466，2019）· 大规模语言模型 / AutoML 方向 |
+| 代表论文 | **Neural Architecture Search with Reinforcement Learning**（2016 预印本，末位/资深作者，B 轨 **#479**）· Natural Questions（**#1134** 十七作；TACL 7:453–466，2019）· **Self-training with Noisy Student improves ImageNet classification**（`1911.04252`，B 轨 **#1169** 末位；CVPR 2020）· 大规模语言模型 / AutoML 方向 |
 | 邮箱 | **B 级** `quoc.leviet@gmail.com`（本人 2013 斯坦福主页 <https://cs.stanford.edu/~quocle/> `HTTP 200` / 7,964 B，页内反爬式明文「someone=quoc.leviet, somewhere=gmail.com」还原；**页面停在 2013 ⇒ 时效存疑、不发信**） |
 | 主页 | <https://cs.stanford.edu/~quocle/>（`200` / 7,964 B，2013 版；`research.google` 个人页 `404`） |
 | X 账号 | **`@quocleix`**（**单源待核**：代理抓 `x.com/quocleix` `200` / 180,818 B，`og:title` = `Quoc Le (@quocleix) on X`、bio = `Co-founder of Discovery Loop. Former Google Fellow.`；本人可核主页无 X 外链 ⇒ 不计入已核验） |
@@ -7306,7 +7308,7 @@
 |:--|:--|
 | 姓名 | Trevor Darrell（`语言=英文(判据=英文姓名族属 + UC Berkeley 美国机构)`） |
 | 机构 | **UC Berkeley**（EECS 教授；FCN `1411.4038` 末位/资深作者；CVPR 2015 / TPAMI 2016） |
-| 代表论文 | Fully Convolutional Networks for Semantic Segmentation（arXiv `1411.4038`，B 轨 **#544**，**末位**；共 3 位，一作 Jonathan Long / 二作 Evan Shelhamer） |
+| 代表论文 | Fully Convolutional Networks for Semantic Segmentation（arXiv `1411.4038`，B 轨 **#544**，**末位**；共 3 位，一作 Jonathan Long / 二作 Evan Shelhamer）· **Rethinking the Value of Network Pruning**（`1810.05270`，B 轨 **#1168**，末位；ICLR 2019） |
 | 邮箱 | **PDF 首页单源** `trevor@cs.berkeley.edu`（arXiv PDF `1411.4038v2` 首页明文 `{jonlong,shelhamer,trevor}@cs.berkeley.edu`；2026-12-01 18:0x 复核，PDF `200` / 2,852,099 B / `%PDF-`；未用猜测地址） |
 | 主页 | <https://people.eecs.berkeley.edu/~trevor/>（`200`；`www.eecs.berkeley.edu/~trevor/` `403`；页面无明文邮箱与 X 外链） |
 | X 账号 | **未找到 X**（不猜 handle） |
@@ -8842,7 +8844,7 @@
 |:--|:--|
 | 姓名 | Mingjie Sun（`语言=中文(判据=拼音姓名族属〔华人〕；不因 CMU/英文论文/英文邮箱判英文)`） |
 | 机构 | **Carnegie Mellon University（博士生）**（Wanda `2306.11695` 共同一作 `*`；B 轨 #663） |
-| 代表论文 | **A Simple and Effective Pruning Approach for Large Language Models（Wanda）**（`2306.11695`，B 轨 #663，共同一作，ICLR 2024） |
+| 代表论文 | **A Simple and Effective Pruning Approach for Large Language Models（Wanda）**（`2306.11695`，B 轨 #663，共同一作，ICLR 2024）· **Rethinking the Value of Network Pruning**（`1810.05270`，B 轨 **#1168**，共同一作；论文时清华大学 / 访问 UC Berkeley；ICLR 2019） |
 | 邮箱 | **mingjies@cs.cmu.edu**（A 级：Wanda 论文 PDF 首页作者块明文，2026-12-06 实测；另 PDF 载 `zhuangl@meta.com`〔Zhuang Liu〕） |
 | 主页 | <https://mingjiesun.github.io/>（`200`；页内无 X / twitter 外链） |
 | X 账号 | 未找到 X（主页无外链，不猜） |
@@ -8907,7 +8909,7 @@
 |:--|:--|
 | 姓名 | Minh-Thang Luong（`语言=英文(判据=越南语姓名族属不在母语表 + 美国 Stanford 机构 ⇒ 英文兜底)`） |
 | 机构 | **Stanford University（论文时 · 计算机系）**；现职需另核（不据此宣称） |
-| 代表论文 | **Effective Approaches to Attention-based Neural Machine Translation（Luong attention）**（`1508.04025`，B 轨 #670，一作，EMNLP 2015） |
+| 代表论文 | **Effective Approaches to Attention-based Neural Machine Translation（Luong attention）**（`1508.04025`，B 轨 #670，一作，EMNLP 2015）· **Self-training with Noisy Student improves ImageNet classification**（`1911.04252`，B 轨 **#1169**，二作；CVPR 2020） |
 | 邮箱 | **lmthang@stanford.edu**（A 级：论文 PDF 首页作者块明文 `{lmthang,hyhieu,manning}@stanford.edu`，2026-12-06 实测；⚠️ 论文时地址，现或已变更，发信前宜再核） |
 | 主页 | 未可靠定位（仅确认论文项目页 `nlp.stanford.edu/projects/nmt`；本人主页未确认，不猜） |
 | X 账号 | 未找到 X（未读到本人 X 外链，不猜） |
@@ -27093,3 +27095,68 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：视觉骨干 / 目标检测与分割 → serves **vision / pretrain / SLM / zhulong / harness**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2022. Sara Sabour（待跟踪（只建档）· Dynamic Routing Between Capsules #1167 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sara Sabour（`语言=英文(判据=波斯/英文姓名族属，非中/日/韩信号 + 加拿大 Google Brain 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Google Brain, Toronto〔PDF 首页〕；现况未核 |
+| 代表论文 | Dynamic Routing Between Capsules（**#1167** 一作；NIPS 2017，arXiv:1710.09829v2） |
+| 邮箱 | PDF 首页明文 2017 旧邮箱 `sasabour@google.com`〔仅记录，不用于联系〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：胶囊网络 / 动态路由 / 向量神经元表征 → serves **vision / pretrain / zhulong / harness / data / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2023. Nicholas Frosst（待跟踪（只建档）· Dynamic Routing Between Capsules #1167 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Nicholas Frosst（`语言=英文(判据=英文姓名族属 + 加拿大 Google Brain 机构；未发信)`） |
+| 机构 | 论文时 Google Brain, Toronto〔PDF 首页〕；现况未核 |
+| 代表论文 | Dynamic Routing Between Capsules（**#1167** 二作；NIPS 2017，arXiv:1710.09829v2） |
+| 邮箱 | PDF 首页明文 2017 旧邮箱 `frosst@google.com`〔仅记录，不用于联系〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：胶囊网络 / 动态路由 → serves **vision / pretrain / zhulong / harness / data / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2024. Tinghui Zhou（待跟踪（只建档）· Rethinking the Value of Network Pruning #1168 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tinghui Zhou（`语言=中文(判据=拼音姓名族属 + 美国 UC Berkeley 机构；未发信)`） |
+| 机构 | 论文时 University of California, Berkeley〔PDF 首页〕；现况未核 |
+| 代表论文 | Rethinking the Value of Network Pruning（**#1168** 三作；ICLR 2019，arXiv:1810.05270v2） |
+| 邮箱 | PDF 首页未见明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：结构化剪枝 / 从零训练基线 / 架构搜索视角 → serves **SLM / zhulong / pretrain / vision / harness**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2025. Qizhe Xie（待跟踪（只建档）· Self-training with Noisy Student #1169 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Qizhe Xie（`语言=中文(判据=拼音姓名族属 + 美国 Google / CMU 机构；未发信)`） |
+| 机构 | 论文时 Google Research, Brain Team / Carnegie Mellon University（脚注 work conducted at Google）〔PDF 首页〕；现况未核 |
+| 代表论文 | Self-training with Noisy Student improves ImageNet classification（**#1169** 一作；CVPR 2020，arXiv:1911.04252v4） |
+| 邮箱 | PDF 首页明文 2020 旧邮箱 `qizhex@google.com`〔仅记录，不用于联系〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：噪声自训练 / 等大或更大带噪学生 / 无标注伪标签 → serves **vision / data / pretrain / SLM / zhulong / harness**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2026. Eduard Hovy（待跟踪（只建档）· Self-training with Noisy Student #1169 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Eduard Hovy（`语言=英文(判据=英文姓名族属 + 美国 Carnegie Mellon University 机构；未发信)`） |
+| 机构 | 论文时 Carnegie Mellon University〔PDF 首页〕；现况未核 |
+| 代表论文 | Self-training with Noisy Student improves ImageNet classification（**#1169** 三作；CVPR 2020，arXiv:1911.04252v4） |
+| 邮箱 | PDF 首页明文 2020 旧邮箱 `hovy@cmu.edu`〔仅记录，不用于联系〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：NLP / 自训练与数据标注 → serves **data / harness / pretrain / vision / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
