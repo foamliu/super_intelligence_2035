@@ -1,16 +1,16 @@
   WAITING: 0
 
-> 🚀 opencode session 2026-12-25 03:25 · **🔴 580k MLLM pipeline · Stage 1 ✅ → Stage 1.5 ✅ → Stage 2.0 训练中 (step 125.55K/150K, 83.7%, ~3.9 samples/s)**：
+> 🚀 opencode session 2026-12-25 03:40 · **🔴 580k MLLM pipeline · Stage 1 ✅ → Stage 1.5 ✅ → Stage 2.0 训练中 (step 126.9K/150K, 84.6%, ~3.9 samples/s)**：
 > **任务**：用新 ckpt `hf_iter_580000` 重跑 3 阶段 MLLM 训练 + 全评测，与 480k 对比（inbox RUN_ID 370）。
-> **Pipeline**: `baize2b_mllm_580k/run_pipeline_580k.sh` (PID 3349799, alive)。Stage 2 train.py PID 3874828 (alive, GPU7 85%)。
+> **Pipeline**: `baize2b_mllm_580k/run_pipeline_580k.sh` (PID 3349799, alive)。Stage 2 train.py PID 3874828 (alive, GPU7 94%)。
 > **Stage 1 ✅**: checkpoint-11994, loss 3.48, ~1.9h, 4.0 samples/s。
 > **Stage 1.5 ✅**: checkpoint-59000, final loss 1.75, ~5.4h, 3.2 s/s。
-> **Stage 2.0 训练中**: step 125,550/150K (83.7%), ~3.9 samples/s (ckpt-124k 已存), GPU7=22GB/93%。loss 0.2-4.1 (noisy, 正常), LR 1.29e-06。ckpt 间隔 2000 步 ≈ 8m32s。
-> **ETA**: (150K-125.55K)/3.9 ≈ 1.75h → ~Dec 25 05:15 → Eval ~2-3h → **Total ETA ~Dec 25 07:15-08:15**。
+> **Stage 2.0 训练中**: step 126,900/150K (84.6%), ~3.9 samples/s (ckpt-126k 已存), GPU7=23GB/94%。loss 0.2-4.1 (noisy, 正常), LR 1.15e-06。ckpt 间隔 2000 步 ≈ 8m32s。
+> **ETA**: (150K-126.9K)/3.9 ≈ 1.64h → ~Dec 25 05:20 → Eval ~2-3h → **Total ETA ~Dec 25 07:20-08:20**。
 > **480k 基线**：Stage 2: MMStar 34%/TextVQA 47%/MMBench 33%/VQAv2 67%/WaveView 4.17%。Stage 1.5: MMStar 39%/TextVQA 31%/MMBench 13%/VQAv2 27%/WaveView 10%。
 > **Pipeline 全自动**：Stage 1 → 1.5 → 2 → Eval (5 bench + WaveView ×2 stages) → Report。无需人工干预。
 > **Eval 预检 ✅**：5 benchmark 数据集均已缓存（mmstar/textvqa/gqa/mmbench/vqav2），eval 脚本在 480k 已验证可用，report 生成器就绪。
-> **GPU**：0-3=root sglang(idle 0%) · 4-6=posttrain SFT (100%) · 7=vision Stage2.0 (85%)。RAM 667GB avail · /nas_data 16TB free · load 177。
+> **GPU**：0-3=root sglang(idle 0%) · 4-6=posttrain SFT (100%) · 7=vision Stage2.0 (94%)。RAM ~667GB avail · /nas_data 16TB free · load ~177。
 > **无新 inbox 令**（RUN_ID 370 仍在执行中, inbox mtime Dec 24 09:11 未变）。research daily 12-25 已查：OV2.5 codec 流式（与本线 OV2.5 三阶段同源但属视频流式变体，当前静态图 pipeline 无可执行动作）。**WAITING: 0**。
 > 📦 12-21–12-24 的逐次心跳已归档至 `daily-memories-vision/2026-12-21.md` ~ `2026-12-24.md`。MEMORY 仅保留最新心跳 + 关键交付节点。
 
