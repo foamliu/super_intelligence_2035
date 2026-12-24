@@ -5,7 +5,7 @@
 > ⚠️ **git 事故档案（12-20~12-21，磁盘物理 0 丢失）**：① data wake1057 `06f6b58303` 误删 29465 文件（data 自推 restore，我不代推）；② posttrain wake2213 `336a56c85e` 误删 24452 文件（posttrain 已推 FIX `637a4066c9` 恢复）；③ **data #1333 `be6612b1f5`（12-21）误删 27239 文件**（含全部 run/ 下 MEMORY/TASK/loop 脚本/reports）→ **本线已自推 restore 210 文件（commit `e60b1a3939`，12-21 05:3x）**；其余各线（vision/harness/data/posttrain）自推自恢复；④ 共享树多次 stuck rebase / autostash 堆积 → 一律 worktree 隔离，🚫 动共享树 rebase/stash。
 
 > **WAITING: 0**
-> 📋 **心跳（13:55·12-24·例行巡检·无新令）**：训练健康·16 卡全活（train.sh 1987411 · .12 rank0 torchrun 2003902 · .29 worker ssh 1995247）·**.12 8卡 100%/75GB（nvidia-smi 实测）**·step 7.90-8.31s / ~873-918 TFLOP/s/GPU·**master log 13:54 仍在写**·worker iteration 589470 line 明确 `skipped=0 / nan=0`·**ckpt 590000 ✅（latest=590000·successfully saved）**·iter ≈ 590800+（590000@12:12 后 ~1.7h/8s ≈ 765 步）·next 592000 ETA~16:30·**0 实际 nan/0 skip**·LR 1.0e-3 WSD stable·**L1 590k eval 进行中**（autoq log `eval iter 590000` [skip] already evaluated 逐步推进）·**L2 590k gsm8k 进行中**·L1 580k=61.0% / L2 580k=19.5%·relay v2 693857 ✅（last_run_id=370）·data loop 3569874 deepseek✅·L1 autoq 1288663/L2 autoq 2611414 ✅·**inbox RUN 370=vision 用 hf_iter_580000（非 pretrain）·无新令**·git 无 index.lock/rebase（他线 vision/posttrain/harness 在途）🚫不碰。
+> 📋 **心跳（13:58·12-24·例行巡检·无新令）**：训练健康·16 卡全活（train.sh 1987411 · .12 rank0 torchrun 2003902 · .29 worker ssh 1995247，fp8 blockwise/mamba2/WSD 700k）·**.12 8卡 95-100%/75GB（nvidia-smi 实测）**·step 7.79-8.88s / ~816-930 TFLOP/s/GPU·**master log 13:58 仍在写**·worker iteration 589470 line 明确 `skipped=0 / nan=0`·lm loss 1.481/grad norm 0.096·**ckpt 590000 ✅（12:12·successfully saved）**·iter ≈ 590800+·next 592000 ETA~16:30·**0 实际 nan/0 skip**·LR 1.0e-3 WSD stable·**L1 590k eval ✅ COMPLETE（13:48 results.json 落盘）Avg=58.9%**·**L2 590k gsm8k 进行中（79/100·acc 7.6%）**·L1 580k=61.0% / L2 580k=19.5%·relay v2 693857 ✅（last_run_id=370）·data loop 3569874 deepseek✅·L1 autoq 1288663/L2 autoq 2611414 ✅·**inbox RUN 370=vision 用 hf_iter_580000（非 pretrain）·无新令**·git 无 index.lock/rebase（他线 vision/posttrain/harness 在途）🚫不碰。
 
 
 
@@ -230,7 +230,7 @@
 **S1/S2 重叠 .npy 实测**：**✅ 已闭合(#5300·12-07令)** · .npy文档级实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · vs #4221旧52.2%降幅48.0pp/92.0%相对 · 交付: reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html
 **ETA（口径定稿 2026-12-07 用户令）**：≈ **2027-01-03** · 剩余 ~148,000 step × 7.9 s ≈ 13.5 天 · 旧口径 `2026-12-25` 作废
 
-**L1 eval**：**@580k ✅ COMPLETE(15:32:26) Avg=61.0%** · L1 trend:410k=59.00%→420k=59.38%→430k=56.38%→440k=54.75%→450k=58.25%→460k=60.00%→470k=61.50%→480k=60.75%→490k=58.50%→500k=60.25%→510k=60.62%→520k=59.50%→530k=59.50%→540k=60.50%→550k=60.50%→560k=60.75%→570k=58.75%→**580k=61.0%** · 580k逐集: arc_c=34/arc_e=68/boolq=67/hellaswag=53/obqa=40/piqa=76/sciq=87/wino=63
+**L1 eval**：**@590k ✅ COMPLETE(13:48) Avg=58.9%** · L1 trend:410k=59.00%→420k=59.38%→430k=56.38%→440k=54.75%→450k=58.25%→460k=60.00%→470k=61.50%→480k=60.75%→490k=58.50%→500k=60.25%→510k=60.62%→520k=59.50%→530k=59.50%→540k=60.50%→550k=60.50%→560k=60.75%→570k=58.75%→580k=61.0%→**590k=58.9%** · 590k逐集: arc_c=35/arc_e=63/boolq=60/hellaswag=56/obqa=40/piqa=73/sciq=84/wino=60
 
 **L2 六集 eval（12-07令·每整万ckpt·limit=100）**：
 - **@410k ✅ COMPLETE**: Avg=18.17% · gsm8k=8.0%·math=4.0%·humaneval=18.0%·mbpp=0.0%·bbh=57.0%·mmlu=22.0%
@@ -256,4 +256,4 @@
 
 **当前数据口径**: TSV=`configs/blend_s2_preblend.tsv`(9src) · cursor=`cursor_offsets_350k_120shard.json` · 9src/120shard/web40/code40/math20
 
-**下一步**: 监控训练健康·iter≈590700+·ckpt 590000 ✅已落盘(HF/GGUF 同步)·L1 590k eval [5/6] 进行中·L2 590k gsm8k 进行中·下个 ckpt 592000（ETA ~16:30，届时 L1/L2 autoq 自动触发 592k 评测）·无新令·例行巡检即可·git 本线走 worktree 隔离提交
+**下一步**: 监控训练健康·iter≈590800+·ckpt 590000 ✅已落盘(HF/GGUF 同步)·**L1 590k eval ✅ DONE Avg=58.9%**·L2 590k gsm8k 进行中(79/100)·下个 ckpt 592000（ETA ~16:30，届时 L1/L2 autoq 自动触发 592k 评测）·无新令·例行巡检即可·git 本线走 worktree 隔离提交
