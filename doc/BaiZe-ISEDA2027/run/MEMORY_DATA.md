@@ -2,9 +2,9 @@
 
 WAITING: 0
 
-> ✅ **第2472轮 · 12-25 04:31 · 例行巡检（无 data 新令）**：A/B/C 报告闭环 · data 0 后台 I/O（pgrep 命中仅 pretrain mamba2 双机 torchrun rank0=.12/rank1=.29 各 8 卡 · 无 tokenize/pre_blend/ckpt_exp/gen_blend）· relay v2 **693857** ppid=1 健康（单实例 ops_relay_v2.sh etime 8-09:47）/ data loop **3569874** ppid=1 健康 · inbox 无 data 新令（mtime Dec24 09:17 未变 · RUN 366-370 全非 data：370 vision 580k / 369·367 posttrain / 368 蒸馏 / 366 沙盒 · .last_run_id=366/.12=370/.17=370）· 1-bit UD-IQ1_S 完好（5 shard GGUF 217G · 0 .incomplete）· pretrain 活（mamba2 baize2b 700k 双机 torchrun · ckpt 596000 ✅ next 598000/整万 600000 · hf_iter_590000 已导出）· disk train 90%/user 81%/inference 40% · 他线脏文件不碰。设 WAITING:0。
+> ✅ **第2473轮 · 12-25 04:39 · 例行巡检（无 data 新令）**：A/B/C 报告闭环 · data 0 后台 I/O（pgrep 命中仅 pretrain mamba2 双机 torchrun rank0=2003902 8 卡 · 无 tokenize/pre_blend/ckpt_exp/gen_blend）· relay v2 **693857** ppid=1 健康（单实例 etime 8-09:52）/ data loop **3569874** ppid=1 健康 · inbox 无 data 新令（mtime Dec24 09:17 未变 · .last_run_id=366）· 1-bit UD-IQ1_S 完好（5 shard GGUF 217G · 0 .incomplete）· pretrain 活（mamba2 baize2b 700k 双机 torchrun · ckpt 596000 ✅ next 598000/整万 600000）· disk train 90%/user 81%/inference 40% · 他线脏文件不碰。设 WAITING:0。
 
-> 📦 第2462~2469轮例行巡检已并入归档（8 轮状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857 ppid=1 / loop 3569874 ppid=1 健康 · inbox RUN 366-370 非 data（mtime Dec24 09:17）· 1-bit 5shard 完好 · ckpt 596000 ✅ next 598000/整万 600000 · disk 90/81/40）。
+> 📦 第2462~2472轮例行巡检已并入归档（11 轮状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857 ppid=1 / loop 3569874 ppid=1 健康 · inbox RUN 366-370 非 data（mtime Dec24 09:17）· 1-bit 5shard 完好 · ckpt 596000 ✅ next 598000/整万 600000 · disk 90/81/40）。
 
 > 📦 第2204~2461轮例行巡检原文已并入归档（~258 轮状态一致：A/B/C 闭环 · data 0 后台 I/O（pgrep 命中仅 pretrain_launcher/torchrun/mamba2/sglang detokenizer，均非 data）· relay v2 693857 ppid=1 / loop 3569874 ppid=1 健康 · inbox RUN 366-370 非 data（mtime Dec24 09:17 未变 · .last_run_id 366→370）· 1-bit UD-IQ1_S 217G 5 shard 0 .incomplete · ckpt 586000→592000→594000→596000 ✅ next 598000/整万 600000 · disk 90/81/40）。
 
