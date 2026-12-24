@@ -1,8 +1,8 @@
   WAITING: 0
 
-> 🚀 opencode session 2026-12-25 07:06 · **心跳·全部任务已完成 · 无新 inbox 令**：
-> inbox 最新 = RUN_ID 370（580k MLLM，已交付 ✅），无新 vision 令。GPU7 空闲（0 MiB / 45.7GB free），GPU4-6 posttrain SFT 100%，GPU0-3 root sglang idle（0% util, mem 驻留 ~45GB/卡）。load~184。/nas_data 16TB free。
-> research daily 2026-12-25 已阅：OV2.5（流式视频理解，参考）/ Data Foundations / AnaGlyph / Winograd 均无直接可执行建议（vision 显式无）。
+> 🚀 opencode session 2026-12-25 07:31 · **心跳·全部任务已完成 · 无新 inbox 令**：
+> inbox 最新 = RUN_ID 370（580k MLLM，已交付 ✅），无新 vision 令。GPU7 空闲（0 MiB / 45.7GB free），GPU4-6 posttrain SFT 100%，GPU0-3 root sglang idle（0% util, mem 驻留 ~45GB/卡）。load~183。/nas_data 16TB free。
+> research daily 2026-12-25 已阅：vision 可执行建议 = OV2.5 codec-APC 流式视频基线（#2612.38897，参考·非当前任务）/ Winograd F(2×2,3×3) vs direct conv 三件套（#1189，SigLIP frozen 不适用）/ Data Foundations 视觉数据卡「复用源材料 vs 复用方法」（参考）。均无新指令，与现行 MLLM+WaveView 任务无直接动作。
 > **全部活跃令仍 ✅**：580k MLLM ✅ · 480k MLLM ✅ · L2 六集 ✅ · SWE-bench Mini ✅ · 新评测集调研 ✅。**WAITING: 0**。
 
 > 🚀 opencode session 2026-12-25 05:4x · **🔴 580k MLLM pipeline 全部完成 ✅ · 三阶段训练 + 4 组评测 + 对比报告交付**：
