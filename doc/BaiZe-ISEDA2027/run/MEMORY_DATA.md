@@ -2,9 +2,9 @@
 
 WAITING: 0
 
-> ✅ **第2473轮 · 12-25 04:39 · 例行巡检（无 data 新令）**：A/B/C 报告闭环 · data 0 后台 I/O（pgrep 命中仅 pretrain mamba2 双机 torchrun rank0=2003902 8 卡 · 无 tokenize/pre_blend/ckpt_exp/gen_blend）· relay v2 **693857** ppid=1 健康（单实例 etime 8-09:52）/ data loop **3569874** ppid=1 健康 · inbox 无 data 新令（mtime Dec24 09:17 未变 · .last_run_id=366）· 1-bit UD-IQ1_S 完好（5 shard GGUF 217G · 0 .incomplete）· pretrain 活（mamba2 baize2b 700k 双机 torchrun · ckpt 596000 ✅ next 598000/整万 600000）· disk train 90%/user 81%/inference 40% · 他线脏文件不碰。设 WAITING:0。
+> ✅ **第2475轮 · 12-25 04:58 · 例行巡检（无 data 新令）**：A/B/C 报告闭环 · data 0 后台 I/O（无 tokenize/pre_blend/ckpt_exp/gen_blend 进程，pgrep 命中仅 pretrain train.sh/torchrun/pretrain_launcher）· relay v2 **693857** ppid=1 健康（单实例 etime 8-10:04）/ data loop **3569874** ppid=1 健康（etime 3-19:33）· inbox 无 data 新令（mtime Dec24 09:17 未变 · RUN 366-370 全非 data）· 1-bit UD-IQ1_S 完好（5 shard GGUF 217G，0 .incomplete；S3 datasets cache 2 个 .incomplete 属暂停残留非 1-bit）· pretrain 活（train.sh s1 双机 torchrun rank0=.12 · ckpt 596000 ✅ next 598000/整万 600000）· disk train 90%/user 81%/inference 40% · 他线脏文件不碰。设 WAITING:0。
 
-> 📦 第2462~2472轮例行巡检已并入归档（11 轮状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857 ppid=1 / loop 3569874 ppid=1 健康 · inbox RUN 366-370 非 data（mtime Dec24 09:17）· 1-bit 5shard 完好 · ckpt 596000 ✅ next 598000/整万 600000 · disk 90/81/40）。
+> 📦 第2462~2474轮例行巡检已并入归档（13 轮状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857 ppid=1 / loop 3569874 ppid=1 健康 · inbox RUN 366-370 非 data（mtime Dec24 09:17）· 1-bit 5shard 完好 · ckpt 596000 ✅ next 598000/整万 600000 · disk 90/81/40）。
 
 > 📦 第2204~2461轮例行巡检原文已并入归档（~258 轮状态一致：A/B/C 闭环 · data 0 后台 I/O（pgrep 命中仅 pretrain_launcher/torchrun/mamba2/sglang detokenizer，均非 data）· relay v2 693857 ppid=1 / loop 3569874 ppid=1 健康 · inbox RUN 366-370 非 data（mtime Dec24 09:17 未变 · .last_run_id 366→370）· 1-bit UD-IQ1_S 217G 5 shard 0 .incomplete · ckpt 586000→592000→594000→596000 ✅ next 598000/整万 600000 · disk 90/81/40）。
 
@@ -78,57 +78,9 @@ WAITING: 0
 
 
 
-> 🔴 **用户令 · 2026-12-19（最新 · 最高优先）· 调研「用 CPU 对 Baize-2B 做高效微调」的工具**（详见 `BAIZE_DATA_TASK.md` 顶部）：用 cimi_search 搜（≥5 query 记账）→ 候选 **Bantam / AuraLite AI / bitsandbytes-CPU / llama.cpp finetune / SLM Forge**（可参考不限于）+ 其它 CPU 微调方案；每候选一张对照表（仓库/量化/是否要 bitsandbytes/CPU 实测/对 Baize-2B 可行性/风险/结论）；落盘 `run/data/cpu_finetune_tools_survey_20261219.md`；最推荐 1-2 个 + 下一步实测计划；**纯 CPU 不占 GPU**；不许编造数字、参照数据要标注。**WAITING: 0**。
->
-> ✅ **12-19 调研已交付（R827, 12-19 12:0x）**：落盘 `run/data/cpu_finetune_tools_survey_20261219.md`。5 条 cimi_search query 全部记账（Bantam/AuraLite/bnb-CPU/llama.cpp finetune/SLM Forge）。**核心结论**：① **Baize-2B = Nemotron-H 混合 SSM**（`model_type=nemotron_h`，`architectures=NemotronHForCausalLM`，56 层/hidden 2048/vocab 129408/bf16，非标准 dense transformer）→ 是头号可行性约束；② ~~**llama.cpp finetune 不可行**~~ ⚠️ **已更正（12-19 用户指正）**：llama.cpp 是 MIT 开源，**「现状无 nemotron_h 支持」≠「不可行」** —— 要改的三层（GGUF 张量映射 + `llm_build_nemotron_h` 图构建里的 LoRA 挂点 + `llama-finetune` init_lora/target 层）见报告 §3.1；另需先定位已测的「SSM 生成全 0%」bug。**定位=待验证/需改代码（数天~一周工程），不是已排除**；③ **AuraLite 是 Windows-only，不可用**；④ **最推荐 = HF Transformers+PEFT+TRL 纯 CPU LoRA**（本机已装 transformers 4.56.1/peft 0.18.0/trl 0.24.0），配套 **bitsandbytes-CPU fork**（8-bit/4-bit 优化器、3-bit 冻结基座）省内存；⑤ **第 0 步硬闸门**：先验证 HF 能否加载 `NemotronHForCausalLM` + PEFT 能否注入 LoRA（若 HF 路线被架构挡住 → 再回头评估改 llama.cpp）。本机实测：torch 2.8.0+cu129 / 224 核 / 2015GB(可用~210GB)。
->
-> ✅ **R828（12-19 08:1x）补齐缺口**：① 报告 §6 加「每条 query 记账」表（7 条 cimi_search：query 原文+结论+来源+URL，RequestId 留痕）② §3.2 补范围③工具（LLaMA-Factory CPU / Unsloth CPU / torchao / ggml / intel-extension CPU-QLoRA / LoFT CLI）③ 两条 CPU 必知修正：**x86 CPU 无 bf16 → 纯 CPU 训练须 fp32**；**bitsandbytes NF4 在 CPU 精度崩**（juejin 实测 0.6B fp32 87.5% vs 4bit 25%）→ 最推荐改为「纯 CPU fp32 LoRA（非 QLoRA）」+ bnb-CPU fork 配套；另记录上游 bnb 0.50+ 已原生支持 CPU 的 LLM.int8/QLoRA-4bit（8-bit 优化器仍 ❌ CPU，fork 差异化在此）。**llama.cpp 结论以 ops 已更正口径（§3.1）为准，未回退**。
->
-> ✅ **R829（12-19 例行巡检，状态无变化）**：① ops relay v2 PID 693857 ppid=1 健康（单实例，etime 2-13:28）② S2 训练健康（`pretrain_launcher.py` ×43 活）③ 1-bit UD-IQ1_S 完好（217G，0 `.incomplete`）④ inbox mtime Dec12 08:55 未变、无 data 新令（.last_run_id.12=366）⑤ S3 分词 0 进程仍暂停（等 S2 完成 ~2027-01-03）⑥ disk /nas_inference 40% /nas_user 81% /nas_train 90% ⑦ git HEAD==origin/main（0786c4b354），data 线文件无脏（另见 `data/agent-data-protocol/` 为 11-15 起未跟踪目录、非本轮产物、不碰）。12-19 调研令已交付（R827+R828）。**设 WAITING:0**。
+> 📦 **用户令 12-19（CPU 微调工具调研）+ 12-16（cimi MCP 健康 / 1-bit UD-IQ1_S 下载 / CPU 推理测速 / ops relay 拉起）均已闭环交付**，原文与 R827/R828/R829/12-16 各轮明细已归档 `daily-memories-data/2026-12-{16,19}.md`。**结论锚点（常驻）**：① cimi MCP = 健康（真调 `cimi_search` 返回真实云结果）；② 1-bit `UD-IQ1_S` 5 shard GGUF = **217G**（233GB 下载字节 + engram），0 `.incomplete`，落 `/nas_inference/app.e0031982/unsloth_DeepSeek-V4.1-Flash-1214-GGUF/`；③ CPU 推理实测：加载 ~505s / prompt 0.8 t/s / gen 0.4 t/s / 峰值 RSS 28.6GB（真实负载实测，社区无负载 ~8-11 t/s），落 `run/data/cpu_infer_test_ud_iq1s.json`；④ CPU 微调调研 → **最推荐 HF Transformers+PEFT+TRL 纯 CPU fp32 LoRA**（Baize-2B=Nemotron-H 混合 SSM 是头号约束；llama.cpp finetune 现状无 nemotron_h 支持≠不可行、需改 3 层代码），落 `run/data/cpu_finetune_tools_survey_20261219.md`；⑤ ops relay v2 恢复健康。
 
-> 📦 第855/856轮 + R834 例行巡检原文已归档 `daily-memories-data/2026-12-19.md`（状态均无变化：S2 ckpt 534000 next 536k · relay v2 PID 693857 ppid=1 健康 · 1-bit UD-IQ1_S 217G 完好 · inbox Dec12 未变 · S3 分词暂停 · disk 40/81/90）。
-
-> 🔴 **用户令 · 2026-12-16 09:4x（最高优先）**：「安排 data：1）确认自己的 MCP cimi 依然健康；2）下载 Unsloth DeepSeek-V4.1-1214 的 1-bit 量化版本；3）测试在本机用 CPU 推理的速度。」
->
-> **① 确认 MCP cimi 健康**（工具 = `cimi_search` / `cimi_fetch`，属于 eda_fastmcp SSE MCP）
-> - 服务端：`.29:8090` 的 `eda_fastmcp` SSE（监听 `0.0.0.0:8090`；URL `http://10.239.2.29:8090/sse`）
-> - 探：`ss -tlnp | grep 8090` 或 `curl -m 5 -sS -o /dev/null -w '%{http_code}' http://10.239.2.29:8090/sse`
-> - **真调一次 tool**：`cimi_search` 搜个词 → 看是否返回非 error 的**真实结果**；`cimi_fetch` 抓一条看正文
-> - `.12` 的 `~/.cline/data/settings/cline_mcp_settings.json` 里有 `pyAether_MCP_server [sse] url=http://10.239.2.29:8090/sse`（如断了→查 `.29` 上 eda_fastmcp 进程在不在）
-> - 记一行：`cimi MCP = 健康 / 不健康（原因）`
->
-> **② 下载 Unsloth DeepSeek-V4.1-1214 的 1-bit 量化版**
-> - HF 查实际仓库名+1-bit 文件（`-GGUF`/`Q1_0`/`UD-TQ1_0`/`UD-IQ1_*` 之类，**以查到的为准，不臆造**）：
->   `curl -s -x http://172.19.92.25:13128 'https://huggingface.co/api/models?search=Unsloth%20DeepSeek-V4.1'` 或 huggingface_hub
-> - 落盘 **`/nas_inference/app.e0031982/`**（S3 新数据一律落 nas_inference）；先 `df -h /nas_inference` 看空间；`nice -n 19 ionice -c 3`
-> - ⚠️ 1-bit 的 671B 级模型仍可能很大 → **先看 HF 文件大小清单再决定放哪**
-> - 下载完复核大小/sha256，记：`路径 / 文件清单 / 大小`
->
-> **③ 测本机 CPU 推理速度**（本机=`.12`，与 pretrain 同机 GPU 在训练 → 抢 CPU，用 `nice -n 19` 跑短）
-> - 用 llama.cpp（`llama-cli`/`llama-server`）或 `ollama`/`vllm-cpu`（看本机有什么）
-> - 测：**加载时长 / prompt eval tok/s / 生成 tok/s**（跑 128 输入 / 64 输出一条就够）
-> - 记：`CPU 核数 / 内存 / 加载时长 / prompt tok/s / gen tok/s / 峰值 RSS`
->
-> **记录**：`MEMORY_DATA.md` 顶部一行 + `daily-memories-data/2026-12-16.md`。
->
-> ✅ **三件事全部完成（2026-12-18 13:14 闭合）**：① cimi MCP = 健康（真调 `cimi_search` 返回真实云结果非 error）② 1-bit 已下 `UD-IQ1_S` 5 shard 233GB + engram（du=217G，0 .incomplete）③ **CPU 推理实测完成**：加载 ~505s(8.4min) / prompt 0.8 t/s / gen 0.4 t/s / 峰值 RSS 28.6GB / 224 核 -t32 nice19（与 pretrain 同机争用+Engram 110GB SSD 流式 I/O 瓶颈，0.4 t/s 为真实负载实测，非无负载上限；对照社区无负载 ~8-11 t/s）。结果落 `run/data/cpu_infer_test_ud_iq1s.json`。
-
-> 🔴 **用户令 · 2026-12-16 08:2x（最高优先）· 本机 ops 中继：若不在 → 拉起来**（详见 `BAIZE_DATA_TASK.md` 顶部）：`pgrep -af baize_ops_relay.sh` 看 `.12` 本机 relay 在不在；不在则 `setsid bash doc/BaiZe-ISEDA2027/run/baize_ops_relay.sh > /tmp/baize_ops_relay.log 2>&1 < /dev/null &` 拉起（⚠️ 同机只留一个实例，先 `pgrep -af relay` 看别的线是否已起；`STATE` 写死 `.last_run_id.17` 起前先 cat；`.12` 历史另有变体脚本 ops-relay[12]）；已在则确认健康。记录到本 MEMORY 顶部 + daily。**背景**：relay 自 12-12 01:44 RUN 366 后 4 天无回执。
-
-> 📦 第850~851轮例行巡检原文已归档 `daily-memories-data/2026-12-19.md`（状态均无变化：S2 ckpt 534000 next 536k · relay v2 PID 693857 ppid=1 健康 · 1-bit UD-IQ1_S 217G 完好 · inbox Dec12 未变 · S3 分词暂停 · disk 40/81/90）。
-
-> 📦 第852/853/854轮例行巡检原文已归档 `daily-memories-data/2026-12-19.md`（状态均无变化：S2 ckpt 534000 next 536k · relay v2 PID 693857 ppid=1 健康 · 1-bit UD-IQ1_S 217G 完好 · inbox Dec12 未变 · S3 分词暂停 · disk 40/81/90）。
-
-> 📦 第844~849轮例行巡检原文已归档 `daily-memories-data/2026-12-19.md`（状态均无变化：S2 ckpt 534000 next 536k · relay v2 PID 693857 ppid=1 健康 · 1-bit UD-IQ1_S 217G 完好 · inbox Dec12 未变 · S3 分词暂停 · disk 40/81/90）。
-
-> 📦 第841~843轮（CPU 微调 12-19 实测）原文已归档 `daily-memories-data/2026-12-19.md`。核心结论：transformers 5.20.2 支持 nemotron_h（2.220B 参数 fp32 加载 5.6s）；PEFT LoRA 注入 PASS（r=8 打 8 proj，可训练 0.3843%）；纯 CPU fp32 LoRA 冒烟通过（CUDA 内核坑绕法=`sys.modules["causal_conv1d"]=None` 回退 torch 参考实现），loss 13.56→12.87 单调降；结论=纯 CPU 微调可行但慢（差 GPU 1~2 量级）。详见报告 `data/cpu_finetune_tools_survey_20261219.md` §7–9。
-
-> 📦 第826~840轮例行巡检原文已归档 `daily-memories-data/2026-12-19.md`。核心状态一致：S2 ckpt 532000→534000 next 536k · ops relay v2 PID 693857 ppid=1 健康（单实例）· 1-bit UD-IQ1_S 217G 完好 · S3 分词暂停（用户令 Dec9 等 S2 完成 ~2027-01-03）· 12-19 调研令已交付。
-
-> 📦 第823~825轮例行巡检原文（状态均无变化）已归档 `daily-memories-data/2026-12-19.md`。核心状态一致：S2 ckpt 534000 next 536k · ops relay v2 PID 693857 ppid=1 健康（单实例）· 1-bit UD-IQ1_S 217G 完好 · S3 分词暂停（用户令 Dec9 等 S2 完成 ~2027-01-03）。
-> 📦 第790~821轮例行巡检原文（状态均无变化）已归档 `daily-memories-data/2026-12-19.md`。核心状态一致：S2 ckpt 532000→534000 next 536k · ops relay v2 PID 693857 ppid=1 健康（单实例）· cimi MCP 健康 · 1-bit UD-IQ1_S 217G 完好 · S3 分词暂停（用户令 Dec9 等 S2 完成 ~2027-01-03）。
-
-> 📦 第342~789轮例行巡检原文（状态均无变化）已归档 `daily-memories-data/2026-12-18.md` + `daily-memories-data/2026-12-19.md`。核心状态一致：S2 ckpt 530000→532000 next 532k→534k · ops relay v2 PID 693857 ppid=1 健康（单实例）· cimi MCP 健康 · 1-bit UD-IQ1_S 217G 完好 · S3 分词暂停（用户令 Dec9 等 S2 完成 ~2027-01-03）。
+> 📦 第342~856轮例行巡检原文（状态均无变化）已归档 `daily-memories-data/2026-12-{18,19}.md`。核心状态一致：S2 ckpt 530000→534000 next 536k · ops relay v2 PID 693857 ppid=1 健康（单实例）· cimi MCP 健康 · 1-bit UD-IQ1_S 217G 完好 · S3 分词暂停（用户令 Dec9 等 S2 完成 ~2027-01-03）。含 841~843 CPU 微调实测（PEFT LoRA 注入 PASS，纯 CPU fp32 冒烟 loss 13.56→12.87 单调降）。
 
 
 > ⚠️ **第755轮 · 事故自曝（data 误提交他线文件，已修复）**：本轮 `git commit` 时共享 NFS 工作副本的共享 index 里残留了 posttrain 线**已 staged 的陈旧字节**（`MEMORY_POSTTRAIN.md` 处于 wake1992 旧态 + `daily-memories-posttrain/2026-12-19.md` 缺 wake1993 段），被我的提交 `95dc18786f` 一并卷进并 push，**把 posttrain 已推送的 wake1994 心跳回滚成 wake1992**。**根因**：违反 AGENTS §3「auto-commit 前必查 `git log --oneline -3 -- doc/<本线>/run/`」——我只 `git add -- <本线路径>` 却未检查共享 index 是否含别线 staged 字节、也未看 posttrain 近期提交。**已止损修复**：用**纯对象库提交法**（temp-index `read-tree origin/main` → `update-index --cacheinfo` 把两文件 blob 还原成 `6e1e07cc3c` 的 wake1994 版本 → `commit-tree` → `push HEAD:main`，全程**不碰共享工作树/共享 index**）生成修复提交 `f13c889a5f`，已验证 origin/main 恢复 wake1994 + wake1993 段。**遗留**：工作树里 `MEMORY_POSTTRAIN.md` 存在 posttrain 自身的 merge 冲突标记（`<<<<<<< Updated upstream`，wake1908/1924/1936 三层嵌套，早于本次事故、属 posttrain 线自己用「no-WT-touch 纯对象库法」绕开的状态），data **不越界不碰**，已留档供 posttrain/ops 巡检可见。**教训**：后续每轮提交前必须 `git log --oneline -3 -- doc/BaiZe-ISEDA2027/run/` 查他线新提交 + `git diff --cached --stat` 确认 index 只含本线文件。
@@ -148,7 +100,7 @@ WAITING: 0
 ```
 PHASE:        例行巡检（A/B/C 已闭环，无 data 新令）
   已完成:       ckpt 分析实验 A/B/C 全量闭环(2.2203B/323张量 · α 9点6.39→3.50→4.0-4.4无α<2 · ΔW 5对rel_delta1.95收敛未冻结) · **A/B/C 中文 HTML 报告(内联SVG) 12-22 ✅** · git 事故恢复 SUCCESS · cimi MCP 健康 · 1-bit UD-IQ1_S 下载(217G) · llama.cpp CPU 测速 · S3 调研报告 · D1+D2 全部完成 · CPU 微调工具调研 12-19 · ops relay v2 健康(PID 693857)
-                               当前动作:     第2472轮：A/B/C 闭环 · inbox 无 data 新令（RUN 366-370=posttrain/vision，全非 data · mtime Dec24 09:17）· pretrain 活(mamba2 双机 torchrun rank0=.12 · --train-iters 700000 · ckpt 596000 next 598000/整万 600000 · hf_iter_590000 已导出) + relay v2 693857 / data loop 3569874 ppid=1 健康 · data 0 后台 I/O · 1-bit 5shard 完好 · 心跳交 loop git_sync（白名单 add）
+                               当前动作:     第2475轮：A/B/C 闭环 · inbox 无 data 新令（RUN 366-370=posttrain/vision，全非 data · mtime Dec24 09:17）· pretrain 活(train.sh s1 双机 torchrun rank0=.12 · --train-iters 700000 · ckpt 596000 next 598000/整万 600000) + relay v2 693857 / data loop 3569874 ppid=1 健康 · data 0 后台 I/O · 1-bit 5shard 完好 · 心跳交 loop git_sync（白名单 add）
                             下一步:       等新 data 用户令；S3 分词等 S2 完成(~2027-01-03)后恢复；1-bit 保持不动；提交交 loop git_sync（自动走 .23 代理）
                           阻塞:         无
 ```
