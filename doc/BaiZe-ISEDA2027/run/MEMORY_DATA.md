@@ -2,6 +2,8 @@
 
 WAITING: 0
 
+> ✅ **第2498轮 · 12-25 07:28 · 例行巡检（无 data 新令）**：A/B/C 报告闭环 · data 0 后台 I/O（无 tokenize/pre_blend/gen_blend/ckpt_exp 进程，pgrep 命中仅 pretrain_launcher.py mamba2 双机训练命令行含 tokenized 路径名故误匹配，均非 data）· relay v2 **693857** ppid=1 健康（etime 8-12:42 单实例）/ data loop **3569874** ppid=1 健康（etime 3-22:11）· inbox 无 data 新令（mtime Dec24 09:17 未变 · RUN 366-370 全非 data：370 vision 580k / 369·367 posttrain 通知 / 368 蒸馏强模 / 366 沙盒）· 1-bit UD-IQ1_S 完好（UD-IQ1_S + engram 目录齐，5 shard GGUF 5.6M+49G+49G+24G+111G≈218G · 0 .incomplete）· pretrain 活（mamba2 baize2b 700k 双机 torchrun rank0=.12 · latest_checkpointed_iteration=598000 ✅ next 整万 600000 · hf_iter_590000 已导出）· disk train 90%/user 81%/inference 40% · 他线脏文件不碰。设 WAITING:0。
+
 > ✅ **第2497轮 · 12-25 07:2x · 例行巡检（无 data 新令）**：A/B/C 报告闭环 · data 0 后台 I/O（tokenize/pre_blend/gen_blend/ckpt_exp 0 进程）· relay v2 **693857** ppid=1 健康（etime 8-12:36 单实例）/ data loop **3569874** ppid=1 健康（etime 3-22:05）· inbox 无 data 新令（mtime Dec24 09:17 未变 · RUN 366-370 全非 data）· 1-bit UD-IQ1_S 完好（UD-IQ1_S + engram 目录齐，0 .incomplete）· pretrain 活（mamba2 双机 torchrun pretrain_launcher etime 18h · ckpt 598000 ✅ next 整万 600000）· disk train 90%/user 81%/inference 40% · 他线脏文件不碰。设 WAITING:0。
 
 > ✅ 第2496轮 · 12-25 07:1x · 例行巡检（无 data 新令）：状态与本轮一致（A/B/C 闭环 · data 0 后台 I/O · relay v2 693857 ppid=1 / loop 3569874 ppid=1 健康 · inbox RUN 366-370 非 data · 1-bit 217G 完好 · ckpt 598000 ✅ next 整万 600000 · disk 90/81/40）。
