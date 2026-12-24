@@ -2,6 +2,8 @@
 
 WAITING: 0
 
+> ✅ **第2420轮 · 12-24 22:25 · 例行巡检（无 data 新令）**：A/B/C 报告闭环 · data 0 后台 I/O（无 tokenize/pre_blend/ckpt_exp/gen_blend/s3 进程，pgrep 命中仅 opencode 自身 + pretrain 训练 cmdline，均非 data）· relay v2 **693857** ppid=1 健康（etime 8-03:35 单实例）/ data loop **3569874** ppid=1 健康 · inbox 无 data 新令（mtime Dec24 09:17 未变 · .last_run_id=366 · .last_run_id.12=370 · .last_run_id.17=370 · RUN 366-370 均 posttrain/vision/harness 非 data）· 1-bit UD-IQ1_S 完好（217G · 0 .incomplete）· pretrain 活（mamba2 双机 · train.sh s1 1987411 / rank0=.12 2003902 / rank1=.29 1995247 · ckpt 594000 ✅ next 596000）· disk train 90%/user 81%/inference 40% · git HEAD==origin/main（6dfda9c19a）· 他线脏文件（vision/harness/posttrain）不碰。设 WAITING:0。
+
 > ✅ **第2419轮 · 12-24 22:16 · 例行巡检（无 data 新令）**：A/B/C 报告闭环 · data 0 后台 I/O（pgrep 命中仅 pretrain_launcher mamba2 baize2b cmdline 内嵌 pre-blend 路径，均非 data）· relay v2 **693857** ppid=1 健康（etime 8-03:29 单实例）/ data loop **3569874** ppid=1 健康（etime 3-12:58）· inbox 无 data 新令（mtime Dec24 09:17 未变 · .last_run_id=366 · .last_run_id.12=370 · .last_run_id.17=370 · RUN 366-370 均 posttrain/vision/harness 非 data）· 1-bit UD-IQ1_S 完好（/nas_inference/.../unsloth_DeepSeek-V4.1-Flash-1214-GGUF · 0 .incomplete）· pretrain 活（mamba2 双机 · train.sh s1 1987411 / rank0=.12 2003902 etime 17-17:06 / rank1=.29 1995247）· disk train 90%/user 81%/inference 40% · git HEAD==origin/main（e9ac7b6453）· 他线脏文件（vision/harness/posttrain）不碰。设 WAITING:0。
 
 > 📦 第2412~2418轮例行巡检原文已并入归档（7 轮状态一致：A/B/C 闭环 · data 0 后台 I/O（仅 pretrain_launcher cmdline 内嵌 pre-blend 路径 非 data）· relay v2 693857 ppid=1 / loop 3569874 ppid=1 健康 · inbox RUN 366-370 非 data（mtime Dec24 09:17 未变 · .last_run_id=366/370/370）· 1-bit UD-IQ1_S 217G/227G 0 .incomplete · ckpt 594000 ✅ next 596000 · disk 90/81/40）。
