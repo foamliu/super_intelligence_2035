@@ -6,6 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-24 14:2x · r521 · 14:00 时窗）**：作者 **1997** 人（编号最大 **1997**，本轮 **+11**：`#1158 AudioLM: A Language Modeling Approach to Audio Generation` → **Zalán Borsos / Raphaël Marinier / Damien Vincent / Eugene Kharitonov / Olivier Pietquin**（5；论文时 Google Research〔PDF 首页〕；只建档）；`#1159 MusicLM: Generating Music From Text` → **Andrea Agostinelli / Timo I. Denk / Jesse Engel / Mauro Verzetti**（4；论文时 Google Research〔PDF 首页〕；只建档；Zalán Borsos 已在 #1987、既有 **Adam Roberts #1758** 增补 #1159 代表作）；`#1160 Jailbroken: How Does LLM Safety Training Fail?` → **Alexander Wei / Nika Haghtalab**（2；论文时 UC Berkeley〔PDF 首页〕；只建档；既有 **Jacob Steinhardt #252** 增补 #1160 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
+
 > **当前计数（2026-12-24 13:1x · r520 · 13:00 时窗）**：作者 **1986** 人（编号最大 **1986**，本轮 **+6**：`#1155 Visualizing and Understanding Convolutional Networks` → **Matthew D. Zeiler**（1；论文时 New York University〔PDF 首页〕；只建档；既有 **Rob Fergus #1798** 已建档〔增补 #1155 代表作〕）；`#1156 Xception: Deep Learning with Depthwise Separable Convolutions` → **François Chollet**（1；论文时 Google, Inc.〔PDF 首页〕；只建档）；`#1157 Towards Deep Learning Models Resistant to Adversarial Attacks` → **Aleksander Madry / Aleksandar Makelov / Dimitris Tsipras / Adrian Vladu**（4；论文时 MIT〔PDF 首页〕；只建档；既有 **Ludwig Schmidt #1916** 已建档〔增补 #1157 代表作〕）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 
 > **当前计数（2026-12-24 12:2x · r519 · 12:00 时窗）**：作者 **1980** 人（编号最大 **1980**，本轮 **+15**：`#1152 LaMDA: Language Models for Dialog Applications` → **Romal Thoppilan / Daniel De Freitas / Jamie Hall / Apoorv Kulshreshtha / Heng-Tze Cheng**（5；论文时 Google〔PDF 首页〕；均只建档；既有 **Noam Shazeer #4/#356 / Adam Roberts #1758 / Quoc V. Le #247/#446 / Zhifeng Chen #1157** 已在表内〔本表不逐一重复建 60 位作者，登记前 5 位 + 既有〕）；`#1153 Pruning Filters for Efficient ConvNets` → **Hao Li / Asim Kadav / Igor Durdanovic / Hanan Samet / Hans Peter Graf**（5；论文时 University of Maryland / NEC Labs America〔PDF 首页〕；均只建档）；`#1154 CCNet: Extracting High Quality Monolingual Datasets from Web Crawl Data` → **Guillaume Wenzek / Marie-Anne Lachaux / Alexis Conneau / Vishrav Chaudhary / Francisco Guzmán**（5；论文时 Facebook AI〔PDF 首页〕；均只建档；既有 **Armand Joulin #1678 / Edouard Grave #1844** 已建档〔增补 #1154 代表作〕）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
@@ -4017,7 +4019,7 @@
 |:--|:--|
 | 姓名 | Jacob Steinhardt（英语姓名族属 ⇒ 英文信） |
 | 机构 | **UC Berkeley**（Statistics / EECS；MMLU 末位作者） |
-| 代表论文 | **Measuring Massive Multitask Language Understanding**（`2009.03300`，ICLR 2021，B 轨 #273，末位作者） |
+| 代表论文 | **Measuring Massive Multitask Language Understanding**（`2009.03300`，ICLR 2021，B 轨 #273，末位作者）；**Jailbroken: How Does LLM Safety Training Fail?**（**#1160** 末位作者；NeurIPS 2023，arXiv:2307.02483v1） |
 | 邮箱 | **jsteinhardt@berkeley.edu** / **A**（本人主页 `https://jsteinhardt.stat.berkeley.edu/` 页内明文，2026-11-20 实测 `200` / 13,887 B） |
 | 主页 | <https://jsteinhardt.stat.berkeley.edu/>（`200` / 13,887 B） |
 | X 账号 | **未找到**（主页内无 twitter / x.com 外链 ⇒ 🚫 不猜） |
@@ -23647,7 +23649,7 @@
 |:--|:--|
 | 姓名 | Ariel Herbert-Voss（`语言=英文(判据=英文姓名族属 + 美国 OpenAI/Harvard 机构；英文兜底；未发信)`） |
 | 机构 | 论文时 OpenAI / Harvard University〔PDF 首页脚注〕；现况未核 |
-| 代表论文 | Extracting Training Data from Large Language Models（**#1105**；arXiv:2012.07805v2 / USENIX Security 2021） |
+| 代表论文 | Extracting Training Data from Large Language Models（**#1105**；arXiv:2012.07805v2 / USENIX Security 2021）；**MusicLM: Generating Music From Text**（**#1159**；arXiv:2301.11325v1） |
 | 邮箱 | 未找到 A 级明文现行邮箱（不猜；PDF 未见作者邮箱） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -26632,3 +26634,146 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**对抗训练 / 鲁棒优化** → serves **posttrain / harness / zhulong / vision**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 1987. Zalán Borsos（待跟踪（只建档）· AudioLM: A Language Modeling Approach to Audio Generation（**#1158** 一作；MusicLM **#1159** 三作；arXiv:2209.03143v2 / arXiv:2301.11325v1））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zalán Borsos（`语言=英文(判据=匈牙利姓名族属 + 美国 Google 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
+| 代表论文 | AudioLM: A Language Modeling Approach to Audio Generation（**#1158** 一作；MusicLM **#1159** 三作；arXiv:2209.03143v2 / arXiv:2301.11325v1） |
+| 邮箱 | PDF 未见作者邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：音频 tokenization / 分层语言模型生成 → serves **pretrain / vision / data / harness / zhulong / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 1988. Raphaël Marinier（待跟踪（只建档）· AudioLM: A Language Modeling Approach to Audio Generation（**#1158** 二作；arXiv:2209.03143v2））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Raphaël Marinier（`语言=法语称谓问候+英文正文(判据=法语姓名族属；未发信)`） |
+| 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
+| 代表论文 | AudioLM: A Language Modeling Approach to Audio Generation（**#1158** 二作；arXiv:2209.03143v2） |
+| 邮箱 | PDF 未见作者邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：音频生成 / 分层 token 建模 → serves **pretrain / vision / data / harness / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 1989. Damien Vincent（待跟踪（只建档）· AudioLM: A Language Modeling Approach to Audio Generation（**#1158** 三作；arXiv:2209.03143v2））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Damien Vincent（`语言=法语称谓问候+英文正文(判据=法语姓名族属；未发信)`） |
+| 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
+| 代表论文 | AudioLM: A Language Modeling Approach to Audio Generation（**#1158** 三作；arXiv:2209.03143v2） |
+| 邮箱 | PDF 未见作者邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：音频生成 / 分层 token 建模 → serves **pretrain / vision / data / harness / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 1990. Eugene Kharitonov（待跟踪（只建档）· AudioLM: A Language Modeling Approach to Audio Generation（**#1158** 四作；arXiv:2209.03143v2））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Eugene Kharitonov（`语言=俄语称谓问候+英文正文(判据=俄语姓名族属；未发信)`） |
+| 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
+| 代表论文 | AudioLM: A Language Modeling Approach to Audio Generation（**#1158** 四作；arXiv:2209.03143v2） |
+| 邮箱 | PDF 未见作者邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：音频表示学习 / 语音与生成建模 → serves **pretrain / vision / data / harness / zhulong / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 1991. Olivier Pietquin（待跟踪（只建档）· AudioLM: A Language Modeling Approach to Audio Generation（**#1158** 五作；arXiv:2209.03143v2））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Olivier Pietquin（`语言=法语称谓问候+英文正文(判据=法语姓名族属；未发信)`） |
+| 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
+| 代表论文 | AudioLM: A Language Modeling Approach to Audio Generation（**#1158** 五作；arXiv:2209.03143v2） |
+| 邮箱 | PDF 未见作者邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：音频生成 / 交互式语音 → serves **pretrain / vision / data / harness / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 1992. Andrea Agostinelli（待跟踪（只建档）· MusicLM: Generating Music From Text（**#1159** 共同一作；arXiv:2301.11325v1））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Andrea Agostinelli（`语言=意大利语称谓问候+英文正文(判据=意大利语姓名族属；未发信)`） |
+| 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
+| 代表论文 | MusicLM: Generating Music From Text（**#1159** 共同一作；arXiv:2301.11325v1） |
+| 邮箱 | PDF 未见作者邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：文本到音乐 / 条件生成 → serves **vision / pretrain / data / harness / zhulong / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 1993. Timo I. Denk（待跟踪（只建档）· MusicLM: Generating Music From Text（**#1159** 共同一作；arXiv:2301.11325v1））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Timo I. Denk（`语言=德语称谓问候+英文正文(判据=德语姓名族属；未发信)`） |
+| 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
+| 代表论文 | MusicLM: Generating Music From Text（**#1159** 共同一作；arXiv:2301.11325v1） |
+| 邮箱 | PDF 未见作者邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：文本到音乐 / 条件生成 → serves **vision / pretrain / data / harness / zhulong / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 1994. Jesse Engel（待跟踪（只建档）· MusicLM: Generating Music From Text（**#1159** 四作；arXiv:2301.11325v1））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jesse Engel（`语言=英文(判据=英语姓名族属 + 美国 Google 机构；未发信)`） |
+| 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
+| 代表论文 | MusicLM: Generating Music From Text（**#1159** 四作；arXiv:2301.11325v1） |
+| 邮箱 | PDF 未见作者邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：音乐生成 / 音频表示 → serves **vision / pretrain / data / harness / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 1995. Mauro Verzetti（待跟踪（只建档）· MusicLM: Generating Music From Text（**#1159** 五作；arXiv:2301.11325v1））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mauro Verzetti（`语言=意大利语称谓问候+英文正文(判据=意大利语姓名族属；未发信)`） |
+| 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
+| 代表论文 | MusicLM: Generating Music From Text（**#1159** 五作；arXiv:2301.11325v1） |
+| 邮箱 | PDF 未见作者邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：音乐生成 / 音频建模 → serves **vision / pretrain / data / harness / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 1996. Alexander Wei（待跟踪（只建档）· Jailbroken: How Does LLM Safety Training Fail?（**#1160** 一作；NeurIPS 2023，arXiv:2307.02483v1））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alexander Wei（`语言=英文(判据=英文名 Alexander + 姓氏 Wei 华人族属，判据冲突 ⇒ 英文兜底；未发信)`） |
+| 机构 | 论文时 University of California, Berkeley〔PDF 首页〕；现况未核 |
+| 代表论文 | Jailbroken: How Does LLM Safety Training Fail?（**#1160** 一作；NeurIPS 2023，arXiv:2307.02483v1） |
+| 邮箱 | PDF 首页明文 2023 旧邮箱 `awei@berkeley.edu`〔仅记录，不用于联系〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：安全训练失效模式 / 越狱评测 → serves **posttrain / harness / zhulong / pretrain / data / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 1997. Nika Haghtalab（待跟踪（只建档）· Jailbroken: How Does LLM Safety Training Fail?（**#1160** 二作；NeurIPS 2023，arXiv:2307.02483v1））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Nika Haghtalab（`语言=英文(判据=伊朗姓名族属 + 美国 UC Berkeley 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 University of California, Berkeley〔PDF 首页〕；现况未核 |
+| 代表论文 | Jailbroken: How Does LLM Safety Training Fail?（**#1160** 二作；NeurIPS 2023，arXiv:2307.02483v1） |
+| 邮箱 | PDF 首页明文 2023 旧邮箱 `nika@berkeley.edu`〔仅记录，不用于联系〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：学习理论 / 安全评测与失效分析 → serves **posttrain / harness / zhulong / pretrain / data**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
