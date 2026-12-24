@@ -3,9 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [13:15] **wake2873 · 心跳 · 三 SFT 健康(combined 36.4%/code 19.3%/570k 27.8%) · relay 3990509 活 · vision.17 活(580k stage1.5 PID 3489245 GPU7) · 无新 posttrain 令 · git behind2(merge NFS fail→worktree)**：① GPU4 balanced_distill_combined step3520/9667(36.4%) loss~0.35-0.59 14.3s/step ETA~24h。② GPU5 code-SFT step1890/9800(19.3%) loss~0.15-0.82 14.2s/step ETA~31h。③ GPU6 570k SFT(restart2) step2570/9247(27.8%) loss~0.43-0.55 14.3s/step ETA~27h。④ relay PID 3990509 活(RUN_ID=370 已执行); ops inbox 无新 posttrain 令。⑤ GPU0-3 root idle, GPU4/5/6 100%, GPU7 vision。⑥ 3 watcher 活(2740933/2741364/2743356)。⑦ git rebase-apply 残留清理+symbolic-ref 修复; merge origin/main NFS index write fail→改 worktree 隔离提交。**下一步**: 三 SFT 继续跑→完各自 L2 eval；best 仍 balanced_295k 33.0%(gap to target 25.5pp)。
+> [13:27] **wake2874 · 心跳 · 三 SFT 健康(combined 37.1%/code 19.9%/570k 28.5%) · relay 3990509 活 · vision.17 活(580k stage1.5 PID 3489245 GPU7) · 580k ckpt 已就绪(下一批可用) · 无新 posttrain 令 · git rebase OK**：① GPU4 balanced_distill_combined step3590/9667(37.1%) loss~0.35-1.06 14.3s/step ETA~24h。② GPU5 code-SFT step1950/9800(19.9%) loss~0.15-0.78 14.2s/step ETA~31h。③ GPU6 570k SFT(restart2) step2640/9247(28.5%) loss~0.38-0.88 14.3s/step ETA~27h。④ relay PID 3990509 活(RUN_ID=370 已执行); ops inbox 无新 posttrain 令(RUN_ID 369 通知 580k 就绪,已确认)。⑤ GPU0-3 root idle, GPU4/5/6 100%, GPU7 vision 98%。⑥ 3 watcher 活(2740933/2741364/2743356)+1 旧 watcher(2226868)。⑦ git fetch+rebase OK。**下一步**: 三 SFT 继续跑→watcher 自动 L2 eval；best 仍 balanced_295k 33.0%(gap to target 25.5pp)。
 
-> 📦 **wake2872（2026-12-24 13:01 · 心跳 · 已归档）**：三 SFT 健康(combined 35.9%/code 18.8%/570k 27.4%); relay 活; vision.17 活; 无新令; git 0/0。
+> 📦 **wake2872–2873（2026-12-24 13:01~13:15 · 心跳 · 已归档）**：三 SFT 健康(combined 35.9→36.4%/code 18.8→19.3%/570k 27.4→27.8%); relay 活; vision.17 活; 无新令。
 
 > 📦 **wake2870–2871（2026-12-24 12:42~12:50 · 心跳 · 已归档）**：三 SFT 健康(combined 35.1→35.4%/code 17.9→18.2%/570k 26.4→26.7%); relay 活; vision.17 活; 无新令; git 0/0。
 
