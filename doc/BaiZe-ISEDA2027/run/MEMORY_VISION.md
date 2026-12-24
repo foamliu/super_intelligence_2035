@@ -1,10 +1,12 @@
   WAITING: 0
 
-> 🚀 opencode session 2026-12-24 12:18 · **🔴 580k MLLM pipeline · Stage 1 训练中 (step 8290/~12000, loss ~3.3, 3.9 samples/s)**：
+> 🚀 opencode session 2026-12-24 13:08 · **🔴 580k MLLM pipeline · Stage 1 ✅ → Stage 1.5 数据加载中 (54 tar / 285GB, RSS 49GB 增长中)**：
 > **任务**：用新 ckpt `hf_iter_580000` 重跑 3 阶段 MLLM 训练 + 全评测，与 480k 对比。
-> **Pipeline**: `baize2b_mllm_580k/run_pipeline_580k.sh` (PID 3349799, setsid bash -lc)。train.py PID 3349810。
-> **GPU7**: Stage 1 训练中 (27.8GB used, 100% util)。GPU0-3=sglang · GPU4-6=posttrain SFT(100%)。
-> **ETA 修正**：580k Stage 1 总步数 ≈12000（vs 480k 的 5997，数据加载差异致样本翻倍）→ 剩 ~32min → Stage 1.5 ~3.5h → Stage 2 ~9h → Eval ~1h → Total ETA ~Dec 25 02:20。
+> **Pipeline**: `baize2b_mllm_580k/run_pipeline_580k.sh` (PID 3349799)。train.py PID 3489245 (Stage 1.5)。
+> **Stage 1 ✅**: checkpoint-11994, loss 3.17→3.3, ~1.9h (10:55→12:51)。23988 samples from 5 tar (vs 480k 11994)。speed 3.9 samples/s (vs 480k 2.0)。
+> **Stage 1.5**: 12:51 启动，模型已加载 (SigLIP+baize2b+projector)，正在加载 150K samples from 54 tar (285GB)。已处理 ~16/54 tar (pretrain32459)，RSS 33→49GB。预计数据加载还需 ~30min。
+> **GPU7**: 5.6GB used (数据加载阶段, GPU 0% util)。GPU0-3=sglang · GPU4-6=posttrain SFT(100%)。
+> **ETA 修正**：数据加载完成 ~13:40 → Stage 1.5 (59000 steps, 480k=1.7 s/s→~9.7h, 580k 可能 2x→~5h) → Stage 2 (150K, ~10h) → Eval ~1h → Total ETA ~Dec 25 08:00-11:00 (保守估计)。
 > **580k vs 480k 差异**：token ID 映射变更 (580k: bos=0/eos=1/pad=2; 480k: bos=1/eos=2/pad=0)；580k 无 chat_template.jinja；架构相同；Stage 1 步数翻倍（~12000 vs 5997）；速度更快（3.9 vs 2.0 samples/s）。
 > **480k 基线**：Stage 2: MMStar 34%/TextVQA 47%/MMBench 33%/VQAv2 67%/WaveView 4.17%。Stage 1.5: MMStar 39%/TextVQA 31%/MMBench 13%/VQAv2 27%/WaveView 10%。
 > **WAITING: 0**。
@@ -71,13 +73,13 @@
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | **🔴 580k MLLM pipeline · Stage 1 训练中 (step 8290/~12000, loss ~3.3, 3.9 samples/s) · 12-21 用户令·480k MLLM 全部交付 ✅** |
+| PHASE | **🔴 580k MLLM pipeline · Stage 1 ✅ (checkpoint-11994) · Stage 1.5 数据加载中 (54 tar/285GB, ~16/54 done) · 12-21 用户令·480k MLLM 全部交付 ✅** |
 | WAITING | 0 |
-| 已完成 | **480k Stage 1 ✅** · **480k Stage 1.5 ✅** · **480k Stage 2 ✅** · **480k 全评测 ✅** · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
-| 当前动作 | 580k MLLM pipeline 运行中 (PID 3349799)。Stage 1 step 8290/~12000, 3.9 samples/s, checkpoint@8000 已存。 |
-| 下一步 | Stage 1 完成 (~32min) → Stage 1.5 (59000 steps, ~3.5h) → Stage 2 (150K, ~9h) → 全评测 → 对比报告。ETA ~Dec 25 02:20。 |
+| 已完成 | **580k Stage 1 ✅** · **480k 三阶段+评测 ✅** · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
+| 当前动作 | 580k Stage 1.5 数据加载中 (PID 3489245, 12:51 启动, RSS 49GB 增长中)。模型已加载，正在解析 54 tar 提取 150K samples。 |
+| 下一步 | 数据加载完成 (~13:40) → Stage 1.5 (59000 steps, ~5-10h) → Stage 2 (150K, ~10h) → 全评测 → 对比报告。ETA ~Dec 25 08:00-11:00。 |
 | 阻塞 | 无。 |
-| 更新 | **2026-12-24 12:18**：580k Stage 1 step 8290/~12000 · loss ~3.3 · 3.9 samples/s · GPU7=27.8GB · GPU4-6=posttrain SFT(100%) · GPU0-3=sglang · load~187 · RAM 665GB avail · /nas_data 17TB free。 |
+| 更新 | **2026-12-24 13:08**：580k Stage 1 ✅ (checkpoint-11994, loss 3.3, ~1.9h) · Stage 1.5 数据加载中 (16/54 tar, RSS 49GB) · GPU7=5.6GB/0% util · GPU4-6=posttrain SFT(100%) · GPU0-3=sglang · load~187 · RAM 665GB avail · /nas_data 17TB free。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
