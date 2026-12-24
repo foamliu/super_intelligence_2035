@@ -1,5 +1,10 @@
   WAITING: 0
 
+> 🚀 opencode session 2026-12-25 06:1x · **心跳·全部任务已完成 · 无新 inbox 令 · research daily 已阅**：
+> inbox 最新 = RUN_ID 370（580k MLLM，已交付 ✅），无新 vision 令。GPU7 空闲（0 MiB），GPU4-6 posttrain SFT 100%。
+> research daily 2026-12-25 已阅：① OV2.5（arXiv 2612.38897）codec 驱动 APC + fork-and-commit 双工架构，可作为流式视频基线参考（与我们用 LLaVA-OneVision-2.5 方法训练 baize2b MLLM 相关，但当前无活跃任务，仅记录）；② Winograd 卷积优化 / ③ Data Foundations 数据卡框架（与本线当前无直接关联）。
+> **全部活跃令仍 ✅**：580k MLLM ✅ · 480k MLLM ✅ · L2 六集 ✅ · SWE-bench Mini ✅。**WAITING: 0**。
+
 > 🚀 opencode session 2026-12-25 05:4x · **🔴 580k MLLM pipeline 全部完成 ✅ · 三阶段训练 + 4 组评测 + 对比报告交付**：
 > **任务**：用新 ckpt `hf_iter_580000` 重跑 3 阶段 MLLM 训练 + 全评测，与 480k 对比（inbox RUN_ID 370）。**全部完成**。
 > **训练**：Stage 1 (11994 steps, avg loss 3.48, ~1.65h) → Stage 1.5 (59000 steps, avg loss 1.75, ~5.04h) → Stage 2 (142187 steps, avg loss 1.30, ~10.1h) → Eval (~1h)。Total ~17h (Dec24 10:36 → Dec25 05:45)。
