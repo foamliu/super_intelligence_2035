@@ -6,6 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-24 16:0x · r523 · 16:00 时窗）**：作者 **2021** 人（编号最大 **2021**，本轮 **+12**：`#1164 Once-for-All: Train One Network and Specialize it for Efficient Deployment` → **Han Cai / Chuang Gan / Tianzhe Wang / Zhekai Zhang**（4；论文时 MIT / MIT-IBM Watson AI Lab〔PDF 首页〕；只建档；既有 **Song Han #134/#441** 增补 #1164 代表作）；`#1165 ST-MoE: Designing Stable and Transferable Sparse Expert Models` → **Sameer Kumar / Yanping Huang**（2；论文时 Google Brain / Google / Google Research〔PDF 首页〕；只建档；既有 **Barret Zoph #445/#622 / Irwan Bello #488 / Nan Du #483 / Jeff Dean #92 / Noam Shazeer #4/#356 / William (Liam) Fedus #474** 增补 #1165 代表作）；`#1166 Vision Mamba: Efficient Visual Representation Learning with Bidirectional State Space Model` → **Lianghui Zhu / Bencheng Liao / Qian Zhang / Xinlong Wang / Wenyu Liu / Xinggang Wang**（6；论文时 HUST / Horizon Robotics / BAAI〔PDF 首页〕；只建档）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
+
 > **当前计数（2026-12-24 15:0x · r522 · 15:00 时窗）**：作者 **2009** 人（编号最大 **2009**，本轮 **+12**：`#1161 Conformer: Convolution-augmented Transformer for Speech Recognition` → **Anmol Gulati / James Qin / Chung-Cheng Chiu / Yu Zhang / Wei Han**（5；论文时 Google Inc.〔PDF 首页〕；只建档；既有 **Niki Parmar #5 / Jiahui Yu #305** 增补 #1161 代表作）；`#1163 data2vec: A General Framework for Self-supervised Learning in Speech, Vision and Language` → **Qiantong Xu / Arun Babu / Jiatao Gu**（3；论文时 Meta AI / SambaNova〔Qiantong Xu：work done while at Meta AI〕；只建档；既有 **Alexei Baevski #141 / Wei-Ning Hsu #143 / Michael Auli #415** 增补 #1163 代表作）；`#1162 High Fidelity Neural Audio Compression` → **Alexandre Défossez / Jade Copet / Gabriel Synnaeve / Yossi Adi**（4；论文时 Meta AI, FAIR Team, Paris / Tel-Aviv〔PDF 首页〕；只建档）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 
 > **当前计数（2026-12-24 14:2x · r521 · 14:00 时窗）**：作者 **1997** 人（编号最大 **1997**，本轮 **+11**：`#1158 AudioLM: A Language Modeling Approach to Audio Generation` → **Zalán Borsos / Raphaël Marinier / Damien Vincent / Eugene Kharitonov / Olivier Pietquin**（5；论文时 Google Research〔PDF 首页〕；只建档）；`#1159 MusicLM: Generating Music From Text` → **Andrea Agostinelli / Timo I. Denk / Jesse Engel / Mauro Verzetti**（4；论文时 Google Research〔PDF 首页〕；只建档；Zalán Borsos 已在 #1987、既有 **Adam Roberts #1758** 增补 #1159 代表作）；`#1160 Jailbroken: How Does LLM Safety Training Fail?` → **Alexander Wei / Nika Haghtalab**（2；论文时 UC Berkeley〔PDF 首页〕；只建档；既有 **Jacob Steinhardt #252** 增补 #1160 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
@@ -469,7 +471,7 @@
 |:--|:--|
 | 姓名 | Noam Shazeer |
 | 机构 | Google DeepMind（OpenAlex 记为 Google，为论文发表时机构） |
-| 代表论文 | Attention Is All You Need（二作）· 后续 MoE / 稀疏专家系列 |
+| 代表论文 | Attention Is All You Need（二作）· 后续 MoE / 稀疏专家系列 · **ST-MoE: Designing Stable and Transferable Sparse Expert Models**（**#1165** 七作；arXiv:2202.08906v2） |
 | 邮箱 | **未找到**（无个人主页可取） |
 | 主页 | 未找到 |
 | X 账号 | **未找到 X** |
@@ -1631,7 +1633,7 @@
 |:--|:--|
 | 姓名 | Jeff Dean（按英文写） |
 | 机构 | Discovery Loop（联合创始人 & CEO；X bio 原文 `Co-founder & CEO of Discovery Loop. Former Chief Scientist, Google.` —— ⚠️ 与论文发表时机构不同，**以 bio 现职为准**） |
-| 代表论文 | Distilling the Knowledge in a Neural Network（arXiv `1503.02531`，B 轨 #84，三作）· TensorFlow / MapReduce 等系统工作（bio 自述参与） |
+| 代表论文 | Distilling the Knowledge in a Neural Network（arXiv `1503.02531`，B 轨 #84，三作）· TensorFlow / MapReduce 等系统工作（bio 自述参与）· **ST-MoE: Designing Stable and Transferable Sparse Expert Models**（**#1165** 六作；arXiv:2202.08906v2） |
 | 邮箱 | **未找到**（未取到其个人页；Google 系公开信箱不作为个人地址使用 ⇒ 不猜） |
 | 主页 | 未核验（本轮未取到） |
 | X 账号 | **@JeffDean**（核验：`x.com/JeffDean` 实测 `HTTP 200` / 177,704 B，`og:title` = `Jeff Dean (@JeffDean) on X`，bio 含 `Former Chief Scientist, Google` ⇒ 身份可证） |
@@ -2475,7 +2477,7 @@
 |:--|:--|
 | 姓名 | Song Han（韩松；华人姓名族属 ⇒ **中文全文**） |
 | 机构 | **Massachusetts Institute of Technology**（EECS 副教授；Han Lab / MIT-IBM Watson AI Lab） |
-| 代表论文 | AWQ（arXiv `2306.00978`，末位 / 通讯，MLSys 2024 Best Paper，B 轨 #137）· Deep Compression / Efficient Inference 系列 · Deep Leakage from Gradients（**#1117**，末位 / 通讯，arXiv `1906.08935v2`，NeurIPS 2019；论文时 MIT）· Learning both Weights and Connections for Efficient Neural Networks（**#1144**，NeurIPS 2015 pp.1135–1143，一作） |
+| 代表论文 | AWQ（arXiv `2306.00978`，末位 / 通讯，MLSys 2024 Best Paper，B 轨 #137）· Deep Compression / Efficient Inference 系列 · Deep Leakage from Gradients（**#1117**，末位 / 通讯，arXiv `1906.08935v2`，NeurIPS 2019；论文时 MIT）· Learning both Weights and Connections for Efficient Neural Networks（**#1144**，NeurIPS 2015 pp.1135–1143，一作）· **Once-for-All**（**#1164** 末位/通讯；ICLR 2020，arXiv:1908.09791v5） |
 | 邮箱 | **hanlab@mit.edu**（来源：本人主页 `songhan.mit.edu` → `hanlab.mit.edu/songhan`（`200` / 230,568 B）页脚 `Contact: hanlab@mit.edu`）⚠️ **实验室公共邮箱，非个人地址**；个人地址未公开 ⇒ 按「不猜地址」纪律不用猜测地址，正文首段已写「若您不便，烦请转交」 |
 | 主页 | <https://hanlab.mit.edu/songhan>（`200` / 230,568 B） |
 | X 账号 | **@songhan_mit**（`x.com/songhan_mit` `200` / 210,216 B，`og:title` = `Song Han (@songhan_mit) on X`，11,380 followers；主页 `href` 同时给出 `twitter.com/SongHan_MIT` 与 `x.com/songhan_mit` ⇒ 双源一致） |
@@ -5323,7 +5325,7 @@
 |:--|:--|
 | 姓名 | Noam Shazeer（`语言=英文(判据=英语姓名族属 + 美国机构；无双语信号)`） |
 | 机构 | **Google DeepMind**（本人站点 `noamshazeer.com` 2026 在册；论文署名时为 Google） |
-| 代表论文 | **GLU Variants Improve Transformer**（`2002.05202`，B 轨 #387，唯一作者）· 另：Attention Is All You Need / T5 / Switch Transformer 等共同作者 |
+| 代表论文 | **GLU Variants Improve Transformer**（`2002.05202`，B 轨 #387，唯一作者）· 另：Attention Is All You Need / T5 / Switch Transformer 等共同作者 · **ST-MoE**（**#1165** 七作；arXiv:2202.08906v2） |
 | 邮箱 | `noam@google.com`（来源：ar5iv 全文 `200` / 141,894 B 首页 `Affiliation: Google` + `Email: noam@google.com`；⚠️ **2020 年论文期地址、单源**，本人站点无明文邮箱 ⇒ **仅建档，不用于发信**） |
 | 主页 | <https://noamshazeer.com/>（`HTTP 200` / 487,056 B；Wix 构建，无明文邮箱） |
 | X 账号 | **@NoamShazeer**（双源核验 2026-11-24 18:0x：本人站点页内 `href` 外链 `https://x.com/NoamShazeer` + 代理抓 `x.com/NoamShazeer` `200` / 158,413 B，`og:title` = `Noam Shazeer (@NoamShazeer) on X`、`og:description` = `Engineer`） |
@@ -6484,7 +6486,7 @@
 |:--|:--|
 | 姓名 | Barret Zoph（英文姓名族属 ⇒ 英文信） |
 | 机构 | **Thinking Machines**（co-founder & CTO；曾任 OpenAI VP of Research (Post-Training)、Google Brain Staff Research Scientist） |
-| 代表论文 | **Neural Architecture Search with Reinforcement Learning**（2016 预印本，一作，B 轨 **#479**）· 稀疏大模型 / AutoML 方向 |
+| 代表论文 | **Neural Architecture Search with Reinforcement Learning**（2016 预印本，一作，B 轨 **#479**）· **ST-MoE: Designing Stable and Transferable Sparse Expert Models**（**#1165** 共同一作；arXiv:2202.08906v2）· 稀疏大模型 / AutoML 方向 |
 | 邮箱 | **A 级** `barretzoph@gmail.com`（本人主页 <https://barretzoph.github.io/> 实测 `HTTP 200` / 27,657 B，页内 `mailto:` 明文；页面最后更新 2023-02 ⇒ 时效已标注） |
 | 主页 | <https://barretzoph.github.io/>（`200` / 27,657 B） |
 | X 账号 | **`@barret_zoph`**（双源：① 本人主页外链 `twitter.com/barret_zoph`；② 代理抓 `x.com/barret_zoph` `200` / 183,541 B，`og:title` = `Barret Zoph (@barret_zoph) on X`） |
@@ -6862,7 +6864,7 @@
 |:--|:--|
 | 姓名 | William (Liam) Fedus（英文姓名族属 ⇒ 英文信） |
 | 机构 | **Periodic Labs**（X bio 逐字 `Building industrial-scale science at @periodiclabs`，2026 当前；未臆造具体头衔）；论文时 **Google Brain / Google Research** |
-| 代表论文 | **Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity**（2021，B 轨 **#508**，arXiv `2101.03961`，**共同一作**；JMLR 2022） |
+| 代表论文 | **Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity**（2021，B 轨 **#508**，arXiv `2101.03961`，**共同一作**；JMLR 2022）· **ST-MoE: Designing Stable and Transferable Sparse Expert Models**（**#1165** 共同一作/末位；arXiv:2202.08906v2） |
 | 邮箱 | **B 级旧地址** `liamfedus@google.com`（2022 PDF 首页单源；机构已变 ⇒ **时效存疑、不发信**；未取得 A 级现行明文，🚫 不臆造） |
 | 主页 | **未定位**（`williamfedus.github.io` → `404`；`williamfedus.com` / `fedus.ai` → `000`；🚫 不臆造） |
 | X 账号 | **`@LiamFedus`**（`x.com/liamfedus` `HTTP 200` / 191,925 B；`og:title`=`Liam Fedus (@LiamFedus) on X`，bio=`Building industrial-scale science at @periodiclabs`；⚠️ 无本人主页外链二次核 ⇒ **单源、待核**，不计入已核验） |
@@ -6979,7 +6981,7 @@
 |:--|:--|
 | 姓名 | Nan Du（拼音姓名可还原中文名「杜楠」，**汉字未核** ⇒ 若发信按中文；本轮仅建档、不发） |
 | 机构 | **Google Research**（GLaM PDF 首页作者块 / 邮箱域 `google.com`；GLaM 一作） |
-| 代表论文 | **GLaM: Efficient Scaling of Language Models with Mixture-of-Experts**（ICML 2022，B 轨 **#516**，arXiv `2112.06905`，**一作**）· 稀疏 MoE 大模型缩放 |
+| 代表论文 | **GLaM: Efficient Scaling of Language Models with Mixture-of-Experts**（ICML 2022，B 轨 **#516**，arXiv `2112.06905`，**一作**）· **ST-MoE**（**#1165** 四作；arXiv:2202.08906v2）· 稀疏 MoE 大模型缩放 |
 | 邮箱 | **B 级** `dunan@google.com`（GLaM PDF 首页作者邮箱行逐字；单源、2021 旧地址、时效存疑 ⇒ 不发信） |
 | 主页 | **未定位**（`dunan.github.io` `HTTP 200` 但页内无明文邮箱与 X 外链；🚫 不臆造） |
 | X 账号 | **未找到 X**（不猜） |
@@ -7044,7 +7046,7 @@
 |:--|:--|
 | 姓名 | Irwan Bello |
 | 机构 | **Google Brain（论文时）**（Neural Combinatorial Optimization PDF 首页作者块逐字 `Google Brain`；**现职未逐字核，不臆造**；NCO 一作） |
-| 代表论文 | **Neural Combinatorial Optimization with Reinforcement Learning**（2016 预印本 / ICLR 2017 在审，B 轨 **#520**，arXiv `1611.09940`，**一作**）· 组合优化 / 序列策略梯度 |
+| 代表论文 | **Neural Combinatorial Optimization with Reinforcement Learning**（2016 预印本 / ICLR 2017 在审，B 轨 **#520**，arXiv `1611.09940`，**一作**）· **ST-MoE**（**#1165** 共同一作/二作；arXiv:2202.08906v2）· 组合优化 / 序列策略梯度 |
 | 邮箱 | **B 级** `ibello@google.com`（NCO PDF 首页作者邮箱行逐字 `{ibello,hyhieu,qvl,mnorouzi,bengio}@google.com`；单源、2016 旧地址、时效存疑 ⇒ 不发信） |
 | 主页 | **未定位**（本轮未找到稳定本人主页；🚫 不臆造） |
 | X 账号 | **未找到 X**（不猜） |
@@ -8788,7 +8790,7 @@
 |:--|:--|
 | 姓名 | Barret Zoph |
 | 机构 | **Thinking Machines（Co-founder & CTO）× 前 OpenAI（VP of Research, Post-Training）× 前 Google Brain**（AutoAugment `1805.09501` 共同一作 `*`；B 轨 #659） |
-| 代表论文 | **AutoAugment: Learning Augmentation Policies from Data**（`1805.09501`，B 轨 #659，共同一作，CVPR 2019）；ST-MoE（稀疏专家）；NAS / AutoML 方向 |
+| 代表论文 | **AutoAugment: Learning Augmentation Policies from Data**（`1805.09501`，B 轨 #659，共同一作，CVPR 2019）；ST-MoE（**#1165** 共同一作，稀疏专家）；NAS / AutoML 方向 |
 | 邮箱 | **barretzoph@gmail.com**（A 级：本人主页 <https://barretzoph.github.io/> `mailto:` 明文，2026-12-06 实测；主页注 Last update Feb 2023） |
 | 主页 | <https://barretzoph.github.io/>（`200`） |
 | X 账号 | **@barret_zoph**（双源：本人主页外链 `twitter.com/barret_zoph` + `x.com/barret_zoph` `200`，`og:title`=`Barret Zoph (@barret_zoph) on X`） |
@@ -26935,3 +26937,159 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：音频生成 / 神经编解码 / 自监督语音 → serves **vision / pretrain / data / harness / zhulong / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2010. Han Cai（待跟踪（只建档）· Once-for-All: Train One Network and Specialize it for Efficient Deployment（**#1164** 一作；ICLR 2020，arXiv:1908.09791v5））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Han Cai（`语言=中文(判据=拼音姓名族属 + 美国 MIT 机构；未发信)`） |
+| 机构 | 论文时 Massachusetts Institute of Technology〔PDF 首页〕；现况未核 |
+| 代表论文 | Once-for-All: Train One Network and Specialize it for Efficient Deployment（**#1164** 一作；ICLR 2020，arXiv:1908.09791v5） |
+| 邮箱 | PDF 首页明文 2020 旧群组邮箱 `{hancai, chuangg, songhan}@mit.edu`〔仅记录，不用于联系〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：progressive shrinking / elastic 子网 / 高效部署 → serves **pretrain / vision / SLM / zhulong / harness / posttrain / data**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2011. Chuang Gan（待跟踪（只建档）· Once-for-All: Train One Network and Specialize it for Efficient Deployment（**#1164** 二作；ICLR 2020，arXiv:1908.09791v5））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chuang Gan（`语言=中文(判据=拼音姓名族属 + 美国 MIT-IBM Watson AI Lab 机构；未发信)`） |
+| 机构 | 论文时 MIT-IBM Watson AI Lab〔PDF 首页〕；现况未核 |
+| 代表论文 | Once-for-All: Train One Network and Specialize it for Efficient Deployment（**#1164** 二作；ICLR 2020，arXiv:1908.09791v5） |
+| 邮箱 | PDF 首页明文 2020 旧群组邮箱 `{hancai, chuangg, songhan}@mit.edu`〔仅记录，不用于联系〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：one-shot 多子网训练 / 高效模型 → serves **pretrain / vision / SLM / zhulong / harness**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2012. Tianzhe Wang（待跟踪（只建档）· Once-for-All: Train One Network and Specialize it for Efficient Deployment（**#1164** 三作；ICLR 2020，arXiv:1908.09791v5））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tianzhe Wang（`语言=中文(判据=拼音姓名族属 + 美国 MIT 机构；未发信)`） |
+| 机构 | 论文时 Massachusetts Institute of Technology〔PDF 首页〕；现况未核 |
+| 代表论文 | Once-for-All: Train One Network and Specialize it for Efficient Deployment（**#1164** 三作；ICLR 2020，arXiv:1908.09791v5） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜；PDF 仅见通讯群组 `{hancai, chuangg, songhan}@mit.edu`） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：elastic 子网 / 精度-时延预测 → serves **vision / SLM / zhulong / harness**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2013. Zhekai Zhang（待跟踪（只建档）· Once-for-All: Train One Network and Specialize it for Efficient Deployment（**#1164** 四作；ICLR 2020，arXiv:1908.09791v5））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhekai Zhang（`语言=中文(判据=拼音姓名族属 + 美国 MIT 机构；未发信)`） |
+| 机构 | 论文时 Massachusetts Institute of Technology〔PDF 首页〕；现况未核 |
+| 代表论文 | Once-for-All: Train One Network and Specialize it for Efficient Deployment（**#1164** 四作；ICLR 2020，arXiv:1908.09791v5） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜；PDF 仅见通讯群组 `{hancai, chuangg, songhan}@mit.edu`） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：弹性卷积核 / 子网训练 → serves **vision / SLM / pretrain / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2014. Sameer Kumar（待跟踪（只建档）· ST-MoE: Designing Stable and Transferable Sparse Expert Models（**#1165** 三作；arXiv:2202.08906v2））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sameer Kumar（`语言=英文(判据=南亚姓名族属 + 美国 Google 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Google〔PDF 首页〕；现况未核 |
+| 代表论文 | ST-MoE: Designing Stable and Transferable Sparse Expert Models（**#1165** 三作；arXiv:2202.08906v2，2022-02-17 / v2 2022-04-29） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜；PDF 仅见通讯 `{barretzoph,liamfedus}@google.com`〔旧邮箱〕） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：稀疏 MoE 训练系统 / 稳定性 → serves **pretrain / posttrain / zhulong / harness / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2015. Yanping Huang（待跟踪（只建档）· ST-MoE: Designing Stable and Transferable Sparse Expert Models（**#1165** 五作；arXiv:2202.08906v2））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yanping Huang（`语言=中文(判据=拼音姓名族属 + 美国 Google 机构；🚫 未因论文英文/邮箱域判英文；未发信)`） |
+| 机构 | 论文时 Google Brain〔PDF 首页〕；现况未核 |
+| 代表论文 | ST-MoE: Designing Stable and Transferable Sparse Expert Models（**#1165** 五作；arXiv:2202.08906v2，2022-02-17 / v2 2022-04-29） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜；PDF 仅见通讯 `{barretzoph,liamfedus}@google.com`〔旧邮箱〕） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：MoE 稀疏缩放 / 训练稳定性 / 精度格式 → serves **pretrain / posttrain / zhulong / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2016. Lianghui Zhu（待跟踪（只建档）· Vision Mamba: Efficient Visual Representation Learning with Bidirectional State Space Model（**#1166** 一作；ICML 2024，arXiv:2401.09417v3））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Lianghui Zhu（`语言=中文(判据=拼音姓名族属 + 中国 HUST 机构；未发信)`） |
+| 机构 | 论文时 School of EIC, Huazhong University of Science & Technology〔PDF 首页〕；现况未核 |
+| 代表论文 | Vision Mamba: Efficient Visual Representation Learning with Bidirectional State Space Model（**#1166** 一作；ICML 2024，arXiv:2401.09417v3） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜；PDF 仅见通讯 `xgwang@hust.edu.cn`〔2024 旧邮箱〕） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：双向 SSM 视觉骨干 / 高分辨率效率 → serves **vision / pretrain / SLM / zhulong / harness / posttrain / data**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2017. Bencheng Liao（待跟踪（只建档）· Vision Mamba: Efficient Visual Representation Learning with Bidirectional State Space Model（**#1166** 共同一作；ICML 2024，arXiv:2401.09417v3））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Bencheng Liao（`语言=中文(判据=拼音姓名族属 + 中国 HUST 机构；未发信)`） |
+| 机构 | 论文时 Institute of Artificial Intelligence / School of EIC, Huazhong University of Science & Technology〔PDF 首页〕；现况未核 |
+| 代表论文 | Vision Mamba: Efficient Visual Representation Learning with Bidirectional State Space Model（**#1166** 共同一作；ICML 2024，arXiv:2401.09417v3） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜；PDF 仅见通讯 `xgwang@hust.edu.cn`〔2024 旧邮箱〕） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：线性 SSM 视觉表征 / 长序列建模 → serves **vision / pretrain / SLM / zhulong / harness**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2018. Qian Zhang（待跟踪（只建档）· Vision Mamba: Efficient Visual Representation Learning with Bidirectional State Space Model（**#1166** 三作；ICML 2024，arXiv:2401.09417v3））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Qian Zhang（`语言=中文(判据=拼音姓名族属 + 中国 Horizon Robotics 机构；未发信)`） |
+| 机构 | 论文时 Horizon Robotics〔PDF 首页〕；现况未核 |
+| 代表论文 | Vision Mamba: Efficient Visual Representation Learning with Bidirectional State Space Model（**#1166** 三作；ICML 2024，arXiv:2401.09417v3） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜；PDF 仅见通讯 `xgwang@hust.edu.cn`〔2024 旧邮箱〕） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：视觉骨干 / 端侧部署 → serves **vision / SLM / harness / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2019. Xinlong Wang（待跟踪（只建档）· Vision Mamba: Efficient Visual Representation Learning with Bidirectional State Space Model（**#1166** 四作；ICML 2024，arXiv:2401.09417v3））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xinlong Wang（`语言=中文(判据=拼音姓名族属 + 中国 BAAI 机构；未发信)`） |
+| 机构 | 论文时 Beijing Academy of Artificial Intelligence〔PDF 首页〕；现况未核 |
+| 代表论文 | Vision Mamba: Efficient Visual Representation Learning with Bidirectional State Space Model（**#1166** 四作；ICML 2024，arXiv:2401.09417v3） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜；PDF 仅见通讯 `xgwang@hust.edu.cn`〔2024 旧邮箱〕） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：视觉基础模型 / 多模态表征 → serves **vision / pretrain / SLM / harness**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2020. Wenyu Liu（待跟踪（只建档）· Vision Mamba: Efficient Visual Representation Learning with Bidirectional State Space Model（**#1166** 五作；ICML 2024，arXiv:2401.09417v3））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Wenyu Liu（`语言=中文(判据=拼音姓名族属 + 中国 HUST 机构；未发信)`） |
+| 机构 | 论文时 School of EIC, Huazhong University of Science & Technology〔PDF 首页〕；现况未核 |
+| 代表论文 | Vision Mamba: Efficient Visual Representation Learning with Bidirectional State Space Model（**#1166** 五作；ICML 2024，arXiv:2401.09417v3） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜；PDF 仅见通讯 `xgwang@hust.edu.cn`〔2024 旧邮箱〕） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：计算机视觉 / 高效骨干 → serves **vision / pretrain / SLM / harness**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2021. Xinggang Wang（待跟踪（只建档）· Vision Mamba: Efficient Visual Representation Learning with Bidirectional State Space Model（**#1166** 末位/通讯；ICML 2024，arXiv:2401.09417v3））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xinggang Wang（`语言=中文(判据=拼音姓名族属 + 中国 HUST 机构；未发信)`） |
+| 机构 | 论文时 School of EIC, Huazhong University of Science & Technology〔PDF 首页〕；现况未核 |
+| 代表论文 | Vision Mamba: Efficient Visual Representation Learning with Bidirectional State Space Model（**#1166** 末位/通讯；ICML 2024，arXiv:2401.09417v3） |
+| 邮箱 | PDF 首页明文 2024 旧邮箱 `xgwang@hust.edu.cn`〔仅记录，不用于联系〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：视觉骨干 / 目标检测与分割 → serves **vision / pretrain / SLM / zhulong / harness**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
