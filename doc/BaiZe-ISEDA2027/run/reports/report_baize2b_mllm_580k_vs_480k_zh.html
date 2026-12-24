@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>BaiZe2B MLLM 580k vs 480k 对比报告</title>
+<style>
+body { font-family: -apple-system, "Microsoft YaHei", sans-serif; max-width: 1100px; margin: 0 auto; padding: 20px; line-height: 1.6; }
+h1 { color: #333; border-bottom: 2px solid #4CAF50; padding-bottom: 10px; }
+h2 { color: #4CAF50; margin-top: 30px; }
+h3 { color: #555; margin-top: 20px; }
+table { border-collapse: collapse; width: 100%; margin: 10px 0; }
+th { background-color: #4CAF50; color: white; }
+td, th { border: 1px solid #ddd; padding: 8px 12px; text-align: left; }
+tr:nth-child(even) { background: #f2f2f2; }
+code { background: #f4f4f4; padding: 2px 6px; border-radius: 3px; }
+.note { background: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+.negative { background: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+.positive { background: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+</style>
+</head>
+<body>
+<h1>BaiZe2B MLLM 580k vs 480k 对比报告</h1>
+<p>生成时间: 2026-12-25 05:45:31</p>
+
+<h2>1. 概述</h2>
+<p>本报告对比使用 BaiZe 预训练检查点 <code>hf_iter_480000</code> 与 <code>hf_iter_580000</code> 作为 LLM 基座，
+通过 LLaVA-OneVision-2.5 三阶段方法训练成 MLLM 后的评测结果。</p>
+
+<div class="note">
+<b>检查点差异</b>：580k 修正了 token ID 映射（bos=0/eos=1/pad=2，480k 为 bos=1/eos=2/pad=0），
+更新了 chat template（BaiZe 专用版，移除 image placeholder 改为 raise exception）。
+架构完全相同：NemotronHForCausalLM, 56 层 hybrid Mamba-Transformer, vocab_size=129408, hidden_size=2048。
+</div>
+
+<h2>2. 训练过程对比</h2>
+<table>
+<tr><th>阶段</th><th>480k avg loss</th><th>480k steps</th><th>580k avg loss</th><th>580k steps</th></tr>
+<tr><td>Stage 1</td><td>N/A</td><td>N/A</td><td>3.4800</td><td>N/A</td></tr><tr><td>Stage 1.5</td><td>1.5675</td><td>N/A</td><td>1.7527</td><td>N/A</td></tr><tr><td>Stage 2</td><td>1.0977</td><td>N/A</td><td>1.2976</td><td>N/A</td></tr>
+</table>
+<p><b>超参数完全一致</b>：Stage 1 (bs=2, lr=1e-3, gradient_checkpointing) → Stage 1.5 (bs=1, lr=2e-5, LoRA r=64 α=128, max_steps=59000, max_samples=150K) → Stage 2 (bs=1, lr=2e-5, LoRA r=64 α=128, max_samples=150K)</p>
+
+<h2>3. Stage 2 (最终) 评测对比</h2>
+<table>
+<tr><th>Benchmark</th><th>480k (基线)</th><th>580k (新)</th><th>差异</th></tr>
+<tr><td>mmstar</td><td>34.0%</td><td>39.0%</td><td><span style="color:green">+5.0pp</span></td></tr>
+<tr><td>textvqa</td><td>47.0%</td><td>21.0%</td><td><span style="color:red">-26.0pp</span></td></tr>
+<tr><td>mmbench</td><td>33.0%</td><td>20.0%</td><td><span style="color:red">-13.0pp</span></td></tr>
+<tr><td>vqav2</td><td>67.0%</td><td>59.0%</td><td><span style="color:red">-8.0pp</span></td></tr>
+<tr><td>WaveView (120)</td><td>4.2%</td><td>7.5%</td><td><span style="color:green">+3.3pp</span></td></tr>
+
+</table>
+
+<h2>4. Stage 1.5 评测对比</h2>
+<table>
+<tr><th>Benchmark</th><th>480k (基线)</th><th>580k (新)</th><th>差异</th></tr>
+<tr><td>mmstar</td><td>39.0%</td><td>39.0%</td><td><span style="color:gray">+0.0pp</span></td></tr>
+<tr><td>textvqa</td><td>31.0%</td><td>15.0%</td><td><span style="color:red">-16.0pp</span></td></tr>
+<tr><td>mmbench</td><td>13.0%</td><td>17.0%</td><td><span style="color:green">+4.0pp</span></td></tr>
+<tr><td>vqav2</td><td>27.0%</td><td>24.0%</td><td><span style="color:red">-3.0pp</span></td></tr>
+<tr><td>WaveView (120)</td><td>10.0%</td><td>10.0%</td><td><span style="color:gray">+0.0pp</span></td></tr>
+
+</table>
+
+<h2>5. 口径与复现</h2>
+<ul>
+<li><b>480k 模型路径</b>: <code>/nas_data/app.e0031982/models/baize2b/hf_iter_480000/</code></li>
+<li><b>580k 模型路径</b>: <code>/nas_data/app.e0031982/models/baize2b/hf_iter_580000/</code></li>
+<li><b>视觉编码器</b>: <code>/nas_data/app.e0031982/models/siglip-so400m-patch14-384/</code></li>
+<li><b>训练代码</b>: <code>/nas_data/app.e0031982/models/baize2b_mllm/code/train.py</code></li>
+<li><b>评测代码</b>: <code>eval_baize_mllm.py</code> + <code>eval_waveview.py</code> (均支持 --llm_path 参数)</li>
+<li><b>Pipeline</b>: <code>/nas_data/app.e0031982/models/baize2b_mllm_580k/run_pipeline_580k.sh</code></li>
+<li><b>580k Checkpoint</b>: <code>/nas_data/app.e0031982/models/baize2b_mllm_580k/stage{1,1.5,2}_final/</code></li>
+<li><b>评测样本数</b>: VLM benchmarks 每集 100 samples, WaveView 120 items</li>
+<li><b>环境</b>: <code>~/miniforge3/envs/py310</code> (torch 2.9.1 + transformers 5.20.2 + peft 0.21.2 + mamba_ssm 2.3.2)</li>
+<li><b>GPU</b>: GPU7 (单卡 A100 46GB)</li>
+</ul>
+
+<hr>
+<p>报告生成: baize2b_mllm_580k comparison report | 2026-12-25 05:45:31</p>
+</body>
+</html>

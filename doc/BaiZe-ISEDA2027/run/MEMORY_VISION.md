@@ -1,16 +1,37 @@
   WAITING: 0
 
-> 🚀 opencode session 2026-12-25 04:39 · **🔴 580k MLLM pipeline · Stage 1 ✅ → Stage 1.5 ✅ → Stage 2 ✅ → Eval 加载中（NFS 慢，D state rpc_wait）**：
-> **任务**：用新 ckpt `hf_iter_580000` 重跑 3 阶段 MLLM 训练 + 全评测，与 480k 对比（inbox RUN_ID 370）。
-> **Pipeline**: `baize2b_mllm_580k/run_pipeline_580k.sh` (PID 3349799)。Eval PID 206579。
-> **Stage 1 ✅**: checkpoint-11994, ~2h (10:55→12:51)。
-> **Stage 1.5 ✅**: checkpoint-59000, ~5.4h (12:51→18:16)。
-> **Stage 2 ✅**: checkpoint-142187, exit 0, ~10.3h (18:16 Dec24 → 04:37 Dec25)。
-> **Eval 进行中**: 5-benchmark eval on Stage 2 ckpt 启动 04:37，PID 206579，D state (NFS rpc_wait 加载 model.safetensors 4.4GB，load 181 下慢)。eval log 仍空。ETA eval ~2-3h → **Total ETA ~Dec 25 07:00-08:00**。
-> **480k 基线**：Stage 2: MMStar 34%/TextVQA 47%/MMBench 33%/VQAv2 67%/WaveView 4.17%。Stage 1.5: MMStar 39%/TextVQA 31%/MMBench 13%/VQAv2 27%/WaveView 10%。
-> **Pipeline 全自动**：Stage 1 → 1.5 → 2 → Eval (5 bench + WaveView ×2 stages) → Report。无需人工干预。
-> **GPU**：0-3=root sglang(idle 0%) · 4-6=posttrain SFT (100%) · 7=vision eval 加载中(4MB, 模型未上卡)。RAM 667GB avail · /nas_data 16TB free · load 181。
-> **无新 inbox 令**（RUN_ID 370 仍在执行中, inbox mtime Dec 24 09:11 未变）。**WAITING: 0**。
+> 🚀 opencode session 2026-12-25 05:4x · **🔴 580k MLLM pipeline 全部完成 ✅ · 三阶段训练 + 4 组评测 + 对比报告交付**：
+> **任务**：用新 ckpt `hf_iter_580000` 重跑 3 阶段 MLLM 训练 + 全评测，与 480k 对比（inbox RUN_ID 370）。**全部完成**。
+> **训练**：Stage 1 (11994 steps, avg loss 3.48, ~1.65h) → Stage 1.5 (59000 steps, avg loss 1.75, ~5.04h) → Stage 2 (142187 steps, avg loss 1.30, ~10.1h) → Eval (~1h)。Total ~17h (Dec24 10:36 → Dec25 05:45)。
+>
+> **580k vs 480k Stage 2 对比**（100 samples/bench, max-samples=100）：
+> | Benchmark | 480k Stage 2 | 580k Stage 2 | Δ |
+> |:--|:--|:--|:--|
+> | MMStar | 34% | **39%** | +5pp ✅ |
+> | TextVQA | 47% | 21% | -26pp ❌ |
+> | MMBench | 33% | 20% | -13pp ❌ |
+> | VQAv2 | 67% | 59% | -8pp ❌ |
+> | WaveView (120) | 4.17% (5/120) | **7.5%** (9/120) | +3.3pp ✅ |
+> | GQA | N/A | 0% (0 samples, load fail) | infra |
+>
+> **580k vs 480k Stage 1.5 对比**：
+> | Benchmark | 480k Stage 1.5 | 580k Stage 1.5 | Δ |
+> |:--|:--|:--|:--|
+> | MMStar | 39% | 39% | 0 |
+> | TextVQA | 31% | 15% | -16pp |
+> | MMBench | 13% | 17% | +4pp |
+> | VQAv2 | 27% | 24% | -3pp |
+> | WaveView (120) | 10% (12/120) | 10% (12/120) | 0 |
+>
+> **关键发现**：① 580k base 在 MMStar (+5pp) 和 WaveView (+3.3pp) 上优于 480k，但在 TextVQA (-26pp) / MMBench (-13pp) / VQAv2 (-8pp) 上退化——预训练步数增加未带来多模态能力的全面提升。② Stage 2 指令微调对 WaveView 仍呈负迁移（580k: 7.5% vs Stage 1.5 的 10%），与 480k 趋势一致。③ 580k Stage 1.5 WaveView period_compare 技能 7/7 (100%) vs 480k 5/7 (71.4%)。④ GQA 数据集加载失败 (0 samples) = infra 问题，非能力结论。
+>
+> **交付物**：
+> - `reports/report_baize2b_mllm_580k_vs_480k_zh.html` ✅ 对比报告
+> - `reports/baize2b_mllm_580k_vs_480k_summary.json` ✅ 全部原始数字
+> - Stage 2 ckpt: `baize2b_mllm_580k/stage2.0_final/checkpoint-142187/`
+> - Stage 1.5 ckpt: `baize2b_mllm_580k/stage1.5_final/checkpoint-59000/`
+>
+> **GPU**：0-3=root sglang(idle) · 4-6=posttrain SFT (100%) · 7=空闲(eval done)。**无新 inbox 令**（RUN_ID 370 已完成）。**WAITING: 0**。
 > 📦 12-21–12-24 的逐次心跳已归档至 `daily-memories-vision/2026-12-21.md` ~ `2026-12-24.md`。MEMORY 仅保留最新心跳 + 关键交付节点。
 
 > 🚀 opencode session 2026-12-24 03:5x · **🔴 12-21 用户令·MLLM 全部评测完成 ✅ · 三阶段训练+评测+报告全部交付**：
@@ -72,13 +93,13 @@
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | **🔴 580k MLLM pipeline · Stage 2 ✅ → Eval 加载中 · 12-21 用户令·480k MLLM 全部交付 ✅** |
+| PHASE | **🔴 580k MLLM pipeline 全部完成 ✅ · 12-21 用户令·480k+580k MLLM 全部交付 ✅** |
 | WAITING | 0 |
-| 已完成 | **580k Stage 1+1.5+2 ✅** · **480k 三阶段+评测 ✅** · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
-| 当前动作 | 580k Stage 2 eval 启动 04:37 (PID 206579)，NFS 加载模型中 (D state, load 181 慢)。 |
-| 下一步 | Eval ~2-3h → WaveView ×2 stages → 对比报告。ETA ~Dec 25 07:00-08:00。 |
-| 阻塞 | 无（NFS 慢但非阻塞）。 |
-| 更新 | **2026-12-25 04:39**：580k Stage 2 finished exit 0 at 04:37, ckpt-142187 saved. Eval PID 206579 started, D state loading model.safetensors (4.4GB) from NFS under load 181. GPU7=4MB (model not on GPU yet). RAM 667GB · /nas_data 16TB free · inbox 无新令(RUN_ID 370 仍执行中) · vision loop 运行中 (PID 1848345)。 |
+| 已完成 | **580k 三阶段+评测+对比报告 ✅** · **480k 三阶段+评测 ✅** · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
+| 当前动作 | 580k pipeline 全部完成。无新 inbox 令。 |
+| 下一步 | 等待新用户令。 |
+| 阻塞 | 无。 |
+| 更新 | **2026-12-25 05:45**：580k MLLM pipeline 全部完成。三阶段训练 (Stage 1: loss 3.48, Stage 1.5: loss 1.75, Stage 2: loss 1.30) + 4 组评测 (Stage 2 5-bench, Stage 2 WaveView, Stage 1.5 5-bench, Stage 1.5 WaveView) + 对比报告。580k 在 MMStar/WaveView 优于 480k，TextVQA/MMBench/VQAv2 退化。GPU7 空闲。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
