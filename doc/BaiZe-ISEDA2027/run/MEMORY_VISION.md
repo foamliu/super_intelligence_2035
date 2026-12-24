@@ -71,13 +71,13 @@
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | **🔴 580k MLLM pipeline 运行中 · Stage 1 训练中 (step 570/5997) · 12-21 用户令·480k MLLM 全部交付 ✅** |
+| PHASE | **🔴 580k MLLM pipeline 运行中 · Stage 1 训练中 (step 1000/5997, loss 3.30) · 12-21 用户令·480k MLLM 全部交付 ✅** |
 | WAITING | 0 |
 | 已完成 | **480k Stage 1 ✅** · **480k Stage 1.5 ✅** · **480k Stage 2 ✅** · **480k 全评测 ✅** · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
-| 当前动作 | 580k MLLM pipeline 运行中 (baize2b_mllm_580k/run_pipeline_580k.sh, PID 3349799)。Stage 1 训练 step 570/5997。 |
-| 下一步 | Stage 1 → Stage 1.5 → Stage 2 → 全评测 → 对比报告 → git commit。ETA ~20h。 |
+| 当前动作 | 580k MLLM pipeline 运行中 (baize2b_mllm_580k/run_pipeline_580k.sh, PID 3349799)。Stage 1 训练 step 1000/5997, ~4.5 samples/s。 |
+| 下一步 | Stage 1 → Stage 1.5 → Stage 2 → 全评测 → 对比报告 → git commit。ETA ~20h (~Dec 25 08:00)。 |
 | 阻塞 | 无。 |
-| 更新 | **2026-12-24 10:55**：580k MLLM pipeline 已启动 · Stage 1 训练中 · GPU7=vision training (5.4GB) · GPU4-6=posttrain SFT(100%) · GPU0-3=sglang · load~186 · RAM 673GB avail · /nas_data 17TB free。 |
+| 更新 | **2026-12-24 11:17**：580k Stage 1 step 1000/5997 · loss 3.30 · GPU7=21.8GB(94%) · GPU4-6=posttrain SFT(100%) · GPU0-3=sglang · load~181 · RAM 665GB avail · /nas_data 17TB free。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
