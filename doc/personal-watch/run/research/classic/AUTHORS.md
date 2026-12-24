@@ -6,6 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-24 20:0x · r527 · 20:00 时窗）**：作者 **2061** 人（编号最大 **2061**，本轮 **+20**：`#1176 ERNIE: Enhanced Representation through Knowledge Integration` → **Yu Sun / Shuohuan Wang / Yukun Li / Shikun Feng / Xuyi Chen / Han Zhang / Xin Tian / Danxiang Zhu / Hao Tian / Hua Wu**（10；论文时 Baidu Inc.〔PDF 首页；10 位均新建 #2042–#2051；⚠️ 与既有 #325 Yu Sun（Stanford/UC Berkeley）及 #581 Han Zhang（Rutgers/Google）同名不同人，未合并〕；只建档）；`#1177 FCOS: Fully Convolutional One-Stage Object Detection` → **Zhi Tian / Chunhua Shen / Hao Chen / Tong He**（4；论文时 The University of Adelaide, Australia〔PDF 首页；通讯 Chunhua Shen〕；只建档）；`#1178 Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection` → **Kai Greshake / Sahar Abdelnabi / Shailesh Mishra / Christoph Endres / Thorsten Holz / Mario Fritz**（6；论文时 Saarland University / sequire technology GmbH / CISPA Helmholtz Center for Information Security〔PDF 首页；前 2 共同一作〕；只建档）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
+
 > **当前计数（2026-12-24 19:0x · r526 · 19:00 时窗）**：作者 **2041** 人（编号最大 **2041**，本轮 **+11**：`#1173 EfficientDet: Scalable and Efficient Object Detection` → **Ruoming Pang**（1；论文时 Google Research, Brain Team〔PDF 首页〕；只建档；既有 **Mingxing Tan #395 / Quoc V. Le #247/#446** 增补 #1173 代表作）；`#1174 CodeBERT: A Pre-Trained Model for Programming and Natural Languages` → **Xiaocheng Feng / Ming Gong / Linjun Shou / Bing Qin / Ting Liu**（5；论文时 Harbin Institute of Technology / Microsoft Search Technology Center Asia〔PDF 首页〕；只建档；既有 **Zhangyin Feng #1890 / Daya Guo #240 / Duyu Tang #1891 / Nan Duan #1893 / Daxin Jiang #1902 / Ming Zhou #1903** 增补 #1174 代表作）；`#1175 Large Language Models Cannot Self-Correct Reasoning Yet` → **Jie Huang / Swaroop Mishra / Huaixiu Steven Zheng / Adams Wei Yu / Xinying Song**（5；论文时 Google DeepMind / UIUC〔PDF 首页；前 2 共同一作〕；只建档；既有 **Xinyun Chen #507 / Denny Zhou #17** 增补 #1175 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 
 > **当前计数（2026-12-24 18:0x · r525 · 18:00 时窗）**：作者 **2030** 人（编号最大 **2030**，本轮 **+4**：`#1170 Rich feature hierarchies for accurate object detection and semantic segmentation（R-CNN）` → 既有 **Ross Girshick #271 / Jeff Donahue #439 / Trevor Darrell #508 / Jitendra Malik #1415** 增补 #1170 代表作；`#1171 Non-local Neural Networks` → **Xiaolong Wang / Abhinav Gupta**（2；论文时 CMU / Facebook AI Research〔PDF 首页〕；只建档）；`#1172 Test-Time Training with Self-Supervision for Generalization under Distribution Shifts` → **John Miller / Moritz Hardt**（2；论文时 UC Berkeley〔PDF 首页〕；只建档）；既有 **Yu Sun #325 / Xiaolong Wang #2027 / Zhuang Liu #248 / Alexei A. Efros #404 / Kaiming He #24 / Ross Girshick #271** 增补 #1171/#1172 代表作；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
@@ -27359,3 +27361,263 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：LLM 推理 / 评测与数据分析 → serves **harness / zhulong / posttrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2042. Yu Sun（待跟踪（只建档）· ERNIE #1176 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yu Sun（`语言=中文(判据=拼音姓名族属 + 中国 Baidu 机构；⚠️ 与 #325 Yu Sun（Stanford/UC Berkeley）同名不同人，未合并；未发信)`） |
+| 机构 | 论文时 Baidu Inc.〔PDF 首页〕；现况未核 |
+| 代表论文 | ERNIE: Enhanced Representation through Knowledge Integration（**#1176** 一作；arXiv:1904.09223v1，2019-04-19） |
+| 邮箱 | PDF 首页明文 2019 旧组邮箱 `sunyu02@baidu.com`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：中文知识增强预训练 / 短语级与实体级遮蔽 → serves **pretrain / data / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2043. Shuohuan Wang（待跟踪（只建档）· ERNIE #1176 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Shuohuan Wang（`语言=中文(判据=拼音姓名族属 + 中国 Baidu 机构；未发信)`） |
+| 机构 | 论文时 Baidu Inc.〔PDF 首页〕；现况未核 |
+| 代表论文 | ERNIE: Enhanced Representation through Knowledge Integration（**#1176** 二作；arXiv:1904.09223v1，2019-04-19） |
+| 邮箱 | PDF 首页明文 2019 旧组邮箱 `wangshuohuan@baidu.com`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：预训练目标 / 异构语料 → serves **pretrain / data**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2044. Yukun Li（待跟踪（只建档）· ERNIE #1176 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yukun Li（`语言=中文(判据=拼音姓名族属 + 中国 Baidu 机构；未发信)`） |
+| 机构 | 论文时 Baidu Inc.〔PDF 首页〕；现况未核 |
+| 代表论文 | ERNIE: Enhanced Representation through Knowledge Integration（**#1176** 三作；arXiv:1904.09223v1，2019-04-19） |
+| 邮箱 | PDF 首页明文 2019 旧组邮箱 `liyukun01@baidu.com`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：中文预训练 / 语言表示 → serves **pretrain / harness**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2045. Shikun Feng（待跟踪（只建档）· ERNIE #1176 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Shikun Feng（`语言=中文(判据=拼音姓名族属 + 中国 Baidu 机构；未发信)`） |
+| 机构 | 论文时 Baidu Inc.〔PDF 首页〕；现况未核 |
+| 代表论文 | ERNIE: Enhanced Representation through Knowledge Integration（**#1176** 四作；arXiv:1904.09223v1，2019-04-19） |
+| 邮箱 | PDF 首页明文 2019 旧组邮箱 `fengshikun01@baidu.com`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：中文预训练 / 数据与模型 → serves **pretrain / data**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2046. Xuyi Chen（待跟踪（只建档）· ERNIE #1176 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xuyi Chen（`语言=中文(判据=拼音姓名族属 + 中国 Baidu 机构；未发信)`） |
+| 机构 | 论文时 Baidu Inc.〔PDF 首页〕；现况未核 |
+| 代表论文 | ERNIE: Enhanced Representation through Knowledge Integration（**#1176** 五作；arXiv:1904.09223v1，2019-04-19） |
+| 邮箱 | PDF 首页未见个人明文邮箱（仅部分组邮箱，不猜）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：实体级遮蔽 / 中文预训练 → serves **pretrain / data / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2047. Han Zhang（待跟踪（只建档）· ERNIE #1176 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Han Zhang（`语言=中文(判据=拼音姓名族属 + 中国 Baidu 机构；⚠️ 与 #581 Han Zhang（Rutgers/Google；SAGAN/FixMatch）同名不同人，未合并；未发信)`） |
+| 机构 | 论文时 Baidu Inc.〔PDF 首页〕；现况未核 |
+| 代表论文 | ERNIE: Enhanced Representation through Knowledge Integration（**#1176** 六作；arXiv:1904.09223v1，2019-04-19） |
+| 邮箱 | PDF 首页未见个人明文邮箱（仅部分组邮箱，不猜）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：中文预训练 / 表示学习 → serves **pretrain / harness**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2048. Xin Tian（待跟踪（只建档）· ERNIE #1176 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xin Tian（`语言=中文(判据=拼音姓名族属 + 中国 Baidu 机构；未发信)`） |
+| 机构 | 论文时 Baidu Inc.〔PDF 首页〕；现况未核 |
+| 代表论文 | ERNIE: Enhanced Representation through Knowledge Integration（**#1176** 七作；arXiv:1904.09223v1，2019-04-19） |
+| 邮箱 | PDF 首页未见个人明文邮箱（仅部分组邮箱，不猜）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：中文预训练 / 数据管线 → serves **pretrain / data**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2049. Danxiang Zhu（待跟踪（只建档）· ERNIE #1176 八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Danxiang Zhu（`语言=中文(判据=拼音姓名族属 + 中国 Baidu 机构；未发信)`） |
+| 机构 | 论文时 Baidu Inc.〔PDF 首页〕；现况未核 |
+| 代表论文 | ERNIE: Enhanced Representation through Knowledge Integration（**#1176** 八作；arXiv:1904.09223v1，2019-04-19） |
+| 邮箱 | PDF 首页未见个人明文邮箱（仅部分组邮箱，不猜）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：中文预训练 / 评测 → serves **pretrain / harness**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2050. Hao Tian（待跟踪（只建档）· ERNIE #1176 九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hao Tian（`语言=中文(判据=拼音姓名族属 + 中国 Baidu 机构；未发信)`） |
+| 机构 | 论文时 Baidu Inc.〔PDF 首页〕；现况未核 |
+| 代表论文 | ERNIE: Enhanced Representation through Knowledge Integration（**#1176** 九作；arXiv:1904.09223v1，2019-04-19） |
+| 邮箱 | PDF 首页明文 2019 旧组邮箱 `tianhao@baidu.com`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：中文预训练 / 知识遮蔽 → serves **pretrain / data / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2051. Hua Wu（待跟踪（只建档）· ERNIE #1176 末位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hua Wu（`语言=中文(判据=拼音姓名族属 + 中国 Baidu 机构；未发信)`） |
+| 机构 | 论文时 Baidu Inc.〔PDF 首页〕；现况未核 |
+| 代表论文 | ERNIE: Enhanced Representation through Knowledge Integration（**#1176** 末位；arXiv:1904.09223v1，2019-04-19） |
+| 邮箱 | PDF 首页明文 2019 旧组邮箱 `wuhua@baidu.com`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：中文预训练 / 知识增强 → serves **pretrain / data / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2052. Zhi Tian（待跟踪（只建档）· FCOS #1177 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhi Tian（`语言=中文(判据=拼音姓名族属 + 澳大利亚 Adelaide 机构；华人优先，未发信)`） |
+| 机构 | 论文时 The University of Adelaide, Australia〔PDF 首页〕；现况未核 |
+| 代表论文 | FCOS: Fully Convolutional One-Stage Object Detection（**#1177** 一作；ICCV 2019，arXiv:1904.01355v5） |
+| 邮箱 | PDF 首页未见个人邮箱明文（仅通讯作者邮箱，不猜）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：anchor-free 检测 / center-ness / FPN 分级回归 → serves **vision / posttrain / zhulong / harness**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2053. Chunhua Shen（待跟踪（只建档）· FCOS #1177 通讯）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chunhua Shen（`语言=中文(判据=拼音姓名族属 + 澳大利亚 Adelaide 机构；华人优先，未发信)`） |
+| 机构 | 论文时 The University of Adelaide, Australia〔PDF 首页；通讯作者〕；现况未核 |
+| 代表论文 | FCOS: Fully Convolutional One-Stage Object Detection（**#1177** 二作/通讯；ICCV 2019，arXiv:1904.01355v5） |
+| 邮箱 | PDF 首页明文 2019 旧邮箱 `chunhua.shen@adelaide.edu.au`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：视觉检测 / 无锚框范式 / 视觉塔定位 → serves **vision / posttrain / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2054. Hao Chen（待跟踪（只建档）· FCOS #1177 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hao Chen（`语言=中文(判据=拼音姓名族属 + 澳大利亚 Adelaide 机构；华人优先，未发信)`） |
+| 机构 | 论文时 The University of Adelaide, Australia〔PDF 首页〕；现况未核 |
+| 代表论文 | FCOS: Fully Convolutional One-Stage Object Detection（**#1177** 三作；ICCV 2019，arXiv:1904.01355v5） |
+| 邮箱 | PDF 首页未见个人邮箱明文（仅通讯作者邮箱，不猜）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：无锚框检测 / 逐像素预测 → serves **vision / harness**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2055. Tong He（待跟踪（只建档）· FCOS #1177 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tong He（`语言=中文(判据=拼音姓名族属 + 澳大利亚 Adelaide 机构；华人优先，未发信)`） |
+| 机构 | 论文时 The University of Adelaide, Australia〔PDF 首页〕；现况未核 |
+| 代表论文 | FCOS: Fully Convolutional One-Stage Object Detection（**#1177** 四作；ICCV 2019，arXiv:1904.01355v5） |
+| 邮箱 | PDF 首页未见个人邮箱明文（仅通讯作者邮箱，不猜）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：视觉检测 / 多级 FPN 与 center-ness → serves **vision / posttrain / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2056. Kai Greshake（待跟踪（只建档）· 间接提示注入 #1178 共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kai Greshake（`语言=德文称谓问候+英文正文(判据=德文姓名族属 + 德国 Saarland/sequire 机构；未发信)`） |
+| 机构 | 论文时 Saarland University / sequire technology GmbH〔PDF 首页；共同一作〕；现况未核 |
+| 代表论文 | Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection（**#1178** 共同一作；AISec '23，arXiv:2302.12173v2） |
+| 邮箱 | PDF 首页明文 2023 旧邮箱 `papers@kai-greshake.de`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：indirect prompt injection 概念与威胁分类 → serves **harness / designflow / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2057. Sahar Abdelnabi（待跟踪（只建档）· 间接提示注入 #1178 共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sahar Abdelnabi（`语言=英文(判据=波斯语系姓名族属 + 德国 CISPA 机构；非列明欧洲全文母语 ⇒ 英文兜底；未发信)`） |
+| 机构 | 论文时 CISPA Helmholtz Center for Information Security〔PDF 首页；共同一作〕；现况未核 |
+| 代表论文 | Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection（**#1178** 共同一作；AISec '23，arXiv:2302.12173v2） |
+| 邮箱 | PDF 首页明文 2023 旧邮箱 `sahar.abdelnabi@cispa.de`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LLM 安全 / prompt injection / 隐私与欺骗 → serves **harness / designflow / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2058. Shailesh Mishra（待跟踪（只建档）· 间接提示注入 #1178 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Shailesh Mishra（`语言=英文(判据=印度姓名族属 + 德国 Saarland 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Saarland University〔PDF 首页〕；现况未核 |
+| 代表论文 | Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection（**#1178** 三作；AISec '23，arXiv:2302.12173v2） |
+| 邮箱 | PDF 首页明文 2023 旧邮箱 `shmi00001@uni-saarland.de`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LLM 集成应用安全 / 注入实证 → serves **harness / designflow**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2059. Christoph Endres（待跟踪（只建档）· 间接提示注入 #1178 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Christoph Endres（`语言=德文称谓问候+英文正文(判据=德文姓名族属 + 德国 sequire 机构；未发信)`） |
+| 机构 | 论文时 sequire technology GmbH〔PDF 首页〕；现况未核 |
+| 代表论文 | Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection（**#1178** 四作；AISec '23，arXiv:2302.12173v2） |
+| 邮箱 | PDF 首页明文 2023 旧邮箱 `christop.endres@sequire.de`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LLM 应用安全 / 注入威胁分类 → serves **harness / designflow / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2060. Thorsten Holz（待跟踪（只建档）· 间接提示注入 #1178 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Thorsten Holz（`语言=德文称谓问候+英文正文(判据=德文姓名族属 + 德国 CISPA 机构；未发信)`） |
+| 机构 | 论文时 CISPA Helmholtz Center for Information Security〔PDF 首页〕；现况未核 |
+| 代表论文 | Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection（**#1178** 五作；AISec '23，arXiv:2302.12173v2） |
+| 邮箱 | PDF 首页明文 2023 旧邮箱 `holz@cispa.de`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：系统安全 / LLM 集成应用攻击与防御 → serves **harness / designflow / pretrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2061. Mario Fritz（待跟踪（只建档）· 间接提示注入 #1178 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mario Fritz（`语言=德文称谓问候+英文正文(判据=德文姓名族属 + 德国 CISPA 机构；未发信)`） |
+| 机构 | 论文时 CISPA Helmholtz Center for Information Security〔PDF 首页〕；现况未核 |
+| 代表论文 | Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection（**#1178** 六作；AISec '23，arXiv:2302.12173v2） |
+| 邮箱 | PDF 首页明文 2023 旧邮箱 `fritz@cispa.de`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：AI 安全 / 多模态与隐私 / 注入防御 → serves **harness / designflow / zhulong / pretrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
