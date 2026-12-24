@@ -6,6 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-24 22:0x · r529 · 22:00 时窗）**：作者 **2069** 人（编号最大 **2069**，本轮 **+3**：`#1182 FaceNet: A Unified Embedding for Face Recognition and Clustering` → **Florian Schroff #2067 / James Philbin #2068**（2；论文时 Google Inc.〔PDF 首页〕；只建档；既有 **Dmitry Kalenichenko #1944** 增补 #1182 代表作）；`#1183 Conditional Generative Adversarial Nets` → **Mehdi Mirza #2069**（1；论文时 Université de Montréal〔PDF 首页〕；只建档；既有 **Simon Osindero #1397** 增补 #1183 代表作）；`#1184 Elucidating the Design Space of Diffusion-Based Generative Models` → 无新作者（4 位既有：**Tero Karras #378 / Samuli Laine #1955 / Miika Aittala #1956 / Timo Aila #1959** 增补 #1184 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
+
 > **当前计数（2026-12-24 21:0x · r528 · 21:00 时窗）**：作者 **2066** 人（编号最大 **2066**，本轮 **+5**：`#1179 Listen, Attend and Spell` → **William Chan #2062 / Navdeep Jaitly #2063**（2；论文时 Carnegie Mellon University / Google Brain〔PDF 首页〕；只建档；既有 **Quoc V. Le #247/#446 / Oriol Vinyals #36/#171/#468** 增补 #1179 代表作）；`#1180 Universal Adversarial Triggers for Attacking and Analyzing NLP` → **Shi Feng #2064 / Nikhil Kandpal #2065**（2；论文时 University of Maryland / Independent Researcher〔PDF 首页〕；只建档；既有 **Eric Wallace #168 / Matt Gardner #589 / Sameer Singh #587** 增补 #1180 代表作）；`#1181 Perceptual Losses for Real-Time Style Transfer and Super-Resolution` → **Alexandre Alahi #2066**（1；论文时 Stanford University〔PDF 首页〕；只建档；既有 **Justin Johnson #1815 / Fei-Fei Li #1795** 增补 #1181 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 
 > **当前计数（2026-12-24 20:0x · r527 · 20:00 时窗）**：作者 **2061** 人（编号最大 **2061**，本轮 **+20**：`#1176 ERNIE: Enhanced Representation through Knowledge Integration` → **Yu Sun / Shuohuan Wang / Yukun Li / Shikun Feng / Xuyi Chen / Han Zhang / Xin Tian / Danxiang Zhu / Hao Tian / Hua Wu**（10；论文时 Baidu Inc.〔PDF 首页；10 位均新建 #2042–#2051；⚠️ 与既有 #325 Yu Sun（Stanford/UC Berkeley）及 #581 Han Zhang（Rutgers/Google）同名不同人，未合并〕；只建档）；`#1177 FCOS: Fully Convolutional One-Stage Object Detection` → **Zhi Tian / Chunhua Shen / Hao Chen / Tong He**（4；论文时 The University of Adelaide, Australia〔PDF 首页；通讯 Chunhua Shen〕；只建档）；`#1178 Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection` → **Kai Greshake / Sahar Abdelnabi / Shailesh Mishra / Christoph Endres / Thorsten Holz / Mario Fritz**（6；论文时 Saarland University / sequire technology GmbH / CISPA Helmholtz Center for Information Security〔PDF 首页；前 2 共同一作〕；只建档）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
@@ -5623,7 +5625,7 @@
 |:--|:--|
 | 姓名 | Tero Karras（`语言=英文(判据=芬兰姓名族属 + 美国机构 NVIDIA)`） |
 | 机构 | **NVIDIA Research**（Senior Distinguished Research Scientist；NVIDIA 人员页自述）· StyleGAN 一作 |
-| 代表论文 | **StyleGAN**（`1812.04948`，B 轨 #411，一作） |
+| 代表论文 | **StyleGAN**（`1812.04948`，B 轨 #411，一作）；Elucidating the Design Space of Diffusion-Based Generative Models（**#1184** 一作；NeurIPS 2022，arXiv:2206.00364v2） |
 | 邮箱 | **未找到**（NVIDIA 人员页 <https://research.nvidia.com/person/tero-karras> 无 `mailto:` / 无明文地址 ⇒ 🚫 不猜、不发信） |
 | 主页 | <https://research.nvidia.com/person/tero-karras>（`HTTP 200` / 65,666 B；2026-11-26 复核） |
 | X 账号 | **未找到 X**（`x.com/TeroKarras` 实测 `404`；未凭猜测登记 handle） |
@@ -18877,7 +18879,7 @@
 |:--|:--|
 | 姓名 | Simon Osindero（`语言=英文(判据=英语姓名族属 + 加拿大学校；未发信)`） |
 | 机构 | 论文时 **Department of Computer Science, University of Toronto**〔PDF 首页〕；现况未核 |
-| 代表论文 | A Fast Learning Algorithm for Deep Belief Nets（**#974**，Neural Computation 18(7):1527–1554，2006-07，二作） |
+| 代表论文 | A Fast Learning Algorithm for Deep Belief Nets（**#974**，Neural Computation 18(7):1527–1554，2006-07，二作）；Conditional Generative Adversarial Nets（**#1183** 二作；arXiv:1411.1784v1） |
 | 邮箱 | 无 A 级明文现行页（同论文已发 Teh #393）⇒ 只建档、不猜 |
 | 主页 | 未检索（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -26096,7 +26098,7 @@
 |:--|:--|
 | 姓名 | Dmitry Kalenichenko（`语言=英文(判据=俄语姓名族属 + 美国 Google 机构；英文兜底；未发信)`） |
 | 机构 | 论文时 Google Inc.〔PDF 首页〕；现况未核 |
-| 代表论文 | Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference（**#1146** 八作；CVPR 2018，arXiv:1712.05877v1） |
+| 代表论文 | Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference（**#1146** 八作；CVPR 2018，arXiv:1712.05877v1）；FaceNet: A Unified Embedding for Face Recognition and Clustering（**#1182** 二作；CVPR 2015，arXiv:1503.03832v3） |
 | 邮箱 | PDF 首页组邮箱（2018 旧，仅记录） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -26239,7 +26241,7 @@
 |:--|:--|
 | 姓名 | Samuli Laine（`语言=芬兰语称谓问候+英文正文(判据=芬兰姓名族属 + 美国 NVIDIA 机构；北欧系口径；未发信)`） |
 | 机构 | 论文时 NVIDIA〔PDF 首页〕；现况未核 |
-| 代表论文 | Analyzing and Improving the Image Quality of StyleGAN（**#1149** 二作；CVPR 2020，arXiv:1912.04958v2） |
+| 代表论文 | Analyzing and Improving the Image Quality of StyleGAN（**#1149** 二作；CVPR 2020，arXiv:1912.04958v2）；Elucidating the Design Space of Diffusion-Based Generative Models（**#1184** 四作；NeurIPS 2022，arXiv:2206.00364v2） |
 | 邮箱 | PDF 首页未见邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -26252,7 +26254,7 @@
 |:--|:--|
 | 姓名 | Miika Aittala（`语言=芬兰语称谓问候+英文正文(判据=芬兰姓名族属 + 美国 NVIDIA 机构；北欧系口径；未发信)`） |
 | 机构 | 论文时 NVIDIA〔PDF 首页〕；现况未核 |
-| 代表论文 | Analyzing and Improving the Image Quality of StyleGAN（**#1149** 三作；CVPR 2020，arXiv:1912.04958v2） |
+| 代表论文 | Analyzing and Improving the Image Quality of StyleGAN（**#1149** 三作；CVPR 2020，arXiv:1912.04958v2）；Elucidating the Design Space of Diffusion-Based Generative Models（**#1184** 二作；NeurIPS 2022，arXiv:2206.00364v2） |
 | 邮箱 | PDF 首页未见邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -26291,7 +26293,7 @@
 |:--|:--|
 | 姓名 | Timo Aila（`语言=芬兰语称谓问候+英文正文(判据=芬兰姓名族属 + 美国 NVIDIA 机构；北欧系口径；未发信)`） |
 | 机构 | 论文时 NVIDIA〔PDF 首页〕；现况未核 |
-| 代表论文 | Analyzing and Improving the Image Quality of StyleGAN（**#1149** 六作；CVPR 2020，arXiv:1912.04958v2） |
+| 代表论文 | Analyzing and Improving the Image Quality of StyleGAN（**#1149** 六作；CVPR 2020，arXiv:1912.04958v2）；Elucidating the Design Space of Diffusion-Based Generative Models（**#1184** 三作；NeurIPS 2022，arXiv:2206.00364v2） |
 | 邮箱 | PDF 首页未见邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -27688,3 +27690,42 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：感知损失 / 图像变换 / 视觉生成 → serves **vision / posttrain / harness / zhulong / data**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2067. Florian Schroff（待跟踪（只建档）· FaceNet #1182 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Florian Schroff（`语言=德文称谓问候+英文正文(判据=德文姓名族属 Florian Schroff + 美国 Google 机构；未发信)`） |
+| 机构 | 论文时 Google Inc.〔PDF 首页〕；现况未核 |
+| 代表论文 | FaceNet: A Unified Embedding for Face Recognition and Clustering（**#1182** 一作；CVPR 2015，arXiv:1503.03832v3） |
+| 邮箱 | PDF 首页明文 2015 旧邮箱 `fschroff@google.com`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：直接度量学习 / 三元组损失 / 人脸认证与聚类 → serves **vision / data / harness / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2068. James Philbin（待跟踪（只建档）· FaceNet #1182 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | James Philbin（`语言=英文(判据=英语姓名族属 + 美国 Google 机构；未发信)`） |
+| 机构 | 论文时 Google Inc.〔PDF 首页〕；现况未核 |
+| 代表论文 | FaceNet: A Unified Embedding for Face Recognition and Clustering（**#1182** 三作；CVPR 2015，arXiv:1503.03832v3） |
+| 邮箱 | PDF 首页明文 2015 旧邮箱 `jphilbin@google.com`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：度量学习 / 人脸嵌入 / 视觉检索 → serves **vision / data / harness**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2069. Mehdi Mirza（待跟踪（只建档）· cGAN #1183 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mehdi Mirza（`语言=英文(判据=波斯姓名族属 Mehdi Mirza + 加拿大 Université de Montréal；英文兜底；未发信)`） |
+| 机构 | 论文时 Université de Montréal（Département d'informatique et de recherche opérationnelle）〔PDF 首页〕；现况未核 |
+| 代表论文 | Conditional Generative Adversarial Nets（**#1183** 一作；arXiv:1411.1784v1） |
+| 邮箱 | PDF 首页明文 2014 旧邮箱 `mirzamom@iro.umontreal.ca`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：条件 GAN / 条件生成 / 多模态标签生成 → serves **vision / posttrain / data / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
