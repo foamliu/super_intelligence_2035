@@ -6,6 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-24 18:0x · r525 · 18:00 时窗）**：作者 **2030** 人（编号最大 **2030**，本轮 **+4**：`#1170 Rich feature hierarchies for accurate object detection and semantic segmentation（R-CNN）` → 既有 **Ross Girshick #271 / Jeff Donahue #439 / Trevor Darrell #508 / Jitendra Malik #1415** 增补 #1170 代表作；`#1171 Non-local Neural Networks` → **Xiaolong Wang / Abhinav Gupta**（2；论文时 CMU / Facebook AI Research〔PDF 首页〕；只建档）；`#1172 Test-Time Training with Self-Supervision for Generalization under Distribution Shifts` → **John Miller / Moritz Hardt**（2；论文时 UC Berkeley〔PDF 首页〕；只建档）；既有 **Yu Sun #325 / Xiaolong Wang #2027 / Zhuang Liu #248 / Alexei A. Efros #404 / Kaiming He #24 / Ross Girshick #271** 增补 #1171/#1172 代表作；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
+
 > **当前计数（2026-12-24 17:0x · r524 · 17:00 时窗）**：作者 **2026** 人（编号最大 **2026**，本轮 **+5**：`#1167 Dynamic Routing Between Capsules` → **Sara Sabour / Nicholas Frosst**（2；论文时 Google Brain, Toronto〔PDF 首页〕；只建档；既有 **Geoffrey E. Hinton #91/#859** 增补 #1167 代表作）；`#1168 Rethinking the Value of Network Pruning` → **Tinghui Zhou**（1；论文时 UC Berkeley / Tsinghua University〔PDF 首页〕；只建档；既有 **Zhuang Liu #248 / Mingjie Sun #626 / Gao Huang #387 / Trevor Darrell #508** 增补 #1168 代表作）；`#1169 Self-training with Noisy Student improves ImageNet classification` → **Qizhe Xie / Eduard Hovy**（2；论文时 Google Research, Brain Team / Carnegie Mellon University〔PDF 首页〕；只建档；既有 **Minh-Thang Luong #631 / Quoc V. Le #247/#446** 增补 #1169 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 
 > **当前计数（2026-12-24 16:0x · r523 · 16:00 时窗）**：作者 **2021** 人（编号最大 **2021**，本轮 **+12**：`#1164 Once-for-All: Train One Network and Specialize it for Efficient Deployment` → **Han Cai / Chuang Gan / Tianzhe Wang / Zhekai Zhang**（4；论文时 MIT / MIT-IBM Watson AI Lab〔PDF 首页〕；只建档；既有 **Song Han #134/#441** 增补 #1164 代表作）；`#1165 ST-MoE: Designing Stable and Transferable Sparse Expert Models` → **Sameer Kumar / Yanping Huang**（2；论文时 Google Brain / Google / Google Research〔PDF 首页〕；只建档；既有 **Barret Zoph #445/#622 / Irwan Bello #488 / Nan Du #483 / Jeff Dean #92 / Noam Shazeer #4/#356 / William (Liam) Fedus #474** 增补 #1165 代表作）；`#1166 Vision Mamba: Efficient Visual Representation Learning with Bidirectional State Space Model` → **Lianghui Zhu / Bencheng Liao / Qian Zhang / Xinlong Wang / Wenyu Liu / Xinggang Wang**（6；论文时 HUST / Horizon Robotics / BAAI〔PDF 首页〕；只建档）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
@@ -733,7 +735,7 @@
 |:--|:--|
 | 姓名 | Kaiming He（何恺明；中文作者 ⇒ 信按**中文**写） |
 | 机构 | **MIT**（EECS，Associate Professor；ResNet 发表时 Microsoft Research） |
-| 代表论文 | ResNet（arXiv `1512.03385`，一作）· Mask R-CNN / Focal Loss 等检测线 · Delving Deep into Rectifiers（**#1052**，一作，ICCV 2015 / arXiv `1502.01852v1`；论文时 Microsoft Research） |
+| 代表论文 | ResNet（arXiv `1512.03385`，一作）· Mask R-CNN / Focal Loss 等检测线 · Delving Deep into Rectifiers（**#1052**，一作，ICCV 2015 / arXiv `1502.01852v1`；论文时 Microsoft Research）· **Non-local Neural Networks**（`1711.07971`，B 轨 **#1171**，末位；CVPR 2018；论文时 Facebook AI Research） |
 | 邮箱 | **kaiming@mit.edu**（来源：`https://people.csail.mit.edu/kaiming/` 页内明文，2026-11-11 实测 `HTTP 200` / 55,458 B） |
 | 主页 | <https://people.csail.mit.edu/kaiming/>（实测 `200`） |
 | X 账号 | **未找到 X**（主页面无 twitter / x.com 链接 ⇒ 按令不猜） |
@@ -3973,7 +3975,7 @@
 |:--|:--|
 | 姓名 | Zhuang Liu（刘壮） |
 | 机构 | **Princeton University**（Department of Computer Science，Assistant Professor；发表 ConvNeXt 时在 Meta AI / UC Berkeley） |
-| 代表论文 | **ConvNeXt / A ConvNet for the 2020s**（`2201.03545`，B 轨 #270，一作）· ConvNeXt V2 · **Rethinking the Value of Network Pruning**（`1810.05270`，B 轨 **#1168**，共同一作；ICLR 2019） |
+| 代表论文 | **ConvNeXt / A ConvNet for the 2020s**（`2201.03545`，B 轨 #270，一作）· ConvNeXt V2 · **Rethinking the Value of Network Pruning**（`1810.05270`，B 轨 **#1168**，共同一作；ICLR 2019）· **Test-Time Training with Self-Supervision for Generalization under Distribution Shifts**（`1909.13231`，B 轨 **#1172**，三作；ICML 2020；论文时 UC Berkeley） |
 | 邮箱 | **zhuangl@princeton.edu** / **A**（**本人主页** `https://liuzhuang13.github.io/` 页内明文 `zhuangl [at] princeton [dot] edu`，2026-11-20 实测 `200` / 42,671 B） |
 | 主页 | <https://liuzhuang13.github.io/>（`200` / 42,671 B） |
 | X 账号 | **@liuzhuang1234**（取自本人主页外链；⚠️ 本轮**未**做 `og:title` + profile `full_text` 双源核验 ⇒ 只登记、不据此引用言论） |
@@ -4213,7 +4215,7 @@
 |:--|:--|
 | 姓名 | Ross Girshick（`rbg`；英语姓名族属 ⇒ 英文） |
 | 机构 | **未从主页核到**（`https://www.rossgirshick.info/` `200` / 7,882 B，页面极简无 affiliation 文本；论文时期为 Facebook AI Research，**本轮未核现状** ⇒ 不写现雇主） |
-| 代表论文 | **Faster R-CNN**（`1506.01497`，B 轨 #290，三作）· **Mask R-CNN**（#291，末位）· **Fast R-CNN**（`1504.08083`，B 轨 #1003，ICCV 2015，一作）· R-CNN 系列 · **CLEVR: A Diagnostic Dataset for Compositional Language and Elementary Visual Reasoning**（**#1122** 六作；CVPR 2017 pp.1988–1997，arXiv:1612.06890v1，论文时 Facebook AI Research） |
+| 代表论文 | **Faster R-CNN**（`1506.01497`，B 轨 #290，三作）· **Mask R-CNN**（#291，末位）· **Fast R-CNN**（`1504.08083`，B 轨 #1003，ICCV 2015，一作）· R-CNN 系列 · **CLEVR: A Diagnostic Dataset for Compositional Language and Elementary Visual Reasoning**（**#1122** 六作；CVPR 2017 pp.1988–1997，arXiv:1612.06890v1，论文时 Facebook AI Research）· **Rich feature hierarchies for accurate object detection and semantic segmentation（R-CNN）**（`1311.2524`，B 轨 **#1170**，一作；CVPR 2014；论文时 UC Berkeley）· **Non-local Neural Networks**（`1711.07971`，B 轨 **#1171**，二作；CVPR 2018；论文时 Facebook AI Research） |
 | 邮箱 | `ross.girshick@gmail.com`（**A 级**：主页页内明文） |
 | 主页 | <https://www.rossgirshick.info/> |
 | X 账号 | **未找到**（主页无 X 外链；🚫 不猜） |
@@ -4920,7 +4922,7 @@
 |:--|:--|
 | 姓名 | Yu Sun（`语言=中文(判据=拼音姓名族属「Yu Sun」可还原「孙宇」+ 中文名常见组合；🚫 未因 Stanford / 论文英文判英文)`） |
 | 机构 | **Stanford University**（论文「Correspondence to」作者，与 Xinhao Li / Karan Dalal 并列共同一作） |
-| 代表论文 | **Learning to (Learn at Test Time): RNNs with Expressive Hidden States**（`2407.04620`，B 轨 #358，**共同一作 / 通讯**） |
+| 代表论文 | **Learning to (Learn at Test Time): RNNs with Expressive Hidden States**（`2407.04620`，B 轨 #358，**共同一作 / 通讯**）· **Test-Time Training with Self-Supervision for Generalization under Distribution Shifts**（`1909.13231`，B 轨 **#1172**，一作；ICML 2020；论文时 UC Berkeley） |
 | 邮箱 | **ys646@stanford.edu**（来源：ar5iv 全文页 `https://ar5iv.labs.arxiv.org/html/2407.04620` `HTTP 200` / **435,524 B** 作者块 `Correspondence to: ys646@stanford.edu, xil202@ucsd.edu, kdalal@berkeley.edu`；单源，未取到主页第二源） |
 | 主页 | **未找到**（本轮未取到可核个人主页） |
 | X 账号 | **未找到**（论文与 ar5iv 全文未挂 X 链接；不猜 handle） |
@@ -5953,7 +5955,7 @@
 |:--|:--|
 | 姓名 | Alexei A. Efros（主页自述 `Alexei (Alyosha) Efros`；俄裔姓名 + 美国机构 ⇒ 判据冲突落 `语言=英文`） |
 | 机构 | **UC Berkeley**（EECS，Howard Friesen Professor；BAIR 成员；主页自述） |
-| 代表论文 | **Image-to-Image Translation with Conditional Adversarial Networks**（pix2pix，`1611.07004`，B 轨 #437，四作） |
+| 代表论文 | **Image-to-Image Translation with Conditional Adversarial Networks**（pix2pix，`1611.07004`，B 轨 #437，四作）· **Test-Time Training with Self-Supervision for Generalization under Distribution Shifts**（`1909.13231`，B 轨 **#1172**，五作；ICML 2020；论文时 UC Berkeley） |
 | 邮箱 | **`efros@eecs.berkeley.edu`**（本人当前主页 <https://people.eecs.berkeley.edu/~efros/> `HTTP 200` / **132,466 B**，页内明文 `Email: efros -at- eecs.berkeley.edu` 还原；**A 级**） |
 | 主页 | <https://people.eecs.berkeley.edu/~efros/>（`200` / 132,466 B；title = `Alexei A. Efros homepage`） |
 | X 账号 | **未找到 X**（主页仅一个 twitter **搜索**链接 `twitter.com/search?...pix2pix`，无本人 handle；`x.com/aefros` 实测 `og:title` = `Alex Efros@hotma (@aefros) on X`、8 followers ⇒ **他人**，不采用；不猜） |
@@ -6409,7 +6411,7 @@
 |:--|:--|
 | 姓名 | Jeff Donahue（英文姓名族属） |
 | 机构 | **Google DeepMind**（本人主页：Research Scientist at DeepMind London；X bio 自述 Omni / Veo @DeepMind） |
-| 代表论文 | **BigGAN**（B 轨 **#471**，二作；arXiv `1809.11096`） |
+| 代表论文 | **BigGAN**（B 轨 **#471**，二作；arXiv `1809.11096`）· **Rich feature hierarchies for accurate object detection and semantic segmentation（R-CNN）**（`1311.2524`，B 轨 **#1170**，二作；CVPR 2014；论文时 UC Berkeley） |
 | 邮箱 | **未定位明文**（本人主页邮箱为 JS 混淆，页面仅显示 `Please enable Javascript to view`；不绕过、不猜测；无 A 级邮箱 ⇒ 不发信） |
 | 主页 | <https://jeffdonahue.com/>（`HTTP 200` / 9,674 B） |
 | X 账号 | **`@jeffdonahue`**（双源：① 本人主页外链 `twitter.com/jeffdonahue`；② 代理抓 `x.com/jeffdonahue` `200` / 185,727 B，`og:title` = `Jeff Donahue (@jeffdonahue) on X`、`og:description` = `Research Scientist working on Omni (Veo) @DeepMind …`） |
@@ -7308,7 +7310,7 @@
 |:--|:--|
 | 姓名 | Trevor Darrell（`语言=英文(判据=英文姓名族属 + UC Berkeley 美国机构)`） |
 | 机构 | **UC Berkeley**（EECS 教授；FCN `1411.4038` 末位/资深作者；CVPR 2015 / TPAMI 2016） |
-| 代表论文 | Fully Convolutional Networks for Semantic Segmentation（arXiv `1411.4038`，B 轨 **#544**，**末位**；共 3 位，一作 Jonathan Long / 二作 Evan Shelhamer）· **Rethinking the Value of Network Pruning**（`1810.05270`，B 轨 **#1168**，末位；ICLR 2019） |
+| 代表论文 | Fully Convolutional Networks for Semantic Segmentation（arXiv `1411.4038`，B 轨 **#544**，**末位**；共 3 位，一作 Jonathan Long / 二作 Evan Shelhamer）· **Rethinking the Value of Network Pruning**（`1810.05270`，B 轨 **#1168**，末位；ICLR 2019）· **Rich feature hierarchies for accurate object detection and semantic segmentation（R-CNN）**（`1311.2524`，B 轨 **#1170**，三作；CVPR 2014；论文时 UC Berkeley） |
 | 邮箱 | **PDF 首页单源** `trevor@cs.berkeley.edu`（arXiv PDF `1411.4038v2` 首页明文 `{jonlong,shelhamer,trevor}@cs.berkeley.edu`；2026-12-01 18:0x 复核，PDF `200` / 2,852,099 B / `%PDF-`；未用猜测地址） |
 | 主页 | <https://people.eecs.berkeley.edu/~trevor/>（`200`；`www.eecs.berkeley.edu/~trevor/` `403`；页面无明文邮箱与 X 外链） |
 | X 账号 | **未找到 X**（不猜 handle） |
@@ -19104,7 +19106,7 @@
 |:--|:--|
 | 姓名 | Jitendra Malik（`语言=英文(判据=印度裔姓名族属 + 美国 UC Berkeley 机构；未发信)`） |
 | 机构 | 论文时：University of California, Berkeley（PDF 首页 / OpenAlex）；现：UC Berkeley EECS Professor（主页 `https://people.eecs.berkeley.edu/~malik/`） |
-| 代表论文 | Normalized Cuts and Image Segmentation（**#986**，IEEE TPAMI 22(8):888–905，2000，二作） |
+| 代表论文 | Normalized Cuts and Image Segmentation（**#986**，IEEE TPAMI 22(8):888–905，2000，二作）· **Rich feature hierarchies for accurate object detection and semantic segmentation（R-CNN）**（`1311.2524`，B 轨 **#1170**，四作；CVPR 2014；论文时 UC Berkeley） |
 | 邮箱 | **A 级** `malik@berkeley.edu`（主页 <https://people.eecs.berkeley.edu/~malik/> `200` / 18,379 B 明文 `malik@berkeley.edu`；2026-12-19 核验） |
 | 主页 | <https://people.eecs.berkeley.edu/~malik/>（`200` / 18,379 B） |
 | X 账号 | 未找到 X（主页未见 X 外链，不猜） |
@@ -27160,3 +27162,55 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：NLP / 自训练与数据标注 → serves **data / harness / pretrain / vision / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2027. Xiaolong Wang（待跟踪（只建档）· Non-local Neural Networks #1171 一作 / Test-Time Training #1172 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xiaolong Wang（`语言=中文(判据=拼音姓名族属 + 美国 UC San Diego / CMU 机构；未发信)`） |
+| 机构 | **UC San Diego**（ECE 副教授；并自述 Research Director, Meta Superintelligence Labs；本人主页 <https://xiaolonw.github.io/> `200` / 19,991 B，2026-12-24 核验）；论文时 Carnegie Mellon University（**#1171** 一作，*work done during internship at Facebook AI Research）/ University of California, Berkeley（**#1172**，兼 UC San Diego）〔PDF 首页〕 |
+| 代表论文 | Non-local Neural Networks（**#1171** 一作；CVPR 2018，arXiv:1711.07971v3）· Test-Time Training with Self-Supervision for Generalization under Distribution Shifts（**#1172** 二作；ICML 2020，arXiv:1909.13231v3） |
+| 邮箱 | 未找到 A 级现行明文邮箱（主页无 `mailto:`；不猜） |
+| 主页 | <https://xiaolonw.github.io/>（`200` / 19,991 B；主页自述 PhD CMU 师从 Abhinav Gupta、UC Berkeley 博后师从 Alexei Efros / Trevor Darrell ⇒ 确认 #1171/#1172 同一人） |
+| X 账号 | 未找到 X（主页无 twitter / x.com 外链；不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：non-local 时空注意力块 / 测试时自监督在线适配 → serves **vision / pretrain / zhulong / harness / data / posttrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2028. Abhinav Gupta（待跟踪（A 级明文）· Non-local Neural Networks #1171 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Abhinav Gupta（`语言=英文(判据=印度裔姓名族属 + 美国 Carnegie Mellon University 机构；未发信)`） |
+| 机构 | **Carnegie Mellon University**（The Robotics Institute 教授；主页自述 2022-05 起回 CMU 全职）；论文时 CMU / Facebook AI Research〔PDF 首页〕 |
+| 代表论文 | Non-local Neural Networks（**#1171** 三作；CVPR 2018，arXiv:1711.07971v3） |
+| 邮箱 | **abhinavg@cs.cmu.edu**（**A 级**：本人 CMU 官方页 <https://www.cs.cmu.edu/~abhinavg/> `200` / 73,337 B 页内明文 `abhinavg [at] cs [dot] cmu [dot] edu`，2026-12-24 核验） |
+| 主页 | <https://www.cs.cmu.edu/~abhinavg/>（`200` / 73,337 B） |
+| X 账号 | 未找到 X（主页无 X 外链；不猜） |
+| 状态 | **待跟踪（A 级邮箱；未发信）** |
+| 备注 | 价值点：视觉表征 / 自监督 / 机器人学习 / non-local 长程建模 → serves **vision / pretrain / zhulong / harness**；未发信：无 xianlun 中文版； |
+
+### 2029. John Miller（待跟踪（只建档）· Test-Time Training #1172 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | John Miller（`语言=英文(判据=英文姓名族属 + 美国 UC Berkeley 机构；未发信)`） |
+| 机构 | 论文时 University of California, Berkeley〔PDF 首页〕；现况未核 |
+| 代表论文 | Test-Time Training with Self-Supervision for Generalization under Distribution Shifts（**#1172** 四作；ICML 2020，arXiv:1909.13231v3） |
+| 邮箱 | PDF 首页未见明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（`https://johnmiller.net/` 仅跳转 parked `/lander`，非本人页；不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：测试时训练 / 分布偏移 / 自监督辅助任务 → serves **harness / vision / zhulong / posttrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2030. Moritz Hardt（待跟踪（只建档）· Test-Time Training #1172 六作/末位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Moritz Hardt（`语言=英文(判据=德文姓名族属 + 德国 Max Planck Institute for Intelligent Systems 机构；按规范用德语称谓问候 + 英文正文；未发信)`） |
+| 机构 | **Max Planck Institute for Intelligent Systems, Tübingen**（Director, Social Foundations of Computation；Tübingen AI Center / University of Tübingen 荣誉教授；主页自述）；论文时 UC Berkeley〔PDF 首页〕 |
+| 代表论文 | Test-Time Training with Self-Supervision for Generalization under Distribution Shifts（**#1172** 六作/末位；通讯为 Yu Sun；ICML 2020，arXiv:1909.13231v3） |
+| 邮箱 | 未找到 A 级现行明文个人邮箱（主页仅公布行政邮箱 `sf-admin@is.mpg.de`；不猜） |
+| 主页 | <https://mrtz.org/>（`200` / 12,571 B） |
+| X 账号 | 未找到 X（主页无 X 外链；不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：算法公平 / 可靠机器学习 / 分布偏移 / 测试时训练 → serves **harness / vision / zhulong / posttrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
