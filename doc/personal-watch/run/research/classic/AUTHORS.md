@@ -6,6 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-25 00:0x · r531 · 00:00 时窗）**：作者 **2116** 人（编号最大 **2116**，本轮 **+22**：`#1188 Don't Decay the Learning Rate, Increase the Batch Size` → **Samuel L. Smith #2095 / Pieter-Jan Kindermans #2096 / Chris Ying #2097**（3；论文时 Google Brain〔PDF 首页〕；只建档；既有 **Quoc V. Le #247/#446** 增补 #1188 代表作）；`#1189 Fast Algorithms for Convolutional Neural Networks` → **Andrew Lavin #2098 / Scott Gray #2099**（2；论文时 Nervana Systems〔PDF 首页〕；只建档）；`#1190 PyTorch FSDP: Experiences on Scaling Fully Sharded Data Parallel` → **Yanli Zhao #2100 / Andrew Gu #2101 / Rohan Varma #2102 / Liang Luo #2103 / Chien-Chin Huang #2104 / Min Xu #2105 / Less Wright #2106 / Hamid Shojanazeri #2107 / Myle Ott #2108 / Alban Desmaison #2109 / Can Balioglu #2110 / Pritam Damania #2111 / Bernard Nguyen #2112 / Geeta Chauhan #2113 / Yuchen Hao #2114 / Ajit Mathews #2115 / Shen Li #2116**（17；论文时 Meta AI〔PDF 首页〕；只建档；既有 **Sam Shleifer #1776** 增补 #1190 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
+
 > **当前计数（2026-12-24 23:0x · r530 · 23:00 时窗）**：作者 **2094** 人（编号最大 **2094**，本轮 **+25**：`#1185 Learning Deep Features for Discriminative Localization（CAM）` → **Bolei Zhou #2070 / Aditya Khosla #2071 / Agata Lapedriza #2072 / Aude Oliva #2073 / Antonio Torralba #2074**（5；论文时 MIT CSAIL〔PDF 首页〕；只建档）；`#1186 Wide & Deep Learning for Recommender Systems` → **Levent Koc #2075 / Jeremiah Harmsen #2076 / Tal Shaked #2077 / Hrishi Aradhye #2078 / Glen Anderson #2079 / Greg Corrado #2080 / Wei Chai #2081 / Mustafa Ispir #2082 / Rohan Anil #2083 / Zakaria Haque #2084 / Lichan Hong #2085 / Vihan Jain #2086 / Xiaobing Liu #2087 / Hemal Shah #2088**（14；论文时 Google Inc.〔PDF 首页〕；只建档；既有 **Heng-Tze Cheng #1970 / Tushar Chandra #971** 增补 #1186 代表作）；`#1187 Deformable Convolutional Networks` → **Haozhi Qi #2089 / Yuwen Xiong #2090 / Yi Li #2091 / Guodong Zhang #2092 / Han Hu #2093 / Yichen Wei #2094**（6；论文时 Microsoft Research Asia〔PDF 首页〕；只建档；既有 **Jifeng Dai #181** 增补 #1187 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 
 > **当前计数（2026-12-24 22:0x · r529 · 22:00 时窗）**：作者 **2069** 人（编号最大 **2069**，本轮 **+3**：`#1182 FaceNet: A Unified Embedding for Face Recognition and Clustering` → **Florian Schroff #2067 / James Philbin #2068**（2；论文时 Google Inc.〔PDF 首页〕；只建档；既有 **Dmitry Kalenichenko #1944** 增补 #1182 代表作）；`#1183 Conditional Generative Adversarial Nets` → **Mehdi Mirza #2069**（1；论文时 Université de Montréal〔PDF 首页〕；只建档；既有 **Simon Osindero #1397** 增补 #1183 代表作）；`#1184 Elucidating the Design Space of Diffusion-Based Generative Models` → 无新作者（4 位既有：**Tero Karras #378 / Samuli Laine #1955 / Miika Aittala #1956 / Timo Aila #1959** 增补 #1184 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
@@ -28056,3 +28058,288 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：可变形卷积 / 目标检测 → serves **vision / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+### 2095. Samuel L. Smith（待跟踪（只建档）· Don't Decay the Learning Rate, Increase the Batch Size #1188 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Samuel L. Smith（`语言=英文(判据=英文姓名族属 + Google Brain 美国机构；未发信)`） |
+| 机构 | 论文时 Google Brain〔PDF 首页〕；现况未核 |
+| 代表论文 | Don't Decay the Learning Rate, Increase the Batch Size（**#1188** 一作；ICLR 2018，arXiv:1711.00489v2） |
+| 邮箱 | PDF 首页明文 `slsmith@google.com`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：见 #1188 → serves **pretrain / zhulong / harness / posttrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2096. Pieter-Jan Kindermans（待跟踪（只建档）· Don't Decay the Learning Rate, Increase the Batch Size #1188 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Pieter-Jan Kindermans（`语言=荷兰语称谓问候+英文正文(判据=荷兰语姓名族属 Pieter-Jan Kindermans（比利时/弗拉芒）+ Google Brain 美国机构；未发信)`） |
+| 机构 | 论文时 Google Brain〔PDF 首页〕；现况未核 |
+| 代表论文 | Don't Decay the Learning Rate, Increase the Batch Size（**#1188** 二作；ICLR 2018，arXiv:1711.00489v2） |
+| 邮箱 | PDF 首页明文 `pikinder@google.com`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：见 #1188 → serves **pretrain / zhulong / harness / posttrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2097. Chris Ying（待跟踪（只建档）· Don't Decay the Learning Rate, Increase the Batch Size #1188 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chris Ying（`语言=中文(判据=拼音姓名族属 Ying + Google Brain 美国机构；未发信)`） |
+| 机构 | 论文时 Google Brain〔PDF 首页〕；现况未核 |
+| 代表论文 | Don't Decay the Learning Rate, Increase the Batch Size（**#1188** 三作；ICLR 2018，arXiv:1711.00489v2） |
+| 邮箱 | PDF 首页明文 `chrisying@google.com`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：见 #1188 → serves **pretrain / zhulong / harness / posttrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2098. Andrew Lavin（待跟踪（只建档）· Fast Algorithms for Convolutional Neural Networks #1189 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Andrew Lavin（`语言=英文(判据=英文姓名族属 + Nervana Systems 美国机构；未发信)`） |
+| 机构 | 论文时 Nervana Systems〔PDF 首页〕；现况未核 |
+| 代表论文 | Fast Algorithms for Convolutional Neural Networks（**#1189** 一作；CVPR 2016，arXiv:1509.09308v2） |
+| 邮箱 | PDF 首页明文 `alavin@acm.org`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：见 #1189 → serves **vision / SLM / zhulong / designflow / pretrain / harness**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2099. Scott Gray（待跟踪（只建档）· Fast Algorithms for Convolutional Neural Networks #1189 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Scott Gray（`语言=英文(判据=英文姓名族属 + Nervana Systems 美国机构；未发信)`） |
+| 机构 | 论文时 Nervana Systems〔PDF 首页〕；现况未核 |
+| 代表论文 | Fast Algorithms for Convolutional Neural Networks（**#1189** 二作；CVPR 2016，arXiv:1509.09308v2） |
+| 邮箱 | PDF 首页明文 `sgray@nervanasys.com`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：见 #1189 → serves **vision / SLM / zhulong / designflow / pretrain / harness**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2100. Yanli Zhao（待跟踪（只建档）· PyTorch FSDP #1190 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yanli Zhao（`语言=中文(判据=拼音姓名族属 Yanli Zhao + Meta AI 美国机构；未发信)`） |
+| 机构 | 论文时 Meta AI〔PDF 首页〕；现况未核 |
+| 代表论文 | PyTorch FSDP: Experiences on Scaling Fully Sharded Data Parallel（**#1190** 一作；PVLDB 16(12):3848–3860, 2023，arXiv:2304.11277v2） |
+| 邮箱 | PDF 首页明文 `yanlizhao@meta.com`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：见 #1190 → serves **pretrain / zhulong / harness / designflow / posttrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2101. Andrew Gu（待跟踪（只建档）· PyTorch FSDP #1190 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Andrew Gu（`语言=中文(判据=拼音姓名族属 Gu + Meta AI 美国机构；未发信)`） |
+| 机构 | 论文时 Meta AI〔PDF 首页〕；现况未核 |
+| 代表论文 | PyTorch FSDP: Experiences on Scaling Fully Sharded Data Parallel（**#1190** 二作；PVLDB 16(12):3848–3860, 2023，arXiv:2304.11277v2） |
+| 邮箱 | PDF 首页明文 `andgu@meta.com`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：见 #1190 → serves **pretrain / zhulong / harness / designflow / posttrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2102. Rohan Varma（待跟踪（只建档）· PyTorch FSDP #1190 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Rohan Varma（`语言=英文(判据=印度裔姓名族属 Rohan Varma + Meta AI 美国机构；未发信)`） |
+| 机构 | 论文时 Meta AI〔PDF 首页〕；现况未核 |
+| 代表论文 | PyTorch FSDP: Experiences on Scaling Fully Sharded Data Parallel（**#1190** 三作；PVLDB 16(12):3848–3860, 2023，arXiv:2304.11277v2） |
+| 邮箱 | PDF 首页明文 `rvarm1@meta.com`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：见 #1190 → serves **pretrain / zhulong / harness / designflow / posttrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2103. Liang Luo（待跟踪（只建档）· PyTorch FSDP #1190 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Liang Luo（`语言=中文(判据=拼音姓名族属 Liang Luo + Meta AI 美国机构；未发信)`） |
+| 机构 | 论文时 Meta AI〔PDF 首页〕；现况未核 |
+| 代表论文 | PyTorch FSDP: Experiences on Scaling Fully Sharded Data Parallel（**#1190** 四作；PVLDB 16(12):3848–3860, 2023，arXiv:2304.11277v2） |
+| 邮箱 | PDF 首页明文 `liangluo@meta.com`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：见 #1190 → serves **pretrain / zhulong / harness / designflow / posttrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2104. Chien-Chin Huang（待跟踪（只建档）· PyTorch FSDP #1190 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chien-Chin Huang（`语言=中文(判据=拼音姓名族属 Chien-Chin Huang + Meta AI 美国机构；未发信)`） |
+| 机构 | 论文时 Meta AI〔PDF 首页〕；现况未核 |
+| 代表论文 | PyTorch FSDP: Experiences on Scaling Fully Sharded Data Parallel（**#1190** 五作；PVLDB 16(12):3848–3860, 2023，arXiv:2304.11277v2） |
+| 邮箱 | PDF 首页明文 `chienchin@meta.com`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：见 #1190 → serves **pretrain / zhulong / harness / designflow / posttrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2105. Min Xu（待跟踪（只建档）· PyTorch FSDP #1190 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Min Xu（`语言=中文(判据=拼音姓名族属 Min Xu + Meta AI 美国机构；未发信)`） |
+| 机构 | 论文时 Meta AI〔PDF 首页〕；现况未核 |
+| 代表论文 | PyTorch FSDP: Experiences on Scaling Fully Sharded Data Parallel（**#1190** 六作；PVLDB 16(12):3848–3860, 2023，arXiv:2304.11277v2） |
+| 邮箱 | PDF 首页明文 `m1n@meta.com`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：见 #1190 → serves **pretrain / zhulong / harness / designflow / posttrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2106. Less Wright（待跟踪（只建档）· PyTorch FSDP #1190 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Less Wright（`语言=英文(判据=英文姓名族属 + Meta AI 美国机构；未发信)`） |
+| 机构 | 论文时 Meta AI〔PDF 首页〕；现况未核 |
+| 代表论文 | PyTorch FSDP: Experiences on Scaling Fully Sharded Data Parallel（**#1190** 七作；PVLDB 16(12):3848–3860, 2023，arXiv:2304.11277v2） |
+| 邮箱 | PDF 首页明文 `less@meta.com`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：见 #1190 → serves **pretrain / zhulong / harness / designflow / posttrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2107. Hamid Shojanazeri（待跟踪（只建档）· PyTorch FSDP #1190 八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hamid Shojanazeri（`语言=英文(判据=伊朗裔姓名族属 Hamid Shojanazeri + Meta AI 美国机构；未发信)`） |
+| 机构 | 论文时 Meta AI〔PDF 首页〕；现况未核 |
+| 代表论文 | PyTorch FSDP: Experiences on Scaling Fully Sharded Data Parallel（**#1190** 八作；PVLDB 16(12):3848–3860, 2023，arXiv:2304.11277v2） |
+| 邮箱 | PDF 首页明文 `hamidnazeri@meta.com`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：见 #1190 → serves **pretrain / zhulong / harness / designflow / posttrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2108. Myle Ott（待跟踪（只建档）· PyTorch FSDP #1190 九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Myle Ott（`语言=英文(判据=英文姓名族属 + Meta AI 美国机构；未发信)`） |
+| 机构 | 论文时 Meta AI〔PDF 首页〕；现况未核 |
+| 代表论文 | PyTorch FSDP: Experiences on Scaling Fully Sharded Data Parallel（**#1190** 九作；PVLDB 16(12):3848–3860, 2023，arXiv:2304.11277v2） |
+| 邮箱 | PDF 首页明文 `myleott@gmail.com`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：见 #1190 → serves **pretrain / zhulong / harness / designflow / posttrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2109. Alban Desmaison（待跟踪（只建档）· PyTorch FSDP #1190 十作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alban Desmaison（`语言=法文称谓问候+英文正文(判据=法文姓名族属 Alban Desmaison + Meta AI 美国机构；未发信)`） |
+| 机构 | 论文时 Meta AI〔PDF 首页〕；现况未核 |
+| 代表论文 | PyTorch FSDP: Experiences on Scaling Fully Sharded Data Parallel（**#1190** 十作；PVLDB 16(12):3848–3860, 2023，arXiv:2304.11277v2） |
+| 邮箱 | PDF 首页明文 `alban@meta.com`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：见 #1190 → serves **pretrain / zhulong / harness / designflow / posttrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2110. Can Balioglu（待跟踪（只建档）· PyTorch FSDP #1190 十一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Can Balioglu（`语言=英文(判据=土耳其裔姓名族属 Can Balioglu + Meta AI 美国机构；未发信)`） |
+| 机构 | 论文时 Meta AI〔PDF 首页〕；现况未核 |
+| 代表论文 | PyTorch FSDP: Experiences on Scaling Fully Sharded Data Parallel（**#1190** 十一作；PVLDB 16(12):3848–3860, 2023，arXiv:2304.11277v2） |
+| 邮箱 | PDF 首页明文 `balioglu@meta.com`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：见 #1190 → serves **pretrain / zhulong / harness / designflow / posttrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2111. Pritam Damania（待跟踪（只建档）· PyTorch FSDP #1190 十二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Pritam Damania（`语言=英文(判据=印度裔姓名族属 Pritam Damania + Meta AI 美国机构；未发信)`） |
+| 机构 | 论文时 Meta AI〔PDF 首页〕；现况未核 |
+| 代表论文 | PyTorch FSDP: Experiences on Scaling Fully Sharded Data Parallel（**#1190** 十二作；PVLDB 16(12):3848–3860, 2023，arXiv:2304.11277v2） |
+| 邮箱 | PDF 首页明文 `pritam.damania@gmail.com`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：见 #1190 → serves **pretrain / zhulong / harness / designflow / posttrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2112. Bernard Nguyen（待跟踪（只建档）· PyTorch FSDP #1190 十三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Bernard Nguyen（`语言=英文(判据=越南裔姓名族属 Bernard Nguyen + Meta AI 美国机构；未发信)`） |
+| 机构 | 论文时 Meta AI〔PDF 首页〕；现况未核 |
+| 代表论文 | PyTorch FSDP: Experiences on Scaling Fully Sharded Data Parallel（**#1190** 十三作；PVLDB 16(12):3848–3860, 2023，arXiv:2304.11277v2） |
+| 邮箱 | PDF 首页明文 `bernardn@meta.com`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：见 #1190 → serves **pretrain / zhulong / harness / designflow / posttrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2113. Geeta Chauhan（待跟踪（只建档）· PyTorch FSDP #1190 十四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Geeta Chauhan（`语言=英文(判据=印度裔姓名族属 Geeta Chauhan + Meta AI 美国机构；未发信)`） |
+| 机构 | 论文时 Meta AI〔PDF 首页〕；现况未核 |
+| 代表论文 | PyTorch FSDP: Experiences on Scaling Fully Sharded Data Parallel（**#1190** 十四作；PVLDB 16(12):3848–3860, 2023，arXiv:2304.11277v2） |
+| 邮箱 | PDF 首页明文 `gchauhan@meta.com`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：见 #1190 → serves **pretrain / zhulong / harness / designflow / posttrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2114. Yuchen Hao（待跟踪（只建档）· PyTorch FSDP #1190 十五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yuchen Hao（`语言=中文(判据=拼音姓名族属 Yuchen Hao + Meta AI 美国机构；未发信)`） |
+| 机构 | 论文时 Meta AI〔PDF 首页〕；现况未核 |
+| 代表论文 | PyTorch FSDP: Experiences on Scaling Fully Sharded Data Parallel（**#1190** 十五作；PVLDB 16(12):3848–3860, 2023，arXiv:2304.11277v2） |
+| 邮箱 | PDF 首页明文 `haoyc@meta.com`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：见 #1190 → serves **pretrain / zhulong / harness / designflow / posttrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2115. Ajit Mathews（待跟踪（只建档）· PyTorch FSDP #1190 十六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ajit Mathews（`语言=英文(判据=印度裔姓名族属 Ajit Mathews + Meta AI 美国机构；未发信)`） |
+| 机构 | 论文时 Meta AI〔PDF 首页〕；现况未核 |
+| 代表论文 | PyTorch FSDP: Experiences on Scaling Fully Sharded Data Parallel（**#1190** 十六作；PVLDB 16(12):3848–3860, 2023，arXiv:2304.11277v2） |
+| 邮箱 | PDF 首页明文 `amath@meta.com`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：见 #1190 → serves **pretrain / zhulong / harness / designflow / posttrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2116. Shen Li（待跟踪（只建档）· PyTorch FSDP #1190 十七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Shen Li（`语言=中文(判据=拼音姓名族属 Shen Li + Meta AI 美国机构；未发信)`） |
+| 机构 | 论文时 Meta AI〔PDF 首页〕；现况未核 |
+| 代表论文 | PyTorch FSDP: Experiences on Scaling Fully Sharded Data Parallel（**#1190** 十七作；PVLDB 16(12):3848–3860, 2023，arXiv:2304.11277v2） |
+| 邮箱 | PDF 首页明文 `shenli@meta.com`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：见 #1190 → serves **pretrain / zhulong / harness / designflow / posttrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |

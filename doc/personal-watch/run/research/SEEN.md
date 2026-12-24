@@ -5869,3 +5869,8 @@
 | 2026-12-24 | 2612.37611 | DeepSWE-Pro: Can Coding Agents Complete Long-Horizon Tasks with Interdependent Requirements? | cs.SE | 收录 |
 | 2026-12-24 | 2612.37744 | Nested-MoE: Learning a Model Family Across Memory Budgets from One Pretrained MoE | cs.LG | 收录 |
 | 2026-12-24 | 2612.37755 | ConvNets Beat Transformers in Parameter-Matched Looped Vision Models | cs.CV | 收录 |
+| 2026-12-25 | 2612.39124 | The Data Foundations of Multimodal Intelligence: Part 1 Constructing Text and Visual Data for Pretraining and Mid-training | cs.CL | 收录 |
+| 2026-12-25 | 2612.38897 | LLaVA-OneVision-2.5: Towards Codec-Native Full-Frame-Rate Streaming Intelligence | cs.CV | 收录 |
+| 2026-12-25 | 2612.38761 | AnaGlyph: Contrastive Representation Learning for a Topology-Aware LLM on Analog Circuit Netlists | cs.LG | 收录 |
+| 2026-12-25 | 2612.39739 | The Harness: One Agent Harness for Anything that Acts | cs.AI | 收录 |
+| 2026-12-25 | 2612.39703 | EditRL: Adapting Coding Agents to Proprietary Code with Static Analysis and Execution Feedback | cs.SE | 收录 |

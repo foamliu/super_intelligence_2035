@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>论文观察日报 · 2026-12-25 · research 线</title>
+<style>
+  :root { --primary:#0b3d6e; --accent:#1f6feb; --bg:#f6f8fa; --card:#fff; --border:#d0d7de; --text:#1f2328; --muted:#59636e; --ok:#1a7f37; --warn:#9a6700; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+         color:var(--text); background:var(--bg); line-height:1.72; font-size:15px; }
+  .wrap { max-width:980px; margin:0 auto; padding:30px 20px 80px; }
+  header.hero { background:linear-gradient(135deg,#0b3d6e 0%,#1f6feb 100%); color:#fff; border-radius:14px;
+                padding:26px 30px; margin-bottom:20px; box-shadow:0 8px 24px rgba(11,61,110,.18); }
+  header.hero h1 { margin:0 0 7px; font-size:24px; }
+  header.hero .sub { font-size:14px; opacity:.95; }
+  header.hero .meta { margin-top:10px; font-size:13px; opacity:.92; }
+  .note { background:#fff8ef; border:1px solid #f0d9b5; border-left:4px solid #9a6700; border-radius:8px;
+          padding:10px 16px; font-size:13px; color:#6a4a00; margin-bottom:18px; }
+  h3.sec { color:var(--primary); border-bottom:2px solid #d8e3ef; padding-bottom:6px; margin:30px 0 16px; font-size:18px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px 20px; margin:14px 0;
+          box-shadow:0 1px 3px rgba(0,0,0,.04); }
+  .card h2 { font-size:16.5px; margin:0 0 10px; color:var(--primary); line-height:1.5; }
+  .card h4 { margin:0 0 10px; color:var(--primary); }
+  table.kv { border-collapse:collapse; width:100%; font-size:14px; }
+  table.kv th, table.kv td { border:1px solid var(--border); padding:8px 11px; text-align:left; vertical-align:top; }
+  table.kv th { width:112px; background:#eef3f8; color:var(--primary); font-weight:600; white-space:nowrap; }
+  table.lines { border-collapse:collapse; width:100%; font-size:14px; }
+  table.lines th, table.lines td { border:1px solid var(--border); padding:8px 11px; text-align:left; vertical-align:top; }
+  table.lines th { background:#eef3f8; color:var(--primary); font-weight:600; }
+  a { color:var(--accent); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .tag { display:inline-block; padding:1px 8px; border-radius:999px; font-size:12.5px; background:#e8f0fe; color:#1a4d8f; }
+  .tag.sci { background:#eef7ee; color:#1a7f37; }
+  .tag.b { background:#f3eefc; color:#6f42c1; }
+  ul { margin:8px 0 4px 20px; padding:0; }
+  li { margin:4px 0; }
+  .small { font-size:13.5px; color:var(--muted); }
+  code { background:#f0f3f6; padding:1px 5px; border-radius:4px; font-size:13px; }
+  details { border:1px dashed var(--border); border-radius:10px; padding:8px 14px; margin:12px 0; background:#fbfcfe; }
+  details summary { cursor:pointer; font-weight:600; color:var(--primary); }
+  footer { margin-top:36px; padding-top:14px; border-top:1px solid var(--border); color:var(--muted); font-size:12.5px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <h1>论文观察日报 · 2026-12-25</h1>
+  <div class="sub">research 线 · 双轨（A 最新论文 50% / B 经典论文 50%）· <b>r531（00:00 时窗 · 新日第一轮）</b> · A 轨 5/5 · B 轨 +3 → 1190（#1188–#1190）；作者网 2116（X 252）；发信 412（今日 0/36）· 回信 0 新（IMAP 120；实质 25 封/24 人 ≈6.08% + 婉拒 4 + 自动 1 = 29 封/28 人 ≈7.06%）· 每日译介 0 新（今日 0/2 待办）· 每日视频今日 0/1 待办</div>
+  <div class="meta">今日进度：A 轨 <b>5 / 5</b> ｜ B 轨 <b>+3 → 1190</b> ｜ 作者网 <b>2116</b>（X 252；r531 +22）｜ 发信 <b>412</b>（今日 0/36）｜ 回信 <b>0 新</b>（IMAP 120；实质 25 封/24 人 ≈6.08% + 婉拒 4 + 自动 1 = 29/28 ≈7.06%）｜ 每日译介 <b>0 / 2</b> ｜ 每日视频 <b>0 / 1</b></div>
+  <div class="meta">数据源：arXiv API（<code>export.arxiv.org</code>，r531 15/15 查询 <code>HTTP 200</code> + XML + 真实 <code>published</code>；<code>window_mode=override</code> 96h，kept 289 / dropped 283；5 篇 PDF <code>200</code> + <code>%PDF-</code> + <code>pdftotext</code> 可解析）· B 轨（r531）：OpenAlex 3/3 <code>200</code>（#1188 1397；#1189 1112；#1190 1385）+ Crossref 1/3 <code>200</code>（#1189 690；#1188 无 DOI；#1190 429）+ Semantic Scholar 2/3 <code>200</code>（#1188 1207；#1190 1069；#1189 429）+ PDF 3/3 <code>200</code> · 生成时间：2026-12-25 00:0x CST ｜ 共 5 篇 A 轨推荐 + 3 篇 B 轨经典（#1188–#1190）</div>
+</header>
+<div class="note">⚠️ <b>推荐 = 待读线索，非结论</b>。所有论文数字均为<b>作者自报</b>，本线<b>未复现</b>；A 轨每条 abs 均实测 <code>HTTP 200</code> + XML + 真实 <code>published</code>（铁律「200 ≠ 有料」）；PDF 已下载 v1 并按 <code>pdftotext</code> 核对摘要/数字。B 轨被引数 OpenAlex / Crossref / Semantic Scholar 三源（查询日 2026-12-25，禁跨源比较）；r531 三源：#1188 OA 1397 / CR 无精确记录〔ICLR 2018 无 DOI；arXiv DOI 404〕/ S2 1207；#1189 OA 1112〔CVPR 正式记录；preprint 155 不合并〕/ CR 690 / S2 429；#1190 OA 1385 / CR 429 / S2 1069；PDF 3/3 已取（11 / 9 / 13 页）。图/数字引用请注明原论文出处。</div>
+
+<h3 class="sec">A 轨 · 今日推荐（5 / 5）</h3>
+
+<div class="card">
+  <h2>1. The Data Foundations of Multimodal Intelligence: Part 1 Constructing Text and Visual Data for Pretraining and Mid-training</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>综述「文本 + 视觉数据如何为预训练与 mid-training（含 continued pretraining 与 annealing）供应不同监督」：文本覆盖网页、专业文档、书籍、代码与合成语料，再延伸到多语言对齐、长上下文样本与交互轨迹；视觉覆盖图文交错文档与视频的采集，以及从它们派生 caption、空间标注与多图任务的方式。逐类区分「复用源材料」与「复用方法」，重建常见处理步骤，并比较各数据集的目标与验证程序，以回答仅看语料统计无法确定的问题：合成文本是否增加独立证据、评测数据是否已排除、哪些材料可再分发、模型对各模态的暴露程度。</td></tr>
+    <tr><th>作者/机构</th><td>Di Yin · Junru Lu · Xinyi Dai 等 8 位（+ Lingfeng Qiao · Yunjia Xi · Qinglong Zhang · Yun Liu · Zhijun Chen；Tencent YouTu Lab / Independent Researcher；前 4 共同一作）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-23（v1；226 页 / 121,605 词）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.CL</code> · <span class="tag">借鉴</span> · 多模态语料 / 预训练与 mid-training / 数据复用 / 可复现处理</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.39124v1">arxiv.org/abs/2612.39124</a></td></tr>
+    <tr><th>推荐理由</th><td>直接服务 <b>data / pretrain / vision</b>：① 把「同源数据不同监督」作为数据卡的一等公民，适合检查我们的预训练/mid-training 配方；② 强调 verification procedures 与可再分发性；③ 226 页综述可作数据选型与审计清单；作者自报、未复现。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>2. LLaVA-OneVision-2.5: Towards Codec-Native Full-Frame-Rate Streaming Intelligence</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>提出 LLaVA-OneVision-2.5（OV2.5）4B 与 9B 多模态模型：用基于视频码流的 Adaptive Peak-Canvas（APC）在固定视觉 token 预算内覆盖全空间，并用 fork-and-commit 双工架构统一离线与最高 30 fps 流式视频理解；OV2.5-9B 在 22/23 离线视频基准超过 Qwen3.5-9B，10 个基准上以 2.3–24.1× 更少视觉 token 达到或超过其最佳；OVO-Bench 总分 72.0（MOSS-VL-11B 70.2），RefSpatial-Bench 61.4 vs 40.0（+21.4）；1 fps 输入下 2,048-token 回答的峰值帧延迟从 25.2s 降到 187ms；代码/数据/权重开放。</td></tr>
+    <tr><th>作者/机构</th><td>Yin Xie · Yunyao Yan · Weisong Liu 等 37 位（Glint Lab / MVP Lab）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-23（v1；21 页 / 18,260 词）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.CV</code> · <span class="tag">借鉴</span> <span class="tag sci">科普</span> · 多模态 / 流式视频 / codec tokenization / 4B–9B / 在线感知</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.38897v1">arxiv.org/abs/2612.38897</a></td></tr>
+    <tr><th>推荐理由</th><td>直接服务 <b>vision / SLM / harness / zhulong</b>：① 全帧率流式与离线共享权重，适合评估「在线感知 + 低延迟」；② token 预算与码流代价挂钩（APC）；③ 明确报峰值帧延迟与 token 压缩倍数；作者自报、未复现。</td></tr>
+  </table>
+  <details class="news-ready">
+    <summary>📰 news_ready · 可发头条</summary>
+    <ul>
+      <li><b>大众标题</b>：AI 看视频再也不用逐帧硬算：延迟从 25 秒降到 0.2 秒</li>
+      <li><b>一句话事实</b>：LLaVA-OneVision-2.5 用视频码流选关键块并支持最高 30 fps 流式理解，2,048-token 回答的峰值帧延迟由 25.2s 降至 187ms。</li>
+      <li><b>可用数字</b>：4B 与 9B 两个尺寸、最高 30 fps → 摘要（PDF 第 1 页）；22/23 离线视频基准超 Qwen3.5-9B、10 个基准以 2.3–24.1× 更少视觉 token 达到或超过 → 摘要（PDF 第 1 页）；OVO-Bench 72.0 vs 70.2、RefSpatial-Bench 61.4 vs 40.0 → 摘要（PDF 第 1 页）；峰值帧延迟 25.2s→187ms（1 fps、2,048-token 回答）→ 摘要（PDF 第 1 页）。作者自报，未复现。</li>
+      <li><b>配图</b>：论文中 APC / fork-and-commit 架构图（参见 PDF 首页/正文）；引用请标注出处：Yin Xie et al., LLaVA-OneVision-2.5, arXiv 2612.38897。</li>
+      <li><b>一手信源</b>：Glint Lab / MVP Lab · Yin Xie / Yunyao Yan / Weisong Liu 等 37 位 · <a href="https://arxiv.org/abs/2612.38897">arXiv abs</a></li>
+      <li><b>话题点</b>：刷短视频的 AI 助手要「边看边答」，以前等一帧就要几十秒，现在压到 0.2 秒级。</li>
+      <li><b>不适合发的理由</b>：无（但为预印本、作者自报未复现；延迟数字依赖 1 fps 输入与 2,048-token 回答条件）。</li>
+    </ul>
+  </details>
+</div>
+
+<div class="card">
+  <h2>3. AnaGlyph: Contrastive Representation Learning for a Topology-Aware LLM on Analog Circuit Netlists</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>针对 SPICE 原生模拟电路网表的「功能在拓扑与器件角色、语言模型只见 token 序列」的表征错配，AnaGlyph 用拓扑对比学习 + 网表-文本对齐 + response-only 语言建模适配 Qwen3-14B 解码器；把 1,045 条电路记录扩展为约 58k 对比视图与 8k 文本工件。相对仅 SFT：拓扑等价 F1 10.8%→62.9%、意图检索 R@1 12.4%→35.8%、NetlistQA 可靠准确率 65.9%→83.7%；16 个训练内电路族生成 pass@1 40.3%→57.8%；合法功能改动对排序 21/24 正确；独立撰写问题 79.2% vs SFT 64.6%；已发表 IEEE TCAD early access（DOI 10.1109/TCAD.2026.3765885）。</td></tr>
+    <tr><th>作者/机构</th><td>Mohsen Ahmadzadeh · Jiaqi Wang · Georges Gielen（ESAT-MICAS, KU Leuven）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-23（v1；13 页 / 10,243 词）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.LG</code>（<code>cs.AR</code>）· <span class="tag">借鉴</span> · EDA / 模拟电路 / SPICE 网表 / 拓扑对比学习 / LLM</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.38761v1">arxiv.org/abs/2612.38761</a></td></tr>
+    <tr><th>推荐理由</th><td>直接服务 <b>designflow / zhulong / posttrain / data</b>：① 把「拓扑不变、文本大变」的增广作为对比学习正视图，适合复用到版图/网表任务；② 同时报拓扑等价、检索、QA 与生成 pass@1 四类指标；③ 明确「拓扑破坏但文本相似」的负样本；作者自报、未复现。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>4. The Harness: One Agent Harness for Anything that Acts</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>提出 The Harness：一个开放平台把基础模型变成任意本体的策略，决策顺序固定为「代码 → 学习到的动作模型 → 语言模型」——模型写程序去感知、行动并自检，程序把学习动作模型当受限技能调用，agent 写的 guard 每步本地反应（不查模型），固定 shield 检查每个命令；模型/技能/工具/本体/基准通过配置接入。Max 设置下在 34 个非 Open RoboDojo 任务四维得 72.12 Score（64.58% SR），OSWorld 59.4%（比纯 GUI 策略 46.4% +13.0pp），Minecraft 空背包/未见种子/零游戏命令单局 46 分 02 秒无死亡击败末影龙，reflex tree 中位响应 0.001s vs 模型回复中位 2.25s。</td></tr>
+    <tr><th>作者/机构</th><td>Sihan Xu · Zilin Wang · Hui Shen 等 15 位（University of Michigan / NTU / EPFL / Princeton / UVA / LMMs-Lab）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-23（v1；37 页 / 16,317 词）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.AI</code>（<code>cs.CV</code>）· <span class="tag">借鉴</span> <span class="tag sci">科普</span> · agent harness / 具身与 computer-use / 分层控制 / 安全护栏</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.39739v1">arxiv.org/abs/2612.39739</a></td></tr>
+    <tr><th>推荐理由</th><td>直接服务 <b>harness / zhulong / designflow</b>：① 「代码优先 + 有界技能 + 本地 guard + 固定 shield」把延迟、成本、安全分层；② 同时报 RoboDojo/OSWorld/Minecraft 三类跨域证据；③ reflex tree vs 模型回复延迟差 3 个数量级，适合做 harness 开销账；作者自报、未复现。</td></tr>
+  </table>
+  <details class="news-ready">
+    <summary>📰 news_ready · 可发头条</summary>
+    <ul>
+      <li><b>大众标题</b>：一个框架让 AI 同时开电脑、控机械臂、通关《我的世界》</li>
+      <li><b>一句话事实</b>：The Harness 用「代码→动作模型→语言模型」分层，在 OSWorld 达 59.4%，并在《我的世界》46 分 02 秒单局击败末影龙。</li>
+      <li><b>可用数字</b>：34 个非 Open RoboDojo 任务 72.12 Score（64.58% SR）→ 摘要（PDF 第 1 页）；OSWorld 59.4% vs 46.4%（+13.0pp）→ 摘要（PDF 第 1 页）；Minecraft 空背包/未见种子/零游戏命令 46 分 02 秒无死亡 → 摘要（PDF 第 1 页）；reflex tree 中位 0.001s vs 模型回复中位 2.25s → 摘要（PDF 第 1 页）。作者自报，未复现。</li>
+      <li><b>配图</b>：论文中 The Harness 分层控制流程图（参见 PDF 首页/正文）；引用请标注出处：Sihan Xu et al., The Harness, arXiv 2612.39739。</li>
+      <li><b>一手信源</b>：University of Michigan / NTU / EPFL / Princeton / UVA / LMMs-Lab · Sihan Xu / Zilin Wang / Hui Shen 等 15 位 · <a href="https://arxiv.org/abs/2612.39739">arXiv abs</a></li>
+      <li><b>话题点</b>：同一个 AI 框架既能操作电脑又能控机器人还能打游戏通关，背后是「先写代码、再用模型」的工程思路。</li>
+      <li><b>不适合发的理由</b>：无（但为预印本、作者自报未复现；Minecraft 为单次运行，需注明非平均成绩）。</li>
+    </ul>
+  </details>
+</div>
+
+<div class="card">
+  <h2>5. EditRL: Adapting Coding Agents to Proprietary Code with Static Analysis and Execution Feedback</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>提出 EditRL：从真实开发者-智能体会话挖编辑任务，为每任务合成测试并验证「参考编辑前失败、后通过」，用「类型检查器静态检查 + 合成测试动态检查」双重奖励做 agentic RL；两个信号互补（静态查未执行路径上的非法 API 调用，动态只覆盖实际执行路径）。在一个大型工业 monorepo 的保留编辑任务上，双检查通过率 71.7%→85.4%（比 Muse Spark 1.3 高 8.9 个点，且用更少 token），增益随编辑规模增大（最大编辑 +17.4 点）；消融显示联合信号 pass@1 增益约为只静态的 2 倍、只执行的 4 倍。</td></tr>
+    <tr><th>作者/机构</th><td>Vijayaraghavan Murali · Shubham Ugare · Pengcheng Yin · Satish Chandra（Meta DevInfra / Meta TBD）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-23（v1；15 页 / 8,972 词）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.SE</code>（<code>cs.AI</code>）· <span class="tag">借鉴</span> · coding agent / agentic RL / 静态分析 / 执行反馈 / 私有代码库</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.39703v1">arxiv.org/abs/2612.39703</a></td></tr>
+    <tr><th>推荐理由</th><td>直接服务 <b>posttrain / harness / data / zhulong</b>：① 无双检查的私有代码 RL 奖励设计，静态+动态互补可复用；② 从真实会话挖任务并合成 fail-before/pass-after 测试；③ 报随编辑规模增益与消融倍数，防只看均值；作者自报、未复现。</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">B 轨 · 经典论文（r531 +3 → 1190 · #1188–#1190）</h3>
+<div class="card">
+<h4>#1188 · Don't Decay the Learning Rate, Increase the Batch Size（Smith · Kindermans · Ying · Le · 用增大 batch 替代学习率衰减）</h4>
+<table class="lines">
+<tr><th>作者 / 机构</th><td>Samuel L. Smith · Pieter-Jan Kindermans · Chris Ying（共 4 位；+ Quoc V. Le）；论文时 Google Brain（PDF 首页；2017 明文旧邮箱 <code>{slsmith, pikinder, chrisying, qvl}@google.com</code>，仅记录不用于联系）</td></tr>
+<tr><th>年份 / 出处</th><td>2018 · ICLR 2018 · 无会议 DOI · arXiv:1711.00489v2（2017-11-01 / v2 2018-02-24）· arXiv DOI <code>10.48550/arXiv.1711.00489</code></td></tr>
+<tr><th>被引数</th><td>OpenAlex <b>1397</b>（W2766164908；preprint；2026-12-25）/ Crossref 无精确记录（ICLR 2018 无 DOI；arXiv DOI 404；2026-12-25）/ Semantic Scholar <b>1207</b>（ICLR；2026-12-25；禁跨源比较）— ≥500</td></tr>
+<tr><th>一句话贡献</th><td>据摘要/PDF：用<b>增大 batch size</b> 替代<b>衰减学习率</b>，在 SGD / SGD+momentum / Nesterov / Adam 上得到同 epoch 的等效训练与测试曲线但参数更新更少；进一步按 <code>B ∝ ε</code> 增 lr、按 <code>B ∝ 1/(1−m)</code> 增动量可再减更新次数（后者略降精度）。CIFAR-10 Wide ResNet 16-4：原始 ~80,000 更新 94.3% → 增 batch ~29,000 更新 94.4% → 增初始 lr（0.5 / B0=640）&lt;6,500 更新 94.5% → 增动量（0.98 / B0=3200）&lt;2,500 更新但 93.3%；ImageNet Inception-ResNet-V2：更新 &gt;14,000 → &lt;6,000，精度 78.7/77.8% vs 78.1/76.8%；ResNet-50 on TPU：76.1% 验证精度 &lt;30 分钟（batch 8192→16384）。</td></tr>
+<tr><th>与我们工作的关系</th><td><b>pretrain（主）</b> 大 batch 训练与 lr/动量缩放替代 lr decay；<b>zhulong（主）</b> 必设 (a) lr-decay vs batch-increase；(b) B ∝ ε；(c) B ∝ 1/(1−m)；(d) 报 epoch 与 parameter updates 两套口径；(e) 精度-更新步数曲线。<b>harness（次）</b> 评测须同时报 epoch 与更新数。<b>posttrain（次）</b> 大 batch 微调。<b>SLM（次）</b> 小模型大 batch 训练。data / vision / designflow：无直接建议（显式写「无」）。</td></tr>
+<tr><th>核验</th><td>条目级查重 0；OpenAlex <code>200</code>（1397；W2766164908）；Crossref 无精确记录（ICLR 无 DOI）；S2 <code>200</code>（1207）；PDF arXiv v2 <code>200</code>（711,862 B / 11 页 / 6,013 词；<code>%PDF-</code> + <code>pdftotext</code>）；arXiv abs <code>200</code>。</td></tr>
+</table>
+</div>
+<div class="card">
+<h4>#1189 · Fast Algorithms for Convolutional Neural Networks（Lavin · Gray · Winograd 最小滤波算法加速小卷积核）</h4>
+<table class="lines">
+<tr><th>作者 / 机构</th><td>Andrew Lavin · Scott Gray（共 2 位）；论文时 Nervana Systems（PDF 首页；明文 2015 邮箱 <code>alavin@acm.org</code> / <code>sgray@nervanasys.com</code>，仅记录不用于联系）</td></tr>
+<tr><th>年份 / 出处</th><td>2016 · CVPR 2016 pp.<b>4013–4021</b>〔OpenAlex / Crossref〕· DOI <code>10.1109/CVPR.2016.435</code> · arXiv:1509.09308v2（2015-09-30 / v2 2015-11-10）</td></tr>
+<tr><th>被引数</th><td>OpenAlex <b>1112</b>（W2172654076；CVPR 2016 正式记录；2026-12-25；另 arXiv 预印本记录 W2949245006 155 不合并）/ Crossref <b>690</b>（DOI 查询；2026-12-25）/ Semantic Scholar 未取得（429；2026-12-25；禁跨源比较）— ≥500</td></tr>
+<tr><th>一句话贡献</th><td>据摘要/PDF：把 Winograd 最小滤波算法用于小卷积核：<code>F(2×2,3×3)</code> 用 4×4=16 次乘法（直接卷积 36 次，算术复杂度 <b>2.25×</b> 降低）、<code>F(4×4,3×3)</code> 用 6×6=36 次（直接 144，<b>4×</b>）；给出 1D/2D 变换矩阵与嵌套构造，并在 GPU 上实现（Titan X vs cuDNN v3，VGG E）：fp32 在 N=1 快 <b>2.26×</b>、N=64 快 <b>1.48×</b>，N=16 达 <b>9.49 TFLOPS</b>；fp16 N=64 达 <b>10.28 TFLOPS</b>；融合实现无全局 workspace（FX 变体 ≤16 MB），而 cuDNN FFT 最多用 2.6 GB；`F(2×2,3×3)` 最大元素误差略优于直接卷积。</td></tr>
+<tr><th>与我们工作的关系</th><td><b>vision（主）</b> 小 3×3 卷积的算术复杂度下界与 tile 选择；<b>SLM（主）</b> 小 batch/端侧高吞吐；<b>zhulong（主）</b> 必设 (a) direct vs F(2×2,3×3) vs F(4×4,3×3)；(b) batch size 1–64；(c) fp32 vs fp16；(d) 最大元素误差；(e) 全局 workspace。<b>designflow（次）</b> 卷积算子映射、tile 与 workspace 约束；<b>pretrain（次）</b> 卷积骨干预训练成本。<b>harness（次）</b> 吞吐口径须固定 GPU/时钟/数值精度。data / posttrain：无直接建议（显式写「无」）。</td></tr>
+<tr><th>核验</th><td>条目级查重 0；OpenAlex <code>200</code>（1112；W2172654076）；Crossref <code>200</code>（690；CVPR DOI）；S2 未取得〔429〕；PDF arXiv v2 <code>200</code>（155,322 B / 9 页 / 6,345 词；<code>%PDF-</code> + <code>pdftotext</code>）；arXiv abs <code>200</code>。</td></tr>
+</table>
+</div>
+<div class="card">
+<h4>#1190 · PyTorch FSDP: Experiences on Scaling Fully Sharded Data Parallel（Zhao · Gu · Varma 等 18 位 · 全分片数据并行）</h4>
+<table class="lines">
+<tr><th>作者 / 机构</th><td>Yanli Zhao · Andrew Gu · Rohan Varma 等 18 位（+ Liang Luo · Chien-Chin Huang · Min Xu · Less Wright · Hamid Shojanazeri · Myle Ott · Sam Shleifer · Alban Desmaison · Can Balioglu · Pritam Damania · Bernard Nguyen · Geeta Chauhan · Yuchen Hao · Ajit Mathews · Shen Li）；论文时 Meta AI（PDF 首页；明文 <code>@meta.com</code> 邮箱，仅记录不用于联系）</td></tr>
+<tr><th>年份 / 出处</th><td>2023 · PVLDB <b>16</b>(12):<b>3848–3860</b>〔OpenAlex / PDF PVLDB 引用格式〕· DOI <code>10.14778/3611540.3611569</code> · arXiv:2304.11277v2（2023-04-21 / v2 2023-09-12）</td></tr>
+<tr><th>被引数</th><td>OpenAlex <b>1385</b>（W4386768656；article；2026-12-25）/ Crossref 未取得（429；2026-12-25）/ Semantic Scholar <b>1069</b>（VLDB 2023；2026-12-25；禁跨源比较）— ≥500</td></tr>
+<tr><th>一句话贡献</th><td>据摘要/PDF：系统阐述 PyTorch FSDP 的工业级全分片数据并行：把参数/梯度/优化器状态按 FlatParameter 分片，前/反向按需 all-gather、反向 reduce-scatter，优化器状态始终分片；含延迟初始化、混合分片、通信-计算重叠、backward prefetch、rate limiter 与内存管理。在 T5-611M/2B/11B、minGPT-175B 与 DHEN 推荐模型（768B 稀疏 + 550M 稠密）上、8–512 张 A100 80GB（2Tb/s RoCE）：DDP 在 &gt;2.28B 即 OOM，FSDP 可容 11B 并随 BF16 显著提 TFLOPS；GPT-175B 反向预取约 <b>+18%</b> 加速；对 512 GPU 呈近线性 TFLOPS 扩展；FSDP 的显存-吞吐权衡由分片粒度 F 控制。</td></tr>
+<tr><th>与我们工作的关系</th><td><b>pretrain（主）</b> 大模型训练显存/吞吐的 sharding、overlap、rate limiter；<b>zhulong（主）</b> 必设 (a) DDP vs full sharding vs hybrid sharding；(b) 开/关 backward prefetch；(c) 开/关 rate limiter；(d) BF16 vs FP32；(e) GPU 数 8→512 的 TFLOPS 与峰值显存曲线。<b>harness（次）</b> 固定配置与失败边界（DDP OOM 阈值）作为可复现口径；<b>designflow（次）</b> 分片策略与互联拓扑的配置化。<b>posttrain（次）</b> 大模型微调内存。<b>SLM（次）</b> 分片策略对小模型可退化为 DDP。<b>data / vision</b>：无直接建议（显式写「无」）。</td></tr>
+<tr><th>核验</th><td>条目级查重 0；OpenAlex <code>200</code>（1385；W4386768656）；Crossref 未取得〔429〕；S2 <code>200</code>（1069）；PDF arXiv v2 <code>200</code>（1,032,702 B / 13 页 / 11,338 词；<code>%PDF-</code> + <code>pdftotext</code>）；arXiv abs <code>200</code>。</td></tr>
+</table>
+</div>
+
+<h3 class="sec">对各线的可执行建议（6 线 · r531 增量）</h3>
+<div class="card">
+<table class="lines">
+<tr><th>线</th><th>可执行建议</th></tr>
+<tr><td><b>pretrain</b></td><td>① 把「Don't Decay」加入大 batch 训练对照：固定 epoch 下把 lr decay 换成 batch 递增（<code>B ∝ ε</code>，动量轴 <code>B ∝ 1/(1−m)</code>），同时报 parameter updates 与精度（#1188）；② FSDP 消融固定 DDP / full sharding / hybrid sharding，并单报 backward prefetch（GPT-175B +18%）与 BF16 收益（#1190）；③ Data Foundations 的数据卡审计四问（合成文本是否独立证据、评测数据是否排除、可再分发性、模态暴露）纳入预训练/mid-training 配方评审。</td></tr>
+<tr><td><b>posttrain</b></td><td>① EditRL 的「静态类型检查 + 合成测试执行」双奖励可复用到私有代码微调；必须做单信号消融（联合 ≈2× 静态 / 4× 执行）（#2612.39703）；② AnaGlyph 的拓扑对比学习 + netlist-text 对齐可作领域后训练范式（#2612.38761）；③ 大 batch 微调场景可查 #1188 的 lr/batch/动量换算。</td></tr>
+<tr><td><b>vision</b></td><td>① OV2.5 的 codec 驱动 APC（按码流代价选 token）与 fork-and-commit 双工架构可作为流式视频基线，必报峰值帧延迟 + 视觉 token 压缩倍数（#2612.38897）；② 卷积层基线补 Winograd <code>F(2×2,3×3)</code> vs 直接卷积的算术复杂度/吞吐/误差三件套（#1189）；③ 视觉数据卡按 Data Foundations 区分「复用源材料 vs 复用方法」。</td></tr>
+<tr><td><b>harness</b></td><td>① The Harness 的分层决策顺序（代码 → 学习策略 → 语言模型）+ 本地 guard + 固定 shield，可作 agent 开销与安全审计模板（#2612.39739）；② EditRL 证明「静态 + 动态」互补：harness 只跑通测试还不够，须同时跑类型/静态检查（#2612.39703）；③ OV2.5 延迟口径（峰值帧延迟、token 预算）与 FSDP 的 DDP OOM 边界都可作评测卡固定协议。</td></tr>
+<tr><td><b>data</b></td><td>① Data Foundations 的「同源数据不同监督」框架：抽取表格为散文会丢单位、检索结果留上下文≠训练模型预测它，须在数据卡中写明（#2612.39124）；② AnaGlyph 的「改名/乱序=正视图、开路/短路/引脚反接=拓扑破坏负样本」可造 EDA 语料对比对（#2612.38761）；③ EditRL 从真实开发者-智能体会话挖任务并合成 fail-before/pass-after 测试，可作为数据构建流程（#2612.39703）。</td></tr>
+<tr><td><b>zhulong</b></td><td>① 消融表新增三组硬条件：lr-decay vs batch-increase（#1188）、direct vs Winograd tile（#1189）、DDP vs FSDP full/hybrid + prefetch + BF16（#1190）；② 任何吞吐/延迟结论同时报 batch size、更新步数与显存；③ OV2.5 的「token 预算固定下的覆盖率」可借用为「预算固定下的能力对照」。</td></tr>
+<tr><td><b>designflow</b></td><td>① AnaGlyph 的拓扑等价 F1 / 意图检索 R@1 / NetlistQA 可靠准确率 / 生成 pass@1 四指标可作模拟电路/网表任务评测模板（#2612.38761）；② Winograd 的 tile/transform 代价模型与 workspace 限制（cuDNN FFT 2.6 GB vs 融合 0）+ FSDP 的显存-吞吐权衡可作 EDA/系统设计参考（#1189/#1190）；③ The Harness 的「固定 shield 检查每个命令」可作为设计流程安全护栏类比。</td></tr>
+</table>
+</div>
+
+<h3 class="sec">附 · 本轮检索与核验（r531 · 00:00 时窗）</h3>
+<div class="card">
+<table class="lines">
+<tr><th>项目</th><th>结果</th></tr>
+<tr><td>检索</td><td><code>arxiv_fetch.py --fetch --json --seen research/SEEN.md --window-hours 96</code>；15/15 查询 <code>HTTP 200</code> + <code>application/atom+xml</code>；<code>window_mode=override</code> 96h；kept 289 / dropped 283；5 篇与 SEEN / papers.jsonl / TOP_K.jsonl / 近 7 天 daily 查重 0。</td></tr>
+<tr><td>A 轨 PDF</td><td>abs 5/5 <code>200</code>；PDF 5/5 <code>HTTP 200</code> + <code>%PDF-</code> + <code>pdftotext</code>：#2612.39124 226 页 / 121,605 词；#2612.38897 21 页 / 18,260 词；#2612.38761 13 页 / 10,243 词；#2612.39739 37 页 / 16,317 词；#2612.39703 15 页 / 8,972 词（前 4 篇 &gt;5MB 仅 /tmp，不入 git）。</td></tr>
+<tr><td>B 轨三源</td><td>OpenAlex 3/3 <code>200</code>（#1188 1397 / #1189 1112 / #1190 1385；查询日 2026-12-25，禁跨源比较）；Crossref 1/3 <code>200</code>（#1189 690；#1188 ICLR 无 DOI；#1190 429）；Semantic Scholar 2/3 <code>200</code>（#1188 1207 / #1190 1069；#1189 429）；PDF 3/3 <code>200</code>（11 / 9 / 13 页）。</td></tr>
+<tr><td>发信 / 回信</td><td>发信 +0 → 412（今日 0/36；守 §4.5：新 A 五篇/新 B 三篇均无 xianlun 中文版，未做新译传 ⇒ 不发信）；IMAP 只读 INBOX <b>120</b>（较 r530 的 121 −1：邮箱清理/重编号；msg117 Kevin Skadron 已记，msg118/119/120 为 Medium/arXivComment/Ultralytics 营销）⇒ 0 新实质回信；实质 <b>25 封/24 人 ≈6.08%</b> + 婉拒 4 + 自动 1 = <b>29 封/28 人 ≈7.06%</b>（29/412）；退信 27、无应答(&gt;14d) 32、未到期 323 ⇒ 412 ✔。</td></tr>
+<tr><td>每日译介 / 视频</td><td>每日译介今日 0/2 待办（<code>0807.3917v1</code> 仍 BLOCKED 缺 <code>pstricks.tex</code>）；每日视频今日 0/1 待办。</td></tr>
+</table>
+</div>
+
+<footer>
+  research 线 · <code>research/daily/2026-12-25.html</code> ｜ ⚠️ 推荐 = 待读线索，非结论；数字为作者自报、本线未复现 ｜ 生成：2026-12-25 00:0x CST（r531）
+</footer>
+</div>
+</body>
+</html>
