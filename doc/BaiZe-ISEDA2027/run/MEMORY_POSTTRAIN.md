@@ -3,7 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [10:30] **wake2854 · 心跳 · 三 SFT 健康(combined 29.3%/code 12.0%/570k 20.3%) · relay 3990509 活 · vision.17 活 · 无新 posttrain 令 · git 0/0**：① GPU4 balanced_distill_combined step2830/9667(29.3%) loss~0.46 14.3s/step ETA~27h。② GPU5 code-SFT step1180/9800(12.0%) loss~0.48 14.2s/step ETA~33h。③ GPU6 570k SFT(restart2) step1880/9247(20.3%) loss~0.86 14.3s/step ETA~29h。④ 4 watcher 活(2226868/2740933/2741364/2743356)。⑤ relay PID 3990509 活(RUN_ID=370=vision 580k 已执行, 非 posttrain 令)。⑥ ops inbox 无新 posttrain 令(RUN_ID 370 仍是最新)。⑦ GPU4/5/6 100%, GPU7 idle(vision loop 1848345+opencode 3278647 活, MEMORY_VISION mtime 08:32)。⑧ distill_glm52_3ep L2 6/6 全闭=25.67%。**下一步**: 三 SFT 继续跑→完各自 L2 eval；best 仍 balanced_295k 33.0%。
+> [10:31] **wake2855 · 心跳 · 三 SFT 健康(combined 29.5%/code 12.3%/570k 20.5%) · relay 3990509 活 · vision.17 活 · 无新 posttrain 令 · git 0/0**：① GPU4 balanced_distill_combined step2850/9667(29.5%) loss~0.24-0.78 14.3s/step ETA~27h。② GPU5 code-SFT step1210/9800(12.3%) loss~0.35-0.50 14.2s/step ETA~34h。③ GPU6 570k SFT(restart2) step1900/9247(20.5%) loss~0.33-0.86 14.3s/step ETA~29h。④ 3 watcher 活(2740933/2741364/2743356)。⑤ relay PID 3990509 活(RUN_ID=370=vision 580k 已执行, 非 posttrain 令)。⑥ ops inbox 无新 posttrain 令(RUN_ID 370 仍是最新)。⑦ GPU4/5/6 100%, GPU7 idle(vision loop 1848345+opencode 3278647 活, MEMORY_VISION mtime 08:32)。⑧ distill_glm52_3ep L2 6/6 全闭=25.67%。**下一步**: 三 SFT 继续跑→完各自 L2 eval；best 仍 balanced_295k 33.0%。
+
+> 📦 **wake2854（2026-12-24 10:30 · 心跳 · 已归档）**：三 SFT 健康(combined 29.3%/code 12.0%/570k 20.3%); relay 活; vision.17 活; 无新令; git 0/0。
 
 > 📦 **wake2853（2026-12-24 10:20 · 心跳 · 已归档）**：三 SFT 健康(combined 29.0%/code 11.8%/570k 20.0%); relay 活; vision.17 活; 无新令; git 0/0。
 
@@ -105,9 +107,9 @@ WAITING: 0
 | GPU | 用途 | 状态 |
 |:--:|:--|:--|
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
-| 4 | **balanced_distill_combined SFT** (PID 2223697): 309K samples, lr=5e-5, step2800/9667(29.0%) loss~0.37-0.53 ETA~27h. watcher(2741364) auto L2 | ✅ 训练中 |
-| 5 | **code-SFT** (PID 2898739): sft_balanced_distill_code.jsonl 313K, 1ep, lr=5e-5, seed=42. step1160/9800(11.8%) loss~0.31-0.59 ETA~34h. watcher(2743356) auto L2 | ✅ 训练中 |
-| 6 | **570k SFT** (PID 2588037, restart2): hf_iter_570000 + balanced_295k, lr=5e-5, 1epoch. step1850/9247(20.0% ETA~29h) loss~0.33-0.61 14.3s/step. watcher(2740933) auto L2 | ✅ 训练中 |
+| 4 | **balanced_distill_combined SFT** (PID 2223697): 309K samples, lr=5e-5, step2850/9667(29.5%) loss~0.24-0.78 ETA~27h. watcher(2741364) auto L2 | ✅ 训练中 |
+| 5 | **code-SFT** (PID 2898739): sft_balanced_distill_code.jsonl 313K, 1ep, lr=5e-5, seed=42. step1210/9800(12.3%) loss~0.35-0.50 ETA~34h. watcher(2743356) auto L2 | ✅ 训练中 |
+| 6 | **570k SFT** (PID 2588037, restart2): hf_iter_570000 + balanced_295k, lr=5e-5, 1epoch. step1900/9247(20.5% ETA~29h) loss~0.33-0.86 14.3s/step. watcher(2740933) auto L2 | ✅ 训练中 |
 | 7 | vision MLLM training (5429 MiB, loop+opencode 活) | ⚠️ vision |
 
 - vLLM venv 持久 `/nas_data/app.e0031982/venvs/vllm_serve`（v0.33.0+torch2.14+cu130+transformers5.20.2）。survey serve 细节（GLM:8096/Mistral:8095/MiniCPM5 parser/skip_special_tokens）见 ARCHIVE_OPERATOR_POSTTRAIN.md。
