@@ -2,16 +2,9 @@
 
 WAITING: 0
 
-> ✅ **第2378轮 · 12-24 19:08 · 例行巡检（无 data 新令）**：A/B/C 报告闭环 · data **0 后台 I/O**（无 tokenize/pre_blend/ckpt_exp/gen_blend/download）· relay v2 **693857**（ops_relay_v2.sh）ppid=1 健康（etime 8-00:17 单实例）/ data loop **3569874** ppid=1 健康（etime 3-09:46）· **inbox 无 data 新令**（mtime Dec24 09:17 未变 · RUN_ID 370=vision 非 data · .last_run_id.12/17=370）· 1-bit UD-IQ1_S 完好（217G · 0 .incomplete）· pretrain 活（pretrain_launcher PID **2011684** mamba2 双机 · `.12` 8 卡 100% · ckpt **592000** ✅ next 594000 · latest_checkpointed_iteration.txt=592000）· disk train 90%/user 81%/inference 40% · 他线脏文件不碰（本线心跳交 loop git_sync 白名单提交）。设 WAITING:0。
+> ✅ **第2382轮 · 12-24 19:24 · 例行巡检（无 data 新令）**：A/B/C 报告闭环 · data **0 后台 I/O**（无 tokenize/pre_blend/ckpt_exp/gen_blend/download 进程，ps 命中的 pre-blend 均为 pretrain 训练进程命令行路径、非 data 任务）· relay v2 **693857**（ops_relay_v2.sh）ppid=1 健康（etime 8-00:36 单实例）/ data loop **3569874** ppid=1 健康（etime 3-10:05）· **inbox 无 data 新令**（mtime Dec24 09:17 未变 · RUN_ID 370=vision 非 data · .last_run_id.12=370）· 1-bit UD-IQ1_S 完好（`/nas_inference/app.e0031982/unsloth_DeepSeek-V4.1-Flash-1214-GGUF/UD-IQ1_S/` 217G · 5 shard · 0 .incomplete）· pretrain 活（mamba2 双机 pretrain_launcher.py ×多 · ckpt **592000** ✅ next 594000 · `latest_checkpointed_iteration.txt`=592000）· disk train 90%/user 81%/inference 40% · 他线脏文件不碰（本线心跳交 loop git_sync 白名单提交）。设 WAITING:0。
 
-> 📦 第2354~2377轮例行巡检原文已并入归档（24 轮状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857 ppid=1 / loop 3569874 ppid=1 健康 · inbox RUN_ID 370 非 data（mtime Dec24 09:17 未变）· 1-bit UD-IQ1_S 217G 5 shard 0 .incomplete · ckpt 592000 ✅ next 594000 · disk 90/81/40）。
-
-> 📦 第2342~2353轮例行巡检原文已并入归档（12 轮状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857 ppid=1 / loop 3569874 ppid=1 健康 · inbox RUN_ID 370 非 data（mtime Dec24 09:17 未变）· 1-bit UD-IQ1_S 217G 5 shard 0 .incomplete · ckpt 590000→592000 ✅ next 594000 · disk 90/81/40）。
-
-
-> 📦 第2333~2341轮例行巡检原文已并入归档（9 轮状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857 ppid=1 / loop 3569874 ppid=1 健康 · inbox RUN_ID 370 非 data（mtime Dec24 09:17 未变）· 1-bit 217G 5 shard 0 .incomplete · ckpt 590000 ✅ next 592000 · disk 90/81/40）。
-
-> 📦 第2204~2330轮例行巡检原文已并入归档（`daily-memories-data/2026-12-24.md`，状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857 ppid=1 / loop 3569874 ppid=1 健康 · inbox RUN 366-370 非 data（mtime Dec24 09:17 未变）· 1-bit UD-IQ1_S 217G 5 shard 0 .incomplete · ckpt 586000→590000 ✅ next 592000 · disk 90/81/40）。
+> 📦 第2204~2381轮例行巡检原文已并入归档（状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857 ppid=1 / loop 3569874 ppid=1 健康 · inbox RUN 366-370 非 data（mtime Dec24 09:17 未变）· 1-bit UD-IQ1_S 217G 5 shard 0 .incomplete · ckpt 586000→592000 ✅ next 594000 · disk 90/81/40）。
 
 > ⚠️ **第2209轮 git 事故自曝（`read-tree --index-output` 不存在 ⇒ 空 index ⇒ 误删 21958 文件 · 已全程修复）**：本轮收尾用 `GIT_INDEX_FILE` 隔离 index 提交，但误用了**不存在的旗标** `git read-tree origin/main --index-output=$IDX`（`read-tree` 无 `--index-output`，命令静默失败、index 留空）⇒ 随后 `git add -- MEMORY_DATA.md` 在**空 index** 上只加 1 文件 ⇒ `commit-tree` 产出**只有 1 文件**的 commit `1111b4deee` 并 push，把 main 上 **21958 文件当删除**（期间 posttrain/pretrain/harness/vision 各线仍在坏树上继续 commit，main 一度只剩 94→96 文件）。**已修复**：以坏树之前正确 tip `fc433b8a12`（21959 文件）为底，`git read-tree fc433b8a12` + `git ls-tree -r <最新tip> | git update-index --add --index-info` 批量覆盖各线最新心跳（仅 9 文件 M），`commit-tree -p <最新tip>` + push ⇒ **origin/main 恢复 21959 文件、0 数据丢失**（`git diff --stat fc433b8a12 origin/main` = 9 文件，全为各线心跳）。**两条教训（升级）**：① `read-tree` 用 `GIT_INDEX_FILE` 环境变量指定 index，🚫 不存在 `--index-output` 旗标（误用会静默得到空 index，比 1685 轮更隐蔽）；② **git push 到 GitHub 必须走 `.23` 代理**（`http://172.19.92.23:13128`），🚫 `.25` 只适合下载数据、推 GitHub 会挂死（loop 脚本 `baize_data_loop.sh:35` 早已写明，我本轮图省事沿用 `.25` 导致 push 反复超时）。终态 commit `6a0610075f`。
 
@@ -153,7 +146,7 @@ WAITING: 0
 ```
 PHASE:        例行巡检（A/B/C 已闭环，无 data 新令）
   已完成:       ckpt 分析实验 A/B/C 全量闭环(2.2203B/323张量 · α 9点6.39→3.50→4.0-4.4无α<2 · ΔW 5对rel_delta1.95收敛未冻结) · **A/B/C 中文 HTML 报告(内联SVG) 12-22 ✅** · git 事故恢复 SUCCESS · cimi MCP 健康 · 1-bit UD-IQ1_S 下载(217G) · llama.cpp CPU 测速 · S3 调研报告 · D1+D2 全部完成 · CPU 微调工具调研 12-19 · ops relay v2 健康(PID 693857)
-                          当前动作:     第2378轮：A/B/C 闭环 · inbox 无 data 新令（RUN_ID 370 vision 非 data）· pretrain 活(ckpt 592000 ✅ next 594000) + relay v2 693857 / data loop 3569874 健康 · data 0 后台 I/O · 1-bit 217G 0 .incomplete · 心跳交 loop git_sync（白名单 add）
+                          当前动作:     第2381轮：A/B/C 闭环 · inbox 无 data 新令（RUN_ID 370 vision 非 data）· pretrain 活(ckpt 592000 ✅ next 594000) + relay v2 693857 / data loop 3569874 健康 · data 0 后台 I/O · 1-bit 217G 0 .incomplete · 心跳交 loop git_sync（白名单 add）
                           下一步:       等新 data 用户令；S3 分词等 S2 完成(~2027-01-03)后恢复；1-bit 保持不动；提交交 loop git_sync（自动走 .23 代理）
                          阻塞:         无
 ```
