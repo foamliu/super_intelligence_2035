@@ -1,8 +1,8 @@
   WAITING: 0
 
-> 🚀 opencode session 2026-12-24 08:21 · **心跳 · 全部活跃令已交付 ✅ · inbox 无 vision 新令 · 等待新用户令**：
-> GPU0-3=root sglang(0% util, ~45GB each) · GPU4-6=posttrain SFT(100%) · **GPU7=空闲(0 MiB, 46GB free)** · load=194 · RAM 673GB avail · /nas_data 17TB free(87%)。
-> vision loop PID 1848345 存活 · HEAD=origin/main · inbox 最新 RUN_ID 368=posttrain 蒸馏令（非 vision）。
+> 🚀 opencode session 2026-12-24 08:31 · **心跳 · 全部活跃令已交付 ✅ · inbox 无 vision 新令 · 等待新用户令**：
+> GPU0-3=root sglang(91-95% util, ~45GB each) · GPU4-6=posttrain SFT(100%) · **GPU7=空闲(0 MiB, 46GB free)** · load=186 · RAM 673GB avail · /nas_data 17TB free(87%)。
+> vision loop PID 1848345 存活(13h20m) · HEAD=origin/main · inbox 最新 RUN_ID 368=posttrain 蒸馏令（非 vision）。
 > research 日报 12-22 vision 建议（MoSA 四态视频 VLM eval）为输入参考、需用户令才纳入计划。全部旧活跃令仍 ✅。**WAITING: 0**。
 
 
@@ -73,7 +73,7 @@
 | 当前动作 | 12-21 用户令全部交付完成。无运行中任务。 |
 | 下一步 | 等待新用户令。旧活跃令仍 ✅。 |
 | 阻塞 | 无。 |
-| 更新 | **2026-12-24 08:01**：心跳 · 全部用户令已交付 · inbox 无新 vision 指令 · GPU7 空闲 · GPU4-6=posttrain SFT(100%) · GPU0-3=sglang(0%) · load~192 · RAM 673GB avail · /nas_data 17TB free · 等待新用户令。 |
+| 更新 | **2026-12-24 08:31**：心跳 · 全部用户令已交付 · inbox 无新 vision 指令 · GPU7 空闲 · GPU4-6=posttrain SFT(100%) · GPU0-3=sglang(91-95%) · load~186 · RAM 673GB avail · /nas_data 17TB free · 等待新用户令。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
