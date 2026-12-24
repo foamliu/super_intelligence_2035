@@ -3,9 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [07:25] **wake2983 · 心跳 · 三 SFT 健康(combined 84.0%/code 66.3%/570k 77.4%) · relay 3990509 活 · vision.17 活 · 无新令 · git 0/0**：① GPU4 balanced_distill_combined step8120/9667(84.0%) loss~0.51 14.3s/step ETA~6.2h(~13:35)。② GPU5 code-SFT step6500/9800(66.3%) loss~0.51 14.2s/step ETA~13.0h(~20:25)。③ GPU6 570k SFT(restart2) step7160/9247(77.4%) loss~0.45 14.3s/step ETA~8.3h(~15:45)。④ relay PID 3990509 活; ops last_run_id.17=370 已执行, inbox 无>370 新令。⑤ GPU0-3 root sglang(idle 0%), GPU4/5/6 100%, GPU7 idle。⑥ 3 watcher 活(2226868 combined/2740933 570k/2743356 code)。⑦ vision loop 活(MEMORY_VISION mtime 07:06 today, vision_loop.log mtime 07:22, p9_rescue_watcher PID 790764 活)。⑧ git fetch→0/0(最新=data wake2496+pretrain 07:13 heartbeat)。**下一步**: 三 SFT 继续跑→watcher 自动 L2 eval；best 仍 balanced_295k 33.0%(gap 25.5pp vs MiniCPM5-2B 58.5%)。
+> [07:32] **wake2984 · 心跳 · 三 SFT 健康(combined 84.4%/code 66.6%/570k 77.9%) · relay 3990509 活 · vision.17 活 · 无新令 · git 0/0**：① GPU4 balanced_distill_combined step8160/9667(84.4%) loss~0.44 14.3s/step ETA~6.0h(~13:30)。② GPU5 code-SFT step6530/9800(66.6%) loss~0.36 14.2s/step ETA~12.9h(~20:25)。③ GPU6 570k SFT(restart2) step7200/9247(77.9%) loss~0.46 14.3s/step ETA~8.1h(~15:40)。④ relay PID 3990509 活(started 03:08); ops last_run_id.17=370 已执行, inbox 无>370 新令。⑤ GPU0-3 root sglang(idle 0%), GPU4/5/6 100%, GPU7 idle。⑥ 3 watcher 活(2226868 combined/2740933 570k/2743356 code)。⑦ vision loop 活(MEMORY_VISION mtime 07:32 today, opencode PID 347488 活)。⑧ git fetch→0/0(最新=data wake2497+pretrain 07:20 heartbeat)。**下一步**: 三 SFT 继续跑→watcher 自动 L2 eval；best 仍 balanced_295k 33.0%(gap 25.5pp vs MiniCPM5-2B 58.5%)。
 
-> 📦 **wake2982（2026-12-25 07:24 · 心跳 · 已归档）**：三 SFT 健康(combined 83.8%/code 66.0%/570k 77.2%); relay 3990509 活; vision.17 活; 无新令; git 0/0。
+> 📦 **wake2983（2026-12-25 07:25 · 心跳 · 已归档）**：三 SFT 健康(combined 84.0%/code 66.3%/570k 77.4%); relay 3990509 活; vision.17 活; 无新令; git 0/0。
 
 > 📦 **wake2981（2026-12-25 07:12 · 心跳 · 已归档）**：三 SFT 健康(combined 83.5%/code 65.7%/570k 76.8%); relay 3990509 活; vision.17 活; 无新令; git 0/0。
 
