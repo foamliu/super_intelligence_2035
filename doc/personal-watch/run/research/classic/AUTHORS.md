@@ -7,6 +7,7 @@
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
 > **当前计数（2026-12-25 00:0x · r531 · 00:00 时窗）**：作者 **2116** 人（编号最大 **2116**，本轮 **+22**：`#1188 Don't Decay the Learning Rate, Increase the Batch Size` → **Samuel L. Smith #2095 / Pieter-Jan Kindermans #2096 / Chris Ying #2097**（3；论文时 Google Brain〔PDF 首页〕；只建档；既有 **Quoc V. Le #247/#446** 增补 #1188 代表作）；`#1189 Fast Algorithms for Convolutional Neural Networks` → **Andrew Lavin #2098 / Scott Gray #2099**（2；论文时 Nervana Systems〔PDF 首页〕；只建档）；`#1190 PyTorch FSDP: Experiences on Scaling Fully Sharded Data Parallel` → **Yanli Zhao #2100 / Andrew Gu #2101 / Rohan Varma #2102 / Liang Luo #2103 / Chien-Chin Huang #2104 / Min Xu #2105 / Less Wright #2106 / Hamid Shojanazeri #2107 / Myle Ott #2108 / Alban Desmaison #2109 / Can Balioglu #2110 / Pritam Damania #2111 / Bernard Nguyen #2112 / Geeta Chauhan #2113 / Yuchen Hao #2114 / Ajit Mathews #2115 / Shen Li #2116**（17；论文时 Meta AI〔PDF 首页〕；只建档；既有 **Sam Shleifer #1776** 增补 #1190 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
+> **当前计数（2026-12-25 01:0x · r532 · 01:00 时窗）**：作者 **2127** 人（编号最大 **2127**，本轮 **+11**：`#1191 InfoGAN` → **Xi Chen #2117 / Yan Duan #2118 / Rein Houthooft #2119**（3；论文时 UC Berkeley EECS / OpenAI〔PDF 首页〕；只建档；既有 **John Schulman #96 / Ilya Sutskever #25 / Pieter Abbeel #97** 增补 #1191 代表作）；`#1192 Cascade R-CNN` → **Zhaowei Cai #2120 / Nuno Vasconcelos #2121**（2；论文时 UC San Diego〔PDF 首页〕；只建档）；`#1193 Domain-Adversarial Training of Neural Networks` → **Yaroslav Ganin #2122 / Evgeniya Ustinova #2123 / Hana Ajakan #2124 / Pascal Germain #2125 / François Laviolette #2126 / Mario Marchand #2127**（6；论文时 Skoltech / Université Laval / Université de Sherbrooke〔PDF 首页〕；只建档；既有 **Hugo Larochelle #1609 / Victor Lempitsky #1604** 增补 #1193 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 
 > **当前计数（2026-12-24 23:0x · r530 · 23:00 时窗）**：作者 **2094** 人（编号最大 **2094**，本轮 **+25**：`#1185 Learning Deep Features for Discriminative Localization（CAM）` → **Bolei Zhou #2070 / Aditya Khosla #2071 / Agata Lapedriza #2072 / Aude Oliva #2073 / Antonio Torralba #2074**（5；论文时 MIT CSAIL〔PDF 首页〕；只建档）；`#1186 Wide & Deep Learning for Recommender Systems` → **Levent Koc #2075 / Jeremiah Harmsen #2076 / Tal Shaked #2077 / Hrishi Aradhye #2078 / Glen Anderson #2079 / Greg Corrado #2080 / Wei Chai #2081 / Mustafa Ispir #2082 / Rohan Anil #2083 / Zakaria Haque #2084 / Lichan Hong #2085 / Vihan Jain #2086 / Xiaobing Liu #2087 / Hemal Shah #2088**（14；论文时 Google Inc.〔PDF 首页〕；只建档；既有 **Heng-Tze Cheng #1970 / Tushar Chandra #971** 增补 #1186 代表作）；`#1187 Deformable Convolutional Networks` → **Haozhi Qi #2089 / Yuwen Xiong #2090 / Yi Li #2091 / Guodong Zhang #2092 / Han Hu #2093 / Yichen Wei #2094**（6；论文时 Microsoft Research Asia〔PDF 首页〕；只建档；既有 **Jifeng Dai #181** 增补 #1187 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 
@@ -760,7 +761,7 @@
 |:--|:--|
 | 姓名 | Ilya Sutskever（按英文写） |
 | 机构 | **SSI**（Safe Superintelligence Inc.，联合创始人；seq2seq 发表时 Google） |
-| 代表论文 | seq2seq（arXiv `1409.3215`，一作）· AlexNet（2012，二作）· **CLIP（arXiv `2103.00020`，末位作者，B 轨 #77）** · GPT 系列早期工作 · **Deep Double Descent（#1104，末位；arXiv:1912.02292v1 / J. Stat. Mech. 2021）** · **Intriguing properties of neural networks（#1116，三作；arXiv:1312.6199v4 / ICLR 2014；论文时 Google Inc.）** |
+| 代表论文 | seq2seq（arXiv `1409.3215`，一作）· AlexNet（2012，二作）· **CLIP（arXiv `2103.00020`，末位作者，B 轨 #77）** · GPT 系列早期工作 · **Deep Double Descent（#1104，末位；arXiv:1912.02292v1 / J. Stat. Mech. 2021）** · **Intriguing properties of neural networks（#1116，三作；arXiv:1312.6199v4 / ICLR 2014；论文时 Google Inc.）** · **InfoGAN（#1191，五作；arXiv:1606.03657v1 / NIPS 2016）** |
 | 邮箱 | **未找到**（无公开个人主页 / 未见 `mailto:` ⇒ 按纪律不猜、不发信） |
 | 主页 | 未找到（无公开个人站；机构站无个人页） |
 | X 账号 | **@ilyasut**（核验：`x.com/ilyasut` 实测 `200`，`name` = `Ilya Sutskever (@ilyasut) / X`，`bio` = `SSI @SSI`） |
@@ -1710,7 +1711,7 @@
 |:--|:--|
 | 姓名 | John Schulman（按英文写） |
 | 机构 | **Thinking Machines**（X bio 自述 `@thinkymachines`；主页 `joschu.net` 顶部亦链接 `thinkingmachines.ai`；此前 OpenAI 联合创始人 / 伯克利博士） |
-| 代表论文 | Proximal Policy Optimization Algorithms（arXiv `1707.06347`，B 轨 **#92**，**一作**）· Trust Region Policy Optimization（TRPO） |
+| 代表论文 | Proximal Policy Optimization Algorithms（arXiv `1707.06347`，B 轨 **#92**，**一作**）· Trust Region Policy Optimization（TRPO）· **InfoGAN（#1191，四作；arXiv:1606.03657v1 / NIPS 2016）** |
 | 邮箱 | **未找到**（主页 `http://joschu.net` 实测 `HTTP 200` / 5,889 B，页内**无 mailto / 邮箱**；`https://joschu.net` 直连 `000` ⇒ 按纪律**不写猜测邮箱**） |
 | 主页 | <http://joschu.net>（实测 `HTTP 200` / 5,889 B） |
 | X 账号 | **@johnschulman2**（核验：`x.com/johnschulman2` `HTTP 200`，`og:title` = `John Schulman (@johnschulman2) / X`；bio = `@thinkymachines. Interested in reinforcement learning, alignment, birds, jazz music`；主页同时链到 thinkingmachines.ai ⇒ 身份一致） |
@@ -1725,7 +1726,7 @@
 |:--|:--|
 | 姓名 | Pieter Abbeel（按英文写） |
 | 机构 | **UC Berkeley EECS**（Professor, Jim Gray Chair of Engineering）· BAIR / Berkeley Robot Learning Lab 主任 · Amazon Scholar（主页 `contact.html` 自述） |
-| 代表论文 | Denoising Diffusion Probabilistic Models（arXiv `2006.11239`，B 轨 **#93**，**三作**）· Apprenticeship learning / 机器人学习系列 |
+| 代表论文 | Denoising Diffusion Probabilistic Models（arXiv `2006.11239`，B 轨 **#93**，**三作**）· Apprenticeship learning / 机器人学习系列 · **InfoGAN（#1191，末位；arXiv:1606.03657v1 / NIPS 2016）** |
 | 邮箱 | **pabbeel@cs.berkeley.edu**（来源：主页 frameset → `contact.html` 实测 `HTTP 200`，页内明文 `pabbeel AT cs.berkeley.edu` ⇒ 按页面规则还原；**非论文 PDF 旧地址**） |
 | 主页 | <https://people.eecs.berkeley.edu/~pabbeel/>（frameset `HTTP 200` / 702 B；`contact.html` 为实际内容页） |
 | X 账号 | **@pabbeel**（核验：`x.com/pabbeel` `HTTP 200`，`og:title` = `Pieter Abbeel (@pabbeel) / X`；bio = `Berkeley &amp; Amazon` ⇒ 与主页「Berkeley + Amazon Scholar」一致） |
@@ -21579,7 +21580,7 @@
 |:--|:--|
 | 姓名 | Victor Lempitsky（`语言=俄语称谓问候 + 英文正文(判据=俄罗斯姓名族属 + 俄罗斯机构 Skoltech；未发信)`） |
 | 机构 | Skoltech, Russia（论文时） |
-| 代表论文 | Instance Normalization（**#1038** 三作） |
+| 代表论文 | Instance Normalization（**#1038** 三作）· **Domain-Adversarial Training of Neural Networks（#1193，末位；arXiv:1505.07818v4 / JMLR 2016）** |
 | 邮箱 | PDF 2016 作者块所列邮箱与一作相同（疑似排版错误），不用于联系 ⇒ 只建档 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -21649,7 +21650,7 @@
 |:--|:--|
 | 姓名 | Hugo Larochelle（`语言=法语称谓问候 + 英文正文(判据=法语姓名族属 + 加拿大 Université de Sherbrooke；未发信)`） |
 | 机构 | Université de Sherbrooke, Canada（论文时） |
-| 代表论文 | Practical Bayesian Optimization of Machine Learning Algorithms（**#1040** 二作） |
+| 代表论文 | Practical Bayesian Optimization of Machine Learning Algorithms（**#1040** 二作）· **Domain-Adversarial Training of Neural Networks（#1193，五作；arXiv:1505.07818v4 / JMLR 2016）** |
 | 邮箱 | 未找到 A 级现行明文页 ⇒ 只建档 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -28343,3 +28344,146 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：见 #1190 → serves **pretrain / zhulong / harness / designflow / posttrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2117. Xi Chen（待跟踪（只建档）· InfoGAN #1191 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xi Chen（`语言=中文(判据=拼音姓名族属 Xi Chen + 美国 UC Berkeley / OpenAI 机构；未发信)`） |
+| 机构 | UC Berkeley EECS / OpenAI（论文时） |
+| 代表论文 | InfoGAN: Interpretable Representation Learning by Information Maximizing Generative Adversarial Nets（**#1191** 一作；arXiv:1606.03657v1 / NIPS 2016） |
+| 邮箱 | PDF 未见明文邮箱 ⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：互信息下界解耦表示 / 潜码 c 与噪声 z 分离 / MNIST 5% 分类误差 → serves **vision / data / zhulong / harness / pretrain / posttrain / SLM**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+### 2118. Yan Duan（待跟踪（只建档）· InfoGAN #1191 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yan Duan（`语言=中文(判据=拼音姓名族属 Yan Duan + 美国 UC Berkeley / OpenAI 机构；未发信)`） |
+| 机构 | UC Berkeley EECS / OpenAI（论文时） |
+| 代表论文 | InfoGAN: Interpretable Representation Learning by Information Maximizing Generative Adversarial Nets（**#1191** 二作；arXiv:1606.03657v1 / NIPS 2016） |
+| 邮箱 | PDF 未见明文邮箱 ⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：同 #1191 → serves **vision / data / zhulong / harness / pretrain / posttrain / SLM**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+### 2119. Rein Houthooft（待跟踪（只建档）· InfoGAN #1191 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Rein Houthooft（`语言=英文(判据=荷语系姓名族属 Rein Houthooft + 美国 UC Berkeley / OpenAI 机构；英文兜底；未发信)`） |
+| 机构 | UC Berkeley EECS / OpenAI（论文时） |
+| 代表论文 | InfoGAN: Interpretable Representation Learning by Information Maximizing Generative Adversarial Nets（**#1191** 三作；arXiv:1606.03657v1 / NIPS 2016） |
+| 邮箱 | PDF 未见明文邮箱 ⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：同 #1191 → serves **vision / data / zhulong / harness / pretrain / posttrain / SLM**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+### 2120. Zhaowei Cai（待跟踪（只建档）· Cascade R-CNN #1192 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhaowei Cai（`语言=中文(判据=拼音姓名族属 Zhaowei Cai + 美国 UC San Diego 机构；未发信)`） |
+| 机构 | UC San Diego（论文时）；PDF 首页明文 `zwcai@ucsd.edu`（仅记录不用于联系） |
+| 代表论文 | Cascade R-CNN: Delving into High Quality Object Detection（**#1192** 一作；arXiv:1712.00726v1 / CVPR 2018，DOI 10.1109/CVPR.2018.00644） |
+| 邮箱 | PDF 2017 旧邮箱 `zwcai@ucsd.edu`（仅记录）⇒ 只建档；未找到 A 级现行明文页 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：级联多阶段检测 / 递增 IoU 阈值 / 正样本重采样 / AP 全阈值档 → serves **vision / zhulong / harness / pretrain / data / posttrain / SLM**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+### 2121. Nuno Vasconcelos（待跟踪（只建档）· Cascade R-CNN #1192 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Nuno Vasconcelos（`语言=葡萄牙语称谓问候+英文正文(判据=葡语姓名族属 Nuno Vasconcelos + 美国 UC San Diego 机构；未发信)`） |
+| 机构 | UC San Diego（论文时）；PDF 首页明文 `nuno@ucsd.edu`（仅记录不用于联系） |
+| 代表论文 | Cascade R-CNN: Delving into High Quality Object Detection（**#1192** 二作；arXiv:1712.00726v1 / CVPR 2018，DOI 10.1109/CVPR.2018.00644） |
+| 邮箱 | PDF 2017 旧邮箱 `nuno@ucsd.edu`（仅记录）⇒ 只建档；未找到 A 级现行明文页 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：同 #1192 → serves **vision / zhulong / harness / pretrain / data / posttrain / SLM**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+### 2122. Yaroslav Ganin（待跟踪（只建档）· Domain-Adversarial Training of Neural Networks #1193 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yaroslav Ganin（`语言=俄语称谓问候+英文正文(判据=俄语姓名族属 Yaroslav Ganin + Skoltech 俄罗斯机构；未发信)`） |
+| 机构 | Skoltech, Russia（论文时） |
+| 代表论文 | Domain-Adversarial Training of Neural Networks（**#1193** 一作；arXiv:1505.07818v4 / JMLR 17(59):1–35, 2016） |
+| 邮箱 | PDF 首页明文 `ganin@skoltech.ru`（仅记录不用于联系） ⇒ 只建档；未找到 A 级现行明文页 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：梯度反转层 GRL / 源-目标/train-on-target 三栏 / λ 渐升调度 → serves **data / vision / harness / zhulong / pretrain / posttrain / SLM**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+### 2123. Evgeniya Ustinova（待跟踪（只建档）· Domain-Adversarial Training of Neural Networks #1193 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Evgeniya Ustinova（`语言=俄语称谓问候+英文正文(判据=俄语姓名族属 Evgeniya Ustinova + Skoltech 俄罗斯机构；未发信)`） |
+| 机构 | Skoltech, Russia（论文时） |
+| 代表论文 | Domain-Adversarial Training of Neural Networks（**#1193** 二作；arXiv:1505.07818v4 / JMLR 17(59):1–35, 2016） |
+| 邮箱 | PDF 首页明文 `evgeniya.ustinova@skoltech.ru`（仅记录不用于联系） ⇒ 只建档；未找到 A 级现行明文页 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：梯度反转层 GRL / 源-目标/train-on-target 三栏 / λ 渐升调度 → serves **data / vision / harness / zhulong / pretrain / posttrain / SLM**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+### 2124. Hana Ajakan（待跟踪（只建档）· Domain-Adversarial Training of Neural Networks #1193 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hana Ajakan（`语言=英文(判据=姓名族属不明确 + Université Laval 加拿大机构；英文兜底；未发信)`） |
+| 机构 | Université Laval, Canada（论文时） |
+| 代表论文 | Domain-Adversarial Training of Neural Networks（**#1193** 三作；arXiv:1505.07818v4 / JMLR 17(59):1–35, 2016） |
+| 邮箱 | PDF 首页明文 `hana.ajakan.1@ulaval.ca`（仅记录不用于联系） ⇒ 只建档；未找到 A 级现行明文页 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：梯度反转层 GRL / 源-目标/train-on-target 三栏 / λ 渐升调度 → serves **data / vision / harness / zhulong / pretrain / posttrain / SLM**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+### 2125. Pascal Germain（待跟踪（只建档）· Domain-Adversarial Training of Neural Networks #1193 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Pascal Germain（`语言=法语称谓问候+英文正文(判据=法语姓名族属 Pascal Germain + Université Laval 加拿大机构；未发信)`） |
+| 机构 | Université Laval, Canada（论文时） |
+| 代表论文 | Domain-Adversarial Training of Neural Networks（**#1193** 四作；arXiv:1505.07818v4 / JMLR 17(59):1–35, 2016） |
+| 邮箱 | PDF 首页明文 `Pascal.Germain@ift.ulaval.ca`（仅记录不用于联系） ⇒ 只建档；未找到 A 级现行明文页 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：梯度反转层 GRL / 源-目标/train-on-target 三栏 / λ 渐升调度 → serves **data / vision / harness / zhulong / pretrain / posttrain / SLM**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+### 2126. François Laviolette（待跟踪（只建档）· Domain-Adversarial Training of Neural Networks #1193 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | François Laviolette（`语言=法语称谓问候+英文正文(判据=法语姓名族属 François Laviolette + Université Laval 加拿大机构；未发信)`） |
+| 机构 | Université Laval, Canada（论文时） |
+| 代表论文 | Domain-Adversarial Training of Neural Networks（**#1193** 六作；arXiv:1505.07818v4 / JMLR 17(59):1–35, 2016） |
+| 邮箱 | PDF 首页明文 `Francois.Laviolette@ift.ulaval.ca`（仅记录不用于联系） ⇒ 只建档；未找到 A 级现行明文页 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：梯度反转层 GRL / 源-目标/train-on-target 三栏 / λ 渐升调度 → serves **data / vision / harness / zhulong / pretrain / posttrain / SLM**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+### 2127. Mario Marchand（待跟踪（只建档）· Domain-Adversarial Training of Neural Networks #1193 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mario Marchand（`语言=法语称谓问候+英文正文(判据=法语姓名族属 Mario Marchand + Université Laval 加拿大机构；未发信)`） |
+| 机构 | Université Laval, Canada（论文时） |
+| 代表论文 | Domain-Adversarial Training of Neural Networks（**#1193** 七作；arXiv:1505.07818v4 / JMLR 17(59):1–35, 2016） |
+| 邮箱 | PDF 首页明文 `Mario.Marchand@ift.ulaval.ca`（仅记录不用于联系） ⇒ 只建档；未找到 A 级现行明文页 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：梯度反转层 GRL / 源-目标/train-on-target 三栏 / λ 渐升调度 → serves **data / vision / harness / zhulong / pretrain / posttrain / SLM**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |

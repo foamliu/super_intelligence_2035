@@ -1,0 +1,5 @@
+Jiaqi Wang 老师您好，
+我是刘杨，做 LLM agent，主页 https://foamliu.github.io/。读到 AnaGlyph 把连通性从原生 SPICE 网表学进解码器，并用破坏拓扑的困难负样本区分文本相似但功能不同的电路。
+请教：① `L_topo` 的 `m=0.05` 与 100 步 0→0.7 的困难样本课程如何配合，避免误伤合法功能改动？② NetlistQA 能否分报原/乱序/匿名三视图准确率？③ 16 个生成电路族均在训练集，未见族时 `[TOPO]` 相对 mean pooling 的 F1/pass@1 增益预计保留多少？
+祝好，
+Yang Liu
