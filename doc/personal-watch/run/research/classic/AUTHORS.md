@@ -6,6 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-25 05:0x · r536 · 05:00 时窗）**：作者 **2210** 人（编号最大 **2210**，本轮 **+8**：`#1203 Spatial Transformer Networks` → **Max Jaderberg #2203**（1；论文时 Google DeepMind〔PDF 首页〕；只建档；既有 **Karen Simonyan #406 / Andrew Zisserman #405 / Koray Kavukcuoglu #31** 增补 #1203 代表作）；`#1204 ShuffleNet` → **Xinyu Zhou #2204 / Mengxiao Lin #2205**（2；论文时 Megvii Inc (Face++)〔PDF 首页〕；只建档；既有 **Xiangyu Zhang #1634 / Jian Sun #1635** 增补 #1204 代表作〔同名同人注记：MSRA→Megvii，如实标〕）；`#1205 CatBoost` → **Liudmila Prokhorenkova #2206 / Gleb Gusev #2207 / Aleksandr Vorobev #2208 / Anna Veronika Dorogush #2209 / Andrey Gulin #2210**（5；论文时 Yandex / Moscow Institute of Physics and Technology〔PDF 首页〕；只建档）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
+
 > **当前计数（2026-12-25 04:0x · r535 · 04:00 时窗）**：作者 **2202** 人（编号最大 **2202**，本轮 **+18**：`#1200 Instant Neural Graphics Primitives with a Multiresolution Hash Encoding` → **Thomas Müller #2185 / Alex Evans #2186 / Christoph Schied #2187 / Alexander Keller #2188**（4；论文时 NVIDIA〔PDF 首页〕；只建档）；`#1201 Masked-attention Mask Transformer for Universal Image Segmentation` → **Bowen Cheng #2189 / Alexander G. Schwing #2190 / Alexander Kirillov #2191**（3；论文时 FAIR / UIUC〔PDF 首页〕；只建档；既有 **Ishan Misra #565 / Rohit Girdhar #1674** 增补 #1201 代表作）；`#1202 UltraFeedback: Boosting Language Models with Scaled AI Feedback` → **Ganqu Cui #2192 / Lifan Yuan #2193 / Ning Ding #2194 / Guanming Yao #2195 / Bingxiang He #2196 / Wei Zhu #2197 / Yuan Ni #2198 / Guotong Xie #2199 / Ruobing Xie #2200 / Zhiyuan Liu #2201 / Maosong Sun #2202**（11；论文时 清华大学 / UIUC / ModelBest / 平安科技 / 腾讯 / 中国人民大学 / 江苏协同创新中心〔PDF 首页〕；只建档；既有 **Yankai Lin #127** 增补 #1202 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-25 00:0x · r531 · 00:00 时窗）**：作者 **2116** 人（编号最大 **2116**，本轮 **+22**：`#1188 Don't Decay the Learning Rate, Increase the Batch Size` → **Samuel L. Smith #2095 / Pieter-Jan Kindermans #2096 / Chris Ying #2097**（3；论文时 Google Brain〔PDF 首页〕；只建档；既有 **Quoc V. Le #247/#446** 增补 #1188 代表作）；`#1189 Fast Algorithms for Convolutional Neural Networks` → **Andrew Lavin #2098 / Scott Gray #2099**（2；论文时 Nervana Systems〔PDF 首页〕；只建档）；`#1190 PyTorch FSDP: Experiences on Scaling Fully Sharded Data Parallel` → **Yanli Zhao #2100 / Andrew Gu #2101 / Rohan Varma #2102 / Liang Luo #2103 / Chien-Chin Huang #2104 / Min Xu #2105 / Less Wright #2106 / Hamid Shojanazeri #2107 / Myle Ott #2108 / Alban Desmaison #2109 / Can Balioglu #2110 / Pritam Damania #2111 / Bernard Nguyen #2112 / Geeta Chauhan #2113 / Yuchen Hao #2114 / Ajit Mathews #2115 / Shen Li #2116**（17；论文时 Meta AI〔PDF 首页〕；只建档；既有 **Sam Shleifer #1776** 增补 #1190 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-25 01:0x · r532 · 01:00 时窗）**：作者 **2127** 人（编号最大 **2127**，本轮 **+11**：`#1191 InfoGAN` → **Xi Chen #2117 / Yan Duan #2118 / Rein Houthooft #2119**（3；论文时 UC Berkeley EECS / OpenAI〔PDF 首页〕；只建档；既有 **John Schulman #96 / Ilya Sutskever #25 / Pieter Abbeel #97** 增补 #1191 代表作）；`#1192 Cascade R-CNN` → **Zhaowei Cai #2120 / Nuno Vasconcelos #2121**（2；论文时 UC San Diego〔PDF 首页〕；只建档）；`#1193 Domain-Adversarial Training of Neural Networks` → **Yaroslav Ganin #2122 / Evgeniya Ustinova #2123 / Hana Ajakan #2124 / Pascal Germain #2125 / François Laviolette #2126 / Mario Marchand #2127**（6；论文时 Skoltech / Université Laval / Université de Sherbrooke〔PDF 首页〕；只建档；既有 **Hugo Larochelle #1609 / Victor Lempitsky #1604** 增补 #1193 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
@@ -844,7 +846,7 @@
 |:--|:--|
 | 姓名 | Koray Kavukcuoglu |
 | 机构 | **Google DeepMind**（SVP）· Google 首席 AI 架构师 |
-| 代表论文 | DQN（Nature 2015，**二作**）· 早期 CNN 特征学习（NIPS 2013）· **Matching Networks for One Shot Learning**（**#1126** 四作；NeurIPS 2016 29:3637–3645，arXiv:1606.04080v2） |
+| 代表论文 | DQN（Nature 2015，**二作**）· 早期 CNN 特征学习（NIPS 2013）· **Matching Networks for One Shot Learning**（**#1126** 四作；NeurIPS 2016 29:3637–3645，arXiv:1606.04080v2）；**Spatial Transformer Networks**（**#1203** 四作；NIPS 2015，arXiv:1506.02025v3） |
 | 邮箱 | **未找到**（无公开个人邮箱） |
 | 主页 | 未找到 |
 | X 账号 | **@koraykv**（核验：X 页 `og:description` = `SVP, Google DeepMind / Chief AI Architect, Google.`；`HTTP 200`） |
@@ -5984,7 +5986,7 @@
 |:--|:--|
 | 姓名 | Andrew Zisserman（英国姓名 + 英国机构 ⇒ `语言=英文`） |
 | 机构 | **University of Oxford**（Professor of Computer Vision Engineering；Royal Society Research Professor；Visual Geometry Group 负责人；主页自述） |
-| 代表论文 | **Very Deep Convolutional Networks for Large-Scale Image Recognition**（VGG，`1409.1556`，B 轨 #438，二作）；另著教科书《Multiple View Geometry in Computer Vision》 |
+| 代表论文 | **Very Deep Convolutional Networks for Large-Scale Image Recognition**（VGG，`1409.1556`，B 轨 #438，二作）；**Spatial Transformer Networks**（**#1203** 三作；NIPS 2015，arXiv:1506.02025v3）；另著教科书《Multiple View Geometry in Computer Vision》 |
 | 邮箱 | **`az@robots.ox.ac.uk`**（VGG 人员页 <https://www.robots.ox.ac.uk/~vgg/people.html> `HTTP 200`，`mailto:removethisifyouarehuman-az@robots.ox.ac.uk` 去反爬前缀 `removethisifyouarehuman-` 还原；**A 级**） |
 | 主页 | <https://www.robots.ox.ac.uk/~az/>（`200` / **1,314 B**；title = `Andrew Zisserman, University of Oxford`） |
 | X 账号 | **未找到 X**（本人主页与 VGG 人员页均无本人 handle 外链；不猜） |
@@ -5997,7 +5999,7 @@
 |:--|:--|
 | 姓名 | Karen Simonyan（亚美尼亚裔姓名 + 英/美机构 ⇒ `语言=英文`） |
 | 机构 | **University of Oxford / Visual Geometry Group**（VGG 论文发表时，2014；据论文署名） |
-| 代表论文 | **Very Deep Convolutional Networks for Large-Scale Image Recognition**（VGG，`1409.1556`，B 轨 #438，一作）；**DARTS: Differentiable Architecture Search**（arXiv:1806.09055，ICLR 2019，B 轨 **#1083**，二作） |
+| 代表论文 | **Very Deep Convolutional Networks for Large-Scale Image Recognition**（VGG，`1409.1556`，B 轨 #438，一作）；**Spatial Transformer Networks**（**#1203** 二作；NIPS 2015，arXiv:1506.02025v3）；**DARTS: Differentiable Architecture Search**（arXiv:1806.09055，ICLR 2019，B 轨 **#1083**，二作） |
 | 邮箱 | **未找到**（未定位可核的当前个人主页 / 公开邮箱 ⇒ 按红线不猜地址） |
 | 主页 | **未找到**（未定位当前个人主页） |
 | X 账号 | **未找到 X**（不猜 handle） |
@@ -22001,7 +22003,7 @@
 |:--|:--|
 | 姓名 | Xiangyu Zhang（`语言=中文(判据=拼音姓名可还原中文名 + 中国 Xi'an Jiaotong University〔辅〕；未发信)`） |
 | 机构 | Microsoft Research（论文时；PDF 首页）；OpenAlex 另记 Xi'an Jiaotong University（合作/双重机构，如实标） |
-| 代表论文 | Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification（**#1052** 二作，ICCV 2015 / arXiv:1502.01852v1） |
+| 代表论文 | Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification（**#1052** 二作，ICCV 2015 / arXiv:1502.01852v1）；**ShuffleNet: An Extremely Efficient Convolutional Neural Network for Mobile Devices**（**#1204** 一作，CVPR 2018 / arXiv:1707.01083v2；同名同人〔MSRA→Megvii，如实标〕） |
 | 邮箱 | 未找到 A 级现行明文页 ⇒ 只建档 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -22015,7 +22017,7 @@
 |:--|:--|
 | 姓名 | Jian Sun（`语言=中文(判据=拼音姓名华人姓名信号〔主〕 + 论文时 Microsoft Research；未发信)`） |
 | 机构 | Microsoft Research（论文时；PDF 首页） |
-| 代表论文 | Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification（**#1052** 四作，ICCV 2015 / arXiv:1502.01852v1） |
+| 代表论文 | Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification（**#1052** 四作，ICCV 2015 / arXiv:1502.01852v1）；**ShuffleNet: An Extremely Efficient Convolutional Neural Network for Mobile Devices**（**#1204** 四作，CVPR 2018 / arXiv:1707.01083v2；同名同人〔MSRA→Megvii，如实标〕） |
 | 邮箱 | 未找到 A 级现行明文页 ⇒ 只建档 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -29529,3 +29531,114 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：AI 反馈数据集 / 细粒度偏好 / UltraRM → serves **posttrain / data / harness / zhulong / pretrain / SLM**；未发信：仅 PDF 旧邮箱 + 无 xianlun 中文版。 |
+
+### 2203. Max Jaderberg（待跟踪（只建档）· Spatial Transformer Networks #1203 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Max Jaderberg（`语言=英文(判据=英国/欧洲姓名 + 英国 Google DeepMind 机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind, London, UK〔PDF 首页〕；现况未核 |
+| 代表论文 | Spatial Transformer Networks（**#1203** 一作；NIPS 2015，arXiv:1506.02025v3） |
+| 邮箱 | PDF 首页明文 `jaderberg@google.com`（2015 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：可学习空间变换 / localisation network / differentiable bilinear sampling → serves **vision / designflow / zhulong / data / harness / pretrain / posttrain / SLM**；未发信：仅 PDF 旧邮箱 + 无 xianlun 中文版。 |
+
+
+### 2204. Xinyu Zhou（待跟踪（只建档）· ShuffleNet #1204 二作〔共同一作〕）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xinyu Zhou（`语言=中文(判据=拼音姓名族属 Xinyu Zhou + 旷视中国机构；未发信)`） |
+| 机构 | 论文时 Megvii Inc (Face++)〔PDF 首页〕；现况未核 |
+| 代表论文 | ShuffleNet: An Extremely Efficient Convolutional Neural Network for Mobile Devices（**#1204** 二作〔共同一作〕；CVPR 2018，arXiv:1707.01083v2） |
+| 邮箱 | PDF 首页明文 `zxy@megvii.com`（2017 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：逐点组卷积 / 通道混洗 / 移动端 CNN → serves **SLM / vision / zhulong / harness / data / pretrain / posttrain**；未发信：仅 PDF 旧邮箱 + 无 xianlun 中文版。 |
+
+
+### 2205. Mengxiao Lin（待跟踪（只建档）· ShuffleNet #1204 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mengxiao Lin（`语言=中文(判据=拼音姓名族属 Mengxiao Lin + 旷视中国机构；未发信)`） |
+| 机构 | 论文时 Megvii Inc (Face++)〔PDF 首页〕；现况未核 |
+| 代表论文 | ShuffleNet: An Extremely Efficient Convolutional Neural Network for Mobile Devices（**#1204** 三作；CVPR 2018，arXiv:1707.01083v2） |
+| 邮箱 | PDF 首页明文 `linmengxiao@megvii.com`（2017 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：逐点组卷积 / 通道混洗 / 移动端 CNN → serves **SLM / vision / zhulong / harness / data / pretrain / posttrain**；未发信：仅 PDF 旧邮箱 + 无 xianlun 中文版。 |
+
+
+### 2206. Liudmila Prokhorenkova（待跟踪（只建档）· CatBoost #1205 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Liudmila Prokhorenkova（`语言=俄语(判据=俄语姓名 + 俄罗斯 Yandex/MIPT 机构；母语称谓问候+英文正文；未发信)`） |
+| 机构 | 论文时 Yandex, Moscow / Moscow Institute of Physics and Technology, Dolgoprudny〔PDF 首页〕；现况未核 |
+| 代表论文 | CatBoost: unbiased boosting with categorical features（**#1205** 一作；NeurIPS 2018，arXiv:1706.09516v5） |
+| 邮箱 | PDF 首页明文 `ostroumova-la@yandex-team.ru`（2019 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ordered boosting / ordered target statistics / prediction shift → serves **data / zhulong / designflow / harness / pretrain / posttrain / SLM**；未发信：仅 PDF 旧邮箱 + 无 xianlun 中文版。 |
+
+
+### 2207. Gleb Gusev（待跟踪（只建档）· CatBoost #1205 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Gleb Gusev（`语言=俄语(判据=俄语姓名 + 俄罗斯 Yandex/MIPT 机构；母语称谓问候+英文正文；未发信)`） |
+| 机构 | 论文时 Yandex, Moscow / Moscow Institute of Physics and Technology, Dolgoprudny〔PDF 首页〕；现况未核 |
+| 代表论文 | CatBoost: unbiased boosting with categorical features（**#1205** 二作；NeurIPS 2018，arXiv:1706.09516v5） |
+| 邮箱 | PDF 首页明文 `gleb57@yandex-team.ru`（2019 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ordered boosting / ordered TS / 梯度提升防泄漏 → serves **data / zhulong / designflow / harness / pretrain / posttrain / SLM**；未发信：仅 PDF 旧邮箱 + 无 xianlun 中文版。 |
+
+
+### 2208. Aleksandr Vorobev（待跟踪（只建档）· CatBoost #1205 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Aleksandr Vorobev（`语言=俄语(判据=俄语姓名 + 俄罗斯 Yandex/MIPT 机构；母语称谓问候+英文正文；未发信)`） |
+| 机构 | 论文时 Yandex, Moscow / Moscow Institute of Physics and Technology, Dolgoprudny〔PDF 首页〕；现况未核 |
+| 代表论文 | CatBoost: unbiased boosting with categorical features（**#1205** 三作；NeurIPS 2018，arXiv:1706.09516v5） |
+| 邮箱 | PDF 首页明文 `alvor88@yandex-team.ru`（2019 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ordered boosting / ordered TS / 类别特征处理 → serves **data / zhulong / designflow / harness / pretrain / posttrain / SLM**；未发信：仅 PDF 旧邮箱 + 无 xianlun 中文版。 |
+
+
+### 2209. Anna Veronika Dorogush（待跟踪（只建档）· CatBoost #1205 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Anna Veronika Dorogush（`语言=俄语(判据=俄语姓名 + 俄罗斯 Yandex 机构；母语称谓问候+英文正文；未发信)`） |
+| 机构 | 论文时 Yandex, Moscow〔PDF 首页〕；现况未核 |
+| 代表论文 | CatBoost: unbiased boosting with categorical features（**#1205** 四作；NeurIPS 2018，arXiv:1706.09516v5） |
+| 邮箱 | PDF 首页明文 `annaveronika@yandex-team.ru`（2019 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：CatBoost 工具链 / ordered boosting / 类别特征 → serves **data / zhulong / designflow / harness / pretrain / posttrain / SLM**；未发信：仅 PDF 旧邮箱 + 无 xianlun 中文版。 |
+
+
+### 2210. Andrey Gulin（待跟踪（只建档）· CatBoost #1205 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Andrey Gulin（`语言=俄语(判据=俄语姓名 + 俄罗斯 Yandex 机构；母语称谓问候+英文正文；未发信)`） |
+| 机构 | 论文时 Yandex, Moscow〔PDF 首页〕；现况未核 |
+| 代表论文 | CatBoost: unbiased boosting with categorical features（**#1205** 五作；NeurIPS 2018，arXiv:1706.09516v5） |
+| 邮箱 | PDF 首页明文 `gulin@yandex-team.ru`（2019 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ordered boosting / 梯度提升 → serves **data / zhulong / designflow / harness / pretrain / posttrain / SLM**；未发信：仅 PDF 旧邮箱 + 无 xianlun 中文版。 |
