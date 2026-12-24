@@ -5,7 +5,7 @@
 > ⚠️ **git 事故档案（12-20~12-21，磁盘物理 0 丢失）**：① data wake1057 `06f6b58303` 误删 29465 文件（data 自推 restore，我不代推）；② posttrain wake2213 `336a56c85e` 误删 24452 文件（posttrain 已推 FIX `637a4066c9` 恢复）；③ **data #1333 `be6612b1f5`（12-21）误删 27239 文件**（含全部 run/ 下 MEMORY/TASK/loop 脚本/reports）→ **本线已自推 restore 210 文件（commit `e60b1a3939`，12-21 05:3x）**；其余各线（vision/harness/data/posttrain）自推自恢复；④ 共享树多次 stuck rebase / autostash 堆积 → 一律 worktree 隔离，🚫 动共享树 rebase/stash。
 
 > **WAITING: 0**
-> 📋 **心跳（14:1x·12-24·例行巡检·无新令）**：训练健康·16 卡全活（train.sh 1987411 · .12 rank0 torchrun 2003902 · fp8 blockwise/mamba2/WSD 700k/flash）·.12 8 卡 95-100%/75GB（nvidia-smi 实测）·step 7.80-8.88s / ~816-930 TFLOP/s/GPU（master log 14:09 仍写）·worker line `skipped=0 / nan=0`·lm loss 1.481/grad 0.096·**ckpt 590000 ✅（latest=590000）**·iter ≈ 591k·next 592000 ETA~16:30·**0 nan/0 skip**·LR 1.0e-3 WSD stable·**L1 590k ✅ Avg=58.9%**·**L2 590k gsm8k 进行中 [88/100·acc 7/88=8.0%]**·L1 560k=60.75%/570k=58.75%/580k=61.0% · L2 560k=22.5%/570k=21.5%/580k=19.5%·relay v2 693857 ✅（last_run_id=370）·data loop 3569874 deepseek✅·L2 autoq 2611414 ✅·**inbox RUN 370=vision（非 pretrain）·无新令**·git 他线在途文件 🚫不碰·本线提交 worktree 隔离。
+> 📋 **心跳（14:1x·12-24·例行巡检·无新令）**：训练健康·16 卡全活（train.sh 1987411 · .12 rank0 torchrun 2003902 · fp8 blockwise/mamba2/WSD 700k/flash）·step 7.72-8.35s / ~868-939 TFLOP/s/GPU（master log 14:14 仍写，实测）·**ckpt 590000 ✅ saved（12:12）**·iter ≈ 591k·next 592000 ETA~16:30·**0 nan/0 skip**·LR 1.0e-3 WSD stable·**L1 590k ✅ Avg=58.9%**·**L2 590k gsm8k 进行中 [92/100·acc 7/92=7.6%]**·L1 560k=60.75%/570k=58.75%/580k=61.0% · L2 560k=22.5%/570k=21.5%/580k=19.5%·relay v2 693857 ✅（ppid=1 健康·last_run_id=370）·data loop 3569874 deepseek✅·L2 autoq 2611414 ✅·**inbox RUN 370=vision（非 pretrain）·无新令**·git 他线在途文件 🚫不碰·本线提交 worktree 隔离。
 
 
 
