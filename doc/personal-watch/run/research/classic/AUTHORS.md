@@ -6,6 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-24 10:2x · r518 · 10:00 时窗）**：作者 **1965** 人（编号最大 **1965**，本轮 **+11**：`#1149 Analyzing and Improving the Image Quality of StyleGAN` → **Samuli Laine / Miika Aittala / Jaakko Lehtinen / Janne Hellsten / Timo Aila**（5；论文时 NVIDIA / Aalto University〔PDF 首页〕；均只建档；既有 **Tero Karras** 已建档）；`#1150 SqueezeNet` → **Forrest N. Iandola / Khalid Ashraf**（2；论文时 DeepScale & UC Berkeley〔PDF v4 首页〕；均只建档；既有 **Song Han / Matthew W. Moskewicz / William J. Dally / Kurt Keutzer** 已建档）；`#1151 Improved Training of Wasserstein GANs` → **Ishaan Gulrajani / Faruk Ahmed / Martin Arjovsky / Vincent Dumoulin**（4；论文时 Mila / NYU Courant / CIFAR〔PDF 首页〕；均只建档；既有 **Aaron Courville** 已建档）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
+
 > **当前计数（2026-12-24 08:0x · r517 · 08:00 时窗）**：作者 **1954** 人（编号最大 **1954**，本轮 **+18**：`#1146 Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference` → **Benoit Jacob / Skirmantas Kligys / Bo Chen / Menglong Zhu / Matthew Tang / Andrew Howard / Hartwig Adam / Dmitry Kalenichenko**（8；论文时 Google Inc.〔PDF 首页〕；均只建档）；`#1147 egg: Fast and Extensible Equality Saturation` → **Max Willsey / Chandrakana Nandi / Yisu Remy Wang / Oliver Flatt / Zachary Tatlock / Pavel Panchekha**（6；论文时 University of Washington / University of Utah〔PDF v3 首页〕；均只建档）；`#1148 FitNets: Hints for Thin Deep Nets` → **Adriana Romero / Samira Ebrahimi Kahou / Antoine Chassang / Carlo Gatta**（4；论文时 Universitat de Barcelona / École Polytechnique de Montréal / Université de Montréal / Centre de Visió per Computador〔PDF v4 首页〕；均只建档）；既有 **#1858 Nicolas Ballas** / **#110 Yoshua Bengio** 增补代表作；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 
 > **当前计数（2026-12-22 00:0x · r516 · 00:00 时窗）**：作者 **1936** 人（编号最大 **1936**，本轮 **+5**：`#1143 Curriculum Learning` → **Jérôme Louradour**（1；论文时 Université de Montréal / A2iA SA；只建档；既有 #110 Yoshua Bengio / #1233 Jason Weston / #1665 Ronan Collobert 增补代表作）；`#1144 Learning both Weights and Connections for Efficient Neural Networks` → **Jeff Pool / John Tran**（2；论文时 NVIDIA；均只建档；既有 #134 & #441 Song Han / #810 William J. Dally 增补代表作）；`#1145 Sequence-Level Knowledge Distillation` → **Yoon Kim / Alexander M. Rush**（2；论文时 Harvard SEAS；均只建档）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
@@ -26210,3 +26212,146 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**计算机视觉 / 模型压缩 / 蒸馏** → serves **vision / SLM / posttrain / zhulong**；未发信：无 xianlun 中文版； |
+
+### 1955. Samuli Laine（待跟踪（只建档）· Analyzing and Improving the Image Quality of StyleGAN）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Samuli Laine（`语言=芬兰语称谓问候+英文正文(判据=芬兰姓名族属 + 美国 NVIDIA 机构；北欧系口径；未发信)`） |
+| 机构 | 论文时 NVIDIA〔PDF 首页〕；现况未核 |
+| 代表论文 | Analyzing and Improving the Image Quality of StyleGAN（**#1149** 二作；CVPR 2020，arXiv:1912.04958v2） |
+| 邮箱 | PDF 首页未见邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**生成式视觉 / 神经渲染 / 归一化** → serves **vision / pretrain / zhulong**；未发信：无 xianlun 中文版； |
+
+### 1956. Miika Aittala（待跟踪（只建档）· Analyzing and Improving the Image Quality of StyleGAN）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Miika Aittala（`语言=芬兰语称谓问候+英文正文(判据=芬兰姓名族属 + 美国 NVIDIA 机构；北欧系口径；未发信)`） |
+| 机构 | 论文时 NVIDIA〔PDF 首页〕；现况未核 |
+| 代表论文 | Analyzing and Improving the Image Quality of StyleGAN（**#1149** 三作；CVPR 2020，arXiv:1912.04958v2） |
+| 邮箱 | PDF 首页未见邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**生成式视觉 / 纹理与图像质量** → serves **vision / zhulong**；未发信：无 xianlun 中文版； |
+
+### 1957. Jaakko Lehtinen（待跟踪（只建档）· Analyzing and Improving the Image Quality of StyleGAN）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jaakko Lehtinen（`语言=芬兰语称谓问候+英文正文(判据=芬兰姓名族属 + 美国 NVIDIA / 芬兰 Aalto University 机构；北欧系口径；未发信)`） |
+| 机构 | 论文时 NVIDIA and Aalto University〔PDF 首页〕；现况未核 |
+| 代表论文 | Analyzing and Improving the Image Quality of StyleGAN（**#1149** 四作；CVPR 2020，arXiv:1912.04958v2） |
+| 邮箱 | PDF 首页未见邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**生成式视觉 / 神经渲染 / 表征反演** → serves **vision / pretrain / zhulong**；未发信：无 xianlun 中文版； |
+
+### 1958. Janne Hellsten（待跟踪（只建档）· Analyzing and Improving the Image Quality of StyleGAN）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Janne Hellsten（`语言=芬兰语称谓问候+英文正文(判据=芬兰姓名族属 + 美国 NVIDIA 机构；北欧系口径；未发信)`） |
+| 机构 | 论文时 NVIDIA〔PDF 首页〕；现况未核 |
+| 代表论文 | Analyzing and Improving the Image Quality of StyleGAN（**#1149** 五作；CVPR 2020，arXiv:1912.04958v2） |
+| 邮箱 | PDF 首页未见邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**生成式视觉 / 训练系统** → serves **vision / zhulong**；未发信：无 xianlun 中文版； |
+
+### 1959. Timo Aila（待跟踪（只建档）· Analyzing and Improving the Image Quality of StyleGAN）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Timo Aila（`语言=芬兰语称谓问候+英文正文(判据=芬兰姓名族属 + 美国 NVIDIA 机构；北欧系口径；未发信)`） |
+| 机构 | 论文时 NVIDIA〔PDF 首页〕；现况未核 |
+| 代表论文 | Analyzing and Improving the Image Quality of StyleGAN（**#1149** 六作；CVPR 2020，arXiv:1912.04958v2） |
+| 邮箱 | PDF 首页未见邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**生成式视觉 / 深度学习训练** → serves **vision / pretrain / zhulong**；未发信：无 xianlun 中文版； |
+
+### 1960. Forrest N. Iandola（待跟踪（只建档）· SqueezeNet）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Forrest N. Iandola（`语言=英文(判据=英文姓名族属 + 美国 DeepScale & UC Berkeley 机构；未发信)`） |
+| 机构 | 论文时 DeepScale & UC Berkeley〔PDF v4 首页〕；现况未核 |
+| 代表论文 | SqueezeNet: AlexNet-level accuracy with 50x fewer parameters and <0.5MB model size（**#1150** 一作；ICLR 2017，arXiv:1602.07360v4） |
+| 邮箱 | PDF 首页明文 2016 旧邮箱 `forresti@eecs.berkeley.edu`〔仅记录，不用于联系〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**小模型架构 / 模型压缩 / 端侧部署** → serves **SLM / vision / zhulong**；未发信：无 xianlun 中文版； |
+
+### 1961. Khalid Ashraf（待跟踪（只建档）· SqueezeNet）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Khalid Ashraf（`语言=英文(判据=南亚/穆斯林姓名族属难判 + 美国 UC Berkeley 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 DeepScale & UC Berkeley〔PDF v4 首页〕；现况未核 |
+| 代表论文 | SqueezeNet: AlexNet-level accuracy with 50x fewer parameters and <0.5MB model size（**#1150** 四作；ICLR 2017，arXiv:1602.07360v4） |
+| 邮箱 | PDF 首页明文 2016 旧邮箱 `kashraf@eecs.berkeley.edu`〔仅记录，不用于联系〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**小模型/高效推理** → serves **SLM / vision**；未发信：无 xianlun 中文版； |
+
+### 1962. Ishaan Gulrajani（待跟踪（只建档）· Improved Training of Wasserstein GANs）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ishaan Gulrajani（`语言=英文(判据=印度姓名族属 + 加拿大 Mila 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Montreal Institute for Learning Algorithms (Mila)〔PDF 首页〕；现况未核 |
+| 代表论文 | Improved Training of Wasserstein GANs（**#1151** 一作；NeurIPS 30 (2017)，arXiv:1704.00028v3） |
+| 邮箱 | PDF 首页明文 2017 旧邮箱 `igul222@gmail.com`〔仅记录，不用于联系〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**生成模型训练稳定 / 梯度惩罚** → serves **vision / pretrain / zhulong**；未发信：无 xianlun 中文版； |
+
+### 1963. Faruk Ahmed（待跟踪（只建档）· Improved Training of Wasserstein GANs）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Faruk Ahmed（`语言=英文(判据=孟加拉/南亚姓名族属 + 加拿大 Mila 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Montreal Institute for Learning Algorithms (Mila)〔PDF 首页〕；现况未核 |
+| 代表论文 | Improved Training of Wasserstein GANs（**#1151** 二作；NeurIPS 30 (2017)，arXiv:1704.00028v3） |
+| 邮箱 | PDF 首页明文 2017 旧邮箱 `faruk.ahmed@umontreal.ca`〔仅记录，不用于联系〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**生成模型 / 训练稳定** → serves **vision / pretrain / zhulong**；未发信：无 xianlun 中文版； |
+
+### 1964. Martin Arjovsky（待跟踪（只建档）· Improved Training of Wasserstein GANs）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Martin Arjovsky（`语言=英文(判据=西语姓名族属 + 美国 NYU Courant 机构；判据冲突 ⇒ 英文兜底；未发信)`） |
+| 机构 | 论文时 Courant Institute of Mathematical Sciences, New York University〔PDF 首页〕；现况未核 |
+| 代表论文 | Improved Training of Wasserstein GANs（**#1151** 三作；NeurIPS 30 (2017)，arXiv:1704.00028v3） |
+| 邮箱 | PDF 首页明文 2017 旧邮箱 `ma4371@nyu.edu`〔仅记录，不用于联系〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**最优传输 / WGAN 理论** → serves **vision / pretrain / zhulong**；未发信：无 xianlun 中文版； |
+
+### 1965. Vincent Dumoulin（待跟踪（只建档）· Improved Training of Wasserstein GANs）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Vincent Dumoulin（`语言=法文称谓问候+英文正文(判据=法语姓名族属 + 加拿大 Université de Montréal/Mila 法语区机构；未发信)`） |
+| 机构 | 论文时 Montreal Institute for Learning Algorithms (Mila) / Université de Montréal〔PDF 首页〕；现况未核 |
+| 代表论文 | Improved Training of Wasserstein GANs（**#1151** 四作；NeurIPS 30 (2017)，arXiv:1704.00028v3） |
+| 邮箱 | PDF 首页明文 2017 旧邮箱 `vincent.dumoulin@umontreal.ca`〔仅记录，不用于联系〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**生成模型 / 表征学习** → serves **vision / pretrain**；未发信：无 xianlun 中文版； |
