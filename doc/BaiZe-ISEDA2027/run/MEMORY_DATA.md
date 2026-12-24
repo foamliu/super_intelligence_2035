@@ -2,7 +2,7 @@
 
 WAITING: 0
 
-> ✅ **第2332轮 · 12-24 15:37 · 例行巡检（无 data 新令）**：A/B/C 报告闭环 · data **0 后台 I/O**（grep 命中仅 pretrain_launcher 训练进程，均非 data）· relay v2 **693857** ppid=1 健康（etime 7-20:5x，脚本 `ops_relay_v2.sh`，单实例）/ data loop **3569874** ppid=1 健康（etime 3-06:2x）· **inbox 无 data 新令**（mtime Dec24 09:17 未变，首块 RUN_ID 370 = vision 非 data）· 1-bit UD-IQ1_S 完好（217G · 5 shard · 0 .incomplete）· pretrain 活（rank0=.12 torchrun 双机 mamba2 baize2b 700k，`latest_checkpointed_iteration=590000` ✅ next 592000，ckpt dirs iter_0586000/0588000/0590000）· disk train 90%/user 81%/inference 40% · git 工作树 behind origin/main（他线在途脏文件 MEMORY_VISION 等，不碰，心跳走 GIT_INDEX_FILE 隔离提交）。设 WAITING:0。
+> ✅ **第2333轮 · 12-24 15:40 · 例行巡检（无 data 新令）**：A/B/C 报告闭环 · data **0 后台 I/O**（strict grep 命中仅 pretrain_launcher 训练进程，均非 data）· relay v2 **693857** ppid=1 健康（etime 7-20:53，脚本 `ops_relay_v2.sh`，单实例）/ data loop **3569874** ppid=1 健康（etime 3-06:22）· **inbox 无 data 新令**（mtime Dec24 09:17 未变，首块 RUN_ID 370 = vision 非 data）· 1-bit UD-IQ1_S 完好（217G · 0 .incomplete）· pretrain 活（rank0=.12 torchrun 双机 mamba2 baize2b 700k，`latest_checkpointed_iteration=590000` ✅ next 592000，ckpt dirs iter_0586000/0588000/0590000）· disk train 90%/user 81%/inference 40% · git HEAD==origin/main（0/0，他线在途脏文件不碰）。设 WAITING:0。
 
 > 📦 第2204~2330轮例行巡检原文已并入归档（`daily-memories-data/2026-12-24.md`，状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857 ppid=1 / loop 3569874 ppid=1 健康 · inbox RUN 366-370 非 data（mtime Dec24 09:17 未变）· 1-bit UD-IQ1_S 217G 5 shard 0 .incomplete · ckpt 586000→590000 ✅ next 592000 · disk 90/81/40）。
 
