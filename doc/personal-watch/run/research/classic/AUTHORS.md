@@ -6,6 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-24 23:0x · r530 · 23:00 时窗）**：作者 **2094** 人（编号最大 **2094**，本轮 **+25**：`#1185 Learning Deep Features for Discriminative Localization（CAM）` → **Bolei Zhou #2070 / Aditya Khosla #2071 / Agata Lapedriza #2072 / Aude Oliva #2073 / Antonio Torralba #2074**（5；论文时 MIT CSAIL〔PDF 首页〕；只建档）；`#1186 Wide & Deep Learning for Recommender Systems` → **Levent Koc #2075 / Jeremiah Harmsen #2076 / Tal Shaked #2077 / Hrishi Aradhye #2078 / Glen Anderson #2079 / Greg Corrado #2080 / Wei Chai #2081 / Mustafa Ispir #2082 / Rohan Anil #2083 / Zakaria Haque #2084 / Lichan Hong #2085 / Vihan Jain #2086 / Xiaobing Liu #2087 / Hemal Shah #2088**（14；论文时 Google Inc.〔PDF 首页〕；只建档；既有 **Heng-Tze Cheng #1970 / Tushar Chandra #971** 增补 #1186 代表作）；`#1187 Deformable Convolutional Networks` → **Haozhi Qi #2089 / Yuwen Xiong #2090 / Yi Li #2091 / Guodong Zhang #2092 / Han Hu #2093 / Yichen Wei #2094**（6；论文时 Microsoft Research Asia〔PDF 首页〕；只建档；既有 **Jifeng Dai #181** 增补 #1187 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
+
 > **当前计数（2026-12-24 22:0x · r529 · 22:00 时窗）**：作者 **2069** 人（编号最大 **2069**，本轮 **+3**：`#1182 FaceNet: A Unified Embedding for Face Recognition and Clustering` → **Florian Schroff #2067 / James Philbin #2068**（2；论文时 Google Inc.〔PDF 首页〕；只建档；既有 **Dmitry Kalenichenko #1944** 增补 #1182 代表作）；`#1183 Conditional Generative Adversarial Nets` → **Mehdi Mirza #2069**（1；论文时 Université de Montréal〔PDF 首页〕；只建档；既有 **Simon Osindero #1397** 增补 #1183 代表作）；`#1184 Elucidating the Design Space of Diffusion-Based Generative Models` → 无新作者（4 位既有：**Tero Karras #378 / Samuli Laine #1955 / Miika Aittala #1956 / Timo Aila #1959** 增补 #1184 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 
 > **当前计数（2026-12-24 21:0x · r528 · 21:00 时窗）**：作者 **2066** 人（编号最大 **2066**，本轮 **+5**：`#1179 Listen, Attend and Spell` → **William Chan #2062 / Navdeep Jaitly #2063**（2；论文时 Carnegie Mellon University / Google Brain〔PDF 首页〕；只建档；既有 **Quoc V. Le #247/#446 / Oriol Vinyals #36/#171/#468** 增补 #1179 代表作）；`#1180 Universal Adversarial Triggers for Attacking and Analyzing NLP` → **Shi Feng #2064 / Nikhil Kandpal #2065**（2；论文时 University of Maryland / Independent Researcher〔PDF 首页〕；只建档；既有 **Eric Wallace #168 / Matt Gardner #589 / Sameer Singh #587** 增补 #1180 代表作）；`#1181 Perceptual Losses for Real-Time Style Transfer and Super-Resolution` → **Alexandre Alahi #2066**（1；论文时 Stanford University〔PDF 首页〕；只建档；既有 **Justin Johnson #1815 / Fei-Fei Li #1795** 增补 #1181 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
@@ -3108,7 +3110,7 @@
 |:--|:--|
 | 姓名 | Jifeng Dai（代季峰；华人姓名族属 ⇒ 中文信） |
 | 机构 | **清华大学电子工程系 副教授**（本人主页自述 `Associate Professor, Department of Electronic Engineering, Tsinghua University`；InternVL 末位作者，论文时为 Shanghai AI Lab） |
-| 代表论文 | **InternVL**（arXiv `2312.14238`，B 轨 #199；末位作者）· Deformable DETR / 检测与视觉基础模型线 |
+| 代表论文 | **InternVL**（arXiv `2312.14238`，B 轨 #199；末位作者）· **Deformable Convolutional Networks**（**#1187** 共同一作；ICCV 2017，arXiv:1703.06211v3）· Deformable DETR / 检测与视觉基础模型线 |
 | 邮箱 | **`daijifeng@tsinghua.edu.cn`**（双源：本人主页 `jifengdai.org` 的 `mailto:` **明文**，`HTTP 200` / 44,389 B；同页正文亦写 `tsinghua.edu.cn` 邮箱；**且 PDF 首页通讯作者块给出同一地址**，`pdftotext` 逐字核） |
 | 主页 | <https://jifengdai.org/>（`200` / 44,389 B） |
 | X 账号 | **未找到 X**（主页无 twitter / x.com 链接 ⇒ 按令不猜） |
@@ -13303,7 +13305,7 @@
 |:--|:--|
 | 姓名 | Wilson C. Hsieh（姓名族属属英文（华人姓氏）⇒ 英文；无汉字明文） |
 | 机构 | 论文时 **Google / MIT**（据 OpenAlex #851 作者；现职未逐字核） |
-| 代表论文 | Bigtable（**#851**） |
+| 代表论文 | Bigtable（**#851**）· **Wide & Deep Learning for Recommender Systems**（**#1186** 五作；DLRS 2016，arXiv:1606.07792v1） |
 | 邮箱 | 未找到 A 级明文现行邮箱（不猜） |
 | 主页 | 未核到现行个人主页 |
 | X 账号 | 未找到 X（不猜） |
@@ -26436,7 +26438,7 @@
 |:--|:--|
 | 姓名 | Heng-Tze Cheng（`语言=中文(判据=华人姓名族属〔Wade-Giles/Taiwan 拼写〕 + 美国 Google 机构；姓名族属优先；未发信)`） |
 | 机构 | 论文时 Google〔PDF 首页〕；现况未核 |
-| 代表论文 | LaMDA: Language Models for Dialog Applications（**#1152** 六作；arXiv:2201.08239v3，2022） |
+| 代表论文 | LaMDA: Language Models for Dialog Applications（**#1152** 六作；arXiv:2201.08239v3，2022）· **Wide & Deep Learning for Recommender Systems**（**#1186** 一作/通讯；DLRS 2016，arXiv:1606.07792v1） |
 | 邮箱 | PDF 首页未见邮箱明文 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -27729,3 +27731,328 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：条件 GAN / 条件生成 / 多模态标签生成 → serves **vision / posttrain / data / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2070. Bolei Zhou（待跟踪（只建档）· CAM #1185 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Bolei Zhou（`语言=中文(判据=拼音姓名族属 Bolei Zhou + 美国 MIT 机构；姓名族属优先；未发信)`） |
+| 机构 | 论文时 Computer Science and Artificial Intelligence Laboratory, MIT〔PDF 首页〕；现况未核 |
+| 代表论文 | Learning Deep Features for Discriminative Localization（**#1185** 一作；CVPR 2016，arXiv:1512.04150v1） |
+| 邮箱 | PDF 首页明文 2015 旧邮箱 `bzhou@csail.mit.edu`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：GAP + CAM 弱监督定位 / 可解释热力图 → serves **vision / harness / zhulong / data**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2071. Aditya Khosla（待跟踪（只建档）· CAM #1185 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Aditya Khosla（`语言=英文(判据=印度姓名族属 Aditya Khosla + 美国 MIT 机构；未发信)`） |
+| 机构 | 论文时 Computer Science and Artificial Intelligence Laboratory, MIT〔PDF 首页〕；现况未核 |
+| 代表论文 | Learning Deep Features for Discriminative Localization（**#1185** 二作；CVPR 2016，arXiv:1512.04150v1） |
+| 邮箱 | PDF 首页明文 2015 旧邮箱 `khosla@csail.mit.edu`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：CAM 可视化 / 弱监督定位 → serves **vision / harness**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2072. Agata Lapedriza（待跟踪（只建档）· CAM #1185 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Agata Lapedriza（`语言=西班牙语称谓+英文正文(判据=西班牙/加泰罗尼亚姓名族属 Agata Lapedriza + 美国 MIT 机构；未发信)`） |
+| 机构 | 论文时 Computer Science and Artificial Intelligence Laboratory, MIT〔PDF 首页〕；现况未核 |
+| 代表论文 | Learning Deep Features for Discriminative Localization（**#1185** 三作；CVPR 2016，arXiv:1512.04150v1） |
+| 邮箱 | PDF 首页明文 2015 旧邮箱 `agata@csail.mit.edu`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：CAM 可视化 / 弱监督定位 → serves **vision / harness**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2073. Aude Oliva（待跟踪（只建档）· CAM #1185 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Aude Oliva（`语言=法文称谓+英文正文(判据=法文姓名族属 Aude Oliva + 美国 MIT 机构；未发信)`） |
+| 机构 | 论文时 Computer Science and Artificial Intelligence Laboratory, MIT〔PDF 首页〕；现况未核 |
+| 代表论文 | Learning Deep Features for Discriminative Localization（**#1185** 四作；CVPR 2016，arXiv:1512.04150v1） |
+| 邮箱 | PDF 首页明文 2015 旧邮箱 `oliva@csail.mit.edu`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：视觉表征与可解释性 → serves **vision / harness**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2074. Antonio Torralba（待跟踪（只建档）· CAM #1185 五作/末位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Antonio Torralba（`语言=西班牙语称谓+英文正文(判据=西班牙姓名族属 Antonio Torralba + 美国 MIT 机构；未发信)`） |
+| 机构 | 论文时 Computer Science and Artificial Intelligence Laboratory, MIT〔PDF 首页〕；现况未核 |
+| 代表论文 | Learning Deep Features for Discriminative Localization（**#1185** 五作/末位；CVPR 2016，arXiv:1512.04150v1） |
+| 邮箱 | PDF 首页明文 2015 旧邮箱 `torralba@csail.mit.edu`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：视觉表征与可解释性 → serves **vision / harness**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2075. Levent Koc（待跟踪（只建档）· Wide & Deep #1186 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Levent Koc（`语言=英文(判据=土耳其姓名族属 Levent Koc + 美国 Google 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Google Inc.〔PDF 首页〕；现况未核 |
+| 代表论文 | Wide & Deep Learning for Recommender Systems（**#1186** 二作；DLRS 2016，arXiv:1606.07792v1） |
+| 邮箱 | PDF 首页仅通讯作者明文 `hengtze@google.com`（2016 旧邮箱，仅记录，不用于联系）；本人无个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：宽线性交叉特征 + 深嵌入联合训练 → serves **data / posttrain / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2076. Jeremiah Harmsen（待跟踪（只建档）· Wide & Deep #1186 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jeremiah Harmsen（`语言=英文(判据=英语姓名族属 Jeremiah Harmsen + 美国 Google 机构；未发信)`） |
+| 机构 | 论文时 Google Inc.〔PDF 首页〕；现况未核 |
+| 代表论文 | Wide & Deep Learning for Recommender Systems（**#1186** 三作；DLRS 2016，arXiv:1606.07792v1） |
+| 邮箱 | PDF 首页仅通讯作者明文 `hengtze@google.com`（2016 旧邮箱，仅记录，不用于联系）；本人无个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Wide & Deep 系统实现 → serves **data / harness**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2077. Tal Shaked（待跟踪（只建档）· Wide & Deep #1186 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tal Shaked（`语言=英文(判据=英语姓名族属 Tal Shaked + 美国 Google 机构；未发信)`） |
+| 机构 | 论文时 Google Inc.〔PDF 首页〕；现况未核 |
+| 代表论文 | Wide & Deep Learning for Recommender Systems（**#1186** 四作；DLRS 2016，arXiv:1606.07792v1） |
+| 邮箱 | PDF 首页仅通讯作者明文 `hengtze@google.com`（2016 旧邮箱，仅记录，不用于联系）；本人无个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Wide & Deep 系统实现 → serves **data / harness**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2078. Hrishikesh Aradhye（待跟踪（只建档）· Wide & Deep #1186 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hrishikesh Aradhye（`语言=英文(判据=印度姓名族属 Hrishikesh Aradhye + 美国 Google 机构；未发信)`） |
+| 机构 | 论文时 Google Inc.〔PDF 首页〕；现况未核 |
+| 代表论文 | Wide & Deep Learning for Recommender Systems（**#1186** 六作；DLRS 2016，arXiv:1606.07792v1） |
+| 邮箱 | PDF 首页仅通讯作者明文 `hengtze@google.com`（2016 旧邮箱，仅记录，不用于联系）；本人无个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Wide & Deep 系统工程 → serves **data / harness**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2079. Glen Anderson（待跟踪（只建档）· Wide & Deep #1186 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Glen Anderson（`语言=英文(判据=英语姓名族属 Glen Anderson + 美国 Google 机构；未发信)`） |
+| 机构 | 论文时 Google Inc.〔PDF 首页〕；现况未核 |
+| 代表论文 | Wide & Deep Learning for Recommender Systems（**#1186** 七作；DLRS 2016，arXiv:1606.07792v1） |
+| 邮箱 | PDF 首页仅通讯作者明文 `hengtze@google.com`（2016 旧邮箱，仅记录，不用于联系）；本人无个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Wide & Deep 系统工程 → serves **data / harness**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2080. Greg Corrado（待跟踪（只建档）· Wide & Deep #1186 八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Greg Corrado（`语言=英文(判据=英语姓名族属 Greg Corrado + 美国 Google 机构；未发信)`） |
+| 机构 | 论文时 Google Inc.〔PDF 首页〕；现况未核 |
+| 代表论文 | Wide & Deep Learning for Recommender Systems（**#1186** 八作；DLRS 2016，arXiv:1606.07792v1） |
+| 邮箱 | PDF 首页仅通讯作者明文 `hengtze@google.com`（2016 旧邮箱，仅记录，不用于联系）；本人无个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：深度学习系统 / 联合训练 → serves **pretrain / posttrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2081. Wei Chai（待跟踪（只建档）· Wide & Deep #1186 九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Wei Chai（`语言=中文(判据=拼音姓名族属 Wei Chai + 美国 Google 机构；姓名族属优先；未发信)`） |
+| 机构 | 论文时 Google Inc.〔PDF 首页〕；现况未核 |
+| 代表论文 | Wide & Deep Learning for Recommender Systems（**#1186** 九作；DLRS 2016，arXiv:1606.07792v1） |
+| 邮箱 | PDF 首页仅通讯作者明文 `hengtze@google.com`（2016 旧邮箱，仅记录，不用于联系）；本人无个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Wide & Deep 系统实现 → serves **data / harness**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2082. Mustafa Ispir（待跟踪（只建档）· Wide & Deep #1186 十作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mustafa Ispir（`语言=英文(判据=土耳其姓名族属 Mustafa Ispir + 美国 Google 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Google Inc.〔PDF 首页〕；现况未核 |
+| 代表论文 | Wide & Deep Learning for Recommender Systems（**#1186** 十作；DLRS 2016，arXiv:1606.07792v1） |
+| 邮箱 | PDF 首页仅通讯作者明文 `hengtze@google.com`（2016 旧邮箱，仅记录，不用于联系）；本人无个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：推荐系统线上 A/B / 服务 → serves **harness / data**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2083. Rohan Anil（待跟踪（只建档）· Wide & Deep #1186 十一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Rohan Anil（`语言=英文(判据=印度姓名族属 Rohan Anil + 美国 Google 机构；未发信)`） |
+| 机构 | 论文时 Google Inc.〔PDF 首页〕；现况未核 |
+| 代表论文 | Wide & Deep Learning for Recommender Systems（**#1186** 十一作；DLRS 2016，arXiv:1606.07792v1） |
+| 邮箱 | PDF 首页仅通讯作者明文 `hengtze@google.com`（2016 旧邮箱，仅记录，不用于联系）；本人无个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：优化与训练系统 → serves **pretrain / posttrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2084. Zakaria Haque（待跟踪（只建档）· Wide & Deep #1186 十二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zakaria Haque（`语言=英文(判据=孟加拉/南亚姓名族属 Zakaria Haque + 美国 Google 机构；未发信)`） |
+| 机构 | 论文时 Google Inc.〔PDF 首页〕；现况未核 |
+| 代表论文 | Wide & Deep Learning for Recommender Systems（**#1186** 十二作；DLRS 2016，arXiv:1606.07792v1） |
+| 邮箱 | PDF 首页仅通讯作者明文 `hengtze@google.com`（2016 旧邮箱，仅记录，不用于联系）；本人无个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：推荐系统系统实现 → serves **data / harness**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2085. Lichan Hong（待跟踪（只建档）· Wide & Deep #1186 十三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Lichan Hong（`语言=中文(判据=拼音姓名族属 Lichan Hong + 美国 Google 机构；姓名族属优先；未发信)`） |
+| 机构 | 论文时 Google Inc.〔PDF 首页〕；现况未核 |
+| 代表论文 | Wide & Deep Learning for Recommender Systems（**#1186** 十三作；DLRS 2016，arXiv:1606.07792v1） |
+| 邮箱 | PDF 首页仅通讯作者明文 `hengtze@google.com`（2016 旧邮箱，仅记录，不用于联系）；本人无个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：推荐系统系统实现 → serves **data / harness**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2086. Vihan Jain（待跟踪（只建档）· Wide & Deep #1186 十四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Vihan Jain（`语言=英文(判据=印度姓名族属 Vihan Jain + 美国 Google 机构；未发信)`） |
+| 机构 | 论文时 Google Inc.〔PDF 首页〕；现况未核 |
+| 代表论文 | Wide & Deep Learning for Recommender Systems（**#1186** 十四作；DLRS 2016，arXiv:1606.07792v1） |
+| 邮箱 | PDF 首页仅通讯作者明文 `hengtze@google.com`（2016 旧邮箱，仅记录，不用于联系）；本人无个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：推荐系统系统实现 → serves **data / harness**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2087. Xiaobing Liu（待跟踪（只建档）· Wide & Deep #1186 十五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xiaobing Liu（`语言=中文(判据=拼音姓名族属 Xiaobing Liu + 美国 Google 机构；姓名族属优先；未发信)`） |
+| 机构 | 论文时 Google Inc.〔PDF 首页〕；现况未核 |
+| 代表论文 | Wide & Deep Learning for Recommender Systems（**#1186** 十五作；DLRS 2016，arXiv:1606.07792v1） |
+| 邮箱 | PDF 首页仅通讯作者明文 `hengtze@google.com`（2016 旧邮箱，仅记录，不用于联系）；本人无个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：推荐系统系统实现 → serves **data / harness**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2088. Hemal Shah（待跟踪（只建档）· Wide & Deep #1186 十六作/末位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hemal Shah（`语言=英文(判据=印度姓名族属 Hemal Shah + 美国 Google 机构；未发信)`） |
+| 机构 | 论文时 Google Inc.〔PDF 首页〕；现况未核 |
+| 代表论文 | Wide & Deep Learning for Recommender Systems（**#1186** 十六作/末位；DLRS 2016，arXiv:1606.07792v1） |
+| 邮箱 | PDF 首页仅通讯作者明文 `hengtze@google.com`（2016 旧邮箱，仅记录，不用于联系）；本人无个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Wide & Deep 系统工程 → serves **data / harness**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2089. Haozhi Qi（待跟踪（只建档）· Deformable ConvNets #1187 共同一作/二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Haozhi Qi（`语言=中文(判据=拼音姓名族属 Haozhi Qi + 中国/微软亚洲研究院机构；未发信)`） |
+| 机构 | 论文时 Microsoft Research Asia〔PDF 首页〕；现况未核 |
+| 代表论文 | Deformable Convolutional Networks（**#1187** 共同一作/二作；ICCV 2017，arXiv:1703.06211v3） |
+| 邮箱 | PDF 首页明文 2017 旧邮箱 `v-haoq@microsoft.com`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：可变形卷积 / 可变形 RoI pooling → serves **vision / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2090. Yuwen Xiong（待跟踪（只建档）· Deformable ConvNets #1187 共同一作/三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yuwen Xiong（`语言=中文(判据=拼音姓名族属 Yuwen Xiong + 中国/微软亚洲研究院机构；未发信)`） |
+| 机构 | 论文时 Microsoft Research Asia〔PDF 首页〕；现况未核 |
+| 代表论文 | Deformable Convolutional Networks（**#1187** 共同一作/三作；ICCV 2017，arXiv:1703.06211v3） |
+| 邮箱 | PDF 首页明文 2017 旧邮箱 `v-yuxio@microsoft.com`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：可变形卷积 / 可变形 RoI pooling → serves **vision / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2091. Yi Li（待跟踪（只建档）· Deformable ConvNets #1187 共同一作/四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yi Li（`语言=中文(判据=拼音姓名族属 Yi Li + 中国/微软亚洲研究院机构；未发信)`） |
+| 机构 | 论文时 Microsoft Research Asia〔PDF 首页〕；现况未核 |
+| 代表论文 | Deformable Convolutional Networks（**#1187** 共同一作/四作；ICCV 2017，arXiv:1703.06211v3） |
+| 邮箱 | PDF 首页明文 2017 旧邮箱 `v-yii@microsoft.com`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：可变形卷积 / 目标检测 → serves **vision / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2092. Guodong Zhang（待跟踪（只建档）· Deformable ConvNets #1187 共同一作/五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Guodong Zhang（`语言=中文(判据=拼音姓名族属 Guodong Zhang + 中国/微软亚洲研究院机构；未发信)`） |
+| 机构 | 论文时 Microsoft Research Asia〔PDF 首页〕；现况未核 |
+| 代表论文 | Deformable Convolutional Networks（**#1187** 共同一作/五作；ICCV 2017，arXiv:1703.06211v3） |
+| 邮箱 | PDF 首页明文 2017 旧邮箱 `v-guodzh@microsoft.com`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：可变形卷积 / 目标检测 → serves **vision / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2093. Han Hu（待跟踪（只建档）· Deformable ConvNets #1187 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Han Hu（`语言=中文(判据=拼音姓名族属 Han Hu + 中国/微软亚洲研究院机构；未发信)`） |
+| 机构 | 论文时 Microsoft Research Asia〔PDF 首页〕；现况未核 |
+| 代表论文 | Deformable Convolutional Networks（**#1187** 六作；ICCV 2017，arXiv:1703.06211v3） |
+| 邮箱 | PDF 首页明文 2017 旧邮箱 `hanhu@microsoft.com`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：可变形卷积 / 目标检测 → serves **vision / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2094. Yichen Wei（待跟踪（只建档）· Deformable ConvNets #1187 七作/末位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yichen Wei（`语言=中文(判据=拼音姓名族属 Yichen Wei + 中国/微软亚洲研究院机构；未发信)`） |
+| 机构 | 论文时 Microsoft Research Asia〔PDF 首页〕；现况未核 |
+| 代表论文 | Deformable Convolutional Networks（**#1187** 七作/末位；ICCV 2017，arXiv:1703.06211v3） |
+| 邮箱 | PDF 首页明文 2017 旧邮箱 `yichenw@microsoft.com`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：可变形卷积 / 目标检测 → serves **vision / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
