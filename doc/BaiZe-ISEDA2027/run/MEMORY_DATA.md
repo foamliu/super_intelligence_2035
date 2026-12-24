@@ -2,7 +2,7 @@
 
 WAITING: 0
 
-> ✅ **第2250轮 · 12-24 08:47 · 例行巡检（无新令）**：A/B/C 报告闭环 · data **0 后台 I/O**（无 tokenize/pre_blend/gen_blend/ckpt_exp/hf_hub 进程）· relay v2 **693857** ppid=1 健康（etime 7-14:01 单实例）/ data loop **3569874** ppid=1 健康（etime 2-23:28）· inbox RUN_ID **366** 未变（mtime Dec12 08:55，posttrain 令非 data）· 1-bit UD-IQ1_S **完好**（`unsloth_DeepSeek-V4.1-Flash-1214-GGUF` UD-IQ1_S 5 shard 00001-00005 · 217G · 0 .incomplete）· pretrain 活（ckpt **588000** ✅ next 590000，`latest_checkpointed_iteration.txt`=588000）· disk train 90%/user 81%/inference 40% · git HEAD==origin/main 0/0（他线脏文件 vision/posttrain/harness 不碰）。设 WAITING:0。
+> ✅ **第2251轮 · 12-24 08:52 · 例行巡检（无新令）**：A/B/C 报告闭环 · data **0 后台 I/O**（无 tokenize/pre_blend/gen_blend/ckpt_exp/hf_hub 进程）· relay v2 **693857** ppid=1 健康（etime 7-14:06 单实例）/ data loop **3569874** ppid=1 健康（etime 2-23:33）· inbox RUN_ID **366** 未变（mtime Dec12 08:55，posttrain 令非 data）· 1-bit UD-IQ1_S **完好**（5 shard 00001-00005 · 217G · 0 .incomplete）· pretrain 活（ckpt **588000** ✅ next 590000，`latest_checkpointed_iteration.txt`=588000）· disk train 90%/user 81%/inference 40% · git 已 `git merge origin/main`（ff，HEAD==origin/main e45ac3ef8c；他线脏文件 vision/posttrain/harness 不碰）。设 WAITING:0。
 
 > 📦 第2239~2249轮例行巡检已并入归档（状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857 ppid=1/loop 3569874 ppid=1 健康 · inbox RUN_ID 366 非 data · 1-bit UD-IQ1_S 5 shard 217G · ckpt 588000 ✅ next 590000 · disk 90/81/40）。
 
