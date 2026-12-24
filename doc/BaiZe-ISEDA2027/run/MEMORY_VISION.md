@@ -1,12 +1,12 @@
   WAITING: 0
 
-> 🚀 opencode session 2026-12-24 16:16 · **🔴 580k MLLM pipeline · Stage 1 ✅ → Stage 1.5 训练中 (step 35200/59000, 59.7%, 3.2 samples/s, loss ~1.7)**：
+> 🚀 opencode session 2026-12-24 16:35 · **🔴 580k MLLM pipeline · Stage 1 ✅ → Stage 1.5 训练中 (step 36100/59000, 61.2%, 3.1 samples/s, loss ~1.4-1.7)**：
 > **任务**：用新 ckpt `hf_iter_580000` 重跑 3 阶段 MLLM 训练 + 全评测，与 480k 对比（inbox RUN_ID 370）。
 > **Pipeline**: `baize2b_mllm_580k/run_pipeline_580k.sh` (PID 3349799)。train.py PID 3489245 (Stage 1.5)。
 > **Stage 1 ✅**: checkpoint-11994, loss 3.17→3.3, ~1.9h。23988 samples from 5 tar。speed 3.9 samples/s (vs 480k 2.0)。
-> **Stage 1.5 训练中**: step 35200/59000 (59.7%)，loss ~1.3-2.7 (波动)，speed **3.2 samples/s** (vs 480k 1.7 = 1.9x)。18 个 checkpoint: 2k/4k/.../34k。下一 ckpt 36k。
-> **GPU7**: 18.0GB used, 97% util, 27.7GB free。GPU0-3=sglang(0%) · GPU4-6=posttrain SFT(99-100%)。
-> **ETA（按 3.2 s/s 重估）**: Stage 1.5 剩余 (59000-35200)/3.2 ≈ 2.07h → ~18:20 → Stage 2 150K/3.2 ≈ 13.0h → ~Dec 25 07:20 → Eval ~1-2h → **Total ETA ~Dec 25 09:00-10:00**。
+> **Stage 1.5 训练中**: step 36100/59000 (61.2%)，loss ~1.2-2.3 (波动)，speed **3.1 samples/s** (vs 480k 1.7 = 1.8x)。19 个 checkpoint: 2k/4k/.../36k。下一 ckpt 38k。
+> **GPU7**: 19.1GB used, 91% util, 26.6GB free。GPU0-3=sglang(0%) · GPU4-6=posttrain SFT(100%)。
+> **ETA（按 3.1 s/s 重估）**: Stage 1.5 剩余 (59000-36100)/3.1 ≈ 2.07h → ~18:35 → Stage 2 150K/3.1 ≈ 13.4h → ~Dec 25 08:00 → Eval ~1-2h → **Total ETA ~Dec 25 09:00-10:00**。
 > **git index 修复**：本轮发现 .git/index 为 0 字节（损坏），已用 `rm + git read-tree HEAD` 重建。
 > **580k vs 480k 差异**：token ID 映射变更 (580k: bos=0/eos=1/pad=2; 480k: bos=1/eos=2/pad=0)；580k 无 chat_template.jinja；架构相同；Stage 1 步数翻倍（~12000 vs 5997）；速度更快（3.9 vs 2.0 / 3.0 vs 1.7 samples/s）。
 > **480k 基线**：Stage 2: MMStar 34%/TextVQA 47%/MMBench 33%/VQAv2 67%/WaveView 4.17%。Stage 1.5: MMStar 39%/TextVQA 31%/MMBench 13%/VQAv2 27%/WaveView 10%。
@@ -75,7 +75,7 @@
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | **🔴 580k MLLM pipeline · Stage 1 ✅ → Stage 1.5 训练中 (step 35200/59000, 59.7%, 3.2 s/s, loss ~1.7) · 12-21 用户令·480k MLLM 全部交付 ✅** |
+| PHASE | **🔴 580k MLLM pipeline · Stage 1 ✅ → Stage 1.5 训练中 (step 36100/59000, 61.2%, 3.1 s/s, loss ~1.4-1.7) · 12-21 用户令·480k MLLM 全部交付 ✅** |
 | WAITING | 0 |
 | 已完成 | **580k Stage 1 ✅** · **480k 三阶段+评测 ✅** · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
 | 当前动作 | 580k Stage 1.5 训练中 (PID 3489245, step 35200/59000, 59.7%, 3.2 s/s, loss ~1.3-2.7, 18 checkpoints: 2k-34k)。 |
