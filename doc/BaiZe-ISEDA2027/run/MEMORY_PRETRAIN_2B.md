@@ -5,7 +5,7 @@
 > ⚠️ **git 事故档案（12-20~12-21，磁盘物理 0 丢失）**：① data wake1057 `06f6b58303` 误删 29465 文件（data 自推 restore，我不代推）；② posttrain wake2213 `336a56c85e` 误删 24452 文件（posttrain 已推 FIX `637a4066c9` 恢复）；③ **data #1333 `be6612b1f5`（12-21）误删 27239 文件**（含全部 run/ 下 MEMORY/TASK/loop 脚本/reports）→ **本线已自推 restore 210 文件（commit `e60b1a3939`，12-21 05:3x）**；其余各线（vision/harness/data/posttrain）自推自恢复；④ 共享树多次 stuck rebase / autostash 堆积 → 一律 worktree 隔离，🚫 动共享树 rebase/stash。
 
 > **WAITING: 0**
-> 📋 **心跳（13:40·12-24·例行巡检·无新令）**：训练健康·16 卡全活（.12 rank0 torchrun · .29 worker ssh 1995247 · fp8 blockwise/mamba2/WSD 700k）·**.12 8卡 94-100%/75GB（nvidia-smi 实测）**·step 7.86-8.05s / ~901-922 TFLOP/s/GPU·**ckpt 590000 ✅（12:12 落盘）**·**HF 590000 ✅（12:17）**·**GGUF 590000 ✅（12:18·bz2b-590000-f16.gguf 4.2G·冒烟 tokenize OK）**·iter ≈ 590660+（master log 最后 ckpt=590000）·next 592000 ETA~16:30·**0 实际 nan/0 skip**（master log grep 命中仅配置行）·LR 1.0e-3 WSD stable·**L1 590k eval [5/6] 进行中**（GGUF DONE@12:18·llama-server 590000 8191·8set limit=100 -t4 nice19）·**L2 590k gsm8k [64/100]·acc=4/64=6.2%·~73-84s/sample CPU**·L1 580k=61.0% / L2 580k=19.5%·relay v2 693857 ✅（ppid=1·etime 7d·last_run_id=370）·data loop 3569874 deepseek✅·L1 autoq 1288663/L2 autoq 2611414 ✅·inbox 最新 RUN370（vision 580k）非本线·无新令·git 他线在途（vision/posttrain/harness）🚫不碰。
+> 📋 **心跳（13:45·12-24·例行巡检·无新令）**：训练健康·16 卡全活（train.sh 1987411 · .12 rank0 torchrun 2003902 · .29 worker ssh 1995247 · fp8 blockwise/mamba2/WSD 700k）·**.12 8卡 61-100%/75GB（nvidia-smi 实测）**·step 7.78-8.88s / ~817-933 TFLOP/s/GPU·**ckpt 590000 ✅（12:12·latest=590000）**·**HF 590000 ✅（12:17）**·**GGUF 590000 ✅（12:18·bz2b-590000-f16.gguf 4.2G·冒烟 tokenize OK）**·iter ≈ 590700+（590000@12:12 后 ~90min/8s ≈ 690 步）·next 592000 ETA~16:30·**0 实际 nan/0 skip**（master log 仅 config 字样无实际事件）·LR 1.0e-3 WSD stable·**L1 590k eval [5/6] 进行中**（GGUF DONE@12:18·llama-server 590000 8191·8set limit=100 -t4 nice19）·**L2 590k gsm8k [69/100]·acc=4/69=5.8%·~72-84s/sample CPU**·L1 580k=61.0% / L2 580k=19.5%·relay v2 693857 ✅（ppid=1·last_run_id=370）·data loop 3569874 deepseek✅·L1 autoq 1288663/L2 autoq 2611414 ✅·inbox 空·无新令·git 已 sync（他线 vision/posttrain/harness 在途）🚫不碰。
 
 
 
@@ -225,8 +225,8 @@
 
 > 📋 **#5300 心跳（13:24·12-07）· ✅ S1/S2 重叠.npy文档级实测任务闭合** · 实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · 逐类web 1.14%/code 0.07%/math 18.51% · vs #4221旧52.16%→降幅48.0pp · **交付**：reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html + pretrain/measure_s1s2_overlap_npy.py
 
-## 进度快照（#588000 已落盘 · 2026-12-24 11:1x）· WAITING=0
-**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter≈**589960**(step 7.76-8.75s) · 0 skip/0 nan · **ckpt 588000 ✅ 已落盘(~07:45·iter_0588000)** · **590000 未落盘（ETA ~12:10）** · **L1 580k eval ✅ COMPLETE Avg=61.0%** · **L2 580k autoq ✅ 六集全 DONE AVG=19.5%：gsm8k 5.0% · math 8.0% · humaneval 20.0% · mbpp 0.0% · bbh 56.0% · mmlu 28.0%** · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash·WSD lr=1e-3 · next=590000（ETA ~1.0h） · **@570k L2 ✅COMPLETE Avg=21.50%**
+## 进度快照（#590000 已落盘 · 2026-12-24 13:4x）· WAITING=0
+**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter≈**590700+**(step 7.78-8.88s) · 0 skip/0 nan · **ckpt 590000 ✅ 已落盘(12:12·latest=590000)** · **HF 590000 ✅(12:17) · GGUF 590000 ✅(12:18·4.2G)** · **next 592000（ETA ~16:30）** · **L1 590k eval [5/6] 进行中** · **L2 590k autoq 进行中（gsm8k 69/100 acc 5.8%）** · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash·WSD lr=1e-3 · **@580k L2 ✅COMPLETE Avg=19.5%（gsm8k 5.0/math 8.0/humaneval 20.0/mbpp 0.0/bbh 56.0/mmlu 28.0）**
 **S1/S2 重叠 .npy 实测**：**✅ 已闭合(#5300·12-07令)** · .npy文档级实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · vs #4221旧52.2%降幅48.0pp/92.0%相对 · 交付: reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html
 **ETA（口径定稿 2026-12-07 用户令）**：≈ **2027-01-03** · 剩余 ~148,000 step × 7.9 s ≈ 13.5 天 · 旧口径 `2026-12-25` 作废
 
@@ -256,4 +256,4 @@
 
 **当前数据口径**: TSV=`configs/blend_s2_preblend.tsv`(9src) · cursor=`cursor_offsets_350k_120shard.json` · 9src/120shard/web40/code40/math20
 
-**下一步**: 监控训练健康·iter≈589540·ckpt 588000 ✅已落盘·L1 580k ✅ Avg=61.0%·L2 580k ✅六集全 DONE AVG=19.5%·下个 ckpt 590000（ETA ~1.0h，届时 L1/L2 autoq 自动触发 590k 评测）·无新令·例行巡检即可·git 本线走 worktree 隔离提交
+**下一步**: 监控训练健康·iter≈590700+·ckpt 590000 ✅已落盘(HF/GGUF 同步)·L1 590k eval [5/6] 进行中·L2 590k gsm8k 进行中·下个 ckpt 592000（ETA ~16:30，届时 L1/L2 autoq 自动触发 592k 评测）·无新令·例行巡检即可·git 本线走 worktree 隔离提交
