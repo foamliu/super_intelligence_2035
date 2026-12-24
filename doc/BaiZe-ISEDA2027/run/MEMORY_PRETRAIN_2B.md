@@ -5,8 +5,9 @@
 > ⚠️ **git 事故档案（12-20~12-21，磁盘物理 0 丢失）**：① data wake1057 `06f6b58303` 误删 29465 文件（data 自推 restore，我不代推）；② posttrain wake2213 `336a56c85e` 误删 24452 文件（posttrain 已推 FIX `637a4066c9` 恢复）；③ **data #1333 `be6612b1f5`（12-21）误删 27239 文件**（含全部 run/ 下 MEMORY/TASK/loop 脚本/reports）→ **本线已自推 restore 210 文件（commit `e60b1a3939`，12-21 05:3x）**；其余各线（vision/harness/data/posttrain）自推自恢复；④ 共享树多次 stuck rebase / autostash 堆积 → 一律 worktree 隔离，🚫 动共享树 rebase/stash。
 
 > **WAITING: 0**
-> 📋 **心跳（15:44·12-24·例行巡检·无新令）**：训练健康·16 卡全活（fp8 blockwise/mamba2/WSD 700k/flash，配置冻结未变）·worker 末条 `iteration 591400/700000`@15:18:53·lm loss 1.4732·grad norm 0.820·skipped=0·nan=0·LR 1.0e-3 WSD stable·master log 15:43 仍在写 step 7.76-9.05s（~8.1s 均值·L2 eval CPU 负载尖峰）·**ckpt 590000 ✅（latest=590000）·HF 590000 ✅·GGUF 590000 ✅**·next 592000 ETA~16:45·**0 nan/0 skip**·**L1 590k ✅ Avg=58.9%（35/63/60/56/40/73/84/60）**·**L2 590k gsm8k ✅8.0%·math ✅6.0% DONE·humaneval 进行中（23/100 pass@1=9/23=39.1%）**·relay v2 693857 ✅（ppid=1·last_run_id=370·RUN370 exit=0）·data loop 3569874 ✅（ppid=1·deepseek）·L1 autoq 1288663/L2 autoq 2611414/pretrain loop 2403755 均 ppid=1·**inbox RUN 370=vision / 369+368=posttrain（非 pretrain）·无新令**·git 0/0 HEAD==origin/main·他线在途文件 🚫不碰。
+> 📋 **心跳（15:52·12-24·例行巡检·无新令）**：训练健康·16 卡全活（fp8 blockwise/mamba2/WSD 700k/flash，配置冻结未变）·worker 末条 `iteration 591400/700000`@15:18:53·lm loss 1.4732·grad norm 0.820·skipped=0·nan=0·LR 1.0e-3 WSD stable·master log 15:51 仍在写 step 7.85-9.05s（~8.1s 均值·L2 eval CPU 负载尖峰）·**ckpt 590000 ✅（latest=590000）·HF 590000 ✅·GGUF 590000 ✅**·next 592000 ETA~16:45·**0 nan/0 skip**·**L1 590k ✅ Avg=58.9%（35/63/60/56/40/73/84/60）**·**L2 590k gsm8k ✅8.0%（8/100）·math ✅6.0%（6/100）DONE·humaneval 进行中（41/100 pass@1=18/41=43.9%）**·relay v2 693857 ✅（ppid=1·last_run_id=370·RUN370 exit=0）·data loop 3569874 ✅（ppid=1·deepseek）·L1 autoq 1288663/L2 autoq 2611414/pretrain loop 2403755 均 ppid=1·**inbox RUN 370=vision / 369+368+367=posttrain（非 pretrain）·无新令**·git 0/0 HEAD==origin/main·他线在途文件 🚫不碰。
 
+> 📦 15:44·12-24 例行巡检心跳已归档 → daily-memories/2026-12-24.md
 > 📦 15:35·12-24 例行巡检心跳已归档 → daily-memories/2026-12-24.md
 
 
@@ -229,7 +230,7 @@
 
 > 📋 **#5300 心跳（13:24·12-07）· ✅ S1/S2 重叠.npy文档级实测任务闭合** · 实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · 逐类web 1.14%/code 0.07%/math 18.51% · vs #4221旧52.16%→降幅48.0pp · **交付**：reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html + pretrain/measure_s1s2_overlap_npy.py
 
-## 进度快照（#591400 · 2026-12-24 15:20）· WAITING=0
+## 进度快照（#591400 · 2026-12-24 15:52）· WAITING=0
 **production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · iter≈**591400**(step 7.81s·~865-951 TFLOP/s/GPU) · 0 skip/0 nan · **ckpt 590000 ✅ 已落盘(12:12·latest=590000)** · **HF 590000 ✅(12:17) · GGUF 590000 ✅(12:18·4.2G)** · **next 592000（ETA ~16:45）** · **L1 590k eval ✅ COMPLETE Avg=58.9%（35/63/60/56/40/73/84/60）** · **L2 590k autoq 进行中（gsm8k ✅8.0%·math 81/100 进行中 acc≈4.9%）** · 拓扑核验:master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash·WSD lr=1e-3 · **@580k L2 ✅COMPLETE Avg=19.5%（gsm8k 5.0/math 8.0/humaneval 20.0/mbpp 0.0/bbh 56.0/mmlu 28.0）**
 **S1/S2 重叠 .npy 实测**：**✅ 已闭合(#5300·12-07令)** · .npy文档级实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · vs #4221旧52.2%降幅48.0pp/92.0%相对 · 交付: reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html
 **ETA（口径定稿 2026-12-07 用户令）**：≈ **2027-01-03** · 剩余 ~148,000 step × 7.9 s ≈ 13.5 天 · 旧口径 `2026-12-25` 作废
@@ -260,4 +261,4 @@
 
 **当前数据口径**: TSV=`configs/blend_s2_preblend.tsv`(9src) · cursor=`cursor_offsets_350k_120shard.json` · 9src/120shard/web40/code40/math20
 
-**下一步**: 监控训练健康·iter≈591400+·ckpt 590000 ✅已落盘(HF/GGUF 同步)·**L1 590k eval ✅ DONE Avg=58.9%**·L2 590k math 进行中(81/100)·下个 ckpt 592000（ETA ~16:45，届时 L1/L2 autoq 自动触发 592k 评测）·无新令·例行巡检即可·git 本线走 worktree 隔离提交
+**下一步**: 监控训练健康·iter≈591400+·ckpt 590000 ✅已落盘(HF/GGUF 同步)·**L1 590k eval ✅ DONE Avg=58.9%**·L2 590k gsm8k✅8.0%·math✅6.0% DONE·humaneval 进行中(41/100=43.9%)·mbpp/bbh/mmlu 待跑·下个 ckpt 592000（ETA ~16:45，届时 L1/L2 autoq 自动触发 592k 评测）·无新令·例行巡检即可·git 本线走 worktree 隔离提交
