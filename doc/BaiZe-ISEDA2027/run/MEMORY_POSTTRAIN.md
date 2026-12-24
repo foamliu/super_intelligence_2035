@@ -3,7 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [21:25] **wake2918 · 心跳 · 三 SFT 健康(combined 57.6%/code 40.3%/570k 50.1%) · relay 3990509 活(2d04h) · vision.17 活(GPU7 580k Stage2 PID3874828) · 无新令 · git 0/0**：① GPU4 balanced_distill_combined PID2223697 step5570/9667(57.6%) loss~0.39 14.3s/step ETA~16.2h(~12-25 13:40)。② GPU5 code-SFT PID2898739 step3950/9800(40.3%) loss~0.56 14.2s/step ETA~23.1h(~12-25 20:25)。③ GPU6 570k SFT(restart2) PID2588037 step4630/9247(50.1%) loss~0.40 14.3s/step ETA~18.3h(~12-25 15:45)。④ relay PID 3990509 活(PPID=1 RUN_ID=370 已执行); ops inbox 无新 posttrain 令。⑤ GPU0-3 root sglang idle, GPU4/5/6 100%, GPU7 100%(vision)。⑥ 3 watcher 活(2740933/2741364/2743356 ~16.8h)。⑦ vision.17 活: PID3874828 GPU7 hf_iter_580000 Stage2。⑧ git fetch→behind/ahead=0/0(别线文件 block pull→checkout 本线)。**下一步**: 三 SFT 继续跑→watcher 自动 L2 eval；best 仍 balanced_295k 33.0%(gap 25.5pp)。
+> [21:32] **wake2919 · 心跳 · 三 SFT 健康(combined 58.1%/code 40.8%/570k 50.6%) · relay 3990509 活(2d04h) · vision.17 活(GPU7 580k Stage2 PID3874828) · 无新令 · git 0/0**：① GPU4 balanced_distill_combined PID2223697 step5620/9667(58.1%) loss~0.26-0.37 14.3s/step ETA~16.1h(~12-25 13:35)。② GPU5 code-SFT PID2898739 step4000/9800(40.8%) loss~0.62-0.75 14.2s/step ETA~22.9h(~12-25 20:25)。③ GPU6 570k SFT(restart2) PID2588037 step4680/9247(50.6%) loss~0.31-0.61 14.3s/step ETA~18.1h(~12-25 15:35)。④ relay PID 3990509 活(PPID=1 RUN_ID=370 已执行); ops inbox 无新 posttrain 令(RUN_ID 369 580k通知已知悉)。⑤ GPU0-3 root sglang idle, GPU4/5/6 100%, GPU7 100%(vision)。⑥ 3 watcher 活(2740933/2741364/2743356 ~17h)。⑦ vision.17 活: PID3874828 GPU7 hf_iter_580000 Stage2。⑧ git fetch→behind/ahead=0/0。**下一步**: 三 SFT 继续跑→watcher 自动 L2 eval；best 仍 balanced_295k 33.0%(gap 25.5pp)。
+
+> 📦 **wake2918（2026-12-24 21:25 · 心跳 · 已归档）**：三 SFT 健康(combined 57.6%/code 40.3%/570k 50.1%); relay 活; vision.17 活; 无新令; git 0/0。
 
 > 📦 **wake2917（2026-12-24 21:20 · 心跳 · 已归档）**：三 SFT 健康(combined 57.4%/code 40.1%/570k 49.9%); relay 活; vision.17 活; 无新令; git 0/0。
 
@@ -149,9 +151,9 @@ WAITING: 0
 | GPU | 用途 | 状态 |
 |:--:|:--|:--|
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
-| 4 | **balanced_distill_combined SFT** (PID 2223697): 309K samples, lr=5e-5, step5570/9667(57.6%) loss~0.39 14.3s/step ETA~16h. watcher(2741364) auto L2 | ✅ 训练中 |
-| 5 | **code-SFT** (PID 2898739): sft_balanced_distill_code.jsonl 313K, 1ep, lr=5e-5, seed=42. step3950/9800(40.3%) loss~0.56 14.2s/step ETA~23h. watcher(2743356) auto L2 | ✅ 训练中 |
-| 6 | **570k SFT** (PID 2588037, restart2): hf_iter_570000 + balanced_295k, lr=5e-5, 1epoch. step4630/9247(50.1%) loss~0.40 14.3s/step ETA~18h. watcher(2740933) auto L2 | ✅ 训练中 |
+| 4 | **balanced_distill_combined SFT** (PID 2223697): 309K samples, lr=5e-5, step5620/9667(58.1%) loss~0.26-0.37 14.3s/step ETA~16h. watcher(2741364) auto L2 | ✅ 训练中 |
+| 5 | **code-SFT** (PID 2898739): sft_balanced_distill_code.jsonl 313K, 1ep, lr=5e-5, seed=42. step4000/9800(40.8%) loss~0.62-0.75 14.2s/step ETA~23h. watcher(2743356) auto L2 | ✅ 训练中 |
+| 6 | **570k SFT** (PID 2588037, restart2): hf_iter_570000 + balanced_295k, lr=5e-5, 1epoch. step4680/9247(50.6%) loss~0.31-0.61 14.3s/step ETA~18h. watcher(2740933) auto L2 | ✅ 训练中 |
 | 7 | vision MLLM 580k Stage2 (PID 3874828+3887489+3887490, step24200/150K) | ⚠️ vision |
 
 - vLLM venv 持久 `/nas_data/app.e0031982/venvs/vllm_serve`（v0.33.0+torch2.14+cu130+transformers5.20.2）。survey serve 细节（GLM:8096/Mistral:8095/MiniCPM5 parser/skip_special_tokens）见 ARCHIVE_OPERATOR_POSTTRAIN.md。
