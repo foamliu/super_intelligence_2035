@@ -1,12 +1,12 @@
   WAITING: 0
 
-> 🚀 opencode session 2026-12-25 03:1x · **🔴 580k MLLM pipeline · Stage 1 ✅ → Stage 1.5 ✅ → Stage 2.0 训练中 (step 120.6K/150K, 80.4%, ~3.9 samples/s)**：
+> 🚀 opencode session 2026-12-25 03:25 · **🔴 580k MLLM pipeline · Stage 1 ✅ → Stage 1.5 ✅ → Stage 2.0 训练中 (step 125.55K/150K, 83.7%, ~3.9 samples/s)**：
 > **任务**：用新 ckpt `hf_iter_580000` 重跑 3 阶段 MLLM 训练 + 全评测，与 480k 对比（inbox RUN_ID 370）。
 > **Pipeline**: `baize2b_mllm_580k/run_pipeline_580k.sh` (PID 3349799, alive)。Stage 2 train.py PID 3874828 (alive, GPU7 85%)。
 > **Stage 1 ✅**: checkpoint-11994, loss 3.48, ~1.9h, 4.0 samples/s。
 > **Stage 1.5 ✅**: checkpoint-59000, final loss 1.75, ~5.4h, 3.2 s/s。
-> **Stage 2.0 训练中**: step 120,600/150K (80.4%), ~3.9 samples/s (ckpt-120k 已存), GPU7=22GB/85%。loss 0.003-4.6 (noisy, 正常), LR 1.84e-06。ckpt 间隔 2000 步 ≈ 8m32s。
-> **ETA**: (150K-120.6K)/3.9 ≈ 2.1h → ~Dec 25 05:15 → Eval ~2-3h → **Total ETA ~Dec 25 07:15-08:15**。
+> **Stage 2.0 训练中**: step 125,550/150K (83.7%), ~3.9 samples/s (ckpt-124k 已存), GPU7=22GB/93%。loss 0.2-4.1 (noisy, 正常), LR 1.29e-06。ckpt 间隔 2000 步 ≈ 8m32s。
+> **ETA**: (150K-125.55K)/3.9 ≈ 1.75h → ~Dec 25 05:15 → Eval ~2-3h → **Total ETA ~Dec 25 07:15-08:15**。
 > **480k 基线**：Stage 2: MMStar 34%/TextVQA 47%/MMBench 33%/VQAv2 67%/WaveView 4.17%。Stage 1.5: MMStar 39%/TextVQA 31%/MMBench 13%/VQAv2 27%/WaveView 10%。
 > **Pipeline 全自动**：Stage 1 → 1.5 → 2 → Eval (5 bench + WaveView ×2 stages) → Report。无需人工干预。
 > **Eval 预检 ✅**：5 benchmark 数据集均已缓存（mmstar/textvqa/gqa/mmbench/vqav2），eval 脚本在 480k 已验证可用，report 生成器就绪。
@@ -73,13 +73,13 @@
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | **🔴 580k MLLM pipeline · Stage 2.0 训练中 (step 120.6K/150K, 80.4%, ~3.9 samples/s) · 12-21 用户令·480k MLLM 全部交付 ✅** |
+| PHASE | **🔴 580k MLLM pipeline · Stage 2.0 训练中 (step 125.55K/150K, 83.7%, ~3.9 samples/s) · 12-21 用户令·480k MLLM 全部交付 ✅** |
 | WAITING | 0 |
 | 已完成 | **580k Stage 1+1.5 ✅** · **480k 三阶段+评测 ✅** · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
-| 当前动作 | 580k Stage 2.0 训练中 (PID 3874828, step 120.6K/150K, LoRA r=64, lr 1.84e-06, ~3.9 samples/s, GPU7=85%)。 |
-| 下一步 | Stage 2.0 (~150K, ~2.1h) → 全评测 (5 bench + WaveView ×2) → 对比报告。ETA ~Dec 25 07:15-08:15。 |
+| 当前动作 | 580k Stage 2.0 训练中 (PID 3874828 alive 9h09m, pipeline PID 3349799 alive 16h29m, step 125.55K/150K, LoRA r=64, lr 1.29e-06, ~3.9 samples/s, GPU7=93%/15.5GB)。 |
+| 下一步 | Stage 2.0 (~1.75h 剩余) → 全评测 (5 bench + WaveView ×2) → 对比报告。ETA ~Dec 25 07:15-08:15。 |
 | 阻塞 | 无。 |
-| 更新 | **2026-12-25 03:1x**：580k Stage 2.0 step 120.6K/150K (80.4%), ~3.9 samples/s, ckpt-120k 已存 · GPU0-3 sglang idle 0% · 4-6 posttrain SFT 100% · 7 vision 85% · RAM 667GB · /nas_data 16TB free · load 177 · vision loop 运行中。 |
+| 更新 | **2026-12-25 03:25**：580k Stage 2.0 step 125.55K/150K (83.7%), ~3.9 s/s, ckpt-124k 已存, LR 1.29e-06, loss 0.2-4.1 noisy-正常 · GPU0-3 sglang idle 0% · 4-6 posttrain SFT 100% · 7 vision 93% · RAM 667GB · /nas_data 16TB free · load 177 · pipeline 全自动无干预 · inbox 无新令(RUN_ID 370 仍执行中, mtime Dec24 09:11) · vision loop 运行中。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
