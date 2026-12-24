@@ -6,6 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-24 15:0x · r522 · 15:00 时窗）**：作者 **2009** 人（编号最大 **2009**，本轮 **+12**：`#1161 Conformer: Convolution-augmented Transformer for Speech Recognition` → **Anmol Gulati / James Qin / Chung-Cheng Chiu / Yu Zhang / Wei Han**（5；论文时 Google Inc.〔PDF 首页〕；只建档；既有 **Niki Parmar #5 / Jiahui Yu #305** 增补 #1161 代表作）；`#1163 data2vec: A General Framework for Self-supervised Learning in Speech, Vision and Language` → **Qiantong Xu / Arun Babu / Jiatao Gu**（3；论文时 Meta AI / SambaNova〔Qiantong Xu：work done while at Meta AI〕；只建档；既有 **Alexei Baevski #141 / Wei-Ning Hsu #143 / Michael Auli #415** 增补 #1163 代表作）；`#1162 High Fidelity Neural Audio Compression` → **Alexandre Défossez / Jade Copet / Gabriel Synnaeve / Yossi Adi**（4；论文时 Meta AI, FAIR Team, Paris / Tel-Aviv〔PDF 首页〕；只建档）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
+
 > **当前计数（2026-12-24 14:2x · r521 · 14:00 时窗）**：作者 **1997** 人（编号最大 **1997**，本轮 **+11**：`#1158 AudioLM: A Language Modeling Approach to Audio Generation` → **Zalán Borsos / Raphaël Marinier / Damien Vincent / Eugene Kharitonov / Olivier Pietquin**（5；论文时 Google Research〔PDF 首页〕；只建档）；`#1159 MusicLM: Generating Music From Text` → **Andrea Agostinelli / Timo I. Denk / Jesse Engel / Mauro Verzetti**（4；论文时 Google Research〔PDF 首页〕；只建档；Zalán Borsos 已在 #1987、既有 **Adam Roberts #1758** 增补 #1159 代表作）；`#1160 Jailbroken: How Does LLM Safety Training Fail?` → **Alexander Wei / Nika Haghtalab**（2；论文时 UC Berkeley〔PDF 首页〕；只建档；既有 **Jacob Steinhardt #252** 增补 #1160 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 
 > **当前计数（2026-12-24 13:1x · r520 · 13:00 时窗）**：作者 **1986** 人（编号最大 **1986**，本轮 **+6**：`#1155 Visualizing and Understanding Convolutional Networks` → **Matthew D. Zeiler**（1；论文时 New York University〔PDF 首页〕；只建档；既有 **Rob Fergus #1798** 已建档〔增补 #1155 代表作〕）；`#1156 Xception: Deep Learning with Depthwise Separable Convolutions` → **François Chollet**（1；论文时 Google, Inc.〔PDF 首页〕；只建档）；`#1157 Towards Deep Learning Models Resistant to Adversarial Attacks` → **Aleksander Madry / Aleksandar Makelov / Dimitris Tsipras / Adrian Vladu**（4；论文时 MIT〔PDF 首页〕；只建档；既有 **Ludwig Schmidt #1916** 已建档〔增补 #1157 代表作〕）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
@@ -480,7 +482,7 @@
 |:--|:--|
 | 姓名 | Niki Parmar |
 | 机构 | Essential AI（联合创始人；OpenAlex 记为 Google/USC） |
-| 代表论文 | Attention Is All You Need（三作） |
+| 代表论文 | Attention Is All You Need（三作）· **Conformer: Convolution-augmented Transformer for Speech Recognition**（**#1161** 四作；arXiv:2005.08100v1 / Interspeech 2020） |
 | 邮箱 | **未找到** |
 | 主页 | 未找到（本轮未命中可访问主页） |
 | X 账号 | **未找到 X** |
@@ -2565,7 +2567,7 @@
 |:--|:--|
 | 姓名 | Alexei Baevski（斯拉夫姓名族属 ⇒ 若发信应用英文兜底） |
 | 机构 | **Meta AI**（wav2vec 2.0 一作，论文署名 Facebook AI Research） |
-| 代表论文 | wav2vec 2.0（arXiv `2006.11477`，**一作**，B 轨 #142）· data2vec（多模态统一自监督） |
+| 代表论文 | wav2vec 2.0（arXiv `2006.11477`，**一作**，B 轨 #142）· data2vec（多模态统一自监督；**#1163** 一作；arXiv:2202.03555v3 / ICML 2022） |
 | 邮箱 | **未找到**（`alexeib.github.io` 实测 **`404`**；`ai.meta.com/people/alexei-baevski/` 仅 `302` 跳转、无正文；论文 PDF 无作者邮箱 ⇒ **不猜地址**） |
 | 主页 | **未找到可用主页**（`alexeib.github.io` `404`） |
 | X 账号 | **未找到 X**（`x.com/alexeib` 实测 **`404`**） |
@@ -2591,7 +2593,7 @@
 |:--|:--|
 | 姓名 | Wei-Ning Hsu（主页标题自写「徐煒甯」⇒ 华人姓名族属，中文可用） |
 | 机构 | **Meta AI / FAIR**（本人主页自述 `Research Scientist @ Facebook AI Research (FAIR)`；论文署名 Facebook AI Research） |
-| 代表论文 | HuBERT（arXiv `2106.07447`，**一作**，B 轨 #146） |
+| 代表论文 | HuBERT（arXiv `2106.07447`，**一作**，B 轨 #146）· **data2vec: A General Framework for Self-supervised Learning in Speech, Vision and Language**（**#1163** 二作；arXiv:2202.03555v3 / ICML 2022） |
 | 邮箱 | **`wnhsu@fb.com`**（本人主页 `https://wnhsu.github.io/` 的 `mailto:` **明文**，`HTTP 200` / 10,859 B，2026-11-15 实测） |
 | 主页 | <https://wnhsu.github.io/>（`200` / 10,859 B） |
 | X 账号 | **未找到 X**（`x.com/wnhsu` 实测 **`404`**；不尝试其它拼写猜测） |
@@ -4651,7 +4653,7 @@
 |:--|:--|
 | 姓名 | Jiahui Yu（拼音姓名族属 ⇒ 中文发信；汉字名本轮未从官方页核到 ⇒ 不写） |
 | 机构 | **论文署名 Google Research / Brain**（Parti 一作）；本人 X 简介自述现已离开（Startup，此前 OpenAI / Meta Superintelligence Labs / Google DeepMind）⇒ **以论文机构为准并标注变化** |
-| 代表论文 | **Scaling Autoregressive Models for Content-Rich Text-to-Image Generation**（Parti，`2206.10789`，B 轨 #334，一作）· ViT-VQGAN（论文内引用，本线未单独立条） |
+| 代表论文 | **Scaling Autoregressive Models for Content-Rich Text-to-Image Generation**（Parti，`2206.10789`，B 轨 #334，一作）· ViT-VQGAN（论文内引用，本线未单独立条）· **Conformer: Convolution-augmented Transformer for Speech Recognition**（**#1161** 六作；arXiv:2005.08100v1 / Interspeech 2020） |
 | 邮箱 | **jiahuiyu@google.com**（来源：ar5iv 全文页 `https://ar5iv.labs.arxiv.org/html/2206.10789` `200` / 613,481 B，首页作者邮箱块；⚠️ **2022 年论文内地址**，本人已离开 Google ⇒ 送达率不可验证，发信时须标注） |
 | 主页 | <https://jiahuiyu.com/>（`200` / 23,467 B，页内无明文邮箱） |
 | X 账号 | **@jiahuiyu**（`x.com/jiahuiyu` 经代理 `200` / 191,153 B；`og:title` = `Jiahui Yu (@jiahuiyu) on X`；`og:description` = `Startup. Previously co-founded TBD @Meta Superintelligence Labs; led Perception @OpenAI; co-led Gemini Multimodal @GoogleDeepMind.` ⇒ 双源核验） |
@@ -6090,7 +6092,7 @@
 |:--|:--|
 | 姓名 | Michael Auli（英文姓名 ⇒ `语言=英文`） |
 | 机构 | **Facebook AI Research**（GLU 发表时；X bio 自述 `Research Scientist @FacebookAI`） |
-| 代表论文 | **Language Modeling with Gated Convolutional Networks**（`1612.08083`，B 轨 #448，三作）· wav2vec 2.0 系列 |
+| 代表论文 | **Language Modeling with Gated Convolutional Networks**（`1612.08083`，B 轨 #448，三作）· wav2vec 2.0 系列 · **data2vec: A General Framework for Self-supervised Learning in Speech, Vision and Language**（**#1163** 末位；arXiv:2202.03555v3 / ICML 2022） |
 | 邮箱 | **无公开邮箱**（本人主页 `michaelauli.github.io` `200` / 42,808 B 内仅有模板占位 `1st.last@gmail.com` ⇒ 不采用、不猜） |
 | 主页 | <https://michaelauli.github.io/>（`200` / 42,808 B） |
 | X 账号 | **`@MichaelAuli`**（本人主页 `href` 外链 `twitter.com/michaelauli` + 代理抓 `x.com/michaelauli` `200` / 168,407 B，`og:title` = `Michael Auli (@MichaelAuli) on X`、bio = `Research Scientist @FacebookAI` ⇒ **双源**） |
@@ -26777,3 +26779,159 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：学习理论 / 安全评测与失效分析 → serves **posttrain / harness / zhulong / pretrain / data**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 1998. Anmol Gulati（待跟踪（只建档）· Conformer: Convolution-augmented Transformer for Speech Recognition（**#1161** 一作；Interspeech 2020，arXiv:2005.08100v1））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Anmol Gulati（`语言=英文(判据=印度姓名族属 + 美国 Google 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Google Inc.〔PDF 首页〕；现况未核 |
+| 代表论文 | Conformer: Convolution-augmented Transformer for Speech Recognition（**#1161** 一作；Interspeech 2020，arXiv:2005.08100v1） |
+| 邮箱 | PDF 首页明文 2020 旧邮箱 `anmolgulati@google.com`〔仅记录，不用于联系〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：卷积+自注意力混合语音编码器 / ASR 评测 → serves **pretrain / vision / harness / zhulong / data / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 1999. James Qin（待跟踪（只建档）· Conformer: Convolution-augmented Transformer for Speech Recognition（**#1161** 二作；Interspeech 2020，arXiv:2005.08100v1））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | James Qin（`语言=中文(判据=拼音姓名族属 + 美国 Google 机构；🚫 未因论文英文/邮箱域名判英文；未发信)`） |
+| 机构 | 论文时 Google Inc.〔PDF 首页〕；现况未核 |
+| 代表论文 | Conformer: Convolution-augmented Transformer for Speech Recognition（**#1161** 二作；Interspeech 2020，arXiv:2005.08100v1） |
+| 邮箱 | PDF 首页明文 2020 旧邮箱 `jamesqin@google.com`〔仅记录，不用于联系〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：混合序列编码器 / 语音预训练与评测 → serves **pretrain / vision / harness / zhulong / data / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2000. Chung-Cheng Chiu（待跟踪（只建档）· Conformer: Convolution-augmented Transformer for Speech Recognition（**#1161** 三作；Interspeech 2020，arXiv:2005.08100v1））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chung-Cheng Chiu（`语言=中文(判据=华人/拼音姓名族属 + 美国 Google 机构；🚫 未因论文英文/邮箱域名判英文；未发信)`） |
+| 机构 | 论文时 Google Inc.〔PDF 首页〕；现况未核 |
+| 代表论文 | Conformer: Convolution-augmented Transformer for Speech Recognition（**#1161** 三作；Interspeech 2020，arXiv:2005.08100v1） |
+| 邮箱 | PDF 首页明文 2020 旧邮箱 `chungchengc@google.com`〔仅记录，不用于联系〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：端到端 ASR / 流式解码与序列建模 → serves **pretrain / vision / harness / zhulong / data / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2001. Yu Zhang（待跟踪（只建档）· Conformer: Convolution-augmented Transformer for Speech Recognition（**#1161** 五作；Interspeech 2020，arXiv:2005.08100v1））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yu Zhang（`语言=中文(判据=拼音姓名族属 + 美国 Google 机构；🚫 未因论文英文/邮箱域名判英文；未发信)`） |
+| 机构 | 论文时 Google Inc.〔PDF 首页〕；现况未核 |
+| 代表论文 | Conformer: Convolution-augmented Transformer for Speech Recognition（**#1161** 五作；Interspeech 2020，arXiv:2005.08100v1） |
+| 邮箱 | PDF 首页明文 2020 旧邮箱 `ngyuzh@google.com`〔仅记录，不用于联系〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：序列建模 / 语音识别架构 → serves **pretrain / vision / harness / zhulong / data / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2002. Wei Han（待跟踪（只建档）· Conformer: Convolution-augmented Transformer for Speech Recognition（**#1161** 七作；Interspeech 2020，arXiv:2005.08100v1））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Wei Han（`语言=中文(判据=拼音姓名族属 + 美国 Google 机构；🚫 未因论文英文/邮箱域名判英文；未发信)`） |
+| 机构 | 论文时 Google Inc.〔PDF 首页〕；现况未核 |
+| 代表论文 | Conformer: Convolution-augmented Transformer for Speech Recognition（**#1161** 七作；Interspeech 2020，arXiv:2005.08100v1） |
+| 邮箱 | PDF 首页明文 2020 旧邮箱 `weihan@google.com`〔仅记录，不用于联系〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：语音识别 / 序列建模 → serves **pretrain / vision / harness / zhulong / data / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2003. Qiantong Xu（待跟踪（只建档）· data2vec: A General Framework for Self-supervised Learning in Speech, Vision and Language（**#1163** 三作；ICML 2022，arXiv:2202.03555v3））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Qiantong Xu（`语言=中文(判据=拼音姓名族属 + 美国 Meta AI 机构；🚫 未因论文英文/邮箱域名判英文；未发信)`） |
+| 机构 | 论文时 SambaNova（work done while at Meta AI）〔PDF 首页〕；现况未核 |
+| 代表论文 | data2vec: A General Framework for Self-supervised Learning in Speech, Vision and Language（**#1163** 三作；ICML 2022，arXiv:2202.03555v3） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜；PDF 未见本人邮箱） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：统一多模态自监督 / 掩码目标 → serves **pretrain / vision / zhulong / data / harness / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2004. Arun Babu（待跟踪（只建档）· data2vec: A General Framework for Self-supervised Learning in Speech, Vision and Language（**#1163** 四作；ICML 2022，arXiv:2202.03555v3））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Arun Babu（`语言=英文(判据=印度姓名族属 + 美国 Meta AI 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Meta AI〔PDF 首页〕；现况未核 |
+| 代表论文 | data2vec: A General Framework for Self-supervised Learning in Speech, Vision and Language（**#1163** 四作；ICML 2022，arXiv:2202.03555v3） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜；PDF 未见本人邮箱） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：统一多模态自监督 / 自蒸馏目标 → serves **pretrain / vision / zhulong / data / harness / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2005. Jiatao Gu（待跟踪（只建档）· data2vec: A General Framework for Self-supervised Learning in Speech, Vision and Language（**#1163** 五作；ICML 2022，arXiv:2202.03555v3））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jiatao Gu（`语言=中文(判据=拼音姓名族属 + 美国 Meta AI 机构；🚫 未因论文英文/邮箱域名判英文；未发信)`） |
+| 机构 | 论文时 Meta AI〔PDF 首页〕；现况未核 |
+| 代表论文 | data2vec: A General Framework for Self-supervised Learning in Speech, Vision and Language（**#1163** 五作；ICML 2022，arXiv:2202.03555v3） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜；PDF 未见本人邮箱） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：多模态预训练 / 序列生成 → serves **pretrain / vision / zhulong / data / harness / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2006. Alexandre Défossez（待跟踪（只建档）· High Fidelity Neural Audio Compression（**#1162** 共同一作；TMLR 2023，arXiv:2210.13438v1））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alexandre Défossez（`语言=法文称谓问候+英文正文(判据=法文姓名族属 + 法国 Meta AI Paris 机构；未发信)`） |
+| 机构 | 论文时 Meta AI, FAIR Team, Paris, France〔PDF 首页〕；现况未核 |
+| 代表论文 | High Fidelity Neural Audio Compression（**#1162** 共同一作；TMLR 2023，arXiv:2210.13438v1） |
+| 邮箱 | PDF 首页明文 2022 旧邮箱 `defossez@meta.com`〔仅记录，不用于联系〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：神经音频编解码 / RVQ / loss balancer → serves **vision / pretrain / data / harness / zhulong / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2007. Jade Copet（待跟踪（只建档）· High Fidelity Neural Audio Compression（**#1162** 共同一作；TMLR 2023，arXiv:2210.13438v1））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jade Copet（`语言=法文称谓问候+英文正文(判据=法文姓名族属 + 法国 Meta AI Paris 机构；未发信)`） |
+| 机构 | 论文时 Meta AI, FAIR Team, Paris, France〔PDF 首页〕；现况未核 |
+| 代表论文 | High Fidelity Neural Audio Compression（**#1162** 共同一作；TMLR 2023，arXiv:2210.13438v1） |
+| 邮箱 | PDF 首页明文 2022 旧邮箱 `jadecopet@meta.com`〔仅记录，不用于联系〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：神经音频编解码 / 多带宽训练 → serves **vision / pretrain / data / harness / zhulong / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2008. Gabriel Synnaeve（待跟踪（只建档）· High Fidelity Neural Audio Compression（**#1162** 三作；TMLR 2023，arXiv:2210.13438v1））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Gabriel Synnaeve（`语言=法文称谓问候+英文正文(判据=法文姓名族属 + 法国 Meta AI Paris 机构；未发信)`） |
+| 机构 | 论文时 Meta AI, FAIR Team, Paris, France〔PDF 首页〕；现况未核 |
+| 代表论文 | High Fidelity Neural Audio Compression（**#1162** 三作；TMLR 2023，arXiv:2210.13438v1） |
+| 邮箱 | PDF 首页明文 2022 旧邮箱 `gab@meta.com`〔仅记录，不用于联系〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：神经音频编解码 / 感知损失与判别器 → serves **vision / pretrain / data / harness / zhulong / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2009. Yossi Adi（待跟踪（只建档）· High Fidelity Neural Audio Compression（**#1162** 四作；TMLR 2023，arXiv:2210.13438v1））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yossi Adi（`语言=英文(判据=希伯来姓名族属 + 以色列 Meta AI Tel-Aviv 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Meta AI, FAIR Team, Tel-Aviv, Israel〔PDF 首页〕；现况未核 |
+| 代表论文 | High Fidelity Neural Audio Compression（**#1162** 四作；TMLR 2023，arXiv:2210.13438v1） |
+| 邮箱 | PDF 首页明文 2022 旧邮箱 `adiyoss@meta.com`〔仅记录，不用于联系〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：音频生成 / 神经编解码 / 自监督语音 → serves **vision / pretrain / data / harness / zhulong / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
