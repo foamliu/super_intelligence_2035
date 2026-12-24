@@ -1,12 +1,12 @@
   WAITING: 0
 
-> 🚀 opencode session 2026-12-24 14:5x · **🔴 580k MLLM pipeline · Stage 1 ✅ → Stage 1.5 训练中 (step 15600/59000, 26.4%, 3.2 samples/s, loss ~1.8)**：
-> **任务**：用新 ckpt `hf_iter_580000` 重跑 3 阶段 MLLM 训练 + 全评测，与 480k 对比。
+> 🚀 opencode session 2026-12-24 15:1x · **🔴 580k MLLM pipeline · Stage 1 ✅ → Stage 1.5 训练中 (step 17900/59000, 30.3%, 3.0 samples/s, loss ~1.5)**：
+> **任务**：用新 ckpt `hf_iter_580000` 重跑 3 阶段 MLLM 训练 + 全评测，与 480k 对比（inbox RUN_ID 370）。
 > **Pipeline**: `baize2b_mllm_580k/run_pipeline_580k.sh` (PID 3349799)。train.py PID 3489245 (Stage 1.5)。
-> **Stage 1 ✅**: checkpoint-11994, loss 3.17→3.3, ~1.9h (10:55→12:51)。23988 samples from 5 tar (vs 480k 11994)。speed 3.9 samples/s (vs 480k 2.0)。
-> **Stage 1.5 训练中**: step 15600/59000 (26.4%)，loss ~1.8 (波动 1.1-2.6)，speed **3.2 samples/s** (vs 480k 1.7 = 1.9x)。7 个 checkpoint: 2k/4k/6k/8k/10k/12k/14k。下一 ckpt 16k。
-> **GPU7**: 28.4GB used, 100% util, 17.6GB free。GPU0-3=sglang(0%) · GPU4-6=posttrain SFT(100%)。
-> **ETA（按 3.2 s/s 重估）**: Stage 1.5 剩余 (59000-15600)/3.2 ≈ 3.8h → ~18:30 → Stage 2 150K/3.2 ≈ 13.0h → ~Dec 25 07:30 → Eval ~1h → **Total ETA ~Dec 25 08:30**。
+> **Stage 1 ✅**: checkpoint-11994, loss 3.17→3.3, ~1.9h。23988 samples from 5 tar。speed 3.9 samples/s (vs 480k 2.0)。
+> **Stage 1.5 训练中**: step 17900/59000 (30.3%)，loss ~1.5 (波动 1.3-2.6)，speed **3.0 samples/s** (vs 480k 1.7 = 1.8x)。8 个 checkpoint: 2k/4k/.../16k。下一 ckpt 18k。
+> **GPU7**: 16.5GB used, 96% util, 29.2GB free。GPU0-3=sglang(0%) · GPU4-6=posttrain SFT(100%)。
+> **ETA（按 3.0 s/s 重估）**: Stage 1.5 剩余 (59000-17900)/3.0 ≈ 3.8h → ~19:00 → Stage 2 150K/3.0 ≈ 13.9h → ~Dec 25 09:00 → Eval ~1h → **Total ETA ~Dec 25 10:00**。
 > **580k vs 480k 差异**：token ID 映射变更 (580k: bos=0/eos=1/pad=2; 480k: bos=1/eos=2/pad=0)；580k 无 chat_template.jinja；架构相同；Stage 1 步数翻倍（~12000 vs 5997）；速度更快（3.9 vs 2.0 / 3.2 vs 1.7 samples/s）。
 > **480k 基线**：Stage 2: MMStar 34%/TextVQA 47%/MMBench 33%/VQAv2 67%/WaveView 4.17%。Stage 1.5: MMStar 39%/TextVQA 31%/MMBench 13%/VQAv2 27%/WaveView 10%。
 > **Pipeline 全自动**：Stage 1 → 1.5 → 2 → Eval (5 bench + WaveView ×2 stages) → Report。无需人工干预。
