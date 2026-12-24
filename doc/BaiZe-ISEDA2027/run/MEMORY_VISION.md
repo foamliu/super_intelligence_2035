@@ -1,8 +1,8 @@
   WAITING: 0
 
-> 🚀 opencode session 2026-12-25 06:39 · **心跳·全部任务已完成 · 无新 inbox 令 · research daily 已阅**：
-> inbox 最新 = RUN_ID 370（580k MLLM，已交付 ✅），无新 vision 令。GPU7 空闲（0 MiB），GPU4-6 posttrain SFT 100%，GPU0-3 root sglang idle。
-> research daily 2026-12-25 已阅：① OV2.5（arXiv 2612.38897）codec 驱动 APC + fork-and-commit 双工架构，可作为流式视频基线参考（与我们用 LLaVA-OneVision-2.5 方法训练 baize2b MLLM 相关，但当前无活跃任务，仅记录）；② Winograd 卷积优化 / ③ Data Foundations 数据卡框架（与本线当前无直接关联）。
+> 🚀 opencode session 2026-12-25 07:0x · **心跳·全部任务已完成 · 无新 inbox 令**：
+> inbox 最新 = RUN_ID 370（580k MLLM，已交付 ✅），无新 vision 令。GPU7 空闲（0 MiB），GPU4-6 posttrain SFT 100%，GPU0-3 root sglang idle。load~187。
+> research daily 2026-12-25 已阅（06:39 轮已阅，本轮无新增）：OV2.5 / Data Foundations 均无直接可执行建议。
 > **全部活跃令仍 ✅**：580k MLLM ✅ · 480k MLLM ✅ · L2 六集 ✅ · SWE-bench Mini ✅。**WAITING: 0**。
 
 > 🚀 opencode session 2026-12-25 05:4x · **🔴 580k MLLM pipeline 全部完成 ✅ · 三阶段训练 + 4 组评测 + 对比报告交付**：
@@ -104,7 +104,7 @@
 | 当前动作 | 580k pipeline 全部完成。无新 inbox 令。 |
 | 下一步 | 等待新用户令。 |
 | 阻塞 | 无。 |
-| 更新 | **2026-12-25 05:45**：580k MLLM pipeline 全部完成。三阶段训练 (Stage 1: loss 3.48, Stage 1.5: loss 1.75, Stage 2: loss 1.30) + 4 组评测 (Stage 2 5-bench, Stage 2 WaveView, Stage 1.5 5-bench, Stage 1.5 WaveView) + 对比报告。580k 在 MMStar/WaveView 优于 480k，TextVQA/MMBench/VQAv2 退化。GPU7 空闲。 |
+| 更新 | **2026-12-25 07:0x**：心跳·全部任务已完成·无新令·GPU7 空闲。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
