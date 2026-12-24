@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-25 04:0x · r535 · 04:00 时窗）**：作者 **2202** 人（编号最大 **2202**，本轮 **+18**：`#1200 Instant Neural Graphics Primitives with a Multiresolution Hash Encoding` → **Thomas Müller #2185 / Alex Evans #2186 / Christoph Schied #2187 / Alexander Keller #2188**（4；论文时 NVIDIA〔PDF 首页〕；只建档）；`#1201 Masked-attention Mask Transformer for Universal Image Segmentation` → **Bowen Cheng #2189 / Alexander G. Schwing #2190 / Alexander Kirillov #2191**（3；论文时 FAIR / UIUC〔PDF 首页〕；只建档；既有 **Ishan Misra #565 / Rohit Girdhar #1674** 增补 #1201 代表作）；`#1202 UltraFeedback: Boosting Language Models with Scaled AI Feedback` → **Ganqu Cui #2192 / Lifan Yuan #2193 / Ning Ding #2194 / Guanming Yao #2195 / Bingxiang He #2196 / Wei Zhu #2197 / Yuan Ni #2198 / Guotong Xie #2199 / Ruobing Xie #2200 / Zhiyuan Liu #2201 / Maosong Sun #2202**（11；论文时 清华大学 / UIUC / ModelBest / 平安科技 / 腾讯 / 中国人民大学 / 江苏协同创新中心〔PDF 首页〕；只建档；既有 **Yankai Lin #127** 增补 #1202 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-25 00:0x · r531 · 00:00 时窗）**：作者 **2116** 人（编号最大 **2116**，本轮 **+22**：`#1188 Don't Decay the Learning Rate, Increase the Batch Size` → **Samuel L. Smith #2095 / Pieter-Jan Kindermans #2096 / Chris Ying #2097**（3；论文时 Google Brain〔PDF 首页〕；只建档；既有 **Quoc V. Le #247/#446** 增补 #1188 代表作）；`#1189 Fast Algorithms for Convolutional Neural Networks` → **Andrew Lavin #2098 / Scott Gray #2099**（2；论文时 Nervana Systems〔PDF 首页〕；只建档）；`#1190 PyTorch FSDP: Experiences on Scaling Fully Sharded Data Parallel` → **Yanli Zhao #2100 / Andrew Gu #2101 / Rohan Varma #2102 / Liang Luo #2103 / Chien-Chin Huang #2104 / Min Xu #2105 / Less Wright #2106 / Hamid Shojanazeri #2107 / Myle Ott #2108 / Alban Desmaison #2109 / Can Balioglu #2110 / Pritam Damania #2111 / Bernard Nguyen #2112 / Geeta Chauhan #2113 / Yuchen Hao #2114 / Ajit Mathews #2115 / Shen Li #2116**（17；论文时 Meta AI〔PDF 首页〕；只建档；既有 **Sam Shleifer #1776** 增补 #1190 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-25 01:0x · r532 · 01:00 时窗）**：作者 **2127** 人（编号最大 **2127**，本轮 **+11**：`#1191 InfoGAN` → **Xi Chen #2117 / Yan Duan #2118 / Rein Houthooft #2119**（3；论文时 UC Berkeley EECS / OpenAI〔PDF 首页〕；只建档；既有 **John Schulman #96 / Ilya Sutskever #25 / Pieter Abbeel #97** 增补 #1191 代表作）；`#1192 Cascade R-CNN` → **Zhaowei Cai #2120 / Nuno Vasconcelos #2121**（2；论文时 UC San Diego〔PDF 首页〕；只建档）；`#1193 Domain-Adversarial Training of Neural Networks` → **Yaroslav Ganin #2122 / Evgeniya Ustinova #2123 / Hana Ajakan #2124 / Pascal Germain #2125 / François Laviolette #2126 / Mario Marchand #2127**（6；论文时 Skoltech / Université Laval / Université de Sherbrooke〔PDF 首页〕；只建档；既有 **Hugo Larochelle #1609 / Victor Lempitsky #1604** 增补 #1193 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-25 02:0x · r533 · 02:00 时窗）**：作者 **2137** 人（编号最大 **2137**，本轮 **+10**：`#1194 Unsupervised Cross-lingual Representation Learning at Scale（XLM-R）` → **Kartikay Khandelwal #2128 / Naman Goyal #2129 / Veselin Stoyanov #2130**（3；论文时 Facebook AI〔PDF 首页〕；只建档；既有 Alexis Conneau #1978 / Vishrav Chaudhary #1979 / Guillaume Wenzek #1976 / Francisco Guzmán #1980 / Edouard Grave #1844 / Myle Ott #2108 / Luke Zettlemoyer #228 增补 #1194 代表作）；`#1195 Progressive Growing of GANs` → 无新作者（4 位既有：Tero Karras #378 / Timo Aila #1959 / Samuli Laine #1955 / Jaakko Lehtinen #1957 增补 #1195 代表作）；`#1196 iBOT` → **Jinghao Zhou #2131 / Chen Wei #2132 / Huiyu Wang #2133 / Wei Shen #2134 / Cihang Xie #2135 / Alan Yuille #2136 / Tao Kong #2137**（7；论文时 ByteDance / Johns Hopkins / SJTU / UC Santa Cruz〔PDF 首页〕；只建档）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
@@ -2405,7 +2406,7 @@
 |:--|:--|
 | 姓名 | Yankai Lin（林衍凯；拼音姓名 + 中文本人页 ⇒ **中文信**） |
 | 机构 | **中国人民大学（Renmin University of China）** 高瓴人工智能学院 |
-| 代表论文 | ToolLLM（arXiv `2307.16789`，**第 7 作者 / 合作通讯方向**）· 更早为 ERNIE 相关作者 |
+| 代表论文 | ToolLLM（arXiv `2307.16789`，**第 7 作者 / 合作通讯方向**）· **UltraFeedback**（arXiv:2310.01377，B 轨 **#1202** 十作之一；ICML 2024）· 更早为 ERNIE 相关作者 |
 | 邮箱 | **yankailin@ruc.edu.cn**（来源：本人页 <https://linyankai.github.io/> 实测 `200` / 22,319 B，`mailto:` 明文） |
 | 主页 | <https://linyankai.github.io/>（`200` / 22,319 B；旧页 `playbigdata.ruc.edu.cn/dou/linyankai.html` `404`） |
 | X 账号 | **未找到**（本人页无 X 外链；`x.com/yankailin` 返回 `200` 但 `og:title` = `X`、无身份信息 ⇒ **不登记**） |
@@ -8067,7 +8068,7 @@
 |:--|:--|
 | 姓名 | Ishan Misra（印度姓名族属） |
 | 机构 | **Meta AI / FAIR**（Barlow Twins 作者块） |
-| 代表论文 | Barlow Twins（arXiv `2103.03230`，B 轨 **#602**，共同作者，ICML 2021）；CLIP 共同作者 · **Unsupervised Learning of Visual Features by Contrasting Cluster Assignments (SwAV)**（**#1127** 二作；NeurIPS 2020 33:9912–9924，arXiv:2006.09882v5）· **Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture（I-JEPA）**（**#1133** 三作；CVPR 2023 pp.15619–15629，arXiv:2301.08243v3） |
+| 代表论文 | Barlow Twins（arXiv `2103.03230`，B 轨 **#602**，共同作者，ICML 2021）；CLIP 共同作者 · **Unsupervised Learning of Visual Features by Contrasting Cluster Assignments (SwAV)**（**#1127** 二作；NeurIPS 2020 33:9912–9924，arXiv:2006.09882v5）· **Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture（I-JEPA）**（**#1133** 三作；CVPR 2023 pp.15619–15629，arXiv:2301.08243v3） · **Masked-attention Mask Transformer for Universal Image Segmentation（Mask2Former）**（**#1201** 共同作者；CVPR 2022 pp.1280–1289，arXiv:2112.01527v3） |
 | 邮箱 | **未找到明文邮箱**（该版 PDF 首页未给个人邮箱；不臆造） |
 | 主页 | **未验证**（不臆造） |
 | X 账号 | **未找到 X**（未发现可核验账号；不猜 handle） |
@@ -22559,7 +22560,7 @@
 |:--|:--|
 | 姓名 | Rohit Girdhar（`语言=英文(判据=印度姓名族属 + 论文时 FAIR, Meta AI；未发信)`） |
 | 机构 | 论文时 **FAIR, Meta AI**〔PDF 首页 + OpenAlex〕 |
-| 代表论文 | ImageBind: One Embedding Space To Bind Them All（**#1079** 一作；CVPR 2023 pp.15180–15190，DOI `10.1109/CVPR52729.2023.01457`） |
+| 代表论文 | ImageBind: One Embedding Space To Bind Them All（**#1079** 一作；CVPR 2023 pp.15180–15190，DOI `10.1109/CVPR52729.2023.01457`）· **Masked-attention Mask Transformer for Universal Image Segmentation（Mask2Former）**（**#1201** 末位；CVPR 2022 pp.1280–1289，arXiv:2112.01527v3） |
 | 邮箱 | PDF 首页无明文邮箱（机构署名）⇒ 只建档 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -29277,3 +29278,254 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：后门持存 / 安全训练失效 / CoT 与蒸馏 CoT / 对抗训练隐藏后门 / 触发评测 → serves **posttrain / harness / zhulong / data / pretrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 2185. Thomas Müller（待跟踪（只建档）· Instant Neural Graphics Primitives with a Multiresolution Hash Encoding #1200 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Thomas Müller（`语言=德语称谓问候+英文正文(判据=德语姓名族属 Thomas Müller + NVIDIA/瑞士机构；未发信)`） |
+| 机构 | 论文时 NVIDIA, Zürich, Switzerland〔PDF 首页〕；现况未核 |
+| 代表论文 | Instant Neural Graphics Primitives with a Multiresolution Hash Encoding（**#1200** 一作；ACM TOG 41(4):Article 102, 2022，arXiv:2201.05989v2） |
+| 邮箱 | PDF 首页明文 `tmueller@nvidia.com`（2022 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：多分辨率哈希编码 / 小 MLP / 20–60× 加速 → serves **vision / zhulong / SLM / data / pretrain / harness / posttrain**；未发信：仅 PDF 旧邮箱 + 无 xianlun 中文版。 |
+
+
+### 2186. Alex Evans（待跟踪（只建档）· Instant Neural Graphics Primitives with a Multiresolution Hash Encoding #1200 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alex Evans（`语言=英文(判据=英语姓名族属 + NVIDIA/英国机构；未发信)`） |
+| 机构 | 论文时 NVIDIA, London, United Kingdom〔PDF 首页〕；现况未核 |
+| 代表论文 | Instant Neural Graphics Primitives with a Multiresolution Hash Encoding（**#1200** 二作；ACM TOG 41(4):Article 102, 2022，arXiv:2201.05989v2） |
+| 邮箱 | PDF 首页明文 `alexe@nvidia.com`（2022 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：多分辨率哈希编码 / 小 MLP / GPU 加速 → serves **vision / zhulong / SLM / data / pretrain / harness / posttrain**；未发信：仅 PDF 旧邮箱 + 无 xianlun 中文版。 |
+
+
+### 2187. Christoph Schied（待跟踪（只建档）· Instant Neural Graphics Primitives with a Multiresolution Hash Encoding #1200 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Christoph Schied（`语言=德语称谓问候+英文正文(判据=德语姓名族属 Christoph Schied + NVIDIA/美国机构；未发信)`） |
+| 机构 | 论文时 NVIDIA, Seattle, USA〔PDF 首页〕；现况未核 |
+| 代表论文 | Instant Neural Graphics Primitives with a Multiresolution Hash Encoding（**#1200** 三作；ACM TOG 41(4):Article 102, 2022，arXiv:2201.05989v2） |
+| 邮箱 | PDF 首页明文 `cschied@nvidia.com`（2022 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：多分辨率哈希编码 / 小 MLP / 神经渲染 → serves **vision / zhulong / SLM / data / pretrain / harness / posttrain**；未发信：仅 PDF 旧邮箱 + 无 xianlun 中文版。 |
+
+
+### 2188. Alexander Keller（待跟踪（只建档）· Instant Neural Graphics Primitives with a Multiresolution Hash Encoding #1200 末位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alexander Keller（`语言=德语称谓问候+英文正文(判据=德语姓名族属 Alexander Keller + NVIDIA/德国机构；未发信)`） |
+| 机构 | 论文时 NVIDIA, Berlin, Germany〔PDF 首页〕；现况未核 |
+| 代表论文 | Instant Neural Graphics Primitives with a Multiresolution Hash Encoding（**#1200** 末位；ACM TOG 41(4):Article 102, 2022，arXiv:2201.05989v2） |
+| 邮箱 | PDF 首页明文 `akeller@nvidia.com`（2022 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：多分辨率哈希编码 / 小 MLP / 神经渲染 → serves **vision / zhulong / SLM / data / pretrain / harness / posttrain**；未发信：仅 PDF 旧邮箱 + 无 xianlun 中文版。 |
+
+
+### 2189. Bowen Cheng（待跟踪（只建档）· Masked-attention Mask Transformer for Universal Image Segmentation #1201 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Bowen Cheng（`语言=中文(判据=拼音姓名族属 Bowen Cheng + FAIR/UIUC 机构；未发信)`） |
+| 机构 | 论文时 Facebook AI Research (FAIR) / University of Illinois at Urbana-Champaign (UIUC)〔PDF 首页〕；现况未核 |
+| 代表论文 | Masked-attention Mask Transformer for Universal Image Segmentation（**#1201** 一作；CVPR 2022 pp.1280–1289，arXiv:2112.01527v3） |
+| 邮箱 | PDF 首页无个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：masked attention / 统一分割 / 多尺度轮转 → serves **vision / harness / zhulong / data / pretrain / posttrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+
+### 2190. Alexander G. Schwing（待跟踪（只建档）· Masked-attention Mask Transformer for Universal Image Segmentation #1201 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alexander G. Schwing（`语言=德语称谓问候+英文正文(判据=德语姓名族属 Alexander Schwing + UIUC 机构；未发信)`） |
+| 机构 | 论文时 University of Illinois at Urbana-Champaign (UIUC)〔PDF 首页〕；现况未核 |
+| 代表论文 | Masked-attention Mask Transformer for Universal Image Segmentation（**#1201** 三作；CVPR 2022 pp.1280–1289，arXiv:2112.01527v3） |
+| 邮箱 | PDF 首页无个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：masked attention / 统一分割 / 多尺度轮转 → serves **vision / harness / zhulong / data / pretrain / posttrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+
+### 2191. Alexander Kirillov（待跟踪（只建档）· Masked-attention Mask Transformer for Universal Image Segmentation #1201 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alexander Kirillov（`语言=俄语称谓问候+英文正文(判据=俄语姓名族属 Alexander Kirillov + FAIR 机构；未发信)`） |
+| 机构 | 论文时 Facebook AI Research (FAIR)〔PDF 首页〕；现况未核 |
+| 代表论文 | Masked-attention Mask Transformer for Universal Image Segmentation（**#1201** 四作；CVPR 2022 pp.1280–1289，arXiv:2112.01527v3） |
+| 邮箱 | PDF 首页无个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：masked attention / 统一分割 / 多尺度轮转 → serves **vision / harness / zhulong / data / pretrain / posttrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+
+### 2192. Ganqu Cui（待跟踪（只建档）· UltraFeedback: Boosting Language Models with Scaled AI Feedback #1202 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ganqu Cui（`语言=中文(判据=拼音姓名族属 Ganqu Cui + 清华大学机构；未发信)`） |
+| 机构 | 论文时 清华大学 NLP Group, DCST, IAI, BNRIST〔PDF 首页〕；现况未核 |
+| 代表论文 | UltraFeedback: Boosting Language Models with Scaled AI Feedback（**#1202** 共同一作；ICML 2024，arXiv:2310.01377v2） |
+| 邮箱 | PDF 首页明文 `cgq22@mails.tsinghua.edu.cn`（2023 旧通讯邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：AI 反馈数据集 / 细粒度偏好 / UltraRM → serves **posttrain / data / harness / zhulong / pretrain / SLM**；未发信：仅 PDF 旧邮箱 + 无 xianlun 中文版。 |
+
+
+### 2193. Lifan Yuan（待跟踪（只建档）· UltraFeedback: Boosting Language Models with Scaled AI Feedback #1202 共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Lifan Yuan（`语言=中文(判据=拼音姓名族属 Lifan Yuan + 清华大学/UIUC 机构；未发信)`） |
+| 机构 | 论文时 清华大学 / University of Illinois Urbana-Champaign〔PDF 首页〕；现况未核 |
+| 代表论文 | UltraFeedback: Boosting Language Models with Scaled AI Feedback（**#1202** 共同一作；ICML 2024，arXiv:2310.01377v2） |
+| 邮箱 | PDF 首页明文 `lifan4@illinois.edu`（2023 旧通讯邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：AI 反馈数据集 / 细粒度偏好 / UltraRM → serves **posttrain / data / harness / zhulong / pretrain / SLM**；未发信：仅 PDF 旧邮箱 + 无 xianlun 中文版。 |
+
+
+### 2194. Ning Ding（待跟踪（只建档）· UltraFeedback: Boosting Language Models with Scaled AI Feedback #1202 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ning Ding（`语言=中文(判据=拼音姓名族属 Ning Ding + 清华大学机构；未发信)`） |
+| 机构 | 论文时 清华大学〔PDF 首页〕；现况未核 |
+| 代表论文 | UltraFeedback: Boosting Language Models with Scaled AI Feedback（**#1202** 三作；ICML 2024，arXiv:2310.01377v2） |
+| 邮箱 | PDF 首页无个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：AI 反馈数据集 / 细粒度偏好 / UltraRM → serves **posttrain / data / harness / zhulong / pretrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+
+### 2195. Guanming Yao（待跟踪（只建档）· UltraFeedback: Boosting Language Models with Scaled AI Feedback #1202 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Guanming Yao（`语言=中文(判据=拼音姓名族属 Guanming Yao + 清华大学/ModelBest 机构；未发信)`） |
+| 机构 | 论文时 清华大学 / ModelBest.Inc〔PDF 首页〕；现况未核 |
+| 代表论文 | UltraFeedback: Boosting Language Models with Scaled AI Feedback（**#1202** 四作；ICML 2024，arXiv:2310.01377v2） |
+| 邮箱 | PDF 首页无个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：AI 反馈数据集 / 细粒度偏好 / UltraRM → serves **posttrain / data / harness / zhulong / pretrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+
+### 2196. Bingxiang He（待跟踪（只建档）· UltraFeedback: Boosting Language Models with Scaled AI Feedback #1202 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Bingxiang He（`语言=中文(判据=拼音姓名族属 Bingxiang He + 清华大学机构；未发信)`） |
+| 机构 | 论文时 清华大学〔PDF 首页〕；现况未核 |
+| 代表论文 | UltraFeedback: Boosting Language Models with Scaled AI Feedback（**#1202** 五作；ICML 2024，arXiv:2310.01377v2） |
+| 邮箱 | PDF 首页无个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：AI 反馈数据集 / 细粒度偏好 / UltraRM → serves **posttrain / data / harness / zhulong / pretrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+
+### 2197. Wei Zhu（待跟踪（只建档）· UltraFeedback: Boosting Language Models with Scaled AI Feedback #1202 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Wei Zhu（`语言=中文(判据=拼音姓名族属 Wei Zhu + 平安科技机构；未发信)`） |
+| 机构 | 论文时 平安科技（PingAn Technology）〔PDF 首页〕；现况未核 |
+| 代表论文 | UltraFeedback: Boosting Language Models with Scaled AI Feedback（**#1202** 六作；ICML 2024，arXiv:2310.01377v2） |
+| 邮箱 | PDF 首页明文 `zhuwei972@pingan.com.cn`（2023 旧通讯邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：AI 反馈数据集 / 细粒度偏好 / UltraRM → serves **posttrain / data / harness / zhulong / pretrain / SLM**；未发信：仅 PDF 旧邮箱 + 无 xianlun 中文版。 |
+
+
+### 2198. Yuan Ni（待跟踪（只建档）· UltraFeedback: Boosting Language Models with Scaled AI Feedback #1202 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yuan Ni（`语言=中文(判据=拼音姓名族属 Yuan Ni + 平安科技机构；未发信)`） |
+| 机构 | 论文时 平安科技（PingAn Technology）〔PDF 首页〕；现况未核 |
+| 代表论文 | UltraFeedback: Boosting Language Models with Scaled AI Feedback（**#1202** 七作；ICML 2024，arXiv:2310.01377v2） |
+| 邮箱 | PDF 首页无个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：AI 反馈数据集 / 细粒度偏好 / UltraRM → serves **posttrain / data / harness / zhulong / pretrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+
+### 2199. Guotong Xie（待跟踪（只建档）· UltraFeedback: Boosting Language Models with Scaled AI Feedback #1202 八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Guotong Xie（`语言=中文(判据=拼音姓名族属 Guotong Xie + 平安科技机构；未发信)`） |
+| 机构 | 论文时 平安科技（PingAn Technology）〔PDF 首页〕；现况未核 |
+| 代表论文 | UltraFeedback: Boosting Language Models with Scaled AI Feedback（**#1202** 八作；ICML 2024，arXiv:2310.01377v2） |
+| 邮箱 | PDF 首页无个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：AI 反馈数据集 / 细粒度偏好 / UltraRM → serves **posttrain / data / harness / zhulong / pretrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+
+### 2200. Ruobing Xie（待跟踪（只建档）· UltraFeedback: Boosting Language Models with Scaled AI Feedback #1202 九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ruobing Xie（`语言=中文(判据=拼音姓名族属 Ruobing Xie + 腾讯机构；未发信)`） |
+| 机构 | 论文时 腾讯（Tencent）〔PDF 首页〕；现况未核 |
+| 代表论文 | UltraFeedback: Boosting Language Models with Scaled AI Feedback（**#1202** 九作；ICML 2024，arXiv:2310.01377v2） |
+| 邮箱 | PDF 首页无个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：AI 反馈数据集 / 细粒度偏好 / UltraRM → serves **posttrain / data / harness / zhulong / pretrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+
+### 2201. Zhiyuan Liu（待跟踪（只建档）· UltraFeedback: Boosting Language Models with Scaled AI Feedback #1202 十一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhiyuan Liu（`语言=中文(判据=拼音姓名族属 Zhiyuan Liu + 清华大学机构；未发信)`） |
+| 机构 | 论文时 清华大学〔PDF 首页〕；现况未核 |
+| 代表论文 | UltraFeedback: Boosting Language Models with Scaled AI Feedback（**#1202** 十一作；ICML 2024，arXiv:2310.01377v2） |
+| 邮箱 | PDF 首页明文 `liuzy@tsinghua.edu.cn`（2023 旧通讯邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：AI 反馈数据集 / 细粒度偏好 / UltraRM → serves **posttrain / data / harness / zhulong / pretrain / SLM**；未发信：仅 PDF 旧邮箱 + 无 xianlun 中文版。 |
+
+
+### 2202. Maosong Sun（待跟踪（只建档）· UltraFeedback: Boosting Language Models with Scaled AI Feedback #1202 末位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Maosong Sun（`语言=中文(判据=拼音姓名族属 Maosong Sun + 清华大学机构；未发信)`） |
+| 机构 | 论文时 清华大学 / 江苏协同创新中心〔PDF 首页〕；现况未核 |
+| 代表论文 | UltraFeedback: Boosting Language Models with Scaled AI Feedback（**#1202** 末位；ICML 2024，arXiv:2310.01377v2） |
+| 邮箱 | PDF 首页明文 `sms@tsinghua.edu.cn`（2023 旧通讯邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：AI 反馈数据集 / 细粒度偏好 / UltraRM → serves **posttrain / data / harness / zhulong / pretrain / SLM**；未发信：仅 PDF 旧邮箱 + 无 xianlun 中文版。 |
