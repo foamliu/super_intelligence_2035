@@ -2,27 +2,13 @@
 
 WAITING: 0
 
+> ✅ **第2464轮 · 12-25 03:30 · 例行巡检（无 data 新令）**：A/B/C 报告闭环 · data 0 后台 I/O（仅 pretrain mamba2 双机 torchrun rank0=.12 + sglang detokenizer，均非 data）· relay v2 **693857** ppid=1 健康（etime 8-08:39 单实例 ops_relay_v2.sh）/ data loop **3569874** ppid=1 健康（etime 3-18:08 baize_data_loop.sh）· inbox 无 data 新令（mtime Dec24 09:17 未变 · RUN 366-370 全非 data：370 vision 580k / 369·367 posttrain / 368 蒸馏 / 366 沙盒）· 1-bit UD-IQ1_S 完好（5 shard GGUF 00001-00005 · 0 .incomplete；另 .incomplete 在 datasets .cache 残留属暂停 S3 缓存非 GGUF 分片）· pretrain 活（mamba2 baize2b 700k 双机 torchrun rank0=.12 · latest_checkpointed_iteration=596000 ✅ next 598000/整万 600000）· disk train 90%/user 81%/inference 40% · 他线脏文件不碰。设 WAITING:0。
+
+> ✅ **第2463轮 · 12-25 03:28 · 例行巡检（无 data 新令）**：A/B/C 报告闭环 · data 0 后台 I/O（仅 pretrain_launcher/torchrun mamba2 双机 + sglang::detokenizer，均非 data）· relay v2 **693857** ppid=1 健康（etime 8-08:31 单实例 ops_relay_v2.sh）/ data loop **3569874** ppid=1 健康（etime 3-18:00 baize_data_loop.sh）· inbox 无 data 新令（mtime Dec24 09:17 未变 · RUN 366-370 全非 data：370 vision 580k / 369·367 posttrain / 368 蒸馏 / 366 沙盒 · .last_run_id=366/.12=370/.17=370）· 1-bit UD-IQ1_S 完好（5 shard GGUF 00001-00005 233G · 0 .incomplete；另 .incomplete 在 datasets .cache 残留属暂停 S3 缓存非 GGUF 分片）· pretrain 活（mamba2 baize2b 700k 双机 torchrun rank0=.12 · latest_checkpointed_iteration=596000 ✅ next 598000/整万 600000）· disk train 90%/user 81%/inference 40% · 他线脏文件不碰。设 WAITING:0。
+
 > ✅ **第2462轮 · 12-25 03:14 · 例行巡检（无 data 新令）**：A/B/C 报告闭环 · data 0 后台 I/O（无 tokenize/pre_blend/gen_blend/ckpt_exp 进程；pgrep 命中仅 pretrain_launcher.py mamba2 双机 torchrun rank0=.12 + sglang::detokenizer 2 条，均非 data）· relay v2 **693857** ppid=1 健康（etime 8-08:23 单实例 ops_relay_v2.sh）/ data loop **3569874** ppid=1 健康（etime 3-17:52 baize_data_loop.sh）· inbox 无 data 新令（mtime Dec24 09:17 未变 · RUN 366-370 全非 data：370 vision 580k / 369·367 posttrain 通知 / 368 蒸馏禁用弱模 / 366 沙盒探测 · .last_run_id=366/.12=370/.17=370）· 1-bit UD-IQ1_S 完好（217G · 5 shard GGUF 00001-00005 · 0 .incomplete；另 .incomplete 在 datasets .cache 残留属暂停 S3 缓存非 GGUF 分片）· pretrain 活（mamba2 baize2b 700k 双机 torchrun rank0=.12 · latest_checkpointed_iteration=596000 ✅ next 598000/整万 600000）· disk train 90%/user 81%/inference 40% · 他线脏文件不碰。设 WAITING:0。
 
-> ✅ **第2461轮 · 12-25 02:59 · 例行巡检（无 data 新令）**：A/B/C 报告闭环 · data 0 后台 I/O（ps 仅命中 pretrain_launcher.py torchrun mamba2 双机训练 rank0=.12 + sglang detokenizer，均非 data 进程）· relay v2 **693857** ppid=1 健康（etime 8-08:13 单实例 `ops_relay_v2.sh`）/ data loop **3569874** ppid=1 健康（etime 3-17:42 `baize_data_loop.sh`）· inbox 无 data 新令（mtime Dec24 09:17 未变 · .last_run_id=366）· 1-bit UD-IQ1_S 完好（217G · 5 shard GGUF 00001-00005 · 0 .incomplete；另 2 个 .incomplete 在 datasets 的 .cache/huggingface 残留、属暂停 S3 缓存非 GGUF 分片）· pretrain 活（mamba2 双机 torchrun rank0=.12 · --train-iters 700000 · ckpt **596000** ✅ next 598000/整万 600000 · latest_checkpointed_iteration.txt=596000）· disk train 90%/user 81%/inference 40% · 他线脏文件（posttrain/vision/harness/research）不碰。设 WAITING:0。
-
-> 📦 第2455~2460轮例行巡检原文已并入归档（状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857 ppid=1 / loop 3569874 ppid=1 健康 · inbox RUN 368-370 非 data（mtime Dec24 09:17 未变）· 1-bit 217G 0 .incomplete · ckpt 596000 ✅ next 598000/整万 600000 · disk 90/81/40）。
-
-> 📦 第2443~2454轮例行巡检原文已并入归档（12 轮状态一致：A/B/C 闭环 · data 0 后台 I/O（仅 pretrain_launcher/torchrun/mamba2，均非 data）· relay v2 693857 ppid=1 / loop 3569874 ppid=1 健康 · inbox RUN 366-370 非 data（mtime Dec24 09:17 未变 · .last_run_id=366→370/370）· 1-bit UD-IQ1_S 217G 0 .incomplete · ckpt 594000 ✅ next 596000/整万 600000 · disk 90/81/40）。
-
-> 📦 第2435~2438轮例行巡检原文已并入归档（4 轮状态一致：A/B/C 闭环 · data 0 后台 I/O（仅 pretrain_launcher mamba2 baize2b torchrun/sglang detokenizer，均非 data）· relay v2 693857 ppid=1 / loop 3569874 ppid=1 健康 · inbox RUN 366-370 非 data（mtime Dec24 09:17 未变 · .last_run_id=366/370/370）· 1-bit UD-IQ1_S 217G 0 .incomplete · ckpt 594000 ✅ next 596000/整万 600000 · disk 90/81/40）。
-
-> 📦 第2430~2434轮例行巡检原文已并入归档（状态一致：A/B/C 闭环 · data 0 后台 I/O（仅 pretrain_launcher/torchrun cmdline 内嵌 pre-blend 路径 非 data）· relay v2 693857 ppid=1 / loop 3569874 ppid=1 健康 · inbox RUN 366-370 非 data（mtime Dec24 09:17 未变）· 1-bit UD-IQ1_S 217G 0 .incomplete · ckpt 594000 ✅ next 596000 · disk 90/81/40）。
-
-> 📦 第2425~2428轮例行巡检原文已并入归档（状态一致：A/B/C 闭环 · data 0 后台 I/O（仅 pretrain_launcher/torchrun cmdline 内嵌 pre-blend 路径 非 data）· relay v2 693857 ppid=1 / loop 3569874 ppid=1 健康 · inbox RUN 366-370 非 data（mtime Dec24 09:17 未变）· 1-bit UD-IQ1_S 217G 0 .incomplete · ckpt 594000 ✅ next 596000 · disk 90/81/40）。
-
-> 📦 第2419~2424轮例行巡检原文已并入归档（6 轮状态一致：A/B/C 闭环 · data 0 后台 I/O（仅 pretrain_launcher/torchrun cmdline 内嵌 pre-blend 路径 非 data）· relay v2 693857 ppid=1 / loop 3569874 ppid=1 健康 · inbox RUN 366-370 非 data（mtime Dec24 09:17 未变 · .last_run_id=366/370/370）· 1-bit UD-IQ1_S 217G 0 .incomplete · ckpt 594000 ✅ next 596000 · disk 90/81/40）。
-
-> 📦 第2412~2418轮例行巡检原文已并入归档（7 轮状态一致：A/B/C 闭环 · data 0 后台 I/O（仅 pretrain_launcher cmdline 内嵌 pre-blend 路径 非 data）· relay v2 693857 ppid=1 / loop 3569874 ppid=1 健康 · inbox RUN 366-370 非 data（mtime Dec24 09:17 未变 · .last_run_id=366/370/370）· 1-bit UD-IQ1_S 217G/227G 0 .incomplete · ckpt 594000 ✅ next 596000 · disk 90/81/40）。
-
-> 📦 第2398~2409轮例行巡检原文已并入归档（12 轮状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857 ppid=1 / loop 3569874 ppid=1 健康 · inbox RUN 366-370 非 data（mtime Dec24 09:17 未变 · .last_run_id=366/370）· 1-bit UD-IQ1_S 217G 0 .incomplete · ckpt 592000→594000 ✅ next 596000 · disk 90/81/40）。
-
-> 📦 第2204~2397轮例行巡检原文已并入归档（状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857 ppid=1 / loop 3569874 ppid=1 健康 · inbox RUN 366-370 非 data（mtime Dec24 09:17 未变）· 1-bit UD-IQ1_S 217G 5 shard 0 .incomplete · ckpt 586000→592000 ✅ next 594000 · disk 90/81/40）。
+> 📦 第2204~2461轮例行巡检原文已并入归档（~258 轮状态一致：A/B/C 闭环 · data 0 后台 I/O（pgrep 命中仅 pretrain_launcher/torchrun/mamba2/sglang detokenizer，均非 data）· relay v2 693857 ppid=1 / loop 3569874 ppid=1 健康 · inbox RUN 366-370 非 data（mtime Dec24 09:17 未变 · .last_run_id 366→370）· 1-bit UD-IQ1_S 217G 5 shard 0 .incomplete · ckpt 586000→592000→594000→596000 ✅ next 598000/整万 600000 · disk 90/81/40）。
 
 > ⚠️ **第2209轮 git 事故自曝（`read-tree --index-output` 不存在 ⇒ 空 index ⇒ 误删 21958 文件 · 已全程修复）**：本轮收尾用 `GIT_INDEX_FILE` 隔离 index 提交，但误用了**不存在的旗标** `git read-tree origin/main --index-output=$IDX`（`read-tree` 无 `--index-output`，命令静默失败、index 留空）⇒ 随后 `git add -- MEMORY_DATA.md` 在**空 index** 上只加 1 文件 ⇒ `commit-tree` 产出**只有 1 文件**的 commit `1111b4deee` 并 push，把 main 上 **21958 文件当删除**（期间 posttrain/pretrain/harness/vision 各线仍在坏树上继续 commit，main 一度只剩 94→96 文件）。**已修复**：以坏树之前正确 tip `fc433b8a12`（21959 文件）为底，`git read-tree fc433b8a12` + `git ls-tree -r <最新tip> | git update-index --add --index-info` 批量覆盖各线最新心跳（仅 9 文件 M），`commit-tree -p <最新tip>` + push ⇒ **origin/main 恢复 21959 文件、0 数据丢失**（`git diff --stat fc433b8a12 origin/main` = 9 文件，全为各线心跳）。**两条教训（升级）**：① `read-tree` 用 `GIT_INDEX_FILE` 环境变量指定 index，🚫 不存在 `--index-output` 旗标（误用会静默得到空 index，比 1685 轮更隐蔽）；② **git push 到 GitHub 必须走 `.23` 代理**（`http://172.19.92.23:13128`），🚫 `.25` 只适合下载数据、推 GitHub 会挂死（loop 脚本 `baize_data_loop.sh:35` 早已写明，我本轮图省事沿用 `.25` 导致 push 反复超时）。终态 commit `6a0610075f`。
 
@@ -164,7 +150,7 @@ WAITING: 0
 ```
 PHASE:        例行巡检（A/B/C 已闭环，无 data 新令）
   已完成:       ckpt 分析实验 A/B/C 全量闭环(2.2203B/323张量 · α 9点6.39→3.50→4.0-4.4无α<2 · ΔW 5对rel_delta1.95收敛未冻结) · **A/B/C 中文 HTML 报告(内联SVG) 12-22 ✅** · git 事故恢复 SUCCESS · cimi MCP 健康 · 1-bit UD-IQ1_S 下载(217G) · llama.cpp CPU 测速 · S3 调研报告 · D1+D2 全部完成 · CPU 微调工具调研 12-19 · ops relay v2 健康(PID 693857)
-                               当前动作:     第2462轮：A/B/C 闭环 · inbox 无 data 新令（RUN 366-370=posttrain/vision，全非 data · mtime Dec24 09:17）· pretrain 活(mamba2 双机 torchrun rank0=.12 · --train-iters 700000 · ckpt 596000 next 598000/整万 600000) + relay v2 693857 / data loop 3569874 ppid=1 健康 · data 0 后台 I/O · 1-bit 5shard 完好 · 心跳交 loop git_sync（白名单 add）
+                               当前动作:     第2464轮：A/B/C 闭环 · inbox 无 data 新令（RUN 366-370=posttrain/vision，全非 data · mtime Dec24 09:17）· pretrain 活(mamba2 双机 torchrun rank0=.12 · --train-iters 700000 · ckpt 596000 next 598000/整万 600000) + relay v2 693857 / data loop 3569874 ppid=1 健康 · data 0 后台 I/O · 1-bit 5shard 完好 · 心跳交 loop git_sync（白名单 add）
                             下一步:       等新 data 用户令；S3 分词等 S2 完成(~2027-01-03)后恢复；1-bit 保持不动；提交交 loop git_sync（自动走 .23 代理）
                           阻塞:         无
 ```
