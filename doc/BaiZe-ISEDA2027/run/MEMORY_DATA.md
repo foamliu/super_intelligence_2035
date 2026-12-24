@@ -2,7 +2,7 @@
 
 WAITING: 0
 
-> ✅ **第2313轮 · 12-24 13:53 · 例行巡检（无 data 新令）**：A/B/C 报告闭环 · data **0 后台 I/O**（ps 扫 pre_blend/gen_blend/tokenize/ckpt_exp/hf 均 0，仅 pretrain_launcher 训练进程 cmdline 含 tokenizer 词）· relay v2 **693857** ppid=1 健康（etime ~7-19:05 单实例 ops_relay_v2.sh）/ data loop **3569874** ppid=1 健康（etime ~3-04:34）· **inbox 无 data 新令**（mtime Dec24 09:17 未变，首块 RUN_ID 370 = vision 非 data，.last_run_id.12=370）· 1-bit UD-IQ1_S **完好**（217G 5 shard 0 .incomplete）· pretrain 活（`--train-iters 700000`，`latest_checkpointed_iteration=590000` ✅ next 592000）· disk train 90%/user 81%/inference 40% · git fetch 后 HEAD==origin/main（60b85ac2f9，0/0），他线脏文件不碰。设 WAITING:0。
+> ✅ **第2314轮 · 12-24 13:56 · 例行巡检（无 data 新令）**：A/B/C 报告闭环 · data **0 后台 I/O**（ps 扫 pre_blend/gen_blend/tokenize/ckpt_exp/hf 均 0，仅 pretrain_launcher 训练进程 + sglang detokenizer，均非 data）· relay v2 **693857** ppid=1 健康（etime ~7-19:08 单实例 ops_relay_v2.sh）/ data loop **3569874** ppid=1 健康（etime ~3-04:37）· **inbox 无 data 新令**（mtime Dec24 09:17 未变，首块 RUN_ID 370 = vision 非 data，.last_run_id.12=370）· 1-bit UD-IQ1_S **完好**（217G 5 shard 0 .incomplete）· pretrain 活（`--train-iters 700000`，ckpt 590000 ✅ next 592000，rank0=.12 torchrun 双机）· disk train 90%/user 81%/inference 40% · 他线脏文件不碰。设 WAITING:0。
 
 > 📦 第2204~2312轮例行巡检原文已并入归档（`daily-memories-data/2026-12-24.md`，~109 轮状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857 ppid=1 / loop 3569874 ppid=1 健康 · inbox RUN 366-370 非 data（.last_run_id.12=370，mtime Dec24 09:17 未变）· 1-bit UD-IQ1_S 217G 5 shard 0 .incomplete · ckpt 586000→590000 ✅ next 592000 · disk 90/81/40）。
 
