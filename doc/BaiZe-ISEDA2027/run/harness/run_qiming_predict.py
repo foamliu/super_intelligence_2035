@@ -35,7 +35,11 @@ WORKDIRS = Path(os.environ.get("QIMING_WORKDIRS", "/dev/shm/harness_verified_ful
 # --run-tag <tag> (or set QIMING_HOME_ROOT) to override; no run-tag → legacy untagged root.
 QIMING_HOME_ROOT_DEFAULT = "/nas_inference/app.e0031982/harness_traces/qiming_arm9_sessions"
 QIMING_HOME_ROOT = Path(os.environ.get("QIMING_HOME_ROOT", QIMING_HOME_ROOT_DEFAULT))
-QIMING_REPO = Path("/nas_train/app.e0031982/code/Qiming")
+_qiming_candidates = [
+    Path("/nas_train/app.e0031982/code/Qiming"),
+    Path("/nas_train/app.e0031982/harness/Qiming"),
+]
+QIMING_REPO = next((p for p in _qiming_candidates if (p / "packages" / "cli" / "src" / "index.ts").exists()), _qiming_candidates[0])
 BUN_BIN = os.path.expanduser("~/.bun/bin/bun")
 PROXY = "http://172.19.92.25:13128"
 GW_PROXY_PORT = os.environ.get("GW_PROXY_PORT", "9100")
