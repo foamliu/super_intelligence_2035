@@ -9,6 +9,7 @@
 > **当前计数（2026-12-25 00:0x · r531 · 00:00 时窗）**：作者 **2116** 人（编号最大 **2116**，本轮 **+22**：`#1188 Don't Decay the Learning Rate, Increase the Batch Size` → **Samuel L. Smith #2095 / Pieter-Jan Kindermans #2096 / Chris Ying #2097**（3；论文时 Google Brain〔PDF 首页〕；只建档；既有 **Quoc V. Le #247/#446** 增补 #1188 代表作）；`#1189 Fast Algorithms for Convolutional Neural Networks` → **Andrew Lavin #2098 / Scott Gray #2099**（2；论文时 Nervana Systems〔PDF 首页〕；只建档）；`#1190 PyTorch FSDP: Experiences on Scaling Fully Sharded Data Parallel` → **Yanli Zhao #2100 / Andrew Gu #2101 / Rohan Varma #2102 / Liang Luo #2103 / Chien-Chin Huang #2104 / Min Xu #2105 / Less Wright #2106 / Hamid Shojanazeri #2107 / Myle Ott #2108 / Alban Desmaison #2109 / Can Balioglu #2110 / Pritam Damania #2111 / Bernard Nguyen #2112 / Geeta Chauhan #2113 / Yuchen Hao #2114 / Ajit Mathews #2115 / Shen Li #2116**（17；论文时 Meta AI〔PDF 首页〕；只建档；既有 **Sam Shleifer #1776** 增补 #1190 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-25 01:0x · r532 · 01:00 时窗）**：作者 **2127** 人（编号最大 **2127**，本轮 **+11**：`#1191 InfoGAN` → **Xi Chen #2117 / Yan Duan #2118 / Rein Houthooft #2119**（3；论文时 UC Berkeley EECS / OpenAI〔PDF 首页〕；只建档；既有 **John Schulman #96 / Ilya Sutskever #25 / Pieter Abbeel #97** 增补 #1191 代表作）；`#1192 Cascade R-CNN` → **Zhaowei Cai #2120 / Nuno Vasconcelos #2121**（2；论文时 UC San Diego〔PDF 首页〕；只建档）；`#1193 Domain-Adversarial Training of Neural Networks` → **Yaroslav Ganin #2122 / Evgeniya Ustinova #2123 / Hana Ajakan #2124 / Pascal Germain #2125 / François Laviolette #2126 / Mario Marchand #2127**（6；论文时 Skoltech / Université Laval / Université de Sherbrooke〔PDF 首页〕；只建档；既有 **Hugo Larochelle #1609 / Victor Lempitsky #1604** 增补 #1193 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-25 02:0x · r533 · 02:00 时窗）**：作者 **2137** 人（编号最大 **2137**，本轮 **+10**：`#1194 Unsupervised Cross-lingual Representation Learning at Scale（XLM-R）` → **Kartikay Khandelwal #2128 / Naman Goyal #2129 / Veselin Stoyanov #2130**（3；论文时 Facebook AI〔PDF 首页〕；只建档；既有 Alexis Conneau #1978 / Vishrav Chaudhary #1979 / Guillaume Wenzek #1976 / Francisco Guzmán #1980 / Edouard Grave #1844 / Myle Ott #2108 / Luke Zettlemoyer #228 增补 #1194 代表作）；`#1195 Progressive Growing of GANs` → 无新作者（4 位既有：Tero Karras #378 / Timo Aila #1959 / Samuli Laine #1955 / Jaakko Lehtinen #1957 增补 #1195 代表作）；`#1196 iBOT` → **Jinghao Zhou #2131 / Chen Wei #2132 / Huiyu Wang #2133 / Wei Shen #2134 / Cihang Xie #2135 / Alan Yuille #2136 / Tao Kong #2137**（7；论文时 ByteDance / Johns Hopkins / SJTU / UC Santa Cruz〔PDF 首页〕；只建档）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
+> **当前计数（2026-12-25 03:0x · r534 · 03:00 时窗）**：作者 **2184** 人（编号最大 **2184**，本轮 **+47**：`#1197 Mixture-of-Experts with Expert Choice Routing` → **Yanqi Zhou #2138 / Tao Lei #2139 / Vincent Zhao #2140 / Andrew Dai #2141 / James Laudon #2142**（5；论文时 Google〔PDF 首页〕；只建档；既有 Hanxiao Liu #1684 / Nan Du #483 / Yanping Huang #2015 / Zhifeng Chen #1157 / Quoc V. Le #247/#446 增补 #1197 代表作）；`#1198 Weak-to-Strong Generalization` → **Collin Burns #2143 / Pavel Izmailov #2144 / Jan Hendrik Kirchner #2145 / Bowen Baker #2146 / Leopold Aschenbrenner #2147 / Yining Chen #2148 / Adrien Ecoffet #2149 / Manas Joglekar #2150 / Jeff Wu #2151**（9；论文时 OpenAI〔PDF 首页〕；只建档；既有 Leo Gao #124 / Jan Leike #49 / Ilya Sutskever #25 增补 #1198 代表作）；`#1199 Sleeper Agents` → **Evan Hubinger #2152 / Carson Denison #2153 / Mike Lambert #2154 / Meg Tong #2155 / Monte MacDiarmid #2156 / Tamera Lanham #2157 / Tim Maxwell #2158 / Newton Cheng #2159 / Adam Jermyn #2160 / Amanda Askell #2161 / Ansh Radhakrishnan #2162 / Cem Anil #2163 / David Duvenaud #2164 / Fazl Barez #2165 / Jack Clark #2166 / Kamal Ndousse #2167 / Kshitij Sachan #2168 / Michael Sellitto #2169 / Mrinank Sharma #2170 / Nova DasSarma #2171 / Shauna Kravec #2172 / Yuntao Bai #2173 / Zachary Witten #2174 / Marina Favaro #2175 / Jan Brauner #2176 / Holden Karnofsky #2177 / Samuel R. Bowman #2178 / Logan Graham #2179 / Sören Mindermann #2180 / Ryan Greenblatt #2181 / Buck Shlegeris #2182 / Nicholas Schiefer #2183 / Ethan Perez #2184**（33；论文时 Anthropic / Redwood Research / Mila / Oxford / ARC / Open Philanthropy / Apart Research〔PDF 首页〕；只建档；既有 Jesse Mu #933 / Daniel M. Ziegler #464 / Deep Ganguli #579 / Roger Grosse #1817 / Paul Christiano #50 / Jared Kaplan #34 增补 #1199 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 
 > **当前计数（2026-12-24 23:0x · r530 · 23:00 时窗）**：作者 **2094** 人（编号最大 **2094**，本轮 **+25**：`#1185 Learning Deep Features for Discriminative Localization（CAM）` → **Bolei Zhou #2070 / Aditya Khosla #2071 / Agata Lapedriza #2072 / Aude Oliva #2073 / Antonio Torralba #2074**（5；论文时 MIT CSAIL〔PDF 首页〕；只建档）；`#1186 Wide & Deep Learning for Recommender Systems` → **Levent Koc #2075 / Jeremiah Harmsen #2076 / Tal Shaked #2077 / Hrishi Aradhye #2078 / Glen Anderson #2079 / Greg Corrado #2080 / Wei Chai #2081 / Mustafa Ispir #2082 / Rohan Anil #2083 / Zakaria Haque #2084 / Lichan Hong #2085 / Vihan Jain #2086 / Xiaobing Liu #2087 / Hemal Shah #2088**（14；论文时 Google Inc.〔PDF 首页〕；只建档；既有 **Heng-Tze Cheng #1970 / Tushar Chandra #971** 增补 #1186 代表作）；`#1187 Deformable Convolutional Networks` → **Haozhi Qi #2089 / Yuwen Xiong #2090 / Yi Li #2091 / Guodong Zhang #2092 / Han Hu #2093 / Yichen Wei #2094**（6；论文时 Microsoft Research Asia〔PDF 首页〕；只建档；既有 **Jifeng Dai #181** 增补 #1187 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 
@@ -762,7 +763,7 @@
 |:--|:--|
 | 姓名 | Ilya Sutskever（按英文写） |
 | 机构 | **SSI**（Safe Superintelligence Inc.，联合创始人；seq2seq 发表时 Google） |
-| 代表论文 | seq2seq（arXiv `1409.3215`，一作）· AlexNet（2012，二作）· **CLIP（arXiv `2103.00020`，末位作者，B 轨 #77）** · GPT 系列早期工作 · **Deep Double Descent（#1104，末位；arXiv:1912.02292v1 / J. Stat. Mech. 2021）** · **Intriguing properties of neural networks（#1116，三作；arXiv:1312.6199v4 / ICLR 2014；论文时 Google Inc.）** · **InfoGAN（#1191，五作；arXiv:1606.03657v1 / NIPS 2016）** |
+| 代表论文 | seq2seq（arXiv `1409.3215`，一作）· AlexNet（2012，二作）· **CLIP（arXiv `2103.00020`，末位作者，B 轨 #77）** · GPT 系列早期工作 · **Deep Double Descent（#1104，末位；arXiv:1912.02292v1 / J. Stat. Mech. 2021）** · **Intriguing properties of neural networks（#1116，三作；arXiv:1312.6199v4 / ICLR 2014；论文时 Google Inc.）** · **InfoGAN（#1191，五作；arXiv:1606.03657v1 / NIPS 2016）** · **Weak-to-Strong Generalization（#1198，十一作；arXiv:2312.09390v1 / ICML 2024）** |
 | 邮箱 | **未找到**（无公开个人主页 / 未见 `mailto:` ⇒ 按纪律不猜、不发信） |
 | 主页 | 未找到（无公开个人站；机构站无个人页） |
 | X 账号 | **@ilyasut**（核验：`x.com/ilyasut` 实测 `200`，`name` = `Ilya Sutskever (@ilyasut) / X`，`bio` = `SSI @SSI`） |
@@ -881,7 +882,7 @@
 |:--|:--|
 | 姓名 | Jared Kaplan |
 | 机构 | **Anthropic**（联合创始人 & 首席科学官）；Scaling Laws 发表时 Johns Hopkins University 物理系 |
-| 代表论文 | Scaling Laws for Neural Language Models（arXiv `2001.08361`，**一作**）· 后续 Anthropic 系列（多为机构署名） |
+| 代表论文 | Scaling Laws for Neural Language Models（arXiv `2001.08361`，**一作**）· 后续 Anthropic 系列（多为机构署名） · **Sleeper Agents（#1199，三十四作；arXiv:2401.05566v3，2024 预印本）** |
 | 邮箱 | **未找到**（`https://jaredkaplan.net/` 实测 `200` 但仅 **114 B** ⇒ 占位页；Anthropic 无个人公开邮箱 ⇒ 不发信） |
 | 主页 | 未找到 |
 | X 账号 | **未找到 X**（本轮未核验到本人账号；🚫 不猜） |
@@ -1080,7 +1081,7 @@
 |:--|:--|
 | 姓名 | Jan Leike（德国人 ⇒ 信按英文写） |
 | 机构 | **Anthropic**（alignment / superalignment 方向；主页自述与主页 `publications.html` 可核）· 论文发表时为 OpenAI |
-| 代表论文 | Deep RL from human preferences（arXiv `1706.03741`，二作）· Learning to summarize from human feedback（arXiv `2009.01325`，作者）· InstructGPT 系工作（OpenAI 期间） |
+| 代表论文 | Deep RL from human preferences（arXiv `1706.03741`，二作）· Learning to summarize from human feedback（arXiv `2009.01325`，作者）· InstructGPT 系工作（OpenAI 期间） · **Weak-to-Strong Generalization（#1198，十作；arXiv:2312.09390v1 / ICML 2024）** |
 | 邮箱 | **jan@anthropic.com**（来源：本人主页 <https://jan.leike.name/> 的 `<a href="mailto:Jan%20Leike%20%3Cjan%40anthropic.com%3E">`，2026-11-12 09:0x 实测 `HTTP 200` / 6,411 B；**非 2017 年论文 PDF 旧地址**） |
 | 主页 | <https://jan.leike.name/>（`200` / 6,411 B）· 博客 <https://aligned.substack.com> |
 | X 账号 | **@janleike**（双证：① 主页 `href="https://twitter.com/janleike"` 且链接文字 `@janleike`；② <https://x.com/janleike> `200`，`og:title` = `Jan Leike (@janleike) on X`。⚠️ 该页 `og:description` 本轮未渲染 ⇒ bio 未取到，只登记 handle，不写 bio） |
@@ -1093,7 +1094,7 @@
 |:--|:--|
 | 姓名 | Paul Christiano |
 | 机构 | **Alignment Research Center（ARC）**（Founder & Director；X bio 自述「Former Head of Safety @ CAISI. Previously led alignment at OpenAI.」） |
-| 代表论文 | Deep RL from human preferences（arXiv `1706.03741`，一作）· Learning to summarize from human feedback（arXiv `2009.01325`，末位） |
+| 代表论文 | Deep RL from human preferences（arXiv `1706.03741`，一作）· Learning to summarize from human feedback（arXiv `2009.01325`，末位） · **Sleeper Agents（#1199，三十一作；arXiv:2401.05566v3，2024 预印本）** |
 | 邮箱 | **未找到**（个人站 <https://paulfchristiano.com/> 实测 `HTTP 200` / 57,044 B，但页内**无 `mailto:`**；只有 Google Scholar 链接 ⇒ 按纪律不写猜测地址） |
 | 主页 | <https://paulfchristiano.com/>（`200` / 57,044 B） |
 | X 账号 | **@paulfchristiano**（核验：<https://x.com/paulfchristiano> `200`，`og:title` = `Paul Christiano (@paulfchristiano) on X`，`og:description` = `Founder & Director of the Alignment Research Center. Former Head of Safety @ CAISI. Previously led alignment at OpenAI. Views my own.` ⇒ 身份自证。⚠️ 其个人站未挂 X 链接，来源为 X 页自证，非主页 `href`） |
@@ -2365,7 +2366,7 @@
 |:--|:--|
 | 姓名 | Leo Gao |
 | 机构 | **EleutherAI**（联合创始人；X bio 自述 `EleutherAI cofounder`，并列出 `GPT-Neo, the Pile, LM evals, RL overoptimization, scaling SAEs to GPT-4`） |
-| 代表论文 | The Pile: An 800GB Dataset of Diverse Text for Language Modeling（arXiv `2101.00027`，**一作**） |
+| 代表论文 | The Pile: An 800GB Dataset of Diverse Text for Language Modeling（arXiv `2101.00027`，**一作**） · **Weak-to-Strong Generalization（#1198，五作；arXiv:2312.09390v1 / ICML 2024）** |
 | 邮箱 | **未找到**（个人主页 `https://leogao.dev/` 实测 `HTTP 200` / 16,654 B，页内**无 `mailto:`**；EleutherAI 官网只有机构信箱 `contact@eleuther.ai` ⇒ 按纪律**不用机构信箱代替个人**、不发信） |
 | 主页 | <https://leogao.dev/>（`200` / 16,654 B） |
 | X 账号 | **@nabla_theta**（本人主页 `href` 指向 `twitter.com/nabla_theta`；`x_fetch.py` 实测 `200`，bio 自述含 `the Pile`） |
@@ -3976,7 +3977,7 @@
 |:--|:--|
 | 姓名 | Quoc V. Le（越南裔，机构美国 ⇒ 英文） |
 | 机构 | **Google DeepMind**（Gemini 团队；Transformer-XL 末位作者，署名时属 Google Brain） |
-| 代表论文 | **Transformer-XL**（`1901.02860`，B 轨 #265 末位作者）· Natural Questions（**#1134** 十七作；TACL 7:453–466，2019）· **Self-training with Noisy Student improves ImageNet classification**（`1911.04252`，B 轨 **#1169** 末位；CVPR 2020）· **EfficientDet: Scalable and Efficient Object Detection**（`1911.09070`，B 轨 **#1173** 末位；CVPR 2020）· seq2seq / Neural Architecture Search / T5 系列 |
+| 代表论文 | **Transformer-XL**（`1901.02860`，B 轨 #265 末位作者）· Natural Questions（**#1134** 十七作；TACL 7:453–466，2019）· **Self-training with Noisy Student improves ImageNet classification**（`1911.04252`，B 轨 **#1169** 末位；CVPR 2020）· **EfficientDet: Scalable and Efficient Object Detection**（`1911.09070`，B 轨 **#1173** 末位；CVPR 2020）· seq2seq / Neural Architecture Search / T5 系列 · **Mixture-of-Experts with Expert Choice Routing（#1197，九作；arXiv:2202.09368v2 / NeurIPS 2022）** |
 | 邮箱 | **qvl@google.com** / **C**（**2019 年论文 ar5iv 作者块**明文；⚠️ 未在现行个人 / 机构页复核，按 C 级记，发信前必须先找 A/B 级地址） |
 | 主页 | **未找到可核现行个人主页**（本轮未取到；🚫 不猜） |
 | X 账号 | **未找到**（🚫 不猜） |
@@ -6517,7 +6518,7 @@
 |:--|:--|
 | 姓名 | Quoc V. Le（越南姓名族属；机构美国 ⇒ 英文兜底） |
 | 机构 | **Discovery Loop**（联合创始人；前 Google Fellow） |
-| 代表论文 | **Neural Architecture Search with Reinforcement Learning**（2016 预印本，末位/资深作者，B 轨 **#479**）· Natural Questions（**#1134** 十七作；TACL 7:453–466，2019）· **Self-training with Noisy Student improves ImageNet classification**（`1911.04252`，B 轨 **#1169** 末位；CVPR 2020）· **EfficientDet: Scalable and Efficient Object Detection**（`1911.09070`，B 轨 **#1173** 末位；CVPR 2020）· 大规模语言模型 / AutoML 方向 |
+| 代表论文 | **Neural Architecture Search with Reinforcement Learning**（2016 预印本，末位/资深作者，B 轨 **#479**）· Natural Questions（**#1134** 十七作；TACL 7:453–466，2019）· **Self-training with Noisy Student improves ImageNet classification**（`1911.04252`，B 轨 **#1169** 末位；CVPR 2020）· **EfficientDet: Scalable and Efficient Object Detection**（`1911.09070`，B 轨 **#1173** 末位；CVPR 2020）· 大规模语言模型 / AutoML 方向 · **Mixture-of-Experts with Expert Choice Routing（#1197，九作；arXiv:2202.09368v2 / NeurIPS 2022）** |
 | 邮箱 | **B 级** `quoc.leviet@gmail.com`（本人 2013 斯坦福主页 <https://cs.stanford.edu/~quocle/> `HTTP 200` / 7,964 B，页内反爬式明文「someone=quoc.leviet, somewhere=gmail.com」还原；**页面停在 2013 ⇒ 时效存疑、不发信**） |
 | 主页 | <https://cs.stanford.edu/~quocle/>（`200` / 7,964 B，2013 版；`research.google` 个人页 `404`） |
 | X 账号 | **`@quocleix`**（**单源待核**：代理抓 `x.com/quocleix` `200` / 180,818 B，`og:title` = `Quoc Le (@quocleix) on X`、bio = `Co-founder of Discovery Loop. Former Google Fellow.`；本人可核主页无 X 外链 ⇒ 不计入已核验） |
@@ -6751,7 +6752,7 @@
 |:--|:--|
 | 姓名 | Daniel M. Ziegler（英语姓名族属 ⇒ 英文正文） |
 | 机构 | **OpenAI**（论文 1909.08593 时；**现机构未核**，不臆造） |
-| 代表论文 | **Fine-Tuning Language Models from Human Preferences**（2019，B 轨 **#495**，arXiv `1909.08593`，**一作**；RLHF 起点） |
+| 代表论文 | **Fine-Tuning Language Models from Human Preferences**（2019，B 轨 **#495**，arXiv `1909.08593`，**一作**；RLHF 起点） · **Sleeper Agents（#1199，八作；arXiv:2401.05566v3，2024 预印本）** |
 | 邮箱 | **B 级** `dmz@openai.com`（论文 PDF 第 1 页作者块 `{dmz,nisan,jeffwu,tom,alec,damodei,paul,irving}@openai.com` 明文 **单源**；⚠️ 2019 年论文内地址，**时效存疑**，送达率不可验证） |
 | 主页 | **未定位**（未找到本人当前个人主页；🚫 不臆造） |
 | X 账号 | **未找到 X**（无可核来源；🚫 不猜 handle） |
@@ -6999,7 +7000,7 @@
 |:--|:--|
 | 姓名 | Nan Du（拼音姓名可还原中文名「杜楠」，**汉字未核** ⇒ 若发信按中文；本轮仅建档、不发） |
 | 机构 | **Google Research**（GLaM PDF 首页作者块 / 邮箱域 `google.com`；GLaM 一作） |
-| 代表论文 | **GLaM: Efficient Scaling of Language Models with Mixture-of-Experts**（ICML 2022，B 轨 **#516**，arXiv `2112.06905`，**一作**）· **ST-MoE**（**#1165** 四作；arXiv:2202.08906v2）· 稀疏 MoE 大模型缩放 |
+| 代表论文 | **GLaM: Efficient Scaling of Language Models with Mixture-of-Experts**（ICML 2022，B 轨 **#516**，arXiv `2112.06905`，**一作**）· **ST-MoE**（**#1165** 四作；arXiv:2202.08906v2）· 稀疏 MoE 大模型缩放 · **Mixture-of-Experts with Expert Choice Routing（#1197，四作；arXiv:2202.09368v2 / NeurIPS 2022）** |
 | 邮箱 | **B 级** `dunan@google.com`（GLaM PDF 首页作者邮箱行逐字；单源、2021 旧地址、时效存疑 ⇒ 不发信） |
 | 主页 | **未定位**（`dunan.github.io` `HTTP 200` 但页内无明文邮箱与 X 外链；🚫 不臆造） |
 | X 账号 | **未找到 X**（不猜） |
@@ -8248,7 +8249,7 @@
 |:--|:--|
 | 姓名 | Deep Ganguli |
 | 机构 | **Anthropic**（Red Teaming 论文首页 `Anthropic` 与通讯块逐字） |
-| 代表论文 | Red Teaming Language Models to Reduce Harms（arXiv `2209.07858`，B 轨 **#616**，一作，2022） |
+| 代表论文 | Red Teaming Language Models to Reduce Harms（arXiv `2209.07858`，B 轨 **#616**，一作，2022） · **Sleeper Agents（#1199，十六作；arXiv:2401.05566v3，2024 预印本）** |
 | 邮箱 | **`deep@anthropic.com`**（Red Teaming PDF 通讯块明文 `{deep,liane,jackson,jared,jack}@anthropic.com`，A 级） |
 | 主页 | **未验证**（不臆造） |
 | X 账号 | **未找到 X**（`x.com/DeepGanguli` 实测 **404**；同论文另核 `@AmandaAskell`（Amanda Askell）`200`，非本人；不猜新 handle） |
@@ -12854,7 +12855,7 @@
 |:--|:--|
 | 姓名 | Jesse Mu（英语姓名族属 ⇒ 英文） |
 | 机构 | **Stanford University**（STaR #835 三作；论文时 NLP 组） |
-| 代表论文 | STaR: Bootstrapping Reasoning With Reasoning（**#835**，三作） |
+| 代表论文 | STaR: Bootstrapping Reasoning With Reasoning（**#835**，三作） · **Sleeper Agents（#1199，三作；arXiv:2401.05566v3，2024 预印本）** |
 | 邮箱 | 未找到 A 级明文邮箱（`jessemu.com` 本轮 `000`、`cs.stanford.edu/~jmu/` `404`、GitHub 页 `200` 无明文邮箱；不猜） |
 | 主页 | 未核到可访问的当前主页（两条候选均 `000`/`404`） |
 | X 账号 | 未找到 X（不猜） |
@@ -15765,7 +15766,7 @@
 |:--|:--|
 | 姓名 | Zhifeng Chen（`语言=英文(判据=英文论文署名 + 美国机构 Google Brain；姓名族属未作母语判据)`） |
 | 机构 | 论文时 Google Brain（OSDI PDF / OpenAlex 署名） |
-| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，四作） |
+| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，四作） · **Mixture-of-Experts with Expert Choice Routing（#1197，八作；arXiv:2202.09368v2 / NeurIPS 2022）** |
 | 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
 | 主页 | 未找到（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -22697,7 +22698,7 @@
 |:--|:--|
 | 姓名 | Hanxiao Liu（`语言=中文(判据=拼音姓名族属 + 论文时 CMU；未发信)`） |
 | 机构 | 论文时 **Carnegie Mellon University**〔PDF 首页〕 |
-| 代表论文 | DARTS: Differentiable Architecture Search（**#1083** 一作；ICLR 2019，arXiv:1806.09055v2） |
+| 代表论文 | DARTS: Differentiable Architecture Search（**#1083** 一作；ICLR 2019，arXiv:1806.09055v2） · **Mixture-of-Experts with Expert Choice Routing（#1197，三作；arXiv:2202.09368v2 / NeurIPS 2022）** |
 | 邮箱 | PDF 首页明文 `hanxiaol@cs.cmu.com`〔疑似笔误；2018 旧邮箱，未核现行主页〕⇒ 只建档 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -24453,7 +24454,7 @@
 |:--|:--|
 | 姓名 | Roger Grosse（`语言=英文(判据=德裔姓名族属 + 加拿大多伦多大学机构；英文兜底；未发信)`） |
 | 机构 | 论文时 Department of Computer Science, University of Toronto〔PDF 首页〕；现况未核 |
-| 代表论文 | Optimizing Neural Networks with Kronecker-factored Approximate Curvature（**#1123** 二作；ICML 2015 / PMLR 37:2408–2417，arXiv:1503.05671v7） |
+| 代表论文 | Optimizing Neural Networks with Kronecker-factored Approximate Curvature（**#1123** 二作；ICML 2015 / PMLR 37:2408–2417，arXiv:1503.05671v7） · **Sleeper Agents（#1199，二十四作；arXiv:2401.05566v3，2024 预印本）** |
 | 邮箱 | PDF v7 首页明文 `rgrosse@cs.toronto.edu`（仅记录，不用于联系）；未找到 A 级现行明文邮箱 |
 | 主页 | <https://www.cs.toronto.edu/~rgrosse/>（本轮 `200` / 9,569 B；页内无明文邮箱） |
 | X 账号 | 未找到 X（不猜） |
@@ -27027,7 +27028,7 @@
 |:--|:--|
 | 姓名 | Yanping Huang（`语言=中文(判据=拼音姓名族属 + 美国 Google 机构；🚫 未因论文英文/邮箱域判英文；未发信)`） |
 | 机构 | 论文时 Google Brain〔PDF 首页〕；现况未核 |
-| 代表论文 | ST-MoE: Designing Stable and Transferable Sparse Expert Models（**#1165** 五作；arXiv:2202.08906v2，2022-02-17 / v2 2022-04-29） |
+| 代表论文 | ST-MoE: Designing Stable and Transferable Sparse Expert Models（**#1165** 五作；arXiv:2202.08906v2，2022-02-17 / v2 2022-04-29） · **Mixture-of-Experts with Expert Choice Routing（#1197，五作；arXiv:2202.09368v2 / NeurIPS 2022）** |
 | 邮箱 | 未找到 A 级明文现行邮箱（不猜；PDF 仅见通讯 `{barretzoph,liamfedus}@google.com`〔旧邮箱〕） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -28618,3 +28619,661 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：掩码图像预训练 / 在线 tokenizer / 视觉自监督 → serves **vision / pretrain / zhulong / harness / data / SLM / posttrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+
+### 2138. Yanqi Zhou（待跟踪（只建档）· Mixture-of-Experts with Expert Choice Routing #1197 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yanqi Zhou（`语言=中文(判据=拼音姓名族属 + 美国 Google 机构；未发信)`） |
+| 机构 | 论文时 Google〔PDF 首页〕；现况未核 |
+| 代表论文 | Mixture-of-Experts with Expert Choice Routing（**#1197** 一作；NeurIPS 2022，arXiv:2202.09368v2） |
+| 邮箱 | PDF 首页 `yanqiz@google.com`（2022 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：MoE 路由 / 专家选择 / 负载均衡 / 收敛与下游评测 → serves **pretrain / zhulong / harness / SLM / data / posttrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+
+### 2139. Tao Lei（待跟踪（只建档）· Mixture-of-Experts with Expert Choice Routing #1197 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tao Lei（`语言=中文(判据=拼音姓名族属 + 美国 Google 机构；未发信)`） |
+| 机构 | 论文时 Google〔PDF 首页〕；现况未核 |
+| 代表论文 | Mixture-of-Experts with Expert Choice Routing（**#1197** 二作；NeurIPS 2022，arXiv:2202.09368v2） |
+| 邮箱 | PDF 首页 `taole@google.com`（2022 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：MoE 路由 / 专家选择 / 负载均衡 / 收敛与下游评测 → serves **pretrain / zhulong / harness / SLM / data / posttrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+
+### 2140. Vincent Zhao（待跟踪（只建档）· Mixture-of-Experts with Expert Choice Routing #1197 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Vincent Zhao（`语言=中文(判据=拼音姓名族属 Zhao + 美国 Google 机构；未发信)`） |
+| 机构 | 论文时 Google〔PDF 首页〕；现况未核 |
+| 代表论文 | Mixture-of-Experts with Expert Choice Routing（**#1197** 六作；NeurIPS 2022，arXiv:2202.09368v2） |
+| 邮箱 | PDF 首页 `vzhao@google.com`（2022 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：MoE 路由 / 专家选择 / 负载均衡 / 收敛与下游评测 → serves **pretrain / zhulong / harness / SLM / data / posttrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+
+### 2141. Andrew Dai（待跟踪（只建档）· Mixture-of-Experts with Expert Choice Routing #1197 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Andrew Dai（`语言=中文(判据=拼音姓名族属 Dai + 美国 Google 机构；未发信)`） |
+| 机构 | 论文时 Google〔PDF 首页〕；现况未核 |
+| 代表论文 | Mixture-of-Experts with Expert Choice Routing（**#1197** 七作；NeurIPS 2022，arXiv:2202.09368v2） |
+| 邮箱 | PDF 首页 `adai@google.com`（2022 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：MoE 路由 / 专家选择 / 负载均衡 / 收敛与下游评测 → serves **pretrain / zhulong / harness / SLM / data / posttrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+
+### 2142. James Laudon（待跟踪（只建档）· Mixture-of-Experts with Expert Choice Routing #1197 末位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | James Laudon（`语言=英文(判据=英文姓名族属 + 美国 Google 机构；未发信)`） |
+| 机构 | 论文时 Google〔PDF 首页〕；现况未核 |
+| 代表论文 | Mixture-of-Experts with Expert Choice Routing（**#1197** 末位；NeurIPS 2022，arXiv:2202.09368v2） |
+| 邮箱 | PDF 首页 `jlaudon@google.com`（2022 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：MoE 路由 / 专家选择 / 负载均衡 / 收敛与下游评测 → serves **pretrain / zhulong / harness / SLM / data / posttrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+
+### 2143. Collin Burns（待跟踪（只建档）· Weak-to-Strong Generalization: Eliciting Strong Capabilities With Weak Supervision #1198 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Collin Burns（`语言=英文(判据=英文姓名族属 + 美国 OpenAI 机构；未发信)`） |
+| 机构 | 论文时 OpenAI〔PDF 首页〕；现况未核 |
+| 代表论文 | Weak-to-Strong Generalization: Eliciting Strong Capabilities With Weak Supervision（**#1198** 一作；ICML 2024 / arXiv:2312.09390v1） |
+| 邮箱 | PDF 首页未见个人邮箱明文（通讯 `generalization@openai.com`，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：弱监督强模型 / PGR / auxiliary confidence loss / bootstrapping / 生成式微调 → serves **posttrain / harness / zhulong / data / pretrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+
+### 2144. Pavel Izmailov（待跟踪（只建档）· Weak-to-Strong Generalization: Eliciting Strong Capabilities With Weak Supervision #1198 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Pavel Izmailov（`语言=俄语称谓问候+英文正文(判据=俄语姓名族属 Pavel Izmailov + 美国 OpenAI 机构；未发信)`） |
+| 机构 | 论文时 OpenAI〔PDF 首页〕；现况未核 |
+| 代表论文 | Weak-to-Strong Generalization: Eliciting Strong Capabilities With Weak Supervision（**#1198** 二作；ICML 2024 / arXiv:2312.09390v1） |
+| 邮箱 | PDF 首页未见个人邮箱明文（通讯 `generalization@openai.com`，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：弱监督强模型 / PGR / auxiliary confidence loss / bootstrapping / 生成式微调 → serves **posttrain / harness / zhulong / data / pretrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+
+### 2145. Jan Hendrik Kirchner（待跟踪（只建档）· Weak-to-Strong Generalization: Eliciting Strong Capabilities With Weak Supervision #1198 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jan Hendrik Kirchner（`语言=德语称谓问候+英文正文(判据=德语姓名族属 + 美国 OpenAI 机构；未发信)`） |
+| 机构 | 论文时 OpenAI〔PDF 首页〕；现况未核 |
+| 代表论文 | Weak-to-Strong Generalization: Eliciting Strong Capabilities With Weak Supervision（**#1198** 三作；ICML 2024 / arXiv:2312.09390v1） |
+| 邮箱 | PDF 首页未见个人邮箱明文（通讯 `generalization@openai.com`，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：弱监督强模型 / PGR / auxiliary confidence loss / bootstrapping / 生成式微调 → serves **posttrain / harness / zhulong / data / pretrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+
+### 2146. Bowen Baker（待跟踪（只建档）· Weak-to-Strong Generalization: Eliciting Strong Capabilities With Weak Supervision #1198 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Bowen Baker（`语言=英文(判据=英文姓名族属 + 美国 OpenAI 机构；未发信)`） |
+| 机构 | 论文时 OpenAI〔PDF 首页〕；现况未核 |
+| 代表论文 | Weak-to-Strong Generalization: Eliciting Strong Capabilities With Weak Supervision（**#1198** 四作；ICML 2024 / arXiv:2312.09390v1） |
+| 邮箱 | PDF 首页未见个人邮箱明文（通讯 `generalization@openai.com`，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：弱监督强模型 / PGR / auxiliary confidence loss / bootstrapping / 生成式微调 → serves **posttrain / harness / zhulong / data / pretrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+
+### 2147. Leopold Aschenbrenner（待跟踪（只建档）· Weak-to-Strong Generalization: Eliciting Strong Capabilities With Weak Supervision #1198 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Leopold Aschenbrenner（`语言=德语称谓问候+英文正文(判据=德语姓名族属 + 美国 OpenAI 机构；未发信)`） |
+| 机构 | 论文时 OpenAI〔PDF 首页〕；现况未核 |
+| 代表论文 | Weak-to-Strong Generalization: Eliciting Strong Capabilities With Weak Supervision（**#1198** 六作；ICML 2024 / arXiv:2312.09390v1） |
+| 邮箱 | PDF 首页未见个人邮箱明文（通讯 `generalization@openai.com`，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：弱监督强模型 / PGR / auxiliary confidence loss / bootstrapping / 生成式微调 → serves **posttrain / harness / zhulong / data / pretrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+
+### 2148. Yining Chen（待跟踪（只建档）· Weak-to-Strong Generalization: Eliciting Strong Capabilities With Weak Supervision #1198 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yining Chen（`语言=中文(判据=拼音姓名族属 Chen + 美国 OpenAI 机构；未发信)`） |
+| 机构 | 论文时 OpenAI〔PDF 首页〕；现况未核 |
+| 代表论文 | Weak-to-Strong Generalization: Eliciting Strong Capabilities With Weak Supervision（**#1198** 七作；ICML 2024 / arXiv:2312.09390v1） |
+| 邮箱 | PDF 首页未见个人邮箱明文（通讯 `generalization@openai.com`，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：弱监督强模型 / PGR / auxiliary confidence loss / bootstrapping / 生成式微调 → serves **posttrain / harness / zhulong / data / pretrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+
+### 2149. Adrien Ecoffet（待跟踪（只建档）· Weak-to-Strong Generalization: Eliciting Strong Capabilities With Weak Supervision #1198 八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Adrien Ecoffet（`语言=法语称谓问候+英文正文(判据=法语姓名族属 + 美国 OpenAI 机构；未发信)`） |
+| 机构 | 论文时 OpenAI〔PDF 首页〕；现况未核 |
+| 代表论文 | Weak-to-Strong Generalization: Eliciting Strong Capabilities With Weak Supervision（**#1198** 八作；ICML 2024 / arXiv:2312.09390v1） |
+| 邮箱 | PDF 首页未见个人邮箱明文（通讯 `generalization@openai.com`，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：弱监督强模型 / PGR / auxiliary confidence loss / bootstrapping / 生成式微调 → serves **posttrain / harness / zhulong / data / pretrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+
+### 2150. Manas Joglekar（待跟踪（只建档）· Weak-to-Strong Generalization: Eliciting Strong Capabilities With Weak Supervision #1198 九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Manas Joglekar（`语言=英文(判据=印度姓名族属 + 美国 OpenAI 机构，英文兜底；未发信)`） |
+| 机构 | 论文时 OpenAI〔PDF 首页〕；现况未核 |
+| 代表论文 | Weak-to-Strong Generalization: Eliciting Strong Capabilities With Weak Supervision（**#1198** 九作；ICML 2024 / arXiv:2312.09390v1） |
+| 邮箱 | PDF 首页未见个人邮箱明文（通讯 `generalization@openai.com`，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：弱监督强模型 / PGR / auxiliary confidence loss / bootstrapping / 生成式微调 → serves **posttrain / harness / zhulong / data / pretrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+
+### 2151. Jeff Wu（待跟踪（只建档）· Weak-to-Strong Generalization: Eliciting Strong Capabilities With Weak Supervision #1198 末位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jeff Wu（`语言=中文(判据=拼音姓名族属 Wu + 美国 OpenAI 机构；未发信)`） |
+| 机构 | 论文时 OpenAI〔PDF 首页〕；现况未核 |
+| 代表论文 | Weak-to-Strong Generalization: Eliciting Strong Capabilities With Weak Supervision（**#1198** 末位；ICML 2024 / arXiv:2312.09390v1） |
+| 邮箱 | PDF 首页未见个人邮箱明文（通讯 `generalization@openai.com`，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：弱监督强模型 / PGR / auxiliary confidence loss / bootstrapping / 生成式微调 → serves **posttrain / harness / zhulong / data / pretrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+
+### 2152. Evan Hubinger（待跟踪（只建档）· Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training #1199 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Evan Hubinger（`语言=英文(判据=英文姓名族属 + 美国 Anthropic 机构；未发信)`） |
+| 机构 | 论文时 Anthropic / Redwood Research / Mila / Oxford / ARC / Open Philanthropy / Apart Research 之一〔PDF 首页共列 7 机构〕；现况未核 |
+| 代表论文 | Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training（**#1199** 一作；arXiv:2401.05566v3（2024 预印本）） |
+| 邮箱 | PDF 首页 `evan@anthropic.com`（2024 通讯，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：后门持存 / 安全训练失效 / CoT 与蒸馏 CoT / 对抗训练隐藏后门 / 触发评测 → serves **posttrain / harness / zhulong / data / pretrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+
+### 2153. Carson Denison（待跟踪（只建档）· Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training #1199 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Carson Denison（`语言=英文(判据=英文姓名族属 + 美国 Anthropic 机构；未发信)`） |
+| 机构 | 论文时 Anthropic / Redwood Research / Mila / Oxford / ARC / Open Philanthropy / Apart Research 之一〔PDF 首页共列 7 机构〕；现况未核 |
+| 代表论文 | Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training（**#1199** 二作；arXiv:2401.05566v3（2024 预印本）） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：后门持存 / 安全训练失效 / CoT 与蒸馏 CoT / 对抗训练隐藏后门 / 触发评测 → serves **posttrain / harness / zhulong / data / pretrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+
+### 2154. Mike Lambert（待跟踪（只建档）· Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training #1199 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mike Lambert（`语言=英文(判据=英文姓名族属 + 美国 Anthropic 机构；未发信)`） |
+| 机构 | 论文时 Anthropic / Redwood Research / Mila / Oxford / ARC / Open Philanthropy / Apart Research 之一〔PDF 首页共列 7 机构〕；现况未核 |
+| 代表论文 | Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training（**#1199** 四作；arXiv:2401.05566v3（2024 预印本）） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：后门持存 / 安全训练失效 / CoT 与蒸馏 CoT / 对抗训练隐藏后门 / 触发评测 → serves **posttrain / harness / zhulong / data / pretrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+
+### 2155. Meg Tong（待跟踪（只建档）· Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training #1199 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Meg Tong（`语言=中文(判据=拼音姓名族属 Tong + 美国 Anthropic 机构；未发信)`） |
+| 机构 | 论文时 Anthropic / Redwood Research / Mila / Oxford / ARC / Open Philanthropy / Apart Research 之一〔PDF 首页共列 7 机构〕；现况未核 |
+| 代表论文 | Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training（**#1199** 五作；arXiv:2401.05566v3（2024 预印本）） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：后门持存 / 安全训练失效 / CoT 与蒸馏 CoT / 对抗训练隐藏后门 / 触发评测 → serves **posttrain / harness / zhulong / data / pretrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+
+### 2156. Monte MacDiarmid（待跟踪（只建档）· Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training #1199 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Monte MacDiarmid（`语言=英文(判据=英文姓名族属 + 美国 Anthropic 机构；未发信)`） |
+| 机构 | 论文时 Anthropic / Redwood Research / Mila / Oxford / ARC / Open Philanthropy / Apart Research 之一〔PDF 首页共列 7 机构〕；现况未核 |
+| 代表论文 | Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training（**#1199** 六作；arXiv:2401.05566v3（2024 预印本）） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：后门持存 / 安全训练失效 / CoT 与蒸馏 CoT / 对抗训练隐藏后门 / 触发评测 → serves **posttrain / harness / zhulong / data / pretrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+
+### 2157. Tamera Lanham（待跟踪（只建档）· Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training #1199 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tamera Lanham（`语言=英文(判据=英文姓名族属 + 美国 Anthropic 机构；未发信)`） |
+| 机构 | 论文时 Anthropic / Redwood Research / Mila / Oxford / ARC / Open Philanthropy / Apart Research 之一〔PDF 首页共列 7 机构〕；现况未核 |
+| 代表论文 | Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training（**#1199** 七作；arXiv:2401.05566v3（2024 预印本）） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：后门持存 / 安全训练失效 / CoT 与蒸馏 CoT / 对抗训练隐藏后门 / 触发评测 → serves **posttrain / harness / zhulong / data / pretrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+
+### 2158. Tim Maxwell（待跟踪（只建档）· Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training #1199 九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tim Maxwell（`语言=英文(判据=英文姓名族属 + 美国 Anthropic 机构；未发信)`） |
+| 机构 | 论文时 Anthropic / Redwood Research / Mila / Oxford / ARC / Open Philanthropy / Apart Research 之一〔PDF 首页共列 7 机构〕；现况未核 |
+| 代表论文 | Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training（**#1199** 九作；arXiv:2401.05566v3（2024 预印本）） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：后门持存 / 安全训练失效 / CoT 与蒸馏 CoT / 对抗训练隐藏后门 / 触发评测 → serves **posttrain / harness / zhulong / data / pretrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+
+### 2159. Newton Cheng（待跟踪（只建档）· Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training #1199 十作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Newton Cheng（`语言=中文(判据=拼音姓名族属 Cheng + 美国 Anthropic 机构；未发信)`） |
+| 机构 | 论文时 Anthropic / Redwood Research / Mila / Oxford / ARC / Open Philanthropy / Apart Research 之一〔PDF 首页共列 7 机构〕；现况未核 |
+| 代表论文 | Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training（**#1199** 十作；arXiv:2401.05566v3（2024 预印本）） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：后门持存 / 安全训练失效 / CoT 与蒸馏 CoT / 对抗训练隐藏后门 / 触发评测 → serves **posttrain / harness / zhulong / data / pretrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+
+### 2160. Adam Jermyn（待跟踪（只建档）· Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training #1199 十一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Adam Jermyn（`语言=英文(判据=英文姓名族属 + 美国 Anthropic 机构；未发信)`） |
+| 机构 | 论文时 Anthropic / Redwood Research / Mila / Oxford / ARC / Open Philanthropy / Apart Research 之一〔PDF 首页共列 7 机构〕；现况未核 |
+| 代表论文 | Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training（**#1199** 十一作；arXiv:2401.05566v3（2024 预印本）） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：后门持存 / 安全训练失效 / CoT 与蒸馏 CoT / 对抗训练隐藏后门 / 触发评测 → serves **posttrain / harness / zhulong / data / pretrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+
+### 2161. Amanda Askell（待跟踪（只建档）· Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training #1199 十二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Amanda Askell（`语言=英文(判据=英文姓名族属 + 美国 Anthropic 机构；未发信)`） |
+| 机构 | 论文时 Anthropic / Redwood Research / Mila / Oxford / ARC / Open Philanthropy / Apart Research 之一〔PDF 首页共列 7 机构〕；现况未核 |
+| 代表论文 | Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training（**#1199** 十二作；arXiv:2401.05566v3（2024 预印本）） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：后门持存 / 安全训练失效 / CoT 与蒸馏 CoT / 对抗训练隐藏后门 / 触发评测 → serves **posttrain / harness / zhulong / data / pretrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+
+### 2162. Ansh Radhakrishnan（待跟踪（只建档）· Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training #1199 十三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ansh Radhakrishnan（`语言=英文(判据=印度姓名族属 + 美国 Anthropic 机构，英文兜底；未发信)`） |
+| 机构 | 论文时 Anthropic / Redwood Research / Mila / Oxford / ARC / Open Philanthropy / Apart Research 之一〔PDF 首页共列 7 机构〕；现况未核 |
+| 代表论文 | Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training（**#1199** 十三作；arXiv:2401.05566v3（2024 预印本）） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：后门持存 / 安全训练失效 / CoT 与蒸馏 CoT / 对抗训练隐藏后门 / 触发评测 → serves **posttrain / harness / zhulong / data / pretrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+
+### 2163. Cem Anil（待跟踪（只建档）· Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training #1199 十四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Cem Anil（`语言=英文(判据=土耳其姓名族属 + 美国 Anthropic 机构，英文兜底；未发信)`） |
+| 机构 | 论文时 Anthropic / Redwood Research / Mila / Oxford / ARC / Open Philanthropy / Apart Research 之一〔PDF 首页共列 7 机构〕；现况未核 |
+| 代表论文 | Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training（**#1199** 十四作；arXiv:2401.05566v3（2024 预印本）） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：后门持存 / 安全训练失效 / CoT 与蒸馏 CoT / 对抗训练隐藏后门 / 触发评测 → serves **posttrain / harness / zhulong / data / pretrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+
+### 2164. David Duvenaud（待跟踪（只建档）· Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training #1199 十五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | David Duvenaud（`语言=法语称谓问候+英文正文(判据=法语姓名族属 David Duvenaud + 加拿大/Anthropic 机构；未发信)`） |
+| 机构 | 论文时 Anthropic / Redwood Research / Mila / Oxford / ARC / Open Philanthropy / Apart Research 之一〔PDF 首页共列 7 机构〕；现况未核 |
+| 代表论文 | Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training（**#1199** 十五作；arXiv:2401.05566v3（2024 预印本）） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：后门持存 / 安全训练失效 / CoT 与蒸馏 CoT / 对抗训练隐藏后门 / 触发评测 → serves **posttrain / harness / zhulong / data / pretrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+
+### 2165. Fazl Barez（待跟踪（只建档）· Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training #1199 十七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Fazl Barez（`语言=英文(判据=姓名族属未定 + 英国 Oxford/Anthropic，英文兜底；未发信)`） |
+| 机构 | 论文时 Anthropic / Redwood Research / Mila / Oxford / ARC / Open Philanthropy / Apart Research 之一〔PDF 首页共列 7 机构〕；现况未核 |
+| 代表论文 | Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training（**#1199** 十七作；arXiv:2401.05566v3（2024 预印本）） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：后门持存 / 安全训练失效 / CoT 与蒸馏 CoT / 对抗训练隐藏后门 / 触发评测 → serves **posttrain / harness / zhulong / data / pretrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+
+### 2166. Jack Clark（待跟踪（只建档）· Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training #1199 十八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jack Clark（`语言=英文(判据=英文姓名族属 + 美国 Anthropic 机构；未发信)`） |
+| 机构 | 论文时 Anthropic / Redwood Research / Mila / Oxford / ARC / Open Philanthropy / Apart Research 之一〔PDF 首页共列 7 机构〕；现况未核 |
+| 代表论文 | Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training（**#1199** 十八作；arXiv:2401.05566v3（2024 预印本）） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：后门持存 / 安全训练失效 / CoT 与蒸馏 CoT / 对抗训练隐藏后门 / 触发评测 → serves **posttrain / harness / zhulong / data / pretrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+
+### 2167. Kamal Ndousse（待跟踪（只建档）· Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training #1199 十九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kamal Ndousse（`语言=英文(判据=姓名族属未定 + 美国 Anthropic，英文兜底；未发信)`） |
+| 机构 | 论文时 Anthropic / Redwood Research / Mila / Oxford / ARC / Open Philanthropy / Apart Research 之一〔PDF 首页共列 7 机构〕；现况未核 |
+| 代表论文 | Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training（**#1199** 十九作；arXiv:2401.05566v3（2024 预印本）） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：后门持存 / 安全训练失效 / CoT 与蒸馏 CoT / 对抗训练隐藏后门 / 触发评测 → serves **posttrain / harness / zhulong / data / pretrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+
+### 2168. Kshitij Sachan（待跟踪（只建档）· Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training #1199 二十作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kshitij Sachan（`语言=英文(判据=印度姓名族属 + 美国 Anthropic 机构，英文兜底；未发信)`） |
+| 机构 | 论文时 Anthropic / Redwood Research / Mila / Oxford / ARC / Open Philanthropy / Apart Research 之一〔PDF 首页共列 7 机构〕；现况未核 |
+| 代表论文 | Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training（**#1199** 二十作；arXiv:2401.05566v3（2024 预印本）） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：后门持存 / 安全训练失效 / CoT 与蒸馏 CoT / 对抗训练隐藏后门 / 触发评测 → serves **posttrain / harness / zhulong / data / pretrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+
+### 2169. Michael Sellitto（待跟踪（只建档）· Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training #1199 二十一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Michael Sellitto（`语言=英文(判据=意大利姓名族属 + 美国 Anthropic 机构，英文兜底；未发信)`） |
+| 机构 | 论文时 Anthropic / Redwood Research / Mila / Oxford / ARC / Open Philanthropy / Apart Research 之一〔PDF 首页共列 7 机构〕；现况未核 |
+| 代表论文 | Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training（**#1199** 二十一作；arXiv:2401.05566v3（2024 预印本）） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：后门持存 / 安全训练失效 / CoT 与蒸馏 CoT / 对抗训练隐藏后门 / 触发评测 → serves **posttrain / harness / zhulong / data / pretrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+
+### 2170. Mrinank Sharma（待跟踪（只建档）· Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training #1199 二十二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mrinank Sharma（`语言=英文(判据=印度姓名族属 + 英国 Oxford/Anthropic，英文兜底；未发信)`） |
+| 机构 | 论文时 Anthropic / Redwood Research / Mila / Oxford / ARC / Open Philanthropy / Apart Research 之一〔PDF 首页共列 7 机构〕；现况未核 |
+| 代表论文 | Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training（**#1199** 二十二作；arXiv:2401.05566v3（2024 预印本）） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：后门持存 / 安全训练失效 / CoT 与蒸馏 CoT / 对抗训练隐藏后门 / 触发评测 → serves **posttrain / harness / zhulong / data / pretrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+
+### 2171. Nova DasSarma（待跟踪（只建档）· Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training #1199 二十三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Nova DasSarma（`语言=英文(判据=印度姓名族属 + 美国 Anthropic 机构，英文兜底；未发信)`） |
+| 机构 | 论文时 Anthropic / Redwood Research / Mila / Oxford / ARC / Open Philanthropy / Apart Research 之一〔PDF 首页共列 7 机构〕；现况未核 |
+| 代表论文 | Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training（**#1199** 二十三作；arXiv:2401.05566v3（2024 预印本）） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：后门持存 / 安全训练失效 / CoT 与蒸馏 CoT / 对抗训练隐藏后门 / 触发评测 → serves **posttrain / harness / zhulong / data / pretrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+
+### 2172. Shauna Kravec（待跟踪（只建档）· Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training #1199 二十五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Shauna Kravec（`语言=英文(判据=英文姓名族属 + 美国 Anthropic 机构；未发信)`） |
+| 机构 | 论文时 Anthropic / Redwood Research / Mila / Oxford / ARC / Open Philanthropy / Apart Research 之一〔PDF 首页共列 7 机构〕；现况未核 |
+| 代表论文 | Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training（**#1199** 二十五作；arXiv:2401.05566v3（2024 预印本）） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：后门持存 / 安全训练失效 / CoT 与蒸馏 CoT / 对抗训练隐藏后门 / 触发评测 → serves **posttrain / harness / zhulong / data / pretrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+
+### 2173. Yuntao Bai（待跟踪（只建档）· Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training #1199 二十六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yuntao Bai（`语言=中文(判据=拼音姓名族属 Bai + 美国 Anthropic 机构；未发信)`） |
+| 机构 | 论文时 Anthropic / Redwood Research / Mila / Oxford / ARC / Open Philanthropy / Apart Research 之一〔PDF 首页共列 7 机构〕；现况未核 |
+| 代表论文 | Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training（**#1199** 二十六作；arXiv:2401.05566v3（2024 预印本）） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：后门持存 / 安全训练失效 / CoT 与蒸馏 CoT / 对抗训练隐藏后门 / 触发评测 → serves **posttrain / harness / zhulong / data / pretrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+
+### 2174. Zachary Witten（待跟踪（只建档）· Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training #1199 二十七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zachary Witten（`语言=英文(判据=英文姓名族属 + 美国 Anthropic 机构；未发信)`） |
+| 机构 | 论文时 Anthropic / Redwood Research / Mila / Oxford / ARC / Open Philanthropy / Apart Research 之一〔PDF 首页共列 7 机构〕；现况未核 |
+| 代表论文 | Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training（**#1199** 二十七作；arXiv:2401.05566v3（2024 预印本）） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：后门持存 / 安全训练失效 / CoT 与蒸馏 CoT / 对抗训练隐藏后门 / 触发评测 → serves **posttrain / harness / zhulong / data / pretrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+
+### 2175. Marina Favaro（待跟踪（只建档）· Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training #1199 二十八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Marina Favaro（`语言=英文(判据=姓名族属未定 + 英国/美国机构，英文兜底；未发信)`） |
+| 机构 | 论文时 Anthropic / Redwood Research / Mila / Oxford / ARC / Open Philanthropy / Apart Research 之一〔PDF 首页共列 7 机构〕；现况未核 |
+| 代表论文 | Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training（**#1199** 二十八作；arXiv:2401.05566v3（2024 预印本）） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：后门持存 / 安全训练失效 / CoT 与蒸馏 CoT / 对抗训练隐藏后门 / 触发评测 → serves **posttrain / harness / zhulong / data / pretrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+
+### 2176. Jan Brauner（待跟踪（只建档）· Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training #1199 二十九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jan Brauner（`语言=德语称谓问候+英文正文(判据=德语姓名族属 Jan Brauner + 英国 Oxford 机构；未发信)`） |
+| 机构 | 论文时 Anthropic / Redwood Research / Mila / Oxford / ARC / Open Philanthropy / Apart Research 之一〔PDF 首页共列 7 机构〕；现况未核 |
+| 代表论文 | Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training（**#1199** 二十九作；arXiv:2401.05566v3（2024 预印本）） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：后门持存 / 安全训练失效 / CoT 与蒸馏 CoT / 对抗训练隐藏后门 / 触发评测 → serves **posttrain / harness / zhulong / data / pretrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+
+### 2177. Holden Karnofsky（待跟踪（只建档）· Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training #1199 三十作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Holden Karnofsky（`语言=英文(判据=英文姓名族属 + Open Philanthropy/美国；未发信)`） |
+| 机构 | 论文时 Anthropic / Redwood Research / Mila / Oxford / ARC / Open Philanthropy / Apart Research 之一〔PDF 首页共列 7 机构〕；现况未核 |
+| 代表论文 | Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training（**#1199** 三十作；arXiv:2401.05566v3（2024 预印本）） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：后门持存 / 安全训练失效 / CoT 与蒸馏 CoT / 对抗训练隐藏后门 / 触发评测 → serves **posttrain / harness / zhulong / data / pretrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+
+### 2178. Samuel R. Bowman（待跟踪（只建档）· Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training #1199 三十二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Samuel R. Bowman（`语言=英文(判据=英文姓名族属 + 美国 Anthropic 机构；未发信)`） |
+| 机构 | 论文时 Anthropic / Redwood Research / Mila / Oxford / ARC / Open Philanthropy / Apart Research 之一〔PDF 首页共列 7 机构〕；现况未核 |
+| 代表论文 | Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training（**#1199** 三十二作；arXiv:2401.05566v3（2024 预印本）） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：后门持存 / 安全训练失效 / CoT 与蒸馏 CoT / 对抗训练隐藏后门 / 触发评测 → serves **posttrain / harness / zhulong / data / pretrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+
+### 2179. Logan Graham（待跟踪（只建档）· Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training #1199 三十三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Logan Graham（`语言=英文(判据=英文姓名族属 + 美国 Anthropic 机构；未发信)`） |
+| 机构 | 论文时 Anthropic / Redwood Research / Mila / Oxford / ARC / Open Philanthropy / Apart Research 之一〔PDF 首页共列 7 机构〕；现况未核 |
+| 代表论文 | Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training（**#1199** 三十三作；arXiv:2401.05566v3（2024 预印本）） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：后门持存 / 安全训练失效 / CoT 与蒸馏 CoT / 对抗训练隐藏后门 / 触发评测 → serves **posttrain / harness / zhulong / data / pretrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+
+### 2180. Sören Mindermann（待跟踪（只建档）· Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training #1199 三十五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sören Mindermann（`语言=德语称谓问候+英文正文(判据=德语姓名族属 Sören Mindermann + 英国 Oxford/Mila 机构；未发信)`） |
+| 机构 | 论文时 Anthropic / Redwood Research / Mila / Oxford / ARC / Open Philanthropy / Apart Research 之一〔PDF 首页共列 7 机构〕；现况未核 |
+| 代表论文 | Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training（**#1199** 三十五作；arXiv:2401.05566v3（2024 预印本）） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：后门持存 / 安全训练失效 / CoT 与蒸馏 CoT / 对抗训练隐藏后门 / 触发评测 → serves **posttrain / harness / zhulong / data / pretrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+
+### 2181. Ryan Greenblatt（待跟踪（只建档）· Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training #1199 三十六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ryan Greenblatt（`语言=英文(判据=英文姓名族属 + 美国 Redwood Research；未发信)`） |
+| 机构 | 论文时 Anthropic / Redwood Research / Mila / Oxford / ARC / Open Philanthropy / Apart Research 之一〔PDF 首页共列 7 机构〕；现况未核 |
+| 代表论文 | Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training（**#1199** 三十六作；arXiv:2401.05566v3（2024 预印本）） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：后门持存 / 安全训练失效 / CoT 与蒸馏 CoT / 对抗训练隐藏后门 / 触发评测 → serves **posttrain / harness / zhulong / data / pretrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+
+### 2182. Buck Shlegeris（待跟踪（只建档）· Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training #1199 三十七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Buck Shlegeris（`语言=英文(判据=英文姓名族属 + 美国 Redwood Research；未发信)`） |
+| 机构 | 论文时 Anthropic / Redwood Research / Mila / Oxford / ARC / Open Philanthropy / Apart Research 之一〔PDF 首页共列 7 机构〕；现况未核 |
+| 代表论文 | Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training（**#1199** 三十七作；arXiv:2401.05566v3（2024 预印本）） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：后门持存 / 安全训练失效 / CoT 与蒸馏 CoT / 对抗训练隐藏后门 / 触发评测 → serves **posttrain / harness / zhulong / data / pretrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+
+### 2183. Nicholas Schiefer（待跟踪（只建档）· Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training #1199 三十八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Nicholas Schiefer（`语言=英文(判据=英文姓名族属 + 美国 Anthropic 机构；未发信)`） |
+| 机构 | 论文时 Anthropic / Redwood Research / Mila / Oxford / ARC / Open Philanthropy / Apart Research 之一〔PDF 首页共列 7 机构〕；现况未核 |
+| 代表论文 | Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training（**#1199** 三十八作；arXiv:2401.05566v3（2024 预印本）） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：后门持存 / 安全训练失效 / CoT 与蒸馏 CoT / 对抗训练隐藏后门 / 触发评测 → serves **posttrain / harness / zhulong / data / pretrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+
+### 2184. Ethan Perez（待跟踪（只建档）· Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training #1199 末位通讯）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ethan Perez（`语言=英文(判据=英文姓名族属 + 美国 Anthropic 机构；未发信)`） |
+| 机构 | 论文时 Anthropic / Redwood Research / Mila / Oxford / ARC / Open Philanthropy / Apart Research 之一〔PDF 首页共列 7 机构〕；现况未核 |
+| 代表论文 | Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training（**#1199** 末位通讯；arXiv:2401.05566v3（2024 预印本）） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：后门持存 / 安全训练失效 / CoT 与蒸馏 CoT / 对抗训练隐藏后门 / 触发评测 → serves **posttrain / harness / zhulong / data / pretrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
