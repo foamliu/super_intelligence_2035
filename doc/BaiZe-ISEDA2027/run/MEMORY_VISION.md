@@ -1,16 +1,16 @@
   WAITING: 0
 
-> 🚀 opencode session 2026-12-25 00:37 · **🔴 580k MLLM pipeline · Stage 1 ✅ → Stage 1.5 ✅ → Stage 2.0 训练中 (step 87.0K/150K, 58.0%, ~3.9 samples/s)**：
+> 🚀 opencode session 2026-12-25 00:40 · **🔴 580k MLLM pipeline · Stage 1 ✅ → Stage 1.5 ✅ → Stage 2.0 训练中 (step 88.2K/150K, 58.8%, ~3.9 samples/s)**：
 > **任务**：用新 ckpt `hf_iter_580000` 重跑 3 阶段 MLLM 训练 + 全评测，与 480k 对比（inbox RUN_ID 370）。
-> **Pipeline**: `baize2b_mllm_580k/run_pipeline_580k.sh` (PID 3349799, alive, etimes 13.4h)。Stage 2 train.py PID 3874828 (alive, GPU7 87%)。
+> **Pipeline**: `baize2b_mllm_580k/run_pipeline_580k.sh` (PID 3349799, alive, etimes 13.8h)。Stage 2 train.py PID 3874828 (alive, GPU7 99%)。
 > **Stage 1 ✅**: checkpoint-11994, loss 3.48, ~1.9h, 4.0 samples/s。
 > **Stage 1.5 ✅**: checkpoint-59000, final loss 1.75, ~5.4h, 3.2 s/s。
-> **Stage 2.0 训练中**: step 87,050/150K (58.0%), ~3.9 samples/s (ckpt-86k 已存 @00:36), GPU7=18GB/90%。loss 0.004-4.46 (noisy, 正常), LR 7.50e-06。ckpt 间隔 2000 步 ≈ 8m32s。
-> **ETA**: (150K-87K)/3.9 samples/s ≈ 4.5h → ~Dec 25 05:00 → Eval ~2-3h → **Total ETA ~Dec 25 07:00-08:00**。
+> **Stage 2.0 训练中**: step 88,200/150K (58.8%), ~3.9 samples/s (ckpt-88k 已存), GPU7=29GB/99%。loss 0.09-3.38 (noisy, 正常), LR 7.27e-06。ckpt 间隔 2000 步 ≈ 8m32s。
+> **ETA**: (150K-88.2K)/3.9 samples/s ≈ 4.4h → ~Dec 25 05:00 → Eval ~2-3h → **Total ETA ~Dec 25 07:00-08:00**。
 > **480k 基线**：Stage 2: MMStar 34%/TextVQA 47%/MMBench 33%/VQAv2 67%/WaveView 4.17%。Stage 1.5: MMStar 39%/TextVQA 31%/MMBench 13%/VQAv2 27%/WaveView 10%。
 > **Pipeline 全自动**：Stage 1 → 1.5 → 2 → Eval (5 bench + WaveView ×2 stages) → Report。无需人工干预。
-> **GPU**：0-3=root sglang · 4-6=posttrain SFT (100%) · 7=vision Stage2.0 (87%)。load~176 · RAM 666GB avail · /nas_data 16TB free。
-> **无新 inbox 令**（RUN_ID 370 仍在执行中, inbox mtime 未变）。research daily 12-24 有 vision 相关条目（Looped ConvNeXt 参数匹配对照 / 8-bit 量化方案），作输入参考暂无可执行动作。**WAITING: 0**。
+> **GPU**：0-3=root sglang · 4-6=posttrain SFT (100%) · 7=vision Stage2.0 (99%)。load~176 · RAM 666GB avail · /nas_data 16TB free。
+> **无新 inbox 令**（RUN_ID 370 仍在执行中, inbox mtime 未变）。**WAITING: 0**。
 
 
 > 📦 12-21–12-24 的逐次心跳已归档至 `daily-memories-vision/2026-12-21.md` ~ `2026-12-24.md`。MEMORY 仅保留最新心跳 + 关键交付节点。
