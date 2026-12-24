@@ -2,6 +2,8 @@
 
 WAITING: 0
 
+> ✅ **第2484轮 · 12-25 06:04 · 例行巡检（无 data 新令）**：A/B/C 报告闭环 · data 0 后台 I/O（pgrep 命中仅 pretrain_launcher mamba2 双机训练，命令行含 tokenized 路径名故误匹配，均非 data）· relay v2 **693857** ppid=1 健康（单实例）/ data loop **3569874** ppid=1 健康 · inbox 无 data 新令（mtime Dec24 09:17 未变 · .last_run_id=366 · RUN 366-370 全非 data）· 1-bit UD-IQ1_S 完好（5 shard GGUF 00001-00005 全在，0 .incomplete）· pretrain 活（latest_checkpointed_iteration=**598000** ✅ next 600000 整万里程碑）· disk train 90%/user 81%/inference 40% · 他线脏文件不碰。设 WAITING:0。
+
 > ✅ **第2483轮 · 12-25 05:50 · 例行巡检（无 data 新令）**：A/B/C 报告闭环 · data 0 后台 I/O（pgrep 命中仅 pretrain_launcher mamba2 双机训练 rank0=.12 PID 2003902，命令行含 tokenized 路径名故误匹配，均非 data）· relay v2 **693857** ppid=1 健康（etime 8-11:03 单实例）/ data loop **3569874** ppid=1 健康（etime 3-20:32）· inbox 无 data 新令（mtime Dec24 09:17 未变 · .last_run_id=366 · RUN 366-370 全非 data）· 1-bit UD-IQ1_S 完好（5 shard GGUF 217G，0 .incomplete）· pretrain 活（latest_checkpointed_iteration=596000 ✅ next 598000/整万 600000）· disk train 90%/user 81%/inference 40% · 他线脏文件不碰。设 WAITING:0。
 
 > ✅ **第2482轮 · 12-25 05:46 · 例行巡检（无 data 新令）**：A/B/C 报告闭环 · data 0 后台 I/O（pgrep 命中仅 pretrain_launcher mamba2 双机训练 rank0=.12 PID 2003902，均非 data）· relay v2 **693857** ppid=1 健康（etime 8-10:58 单实例）/ data loop **3569874** ppid=1 健康（etime 3-20:27）· inbox 无 data 新令（mtime Dec24 09:17 未变 · .last_run_id=366 · RUN 366-370 全非 data）· 1-bit UD-IQ1_S 完好（5 shard GGUF 217G）· pretrain 活（latest_checkpointed_iteration=596000 ✅ next 598000/整万 600000）· disk train 90%/user 81%/inference 40% · 他线脏文件不碰。设 WAITING:0。
