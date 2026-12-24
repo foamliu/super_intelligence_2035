@@ -13495,3 +13495,17 @@ echo "用户令 RUN_ID 370: vision 用 hf_iter_580000 重跑 MLLM 三阶段训�
 ```
 用户令 RUN_ID 370: vision 用 hf_iter_580000 重跑 MLLM 三阶段训练+评测
 ```
+
+---
+
+## RUN_ID 370 · 2026-12-24 09:17:09 · host=`whag0pgpuap12` · exit=0
+
+**命令**
+```bash
+echo "用户令 RUN_ID 370: vision 用 hf_iter_580000 重跑 MLLM 三阶段训练+评测"
+```
+
+**输出**
+```
+用户令 RUN_ID 370: vision 用 hf_iter_580000 重跑 MLLM 三阶段训练+评测
+```
