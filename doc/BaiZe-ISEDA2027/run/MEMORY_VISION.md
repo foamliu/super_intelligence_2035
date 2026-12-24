@@ -1,7 +1,7 @@
   WAITING: 0
 
-> 🚀 opencode session 2026-12-25 06:1x · **心跳·全部任务已完成 · 无新 inbox 令 · research daily 已阅**：
-> inbox 最新 = RUN_ID 370（580k MLLM，已交付 ✅），无新 vision 令。GPU7 空闲（0 MiB），GPU4-6 posttrain SFT 100%。
+> 🚀 opencode session 2026-12-25 06:39 · **心跳·全部任务已完成 · 无新 inbox 令 · research daily 已阅**：
+> inbox 最新 = RUN_ID 370（580k MLLM，已交付 ✅），无新 vision 令。GPU7 空闲（0 MiB），GPU4-6 posttrain SFT 100%，GPU0-3 root sglang idle。
 > research daily 2026-12-25 已阅：① OV2.5（arXiv 2612.38897）codec 驱动 APC + fork-and-commit 双工架构，可作为流式视频基线参考（与我们用 LLaVA-OneVision-2.5 方法训练 baize2b MLLM 相关，但当前无活跃任务，仅记录）；② Winograd 卷积优化 / ③ Data Foundations 数据卡框架（与本线当前无直接关联）。
 > **全部活跃令仍 ✅**：580k MLLM ✅ · 480k MLLM ✅ · L2 六集 ✅ · SWE-bench Mini ✅。**WAITING: 0**。
 
