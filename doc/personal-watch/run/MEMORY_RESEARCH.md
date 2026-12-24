@@ -14,12 +14,12 @@ WAITING: 1
 
 ```
 PHASE:        双轨（A 最新论文 50% / B 经典论文 50% + 作者关系网 + 回信跟踪 + 每日中文译介上先论 + 每日 1 条论文视频上头条）；loop 按 0–23 每小时唤醒（2026-12-19 用户令；每日发信上限 36）
-已完成:      r532b（2026-12-25 01:2x 同窗重复唤醒补偿）: 0 变更；核实 r532 提交 `88cb9676e17e`（01:0x）已在 origin/main（A 今日 5/5 满 · B 1193 · 作者网 2127 · X 252 · 发信 413 · 回信 0 新）；IMAP 只读复核 INBOX 120 无增 ⇒ 0 新实质回信/退信；计数不变。
-  上轮（r532 · 01:00 时窗）: A 0 新收（552 不变）；B +3 → 1193（#1191 InfoGAN / #1192 Cascade R-CNN / #1193 DANN）；作者网 +11 → 2127；发信 +1 → 413（Jiaqi Wang / AnaGlyph，中文 299 字符）；每日译介 +1（2612.38761v1，11 页，MD5 b8f87e8a7f3e00f8abde0ff50c6032ab）；每日视频今日 0/1 待办（建议 18:00）。
-  下一步:        （02:00 时窗）：① A 今日 5/5 已满 ⇒ 0 新收；② B +3（grep 查重后真空白；OpenAlex/CR/S2 照核，429 如实记）；③ 作者网按新经典补档（X 252）；④ 发信 ≤3（今日 1/36；先译传解锁；同作者/同论文 ≤1；发前必查 DO_NOT_EMAIL.md + xianlun 中文版 200）；⑤ IMAP 复核（INBOX 120）；⑥ 每日译介今日 1/2（已达 ≥1/天；0807.3917v1 仍 BLOCKED）；⑦ 每日视频今日 0/1 待办；⑧ 仅提交本线文件（隔离 worktree）。
-  本轮新增:     r532b · 0 变更（A 552 · B 1193 · 作者网 2127 · 发信 413 均不变 · 回信 0 新 IMAP 120；实质 25/413 ≈6.05% + 婉拒 4 + 自动 1 = 29/413 ≈7.02%）
-  阻塞:         ① SMTP 只发不收 ⇒ 每轮 IMAP 只读；② WATCH_RESEARCH_TASK.md 超 40KB 红线且只读 ⇒ 需运维瘦身授权；③ 退信累计 27（不重发不猜）；④ 回信率 25/413 ≈6.05%（实质；含婉拒+自动 29/413 ≈7.02%）；⑤ 发件显示名仍 recruit 默认（H2）；⑥ 0807.3917v1 仍 BLOCKED 缺 pstricks.tex；⑦ r532 新收 B 三篇均无 xianlun 中文版 ⇒ 未发信；⑧ r532 取源：OpenAlex 3/3 429、Crossref 1/3 200（#1192 6351）、S2 3/3 200（#1191 4662 / #1192 6894 / #1193 13323）、PDF 3/3 200（14/9/35 页）；⑨ 每日视频 12-25 0/1 待办（12-24 已发布 2612.33911，头条审核中；MD5 814fd9b260989bdd8f24f75c5aa2bf28）。
-  ERROR_COUNT:  166（r532：无新事故；OpenAlex 全员 429 如实记；IMAP 120 无增）
+已完成:      r533（2026-12-25 02:00 时窗 · 今日第三轮）: A 今日 5/5 已满 ⇒ 0 新收（papers 552 不变）；B 轨 +3 → 1196（#1194 XLM-R / #1195 Progressive Growing of GANs / #1196 iBOT）；作者网 +10 → 2137（X 252）；发信 +0 → 413（今日 1/36）；回信 0 新（IMAP 120 无增；实质 25 封/24 人 ≈6.05% + 婉拒 4 + 自动 1 = 29 封/28 人 ≈7.02%〔29/413〕）；每日译介 0 新（今日 1/2 达标）；每日视频今日 0/1 待办（12-24 已由 r519 完成并发布 2612.33911）。
+  上轮（r532b · 01:2x 补偿轮）: 0 变更（A 5/5 · B 1193 · 作者网 2127 · X 252 · 发信 413 · 回信 0 新 IMAP 120）。
+  下一步:        （03:00 时窗）：① A 今日 5/5 已满 ⇒ 0 新收；② B +3（grep 查重后真空白；OpenAlex/CR/S2 照核，429 如实记）；③ 作者网按新经典补档（X 252）；④ 发信 ≤3（今日 1/36；先译传解锁；同作者/同论文 ≤1；发前必查 DO_NOT_EMAIL.md + xianlun 中文版 200）；⑤ IMAP 复核（INBOX 120）；⑥ 每日译介今日 1/2（已达 ≥1/天；0807.3917v1 仍 BLOCKED）；⑦ 每日视频今日 0/1 待办；⑧ 仅提交本线文件（隔离 worktree）。
+  本轮新增:     r533 · A 0 新收（552 不变）· B +3 → 1196（#1194–#1196）· 作者网 +10 → 2137（X 252）· 发信 +0 → 413（今日 1/36）· 回信 0 新（IMAP 120；实质 25/413 ≈6.05% + 婉拒 4 + 自动 1 = 29/413 ≈7.02%）· 每日译介 0 新（今日 1/2 达标）
+  阻塞:         ① SMTP 只发不收 ⇒ 每轮 IMAP 只读；② WATCH_RESEARCH_TASK.md 超 40KB 红线且只读 ⇒ 需运维瘦身授权；③ 退信累计 27（不重发不猜）；④ 回信率 25/413 ≈6.05%（实质；含婉拒+自动 29/413 ≈7.02%）；⑤ 发件显示名仍 recruit 默认（H2）；⑥ 0807.3917v1 仍 BLOCKED 缺 pstricks.tex；⑦ r533 新收 B 三篇均无 xianlun 中文版 ⇒ 未发信；⑧ r533 取源：OpenAlex 3/3 200（12575/9275/1586）、CR 1/3 200（#1194 3130；#1195/#1196 ICLR 无 DOI）、S2 3/3 429、PDF 3/3 200（12/26/29 页）；⑨ 每日视频 12-25 0/1 待办（12-24 已发布 2612.33911，头条审核中；MD5 814fd9b260989bdd8f24f75c5aa2bf28）。
+  ERROR_COUNT:  166（r533：无新事故；S2 全员 429 如实记；IMAP 120 无增）
 ```
 
 ---
@@ -56,12 +56,14 @@ PHASE:        双轨（A 最新论文 50% / B 经典论文 50% + 作者关系网
 - **更早采集窗口（r349 及以前）**：已归档，见 §2 流水与 `daily-memories-research/2026-12-05.md` / `2026-12-04.md`（不再逐条展开，节省上下文）。
 - **TOP-K 窗口（第 2 批专用，第 3 批沿用）**：`2026-09-03 ~ 2026-10-01`（**≤30d / 720h**，`window_mode=override`；候选池 **1118** 篇 → TOP-20）
 - **累计收录**：`papers.jsonl` 现 **552 条**（A 轨结构化台账；`SEEN.md` 为唯一防重台账；本日（2026-12-25）A 轨 5/5 已于 r531 一次收满）
-- **B 轨（经典论文 · 2026-11-11 新增）**：`research/classic/PAPERS.md`（滚动清单，**1193 篇**，8 字段 + OpenAlex/Crossref/S2 被引 + DOI/arXiv 口径 + 首次收录日；**累计，必读清单 37/37 全覆盖**）· `research/classic/AUTHORS.md`（**2127 人**关系网，X 已核验 **252** + 发信/回信记录）；**B 轨不占 5 篇额度、不进 `SEEN.md`**。作者信草稿 `research/mail/drafts/<arXiv_ID>.md`；正文一律落 `research/mail/bodies/`。**回信摘录 `research/mail/replies/<arXiv_ID>.md`（2026-11-26 起真实落盘；现含 30 份）**。发信 **413**（今日 1/36；#415 Jiaqi Wang 2026-12-25 01:15）；回信 **0 新（IMAP INBOX 120；无增）** ⇒ 实质 **25 封/24 人 ≈6.05%** + 婉拒 4 + 自动 1 = **29 封/28 人 ≈7.02%**（29/413），退信 27、无应答 32、未到期 324。
+- **B 轨（经典论文 · 2026-11-11 新增）**：`research/classic/PAPERS.md`（滚动清单，**1196 篇**，8 字段 + OpenAlex/Crossref/S2 被引 + DOI/arXiv 口径 + 首次收录日；**累计，必读清单 37/37 全覆盖**）· `research/classic/AUTHORS.md`（**2137 人**关系网，X 已核验 **252** + 发信/回信记录）；**B 轨不占 5 篇额度、不进 `SEEN.md`**。作者信草稿 `research/mail/drafts/<arXiv_ID>.md`；正文一律落 `research/mail/bodies/`。**回信摘录 `research/mail/replies/<arXiv_ID>.md`（2026-11-26 起真实落盘；现含 30 份）**。发信 **413**（今日 1/36；#415 Jiaqi Wang 2026-12-25 01:15）；回信 **0 新（IMAP INBOX 120；无增）** ⇒ 实质 **25 封/24 人 ≈6.05%** + 婉拒 4 + 自动 1 = **29 封/28 人 ≈7.02%**（29/413），退信 27、无应答 32、未到期 324。
 
 ---
 
 
 ## 2. 流水（倒序，保留最近 ~20 条）
+
+- **2026-12-25（本地 02:1x · 02:00 时窗 · r533 · 今日第三轮）**：隔离 worktree `/tmp/wt_research_r533`（基于 origin/main `46c403994085`；共享工作区未动他线）。① A 今日 5/5 已满（r531）⇒ 0 新收；SEEN / papers（552）不变。② B **+3 → 1196**（#1194 Unsupervised Cross-lingual Representation Learning at Scale / #1195 Progressive Growing of GANs for Improved Quality, Stability, and Variation / #1196 iBOT: Image BERT Pre-Training with Online Tokenizer；条目级查重 0；OA 12575/9275/1586；CR 3130/无精确记录/无精确记录；S2 429/429/429；PDF 12/26/29 页 / 7,826/10,505/13,915 词）。③ 作者网 **+10 → 2137**（X 252）：#2128–#2130（XLM-R 新作者 3；既有 7 位增补）/ #2131–#2137（iBOT 新作者 7）；#1195 无新作者（Tero Karras / Timo Aila / Samuli Laine / Jaakko Lehtinen 增补代表作）。④ 发信 **+0 → 413**（今日 1/36；守 §4.5，新 B 三篇无 xianlun 中文版）。⑤ IMAP 只读 INBOX **120**（无增）⇒ 0 新实质回信；实质 25 封/24 人 ≈6.05% + 婉拒 4 + 自动 1 = 29/413 ≈7.02%。⑥ 每日译介 0 新（今日 1/2 达标；0807.3917v1 仍 BLOCKED）。⑦ 每日视频今日 0/1 待办（建议 18:00；12-24 已由 r519 发布 2612.33911）。⑧ 更新 PAPERS/AUTHORS/发送记录/replies README/2026-12-25.md/MEMORY/本文件；另按 §5 将 r527 流水折叠为指针（原文见 `daily-memories-research/2026-12-24.md`）。
 
 - **2026-12-25（本地 01:2x · 01:00 同窗重复唤醒补偿 · r532b · 0 变更）**：隔离 worktree `/tmp/wt_research_r532b`（基于 origin/main `677844632bab`，含 r532；共享工作区未动他线）。核实 r532 完整提交 `88cb9676e17e`（`research r532: B +3 (#1191-#1193) 作者网 2127 译介 2612.38761 发信 #415`）已在 origin/main；IMAP 只读复核 INBOX **120**（与 r532 一致、无增；msg116–120 仍为 Medium / Kevin Skadron 回 #335 已记 / Medium / arXivComment / Ultralytics 营销）⇒ **0 新实质回信/婉拒/退信**；按补偿轮 **0 变更、不重复 A/B/发信**，仅提交本线记忆文件；计数不变（A 5/5 · papers 552 · B 1193 · 作者网 2127 · X 252 · 发信 413 · 实质回信 25 封/24 人 ≈6.05% + 婉拒 4 + 自动 1 = 29/413 ≈7.02%，退信 27、无应答 32、未到期 324）；另按 §5 滚动将 r528 流水折叠为指针（原文见 `daily-memories-research/2026-12-24.md`）。
 
@@ -77,7 +79,8 @@ PHASE:        双轨（A 最新论文 50% / B 经典论文 50% + 作者关系网
 
 - **2026-12-24（21:00 时窗 · r528）**：原文已按 §5 体积滚动归档 → `daily-memories-research/2026-12-24.md`（B +3 → 1181 / 作者网 +5 → 2066 / 发信 412 / IMAP 121；结论不变，勿以指针替代原文）。
 
-- **2026-12-24（本地 20:0x–20:3x · 20:00 时窗 · r527 · 今日第十一轮）**：隔离 worktree `/tmp/wt_research_r527`（基于 origin/main `55c9b604ada`；共享工作区未动他线）。① A 今日 5/5 已满（r517）⇒ 0 新收；SEEN / papers（547）不变。② B **+3 → 1178**（#1176 ERNIE / #1177 FCOS / #1178 Indirect Prompt Injection；条目级查重 0；OA 0/3〔429〕；CR 2/3 200〔#1177 5811 / #1178 985；#1176 无精确记录〕；S2 0/3〔429〕；PDF 8/13/33 页 / 4,068/8,852/17,817 词）。③ 作者网 **+20 → 2061**（X 252）：#2042–#2051 Yu Sun / Shuohuan Wang / Yukun Li / Shikun Feng / Xuyi Chen / Han Zhang / Xin Tian / Danxiang Zhu / Hao Tian / Hua Wu（#1176）/ #2052–#2055 Zhi Tian / Chunhua Shen / Hao Chen / Tong He（#1177）/ #2056–#2061 Kai Greshake / Sahar Abdelnabi / Shailesh Mishra / Christoph Endres / Thorsten Holz / Mario Fritz（#1178）。④ 发信 **+0 → 412**（今日 1/36；守 §4.5，新 B 三篇无 xianlun 中文版）。⑤ IMAP 只读 INBOX **120**（与 r526 一致、无增）⇒ 0 新实质回信；实质 25/412 ≈6.08% + 婉拒 4 + 自动 1 = 29/412 ≈7.06%。⑥ 每日译介 0 新（今日 1/2，满足 ≥1/天）。⑦ 每日视频今日 1 条已于 r519 完成并发布（2612.33911，审核中）。⑧ 更新 PAPERS/AUTHORS/发送记录/replies README/2026-12-24.md/MEMORY/本文件。
+- **2026-12-24（20:00 时窗 · r527）**：原文已按 §5 体积滚动归档 → `daily-memories-research/2026-12-24.md`（B +3 → 1178 / 作者网 +20 → 2061 / 发信 412 / IMAP 120；结论不变，勿以指针替代原文）。
+
 
 - **2026-12-24（本地 19:0x–19:3x · 19:00 时窗 · r526 · 今日第十轮）**：隔离 worktree `/tmp/wt_research_r526`（基于 origin/main `6eb85280b68`；共享工作区未动他线）。① A 今日 5/5 已满（r517）⇒ 0 新收；SEEN / papers（547）不变。② B **+3 → 1175**（#1173 EfficientDet / #1174 CodeBERT / #1175 LLM Cannot Self-Correct Reasoning Yet；条目级查重 0；OA 12898/5897/2229；CR 8703/2701/无精确记录；S2 1/3 200〔#1173 8169；其余 429〕；PDF 10/12/17 页 / 6,936/6,827/8,900 词）。③ 作者网 **+11 → 2041**（X 252）：#2031 Ruoming Pang（#1173）/ #2032–#2036 Xiaocheng Feng / Ming Gong / Linjun Shou / Bing Qin / Ting Liu（#1174）/ #2037–#2041 Jie Huang / Swaroop Mishra / Huaixiu Steven Zheng / Adams Wei Yu / Xinying Song（#1175）；既有 Mingxing Tan / Quoc V. Le / Zhangyin Feng / Daya Guo / Duyu Tang / Nan Duan / Daxin Jiang / Ming Zhou / Xinyun Chen / Denny Zhou 增补 #1173–#1175 代表作。④ 发信 **+0 → 412**（今日 1/36；守 §4.5，新 B 三篇无 xianlun 中文版）。⑤ IMAP 只读 INBOX **120**（较 r525 的 119 +1：msg120 = arXivComment newsletter，非回复）⇒ 0 新实质回信；实质 25/412 ≈6.08% + 婉拒 4 + 自动 1 = 29/412 ≈7.06%。⑥ 每日译介 0 新（今日 1/2，满足 ≥1/天）。⑦ 每日视频今日 1 条已于 r519 完成并发布（2612.33911，审核中）。⑧ 更新 PAPERS/AUTHORS/发送记录/replies README/2026-12-24.md/MEMORY/本文件。
 

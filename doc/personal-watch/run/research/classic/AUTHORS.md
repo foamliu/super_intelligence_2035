@@ -8,6 +8,7 @@
 
 > **当前计数（2026-12-25 00:0x · r531 · 00:00 时窗）**：作者 **2116** 人（编号最大 **2116**，本轮 **+22**：`#1188 Don't Decay the Learning Rate, Increase the Batch Size` → **Samuel L. Smith #2095 / Pieter-Jan Kindermans #2096 / Chris Ying #2097**（3；论文时 Google Brain〔PDF 首页〕；只建档；既有 **Quoc V. Le #247/#446** 增补 #1188 代表作）；`#1189 Fast Algorithms for Convolutional Neural Networks` → **Andrew Lavin #2098 / Scott Gray #2099**（2；论文时 Nervana Systems〔PDF 首页〕；只建档）；`#1190 PyTorch FSDP: Experiences on Scaling Fully Sharded Data Parallel` → **Yanli Zhao #2100 / Andrew Gu #2101 / Rohan Varma #2102 / Liang Luo #2103 / Chien-Chin Huang #2104 / Min Xu #2105 / Less Wright #2106 / Hamid Shojanazeri #2107 / Myle Ott #2108 / Alban Desmaison #2109 / Can Balioglu #2110 / Pritam Damania #2111 / Bernard Nguyen #2112 / Geeta Chauhan #2113 / Yuchen Hao #2114 / Ajit Mathews #2115 / Shen Li #2116**（17；论文时 Meta AI〔PDF 首页〕；只建档；既有 **Sam Shleifer #1776** 增补 #1190 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-25 01:0x · r532 · 01:00 时窗）**：作者 **2127** 人（编号最大 **2127**，本轮 **+11**：`#1191 InfoGAN` → **Xi Chen #2117 / Yan Duan #2118 / Rein Houthooft #2119**（3；论文时 UC Berkeley EECS / OpenAI〔PDF 首页〕；只建档；既有 **John Schulman #96 / Ilya Sutskever #25 / Pieter Abbeel #97** 增补 #1191 代表作）；`#1192 Cascade R-CNN` → **Zhaowei Cai #2120 / Nuno Vasconcelos #2121**（2；论文时 UC San Diego〔PDF 首页〕；只建档）；`#1193 Domain-Adversarial Training of Neural Networks` → **Yaroslav Ganin #2122 / Evgeniya Ustinova #2123 / Hana Ajakan #2124 / Pascal Germain #2125 / François Laviolette #2126 / Mario Marchand #2127**（6；论文时 Skoltech / Université Laval / Université de Sherbrooke〔PDF 首页〕；只建档；既有 **Hugo Larochelle #1609 / Victor Lempitsky #1604** 增补 #1193 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
+> **当前计数（2026-12-25 02:0x · r533 · 02:00 时窗）**：作者 **2137** 人（编号最大 **2137**，本轮 **+10**：`#1194 Unsupervised Cross-lingual Representation Learning at Scale（XLM-R）` → **Kartikay Khandelwal #2128 / Naman Goyal #2129 / Veselin Stoyanov #2130**（3；论文时 Facebook AI〔PDF 首页〕；只建档；既有 Alexis Conneau #1978 / Vishrav Chaudhary #1979 / Guillaume Wenzek #1976 / Francisco Guzmán #1980 / Edouard Grave #1844 / Myle Ott #2108 / Luke Zettlemoyer #228 增补 #1194 代表作）；`#1195 Progressive Growing of GANs` → 无新作者（4 位既有：Tero Karras #378 / Timo Aila #1959 / Samuli Laine #1955 / Jaakko Lehtinen #1957 增补 #1195 代表作）；`#1196 iBOT` → **Jinghao Zhou #2131 / Chen Wei #2132 / Huiyu Wang #2133 / Wei Shen #2134 / Cihang Xie #2135 / Alan Yuille #2136 / Tao Kong #2137**（7；论文时 ByteDance / Johns Hopkins / SJTU / UC Santa Cruz〔PDF 首页〕；只建档）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 
 > **当前计数（2026-12-24 23:0x · r530 · 23:00 时窗）**：作者 **2094** 人（编号最大 **2094**，本轮 **+25**：`#1185 Learning Deep Features for Discriminative Localization（CAM）` → **Bolei Zhou #2070 / Aditya Khosla #2071 / Agata Lapedriza #2072 / Aude Oliva #2073 / Antonio Torralba #2074**（5；论文时 MIT CSAIL〔PDF 首页〕；只建档）；`#1186 Wide & Deep Learning for Recommender Systems` → **Levent Koc #2075 / Jeremiah Harmsen #2076 / Tal Shaked #2077 / Hrishi Aradhye #2078 / Glen Anderson #2079 / Greg Corrado #2080 / Wei Chai #2081 / Mustafa Ispir #2082 / Rohan Anil #2083 / Zakaria Haque #2084 / Lichan Hong #2085 / Vihan Jain #2086 / Xiaobing Liu #2087 / Hemal Shah #2088**（14；论文时 Google Inc.〔PDF 首页〕；只建档；既有 **Heng-Tze Cheng #1970 / Tushar Chandra #971** 增补 #1186 代表作）；`#1187 Deformable Convolutional Networks` → **Haozhi Qi #2089 / Yuwen Xiong #2090 / Yi Li #2091 / Guodong Zhang #2092 / Han Hu #2093 / Yichen Wei #2094**（6；论文时 Microsoft Research Asia〔PDF 首页〕；只建档；既有 **Jifeng Dai #181** 增补 #1187 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 
@@ -3726,7 +3727,7 @@
 |:--|:--|
 | 姓名 | Luke Zettlemoyer（非中/日/韩姓名族属 ⇒ 英文信） |
 | 机构 | **University of Washington**（Paul G. Allen School of Computer Science & Engineering；BART 末位作者，B 轨 #246；论文时期 Facebook AI 兼职） |
-| 代表论文 | **BART: Denoising Sequence-to-Sequence Pre-training**（`1910.13461`，ACL 2020）· **REPLUG: Retrieval-Augmented Black-Box Language Models（#1109，七作；arXiv:2301.12652v4 / NAACL 2024）** · **8-bit Optimizers via Block-wise Quantization（#1110，末位；arXiv:2110.02861v2 / ICLR 2022 spotlight）** · **InCoder: A Generative Model for Code Infilling and Synthesis（#1111，九作；arXiv:2204.05999v3 / ICLR 2023）** · 另参与常识推理 / 语义解析多条线 |
+| 代表论文 | **BART: Denoising Sequence-to-Sequence Pre-training**（`1910.13461`，ACL 2020）· **REPLUG: Retrieval-Augmented Black-Box Language Models（#1109，七作；arXiv:2301.12652v4 / NAACL 2024）** · **8-bit Optimizers via Block-wise Quantization（#1110，末位；arXiv:2110.02861v2 / ICLR 2022 spotlight）** · **InCoder: A Generative Model for Code Infilling and Synthesis（#1111，九作；arXiv:2204.05999v3 / ICLR 2023）** · 另参与常识推理 / 语义解析多条线 · Unsupervised Cross-lingual Representation Learning at Scale（**#1194** 九作；ACL 2020，arXiv:1911.02116v2） |
 | 邮箱 | **`lsz@cs.washington.edu`**（**B 级**：UW 官方教职页 `https://www.cs.washington.edu/people/faculty/lsz` 实测 `HTTP 200` / 115,720 B，页内明文 `Email: lsz@cs.washington.edu`；🚫 不用 2019 年 PDF 旧地址） |
 | 主页 | <https://www.cs.washington.edu/people/faculty/lsz>（`200`） |
 | X 账号 | **未找到**（`x.com` 直连与代理均 `000`；🚫 不猜 handle） |
@@ -5630,7 +5631,7 @@
 |:--|:--|
 | 姓名 | Tero Karras（`语言=英文(判据=芬兰姓名族属 + 美国机构 NVIDIA)`） |
 | 机构 | **NVIDIA Research**（Senior Distinguished Research Scientist；NVIDIA 人员页自述）· StyleGAN 一作 |
-| 代表论文 | **StyleGAN**（`1812.04948`，B 轨 #411，一作）；Elucidating the Design Space of Diffusion-Based Generative Models（**#1184** 一作；NeurIPS 2022，arXiv:2206.00364v2） |
+| 代表论文 | **StyleGAN**（`1812.04948`，B 轨 #411，一作）；Elucidating the Design Space of Diffusion-Based Generative Models（**#1184** 一作；NeurIPS 2022，arXiv:2206.00364v2） · Progressive Growing of GANs for Improved Quality, Stability, and Variation（**#1195** 一作；ICLR 2018，arXiv:1710.10196v3） |
 | 邮箱 | **未找到**（NVIDIA 人员页 <https://research.nvidia.com/person/tero-karras> 无 `mailto:` / 无明文地址 ⇒ 🚫 不猜、不发信） |
 | 主页 | <https://research.nvidia.com/person/tero-karras>（`HTTP 200` / 65,666 B；2026-11-26 复核） |
 | X 账号 | **未找到 X**（`x.com/TeroKarras` 实测 `404`；未凭猜测登记 handle） |
@@ -24803,7 +24804,7 @@
 |:--|:--|
 | 姓名 | Edouard Grave（`语言=法文称谓问候+英文正文(判据=法文姓名族属 + 美国 Facebook AI Research；未发信)`） |
 | 机构 | 论文时 Facebook AI Research〔PDF 首页〕；现况未核 |
-| 代表论文 | Bag of Tricks for Efficient Text Classification（**#1129** 二作；EACL 2017 pp.427–431，DOI `10.18653/v1/E17-2068`，arXiv:1607.01759v1） |
+| 代表论文 | Bag of Tricks for Efficient Text Classification（**#1129** 二作；EACL 2017 pp.427–431，DOI `10.18653/v1/E17-2068`，arXiv:1607.01759v1） · Unsupervised Cross-lingual Representation Learning at Scale（**#1194** 七作；ACL 2020，arXiv:1911.02116v2） |
 | 邮箱 | PDF 首页明文 2017 旧邮箱 `egrave@fb.com`（仅记录，不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -26246,7 +26247,7 @@
 |:--|:--|
 | 姓名 | Samuli Laine（`语言=芬兰语称谓问候+英文正文(判据=芬兰姓名族属 + 美国 NVIDIA 机构；北欧系口径；未发信)`） |
 | 机构 | 论文时 NVIDIA〔PDF 首页〕；现况未核 |
-| 代表论文 | Analyzing and Improving the Image Quality of StyleGAN（**#1149** 二作；CVPR 2020，arXiv:1912.04958v2）；Elucidating the Design Space of Diffusion-Based Generative Models（**#1184** 四作；NeurIPS 2022，arXiv:2206.00364v2） |
+| 代表论文 | Analyzing and Improving the Image Quality of StyleGAN（**#1149** 二作；CVPR 2020，arXiv:1912.04958v2）；Elucidating the Design Space of Diffusion-Based Generative Models（**#1184** 四作；NeurIPS 2022，arXiv:2206.00364v2） · Progressive Growing of GANs for Improved Quality, Stability, and Variation（**#1195** 三作；ICLR 2018，arXiv:1710.10196v3） |
 | 邮箱 | PDF 首页未见邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -26272,7 +26273,7 @@
 |:--|:--|
 | 姓名 | Jaakko Lehtinen（`语言=芬兰语称谓问候+英文正文(判据=芬兰姓名族属 + 美国 NVIDIA / 芬兰 Aalto University 机构；北欧系口径；未发信)`） |
 | 机构 | 论文时 NVIDIA and Aalto University〔PDF 首页〕；现况未核 |
-| 代表论文 | Analyzing and Improving the Image Quality of StyleGAN（**#1149** 四作；CVPR 2020，arXiv:1912.04958v2） |
+| 代表论文 | Analyzing and Improving the Image Quality of StyleGAN（**#1149** 四作；CVPR 2020，arXiv:1912.04958v2） · Progressive Growing of GANs for Improved Quality, Stability, and Variation（**#1195** 四作；ICLR 2018，arXiv:1710.10196v3） |
 | 邮箱 | PDF 首页未见邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -26298,7 +26299,7 @@
 |:--|:--|
 | 姓名 | Timo Aila（`语言=芬兰语称谓问候+英文正文(判据=芬兰姓名族属 + 美国 NVIDIA 机构；北欧系口径；未发信)`） |
 | 机构 | 论文时 NVIDIA〔PDF 首页〕；现况未核 |
-| 代表论文 | Analyzing and Improving the Image Quality of StyleGAN（**#1149** 六作；CVPR 2020，arXiv:1912.04958v2）；Elucidating the Design Space of Diffusion-Based Generative Models（**#1184** 三作；NeurIPS 2022，arXiv:2206.00364v2） |
+| 代表论文 | Analyzing and Improving the Image Quality of StyleGAN（**#1149** 六作；CVPR 2020，arXiv:1912.04958v2）；Elucidating the Design Space of Diffusion-Based Generative Models（**#1184** 三作；NeurIPS 2022，arXiv:2206.00364v2） · Progressive Growing of GANs for Improved Quality, Stability, and Variation（**#1195** 二作；ICLR 2018，arXiv:1710.10196v3） |
 | 邮箱 | PDF 首页未见邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -26519,7 +26520,7 @@
 |:--|:--|
 | 姓名 | Guillaume Wenzek（`语言=英文(判据=法语姓名族属 + 美国 Facebook AI 机构；判据冲突 ⇒ 英文兜底；未发信)`） |
 | 机构 | 论文时 Facebook AI〔PDF 首页〕；现况未核 |
-| 代表论文 | CCNet: Extracting High Quality Monolingual Datasets from Web Crawl Data（**#1154** 一作；LREC 2020，arXiv:1911.00359v2） |
+| 代表论文 | CCNet: Extracting High Quality Monolingual Datasets from Web Crawl Data（**#1154** 一作；LREC 2020，arXiv:1911.00359v2） · Unsupervised Cross-lingual Representation Learning at Scale（**#1194** 五作；ACL 2020，arXiv:1911.02116v2） |
 | 邮箱 | PDF 首页明文 2019 旧邮箱 `guw@fb.com`〔仅记录，不用于联系〕 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -26545,7 +26546,7 @@
 |:--|:--|
 | 姓名 | Alexis Conneau（`语言=英文(判据=法语姓名族属 + 美国 Facebook AI 机构；判据冲突 ⇒ 英文兜底；未发信)`） |
 | 机构 | 论文时 Facebook AI〔PDF 首页〕；现况未核 |
-| 代表论文 | CCNet: Extracting High Quality Monolingual Datasets from Web Crawl Data（**#1154** 三作；LREC 2020，arXiv:1911.00359v2） |
+| 代表论文 | CCNet: Extracting High Quality Monolingual Datasets from Web Crawl Data（**#1154** 三作；LREC 2020，arXiv:1911.00359v2） · Unsupervised Cross-lingual Representation Learning at Scale（**#1194** 一作；ACL 2020，arXiv:1911.02116v2） |
 | 邮箱 | PDF 首页明文 2019 旧邮箱 `aconneau@fb.com`〔仅记录，不用于联系〕 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -26558,7 +26559,7 @@
 |:--|:--|
 | 姓名 | Vishrav Chaudhary（`语言=英文(判据=印度姓名族属 + 美国 Facebook AI 机构；英文兜底；未发信)`） |
 | 机构 | 论文时 Facebook AI〔PDF 首页〕；现况未核 |
-| 代表论文 | CCNet: Extracting High Quality Monolingual Datasets from Web Crawl Data（**#1154** 四作；LREC 2020，arXiv:1911.00359v2） |
+| 代表论文 | CCNet: Extracting High Quality Monolingual Datasets from Web Crawl Data（**#1154** 四作；LREC 2020，arXiv:1911.00359v2） · Unsupervised Cross-lingual Representation Learning at Scale（**#1194** 四作；ACL 2020，arXiv:1911.02116v2） |
 | 邮箱 | PDF 首页明文 2019 旧邮箱 `vishrav@fb.com`〔仅记录，不用于联系〕 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -26571,7 +26572,7 @@
 |:--|:--|
 | 姓名 | Francisco Guzmán（`语言=英文(判据=西语姓名族属 + 美国 Facebook AI 机构；判据冲突 ⇒ 英文兜底；未发信)`） |
 | 机构 | 论文时 Facebook AI〔PDF 首页〕；现况未核 |
-| 代表论文 | CCNet: Extracting High Quality Monolingual Datasets from Web Crawl Data（**#1154** 五作；LREC 2020，arXiv:1911.00359v2） |
+| 代表论文 | CCNet: Extracting High Quality Monolingual Datasets from Web Crawl Data（**#1154** 五作；LREC 2020，arXiv:1911.00359v2） · Unsupervised Cross-lingual Representation Learning at Scale（**#1194** 六作；ACL 2020，arXiv:1911.02116v2） |
 | 邮箱 | PDF 首页明文 2019 旧邮箱 `fguzman@fb.com`〔仅记录，不用于联系〕 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -28234,7 +28235,7 @@
 |:--|:--|
 | 姓名 | Myle Ott（`语言=英文(判据=英文姓名族属 + Meta AI 美国机构；未发信)`） |
 | 机构 | 论文时 Meta AI〔PDF 首页〕；现况未核 |
-| 代表论文 | PyTorch FSDP: Experiences on Scaling Fully Sharded Data Parallel（**#1190** 九作；PVLDB 16(12):3848–3860, 2023，arXiv:2304.11277v2） |
+| 代表论文 | PyTorch FSDP: Experiences on Scaling Fully Sharded Data Parallel（**#1190** 九作；PVLDB 16(12):3848–3860, 2023，arXiv:2304.11277v2） · Unsupervised Cross-lingual Representation Learning at Scale（**#1194** 八作；ACL 2020，arXiv:1911.02116v2） |
 | 邮箱 | PDF 首页明文 `myleott@gmail.com`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -28487,3 +28488,133 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：梯度反转层 GRL / 源-目标/train-on-target 三栏 / λ 渐升调度 → serves **data / vision / harness / zhulong / pretrain / posttrain / SLM**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版。 |
+
+### 2128. Kartikay Khandelwal（待跟踪（只建档）· XLM-R #1194 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kartikay Khandelwal（`语言=英文(判据=印度姓名族属 + 美国 Facebook AI 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Facebook AI〔PDF 首页〕；现况未核 |
+| 代表论文 | Unsupervised Cross-lingual Representation Learning at Scale（**#1194** 二作；ACL 2020，arXiv:1911.02116v2） |
+| 邮箱 | PDF 首页通讯 `kartikayk@fb.com`（2019 旧邮箱，仅记录不用于联系）；未找到 A 级现行明文页（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：XLM-R 百语 MLM / 250k SPM 词表 / α=0.3 语言采样 / curse of multilinguality → serves **data / pretrain / SLM / zhulong / harness / posttrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 2129. Naman Goyal（待跟踪（只建档）· XLM-R #1194 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Naman Goyal（`语言=英文(判据=印度姓名族属 + 美国 Facebook AI 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Facebook AI〔PDF 首页〕；现况未核 |
+| 代表论文 | Unsupervised Cross-lingual Representation Learning at Scale（**#1194** 三作；ACL 2020，arXiv:1911.02116v2） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：XLM-R 百语数据与预训练配方 → serves **data / pretrain / SLM / zhulong / harness / posttrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 2130. Veselin Stoyanov（待跟踪（只建档）· XLM-R #1194 十作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Veselin Stoyanov（`语言=英文(判据=东欧系姓名族属 + 美国 Facebook AI 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Facebook AI〔PDF 首页〕；现况未核 |
+| 代表论文 | Unsupervised Cross-lingual Representation Learning at Scale（**#1194** 十作；ACL 2020，arXiv:1911.02116v2） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：多语言表示学习 / 跨语言迁移评价 → serves **data / pretrain / SLM / zhulong / harness / posttrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 2131. Jinghao Zhou（待跟踪（只建档）· iBOT #1196 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jinghao Zhou（`语言=中文(判据=拼音姓名族属 + ByteDance / Johns Hopkins 机构；未发信)`） |
+| 机构 | 论文时 ByteDance〔PDF 首页〕；现况未核 |
+| 代表论文 | iBOT: Image BERT Pre-Training with Online Tokenizer（**#1196** 一作；ICLR 2022，arXiv:2111.07832v3） |
+| 邮箱 | PDF 首页通讯 `jensen.zhoujh@gmail.com`（2021 旧邮箱，仅记录不用于联系）；未找到 A 级现行明文页（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：在线 tokenizer（EMA 教师）/ MIM + [CLS] 自蒸馏 / soft 分布监督 / 共享头 / 预测比例 r → serves **vision / pretrain / zhulong / harness / data / SLM / posttrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 2132. Chen Wei（待跟踪（只建档）· iBOT #1196 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chen Wei（`语言=中文(判据=拼音姓名族属 + 美国 Johns Hopkins 机构；未发信)`） |
+| 机构 | 论文时 Johns Hopkins University〔PDF 首页〕；现况未核 |
+| 代表论文 | iBOT: Image BERT Pre-Training with Online Tokenizer（**#1196** 二作；ICLR 2022，arXiv:2111.07832v3） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜；通讯见一作/末位） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：掩码图像建模 / 自蒸馏 / 视觉表征 → serves **vision / pretrain / zhulong / harness / data / SLM / posttrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 2133. Huiyu Wang（待跟踪（只建档）· iBOT #1196 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Huiyu Wang（`语言=中文(判据=拼音姓名族属 + 美国 Johns Hopkins 机构；未发信)`） |
+| 机构 | 论文时 Johns Hopkins University〔PDF 首页〕；现况未核 |
+| 代表论文 | iBOT: Image BERT Pre-Training with Online Tokenizer（**#1196** 三作；ICLR 2022，arXiv:2111.07832v3） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：视觉自监督 / 视频与图像表征 → serves **vision / pretrain / zhulong / harness / data / SLM / posttrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 2134. Wei Shen（待跟踪（只建档）· iBOT #1196 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Wei Shen（`语言=中文(判据=拼音姓名族属 + 中国上海交通大学机构；未发信)`） |
+| 机构 | 论文时 Shanghai Jiao Tong University〔PDF 首页〕；现况未核 |
+| 代表论文 | iBOT: Image BERT Pre-Training with Online Tokenizer（**#1196** 四作；ICLR 2022，arXiv:2111.07832v3） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：视觉自监督 / 分割与稠密任务 → serves **vision / pretrain / zhulong / harness / data / SLM / posttrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 2135. Cihang Xie（待跟踪（只建档）· iBOT #1196 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Cihang Xie（`语言=中文(判据=拼音姓名族属 + 美国 UC Santa Cruz 机构；未发信)`） |
+| 机构 | 论文时 UC Santa Cruz〔PDF 首页〕；现况未核 |
+| 代表论文 | iBOT: Image BERT Pre-Training with Online Tokenizer（**#1196** 五作；ICLR 2022，arXiv:2111.07832v3） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：视觉预训练 / 鲁棒性与泛化 → serves **vision / pretrain / zhulong / harness / data / SLM / posttrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 2136. Alan Yuille（待跟踪（只建档）· iBOT #1196 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alan Yuille（`语言=英文(判据=英文姓名族属 + 美国 Johns Hopkins 机构；未发信)`） |
+| 机构 | 论文时 Johns Hopkins University〔PDF 首页〕；现况未核 |
+| 代表论文 | iBOT: Image BERT Pre-Training with Online Tokenizer（**#1196** 六作；ICLR 2022，arXiv:2111.07832v3） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：计算机视觉 / 表征学习 / 分割检测 → serves **vision / pretrain / zhulong / harness / data / SLM / posttrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 2137. Tao Kong（待跟踪（只建档）· iBOT #1196 末位通讯）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tao Kong（`语言=中文(判据=拼音姓名族属 + 中国字节跳动机构；未发信)`） |
+| 机构 | 论文时 ByteDance〔PDF 首页〕；现况未核 |
+| 代表论文 | iBOT: Image BERT Pre-Training with Online Tokenizer（**#1196** 末位/通讯；ICLR 2022，arXiv:2111.07832v3） |
+| 邮箱 | PDF 首页通讯 `kongtao@bytedance.com`（2021 旧邮箱，仅记录不用于联系）；未找到 A 级现行明文页（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：掩码图像预训练 / 在线 tokenizer / 视觉自监督 → serves **vision / pretrain / zhulong / harness / data / SLM / posttrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
