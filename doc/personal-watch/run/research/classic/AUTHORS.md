@@ -6,6 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-24 12:2x · r519 · 12:00 时窗）**：作者 **1980** 人（编号最大 **1980**，本轮 **+15**：`#1152 LaMDA: Language Models for Dialog Applications` → **Romal Thoppilan / Daniel De Freitas / Jamie Hall / Apoorv Kulshreshtha / Heng-Tze Cheng**（5；论文时 Google〔PDF 首页〕；均只建档；既有 **Noam Shazeer #4/#356 / Adam Roberts #1758 / Quoc V. Le #247/#446 / Zhifeng Chen #1157** 已在表内〔本表不逐一重复建 60 位作者，登记前 5 位 + 既有〕）；`#1153 Pruning Filters for Efficient ConvNets` → **Hao Li / Asim Kadav / Igor Durdanovic / Hanan Samet / Hans Peter Graf**（5；论文时 University of Maryland / NEC Labs America〔PDF 首页〕；均只建档）；`#1154 CCNet: Extracting High Quality Monolingual Datasets from Web Crawl Data` → **Guillaume Wenzek / Marie-Anne Lachaux / Alexis Conneau / Vishrav Chaudhary / Francisco Guzmán**（5；论文时 Facebook AI〔PDF 首页〕；均只建档；既有 **Armand Joulin #1678 / Edouard Grave #1844** 已建档〔增补 #1154 代表作〕）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
+
 > **当前计数（2026-12-24 10:2x · r518 · 10:00 时窗）**：作者 **1965** 人（编号最大 **1965**，本轮 **+11**：`#1149 Analyzing and Improving the Image Quality of StyleGAN` → **Samuli Laine / Miika Aittala / Jaakko Lehtinen / Janne Hellsten / Timo Aila**（5；论文时 NVIDIA / Aalto University〔PDF 首页〕；均只建档；既有 **Tero Karras** 已建档）；`#1150 SqueezeNet` → **Forrest N. Iandola / Khalid Ashraf**（2；论文时 DeepScale & UC Berkeley〔PDF v4 首页〕；均只建档；既有 **Song Han / Matthew W. Moskewicz / William J. Dally / Kurt Keutzer** 已建档）；`#1151 Improved Training of Wasserstein GANs` → **Ishaan Gulrajani / Faruk Ahmed / Martin Arjovsky / Vincent Dumoulin**（4；论文时 Mila / NYU Courant / CIFAR〔PDF 首页〕；均只建档；既有 **Aaron Courville** 已建档）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 
 > **当前计数（2026-12-24 08:0x · r517 · 08:00 时窗）**：作者 **1954** 人（编号最大 **1954**，本轮 **+18**：`#1146 Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference` → **Benoit Jacob / Skirmantas Kligys / Bo Chen / Menglong Zhu / Matthew Tang / Andrew Howard / Hartwig Adam / Dmitry Kalenichenko**（8；论文时 Google Inc.〔PDF 首页〕；均只建档）；`#1147 egg: Fast and Extensible Equality Saturation` → **Max Willsey / Chandrakana Nandi / Yisu Remy Wang / Oliver Flatt / Zachary Tatlock / Pavel Panchekha**（6；论文时 University of Washington / University of Utah〔PDF v3 首页〕；均只建档）；`#1148 FitNets: Hints for Thin Deep Nets` → **Adriana Romero / Samira Ebrahimi Kahou / Antoine Chassang / Carlo Gatta**（4；论文时 Universitat de Barcelona / École Polytechnique de Montréal / Université de Montréal / Centre de Visió per Computador〔PDF v4 首页〕；均只建档）；既有 **#1858 Nicolas Ballas** / **#110 Yoshua Bengio** 增补代表作；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
@@ -26355,3 +26357,198 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**生成模型 / 表征学习** → serves **vision / pretrain**；未发信：无 xianlun 中文版； |
+
+### 1966. Romal Thoppilan（待跟踪（只建档）· LaMDA）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Romal Thoppilan（`语言=英文(判据=印度姓名族属 + 美国 Google 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Google〔PDF 首页〕；现况未核 |
+| 代表论文 | LaMDA: Language Models for Dialog Applications（**#1152** 一作；arXiv:2201.08239v3，2022） |
+| 邮箱 | PDF 首页未见邮箱明文 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**对话大模型 / 预训练+微调** → serves **pretrain / posttrain / harness / data**；未发信：无 xianlun 中文版； |
+
+### 1967. Daniel De Freitas（待跟踪（只建档）· LaMDA）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Daniel De Freitas（`语言=英文(判据=葡语姓名族属 + 美国 Google 机构；判据冲突 ⇒ 英文兜底；未发信)`） |
+| 机构 | 论文时 Google〔PDF 首页〕；现况未核 |
+| 代表论文 | LaMDA: Language Models for Dialog Applications（**#1152** 二作；arXiv:2201.08239v3，2022） |
+| 邮箱 | PDF 首页未见邮箱明文 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**对话大模型 / 预训练+微调** → serves **pretrain / posttrain / harness / data**；未发信：无 xianlun 中文版； |
+
+### 1968. Jamie Hall（待跟踪（只建档）· LaMDA）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jamie Hall（`语言=英文(判据=英语姓名族属 + 美国 Google 机构；未发信)`） |
+| 机构 | 论文时 Google〔PDF 首页〕；现况未核 |
+| 代表论文 | LaMDA: Language Models for Dialog Applications（**#1152** 三作；arXiv:2201.08239v3，2022） |
+| 邮箱 | PDF 首页未见邮箱明文 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**对话大模型 / 预训练+微调** → serves **pretrain / posttrain / harness / data**；未发信：无 xianlun 中文版； |
+
+### 1969. Apoorv Kulshreshtha（待跟踪（只建档）· LaMDA）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Apoorv Kulshreshtha（`语言=英文(判据=印度姓名族属 + 美国 Google 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Google〔PDF 首页〕；现况未核 |
+| 代表论文 | LaMDA: Language Models for Dialog Applications（**#1152** 五作；arXiv:2201.08239v3，2022） |
+| 邮箱 | PDF 首页未见邮箱明文 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**对话大模型 / 预训练+微调** → serves **pretrain / posttrain / harness / data**；未发信：无 xianlun 中文版； |
+
+### 1970. Heng-Tze Cheng（待跟踪（只建档）· LaMDA）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Heng-Tze Cheng（`语言=中文(判据=华人姓名族属〔Wade-Giles/Taiwan 拼写〕 + 美国 Google 机构；姓名族属优先；未发信)`） |
+| 机构 | 论文时 Google〔PDF 首页〕；现况未核 |
+| 代表论文 | LaMDA: Language Models for Dialog Applications（**#1152** 六作；arXiv:2201.08239v3，2022） |
+| 邮箱 | PDF 首页未见邮箱明文 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**对话大模型 / 预训练+微调** → serves **pretrain / posttrain / harness / data**；未发信：无 xianlun 中文版； |
+
+### 1971. Hao Li（待跟踪（只建档）· Pruning Filters for Efficient ConvNets）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hao Li（`语言=中文(判据=拼音姓名族属 + 美国 University of Maryland 机构；姓名族属优先；未发信)`） |
+| 机构 | 论文时 University of Maryland〔PDF 首页〕；现况未核 |
+| 代表论文 | Pruning Filters for Efficient ConvNets（**#1153** 一作；ICLR 2017，arXiv:1608.08710v3） |
+| 邮箱 | PDF 首页明文 2016 旧邮箱 `haoli@cs.umd.edu`〔仅记录，不用于联系〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**结构化剪枝 / 高效 CNN** → serves **SLM / vision / zhulong**；未发信：无 xianlun 中文版； |
+
+### 1972. Asim Kadav（待跟踪（只建档）· Pruning Filters for Efficient ConvNets）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Asim Kadav（`语言=英文(判据=南亚姓名族属 + 美国 NEC Labs America 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 NEC Labs America〔PDF 首页〕；现况未核 |
+| 代表论文 | Pruning Filters for Efficient ConvNets（**#1153** 二作；ICLR 2017，arXiv:1608.08710v3） |
+| 邮箱 | PDF 首页明文 2016 旧邮箱 `asim@nec-labs.com`〔仅记录，不用于联系〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**结构化剪枝 / 高效 CNN** → serves **SLM / vision / zhulong**；未发信：无 xianlun 中文版； |
+
+### 1973. Igor Durdanovic（待跟踪（只建档）· Pruning Filters for Efficient ConvNets）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Igor Durdanovic（`语言=英文(判据=东欧/塞尔维亚姓名族属 + 美国 NEC Labs America 机构；判据冲突 ⇒ 英文兜底；未发信)`） |
+| 机构 | 论文时 NEC Labs America〔PDF 首页〕；现况未核 |
+| 代表论文 | Pruning Filters for Efficient ConvNets（**#1153** 三作；ICLR 2017，arXiv:1608.08710v3） |
+| 邮箱 | PDF 首页明文 2016 旧邮箱 `igord@nec-labs.com`〔仅记录，不用于联系〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**结构化剪枝 / 高效 CNN** → serves **SLM / vision / zhulong**；未发信：无 xianlun 中文版； |
+
+### 1974. Hanan Samet（待跟踪（只建档）· Pruning Filters for Efficient ConvNets）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hanan Samet（`语言=英文(判据=希伯来/以色列姓名族属 + 美国 University of Maryland 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 University of Maryland〔PDF 首页〕；现况未核 |
+| 代表论文 | Pruning Filters for Efficient ConvNets（**#1153** 四作；ICLR 2017，arXiv:1608.08710v3） |
+| 邮箱 | PDF 首页明文 2016 旧邮箱 `hjs@cs.umd.edu`〔仅记录，不用于联系〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**结构化剪枝 / 高效 CNN** → serves **SLM / vision / zhulong**；未发信：无 xianlun 中文版； |
+
+### 1975. Hans Peter Graf（待跟踪（只建档）· Pruning Filters for Efficient ConvNets）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hans Peter Graf（`语言=英文(判据=德语姓名族属 + 美国 NEC Labs America 机构；判据冲突 ⇒ 英文兜底；未发信)`） |
+| 机构 | 论文时 NEC Labs America〔PDF 首页〕；现况未核 |
+| 代表论文 | Pruning Filters for Efficient ConvNets（**#1153** 五作；ICLR 2017，arXiv:1608.08710v3） |
+| 邮箱 | PDF 首页明文 2016 旧邮箱 `hpg@nec-labs.com`〔仅记录，不用于联系〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**结构化剪枝 / 高效 CNN** → serves **SLM / vision / zhulong**；未发信：无 xianlun 中文版； |
+
+### 1976. Guillaume Wenzek（待跟踪（只建档）· CCNet）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Guillaume Wenzek（`语言=英文(判据=法语姓名族属 + 美国 Facebook AI 机构；判据冲突 ⇒ 英文兜底；未发信)`） |
+| 机构 | 论文时 Facebook AI〔PDF 首页〕；现况未核 |
+| 代表论文 | CCNet: Extracting High Quality Monolingual Datasets from Web Crawl Data（**#1154** 一作；LREC 2020，arXiv:1911.00359v2） |
+| 邮箱 | PDF 首页明文 2019 旧邮箱 `guw@fb.com`〔仅记录，不用于联系〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**网页语料清洗 / 多语言数据** → serves **data / pretrain / zhulong**；未发信：无 xianlun 中文版； |
+
+### 1977. Marie-Anne Lachaux（待跟踪（只建档）· CCNet）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Marie-Anne Lachaux（`语言=英文(判据=法语姓名族属 + 美国 Facebook AI 机构；判据冲突 ⇒ 英文兜底；未发信)`） |
+| 机构 | 论文时 Facebook AI〔PDF 首页〕；现况未核 |
+| 代表论文 | CCNet: Extracting High Quality Monolingual Datasets from Web Crawl Data（**#1154** 二作；LREC 2020，arXiv:1911.00359v2） |
+| 邮箱 | PDF 首页明文 2019 旧邮箱 `malachaux@fb.com`〔仅记录，不用于联系〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**网页语料清洗 / 多语言数据** → serves **data / pretrain / zhulong**；未发信：无 xianlun 中文版； |
+
+### 1978. Alexis Conneau（待跟踪（只建档）· CCNet）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alexis Conneau（`语言=英文(判据=法语姓名族属 + 美国 Facebook AI 机构；判据冲突 ⇒ 英文兜底；未发信)`） |
+| 机构 | 论文时 Facebook AI〔PDF 首页〕；现况未核 |
+| 代表论文 | CCNet: Extracting High Quality Monolingual Datasets from Web Crawl Data（**#1154** 三作；LREC 2020，arXiv:1911.00359v2） |
+| 邮箱 | PDF 首页明文 2019 旧邮箱 `aconneau@fb.com`〔仅记录，不用于联系〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**跨语言预训练 / 网页语料** → serves **data / pretrain / harness / zhulong**；未发信：无 xianlun 中文版； |
+
+### 1979. Vishrav Chaudhary（待跟踪（只建档）· CCNet）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Vishrav Chaudhary（`语言=英文(判据=印度姓名族属 + 美国 Facebook AI 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Facebook AI〔PDF 首页〕；现况未核 |
+| 代表论文 | CCNet: Extracting High Quality Monolingual Datasets from Web Crawl Data（**#1154** 四作；LREC 2020，arXiv:1911.00359v2） |
+| 邮箱 | PDF 首页明文 2019 旧邮箱 `vishrav@fb.com`〔仅记录，不用于联系〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**多语言语料 / 数据清洗** → serves **data / pretrain / zhulong**；未发信：无 xianlun 中文版； |
+
+### 1980. Francisco Guzmán（待跟踪（只建档）· CCNet）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Francisco Guzmán（`语言=英文(判据=西语姓名族属 + 美国 Facebook AI 机构；判据冲突 ⇒ 英文兜底；未发信)`） |
+| 机构 | 论文时 Facebook AI〔PDF 首页〕；现况未核 |
+| 代表论文 | CCNet: Extracting High Quality Monolingual Datasets from Web Crawl Data（**#1154** 五作；LREC 2020，arXiv:1911.00359v2） |
+| 邮箱 | PDF 首页明文 2019 旧邮箱 `fguzman@fb.com`〔仅记录，不用于联系〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**多语言语料 / 数据清洗** → serves **data / pretrain / zhulong**；未发信：无 xianlun 中文版； |
