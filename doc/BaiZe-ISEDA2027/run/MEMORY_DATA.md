@@ -2,9 +2,9 @@
 
 WAITING: 0
 
-> ✅ **第2409轮 · 12-24 21:2x · 例行巡检（无 data 新令）**：A/B/C 报告闭环 · data 0 后台 I/O（无 tokenize/pre_blend/ckpt_exp/gen_blend/s3 进程）· relay v2 693857 ppid=1 健康（etime 8-02:35 单实例）/ data loop 3569874 ppid=1 健康（etime 3-12:04）· inbox 无 data 新令（mtime Dec24 09:17 未变 · .last_run_id=366 · RUN 均 posttrain/vision/harness 非 data）· 1-bit UD-IQ1_S 完好（217G · GGUF 目录 0 .incomplete）· pretrain 活（pretrain_launcher 双机 · ckpt **594000** ✅ iter_0594000 已落盘 next 596000 · hf 转换到 590000 · 0 nan/skip/oom）· disk train 90%/user 81%/inference 40% · 他线脏文件（posttrain/vision/harness M/D）不碰。设 WAITING:0。
+> ✅ **第2410轮 · 12-24 21:31 · 例行巡检（无 data 新令）**：A/B/C 报告闭环 · data 0 后台 I/O（无 tokenize/pre_blend/ckpt_exp/gen_blend/s3 进程）· relay v2 693857 ppid=1 健康（etime 8-02:42 单实例）/ data loop 3569874 ppid=1 健康（etime 3-12:09）· inbox 无 data 新令（mtime Dec24 09:17 未变 · .last_run_id=366 · .last_run_id.12=370 · RUN 366-370 均 posttrain/vision/harness 非 data）· 1-bit UD-IQ1_S 完好（217G · 5 shard GGUF · 模型目录 0 .incomplete，另 /nas_inference 见 2 个陈旧 0B .incomplete 属 jasperai/monet+Ultra-FineWeb 缓存非本线）· pretrain 活（mamba2 双机 · rank0=.12 2003902 · ckpt **594000** ✅ iter_0594000 已落盘 next 596000）· disk train 90%/user 81%/inference 40% · 他线脏文件（posttrain/vision/harness/pretrain/research M/D）不碰。设 WAITING:0。
 
-> 📦 第2398~2408轮例行巡检原文已并入归档（11 轮状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857 ppid=1 / loop 3569874 ppid=1 健康 · inbox RUN 366-370 非 data（mtime Dec24 09:17 未变 · .last_run_id=366/370）· 1-bit UD-IQ1_S 217G 0 .incomplete · ckpt 592000→594000 ✅ next 596000 · disk 90/81/40）。
+> 📦 第2398~2409轮例行巡检原文已并入归档（12 轮状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857 ppid=1 / loop 3569874 ppid=1 健康 · inbox RUN 366-370 非 data（mtime Dec24 09:17 未变 · .last_run_id=366/370）· 1-bit UD-IQ1_S 217G 0 .incomplete · ckpt 592000→594000 ✅ next 596000 · disk 90/81/40）。
 
 > 📦 第2204~2397轮例行巡检原文已并入归档（状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857 ppid=1 / loop 3569874 ppid=1 健康 · inbox RUN 366-370 非 data（mtime Dec24 09:17 未变）· 1-bit UD-IQ1_S 217G 5 shard 0 .incomplete · ckpt 586000→592000 ✅ next 594000 · disk 90/81/40）。
 
@@ -148,7 +148,7 @@ WAITING: 0
 ```
 PHASE:        例行巡检（A/B/C 已闭环，无 data 新令）
   已完成:       ckpt 分析实验 A/B/C 全量闭环(2.2203B/323张量 · α 9点6.39→3.50→4.0-4.4无α<2 · ΔW 5对rel_delta1.95收敛未冻结) · **A/B/C 中文 HTML 报告(内联SVG) 12-22 ✅** · git 事故恢复 SUCCESS · cimi MCP 健康 · 1-bit UD-IQ1_S 下载(217G) · llama.cpp CPU 测速 · S3 调研报告 · D1+D2 全部完成 · CPU 微调工具调研 12-19 · ops relay v2 健康(PID 693857)
-                           当前动作:     第2408轮：A/B/C 闭环 · inbox 无 data 新令（.last_run_id=366 · mtime Dec24 09:17）· pretrain 活(ckpt 594000 next 596000) + relay v2 693857 / data loop 3569874 健康 · data 0 后台 I/O · 1-bit 217G 完好 · 心跳交 loop git_sync（白名单 add）
+                           当前动作:     第2410轮：A/B/C 闭环 · inbox 无 data 新令（.last_run_id=366 · .last_run_id.12=370 · mtime Dec24 09:17）· pretrain 活(ckpt 594000 next 596000) + relay v2 693857 / data loop 3569874 健康 · data 0 后台 I/O · 1-bit 217G 完好 · 心跳交 loop git_sync（白名单 add）
                           下一步:       等新 data 用户令；S3 分词等 S2 完成(~2027-01-03)后恢复；1-bit 保持不动；提交交 loop git_sync（自动走 .23 代理）
                          阻塞:         无
 ```
