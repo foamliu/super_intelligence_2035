@@ -2,6 +2,8 @@
 
 WAITING: 0
 
+> ✅ **第2256轮 · 12-24 09:20 · 例行巡检（无 data 新令）**：A/B/C 报告闭环 · data **0 后台 I/O**（tokenize/pre_blend/gen_blend/ckpt_exp/s3_download 均无 data 进程，pgrep 命中仅本 opencode 命令行内嵌任务文本 + pretrain_launcher，非 data）· relay v2 **693857** ppid=1 健康（etime 7-14:31 单实例）/ data loop **3569874** ppid=1 健康（etime 3-00:00）· **inbox 有新令但均非 data**：RUN_ID **368/369/370**（368 蒸馏用强模型 · 369 通知 posttrain 580k ckpt 就绪 · 370 vision 用 hf_iter_580000 重跑 MLLM），vision/posttrain 线自己接，data 只读不越界 · 1-bit UD-IQ1_S **完好**（`unsloth_DeepSeek-V4.1-Flash-1214-GGUF` 217G · 0 .incomplete）· pretrain 活（ckpt **588000** ✅ next 590000，rank0=.12 2003902 / rank1=.29 双机 torchrun 满载）· disk train 90%/user 81%/inference 40% · git HEAD==origin/main（9a6ff04648，0/0）· 他线脏文件（vision/posttrain/harness）不碰，本线仅提交 MEMORY_DATA.md。设 WAITING:0。
+
 > ✅ **第2255轮 · 12-24 09:13 · 例行巡检（无新令）**：A/B/C 报告闭环 · data **0 后台 I/O**（无 tokenize/pre_blend/gen_blend/ckpt_exp 进程，pgrep 命中均为 pretrain_launcher 命令行内嵌路径非 data）· relay v2 **693857** ppid=1 健康（etime 7-14:25 单实例）/ data loop **3569874** ppid=1 健康（etime 2-23:54）· inbox RUN_ID **366** 未变（mtime Dec12 08:55，posttrain 令非 data）· 1-bit UD-IQ1_S **完好**（217G · 5 shard · 0 .incomplete）· pretrain 活（ckpt **588000** ✅ next 590000，`latest_checkpointed_iteration=588000`）· disk train 90%/user 81%/inference 40% · git HEAD 4132e39e7a（pretrain wake0905）· 他线脏文件（vision/posttrain）不碰，本线仅提交 MEMORY_DATA.md + daily。设 WAITING:0。
 
 > ✅ **第2254轮 · 12-24 09:08 · 例行巡检（无新令）**：A/B/C 报告闭环 · data **0 后台 I/O**（pgrep 命中的 pre_blend/tokenize 均为 pretrain_launcher 命令行内嵌路径非 data）· relay v2 **693857** ppid=1 健康（etime 7-14:21 单实例）/ data loop **3569874** ppid=1 健康（etime 2-23:50）· inbox RUN_ID **366** 未变（posttrain 令非 data）· 1-bit UD-IQ1_S **完好**（217G · 0 .incomplete）· pretrain 活（ckpt **588000** ✅ next 590000，最新 `iter_0588000`）· disk train 90%/user 81%/inference 40% · git HEAD 4132e39e7a（pretrain wake0905）· 他线脏文件（vision/posttrain）不碰，本线仅提交 MEMORY_DATA.md。设 WAITING:0。
@@ -156,9 +158,9 @@ WAITING: 0
 > 📦 D1+D2 数据准备 + CLAMP shim（Dec7-8）原文已归档 `ARCHIVE_OPERATOR_DATA.md`。**结论**：D1 8 源 + D2 6 源 `.done` 全在盘（D2 新源合计 63.57B tok，gen_blend --verify PASS）；D1/D2 blend TSV 在 `code/baize-llm/configs/blend_d{1,2}_template.tsv`；**S1/S2 重叠定稿 4.1850%**（`.npy` 文档级 3,749,783/89.6M）；CLAMP shim v2（0% 重叠）`data/blendswitch/blend_hot_switch_bridge_compat_clamp.py` 就绪**待用户批准部署**。下一步：等 S2 完成(~2027-01-02)后启动 Decay。
 
 ```
-PHASE:        例行巡检（A/B/C 已闭环，无新令）
+PHASE:        例行巡检（A/B/C 已闭环，无 data 新令）
   已完成:       ckpt 分析实验 A/B/C 全量闭环(2.2203B/323张量 · α 9点6.39→3.50→4.0-4.4无α<2 · ΔW 5对rel_delta1.95收敛未冻结) · **A/B/C 中文 HTML 报告(内联SVG) 12-22 ✅** · git 事故恢复 SUCCESS · cimi MCP 健康 · 1-bit UD-IQ1_S 下载(217G) · llama.cpp CPU 测速 · S3 调研报告 · D1+D2 全部完成 · CPU 微调工具调研 12-19 · ops relay v2 健康(PID 693857)
-                          当前动作:     第2255轮：A/B/C 闭环 · pretrain 活(ckpt 588000✅next 590000) + relay v2 693857 / data loop 3569874 健康 · data 0 后台 I/O · 1-bit 217G 完好
-                          下一步:       等新用户令；S3 分词等 S2 完成(~2027-01-03)后恢复；1-bit 保持不动；提交一律走 .23 代理 + GIT_INDEX_FILE 隔离 index
-                       阻塞:         无
+                          当前动作:     第2256轮：A/B/C 闭环 · inbox 新令 RUN_ID 368/369/370 均非 data（vision/posttrain）· pretrain 活(ckpt 588000✅next 590000) + relay v2 693857 / data loop 3569874 健康 · data 0 后台 I/O · 1-bit 217G 完好
+                          下一步:       等新 data 用户令；S3 分词等 S2 完成(~2027-01-03)后恢复；1-bit 保持不动；提交一律走 .23 代理 + GIT_INDEX_FILE 隔离 index
+                        阻塞:         无
 ```
