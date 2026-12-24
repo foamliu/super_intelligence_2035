@@ -1,12 +1,12 @@
   WAITING: 0
 
-> 🚀 opencode session 2026-12-24 17:10 · **🔴 580k MLLM pipeline · Stage 1 ✅ → Stage 1.5 训练中 (step 40650/59000, 68.9%, 3.1 samples/s, loss ~1.37)**：
+> 🚀 opencode session 2026-12-24 16:54 · **🔴 580k MLLM pipeline · Stage 1 ✅ → Stage 1.5 训练中 (step 41600/59000, 70.5%, 3.1 samples/s, loss ~1.5)**：
 > **任务**：用新 ckpt `hf_iter_580000` 重跑 3 阶段 MLLM 训练 + 全评测，与 480k 对比（inbox RUN_ID 370）。
 > **Pipeline**: `baize2b_mllm_580k/run_pipeline_580k.sh` (PID 3349799)。train.py PID 3489245 (Stage 1.5)。
 > **Stage 1 ✅**: checkpoint-11994, loss 3.17→3.3, ~1.9h。23988 samples from 5 tar。speed 3.9 samples/s (vs 480k 2.0)。
-> **Stage 1.5 训练中**: step 40650/59000 (68.9%)，loss ~1.37 (稳定)，speed **3.1 samples/s** (vs 480k 1.7 = 1.8x)。20 个 checkpoint: 2k/4k/.../40k。下一 ckpt 42k。
-> **GPU7**: 26.3GB used, 99% util, 19.4GB free。GPU0-3=sglang(0%) · GPU4-6=posttrain SFT(99-100%)。
-> **ETA（按 3.1 s/s 重估）**: Stage 1.5 剩余 (59000-40650)/3.1 ≈ 1.6h → ~18:45 → Stage 2 150K/3.1 ≈ 13.4h → ~Dec 25 08:15 → Eval ~1-2h → **Total ETA ~Dec 25 10:00**。
+> **Stage 1.5 训练中**: step 41600/59000 (70.5%)，loss ~1.1-2.0 (波动中)，speed **3.1 samples/s** (vs 480k 1.7 = 1.8x)。20 个 checkpoint: 2k/4k/.../40k。下一 ckpt 42k。
+> **GPU7**: 18.3GB used, 99% util, 27.4GB free。GPU0-3=sglang(0%) · GPU4-6=posttrain SFT(99-100%)。
+> **ETA（按 3.1 s/s 重估）**: Stage 1.5 剩余 (59000-41600)/3.1 ≈ 1.6h → ~18:30 → Stage 2 150K/3.1 ≈ 13.4h → ~Dec 25 08:00 → Eval ~1-2h → **Total ETA ~Dec 25 10:00**。
 > **git index 修复**：本轮发现 .git/index 为 0 字节（损坏），已用 `rm + git read-tree HEAD` 重建。
 > **580k vs 480k 差异**：token ID 映射变更 (580k: bos=0/eos=1/pad=2; 480k: bos=1/eos=2/pad=0)；580k 无 chat_template.jinja；架构相同；Stage 1 步数翻倍（~12000 vs 5997）；速度更快（3.9 vs 2.0 / 3.1 vs 1.7 samples/s）。
 > **480k 基线**：Stage 2: MMStar 34%/TextVQA 47%/MMBench 33%/VQAv2 67%/WaveView 4.17%。Stage 1.5: MMStar 39%/TextVQA 31%/MMBench 13%/VQAv2 27%/WaveView 10%。
@@ -81,7 +81,7 @@
 | 当前动作 | 580k Stage 1.5 训练中 (PID 3489245, step 40650/59000, 68.9%, 3.1 s/s, loss ~1.37, 20 checkpoints: 2k-40k)。 |
 | 下一步 | Stage 1.5 完成 (~18:45) → Stage 2 (150K, ~13.4h) → 全评测 (5 bench + WaveView ×2) → 对比报告。ETA ~Dec 25 10:00。 |
 | 阻塞 | 无。速度 3.1 s/s（posttrain SFT 占 GPU4-6），不影响正确性。 |
-| 更新 | **2026-12-24 17:10**：580k Stage 1.5 step 40650/59000 (68.9%) · loss ~1.37 · 3.1 s/s · GPU7=26GB/99% · GPU4-6=posttrain SFT(99-100%) · GPU0-3=sglang(0%) · /nas_data 18TB free · load 186 · vision loop 运行中。 |
+| 更新 | **2026-12-24 16:54**：580k Stage 1.5 step 41600/59000 (70.5%) · loss ~1.5 · 3.1 s/s · GPU7=18GB/99% · GPU4-6=posttrain SFT(99-100%) · GPU0-3=sglang(0%) · /nas_data 18TB free · load 186 · vision loop 运行中。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
