@@ -2,6 +2,8 @@
 
 WAITING: 0
 
+> ✅ **第2300轮 · 12-24 12:5x · 例行巡检（无 data 新令）**：A/B/C 报告闭环 · data **0 后台 I/O**（pgrep tokenize/pre_blend/gen_blend/ckpt_exp 无命中，仅 pretrain 自身 cmdline 误报）· relay v2 **693857** ppid=1 健康（etime 7-18:06 单实例 ops_relay_v2.sh）/ data loop **3569874** ppid=1 健康（etime 3-03:35）· **inbox 无 data 新令**（首块 RUN 370=vision hf_iter_580000 重跑，369/368 均非 data；inbox mtime 09:17 未变，.last_run_id.12=370 / .17=370 均已消费）· 1-bit UD-IQ1_S **完好**（`/nas_inference/app.e0031982/unsloth_DeepSeek-V4.1-Flash-1214-GGUF/UD-IQ1_S` 217G · 5 shard · 0 .incomplete）· pretrain 活（mamba2 baize2b 双机 torchrun rank0=.12=2003902/worker=2011677·2011678，`latest_checkpointed_iteration=590000` ✅ next 592000）· disk train 90%/user 81%/inference 40% · git fetch 后 HEAD==origin/main（431d55344e，0/0），他线脏文件不碰。设 WAITING:0。
+
 > ✅ **第2299轮 · 12-24 12:50 · 例行巡检（无 data 新令）**：A/B/C 报告闭环 · data **0 后台 I/O**（pgrep tokenize/pre_blend/gen_blend/ckpt_exp 仅命中 pretrain 自身 `pretrain_launcher.py` cmdline 含 pre-blend 路径，非 data 分词进程）· relay v2 **693857** ppid=1 健康（etime 7-18:03 单实例 ops_relay_v2.sh）/ data loop **3569874** ppid=1 健康（etime 3-03:32）· **inbox 无 data 新令**（首块 RUN 370=vision hf_iter_580000 重跑、369=posttrain 580k 通知、368=posttrain 蒸馏强模型；inbox mtime 09:17 未变，.last_run_id.12=370 / .17=370 均已消费）· 1-bit UD-IQ1_S **完好**（`/nas_inference/app.e0031982/unsloth_DeepSeek-V4.1-Flash-1214-GGUF/UD-IQ1_S` 217G · 5 shard · 0 .incomplete）· pretrain 活（mamba2 baize2b 双机 torchrun，`latest_checkpointed_iteration=590000` ✅ next 592000）· disk train 90%/user 81%/inference 40% · git fetch 后 HEAD==origin/main（4d1d06cc38，0/0），他线脏文件不碰。设 WAITING:0。
 
 > ✅ **第2298轮 · 12-24 12:4x · 例行巡检（无 data 新令）**：A/B/C 报告闭环 · data **0 后台 I/O**（pgrep tokenize/pre_blend/gen_blend/ckpt_exp 无命中，仅自身 opencode cmdline 含任务书误报）· relay v2 **693857** ppid=1 健康（etime 7-17:58 单实例 ops_relay_v2.sh，无重复副本）/ data loop **3569874** ppid=1 健康 · **inbox 无 data 新令**（首块 RUN 370=vision hf_iter_580000 重跑、369/368/367/366 均非 data；inbox mtime 09:17 未变，.last_run_id.12=370 / .17=370 均已消费），data 只读不越界 · 1-bit UD-IQ1_S **完好**（`/nas_inference/app.e0031982/unsloth_DeepSeek-V4.1-Flash-1214-GGUF/UD-IQ1_S` 217G · 5 shard · 0 .incomplete）· pretrain 活（mamba2 baize2b 双机 torchrun rank0=.12=2003902/worker=2011677，ckpt 590000 ✅ next 592000，据 pretrain wake e28f7240）· disk train 90%/user 81%/inference 40% · git fetch 后 HEAD==origin/main（0/0），他线脏文件不碰。设 WAITING:0。
@@ -162,7 +164,7 @@ WAITING: 0
 ```
 PHASE:        例行巡检（A/B/C 已闭环，无 data 新令）
   已完成:       ckpt 分析实验 A/B/C 全量闭环(2.2203B/323张量 · α 9点6.39→3.50→4.0-4.4无α<2 · ΔW 5对rel_delta1.95收敛未冻结) · **A/B/C 中文 HTML 报告(内联SVG) 12-22 ✅** · git 事故恢复 SUCCESS · cimi MCP 健康 · 1-bit UD-IQ1_S 下载(217G) · llama.cpp CPU 测速 · S3 调研报告 · D1+D2 全部完成 · CPU 微调工具调研 12-19 · ops relay v2 健康(PID 693857)
-                          当前动作:     第2299轮：A/B/C 闭环 · inbox 无 data 新令（RUN 366-370 均非 data）· pretrain 活(ckpt 590000✅next 592000) + relay v2 693857 / data loop 3569874 健康 · data 0 后台 I/O · 1-bit 217G 完好
+                          当前动作:     第2300轮：A/B/C 闭环 · inbox 无 data 新令（RUN 366-370 均非 data）· pretrain 活(ckpt 590000✅next 592000) + relay v2 693857 / data loop 3569874 健康 · data 0 后台 I/O · 1-bit 217G 完好
                           下一步:       等新 data 用户令；S3 分词等 S2 完成(~2027-01-03)后恢复；1-bit 保持不动；提交一律走 .23 代理 + GIT_INDEX_FILE 隔离 index
                         阻塞:         无
 ```
