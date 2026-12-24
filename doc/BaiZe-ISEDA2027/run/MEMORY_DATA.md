@@ -2,6 +2,8 @@
 
 WAITING: 0
 
+> ✅ **第2284轮 · 12-24 11:41 · 例行巡检（无 data 新令）**：A/B/C 报告闭环 · data **0 后台 I/O**（无 tokenize/pre_blend/gen_blend/ckpt_exp 进程；pgrep 命中仅 pretrain 自身 `pretrain_launcher.py` cmdline 含 pre-blend 路径，非 data 分词）· relay v2 **693857** ppid=1 健康（etime 7-16:51 单实例）/ data loop **3569874** ppid=1 健康（etime 3-02:20）· **inbox 无 data 新令**（RUN 370=vision hf_iter_580000 重跑、RUN 369=posttrain 580k 通知、RUN 368=posttrain 蒸馏用强模型、RUN 367=posttrain 570k；.last_run_id=366 / .12=.17=370），data 只读不越界 · 1-bit UD-IQ1_S **完好**（217G · 5 shard · 0 .incomplete）· pretrain 活（`nemo_experiments/baize2b/checkpoints/` 最新 `iter_0588000` ✅ `latest_checkpointed_iteration=588000` next 590000）· disk train 90%/user 81%/inference 40% · git HEAD==origin/main（0/0），他线脏文件不碰。设 WAITING:0。
+
 > ✅ **第2283轮 · 12-24 11:35 · 例行巡检（无 data 新令）**：A/B/C 报告闭环 · data **0 后台 I/O**（无 tokenize/pre_blend/gen_blend/ckpt_exp 进程；pgrep 命中仅 pretrain 自身 `pt_data_worker`/sglang detokenizer，非 data 分词）· relay v2 **693857** ppid=1 健康（etime 7-16:47 单实例）/ data loop **3569874** ppid=1 健康（etime 3-02:16）· **inbox 无 data 新令**（RUN 370=vision hf_iter_580000 重跑、RUN 369=posttrain 580k 通知、RUN 368=posttrain 蒸馏用强模型、RUN 367=posttrain 570k；.last_run_id=366 / .12=.17=370），data 只读不越界 · 1-bit UD-IQ1_S **完好**（217G · 0 .incomplete）· pretrain 活（rank0=.12 2003902 torchrun 双机，`checkpoints/` 最新 `iter_0588000` ✅ next 590000）· disk train 90%/user 81%/inference 40% · git 本地 ahead 1 behind 5（他线分叉非 data），worktree 隔离提交只推本线。设 WAITING:0。
 
 > 📦 第2253~2281轮例行巡检已并入归档（`daily-memories-data/2026-12-24.md`，状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857 ppid=1/loop 3569874 ppid=1 健康 · inbox RUN 367-370 非 data · 1-bit UD-IQ1_S 217G · ckpt 588000 ✅ next 590000 · disk 90/81/40）。
