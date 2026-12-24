@@ -1,7 +1,7 @@
   WAITING: 0
 
-> 🚀 opencode session 2026-12-25 06:5x · **心跳·全部任务已完成 · 无新 inbox 令**：
-> inbox 最新 = RUN_ID 370（580k MLLM，已交付 ✅），无新 vision 令。GPU7 空闲（0 MiB），GPU4-6 posttrain SFT 100%，GPU0-3 root sglang idle（0% util, mem 驻留）。load~177。
+> 🚀 opencode session 2026-12-25 07:0x · **心跳·全部任务已完成 · 无新 inbox 令**：
+> inbox 最新 = RUN_ID 370（580k MLLM，已交付 ✅），无新 vision 令。GPU7 空闲（0 MiB / 45.7GB free），GPU4-6 posttrain SFT 100%，GPU0-3 root sglang idle（0% util, mem 驻留 ~45GB/卡）。load~184。/nas_data 16TB free。
 > research daily 2026-12-25 已阅：OV2.5（流式视频理解，参考）/ Data Foundations / AnaGlyph / Winograd 均无直接可执行建议（vision 显式无）。
 > **全部活跃令仍 ✅**：580k MLLM ✅ · 480k MLLM ✅ · L2 六集 ✅ · SWE-bench Mini ✅ · 新评测集调研 ✅。**WAITING: 0**。
 
