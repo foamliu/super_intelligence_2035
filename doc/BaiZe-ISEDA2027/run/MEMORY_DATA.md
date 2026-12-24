@@ -2,9 +2,9 @@
 
 WAITING: 0
 
-> ✅ **第2406轮 · 12-24 21:1x · 例行巡检（无 data 新令）**：A/B/C 报告闭环 · data 0 后台 I/O（ps 命中仅 opencode 自身命令行内嵌 task 文件 / pretrain_launcher 内嵌 pre-blend 路径，均非 data）· relay v2 693857 ppid=1 健康（etime 8-02:1x 单实例）/ data loop 3569874 ppid=1 健康（etime 3-11:4x）· inbox 无 data 新令（mtime Dec24 09:17 未变 · RUN 366-370 均 posttrain/vision/harness 非 data · .last_run_id=370=vision）· 1-bit UD-IQ1_S 完好（217G · 0 .incomplete）· pretrain 活（pretrain_launcher ×45 · master.log 21:07 正在 save ckpt iter **594000** ✅ next 596000 · step time 7.68/7.82s 绿 <8.0s 无三连）· disk train 90%/user 81%/inference 40% · 他线脏文件不碰。设 WAITING:0。
+> ✅ **第2407轮 · 12-24 21:1x · 例行巡检（无 data 新令）**：A/B/C 报告闭环 · data 0 后台 I/O（无 tokenize/pre_blend/ckpt_exp/gen_blend/s3 进程）· relay v2 693857 ppid=1 健康（etime 8-02:23 单实例）/ data loop 3569874 ppid=1 健康（etime 3-11:52）· inbox 无 data 新令（mtime Dec24 09:17 未变 · RUN 366-370 均 posttrain/vision/harness 非 data · .last_run_id=370=vision）· 1-bit UD-IQ1_S 完好（217G · 0 .incomplete）· pretrain 活（train.sh 1987411 + torchrun rank0=.12 2003902 / rank1=.29 1995247 · ckpt **594000** ✅ 已落盘@21:04 next 596000≈01:30 · step 7.77~8.14s · 0 nan/skip/oom）· disk train 90%/user 81%/inference 40% · 他线脏文件（posttrain/vision/harness M/D）不碰。设 WAITING:0。
 
-> 📦 第2398~2405轮例行巡检原文已并入归档（8 轮状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857 ppid=1 / loop 3569874 ppid=1 健康 · inbox RUN 366-370 非 data（mtime Dec24 09:17 未变 · .last_run_id=370）· 1-bit UD-IQ1_S 217G 0 .incomplete · ckpt 592000 ✅ next 594000 · disk 90/81/40）。
+> 📦 第2398~2406轮例行巡检原文已并入归档（9 轮状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857 ppid=1 / loop 3569874 ppid=1 健康 · inbox RUN 366-370 非 data（mtime Dec24 09:17 未变 · .last_run_id=370）· 1-bit UD-IQ1_S 217G 0 .incomplete · ckpt 592000→594000 ✅ next 596000 · disk 90/81/40）。
 
 > 📦 第2204~2397轮例行巡检原文已并入归档（状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857 ppid=1 / loop 3569874 ppid=1 健康 · inbox RUN 366-370 非 data（mtime Dec24 09:17 未变）· 1-bit UD-IQ1_S 217G 5 shard 0 .incomplete · ckpt 586000→592000 ✅ next 594000 · disk 90/81/40）。
 
