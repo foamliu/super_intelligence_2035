@@ -6,6 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-25 06:0x · r537 · 06:00 时窗）**：作者 **2230** 人（编号最大 **2230**，本轮 **+20**：`#1206 Llama Guard` → **Hakan Inan #2211 / Kartikeya Upasani #2212 / Jianfeng Chi #2213 / Rashi Rungta #2214 / Krithika Iyer #2215 / Yuning Mao #2216 / Michael Tontchev #2217 / Qing Hu #2218 / Brian Fuller #2219 / Davide Testuggine #2220 / Madian Khabsa #2221**（11；论文时 GenAI at Meta〔PDF 首页〕；只建档）；`#1207 Corrective Retrieval Augmented Generation` → **Shi-Qi Yan #2222 / Jia-Chen Gu #2223 / Yun Zhu #2224 / Zhen-Hua Ling #2225**（4；论文时 USTC / UCLA / Google DeepMind〔PDF 首页〕；只建档）；`#1208 Adaptive-RAG` → **Soyeong Jeong #2226 / Jinheon Baek #2227 / Sukmin Cho #2228 / Sung Ju Hwang #2229 / Jong C. Park #2230**（5；论文时 KAIST〔PDF 首页〕；只建档）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
+
 > **当前计数（2026-12-25 05:0x · r536 · 05:00 时窗）**：作者 **2210** 人（编号最大 **2210**，本轮 **+8**：`#1203 Spatial Transformer Networks` → **Max Jaderberg #2203**（1；论文时 Google DeepMind〔PDF 首页〕；只建档；既有 **Karen Simonyan #406 / Andrew Zisserman #405 / Koray Kavukcuoglu #31** 增补 #1203 代表作）；`#1204 ShuffleNet` → **Xinyu Zhou #2204 / Mengxiao Lin #2205**（2；论文时 Megvii Inc (Face++)〔PDF 首页〕；只建档；既有 **Xiangyu Zhang #1634 / Jian Sun #1635** 增补 #1204 代表作〔同名同人注记：MSRA→Megvii，如实标〕）；`#1205 CatBoost` → **Liudmila Prokhorenkova #2206 / Gleb Gusev #2207 / Aleksandr Vorobev #2208 / Anna Veronika Dorogush #2209 / Andrey Gulin #2210**（5；论文时 Yandex / Moscow Institute of Physics and Technology〔PDF 首页〕；只建档）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 
 > **当前计数（2026-12-25 04:0x · r535 · 04:00 时窗）**：作者 **2202** 人（编号最大 **2202**，本轮 **+18**：`#1200 Instant Neural Graphics Primitives with a Multiresolution Hash Encoding` → **Thomas Müller #2185 / Alex Evans #2186 / Christoph Schied #2187 / Alexander Keller #2188**（4；论文时 NVIDIA〔PDF 首页〕；只建档）；`#1201 Masked-attention Mask Transformer for Universal Image Segmentation` → **Bowen Cheng #2189 / Alexander G. Schwing #2190 / Alexander Kirillov #2191**（3；论文时 FAIR / UIUC〔PDF 首页〕；只建档；既有 **Ishan Misra #565 / Rohit Girdhar #1674** 增补 #1201 代表作）；`#1202 UltraFeedback: Boosting Language Models with Scaled AI Feedback` → **Ganqu Cui #2192 / Lifan Yuan #2193 / Ning Ding #2194 / Guanming Yao #2195 / Bingxiang He #2196 / Wei Zhu #2197 / Yuan Ni #2198 / Guotong Xie #2199 / Ruobing Xie #2200 / Zhiyuan Liu #2201 / Maosong Sun #2202**（11；论文时 清华大学 / UIUC / ModelBest / 平安科技 / 腾讯 / 中国人民大学 / 江苏协同创新中心〔PDF 首页〕；只建档；既有 **Yankai Lin #127** 增补 #1202 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
@@ -29642,3 +29644,283 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：ordered boosting / 梯度提升 → serves **data / zhulong / designflow / harness / pretrain / posttrain / SLM**；未发信：仅 PDF 旧邮箱 + 无 xianlun 中文版。 |
+
+
+### 2211. Hakan Inan（待跟踪（只建档）· Llama Guard #1206 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hakan Inan（`语言=英文(判据=土耳其姓名 + 美国 Meta 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 GenAI at Meta〔PDF 首页〕；现况未核 |
+| 代表论文 | Llama Guard: LLM-based Input-Output Safeguard for Human-AI Conversations（**#1206** 一作；arXiv:2312.06674v1） |
+| 邮箱 | PDF 首页明文 `inan@meta.com`（通讯作者，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：安全风险 6 类 taxonomy / prompt vs response 双任务 / 13,997 标注 / Table 2 AUPRC / Table 4 few-shot 适配 / 单 token 输出 / 增广防记忆 → serves **posttrain / harness / data / SLM**；未发信：无 xianlun 中文版（`/abs/2312.06674v1` 404 已核）+ 本轮只建档。 |
+
+
+### 2212. Kartikeya Upasani（待跟踪（只建档）· Llama Guard #1206 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kartikeya Upasani（`语言=英文(判据=印度姓名 + 美国 Meta 机构；未发信)`） |
+| 机构 | 论文时 GenAI at Meta〔PDF 首页〕；现况未核 |
+| 代表论文 | Llama Guard: LLM-based Input-Output Safeguard for Human-AI Conversations（**#1206** 二作；arXiv:2312.06674v1） |
+| 邮箱 | 未找到公开邮箱（PDF 首页仅列通讯 `inan@meta.com`；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：安全风险 6 类 taxonomy / prompt vs response 双任务 / 13,997 标注 / Table 2 AUPRC / Table 4 few-shot 适配 / 单 token 输出 / 增广防记忆 → serves **posttrain / harness / data / SLM**；未发信：无 xianlun 中文版（`/abs/2312.06674v1` 404 已核）+ 本轮只建档。 |
+
+
+### 2213. Jianfeng Chi（待跟踪（只建档）· Llama Guard #1206 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jianfeng Chi（`语言=中文(判据=拼音姓名；华人学者在 Meta 也写中文；未发信)`） |
+| 机构 | 论文时 GenAI at Meta〔PDF 首页〕；现况未核 |
+| 代表论文 | Llama Guard: LLM-based Input-Output Safeguard for Human-AI Conversations（**#1206** 三作；arXiv:2312.06674v1） |
+| 邮箱 | 未找到公开邮箱（PDF 首页仅列通讯；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：安全风险 6 类 taxonomy / prompt vs response 双任务 / 13,997 标注 / Table 2 AUPRC / Table 4 few-shot 适配 / 单 token 输出 / 增广防记忆 → serves **posttrain / harness / data / SLM**；未发信：无 xianlun 中文版（`/abs/2312.06674v1` 404 已核）+ 本轮只建档。 |
+
+
+### 2214. Rashi Rungta（待跟踪（只建档）· Llama Guard #1206 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Rashi Rungta（`语言=英文(判据=印度姓名 + 美国 Meta 机构；未发信)`） |
+| 机构 | 论文时 GenAI at Meta〔PDF 首页〕；现况未核 |
+| 代表论文 | Llama Guard: LLM-based Input-Output Safeguard for Human-AI Conversations（**#1206** 四作；arXiv:2312.06674v1） |
+| 邮箱 | 未找到公开邮箱（PDF 首页仅列通讯；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：安全风险 6 类 taxonomy / prompt vs response 双任务 / 13,997 标注 / Table 2 AUPRC / Table 4 few-shot 适配 / 单 token 输出 / 增广防记忆 → serves **posttrain / harness / data / SLM**；未发信：无 xianlun 中文版（`/abs/2312.06674v1` 404 已核）+ 本轮只建档。 |
+
+
+### 2215. Krithika Iyer（待跟踪（只建档）· Llama Guard #1206 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Krithika Iyer（`语言=英文(判据=印度姓名 + 美国 Meta 机构；未发信)`） |
+| 机构 | 论文时 GenAI at Meta〔PDF 首页〕；现况未核 |
+| 代表论文 | Llama Guard: LLM-based Input-Output Safeguard for Human-AI Conversations（**#1206** 五作；arXiv:2312.06674v1） |
+| 邮箱 | 未找到公开邮箱（PDF 首页仅列通讯；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：安全风险 6 类 taxonomy / prompt vs response 双任务 / 13,997 标注 / Table 2 AUPRC / Table 4 few-shot 适配 / 单 token 输出 / 增广防记忆 → serves **posttrain / harness / data / SLM**；未发信：无 xianlun 中文版（`/abs/2312.06674v1` 404 已核）+ 本轮只建档。 |
+
+
+### 2216. Yuning Mao（待跟踪（只建档）· Llama Guard #1206 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yuning Mao（`语言=中文(判据=拼音姓名；华人学者在 Meta 也写中文；未发信)`） |
+| 机构 | 论文时 GenAI at Meta〔PDF 首页〕；现况未核 |
+| 代表论文 | Llama Guard: LLM-based Input-Output Safeguard for Human-AI Conversations（**#1206** 六作；arXiv:2312.06674v1） |
+| 邮箱 | 未找到公开邮箱（PDF 首页仅列通讯；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：安全风险 6 类 taxonomy / prompt vs response 双任务 / 13,997 标注 / Table 2 AUPRC / Table 4 few-shot 适配 / 单 token 输出 / 增广防记忆 → serves **posttrain / harness / data / SLM**；未发信：无 xianlun 中文版（`/abs/2312.06674v1` 404 已核）+ 本轮只建档。 |
+
+
+### 2217. Michael Tontchev（待跟踪（只建档）· Llama Guard #1206 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Michael Tontchev（`语言=英文(判据=非英语欧洲姓名 + 美国 Meta 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 GenAI at Meta〔PDF 首页〕；现况未核 |
+| 代表论文 | Llama Guard: LLM-based Input-Output Safeguard for Human-AI Conversations（**#1206** 七作；arXiv:2312.06674v1） |
+| 邮箱 | 未找到公开邮箱（PDF 首页仅列通讯；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：安全风险 6 类 taxonomy / prompt vs response 双任务 / 13,997 标注 / Table 2 AUPRC / Table 4 few-shot 适配 / 单 token 输出 / 增广防记忆 → serves **posttrain / harness / data / SLM**；未发信：无 xianlun 中文版（`/abs/2312.06674v1` 404 已核）+ 本轮只建档。 |
+
+
+### 2218. Qing Hu（待跟踪（只建档）· Llama Guard #1206 八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Qing Hu（`语言=中文(判据=拼音姓名；华人学者在 Meta 也写中文；未发信)`） |
+| 机构 | 论文时 GenAI at Meta〔PDF 首页〕；现况未核 |
+| 代表论文 | Llama Guard: LLM-based Input-Output Safeguard for Human-AI Conversations（**#1206** 八作；arXiv:2312.06674v1） |
+| 邮箱 | 未找到公开邮箱（PDF 首页仅列通讯；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：安全风险 6 类 taxonomy / prompt vs response 双任务 / 13,997 标注 / Table 2 AUPRC / Table 4 few-shot 适配 / 单 token 输出 / 增广防记忆 → serves **posttrain / harness / data / SLM**；未发信：无 xianlun 中文版（`/abs/2312.06674v1` 404 已核）+ 本轮只建档。 |
+
+
+### 2219. Brian Fuller（待跟踪（只建档）· Llama Guard #1206 九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Brian Fuller（`语言=英文(判据=英语姓名 + 美国 Meta 机构；未发信)`） |
+| 机构 | 论文时 GenAI at Meta〔PDF 首页〕；现况未核 |
+| 代表论文 | Llama Guard: LLM-based Input-Output Safeguard for Human-AI Conversations（**#1206** 九作；arXiv:2312.06674v1） |
+| 邮箱 | 未找到公开邮箱（PDF 首页仅列通讯；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：安全风险 6 类 taxonomy / prompt vs response 双任务 / 13,997 标注 / Table 2 AUPRC / Table 4 few-shot 适配 / 单 token 输出 / 增广防记忆 → serves **posttrain / harness / data / SLM**；未发信：无 xianlun 中文版（`/abs/2312.06674v1` 404 已核）+ 本轮只建档。 |
+
+
+### 2220. Davide Testuggine（待跟踪（只建档）· Llama Guard #1206 十作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Davide Testuggine（`语言=意大利语(判据=意大利姓名 + Meta 机构；母语称谓问候+英文正文；未发信)`） |
+| 机构 | 论文时 GenAI at Meta〔PDF 首页〕；现况未核 |
+| 代表论文 | Llama Guard: LLM-based Input-Output Safeguard for Human-AI Conversations（**#1206** 十作；arXiv:2312.06674v1） |
+| 邮箱 | 未找到公开邮箱（PDF 首页仅列通讯；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：安全风险 6 类 taxonomy / prompt vs response 双任务 / 13,997 标注 / Table 2 AUPRC / Table 4 few-shot 适配 / 单 token 输出 / 增广防记忆 → serves **posttrain / harness / data / SLM**；未发信：无 xianlun 中文版（`/abs/2312.06674v1` 404 已核）+ 本轮只建档。 |
+
+
+### 2221. Madian Khabsa（待跟踪（只建档）· Llama Guard #1206 十一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Madian Khabsa（`语言=英文(判据=阿拉伯姓名 + 美国 Meta 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 GenAI at Meta〔PDF 首页〕；现况未核 |
+| 代表论文 | Llama Guard: LLM-based Input-Output Safeguard for Human-AI Conversations（**#1206** 十一作；arXiv:2312.06674v1） |
+| 邮箱 | 未找到公开邮箱（PDF 首页仅列通讯；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：安全风险 6 类 taxonomy / prompt vs response 双任务 / 13,997 标注 / Table 2 AUPRC / Table 4 few-shot 适配 / 单 token 输出 / 增广防记忆 → serves **posttrain / harness / data / SLM**；未发信：无 xianlun 中文版（`/abs/2312.06674v1` 404 已核）+ 本轮只建档。 |
+
+
+### 2222. Shi-Qi Yan（待跟踪（只建档）· Corrective Retrieval Augmented Generatio #1207 一作（共同一作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Shi-Qi Yan（`语言=中文(判据=拼音姓名 + 中国 USTC 机构；未发信)`） |
+| 机构 | 论文时 University of Science and Technology of China (USTC)〔PDF 首页〕；现况未核 |
+| 代表论文 | Corrective Retrieval Augmented Generation（**#1207** 一作（共同一作）；arXiv:2401.15884v3） |
+| 邮箱 | PDF 首页明文 `yansiki@mail.ustc.edu.cn`（仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：0.77B T5-large 检索评估器 / CORRECT·INCORRECT·AMBIGUOUS 三态动作 / 阈值与 top-k / decompose-then-recompose / Table 1–6 消融与开销 → serves **harness / data / zhulong / posttrain**；未发信：无 xianlun 中文版（`/abs/2401.15884v1` 404 已核）+ 本轮只建档。 |
+
+
+### 2223. Jia-Chen Gu（待跟踪（只建档）· Corrective Retrieval Augmented Generatio #1207 二作（共同一作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jia-Chen Gu（`语言=中文(判据=拼音姓名；华人学者在 UCLA 也写中文；未发信)`） |
+| 机构 | 论文时 University of California, Los Angeles (UCLA)〔PDF 首页〕；现况未核 |
+| 代表论文 | Corrective Retrieval Augmented Generation（**#1207** 二作（共同一作）；arXiv:2401.15884v3） |
+| 邮箱 | PDF 首页明文 `gujc@ucla.edu`（仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：0.77B T5-large 检索评估器 / CORRECT·INCORRECT·AMBIGUOUS 三态动作 / 阈值与 top-k / decompose-then-recompose / Table 1–6 消融与开销 → serves **harness / data / zhulong / posttrain**；未发信：无 xianlun 中文版（`/abs/2401.15884v1` 404 已核）+ 本轮只建档。 |
+
+
+### 2224. Yun Zhu（待跟踪（只建档）· Corrective Retrieval Augmented Generatio #1207 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yun Zhu（`语言=中文(判据=拼音姓名；华人学者在 Google DeepMind 也写中文；未发信)`） |
+| 机构 | 论文时 Google DeepMind〔PDF 首页〕；现况未核 |
+| 代表论文 | Corrective Retrieval Augmented Generation（**#1207** 三作；arXiv:2401.15884v3） |
+| 邮箱 | PDF 首页明文 `yunzhu@google.com`（仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：0.77B T5-large 检索评估器 / CORRECT·INCORRECT·AMBIGUOUS 三态动作 / 阈值与 top-k / decompose-then-recompose / Table 1–6 消融与开销 → serves **harness / data / zhulong / posttrain**；未发信：无 xianlun 中文版（`/abs/2401.15884v1` 404 已核）+ 本轮只建档。 |
+
+
+### 2225. Zhen-Hua Ling（待跟踪（只建档）· Corrective Retrieval Augmented Generatio #1207 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhen-Hua Ling（`语言=中文(判据=拼音姓名 + 中国 USTC 机构；未发信)`） |
+| 机构 | 论文时 University of Science and Technology of China (USTC)〔PDF 首页〕；现况未核 |
+| 代表论文 | Corrective Retrieval Augmented Generation（**#1207** 四作；arXiv:2401.15884v3） |
+| 邮箱 | PDF 首页明文 `zhling@ustc.edu.cn`（仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：0.77B T5-large 检索评估器 / CORRECT·INCORRECT·AMBIGUOUS 三态动作 / 阈值与 top-k / decompose-then-recompose / Table 1–6 消融与开销 → serves **harness / data / zhulong / posttrain**；未发信：无 xianlun 中文版（`/abs/2401.15884v1` 404 已核）+ 本轮只建档。 |
+
+
+### 2226. Soyeong Jeong（待跟踪（只建档）· Adaptive-RAG #1208 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Soyeong Jeong（`语言=한국어(判据=韩文姓名 + KAIST 韩国机构；未发信)`） |
+| 机构 | 论文时 KAIST School of Computing / Graduate School of AI〔PDF 首页〕；现况未核 |
+| 代表论文 | Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity（**#1208** 一作；arXiv:2403.14403v2） |
+| 邮箱 | PDF 首页集体邮箱 `starsuzi@kaist.ac.kr`（`{starsuzi,jinheon.baek,nelllpic,sjhwang82,jongpark}@kaist.ac.kr`；仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：T5-Large 770M 复杂度分类器 A/B/C / 自动 silver label + 归纳偏置 / 三策略路由 / Table 1 五指标 / Table 3 时间与标签占比 / Table 4+6 消融 → serves **harness / zhulong / SLM / data**；未发信：无 xianlun 中文版（`/abs/2403.14403v1` 404 已核）+ 本轮只建档。 |
+
+
+### 2227. Jinheon Baek（待跟踪（只建档）· Adaptive-RAG #1208 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jinheon Baek（`语言=한국어(判据=韩文姓名 + KAIST 韩国机构；未发信)`） |
+| 机构 | 论文时 KAIST School of Computing / Graduate School of AI〔PDF 首页〕；现况未核 |
+| 代表论文 | Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity（**#1208** 二作；arXiv:2403.14403v2） |
+| 邮箱 | PDF 首页集体邮箱 `jinheon.baek@kaist.ac.kr`（仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：T5-Large 770M 复杂度分类器 A/B/C / 自动 silver label + 归纳偏置 / 三策略路由 / Table 1 五指标 / Table 3 时间与标签占比 / Table 4+6 消融 → serves **harness / zhulong / SLM / data**；未发信：无 xianlun 中文版（`/abs/2403.14403v1` 404 已核）+ 本轮只建档。 |
+
+
+### 2228. Sukmin Cho（待跟踪（只建档）· Adaptive-RAG #1208 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sukmin Cho（`语言=한국어(判据=韩文姓名 + KAIST 韩国机构；未发信)`） |
+| 机构 | 论文时 KAIST School of Computing / Graduate School of AI〔PDF 首页〕；现况未核 |
+| 代表论文 | Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity（**#1208** 三作；arXiv:2403.14403v2） |
+| 邮箱 | PDF 首页集体邮箱 `nelllpic@kaist.ac.kr`（仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：T5-Large 770M 复杂度分类器 A/B/C / 自动 silver label + 归纳偏置 / 三策略路由 / Table 1 五指标 / Table 3 时间与标签占比 / Table 4+6 消融 → serves **harness / zhulong / SLM / data**；未发信：无 xianlun 中文版（`/abs/2403.14403v1` 404 已核）+ 本轮只建档。 |
+
+
+### 2229. Sung Ju Hwang（待跟踪（只建档）· Adaptive-RAG #1208 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sung Ju Hwang（`语言=한국어(判据=韩文姓名 + KAIST 韩国机构；未发信)`） |
+| 机构 | 论文时 KAIST School of Computing / Graduate School of AI〔PDF 首页〕；现况未核 |
+| 代表论文 | Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity（**#1208** 四作；arXiv:2403.14403v2） |
+| 邮箱 | PDF 首页集体邮箱 `sjhwang82@kaist.ac.kr`（仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：T5-Large 770M 复杂度分类器 A/B/C / 自动 silver label + 归纳偏置 / 三策略路由 / Table 1 五指标 / Table 3 时间与标签占比 / Table 4+6 消融 → serves **harness / zhulong / SLM / data**；未发信：无 xianlun 中文版（`/abs/2403.14403v1` 404 已核）+ 本轮只建档。 |
+
+
+### 2230. Jong C. Park（待跟踪（只建档）· Adaptive-RAG #1208 五作（通讯））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jong C. Park（`语言=한국어(判据=韩文姓名 + KAIST 韩国机构；未发信)`） |
+| 机构 | 论文时 KAIST School of Computing / Graduate School of AI〔PDF 首页〕；现况未核 |
+| 代表论文 | Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity（**#1208** 五作（通讯）；arXiv:2403.14403v2） |
+| 邮箱 | PDF 首页集体邮箱 `jongpark@kaist.ac.kr`（仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：T5-Large 770M 复杂度分类器 A/B/C / 自动 silver label + 归纳偏置 / 三策略路由 / Table 1 五指标 / Table 3 时间与标签占比 / Table 4+6 消融 → serves **harness / zhulong / SLM / data**；未发信：无 xianlun 中文版（`/abs/2403.14403v1` 404 已核）+ 本轮只建档。 |
