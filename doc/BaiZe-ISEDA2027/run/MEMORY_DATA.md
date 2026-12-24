@@ -2,9 +2,9 @@
 
 WAITING: 0
 
-> ✅ **第2307轮 · 12-24 13:3x · 例行巡检（无 data 新令）**：A/B/C 报告闭环 · data **0 后台 I/O**（ps 扫 pre_blend/gen_blend/tokenize/ckpt_exp 均 0）· relay v2 **693857** ppid=1 健康（etime 7-18:38 单实例 ops_relay_v2.sh）/ data loop **3569874** ppid=1 健康（etime 3-04:07）· **inbox 无 data 新令**（首块 RUN 370=vision hf_iter_580000 重跑、369/368/367 均 posttrain 非 data，.last_run_id.12=370，mtime 09:17 未变）· 1-bit UD-IQ1_S **完好**（`/nas_inference/app.e0031982/unsloth_DeepSeek-V4.1-Flash-1214-GGUF` 217G）· pretrain 活（torchrun rank0 **2003902** + rank1 ssh **1995247**，17 天，`--train-iters 700000`，ckpt iter_0590000 ✅ next 592000）· disk train 90%/user 81%/inference 40% · git fetch 后 HEAD==origin/main（5369b7d918，0/0），他线脏文件不碰。设 WAITING:0。
+> ✅ **第2308轮 · 12-24 13:32 · 例行巡检（无 data 新令）**：A/B/C 报告闭环 · data **0 后台 I/O**（ps 扫 pre_blend/gen_blend/tokenize/ckpt_exp 均 0，仅命中 pretrain_launcher 非 data）· relay v2 **693857** ppid=1 健康（etime 7-18:43 单实例 ops_relay_v2.sh）/ data loop **3569874** ppid=1 健康（etime 3-04:12）· **inbox 无 data 新令**（mtime 09:17 未变，首块 hf_iter_580000=vision/posttrain 通知非 data，.last_run_id.12=370）· 1-bit UD-IQ1_S **完好**（`/nas_inference/app.e0031982/unsloth_DeepSeek-V4.1-Flash-1214-GGUF` 217G）· pretrain 活（`--train-iters 700000`，latest_checkpointed_iteration=**590000** ✅ next 592000）· disk train 90%/user 81%/inference 40% · git fetch 后 HEAD==origin/main（0/0），他线脏文件不碰。设 WAITING:0。
 
-> 📦 第2305/2306轮例行巡检已并入归档（`daily-memories-data/2026-12-24.md`，状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857 ppid=1 / loop 3569874 ppid=1 健康 · inbox RUN 367-370 非 data（.last_run_id.12=370，mtime 09:17 未变）· 1-bit UD-IQ1_S 217G · pretrain 活 ckpt 590000 ✅ next 592000 · disk 90/81/40）。
+> 📦 第2305~2307轮例行巡检已并入归档（`daily-memories-data/2026-12-24.md`，状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857 ppid=1 / loop 3569874 ppid=1 健康 · inbox RUN 367-370 非 data（.last_run_id.12=370，mtime 09:17 未变）· 1-bit UD-IQ1_S 217G · pretrain 活 ckpt 590000 ✅ next 592000 · disk 90/81/40）。
 
 > 📦 第2301~2303轮例行巡检已并入归档（`daily-memories-data/2026-12-24.md`，状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857 ppid=1 / loop 3569874 ppid=1 健康 · inbox RUN 367-370 非 data（.last_run_id 已消费）· 1-bit UD-IQ1_S 217G 0 .incomplete · pretrain 活 ckpt 590000 ✅ next 592000 · disk 90/81/40）。
 
