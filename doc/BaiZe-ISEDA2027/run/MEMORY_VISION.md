@@ -1,16 +1,16 @@
   WAITING: 0
 
-> 🚀 opencode session 2026-12-25 00:0x · **🔴 580k MLLM pipeline · Stage 1 ✅ → Stage 1.5 ✅ → Stage 2.0 训练中 (step 78.6K/150K, 52.4%, ~3.9 samples/s)**：
+> 🚀 opencode session 2026-12-25 00:1x · **🔴 580k MLLM pipeline · Stage 1 ✅ → Stage 1.5 ✅ → Stage 2.0 训练中 (step 82.4K/150K, 54.9%, ~3.9 samples/s)**：
 > **任务**：用新 ckpt `hf_iter_580000` 重跑 3 阶段 MLLM 训练 + 全评测，与 480k 对比（inbox RUN_ID 370）。
-> **Pipeline**: `baize2b_mllm_580k/run_pipeline_580k.sh` (PID 3349799, alive)。Stage 2 train.py PID 3874828 (alive, GPU7 100%)。
+> **Pipeline**: `baize2b_mllm_580k/run_pipeline_580k.sh` (PID 3349799, alive, etimes 13.4h)。Stage 2 train.py PID 3874828 (alive, GPU7 87%)。
 > **Stage 1 ✅**: checkpoint-11994, loss 3.48, ~1.9h, 4.0 samples/s。
 > **Stage 1.5 ✅**: checkpoint-59000, final loss 1.75, ~5.4h, 3.2 s/s。
-> **Stage 2.0 训练中**: step 78,550/150K (52.4%), ~3.9 samples/s (ckpt-78k 已存), GPU7=25GB/84%。loss 0.004-2.46 (noisy, 正常), LR 9.26e-06。
-> **ETA**: (150K-78.6K)/3.9 ≈ 5.1h → ~Dec 25 05:00 → Eval ~2-3h → **Total ETA ~Dec 25 07:00-08:00**。
+> **Stage 2.0 训练中**: step 82,350/150K (54.9%), ~3.9 samples/s (ckpt-82k 已存 @00:15), GPU7=21GB/87%。loss 0.01-2.4 (noisy, 正常), LR 8.47e-06。ckpt 间隔 2000 步 ≈ 8m13s。
+> **ETA**: (150K-82.4K)/4.06 steps/s ≈ 4.6h → ~Dec 25 05:00 → Eval ~2-3h → **Total ETA ~Dec 25 07:00-08:00**。
 > **480k 基线**：Stage 2: MMStar 34%/TextVQA 47%/MMBench 33%/VQAv2 67%/WaveView 4.17%。Stage 1.5: MMStar 39%/TextVQA 31%/MMBench 13%/VQAv2 27%/WaveView 10%。
 > **Pipeline 全自动**：Stage 1 → 1.5 → 2 → Eval (5 bench + WaveView ×2 stages) → Report。无需人工干预。
-> **GPU**：0-3=root sglang · 4-6=posttrain SFT (100%) · 7=vision Stage2.0 (84%)。load~176 · RAM 666GB avail · /nas_data 16TB free。
-> **无新 inbox 令**（RUN_ID 370 仍在执行中）。research daily 12-24 有 vision 相关条目（Looped ConvNeXt 参数匹配对照 / 8-bit 量化方案），作输入参考暂无可执行动作。**WAITING: 0**。
+> **GPU**：0-3=root sglang · 4-6=posttrain SFT (100%) · 7=vision Stage2.0 (87%)。load~176 · RAM 666GB avail · /nas_data 16TB free。
+> **无新 inbox 令**（RUN_ID 370 仍在执行中, inbox mtime 未变）。research daily 12-24 有 vision 相关条目（Looped ConvNeXt 参数匹配对照 / 8-bit 量化方案），作输入参考暂无可执行动作。**WAITING: 0**。
 
 
 > 📦 12-21–12-24 的逐次心跳已归档至 `daily-memories-vision/2026-12-21.md` ~ `2026-12-24.md`。MEMORY 仅保留最新心跳 + 关键交付节点。
@@ -74,10 +74,10 @@
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | **🔴 580k MLLM pipeline · Stage 2.0 训练中 (step 78.6K/150K, 52.4%, ~3.9 samples/s) · 12-21 用户令·480k MLLM 全部交付 ✅** |
+| PHASE | **🔴 580k MLLM pipeline · Stage 2.0 训练中 (step 82.4K/150K, 54.9%, ~3.9 samples/s) · 12-21 用户令·480k MLLM 全部交付 ✅** |
 | WAITING | 0 |
 | 已完成 | **580k Stage 1+1.5 ✅** · **480k 三阶段+评测 ✅** · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
-| 当前动作 | 580k Stage 2.0 训练中 (PID 3874828, step 78.6K/150K, LoRA r=64, lr 9.26e-06, ~3.9 samples/s, GPU7=25GB/84%)。 |
+| 当前动作 | 580k Stage 2.0 训练中 (PID 3874828, step 82.4K/150K, LoRA r=64, lr 8.47e-06, ~3.9 samples/s, GPU7=21GB/87%)。 |
 | 下一步 | Stage 2.0 (~150K, ~5.1h) → 全评测 (5 bench + WaveView ×2) → 对比报告。ETA ~Dec 25 07:00-08:00。 |
 | 阻塞 | 无。 |
 | 更新 | **2026-12-25 00:0x**：580k Stage 2.0 step 78.6K/150K (52.4%), ~3.9 samples/s, ckpt 78k 已存 · GPU0-7 全满（0-3 sglang · 4-6 posttrain SFT · 7 vision）· /nas_data 16TB free · vision loop 运行中。 |
