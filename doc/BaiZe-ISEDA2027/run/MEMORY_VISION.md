@@ -1,9 +1,9 @@
   WAITING: 0
 
-> 🚀 opencode session 2026-12-25 07:0x · **心跳·全部任务已完成 · 无新 inbox 令**：
-> inbox 最新 = RUN_ID 370（580k MLLM，已交付 ✅），无新 vision 令。GPU7 空闲（0 MiB），GPU4-6 posttrain SFT 100%，GPU0-3 root sglang idle。load~187。
-> research daily 2026-12-25 已阅（06:39 轮已阅，本轮无新增）：OV2.5 / Data Foundations 均无直接可执行建议。
-> **全部活跃令仍 ✅**：580k MLLM ✅ · 480k MLLM ✅ · L2 六集 ✅ · SWE-bench Mini ✅。**WAITING: 0**。
+> 🚀 opencode session 2026-12-25 06:5x · **心跳·全部任务已完成 · 无新 inbox 令**：
+> inbox 最新 = RUN_ID 370（580k MLLM，已交付 ✅），无新 vision 令。GPU7 空闲（0 MiB），GPU4-6 posttrain SFT 100%，GPU0-3 root sglang idle（0% util, mem 驻留）。load~177。
+> research daily 2026-12-25 已阅：OV2.5（流式视频理解，参考）/ Data Foundations / AnaGlyph / Winograd 均无直接可执行建议（vision 显式无）。
+> **全部活跃令仍 ✅**：580k MLLM ✅ · 480k MLLM ✅ · L2 六集 ✅ · SWE-bench Mini ✅ · 新评测集调研 ✅。**WAITING: 0**。
 
 > 🚀 opencode session 2026-12-25 05:4x · **🔴 580k MLLM pipeline 全部完成 ✅ · 三阶段训练 + 4 组评测 + 对比报告交付**：
 > **任务**：用新 ckpt `hf_iter_580000` 重跑 3 阶段 MLLM 训练 + 全评测，与 480k 对比（inbox RUN_ID 370）。**全部完成**。
