@@ -5,7 +5,9 @@
 > ⚠️ **git 事故档案（12-20~12-21，磁盘物理 0 丢失）**：① data wake1057 `06f6b58303` 误删 29465 文件（data 自推 restore，我不代推）；② posttrain wake2213 `336a56c85e` 误删 24452 文件（posttrain 已推 FIX `637a4066c9` 恢复）；③ **data #1333 `be6612b1f5`（12-21）误删 27239 文件**（含全部 run/ 下 MEMORY/TASK/loop 脚本/reports）→ **本线已自推 restore 210 文件（commit `e60b1a3939`，12-21 05:3x）**；其余各线（vision/harness/data/posttrain）自推自恢复；④ 共享树多次 stuck rebase / autostash 堆积 → 一律 worktree 隔离，🚫 动共享树 rebase/stash。
 
 > **WAITING: 0**
-> 📋 **心跳（15:35·12-24·例行巡检·无新令）**：训练健康·16 卡全活（fp8 blockwise/mamba2/WSD 700k/flash，配置冻结未变）·worker line `iteration 591400/700000 elapsed 7813.4ms lr 1.0e-3 lm loss 1.4732 grad norm 0.820`（15:18:53 实测）·master log 15:34 仍在写 step 7.9-8.5s·**ckpt 590000 ✅ saved（latest_checkpointed=590000）**·next 592000 ETA~16:45·**0 nan/0 skip**·LR 1.0e-3 WSD stable·**L1 590k ✅ Avg=58.9%（35/63/60/56/40/73/84/60）**·**L2 590k gsm8k ✅8.0%·math ✅6.0% DONE（15:34:07）·humaneval 进行中（2/100）**·relay v2 693857 ✅（ppid=1·last_run_id=370·单实例·RUN370 已回执 outbox）·data loop 3569874 ✅（ppid=1·deepseek）·L1 autoq 1288663/L2 autoq 2611414 均 ppid=1·**inbox RUN 370=vision / 369+368=posttrain（非 pretrain）·无新令**·git 他线在途文件 🚫不碰。
+> 📋 **心跳（15:44·12-24·例行巡检·无新令）**：训练健康·16 卡全活（fp8 blockwise/mamba2/WSD 700k/flash，配置冻结未变）·worker 末条 `iteration 591400/700000`@15:18:53·lm loss 1.4732·grad norm 0.820·skipped=0·nan=0·LR 1.0e-3 WSD stable·master log 15:43 仍在写 step 7.76-9.05s（~8.1s 均值·L2 eval CPU 负载尖峰）·**ckpt 590000 ✅（latest=590000）·HF 590000 ✅·GGUF 590000 ✅**·next 592000 ETA~16:45·**0 nan/0 skip**·**L1 590k ✅ Avg=58.9%（35/63/60/56/40/73/84/60）**·**L2 590k gsm8k ✅8.0%·math ✅6.0% DONE·humaneval 进行中（23/100 pass@1=9/23=39.1%）**·relay v2 693857 ✅（ppid=1·last_run_id=370·RUN370 exit=0）·data loop 3569874 ✅（ppid=1·deepseek）·L1 autoq 1288663/L2 autoq 2611414/pretrain loop 2403755 均 ppid=1·**inbox RUN 370=vision / 369+368=posttrain（非 pretrain）·无新令**·git 0/0 HEAD==origin/main·他线在途文件 🚫不碰。
+
+> 📦 15:35·12-24 例行巡检心跳已归档 → daily-memories/2026-12-24.md
 
 
 
