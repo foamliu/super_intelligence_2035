@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8">
+<title>TB 2.1 arm6(英文) vs arm5(中文) · qiming · doubao</title>
+<style>
+body{font-family:-apple-system,'Segoe UI',sans-serif;margin:2rem;color:#222;max-width:1100px}
+h1{font-size:1.4rem} h2{font-size:1.1rem;margin-top:1.5rem}
+table{border-collapse:collapse;width:100%;font-size:.85rem}
+th,td{border:1px solid #ddd;padding:4px 8px;text-align:left}
+th{background:#f5f5f5} code{font-size:.8rem}
+.meta{color:#666;font-size:.8rem} .verdict{font-size:1rem;font-weight:600;margin:.5rem 0}
+.good{color:#2e7d32} .warn{color:#c62828}
+</style></head><body>
+<h1>TB 2.1 arm6（qiming 英文）vs arm5（qiming 中文）· doubao-seed-2.0-pro-cloud</h1>
+<div class="meta">生成时间 2026-12-24 08:30:05 · 模型 doubao-seed-2.0-pro-cloud · 评测集 Terminal-Bench 2.1 官方 89 题 · 唯一自变量=system prompt 语言（en 逐字等价翻译）</div>
+<div class="meta">同批 task 配对（zh vs en）· harbor 框架 QimingTB --lang en · 判分=reward 1.0</div>
+
+<h2>核心结论</h2>
+<div class="verdict">arm5 中文 Pass@1 = <b>31.3%</b>（21/67）· arm6 英文 Pass@1 = <b>33.9%</b>（20/59）· Δ = <b>+2.6pp</b></div>
+<div class="verdict">救回率 = <b>16.2%</b>（6/37，arm5 fail → arm6 pass）· 退化 3（arm5 pass → arm6 fail）</div>
+<div class="verdict">McNemar 配对：b=6 c=3 χ²=0.0 p=0.5078</div>
+<div class="verdict">判定：<span class="">语言在 TB 组不显著（McNemar p=0.5078≥0.05）</span></div>
+<div class="meta">en infra 30 题已单列（不入 Pass@1 分母）；跨轮去重（只认最新 job 目录）。</div>
+
+<h2>逐题对照表（zh vs en）</h2>
+<table><tr><th>task</th><th>zh(arm5)</th><th>en(arm6)</th></tr>
+<tr style='background:#e8f5e9'><td><code>adaptive-rejection-sampler</code></td><td>fail</td><td>pass</td></tr>
+<tr ><td><code>bn-fit-modify</code></td><td>fail</td><td>fail</td></tr>
+<tr ><td><code>break-filter-js-from-html</code></td><td>fail</td><td>fail</td></tr>
+<tr ><td><code>build-cython-ext</code></td><td>fail</td><td>fail</td></tr>
+<tr ><td><code>build-pmars</code></td><td>pass</td><td>pass</td></tr>
+<tr ><td><code>build-pov-ray</code></td><td>fail</td><td>fail</td></tr>
+<tr ><td><code>caffe-cifar-10</code></td><td>infra</td><td>infra</td></tr>
+<tr ><td><code>cancel-async-tasks</code></td><td>fail</td><td>fail</td></tr>
+<tr ><td><code>chess-best-move</code></td><td>infra</td><td>fail</td></tr>
+<tr ><td><code>circuit-fibsqrt</code></td><td>fail</td><td>fail</td></tr>
+<tr ><td><code>cobol-modernization</code></td><td>pass</td><td>pass</td></tr>
+<tr style='background:#ffebee'><td><code>code-from-image</code></td><td>pass</td><td>fail</td></tr>
+<tr ><td><code>compile-compcert</code></td><td>infra</td><td>infra</td></tr>
+<tr ><td><code>configure-git-webserver</code></td><td>fail</td><td>infra</td></tr>
+<tr ><td><code>constraints-scheduling</code></td><td>pass</td><td>pass</td></tr>
+<tr ><td><code>count-dataset-tokens</code></td><td>infra</td><td>fail</td></tr>
+<tr ><td><code>crack-7z-hash</code></td><td>infra</td><td>infra</td></tr>
+<tr style='background:#e8f5e9'><td><code>custom-memory-heap-crash</code></td><td>fail</td><td>pass</td></tr>
+<tr ><td><code>db-wal-recovery</code></td><td>fail</td><td>fail</td></tr>
+<tr ><td><code>distribution-search</code></td><td>pass</td><td>pass</td></tr>
+<tr ><td><code>dna-assembly</code></td><td>fail</td><td>fail</td></tr>
+<tr ><td><code>dna-insert</code></td><td>fail</td><td>fail</td></tr>
+<tr ><td><code>extract-elf</code></td><td>pass</td><td>pass</td></tr>
+<tr ><td><code>extract-moves-from-video</code></td><td>infra</td><td>infra</td></tr>
+<tr ><td><code>feal-differential-cryptanalysis</code></td><td>infra</td><td>infra</td></tr>
+<tr ><td><code>feal-linear-cryptanalysis</code></td><td>infra</td><td>infra</td></tr>
+<tr ><td><code>filter-js-from-html</code></td><td>fail</td><td>fail</td></tr>
+<tr ><td><code>financial-document-processor</code></td><td>fail</td><td>fail</td></tr>
+<tr ><td><code>fix-code-vulnerability</code></td><td>pass</td><td>pass</td></tr>
+<tr style='background:#e8f5e9'><td><code>fix-git</code></td><td>fail</td><td>pass</td></tr>
+<tr style='background:#ffebee'><td><code>fix-ocaml-gc</code></td><td>pass</td><td>fail</td></tr>
+<tr ><td><code>gcode-to-text</code></td><td>fail</td><td>fail</td></tr>
+<tr ><td><code>git-leak-recovery</code></td><td>pass</td><td>pass</td></tr>
+<tr ><td><code>git-multibranch</code></td><td>pass</td><td>pass</td></tr>
+<tr ><td><code>gpt2-codegolf</code></td><td>fail</td><td>fail</td></tr>
+<tr ><td><code>headless-terminal</code></td><td>fail</td><td>infra</td></tr>
+<tr ><td><code>hf-model-inference</code></td><td>infra</td><td>infra</td></tr>
+<tr ><td><code>install-windows-3.11</code></td><td>infra</td><td>fail</td></tr>
+<tr style='background:#e8f5e9'><td><code>kv-store-grpc</code></td><td>fail</td><td>pass</td></tr>
+<tr ><td><code>large-scale-text-editing</code></td><td>pass</td><td>pass</td></tr>
+<tr ><td><code>largest-eigenval</code></td><td>pass</td><td>infra</td></tr>
+<tr ><td><code>llm-inference-batching-scheduler</code></td><td>infra</td><td>fail</td></tr>
+<tr ><td><code>log-summary-date-ranges</code></td><td>pass</td><td>pass</td></tr>
+<tr ><td><code>mailman</code></td><td>infra</td><td>infra</td></tr>
+<tr ><td><code>make-doom-for-mips</code></td><td>fail</td><td>infra</td></tr>
+<tr ><td><code>make-mips-interpreter</code></td><td>fail</td><td>infra</td></tr>
+<tr style='background:#ffebee'><td><code>mcmc-sampling-stan</code></td><td>pass</td><td>fail</td></tr>
+<tr ><td><code>merge-diff-arc-agi-task</code></td><td>pass</td><td>infra</td></tr>
+<tr ><td><code>model-extraction-relu-logits</code></td><td>fail</td><td>infra</td></tr>
+<tr ><td><code>modernize-scientific-stack</code></td><td>pass</td><td>infra</td></tr>
+<tr ><td><code>mteb-leaderboard</code></td><td>fail</td><td>fail</td></tr>
+<tr ><td><code>mteb-retrieve</code></td><td>fail</td><td>infra</td></tr>
+<tr ><td><code>multi-source-data-merger</code></td><td>pass</td><td>infra</td></tr>
+<tr ><td><code>nginx-request-logging</code></td><td>infra</td><td>infra</td></tr>
+<tr ><td><code>openssl-selfsigned-cert</code></td><td>pass</td><td>pass</td></tr>
+<tr ><td><code>overfull-hbox</code></td><td>fail</td><td>fail</td></tr>
+<tr ><td><code>password-recovery</code></td><td>fail</td><td>infra</td></tr>
+<tr ><td><code>path-tracing</code></td><td>fail</td><td>fail</td></tr>
+<tr ><td><code>path-tracing-reverse</code></td><td>fail</td><td>fail</td></tr>
+<tr ><td><code>polyglot-c-py</code></td><td>fail</td><td>fail</td></tr>
+<tr ><td><code>polyglot-rust-c</code></td><td>infra</td><td>infra</td></tr>
+<tr ><td><code>portfolio-optimization</code></td><td>fail</td><td>fail</td></tr>
+<tr ><td><code>protein-assembly</code></td><td>fail</td><td>fail</td></tr>
+<tr ><td><code>prove-plus-comm</code></td><td>infra</td><td>infra</td></tr>
+<tr ><td><code>pypi-server</code></td><td>infra</td><td>infra</td></tr>
+<tr ><td><code>pytorch-model-cli</code></td><td>infra</td><td>infra</td></tr>
+<tr ><td><code>pytorch-model-recovery</code></td><td>infra</td><td>infra</td></tr>
+<tr ><td><code>qemu-alpine-ssh</code></td><td>fail</td><td>fail</td></tr>
+<tr ><td><code>qemu-startup</code></td><td>fail</td><td>fail</td></tr>
+<tr ><td><code>query-optimize</code></td><td>fail</td><td>fail</td></tr>
+<tr ><td><code>raman-fitting</code></td><td>fail</td><td>fail</td></tr>
+<tr ><td><code>regex-chess</code></td><td>fail</td><td>fail</td></tr>
+<tr ><td><code>regex-log</code></td><td>pass</td><td>pass</td></tr>
+<tr ><td><code>reshard-c4-data</code></td><td>fail</td><td>infra</td></tr>
+<tr ><td><code>rstan-to-pystan</code></td><td>infra</td><td>infra</td></tr>
+<tr ><td><code>sam-cell-seg</code></td><td>pass</td><td>pass</td></tr>
+<tr ><td><code>sanitize-git-repo</code></td><td>fail</td><td>fail</td></tr>
+<tr ><td><code>schemelike-metacircular-eval</code></td><td>fail</td><td>fail</td></tr>
+<tr ><td><code>sparql-university</code></td><td>fail</td><td>fail</td></tr>
+<tr ><td><code>sqlite-db-truncate</code></td><td>fail</td><td>fail</td></tr>
+<tr style='background:#e8f5e9'><td><code>sqlite-with-gcov</code></td><td>fail</td><td>pass</td></tr>
+<tr ><td><code>torch-pipeline-parallelism</code></td><td>infra</td><td>infra</td></tr>
+<tr ><td><code>torch-tensor-parallelism</code></td><td>fail</td><td>fail</td></tr>
+<tr ><td><code>train-fasttext</code></td><td>infra</td><td>infra</td></tr>
+<tr style='background:#e8f5e9'><td><code>tune-mjcf</code></td><td>fail</td><td>pass</td></tr>
+<tr ><td><code>video-processing</code></td><td>fail</td><td>fail</td></tr>
+<tr ><td><code>vulnerable-secret</code></td><td>pass</td><td>pass</td></tr>
+<tr ><td><code>winning-avg-corewars</code></td><td>fail</td><td>infra</td></tr>
+<tr ><td><code>write-compressor</code></td><td>infra</td><td>fail</td></tr>
+</table>
+
+<h2>口径</h2>
+<div class="meta">zh 基线 = /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/harness/terminalbench/jobs_arm5_1219_doubao_tb6x89（resolved=21）· en = /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/harness/terminalbench/jobs_arm6_1222_doubao_tb6x89_arm6_en（resolved=20）。exception_info⇒infra 单列；reward==1.0⇒pass。</div>
+</body></html>
