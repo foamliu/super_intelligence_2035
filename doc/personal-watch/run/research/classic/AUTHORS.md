@@ -6,6 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-24 08:0x · r517 · 08:00 时窗）**：作者 **1954** 人（编号最大 **1954**，本轮 **+18**：`#1146 Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference` → **Benoit Jacob / Skirmantas Kligys / Bo Chen / Menglong Zhu / Matthew Tang / Andrew Howard / Hartwig Adam / Dmitry Kalenichenko**（8；论文时 Google Inc.〔PDF 首页〕；均只建档）；`#1147 egg: Fast and Extensible Equality Saturation` → **Max Willsey / Chandrakana Nandi / Yisu Remy Wang / Oliver Flatt / Zachary Tatlock / Pavel Panchekha**（6；论文时 University of Washington / University of Utah〔PDF v3 首页〕；均只建档）；`#1148 FitNets: Hints for Thin Deep Nets` → **Adriana Romero / Samira Ebrahimi Kahou / Antoine Chassang / Carlo Gatta**（4；论文时 Universitat de Barcelona / École Polytechnique de Montréal / Université de Montréal / Centre de Visió per Computador〔PDF v4 首页〕；均只建档）；既有 **#1858 Nicolas Ballas** / **#110 Yoshua Bengio** 增补代表作；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
+
 > **当前计数（2026-12-22 00:0x · r516 · 00:00 时窗）**：作者 **1936** 人（编号最大 **1936**，本轮 **+5**：`#1143 Curriculum Learning` → **Jérôme Louradour**（1；论文时 Université de Montréal / A2iA SA；只建档；既有 #110 Yoshua Bengio / #1233 Jason Weston / #1665 Ronan Collobert 增补代表作）；`#1144 Learning both Weights and Connections for Efficient Neural Networks` → **Jeff Pool / John Tran**（2；论文时 NVIDIA；均只建档；既有 #134 & #441 Song Han / #810 William J. Dally 增补代表作）；`#1145 Sequence-Level Knowledge Distillation` → **Yoon Kim / Alexander M. Rush**（2；论文时 Harvard SEAS；均只建档）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 
 > **当前计数（2026-12-21 22:0x · r515 · 22:00 时窗）**：作者 **1931** 人（编号最大 **1931**，本轮 **+15**：`#1140 FixMatch` → **Kihyuk Sohn / David Berthelot / Chun-Liang Li / Zizhao Zhang / Ekin D. Cubuk / Alexey Kurakin**（6；论文时 Google Research〔PDF 首页〕；均只建档；既有 #88 Colin Raffel / #581 Han Zhang / #1754 Nicholas Carlini 增补代表作）；`#1141 mT5` → **Linting Xue / Noah Constant / Mihir Sanjay Kale / Aditya Siddhant / Aditya Barua**（5；论文时 Google Research〔PDF 首页〕；均只建档；既有 #88 Colin Raffel / #1668 Rami Al-Rfou / #1758 Adam Roberts 增补代表作）；`#1142 PointNet++` → **Charles R. Qi / Li Yi / Hao Su / Leonidas J. Guibas**（4；论文时 Stanford University〔PDF 首页〕；均只建档）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
@@ -1882,7 +1884,7 @@
 |:--|:--|
 | 姓名 | Yoshua Bengio |
 | 机构 | Université de Montréal · Mila（科学总监）· LawZero（据本人 X bio） |
-| 代表论文 | Deep Learning（Nature 2015，B 轨 #110，二作）· A Neural Probabilistic Language Model（**#882**，JMLR 2003，一作）· Understanding the Difficulty of Training Deep Feedforward Neural Networks（**#985**，AISTATS 2010，二作；Xavier 归一化初始化）· Algorithms for Hyper-Parameter Optimization（**#1054**，NIPS 2011，三作；TPE/GP）· Curriculum Learning（**#1143**，ICML 2009 pp.41–48，一作）· 注意力 / 神经概率语言模型系列 |
+| 代表论文 | Deep Learning（Nature 2015，B 轨 #110，二作）· A Neural Probabilistic Language Model（**#882**，JMLR 2003，一作）· Understanding the Difficulty of Training Deep Feedforward Neural Networks（**#985**，AISTATS 2010，二作；Xavier 归一化初始化）· Algorithms for Hyper-Parameter Optimization（**#1054**，NIPS 2011，三作；TPE/GP）· Curriculum Learning（**#1143**，ICML 2009 pp.41–48，一作）· FitNets: Hints for Thin Deep Nets（**#1148** 末位；ICLR 2015，arXiv:1412.6550v4）· 注意力 / 神经概率语言模型系列 |
 | 邮箱 | **未找到**（`iro.umontreal.ca/~bengioy/` 返回 **反爬挑战页**（Anubis，`HTTP 200` 但正文是 challenge）；`mila.quebec/en/directory/yoshua-bengio` `200` / 209,040 B 只有**媒体联系人** `medias@mila.quebec`，**非本人邮箱**）⇒ **不猜、不发信** |
 | 主页 | <https://yoshuabengio.org/>（`200` / 48,108 B）· Mila 目录页（`200`） |
 | X 账号 | **@Yoshua_Bengio**（核验：Mila 目录页 `href="https://x.com/yoshua_bengio?lang=en"` + `x.com/Yoshua_Bengio` 页面 `og:title` = `Yoshua Bengio (@Yoshua_Bengio) on X`、bio 自述 `Turing Award recipient ... @UMontreal, @LawZero_ & @Mila_Quebec`） |
@@ -24954,7 +24956,7 @@
 |:--|:--|
 | 姓名 | Nicolas Ballas（`语言=英文(判据=判据不足 + 加拿大/美国 Meta FAIR 机构；英文兜底；未发信)`） |
 | 机构 | 论文时 Meta AI (FAIR)〔PDF 首页〕；现况未核 |
-| 代表论文 | Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture（I-JEPA）（**#1133** 末位；CVPR 2023 pp.15619–15629，arXiv:2301.08243v3） |
+| 代表论文 | Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture（I-JEPA）（**#1133** 末位；CVPR 2023 pp.15619–15629，arXiv:2301.08243v3）· FitNets: Hints for Thin Deep Nets（**#1148** 二作；ICLR 2015，arXiv:1412.6550v4） |
 | 邮箱 | PDF 首页未见邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -25974,3 +25976,237 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**NLP 生成 / 蒸馏 / 结构化预测** → serves **posttrain / SLM / data / harness / zhulong / designflow**；未发信：无现行 A 级明文邮箱 + 无 xianlun 中文版。 |
+
+### 1937. Benoit Jacob（待跟踪（只建档）· Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Benoit Jacob（`语言=法文(判据=法语姓名族属 + 美国 Google 机构；未发信)`） |
+| 机构 | 论文时 Google Inc.〔PDF 首页〕；现况未核 |
+| 代表论文 | Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference（**#1146** 一作；CVPR 2018 pp.2704–2713，DOI `10.1109/CVPR.2018.00286`，arXiv:1712.05877v1） |
+| 邮箱 | PDF 首页明文 `{benoitjacob,skligys,bochen,menglong,mttang,howarda,hadam,dkalenichenko}@google.com`〔2018 旧邮箱，仅记录，不用于联系〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**整数算术-only 量化 / 量化感知训练 / 端侧推理** → serves **SLM / vision / zhulong / posttrain / pretrain / harness**；未发信：无 xianlun 中文版； |
+
+### 1938. Skirmantas Kligys（待跟踪（只建档）· Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Skirmantas Kligys（`语言=英文(判据=立陶宛姓名族属 + 美国 Google 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Google Inc.〔PDF 首页〕；现况未核 |
+| 代表论文 | Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference（**#1146** 二作；CVPR 2018，arXiv:1712.05877v1） |
+| 邮箱 | PDF 首页组邮箱（2018 旧，仅记录） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**8-bit 量化 / 整数内核 / 端侧推理** → serves **SLM / vision / zhulong / posttrain**；未发信：无 xianlun 中文版； |
+
+### 1939. Bo Chen（待跟踪（只建档）· Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Bo Chen（`语言=中文(判据=拼音姓名族属 + 美国 Google 机构；未发信)`） |
+| 机构 | 论文时 Google Inc.〔PDF 首页〕；现况未核 |
+| 代表论文 | Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference（**#1146** 三作；CVPR 2018，arXiv:1712.05877v1） |
+| 邮箱 | PDF 首页组邮箱（2018 旧，仅记录） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**量化推理 / 模型压缩** → serves **SLM / vision / zhulong / posttrain**；未发信：无 xianlun 中文版； |
+
+### 1940. Menglong Zhu（待跟踪（只建档）· Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Menglong Zhu（`语言=中文(判据=拼音姓名族属 + 美国 Google 机构；未发信)`） |
+| 机构 | 论文时 Google Inc.〔PDF 首页〕；现况未核 |
+| 代表论文 | Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference（**#1146** 四作；CVPR 2018，arXiv:1712.05877v1） |
+| 邮箱 | PDF 首页组邮箱（2018 旧，仅记录） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**量化 / 端侧视觉模型** → serves **SLM / vision / zhulong**；未发信：无 xianlun 中文版； |
+
+### 1941. Matthew Tang（待跟踪（只建档）· Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Matthew Tang（`语言=英文(判据=英语姓名族属 + 美国 Google 机构；未发信)`） |
+| 机构 | 论文时 Google Inc.〔PDF 首页〕；现况未核 |
+| 代表论文 | Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference（**#1146** 五作；CVPR 2018，arXiv:1712.05877v1） |
+| 邮箱 | PDF 首页组邮箱（2018 旧，仅记录） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**量化推理 / 移动端部署** → serves **SLM / vision / zhulong**；未发信：无 xianlun 中文版； |
+
+### 1942. Andrew Howard（待跟踪（只建档）· Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Andrew Howard（`语言=英文(判据=英语姓名族属 + 美国 Google 机构；未发信)`） |
+| 机构 | 论文时 Google Inc.〔PDF 首页〕；现况未核 |
+| 代表论文 | Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference（**#1146** 六作；CVPR 2018，arXiv:1712.05877v1） |
+| 邮箱 | PDF 首页组邮箱（2018 旧，仅记录） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**移动端视觉 / 高效模型** → serves **SLM / vision / zhulong**；未发信：无 xianlun 中文版； |
+
+### 1943. Hartwig Adam（待跟踪（只建档）· Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hartwig Adam（`语言=德文(判据=德语姓名族属 + 美国 Google 机构；母语称谓+英文兜底；未发信)`） |
+| 机构 | 论文时 Google Inc.〔PDF 首页〕；现况未核 |
+| 代表论文 | Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference（**#1146** 七作；CVPR 2018，arXiv:1712.05877v1） |
+| 邮箱 | PDF 首页组邮箱（2018 旧，仅记录） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**移动视觉 / 量化部署** → serves **SLM / vision / zhulong**；未发信：无 xianlun 中文版； |
+
+### 1944. Dmitry Kalenichenko（待跟踪（只建档）· Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Dmitry Kalenichenko（`语言=英文(判据=俄语姓名族属 + 美国 Google 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Google Inc.〔PDF 首页〕；现况未核 |
+| 代表论文 | Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference（**#1146** 八作；CVPR 2018，arXiv:1712.05877v1） |
+| 邮箱 | PDF 首页组邮箱（2018 旧，仅记录） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**量化推断 / 移动端视觉** → serves **SLM / vision / zhulong**；未发信：无 xianlun 中文版； |
+
+### 1945. Max Willsey（待跟踪（只建档）· egg: Fast and Extensible Equality Saturation）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Max Willsey（`语言=英文(判据=英语姓名族属 + 美国 University of Washington 机构；未发信)`） |
+| 机构 | 论文时 University of Washington〔PDF v3 首页〕；现况未核 |
+| 代表论文 | egg: Fast and Extensible Equality Saturation（**#1147** 一作；POPL 2021 / PACMPL 5(POPL):1–29，DOI `10.1145/3434304`，arXiv:2004.03082v3） |
+| 邮箱 | PDF 未见邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**E-graph / 等式饱和 / 程序重写优化** → serves **designflow / harness / zhulong / data**；未发信：无 xianlun 中文版； |
+
+### 1946. Chandrakana Nandi（待跟踪（只建档）· egg: Fast and Extensible Equality Saturation）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chandrakana Nandi（`语言=英文(判据=印度裔姓名族属 + 美国 University of Washington 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 University of Washington〔PDF v3 首页〕；现况未核 |
+| 代表论文 | egg: Fast and Extensible Equality Saturation（**#1147** 二作；POPL 2021，arXiv:2004.03082v3） |
+| 邮箱 | PDF 未见邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**等式饱和 / 程序综合 / 3D 建模优化** → serves **designflow / harness / zhulong**；未发信：无 xianlun 中文版； |
+
+### 1947. Yisu Remy Wang（待跟踪（只建档）· egg: Fast and Extensible Equality Saturation）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yisu Remy Wang（`语言=中文(判据=拼音姓名族属 + 美国 University of Washington 机构；未发信)`） |
+| 机构 | 论文时 University of Washington〔PDF v3 首页〕；现况未核 |
+| 代表论文 | egg: Fast and Extensible Equality Saturation（**#1147** 三作；POPL 2021，arXiv:2004.03082v3） |
+| 邮箱 | PDF 未见邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**E-graph / 程序优化 / 查询优化** → serves **designflow / harness / zhulong / data**；未发信：无 xianlun 中文版； |
+
+### 1948. Oliver Flatt（待跟踪（只建档）· egg: Fast and Extensible Equality Saturation）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Oliver Flatt（`语言=英文(判据=英语姓名族属 + 美国 University of Utah 机构；未发信)`） |
+| 机构 | 论文时 University of Utah〔PDF v3 首页〕；现况未核 |
+| 代表论文 | egg: Fast and Extensible Equality Saturation（**#1147** 四作；POPL 2021，arXiv:2004.03082v3） |
+| 邮箱 | PDF 未见邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**E-graph 库实现 / 重写优化** → serves **designflow / harness / zhulong**；未发信：无 xianlun 中文版； |
+
+### 1949. Zachary Tatlock（待跟踪（只建档）· egg: Fast and Extensible Equality Saturation）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zachary Tatlock（`语言=英文(判据=英语姓名族属 + 美国 University of Washington 机构；未发信)`） |
+| 机构 | 论文时 University of Washington〔PDF v3 首页〕；现况未核 |
+| 代表论文 | egg: Fast and Extensible Equality Saturation（**#1147** 五作；POPL 2021，arXiv:2004.03082v3） |
+| 邮箱 | PDF 未见邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**程序验证 / 编译器优化 / 等价饱和** → serves **designflow / harness / zhulong**；未发信：无 xianlun 中文版； |
+
+### 1950. Pavel Panchekha（待跟踪（只建档）· egg: Fast and Extensible Equality Saturation）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Pavel Panchekha（`语言=英文(判据=俄语姓名族属 + 美国 University of Utah 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 University of Utah〔PDF v3 首页〕；现况未核 |
+| 代表论文 | egg: Fast and Extensible Equality Saturation（**#1147** 末位；POPL 2021，arXiv:2004.03082v3） |
+| 邮箱 | PDF 未见邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**数值程序优化 / E-graph 应用** → serves **designflow / harness / zhulong**；未发信：无 xianlun 中文版； |
+
+### 1951. Adriana Romero（待跟踪（只建档）· FitNets: Hints for Thin Deep Nets）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Adriana Romero（`语言=西班牙语(判据=西语姓名族属 + 西班牙 Universitat de Barcelona 机构；未发信)`） |
+| 机构 | 论文时 Universitat de Barcelona〔PDF v4 首页〕；现况未核 |
+| 代表论文 | FitNets: Hints for Thin Deep Nets（**#1148** 一作；ICLR 2015，arXiv:1412.6550v4） |
+| 邮箱 | PDF 首页未见邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**知识蒸馏 / 中间层提示 / 瘦深网络** → serves **SLM / posttrain / vision / zhulong / pretrain**；未发信：无 xianlun 中文版； |
+
+### 1952. Samira Ebrahimi Kahou（待跟踪（只建档）· FitNets: Hints for Thin Deep Nets）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Samira Ebrahimi Kahou（`语言=英文(判据=伊朗/法语区姓名族属难判 + 加拿大 École Polytechnique de Montréal 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 École Polytechnique de Montréal〔PDF v4 首页〕；现况未核 |
+| 代表论文 | FitNets: Hints for Thin Deep Nets（**#1148** 三作；ICLR 2015，arXiv:1412.6550v4） |
+| 邮箱 | PDF 首页未见邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**深度学习 / 知识蒸馏 / 多模态** → serves **SLM / posttrain / vision / zhulong**；未发信：无 xianlun 中文版； |
+
+### 1953. Antoine Chassang（待跟踪（只建档）· FitNets: Hints for Thin Deep Nets）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Antoine Chassang（`语言=法文(判据=法语姓名族属 + 加拿大 Université de Montréal 机构；未发信)`） |
+| 机构 | 论文时 Université de Montréal〔PDF v4 首页〕；现况未核 |
+| 代表论文 | FitNets: Hints for Thin Deep Nets（**#1148** 四作；ICLR 2015，arXiv:1412.6550v4） |
+| 邮箱 | PDF 首页未见邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**知识蒸馏 / 深层网络训练** → serves **SLM / posttrain / vision / zhulong**；未发信：无 xianlun 中文版； |
+
+### 1954. Carlo Gatta（待跟踪（只建档）· FitNets: Hints for Thin Deep Nets）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Carlo Gatta（`语言=意大利语(判据=意大利姓名族属 + 西班牙 Centre de Visió per Computador 机构；未发信)`） |
+| 机构 | 论文时 Centre de Visió per Computador〔PDF v4 首页〕；现况未核 |
+| 代表论文 | FitNets: Hints for Thin Deep Nets（**#1148** 五作；ICLR 2015，arXiv:1412.6550v4） |
+| 邮箱 | PDF 首页未见邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**计算机视觉 / 模型压缩 / 蒸馏** → serves **vision / SLM / posttrain / zhulong**；未发信：无 xianlun 中文版； |

@@ -1,0 +1,68 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Noto Sans CJK SC,52,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,3,0,2,80,80,64,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:01.200,0:00:05.389,Default,,0,0,0,,一个会写代码、会调用工具的 AI 智能体，
+Dialogue: 0,0:00:05.389,0:00:07.584,Default,,0,0,0,,背后都有一套工具框架。
+Dialogue: 0,0:00:08.004,0:00:12.809,Default,,0,0,0,,它负责组装上下文、保存记忆、分配工具权限，
+Dialogue: 0,0:00:12.809,0:00:14.868,Default,,0,0,0,,还要协调并发任务。
+Dialogue: 0,0:00:15.288,0:00:16.384,Default,,0,0,0,,麻烦在于：
+Dialogue: 0,0:00:16.384,0:00:20.111,Default,,0,0,0,,两个事件中间的顺序、一个参数组合，
+Dialogue: 0,0:00:20.111,0:00:23.400,Default,,0,0,0,,就可能让权限失效或旧任务乱写。
+Dialogue: 0,0:00:23.820,0:00:25.481,Default,,0,0,0,,这些边界情况，
+Dialogue: 0,0:00:25.481,0:00:28.092,Default,,0,0,0,,普通单元测试经常漏掉。
+Dialogue: 0,0:00:29.142,0:00:31.764,Default,,0,0,0,,这篇论文提出 KiroLean：
+Dialogue: 0,0:00:31.764,0:00:35.862,Default,,0,0,0,,把工具框架的关键行为写成可执行的 Lean 模型。
+Dialogue: 0,0:00:36.282,0:00:37.717,Default,,0,0,0,,流程分五步：
+Dialogue: 0,0:00:37.717,0:00:43.458,Default,,0,0,0,,恢复契约、建模型、差分检查、尝试证明、回放反例。
+Dialogue: 0,0:00:43.878,0:00:45.755,Default,,0,0,0,,差分检查用同样的输入，
+Dialogue: 0,0:00:45.755,0:00:50.022,Default,,0,0,0,,同时跑 Lean 模型和真实 Python 实现。
+Dialogue: 0,0:00:50.442,0:00:51.540,Default,,0,0,0,,证明成功，
+Dialogue: 0,0:00:51.540,0:00:53.296,Default,,0,0,0,,就给出一类保证；
+Dialogue: 0,0:00:53.296,0:00:54.394,Default,,0,0,0,,证明失败，
+Dialogue: 0,0:00:54.394,0:00:55.711,Default,,0,0,0,,就去找反例，
+Dialogue: 0,0:00:55.711,0:00:57.906,Default,,0,0,0,,并到真实代码里复现。
+Dialogue: 0,0:00:58.956,0:01:02.484,Default,,0,0,0,,他们在开源工具框架 KiroCrew 上，
+Dialogue: 0,0:01:02.484,0:01:04.500,Default,,0,0,0,,列出了三十九个契约目标。
+Dialogue: 0,0:01:04.920,0:01:07.171,Default,,0,0,0,,其中二十五个是核心：
+Dialogue: 0,0:01:07.171,0:01:10.774,Default,,0,0,0,,队列、许可、取消和只读命令分类；
+Dialogue: 0,0:01:10.774,0:01:14.376,Default,,0,0,0,,十四个是补充的记忆与上下文审计。
+Dialogue: 0,0:01:14.796,0:01:18.358,Default,,0,0,0,,队列的差分检查跑了四千五百个序列、
+Dialogue: 0,0:01:18.358,0:01:20.872,Default,,0,0,0,,两万零三百三十三次调用，
+Dialogue: 0,0:01:20.872,0:01:22.548,Default,,0,0,0,,没有发现不一致。
+Dialogue: 0,0:01:22.968,0:01:25.119,Default,,0,0,0,,但模型反例有六个，
+Dialogue: 0,0:01:25.119,0:01:28.464,Default,,0,0,0,,最后在真实实现里复现了三个。
+Dialogue: 0,0:01:29.514,0:01:31.129,Default,,0,0,0,,一个具体发现：
+Dialogue: 0,0:01:31.129,0:01:33.206,Default,,0,0,0,,上下文预算超限时，
+Dialogue: 0,0:01:33.206,0:01:35.514,Default,,0,0,0,,系统会插入省略通知。
+Dialogue: 0,0:01:35.934,0:01:39.017,Default,,0,0,0,,输入十万一千三百五十五个字符，
+Dialogue: 0,0:01:39.017,0:01:41.483,Default,,0,0,0,,允许九万六千四百一十个；
+Dialogue: 0,0:01:41.483,0:01:44.361,Default,,0,0,0,,最后保留九万六千一百七十九，
+Dialogue: 0,0:01:44.361,0:01:47.238,Default,,0,0,0,,加一个二百三十一字符的通知。
+Dialogue: 0,0:01:47.658,0:01:50.995,Default,,0,0,0,,实际移除了五千一百七十六个字符，
+Dialogue: 0,0:01:50.995,0:01:53.706,Default,,0,0,0,,却只报告四千九百四十五个。
+Dialogue: 0,0:01:54.126,0:01:55.293,Default,,0,0,0,,这个差口，
+Dialogue: 0,0:01:55.293,0:01:58.326,Default,,0,0,0,,暴露了字符预算记账的错误。
+Dialogue: 0,0:01:59.376,0:02:00.307,Default,,0,0,0,,结论一：
+Dialogue: 0,0:02:00.307,0:02:03.797,Default,,0,0,0,,形式化契约能补单元测试的盲区，
+Dialogue: 0,0:02:03.797,0:02:07.752,Default,,0,0,0,,反例还能指出真实实现里该复现什么。
+Dialogue: 0,0:02:08.172,0:02:09.025,Default,,0,0,0,,结论二：
+Dialogue: 0,0:02:09.025,0:02:10.945,Default,,0,0,0,,证明覆盖的是模型，
+Dialogue: 0,0:02:10.945,0:02:12.437,Default,,0,0,0,,不是生产补丁；
+Dialogue: 0,0:02:12.437,0:02:16.063,Default,,0,0,0,,修复后的模型与合并的 PR 之间，
+Dialogue: 0,0:02:16.063,0:02:17.556,Default,,0,0,0,,仍要人工核对。
+Dialogue: 0,0:02:17.976,0:02:19.295,Default,,0,0,0,,作者也承认：
+Dialogue: 0,0:02:19.295,0:02:21.714,Default,,0,0,0,,这是单一工具框架研究，
+Dialogue: 0,0:02:21.714,0:02:23.913,Default,,0,0,0,,缺少匹配的测试基线，
+Dialogue: 0,0:02:23.913,0:02:26.112,Default,,0,0,0,,六个反例只复现三个。
+Dialogue: 0,0:02:26.532,0:02:29.448,Default,,0,0,0,,如果你也在做智能体工具链，
+Dialogue: 0,0:02:29.448,0:02:32.364,Default,,0,0,0,,这套方法值得放进评测清单。

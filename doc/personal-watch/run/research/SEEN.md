@@ -5864,3 +5864,8 @@
 | 2026-12-22 | 2612.30244 | DAMG: Difficulty-Aware Model Growth for Efficient Large Language Model Pre-Training | cs.CL | 收录 |
 | 2026-12-22 | 2612.30355 | Native Sparse DeltaNet: Scaling Recurrent State via Hardware-Aligned Paging | cs.CL | 收录 |
 | 2026-12-22 | 2612.31264 | Whose Motion Is It? Learning Motion-Source Attribution in Vision-Language Models | cs.CV | 收录 |
+| 2026-12-24 | 2612.35130 | MetaEDA-Bench: Can AI Agents Build the Tools That Design Chips? | cs.AI | 收录 |
+| 2026-12-24 | 2612.33911 | KiroLean: Lean-Checked Contracts for Context, Memory, and Tool Use in Agent Harnesses | cs.AI | 收录 |
+| 2026-12-24 | 2612.37611 | DeepSWE-Pro: Can Coding Agents Complete Long-Horizon Tasks with Interdependent Requirements? | cs.SE | 收录 |
+| 2026-12-24 | 2612.37744 | Nested-MoE: Learning a Model Family Across Memory Budgets from One Pretrained MoE | cs.LG | 收录 |
+| 2026-12-24 | 2612.37755 | ConvNets Beat Transformers in Parameter-Matched Looped Vision Models | cs.CV | 收录 |

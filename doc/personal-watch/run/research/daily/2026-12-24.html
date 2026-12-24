@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>论文观察日报 · 2026-12-24 · research 线</title>
+<style>
+  :root { --primary:#0b3d6e; --accent:#1f6feb; --bg:#f6f8fa; --card:#fff; --border:#d0d7de; --text:#1f2328; --muted:#59636e; --ok:#1a7f37; --warn:#9a6700; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+         color:var(--text); background:var(--bg); line-height:1.72; font-size:15px; }
+  .wrap { max-width:980px; margin:0 auto; padding:30px 20px 80px; }
+  header.hero { background:linear-gradient(135deg,#0b3d6e 0%,#1f6feb 100%); color:#fff; border-radius:14px;
+                padding:26px 30px; margin-bottom:20px; box-shadow:0 8px 24px rgba(11,61,110,.18); }
+  header.hero h1 { margin:0 0 7px; font-size:24px; }
+  header.hero .sub { font-size:14px; opacity:.95; }
+  header.hero .meta { margin-top:10px; font-size:13px; opacity:.92; }
+  .note { background:#fff8ef; border:1px solid #f0d9b5; border-left:4px solid #9a6700; border-radius:8px;
+          padding:10px 16px; font-size:13px; color:#6a4a00; margin-bottom:18px; }
+  h3.sec { color:var(--primary); border-bottom:2px solid #d8e3ef; padding-bottom:6px; margin:30px 0 16px; font-size:18px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px 20px; margin:14px 0;
+          box-shadow:0 1px 3px rgba(0,0,0,.04); }
+  .card h2 { font-size:16.5px; margin:0 0 10px; color:var(--primary); line-height:1.5; }
+  .card h4 { margin:0 0 10px; color:var(--primary); }
+  table.kv { border-collapse:collapse; width:100%; font-size:14px; }
+  table.kv th, table.kv td { border:1px solid var(--border); padding:8px 11px; text-align:left; vertical-align:top; }
+  table.kv th { width:112px; background:#eef3f8; color:var(--primary); font-weight:600; white-space:nowrap; }
+  table.lines { border-collapse:collapse; width:100%; font-size:14px; }
+  table.lines th, table.lines td { border:1px solid var(--border); padding:8px 11px; text-align:left; vertical-align:top; }
+  table.lines th { background:#eef3f8; color:var(--primary); font-weight:600; }
+  a { color:var(--accent); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .tag { display:inline-block; padding:1px 8px; border-radius:999px; font-size:12.5px; background:#e8f0fe; color:#1a4d8f; }
+  .tag.sci { background:#eef7ee; color:#1a7f37; }
+  .tag.b { background:#f3eefc; color:#6f42c1; }
+  ul { margin:8px 0 4px 20px; padding:0; }
+  li { margin:4px 0; }
+  .small { font-size:13.5px; color:var(--muted); }
+  code { background:#f0f3f6; padding:1px 5px; border-radius:4px; font-size:13px; }
+  details { border:1px dashed var(--border); border-radius:10px; padding:8px 14px; margin:12px 0; background:#fbfcfe; }
+  details summary { cursor:pointer; font-weight:600; color:var(--primary); }
+  footer { margin-top:36px; padding-top:14px; border-top:1px solid var(--border); color:var(--muted); font-size:12.5px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <h1>论文观察日报 · 2026-12-24</h1>
+  <div class="sub">research 线 · 双轨（A 最新论文 50% / B 经典论文 50%）· <b>r517（08:00 时窗）</b> · A 轨 5/5 · B 轨 +3 → 1148（#1146–#1148）；作者网 1954（X 252）；发信 +1 → 412（今日 1/36， #414 Ferhat Erata / KiroLean）· 回信 +2 实质（IMAP 118；实质 25 封/24 人 ≈6.08% + 婉拒 4 + 自动 1 = 29 封/28 人 ≈7.06%）· 每日译介 +1（2612.33911v1 KiroLean）· 每日视频工程已备、成片待续</div>
+  <div class="meta">今日进度：A 轨 <b>5 / 5</b> ｜ B 轨 <b>+3 → 1148</b> ｜ 作者网 <b>1954</b>（X 252；r517 +18）｜ 发信 <b>412</b>（今日 1/36）｜ 回信 <b>+2 实质</b>（IMAP 118；实质 25 封/24 人 ≈6.08% + 婉拒 4 = 29/28 ≈7.06%）｜ 每日译介 <b>1 篇</b>（2612.33911v1）｜ 每日视频 <b>工程已备 / 成片待续</b></div>
+  <div class="meta">数据源：arXiv API（<code>export.arxiv.org</code>，r517 15/15 查询 <code>HTTP 200</code> + XML + 真实 <code>published</code>；<code>window_mode=override</code> 96h，kept 275 / dropped 298；5 篇 PDF <code>200</code> + <code>%PDF-</code> + <code>pdftotext</code> 可解析）· B 轨（r517）：OpenAlex 3/3 <code>200</code>（#1146 7617；#1147 435；#1148 5320）+ Crossref 2/3 有记录（#1146 3921；#1147 199；#1148 ICLR 无 DOI）+ Semantic Scholar 1/3 有记录（#1147 359；#1146 404；#1148 429）+ PDF 3/3 <code>200</code> · 生成时间：2026-12-24 10:0x CST ｜ 共 5 篇 A 轨推荐 + 3 篇 B 轨经典（#1146–#1148）</div>
+</header>
+<div class="note">⚠️ <b>推荐 = 待读线索，非结论</b>。所有论文数字均为<b>作者自报</b>，本线<b>未复现</b>；A 轨每条 abs 均实测 <code>HTTP 200</code> + XML + 真实 <code>published</code>（铁律「200 ≠ 有料」）；PDF 已下载 v1 并按 <code>pdftotext</code> 核对摘要/数字。B 轨被引数 OpenAlex / Crossref / Semantic Scholar 三源（查询日 2026-12-24，禁跨源比较）；r517 三源：#1146 OA 7617 / CR 3921 / S2 404 未找到；#1147 OA 435 / CR 199 / S2 359；#1148 OA 5320 / CR 无精确记录〔ICLR 无 DOI〕/ S2 429；PDF 3/3 已取（14 / 28 / 13 页）。图/数字引用请注明原论文出处。</div>
+
+<h3 class="sec">A 轨 · 今日推荐（5 / 5）</h3>
+
+<div class="card">
+  <h2>1. MetaEDA-Bench: Can AI Agents Build the Tools That Design Chips?</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>提出 MetaEDA-Bench：在 15 个开源电路上设 105 个任务（90 个单阶段：RTL 设计、门级网表构建、布局、时钟树综合、详细布线、DRC 修复；15 个端到端规格→版图），用严格通过数与 MetaEDA Score（固定参考=100，按交付与资源使用计分）评测 AI agent 自建 EDA 工具的能力。三个系统严格通过 79/55/33（90 单阶段）与 15/7/0（15 端到端），MetaEDA Score 127.0/56.1/32.0；GPT-6.3 Astra 与 DeepSeek 均交付 RV32IM 版图，尽管两者都未通过同规格固定实现的布线；五个有配对商业结果的电路中，商业工具从 GPT 的门级网表起步比从其 RTL 综合使用更少单元面积。</td></tr>
+    <tr><th>作者/机构</th><td>Yi Ren · Zhihang Yuan · Chenhao Xue 等 9 位（北京大学集成电路学院 / Kando AI / HKUST；前 3 共同一作）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-21（v1）/ 2026-12-22（v2；37 页 / 19,589 词）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.AI</code> · <span class="tag">借鉴</span> <span class="tag sci">科普</span> · EDA 工具自建 / AI agent / 基准 / 物理设计</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.35130v1">arxiv.org/abs/2612.35130</a></td></tr>
+    <tr><th>推荐理由</th><td>直接服务 <b>designflow / harness / zhulong / posttrain</b>：① 评测的是「agent 造 EDA 工具」而不是单步补全，适合检验工具链级能力；② 105 任务 × 固定参考归一 Score，可复用作难度分层与可重复性口径；③ 同时报严格通过数与资源使用，防只看功能不看代价；作者自报、未复现。</td></tr>
+  </table>
+  <details class="news-ready">
+    <summary>📰 news_ready · 可发头条</summary>
+    <ul>
+      <li><b>大众标题</b>：让 AI 自己造芯片设计工具：105 道题，最强只过 79 题</li>
+      <li><b>一句话事实</b>：MetaEDA-Bench 用 15 个开源电路出 105 个任务，三个 AI 系统单阶段分别严格通过 79/55/33 题，端到端 15/7/0 题。</li>
+      <li><b>可用数字</b>：15 个开源电路 / 105 任务（90 单阶段 + 15 端到端）→ 摘要（PDF 第 1 页）；严格通过 79/55/33 与 15/7/0 → 摘要（PDF 第 1 页）；MetaEDA Score 127.0/56.1/32.0 → 摘要（PDF 第 1 页）；GPT-6.3 Astra 与 DeepSeek 交付 RV32IM 版图但未过同规格固定实现布线 → 摘要（PDF 第 1 页）。作者自报，未复现。</li>
+      <li><b>配图</b>：论文中 MetaEDA-Bench 任务/流程总览图（参见 PDF 首页与正文）；引用请标注出处：Yi Ren et al., MetaEDA-Bench, arXiv 2612.35130。</li>
+      <li><b>一手信源</b>：北京大学集成电路学院 / Kando AI / HKUST · Yi Ren / Zhihang Yuan / Chenhao Xue 等 9 位 · <a href="https://arxiv.org/abs/2612.35130">arXiv abs</a></li>
+      <li><b>话题点</b>：AI 写代码已不稀奇，但让 AI 自己造出能用的工业设计工具，难度完全不是一个量级。</li>
+      <li><b>不适合发的理由</b>：无（但为预印本、作者自报未复现；EDA 专业术语需通俗化）。</li>
+    </ul>
+  </details>
+</div>
+
+<div class="card">
+  <h2>2. KiroLean: Lean-Checked Contracts for Context, Memory, and Tool Use in Agent Harnesses</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>提出 KiroLean：编码智能体构建可执行 Lean 模型、尝试证明，并通过差分测试与反例回放把模型结果连接到 Python 实现的工作流；应用于开源 KiroCrew 后暴露上下文管理、并发执行与工具使用强制中的正确性故障。证明为所有权、工具权限、持久化与取消建立有作用域保证，反例标记潜在实现缺陷并促成已合并修复；39 个目标契约（25 核心 + 14 补充）、6 项发现、6 个模型反例复现 3 个、4,500 序列 / 20,333 次调用、6,300 输出、Lean 4.28.0、Kiro CLI v3 + Claude Opus 5.5。</td></tr>
+    <tr><th>作者/机构</th><td>Yaroslav Kharkov · Ferhat Erata · Behrooz Omidvar-Tehrani · Rajdeep Mukherjee（AWS AI Labs / NVIDIA）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-21（v1；6 页 / 3,760 词）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.AI</code> · <span class="tag">借鉴</span> <span class="tag sci">科普</span> · agent harness / Lean 形式化 / 契约验证 / 工具权限</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.33911v1">arxiv.org/abs/2612.33911</a></td></tr>
+    <tr><th>推荐理由</th><td>直接服务 <b>harness / designflow / zhulong</b>：① 把「agent 框架的正确性」变成可执行模型 + 证明 + 差分测试，补单测盲区；② 反例回放把模型级问题落到真实 Python 实现（6 个反例复现 3 个）；③ 证明覆盖模型而非生产补丁（有 refinement 边界）；作者自报、未复现。已据此向二作 Ferhat Erata 发出请教信 #414 并上传中文译版。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>3. DeepSWE-Pro: Can Coding Agents Complete Long-Horizon Tasks with Interdependent Requirements?</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>提出 DeepSWE-Pro：227 个原创任务 / 94 个仓库 / 22 种编程语言的长时程软件工程基准，任务围绕互相依赖的需求；用五个工程难度维度与六个结构指标刻画。相较 DeepSWE，功能范围 8.95 vs 6.98 单元、依赖深度 5.17 vs 2.98 单元；标准化到 7–10 单元后五维最高难度占比更高，≥4 单元依赖链覆盖 73.07% vs 17.01%。统一 agent scaffold 下九个前沿模型最高 pass@1 49.78%（GPT-6.2 Astra 113/227；GPT-6.2 Sol 110/48.46%、Gemini 4 Argon 103/45.37%、Claude Opus 5.5 81/35.68%），范围 4.85–49.78%；2,043 次尝试平均 F2P 70.5% 但全通过仅 26.3%；165/227 至少被一个模型解出，62 个（27.31%）全未解出。</td></tr>
+    <tr><th>作者/机构</th><td>Yuanyi Wang · Xuhuan Li · Pengkai Wang 等 25 位（InfiX.ai）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-22（v1；35 页 / 18,060 词）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.SE</code> · <span class="tag">借鉴</span> · coding agent / 长时程 / 互相依赖需求 / 评测基准</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.37611v1">arxiv.org/abs/2612.37611</a></td></tr>
+    <tr><th>推荐理由</th><td>直接服务 <b>harness / posttrain / zhulong / designflow</b>：① 把「功能通过率高但全通过低」的落差量化（F2P 70.5% vs 全通过 26.3%）；② 需求互相依赖的长链（≥4 单元依赖链 73.07%）是当前 agent 的真正瓶颈；③ 五维难度 + 六结构指标可复用为造题与分层报告模板；作者自报、未复现。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>4. Nested-MoE: Learning a Model Family Across Memory Budgets from One Pretrained MoE</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>提出 Nested-MoE：两阶段把一个预训练 MoE 适配为严格嵌套的 intact-expert 子模型族。阶段一 recalibrated backward expert ordering（signed cross-expert interactions、刷新层输入、保留结尾位置以保 reasoning closure）；阶段二 verifier-protected joint distillation（同一离线 teacher 响应上训练子模型对，较小子模型通过验证时阻断较大子模型在重叠 routed experts 上的直接权重梯度）。7 个多模态 MoE 骨干（Qwen/GLM/DeepSeek）、9 个基准；恢复后超 width-sliced supernets 10–36 点、超 Sandwich KD 六个模型；半容量 Qwen3.5-35B-A3B 保留 teacher 97.1% 精度、BF16 权重内存少 45.9%（35.4 GiB），DeepSeek-V4.1-Flash 保留 98.4%、少 134.5 GiB（28.8%）；四分之一容量 Qwen M64 保留 82.9%、内存少 68.8%。</td></tr>
+    <tr><th>作者/机构</th><td>Chongjun Tu · Wei Cheng · Peng Ye 等 7 位（StepFun / CUHK）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-22（v1；45 页 / 31,504 词）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.LG</code> · <span class="tag">借鉴</span> · MoE / 子模型族 / 知识蒸馏 / 显存预算</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.37744v1">arxiv.org/abs/2612.37744</a></td></tr>
+    <tr><th>推荐理由</th><td>直接服务 <b>pretrain / SLM / zhulong / posttrain / harness</b>：① 一次预训练产出跨显存预算的嵌套子模型族，区别于每档单独剪枝/重训；② 专家排序 + verifier-protected 联合蒸馏两阶段可做单变量消融；③ 同时报精度保留率与权重显存字节数；作者自报、未复现。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>5. ConvNets Beat Transformers in Parameter-Matched Looped Vision Models</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>提出 Looped ConvNeXt：在 ConvNeXt V2 骨干中逐 stage 选择学习多少个不同 block 以及重复执行多少次；同参数量下 ImageNet-1K 在 1–6 次 pass 每个 pass 数都优于所测最强 ViT：约 10 GFLOPs 时 12M 参数模型 81.53% top-1（looped ViT 79.50%）；DINO 自监督下 3.39M 骨干 k-NN 67.72% vs 66.66% 且推理 FLOPs 少 38%；256×256 类条件 ImageNet 生成中 104M ConvNeXt 对参数匹配 3-block looped SiT：无 CFG FID 18.93 vs 24.97、有 guidance 3.80 vs 4.67。</td></tr>
+    <tr><th>作者/机构</th><td>Chaohao Yang · Jin Hong Moon · Anand Bhattad（Johns Hopkins University）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-22（v1；30 页 / 18,437 词）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.CV</code> · <span class="tag">借鉴</span> <span class="tag sci">科普</span> · ConvNet / ViT / 循环权重共享 / 参数匹配 / 自监督</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.37755v1">arxiv.org/abs/2612.37755</a></td></tr>
+    <tr><th>推荐理由</th><td>直接服务 <b>vision / pretrain / zhulong</b>：① 参数匹配下比较架构，避免「大模型赢」的口径混淆；② 「循环执行次数 + 不同 block 数」是新的容量分配维度；③ 同时给分类、自监督 k-NN、生成三套证据；作者自报、未复现。</td></tr>
+  </table>
+  <details class="news-ready">
+    <summary>📰 news_ready · 可发头条</summary>
+    <ul>
+      <li><b>大众标题</b>：参数一样多，老式卷积网络竟然反超 Transformer</li>
+      <li><b>一句话事实</b>：同参数同算力下，循环调用块的 ConvNeXt 在 ImageNet-1K 达 81.53% top-1，高于参数匹配的最强循环 ViT 79.50%。</li>
+      <li><b>可用数字</b>：12M 参数 81.53% vs looped ViT 79.50%（~10 GFLOPs）→ 摘要（PDF 第 1 页）；DINO 自监督 3.39M 骨干 k-NN 67.72% vs 66.66%、推理 FLOPs 少 38% → 摘要（PDF 第 1 页）；生成 104M ConvNeXt vs 参数匹配 3-block looped SiT：无 CFG FID 18.93 vs 24.97、有 guidance 3.80 vs 4.67 → 摘要（PDF 第 1 页）。作者自报，未复现。</li>
+      <li><b>配图</b>：论文中 Looped ConvNeXt 结构示意图（参见 PDF 首页/正文）；引用请标注出处：Chaohao Yang et al., ConvNets Beat Transformers in Parameter-Matched Looped Vision Models, arXiv 2612.37755。</li>
+      <li><b>一手信源</b>：Johns Hopkins University · Chaohao Yang / Jin Hong Moon / Anand Bhattad · <a href="https://arxiv.org/abs/2612.37755">arXiv abs</a></li>
+      <li><b>话题点</b>：Transformer 一统视觉的说法出现反例——关键前提是「把参数量对齐」。</li>
+      <li><b>不适合发的理由</b>：无（但为预印本、作者自报未复现；需强调「参数匹配」条件，避免被误读为全面否定 Transformer）。</li>
+    </ul>
+  </details>
+</div>
+
+<h3 class="sec">B 轨 · 经典论文（r517 +3 → 1148 · #1146–#1148）</h3>
+<div class="card">
+<h4>#1146 · Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference（Jacob · Kligys · Chen · Google 8-bit 整数量化与量化训练）</h4>
+<table class="lines">
+<tr><th>作者 / 机构</th><td>Benoit Jacob · Skirmantas Kligys · Bo Chen（共 8 位；+ Menglong Zhu · Matthew Tang · Andrew Howard · Hartwig Adam · Dmitry Kalenichenko）；论文时 Google Inc.（PDF 首页）</td></tr>
+<tr><th>年份 / 出处</th><td>2018 · CVPR 2018 pp.<b>2704–2713</b>〔OpenAlex / Crossref〕· DOI <code>10.1109/CVPR.2018.00286</code> · arXiv:1712.05877v1</td></tr>
+<tr><th>被引数</th><td>OpenAlex <b>7617</b>（W2777406049；2026-12-24）/ Crossref <b>3921</b>（DOI 查询；2026-12-24）/ Semantic Scholar 未找到（DOI 查询 404；2026-12-24；禁跨源比较）— ≥500</td></tr>
+<tr><th>一句话贡献</th><td>据摘要/PDF：<b>整数算术-only 推理</b>的 8-bit 量化方案——权重与激活做仿射映射 $r=S(q-Z)$（8-bit 整数 q、偏置等 32-bit 整数），卷积 uint8×uint8→32-bit 累加，ReLU6 仅 8-bit 整数运算；协同设计模拟量化训练（float32 训练图插 weight/activation quant 节点；先学权重、延迟 500K 步打开激活量化；BatchNorm folding）。ResNet ImageNet 76.4/78.0/78.8%→74.9/76.6/76.7%；8-bit 权重+激活 74.9% vs BWN 68.7/TWN 72.5/INQ 74.8/FGQ 70.8；MobileNet 最高 −50% 运行时间、−1.8% 相对精度。</td></tr>
+<tr><th>与我们工作的关系</th><td><b>SLM / vision（主）</b> 端侧 8-bit 量化基线；与 #1144 剪枝 / #1145 蒸馏组成「压缩三件套」对照；<b>zhulong（主）</b> 单列 bit-width（W/A/bias）、累加位宽、是否模拟量化训练、激活量化延迟步数，同报精度/size/延迟；<b>posttrain（主）</b> 量化感知训练配方；<b>pretrain（次）</b> 低精度训练/推理数值一致性；<b>harness（次）</b> 固定框架/内核/硬件与线程数。<b>data / designflow</b>：无直接建议（显式写「无」）。</td></tr>
+<tr><th>核验</th><td>条目级查重 0；OpenAlex <code>200</code>（7617；W2777406049）；Crossref <code>200</code>（3921）；S2 <code>404</code>；PDF arXiv v1 <code>200</code>（14 页 / 8,103 词；<code>%PDF-</code> + <code>pdftotext</code>）。</td></tr>
+</table>
+</div>
+<div class="card">
+<h4>#1147 · egg: Fast and Extensible Equality Saturation（Willsey · Nandi · Wang · 可扩展等式饱和 E-graph 库）</h4>
+<table class="lines">
+<tr><th>作者 / 机构</th><td>Max Willsey · Chandrakana Nandi · Yisu Remy Wang（共 6 位；+ Oliver Flatt · Zachary Tatlock · Pavel Panchekha）；论文时 University of Washington / University of Utah（PDF v3 首页）</td></tr>
+<tr><th>年份 / 出处</th><td>2021 · PACMPL <b>5</b>(POPL):<b>1–29</b>〔Crossref / OpenAlex〕· DOI <code>10.1145/3434304</code> · arXiv:2004.03082v3（v1 题名 egg: Easy, Efficient, and Extensible E-graphs）</td></tr>
+<tr><th>被引数</th><td>OpenAlex <b>435</b>（W3099525000；2026-12-24）/ Crossref <b>199</b>（DOI 查询；2026-12-24）/ Semantic Scholar <b>359</b>（DOI 查询；2026-12-24；禁跨源比较）— &lt;500 已如实标；按<b>范式/方法论常青</b>收录</td></tr>
+<tr><th>一句话贡献</th><td>据摘要/PDF：面向<b>等式饱和</b>重做 E-graph——① <b>rebuilding</b>：把同余闭包/去重等不变量维护推迟到每轮迭代结束一次完成（而非每次 merge 后向上合并），32 个测试上同余闭包维护几何均值 88× 更快、整个等式饱和 21× 更快；② <b>e-class analyses</b>：把领域语义分析（常量折叠、区间分析等）挂到 e-class 上，与语法重写统一进 E-graph。实现为 Rust 库 egg；Herbie 的 egg 简化后端比原简化器 >3000× 更快（简化占其总运行时间 98.1%→<5%）；Szalinski 约 1000× 更快。</td></tr>
+<tr><th>与我们工作的关系</th><td><b>designflow（主）</b> 电路/程序等价重写、面积/时序代价下的 extraction、求解器辅助重写，与 EDA/编译器同源；<b>harness（主）</b> 搜索/重写与语义分析解耦机制；<b>zhulong（主）</b> 消融「不变量维护策略（每次 merge vs 每轮 rebuild）」「是否 e-class analysis」「是否 batch 评估」并报规模 vs 加速曲线；<b>data（次）</b> 常量折叠/区间分析作可复用语义元数据。<b>pretrain / posttrain / vision / SLM</b>：无直接建议（显式写「无」）。</td></tr>
+<tr><th>核验</th><td>条目级查重 0；OpenAlex <code>200</code>（435；W3099525000）；Crossref <code>200</code>（199；PACMPL 5(POPL) 1–29）；S2 <code>200</code>（359）；PDF arXiv v3 <code>200</code>（28 页 / 16,477 词；<code>%PDF-</code> + <code>pdftotext</code>）。</td></tr>
+</table>
+</div>
+<div class="card">
+<h4>#1148 · FitNets: Hints for Thin Deep Nets（Romero · Ballas · Kahou · 中间层提示蒸馏）</h4>
+<table class="lines">
+<tr><th>作者 / 机构</th><td>Adriana Romero · Nicolas Ballas · Samira Ebrahimi Kahou（共 6 位；+ Antoine Chassang · Carlo Gatta · Yoshua Bengio）；论文时 Universitat de Barcelona / Université de Montréal / École Polytechnique de Montréal / Centre de Visió per Computador（PDF v4 首页）</td></tr>
+<tr><th>年份 / 出处</th><td>2015 · ICLR 2015 · 无会议 DOI · arXiv:1412.6550v4（v4 2015-03-27）· arXiv DOI <code>10.48550/arXiv.1412.6550</code></td></tr>
+<tr><th>被引数</th><td>OpenAlex <b>5320</b>（W1690739335；2026-12-24）/ Crossref 无精确记录（ICLR 2015 无 DOI；2026-12-24）/ Semantic Scholar 未取得（429；2026-12-24；禁跨源比较）— ≥500</td></tr>
+<tr><th>一句话贡献</th><td>据摘要/PDF：把 KD 扩展到训练<b>更深更瘦</b>的学生：除软标签外还学<b>中间层表示作为 hint</b>——选 teacher hint 层与学生 guided 层，通道/空间尺寸不同时插<b>回归器</b>；两阶段：先以 teacher hint 的 MSE 训练学生 guided 层及回归器，再用 KD 软输出 + 真标签训练整个 FitNet。CIFAR-10 FitNet <b>91.61%</b>（约 1/3 参数、比 teacher 少 10.4×）；CIFAR-100 65.43%；MNIST 学生 2× 深度、约 8% 参数：1.9%→KD 0.65%→KD+hints <b>0.51%</b>（12× 少参）；AFLW FitNet1 KD 4.58% vs HT 2.55%。</td></tr>
+<tr><th>与我们工作的关系</th><td><b>SLM（主）</b> depth vs width 权衡、hint/guided 层选择、回归器开销、KD+hint 叠加；<b>posttrain（主）</b> 两阶段（先 hint 预训练 guided 层、再全模型 KD+CE）；<b>vision（主）</b> 多数据集与参数/乘加 trade-off；<b>zhulong（主）</b> 单列 (a) 只 KD vs 只 hint vs hint+KD，(b) hint/guided 层位置，(c) 回归器类型；<b>pretrain（次）</b> 中间层监督，<b>harness（次）</b> 评测口径，<b>data（次）</b>。<b>designflow</b>：无直接建议（显式写「无」）。</td></tr>
+<tr><th>核验</th><td>条目级查重 0；OpenAlex <code>200</code>（5320；W1690739335）；Crossref 无精确记录（ICLR 无 DOI）；S2 <code>429</code>；PDF arXiv v4 <code>200</code>（13 页 / 8,088 词；<code>%PDF-</code> + <code>pdftotext</code>）。</td></tr>
+</table>
+</div>
+
+<h3 class="sec">对各线的可执行建议（6 线 · r517 增量）</h3>
+<div class="card">
+<table class="lines">
+<tr><th>线</th><th>可执行建议</th></tr>
+<tr><td><b>pretrain</b></td><td>① Nested-MoE「一次预训练产出嵌套子模型族」可用于显存预算分档，先预注册「半容量/四分之一容量」精度保留率与权重显存字节数；② 专家排序 + verifier-protected 联合蒸馏两阶段须做单变量消融（分别关排序 / 关 verifier 阻断）；③ ConvNets Beat Transformers 的「参数匹配」口径可作架构对照基线：任何「某架构更好」必须在固定参数量/FLOPs 下比。</td></tr>
+<tr><td><b>posttrain</b></td><td>① 蒸馏可加「深度方向」：FitNets 中间层 hint + 回归器两阶段与 Seq-KD (#1145) 正交，可做 2×2 对照；② DeepSWE-Pro 表明「功能测试通过率高 ≠ 全任务通过」，posttrain 目标须报严格全通过而非只优化 F2P；③ 量化感知训练参考 #1146：先 float 训练再插 fake-quant、延迟激活量化。</td></tr>
+<tr><td><b>vision</b></td><td>① 视觉编码器选型做「参数匹配 + 循环执行」对照（Looped ConvNeXt：12M 参数 81.53% vs 参数匹配最强 ViT 79.50%）；② 自监督 k-NN（DINO）与生成（FID）也要同参数口径比较；③ 端侧视觉参考 #1146 的 8-bit 权重+激活方案，报 bit 宽-精度-延迟曲线。</td></tr>
+<tr><td><b>harness</b></td><td>① agent harness 正确性可借 KiroLean 范式：契约写成可执行模型 + 差分测试 + 反例回放，且明确「证明覆盖模型≠覆盖补丁」；② DeepSWE-Pro 的「互相依赖需求 + 五维难度 + 六结构指标」可作造题/分层报告模板，必须区分 F2P 与严格全通过；③ MetaEDA-Bench 可作「agent 自建工具」评测参考，报严格通过数 + 归一 Score + 资源使用。</td></tr>
+<tr><td><b>data</b></td><td>① MetaEDA-Bench 的 90 单阶段 + 15 端到端分层可映射到 designflow 造题难度梯度；② FitNets 两阶段提示数据侧可把「中间监督」与「软标签监督」分开构造；③ SeqKD/FitNets 若产生 teacher 生成序列或 hint 特征，记录 teacher 版本、许可与去重。</td></tr>
+<tr><td><b>zhulong</b></td><td>① 消融表把「参数量 / FLOPs 对齐」列为硬前提（ConvNets Beat Transformers：同参数下比）；② 量化实验单列 bit-width（W/A/bias）、累加位宽、是否模拟量化训练、激活量化延迟步数；③ Nested-MoE 同时报「精度保留率 + 权重显存绝对字节」，不能只报相对百分比；每配置 ≥3 seeds。</td></tr>
+<tr><td><b>designflow</b></td><td>① egg 的「每轮 rebuild 推迟不变量维护」策略可作 EDA/程序等价重写的优化引擎参考（先测每轮 rebuild 再谈其它）；② MetaEDA-Bench 的「严格通过数 + 固定参考归一 Score」避免不同系统各报各的；③ KiroLean 的「模型→补丁 refinement 边界」提示 designflow 验证须说明证明覆盖到实现还是只覆盖模型。</td></tr>
+</table>
+</div>
+
+<h3 class="sec">附 · 本轮检索与核验（r517 · 08:00 时窗）</h3>
+<div class="card">
+<table class="lines">
+<tr><th>项目</th><th>结果</th></tr>
+<tr><td>检索</td><td><code>arxiv_fetch.py --fetch --json --seen research/SEEN.md --window-hours 96</code>；15/15 查询 <code>HTTP 200</code> + <code>application/atom+xml</code>；<code>window_mode=override</code> 96h；kept 275 / dropped 298；5 篇与 SEEN / papers.jsonl / TOP_K.jsonl / 近 7 天 daily 查重 0。</td></tr>
+<tr><td>A 轨 PDF</td><td>abs 5/5 <code>200</code>；PDF 5/5 <code>HTTP 200</code> + <code>%PDF-</code> + <code>pdftotext</code>：#2612.35130 37 页 / 19,589 词；#2612.33911 6 页 / 3,760 词；#2612.37611 35 页 / 18,060 词；#2612.37744 45 页 / 31,504 词；#2612.37755 30 页 / 18,437 词。</td></tr>
+<tr><td>B 轨三源</td><td>OpenAlex 3/3 <code>200</code>（#1146 7617 / #1147 435 / #1148 5320；查询日 2026-12-24，禁跨源比较）；Crossref 2/3 有记录（#1146 3921 / #1147 199；#1148 ICLR 无 DOI）；Semantic Scholar 1/3 有记录（#1147 359；#1146 404 / #1148 429）；PDF 3/3 <code>200</code>（14 / 28 / 13 页）。</td></tr>
+<tr><td>发信 / 回信</td><td>发信 +1 → 412（今日 1/36；#414 Ferhat Erata，`ferhat@ieee.org`，KiroLean `2612.33911v1`，英文 190 词，xianlun 中文版 200，`SENT OK 08:51:25`）；IMAP 只读 INBOX 118 ⇒ 实质回信 +2（#410 2612.26952 + #335 CUDA Queue 2008）；实质 25 封/24 人 ≈6.08% + 婉拒 4 + 自动 1 = 29 封/28 人 ≈7.06%（29/412）；退信 27、无应答(>14d) 32、未到期 323 ⇒ 412 ✔。</td></tr>
+<tr><td>每日译介 / 视频</td><td>每日译介 +1：2612.33911v1（5 页，MD5 <code>14c34dc02422366380e3c9bdd5d3b84a</code> 本地/线上一致；/abs 200 / /pdf 200 / DB page_count=5；paper_notes question 1 条）；每日视频工程已备（spec + 5 场景分镜 + TTS 时间轴 155.56s + 字幕），成片渲染上轮 08:59 在 280/4667 帧处中断（TargetCloseError），待下轮续渲染并发布。</td></tr>
+</table>
+</div>
+
+<footer>
+  research 线 · <code>research/daily/2026-12-24.html</code> ｜ ⚠️ 推荐 = 待读线索，非结论；数字为作者自报、本线未复现 ｜ 生成：2026-12-24 10:0x CST（r517）
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,18 @@
+Dear Dr. Erata,
+
+My name is Yang Liu; I work on LLM agents and harness correctness (https://foamliu.github.io/).
+
+KiroLean's approach—turning KiroCrew's context, memory, and tool-use contracts into executable Lean models, then linking proofs and counterexample replay to Python—is directly relevant to how I evaluate agent harnesses and design-flow verification.
+
+Three questions:
+
+1. Of six model counterexamples, three reproduced and three did not in 5–10 trials. Were the unreproduced ones limited by environment or scheduling (atomic SQLite stores, mock providers), or by looser model abstraction? How do you decide when a counterexample merits further replay effort?
+
+2. The C2 omission notice undercounts displaced text: with 101,355 characters in and a 96,410 allowance, the result keeps 96,179 characters plus a 231-character notice; 5,176 are removed but only 4,945 reported. Since budgets use Python characters rather than provider tokens, how would you align character accounting with real token limits?
+
+3. Proofs cover repaired models, not production patches (PRs #26128 and #25130). Do you plan refinement checks or mutation testing between a repaired model and its patch to quantify what the proof guarantees for actual code?
+
+Thank you for the paper.
+
+Best regards,
+Yang Liu
