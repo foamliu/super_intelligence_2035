@@ -1,12 +1,12 @@
   WAITING: 0
 
-> 🚀 opencode session 2026-12-25 03:47 · **🔴 580k MLLM pipeline · Stage 1 ✅ → Stage 1.5 ✅ → Stage 2.0 训练中 (step 130.95K/150K, 87.3%, ~3.9 samples/s)**：
+> 🚀 opencode session 2026-12-25 04:1x · **🔴 580k MLLM pipeline · Stage 1 ✅ → Stage 1.5 ✅ → Stage 2.0 训练中 (step 132.4K/150K, 88.3%, ~3.9 samples/s)**：
 > **任务**：用新 ckpt `hf_iter_580000` 重跑 3 阶段 MLLM 训练 + 全评测，与 480k 对比（inbox RUN_ID 370）。
-> **Pipeline**: `baize2b_mllm_580k/run_pipeline_580k.sh` (PID 3349799)。Stage 2 train.py PID 3874828。最新 ckpt=130000 (03:43)。
+> **Pipeline**: `baize2b_mllm_580k/run_pipeline_580k.sh` (PID 3349799)。Stage 2 train.py PID 3874828。最新 ckpt=132000 (04:1x)。
 > **Stage 1 ✅**: checkpoint-11994, loss 3.48, ~1.9h, 4.0 samples/s。
 > **Stage 1.5 ✅**: checkpoint-59000, final loss 1.75, ~5.4h, 3.2 s/s。
 > **Stage 2.0 训练中**: step 130,950/150K (87.3%), ~3.9 samples/s, latest ckpt-130000 (03:43)。loss 0.001-2.5 (noisy, 正常), LR 7.85e-07。
-> **ETA**: (150K-130.95K)/3.9 ≈ 1.35h → ~Dec 25 05:05 → Eval ~2-3h → **Total ETA ~Dec 25 07:05-08:05**。
+> **ETA**: (150K-132.4K)/3.9 ≈ 1.18h → ~Dec 25 05:25 → Eval ~2-3h → **Total ETA ~Dec 25 07:25-08:25**。
 > **480k 基线**：Stage 2: MMStar 34%/TextVQA 47%/MMBench 33%/VQAv2 67%/WaveView 4.17%。Stage 1.5: MMStar 39%/TextVQA 31%/MMBench 13%/VQAv2 27%/WaveView 10%。
 > **Pipeline 全自动**：Stage 1 → 1.5 → 2 → Eval (5 bench + WaveView ×2 stages) → Report。无需人工干预。
 > **Eval 预检 ✅**：5 benchmark 数据集均已缓存（mmstar/textvqa/gqa/mmbench/vqav2），eval 脚本在 480k 已验证可用，report 生成器就绪。
