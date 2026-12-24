@@ -3,7 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [06:23] **wake2976 · 心跳 · 三 SFT 健康(combined 81.4%/code 63.6%/570k 74.7%) · relay 3990509 活 · vision.17 活 · 无新令 · git 0/0**：① GPU4 balanced_distill_combined step7870/9667(81.4%) loss~0.47-0.90 14.3s/step ETA~7.1h(~13:25)。② GPU5 code-SFT step6230/9800(63.6%) loss~0.55-0.32 14.2s/step ETA~14.1h(~20:25)。③ GPU6 570k SFT(restart2) step6910/9247(74.7%) loss~0.58-0.27 14.3s/step ETA~9.3h(~15:40)。④ relay PID 3990509 活(单实例 ppid=1); ops inbox last_run_id=370(RUN_ID 369=通知 hf_iter_580000 就绪，待本轮 SFT 完再评估是否切)。⑤ GPU0-3 root idle, GPU4/5/6 100%, GPU7 idle。⑥ 3 watcher 活(2226868 combined/2740933 570k/2743356 code)。⑦ vision loop 活(PID 1848345, MEMORY_VISION mtime 06:18)。⑧ git fetch→0/0。**下一步**: 三 SFT 继续跑→watcher 自动 L2 eval；best 仍 balanced_295k 33.0%(gap 25.5pp)。
+> [06:28] **wake2977 · 心跳 · 三 SFT 健康(combined 81.6%/code 63.9%/570k 74.9%) · relay 3990509 活 · vision.17 活 · 无新令 · git 0/0**：① GPU4 balanced_distill_combined step7890/9667(81.6%) loss~0.50 14.3s/step ETA~7.0h(~13:30)。② GPU5 code-SFT step6260/9800(63.9%) loss~0.61 14.2s/step ETA~14.0h(~20:25)。③ GPU6 570k SFT(restart2) step6930/9247(74.9%) loss~0.43 14.3s/step ETA~9.2h(~15:40)。④ relay PID 3990509 活(单实例 ppid=1); ops inbox last_run_id=370(RUN_ID 369=通知 hf_iter_580000 就绪，待本轮 SFT 完再评估是否切)。⑤ GPU0-3 root 97%, GPU4/5/6 100%, GPU7 idle。⑥ 3 watcher 活(2226868 combined/2740933 570k/2743356 code)。⑦ vision loop 活(MEMORY_VISION mtime 06:18)。⑧ git fetch→0/0。**下一步**: 三 SFT 继续跑→watcher 自动 L2 eval；best 仍 balanced_295k 33.0%(gap 25.5pp)。
+
+> 📦 **wake2976（2026-12-25 06:23 · 心跳 · 已归档）**：三 SFT 健康(combined 81.4%/code 63.6%/570k 74.7%); relay 3990509 活; vision.17 活; 无新令; git 0/0。
 
 > 📦 **wake2975（2026-12-25 06:13 · 心跳 · 已归档）**：三 SFT 健康(combined 81.2%/code 63.5%/570k 74.5%); relay 3990509 活; vision.17 活; 无新令; git 0/0。
 
