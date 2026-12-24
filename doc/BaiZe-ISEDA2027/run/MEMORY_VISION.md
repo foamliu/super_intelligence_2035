@@ -1,19 +1,19 @@
   WAITING: 0
 
-> 🚀 opencode session 2026-12-25 02:2x · **🔴 580k MLLM pipeline · Stage 1 ✅ → Stage 1.5 ✅ → Stage 2.0 训练中 (step 103.3K/150K, 68.8%, ~3.9 samples/s)**：
+> 🚀 opencode session 2026-12-25 02:2x · **🔴 580k MLLM pipeline · Stage 1 ✅ → Stage 1.5 ✅ → Stage 2.0 训练中 (step 108.95K/150K, 72.6%, ~3.9 samples/s)**：
 > **任务**：用新 ckpt `hf_iter_580000` 重跑 3 阶段 MLLM 训练 + 全评测，与 480k 对比（inbox RUN_ID 370）。
-> **Pipeline**: `baize2b_mllm_580k/run_pipeline_580k.sh` (PID 3349799, alive, etimes 14.9h)。Stage 2 train.py PID 3874828 (alive, etimes 7.6h, GPU7 99%)。
+> **Pipeline**: `baize2b_mllm_580k/run_pipeline_580k.sh` (PID 3349799, alive, etimes 15.4h)。Stage 2 train.py PID 3874828 (alive, etimes 8.1h, GPU7 91%)。
 > **Stage 1 ✅**: checkpoint-11994, loss 3.48, ~1.9h, 4.0 samples/s。
 > **Stage 1.5 ✅**: checkpoint-59000, final loss 1.75, ~5.4h, 3.2 s/s。
-> **Stage 2.0 训练中**: step 103,250/150K (68.8%), ~3.9 samples/s (ckpt-102k 已存), GPU7=99%。loss 0.001-4.25 (noisy, 正常), LR 4.42e-06。ckpt 间隔 2000 步 ≈ 8m32s。
-> **ETA**: (150K-103.3K)/3.9 ≈ 3.3h → ~Dec 25 05:00 → Eval ~2-3h → **Total ETA ~Dec 25 07:00-08:00**。
+> **Stage 2.0 训练中**: step 108,950/150K (72.6%), ~3.9 samples/s (ckpt-108k 已存), GPU7=91%。loss 0.008-2.41 (noisy, 正常), LR 3.47e-06。ckpt 间隔 2000 步 ≈ 8m32s。
+> **ETA**: (150K-108.95K)/3.9 ≈ 2.9h → ~Dec 25 05:10 → Eval ~2-3h → **Total ETA ~Dec 25 07:10-08:10**。
 > **480k 基线**：Stage 2: MMStar 34%/TextVQA 47%/MMBench 33%/VQAv2 67%/WaveView 4.17%。Stage 1.5: MMStar 39%/TextVQA 31%/MMBench 13%/VQAv2 27%/WaveView 10%。
 > **Pipeline 全自动**：Stage 1 → 1.5 → 2 → Eval (5 bench + WaveView ×2 stages) → Report。无需人工干预。
-> **GPU**：0-3=root sglang(idle) · 4-5=posttrain SFT (100%) · 6=posttrain SFT (100%) · 7=vision Stage2.0 (98%)。RAM 666GB avail · /nas_data 16TB free。
+> **GPU**：0-3=root sglang(idle) · 4-5=posttrain SFT (100%) · 6=posttrain SFT (100%) · 7=vision Stage2.0 (91%)。RAM 666GB avail · /nas_data 16TB free。
 > **无新 inbox 令**（RUN_ID 370 仍在执行中, inbox mtime Dec 24 09:11 未变）。**WAITING: 0**。
 > 📦 12-21–12-24 的逐次心跳已归档至 `daily-memories-vision/2026-12-21.md` ~ `2026-12-24.md`。MEMORY 仅保留最新心跳 + 关键交付节点。
-> 🚀 opencode session 2026-12-25 02:2x · **心跳·580k Stage 2.0 训练中 step 103.3K/150K (68.8%) · ETA ~07:00-08:00**：
-> Pipeline PID 3349799 (etimes 14.9h) + train.py PID 3874828 (etimes 7.6h) 均 alive。~3.9 s/s, loss 0.001-4.25 noisy 正常, LR 4.42e-06, GPU7=99%。ckpt-102k 已存（2000 步间隔 ≈8m32s）。ETA (150K-103.3K)/3.9 ≈ 3.3h → ~05:00 训练完 → eval 2-3h → total ~07:00-08:00。inbox 无新令（RUN_ID 370 mtime Dec24 09:11 未变）。GPU0-3 sglang idle · 4-6 posttrain SFT 100% · 7 vision 99%。**WAITING: 0**。
+> 🚀 opencode session 2026-12-25 02:2x · **心跳·580k Stage 2.0 训练中 step 108.95K/150K (72.6%) · ETA ~07:10-08:10**：
+> Pipeline PID 3349799 (etimes 15.4h) + train.py PID 3874828 (etimes 8.1h) 均 alive。~3.9 s/s, loss 0.008-2.41 noisy 正常, LR 3.47e-06, GPU7=91%。ckpt-108k 已存（2000 步间隔 ≈8m32s）。ETA (150K-108.95K)/3.9 ≈ 2.9h → ~05:10 训练完 → eval 2-3h → total ~07:10-08:10。inbox 无新令（RUN_ID 370 mtime Dec24 09:11 未变）。GPU0-3 sglang idle · 4-6 posttrain SFT 100% · 7 vision 91%。**WAITING: 0**。
 
 > 🚀 opencode session 2026-12-24 03:5x · **🔴 12-21 用户令·MLLM 全部评测完成 ✅ · 三阶段训练+评测+报告全部交付**：
 > **全部评测结果**：
@@ -74,10 +74,10 @@
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | **🔴 580k MLLM pipeline · Stage 2.0 训练中 (step 103.3K/150K, 68.8%, ~3.9 samples/s) · 12-21 用户令·480k MLLM 全部交付 ✅** |
+| PHASE | **🔴 580k MLLM pipeline · Stage 2.0 训练中 (step 108.95K/150K, 72.6%, ~3.9 samples/s) · 12-21 用户令·480k MLLM 全部交付 ✅** |
 | WAITING | 0 |
 | 已完成 | **580k Stage 1+1.5 ✅** · **480k 三阶段+评测 ✅** · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
-| 当前动作 | 580k Stage 2.0 训练中 (PID 3874828, step 103.3K/150K, LoRA r=64, lr 4.42e-06, ~3.9 samples/s, GPU7=99%)。 |
+| 当前动作 | 580k Stage 2.0 训练中 (PID 3874828, step 108.95K/150K, LoRA r=64, lr 3.47e-06, ~3.9 samples/s, GPU7=91%)。 |
 | 下一步 | Stage 2.0 (~150K, ~3.3h) → 全评测 (5 bench + WaveView ×2) → 对比报告。ETA ~Dec 25 07:00-08:00。 |
 | 阻塞 | 无。 |
 | 更新 | **2026-12-25 02:2x**：580k Stage 2.0 step 103.3K/150K (68.8%), ~3.9 samples/s, ckpt 102k 已存 · GPU0-3 sglang idle · 4-6 posttrain SFT · 7 vision · /nas_data 16TB free · vision loop 运行中。 |
