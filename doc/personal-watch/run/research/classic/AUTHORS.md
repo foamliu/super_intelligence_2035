@@ -6,6 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-24 19:0x · r526 · 19:00 时窗）**：作者 **2041** 人（编号最大 **2041**，本轮 **+11**：`#1173 EfficientDet: Scalable and Efficient Object Detection` → **Ruoming Pang**（1；论文时 Google Research, Brain Team〔PDF 首页〕；只建档；既有 **Mingxing Tan #395 / Quoc V. Le #247/#446** 增补 #1173 代表作）；`#1174 CodeBERT: A Pre-Trained Model for Programming and Natural Languages` → **Xiaocheng Feng / Ming Gong / Linjun Shou / Bing Qin / Ting Liu**（5；论文时 Harbin Institute of Technology / Microsoft Search Technology Center Asia〔PDF 首页〕；只建档；既有 **Zhangyin Feng #1890 / Daya Guo #240 / Duyu Tang #1891 / Nan Duan #1893 / Daxin Jiang #1902 / Ming Zhou #1903** 增补 #1174 代表作）；`#1175 Large Language Models Cannot Self-Correct Reasoning Yet` → **Jie Huang / Swaroop Mishra / Huaixiu Steven Zheng / Adams Wei Yu / Xinying Song**（5；论文时 Google DeepMind / UIUC〔PDF 首页；前 2 共同一作〕；只建档；既有 **Xinyun Chen #507 / Denny Zhou #17** 增补 #1175 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
+
 > **当前计数（2026-12-24 18:0x · r525 · 18:00 时窗）**：作者 **2030** 人（编号最大 **2030**，本轮 **+4**：`#1170 Rich feature hierarchies for accurate object detection and semantic segmentation（R-CNN）` → 既有 **Ross Girshick #271 / Jeff Donahue #439 / Trevor Darrell #508 / Jitendra Malik #1415** 增补 #1170 代表作；`#1171 Non-local Neural Networks` → **Xiaolong Wang / Abhinav Gupta**（2；论文时 CMU / Facebook AI Research〔PDF 首页〕；只建档）；`#1172 Test-Time Training with Self-Supervision for Generalization under Distribution Shifts` → **John Miller / Moritz Hardt**（2；论文时 UC Berkeley〔PDF 首页〕；只建档）；既有 **Yu Sun #325 / Xiaolong Wang #2027 / Zhuang Liu #248 / Alexei A. Efros #404 / Kaiming He #24 / Ross Girshick #271** 增补 #1171/#1172 代表作；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 
 > **当前计数（2026-12-24 17:0x · r524 · 17:00 时窗）**：作者 **2026** 人（编号最大 **2026**，本轮 **+5**：`#1167 Dynamic Routing Between Capsules` → **Sara Sabour / Nicholas Frosst**（2；论文时 Google Brain, Toronto〔PDF 首页〕；只建档；既有 **Geoffrey E. Hinton #91/#859** 增补 #1167 代表作）；`#1168 Rethinking the Value of Network Pruning` → **Tinghui Zhou**（1；论文时 UC Berkeley / Tsinghua University〔PDF 首页〕；只建档；既有 **Zhuang Liu #248 / Mingjie Sun #626 / Gao Huang #387 / Trevor Darrell #508** 增补 #1168 代表作）；`#1169 Self-training with Noisy Student improves ImageNet classification` → **Qizhe Xie / Eduard Hovy**（2；论文时 Google Research, Brain Team / Carnegie Mellon University〔PDF 首页〕；只建档；既有 **Minh-Thang Luong #631 / Quoc V. Le #247/#446** 增补 #1169 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
@@ -644,7 +646,7 @@
 |:--|:--|
 | 姓名 | Denny Zhou |
 | 机构 | **Google DeepMind**（Self-Debug `2304.05128` 末位；CoT `2201.11903` 末位；Google 系推理 / 思维链方向长期主导者） |
-| 代表论文 | Chain-of-Thought（`2201.11903`，末位作者）· Teaching Large Language Models to Self-Debug（`2304.05128`，B 轨 **#543**，末位作者）· 推理 / 思维链系列 |
+| 代表论文 | Chain-of-Thought（`2201.11903`，末位作者）· Teaching Large Language Models to Self-Debug（`2304.05128`，B 轨 **#543**，末位作者）· **Large Language Models Cannot Self-Correct Reasoning Yet**（`2310.01798`，B 轨 **#1175** 末位；ICLR 2024）· 推理 / 思维链系列 |
 | 邮箱 | **PDF 首页单源** `dennyzhou@google.com`（2026-12-01 18:0x 由 Self-Debug arXiv PDF `2304.05128v2` 首页明文 `{xinyunchen,schaerli,dennyzhou}@google.com` 补记；未用猜测地址） |
 | 主页 | <https://dennyzhou.github.io>（`200` / 50,918 B；页面为论文列表，无 `mailto:` / 社交链接） |
 | X 账号 | **未找到 X** |
@@ -3870,7 +3872,7 @@
 |:--|:--|
 | 姓名 | Daya Guo / 郭达雅（中文姓名族属 ⇒ 若发信应用**中文全文**） |
 | 机构 | **DeepSeek**（DeepSeek-Coder 一作；本人主页自述 `AI Researcher in DeepSeek` 2023-07 至 2026-04，此前中山大学博士 + MSRA 联合培养） |
-| 代表论文 | **DeepSeek-Coder**（`2401.14196`，B 轨 #258 一作）· DeepSeek-R1（`2501.12948`，已收 B 轨）· GraphCodeBERT（**#1137** 一作；ICLR 2021，arXiv:2009.08366v4） |
+| 代表论文 | **DeepSeek-Coder**（`2401.14196`，B 轨 #258 一作）· DeepSeek-R1（`2501.12948`，已收 B 轨）· GraphCodeBERT（**#1137** 一作；ICLR 2021，arXiv:2009.08366v4）· **CodeBERT: A Pre-Trained Model for Programming and Natural Languages**（**#1174** 共同一作/二作；Findings of EMNLP 2020，arXiv:2002.08155v4） |
 | 邮箱 | **guody5@mail2.sysu.edu.cn** / **A**（本人主页 `https://guoday.github.io/` 页内 `mailto:` 明文，2026-11-19 实测 `200` / 74,157 B） |
 | 主页 | <https://guoday.github.io/>（`200` / 74,157 B） |
 | X 账号 | **未找到**（页内无 `x.com` / `twitter.com` 链接） |
@@ -3962,7 +3964,7 @@
 |:--|:--|
 | 姓名 | Quoc V. Le（越南裔，机构美国 ⇒ 英文） |
 | 机构 | **Google DeepMind**（Gemini 团队；Transformer-XL 末位作者，署名时属 Google Brain） |
-| 代表论文 | **Transformer-XL**（`1901.02860`，B 轨 #265 末位作者）· Natural Questions（**#1134** 十七作；TACL 7:453–466，2019）· **Self-training with Noisy Student improves ImageNet classification**（`1911.04252`，B 轨 **#1169** 末位；CVPR 2020）· seq2seq / Neural Architecture Search / T5 系列 |
+| 代表论文 | **Transformer-XL**（`1901.02860`，B 轨 #265 末位作者）· Natural Questions（**#1134** 十七作；TACL 7:453–466，2019）· **Self-training with Noisy Student improves ImageNet classification**（`1911.04252`，B 轨 **#1169** 末位；CVPR 2020）· **EfficientDet: Scalable and Efficient Object Detection**（`1911.09070`，B 轨 **#1173** 末位；CVPR 2020）· seq2seq / Neural Architecture Search / T5 系列 |
 | 邮箱 | **qvl@google.com** / **C**（**2019 年论文 ar5iv 作者块**明文；⚠️ 未在现行个人 / 机构页复核，按 C 级记，发信前必须先找 A/B 级地址） |
 | 主页 | **未找到可核现行个人主页**（本轮未取到；🚫 不猜） |
 | X 账号 | **未找到**（🚫 不猜） |
@@ -5838,7 +5840,7 @@
 |:--|:--|
 | 姓名 | Mingxing Tan（拼音名；汉字未核，不猜）（`语言=中文(判据=华人拼音姓名族属 Tan Mingxing + Google 机构；如发信按中文，当前无邮箱不发)`） |
 | 机构 | **Google**（EfficientNet 发表时 Google Brain / Research；当前岗位未核） |
-| 代表论文 | **EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks**（`1905.11946`，B 轨 #428，一作） |
+| 代表论文 | **EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks**（`1905.11946`，B 轨 #428，一作）· **EfficientDet: Scalable and Efficient Object Detection**（`1911.09070`，B 轨 **#1173** 一作；CVPR 2020） |
 | 邮箱 | **未找到**（`mingxingtan.com` 直连与经代理均超时 `000`；GitHub <https://github.com/mingxingtan> 经代理 `200` 但无 bio / 无邮箱；EfficientNet PDF 首页无作者邮箱 ⇒ 不猜、不发信） |
 | 主页 | **未找到**（候选 `mingxingtan.com` 不可达） |
 | X 账号 | **未找到 X**（`x.com/MingxingTan` `og:title` = `MingxingTan (@MingxingTan) on X`，但 **0 followers / 5 following**、无本人主页外链 ⇒ 判不可靠，不登记） |
@@ -6503,7 +6505,7 @@
 |:--|:--|
 | 姓名 | Quoc V. Le（越南姓名族属；机构美国 ⇒ 英文兜底） |
 | 机构 | **Discovery Loop**（联合创始人；前 Google Fellow） |
-| 代表论文 | **Neural Architecture Search with Reinforcement Learning**（2016 预印本，末位/资深作者，B 轨 **#479**）· Natural Questions（**#1134** 十七作；TACL 7:453–466，2019）· **Self-training with Noisy Student improves ImageNet classification**（`1911.04252`，B 轨 **#1169** 末位；CVPR 2020）· 大规模语言模型 / AutoML 方向 |
+| 代表论文 | **Neural Architecture Search with Reinforcement Learning**（2016 预印本，末位/资深作者，B 轨 **#479**）· Natural Questions（**#1134** 十七作；TACL 7:453–466，2019）· **Self-training with Noisy Student improves ImageNet classification**（`1911.04252`，B 轨 **#1169** 末位；CVPR 2020）· **EfficientDet: Scalable and Efficient Object Detection**（`1911.09070`，B 轨 **#1173** 末位；CVPR 2020）· 大规模语言模型 / AutoML 方向 |
 | 邮箱 | **B 级** `quoc.leviet@gmail.com`（本人 2013 斯坦福主页 <https://cs.stanford.edu/~quocle/> `HTTP 200` / 7,964 B，页内反爬式明文「someone=quoc.leviet, somewhere=gmail.com」还原；**页面停在 2013 ⇒ 时效存疑、不发信**） |
 | 主页 | <https://cs.stanford.edu/~quocle/>（`200` / 7,964 B，2013 版；`research.google` 个人页 `404`） |
 | X 账号 | **`@quocleix`**（**单源待核**：代理抓 `x.com/quocleix` `200` / 180,818 B，`og:title` = `Quoc Le (@quocleix) on X`、bio = `Co-founder of Discovery Loop. Former Google Fellow.`；本人可核主页无 X 外链 ⇒ 不计入已核验） |
@@ -7297,7 +7299,7 @@
 |:--|:--|
 | 姓名 | Xinyun Chen（`语言=中文(判据=拼音姓名族属 Xinyun Chen 可还原中文名 + 华人学者；🚫 未因 Google DeepMind / 英文论文 / 英文名判英文)`） |
 | 机构 | **Google DeepMind**（Self-Debug `2304.05128` 一作；ICLR 2024） |
-| 代表论文 | Teaching Large Language Models to Self-Debug（arXiv `2304.05128`，B 轨 **#543**，**一作**；共 4 位，末位 Denny Zhou） |
+| 代表论文 | Teaching Large Language Models to Self-Debug（arXiv `2304.05128`，B 轨 **#543**，**一作**；共 4 位，末位 Denny Zhou）· **Large Language Models Cannot Self-Correct Reasoning Yet**（`2310.01798`，B 轨 **#1175** 共同一作；ICLR 2024） |
 | 邮箱 | ~~**PDF 首页单源** `xinyunchen@google.com`~~ → **❌ 已失效（退信）**（arXiv PDF `2304.05128v2` 首页明文；2026-12-01 18:07 发送后即收 Google DSN `Address not found`/`NoSuchUser`，INBOX #77 ⇒ 该地址不可达，待查本人当前主页） |
 | 主页 | **未核到**（`xinyunchen.github.io` / `xinyun-chen.github.io` 均 `404`，不猜域名；2026-12-01 21:0x 复核：`xinyun-chen.github.io` 仍 `404`，Google Scholar 页在但未取到机构邮箱） |
 | X 账号 | **未找到 X**（不猜 handle；21:0x 未读到本人 X 外链） |
@@ -25388,7 +25390,7 @@
 |:--|:--|
 | 姓名 | Zhangyin Feng（`语言=中文(判据=拼音姓名族属 + 论文时 Harbin Institute of Technology / Microsoft Research Asia 机构；未发信)`） |
 | 机构 | 论文时 Harbin Institute of Technology / Microsoft Research Asia（实习生）〔PDF 首页〕；现况未核 |
-| 代表论文 | GraphCodeBERT: Pre-training Code Representations with Data Flow（**#1137** 四作；ICLR 2021，arXiv:2009.08366v4） |
+| 代表论文 | GraphCodeBERT: Pre-training Code Representations with Data Flow（**#1137** 四作；ICLR 2021，arXiv:2009.08366v4）· **CodeBERT: A Pre-Trained Model for Programming and Natural Languages**（**#1174** 一作/共同一作；Findings of EMNLP 2020，arXiv:2002.08155v4） |
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -25401,7 +25403,7 @@
 |:--|:--|
 | 姓名 | Duyu Tang（`语言=中文(判据=拼音姓名族属 + 论文时 Microsoft Research Asia 机构；未发信)`） |
 | 机构 | 论文时 Microsoft Research Asia〔PDF 首页〕；现况未核 |
-| 代表论文 | GraphCodeBERT: Pre-training Code Representations with Data Flow（**#1137** 五作；ICLR 2021，arXiv:2009.08366v4） |
+| 代表论文 | GraphCodeBERT: Pre-training Code Representations with Data Flow（**#1137** 五作；ICLR 2021，arXiv:2009.08366v4）· **CodeBERT: A Pre-Trained Model for Programming and Natural Languages**（**#1174** 三作；Findings of EMNLP 2020，arXiv:2002.08155v4） |
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -25427,7 +25429,7 @@
 |:--|:--|
 | 姓名 | Nan Duan（`语言=中文(判据=拼音姓名族属 + 论文时 Microsoft Research Asia 机构；未发信)`） |
 | 机构 | 论文时 Microsoft Research Asia〔PDF 首页〕；现况未核 |
-| 代表论文 | GraphCodeBERT: Pre-training Code Representations with Data Flow（**#1137** 八作；ICLR 2021，arXiv:2009.08366v4） |
+| 代表论文 | GraphCodeBERT: Pre-training Code Representations with Data Flow（**#1137** 八作；ICLR 2021，arXiv:2009.08366v4）· **CodeBERT: A Pre-Trained Model for Programming and Natural Languages**（**#1174** 四作；Findings of EMNLP 2020，arXiv:2002.08155v4） |
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -25544,7 +25546,7 @@
 |:--|:--|
 | 姓名 | Daxin Jiang（`语言=中文(判据=拼音姓名族属 + 论文时 Microsoft STCA 机构；未发信)`） |
 | 机构 | 论文时 Microsoft STCA〔PDF 首页〕；现况未核 |
-| 代表论文 | GraphCodeBERT: Pre-training Code Representations with Data Flow（**#1137** 十七作；ICLR 2021，arXiv:2009.08366v4） |
+| 代表论文 | GraphCodeBERT: Pre-training Code Representations with Data Flow（**#1137** 十七作；ICLR 2021，arXiv:2009.08366v4）· **CodeBERT: A Pre-Trained Model for Programming and Natural Languages**（**#1174** 十作；Findings of EMNLP 2020，arXiv:2002.08155v4） |
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -25557,7 +25559,7 @@
 |:--|:--|
 | 姓名 | Ming Zhou（`语言=中文(判据=拼音姓名族属 + 论文时 Microsoft Research Asia / Microsoft Research 机构；未发信)`） |
 | 机构 | 论文时 Microsoft Research Asia / Microsoft Research〔PDF 首页〕；现况未核 |
-| 代表论文 | GraphCodeBERT: Pre-training Code Representations with Data Flow（**#1137** 末位；ICLR 2021，arXiv:2009.08366v4）· Unified Language Model Pre-training for Natural Language Understanding and Generation（**#1138** 八作；NeurIPS 2019，arXiv:1905.03197v3） |
+| 代表论文 | GraphCodeBERT: Pre-training Code Representations with Data Flow（**#1137** 末位；ICLR 2021，arXiv:2009.08366v4）· Unified Language Model Pre-training for Natural Language Understanding and Generation（**#1138** 八作；NeurIPS 2019，arXiv:1905.03197v3）· **CodeBERT: A Pre-Trained Model for Programming and Natural Languages**（**#1174** 末位/十一作；Findings of EMNLP 2020，arXiv:2002.08155v4） |
 | 邮箱 | PDF 首页明文 2019 旧邮箱 `mingzhou@microsoft.com`（UniLM 作者块组邮箱 `{xiaodl,yuwan,jfgao,mingzhou,hon}@microsoft.com`；仅记录，不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -27214,3 +27216,146 @@
 | X 账号 | 未找到 X（主页无 X 外链；不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：算法公平 / 可靠机器学习 / 分布偏移 / 测试时训练 → serves **harness / vision / zhulong / posttrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2031. Ruoming Pang（待跟踪（只建档）· EfficientDet #1173 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ruoming Pang（`语言=中文(判据=拼音姓名族属 + 美国 Google 机构〔论文时 Google Research, Brain Team〕；未发信)`） |
+| 机构 | 论文时 Google Research, Brain Team〔PDF 首页〕；现况未核 |
+| 代表论文 | EfficientDet: Scalable and Efficient Object Detection（**#1173** 二作；CVPR 2020，arXiv:1911.09070v7） |
+| 邮箱 | PDF 首页明文 2020 旧邮箱 `rpang@google.com`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：BiFPN 加权双向特征融合 / 复合缩放 / 检测效率 → serves **vision / SLM / zhulong / harness / pretrain / data / posttrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2032. Xiaocheng Feng（待跟踪（只建档）· CodeBERT #1174 五作/通讯作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xiaocheng Feng（`语言=中文(判据=拼音姓名族属 + 中国 Harbin Institute of Technology 机构；未发信)`） |
+| 机构 | 论文时 Harbin Institute of Technology（Research Center for Social Computing and Information Retrieval）〔PDF 首页；致谢标注通讯作者〕；现况未核 |
+| 代表论文 | CodeBERT: A Pre-Trained Model for Programming and Natural Languages（**#1174** 五作/通讯作者；Findings of EMNLP 2020，arXiv:2002.08155v4） |
+| 邮箱 | PDF 首页明文 2020 旧邮箱 `xcfeng@ir.hit.edu.cn`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：代码预训练 / NL-PL 表征 / 通讯作者视角的代码生成数据配比 → serves **pretrain / data / harness / zhulong / designflow**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2033. Ming Gong（待跟踪（只建档）· CodeBERT #1174 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ming Gong（`语言=中文(判据=拼音姓名族属 + 中国 Microsoft Search Technology Center Asia 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Search Technology Center Asia, Beijing〔PDF 首页〕；现况未核 |
+| 代表论文 | CodeBERT: A Pre-Trained Model for Programming and Natural Languages（**#1174** 六作；Findings of EMNLP 2020，arXiv:2002.08155v4） |
+| 邮箱 | PDF 首页明文 2020 旧邮箱 `migon@microsoft.com`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：代码预训练 / NL-PL 数据与搜索评测 → serves **pretrain / data / harness / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2034. Linjun Shou（待跟踪（只建档）· CodeBERT #1174 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Linjun Shou（`语言=中文(判据=拼音姓名族属 + 中国 Microsoft Search Technology Center Asia 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Search Technology Center Asia, Beijing〔PDF 首页〕；现况未核 |
+| 代表论文 | CodeBERT: A Pre-Trained Model for Programming and Natural Languages（**#1174** 七作；Findings of EMNLP 2020，arXiv:2002.08155v4） |
+| 邮箱 | PDF 首页明文 2020 旧邮箱 `lisho@microsoft.com`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：代码预训练 / NL-PL 双模态目标 / 代码检索评测 → serves **pretrain / data / harness / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2035. Bing Qin（待跟踪（只建档）· CodeBERT #1174 八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Bing Qin（`语言=中文(判据=拼音姓名族属 + 中国 Harbin Institute of Technology 机构；未发信)`） |
+| 机构 | 论文时 Harbin Institute of Technology（Research Center for Social Computing and Information Retrieval）〔PDF 首页〕；现况未核 |
+| 代表论文 | CodeBERT: A Pre-Trained Model for Programming and Natural Languages（**#1174** 八作；Findings of EMNLP 2020，arXiv:2002.08155v4） |
+| 邮箱 | PDF 首页明文 2020 旧邮箱 `qinb@ir.hit.edu.cn`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：NLP/代码预训练 / 中文信息检索 → serves **pretrain / data / harness / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2036. Ting Liu（待跟踪（只建档）· CodeBERT #1174 九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ting Liu（`语言=中文(判据=拼音姓名族属 + 中国 Harbin Institute of Technology 机构；未发信)`） |
+| 机构 | 论文时 Harbin Institute of Technology（Research Center for Social Computing and Information Retrieval）〔PDF 首页〕；现况未核 |
+| 代表论文 | CodeBERT: A Pre-Trained Model for Programming and Natural Languages（**#1174** 九作；Findings of EMNLP 2020，arXiv:2002.08155v4） |
+| 邮箱 | PDF 首页明文 2020 旧邮箱 `tliu@ir.hit.edu.cn`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：NLP/代码预训练 / 语言模型与检索 → serves **pretrain / data / harness / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2037. Jie Huang（待跟踪（只建档）· Large Language Models Cannot Self-Correct Reasoning Yet #1175 共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jie Huang（`语言=中文(判据=拼音姓名族属 + 美国 UIUC / Google DeepMind 机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind / University of Illinois at Urbana-Champaign〔PDF 首页；共同一作〕；现况未核 |
+| 代表论文 | Large Language Models Cannot Self-Correct Reasoning Yet（**#1175** 共同一作；ICLR 2024，arXiv:2310.01798v2） |
+| 邮箱 | PDF 首页明文 2024 旧邮箱 `jeffhj@illinois.edu`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LLM 推理 / 内禀自纠错评测 / 多智能体辩论与自一致性对照 → serves **harness / zhulong / posttrain / SLM / designflow**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2038. Swaroop Mishra（待跟踪（只建档）· Large Language Models Cannot Self-Correct Reasoning Yet #1175 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Swaroop Mishra（`语言=英文(判据=印度姓名族属 + 美国 Google DeepMind 机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind〔PDF 首页〕；现况未核 |
+| 代表论文 | Large Language Models Cannot Self-Correct Reasoning Yet（**#1175** 三作；ICLR 2024，arXiv:2310.01798v2） |
+| 邮箱 | PDF 首页未见个人邮箱明文（仅组邮箱，不猜）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：推理评测 / 自纠错实验设计 / 数据构造 → serves **harness / zhulong / posttrain / data / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2039. Huaixiu Steven Zheng（待跟踪（只建档）· Large Language Models Cannot Self-Correct Reasoning Yet #1175 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Huaixiu Steven Zheng（`语言=中文(判据=拼音姓名族属 + 美国 Google DeepMind 机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind〔PDF 首页〕；现况未核 |
+| 代表论文 | Large Language Models Cannot Self-Correct Reasoning Yet（**#1175** 四作；ICLR 2024，arXiv:2310.01798v2） |
+| 邮箱 | PDF 首页未见个人邮箱明文（仅组邮箱，不猜）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LLM 推理 / 评测设计 → serves **harness / zhulong / posttrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2040. Adams Wei Yu（待跟踪（只建档）· Large Language Models Cannot Self-Correct Reasoning Yet #1175 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Adams Wei Yu（`语言=中文(判据=华人拼音姓名族属 + 美国 Google DeepMind 机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind〔PDF 首页〕；现况未核 |
+| 代表论文 | Large Language Models Cannot Self-Correct Reasoning Yet（**#1175** 五作；ICLR 2024，arXiv:2310.01798v2） |
+| 邮箱 | PDF 首页未见个人邮箱明文（仅组邮箱，不猜）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LLM 推理 / 自纠错 / 评测协议 → serves **harness / zhulong / posttrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 2041. Xinying Song（待跟踪（只建档）· Large Language Models Cannot Self-Correct Reasoning Yet #1175 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xinying Song（`语言=中文(判据=拼音姓名族属 + 美国 Google DeepMind 机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind〔PDF 首页〕；现况未核 |
+| 代表论文 | Large Language Models Cannot Self-Correct Reasoning Yet（**#1175** 六作；ICLR 2024，arXiv:2310.01798v2） |
+| 邮箱 | PDF 首页未见个人邮箱明文（仅组邮箱，不猜）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LLM 推理 / 评测与数据分析 → serves **harness / zhulong / posttrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
