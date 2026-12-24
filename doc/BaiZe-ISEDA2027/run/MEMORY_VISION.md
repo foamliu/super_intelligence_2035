@@ -1,11 +1,11 @@
   WAITING: 0
 
-> 🚀 opencode session 2026-12-24 11:26 · **🔴 580k MLLM pipeline · Stage 1 训练中 (step 2000/5997, loss ~3.3, 4.7 samples/s)**：
+> 🚀 opencode session 2026-12-24 11:35 · **🔴 580k MLLM pipeline · Stage 1 训练中 (step 3200/5997, loss ~3.3, 4.2 samples/s)**：
 > **任务**：用新 ckpt `hf_iter_580000` 重跑 3 阶段 MLLM 训练 + 全评测，与 480k 对比。
-> **Pipeline**: `baize2b_mllm_580k/run_pipeline_580k.sh` (PID 3349799, setsid bash -lc)。train.py PID 3349810, 99% CPU。
-> **GPU7**: Stage 1 训练中 (16GB used, 92% util)。GPU0-3=sglang · GPU4-6=posttrain SFT(100%)。
-> **ETA**: Stage 1 剩 ~28min → Stage 1.5 ~3.5h → Stage 2 ~9h → Eval ~1h → Total ~14h (~Dec 25 01:30)。
-> **git 修复**：本轮唤醒发现共享工作副本 rebase-apply 目录损坏（仅剩 autostash 文件，缺 head-name 等状态文件）→ `rm -rf .git/rebase-apply` 清除 → HEAD 已含 origin/main（merge commit 5e75778033）→ 工作树 clean，up to date。
+> **Pipeline**: `baize2b_mllm_580k/run_pipeline_580k.sh` (PID 3349799, setsid bash -lc)。train.py PID 3349810, 193% CPU。
+> **GPU7**: Stage 1 训练中 (12.8GB used, 84% util)。GPU0-3=sglang · GPU4-6=posttrain SFT(100%)。
+> **ETA**: Stage 1 剩 ~22min → Stage 1.5 ~3.5h → Stage 2 ~9h → Eval ~1h → Total ~13.9h (~Dec 25 01:27)。
+> **git 修复**：rebase-apply 目录再次损坏（仅剩 autostash）→ 已 `rm -rf` 清除。git fetch 超时（NFS 负载），但 HEAD 已含 origin/main。
 > **580k vs 480k 差异**：token ID 映射变更 (580k: bos=0/eos=1/pad=2; 480k: bos=1/eos=2/pad=0)；580k 无 chat_template.jinja；架构相同。
 > **480k 基线**：Stage 2: MMStar 34%/TextVQA 47%/MMBench 33%/VQAv2 67%/WaveView 4.17%。Stage 1.5: MMStar 39%/TextVQA 31%/MMBench 13%/VQAv2 27%/WaveView 10%。
 > **WAITING: 0**。
@@ -72,13 +72,13 @@
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | **🔴 580k MLLM pipeline · Stage 1 训练中 (step 2000/5997, loss ~3.3, 4.7 samples/s) · 12-21 用户令·480k MLLM 全部交付 ✅** |
+| PHASE | **🔴 580k MLLM pipeline · Stage 1 训练中 (step 3200/5997, loss ~3.3, 4.2 samples/s) · 12-21 用户令·480k MLLM 全部交付 ✅** |
 | WAITING | 0 |
 | 已完成 | **480k Stage 1 ✅** · **480k Stage 1.5 ✅** · **480k Stage 2 ✅** · **480k 全评测 ✅** · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
-| 当前动作 | 580k MLLM pipeline 运行中 (PID 3349799)。Stage 1 step 2000/5997, 4.7 samples/s, checkpoint@2000 已存。 |
-| 下一步 | Stage 1 完成 → Stage 1.5 (59000 steps, ~3.5h) → Stage 2 (150K, ~9h) → 全评测 → 对比报告。ETA ~Dec 25 01:30。 |
+| 当前动作 | 580k MLLM pipeline 运行中 (PID 3349799)。Stage 1 step 3200/5997, 4.2 samples/s, checkpoint@3000 已存。 |
+| 下一步 | Stage 1 完成 → Stage 1.5 (59000 steps, ~3.5h) → Stage 2 (150K, ~9h) → 全评测 → 对比报告。ETA ~Dec 25 01:27。 |
 | 阻塞 | 无。git rebase-apply 损坏已修复。 |
-| 更新 | **2026-12-24 11:27**：580k Stage 1 step 2000/5997 · loss ~3.3 · GPU7=16GB(92%) · GPU4-6=posttrain SFT(100%) · GPU0-3=sglang · load~181 · RAM 665GB avail · /nas_data 17TB free。 |
+| 更新 | **2026-12-24 11:35**：580k Stage 1 step 3200/5997 · loss ~3.3 · GPU7=12.8GB(84%) · GPU4-6=posttrain SFT(100%) · GPU0-3=sglang · load~187 · RAM 665GB avail · /nas_data 17TB free。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
