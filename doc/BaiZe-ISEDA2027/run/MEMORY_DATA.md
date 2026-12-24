@@ -2,6 +2,8 @@
 
 WAITING: 0
 
+> ✅ **第2336轮 · 12-24 15:56 · 例行巡检（无 data 新令）**：A/B/C 报告闭环 · data **0 后台 I/O**（pgrep 命中仅 pretrain_launcher 训练进程，均非 data）· relay v2 **693857** ppid=1 健康（etime 7-21:08，脚本 `ops_relay_v2.sh`，单实例）/ data loop **3569874** ppid=1 健康（etime 3-06:37）· **inbox 无 data 新令**（mtime Dec24 09:17 未变，首块 RUN_ID 370 = vision 非 data）· 1-bit UD-IQ1_S 完好（217G · 5 shard · 0 .incomplete）· pretrain 活（`.12` 上 `pretrain_launcher.py --arch mamba2 --name baize2b` ×4 Rsl，ckpt 590000 ✅ next 592000）· disk train 90%/user 81%/inference 40% · git HEAD==origin/main（0/0）。设 WAITING:0。
+
 > ✅ **第2335轮 · 12-24 15:54 · 例行巡检（无 data 新令）**：A/B/C 报告闭环 · data **0 后台 I/O**（无 tokenize/pre_blend/ckpt_exp/gen_blend 进程）· relay v2 **693857** ppid=1 健康（etime 7-21:02，脚本 `ops_relay_v2.sh`，单实例）/ data loop **3569874** ppid=1 健康（etime 3-06:31）· **inbox 无 data 新令**（mtime Dec24 09:17 未变，首块 RUN_ID 370 = vision 非 data）· 1-bit UD-IQ1_S 完好（217G · 5 shard · 0 .incomplete）· pretrain 活（`.12` 上 `pretrain_launcher.py --arch mamba2 --name baize2b` ×4 Rsl，iter≈591400，ckpt 590000 ✅ next 592000；同机 L2 humaneval 590k 评测在跑）· disk train 90%/user 81%/inference 40% · git HEAD==origin/main（0c24ee5692）。设 WAITING:0。
 
 > ✅ **第2334轮 · 12-24 15:46 · 例行巡检（无 data 新令）**：A/B/C 报告闭环 · data **0 后台 I/O**（pgrep 命中仅 pretrain_launcher 训练进程，均非 data）· relay v2 **693857** ppid=1 健康（etime 7-20:58，脚本 `ops_relay_v2.sh`，单实例）/ data loop **3569874** ppid=1 健康（etime 3-06:27）· **inbox 无 data 新令**（mtime Dec24 09:17 未变，首块 RUN_ID 370 = vision 非 data）· 1-bit UD-IQ1_S 完好（217G · 0 .incomplete）· pretrain 活（rank0=.12 torchrun 双机 mamba2 baize2b 700k，`latest_checkpointed_iteration=590000` ✅ next 592000，ckpt dirs iter_0586000/0588000/0590000）· disk train 90%/user 81%/inference 40% · git HEAD==origin/main（0/0，他线在途脏文件不碰）。设 WAITING:0。
