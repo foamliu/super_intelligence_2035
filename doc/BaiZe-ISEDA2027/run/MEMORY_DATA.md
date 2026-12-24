@@ -2,6 +2,8 @@
 
 WAITING: 0
 
+> ✅ **第2240轮 · 12-24 08:01 · 例行巡检（无新令）**：A/B/C 报告闭环 · data **0 后台 I/O**（pgrep 命中全为 pretrain launcher `--tokenizer-path`/`--train-data-path`，均非 data 任务进程）· relay v2 **693857** ppid=1 健康（etime 7-13:15 单实例）/ data loop **3569874** ppid=1 健康（etime 2-22:44）· inbox RUN_ID **366** 未变（mtime Dec12 08:55，posttrain 令非 data，`.last_run_id*`=366）· 1-bit UD-IQ1_S **完好**（`unsloth_DeepSeek-V4.1-Flash-1214-GGUF` 217G · UD-IQ1_S 5 shard 00001-00005 · 0 .incomplete）· pretrain 活（双机 torchrun mamba2 · ckpt **588000** ✅ next 590000）· disk train 90%/user 81%/inference 40% · git fetch+merge 后 HEAD==origin/main（0/0）· 他线脏文件不碰。设 WAITING:0。
+
 > ✅ **第2239轮 · 12-24 07:55 · 例行巡检（无新令）**：A/B/C 报告闭环 · data **0 后台 I/O**（pgrep `tokenize|pre_blend|gen_blend|ckpt_exp` 命中全为 pretrain `--tokenizer-path`/`--train-data-path` launcher，均非 data 任务进程）· relay v2 **693857** ppid=1 健康（etime 7-13:07 单实例）/ data loop **3569874** ppid=1 健康（etime 2-22:36）· inbox RUN_ID **366** 未变（mtime Dec12 08:55，posttrain 令非 data，`.last_run_id*`=366）· 1-bit UD-IQ1_S **完好**（`unsloth_DeepSeek-V4.1-Flash-1214-GGUF` 217G · UD-IQ1_S 5 shard 00001-00005 · 0 .incomplete）· pretrain 活（双机 torchrun mamba2 · ckpt **588000** ✅ next 590000）· disk train 90%/user 81%/inference 40% · git HEAD==origin/main（0/0）· 他线脏文件不碰。设 WAITING:0。
 
 > 📦 第2214~2235轮例行巡检已并入归档（22 轮状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857 ppid=1/loop 3569874 ppid=1 健康 · inbox RUN_ID 366 非 data · 1-bit UD-IQ1_S 5 shard 217G · ckpt 586000 ✅ next 588000 · disk 90/81/40）。
