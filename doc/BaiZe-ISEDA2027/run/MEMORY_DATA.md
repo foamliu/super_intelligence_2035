@@ -2,7 +2,7 @@
 
 WAITING: 0
 
-> ✅ **第2304轮 · 12-24 13:1x · 例行巡检（无 data 新令）**：A/B/C 报告闭环 · data **0 后台 I/O**（ps 扫 pre_blend/gen_blend/tokenize/ckpt_exp 均 0，仅命中 sglang detokenizer 非 data）· relay v2 **693857** ppid=1 健康（etime 671149s 单实例 ops_relay_v2.sh）/ data loop **3569874** ppid=1 健康（etime 273288s）· **inbox 无 data 新令**（首块 RUN 370=vision hf_iter_580000 重跑、369/368/367 均 posttrain/vision 非 data）· 1-bit UD-IQ1_S **完好**（`/nas_inference/.../UD-IQ1_S` 217G · 0 .incomplete）· pretrain 活（ckpt 590000 ✅ next 592000）· disk train 90%/user 81%/inference 40% · git fetch 后 HEAD==origin/main（ba52404f08，0/0），他线脏文件不碰。设 WAITING:0。
+> ✅ **第2305轮 · 12-24 13:2x · 例行巡检（无 data 新令）**：A/B/C 报告闭环 · data **0 后台 I/O**（ps 扫 pre_blend/gen_blend/tokenize/ckpt_exp 均 0，仅 pretrain 自身 cmdline 误报）· relay v2 **693857** ppid=1 健康（etime 7-18:30 单实例 ops_relay_v2.sh）/ data loop **3569874** ppid=1 健康（etime 3-03:59）· **inbox 无 data 新令**（首块 RUN 370=vision hf_iter_580000 重跑、369/368/367 均 posttrain/vision 非 data）· 1-bit UD-IQ1_S **完好**（`/nas_inference/.../unsloth_DeepSeek-V4.1-Flash-1214-GGUF` 217G · 0 .incomplete）· pretrain 活（ckpt 590000 ✅ next 592000）· disk train 90%/user 81%/inference 40% · git fetch 后 HEAD==origin/main（12a572cb32，0/0），他线脏文件不碰。设 WAITING:0。
 
 > 📦 第2301~2303轮例行巡检已并入归档（`daily-memories-data/2026-12-24.md`，状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857 ppid=1 / loop 3569874 ppid=1 健康 · inbox RUN 367-370 非 data（.last_run_id 已消费）· 1-bit UD-IQ1_S 217G 0 .incomplete · pretrain 活 ckpt 590000 ✅ next 592000 · disk 90/81/40）。
 
