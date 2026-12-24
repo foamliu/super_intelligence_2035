@@ -6,6 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-25 07:0x · r538 · 07:00 时窗）**：作者 **2249** 人（编号最大 **2249**，本轮 **+19**：`#1209 YOLOv3` → 无新作者（2 位既有：Joseph Redmon #276 / Ali Farhadi #205 增补 #1209 代表作）；`#1210 Accurate, Large Minibatch SGD` → **Piotr Dollár #2231 / Pieter Noordhuis #2232 / Lukasz Wesolowski #2233 / Aapo Kyrola #2234 / Andrew Tulloch #2235**（5；论文时 Facebook〔PDF 首页〕；只建档；既有 Priya Goyal #1838 / Ross Girshick #271 / Yangqing Jia #467 / Kaiming He #24 增补 #1210 代表作）；`#1211 In-context Learning and Induction Heads` → **Catherine Olsson #2236 / Nelson Elhage #2237 / Neel Nanda #2238 / Nicholas Joseph #2239 / Tom Henighan #2240 / Ben Mann #2241 / Anna Chen #2242 / Tom Conerly #2243 / Zac Hatfield-Dodds #2244 / Danny Hernandez #2245 / Scott Johnston #2246 / Andy Jones #2247 / Jackson Kernion #2248 / Liane Lovitt #2249**（14；论文时 Anthropic〔PDF 首页〕；只建档；既有 Nova DasSarma #2171 / Amanda Askell #2161 / Yuntao Bai #2173 / Dawn Drain #1899 / Deep Ganguli #579 / Kamal Ndousse #2167 / Dario Amodei #462 / Tom B. Brown #23 / Jack Clark #2166 / Jared Kaplan #34 / Sam McCandlish #285 / Chris Olah #578 增补 #1211 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
+
 > **当前计数（2026-12-25 06:0x · r537 · 06:00 时窗）**：作者 **2230** 人（编号最大 **2230**，本轮 **+20**：`#1206 Llama Guard` → **Hakan Inan #2211 / Kartikeya Upasani #2212 / Jianfeng Chi #2213 / Rashi Rungta #2214 / Krithika Iyer #2215 / Yuning Mao #2216 / Michael Tontchev #2217 / Qing Hu #2218 / Brian Fuller #2219 / Davide Testuggine #2220 / Madian Khabsa #2221**（11；论文时 GenAI at Meta〔PDF 首页〕；只建档）；`#1207 Corrective Retrieval Augmented Generation` → **Shi-Qi Yan #2222 / Jia-Chen Gu #2223 / Yun Zhu #2224 / Zhen-Hua Ling #2225**（4；论文时 USTC / UCLA / Google DeepMind〔PDF 首页〕；只建档）；`#1208 Adaptive-RAG` → **Soyeong Jeong #2226 / Jinheon Baek #2227 / Sukmin Cho #2228 / Sung Ju Hwang #2229 / Jong C. Park #2230**（5；论文时 KAIST〔PDF 首页〕；只建档）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 
 > **当前计数（2026-12-25 05:0x · r536 · 05:00 时窗）**：作者 **2210** 人（编号最大 **2210**，本轮 **+8**：`#1203 Spatial Transformer Networks` → **Max Jaderberg #2203**（1；论文时 Google DeepMind〔PDF 首页〕；只建档；既有 **Karen Simonyan #406 / Andrew Zisserman #405 / Koray Kavukcuoglu #31** 增补 #1203 代表作）；`#1204 ShuffleNet` → **Xinyu Zhou #2204 / Mengxiao Lin #2205**（2；论文时 Megvii Inc (Face++)〔PDF 首页〕；只建档；既有 **Xiangyu Zhang #1634 / Jian Sun #1635** 增补 #1204 代表作〔同名同人注记：MSRA→Megvii，如实标〕）；`#1205 CatBoost` → **Liudmila Prokhorenkova #2206 / Gleb Gusev #2207 / Aleksandr Vorobev #2208 / Anna Veronika Dorogush #2209 / Andrey Gulin #2210**（5；论文时 Yandex / Moscow Institute of Physics and Technology〔PDF 首页〕；只建档）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
@@ -742,7 +744,7 @@
 |:--|:--|
 | 姓名 | Tom B. Brown（GPT-3 一作；署名 `Tom B. Brown`，常被检索为 `Tom Brown`） |
 | 机构 | **未核实**（发表时 OpenAI；OpenAlex 的机构映射把 30/31 位作者记为 Johns Hopkins University —— **明显错误，不采用**） |
-| 代表论文 | GPT-3 / Language Models are Few-Shot Learners（`2005.14165`，一作）· **Extracting Training Data from Large Language Models（#1105，八作；arXiv:2012.07805v2 / USENIX Security 2021）** |
+| 代表论文 | GPT-3 / Language Models are Few-Shot Learners（`2005.14165`，一作）· **Extracting Training Data from Large Language Models（#1105，八作；arXiv:2012.07805v2 / USENIX Security 2021）** · **In-context Learning and Induction Heads**（**#1211** 二十二作；arXiv:2209.11895v1；论文时 Anthropic） |
 | 邮箱 | **未找到** |
 | 主页 | **未找到**（未命中可访问个人页） |
 | X 账号 | **未找到 X** |
@@ -755,7 +757,7 @@
 |:--|:--|
 | 姓名 | Kaiming He（何恺明；中文作者 ⇒ 信按**中文**写） |
 | 机构 | **MIT**（EECS，Associate Professor；ResNet 发表时 Microsoft Research） |
-| 代表论文 | ResNet（arXiv `1512.03385`，一作）· Mask R-CNN / Focal Loss 等检测线 · Delving Deep into Rectifiers（**#1052**，一作，ICCV 2015 / arXiv `1502.01852v1`；论文时 Microsoft Research）· **Non-local Neural Networks**（`1711.07971`，B 轨 **#1171**，末位；CVPR 2018；论文时 Facebook AI Research） |
+| 代表论文 | ResNet（arXiv `1512.03385`，一作）· Mask R-CNN / Focal Loss 等检测线 · Delving Deep into Rectifiers（**#1052**，一作，ICCV 2015 / arXiv `1502.01852v1`；论文时 Microsoft Research）· **Non-local Neural Networks**（`1711.07971`，B 轨 **#1171**，末位；CVPR 2018；论文时 Facebook AI Research）· **Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour**（`1706.02677`，B 轨 **#1210**，九作；论文时 Facebook） |
 | 邮箱 | **kaiming@mit.edu**（来源：`https://people.csail.mit.edu/kaiming/` 页内明文，2026-11-11 实测 `HTTP 200` / 55,458 B） |
 | 主页 | <https://people.csail.mit.edu/kaiming/>（实测 `200`） |
 | X 账号 | **未找到 X**（主页面无 twitter / x.com 链接 ⇒ 按令不猜） |
@@ -887,7 +889,7 @@
 |:--|:--|
 | 姓名 | Jared Kaplan |
 | 机构 | **Anthropic**（联合创始人 & 首席科学官）；Scaling Laws 发表时 Johns Hopkins University 物理系 |
-| 代表论文 | Scaling Laws for Neural Language Models（arXiv `2001.08361`，**一作**）· 后续 Anthropic 系列（多为机构署名） · **Sleeper Agents（#1199，三十四作；arXiv:2401.05566v3，2024 预印本）** |
+| 代表论文 | Scaling Laws for Neural Language Models（arXiv `2001.08361`，**一作**）· 后续 Anthropic 系列（多为机构署名） · **Sleeper Agents（#1199，三十四作；arXiv:2401.05566v3，2024 预印本）** · **In-context Learning and Induction Heads**（**#1211** 二十四作；arXiv:2209.11895v1；论文时 Anthropic） |
 | 邮箱 | **未找到**（`https://jaredkaplan.net/` 实测 `200` 但仅 **114 B** ⇒ 占位页；Anthropic 无个人公开邮箱 ⇒ 不发信） |
 | 主页 | 未找到 |
 | X 账号 | **未找到 X**（本轮未核验到本人账号；🚫 不猜） |
@@ -3431,7 +3433,7 @@
 |:--|:--|
 | 姓名 | Ali Farhadi（波斯语族姓名 ⇒ 英文信） |
 | 机构 | **University of Washington（Paul G. Allen School）+ Allen Institute for AI（Ai2）**（OLMoE 资深作者，B 轨 #223） |
-| 代表论文 | **OLMoE: Open Mixture-of-Experts Language Models**（`2409.02060`）· YOLOv3（`1804.02767`，末位作者）· Molmo · Model soups（**#1139** 八作；ICML 2022 / PMLR 162:23965–23998，arXiv:2203.05482v3） |
+| 代表论文 | **OLMoE: Open Mixture-of-Experts Language Models**（`2409.02060`）· **YOLOv3**（`1804.02767`，B 轨 **#1209**，末位作者）· Molmo · Model soups（**#1139** 八作；ICML 2022 / PMLR 162:23965–23998，arXiv:2203.05482v3） |
 | 邮箱 | **`ali@cs.washington.edu`**（UW 官方人员页 <https://www.cs.washington.edu/people/faculty/ali> `200` / 113,422 B，页内明文） |
 | 主页 | <https://www.cs.washington.edu/people/faculty/ali>（`200`） |
 | X 账号 | **未找到**（本轮未取得可核验 handle；🚫 不猜） |
@@ -4235,7 +4237,7 @@
 |:--|:--|
 | 姓名 | Ross Girshick（`rbg`；英语姓名族属 ⇒ 英文） |
 | 机构 | **未从主页核到**（`https://www.rossgirshick.info/` `200` / 7,882 B，页面极简无 affiliation 文本；论文时期为 Facebook AI Research，**本轮未核现状** ⇒ 不写现雇主） |
-| 代表论文 | **Faster R-CNN**（`1506.01497`，B 轨 #290，三作）· **Mask R-CNN**（#291，末位）· **Fast R-CNN**（`1504.08083`，B 轨 #1003，ICCV 2015，一作）· R-CNN 系列 · **CLEVR: A Diagnostic Dataset for Compositional Language and Elementary Visual Reasoning**（**#1122** 六作；CVPR 2017 pp.1988–1997，arXiv:1612.06890v1，论文时 Facebook AI Research）· **Rich feature hierarchies for accurate object detection and semantic segmentation（R-CNN）**（`1311.2524`，B 轨 **#1170**，一作；CVPR 2014；论文时 UC Berkeley）· **Non-local Neural Networks**（`1711.07971`，B 轨 **#1171**，二作；CVPR 2018；论文时 Facebook AI Research） |
+| 代表论文 | **Faster R-CNN**（`1506.01497`，B 轨 #290，三作）· **Mask R-CNN**（#291，末位）· **Fast R-CNN**（`1504.08083`，B 轨 #1003，ICCV 2015，一作）· R-CNN 系列 · **CLEVR: A Diagnostic Dataset for Compositional Language and Elementary Visual Reasoning**（**#1122** 六作；CVPR 2017 pp.1988–1997，arXiv:1612.06890v1，论文时 Facebook AI Research）· **Rich feature hierarchies for accurate object detection and semantic segmentation（R-CNN）**（`1311.2524`，B 轨 **#1170**，一作；CVPR 2014；论文时 UC Berkeley）· **Non-local Neural Networks**（`1711.07971`，B 轨 **#1171**，二作；CVPR 2018；论文时 Facebook AI Research）· **Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour**（`1706.02677`，B 轨 **#1210**，三作；论文时 Facebook） |
 | 邮箱 | `ross.girshick@gmail.com`（**A 级**：主页页内明文） |
 | 主页 | <https://www.rossgirshick.info/> |
 | X 账号 | **未找到**（主页无 X 外链；🚫 不猜） |
@@ -4301,7 +4303,7 @@
 |:--|:--|
 | 姓名 | Joseph Redmon（英语姓名族属 ⇒ 英文） |
 | 机构 | **University of Washington**（论文时期；现状未核 ⇒ 不写现雇主） |
-| 代表论文 | **YOLO**（`1506.02640`，B 轨 #294，一作）· YOLOv2 / YOLOv3 |
+| 代表论文 | **YOLO**（`1506.02640`，B 轨 #294，一作）· YOLOv2 / **YOLOv3**（`1804.02767`，B 轨 **#1209**，一作；2018 Tech Report） |
 | 邮箱 | **未找到**（`https://pjreddie.com/` `200` / 14,063 B 无 `mailto:`；GitHub API `pjreddie` 的 `email=null`；论文旧地址未复核 ⇒ 🚫 不发旧地址） |
 | 主页 | <https://pjreddie.com/> |
 | X 账号 | **未找到**（主页无 X 外链；🚫 不猜） |
@@ -4419,7 +4421,7 @@
 |:--|:--|
 | 姓名 | Sam McCandlish（英文姓名族属 ⇒ 英文） |
 | 机构 | **Anthropic**（联合创始人；本轮只按论文与公开报道记，未逐页核现职） |
-| 代表论文 | An Empirical Model of Large-Batch Training（arXiv `1812.06162`，B 轨 #302，一作）· Scaling Laws for Neural LMs（合著） |
+| 代表论文 | An Empirical Model of Large-Batch Training（arXiv `1812.06162`，B 轨 #302，一作）· Scaling Laws for Neural LMs（合著）· **In-context Learning and Induction Heads**（**#1211** 二十五作；arXiv:2209.11895v1；论文时 Anthropic） |
 | 邮箱 | **未找到**（候选 `mccandlish.github.io` 实测 `404`；`anthropic.com/people/sam-mccandlish` `404` ⇒ 按纪律不猜） |
 | 主页 | **未找到** |
 | X 账号 | **未找到**（🚫 不猜） |
@@ -6731,7 +6733,7 @@
 |:--|:--|
 | 姓名 | Dario Amodei（意大利/美国姓名族属 ⇒ 英文正文；不全文母语） |
 | 机构 | **Anthropic**（CEO；论文 1909.08593 时为 OpenAI）；X bio 逐字 `Anthropic CEO.`，2026-11-29 21:0x 经代理实测 |
-| 代表论文 | **Fine-Tuning Language Models from Human Preferences**（2019，B 轨 **#495**，arXiv `1909.08593`，共同作者；RLHF 起点）· **Constitutional AI**（`2212.08073`） |
+| 代表论文 | **Fine-Tuning Language Models from Human Preferences**（2019，B 轨 **#495**，arXiv `1909.08593`，共同作者；RLHF 起点）· **Constitutional AI**（`2212.08073`）· **In-context Learning and Induction Heads**（**#1211** 二十一作；arXiv:2209.11895v1；论文时 Anthropic） |
 | 邮箱 | **未找到 A 级公开邮箱**（Anthropic 无个人公开地址；🚫 不用猜测/通用地址） |
 | 主页 | **未定位**（未找到本人个人主页；🚫 不臆造） |
 | X 账号 | **`@DarioAmodei`**（X 页 <https://x.com/DarioAmodei> `200` / 237,181 B，`<title>`＝`Dario Amodei (@DarioAmodei) / X`、`og:title`＝`Dario Amodei (@DarioAmodei) on X`、`og:description`＝`Anthropic CEO. https://t.co/qXHIf42jTl` ⇒ handle 与身份二次核对一致） |
@@ -6797,7 +6799,7 @@
 |:--|:--|
 | 姓名 | Yangqing Jia（贾扬清；华人姓名族属 ⇒ 中文） |
 | 机构 | **Intent Lab**（创始人 & CEO；X bio 2026 当前）；论文时 **Google**（GoogLeNet 作者，亦为 Caffe / ONNX / PyTorch 1.0 作者，前 Google Brain / Meta / Alibaba / Lepton AI / NVIDIA） |
-| 代表论文 | **Going Deeper with Convolutions（GoogLeNet / Inception）**（2014，B 轨 **#498**，arXiv `1409.4842`，第 3 作者；ILSVRC 2014） |
+| 代表论文 | **Going Deeper with Convolutions（GoogLeNet / Inception）**（2014，B 轨 **#498**，arXiv `1409.4842`，第 3 作者；ILSVRC 2014）· **Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour**（`1706.02677`，B 轨 **#1210**，八作；论文时 Facebook） |
 | 邮箱 | **未公开**（未取得 A/B 级明文地址；🚫 不臆造） |
 | 主页 | GitHub <https://github.com/jiayq>（`200`）；个人主页 `yangqing.io` / `jiayq.github.io` 均不可达（`000` / `404`） |
 | X 账号 | **`@jiayq`**（`x.com/jiayq` `HTTP 200` / 193,799 B；`og:title`=`Yangqing Jia (@jiayq) / X`；bio=`Founder & CEO at Intent Lab. Built caffe, ONNX, PyTorch 1.0. Formerly Google Brain / Meta / Alibaba / Lepton AI / NVIDIA.` ⇒ 双源核验：姓名 + Caffe 身份与 GoogLeNet 作者一致） |
@@ -8241,7 +8243,7 @@
 |:--|:--|
 | 姓名 | Chris Olah（Christopher Olah） |
 | 机构 | **Anthropic**（Transformer Circuits Thread / 可解释性团队；Toy Models 论文首页 `Anthropic` / `Harvard` 与通讯 `colah@anthropic.com` 逐字） |
-| 代表论文 | Toy Models of Superposition（arXiv `2209.10652`，B 轨 **#615**，通讯/资深作者，2022）；另 Distill / Circuits 系列可解释性工作 |
+| 代表论文 | Toy Models of Superposition（arXiv `2209.10652`，B 轨 **#615**，通讯/资深作者，2022）；另 Distill / Circuits 系列可解释性工作 · **In-context Learning and Induction Heads**（**#1211** 二十六作 / 通讯；arXiv:2209.11895v1；论文时 Anthropic） |
 | 邮箱 | **`colah@anthropic.com`**（Toy Models PDF 通讯块明文 `Correspondence to colah@anthropic.com`，A 级） |
 | 主页 | **未验证**（不臆造；另有公开个人站但本轮未逐一核） |
 | X 账号 | **`@ch402`**（代理抓 `x.com/ch402` `200`，`og:title`=`Chris Olah (@ch402) on X`、`og:description`=`Reverse engineering neural networks at @AnthropicAI ...`） |
@@ -8254,7 +8256,7 @@
 |:--|:--|
 | 姓名 | Deep Ganguli |
 | 机构 | **Anthropic**（Red Teaming 论文首页 `Anthropic` 与通讯块逐字） |
-| 代表论文 | Red Teaming Language Models to Reduce Harms（arXiv `2209.07858`，B 轨 **#616**，一作，2022） · **Sleeper Agents（#1199，十六作；arXiv:2401.05566v3，2024 预印本）** |
+| 代表论文 | Red Teaming Language Models to Reduce Harms（arXiv `2209.07858`，B 轨 **#616**，一作，2022） · **Sleeper Agents（#1199，十六作；arXiv:2401.05566v3，2024 预印本）** · **In-context Learning and Induction Heads**（**#1211** 十三作；arXiv:2209.11895v1；论文时 Anthropic） |
 | 邮箱 | **`deep@anthropic.com`**（Red Teaming PDF 通讯块明文 `{deep,liane,jackson,jared,jack}@anthropic.com`，A 级） |
 | 主页 | **未验证**（不臆造） |
 | X 账号 | **未找到 X**（`x.com/DeepGanguli` 实测 **404**；同论文另核 `@AmandaAskell`（Amanda Askell）`200`，非本人；不猜新 handle） |
@@ -24732,7 +24734,7 @@
 |:--|:--|
 | 姓名 | Priya Goyal（`语言=英文(判据=印度姓名族属 + 美国 Facebook AI Research 机构；英文兜底；未发信)`） |
 | 机构 | 论文时 Facebook AI Research〔PDF 首页〕；现况未核 |
-| 代表论文 | Unsupervised Learning of Visual Features by Contrasting Cluster Assignments (SwAV)（**#1127** 四作；NeurIPS 2020 33:9912–9924，arXiv:2006.09882v5） |
+| 代表论文 | Unsupervised Learning of Visual Features by Contrasting Cluster Assignments (SwAV)（**#1127** 四作；NeurIPS 2020 33:9912–9924，arXiv:2006.09882v5）· **Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour**（**#1210** 一作；arXiv:1706.02677v2；论文时 Facebook） |
 | 邮箱 | PDF v5 首页未见其个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -25525,7 +25527,7 @@
 |:--|:--|
 | 姓名 | Dawn Drain（`语言=英文(判据=英文姓名族属 + 美国 Microsoft DevDiv 机构；英文兜底；未发信)`） |
 | 机构 | 论文时 Microsoft DevDiv〔PDF 首页〕；现况未核 |
-| 代表论文 | GraphCodeBERT: Pre-training Code Representations with Data Flow（**#1137** 十四作；ICLR 2021，arXiv:2009.08366v4） |
+| 代表论文 | GraphCodeBERT: Pre-training Code Representations with Data Flow（**#1137** 十四作；ICLR 2021，arXiv:2009.08366v4）· **In-context Learning and Induction Heads**（**#1211** 十二作；arXiv:2209.11895v1；论文时 Anthropic） |
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -28954,7 +28956,7 @@
 |:--|:--|
 | 姓名 | Amanda Askell（`语言=英文(判据=英文姓名族属 + 美国 Anthropic 机构；未发信)`） |
 | 机构 | 论文时 Anthropic / Redwood Research / Mila / Oxford / ARC / Open Philanthropy / Apart Research 之一〔PDF 首页共列 7 机构〕；现况未核 |
-| 代表论文 | Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training（**#1199** 十二作；arXiv:2401.05566v3（2024 预印本）） |
+| 代表论文 | Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training（**#1199** 十二作；arXiv:2401.05566v3（2024 预印本））· **In-context Learning and Induction Heads**（**#1211** 八作；arXiv:2209.11895v1；论文时 Anthropic） |
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -29024,7 +29026,7 @@
 |:--|:--|
 | 姓名 | Jack Clark（`语言=英文(判据=英文姓名族属 + 美国 Anthropic 机构；未发信)`） |
 | 机构 | 论文时 Anthropic / Redwood Research / Mila / Oxford / ARC / Open Philanthropy / Apart Research 之一〔PDF 首页共列 7 机构〕；现况未核 |
-| 代表论文 | Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training（**#1199** 十八作；arXiv:2401.05566v3（2024 预印本）） |
+| 代表论文 | Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training（**#1199** 十八作；arXiv:2401.05566v3（2024 预印本））· **In-context Learning and Induction Heads**（**#1211** 二十三作；arXiv:2209.11895v1；论文时 Anthropic） |
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -29038,7 +29040,7 @@
 |:--|:--|
 | 姓名 | Kamal Ndousse（`语言=英文(判据=姓名族属未定 + 美国 Anthropic，英文兜底；未发信)`） |
 | 机构 | 论文时 Anthropic / Redwood Research / Mila / Oxford / ARC / Open Philanthropy / Apart Research 之一〔PDF 首页共列 7 机构〕；现况未核 |
-| 代表论文 | Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training（**#1199** 十九作；arXiv:2401.05566v3（2024 预印本）） |
+| 代表论文 | Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training（**#1199** 十九作；arXiv:2401.05566v3（2024 预印本））· **In-context Learning and Induction Heads**（**#1211** 二十作；arXiv:2209.11895v1；论文时 Anthropic） |
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -29094,7 +29096,7 @@
 |:--|:--|
 | 姓名 | Nova DasSarma（`语言=英文(判据=印度姓名族属 + 美国 Anthropic 机构，英文兜底；未发信)`） |
 | 机构 | 论文时 Anthropic / Redwood Research / Mila / Oxford / ARC / Open Philanthropy / Apart Research 之一〔PDF 首页共列 7 机构〕；现况未核 |
-| 代表论文 | Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training（**#1199** 二十三作；arXiv:2401.05566v3（2024 预印本）） |
+| 代表论文 | Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training（**#1199** 二十三作；arXiv:2401.05566v3（2024 预印本））· **In-context Learning and Induction Heads**（**#1211** 五作；arXiv:2209.11895v1；论文时 Anthropic） |
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -29122,7 +29124,7 @@
 |:--|:--|
 | 姓名 | Yuntao Bai（`语言=中文(判据=拼音姓名族属 Bai + 美国 Anthropic 机构；未发信)`） |
 | 机构 | 论文时 Anthropic / Redwood Research / Mila / Oxford / ARC / Open Philanthropy / Apart Research 之一〔PDF 首页共列 7 机构〕；现况未核 |
-| 代表论文 | Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training（**#1199** 二十六作；arXiv:2401.05566v3（2024 预印本）） |
+| 代表论文 | Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training（**#1199** 二十六作；arXiv:2401.05566v3（2024 预印本））· **In-context Learning and Induction Heads**（**#1211** 九作；arXiv:2209.11895v1；论文时 Anthropic） |
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -29924,3 +29926,270 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：T5-Large 770M 复杂度分类器 A/B/C / 自动 silver label + 归纳偏置 / 三策略路由 / Table 1 五指标 / Table 3 时间与标签占比 / Table 4+6 消融 → serves **harness / zhulong / SLM / data**；未发信：无 xianlun 中文版（`/abs/2403.14403v1` 404 已核）+ 本轮只建档。 |
+
+### 2231. Piotr Dollár（待跟踪（只建档）· Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour #1210 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Piotr Dollár（`英文(判据=波兰/欧美姓名族属 + 美国 Facebook 机构，判据冲突⇒英文兜底；未发信)`） |
+| 机构 | 论文时 Facebook〔PDF 首页〕；现况未核 |
+| 代表论文 | Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour（**#1210** 二作；arXiv:1706.02677v2） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：线性缩放 `η̂=kη` / 渐进 warmup / batch 256→8192 / 256 GPU 1 小时 / ~90% 扩展效率 / BN γ=0 → serves **pretrain / zhulong / harness / SLM / vision / designflow / posttrain**；未发信：无 xianlun 中文版（`/abs/1706.02677v1` 404 已核） + 本轮只建档。 |
+
+
+### 2232. Pieter Noordhuis（待跟踪（只建档）· Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour #1210 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Pieter Noordhuis（`英文(判据=荷兰/欧美姓名族属 + 美国 Facebook 机构，判据冲突⇒英文兜底；未发信)`） |
+| 机构 | 论文时 Facebook〔PDF 首页〕；现况未核 |
+| 代表论文 | Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour（**#1210** 四作；arXiv:1706.02677v2） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：线性缩放 `η̂=kη` / 渐进 warmup / batch 256→8192 / 256 GPU 1 小时 / ~90% 扩展效率 / BN γ=0 → serves **pretrain / zhulong / harness / SLM / vision / designflow / posttrain**；未发信：无 xianlun 中文版（`/abs/1706.02677v1` 404 已核） + 本轮只建档。 |
+
+
+### 2233. Lukasz Wesolowski（待跟踪（只建档）· Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour #1210 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Lukasz Wesolowski（`英文(判据=波兰/欧美姓名族属 + 美国 Facebook 机构，判据冲突⇒英文兜底；未发信)`） |
+| 机构 | 论文时 Facebook〔PDF 首页〕；现况未核 |
+| 代表论文 | Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour（**#1210** 五作；arXiv:1706.02677v2） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：线性缩放 `η̂=kη` / 渐进 warmup / batch 256→8192 / 256 GPU 1 小时 / ~90% 扩展效率 / BN γ=0 → serves **pretrain / zhulong / harness / SLM / vision / designflow / posttrain**；未发信：无 xianlun 中文版（`/abs/1706.02677v1` 404 已核） + 本轮只建档。 |
+
+
+### 2234. Aapo Kyrola（待跟踪（只建档）· Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour #1210 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Aapo Kyrola（`英文(判据=芬兰/欧美姓名族属 + 美国 Facebook 机构，判据冲突⇒英文兜底；未发信)`） |
+| 机构 | 论文时 Facebook〔PDF 首页〕；现况未核 |
+| 代表论文 | Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour（**#1210** 六作；arXiv:1706.02677v2） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：线性缩放 `η̂=kη` / 渐进 warmup / batch 256→8192 / 256 GPU 1 小时 / ~90% 扩展效率 / BN γ=0 → serves **pretrain / zhulong / harness / SLM / vision / designflow / posttrain**；未发信：无 xianlun 中文版（`/abs/1706.02677v1` 404 已核） + 本轮只建档。 |
+
+
+### 2235. Andrew Tulloch（待跟踪（只建档）· Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour #1210 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Andrew Tulloch（`英文(判据=英文姓名族属 + 美国 Facebook 机构；未发信)`） |
+| 机构 | 论文时 Facebook〔PDF 首页〕；现况未核 |
+| 代表论文 | Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour（**#1210** 七作；arXiv:1706.02677v2） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：线性缩放 `η̂=kη` / 渐进 warmup / batch 256→8192 / 256 GPU 1 小时 / ~90% 扩展效率 / BN γ=0 → serves **pretrain / zhulong / harness / SLM / vision / designflow / posttrain**；未发信：无 xianlun 中文版（`/abs/1706.02677v1` 404 已核） + 本轮只建档。 |
+
+
+### 2236. Catherine Olsson（待跟踪（只建档）· In-context Learning and Induction Heads #1211 一作（共同一作 · core research contributor））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Catherine Olsson（`英文(判据=北欧/英文姓名族属 + 美国 Anthropic 机构，判据冲突⇒英文兜底；未发信)`） |
+| 机构 | 论文时 Anthropic〔PDF 首页〕；现况未核 |
+| 代表论文 | In-context Learning and Induction Heads（**#1211** 一作（共同一作 · core research contributor）；arXiv:2209.11895v1） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：induction head = previous-token head + prefix-matching / copying 回路 / `[A][B]…[A]→[B]` / ICL score / 训练 loss bump 相变 / 6 条证据 / 34 transformers / >50,000 head ablations → serves **pretrain / harness / zhulong / data / posttrain / SLM**；未发信：无 xianlun 中文版（`/abs/2209.11895v1` 404 已核） + 本轮只建档。 |
+
+
+### 2237. Nelson Elhage（待跟踪（只建档）· In-context Learning and Induction Heads #1211 二作（共同一作 · core research contributor））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Nelson Elhage（`英文(判据=英文姓名族属 + 美国 Anthropic 机构；未发信)`） |
+| 机构 | 论文时 Anthropic〔PDF 首页〕；现况未核 |
+| 代表论文 | In-context Learning and Induction Heads（**#1211** 二作（共同一作 · core research contributor）；arXiv:2209.11895v1） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：induction head = previous-token head + prefix-matching / copying 回路 / `[A][B]…[A]→[B]` / ICL score / 训练 loss bump 相变 / 6 条证据 / 34 transformers / >50,000 head ablations → serves **pretrain / harness / zhulong / data / posttrain / SLM**；未发信：无 xianlun 中文版（`/abs/2209.11895v1` 404 已核） + 本轮只建档。 |
+
+
+### 2238. Neel Nanda（待跟踪（只建档）· In-context Learning and Induction Heads #1211 三作（共同一作 · core research contributor））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Neel Nanda（`英文(判据=印度姓名族属 + 美国 Anthropic 机构；未发信)`） |
+| 机构 | 论文时 Anthropic〔PDF 首页〕；现况未核 |
+| 代表论文 | In-context Learning and Induction Heads（**#1211** 三作（共同一作 · core research contributor）；arXiv:2209.11895v1） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：induction head = previous-token head + prefix-matching / copying 回路 / `[A][B]…[A]→[B]` / ICL score / 训练 loss bump 相变 / 6 条证据 / 34 transformers / >50,000 head ablations → serves **pretrain / harness / zhulong / data / posttrain / SLM**；未发信：无 xianlun 中文版（`/abs/2209.11895v1` 404 已核） + 本轮只建档。 |
+
+
+### 2239. Nicholas Joseph（待跟踪（只建档）· In-context Learning and Induction Heads #1211 四作（core infrastructure contributor））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Nicholas Joseph（`英文(判据=英文姓名族属 + 美国 Anthropic 机构；未发信)`） |
+| 机构 | 论文时 Anthropic〔PDF 首页〕；现况未核 |
+| 代表论文 | In-context Learning and Induction Heads（**#1211** 四作（core infrastructure contributor）；arXiv:2209.11895v1） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：induction head = previous-token head + prefix-matching / copying 回路 / `[A][B]…[A]→[B]` / ICL score / 训练 loss bump 相变 / 6 条证据 / 34 transformers / >50,000 head ablations → serves **pretrain / harness / zhulong / data / posttrain / SLM**；未发信：无 xianlun 中文版（`/abs/2209.11895v1` 404 已核） + 本轮只建档。 |
+
+
+### 2240. Tom Henighan（待跟踪（只建档）· In-context Learning and Induction Heads #1211 六作（core infrastructure contributor））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tom Henighan（`英文(判据=英文姓名族属 + 美国 Anthropic 机构；未发信)`） |
+| 机构 | 论文时 Anthropic〔PDF 首页〕；现况未核 |
+| 代表论文 | In-context Learning and Induction Heads（**#1211** 六作（core infrastructure contributor）；arXiv:2209.11895v1） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：induction head = previous-token head + prefix-matching / copying 回路 / `[A][B]…[A]→[B]` / ICL score / 训练 loss bump 相变 / 6 条证据 / 34 transformers / >50,000 head ablations → serves **pretrain / harness / zhulong / data / posttrain / SLM**；未发信：无 xianlun 中文版（`/abs/2209.11895v1` 404 已核） + 本轮只建档。 |
+
+
+### 2241. Ben Mann（待跟踪（只建档）· In-context Learning and Induction Heads #1211 七作（core infrastructure contributor））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ben Mann（`英文(判据=英文姓名族属 + 美国 Anthropic 机构；未发信)`） |
+| 机构 | 论文时 Anthropic〔PDF 首页〕；现况未核 |
+| 代表论文 | In-context Learning and Induction Heads（**#1211** 七作（core infrastructure contributor）；arXiv:2209.11895v1） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：induction head = previous-token head + prefix-matching / copying 回路 / `[A][B]…[A]→[B]` / ICL score / 训练 loss bump 相变 / 6 条证据 / 34 transformers / >50,000 head ablations → serves **pretrain / harness / zhulong / data / posttrain / SLM**；未发信：无 xianlun 中文版（`/abs/2209.11895v1` 404 已核） + 本轮只建档。 |
+
+
+### 2242. Anna Chen（待跟踪（只建档）· In-context Learning and Induction Heads #1211 十作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Anna Chen（`中文(判据=拼音姓名族属 Chen + 美国 Anthropic 机构；未发信)`） |
+| 机构 | 论文时 Anthropic〔PDF 首页〕；现况未核 |
+| 代表论文 | In-context Learning and Induction Heads（**#1211** 十作；arXiv:2209.11895v1） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：induction head = previous-token head + prefix-matching / copying 回路 / `[A][B]…[A]→[B]` / ICL score / 训练 loss bump 相变 / 6 条证据 / 34 transformers / >50,000 head ablations → serves **pretrain / harness / zhulong / data / posttrain / SLM**；未发信：无 xianlun 中文版（`/abs/2209.11895v1` 404 已核） + 本轮只建档。 |
+
+
+### 2243. Tom Conerly（待跟踪（只建档）· In-context Learning and Induction Heads #1211 十一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tom Conerly（`英文(判据=英文姓名族属 + 美国 Anthropic 机构；未发信)`） |
+| 机构 | 论文时 Anthropic〔PDF 首页〕；现况未核 |
+| 代表论文 | In-context Learning and Induction Heads（**#1211** 十一作；arXiv:2209.11895v1） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：induction head = previous-token head + prefix-matching / copying 回路 / `[A][B]…[A]→[B]` / ICL score / 训练 loss bump 相变 / 6 条证据 / 34 transformers / >50,000 head ablations → serves **pretrain / harness / zhulong / data / posttrain / SLM**；未发信：无 xianlun 中文版（`/abs/2209.11895v1` 404 已核） + 本轮只建档。 |
+
+
+### 2244. Zac Hatfield-Dodds（待跟踪（只建档）· In-context Learning and Induction Heads #1211 十四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zac Hatfield-Dodds（`英文(判据=英文姓名族属 + 美国 Anthropic 机构；未发信)`） |
+| 机构 | 论文时 Anthropic〔PDF 首页〕；现况未核 |
+| 代表论文 | In-context Learning and Induction Heads（**#1211** 十四作；arXiv:2209.11895v1） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：induction head = previous-token head + prefix-matching / copying 回路 / `[A][B]…[A]→[B]` / ICL score / 训练 loss bump 相变 / 6 条证据 / 34 transformers / >50,000 head ablations → serves **pretrain / harness / zhulong / data / posttrain / SLM**；未发信：无 xianlun 中文版（`/abs/2209.11895v1` 404 已核） + 本轮只建档。 |
+
+
+### 2245. Danny Hernandez（待跟踪（只建档）· In-context Learning and Induction Heads #1211 十五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Danny Hernandez（`英文(判据=英文/西语族姓名 + 美国 Anthropic 机构；未发信)`） |
+| 机构 | 论文时 Anthropic〔PDF 首页〕；现况未核 |
+| 代表论文 | In-context Learning and Induction Heads（**#1211** 十五作；arXiv:2209.11895v1） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：induction head = previous-token head + prefix-matching / copying 回路 / `[A][B]…[A]→[B]` / ICL score / 训练 loss bump 相变 / 6 条证据 / 34 transformers / >50,000 head ablations → serves **pretrain / harness / zhulong / data / posttrain / SLM**；未发信：无 xianlun 中文版（`/abs/2209.11895v1` 404 已核） + 本轮只建档。 |
+
+
+### 2246. Scott Johnston（待跟踪（只建档）· In-context Learning and Induction Heads #1211 十六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Scott Johnston（`英文(判据=英文姓名族属 + 美国 Anthropic 机构；未发信)`） |
+| 机构 | 论文时 Anthropic〔PDF 首页〕；现况未核 |
+| 代表论文 | In-context Learning and Induction Heads（**#1211** 十六作；arXiv:2209.11895v1） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：induction head = previous-token head + prefix-matching / copying 回路 / `[A][B]…[A]→[B]` / ICL score / 训练 loss bump 相变 / 6 条证据 / 34 transformers / >50,000 head ablations → serves **pretrain / harness / zhulong / data / posttrain / SLM**；未发信：无 xianlun 中文版（`/abs/2209.11895v1` 404 已核） + 本轮只建档。 |
+
+
+### 2247. Andy Jones（待跟踪（只建档）· In-context Learning and Induction Heads #1211 十七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Andy Jones（`英文(判据=英文姓名族属 + 美国 Anthropic 机构；未发信)`） |
+| 机构 | 论文时 Anthropic〔PDF 首页〕；现况未核 |
+| 代表论文 | In-context Learning and Induction Heads（**#1211** 十七作；arXiv:2209.11895v1） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：induction head = previous-token head + prefix-matching / copying 回路 / `[A][B]…[A]→[B]` / ICL score / 训练 loss bump 相变 / 6 条证据 / 34 transformers / >50,000 head ablations → serves **pretrain / harness / zhulong / data / posttrain / SLM**；未发信：无 xianlun 中文版（`/abs/2209.11895v1` 404 已核） + 本轮只建档。 |
+
+
+### 2248. Jackson Kernion（待跟踪（只建档）· In-context Learning and Induction Heads #1211 十八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jackson Kernion（`英文(判据=英文姓名族属 + 美国 Anthropic 机构；未发信)`） |
+| 机构 | 论文时 Anthropic〔PDF 首页〕；现况未核 |
+| 代表论文 | In-context Learning and Induction Heads（**#1211** 十八作；arXiv:2209.11895v1） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：induction head = previous-token head + prefix-matching / copying 回路 / `[A][B]…[A]→[B]` / ICL score / 训练 loss bump 相变 / 6 条证据 / 34 transformers / >50,000 head ablations → serves **pretrain / harness / zhulong / data / posttrain / SLM**；未发信：无 xianlun 中文版（`/abs/2209.11895v1` 404 已核） + 本轮只建档。 |
+
+
+### 2249. Liane Lovitt（待跟踪（只建档）· In-context Learning and Induction Heads #1211 十九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Liane Lovitt（`英文(判据=英文姓名族属 + 美国 Anthropic 机构；未发信)`） |
+| 机构 | 论文时 Anthropic〔PDF 首页〕；现况未核 |
+| 代表论文 | In-context Learning and Induction Heads（**#1211** 十九作；arXiv:2209.11895v1） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：induction head = previous-token head + prefix-matching / copying 回路 / `[A][B]…[A]→[B]` / ICL score / 训练 loss bump 相变 / 6 条证据 / 34 transformers / >50,000 head ablations → serves **pretrain / harness / zhulong / data / posttrain / SLM**；未发信：无 xianlun 中文版（`/abs/2209.11895v1` 404 已核） + 本轮只建档。 |
+
+
