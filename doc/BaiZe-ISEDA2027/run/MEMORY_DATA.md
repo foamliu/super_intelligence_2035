@@ -2,7 +2,7 @@
 
 WAITING: 0
 
-> ✅ **第2246轮 · 12-24 08:28 · 例行巡检（无新令）**：A/B/C 报告闭环 · data **0 后台 I/O**（无 tokenize/pre_blend/gen_blend/ckpt_exp 进程，pgrep 命中仅 pretrain launcher + sglang detokenizer，均非 data）· relay v2 **693857** ppid=1 健康（etime 7-13:39 单实例）/ data loop **3569874** ppid=1 健康（etime 2-23:08）· inbox RUN_ID **366** 未变（mtime Dec12 08:55，posttrain 令非 data）· 1-bit UD-IQ1_S **完好**（`unsloth_DeepSeek-V4.1-Flash-1214-GGUF` 217G · UD-IQ1_S 5 shard 00001-00005 · 0 .incomplete）· pretrain 活（双机 torchrun mamba2 baize2b 700k · rank0=.12 2003902 · `latest_checkpointed_iteration.txt`=**588000** ✅ next 590000）· disk train 90%/user 81%/inference 40% · git fetch 后 behind 0/ahead 0（他线脏文件不碰）。设 WAITING:0。
+> ✅ **第2247轮 · 12-24 08:31 · 例行巡检（无新令）**：A/B/C 报告闭环 · data **0 后台 I/O**（无 tokenize/pre_blend/gen_blend/ckpt_exp 进程，pgrep 命中仅 pretrain launcher，均非 data）· relay v2 **693857** ppid=1 健康（etime 7-13:42 单实例）/ data loop **3569874** ppid=1 健康（etime 2-23:11）· inbox RUN_ID **366** 未变（mtime Dec12 08:55，posttrain 令非 data）· 1-bit UD-IQ1_S **完好**（`unsloth_DeepSeek-V4.1-Flash-1214-GGUF` 217G · UD-IQ1_S 5 shard 00001-00005 · 0 .incomplete）· pretrain 活（双机 torchrun mamba2 baize2b 700k · rank0=.12 2003902 · `latest_checkpointed_iteration.txt`=**588000** ✅ next 590000）· disk train 90%/user 81%/inference 40% · git 已 ff 合并 origin/main（HEAD==origin/main 0/0 · 他线脏文件不碰）。设 WAITING:0。
 
 > 📦 第2239~2245轮例行巡检已并入归档（状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857 ppid=1/loop 3569874 ppid=1 健康 · inbox RUN_ID 366 非 data · 1-bit UD-IQ1_S 5 shard 217G · ckpt 588000 ✅ next 590000 · disk 90/81/40）。
 
