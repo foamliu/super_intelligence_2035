@@ -2,7 +2,7 @@
 
 WAITING: 0
 
-> ✅ **第2262轮 · 12-24 09:5x · 例行巡检（无 data 新令）**：A/B/C 报告闭环 · data **0 后台 I/O**（无 tokenize/pre_blend/gen_blend/ckpt_exp 进程）· relay v2 **693857** ppid=1 健康（etime 7-14:56 单实例）/ data loop **3569874** ppid=1 健康（etime 3-00:25）· **inbox RUN_ID 368/369/370 均非 data**（368 posttrain 蒸馏改强模型 · 369 通知 posttrain 580k ckpt · 370 vision 用 hf_iter_580000 重跑 MLLM，.last_run_id.12=370），data 只读不越界 · 1-bit UD-IQ1_S **完好**（`/nas_inference/app.e0031982/unsloth_DeepSeek-V4.1-Flash-1214-GGUF/UD-IQ1_S` 217G · 5 shard · 0 .incomplete）· pretrain 活（mamba2 baize2b 700k 双机 torchrun rank0=2003902 · ckpt **588000** ✅ next 590000）· disk train 90%/user 81%/inference 40% · git HEAD==origin/main（0/0）· 他线脏文件（vision/posttrain/harness 大量在途）不碰，本线仅提交 MEMORY_DATA.md + daily。设 WAITING:0。
+> ✅ **第2263轮 · 12-24 09:4x · 例行巡检（无 data 新令）**：A/B/C 报告闭环 · data **0 后台 I/O**（无 tokenize/pre_blend/gen_blend/ckpt_exp 进程）· relay v2 **693857** ppid=1 健康（etime 7-15:0x 单实例）/ data loop **3569874** ppid=1 健康（etime 3-00:3x）· **inbox RUN_ID 368/369/370 均非 data**（368 posttrain 蒸馏改强模型 · 369 通知 posttrain 580k ckpt · 370 vision 用 hf_iter_580000 重跑 MLLM，.last_run_id.12=370），data 只读不越界 · 1-bit UD-IQ1_S **完好**（`/nas_inference/app.e0031982/unsloth_DeepSeek-V4.1-Flash-1214-GGUF/UD-IQ1_S` 217G · 5 shard · 0 .incomplete）· pretrain 活（mamba2 baize2b 700k 双机 torchrun · ckpt **588000** ✅ next 590000）· disk train 90%/user 81%/inference 40% · git fetch+merge 同步到 origin/main（HEAD=81be32a8f5，0/0）· 他线脏文件（vision/posttrain/harness 大量在途）不碰，本线仅提交 MEMORY_DATA.md + daily。设 WAITING:0。
 
 > 📦 第2253~2258轮例行巡检已并入归档（`daily-memories-data/2026-12-24.md`，状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857 ppid=1/loop 3569874 ppid=1 健康 · inbox RUN 368/369/370 非 data · 1-bit UD-IQ1_S 217G · ckpt 588000 ✅ next 590000 · disk 90/81/40）。
 
