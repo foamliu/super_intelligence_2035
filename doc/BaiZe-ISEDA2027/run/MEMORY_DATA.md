@@ -2,6 +2,8 @@
 
 WAITING: 0
 
+> ✅ **第2293轮 · 12-24 12:20 · 例行巡检（无 data 新令）**：A/B/C 报告闭环 · data **0 后台 I/O**（无 tokenize/gen_blend/ckpt_exp 进程，pgrep 命中仅 pretrain_launcher cmdline 含 pre-blend 路径，非 data）· relay v2 **693857** ppid=1 健康（etime 7-17:33 单实例 ops_relay_v2.sh；pgrep 曾见 3519028 已退出，为瞬时子进程非重复副本）/ data loop **3569874** ppid=1 健康（etime 3-03:02）· **inbox 无 data 新令**（首块 RUN 370=vision 580k 重跑、369/368/367=posttrain；.last_run_id.12=370，inbox mtime 09:17 未变），data 只读不越界 · 1-bit UD-IQ1_S **完好**（`/nas_inference/.../unsloth_DeepSeek-V4.1-Flash-1214-GGUF/UD-IQ1_S` 217G · 5 shard · 0 .incomplete）· pretrain 活（rank0=2003902 双机 16 卡 torchrun，latest_checkpointed_iteration=590000 ✅ next 592000）· disk train 90%/user 81%/inference 40% · git 本地 behind origin/main 3（pretrain 心跳 8d5654edb6 + merge 89acc9240f，均非 data 文件），他线脏文件（posttrain/vision/harness/l2_eval/research）不碰。设 WAITING:0。
+
 > ✅ **第2292轮 · 12-24 12:16 · 例行巡检（无 data 新令）**：A/B/C 报告闭环 · data **0 后台 I/O**（无 tokenize/gen_blend/ckpt_exp 进程，pgrep 命中仅 pretrain_launcher cmdline 含 pre-blend 路径 + sglang detokenizer，均非 data）· relay v2 **693857** ppid=1 健康（etime 7-17:30 单实例 ops_relay_v2.sh）/ data loop **3569874** ppid=1 健康（etime 3-02:59）· **inbox 无 data 新令**（首块 RUN 370=vision 580k 重跑、369/368/367=posttrain；.last_run_id.12=370，inbox mtime 09:17 未变），data 只读不越界 · 1-bit UD-IQ1_S **完好**（`/nas_inference/.../unsloth_DeepSeek-V4.1-Flash-1214-GGUF/UD-IQ1_S` 217G · 5 shard · 0 .incomplete）· pretrain 活（rank0=2003902 双机 16 卡 torchrun，latest_checkpointed_iteration=590000 ✅ next 592000）· disk train 90%/user 81%/inference 40% · git HEAD==origin/main fe8a27d111（0/0），他线脏文件（posttrain/vision/harness/l2_eval/research）不碰。设 WAITING:0。
 
 > ✅ **第2291轮 · 12-24 12:11 · 例行巡检（无 data 新令）**：A/B/C 报告闭环 · data **0 后台 I/O**（无 tokenize/pre_blend/gen_blend/ckpt_exp 进程，pgrep 命中仅 pretrain_launcher cmdline 含 pre-blend 路径，非 data）· relay v2 **693857** ppid=1 健康（etime 7-17:23 单实例 ops_relay_v2.sh）/ data loop **3569874** ppid=1 健康（etime 3-02:52）· **inbox 无 data 新令**（首块 RUN 370=vision 580k 重跑、369/368/367=posttrain；.last_run_id.12=370，inbox mtime 09:17 未变），data 只读不越界 · 1-bit UD-IQ1_S **完好**（`/nas_inference/.../unsloth_DeepSeek-V4.1-Flash-1214-GGUF/UD-IQ1_S` 217G · 5 shard · 0 .incomplete）· pretrain 活（rank0=2003902 双机 16 卡 torchrun，latest_checkpointed_iteration=588000 ✅ next 590000）· disk train 90%/user 81%/inference 40% · git HEAD==origin/main a1babe3758（0/0），他线脏文件（posttrain/vision/harness/l2_eval/research）不碰。设 WAITING:0。
@@ -164,7 +166,7 @@ WAITING: 0
 ```
 PHASE:        例行巡检（A/B/C 已闭环，无 data 新令）
   已完成:       ckpt 分析实验 A/B/C 全量闭环(2.2203B/323张量 · α 9点6.39→3.50→4.0-4.4无α<2 · ΔW 5对rel_delta1.95收敛未冻结) · **A/B/C 中文 HTML 报告(内联SVG) 12-22 ✅** · git 事故恢复 SUCCESS · cimi MCP 健康 · 1-bit UD-IQ1_S 下载(217G) · llama.cpp CPU 测速 · S3 调研报告 · D1+D2 全部完成 · CPU 微调工具调研 12-19 · ops relay v2 健康(PID 693857)
-                          当前动作:     第2292轮：A/B/C 闭环 · inbox 无 data 新令（RUN 367-370 均非 data）· pretrain 活(ckpt 590000✅next 592000) + relay v2 693857 / data loop 3569874 健康 · data 0 后台 I/O · 1-bit 217G 完好
+                          当前动作:     第2293轮：A/B/C 闭环 · inbox 无 data 新令（RUN 367-370 均非 data）· pretrain 活(ckpt 590000✅next 592000) + relay v2 693857 / data loop 3569874 健康 · data 0 后台 I/O · 1-bit 217G 完好
                           下一步:       等新 data 用户令；S3 分词等 S2 完成(~2027-01-03)后恢复；1-bit 保持不动；提交一律走 .23 代理 + GIT_INDEX_FILE 隔离 index
                         阻塞:         无
 ```
