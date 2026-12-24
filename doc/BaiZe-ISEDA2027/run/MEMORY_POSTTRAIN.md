@@ -3,7 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [00:51] **wake2939 · 心跳 · 三 SFT 健康(combined 66.9%/code 49.4%/570k 59.7%) · relay 3990509 活 · vision.17 活(580k Stage2 PID3874828 GPU7) · 无新令 · git 0/0**：① GPU4 balanced_distill_combined step6470/9667(66.9%) loss~0.28-0.35 14.3s/step ETA~13h(~12-25 13:35)。② GPU5 code-SFT step4840/9800(49.4%) loss~0.40-0.67 14.2s/step ETA~20h(~12-25 20:30)。③ GPU6 570k SFT(restart2) step5520/9247(59.7%) loss~0.21-0.69 14.3s/step ETA~15h(~12-25 15:45)。④ relay PID 3990509 活(00:00:54 started); ops inbox 无新 posttrain 令。⑤ GPU0-3 root idle, GPU4/5/6 100%, GPU7 87%(vision)。⑥ 3 watcher 活(2226868/2743356/2740933)+loop(1546627)。⑦ vision.17 活: PID3874828 GPU7 Stage2 580k。⑧ git: HEAD=b8bb8f2a59(pretrain wake 00:48), 0/0。**下一步**: 三 SFT 继续跑→watcher 自动 L2 eval；best 仍 balanced_295k 33.0%(gap 25.5pp)。
+> [01:01] **wake2940 · 心跳 · 三 SFT 健康(combined 67.3%/code 49.8%/570k 60.1%) · relay 3990509 活 · vision.17 活(580k Stage2 PID3874828 GPU7) · 无新令 · git 0/0**：① GPU4 balanced_distill_combined step6510/9667(67.3%) loss~0.17-0.45 14.3s/step ETA~12.5h(~12-25 13:30)。② GPU5 code-SFT step4880/9800(49.8%) loss~0.32-0.72 14.2s/step ETA~19.4h(~12-25 20:25)。③ GPU6 570k SFT(restart2) step5560/9247(60.1%) loss~0.32-1.23 14.3s/step ETA~14.6h(~12-25 15:40)。④ relay PID 3990509 活; ops inbox RUN_ID 370(vision 580k)/369(580k通知) 均已处理, 无新 posttrain 令。⑤ GPU0-3 root idle, GPU4/5/6 100%, GPU7 ~87%(vision)。⑥ 3 watcher 活(2226868/2743356/2740933)+loop(1546627)。⑦ vision.17 活: PID3874828 GPU7 Stage2 580k。⑧ git: HEAD=b8571c6adf(pretrain wake 00:54), 0/0(他线未提交改动非本线勿动)。⑨ 580k ckpt 已就绪(RUN_ID 369), 当前 3 SFT 跑 480k/570k 接近完成, 待完后据 L2 结果决定是否切 580k。**下一步**: 三 SFT 继续跑→watcher 自动 L2 eval；best 仍 balanced_295k 33.0%(gap 25.5pp)。
+
+> 📦 **wake2939（2026-12-25 00:51 · 心跳 · 已归档）**：三 SFT 健康(combined 66.9%/code 49.4%/570k 59.7%); relay 3990509 活; vision.17 活(580k Stage2 58%); 无新令; git 0/0。
 
 > 📦 **wake2938（2026-12-25 00:46 · 心跳 · 已归档）**：三 SFT 健康(combined 66.6%/code 49.1%/570k 59.5%); relay 3990509 活; vision.17 活(580k Stage2 59%); 无新令; git 0/0。
 
