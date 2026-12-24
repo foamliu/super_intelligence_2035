@@ -1,12 +1,12 @@
   WAITING: 0
 
-> 🚀 opencode session 2026-12-24 18:00 · **🔴 580k MLLM pipeline · Stage 1 ✅ → Stage 1.5 训练中 (step ~56000/59000, 95%, ~3.6 samples/s)**：
+> 🚀 opencode session 2026-12-24 18:09 · **🔴 580k MLLM pipeline · Stage 1 ✅ → Stage 1.5 训练中 (step ~56000/59000, 95%, ~3.7 samples/s)**：
 > **任务**：用新 ckpt `hf_iter_580000` 重跑 3 阶段 MLLM 训练 + 全评测，与 480k 对比（inbox RUN_ID 370）。
 > **Pipeline**: `baize2b_mllm_580k/run_pipeline_580k.sh` (PID 3349799)。train.py PID 3489245 (Stage 1.5)。
 > **Stage 1 ✅**: checkpoint-11994, loss 3.17→3.3, ~1.9h。23988 samples from 5 tar。speed 3.9 samples/s (vs 480k 2.0)。
-> **Stage 1.5 训练中**: step ~56000/59000 (95%)，28 个 checkpoint: 2k/4k/.../54k (最新 17:52)。ckpt 间隔 8-11min/2k → ~3.6 s/s (42K→54K 段均值)。
-> **GPU7**: 24.1GB used, 86% util。GPU0-3=sglang(idle,0%) · GPU4-6=posttrain SFT(100%)。
-> **ETA**: Stage 1.5 剩余 ~3000/3.6 ≈ 14min → ~18:14 → Stage 2 ~142K/3.6 ≈ 11h → ~Dec 25 05:15 → Eval ~2-3h → **Total ETA ~Dec 25 07:30-08:30**。
+> **Stage 1.5 训练中**: step ~56000/59000 (95%)，checkpoint-56000 @ 18:01（间隔 ~9min/2k → ~3.7 s/s）。
+> **GPU7**: 28.7GB used, 99% util。GPU0-3=sglang(0%) · GPU4-6=posttrain SFT(100%)。
+> **ETA**: Stage 1.5 剩余 ~3000/3.7 ≈ 13min → ~18:14 → Stage 2 ~142K/3.7 ≈ 10.7h → ~Dec 25 05:00 → Eval ~2-3h → **Total ETA ~Dec 25 07:00-08:00**。
 > **480k 基线**：Stage 2: MMStar 34%/TextVQA 47%/MMBench 33%/VQAv2 67%/WaveView 4.17%。Stage 1.5: MMStar 39%/TextVQA 31%/MMBench 13%/VQAv2 27%/WaveView 10%。
 > **Pipeline 全自动**：Stage 1 → 1.5 → 2 → Eval (5 bench + WaveView ×2 stages) → Report。无需人工干预。
 > **WAITING: 0**。
