@@ -6,6 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-24 13:1x · r520 · 13:00 时窗）**：作者 **1986** 人（编号最大 **1986**，本轮 **+6**：`#1155 Visualizing and Understanding Convolutional Networks` → **Matthew D. Zeiler**（1；论文时 New York University〔PDF 首页〕；只建档；既有 **Rob Fergus #1798** 已建档〔增补 #1155 代表作〕）；`#1156 Xception: Deep Learning with Depthwise Separable Convolutions` → **François Chollet**（1；论文时 Google, Inc.〔PDF 首页〕；只建档）；`#1157 Towards Deep Learning Models Resistant to Adversarial Attacks` → **Aleksander Madry / Aleksandar Makelov / Dimitris Tsipras / Adrian Vladu**（4；论文时 MIT〔PDF 首页〕；只建档；既有 **Ludwig Schmidt #1916** 已建档〔增补 #1157 代表作〕）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
+
 > **当前计数（2026-12-24 12:2x · r519 · 12:00 时窗）**：作者 **1980** 人（编号最大 **1980**，本轮 **+15**：`#1152 LaMDA: Language Models for Dialog Applications` → **Romal Thoppilan / Daniel De Freitas / Jamie Hall / Apoorv Kulshreshtha / Heng-Tze Cheng**（5；论文时 Google〔PDF 首页〕；均只建档；既有 **Noam Shazeer #4/#356 / Adam Roberts #1758 / Quoc V. Le #247/#446 / Zhifeng Chen #1157** 已在表内〔本表不逐一重复建 60 位作者，登记前 5 位 + 既有〕）；`#1153 Pruning Filters for Efficient ConvNets` → **Hao Li / Asim Kadav / Igor Durdanovic / Hanan Samet / Hans Peter Graf**（5；论文时 University of Maryland / NEC Labs America〔PDF 首页〕；均只建档）；`#1154 CCNet: Extracting High Quality Monolingual Datasets from Web Crawl Data` → **Guillaume Wenzek / Marie-Anne Lachaux / Alexis Conneau / Vishrav Chaudhary / Francisco Guzmán**（5；论文时 Facebook AI〔PDF 首页〕；均只建档；既有 **Armand Joulin #1678 / Edouard Grave #1844** 已建档〔增补 #1154 代表作〕）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 
 > **当前计数（2026-12-24 10:2x · r518 · 10:00 时窗）**：作者 **1965** 人（编号最大 **1965**，本轮 **+11**：`#1149 Analyzing and Improving the Image Quality of StyleGAN` → **Samuli Laine / Miika Aittala / Jaakko Lehtinen / Janne Hellsten / Timo Aila**（5；论文时 NVIDIA / Aalto University〔PDF 首页〕；均只建档；既有 **Tero Karras** 已建档）；`#1150 SqueezeNet` → **Forrest N. Iandola / Khalid Ashraf**（2；论文时 DeepScale & UC Berkeley〔PDF v4 首页〕；均只建档；既有 **Song Han / Matthew W. Moskewicz / William J. Dally / Kurt Keutzer** 已建档）；`#1151 Improved Training of Wasserstein GANs` → **Ishaan Gulrajani / Faruk Ahmed / Martin Arjovsky / Vincent Dumoulin**（4；论文时 Mila / NYU Courant / CIFAR〔PDF 首页〕；均只建档；既有 **Aaron Courville** 已建档）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
@@ -24179,7 +24181,7 @@
 |:--|:--|
 | 姓名 | Rob Fergus（`语言=英文(判据=英文姓名族属 + 美国 Facebook AI Research 机构；未发信)`） |
 | 机构 | 论文时 Facebook AI Research, New York〔PDF 首页〕；现况未核 |
-| 代表论文 | End-To-End Memory Networks（**#1114** 末位；arXiv:1503.08895v5 / NeurIPS 2015）· Intriguing properties of neural networks（**#1116** 末位；arXiv:1312.6199v4 / ICLR 2014；论文时 NYU / Facebook Inc.） |
+| 代表论文 | End-To-End Memory Networks（**#1114** 末位；arXiv:1503.08895v5 / NeurIPS 2015）· Intriguing properties of neural networks（**#1116** 末位；arXiv:1312.6199v4 / ICLR 2014；论文时 NYU / Facebook Inc.）· Visualizing and Understanding Convolutional Networks（**#1155** 末位；ECCV 2014，arXiv:1311.2901v3） |
 | 邮箱 | PDF 2015 旧邮箱 `robfergus@fb.com`（不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -25714,7 +25716,7 @@
 |:--|:--|
 | 姓名 | Ludwig Schmidt（`语言=德文称谓问候+英文正文(判据=德文姓名族属 + 美国 University of Washington 机构；未发信)`） |
 | 机构 | 论文时 University of Washington〔PDF 首页〕；现况未核 |
-| 代表论文 | Model soups: averaging weights of multiple fine-tuned models improves accuracy without increasing inference time（**#1139** 末位 / 共同贡献；ICML 2022 / PMLR 162:23965–23998，arXiv:2203.05482v3） |
+| 代表论文 | Model soups: averaging weights of multiple fine-tuned models improves accuracy without increasing inference time（**#1139** 末位 / 共同贡献；ICML 2022 / PMLR 162:23965–23998，arXiv:2203.05482v3）· Towards Deep Learning Models Resistant to Adversarial Attacks（**#1157** 三作；ICLR 2018，arXiv:1706.06083v4） |
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -26552,3 +26554,81 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**多语言语料 / 数据清洗** → serves **data / pretrain / zhulong**；未发信：无 xianlun 中文版； |
+
+### 1981. Matthew D. Zeiler（待跟踪（只建档）· Visualizing and Understanding Convolutional Networks）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Matthew D. Zeiler（`语言=英文(判据=英文姓名族属 + 美国 New York University 机构；未发信)`） |
+| 机构 | 论文时 Courant Institute of Mathematical Sciences, New York University〔PDF 首页〕；现况未核 |
+| 代表论文 | Visualizing and Understanding Convolutional Networks（**#1155** 一作；ECCV 2014，arXiv:1311.2901v3） |
+| 邮箱 | PDF 首页明文 2013 旧邮箱 `zeiler@cs.nyu.edu`〔仅记录，不用于联系〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**卷积特征可视化 / 模型诊断 / 迁移表征** → serves **vision / pretrain / zhulong / harness / data**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 1982. François Chollet（待跟踪（只建档）· Xception）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | François Chollet（`语言=英文(判据=法语姓名族属 + 美国 Google 机构；判据冲突 ⇒ 英文兜底；未发信)`） |
+| 机构 | 论文时 Google, Inc.〔PDF 首页〕；现况未核 |
+| 代表论文 | Xception: Deep Learning with Depthwise Separable Convolutions（**#1156** 唯一作者；CVPR 2017，arXiv:1610.02357v3） |
+| 邮箱 | PDF 首页明文 2017 旧邮箱 `fchollet@google.com`〔仅记录，不用于联系〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜；未核到可核验主页外链） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**深度可分离卷积 / 参数高效骨干 / 线性残差** → serves **vision / SLM / zhulong / harness / pretrain / data**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 1983. Aleksander Madry（待跟踪（只建档）· Towards Deep Learning Models Resistant to Adversarial Attacks）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Aleksander Madry（`语言=英文(判据=波兰语姓名族属 + 美国 MIT 机构；判据冲突 ⇒ 英文兜底；未发信)`） |
+| 机构 | 论文时 Massachusetts Institute of Technology〔PDF 首页〕；现况未核 |
+| 代表论文 | Towards Deep Learning Models Resistant to Adversarial Attacks（**#1157** 一作；ICLR 2018，arXiv:1706.06083v4） |
+| 邮箱 | PDF 首页明文 2017 旧邮箱 `madry@mit.edu`〔仅记录，不用于联系〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**对抗训练 / PGD / 鲁棒优化** → serves **posttrain / harness / zhulong / vision / pretrain / data**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 1984. Aleksandar Makelov（待跟踪（只建档）· Towards Deep Learning Models Resistant to Adversarial Attacks）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Aleksandar Makelov（`语言=英文(判据=巴尔干姓名族属 + 美国 MIT 机构；判据冲突 ⇒ 英文兜底；未发信)`） |
+| 机构 | 论文时 Massachusetts Institute of Technology〔PDF 首页〕；现况未核 |
+| 代表论文 | Towards Deep Learning Models Resistant to Adversarial Attacks（**#1157** 二作；ICLR 2018，arXiv:1706.06083v4） |
+| 邮箱 | PDF 首页明文 2017 旧邮箱 `amakelov@mit.edu`〔仅记录，不用于联系〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**对抗训练 / 鲁棒优化** → serves **posttrain / harness / zhulong / vision**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 1985. Dimitris Tsipras（待跟踪（只建档）· Towards Deep Learning Models Resistant to Adversarial Attacks）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Dimitris Tsipras（`语言=英文(判据=希腊姓名族属 + 美国 MIT 机构；判据冲突 ⇒ 英文兜底；未发信)`） |
+| 机构 | 论文时 Massachusetts Institute of Technology〔PDF 首页〕；现况未核 |
+| 代表论文 | Towards Deep Learning Models Resistant to Adversarial Attacks（**#1157** 四作；ICLR 2018，arXiv:1706.06083v4） |
+| 邮箱 | PDF 首页明文 2017 旧邮箱 `tsipras@mit.edu`〔仅记录，不用于联系〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**对抗鲁棒性 / 评测协议** → serves **posttrain / harness / zhulong / vision**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
+
+### 1986. Adrian Vladu（待跟踪（只建档）· Towards Deep Learning Models Resistant to Adversarial Attacks）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Adrian Vladu（`语言=英文(判据=罗马尼亚姓名族属 + 美国 MIT 机构；判据冲突 ⇒ 英文兜底；未发信)`） |
+| 机构 | 论文时 Massachusetts Institute of Technology〔PDF 首页〕；现况未核 |
+| 代表论文 | Towards Deep Learning Models Resistant to Adversarial Attacks（**#1157** 五作；ICLR 2018，arXiv:1706.06083v4） |
+| 邮箱 | PDF 首页明文 2017 旧邮箱 `avladu@mit.edu`〔仅记录，不用于联系〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**对抗训练 / 鲁棒优化** → serves **posttrain / harness / zhulong / vision**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版； |
