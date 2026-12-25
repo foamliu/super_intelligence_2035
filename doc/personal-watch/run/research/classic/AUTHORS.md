@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-25 20:0x · r551 · 20:00 时窗）**：作者 **2404** 人（编号最大 **2404**，本轮 **+3**：`#1248 SRCNN` → **Chao Dong #2402 / Xiaoou Tang #2403**（2；论文时 The Chinese University of Hong Kong，Kaiming He 为 Microsoft Research Asia〔PDF 首页〕；只建档 / 只留史〔据公开资料已故〕；既有 **Chen Change Loy #1768 / Kaiming He #24** 增补 #1248 代表作）；`#1249 Evolution Strategies` → **Jonathan Ho #2404**（1；论文时 OpenAI〔PDF 首页〕；只建档；既有 **Tim Salimans #604 / Xi Chen #2117 / Szymon Sidor #2353 / Ilya Sutskever #25** 增补 #1249 代表作）；`#1250 AI safety via debate` → 0 新（既有 **Geoffrey Irving #484 / Paul Christiano #50 / Dario Amodei #462** 增补 #1250 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-25 19:0x · r550 · 19:00 时窗）**：作者 **2401** 人（编号最大 **2401**，本轮 **+5**：`#1245 Show and Tell` → **Alexander Toshev #2397**（1；论文时 Google〔PDF 首页〕；只建档；既有 **Oriol Vinyals #36/#171/#468 / Samy Bengio #486 / Dumitru Erhan #1806** 增补 #1245 代表作）；`#1246 DAgger` → **Stéphane Ross #2398 / Geoffrey J. Gordon #2399 / J. Andrew Bagnell #2400**（3；论文时 Carnegie Mellon University〔PDF 首页〕；只建档）；`#1247 Inception-v4 / Inception-ResNet` → **Alex Alemi #2401**（1；论文时 Google Inc.〔PDF 首页〕；只建档；既有 **Christian Szegedy #102 / Sergey Ioffe #101 / Vincent Vanhoucke #606** 增补 #1247 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 
 > **当前计数（2026-12-25 18:0x · r549 · 18:00 时窗）**：作者 **2396** 人（编号最大 **2396**，本轮 **+2**：`#1242 On the Measure of Intelligence` → 0 新（既有 **François Chollet #1982** 增补 #1242 代表作）；`#1243 DeepFool` → **Seyed-Mohsen Moosavi-Dezfooli #2395 / Pascal Frossard #2396**（2；论文时 EPFL〔PDF 首页〕；只建档；既有 **Alhussein Fawzi #1583** 增补 #1243 代表作）；`#1244 MnasNet` → 0 新（7 位既有：**Mingxing Tan #395 / Bo Chen #1939 / Ruoming Pang #2031 / Vijay Vasudevan #1167 / Mark Sandler #413 / Andrew Howard #1942 / Quoc V. Le #247/#446** 增补 #1244 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
@@ -781,7 +782,7 @@
 |:--|:--|
 | 姓名 | Kaiming He（何恺明；中文作者 ⇒ 信按**中文**写） |
 | 机构 | **MIT**（EECS，Associate Professor；ResNet 发表时 Microsoft Research） |
-| 代表论文 | ResNet（arXiv `1512.03385`，一作）· Mask R-CNN / Focal Loss 等检测线 · Delving Deep into Rectifiers（**#1052**，一作，ICCV 2015 / arXiv `1502.01852v1`；论文时 Microsoft Research）· **Non-local Neural Networks**（`1711.07971`，B 轨 **#1171**，末位；CVPR 2018；论文时 Facebook AI Research）· **Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour**（`1706.02677`，B 轨 **#1210**，九作；论文时 Facebook）· **Improved Baselines with Momentum Contrastive Learning（MoCo v2）**（`2003.04297`，B 轨 **#1227**，末位；arXiv 2020，tech report；论文时 Facebook AI Research） · **Rethinking ImageNet Pre-training（#1237，一作；arXiv:1811.08883v1；ICCV 2019；论文时 FAIR）** |
+| 代表论文 | ResNet（arXiv `1512.03385`，一作）· Mask R-CNN / Focal Loss 等检测线 · Delving Deep into Rectifiers（**#1052**，一作，ICCV 2015 / arXiv `1502.01852v1`；论文时 Microsoft Research）· **Non-local Neural Networks**（`1711.07971`，B 轨 **#1171**，末位；CVPR 2018；论文时 Facebook AI Research）· **Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour**（`1706.02677`，B 轨 **#1210**，九作；论文时 Facebook）· **Improved Baselines with Momentum Contrastive Learning（MoCo v2）**（`2003.04297`，B 轨 **#1227**，末位；arXiv 2020，tech report；论文时 Facebook AI Research） · **Rethinking ImageNet Pre-training（#1237，一作；arXiv:1811.08883v1；ICCV 2019；论文时 FAIR）** · **Image Super-Resolution Using Deep Convolutional Networks（SRCNN；#1248 三作；arXiv:1501.00092v3 / IEEE TPAMI 2016；论文时 Microsoft Research Asia）** |
 | 邮箱 | **kaiming@mit.edu**（来源：`https://people.csail.mit.edu/kaiming/` 页内明文，2026-11-11 实测 `HTTP 200` / 55,458 B） |
 | 主页 | <https://people.csail.mit.edu/kaiming/>（实测 `200`） |
 | X 账号 | **未找到 X**（主页面无 twitter / x.com 链接 ⇒ 按令不猜） |
@@ -794,7 +795,7 @@
 |:--|:--|
 | 姓名 | Ilya Sutskever（按英文写） |
 | 机构 | **SSI**（Safe Superintelligence Inc.，联合创始人；seq2seq 发表时 Google） |
-| 代表论文 | seq2seq（arXiv `1409.3215`，一作）· AlexNet（2012，二作）· **CLIP（arXiv `2103.00020`，末位作者，B 轨 #77）** · GPT 系列早期工作 · **Deep Double Descent（#1104，末位；arXiv:1912.02292v1 / J. Stat. Mech. 2021）** · **Intriguing properties of neural networks（#1116，三作；arXiv:1312.6199v4 / ICLR 2014；论文时 Google Inc.）** · **InfoGAN（#1191，五作；arXiv:1606.03657v1 / NIPS 2016）** · **Weak-to-Strong Generalization（#1198，十一作；arXiv:2312.09390v1 / ICML 2024）** · **Dota 2 with Large Scale Deep Reinforcement Learning（#1231，二十二作；arXiv:1912.06680v1，2019；论文时 OpenAI）** · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，二十九作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** |
+| 代表论文 | seq2seq（arXiv `1409.3215`，一作）· AlexNet（2012，二作）· **CLIP（arXiv `2103.00020`，末位作者，B 轨 #77）** · GPT 系列早期工作 · **Deep Double Descent（#1104，末位；arXiv:1912.02292v1 / J. Stat. Mech. 2021）** · **Intriguing properties of neural networks（#1116，三作；arXiv:1312.6199v4 / ICLR 2014；论文时 Google Inc.）** · **InfoGAN（#1191，五作；arXiv:1606.03657v1 / NIPS 2016）** · **Weak-to-Strong Generalization（#1198，十一作；arXiv:2312.09390v1 / ICML 2024）** · **Dota 2 with Large Scale Deep Reinforcement Learning（#1231，二十二作；arXiv:1912.06680v1，2019；论文时 OpenAI）** · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，二十九作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** · **Evolution Strategies as a Scalable Alternative to Reinforcement Learning（#1249，末位；arXiv:1703.03864v2；2017 预印本；论文时 OpenAI）** |
 | 邮箱 | **未找到**（无公开个人主页 / 未见 `mailto:` ⇒ 按纪律不猜、不发信） |
 | 主页 | 未找到（无公开个人站；机构站无个人页） |
 | X 账号 | **@ilyasut**（核验：`x.com/ilyasut` 实测 `200`，`name` = `Ilya Sutskever (@ilyasut) / X`，`bio` = `SSI @SSI`） |
@@ -1125,7 +1126,7 @@
 |:--|:--|
 | 姓名 | Paul Christiano |
 | 机构 | **Alignment Research Center（ARC）**（Founder & Director；X bio 自述「Former Head of Safety @ CAISI. Previously led alignment at OpenAI.」） |
-| 代表论文 | Deep RL from human preferences（arXiv `1706.03741`，一作）· Learning to summarize from human feedback（arXiv `2009.01325`，末位） · **Sleeper Agents（#1199，三十一作；arXiv:2401.05566v3，2024 预印本）** |
+| 代表论文 | Deep RL from human preferences（arXiv `1706.03741`，一作）· Learning to summarize from human feedback（arXiv `2009.01325`，末位） · **Sleeper Agents（#1199，三十一作；arXiv:2401.05566v3，2024 预印本）** · **AI safety via debate（#1250，二作；arXiv:1805.00899v2；2018 预印本；论文时 OpenAI）** |
 | 邮箱 | **未找到**（个人站 <https://paulfchristiano.com/> 实测 `HTTP 200` / 57,044 B，但页内**无 `mailto:`**；只有 Google Scholar 链接 ⇒ 按纪律不写猜测地址） |
 | 主页 | <https://paulfchristiano.com/>（`200` / 57,044 B） |
 | X 账号 | **@paulfchristiano**（核验：<https://x.com/paulfchristiano> `200`，`og:title` = `Paul Christiano (@paulfchristiano) on X`，`og:description` = `Founder & Director of the Alignment Research Center. Former Head of Safety @ CAISI. Previously led alignment at OpenAI. Views my own.` ⇒ 身份自证。⚠️ 其个人站未挂 X 链接，来源为 X 页自证，非主页 `href`） |
@@ -6757,7 +6758,7 @@
 |:--|:--|
 | 姓名 | Dario Amodei（意大利/美国姓名族属 ⇒ 英文正文；不全文母语） |
 | 机构 | **Anthropic**（CEO；论文 1909.08593 时为 OpenAI）；X bio 逐字 `Anthropic CEO.`，2026-11-29 21:0x 经代理实测 |
-| 代表论文 | **Fine-Tuning Language Models from Human Preferences**（2019，B 轨 **#495**，arXiv `1909.08593`，共同作者；RLHF 起点）· **Constitutional AI**（`2212.08073`）· **In-context Learning and Induction Heads**（**#1211** 二十一作；arXiv:2209.11895v1；论文时 Anthropic） |
+| 代表论文 | **Fine-Tuning Language Models from Human Preferences**（2019，B 轨 **#495**，arXiv `1909.08593`，共同作者；RLHF 起点）· **Constitutional AI**（`2212.08073`）· **In-context Learning and Induction Heads**（**#1211** 二十一作；arXiv:2209.11895v1；论文时 Anthropic） · **AI safety via debate（#1250，三作；arXiv:1805.00899v2；2018 预印本；论文时 OpenAI）** |
 | 邮箱 | **未找到 A 级公开邮箱**（Anthropic 无个人公开地址；🚫 不用猜测/通用地址） |
 | 主页 | **未定位**（未找到本人个人主页；🚫 不臆造） |
 | X 账号 | **`@DarioAmodei`**（X 页 <https://x.com/DarioAmodei> `200` / 237,181 B，`<title>`＝`Dario Amodei (@DarioAmodei) / X`、`og:title`＝`Dario Amodei (@DarioAmodei) on X`、`og:description`＝`Anthropic CEO. https://t.co/qXHIf42jTl` ⇒ handle 与身份二次核对一致） |
@@ -7044,7 +7045,7 @@
 |:--|:--|
 | 姓名 | Geoffrey Irving |
 | 机构 | **DeepMind（论文时）→ 现 Resolution / 前 AISI、OpenAI、Google Brain**（X bio 自述 + Sparrow PDF 首页邮箱域 `deepmind.com`；Sparrow 资深作者） |
-| 代表论文 | **Improving alignment of dialogue agents via targeted human judgements（Sparrow）**（2022 预印本，B 轨 **#517**，arXiv `2209.14375`，资深合著）；对齐 / RLHF · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，十四作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** |
+| 代表论文 | **Improving alignment of dialogue agents via targeted human judgements（Sparrow）**（2022 预印本，B 轨 **#517**，arXiv `2209.14375`，资深合著）；对齐 / RLHF · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，十四作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** · **AI safety via debate（#1250 一作；arXiv:1805.00899v2；2018 预印本；论文时 OpenAI）** |
 | 邮箱 | **B 级** `geoffreyi@deepmind.com`（Sparrow PDF 首页通讯邮箱行逐字；单源、2022 旧域名、其已离开 DeepMind ⇒ 时效存疑，不发信） |
 | 主页 | **未定位**（`geoffreyirving.com` `HTTP 000`；🚫 不臆造） |
 | X 账号 | **`@geoffreyirving`**（`x.com/geoffreyirving` `HTTP 200` / 173,676 B，`og:title`=`Geoffrey Irving (@geoffreyirving) on X` + `og:description`=`Cofounder and Chief Scientist at Resolution. Alignment will be solved ... Previously AISI, DeepMind, OpenAI, Google Brain` ⇒ **双源已核**，bio 明确 DeepMind 经历与 Sparrow 作者身份一致） |
@@ -8606,7 +8607,7 @@
 |:--|:--|
 | 姓名 | Tim Salimans（荷兰姓名族属 ⇒ 未来发信优先荷兰语称谓问候 + 英文正文） |
 | 机构 | **OpenAI**（Weight Normalization 发表时；CFG 论文时为 Google Brain / DeepMind） |
-| 代表论文 | **Weight Normalization**（`1602.07868`，B 轨 **#640**，一作，NIPS 2016）· 相关：Classifier-Free Guidance（`2207.12598`，B 轨 #335，二作） · **Dota 2 with Large Scale Deep Reinforcement Learning（#1231，十八作；arXiv:1912.06680v1；论文时 OpenAI）** |
+| 代表论文 | **Weight Normalization**（`1602.07868`，B 轨 **#640**，一作，NIPS 2016）· 相关：Classifier-Free Guidance（`2207.12598`，B 轨 #335，二作） · **Dota 2 with Large Scale Deep Reinforcement Learning（#1231，十八作；arXiv:1912.06680v1；论文时 OpenAI）** · **Evolution Strategies as a Scalable Alternative to Reinforcement Learning（#1249 一作；arXiv:1703.03864v2；2017 预印本；论文时 OpenAI）** |
 | 邮箱 | `tim@openai.com`（论文 PDF 明文，2016 域名，**疑已过期、不据此重发**）；`salimans@google.com` 为 #137 发信旧址 |
 | 主页 | `timsalimans.com` 经代理 `000`、无公开邮箱页 ⇒ 未找到当前主页 |
 | X 账号 | **未找到 X**（`x.com/tim_salimans` 实测 **404**；不猜其他 handle） |
@@ -23847,7 +23848,7 @@
 |:--|:--|
 | 姓名 | Chen Change Loy（`语言=中文(判据=中文姓名族属 + 新加坡 NTU 机构；未发信)`） |
 | 机构 | 论文时 S-Lab, Nanyang Technological University, Singapore〔PDF 首页〕；现况未核 |
-| 代表论文 | Learning to Prompt for Vision-Language Models（**#1107** 三作；arXiv:2109.01134v6 / IJCV 2022） |
+| 代表论文 | Learning to Prompt for Vision-Language Models（**#1107** 三作；arXiv:2109.01134v6 / IJCV 2022）· Image Super-Resolution Using Deep Convolutional Networks（SRCNN；**#1248** 二作；arXiv:1501.00092v3 / IEEE TPAMI 2016；论文时 CUHK） |
 | 邮箱 | PDF 2022 旧邮箱 `ccloy@ntu.edu.sg`（未核现行、不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -28384,7 +28385,7 @@
 |:--|:--|
 | 姓名 | Xi Chen（`语言=中文(判据=拼音姓名族属 Xi Chen + 美国 UC Berkeley / OpenAI 机构；未发信)`） |
 | 机构 | UC Berkeley EECS / OpenAI（论文时） |
-| 代表论文 | InfoGAN: Interpretable Representation Learning by Information Maximizing Generative Adversarial Nets（**#1191** 一作；arXiv:1606.03657v1 / NIPS 2016） |
+| 代表论文 | InfoGAN: Interpretable Representation Learning by Information Maximizing Generative Adversarial Nets（**#1191** 一作；arXiv:1606.03657v1 / NIPS 2016）· Evolution Strategies as a Scalable Alternative to Reinforcement Learning（**#1249** 三作；arXiv:1703.03864v2 / 2017 预印本；论文时 OpenAI；与 InfoGAN 同名同机构〔OpenAI〕归并） |
 | 邮箱 | PDF 未见明文邮箱 ⇒ 只建档 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -31588,7 +31589,7 @@
 |:--|:--|
 | 姓名 | Szymon Sidor（`语言=英文(判据=波兰姓名族属 + 美国 OpenAI 机构；英文兜底；未发信)`） |
 | 机构 | 论文时 OpenAI〔PDF 首页〕；现况未核 |
-| 代表论文 | Dota 2 with Large Scale Deep Reinforcement Learning（**#1231** 二十一作；arXiv:1912.06680v1） |
+| 代表论文 | Dota 2 with Large Scale Deep Reinforcement Learning（**#1231** 二十一作；arXiv:1912.06680v1）· Evolution Strategies as a Scalable Alternative to Reinforcement Learning（**#1249** 四作；arXiv:1703.03864v2 / 2017 预印本；论文时 OpenAI） |
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -32217,3 +32218,43 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：Inception-v4 / Inception-ResNet-v1/v2 / 残差加速训练 / 激活缩放 0.1–0.3 稳定超宽残差 / width>1000 不稳定 / 单 crop 20.0/5.0、144-crop 17.7/3.8、ensemble test top-5 3.08% → serves **vision / pretrain / harness / zhulong / SLM / data / posttrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/1602.07261v1` 404）。 |
+
+
+### 2402. Chao Dong（待跟踪（只建档）· SRCNN #1248 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chao Dong（`语言=中文(判据=拼音姓名族属 Chao Dong + 中国香港 The Chinese University of Hong Kong 机构；未发信)`） |
+| 机构 | 论文时 The Chinese University of Hong Kong (CUHK), Hong Kong〔PDF 首页〕；现况未核 |
+| 代表论文 | Image Super-Resolution Using Deep Convolutional Networks（SRCNN；**#1248** 一作；arXiv:1501.00092v3 / IEEE TPAMI 2016） |
+| 邮箱 | PDF 首页明文 2015 旧邮箱 `dc012@ie.cuhk.edu.hk`（仅记录，不用于联系；不猜现行地址） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：SRCNN / 首个端到端三层 CNN 单图超分 / 9-1-5 8,032 参数 / 稀疏编码流水线等价 CNN / MSE + SGD momentum 0.9 / Set5 36.66·32.75·30.49 dB / 91 图 vs ImageNet 395,909 图 / RGB 优于 YCbCr 三通道 → serves **vision / harness / zhulong / pretrain / data / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/1501.00092v1` 404）。 |
+
+### 2403. Xiaoou Tang（只留史 · SRCNN #1248 末位作者；据公开资料已故）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xiaoou Tang（汤晓鸥；`语言=中文(判据=中文姓名族属 + 中国香港 CUHK 机构)`） |
+| 机构 | 论文时 The Chinese University of Hong Kong (CUHK), Hong Kong〔PDF 首页〕；据公开资料曾任商汤科技；据公开资料已故（2023） |
+| 代表论文 | Image Super-Resolution Using Deep Convolutional Networks（SRCNN；**#1248** 末位作者；arXiv:1501.00092v3 / IEEE TPAMI 2016） |
+| 邮箱 | PDF 首页明文 2015 旧邮箱 `xtang@ie.cuhk.edu.hk`（仅记录，不用于联系） |
+| 主页 | 不适用（只留史） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **只留史（据公开资料已故，不发信）** |
+| 备注 | 价值点：SRCNN / CUHK MMLab 计算机视觉 / 稀疏编码与深度学习超分 → serves **vision / harness / zhulong / pretrain / data / SLM**；仅作学术谱系记录，不发信。 |
+
+### 2404. Jonathan Ho（待跟踪（只建档）· Evolution Strategies #1249 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jonathan Ho（`语言=英文(判据=英语姓名族属 + 美国 OpenAI 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 OpenAI〔PDF 首页〕；现况未核 |
+| 代表论文 | Evolution Strategies as a Scalable Alternative to Reinforcement Learning（**#1249** 二作；arXiv:1703.03864v2 / 2017 预印本）· Denoising Diffusion Probabilistic Models（DDPM，一作；arXiv:2006.11239）· Generative Adversarial Imitation Learning（GAIL，一作；arXiv:1606.03476，B 轨 #557） |
+| 邮箱 | PDF 未见明文邮箱 ⇒ 只建档 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ES 二作 / DDPM 一作 / GAIL 一作 → serves **posttrain / zhulong / harness / pretrain / data / SLM / vision**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/1703.03864v1` 404）。 |
