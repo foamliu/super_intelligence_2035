@@ -1,11 +1,11 @@
    WAITING: 0
 
-> 🚀 opencode session 2026-12-26 04:0x · **🔴 600k MLLM pipeline · Stage 2 训练中（step 69600/142187 49.0%, loss 0.39-2.1 正常, speed 3.8 smp/s, GPU7 19GB 99%, latest ckpt checkpoint-68000）**：
+> 🚀 opencode session 2026-12-26 02:3x · **🔴 600k MLLM pipeline · Stage 2 训练中（step 70800/142187 49.8%, loss 0.14-3.26 正常, speed 3.8 smp/s, GPU7 23GB 96%, latest ckpt checkpoint-70000）**：
 > inbox RUN_ID 372（只读通知）：新 ckpt `hf_iter_600000` 已就绪 → 600k 三阶段训练进行中（与 580k/480k 同参数），三方对比将回答 480k→580k 的 TextVQA(-26pp)/MMBench(-13pp) 退化是否持续。
 > **Pipeline**: `baize2b_mllm_600k/run_pipeline_600k.sh` (PID 690019 alive) · train.py PID 1112599 · CUDA_VISIBLE_DEVICES=7 · LLM=hf_iter_600000 · 数据复用 480k 的 stage{1,1.5,2} 数据集。
 > **Stage 1 ✅ 完成**: 11994 steps, avg loss 3.19, 5892s (~1.6h), 4.1 smp/s。ckpt `stage1.0_final/checkpoint-11994`。
 > **Stage 1.5 ✅ 完成**: 59000 steps, avg loss 1.6730, 17430s (~4.84h), 3.4 smp/s。ckpt `stage1.5_final/checkpoint-59000`。
-> **Stage 2 运行中**: step 69600/142187 (49.0%), speed 3.8 smp/s, latest ckpt `checkpoint-68000`。ETA: (142187-69600)/3.8 ≈ 19000s ≈ 5.3h → Dec 26 ~09:00, Eval ~1h → 全 pipeline ETA Dec 26 ~10:00。Pipeline 脚本将自动完成 Stage 2 → 5-benchmark eval (Stage 2 + Stage 1.5) → WaveView eval → 三方对比报告生成。
+> **Stage 2 运行中**: step 70800/142187 (49.8%), speed 3.8 smp/s, latest ckpt `checkpoint-70000`。ETA: (142187-70800)/3.8 ≈ 18786s ≈ 5.2h → Dec 26 ~07:49, Eval ~1h → 全 pipeline ETA Dec 26 ~09:00。Pipeline 脚本将自动完成 Stage 2 → 5-benchmark eval (Stage 2 + Stage 1.5) → WaveView eval → 三方对比报告生成。
 > **交付物**: `reports/report_baize2b_mllm_600k_vs_580k_vs_480k_zh.html` + `baize2b_mllm_600k_vs_580k_vs_480k_summary.json`（三方对比报告脚本已就绪 `baize2b_mllm_600k/code/generate_report_600k.py`）。
 > GPU: 0-3=sglang(45GB each,idle) · 4-5=idle · 6=posttrain SFT(42GB,100%) · 7=600k MLLM Stage 2(33GB,93%)。vision loop PID 1848345 存活。无新 inbox 令。research 12-26 含 CADFlow (arXiv 2612.41332, 电路+PCB CAD agent 基准，可作多模态 agent 评测参考) + RSIBench (arXiv 2612.41450)；12-25 含 OV2.5 (arXiv 2612.38897) + Data Foundations (arXiv 2612.39124) 作参考。**WAITING: 0**。
 
