@@ -6,6 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-25 16:0x · r547 · 16:00 时窗）**：作者 **2384** 人（编号最大 **2384**，本轮 **+9**：`#1236 TensorFlow（白皮书）` → **Ashish Agarwal #2376 / Eugene Brevdo #2377 / Craig Citro #2378 / Andrew Harp #2379 / Dan Mané #2380 / Mike Schuster #2381 / Fernanda Viégas #2382 / Martin Wattenberg #2383**（8；论文时 Google Research〔PDF 首页；40 作者〕；只建档；既有 **Martín Abadi #1154 / Paul Barham #1155 / Zhifeng Chen #1157 / Andy Davis #1158 / Jeffrey Dean #883/#919 / Matthieu Devin #1159 / Sanjay Ghemawat #884/#920 / Ian Goodfellow #98 / Geoffrey Irving #484 / Michael Isard #1055 / Yangqing Jia #467 / Rafal Józefowicz #2346 / Łukasz Kaiser #358 / Manjunath Kudlur #1160 / Josh Levenberg #1161 / Rajat Monga #1162 / Sherry Moore #1163 / Derek G. Murray #1164 / Chris Olah #578 / Jonathon Shlens #605 / Benoit Steiner #1165 / Ilya Sutskever #25 / Kunal Talwar #1336 / Paul Tucker #1166 / Vincent Vanhoucke #606 / Vijay Vasudevan #1167 / Oriol Vinyals #36/#171/#468 / Pete Warden #1168 / Martin Wicke #1169 / Yuan Yu #1057 / Xiaoqiang Zheng #1170 / Greg Corrado #2080** 增补 #1236 代表作）；`#1237 Rethinking ImageNet Pre-training` → 0 新作者（既有 **Kaiming He #24 / Ross Girshick #271 / Piotr Dollár #2231** 增补 #1237 代表作）；`#1238 Dataset Distillation` → **Tongzhou Wang #2384**（1；论文时 Facebook AI Research / MIT CSAIL〔PDF 首页〕；只建档；既有 **Jun-Yan Zhu #393 / Antonio Torralba #2074 / Alexei A. Efros #404** 增补 #1238 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
+
 > **当前计数（2026-12-25 15:0x · r546 · 15:00 时窗）**：作者 **2375** 人（编号最大 **2375**，本轮 **+14**：`#1233 Mesh-TensorFlow` → **Youlong Cheng #2362 / Dustin Tran #2363 / Penporn Koanantakool #2364 / Peter Hawkins #2365 / Mingsheng Hong #2366 / Ryan Sepassi #2367**（6；论文时 Google Brain〔PDF 首页〕；只建档；既有 **Noam Shazeer #4/#356 / Niki Parmar #5 / Ashish Vaswani #3 / HyoukJoong Lee #2299 / Cliff Young #1268 / Blake Hechtman #2300** 增补 #1233 代表作）；`#1234 CodeGen` → **Bo Pang #2368 / Hiroaki Hayashi #2369 / Lifu Tu #2370 / Huan Wang #2371 / Yingbo Zhou #2372 / Silvio Savarese #2373**（6；论文时 Salesforce Research〔PDF 首页〕；只建档；既有 **Erik Nijkamp #400 / Caiming Xiong #312** 增补 #1234 代表作）；`#1235 Curiosity-driven Exploration（ICM）` → **Deepak Pathak #2374 / Pulkit Agrawal #2375**（2；论文时 UC Berkeley〔PDF 首页〕；只建档；既有 **Alexei A. Efros #404 / Trevor Darrell #508** 增补 #1235 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 
 > **当前计数（2026-12-25 14:0x · r545 · 14:00 时窗）**：作者 **2361** 人（编号最大 **2361**，本轮 **+36**：`#1230 Minerva` → **Aitor Lewkowycz #2326 / Anders Andreassen #2327 / David Dohan #2328 / Ethan Dyer #2329 / Henryk Michalewski #2330 / Vinay Ramasesh #2331 / Ambrose Slone #2332 / Imanol Schlag #2333 / Theo Gutman-Solo #2334 / Guy Gur-Ari #2335 / Vedant Misra #2336**（11；论文时 Google Research〔PDF 首页〕；只建档；既有 **Cem Anil #2163 / Yuhuai Wu #932 / Behnam Neyshabur #592** 增补 #1230 代表作）；`#1231 Dota 2 with Large Scale Deep Reinforcement Learning` → **Christopher Berner #2337 / Brooke Chan #2338 / Vicki Cheung #2339 / Przemysław Dębiak #2340 / Christy Dennison #2341 / David Farhi #2342 / Quirin Fischer #2343 / Shariq Hashme #2344 / Chris Hesse #2345 / Rafal Józefowicz #2346 / Jakub Pachocki #2347 / Michael Petrov #2348 / Henrique Pondé de Oliveira Pinto #2349 / Jonathan Raiman #2350 / Jeremy Schlatter #2351 / Jonas Schneider #2352 / Szymon Sidor #2353 / Filip Wolski #2354 / Susan Zhang #2355**（19；论文时 OpenAI〔PDF 首页〕；只建档；既有 **Greg Brockman #412 / Tim Salimans #604 / Scott Gray #2099 / Catherine Olsson #2236 / Ilya Sutskever #25 / Jie Tang #304/#414** 增补 #1231 代表作）；`#1232 Population Based Training of Neural Networks` → **Valentin Dalibard #2356 / Wojciech M. Czarnecki #2357 / Ali Razavi #2358 / Tim Green #2359 / Iain Dunning #2360 / Chrisantha Fernando #2361**（6；论文时 DeepMind, London〔PDF 首页〕；只建档；既有 **Max Jaderberg #2203 / Simon Osindero #1397 / Jeff Donahue #439 / Oriol Vinyals #36/#171/#468 / Karen Simonyan #406 / Koray Kavukcuoglu #31** 增补 #1232 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
@@ -773,7 +775,7 @@
 |:--|:--|
 | 姓名 | Kaiming He（何恺明；中文作者 ⇒ 信按**中文**写） |
 | 机构 | **MIT**（EECS，Associate Professor；ResNet 发表时 Microsoft Research） |
-| 代表论文 | ResNet（arXiv `1512.03385`，一作）· Mask R-CNN / Focal Loss 等检测线 · Delving Deep into Rectifiers（**#1052**，一作，ICCV 2015 / arXiv `1502.01852v1`；论文时 Microsoft Research）· **Non-local Neural Networks**（`1711.07971`，B 轨 **#1171**，末位；CVPR 2018；论文时 Facebook AI Research）· **Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour**（`1706.02677`，B 轨 **#1210**，九作；论文时 Facebook）· **Improved Baselines with Momentum Contrastive Learning（MoCo v2）**（`2003.04297`，B 轨 **#1227**，末位；arXiv 2020，tech report；论文时 Facebook AI Research） |
+| 代表论文 | ResNet（arXiv `1512.03385`，一作）· Mask R-CNN / Focal Loss 等检测线 · Delving Deep into Rectifiers（**#1052**，一作，ICCV 2015 / arXiv `1502.01852v1`；论文时 Microsoft Research）· **Non-local Neural Networks**（`1711.07971`，B 轨 **#1171**，末位；CVPR 2018；论文时 Facebook AI Research）· **Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour**（`1706.02677`，B 轨 **#1210**，九作；论文时 Facebook）· **Improved Baselines with Momentum Contrastive Learning（MoCo v2）**（`2003.04297`，B 轨 **#1227**，末位；arXiv 2020，tech report；论文时 Facebook AI Research） · **Rethinking ImageNet Pre-training（#1237，一作；arXiv:1811.08883v1；ICCV 2019；论文时 FAIR）** |
 | 邮箱 | **kaiming@mit.edu**（来源：`https://people.csail.mit.edu/kaiming/` 页内明文，2026-11-11 实测 `HTTP 200` / 55,458 B） |
 | 主页 | <https://people.csail.mit.edu/kaiming/>（实测 `200`） |
 | X 账号 | **未找到 X**（主页面无 twitter / x.com 链接 ⇒ 按令不猜） |
@@ -786,7 +788,7 @@
 |:--|:--|
 | 姓名 | Ilya Sutskever（按英文写） |
 | 机构 | **SSI**（Safe Superintelligence Inc.，联合创始人；seq2seq 发表时 Google） |
-| 代表论文 | seq2seq（arXiv `1409.3215`，一作）· AlexNet（2012，二作）· **CLIP（arXiv `2103.00020`，末位作者，B 轨 #77）** · GPT 系列早期工作 · **Deep Double Descent（#1104，末位；arXiv:1912.02292v1 / J. Stat. Mech. 2021）** · **Intriguing properties of neural networks（#1116，三作；arXiv:1312.6199v4 / ICLR 2014；论文时 Google Inc.）** · **InfoGAN（#1191，五作；arXiv:1606.03657v1 / NIPS 2016）** · **Weak-to-Strong Generalization（#1198，十一作；arXiv:2312.09390v1 / ICML 2024）** · **Dota 2 with Large Scale Deep Reinforcement Learning（#1231，二十二作；arXiv:1912.06680v1，2019；论文时 OpenAI）** |
+| 代表论文 | seq2seq（arXiv `1409.3215`，一作）· AlexNet（2012，二作）· **CLIP（arXiv `2103.00020`，末位作者，B 轨 #77）** · GPT 系列早期工作 · **Deep Double Descent（#1104，末位；arXiv:1912.02292v1 / J. Stat. Mech. 2021）** · **Intriguing properties of neural networks（#1116，三作；arXiv:1312.6199v4 / ICLR 2014；论文时 Google Inc.）** · **InfoGAN（#1191，五作；arXiv:1606.03657v1 / NIPS 2016）** · **Weak-to-Strong Generalization（#1198，十一作；arXiv:2312.09390v1 / ICML 2024）** · **Dota 2 with Large Scale Deep Reinforcement Learning（#1231，二十二作；arXiv:1912.06680v1，2019；论文时 OpenAI）** · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，二十九作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** |
 | 邮箱 | **未找到**（无公开个人主页 / 未见 `mailto:` ⇒ 按纪律不猜、不发信） |
 | 主页 | 未找到（无公开个人站；机构站无个人页） |
 | X 账号 | **@ilyasut**（核验：`x.com/ilyasut` 实测 `200`，`name` = `Ilya Sutskever (@ilyasut) / X`，`bio` = `SSI @SSI`） |
@@ -933,7 +935,7 @@
 |:--|:--|
 | 姓名 | Oriol Vinyals |
 | 机构 | **Discovery Loop**（联合创始人 & CTO，X bio 自述）· **224 Ventures** 合伙人；发表时 Google DeepMind VP、Gemini TL（1.0–4.0） |
-| 代表论文 | Sequence to Sequence Learning（arXiv `1409.3215`，二作）· Gemini（arXiv `2312.11805`，Gemini TL）· AlphaStar（X bio 自述参与）· **Matching Networks for One Shot Learning**（**#1126** 一作；NeurIPS 2016 29:3637–3645，arXiv:1606.04080v2） · **Population Based Training of Neural Networks（#1232，七作；arXiv:1711.09846v2；论文时 DeepMind）** |
+| 代表论文 | Sequence to Sequence Learning（arXiv `1409.3215`，二作）· Gemini（arXiv `2312.11805`，Gemini TL）· AlphaStar（X bio 自述参与）· **Matching Networks for One Shot Learning**（**#1126** 一作；NeurIPS 2016 29:3637–3645，arXiv:1606.04080v2） · **Population Based Training of Neural Networks（#1232，七作；arXiv:1711.09846v2；论文时 DeepMind）** · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，三十五作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** |
 | 邮箱 | **未找到**（`research.google/people/oriolvinyals/` 实测 `404`；无个人主页可核 ⇒ 不发信） |
 | 主页 | 未找到（同上） |
 | X 账号 | **@OriolVinyalsML**（`200`；bio = `Co-founder & CTO of Discovery Loop; Partner, 224 Ventures / Past: Google DeepMind VP, Gemini TL (1.0 to 4.0), Alpha{Fold,Star,Code}, seq2seq, distillation` ⇒ 与 seq2seq / Gemini 作者身份一致） |
@@ -1766,7 +1768,7 @@
 |:--|:--|
 | 姓名 | Ian J. Goodfellow（英文写信） |
 | 机构 | **Aisle**（AI 安全研究实验室，本人 X bio 自述 `Co-founder of stealth startup`；论文时期为 **Université de Montréal**，OpenAlex authorships） |
-| 代表论文 | Generative Adversarial Networks（arXiv `1406.2661`，**一作**，B 轨 **#102**）· Deep Learning with Differential Privacy（**#955**，CCS '16 pp. 308–318，2016，三作，共 7 作者；论文时 Google / 脚注 OpenAI，work done while at Google）· Explaining and Harnessing Adversarial Examples（**#1042**，一作，arXiv `1412.6572v3`，ICLR 2015；论文时 Google）· Intriguing properties of neural networks（**#1116**，六作，arXiv `1312.6199v4`，ICLR 2014；论文时 Université de Montréal） |
+| 代表论文 | Generative Adversarial Networks（arXiv `1406.2661`，**一作**，B 轨 **#102**）· Deep Learning with Differential Privacy（**#955**，CCS '16 pp. 308–318，2016，三作，共 7 作者；论文时 Google / 脚注 OpenAI，work done while at Google）· Explaining and Harnessing Adversarial Examples（**#1042**，一作，arXiv `1412.6572v3`，ICLR 2015；论文时 Google）· Intriguing properties of neural networks（**#1116**，六作，arXiv `1312.6199v4`，ICLR 2014；论文时 Université de Montréal） · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，十二作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** |
 | 邮箱 | **未找到**（无公开个人主页 / CV；未擅自用论文 PDF 上的旧地址） |
 | 主页 | **未找到现行个人主页** |
 | X 账号 | **@goodfellow_ian**（核验：`x.com/goodfellow_ian` `HTTP 200`，`og:title` = `Ian Goodfellow (@goodfellow_ian) on X`，bio = `Co-founder of stealth startup. Inventor of GANs…` ⇒ 身份自证） |
@@ -3008,7 +3010,7 @@
 |:--|:--|
 | 姓名 | Oriol Vinyals（加泰罗尼亚语姓名 ⇒ 西班牙语称谓问候 + 英文正文） |
 | 机构 | **Google DeepMind（VP / Distinguished Researcher）**（AlphaCode 末位作者，B 轨 #183；机构取自论文署名与 X bio 常述，本表未逐字核 bio） |
-| 代表论文 | **Competition-Level Code Generation with AlphaCode**（arXiv `2203.07814`，Science 2022，末位）· seq2seq / AlphaStar / Gemini 系列 · **Population Based Training of Neural Networks（#1232，七作；arXiv:1711.09846v2；论文时 DeepMind）** |
+| 代表论文 | **Competition-Level Code Generation with AlphaCode**（arXiv `2203.07814`，Science 2022，末位）· seq2seq / AlphaStar / Gemini 系列 · **Population Based Training of Neural Networks（#1232，七作；arXiv:1711.09846v2；论文时 DeepMind）** · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，三十五作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** |
 | 邮箱 | **未找到公开邮箱**（`oriolvinyals.com` 实测为**同名西班牙治疗师**站点 ⇒ 已丢弃，🚫 不据此建档） |
 | 主页 | 未找到（同名站点假阳性，见上） |
 | X 账号 | **`@OriolVinyalsML`**（**单源**：`x.com/OriolVinyalsML` `200` / 169,237 B，`og:title` = `Oriol Vinyals (@OriolVinyalsML) on X`；⚠️ 未取到 `og:description`/主页链接做第二源 ⇒ **不计入「X 已核验」计数**，🚫 不当作已 follow） |
@@ -4253,7 +4255,7 @@
 |:--|:--|
 | 姓名 | Ross Girshick（`rbg`；英语姓名族属 ⇒ 英文） |
 | 机构 | **未从主页核到**（`https://www.rossgirshick.info/` `200` / 7,882 B，页面极简无 affiliation 文本；论文时期为 Facebook AI Research，**本轮未核现状** ⇒ 不写现雇主） |
-| 代表论文 | **Faster R-CNN**（`1506.01497`，B 轨 #290，三作）· **Mask R-CNN**（#291，末位）· **Fast R-CNN**（`1504.08083`，B 轨 #1003，ICCV 2015，一作）· R-CNN 系列 · **CLEVR: A Diagnostic Dataset for Compositional Language and Elementary Visual Reasoning**（**#1122** 六作；CVPR 2017 pp.1988–1997，arXiv:1612.06890v1，论文时 Facebook AI Research）· **Rich feature hierarchies for accurate object detection and semantic segmentation（R-CNN）**（`1311.2524`，B 轨 **#1170**，一作；CVPR 2014；论文时 UC Berkeley）· **Non-local Neural Networks**（`1711.07971`，B 轨 **#1171**，二作；CVPR 2018；论文时 Facebook AI Research）· **Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour**（`1706.02677`，B 轨 **#1210**，三作；论文时 Facebook）· **Improved Baselines with Momentum Contrastive Learning（MoCo v2）**（`2003.04297`，B 轨 **#1227**，三作；arXiv 2020，tech report；论文时 Facebook AI Research） |
+| 代表论文 | **Faster R-CNN**（`1506.01497`，B 轨 #290，三作）· **Mask R-CNN**（#291，末位）· **Fast R-CNN**（`1504.08083`，B 轨 #1003，ICCV 2015，一作）· R-CNN 系列 · **CLEVR: A Diagnostic Dataset for Compositional Language and Elementary Visual Reasoning**（**#1122** 六作；CVPR 2017 pp.1988–1997，arXiv:1612.06890v1，论文时 Facebook AI Research）· **Rich feature hierarchies for accurate object detection and semantic segmentation（R-CNN）**（`1311.2524`，B 轨 **#1170**，一作；CVPR 2014；论文时 UC Berkeley）· **Non-local Neural Networks**（`1711.07971`，B 轨 **#1171**，二作；CVPR 2018；论文时 Facebook AI Research）· **Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour**（`1706.02677`，B 轨 **#1210**，三作；论文时 Facebook）· **Improved Baselines with Momentum Contrastive Learning（MoCo v2）**（`2003.04297`，B 轨 **#1227**，三作；arXiv 2020，tech report；论文时 Facebook AI Research） · **Rethinking ImageNet Pre-training（#1237，二作；arXiv:1811.08883v1；ICCV 2019；论文时 FAIR）** |
 | 邮箱 | `ross.girshick@gmail.com`（**A 级**：主页页内明文） |
 | 主页 | <https://www.rossgirshick.info/> |
 | X 账号 | **未找到**（主页无 X 外链；🚫 不猜） |
@@ -5394,7 +5396,7 @@
 |:--|:--|
 | 姓名 | Łukasz Kaiser（`语言=英文(判据=波兰姓名族属无对应母语栏 + 美国 Google 机构；无中/日/韩信号 ⇒ 英文兜底)`） |
 | 机构 | **Google DeepMind**（Reformer 论文期 Google Brain；Transformer 共同作者） |
-| 代表论文 | **Reformer: The Efficient Transformer**（`2001.04451`，B 轨 #390，二作）· **Attention Is All You Need**（`1706.03762`，B 轨表内）· Tensor2Tensor / Neural GPUs |
+| 代表论文 | **Reformer: The Efficient Transformer**（`2001.04451`，B 轨 #390，二作）· **Attention Is All You Need**（`1706.03762`，B 轨表内）· Tensor2Tensor / Neural GPUs · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，十八作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** |
 | 邮箱 | **未找到当前明文**（`lukaszkaiser.com` 与 `www.lukaszkaiser.com` 均 `HTTP 200` / **114 B** 停放页；`research.google` 人员页本机 `000` ⇒ 不用论文旧地址、不猜） |
 | 主页 | **未找到**（上述域名仅停放页；无其他可核个人页） |
 | X 账号 | **单源未核**：`x.com/lukaszkaiser` 经代理 `200` / 174,299 B，`og:title` = `Lukasz Kaiser (@lukaszkaiser) on X`、`og:description` = `14273 followers · 99 following. San Francisco.`；但**无可核主页外链作第二源** ⇒ 🚫 不计入已核验、不 follow |
@@ -5850,7 +5852,7 @@
 |:--|:--|
 | 姓名 | Jun-Yan Zhu（`语言=中文(判据=华人姓名族属 Zhu Jun-Yan + 清华 B.E. / CMU 机构)`） |
 | 机构 | **Carnegie Mellon University**（Michael B. Donohue Associate Professor of Computer Science & Robotics；主页自述 Nunchux AI 联合创始人 / Chief Scientist） |
-| 代表论文 | **Unpaired Image-to-Image Translation using Cycle-Consistent Adversarial Networks**（`1703.10593`，B 轨 #426，一作） |
+| 代表论文 | **Unpaired Image-to-Image Translation using Cycle-Consistent Adversarial Networks**（`1703.10593`，B 轨 #426，一作） · **Dataset Distillation（#1238，二作；arXiv:1811.10959v3；2018 预印本；论文时 Facebook AI Research / MIT CSAIL / UC Berkeley）** |
 | 邮箱 | **`junyanz@cs.cmu.edu`**（本人主页 <https://www.cs.cmu.edu/~junyanz/> `HTTP 200` / **186,301 B**，页内明文 `Email : junyanz at cs dot cmu dot edu`，2026-11-26 复核；**A 级**） |
 | 主页 | <https://www.cs.cmu.edu/~junyanz/>（`200` / 186,301 B） |
 | X 账号 | **`@junyanz89`**（GitHub 个人页 <https://github.com/junyanz> 经代理 `200` 外链 `twitter.com/junyanz89` + 代理抓 `x.com/junyanz89` `200` / **211,715 B**，`og:title` = `Jun-Yan Zhu (@junyanz89) on X`、`og:description` = `Building the Frontier of Multimodal Inference @NunchuxAI, Associate Professor (on leave) at the Generative Intelligence Lab @CarnegieMellon.` ⇒ 双源；本轮 X +1 → 156） |
@@ -5993,7 +5995,7 @@
 |:--|:--|
 | 姓名 | Alexei A. Efros（主页自述 `Alexei (Alyosha) Efros`；俄裔姓名 + 美国机构 ⇒ 判据冲突落 `语言=英文`） |
 | 机构 | **UC Berkeley**（EECS，Howard Friesen Professor；BAIR 成员；主页自述） |
-| 代表论文 | **Image-to-Image Translation with Conditional Adversarial Networks**（pix2pix，`1611.07004`，B 轨 #437，四作）· **Test-Time Training with Self-Supervision for Generalization under Distribution Shifts**（`1909.13231`，B 轨 **#1172**，五作；ICML 2020；论文时 UC Berkeley） · **Curiosity-driven Exploration by Self-supervised Prediction（#1235，三作；arXiv:1705.05363v1；ICML 2017；论文时 UC Berkeley）** |
+| 代表论文 | **Image-to-Image Translation with Conditional Adversarial Networks**（pix2pix，`1611.07004`，B 轨 #437，四作）· **Test-Time Training with Self-Supervision for Generalization under Distribution Shifts**（`1909.13231`，B 轨 **#1172**，五作；ICML 2020；论文时 UC Berkeley） · **Curiosity-driven Exploration by Self-supervised Prediction（#1235，三作；arXiv:1705.05363v1；ICML 2017；论文时 UC Berkeley）** · **Dataset Distillation（#1238，四作；arXiv:1811.10959v3；2018 预印本；论文时 Facebook AI Research / MIT CSAIL / UC Berkeley）** |
 | 邮箱 | **`efros@eecs.berkeley.edu`**（本人当前主页 <https://people.eecs.berkeley.edu/~efros/> `HTTP 200` / **132,466 B**，页内明文 `Email: efros -at- eecs.berkeley.edu` 还原；**A 级**） |
 | 主页 | <https://people.eecs.berkeley.edu/~efros/>（`200` / 132,466 B；title = `Alexei A. Efros homepage`） |
 | X 账号 | **未找到 X**（主页仅一个 twitter **搜索**链接 `twitter.com/search?...pix2pix`，无本人 handle；`x.com/aefros` 实测 `og:title` = `Alex Efros@hotma (@aefros) on X`、8 followers ⇒ **他人**，不采用；不猜） |
@@ -6815,7 +6817,7 @@
 |:--|:--|
 | 姓名 | Yangqing Jia（贾扬清；华人姓名族属 ⇒ 中文） |
 | 机构 | **Intent Lab**（创始人 & CEO；X bio 2026 当前）；论文时 **Google**（GoogLeNet 作者，亦为 Caffe / ONNX / PyTorch 1.0 作者，前 Google Brain / Meta / Alibaba / Lepton AI / NVIDIA） |
-| 代表论文 | **Going Deeper with Convolutions（GoogLeNet / Inception）**（2014，B 轨 **#498**，arXiv `1409.4842`，第 3 作者；ILSVRC 2014）· **Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour**（`1706.02677`，B 轨 **#1210**，八作；论文时 Facebook） |
+| 代表论文 | **Going Deeper with Convolutions（GoogLeNet / Inception）**（2014，B 轨 **#498**，arXiv `1409.4842`，第 3 作者；ILSVRC 2014）· **Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour**（`1706.02677`，B 轨 **#1210**，八作；论文时 Facebook） · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，十六作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** |
 | 邮箱 | **未公开**（未取得 A/B 级明文地址；🚫 不臆造） |
 | 主页 | GitHub <https://github.com/jiayq>（`200`）；个人主页 `yangqing.io` / `jiayq.github.io` 均不可达（`000` / `404`） |
 | X 账号 | **`@jiayq`**（`x.com/jiayq` `HTTP 200` / 193,799 B；`og:title`=`Yangqing Jia (@jiayq) / X`；bio=`Founder & CEO at Intent Lab. Built caffe, ONNX, PyTorch 1.0. Formerly Google Brain / Meta / Alibaba / Lepton AI / NVIDIA.` ⇒ 双源核验：姓名 + Caffe 身份与 GoogLeNet 作者一致） |
@@ -6828,7 +6830,7 @@
 |:--|:--|
 | 姓名 | Oriol Vinyals（加泰罗尼亚/西班牙姓名族属 ⇒ 英文兜底） |
 | 机构 | **Google DeepMind**（论文 2015 时为 Google Brain；现职以 Google DeepMind 记，未臆造具体头衔） |
-| 代表论文 | **Pointer Networks**（2015，B 轨 **#502**，arXiv `1506.03134`，**一作**；NeurIPS 2015）· 亦为 **Sequence to Sequence Learning**（2014，arXiv `1409.3215`）合著者 · **Population Based Training of Neural Networks（#1232，七作；arXiv:1711.09846v2；论文时 DeepMind）** |
+| 代表论文 | **Pointer Networks**（2015，B 轨 **#502**，arXiv `1506.03134`，**一作**；NeurIPS 2015）· 亦为 **Sequence to Sequence Learning**（2014，arXiv `1409.3215`）合著者 · **Population Based Training of Neural Networks（#1232，七作；arXiv:1711.09846v2；论文时 DeepMind）** · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，三十五作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** |
 | 邮箱 | **未公开**（未取得 A/B 级明文地址；🚫 不臆造） |
 | 主页 | **未定位**（未找到其现行个人主页明文；🚫 不臆造） |
 | X 账号 | **`@OriolVinyalsML`**（`x.com/OriolVinyalsML` `HTTP 200`；`og:title`=`Oriol Vinyals (@OriolVinyalsML) on X`，姓名逐字精确匹配；⚠️ 未拿到 bio、亦无本人主页外链二次核 ⇒ **单源、待核**，不计入已核验） |
@@ -7036,7 +7038,7 @@
 |:--|:--|
 | 姓名 | Geoffrey Irving |
 | 机构 | **DeepMind（论文时）→ 现 Resolution / 前 AISI、OpenAI、Google Brain**（X bio 自述 + Sparrow PDF 首页邮箱域 `deepmind.com`；Sparrow 资深作者） |
-| 代表论文 | **Improving alignment of dialogue agents via targeted human judgements（Sparrow）**（2022 预印本，B 轨 **#517**，arXiv `2209.14375`，资深合著）；对齐 / RLHF |
+| 代表论文 | **Improving alignment of dialogue agents via targeted human judgements（Sparrow）**（2022 预印本，B 轨 **#517**，arXiv `2209.14375`，资深合著）；对齐 / RLHF · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，十四作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** |
 | 邮箱 | **B 级** `geoffreyi@deepmind.com`（Sparrow PDF 首页通讯邮箱行逐字；单源、2022 旧域名、其已离开 DeepMind ⇒ 时效存疑，不发信） |
 | 主页 | **未定位**（`geoffreyirving.com` `HTTP 000`；🚫 不臆造） |
 | X 账号 | **`@geoffreyirving`**（`x.com/geoffreyirving` `HTTP 200` / 173,676 B，`og:title`=`Geoffrey Irving (@geoffreyirving) on X` + `og:description`=`Cofounder and Chief Scientist at Resolution. Alignment will be solved ... Previously AISI, DeepMind, OpenAI, Google Brain` ⇒ **双源已核**，bio 明确 DeepMind 经历与 Sparrow 作者身份一致） |
@@ -8259,7 +8261,7 @@
 |:--|:--|
 | 姓名 | Chris Olah（Christopher Olah） |
 | 机构 | **Anthropic**（Transformer Circuits Thread / 可解释性团队；Toy Models 论文首页 `Anthropic` / `Harvard` 与通讯 `colah@anthropic.com` 逐字） |
-| 代表论文 | Toy Models of Superposition（arXiv `2209.10652`，B 轨 **#615**，通讯/资深作者，2022）；另 Distill / Circuits 系列可解释性工作 · **In-context Learning and Induction Heads**（**#1211** 二十六作 / 通讯；arXiv:2209.11895v1；论文时 Anthropic） |
+| 代表论文 | Toy Models of Superposition（arXiv `2209.10652`，B 轨 **#615**，通讯/资深作者，2022）；另 Distill / Circuits 系列可解释性工作 · **In-context Learning and Induction Heads**（**#1211** 二十六作 / 通讯；arXiv:2209.11895v1；论文时 Anthropic） · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，二十五作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** |
 | 邮箱 | **`colah@anthropic.com`**（Toy Models PDF 通讯块明文 `Correspondence to colah@anthropic.com`，A 级） |
 | 主页 | **未验证**（不臆造；另有公开个人站但本轮未逐一核） |
 | X 账号 | **`@ch402`**（代理抓 `x.com/ch402` `200`，`og:title`=`Chris Olah (@ch402) on X`、`og:description`=`Reverse engineering neural networks at @AnthropicAI ...`） |
@@ -8611,7 +8613,7 @@
 |:--|:--|
 | 姓名 | Jonathon Shlens（英文姓名族属 ⇒ 英文写信） |
 | 机构 | **Google DeepMind**（本人主页自述 senior director of research and distinguished scientist，视觉/语言/物理接地） |
-| 代表论文 | **Rethinking the Inception Architecture for Computer Vision（Inception-v3）**（`1512.00567`，B 轨 **#643**，第 4 作者，2015 arXiv）· Explaining and Harnessing Adversarial Examples（**#1042**，二作，arXiv `1412.6572v3`，ICLR 2015；论文时 Google） |
+| 代表论文 | **Rethinking the Inception Architecture for Computer Vision（Inception-v3）**（`1512.00567`，B 轨 **#643**，第 4 作者，2015 arXiv）· Explaining and Harnessing Adversarial Examples（**#1042**，二作，arXiv `1412.6572v3`，ICLR 2015；论文时 Google） · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，二十七作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** |
 | 邮箱 | **shlens@google.com**（A 级：论文 PDF 首页明文 2015；本人主页现署 Google DeepMind、域名一致 ⇒ 本轮据此发信） |
 | 主页 | <https://shlens.github.io/>（经代理 `200`，页面自述 Google DeepMind） |
 | X 账号 | **未找到 X**（`x.com/shlens` 返回 `200` 但无 `og:title` / bio，无法确认同一人 ⇒ 不认定、不猜其它 handle） |
@@ -8624,7 +8626,7 @@
 |:--|:--|
 | 姓名 | Vincent Vanhoucke（英文姓名族属 ⇒ 英文写信） |
 | 机构 | **Google / Google Research**（Inception-v3 发表时；⚠️ 本轮未独立复核其现机构） |
-| 代表论文 | **Rethinking the Inception Architecture for Computer Vision（Inception-v3）**（`1512.00567`，B 轨 **#643**，第 2 作者，2015 arXiv） |
+| 代表论文 | **Rethinking the Inception Architecture for Computer Vision（Inception-v3）**（`1512.00567`，B 轨 **#643**，第 2 作者，2015 arXiv） · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，三十二作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** |
 | 邮箱 | `vanhoucke@google.com`（论文 PDF 首页明文 2015；**未在主页复核、标待核**，不据此发信） |
 | 主页 | 未定位（`vincentvanhoucke.com` 经代理 `000`；不猜） |
 | X 账号 | **未找到 X**（`x.com/vanhoucke` = Maarten Vanhoucke，他人；`@VinVanhoucke` 404 ⇒ 不猜） |
@@ -12228,7 +12230,7 @@
 |:--|:--|
 | 姓名 | Jeffrey Dean（`语言=英文(判据=英语姓名族属+美国机构)`） |
 | 机构 | **Google**（论文时，2004；后 Google DeepMind） |
-| 代表论文 | MapReduce（OSDI '04 / CACM 2008，**#814**，一作）；TensorFlow 等（未逐条收录） |
+| 代表论文 | MapReduce（OSDI '04 / CACM 2008，**#814**，一作）；TensorFlow 等（未逐条收录） · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，九作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** |
 | 邮箱 | 未找到（无本机可访问的 A 级明文现行邮箱 ⇒ 不猜） |
 | 主页 | 未找到 |
 | X 账号 | 未找到 X（不猜；不凭知名 handle 臆断） |
@@ -12241,7 +12243,7 @@
 |:--|:--|
 | 姓名 | Sanjay Ghemawat（`语言=英文(判据=印度裔姓名族属+美国机构，论文英文)`） |
 | 机构 | **Google**（论文时，2004） |
-| 代表论文 | MapReduce（OSDI '04 / CACM 2008，**#814**，二作） |
+| 代表论文 | MapReduce（OSDI '04 / CACM 2008，**#814**，二作） · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，十一作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** |
 | 邮箱 | 未找到（无本机可访问的 A 级明文现行邮箱 ⇒ 不猜） |
 | 主页 | 未找到 |
 | X 账号 | 未找到 X（不猜） |
@@ -12696,7 +12698,7 @@
 |:--|:--|
 | 姓名 | Jeffrey Dean（`语言=英文(判据=英语姓名族属 + 美国 Google)`） |
 | 机构 | **Google**（Spanner 作者之一；MapReduce/BigTable 等系统工作著名） |
-| 代表论文 | Spanner（**#828**）· MapReduce（**#814**） |
+| 代表论文 | Spanner（**#828**）· MapReduce（**#814**） · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，九作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** |
 | 邮箱 | 未找到 A 级明文邮箱（Google 员工无公开个人邮箱；不猜） |
 | 主页 | 未核到本人独立主页 |
 | X 账号 | **`@JeffDean`**（`HTTP 200`，2026-12-13；账号公认属本人，未逐字核 bio） |
@@ -12709,7 +12711,7 @@
 |:--|:--|
 | 姓名 | Sanjay Ghemawat（`语言=英文(判据=英语姓名族属 + 美国 Google)`） |
 | 机构 | **Google**（Spanner / GFS / MapReduce / BigTable 核心作者） |
-| 代表论文 | Spanner（**#828**）· GFS（**#817**）· MapReduce（**#814**） |
+| 代表论文 | Spanner（**#828**）· GFS（**#817**）· MapReduce（**#814**） · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，十一作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** |
 | 邮箱 | 未找到 A 级明文邮箱（不猜） |
 | 主页 | 未核到本人独立主页 |
 | X 账号 | 未找到 X（不猜） |
@@ -14463,7 +14465,7 @@
 |:--|:--|
 | 姓名 | Michael Isard（`语言=英文(判据=英语姓名族属 + 美国 Microsoft Research 机构；未发信)`） |
 | 机构 | **Microsoft Research**（论文时；现况本轮未逐字核） |
-| 代表论文 | Dryad: distributed data-parallel programs from sequential building blocks（**#883**，EuroSys '07 pp. 59–72，2007，一作）· **Naiad: A Timely Dataflow System**（**#932**，SOSP '13 pp. 439–455，2013，四作；论文时 Microsoft Research） |
+| 代表论文 | Dryad: distributed data-parallel programs from sequential building blocks（**#883**，EuroSys '07 pp. 59–72，2007，一作）· **Naiad: A Timely Dataflow System**（**#932**，SOSP '13 pp. 439–455，2013，四作；论文时 Microsoft Research） · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，十五作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** |
 | 邮箱 | 未核（MSR 人页直连 `403`，无 A 级明文现行邮箱；不猜地址） |
 | 主页 | 未取到有效页（MSR `403`） |
 | X 账号 | 未找到 X（不猜） |
@@ -14489,7 +14491,7 @@
 |:--|:--|
 | 姓名 | Yuan Yu（`语言=英文(判据=拼音姓名族属 + 华人在美机构；未发信)`） |
 | 机构 | **Microsoft Research**（论文时；现况本轮未逐字核） |
-| 代表论文 | Dryad: distributed data-parallel programs from sequential building blocks（**#883**，EuroSys '07 pp. 59–72，2007，三作） |
+| 代表论文 | Dryad: distributed data-parallel programs from sequential building blocks（**#883**，EuroSys '07 pp. 59–72，2007，三作） · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，三十九作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** |
 | 邮箱 | 未核（MSR 人页本轮超时，无 A 级明文现行邮箱；不猜地址） |
 | 主页 | 未取到有效页（MSR 超时） |
 | X 账号 | 未找到 X（不猜） |
@@ -15750,7 +15752,7 @@
 |:--|:--|
 | 姓名 | Martín Abadi（`语言=英文(判据=英语机构/论文署名 + 美国 Google Brain；姓名族属未作母语判据)`） |
 | 机构 | 论文时 Google Brain（OSDI PDF / OpenAlex 署名） |
-| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，一作，共 22 作者）· **Naiad: A Timely Dataflow System**（**#932**，SOSP '13 pp. 439–455，2013，末位；论文时 Microsoft Research）· Deep Learning with Differential Privacy（**#955**，CCS '16 pp. 308–318，2016，一作，共 7 作者；论文时 Google） |
+| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，一作，共 22 作者）· **Naiad: A Timely Dataflow System**（**#932**，SOSP '13 pp. 439–455，2013，末位；论文时 Microsoft Research）· Deep Learning with Differential Privacy（**#955**，CCS '16 pp. 308–318，2016，一作，共 7 作者；论文时 Google） · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，一作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** |
 | 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
 | 主页 | 未找到（本轮未核，不猜） |
 | X 账号 | 未找到 X（本轮未核，不猜） |
@@ -15763,7 +15765,7 @@
 |:--|:--|
 | 姓名 | Paul Barham（`语言=英文(判据=英语姓名族属 + 美国机构 Google Brain)`） |
 | 机构 | 论文时 Google Brain（OSDI PDF / OpenAlex 署名） |
-| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，二作）· **Xen and the Art of Virtualization**（**#927**，SOSP '03 pp. 164–177，2003，一作；论文时 Microsoft Research (UK)）· **Naiad: A Timely Dataflow System**（**#932**，SOSP '13 pp. 439–455，2013，五作；论文时 Microsoft Research） |
+| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，二作）· **Xen and the Art of Virtualization**（**#927**，SOSP '03 pp. 164–177，2003，一作；论文时 Microsoft Research (UK)）· **Naiad: A Timely Dataflow System**（**#932**，SOSP '13 pp. 439–455，2013，五作；论文时 Microsoft Research） · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，三作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** |
 | 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
 | 主页 | 未找到（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -15789,7 +15791,7 @@
 |:--|:--|
 | 姓名 | Zhifeng Chen（`语言=英文(判据=英文论文署名 + 美国机构 Google Brain；姓名族属未作母语判据)`） |
 | 机构 | 论文时 Google Brain（OSDI PDF / OpenAlex 署名） |
-| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，四作） · **Mixture-of-Experts with Expert Choice Routing（#1197，八作；arXiv:2202.09368v2 / NeurIPS 2022）** · **Alpa（#1220 五作；OSDI 2022，arXiv:2201.12023v3）** · **GSPMD（#1223 十六作；arXiv:2105.04663v2）** |
+| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，四作） · **Mixture-of-Experts with Expert Choice Routing（#1197，八作；arXiv:2202.09368v2 / NeurIPS 2022）** · **Alpa（#1220 五作；OSDI 2022，arXiv:2201.12023v3）** · **GSPMD（#1223 十六作；arXiv:2105.04663v2）** · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，五作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** |
 | 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
 | 主页 | 未找到（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -15802,7 +15804,7 @@
 |:--|:--|
 | 姓名 | Andy Davis（`语言=英文(判据=英语姓名族属 + 美国机构 Google Brain)`） |
 | 机构 | 论文时 Google Brain（OSDI PDF / OpenAlex 署名） |
-| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，五作） |
+| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，五作） · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，八作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** |
 | 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
 | 主页 | 未找到（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -15815,7 +15817,7 @@
 |:--|:--|
 | 姓名 | Matthieu Devin（`语言=英文(判据=法语姓名族属 + 美国机构 Google Brain；法语问候未做，英文兜底)`） |
 | 机构 | 论文时 Google Brain（OSDI PDF / OpenAlex 署名） |
-| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，七作） |
+| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，七作） · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，十作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** |
 | 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
 | 主页 | 未找到（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -15828,7 +15830,7 @@
 |:--|:--|
 | 姓名 | Manjunath Kudlur（`语言=英文(判据=印度裔姓名族属 + 美国机构 Google Brain)`） |
 | 机构 | 论文时 Google Brain（OSDI PDF / OpenAlex 署名） |
-| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，十一作） |
+| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，十一作） · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，十九作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** |
 | 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
 | 主页 | 未找到（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -15841,7 +15843,7 @@
 |:--|:--|
 | 姓名 | Josh Levenberg（`语言=英文(判据=英语姓名族属 + 美国机构 Google Brain)`） |
 | 机构 | 论文时 Google Brain（OSDI PDF / OpenAlex 署名） |
-| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，十二作） |
+| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，十二作） · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，二十作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** |
 | 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
 | 主页 | 未找到（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -15854,7 +15856,7 @@
 |:--|:--|
 | 姓名 | Rajat Monga（`语言=英文(判据=印度裔姓名族属 + 美国机构 Google Brain)`） |
 | 机构 | 论文时 Google Brain（OSDI PDF / OpenAlex 署名） |
-| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，十三作） |
+| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，十三作） · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，二十二作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** |
 | 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
 | 主页 | 未找到（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -15867,7 +15869,7 @@
 |:--|:--|
 | 姓名 | Sherry Moore（`语言=英文(判据=英语姓名族属 + 美国机构 Google Brain)`） |
 | 机构 | 论文时 Google Brain（OSDI PDF / OpenAlex 署名） |
-| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，十四作） |
+| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，十四作） · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，二十三作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** |
 | 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
 | 主页 | 未找到（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -15880,7 +15882,7 @@
 |:--|:--|
 | 姓名 | Derek G. Murray（`语言=英文(判据=英语姓名族属 + 美国机构 Google Brain)`） |
 | 机构 | 论文时 Google Brain（OSDI PDF / OpenAlex 署名） |
-| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，十五作）· **Naiad: A Timely Dataflow System**（**#932**，SOSP '13 pp. 439–455，2013，一作；论文时 Microsoft Research） |
+| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，十五作）· **Naiad: A Timely Dataflow System**（**#932**，SOSP '13 pp. 439–455，2013，一作；论文时 Microsoft Research） · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，二十四作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** |
 | 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
 | 主页 | 未找到（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -15893,7 +15895,7 @@
 |:--|:--|
 | 姓名 | Benoit Steiner（`语言=英文(判据=法语姓名族属 + 美国机构 Google Brain；英文兜底)`） |
 | 机构 | 论文时 Google Brain（OSDI PDF / OpenAlex 署名） |
-| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，十六作） |
+| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，十六作） · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，二十八作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** |
 | 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
 | 主页 | 未找到（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -15906,7 +15908,7 @@
 |:--|:--|
 | 姓名 | Paul Tucker（`语言=英文(判据=英语姓名族属 + 美国机构 Google Brain)`） |
 | 机构 | 论文时 Google Brain（OSDI PDF / OpenAlex 署名） |
-| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，十七作） |
+| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，十七作） · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，三十一作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** |
 | 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
 | 主页 | 未找到（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -15919,7 +15921,7 @@
 |:--|:--|
 | 姓名 | Vijay Vasudevan（`语言=英文(判据=印度裔姓名族属 + 美国机构 Google Brain)`） |
 | 机构 | 论文时 Google Brain（OSDI PDF / OpenAlex 署名） |
-| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，十八作） |
+| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，十八作） · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，三十三作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** |
 | 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
 | 主页 | 未找到（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -15932,7 +15934,7 @@
 |:--|:--|
 | 姓名 | Pete Warden（`语言=英文(判据=英语姓名族属 + 美国机构 Google Brain)`） |
 | 机构 | 论文时 Google Brain（OSDI PDF / OpenAlex 署名） |
-| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，十九作） |
+| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，十九作） · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，三十六作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** |
 | 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
 | 主页 | 未找到（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -15945,7 +15947,7 @@
 |:--|:--|
 | 姓名 | Martin Wicke（`语言=英文(判据=德语姓名族属 + 美国机构 Google Brain；英文兜底)`） |
 | 机构 | 论文时 Google Brain（OSDI PDF / OpenAlex 署名） |
-| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，二十作） |
+| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，二十作） · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，三十八作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** |
 | 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
 | 主页 | 未找到（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -15958,7 +15960,7 @@
 |:--|:--|
 | 姓名 | Xiaoqiang Zheng（`语言=英文(判据=英文论文署名 + 美国机构 Google Brain；姓名族属未作母语判据)`） |
 | 机构 | 论文时 Google Brain（OSDI PDF / OpenAlex 署名） |
-| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，二十二作/末位） |
+| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，二十二作/末位） · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，四十作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** |
 | 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
 | 主页 | 未找到（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -18116,7 +18118,7 @@
 |:--|:--|
 | 姓名 | Kunal Talwar（`语言=英文(判据=印度姓名族属在美机构 + 论文英文；未发信)`） |
 | 机构 | 论文时 **Google**〔PDF 署名〕；OpenAlex 现记 Apple (United States)（未逐字核，仅记录） |
-| 代表论文 | Deep Learning with Differential Privacy（**#955**，CCS '16 pp. 308–318，2016，六作，共 7 作者） |
+| 代表论文 | Deep Learning with Differential Privacy（**#955**，CCS '16 pp. 308–318，2016，六作，共 7 作者） · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，三十作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** |
 | 邮箱 | 无 A 级明文现行页 ⇒ 只建档、不猜 |
 | 主页 | 未找到可读现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -27818,7 +27820,7 @@
 |:--|:--|
 | 姓名 | Antonio Torralba（`语言=西班牙语称谓+英文正文(判据=西班牙姓名族属 Antonio Torralba + 美国 MIT 机构；未发信)`） |
 | 机构 | 论文时 Computer Science and Artificial Intelligence Laboratory, MIT〔PDF 首页〕；现况未核 |
-| 代表论文 | Learning Deep Features for Discriminative Localization（**#1185** 五作/末位；CVPR 2016，arXiv:1512.04150v1） |
+| 代表论文 | Learning Deep Features for Discriminative Localization（**#1185** 五作/末位；CVPR 2016，arXiv:1512.04150v1） · **Dataset Distillation（#1238，三作；arXiv:1811.10959v3；2018 预印本；论文时 Facebook AI Research / MIT CSAIL / UC Berkeley）** |
 | 邮箱 | PDF 首页明文 2015 旧邮箱 `torralba@csail.mit.edu`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -27896,7 +27898,7 @@
 |:--|:--|
 | 姓名 | Greg Corrado（`语言=英文(判据=英语姓名族属 Greg Corrado + 美国 Google 机构；未发信)`） |
 | 机构 | 论文时 Google Inc.〔PDF 首页〕；现况未核 |
-| 代表论文 | Wide & Deep Learning for Recommender Systems（**#1186** 八作；DLRS 2016，arXiv:1606.07792v1） |
+| 代表论文 | Wide & Deep Learning for Recommender Systems（**#1186** 八作；DLRS 2016，arXiv:1606.07792v1） · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，七作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** |
 | 邮箱 | PDF 首页仅通讯作者明文 `hengtze@google.com`（2016 旧邮箱，仅记录，不用于联系）；本人无个人明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -29949,7 +29951,7 @@
 |:--|:--|
 | 姓名 | Piotr Dollár（`英文(判据=波兰/欧美姓名族属 + 美国 Facebook 机构，判据冲突⇒英文兜底；未发信)`） |
 | 机构 | 论文时 Facebook〔PDF 首页〕；现况未核 |
-| 代表论文 | Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour（**#1210** 二作；arXiv:1706.02677v2） |
+| 代表论文 | Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour（**#1210** 二作；arXiv:1706.02677v2） · **Rethinking ImageNet Pre-training（#1237，三作；arXiv:1811.08883v1；ICCV 2019；论文时 FAIR）** |
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -31489,7 +31491,7 @@
 |:--|:--|
 | 姓名 | Rafal Józefowicz（`语言=英文(判据=波兰姓名族属 + 美国 OpenAI 机构；英文兜底；未发信)`） |
 | 机构 | 论文时 OpenAI〔PDF 首页〕；现况未核 |
-| 代表论文 | Dota 2 with Large Scale Deep Reinforcement Learning（**#1231** 十一作；arXiv:1912.06680v1） |
+| 代表论文 | Dota 2 with Large Scale Deep Reinforcement Learning（**#1231** 十一作；arXiv:1912.06680v1） · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，十七作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** |
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -31872,3 +31874,120 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：ICM 逆动力学特征 + 前向预测误差内在奖励 / 稀疏 RL 探索 → serves **posttrain / zhulong / harness / vision**；未发信：无 xianlun 中文版（`/abs/1705.05363v1` 404）+ PDF 未见明文邮箱（不猜）。 |
+
+### 2376. Ashish Agarwal（待跟踪（只建档）· TensorFlow（白皮书） #1236 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ashish Agarwal（`语言=英文(判据=印度姓名族属 Agarwal + 美国 Google Research 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
+| 代表论文 | TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（**#1236** 二作；arXiv:1603.04467v2；2016 白皮书） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：数据流图分布式 ML 系统 / 设备放置 + Send/Receive + 复制与容错 → serves **pretrain / harness / data / zhulong / SLM / vision**；未发信：无 xianlun 中文版（`/abs/1603.04467v1` 404）+ PDF 未见明文邮箱（不猜）。 |
+
+### 2377. Eugene Brevdo（待跟踪（只建档）· TensorFlow（白皮书） #1236 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Eugene Brevdo（`语言=英文(判据=姓名族属未明 + 美国 Google Research 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
+| 代表论文 | TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（**#1236** 四作；arXiv:1603.04467v2；2016 白皮书） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：数据流图分布式 ML 系统 / 设备放置 + Send/Receive + 复制与容错 → serves **pretrain / harness / data / zhulong / SLM / vision**；未发信：无 xianlun 中文版（`/abs/1603.04467v1` 404）+ PDF 未见明文邮箱（不猜）。 |
+
+### 2378. Craig Citro（待跟踪（只建档）· TensorFlow（白皮书） #1236 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Craig Citro（`语言=英文(判据=英语姓名族属 Citro + 美国 Google Research 机构；未发信)`） |
+| 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
+| 代表论文 | TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（**#1236** 六作；arXiv:1603.04467v2；2016 白皮书） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：数据流图分布式 ML 系统 / 设备放置 + Send/Receive + 复制与容错 → serves **pretrain / harness / data / zhulong / SLM / vision**；未发信：无 xianlun 中文版（`/abs/1603.04467v1` 404）+ PDF 未见明文邮箱（不猜）。 |
+
+### 2379. Andrew Harp（待跟踪（只建档）· TensorFlow（白皮书） #1236 十三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Andrew Harp（`语言=英文(判据=英语姓名族属 Harp + 美国 Google Research 机构；未发信)`） |
+| 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
+| 代表论文 | TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（**#1236** 十三作；arXiv:1603.04467v2；2016 白皮书） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：数据流图分布式 ML 系统 / 设备放置 + Send/Receive + 复制与容错 → serves **pretrain / harness / data / zhulong / SLM / vision**；未发信：无 xianlun 中文版（`/abs/1603.04467v1` 404）+ PDF 未见明文邮箱（不猜）。 |
+
+### 2380. Dan Mané（待跟踪（只建档）· TensorFlow（白皮书） #1236 二十一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Dan Mané（`语言=英文(判据=英语名 Dan + 美国 Google Research 机构；族属冲突，英文兜底；未发信)`） |
+| 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
+| 代表论文 | TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（**#1236** 二十一作；arXiv:1603.04467v2；2016 白皮书） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：数据流图分布式 ML 系统 / 设备放置 + Send/Receive + 复制与容错 → serves **pretrain / harness / data / zhulong / SLM / vision**；未发信：无 xianlun 中文版（`/abs/1603.04467v1` 404）+ PDF 未见明文邮箱（不猜）。 |
+
+### 2381. Mike Schuster（待跟踪（只建档）· TensorFlow（白皮书） #1236 二十六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mike Schuster（`语言=英文(判据=英语姓名族属 Schuster + 美国 Google Research 机构；未发信)`） |
+| 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
+| 代表论文 | TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（**#1236** 二十六作；arXiv:1603.04467v2；2016 白皮书） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：数据流图分布式 ML 系统 / 设备放置 + Send/Receive + 复制与容错 → serves **pretrain / harness / data / zhulong / SLM / vision**；未发信：无 xianlun 中文版（`/abs/1603.04467v1` 404）+ PDF 未见明文邮箱（不猜）。 |
+
+### 2382. Fernanda Viégas（待跟踪（只建档）· TensorFlow（白皮书） #1236 三十四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Fernanda Viégas（`语言=葡语称谓问候+英文正文(判据=葡语姓名族属 Viégas + 美国 Google Research 机构；未发信)`） |
+| 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
+| 代表论文 | TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（**#1236** 三十四作；arXiv:1603.04467v2；2016 白皮书） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：数据流图分布式 ML 系统 / 设备放置 + Send/Receive + 复制与容错 → serves **pretrain / harness / data / zhulong / SLM / vision**；未发信：无 xianlun 中文版（`/abs/1603.04467v1` 404）+ PDF 未见明文邮箱（不猜）。 |
+
+### 2383. Martin Wattenberg（待跟踪（只建档）· TensorFlow（白皮书） #1236 三十七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Martin Wattenberg（`语言=英文(判据=德语姓名族属 Wattenberg + 美国 Google Research 机构，判据冲突 ⇒ 英文兜底；未发信)`） |
+| 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
+| 代表论文 | TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（**#1236** 三十七作；arXiv:1603.04467v2；2016 白皮书） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：数据流图分布式 ML 系统 / 设备放置 + Send/Receive + 复制与容错 → serves **pretrain / harness / data / zhulong / SLM / vision**；未发信：无 xianlun 中文版（`/abs/1603.04467v1` 404）+ PDF 未见明文邮箱（不猜）。 |
+
+### 2384. Tongzhou Wang（待跟踪（只建档）· Dataset Distillation #1238 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tongzhou Wang（`语言=中文(判据=华人姓名族属 Wang Tongzhou + 美国 MIT CSAIL / Facebook AI Research 机构，族属优先；未发信)`） |
+| 机构 | 论文时 Facebook AI Research / MIT CSAIL〔PDF 首页〕；现况未核 |
+| 代表论文 | Dataset Distillation（**#1238** 一作；arXiv:1811.10959v3；2018 预印本） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：数据集蒸馏：把大训练集压成少量合成样本 + 可学习学习率，固定/随机初始化下均能训练网络 → serves **data / pretrain / SLM / harness / zhulong / posttrain / vision**；未发信：无 xianlun 中文版（`/abs/1811.10959v1` 404）+ PDF 未见明文邮箱（不猜）。 |
