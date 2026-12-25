@@ -6,6 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-25 12:0x · r543 · 12:00 时窗）**：作者 **2316** 人（编号最大 **2316**，本轮 **+8**：`#1224 Lookahead Optimizer` → **Michael R. Zhang #2309 / James Lucas #2310**（2；论文时 University of Toronto / Vector Institute〔PDF 首页〕；只建档；既有 **Geoffrey Hinton #91/#859 / Jimmy Ba #100** 增补 #1224 代表作）；`#1225 Optuna` → **Takuya Akiba #2311 / Shotaro Sano #2312 / Toshihiko Yanase #2313 / Takeru Ohta #2314 / Masanori Koyama #2315**（5；论文时 Preferred Networks, Inc.〔PDF 首页〕；只建档）；`#1226 Alias-Free Generative Adversarial Networks` → **Erik Härkönen #2316**（1；论文时 Aalto University and NVIDIA〔PDF 首页〕；只建档；既有 **Tero Karras #378 / Miika Aittala #1956 / Samuli Laine #1955 / Jaakko Lehtinen #1957 / Janne Hellsten #1958 / Timo Aila #1959** 增补 #1226 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
+
 > **当前计数（2026-12-25 11:0x · r542 · 11:00 时窗）**：作者 **2308** 人（编号最大 **2308**，本轮 **+16**：`#1221 CBAM` → **Sanghyun Woo #2293 / Jongchan Park #2294 / Joon-Young Lee #2295 / In So Kweon #2296**（4；论文时 KAIST / Lunit Inc. / Adobe Research〔PDF 首页〕；只建档）；`#1222 DreamFusion` → **Ajay Jain #2297 / Jonathan T. Barron #2298**（2；论文时 Google Research / UC Berkeley〔PDF 首页〕；只建档；既有 Ben Poole #426 / Ben Mildenhall #266 增补 #1222 代表作）；`#1223 GSPMD` → **HyoukJoong Lee #2299 / Blake Hechtman #2300 / Rahul Joshi #2301 / Maxim Krikun #2302 / Dmitry Lepikhin #2303 / Andy Ly #2304 / Marcello Maggioni #2305 / Shibo Wang #2306 / Tao Wang #2307 / Yonghui Wu #2308**（10；论文时 Google〔PDF 首页〕；只建档；既有 Yuanzhong Xu #2290 / Dehao Chen #1245 / Yanping Huang #2015 / Ruoming Pang #2031 / Noam Shazeer #4/#356 / Zhifeng Chen #1157 增补 #1223 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 
 > **当前计数（2026-12-25 10:0x · r541 · 10:00 时窗）**：作者 **2292** 人（编号最大 **2292**，本轮 **+11**：`#1218 BinaryConnect` → **Matthieu Courbariaux #2282 / Jean-Pierre David #2283**（2；论文时 École Polytechnique de Montréal〔PDF 首页〕；只建档；既有 Yoshua Bengio #110 增补 #1218 代表作）；`#1219 XNOR-Net` → **Mohammad Rastegari #2284 / Vicente Ordóñez #2285**（2；论文时 Allen Institute for AI〔PDF 首页〕；只建档；既有 Joseph Redmon #276 / Ali Farhadi #205 增补 #1219 代表作）；`#1220 Alpa` → **Zhuohan Li #2286 / Hao Zhang #2287 / Yonghao Zhuang #2288 / Yida Wang #2289 / Yuanzhong Xu #2290 / Danyang Zhuo #2291 / Eric P. Xing #2292**（7；论文时 UC Berkeley / SJTU / AWS / Google / Duke / CMU·MBZUAI〔PDF 首页〕；只建档；既有 Lianmin Zheng #136 / Zhifeng Chen #1157 / Yanping Huang #2015 / Joseph E. Gonzalez #1408 / Ion Stoica #1003 增补 #1220 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
@@ -1654,7 +1656,7 @@
 |:--|:--|
 | 姓名 | Geoffrey Hinton（按英文写） |
 | 机构 | University of Toronto（计算机科学系荣休教授；Google 荣誉研究员，据其主页自述） |
-| 代表论文 | Distilling the Knowledge in a Neural Network（arXiv `1503.02531`，B 轨 #84，一作）· AlexNet（2012）· **Dynamic Routing Between Capsules**（arXiv `1710.09829`，B 轨 **#1167**，末位；NIPS 2017） |
+| 代表论文 | Distilling the Knowledge in a Neural Network（arXiv `1503.02531`，B 轨 #84，一作）· AlexNet（2012）· **Dynamic Routing Between Capsules**（arXiv `1710.09829`，B 轨 **#1167**，末位；NIPS 2017） · Lookahead Optimizer: k steps forward, 1 step back（**#1224** 三作；NeurIPS 2019，arXiv:1907.08610v2） |
 | 邮箱 | **geoffrey.hinton@gmail.com**（来源：本人当前主页 `https://www.cs.toronto.edu/~hinton/` 实测 `HTTP 200` / 30,693 B，页面原文 `Email: geoffrey [dot] hinton [at] gmail [dot] com` ⇒ 按页面规则还原；**非论文 PDF 旧地址**） |
 | 主页 | <https://www.cs.toronto.edu/~hinton/>（实测 `HTTP 200` / 30,693 B） |
 | X 账号 | **@geoffreyhinton**（核验：`x.com/geoffreyhinton` 实测 `HTTP 200` / 160,021 B，`og:title` = `Geoffrey Hinton (@geoffreyhinton) on X`，bio = `deep learning`） |
@@ -1788,7 +1790,7 @@
 |:--|:--|
 | 姓名 | Jimmy Ba（arXiv 署名 `Jimmy Ba`；OpenAlex 记 `Jimmy Lei Ba`） |
 | 机构 | **University of Toronto**（OpenAlex authorships） |
-| 代表论文 | Adam（arXiv `1412.6980`，**二作**，B 轨 **#100**）· DreamerV3（arXiv `2301.04104`，**三作**，B 轨 **#98**） |
+| 代表论文 | Adam（arXiv `1412.6980`，**二作**，B 轨 **#100**）· DreamerV3（arXiv `2301.04104`，**三作**，B 轨 **#98**） · Lookahead Optimizer: k steps forward, 1 step back（**#1224** 四作；NeurIPS 2019，arXiv:1907.08610v2） |
 | 邮箱 | **未找到**（`cs.toronto.edu/~jba/` `HTTP 200` 但仅 486 B，是**跳转页** → `jimmylba.github.io` `HTTP 200` / 25,853 B，页内**无 mailto / 邮箱**） |
 | 主页 | <https://jimmylba.github.io>（实测 `HTTP 200` / 25,853 B） |
 | X 账号 | **未找到 X**（`x.com/jimmyba` 页面 `og:title` = `X`、无账号信息 ⇒ 不猜、不登记） |
@@ -5647,7 +5649,7 @@
 |:--|:--|
 | 姓名 | Tero Karras（`语言=英文(判据=芬兰姓名族属 + 美国机构 NVIDIA)`） |
 | 机构 | **NVIDIA Research**（Senior Distinguished Research Scientist；NVIDIA 人员页自述）· StyleGAN 一作 |
-| 代表论文 | **StyleGAN**（`1812.04948`，B 轨 #411，一作）；Elucidating the Design Space of Diffusion-Based Generative Models（**#1184** 一作；NeurIPS 2022，arXiv:2206.00364v2） · Progressive Growing of GANs for Improved Quality, Stability, and Variation（**#1195** 一作；ICLR 2018，arXiv:1710.10196v3） |
+| 代表论文 | **StyleGAN**（`1812.04948`，B 轨 #411，一作）；Elucidating the Design Space of Diffusion-Based Generative Models（**#1184** 一作；NeurIPS 2022，arXiv:2206.00364v2） · Progressive Growing of GANs for Improved Quality, Stability, and Variation（**#1195** 一作；ICLR 2018，arXiv:1710.10196v3） · Alias-Free Generative Adversarial Networks（**#1226** 一作；NeurIPS 2021，arXiv:2106.12423v4） |
 | 邮箱 | **未找到**（NVIDIA 人员页 <https://research.nvidia.com/person/tero-karras> 无 `mailto:` / 无明文地址 ⇒ 🚫 不猜、不发信） |
 | 主页 | <https://research.nvidia.com/person/tero-karras>（`HTTP 200` / 65,666 B；2026-11-26 复核） |
 | X 账号 | **未找到 X**（`x.com/TeroKarras` 实测 `404`；未凭猜测登记 handle） |
@@ -11908,7 +11910,7 @@
 |:--|:--|
 | 姓名 | Geoffrey E. Hinton（`语言=英文(判据=英美姓名族属 + Toronto)`） |
 | 机构 | Carnegie Mellon University（论文时）→ University of Toronto（现） |
-| 代表论文 | Learning Representations by Back-Propagating Errors（Nature 1986，**#803**，二作）；Adaptive Mixtures of Local Experts（**#906**，Neural Computation 1991，四作）；A Fast Learning Algorithm for Deep Belief Nets（**#974**，Neural Computation 18(7):1527–1554，2006，一作）；**Reducing the Dimensionality of Data with Neural Networks**（**#1093**，Science 313(5786):504–507，2006，一作）；(2018) Turing Award / (2024) Nobel Physics；Visualizing Data using t-SNE（**#961**，JMLR 9:2579–2605，2008，二作/通讯） |
+| 代表论文 | Learning Representations by Back-Propagating Errors（Nature 1986，**#803**，二作）；Adaptive Mixtures of Local Experts（**#906**，Neural Computation 1991，四作）；A Fast Learning Algorithm for Deep Belief Nets（**#974**，Neural Computation 18(7):1527–1554，2006，一作）；**Reducing the Dimensionality of Data with Neural Networks**（**#1093**，Science 313(5786):504–507，2006，一作）；(2018) Turing Award / (2024) Nobel Physics；Visualizing Data using t-SNE（**#961**，JMLR 9:2579–2605，2008，二作/通讯） · Lookahead Optimizer: k steps forward, 1 step back（**#1224** 三作；NeurIPS 2019，arXiv:1907.08610v2） |
 | 邮箱 | `geoffrey.hinton@gmail.com`（**A 级**：本人当前主页 `https://www.cs.toronto.edu/~hinton/` `HTTP 200` / 30,692 B，页面原文 `geoffrey [dot] hinton [at] gmail [dot] com` 规则还原，2026-12-19 09:0x 复核；已发信 #31） |
 | 主页 | <https://www.cs.toronto.edu/~hinton/>（`200` / 30,692 B） |
 | X 账号 | 见 #91（`@geoffreyhinton`，已核） |
@@ -26263,7 +26265,7 @@
 |:--|:--|
 | 姓名 | Samuli Laine（`语言=芬兰语称谓问候+英文正文(判据=芬兰姓名族属 + 美国 NVIDIA 机构；北欧系口径；未发信)`） |
 | 机构 | 论文时 NVIDIA〔PDF 首页〕；现况未核 |
-| 代表论文 | Analyzing and Improving the Image Quality of StyleGAN（**#1149** 二作；CVPR 2020，arXiv:1912.04958v2）；Elucidating the Design Space of Diffusion-Based Generative Models（**#1184** 四作；NeurIPS 2022，arXiv:2206.00364v2） · Progressive Growing of GANs for Improved Quality, Stability, and Variation（**#1195** 三作；ICLR 2018，arXiv:1710.10196v3） |
+| 代表论文 | Analyzing and Improving the Image Quality of StyleGAN（**#1149** 二作；CVPR 2020，arXiv:1912.04958v2）；Elucidating the Design Space of Diffusion-Based Generative Models（**#1184** 四作；NeurIPS 2022，arXiv:2206.00364v2） · Progressive Growing of GANs for Improved Quality, Stability, and Variation（**#1195** 三作；ICLR 2018，arXiv:1710.10196v3） · Alias-Free Generative Adversarial Networks（**#1226** 三作；NeurIPS 2021，arXiv:2106.12423v4） |
 | 邮箱 | PDF 首页未见邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -26276,7 +26278,7 @@
 |:--|:--|
 | 姓名 | Miika Aittala（`语言=芬兰语称谓问候+英文正文(判据=芬兰姓名族属 + 美国 NVIDIA 机构；北欧系口径；未发信)`） |
 | 机构 | 论文时 NVIDIA〔PDF 首页〕；现况未核 |
-| 代表论文 | Analyzing and Improving the Image Quality of StyleGAN（**#1149** 三作；CVPR 2020，arXiv:1912.04958v2）；Elucidating the Design Space of Diffusion-Based Generative Models（**#1184** 二作；NeurIPS 2022，arXiv:2206.00364v2） |
+| 代表论文 | Analyzing and Improving the Image Quality of StyleGAN（**#1149** 三作；CVPR 2020，arXiv:1912.04958v2）；Elucidating the Design Space of Diffusion-Based Generative Models（**#1184** 二作；NeurIPS 2022，arXiv:2206.00364v2） · Alias-Free Generative Adversarial Networks（**#1226** 二作；NeurIPS 2021，arXiv:2106.12423v4） |
 | 邮箱 | PDF 首页未见邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -26289,7 +26291,7 @@
 |:--|:--|
 | 姓名 | Jaakko Lehtinen（`语言=芬兰语称谓问候+英文正文(判据=芬兰姓名族属 + 美国 NVIDIA / 芬兰 Aalto University 机构；北欧系口径；未发信)`） |
 | 机构 | 论文时 NVIDIA and Aalto University〔PDF 首页〕；现况未核 |
-| 代表论文 | Analyzing and Improving the Image Quality of StyleGAN（**#1149** 四作；CVPR 2020，arXiv:1912.04958v2） · Progressive Growing of GANs for Improved Quality, Stability, and Variation（**#1195** 四作；ICLR 2018，arXiv:1710.10196v3） |
+| 代表论文 | Analyzing and Improving the Image Quality of StyleGAN（**#1149** 四作；CVPR 2020，arXiv:1912.04958v2） · Progressive Growing of GANs for Improved Quality, Stability, and Variation（**#1195** 四作；ICLR 2018，arXiv:1710.10196v3） · Alias-Free Generative Adversarial Networks（**#1226** 六作；NeurIPS 2021，arXiv:2106.12423v4） |
 | 邮箱 | PDF 首页未见邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -26302,7 +26304,7 @@
 |:--|:--|
 | 姓名 | Janne Hellsten（`语言=芬兰语称谓问候+英文正文(判据=芬兰姓名族属 + 美国 NVIDIA 机构；北欧系口径；未发信)`） |
 | 机构 | 论文时 NVIDIA〔PDF 首页〕；现况未核 |
-| 代表论文 | Analyzing and Improving the Image Quality of StyleGAN（**#1149** 五作；CVPR 2020，arXiv:1912.04958v2） |
+| 代表论文 | Analyzing and Improving the Image Quality of StyleGAN（**#1149** 五作；CVPR 2020，arXiv:1912.04958v2） · Alias-Free Generative Adversarial Networks（**#1226** 五作；NeurIPS 2021，arXiv:2106.12423v4） |
 | 邮箱 | PDF 首页未见邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -26315,7 +26317,7 @@
 |:--|:--|
 | 姓名 | Timo Aila（`语言=芬兰语称谓问候+英文正文(判据=芬兰姓名族属 + 美国 NVIDIA 机构；北欧系口径；未发信)`） |
 | 机构 | 论文时 NVIDIA〔PDF 首页〕；现况未核 |
-| 代表论文 | Analyzing and Improving the Image Quality of StyleGAN（**#1149** 六作；CVPR 2020，arXiv:1912.04958v2）；Elucidating the Design Space of Diffusion-Based Generative Models（**#1184** 三作；NeurIPS 2022，arXiv:2206.00364v2） · Progressive Growing of GANs for Improved Quality, Stability, and Variation（**#1195** 二作；ICLR 2018，arXiv:1710.10196v3） |
+| 代表论文 | Analyzing and Improving the Image Quality of StyleGAN（**#1149** 六作；CVPR 2020，arXiv:1912.04958v2）；Elucidating the Design Space of Diffusion-Based Generative Models（**#1184** 三作；NeurIPS 2022，arXiv:2206.00364v2） · Progressive Growing of GANs for Improved Quality, Stability, and Variation（**#1195** 二作；ICLR 2018，arXiv:1710.10196v3） · Alias-Free Generative Adversarial Networks（**#1226** 七作；NeurIPS 2021，arXiv:2106.12423v4） |
 | 邮箱 | PDF 首页未见邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -30993,3 +30995,107 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：GSPMD 分布式训练 / 自动并行系统 → serves **pretrain / harness / zhulong / vision**；未发信：无 xianlun 中文版（`/abs/2105.04663v1` 404）+ PDF 首页未见明文邮箱（不猜）。 |
+
+### 2309. Michael R. Zhang（待跟踪（只建档）· Lookahead Optimizer #1224 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Michael R. Zhang（`语言=中文(判据=Zhang 姓氏族属 + 加拿大多伦多大学机构；未发信)`） |
+| 机构 | 论文时 Department of Computer Science, University of Toronto / Vector Institute〔PDF 首页〕；现况未核 |
+| 代表论文 | Lookahead Optimizer: k steps forward, 1 step back（**#1224** 一作；NeurIPS 2019，arXiv:1907.08610v2） |
+| 邮箱 | PDF 首页明文 2019 旧邮箱 `michael@cs.toronto.edu`（仅记录，不用于发信；现行地址未核） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Lookahead 慢/快权重优化器 → serves **pretrain / zhulong / harness / SLM / vision**；未发信：无 xianlun 中文版（`/abs/1907.08610v1` 404）+ 2019 旧邮箱仅记录不用于发信。 |
+
+### 2310. James Lucas（待跟踪（只建档）· Lookahead Optimizer #1224 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | James Lucas（`语言=英文(判据=英文姓名族属 + 加拿大多伦多大学机构；未发信)`） |
+| 机构 | 论文时 Department of Computer Science, University of Toronto / Vector Institute〔PDF 首页〕；现况未核 |
+| 代表论文 | Lookahead Optimizer: k steps forward, 1 step back（**#1224** 二作；NeurIPS 2019，arXiv:1907.08610v2） |
+| 邮箱 | PDF 首页明文 2019 旧邮箱 `jlucas@cs.toronto.edu`（仅记录，不用于发信；现行地址未核） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Lookahead 优化器与方差分析 → serves **pretrain / zhulong / harness / SLM / vision**；未发信：无 xianlun 中文版（`/abs/1907.08610v1` 404）+ 2019 旧邮箱仅记录不用于发信。 |
+
+### 2311. Takuya Akiba（待跟踪（只建档）· Optuna #1225 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Takuya Akiba（`语言=日文(判据=日文姓名族属 + 日本 Preferred Networks 机构；未发信)`） |
+| 机构 | 论文时 Preferred Networks, Inc.〔PDF 首页〕；现况未核 |
+| 代表论文 | Optuna: A Next-generation Hyperparameter Optimization Framework（**#1225** 一作；KDD 2019，arXiv:1907.10902v1） |
+| 邮箱 | PDF 未见明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：HPO 框架 define-by-run + TPE/CMA-ES + ASHA 剪枝 → serves **harness / zhulong / pretrain / SLM / vision**；未发信：无 xianlun 中文版（`/abs/1907.10902v1` 404）+ PDF 未见明文邮箱（不猜）。 |
+
+### 2312. Shotaro Sano（待跟踪（只建档）· Optuna #1225 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Shotaro Sano（`语言=日文(判据=日文姓名族属 + 日本 Preferred Networks 机构；未发信)`） |
+| 机构 | 论文时 Preferred Networks, Inc.〔PDF 首页〕；现况未核 |
+| 代表论文 | Optuna: A Next-generation Hyperparameter Optimization Framework（**#1225** 二作；KDD 2019，arXiv:1907.10902v1） |
+| 邮箱 | PDF 未见明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：HPO 框架与分布式/剪枝 → serves **harness / zhulong / pretrain / SLM / vision**；未发信：无 xianlun 中文版（`/abs/1907.10902v1` 404）+ PDF 未见明文邮箱（不猜）。 |
+
+### 2313. Toshihiko Yanase（待跟踪（只建档）· Optuna #1225 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Toshihiko Yanase（`语言=日文(判据=日文姓名族属 + 日本 Preferred Networks 机构；未发信)`） |
+| 机构 | 论文时 Preferred Networks, Inc.〔PDF 首页〕；现况未核 |
+| 代表论文 | Optuna: A Next-generation Hyperparameter Optimization Framework（**#1225** 三作；KDD 2019，arXiv:1907.10902v1） |
+| 邮箱 | PDF 未见明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：HPO 框架与采样/剪枝 → serves **harness / zhulong / pretrain / SLM / vision**；未发信：无 xianlun 中文版（`/abs/1907.10902v1` 404）+ PDF 未见明文邮箱（不猜）。 |
+
+### 2314. Takeru Ohta（待跟踪（只建档）· Optuna #1225 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Takeru Ohta（`语言=日文(判据=日文姓名族属 + 日本 Preferred Networks 机构；未发信)`） |
+| 机构 | 论文时 Preferred Networks, Inc.〔PDF 首页〕；现况未核 |
+| 代表论文 | Optuna: A Next-generation Hyperparameter Optimization Framework（**#1225** 四作；KDD 2019，arXiv:1907.10902v1） |
+| 邮箱 | PDF 未见明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：HPO 框架与存储/分布式后端 → serves **harness / zhulong / pretrain / SLM / vision**；未发信：无 xianlun 中文版（`/abs/1907.10902v1` 404）+ PDF 未见明文邮箱（不猜）。 |
+
+### 2315. Masanori Koyama（待跟踪（只建档）· Optuna #1225 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Masanori Koyama（`语言=日文(判据=日文姓名族属 + 日本 Preferred Networks 机构；未发信)`） |
+| 机构 | 论文时 Preferred Networks, Inc.〔PDF 首页〕；现况未核 |
+| 代表论文 | Optuna: A Next-generation Hyperparameter Optimization Framework（**#1225** 五作；KDD 2019，arXiv:1907.10902v1） |
+| 邮箱 | PDF 未见明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：HPO 框架与采样算法 → serves **harness / zhulong / pretrain / SLM / vision**；未发信：无 xianlun 中文版（`/abs/1907.10902v1` 404）+ PDF 未见明文邮箱（不猜）。 |
+
+### 2316. Erik Härkönen（待跟踪（只建档）· Alias-Free GAN #1226 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Erik Härkönen（`语言=芬兰语称谓问候+英文正文(判据=芬兰姓名族属 + 美国 NVIDIA / 芬兰 Aalto University 机构；北欧系口径；未发信)`） |
+| 机构 | 论文时 Aalto University and NVIDIA（PDF 注：工作完成于 NVIDIA 实习期间）〔PDF 首页〕；现况未核 |
+| 代表论文 | Alias-Free Generative Adversarial Networks（**#1226** 四作；NeurIPS 2021，arXiv:2106.12423v4） |
+| 邮箱 | PDF 未见明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：StyleGAN3 抗混叠 / 等变生成 → serves **vision / zhulong / harness / data**；未发信：无 xianlun 中文版（`/abs/2106.12423v1` 404）+ PDF 未见明文邮箱（不猜）。 |
