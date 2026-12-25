@@ -2,9 +2,9 @@
 
 WAITING: 0
 
-> 📦 第2786~2790轮例行巡检原文已并入归档（状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857 / data loop 3569874 / pretrain loop 2403755 ppid=1 健康 · inbox 无 data 新令 RUN 372=通知 posttrain/vision · .last_run_id=366 自 Dec12 起无 data 令 · 1-bit UD-IQ1_S 5 shard 0 .incomplete · ckpt 608000 ✅ next 610000 整万触发评测 · disk 90/81/40）。
+> 📦 第2786~2791轮例行巡检原文已并入归档（状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857 / data loop 3569874 / pretrain loop 2403755 ppid=1 健康 · inbox 无 data 新令 RUN 372=通知 posttrain/vision · .last_run_id=366 自 Dec12 起无 data 令 · 1-bit UD-IQ1_S 5 shard 0 .incomplete · ckpt 608000 ✅ next 610000 整万触发评测 · disk 90/81/40）。
 
-> ✅ **第2791轮 · 12-26 05:0x · 例行巡检（无 data 新令）**：A/B/C 报告闭环 · data 0 后台 I/O（无 tokenize/pre_blend/gen_blend/ckpt_exp/hf-download 独立进程）· relay v2 **693857** ppid=1 健康（etime 9-10:09 单实例）/ data loop **3569874** ppid=1 健康（etime 4-19:38）/ pretrain loop **2403755** ppid=1 健康（etime 8-14:15）· inbox 顶部 RUN 372=只读通知 posttrain/vision hf_iter_600000（.last_run_id=366 自 Dec12 起无 data 令）· 1-bit UD-IQ1_S 5 shard 完好（00001~00005 · 217G · 0 .incomplete）· pretrain 活（torchrun rank0 2003902 --train-iters 700000 · iter≈608220 · ckpt 608000 ✅ 已落盘 · next 610000=整万触发 L1/L2 · L1 600k 61.13% / L2 600k 22.33%）· disk train 90%/user 81%/inference 40% · git 本线文件干净（别线在途提交非 data 不碰）。设 WAITING:0。
+> ✅ **第2792轮 · 12-26 05:5x · 例行巡检（无 data 新令）**：A/B/C 报告闭环 · data 0 后台 I/O（ps 命中仅 pretrain_launcher/torchrun 命令行含 pre-blend/tokenized 路径串，均非 data）· relay v2 **693857** ppid=1 健康 / data loop **3569874** ppid=1 健康 / pretrain loop **2403755** ppid=1 健康 · inbox 顶部 RUN 372=只读通知 posttrain/vision hf_iter_600000（.last_run_id=366 自 Dec12 起无 data 令）· 1-bit UD-IQ1_S 5 shard 完好（00001~00005 · 217G · 0 .incomplete）· pretrain 活（torchrun rank0 2003902 --train-iters 700000 · ckpt 608000 ✅ mtime 12-26 04:11 · next 610000=整万触发 L1/L2 评测）· disk train 90%/user 81%/inference 40% · git HEAD==origin/main 0 落后，本线文件干净（别线 posttrain/vision/harness 在途提交非 data 不碰）。设 WAITING:0。
 
 > 📦 第2776~2785轮例行巡检原文已并入归档（状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857 / data loop 3569874 / pretrain loop 2403755 ppid=1 健康 · inbox 无 data 新令 RUN 372=通知 posttrain/vision · .last_run_id=366 自 Dec12 起无 data 令 · 1-bit UD-IQ1_S 5 shard 0 .incomplete · ckpt 606000→608000 ✅ next 610000 整万触发评测 · disk 90/81/40）。
 
