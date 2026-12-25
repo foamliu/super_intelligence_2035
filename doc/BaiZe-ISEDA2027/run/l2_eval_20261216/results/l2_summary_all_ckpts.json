@@ -1,286 +1,296 @@
 {
-  "tasks": [
-    "gsm8k",
-    "math",
-    "humaneval",
-    "mbpp",
-    "bbh",
-    "mmlu"
-  ],
-  "minicpm5_2b_target": 0.585,
   "ckpts": {
     "base": {
-      "scores": {
-        "gsm8k": 0.11,
-        "math": 0.09,
-        "humaneval": 0.28,
-        "mbpp": 0.02,
-        "bbh": 0.6,
-        "mmlu": 0.31
-      },
-      "l2_avg": 0.235,
-      "completed": "6/6"
+      "bbh": 0.6,
+      "gsm8k": 0.11,
+      "humaneval": 0.28,
+      "math": 0.09,
+      "mbpp": 0.02,
+      "mmlu": 0.31,
+      "l2_avg": 0.235
     },
     "dapo_200upd": {
-      "scores": {
-        "gsm8k": 0.13,
-        "math": 0.05,
-        "humaneval": 0.23,
-        "mbpp": 0.04,
-        "bbh": 0.57,
-        "mmlu": 0.24
-      },
-      "l2_avg": 0.21,
-      "completed": "6/6"
+      "bbh": 0.57,
+      "gsm8k": 0.13,
+      "humaneval": 0.23,
+      "math": 0.05,
+      "mbpp": 0.04,
+      "mmlu": 0.24,
+      "l2_avg": 0.21
     },
     "dsv41_1bit": {
-      "scores": {
-        "gsm8k": 0.9,
-        "math": 0.05,
-        "humaneval": 0.71,
-        "mbpp": 0.48,
-        "bbh": 0.94,
-        "mmlu": 0.59
-      },
-      "l2_avg": 0.6117,
-      "completed": "6/6"
+      "bbh": 0.94,
+      "gsm8k": 0.9,
+      "humaneval": 0.71,
+      "math": 0.05,
+      "mbpp": 0.48,
+      "mmlu": 0.59,
+      "l2_avg": 0.6117
+    },
+    "grpo_combined_on_balanced_200upd": {
+      "gsm8k": 0.38,
+      "l2_avg": null,
+      "_missing": [
+        "math",
+        "humaneval",
+        "mbpp",
+        "bbh",
+        "mmlu"
+      ]
     },
     "grpo_g6_on_sft_real_math_200upd": {
-      "scores": {
-        "gsm8k": 0.15,
-        "math": 0.13,
-        "humaneval": 0.29,
-        "mbpp": 0.09,
-        "bbh": 0.59,
-        "mmlu": 0.29
-      },
-      "l2_avg": 0.2567,
-      "completed": "6/6"
+      "bbh": 0.59,
+      "gsm8k": 0.15,
+      "humaneval": 0.29,
+      "math": 0.13,
+      "mbpp": 0.09,
+      "mmlu": 0.29,
+      "l2_avg": 0.2567
     },
     "grpo_g8_200upd": {
-      "scores": {
-        "gsm8k": 0.15,
-        "math": 0.05,
-        "humaneval": 0.23,
-        "mbpp": 0.04,
-        "bbh": 0.57,
-        "mmlu": 0.32
-      },
-      "l2_avg": 0.2267,
-      "completed": "6/6"
-    },
-    "sft_coldstart_final": {
-      "scores": {
-        "gsm8k": 0.12,
-        "math": 0.06,
-        "humaneval": 0.19,
-        "mbpp": 0.03,
-        "bbh": 0.56,
-        "mmlu": 0.28
-      },
-      "l2_avg": 0.2067,
-      "completed": "6/6"
-    },
-    "sft_combined_large_200k_final": {
-      "scores": {
-        "gsm8k": 0.18,
-        "math": 0.16,
-        "humaneval": 0.33,
-        "mbpp": 0.13,
-        "bbh": 0.59,
-        "mmlu": 0.26
-      },
-      "l2_avg": 0.275,
-      "completed": "6/6"
-    },
-    "sft_combined_math_final": {
-      "scores": {
-        "gsm8k": 0.21,
-        "math": 0.13,
-        "humaneval": 0.35,
-        "mbpp": 0.08,
-        "bbh": 0.61,
-        "mmlu": 0.23
-      },
-      "l2_avg": 0.2683,
-      "completed": "6/6"
-    },
-    "sft_dolly_metamath_final": {
-      "scores": {
-        "gsm8k": 0.15,
-        "math": 0.04,
-        "humaneval": 0.27,
-        "mbpp": 0.03,
-        "bbh": 0.6,
-        "mmlu": 0.25
-      },
-      "l2_avg": 0.2233,
-      "completed": "6/6"
-    },
-    "sft_magicoder_final": {
-      "scores": {
-        "gsm8k": 0.18,
-        "math": 0.03,
-        "humaneval": 0.32,
-        "mbpp": 0.06,
-        "bbh": 0.54,
-        "mmlu": 0.2
-      },
-      "l2_avg": 0.2217,
-      "completed": "6/6"
-    },
-    "sft_metamath_final": {
-      "scores": {
-        "gsm8k": 0.22,
-        "math": 0.08,
-        "humaneval": 0.36,
-        "mbpp": 0.09,
-        "bbh": 0.61,
-        "mmlu": 0.25
-      },
-      "l2_avg": 0.2683,
-      "completed": "6/6"
-    },
-    "sft_metamath_magicoder_final": {
-      "scores": {
-        "gsm8k": 0.18,
-        "math": 0.07,
-        "humaneval": 0.36,
-        "mbpp": 0.08,
-        "bbh": 0.64,
-        "mmlu": 0.24
-      },
-      "l2_avg": 0.2617,
-      "completed": "6/6"
-    },
-    "sft_numinamath_final": {
-      "scores": {
-        "gsm8k": 0.22,
-        "math": 0.13,
-        "humaneval": 0.31,
-        "mbpp": 0.05,
-        "bbh": 0.55,
-        "mmlu": 0.3
-      },
-      "l2_avg": 0.26,
-      "completed": "6/6"
-    },
-    "sft_openmath2_final": {
-      "scores": {
-        "gsm8k": 0.2,
-        "math": 0.16,
-        "humaneval": 0.3,
-        "mbpp": 0.04,
-        "bbh": 0.58,
-        "mmlu": 0.24
-      },
-      "l2_avg": 0.2533,
-      "completed": "6/6"
-    },
-    "sft_raw_metamath_final": {
-      "scores": {
-        "gsm8k": 0.22,
-        "math": 0.13,
-        "humaneval": 0.32,
-        "mbpp": 0.05,
-        "bbh": 0.64,
-        "mmlu": 0.23
-      },
-      "l2_avg": 0.265,
-      "completed": "6/6"
-    },
-    "sft_real_math_code_final": {
-      "scores": {
-        "gsm8k": 0.16,
-        "math": 0.13,
-        "humaneval": 0.31,
-        "mbpp": 0.09,
-        "bbh": 0.62,
-        "mmlu": 0.31
-      },
-      "l2_avg": 0.27,
-      "completed": "6/6"
-    },
-    "sft_real_math_final": {
-      "scores": {
-        "gsm8k": 0.14,
-        "math": 0.16,
-        "humaneval": 0.32,
-        "mbpp": 0.11,
-        "bbh": 0.59,
-        "mmlu": 0.3
-      },
-      "l2_avg": 0.27,
-      "completed": "6/6"
-    },
-    "sft_combined_large_hlr_final": {
-      "scores": {
-        "gsm8k": 0.33,
-        "math": 0.1,
-        "humaneval": 0.34,
-        "mbpp": 0.17,
-        "bbh": 0.63,
-        "mmlu": 0.25
-      },
-      "l2_avg": 0.303,
-      "completed": true
+      "bbh": 0.57,
+      "gsm8k": 0.15,
+      "humaneval": 0.23,
+      "math": 0.05,
+      "mbpp": 0.04,
+      "mmlu": 0.32,
+      "l2_avg": 0.2267
     },
     "grpo_g8_on_sft_200upd": {
-      "scores": {
-        "gsm8k": 0.44,
-        "math": 0.22,
-        "humaneval": 0.24,
-        "mbpp": 0.19,
-        "bbh": 0.68,
-        "mmlu": 0.25
-      },
-      "l2_avg": 0.3367,
-      "completed": "6/6",
-      "base": "balanced_295k_final (480k SFT)",
-      "note": "GRPO G8 200 steps on SFT ckpt; code_mean=0 all steps (data had 7493 math + 20 code, code never sampled)"
+      "bbh": 0.68,
+      "gsm8k": 0.44,
+      "humaneval": 0.24,
+      "math": 0.22,
+      "mbpp": 0.19,
+      "mmlu": 0.25,
+      "l2_avg": 0.3367
     },
-    "sft_balanced_distill_code_final": {
-      "scores": {
-        "gsm8k": 0.36,
-        "math": 0.2,
-        "humaneval": 0.21,
-        "mbpp": 0.12,
-        "bbh": 0.69,
-        "mmlu": 0.26
-      },
-      "l2_avg": 0.3067,
-      "completed": "6/6",
-      "base": "480k",
-      "note": "code-focused SFT (Magicoder + code distill)"
-    },
-    "sft_balanced_295k_final": {
-      "scores": {
-        "gsm8k": 0.39,
-        "math": 0.21,
-        "humaneval": 0.19,
-        "mbpp": 0.24,
-        "bbh": 0.7,
-        "mmlu": 0.25
-      },
-      "l2_avg": 0.33,
-      "completed": "6/6",
-      "base": "480k",
-      "note": "balanced 295k SFT (best SFT)"
+    "grpo_math_on_balanced_200upd": {
+      "gsm8k": 0.4,
+      "l2_avg": null,
+      "_missing": [
+        "math",
+        "humaneval",
+        "mbpp",
+        "bbh",
+        "mmlu"
+      ]
     },
     "sft_balanced_295k_570k_final": {
-      "scores": {
-        "gsm8k": 0.33,
-        "math": 0.16,
-        "humaneval": 0.3,
-        "mbpp": 0.01,
-        "mbpp_note": "near 0 - possible format issue",
-        "bbh": 0.59,
-        "mmlu": 0.29
-      },
-      "l2_avg": 0.28,
-      "completed": "6/6",
-      "base": "570k",
-      "note": "balanced 295k SFT on 570k base (worse than 480k)"
+      "bbh": 0.59,
+      "gsm8k": 0.33,
+      "humaneval": 0.3,
+      "math": 0.16,
+      "mbpp": 0.01,
+      "mmlu": 0.29,
+      "l2_avg": 0.28
+    },
+    "sft_balanced_295k_final": {
+      "bbh": 0.7,
+      "gsm8k": 0.39,
+      "humaneval": 0.19,
+      "math": 0.21,
+      "mbpp": 0.24,
+      "mmlu": 0.25,
+      "l2_avg": 0.33
+    },
+    "sft_balanced_distill_code_final": {
+      "bbh": 0.69,
+      "gsm8k": 0.36,
+      "humaneval": 0.21,
+      "math": 0.2,
+      "mbpp": 0.12,
+      "mmlu": 0.26,
+      "l2_avg": 0.3067
+    },
+    "sft_balanced_distill_combined_final": {
+      "bbh": 0.72,
+      "gsm8k": 0.33,
+      "humaneval": 0.27,
+      "math": 0.19,
+      "mbpp": 0.21,
+      "mmlu": 0.2,
+      "l2_avg": 0.32
+    },
+    "sft_coldstart_final": {
+      "bbh": 0.56,
+      "gsm8k": 0.12,
+      "humaneval": 0.19,
+      "math": 0.06,
+      "mbpp": 0.03,
+      "mmlu": 0.28,
+      "l2_avg": 0.2067
+    },
+    "sft_combined_large_200k_final": {
+      "bbh": 0.59,
+      "gsm8k": 0.18,
+      "humaneval": 0.33,
+      "math": 0.16,
+      "mbpp": 0.13,
+      "mmlu": 0.26,
+      "l2_avg": 0.275
+    },
+    "sft_combined_large_2ep_final": {
+      "bbh": 0.57,
+      "gsm8k": 0.35,
+      "humaneval": 0.3,
+      "math": 0.1,
+      "mbpp": 0.27,
+      "mmlu": 0.23,
+      "l2_avg": 0.3033
+    },
+    "sft_combined_large_hlr3_final": {
+      "bbh": 0.59,
+      "gsm8k": 0.27,
+      "humaneval": 0.38,
+      "math": 0.07,
+      "mbpp": 0.18,
+      "mmlu": 0.21,
+      "l2_avg": 0.2833
+    },
+    "sft_combined_large_hlr4_final": {
+      "bbh": 0.57,
+      "gsm8k": 0.29,
+      "humaneval": 0.26,
+      "math": 0.13,
+      "mbpp": 0.22,
+      "mmlu": 0.24,
+      "l2_avg": 0.285
+    },
+    "sft_combined_large_hlr_final": {
+      "bbh": 0.63,
+      "gsm8k": 0.33,
+      "humaneval": 0.34,
+      "math": 0.1,
+      "mbpp": 0.17,
+      "mmlu": 0.25,
+      "l2_avg": 0.3033
+    },
+    "sft_combined_large_magicoder_final": {
+      "bbh": 0.67,
+      "gsm8k": 0.19,
+      "humaneval": 0.32,
+      "math": 0.1,
+      "mbpp": 0.07,
+      "mmlu": 0.23,
+      "l2_avg": 0.2633
+    },
+    "sft_combined_math_final": {
+      "bbh": 0.61,
+      "gsm8k": 0.21,
+      "humaneval": 0.35,
+      "math": 0.13,
+      "mbpp": 0.08,
+      "mmlu": 0.23,
+      "l2_avg": 0.2683
+    },
+    "sft_distill_glm52_3ep_final": {
+      "bbh": 0.59,
+      "gsm8k": 0.24,
+      "humaneval": 0.34,
+      "math": 0.04,
+      "mbpp": 0.05,
+      "mmlu": 0.28,
+      "l2_avg": 0.2567
+    },
+    "sft_distill_glm52_final": {
+      "bbh": 0.62,
+      "gsm8k": 0.27,
+      "humaneval": 0.25,
+      "math": 0.1,
+      "mbpp": 0.03,
+      "mmlu": 0.33,
+      "l2_avg": 0.2667
+    },
+    "sft_dolly_metamath_final": {
+      "bbh": 0.6,
+      "gsm8k": 0.15,
+      "humaneval": 0.27,
+      "math": 0.04,
+      "mbpp": 0.03,
+      "mmlu": 0.25,
+      "l2_avg": 0.2233
+    },
+    "sft_magicoder_final": {
+      "bbh": 0.54,
+      "gsm8k": 0.18,
+      "humaneval": 0.32,
+      "math": 0.03,
+      "mbpp": 0.06,
+      "mmlu": 0.2,
+      "l2_avg": 0.2217
+    },
+    "sft_metamath_final": {
+      "bbh": 0.61,
+      "gsm8k": 0.22,
+      "humaneval": 0.36,
+      "math": 0.08,
+      "mbpp": 0.09,
+      "mmlu": 0.25,
+      "l2_avg": 0.2683
+    },
+    "sft_metamath_full_final": {
+      "bbh": 0.6,
+      "gsm8k": 0.17,
+      "humaneval": 0.33,
+      "math": 0.09,
+      "mbpp": 0.12,
+      "mmlu": 0.25,
+      "l2_avg": 0.26
+    },
+    "sft_metamath_magicoder_final": {
+      "bbh": 0.64,
+      "gsm8k": 0.18,
+      "humaneval": 0.36,
+      "math": 0.07,
+      "mbpp": 0.08,
+      "mmlu": 0.24,
+      "l2_avg": 0.2617
+    },
+    "sft_numinamath_final": {
+      "bbh": 0.55,
+      "gsm8k": 0.22,
+      "humaneval": 0.31,
+      "math": 0.13,
+      "mbpp": 0.05,
+      "mmlu": 0.3,
+      "l2_avg": 0.26
+    },
+    "sft_openmath2_final": {
+      "bbh": 0.58,
+      "gsm8k": 0.2,
+      "humaneval": 0.3,
+      "math": 0.16,
+      "mbpp": 0.04,
+      "mmlu": 0.24,
+      "l2_avg": 0.2533
+    },
+    "sft_raw_metamath_final": {
+      "bbh": 0.64,
+      "gsm8k": 0.22,
+      "humaneval": 0.32,
+      "math": 0.13,
+      "mbpp": 0.05,
+      "mmlu": 0.23,
+      "l2_avg": 0.265
+    },
+    "sft_real_math_code_final": {
+      "bbh": 0.62,
+      "gsm8k": 0.16,
+      "humaneval": 0.31,
+      "math": 0.13,
+      "mbpp": 0.09,
+      "mmlu": 0.31,
+      "l2_avg": 0.27
+    },
+    "sft_real_math_final": {
+      "bbh": 0.59,
+      "gsm8k": 0.14,
+      "humaneval": 0.32,
+      "math": 0.16,
+      "mbpp": 0.11,
+      "mmlu": 0.3,
+      "l2_avg": 0.27
     }
   }
 }
