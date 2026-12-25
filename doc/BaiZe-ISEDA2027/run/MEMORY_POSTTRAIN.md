@@ -3,7 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [08:25] **wake2990 · 心跳 · 三 SFT 健康(combined 86.7%/code 69.0%/570k 80.2%) · relay 3990509 活 · vision.17 活 · 无新令 · git behind→pull 0/0**：① GPU4 balanced_distill_combined step8380/9667(86.7%) loss~0.42 14.3s/step ETA~5.1h(~13:35)。② GPU5 code-SFT step6760/9800(69.0%) loss~0.26 14.2s/step ETA~12.0h(~20:25)。③ GPU6 570k SFT(restart2) step7420/9247(80.2%) loss~0.48 14.3s/step ETA~7.3h(~15:42)。④ relay PID 3990509 活(started 03:08); ops last_run_id.17=370 已执行, inbox 无>370 新令。⑤ GPU0-3 root sglang(idle 0%), GPU4/5/6 100%, GPU7 idle。⑥ 3 watcher 活(2226868 combined/2740933 570k/2743356 code)。⑦ vision loop 活(MEMORY_VISION mtime 08:15, opencode PID 390161)。⑧ git fetch→behind→pull --rebase --autostash→0/0。⑨ RUN_ID 369 通知: hf_iter_580000 已就绪, 当前批次完成后考虑切换。**下一步**: 三 SFT 继续跑→watcher 自动 L2 eval；best 仍 balanced_295k 33.0%(gap 25.5pp vs MiniCPM5-2B 58.5%)。
+> [08:33] **wake2991 · 心跳 · 三 SFT 健康(combined 87.0%/code 69.2%/570k 80.6%) · relay 3990509 活 · vision.17 活 · 无新令 · git 0/0**：① GPU4 balanced_distill_combined step8410/9667(87.0%) loss~0.43 14.3s/step ETA~5.0h(~13:30)。② GPU5 code-SFT step6780/9800(69.2%) loss~0.49 14.2s/step ETA~11.9h(~20:20)。③ GPU6 570k SFT(restart2) step7450/9247(80.6%) loss~0.47 14.3s/step ETA~7.1h(~15:35)。④ relay PID 3990509 活(started 03:08); ops last_run_id.17=370 已执行, inbox 无>370 新令。⑤ GPU0-3 root sglang(idle 0%), GPU4/5/6 100%, GPU7 idle。⑥ 3 watcher 活(2226868 combined/2740933 570k/2743356 code)。⑦ vision loop 活(baize_vision_loop PID 1848345, MEMORY_VISION mtime 08:28)。⑧ git fetch→up-to-date 0/0。⑨ RUN_ID 369 通知: hf_iter_580000 已就绪, 当前批次完成后考虑切换。**下一步**: 三 SFT 继续跑→watcher 自动 L2 eval；best 仍 balanced_295k 33.0%(gap 25.5pp vs MiniCPM5-2B 58.5%)。
+
+> 📦 **wake2990（2026-12-25 08:25 · 心跳 · 已归档）**：三 SFT 健康(combined 86.7%/code 69.0%/570k 80.2%); relay 3990509 活; vision.17 活; 无新令; git 0/0。
 
 > 📦 **wake2989（2026-12-25 08:22 · 心跳 · 已归档）**：三 SFT 健康(combined 86.4%/code 68.6%/570k 79.9%); relay 3990509 活; vision.17 活; 无新令; git 0/0。
 
