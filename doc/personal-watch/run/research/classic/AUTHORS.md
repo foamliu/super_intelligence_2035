@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-25 22:0x · r553 · 22:00 时窗）**：作者 **2455** 人（编号最大 **2455**，本轮 **+12**：`#1254 ConvS2S` → **Jonas Gehring #2444 / David Grangier #2445 / Denis Yarats #2446 / Yann N. Dauphin #2447**（4；论文时 Facebook AI Research〔PDF 首页〕；只建档；既有 **Michael Auli #415** 增补 #1254 代表作）；`#1255 MobileBERT` → **Zhiqing Sun #2448 / Hongkun Yu #2449 / Xiaodan Song #2450 / Renjie Liu #2451**（4；论文时 Carnegie Mellon University / Google Brain〔PDF 首页〕；只建档；既有 **Yiming Yang #1685 / Denny Zhou #17** 增补 #1255 代表作）；`#1256 MaskGIT` → **Huiwen Chang #2452 / Lu Jiang #2453 / Ce Liu #2454 / William T. Freeman #2455**（4；论文时 Google Research〔PDF 首页〕；只建档；既有 **Han Zhang #581** 增补 #1256 代表作〔OpenAlex 作者 ID A5100399257 一致〕）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-25 21:0x · r552 · 21:00 时窗）**：作者 **2443** 人（编号最大 **2443**，本轮 **+39**：`#1251 Emergent Tool Use From Multi-Agent Autocurricula` → **Ingmar Kanitscheider #2405 / Todor Markov #2406 / Yi Wu #2407 / Glenn Powell #2408 / Bob McGrew #2409 / Igor Mordatch #2410**（6；论文时 OpenAI / Google Brain〔PDF 首页〕；只建档；既有 **Bowen Baker #2146** 增补 #1251 代表作）；`#1252 BigCodeBench` → **Terry Yue Zhuo #2411 / Minh Chien Vu #2412 / Jenny Chim #2413 / Han Hu #2414 / Wenhao Yu #2415 / Ratnadira Widyasari #2416 / Imam Nur Bani Yusuf #2417 / Haolan Zhan #2418 / Junda He #2419 / Indraneil Paul #2420 / Simon Brunner #2421 / Chen Gong #2422 / Thong Hoang #2423 / Armel Randy Zebaze #2424 / Xiaoheng Hong #2425 / Wen-Ding Li #2426 / Jean Kaddour #2427 / Ming Xu #2428 / Zhihan Zhang #2429 / Prateek Yadav #2430 / Alex Gu #2431 / Zhoujun Cheng #2432 / Zijian Wang #2433 / Binyuan Hui #2434 / David Lo #2435 / Xiaoning Du #2436 / Harm de Vries #2437 / Leandro Von Werra #2438**（28；论文时 Monash / CSIRO Data61 / SMU / ... / CMU / ServiceNow / Hugging Face〔PDF 首页 26 机构〕；只建档；⚠️ Han Hu #2414〔Monash/CSIRO/SMU〕与既有 #2093 Han Hu〔MSRA，Deformable ConvNets〕同名不同人，未合并；既有 **Naman Jain #175 / Jiawei Liu #1510 / Qian Liu #612 / Niklas Muennighoff #67/#236/#576 / Daniel Fried #1777** 增补 #1252 代表作）；`#1253 TAPAS` → **Jonathan Herzig #2439 / Paweł Krzysztof Nowak #2440 / Thomas Müller #2441 / Francesco Piccinno #2442 / Julian Martin Eisenschlos #2443**（5；论文时 Google Research / Tel-Aviv University〔PDF 首页〕；只建档；⚠️ Thomas Müller #2441〔Google Research〕与既有 #2185 Thomas Müller〔NVIDIA，Instant NGPs〕同名不同人，未合并）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-25 20:0x · r551 · 20:00 时窗）**：作者 **2404** 人（编号最大 **2404**，本轮 **+3**：`#1248 SRCNN` → **Chao Dong #2402 / Xiaoou Tang #2403**（2；论文时 The Chinese University of Hong Kong，Kaiming He 为 Microsoft Research Asia〔PDF 首页〕；只建档 / 只留史〔据公开资料已故〕；既有 **Chen Change Loy #1768 / Kaiming He #24** 增补 #1248 代表作）；`#1249 Evolution Strategies` → **Jonathan Ho #2404**（1；论文时 OpenAI〔PDF 首页〕；只建档；既有 **Tim Salimans #604 / Xi Chen #2117 / Szymon Sidor #2353 / Ilya Sutskever #25** 增补 #1249 代表作）；`#1250 AI safety via debate` → 0 新（既有 **Geoffrey Irving #484 / Paul Christiano #50 / Dario Amodei #462** 增补 #1250 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-25 19:0x · r550 · 19:00 时窗）**：作者 **2401** 人（编号最大 **2401**，本轮 **+5**：`#1245 Show and Tell` → **Alexander Toshev #2397**（1；论文时 Google〔PDF 首页〕；只建档；既有 **Oriol Vinyals #36/#171/#468 / Samy Bengio #486 / Dumitru Erhan #1806** 增补 #1245 代表作）；`#1246 DAgger` → **Stéphane Ross #2398 / Geoffrey J. Gordon #2399 / J. Andrew Bagnell #2400**（3；论文时 Carnegie Mellon University〔PDF 首页〕；只建档）；`#1247 Inception-v4 / Inception-ResNet` → **Alex Alemi #2401**（1；论文时 Google Inc.〔PDF 首页〕；只建档；既有 **Christian Szegedy #102 / Sergey Ioffe #101 / Vincent Vanhoucke #606** 增补 #1247 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
@@ -692,7 +693,7 @@
 |:--|:--|
 | 姓名 | Denny Zhou |
 | 机构 | **Google DeepMind**（Self-Debug `2304.05128` 末位；CoT `2201.11903` 末位；Google 系推理 / 思维链方向长期主导者） |
-| 代表论文 | Chain-of-Thought（`2201.11903`，末位作者）· Teaching Large Language Models to Self-Debug（`2304.05128`，B 轨 **#543**，末位作者）· **Large Language Models Cannot Self-Correct Reasoning Yet**（`2310.01798`，B 轨 **#1175** 末位；ICLR 2024）· 推理 / 思维链系列 |
+| 代表论文 | Chain-of-Thought（`2201.11903`，末位作者）· Teaching Large Language Models to Self-Debug（`2304.05128`，B 轨 **#543**，末位作者）· **Large Language Models Cannot Self-Correct Reasoning Yet**（`2310.01798`，B 轨 **#1175** 末位；ICLR 2024）· **MobileBERT: a Compact Task-Agnostic BERT for Resource-Limited Devices**（**#1255** 末位；arXiv:2004.02984v2 / ACL 2020）· 推理 / 思维链系列 |
 | 邮箱 | **PDF 首页单源** `dennyzhou@google.com`（2026-12-01 18:0x 由 Self-Debug arXiv PDF `2304.05128v2` 首页明文 `{xinyunchen,schaerli,dennyzhou}@google.com` 补记；未用猜测地址） |
 | 主页 | <https://dennyzhou.github.io>（`200` / 50,918 B；页面为论文列表，无 `mailto:` / 社交链接） |
 | X 账号 | **未找到 X** |
@@ -6146,7 +6147,7 @@
 |:--|:--|
 | 姓名 | Michael Auli（英文姓名 ⇒ `语言=英文`） |
 | 机构 | **Facebook AI Research**（GLU 发表时；X bio 自述 `Research Scientist @FacebookAI`） |
-| 代表论文 | **Language Modeling with Gated Convolutional Networks**（`1612.08083`，B 轨 #448，三作）· wav2vec 2.0 系列 · **data2vec: A General Framework for Self-supervised Learning in Speech, Vision and Language**（**#1163** 末位；arXiv:2202.03555v3 / ICML 2022） |
+| 代表论文 | **Language Modeling with Gated Convolutional Networks**（`1612.08083`，B 轨 #448，三作）· wav2vec 2.0 系列 · **data2vec: A General Framework for Self-supervised Learning in Speech, Vision and Language**（**#1163** 末位；arXiv:2202.03555v3 / ICML 2022）· **Convolutional Sequence to Sequence Learning**（**#1254** 二作；arXiv:1705.03122v3 / ICML 2017） |
 | 邮箱 | **无公开邮箱**（本人主页 `michaelauli.github.io` `200` / 42,808 B 内仅有模板占位 `1st.last@gmail.com` ⇒ 不采用、不猜） |
 | 主页 | <https://michaelauli.github.io/>（`200` / 42,808 B） |
 | X 账号 | **`@MichaelAuli`**（本人主页 `href` 外链 `twitter.com/michaelauli` + 代理抓 `x.com/michaelauli` `200` / 168,407 B，`og:title` = `Michael Auli (@MichaelAuli) on X`、bio = `Research Scientist @FacebookAI` ⇒ **双源**） |
@@ -8308,7 +8309,7 @@
 |:--|:--|
 | 姓名 | Han Zhang（`语言=中文(判据=拼音姓名族属 + 美国机构 Rutgers/Google；具体汉字未逐字核，不臆造)`） |
 | 机构 | **Rutgers University · Google Brain**（SAGAN `1805.08318` 一作；PDF 首页「Department of Computer Science, Rutgers University / Google Research, Brain Team」逐字） |
-| 代表论文 | Self-Attention Generative Adversarial Networks（SAGAN，arXiv `1805.08318`，B 轨 **#618**，**一作**，ICML 2019）· FixMatch: Simplifying Semi-Supervised Learning with Consistency and Confidence（**#1140**，末位；arXiv:2001.07685v2 / NeurIPS 2020；PDF 2020 邮箱 `zhanghan@google.com` 与 SAGAN 相同） |
+| 代表论文 | Self-Attention Generative Adversarial Networks（SAGAN，arXiv `1805.08318`，B 轨 **#618**，**一作**，ICML 2019）· FixMatch: Simplifying Semi-Supervised Learning with Consistency and Confidence（**#1140**，末位；arXiv:2001.07685v2 / NeurIPS 2020；PDF 2020 邮箱 `zhanghan@google.com` 与 SAGAN 相同）· **MaskGIT: Masked Generative Image Transformer**（**#1256** 二作；arXiv:2202.04200v1 / CVPR 2022；OpenAlex 作者 ID A5100399257 与 SAGAN 一致 ⇒ 归并） |
 | 邮箱 | **A 级** `zhanghan@google.com`（SAGAN PDF 首页明文；2026-12-04 21:0x 复核 PDF `200` / 6,338,711 B / `%PDF-` / `pdftotext` 5,369 词） |
 | 主页 | **未验证**（不臆造） |
 | X 账号 | **未找到 X**（同名人多、未定位强绑定本人 handle ⇒ 不猜） |
@@ -22745,7 +22746,7 @@
 |:--|:--|
 | 姓名 | Yiming Yang（`语言=中文(判据=拼音姓名族属 + 论文时 CMU；未发信)`） |
 | 机构 | 论文时 **Carnegie Mellon University**〔PDF 首页〕 |
-| 代表论文 | DARTS: Differentiable Architecture Search（**#1083** 三作；ICLR 2019，arXiv:1806.09055v2） |
+| 代表论文 | DARTS: Differentiable Architecture Search（**#1083** 三作；ICLR 2019，arXiv:1806.09055v2）· **MobileBERT: a Compact Task-Agnostic BERT for Resource-Limited Devices**（**#1255** 五作；arXiv:2004.02984v2 / ACL 2020） |
 | 邮箱 | PDF 首页明文 `yiming@cs.cmu.edu`〔2018 旧邮箱〕；`https://www.cs.cmu.edu/~yiming/` 本轮 `000` ⇒ 只建档 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -32766,3 +32767,159 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：TAPAS 末位 / 表格解析模型与预训练 → serves **data / harness / pretrain / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2004.02349v1` 404）。 |
+
+### 2444. Jonas Gehring（待跟踪（只建档）· ConvS2S #1254 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jonas Gehring（`语言=德语称谓问候+英文正文(判据=德语姓名族属 Gehring + Facebook AI Research 机构)；未发信`） |
+| 机构 | 论文时 Facebook AI Research〔PDF 首页〕；现况未核 |
+| 代表论文 | Convolutional Sequence to Sequence Learning（**#1254** 一作；arXiv:1705.03122v3 / ICML 2017） |
+| 邮箱 | PDF 首页未见个人明文邮箱（不猜）；未找到 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ConvS2S 一作 / 全卷积 seq2seq 架构 → serves **pretrain / SLM / zhulong / harness / data**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/1705.03122v1` 404）。 |
+
+### 2445. David Grangier（待跟踪（只建档）· ConvS2S #1254 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | David Grangier（`语言=法语称谓问候+英文正文(判据=法语姓名族属 Grangier + Facebook AI Research 机构)；未发信`） |
+| 机构 | 论文时 Facebook AI Research〔PDF 首页〕；现况未核 |
+| 代表论文 | Convolutional Sequence to Sequence Learning（**#1254** 三作；arXiv:1705.03122v3 / ICML 2017） |
+| 邮箱 | PDF 首页未见个人明文邮箱（不猜）；未找到 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ConvS2S 三作 / 全卷积 seq2seq 与位置嵌入 → serves **pretrain / SLM / zhulong / data**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/1705.03122v1` 404）。 |
+
+### 2446. Denis Yarats（待跟踪（只建档）· ConvS2S #1254 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Denis Yarats（`语言=俄语称谓问候+英文正文(判据=俄语/东欧姓名族属 Yarats + Facebook AI Research 机构)；未发信`） |
+| 机构 | 论文时 Facebook AI Research〔PDF 首页〕；现况未核 |
+| 代表论文 | Convolutional Sequence to Sequence Learning（**#1254** 四作；arXiv:1705.03122v3 / ICML 2017） |
+| 邮箱 | PDF 首页未见个人明文邮箱（不猜）；未找到 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ConvS2S 四作 / 序列建模与优化 → serves **pretrain / SLM / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/1705.03122v1` 404）。 |
+
+### 2447. Yann N. Dauphin（待跟踪（只建档）· ConvS2S #1254 末位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yann N. Dauphin（`语言=法语称谓问候+英文正文(判据=法语姓名族属 Yann/Dauphin + Facebook AI Research 机构)；未发信`） |
+| 机构 | 论文时 Facebook AI Research〔PDF 首页〕；现况未核 |
+| 代表论文 | Convolutional Sequence to Sequence Learning（**#1254** 末位；arXiv:1705.03122v3 / ICML 2017） |
+| 邮箱 | PDF 首页未见个人明文邮箱（不猜）；未找到 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ConvS2S 末位 / GLU 门控与残差 → serves **pretrain / SLM / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/1705.03122v1` 404）。 |
+
+### 2448. Zhiqing Sun（待跟踪（只建档）· MobileBERT #1255 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhiqing Sun（`语言=中文(判据=拼音姓名族属 Zhiqing Sun + Carnegie Mellon University 机构)；未发信`） |
+| 机构 | 论文时 Carnegie Mellon University（论文期间在 Google Brain 实习）〔PDF 首页〕；现况未核 |
+| 代表论文 | MobileBERT: a Compact Task-Agnostic BERT for Resource-Limited Devices（**#1255** 一作；arXiv:2004.02984v2 / ACL 2020） |
+| 邮箱 | PDF 首页明文 `zhiqings@cs.cmu.edu`（2020 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：MobileBERT 一作 / bottleneck BERT 压缩与蒸馏 → serves **SLM / pretrain / harness / zhulong / data**；未发信：仅旧邮箱 + 无 xianlun 中文版（`/abs/2004.02984v1` 404）。 |
+
+### 2449. Hongkun Yu（待跟踪（只建档）· MobileBERT #1255 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hongkun Yu（`语言=中文(判据=拼音姓名族属 Hongkun Yu + Google Brain 机构)；未发信`） |
+| 机构 | 论文时 Google Brain〔PDF 首页〕；现况未核 |
+| 代表论文 | MobileBERT: a Compact Task-Agnostic BERT for Resource-Limited Devices（**#1255** 二作；arXiv:2004.02984v2 / ACL 2020） |
+| 邮箱 | PDF 首页明文 `hongkuny@google.com`（2020 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：MobileBERT 二作 / 知识迁移与预训练 → serves **SLM / pretrain / harness / zhulong**；未发信：仅旧邮箱 + 无 xianlun 中文版（`/abs/2004.02984v1` 404）。 |
+
+### 2450. Xiaodan Song（待跟踪（只建档）· MobileBERT #1255 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xiaodan Song（`语言=中文(判据=拼音姓名族属 Xiaodan Song + Google Brain 机构)；未发信`） |
+| 机构 | 论文时 Google Brain〔PDF 首页〕；现况未核 |
+| 代表论文 | MobileBERT: a Compact Task-Agnostic BERT for Resource-Limited Devices（**#1255** 三作；arXiv:2004.02984v2 / ACL 2020） |
+| 邮箱 | PDF 首页明文 `xiaodansong@google.com`（2020 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：MobileBERT 三作 / 模型压缩与部署 → serves **SLM / pretrain / harness**；未发信：仅旧邮箱 + 无 xianlun 中文版（`/abs/2004.02984v1` 404）。 |
+
+### 2451. Renjie Liu（待跟踪（只建档）· MobileBERT #1255 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Renjie Liu（`语言=中文(判据=拼音姓名族属 Renjie Liu + Google Brain 机构)；未发信`） |
+| 机构 | 论文时 Google Brain〔PDF 首页〕；现况未核 |
+| 代表论文 | MobileBERT: a Compact Task-Agnostic BERT for Resource-Limited Devices（**#1255** 四作；arXiv:2004.02984v2 / ACL 2020） |
+| 邮箱 | PDF 首页明文 `renjieliu@google.com`（2020 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：MobileBERT 四作 / 蒸馏与移动端推理 → serves **SLM / pretrain / harness**；未发信：仅旧邮箱 + 无 xianlun 中文版（`/abs/2004.02984v1` 404）。 |
+
+### 2452. Huiwen Chang（待跟踪（只建档）· MaskGIT #1256 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Huiwen Chang（`语言=中文(判据=拼音姓名族属 Huiwen Chang + Google Research 机构)；未发信`） |
+| 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
+| 代表论文 | MaskGIT: Masked Generative Image Transformer（**#1256** 一作；arXiv:2202.04200v1 / CVPR 2022） |
+| 邮箱 | PDF 首页未见个人明文邮箱（不猜）；未找到 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：MaskGIT 一作 / 双向 Transformer + MVTM + 并行迭代解码 → serves **vision / zhulong / harness / data / pretrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2202.04200v1` 404）。 |
+
+### 2453. Lu Jiang（待跟踪（只建档）· MaskGIT #1256 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Lu Jiang（`语言=中文(判据=拼音姓名族属 Lu Jiang + Google Research 机构)；未发信`） |
+| 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
+| 代表论文 | MaskGIT: Masked Generative Image Transformer（**#1256** 三作；arXiv:2202.04200v1 / CVPR 2022） |
+| 邮箱 | PDF 首页未见个人明文邮箱（不猜）；未找到 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：MaskGIT 三作 / 掩码调度与生成评测 → serves **vision / zhulong / harness / data / pretrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2202.04200v1` 404）。 |
+
+### 2454. Ce Liu（待跟踪（只建档）· MaskGIT #1256 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ce Liu（`语言=中文(判据=拼音姓名族属 Ce Liu + Google Research 机构)；未发信`） |
+| 机构 | 论文时 Google Research〔PDF 首页〕；PDF 脚注现所属 Microsoft Azure AI；现况未核 |
+| 代表论文 | MaskGIT: Masked Generative Image Transformer（**#1256** 四作；arXiv:2202.04200v1 / CVPR 2022） |
+| 邮箱 | PDF 首页未见个人明文邮箱（不猜）；未找到 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：MaskGIT 四作 / 图像生成与视觉表示 → serves **vision / zhulong / harness / pretrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2202.04200v1` 404）。 |
+
+### 2455. William T. Freeman（待跟踪（只建档）· MaskGIT #1256 末位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | William T. Freeman（`语言=英文(判据=英文姓名族属 William T. Freeman + Google Research 机构)；未发信`） |
+| 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
+| 代表论文 | MaskGIT: Masked Generative Image Transformer（**#1256** 末位；arXiv:2202.04200v1 / CVPR 2022） |
+| 邮箱 | PDF 首页未见个人明文邮箱（不猜）；未找到 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：MaskGIT 末位 / 视觉生成与计算摄影 → serves **vision / zhulong / harness**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2202.04200v1` 404）。 |
