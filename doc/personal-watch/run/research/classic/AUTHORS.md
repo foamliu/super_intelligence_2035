@@ -6,6 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-25 17:0x · r548 · 17:00 时窗）**：作者 **2394** 人（编号最大 **2394**，本轮 **+10**：`#1239 Conditional Image Generation with PixelCNN Decoders` → **Nal Kalchbrenner #2385 / Lasse Espeholt #2386**（2；论文时 Google DeepMind〔PDF 首页〕；只建档；既有 **Aäron van den Oord #391 / Oriol Vinyals #36/#171/#468 / Alex Graves #408 / Koray Kavukcuoglu #31** 增补 #1239 代表作）；`#1240 SegNet` → **Vijay Badrinarayanan #2387 / Alex Kendall #2388 / Roberto Cipolla #2389**（3；论文时 University of Cambridge〔PDF 首页〕；只建档）；`#1241 Large Scale Distributed Deep Networks（DistBelief）` → **Mark Z. Mao #2390 / Marc'Aurelio Ranzato #2391 / Andrew Senior #2392 / Ke Yang #2393 / Kai Chen #2394**（5；论文时 Google Inc., Mountain View〔PDF 首页〕；只建档；Kai Chen #2394 与 #551 Shanghai AI Lab Kai Chen 同名不同机构，勿合并；既有 **Jeffrey Dean #883/#919 / Greg Corrado #2080 / Rajat Monga #1162 / Matthieu Devin #1159 / Quoc V. Le #247/#446 / Paul Tucker #1166 / Andrew Y. Ng #965** 增补 #1241 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
+
 > **当前计数（2026-12-25 16:0x · r547 · 16:00 时窗）**：作者 **2384** 人（编号最大 **2384**，本轮 **+9**：`#1236 TensorFlow（白皮书）` → **Ashish Agarwal #2376 / Eugene Brevdo #2377 / Craig Citro #2378 / Andrew Harp #2379 / Dan Mané #2380 / Mike Schuster #2381 / Fernanda Viégas #2382 / Martin Wattenberg #2383**（8；论文时 Google Research〔PDF 首页；40 作者〕；只建档；既有 **Martín Abadi #1154 / Paul Barham #1155 / Zhifeng Chen #1157 / Andy Davis #1158 / Jeffrey Dean #883/#919 / Matthieu Devin #1159 / Sanjay Ghemawat #884/#920 / Ian Goodfellow #98 / Geoffrey Irving #484 / Michael Isard #1055 / Yangqing Jia #467 / Rafal Józefowicz #2346 / Łukasz Kaiser #358 / Manjunath Kudlur #1160 / Josh Levenberg #1161 / Rajat Monga #1162 / Sherry Moore #1163 / Derek G. Murray #1164 / Chris Olah #578 / Jonathon Shlens #605 / Benoit Steiner #1165 / Ilya Sutskever #25 / Kunal Talwar #1336 / Paul Tucker #1166 / Vincent Vanhoucke #606 / Vijay Vasudevan #1167 / Oriol Vinyals #36/#171/#468 / Pete Warden #1168 / Martin Wicke #1169 / Yuan Yu #1057 / Xiaoqiang Zheng #1170 / Greg Corrado #2080** 增补 #1236 代表作）；`#1237 Rethinking ImageNet Pre-training` → 0 新作者（既有 **Kaiming He #24 / Ross Girshick #271 / Piotr Dollár #2231** 增补 #1237 代表作）；`#1238 Dataset Distillation` → **Tongzhou Wang #2384**（1；论文时 Facebook AI Research / MIT CSAIL〔PDF 首页〕；只建档；既有 **Jun-Yan Zhu #393 / Antonio Torralba #2074 / Alexei A. Efros #404** 增补 #1238 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 
 > **当前计数（2026-12-25 15:0x · r546 · 15:00 时窗）**：作者 **2375** 人（编号最大 **2375**，本轮 **+14**：`#1233 Mesh-TensorFlow` → **Youlong Cheng #2362 / Dustin Tran #2363 / Penporn Koanantakool #2364 / Peter Hawkins #2365 / Mingsheng Hong #2366 / Ryan Sepassi #2367**（6；论文时 Google Brain〔PDF 首页〕；只建档；既有 **Noam Shazeer #4/#356 / Niki Parmar #5 / Ashish Vaswani #3 / HyoukJoong Lee #2299 / Cliff Young #1268 / Blake Hechtman #2300** 增补 #1233 代表作）；`#1234 CodeGen` → **Bo Pang #2368 / Hiroaki Hayashi #2369 / Lifu Tu #2370 / Huan Wang #2371 / Yingbo Zhou #2372 / Silvio Savarese #2373**（6；论文时 Salesforce Research〔PDF 首页〕；只建档；既有 **Erik Nijkamp #400 / Caiming Xiong #312** 增补 #1234 代表作）；`#1235 Curiosity-driven Exploration（ICM）` → **Deepak Pathak #2374 / Pulkit Agrawal #2375**（2；论文时 UC Berkeley〔PDF 首页〕；只建档；既有 **Alexei A. Efros #404 / Trevor Darrell #508** 增补 #1235 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
@@ -868,7 +870,7 @@
 |:--|:--|
 | 姓名 | Koray Kavukcuoglu |
 | 机构 | **Google DeepMind**（SVP）· Google 首席 AI 架构师 |
-| 代表论文 | DQN（Nature 2015，**二作**）· 早期 CNN 特征学习（NIPS 2013）· **Matching Networks for One Shot Learning**（**#1126** 四作；NeurIPS 2016 29:3637–3645，arXiv:1606.04080v2）；**Spatial Transformer Networks**（**#1203** 四作；NIPS 2015，arXiv:1506.02025v3） · **Population Based Training of Neural Networks（#1232，十二作；arXiv:1711.09846v2；论文时 DeepMind）** |
+| 代表论文 | DQN（Nature 2015，**二作**）· 早期 CNN 特征学习（NIPS 2013）· **Matching Networks for One Shot Learning**（**#1126** 四作；NeurIPS 2016 29:3637–3645，arXiv:1606.04080v2）；**Spatial Transformer Networks**（**#1203** 四作；NIPS 2015，arXiv:1506.02025v3） · **Population Based Training of Neural Networks（#1232，十二作；arXiv:1711.09846v2；论文时 DeepMind）** | · **Conditional Image Generation with PixelCNN Decoders（#1239，六作/末位；arXiv:1606.05328v2；NeurIPS 2016；论文时 Google DeepMind）**
 | 邮箱 | **未找到**（无公开个人邮箱） |
 | 主页 | 未找到 |
 | X 账号 | **@koraykv**（核验：X 页 `og:description` = `SVP, Google DeepMind / Chief AI Architect, Google.`；`HTTP 200`） |
@@ -935,7 +937,7 @@
 |:--|:--|
 | 姓名 | Oriol Vinyals |
 | 机构 | **Discovery Loop**（联合创始人 & CTO，X bio 自述）· **224 Ventures** 合伙人；发表时 Google DeepMind VP、Gemini TL（1.0–4.0） |
-| 代表论文 | Sequence to Sequence Learning（arXiv `1409.3215`，二作）· Gemini（arXiv `2312.11805`，Gemini TL）· AlphaStar（X bio 自述参与）· **Matching Networks for One Shot Learning**（**#1126** 一作；NeurIPS 2016 29:3637–3645，arXiv:1606.04080v2） · **Population Based Training of Neural Networks（#1232，七作；arXiv:1711.09846v2；论文时 DeepMind）** · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，三十五作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** |
+| 代表论文 | Sequence to Sequence Learning（arXiv `1409.3215`，二作）· Gemini（arXiv `2312.11805`，Gemini TL）· AlphaStar（X bio 自述参与）· **Matching Networks for One Shot Learning**（**#1126** 一作；NeurIPS 2016 29:3637–3645，arXiv:1606.04080v2） · **Population Based Training of Neural Networks（#1232，七作；arXiv:1711.09846v2；论文时 DeepMind）** · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，三十五作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** | · **Conditional Image Generation with PixelCNN Decoders（#1239，三作；arXiv:1606.05328v2；NeurIPS 2016；论文时 Google DeepMind）**
 | 邮箱 | **未找到**（`research.google/people/oriolvinyals/` 实测 `404`；无个人主页可核 ⇒ 不发信） |
 | 主页 | 未找到（同上） |
 | X 账号 | **@OriolVinyalsML**（`200`；bio = `Co-founder & CTO of Discovery Loop; Partner, 224 Ventures / Past: Google DeepMind VP, Gemini TL (1.0 to 4.0), Alpha{Fold,Star,Code}, seq2seq, distillation` ⇒ 与 seq2seq / Gemini 作者身份一致） |
@@ -3010,7 +3012,7 @@
 |:--|:--|
 | 姓名 | Oriol Vinyals（加泰罗尼亚语姓名 ⇒ 西班牙语称谓问候 + 英文正文） |
 | 机构 | **Google DeepMind（VP / Distinguished Researcher）**（AlphaCode 末位作者，B 轨 #183；机构取自论文署名与 X bio 常述，本表未逐字核 bio） |
-| 代表论文 | **Competition-Level Code Generation with AlphaCode**（arXiv `2203.07814`，Science 2022，末位）· seq2seq / AlphaStar / Gemini 系列 · **Population Based Training of Neural Networks（#1232，七作；arXiv:1711.09846v2；论文时 DeepMind）** · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，三十五作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** |
+| 代表论文 | **Competition-Level Code Generation with AlphaCode**（arXiv `2203.07814`，Science 2022，末位）· seq2seq / AlphaStar / Gemini 系列 · **Population Based Training of Neural Networks（#1232，七作；arXiv:1711.09846v2；论文时 DeepMind）** · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，三十五作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** | · **Conditional Image Generation with PixelCNN Decoders（#1239，三作；arXiv:1606.05328v2；NeurIPS 2016；论文时 Google DeepMind）**
 | 邮箱 | **未找到公开邮箱**（`oriolvinyals.com` 实测为**同名西班牙治疗师**站点 ⇒ 已丢弃，🚫 不据此建档） |
 | 主页 | 未找到（同名站点假阳性，见上） |
 | X 账号 | **`@OriolVinyalsML`**（**单源**：`x.com/OriolVinyalsML` `200` / 169,237 B，`og:title` = `Oriol Vinyals (@OriolVinyalsML) on X`；⚠️ 未取到 `og:description`/主页链接做第二源 ⇒ **不计入「X 已核验」计数**，🚫 不当作已 follow） |
@@ -4002,7 +4004,7 @@
 |:--|:--|
 | 姓名 | Quoc V. Le（越南裔，机构美国 ⇒ 英文） |
 | 机构 | **Google DeepMind**（Gemini 团队；Transformer-XL 末位作者，署名时属 Google Brain） |
-| 代表论文 | **Transformer-XL**（`1901.02860`，B 轨 #265 末位作者）· Natural Questions（**#1134** 十七作；TACL 7:453–466，2019）· **Self-training with Noisy Student improves ImageNet classification**（`1911.04252`，B 轨 **#1169** 末位；CVPR 2020）· **EfficientDet: Scalable and Efficient Object Detection**（`1911.09070`，B 轨 **#1173** 末位；CVPR 2020）· seq2seq / Neural Architecture Search / T5 系列 · **Mixture-of-Experts with Expert Choice Routing（#1197，九作；arXiv:2202.09368v2 / NeurIPS 2022）** |
+| 代表论文 | **Transformer-XL**（`1901.02860`，B 轨 #265 末位作者）· Natural Questions（**#1134** 十七作；TACL 7:453–466，2019）· **Self-training with Noisy Student improves ImageNet classification**（`1911.04252`，B 轨 **#1169** 末位；CVPR 2020）· **EfficientDet: Scalable and Efficient Object Detection**（`1911.09070`，B 轨 **#1173** 末位；CVPR 2020）· seq2seq / Neural Architecture Search / T5 系列 · **Mixture-of-Experts with Expert Choice Routing（#1197，九作；arXiv:2202.09368v2 / NeurIPS 2022）** | · **Large Scale Distributed Deep Networks（DistBelief；#1241，六作；NIPS 2012 pp.1223–1231；论文时 Google Inc.）**
 | 邮箱 | **qvl@google.com** / **C**（**2019 年论文 ar5iv 作者块**明文；⚠️ 未在现行个人 / 机构页复核，按 C 级记，发信前必须先找 A/B 级地址） |
 | 主页 | **未找到可核现行个人主页**（本轮未取到；🚫 不猜） |
 | X 账号 | **未找到**（🚫 不猜） |
@@ -5826,7 +5828,7 @@
 |:--|:--|
 | 姓名 | Aäron van den Oord（`语言=英文(判据=荷兰语姓名族属 + 英国 DeepMind 机构；如需发信按「荷兰语称谓 + 英文正文」，当前无邮箱不发)`） |
 | 机构 | **Google DeepMind**（X bio 自述 GenMedia lead；WaveNet / PixelRNN 发表时 DeepMind） |
-| 代表论文 | **WaveNet: A Generative Model for Raw Audio**（`1609.03499`，B 轨 #424，一作）· **Pixel Recurrent Neural Networks**（`1601.06759`，B 轨 #425，一作） |
+| 代表论文 | **WaveNet: A Generative Model for Raw Audio**（`1609.03499`，B 轨 #424，一作）· **Pixel Recurrent Neural Networks**（`1601.06759`，B 轨 #425，一作） | · **Conditional Image Generation with PixelCNN Decoders（#1239，一作；arXiv:1606.05328v2；NeurIPS 2016；论文时 Google DeepMind）**
 | 邮箱 | **未找到**（无本人主页；未定位可核明文地址 ⇒ 🚫 不猜、不发信） |
 | 主页 | **未找到** |
 | X 账号 | **`@avdnoord`**（代理抓 `x.com/avdnoord` `200` / 183,301 B，`og:title` = `Aäron van den Oord (@avdnoord) on X`、`og:description` = `GenMedia lead at DeepMind: Gemini Omni, Veo, Genie, Nano Banana.` ⇒ **单源**（无本人主页外链二次核）⇒ **不计入已核验**，仅登记待核） |
@@ -6047,7 +6049,7 @@
 |:--|:--|
 | 姓名 | Alex Graves（英国姓名 ⇒ `语言=英文`） |
 | 机构 | **University of Toronto**（现职，Computer Science 教授）· **DeepMind**（NTM 论文发表时） |
-| 代表论文 | **Neural Turing Machines**（`1410.5401`，B 轨 #442，一作）· Connectionist Temporal Classification（CTC，**#1053** 一作，ICML 2006 / DOI `10.1145/1143844.1143891`） |
+| 代表论文 | **Neural Turing Machines**（`1410.5401`，B 轨 #442，一作）· Connectionist Temporal Classification（CTC，**#1053** 一作，ICML 2006 / DOI `10.1145/1143844.1143891`） | · **Conditional Image Generation with PixelCNN Decoders（#1239，五作；arXiv:1606.05328v2；NeurIPS 2016；论文时 Google DeepMind）**
 | 邮箱 | **`graves@cs.toronto.edu`**（本人当前主页 <https://www.cs.utoronto.ca/~graves/> `HTTP 200` / **10,166 B**，页内 `mailto:graves@cs.toronto.edu`；**A 级**） |
 | 主页 | <https://www.cs.utoronto.ca/~graves/>（`200` / 10,166 B） |
 | X 账号 | **未找到 X**（本人主页只挂 `mailto:`，无 X/Twitter 外链；不猜） |
@@ -6543,7 +6545,7 @@
 |:--|:--|
 | 姓名 | Quoc V. Le（越南姓名族属；机构美国 ⇒ 英文兜底） |
 | 机构 | **Discovery Loop**（联合创始人；前 Google Fellow） |
-| 代表论文 | **Neural Architecture Search with Reinforcement Learning**（2016 预印本，末位/资深作者，B 轨 **#479**）· Natural Questions（**#1134** 十七作；TACL 7:453–466，2019）· **Self-training with Noisy Student improves ImageNet classification**（`1911.04252`，B 轨 **#1169** 末位；CVPR 2020）· **EfficientDet: Scalable and Efficient Object Detection**（`1911.09070`，B 轨 **#1173** 末位；CVPR 2020）· 大规模语言模型 / AutoML 方向 · **Mixture-of-Experts with Expert Choice Routing（#1197，九作；arXiv:2202.09368v2 / NeurIPS 2022）** |
+| 代表论文 | **Neural Architecture Search with Reinforcement Learning**（2016 预印本，末位/资深作者，B 轨 **#479**）· Natural Questions（**#1134** 十七作；TACL 7:453–466，2019）· **Self-training with Noisy Student improves ImageNet classification**（`1911.04252`，B 轨 **#1169** 末位；CVPR 2020）· **EfficientDet: Scalable and Efficient Object Detection**（`1911.09070`，B 轨 **#1173** 末位；CVPR 2020）· 大规模语言模型 / AutoML 方向 · **Mixture-of-Experts with Expert Choice Routing（#1197，九作；arXiv:2202.09368v2 / NeurIPS 2022）** | · **Large Scale Distributed Deep Networks（DistBelief；#1241，六作；NIPS 2012 pp.1223–1231；论文时 Google Inc.）**
 | 邮箱 | **B 级** `quoc.leviet@gmail.com`（本人 2013 斯坦福主页 <https://cs.stanford.edu/~quocle/> `HTTP 200` / 7,964 B，页内反爬式明文「someone=quoc.leviet, somewhere=gmail.com」还原；**页面停在 2013 ⇒ 时效存疑、不发信**） |
 | 主页 | <https://cs.stanford.edu/~quocle/>（`200` / 7,964 B，2013 版；`research.google` 个人页 `404`） |
 | X 账号 | **`@quocleix`**（**单源待核**：代理抓 `x.com/quocleix` `200` / 180,818 B，`og:title` = `Quoc Le (@quocleix) on X`、bio = `Co-founder of Discovery Loop. Former Google Fellow.`；本人可核主页无 X 外链 ⇒ 不计入已核验） |
@@ -6830,7 +6832,7 @@
 |:--|:--|
 | 姓名 | Oriol Vinyals（加泰罗尼亚/西班牙姓名族属 ⇒ 英文兜底） |
 | 机构 | **Google DeepMind**（论文 2015 时为 Google Brain；现职以 Google DeepMind 记，未臆造具体头衔） |
-| 代表论文 | **Pointer Networks**（2015，B 轨 **#502**，arXiv `1506.03134`，**一作**；NeurIPS 2015）· 亦为 **Sequence to Sequence Learning**（2014，arXiv `1409.3215`）合著者 · **Population Based Training of Neural Networks（#1232，七作；arXiv:1711.09846v2；论文时 DeepMind）** · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，三十五作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** |
+| 代表论文 | **Pointer Networks**（2015，B 轨 **#502**，arXiv `1506.03134`，**一作**；NeurIPS 2015）· 亦为 **Sequence to Sequence Learning**（2014，arXiv `1409.3215`）合著者 · **Population Based Training of Neural Networks（#1232，七作；arXiv:1711.09846v2；论文时 DeepMind）** · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，三十五作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** | · **Conditional Image Generation with PixelCNN Decoders（#1239，三作；arXiv:1606.05328v2；NeurIPS 2016；论文时 Google DeepMind）**
 | 邮箱 | **未公开**（未取得 A/B 级明文地址；🚫 不臆造） |
 | 主页 | **未定位**（未找到其现行个人主页明文；🚫 不臆造） |
 | X 账号 | **`@OriolVinyalsML`**（`x.com/OriolVinyalsML` `HTTP 200`；`og:title`=`Oriol Vinyals (@OriolVinyalsML) on X`，姓名逐字精确匹配；⚠️ 未拿到 bio、亦无本人主页外链二次核 ⇒ **单源、待核**，不计入已核验） |
@@ -12230,7 +12232,7 @@
 |:--|:--|
 | 姓名 | Jeffrey Dean（`语言=英文(判据=英语姓名族属+美国机构)`） |
 | 机构 | **Google**（论文时，2004；后 Google DeepMind） |
-| 代表论文 | MapReduce（OSDI '04 / CACM 2008，**#814**，一作）；TensorFlow 等（未逐条收录） · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，九作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** |
+| 代表论文 | MapReduce（OSDI '04 / CACM 2008，**#814**，一作）；TensorFlow 等（未逐条收录） · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，九作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** | · **Large Scale Distributed Deep Networks（DistBelief；#1241，一作；NIPS 2012 pp.1223–1231；论文时 Google Inc.）**
 | 邮箱 | 未找到（无本机可访问的 A 级明文现行邮箱 ⇒ 不猜） |
 | 主页 | 未找到 |
 | X 账号 | 未找到 X（不猜；不凭知名 handle 臆断） |
@@ -12698,7 +12700,7 @@
 |:--|:--|
 | 姓名 | Jeffrey Dean（`语言=英文(判据=英语姓名族属 + 美国 Google)`） |
 | 机构 | **Google**（Spanner 作者之一；MapReduce/BigTable 等系统工作著名） |
-| 代表论文 | Spanner（**#828**）· MapReduce（**#814**） · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，九作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** |
+| 代表论文 | Spanner（**#828**）· MapReduce（**#814**） · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，九作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** | · **Large Scale Distributed Deep Networks（DistBelief；#1241，一作；NIPS 2012 pp.1223–1231；论文时 Google Inc.）**
 | 邮箱 | 未找到 A 级明文邮箱（Google 员工无公开个人邮箱；不猜） |
 | 主页 | 未核到本人独立主页 |
 | X 账号 | **`@JeffDean`**（`HTTP 200`，2026-12-13；账号公认属本人，未逐字核 bio） |
@@ -13296,7 +13298,7 @@
 |:--|:--|
 | 姓名 | Andrew Y. Ng（姓名族属属英文（华人家庭，英文常用名）⇒ 英文；无汉字明文） |
 | 机构 | **Stanford University**（adjunct）+ Landing AI / DeepLearning.AI（据 OpenAlex #850 二作） |
-| 代表论文 | Latent Dirichlet Allocation（**#850**，二作）；深度学习课程等 |
+| 代表论文 | Latent Dirichlet Allocation（**#850**，二作）；深度学习课程等 | · **Large Scale Distributed Deep Networks（DistBelief；#1241，十二作；NIPS 2012 pp.1223–1231；论文时 Google Inc.）**
 | 邮箱 | 主页 `andrewng.org` 本轮 `200`，未检到 A 级明文邮箱 ⇒ 不猜、暂不发信 |
 | 主页 | <https://www.andrewng.org/>（`200`） |
 | X 账号 | 未找到 X（不猜） |
@@ -15817,7 +15819,7 @@
 |:--|:--|
 | 姓名 | Matthieu Devin（`语言=英文(判据=法语姓名族属 + 美国机构 Google Brain；法语问候未做，英文兜底)`） |
 | 机构 | 论文时 Google Brain（OSDI PDF / OpenAlex 署名） |
-| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，七作） · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，十作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** |
+| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，七作） · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，十作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** | · **Large Scale Distributed Deep Networks（DistBelief；#1241，五作；NIPS 2012 pp.1223–1231；论文时 Google Inc.）**
 | 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
 | 主页 | 未找到（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -15856,7 +15858,7 @@
 |:--|:--|
 | 姓名 | Rajat Monga（`语言=英文(判据=印度裔姓名族属 + 美国机构 Google Brain)`） |
 | 机构 | 论文时 Google Brain（OSDI PDF / OpenAlex 署名） |
-| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，十三作） · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，二十二作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** |
+| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，十三作） · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，二十二作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** | · **Large Scale Distributed Deep Networks（DistBelief；#1241，三作；NIPS 2012 pp.1223–1231；论文时 Google Inc.）**
 | 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
 | 主页 | 未找到（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -15908,7 +15910,7 @@
 |:--|:--|
 | 姓名 | Paul Tucker（`语言=英文(判据=英语姓名族属 + 美国机构 Google Brain)`） |
 | 机构 | 论文时 Google Brain（OSDI PDF / OpenAlex 署名） |
-| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，十七作） · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，三十一作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** |
+| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，十七作） · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，三十一作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** | · **Large Scale Distributed Deep Networks（DistBelief；#1241，十作；NIPS 2012 pp.1223–1231；论文时 Google Inc.）**
 | 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
 | 主页 | 未找到（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -27898,7 +27900,7 @@
 |:--|:--|
 | 姓名 | Greg Corrado（`语言=英文(判据=英语姓名族属 Greg Corrado + 美国 Google 机构；未发信)`） |
 | 机构 | 论文时 Google Inc.〔PDF 首页〕；现况未核 |
-| 代表论文 | Wide & Deep Learning for Recommender Systems（**#1186** 八作；DLRS 2016，arXiv:1606.07792v1） · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，七作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** |
+| 代表论文 | Wide & Deep Learning for Recommender Systems（**#1186** 八作；DLRS 2016，arXiv:1606.07792v1） · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，七作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** | · **Large Scale Distributed Deep Networks（DistBelief；#1241，二作；NIPS 2012 pp.1223–1231；论文时 Google Inc.）**
 | 邮箱 | PDF 首页仅通讯作者明文 `hengtze@google.com`（2016 旧邮箱，仅记录，不用于联系）；本人无个人明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -31991,3 +31993,132 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：数据集蒸馏：把大训练集压成少量合成样本 + 可学习学习率，固定/随机初始化下均能训练网络 → serves **data / pretrain / SLM / harness / zhulong / posttrain / vision**；未发信：无 xianlun 中文版（`/abs/1811.10959v1` 404）+ PDF 未见明文邮箱（不猜）。 |
+
+### 2385. Nal Kalchbrenner（待跟踪（只建档）· Conditional Image Generation with PixelCNN Decoders #1239 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Nal Kalchbrenner（`语言=英文(判据=丹麦姓名族属 Kalchbrenner + 英国 Google DeepMind 机构；无对应母语栏 ⇒ 英文兜底；未发信)`） |
+| 机构 | 论文时 Google DeepMind〔PDF 首页〕；现况未核 |
+| 代表论文 | Conditional Image Generation with PixelCNN Decoders（**#1239** 二作；arXiv:1606.05328v2；NeurIPS 2016） |
+| 邮箱 | PDF 首页明文 `nalk@google.com`（2016 旧邮箱，仅记录不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：PixelCNN 门控卷积 / 垂直+水平双栈消盲点 / 条件生成 → serves **vision / pretrain / harness / zhulong / data / SLM**；未发信：无 xianlun 中文版（`/abs/1606.05328v1` 404）+ PDF 仅 2016 旧邮箱（不猜）。 |
+### 2386. Lasse Espeholt（待跟踪（只建档）· Conditional Image Generation with PixelCNN Decoders #1239 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Lasse Espeholt（`语言=英文(判据=丹麦姓名族属 Espeholt + 英国 Google DeepMind 机构；无对应母语栏 ⇒ 英文兜底；未发信)`） |
+| 机构 | 论文时 Google DeepMind〔PDF 首页〕；现况未核 |
+| 代表论文 | Conditional Image Generation with PixelCNN Decoders（**#1239** 四作；arXiv:1606.05328v2；NeurIPS 2016） |
+| 邮箱 | PDF 首页明文 `espeholt@google.com`（2016 旧邮箱，仅记录不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：PixelCNN 门控卷积 / 垂直+水平双栈消盲点 / 条件生成 → serves **vision / pretrain / harness / zhulong / data / SLM**；未发信：无 xianlun 中文版（`/abs/1606.05328v1` 404）+ PDF 仅 2016 旧邮箱（不猜）。 |
+
+### 2387. Vijay Badrinarayanan（待跟踪（只建档）· SegNet #1240 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Vijay Badrinarayanan（`语言=英文(判据=印度姓名族属 Badrinarayanan + 英国 University of Cambridge 机构；未发信)`） |
+| 机构 | 论文时 Machine Intelligence Lab, Department of Engineering, University of Cambridge, UK〔PDF 首页〕；现况未核 |
+| 代表论文 | SegNet: A Deep Convolutional Encoder-Decoder Architecture for Image Segmentation（**#1240** 一作；arXiv:1511.00561v3；IEEE TPAMI 39(12):2481–2495，2017） |
+| 邮箱 | PDF 首页明文缩写 `vb292,agk34,cipolla@eng.cam.ac.uk`（展开为 `vb292@eng.cam.ac.uk`；2015/2016 旧邮箱，仅记录不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：SegNet max-pooling indices 上采样 / 1.425M SegNet-Basic / CamVid mIoU 60.10 / 推理内存 1052MB → serves **vision / SLM / harness / zhulong / data / pretrain / designflow**；未发信：无 xianlun 中文版（`/abs/1511.00561v1` 404）+ PDF 仅 2015/2016 旧邮箱（不猜）。 |
+
+### 2388. Alex Kendall（待跟踪（只建档）· SegNet #1240 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alex Kendall（`语言=英文(判据=英语姓名族属 Kendall + 英国 University of Cambridge 机构；未发信)`） |
+| 机构 | 论文时 Machine Intelligence Lab, Department of Engineering, University of Cambridge, UK〔PDF 首页〕；现况未核 |
+| 代表论文 | SegNet: A Deep Convolutional Encoder-Decoder Architecture for Image Segmentation（**#1240** 二作；arXiv:1511.00561v3；IEEE TPAMI 39(12):2481–2495，2017） |
+| 邮箱 | PDF 首页明文缩写 `vb292,agk34,cipolla@eng.cam.ac.uk`（展开为 `agk34@eng.cam.ac.uk`；2015/2016 旧邮箱，仅记录不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：SegNet max-pooling indices 上采样 / 1.425M SegNet-Basic / CamVid mIoU 60.10 / 推理内存 1052MB → serves **vision / SLM / harness / zhulong / data / pretrain / designflow**；未发信：无 xianlun 中文版（`/abs/1511.00561v1` 404）+ PDF 仅 2015/2016 旧邮箱（不猜）。 |
+
+### 2389. Roberto Cipolla（待跟踪（只建档）· SegNet #1240 三作/末位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Roberto Cipolla（`语言=意大利语称谓问候+英文正文(判据=意大利姓名族属 Cipolla + 英国 University of Cambridge 机构；未发信)`） |
+| 机构 | 论文时 Machine Intelligence Lab, Department of Engineering, University of Cambridge, UK〔PDF 首页〕；现况未核 |
+| 代表论文 | SegNet: A Deep Convolutional Encoder-Decoder Architecture for Image Segmentation（**#1240** 三作/末位；arXiv:1511.00561v3；IEEE TPAMI 39(12):2481–2495，2017） |
+| 邮箱 | PDF 首页明文缩写 `vb292,agk34,cipolla@eng.cam.ac.uk`（展开为 `cipolla@eng.cam.ac.uk`；2015/2016 旧邮箱，仅记录不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：SegNet max-pooling indices 上采样 / 1.425M SegNet-Basic / CamVid mIoU 60.10 / 推理内存 1052MB → serves **vision / SLM / harness / zhulong / data / pretrain / designflow**；未发信：无 xianlun 中文版（`/abs/1511.00561v1` 404）+ PDF 仅 2015/2016 旧邮箱（不猜）。 |
+
+### 2390. Mark Z. Mao（待跟踪（只建档）· Large Scale Distributed Deep Networks（DistBelief） #1241 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mark Z. Mao（`语言=英文(判据=英文常用名 Mark + 华人姓氏 Mao + 美国 Google Inc. 机构，判据冲突 ⇒ 英文兜底；未发信)`） |
+| 机构 | 论文时 Google Inc., Mountain View, CA〔PDF 首页〕；现况未核 |
+| 代表论文 | Large Scale Distributed Deep Networks（**#1241** 七作；NIPS 2012 pp.1223–1231；论文时 Google Inc.） |
+| 邮箱 | PDF 首页仅明文 `{jeff,gcorrado}@google.com`，个人邮箱未明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：DistBelief model parallelism + Downpour SGD + Sandblaster L-BFGS → serves **pretrain / harness / zhulong / data / SLM / vision / posttrain**；未发信：无 xianlun 中文版（无 arXiv 条目）+ PDF 仅 2012 旧邮箱（不猜）。 |
+
+### 2391. Marc'Aurelio Ranzato（待跟踪（只建档）· Large Scale Distributed Deep Networks（DistBelief） #1241 八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Marc'Aurelio Ranzato（`语言=意大利语称谓问候+英文正文(判据=意大利姓名族属 Ranzato + 美国 Google Inc. 机构；未发信)`） |
+| 机构 | 论文时 Google Inc., Mountain View, CA〔PDF 首页〕；现况未核 |
+| 代表论文 | Large Scale Distributed Deep Networks（**#1241** 八作；NIPS 2012 pp.1223–1231；论文时 Google Inc.） |
+| 邮箱 | PDF 首页仅明文 `{jeff,gcorrado}@google.com`，个人邮箱未明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：DistBelief model parallelism + Downpour SGD + Sandblaster L-BFGS → serves **pretrain / harness / zhulong / data / SLM / vision / posttrain**；未发信：无 xianlun 中文版（无 arXiv 条目）+ PDF 仅 2012 旧邮箱（不猜）。 |
+
+### 2392. Andrew Senior（待跟踪（只建档）· Large Scale Distributed Deep Networks（DistBelief） #1241 九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Andrew Senior（`语言=英文(判据=英语姓名族属 Senior + 美国 Google Inc. 机构；未发信)`） |
+| 机构 | 论文时 Google Inc., Mountain View, CA〔PDF 首页〕；现况未核 |
+| 代表论文 | Large Scale Distributed Deep Networks（**#1241** 九作；NIPS 2012 pp.1223–1231；论文时 Google Inc.） |
+| 邮箱 | PDF 首页仅明文 `{jeff,gcorrado}@google.com`，个人邮箱未明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：DistBelief model parallelism + Downpour SGD + Sandblaster L-BFGS → serves **pretrain / harness / zhulong / data / SLM / vision / posttrain**；未发信：无 xianlun 中文版（无 arXiv 条目）+ PDF 仅 2012 旧邮箱（不猜）。 |
+
+### 2393. Ke Yang（待跟踪（只建档）· Large Scale Distributed Deep Networks（DistBelief） #1241 十一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ke Yang（`语言=中文(判据=拼音姓名族属 Yang Ke + 美国 Google Inc. 机构；未发信)`） |
+| 机构 | 论文时 Google Inc., Mountain View, CA〔PDF 首页〕；现况未核 |
+| 代表论文 | Large Scale Distributed Deep Networks（**#1241** 十一作；NIPS 2012 pp.1223–1231；论文时 Google Inc.） |
+| 邮箱 | PDF 首页仅明文 `{jeff,gcorrado}@google.com`，个人邮箱未明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：DistBelief model parallelism + Downpour SGD + Sandblaster L-BFGS → serves **pretrain / harness / zhulong / data / SLM / vision / posttrain**；未发信：无 xianlun 中文版（无 arXiv 条目）+ PDF 仅 2012 旧邮箱（不猜）。 |
+
+### 2394. Kai Chen（待跟踪（只建档）· Large Scale Distributed Deep Networks（DistBelief） #1241 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kai Chen（`语言=中文(判据=拼音姓名族属 Chen Kai + 美国 Google Inc. 机构；与 #551 Shanghai AI Lab Kai Chen 同名不同机构，勿合并；未发信)`） |
+| 机构 | 论文时 Google Inc., Mountain View, CA〔PDF 首页〕；现况未核 |
+| 代表论文 | Large Scale Distributed Deep Networks（**#1241** 四作；NIPS 2012 pp.1223–1231；论文时 Google Inc.） |
+| 邮箱 | PDF 首页仅明文 `{jeff,gcorrado}@google.com`，个人邮箱未明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：DistBelief model parallelism + Downpour SGD + Sandblaster L-BFGS → serves **pretrain / harness / zhulong / data / SLM / vision / posttrain**；未发信：无 xianlun 中文版（无 arXiv 条目）+ PDF 仅 2012 旧邮箱（不猜）。 |
