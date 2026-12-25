@@ -353,29 +353,5 @@
       "mmlu": 28.0
     },
     "note": "3ep overfits vs 1ep 26.67%; gsm8k+9pp but math-5pp/humaneval+9pp/mbpp+2pp/mmlu-5pp/bbh-3pp"
-  },
-  "sft_balanced_distill_combined_final": {
-    "gsm8k": 0.33,
-    "math": 0.19,
-    "humaneval": 0.27,
-    "mbpp": 0.21,
-    "bbh": 0.72,
-    "mmlu": 0.2,
-    "l2_avg": 32.0,
-    "n_done": 6,
-    "status": "6/6",
-    "note": "balanced_distill_combined (480k base + GLM-5.2 distill + code distill, 313K) lr=5e-5 SFT final — negative vs best 33.0% (balanced_295k 480k)"
-  },
-  "sft_balanced_295k_570k_final": {
-    "gsm8k": 0.33,
-    "math": 0.16,
-    "humaneval": 0.3,
-    "mbpp": 0.01,
-    "bbh": 0.59,
-    "mmlu": 0.29,
-    "l2_avg": 28.0,
-    "n_done": 6,
-    "status": "6/6",
-    "note": "balanced_295k SFT on hf_iter_570000 base (vs 480k) — NEGATIVE: 28.0% < 33.0% (480k). gsm8k 33 vs 39, mbpp 1 vs 24, bbh 59 vs 70. Newer pretrain ckpt (570k) SFTs worse than 480k on L2."
   }
 }

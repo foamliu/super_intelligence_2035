@@ -6,6 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-25 18:0x · r549 · 18:00 时窗）**：作者 **2396** 人（编号最大 **2396**，本轮 **+2**：`#1242 On the Measure of Intelligence` → 0 新（既有 **François Chollet #1982** 增补 #1242 代表作）；`#1243 DeepFool` → **Seyed-Mohsen Moosavi-Dezfooli #2395 / Pascal Frossard #2396**（2；论文时 EPFL〔PDF 首页〕；只建档；既有 **Alhussein Fawzi #1583** 增补 #1243 代表作）；`#1244 MnasNet` → 0 新（7 位既有：**Mingxing Tan #395 / Bo Chen #1939 / Ruoming Pang #2031 / Vijay Vasudevan #1167 / Mark Sandler #413 / Andrew Howard #1942 / Quoc V. Le #247/#446** 增补 #1244 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
+
 > **当前计数（2026-12-25 17:0x · r548 · 17:00 时窗）**：作者 **2394** 人（编号最大 **2394**，本轮 **+10**：`#1239 Conditional Image Generation with PixelCNN Decoders` → **Nal Kalchbrenner #2385 / Lasse Espeholt #2386**（2；论文时 Google DeepMind〔PDF 首页〕；只建档；既有 **Aäron van den Oord #391 / Oriol Vinyals #36/#171/#468 / Alex Graves #408 / Koray Kavukcuoglu #31** 增补 #1239 代表作）；`#1240 SegNet` → **Vijay Badrinarayanan #2387 / Alex Kendall #2388 / Roberto Cipolla #2389**（3；论文时 University of Cambridge〔PDF 首页〕；只建档）；`#1241 Large Scale Distributed Deep Networks（DistBelief）` → **Mark Z. Mao #2390 / Marc'Aurelio Ranzato #2391 / Andrew Senior #2392 / Ke Yang #2393 / Kai Chen #2394**（5；论文时 Google Inc., Mountain View〔PDF 首页〕；只建档；Kai Chen #2394 与 #551 Shanghai AI Lab Kai Chen 同名不同机构，勿合并；既有 **Jeffrey Dean #883/#919 / Greg Corrado #2080 / Rajat Monga #1162 / Matthieu Devin #1159 / Quoc V. Le #247/#446 / Paul Tucker #1166 / Andrew Y. Ng #965** 增补 #1241 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 
 > **当前计数（2026-12-25 16:0x · r547 · 16:00 时窗）**：作者 **2384** 人（编号最大 **2384**，本轮 **+9**：`#1236 TensorFlow（白皮书）` → **Ashish Agarwal #2376 / Eugene Brevdo #2377 / Craig Citro #2378 / Andrew Harp #2379 / Dan Mané #2380 / Mike Schuster #2381 / Fernanda Viégas #2382 / Martin Wattenberg #2383**（8；论文时 Google Research〔PDF 首页；40 作者〕；只建档；既有 **Martín Abadi #1154 / Paul Barham #1155 / Zhifeng Chen #1157 / Andy Davis #1158 / Jeffrey Dean #883/#919 / Matthieu Devin #1159 / Sanjay Ghemawat #884/#920 / Ian Goodfellow #98 / Geoffrey Irving #484 / Michael Isard #1055 / Yangqing Jia #467 / Rafal Józefowicz #2346 / Łukasz Kaiser #358 / Manjunath Kudlur #1160 / Josh Levenberg #1161 / Rajat Monga #1162 / Sherry Moore #1163 / Derek G. Murray #1164 / Chris Olah #578 / Jonathon Shlens #605 / Benoit Steiner #1165 / Ilya Sutskever #25 / Kunal Talwar #1336 / Paul Tucker #1166 / Vincent Vanhoucke #606 / Vijay Vasudevan #1167 / Oriol Vinyals #36/#171/#468 / Pete Warden #1168 / Martin Wicke #1169 / Yuan Yu #1057 / Xiaoqiang Zheng #1170 / Greg Corrado #2080** 增补 #1236 代表作）；`#1237 Rethinking ImageNet Pre-training` → 0 新作者（既有 **Kaiming He #24 / Ross Girshick #271 / Piotr Dollár #2231** 增补 #1237 代表作）；`#1238 Dataset Distillation` → **Tongzhou Wang #2384**（1；论文时 Facebook AI Research / MIT CSAIL〔PDF 首页〕；只建档；既有 **Jun-Yan Zhu #393 / Antonio Torralba #2074 / Alexei A. Efros #404** 增补 #1238 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
@@ -4004,7 +4006,7 @@
 |:--|:--|
 | 姓名 | Quoc V. Le（越南裔，机构美国 ⇒ 英文） |
 | 机构 | **Google DeepMind**（Gemini 团队；Transformer-XL 末位作者，署名时属 Google Brain） |
-| 代表论文 | **Transformer-XL**（`1901.02860`，B 轨 #265 末位作者）· Natural Questions（**#1134** 十七作；TACL 7:453–466，2019）· **Self-training with Noisy Student improves ImageNet classification**（`1911.04252`，B 轨 **#1169** 末位；CVPR 2020）· **EfficientDet: Scalable and Efficient Object Detection**（`1911.09070`，B 轨 **#1173** 末位；CVPR 2020）· seq2seq / Neural Architecture Search / T5 系列 · **Mixture-of-Experts with Expert Choice Routing（#1197，九作；arXiv:2202.09368v2 / NeurIPS 2022）** | · **Large Scale Distributed Deep Networks（DistBelief；#1241，六作；NIPS 2012 pp.1223–1231；论文时 Google Inc.）**
+| 代表论文 | **Transformer-XL**（`1901.02860`，B 轨 #265 末位作者）· Natural Questions（**#1134** 十七作；TACL 7:453–466，2019）· **Self-training with Noisy Student improves ImageNet classification**（`1911.04252`，B 轨 **#1169** 末位；CVPR 2020）· **EfficientDet: Scalable and Efficient Object Detection**（`1911.09070`，B 轨 **#1173** 末位；CVPR 2020）· seq2seq / Neural Architecture Search / T5 系列 · **Mixture-of-Experts with Expert Choice Routing（#1197，九作；arXiv:2202.09368v2 / NeurIPS 2022）** | · **Large Scale Distributed Deep Networks（DistBelief；#1241，六作；NIPS 2012 pp.1223–1231；论文时 Google Inc.）** · **MnasNet: Platform-Aware Neural Architecture Search for Mobile（#1244，末位；arXiv:1807.11626v3；CVPR 2019；论文时 Google Brain）**
 | 邮箱 | **qvl@google.com** / **C**（**2019 年论文 ar5iv 作者块**明文；⚠️ 未在现行个人 / 机构页复核，按 C 级记，发信前必须先找 A/B 级地址） |
 | 主页 | **未找到可核现行个人主页**（本轮未取到；🚫 不猜） |
 | X 账号 | **未找到**（🚫 不猜） |
@@ -5880,7 +5882,7 @@
 |:--|:--|
 | 姓名 | Mingxing Tan（拼音名；汉字未核，不猜）（`语言=中文(判据=华人拼音姓名族属 Tan Mingxing + Google 机构；如发信按中文，当前无邮箱不发)`） |
 | 机构 | **Google**（EfficientNet 发表时 Google Brain / Research；当前岗位未核） |
-| 代表论文 | **EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks**（`1905.11946`，B 轨 #428，一作）· **EfficientDet: Scalable and Efficient Object Detection**（`1911.09070`，B 轨 **#1173** 一作；CVPR 2020） |
+| 代表论文 | **EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks**（`1905.11946`，B 轨 #428，一作）· **EfficientDet: Scalable and Efficient Object Detection**（`1911.09070`，B 轨 **#1173** 一作；CVPR 2020） | · **MnasNet: Platform-Aware Neural Architecture Search for Mobile（#1244，一作；arXiv:1807.11626v3；CVPR 2019；论文时 Google Brain / Google Inc.）**
 | 邮箱 | **未找到**（`mingxingtan.com` 直连与经代理均超时 `000`；GitHub <https://github.com/mingxingtan> 经代理 `200` 但无 bio / 无邮箱；EfficientNet PDF 首页无作者邮箱 ⇒ 不猜、不发信） |
 | 主页 | **未找到**（候选 `mingxingtan.com` 不可达） |
 | X 账号 | **未找到 X**（`x.com/MingxingTan` `og:title` = `MingxingTan (@MingxingTan) on X`，但 **0 followers / 5 following**、无本人主页外链 ⇒ 判不可靠，不登记） |
@@ -6114,7 +6116,7 @@
 |:--|:--|
 | 姓名 | Mark Sandler（英文姓名 ⇒ `语言=英文`） |
 | 机构 | **Google**（Research；MobileNetV2 发表时在 Google Research） |
-| 代表论文 | **MobileNetV2: Inverted Residuals and Linear Bottlenecks**（`1801.04381`，B 轨 #446，一作） |
+| 代表论文 | **MobileNetV2: Inverted Residuals and Linear Bottlenecks**（`1801.04381`，B 轨 #446，一作） | · **MnasNet: Platform-Aware Neural Architecture Search for Mobile（#1244，五作；arXiv:1807.11626v3；CVPR 2019；论文时 Google Inc.）**
 | 邮箱 | **无公开邮箱**（`marksandler.com` 实测为 1&amp;1 域名停放页、无本人邮箱；不猜） |
 | 主页 | **未定位**（`marksandler.com` `http` 为停放页；无可核当前个人主页） |
 | X 账号 | **未找到 X**（不猜 handle） |
@@ -6545,7 +6547,7 @@
 |:--|:--|
 | 姓名 | Quoc V. Le（越南姓名族属；机构美国 ⇒ 英文兜底） |
 | 机构 | **Discovery Loop**（联合创始人；前 Google Fellow） |
-| 代表论文 | **Neural Architecture Search with Reinforcement Learning**（2016 预印本，末位/资深作者，B 轨 **#479**）· Natural Questions（**#1134** 十七作；TACL 7:453–466，2019）· **Self-training with Noisy Student improves ImageNet classification**（`1911.04252`，B 轨 **#1169** 末位；CVPR 2020）· **EfficientDet: Scalable and Efficient Object Detection**（`1911.09070`，B 轨 **#1173** 末位；CVPR 2020）· 大规模语言模型 / AutoML 方向 · **Mixture-of-Experts with Expert Choice Routing（#1197，九作；arXiv:2202.09368v2 / NeurIPS 2022）** | · **Large Scale Distributed Deep Networks（DistBelief；#1241，六作；NIPS 2012 pp.1223–1231；论文时 Google Inc.）**
+| 代表论文 | **Neural Architecture Search with Reinforcement Learning**（2016 预印本，末位/资深作者，B 轨 **#479**）· Natural Questions（**#1134** 十七作；TACL 7:453–466，2019）· **Self-training with Noisy Student improves ImageNet classification**（`1911.04252`，B 轨 **#1169** 末位；CVPR 2020）· **EfficientDet: Scalable and Efficient Object Detection**（`1911.09070`，B 轨 **#1173** 末位；CVPR 2020）· 大规模语言模型 / AutoML 方向 · **Mixture-of-Experts with Expert Choice Routing（#1197，九作；arXiv:2202.09368v2 / NeurIPS 2022）** | · **Large Scale Distributed Deep Networks（DistBelief；#1241，六作；NIPS 2012 pp.1223–1231；论文时 Google Inc.）** · **MnasNet: Platform-Aware Neural Architecture Search for Mobile（#1244，末位；arXiv:1807.11626v3；CVPR 2019；论文时 Google Brain）**
 | 邮箱 | **B 级** `quoc.leviet@gmail.com`（本人 2013 斯坦福主页 <https://cs.stanford.edu/~quocle/> `HTTP 200` / 7,964 B，页内反爬式明文「someone=quoc.leviet, somewhere=gmail.com」还原；**页面停在 2013 ⇒ 时效存疑、不发信**） |
 | 主页 | <https://cs.stanford.edu/~quocle/>（`200` / 7,964 B，2013 版；`research.google` 个人页 `404`） |
 | X 账号 | **`@quocleix`**（**单源待核**：代理抓 `x.com/quocleix` `200` / 180,818 B，`og:title` = `Quoc Le (@quocleix) on X`、bio = `Co-founder of Discovery Loop. Former Google Fellow.`；本人可核主页无 X 外链 ⇒ 不计入已核验） |
@@ -15923,7 +15925,7 @@
 |:--|:--|
 | 姓名 | Vijay Vasudevan（`语言=英文(判据=印度裔姓名族属 + 美国机构 Google Brain)`） |
 | 机构 | 论文时 Google Brain（OSDI PDF / OpenAlex 署名） |
-| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，十八作） · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，三十三作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** |
+| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，十八作） · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，三十三作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** | · **MnasNet: Platform-Aware Neural Architecture Search for Mobile（#1244，四作；arXiv:1807.11626v3；CVPR 2019；论文时 Google Brain / Google Inc.）**
 | 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
 | 主页 | 未找到（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -21334,7 +21336,7 @@
 |:--|:--|
 | 姓名 | Alhussein Fawzi（`语言=英文(判据=阿拉伯语系姓名族属 + 英国机构 Google DeepMind；未发信)`） |
 | 机构 | Google DeepMind, London, UK（论文时） |
-| 代表论文 | Mathematical discoveries from program search with large language models（**#1035**，Nature 625(7995):468–475，2024，DOI `10.1038/s41586-023-06924-6`） |
+| 代表论文 | Mathematical discoveries from program search with large language models（**#1035**，Nature 625(7995):468–475，2024，DOI `10.1038/s41586-023-06924-6`） | · **DeepFool: a simple and accurate method to fool deep neural networks（#1243，二作；arXiv:1511.04599v3；CVPR 2016；论文时 EPFL）**
 | 邮箱 | OpenAlex raw affiliation 见 `afawzi@google.com`（论文时，未核现行主页；不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -26067,7 +26069,7 @@
 |:--|:--|
 | 姓名 | Bo Chen（`语言=中文(判据=拼音姓名族属 + 美国 Google 机构；未发信)`） |
 | 机构 | 论文时 Google Inc.〔PDF 首页〕；现况未核 |
-| 代表论文 | Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference（**#1146** 三作；CVPR 2018，arXiv:1712.05877v1） |
+| 代表论文 | Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference（**#1146** 三作；CVPR 2018，arXiv:1712.05877v1） | · **MnasNet: Platform-Aware Neural Architecture Search for Mobile（#1244，二作；arXiv:1807.11626v3；CVPR 2019；论文时 Google Inc.）**
 | 邮箱 | PDF 首页组邮箱（2018 旧，仅记录） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -26106,7 +26108,7 @@
 |:--|:--|
 | 姓名 | Andrew Howard（`语言=英文(判据=英语姓名族属 + 美国 Google 机构；未发信)`） |
 | 机构 | 论文时 Google Inc.〔PDF 首页〕；现况未核 |
-| 代表论文 | Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference（**#1146** 六作；CVPR 2018，arXiv:1712.05877v1） |
+| 代表论文 | Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference（**#1146** 六作；CVPR 2018，arXiv:1712.05877v1） | · **MnasNet: Platform-Aware Neural Architecture Search for Mobile（#1244，六作；arXiv:1807.11626v3；CVPR 2019；论文时 Google Inc.）**
 | 邮箱 | PDF 首页组邮箱（2018 旧，仅记录） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -26626,7 +26628,7 @@
 |:--|:--|
 | 姓名 | François Chollet（`语言=英文(判据=法语姓名族属 + 美国 Google 机构；判据冲突 ⇒ 英文兜底；未发信)`） |
 | 机构 | 论文时 Google, Inc.〔PDF 首页〕；现况未核 |
-| 代表论文 | Xception: Deep Learning with Depthwise Separable Convolutions（**#1156** 唯一作者；CVPR 2017，arXiv:1610.02357v3） |
+| 代表论文 | Xception: Deep Learning with Depthwise Separable Convolutions（**#1156** 唯一作者；CVPR 2017，arXiv:1610.02357v3） | · **On the Measure of Intelligence（#1242，唯一作者；arXiv:1911.01547v2；2019；Google, Inc.）**
 | 邮箱 | PDF 首页明文 2017 旧邮箱 `fchollet@google.com`〔仅记录，不用于联系〕 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜；未核到可核验主页外链） |
@@ -27263,7 +27265,7 @@
 |:--|:--|
 | 姓名 | Ruoming Pang（`语言=中文(判据=拼音姓名族属 + 美国 Google 机构〔论文时 Google Research, Brain Team〕；未发信)`） |
 | 机构 | 论文时 Google Research, Brain Team〔PDF 首页〕；现况未核 |
-| 代表论文 | EfficientDet: Scalable and Efficient Object Detection（**#1173** 二作；CVPR 2020，arXiv:1911.09070v7） · **GSPMD（#1223 十一作；arXiv:2105.04663v2）** |
+| 代表论文 | EfficientDet: Scalable and Efficient Object Detection（**#1173** 二作；CVPR 2020，arXiv:1911.09070v7） · **GSPMD（#1223 十一作；arXiv:2105.04663v2）** | · **MnasNet: Platform-Aware Neural Architecture Search for Mobile（#1244，三作；arXiv:1807.11626v3；CVPR 2019；论文时 Google Brain / Google Inc.）**
 | 邮箱 | PDF 首页明文 2020 旧邮箱 `rpang@google.com`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -32122,3 +32124,29 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：DistBelief model parallelism + Downpour SGD + Sandblaster L-BFGS → serves **pretrain / harness / zhulong / data / SLM / vision / posttrain**；未发信：无 xianlun 中文版（无 arXiv 条目）+ PDF 仅 2012 旧邮箱（不猜）。 |
+
+### 2395. Seyed-Mohsen Moosavi-Dezfooli（待跟踪（只建档）· DeepFool #1243 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Seyed-Mohsen Moosavi-Dezfooli（`语言=英文(判据=波斯语姓名族属 + 瑞士 EPFL 机构；未发信)`） |
+| 机构 | 论文时 École Polytechnique Fédérale de Lausanne (EPFL), Switzerland〔PDF 首页〕；现况未核 |
+| 代表论文 | DeepFool: a simple and accurate method to fool deep neural networks（**#1243** 一作；CVPR 2016 pp.2574–2582；arXiv:1511.04599v3） |
+| 邮箱 | PDF 首页明文 2016 旧邮箱 `seyed.moosavi@epfl.ch`（仅记录，不用于联系；不猜现行地址） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：最小 l2 对抗扰动 DeepFool / 鲁棒性度量 ρ_adv / 迭代线性化 / 对抗微调 → serves **harness / vision / zhulong / posttrain / data / SLM / pretrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 2396. Pascal Frossard（待跟踪（只建档）· DeepFool #1243 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Pascal Frossard（`语言=法文称谓问候+英文正文(判据=法语姓名族属 + 瑞士 EPFL 机构；按规范欧洲语言不全文母语；未发信)`） |
+| 机构 | 论文时 École Polytechnique Fédérale de Lausanne (EPFL), Switzerland〔PDF 首页〕；现况未核 |
+| 代表论文 | DeepFool: a simple and accurate method to fool deep neural networks（**#1243** 三作；CVPR 2016 pp.2574–2582；arXiv:1511.04599v3） |
+| 邮箱 | PDF 首页明文 2016 旧邮箱 `pascal.frossard@epfl.ch`（仅记录，不用于联系；不猜现行地址） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：最小 l2 对抗扰动 DeepFool / 鲁棒性度量 ρ_adv / 迭代线性化 / 对抗微调 → serves **harness / vision / zhulong / posttrain / data / SLM / pretrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
