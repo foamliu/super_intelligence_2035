@@ -1,14 +1,14 @@
    WAITING: 0
 
-> 🚀 opencode session 2026-12-25 15:33 · **🔴 600k MLLM pipeline 运行中 · Stage 1 step 10190/11994 (~85%), loss ~2.3, 4.1 samples/s**：
+> 🚀 opencode session 2026-12-25 16:30 · **🔴 600k MLLM pipeline 运行中 · Stage 1.5 step 450/59000 (~0.8%), loss ~2.0, 2.3 smp/s（加速中）**：
 > inbox RUN_ID 372（只读通知）：新 ckpt `hf_iter_600000` 已就绪 → 已启动 600k 三阶段训练（与 580k/480k 同参数），三方对比将回答 480k→580k 的 TextVQA(-26pp)/MMBench(-13pp) 退化是否持续。
-> **Pipeline**: `baize2b_mllm_600k/run_pipeline_600k.sh` (PID 690019 alive, etimes~99min) · CUDA_VISIBLE_DEVICES=7 · LLM=hf_iter_600000 · 数据复用 480k 的 stage{1,1.5,2} 数据集。已存到 checkpoint-10000。
-> **Stage 1 进度**: step 10190/11994 (~85%), loss ~2.3 (波动正常), 4.1 samples/s, GPU7=21.8GB(94% util)。ETA Stage 1 ~15min (~15:48), Stage 1.5 ~5h, Stage 2 ~10h, Eval ~1h, 全 pipeline ETA Dec 26 ~08:00。
+> **Pipeline**: `baize2b_mllm_600k/run_pipeline_600k.sh` (PID 690019 alive) · CUDA_VISIBLE_DEVICES=7 · LLM=hf_iter_600000 · 数据复用 480k 的 stage{1,1.5,2} 数据集。
+> **Stage 1 ✅ 完成**: 11994 steps, avg loss 3.19, 5892s (~1.6h), 4.1 smp/s。ckpt `stage1.0_final/checkpoint-11994`。
+> **Stage 1.5 运行中**: step 450/59000, loss ~2.0, 2.3 smp/s（加速中，580k 稳态 3.4 smp/s）。数据加载耗时 ~35min（NFS I/O，150K 样本入 RAM ~63GB）。GPU7=22.5GB(68% util)。ETA Stage 1.5 ~5h (~21:30), Stage 2 ~10h, Eval ~1h, 全 pipeline ETA Dec 26 ~08:30。
 > **交付物**: `reports/report_baize2b_mllm_600k_vs_580k_vs_480k_zh.html` + `baize2b_mllm_600k_vs_580k_vs_480k_summary.json`（三方对比报告脚本已就绪）。
-> **research daily 12-25**：OV2.5 codec/APC + fork-and-commit 流式架构可作未来参考（arXiv 2612.38897），非本轮阻塞项。
-> GPU: 0-3=sglang(idle) · 4=idle · 5=posttrain SFT(100%) · 6=posttrain SFT(100%) · 7=600k MLLM Stage 1(21.8GB,94%)。load~203。vision loop PID 1848345 存活(45h)。relay PID 3990509 存活(ppid=1, 71h)。无新 inbox 令。**WAITING: 0**。
+> GPU: 0-3=sglang(idle) · 4-6=posttrain SFT(100%) · 7=600k MLLM Stage 1.5(22.5GB,68%)。load~203。vision loop PID 1848345 存活。relay PID 3990509 存活(ppid=1)。无新 inbox 令。**WAITING: 0**。
 
-> 📦 12-25 08:05–15:22 的逐次心跳已归档（内容同上，无变化）。
+> 📦 12-25 08:05–15:33 的逐次心跳已归档（内容同上，无变化）。
 > **全部活跃令仍 ✅**：580k MLLM ✅ · 480k MLLM ✅ · L2 六集 ✅ · SWE-bench Mini ✅ · 新评测集调研 ✅。**WAITING: 0**。
 
 > 🚀 opencode session 2026-12-25 05:4x · **🔴 580k MLLM pipeline 全部完成 ✅ · 三阶段训练 + 4 组评测 + 对比报告交付**：
