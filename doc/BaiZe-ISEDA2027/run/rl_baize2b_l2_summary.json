@@ -354,14 +354,14 @@
     },
     "grpo_g8_on_sft_200upd_v2": {
       "mmlu": 0.25,
+      "bbh": 0.68,
+      "mbpp": 0.19,
+      "humaneval": 0.24,
       "gsm8k": null,
       "math": null,
-      "humaneval": null,
-      "mbpp": null,
-      "bbh": null,
-      "n_done": 1,
-      "status": "1/6 (5 running PIDs 1213744/47/50/53/56)",
-      "note": "GRPO g8 on balanced_295k SFT, v2 correct scripts — MMLU=25% done, 5 generation tasks running (CPU mamba slow)"
+      "n_done": 4,
+      "status": "4/6 (gsm8k+math running PIDs 1213744/47, CPU mamba slow ~2.8h)",
+      "note": "GRPO g8 on balanced_295k SPT, v2 — 4/6 done: bbh=68%/mbpp=19%/humaneval=24%/mmlu=25%; gsm8k+math still running"
     }
   },
   "sft_combined_large_hlr_final": {
