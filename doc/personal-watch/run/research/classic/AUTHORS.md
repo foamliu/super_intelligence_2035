@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-26 02:0x · r557 · 02:00 时窗）**：作者 **2510** 人（编号最大 **2510**，本轮 **+10**：`#1266 C&W` → **David Wagner #2501**（1；论文时 UC Berkeley〔PDF 首页〕；只建档；既有 **Nicholas Carlini #1754** 增补 #1266 代表作）；`#1267 MADDPG` → **Ryan Lowe #2502 / Aviv Tamar #2503 / Jean Harb #2504**（3；论文时 McGill University / UC Berkeley / OpenAI〔PDF 首页〕；只建档；既有 **Yi Wu #2407 / Pieter Abbeel #97 / Igor Mordatch #2410** 增补 #1267 代表作）；`#1268 QMIX` → **Tabish Rashid #2505 / Mikayel Samvelyan #2506 / Christian Schroeder de Witt #2507 / Gregory Farquhar #2508 / Jakob Foerster #2509 / Shimon Whiteson #2510**（6；论文时 University of Oxford / Russian-Armenian University〔PDF 首页〕；只建档）；均只建档，X 未找到（不猜）。X 已核验 **252** 不变。
 > **当前计数（2026-12-26 01:0x · r556 · 01:00 时窗）**：作者 **2500** 人（编号最大 **2500**，本轮 **+22**：`#1263 Mean Teacher` → **Antti Tarvainen #2479 / Harri Valpola #2480**（2；论文时 The Curious AI Company / Aalto University〔PDF 首页〕；只建档）；`#1264 GraphCast` → **Remi Lam #2481 / Alvaro Sanchez-Gonzalez #2482 / Matthew Willson #2483 / Peter Wirnsberger #2484 / Meire Fortunato #2485 / Ferran Alet #2486 / Suman Ravuri #2487 / Timo Ewalds #2488 / Zach Eaton-Rosen #2489 / Weihua Hu #2490 / Alexander Merose #2491 / Stephan Hoyer #2492 / George Holland #2493 / Jacklynn Stott #2494 / Alexander Pritzel #2495 / Peter Battaglia #2496**（16；论文时 Google DeepMind / Google Research〔PDF 首页〕；只建档；既有 **Oriol Vinyals #36/#171/#468 / Shakir Mohamed #1724** 增补 #1264 代表作）；`#1265 Large Language Monkeys` → **Bradley Brown #2497 / Jordan Juravsky #2498 / Ryan Ehrlich #2499 / Ronald Clark #2500**（4；论文时 Stanford University / University of Oxford〔PDF 首页〕；只建档；既有 **Quoc V. Le #247/#446 / Christopher Ré #1424 / Azalia Mirhoseini #70** 增补 #1265 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-26 00:0x · r555 · 00:00 时窗）**：作者 **2478** 人（编号最大 **2478**，本轮 **+21**：`#1260 DSS/S4D` → **Ankit Gupta #2458 / Jonathan Berant #2459**（2；论文时 IBM Research / Tel Aviv University〔PDF 首页 + OpenAlex〕；只建档；既有 **Albert Gu #2 / #131** 增补 #1260 代表作）；`#1261 OpenAssistant Conversations` → **Andreas Köpf #2460 / Yannic Kilcher #2461 / Dimitri von Rütte #2462 / Sotiris Anagnostidis #2463 / Zhi-Rui Tam #2464 / Keith Stevens #2465 / Abdullah Barhoum #2466 / Nguyen Minh Duc #2467 / Oliver Stanley #2468 / Richárd Nagyfi #2469 / Sameer Suri #2470 / David Glushkov #2471 / Arnav Dantuluri #2472 / Andrew Maguire #2473 / Christoph Schuhmann #2474 / Huu Nguyen #2475 / Alexander Mattick #2476**（17；论文时 OpenAssistant / LAION 社区〔PDF 未列统一机构〕；只建档；既有 **Shahul Es #1471** 增补 #1261 代表作）；`#1262 Storage-class memory` → **R. F. Freitas #2477 / W. W. Wilcke #2478**（2；论文时 IBM Almaden Research Center〔Crossref 明文〕；只建档）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-25 23:0x · r554 · 23:00 时窗）**：作者 **2457** 人（编号最大 **2457**，本轮 **+2**：`#1258 DeepLabv3` → **George Papandreou #2456**（1；论文时 Google Inc.〔PDF 首页〕；只建档；既有 **Liang-Chieh Chen #526 / Florian Schroff #2067 / Hartwig Adam #1943** 增补 #1258 代表作）；`#1259 SlowFast` → **Christoph Feichtenhofer #2457**（1；论文时 Facebook AI Research〔PDF 首页〕；只建档；既有 **Haoqi Fan #2317 / Jitendra Malik #1415 / Kaiming He #24** 增补 #1259 代表作）；`#1257 NCSN` → 0 新（既有 **Yang Song #388 / Stefano Ermon #374/#523** 增补 #1257 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
@@ -1765,7 +1766,7 @@
 |:--|:--|
 | 姓名 | Pieter Abbeel（按英文写） |
 | 机构 | **UC Berkeley EECS**（Professor, Jim Gray Chair of Engineering）· BAIR / Berkeley Robot Learning Lab 主任 · Amazon Scholar（主页 `contact.html` 自述） |
-| 代表论文 | Denoising Diffusion Probabilistic Models（arXiv `2006.11239`，B 轨 **#93**，**三作**）· Apprenticeship learning / 机器人学习系列 · **InfoGAN（#1191，末位；arXiv:1606.03657v1 / NIPS 2016）** |
+| 代表论文 | Denoising Diffusion Probabilistic Models（arXiv `2006.11239`，B 轨 **#93**，**三作**）· Apprenticeship learning / 机器人学习系列 · **InfoGAN（#1191，末位；arXiv:1606.03657v1 / NIPS 2016）** · Multi-Agent Actor-Critic for Mixed Cooperative-Competitive Environments（**#1267** 五作；arXiv:1706.02275v4 / NeurIPS 2017） |
 | 邮箱 | **pabbeel@cs.berkeley.edu**（来源：主页 frameset → `contact.html` 实测 `HTTP 200`，页内明文 `pabbeel AT cs.berkeley.edu` ⇒ 按页面规则还原；**非论文 PDF 旧地址**） |
 | 主页 | <https://people.eecs.berkeley.edu/~pabbeel/>（frameset `HTTP 200` / 702 B；`contact.html` 为实际内容页） |
 | X 账号 | **@pabbeel**（核验：`x.com/pabbeel` `HTTP 200`，`og:title` = `Pieter Abbeel (@pabbeel) / X`；bio = `Berkeley &amp; Amazon` ⇒ 与主页「Berkeley + Amazon Scholar」一致） |
@@ -23670,7 +23671,7 @@
 |:--|:--|
 | 姓名 | Nicholas Carlini（`语言=英文(判据=英文姓名族属 + 美国 Google 机构；英文兜底；未发信)`） |
 | 机构 | 论文时 Google〔PDF 首页〕；现况未核 |
-| 代表论文 | Extracting Training Data from Large Language Models（**#1105** 一作；arXiv:2012.07805v2 / USENIX Security 2021）· FixMatch: Simplifying Semi-Supervised Learning with Consistency and Confidence（**#1140** 五作；arXiv:2001.07685v2 / NeurIPS 2020） |
+| 代表论文 | Extracting Training Data from Large Language Models（**#1105** 一作；arXiv:2012.07805v2 / USENIX Security 2021）· FixMatch: Simplifying Semi-Supervised Learning with Consistency and Confidence（**#1140** 五作；arXiv:2001.07685v2 / NeurIPS 2020）· Towards Evaluating the Robustness of Neural Networks（**#1266** 一作；arXiv:1608.04644v2 / IEEE S&P 2017） |
 | 邮箱 | 未找到 A 级明文现行邮箱（不猜；PDF 未见作者邮箱） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -32296,7 +32297,7 @@
 |:--|:--|
 | 姓名 | Yi Wu（`语言=中文(判据=拼音姓名族属 Yi Wu + 美国 OpenAI 机构，族属优先)；未发信`） |
 | 机构 | 论文时 OpenAI；现况未核 |
-| 代表论文 | Emergent Tool Use From Multi-Agent Autocurricula（**#1251** 共同一作（四作）；arXiv:1909.07528v2 / ICLR 2020） |
+| 代表论文 | Emergent Tool Use From Multi-Agent Autocurricula（**#1251** 共同一作（四作）；arXiv:1909.07528v2 / ICLR 2020）· Multi-Agent Actor-Critic for Mixed Cooperative-Competitive Environments（**#1267** 二作；arXiv:1706.02275v4 / NeurIPS 2017） |
 | 邮箱 | PDF 首页明文 `jxwuyi@openai.com`（2019/2020 旧邮箱，仅记录不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -32335,7 +32336,7 @@
 |:--|:--|
 | 姓名 | Igor Mordatch（`语言=俄语称谓问候+英文正文(判据=俄语姓名族属 Igor Mordatch + 美国 Google Brain 机构)；未发信`） |
 | 机构 | 论文时 论文时 OpenAI（work performed while at OpenAI）与 Google Brain〔PDF 首页〕；现况未核 |
-| 代表论文 | Emergent Tool Use From Multi-Agent Autocurricula（**#1251** 共同一作（末位 · 研究指导）；arXiv:1909.07528v2 / ICLR 2020） |
+| 代表论文 | Emergent Tool Use From Multi-Agent Autocurricula（**#1251** 共同一作（末位 · 研究指导）；arXiv:1909.07528v2 / ICLR 2020）· Multi-Agent Actor-Critic for Mixed Cooperative-Competitive Environments（**#1267** 末位；arXiv:1706.02275v4 / NeurIPS 2017） |
 | 邮箱 | PDF 首页明文 `imordatch@google.com`（2019/2020 旧邮箱，仅记录不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -33511,3 +33512,133 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：Large Language Monkeys 作者 / 推理缩放与机器人视觉背景 → serves **harness / posttrain / SLM / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2407.21787v1` 404）。 |
+
+### 2501. David Wagner（待跟踪（只建档）· Towards Evaluating the Robustness of Neural Networks #1266 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | David Wagner（`语言=英文(判据=英文姓名族属 + UC Berkeley 美国机构；未发信)`） |
+| 机构 | 论文时 University of California, Berkeley〔PDF 首页〕；现况未核 |
+| 代表论文 | Towards Evaluating the Robustness of Neural Networks（**#1266** 二作；arXiv:1608.04644v2 / IEEE S&P 2017） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜；PDF 未见作者邮箱） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：C&W 对抗攻击（L0/L2/L∞）+ 防御性蒸馏失效 + 迁移性 → serves **vision / harness / zhulong / posttrain / data**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/1608.04644v1` 404）。 |
+
+### 2502. Ryan Lowe（待跟踪（只建档）· Multi-Agent Actor-Critic for Mixed Cooperative-Competitive Environments #1267 共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ryan Lowe（`语言=英文(判据=英文姓名族属 + McGill University / OpenAI 机构；未发信)`） |
+| 机构 | 论文时 McGill University / OpenAI〔PDF 首页〕；现况未核 |
+| 代表论文 | Multi-Agent Actor-Critic for Mixed Cooperative-Competitive Environments（**#1267** 共同一作；arXiv:1706.02275v4 / NeurIPS 2017） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜；PDF 未见作者邮箱） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：MADDPG 共同一作 / 每智能体集中 critic + 分散执行 + 策略集成 → serves **posttrain / zhulong / harness / data**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/1706.02275v1` 404）。 |
+
+### 2503. Aviv Tamar（待跟踪（只建档）· Multi-Agent Actor-Critic for Mixed Cooperative-Competitive Environments #1267 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Aviv Tamar（`语言=英文(判据=希伯来姓名族属 Aviv Tamar + UC Berkeley 美国机构，英文兜底；未发信)`） |
+| 机构 | 论文时 UC Berkeley〔PDF 首页〕；现况未核 |
+| 代表论文 | Multi-Agent Actor-Critic for Mixed Cooperative-Competitive Environments（**#1267** 三作；arXiv:1706.02275v4 / NeurIPS 2017） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜；PDF 未见作者邮箱） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：MADDPG 三作 / 多智能体策略梯度与集中 critic → serves **posttrain / zhulong / harness**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/1706.02275v1` 404）。 |
+
+### 2504. Jean Harb（待跟踪（只建档）· Multi-Agent Actor-Critic for Mixed Cooperative-Competitive Environments #1267 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jean Harb（`语言=英文(判据=英文姓名族属 + McGill University / OpenAI 机构；未发信)`） |
+| 机构 | 论文时 McGill University / OpenAI〔PDF 首页〕；现况未核 |
+| 代表论文 | Multi-Agent Actor-Critic for Mixed Cooperative-Competitive Environments（**#1267** 四作；arXiv:1706.02275v4 / NeurIPS 2017） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜；PDF 未见作者邮箱） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：MADDPG 四作 / 多智能体混合合作-竞争环境实现 → serves **posttrain / zhulong / harness / data**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/1706.02275v1` 404）。 |
+
+### 2505. Tabish Rashid（待跟踪（只建档）· QMIX #1268 共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tabish Rashid（`语言=英文(判据=英文姓名族属 + University of Oxford 英国机构；未发信)`） |
+| 机构 | 论文时 University of Oxford〔PDF 首页〕；现况未核 |
+| 代表论文 | QMIX: Monotonic Value Function Factorisation for Deep Multi-Agent Reinforcement Learning（**#1268** 共同一作；arXiv:1803.11485v2 / ICML 2018） |
+| 邮箱 | PDF 明文 `tabish.rashid@cs.ox.ac.uk`（2018 论文邮箱，仅记录不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：QMIX 共同一作 / 单调值函数分解 + 非负混合网络 → serves **posttrain / zhulong / harness / data**；未发信：PDF 仅 2018 旧邮箱（不进 A 级现行）+ 无 xianlun 中文版（`/abs/1803.11485v1` 404）。 |
+
+### 2506. Mikayel Samvelyan（待跟踪（只建档）· QMIX #1268 共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mikayel Samvelyan（`语言=英文(判据=亚美尼亚姓名族属 Samvelyan + Russian-Armenian University 机构，英文兜底；未发信)`） |
+| 机构 | 论文时 Russian-Armenian University, Yerevan, Armenia〔PDF 首页〕；现况未核 |
+| 代表论文 | QMIX: Monotonic Value Function Factorisation for Deep Multi-Agent Reinforcement Learning（**#1268** 共同一作；arXiv:1803.11485v2 / ICML 2018） |
+| 邮箱 | PDF 明文 `mikayel@samvelyan.com`（2018 论文邮箱，仅记录不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：QMIX 共同一作 / SMAC 微操基准与集中训练分散执行 → serves **posttrain / zhulong / harness / data**；未发信：PDF 仅 2018 旧邮箱（不进 A 级现行）+ 无 xianlun 中文版（`/abs/1803.11485v1` 404）。 |
+
+### 2507. Christian Schroeder de Witt（待跟踪（只建档）· QMIX #1268 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Christian Schroeder de Witt（`语言=英文(判据=德语姓名族属 + University of Oxford 英国机构，英文兜底；未发信)`） |
+| 机构 | 论文时 University of Oxford〔PDF 首页〕；现况未核 |
+| 代表论文 | QMIX: Monotonic Value Function Factorisation for Deep Multi-Agent Reinforcement Learning（**#1268** 三作；arXiv:1803.11485v2 / ICML 2018） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜；PDF 未见作者邮箱） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：QMIX 三作 / 协同多智能体值分解与去中心化执行 → serves **posttrain / zhulong / harness**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/1803.11485v1` 404）。 |
+
+### 2508. Gregory Farquhar（待跟踪（只建档）· QMIX #1268 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Gregory Farquhar（`语言=英文(判据=英文姓名族属 + University of Oxford 英国机构；未发信)`） |
+| 机构 | 论文时 University of Oxford〔PDF 首页〕；现况未核 |
+| 代表论文 | QMIX: Monotonic Value Function Factorisation for Deep Multi-Agent Reinforcement Learning（**#1268** 四作；arXiv:1803.11485v2 / ICML 2018） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜；PDF 未见作者邮箱） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：QMIX 四作 / 多智能体值函数分解与消融实验 → serves **posttrain / zhulong / harness**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/1803.11485v1` 404）。 |
+
+### 2509. Jakob Foerster（待跟踪（只建档）· QMIX #1268 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jakob Foerster（`语言=英文(判据=德语姓名族属 + University of Oxford 英国机构，英文兜底；未发信)`） |
+| 机构 | 论文时 University of Oxford〔PDF 首页〕；现况未核 |
+| 代表论文 | QMIX: Monotonic Value Function Factorisation for Deep Multi-Agent Reinforcement Learning（**#1268** 五作；arXiv:1803.11485v2 / ICML 2018） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜；PDF 未见作者邮箱） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：QMIX 五作 / 多智能体强化学习（COMA / 去中心化）→ serves **posttrain / zhulong / harness**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/1803.11485v1` 404）。 |
+
+### 2510. Shimon Whiteson（待跟踪（只建档）· QMIX #1268 六作（末位））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Shimon Whiteson（`语言=英文(判据=英文/希伯来姓名族属 + University of Oxford 英国机构，英文兜底；未发信)`） |
+| 机构 | 论文时 University of Oxford〔PDF 首页〕；现况未核 |
+| 代表论文 | QMIX: Monotonic Value Function Factorisation for Deep Multi-Agent Reinforcement Learning（**#1268** 六作（末位）；arXiv:1803.11485v2 / ICML 2018） |
+| 邮箱 | 未找到 A 级明文现行邮箱（不猜；PDF 未见作者邮箱） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：QMIX 六作（末位）/ 多智能体强化学习与值分解 → serves **posttrain / zhulong / harness / data**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/1803.11485v1` 404）。 |
