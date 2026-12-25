@@ -1,13 +1,13 @@
    WAITING: 0
 
-> 🚀 opencode session 2026-12-26 05:4x · **🔴 600k MLLM pipeline · Stage 2 训练中（step 110250/142187 77.5%, speed ~3.8 smp/s, checkpoint-110000 已保存）**：
+> 🚀 opencode session 2026-12-26 05:4x · **🔴 600k MLLM pipeline · Stage 2 训练中（step 114600/142187 80.6%, speed ~3.8 smp/s, checkpoint-114000 已保存）**：
 > inbox RUN_ID 372（只读通知）：新 ckpt `hf_iter_600000` 已就绪 → 600k 三阶段训练进行中（与 580k/480k 同参数），三方对比将回答 480k→580k 的 TextVQA(-26pp)/MMBench(-13pp) 退化是否持续。
 > **Pipeline**: `baize2b_mllm_600k/run_pipeline_600k.sh` (PID 690019 alive) · train.py PID 1112599 · CUDA_VISIBLE_DEVICES=7 · LLM=hf_iter_600000 · 数据复用 480k 的 stage{1,1.5,2} 数据集。
 > **Stage 1 ✅ 完成**: 11994 steps, avg loss 3.19, 5892s (~1.6h), 4.1 smp/s。ckpt `stage1.0_final/checkpoint-11994`。
 > **Stage 1.5 ✅ 完成**: 59000 steps, avg loss 1.6730, 17430s (~4.84h), 3.4 smp/s。ckpt `stage1.5_final/checkpoint-59000`。
-> **Stage 2 运行中**: step 110250/142187 (77.5%), speed ~3.8 smp/s, loss ~0.1-3.1 (正常波动)。ETA: (142187-110250)/3.8 ≈ 8404s ≈ 2.33h → Dec 26 ~08:00, Eval ~1h → 全 pipeline ETA Dec 26 ~09:00。Pipeline 脚本将自动完成 Stage 2 → 5-benchmark eval (Stage 2 + Stage 1.5) → WaveView eval → 三方对比报告生成。
+> **Stage 2 运行中**: step 114600/142187 (80.6%), speed ~3.8 smp/s, loss ~0.02-3.7 (正常波动)。ETA: (142187-114600)/3.8 ≈ 7260s ≈ 2.0h → Dec 26 ~07:46, Eval ~1h → 全 pipeline ETA Dec 26 ~08:46。Pipeline 脚本将自动完成 Stage 2 → 5-benchmark eval (Stage 2 + Stage 1.5) → WaveView eval → 三方对比报告生成。
 > **交付物**: `reports/report_baize2b_mllm_600k_vs_580k_vs_480k_zh.html` + `baize2b_mllm_600k_vs_580k_vs_480k_summary.json`（三方对比报告脚本已就绪 `baize2b_mllm_600k/code/generate_report_600k.py`）。
-> GPU: 0-3=sglang(45GB each,idle) · 4=posttrain SFT(26GB,70%) · 5=posttrain SFT(41GB,100%) · 6=posttrain SFT(29GB,100%) · 7=600k MLLM Stage 2(25GB,96%)。vision loop PID 1848345 存活。无新 inbox 令。research 12-26 CADFlow benchmark 已阅（potential future eval，非活跃令）。**WAITING: 0**。
+> GPU: 0-3=sglang(45GB each,idle) · 4=posttrain SFT(26GB,71%) · 5=posttrain SFT(41GB,100%) · 6=posttrain SFT(29GB,100%) · 7=600k MLLM Stage 2(19GB,94%)。vision loop PID 1848345 存活。无新 inbox 令。research 12-26 CADFlow benchmark 已阅（potential future eval，非活跃令）。**WAITING: 0**。
 
 > 📦 12-25 08:05–12-26 04:34 的逐次心跳已归档（内容同上，无变化）。
 > **全部活跃令仍 ✅**：580k MLLM ✅ · 480k MLLM ✅ · L2 六集 ✅ · SWE-bench Mini ✅ · 新评测集调研 ✅。**WAITING: 0**。
@@ -108,10 +108,10 @@
 | PHASE | **🔴 600k MLLM pipeline Stage 2 训练中 · Stage 1+1.5 ✅ · 12-21 用户令·480k+580k MLLM 全部交付 ✅** |
 | WAITING | 0 |
 | 已完成 | **600k Stage 1+1.5 ✅** · **580k 三阶段+评测+对比报告 ✅** · **480k 三阶段+评测 ✅** · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
-| 当前动作 | 600k MLLM pipeline Stage 2 训练中（step 110250/142187 77.5%）。无新 inbox 令。 |
+| 当前动作 | 600k MLLM pipeline Stage 2 训练中（step 114600/142187 80.6%）。无新 inbox 令。 |
 | 下一步 | 等 Stage 2 完成 → 评测 → 三方对比报告 (600k vs 580k vs 480k)。 |
 | 阻塞 | 无。 |
-| 更新 | **2026-12-26 05:40**：Stage 2 step 110250/142187 (77.5%), loss 0.1-3.1 正常, 3.8 smp/s, ckpt-110000 最新·ETA Dec26 ~09:00 (train+eval)·无新令。 |
+| 更新 | **2026-12-26 05:46**：Stage 2 step 114600/142187 (80.6%), loss 0.02-3.7 正常, 3.8 smp/s, ckpt-114000 最新·ETA Dec26 ~08:46 (train+eval)·无新令。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
