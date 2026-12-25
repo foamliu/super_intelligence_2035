@@ -1,5 +1,25 @@
 # BAIZE_PRETRAIN_2B_TASK.md
 
+> ## 🔴 用户令 · 2026-12-25 · eval 迁 `.29`（已执行）+ 内存根治方案（S3/Decay 待办）
+>
+> ### A. eval 已迁 `.29`（ops 已执行，pretrain 知晓即可，不必再动）
+> 用户令：「.29 内存还有余量，把 eval 安排在 .29 执行。」
+> 执行结果（2026-12-25 09:18）：**已停 `.12` 的 L1/L2 autoq（原 PID 1288663/2611414）；已在 `.29` 启动** L1 autoq PID **1636154**、L2 autoq PID **1636155**（日志 `/tmp/baize_l1_autoq_daemon.log` / `/tmp/baize_l2_autoqueue.log`）。
+> 原因：`.12` 内存 `total−available=1885G`（93.5%）逼近 95% 告警线；`.29` available 265G 有余量。eval 峰值（llama-server 12G + HF 8G）迁走，避免与 `.12` ckpt save 叠加破线。
+> ⚠️ autoq 仍轮询同一 NFS ckpt 目录、写同一结果目录，行为不变，仅进程落点 `.12`→`.29`。**巡检时 autoq PID 改为 `.29` 的 1636154/1636155**。
+>
+> ### B. 内存根治方案（⚠️ S3/Decay 起训前执行；S2 训练期 🚫 不改，改需重启会丢训练态）
+> 根因（运维诊断 2026-12-25）：S2 内存 1885G = **32 个 spawn dataloader worker**（num_workers=4 × 8 GPU）导致：
+> 1. 每个 worker `mmap` 17TB 虚拟地址 → **页表 18–19G/worker，合计 620G**
+> 2. 每个 worker 独立 `np.load`（非 `mmap_mode='r'`）把 `.idx` 索引载入 anon → **48.7G × 32 ≈ 1.5TB**
+>
+> **根治方法（3 条，下次起训前改代码，逐条验证）**：
+> 1. `.idx` 索引改 `np.load(..., mmap_mode='r')` 或 `numpy.memmap(..., mode='r')` 共享 → 消除 1.5TB anon（Megatron 标准做法，页由 OS page cache 跨 worker 共享）
+> 2. mmap 范围按需收缩（只映射当前 shard，勿一次 mmap 全量 17TB）+ `MAP_SHARED` → 消除 620G 页表；必要时配 THP/大页减少页表项
+> 3. `num_workers` 4→2 → 整体减半
+>
+> **判据**：起训后 `total−available` 应 < 500G（现 1885G）、`PageTables` < 50G（现 620G）；改完跑 verify_config + 50 步冒烟，确认 step time 不劣化（<8.5s）。
+
 > ## 🔴 用户令 · 2026-12-16 09:1x（**查自己模型 → ①修 ops 中继 push ②换 data 模型 glm-5.2→deepseek-v4-pro-cloud ③重启 data**）— 最高优先
 >
 > **用户原话**：「安排 pretrain 做类似的事情「查自己模型 → 修 ops 中继 push → 换 data 模型 → 重启 data」」（对 posttrain 的同款令：posttrain wake1781 已确认 vision 停摆 = **glm-5.2 额度 Forbidden**，因 EDA 平台也开始用 GLM-5.2）。
