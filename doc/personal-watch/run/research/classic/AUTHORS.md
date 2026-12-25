@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-26 07:2x · r563 · 07:00 时窗后补）**：作者 **2558** 人（编号最大 **2558**，本轮 **+7**：`#1284 Self-Attention with Relative Position Representations` → **Peter Shaw #2552**（1；论文时 Google〔PDF 首页〕；只建档；既有 **Ashish Vaswani #3 / Jakob Uszkoreit #1872** 增补 #1284 代表作）；`#1285 TriviaQA` → **Mandar Joshi #2553 / Eunsol Choi #2554 / Daniel S. Weld #2555**（3；论文时 Allen Institute for AI / University of Washington〔PDF 首页〕；只建档；既有 **Luke Zettlemoyer #228** 增补 #1285 代表作）；`#1286 PEGASUS` → **Jingqing Zhang #2556 / Yao Zhao #2557 / Mohammad Saleh #2558**（3；论文时 Imperial College London / Google Research〔PDF 首页〕；只建档；既有 **Peter J. Liu #292** 增补 #1286 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-26 07:0x · r562 · 07:00 时窗）**：作者 **2551** 人（编号最大 **2551**，本轮 **+5**：`#1281 ZeRO-Infinity` → **Jeff Rasley #2547 / Shaden Smith #2548**（2；论文时 Microsoft〔PDF 首页〕；只建档；既有 **Samyam Rajbhandari #1734 / Olatunji Ruwase #1736 / Yuxiong He #1740** 增补 #1281 代表作）；`#1282 Learning without Forgetting` → **Zhizhong Li #2549 / Derek Hoiem #2550**（2；论文时 University of Illinois at Urbana-Champaign〔PDF 首页〕；只建档）；`#1283 Contriever` → **Lucas Hosseini #2551**（1；论文时 Meta AI Research〔PDF 首页〕；只建档；既有 **Gautier Izacard #470 / Mathilde Caron #147/#347 / Sebastian Riedel #133 / Piotr Bojanowski #1839 / Armand Joulin #1678 / Edouard Grave #1844** 增补 #1283 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-26 06:0x · r561 · 06:00 时窗）**：作者 **2546** 人（编号最大 **2546**，本轮 **+14**：`#1278 PSPNet` → **Jianping Shi #2533 / Xiaojuan Qi #2534 / Xiaogang Wang #2535 / Jiaya Jia #2536**（4；论文时 The Chinese University of Hong Kong / SenseTime Group Limited〔PDF 首页〕；只建档；既有 **Hengshuang Zhao #296** 增补 #1278 代表作）；`#1279 PVT` → **Xiang Li #2537 / Deng-Ping Fan #2538 / Kaitao Song #2539 / Ding Liang #2540 / Tong Lu #2541 / Ling Shao #2542**（6；论文时 Nanjing University / HKU / NJUST / IIAI / SenseTime Research〔PDF 首页〕；只建档；既有 **Wenhai Wang #182 / Enze Xie #632 / Ping Luo #534** 增补 #1279 代表作）；`#1280 YOLOX` → **Zheng Ge #2543 / Songtao Liu #2544 / Feng Wang #2545 / Zeming Li #2546**（4；论文时 Megvii Technology〔PDF 首页〕；只建档；既有 **Jian Sun #1635** 增补 #1280 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-26 05:0x · r560 · 05:00 时窗）**：作者 **2532** 人（编号最大 **2532**，本轮 **+5**：`#1275 R-FCN` → **0 新**（Jifeng Dai #181 / Yi Li #2091 / Kaiming He #24 / Jian Sun #1635 全部既有，增补 #1275 代表作）；`#1276 TCN` → **Shaojie Bai #2528 / Vladlen Koltun #2529**（2；论文时 Carnegie Mellon University / Intel Labs〔PDF 首页〕；只建档；既有 **J. Zico Kolter #505** 增补 #1276 代表作）；`#1277 NVSim` → **Xiangyu Dong #2530 / Cong Xu #2531 / Yuan Xie #2532**（3；论文时（OpenAlex 标注）Qualcomm / Pennsylvania State University〔PDF 未取〕；只建档；既有 **Norman P. Jouppi #676** 增补 #1277 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
@@ -520,7 +521,7 @@
 |:--|:--|
 | 姓名 | Ashish Vaswani |
 | 机构 | Essential AI（联合创始人；OpenAlex 记为 Google，为论文发表时机构） |
-| 代表论文 | Attention Is All You Need（arXiv `1706.03762`，一作） · **Mesh-TensorFlow: Deep Learning for Supercomputers（#1233，五作；arXiv:1811.02084v1；NeurIPS 2018；论文时 Google Brain）** |
+| 代表论文 | Attention Is All You Need（arXiv `1706.03762`，一作） · **Mesh-TensorFlow: Deep Learning for Supercomputers（#1233，五作；arXiv:1811.02084v1；NeurIPS 2018；论文时 Google Brain）** · **Self-Attention with Relative Position Representations（#1284，末位；NAACL 2018，arXiv:1803.02155v2；论文时 Google Brain）** |
 | 邮箱 | **未找到**（个人主页 `ashishvaswani.com` 本轮实测 `HTTP 000`，不可达；无其它公开页可核） |
 | 主页 | 未核验（同上，不可达） |
 | X 账号 | **未找到 X**（不可达 ⇒ 不查不猜） |
@@ -3771,7 +3772,7 @@
 |:--|:--|
 | 姓名 | Luke Zettlemoyer（非中/日/韩姓名族属 ⇒ 英文信） |
 | 机构 | **University of Washington**（Paul G. Allen School of Computer Science & Engineering；BART 末位作者，B 轨 #246；论文时期 Facebook AI 兼职） |
-| 代表论文 | **BART: Denoising Sequence-to-Sequence Pre-training**（`1910.13461`，ACL 2020）· **REPLUG: Retrieval-Augmented Black-Box Language Models（#1109，七作；arXiv:2301.12652v4 / NAACL 2024）** · **8-bit Optimizers via Block-wise Quantization（#1110，末位；arXiv:2110.02861v2 / ICLR 2022 spotlight）** · **InCoder: A Generative Model for Code Infilling and Synthesis（#1111，九作；arXiv:2204.05999v3 / ICLR 2023）** · 另参与常识推理 / 语义解析多条线 · Unsupervised Cross-lingual Representation Learning at Scale（**#1194** 九作；ACL 2020，arXiv:1911.02116v2） · **Generalization through Memorization: Nearest Neighbor Language Models（#1215 四作；ICLR 2020，arXiv:1911.00172v2）** |
+| 代表论文 | **BART: Denoising Sequence-to-Sequence Pre-training**（`1910.13461`，ACL 2020）· **REPLUG: Retrieval-Augmented Black-Box Language Models（#1109，七作；arXiv:2301.12652v4 / NAACL 2024）** · **8-bit Optimizers via Block-wise Quantization（#1110，末位；arXiv:2110.02861v2 / ICLR 2022 spotlight）** · **InCoder: A Generative Model for Code Infilling and Synthesis（#1111，九作；arXiv:2204.05999v3 / ICLR 2023）** · 另参与常识推理 / 语义解析多条线 · Unsupervised Cross-lingual Representation Learning at Scale（**#1194** 九作；ACL 2020，arXiv:1911.02116v2） · **Generalization through Memorization: Nearest Neighbor Language Models（#1215 四作；ICLR 2020，arXiv:1911.00172v2）** · **TriviaQA: A Large Scale Distantly Supervised Challenge Dataset for Reading Comprehension（#1285 末位；ACL 2017，arXiv:1705.03551v2；论文时 AI2 / UW）** |
 | 邮箱 | **`lsz@cs.washington.edu`**（**B 级**：UW 官方教职页 `https://www.cs.washington.edu/people/faculty/lsz` 实测 `HTTP 200` / 115,720 B，页内明文 `Email: lsz@cs.washington.edu`；🚫 不用 2019 年 PDF 旧地址） |
 | 主页 | <https://www.cs.washington.edu/people/faculty/lsz>（`200`） |
 | X 账号 | **未找到**（`x.com` 直连与代理均 `000`；🚫 不猜 handle） |
@@ -4548,7 +4549,7 @@
 |:--|:--|
 | 姓名 | Peter J. Liu（英语姓名族属 ⇒ 英文信） |
 | 机构 | 据 X 简介（2026-11-21 抓取）：**Building @getcompoundai**，曾任 **Google Brain / DeepMind** research scientist（论文时期为 Google Research / Brain） |
-| 代表论文 | **Small-scale proxies for large-scale Transformer training instabilities**（`2309.14322`，B 轨 #226 二作）· 文本生成评估与序列模型方向 |
+| 代表论文 | **Small-scale proxies for large-scale Transformer training instabilities**（`2309.14322`，B 轨 #226 二作）· **PEGASUS: Pre-training with Extracted Gap-sentences for Abstractive Summarization（#1286 末位；ICML 2020，arXiv:1912.08777v3；论文时 Google Research / Brain）** · 文本生成评估与序列模型方向 |
 | 邮箱 | **未找到**（本轮未核到可确认的**现行**个人页；🚫 不用 2023 年论文 PDF 旧地址、🚫 不猜 `@google.com`） |
 | 主页 | **未找到**（`wortsman.github.io` 一类候选页均 `404` / 域名不存在；不臆写） |
 | X 账号 | **@peterjliu**（双源核验 2026-11-21 12:0x：X 页 `og:title` = `Peter J. Liu (@peterjliu) on X`、`og:description` = `Building @getcompoundai. Was Research Scientist @ Google Brain / DeepMind, language model research…`；`x.com/peterjliu` `200` / 162,821 B 经代理） |
@@ -25212,7 +25213,7 @@
 |:--|:--|
 | 姓名 | Jakob Uszkoreit（`语言=德文称谓问候+英文正文(判据=德文姓名族属 + 美国 Google 机构；未发信)`） |
 | 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
-| 代表论文 | Natural Questions: A Benchmark for Question Answering Research（**#1134** 十六作；TACL 7:453–466，2019） |
+| 代表论文 | Natural Questions: A Benchmark for Question Answering Research（**#1134** 十六作；TACL 7:453–466，2019） · **Self-Attention with Relative Position Representations（#1284 二作；NAACL 2018，arXiv:1803.02155v2；论文时 Google Brain）** |
 | 邮箱 | PDF 首页仅项目邮箱 `natural-questions@google.com`（不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -34181,3 +34182,94 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：Contriever 三作 / BERT 双编码器 + random cropping + MoCo 无监督对比检索 → serves **data / harness / posttrain / pretrain / SLM / designflow**；未发信：仅 2022 旧 `@fb.com` 邮箱 + 无 xianlun 中文版 ⇒ 不发信。 |
+
+### 2552. Peter Shaw（待跟踪（只建档）· Self-Attention with Relative Position Representations #1284 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Peter Shaw（`语言=英文(判据=Peter Shaw 英文姓名族属 + Google 美国机构；未发信)`） |
+| 机构 | 论文时 Google〔PDF 首页〕；现况未核 |
+| 代表论文 | Self-Attention with Relative Position Representations（**#1284** 一作；NAACL 2018 pp.464–468，DOI `10.18653/v1/N18-2074`，arXiv:1803.02155v2） |
+| 邮箱 | 未找到 A 级现行明文邮箱（PDF 首页 2018 旧邮箱 `petershaw@google.com` 仅记录不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：相对位置表示 `a^K_ij`/`a^V_ij` + 裁剪 k（2k+1 标签）+ 跨头共享；Table 1 big EN-DE +1.3 BLEU，Table 2 k≥2 稳定 → serves **pretrain / zhulong / harness / SLM**；未发信：仅 2018 旧邮箱 + 无 xianlun 中文版 ⇒ 不发信。 |
+
+### 2553. Mandar Joshi（待跟踪（只建档）· TriviaQA #1285 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mandar Joshi（`语言=英文(判据=Joshi 南亚姓名族属→英文兜底 + 美国 AI2/UW 机构；未发信)`） |
+| 机构 | 论文时 Allen Institute for Artificial Intelligence / University of Washington〔PDF 首页〕；现况未核 |
+| 代表论文 | TriviaQA: A Large Scale Distantly Supervised Challenge Dataset for Reading Comprehension（**#1285** 一作；ACL 2017 pp.1601–1611，DOI `10.18653/v1/P17-1147`，arXiv:1705.03551v2） |
+| 邮箱 | 未找到 A 级现行明文邮箱（PDF 首页 2017 旧邮箱 `mandar90@cs.washington.edu` 仅记录不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：TriviaQA 一作 / 95,956 QA + 662,659 证据文档 + 远程监督；BiDAF ~40% vs 人类 ~80% → serves **data / harness / zhulong / posttrain / pretrain / SLM**；未发信：仅 2017 旧邮箱 + 无 xianlun 中文版 ⇒ 不发信。 |
+
+### 2554. Eunsol Choi（待跟踪（只建档）· TriviaQA #1285 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Eunsol Choi（`语言=한국어(判据=Choi 韩文姓名族属 + 美国 AI2/UW 机构，按姓名族属优先；未发信)`） |
+| 机构 | 论文时 Allen Institute for Artificial Intelligence / University of Washington〔PDF 首页〕；现况未核 |
+| 代表论文 | TriviaQA: A Large Scale Distantly Supervised Challenge Dataset for Reading Comprehension（**#1285** 二作；ACL 2017 pp.1601–1611，DOI `10.18653/v1/P17-1147`，arXiv:1705.03551v2） |
+| 邮箱 | 未找到 A 级现行明文邮箱（PDF 首页 2017 旧邮箱 `eunsol@cs.washington.edu` 仅记录不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：TriviaQA 二作 / 独立于证据的问题 + 远程监督 RC 数据集（Table 5 69% 句法变异、40% 多句推理）→ serves **data / harness / zhulong / posttrain / pretrain / SLM**；未发信：仅 2017 旧邮箱 + 无 xianlun 中文版 ⇒ 不发信。 |
+
+### 2555. Daniel S. Weld（待跟踪（只建档）· TriviaQA #1285 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Daniel S. Weld（`语言=英文(判据=Weld 英文姓名族属 + 美国 AI2/UW 机构；未发信)`） |
+| 机构 | 论文时 Allen Institute for Artificial Intelligence / University of Washington〔PDF 首页〕；现况未核 |
+| 代表论文 | TriviaQA: A Large Scale Distantly Supervised Challenge Dataset for Reading Comprehension（**#1285** 三作；ACL 2017 pp.1601–1611，DOI `10.18653/v1/P17-1147`，arXiv:1705.03551v2） |
+| 邮箱 | 未找到 A 级现行明文邮箱（PDF 首页 2017 旧邮箱 `weld@cs.washington.edu` 仅记录不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：TriviaQA 三作 / 长文档 QA 证据 + verified 子集 + 人工基线（Wiki 79.7% / Web 75.4%）→ serves **data / harness / zhulong / posttrain / pretrain / SLM**；未发信：仅 2017 旧邮箱 + 无 xianlun 中文版 ⇒ 不发信。 |
+
+### 2556. Jingqing Zhang（待跟踪（只建档）· PEGASUS #1286 一作（共同一作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jingqing Zhang（`语言=中文(判据=Jingqing Zhang 拼音姓名族属 + Imperial College London 机构，按姓名族属优先；未发信)`） |
+| 机构 | 论文时 Data Science Institute, Imperial College London〔PDF 首页〕；现况未核 |
+| 代表论文 | PEGASUS: Pre-training with Extracted Gap-sentences for Abstractive Summarization（**#1286** 共同一作；ICML 2020 PMLR 119，arXiv:1912.08777v3） |
+| 邮箱 | 未找到 A 级现行明文邮箱（PDF 首页 2020 旧邮箱 `jingqing.zhang15@imperial.ac.uk` 仅记录不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：PEGASUS 一作 / GSG 摘要预训练 + Ind-Orig + GSR（30% 等效、45% 选择 + 20% 原样保留）+ 12/12 数据集 SOTA → serves **pretrain / data / posttrain / harness / zhulong / SLM**；未发信：仅 2020 旧邮箱 + 无 xianlun 中文版 ⇒ 不发信。 |
+
+### 2557. Yao Zhao（待跟踪（只建档）· PEGASUS #1286 二作（共同一作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yao Zhao（`语言=中文(判据=Yao Zhao 拼音姓名族属 + Google Research 美国机构，按姓名族属优先；未发信)`） |
+| 机构 | 论文时 Brain Team, Google Research〔PDF 首页〕；现况未核 |
+| 代表论文 | PEGASUS: Pre-training with Extracted Gap-sentences for Abstractive Summarization（**#1286** 共同一作；ICML 2020 PMLR 119，arXiv:1912.08777v3） |
+| 邮箱 | 未找到 A 级现行明文邮箱（PDF 首页 2020 旧邮箱 `yaozhaoyz@google.com` 仅记录不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：PEGASUS 共同一作 / C4 vs HugeNews 域对齐 + 低资源 1000 例（XSum R2 19.35）+ 人工评 → serves **pretrain / data / posttrain / harness / zhulong / SLM**；未发信：仅 2020 旧邮箱 + 无 xianlun 中文版 ⇒ 不发信。 |
+
+### 2558. Mohammad Saleh（待跟踪（只建档）· PEGASUS #1286 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mohammad Saleh（`语言=英文(判据=Saleh 中东姓名族属→非中/日/韩、英文兜底 + 美国 Google Research 机构；未发信)`） |
+| 机构 | 论文时 Brain Team, Google Research〔PDF 首页〕；现况未核 |
+| 代表论文 | PEGASUS: Pre-training with Extracted Gap-sentences for Abstractive Summarization（**#1286** 三作；ICML 2020 PMLR 119，arXiv:1912.08777v3） |
+| 邮箱 | 未找到 A 级现行明文邮箱（PDF 首页 2020 旧邮箱 `msaleh@google.com` 仅记录不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：PEGASUS 三作 / GSG 目标 + MLM 联合（100k–200k 增益、500k 抑制）+ vocab 96k → serves **pretrain / data / posttrain / harness / zhulong / SLM**；未发信：仅 2020 旧邮箱 + 无 xianlun 中文版 ⇒ 不发信。 |
