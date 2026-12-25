@@ -6,6 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-25 10:0x · r541 · 10:00 时窗）**：作者 **2292** 人（编号最大 **2292**，本轮 **+11**：`#1218 BinaryConnect` → **Matthieu Courbariaux #2282 / Jean-Pierre David #2283**（2；论文时 École Polytechnique de Montréal〔PDF 首页〕；只建档；既有 Yoshua Bengio #110 增补 #1218 代表作）；`#1219 XNOR-Net` → **Mohammad Rastegari #2284 / Vicente Ordóñez #2285**（2；论文时 Allen Institute for AI〔PDF 首页〕；只建档；既有 Joseph Redmon #276 / Ali Farhadi #205 增补 #1219 代表作）；`#1220 Alpa` → **Zhuohan Li #2286 / Hao Zhang #2287 / Yonghao Zhuang #2288 / Yida Wang #2289 / Yuanzhong Xu #2290 / Danyang Zhuo #2291 / Eric P. Xing #2292**（7；论文时 UC Berkeley / SJTU / AWS / Google / Duke / CMU·MBZUAI〔PDF 首页〕；只建档；既有 Lianmin Zheng #136 / Zhifeng Chen #1157 / Yanping Huang #2015 / Joseph E. Gonzalez #1408 / Ion Stoica #1003 增补 #1220 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
+
 > **当前计数（2026-12-25 09:0x · r540 · 09:00 时窗）**：作者 **2281** 人（编号最大 **2281**，本轮 **+5**：`#1215 Generalization through Memorization: Nearest Neighbor Language Models（kNN-LM）` → **Urvashi Khandelwal #2277 / Dan Jurafsky #2278**（2；论文时 Stanford University〔PDF 首页〕；只建档；既有 Omer Levy #1485 / Luke Zettlemoyer #228 / Mike Lewis #231 增补 #1215 代表作）；`#1216 Reward is enough` → **Doina Precup #2279**（1；公开身份 McGill University / Mila / Google DeepMind；PDF 未取、机构未从 PDF 核；只建档；既有 David Silver #35 / Satinder Pal Singh #1812 / Richard S. Sutton #26 增补 #1216 代表作）；`#1217 Wide Residual Networks（WRN）` → **Sergey Zagoruyko #2280 / Nikos Komodakis #2281**（2；论文时 Université Paris-Est, École des Ponts ParisTech〔PDF 首页〕；只建档）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 
 > **当前计数（2026-12-25 08:0x · r539 · 08:00 时窗）**：作者 **2276** 人（编号最大 **2276**，本轮 **+27**：`#1212 ZeroQuant` → **Zhewei Yao #2250 / Xiaoxia Wu #2251 / Conglong Li #2252**（3；论文时 Microsoft〔PDF 首页〕；只建档；既有 Reza Yazdani Aminabadi #1735 / Minjia Zhang #1738 / Yuxiong He #1740 增补 #1212 代表作）；`#1213 SpecInfer` → **Xupeng Miao #2253 / Gabriele Oliaro #2254 / Zhihao Zhang #2255 / Xinhao Cheng #2256 / Zeyu Wang #2257 / Zhengxin Zhang #2258 / Rae Ying Yee Wong #2259 / Alan Zhu #2260 / Lijie Yang #2261 / Xiaoxiang Shi #2262 / Chunan Shi #2263 / Zhuoming Chen #2264 / Daiyaan Arfeen #2265 / Reyna Abhyankar #2266 / Zhihao Jia #2267**（15；论文时 CMU / Stanford / Tsinghua / UCSD / SJTU / PKU〔PDF 首页〕；只建档）；`#1214 LLaMA-Adapter` → **Renrui Zhang #2268 / Jiaming Han #2269 / Chris Liu #2270 / Peng Gao #2271 / Aojun Zhou #2272 / Xiangfei Hu #2273 / Shilin Yan #2274 / Hongsheng Li #2275 / Yu Qiao #2276**（9；论文时上海人工智能实验室 / CUHK MMLab / UCLA / CPII〔PDF 首页；Xiangfei Hu / Shilin Yan 仅见 arXiv 元数据，如实标〕；只建档；既有 Pan Lu #520 增补 #1214 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
@@ -1926,7 +1928,7 @@
 |:--|:--|
 | 姓名 | Yoshua Bengio |
 | 机构 | Université de Montréal · Mila（科学总监）· LawZero（据本人 X bio） |
-| 代表论文 | Deep Learning（Nature 2015，B 轨 #110，二作）· A Neural Probabilistic Language Model（**#882**，JMLR 2003，一作）· Understanding the Difficulty of Training Deep Feedforward Neural Networks（**#985**，AISTATS 2010，二作；Xavier 归一化初始化）· Algorithms for Hyper-Parameter Optimization（**#1054**，NIPS 2011，三作；TPE/GP）· Curriculum Learning（**#1143**，ICML 2009 pp.41–48，一作）· FitNets: Hints for Thin Deep Nets（**#1148** 末位；ICLR 2015，arXiv:1412.6550v4）· 注意力 / 神经概率语言模型系列 |
+| 代表论文 | Deep Learning（Nature 2015，B 轨 #110，二作）· A Neural Probabilistic Language Model（**#882**，JMLR 2003，一作）· Understanding the Difficulty of Training Deep Feedforward Neural Networks（**#985**，AISTATS 2010，二作；Xavier 归一化初始化）· Algorithms for Hyper-Parameter Optimization（**#1054**，NIPS 2011，三作；TPE/GP）· Curriculum Learning（**#1143**，ICML 2009 pp.41–48，一作）· FitNets: Hints for Thin Deep Nets（**#1148** 末位；ICLR 2015，arXiv:1412.6550v4）· **BinaryConnect: Training Deep Neural Networks with binary weights during propagations（#1218 二作；NIPS 2015，arXiv:1511.00363v3）** · 注意力 / 神经概率语言模型系列 |
 | 邮箱 | **未找到**（`iro.umontreal.ca/~bengioy/` 返回 **反爬挑战页**（Anubis，`HTTP 200` 但正文是 challenge）；`mila.quebec/en/directory/yoshua-bengio` `200` / 209,040 B 只有**媒体联系人** `medias@mila.quebec`，**非本人邮箱**）⇒ **不猜、不发信** |
 | 主页 | <https://yoshuabengio.org/>（`200` / 48,108 B）· Mila 目录页（`200`） |
 | X 账号 | **@Yoshua_Bengio**（核验：Mila 目录页 `href="https://x.com/yoshua_bengio?lang=en"` + `x.com/Yoshua_Bengio` 页面 `og:title` = `Yoshua Bengio (@Yoshua_Bengio) on X`、bio 自述 `Turing Award recipient ... @UMontreal, @LawZero_ & @Mila_Quebec`） |
@@ -2533,7 +2535,7 @@
 |:--|:--|
 | 姓名 | Lianmin Zheng（中文拼音姓名族属 ⇒ 若发信应用**中文**） |
 | 机构 | 论文署名 **UC Berkeley**（SGLang 一作 / LMSYS 联合创始人）· X bio 现为 `Inference @meta`（Prev: @xAI, Ph.D. @UCBerkeley） |
-| 代表论文 | SGLang（arXiv `2312.07104`，一作，NeurIPS 2024，B 轨 #140）· Chatbot Arena / LMSYS 系列 |
+| 代表论文 | SGLang（arXiv `2312.07104`，一作，NeurIPS 2024，B 轨 #140）· Chatbot Arena / LMSYS 系列 · **Alpa: Automating Inter- and Intra-Operator Parallelism for Distributed Deep Learning（#1220 共同一作；OSDI 2022，arXiv:2201.12023v3）** |
 | 邮箱 | **lianminzheng@gmail.com**（来源：本人主页 `lmzheng.net`（`HTTP 200` / 11,002 B）的 Cloudflare `email-protection#f39f…` 混淆串，按同一 key `0xf3` 逐字节 XOR 还原；`lianmin.org` 实测 `000` ⇒ 未采用。**来源可核，非猜测**） |
 | 主页 | <https://lmzheng.net/>（`200` / 11,002 B） |
 | X 账号 | **@lm_zheng**（`x.com/lm_zheng` `200` / 185,465 B；`og:title` = `Lianmin Zheng (@lm_zheng) on X`，`og:description` = `Inference @meta \| Prev: Engineer @xAI, Ph.D. @UCBerkeley, Co-founder @lmsysorg` ⇒ 身份可核） |
@@ -3437,7 +3439,7 @@
 |:--|:--|
 | 姓名 | Ali Farhadi（波斯语族姓名 ⇒ 英文信） |
 | 机构 | **University of Washington（Paul G. Allen School）+ Allen Institute for AI（Ai2）**（OLMoE 资深作者，B 轨 #223） |
-| 代表论文 | **OLMoE: Open Mixture-of-Experts Language Models**（`2409.02060`）· **YOLOv3**（`1804.02767`，B 轨 **#1209**，末位作者）· Molmo · Model soups（**#1139** 八作；ICML 2022 / PMLR 162:23965–23998，arXiv:2203.05482v3） |
+| 代表论文 | **OLMoE: Open Mixture-of-Experts Language Models**（`2409.02060`）· **YOLOv3**（`1804.02767`，B 轨 **#1209**，末位作者）· Molmo · Model soups（**#1139** 八作；ICML 2022 / PMLR 162:23965–23998，arXiv:2203.05482v3） · **XNOR-Net: ImageNet Classification Using Binary Convolutional Neural Networks（#1219 末位；ECCV 2016，arXiv:1603.05279v4）** |
 | 邮箱 | **`ali@cs.washington.edu`**（UW 官方人员页 <https://www.cs.washington.edu/people/faculty/ali> `200` / 113,422 B，页内明文） |
 | 主页 | <https://www.cs.washington.edu/people/faculty/ali>（`200`） |
 | X 账号 | **未找到**（本轮未取得可核验 handle；🚫 不猜） |
@@ -4307,7 +4309,7 @@
 |:--|:--|
 | 姓名 | Joseph Redmon（英语姓名族属 ⇒ 英文） |
 | 机构 | **University of Washington**（论文时期；现状未核 ⇒ 不写现雇主） |
-| 代表论文 | **YOLO**（`1506.02640`，B 轨 #294，一作）· YOLOv2 / **YOLOv3**（`1804.02767`，B 轨 **#1209**，一作；2018 Tech Report） |
+| 代表论文 | **YOLO**（`1506.02640`，B 轨 #294，一作）· YOLOv2 / **YOLOv3**（`1804.02767`，B 轨 **#1209**，一作；2018 Tech Report）· **XNOR-Net: ImageNet Classification Using Binary Convolutional Neural Networks（#1219 三作；ECCV 2016，arXiv:1603.05279v4）** |
 | 邮箱 | **未找到**（`https://pjreddie.com/` `200` / 14,063 B 无 `mailto:`；GitHub API `pjreddie` 的 `email=null`；论文旧地址未复核 ⇒ 🚫 不发旧地址） |
 | 主页 | <https://pjreddie.com/> |
 | X 账号 | **未找到**（主页无 X 外链；🚫 不猜） |
@@ -13776,7 +13778,7 @@
 |:--|:--|
 | 姓名 | Ion Stoica（`语言=英文(判据=罗马尼亚裔姓名 + 美国 UC Berkeley 机构；正式书信按英文兜底)`） |
 | 机构 | **UC Berkeley EECS**（论文时 UC Berkeley；Chord #864 一作） |
-| 代表论文 | Chord: A Scalable Peer-to-peer Lookup Service for Internet Applications（**#864**，SIGCOMM 2001，一作）· **RDD / Spark**（**#878**，USENIX NSDI '12 pp. 15–28，2012，末位作者）· **Mesos**（**#929**，NSDI '11 pp. 295–308，2011，末位作者）· **Ray**（**#940**，OSDI 2018，末位作者） |
+| 代表论文 | Chord: A Scalable Peer-to-peer Lookup Service for Internet Applications（**#864**，SIGCOMM 2001，一作）· **RDD / Spark**（**#878**，USENIX NSDI '12 pp. 15–28，2012，末位作者）· **Mesos**（**#929**，NSDI '11 pp. 295–308，2011，末位作者）· **Ray**（**#940**，OSDI 2018，末位作者） · **Alpa（#1220 末位；OSDI 2022，arXiv:2201.12023v3）** |
 | 邮箱 | 未找到 A 级明文现行邮箱（个人主页 `https://people.eecs.berkeley.edu/~istoica/` `HTTP 200` / 196,712 B，但页内未检到明文邮箱；不猜） |
 | 主页 | <https://people.eecs.berkeley.edu/~istoica/>（`HTTP 200`，2026-12-14） |
 | X 账号 | 未找到 X（不猜） |
@@ -15777,7 +15779,7 @@
 |:--|:--|
 | 姓名 | Zhifeng Chen（`语言=英文(判据=英文论文署名 + 美国机构 Google Brain；姓名族属未作母语判据)`） |
 | 机构 | 论文时 Google Brain（OSDI PDF / OpenAlex 署名） |
-| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，四作） · **Mixture-of-Experts with Expert Choice Routing（#1197，八作；arXiv:2202.09368v2 / NeurIPS 2022）** |
+| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，四作） · **Mixture-of-Experts with Expert Choice Routing（#1197，八作；arXiv:2202.09368v2 / NeurIPS 2022）** · **Alpa（#1220 五作；OSDI 2022，arXiv:2201.12023v3）** |
 | 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
 | 主页 | 未找到（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -19041,7 +19043,7 @@
 |:--|:--|
 | 姓名 | Joseph E. Gonzalez（`语言=英文(判据=英语姓名族属 + 美国机构)`） |
 | 机构 | 论文时（2012）：Carnegie Mellon University；现：Associate Professor, UC Berkeley EECS |
-| 代表论文 | PowerGraph: Distributed Graph-Parallel Computation on Natural Graphs（**#983**，OSDI '12 pp.17–30，一作） |
+| 代表论文 | PowerGraph: Distributed Graph-Parallel Computation on Natural Graphs（**#983**，OSDI '12 pp.17–30，一作） · **Alpa（#1220 十一作；OSDI 2022，arXiv:2201.12023v3）** |
 | 邮箱 | **A 级** `jegonzal@eecs.berkeley.edu`（CV <https://jegonzal.github.io/assets/joseph_gonzalez_cv.pdf> `200` / `application/pdf` / 252,962 B，页内明文 `Email: jegonzal@eecs.berkeley.edu`；同日核验） |
 | 主页 | <https://people.eecs.berkeley.edu/~jegonzal/>（`200`，跳转 101,421 B）/ <https://jegonzal.github.io/>（`200` / 12,823 B） |
 | X 账号 | 主页外链 `twitter.com/profjoeyg` ⇒ 单源 `@profjoeyg`（x.com 仅返回通用壳、无 og:title，**不计入已核验**；不猜） |
@@ -27039,7 +27041,7 @@
 |:--|:--|
 | 姓名 | Yanping Huang（`语言=中文(判据=拼音姓名族属 + 美国 Google 机构；🚫 未因论文英文/邮箱域判英文；未发信)`） |
 | 机构 | 论文时 Google Brain〔PDF 首页〕；现况未核 |
-| 代表论文 | ST-MoE: Designing Stable and Transferable Sparse Expert Models（**#1165** 五作；arXiv:2202.08906v2，2022-02-17 / v2 2022-04-29） · **Mixture-of-Experts with Expert Choice Routing（#1197，五作；arXiv:2202.09368v2 / NeurIPS 2022）** |
+| 代表论文 | ST-MoE: Designing Stable and Transferable Sparse Expert Models（**#1165** 五作；arXiv:2202.08906v2，2022-02-17 / v2 2022-04-29） · **Mixture-of-Experts with Expert Choice Routing（#1197，五作；arXiv:2202.09368v2 / NeurIPS 2022）** · **Alpa（#1220 六作；OSDI 2022，arXiv:2201.12023v3）** |
 | 邮箱 | 未找到 A 级明文现行邮箱（不猜；PDF 仅见通讯 `{barretzoph,liamfedus}@google.com`〔旧邮箱〕） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -30638,3 +30640,146 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：WRN-n-k 宽度因子 / B(3,3) 最优 / 块内 dropout / WRN-28-10 CIFAR-10 4.00% CIFAR-100 19.25% / WRN-40-10 CIFAR-10 3.8% CIFAR-100 18.3% / WRN-16-8 SVHN 1.54% → serves **vision / pretrain / SLM / harness / zhulong / data / posttrain**；未发信：无 xianlun 中文版（`/abs/1605.07146v1` 404）+ 2017 旧 PDF 邮箱（只记录）。 |
+
+### 2282. Matthieu Courbariaux（待跟踪（只建档）· BinaryConnect #1218 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Matthieu Courbariaux（`语言=法文称谓+英文正文(判据=法裔姓名族属 + 加拿大魁北克 École Polytechnique de Montréal 机构；未发信)`） |
+| 机构 | 论文时 École Polytechnique de Montréal〔PDF 首页〕；现况未核 |
+| 代表论文 | BinaryConnect: Training Deep Neural Networks with binary weights during propagations（**#1218** 一作；NIPS 2015，arXiv:1511.00363v3） |
+| 邮箱 | PDF 首页明文 `matthieu.courbariaux@polymtl.ca`（2015/2016；未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：二值权重前向/反向 + 实数影子权重 / deterministic vs stochastic / clip[-1,1] / Table 2 MNIST 1.18%、CIFAR-10 8.27%、SVHN 2.15% → serves **SLM / pretrain / vision / harness / zhulong / posttrain**；未发信：无 xianlun 中文版（`/abs/1511.00363v1` 404）+ 2016 旧 PDF 邮箱（只记录）。 |
+
+### 2283. Jean-Pierre David（待跟踪（只建档）· BinaryConnect #1218 末位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jean-Pierre David（`语言=法文称谓+英文正文(判据=法裔姓名族属 + 加拿大魁北克 École Polytechnique de Montréal 机构；未发信)`） |
+| 机构 | 论文时 École Polytechnique de Montréal〔PDF 首页〕；现况未核 |
+| 代表论文 | BinaryConnect: Training Deep Neural Networks with binary weights during propagations（**#1218** 末位；NIPS 2015，arXiv:1511.00363v3） |
+| 邮箱 | PDF 首页明文 `jean-pierre.david@polymtl.ca`（2015/2016；未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：二值权重训练 / 实数影子权重 + clip[-1,1] / 二值化作为正则 / Table 1 学习率缩放（Nesterov 15.65%→11.30%、ADAM 12.81%→10.47%）→ serves **SLM / pretrain / vision / harness / zhulong / posttrain**；未发信：无 xianlun 中文版（`/abs/1511.00363v1` 404）+ 2016 旧 PDF 邮箱（只记录）。 |
+
+### 2284. Mohammad Rastegari（待跟踪（只建档）· XNOR-Net #1219 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mohammad Rastegari（`语言=英文(判据=波斯语族姓名 + 美国 Allen Institute for AI 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Allen Institute for AI〔PDF 首页〕；现况未核 |
+| 代表论文 | XNOR-Net: ImageNet Classification Using Binary Convolutional Neural Networks（**#1219** 一作；ECCV 2016，DOI 10.1007/978-3-319-46493-0_32，arXiv:1603.05279v4） |
+| 邮箱 | PDF 首页明文 `mohammadr@allenai.org`（2016；未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：BWN 32× 内存 / XNOR-Net 58× 算子加速 / 最优尺度 α=||W||_1/n / 块序 B-A-C-P / Table 1 BWN 56.8·79.4 vs XNOR-Net 44.2·69.2 → serves **SLM / vision / pretrain / harness / zhulong / posttrain**；未发信：无 xianlun 中文版（`/abs/1603.05279v1` 404）+ 2016 旧 PDF 邮箱（只记录）。 |
+
+### 2285. Vicente Ordóñez（待跟踪（只建档）· XNOR-Net #1219 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Vicente Ordóñez（`语言=英文(判据=西班牙语姓名族属 + 美国 Allen Institute for AI 机构，判据冲突⇒英文兜底；未发信)`） |
+| 机构 | 论文时 Allen Institute for AI〔PDF 首页〕；现况未核 |
+| 代表论文 | XNOR-Net: ImageNet Classification Using Binary Convolutional Neural Networks（**#1219** 二作；ECCV 2016，DOI 10.1007/978-3-319-46493-0_32，arXiv:1603.05279v4） |
+| 邮箱 | PDF 首页明文 `vicenteor@allenai.org`（2016；未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ImageNet 二值 CNN（ResNet-18 BWN 60.8/83.0、XNOR-Net 51.2/73.2）/ 块结构 B-A-C-P 消融 / α 与 β 尺度设计 → serves **SLM / vision / pretrain / harness / zhulong / posttrain**；未发信：无 xianlun 中文版（`/abs/1603.05279v1` 404）+ 2016 旧 PDF 邮箱（只记录）。 |
+
+### 2286. Zhuohan Li（待跟踪（只建档）· Alpa #1220 共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhuohan Li（`语言=中文(判据=拼音姓名族属 + 美国 UC Berkeley 机构；未发信)`） |
+| 机构 | 论文时 UC Berkeley〔PDF 首页〕；现况未核 |
+| 代表论文 | Alpa: Automating Inter- and Intra-Operator Parallelism for Distributed Deep Learning（**#1220** 共同一作；OSDI 2022，arXiv:2201.12023v3） |
+| 邮箱 | PDF 首页未见明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Alpa 两级并行空间 / inter-op DP + intra-op ILP / 64×V100 / MoE 3.5×·9.7× vs DeepSpeed / Wide-ResNet 32 GPU 80% 线性扩展 → serves **pretrain / harness / zhulong / vision / SLM**；未发信：无 xianlun 中文版（`/abs/2201.12023v1` 404）+ PDF 首页未见明文邮箱（不猜）。 |
+
+### 2287. Hao Zhang（待跟踪（只建档）· Alpa #1220 共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hao Zhang（`语言=中文(判据=拼音姓名族属 + 美国 UC Berkeley 机构；未发信)`；⚠️ 常见同名，本条仅对应 Alpa #1220 共同一作，未与其他同名合并） |
+| 机构 | 论文时 UC Berkeley〔PDF 首页〕；现况未核 |
+| 代表论文 | Alpa: Automating Inter- and Intra-Operator Parallelism for Distributed Deep Learning（**#1220** 共同一作；OSDI 2022，arXiv:2201.12023v3） |
+| 邮箱 | PDF 首页未见明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Alpa inter-op DP / intra-op ILP / 编译 pass 自动生成执行计划 / Table 4 三类模型（GPT-3、GShard MoE、Wide-ResNet）/ Table 5 编译耗时 → serves **pretrain / harness / zhulong / vision / SLM**；未发信：无 xianlun 中文版（`/abs/2201.12023v1` 404）+ PDF 首页未见明文邮箱（不猜）。 |
+
+### 2288. Yonghao Zhuang（待跟踪（只建档）· Alpa #1220 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yonghao Zhuang（`语言=中文(判据=拼音姓名族属 + 中国 Shanghai Jiao Tong University / 美国 UC Berkeley 机构；未发信)`） |
+| 机构 | 论文时 Shanghai Jiao Tong University〔PDF 首页〕；现况未核 |
+| 代表论文 | Alpa: Automating Inter- and Intra-Operator Parallelism for Distributed Deep Learning（**#1220** 四作；OSDI 2022，arXiv:2201.12023v3） |
+| 邮箱 | PDF 首页未见明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Alpa 两级并行自动化 / inter-op DP + intra-op ILP / 异构 Wide-ResNet 并行计划 → serves **pretrain / harness / zhulong / vision / SLM**；未发信：无 xianlun 中文版（`/abs/2201.12023v1` 404）+ PDF 首页未见明文邮箱（不猜）。 |
+
+### 2289. Yida Wang（待跟踪（只建档）· Alpa #1220 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yida Wang（`语言=中文(判据=拼音姓名族属 + 美国 Amazon Web Services 机构；未发信)`） |
+| 机构 | 论文时 Amazon Web Services〔PDF 首页〕；现况未核 |
+| 代表论文 | Alpa: Automating Inter- and Intra-Operator Parallelism for Distributed Deep Learning（**#1220** 七作；OSDI 2022，arXiv:2201.12023v3） |
+| 邮箱 | PDF 首页未见明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Alpa 分布式训练系统 / 64×V100 评测 / MoE 相对 DeepSpeed 加速 3.5×·9.7× → serves **pretrain / harness / zhulong / vision / SLM**；未发信：无 xianlun 中文版（`/abs/2201.12023v1` 404）+ PDF 首页未见明文邮箱（不猜）。 |
+
+### 2290. Yuanzhong Xu（待跟踪（只建档）· Alpa #1220 八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yuanzhong Xu（`语言=中文(判据=拼音姓名族属 + 美国 Google 机构；未发信)`） |
+| 机构 | 论文时 Google〔PDF 首页〕；现况未核 |
+| 代表论文 | Alpa: Automating Inter- and Intra-Operator Parallelism for Distributed Deep Learning（**#1220** 八作；OSDI 2022，arXiv:2201.12023v3） |
+| 邮箱 | PDF 首页未见明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Alpa 自动并行编译 pass（JAX/XLA/Ray/NCCL）/ GSPMD 与 SPMD 相关背景 / Wide-ResNet 与 MoE 计划 → serves **pretrain / harness / zhulong / vision / SLM**；未发信：无 xianlun 中文版（`/abs/2201.12023v1` 404）+ PDF 首页未见明文邮箱（不猜）。 |
+
+### 2291. Danyang Zhuo（待跟踪（只建档）· Alpa #1220 九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Danyang Zhuo（`语言=中文(判据=拼音姓名族属 + 美国 Duke University 机构；未发信)`） |
+| 机构 | 论文时 Duke University〔PDF 首页〕；现况未核 |
+| 代表论文 | Alpa: Automating Inter- and Intra-Operator Parallelism for Distributed Deep Learning（**#1220** 九作；OSDI 2022，arXiv:2201.12023v3） |
+| 邮箱 | PDF 首页未见明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Alpa 分布式系统 / 两级并行 / cross-mesh resharding 与 local all-gather（32 GPU 2.0×）→ serves **pretrain / harness / zhulong / vision / SLM**；未发信：无 xianlun 中文版（`/abs/2201.12023v1` 404）+ PDF 首页未见明文邮箱（不猜）。 |
+
+### 2292. Eric P. Xing（待跟踪（只建档）· Alpa #1220 十作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Eric P. Xing（`语言=中文(判据=华人姓名族属 + 美国 Carnegie Mellon University / 阿联酋 MBZUAI 机构；未发信)`） |
+| 机构 | 论文时 MBZUAI, Carnegie Mellon University〔PDF 首页〕；现况未核 |
+| 代表论文 | Alpa: Automating Inter- and Intra-Operator Parallelism for Distributed Deep Learning（**#1220** 十作；OSDI 2022，arXiv:2201.12023v3） |
+| 邮箱 | PDF 首页未见明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Alpa 自动并行 / inter-op DP + intra-op ILP / 大规模分布式训练系统 → serves **pretrain / harness / zhulong / vision / SLM**；未发信：无 xianlun 中文版（`/abs/2201.12023v1` 404）+ PDF 首页未见明文邮箱（不猜）。 |
