@@ -2,9 +2,11 @@
 
 WAITING: 0
 
-> ✅ **第2712轮 · 12-25 23:3x · 例行巡检（无 data 新令）**：A/B/C 报告闭环 · data 0 后台 I/O（无 tokenize/pre_blend/gen_blend/ckpt_exp 进程；ps 命中仅 pretrain_launcher 4 进程 Dec07 起跑 train-iters=700000 + sglang detokenizer，均非 data）· relay v2 **693857** ppid=1 健康（etime 9-04:41 单实例）/ data loop **3569874** ppid=1 健康（etime 4-14:09）· inbox 顶部 RUN 372=📢通知 posttrain/vision hf_iter_600000 只读非 data（.last_run_id=366 自 Dec12 起无 data 令）· git HEAD==origin/main（behind=0 ahead=0）· 1-bit UD-IQ1_S **5 shard 完好**（0 .incomplete）· pretrain 活（checkpoints 最新 iter_0604000 ✅ next 606000）· disk train 90%/user 81%/inference 40%。设 WAITING:0。
+> ✅ **第2713轮 · 12-25 23:4x · 例行巡检（无 data 新令）+ git rebase 事故自愈**：A/B/C 报告闭环 · data 0 后台 I/O（ps 命中 tokenize/pre_blend 仅本 opencode 进程命令行含任务书文本，非真实 I/O）· relay v2 **693857** ppid=1 健康（etime 9-04:49）/ data loop **3569874** ppid=1 健康（etime 4-14:18）· inbox 顶部 RUN 372=📢通知 posttrain/vision hf_iter_600000 只读非 data（.last_run_id=366 自 Dec12 起无 data 令）· 1-bit UD-IQ1_S **217G 5 shard 完好**（0 .incomplete）· pretrain 活（checkpoints 最新 iter_0604000 ✅ next 606000 · torchrun rank0=2003902 + pretrain_launcher.py 活跃）· disk train 90%/user 81%/inference 40% · git HEAD==origin/main（7c771ae316, behind=0 ahead=0）。设 WAITING:0。
 
-> 📦 第2689~2711轮例行巡检原文已并入归档（23 轮状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857 ppid=1 / data loop 3569874 ppid=1 / pretrain loop 2403755 ppid=1 健康 · inbox 无 data 新令 RUN 372=通知 posttrain/vision · .last_run_id=366 自 Dec12 起无 data 令 · 1-bit UD-IQ1_S 5 shard 0 .incomplete · ckpt 604000 ✅ next 606000 · disk 90/81/40）。
+> ⚠️ **第2713轮 git 事故自曝（误用 `git pull --rebase --autostash`，已自愈）**：本轮唤醒首步误跑 `git pull --rebase --autostash`（违反 AGENTS §3「共享副本不 rebase」+ loop 脚本 2026-12-21 fix「behind 用 reset --mixed 不用 rebase」），autostash 暂存别线（posttrain/vision/pretrain/research）在途改动并快进 origin/main，apply 时在 `MEMORY_VISION.md` 与 `daily-memories-vision/2026-12-25.md` 冲突（stash 里 vision 12:07 陈旧心跳 vs origin/main 已提交 23:3x 新心跳）。**已止损**：`git reset --mixed origin/main` 对齐 HEAD+index → `git checkout origin/main -- <2 vision 文件>` 恢复最新已提交版（比 stash 旧字节更新，正确）→ 核验 0 UU / 0 data 线冲突标记 / HEAD==origin/main(7c771ae316, behind=0 ahead=0)。他线在途文件未动；stash@{0}=03df7c84c7 保留未 drop（含他线字节，不擅删）。research 线 AUTHORS.md/PAPERS.md/replies/README.md 与 outbox.md 的冲突标记为**预先存在**（research 自身未解决 + origin/main 已提交含标记），🚫 非本轮引入、不越界不碰。
+
+> 📦 第2689~2712轮例行巡检原文已并入归档（24 轮状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857 ppid=1 / data loop 3569874 ppid=1 / pretrain loop 2403755 ppid=1 健康 · inbox 无 data 新令 RUN 372=通知 posttrain/vision · .last_run_id=366 自 Dec12 起无 data 令 · 1-bit UD-IQ1_S 5 shard 0 .incomplete · ckpt 604000 ✅ next 606000 · disk 90/81/40）。
 
 > 📦 第2675~2687轮例行巡检原文已并入归档（状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857 ppid=1 / data loop 3569874 ppid=1 / pretrain loop 2403755 ppid=1 健康 · inbox 无 data 新令 RUN 372=通知 posttrain/vision · 1-bit UD-IQ1_S 5 shard 0 .incomplete · ckpt 604000 ✅ next 606000 · disk 90/81/40）。
 
@@ -107,7 +109,7 @@ WAITING: 0
 ```
 PHASE:        例行巡检（A/B/C 已闭环，无 data 新令）
   已完成:       ckpt 分析实验 A/B/C 全量闭环(2.2203B/323张量 · α 9点6.39→3.50→4.0-4.4无α<2 · ΔW 5对rel_delta1.95收敛未冻结) · **A/B/C 中文 HTML 报告(内联SVG) 12-22 ✅** · git 事故恢复 SUCCESS · cimi MCP 健康 · 1-bit UD-IQ1_S 下载(232.98GB) · llama.cpp CPU 测速 · S3 调研报告 · D1+D2 全部完成 · CPU 微调工具调研 12-19 · ops relay v2 健康(PID 693857)
-                                 当前动作:     第2712轮：A/B/C 闭环 · inbox 无 data 新令（RUN 372=通知 posttrain/vision 只读非 data）· pretrain 活(checkpoints 最新 iter_0604000 ✅ · next 606000) + relay v2 693857 / data loop 3569874 ppid=1 健康 · data 0 后台 I/O · 1-bit 5 shard 完好(0 .incomplete) · git HEAD==origin/main(behind=0 ahead=0) · 心跳交 loop git_sync（白名单 add）
-                             下一步:       等新 data 用户令；S3 分词等 S2 完成(~2027-01-03)后恢复；1-bit 保持不动；提交交 loop git_sync（自动走 .23 代理）
+                                 当前动作:     第2713轮：A/B/C 闭环 · inbox 无 data 新令（RUN 372=通知 posttrain/vision 只读非 data）· pretrain 活(checkpoints 最新 iter_0604000 ✅ · next 606000) + relay v2 693857 / data loop 3569874 ppid=1 健康 · data 0 后台 I/O · 1-bit 217G 5 shard 完好(0 .incomplete) · 本轮误用 rebase 已自愈(reset --mixed + checkout 2 vision 文件) · git HEAD==origin/main(behind=0 ahead=0) · 心跳交 loop git_sync（白名单 add）
+                              下一步:       等新 data 用户令；S3 分词等 S2 完成(~2027-01-03)后恢复；1-bit 保持不动；提交交 loop git_sync（自动走 .23 代理）
                             阻塞:         无
 ```
