@@ -1,12 +1,12 @@
    WAITING: 0
 
-> 🚀 opencode session 2026-12-25 14:5x · **🔴 600k MLLM pipeline 运行中 · Stage 1 step 5080/11994 (42%), loss ~3.0-3.5, 4.0 samples/s**：
+> 🚀 opencode session 2026-12-25 15:0x · **🔴 600k MLLM pipeline 运行中 · Stage 1 step 6000/11994 (50%), loss ~3.0, 4.2 samples/s**：
 > inbox RUN_ID 372（只读通知）：新 ckpt `hf_iter_600000` 已就绪 → 已启动 600k 三阶段训练（与 580k/480k 同参数），三方对比将回答 480k→580k 的 TextVQA(-26pp)/MMBench(-13pp) 退化是否持续。
 > **Pipeline**: `baize2b_mllm_600k/run_pipeline_600k.sh` (PID 690019, setsid bash -lc) · CUDA_VISIBLE_DEVICES=7 · LLM=hf_iter_600000 · 数据复用 480k 的 stage{1,1.5,2} 数据集。
-> **Stage 1 进度**: step 5080/11994 (42%), loss 5.9→3.0-3.5 (稳定下降), 4.0 samples/s, GPU7=15.8GB/81%。ETA Stage 1 ~58min (~15:50), 全 pipeline ~17h (Dec 26 ~07:00)。
+> **Stage 1 进度**: step 6000/11994 (50%), loss 5.9→3.0 (稳定下降), 4.2 samples/s, GPU7=18.8GB/97%。ETA Stage 1 ~24min (~15:25), 全 pipeline ~17h (Dec 26 ~07:00)。
 > **交付物**: `reports/report_baize2b_mllm_600k_vs_580k_vs_480k_zh.html` + `baize2b_mllm_600k_vs_580k_vs_480k_summary.json`（三方对比报告脚本已就绪）。
 > **research daily 12-25**：OV2.5 codec/APC + fork-and-commit 流式架构可作未来参考（arXiv 2612.38897），非本轮阻塞项。
-> GPU: 0-3=sglang(idle) · 4=idle · 5-6=posttrain SFT(100%) · 7=600k MLLM Stage 1(81%)。load~180。vision loop PID 1848345 存活。无新 inbox 令。**WAITING: 0**。
+> GPU: 0-3=sglang(idle) · 4=idle · 5-6=posttrain SFT(100%) · 7=600k MLLM Stage 1(97%)。load~180。vision loop PID 1848345 存活。无新 inbox 令。**WAITING: 0**。
 
 > 📦 12-25 08:05–14:3x 的逐次心跳已归档（内容同上，无变化）。
 > **全部活跃令仍 ✅**：580k MLLM ✅ · 480k MLLM ✅ · L2 六集 ✅ · SWE-bench Mini ✅ · 新评测集调研 ✅。**WAITING: 0**。
