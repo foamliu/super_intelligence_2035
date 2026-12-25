@@ -1,10 +1,10 @@
    WAITING: 0
 
-> 🚀 opencode session 2026-12-25 18:0x · **🔴 600k MLLM pipeline 运行中 · Stage 1.5 step 16000/59000 (~27.1%), loss ~1.7 (fluct 1.2–2.4), 2.7 smp/s（稳态）**：
+> 🚀 opencode session 2026-12-25 18:04 · **🔴 600k MLLM pipeline 运行中 · Stage 1.5 step 17400/59000 (~29.5%), loss ~1.5–2.1 (fluct), 2.7 smp/s（稳态）**：
 > inbox RUN_ID 372（只读通知）：新 ckpt `hf_iter_600000` 已就绪 → 已启动 600k 三阶段训练（与 580k/480k 同参数），三方对比将回答 480k→580k 的 TextVQA(-26pp)/MMBench(-13pp) 退化是否持续。
 > **Pipeline**: `baize2b_mllm_600k/run_pipeline_600k.sh` (PID 690019 alive, 4h06m) · CUDA_VISIBLE_DEVICES=7 · LLM=hf_iter_600000 · 数据复用 480k 的 stage{1,1.5,2} 数据集。
 > **Stage 1 ✅ 完成**: 11994 steps, avg loss 3.19, 5892s (~1.6h), 4.1 smp/s。ckpt `stage1.0_final/checkpoint-11994`。
-> **Stage 1.5 运行中**: step 16000/59000 (27.1%), loss ~1.7 (fluct 1.2–2.4), 2.7 smp/s。ckpt-16000 saved 17:57。ETA Stage 1.5 ~22:30, Stage 2 ~10h, Eval ~1h, 全 pipeline ETA Dec 26 ~09:30。
+> **Stage 1.5 运行中**: step 17400/59000 (29.5%), loss ~1.5–2.1 (fluct 1.1–2.4), 2.7 smp/s。ckpt-16000 saved 17:57。ETA Stage 1.5 ~22:30, Stage 2 ~10h, Eval ~1h, 全 pipeline ETA Dec 26 ~09:30。
 > **交付物**: `reports/report_baize2b_mllm_600k_vs_580k_vs_480k_zh.html` + `baize2b_mllm_600k_vs_580k_vs_480k_summary.json`（三方对比报告脚本已就绪）。
 > GPU: 0-3=sglang(0%) · 4=idle · 5=posttrain SFT(100%) · 6=posttrain(100%) · 7=600k MLLM Stage 1.5(23GB,77%)。vision loop PID 1848345 存活(47h)。无新 inbox 令。**WAITING: 0**。
 
