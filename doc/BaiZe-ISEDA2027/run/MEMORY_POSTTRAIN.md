@@ -3,9 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [12:10] **wake3015 · 心跳 · 三 SFT 健康(combined 96.5%/code 78.6%/570k 90.4%) · relay 3990509 活 · vision.17 idle · 无新令 · git 0/0**：① GPU4 balanced_distill_combined step9330/9667(96.5%) loss~0.48 14.3s/step ETA~80min(~13:28)。② GPU5 code-SFT step7700/9800(78.6%) loss~0.29 14.2s/step ETA~8.3h(~20:25)。③ GPU6 570k SFT(restart2) step8360/9247(90.4%) loss~0.30 14.3s/step ETA~3.5h(~15:35)。④ relay PID 3990509 活(RUN_ID=371 executed); ops inbox 无 posttrain 新令（RUN_ID 369 通知 580k 就绪已记，当前批次跑完再考虑切换）。⑤ 4 watcher 活(2226868/2740933/2741364/2743356)。⑥ vision.17 idle(GPU7 free)。**下一步**: 三 SFT 继续→combined 最先完成(~13:28)→watcher 2226868 自动 L2 eval；best 仍 balanced_295k 33.0%(gap 25.5pp vs MiniCPM5-2B 58.5%)。
+> [12:20] **wake3016 · 心跳 · 三 SFT 健康(combined 97.0%/code 79.1%/570k 90.9%) · relay 3990509 活 · vision.17 idle · 无新令 · git 0/0**：① GPU4 balanced_distill_combined step9370/9667(97.0%) loss~0.31 14.3s/step ETA~67min(~13:26)。② GPU5 code-SFT step7750/9800(79.1%) loss~0.58 14.2s/step ETA~7.7h(~20:00)。③ GPU6 570k SFT(restart2) step8410/9247(90.9%) loss~0.35 14.3s/step ETA~3.2h(~15:30)。④ relay PID 3990509 活(RUN_ID=371 executed); ops inbox 无 posttrain 新令（RUN_ID 369 通知 580k 就绪已记，当前批次跑完再考虑切换）。⑤ 4 watcher 活(2226868/2740933/2741364/2743356)。⑥ vision.17 idle(GPU7 free)。**下一步**: 三 SFT 继续→combined 最先完成(~13:26)→watcher 2226868 自动 L2 eval；best 仍 balanced_295k 33.0%(gap 25.5pp vs MiniCPM5-2B 58.5%)。
 
-> 📦 **wake3005~3014（2026-12-25 10:35~12:0x · 心跳 · 均已归档）**：三 SFT 健康(combined 92.3→96.5%/code 74.5→78.6%/570k 86.1→90.4%); relay 3990509 活; vision.17 活→全完成idle; 无新令; git behind→0/0。
+> 📦 **wake3005~3015（2026-12-25 10:35~12:10 · 心跳 · 均已归档）**：三 SFT 健康(combined 92.3→97.0%/code 74.5→79.1%/570k 86.1→90.9%); relay 3990509 活; vision.17 活→全完成idle; 无新令; git behind→0/0。
 
 > 📦 **wake2944~3003（2026-12-25 01:08~10:14 · 心跳 · 均已归档）**：三 SFT 健康(combined 67.7→92.0%/code 50.1→74.1%/570k 60.4→85.7%); relay 3990509 活; vision.17 活; 无新令; git 多次 behind→0/0。
 
