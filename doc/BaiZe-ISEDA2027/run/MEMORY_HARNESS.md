@@ -1,6 +1,6 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
-> 🔴 **12-26 06:38 · 例行巡检（无新令）· arm6 三路 predict 健康推进未收口**：glm 494（real469/ability25/infra0，缺6 全 sympy 尾单，0 infra ⇒ 收口即直接 eval）/ qwen 495（real242/ability36/infra217，缺5）/ flash 446（real369/ability19/infra58，缺54）。三父 ppid=1 `--lang en` 未变（glm 185178 / qwen 3315942 / flash 3316522），各 1 bun 活（glm 2318927 sympy Contains.as_set / qwen 2504644 sympy Rational / flash 2013928 sympy Mod），0 卡死 0 runaway（父 50-110MB，0 CPU>8000%、0 RSS>50GB）。relay 4104252 唯一 ppid=1 健康；inbox 顶部 RUN 372=posttrain/vision 通知（hf_iter_600000），无 harness 新令。git：本地无 ahead，origin/main 无新提交；工作副本 M/D 全属别线（posttrain/vision/data/research），🚫 不碰不 commit。deepseek/kimi/TB 三路已交付（arm6 语言普适性成立 4/6 显著）。glm 收口在即（6 sympy 尾单 ~1.2h）；qwen/flash 满 500 后 resume 补 infra（217/58）再 eval。无新交付。ERROR=0。
+> 🔴 **12-26 06:45 · 例行巡检（无新令）· arm6 三路 predict 健康推进未收口**：glm 496（real471/ability25/infra0，缺4 全 sympy 尾单，0 infra ⇒ 收口即直接 eval）/ qwen 495（real242/ability36/infra217，缺5=3 django 12273/12276/12308+2 sympy）/ flash 447（real370/ability19/infra58，缺53）。三父 ppid=1 `--lang en` 未变（glm 185178 / qwen 3315942 / flash 3316522），各 1 bun 活（glm 2615180 / qwen 2504644 / flash 2013928），0 卡死 0 runaway（父 52-113MB，0 CPU>8000%、0 RSS>50GB）。relay 4104252 唯一 ppid=1 健康；inbox 顶部 RUN 372=posttrain/vision 通知（hf_iter_600000），无 harness 新令。git：origin/main 无新提交；工作副本 M/D 全属别线（posttrain/vision/data/research），🚫 不碰不 commit。deepseek/kimi/TB 三路已交付（arm6 语言普适性成立 4/6 显著）。glm 收口在即（4 sympy 尾单 ~3-4min/题 ⇒ ~15min，0 infra 直接 eval）；qwen/flash 满 500 后 resume 补 infra（217/58）再 eval。无新交付。ERROR=0。
 
 > 📦 12-26 06:01~12-25 23:54 例行巡检 ×~18 + 🎯 deepseek arm6 单路交付(04:45 Δ+9.0pp 救回率75.5% p≈0) + 🎯 kimi arm6 单路交付(02:57 Δ+33.6pp 救回率76.8% p≈0) + 12-25 23:54 git 自纠(`pull --rebase --autostash` 误用已恢复) → ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-26 06:0x」节
 
@@ -46,8 +46,8 @@ ETA: Phase 10 五组 SWE + TB 全闭合（各 Pass@1 详见 run/reports/*.html +
 
 ```
 PHASE:        Phase 10 · 五组并发评测 ✅ 5/5 全收口出报告(deepseek 1213 61.4/63.6/62.8/62.4/60.4/80.4% · kimi/glm/flash/qwen 全完成 · TB 6×89 enableBash 重跑) + 🔴 qiming 语言消融(flash zh vs en) ✅ 已交付(救回率70% p≈0 语言重要) + 🔴🔴 新增 arm6=qiming 英文 500×5 组(7×500) + 🔴🔴 arm6 六路独立收口进行中(TB✅12-24 · kimi✅12-26 02:57 · deepseek✅12-26 04:45 · glm/qwen/flash predict 跑中) + 🔴 RSI 硬阻塞 BLOCKED(H200≥130GiB)
-          当前动作:   12-26 06:38 · 例行巡检（无新令）。deepseek/kimi/TB 三路报告已交付（arm6 语言普适性成立 4/6 显著）。余三路 predict 健康推进未收口：glm 494(real469/infra0，缺6 sympy 尾单 ~1.2h) / qwen 495(real242/infra217，缺5) / flash 446(real369/infra58，缺54)。relay 4104252 健康；inbox 无 harness 新令。ERROR=0。
-          下一步:   glm 收口在即（6 sympy 尾单，0 infra 直接 eval）→ 收口即 eval → gen_report。qwen/flash 首轮满 500 后先 resume 补 infra（217/58），再 eval → gen_report（12-23 令不互相等待）。qwen 最慢（~12-29）。六路单路报告出完后合成总表（可选）。RSI 仍等 H200。
+          当前动作:   12-26 06:45 · 例行巡检（无新令）。deepseek/kimi/TB 三路报告已交付（arm6 语言普适性成立 4/6 显著）。余三路 predict 健康推进未收口：glm 496(real471/infra0，缺4 sympy 尾单) / qwen 495(real242/infra217，缺5) / flash 447(real370/infra58，缺53)。relay 4104252 健康；inbox 无 harness 新令。ERROR=0。
+          下一步:   glm 收口在即（4 sympy 尾单 ~15min，0 infra 直接 eval）→ 收口即 eval → gen_report。qwen/flash 首轮满 500 后先 resume 补 infra（217/58），再 eval → gen_report（12-23 令不互相等待）。qwen 最慢（~12-29）。六路单路报告出完后合成总表（可选）。RSI 仍等 H200。
                阻塞:        ① RSI-Infra-Bench 硬阻塞=无 H200 级(≥130GiB) GPU（本机/.12/.29 均 H100 80GB），需用户/运维给硬件或换评测集。② arm6 五组白天 429 配额风险(flash 历史 429 最重已 15 例 infra 待 resume)。③ qwen arm2 policy preflight FAIL(7 例无 policy，报告 selfcheck 标未过)。④ qwen arm0 残余 1 quota 题已单列不入分母。
     ERROR_COUNT:  0
 ```
