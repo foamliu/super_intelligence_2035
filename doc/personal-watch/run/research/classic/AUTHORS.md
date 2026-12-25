@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-26 06:0x · r561 · 06:00 时窗）**：作者 **2546** 人（编号最大 **2546**，本轮 **+14**：`#1278 PSPNet` → **Jianping Shi #2533 / Xiaojuan Qi #2534 / Xiaogang Wang #2535 / Jiaya Jia #2536**（4；论文时 The Chinese University of Hong Kong / SenseTime Group Limited〔PDF 首页〕；只建档；既有 **Hengshuang Zhao #296** 增补 #1278 代表作）；`#1279 PVT` → **Xiang Li #2537 / Deng-Ping Fan #2538 / Kaitao Song #2539 / Ding Liang #2540 / Tong Lu #2541 / Ling Shao #2542**（6；论文时 Nanjing University / HKU / NJUST / IIAI / SenseTime Research〔PDF 首页〕；只建档；既有 **Wenhai Wang #182 / Enze Xie #632 / Ping Luo #534** 增补 #1279 代表作）；`#1280 YOLOX` → **Zheng Ge #2543 / Songtao Liu #2544 / Feng Wang #2545 / Zeming Li #2546**（4；论文时 Megvii Technology〔PDF 首页〕；只建档；既有 **Jian Sun #1635** 增补 #1280 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-26 05:0x · r560 · 05:00 时窗）**：作者 **2532** 人（编号最大 **2532**，本轮 **+5**：`#1275 R-FCN` → **0 新**（Jifeng Dai #181 / Yi Li #2091 / Kaiming He #24 / Jian Sun #1635 全部既有，增补 #1275 代表作）；`#1276 TCN` → **Shaojie Bai #2528 / Vladlen Koltun #2529**（2；论文时 Carnegie Mellon University / Intel Labs〔PDF 首页〕；只建档；既有 **J. Zico Kolter #505** 增补 #1276 代表作）；`#1277 NVSim` → **Xiangyu Dong #2530 / Cong Xu #2531 / Yuan Xie #2532**（3；论文时（OpenAlex 标注）Qualcomm / Pennsylvania State University〔PDF 未取〕；只建档；既有 **Norman P. Jouppi #676** 增补 #1277 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-26 04:0x · r559 · 04:00 时窗）**：作者 **2527** 人（编号最大 **2527**，本轮 **+14**：`#1272 YOLOv4` → **Alexey Bochkovskiy #2514 / Chien-Yao Wang #2515 / Hong-Yuan Mark Liao #2516**（3；论文时 Institute of Information Science, Academia Sinica, Taiwan〔PDF 首页〕；只建档）；`#1273 Sparse R-CNN` → **Peize Sun #2517 / Rufeng Zhang #2518 / Yi Jiang #2519 / Chenfeng Xu #2520 / Wei Zhan #2521 / Masayoshi Tomizuka #2522 / Lei Li #2523 / Zehuan Yuan #2524 / Changhu Wang #2525**（9；论文时 HKU / Tongji / ByteDance AI Lab / UC Berkeley〔PDF 首页〕；只建档；既有 **Tao Kong #2137 / Ping Luo #534** 增补 #1273 代表作）；`#1274 SPADE` → **Taesung Park #2526 / Ting-Chun Wang #2527**（2；论文时 UC Berkeley / NVIDIA / MIT CSAIL〔PDF 首页〕；只建档；既有 **Ming-Yu Liu #298 / Jun-Yan Zhu #393** 增补 #1274 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-26 03:0x · r558 · 03:00 时窗）**：作者 **2513** 人（编号最大 **2513**，本轮 **+3**：`#1269 Improved Techniques for Training GANs` → **0 新**（Tim Salimans #604 / Ian Goodfellow #98 / Wojciech Zaremba #1804 / Alec Radford #33 / Vicki Cheung #2339 / Xi Chen #2117 全部既有，增补 #1269 代表作）；`#1270 ShuffleNet V2` → **Ningning Ma #2511 / Hai-Tao Zheng #2512**（2；论文时 Megvii Inc (Face++) / Tsinghua University〔PDF 首页〕；只建档；既有 **Xiangyu Zhang #1634 / Jian Sun #1635** 增补 #1270 代表作）；`#1271 DropBlock` → **Golnaz Ghiasi #2513**（1；论文时 Google Brain〔PDF 首页〕；只建档；既有 **Tsung-Yi Lin #407 / Quoc V. Le #247/#446** 增补 #1271 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
@@ -3169,7 +3170,7 @@
 |:--|:--|
 | 姓名 | Wenhai Wang（王文海；华人姓名族属 ⇒ 中文信） |
 | 机构 | **香港中文大学 MMLab 博士后** + 与 **Shanghai AI Laboratory** 合作（本人主页自述；博士毕业于南京大学，导师 Tong Lu） |
-| 代表论文 | **InternVL**（arXiv `2312.14238`，B 轨 #199；三作）· 视觉-语言与 OCR 基础模型线 |
+| 代表论文 | **InternVL**（arXiv `2312.14238`，B 轨 #199；三作）· 视觉-语言与 OCR 基础模型线 · **Pyramid Vision Transformer: A Versatile Backbone for Dense Prediction without Convolutions（PVT）**（**#1279** 一作；arXiv:2102.12122v2 / ICCV 2021；论文时 Nanjing University） |
 | 邮箱 | **`whwang@ie.cuhk.edu.hk`**（本人主页 `whai362.github.io` `HTTP 200` / 48,946 B 以 `whwang[at]ie.cuhk.edu.hk` 反爬写法给出；按页面规则还原，**属拼装而非 `mailto:` 明文** ⇒ 发送前须再核） |
 | 主页 | <https://whai362.github.io/>（`200`） |
 | X 账号 | **未找到 X**（页内仅 GitHub `github.com/whai362`，无 twitter / x.com 链接 ⇒ 不猜 handle） |
@@ -4598,12 +4599,12 @@
 |:--|:--|
 | 姓名 | Hengshuang Zhao（拼音姓名族属 ⇒ 中文全文发信） |
 | 机构 | **The University of Hong Kong** 助理教授（School of Computing and Data Science，Rm424 Chow Yei Ching Building；本人页 2026-11-21 18:0x 实测原文 `Assistant Professor ... The University of Hong Kong`），主持 **SAIL（Super Artificial Intelligence Lab）**；曾任 MIT CSAIL（导师 Antonio Torralba）与牛津 Torr Vision Group 博士后；CUHK 博士（导师 Jiaya Jia） |
-| 代表论文 | **Depth Anything**（`2401.10891`，B 轨 #318，末位 / 通讯方向）· **PSPNet 语义分割系列**（一作；本线未逐篇核 ID ⇒ 不写编号） |
+| 代表论文 | **Depth Anything**（`2401.10891`，B 轨 #318，末位 / 通讯方向）· **Pyramid Scene Parsing Network（PSPNet）**（**#1278** 一作；arXiv:1612.01105v2 / CVPR 2017；论文时 The Chinese University of Hong Kong） |
 | 邮箱 | **A 级** `hszhao[at]cs.hku.hk`（港大个人页 `https://i.cs.hku.hk/~hszhao/` 实测 `HTTP 200` / 36,107 B，页内 `Email: hszhao[at]cs.hku.hk` 明文；`[at]` 按站内写法还原为 `@`） |
 | 主页 | <https://i.cs.hku.hk/~hszhao/> |
 | X 账号 | **未找到**（页面未挂 X 链接；`x.com/hszhao` 经代理实测 **`404`**（`og:title` = `User Profile Not Found - X | 404 Error`）⇒ 不记、不猜） |
 | 状态 | **待跟踪**（A 级邮箱已核；与 #295 同属 Depth Anything ⇒ **同论文 ≤1 封**，本线优先发一作 Lihe Yang，本文不另发） |
-| 备注 | `语言=中文(判据=拼音姓名族属 + 港大中文环境)`。价值点：研究自述含 **Computer Vision / Embodied AI / Multimodal AI / Spatial AI / Physical AI**，与我们 vision 线与 zhulong 的「空间 / 物理」评测口径相关；作为导师可判断方向级问题（数据引擎是否值得长期投入），细节问题走一作。 |
+| 备注 | `语言=中文(判据=拼音姓名族属 + 港大中文环境)`。价值点：研究自述含 **Computer Vision / Embodied AI / Multimodal AI / Spatial AI / Physical AI**，与我们 vision 线与 zhulong 的「空间 / 物理」评测口径相关；作为导师可判断方向级问题（数据引擎是否值得长期投入），细节问题走一作。增补 #1278 PSPNet 一作代表作。 |
 
 ### 297. Mike Zheng Shou
 
@@ -7704,7 +7705,7 @@
 |:--|:--|
 | 姓名 | Ping Luo（`语言=中文(判据=拼音姓名「Ping Luo」可还原中文名 + 华裔族属；机构香港大学 ⇒ 中文)`） |
 | 机构 | **The University of Hong Kong**（MaskPlace 末位 / 通讯；PDF 首页 `The University of Hong Kong`，邮箱 `{ylai,ymu,pluo}@cs.hku.hk`） |
-| 代表论文 | MaskPlace: Fast Chip Placement via Reinforced Visual Representation Learning（arXiv `2211.13382`，B 轨 **#569**，**末位 / 通讯**，NeurIPS 2022；共 3 位） · **Sparse R-CNN: End-to-End Object Detection with Learnable Proposals**（**#1273** 末位；arXiv:2011.12450v2 / CVPR 2021） |
+| 代表论文 | MaskPlace: Fast Chip Placement via Reinforced Visual Representation Learning（arXiv `2211.13382`，B 轨 **#569**，**末位 / 通讯**，NeurIPS 2022；共 3 位） · **Sparse R-CNN: End-to-End Object Detection with Learnable Proposals**（**#1273** 末位；arXiv:2011.12450v2 / CVPR 2021） · **Pyramid Vision Transformer: A Versatile Backbone for Dense Prediction without Convolutions（PVT）**（**#1279** 八作；arXiv:2102.12122v2 / ICCV 2021；论文时 The University of Hong Kong） |
 | 邮箱 | **A 级** `pluo@cs.hku.hk`（arXiv `2211.13382` PDF 首页明文 `{ylai,ymu,pluo}@cs.hku.hk`；2026-12-02 复核 PDF `200`） |
 | 主页 | 未找到可信公开主页（本轮 `luoping.github.io` / `pingluo-hku.github.io` 均 `404`；`i.cs.hku.hk/~pluo/` 返回极小页 ⇒ 不据此断言） |
 | X 账号 | **未找到可信 X**（本轮未定位到强绑定账号 ⇒ 不猜） |
@@ -8980,7 +8981,7 @@
 |:--|:--|
 | 姓名 | Enze Xie（`语言=中文(判据=华人姓名族属)`） |
 | 机构 | **The University of Hong Kong（SegFormer 一作；PDF 首页机构；现职需核）** |
-| 代表论文 | **SegFormer: Simple and Efficient Design for Semantic Segmentation with Transformers**（`2105.15203`，B 轨 #668，一作，NeurIPS 2021） |
+| 代表论文 | **SegFormer: Simple and Efficient Design for Semantic Segmentation with Transformers**（`2105.15203`，B 轨 #668，一作，NeurIPS 2021） · **Pyramid Vision Transformer: A Versatile Backbone for Dense Prediction without Convolutions（PVT）**（**#1279** 二作；arXiv:2102.12122v2 / ICCV 2021；论文时 The University of Hong Kong） |
 | 邮箱 | 未找到（SegFormer PDF 无明文邮箱；主页本轮 `enze-xie.github.io` / `enzexie.com` 均 404 / 不可达，不猜） |
 | 主页 | 未可靠定位（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -22055,7 +22056,7 @@
 |:--|:--|
 | 姓名 | Jian Sun（`语言=中文(判据=拼音姓名华人姓名信号〔主〕 + 论文时 Microsoft Research；未发信)`） |
 | 机构 | Microsoft Research（论文时；PDF 首页） |
-| 代表论文 | Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification（**#1052** 四作，ICCV 2015 / arXiv:1502.01852v1）；**ShuffleNet: An Extremely Efficient Convolutional Neural Network for Mobile Devices**（**#1204** 四作，CVPR 2018 / arXiv:1707.01083v2；同名同人〔MSRA→Megvii，如实标〕） · **ShuffleNet V2: Practical Guidelines for Efficient CNN Architecture Design**（#1270 四作（末位）；arXiv:1807.11164v1 / ECCV 2018；论文时 Megvii） · **R-FCN: Object Detection via Region-based Fully Convolutional Networks**（#1275 四作（末位）；arXiv:1605.06409v3 / NIPS 2016；论文时 Microsoft Research） |
+| 代表论文 | Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification（**#1052** 四作，ICCV 2015 / arXiv:1502.01852v1）；**ShuffleNet: An Extremely Efficient Convolutional Neural Network for Mobile Devices**（**#1204** 四作，CVPR 2018 / arXiv:1707.01083v2；同名同人〔MSRA→Megvii，如实标〕） · **ShuffleNet V2: Practical Guidelines for Efficient CNN Architecture Design**（#1270 四作（末位）；arXiv:1807.11164v1 / ECCV 2018；论文时 Megvii） · **R-FCN: Object Detection via Region-based Fully Convolutional Networks**（#1275 四作（末位）；arXiv:1605.06409v3 / NIPS 2016；论文时 Microsoft Research） · **YOLOX: Exceeding YOLO Series in 2021**（**#1280** 五作（末位）；arXiv:2107.08430v1 / 2021 预印本；论文时 Megvii Technology） |
 | 邮箱 | 未找到 A 级现行明文页 ⇒ 只建档 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -33932,3 +33933,185 @@
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：NVSim 三作 / 存储体系结构与新兴存储 → serves **zhulong / designflow / pretrain / data / harness**；未发信：无 arXiv 条目 + 无 A 级现行邮箱 + 无 xianlun 中文版 ⇒ 不发信。 |
 
+
+### 2533. Jianping Shi（待跟踪（只建档）· PSPNet #1278 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jianping Shi（`语言=中文(判据=拼音姓名族属 Jianping Shi + 商汤中国机构；未发信)`） |
+| 机构 | 论文时 SenseTime Group Limited〔PDF 首页〕；现况未核 |
+| 代表论文 | Pyramid Scene Parsing Network（**#1278** 二作；DOI 10.1109/CVPR.2017.660 / CVPR 2017 / arXiv:1612.01105v2） |
+| 邮箱 | 未找到 A 级现行明文邮箱（PDF 首页 2017 旧邮箱 `shijianping@sensetime.com` 仅记录不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：PSPNet 二作 / 场景解析与语义分割 → serves **vision / harness / data / zhulong / pretrain**；未发信：仅 2017 旧邮箱 + 无 xianlun 中文版 ⇒ 不发信。 |
+
+### 2534. Xiaojuan Qi（待跟踪（只建档）· PSPNet #1278 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xiaojuan Qi（`语言=中文(判据=拼音姓名族属 Xiaojuan Qi + 中国香港机构；未发信)`） |
+| 机构 | 论文时 The Chinese University of Hong Kong〔PDF 首页〕；现况未核 |
+| 代表论文 | Pyramid Scene Parsing Network（**#1278** 三作；DOI 10.1109/CVPR.2017.660 / CVPR 2017 / arXiv:1612.01105v2） |
+| 邮箱 | 未找到 A 级现行明文邮箱（PDF 首页 2017 旧邮箱 `xjqi@cse.cuhk.edu.hk` 仅记录不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：PSPNet 三作 / 场景解析与语义分割 → serves **vision / harness / data / zhulong / pretrain**；未发信：仅 2017 旧邮箱 + 无 xianlun 中文版 ⇒ 不发信。 |
+
+### 2535. Xiaogang Wang（待跟踪（只建档）· PSPNet #1278 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xiaogang Wang（`语言=中文(判据=拼音姓名族属 Xiaogang Wang + 中国香港机构；未发信)`） |
+| 机构 | 论文时 The Chinese University of Hong Kong〔PDF 首页〕；现况未核 |
+| 代表论文 | Pyramid Scene Parsing Network（**#1278** 四作；DOI 10.1109/CVPR.2017.660 / CVPR 2017 / arXiv:1612.01105v2） |
+| 邮箱 | 未找到 A 级现行明文邮箱（PDF 首页 2017 旧邮箱 `xgwang@ee.cuhk.edu.hk` 仅记录不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：PSPNet 四作 / 场景解析与语义分割 → serves **vision / harness / data / zhulong / pretrain**；未发信：仅 2017 旧邮箱 + 无 xianlun 中文版 ⇒ 不发信。 |
+
+### 2536. Jiaya Jia（待跟踪（只建档）· PSPNet #1278 五作（末位））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jiaya Jia（`语言=中文(判据=拼音姓名族属 Jiaya Jia + 中国香港机构；未发信)`） |
+| 机构 | 论文时 The Chinese University of Hong Kong〔PDF 首页〕；现况未核 |
+| 代表论文 | Pyramid Scene Parsing Network（**#1278** 五作（末位）；DOI 10.1109/CVPR.2017.660 / CVPR 2017 / arXiv:1612.01105v2） |
+| 邮箱 | 未找到 A 级现行明文邮箱（PDF 首页 2017 旧邮箱 `leojia@cse.cuhk.edu.hk` 仅记录不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：PSPNet 五作（末位）/ 场景解析与语义分割 → serves **vision / harness / data / zhulong / pretrain**；未发信：仅 2017 旧邮箱 + 无 xianlun 中文版 ⇒ 不发信。 |
+
+### 2537. Xiang Li（待跟踪（只建档）· PVT #1279 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xiang Li（`语言=中文(判据=拼音姓名族属 Xiang Li + 中国机构；未发信)`） |
+| 机构 | 论文时 Nanjing University of Science and Technology〔PDF 首页〕；现况未核 |
+| 代表论文 | Pyramid Vision Transformer: A Versatile Backbone for Dense Prediction without Convolutions（**#1279** 三作；DOI 10.1109/ICCV48922.2021.00061 / ICCV 2021 / arXiv:2102.12122v2） |
+| 邮箱 | 未找到 A 级现行明文邮箱（PDF 无明文邮箱；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：PVT 三作 / 金字塔 Transformer 骨干 → serves **vision / pretrain / harness / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版 ⇒ 不发信。 |
+
+### 2538. Deng-Ping Fan（待跟踪（只建档）· PVT #1279 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Deng-Ping Fan（`语言=中文(判据=拼音姓名族属 Deng-Ping Fan + 中国机构/IIAI；未发信)`） |
+| 机构 | 论文时 IIAI〔PDF 首页〕；现况未核 |
+| 代表论文 | Pyramid Vision Transformer: A Versatile Backbone for Dense Prediction without Convolutions（**#1279** 四作；DOI 10.1109/ICCV48922.2021.00061 / ICCV 2021 / arXiv:2102.12122v2） |
+| 邮箱 | 未找到 A 级现行明文邮箱（PDF 无明文邮箱；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：PVT 四作 / 金字塔 Transformer 骨干 → serves **vision / pretrain / harness / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版 ⇒ 不发信。 |
+
+### 2539. Kaitao Song（待跟踪（只建档）· PVT #1279 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kaitao Song（`语言=中文(判据=拼音姓名族属 Kaitao Song + 中国机构；未发信)`） |
+| 机构 | 论文时 Nanjing University of Science and Technology〔PDF 首页〕；现况未核 |
+| 代表论文 | Pyramid Vision Transformer: A Versatile Backbone for Dense Prediction without Convolutions（**#1279** 五作；DOI 10.1109/ICCV48922.2021.00061 / ICCV 2021 / arXiv:2102.12122v2） |
+| 邮箱 | 未找到 A 级现行明文邮箱（PDF 无明文邮箱；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：PVT 五作 / 金字塔 Transformer 骨干 → serves **vision / pretrain / harness / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版 ⇒ 不发信。 |
+
+### 2540. Ding Liang（待跟踪（只建档）· PVT #1279 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ding Liang（`语言=中文(判据=拼音姓名族属 Ding Liang + 商汤中国机构；未发信)`） |
+| 机构 | 论文时 SenseTime Research〔PDF 首页〕；现况未核 |
+| 代表论文 | Pyramid Vision Transformer: A Versatile Backbone for Dense Prediction without Convolutions（**#1279** 六作；DOI 10.1109/ICCV48922.2021.00061 / ICCV 2021 / arXiv:2102.12122v2） |
+| 邮箱 | 未找到 A 级现行明文邮箱（PDF 无明文邮箱；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：PVT 六作 / 金字塔 Transformer 骨干 → serves **vision / pretrain / harness / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版 ⇒ 不发信。 |
+
+### 2541. Tong Lu（待跟踪（只建档）· PVT #1279 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tong Lu（`语言=中文(判据=拼音姓名族属 Tong Lu + 南京大学中国机构；未发信)`） |
+| 机构 | 论文时 Nanjing University〔PDF 首页〕；现况未核 |
+| 代表论文 | Pyramid Vision Transformer: A Versatile Backbone for Dense Prediction without Convolutions（**#1279** 七作；DOI 10.1109/ICCV48922.2021.00061 / ICCV 2021 / arXiv:2102.12122v2） |
+| 邮箱 | 未找到 A 级现行明文邮箱（PDF 无明文邮箱；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：PVT 七作 / 金字塔 Transformer 骨干（亦为 Wenhai Wang 博士导师） → serves **vision / pretrain / harness / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版 ⇒ 不发信。 |
+
+### 2542. Ling Shao（待跟踪（只建档）· PVT #1279 九作（末位））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ling Shao（`语言=中文(判据=拼音姓名族属 Ling Shao + IIAI 机构；未发信)`） |
+| 机构 | 论文时 IIAI〔PDF 首页〕；现况未核 |
+| 代表论文 | Pyramid Vision Transformer: A Versatile Backbone for Dense Prediction without Convolutions（**#1279** 九作（末位）；DOI 10.1109/ICCV48922.2021.00061 / ICCV 2021 / arXiv:2102.12122v2） |
+| 邮箱 | 未找到 A 级现行明文邮箱（PDF 无明文邮箱；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：PVT 九作（末位）/ 金字塔 Transformer 骨干 → serves **vision / pretrain / harness / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版 ⇒ 不发信。 |
+
+### 2543. Zheng Ge（待跟踪（只建档）· YOLOX #1280 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zheng Ge（`语言=中文(判据=拼音姓名族属 Zheng Ge + Megvii 中国机构；未发信)`） |
+| 机构 | 论文时 Megvii Technology〔PDF 首页〕；现况未核 |
+| 代表论文 | YOLOX: Exceeding YOLO Series in 2021（**#1280** 一作；arXiv:2107.08430v1 / 2021 预印本） |
+| 邮箱 | 未找到 A 级现行明文邮箱（PDF 首页 2021 旧邮箱 `gezheng@megvii.com` 仅记录不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：YOLOX 一作 / anchor-free + 解耦头 + SimOTA → serves **vision / harness / data / zhulong / SLM / pretrain**；未发信：仅 2021 旧邮箱 + 无 xianlun 中文版 ⇒ 不发信。 |
+
+### 2544. Songtao Liu（待跟踪（只建档）· YOLOX #1280 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Songtao Liu（`语言=中文(判据=拼音姓名族属 Songtao Liu + Megvii 中国机构；未发信)`） |
+| 机构 | 论文时 Megvii Technology〔PDF 首页〕；现况未核 |
+| 代表论文 | YOLOX: Exceeding YOLO Series in 2021（**#1280** 二作；arXiv:2107.08430v1 / 2021 预印本） |
+| 邮箱 | 未找到 A 级现行明文邮箱（PDF 首页 2021 旧邮箱 `liusongtao@megvii.com` 仅记录不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：YOLOX 二作 / anchor-free + 解耦头 + SimOTA → serves **vision / harness / data / zhulong / SLM / pretrain**；未发信：仅 2021 旧邮箱 + 无 xianlun 中文版 ⇒ 不发信。 |
+
+### 2545. Feng Wang（待跟踪（只建档）· YOLOX #1280 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Feng Wang（`语言=中文(判据=拼音姓名族属 Feng Wang + Megvii 中国机构；未发信)`） |
+| 机构 | 论文时 Megvii Technology〔PDF 首页〕；现况未核 |
+| 代表论文 | YOLOX: Exceeding YOLO Series in 2021（**#1280** 三作；arXiv:2107.08430v1 / 2021 预印本） |
+| 邮箱 | 未找到 A 级现行明文邮箱（PDF 首页 2021 旧邮箱 `wangfeng02@megvii.com` 仅记录不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：YOLOX 三作 / anchor-free + 解耦头 + SimOTA → serves **vision / harness / data / zhulong / SLM / pretrain**；未发信：仅 2021 旧邮箱 + 无 xianlun 中文版 ⇒ 不发信。 |
+
+### 2546. Zeming Li（待跟踪（只建档）· YOLOX #1280 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zeming Li（`语言=中文(判据=拼音姓名族属 Zeming Li + Megvii 中国机构；未发信)`） |
+| 机构 | 论文时 Megvii Technology〔PDF 首页〕；现况未核 |
+| 代表论文 | YOLOX: Exceeding YOLO Series in 2021（**#1280** 四作；arXiv:2107.08430v1 / 2021 预印本） |
+| 邮箱 | 未找到 A 级现行明文邮箱（PDF 首页 2021 旧邮箱 `lizeming@megvii.com` 仅记录不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：YOLOX 四作 / anchor-free + 解耦头 + SimOTA → serves **vision / harness / data / zhulong / SLM / pretrain**；未发信：仅 2021 旧邮箱 + 无 xianlun 中文版 ⇒ 不发信。 |
