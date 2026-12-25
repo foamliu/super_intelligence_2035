@@ -46,11 +46,11 @@ def main():
     for it in infra:
         iid = str(it).split("(")[0]
         mp, tt = pred_map.get(iid, ("", 0))
-        if mp == "" and tt:   # 空 patch 且 token>0 => 能力失败
-            failed.append(iid)
-            moved.append(iid)
+        if mp == "" and not tt:
+            keep_infra.append(it)          # 空 patch 且 token=0 => 真 infra（quota）
         else:
-            keep_infra.append(it)
+            failed.append(iid)             # 空 patch token>0（能力）/ 非空 patch 但 eval 超时或 error（非 infra）
+            moved.append(iid)
     j["infra_or_quota"] = keep_infra
     j["failed"] = sorted(set(failed))
 
