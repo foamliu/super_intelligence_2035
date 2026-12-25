@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-26 05:0x · r560 · 05:00 时窗）**：作者 **2532** 人（编号最大 **2532**，本轮 **+5**：`#1275 R-FCN` → **0 新**（Jifeng Dai #181 / Yi Li #2091 / Kaiming He #24 / Jian Sun #1635 全部既有，增补 #1275 代表作）；`#1276 TCN` → **Shaojie Bai #2528 / Vladlen Koltun #2529**（2；论文时 Carnegie Mellon University / Intel Labs〔PDF 首页〕；只建档；既有 **J. Zico Kolter #505** 增补 #1276 代表作）；`#1277 NVSim` → **Xiangyu Dong #2530 / Cong Xu #2531 / Yuan Xie #2532**（3；论文时（OpenAlex 标注）Qualcomm / Pennsylvania State University〔PDF 未取〕；只建档；既有 **Norman P. Jouppi #676** 增补 #1277 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-26 04:0x · r559 · 04:00 时窗）**：作者 **2527** 人（编号最大 **2527**，本轮 **+14**：`#1272 YOLOv4` → **Alexey Bochkovskiy #2514 / Chien-Yao Wang #2515 / Hong-Yuan Mark Liao #2516**（3；论文时 Institute of Information Science, Academia Sinica, Taiwan〔PDF 首页〕；只建档）；`#1273 Sparse R-CNN` → **Peize Sun #2517 / Rufeng Zhang #2518 / Yi Jiang #2519 / Chenfeng Xu #2520 / Wei Zhan #2521 / Masayoshi Tomizuka #2522 / Lei Li #2523 / Zehuan Yuan #2524 / Changhu Wang #2525**（9；论文时 HKU / Tongji / ByteDance AI Lab / UC Berkeley〔PDF 首页〕；只建档；既有 **Tao Kong #2137 / Ping Luo #534** 增补 #1273 代表作）；`#1274 SPADE` → **Taesung Park #2526 / Ting-Chun Wang #2527**（2；论文时 UC Berkeley / NVIDIA / MIT CSAIL〔PDF 首页〕；只建档；既有 **Ming-Yu Liu #298 / Jun-Yan Zhu #393** 增补 #1274 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-26 03:0x · r558 · 03:00 时窗）**：作者 **2513** 人（编号最大 **2513**，本轮 **+3**：`#1269 Improved Techniques for Training GANs` → **0 新**（Tim Salimans #604 / Ian Goodfellow #98 / Wojciech Zaremba #1804 / Alec Radford #33 / Vicki Cheung #2339 / Xi Chen #2117 全部既有，增补 #1269 代表作）；`#1270 ShuffleNet V2` → **Ningning Ma #2511 / Hai-Tao Zheng #2512**（2；论文时 Megvii Inc (Face++) / Tsinghua University〔PDF 首页〕；只建档；既有 **Xiangyu Zhang #1634 / Jian Sun #1635** 增补 #1270 代表作）；`#1271 DropBlock` → **Golnaz Ghiasi #2513**（1；论文时 Google Brain〔PDF 首页〕；只建档；既有 **Tsung-Yi Lin #407 / Quoc V. Le #247/#446** 增补 #1271 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-26 02:0x · r557 · 02:00 时窗）**：作者 **2510** 人（编号最大 **2510**，本轮 **+10**：`#1266 C&W` → **David Wagner #2501**（1；论文时 UC Berkeley〔PDF 首页〕；只建档；既有 **Nicholas Carlini #1754** 增补 #1266 代表作）；`#1267 MADDPG` → **Ryan Lowe #2502 / Aviv Tamar #2503 / Jean Harb #2504**（3；论文时 McGill University / UC Berkeley / OpenAI〔PDF 首页〕；只建档；既有 **Yi Wu #2407 / Pieter Abbeel #97 / Igor Mordatch #2410** 增补 #1267 代表作）；`#1268 QMIX` → **Tabish Rashid #2505 / Mikayel Samvelyan #2506 / Christian Schroeder de Witt #2507 / Gregory Farquhar #2508 / Jakob Foerster #2509 / Shimon Whiteson #2510**（6；论文时 University of Oxford / Russian-Armenian University〔PDF 首页〕；只建档）；均只建档，X 未找到（不猜）。X 已核验 **252** 不变。
@@ -790,7 +791,7 @@
 |:--|:--|
 | 姓名 | Kaiming He（何恺明；中文作者 ⇒ 信按**中文**写） |
 | 机构 | **MIT**（EECS，Associate Professor；ResNet 发表时 Microsoft Research） |
-| 代表论文 | ResNet（arXiv `1512.03385`，一作）· Mask R-CNN / Focal Loss 等检测线 · Delving Deep into Rectifiers（**#1052**，一作，ICCV 2015 / arXiv `1502.01852v1`；论文时 Microsoft Research）· **Non-local Neural Networks**（`1711.07971`，B 轨 **#1171**，末位；CVPR 2018；论文时 Facebook AI Research）· **Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour**（`1706.02677`，B 轨 **#1210**，九作；论文时 Facebook）· **Improved Baselines with Momentum Contrastive Learning（MoCo v2）**（`2003.04297`，B 轨 **#1227**，末位；arXiv 2020，tech report；论文时 Facebook AI Research） · **Rethinking ImageNet Pre-training（#1237，一作；arXiv:1811.08883v1；ICCV 2019；论文时 FAIR）** · **Image Super-Resolution Using Deep Convolutional Networks（SRCNN；#1248 三作；arXiv:1501.00092v3 / IEEE TPAMI 2016；论文时 Microsoft Research Asia）** · **SlowFast Networks for Video Recognition（#1259 末位；arXiv:1812.03982v3 / ICCV 2019；论文时 Facebook AI Research）** |
+| 代表论文 | ResNet（arXiv `1512.03385`，一作）· Mask R-CNN / Focal Loss 等检测线 · Delving Deep into Rectifiers（**#1052**，一作，ICCV 2015 / arXiv `1502.01852v1`；论文时 Microsoft Research）· **Non-local Neural Networks**（`1711.07971`，B 轨 **#1171**，末位；CVPR 2018；论文时 Facebook AI Research）· **Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour**（`1706.02677`，B 轨 **#1210**，九作；论文时 Facebook）· **Improved Baselines with Momentum Contrastive Learning（MoCo v2）**（`2003.04297`，B 轨 **#1227**，末位；arXiv 2020，tech report；论文时 Facebook AI Research） · **Rethinking ImageNet Pre-training（#1237，一作；arXiv:1811.08883v1；ICCV 2019；论文时 FAIR）** · **Image Super-Resolution Using Deep Convolutional Networks（SRCNN；#1248 三作；arXiv:1501.00092v3 / IEEE TPAMI 2016；论文时 Microsoft Research Asia）** · **SlowFast Networks for Video Recognition（#1259 末位；arXiv:1812.03982v3 / ICCV 2019；论文时 Facebook AI Research）** · **R-FCN: Object Detection via Region-based Fully Convolutional Networks（#1275 三作；arXiv:1605.06409v3 / NIPS 2016；论文时 Microsoft Research）** |
 | 邮箱 | **kaiming@mit.edu**（来源：`https://people.csail.mit.edu/kaiming/` 页内明文，2026-11-11 实测 `HTTP 200` / 55,458 B） |
 | 主页 | <https://people.csail.mit.edu/kaiming/>（实测 `200`） |
 | X 账号 | **未找到 X**（主页面无 twitter / x.com 链接 ⇒ 按令不猜） |
@@ -3155,7 +3156,7 @@
 |:--|:--|
 | 姓名 | Jifeng Dai（代季峰；华人姓名族属 ⇒ 中文信） |
 | 机构 | **清华大学电子工程系 副教授**（本人主页自述 `Associate Professor, Department of Electronic Engineering, Tsinghua University`；InternVL 末位作者，论文时为 Shanghai AI Lab） |
-| 代表论文 | **InternVL**（arXiv `2312.14238`，B 轨 #199；末位作者）· **Deformable Convolutional Networks**（**#1187** 共同一作；ICCV 2017，arXiv:1703.06211v3）· Deformable DETR / 检测与视觉基础模型线 |
+| 代表论文 | **InternVL**（arXiv `2312.14238`，B 轨 #199；末位作者）· **Deformable Convolutional Networks**（**#1187** 共同一作；ICCV 2017，arXiv:1703.06211v3）· **R-FCN: Object Detection via Region-based Fully Convolutional Networks**（**#1275** 一作；arXiv:1605.06409v3 / NIPS 2016；论文时 Microsoft Research Asia）· Deformable DETR / 检测与视觉基础模型线 |
 | 邮箱 | **`daijifeng@tsinghua.edu.cn`**（双源：本人主页 `jifengdai.org` 的 `mailto:` **明文**，`HTTP 200` / 44,389 B；同页正文亦写 `tsinghua.edu.cn` 邮箱；**且 PDF 首页通讯作者块给出同一地址**，`pdftotext` 逐字核） |
 | 主页 | <https://jifengdai.org/>（`200` / 44,389 B） |
 | X 账号 | **未找到 X**（主页无 twitter / x.com 链接 ⇒ 按令不猜） |
@@ -7326,7 +7327,7 @@
 |:--|:--|
 | 姓名 | J. Zico Kolter（`语言=英文(判据=英文姓名族属)`） |
 | 机构 | **Carnegie Mellon University**（ML 系教授/系主任；OpenAI 董事、Qualcomm 董事、GraySwanAI 首席科学家〔X bio〕；GCG `2307.15043` 作者之一） |
-| 代表论文 | Universal and Transferable Adversarial Attacks on Aligned Language Models（arXiv `2307.15043`，B 轨 **#540**，第 5 作者；共 6 位） |
+| 代表论文 | Universal and Transferable Adversarial Attacks on Aligned Language Models（arXiv `2307.15043`，B 轨 **#540**，第 5 作者；共 6 位） · **An Empirical Evaluation of Generic Convolutional and Recurrent Networks for Sequence Modeling（TCN）**（**#1276** 二作；arXiv:1803.01271v2 / 预印本 2018；论文时 Carnegie Mellon University） |
 | 邮箱 | **A 级** `zkolter@cs.cmu.edu`（本人主页 <https://zicokolter.com> `200` / 7,237 B 明文；2026-12-01 15:0x 复核） |
 | 主页 | <https://zicokolter.com>（`200`，页内外链 `twitter.com/zicokolter`） |
 | X 账号 | **`@zicokolter`**（本人主页外链 + 代理抓 `x.com/zicokolter` `200`，`og:title`=`Zico Kolter (@zicokolter) on X`、`og:description`=`Professor and Head of Machine Learning Department at @CarnegieMellon. Board member @OpenAI and @Qualcomm. Chief Scientist @GraySwanAI.` ⇒ 双源可核） |
@@ -9553,7 +9554,7 @@
 |:--|:--|
 | 姓名 | Norman P. Jouppi（`语言=英文(判据=美国 Google 姓名/机构)`） |
 | 机构 | **Google**（Google TPU 架构师；论文时 DEC Western Research Lab；CACTI 共同作者 + NVSim 合作者） |
-| 代表论文 | **CACTI: An Enhanced Cache Access and Cycle Time Model**（`10.1109/4.509850`，B 轨 #714，共同作者 / 共 2 人，IEEE JSSC 1996，被引 OpenAlex 942 / Crossref 626） |
+| 代表论文 | **CACTI: An Enhanced Cache Access and Cycle Time Model**（`10.1109/4.509850`，B 轨 #714，共同作者 / 共 2 人，IEEE JSSC 1996，被引 OpenAlex 942 / Crossref 626） · **NVSim: A Circuit-Level Performance, Energy, and Area Model for Emerging Nonvolatile Memory**（**#1277** 末位；DOI 10.1109/TCAD.2012.2185930 / IEEE TCAD 31(7):994–1007, 2012；论文时 Hewlett-Packard Labs） |
 | 邮箱 | 未找到（不猜；Google 未公开个人邮箱） |
 | 主页 | 未核（`research.google` 人物页本轮 GET `404`） |
 | X 账号 | 未找到 X（`x.com/NormanJouppi` GET `404` ⇒ 不猜） |
@@ -22054,7 +22055,7 @@
 |:--|:--|
 | 姓名 | Jian Sun（`语言=中文(判据=拼音姓名华人姓名信号〔主〕 + 论文时 Microsoft Research；未发信)`） |
 | 机构 | Microsoft Research（论文时；PDF 首页） |
-| 代表论文 | Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification（**#1052** 四作，ICCV 2015 / arXiv:1502.01852v1）；**ShuffleNet: An Extremely Efficient Convolutional Neural Network for Mobile Devices**（**#1204** 四作，CVPR 2018 / arXiv:1707.01083v2；同名同人〔MSRA→Megvii，如实标〕） · **ShuffleNet V2: Practical Guidelines for Efficient CNN Architecture Design**（#1270 四作（末位）；arXiv:1807.11164v1 / ECCV 2018；论文时 Megvii） |
+| 代表论文 | Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification（**#1052** 四作，ICCV 2015 / arXiv:1502.01852v1）；**ShuffleNet: An Extremely Efficient Convolutional Neural Network for Mobile Devices**（**#1204** 四作，CVPR 2018 / arXiv:1707.01083v2；同名同人〔MSRA→Megvii，如实标〕） · **ShuffleNet V2: Practical Guidelines for Efficient CNN Architecture Design**（#1270 四作（末位）；arXiv:1807.11164v1 / ECCV 2018；论文时 Megvii） · **R-FCN: Object Detection via Region-based Fully Convolutional Networks**（#1275 四作（末位）；arXiv:1605.06409v3 / NIPS 2016；论文时 Microsoft Research） |
 | 邮箱 | 未找到 A 级现行明文页 ⇒ 只建档 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -28056,7 +28057,7 @@
 |:--|:--|
 | 姓名 | Yi Li（`语言=中文(判据=拼音姓名族属 Yi Li + 中国/微软亚洲研究院机构；未发信)`） |
 | 机构 | 论文时 Microsoft Research Asia〔PDF 首页〕；现况未核 |
-| 代表论文 | Deformable Convolutional Networks（**#1187** 共同一作/四作；ICCV 2017，arXiv:1703.06211v3） |
+| 代表论文 | Deformable Convolutional Networks（**#1187** 共同一作/四作；ICCV 2017，arXiv:1703.06211v3） · **R-FCN: Object Detection via Region-based Fully Convolutional Networks**（**#1275** 二作；arXiv:1605.06409v3 / NIPS 2016；论文时 Tsinghua University；同名同人推断：与 #1187 的 Yi Li 同为视觉检测 + MSRA/Tsinghua，如实标） |
 | 邮箱 | PDF 首页明文 2017 旧邮箱 `v-yii@microsoft.com`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -33865,4 +33866,69 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：SPADE 三作 / 条件图像合成与视频生成 → serves **vision / data / zhulong / harness / pretrain / designflow**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/1903.07291v1` 404）。 |
+
+### 2528. Shaojie Bai（待跟踪（只建档）· TCN #1276 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Shaojie Bai（`语言=中文(判据=拼音姓名族属 Shaojie Bai + 美国 CMU 机构；未发信)`） |
+| 机构 | 论文时 Machine Learning Department, Carnegie Mellon University〔PDF 首页〕；现况未核 |
+| 代表论文 | An Empirical Evaluation of Generic Convolutional and Recurrent Networks for Sequence Modeling（**#1276** 一作；arXiv:1803.01271v2 / 预印本 2018） |
+| 邮箱 | PDF 首页明文 2018 通讯邮箱 `shaojieb@cs.cmu.edu`（仅记录不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：TCN 一作 / 膨胀因果卷积与序列建模基线 → serves **pretrain / SLM / harness / zhulong / data**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/1803.01271v1` 404）。 |
+
+### 2529. Vladlen Koltun（待跟踪（只建档）· TCN #1276 末位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Vladlen Koltun（`语言=俄语称谓问候+英文正文(判据=俄语姓名族属 Vladlen Koltun + 美国 Intel Labs 机构；未发信)`） |
+| 机构 | 论文时 Intel Labs, Santa Clara, CA〔PDF 首页〕；现况未核 |
+| 代表论文 | An Empirical Evaluation of Generic Convolutional and Recurrent Networks for Sequence Modeling（**#1276** 末位；arXiv:1803.01271v2 / 预印本 2018） |
+| 邮箱 | PDF 首页明文 2018 通讯邮箱 `vkoltun@gmail.edu`（仅记录不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：TCN 资深合作者 / 序列建模与计算机视觉 → serves **pretrain / SLM / harness / zhulong / data**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/1803.01271v1` 404）。 |
+
+### 2530. Xiangyu Dong（待跟踪（只建档）· NVSim #1277 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xiangyu Dong（`语言=中文(判据=拼音姓名族属 Xiangyu Dong + 美国 Qualcomm 机构；未发信)`） |
+| 机构 | 论文时（OpenAlex 标注）Qualcomm, Inc., San Diego, CA〔PDF 未取〕；现况未核 |
+| 代表论文 | NVSim: A Circuit-Level Performance, Energy, and Area Model for Emerging Nonvolatile Memory（**#1277** 一作；DOI 10.1109/TCAD.2012.2185930 / IEEE TCAD 31(7):994–1007, 2012） |
+| 邮箱 | 未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：NVSim 一作 / NVM 电路级建模与存储层次设计空间 → serves **zhulong / designflow / pretrain / data / harness**；未发信：无 arXiv 条目 + 无 A 级现行邮箱 + 无 xianlun 中文版 ⇒ 不发信。 |
+
+### 2531. Cong Xu（待跟踪（只建档）· NVSim #1277 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Cong Xu（`语言=中文(判据=拼音姓名族属 Cong Xu + 美国 Penn State 机构；未发信)`） |
+| 机构 | 论文时 Department of Computer Science and Engineering, Pennsylvania State University〔OpenAlex 标注；PDF 未取〕；现况未核 |
+| 代表论文 | NVSim: A Circuit-Level Performance, Energy, and Area Model for Emerging Nonvolatile Memory（**#1277** 二作；DOI 10.1109/TCAD.2012.2185930 / IEEE TCAD 31(7):994–1007, 2012） |
+| 邮箱 | 未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：NVSim 二作 / NVM 建模与体系结构 → serves **zhulong / designflow / pretrain / data / harness**；未发信：无 arXiv 条目 + 无 A 级现行邮箱 + 无 xianlun 中文版 ⇒ 不发信。 |
+
+### 2532. Yuan Xie（待跟踪（只建档）· NVSim #1277 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yuan Xie（`语言=中文(判据=拼音姓名族属 Yuan Xie + 美国 Penn State 机构；未发信)`） |
+| 机构 | 论文时 Department of Computer Science and Engineering, Pennsylvania State University〔OpenAlex 标注；PDF 未取〕；现况未核 |
+| 代表论文 | NVSim: A Circuit-Level Performance, Energy, and Area Model for Emerging Nonvolatile Memory（**#1277** 三作；DOI 10.1109/TCAD.2012.2185930 / IEEE TCAD 31(7):994–1007, 2012） |
+| 邮箱 | 未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：NVSim 三作 / 存储体系结构与新兴存储 → serves **zhulong / designflow / pretrain / data / harness**；未发信：无 arXiv 条目 + 无 A 级现行邮箱 + 无 xianlun 中文版 ⇒ 不发信。 |
 
