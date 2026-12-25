@@ -53,8 +53,8 @@ ETA: Phase 10 五组 SWE + TB 全闭合（各 Pass@1 详见 run/reports/*.html +
 
 ```
 PHASE:        Phase 10 · 五组并发评测 ✅ 5/5 全收口出报告(deepseek 1213 61.4/63.6/62.8/62.4/60.4/80.4% · kimi/glm/flash/qwen 全完成 · TB 6×89 enableBash 重跑) + 🔴 qiming 语言消融(flash zh vs en) ✅ 已交付(救回率70% p≈0 语言重要) + 🔴🔴 新增 arm6=qiming 英文 500×5 组(7×500) 五组全量 --lang en 跑中 + 🔴🔴 TB 2.1 arm6 en(第 6 路) ✅ 已单路收口交付(report_tb_arm6_en_vs_arm5_zh.html 12-24) + 🔴 RSI 硬阻塞 BLOCKED(H200≥130GiB)
-        当前动作:   12-26 02:57 · kimi arm6 单路报告已交付（第一路收口）：arm5 51.8%→arm6 85.4%（Δ+33.6pp，救回率 76.8%，McNemar p≈0，语言重要）。其余四路 predict 进行中：deepseek 500(6 infra 串行补中) / glm 470 / flash 426(58 infra) / qwen 472(217 infra)。四父 ppid=1 --lang en 未变。relay 4104252 健康；inbox 无 harness 新令。ERROR=0。
-        下一步:   等其余四路收口后同流程单路 eval+postfix+报告（12-23 令不互相等待）：deepseek(6 infra 串行补中 ~2h，最接近) / glm(缺30) / flash(58 infra+缺16) / qwen(217 infra+缺11)。每路收口即：eval_qiming_arm6_en.sh → postfix_arm6_eval_emptypatch.py → gen_report_arm6_vs_arm5.py。六路单路报告出完后合成总表（可选）。RSI 仍等 H200。
+        当前动作:   12-26 02:59 · kimi arm6 单路报告已交付（第一路收口）。deepseek 路已收口（500=479 real+21 ability+0 infra，6 infra 已 resume 补齐，PID 1576674 已退出）→ 已起 deepseek 单路 eval（PID 3202594 ppid=3202593，`eval_qiming_arm6_en.sh deepseek-v4-pro-cloud 1222_deepseek6x500_arm6_en`，workers=4，21 空 patch 能力失败会被 run_evaluation 跳过、收口后 postfix 改判 failed）。其余三路 predict：glm 472(缺28) / flash 431(58 infra+缺69) / qwen 475(217 infra+缺25)。relay 4104252 健康；inbox 无 harness 新令。ERROR=0。
+        下一步:   deepseek 单路 eval 收口（~90min）→ postfix_arm6_eval_emptypatch.py → gen_report_arm6_vs_arm5.py 出 `reports/report_arm6_en_vs_arm5_1222_deepseek6x500_arm6_en_zh.html`。glm/flash/qwen 各自收口后同流程（12-23 令不互相等待）。六路单路报告出完后合成总表（可选）。RSI 仍等 H200。
                阻塞:        ① RSI-Infra-Bench 硬阻塞=无 H200 级(≥130GiB) GPU（本机/.12/.29 均 H100 80GB），需用户/运维给硬件或换评测集。② arm6 五组白天 429 配额风险(flash 历史 429 最重已 15 例 infra 待 resume)。③ qwen arm2 policy preflight FAIL(7 例无 policy，报告 selfcheck 标未过)。④ qwen arm0 残余 1 quota 题已单列不入分母。
     ERROR_COUNT:  0
 ```
