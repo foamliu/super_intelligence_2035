@@ -6,6 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-25 13:0x · r544 · 13:00 时窗）**：作者 **2325** 人（编号最大 **2325**，本轮 **+9**：`#1227 MoCo v2` → **Haoqi Fan #2317**（1；论文时 Facebook AI Research (FAIR)〔PDF 首页〕；只建档；既有 **Xinlei Chen #563 / Ross Girshick #271 / Kaiming He #24** 增补 #1227 代表作）；`#1228 Improved DDPM` → **Alex Nichol #2318**（1；论文时 OpenAI〔PDF 首页〕；只建档；既有 **Prafulla Dhariwal #379** 增补 #1228 代表作）；`#1229 AdaLoRA` → **Qingru Zhang #2319 / Minshuo Chen #2320 / Alexander Bukharin #2321 / Nikos Karampatziakis #2322 / Yu Cheng #2323 / Weizhu Chen #2324 / Tuo Zhao #2325**（7；论文时 Georgia Institute of Technology / Princeton University / Microsoft Azure AI〔PDF 首页〕；只建档；既有 **Pengcheng He #350** 增补 #1229 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
+
 > **当前计数（2026-12-25 12:0x · r543 · 12:00 时窗）**：作者 **2316** 人（编号最大 **2316**，本轮 **+8**：`#1224 Lookahead Optimizer` → **Michael R. Zhang #2309 / James Lucas #2310**（2；论文时 University of Toronto / Vector Institute〔PDF 首页〕；只建档；既有 **Geoffrey Hinton #91/#859 / Jimmy Ba #100** 增补 #1224 代表作）；`#1225 Optuna` → **Takuya Akiba #2311 / Shotaro Sano #2312 / Toshihiko Yanase #2313 / Takeru Ohta #2314 / Masanori Koyama #2315**（5；论文时 Preferred Networks, Inc.〔PDF 首页〕；只建档）；`#1226 Alias-Free Generative Adversarial Networks` → **Erik Härkönen #2316**（1；论文时 Aalto University and NVIDIA〔PDF 首页〕；只建档；既有 **Tero Karras #378 / Miika Aittala #1956 / Samuli Laine #1955 / Jaakko Lehtinen #1957 / Janne Hellsten #1958 / Timo Aila #1959** 增补 #1226 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 
 > **当前计数（2026-12-25 11:0x · r542 · 11:00 时窗）**：作者 **2308** 人（编号最大 **2308**，本轮 **+16**：`#1221 CBAM` → **Sanghyun Woo #2293 / Jongchan Park #2294 / Joon-Young Lee #2295 / In So Kweon #2296**（4；论文时 KAIST / Lunit Inc. / Adobe Research〔PDF 首页〕；只建档）；`#1222 DreamFusion` → **Ajay Jain #2297 / Jonathan T. Barron #2298**（2；论文时 Google Research / UC Berkeley〔PDF 首页〕；只建档；既有 Ben Poole #426 / Ben Mildenhall #266 增补 #1222 代表作）；`#1223 GSPMD` → **HyoukJoong Lee #2299 / Blake Hechtman #2300 / Rahul Joshi #2301 / Maxim Krikun #2302 / Dmitry Lepikhin #2303 / Andy Ly #2304 / Marcello Maggioni #2305 / Shibo Wang #2306 / Tao Wang #2307 / Yonghui Wu #2308**（10；论文时 Google〔PDF 首页〕；只建档；既有 Yuanzhong Xu #2290 / Dehao Chen #1245 / Yanping Huang #2015 / Ruoming Pang #2031 / Noam Shazeer #4/#356 / Zhifeng Chen #1157 增补 #1223 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
@@ -767,7 +769,7 @@
 |:--|:--|
 | 姓名 | Kaiming He（何恺明；中文作者 ⇒ 信按**中文**写） |
 | 机构 | **MIT**（EECS，Associate Professor；ResNet 发表时 Microsoft Research） |
-| 代表论文 | ResNet（arXiv `1512.03385`，一作）· Mask R-CNN / Focal Loss 等检测线 · Delving Deep into Rectifiers（**#1052**，一作，ICCV 2015 / arXiv `1502.01852v1`；论文时 Microsoft Research）· **Non-local Neural Networks**（`1711.07971`，B 轨 **#1171**，末位；CVPR 2018；论文时 Facebook AI Research）· **Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour**（`1706.02677`，B 轨 **#1210**，九作；论文时 Facebook） |
+| 代表论文 | ResNet（arXiv `1512.03385`，一作）· Mask R-CNN / Focal Loss 等检测线 · Delving Deep into Rectifiers（**#1052**，一作，ICCV 2015 / arXiv `1502.01852v1`；论文时 Microsoft Research）· **Non-local Neural Networks**（`1711.07971`，B 轨 **#1171**，末位；CVPR 2018；论文时 Facebook AI Research）· **Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour**（`1706.02677`，B 轨 **#1210**，九作；论文时 Facebook）· **Improved Baselines with Momentum Contrastive Learning（MoCo v2）**（`2003.04297`，B 轨 **#1227**，末位；arXiv 2020，tech report；论文时 Facebook AI Research） |
 | 邮箱 | **kaiming@mit.edu**（来源：`https://people.csail.mit.edu/kaiming/` 页内明文，2026-11-11 实测 `HTTP 200` / 55,458 B） |
 | 主页 | <https://people.csail.mit.edu/kaiming/>（实测 `200`） |
 | X 账号 | **未找到 X**（主页面无 twitter / x.com 链接 ⇒ 按令不猜） |
@@ -4247,7 +4249,7 @@
 |:--|:--|
 | 姓名 | Ross Girshick（`rbg`；英语姓名族属 ⇒ 英文） |
 | 机构 | **未从主页核到**（`https://www.rossgirshick.info/` `200` / 7,882 B，页面极简无 affiliation 文本；论文时期为 Facebook AI Research，**本轮未核现状** ⇒ 不写现雇主） |
-| 代表论文 | **Faster R-CNN**（`1506.01497`，B 轨 #290，三作）· **Mask R-CNN**（#291，末位）· **Fast R-CNN**（`1504.08083`，B 轨 #1003，ICCV 2015，一作）· R-CNN 系列 · **CLEVR: A Diagnostic Dataset for Compositional Language and Elementary Visual Reasoning**（**#1122** 六作；CVPR 2017 pp.1988–1997，arXiv:1612.06890v1，论文时 Facebook AI Research）· **Rich feature hierarchies for accurate object detection and semantic segmentation（R-CNN）**（`1311.2524`，B 轨 **#1170**，一作；CVPR 2014；论文时 UC Berkeley）· **Non-local Neural Networks**（`1711.07971`，B 轨 **#1171**，二作；CVPR 2018；论文时 Facebook AI Research）· **Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour**（`1706.02677`，B 轨 **#1210**，三作；论文时 Facebook） |
+| 代表论文 | **Faster R-CNN**（`1506.01497`，B 轨 #290，三作）· **Mask R-CNN**（#291，末位）· **Fast R-CNN**（`1504.08083`，B 轨 #1003，ICCV 2015，一作）· R-CNN 系列 · **CLEVR: A Diagnostic Dataset for Compositional Language and Elementary Visual Reasoning**（**#1122** 六作；CVPR 2017 pp.1988–1997，arXiv:1612.06890v1，论文时 Facebook AI Research）· **Rich feature hierarchies for accurate object detection and semantic segmentation（R-CNN）**（`1311.2524`，B 轨 **#1170**，一作；CVPR 2014；论文时 UC Berkeley）· **Non-local Neural Networks**（`1711.07971`，B 轨 **#1171**，二作；CVPR 2018；论文时 Facebook AI Research）· **Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour**（`1706.02677`，B 轨 **#1210**，三作；论文时 Facebook）· **Improved Baselines with Momentum Contrastive Learning（MoCo v2）**（`2003.04297`，B 轨 **#1227**，三作；arXiv 2020，tech report；论文时 Facebook AI Research） |
 | 邮箱 | `ross.girshick@gmail.com`（**A 级**：主页页内明文） |
 | 主页 | <https://www.rossgirshick.info/> |
 | X 账号 | **未找到**（主页无 X 外链；🚫 不猜） |
@@ -5283,7 +5285,7 @@
 |:--|:--|
 | 姓名 | Pengcheng He（`语言=中文(判据=拼音姓名族属可还原中文名「何鹏程」+ Microsoft Research 华人研究者)`） |
 | 机构 | **Microsoft Research**（论文署名时；本轮未取得当前官方人员页） |
-| 代表论文 | **DeBERTa: Decoding-enhanced BERT with Disentangled Attention**（`2006.03654`，B 轨 #382，一作） |
+| 代表论文 | **DeBERTa: Decoding-enhanced BERT with Disentangled Attention**（`2006.03654`，B 轨 #382，一作）· **AdaLoRA: Adaptive Budget Allocation for Parameter-Efficient Fine-Tuning**（`2303.10512`，B 轨 **#1229**，五作；ICLR 2023；论文时 Microsoft Azure AI） |
 | 邮箱 | `penhe@microsoft.com`（ar5iv `200` / 258,225 B 部分取回，首页明文；⚠️ **2020 年论文页地址**，MSR 人员页 `people/penhe/` 已重定向到人员列表 ⇒ **仅建档，不发信**） |
 | 主页 | **未找到**（`microsoft.com/en-us/research/people/penhe/` 重定向到人员列表，无个人页） |
 | X 账号 | **未找到**（无可核个人主页；不猜 handle） |
@@ -5662,7 +5664,7 @@
 |:--|:--|
 | 姓名 | Prafulla Dhariwal（`语言=英文(判据=印度裔姓名族属 + 美国机构 OpenAI)`） |
 | 机构 | **OpenAI** · Diffusion Models Beat GANs 一作 |
-| 代表论文 | **Diffusion Models Beat GANs on Image Synthesis**（`2105.05233`，B 轨 #412，一作） |
+| 代表论文 | **Diffusion Models Beat GANs on Image Synthesis**（`2105.05233`，B 轨 #412，一作）· **Improved Denoising Diffusion Probabilistic Models**（`2102.09672`，B 轨 **#1228**，二作共同一作；ICML 2021，PMLR 139:8162–8171；论文时 OpenAI） |
 | 邮箱 | **未找到**（本人站点 <https://prafulladhariwal.com/> 无明文邮箱 ⇒ 🚫 不猜、不发信） |
 | 主页 | <https://prafulladhariwal.com/>（`HTTP 200` / 38,647 B；2026-11-26 复核） |
 | X 账号 | **@prafdhar**（本人站点 `twitter:creator` 字段 + 代理抓 `x.com/prafdhar` `200`，`og:title` = `Prafulla Dhariwal (@prafdhar) on X` ⇒ 双源） |
@@ -8058,12 +8060,12 @@
 |:--|:--|
 | 姓名 | Xinlei Chen（拼音姓名；中文写法**未核**，登记以英文名为准） |
 | 机构 | **Meta AI / FAIR**（SimSiam PDF 作者块与 arXiv 元数据；具体现职未逐页核） |
-| 代表论文 | Exploring Simple Siamese Representation Learning（SimSiam，arXiv `2011.10566`，B 轨 **#601**，一作，CVPR 2021）；MoCo 系列（与 Kaiming He 合作） |
+| 代表论文 | Exploring Simple Siamese Representation Learning（SimSiam，arXiv `2011.10566`，B 轨 **#601**，一作，CVPR 2021）；MoCo 系列（与 Kaiming He 合作）· **Improved Baselines with Momentum Contrastive Learning（MoCo v2）**（`2003.04297`，B 轨 **#1227**，一作；arXiv 2020，tech report） |
 | 邮箱 | **未找到明文邮箱**（该版 PDF 首页未给个人邮箱；不臆造） |
 | 主页 | **未验证**（不臆造） |
 | X 账号 | **未找到 X**（未发现可核验账号；不猜 handle） |
 | 状态 | **待跟踪**（无明文邮箱） |
-| 备注 | 语言=英文（判据=英文姓名 + 美国机构；族属未确证，按英文名处理）。自监督表征对 **vision**（波形/截图编码器预训练）/ **pretrain**（免负样本目标）相关（同 #601）。 |
+| 备注 | 语言=中文（判据=拼音姓名族属 + 美国 Meta AI/FAIR 机构；中文写法未核）。自监督表征对 **vision**（波形/截图编码器预训练）/ **pretrain**（免负样本目标）相关（同 #601）。 |
 
 ### 564. Jure Zbontar
 
@@ -31099,3 +31101,120 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：StyleGAN3 抗混叠 / 等变生成 → serves **vision / zhulong / harness / data**；未发信：无 xianlun 中文版（`/abs/2106.12423v1` 404）+ PDF 未见明文邮箱（不猜）。 |
+
+### 2317. Haoqi Fan（待跟踪（只建档）· MoCo v2 #1227 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Haoqi Fan（`语言=中文(判据=拼音姓名族属 + 美国 Meta/FAIR 机构；未发信)`） |
+| 机构 | 论文时 Facebook AI Research (FAIR)〔PDF 首页〕；现况未核 |
+| 代表论文 | Improved Baselines with Momentum Contrastive Learning（**#1227** 二作；arXiv:2003.04297v1，tech report） |
+| 邮箱 | PDF 未见明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：MoCo v2 对比表示学习 / 队列 + 动量编码器 → serves **vision / pretrain / data / SLM / harness / zhulong**；未发信：无 xianlun 中文版（`/abs/2003.04297v1` 404）+ PDF 未见明文邮箱（不猜）。 |
+
+### 2318. Alex Nichol（待跟踪（只建档）· Improved DDPM #1228 共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alex Nichol（`语言=英文(判据=英语姓名族属 + 美国 OpenAI 机构；未发信)`） |
+| 机构 | 论文时 OpenAI, San Francisco〔PDF 首页〕；现况未核 |
+| 代表论文 | Improved Denoising Diffusion Probabilistic Models（**#1228** 共同一作；ICML 2021，PMLR 139:8162–8171，arXiv:2102.09672v1） |
+| 邮箱 | PDF 首页明文 2021 旧通讯邮箱 `alex@openai.com`（仅记录，不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：扩散模型学习方差 / cosine 噪声表 / 50 步采样 → serves **vision / zhulong / harness / pretrain / SLM**；未发信：无 xianlun 中文版（`/abs/2102.09672v1` 404）+ PDF 首页明文 2021 旧邮箱（仅记录，不用于发信）。 |
+
+### 2319. Qingru Zhang（待跟踪（只建档）· AdaLoRA #1229 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Qingru Zhang（`语言=中文(判据=拼音姓名族属 + 美国 Georgia Tech 机构；未发信)`） |
+| 机构 | 论文时 Georgia Institute of Technology〔PDF 首页；注：工作完成于 Microsoft Azure AI 实习期间〕；现况未核 |
+| 代表论文 | AdaLoRA: Adaptive Budget Allocation for Parameter-Efficient Fine-Tuning（**#1229** 一作；ICLR 2023，arXiv:2303.10512v2） |
+| 邮箱 | PDF 首页明文 2023 旧邮箱 `qingru.zhang@gatech.edu`（仅记录，不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：SVD 参数化 PEFT / 重要性感知秩分配 → serves **SLM / posttrain / zhulong / harness**；未发信：无 xianlun 中文版（`/abs/2303.10512v1` 404）+ PDF 首页明文 2023 旧邮箱（仅记录，不用于发信）。 |
+
+### 2320. Minshuo Chen（待跟踪（只建档）· AdaLoRA #1229 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Minshuo Chen（`语言=中文(判据=拼音姓名族属 + 美国 Princeton 机构；未发信)`） |
+| 机构 | 论文时 Princeton University〔PDF 首页〕；现况未核 |
+| 代表论文 | AdaLoRA: Adaptive Budget Allocation for Parameter-Efficient Fine-Tuning（**#1229** 二作；ICLR 2023，arXiv:2303.10512v2） |
+| 邮箱 | PDF 首页明文 2023 旧邮箱 `mc0750@princeton.edu`（仅记录，不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：PEFT 预算分配与秩调度 → serves **SLM / posttrain / zhulong / harness**；未发信：无 xianlun 中文版（`/abs/2303.10512v1` 404）+ PDF 首页明文 2023 旧邮箱（仅记录，不用于发信）。 |
+
+### 2321. Alexander Bukharin（待跟踪（只建档）· AdaLoRA #1229 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alexander Bukharin（`语言=俄语称谓问候+英文正文(判据=俄语姓名族属〔Bukharin〕+ 美国 Georgia Tech 机构；未发信)`） |
+| 机构 | 论文时 Georgia Institute of Technology〔PDF 首页〕；现况未核 |
+| 代表论文 | AdaLoRA: Adaptive Budget Allocation for Parameter-Efficient Fine-Tuning（**#1229** 三作；ICLR 2023，arXiv:2303.10512v2） |
+| 邮箱 | PDF 首页明文 2023 旧邮箱 `abukharin3@gatech.edu`（仅记录，不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：SVD 参数化与正交正则 → serves **SLM / posttrain / zhulong / harness**；未发信：无 xianlun 中文版（`/abs/2303.10512v1` 404）+ PDF 首页明文 2023 旧邮箱（仅记录，不用于发信）。 |
+
+### 2322. Nikos Karampatziakis（待跟踪（只建档）· AdaLoRA #1229 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Nikos Karampatziakis（`语言=英文(判据=希腊姓名族属 + 美国 Microsoft 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Microsoft Azure AI〔PDF 首页；OpenAlex 另记 Princeton University〕；现况未核 |
+| 代表论文 | AdaLoRA: Adaptive Budget Allocation for Parameter-Efficient Fine-Tuning（**#1229** 四作；ICLR 2023，arXiv:2303.10512v2） |
+| 邮箱 | PDF 首页明文 2023 旧邮箱 `nikosk@microsoft.com`（仅记录，不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：PEFT 与 Microsoft 工程落地 → serves **SLM / posttrain / zhulong / harness**；未发信：无 xianlun 中文版（`/abs/2303.10512v1` 404）+ PDF 首页明文 2023 旧邮箱（仅记录，不用于发信）。 |
+
+### 2323. Yu Cheng（待跟踪（只建档）· AdaLoRA #1229 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yu Cheng（`语言=中文(判据=拼音姓名族属 + 美国 Microsoft 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Azure AI〔PDF 首页〕；现况未核 |
+| 代表论文 | AdaLoRA: Adaptive Budget Allocation for Parameter-Efficient Fine-Tuning（**#1229** 六作；ICLR 2023，arXiv:2303.10512v2） |
+| 邮箱 | PDF 首页明文 2023 旧邮箱 `yu.cheng@microsoft.com`（仅记录，不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：PEFT 与 Microsoft 工程落地 → serves **SLM / posttrain / zhulong / harness**；未发信：无 xianlun 中文版（`/abs/2303.10512v1` 404）+ PDF 首页明文 2023 旧邮箱（仅记录，不用于发信）。 |
+
+### 2324. Weizhu Chen（待跟踪（只建档）· AdaLoRA #1229 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Weizhu Chen（`语言=中文(判据=拼音姓名族属 + 美国 Microsoft 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Azure AI〔PDF 首页〕；现况未核 |
+| 代表论文 | AdaLoRA: Adaptive Budget Allocation for Parameter-Efficient Fine-Tuning（**#1229** 七作；ICLR 2023，arXiv:2303.10512v2） |
+| 邮箱 | PDF 首页明文 2023 旧邮箱 `wzchen@microsoft.com`（仅记录，不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：PEFT 与 Microsoft 工程落地 → serves **SLM / posttrain / zhulong / harness**；未发信：无 xianlun 中文版（`/abs/2303.10512v1` 404）+ PDF 首页明文 2023 旧邮箱（仅记录，不用于发信）。 |
+
+### 2325. Tuo Zhao（待跟踪（只建档）· AdaLoRA #1229 末位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tuo Zhao（`语言=中文(判据=拼音姓名族属 + 美国 Georgia Tech 机构；未发信)`） |
+| 机构 | 论文时 Georgia Institute of Technology〔PDF 首页〕；现况未核 |
+| 代表论文 | AdaLoRA: Adaptive Budget Allocation for Parameter-Efficient Fine-Tuning（**#1229** 末位/八作；ICLR 2023，arXiv:2303.10512v2） |
+| 邮箱 | PDF 首页明文 2023 旧邮箱 `tourzhao@gatech.edu`（仅记录，不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：PEFT 预算分配与秩调度 → serves **SLM / posttrain / zhulong / harness**；未发信：无 xianlun 中文版（`/abs/2303.10512v1` 404）+ PDF 首页明文 2023 旧邮箱（仅记录，不用于发信）。 |
