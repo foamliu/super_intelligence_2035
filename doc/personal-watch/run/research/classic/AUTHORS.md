@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-26 07:0x · r562 · 07:00 时窗）**：作者 **2551** 人（编号最大 **2551**，本轮 **+5**：`#1281 ZeRO-Infinity` → **Jeff Rasley #2547 / Shaden Smith #2548**（2；论文时 Microsoft〔PDF 首页〕；只建档；既有 **Samyam Rajbhandari #1734 / Olatunji Ruwase #1736 / Yuxiong He #1740** 增补 #1281 代表作）；`#1282 Learning without Forgetting` → **Zhizhong Li #2549 / Derek Hoiem #2550**（2；论文时 University of Illinois at Urbana-Champaign〔PDF 首页〕；只建档）；`#1283 Contriever` → **Lucas Hosseini #2551**（1；论文时 Meta AI Research〔PDF 首页〕；只建档；既有 **Gautier Izacard #470 / Mathilde Caron #147/#347 / Sebastian Riedel #133 / Piotr Bojanowski #1839 / Armand Joulin #1678 / Edouard Grave #1844** 增补 #1283 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-26 06:0x · r561 · 06:00 时窗）**：作者 **2546** 人（编号最大 **2546**，本轮 **+14**：`#1278 PSPNet` → **Jianping Shi #2533 / Xiaojuan Qi #2534 / Xiaogang Wang #2535 / Jiaya Jia #2536**（4；论文时 The Chinese University of Hong Kong / SenseTime Group Limited〔PDF 首页〕；只建档；既有 **Hengshuang Zhao #296** 增补 #1278 代表作）；`#1279 PVT` → **Xiang Li #2537 / Deng-Ping Fan #2538 / Kaitao Song #2539 / Ding Liang #2540 / Tong Lu #2541 / Ling Shao #2542**（6；论文时 Nanjing University / HKU / NJUST / IIAI / SenseTime Research〔PDF 首页〕；只建档；既有 **Wenhai Wang #182 / Enze Xie #632 / Ping Luo #534** 增补 #1279 代表作）；`#1280 YOLOX` → **Zheng Ge #2543 / Songtao Liu #2544 / Feng Wang #2545 / Zeming Li #2546**（4；论文时 Megvii Technology〔PDF 首页〕；只建档；既有 **Jian Sun #1635** 增补 #1280 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-26 05:0x · r560 · 05:00 时窗）**：作者 **2532** 人（编号最大 **2532**，本轮 **+5**：`#1275 R-FCN` → **0 新**（Jifeng Dai #181 / Yi Li #2091 / Kaiming He #24 / Jian Sun #1635 全部既有，增补 #1275 代表作）；`#1276 TCN` → **Shaojie Bai #2528 / Vladlen Koltun #2529**（2；论文时 Carnegie Mellon University / Intel Labs〔PDF 首页〕；只建档；既有 **J. Zico Kolter #505** 增补 #1276 代表作）；`#1277 NVSim` → **Xiangyu Dong #2530 / Cong Xu #2531 / Yuan Xie #2532**（3；论文时（OpenAlex 标注）Qualcomm / Pennsylvania State University〔PDF 未取〕；只建档；既有 **Norman P. Jouppi #676** 增补 #1277 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-26 04:0x · r559 · 04:00 时窗）**：作者 **2527** 人（编号最大 **2527**，本轮 **+14**：`#1272 YOLOv4` → **Alexey Bochkovskiy #2514 / Chien-Yao Wang #2515 / Hong-Yuan Mark Liao #2516**（3；论文时 Institute of Information Science, Academia Sinica, Taiwan〔PDF 首页〕；只建档）；`#1273 Sparse R-CNN` → **Peize Sun #2517 / Rufeng Zhang #2518 / Yi Jiang #2519 / Chenfeng Xu #2520 / Wei Zhan #2521 / Masayoshi Tomizuka #2522 / Lei Li #2523 / Zehuan Yuan #2524 / Changhu Wang #2525**（9；论文时 HKU / Tongji / ByteDance AI Lab / UC Berkeley〔PDF 首页〕；只建档；既有 **Tao Kong #2137 / Ping Luo #534** 增补 #1273 代表作）；`#1274 SPADE` → **Taesung Park #2526 / Ting-Chun Wang #2527**（2；论文时 UC Berkeley / NVIDIA / MIT CSAIL〔PDF 首页〕；只建档；既有 **Ming-Yu Liu #298 / Jun-Yan Zhu #393** 增补 #1274 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
@@ -2525,7 +2526,7 @@
 |:--|:--|
 | 姓名 | Sebastian Riedel（德语姓名族属 ⇒ 母语德文；按规则**德文称谓问候 + 英文正文**，不全文德文） |
 | 机构 | **University College London**（计算机系教授，UCL NLP）· 兼 **Google DeepMind** |
-| 代表论文 | RETRO（arXiv `2112.04426`，末位 / 资深作者，B 轨 #136）· 更早的 relation extraction / 事实核验系列 |
+| 代表论文 | RETRO（arXiv `2112.04426`，末位 / 资深作者，B 轨 #136）· Unsupervised Dense Information Retrieval with Contrastive Learning（Contriever；**#1283** 四作；TMLR 08/2022，arXiv:2112.09118v4）· 更早的 relation extraction / 事实核验系列 |
 | 邮箱 | **sebastian.riedel@gmail.com**（来源：本人主页 `riedelcastro.github.io` → `riedelcastro.org`（`200` / 3,525 B）所挂 CV `sr_cv.pdf`（`HTTP 200` / 337,875 B），`pdftotext` 首页明文；**UCL 个人页 `ucl.ac.uk/~ucsasr/` 返回 `403` ⇒ 未采用**） |
 | 主页 | <http://www.riedelcastro.org/>（`200` / 3,525 B） |
 | X 账号 | **@riedelcastro**（`x.com/riedelcastro` `200` / 181,474 B，`og:title` = `Sebastian Riedel (@riedelcastro@sigmoid.social) (@riedelcastro) on X`，`og:description` = `Researcher in NLP/ML @deepmind, @ucl_nlp, …`；主页 `href` 亦指向 `twitter.com/riedelcastro` ⇒ 双源一致） |
@@ -2708,7 +2709,7 @@
 |:--|:--|
 | 姓名 | Mathilde Caron（法文姓名族属 ⇒ 法文称谓问候 + 英文正文） |
 | 机构 | **Google Research**（IEEE Xplore 作者档案 affiliation = `Google Research`；DINO 发表时为 Inria / Facebook AI Research） |
-| 代表论文 | DINO / Emerging Properties in Self-Supervised Vision Transformers（arXiv `2104.14294`，**一作**，B 轨 #153）· **Unsupervised Learning of Visual Features by Contrasting Cluster Assignments (SwAV)**（**#1127** 一作；NeurIPS 2020 33:9912–9924，arXiv:2006.09882v5） |
+| 代表论文 | DINO / Emerging Properties in Self-Supervised Vision Transformers（arXiv `2104.14294`，**一作**，B 轨 #153）· **Unsupervised Learning of Visual Features by Contrasting Cluster Assignments (SwAV)**（**#1127** 一作；NeurIPS 2020 33:9912–9924，arXiv:2006.09882v5）· Unsupervised Dense Information Retrieval with Contrastive Learning（Contriever；**#1283** 二作；TMLR 08/2022，arXiv:2112.09118v4） |
 | 邮箱 | **未采用**：仅论文 PDF 首页 `mathilde@fb.com`（2021 年旧域；她现已离开 Meta/FAIR ⇒ 视为失效，🚫 不发信）。**未找到现行个人邮箱** |
 | 主页 | **未找到个人主页**（`mathilde-caron.github.io` 实测 **`404`**） |
 | X 账号 | **未找到 X**（本轮未检索到可核实 handle，不猜） |
@@ -6873,7 +6874,7 @@
 |:--|:--|
 | 姓名 | Gautier Izacard（法语姓名族属 ⇒ 法语称谓问候 + 英文正文，若有 A 级邮箱） |
 | 机构 | **Microsoft AI**（X bio `@MicrosoftAI`，2026 当前）；论文时 **Facebook AI Research Paris / ENS / Inria** |
-| 代表论文 | **Leveraging Passage Retrieval with Generative Models for Open Domain QA（FiD）**（2020，B 轨 **#503**，arXiv `2007.01282`，**一作**；EACL 2021） |
+| 代表论文 | **Leveraging Passage Retrieval with Generative Models for Open Domain QA（FiD）**（2020，B 轨 **#503**，arXiv `2007.01282`，**一作**；EACL 2021）· Unsupervised Dense Information Retrieval with Contrastive Learning（Contriever；**#1283** 一作；TMLR 08/2022，arXiv:2112.09118v4） |
 | 邮箱 | **未公开 A 级**（论文 PDF 仅有 2020 旧地址 `gizacard@fb.com`〔B 级、时效存疑〕；🚫 不臆造现机构邮箱） |
 | 主页 | **未定位**（`gizacard.github.io` `404`、`gizacard.com` 不可达；🚫 不臆造） |
 | X 账号 | **`@gizacard`**（`x.com/gizacard` `HTTP 200`；`og:title`=`Gautier Izacard (@gizacard) on X`，姓名逐字；`description`=`@MicrosoftAI` ⇒ 与其现机构一致，**双源核验**） |
@@ -22657,7 +22658,7 @@
 |:--|:--|
 | 姓名 | Armand Joulin（`语言=法文(判据=姓名族属；未发信)`） |
 | 机构 | 论文时 **FAIR, Meta AI**〔PDF 首页 + OpenAlex〕 |
-| 代表论文 | ImageBind: One Embedding Space To Bind Them All（**#1079** 六作；CVPR 2023 pp.15180–15190，DOI `10.1109/CVPR52729.2023.01457`）· **Unsupervised Learning of Visual Features by Contrasting Cluster Assignments (SwAV)**（**#1127** 末位；NeurIPS 2020 33:9912–9924，arXiv:2006.09882v5）· **Bag of Tricks for Efficient Text Classification**（**#1129** 一作；EACL 2017 pp.427–431，DOI `10.18653/v1/E17-2068`） |
+| 代表论文 | ImageBind: One Embedding Space To Bind Them All（**#1079** 六作；CVPR 2023 pp.15180–15190，DOI `10.1109/CVPR52729.2023.01457`）· **Unsupervised Learning of Visual Features by Contrasting Cluster Assignments (SwAV)**（**#1127** 末位；NeurIPS 2020 33:9912–9924，arXiv:2006.09882v5）· **Bag of Tricks for Efficient Text Classification**（**#1129** 一作；EACL 2017 pp.427–431，DOI `10.18653/v1/E17-2068`）· Unsupervised Dense Information Retrieval with Contrastive Learning（Contriever；**#1283** 六作；TMLR 08/2022，arXiv:2112.09118v4） |
 | 邮箱 | PDF 首页无明文邮箱（机构署名）⇒ 只建档 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -23415,7 +23416,7 @@
 |:--|:--|
 | 姓名 | Samyam Rajbhandari（`语言=英文(判据=南亚姓名族属 + Microsoft 机构；英文兜底；未发信)`） |
 | 机构 | 论文时 Microsoft〔PDF 首页〕；现况未核 |
-| 代表论文 | ZeRO-Offload: Democratizing Billion-Scale Model Training（**#1100** 二作；USENIX ATC 2021〔S2〕，arXiv:2101.06840v1，2021-01-18） |
+| 代表论文 | ZeRO-Offload: Democratizing Billion-Scale Model Training（**#1100** 二作；USENIX ATC 2021〔S2〕，arXiv:2101.06840v1，2021-01-18）<br>ZeRO-Infinity: Breaking the GPU Memory Wall for Extreme Scale Deep Learning（**#1281** 一作；SC 2021，DOI `10.1145/3458817.3476205`，arXiv:2104.07857v1） |
 | 邮箱 | PDF 首页明文 `samyamr@microsoft.com`（2021；未核现行、不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -23441,7 +23442,7 @@
 |:--|:--|
 | 姓名 | Olatunji Ruwase（`语言=英文(判据=尼日利亚/约鲁巴姓名族属 + Microsoft 机构；英语兜底；未发信)`） |
 | 机构 | 论文时 Microsoft〔PDF 首页〕；现况未核 |
-| 代表论文 | ZeRO-Offload: Democratizing Billion-Scale Model Training（**#1100** 四作；USENIX ATC 2021〔S2〕，arXiv:2101.06840v1，2021-01-18） |
+| 代表论文 | ZeRO-Offload: Democratizing Billion-Scale Model Training（**#1100** 四作；USENIX ATC 2021〔S2〕，arXiv:2101.06840v1，2021-01-18）<br>ZeRO-Infinity: Breaking the GPU Memory Wall for Extreme Scale Deep Learning（**#1281** 二作；SC 2021，DOI `10.1145/3458817.3476205`，arXiv:2104.07857v1） |
 | 邮箱 | PDF 首页明文 `olruwase@microsoft.com`（2021；未核现行、不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -23493,7 +23494,7 @@
 |:--|:--|
 | 姓名 | Yuxiong He（`语言=中文(判据=拼音姓名族属 + Microsoft 机构；未发信)`） |
 | 机构 | 论文时 Microsoft〔PDF 首页〕；现况未核 |
-| 代表论文 | ZeRO-Offload: Democratizing Billion-Scale Model Training（**#1100** 八作；USENIX ATC 2021〔S2〕，arXiv:2101.06840v1，2021-01-18）<br>ZeroQuant: Efficient and Affordable Post-Training Quantization for Large-Scale Transformers（**#1212** 六作；NeurIPS 2022，arXiv:2206.01861v1） |
+| 代表论文 | ZeRO-Offload: Democratizing Billion-Scale Model Training（**#1100** 八作；USENIX ATC 2021〔S2〕，arXiv:2101.06840v1，2021-01-18）<br>ZeroQuant: Efficient and Affordable Post-Training Quantization for Large-Scale Transformers（**#1212** 六作；NeurIPS 2022，arXiv:2206.01861v1）<br>ZeRO-Infinity: Breaking the GPU Memory Wall for Extreme Scale Deep Learning（**#1281** 五作；SC 2021，DOI `10.1145/3458817.3476205`，arXiv:2104.07857v1） |
 | 邮箱 | PDF 首页明文 `yuxhe@microsoft.com`（2021；未核现行、不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -24782,7 +24783,7 @@
 |:--|:--|
 | 姓名 | Piotr Bojanowski（`语言=英文(判据=波兰姓名族属 + 法国 Inria / 美国 FAIR 机构；英文兜底；未发信)`） |
 | 机构 | 论文时 Facebook AI Research〔PDF 首页〕；现况未核 |
-| 代表论文 | Unsupervised Learning of Visual Features by Contrasting Cluster Assignments (SwAV)（**#1127** 五作；NeurIPS 2020 33:9912–9924，arXiv:2006.09882v5）· **Bag of Tricks for Efficient Text Classification**（**#1129** 三作；EACL 2017 pp.427–431，DOI `10.18653/v1/E17-2068`）· **Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture（I-JEPA）**（**#1133** 四作；CVPR 2023 pp.15619–15629，arXiv:2301.08243v3） |
+| 代表论文 | Unsupervised Learning of Visual Features by Contrasting Cluster Assignments (SwAV)（**#1127** 五作；NeurIPS 2020 33:9912–9924，arXiv:2006.09882v5）· **Bag of Tricks for Efficient Text Classification**（**#1129** 三作；EACL 2017 pp.427–431，DOI `10.18653/v1/E17-2068`）· **Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture（I-JEPA）**（**#1133** 四作；CVPR 2023 pp.15619–15629，arXiv:2301.08243v3）· Unsupervised Dense Information Retrieval with Contrastive Learning（Contriever；**#1283** 五作；TMLR 08/2022，arXiv:2112.09118v4） |
 | 邮箱 | PDF v5 首页未见其个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -24847,7 +24848,7 @@
 |:--|:--|
 | 姓名 | Edouard Grave（`语言=法文称谓问候+英文正文(判据=法文姓名族属 + 美国 Facebook AI Research；未发信)`） |
 | 机构 | 论文时 Facebook AI Research〔PDF 首页〕；现况未核 |
-| 代表论文 | Bag of Tricks for Efficient Text Classification（**#1129** 二作；EACL 2017 pp.427–431，DOI `10.18653/v1/E17-2068`，arXiv:1607.01759v1） · Unsupervised Cross-lingual Representation Learning at Scale（**#1194** 七作；ACL 2020，arXiv:1911.02116v2） |
+| 代表论文 | Bag of Tricks for Efficient Text Classification（**#1129** 二作；EACL 2017 pp.427–431，DOI `10.18653/v1/E17-2068`，arXiv:1607.01759v1） · Unsupervised Cross-lingual Representation Learning at Scale（**#1194** 七作；ACL 2020，arXiv:1911.02116v2） · Unsupervised Dense Information Retrieval with Contrastive Learning（Contriever；**#1283** 七作；TMLR 08/2022，arXiv:2112.09118v4） |
 | 邮箱 | PDF 首页明文 2017 旧邮箱 `egrave@fb.com`（仅记录，不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -34115,3 +34116,68 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：YOLOX 四作 / anchor-free + 解耦头 + SimOTA → serves **vision / harness / data / zhulong / SLM / pretrain**；未发信：仅 2021 旧邮箱 + 无 xianlun 中文版 ⇒ 不发信。 |
+
+### 2547. Jeff Rasley（待跟踪（只建档）· ZeRO-Infinity #1281 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jeff Rasley（`语言=英文(判据=英文姓名族属 + Microsoft 美国机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Microsoft〔PDF 首页〕；现况未核 |
+| 代表论文 | ZeRO-Infinity: Breaking the GPU Memory Wall for Extreme Scale Deep Learning（**#1281** 三作；SC 2021，DOI `10.1145/3458817.3476205`，arXiv:2104.07857v1） |
+| 邮箱 | 未找到 A 级现行明文邮箱（PDF 首页 2021 旧邮箱 `jerasley@microsoft.com` 仅记录不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ZeRO-Infinity 三作 / GPU-CPU-NVMe 异构内存 + memory-centric tiling + bandwidth-centric partitioning → serves **pretrain / zhulong / harness / posttrain / data**；未发信：仅 2021 旧邮箱 + 无 xianlun 中文版 ⇒ 不发信。 |
+
+### 2548. Shaden Smith（待跟踪（只建档）· ZeRO-Infinity #1281 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Shaden Smith（`语言=英文(判据=英文姓名族属 + Microsoft 美国机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Microsoft〔PDF 首页〕；现况未核 |
+| 代表论文 | ZeRO-Infinity: Breaking the GPU Memory Wall for Extreme Scale Deep Learning（**#1281** 四作；SC 2021，DOI `10.1145/3458817.3476205`，arXiv:2104.07857v1） |
+| 邮箱 | 未找到 A 级现行明文邮箱（PDF 首页 2021 旧邮箱 `shsmit@microsoft.com` 仅记录不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ZeRO-Infinity 四作 / GPU-CPU-NVMe 异构内存 + memory-centric tiling + bandwidth-centric partitioning → serves **pretrain / zhulong / harness / posttrain / data**；未发信：仅 2021 旧邮箱 + 无 xianlun 中文版 ⇒ 不发信。 |
+
+### 2549. Zhizhong Li（待跟踪（只建档）· Learning without Forgetting #1282 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhizhong Li（`语言=中文(判据=拼音姓名族属 Zhizhong Li + 美国 UIUC 机构；未发信)`） |
+| 机构 | 论文时 Department of Computer Science, University of Illinois at Urbana-Champaign〔PDF 首页〕；现况未核 |
+| 代表论文 | Learning without Forgetting（**#1282** 一作；ECCV 2016，DOI `10.1007/978-3-319-46493-0_37`，arXiv:1606.09282v3） |
+| 邮箱 | 未找到 A 级现行明文邮箱（PDF 首页 2016/2017 旧邮箱 `zli115@illinois.edu` 仅记录不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LwF 一作 / 仅新任务数据 + 旧任务响应蒸馏（T=2、λo=1）+ warm-up → serves **posttrain / vision / harness / data / zhulong**；未发信：仅 2016/2017 旧邮箱 + 无 xianlun 中文版 ⇒ 不发信。 |
+
+### 2550. Derek Hoiem（待跟踪（只建档）· Learning without Forgetting #1282 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Derek Hoiem（`语言=英文(判据=英文/欧洲姓名族属 + 美国 UIUC 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Department of Computer Science, University of Illinois at Urbana-Champaign〔PDF 首页〕；现况未核 |
+| 代表论文 | Learning without Forgetting（**#1282** 二作；ECCV 2016，DOI `10.1007/978-3-319-46493-0_37`，arXiv:1606.09282v3） |
+| 邮箱 | 未找到 A 级现行明文邮箱（PDF 首页 2016/2017 旧邮箱 `dhoiem@illinois.edu` 仅记录不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LwF 二作 / 仅新任务数据 + 旧任务响应蒸馏（T=2、λo=1）+ warm-up → serves **posttrain / vision / harness / data / zhulong**；未发信：仅 2016/2017 旧邮箱 + 无 xianlun 中文版 ⇒ 不发信。 |
+
+### 2551. Lucas Hosseini（待跟踪（只建档）· Contriever #1283 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Lucas Hosseini（`语言=英文(判据=Hosseini 波斯姓名族属、非中/日/韩；机构 Meta AI Research / Inria 法国 ⇒ 姓名族属无法唯一对应欧洲语言，按英文兜底；未发信)`） |
+| 机构 | 论文时 Meta AI Research〔PDF 首页〕；现况未核 |
+| 代表论文 | Unsupervised Dense Information Retrieval with Contrastive Learning（Contriever；**#1283** 三作；TMLR 08/2022，arXiv:2112.09118v4） |
+| 邮箱 | 未找到 A 级现行明文邮箱（PDF 首页 2022 旧邮箱 `hoss@fb.com` 仅记录不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Contriever 三作 / BERT 双编码器 + random cropping + MoCo 无监督对比检索 → serves **data / harness / posttrain / pretrain / SLM / designflow**；未发信：仅 2022 旧 `@fb.com` 邮箱 + 无 xianlun 中文版 ⇒ 不发信。 |
