@@ -2,9 +2,9 @@
 
 WAITING: 0
 
-> ✅ **第2566轮 · 12-25 13:45 · 例行巡检（无 data 新令）**：A/B/C 报告闭环 · data 0 后台 I/O（pgrep 命中仅 pretrain_launcher/torchrun，均非 data 分词/预混）· relay v2 **693857** ppid=1 健康（etime 8-18:57 单实例）/ data loop **3569874** ppid=1 健康（etime 4-04:26）/ pretrain loop **2403755** ppid=1 健康 · inbox 无 data 新令（mtime Dec24 09:17 未变 · .last_run_id=366 · 最新 RUN 370=vision 非 data）· 1-bit UD-IQ1_S **5 shard 完好**（00001-00005 全在盘 · 0 .incomplete）· pretrain 活（mamba2 baize2b 700k · ckpt 600000 ✅ next save 602000 · L1 600000 Avg=61.13% pretrain 线进行中 iter≈601500+）· disk train 90%/user 81%/inference 40% · git HEAD==origin/main。设 WAITING:0。
+> ✅ **第2567轮 · 12-25 13:52 · 例行巡检（无 data 新令）**：A/B/C 报告闭环 · data 0 后台 I/O（pgrep 命中仅 pretrain_launcher/torchrun，均非 data 分词/预混）· relay v2 **693857** ppid=1 健康（etime 8-19:03）/ data loop **3569874** ppid=1 健康（etime 4-04:31）/ pretrain loop **2403755** ppid=1 健康 · inbox 无 data 新令（mtime Dec24 09:17 未变 · 最新 RUN 372=📢通知 posttrain/vision 新 ckpt hf_iter_600000，只读非 data）· 1-bit UD-IQ1_S **5 shard 完好**（00001-00005 全在盘 · 0 .incomplete · ~233GB）· pretrain 活（mamba2 baize2b 700k · ckpt 600000 ✅ next save 602000 · L1 600000 Avg=61.13%）· disk train 90%/user 81%/inference 40% · git HEAD==origin/main（0/0 不落后）。设 WAITING:0。
 
-> 📦 第2562~2565轮例行巡检已并入本轮（状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857 / loop 3569874 / pretrain loop 2403755 ppid=1 健康 · inbox 无 data 新令 mtime Dec24 09:17 · 1-bit 5 shard 完好 · ckpt 600000 ✅ next 602000 · disk 90/81/40）。
+> 📦 第2562~2566轮例行巡检已并入本轮（状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857 / loop 3569874 / pretrain loop 2403755 ppid=1 健康 · inbox 无 data 新令 mtime Dec24 09:17 · 1-bit 5 shard 完好 · ckpt 600000 ✅ next 602000 · disk 90/81/40）。
 
 > 📦 第2555~2561轮例行巡检已并入本轮（7 轮状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857 / loop 3569874 / pretrain loop 2403755 ppid=1 健康 · inbox 无 data 新令 mtime Dec24 09:17 · RUN 370=vision 非 data · 1-bit 217G 完好 · ckpt 600000 ✅ next save 602000 · disk 90/81/40）。
 
