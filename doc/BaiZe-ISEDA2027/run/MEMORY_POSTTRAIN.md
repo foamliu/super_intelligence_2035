@@ -3,31 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [05:00] **wake3101 · 心跳 · GRPO-balanced-code step~180/400(cheat=0 ETA~08:00) · 600k SFT step~545/9247 · code-enhanced SFT step~460/9062 · 9 L2 eval running(3 DONE: combined gsm8k=0.38, math gsm8k=0.40, math mmlu=0.24) · 32 ckpts L2 6/6 done(best=33.7% target=58.5%) · relay 活(372) · vision.17 活 · 无新令**：① **GRPO-balanced-code**(GPU4 PID 1416037) runtime 8840s step~180/400 global_step_100 saved cheat=0 ETA~08:00。② **600k SFT**(GPU6 PID 1442451) step~545/9247(5.9%) ETA~Dec27 12:00。③ **code-enhanced-290k SFT**(GPU5 PID 1441247) step~460/9062(5.1%) ETA~Dec27 16:00。④ **L2 eval 状态**：32 ckpts 6/6 全闭 best=grpo_g8_on_sft_200upd 33.67% / base 23.5% / target 58.5%(gap=24.8pp)。2 新臂 partial：grpo_combined_on_balanced(gsm8k=0.38, 5 running) / grpo_math_on_balanced(gsm8k=0.40, mmlu=0.24, 4 running)。⑤ relay PID 3990509 活(RUN_ID372 无新令)。⑥ vision.17 活(GPU7 96% MLLM stage2 600k)。⑦ GPU: 0-3 root idle, 4=GRPO, 5=code-SFT 98%, 6=600k-SFT 100%, 7=vision 96%。**下一步**: 等 9 eval 完→算 2 新臂 l2_avg；等 GRPO-balanced-code ~08:00 完→watcher 自动 L2; 600k+code-enhanced SFT →Dec27 完→L2 eval。
+> [05:10] **wake3102 · 心跳 · GRPO-balanced-code step181/400(cheat=0 ETA~08:10) · 600k SFT step620/9247 · code-enhanced SFT step530/9062 · 8 L2 eval running(4 DONE: combined gsm8k=0.38/mmlu=0.24, math gsm8k=0.40/mmlu=0.24) · 32 ckpts L2 6/6 done(best=33.7% target=58.5%) · relay 活(372) · vision.17 活 · 无新令**：① **GRPO-balanced-code**(GPU4 PID 1416037) runtime 9438s step181/400 global_step_100 saved cheat=0/1600 reward=0.25-1.0 math=0-0.75 code=0-1.0 ~50s/step ETA~08:10。② **600k SFT**(GPU6 PID 1442451) step620/9247(6.7%) loss~0.37-0.47 ETA~Dec27 11:00。③ **code-enhanced-290k SFT**(GPU5 PID 1441247) step530/9062(5.8%) loss~0.43-1.01 ETA~Dec27 16:00。④ **L2 eval 状态**：32 ckpts 6/6 全闭 best=grpo_g8_on_sft_200upd 33.67% / base 23.5% / target 58.5%(gap=24.8pp)。2 新臂 partial：grpo_combined_on_balanced(gsm8k=0.38,mmlu=0.24,4 running: math/bbh/he/mbpp) / grpo_math_on_balanced(gsm8k=0.40,mmlu=0.24,4 running)。⑤ relay PID 3990509 活(RUN_ID372 无新令)。⑥ vision.17 活(GPU7 97% MLLM stage2 600k step~105250/142187)。⑦ GPU: 0-3 root idle, 4=GRPO 100%, 5=code-SFT 100%, 6=600k-SFT 100%, 7=vision 97%。**下一步**: 等 8 eval 完→算 2 新臂 l2_avg；等 GRPO-balanced-code ~08:10 完→watcher 自动 L2; 600k+code-enhanced SFT →Dec27 完→L2 eval。
 
-> 📦 **wake3100（2026-12-26 04:53 · 心跳 · 已归档）**：GRPO-balanced-code step161/400; 600k SFT step530; code-enhanced SFT step450; 9 L2 eval running(3 DONE); 32 ckpts 6/6 全闭 best=33.67%; relay 活(372); vision.17 活; 无新令; git 0/0。
-
-> 📦 **wake3099（2026-12-26 04:43 · 心跳 · 已归档）**：GRPO-balanced-code step155/400; 600k SFT step510; code-enhanced SFT step430; 9 L2 eval running(3 DONE); 32 ckpts 6/6 全闭 best=33.67%; relay 活(372); vision.17 活; 无新令; git 0/0。
-
-> 📦 **wake3098（2026-12-26 04:48 · 心跳 · 已归档）**：GRPO-balanced-code step150/400; 600k SFT step490; code-enhanced SFT step420; 10 L2 eval running(2 gsm8k DONE); 32 ckpts 6/6 全闭 best=33.67%; watcher 活; relay 活(372); vision.17 活; 无新令; git 0/0。
-
-> 📦 **wake3097（2026-12-26 04:38 · 心跳 · 已归档）**：GRPO-balanced-code step145/400; 600k SFT step470; code-enhanced SFT step400; 10 L2 eval running; 32 ckpts 6/6 全闭 best=33.67%; watcher 活; relay 活(372); vision.17 活; 无新令; git 0/0。
-
-> 📦 **wake3096（2026-12-26 04:28 · 心跳 · 已归档）**：GRPO-balanced-code step136/400; 600k SFT step430; code-enhanced SFT step370; 10 L2 eval running; L2 summary 修复(29→32 ckpts 6/6 全闭 best=33.67%); watcher 活; relay 活(372); vision.17 活; 无新令; git 0/0。
-
-> 📦 **wake3095（2026-12-26 04:20 · 心跳 · 已归档）**：GRPO-balanced-code step127/400; 600k SFT step330; code-enhanced SFT step290; 2 math eval running; gsm8k done(0.38/0.40); watcher 活; relay 活(372); vision.17 活; 无新令; git blocked by other lines unstaged.
-
-> 📦 **wake3094（2026-12-26 04:11 · 心跳 · 已归档）**：GRPO-balanced-code step118/400; 600k SFT step310; code-enhanced SFT step270; 2 math eval running; gsm8k done(0.38/0.40); watcher 活; relay 活(372); vision.17 活; 无新令; git blocked by other lines unstaged.
-
-> 📦 **wake3093（2026-12-26 04:02 · 心跳 · 已归档）**：GRPO-balanced-code step104/400; 600k SFT step310; code-enhanced SFT step270; 2 gsm8k eval 已死(无结果); watcher 活; relay 活(372); vision.17 活; 无新令; git 0/0。
-
-> 📦 **wake3092（2026-12-26 03:48 · 心跳 · 已归档）**：GRPO-balanced-code step91/400; 600k SFT step230; code-enhanced SFT step200; 2 gsm8k eval running(1h53m no output); watcher 活; relay 活(372); vision.17 活; 无新令; git 0/0。
-
-> 📦 **wake3091（2026-12-26 03:38 · 心跳 · 已归档）**：GRPO-balanced-code step81/400; 600k SFT step190; code-enhanced SFT step170; 2 gsm8k eval running; GRPO-MATH+COMBINED done(code=0 neg); relay 活; vision.17 活; 无新令; git 0/0。
-
-> 📦 **wake3089（2026-12-26 03:17 · 心跳 · 已归档）**：GRPO-balanced-code step55/400; 600k SFT step80; code-enhanced SFT step80; 2 gsm8k eval running; relay 活; vision.17 活; 无新令; git 0/0。
-
-> 📦 **wake3088（2026-12-26 03:00 · 心跳 · 已归档）**：GRPO-balanced-code step33/400 code non-zero; 600k SFT OOM→restart batch=2 step1; code-enhanced SFT 启动; 2 gsm8k eval running; L2 全量聚合 30 ckpts; relay 活; vision.17 活; 无新令; git 0/0。
+> 📦 **wake3088~3101（2026-12-26 03:00~05:00 · 心跳 · 均已归档）**：GRPO-balanced-code step33→181; 600k SFT step1→620(OOM→restart batch=2); code-enhanced SFT step1→530; L2 eval 逐步完成(gsm8k+mmlu for 2 new arms); 32 ckpts 6/6 全闭 best=33.67%; relay 活(372); vision.17 活; 无新令; git 多次 behind→0/0。
 
 > 📦 **wake3073~3088（2026-12-25 23:22 ~ 2026-12-26 03:00 · 心跳 · 均已归档）**：GRPO-on-SFT/balanced 各臂推进+L2 eval 轮跑; 600k SFT OOM→restart batch=2; code-enhanced SFT 启动; 2 GRPO-balanced gsm8k eval 持续 running; relay 活; vision.17 活; 无新令; git 多次 behind→0/0。
 > 📦 **wake3072（2026-12-25 23:48 · 心跳 · 已归档）**：GRPO-on-SFT L2 v2 1/6 done(mmlu=0.25) 5/6 running; GRPO-MATH step47/200 code=0; GRPO-COMBINED step44/200 code=0; code-SFT L2 4/6 done gsm8k+math running; 600k SFT 21.8%; relay 活; vision.17 活; 无新令; git 0/0。
