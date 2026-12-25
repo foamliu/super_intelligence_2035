@@ -2,7 +2,7 @@
 
 WAITING: 0
 
-> ✅ **第2797轮 · 12-26 05:2x · 例行巡检（无 data 新令）**：A/B/C 报告闭环 · data 0 后台 I/O（tokenize/pre_blend/gen_blend/ckpt_exp 均空，ps 命中仅 pretrain_launcher.py torchrun 命令行含 pre-blend/tokenized 路径串，非 data）· relay v2 **693857** ppid=1 健康 / data loop **3569874** ppid=1 健康 / pretrain loop **2403755** ppid=1 健康 · inbox 顶部 RUN 372=只读通知 posttrain/vision hf_iter_600000（自 Dec12 起无 data 令）· 1-bit UD-IQ1_S 5 shard 完好（216.98GB · 0 .incomplete）· pretrain 活（rank0 torchrun 双机 · ckpt **608000** ✅ · next 610000=整万触发评测）· disk train 90%/user 81%/inference 40% · git HEAD==origin/main（eff9f07d06，0/0）本线仅 MEMORY_DATA 待提交（别线在途 posttrain/pretrain/vision/harness 非 data 不碰）。设 WAITING:0。
+> ✅ **第2798轮 · 12-26 05:3x · 例行巡检（无 data 新令）**：A/B/C 报告闭环 · data 0 后台 I/O（tokenize/pre_blend/gen_blend/ckpt_exp 均空，ps 命中仅 pretrain_launcher.py torchrun 命令行含 pre-blend/tokenized 路径串，非 data）· relay v2 **693857** ppid=1 健康 / data loop **3569874** ppid=1 健康 / pretrain 活（rank0 torchrun **2003902** + rank1 ssh `.29` **1995247** 双机，etime≈19h）· inbox 顶部 RUN 372=只读通知 posttrain/vision hf_iter_600000（自 Dec12 起无 data 令）· pretrain ckpt **608000** ✅（`latest_checkpointed_iteration.txt`=608000）· next 610000=整万触发评测 · disk train 90%/user 81%/inference 40% · git fetch 后 HEAD==origin/main（0/0）本线仅 MEMORY_DATA 待提交（别线在途 posttrain/vision/harness/research 非 data 不碰）。设 WAITING:0。
 
 > 📦 第2786~2796轮例行巡检原文已并入归档（状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857 / data loop 3569874 / pretrain loop 2403755 ppid=1 健康 · inbox 无 data 新令 RUN 372=通知 posttrain/vision · 自 Dec12 起无 data 令 · 1-bit UD-IQ1_S 5 shard 0 .incomplete · ckpt 608000 ✅ next 610000 整万触发评测 · disk 90/81/40）。
 
