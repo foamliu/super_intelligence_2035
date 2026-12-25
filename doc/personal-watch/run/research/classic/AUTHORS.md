@@ -6,6 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-25 15:0x · r546 · 15:00 时窗）**：作者 **2375** 人（编号最大 **2375**，本轮 **+14**：`#1233 Mesh-TensorFlow` → **Youlong Cheng #2362 / Dustin Tran #2363 / Penporn Koanantakool #2364 / Peter Hawkins #2365 / Mingsheng Hong #2366 / Ryan Sepassi #2367**（6；论文时 Google Brain〔PDF 首页〕；只建档；既有 **Noam Shazeer #4/#356 / Niki Parmar #5 / Ashish Vaswani #3 / HyoukJoong Lee #2299 / Cliff Young #1268 / Blake Hechtman #2300** 增补 #1233 代表作）；`#1234 CodeGen` → **Bo Pang #2368 / Hiroaki Hayashi #2369 / Lifu Tu #2370 / Huan Wang #2371 / Yingbo Zhou #2372 / Silvio Savarese #2373**（6；论文时 Salesforce Research〔PDF 首页〕；只建档；既有 **Erik Nijkamp #400 / Caiming Xiong #312** 增补 #1234 代表作）；`#1235 Curiosity-driven Exploration（ICM）` → **Deepak Pathak #2374 / Pulkit Agrawal #2375**（2；论文时 UC Berkeley〔PDF 首页〕；只建档；既有 **Alexei A. Efros #404 / Trevor Darrell #508** 增补 #1235 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
+
 > **当前计数（2026-12-25 14:0x · r545 · 14:00 时窗）**：作者 **2361** 人（编号最大 **2361**，本轮 **+36**：`#1230 Minerva` → **Aitor Lewkowycz #2326 / Anders Andreassen #2327 / David Dohan #2328 / Ethan Dyer #2329 / Henryk Michalewski #2330 / Vinay Ramasesh #2331 / Ambrose Slone #2332 / Imanol Schlag #2333 / Theo Gutman-Solo #2334 / Guy Gur-Ari #2335 / Vedant Misra #2336**（11；论文时 Google Research〔PDF 首页〕；只建档；既有 **Cem Anil #2163 / Yuhuai Wu #932 / Behnam Neyshabur #592** 增补 #1230 代表作）；`#1231 Dota 2 with Large Scale Deep Reinforcement Learning` → **Christopher Berner #2337 / Brooke Chan #2338 / Vicki Cheung #2339 / Przemysław Dębiak #2340 / Christy Dennison #2341 / David Farhi #2342 / Quirin Fischer #2343 / Shariq Hashme #2344 / Chris Hesse #2345 / Rafal Józefowicz #2346 / Jakub Pachocki #2347 / Michael Petrov #2348 / Henrique Pondé de Oliveira Pinto #2349 / Jonathan Raiman #2350 / Jeremy Schlatter #2351 / Jonas Schneider #2352 / Szymon Sidor #2353 / Filip Wolski #2354 / Susan Zhang #2355**（19；论文时 OpenAI〔PDF 首页〕；只建档；既有 **Greg Brockman #412 / Tim Salimans #604 / Scott Gray #2099 / Catherine Olsson #2236 / Ilya Sutskever #25 / Jie Tang #304/#414** 增补 #1231 代表作）；`#1232 Population Based Training of Neural Networks` → **Valentin Dalibard #2356 / Wojciech M. Czarnecki #2357 / Ali Razavi #2358 / Tim Green #2359 / Iain Dunning #2360 / Chrisantha Fernando #2361**（6；论文时 DeepMind, London〔PDF 首页〕；只建档；既有 **Max Jaderberg #2203 / Simon Osindero #1397 / Jeff Donahue #439 / Oriol Vinyals #36/#171/#468 / Karen Simonyan #406 / Koray Kavukcuoglu #31** 增补 #1232 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 
 > **当前计数（2026-12-25 13:0x · r544 · 13:00 时窗）**：作者 **2325** 人（编号最大 **2325**，本轮 **+9**：`#1227 MoCo v2` → **Haoqi Fan #2317**（1；论文时 Facebook AI Research (FAIR)〔PDF 首页〕；只建档；既有 **Xinlei Chen #563 / Ross Girshick #271 / Kaiming He #24** 增补 #1227 代表作）；`#1228 Improved DDPM` → **Alex Nichol #2318**（1；论文时 OpenAI〔PDF 首页〕；只建档；既有 **Prafulla Dhariwal #379** 增补 #1228 代表作）；`#1229 AdaLoRA` → **Qingru Zhang #2319 / Minshuo Chen #2320 / Alexander Bukharin #2321 / Nikos Karampatziakis #2322 / Yu Cheng #2323 / Weizhu Chen #2324 / Tuo Zhao #2325**（7；论文时 Georgia Institute of Technology / Princeton University / Microsoft Azure AI〔PDF 首页〕；只建档；既有 **Pengcheng He #350** 增补 #1229 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
@@ -498,7 +500,7 @@
 |:--|:--|
 | 姓名 | Ashish Vaswani |
 | 机构 | Essential AI（联合创始人；OpenAlex 记为 Google，为论文发表时机构） |
-| 代表论文 | Attention Is All You Need（arXiv `1706.03762`，一作） |
+| 代表论文 | Attention Is All You Need（arXiv `1706.03762`，一作） · **Mesh-TensorFlow: Deep Learning for Supercomputers（#1233，五作；arXiv:1811.02084v1；NeurIPS 2018；论文时 Google Brain）** |
 | 邮箱 | **未找到**（个人主页 `ashishvaswani.com` 本轮实测 `HTTP 000`，不可达；无其它公开页可核） |
 | 主页 | 未核验（同上，不可达） |
 | X 账号 | **未找到 X**（不可达 ⇒ 不查不猜） |
@@ -511,7 +513,7 @@
 |:--|:--|
 | 姓名 | Noam Shazeer |
 | 机构 | Google DeepMind（OpenAlex 记为 Google，为论文发表时机构） |
-| 代表论文 | Attention Is All You Need（二作）· 后续 MoE / 稀疏专家系列 · **ST-MoE: Designing Stable and Transferable Sparse Expert Models**（**#1165** 七作；arXiv:2202.08906v2） · **GSPMD（#1223 十二作；arXiv:2105.04663v2）** |
+| 代表论文 | Attention Is All You Need（二作）· 后续 MoE / 稀疏专家系列 · **ST-MoE: Designing Stable and Transferable Sparse Expert Models**（**#1165** 七作；arXiv:2202.08906v2） · **GSPMD（#1223 十二作；arXiv:2105.04663v2）** · **Mesh-TensorFlow: Deep Learning for Supercomputers（#1233，一作；arXiv:1811.02084v1；NeurIPS 2018；论文时 Google Brain）** |
 | 邮箱 | **未找到**（无个人主页可取） |
 | 主页 | 未找到 |
 | X 账号 | **未找到 X** |
@@ -524,7 +526,7 @@
 |:--|:--|
 | 姓名 | Niki Parmar |
 | 机构 | Essential AI（联合创始人；OpenAlex 记为 Google/USC） |
-| 代表论文 | Attention Is All You Need（三作）· **Conformer: Convolution-augmented Transformer for Speech Recognition**（**#1161** 四作；arXiv:2005.08100v1 / Interspeech 2020） |
+| 代表论文 | Attention Is All You Need（三作）· **Conformer: Convolution-augmented Transformer for Speech Recognition**（**#1161** 四作；arXiv:2005.08100v1 / Interspeech 2020） · **Mesh-TensorFlow: Deep Learning for Supercomputers（#1233，三作；arXiv:1811.02084v1；NeurIPS 2018；论文时 Google Brain）** |
 | 邮箱 | **未找到** |
 | 主页 | 未找到（本轮未命中可访问主页） |
 | X 账号 | **未找到 X** |
@@ -4787,7 +4789,7 @@
 |:--|:--|
 | 姓名 | Caiming Xiong（拼音姓名族属 Xiong = 熊；机构为美国 Salesforce ⇒ 按「姓名族属优先」判中文；本窗未发信故未定稿语言） |
 | 机构 | **Salesforce Research**（BLIP 署名时）；X bio 现自述 **Recursive SI** 联合创始人、前 Salesforce AI Research SVP |
-| 代表论文 | **BLIP: Bootstrapping Language-Image Pre-training…**（`2201.12086`，B 轨 #344，3 作 / 通讯方向）· 另有 relation networks / 视觉问答主线 |
+| 代表论文 | **BLIP: Bootstrapping Language-Image Pre-training…**（`2201.12086`，B 轨 #344，3 作 / 通讯方向）· 另有 relation networks / 视觉问答主线 · **CodeGen: An Open Large Language Model for Code with Multi-Turn Program Synthesis（#1234，八作；arXiv:2203.13474v5；ICLR 2023；论文时 Salesforce Research）** |
 | 邮箱 | **未找到**（`caimingxiong.github.io` `404`、`www.caimingxiong.com` `000`、Recursive 团队页 `recursive.com/team` `404` / `recursive.ai/team` `000` ⇒ 🚫 不猜地址、不发信） |
 | 主页 | **未找到**（以 X 页为公开身份页） |
 | X 账号 | **@CaimingXiong**（`x.com/CaimingXiong` 经代理 `200`；`og:title` = `Caiming Xiong (@CaimingXiong) on X`；`og:description` = `Co-founder of @Recursive_SI.  ex-SVP of Salesforce AI Research | ex-MetaMind (Opinions are personal.)` ⇒ 双源核验） |
@@ -5365,7 +5367,7 @@
 |:--|:--|
 | 姓名 | Noam Shazeer（`语言=英文(判据=英语姓名族属 + 美国机构；无双语信号)`） |
 | 机构 | **Google DeepMind**（本人站点 `noamshazeer.com` 2026 在册；论文署名时为 Google） |
-| 代表论文 | **GLU Variants Improve Transformer**（`2002.05202`，B 轨 #387，唯一作者）· 另：Attention Is All You Need / T5 / Switch Transformer 等共同作者 · **ST-MoE**（**#1165** 七作；arXiv:2202.08906v2） · **GSPMD（#1223 十二作；arXiv:2105.04663v2）** |
+| 代表论文 | **GLU Variants Improve Transformer**（`2002.05202`，B 轨 #387，唯一作者）· 另：Attention Is All You Need / T5 / Switch Transformer 等共同作者 · **ST-MoE**（**#1165** 七作；arXiv:2202.08906v2） · **GSPMD（#1223 十二作；arXiv:2105.04663v2）** · **Mesh-TensorFlow: Deep Learning for Supercomputers（#1233，一作；arXiv:1811.02084v1；NeurIPS 2018；论文时 Google Brain）** |
 | 邮箱 | `noam@google.com`（来源：ar5iv 全文 `200` / 141,894 B 首页 `Affiliation: Google` + `Email: noam@google.com`；⚠️ **2020 年论文期地址、单源**，本人站点无明文邮箱 ⇒ **仅建档，不用于发信**） |
 | 主页 | <https://noamshazeer.com/>（`HTTP 200` / 487,056 B；Wix 构建，无明文邮箱） |
 | X 账号 | **@NoamShazeer**（双源核验 2026-11-24 18:0x：本人站点页内 `href` 外链 `https://x.com/NoamShazeer` + 代理抓 `x.com/NoamShazeer` `200` / 158,413 B，`og:title` = `Noam Shazeer (@NoamShazeer) on X`、`og:description` = `Engineer`） |
@@ -5939,7 +5941,7 @@
 |:--|:--|
 | 姓名 | Erik (Lennart) Nijkamp（荷兰姓名；`语言=荷兰语称谓+英文正文(判据=荷兰姓名族属 Nijkamp)`） |
 | 机构 | **UCLA**（主页邮箱域为 `ucla.edu`；X bio 仍写 `Director at Salesforce Research`，可能未更新，如实并存） |
-| 代表论文 | **ProGen2: Exploring the Boundaries of Protein Language Models**（`2206.13517`，B 轨 #432，一作） |
+| 代表论文 | **ProGen2: Exploring the Boundaries of Protein Language Models**（`2206.13517`，B 轨 #432，一作） · **CodeGen: An Open Large Language Model for Code with Multi-Turn Program Synthesis（#1234，一作（共同一作 *）；arXiv:2203.13474v5；ICLR 2023；论文时 Salesforce Research）** |
 | 邮箱 | **`enijkamp@ucla.edu`**（本人主页 <https://eriknijkamp.com/> `HTTP 200` / **35,936 B**，`mailto:` 为百分号编码 `%65%6E%69%6A%6B%61%6D%70@%75%63%6C%61%2E%65%64%75` ⇒ 解码；**A 级**） |
 | 主页 | <https://eriknijkamp.com/>（`200` / 35,936 B；title = `Erik Lennart Nijkamp`） |
 | X 账号 | **`@erik_nijkamp`**（主页外链 `twitter.com/erik_nijkamp` + 代理抓 `x.com/erik_nijkamp` `200` / **180,555 B**，`og:title` = `Erik Nijkamp (@erik_nijkamp) on X`、`og:description` = `Director at Salesforce Research \| Generative Models - CodeGen, ProGen, XGen LLMs.` ⇒ 双源；本轮 X +1） |
@@ -5991,7 +5993,7 @@
 |:--|:--|
 | 姓名 | Alexei A. Efros（主页自述 `Alexei (Alyosha) Efros`；俄裔姓名 + 美国机构 ⇒ 判据冲突落 `语言=英文`） |
 | 机构 | **UC Berkeley**（EECS，Howard Friesen Professor；BAIR 成员；主页自述） |
-| 代表论文 | **Image-to-Image Translation with Conditional Adversarial Networks**（pix2pix，`1611.07004`，B 轨 #437，四作）· **Test-Time Training with Self-Supervision for Generalization under Distribution Shifts**（`1909.13231`，B 轨 **#1172**，五作；ICML 2020；论文时 UC Berkeley） |
+| 代表论文 | **Image-to-Image Translation with Conditional Adversarial Networks**（pix2pix，`1611.07004`，B 轨 #437，四作）· **Test-Time Training with Self-Supervision for Generalization under Distribution Shifts**（`1909.13231`，B 轨 **#1172**，五作；ICML 2020；论文时 UC Berkeley） · **Curiosity-driven Exploration by Self-supervised Prediction（#1235，三作；arXiv:1705.05363v1；ICML 2017；论文时 UC Berkeley）** |
 | 邮箱 | **`efros@eecs.berkeley.edu`**（本人当前主页 <https://people.eecs.berkeley.edu/~efros/> `HTTP 200` / **132,466 B**，页内明文 `Email: efros -at- eecs.berkeley.edu` 还原；**A 级**） |
 | 主页 | <https://people.eecs.berkeley.edu/~efros/>（`200` / 132,466 B；title = `Alexei A. Efros homepage`） |
 | X 账号 | **未找到 X**（主页仅一个 twitter **搜索**链接 `twitter.com/search?...pix2pix`，无本人 handle；`x.com/aefros` 实测 `og:title` = `Alex Efros@hotma (@aefros) on X`、8 followers ⇒ **他人**，不采用；不猜） |
@@ -7346,7 +7348,7 @@
 |:--|:--|
 | 姓名 | Trevor Darrell（`语言=英文(判据=英文姓名族属 + UC Berkeley 美国机构)`） |
 | 机构 | **UC Berkeley**（EECS 教授；FCN `1411.4038` 末位/资深作者；CVPR 2015 / TPAMI 2016） |
-| 代表论文 | Fully Convolutional Networks for Semantic Segmentation（arXiv `1411.4038`，B 轨 **#544**，**末位**；共 3 位，一作 Jonathan Long / 二作 Evan Shelhamer）· **Rethinking the Value of Network Pruning**（`1810.05270`，B 轨 **#1168**，末位；ICLR 2019）· **Rich feature hierarchies for accurate object detection and semantic segmentation（R-CNN）**（`1311.2524`，B 轨 **#1170**，三作；CVPR 2014；论文时 UC Berkeley） |
+| 代表论文 | Fully Convolutional Networks for Semantic Segmentation（arXiv `1411.4038`，B 轨 **#544**，**末位**；共 3 位，一作 Jonathan Long / 二作 Evan Shelhamer）· **Rethinking the Value of Network Pruning**（`1810.05270`，B 轨 **#1168**，末位；ICLR 2019）· **Rich feature hierarchies for accurate object detection and semantic segmentation（R-CNN）**（`1311.2524`，B 轨 **#1170**，三作；CVPR 2014；论文时 UC Berkeley） · **Curiosity-driven Exploration by Self-supervised Prediction（#1235，四作 / 末位；arXiv:1705.05363v1；ICML 2017；论文时 UC Berkeley）** |
 | 邮箱 | **PDF 首页单源** `trevor@cs.berkeley.edu`（arXiv PDF `1411.4038v2` 首页明文 `{jonlong,shelhamer,trevor}@cs.berkeley.edu`；2026-12-01 18:0x 复核，PDF `200` / 2,852,099 B / `%PDF-`；未用猜测地址） |
 | 主页 | <https://people.eecs.berkeley.edu/~trevor/>（`200`；`www.eecs.berkeley.edu/~trevor/` `403`；页面无明文邮箱与 X 外链） |
 | X 账号 | **未找到 X**（不猜 handle） |
@@ -17230,7 +17232,7 @@
 |:--|:--|
 | 姓名 | Cliff Young（`语言=英文(判据=英语姓名族属 + 美国机构 Google；未发信)`） |
 | 机构 | 论文时 **Google**（PDF 首页 / arXiv 1910.01500） |
-| 代表论文 | MLPerf Training Benchmark（**#942**，MLSys 2020，三十六作） |
+| 代表论文 | MLPerf Training Benchmark（**#942**，MLSys 2020，三十六作） · **Mesh-TensorFlow: Deep Learning for Supercomputers（#1233，十作；arXiv:1811.02084v1；NeurIPS 2018；论文时 Google Brain）** |
 | 邮箱 | 本轮未检索 A 级明文现行页 ⇒ 只建档、不猜 |
 | 主页 | 未检索（不猜） |
 | X 账号 | 未找到 X（未检索/不猜） |
@@ -30876,7 +30878,7 @@
 |:--|:--|
 | 姓名 | HyoukJoong Lee（`语言=韩语(判据=韩语姓名族属 + 美国 Google 机构，族属优先；未发信)`） |
 | 机构 | 论文时 Google〔PDF 首页〕；现况未核 |
-| 代表论文 | GSPMD: General and Scalable Parallelization for ML Computation Graphs（**#1223** 二作；arXiv:2105.04663v2） |
+| 代表论文 | GSPMD: General and Scalable Parallelization for ML Computation Graphs（**#1223** 二作；arXiv:2105.04663v2） · **Mesh-TensorFlow: Deep Learning for Supercomputers（#1233，八作；arXiv:1811.02084v1；NeurIPS 2018；论文时 Google Brain）** |
 | 邮箱 | PDF 首页未见明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -30889,7 +30891,7 @@
 |:--|:--|
 | 姓名 | Blake Hechtman（`语言=英文(判据=英语姓名族属 + 美国 Google 机构；未发信)`） |
 | 机构 | 论文时 Google〔PDF 首页〕；现况未核 |
-| 代表论文 | GSPMD: General and Scalable Parallelization for ML Computation Graphs（**#1223** 四作；arXiv:2105.04663v2） |
+| 代表论文 | GSPMD: General and Scalable Parallelization for ML Computation Graphs（**#1223** 四作；arXiv:2105.04663v2） · **Mesh-TensorFlow: Deep Learning for Supercomputers（#1233，十二作；arXiv:1811.02084v1；NeurIPS 2018；论文时 Google Brain）** |
 | 邮箱 | PDF 首页未见明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -31689,3 +31691,184 @@
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：PBT exploit+explore 异步超参演化 → serves **pretrain / posttrain / harness / zhulong**；未发信：无 xianlun 中文版（`/abs/1711.09846v1` 404）+ PDF 未见明文邮箱（不猜）。 |
 
+### 2362. Youlong Cheng（待跟踪（只建档）· Mesh-TensorFlow #1233 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Youlong Cheng（`语言=中文(判据=华人姓名族属 Cheng Youlong + 美国 Google Brain 机构，族属优先；未发信)`） |
+| 机构 | 论文时 Google Brain〔PDF 首页〕；现况未核 |
+| 代表论文 | Mesh-TensorFlow: Deep Learning for Supercomputers（**#1233** 二作；NeurIPS 2018，arXiv:1811.02084v1） |
+| 邮箱 | 同 #1233 PDF 首页机构邮箱明文 `{noam, ylc, nikip, trandustin, avaswani, penporn, phawkins, hyouklee, hongm, cliffy, rsepassi, blakehechtman}@google.com`（2018 旧邮箱，仅记录不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Mesh-TensorFlow layout/SPMD 自动切分 → serves **pretrain / harness / zhulong / SLM / vision**；未发信：无 xianlun 中文版（`/abs/1811.02084v1` 404）+ PDF 仅 2018 旧机构邮箱（不猜）。 |
+
+### 2363. Dustin Tran（待跟踪（只建档）· Mesh-TensorFlow #1233 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Dustin Tran（`语言=英文(判据=越南裔/英语姓名族属 + 美国 Google Brain 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Google Brain〔PDF 首页〕；现况未核 |
+| 代表论文 | Mesh-TensorFlow: Deep Learning for Supercomputers（**#1233** 四作；NeurIPS 2018，arXiv:1811.02084v1） |
+| 邮箱 | 同 #1233 PDF 首页机构邮箱明文 `{noam, ylc, nikip, trandustin, avaswani, penporn, phawkins, hyouklee, hongm, cliffy, rsepassi, blakehechtman}@google.com`（2018 旧邮箱，仅记录不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Mesh-TensorFlow layout/SPMD 自动切分 → serves **pretrain / harness / zhulong / SLM / vision**；未发信：无 xianlun 中文版（`/abs/1811.02084v1` 404）+ PDF 仅 2018 旧机构邮箱（不猜）。 |
+
+### 2364. Penporn Koanantakool（待跟踪（只建档）· Mesh-TensorFlow #1233 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Penporn Koanantakool（`语言=英文(判据=泰语姓名族属 Koanantakool + 美国 Google Brain 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Google Brain〔PDF 首页〕；现况未核 |
+| 代表论文 | Mesh-TensorFlow: Deep Learning for Supercomputers（**#1233** 六作；NeurIPS 2018，arXiv:1811.02084v1） |
+| 邮箱 | 同 #1233 PDF 首页机构邮箱明文 `{noam, ylc, nikip, trandustin, avaswani, penporn, phawkins, hyouklee, hongm, cliffy, rsepassi, blakehechtman}@google.com`（2018 旧邮箱，仅记录不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Mesh-TensorFlow layout/SPMD 自动切分 → serves **pretrain / harness / zhulong / SLM / vision**；未发信：无 xianlun 中文版（`/abs/1811.02084v1` 404）+ PDF 仅 2018 旧机构邮箱（不猜）。 |
+
+### 2365. Peter Hawkins（待跟踪（只建档）· Mesh-TensorFlow #1233 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Peter Hawkins（`语言=英文(判据=英语姓名族属 + 美国 Google Brain 机构；未发信)`） |
+| 机构 | 论文时 Google Brain〔PDF 首页〕；现况未核 |
+| 代表论文 | Mesh-TensorFlow: Deep Learning for Supercomputers（**#1233** 七作；NeurIPS 2018，arXiv:1811.02084v1） |
+| 邮箱 | 同 #1233 PDF 首页机构邮箱明文 `{noam, ylc, nikip, trandustin, avaswani, penporn, phawkins, hyouklee, hongm, cliffy, rsepassi, blakehechtman}@google.com`（2018 旧邮箱，仅记录不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Mesh-TensorFlow layout/SPMD 自动切分 → serves **pretrain / harness / zhulong / SLM / vision**；未发信：无 xianlun 中文版（`/abs/1811.02084v1` 404）+ PDF 仅 2018 旧机构邮箱（不猜）。 |
+
+### 2366. Mingsheng Hong（待跟踪（只建档）· Mesh-TensorFlow #1233 九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mingsheng Hong（`语言=中文(判据=华人姓名族属 Hong Mingsheng + 美国 Google Brain 机构，族属优先；未发信)`） |
+| 机构 | 论文时 Google Brain〔PDF 首页〕；现况未核 |
+| 代表论文 | Mesh-TensorFlow: Deep Learning for Supercomputers（**#1233** 九作；NeurIPS 2018，arXiv:1811.02084v1） |
+| 邮箱 | 同 #1233 PDF 首页机构邮箱明文 `{noam, ylc, nikip, trandustin, avaswani, penporn, phawkins, hyouklee, hongm, cliffy, rsepassi, blakehechtman}@google.com`（2018 旧邮箱，仅记录不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Mesh-TensorFlow layout/SPMD 自动切分 → serves **pretrain / harness / zhulong / SLM / vision**；未发信：无 xianlun 中文版（`/abs/1811.02084v1` 404）+ PDF 仅 2018 旧机构邮箱（不猜）。 |
+
+### 2367. Ryan Sepassi（待跟踪（只建档）· Mesh-TensorFlow #1233 十一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ryan Sepassi（`语言=英文(判据=英语姓名族属 + 美国 Google Brain 机构；未发信)`） |
+| 机构 | 论文时 Google Brain〔PDF 首页〕；现况未核 |
+| 代表论文 | Mesh-TensorFlow: Deep Learning for Supercomputers（**#1233** 十一作；NeurIPS 2018，arXiv:1811.02084v1） |
+| 邮箱 | 同 #1233 PDF 首页机构邮箱明文 `{noam, ylc, nikip, trandustin, avaswani, penporn, phawkins, hyouklee, hongm, cliffy, rsepassi, blakehechtman}@google.com`（2018 旧邮箱，仅记录不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Mesh-TensorFlow layout/SPMD 自动切分 → serves **pretrain / harness / zhulong / SLM / vision**；未发信：无 xianlun 中文版（`/abs/1811.02084v1` 404）+ PDF 仅 2018 旧机构邮箱（不猜）。 |
+
+### 2368. Bo Pang（待跟踪（只建档）· CodeGen #1234 二作（共同一作 *））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Bo Pang（`语言=中文(判据=华人姓名族属 Pang Bo + 美国 Salesforce Research 机构，族属优先；未发信)`） |
+| 机构 | 论文时 Salesforce Research〔PDF 首页〕；现况未核 |
+| 代表论文 | CodeGen: An Open Large Language Model for Code with Multi-Turn Program Synthesis（**#1234** 二作（共同一作 *）；ICLR 2023，arXiv:2203.13474v5） |
+| 邮箱 | PDF 首页通讯明文 `b.pang@salesforce.com`（2023 旧邮箱，仅记录不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：CodeGen 开放代码 LLM + JAXFORMER + MTPB 多轮基准 → serves **pretrain / data / harness / SLM / zhulong**；未发信：无 xianlun 中文版（`/abs/2203.13474v1` 404）+ PDF 为 2023 旧地址（不猜）。 |
+
+### 2369. Hiroaki Hayashi（待跟踪（只建档）· CodeGen #1234 三作（共同一作 *））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hiroaki Hayashi（`语言=日本語(判据=日本姓名族属 Hayashi Hiroaki + 美国 Salesforce Research 机构，族属优先；未发信)`） |
+| 机构 | 论文时 Salesforce Research〔PDF 首页〕；现况未核 |
+| 代表论文 | CodeGen: An Open Large Language Model for Code with Multi-Turn Program Synthesis（**#1234** 三作（共同一作 *）；ICLR 2023，arXiv:2203.13474v5） |
+| 邮箱 | PDF 首页通讯明文 `hiroakihayashi@salesforce.com`（2023 旧邮箱，仅记录不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：CodeGen 开放代码 LLM + JAXFORMER + MTPB 多轮基准 → serves **pretrain / data / harness / SLM / zhulong**；未发信：无 xianlun 中文版（`/abs/2203.13474v1` 404）+ PDF 为 2023 旧地址（不猜）。 |
+
+### 2370. Lifu Tu（待跟踪（只建档）· CodeGen #1234 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Lifu Tu（`语言=中文(判据=华人姓名族属 Tu Lifu + 美国 Salesforce Research 机构，族属优先；未发信)`） |
+| 机构 | 论文时 Salesforce Research〔PDF 首页〕；现况未核 |
+| 代表论文 | CodeGen: An Open Large Language Model for Code with Multi-Turn Program Synthesis（**#1234** 四作；ICLR 2023，arXiv:2203.13474v5） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：CodeGen 开放代码 LLM + JAXFORMER + MTPB 多轮基准 → serves **pretrain / data / harness / SLM / zhulong**；未发信：无 xianlun 中文版（`/abs/2203.13474v1` 404）+ PDF 未见明文邮箱（不猜）。 |
+
+### 2371. Huan Wang（待跟踪（只建档）· CodeGen #1234 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Huan Wang（`语言=中文(判据=华人姓名族属 Wang Huan + 美国 Salesforce Research 机构，族属优先；未发信)`） |
+| 机构 | 论文时 Salesforce Research〔PDF 首页〕；现况未核 |
+| 代表论文 | CodeGen: An Open Large Language Model for Code with Multi-Turn Program Synthesis（**#1234** 五作；ICLR 2023，arXiv:2203.13474v5） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：CodeGen 开放代码 LLM + JAXFORMER + MTPB 多轮基准 → serves **pretrain / data / harness / SLM / zhulong**；未发信：无 xianlun 中文版（`/abs/2203.13474v1` 404）+ PDF 未见明文邮箱（不猜）。 |
+
+### 2372. Yingbo Zhou（待跟踪（只建档）· CodeGen #1234 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yingbo Zhou（`语言=中文(判据=华人姓名族属 Zhou Yingbo + 美国 Salesforce Research 机构，族属优先；未发信)`） |
+| 机构 | 论文时 Salesforce Research〔PDF 首页〕；现况未核 |
+| 代表论文 | CodeGen: An Open Large Language Model for Code with Multi-Turn Program Synthesis（**#1234** 六作；ICLR 2023，arXiv:2203.13474v5） |
+| 邮箱 | PDF 首页通讯明文 `yingbo.zhou@salesforce.com`（2023 旧邮箱，仅记录不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：CodeGen 开放代码 LLM + JAXFORMER + MTPB 多轮基准 → serves **pretrain / data / harness / SLM / zhulong**；未发信：无 xianlun 中文版（`/abs/2203.13474v1` 404）+ PDF 为 2023 旧地址（不猜）。 |
+
+### 2373. Silvio Savarese（待跟踪（只建档）· CodeGen #1234 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Silvio Savarese（`语言=意大利语称谓+英文正文(判据=意大利姓名族属 Savarese + 美国 Salesforce/Stanford 机构；未发信)`） |
+| 机构 | 论文时 Salesforce Research〔PDF 首页〕；现况未核 |
+| 代表论文 | CodeGen: An Open Large Language Model for Code with Multi-Turn Program Synthesis（**#1234** 七作；ICLR 2023，arXiv:2203.13474v5） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：CodeGen 开放代码 LLM + JAXFORMER + MTPB 多轮基准 → serves **pretrain / data / harness / SLM / zhulong**；未发信：无 xianlun 中文版（`/abs/2203.13474v1` 404）+ PDF 未见明文邮箱（不猜）。 |
+
+### 2374. Deepak Pathak（待跟踪（只建档）· Curiosity-driven Exploration（ICM）#1235 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Deepak Pathak（`语言=英文(判据=印度姓名族属 Pathak + 美国 UC Berkeley 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 University of California, Berkeley〔PDF 首页〕；现况未核 |
+| 代表论文 | Curiosity-driven Exploration by Self-supervised Prediction（**#1235** 一作；ICML 2017，arXiv:1705.05363v1） |
+| 邮箱 | PDF 首页通讯明文 `pathak@berkeley.edu`（2017 旧邮箱，仅记录不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ICM 逆动力学特征 + 前向预测误差内在奖励 / 稀疏 RL 探索 → serves **posttrain / zhulong / harness / vision**；未发信：无 xianlun 中文版（`/abs/1705.05363v1` 404）+ PDF 为 2017 旧通讯邮箱（不猜）。 |
+
+### 2375. Pulkit Agrawal（待跟踪（只建档）· Curiosity-driven Exploration（ICM）#1235 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Pulkit Agrawal（`语言=英文(判据=印度姓名族属 Agrawal + 美国 UC Berkeley 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 University of California, Berkeley〔PDF 首页〕；现况未核 |
+| 代表论文 | Curiosity-driven Exploration by Self-supervised Prediction（**#1235** 二作；ICML 2017，arXiv:1705.05363v1） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ICM 逆动力学特征 + 前向预测误差内在奖励 / 稀疏 RL 探索 → serves **posttrain / zhulong / harness / vision**；未发信：无 xianlun 中文版（`/abs/1705.05363v1` 404）+ PDF 未见明文邮箱（不猜）。 |
