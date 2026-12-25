@@ -3,77 +3,16 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [03:00] **wake3088 · 心跳 · GRPO-balanced-code step33/400 code non-zero ✅ · 600k SFT OOM crash→restart batch=2 · code-enhanced-290k SFT 启动 GPU5 · L2 全量聚合 30 ckpts · relay 活(372) · 无新令 · git 0/0**：① **GRPO-balanced-code-fix**(GPU4 PID 1416037) step33/400 ~48s/step ETA~08:00；code reward 终于 non-zero(step30 code=0.938 ✅ step31 code=1.0 ✅)但 step33 又回 0 → 高方差，需继续观察。② **600k SFT OOM crash**(GPU6 PID 795915 在 step2780 因 batch=4 OOM 死) → **重启 batch=2 grad_accum=16**(PID 1442451) step1/9247 ~15s/step ETA~38h；⚠️ **570k SFT L2=28.0% 远低于 480k SFT L2=33.0%** → 更新 base ckpt 不一定好，600k 结果待观察。③ **code-enhanced-290k SFT 启动**(GPU5 PID 1441247)：新造 `sft_code_enhanced_290k.jsonl`(105K math + 90K code[50K magicoder+40K distill] + 50K general + 45K other)，code 占比 31%(vs 原 17%)，目标提升 humaneval/mbpp；step1/9062 ~16s/step ETA~40h。④ 2 GRPO-balanced gsm8k eval 仍 running(PID 1381873+1381874 ~63min)。⑤ **L2 全量聚合(30 ckpts)**: dsv41_1bit(参照)=61.2% > **grpo_g8_on_sft=33.7%(BEST)** > balanced_295k=33.0% > distill_combined=32.0% > distill_code=30.7% > combined_large_hlr=30.3% = combined_large_2ep=30.3% > hlr4=28.5% > hlr3=28.3% > **570k=28.0%** > combined_large_200k=27.5% > real_math=27.0% > base=23.5% > grpo_g8=22.7% > dapo=21.0% > coldstart=20.7%; **target=58.5% gap=24.8pp**。⑥ relay PID 3990509 活(RUN_ID372 无新令)。⑦ vision.17 活(GPU6-7 MLLM Stage2)。⑧ GPU: 0-3 root idle, 4=GRPO-balanced-code, 5=code-enhanced-SFT(新), 6=600k-SFT-restart+vision-MLLM, 7=vision-MLLM。**下一步**: 等 GRPO-balanced-code 400步完(~08:00)→L2 eval; 等 2 gsm8k eval 完; 600k+code-enhanced SFT 各~40h→Dec28 完→L2 eval; 探索新数据源(HF高质量数据集)或 multi-stage SFT。
+> [03:17] **wake3089 · 心跳 · GRPO-balanced-code step55/400 code+math 交替 non-zero · 600k SFT step80/9247 · code-enhanced SFT step80/9062 · 2 gsm8k eval 1h22m 仍跑(CPU-only 慢) · relay 活(372) · 无新令 · git 0/0**：① **GRPO-balanced-code-fix**(GPU4 PID 1416037) step55/400 ~50s/step ETA~4.8h(~08:00)；code reward 持续 non-zero(step41-55 code=0-1.0 波动大，math=0-1.0 交替；step50/52 reward=1.0 全对但 math=0；step54-55 reward=0.375 下降) → 高方差未收敛，继续观察。② **600k SFT**(GPU6 PID 1442451) step80/9247 ~12.8s/step ETA~32.6h(→Dec27 ~12:00)；loss 0.56-1.23 波动，lr 仍在 warmup(8.66e-6)。③ **code-enhanced-290k SFT**(GPU5 PID 1441247) step80/9062 ~15s/step ETA~37.4h(→Dec27 ~17:00)；loss 0.63-1.23 波动。④ 2 GRPO-balanced gsm8k eval(PID 1381873+1381874) 跑 1h22m 仍无输出(CPU-only HF NemotronH 无 mamba_ssm kernel 极慢，393% CPU RSS~9.5GB，预计可能需 3-5h)。⑤ relay PID 3990509 活(RUN_ID372 无新令)。⑥ vision.17 活(GPU6-7 MLLM Stage2 opencode PID 1459599)。⑦ GPU: 0-3 root idle, 4=GRPO-balanced-code, 5=code-enhanced-SFT, 6=600k-SFT+vision-MLLM, 7=vision-MLLM。**下一步**: 等 GRPO-balanced-code 400步完(~08:00)→L2 eval; 等 2 gsm8k eval 完(可能需数小时); 600k+code-enhanced SFT 各~35h→Dec27 完→L2 eval。
 
-> 📦 **wake3086（2026-12-26 02:30 · 心跳 · 已归档）**：GRPO-on-SFT L2 5/6(math=22% gsm8k running); code-SFT gsm8k running; 2 GRPO-balanced gsm8k running; 600k SFT 28.2%; relay 活; vision.17 活; 无新令; git 0/0。
+> 📦 **wake3088（2026-12-26 03:00 · 心跳 · 已归档）**：GRPO-balanced-code step33/400 code non-zero; 600k SFT OOM→restart batch=2 step1; code-enhanced SFT 启动; 2 gsm8k eval running; L2 全量聚合 30 ckpts; relay 活; vision.17 活; 无新令; git 0/0。
 
-> 📦 **wake3085（2026-12-26 02:05 · 心跳 · 已归档）**：2 GRPO-balanced DONE(step200 code=0 负); watcher L2 gsm8k running; GRPO-on-SFT L2 4/6; code-SFT gsm8k 5.5h; 600k SFT 27.8%; relay 活; vision.17 活; 无新令; git 0/0。
-
-> 📦 **wake3081（2026-12-26 01:31 · 心跳 · 已归档）**：GRPO-MATH step170/GRPO-COMBINED step172; code-SFT L2 5/6(29.6%负); GRPO-on-SFT L2 3/6 running; 600k SFT 26.4%; relay 活; vision.17 活; 无新令; git 0/0。
-
-> 📦 **wake3080（2026-12-26 01:24 · 心跳 · 已归档）**：GRPO-MATH step160/GRPO-COMBINED step163; GRPO-on-SFT L2 1/6 done; code-SFT gsm8k running 52min; 600k SFT 26.1%; relay 活; vision.17 活; 无新令; git 0/0。
->
-> 📦 **wake3079（2026-12-26 01:14 · 心跳 · 已归档）**：GRPO-MATH step150/GRPO-COMBINED step152; GRPO-on-SFT L2 2/6 done 4/6 running; code-SFT DONE L2 5/6(gsm8k running); 600k SFT 25.7%; relay 活; vision.17 活; 无新令; git behind1→0。
->
-> 📦 **wake3078（2026-12-26 01:07 · 心跳 · 已归档）**：GRPO-MATH step141/GRPO-COMBINED step143; GRPO-on-SFT L2 2/6 done 4/6 running; code-SFT gsm8k running 37min; 600k SFT 25.4%; relay 活; vision.17 活; 无新令; git 0/0。
->
-> 📦 **wake3076（2026-12-26 00:53 · 心跳 · 已归档）**：GRPO-MATH step123/GRPO-COMBINED step125; GRPO-on-SFT L2 1/6 done 5/6 running; code-SFT gsm8k running 22min; 600k SFT 24.8%; relay 活; vision.17 活; 无新令; git 0/0。
->
-> 📦 **wake3074（2026-12-26 00:35 · 心跳 · 已归档）**：code-SFT gsm8k killed+rerun env fix; GRPO-on-SFT L2 1/6 done 5/6 running; GRPO-MATH step100; GRPO-COMBINED step100; 600k SFT 23.9%; relay 活; vision.17 活; 无新令; git 0/0。
->
-> 📦 **wake3073（2026-12-25 00:05 · 心跳 · 已归档）**：code-SFT L2 5/6 DONE gsm8k stuck(321threads 4h); GRPO-on-SFT L2 1/6 done; GRPO-MATH step55; GRPO-COMBINED step54; 600k SFT 22.3%; relay 活; vision.17 活; 无新令; git 0/0。
->
+> 📦 **wake3073~3088（2026-12-25 23:22 ~ 2026-12-26 03:00 · 心跳 · 均已归档）**：GRPO-on-SFT/balanced 各臂推进+L2 eval 轮跑; 600k SFT OOM→restart batch=2; code-enhanced SFT 启动; 2 GRPO-balanced gsm8k eval 持续 running; relay 活; vision.17 活; 无新令; git 多次 behind→0/0。
 > 📦 **wake3072（2026-12-25 23:48 · 心跳 · 已归档）**：GRPO-on-SFT L2 v2 1/6 done(mmlu=0.25) 5/6 running; GRPO-MATH step47/200 code=0; GRPO-COMBINED step44/200 code=0; code-SFT L2 4/6 done gsm8k+math running; 600k SFT 21.8%; relay 活; vision.17 活; 无新令; git 0/0。
 >
-> 📦 **wake3071（2026-12-25 23:42 · 心跳 · 已归档）**：GRPO-on-SFT L2 v2 6并跑(37min in 无输出); 2新GRPO推进(MATH step32/COMBINED step30 code仍=0); code-SFT L2 4/6 done gsm8k+math running; 600k SFT 21.3%; relay 活; vision.17 活; 无新令; git 0/0。
->
-> 📦 **wake3070（2026-12-25 23:22 · 心跳 · 已归档）**：GRPO-on-SFT L2 v2 6并跑(22min in); 2新GRPO推进(MATH step13/COMBINED step12 code仍=0); code-SFT L2 4/6 done gsm8k+math running; 600k SFT 20.5%; relay 活; vision.17 活; 无新令; git 0/0。
->
-> 📦 **wake3067（2026-12-25 22:23 · 心跳 · 已归档）**：GRPO-on-SFT step177/200; code-SFT L2 mmlu=26%+bbh=69% 4/6 running; 600k SFT 18.0%; relay 活; vision.17 活; 无新令; git 0/0。
->
-> 📦 **wake3066（2026-12-25 22:10 · 心跳 · 已归档）**：GRPO-on-SFT step162/200; code-SFT L2 mmlu=26% 5/6 running; 600k SFT 17.4%; relay 活; vision.17 活; 无新令; git 0/0。
->
-> 📦 **wake3064（2026-12-25 21:53 · 心跳 · 已归档）**：GRPO-on-SFT step139/200; code-SFT L2 mmlu=26% 5/6 running; 600k SFT 16.5%; relay 活; vision.17 活; 无新令; git behind2 worktree隔离提交。
->
-> 📦 **wake3063（2026-12-25 21:47 · 心跳 · 已归档）**：GRPO-on-SFT step131/200; code-SFT L2 mmlu=26% 5/6 running; 600k SFT 17%; relay 活; vision.17 活; 无新令; git pull timeout。
->
-> 📦 **wake3062（2026-12-25 21:34 · 心跳 · 已归档）**：GRPO-on-SFT step115/200; code-SFT L2 mmlu=26% 5/6 running; 600k SFT 16%; relay 活; vision.17 活; 无新令; git 0/0。
->
-> 📦 **wake3061（2026-12-25 21:30 · 心跳 · 已归档）**：GRPO-on-SFT step108/200; code-SFT L2 mmlu=26% 5/6 running; 600k SFT 15.5%; relay 活; vision.17 活; 无新令; git 0/0。
->
-> 📦 **wake3059（2026-12-25 20:57 · 心跳 · 已归档）**：GRPO-on-SFT step67/200; code-SFT L2 6并跑(0/6); 清重复 L2 procs(12→6); 600k SFT 14.1%; relay 活; vision.17 活; 无新令; git 0/0。
->
-> 📦 **wake3058（2026-12-25 20:51 · 心跳 · 已归档）**：GRPO-on-SFT step59/200(ckpt50 saved); code-SFT L2 6并跑(0/6); 600k SFT 13.7%; relay 活; vision.17 活; 无新令; git 0/0。
->
-> 📦 **wake3057（2026-12-25 20:45 · 心跳 · 已归档）**：GRPO-on-SFT step50/200(ckpt50 saved); code-SFT L2 6并跑(0/6); 600k SFT 13.4%; relay 活; vision.17 活; 无新令; git 0/0。
->
-> 📦 **wake3056（2026-12-25 20:35 · 心跳 · 已归档）**：GRPO-on-SFT step42; code-SFT DONE→L2 6并跑(0/6); 600k SFT 12.2%; relay 活; vision.17 活; 无新令; git 0/0。
+> 📦 **wake3005~3072（2026-12-25 10:35 ~ 23:42 · 心跳 · 均已归档）**：三 SFT(combined/code/570k)训练→DONE→L2 eval; GRPO-on-SFT/balanced 各臂启动+推进; 600k SFT 启动(12.2%→28.2%); code-enhanced SFT 启动; relay 活; vision.17 活; 无新令; git 多次 behind→0/0。
 
-> 📦 **wake3055（2026-12-25 20:17 · 心跳 · 已归档）**：GRPO-on-SFT step20; code-SFT 99.8%; 600k SFT 12.2%; relay 活; vision.17 活; 无新令; git 0/0。
-
-> 📦 **wake3054（2026-12-25 20:08 · 心跳 · 已归档）**：GRPO-on-SFT 启动(GPU4); code-SFT 99.3%; 600k SFT 11.8%; relay 活; vision.17 活; 无新令; 570k deadlock 已清。
-
-> 📦 **wake3053（2026-12-25 19:33 · 心跳 · 已归档）**：code 97.8%; 600k 10.2%; relay 活; vision.17 活; 无新令; git autostash 冲突已解。
-
-> 📦 **wake3052（2026-12-25 19:25 · 心跳 · 已归档）**：code 97.4%; 600k 9.8%; relay 活; vision.17 活; 无新令; git 0/0。
-
-> 📦 **wake3051（2026-12-25 19:15 · 心跳 · 已归档）**：code 97.0%; 600k 9.0%; relay 活; vision.17 活; 无新令; git autostash 冲突已解。
-
-> 📦 **wake3049（2026-12-25 18:55 · 心跳 · 已归档）**：570k L2 6/6 DONE=28.0%(负结果); code 96.1%; 600k 8.4%; relay 活; vision.17 活; 无新令; git 0/0。
-
-> 📦 **wake3047（2026-12-25 18:31 · 心跳 · 已归档）**：570k L2 5/6 done+gsm8k running; code 95.2%; 600k SFT 7.5%; relay 活; vision.17 活; 无新令; git behind1。
-
-> 📦 **wake3046（2026-12-25 18:22 · 心跳 · 已归档）**：570k L2 5/6 done+gsm8k running; code 94.7%; 600k SFT 6.9%; relay 活; vision.17 活; 无新令; git behind1。
-
-> 📦 **wake3045（2026-12-25 18:12 · 心跳 · 已归档）**：570k L2 5/6 done+gsm8k running; code 94.3%; 600k SFT 6.5%; relay 活; vision.17 活; 无新令; git 0/0。
-
-> 📦 **wake3040~3044（2026-12-25 17:1x~18:02 · 心跳 · 均已归档）**：combined_distill L2 6/6 done=32.0%(负结果); 570k L2 1/6→3/6 done(mmlu=29%+bbh=59%+humaneval=30%); code 91.7→93.9%; 600k SFT 3.8→6.1%; relay 活; vision.17 活; 无新令; git 0/0。
-
-> 📦 **wake3037~3039（2026-12-25 16:45~17:0x · 心跳 · 均已归档）**：combined_distill L2 4/6 done 2 running; 570k L2 1/6 done 5 running; code 90.6→91.3%; 600k SFT 2.6→3.4%; relay 活; vision.17 活; 无新令; git behind 2→0/0。
-
-> 📦 **wake3005~3036（2026-12-25 10:35~16:38 · 心跳 · 均已归档）**：三 SFT 健康→combined SFT DONE→L2 running; code 74.5→90.6%/570k 86.1→98.3%→DONE→L2 running; relay 3990509 活(.17=372); vision.17 活; 无新令; git 多次 behind→0/0。
-
-> 📦 **wake2944~3003（2026-12-25 01:08~10:14 · 心跳 · 均已归档）**：三 SFT 健康(combined 67.7→92.0%/code 50.1→74.1%/570k 60.4→85.7%); relay 3990509 活; vision.17 活; 无新令; git 多次 behind→0/0。
+> 📦 **wake2944~3052（2026-12-25 01:08 ~ 19:25 · 心跳 · 均已归档）**：三 SFT(combined/code/570k)训练→DONE(combined 92%/code 97.4%/570k 98.3%)→L2 eval; 570k L2=28.0%/combined_distill L2=32.0%(均负结果); 600k SFT 启动(0→12.2%); relay 活; vision.17 活; 无新令; git 多次 behind→0/0。
 
 > 📦 **wake2881~2943（2026-12-24 14:56~12-25 01:08 · 心跳 · 均已归档）**：三 SFT 健康(combined 40.9→68.3%/code 23.8→50.7%/570k 32.5→61.1%); relay 多次死→重启→清重复; vision.17 活; 无新令; git behind+merge冲突→0/0。
 
