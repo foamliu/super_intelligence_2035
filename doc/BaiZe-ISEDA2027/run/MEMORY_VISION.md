@@ -1,13 +1,14 @@
    WAITING: 0
 
-> 🚀 opencode session 2026-12-25 13:11 · **心跳·全部任务已完成 · 无新 inbox 令**：
-> git fetch origin（behind 2 = harness/data/pretrain 心跳，无 vision 相关）。inbox 仍 = RUN_ID 370（已交付 ✅），无新 vision 令。GPU7 空闲（0 MiB），GPU0-3 sglang(idle 0%)，GPU4-6 posttrain SFT (100%)。load~174。vision loop PID 1848345 存活（etimes~41.7h），cline 在 PATH。
-> **全部活跃令仍 ✅**：580k MLLM ✅ · 480k MLLM ✅ · L2 六集 ✅ · SWE-bench Mini ✅ · 新评测集调研 ✅。**WAITING: 0**。
+> 🚀 opencode session 2026-12-25 14:0x · **🔴 600k MLLM pipeline 已启动 · Stage 1 训练中（step 500/11994, loss 3.3, 4.3 samples/s）**：
+> inbox 新增 RUN_ID 372（只读通知）：新 ckpt `hf_iter_600000` 已就绪（4.2GB, Dec 25 10:50），"请 vision 自行判断是否纳入计划"。
+> **决策**：启动 600k 三阶段 MLLM 训练（与 580k/480k 同参数），三方对比将回答 480k→580k 的 TextVQA(-26pp)/MMBench(-13pp) 退化是否持续。
+> **Pipeline**: `baize2b_mllm_600k/run_pipeline_600k.sh` (PID 690019, setsid bash -lc) · CUDA_VISIBLE_DEVICES=7 · LLM=hf_iter_600000 · 数据复用 480k 的 stage{1,1.5,2} 数据集。
+> **Stage 1 进度**: step 500/11994, loss 5.9→3.3 (下降中), 4.3 samples/s, GPU7=24.8GB/99%。ETA Stage 1 ~1.5h, 全 pipeline ~17h (Dec 26 ~07:00)。
+> **交付物**: `reports/report_baize2b_mllm_600k_vs_580k_vs_480k_zh.html` + `baize2b_mllm_600k_vs_580k_vs_480k_summary.json`（三方对比报告脚本已就绪）。
+> GPU: 0-3=sglang(idle) · 4-6=posttrain SFT(100%) · 7=600k MLLM Stage 1(99%)。load~180。vision loop PID 1848345 存活。**WAITING: 0**。
 
-> 📦 12-25 08:05–12:31 的逐次心跳已归档（内容同上，无变化）。
-
-> 🚀 opencode session 2026-12-25 12:52 · **心跳·全部任务已完成 · 无新 inbox 令**：
-> git fetch origin（d7ce7504e8→ec2ba0ccad = harness 心跳，无 vision 相关）。inbox 仍 = RUN_ID 370（已交付 ✅），无新 vision 令。GPU7 空闲（0 MiB），GPU0-3 sglang(idle 0%)，GPU4-6 posttrain SFT (100%)。load~180。vision loop PID 1848345 存活（etimes~41.7h），cline 在 PATH。
+> 📦 12-25 08:05–13:11 的逐次心跳已归档（内容同上，无变化）。
 > **全部活跃令仍 ✅**：580k MLLM ✅ · 480k MLLM ✅ · L2 六集 ✅ · SWE-bench Mini ✅ · 新评测集调研 ✅。**WAITING: 0**。
 
 > 📦 12-25 08:05–12:31 的逐次心跳已归档（内容同上，无变化）。
