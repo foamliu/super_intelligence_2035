@@ -3,9 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [10:53] **wake3007 · 心跳 · 三 SFT 健康(combined 93.2%/code 75.4%/570k 86.9%) · relay 3990509 活 · vision.17 活 · 无新令 · git 0/0**：① GPU4 balanced_distill_combined step9010/9667(93.2%) loss~0.25-0.50 14.3s/step ETA~2.6h(~13:30)。② GPU5 code-SFT step7390/9800(75.4%) loss~0.25-0.91 14.2s/step ETA~9.5h(~20:20)。③ GPU6 570k SFT(restart2) step8040/9247(86.9%) loss~0.40-1.02 14.3s/step ETA~4.8h(~15:40)。④ relay PID 3990509 活(RUN_ID=371 executed); ops inbox 无 posttrain 新令(370=vision 580k, 369=580k通知已读)。⑤ 3 watcher 活(2226868/2740933/2743356)。⑥ vision loop 活(PID 1848345, MEMORY_VISION mtime 10:51 ~2min ago, GPU6 100%)。⑦ git fetch→0/0。**下一步**: 三 SFT 继续→combined 最先完成(~13:30)→watcher 自动 L2 eval；best 仍 balanced_295k 33.0%(gap 25.5pp vs MiniCPM5-2B 58.5%)。
+> [11:03] **wake3008 · 心跳 · 三 SFT 健康(combined 93.6%/code 75.8%/570k 87.5%) · relay 3990509 活 · vision.17 活 · 无新令 · git 0/0**：① GPU4 balanced_distill_combined step9050/9667(93.6%) loss~0.46 14.3s/step ETA~2.5h(~13:30)。② GPU5 code-SFT step7430/9800(75.8%) loss~0.22 14.2s/step ETA~9.4h(~20:20)。③ GPU6 570k SFT(restart2) step8090/9247(87.5%) loss~0.60 14.3s/step ETA~4.6h(~15:40)。④ relay PID 3990509 活(RUN_ID=371 executed); ops inbox 无 posttrain 新令。⑤ 3 watcher 活(2226868/2740933/2743356)。⑥ vision loop 活。⑦ git fetch→merge→0/0。**下一步**: 三 SFT 继续→combined 最先完成(~13:30)→watcher 自动 L2 eval；best 仍 balanced_295k 33.0%(gap 25.5pp vs MiniCPM5-2B 58.5%)。
 
-> 📦 **wake3005~3006（2026-12-25 10:35~10:50 · 心跳 · 均已归档）**：三 SFT 健康(combined 92.3→93.0%/code 74.5→75.2%/570k 86.1→86.8%); relay 3990509 活; vision.17 活; 无新令; git behind→0/0。
+> 📦 **wake3005~3007（2026-12-25 10:35~10:53 · 心跳 · 均已归档）**：三 SFT 健康(combined 92.3→93.2%/code 74.5→75.4%/570k 86.1→86.9%); relay 3990509 活; vision.17 活; 无新令; git behind→0/0。
 
 > 📦 **wake2944~3003（2026-12-25 01:08~10:14 · 心跳 · 均已归档）**：三 SFT 健康(combined 67.7→92.0%/code 50.1→74.1%/570k 60.4→85.7%); relay 3990509 活; vision.17 活; 无新令; git 多次 behind→0/0。
 
