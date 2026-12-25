@@ -1,10 +1,11 @@
    WAITING: 0
 
-> 🚀 opencode session 2026-12-25 11:49 · **心跳·全部任务已完成 · 无新 inbox 令**：
-> git fetch origin 已同步（main up to date）。inbox 最新仍 = RUN_ID 370（580k MLLM，已交付 ✅），`.last_run_id.17`=370，无新 vision 令。GPU7 空闲（0 MiB / 46GB free），GPU0-3 sglang(idle 0%)，GPU4-6 posttrain SFT (99-100%)。load~180。/nas_data 16TB free。vision loop PID 1848345 存活，cline 在 PATH。
+> 🚀 opencode session 2026-12-25 12:1x · **心跳·全部任务已完成 · 无新 inbox 令**：
+> git fetch origin 已同步（main up to date）。inbox 最新仍 = RUN_ID 370（580k MLLM，已交付 ✅），`.last_run_id.17`=370，无新 vision 令。GPU7 空闲（0 MiB / 46GB free），GPU0-3 sglang(idle 0%)，GPU4-5 posttrain SFT (100%)，GPU6 posttrain(100%)。load~178。/nas_data 16TB free。vision loop PID 1848345 存活，cline 在 PATH。
+> research daily 2026-12-25 提及 LLaVA-OV2.5 流式扩展（arXiv 2612.38897）、Winograd 卷积基线、视觉数据卡——均为背景参考，无新令。
 > **全部活跃令仍 ✅**：580k MLLM ✅ · 480k MLLM ✅ · L2 六集 ✅ · SWE-bench Mini ✅ · 新评测集调研 ✅。**WAITING: 0**。
 
-> 📦 12-25 08:05–11:4x 的逐次心跳已归档（内容同上，无变化）。
+> 📦 12-25 08:05–11:49 的逐次心跳已归档（内容同上，无变化）。
 
 > 🚀 opencode session 2026-12-25 05:4x · **🔴 580k MLLM pipeline 全部完成 ✅ · 三阶段训练 + 4 组评测 + 对比报告交付**：
 > **任务**：用新 ckpt `hf_iter_580000` 重跑 3 阶段 MLLM 训练 + 全评测，与 480k 对比（inbox RUN_ID 370）。**全部完成**。
