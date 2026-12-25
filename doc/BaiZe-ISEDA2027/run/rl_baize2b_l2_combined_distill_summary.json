@@ -1,0 +1,26 @@
+{
+  "model": "baize2b_sft_balanced_distill_combined",
+  "model_path": "rl_baize2b_runs/baize2b_sft_balanced_distill_combined/final",
+  "base_ckpt": "hf_iter_480000",
+  "sft_data": "balanced_295k + distill_glm52 (309K total, 1ep lr=5e-5)",
+  "eval_harness": "HF transformers direct (CPU-only, NemotronH reference impl)",
+  "limit": 100,
+  "thinking": false,
+  "timestamp": "2026-12-25 17:30",
+  "results": {
+    "gsm8k": 0.33,
+    "math": 0.19,
+    "humaneval": 0.27,
+    "mbpp": 0.21,
+    "bbh": 0.72,
+    "mmlu": 0.20
+  },
+  "l2_avg": 0.32,
+  "l2_avg_pct": "32.0%",
+  "comparison": {
+    "best_so_far": "balanced_295k = 33.0%",
+    "delta_vs_best": "-1.0pp",
+    "conclusion": "NEGATIVE: adding GLM-5.2 distill data to balanced_295k did NOT improve L2. 32.0% < 33.0% best."
+  },
+  "result_files": "l2_eval_20261216/results/sft_balanced_distill_combined_final_{gsm8k,math,humaneval,mbpp,bbh,mmlu}/results.json"
+}
