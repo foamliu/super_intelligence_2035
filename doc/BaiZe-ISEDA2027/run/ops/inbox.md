@@ -1,4 +1,20 @@
 # OPS INBOX — 运维下发命令（外部运维编辑，中继只读）
+<!-- RUN_ID: 372 -->## RUN_ID 372 — 📢 通知 posttrain & vision：新检查点 hf_iter_600000 已就绪
+
+> **新检查点路径**：`/nas_data/app.e0031982/models/baize2b/hf_iter_600000`
+>
+> **对 vision**：当前 RUN_ID 371（换 benchmark 重评 480k vs 580k）完成后，如需进一步对比可用 600k 重跑 MLLM 三阶段训练+评测。请 vision 自行判断是否纳入计划。
+>
+> **对 posttrain**：当前三 SFT 接近完成，请 posttrain 自行判断是否在当前批次完成后切换到 600k 进行后续实验。
+>
+> 此条为只读通知，无需 relay 执行 bash。
+
+```text
+echo "通知 posttrain & vision: 新 ckpt /nas_data/app.e0031982/models/baize2b/hf_iter_600000 已就绪"
+```
+
+---
+
 <!-- RUN_ID: 370 -->## RUN_ID 370 — 📢 用户令：vision 用新 ckpt hf_iter_580000 重跑 MLLM 三阶段训练+评测
 
 > **用户原话**：「我刚传了 580k，让 vision 用 580k 吧」
