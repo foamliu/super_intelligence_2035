@@ -2,7 +2,7 @@
 
 WAITING: 0
 
-> ✅ **第2744轮 · 12-26 01:53 · 例行巡检（无 data 新令）**：A/B/C 报告闭环 · data 0 后台 I/O（pgrep 命中仅 pretrain_launcher 双机 torchrun 命令行含 pre-blend 路径串，非 data 活动）· relay v2 **693857** ppid=1 健康 / data loop **3569874** ppid=1 健康 / pretrain loop **2403755** ppid=1 健康 · inbox 顶部 RUN 372=📢通知 posttrain/vision hf_iter_600000（只读非 data）· .last_run_id=366 自 Dec12 起无 data 令 · 1-bit UD-IQ1_S **5 shard 完好**（217G · 0 .incomplete）· pretrain 活（latest_checkpointed_iteration=606000 ✅ next 608000 非10k不评测 · hf 导出至 600000 · torchrun rank0=2183974 在跑 · 0 NaN/skip）· disk train 90%/user 81%/inference 40% · git HEAD==origin/main。设 WAITING:0。
+> ✅ **第2745轮 · 12-26 01:57 · 例行巡检（无 data 新令）**：A/B/C 报告闭环 · data 0 后台 I/O（pgrep 命中仅 pretrain_launcher 双机 torchrun 命令行含 pre-blend 路径串，非 data 活动）· relay v2 **693857** ppid=1 健康 / data loop **3569874** ppid=1 健康 / pretrain loop **2403755** ppid=1 健康 · inbox 顶部 RUN 370/368/366 全非 data（.last_run_id=366 自 Dec12 起无 data 令）· 1-bit UD-IQ1_S **5 shard 完好**（217G · 0 .incomplete）· pretrain 活（latest_checkpointed_iteration=606000 ✅ next 608000 非10k不评测 · torchrun rank0=2183974 在跑）· disk train 90%/user 81%/inference 40% · git HEAD==origin/main。设 WAITING:0。
 
 > 📦 第2712~2742轮例行巡检原文已并入归档（31 轮状态一致：A/B/C 闭环 · data 0 后台 I/O（pgrep/ps 命中仅 pretrain_launcher/sglang detokenizer 非 data）· relay v2 693857 ppid=1 / data loop 3569874 ppid=1 / pretrain loop 2403755 ppid=1 健康 · inbox 无 data 新令 RUN 372=通知 posttrain/vision · .last_run_id=366 自 Dec12 起无 data 令 · 1-bit UD-IQ1_S 217G 5 shard 0 .incomplete · ckpt 604000→606000 ✅ next 608000 非10k · L1/L2 600k 61.13%/22.33% · disk 90/81/40）。
 
