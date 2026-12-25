@@ -3,7 +3,7 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [07:03] **wake3115 · 心跳 · 全活 · 无新令 · GRPO-balanced-code step310/400(cheat=0 ETA~08:15 reward 0.25-1.0 high-var code≈1.0 math间歇 step300 ckpt已存) · 600k SFT step1170/9247(12.6%) · code-enhanced SFT step1000/9062(11.0%) · 5/12 L2 done 7 procs running · relay 活(372) · vision.17 活 · git 1→0(autostash 他线冲突→theirs→reset→0)**：① **GRPO-balanced-code**(GPU4 PID 1416037) step310/400 ~53s/step cheat=0/4800 reward=0.25-1.0 high-var code≈1.0 math间歇 step300 ckpt已存(06:54) ETA~08:15。watcher(PID 1494536)等完自动 L2。② **600k SFT**(GPU6 PID 1442451) step1170/9247(12.6%) loss=0.14 12.6s/step ETA~Dec27 11:00。watcher v2(PID 1672242)活。③ **code-enhanced-290k SFT**(GPU5 PID 1441247) step1000/9062(11.0%) loss=0.52 14.8s/step ETA~Dec27 16:00。watcher v2(PID 1672257)活。④ **L2 eval 2 新臂**：5/12 done(combined: gsm8k=0.38/mmlu=0.24/bbh=0.72; math_arm: gsm8k=0.40/mmlu=0.24)；7 procs running(combined: math+humaneval+mbpp; math_arm: bbh+humaneval+math+mbpp, CPU Mamba2 slow 无 partial output)。⑤ relay PID 3990509 活(RUN_ID372 无新令)。⑥ vision.17 活(GPU7 79%)。⑦ GPU: 0-3 root 45GB 0%, 4=GRPO 71%, 5=code-SFT 100%, 6=600k-SFT 84%, 7=vision 79%。**下一步**: 等 7 L2 eval 完→算 2 新臂 l2_avg；等 GRPO-balanced-code ~08:15 完→watcher 自动 L2; 600k+code-enhanced SFT→Dec27 完→各自 watcher v2 自动 L2。
+> [08:10] **wake3116 · 心跳 · 全活 · 无新令 · GRPO-balanced-code step318/400(cheat=0 ETA~08:22 reward 0.5-1.0 high-var code≈0.875-1.0 math间歇 step300 ckpt已存) · 600k SFT step1200/9247(13.0%) · code-enhanced SFT step1030/9062(11.4%) · 6/12 L2 done 6 running · relay 活(372) · vision.17 活(stage2 on 600k) · git up-to-date**：① **GRPO-balanced-code**(GPU4 PID 1416037) step318/400 ~53s/step cheat=0/4800 reward=0.5-1.0 high-var code≈0.875-1.0 math间歇 step300 ckpt已存 ETA~08:22。watcher(PID 1494536)等完自动 L2。② **600k SFT**(GPU6 PID 1442451) step1200/9247(13.0%) loss=0.50 12.6s/step ETA~Dec26 12:50。watcher v2(PID 1672242)活。③ **code-enhanced-290k SFT**(GPU5 PID 1441247) step1030/9062(11.4%) loss=0.73 14.8s/step ETA~Dec26 13:45。watcher v2(PID 1672257)活。④ **L2 eval 2 新臂**：6/12 done(combined: gsm8k=0.38/humaneval=0.21/bbh=0.72/mmlu=0.24; math_arm: gsm8k=0.40/mmlu=0.24)；6 procs running(combined: math+mbpp; math_arm: math+humaneval+mbpp+bbh, CPU Mamba2 slow)。⑤ relay PID 3990509 活(RUN_ID372 无新令)。⑥ vision.17 活(GPU7 PID 1112599 stage2 on hf_iter_600000 ~10h)。⑦ GPU: 0-3 root 45GB 0%, 4=GRPO 73%, 5=code-SFT 100%, 6=600k-SFT 99%, 7=vision 80%。**下一步**: 等 6 L2 eval 完→算 2 新臂 l2_avg；等 GRPO-balanced-code ~08:22 完→watcher 自动 L2; 600k+code-enhanced SFT→Dec26 12-14h 完→各自 watcher v2 自动 L2。
 
 > 📦 **wake3088~3114（2026-12-26 03:00~07:03 · 心跳 · 均已归档）**：GRPO-balanced-code step33→310; 600k SFT step1→1170(OOM→restart batch=2); code-enhanced SFT step1→1000; L2 eval 5/12 done for 2 new arms; 32 ckpts 6/6 全闭 best=33.67%; relay 活(372); vision.17 活; 无新令; git 多次 behind→0/0。
 
@@ -108,10 +108,10 @@ WAITING: 0
 | GPU | 用途 | 状态 |
 |:--:|:--|:--|
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
-| 4 | **GRPO-MATH on balanced** (PID 1223537): math-only RL, G=8, 200 steps. step186/200 ~45s/step ETA~01:52. watcher(1335684) auto L2 | ✅ 训练中 |
-| 5 | **GRPO-COMBINED on balanced** (PID 1223584): GSM8K+MATH RL, G=8, 200 steps. step189/200 ~44s/step ETA~01:49. watcher(1335684) auto L2 | ✅ 训练中 |
-| 6 | **600k SFT** (PID 795915): hf_iter_600000 + balanced_295k, lr=5e-5, 1epoch. 9247 steps. step2490/9247(26.9%). watcher(798330) auto L2 | ✅ 训练中 |
-| 7 | vision MLLM stage1.5 600k (PID 800436, train.py) | ⚠️ vision |
+| 4 | **GRPO-balanced-code** (PID 1416037): balanced_295k SFT base, math+code 500+500, G=8, 400 steps. step318/400 ~53s/step ETA~08:22. watcher(1494536) auto L2 | ✅ 训练中 |
+| 5 | **code-enhanced-290k SFT** (PID 1441247): sft_code_enhanced_290k.jsonl, 1ep lr=5e-5. step1030/9062(11.4%) ~14.8s/step ETA~Dec26 13:45. watcher(1672257) auto L2 | ✅ 训练中 |
+| 6 | **600k SFT** (PID 1442451): hf_iter_600000 + balanced_295k, lr=5e-5, 1epoch. step1200/9247(13.0%) ~12.6s/step ETA~Dec26 12:50. watcher(1672242) auto L2 | ✅ 训练中 |
+| 7 | vision MLLM stage2 on hf_iter_600000 (PID 1112599, train.py) | ⚠️ vision |
 
 - vLLM venv 持久 `/nas_data/app.e0031982/venvs/vllm_serve`（v0.33.0+torch2.14+cu130+transformers5.20.2）。survey serve 细节（GLM:8096/Mistral:8095/MiniCPM5 parser/skip_special_tokens）见 ARCHIVE_OPERATOR_POSTTRAIN.md。
 
