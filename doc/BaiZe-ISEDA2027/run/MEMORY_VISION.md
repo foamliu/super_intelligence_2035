@@ -1,13 +1,13 @@
    WAITING: 0
 
-> 🚀 opencode session 2026-12-25 20:10 · **🔴 600k MLLM pipeline 运行中 · Stage 1.5 step 46850/59000 (79.4%), loss avg ~1.6, 3.3 smp/s（稳态, 0 error）**：
+> 🚀 opencode session 2026-12-25 20:22 · **🔴 600k MLLM pipeline 运行中 · Stage 1.5 step 49550/59000 (84.0%), loss avg ~1.4, 3.4 smp/s（稳态, 0 error）**：
 > inbox RUN_ID 372（只读通知）：新 ckpt `hf_iter_600000` 已就绪 → 已启动 600k 三阶段训练（与 580k/480k 同参数），三方对比将回答 480k→580k 的 TextVQA(-26pp)/MMBench(-13pp) 退化是否持续。
-> **Pipeline**: `baize2b_mllm_600k/run_pipeline_600k.sh` (PID 690019 alive, ~6.3h) · CUDA_VISIBLE_DEVICES=7 · LLM=hf_iter_600000 · 数据复用 480k 的 stage{1,1.5,2} 数据集。
+> **Pipeline**: `baize2b_mllm_600k/run_pipeline_600k.sh` (PID 690019 alive, ~6.5h) · CUDA_VISIBLE_DEVICES=7 · LLM=hf_iter_600000 · 数据复用 480k 的 stage{1,1.5,2} 数据集。
 > **Stage 1 ✅ 完成**: 11994 steps, avg loss 3.19, 5892s (~1.6h), 4.1 smp/s。ckpt `stage1.0_final/checkpoint-11994`。
-> **Stage 1.5 运行中**: step 46850/59000 (79.4%), loss 1.1–2.8 (avg ~1.6), 3.3 smp/s。剩余 12150 step / 3.3 smp/s ≈ 1.0h → ETA Stage 1.5 ~21:10, Stage 2 ~10h, Eval ~1h, 全 pipeline ETA Dec 26 ~08:00。
+> **Stage 1.5 运行中**: step 49550/59000 (84.0%), loss 1.1–2.1 (avg ~1.4), 3.4 smp/s。剩余 9450 step / 3.4 smp/s ≈ 46min → ETA Stage 1.5 ~21:08, Stage 2 ~10h, Eval ~1h, 全 pipeline ETA Dec 26 ~08:00。
 > **交付物**: `reports/report_baize2b_mllm_600k_vs_580k_vs_480k_zh.html` + `baize2b_mllm_600k_vs_580k_vs_480k_summary.json`（三方对比报告脚本已就绪）。
 > research daily 12-25 含 LLaVA-OneVision-2.5 (arXiv 2612.38897) — 流式视频理解新方法，作参考输入，无新指令。
-> GPU: 0-3=sglang(0%,45GB each idle) · 4=posttrain(26GB,83%) · 5=posttrain SFT(43GB,100%) · 6=posttrain(42GB,100%) · 7=600k MLLM Stage 1.5(17GB,100%)。vision loop PID 1848345 存活。无新 inbox 令。**WAITING: 0**。
+> GPU: 0-3=sglang(96-97%,45GB each) · 4=posttrain(26GB,83%) · 5=posttrain SFT(43GB,100%) · 6=posttrain(42GB,100%) · 7=600k MLLM Stage 1.5(17GB,97%)。vision loop PID 1848345 存活。无新 inbox 令。**WAITING: 0**。
 
 > 📦 12-25 08:05–20:00 的逐次心跳已归档（内容同上，无变化）。
 > **全部活跃令仍 ✅**：580k MLLM ✅ · 480k MLLM ✅ · L2 六集 ✅ · SWE-bench Mini ✅ · 新评测集调研 ✅。**WAITING: 0**。
