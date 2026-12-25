@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-25 21:0x · r552 · 21:00 时窗）**：作者 **2443** 人（编号最大 **2443**，本轮 **+39**：`#1251 Emergent Tool Use From Multi-Agent Autocurricula` → **Ingmar Kanitscheider #2405 / Todor Markov #2406 / Yi Wu #2407 / Glenn Powell #2408 / Bob McGrew #2409 / Igor Mordatch #2410**（6；论文时 OpenAI / Google Brain〔PDF 首页〕；只建档；既有 **Bowen Baker #2146** 增补 #1251 代表作）；`#1252 BigCodeBench` → **Terry Yue Zhuo #2411 / Minh Chien Vu #2412 / Jenny Chim #2413 / Han Hu #2414 / Wenhao Yu #2415 / Ratnadira Widyasari #2416 / Imam Nur Bani Yusuf #2417 / Haolan Zhan #2418 / Junda He #2419 / Indraneil Paul #2420 / Simon Brunner #2421 / Chen Gong #2422 / Thong Hoang #2423 / Armel Randy Zebaze #2424 / Xiaoheng Hong #2425 / Wen-Ding Li #2426 / Jean Kaddour #2427 / Ming Xu #2428 / Zhihan Zhang #2429 / Prateek Yadav #2430 / Alex Gu #2431 / Zhoujun Cheng #2432 / Zijian Wang #2433 / Binyuan Hui #2434 / David Lo #2435 / Xiaoning Du #2436 / Harm de Vries #2437 / Leandro Von Werra #2438**（28；论文时 Monash / CSIRO Data61 / SMU / ... / CMU / ServiceNow / Hugging Face〔PDF 首页 26 机构〕；只建档；⚠️ Han Hu #2414〔Monash/CSIRO/SMU〕与既有 #2093 Han Hu〔MSRA，Deformable ConvNets〕同名不同人，未合并；既有 **Naman Jain #175 / Jiawei Liu #1510 / Qian Liu #612 / Niklas Muennighoff #67/#236/#576 / Daniel Fried #1777** 增补 #1252 代表作）；`#1253 TAPAS` → **Jonathan Herzig #2439 / Paweł Krzysztof Nowak #2440 / Thomas Müller #2441 / Francesco Piccinno #2442 / Julian Martin Eisenschlos #2443**（5；论文时 Google Research / Tel-Aviv University〔PDF 首页〕；只建档；⚠️ Thomas Müller #2441〔Google Research〕与既有 #2185 Thomas Müller〔NVIDIA，Instant NGPs〕同名不同人，未合并）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-25 20:0x · r551 · 20:00 时窗）**：作者 **2404** 人（编号最大 **2404**，本轮 **+3**：`#1248 SRCNN` → **Chao Dong #2402 / Xiaoou Tang #2403**（2；论文时 The Chinese University of Hong Kong，Kaiming He 为 Microsoft Research Asia〔PDF 首页〕；只建档 / 只留史〔据公开资料已故〕；既有 **Chen Change Loy #1768 / Kaiming He #24** 增补 #1248 代表作）；`#1249 Evolution Strategies` → **Jonathan Ho #2404**（1；论文时 OpenAI〔PDF 首页〕；只建档；既有 **Tim Salimans #604 / Xi Chen #2117 / Szymon Sidor #2353 / Ilya Sutskever #25** 增补 #1249 代表作）；`#1250 AI safety via debate` → 0 新（既有 **Geoffrey Irving #484 / Paul Christiano #50 / Dario Amodei #462** 增补 #1250 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-25 19:0x · r550 · 19:00 时窗）**：作者 **2401** 人（编号最大 **2401**，本轮 **+5**：`#1245 Show and Tell` → **Alexander Toshev #2397**（1；论文时 Google〔PDF 首页〕；只建档；既有 **Oriol Vinyals #36/#171/#468 / Samy Bengio #486 / Dumitru Erhan #1806** 增补 #1245 代表作）；`#1246 DAgger` → **Stéphane Ross #2398 / Geoffrey J. Gordon #2399 / J. Andrew Bagnell #2400**（3；论文时 Carnegie Mellon University〔PDF 首页〕；只建档）；`#1247 Inception-v4 / Inception-ResNet` → **Alex Alemi #2401**（1；论文时 Google Inc.〔PDF 首页〕；只建档；既有 **Christian Szegedy #102 / Sergey Ioffe #101 / Vincent Vanhoucke #606** 增补 #1247 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 
@@ -1356,7 +1357,7 @@
 |:--|:--|
 | 姓名 | Niklas Muennighoff（德国人 ⇒ 信按英文写） |
 | 机构 | **Stanford / SpaceX**（X bio 自述 `ai/llms @spacex @stanford`；KTO 发表时为 Stanford） |
-| 代表论文 | KTO（`2402.01306`，**三作**）· BLOOM / StarCoder 数据相关工作（本轮未逐条核） |
+| 代表论文 | KTO（`2402.01306`，**三作**）· BLOOM / StarCoder 数据相关工作（本轮未逐条核）· BigCodeBench（**#1252** 共同作者；arXiv:2406.15877v5 / ICLR 2025） |
 | 邮箱 | **n.muennighoff@gmail.com**（来源：本人主页 `https://muennighoff.github.io/` 的 `mailto:`，实测 `HTTP 200` / 47,863 B） |
 | 主页 | <https://muennighoff.github.io/>（实测 `HTTP 200`） |
 | X 账号 | **@Muennighoff**（核验：主页链接列表含 `x.com/Muennighoff` + X 页 `og:title` = `Niklas Muennighoff (@Muennighoff) on X`，`og:description` = `ai/llms @spacex @stanford`） |
@@ -3069,7 +3070,7 @@
 |:--|:--|
 | 姓名 | Naman Jain（印度姓名族属 ⇒ **英文**正文） |
 | 机构 | **UC Berkeley**（LiveCodeBench `2403.07974` **一作**；PDF 首页署名与邮箱块） |
-| 代表论文 | **LiveCodeBench: Holistic and Contamination Free Evaluation of LLMs for Code**（arXiv `2403.07974`，B 轨 #194） |
+| 代表论文 | **LiveCodeBench: Holistic and Contamination Free Evaluation of LLMs for Code**（arXiv `2403.07974`，B 轨 #194）· BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions（**#1252** 共同作者；arXiv:2406.15877v5 / ICLR 2025） |
 | 邮箱 | **`naman_jain@berkeley.edu`**（来源：PDF 首页作者块逐行明文 `{naman jain,kingh0730,…}@berkeley.edu`，`pdftotext` 核；非猜测） |
 | 主页 | **未核到**（`naman-jain.github.io` / `namanjain12.github.io` 均 `404`；🚫 不把 404 页当主页） |
 | X 账号 | **未找到 X**（未取到主页 ⇒ 无 `href` 证据，不猜 handle） |
@@ -3864,7 +3865,7 @@
 |:--|:--|
 | 姓名 | Niklas Muennighoff（德文姓名族属 ⇒ 若发信应为「德文问候 + 英文正文」；本人主页自述**本科学于北京大学、可中文工作** ⇒ 中文亦成立，发信前二选一并写清判据） |
 | 机构 | **Cursor（Composer）**；**Stanford** 博士生（导师 Yejin Choi & Andrew Ng）—— 均取自本人主页自述（`200` / 47,863 B） |
-| 代表论文 | **s1**（`2501.19393`，EMNLP 2025；B 轨 #253 一作）· MTEB · Scaling Data-Constrained LMs |
+| 代表论文 | **s1**（`2501.19393`，EMNLP 2025；B 轨 #253 一作）· MTEB · Scaling Data-Constrained LMs · BigCodeBench（**#1252** 共同作者；arXiv:2406.15877v5 / ICLR 2025） |
 | 邮箱 | **n.muennighoff@gmail.com** / **A**（本人主页 `https://muennighoff.com/` 页内 `mailto:` 明文） |
 | 主页 | <https://muennighoff.com/>（`200` / 47,863 B） |
 | X 账号 | **候选 `@Muennighoff`**（主页 `icons` 区 href 直指 `https://x.com/Muennighoff`；`x.com` 本机不可达 ⇒ **未二次核验、不计数**） |
@@ -8242,7 +8243,7 @@
 |:--|:--|
 | 姓名 | Niklas Muennighoff |
 | 机构 | **BigCode（协作项目；OctoPack 论文署名）**（paper 首页；另有 Hugging Face 生态合作者） |
-| 代表论文 | OctoPack: Instruction Tuning Code Large Language Models（arXiv `2308.07124`，B 轨 **#613**，一作，ICLR 2024） |
+| 代表论文 | OctoPack: Instruction Tuning Code Large Language Models（arXiv `2308.07124`，B 轨 **#613**，一作，ICLR 2024）· BigCodeBench（**#1252** 共同作者；arXiv:2406.15877v5 / ICLR 2025） |
 | 邮箱 | **`n.muennighoff@gmail.com`**（paper 首页明文，A 级） |
 | 主页 | **未验证**（不臆造） |
 | X 账号 | **`@Muennighoff`**（代理抓 `x.com/Muennighoff` `200`，`og:title`=`Niklas Muennighoff (@Muennighoff) on X`、`og:description`=`ai/llms`；姓名 + handle 双证） |
@@ -8711,7 +8712,7 @@
 |:--|:--|
 | 姓名 | Qian Liu（拼音姓名族属 ⇒ 中文写信；具体汉字写法本线未核，不臆断） |
 | 机构 | **Sea AI Lab**（新加坡；RegMix 共同一作 `*`，PDF 上标 1）；另与 SMU 合作 |
-| 代表论文 | **RegMix**（`2407.01492`，B 轨 **#648**，共同一作（`*`），ICLR 2025）；数据配比 / LLM 预训练方向 |
+| 代表论文 | **RegMix**（`2407.01492`，B 轨 **#648**，共同一作（`*`），ICLR 2025）；数据配比 / LLM 预训练方向 · BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions（**#1252** 共同作者；arXiv:2406.15877v5 / ICLR 2025） |
 | 邮箱 | **liuqian.sea@gmail.com**（A 级：RegMix PDF 首页明文，2026-12-06 实测 PDF `200` / `pdftotext` 可解析） |
 | 主页 | 未定位（`qianliu.me` 实测为**另一位** HUST 城市研究方向同名学者，非本人 ⇒ 不采用；未找到可靠本人主页） |
 | X 账号 | 未找到（`x.com/qianliu`、`x.com/QianLiu_NLP` 均 `404` ⇒ 不猜） |
@@ -20389,7 +20390,7 @@
 |:--|:--|
 | 姓名 | Jiawei Liu（`语言=中文(判据=华人拼音姓名族属 + UIUC；未发信)`） |
 | 机构 | University of Illinois Urbana-Champaign（论文时，PDF 首页） |
-| 代表论文 | Is Your Code Generated by ChatGPT Really Correct? Rigorous Evaluation of Large Language Models for Code Generation（**#1016**，NeurIPS 2023） |
+| 代表论文 | Is Your Code Generated by ChatGPT Really Correct? Rigorous Evaluation of Large Language Models for Code Generation（**#1016**，NeurIPS 2023）· BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions（**#1252** 共同作者；arXiv:2406.15877v5 / ICLR 2025） |
 | 邮箱 | `jiawei6@illinois.edu`（**A 级**：PDF 首页分组明文） |
 | 主页 | 未核（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -23965,7 +23966,7 @@
 |:--|:--|
 | 姓名 | Daniel Fried（`语言=英文(判据=英文姓名族属 + 美国 CMU/FAIR 机构；未发信)`） |
 | 机构 | 论文时 Carnegie Mellon University / Facebook AI Research〔PDF 首页〕；现况未核 |
-| 代表论文 | InCoder: A Generative Model for Code Infilling and Synthesis（**#1111** 共同一作；arXiv:2204.05999v3 / ICLR 2023） |
+| 代表论文 | InCoder: A Generative Model for Code Infilling and Synthesis（**#1111** 共同一作；arXiv:2204.05999v3 / ICLR 2023）· BigCodeBench（**#1252** 共同作者；arXiv:2406.15877v5 / ICLR 2025） |
 | 邮箱 | PDF 2022/2023 旧邮箱 `dfried@cs.cmu.edu`（未核现行、不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -28771,7 +28772,7 @@
 |:--|:--|
 | 姓名 | Bowen Baker（`语言=英文(判据=英文姓名族属 + 美国 OpenAI 机构；未发信)`） |
 | 机构 | 论文时 OpenAI〔PDF 首页〕；现况未核 |
-| 代表论文 | Weak-to-Strong Generalization: Eliciting Strong Capabilities With Weak Supervision（**#1198** 四作；ICML 2024 / arXiv:2312.09390v1） |
+| 代表论文 | Weak-to-Strong Generalization: Eliciting Strong Capabilities With Weak Supervision（**#1198** 四作；ICML 2024 / arXiv:2312.09390v1）· Emergent Tool Use From Multi-Agent Autocurricula（**#1251** 共同一作；ICLR 2020 / arXiv:1909.07528v2） |
 | 邮箱 | PDF 首页未见个人邮箱明文（通讯 `generalization@openai.com`，仅记录不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -32258,3 +32259,510 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：ES 二作 / DDPM 一作 / GAIL 一作 → serves **posttrain / zhulong / harness / pretrain / data / SLM / vision**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/1703.03864v1` 404）。 |
+
+### 2405. Ingmar Kanitscheider（待跟踪（只建档）· Emergent Tool Use From Multi-Agent Autocurricula #1251 共同一作（二作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ingmar Kanitscheider（`语言=德语称谓问候+英文正文(判据=德语姓名族属 Ingmar Kanitscheider + 美国 OpenAI 机构)；未发信`） |
+| 机构 | 论文时 OpenAI；现况未核 |
+| 代表论文 | Emergent Tool Use From Multi-Agent Autocurricula（**#1251** 共同一作（二作）；arXiv:1909.07528v2 / ICLR 2020） |
+| 邮箱 | PDF 首页明文 `ingmar@openai.com`（2019/2020 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Emergent Tool Use 共同一作 / 6 阶段 hide-and-seek 自博弈 autocurriculum / 工具使用与协调 → serves **harness / posttrain / zhulong / data / pretrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/1909.07528v1` 404）。 |
+
+### 2406. Todor Markov（待跟踪（只建档）· Emergent Tool Use From Multi-Agent Autocurricula #1251 共同一作（三作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Todor Markov（`语言=英文(判据=东欧姓名族属 Todor Markov 未落入德法西意葡荷北欧俄明确表 + 美国 OpenAI 机构；英文兜底)；未发信`） |
+| 机构 | 论文时 OpenAI；现况未核 |
+| 代表论文 | Emergent Tool Use From Multi-Agent Autocurricula（**#1251** 共同一作（三作）；arXiv:1909.07528v2 / ICLR 2020） |
+| 邮箱 | PDF 首页明文 `todor@openai.com`（2019/2020 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Emergent Tool Use 共同一作 / 6 阶段 autocurriculum / 转移评测 5 任务（manipulation 任务） → serves **harness / posttrain / zhulong / data**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/1909.07528v1` 404）。 |
+
+### 2407. Yi Wu（待跟踪（只建档）· Emergent Tool Use From Multi-Agent Autocurricula #1251 共同一作（四作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yi Wu（`语言=中文(判据=拼音姓名族属 Yi Wu + 美国 OpenAI 机构，族属优先)；未发信`） |
+| 机构 | 论文时 OpenAI；现况未核 |
+| 代表论文 | Emergent Tool Use From Multi-Agent Autocurricula（**#1251** 共同一作（四作）；arXiv:1909.07528v2 / ICLR 2020） |
+| 邮箱 | PDF 首页明文 `jxwuyi@openai.com`（2019/2020 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Emergent Tool Use 共同一作 / RND 内在动机对照与导航转移任务 → serves **harness / posttrain / zhulong / data**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/1909.07528v1` 404）。 |
+
+### 2408. Glenn Powell（待跟踪（只建档）· Emergent Tool Use From Multi-Agent Autocurricula #1251 共同一作（五作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Glenn Powell（`语言=英文(判据=英文姓名族属 Glenn Powell + 美国 OpenAI 机构)；未发信`） |
+| 机构 | 论文时 OpenAI；现况未核 |
+| 代表论文 | Emergent Tool Use From Multi-Agent Autocurricula（**#1251** 共同一作（五作）；arXiv:1909.07528v2 / ICLR 2020） |
+| 邮箱 | PDF 首页明文 `glenn@openai.com`（2019/2020 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Emergent Tool Use 共同一作 / 环境最终设计与可视化 → serves **harness / posttrain / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/1909.07528v1` 404）。 |
+
+### 2409. Bob McGrew（待跟踪（只建档）· Emergent Tool Use From Multi-Agent Autocurricula #1251 共同一作（六作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Bob McGrew（`语言=英文(判据=英文姓名族属 Bob McGrew + 美国 OpenAI 机构)；未发信`） |
+| 机构 | 论文时 OpenAI；现况未核 |
+| 代表论文 | Emergent Tool Use From Multi-Agent Autocurricula（**#1251** 共同一作（六作）；arXiv:1909.07528v2 / ICLR 2020） |
+| 邮箱 | PDF 首页明文 `bmcgrew@openai.com`（2019/2020 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Emergent Tool Use 共同一作 / 项目构思与指导 → serves **harness / posttrain / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/1909.07528v1` 404）。 |
+
+### 2410. Igor Mordatch（待跟踪（只建档）· Emergent Tool Use From Multi-Agent Autocurricula #1251 共同一作（末位 · 研究指导））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Igor Mordatch（`语言=俄语称谓问候+英文正文(判据=俄语姓名族属 Igor Mordatch + 美国 Google Brain 机构)；未发信`） |
+| 机构 | 论文时 论文时 OpenAI（work performed while at OpenAI）与 Google Brain〔PDF 首页〕；现况未核 |
+| 代表论文 | Emergent Tool Use From Multi-Agent Autocurricula（**#1251** 共同一作（末位 · 研究指导）；arXiv:1909.07528v2 / ICLR 2020） |
+| 邮箱 | PDF 首页明文 `imordatch@google.com`（2019/2020 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Emergent Tool Use 末位共同一作 / 多智能体 autocurriculum 研究指导 → serves **harness / posttrain / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/1909.07528v1` 404）。 |
+
+### 2411. Terry Yue Zhuo（待跟踪（只建档）· BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions #1252 一作（通讯））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Terry Yue Zhuo（`语言=中文(判据=拼音姓名族属 Zhuo + 澳洲 Monash / CSIRO / 新加坡 SMU 机构，族属优先)；未发信`） |
+| 机构 | 论文时 Monash University / CSIRO's Data61 / Singapore Management University〔PDF 首页〕；现况未核 |
+| 代表论文 | BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions（**#1252** 一作（通讯）；arXiv:2406.15877v5 / ICLR 2025） |
+| 邮箱 | PDF 首页明文通讯 `terry.zhuo@monash.edu`（2024/2026 通讯邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：BigCodeBench 一作 / 1,140 任务 × 139 库 × 7 领域多工具调用代码基准 → serves **harness / data / pretrain / zhulong / SLM / posttrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2406.15877v1` 404）。 |
+
+### 2412. Minh Chien Vu（待跟踪（只建档）· BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions #1252 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Minh Chien Vu（`语言=英文(判据=越南姓名族属 Minh Chien Vu + 日本 Detomo 机构；英文兜底)；未发信`） |
+| 机构 | 论文时 Detomo Inc., Japan〔PDF 首页〕；现况未核 |
+| 代表论文 | BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions（**#1252** 二作；arXiv:2406.15877v5 / ICLR 2025） |
+| 邮箱 | PDF 未见个人明文邮箱（通讯 `{terry.zhuo,xiaoning.du}@monash.edu` / `contact@bigcode-project.org`，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：BigCodeBench 二作 / 多工具调用代码基准构造 → serves **harness / data**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2406.15877v1` 404）。 |
+
+### 2413. Jenny Chim（待跟踪（只建档）· BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions #1252 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jenny Chim（`语言=中文(判据=华裔拼音姓氏 Chim + 新加坡 SMU 机构)；未发信`） |
+| 机构 | 论文时 Singapore Management University〔PDF 首页〕；现况未核 |
+| 代表论文 | BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions（**#1252** 三作；arXiv:2406.15877v5 / ICLR 2025） |
+| 邮箱 | PDF 未见个人明文邮箱（通讯 `{terry.zhuo,xiaoning.du}@monash.edu` / `contact@bigcode-project.org`，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：BigCodeBench 三作 / 基准数据构造与测试 → serves **harness / data**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2406.15877v1` 404）。 |
+
+### 2414. Han Hu（待跟踪（只建档）· BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions #1252 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Han Hu（`语言=中文(判据=拼音姓名族属 Han Hu + 澳洲 Monash / 新加坡 SMU 机构；⚠️ 与既有 #2093 Han Hu〔MSRA〕同名不同人，未合并)；未发信`） |
+| 机构 | 论文时 Monash University / Singapore Management University〔PDF 首页〕；现况未核 |
+| 代表论文 | BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions（**#1252** 四作；arXiv:2406.15877v5 / ICLR 2025） |
+| 邮箱 | PDF 未见个人明文邮箱（通讯 `{terry.zhuo,xiaoning.du}@monash.edu` / `contact@bigcode-project.org`，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：BigCodeBench 四作 / 多函数调用代码基准 → serves **harness / data**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2406.15877v1` 404）。 ⚠️ 同名不同人：与 #2093 Han Hu（Microsoft Research Asia，Deformable ConvNets #1187）非同一人，勿合并。 |
+
+### 2415. Wenhao Yu（待跟踪（只建档）· BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions #1252 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Wenhao Yu（`语言=中文(判据=拼音姓名族属 Wenhao Yu + 中国腾讯 AI Lab 机构)；未发信`） |
+| 机构 | 论文时 Tencent AI Lab〔PDF 首页〕；现况未核 |
+| 代表论文 | BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions（**#1252** 五作；arXiv:2406.15877v5 / ICLR 2025） |
+| 邮箱 | PDF 未见个人明文邮箱（通讯 `{terry.zhuo,xiaoning.du}@monash.edu` / `contact@bigcode-project.org`，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：BigCodeBench 五作 / 代码生成评测与工具使用分析 → serves **harness / data / posttrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2406.15877v1` 404）。 |
+
+### 2416. Ratnadira Widyasari（待跟踪（只建档）· BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions #1252 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ratnadira Widyasari（`语言=英文(判据=印尼姓名族属 Ratnadira Widyasari + 新加坡 SMU 机构；英文兜底)；未发信`） |
+| 机构 | 论文时 Singapore Management University〔PDF 首页〕；现况未核 |
+| 代表论文 | BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions（**#1252** 六作；arXiv:2406.15877v5 / ICLR 2025） |
+| 邮箱 | PDF 未见个人明文邮箱（通讯 `{terry.zhuo,xiaoning.du}@monash.edu` / `contact@bigcode-project.org`，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：BigCodeBench 六作 / 基准数据与测试构造 → serves **harness / data**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2406.15877v1` 404）。 |
+
+### 2417. Imam Nur Bani Yusuf（待跟踪（只建档）· BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions #1252 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Imam Nur Bani Yusuf（`语言=英文(判据=印尼姓名族属 Imam Nur Bani Yusuf + 新加坡 SMU 机构；英文兜底)；未发信`） |
+| 机构 | 论文时 Singapore Management University〔PDF 首页〕；现况未核 |
+| 代表论文 | BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions（**#1252** 七作；arXiv:2406.15877v5 / ICLR 2025） |
+| 邮箱 | PDF 未见个人明文邮箱（通讯 `{terry.zhuo,xiaoning.du}@monash.edu` / `contact@bigcode-project.org`，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：BigCodeBench 七作 / 基准数据与测试构造 → serves **harness / data**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2406.15877v1` 404）。 |
+
+### 2418. Haolan Zhan（待跟踪（只建档）· BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions #1252 八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Haolan Zhan（`语言=中文(判据=拼音姓名族属 Haolan Zhan + 澳洲 Monash 机构)；未发信`） |
+| 机构 | 论文时 Monash University〔PDF 首页〕；现况未核 |
+| 代表论文 | BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions（**#1252** 八作；arXiv:2406.15877v5 / ICLR 2025） |
+| 邮箱 | PDF 未见个人明文邮箱（通讯 `{terry.zhuo,xiaoning.du}@monash.edu` / `contact@bigcode-project.org`，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：BigCodeBench 八作 / 基准构造与评估 → serves **harness / data**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2406.15877v1` 404）。 |
+
+### 2419. Junda He（待跟踪（只建档）· BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions #1252 九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Junda He（`语言=中文(判据=拼音姓名族属 Junda He + 新加坡 SMU 机构)；未发信`） |
+| 机构 | 论文时 Singapore Management University〔PDF 首页〕；现况未核 |
+| 代表论文 | BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions（**#1252** 九作；arXiv:2406.15877v5 / ICLR 2025） |
+| 邮箱 | PDF 未见个人明文邮箱（通讯 `{terry.zhuo,xiaoning.du}@monash.edu` / `contact@bigcode-project.org`，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：BigCodeBench 九作 / 基准构造与软件工程 → serves **harness / data**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2406.15877v1` 404）。 |
+
+### 2420. Indraneil Paul（待跟踪（只建档）· BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions #1252 十作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Indraneil Paul（`语言=英文(判据=印度姓名族属 Indraneil Paul + 德国 TU Darmstadt 机构；英文兜底)；未发信`） |
+| 机构 | 论文时 TU Darmstadt〔PDF 首页〕；现况未核 |
+| 代表论文 | BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions（**#1252** 十作；arXiv:2406.15877v5 / ICLR 2025） |
+| 邮箱 | PDF 未见个人明文邮箱（通讯 `{terry.zhuo,xiaoning.du}@monash.edu` / `contact@bigcode-project.org`，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：BigCodeBench 十作 / 基准构建 → serves **harness / data**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2406.15877v1` 404）。 |
+
+### 2421. Simon Brunner（待跟踪（只建档）· BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions #1252 十一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Simon Brunner（`语言=德语称谓问候+英文正文(判据=德语姓名族属 Simon Brunner + Independent 机构)；未发信`） |
+| 机构 | 论文时 Independent〔PDF 首页〕；现况未核 |
+| 代表论文 | BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions（**#1252** 十一作；arXiv:2406.15877v5 / ICLR 2025） |
+| 邮箱 | PDF 未见个人明文邮箱（通讯 `{terry.zhuo,xiaoning.du}@monash.edu` / `contact@bigcode-project.org`，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：BigCodeBench 十一作 / 基准构建 → serves **harness / data**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2406.15877v1` 404）。 |
+
+### 2422. Chen Gong（待跟踪（只建档）· BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions #1252 十二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chen Gong（`语言=中文(判据=拼音姓名族属 Chen Gong + 美国 University of Virginia 机构，族属优先)；未发信`） |
+| 机构 | 论文时 University of Virginia〔PDF 首页〕；现况未核 |
+| 代表论文 | BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions（**#1252** 十二作；arXiv:2406.15877v5 / ICLR 2025） |
+| 邮箱 | PDF 未见个人明文邮箱（通讯 `{terry.zhuo,xiaoning.du}@monash.edu` / `contact@bigcode-project.org`，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：BigCodeBench 十二作 / 基准构建 → serves **harness / data**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2406.15877v1` 404）。 |
+
+### 2423. Thong Hoang（待跟踪（只建档）· BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions #1252 十三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Thong Hoang（`语言=英文(判据=越南姓名族属 Thong Hoang + 澳洲 CSIRO Data61 机构；英文兜底)；未发信`） |
+| 机构 | 论文时 CSIRO's Data61〔PDF 首页〕；现况未核 |
+| 代表论文 | BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions（**#1252** 十三作；arXiv:2406.15877v5 / ICLR 2025） |
+| 邮箱 | PDF 未见个人明文邮箱（通讯 `{terry.zhuo,xiaoning.du}@monash.edu` / `contact@bigcode-project.org`，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：BigCodeBench 十三作 / 数据构造 → serves **harness / data**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2406.15877v1` 404）。 |
+
+### 2424. Armel Randy Zebaze（待跟踪（只建档）· BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions #1252 十四作（PDF 名 Armel Zebaze））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Armel Randy Zebaze（`语言=法语称谓问候+英文正文(判据=法语区姓名族属 Armel Randy Zebaze + 法国 Inria 机构)；未发信`） |
+| 机构 | 论文时 Inria〔PDF 首页〕；现况未核 |
+| 代表论文 | BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions（**#1252** 十四作（PDF 名 Armel Zebaze）；arXiv:2406.15877v5 / ICLR 2025） |
+| 邮箱 | PDF 未见个人明文邮箱（通讯 `{terry.zhuo,xiaoning.du}@monash.edu` / `contact@bigcode-project.org`，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：BigCodeBench 十四作 / 数据集与代码基准 → serves **harness / data**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2406.15877v1` 404）。 |
+
+### 2425. Xiaoheng Hong（待跟踪（只建档）· BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions #1252 十五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xiaoheng Hong（`语言=中文(判据=拼音姓名族属 Xiaoheng Hong + 美国 Intel 机构，族属优先)；未发信`） |
+| 机构 | 论文时 Intel〔PDF 首页〕；现况未核 |
+| 代表论文 | BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions（**#1252** 十五作；arXiv:2406.15877v5 / ICLR 2025） |
+| 邮箱 | PDF 未见个人明文邮箱（通讯 `{terry.zhuo,xiaoning.du}@monash.edu` / `contact@bigcode-project.org`，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：BigCodeBench 十五作 / 基准构建 → serves **harness / data**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2406.15877v1` 404）。 |
+
+### 2426. Wen-Ding Li（待跟踪（只建档）· BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions #1252 十六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Wen-Ding Li（`语言=中文(判据=拼音姓名族属 Wen-Ding Li + 美国 Cornell 机构，族属优先)；未发信`） |
+| 机构 | 论文时 Cornell University〔PDF 首页〕；现况未核 |
+| 代表论文 | BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions（**#1252** 十六作；arXiv:2406.15877v5 / ICLR 2025） |
+| 邮箱 | PDF 未见个人明文邮箱（通讯 `{terry.zhuo,xiaoning.du}@monash.edu` / `contact@bigcode-project.org`，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：BigCodeBench 十六作 / 基准构建 → serves **harness / data**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2406.15877v1` 404）。 |
+
+### 2427. Jean Kaddour（待跟踪（只建档）· BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions #1252 十七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jean Kaddour（`语言=法语称谓问候+英文正文(判据=法语姓名族属 Jean Kaddour + 英国 UCL 机构)；未发信`） |
+| 机构 | 论文时 University College London〔PDF 首页〕；现况未核 |
+| 代表论文 | BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions（**#1252** 十七作；arXiv:2406.15877v5 / ICLR 2025） |
+| 邮箱 | PDF 未见个人明文邮箱（通讯 `{terry.zhuo,xiaoning.du}@monash.edu` / `contact@bigcode-project.org`，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：BigCodeBench 十七作 / 基准构建与评估 → serves **harness / data**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2406.15877v1` 404）。 |
+
+### 2428. Ming Xu（待跟踪（只建档）· BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions #1252 十八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ming Xu（`语言=中文(判据=拼音姓名族属 Ming Xu + 美国 Uber 机构，族属优先)；未发信`） |
+| 机构 | 论文时 Uber〔PDF 首页〕；现况未核 |
+| 代表论文 | BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions（**#1252** 十八作；arXiv:2406.15877v5 / ICLR 2025） |
+| 邮箱 | PDF 未见个人明文邮箱（通讯 `{terry.zhuo,xiaoning.du}@monash.edu` / `contact@bigcode-project.org`，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：BigCodeBench 十八作 / 基准构建 → serves **harness / data**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2406.15877v1` 404）。 |
+
+### 2429. Zhihan Zhang（待跟踪（只建档）· BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions #1252 十九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhihan Zhang（`语言=中文(判据=拼音姓名族属 Zhihan Zhang + 美国 Notre Dame 机构，族属优先)；未发信`） |
+| 机构 | 论文时 University of Notre Dame〔PDF 首页〕；现况未核 |
+| 代表论文 | BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions（**#1252** 十九作；arXiv:2406.15877v5 / ICLR 2025） |
+| 邮箱 | PDF 未见个人明文邮箱（通讯 `{terry.zhuo,xiaoning.du}@monash.edu` / `contact@bigcode-project.org`，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：BigCodeBench 十九作 / 基准构建 → serves **harness / data**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2406.15877v1` 404）。 |
+
+### 2430. Prateek Yadav（待跟踪（只建档）· BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions #1252 二十作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Prateek Yadav（`语言=英文(判据=印度姓名族属 Prateek Yadav + 美国 UNC Chapel Hill 机构；英文兜底)；未发信`） |
+| 机构 | 论文时 UNC Chapel Hill〔PDF 首页〕；现况未核 |
+| 代表论文 | BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions（**#1252** 二十作；arXiv:2406.15877v5 / ICLR 2025） |
+| 邮箱 | PDF 未见个人明文邮箱（通讯 `{terry.zhuo,xiaoning.du}@monash.edu` / `contact@bigcode-project.org`，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：BigCodeBench 二十作 / 基准构建 → serves **harness / data**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2406.15877v1` 404）。 |
+
+### 2431. Alex Gu（待跟踪（只建档）· BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions #1252 二十二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alex Gu（`语言=英文(判据=英文名 Alex + 姓氏族属歧义 Gu + 美国 MIT 机构；英文兜底)；未发信`） |
+| 机构 | 论文时 MIT〔PDF 首页〕；现况未核 |
+| 代表论文 | BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions（**#1252** 二十二作；arXiv:2406.15877v5 / ICLR 2025） |
+| 邮箱 | PDF 未见个人明文邮箱（通讯 `{terry.zhuo,xiaoning.du}@monash.edu` / `contact@bigcode-project.org`，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：BigCodeBench 二十一作 / 基准构建 → serves **harness / data**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2406.15877v1` 404）。 |
+
+### 2432. Zhoujun Cheng（待跟踪（只建档）· BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions #1252 二十三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhoujun Cheng（`语言=中文(判据=拼音姓名族属 Zhoujun Cheng + 中国上海交大机构)；未发信`） |
+| 机构 | 论文时 Shanghai Jiao Tong University〔PDF 首页〕；现况未核 |
+| 代表论文 | BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions（**#1252** 二十三作；arXiv:2406.15877v5 / ICLR 2025） |
+| 邮箱 | PDF 未见个人明文邮箱（通讯 `{terry.zhuo,xiaoning.du}@monash.edu` / `contact@bigcode-project.org`，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：BigCodeBench 二十二作 / 基准构建 → serves **harness / data**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2406.15877v1` 404）。 |
+
+### 2433. Zijian Wang（待跟踪（只建档）· BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions #1252 二十六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zijian Wang（`语言=中文(判据=拼音姓名族属 Zijian Wang + 美国 AWS AI Labs 机构，族属优先)；未发信`） |
+| 机构 | 论文时 AWS AI Labs〔PDF 首页〕；现况未核 |
+| 代表论文 | BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions（**#1252** 二十六作；arXiv:2406.15877v5 / ICLR 2025） |
+| 邮箱 | PDF 未见个人明文邮箱（通讯 `{terry.zhuo,xiaoning.du}@monash.edu` / `contact@bigcode-project.org`，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：BigCodeBench 二十五作 / 基准与评测 → serves **harness / data**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2406.15877v1` 404）。 |
+
+### 2434. Binyuan Hui（待跟踪（只建档）· BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions #1252 二十七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Binyuan Hui（`语言=中文(判据=拼音姓名族属 Binyuan Hui + Independent 机构，族属优先)；未发信`） |
+| 机构 | 论文时 Independent〔PDF 首页〕；现况未核 |
+| 代表论文 | BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions（**#1252** 二十七作；arXiv:2406.15877v5 / ICLR 2025） |
+| 邮箱 | PDF 未见个人明文邮箱（通讯 `{terry.zhuo,xiaoning.du}@monash.edu` / `contact@bigcode-project.org`，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：BigCodeBench 二十六作 / 代码生成评测 → serves **harness / data**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2406.15877v1` 404）。 |
+
+### 2435. David Lo（待跟踪（只建档）· BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions #1252 二十九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | David Lo（`语言=中文(判据=华裔姓名族属 David Lo + 新加坡 SMU 机构)；未发信`） |
+| 机构 | 论文时 Singapore Management University〔PDF 首页〕；现况未核 |
+| 代表论文 | BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions（**#1252** 二十九作；arXiv:2406.15877v5 / ICLR 2025） |
+| 邮箱 | PDF 未见个人明文邮箱（通讯 `{terry.zhuo,xiaoning.du}@monash.edu` / `contact@bigcode-project.org`，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：BigCodeBench 二十七作 / 软件工程与基准构建 → serves **harness / data**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2406.15877v1` 404）。 |
+
+### 2436. Xiaoning Du（待跟踪（只建档）· BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions #1252 三十一作（通讯））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xiaoning Du（`语言=中文(判据=拼音姓名族属 Xiaoning Du + 澳洲 Monash 机构)；未发信`） |
+| 机构 | 论文时 Monash University〔PDF 首页〕；现况未核 |
+| 代表论文 | BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions（**#1252** 三十一作（通讯）；arXiv:2406.15877v5 / ICLR 2025） |
+| 邮箱 | PDF 首页明文通讯 `xiaoning.du@monash.edu`（2024/2026 通讯邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：BigCodeBench 通讯作者 / 基准构建与评估 → serves **harness / data**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2406.15877v1` 404）。 |
+
+### 2437. Harm de Vries（待跟踪（只建档）· BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions #1252 三十二作（通讯））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Harm de Vries（`语言=荷兰语称谓问候+英文正文(判据=荷兰语姓名族属 de Vries + ServiceNow Research 机构)；未发信`） |
+| 机构 | 论文时 ServiceNow Research〔PDF 首页〕；现况未核 |
+| 代表论文 | BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions（**#1252** 三十二作（通讯）；arXiv:2406.15877v5 / ICLR 2025） |
+| 邮箱 | PDF 未见个人明文邮箱（通讯 `contact@bigcode-project.org`，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：BigCodeBench 通讯作者 / 基准与数据 → serves **harness / data**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2406.15877v1` 404）。 |
+
+### 2438. Leandro Von Werra（待跟踪（只建档）· BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions #1252 末位（通讯））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Leandro Von Werra（`语言=英文(判据=姓名族属判据冲突〔Leandro 葡/意 + Von Werra 德/瑞士〕 + Hugging Face 多国机构；英文兜底)；未发信`） |
+| 机构 | 论文时 Hugging Face〔PDF 首页〕；现况未核 |
+| 代表论文 | BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions（**#1252** 末位（通讯）；arXiv:2406.15877v5 / ICLR 2025） |
+| 邮箱 | PDF 未见个人明文邮箱（通讯 `contact@bigcode-project.org`，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：BigCodeBench 通讯作者 / Hugging Face 开源与数据发布 → serves **harness / data**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2406.15877v1` 404）。 |
+
+### 2439. Jonathan Herzig（待跟踪（只建档）· TAPAS: Weakly Supervised Table Parsing via Pre-training #1253 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jonathan Herzig（`语言=英文(判据=希伯来姓名族属 Jonathan Herzig + 以色列 Tel-Aviv University / Google Research 机构；英文兜底)；未发信`） |
+| 机构 | 论文时 Google Research / School of Computer Science, Tel-Aviv University〔PDF 首页〕；现况未核 |
+| 代表论文 | TAPAS: Weakly Supervised Table Parsing via Pre-training（**#1253** 一作；arXiv:2004.02349v2 / ACL 2020） |
+| 邮箱 | PDF 首页明文 `jherzig@google.com`（2020 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：TAPAS 一作 / BERT 表格结构嵌入 + 弱监督 cell selection + aggregation 表格问答 → serves **data / harness / pretrain / zhulong / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2004.02349v1` 404）。 |
+
+### 2440. Paweł Krzysztof Nowak（待跟踪（只建档）· TAPAS: Weakly Supervised Table Parsing via Pre-training #1253 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Paweł Krzysztof Nowak（`语言=英文(判据=波兰姓名族属 Paweł Nowak + Google Research 机构；英文兜底)；未发信`） |
+| 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
+| 代表论文 | TAPAS: Weakly Supervised Table Parsing via Pre-training（**#1253** 二作；arXiv:2004.02349v2 / ACL 2020） |
+| 邮箱 | PDF 首页明文 `pawelnow@google.com`（2020 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：TAPAS 二作 / 表格预训练与弱监督表格问答 → serves **data / harness / pretrain / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2004.02349v1` 404）。 |
+
+### 2441. Thomas Müller（待跟踪（只建档）· TAPAS: Weakly Supervised Table Parsing via Pre-training #1253 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Thomas Müller（`语言=德语称谓问候+英文正文(判据=德语姓名族属 Thomas Müller + Google Research 机构；⚠️ 与既有 #2185 Thomas Müller〔NVIDIA〕同名不同人，未合并)；未发信`） |
+| 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
+| 代表论文 | TAPAS: Weakly Supervised Table Parsing via Pre-training（**#1253** 三作；arXiv:2004.02349v2 / ACL 2020） |
+| 邮箱 | PDF 首页明文 `thomasmueller@google.com`（2020 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：TAPAS 三作 / 表格结构编码与实验 → serves **data / harness / pretrain / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2004.02349v1` 404）。 ⚠️ 同名不同人：与 #2185 Thomas Müller（NVIDIA, Zürich，Instant NGPs #1200）非同一人，勿合并。 |
+
+### 2442. Francesco Piccinno（待跟踪（只建档）· TAPAS: Weakly Supervised Table Parsing via Pre-training #1253 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Francesco Piccinno（`语言=意大利语称谓问候+英文正文(判据=意大利语姓名族属 Francesco Piccinno + Google Research 机构)；未发信`） |
+| 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
+| 代表论文 | TAPAS: Weakly Supervised Table Parsing via Pre-training（**#1253** 四作；arXiv:2004.02349v2 / ACL 2020） |
+| 邮箱 | PDF 首页明文 `piccinno@google.com`（2020 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：TAPAS 四作 / 弱监督表格解析与评估 → serves **data / harness / pretrain / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2004.02349v1` 404）。 |
+
+### 2443. Julian Martin Eisenschlos（待跟踪（只建档）· TAPAS: Weakly Supervised Table Parsing via Pre-training #1253 末位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Julian Martin Eisenschlos（`语言=德语称谓问候+英文正文(判据=德语姓名族属 Eisenschlos + Google Research 机构)；未发信`） |
+| 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
+| 代表论文 | TAPAS: Weakly Supervised Table Parsing via Pre-training（**#1253** 末位；arXiv:2004.02349v2 / ACL 2020） |
+| 邮箱 | PDF 首页明文 `eisenjulian@google.com`（2020 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：TAPAS 末位 / 表格解析模型与预训练 → serves **data / harness / pretrain / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2004.02349v1` 404）。 |
