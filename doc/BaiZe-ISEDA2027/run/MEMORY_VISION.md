@@ -1,10 +1,10 @@
    WAITING: 0
 
-> 🚀 opencode session 2026-12-25 12:14 · **心跳·全部任务已完成 · 无新 inbox 令**：
-> git fetch origin 同步（无新提交）。inbox 仍 = RUN_ID 370（已交付 ✅），无新 vision 令。GPU7 空闲（0 MiB / 45.7GB free），GPU0-3 sglang(idle 0%)，GPU4-6 posttrain SFT (100%)。load~175。/nas_data 16TB free。vision loop PID 1848345 存活（etimes~41h），relay PID 3990509 存活（etimes~67h），cline 在 PATH。
+> 🚀 opencode session 2026-12-25 12:31 · **心跳·全部任务已完成 · 无新 inbox 令**：
+> git fetch origin 同步（origin/main 466f7efb04 = pretrain 心跳，无 vision 相关）。inbox 仍 = RUN_ID 370（已交付 ✅），无新 vision 令。GPU7 空闲（0 MiB），GPU0-3 sglang(idle 0%)，GPU4-6 posttrain SFT (100%)。load~172。/nas_data 16TB free。vision loop PID 1848345 存活（etimes~41h），relay PID 3990509 存活（ppid=1, etimes~67h），cline 在 PATH。
 > **全部活跃令仍 ✅**：580k MLLM ✅ · 480k MLLM ✅ · L2 六集 ✅ · SWE-bench Mini ✅ · 新评测集调研 ✅。**WAITING: 0**。
 
-> 📦 12-25 08:05–12:07 的逐次心跳已归档（内容同上，无变化）。
+> 📦 12-25 08:05–12:14 的逐次心跳已归档（内容同上，无变化）。
 
 > 🚀 opencode session 2026-12-25 05:4x · **🔴 580k MLLM pipeline 全部完成 ✅ · 三阶段训练 + 4 组评测 + 对比报告交付**：
 > **任务**：用新 ckpt `hf_iter_580000` 重跑 3 阶段 MLLM 训练 + 全评测，与 480k 对比（inbox RUN_ID 370）。**全部完成**。
@@ -105,7 +105,7 @@
 | 当前动作 | 580k pipeline 全部完成。无新 inbox 令。 |
 | 下一步 | 等待新用户令。 |
 | 阻塞 | 无。 |
-| 更新 | **2026-12-25 12:14**：心跳·全部任务已完成·无新令·GPU7 空闲。 |
+| 更新 | **2026-12-25 12:31**：心跳·全部任务已完成·无新令·GPU7 空闲。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
