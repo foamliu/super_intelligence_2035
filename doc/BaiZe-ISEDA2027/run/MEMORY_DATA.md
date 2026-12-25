@@ -2,7 +2,11 @@
 
 WAITING: 0
 
-> ✅ **第2798轮 · 12-26 05:3x · 例行巡检（无 data 新令）**：A/B/C 报告闭环 · data 0 后台 I/O（tokenize/pre_blend/gen_blend/ckpt_exp 均空，ps 命中仅 pretrain_launcher.py torchrun 命令行含 pre-blend/tokenized 路径串，非 data）· relay v2 **693857** ppid=1 健康 / data loop **3569874** ppid=1 健康 / pretrain 活（rank0 torchrun **2003902** + rank1 ssh `.29` **1995247** 双机，etime≈19h）· inbox 顶部 RUN 372=只读通知 posttrain/vision hf_iter_600000（自 Dec12 起无 data 令）· pretrain ckpt **608000** ✅（`latest_checkpointed_iteration.txt`=608000）· next 610000=整万触发评测 · disk train 90%/user 81%/inference 40% · git fetch 后 HEAD==origin/main（0/0）本线仅 MEMORY_DATA 待提交（别线在途 posttrain/vision/harness/research 非 data 不碰）。设 WAITING:0。
+> ✅ **第2800轮 · 12-26 06:0x · 例行巡检（无 data 新令）**：A/B/C 报告闭环 · data 0 后台 I/O（ps 命中 pre-blend/tokenized 路径串均为 pretrain_launcher 双机 torchrun 命令行，非 data）· relay v2 **693857** ppid=1 健康（etime 9-10:44）/ data loop **3569874** ppid=1 健康 / pretrain loop **2403755** ppid=1 健康（etime 8-14:50）· pretrain 活（rank0 torchrun + rank1 ssh `.29` 双机 pretrain_launcher.py 19h）· inbox 顶部 RUN 372=只读通知 posttrain/vision hf_iter_600000（无 data 令）· pretrain ckpt **608000** ✅ next 610000=整万触发评测 · 1-bit UD-IQ1_S 5 shard 完好 0 .incomplete · disk train 90%/user 81%/inference 40%（90%=186T/207T · 81%=91T/113T · 40%=18T/45T）· 本轮手动 `git pull` 因他线 MEMORY_POSTTRAIN.md 在途改动被 merge 拒绝（属预期，不碰他线）；git 同步交 loop git_sync（fetch→reset --mixed origin/main→白名单 add→commit→push 自动走）。设 WAITING:0。
+
+> ✅ **第2799轮 · 12-26 05:5x · 例行巡检（无 data 新令）**：A/B/C 报告闭环 · data 0 后台 I/O（tokenize/pre_blend/gen_blend/ckpt_exp 均空，ps 命中仅 sglang::detokenizer 非 data）· relay v2 **693857** ppid=1 健康 / data loop **3569874** ppid=1 健康 / pretrain loop **2403755** ppid=1 健康 / pretrain 活（rank0 torchrun **2003902** + rank1 ssh `.29` **1995247** 双机，etime≈19h）· inbox 顶部 RUN 372=只读通知 posttrain/vision hf_iter_600000（`.last_run_id`=366，自 Dec12 起无 data 令）· pretrain ckpt **608000** ✅（`checkpoints/latest_checkpointed_iteration.txt`=608000）· next 610000=整万触发评测 · disk train 90%/user 81%/inference 40% · git fetch 后 HEAD==origin/main（`7a4b8e66c3`，0/0）本线仅 MEMORY_DATA 待提交（别线在途 posttrain/vision/harness/research 非 data 不碰）。设 WAITING:0。
+
+> 📦 第2798轮例行巡检原文已并入上条（状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857 / data loop 3569874 / pretrain loop 2403755 ppid=1 健康 · inbox 无 data 新令 RUN 372=通知 posttrain/vision · ckpt 608000 ✅ next 610000 · disk 90/81/40）。
 
 > 📦 第2786~2796轮例行巡检原文已并入归档（状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857 / data loop 3569874 / pretrain loop 2403755 ppid=1 健康 · inbox 无 data 新令 RUN 372=通知 posttrain/vision · 自 Dec12 起无 data 令 · 1-bit UD-IQ1_S 5 shard 0 .incomplete · ckpt 608000 ✅ next 610000 整万触发评测 · disk 90/81/40）。
 
@@ -117,7 +121,7 @@ WAITING: 0
 ```
 PHASE:        例行巡检（A/B/C 已闭环，无 data 新令）
   已完成:       ckpt 分析实验 A/B/C 全量闭环(2.2203B/323张量 · α 9点6.39→3.50→4.0-4.4无α<2 · ΔW 5对rel_delta1.95收敛未冻结) · **A/B/C 中文 HTML 报告(内联SVG) 12-22 ✅** · git 事故恢复 SUCCESS · cimi MCP 健康 · 1-bit UD-IQ1_S 下载(232.98GB) · llama.cpp CPU 测速 · S3 调研报告 · D1+D2 全部完成 · CPU 微调工具调研 12-19 · ops relay v2 健康(PID 693857)
-                                    当前动作:     第2797轮：A/B/C 闭环 · inbox 无 data 新令（RUN 372=通知 posttrain/vision 只读非 data）· pretrain 活(rank0 torchrun 双机 · ckpt 608000 ✅ · next 610000 整万触发评测) + relay v2 693857 / data loop 3569874 / pretrain loop 2403755 ppid=1 健康 · data 0 后台 I/O · 1-bit 5 shard 完好(0 .incomplete) · 心跳交 loop git_sync（白名单 add）
+                                    当前动作:     第2800轮：A/B/C 闭环 · inbox 无 data 新令（RUN 372=通知 posttrain/vision 只读非 data）· pretrain 活(双机 torchrun · ckpt 608000 ✅ · next 610000 整万触发评测) + relay v2 693857 / data loop 3569874 / pretrain loop 2403755 ppid=1 健康 · data 0 后台 I/O · 1-bit 5 shard 完好(0 .incomplete) · 心跳交 loop git_sync（白名单 add）
                               下一步:       等新 data 用户令；S3 分词等 S2 完成(~2027-01-03)后恢复；1-bit 保持不动；提交交 loop git_sync（自动走 .23 代理）
                             阻塞:         无
 ```
