@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-26 04:0x · r559 · 04:00 时窗）**：作者 **2527** 人（编号最大 **2527**，本轮 **+14**：`#1272 YOLOv4` → **Alexey Bochkovskiy #2514 / Chien-Yao Wang #2515 / Hong-Yuan Mark Liao #2516**（3；论文时 Institute of Information Science, Academia Sinica, Taiwan〔PDF 首页〕；只建档）；`#1273 Sparse R-CNN` → **Peize Sun #2517 / Rufeng Zhang #2518 / Yi Jiang #2519 / Chenfeng Xu #2520 / Wei Zhan #2521 / Masayoshi Tomizuka #2522 / Lei Li #2523 / Zehuan Yuan #2524 / Changhu Wang #2525**（9；论文时 HKU / Tongji / ByteDance AI Lab / UC Berkeley〔PDF 首页〕；只建档；既有 **Tao Kong #2137 / Ping Luo #534** 增补 #1273 代表作）；`#1274 SPADE` → **Taesung Park #2526 / Ting-Chun Wang #2527**（2；论文时 UC Berkeley / NVIDIA / MIT CSAIL〔PDF 首页〕；只建档；既有 **Ming-Yu Liu #298 / Jun-Yan Zhu #393** 增补 #1274 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-26 03:0x · r558 · 03:00 时窗）**：作者 **2513** 人（编号最大 **2513**，本轮 **+3**：`#1269 Improved Techniques for Training GANs` → **0 新**（Tim Salimans #604 / Ian Goodfellow #98 / Wojciech Zaremba #1804 / Alec Radford #33 / Vicki Cheung #2339 / Xi Chen #2117 全部既有，增补 #1269 代表作）；`#1270 ShuffleNet V2` → **Ningning Ma #2511 / Hai-Tao Zheng #2512**（2；论文时 Megvii Inc (Face++) / Tsinghua University〔PDF 首页〕；只建档；既有 **Xiangyu Zhang #1634 / Jian Sun #1635** 增补 #1270 代表作）；`#1271 DropBlock` → **Golnaz Ghiasi #2513**（1；论文时 Google Brain〔PDF 首页〕；只建档；既有 **Tsung-Yi Lin #407 / Quoc V. Le #247/#446** 增补 #1271 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-26 02:0x · r557 · 02:00 时窗）**：作者 **2510** 人（编号最大 **2510**，本轮 **+10**：`#1266 C&W` → **David Wagner #2501**（1；论文时 UC Berkeley〔PDF 首页〕；只建档；既有 **Nicholas Carlini #1754** 增补 #1266 代表作）；`#1267 MADDPG` → **Ryan Lowe #2502 / Aviv Tamar #2503 / Jean Harb #2504**（3；论文时 McGill University / UC Berkeley / OpenAI〔PDF 首页〕；只建档；既有 **Yi Wu #2407 / Pieter Abbeel #97 / Igor Mordatch #2410** 增补 #1267 代表作）；`#1268 QMIX` → **Tabish Rashid #2505 / Mikayel Samvelyan #2506 / Christian Schroeder de Witt #2507 / Gregory Farquhar #2508 / Jakob Foerster #2509 / Shimon Whiteson #2510**（6；论文时 University of Oxford / Russian-Armenian University〔PDF 首页〕；只建档）；均只建档，X 未找到（不猜）。X 已核验 **252** 不变。
 > **当前计数（2026-12-26 01:0x · r556 · 01:00 时窗）**：作者 **2500** 人（编号最大 **2500**，本轮 **+22**：`#1263 Mean Teacher` → **Antti Tarvainen #2479 / Harri Valpola #2480**（2；论文时 The Curious AI Company / Aalto University〔PDF 首页〕；只建档）；`#1264 GraphCast` → **Remi Lam #2481 / Alvaro Sanchez-Gonzalez #2482 / Matthew Willson #2483 / Peter Wirnsberger #2484 / Meire Fortunato #2485 / Ferran Alet #2486 / Suman Ravuri #2487 / Timo Ewalds #2488 / Zach Eaton-Rosen #2489 / Weihua Hu #2490 / Alexander Merose #2491 / Stephan Hoyer #2492 / George Holland #2493 / Jacklynn Stott #2494 / Alexander Pritzel #2495 / Peter Battaglia #2496**（16；论文时 Google DeepMind / Google Research〔PDF 首页〕；只建档；既有 **Oriol Vinyals #36/#171/#468 / Shakir Mohamed #1724** 增补 #1264 代表作）；`#1265 Large Language Monkeys` → **Bradley Brown #2497 / Jordan Juravsky #2498 / Ryan Ehrlich #2499 / Ronald Clark #2500**（4；论文时 Stanford University / University of Oxford〔PDF 首页〕；只建档；既有 **Quoc V. Le #247/#446 / Christopher Ré #1424 / Azalia Mirhoseini #70** 增补 #1265 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
@@ -4622,7 +4623,7 @@
 |:--|:--|
 | 姓名 | Ming-Yu Liu（劉洺堉；姓名族属华人 ⇒ 若有地址按中文写） |
 | 机构 | **NVIDIA** Vice President of **Cosmos Lab**；IEEE Fellow（本人主页 `mingyuliu.net` 2026-11-21 21:0x 实测原文：`Vice President of Cosmos Lab, NVIDIA · IEEE Fellow`）；早年曾在 University of Maryland / 交大 ECE 获校友奖（同页 Awards 区） |
-| 代表论文 | **Cosmos World Foundation Model Platform for Physical AI**（`2501.03575`，B 轨 #321）· NVIDIA 生成式视觉方向系列（GauGAN / Canvas 线；具体 arXiv ID 本线未逐篇核 ⇒ 不写编号） |
+| 代表论文 | **Cosmos World Foundation Model Platform for Physical AI**（`2501.03575`，B 轨 #321）· **Semantic Image Synthesis with Spatially-Adaptive Normalization（SPADE）**（**#1274** 二作；arXiv:1903.07291v2 / CVPR 2019 Oral）· NVIDIA 生成式视觉方向系列（GauGAN / Canvas 线；具体 arXiv ID 本线未逐篇核 ⇒ 不写编号） |
 | 邮箱 | **未找到**（本人主页 `https://mingyuliu.net/` `200` / 7,878 B 无 `mailto:`；NVIDIA Research 人员页 `https://research.nvidia.com/person/ming-yu-liu` `200` / 70,084 B 也无邮箱明文）⇒ 🚫 不猜地址、不发信 |
 | 主页 | <https://mingyuliu.net/> |
 | X 账号 | **@liu_mingyu**（本人主页页内 `href` 指向 `twitter.com/liu_mingyu`；X 页 `x.com/liu_mingyu` 经代理 `200`，`og:title` = `MingYuLiu (@MingYuLiu) on X`） |
@@ -5866,7 +5867,7 @@
 |:--|:--|
 | 姓名 | Jun-Yan Zhu（`语言=中文(判据=华人姓名族属 Zhu Jun-Yan + 清华 B.E. / CMU 机构)`） |
 | 机构 | **Carnegie Mellon University**（Michael B. Donohue Associate Professor of Computer Science & Robotics；主页自述 Nunchux AI 联合创始人 / Chief Scientist） |
-| 代表论文 | **Unpaired Image-to-Image Translation using Cycle-Consistent Adversarial Networks**（`1703.10593`，B 轨 #426，一作） · **Dataset Distillation（#1238，二作；arXiv:1811.10959v3；2018 预印本；论文时 Facebook AI Research / MIT CSAIL / UC Berkeley）** |
+| 代表论文 | **Unpaired Image-to-Image Translation using Cycle-Consistent Adversarial Networks**（`1703.10593`，B 轨 #426，一作） · **Dataset Distillation（#1238，二作；arXiv:1811.10959v3；2018 预印本；论文时 Facebook AI Research / MIT CSAIL / UC Berkeley）** · **Semantic Image Synthesis with Spatially-Adaptive Normalization（SPADE）**（**#1274** 末位；arXiv:1903.07291v2 / CVPR 2019 Oral） |
 | 邮箱 | **`junyanz@cs.cmu.edu`**（本人主页 <https://www.cs.cmu.edu/~junyanz/> `HTTP 200` / **186,301 B**，页内明文 `Email : junyanz at cs dot cmu dot edu`，2026-11-26 复核；**A 级**） |
 | 主页 | <https://www.cs.cmu.edu/~junyanz/>（`200` / 186,301 B） |
 | X 账号 | **`@junyanz89`**（GitHub 个人页 <https://github.com/junyanz> 经代理 `200` 外链 `twitter.com/junyanz89` + 代理抓 `x.com/junyanz89` `200` / **211,715 B**，`og:title` = `Jun-Yan Zhu (@junyanz89) on X`、`og:description` = `Building the Frontier of Multimodal Inference @NunchuxAI, Associate Professor (on leave) at the Generative Intelligence Lab @CarnegieMellon.` ⇒ 双源；本轮 X +1 → 156） |
@@ -7702,12 +7703,12 @@
 |:--|:--|
 | 姓名 | Ping Luo（`语言=中文(判据=拼音姓名「Ping Luo」可还原中文名 + 华裔族属；机构香港大学 ⇒ 中文)`） |
 | 机构 | **The University of Hong Kong**（MaskPlace 末位 / 通讯；PDF 首页 `The University of Hong Kong`，邮箱 `{ylai,ymu,pluo}@cs.hku.hk`） |
-| 代表论文 | MaskPlace: Fast Chip Placement via Reinforced Visual Representation Learning（arXiv `2211.13382`，B 轨 **#569**，**末位 / 通讯**，NeurIPS 2022；共 3 位） |
+| 代表论文 | MaskPlace: Fast Chip Placement via Reinforced Visual Representation Learning（arXiv `2211.13382`，B 轨 **#569**，**末位 / 通讯**，NeurIPS 2022；共 3 位） · **Sparse R-CNN: End-to-End Object Detection with Learnable Proposals**（**#1273** 末位；arXiv:2011.12450v2 / CVPR 2021） |
 | 邮箱 | **A 级** `pluo@cs.hku.hk`（arXiv `2211.13382` PDF 首页明文 `{ylai,ymu,pluo}@cs.hku.hk`；2026-12-02 复核 PDF `200`） |
 | 主页 | 未找到可信公开主页（本轮 `luoping.github.io` / `pingluo-hku.github.io` 均 `404`；`i.cs.hku.hk/~pluo/` 返回极小页 ⇒ 不据此断言） |
 | X 账号 | **未找到可信 X**（本轮未定位到强绑定账号 ⇒ 不猜） |
 | 状态 | 待跟踪（已建档，未发信） |
-| 备注 | 语言=**中文**。MaskPlace 通讯作者；对 designflow（placement 环境/判分）/ vision（版图视觉表征）/ zhulong（EDA 成本·质量口径）相关。 |
+| 备注 | 语言=**中文**。MaskPlace 通讯作者；对 designflow（placement 环境/判分）/ vision（版图视觉表征）/ zhulong（EDA 成本·质量口径）相关；增补 #1273 Sparse R-CNN 代表作。 |
 
 ### 535. Yong Jae Lee
 
@@ -28652,7 +28653,7 @@
 |:--|:--|
 | 姓名 | Tao Kong（`语言=中文(判据=拼音姓名族属 + 中国字节跳动机构；未发信)`） |
 | 机构 | 论文时 ByteDance〔PDF 首页〕；现况未核 |
-| 代表论文 | iBOT: Image BERT Pre-Training with Online Tokenizer（**#1196** 末位/通讯；ICLR 2022，arXiv:2111.07832v3） |
+| 代表论文 | iBOT: Image BERT Pre-Training with Online Tokenizer（**#1196** 末位/通讯；ICLR 2022，arXiv:2111.07832v3） · **Sparse R-CNN: End-to-End Object Detection with Learnable Proposals**（**#1273** 四作；arXiv:2011.12450v2 / CVPR 2021） |
 | 邮箱 | PDF 首页通讯 `kongtao@bytedance.com`（2021 旧邮箱，仅记录不用于联系）；未找到 A 级现行明文页（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -33682,4 +33683,186 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：DropBlock 一作 / 结构化正则与视觉骨干（ResNet-50 / RetinaNet / AmoebaNet）→ serves **vision / pretrain / SLM / harness / data / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/1810.12890v1` 404）。 |
+
+### 2514. Alexey Bochkovskiy（待跟踪（只建档）· YOLOv4 #1272 共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alexey Bochkovskiy（`语言=俄语称谓+英文正文(判据=俄语姓名族属 Alexey Bochkovskiy；未发信)`） |
+| 机构 | 论文时无机构署名（PDF 首页仅个人 gmail `alexeyab84@gmail.com`；合作者在 Academia Sinica）〔PDF 首页〕；现况未核 |
+| 代表论文 | YOLOv4: Optimal Speed and Accuracy of Object Detection（**#1272** 共同一作 *；arXiv:2004.10934v1 / 预印本 2020） |
+| 邮箱 | PDF 首页明文 `alexeyab84@gmail.com`（2020 论文邮箱，未核现行 ⇒ 仅记录不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：YOLOv4 共同一作 / BoF+BoS 检测技巧清单 / Darknet 实作 → serves **vision / data / harness / zhulong / pretrain / SLM**；未发信：2020 个人 gmail 不进 A 级现行 + 无 xianlun 中文版（`/abs/2004.10934v1` 404）。 |
+
+### 2515. Chien-Yao Wang（待跟踪（只建档）· YOLOv4 #1272 共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chien-Yao Wang（`语言=中文(判据=拼音姓名族属 + 台湾 Academia Sinica 机构；未发信)`） |
+| 机构 | 论文时 Institute of Information Science, Academia Sinica, Taiwan〔PDF 首页〕；现况未核 |
+| 代表论文 | YOLOv4: Optimal Speed and Accuracy of Object Detection（**#1272** 共同一作 *；arXiv:2004.10934v1 / 预印本 2020） |
+| 邮箱 | PDF 首页明文 `kinyiu@iis.sinica.edu.tw`（2020 论文邮箱，未核现行 ⇒ 仅记录不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：YOLOv4 共同一作 / BoF+BoS 检测技巧清单 → serves **vision / data / harness / zhulong / pretrain / SLM**；未发信：2020 旧邮箱不进 A 级现行 + 无 xianlun 中文版（`/abs/2004.10934v1` 404）。 |
+
+### 2516. Hong-Yuan Mark Liao（待跟踪（只建档）· YOLOv4 #1272 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hong-Yuan Mark Liao（`语言=中文(判据=拼音姓名族属 + 台湾 Academia Sinica 机构；未发信)`） |
+| 机构 | 论文时 Institute of Information Science, Academia Sinica, Taiwan〔PDF 首页〕；现况未核 |
+| 代表论文 | YOLOv4: Optimal Speed and Accuracy of Object Detection（**#1272** 三作；arXiv:2004.10934v1 / 预印本 2020） |
+| 邮箱 | PDF 首页明文 `liao@iis.sinica.edu.tw`（2020 论文邮箱，未核现行 ⇒ 仅记录不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：YOLOv4 三作（资深）/ BoF+BoS 检测配方 → serves **vision / data / harness / zhulong / pretrain / SLM**；未发信：2020 旧邮箱不进 A 级现行 + 无 xianlun 中文版（`/abs/2004.10934v1` 404）。 |
+
+### 2517. Peize Sun（待跟踪（只建档）· Sparse R-CNN #1273 共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Peize Sun（`语言=中文(判据=拼音姓名族属 + 香港 HKU 机构；未发信)`） |
+| 机构 | 论文时 The University of Hong Kong〔PDF 首页〕；现况未核 |
+| 代表论文 | Sparse R-CNN: End-to-End Object Detection with Learnable Proposals（**#1273** 共同一作 *；arXiv:2011.12450v2 / CVPR 2021） |
+| 邮箱 | PDF 未见作者邮箱；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Sparse R-CNN 共同一作 / 可学习 proposal 框+特征与动态实例交互头 / 端到端无 NMS → serves **vision / harness / designflow / zhulong / pretrain / data / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2011.12450v1` 404）。 |
+
+### 2518. Rufeng Zhang（待跟踪（只建档）· Sparse R-CNN #1273 共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Rufeng Zhang（`语言=中文(判据=拼音姓名族属 + 中国 Tongji University 机构；未发信)`） |
+| 机构 | 论文时 Tongji University〔PDF 首页〕；现况未核 |
+| 代表论文 | Sparse R-CNN: End-to-End Object Detection with Learnable Proposals（**#1273** 共同一作 *；arXiv:2011.12450v2 / CVPR 2021） |
+| 邮箱 | PDF 未见作者邮箱；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Sparse R-CNN 共同一作 / 稀疏 proposal 检测 → serves **vision / harness / designflow / zhulong / pretrain / data / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2011.12450v1` 404）。 |
+
+### 2519. Yi Jiang（待跟踪（只建档）· Sparse R-CNN #1273 共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yi Jiang（`语言=中文(判据=拼音姓名族属 + 中国 ByteDance AI Lab 机构；未发信)`） |
+| 机构 | 论文时 ByteDance AI Lab〔PDF 首页〕；现况未核 |
+| 代表论文 | Sparse R-CNN: End-to-End Object Detection with Learnable Proposals（**#1273** 共同一作 *；arXiv:2011.12450v2 / CVPR 2021） |
+| 邮箱 | PDF 未见作者邮箱；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Sparse R-CNN 共同一作 / 稀疏 proposal 检测 → serves **vision / harness / designflow / zhulong / pretrain / data / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2011.12450v1` 404）。 |
+
+### 2520. Chenfeng Xu（待跟踪（只建档）· Sparse R-CNN #1273 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chenfeng Xu（`语言=中文(判据=拼音姓名族属 + 美国 UC Berkeley 机构；未发信)`） |
+| 机构 | 论文时 University of California, Berkeley〔PDF 首页〕；现况未核 |
+| 代表论文 | Sparse R-CNN: End-to-End Object Detection with Learnable Proposals（**#1273** 五作；arXiv:2011.12450v2 / CVPR 2021） |
+| 邮箱 | PDF 未见作者邮箱；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Sparse R-CNN 合作者 / 稀疏检测与 3D 感知背景 → serves **vision / harness / designflow / zhulong / pretrain / data / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2011.12450v1` 404）。 |
+
+### 2521. Wei Zhan（待跟踪（只建档）· Sparse R-CNN #1273 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Wei Zhan（`语言=中文(判据=拼音姓名族属 + 美国 UC Berkeley 机构；未发信)`） |
+| 机构 | 论文时 University of California, Berkeley〔PDF 首页〕；现况未核 |
+| 代表论文 | Sparse R-CNN: End-to-End Object Detection with Learnable Proposals（**#1273** 六作；arXiv:2011.12450v2 / CVPR 2021） |
+| 邮箱 | PDF 未见作者邮箱；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Sparse R-CNN 合作者 / 自动驾驶与感知背景 → serves **vision / harness / designflow / zhulong / pretrain / data / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2011.12450v1` 404）。 |
+
+### 2522. Masayoshi Tomizuka（待跟踪（只建档）· Sparse R-CNN #1273 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Masayoshi Tomizuka（`语言=日本語(判据=日文姓名族属 Tomizuka + 日本裔/UC Berkeley 机构；未发信)`） |
+| 机构 | 论文时 University of California, Berkeley〔PDF 首页〕；现况未核 |
+| 代表论文 | Sparse R-CNN: End-to-End Object Detection with Learnable Proposals（**#1273** 七作；arXiv:2011.12450v2 / CVPR 2021） |
+| 邮箱 | PDF 未见作者邮箱；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Sparse R-CNN 资深合作者 / 控制与机器人背景 → serves **vision / harness / designflow / zhulong / pretrain / data / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2011.12450v1` 404）。 |
+
+### 2523. Lei Li（待跟踪（只建档）· Sparse R-CNN #1273 八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Lei Li（`语言=中文(判据=拼音姓名族属 + 中国 ByteDance AI Lab 机构；未发信)`） |
+| 机构 | 论文时 ByteDance AI Lab〔PDF 首页〕；现况未核 |
+| 代表论文 | Sparse R-CNN: End-to-End Object Detection with Learnable Proposals（**#1273** 八作；arXiv:2011.12450v2 / CVPR 2021） |
+| 邮箱 | PDF 未见作者邮箱；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Sparse R-CNN 合作者 / 稀疏检测 → serves **vision / harness / designflow / zhulong / pretrain / data / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2011.12450v1` 404）。 |
+
+### 2524. Zehuan Yuan（待跟踪（只建档）· Sparse R-CNN #1273 九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zehuan Yuan（`语言=中文(判据=拼音姓名族属 + 中国 ByteDance AI Lab 机构；未发信)`） |
+| 机构 | 论文时 ByteDance AI Lab〔PDF 首页〕；现况未核 |
+| 代表论文 | Sparse R-CNN: End-to-End Object Detection with Learnable Proposals（**#1273** 九作；arXiv:2011.12450v2 / CVPR 2021） |
+| 邮箱 | PDF 未见作者邮箱；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Sparse R-CNN 合作者 / 稀疏检测与视频理解 → serves **vision / harness / designflow / zhulong / pretrain / data / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2011.12450v1` 404）。 |
+
+### 2525. Changhu Wang（待跟踪（只建档）· Sparse R-CNN #1273 十作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Changhu Wang（`语言=中文(判据=拼音姓名族属 + 中国 ByteDance AI Lab 机构；未发信)`） |
+| 机构 | 论文时 ByteDance AI Lab〔PDF 首页〕；现况未核 |
+| 代表论文 | Sparse R-CNN: End-to-End Object Detection with Learnable Proposals（**#1273** 十作；arXiv:2011.12450v2 / CVPR 2021） |
+| 邮箱 | PDF 未见作者邮箱；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Sparse R-CNN 合作者 / 稀疏检测与视觉检索 → serves **vision / harness / designflow / zhulong / pretrain / data / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2011.12450v1` 404）。 |
+
+### 2526. Taesung Park（待跟踪（只建档）· SPADE #1274 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Taesung Park（`语言=한국어(判据=韩文姓名族属 Park Taesung + 韩国/UC Berkeley 机构；未发信)`） |
+| 机构 | 论文时 UC Berkeley（NVIDIA 实习期间工作）〔PDF 首页〕；现况未核 |
+| 代表论文 | Semantic Image Synthesis with Spatially-Adaptive Normalization（**#1274** 一作；arXiv:1903.07291v2 / CVPR 2019 Oral） |
+| 邮箱 | PDF 未见作者邮箱；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：SPADE 一作 / 空间自适应条件归一化 / 语义图→图像生成 → serves **vision / data / zhulong / harness / pretrain / designflow**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/1903.07291v1` 404）。 |
+
+### 2527. Ting-Chun Wang（待跟踪（只建档）· SPADE #1274 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ting-Chun Wang（`语言=中文(判据=拼音姓名族属 + 美国 NVIDIA 机构；未发信)`） |
+| 机构 | 论文时 NVIDIA〔PDF 首页〕；现况未核 |
+| 代表论文 | Semantic Image Synthesis with Spatially-Adaptive Normalization（**#1274** 三作；arXiv:1903.07291v2 / CVPR 2019 Oral） |
+| 邮箱 | PDF 未见作者邮箱；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：SPADE 三作 / 条件图像合成与视频生成 → serves **vision / data / zhulong / harness / pretrain / designflow**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/1903.07291v1` 404）。 |
 
