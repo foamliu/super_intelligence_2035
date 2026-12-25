@@ -6,6 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-25 14:0x · r545 · 14:00 时窗）**：作者 **2361** 人（编号最大 **2361**，本轮 **+36**：`#1230 Minerva` → **Aitor Lewkowycz #2326 / Anders Andreassen #2327 / David Dohan #2328 / Ethan Dyer #2329 / Henryk Michalewski #2330 / Vinay Ramasesh #2331 / Ambrose Slone #2332 / Imanol Schlag #2333 / Theo Gutman-Solo #2334 / Guy Gur-Ari #2335 / Vedant Misra #2336**（11；论文时 Google Research〔PDF 首页〕；只建档；既有 **Cem Anil #2163 / Yuhuai Wu #932 / Behnam Neyshabur #592** 增补 #1230 代表作）；`#1231 Dota 2 with Large Scale Deep Reinforcement Learning` → **Christopher Berner #2337 / Brooke Chan #2338 / Vicki Cheung #2339 / Przemysław Dębiak #2340 / Christy Dennison #2341 / David Farhi #2342 / Quirin Fischer #2343 / Shariq Hashme #2344 / Chris Hesse #2345 / Rafal Józefowicz #2346 / Jakub Pachocki #2347 / Michael Petrov #2348 / Henrique Pondé de Oliveira Pinto #2349 / Jonathan Raiman #2350 / Jeremy Schlatter #2351 / Jonas Schneider #2352 / Szymon Sidor #2353 / Filip Wolski #2354 / Susan Zhang #2355**（19；论文时 OpenAI〔PDF 首页〕；只建档；既有 **Greg Brockman #412 / Tim Salimans #604 / Scott Gray #2099 / Catherine Olsson #2236 / Ilya Sutskever #25 / Jie Tang #304/#414** 增补 #1231 代表作）；`#1232 Population Based Training of Neural Networks` → **Valentin Dalibard #2356 / Wojciech M. Czarnecki #2357 / Ali Razavi #2358 / Tim Green #2359 / Iain Dunning #2360 / Chrisantha Fernando #2361**（6；论文时 DeepMind, London〔PDF 首页〕；只建档；既有 **Max Jaderberg #2203 / Simon Osindero #1397 / Jeff Donahue #439 / Oriol Vinyals #36/#171/#468 / Karen Simonyan #406 / Koray Kavukcuoglu #31** 增补 #1232 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
+
 > **当前计数（2026-12-25 13:0x · r544 · 13:00 时窗）**：作者 **2325** 人（编号最大 **2325**，本轮 **+9**：`#1227 MoCo v2` → **Haoqi Fan #2317**（1；论文时 Facebook AI Research (FAIR)〔PDF 首页〕；只建档；既有 **Xinlei Chen #563 / Ross Girshick #271 / Kaiming He #24** 增补 #1227 代表作）；`#1228 Improved DDPM` → **Alex Nichol #2318**（1；论文时 OpenAI〔PDF 首页〕；只建档；既有 **Prafulla Dhariwal #379** 增补 #1228 代表作）；`#1229 AdaLoRA` → **Qingru Zhang #2319 / Minshuo Chen #2320 / Alexander Bukharin #2321 / Nikos Karampatziakis #2322 / Yu Cheng #2323 / Weizhu Chen #2324 / Tuo Zhao #2325**（7；论文时 Georgia Institute of Technology / Princeton University / Microsoft Azure AI〔PDF 首页〕；只建档；既有 **Pengcheng He #350** 增补 #1229 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 
 > **当前计数（2026-12-25 12:0x · r543 · 12:00 时窗）**：作者 **2316** 人（编号最大 **2316**，本轮 **+8**：`#1224 Lookahead Optimizer` → **Michael R. Zhang #2309 / James Lucas #2310**（2；论文时 University of Toronto / Vector Institute〔PDF 首页〕；只建档；既有 **Geoffrey Hinton #91/#859 / Jimmy Ba #100** 增补 #1224 代表作）；`#1225 Optuna` → **Takuya Akiba #2311 / Shotaro Sano #2312 / Toshihiko Yanase #2313 / Takeru Ohta #2314 / Masanori Koyama #2315**（5；论文时 Preferred Networks, Inc.〔PDF 首页〕；只建档）；`#1226 Alias-Free Generative Adversarial Networks` → **Erik Härkönen #2316**（1；论文时 Aalto University and NVIDIA〔PDF 首页〕；只建档；既有 **Tero Karras #378 / Miika Aittala #1956 / Samuli Laine #1955 / Jaakko Lehtinen #1957 / Janne Hellsten #1958 / Timo Aila #1959** 增补 #1226 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
@@ -782,7 +784,7 @@
 |:--|:--|
 | 姓名 | Ilya Sutskever（按英文写） |
 | 机构 | **SSI**（Safe Superintelligence Inc.，联合创始人；seq2seq 发表时 Google） |
-| 代表论文 | seq2seq（arXiv `1409.3215`，一作）· AlexNet（2012，二作）· **CLIP（arXiv `2103.00020`，末位作者，B 轨 #77）** · GPT 系列早期工作 · **Deep Double Descent（#1104，末位；arXiv:1912.02292v1 / J. Stat. Mech. 2021）** · **Intriguing properties of neural networks（#1116，三作；arXiv:1312.6199v4 / ICLR 2014；论文时 Google Inc.）** · **InfoGAN（#1191，五作；arXiv:1606.03657v1 / NIPS 2016）** · **Weak-to-Strong Generalization（#1198，十一作；arXiv:2312.09390v1 / ICML 2024）** |
+| 代表论文 | seq2seq（arXiv `1409.3215`，一作）· AlexNet（2012，二作）· **CLIP（arXiv `2103.00020`，末位作者，B 轨 #77）** · GPT 系列早期工作 · **Deep Double Descent（#1104，末位；arXiv:1912.02292v1 / J. Stat. Mech. 2021）** · **Intriguing properties of neural networks（#1116，三作；arXiv:1312.6199v4 / ICLR 2014；论文时 Google Inc.）** · **InfoGAN（#1191，五作；arXiv:1606.03657v1 / NIPS 2016）** · **Weak-to-Strong Generalization（#1198，十一作；arXiv:2312.09390v1 / ICML 2024）** · **Dota 2 with Large Scale Deep Reinforcement Learning（#1231，二十二作；arXiv:1912.06680v1，2019；论文时 OpenAI）** |
 | 邮箱 | **未找到**（无公开个人主页 / 未见 `mailto:` ⇒ 按纪律不猜、不发信） |
 | 主页 | 未找到（无公开个人站；机构站无个人页） |
 | X 账号 | **@ilyasut**（核验：`x.com/ilyasut` 实测 `200`，`name` = `Ilya Sutskever (@ilyasut) / X`，`bio` = `SSI @SSI`） |
@@ -862,7 +864,7 @@
 |:--|:--|
 | 姓名 | Koray Kavukcuoglu |
 | 机构 | **Google DeepMind**（SVP）· Google 首席 AI 架构师 |
-| 代表论文 | DQN（Nature 2015，**二作**）· 早期 CNN 特征学习（NIPS 2013）· **Matching Networks for One Shot Learning**（**#1126** 四作；NeurIPS 2016 29:3637–3645，arXiv:1606.04080v2）；**Spatial Transformer Networks**（**#1203** 四作；NIPS 2015，arXiv:1506.02025v3） |
+| 代表论文 | DQN（Nature 2015，**二作**）· 早期 CNN 特征学习（NIPS 2013）· **Matching Networks for One Shot Learning**（**#1126** 四作；NeurIPS 2016 29:3637–3645，arXiv:1606.04080v2）；**Spatial Transformer Networks**（**#1203** 四作；NIPS 2015，arXiv:1506.02025v3） · **Population Based Training of Neural Networks（#1232，十二作；arXiv:1711.09846v2；论文时 DeepMind）** |
 | 邮箱 | **未找到**（无公开个人邮箱） |
 | 主页 | 未找到 |
 | X 账号 | **@koraykv**（核验：X 页 `og:description` = `SVP, Google DeepMind / Chief AI Architect, Google.`；`HTTP 200`） |
@@ -929,7 +931,7 @@
 |:--|:--|
 | 姓名 | Oriol Vinyals |
 | 机构 | **Discovery Loop**（联合创始人 & CTO，X bio 自述）· **224 Ventures** 合伙人；发表时 Google DeepMind VP、Gemini TL（1.0–4.0） |
-| 代表论文 | Sequence to Sequence Learning（arXiv `1409.3215`，二作）· Gemini（arXiv `2312.11805`，Gemini TL）· AlphaStar（X bio 自述参与）· **Matching Networks for One Shot Learning**（**#1126** 一作；NeurIPS 2016 29:3637–3645，arXiv:1606.04080v2） |
+| 代表论文 | Sequence to Sequence Learning（arXiv `1409.3215`，二作）· Gemini（arXiv `2312.11805`，Gemini TL）· AlphaStar（X bio 自述参与）· **Matching Networks for One Shot Learning**（**#1126** 一作；NeurIPS 2016 29:3637–3645，arXiv:1606.04080v2） · **Population Based Training of Neural Networks（#1232，七作；arXiv:1711.09846v2；论文时 DeepMind）** |
 | 邮箱 | **未找到**（`research.google/people/oriolvinyals/` 实测 `404`；无个人主页可核 ⇒ 不发信） |
 | 主页 | 未找到（同上） |
 | X 账号 | **@OriolVinyalsML**（`200`；bio = `Co-founder & CTO of Discovery Loop; Partner, 224 Ventures / Past: Google DeepMind VP, Gemini TL (1.0 to 4.0), Alpha{Fold,Star,Code}, seq2seq, distillation` ⇒ 与 seq2seq / Gemini 作者身份一致） |
@@ -3004,7 +3006,7 @@
 |:--|:--|
 | 姓名 | Oriol Vinyals（加泰罗尼亚语姓名 ⇒ 西班牙语称谓问候 + 英文正文） |
 | 机构 | **Google DeepMind（VP / Distinguished Researcher）**（AlphaCode 末位作者，B 轨 #183；机构取自论文署名与 X bio 常述，本表未逐字核 bio） |
-| 代表论文 | **Competition-Level Code Generation with AlphaCode**（arXiv `2203.07814`，Science 2022，末位）· seq2seq / AlphaStar / Gemini 系列 |
+| 代表论文 | **Competition-Level Code Generation with AlphaCode**（arXiv `2203.07814`，Science 2022，末位）· seq2seq / AlphaStar / Gemini 系列 · **Population Based Training of Neural Networks（#1232，七作；arXiv:1711.09846v2；论文时 DeepMind）** |
 | 邮箱 | **未找到公开邮箱**（`oriolvinyals.com` 实测为**同名西班牙治疗师**站点 ⇒ 已丢弃，🚫 不据此建档） |
 | 主页 | 未找到（同名站点假阳性，见上） |
 | X 账号 | **`@OriolVinyalsML`**（**单源**：`x.com/OriolVinyalsML` `200` / 169,237 B，`og:title` = `Oriol Vinyals (@OriolVinyalsML) on X`；⚠️ 未取到 `og:description`/主页链接做第二源 ⇒ **不计入「X 已核验」计数**，🚫 不当作已 follow） |
@@ -4678,7 +4680,7 @@
 |:--|:--|
 | 姓名 | Jie Tang（唐杰；中文姓名族属 ⇒ 中文发信） |
 | 机构 | **清华大学计算机系**（KEG 知识工程组负责人；本人主页自述 Professor of Computer Science、ACM / AAAI / IEEE Fellow） |
-| 代表论文 | **CogVideoX: Text-to-Video Diffusion Models with An Expert Transformer**（`2408.06072`，B 轨 #330，末位 / 资深作者）· GLM-4（`2406.12793`，B 轨已收，团队署名含他） |
+| 代表论文 | **CogVideoX: Text-to-Video Diffusion Models with An Expert Transformer**（`2408.06072`，B 轨 #330，末位 / 资深作者）· GLM-4（`2406.12793`，B 轨已收，团队署名含他） · **Dota 2 with Large Scale Deep Reinforcement Learning（#1231，二十三作；arXiv:1912.06680v1；论文时 OpenAI）** |
 | 邮箱 | **jietang@tsinghua.edu.cn**（来源：本人主页 `keg.cs.tsinghua.edu.cn/jietang/` `200` / 217,822 B，页内 `E-Mail: jietang at tsinghua . edu . cn` 明文；发送前当场复核） |
 | 主页 | <https://keg.cs.tsinghua.edu.cn/jietang/>（`200` / 217,822 B） |
 | X 账号 | **@jietang**（主页自挂 `twitter.com/jietang`；`x.com/jietang` 经代理 `200` / 180,469 B，`og:title` = `jietang (@jietang) on X`，bio = `Professor @ Tsinghua, Founder of … AGI, LLM.` ⇒ 双源核验） |
@@ -6015,7 +6017,7 @@
 |:--|:--|
 | 姓名 | Karen Simonyan（亚美尼亚裔姓名 + 英/美机构 ⇒ `语言=英文`） |
 | 机构 | **University of Oxford / Visual Geometry Group**（VGG 论文发表时，2014；据论文署名） |
-| 代表论文 | **Very Deep Convolutional Networks for Large-Scale Image Recognition**（VGG，`1409.1556`，B 轨 #438，一作）；**Spatial Transformer Networks**（**#1203** 二作；NIPS 2015，arXiv:1506.02025v3）；**DARTS: Differentiable Architecture Search**（arXiv:1806.09055，ICLR 2019，B 轨 **#1083**，二作） |
+| 代表论文 | **Very Deep Convolutional Networks for Large-Scale Image Recognition**（VGG，`1409.1556`，B 轨 #438，一作）；**Spatial Transformer Networks**（**#1203** 二作；NIPS 2015，arXiv:1506.02025v3）；**DARTS: Differentiable Architecture Search**（arXiv:1806.09055，ICLR 2019，B 轨 **#1083**，二作） · **Population Based Training of Neural Networks（#1232，十作；arXiv:1711.09846v2；论文时 DeepMind）** |
 | 邮箱 | **未找到**（未定位可核的当前个人主页 / 公开邮箱 ⇒ 按红线不猜地址） |
 | 主页 | **未找到**（未定位当前个人主页） |
 | X 账号 | **未找到 X**（不猜 handle） |
@@ -6093,7 +6095,7 @@
 |:--|:--|
 | 姓名 | Greg Brockman（英文姓名 ⇒ `语言=英文`） |
 | 机构 | **OpenAI**（联合创始人 / President） |
-| 代表论文 | **OpenAI Gym**（`1606.01540`，B 轨 #444，一作） |
+| 代表论文 | **OpenAI Gym**（`1606.01540`，B 轨 #444，一作） · **Dota 2 with Large Scale Deep Reinforcement Learning（#1231，二作；arXiv:1912.06680v1；论文时 OpenAI）** |
 | 邮箱 | **无公开邮箱**（未在可核页面找到本人 email；不猜） |
 | 主页 | <https://blog.gregbrockman.com/>（`200` / 24,008 B） |
 | X 账号 | **`@gdb`**（本人博客 `href` 外链 `x.com/gdb` + 代理抓 `x.com/gdb` `200` / 191,418 B，`og:title` = `Greg Brockman (@gdb) / X` ⇒ **双源**） |
@@ -6119,7 +6121,7 @@
 |:--|:--|
 | 姓名 | Jie Tang（唐杰，中文姓名 ⇒ `语言=中文`，判据=华人姓名族属 + 清华大学机构） |
 | 机构 | **清华大学** 计算机科学与技术系教授 · KEG（Knowledge Engineering Group） |
-| 代表论文 | **GPT Understands, Too（P-Tuning）**（`2103.10385`，B 轨 #449，末位 / 通讯）· AMiner / 图神经网络与知识图谱系列 |
+| 代表论文 | **GPT Understands, Too（P-Tuning）**（`2103.10385`，B 轨 #449，末位 / 通讯）· AMiner / 图神经网络与知识图谱系列 · **Dota 2 with Large Scale Deep Reinforcement Learning（#1231，二十三作；arXiv:1912.06680v1；论文时 OpenAI）** |
 | 邮箱 | **`jietang@tsinghua.edu.cn`**（本人主页 <https://keg.cs.tsinghua.edu.cn/jietang/> `HTTP 200` / 217,568 B 页内可见 `E-Mail:&nbsp; jietang at tsinghua . edu . cn` ⇒ 还原；**A 级**） |
 | 主页 | <https://keg.cs.tsinghua.edu.cn/jietang/>（`200` / 217,568 B） |
 | X 账号 | **`@jietang`**（本人主页 `href` 外链 `twitter.com/jietang` + 代理抓 `x.com/jietang` `200` / 182,716 B，`og:title` = `jietang (@jietang) on X` ⇒ **双源**） |
@@ -6445,7 +6447,7 @@
 |:--|:--|
 | 姓名 | Jeff Donahue（英文姓名族属） |
 | 机构 | **Google DeepMind**（本人主页：Research Scientist at DeepMind London；X bio 自述 Omni / Veo @DeepMind） |
-| 代表论文 | **BigGAN**（B 轨 **#471**，二作；arXiv `1809.11096`）· **Rich feature hierarchies for accurate object detection and semantic segmentation（R-CNN）**（`1311.2524`，B 轨 **#1170**，二作；CVPR 2014；论文时 UC Berkeley） |
+| 代表论文 | **BigGAN**（B 轨 **#471**，二作；arXiv `1809.11096`）· **Rich feature hierarchies for accurate object detection and semantic segmentation（R-CNN）**（`1311.2524`，B 轨 **#1170**，二作；CVPR 2014；论文时 UC Berkeley） · **Population Based Training of Neural Networks（#1232，五作；arXiv:1711.09846v2；论文时 DeepMind）** |
 | 邮箱 | **未定位明文**（本人主页邮箱为 JS 混淆，页面仅显示 `Please enable Javascript to view`；不绕过、不猜测；无 A 级邮箱 ⇒ 不发信） |
 | 主页 | <https://jeffdonahue.com/>（`HTTP 200` / 9,674 B） |
 | X 账号 | **`@jeffdonahue`**（双源：① 本人主页外链 `twitter.com/jeffdonahue`；② 代理抓 `x.com/jeffdonahue` `200` / 185,727 B，`og:title` = `Jeff Donahue (@jeffdonahue) on X`、`og:description` = `Research Scientist working on Omni (Veo) @DeepMind …`） |
@@ -6824,7 +6826,7 @@
 |:--|:--|
 | 姓名 | Oriol Vinyals（加泰罗尼亚/西班牙姓名族属 ⇒ 英文兜底） |
 | 机构 | **Google DeepMind**（论文 2015 时为 Google Brain；现职以 Google DeepMind 记，未臆造具体头衔） |
-| 代表论文 | **Pointer Networks**（2015，B 轨 **#502**，arXiv `1506.03134`，**一作**；NeurIPS 2015）· 亦为 **Sequence to Sequence Learning**（2014，arXiv `1409.3215`）合著者 |
+| 代表论文 | **Pointer Networks**（2015，B 轨 **#502**，arXiv `1506.03134`，**一作**；NeurIPS 2015）· 亦为 **Sequence to Sequence Learning**（2014，arXiv `1409.3215`）合著者 · **Population Based Training of Neural Networks（#1232，七作；arXiv:1711.09846v2；论文时 DeepMind）** |
 | 邮箱 | **未公开**（未取得 A/B 级明文地址；🚫 不臆造） |
 | 主页 | **未定位**（未找到其现行个人主页明文；🚫 不臆造） |
 | X 账号 | **`@OriolVinyalsML`**（`x.com/OriolVinyalsML` `HTTP 200`；`og:title`=`Oriol Vinyals (@OriolVinyalsML) on X`，姓名逐字精确匹配；⚠️ 未拿到 bio、亦无本人主页外链二次核 ⇒ **单源、待核**，不计入已核验） |
@@ -8437,7 +8439,7 @@
 |:--|:--|
 | 姓名 | Behnam Neyshabur（`语言=英文(判据=伊朗/波斯裔姓名 + 美国机构；无中日韩信号)`） |
 | 机构 | **Mirendil**（Co-Founder & CEO）；前 **Anthropic** Research Scientist（co-led Discovery team）、Blueshift/Google DeepMind；论文时为 Google Research |
-| 代表论文 | Sharpness-Aware Minimization for Efficiently Improving Generalization（arXiv `2010.01412`，B 轨 **#628**，**末位作者**，ICLR 2021） |
+| 代表论文 | Sharpness-Aware Minimization for Efficiently Improving Generalization（arXiv `2010.01412`，B 轨 **#628**，**末位作者**，ICLR 2021） · **Solving Quantitative Reasoning Problems with Language Models（Minerva，#1230，十二作；NeurIPS 2022，arXiv:2206.14858v2；论文时 Google Research）** |
 | 邮箱 | **`bneyshabur@gmail.com`**（本人主页 <https://neyshabur.net/> 明文 `bneyshabur(at)gmail.com`，A 级） |
 | 主页 | **`https://neyshabur.net/`**（`200` / 33,804 B；页内含 `twitter.com/bneyshabur` 外链） |
 | X 账号 | **`@bneyshabur`**（双源：本人主页外链 + 代理抓 `x.com/bneyshabur` `200`，`og:title`=`Behnam Neyshabur (@bneyshabur) on X`、`og:description`=`Co-Founder & CEO @mirendil 💼 Past: co-led Discovery team @AnthropicAI & Blueshift team @GoogleDeepMind...`） |
@@ -8594,7 +8596,7 @@
 |:--|:--|
 | 姓名 | Tim Salimans（荷兰姓名族属 ⇒ 未来发信优先荷兰语称谓问候 + 英文正文） |
 | 机构 | **OpenAI**（Weight Normalization 发表时；CFG 论文时为 Google Brain / DeepMind） |
-| 代表论文 | **Weight Normalization**（`1602.07868`，B 轨 **#640**，一作，NIPS 2016）· 相关：Classifier-Free Guidance（`2207.12598`，B 轨 #335，二作） |
+| 代表论文 | **Weight Normalization**（`1602.07868`，B 轨 **#640**，一作，NIPS 2016）· 相关：Classifier-Free Guidance（`2207.12598`，B 轨 #335，二作） · **Dota 2 with Large Scale Deep Reinforcement Learning（#1231，十八作；arXiv:1912.06680v1；论文时 OpenAI）** |
 | 邮箱 | `tim@openai.com`（论文 PDF 明文，2016 域名，**疑已过期、不据此重发**）；`salimans@google.com` 为 #137 发信旧址 |
 | 主页 | `timsalimans.com` 经代理 `000`、无公开邮箱页 ⇒ 未找到当前主页 |
 | X 账号 | **未找到 X**（`x.com/tim_salimans` 实测 **404**；不猜其他 handle） |
@@ -12861,7 +12863,7 @@
 |:--|:--|
 | 姓名 | Yuhuai Wu（Tony Wu；拼音姓名族属 ⇒ 中文；汉字名未确认 ⇒ 不臆写） |
 | 机构 | 论文时 Stanford / Google Brain；主页标题 `Yuhuai(Tony) Wu's Home Page`（2026-12-13 `200` / 39,701 B），**现机构未逐字核 ⇒ 不猜** |
-| 代表论文 | STaR: Bootstrapping Reasoning With Reasoning（**#835**，二作） |
+| 代表论文 | STaR: Bootstrapping Reasoning With Reasoning（**#835**，二作） · **Solving Quantitative Reasoning Problems with Language Models（Minerva，#1230，十一作；NeurIPS 2022，arXiv:2206.14858v2；论文时 Google Research）** |
 | 邮箱 | `tonywu0206@gmail.com`（**A 级**：本人主页 `https://yuhuaiwu.github.io/` 页内明文，2026-12-13 `200` / 39,701 B；非 PDF 旧地址） |
 | 主页 | <https://yuhuaiwu.github.io/>（`200` / 39,701 B） |
 | X 账号 | **未找到**（主页 href 指向 `twitter.com/Yuhuai_ai_`，但经代理抓 `x.com/Yuhuai_ai_` 返回 **404 `User Profile Not Found`** ⇒ 不登记、不猜） |
@@ -18905,7 +18907,7 @@
 |:--|:--|
 | 姓名 | Simon Osindero（`语言=英文(判据=英语姓名族属 + 加拿大学校；未发信)`） |
 | 机构 | 论文时 **Department of Computer Science, University of Toronto**〔PDF 首页〕；现况未核 |
-| 代表论文 | A Fast Learning Algorithm for Deep Belief Nets（**#974**，Neural Computation 18(7):1527–1554，2006-07，二作）；Conditional Generative Adversarial Nets（**#1183** 二作；arXiv:1411.1784v1） |
+| 代表论文 | A Fast Learning Algorithm for Deep Belief Nets（**#974**，Neural Computation 18(7):1527–1554，2006-07，二作）；Conditional Generative Adversarial Nets（**#1183** 二作；arXiv:1411.1784v1） · **Population Based Training of Neural Networks（#1232，三作；arXiv:1711.09846v2；论文时 DeepMind）** |
 | 邮箱 | 无 A 级明文现行页（同论文已发 Teh #393）⇒ 只建档、不猜 |
 | 主页 | 未检索（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -28138,7 +28140,7 @@
 |:--|:--|
 | 姓名 | Scott Gray（`语言=英文(判据=英文姓名族属 + Nervana Systems 美国机构；未发信)`） |
 | 机构 | 论文时 Nervana Systems〔PDF 首页〕；现况未核 |
-| 代表论文 | Fast Algorithms for Convolutional Neural Networks（**#1189** 二作；CVPR 2016，arXiv:1509.09308v2） |
+| 代表论文 | Fast Algorithms for Convolutional Neural Networks（**#1189** 二作；CVPR 2016，arXiv:1509.09308v2） · **Dota 2 with Large Scale Deep Reinforcement Learning（#1231，十二作；arXiv:1912.06680v1；论文时 OpenAI）** |
 | 邮箱 | PDF 首页明文 `sgray@nervanasys.com`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -28996,7 +28998,7 @@
 |:--|:--|
 | 姓名 | Cem Anil（`语言=英文(判据=土耳其姓名族属 + 美国 Anthropic 机构，英文兜底；未发信)`） |
 | 机构 | 论文时 Anthropic / Redwood Research / Mila / Oxford / ARC / Open Philanthropy / Apart Research 之一〔PDF 首页共列 7 机构〕；现况未核 |
-| 代表论文 | Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training（**#1199** 十四作；arXiv:2401.05566v3（2024 预印本）） |
+| 代表论文 | Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training（**#1199** 十四作；arXiv:2401.05566v3（2024 预印本）） · **Solving Quantitative Reasoning Problems with Language Models（Minerva，#1230，八作；NeurIPS 2022，arXiv:2206.14858v2；论文时 Google Research）** |
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -29554,7 +29556,7 @@
 |:--|:--|
 | 姓名 | Max Jaderberg（`语言=英文(判据=英国/欧洲姓名 + 英国 Google DeepMind 机构；未发信)`） |
 | 机构 | 论文时 Google DeepMind, London, UK〔PDF 首页〕；现况未核 |
-| 代表论文 | Spatial Transformer Networks（**#1203** 一作；NIPS 2015，arXiv:1506.02025v3） |
+| 代表论文 | Spatial Transformer Networks（**#1203** 一作；NIPS 2015，arXiv:1506.02025v3） · **Population Based Training of Neural Networks（#1232，一作；arXiv:1711.09846v2；论文时 DeepMind）** |
 | 邮箱 | PDF 首页明文 `jaderberg@google.com`（2015 旧邮箱，仅记录不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -30015,7 +30017,7 @@
 |:--|:--|
 | 姓名 | Catherine Olsson（`英文(判据=北欧/英文姓名族属 + 美国 Anthropic 机构，判据冲突⇒英文兜底；未发信)`） |
 | 机构 | 论文时 Anthropic〔PDF 首页〕；现况未核 |
-| 代表论文 | In-context Learning and Induction Heads（**#1211** 一作（共同一作 · core research contributor）；arXiv:2209.11895v1） |
+| 代表论文 | In-context Learning and Induction Heads（**#1211** 一作（共同一作 · core research contributor）；arXiv:2209.11895v1） · **Dota 2 with Large Scale Deep Reinforcement Learning（#1231，十三作；arXiv:1912.06680v1；论文时 OpenAI）** |
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -31218,3 +31220,472 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：PEFT 预算分配与秩调度 → serves **SLM / posttrain / zhulong / harness**；未发信：无 xianlun 中文版（`/abs/2303.10512v1` 404）+ PDF 首页明文 2023 旧邮箱（仅记录，不用于发信）。 |
+
+### 2326. Aitor Lewkowycz（待跟踪（只建档）· Minerva #1230 一作（共同领导/指导））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Aitor Lewkowycz（`语言=西班牙语称谓问候+英文正文(判据=西班牙/巴斯克姓名族属 + 美国 Google Research 机构；未发信)`） |
+| 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
+| 代表论文 | Solving Quantitative Reasoning Problems with Language Models（**#1230** 一作（共同领导/指导）；NeurIPS 2022，arXiv:2206.14858v2） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Minerva 8B–540B 继续预训练 / 技术语料 / maj@k 评测 → serves **pretrain / data / harness / zhulong**；未发信：无 xianlun 中文版（`/abs/2206.14858v1` 404）+ PDF 未见明文邮箱（不猜）。 |
+
+### 2327. Anders Andreassen（待跟踪（只建档）· Minerva #1230 二作（共同一作 †））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Anders Andreassen（`语言=挪威语称谓问候+英文正文(判据=北欧/挪威姓名族属 + 美国 Google Research 机构；未发信)`） |
+| 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
+| 代表论文 | Solving Quantitative Reasoning Problems with Language Models（**#1230** 二作（共同一作 †）；NeurIPS 2022，arXiv:2206.14858v2） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Minerva 技术语料与数量推理评测 → serves **pretrain / data / harness / zhulong**；未发信：无 xianlun 中文版（`/abs/2206.14858v1` 404）+ PDF 未见明文邮箱（不猜）。 |
+
+### 2328. David Dohan（待跟踪（只建档）· Minerva #1230 三作（共同一作 †））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | David Dohan（`语言=英文(判据=英语姓名族属 + 美国 Google Research 机构；未发信)`） |
+| 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
+| 代表论文 | Solving Quantitative Reasoning Problems with Language Models（**#1230** 三作（共同一作 †）；NeurIPS 2022，arXiv:2206.14858v2） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Minerva 技术语料与少样本数量推理 → serves **pretrain / data / harness / zhulong**；未发信：无 xianlun 中文版（`/abs/2206.14858v1` 404）+ PDF 未见明文邮箱（不猜）。 |
+
+### 2329. Ethan Dyer（待跟踪（只建档）· Minerva #1230 四作（共同贡献 †））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ethan Dyer（`语言=英文(判据=英语姓名族属 + 美国 Google Research 机构；未发信)`） |
+| 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
+| 代表论文 | Solving Quantitative Reasoning Problems with Language Models（**#1230** 四作（共同贡献 †）；NeurIPS 2022，arXiv:2206.14858v2） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Minerva 技术语料与失败模式分析 → serves **pretrain / data / harness / zhulong**；未发信：无 xianlun 中文版（`/abs/2206.14858v1` 404）+ PDF 未见明文邮箱（不猜）。 |
+
+### 2330. Henryk Michalewski（待跟踪（只建档）· Minerva #1230 五作（共同贡献 †））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Henryk Michalewski（`语言=英文(判据=波兰姓名族属 + 美国 Google Research 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
+| 代表论文 | Solving Quantitative Reasoning Problems with Language Models（**#1230** 五作（共同贡献 †）；NeurIPS 2022，arXiv:2206.14858v2） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Minerva 数学/形式化推理 → serves **pretrain / data / harness / zhulong**；未发信：无 xianlun 中文版（`/abs/2206.14858v1` 404）+ PDF 未见明文邮箱（不猜）。 |
+
+### 2331. Vinay Ramasesh（待跟踪（只建档）· Minerva #1230 六作（共同贡献 †））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Vinay Ramasesh（`语言=英文(判据=印度姓名族属 + 美国 Google Research 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
+| 代表论文 | Solving Quantitative Reasoning Problems with Language Models（**#1230** 六作（共同贡献 †）；NeurIPS 2022，arXiv:2206.14858v2） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Minerva 少样本数量推理评测 → serves **pretrain / data / harness / zhulong**；未发信：无 xianlun 中文版（`/abs/2206.14858v1` 404）+ PDF 未见明文邮箱（不猜）。 |
+
+### 2332. Ambrose Slone（待跟踪（只建档）· Minerva #1230 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ambrose Slone（`语言=英文(判据=英语姓名族属 + 美国 Google Research 机构；未发信)`） |
+| 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
+| 代表论文 | Solving Quantitative Reasoning Problems with Language Models（**#1230** 七作；NeurIPS 2022，arXiv:2206.14858v2） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Minerva 技术语料与模型训练 → serves **pretrain / data / harness / zhulong**；未发信：无 xianlun 中文版（`/abs/2206.14858v1` 404）+ PDF 未见明文邮箱（不猜）。 |
+
+### 2333. Imanol Schlag（待跟踪（只建档）· Minerva #1230 九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Imanol Schlag（`语言=英文(判据=巴斯克/德语姓名族属 + 美国 Google Research 机构；判据冲突 ⇒ 英文兜底；未发信)`） |
+| 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
+| 代表论文 | Solving Quantitative Reasoning Problems with Language Models（**#1230** 九作；NeurIPS 2022，arXiv:2206.14858v2） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Minerva 技术语料与少样本推理 → serves **pretrain / data / harness / zhulong**；未发信：无 xianlun 中文版（`/abs/2206.14858v1` 404）+ PDF 未见明文邮箱（不猜）。 |
+
+### 2334. Theo Gutman-Solo（待跟踪（只建档）· Minerva #1230 十作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Theo Gutman-Solo（`语言=英文(判据=英语/德语姓名族属不明确 + 美国 Google Research 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
+| 代表论文 | Solving Quantitative Reasoning Problems with Language Models（**#1230** 十作；NeurIPS 2022，arXiv:2206.14858v2） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Minerva 技术语料与少样本推理 → serves **pretrain / data / harness / zhulong**；未发信：无 xianlun 中文版（`/abs/2206.14858v1` 404）+ PDF 未见明文邮箱（不猜）。 |
+
+### 2335. Guy Gur-Ari（待跟踪（只建档）· Minerva #1230 十三作（共同领导/指导））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Guy Gur-Ari（`语言=英文(判据=以色列/希伯来姓名族属 + 美国 Google Research 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
+| 代表论文 | Solving Quantitative Reasoning Problems with Language Models（**#1230** 十三作（共同领导/指导）；NeurIPS 2022，arXiv:2206.14858v2） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Minerva 技术语料与数量推理评测 → serves **pretrain / data / harness / zhulong**；未发信：无 xianlun 中文版（`/abs/2206.14858v1` 404）+ PDF 未见明文邮箱（不猜）。 |
+
+### 2336. Vedant Misra（待跟踪（只建档）· Minerva #1230 末位/十四作（共同领导/指导））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Vedant Misra（`语言=英文(判据=印度姓名族属 + 美国 Google Research 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
+| 代表论文 | Solving Quantitative Reasoning Problems with Language Models（**#1230** 末位/十四作（共同领导/指导）；NeurIPS 2022，arXiv:2206.14858v2） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Minerva 技术语料与 OCWCourses 构建 → serves **pretrain / data / harness / zhulong**；未发信：无 xianlun 中文版（`/abs/2206.14858v1` 404）+ PDF 未见明文邮箱（不猜）。 |
+
+### 2337. Christopher Berner（待跟踪（只建档）· Dota 2 #1231 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Christopher Berner（`语言=英文(判据=英语姓名族属 + 美国 OpenAI 机构；未发信)`） |
+| 机构 | 论文时 OpenAI〔PDF 首页〕；现况未核 |
+| 代表论文 | Dota 2 with Large Scale Deep Reinforcement Learning（**#1231** 一作；arXiv:1912.06680v1） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Dota 2 大规模自玩 RL / 分布式训练 → serves **pretrain / posttrain / harness / data / zhulong**；未发信：无 xianlun 中文版（`/abs/1912.06680v1` 404）+ PDF 未见明文邮箱（不猜）。 |
+
+### 2338. Brooke Chan（待跟踪（只建档）· Dota 2 #1231 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Brooke Chan（`语言=中文(判据=Chan 粤语姓氏族属 + 美国 OpenAI 机构；未发信)`） |
+| 机构 | 论文时 OpenAI〔PDF 首页〕；现况未核 |
+| 代表论文 | Dota 2 with Large Scale Deep Reinforcement Learning（**#1231** 三作；arXiv:1912.06680v1） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Dota 2 大规模自玩 RL / 分布式训练 → serves **pretrain / posttrain / harness / data / zhulong**；未发信：无 xianlun 中文版（`/abs/1912.06680v1` 404）+ PDF 未见明文邮箱（不猜）。 |
+
+### 2339. Vicki Cheung（待跟踪（只建档）· Dota 2 #1231 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Vicki Cheung（`语言=中文(判据=Cheung 粤语姓氏族属 + 美国 OpenAI 机构；未发信)`） |
+| 机构 | 论文时 OpenAI〔PDF 首页〕；现况未核 |
+| 代表论文 | Dota 2 with Large Scale Deep Reinforcement Learning（**#1231** 四作；arXiv:1912.06680v1） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Dota 2 大规模自玩 RL / 分布式训练 → serves **pretrain / posttrain / harness / data / zhulong**；未发信：无 xianlun 中文版（`/abs/1912.06680v1` 404）+ PDF 未见明文邮箱（不猜）。 |
+
+### 2340. Przemysław Dębiak（待跟踪（只建档）· Dota 2 #1231 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Przemysław Dębiak（`语言=英文(判据=波兰姓名族属 + 美国 OpenAI 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 OpenAI〔PDF 首页〕；现况未核 |
+| 代表论文 | Dota 2 with Large Scale Deep Reinforcement Learning（**#1231** 五作；arXiv:1912.06680v1） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Dota 2 大规模自玩 RL / 分布式训练 → serves **pretrain / posttrain / harness / data / zhulong**；未发信：无 xianlun 中文版（`/abs/1912.06680v1` 404）+ PDF 未见明文邮箱（不猜）。 |
+
+### 2341. Christy Dennison（待跟踪（只建档）· Dota 2 #1231 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Christy Dennison（`语言=英文(判据=英语姓名族属 + 美国 OpenAI 机构；未发信)`） |
+| 机构 | 论文时 OpenAI〔PDF 首页〕；现况未核 |
+| 代表论文 | Dota 2 with Large Scale Deep Reinforcement Learning（**#1231** 六作；arXiv:1912.06680v1） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Dota 2 大规模自玩 RL / 分布式训练 → serves **pretrain / posttrain / harness / data / zhulong**；未发信：无 xianlun 中文版（`/abs/1912.06680v1` 404）+ PDF 未见明文邮箱（不猜）。 |
+
+### 2342. David Farhi（待跟踪（只建档）· Dota 2 #1231 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | David Farhi（`语言=英文(判据=英语姓名族属 + 美国 OpenAI 机构；未发信)`） |
+| 机构 | 论文时 OpenAI〔PDF 首页〕；现况未核 |
+| 代表论文 | Dota 2 with Large Scale Deep Reinforcement Learning（**#1231** 七作；arXiv:1912.06680v1） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Dota 2 大规模自玩 RL / 分布式训练 → serves **pretrain / posttrain / harness / data / zhulong**；未发信：无 xianlun 中文版（`/abs/1912.06680v1` 404）+ PDF 未见明文邮箱（不猜）。 |
+
+### 2343. Quirin Fischer（待跟踪（只建档）· Dota 2 #1231 八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Quirin Fischer（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + 美国 OpenAI 机构；未发信)`） |
+| 机构 | 论文时 OpenAI〔PDF 首页〕；现况未核 |
+| 代表论文 | Dota 2 with Large Scale Deep Reinforcement Learning（**#1231** 八作；arXiv:1912.06680v1） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Dota 2 大规模自玩 RL / 分布式训练 → serves **pretrain / posttrain / harness / data / zhulong**；未发信：无 xianlun 中文版（`/abs/1912.06680v1` 404）+ PDF 未见明文邮箱（不猜）。 |
+
+### 2344. Shariq Hashme（待跟踪（只建档）· Dota 2 #1231 九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Shariq Hashme（`语言=英文(判据=印度/穆斯林姓名族属 + 美国 OpenAI 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 OpenAI〔PDF 首页〕；现况未核 |
+| 代表论文 | Dota 2 with Large Scale Deep Reinforcement Learning（**#1231** 九作；arXiv:1912.06680v1） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Dota 2 大规模自玩 RL / 分布式训练 → serves **pretrain / posttrain / harness / data / zhulong**；未发信：无 xianlun 中文版（`/abs/1912.06680v1` 404）+ PDF 未见明文邮箱（不猜）。 |
+
+### 2345. Chris Hesse（待跟踪（只建档）· Dota 2 #1231 十作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chris Hesse（`语言=英文(判据=英语/德语姓名族属 + 美国 OpenAI 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 OpenAI〔PDF 首页〕；现况未核 |
+| 代表论文 | Dota 2 with Large Scale Deep Reinforcement Learning（**#1231** 十作；arXiv:1912.06680v1） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Dota 2 大规模自玩 RL / 分布式训练 → serves **pretrain / posttrain / harness / data / zhulong**；未发信：无 xianlun 中文版（`/abs/1912.06680v1` 404）+ PDF 未见明文邮箱（不猜）。 |
+
+### 2346. Rafal Józefowicz（待跟踪（只建档）· Dota 2 #1231 十一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Rafal Józefowicz（`语言=英文(判据=波兰姓名族属 + 美国 OpenAI 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 OpenAI〔PDF 首页〕；现况未核 |
+| 代表论文 | Dota 2 with Large Scale Deep Reinforcement Learning（**#1231** 十一作；arXiv:1912.06680v1） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Dota 2 大规模自玩 RL / 分布式训练 → serves **pretrain / posttrain / harness / data / zhulong**；未发信：无 xianlun 中文版（`/abs/1912.06680v1` 404）+ PDF 未见明文邮箱（不猜）。 |
+
+### 2347. Jakub Pachocki（待跟踪（只建档）· Dota 2 #1231 十四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jakub Pachocki（`语言=英文(判据=波兰姓名族属 + 美国 OpenAI 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 OpenAI〔PDF 首页〕；现况未核 |
+| 代表论文 | Dota 2 with Large Scale Deep Reinforcement Learning（**#1231** 十四作；arXiv:1912.06680v1） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Dota 2 大规模自玩 RL / 分布式训练 → serves **pretrain / posttrain / harness / data / zhulong**；未发信：无 xianlun 中文版（`/abs/1912.06680v1` 404）+ PDF 未见明文邮箱（不猜）。 |
+
+### 2348. Michael Petrov（待跟踪（只建档）· Dota 2 #1231 十五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Michael Petrov（`语言=俄语称谓问候+英文正文(判据=斯拉夫/Russian 姓名族属 + 美国 OpenAI 机构；未发信)`） |
+| 机构 | 论文时 OpenAI〔PDF 首页〕；现况未核 |
+| 代表论文 | Dota 2 with Large Scale Deep Reinforcement Learning（**#1231** 十五作；arXiv:1912.06680v1） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Dota 2 大规模自玩 RL / 分布式训练 → serves **pretrain / posttrain / harness / data / zhulong**；未发信：无 xianlun 中文版（`/abs/1912.06680v1` 404）+ PDF 未见明文邮箱（不猜）。 |
+
+### 2349. Henrique Pondé de Oliveira Pinto（待跟踪（只建档）· Dota 2 #1231 十六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Henrique Pondé de Oliveira Pinto（`语言=英文(判据=葡萄牙语姓名族属 + 美国 OpenAI 机构；按 §2 非列明语种 ⇒ 英文兜底；未发信)`） |
+| 机构 | 论文时 OpenAI〔PDF 首页〕；现况未核 |
+| 代表论文 | Dota 2 with Large Scale Deep Reinforcement Learning（**#1231** 十六作；arXiv:1912.06680v1） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Dota 2 大规模自玩 RL / 分布式训练 → serves **pretrain / posttrain / harness / data / zhulong**；未发信：无 xianlun 中文版（`/abs/1912.06680v1` 404）+ PDF 未见明文邮箱（不猜）。 |
+
+### 2350. Jonathan Raiman（待跟踪（只建档）· Dota 2 #1231 十七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jonathan Raiman（`语言=英文(判据=英语姓名族属 + 美国 OpenAI 机构；未发信)`） |
+| 机构 | 论文时 OpenAI〔PDF 首页〕；现况未核 |
+| 代表论文 | Dota 2 with Large Scale Deep Reinforcement Learning（**#1231** 十七作；arXiv:1912.06680v1） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Dota 2 大规模自玩 RL / 分布式训练 → serves **pretrain / posttrain / harness / data / zhulong**；未发信：无 xianlun 中文版（`/abs/1912.06680v1` 404）+ PDF 未见明文邮箱（不猜）。 |
+
+### 2351. Jeremy Schlatter（待跟踪（只建档）· Dota 2 #1231 十九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jeremy Schlatter（`语言=英文(判据=英语/德语姓名族属 + 美国 OpenAI 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 OpenAI〔PDF 首页〕；现况未核 |
+| 代表论文 | Dota 2 with Large Scale Deep Reinforcement Learning（**#1231** 十九作；arXiv:1912.06680v1） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Dota 2 大规模自玩 RL / 分布式训练 → serves **pretrain / posttrain / harness / data / zhulong**；未发信：无 xianlun 中文版（`/abs/1912.06680v1` 404）+ PDF 未见明文邮箱（不猜）。 |
+
+### 2352. Jonas Schneider（待跟踪（只建档）· Dota 2 #1231 二十作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jonas Schneider（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + 美国 OpenAI 机构；未发信)`） |
+| 机构 | 论文时 OpenAI〔PDF 首页〕；现况未核 |
+| 代表论文 | Dota 2 with Large Scale Deep Reinforcement Learning（**#1231** 二十作；arXiv:1912.06680v1） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Dota 2 大规模自玩 RL / 分布式训练 → serves **pretrain / posttrain / harness / data / zhulong**；未发信：无 xianlun 中文版（`/abs/1912.06680v1` 404）+ PDF 未见明文邮箱（不猜）。 |
+
+### 2353. Szymon Sidor（待跟踪（只建档）· Dota 2 #1231 二十一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Szymon Sidor（`语言=英文(判据=波兰姓名族属 + 美国 OpenAI 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 OpenAI〔PDF 首页〕；现况未核 |
+| 代表论文 | Dota 2 with Large Scale Deep Reinforcement Learning（**#1231** 二十一作；arXiv:1912.06680v1） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Dota 2 大规模自玩 RL / 分布式训练 → serves **pretrain / posttrain / harness / data / zhulong**；未发信：无 xianlun 中文版（`/abs/1912.06680v1` 404）+ PDF 未见明文邮箱（不猜）。 |
+
+### 2354. Filip Wolski（待跟踪（只建档）· Dota 2 #1231 二十四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Filip Wolski（`语言=英文(判据=波兰姓名族属 + 美国 OpenAI 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 OpenAI〔PDF 首页〕；现况未核 |
+| 代表论文 | Dota 2 with Large Scale Deep Reinforcement Learning（**#1231** 二十四作；arXiv:1912.06680v1） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Dota 2 大规模自玩 RL / 分布式训练 → serves **pretrain / posttrain / harness / data / zhulong**；未发信：无 xianlun 中文版（`/abs/1912.06680v1` 404）+ PDF 未见明文邮箱（不猜）。 |
+
+### 2355. Susan Zhang（待跟踪（只建档）· Dota 2 #1231 末位/二十五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Susan Zhang（`语言=中文(判据=Zhang 拼音姓氏族属 + 美国 OpenAI 机构；未发信)`） |
+| 机构 | 论文时 OpenAI〔PDF 首页〕；现况未核 |
+| 代表论文 | Dota 2 with Large Scale Deep Reinforcement Learning（**#1231** 末位/二十五作；arXiv:1912.06680v1） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Dota 2 大规模自玩 RL / 分布式训练 → serves **pretrain / posttrain / harness / data / zhulong**；未发信：无 xianlun 中文版（`/abs/1912.06680v1` 404）+ PDF 未见明文邮箱（不猜）。 |
+
+### 2356. Valentin Dalibard（待跟踪（只建档）· PBT #1232 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Valentin Dalibard（`语言=法文称谓问候+英文正文(判据=法语姓名族属 + 英国 DeepMind 机构；未发信)`） |
+| 机构 | 论文时 DeepMind, London, UK〔PDF 首页〕；现况未核 |
+| 代表论文 | Population Based Training of Neural Networks（**#1232** 二作；arXiv:1711.09846v2） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：PBT exploit+explore 异步超参演化 → serves **pretrain / posttrain / harness / zhulong**；未发信：无 xianlun 中文版（`/abs/1711.09846v1` 404）+ PDF 未见明文邮箱（不猜）。 |
+
+### 2357. Wojciech M. Czarnecki（待跟踪（只建档）· PBT #1232 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Wojciech M. Czarnecki（`语言=英文(判据=波兰姓名族属 + 英国 DeepMind 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 DeepMind, London, UK〔PDF 首页〕；现况未核 |
+| 代表论文 | Population Based Training of Neural Networks（**#1232** 四作；arXiv:1711.09846v2） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：PBT exploit+explore 异步超参演化 → serves **pretrain / posttrain / harness / zhulong**；未发信：无 xianlun 中文版（`/abs/1711.09846v1` 404）+ PDF 未见明文邮箱（不猜）。 |
+
+### 2358. Ali Razavi（待跟踪（只建档）· PBT #1232 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ali Razavi（`语言=英文(判据=伊朗/波斯姓名族属 + 英国 DeepMind 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 DeepMind, London, UK〔PDF 首页〕；现况未核 |
+| 代表论文 | Population Based Training of Neural Networks（**#1232** 六作；arXiv:1711.09846v2） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：PBT exploit+explore 异步超参演化 → serves **pretrain / posttrain / harness / zhulong**；未发信：无 xianlun 中文版（`/abs/1711.09846v1` 404）+ PDF 未见明文邮箱（不猜）。 |
+
+### 2359. Tim Green（待跟踪（只建档）· PBT #1232 八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tim Green（`语言=英文(判据=英语姓名族属 + 英国 DeepMind 机构；未发信)`） |
+| 机构 | 论文时 DeepMind, London, UK〔PDF 首页〕；现况未核 |
+| 代表论文 | Population Based Training of Neural Networks（**#1232** 八作；arXiv:1711.09846v2） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：PBT exploit+explore 异步超参演化 → serves **pretrain / posttrain / harness / zhulong**；未发信：无 xianlun 中文版（`/abs/1711.09846v1` 404）+ PDF 未见明文邮箱（不猜）。 |
+
+### 2360. Iain Dunning（待跟踪（只建档）· PBT #1232 九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Iain Dunning（`语言=英文(判据=英语姓名族属 + 英国 DeepMind 机构；未发信)`） |
+| 机构 | 论文时 DeepMind, London, UK〔PDF 首页〕；现况未核 |
+| 代表论文 | Population Based Training of Neural Networks（**#1232** 九作；arXiv:1711.09846v2） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：PBT exploit+explore 异步超参演化 → serves **pretrain / posttrain / harness / zhulong**；未发信：无 xianlun 中文版（`/abs/1711.09846v1` 404）+ PDF 未见明文邮箱（不猜）。 |
+
+### 2361. Chrisantha Fernando（待跟踪（只建档）· PBT #1232 十一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chrisantha Fernando（`语言=英文(判据=斯里兰卡/英语姓名族属 + 英国 DeepMind 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 DeepMind, London, UK〔PDF 首页〕；现况未核 |
+| 代表论文 | Population Based Training of Neural Networks（**#1232** 十一作；arXiv:1711.09846v2） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：PBT exploit+explore 异步超参演化 → serves **pretrain / posttrain / harness / zhulong**；未发信：无 xianlun 中文版（`/abs/1711.09846v1` 404）+ PDF 未见明文邮箱（不猜）。 |
+
