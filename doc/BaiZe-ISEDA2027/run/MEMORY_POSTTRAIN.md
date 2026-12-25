@@ -3,7 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [14:37] **wake3028 · 心跳 · combined L2 5/6 running(5 procs 13:30 起 ~1h07m, MMLU=20% done) · code 84.9%(step8320/9800 ETA~4.9h~19:20) · 570k 97.0%(step8970/9247 ETA~65min~15:42) · relay 3990509 活(.17=372 已执行) · vision.17 活(GPU7 88% MLLM stage1 600k PID690034) · 无新令 · git 0/0**：① combined_distill SFT DONE；L2 5 procs(gsm8k 658952/math 658984/humaneval 659026/mbpp 659059/bbh 659136) running since 13:30 CPU-only, mmlu=20.0% 闭合, watcher 2741364 守护, 5集尚无 results.json。② GPU5 code-SFT(PID 2898739) step8320/9800(84.9%) loss~0.39-0.82 14.2s/step ETA~4.9h。③ GPU6 570k SFT(PID 2588037) step8970/9247(97.0%) loss~0.20-0.52 14.3s/step ETA~65min。④ relay PID 3990509 活(2d21h)；ops RUN_ID 372(600k通知)已读，inbox 无新令。⑤ vision.17 活(GPU7 88% util 18.8GB, MLLM stage1 PID 690034 hf_iter_600000, loop PID 1848345+731296, MEMORY mtime 14:22)。⑥ git 0/0（HEAD=214a0aef6b=origin/main，工作树有别线在途文件不动）。⑦ GPU0-3 root sglang idle, GPU4 idle(L2 CPU-only), GPU5/6 100% SFT, GPU7 vision。**下一步**: 等 combined L2 5/6 全完→比对是否超 best 33.0%；570k ~15:42 完→watcher 2740933 auto L2；code ~19:20 完→watcher 2743356 auto L2；三 L2 出齐后判断是否需进一步迭代（best 仍 balanced_295k 33.0%, gap 25.5pp vs MiniCPM5-2B 58.5%）。
+> [14:53] **wake3029 · 心跳 · combined L2 5/6 running(~82min, MMLU=20% done) · code 85.7%(step8400/9800 ETA~5.5h~20:24) · 570k 97.9%(step9050/9247 ETA~47min~15:40) · relay 3990509 活(.17=372 已执行) · vision.17 活(GPU7 97% MLLM stage1 600k) · 无新令 · git 2behind→merge→0/0**：① combined_distill L2 5 procs(gsm8k/math/humaneval/mbpp/bbh PID 658952-659136) running since 13:30 CPU-only ~82min, mmlu=20.0% done, watcher 2741364 守护。② GPU5 code-SFT(PID 2898739) step8400/9800(85.7%) loss~0.27-0.77 14.2s/step ETA~5.5h。③ GPU6 570k SFT(PID 2588037) step9050/9247(97.9%) loss~0.27-1.0 14.3s/step ETA~47min~15:40。④ relay PID 3990509 活；ops RUN_ID 372(600k通知)已读，inbox 无新令。⑤ vision.17 活(GPU7 97% util 27.8GB, MLLM stage1 PID 690034 hf_iter_600000, MEMORY mtime 14:38)。⑥ git 2behind→merge origin/main→0/0。⑦ GPU0-3 root sglang idle, GPU4 idle(L2 CPU-only), GPU5/6 100% SFT, GPU7 vision。**下一步**: 等 combined L2 5/6 全完→比对是否超 best 33.0%；570k ~15:40 完→watcher 2740933 auto L2；code ~20:24 完→watcher 2743356 auto L2；三 L2 出齐后判断是否需进一步迭代（best 仍 balanced_295k 33.0%, gap 25.5pp vs MiniCPM5-2B 58.5%）。
+
+> 📦 **wake3028（2026-12-25 14:37 · 心跳 · 已归档）**：combined L2 5/6 running(MMLU=20%done); code 84.9%/570k 97.0%; relay 3990509 活(.17=372 已执行); vision.17 活(GPU7 88% MLLM 600k); 无新令; git 0/0。
 
 > 📦 **wake3027（2026-12-25 14:27 · 心跳 · 已归档）**：combined L2 5/6 running(5 procs ~3h11m/5h40m); code 84.6%/570k 96.7%; relay 3990509 活(.17=372 已执行); vision.17 活(GPU7 97% MLLM 600k); 无新令; git 0/0。
 
@@ -120,8 +122,8 @@ WAITING: 0
 |:--:|:--|:--|
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
 | 4 | **balanced_distill_combined L2 5/6 RUNNING** (dup watcher 2741364): SFT DONE(final_loss=0.449). L2 eval 5 procs CPU-only HF ref mamba, MMLU=20.0% done. Killed primary set to free CPU | ✅ L2 eval 中 |
-| 5 | **code-SFT** (PID 2898739): sft_balanced_distill_code.jsonl 313K, 1ep, lr=5e-5, seed=42. step8190/9800(83.6%) loss~0.24-0.69 14.2s/step ETA~6h. watcher(2743356) auto L2 | ✅ 训练中 |
-| 6 | **570k SFT** (PID 2588037, restart2): hf_iter_570000 + balanced_295k, lr=5e-5, 1epoch. step8840/9247(95.6%) loss~0.22-0.78 14.3s/step ETA~1h. watcher(2740933) auto L2 | ✅ 训练中 |
+| 5 | **code-SFT** (PID 2898739): sft_balanced_distill_code.jsonl 313K, 1ep, lr=5e-5, seed=42. step8400/9800(85.7%) loss~0.27-0.77 14.2s/step ETA~5.5h. watcher(2743356) auto L2 | ✅ 训练中 |
+| 6 | **570k SFT** (PID 2588037, restart2): hf_iter_570000 + balanced_295k, lr=5e-5, 1epoch. step9050/9247(97.9%) loss~0.27-1.0 14.3s/step ETA~47min. watcher(2740933) auto L2 | ✅ 训练中 |
 | 7 | vision MLLM stage1 600k (PID 690034, train.py) | ⚠️ vision |
 
 - vLLM venv 持久 `/nas_data/app.e0031982/venvs/vllm_serve`（v0.33.0+torch2.14+cu130+transformers5.20.2）。survey serve 细节（GLM:8096/Mistral:8095/MiniCPM5 parser/skip_special_tokens）见 ARCHIVE_OPERATOR_POSTTRAIN.md。
