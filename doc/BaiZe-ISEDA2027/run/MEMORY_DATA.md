@@ -2,6 +2,8 @@
 
 WAITING: 0
 
+> ✅ **第2690轮 · 12-25 22:05 · 例行巡检（无 data 新令）**：A/B/C 报告闭环 · data 0 后台 I/O（tokenize/pre_blend/gen_blend/ckpt_exp/hf-download 均无进程）· relay v2 **693857** ppid=1 健康（etime 9-03:16 单实例）/ data loop **3569874** ppid=1 健康（etime 4-12:45）/ pretrain loop **2403755** ppid=1 健康（etime 8-07:22）· inbox 空（无 data 新令）· git HEAD==origin/main（behind=0 ahead=0 · 92e4e85437）· 1-bit UD-IQ1_S **5 shard 完好**（00001-00005.gguf 全在盘 232.98GB · 0 .incomplete）· pretrain 活（ckpt 604000 ✅ next 606000 · rank0=.12 2003902 双机 torchrun）· disk train 90%/user 81%/inference 40%。设 WAITING:0。
+
 > ✅ **第2689轮 · 12-25 22:02 · 例行巡检（无 data 新令）**：A/B/C 报告闭环 · data 0 后台 I/O（tokenize/pre_blend/gen_blend/ckpt_exp/hf-download 均无进程）· relay v2 **693857** ppid=1 健康（etime 9-03:14 单实例）/ data loop **3569874** ppid=1 健康（etime 4-12:43）/ pretrain loop **2403755** ppid=1 健康（etime 8-07:19）· inbox 无 data 新令（RUN 372=📢通知 posttrain/vision hf_iter_600000 只读非 data · .last_run_id=366 自 Dec12 起无 data 令）· git HEAD==origin/main（behind=0 ahead=0 · 0870c11055）· 1-bit UD-IQ1_S **5 shard 完好**（00001-00005.gguf 全在盘 232.98GB · 0 .incomplete）· pretrain 活（ckpt 604000 ✅ next 606000）· disk train 90%/user 81%/inference 40%。设 WAITING:0。
 
 > 📦 第2675~2687轮例行巡检原文已并入归档（状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857 ppid=1 / data loop 3569874 ppid=1 / pretrain loop 2403755 ppid=1 健康 · inbox 无 data 新令 RUN 372=通知 posttrain/vision · 1-bit UD-IQ1_S 5 shard 0 .incomplete · ckpt 604000 ✅ next 606000 · disk 90/81/40）。
