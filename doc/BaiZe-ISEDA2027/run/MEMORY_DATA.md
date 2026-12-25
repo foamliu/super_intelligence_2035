@@ -2,9 +2,11 @@
 
 WAITING: 0
 
-> ✅ **第2773轮 · 12-26 03:44 · 例行巡检（无 data 新令）**：A/B/C 报告闭环 · data 0 后台 I/O（ps 命中仅 pretrain_launcher 双机 torchrun rank0 命令行含 pre-blend 路径串，均非 data）· relay v2 **693857** ppid=1 健康（etime 9-08:56）/ data loop **3569874** ppid=1 健康（etime 4-18:25）/ pretrain loop **2403755** ppid=1 健康（etime 8-13:02）· inbox 顶部 RUN 372=只读通知 posttrain/vision hf_iter_600000 已就绪（.last_run_id=366 自 Dec12 起无 data 令）· 1-bit UD-IQ1_S **5 shard 完好**（217G · 0 .incomplete）· pretrain 活（last ckpt 606000 ✅ next 608000 非10k不评测 · 下一整万=610000）· disk train 90%/user 81%/inference 40% · git 0/0 同步（HEAD==origin/main）。设 WAITING:0。
+> ✅ **第2777轮 · 12-26 03:59 · 例行巡检（无 data 新令）**：A/B/C 报告闭环 · data 0 后台 I/O（无 tokenize/pre_blend/gen_blend/ckpt_exp/hf-download 独立进程）· relay v2 **693857** ppid=1 健康（etime 9-09:09 单实例）/ data loop **3569874** ppid=1 健康（etime 4-18:38）/ pretrain loop **2403755** ppid=1 健康（etime 8-13:15）· inbox 顶部 RUN 372=只读通知 posttrain/vision hf_iter_600000（.last_run_id=366 自 Dec12 起无 data 令）· 1-bit UD-IQ1_S 5 shard 完好（00001-00005 · 217G · 0 .incomplete，GGUF 目录 0 .incomplete）· pretrain 活（torchrun rank0=2003902 --train-iters 700000 · latest_checkpointed_iteration=606000 ✅ next 608000 非10k不评测 · 下一整万=610000）· disk train 90%/user 81%/inference 40% · git HEAD==origin/main（0 ahead/0 behind）。设 WAITING:0。
 
-> 📦 第2764~2772轮例行巡检原文已并入归档（9 轮状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857 ppid=1 / data loop 3569874 ppid=1 / pretrain loop 2403755 ppid=1 健康 · inbox 无 data 新令 RUN 372=通知 posttrain/vision hf_iter_600000 · .last_run_id=366 自 Dec12 起无 data 令 · 1-bit UD-IQ1_S 217G 5 shard 0 .incomplete · ckpt 606000 ✅ next 608000 非10k · disk 90/81/40）。
+> ✅ **第2776轮 · 12-26 03:54 · 例行巡检（无 data 新令）**：A/B/C 报告闭环 · data 0 后台 I/O（pgrep 命中仅 pretrain torchrun 命令行 + sglang detokenizer，均非 data）· relay v2 **693857** ppid=1 健康 / data loop **3569874** ppid=1 健康 / pretrain loop **2403755** ppid=1 健康 · inbox 顶部 RUN 372=只读通知 posttrain/vision（.last_run_id=366 自 Dec12 起无 data 令 · .12/.17 已回执到 372）· 1-bit UD-IQ1_S 5 shard 完好（0 .incomplete）· pretrain 活（torchrun rank0=2003902 · ckpt 606000 ✅ next 608000 非10k不评测 · 下一整万=610000）· disk train 90%/user 81%/inference 40% · git ahead1(pretrain 未推)/behind1(vision) 交 loop git_sync reset--mixed 对齐。设 WAITING:0。
+
+> 📦 第2764~2775轮例行巡检原文已并入归档（12 轮状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857 ppid=1 / data loop 3569874 ppid=1 / pretrain loop 2403755 ppid=1 健康 · inbox 无 data 新令 RUN 372=通知 posttrain/vision hf_iter_600000 · .last_run_id=366 自 Dec12 起无 data 令 · 1-bit UD-IQ1_S 217G 5 shard 0 .incomplete · ckpt 606000 ✅ next 608000 非10k · disk 90/81/40）。
 
 > 📦 第2754~2762轮例行巡检原文已并入归档（9 轮状态一致：A/B/C 闭环 · data 0 后台 I/O（ps 命中仅 pretrain_launcher torchrun rank0=2003902 命令行含 pre-blend/tokenized 路径串，均非 data）· relay v2 693857 ppid=1 / data loop 3569874 ppid=1 / pretrain loop 2403755 ppid=1 健康 · inbox 无 data 新令 RUN 372=通知 posttrain/vision · .last_run_id=366 自 Dec12 起无 data 令 · 1-bit UD-IQ1_S 217G 5 shard 0 .incomplete · ckpt 606000 ✅ next 608000 非10k · L1/L2 600k 61.13%/22.33% · disk 90/81/40）。
 
@@ -113,7 +115,7 @@ WAITING: 0
 ```
 PHASE:        例行巡检（A/B/C 已闭环，无 data 新令）
   已完成:       ckpt 分析实验 A/B/C 全量闭环(2.2203B/323张量 · α 9点6.39→3.50→4.0-4.4无α<2 · ΔW 5对rel_delta1.95收敛未冻结) · **A/B/C 中文 HTML 报告(内联SVG) 12-22 ✅** · git 事故恢复 SUCCESS · cimi MCP 健康 · 1-bit UD-IQ1_S 下载(232.98GB) · llama.cpp CPU 测速 · S3 调研报告 · D1+D2 全部完成 · CPU 微调工具调研 12-19 · ops relay v2 健康(PID 693857)
-                                   当前动作:     第2773轮：A/B/C 闭环 · inbox 无 data 新令（RUN 372=通知 posttrain/vision 只读非 data）· pretrain 活(pretrain_launcher · ckpt 606000 ✅ · next 608000 非10k不评测 · 下一整万=610000) + relay v2 693857 / data loop 3569874 / pretrain loop 2403755 ppid=1 健康 · data 0 后台 I/O · 1-bit 5 shard 完好(0 .incomplete) · 心跳交 loop git_sync（白名单 add）
+                                   当前动作:     第2776轮：A/B/C 闭环 · inbox 无 data 新令（RUN 372=通知 posttrain/vision 只读非 data）· pretrain 活(torchrun rank0=2003902 · ckpt 606000 ✅ · next 608000 非10k不评测 · 下一整万=610000) + relay v2 693857 / data loop 3569874 / pretrain loop 2403755 ppid=1 健康 · data 0 后台 I/O · 1-bit 5 shard 完好(0 .incomplete) · 心跳交 loop git_sync（白名单 add）
                               下一步:       等新 data 用户令；S3 分词等 S2 完成(~2027-01-03)后恢复；1-bit 保持不动；提交交 loop git_sync（自动走 .23 代理）
                             阻塞:         无
 ```
