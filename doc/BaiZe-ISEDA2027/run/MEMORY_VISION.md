@@ -1,13 +1,13 @@
    WAITING: 0
 
-> 🚀 opencode session 2026-12-26 05:0x · **🔴 600k MLLM pipeline · Stage 2 训练中（step 102000/142187 71.7%, speed ~3.8 smp/s, GPU7 17.7GB 95%, checkpoint-102000 已保存）**：
+> 🚀 opencode session 2026-12-26 05:1x · **🔴 600k MLLM pipeline · Stage 2 训练中（step 104100/142187 73.2%, speed ~3.8 smp/s, GPU7 18.6GB 100%, checkpoint-104000 已保存）**：
 > inbox RUN_ID 372（只读通知）：新 ckpt `hf_iter_600000` 已就绪 → 600k 三阶段训练进行中（与 580k/480k 同参数），三方对比将回答 480k→580k 的 TextVQA(-26pp)/MMBench(-13pp) 退化是否持续。
 > **Pipeline**: `baize2b_mllm_600k/run_pipeline_600k.sh` (PID 690019 alive) · train.py PID 1112599 · CUDA_VISIBLE_DEVICES=7 · LLM=hf_iter_600000 · 数据复用 480k 的 stage{1,1.5,2} 数据集。
 > **Stage 1 ✅ 完成**: 11994 steps, avg loss 3.19, 5892s (~1.6h), 4.1 smp/s。ckpt `stage1.0_final/checkpoint-11994`。
 > **Stage 1.5 ✅ 完成**: 59000 steps, avg loss 1.6730, 17430s (~4.84h), 3.4 smp/s。ckpt `stage1.5_final/checkpoint-59000`。
-> **Stage 2 运行中**: step 102000/142187 (71.7%), speed ~3.8 smp/s (checkpoint 间距 ~8.8min/2000step)。ETA: (142187-102000)/3.8 ≈ 10576s ≈ 2.94h → Dec 26 ~08:00, Eval ~1h → 全 pipeline ETA Dec 26 ~09:00。Pipeline 脚本将自动完成 Stage 2 → 5-benchmark eval (Stage 2 + Stage 1.5) → WaveView eval → 三方对比报告生成。
+> **Stage 2 运行中**: step 104100/142187 (73.2%), speed ~3.8 smp/s (checkpoint 间距 ~8.8min/2000step)。ETA: (142187-104100)/3.8 ≈ 10023s ≈ 2.78h → Dec 26 ~07:50, Eval ~1h → 全 pipeline ETA Dec 26 ~08:50。Pipeline 脚本将自动完成 Stage 2 → 5-benchmark eval (Stage 2 + Stage 1.5) → WaveView eval → 三方对比报告生成。
 > **交付物**: `reports/report_baize2b_mllm_600k_vs_580k_vs_480k_zh.html` + `baize2b_mllm_600k_vs_580k_vs_480k_summary.json`（三方对比报告脚本已就绪 `baize2b_mllm_600k/code/generate_report_600k.py`）。
-> GPU: 0-3=sglang(45GB each,idle) · 4=posttrain SFT(26GB,77%) · 5=posttrain SFT(41GB,100%) · 6=posttrain SFT(29GB,100%) · 7=600k MLLM Stage 2(24.6GB,89%)。vision loop PID 1848345 存活。无新 inbox 令。research 12-26 CADFlow benchmark 已阅（potential future eval，非活跃令）。**WAITING: 0**。
+> GPU: 0-3=sglang(45GB each,idle) · 4=posttrain SFT(26GB,72%) · 5=posttrain SFT(41GB,100%) · 6=posttrain SFT(29GB,100%) · 7=600k MLLM Stage 2(18.6GB,100%)。vision loop PID 1848345 存活。无新 inbox 令。research 12-26 CADFlow benchmark 已阅（potential future eval，非活跃令）。**WAITING: 0**。
 
 > 📦 12-25 08:05–12-26 04:34 的逐次心跳已归档（内容同上，无变化）。
 > **全部活跃令仍 ✅**：580k MLLM ✅ · 480k MLLM ✅ · L2 六集 ✅ · SWE-bench Mini ✅ · 新评测集调研 ✅。**WAITING: 0**。
