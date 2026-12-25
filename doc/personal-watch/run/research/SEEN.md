@@ -5874,3 +5874,8 @@
 | 2026-12-25 | 2612.38761 | AnaGlyph: Contrastive Representation Learning for a Topology-Aware LLM on Analog Circuit Netlists | cs.LG | 收录 |
 | 2026-12-25 | 2612.39739 | The Harness: One Agent Harness for Anything that Acts | cs.AI | 收录 |
 | 2026-12-25 | 2612.39703 | EditRL: Adapting Coding Agents to Proprietary Code with Static Analysis and Execution Feedback | cs.SE | 收录 |
+| 2026-12-26 | 2612.41332 | CADFlow: Evaluating Multimodal Agents on Productivity Tasks via Professional CAD Workflows | cs.CL | 收录 |
+| 2026-12-26 | 2612.41450 | RSIBench: Can AI Agents Improve Their Own Harnesses? | cs.CL | 收录 |
+| 2026-12-26 | 2612.40502 | The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache | cs.LG | 收录 |
+| 2026-12-26 | 2612.41057 | Nesterov Policy Optimization | cs.LG | 收录 |
+| 2026-12-26 | 2612.40754 | Probe, Predict, Plan: Hardware-Aware Test-Time Scaling on Personal Devices | cs.CL | 收录 |

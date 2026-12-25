@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-26 00:0x · r555 · 00:00 时窗）**：作者 **2478** 人（编号最大 **2478**，本轮 **+21**：`#1260 DSS/S4D` → **Ankit Gupta #2458 / Jonathan Berant #2459**（2；论文时 IBM Research / Tel Aviv University〔PDF 首页 + OpenAlex〕；只建档；既有 **Albert Gu #2 / #131** 增补 #1260 代表作）；`#1261 OpenAssistant Conversations` → **Andreas Köpf #2460 / Yannic Kilcher #2461 / Dimitri von Rütte #2462 / Sotiris Anagnostidis #2463 / Zhi-Rui Tam #2464 / Keith Stevens #2465 / Abdullah Barhoum #2466 / Nguyen Minh Duc #2467 / Oliver Stanley #2468 / Richárd Nagyfi #2469 / Sameer Suri #2470 / David Glushkov #2471 / Arnav Dantuluri #2472 / Andrew Maguire #2473 / Christoph Schuhmann #2474 / Huu Nguyen #2475 / Alexander Mattick #2476**（17；论文时 OpenAssistant / LAION 社区〔PDF 未列统一机构〕；只建档；既有 **Shahul Es #1471** 增补 #1261 代表作）；`#1262 Storage-class memory` → **R. F. Freitas #2477 / W. W. Wilcke #2478**（2；论文时 IBM Almaden Research Center〔Crossref 明文〕；只建档）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-25 23:0x · r554 · 23:00 时窗）**：作者 **2457** 人（编号最大 **2457**，本轮 **+2**：`#1258 DeepLabv3` → **George Papandreou #2456**（1；论文时 Google Inc.〔PDF 首页〕；只建档；既有 **Liang-Chieh Chen #526 / Florian Schroff #2067 / Hartwig Adam #1943** 增补 #1258 代表作）；`#1259 SlowFast` → **Christoph Feichtenhofer #2457**（1；论文时 Facebook AI Research〔PDF 首页〕；只建档；既有 **Haoqi Fan #2317 / Jitendra Malik #1415 / Kaiming He #24** 增补 #1259 代表作）；`#1257 NCSN` → 0 新（既有 **Yang Song #388 / Stefano Ermon #374/#523** 增补 #1257 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-25 22:0x · r553 · 22:00 时窗）**：作者 **2455** 人（编号最大 **2455**，本轮 **+12**：`#1254 ConvS2S` → **Jonas Gehring #2444 / David Grangier #2445 / Denis Yarats #2446 / Yann N. Dauphin #2447**（4；论文时 Facebook AI Research〔PDF 首页〕；只建档；既有 **Michael Auli #415** 增补 #1254 代表作）；`#1255 MobileBERT` → **Zhiqing Sun #2448 / Hongkun Yu #2449 / Xiaodan Song #2450 / Renjie Liu #2451**（4；论文时 Carnegie Mellon University / Google Brain〔PDF 首页〕；只建档；既有 **Yiming Yang #1685 / Denny Zhou #17** 增补 #1255 代表作）；`#1256 MaskGIT` → **Huiwen Chang #2452 / Lu Jiang #2453 / Ce Liu #2454 / William T. Freeman #2455**（4；论文时 Google Research〔PDF 首页〕；只建档；既有 **Han Zhang #581** 增补 #1256 代表作〔OpenAlex 作者 ID A5100399257 一致〕）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-25 21:0x · r552 · 21:00 时窗）**：作者 **2443** 人（编号最大 **2443**，本轮 **+39**：`#1251 Emergent Tool Use From Multi-Agent Autocurricula` → **Ingmar Kanitscheider #2405 / Todor Markov #2406 / Yi Wu #2407 / Glenn Powell #2408 / Bob McGrew #2409 / Igor Mordatch #2410**（6；论文时 OpenAI / Google Brain〔PDF 首页〕；只建档；既有 **Bowen Baker #2146** 增补 #1251 代表作）；`#1252 BigCodeBench` → **Terry Yue Zhuo #2411 / Minh Chien Vu #2412 / Jenny Chim #2413 / Han Hu #2414 / Wenhao Yu #2415 / Ratnadira Widyasari #2416 / Imam Nur Bani Yusuf #2417 / Haolan Zhan #2418 / Junda He #2419 / Indraneil Paul #2420 / Simon Brunner #2421 / Chen Gong #2422 / Thong Hoang #2423 / Armel Randy Zebaze #2424 / Xiaoheng Hong #2425 / Wen-Ding Li #2426 / Jean Kaddour #2427 / Ming Xu #2428 / Zhihan Zhang #2429 / Prateek Yadav #2430 / Alex Gu #2431 / Zhoujun Cheng #2432 / Zijian Wang #2433 / Binyuan Hui #2434 / David Lo #2435 / Xiaoning Du #2436 / Harm de Vries #2437 / Leandro Von Werra #2438**（28；论文时 Monash / CSIRO Data61 / SMU / ... / CMU / ServiceNow / Hugging Face〔PDF 首页 26 机构〕；只建档；⚠️ Han Hu #2414〔Monash/CSIRO/SMU〕与既有 #2093 Han Hu〔MSRA，Deformable ConvNets〕同名不同人，未合并；既有 **Naman Jain #175 / Jiawei Liu #1510 / Qian Liu #612 / Niklas Muennighoff #67/#236/#576 / Daniel Fried #1777** 增补 #1252 代表作）；`#1253 TAPAS` → **Jonathan Herzig #2439 / Paweł Krzysztof Nowak #2440 / Thomas Müller #2441 / Francesco Piccinno #2442 / Julian Martin Eisenschlos #2443**（5；论文时 Google Research / Tel-Aviv University〔PDF 首页〕；只建档；⚠️ Thomas Müller #2441〔Google Research〕与既有 #2185 Thomas Müller〔NVIDIA，Instant NGPs〕同名不同人，未合并）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
@@ -499,7 +500,7 @@
 |:--|:--|
 | 姓名 | Albert Gu（中文名 顾世翔；按英文写） |
 | 机构 | Carnegie Mellon University（Machine Learning Department / CSD） |
-| 代表论文 | Mamba（arXiv `2312.00752`，一作）· S4 / 结构化状态空间系列 |
+| 代表论文 | Mamba（arXiv `2312.00752`，一作）· S4 / 结构化状态空间系列 · DSS/S4D（**#1260**，二作；arXiv:2203.14343v3 / NeurIPS 2022） |
 | 邮箱 | **未找到**（`goombalab.github.io` 主页与 `/blog/` 均实测 `HTTP 200` 但**无 `mailto:`**；CMU 个人页 `www.cs.cmu.edu/~albertgu/` 与 `ml.cmu.edu` 教职页均不可用/404 ⇒ 按纪律**不写猜测邮箱**） |
 | 主页 | <https://goombalab.github.io>（实测 `HTTP 200` / 16,373 B） |
 | X 账号 | **@_albertgu**（核验方式：主页 `href="https://x.com/_albertgu"`） |
@@ -2492,7 +2493,7 @@
 |:--|:--|
 | 姓名 | Albert Gu（华人姓名族属 ⇒ 发信按**中文**；机构在美国**不据此判英文**） |
 | 机构 | **Carnegie Mellon University · Machine Learning Department**（助理教授）· 兼 Cartesia 首席科学家 |
-| 代表论文 | Mamba（arXiv `2312.00752`，**一作**）· Mamba-2 / SSD 系列 |
+| 代表论文 | Mamba（arXiv `2312.00752`，**一作**）· Mamba-2 / SSD 系列 · DSS/S4D（**#1260**，二作） |
 | 邮箱 | `agu@cs.cmu.edu`（**PDF v2 首页作者块**；`goombalab.github.io` `200` / 16,373 B **无 `mailto:`** ⇒ 以论文首页地址为准，机构未变） |
 | 主页 | <https://goombalab.github.io/>（`200` / 16,373 B） |
 | X 账号 | **@_albertgu**（`x.com/_albertgu` `200`，`og:title` = `Albert Gu (@_albertgu) on X`，bio = `assistant prof @mldcmu. chief scientist @cartesia. leading the ssm revolution.`） |
@@ -19884,7 +19885,7 @@
 |:--|:--|
 | 姓名 | Shahul Es（`语言=英文(判据=印度姓名族属 + 无对应母语清单；已发信 #411)`） |
 | 机构 | Exploding Gradients（论文时）〔论文 PDF 首页〕 |
-| 代表论文 | Ragas: Automated Evaluation of Retrieval Augmented Generation（**#1005**，arXiv:2309.15217v1，EACL 2024 Demo，一作） |
+| 代表论文 | Ragas: Automated Evaluation of Retrieval Augmented Generation（**#1005**，arXiv:2309.15217v1，EACL 2024 Demo，一作）· OpenAssistant Conversations（**#1261**，作者之一；arXiv:2304.07327v2 / NeurIPS 2023） |
 | 邮箱 | `shahules786@gmail.com`（**A 级**：论文 PDF 首页明文） |
 | 主页 | 未找到可访问现行页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -32950,3 +32951,276 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：SlowFast 双路径视频识别 / 时空分解与侧向融合 / 大规模从零训练配方 → serves **vision / harness / zhulong / SLM / data / pretrain**；未发信：无 A 级现行邮箱（PDF 无邮箱）+ 无 xianlun 中文版（`/abs/1812.03982v1` 404）。 |
+
+### 2458. Ankit Gupta（待跟踪（只建档）· DSS/S4D #1260 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ankit Gupta（`语言=英文(判据=印度姓名族属 Ankit Gupta + IBM Research 美国机构；未发信)`） |
+| 机构 | 论文时 IBM Research〔PDF 首页脚注 + OpenAlex〕；现况未核 |
+| 代表论文 | Diagonal State Spaces are as Effective as Structured State Spaces（**#1260** 一作；arXiv:2203.14343v3 / NeurIPS 2022） |
+| 邮箱 | PDF 首页明文 `ankitgupta.iitkanpur@gmail.com`（仅记录不用于发信）；未找到 A 级现行机构明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：DSS/S4D 一作 / 对角状态空间与 HiPPO 谱初始化 → serves **pretrain / zhulong / SLM / vision / harness**；未发信：PDF 为个人邮箱且无 xianlun 中文版（`/abs/2203.14343v1` 404）。 |
+
+### 2459. Jonathan Berant（待跟踪（只建档）· DSS/S4D #1260 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jonathan Berant（`语言=英文(判据=希伯来姓名族属 Jonathan Berant + Tel Aviv University 机构；未发信)`） |
+| 机构 | 论文时 Tel Aviv University〔OpenAlex〕；现况未核 |
+| 代表论文 | Diagonal State Spaces are as Effective as Structured State Spaces（**#1260** 三作；arXiv:2203.14343v3 / NeurIPS 2022） |
+| 邮箱 | PDF 首页未见个人明文邮箱（不猜）；未找到 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：DSS/S4D 三作 / 长程语言与状态空间 → serves **pretrain / zhulong / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2203.14343v1` 404）+ 同作者 Albert Gu 已发信（#49，守同作者 ≤1）。 |
+
+### 2460. Andreas Köpf（待跟踪（只建档）· OpenAssistant Conversations #1261 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Andreas Köpf（`语言=德文称谓问候+英文正文(判据=德文姓名族属 Andreas Köpf + OpenAssistant 社区；未发信)`） |
+| 机构 | 论文时 OpenAssistant / LAION 社区〔PDF 未列统一机构〕；现况未核 |
+| 代表论文 | OpenAssistant Conversations - Democratizing Large Language Model Alignment（**#1261** 一作；arXiv:2304.07327v2 / NeurIPS 2023） |
+| 邮箱 | PDF 首页明文 `andreas.koepf@provisio.com`（2023 旧邮箱，仅记录不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：OpenAssistant 一作 / 人类反馈对话数据与偏好研究 → serves **posttrain / data / harness / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2304.07327v1` 404）。 |
+
+### 2461. Yannic Kilcher（待跟踪（只建档）· OpenAssistant Conversations #1261 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yannic Kilcher（`语言=德文称谓问候+英文正文(判据=瑞士德文姓名族属 Yannic Kilcher + OpenAssistant 社区；未发信)`） |
+| 机构 | 论文时 OpenAssistant / LAION 社区〔PDF 未列统一机构〕；现况未核 |
+| 代表论文 | OpenAssistant Conversations - Democratizing Large Language Model Alignment（**#1261** 二作；arXiv:2304.07327v2 / NeurIPS 2023） |
+| 邮箱 | PDF 首页明文 `yannic@ykilcher.com`（2023 旧邮箱，仅记录不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：OpenAssistant 二作 / 开源指令模型与对齐数据 → serves **posttrain / data / harness / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2304.07327v1` 404）。 |
+
+### 2462. Dimitri von Rütte（待跟踪（只建档）· OpenAssistant Conversations #1261 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Dimitri von Rütte（`语言=德文称谓问候+英文正文(判据=德文姓名族属 Dimitri von Rütte + OpenAssistant 社区；未发信)`） |
+| 机构 | 论文时 OpenAssistant / LAION 社区〔PDF 未列统一机构〕；现况未核 |
+| 代表论文 | OpenAssistant Conversations - Democratizing Large Language Model Alignment（**#1261** 三作；arXiv:2304.07327v2 / NeurIPS 2023） |
+| 邮箱 | PDF 首页未见个人明文邮箱（不猜）；未找到 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：OpenAssistant 三作 / 人类反馈数据 → serves **posttrain / data / harness / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2304.07327v1` 404）。 |
+
+### 2463. Sotiris Anagnostidis（待跟踪（只建档）· OpenAssistant Conversations #1261 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sotiris Anagnostidis（`语言=英文(判据=希腊姓名族属 Sotiris Anagnostidis + OpenAssistant 社区；未发信)`） |
+| 机构 | 论文时 OpenAssistant / LAION 社区〔PDF 未列统一机构〕；现况未核 |
+| 代表论文 | OpenAssistant Conversations - Democratizing Large Language Model Alignment（**#1261** 四作；arXiv:2304.07327v2 / NeurIPS 2023） |
+| 邮箱 | PDF 首页未见个人明文邮箱（不猜）；未找到 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：OpenAssistant 作者 / 人类反馈数据 → serves **posttrain / data / harness / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2304.07327v1` 404）。 |
+
+### 2464. Zhi-Rui Tam（待跟踪（只建档）· OpenAssistant Conversations #1261 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhi-Rui Tam（`语言=中文(判据=拼音姓名族属 Zhi-Rui Tam + OpenAssistant 社区；未发信)`） |
+| 机构 | 论文时 OpenAssistant / LAION 社区〔PDF 未列统一机构〕；现况未核 |
+| 代表论文 | OpenAssistant Conversations - Democratizing Large Language Model Alignment（**#1261** 五作；arXiv:2304.07327v2 / NeurIPS 2023） |
+| 邮箱 | PDF 首页未见个人明文邮箱（不猜）；未找到 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：OpenAssistant 作者 / 人类反馈数据 → serves **posttrain / data / harness / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2304.07327v1` 404）。 |
+
+### 2465. Keith Stevens（待跟踪（只建档）· OpenAssistant Conversations #1261 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Keith Stevens（`语言=英文(判据=英文姓名族属 Keith Stevens + OpenAssistant 社区；未发信)`） |
+| 机构 | 论文时 OpenAssistant / LAION 社区〔PDF 未列统一机构〕；现况未核 |
+| 代表论文 | OpenAssistant Conversations - Democratizing Large Language Model Alignment（**#1261** 六作；arXiv:2304.07327v2 / NeurIPS 2023） |
+| 邮箱 | PDF 首页未见个人明文邮箱（不猜）；未找到 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：OpenAssistant 作者 / 人类反馈数据 → serves **posttrain / data / harness / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2304.07327v1` 404）。 |
+
+### 2466. Abdullah Barhoum（待跟踪（只建档）· OpenAssistant Conversations #1261 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Abdullah Barhoum（`语言=英文(判据=阿拉伯姓名族属 Abdullah Barhoum + OpenAssistant 社区；未发信)`） |
+| 机构 | 论文时 OpenAssistant / LAION 社区〔PDF 未列统一机构〕；现况未核 |
+| 代表论文 | OpenAssistant Conversations - Democratizing Large Language Model Alignment（**#1261** 七作；arXiv:2304.07327v2 / NeurIPS 2023） |
+| 邮箱 | PDF 首页未见个人明文邮箱（不猜）；未找到 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：OpenAssistant 作者 / 人类反馈数据 → serves **posttrain / data / harness / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2304.07327v1` 404）。 |
+
+### 2467. Nguyen Minh Duc（待跟踪（只建档）· OpenAssistant Conversations #1261 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Nguyen Minh Duc（`语言=英文(判据=越南姓名族属 Nguyen Minh Duc + OpenAssistant 社区；未发信)`） |
+| 机构 | 论文时 OpenAssistant / LAION 社区〔PDF 未列统一机构〕；现况未核 |
+| 代表论文 | OpenAssistant Conversations - Democratizing Large Language Model Alignment（**#1261** 八作；arXiv:2304.07327v2 / NeurIPS 2023） |
+| 邮箱 | PDF 首页未见个人明文邮箱（不猜）；未找到 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：OpenAssistant 作者 / 人类反馈数据 → serves **posttrain / data / harness / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2304.07327v1` 404）。 |
+
+### 2468. Oliver Stanley（待跟踪（只建档）· OpenAssistant Conversations #1261 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Oliver Stanley（`语言=英文(判据=英文姓名族属 Oliver Stanley + OpenAssistant 社区；未发信)`） |
+| 机构 | 论文时 OpenAssistant / LAION 社区〔PDF 未列统一机构〕；现况未核 |
+| 代表论文 | OpenAssistant Conversations - Democratizing Large Language Model Alignment（**#1261** 九作；arXiv:2304.07327v2 / NeurIPS 2023） |
+| 邮箱 | PDF 首页未见个人明文邮箱（不猜）；未找到 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：OpenAssistant 作者 / 人类反馈数据 → serves **posttrain / data / harness / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2304.07327v1` 404）。 |
+
+### 2469. Richárd Nagyfi（待跟踪（只建档）· OpenAssistant Conversations #1261 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Richárd Nagyfi（`语言=英文(判据=匈牙利姓名族属 Richárd Nagyfi + OpenAssistant 社区；未发信)`） |
+| 机构 | 论文时 OpenAssistant / LAION 社区〔PDF 未列统一机构〕；现况未核 |
+| 代表论文 | OpenAssistant Conversations - Democratizing Large Language Model Alignment（**#1261** 作者；arXiv:2304.07327v2 / NeurIPS 2023） |
+| 邮箱 | PDF 首页未见个人明文邮箱（不猜）；未找到 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：OpenAssistant 作者 / 人类反馈数据 → serves **posttrain / data / harness / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2304.07327v1` 404）。 |
+
+### 2470. Sameer Suri（待跟踪（只建档）· OpenAssistant Conversations #1261 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sameer Suri（`语言=英文(判据=印度姓名族属 Sameer Suri + OpenAssistant 社区；未发信)`） |
+| 机构 | 论文时 OpenAssistant / LAION 社区〔PDF 未列统一机构〕；现况未核 |
+| 代表论文 | OpenAssistant Conversations - Democratizing Large Language Model Alignment（**#1261** 作者；arXiv:2304.07327v2 / NeurIPS 2023） |
+| 邮箱 | PDF 首页未见个人明文邮箱（不猜）；未找到 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：OpenAssistant 作者 / 人类反馈数据 → serves **posttrain / data / harness / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2304.07327v1` 404）。 |
+
+### 2471. David Glushkov（待跟踪（只建档）· OpenAssistant Conversations #1261 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | David Glushkov（`语言=英文(判据=斯拉夫姓名族属 David Glushkov + OpenAssistant 社区；未发信)`） |
+| 机构 | 论文时 OpenAssistant / LAION 社区〔PDF 未列统一机构〕；现况未核 |
+| 代表论文 | OpenAssistant Conversations - Democratizing Large Language Model Alignment（**#1261** 作者；arXiv:2304.07327v2 / NeurIPS 2023） |
+| 邮箱 | PDF 首页未见个人明文邮箱（不猜）；未找到 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：OpenAssistant 作者 / 人类反馈数据 → serves **posttrain / data / harness / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2304.07327v1` 404）。 |
+
+### 2472. Arnav Dantuluri（待跟踪（只建档）· OpenAssistant Conversations #1261 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Arnav Dantuluri（`语言=英文(判据=印度姓名族属 Arnav Dantuluri + OpenAssistant 社区；未发信)`） |
+| 机构 | 论文时 OpenAssistant / LAION 社区〔PDF 未列统一机构〕；现况未核 |
+| 代表论文 | OpenAssistant Conversations - Democratizing Large Language Model Alignment（**#1261** 作者；arXiv:2304.07327v2 / NeurIPS 2023） |
+| 邮箱 | PDF 首页未见个人明文邮箱（不猜）；未找到 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：OpenAssistant 作者 / 人类反馈数据 → serves **posttrain / data / harness / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2304.07327v1` 404）。 |
+
+### 2473. Andrew Maguire（待跟踪（只建档）· OpenAssistant Conversations #1261 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Andrew Maguire（`语言=英文(判据=英文姓名族属 Andrew Maguire + OpenAssistant 社区；未发信)`） |
+| 机构 | 论文时 OpenAssistant / LAION 社区〔PDF 未列统一机构〕；现况未核 |
+| 代表论文 | OpenAssistant Conversations - Democratizing Large Language Model Alignment（**#1261** 作者；arXiv:2304.07327v2 / NeurIPS 2023） |
+| 邮箱 | PDF 首页未见个人明文邮箱（不猜）；未找到 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：OpenAssistant 作者 / 人类反馈数据 → serves **posttrain / data / harness / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2304.07327v1` 404）。 |
+
+### 2474. Christoph Schuhmann（待跟踪（只建档）· OpenAssistant Conversations #1261 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Christoph Schuhmann（`语言=德文称谓问候+英文正文(判据=德文姓名族属 Christoph Schuhmann + OpenAssistant 社区；未发信)`） |
+| 机构 | 论文时 OpenAssistant / LAION 社区〔PDF 未列统一机构〕；现况未核 |
+| 代表论文 | OpenAssistant Conversations - Democratizing Large Language Model Alignment（**#1261** 作者；arXiv:2304.07327v2 / NeurIPS 2023） |
+| 邮箱 | PDF 首页未见个人明文邮箱（不猜）；未找到 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：OpenAssistant 作者 / LAION 开放数据 → serves **posttrain / data / harness / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2304.07327v1` 404）。 |
+
+### 2475. Huu Nguyen（待跟踪（只建档）· OpenAssistant Conversations #1261 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Huu Nguyen（`语言=英文(判据=越南姓名族属 Huu Nguyen + OpenAssistant 社区；未发信)`） |
+| 机构 | 论文时 OpenAssistant / LAION 社区〔PDF 未列统一机构〕；现况未核 |
+| 代表论文 | OpenAssistant Conversations - Democratizing Large Language Model Alignment（**#1261** 作者；arXiv:2304.07327v2 / NeurIPS 2023） |
+| 邮箱 | PDF 首页未见个人明文邮箱（不猜）；未找到 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：OpenAssistant 作者 / 人类反馈数据 → serves **posttrain / data / harness / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2304.07327v1` 404）。 |
+
+### 2476. Alexander Mattick（待跟踪（只建档）· OpenAssistant Conversations #1261 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alexander Mattick（`语言=德文称谓问候+英文正文(判据=德文姓名族属 Alexander Mattick + OpenAssistant 社区；未发信)`） |
+| 机构 | 论文时 OpenAssistant / LAION 社区〔PDF 未列统一机构〕；现况未核 |
+| 代表论文 | OpenAssistant Conversations - Democratizing Large Language Model Alignment（**#1261** 末位；arXiv:2304.07327v2 / NeurIPS 2023） |
+| 邮箱 | PDF 首页明文 `alexander.mattick@googlemail.com`（2023 旧邮箱，仅记录不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：OpenAssistant 作者 / 人类反馈数据 → serves **posttrain / data / harness / zhulong**；未发信：无 A 级现行机构邮箱 + 无 xianlun 中文版（`/abs/2304.07327v1` 404）。 |
+
+### 2477. R. F. Freitas（待跟踪（只建档）· Storage-class memory #1262 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | R. F. Freitas（`语言=葡语称谓问候+英文正文(判据=葡语姓名族属 Freitas + IBM Almaden 美国机构；未发信)`） |
+| 机构 | 论文时 IBM Almaden Research Center, San Jose, CA〔Crossref 作者机构明文〕；现况未核 |
+| 代表论文 | Storage-class memory: The next storage system technology（**#1262** 一作；IBM J Res Dev 52(4.5):439–447, 2008；DOI 10.1147/rd.524.0439） |
+| 邮箱 | 未见个人明文邮箱（付费墙 PDF 未取，不猜）；未找到 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：SCM 一作 / 存储级内存与数据中心 I/O、空间、功耗 → serves **data / harness / pretrain**；未发信：无 A 级现行邮箱 + 无 arXiv / xianlun 中文版。 |
+
+### 2478. W. W. Wilcke（待跟踪（只建档）· Storage-class memory #1262 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | W. W. Wilcke（`语言=德文称谓问候+英文正文(判据=德/荷姓名族属 Wilcke + IBM Almaden 美国机构；未发信)`） |
+| 机构 | 论文时 IBM Almaden Research Center, San Jose, CA〔Crossref 作者机构明文〕；现况未核 |
+| 代表论文 | Storage-class memory: The next storage system technology（**#1262** 二作；IBM J Res Dev 52(4.5):439–447, 2008；DOI 10.1147/rd.524.0439） |
+| 邮箱 | 未见个人明文邮箱（付费墙 PDF 未取，不猜）；未找到 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：SCM 二作 / 存储级内存与存储系统技术展望 → serves **data / harness / pretrain**；未发信：无 A 级现行邮箱 + 无 arXiv / xianlun 中文版。 |
