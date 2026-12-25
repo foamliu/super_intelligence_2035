@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中美基模差距下的 Harness 与领域多模态</title>
+<style>
+  :root {
+    --bg: #f5f6f8; --card: #ffffff; --ink: #1f2328; --muted: #5c6670; --line: #e3e6ea;
+    --accent: #1a56db; --accent-soft: #eef3fc;
+    --judge: #0f8a5f; --judge-soft: #e9f7f0;
+    --argue: #b26a00; --argue-soft: #fdf4e3;
+    --concl: #7a3ff2; --concl-soft: #f2ecfd;
+    --threat: #c0392b; --threat-soft: #fdeceb;
+    --mitigate: #0f8a5f; --mitigate-soft: #e9f7f0;
+    --evid: #4b5563; --evid-soft: #f0f2f5;
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); line-height:1.78; font-size:15.5px;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC","Source Han Sans SC","Segoe UI",sans-serif; }
+  .wrap { max-width:900px; margin:0 auto; padding:40px 24px 80px; }
+
+  header.hero { background:linear-gradient(135deg,#101c33 0%,#14324f 55%,#0f3d6e 100%); color:#fff;
+    border-radius:14px; padding:34px 32px 30px; margin-bottom:22px; }
+  header.hero .kicker { font-size:12.5px; letter-spacing:.14em; opacity:.72; text-transform:uppercase; margin-bottom:10px; }
+  header.hero h1 { margin:0 0 10px; font-size:25px; line-height:1.4; font-weight:700; }
+  header.hero .sub { opacity:.86; font-size:14.5px; }
+  header.hero .meta { margin-top:14px; font-size:13px; opacity:.68; }
+
+  .note { background:#fffbe6; border:1px solid #f0e6b0; border-left:4px solid #e3c23c;
+    padding:12px 16px; border-radius:8px; font-size:13.5px; color:#5c4a00; margin-bottom:26px; }
+
+  section { margin-bottom:34px; }
+  h2 { font-size:19px; margin:0 0 6px; padding-bottom:8px; border-bottom:2px solid var(--line);
+    display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; }
+  h2 .no { color:#fff; background:var(--accent); border-radius:6px; font-size:13px; padding:1px 9px; white-space:nowrap; }
+  h2 .en { font-size:12px; color:var(--muted); font-weight:400; }
+  .lead { color:var(--muted); margin:0 0 16px; font-size:14.5px; }
+
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:18px 20px; margin-bottom:14px; }
+  .tag { display:inline-block; font-size:12px; font-weight:600; border-radius:999px; padding:1px 10px; margin-right:8px; vertical-align:1px; }
+  .tag.judge  { background:var(--judge-soft); color:var(--judge); }
+  .tag.argue  { background:var(--argue-soft); color:var(--argue); }
+  .tag.concl  { background:var(--concl-soft); color:var(--concl); }
+  .tag.threat { background:var(--threat-soft); color:var(--threat); }
+  .tag.mitig  { background:var(--mitigate-soft); color:var(--mitigate); }
+  .tag.evid   { background:var(--evid-soft); color:var(--evid); }
+
+  .card .h { font-weight:700; margin:0 0 10px; font-size:15.5px; }
+  .card p { margin:0 0 10px; } .card p:last-child { margin-bottom:0; }
+  .card ul, .card ol { margin:0 0 10px; padding-left:22px; } .card li { margin:4px 0; }
+  .card .src { font-size:12px; color:var(--muted); margin-top:8px; }
+
+  .oneline { font-weight:600; background:var(--accent-soft); border-left:4px solid var(--accent);
+    padding:12px 16px; border-radius:8px; margin:0 0 14px; }
+
+  .premises { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-bottom:6px; }
+  .premise { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; border-top:3px solid var(--accent); }
+  .premise .k { font-size:12px; color:var(--muted); letter-spacing:.05em; }
+  .premise .v { margin-top:6px; font-weight:600; }
+  @media (max-width:680px){ .premises { grid-template-columns:1fr; } }
+
+  /* 一页速览 */
+  .summary { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:6px; }
+  .sum-item { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:15px 17px; border-top:3px solid var(--accent); }
+  .sum-item .t { font-weight:700; margin-bottom:6px; font-size:14.5px; }
+  .sum-item p { margin:0; font-size:13.5px; color:#465668; }
+  @media (max-width:680px){ .summary { grid-template-columns:1fr; } }
+
+  table { width:100%; border-collapse:collapse; font-size:13.5px; margin:6px 0 4px; }
+  th, td { border:1px solid var(--line); padding:9px 11px; text-align:left; vertical-align:top; }
+  th { background:#f0f2f5; font-weight:600; }
+  td .t { font-weight:700; }
+  td.hit  { color:var(--judge); font-weight:700; }
+  td.add  { color:var(--accent); font-weight:700; }
+
+  .strength { margin-top:6px; }
+  .strength .row { margin:8px 0; }
+  .strength .lbl { font-size:13px; margin-bottom:3px; color:var(--muted); }
+  .strength .lbl b { color:var(--ink); }
+  .bar { height:14px; border-radius:7px; background:#eef0f3; overflow:hidden; }
+  .bar .fill { height:100%; border-radius:7px; }
+  .fill.scene { width:100%; background:linear-gradient(90deg,#1a56db,#3b82f6); }
+  .fill.model { width:38%; background:linear-gradient(90deg,#9aa4b0,#b7c0cb); }
+
+  .mitig-grid { display:grid; grid-template-columns:1fr; gap:10px; }
+  .mitig-item { border:1px solid var(--line); border-left:4px solid var(--mitigate);
+    background:#fbfdfb; border-radius:8px; padding:12px 15px; }
+  .mitig-item .n { font-weight:700; color:var(--mitigate); margin-right:8px; }
+
+  .fig { background:#fbfcfe; border:1px solid var(--line); border-radius:10px; padding:14px; margin:12px 0; }
+  .fig svg { width:100%; height:auto; display:block; }
+  .fig .cap { font-size:12px; color:var(--muted); text-align:center; margin-top:6px; }
+
+  .questions { background:#101c33; color:#e8edf5; border-radius:12px; padding:20px 24px; }
+  .questions h3 { color:#fff; margin:0 0 12px; font-size:16px; }
+  .questions ol { margin:0; padding-left:22px; }
+  .questions li { margin:9px 0; }
+  .questions li::marker { color:#6ea8ff; }
+
+  .sources { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 20px; }
+  .sources h3 { margin:0 0 10px; font-size:15px; }
+  .sources ol { margin:0; padding-left:20px; font-size:13px; color:var(--muted); }
+  .sources li { margin:5px 0; }
+  .sources b { color:var(--ink); }
+
+  .foot { text-align:center; color:var(--muted); font-size:12.5px; margin-top:26px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker">技术闲谈 · 线下研讨材料</div>
+    <h1>中美基模差距下的 Harness 与领域多模态</h1>
+    <div class="sub">在三个判断基础上做技术方向选择；每条判断落到可查证证据，并标清「判断 / 待论证 / 结论」</div>
+    <div class="meta">Paul Liu · 合肥 · 2026 年 12 月</div>
+  </header>
+
+  <div class="note">
+    <b>阅读约定：</b>四类标签 ——
+    <span class="tag judge">判断</span>已形成的判断，
+    <span class="tag argue">待论证</span>需在研讨中讨论的命题，
+    <span class="tag concl">结论</span>希望讨论清楚的落点，
+    <span class="tag evid">证据</span>可查证事实。
+    三个共识前提不在本次讨论范围内，作为起点接受。
+  </div>
+
+  <!-- 前提 -->
+  <section>
+    <h2><span class="no">共识前提</span></h2>
+    <div class="premises">
+      <div class="premise"><div class="k">前提 A</div><div class="v">当前阶段中美基模能力差距存在且在特定维度拉大</div></div>
+      <div class="premise"><div class="k">前提 B</div><div class="v">需立足国内基模生态推进合作，降低外部依赖风险</div></div>
+      <div class="premise"><div class="k">前提 C</div><div class="v">面临算力 / 设备与基模能力双重约束，同时受芯片研发物理周期限制</div></div>
+    </div>
+  </section>
+
+  <!-- 一页速览 -->
+  <section>
+    <h2><span class="no">一些判断</span><span class="en">一页速览</span></h2>
+    <div class="summary">
+      <div class="sum-item"><div class="t">差距在拉大，成因四条</div><p>算力（约 1/50）+ 蒸馏收紧 + 原生多模态新战场 + RSI。RSI 不是「盯」的对象：海外靠 AI 加速 AI 研发、把「模型斜率」越拉越陡，长鑫有物理墙拼不了，只能把可自主加速的「Harness 斜率」做到极致。</p></div>
+      <div class="sum-item"><div class="t">Harness 归属场景拥有者</div><p>绑定强度：场景 &gt; 模型。工具调度 / 插件底座用开源，上下文管理与场景层自研，模型适配层绑国内基模厂。</p></div>
+      <div class="sum-item"><div class="t">总纲：Harness 管理 ICL 学习曲线</div><p>第一个 token 的 loss 人人相同，差距全由斜率拉开；斜率主要由底模决定，Harness 再拉一截，让差距从「发散」转为「可控」。</p></div>
+      <div class="sum-item"><div class="t">多模态要拆开看，长程自主才是首要对冲</div><p>芯片确实要「看图」——版图/波形/原理图，以及对称、布局这类空间概念；但这是「领域图形多模态」，不是海外主打的「自然音视频」，得自建。「持续模式」（长程自主）才是要对冲的海外新能力。</p></div>
+    </div>
+  </section>
+
+  <!-- 话题一 -->
+  <section>
+    <h2><span class="no">话题一</span><span class="en">差距是怎么拉开的</span></h2>
+    <p class="lead">先回答「怎么发生」，后续话题的取舍才成立。</p>
+
+    <div class="oneline">一句话判断：差距不是「文本能力退步」，而是海外在文本之外、用超额算力开辟了第二战场，国内被算力约束锁死在文本战场。</div>
+
+    <div class="card">
+      <div class="h"><span class="tag judge">判断</span>发生机制（四条并列）</div>
+      <ol>
+        <li><b>算力错配：</b>「卡算力」后，DeepSeek 训练算力约为 OpenAI / Anthropic 的 <b>1/50</b>（CTS 估算 51 倍；美国前五 vs 中国前五约 10 倍）。</li>
+        <li><b>蒸馏收紧：</b>过去国内靠蒸馏低成本追赶；Anthropic 2026 年 2 月、9 月两次拦截（2.4 万账号、1600 万次交互），这条路被切断。</li>
+        <li><b>文本见顶、多模态开新战场：</b>纯文本 Scaling-Law 见顶、CommonCrawl 临近耗尽；海外把「多余算力」转向原生多模态预训练（GPT-6 Symphony 四模态统一编码、GPT-6.3 原生音视频）。</li>
+        <li><b>RSI 递归自我改进：</b>美国用这代 AI 加速研发下一代（下节展开）。</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <div class="h"><span class="tag evid">证据</span>RSI 的量化证据：Anthropic 45 页论文</div>
+      <p><b>《递归自我改进与AI进步的速度》</b>（The Anthropic Institute Working Paper 2026-04，2026-12-10，45 页）。</p>
+      <ul>
+        <li>AECI 能力指数过去两年 <b>133 → 186</b>（+53 点）；2025 年 10 月前年增约 15 点，此后翻倍到约 <b>32 点</b>——斜率翻倍。</li>
+        <li>内部数据：Claude 已写出 Anthropic 代码库新增代码的 <b>&gt;90%</b>；AI 可能已使能力进步速度翻倍。</li>
+        <li>模型含四条力：研究投入（λ）、点子变难（β）、自动化（sK）、<b>最弱一环（θ）</b>。</li>
+        <li>结论：若不干预，2028 年底 <b>69%</b> 情景 AECI 突破 300——届时 AI 领先今天 frontier 的幅度，比今天 frontier 领先 GPT-2 还大。</li>
+        <li><b>关键关联：</b>论文在「AI 加速 AI 研发」场景下，把最弱一环定位为「判断哪个方向值得投入」——提示一个通用瓶颈：判断比生成更稀缺。长鑫的版本更具体：芯片 agent 最缺的不是生成代码，而是判断「哪个调试方向值得试、什么信息值得放进窗口」。这正是<b>价值评估（SLM）</b>要解决的（见总纲）。</li>
+      </ul>
+      <p class="src">来源：anthropic.com/research/working-papers/2026-04（作者为六位经济学家，观点不代表 Anthropic）。</p>
+    </div>
+
+    <div class="card">
+      <div class="h"><span class="tag argue">待论证</span>「差距拉大」取决于评测口径</div>
+      <p><b>反向数据点：</b>Bloomberg Intelligence（2026-10）称中美差距缩至 <b>3%</b>；Artificial Analysis（2026-12）却称美国领先 <b>18 分</b>、中国模型跌出前十（Kimi K3.1 Pro 第 12）。同一时间段、两个相反结论，差别只在口径。</p>
+      <p><b>原因：</b>AA 于 10 月底把评测换成真实软件工程、科学研究、agentic 任务（不再是知识问答），此前未测到的差距才暴露。</p>
+      <p><b>落到长鑫：</b>芯片设计（EDA 脚本、验证、调试）本身就是「真实工程任务」，不是知识问答。所以应按真实任务口径看待差距——<b>对长鑫，差距更接近 AA 的 18 分，而不是 Bloomberg 的 3%。</b></p>
+    </div>
+
+    <div class="card">
+      <div class="h"><span class="tag concl">落点</span>RSI 的读法：不是「盯」，是「认输那一块、押注这一块」</div>
+      <p>不能在同一战场、用同样资源跟海外硬拼，须选战场。<b>RSI 是模型公司的游戏，不是长鑫能跟的</b>：OpenAI / Anthropic 用更强的大模型 + Harness 加速大模型研发，软件无物理墙，可指数自加速；长鑫做芯片，有物理墙（tape-out 周期、制造、良率），「模型斜率」这一块拼不了。长鑫能自主加速的只有一处——<b>Harness 斜率</b>（信息筛选、领域 know-how）。所以 RSI 的作用是反过来确认：海外「模型斜率」在变陡，长鑫的对策就是把「Harness 斜率」做到极致（话题二、总纲）。</p>
+    </div>
+  </section>
+
+  <!-- 话题二 -->
+  <section>
+    <h2><span class="no">话题二</span><span class="en">Harness 挑模型，模型也挑 Harness —— 谁绑定谁更深</span></h2>
+    <p class="lead">决定「深度绑定国内基模公司」到底绑什么、自研什么。</p>
+
+    <div class="card">
+      <div class="h"><span class="tag judge">现象</span></div>
+      <ul>
+        <li>Harness 与模型、场景都存在耦合：OpenAI 的 Codex 离开 GPT-6.3 底模就掉档，GPT-6.3 离开 Codex 也一样；Harness 与场景同样如此。</li>
+        <li><b>外部：</b>「Agent 能力一半靠模型、一半靠 Harness」已成共识；DeepSeek 2026-08 开源 DeepSeek Harness（全插件架构）。但「一切皆插件」更接近实验平台而非产品——可插拔 ≠ 低耦合、可配置 ≠ 可演化（见《从「一切皆插件」到协同演化》）。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="h"><span class="tag argue">待论证</span>三种立场</div>
+      <table>
+        <thead><tr><th style="width:130px">立场</th><th>推理</th><th>技术方向</th></tr></thead>
+        <tbody>
+          <tr><td class="t">模型绑定更深</td><td>Harness↔模型强耦合 → 模型厂最懂自己底模怎么驱动</td><td>直接用 DeepSeek Harness</td></tr>
+          <tr><td class="t">场景绑定更深</td><td>Harness↔场景强耦合（成功判据/工具/数据都来自场景）→ 模型厂给不了</td><td>自研 Harness</td></tr>
+          <tr><td class="t">第三条路</td><td>DeepSeek Harness 是全插件架构，场景逻辑可作插件 → 脚手架层商品化，场景层才需自研</td><td>开源底座 + 自研场景插件</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="h"><span class="tag argue">待论证</span>判断：场景绑定更深 —— 论述</div>
+      <ol>
+        <li><b>模型层已商品化、可替换，不是护城河。</b>主流模型能力趋同——李开复（2026-12）直言「底层模型已成为扁平的商品化市场」；海外共识同样认定「the model is not the moat」（Foundation Capital，2026-06：模型是「replaceable engine」，价值在「harness + model 接入具体客户环境」）。所以模型适配层与模型厂协作即可，不必自研。</li>
+        <li><b>场景决定 Harness 的「成功判据」与「反馈回路」。</b>芯片场景里「做得好」= RTL 过仿真、过 Lint、时序收敛、PPA 达标、可制造（DFM）。这些验证回路依赖自身 EDA 工具链、PDK、sign-off 标准——是黑盒，模型厂不知道也不该知道。</li>
+        <li><b>场景决定 Harness 要暴露的工具与数据接口。</b>通用 Harness 给 shell/文件/编辑器；芯片 agent 需要综合、布局布线、仿真、DRC/LVS、波形检查、版图查看，以及内部 IP 库、历史 tape-out 经验。全是专有、场景特定的。</li>
+        <li><b>战略账：</b>模型层已商品化，真正的护城河在场景层——把场景层交给模型厂，等于把「实践和知识转化成 agents」的能力让渡出去。沉淀在 Harness 的领域 know-how 与场景数据（验证回路、决策痕迹），模型厂既没有、也拿不到。</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <div class="h"><span class="tag concl">结论</span>绑定强度 + 三层边界</div>
+      <div class="strength">
+        <div class="row"><div class="lbl"><b>Harness ↔ 场景</b>（成功判据 / 工具 / 数据 / 反馈回路）</div><div class="bar"><div class="fill scene"></div></div></div>
+        <div class="row"><div class="lbl"><b>Harness ↔ 模型</b>（prompt / tool-use 格式对齐，可重训）</div><div class="bar"><div class="fill model"></div></div></div>
+      </div>
+      <p style="margin-top:12px">「深度绑定国内基模公司」的正确姿势，是把 Harness 拆成三层，各归其位：</p>
+      <ul>
+        <li><b>脚手架层</b>（工具调度协议 / 插件机制底座）：MCP 等协议已标准化，底座用开源即可；但权限控制等要匹配长鑫内部研发环境，仍需在开源 plugin 机制上自研。</li>
+        <li><b>场景层</b>（上下文管理 / 长期记忆管理 / EDA 验证回路 / 工具接口 / 数据注入）：<b>必须自研</b>。上下文管理是 Harness 内核——「什么信息值得放进有限窗口」高度依赖芯片场景，不是商品化通用件。</li>
+        <li><b>模型适配层</b>（tool-use 对齐 / 领域续训 / 长上下文）：<b>与国内头部基模公司深度绑定</b>，共同完成。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 总纲 -->
+  <section>
+    <h2><span class="no">总纲</span><span class="en">Harness 的职责 = 管理 in-context 学习曲线</span></h2>
+    <p class="lead">把前面所有东西收成一句话：第一个 token 的 loss 人人相同（任务固有难度），之后的差距全由斜率拉开——斜率主要由底模决定，Harness 起辅助作用。</p>
+
+    <div class="card">
+      <div class="h"><span class="tag evid">出处</span>从 in-weight 到 in-context：两条同构的幂律</div>
+      <ul>
+        <li><b>in-weight scaling law</b>（训练期，权重变）：loss 随模型规模 / 数据 / 算力呈幂律 <i>L ∝ N<sup>−α</sup></i>，log-log 上是一条<b>向下倾斜的直线</b>。</li>
+        <li><b>in-context 学习曲线</b>（权重冻结，上下文变）：loss 随上下文 token 数同样呈幂律 <i>L ∝ T<sup>−α</sup></i>。Anthropic《In-context Learning and Induction Heads》（Chris Olah 通讯作者）把 ICL 直接定义为「decreasing loss at increasing token indices」——即在上下文内，loss 随 token 序号下降，这本身就是一条学习曲线。</li>
+        <li><b>ICL 曲线的斜率（α）：</b>α 越大，loss 随上下文 token 下降越快——<b>用更少的 token 达到答案能力更强</b>。这是「学习曲线」的直觉来源；下文「可测试性」用 Pass@1 量的「斜率 α」，量的是跨多轮任务的错误率收敛，与这里的 ICL loss 同构但不同量。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="h"><span class="tag concl">战略落点</span>斜率由底模主导，Harness 再拉一截</div>
+      <div class="fig">
+        <svg viewBox="0 0 720 320" role="img" aria-label="log-log 尺度下三条 in-context 学习曲线：loss 随有效 token 下降" xmlns="http://www.w3.org/2000/svg">
+          <line x1="62" y1="16" x2="62" y2="260" stroke="#c4cbd4" stroke-width="1"/>
+          <line x1="62" y1="260" x2="680" y2="260" stroke="#c4cbd4" stroke-width="1"/>
+          <text x="30" y="24" font-size="11.5" fill="#5c6670">loss 高</text>
+          <text x="30" y="258" font-size="11.5" fill="#5c6670">loss 低</text>
+          <text x="20" y="150" font-size="10.5" fill="#5c6670" transform="rotate(-90 20 150)">下一 token loss / 错误率</text>
+          <text x="676" y="284" font-size="12" fill="#5c6670" text-anchor="end">上下文 token 数（log）</text>
+          <g font-size="10.5" fill="#9aa4b0">
+            <text x="170" y="276">10¹</text><text x="290" y="276">10²</text><text x="410" y="276">10³</text>
+            <text x="530" y="276">10⁴</text><text x="650" y="276">10⁵</text>
+          </g>
+          <line x1="70" y1="50" x2="670" y2="90" stroke="#8a94a3" stroke-width="3"/>
+          <line x1="70" y1="50" x2="670" y2="215" stroke="#0f8a5f" stroke-width="3"/>
+          <line x1="70" y1="50" x2="670" y2="250" stroke="#c0392b" stroke-width="3"/>
+          <circle cx="70" cy="50" r="4" fill="#1f2328"/>
+          <text x="78" y="46" font-size="11" fill="#5c6670">第一个 token：loss 相同</text>
+          <text x="660" y="80" font-size="12.5" fill="#8a94a3" text-anchor="end">国产底模 + 通用 Harness（斜率浅）</text>
+          <text x="660" y="207" font-size="12.5" fill="#0f8a5f" text-anchor="end">国产底模 + 领域 Harness（斜率接近）</text>
+          <text x="660" y="242" font-size="12.5" fill="#c0392b" text-anchor="end">海外 frontier + 通用 Harness（斜率深）</text>
+          <line x1="450" y1="80" x2="450" y2="145" stroke="#0f8a5f" stroke-width="2"/>
+          <polygon points="446,140 454,140 450,152" fill="#0f8a5f"/>
+          <text x="458" y="116" font-size="11" fill="#0f8a5f">领域 Harness</text>
+        </svg>
+        <div class="cap">纵轴 = 芯片设计任务中「下一个 token 的 loss / 错误率」（越靠下越好；loss 是 ICL 理论口径，错误率 = 1 − Pass@1 是工程度量口径，斜率 α 用错误率量，见「可测试性」）；横轴 = 上下文 token 数（log，含模型生成 + 工具返回）。三条线从同一首个 token 出发，斜率不同。</div>
+      </div>
+      <p><b>斜率主要由底模决定，Harness 起辅助作用。</b>三条线从同一个「第一个 token」出发——那时还没有上下文，loss 由任务固有难度决定，人人一样高。光拼底模（同为通用 Harness）：海外 frontier 斜率深，国产底模斜率浅，差距随上下文发散。领域 Harness 的作用，是在底模给定的斜率基础上<b>再拉陡一截</b>——拉得好，国产斜率有望<b>接近</b>海外那条；至少差距从「发散」转为「可控」。</p>
+      <p><b>领域 Harness 里有什么？</b>两类「底模给不了」的东西，对应 2025 年行业新共识「上下文工程」（context engineering）的两个层次：</p>
+      <ul>
+        <li><b>Harness 内核 = 上下文工程</b>：Karpathy（2025-06）主张用 context engineering 取代 prompt engineering——「LLM 是 CPU，context window 是 RAM」；Anthropic《Effective Context Engineering for AI Agents》（2025-09）定义为「在推理期间筛选、维护最优 token 集合」，落地是 Write / Select / Compress / Isolate 四件事。context window 是<b>工作记忆</b>、不是长期记忆，所以内核持续回答「<b>什么信息才值得放进有限的上下文窗口</b>」。</li>
+        <li><b>领域 know-how = 领域 Skill</b>：Anthropic 的 Agent Skills（2025）把「怎么做」（procedural knowledge）封装成可复用模块——真实 trace 反思出的 EDA 流程、验证回路、调试套路，就是领域版 Skill。它们作为 few-shot 示例注入窗口（Anthropic 原话：示例「胜过千言万语」），是<b>早期 token</b>，让 loss 更快下降、直接省试错成本。</li>
+      </ul>
+      <p style="color:var(--muted);font-size:13.5px">为什么「什么值得放进窗口」是关键：Chroma Research《Context Rot》（2025）测十余个主流模型，输入变长、表现一致退化；Anthropic / LangChain / Manus 三家独立结论是「Agent 的失败大多是上下文失败，不是模型失败」。</p>
+      <p style="color:var(--muted);font-size:13.5px">窗口里的 token 不止模型自己生成：工具 / 求解器 / 环境返回的反馈 token 也进窗口。它们是降低状态不确定性的高密度观测，但原始输出冗余（波形全量、log 全文），不经筛选 / 结构化 / 压缩就会把窗口冲垮——「什么值得放进窗口」同样适用于工具返回 token。</p>
+    </div>
+
+    <div class="card">
+      <div class="h"><span class="tag argue">待论证</span>三个杠杆 —— 都服务于「什么值得放入窗口」</div>
+      <ol>
+        <li><b>规则（稳定约束层）</b>：induction heads 靠「重复模式」工作——一致格式、结构化状态、确定性命名 = 可预测的重复模式 = 归纳更容易触发 = 曲线更陡。这对应 Anthropic 提示最佳实践里的「用 XML 标签构建结构、结构化输出遵循 schema」：格式一致，模式才可预测。</li>
+        <li><b>价值模块（SLM）</b>：是「斜率调节器」——实时决定「什么值得放入窗口」。这正是 MemGPT / Letta（NeurIPS 2023）「self-editing memory」的思路：LLM 通过函数调用主动管理记忆，而非被动接受固定上下文。长篇大论言不及义 = 曲线变平甚至变负（更多 token 不再降低 loss，反而偏离目标）；价值 SLM 在曲线变平前注入 / 压缩 / 重定向上下文，让它重新变陡。</li>
+        <li><b>结构化状态</b>：SLM 直读结构化状态而非 LLM 自然语言摘要。MemGPT 的 Core Memory 是固定分区的结构化 block（可编辑、直读）；Anthropic 的 state management 最佳实践也明确「结构化数据用 JSON 等结构化格式」。摘要已被语言化、漂移，单位 token 信息密度低，浪费斜率。</li>
+      </ol>
+      <p><b>关于「情绪」佐证：</b>医学案例（Damasio 的 somatic marker 假说：失去情绪的病人智力正常却无法决策）是<b>类比</b>，不是证据。更严谨的版本是《从大小模型协作到双系统智能》里的 Panksepp 研究——「皮质下价值系统紧贴反馈、新皮质/LLM 易被内部表征劫持」：情绪/价值的本质是<b>紧贴环境反馈、不被概念劫持</b>，这正是价值 SLM 要扮演的角色。</p>
+      <p><b>与 RSI 论文的呼应：</b>Anthropic 把「最弱一环」定位为「研究品味」（判断哪个方向值得投入）——价值评估正是针对这一瓶颈，而非锦上添花。</p>
+    </div>
+
+    <div class="card">
+      <div class="h"><span class="tag judge">可测试性</span>「斜率 α」可以量</div>
+      <p>固定任务集，扫不同 Harness 上下文策略（结构化 vs 自然语言、注入时机、压缩策略），在 log-log 尺度画「错误率 vs 有效 token」，拟合幂律、比较斜率 α（错误率 = 1 − Pass@1）。口径要分清：这里量的是<b>跨多轮任务的收敛曲线</b>（test-time compute scaling，Snell et al.），不是总纲图里的<b>单次上下文 ICL 曲线</b>（loss vs token 序号，Olah）——两者同构（都是幂律、都是「更多有效 token → 更低错误」），但一个是错误率、一个是 loss，不冒充同一个量。这补的是「多省」这个维度——与「能不能成」（终点成功率）、「判断准不准」（价值能力实验）互补，同时给「token 换时间」一个可度量的目标函数：<b>每 token 的能力增益</b>。</p>
+    </div>
+
+    <div class="card">
+      <div class="h"><span class="tag argue">三个诚实的保留</span></div>
+      <ol>
+        <li><b>斜率 α 由底模主导、Harness 辅助：</b>底模给出斜率的「内在」大头，Harness 通过提高「单位 token 的信息密度」再拉一截「有效」部分。图里领域 Harness 拉陡的是后者；前者仍受底模约束，不是 Harness 能凭空造的。这个区别要讲清楚。</li>
+        <li><b>「规则→更陡斜率」是假设不是定律。</b>过度结构化、删掉有用信息、格式与模型自身结构冲突，都会压平甚至反转斜率。规则不该手写死，应由价值 SLM 学习「何时用什么规则」。</li>
+        <li><b>陡斜率对冲的是「模式可重复」场景</b>（EDA 脚本、工具编排、结构化调试）；对冲不了「全新长程推理」——那正是海外 RSI +「持续模式」的战场。Harness 层是<b>必要但不充分</b>的，novel reasoning 一侧的差距还需国产底模自身（RSI、tool-use 续训）追赶。</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 话题三 -->
+  <section>
+    <h2><span class="no">话题三</span><span class="en">海外以音视频多模态为代表的优势，对芯片设计意味着什么、如何消解</span></h2>
+
+    <div class="card">
+      <div class="h"><span class="tag threat">威胁面</span></div>
+      <ul>
+        <li><b>原生音视频：</b>GPT-6.3 Astra 把声音作 token、视频帧联合编码，能从网球对拉视频重建 3D 轨迹——更强的空间/几何/时序/物理直觉。</li>
+        <li><b>「持续模式」才是更直接的威胁：</b>单请求连续独立工作数小时到一天，按每次尝试调整方案（数学难题 67.3% → 78.5%）。这直接对标「agent 长时间自主工作」，而 EDA 调试本身是长程任务。</li>
+        <li><b>编程能力：</b>Terminal-Bench 4.1 得 67.3%，高于 Claude Fable 5.2（65.8%）与 Gemini 4 Neon（61.2%）。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="h"><span class="tag argue">厘清</span>「多模态」要拆成两个：自然音视频 vs 领域图形</div>
+      <ul>
+        <li><b>芯片设计确实需要视觉理解</b>：版图截图、波形图、原理图、时序图都要「看」，还要理解「对称」「布局质量」这类空间概念——这不是可省略的。</li>
+        <li><b>但这是「领域图形多模态」，不是海外主打的「自然音视频」</b>：netlist 是图、波形是时序数值、GDS 是几何；版图「对称」是电气约束（差分对走线对称→时序匹配、时钟树平衡→skew 控制），不是审美。</li>
+        <li>GPT-6.3 的原生音视频，预训练的是日常物理直觉（重力/碰撞/物体），不是工程图的语义、更不是对称背后的电气含义——所以「自然音视频」强 ≠ 「领域图形」强。</li>
+        <li>自身数据（PDK / 工艺窗口 / 内部 IP / tape-out 经验）不在其训练集里，黑盒护城河仍在。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="h"><span class="tag mitig">消解</span>五条路径</div>
+      <div class="mitig-grid">
+        <div class="mitig-item"><span class="n">1</span><b>让出自然音视频战场是模型厂的决策、不是长鑫的</b>：DeepSeek 已做出这个选择——明确 text-first（押推理 / 代码 / 低价），通用音视频多模态让给 Stepfun / MiniMax 等（扎克伯格 2026-12 也观察到 DeepSeek「目前只有文本」、多模态海外领先）。长鑫顺势确认：自然音视频不追，聚焦领域图形。</div>
+        <div class="mitig-item"><span class="n">2</span><b>抢时间 + 盯「持续模式」</b>：海外配方迟早被国产复现（只是被算力拖慢）。真正要对冲的不是音视频，而是长程自主——这是 EDA 调试最怕的。但长程自主（晚间 24h、节假日 24×7）落地，前提是打通「设计 → 仿真 → 反馈迭代」闭环、且闭环验证可靠、错误可检测回滚——否则长时间自主只会放大错误累积；闭环反馈里文本国模无短板，短板在多模态——版图 / 原理图 / 波形图。王潇博士在 Spice Agent 分享中观察到，国模在「版图对称」这类多模融合概念的理解上有差距，反馈信号感知的差距直接拖慢迭代收敛。既然没有足够算力做通用多模理解，集中力量解决跟反馈信号相关的几个领域多模理解，就成了必然方向——这正是下一条的领域图形多模态小模型。</div>
+        <div class="mitig-item"><span class="n">3</span><b>把「领域图形多模态」当正事自建</b>：用<b>领域多模态小模型</b>给精准反馈，替代海外 frontier 多模态大模型——这是芯片设计真实需要的「看图」，不等海外的自然音视频。</div>
+        <div class="mitig-item"><span class="n">4</span><b>用确定性求解器对冲「想象力」</b>：SPICE / EM / TCAD / 热仿真都是精确求解器，把模型从「从视频猜物理」变成「编排精确求解器」——模拟器锚定。</div>
+        <div class="mitig-item"><span class="n">5</span><b>结构化数据飞轮</b>：没有海量音视频，但有（或能低成本生成）海量结构化芯片数据（仿真结果/netlist/波形/时序报告），这是可负担的领域 scaling，也是国产底模深度绑定的抓手。</div>
+      </div>
+      <p style="margin-top:12px;color:var(--muted);font-size:13.5px">补充：能串行化的（波形数值、netlist、时序报告）就串行化喂模型，省 token、省斜率；串行化会丢空间信息的（版图对称、走线拥堵、布局质量），用「国产底模 + 图像编码」直接看图。两条腿，不必等海外的自然音视频原生多模态。</p>
+      <p style="margin-top:8px;color:var(--muted);font-size:13.5px">另：DeepSeek V4.1-Flash 综合成本仅 GPT-6.3 的 14%，Terminal-Bench 61.1（接近 67.3）——国产底模在编程/agent 能力上未被甩开，被甩开的是音视频 + 长程自主。</p>
+    </div>
+  </section>
+
+  <!-- 开放问题 -->
+  <section>
+    <div class="questions">
+      <h3>开放问题</h3>
+      <ol>
+        <li><b>「斜率 α」可量化：</b>把电路设计任务建模成 coding agent 任务、用 Pass@1 衡量——扫不同 token 预算测一次通过率（错误率 = 1 − Pass@1），拟合「错误率 vs 有效 token」的幂律即得斜率 α。Pass@1 是 coding / agent 基准的通用指标（HumanEval、SWE-bench）；MiniMax Analog Design Bench（2026-12）已按同一路径出榜。</li>
+        <li><b>IDM 的工艺 / 制造反馈以什么形态进 Harness 内核？</b>长鑫作为 IDM，有 Fabless 碰不到的设计-制造协同（DTCO/STCO）反馈——良率热图 / 缺陷图 / TCAD 器件特性曲线（图形）vs 工艺窗口 / 良率统计 / compact model 参数（结构化），怎么混合进「什么值得放进窗口」？这决定「领域图形多模态」要不要从版图 / 波形 / 原理图扩到制造侧图形。</li>
+        <li><b>四级反馈（流片 → TCAD → SPICE → 逻辑）怎么对齐、怎么校准进价值判断？</b>流片最真但稀疏（一次几千万），TCAD 是能密集给出「工艺 → 器件」反馈的中间层。四级之间怎么互相校准，稀疏的真实反馈怎么折算成对「每个设计决策」的奖惩信号（信用分配）？解不开，DTCO 反馈就只是事后参考，进不了价值判断内核。</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 证据来源 -->
+  <section>
+    <div class="sources">
+      <h3>证据来源</h3>
+      <ol>
+        <li><b>CTS《中美AI算力净评估》</b>(arXiv 2026-12-03)：OpenAI/Anthropic 各 180 万、DeepSeek 3.5 万 B300e（51 倍）。</li>
+        <li><b>Artificial Analysis Intelligence Index v5.0.2</b>(2026-12-07)：Claude Fable 5.2 65 / GPT-6.2 Astra 62 / Gemini 4 Neon 62 / Kimi K3.1 Pro 47。</li>
+        <li><b>Epoch AI Capabilities Index</b>(2026-11)：中国平均落后美国 frontier 约 7 个月。</li>
+        <li><b>Anthropic《递归自我改进与AI进步的速度》</b>(Working Paper 2026-04, 2026-12-10, 45 页)：AECI 133→186、斜率翻倍、&gt;90% 代码由 Claude 所写、2028 年底 69% 情景破 300。</li>
+        <li><b>OpenAI《GPT-6 Astra 训练内容公开摘要》</b>(EU AI Act, 2026-09)：原生多模态、300T 总量中 60T 多模态。</li>
+        <li><b>OpenAI GPT-6.3 Astra</b>(2026-12-11)：原生音视频、持续模式（24h 自主）、Terminal-Bench 4.1 67.3%。</li>
+        <li><b>扎克伯格谈 DeepSeek</b>(Dwarkesh 播客, 2026-12-19)：DeepSeek「目前只有文本」、多模态海外「实实在在领先」；DeepSeek 定位 text-first（押推理 / 代码 / 低价），通用音视频多模态让给 Stepfun / MiniMax。</li>
+        <li><b>Bloomberg Intelligence</b>(2026-10)：中美差距 3%（口径不同的反向参照）。</li>
+        <li><b>Anthropic《In-context Learning and Induction Heads》</b>(arXiv 2209.11895, 2022)：Chris Olah 通讯作者；ICL =「decreasing loss at increasing token indices」，induction heads 为机制来源（小模型因果、大模型相关）。</li>
+        <li><b>Anthropic《Effective Context Engineering for AI Agents》</b>(2025-09)：context engineering =「推理期间筛选、维护最优 token 集合」，Write / Select / Compress / Isolate 四策略；Karpathy(2025-06) 首倡以 context engineering 取代 prompt engineering。</li>
+        <li><b>Anthropic Agent Skills</b>(2025) 与 <b>Chroma Research《Context Rot》</b>(2025)：前者把 procedural knowledge（「怎么做」）封装成可复用模块、按需加载（「示例胜过千言万语」）；后者测十余个模型输入变长表现一致退化，支撑「Agent 失败大多是上下文失败」。</li>
+        <li><b>MemGPT / Letta</b>(arXiv 2310.08560, NeurIPS 2023)：虚拟上下文管理；self-editing memory（LLM 通过函数调用主动管理记忆）；Core Memory 固定分区结构化 block。</li>
+        <li><b>Anthropic《Prompting best practices》</b>(Claude 官方文档)：XML 标签结构化、structured outputs 遵循 schema；state management「结构化数据用 JSON 等结构化格式」。</li>
+        <li><b>Foundation Capital《AI's winner-take-all era is over》</b>(Ashu Garg, 2026-06)：the model is not the moat；价值在「harness + model 接入客户环境」；模型是 replaceable engine；decision traces / context graphs 落在 orchestration 层。</li>
+        <li><b>李开复 / 零一万物</b>(2026-12-22)：底层模型已成扁平商品化市场；壁垒在企业独有的经营数据与组织经验。</li>
+        <li><b>MiniMax Analog Design Bench / Chip First Exam</b>(2026-12-22, ICLR 2027)：50 道晶体管级模拟电路任务建模成 agent 任务，ngspice sandbox + 确定性 signoff verifier 判分，Pass@1 出榜；GPT-6.2 Astra/Sol 100%、MiniMax M4 88.7%。</li>
+        <li><b>Test-Time Compute Scaling</b>(Snell et al. 2024, ICLR 2025)：推理算力与预训练算力同呈幂律「Error Rate ∝ C^(-α)」；o1 报告 pass@1 对数线性曲线；UK AISI(2026-07) token 预算 1M→10M 使软件工程分数约 +25%（SWE-Bench Pro / TerminalBench 2.0）。</li>
+        <li><b>内部：《从「一切皆插件」到协同演化》</b>——「一切皆插件」是实验平台而非产品的架构论证。</li>
+        <li><b>内部：《从大小模型协作到双系统智能》</b>—— 价值评估三层结构、Panksepp 皮质下价值系统。</li>
+      </ol>
+    </div>
+  </section>
+
+  <div class="foot">技术闲谈 · 三判断之上做选择 · 每条判断落到可查证证据</div>
+
+</div>
+</body>
+</html>
