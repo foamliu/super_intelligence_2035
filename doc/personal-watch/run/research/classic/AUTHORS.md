@@ -6,6 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-25 09:0x · r540 · 09:00 时窗）**：作者 **2281** 人（编号最大 **2281**，本轮 **+5**：`#1215 Generalization through Memorization: Nearest Neighbor Language Models（kNN-LM）` → **Urvashi Khandelwal #2277 / Dan Jurafsky #2278**（2；论文时 Stanford University〔PDF 首页〕；只建档；既有 Omer Levy #1485 / Luke Zettlemoyer #228 / Mike Lewis #231 增补 #1215 代表作）；`#1216 Reward is enough` → **Doina Precup #2279**（1；公开身份 McGill University / Mila / Google DeepMind；PDF 未取、机构未从 PDF 核；只建档；既有 David Silver #35 / Satinder Pal Singh #1812 / Richard S. Sutton #26 增补 #1216 代表作）；`#1217 Wide Residual Networks（WRN）` → **Sergey Zagoruyko #2280 / Nikos Komodakis #2281**（2；论文时 Université Paris-Est, École des Ponts ParisTech〔PDF 首页〕；只建档）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
+
 > **当前计数（2026-12-25 08:0x · r539 · 08:00 时窗）**：作者 **2276** 人（编号最大 **2276**，本轮 **+27**：`#1212 ZeroQuant` → **Zhewei Yao #2250 / Xiaoxia Wu #2251 / Conglong Li #2252**（3；论文时 Microsoft〔PDF 首页〕；只建档；既有 Reza Yazdani Aminabadi #1735 / Minjia Zhang #1738 / Yuxiong He #1740 增补 #1212 代表作）；`#1213 SpecInfer` → **Xupeng Miao #2253 / Gabriele Oliaro #2254 / Zhihao Zhang #2255 / Xinhao Cheng #2256 / Zeyu Wang #2257 / Zhengxin Zhang #2258 / Rae Ying Yee Wong #2259 / Alan Zhu #2260 / Lijie Yang #2261 / Xiaoxiang Shi #2262 / Chunan Shi #2263 / Zhuoming Chen #2264 / Daiyaan Arfeen #2265 / Reyna Abhyankar #2266 / Zhihao Jia #2267**（15；论文时 CMU / Stanford / Tsinghua / UCSD / SJTU / PKU〔PDF 首页〕；只建档）；`#1214 LLaMA-Adapter` → **Renrui Zhang #2268 / Jiaming Han #2269 / Chris Liu #2270 / Peng Gao #2271 / Aojun Zhou #2272 / Xiangfei Hu #2273 / Shilin Yan #2274 / Hongsheng Li #2275 / Yu Qiao #2276**（9；论文时上海人工智能实验室 / CUHK MMLab / UCLA / CPII〔PDF 首页；Xiangfei Hu / Shilin Yan 仅见 arXiv 元数据，如实标〕；只建档；既有 Pan Lu #520 增补 #1214 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 
 > **当前计数（2026-12-25 07:0x · r538 · 07:00 时窗）**：作者 **2249** 人（编号最大 **2249**，本轮 **+19**：`#1209 YOLOv3` → 无新作者（2 位既有：Joseph Redmon #276 / Ali Farhadi #205 增补 #1209 代表作）；`#1210 Accurate, Large Minibatch SGD` → **Piotr Dollár #2231 / Pieter Noordhuis #2232 / Lukasz Wesolowski #2233 / Aapo Kyrola #2234 / Andrew Tulloch #2235**（5；论文时 Facebook〔PDF 首页〕；只建档；既有 Priya Goyal #1838 / Ross Girshick #271 / Yangqing Jia #467 / Kaiming He #24 增补 #1210 代表作）；`#1211 In-context Learning and Induction Heads` → **Catherine Olsson #2236 / Nelson Elhage #2237 / Neel Nanda #2238 / Nicholas Joseph #2239 / Tom Henighan #2240 / Ben Mann #2241 / Anna Chen #2242 / Tom Conerly #2243 / Zac Hatfield-Dodds #2244 / Danny Hernandez #2245 / Scott Johnston #2246 / Andy Jones #2247 / Jackson Kernion #2248 / Liane Lovitt #2249**（14；论文时 Anthropic〔PDF 首页〕；只建档；既有 Nova DasSarma #2171 / Amanda Askell #2161 / Yuntao Bai #2173 / Dawn Drain #1899 / Deep Ganguli #579 / Kamal Ndousse #2167 / Dario Amodei #462 / Tom B. Brown #23 / Jack Clark #2166 / Jared Kaplan #34 / Sam McCandlish #285 / Chris Olah #578 增补 #1211 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
@@ -785,7 +787,7 @@
 |:--|:--|
 | 姓名 | Richard S. Sutton（按英文写） |
 | 机构 | University of Alberta（教授荣休）· **Keen Technologies**（联合创始人）· amii |
-| 代表论文 | Dyna（1991，单作者）· Learning to Predict by the Methods of Temporal Differences（**#1018**，Machine Learning 3(1):9–44，1988，单作者）· Policy Gradient Methods for Reinforcement Learning with Function Approximation（**#1119** 一作；NIPS 12:1057–1063，1999；无 arXiv/DOI）· 《Reinforcement Learning: An Introduction》（教材）· TD 学习系列 |
+| 代表论文 | Dyna（1991，单作者）· Learning to Predict by the Methods of Temporal Differences（**#1018**，Machine Learning 3(1):9–44，1988，单作者）· Policy Gradient Methods for Reinforcement Learning with Function Approximation（**#1119** 一作；NIPS 12:1057–1063，1999；无 arXiv/DOI）· **Reward is enough（#1216 末位；Artificial Intelligence 299:103535，2021，DOI 10.1016/j.artint.2021.103535）** · 《Reinforcement Learning: An Introduction》（教材）· TD 学习系列 |
 | 邮箱 | **未找到**（`http://incompleteideas.net/` 实测 `200`，页内仅有 amii 行政信箱 `lynda.vang@amii.ca`，**非本人** ⇒ 不写、不发） |
 | 主页 | <http://incompleteideas.net/>（实测 `200` / 16,719 B） |
 | X 账号 | **@RichardSSutton**（核验：`x.com/RichardSSutton` 实测 `200`，`bio` 含 `UAlberta, amii, The Royal Society, Turing Award`） |
@@ -906,7 +908,7 @@
 |:--|:--|
 | 姓名 | David Silver |
 | 机构 | **Google DeepMind**（AlphaGo / AlphaGo Zero 一作；DQN 三作） |
-| 代表论文 | AlphaGo（Nature 2016）· AlphaGo Zero（Nature 2017）· **Deterministic Policy Gradient Algorithms**（**#1128** 一作；ICML 2014 / PMLR 32(1):387–395） |
+| 代表论文 | AlphaGo（Nature 2016）· AlphaGo Zero（Nature 2017）· **Deterministic Policy Gradient Algorithms**（**#1128** 一作；ICML 2014 / PMLR 32(1):387–395） · **Reward is enough（#1216 一作；Artificial Intelligence 299:103535，2021，DOI 10.1016/j.artint.2021.103535）** |
 | 邮箱 | **未找到**（个人站 `https://www.davidsilver.uk/` 实测 `HTTP 200` / 96,600 B，页内无 `mailto:`；无当前机构个人页可核） |
 | 主页 | <https://www.davidsilver.uk/>（实测 `200`；只有博客/文章，无联系方式区块） |
 | X 账号 | **未找到 X**（个人站无 x/twitter 链接；🚫 未猜 `@davidsilver` 之类常见 handle） |
@@ -3737,7 +3739,7 @@
 |:--|:--|
 | 姓名 | Luke Zettlemoyer（非中/日/韩姓名族属 ⇒ 英文信） |
 | 机构 | **University of Washington**（Paul G. Allen School of Computer Science & Engineering；BART 末位作者，B 轨 #246；论文时期 Facebook AI 兼职） |
-| 代表论文 | **BART: Denoising Sequence-to-Sequence Pre-training**（`1910.13461`，ACL 2020）· **REPLUG: Retrieval-Augmented Black-Box Language Models（#1109，七作；arXiv:2301.12652v4 / NAACL 2024）** · **8-bit Optimizers via Block-wise Quantization（#1110，末位；arXiv:2110.02861v2 / ICLR 2022 spotlight）** · **InCoder: A Generative Model for Code Infilling and Synthesis（#1111，九作；arXiv:2204.05999v3 / ICLR 2023）** · 另参与常识推理 / 语义解析多条线 · Unsupervised Cross-lingual Representation Learning at Scale（**#1194** 九作；ACL 2020，arXiv:1911.02116v2） |
+| 代表论文 | **BART: Denoising Sequence-to-Sequence Pre-training**（`1910.13461`，ACL 2020）· **REPLUG: Retrieval-Augmented Black-Box Language Models（#1109，七作；arXiv:2301.12652v4 / NAACL 2024）** · **8-bit Optimizers via Block-wise Quantization（#1110，末位；arXiv:2110.02861v2 / ICLR 2022 spotlight）** · **InCoder: A Generative Model for Code Infilling and Synthesis（#1111，九作；arXiv:2204.05999v3 / ICLR 2023）** · 另参与常识推理 / 语义解析多条线 · Unsupervised Cross-lingual Representation Learning at Scale（**#1194** 九作；ACL 2020，arXiv:1911.02116v2） · **Generalization through Memorization: Nearest Neighbor Language Models（#1215 四作；ICLR 2020，arXiv:1911.00172v2）** |
 | 邮箱 | **`lsz@cs.washington.edu`**（**B 级**：UW 官方教职页 `https://www.cs.washington.edu/people/faculty/lsz` 实测 `HTTP 200` / 115,720 B，页内明文 `Email: lsz@cs.washington.edu`；🚫 不用 2019 年 PDF 旧地址） |
 | 主页 | <https://www.cs.washington.edu/people/faculty/lsz>（`200`） |
 | X 账号 | **未找到**（`x.com` 直连与代理均 `000`；🚫 不猜 handle） |
@@ -3776,7 +3778,7 @@
 |:--|:--|
 | 姓名 | Mike Lewis（非中/日/韩姓名族属 ⇒ 英文信） |
 | 机构 | **Meta AI（论文时期 Facebook AI Research）**（B 轨 #246 BART 一作） |
-| 代表论文 | **BART**（`1910.13461`，ACL 2020）· **REPLUG: Retrieval-Augmented Black-Box Language Models（#1109，六作；arXiv:2301.12652v4 / NAACL 2024）** · **8-bit Optimizers via Block-wise Quantization（#1110，二作；arXiv:2110.02861v2 / ICLR 2022 spotlight）** · **InCoder: A Generative Model for Code Infilling and Synthesis（#1111，末位；arXiv:2204.05999v3 / ICLR 2023）** |
+| 代表论文 | **BART**（`1910.13461`，ACL 2020）· **REPLUG: Retrieval-Augmented Black-Box Language Models（#1109，六作；arXiv:2301.12652v4 / NAACL 2024）** · **8-bit Optimizers via Block-wise Quantization（#1110，二作；arXiv:2110.02861v2 / ICLR 2022 spotlight）** · **InCoder: A Generative Model for Code Infilling and Synthesis（#1111，末位；arXiv:2204.05999v3 / ICLR 2023）** · **Generalization through Memorization: Nearest Neighbor Language Models（#1215 末位；ICLR 2020，arXiv:1911.00172v2）** |
 | 邮箱 | **未找到**（本轮未核到可确认的现行个人页 / 机构人员页；🚫 不猜 `@fb.com` 地址，🚫 不用 2019 年 PDF 旧地址） |
 | 主页 | **未找到** |
 | X 账号 | **未找到**（`x.com` 不可达；🚫 不猜 handle） |
@@ -20041,7 +20043,7 @@
 |:--|:--|
 | 姓名 | Omer Levy（`语言=英文(判据=以色列姓名族属 + Facebook AI Research；未发信)`） |
 | 机构 | Facebook AI Research（论文时）〔论文 PDF 首页〕 |
-| 代表论文 | code2vec: Learning Distributed Representations of Code（**#1009**，arXiv:1803.09473v5，POPL 2019，三作） |
+| 代表论文 | code2vec: Learning Distributed Representations of Code（**#1009**，arXiv:1803.09473v5，POPL 2019，三作） · **Generalization through Memorization: Nearest Neighbor Language Models（#1215 二作；ICLR 2020，arXiv:1911.00172v2）** |
 | 邮箱 | 未找到 A 级明文现行页（`people.csail.mit.edu/omerlevy/` `403` / `omerlevy.net` `000`）⇒ 只建档 |
 | 主页 | 未找到可访问现行页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -24398,7 +24400,7 @@
 |:--|:--|
 | 姓名 | Satinder Pal Singh（`语言=英文(判据=印度姓名族属 + 美国 AT&T Labs 机构；英文兜底；未发信)`） |
 | 机构 | 论文时 AT&T Labs–Research, Florham Park, NJ〔PDF 首页〕；现况未核 |
-| 代表论文 | Policy Gradient Methods for Reinforcement Learning with Function Approximation（**#1119** 三作；NIPS 12:1057–1063，1999；无 arXiv/DOI） |
+| 代表论文 | Policy Gradient Methods for Reinforcement Learning with Function Approximation（**#1119** 三作；NIPS 12:1057–1063，1999；无 arXiv/DOI） · **Reward is enough（#1216 二作；Artificial Intelligence 299:103535，2021，DOI 10.1016/j.artint.2021.103535）** |
 | 邮箱 | PDF 首页未见邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -30572,4 +30574,67 @@
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：冻结 LLaMA 7B + 1.2M 参数 / 可学习零门控 `g_l` / 52K self-instruct / 8×A100 <1 小时 / ScienceQA 78.31%→85.19% / zero-init 83.85 vs rand-init 40.77（+43.08） / 可扩 ViT·RoBERTa·CLIP → serves **posttrain / SLM / vision / pretrain / harness / data / zhulong**；未发信：无 xianlun 中文版（`/abs/2303.16199v1` 404 已核） + 本轮只建档。 |
 
+### 2277. Urvashi Khandelwal（待跟踪（只建档）· kNN-LM #1215 一作）
 
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Urvashi Khandelwal（`语言=英文(判据=印度姓名族属 + 美国 Stanford University 机构；未发信)`） |
+| 机构 | 论文时 Stanford University〔PDF 首页〕；现况未核 |
+| 代表论文 | Generalization through Memorization: Nearest Neighbor Language Models（**#1215** 一作；ICLR 2020，arXiv:1911.00172v2） |
+| 邮箱 | PDF 首页明文 `urvashik@stanford.edu`（2020；未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：kNN-LM 隐空间检索 + 线性插值、免再训练 / Table 1 Wikitext-103 18.65→16.12→15.79 / Wiki-3B 19.59→13.73 / Books 34.84→20.47 → serves **pretrain / data / harness / zhulong / SLM / posttrain / vision**；未发信：无 xianlun 中文版（`/abs/1911.00172v1` 404）+ 2020 旧 PDF 邮箱（只记录）。 |
+
+### 2278. Dan Jurafsky（待跟踪（只建档）· kNN-LM #1215 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Dan Jurafsky（`语言=英文(判据=英文姓名族属 + 美国 Stanford University 机构；未发信)`） |
+| 机构 | 论文时 Stanford University〔PDF 首页〕；现况未核 |
+| 代表论文 | Generalization through Memorization: Nearest Neighbor Language Models（**#1215** 三作；ICLR 2020，arXiv:1911.00172v2） |
+| 邮箱 | PDF 首页明文 `jurafsky@stanford.edu`（2020；未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：kNN-LM 隐空间检索 + 线性插值、免再训练 / 末层 FFN 输入 LN 后最佳 / k=1024、λ=0.25 → serves **pretrain / data / harness / zhulong / SLM / posttrain / vision**；未发信：无 xianlun 中文版（`/abs/1911.00172v1` 404）+ 2020 旧 PDF 邮箱（只记录）。 |
+
+### 2279. Doina Precup（待跟踪（只建档）· Reward is enough #1216 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Doina Precup（`语言=英文(判据=罗马尼亚姓名族属 + 加拿大 McGill University / Mila 机构；英文兜底；未发信)`） |
+| 机构 | 公开身份 McGill University / Mila / Google DeepMind（论文时机构未从 PDF 核；PDF 未取） |
+| 代表论文 | Reward is enough（**#1216** 三作；Artificial Intelligence 299:103535，2021，DOI 10.1016/j.artint.2021.103535） |
+| 邮箱 | 未找到 A 级明文现行页（PDF 未取、不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：单一奖励最大化假说（知识/学习/感知/社会智能/语言/泛化/模仿）/ 试错经验 RL → 可能通向 AGI → serves **posttrain / harness / zhulong / pretrain / data / vision / SLM**；未发信：无 arXiv 也无 xianlun 中文版 + PDF 未取未见明文邮箱。 |
+
+### 2280. Sergey Zagoruyko（待跟踪（只建档）· Wide Residual Networks #1217 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sergey Zagoruyko（`语言=英文(判据=斯拉夫姓名族属 + 法国 École des Ponts ParisTech 机构；俄语背景→若发信按「母语称谓一句+英文正文」；未发信)`） |
+| 机构 | 论文时 Université Paris-Est, École des Ponts ParisTech, Paris, France〔PDF 首页〕；现况未核 |
+| 代表论文 | Wide Residual Networks（**#1217** 一作；BMVC 2016，DOI 10.5244/C.30.87，arXiv:1605.07146v4） |
+| 邮箱 | PDF 首页明文 `sergey.zagoruyko@enpc.fr`（2016/2017；未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：WRN-n-k 宽度因子 / B(3,3) 最优 / 块内 dropout / WRN-28-10 CIFAR-10 4.00% CIFAR-100 19.25% / WRN-40-4 训练快 8× / WRN-50-2 ImageNet 21.9 top-1 → serves **vision / pretrain / SLM / harness / zhulong / data / posttrain**；未发信：无 xianlun 中文版（`/abs/1605.07146v1` 404）+ 2017 旧 PDF 邮箱（只记录）。 |
+
+### 2281. Nikos Komodakis（待跟踪（只建档）· Wide Residual Networks #1217 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Nikos Komodakis（`语言=英文(判据=希腊姓名族属 + 法国 École des Ponts ParisTech 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Université Paris-Est, École des Ponts ParisTech, Paris, France〔PDF 首页〕；现况未核 |
+| 代表论文 | Wide Residual Networks（**#1217** 二作（末位）；BMVC 2016，DOI 10.5244/C.30.87，arXiv:1605.07146v4） |
+| 邮箱 | PDF 首页明文 `nikos.komodakis@enpc.fr`（2016/2017；未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：WRN-n-k 宽度因子 / B(3,3) 最优 / 块内 dropout / WRN-28-10 CIFAR-10 4.00% CIFAR-100 19.25% / WRN-40-10 CIFAR-10 3.8% CIFAR-100 18.3% / WRN-16-8 SVHN 1.54% → serves **vision / pretrain / SLM / harness / zhulong / data / posttrain**；未发信：无 xianlun 中文版（`/abs/1605.07146v1` 404）+ 2017 旧 PDF 邮箱（只记录）。 |
