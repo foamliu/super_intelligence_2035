@@ -224,6 +224,63 @@
       },
       "l2_avg": 0.303,
       "completed": true
+    },
+    "grpo_g8_on_sft_200upd": {
+      "scores": {
+        "gsm8k": 0.44,
+        "math": 0.22,
+        "humaneval": 0.24,
+        "mbpp": 0.19,
+        "bbh": 0.68,
+        "mmlu": 0.25
+      },
+      "l2_avg": 0.3367,
+      "completed": "6/6",
+      "base": "balanced_295k_final (480k SFT)",
+      "note": "GRPO G8 200 steps on SFT ckpt; code_mean=0 all steps (data had 7493 math + 20 code, code never sampled)"
+    },
+    "sft_balanced_distill_code_final": {
+      "scores": {
+        "gsm8k": 0.36,
+        "math": 0.2,
+        "humaneval": 0.21,
+        "mbpp": 0.12,
+        "bbh": 0.69,
+        "mmlu": 0.26
+      },
+      "l2_avg": 0.3067,
+      "completed": "6/6",
+      "base": "480k",
+      "note": "code-focused SFT (Magicoder + code distill)"
+    },
+    "sft_balanced_295k_final": {
+      "scores": {
+        "gsm8k": 0.39,
+        "math": 0.21,
+        "humaneval": 0.19,
+        "mbpp": 0.24,
+        "bbh": 0.7,
+        "mmlu": 0.25
+      },
+      "l2_avg": 0.33,
+      "completed": "6/6",
+      "base": "480k",
+      "note": "balanced 295k SFT (best SFT)"
+    },
+    "sft_balanced_295k_570k_final": {
+      "scores": {
+        "gsm8k": 0.33,
+        "math": 0.16,
+        "humaneval": 0.3,
+        "mbpp": 0.01,
+        "mbpp_note": "near 0 - possible format issue",
+        "bbh": 0.59,
+        "mmlu": 0.29
+      },
+      "l2_avg": 0.28,
+      "completed": "6/6",
+      "base": "570k",
+      "note": "balanced 295k SFT on 570k base (worse than 480k)"
     }
   }
 }
