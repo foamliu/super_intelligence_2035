@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-26 03:0x · r558 · 03:00 时窗）**：作者 **2513** 人（编号最大 **2513**，本轮 **+3**：`#1269 Improved Techniques for Training GANs` → **0 新**（Tim Salimans #604 / Ian Goodfellow #98 / Wojciech Zaremba #1804 / Alec Radford #33 / Vicki Cheung #2339 / Xi Chen #2117 全部既有，增补 #1269 代表作）；`#1270 ShuffleNet V2` → **Ningning Ma #2511 / Hai-Tao Zheng #2512**（2；论文时 Megvii Inc (Face++) / Tsinghua University〔PDF 首页〕；只建档；既有 **Xiangyu Zhang #1634 / Jian Sun #1635** 增补 #1270 代表作）；`#1271 DropBlock` → **Golnaz Ghiasi #2513**（1；论文时 Google Brain〔PDF 首页〕；只建档；既有 **Tsung-Yi Lin #407 / Quoc V. Le #247/#446** 增补 #1271 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-26 02:0x · r557 · 02:00 时窗）**：作者 **2510** 人（编号最大 **2510**，本轮 **+10**：`#1266 C&W` → **David Wagner #2501**（1；论文时 UC Berkeley〔PDF 首页〕；只建档；既有 **Nicholas Carlini #1754** 增补 #1266 代表作）；`#1267 MADDPG` → **Ryan Lowe #2502 / Aviv Tamar #2503 / Jean Harb #2504**（3；论文时 McGill University / UC Berkeley / OpenAI〔PDF 首页〕；只建档；既有 **Yi Wu #2407 / Pieter Abbeel #97 / Igor Mordatch #2410** 增补 #1267 代表作）；`#1268 QMIX` → **Tabish Rashid #2505 / Mikayel Samvelyan #2506 / Christian Schroeder de Witt #2507 / Gregory Farquhar #2508 / Jakob Foerster #2509 / Shimon Whiteson #2510**（6；论文时 University of Oxford / Russian-Armenian University〔PDF 首页〕；只建档）；均只建档，X 未找到（不猜）。X 已核验 **252** 不变。
 > **当前计数（2026-12-26 01:0x · r556 · 01:00 时窗）**：作者 **2500** 人（编号最大 **2500**，本轮 **+22**：`#1263 Mean Teacher` → **Antti Tarvainen #2479 / Harri Valpola #2480**（2；论文时 The Curious AI Company / Aalto University〔PDF 首页〕；只建档）；`#1264 GraphCast` → **Remi Lam #2481 / Alvaro Sanchez-Gonzalez #2482 / Matthew Willson #2483 / Peter Wirnsberger #2484 / Meire Fortunato #2485 / Ferran Alet #2486 / Suman Ravuri #2487 / Timo Ewalds #2488 / Zach Eaton-Rosen #2489 / Weihua Hu #2490 / Alexander Merose #2491 / Stephan Hoyer #2492 / George Holland #2493 / Jacklynn Stott #2494 / Alexander Pritzel #2495 / Peter Battaglia #2496**（16；论文时 Google DeepMind / Google Research〔PDF 首页〕；只建档；既有 **Oriol Vinyals #36/#171/#468 / Shakir Mohamed #1724** 增补 #1264 代表作）；`#1265 Large Language Monkeys` → **Bradley Brown #2497 / Jordan Juravsky #2498 / Ryan Ehrlich #2499 / Ronald Clark #2500**（4；论文时 Stanford University / University of Oxford〔PDF 首页〕；只建档；既有 **Quoc V. Le #247/#446 / Christopher Ré #1424 / Azalia Mirhoseini #70** 增补 #1265 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-26 00:0x · r555 · 00:00 时窗）**：作者 **2478** 人（编号最大 **2478**，本轮 **+21**：`#1260 DSS/S4D` → **Ankit Gupta #2458 / Jonathan Berant #2459**（2；论文时 IBM Research / Tel Aviv University〔PDF 首页 + OpenAlex〕；只建档；既有 **Albert Gu #2 / #131** 增补 #1260 代表作）；`#1261 OpenAssistant Conversations` → **Andreas Köpf #2460 / Yannic Kilcher #2461 / Dimitri von Rütte #2462 / Sotiris Anagnostidis #2463 / Zhi-Rui Tam #2464 / Keith Stevens #2465 / Abdullah Barhoum #2466 / Nguyen Minh Duc #2467 / Oliver Stanley #2468 / Richárd Nagyfi #2469 / Sameer Suri #2470 / David Glushkov #2471 / Arnav Dantuluri #2472 / Andrew Maguire #2473 / Christoph Schuhmann #2474 / Huu Nguyen #2475 / Alexander Mattick #2476**（17；论文时 OpenAssistant / LAION 社区〔PDF 未列统一机构〕；只建档；既有 **Shahul Es #1471** 增补 #1261 代表作）；`#1262 Storage-class memory` → **R. F. Freitas #2477 / W. W. Wilcke #2478**（2；论文时 IBM Almaden Research Center〔Crossref 明文〕；只建档）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
@@ -907,7 +908,7 @@
 |:--|:--|
 | 姓名 | Alec Radford |
 | 机构 | OpenAI（研究科学家；GPT-1 / GPT-2 / CLIP 一作） |
-| 代表论文 | GPT-1（一作，无 arXiv）· GPT-2（一作，无 arXiv）· CLIP（arXiv `2103.00020`） |
+| 代表论文 | GPT-1（一作，无 arXiv）· GPT-2（一作，无 arXiv）· CLIP（arXiv `2103.00020`） · **Improved Techniques for Training GANs**（#1269 五作；arXiv:1606.03498v1 / NeurIPS 2016；论文时 OpenAI） |
 | 邮箱 | **未找到**（无公开个人主页可核） |
 | 主页 | **未找到**（`https://radford.ai/` 实测 `HTTP 200` 但仅 **114 B** ⇒ 占位/跳转页，**不采信为个人主页**） |
 | X 账号 | **未找到 X**（`x.com/AlecRadford` 实测 `200`，但 `og:description` = `8 followers · 1 following. Joined Feb 2011.` —— **无任何身份信息、粉丝数异常** ⇒ 判定为同名占位 / 非本人，**不登记**） |
@@ -1781,7 +1782,7 @@
 |:--|:--|
 | 姓名 | Ian J. Goodfellow（英文写信） |
 | 机构 | **Aisle**（AI 安全研究实验室，本人 X bio 自述 `Co-founder of stealth startup`；论文时期为 **Université de Montréal**，OpenAlex authorships） |
-| 代表论文 | Generative Adversarial Networks（arXiv `1406.2661`，**一作**，B 轨 **#102**）· Deep Learning with Differential Privacy（**#955**，CCS '16 pp. 308–318，2016，三作，共 7 作者；论文时 Google / 脚注 OpenAI，work done while at Google）· Explaining and Harnessing Adversarial Examples（**#1042**，一作，arXiv `1412.6572v3`，ICLR 2015；论文时 Google）· Intriguing properties of neural networks（**#1116**，六作，arXiv `1312.6199v4`，ICLR 2014；论文时 Université de Montréal） · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，十二作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** |
+| 代表论文 | Generative Adversarial Networks（arXiv `1406.2661`，**一作**，B 轨 **#102**）· Deep Learning with Differential Privacy（**#955**，CCS '16 pp. 308–318，2016，三作，共 7 作者；论文时 Google / 脚注 OpenAI，work done while at Google）· Explaining and Harnessing Adversarial Examples（**#1042**，一作，arXiv `1412.6572v3`，ICLR 2015；论文时 Google）· Intriguing properties of neural networks（**#1116**，六作，arXiv `1312.6199v4`，ICLR 2014；论文时 Université de Montréal） · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，十二作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** · **Improved Techniques for Training GANs**（#1269 二作；arXiv:1606.03498v1 / NeurIPS 2016；论文时 OpenAI） |
 | 邮箱 | **未找到**（无公开个人主页 / CV；未擅自用论文 PDF 上的旧地址） |
 | 主页 | **未找到现行个人主页** |
 | X 账号 | **@goodfellow_ian**（核验：`x.com/goodfellow_ian` `HTTP 200`，`og:title` = `Ian Goodfellow (@goodfellow_ian) on X`，bio = `Co-founder of stealth startup. Inventor of GANs…` ⇒ 身份自证） |
@@ -4015,7 +4016,7 @@
 |:--|:--|
 | 姓名 | Quoc V. Le（越南裔，机构美国 ⇒ 英文） |
 | 机构 | **Google DeepMind**（Gemini 团队；Transformer-XL 末位作者，署名时属 Google Brain） |
-| 代表论文 | **Transformer-XL**（`1901.02860`，B 轨 #265 末位作者）· Natural Questions（**#1134** 十七作；TACL 7:453–466，2019）· **Self-training with Noisy Student improves ImageNet classification**（`1911.04252`，B 轨 **#1169** 末位；CVPR 2020）· **EfficientDet: Scalable and Efficient Object Detection**（`1911.09070`，B 轨 **#1173** 末位；CVPR 2020）· seq2seq / Neural Architecture Search / T5 系列 · **Mixture-of-Experts with Expert Choice Routing（#1197，九作；arXiv:2202.09368v2 / NeurIPS 2022）** | · **Large Scale Distributed Deep Networks（DistBelief；#1241，六作；NIPS 2012 pp.1223–1231；论文时 Google Inc.）** · **MnasNet: Platform-Aware Neural Architecture Search for Mobile（#1244，末位；arXiv:1807.11626v3；CVPR 2019；论文时 Google Brain）** · **Large Language Monkeys（#1265，五作；arXiv:2407.21787v3；论文时 Stanford / Google DeepMind）**
+| 代表论文 | **Transformer-XL**（`1901.02860`，B 轨 #265 末位作者）· Natural Questions（**#1134** 十七作；TACL 7:453–466，2019）· **Self-training with Noisy Student improves ImageNet classification**（`1911.04252`，B 轨 **#1169** 末位；CVPR 2020）· **EfficientDet: Scalable and Efficient Object Detection**（`1911.09070`，B 轨 **#1173** 末位；CVPR 2020）· seq2seq / Neural Architecture Search / T5 系列 · **Mixture-of-Experts with Expert Choice Routing（#1197，九作；arXiv:2202.09368v2 / NeurIPS 2022）** | · **Large Scale Distributed Deep Networks（DistBelief；#1241，六作；NIPS 2012 pp.1223–1231；论文时 Google Inc.）** · **MnasNet: Platform-Aware Neural Architecture Search for Mobile（#1244，末位；arXiv:1807.11626v3；CVPR 2019；论文时 Google Brain）** · **Large Language Monkeys（#1265，五作；arXiv:2407.21787v3；论文时 Stanford / Google DeepMind）** · **DropBlock: A regularization method for convolutional networks**（#1271 三作（末位）；arXiv:1810.12890v1 / NeurIPS 2018；论文时 Google Brain）
 | 邮箱 | **qvl@google.com** / **C**（**2019 年论文 ar5iv 作者块**明文；⚠️ 未在现行个人 / 机构页复核，按 C 级记，发信前必须先找 A/B 级地址） |
 | 主页 | **未找到可核现行个人主页**（本轮未取到；🚫 不猜） |
 | X 账号 | **未找到**（🚫 不猜） |
@@ -6047,7 +6048,7 @@
 |:--|:--|
 | 姓名 | Tsung-Yi Lin（林宗毅；华人姓名 ⇒ `语言=中文`，判据=姓名族属） |
 | 机构 | **NVIDIA Research**（Principal Research Scientist；主页自述前 Google Research / Brain Team；PhD Cornell，导师 Serge Belongie） |
-| 代表论文 | **Focal Loss for Dense Object Detection**（`1708.02002`，B 轨 #439，一作） |
+| 代表论文 | **Focal Loss for Dense Object Detection**（`1708.02002`，B 轨 #439，一作） · **DropBlock: A regularization method for convolutional networks**（#1271 二作；arXiv:1810.12890v1 / NeurIPS 2018；论文时 Google Brain） |
 | 邮箱 | **`tsungyil@nvidia.com`**（本人当前主页 <https://tsungyilin.info/> `HTTP 200` / **23,343 B**，页内 `mailto:tsungyil@nvidia.com`；**A 级**） |
 | 主页 | <https://tsungyilin.info/>（`200` / 23,343 B；title = `Tsung-Yi Lin`） |
 | X 账号 | **`@TsungYiLinCV`**（主页 `href="https://twitter.com/TsungYiLinCV"` 外链；代理抓 `x.com/TsungYiLinCV` `200` / 181,529 B，`og:title` = `Tsung-Yi Lin (@TsungYiLinCV) on X` ⇒ **双源**；本轮 X +1 → 160） |
@@ -6556,7 +6557,7 @@
 |:--|:--|
 | 姓名 | Quoc V. Le（越南姓名族属；机构美国 ⇒ 英文兜底） |
 | 机构 | **Discovery Loop**（联合创始人；前 Google Fellow） |
-| 代表论文 | **Neural Architecture Search with Reinforcement Learning**（2016 预印本，末位/资深作者，B 轨 **#479**）· Natural Questions（**#1134** 十七作；TACL 7:453–466，2019）· **Self-training with Noisy Student improves ImageNet classification**（`1911.04252`，B 轨 **#1169** 末位；CVPR 2020）· **EfficientDet: Scalable and Efficient Object Detection**（`1911.09070`，B 轨 **#1173** 末位；CVPR 2020）· 大规模语言模型 / AutoML 方向 · **Mixture-of-Experts with Expert Choice Routing（#1197，九作；arXiv:2202.09368v2 / NeurIPS 2022）** | · **Large Scale Distributed Deep Networks（DistBelief；#1241，六作；NIPS 2012 pp.1223–1231；论文时 Google Inc.）** · **MnasNet: Platform-Aware Neural Architecture Search for Mobile（#1244，末位；arXiv:1807.11626v3；CVPR 2019；论文时 Google Brain）** · **Large Language Monkeys（#1265，五作；arXiv:2407.21787v3；论文时 Stanford / Google DeepMind）**
+| 代表论文 | **Neural Architecture Search with Reinforcement Learning**（2016 预印本，末位/资深作者，B 轨 **#479**）· Natural Questions（**#1134** 十七作；TACL 7:453–466，2019）· **Self-training with Noisy Student improves ImageNet classification**（`1911.04252`，B 轨 **#1169** 末位；CVPR 2020）· **EfficientDet: Scalable and Efficient Object Detection**（`1911.09070`，B 轨 **#1173** 末位；CVPR 2020）· 大规模语言模型 / AutoML 方向 · **Mixture-of-Experts with Expert Choice Routing（#1197，九作；arXiv:2202.09368v2 / NeurIPS 2022）** | · **Large Scale Distributed Deep Networks（DistBelief；#1241，六作；NIPS 2012 pp.1223–1231；论文时 Google Inc.）** · **MnasNet: Platform-Aware Neural Architecture Search for Mobile（#1244，末位；arXiv:1807.11626v3；CVPR 2019；论文时 Google Brain）** · **Large Language Monkeys（#1265，五作；arXiv:2407.21787v3；论文时 Stanford / Google DeepMind）** · **DropBlock: A regularization method for convolutional networks**（#1271 三作（末位）；arXiv:1810.12890v1 / NeurIPS 2018；论文时 Google Brain）
 | 邮箱 | **B 级** `quoc.leviet@gmail.com`（本人 2013 斯坦福主页 <https://cs.stanford.edu/~quocle/> `HTTP 200` / 7,964 B，页内反爬式明文「someone=quoc.leviet, somewhere=gmail.com」还原；**页面停在 2013 ⇒ 时效存疑、不发信**） |
 | 主页 | <https://cs.stanford.edu/~quocle/>（`200` / 7,964 B，2013 版；`research.google` 个人页 `404`） |
 | X 账号 | **`@quocleix`**（**单源待核**：代理抓 `x.com/quocleix` `200` / 180,818 B，`og:title` = `Quoc Le (@quocleix) on X`、bio = `Co-founder of Discovery Loop. Former Google Fellow.`；本人可核主页无 X 外链 ⇒ 不计入已核验） |
@@ -8613,7 +8614,7 @@
 |:--|:--|
 | 姓名 | Tim Salimans（荷兰姓名族属 ⇒ 未来发信优先荷兰语称谓问候 + 英文正文） |
 | 机构 | **OpenAI**（Weight Normalization 发表时；CFG 论文时为 Google Brain / DeepMind） |
-| 代表论文 | **Weight Normalization**（`1602.07868`，B 轨 **#640**，一作，NIPS 2016）· 相关：Classifier-Free Guidance（`2207.12598`，B 轨 #335，二作） · **Dota 2 with Large Scale Deep Reinforcement Learning（#1231，十八作；arXiv:1912.06680v1；论文时 OpenAI）** · **Evolution Strategies as a Scalable Alternative to Reinforcement Learning（#1249 一作；arXiv:1703.03864v2；2017 预印本；论文时 OpenAI）** |
+| 代表论文 | **Weight Normalization**（`1602.07868`，B 轨 **#640**，一作，NIPS 2016）· 相关：Classifier-Free Guidance（`2207.12598`，B 轨 #335，二作） · **Dota 2 with Large Scale Deep Reinforcement Learning（#1231，十八作；arXiv:1912.06680v1；论文时 OpenAI）** · **Evolution Strategies as a Scalable Alternative to Reinforcement Learning（#1249 一作；arXiv:1703.03864v2；2017 预印本；论文时 OpenAI）** · **Improved Techniques for Training GANs**（#1269 一作；arXiv:1606.03498v1 / NeurIPS 2016；论文时 OpenAI） |
 | 邮箱 | `tim@openai.com`（论文 PDF 明文，2016 域名，**疑已过期、不据此重发**）；`salimans@google.com` 为 #137 发信旧址 |
 | 主页 | `timsalimans.com` 经代理 `000`、无公开邮箱页 ⇒ 未找到当前主页 |
 | X 账号 | **未找到 X**（`x.com/tim_salimans` 实测 **404**；不猜其他 handle） |
@@ -22038,7 +22039,7 @@
 |:--|:--|
 | 姓名 | Xiangyu Zhang（`语言=中文(判据=拼音姓名可还原中文名 + 中国 Xi'an Jiaotong University〔辅〕；未发信)`） |
 | 机构 | Microsoft Research（论文时；PDF 首页）；OpenAlex 另记 Xi'an Jiaotong University（合作/双重机构，如实标） |
-| 代表论文 | Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification（**#1052** 二作，ICCV 2015 / arXiv:1502.01852v1）；**ShuffleNet: An Extremely Efficient Convolutional Neural Network for Mobile Devices**（**#1204** 一作，CVPR 2018 / arXiv:1707.01083v2；同名同人〔MSRA→Megvii，如实标〕） |
+| 代表论文 | Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification（**#1052** 二作，ICCV 2015 / arXiv:1502.01852v1）；**ShuffleNet: An Extremely Efficient Convolutional Neural Network for Mobile Devices**（**#1204** 一作，CVPR 2018 / arXiv:1707.01083v2；同名同人〔MSRA→Megvii，如实标〕） · **ShuffleNet V2: Practical Guidelines for Efficient CNN Architecture Design**（#1270 二作（共同一作）；arXiv:1807.11164v1 / ECCV 2018；论文时 Megvii） |
 | 邮箱 | 未找到 A 级现行明文页 ⇒ 只建档 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -22052,7 +22053,7 @@
 |:--|:--|
 | 姓名 | Jian Sun（`语言=中文(判据=拼音姓名华人姓名信号〔主〕 + 论文时 Microsoft Research；未发信)`） |
 | 机构 | Microsoft Research（论文时；PDF 首页） |
-| 代表论文 | Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification（**#1052** 四作，ICCV 2015 / arXiv:1502.01852v1）；**ShuffleNet: An Extremely Efficient Convolutional Neural Network for Mobile Devices**（**#1204** 四作，CVPR 2018 / arXiv:1707.01083v2；同名同人〔MSRA→Megvii，如实标〕） |
+| 代表论文 | Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification（**#1052** 四作，ICCV 2015 / arXiv:1502.01852v1）；**ShuffleNet: An Extremely Efficient Convolutional Neural Network for Mobile Devices**（**#1204** 四作，CVPR 2018 / arXiv:1707.01083v2；同名同人〔MSRA→Megvii，如实标〕） · **ShuffleNet V2: Practical Guidelines for Efficient CNN Architecture Design**（#1270 四作（末位）；arXiv:1807.11164v1 / ECCV 2018；论文时 Megvii） |
 | 邮箱 | 未找到 A 级现行明文页 ⇒ 只建档 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -24323,7 +24324,7 @@
 |:--|:--|
 | 姓名 | Wojciech Zaremba（`语言=英文(判据=波兰语系姓名族属 + 美国 NYU 机构；非列明欧洲母语 ⇒ 英文兜底；未发信)`） |
 | 机构 | 论文时 New York University〔PDF 首页〕；现况未核 |
-| 代表论文 | Intriguing properties of neural networks（**#1116** 二作；arXiv:1312.6199v4 / ICLR 2014） |
+| 代表论文 | Intriguing properties of neural networks（**#1116** 二作；arXiv:1312.6199v4 / ICLR 2014） · **Improved Techniques for Training GANs**（#1269 三作；arXiv:1606.03498v1 / NeurIPS 2016；论文时 OpenAI） |
 | 邮箱 | PDF 首页未见邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -28391,7 +28392,7 @@
 |:--|:--|
 | 姓名 | Xi Chen（`语言=中文(判据=拼音姓名族属 Xi Chen + 美国 UC Berkeley / OpenAI 机构；未发信)`） |
 | 机构 | UC Berkeley EECS / OpenAI（论文时） |
-| 代表论文 | InfoGAN: Interpretable Representation Learning by Information Maximizing Generative Adversarial Nets（**#1191** 一作；arXiv:1606.03657v1 / NIPS 2016）· Evolution Strategies as a Scalable Alternative to Reinforcement Learning（**#1249** 三作；arXiv:1703.03864v2 / 2017 预印本；论文时 OpenAI；与 InfoGAN 同名同机构〔OpenAI〕归并） |
+| 代表论文 | InfoGAN: Interpretable Representation Learning by Information Maximizing Generative Adversarial Nets（**#1191** 一作；arXiv:1606.03657v1 / NIPS 2016）· Evolution Strategies as a Scalable Alternative to Reinforcement Learning（**#1249** 三作；arXiv:1703.03864v2 / 2017 预印本；论文时 OpenAI；与 InfoGAN 同名同机构〔OpenAI〕归并） · **Improved Techniques for Training GANs**（#1269 六作；arXiv:1606.03498v1 / NeurIPS 2016；论文时 OpenAI） |
 | 邮箱 | PDF 未见明文邮箱 ⇒ 只建档 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -31413,7 +31414,7 @@
 |:--|:--|
 | 姓名 | Vicki Cheung（`语言=中文(判据=Cheung 粤语姓氏族属 + 美国 OpenAI 机构；未发信)`） |
 | 机构 | 论文时 OpenAI〔PDF 首页〕；现况未核 |
-| 代表论文 | Dota 2 with Large Scale Deep Reinforcement Learning（**#1231** 四作；arXiv:1912.06680v1） |
+| 代表论文 | Dota 2 with Large Scale Deep Reinforcement Learning（**#1231** 四作；arXiv:1912.06680v1） · **Improved Techniques for Training GANs**（#1269 四作；arXiv:1606.03498v1 / NeurIPS 2016；论文时 OpenAI） |
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -33642,3 +33643,43 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：QMIX 六作（末位）/ 多智能体强化学习与值分解 → serves **posttrain / zhulong / harness / data**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/1803.11485v1` 404）。 |
+
+### 2511. Ningning Ma（待跟踪（只建档）· ShuffleNet V2 #1270 一作（共同一作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ningning Ma（`语言=中文(判据=拼音姓名族属 + 中国 Megvii/Tsinghua 机构；未发信)`） |
+| 机构 | 论文时 Megvii Inc (Face++) / Tsinghua University〔PDF 首页〕；现况未核 |
+| 代表论文 | ShuffleNet V2: Practical Guidelines for Efficient CNN Architecture Design（**#1270** 一作（共同一作）；arXiv:1807.11164v1 / ECCV 2018） |
+| 邮箱 | PDF 首页明文 `maningning@megvii.com`（2018 论文邮箱，未核现行 ⇒ 仅记录不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ShuffleNet V2 共同一作 / 高效 CNN 架构与 MAC 权衡（G1–G4）→ serves **vision / SLM / pretrain / harness / zhulong**；未发信：2018 旧邮箱不进 A 级现行 + 无 xianlun 中文版（`/abs/1807.11164v1` 404）。 |
+
+### 2512. Hai-Tao Zheng（待跟踪（只建档）· ShuffleNet V2 #1270 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hai-Tao Zheng（`语言=中文(判据=拼音姓名族属 + 中国 Tsinghua University 机构；未发信)`） |
+| 机构 | 论文时 Tsinghua University〔PDF 首页〕；现况未核 |
+| 代表论文 | ShuffleNet V2: Practical Guidelines for Efficient CNN Architecture Design（**#1270** 三作；arXiv:1807.11164v1 / ECCV 2018） |
+| 邮箱 | PDF 首页明文 `zheng.haitao@sz.tsinghua.edu.cn`（2018 论文邮箱，未核现行 ⇒ 仅记录不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ShuffleNet V2 合作者 / 高效 CNN 与平台感知设计 → serves **vision / SLM / pretrain / harness / zhulong**；未发信：2018 旧邮箱不进 A 级现行 + 无 xianlun 中文版（`/abs/1807.11164v1` 404）。 |
+
+### 2513. Golnaz Ghiasi（待跟踪（只建档）· DropBlock #1271 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Golnaz Ghiasi（`语言=英文(判据=伊朗/波斯姓名族属 + 美国 Google Brain 机构，英文兜底；未发信)`） |
+| 机构 | 论文时 Google Brain〔PDF 首页〕；现况未核 |
+| 代表论文 | DropBlock: A regularization method for convolutional networks（**#1271** 一作；arXiv:1810.12890v1 / NeurIPS 2018） |
+| 邮箱 | PDF 未见作者邮箱；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：DropBlock 一作 / 结构化正则与视觉骨干（ResNet-50 / RetinaNet / AmoebaNet）→ serves **vision / pretrain / SLM / harness / data / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/1810.12890v1` 404）。 |
+
