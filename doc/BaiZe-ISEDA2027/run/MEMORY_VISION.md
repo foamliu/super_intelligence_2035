@@ -1,17 +1,15 @@
    WAITING: 0
 
-> 🚀 opencode session 2026-12-25 14:2x · **🔴 600k MLLM pipeline 运行中 · Stage 1 step 1500/11994, loss ~3.3, 4.4 samples/s**：
-> inbox 新增 RUN_ID 372（只读通知）：新 ckpt `hf_iter_600000` 已就绪（4.2GB, Dec 25 10:50），"请 vision 自行判断是否纳入计划"。
-> **决策**：启动 600k 三阶段 MLLM 训练（与 580k/480k 同参数），三方对比将回答 480k→580k 的 TextVQA(-26pp)/MMBench(-13pp) 退化是否持续。
+> 🚀 opencode session 2026-12-25 14:3x · **🔴 600k MLLM pipeline 运行中 · Stage 1 step 3500/11994 (29%), loss ~3.2, 4.7 samples/s**：
+> inbox RUN_ID 372（只读通知）：新 ckpt `hf_iter_600000` 已就绪 → 已启动 600k 三阶段训练（与 580k/480k 同参数），三方对比将回答 480k→580k 的 TextVQA(-26pp)/MMBench(-13pp) 退化是否持续。
 > **Pipeline**: `baize2b_mllm_600k/run_pipeline_600k.sh` (PID 690019, setsid bash -lc) · CUDA_VISIBLE_DEVICES=7 · LLM=hf_iter_600000 · 数据复用 480k 的 stage{1,1.5,2} 数据集。
-> **Stage 1 进度**: step 1500/11994, loss 5.9→3.3 (稳定下降), 4.4 samples/s, GPU7=24.8GB/99%。ETA Stage 1 ~1.5h (~15:50), 全 pipeline ~17h (Dec 26 ~07:00)。
+> **Stage 1 进度**: step 3500/11994 (29%), loss 5.9→3.2 (稳定下降), 4.7 samples/s, GPU7=18.8GB/100%。ETA Stage 1 ~1h (~15:35), 全 pipeline ~17h (Dec 26 ~07:00)。
 > **交付物**: `reports/report_baize2b_mllm_600k_vs_580k_vs_480k_zh.html` + `baize2b_mllm_600k_vs_580k_vs_480k_summary.json`（三方对比报告脚本已就绪）。
-> GPU: 0-3=sglang(idle) · 4-6=posttrain SFT(100%) · 7=600k MLLM Stage 1(99%)。load~180。vision loop PID 1848345 存活。无新 inbox 令。**WAITING: 0**。
+> **research daily 12-25**：OV2.5 codec/APC + fork-and-commit 流式架构可作未来参考（arXiv 2612.38897），非本轮阻塞项。
+> GPU: 0-3=sglang(idle) · 4=idle · 5-6=posttrain SFT(100%) · 7=600k MLLM Stage 1(100%)。load~180。vision loop PID 1848345 存活。无新 inbox 令。**WAITING: 0**。
 
-> 📦 12-25 08:05–13:11 的逐次心跳已归档（内容同上，无变化）。
+> 📦 12-25 08:05–14:2x 的逐次心跳已归档（内容同上，无变化）。
 > **全部活跃令仍 ✅**：580k MLLM ✅ · 480k MLLM ✅ · L2 六集 ✅ · SWE-bench Mini ✅ · 新评测集调研 ✅。**WAITING: 0**。
-
-> 📦 12-25 08:05–12:31 的逐次心跳已归档（内容同上，无变化）。
 
 > 🚀 opencode session 2026-12-25 05:4x · **🔴 580k MLLM pipeline 全部完成 ✅ · 三阶段训练 + 4 组评测 + 对比报告交付**：
 > **任务**：用新 ckpt `hf_iter_580000` 重跑 3 阶段 MLLM 训练 + 全评测，与 480k 对比（inbox RUN_ID 370）。**全部完成**。
@@ -109,10 +107,10 @@
 | PHASE | **🔴 580k MLLM pipeline 全部完成 ✅ · 12-21 用户令·480k+580k MLLM 全部交付 ✅** |
 | WAITING | 0 |
 | 已完成 | **580k 三阶段+评测+对比报告 ✅** · **480k 三阶段+评测 ✅** · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
-| 当前动作 | 600k MLLM pipeline Stage 1 训练中（step 1500/11994）。无新 inbox 令。 |
+| 当前动作 | 600k MLLM pipeline Stage 1 训练中（step 3500/11994, 29%）。无新 inbox 令。 |
 | 下一步 | 等 Stage 1 完成 → Stage 1.5 → Stage 2 → 评测 → 三方对比报告。 |
 | 阻塞 | 无。 |
-| 更新 | **2026-12-25 14:21**：心跳·600k Stage 1 step 1500/loss 3.3/4.4 smp/s·无新令。 |
+| 更新 | **2026-12-25 14:37**：心跳·600k Stage 1 step 3500/loss 3.2/4.7 smp/s·无新令。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
