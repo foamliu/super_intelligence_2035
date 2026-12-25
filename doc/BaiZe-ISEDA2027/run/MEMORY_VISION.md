@@ -1,10 +1,10 @@
    WAITING: 0
 
-> 🚀 opencode session 2026-12-25 18:00 · **🔴 600k MLLM pipeline 运行中 · Stage 1.5 step 15400/59000 (~26.1%), loss ~1.7 (fluct 1.2–2.2), 2.7 smp/s（稳态）**：
+> 🚀 opencode session 2026-12-25 18:0x · **🔴 600k MLLM pipeline 运行中 · Stage 1.5 step 16000/59000 (~27.1%), loss ~1.7 (fluct 1.2–2.4), 2.7 smp/s（稳态）**：
 > inbox RUN_ID 372（只读通知）：新 ckpt `hf_iter_600000` 已就绪 → 已启动 600k 三阶段训练（与 580k/480k 同参数），三方对比将回答 480k→580k 的 TextVQA(-26pp)/MMBench(-13pp) 退化是否持续。
 > **Pipeline**: `baize2b_mllm_600k/run_pipeline_600k.sh` (PID 690019 alive, 4h06m) · CUDA_VISIBLE_DEVICES=7 · LLM=hf_iter_600000 · 数据复用 480k 的 stage{1,1.5,2} 数据集。
 > **Stage 1 ✅ 完成**: 11994 steps, avg loss 3.19, 5892s (~1.6h), 4.1 smp/s。ckpt `stage1.0_final/checkpoint-11994`。
-> **Stage 1.5 运行中**: step 15400/59000 (26.1%), loss ~1.7 (fluct 1.2–2.2), 2.7 smp/s。ckpt-14000 saved 17:42。ETA Stage 1.5 ~22:20, Stage 2 ~10h, Eval ~1h, 全 pipeline ETA Dec 26 ~09:30。
+> **Stage 1.5 运行中**: step 16000/59000 (27.1%), loss ~1.7 (fluct 1.2–2.4), 2.7 smp/s。ckpt-16000 saved 17:57。ETA Stage 1.5 ~22:30, Stage 2 ~10h, Eval ~1h, 全 pipeline ETA Dec 26 ~09:30。
 > **交付物**: `reports/report_baize2b_mllm_600k_vs_580k_vs_480k_zh.html` + `baize2b_mllm_600k_vs_580k_vs_480k_summary.json`（三方对比报告脚本已就绪）。
 > GPU: 0-3=sglang(0%) · 4=idle · 5=posttrain SFT(100%) · 6=posttrain(100%) · 7=600k MLLM Stage 1.5(23GB,77%)。vision loop PID 1848345 存活(47h)。无新 inbox 令。**WAITING: 0**。
 
@@ -107,10 +107,10 @@
 | PHASE | **🔴 580k MLLM pipeline 全部完成 ✅ · 12-21 用户令·480k+580k MLLM 全部交付 ✅** |
 | WAITING | 0 |
 | 已完成 | **580k 三阶段+评测+对比报告 ✅** · **480k 三阶段+评测 ✅** · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
-| 当前动作 | 600k MLLM pipeline Stage 1.5 训练中（step ~10000/59000, 17%）。无新 inbox 令。 |
+| 当前动作 | 600k MLLM pipeline Stage 1.5 训练中（step 16000/59000, 27%）。无新 inbox 令。 |
 | 下一步 | 等 Stage 1.5 完成 → Stage 2 → 评测 → 三方对比报告。 |
 | 阻塞 | 无。 |
-| 更新 | **2026-12-25 17:2x**：心跳·600k Stage 1.5 step ~10000/ckpt-10000 saved 17:19·无新令。 |
+| 更新 | **2026-12-25 18:0x**：心跳·600k Stage 1.5 step 16000/59000 (27%)·ckpt-16000·无新令。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
