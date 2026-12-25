@@ -10,6 +10,7 @@ set -uo pipefail
 export CUDA_VISIBLE_DEVICES=""
 export OMP_NUM_THREADS=2
 export PYTHONUNBUFFERED=1
+export PYTHONNOUSERSITE=1
 export HF_DATASETS_OFFLINE=1
 export HF_HUB_OFFLINE=1
 export HF_DATASETS_CACHE="/nas_train/app.e0031982/hf_cache"

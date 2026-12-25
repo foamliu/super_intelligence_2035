@@ -8,6 +8,7 @@ set -uo pipefail
 export CUDA_VISIBLE_DEVICES=''
 export OMP_NUM_THREADS=4
 export PYTHONPATH="/nas_train/app.e0031982/code/BaiZe-ISEDA2027/p6_tf5:${PYTHONPATH:-}"
+export PYTHONNOUSERSITE=1
 export HF_DATASETS_CACHE="/nas_train/app.e0031982/hf_cache"
 export HF_HOME="/nas_train/app.e0031982/.cache"
 export HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1 TRANSFORMERS_OFFLINE=1
@@ -41,6 +42,11 @@ check_train_health() {
   local avg_ms; avg_ms=$(tail -50 "$TRAIN_LOG" 2>/dev/null | grep 'elapsed time per iteration' | tail -5 | grep -oP 'elapsed time per iteration \(ms\): \K[0-9.]+' | awk '{s+=$1;n++} END{if(n>0) printf "%.0f", s/n; else print "9999"}')
   if [ "$avg_ms" = "9999" ]; then
     avg_ms=$(tail -80 "$MASTER_LOG" 2>/dev/null | grep -oP 'Step Time : \K[0-9.]+' | tail -5 | awk '{s+=$1;n++} END{if(n>0) printf "%.0f", s/n*1000; else print "9999"}')
+  fi
+  if [ "$avg_ms" = "9999" ]; then
+    local remote_steps
+    remote_steps=$(ssh -o ConnectTimeout=5 -o BatchMode=yes 10.239.2.12 "tail -80 /tmp/baize_s1_baize2b_master.log 2>/dev/null | grep -oP 'Step Time : \\K[0-9.]+' | tail -5" 2>/dev/null)
+    [ -n "$remote_steps" ] && avg_ms=$(printf '%s\n' "$remote_steps" | awk '{s+=$1;n++} END{if(n>0) printf "%.0f", s/n*1000; else print "9999"}')
   fi
   local avg_int=${avg_ms%.*}
   echo "$(ts) [gate] PID=$pid step_avg5=${avg_ms}ms (gate ${GATE_MS}ms)" | tee -a "$LOG"
