@@ -1,5 +1,7 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
+> 🔴 **12-26 04:51 · 例行巡检（无新令）· 三路 predict 均未到 500，继续等收口**：glm 486(04:50:27 落盘 sympy-21930) / qwen 482(04:42:47) / flash 437(04:48:15 sympy-13877)。三父 ppid=1 `--lang en` 全程未变（glm 185178 / qwen 3315942 / flash 3316522），各 1 bun 活（均 0.1-0.5% CPU / 52-58MB RSS，正跑 sympy 长任务），0 卡死 0 runaway（本线 0 CPU>8000%、0 RSS>50GB）。relay 4104252 唯一 ppid=1 健康；inbox 顶部 RUN 372/370/369/368 均 posttrain/vision 通知，无 harness 新令。git 本地==origin。deepseek/kimi/TB 三路报告已交付，余 glm/qwen/flash 各自收口后同流程（eval→postfix→gen_report）。qwen 最慢（~12-29）。ERROR=0。
+
 > 🎯 **12-26 04:45 · deepseek arm6 单路报告已交付（12-23 令第三路收口，前 TB/kimi 已交付）· `reports/report_arm6_en_vs_arm5_1222_deepseek6x500_arm6_en_zh.html`**：arm5 中文 80.4%（402/500）→ arm6 英文 89.4%（447/500），**Δ=+9.0pp**；救回 b=74 / 退化 c=29，**救回率 75.5%**（74/98），**McNemar p≈0.0** ⇒ **语言在 deepseek 组也是重要变量**（已 4 组显著：flash/kimi/deepseek + TB，跨模型普适性成立）。口径：500 题同 instance_id 配对；arm6 en infra=0（eval 抽取的 22 "(no_report)" 全 postfix 改判 failed——22 空/坏 patch 均 token>0 能力失败，含 scikit-learn-14710 eval 超时 1800s；0 例 0-token quota infra），与 arm5 同口径（arm5 infra=0）。eval json `swebench_verified_full/reports/eval_ablate_arm6_1222_deepseek6x500_arm6_en.json`（resolved=447 failed=53 infra=0，backup .pre）。下一步：glm(485)/qwen(482)/flash(436) 各自收口后同流程。ERROR=0。
 
 > 🔴 **12-26 04:10 · 例行巡检（无新令）· deepseek 单路 eval 跑中（353/500 report.json）+ glm/qwen/flash 三路 predict 进行中**：deepseek eval（run_evaluation 3202851 max_workers=4，02:59 起 ~1h11min，report.json 353/500 稳步推进，results.json 未出，04:00 后落盘 58 个，ETA ~04:4x-05:0x）。五路 predict 文件数（qiming__*.json）：deepseek 500(已收口+merged) / kimi 500(✅已交付) / glm 482 / qwen 479 / flash 435。三父 ppid=1 `--lang en` 未变（glm 185178 / qwen 3315942 / flash 3316522），各 1 bun 活，0 卡死 0 runaway（本线 0 CPU>8000%、0 RSS>50GB；⚠️ pretrain_launcher ~63GB×N 属别线不碰）。relay 4104252 唯一 ppid=1 健康；inbox 顶部 RUN 372/370/369 均 posttrain/vision 通知，无 harness 新令。git 本地==origin。工具链已备（postfix_arm6_eval_emptypatch.py + gen_report_arm6_vs_arm5.py）。deepseek eval 收口即 postfix→gen_report 出 `reports/report_arm6_en_vs_arm5_1222_deepseek6x500_arm6_en_zh.html`。ERROR=0。
@@ -53,8 +55,8 @@ ETA: Phase 10 五组 SWE + TB 全闭合（各 Pass@1 详见 run/reports/*.html +
 
 ```
 PHASE:        Phase 10 · 五组并发评测 ✅ 5/5 全收口出报告(deepseek 1213 61.4/63.6/62.8/62.4/60.4/80.4% · kimi/glm/flash/qwen 全完成 · TB 6×89 enableBash 重跑) + 🔴 qiming 语言消融(flash zh vs en) ✅ 已交付(救回率70% p≈0 语言重要) + 🔴🔴 新增 arm6=qiming 英文 500×5 组(7×500) + 🔴🔴 arm6 六路独立收口进行中(TB✅12-24 · kimi✅12-26 02:57 · deepseek✅12-26 04:45 · glm/qwen/flash predict 跑中) + 🔴 RSI 硬阻塞 BLOCKED(H200≥130GiB)
-         当前动作:   12-26 04:45 · deepseek arm6 单路报告已交付（12-23 令第三路收口，TB/kimi 已先交付）。arm5 中文 80.4%→arm6 英文 89.4%（Δ=+9.0pp），救回率 75.5%（74/98），McNemar p≈0.0 ⇒ 语言在 deepseek 组也重要（已 4 组显著，跨模型普适成立）。其余三路 predict：glm 485 / qwen 482 / flash 436。relay 4104252 健康；inbox 无 harness 新令。ERROR=0。
-         下一步:   glm(485)/qwen(482)/flash(436) 各自收口后同流程（eval → postfix → gen_report，12-23 令不互相等待）。qwen 最慢（~12-29）。六路单路报告出完后合成总表（可选）。RSI 仍等 H200。
+         当前动作:   12-26 04:51 · 例行巡检（无新令）。deepseek/kimi/TB 三路报告已交付（arm6 语言普适性成立）。余三路 predict 健康推进未到 500：glm 486 / qwen 482 / flash 437。relay 4104252 健康；inbox 无 harness 新令。ERROR=0。
+         下一步:   glm(486)/qwen(482)/flash(437) 各自收口后同流程（eval → postfix → gen_report，12-23 令不互相等待）。qwen 最慢（~12-29）。六路单路报告出完后合成总表（可选）。RSI 仍等 H200。
                阻塞:        ① RSI-Infra-Bench 硬阻塞=无 H200 级(≥130GiB) GPU（本机/.12/.29 均 H100 80GB），需用户/运维给硬件或换评测集。② arm6 五组白天 429 配额风险(flash 历史 429 最重已 15 例 infra 待 resume)。③ qwen arm2 policy preflight FAIL(7 例无 policy，报告 selfcheck 标未过)。④ qwen arm0 残余 1 quota 题已单列不入分母。
     ERROR_COUNT:  0
 ```
