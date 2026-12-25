@@ -6,6 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-25 08:0x · r539 · 08:00 时窗）**：作者 **2276** 人（编号最大 **2276**，本轮 **+27**：`#1212 ZeroQuant` → **Zhewei Yao #2250 / Xiaoxia Wu #2251 / Conglong Li #2252**（3；论文时 Microsoft〔PDF 首页〕；只建档；既有 Reza Yazdani Aminabadi #1735 / Minjia Zhang #1738 / Yuxiong He #1740 增补 #1212 代表作）；`#1213 SpecInfer` → **Xupeng Miao #2253 / Gabriele Oliaro #2254 / Zhihao Zhang #2255 / Xinhao Cheng #2256 / Zeyu Wang #2257 / Zhengxin Zhang #2258 / Rae Ying Yee Wong #2259 / Alan Zhu #2260 / Lijie Yang #2261 / Xiaoxiang Shi #2262 / Chunan Shi #2263 / Zhuoming Chen #2264 / Daiyaan Arfeen #2265 / Reyna Abhyankar #2266 / Zhihao Jia #2267**（15；论文时 CMU / Stanford / Tsinghua / UCSD / SJTU / PKU〔PDF 首页〕；只建档）；`#1214 LLaMA-Adapter` → **Renrui Zhang #2268 / Jiaming Han #2269 / Chris Liu #2270 / Peng Gao #2271 / Aojun Zhou #2272 / Xiangfei Hu #2273 / Shilin Yan #2274 / Hongsheng Li #2275 / Yu Qiao #2276**（9；论文时上海人工智能实验室 / CUHK MMLab / UCLA / CPII〔PDF 首页；Xiangfei Hu / Shilin Yan 仅见 arXiv 元数据，如实标〕；只建档；既有 Pan Lu #520 增补 #1214 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
+
 > **当前计数（2026-12-25 07:0x · r538 · 07:00 时窗）**：作者 **2249** 人（编号最大 **2249**，本轮 **+19**：`#1209 YOLOv3` → 无新作者（2 位既有：Joseph Redmon #276 / Ali Farhadi #205 增补 #1209 代表作）；`#1210 Accurate, Large Minibatch SGD` → **Piotr Dollár #2231 / Pieter Noordhuis #2232 / Lukasz Wesolowski #2233 / Aapo Kyrola #2234 / Andrew Tulloch #2235**（5；论文时 Facebook〔PDF 首页〕；只建档；既有 Priya Goyal #1838 / Ross Girshick #271 / Yangqing Jia #467 / Kaiming He #24 增补 #1210 代表作）；`#1211 In-context Learning and Induction Heads` → **Catherine Olsson #2236 / Nelson Elhage #2237 / Neel Nanda #2238 / Nicholas Joseph #2239 / Tom Henighan #2240 / Ben Mann #2241 / Anna Chen #2242 / Tom Conerly #2243 / Zac Hatfield-Dodds #2244 / Danny Hernandez #2245 / Scott Johnston #2246 / Andy Jones #2247 / Jackson Kernion #2248 / Liane Lovitt #2249**（14；论文时 Anthropic〔PDF 首页〕；只建档；既有 Nova DasSarma #2171 / Amanda Askell #2161 / Yuntao Bai #2173 / Dawn Drain #1899 / Deep Ganguli #579 / Kamal Ndousse #2167 / Dario Amodei #462 / Tom B. Brown #23 / Jack Clark #2166 / Jared Kaplan #34 / Sam McCandlish #285 / Chris Olah #578 增补 #1211 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 
 > **当前计数（2026-12-25 06:0x · r537 · 06:00 时窗）**：作者 **2230** 人（编号最大 **2230**，本轮 **+20**：`#1206 Llama Guard` → **Hakan Inan #2211 / Kartikeya Upasani #2212 / Jianfeng Chi #2213 / Rashi Rungta #2214 / Krithika Iyer #2215 / Yuning Mao #2216 / Michael Tontchev #2217 / Qing Hu #2218 / Brian Fuller #2219 / Davide Testuggine #2220 / Madian Khabsa #2221**（11；论文时 GenAI at Meta〔PDF 首页〕；只建档）；`#1207 Corrective Retrieval Augmented Generation` → **Shi-Qi Yan #2222 / Jia-Chen Gu #2223 / Yun Zhu #2224 / Zhen-Hua Ling #2225**（4；论文时 USTC / UCLA / Google DeepMind〔PDF 首页〕；只建档）；`#1208 Adaptive-RAG` → **Soyeong Jeong #2226 / Jinheon Baek #2227 / Sukmin Cho #2228 / Sung Ju Hwang #2229 / Jong C. Park #2230**（5；论文时 KAIST〔PDF 首页〕；只建档）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
@@ -7488,7 +7490,7 @@
 |:--|:--|
 | 姓名 | Pan Lu（`语言=中文(判据=拼音姓名华人学者；🚫 未因现机构 Stanford / 论文英文 / gmail 判英文)`） |
 | 机构 | **Stanford University**（本人主页 2026-12-02 自述 Postdoctoral Scholar；Noeri founding member；MathVista 论文时为 UCLA） |
-| 代表论文 | MathVista: Evaluating Mathematical Reasoning of Foundation Models in Visual Contexts（arXiv `2310.02255`，B 轨 **#553**，**一作**，ICLR 2024；共 10 位） |
+| 代表论文 | MathVista: Evaluating Mathematical Reasoning of Foundation Models in Visual Contexts（arXiv `2310.02255`，B 轨 **#553**，**一作**，ICLR 2024；共 10 位）<br>LLaMA-Adapter: Efficient Fine-tuning of Language Models with Zero-init Attention（**#1214** 八作〔arXiv 元数据〕；ICLR 2024，arXiv:2303.16199v3） |
 | 邮箱 | **A 级** `lupantech@gmail.com`（本人主页 <https://lupantech.github.io/> 的 `mailto:` + 官方项目页 <https://mathvista.github.io/> 的 `mailto:`，2026-12-02 03:0x 双源复核） |
 | 主页 | <https://lupantech.github.io/>（`200`，本人页；含 `Follow @lupantech`） |
 | X 账号 | **`@lupantech`**（双源：本人主页外链 + <https://x.com/lupantech> 只读 `<title>Pan Lu (@lupantech) / X</title>`，2026-12-02；代理 `200`） |
@@ -23393,7 +23395,7 @@
 |:--|:--|
 | 姓名 | Reza Yazdani Aminabadi（`语言=英文(判据=伊朗/波斯姓名族属 + Microsoft 机构；英文兜底；未发信)`） |
 | 机构 | 论文时 Microsoft〔PDF 首页〕；现况未核 |
-| 代表论文 | ZeRO-Offload: Democratizing Billion-Scale Model Training（**#1100** 三作；USENIX ATC 2021〔S2〕，arXiv:2101.06840v1，2021-01-18） |
+| 代表论文 | ZeRO-Offload: Democratizing Billion-Scale Model Training（**#1100** 三作；USENIX ATC 2021〔S2〕，arXiv:2101.06840v1，2021-01-18）<br>ZeroQuant: Efficient and Affordable Post-Training Quantization for Large-Scale Transformers（**#1212** 二作；NeurIPS 2022，arXiv:2206.01861v1） |
 | 邮箱 | PDF 首页明文 `yazdani.reza@microsoft.com`（2021；未核现行、不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -23432,7 +23434,7 @@
 |:--|:--|
 | 姓名 | Minjia Zhang（`语言=中文(判据=拼音姓名族属 + Microsoft 机构；未发信)`） |
 | 机构 | 论文时 Microsoft〔PDF 首页〕；现况未核 |
-| 代表论文 | ZeRO-Offload: Democratizing Billion-Scale Model Training（**#1100** 六作；USENIX ATC 2021〔S2〕，arXiv:2101.06840v1，2021-01-18） |
+| 代表论文 | ZeRO-Offload: Democratizing Billion-Scale Model Training（**#1100** 六作；USENIX ATC 2021〔S2〕，arXiv:2101.06840v1，2021-01-18）<br>ZeroQuant: Efficient and Affordable Post-Training Quantization for Large-Scale Transformers（**#1212** 三作；NeurIPS 2022，arXiv:2206.01861v1） |
 | 邮箱 | PDF 首页明文 `minjiaz@microsoft.com`（2021；未核现行、不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -23458,7 +23460,7 @@
 |:--|:--|
 | 姓名 | Yuxiong He（`语言=中文(判据=拼音姓名族属 + Microsoft 机构；未发信)`） |
 | 机构 | 论文时 Microsoft〔PDF 首页〕；现况未核 |
-| 代表论文 | ZeRO-Offload: Democratizing Billion-Scale Model Training（**#1100** 八作；USENIX ATC 2021〔S2〕，arXiv:2101.06840v1，2021-01-18） |
+| 代表论文 | ZeRO-Offload: Democratizing Billion-Scale Model Training（**#1100** 八作；USENIX ATC 2021〔S2〕，arXiv:2101.06840v1，2021-01-18）<br>ZeroQuant: Efficient and Affordable Post-Training Quantization for Large-Scale Transformers（**#1212** 六作；NeurIPS 2022，arXiv:2206.01861v1） |
 | 邮箱 | PDF 首页明文 `yuxhe@microsoft.com`（2021；未核现行、不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -30191,5 +30193,383 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：induction head = previous-token head + prefix-matching / copying 回路 / `[A][B]…[A]→[B]` / ICL score / 训练 loss bump 相变 / 6 条证据 / 34 transformers / >50,000 head ablations → serves **pretrain / harness / zhulong / data / posttrain / SLM**；未发信：无 xianlun 中文版（`/abs/2209.11895v1` 404 已核） + 本轮只建档。 |
+
+
+### 2250. Zhewei Yao（待跟踪（只建档）· ZeroQuant: Efficient and Affordable Post-Training Quantization for Large-Scale Transformers #1212 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhewei Yao（`语言=中文(判据=拼音姓名族属 + 美国 Microsoft 机构；未发信)`） |
+| 机构 | 论文时 Microsoft〔PDF 首页〕；现况未核 |
+| 代表论文 | ZeroQuant: Efficient and Affordable Post-Training Quantization for Large-Scale Transformers（**#1212** 一作；NeurIPS 2022，arXiv:2206.01861v1） |
+| 邮箱 | PDF 首页明文 `zheweiyao@microsoft.com`（2022；未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：group-wise 权重（48/64 groups）+ token-wise 激活量化 / LKD 逐层蒸馏免原数据 / BERT W8A8 83.75 · W4/8A16+LKD 82.35 / GPT-3 350M 38.7 vs 38.9 / GPT-J 3.67× / GPT-NeoX 5.2× → serves **pretrain / SLM / harness / posttrain / data / zhulong / vision**；未发信：无 xianlun 中文版（`/abs/2206.01861v1` 404 已核） + 本轮只建档。 |
+
+
+### 2251. Xiaoxia Wu（待跟踪（只建档）· ZeroQuant: Efficient and Affordable Post-Training Quantization for Large-Scale Transformers #1212 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xiaoxia Wu（`语言=中文(判据=拼音姓名族属 + 美国 Microsoft 机构；未发信)`） |
+| 机构 | 论文时 Microsoft〔PDF 首页〕；现况未核 |
+| 代表论文 | ZeroQuant: Efficient and Affordable Post-Training Quantization for Large-Scale Transformers（**#1212** 四作；NeurIPS 2022，arXiv:2206.01861v1） |
+| 邮箱 | PDF 首页明文 `xiaoxiawu@microsoft.com`（2022；未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：group-wise 权重（48/64 groups）+ token-wise 激活量化 / LKD 逐层蒸馏免原数据 / BERT W8A8 83.75 · W4/8A16+LKD 82.35 / GPT-3 350M 38.7 vs 38.9 / GPT-J 3.67× / GPT-NeoX 5.2× → serves **pretrain / SLM / harness / posttrain / data / zhulong / vision**；未发信：无 xianlun 中文版（`/abs/2206.01861v1` 404 已核） + 本轮只建档。 |
+
+
+### 2252. Conglong Li（待跟踪（只建档）· ZeroQuant: Efficient and Affordable Post-Training Quantization for Large-Scale Transformers #1212 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Conglong Li（`语言=中文(判据=拼音姓名族属 + 美国 Microsoft 机构；未发信)`） |
+| 机构 | 论文时 Microsoft〔PDF 首页〕；现况未核 |
+| 代表论文 | ZeroQuant: Efficient and Affordable Post-Training Quantization for Large-Scale Transformers（**#1212** 五作；NeurIPS 2022，arXiv:2206.01861v1） |
+| 邮箱 | PDF 首页明文 `conglong.li@microsoft.com`（2022；未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：group-wise 权重（48/64 groups）+ token-wise 激活量化 / LKD 逐层蒸馏免原数据 / BERT W8A8 83.75 · W4/8A16+LKD 82.35 / GPT-3 350M 38.7 vs 38.9 / GPT-J 3.67× / GPT-NeoX 5.2× → serves **pretrain / SLM / harness / posttrain / data / zhulong / vision**；未发信：无 xianlun 中文版（`/abs/2206.01861v1` 404 已核） + 本轮只建档。 |
+
+
+### 2253. Xupeng Miao（待跟踪（只建档）· SpecInfer: Accelerating Generative Large Language Model Serving with Tree-based Speculative Inference and Verification #1213 一作（共同一作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xupeng Miao（`语言=中文(判据=拼音姓名族属 + 美国 CMU 机构；未发信)`） |
+| 机构 | Carnegie Mellon University（PDF 首页；OpenAlex 并列 Stanford University）；现况未核 |
+| 代表论文 | SpecInfer: Accelerating Generative Large Language Model Serving with Tree-based Speculative Inference and Verification（**#1213** 一作（共同一作）；ASPLOS 2024，arXiv:2305.09781v4） |
+| 邮箱 | PDF 首页明文 `xupeng@cmu.edu`（2024；未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：token tree（expansion/merge）+ topology-aware causal mask 树注意力 + multi-step speculative sampling / SSM 小 100–1000× / 端到端 1.5–2.8× 分布式·2.6–3.5× offloading / 同输出无损 → serves **harness / SLM / pretrain / posttrain / data / zhulong**；未发信：无 xianlun 中文版（`/abs/2305.09781v1` 404 已核） + 本轮只建档。 |
+
+
+### 2254. Gabriele Oliaro（待跟踪（只建档）· SpecInfer: Accelerating Generative Large Language Model Serving with Tree-based Speculative Inference and Verification #1213 二作（共同一作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Gabriele Oliaro（`语言=英文(判据=意大利/欧美姓名族属 + 美国 CMU 机构，判据冲突⇒英文兜底；未发信)`） |
+| 机构 | Carnegie Mellon University〔PDF 首页〕；现况未核 |
+| 代表论文 | SpecInfer: Accelerating Generative Large Language Model Serving with Tree-based Speculative Inference and Verification（**#1213** 二作（共同一作）；ASPLOS 2024，arXiv:2305.09781v4） |
+| 邮箱 | PDF 首页明文 `goliaro@cs.cmu.edu`（2024；未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：token tree（expansion/merge）+ topology-aware causal mask 树注意力 + multi-step speculative sampling / SSM 小 100–1000× / 端到端 1.5–2.8× 分布式·2.6–3.5× offloading / 同输出无损 → serves **harness / SLM / pretrain / posttrain / data / zhulong**；未发信：无 xianlun 中文版（`/abs/2305.09781v1` 404 已核） + 本轮只建档。 |
+
+
+### 2255. Zhihao Zhang（待跟踪（只建档）· SpecInfer: Accelerating Generative Large Language Model Serving with Tree-based Speculative Inference and Verification #1213 三作（共同一作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhihao Zhang（`语言=中文(判据=拼音姓名族属 + 美国 CMU 机构；未发信)`） |
+| 机构 | Carnegie Mellon University（PDF 首页；OpenAlex 并列 Tsinghua University）；现况未核 |
+| 代表论文 | SpecInfer: Accelerating Generative Large Language Model Serving with Tree-based Speculative Inference and Verification（**#1213** 三作（共同一作）；ASPLOS 2024，arXiv:2305.09781v4） |
+| 邮箱 | PDF 首页明文 `zhihaoz3@andrew.cmu.edu`（2024；未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：token tree（expansion/merge）+ topology-aware causal mask 树注意力 + multi-step speculative sampling / SSM 小 100–1000× / 端到端 1.5–2.8× 分布式·2.6–3.5× offloading / 同输出无损 → serves **harness / SLM / pretrain / posttrain / data / zhulong**；未发信：无 xianlun 中文版（`/abs/2305.09781v1` 404 已核） + 本轮只建档。 |
+
+
+### 2256. Xinhao Cheng（待跟踪（只建档）· SpecInfer: Accelerating Generative Large Language Model Serving with Tree-based Speculative Inference and Verification #1213 四作（共同一作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xinhao Cheng（`语言=中文(判据=拼音姓名族属 + 美国 CMU 机构；未发信)`） |
+| 机构 | Carnegie Mellon University〔PDF 首页〕；现况未核 |
+| 代表论文 | SpecInfer: Accelerating Generative Large Language Model Serving with Tree-based Speculative Inference and Verification（**#1213** 四作（共同一作）；ASPLOS 2024，arXiv:2305.09781v4） |
+| 邮箱 | PDF 首页明文 `xinhaoc@andrew.cmu.edu`（2024；未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：token tree（expansion/merge）+ topology-aware causal mask 树注意力 + multi-step speculative sampling / SSM 小 100–1000× / 端到端 1.5–2.8× 分布式·2.6–3.5× offloading / 同输出无损 → serves **harness / SLM / pretrain / posttrain / data / zhulong**；未发信：无 xianlun 中文版（`/abs/2305.09781v1` 404 已核） + 本轮只建档。 |
+
+
+### 2257. Zeyu Wang（待跟踪（只建档）· SpecInfer: Accelerating Generative Large Language Model Serving with Tree-based Speculative Inference and Verification #1213 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zeyu Wang（`语言=中文(判据=拼音姓名族属 + 美国 CMU 机构；未发信)`） |
+| 机构 | Carnegie Mellon University〔PDF 首页〕；现况未核 |
+| 代表论文 | SpecInfer: Accelerating Generative Large Language Model Serving with Tree-based Speculative Inference and Verification（**#1213** 五作；ASPLOS 2024，arXiv:2305.09781v4） |
+| 邮箱 | PDF 首页明文 `zeyuwang@alumni.cmu.edu`（2024；未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：token tree（expansion/merge）+ topology-aware causal mask 树注意力 + multi-step speculative sampling / SSM 小 100–1000× / 端到端 1.5–2.8× 分布式·2.6–3.5× offloading / 同输出无损 → serves **harness / SLM / pretrain / posttrain / data / zhulong**；未发信：无 xianlun 中文版（`/abs/2305.09781v1` 404 已核） + 本轮只建档。 |
+
+
+### 2258. Zhengxin Zhang（待跟踪（只建档）· SpecInfer: Accelerating Generative Large Language Model Serving with Tree-based Speculative Inference and Verification #1213 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhengxin Zhang（`语言=中文(判据=拼音姓名族属 + 中国清华大学机构；未发信)`） |
+| 机构 | Tsinghua University〔PDF 首页〕；现况未核 |
+| 代表论文 | SpecInfer: Accelerating Generative Large Language Model Serving with Tree-based Speculative Inference and Verification（**#1213** 六作；ASPLOS 2024，arXiv:2305.09781v4） |
+| 邮箱 | PDF 首页明文 `zhang-zx21@mails.tsinghua.edu.cn`（2024；未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：token tree（expansion/merge）+ topology-aware causal mask 树注意力 + multi-step speculative sampling / SSM 小 100–1000× / 端到端 1.5–2.8× 分布式·2.6–3.5× offloading / 同输出无损 → serves **harness / SLM / pretrain / posttrain / data / zhulong**；未发信：无 xianlun 中文版（`/abs/2305.09781v1` 404 已核） + 本轮只建档。 |
+
+
+### 2259. Rae Ying Yee Wong（待跟踪（只建档）· SpecInfer: Accelerating Generative Large Language Model Serving with Tree-based Speculative Inference and Verification #1213 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Rae Ying Yee Wong（`语言=中文(判据=中文/粤语姓名族属（Wong）+ 美国 Stanford 机构；未发信)`） |
+| 机构 | Stanford University（PDF 首页；OpenAlex 并列 UC San Diego）；现况未核 |
+| 代表论文 | SpecInfer: Accelerating Generative Large Language Model Serving with Tree-based Speculative Inference and Verification（**#1213** 七作；ASPLOS 2024，arXiv:2305.09781v4） |
+| 邮箱 | PDF 首页明文 `raewong@stanford.edu`（2024；未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：token tree（expansion/merge）+ topology-aware causal mask 树注意力 + multi-step speculative sampling / SSM 小 100–1000× / 端到端 1.5–2.8× 分布式·2.6–3.5× offloading / 同输出无损 → serves **harness / SLM / pretrain / posttrain / data / zhulong**；未发信：无 xianlun 中文版（`/abs/2305.09781v1` 404 已核） + 本轮只建档。 |
+
+
+### 2260. Alan Zhu（待跟踪（只建档）· SpecInfer: Accelerating Generative Large Language Model Serving with Tree-based Speculative Inference and Verification #1213 八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alan Zhu（`语言=中文(判据=拼音姓名族属 + 美国 CMU 机构；未发信)`） |
+| 机构 | Carnegie Mellon University〔PDF 首页〕；现况未核 |
+| 代表论文 | SpecInfer: Accelerating Generative Large Language Model Serving with Tree-based Speculative Inference and Verification（**#1213** 八作；ASPLOS 2024，arXiv:2305.09781v4） |
+| 邮箱 | PDF 首页明文 `aczhu@andrew.cmu.edu`（2024；未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：token tree（expansion/merge）+ topology-aware causal mask 树注意力 + multi-step speculative sampling / SSM 小 100–1000× / 端到端 1.5–2.8× 分布式·2.6–3.5× offloading / 同输出无损 → serves **harness / SLM / pretrain / posttrain / data / zhulong**；未发信：无 xianlun 中文版（`/abs/2305.09781v1` 404 已核） + 本轮只建档。 |
+
+
+### 2261. Lijie Yang（待跟踪（只建档）· SpecInfer: Accelerating Generative Large Language Model Serving with Tree-based Speculative Inference and Verification #1213 九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Lijie Yang（`语言=中文(判据=拼音姓名族属 + 美国 CMU 机构；未发信)`） |
+| 机构 | Carnegie Mellon University〔PDF 首页〕；现况未核 |
+| 代表论文 | SpecInfer: Accelerating Generative Large Language Model Serving with Tree-based Speculative Inference and Verification（**#1213** 九作；ASPLOS 2024，arXiv:2305.09781v4） |
+| 邮箱 | PDF 首页明文 `lijiey@andrew.cmu.edu`（2024；未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：token tree（expansion/merge）+ topology-aware causal mask 树注意力 + multi-step speculative sampling / SSM 小 100–1000× / 端到端 1.5–2.8× 分布式·2.6–3.5× offloading / 同输出无损 → serves **harness / SLM / pretrain / posttrain / data / zhulong**；未发信：无 xianlun 中文版（`/abs/2305.09781v1` 404 已核） + 本轮只建档。 |
+
+
+### 2262. Xiaoxiang Shi（待跟踪（只建档）· SpecInfer: Accelerating Generative Large Language Model Serving with Tree-based Speculative Inference and Verification #1213 十作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xiaoxiang Shi（`语言=中文(判据=拼音姓名族属 + 中国上海交大机构；未发信)`） |
+| 机构 | Shanghai Jiao Tong University〔PDF 首页〕；现况未核 |
+| 代表论文 | SpecInfer: Accelerating Generative Large Language Model Serving with Tree-based Speculative Inference and Verification（**#1213** 十作；ASPLOS 2024，arXiv:2305.09781v4） |
+| 邮箱 | PDF 首页明文 `lambda7shi@sjtu.edu.cn`（2024；未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：token tree（expansion/merge）+ topology-aware causal mask 树注意力 + multi-step speculative sampling / SSM 小 100–1000× / 端到端 1.5–2.8× 分布式·2.6–3.5× offloading / 同输出无损 → serves **harness / SLM / pretrain / posttrain / data / zhulong**；未发信：无 xianlun 中文版（`/abs/2305.09781v1` 404 已核） + 本轮只建档。 |
+
+
+### 2263. Chunan Shi（待跟踪（只建档）· SpecInfer: Accelerating Generative Large Language Model Serving with Tree-based Speculative Inference and Verification #1213 十一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chunan Shi（`语言=中文(判据=拼音姓名族属 + 中国北京大学机构；未发信)`） |
+| 机构 | Peking University〔PDF 首页〕；现况未核 |
+| 代表论文 | SpecInfer: Accelerating Generative Large Language Model Serving with Tree-based Speculative Inference and Verification（**#1213** 十一作；ASPLOS 2024，arXiv:2305.09781v4） |
+| 邮箱 | PDF 首页明文 `spirited_away@pku.edu.cn`（2024；未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：token tree（expansion/merge）+ topology-aware causal mask 树注意力 + multi-step speculative sampling / SSM 小 100–1000× / 端到端 1.5–2.8× 分布式·2.6–3.5× offloading / 同输出无损 → serves **harness / SLM / pretrain / posttrain / data / zhulong**；未发信：无 xianlun 中文版（`/abs/2305.09781v1` 404 已核） + 本轮只建档。 |
+
+
+### 2264. Zhuoming Chen（待跟踪（只建档）· SpecInfer: Accelerating Generative Large Language Model Serving with Tree-based Speculative Inference and Verification #1213 十二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhuoming Chen（`语言=中文(判据=拼音姓名族属 + 美国 CMU 机构；未发信)`） |
+| 机构 | Carnegie Mellon University〔PDF 首页〕；现况未核 |
+| 代表论文 | SpecInfer: Accelerating Generative Large Language Model Serving with Tree-based Speculative Inference and Verification（**#1213** 十二作；ASPLOS 2024，arXiv:2305.09781v4） |
+| 邮箱 | PDF 首页明文 `zhuominc@andrew.cmu.edu`（2024；未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：token tree（expansion/merge）+ topology-aware causal mask 树注意力 + multi-step speculative sampling / SSM 小 100–1000× / 端到端 1.5–2.8× 分布式·2.6–3.5× offloading / 同输出无损 → serves **harness / SLM / pretrain / posttrain / data / zhulong**；未发信：无 xianlun 中文版（`/abs/2305.09781v1` 404 已核） + 本轮只建档。 |
+
+
+### 2265. Daiyaan Arfeen（待跟踪（只建档）· SpecInfer: Accelerating Generative Large Language Model Serving with Tree-based Speculative Inference and Verification #1213 十三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Daiyaan Arfeen（`语言=英文(判据=南亚/穆斯林姓名族属 + 美国 CMU 机构；英文兜底；未发信)`） |
+| 机构 | Carnegie Mellon University〔PDF 首页〕；现况未核 |
+| 代表论文 | SpecInfer: Accelerating Generative Large Language Model Serving with Tree-based Speculative Inference and Verification（**#1213** 十三作；ASPLOS 2024，arXiv:2305.09781v4） |
+| 邮箱 | PDF 首页明文 `marfeen@andrew.cmu.edu`（2024；未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：token tree（expansion/merge）+ topology-aware causal mask 树注意力 + multi-step speculative sampling / SSM 小 100–1000× / 端到端 1.5–2.8× 分布式·2.6–3.5× offloading / 同输出无损 → serves **harness / SLM / pretrain / posttrain / data / zhulong**；未发信：无 xianlun 中文版（`/abs/2305.09781v1` 404 已核） + 本轮只建档。 |
+
+
+### 2266. Reyna Abhyankar（待跟踪（只建档）· SpecInfer: Accelerating Generative Large Language Model Serving with Tree-based Speculative Inference and Verification #1213 十四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Reyna Abhyankar（`语言=英文(判据=印度姓名族属 + 美国 UCSD 机构；英文兜底；未发信)`） |
+| 机构 | University of California, San Diego〔PDF 首页〕；现况未核 |
+| 代表论文 | SpecInfer: Accelerating Generative Large Language Model Serving with Tree-based Speculative Inference and Verification（**#1213** 十四作；ASPLOS 2024，arXiv:2305.09781v4） |
+| 邮箱 | PDF 首页明文 `vabhyank@ucsd.edu`（2024；未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：token tree（expansion/merge）+ topology-aware causal mask 树注意力 + multi-step speculative sampling / SSM 小 100–1000× / 端到端 1.5–2.8× 分布式·2.6–3.5× offloading / 同输出无损 → serves **harness / SLM / pretrain / posttrain / data / zhulong**；未发信：无 xianlun 中文版（`/abs/2305.09781v1` 404 已核） + 本轮只建档。 |
+
+
+### 2267. Zhihao Jia（待跟踪（只建档）· SpecInfer: Accelerating Generative Large Language Model Serving with Tree-based Speculative Inference and Verification #1213 十五作（末位））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhihao Jia（`语言=中文(判据=拼音姓名族属 + 美国 CMU 机构；未发信)`） |
+| 机构 | Carnegie Mellon University（PDF 首页；OpenAlex 并列 Stanford University）；现况未核 |
+| 代表论文 | SpecInfer: Accelerating Generative Large Language Model Serving with Tree-based Speculative Inference and Verification（**#1213** 十五作（末位）；ASPLOS 2024，arXiv:2305.09781v4） |
+| 邮箱 | PDF 首页明文 `zhihao@cmu.edu`（2024；未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：token tree（expansion/merge）+ topology-aware causal mask 树注意力 + multi-step speculative sampling / SSM 小 100–1000× / 端到端 1.5–2.8× 分布式·2.6–3.5× offloading / 同输出无损 → serves **harness / SLM / pretrain / posttrain / data / zhulong**；未发信：无 xianlun 中文版（`/abs/2305.09781v1` 404 已核） + 本轮只建档。 |
+
+
+### 2268. Renrui Zhang（待跟踪（只建档）· LLaMA-Adapter: Efficient Fine-tuning of Language Models with Zero-init Attention #1214 一作（共同一作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Renrui Zhang（`语言=中文(判据=拼音姓名族属 + 中国上海人工智能实验室/香港中文大学机构；未发信)`） |
+| 机构 | 论文时 Shanghai Artificial Intelligence Laboratory / CUHK MMLab〔PDF 首页〕；现况未核 |
+| 代表论文 | LLaMA-Adapter: Efficient Fine-tuning of Language Models with Zero-init Attention（**#1214** 一作（共同一作）；ICLR 2024，arXiv:2303.16199v3） |
+| 邮箱 | PDF 首页明文 `zhangrenrui@pjlab.org.cn`（2024；未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：冻结 LLaMA 7B + 1.2M 参数 / 可学习零门控 `g_l` / 52K self-instruct / 8×A100 <1 小时 / ScienceQA 78.31%→85.19% / zero-init 83.85 vs rand-init 40.77（+43.08） / 可扩 ViT·RoBERTa·CLIP → serves **posttrain / SLM / vision / pretrain / harness / data / zhulong**；未发信：无 xianlun 中文版（`/abs/2303.16199v1` 404 已核） + 本轮只建档。 |
+
+
+### 2269. Jiaming Han（待跟踪（只建档）· LLaMA-Adapter: Efficient Fine-tuning of Language Models with Zero-init Attention #1214 二作（共同一作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jiaming Han（`语言=中文(判据=拼音姓名族属 + 中国上海人工智能实验室/香港中文大学机构；未发信)`） |
+| 机构 | 论文时 Shanghai Artificial Intelligence Laboratory / CUHK MMLab〔PDF 首页〕；现况未核 |
+| 代表论文 | LLaMA-Adapter: Efficient Fine-tuning of Language Models with Zero-init Attention（**#1214** 二作（共同一作）；ICLR 2024，arXiv:2303.16199v3） |
+| 邮箱 | PDF 首页明文 `hanjiaming@pjlab.org.cn`（2024；未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：冻结 LLaMA 7B + 1.2M 参数 / 可学习零门控 `g_l` / 52K self-instruct / 8×A100 <1 小时 / ScienceQA 78.31%→85.19% / zero-init 83.85 vs rand-init 40.77（+43.08） / 可扩 ViT·RoBERTa·CLIP → serves **posttrain / SLM / vision / pretrain / harness / data / zhulong**；未发信：无 xianlun 中文版（`/abs/2303.16199v1` 404 已核） + 本轮只建档。 |
+
+
+### 2270. Chris Liu（待跟踪（只建档）· LLaMA-Adapter: Efficient Fine-tuning of Language Models with Zero-init Attention #1214 三作（共同一作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chris Liu（`语言=中文(判据=拼音姓名族属（Liu）+ 中国上海人工智能实验室机构；未发信)`） |
+| 机构 | 论文时 Shanghai Artificial Intelligence Laboratory〔PDF 首页〕；现况未核 |
+| 代表论文 | LLaMA-Adapter: Efficient Fine-tuning of Language Models with Zero-init Attention（**#1214** 三作（共同一作）；ICLR 2024，arXiv:2303.16199v3） |
+| 邮箱 | PDF 首页小组邮箱 `{zhangrenrui, hanjiaming, gaopeng, qiaoyu}@pjlab.org.cn`（2024；未见个人明文，不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：冻结 LLaMA 7B + 1.2M 参数 / 可学习零门控 `g_l` / 52K self-instruct / 8×A100 <1 小时 / ScienceQA 78.31%→85.19% / zero-init 83.85 vs rand-init 40.77（+43.08） / 可扩 ViT·RoBERTa·CLIP → serves **posttrain / SLM / vision / pretrain / harness / data / zhulong**；未发信：无 xianlun 中文版（`/abs/2303.16199v1` 404 已核） + 本轮只建档。 |
+
+
+### 2271. Peng Gao（待跟踪（只建档）· LLaMA-Adapter: Efficient Fine-tuning of Language Models with Zero-init Attention #1214 四作（arXiv 元数据））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Peng Gao（`语言=中文(判据=拼音姓名族属 + 中国上海人工智能实验室机构；未发信)`） |
+| 机构 | 论文时 Shanghai Artificial Intelligence Laboratory〔PDF 首页〕；现况未核 |
+| 代表论文 | LLaMA-Adapter: Efficient Fine-tuning of Language Models with Zero-init Attention（**#1214** 四作（arXiv 元数据；PDF v3 首页列为末位通讯/项目负责人，顺序两版不一致，如实标）；ICLR 2024，arXiv:2303.16199v3） |
+| 邮箱 | PDF 首页明文 `gaopeng@pjlab.org.cn`（2024；未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：冻结 LLaMA 7B + 1.2M 参数 / 可学习零门控 `g_l` / 52K self-instruct / 8×A100 <1 小时 / ScienceQA 78.31%→85.19% / zero-init 83.85 vs rand-init 40.77（+43.08） / 可扩 ViT·RoBERTa·CLIP → serves **posttrain / SLM / vision / pretrain / harness / data / zhulong**；未发信：无 xianlun 中文版（`/abs/2303.16199v1` 404 已核） + 本轮只建档。 |
+
+
+### 2272. Aojun Zhou（待跟踪（只建档）· LLaMA-Adapter: Efficient Fine-tuning of Language Models with Zero-init Attention #1214 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Aojun Zhou（`语言=中文(判据=拼音姓名族属 + 香港中文大学机构；未发信)`） |
+| 机构 | 论文时 CUHK MMLab〔PDF 首页〕；现况未核 |
+| 代表论文 | LLaMA-Adapter: Efficient Fine-tuning of Language Models with Zero-init Attention（**#1214** 五作；ICLR 2024，arXiv:2303.16199v3） |
+| 邮箱 | PDF 首页小组邮箱 `{zhangrenrui, hanjiaming, gaopeng, qiaoyu}@pjlab.org.cn`（2024；未见个人明文，不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：冻结 LLaMA 7B + 1.2M 参数 / 可学习零门控 `g_l` / 52K self-instruct / 8×A100 <1 小时 / ScienceQA 78.31%→85.19% / zero-init 83.85 vs rand-init 40.77（+43.08） / 可扩 ViT·RoBERTa·CLIP → serves **posttrain / SLM / vision / pretrain / harness / data / zhulong**；未发信：无 xianlun 中文版（`/abs/2303.16199v1` 404 已核） + 本轮只建档。 |
+
+
+### 2273. Xiangfei Hu（待跟踪（只建档）· LLaMA-Adapter: Efficient Fine-tuning of Language Models with Zero-init Attention #1214 六作（仅见 arXiv 元数据））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xiangfei Hu（`语言=中文(判据=拼音姓名族属 + arXiv 元数据；未发信)`） |
+| 机构 | 论文时机构未核（PDF v3 首页无署名；不猜）；现况未核 |
+| 代表论文 | LLaMA-Adapter: Efficient Fine-tuning of Language Models with Zero-init Attention（**#1214** 六作（仅见 arXiv 元数据；PDF v3 首页未列，如实标）；ICLR 2024，arXiv:2303.16199v3） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：冻结 LLaMA 7B + 1.2M 参数 / 可学习零门控 `g_l` / 52K self-instruct / 8×A100 <1 小时 / ScienceQA 78.31%→85.19% / zero-init 83.85 vs rand-init 40.77（+43.08） / 可扩 ViT·RoBERTa·CLIP → serves **posttrain / SLM / vision / pretrain / harness / data / zhulong**；未发信：无 xianlun 中文版（`/abs/2303.16199v1` 404 已核） + 本轮只建档。 |
+
+
+### 2274. Shilin Yan（待跟踪（只建档）· LLaMA-Adapter: Efficient Fine-tuning of Language Models with Zero-init Attention #1214 七作（仅见 arXiv 元数据））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Shilin Yan（`语言=中文(判据=拼音姓名族属 + arXiv 元数据；未发信)`） |
+| 机构 | 论文时机构未核（PDF v3 首页无署名；不猜）；现况未核 |
+| 代表论文 | LLaMA-Adapter: Efficient Fine-tuning of Language Models with Zero-init Attention（**#1214** 七作（仅见 arXiv 元数据；PDF v3 首页未列，如实标）；ICLR 2024，arXiv:2303.16199v3） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：冻结 LLaMA 7B + 1.2M 参数 / 可学习零门控 `g_l` / 52K self-instruct / 8×A100 <1 小时 / ScienceQA 78.31%→85.19% / zero-init 83.85 vs rand-init 40.77（+43.08） / 可扩 ViT·RoBERTa·CLIP → serves **posttrain / SLM / vision / pretrain / harness / data / zhulong**；未发信：无 xianlun 中文版（`/abs/2303.16199v1` 404 已核） + 本轮只建档。 |
+
+
+### 2275. Hongsheng Li（待跟踪（只建档）· LLaMA-Adapter: Efficient Fine-tuning of Language Models with Zero-init Attention #1214 九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hongsheng Li（`语言=中文(判据=拼音姓名族属 + 香港中文大学机构；未发信)`） |
+| 机构 | 论文时 CUHK MMLab / CPII of InnoHK〔PDF 首页〕；现况未核 |
+| 代表论文 | LLaMA-Adapter: Efficient Fine-tuning of Language Models with Zero-init Attention（**#1214** 九作；ICLR 2024，arXiv:2303.16199v3） |
+| 邮箱 | PDF 首页明文 `hsli@ee.cuhk.edu.hk`（2024；未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：冻结 LLaMA 7B + 1.2M 参数 / 可学习零门控 `g_l` / 52K self-instruct / 8×A100 <1 小时 / ScienceQA 78.31%→85.19% / zero-init 83.85 vs rand-init 40.77（+43.08） / 可扩 ViT·RoBERTa·CLIP → serves **posttrain / SLM / vision / pretrain / harness / data / zhulong**；未发信：无 xianlun 中文版（`/abs/2303.16199v1` 404 已核） + 本轮只建档。 |
+
+
+### 2276. Yu Qiao（待跟踪（只建档）· LLaMA-Adapter: Efficient Fine-tuning of Language Models with Zero-init Attention #1214 十作（末位））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yu Qiao（`语言=中文(判据=拼音姓名族属 + 中国上海人工智能实验室机构；未发信)`） |
+| 机构 | 论文时 Shanghai Artificial Intelligence Laboratory〔PDF 首页〕；现况未核 |
+| 代表论文 | LLaMA-Adapter: Efficient Fine-tuning of Language Models with Zero-init Attention（**#1214** 十作（末位；arXiv 元数据；PDF v3 首页标通讯†）；ICLR 2024，arXiv:2303.16199v3） |
+| 邮箱 | PDF 首页明文 `qiaoyu@pjlab.org.cn`（2024；未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：冻结 LLaMA 7B + 1.2M 参数 / 可学习零门控 `g_l` / 52K self-instruct / 8×A100 <1 小时 / ScienceQA 78.31%→85.19% / zero-init 83.85 vs rand-init 40.77（+43.08） / 可扩 ViT·RoBERTa·CLIP → serves **posttrain / SLM / vision / pretrain / harness / data / zhulong**；未发信：无 xianlun 中文版（`/abs/2303.16199v1` 404 已核） + 本轮只建档。 |
 
 
