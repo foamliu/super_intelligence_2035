@@ -27,13 +27,17 @@ Usage:
 """
 from __future__ import annotations
 
+import sys
+sys.modules["mamba_ssm"] = None
+sys.modules["causal_conv1d"] = None
+sys.modules["causal_conv1d_cuda"] = None
+
 import argparse
 import importlib.util
 import json
 import logging
 import os
 import random
-import sys
 import time
 from dataclasses import dataclass
 from typing import Any, Dict, List, Optional, Tuple
