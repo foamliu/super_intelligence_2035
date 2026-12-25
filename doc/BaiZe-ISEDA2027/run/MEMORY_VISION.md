@@ -108,10 +108,10 @@
 | PHASE | **🔴 600k MLLM pipeline Stage 2 训练中 · Stage 1+1.5 ✅ · 12-21 用户令·480k+580k MLLM 全部交付 ✅** |
 | WAITING | 0 |
 | 已完成 | **600k Stage 1+1.5 ✅** · **580k 三阶段+评测+对比报告 ✅** · **480k 三阶段+评测 ✅** · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
-| 当前动作 | 600k MLLM pipeline Stage 2 训练中（step 102000/142187 71.7%）。无新 inbox 令。 |
+| 当前动作 | 600k MLLM pipeline Stage 2 训练中（step 105250/142187 74.0%）。无新 inbox 令。 |
 | 下一步 | 等 Stage 2 完成 → 评测 → 三方对比报告 (600k vs 580k vs 480k)。 |
 | 阻塞 | 无。 |
-| 更新 | **2026-12-26 05:00**：Stage 2 step 102000/142187 (71.7%), loss 0.02-2.4 正常, 3.8 smp/s, ckpt-102000 最新·ETA Dec26 ~08:00+eval ~1h·无新令。 |
+| 更新 | **2026-12-26 05:30**：Stage 2 step 105250/142187 (74.0%), loss 0.1-3.5 正常, 3.8 smp/s, ckpt-104000 最新·ETA Dec26 ~08:20+eval ~1h·无新令。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
