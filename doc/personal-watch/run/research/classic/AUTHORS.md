@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-25 23:0x · r554 · 23:00 时窗）**：作者 **2457** 人（编号最大 **2457**，本轮 **+2**：`#1258 DeepLabv3` → **George Papandreou #2456**（1；论文时 Google Inc.〔PDF 首页〕；只建档；既有 **Liang-Chieh Chen #526 / Florian Schroff #2067 / Hartwig Adam #1943** 增补 #1258 代表作）；`#1259 SlowFast` → **Christoph Feichtenhofer #2457**（1；论文时 Facebook AI Research〔PDF 首页〕；只建档；既有 **Haoqi Fan #2317 / Jitendra Malik #1415 / Kaiming He #24** 增补 #1259 代表作）；`#1257 NCSN` → 0 新（既有 **Yang Song #388 / Stefano Ermon #374/#523** 增补 #1257 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-25 22:0x · r553 · 22:00 时窗）**：作者 **2455** 人（编号最大 **2455**，本轮 **+12**：`#1254 ConvS2S` → **Jonas Gehring #2444 / David Grangier #2445 / Denis Yarats #2446 / Yann N. Dauphin #2447**（4；论文时 Facebook AI Research〔PDF 首页〕；只建档；既有 **Michael Auli #415** 增补 #1254 代表作）；`#1255 MobileBERT` → **Zhiqing Sun #2448 / Hongkun Yu #2449 / Xiaodan Song #2450 / Renjie Liu #2451**（4；论文时 Carnegie Mellon University / Google Brain〔PDF 首页〕；只建档；既有 **Yiming Yang #1685 / Denny Zhou #17** 增补 #1255 代表作）；`#1256 MaskGIT` → **Huiwen Chang #2452 / Lu Jiang #2453 / Ce Liu #2454 / William T. Freeman #2455**（4；论文时 Google Research〔PDF 首页〕；只建档；既有 **Han Zhang #581** 增补 #1256 代表作〔OpenAlex 作者 ID A5100399257 一致〕）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-25 21:0x · r552 · 21:00 时窗）**：作者 **2443** 人（编号最大 **2443**，本轮 **+39**：`#1251 Emergent Tool Use From Multi-Agent Autocurricula` → **Ingmar Kanitscheider #2405 / Todor Markov #2406 / Yi Wu #2407 / Glenn Powell #2408 / Bob McGrew #2409 / Igor Mordatch #2410**（6；论文时 OpenAI / Google Brain〔PDF 首页〕；只建档；既有 **Bowen Baker #2146** 增补 #1251 代表作）；`#1252 BigCodeBench` → **Terry Yue Zhuo #2411 / Minh Chien Vu #2412 / Jenny Chim #2413 / Han Hu #2414 / Wenhao Yu #2415 / Ratnadira Widyasari #2416 / Imam Nur Bani Yusuf #2417 / Haolan Zhan #2418 / Junda He #2419 / Indraneil Paul #2420 / Simon Brunner #2421 / Chen Gong #2422 / Thong Hoang #2423 / Armel Randy Zebaze #2424 / Xiaoheng Hong #2425 / Wen-Ding Li #2426 / Jean Kaddour #2427 / Ming Xu #2428 / Zhihan Zhang #2429 / Prateek Yadav #2430 / Alex Gu #2431 / Zhoujun Cheng #2432 / Zijian Wang #2433 / Binyuan Hui #2434 / David Lo #2435 / Xiaoning Du #2436 / Harm de Vries #2437 / Leandro Von Werra #2438**（28；论文时 Monash / CSIRO Data61 / SMU / ... / CMU / ServiceNow / Hugging Face〔PDF 首页 26 机构〕；只建档；⚠️ Han Hu #2414〔Monash/CSIRO/SMU〕与既有 #2093 Han Hu〔MSRA，Deformable ConvNets〕同名不同人，未合并；既有 **Naman Jain #175 / Jiawei Liu #1510 / Qian Liu #612 / Niklas Muennighoff #67/#236/#576 / Daniel Fried #1777** 增补 #1252 代表作）；`#1253 TAPAS` → **Jonathan Herzig #2439 / Paweł Krzysztof Nowak #2440 / Thomas Müller #2441 / Francesco Piccinno #2442 / Julian Martin Eisenschlos #2443**（5；论文时 Google Research / Tel-Aviv University〔PDF 首页〕；只建档；⚠️ Thomas Müller #2441〔Google Research〕与既有 #2185 Thomas Müller〔NVIDIA，Instant NGPs〕同名不同人，未合并）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-25 20:0x · r551 · 20:00 时窗）**：作者 **2404** 人（编号最大 **2404**，本轮 **+3**：`#1248 SRCNN` → **Chao Dong #2402 / Xiaoou Tang #2403**（2；论文时 The Chinese University of Hong Kong，Kaiming He 为 Microsoft Research Asia〔PDF 首页〕；只建档 / 只留史〔据公开资料已故〕；既有 **Chen Change Loy #1768 / Kaiming He #24** 增补 #1248 代表作）；`#1249 Evolution Strategies` → **Jonathan Ho #2404**（1；论文时 OpenAI〔PDF 首页〕；只建档；既有 **Tim Salimans #604 / Xi Chen #2117 / Szymon Sidor #2353 / Ilya Sutskever #25** 增补 #1249 代表作）；`#1250 AI safety via debate` → 0 新（既有 **Geoffrey Irving #484 / Paul Christiano #50 / Dario Amodei #462** 增补 #1250 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
@@ -784,7 +785,7 @@
 |:--|:--|
 | 姓名 | Kaiming He（何恺明；中文作者 ⇒ 信按**中文**写） |
 | 机构 | **MIT**（EECS，Associate Professor；ResNet 发表时 Microsoft Research） |
-| 代表论文 | ResNet（arXiv `1512.03385`，一作）· Mask R-CNN / Focal Loss 等检测线 · Delving Deep into Rectifiers（**#1052**，一作，ICCV 2015 / arXiv `1502.01852v1`；论文时 Microsoft Research）· **Non-local Neural Networks**（`1711.07971`，B 轨 **#1171**，末位；CVPR 2018；论文时 Facebook AI Research）· **Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour**（`1706.02677`，B 轨 **#1210**，九作；论文时 Facebook）· **Improved Baselines with Momentum Contrastive Learning（MoCo v2）**（`2003.04297`，B 轨 **#1227**，末位；arXiv 2020，tech report；论文时 Facebook AI Research） · **Rethinking ImageNet Pre-training（#1237，一作；arXiv:1811.08883v1；ICCV 2019；论文时 FAIR）** · **Image Super-Resolution Using Deep Convolutional Networks（SRCNN；#1248 三作；arXiv:1501.00092v3 / IEEE TPAMI 2016；论文时 Microsoft Research Asia）** |
+| 代表论文 | ResNet（arXiv `1512.03385`，一作）· Mask R-CNN / Focal Loss 等检测线 · Delving Deep into Rectifiers（**#1052**，一作，ICCV 2015 / arXiv `1502.01852v1`；论文时 Microsoft Research）· **Non-local Neural Networks**（`1711.07971`，B 轨 **#1171**，末位；CVPR 2018；论文时 Facebook AI Research）· **Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour**（`1706.02677`，B 轨 **#1210**，九作；论文时 Facebook）· **Improved Baselines with Momentum Contrastive Learning（MoCo v2）**（`2003.04297`，B 轨 **#1227**，末位；arXiv 2020，tech report；论文时 Facebook AI Research） · **Rethinking ImageNet Pre-training（#1237，一作；arXiv:1811.08883v1；ICCV 2019；论文时 FAIR）** · **Image Super-Resolution Using Deep Convolutional Networks（SRCNN；#1248 三作；arXiv:1501.00092v3 / IEEE TPAMI 2016；论文时 Microsoft Research Asia）** · **SlowFast Networks for Video Recognition（#1259 末位；arXiv:1812.03982v3 / ICCV 2019；论文时 Facebook AI Research）** |
 | 邮箱 | **kaiming@mit.edu**（来源：`https://people.csail.mit.edu/kaiming/` 页内明文，2026-11-11 实测 `HTTP 200` / 55,458 B） |
 | 主页 | <https://people.csail.mit.edu/kaiming/>（实测 `200`） |
 | X 账号 | **未找到 X**（主页面无 twitter / x.com 链接 ⇒ 按令不猜） |
@@ -5614,7 +5615,7 @@
 |:--|:--|
 | 姓名 | Stefano Ermon（`语言=英文/意大利(判据=意大利姓名族属 + Stanford 美国机构；本窗未发信)`） |
 | 机构 | **Stanford University**（CS 教授）· **Inception AI** 联合创始人；DDIM 资深作者（X bio 亦自述 FlashAttention / DPO / GAIL / score-based 模型共同发明者） |
-| 代表论文 | **Denoising Diffusion Implicit Models（DDIM）**（`2010.02502`，B 轨 #406，末位作者） |
+| 代表论文 | **Denoising Diffusion Implicit Models（DDIM）**（`2010.02502`，B 轨 #406，末位作者）· **Generative Modeling by Estimating Gradients of the Data Distribution（NCSN）**（`1907.05600`，B 轨 **#1257**，二作；NeurIPS 2019 Oral） |
 | 邮箱 | **`ermon@cs.stanford.edu`**（本人 Stanford 页 <https://cs.stanford.edu/~ermon/> `HTTP 200` / 135,381 B，页内 `ermon AT cs.stanford.edu` 按页面规则还原；当前机构地址） |
 | 主页 | <https://cs.stanford.edu/~ermon/>（`HTTP 200` / 135,381 B；2026-11-25 22:xx 复核） |
 | X 账号 | **@StefanoErmon**（本人页外链 `twitter.com/StefanoErmon` + 代理抓 `x.com/StefanoErmon` `HTTP 200` / 183,036 B，`og:title` = `Stefano Ermon (@StefanoErmon) on X`、`og:description` 含 `AI Prof @Stanford` 与 DDIM ⇒ 双源） |
@@ -5796,7 +5797,7 @@
 |:--|:--|
 | 姓名 | Yang Song（`语言=中文(判据=华人姓名族属 + 中文个人主页/华人作者圈)`） |
 | 机构 | 论文发表时 **Stanford**；现 X 自述 **Research Principal of MSL** |
-| 代表论文 | **Score-Based Generative Modeling through Stochastic Differential Equations**（`2011.13456`，B 轨 #422，一作；ICLR 2021 Oral） |
+| 代表论文 | **Score-Based Generative Modeling through Stochastic Differential Equations**（`2011.13456`，B 轨 #422，一作；ICLR 2021 Oral）· **Generative Modeling by Estimating Gradients of the Data Distribution（NCSN）**（`1907.05600`，B 轨 **#1257**，一作；NeurIPS 2019 Oral） |
 | 邮箱 | **`thusongyang@gmail.com`**（本人主页 `HTTP 200` / 48,966 B 明文 `mailto:thusongyang@gmail.com`，2026-11-26 复核） |
 | 主页 | <https://yang-song.net/>（`200` / 48,966 B） |
 | X 账号 | **`@DrYangSong`**（主页外链 `twitter.com/DrYangSong` + 代理抓 `x.com/DrYangSong` `HTTP 200` / 181,855 B，`og:title` = `Yang Song (@DrYangSong) on X`、`description` = `Research Principal of MSL` ⇒ 双源；本轮 X +1 → 153） |
@@ -7554,7 +7555,7 @@
 |:--|:--|
 | 姓名 | Stefano Ermon（`语言=英文(判据=意大利姓名但机构为美国 Stanford ⇒ 英语国家/判据冲突，英文兜底)`） |
 | 机构 | **Stanford University**（GAIL `1606.03476` 末位/通讯；NeurIPS 2016） |
-| 代表论文 | Generative Adversarial Imitation Learning（arXiv `1606.03476`，B 轨 **#557**，**末位/通讯**，NeurIPS 2016；共 2 位，一作 Jonathan Ho） |
+| 代表论文 | Generative Adversarial Imitation Learning（arXiv `1606.03476`，B 轨 **#557**，**末位/通讯**，NeurIPS 2016；共 2 位，一作 Jonathan Ho）· **Generative Modeling by Estimating Gradients of the Data Distribution（NCSN）**（`1907.05600`，B 轨 **#1257**，二作；NeurIPS 2019 Oral） |
 | 邮箱 | **A 级** `ermon@cs.stanford.edu`（arXiv `1606.03476` PDF 首页明文；2026-12-02 06:0x 复核 PDF `200` / 512,956 B / `%PDF-` / `pdftotext`；本人主页 `200` 佐证身份） |
 | 主页 | <https://cs.stanford.edu/~ermon/>（`200`，本人页；含 `twitter.com/StefanoErmon` 外链） |
 | X 账号 | **`@StefanoErmon`**（双源：本人主页外链 + <https://x.com/StefanoErmon> 只读 `<title>Stefano Ermon (@StefanoErmon) / X</title>`，2026-12-02；代理 `200`） |
@@ -7593,7 +7594,7 @@
 |:--|:--|
 | 姓名 | Liang-Chieh Chen（`语言=中文(判据=拼音姓名「Liang-Chieh Chen」可还原「陳良傑」+ 华裔族属；机构 Google 美国)`） |
 | 机构 | **Google Inc.**（DeepLabv3+ `1802.02611` 一作；ECCV 2018） |
-| 代表论文 | Encoder-Decoder with Atrous Separable Convolution for Semantic Image Segmentation（DeepLabv3+，arXiv `1802.02611`，B 轨 **#560**，**一作**，ECCV 2018；共 5 位，末位 Hartwig Adam） |
+| 代表论文 | Encoder-Decoder with Atrous Separable Convolution for Semantic Image Segmentation（DeepLabv3+，arXiv `1802.02611`，B 轨 **#560**，**一作**，ECCV 2018；共 5 位，末位 Hartwig Adam）· **Rethinking Atrous Convolution for Semantic Image Segmentation（DeepLabv3）**（`1706.05587`，B 轨 **#1258**，一作；arXiv 2017 预印本） |
 | 邮箱 | **A 级** `lcchen@google.com`（arXiv `1802.02611` PDF 首页明文 `{lcchen, yukun, gpapan, fschroff, hadam}@google.com`；2026-12-02 09:0x 复核 PDF `200` / 4,192,282 B / `%PDF-` / `pdftotext`）。⚠️ 2018 年地址，本人主页无现邮箱，Google 冷邮件有反垃圾/离职失效风险 |
 | 主页 | <http://liangchiehchen.com/>（`200`，标题逐字 `Liang-Chieh (Jay) Chen- Home Page`；无 X 外链、无明文邮箱） |
 | X 账号 | **`@Lcchen2`**（**X 单源待核**：<https://x.com/lcchen2> 只读 `<title>Lcchen (@Lcchen2) / X</title>`，显示名仅缩写，不能与全名强绑定 ⇒ 暂不 follow、不计入已核验） |
@@ -19155,7 +19156,7 @@
 |:--|:--|
 | 姓名 | Jitendra Malik（`语言=英文(判据=印度裔姓名族属 + 美国 UC Berkeley 机构；未发信)`） |
 | 机构 | 论文时：University of California, Berkeley（PDF 首页 / OpenAlex）；现：UC Berkeley EECS Professor（主页 `https://people.eecs.berkeley.edu/~malik/`） |
-| 代表论文 | Normalized Cuts and Image Segmentation（**#986**，IEEE TPAMI 22(8):888–905，2000，二作）· **Rich feature hierarchies for accurate object detection and semantic segmentation（R-CNN）**（`1311.2524`，B 轨 **#1170**，四作；CVPR 2014；论文时 UC Berkeley） |
+| 代表论文 | Normalized Cuts and Image Segmentation（**#986**，IEEE TPAMI 22(8):888–905，2000，二作）· **Rich feature hierarchies for accurate object detection and semantic segmentation（R-CNN）**（`1311.2524`，B 轨 **#1170**，四作；CVPR 2014；论文时 UC Berkeley）· **SlowFast Networks for Video Recognition**（**#1259** 三作；arXiv:1812.03982v3 / ICCV 2019；论文时 Facebook AI Research） |
 | 邮箱 | **A 级** `malik@berkeley.edu`（主页 <https://people.eecs.berkeley.edu/~malik/> `200` / 18,379 B 明文 `malik@berkeley.edu`；2026-12-19 核验） |
 | 主页 | <https://people.eecs.berkeley.edu/~malik/>（`200` / 18,379 B） |
 | X 账号 | 未找到 X（主页未见 X 外链，不猜） |
@@ -26126,7 +26127,7 @@
 |:--|:--|
 | 姓名 | Hartwig Adam（`语言=德文(判据=德语姓名族属 + 美国 Google 机构；母语称谓+英文兜底；未发信)`） |
 | 机构 | 论文时 Google Inc.〔PDF 首页〕；现况未核 |
-| 代表论文 | Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference（**#1146** 七作；CVPR 2018，arXiv:1712.05877v1） |
+| 代表论文 | Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference（**#1146** 七作；CVPR 2018，arXiv:1712.05877v1）· **Rethinking Atrous Convolution for Semantic Image Segmentation（DeepLabv3）**（**#1258** 末位；arXiv:1706.05587v3 / 2017 预印本） |
 | 邮箱 | PDF 首页组邮箱（2018 旧，仅记录） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -27738,7 +27739,7 @@
 |:--|:--|
 | 姓名 | Florian Schroff（`语言=德文称谓问候+英文正文(判据=德文姓名族属 Florian Schroff + 美国 Google 机构；未发信)`） |
 | 机构 | 论文时 Google Inc.〔PDF 首页〕；现况未核 |
-| 代表论文 | FaceNet: A Unified Embedding for Face Recognition and Clustering（**#1182** 一作；CVPR 2015，arXiv:1503.03832v3） |
+| 代表论文 | FaceNet: A Unified Embedding for Face Recognition and Clustering（**#1182** 一作；CVPR 2015，arXiv:1503.03832v3）· **Rethinking Atrous Convolution for Semantic Image Segmentation（DeepLabv3）**（**#1258** 三作；arXiv:1706.05587v3 / 2017 预印本） |
 | 邮箱 | PDF 首页明文 2015 旧邮箱 `fschroff@google.com`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -31123,7 +31124,7 @@
 |:--|:--|
 | 姓名 | Haoqi Fan（`语言=中文(判据=拼音姓名族属 + 美国 Meta/FAIR 机构；未发信)`） |
 | 机构 | 论文时 Facebook AI Research (FAIR)〔PDF 首页〕；现况未核 |
-| 代表论文 | Improved Baselines with Momentum Contrastive Learning（**#1227** 二作；arXiv:2003.04297v1，tech report） |
+| 代表论文 | Improved Baselines with Momentum Contrastive Learning（**#1227** 二作；arXiv:2003.04297v1，tech report）· **SlowFast Networks for Video Recognition**（**#1259** 二作；arXiv:1812.03982v3 / ICCV 2019；论文时 Facebook AI Research） |
 | 邮箱 | PDF 未见明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -32923,3 +32924,29 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：MaskGIT 末位 / 视觉生成与计算摄影 → serves **vision / zhulong / harness**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2202.04200v1` 404）。 |
+
+### 2456. George Papandreou（待跟踪（只建档）· DeepLabv3 #1258 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | George Papandreou（`语言=英文(判据=希腊姓名族属 + 美国 Google 机构；无中日韩信号 ⇒ 英文兜底)；未发信`） |
+| 机构 | 论文时 Google Inc.〔PDF 首页〕；现况未核 |
+| 代表论文 | Rethinking Atrous Convolution for Semantic Image Segmentation（DeepLabv3；**#1258** 二作；arXiv:1706.05587v3 / 2017 预印本） |
+| 邮箱 | PDF 首页组邮箱（2017 旧，仅记录）：`{lcchen, gpapan, fschroff, hadam}@google.com`；未找到 A 级现行个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：DeepLab 系列 / 空洞卷积与 ASPP / 语义分割 → serves **vision / harness / zhulong / data / pretrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/1706.05587v1` 404）。 |
+
+### 2457. Christoph Feichtenhofer（待跟踪（只建档）· SlowFast #1259 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Christoph Feichtenhofer（`语言=德文称谓问候+英文正文(判据=德文姓名族属 Christoph Feichtenhofer + 美国 FAIR 机构；未发信)`） |
+| 机构 | 论文时 Facebook AI Research (FAIR)〔PDF 首页〕；现况未核 |
+| 代表论文 | SlowFast Networks for Video Recognition（**#1259** 一作；arXiv:1812.03982v3 / ICCV 2019；论文时 FAIR） |
+| 邮箱 | PDF 首页未见个人明文邮箱（不猜）；未找到 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：SlowFast 双路径视频识别 / 时空分解与侧向融合 / 大规模从零训练配方 → serves **vision / harness / zhulong / SLM / data / pretrain**；未发信：无 A 级现行邮箱（PDF 无邮箱）+ 无 xianlun 中文版（`/abs/1812.03982v1` 404）。 |
