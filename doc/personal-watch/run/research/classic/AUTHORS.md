@@ -6,6 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-25 11:0x · r542 · 11:00 时窗）**：作者 **2308** 人（编号最大 **2308**，本轮 **+16**：`#1221 CBAM` → **Sanghyun Woo #2293 / Jongchan Park #2294 / Joon-Young Lee #2295 / In So Kweon #2296**（4；论文时 KAIST / Lunit Inc. / Adobe Research〔PDF 首页〕；只建档）；`#1222 DreamFusion` → **Ajay Jain #2297 / Jonathan T. Barron #2298**（2；论文时 Google Research / UC Berkeley〔PDF 首页〕；只建档；既有 Ben Poole #426 / Ben Mildenhall #266 增补 #1222 代表作）；`#1223 GSPMD` → **HyoukJoong Lee #2299 / Blake Hechtman #2300 / Rahul Joshi #2301 / Maxim Krikun #2302 / Dmitry Lepikhin #2303 / Andy Ly #2304 / Marcello Maggioni #2305 / Shibo Wang #2306 / Tao Wang #2307 / Yonghui Wu #2308**（10；论文时 Google〔PDF 首页〕；只建档；既有 Yuanzhong Xu #2290 / Dehao Chen #1245 / Yanping Huang #2015 / Ruoming Pang #2031 / Noam Shazeer #4/#356 / Zhifeng Chen #1157 增补 #1223 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
+
 > **当前计数（2026-12-25 10:0x · r541 · 10:00 时窗）**：作者 **2292** 人（编号最大 **2292**，本轮 **+11**：`#1218 BinaryConnect` → **Matthieu Courbariaux #2282 / Jean-Pierre David #2283**（2；论文时 École Polytechnique de Montréal〔PDF 首页〕；只建档；既有 Yoshua Bengio #110 增补 #1218 代表作）；`#1219 XNOR-Net` → **Mohammad Rastegari #2284 / Vicente Ordóñez #2285**（2；论文时 Allen Institute for AI〔PDF 首页〕；只建档；既有 Joseph Redmon #276 / Ali Farhadi #205 增补 #1219 代表作）；`#1220 Alpa` → **Zhuohan Li #2286 / Hao Zhang #2287 / Yonghao Zhuang #2288 / Yida Wang #2289 / Yuanzhong Xu #2290 / Danyang Zhuo #2291 / Eric P. Xing #2292**（7；论文时 UC Berkeley / SJTU / AWS / Google / Duke / CMU·MBZUAI〔PDF 首页〕；只建档；既有 Lianmin Zheng #136 / Zhifeng Chen #1157 / Yanping Huang #2015 / Joseph E. Gonzalez #1408 / Ion Stoica #1003 增补 #1220 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 
 > **当前计数（2026-12-25 09:0x · r540 · 09:00 时窗）**：作者 **2281** 人（编号最大 **2281**，本轮 **+5**：`#1215 Generalization through Memorization: Nearest Neighbor Language Models（kNN-LM）` → **Urvashi Khandelwal #2277 / Dan Jurafsky #2278**（2；论文时 Stanford University〔PDF 首页〕；只建档；既有 Omer Levy #1485 / Luke Zettlemoyer #228 / Mike Lewis #231 增补 #1215 代表作）；`#1216 Reward is enough` → **Doina Precup #2279**（1；公开身份 McGill University / Mila / Google DeepMind；PDF 未取、机构未从 PDF 核；只建档；既有 David Silver #35 / Satinder Pal Singh #1812 / Richard S. Sutton #26 增补 #1216 代表作）；`#1217 Wide Residual Networks（WRN）` → **Sergey Zagoruyko #2280 / Nikos Komodakis #2281**（2；论文时 Université Paris-Est, École des Ponts ParisTech〔PDF 首页〕；只建档）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
@@ -503,7 +505,7 @@
 |:--|:--|
 | 姓名 | Noam Shazeer |
 | 机构 | Google DeepMind（OpenAlex 记为 Google，为论文发表时机构） |
-| 代表论文 | Attention Is All You Need（二作）· 后续 MoE / 稀疏专家系列 · **ST-MoE: Designing Stable and Transferable Sparse Expert Models**（**#1165** 七作；arXiv:2202.08906v2） |
+| 代表论文 | Attention Is All You Need（二作）· 后续 MoE / 稀疏专家系列 · **ST-MoE: Designing Stable and Transferable Sparse Expert Models**（**#1165** 七作；arXiv:2202.08906v2） · **GSPMD（#1223 十二作；arXiv:2105.04663v2）** |
 | 邮箱 | **未找到**（无个人主页可取） |
 | 主页 | 未找到 |
 | X 账号 | **未找到 X** |
@@ -4180,7 +4182,7 @@
 |:--|:--|
 | 姓名 | Ben Mildenhall（英语姓名族属 ⇒ 英文信） |
 | 机构 | **Google Research**（NeRF 一作；UC Berkeley 博士，导师 Ren Ng） |
-| 代表论文 | **NeRF**（`2003.08934`，B 轨 #286，一作）· Mip-NeRF 系列 |
+| 代表论文 | **NeRF**（`2003.08934`，B 轨 #286，一作）· Mip-NeRF 系列 · **DreamFusion: Text-to-3D using 2D Diffusion（#1222 四作；ICLR 2023，arXiv:2209.14988v1）** |
 | 邮箱 | **me@bmild.com** / **A**（本人主页 `https://bmild.github.io/` 页内明文，2026-11-20 实测 `200` / 86,655 B） |
 | 主页 | <https://bmild.github.io/>（`200` / 86,655 B） |
 | X 账号 | **未找到**（主页无 X 外链；🚫 不猜 handle） |
@@ -5357,7 +5359,7 @@
 |:--|:--|
 | 姓名 | Noam Shazeer（`语言=英文(判据=英语姓名族属 + 美国机构；无双语信号)`） |
 | 机构 | **Google DeepMind**（本人站点 `noamshazeer.com` 2026 在册；论文署名时为 Google） |
-| 代表论文 | **GLU Variants Improve Transformer**（`2002.05202`，B 轨 #387，唯一作者）· 另：Attention Is All You Need / T5 / Switch Transformer 等共同作者 · **ST-MoE**（**#1165** 七作；arXiv:2202.08906v2） |
+| 代表论文 | **GLU Variants Improve Transformer**（`2002.05202`，B 轨 #387，唯一作者）· 另：Attention Is All You Need / T5 / Switch Transformer 等共同作者 · **ST-MoE**（**#1165** 七作；arXiv:2202.08906v2） · **GSPMD（#1223 十二作；arXiv:2105.04663v2）** |
 | 邮箱 | `noam@google.com`（来源：ar5iv 全文 `200` / 141,894 B 首页 `Affiliation: Google` + `Email: noam@google.com`；⚠️ **2020 年论文期地址、单源**，本人站点无明文邮箱 ⇒ **仅建档，不用于发信**） |
 | 主页 | <https://noamshazeer.com/>（`HTTP 200` / 487,056 B；Wix 构建，无明文邮箱） |
 | X 账号 | **@NoamShazeer**（双源核验 2026-11-24 18:0x：本人站点页内 `href` 外链 `https://x.com/NoamShazeer` + 代理抓 `x.com/NoamShazeer` `200` / 158,413 B，`og:title` = `Noam Shazeer (@NoamShazeer) on X`、`og:description` = `Engineer`） |
@@ -6270,7 +6272,7 @@
 |:--|:--|
 | 姓名 | Ben Poole（英文姓名 ⇒ 信按英文写） |
 | 机构 | **Google DeepMind**（research scientist，lead the GenMedia 3D team，San Francisco）；PhD Stanford（导师 Surya Ganguli）；曾任职 Google Brain / Intel Research Pittsburgh / NYU CNS |
-| 代表论文 | **Categorical Reparameterization with Gumbel-Softmax**（`1611.01144`，B 轨 2026-11-28 收录，三作） |
+| 代表论文 | **Categorical Reparameterization with Gumbel-Softmax**（`1611.01144`，B 轨 2026-11-28 收录，三作） · **DreamFusion: Text-to-3D using 2D Diffusion（#1222 一作；ICLR 2023，arXiv:2209.14988v1）** |
 | 邮箱 | **A 级** `benmpoole@gmail.com`（本人 Stanford 主页 <https://cs.stanford.edu/~poole/> `200` / 63,366 B 页内 `Email` 明文） |
 | 主页 | <https://cs.stanford.edu/~poole/>（`200` / 63,366 B；页内自述 `research scientist at Google DeepMind`、`GenMedia 3D team`、`PhD at Stanford`） |
 | X 账号 | **@poolio**（本人主页外链 `twitter.com/poolio` + 代理抓 `x.com/poolio` `200` / 199,993 B，`og:title` = `Ben Poole (@poolio) / X` ⇒ 双源） |
@@ -15779,7 +15781,7 @@
 |:--|:--|
 | 姓名 | Zhifeng Chen（`语言=英文(判据=英文论文署名 + 美国机构 Google Brain；姓名族属未作母语判据)`） |
 | 机构 | 论文时 Google Brain（OSDI PDF / OpenAlex 署名） |
-| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，四作） · **Mixture-of-Experts with Expert Choice Routing（#1197，八作；arXiv:2202.09368v2 / NeurIPS 2022）** · **Alpa（#1220 五作；OSDI 2022，arXiv:2201.12023v3）** |
+| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，四作） · **Mixture-of-Experts with Expert Choice Routing（#1197，八作；arXiv:2202.09368v2 / NeurIPS 2022）** · **Alpa（#1220 五作；OSDI 2022，arXiv:2201.12023v3）** · **GSPMD（#1223 十六作；arXiv:2105.04663v2）** |
 | 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
 | 主页 | 未找到（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -16923,7 +16925,7 @@
 |:--|:--|
 | 姓名 | Dehao Chen（`语言=待核(判据=拼音姓名族属 + 美国机构 Google；未发信)`） |
 | 机构 | 论文时 **Google**（PDF 首页 / arXiv 1910.01500） |
-| 代表论文 | MLPerf Training Benchmark（**#942**，MLSys 2020，十二作） |
+| 代表论文 | MLPerf Training Benchmark（**#942**，MLSys 2020，十二作） · **GSPMD: General and Scalable Parallelization for ML Computation Graphs（#1223 三作；arXiv:2105.04663v2）** |
 | 邮箱 | 本轮未检索 A 级明文现行页 ⇒ 只建档、不猜 |
 | 主页 | 未检索（不猜） |
 | X 账号 | 未找到 X（未检索/不猜） |
@@ -27041,7 +27043,7 @@
 |:--|:--|
 | 姓名 | Yanping Huang（`语言=中文(判据=拼音姓名族属 + 美国 Google 机构；🚫 未因论文英文/邮箱域判英文；未发信)`） |
 | 机构 | 论文时 Google Brain〔PDF 首页〕；现况未核 |
-| 代表论文 | ST-MoE: Designing Stable and Transferable Sparse Expert Models（**#1165** 五作；arXiv:2202.08906v2，2022-02-17 / v2 2022-04-29） · **Mixture-of-Experts with Expert Choice Routing（#1197，五作；arXiv:2202.09368v2 / NeurIPS 2022）** · **Alpa（#1220 六作；OSDI 2022，arXiv:2201.12023v3）** |
+| 代表论文 | ST-MoE: Designing Stable and Transferable Sparse Expert Models（**#1165** 五作；arXiv:2202.08906v2，2022-02-17 / v2 2022-04-29） · **Mixture-of-Experts with Expert Choice Routing（#1197，五作；arXiv:2202.09368v2 / NeurIPS 2022）** · **Alpa（#1220 六作；OSDI 2022，arXiv:2201.12023v3）** · **GSPMD（#1223 五作；arXiv:2105.04663v2）** |
 | 邮箱 | 未找到 A 级明文现行邮箱（不猜；PDF 仅见通讯 `{barretzoph,liamfedus}@google.com`〔旧邮箱〕） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -27249,7 +27251,7 @@
 |:--|:--|
 | 姓名 | Ruoming Pang（`语言=中文(判据=拼音姓名族属 + 美国 Google 机构〔论文时 Google Research, Brain Team〕；未发信)`） |
 | 机构 | 论文时 Google Research, Brain Team〔PDF 首页〕；现况未核 |
-| 代表论文 | EfficientDet: Scalable and Efficient Object Detection（**#1173** 二作；CVPR 2020，arXiv:1911.09070v7） |
+| 代表论文 | EfficientDet: Scalable and Efficient Object Detection（**#1173** 二作；CVPR 2020，arXiv:1911.09070v7） · **GSPMD（#1223 十一作；arXiv:2105.04663v2）** |
 | 邮箱 | PDF 首页明文 2020 旧邮箱 `rpang@google.com`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -30751,7 +30753,7 @@
 |:--|:--|
 | 姓名 | Yuanzhong Xu（`语言=中文(判据=拼音姓名族属 + 美国 Google 机构；未发信)`） |
 | 机构 | 论文时 Google〔PDF 首页〕；现况未核 |
-| 代表论文 | Alpa: Automating Inter- and Intra-Operator Parallelism for Distributed Deep Learning（**#1220** 八作；OSDI 2022，arXiv:2201.12023v3） |
+| 代表论文 | Alpa: Automating Inter- and Intra-Operator Parallelism for Distributed Deep Learning（**#1220** 八作；OSDI 2022，arXiv:2201.12023v3） · **GSPMD: General and Scalable Parallelization for ML Computation Graphs（#1223 一作；arXiv:2105.04663v2）** |
 | 邮箱 | PDF 首页未见明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -30783,3 +30785,211 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：Alpa 自动并行 / inter-op DP + intra-op ILP / 大规模分布式训练系统 → serves **pretrain / harness / zhulong / vision / SLM**；未发信：无 xianlun 中文版（`/abs/2201.12023v1` 404）+ PDF 首页未见明文邮箱（不猜）。 |
+
+### 2293. Sanghyun Woo（待跟踪（只建档）· CBAM #1221 共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sanghyun Woo（`语言=韩语(判据=韩语姓名族属 + 韩国 KAIST 机构；未发信)`） |
+| 机构 | 论文时 Korea Advanced Institute of Science and Technology (KAIST)〔PDF 首页〕；现况未核 |
+| 代表论文 | CBAM: Convolutional Block Attention Module（**#1221** 共同一作；ECCV 2018，DOI 10.1007/978-3-030-01234-2_1，arXiv:1807.06521v2） |
+| 邮箱 | PDF 首页明文 `shwoo93@kaist.ac.kr`（2018；未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：通道注意力 avg+max 双池化共享 MLP / 空间注意力 7×7 卷积 / 串联 channel→spatial 顺序 / ResNet50 24.56→22.66 / MobileNet 31.39→29.01 → serves **vision / zhulong / harness / SLM**；未发信：无 xianlun 中文版（`/abs/1807.06521v1` 404）+ 2018 旧 PDF 邮箱（只记录）。 |
+
+### 2294. Jongchan Park（待跟踪（只建档）· CBAM #1221 共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jongchan Park（`语言=韩语(判据=韩语姓名族属 + 韩国 Lunit Inc. 机构〔论文工作完成于 KAIST〕；未发信)`） |
+| 机构 | 论文时 Lunit Inc., Seoul, Korea（work done at KAIST）〔PDF 首页〕；现况未核 |
+| 代表论文 | CBAM: Convolutional Block Attention Module（**#1221** 共同一作；ECCV 2018，arXiv:1807.06521v2） |
+| 邮箱 | PDF 首页明文 `jcpark@lunit.io`（2018；未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：CBAM 双池化通道注意力 / 空间注意力 7×7 / Table 1–3 消融 → serves **vision / zhulong / harness / SLM**；未发信：无 xianlun 中文版（`/abs/1807.06521v1` 404）+ 2018 旧 PDF 邮箱（只记录）。 |
+
+### 2295. Joon-Young Lee（待跟踪（只建档）· CBAM #1221 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Joon-Young Lee（`语言=韩语(判据=韩语姓名族属 + 美国 Adobe Research 机构，族属优先；未发信)`） |
+| 机构 | 论文时 Adobe Research, San Jose, CA, USA〔PDF 首页〕；现况未核 |
+| 代表论文 | CBAM: Convolutional Block Attention Module（**#1221** 三作；ECCV 2018，arXiv:1807.06521v2） |
+| 邮箱 | PDF 首页明文 `jolee@adobe.com`（2018；未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：CBAM 注意力模块 / 检测迁移（COCO、VOC） → serves **vision / zhulong / harness / SLM**；未发信：无 xianlun 中文版（`/abs/1807.06521v1` 404）+ 2018 旧 PDF 邮箱（只记录）。 |
+
+### 2296. In So Kweon（待跟踪（只建档）· CBAM #1221 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | In So Kweon（`语言=韩语(判据=韩语姓名族属 + 韩国 KAIST 机构；未发信)`） |
+| 机构 | 论文时 Korea Advanced Institute of Science and Technology (KAIST)〔PDF 首页〕；现况未核 |
+| 代表论文 | CBAM: Convolutional Block Attention Module（**#1221** 四作；ECCV 2018，arXiv:1807.06521v2） |
+| 邮箱 | PDF 首页明文 `iskweon77@kaist.ac.kr`（2018；未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：CBAM 视觉注意力 / ImageNet、COCO、VOC 全套评测 → serves **vision / zhulong / harness / SLM**；未发信：无 xianlun 中文版（`/abs/1807.06521v1` 404）+ 2018 旧 PDF 邮箱（只记录）。 |
+
+### 2297. Ajay Jain（待跟踪（只建档）· DreamFusion #1222 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ajay Jain（`语言=英文(判据=印度裔姓名族属 + 美国 UC Berkeley 机构；英文兜底；未发信)`）；⚠️ 同时为 DDPM（`2006.11239`）二作，本条只新建 DreamFusion 代表作 |
+| 机构 | 论文时 UC Berkeley〔PDF 首页〕；现况未核 |
+| 代表论文 | DreamFusion: Text-to-3D using 2D Diffusion（**#1222** 二作；ICLR 2023，arXiv:2209.14988v1） |
+| 邮箱 | PDF 首页明文 `ajayj@berkeley.edu`（2022；未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：SDS 文生 3D / CLIP R-Precision 评测 / 153 提示与消融 → serves **vision / zhulong / harness / data**；未发信：无 xianlun 中文版（`/abs/2209.14988v1` 404）+ 2022 旧 PDF 邮箱（只记录）。 |
+
+### 2298. Jonathan T. Barron（待跟踪（只建档）· DreamFusion #1222 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jonathan T. Barron（`语言=英文(判据=英语姓名族属 + 美国 Google Research 机构；未发信)`） |
+| 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
+| 代表论文 | DreamFusion: Text-to-3D using 2D Diffusion（**#1222** 三作；ICLR 2023，arXiv:2209.14988v1） |
+| 邮箱 | PDF 首页明文 `barron@google.com`（2022；未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：mip-NeRF 360 / NeRF 阴影与法线渲染 / DreamFusion 几何正则 → serves **vision / zhulong / harness / data**；未发信：无 xianlun 中文版（`/abs/2209.14988v1` 404）+ 2022 旧 PDF 邮箱（只记录）。 |
+
+### 2299. HyoukJoong Lee（待跟踪（只建档）· GSPMD #1223 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | HyoukJoong Lee（`语言=韩语(判据=韩语姓名族属 + 美国 Google 机构，族属优先；未发信)`） |
+| 机构 | 论文时 Google〔PDF 首页〕；现况未核 |
+| 代表论文 | GSPMD: General and Scalable Parallelization for ML Computation Graphs（**#1223** 二作；arXiv:2105.04663v2） |
+| 邮箱 | PDF 首页未见明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：GSPMD XLA SPMD 自动并行 / 分片传播 / 2048 TPUv3 扩展 → serves **pretrain / harness / zhulong / vision**；未发信：无 xianlun 中文版（`/abs/2105.04663v1` 404）+ PDF 首页未见明文邮箱（不猜）。 |
+
+### 2300. Blake Hechtman（待跟踪（只建档）· GSPMD #1223 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Blake Hechtman（`语言=英文(判据=英语姓名族属 + 美国 Google 机构；未发信)`） |
+| 机构 | 论文时 Google〔PDF 首页〕；现况未核 |
+| 代表论文 | GSPMD: General and Scalable Parallelization for ML Computation Graphs（**#1223** 四作；arXiv:2105.04663v2） |
+| 邮箱 | PDF 首页未见明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：XLA/GSPMD 编译器 pass / 分片传播 / 跨框架 lowering → serves **pretrain / harness / zhulong / vision**；未发信：无 xianlun 中文版（`/abs/2105.04663v1` 404）+ PDF 首页未见明文邮箱（不猜）。 |
+
+### 2301. Rahul Joshi（待跟踪（只建档）· GSPMD #1223 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Rahul Joshi（`语言=英文(判据=印度裔姓名族属 + 美国 Google 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Google〔PDF 首页〕；现况未核 |
+| 代表论文 | GSPMD: General and Scalable Parallelization for ML Computation Graphs（**#1223** 六作；arXiv:2105.04663v2） |
+| 邮箱 | PDF 首页未见明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：GSPMD 自动并行 / XLA 编译器 / 大规模分布式训练 → serves **pretrain / harness / zhulong / vision**；未发信：无 xianlun 中文版（`/abs/2105.04663v1` 404）+ PDF 首页未见明文邮箱（不猜）。 |
+
+### 2302. Maxim Krikun（待跟踪（只建档）· GSPMD #1223 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Maxim Krikun（`语言=俄语(判据=俄语姓名族属 + 美国 Google 机构；未发信)`） |
+| 机构 | 论文时 Google〔PDF 首页〕；现况未核 |
+| 代表论文 | GSPMD: General and Scalable Parallelization for ML Computation Graphs（**#1223** 七作；arXiv:2105.04663v2） |
+| 邮箱 | PDF 首页未见明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：GSPMD 自动并行与分布式训练系统 → serves **pretrain / harness / zhulong / vision**；未发信：无 xianlun 中文版（`/abs/2105.04663v1` 404）+ PDF 首页未见明文邮箱（不猜）。 |
+
+### 2303. Dmitry Lepikhin（待跟踪（只建档）· GSPMD #1223 八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Dmitry Lepikhin（`语言=俄语(判据=俄语姓名族属 + 美国 Google 机构；未发信)`） |
+| 机构 | 论文时 Google〔PDF 首页〕；现况未核 |
+| 代表论文 | GSPMD: General and Scalable Parallelization for ML Computation Graphs（**#1223** 八作；arXiv:2105.04663v2） |
+| 邮箱 | PDF 首页未见明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：GSPMD 自动并行 / MoE 与大规模训练扩展 → serves **pretrain / harness / zhulong / vision**；未发信：无 xianlun 中文版（`/abs/2105.04663v1` 404）+ PDF 首页未见明文邮箱（不猜）。 |
+
+### 2304. Andy Ly（待跟踪（只建档）· GSPMD #1223 九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Andy Ly（`语言=英文(判据=Ly 姓氏族属不明〔越南/华人〕+ 美国 Google 机构，判据冲突⇒英文兜底；未发信)`） |
+| 机构 | 论文时 Google〔PDF 首页〕；现况未核 |
+| 代表论文 | GSPMD: General and Scalable Parallelization for ML Computation Graphs（**#1223** 九作；arXiv:2105.04663v2） |
+| 邮箱 | PDF 首页未见明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：GSPMD XLA 自动并行 / 分片传播 → serves **pretrain / harness / zhulong / vision**；未发信：无 xianlun 中文版（`/abs/2105.04663v1` 404）+ PDF 首页未见明文邮箱（不猜）。 |
+
+### 2305. Marcello Maggioni（待跟踪（只建档）· GSPMD #1223 十作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Marcello Maggioni（`语言=意大利语(判据=意大利语姓名族属 + 美国 Google 机构；未发信)`） |
+| 机构 | 论文时 Google〔PDF 首页〕；现况未核 |
+| 代表论文 | GSPMD: General and Scalable Parallelization for ML Computation Graphs（**#1223** 十作；arXiv:2105.04663v2） |
+| 邮箱 | PDF 首页未见明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：GSPMD 编译器并行 / 分布式训练系统 → serves **pretrain / harness / zhulong / vision**；未发信：无 xianlun 中文版（`/abs/2105.04663v1` 404）+ PDF 首页未见明文邮箱（不猜）。 |
+
+### 2306. Shibo Wang（待跟踪（只建档）· GSPMD #1223 十三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Shibo Wang（`语言=中文(判据=拼音姓名族属 + 美国 Google 机构；未发信)`） |
+| 机构 | 论文时 Google〔PDF 首页〕；现况未核 |
+| 代表论文 | GSPMD: General and Scalable Parallelization for ML Computation Graphs（**#1223** 十三作；arXiv:2105.04663v2） |
+| 邮箱 | PDF 首页未见明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：GSPMD 自动并行 / 张量分片传播 → serves **pretrain / harness / zhulong / vision**；未发信：无 xianlun 中文版（`/abs/2105.04663v1` 404）+ PDF 首页未见明文邮箱（不猜）。 |
+
+### 2307. Tao Wang（待跟踪（只建档）· GSPMD #1223 十四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tao Wang（`语言=中文(判据=拼音姓名族属 + 美国 Google 机构；未发信)`） |
+| 机构 | 论文时 Google〔PDF 首页〕；现况未核 |
+| 代表论文 | GSPMD: General and Scalable Parallelization for ML Computation Graphs（**#1223** 十四作；arXiv:2105.04663v2） |
+| 邮箱 | PDF 首页未见明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：GSPMD XLA 编译器自动并行 / 大规模扩展 → serves **pretrain / harness / zhulong / vision**；未发信：无 xianlun 中文版（`/abs/2105.04663v1` 404）+ PDF 首页未见明文邮箱（不猜）。 |
+
+### 2308. Yonghui Wu（待跟踪（只建档）· GSPMD #1223 十五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yonghui Wu（`语言=中文(判据=拼音姓名族属 + 美国 Google 机构；未发信)`） |
+| 机构 | 论文时 Google〔PDF 首页〕；现况未核 |
+| 代表论文 | GSPMD: General and Scalable Parallelization for ML Computation Graphs（**#1223** 十五作；arXiv:2105.04663v2） |
+| 邮箱 | PDF 首页未见明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：GSPMD 分布式训练 / 自动并行系统 → serves **pretrain / harness / zhulong / vision**；未发信：无 xianlun 中文版（`/abs/2105.04663v1` 404）+ PDF 首页未见明文邮箱（不猜）。 |
