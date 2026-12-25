@@ -1,14 +1,14 @@
    WAITING: 0
 
-> 🚀 opencode session 2026-12-25 21:41 · **🔴 600k MLLM pipeline · Stage 2 训练中（step 3800/~142K 2.7%, loss 0.1-2.0 正常, speed 3.6 smp/s, GPU7 20GB/58%）**：
+> 🚀 opencode session 2026-12-25 21:5x · **🔴 600k MLLM pipeline · Stage 2 训练中（step 5100/~142K 3.6%, loss 0.4-2.4 正常, speed 3.6 smp/s, GPU7 17.5GB/96%）**：
 > inbox RUN_ID 372（只读通知）：新 ckpt `hf_iter_600000` 已就绪 → 600k 三阶段训练进行中（与 580k/480k 同参数），三方对比将回答 480k→580k 的 TextVQA(-26pp)/MMBench(-13pp) 退化是否持续。
-> **Pipeline**: `baize2b_mllm_600k/run_pipeline_600k.sh` (PID 690019 alive, 7.6h elapsed) · CUDA_VISIBLE_DEVICES=7 · LLM=hf_iter_600000 · 数据复用 480k 的 stage{1,1.5,2} 数据集。
+> **Pipeline**: `baize2b_mllm_600k/run_pipeline_600k.sh` (PID 690019 alive, 7.9h elapsed) · CUDA_VISIBLE_DEVICES=7 · LLM=hf_iter_600000 · 数据复用 480k 的 stage{1,1.5,2} 数据集。
 > **Stage 1 ✅ 完成**: 11994 steps, avg loss 3.19, 5892s (~1.6h), 4.1 smp/s。ckpt `stage1.0_final/checkpoint-11994`。
 > **Stage 1.5 ✅ 完成**: 59000 steps, avg loss 1.6730, 17430s (~4.84h), 3.4 smp/s。ckpt `stage1.5_final/checkpoint-59000`。
-> **Stage 2 运行中**: step 3800/~142K (2.7%), speed 3.6 smp/s。ETA: (142187-3800)/3.6 ≈ 38441s ≈ 10.7h → Dec 26 ~08:15, Eval ~1h → 全 pipeline ETA Dec 26 ~09:15。
+> **Stage 2 运行中**: step 5100/~142K (3.6%), speed 3.6 smp/s。ETA: (142187-5100)/3.6 ≈ 38080s ≈ 10.6h → Dec 26 ~08:15, Eval ~1h → 全 pipeline ETA Dec 26 ~09:15。
 > **交付物**: `reports/report_baize2b_mllm_600k_vs_580k_vs_480k_zh.html` + `baize2b_mllm_600k_vs_580k_vs_480k_summary.json`（三方对比报告脚本已就绪）。
 > **research daily 12-25 输入参考**：LLaVA-OneVision-2.5 论文 (arXiv 2612.38897) — codec-native APC + fork-and-commit 双工架构，可作为流式视频基线参考（非新指令）。另 Data Foundations 综述 (arXiv 2612.39124) 数据卡审计四问可纳入后续数据配方评审。
-> GPU: 0-3=sglang(idle,45GB each) · 4=posttrain(26GB,74%) · 5=idle(4MB) · 6=posttrain(42GB,100%) · 7=600k MLLM Stage 2(20GB,58%)。vision loop PID 1848345 存活。无新 inbox 令。**WAITING: 0**。
+> GPU: 0-3=sglang(idle,45GB each) · 4=posttrain(26GB,75%) · 5=idle(4MB) · 6=posttrain(42GB,100%) · 7=600k MLLM Stage 2(17.5GB,96%)。vision loop PID 1848345 存活。无新 inbox 令。**WAITING: 0**。
 
 > 📦 12-25 08:05–21:2x 的逐次心跳已归档（内容同上，无变化）。
 > **全部活跃令仍 ✅**：580k MLLM ✅ · 480k MLLM ✅ · L2 六集 ✅ · SWE-bench Mini ✅ · 新评测集调研 ✅。**WAITING: 0**。
