@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-26 01:0x · r556 · 01:00 时窗）**：作者 **2500** 人（编号最大 **2500**，本轮 **+22**：`#1263 Mean Teacher` → **Antti Tarvainen #2479 / Harri Valpola #2480**（2；论文时 The Curious AI Company / Aalto University〔PDF 首页〕；只建档）；`#1264 GraphCast` → **Remi Lam #2481 / Alvaro Sanchez-Gonzalez #2482 / Matthew Willson #2483 / Peter Wirnsberger #2484 / Meire Fortunato #2485 / Ferran Alet #2486 / Suman Ravuri #2487 / Timo Ewalds #2488 / Zach Eaton-Rosen #2489 / Weihua Hu #2490 / Alexander Merose #2491 / Stephan Hoyer #2492 / George Holland #2493 / Jacklynn Stott #2494 / Alexander Pritzel #2495 / Peter Battaglia #2496**（16；论文时 Google DeepMind / Google Research〔PDF 首页〕；只建档；既有 **Oriol Vinyals #36/#171/#468 / Shakir Mohamed #1724** 增补 #1264 代表作）；`#1265 Large Language Monkeys` → **Bradley Brown #2497 / Jordan Juravsky #2498 / Ryan Ehrlich #2499 / Ronald Clark #2500**（4；论文时 Stanford University / University of Oxford〔PDF 首页〕；只建档；既有 **Quoc V. Le #247/#446 / Christopher Ré #1424 / Azalia Mirhoseini #70** 增补 #1265 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-26 00:0x · r555 · 00:00 时窗）**：作者 **2478** 人（编号最大 **2478**，本轮 **+21**：`#1260 DSS/S4D` → **Ankit Gupta #2458 / Jonathan Berant #2459**（2；论文时 IBM Research / Tel Aviv University〔PDF 首页 + OpenAlex〕；只建档；既有 **Albert Gu #2 / #131** 增补 #1260 代表作）；`#1261 OpenAssistant Conversations` → **Andreas Köpf #2460 / Yannic Kilcher #2461 / Dimitri von Rütte #2462 / Sotiris Anagnostidis #2463 / Zhi-Rui Tam #2464 / Keith Stevens #2465 / Abdullah Barhoum #2466 / Nguyen Minh Duc #2467 / Oliver Stanley #2468 / Richárd Nagyfi #2469 / Sameer Suri #2470 / David Glushkov #2471 / Arnav Dantuluri #2472 / Andrew Maguire #2473 / Christoph Schuhmann #2474 / Huu Nguyen #2475 / Alexander Mattick #2476**（17；论文时 OpenAssistant / LAION 社区〔PDF 未列统一机构〕；只建档；既有 **Shahul Es #1471** 增补 #1261 代表作）；`#1262 Storage-class memory` → **R. F. Freitas #2477 / W. W. Wilcke #2478**（2；论文时 IBM Almaden Research Center〔Crossref 明文〕；只建档）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-25 23:0x · r554 · 23:00 时窗）**：作者 **2457** 人（编号最大 **2457**，本轮 **+2**：`#1258 DeepLabv3` → **George Papandreou #2456**（1；论文时 Google Inc.〔PDF 首页〕；只建档；既有 **Liang-Chieh Chen #526 / Florian Schroff #2067 / Hartwig Adam #1943** 增补 #1258 代表作）；`#1259 SlowFast` → **Christoph Feichtenhofer #2457**（1；论文时 Facebook AI Research〔PDF 首页〕；只建档；既有 **Haoqi Fan #2317 / Jitendra Malik #1415 / Kaiming He #24** 增补 #1259 代表作）；`#1257 NCSN` → 0 新（既有 **Yang Song #388 / Stefano Ermon #374/#523** 增补 #1257 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-25 22:0x · r553 · 22:00 时窗）**：作者 **2455** 人（编号最大 **2455**，本轮 **+12**：`#1254 ConvS2S` → **Jonas Gehring #2444 / David Grangier #2445 / Denis Yarats #2446 / Yann N. Dauphin #2447**（4；论文时 Facebook AI Research〔PDF 首页〕；只建档；既有 **Michael Auli #415** 增补 #1254 代表作）；`#1255 MobileBERT` → **Zhiqing Sun #2448 / Hongkun Yu #2449 / Xiaodan Song #2450 / Renjie Liu #2451**（4；论文时 Carnegie Mellon University / Google Brain〔PDF 首页〕；只建档；既有 **Yiming Yang #1685 / Denny Zhou #17** 增补 #1255 代表作）；`#1256 MaskGIT` → **Huiwen Chang #2452 / Lu Jiang #2453 / Ce Liu #2454 / William T. Freeman #2455**（4；论文时 Google Research〔PDF 首页〕；只建档；既有 **Han Zhang #581** 增补 #1256 代表作〔OpenAlex 作者 ID A5100399257 一致〕）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
@@ -946,7 +947,7 @@
 |:--|:--|
 | 姓名 | Oriol Vinyals |
 | 机构 | **Discovery Loop**（联合创始人 & CTO，X bio 自述）· **224 Ventures** 合伙人；发表时 Google DeepMind VP、Gemini TL（1.0–4.0） |
-| 代表论文 | Sequence to Sequence Learning（arXiv `1409.3215`，二作）· Gemini（arXiv `2312.11805`，Gemini TL）· AlphaStar（X bio 自述参与）· **Matching Networks for One Shot Learning**（**#1126** 一作；NeurIPS 2016 29:3637–3645，arXiv:1606.04080v2） · **Population Based Training of Neural Networks（#1232，七作；arXiv:1711.09846v2；论文时 DeepMind）** · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，三十五作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** | · **Conditional Image Generation with PixelCNN Decoders（#1239，三作；arXiv:1606.05328v2；NeurIPS 2016；论文时 Google DeepMind）** · **Show and Tell: A Neural Image Caption Generator（#1245，一作；arXiv:1411.4555v2；CVPR 2015；论文时 Google）**
+| 代表论文 | Sequence to Sequence Learning（arXiv `1409.3215`，二作）· Gemini（arXiv `2312.11805`，Gemini TL）· AlphaStar（X bio 自述参与）· **Matching Networks for One Shot Learning**（**#1126** 一作；NeurIPS 2016 29:3637–3645，arXiv:1606.04080v2） · **Population Based Training of Neural Networks（#1232，七作；arXiv:1711.09846v2；论文时 DeepMind）** · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，三十五作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** | · **Conditional Image Generation with PixelCNN Decoders（#1239，三作；arXiv:1606.05328v2；NeurIPS 2016；论文时 Google DeepMind）** · **Show and Tell: A Neural Image Caption Generator（#1245，一作；arXiv:1411.4555v2；CVPR 2015；论文时 Google）** · **GraphCast（#1264，作者；arXiv:2212.12794v2 / Science 2023；论文时 Google DeepMind）**
 | 邮箱 | **未找到**（`research.google/people/oriolvinyals/` 实测 `404`；无个人主页可核 ⇒ 不发信） |
 | 主页 | 未找到（同上） |
 | X 账号 | **@OriolVinyalsML**（`200`；bio = `Co-founder & CTO of Discovery Loop; Partner, 224 Ventures / Past: Google DeepMind VP, Gemini TL (1.0 to 4.0), Alpha{Fold,Star,Code}, seq2seq, distillation` ⇒ 与 seq2seq / Gemini 作者身份一致） |
@@ -1399,7 +1400,7 @@
 |:--|:--|
 | 姓名 | Azalia Mirhoseini（伊朗裔美国人 ⇒ 英文） |
 | 机构 | **Stanford University**（CS 助理教授，Scaling Intelligence 实验室）· 兼 **Ricursive Intelligence** 联合创始人（X bio 自述）· 曾任 Google Brain / Anthropic / Google DeepMind |
-| 代表论文 | Chip Placement with Deep Reinforcement Learning（`2004.10746`，**一作**；同行评审版 Nature 2021 = AlphaChip）· MoE 早期工作（本轮未逐条核） |
+| 代表论文 | Chip Placement with Deep Reinforcement Learning（`2004.10746`，**一作**；同行评审版 Nature 2021 = AlphaChip）· MoE 早期工作（本轮未逐条核） · **Large Language Monkeys（#1265，末位；arXiv:2407.21787v3；论文时 Stanford / Google DeepMind）** |
 | 邮箱 | **未找到**（本人主页 `https://www.azaliamirhoseini.com` 实测 `HTTP 200` / 600,171 B，为 Wix 站点，**只有 Contact 表单、无可读 `mailto:`** ⇒ 按纪律不写猜测邮箱） |
 | 主页 | <https://www.azaliamirhoseini.com>（实测 `HTTP 200`） |
 | X 账号 | **@Azaliamirh**（核验：主页 `href="https://x.com/Azaliamirh"`；`x.com/Azaliamirh` 实测 `200`，`<title>` = `Azalia Mirhoseini (@Azaliamirh) / X`，bio = `Founder @RicursiveAI, Asst. Prof. of CS at Stanford. Prev: DeepMind, Anthropic, Brain. Co-Creator of MoEs, AlphaChip, Test Time Scaling.` ⇒ 身份双核） |
@@ -3021,7 +3022,7 @@
 |:--|:--|
 | 姓名 | Oriol Vinyals（加泰罗尼亚语姓名 ⇒ 西班牙语称谓问候 + 英文正文） |
 | 机构 | **Google DeepMind（VP / Distinguished Researcher）**（AlphaCode 末位作者，B 轨 #183；机构取自论文署名与 X bio 常述，本表未逐字核 bio） |
-| 代表论文 | **Competition-Level Code Generation with AlphaCode**（arXiv `2203.07814`，Science 2022，末位）· seq2seq / AlphaStar / Gemini 系列 · **Population Based Training of Neural Networks（#1232，七作；arXiv:1711.09846v2；论文时 DeepMind）** · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，三十五作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** | · **Conditional Image Generation with PixelCNN Decoders（#1239，三作；arXiv:1606.05328v2；NeurIPS 2016；论文时 Google DeepMind）** · **Show and Tell: A Neural Image Caption Generator（#1245，合著；arXiv:1411.4555v2；CVPR 2015；论文时 Google）**
+| 代表论文 | **Competition-Level Code Generation with AlphaCode**（arXiv `2203.07814`，Science 2022，末位）· seq2seq / AlphaStar / Gemini 系列 · **Population Based Training of Neural Networks（#1232，七作；arXiv:1711.09846v2；论文时 DeepMind）** · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，三十五作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** | · **Conditional Image Generation with PixelCNN Decoders（#1239，三作；arXiv:1606.05328v2；NeurIPS 2016；论文时 Google DeepMind）** · **Show and Tell: A Neural Image Caption Generator（#1245，合著；arXiv:1411.4555v2；CVPR 2015；论文时 Google）** · **GraphCast（#1264，作者；arXiv:2212.12794v2 / Science 2023；论文时 Google DeepMind）**
 | 邮箱 | **未找到公开邮箱**（`oriolvinyals.com` 实测为**同名西班牙治疗师**站点 ⇒ 已丢弃，🚫 不据此建档） |
 | 主页 | 未找到（同名站点假阳性，见上） |
 | X 账号 | **`@OriolVinyalsML`**（**单源**：`x.com/OriolVinyalsML` `200` / 169,237 B，`og:title` = `Oriol Vinyals (@OriolVinyalsML) on X`；⚠️ 未取到 `og:description`/主页链接做第二源 ⇒ **不计入「X 已核验」计数**，🚫 不当作已 follow） |
@@ -4013,7 +4014,7 @@
 |:--|:--|
 | 姓名 | Quoc V. Le（越南裔，机构美国 ⇒ 英文） |
 | 机构 | **Google DeepMind**（Gemini 团队；Transformer-XL 末位作者，署名时属 Google Brain） |
-| 代表论文 | **Transformer-XL**（`1901.02860`，B 轨 #265 末位作者）· Natural Questions（**#1134** 十七作；TACL 7:453–466，2019）· **Self-training with Noisy Student improves ImageNet classification**（`1911.04252`，B 轨 **#1169** 末位；CVPR 2020）· **EfficientDet: Scalable and Efficient Object Detection**（`1911.09070`，B 轨 **#1173** 末位；CVPR 2020）· seq2seq / Neural Architecture Search / T5 系列 · **Mixture-of-Experts with Expert Choice Routing（#1197，九作；arXiv:2202.09368v2 / NeurIPS 2022）** | · **Large Scale Distributed Deep Networks（DistBelief；#1241，六作；NIPS 2012 pp.1223–1231；论文时 Google Inc.）** · **MnasNet: Platform-Aware Neural Architecture Search for Mobile（#1244，末位；arXiv:1807.11626v3；CVPR 2019；论文时 Google Brain）**
+| 代表论文 | **Transformer-XL**（`1901.02860`，B 轨 #265 末位作者）· Natural Questions（**#1134** 十七作；TACL 7:453–466，2019）· **Self-training with Noisy Student improves ImageNet classification**（`1911.04252`，B 轨 **#1169** 末位；CVPR 2020）· **EfficientDet: Scalable and Efficient Object Detection**（`1911.09070`，B 轨 **#1173** 末位；CVPR 2020）· seq2seq / Neural Architecture Search / T5 系列 · **Mixture-of-Experts with Expert Choice Routing（#1197，九作；arXiv:2202.09368v2 / NeurIPS 2022）** | · **Large Scale Distributed Deep Networks（DistBelief；#1241，六作；NIPS 2012 pp.1223–1231；论文时 Google Inc.）** · **MnasNet: Platform-Aware Neural Architecture Search for Mobile（#1244，末位；arXiv:1807.11626v3；CVPR 2019；论文时 Google Brain）** · **Large Language Monkeys（#1265，五作；arXiv:2407.21787v3；论文时 Stanford / Google DeepMind）**
 | 邮箱 | **qvl@google.com** / **C**（**2019 年论文 ar5iv 作者块**明文；⚠️ 未在现行个人 / 机构页复核，按 C 级记，发信前必须先找 A/B 级地址） |
 | 主页 | **未找到可核现行个人主页**（本轮未取到；🚫 不猜） |
 | X 账号 | **未找到**（🚫 不猜） |
@@ -6554,7 +6555,7 @@
 |:--|:--|
 | 姓名 | Quoc V. Le（越南姓名族属；机构美国 ⇒ 英文兜底） |
 | 机构 | **Discovery Loop**（联合创始人；前 Google Fellow） |
-| 代表论文 | **Neural Architecture Search with Reinforcement Learning**（2016 预印本，末位/资深作者，B 轨 **#479**）· Natural Questions（**#1134** 十七作；TACL 7:453–466，2019）· **Self-training with Noisy Student improves ImageNet classification**（`1911.04252`，B 轨 **#1169** 末位；CVPR 2020）· **EfficientDet: Scalable and Efficient Object Detection**（`1911.09070`，B 轨 **#1173** 末位；CVPR 2020）· 大规模语言模型 / AutoML 方向 · **Mixture-of-Experts with Expert Choice Routing（#1197，九作；arXiv:2202.09368v2 / NeurIPS 2022）** | · **Large Scale Distributed Deep Networks（DistBelief；#1241，六作；NIPS 2012 pp.1223–1231；论文时 Google Inc.）** · **MnasNet: Platform-Aware Neural Architecture Search for Mobile（#1244，末位；arXiv:1807.11626v3；CVPR 2019；论文时 Google Brain）**
+| 代表论文 | **Neural Architecture Search with Reinforcement Learning**（2016 预印本，末位/资深作者，B 轨 **#479**）· Natural Questions（**#1134** 十七作；TACL 7:453–466，2019）· **Self-training with Noisy Student improves ImageNet classification**（`1911.04252`，B 轨 **#1169** 末位；CVPR 2020）· **EfficientDet: Scalable and Efficient Object Detection**（`1911.09070`，B 轨 **#1173** 末位；CVPR 2020）· 大规模语言模型 / AutoML 方向 · **Mixture-of-Experts with Expert Choice Routing（#1197，九作；arXiv:2202.09368v2 / NeurIPS 2022）** | · **Large Scale Distributed Deep Networks（DistBelief；#1241，六作；NIPS 2012 pp.1223–1231；论文时 Google Inc.）** · **MnasNet: Platform-Aware Neural Architecture Search for Mobile（#1244，末位；arXiv:1807.11626v3；CVPR 2019；论文时 Google Brain）** · **Large Language Monkeys（#1265，五作；arXiv:2407.21787v3；论文时 Stanford / Google DeepMind）**
 | 邮箱 | **B 级** `quoc.leviet@gmail.com`（本人 2013 斯坦福主页 <https://cs.stanford.edu/~quocle/> `HTTP 200` / 7,964 B，页内反爬式明文「someone=quoc.leviet, somewhere=gmail.com」还原；**页面停在 2013 ⇒ 时效存疑、不发信**） |
 | 主页 | <https://cs.stanford.edu/~quocle/>（`200` / 7,964 B，2013 版；`research.google` 个人页 `404`） |
 | X 账号 | **`@quocleix`**（**单源待核**：代理抓 `x.com/quocleix` `200` / 180,818 B，`og:title` = `Quoc Le (@quocleix) on X`、bio = `Co-founder of Discovery Loop. Former Google Fellow.`；本人可核主页无 X 外链 ⇒ 不计入已核验） |
@@ -6841,7 +6842,7 @@
 |:--|:--|
 | 姓名 | Oriol Vinyals（加泰罗尼亚/西班牙姓名族属 ⇒ 英文兜底） |
 | 机构 | **Google DeepMind**（论文 2015 时为 Google Brain；现职以 Google DeepMind 记，未臆造具体头衔） |
-| 代表论文 | **Pointer Networks**（2015，B 轨 **#502**，arXiv `1506.03134`，**一作**；NeurIPS 2015）· 亦为 **Sequence to Sequence Learning**（2014，arXiv `1409.3215`）合著者 · **Population Based Training of Neural Networks（#1232，七作；arXiv:1711.09846v2；论文时 DeepMind）** · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，三十五作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** | · **Conditional Image Generation with PixelCNN Decoders（#1239，三作；arXiv:1606.05328v2；NeurIPS 2016；论文时 Google DeepMind）** · **Show and Tell: A Neural Image Caption Generator（#1245，合著；arXiv:1411.4555v2；CVPR 2015；论文时 Google）**
+| 代表论文 | **Pointer Networks**（2015，B 轨 **#502**，arXiv `1506.03134`，**一作**；NeurIPS 2015）· 亦为 **Sequence to Sequence Learning**（2014，arXiv `1409.3215`）合著者 · **Population Based Training of Neural Networks（#1232，七作；arXiv:1711.09846v2；论文时 DeepMind）** · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，三十五作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** | · **Conditional Image Generation with PixelCNN Decoders（#1239，三作；arXiv:1606.05328v2；NeurIPS 2016；论文时 Google DeepMind）** · **Show and Tell: A Neural Image Caption Generator（#1245，合著；arXiv:1411.4555v2；CVPR 2015；论文时 Google）** · **GraphCast（#1264，作者；arXiv:2212.12794v2 / Science 2023；论文时 Google DeepMind）**
 | 邮箱 | **未公开**（未取得 A/B 级明文地址；🚫 不臆造） |
 | 主页 | **未定位**（未找到其现行个人主页明文；🚫 不臆造） |
 | X 账号 | **`@OriolVinyalsML`**（`x.com/OriolVinyalsML` `HTTP 200`；`og:title`=`Oriol Vinyals (@OriolVinyalsML) on X`，姓名逐字精确匹配；⚠️ 未拿到 bio、亦无本人主页外链二次核 ⇒ **单源、待核**，不计入已核验） |
@@ -19274,7 +19275,7 @@
 |:--|:--|
 | 姓名 | Christopher Ré（`语言=英文(判据=英语姓名族属 + 美国机构 Stanford；未发信)`） |
 | 机构 | 论文时/现：Stanford University, Computer Science（PDF 首页 / OpenAlex；官方主页 `https://cs.stanford.edu/~chrismre/`） |
-| 代表论文 | HiPPO: Recurrent Memory with Optimal Polynomial Projections（**#989**，NeurIPS 2020 vol 33 pp.1474–1487，五作） |
+| 代表论文 | HiPPO: Recurrent Memory with Optimal Polynomial Projections（**#989**，NeurIPS 2020 vol 33 pp.1474–1487，五作） · **Large Language Monkeys（#1265，六作；arXiv:2407.21787v3；论文时 Stanford）** |
 | 邮箱 | **A 级** `chrismre@cs.stanford.edu`（官方主页 <https://cs.stanford.edu/~chrismre/> `200` / 7,536 B 页内 `mailto:` 明文 + PDF 首页作者邮箱双源；2026-12-19 核验） |
 | 主页 | <https://cs.stanford.edu/~chrismre/>（`200` / 7,536 B） |
 | X 账号 | 未找到 X（主页未见 X 外链，不猜） |
@@ -23279,7 +23280,7 @@
 |:--|:--|
 | 姓名 | Shakir Mohamed（`语言=英文(判据=姓名族属不明确 + 英国 Google DeepMind 机构；英文兜底；未发信)`） |
 | 机构 | 论文时 Google DeepMind, London〔PDF 首页〕；现况未核 |
-| 代表论文 | Variational Inference with Normalizing Flows（**#1097** 二作；ICML 2015 / PMLR 37:1530–1538，arXiv:1505.05770v6，2015-05-21，DOI `10.48550/arXiv.1505.05770`） |
+| 代表论文 | Variational Inference with Normalizing Flows（**#1097** 二作；ICML 2015 / PMLR 37:1530–1538，arXiv:1505.05770v6，2015-05-21，DOI `10.48550/arXiv.1505.05770`） · **GraphCast（#1264，作者；arXiv:2212.12794v2 / Science 2023；论文时 Google DeepMind）** |
 | 邮箱 | 未核现行（PDF 首页 2015 旧邮箱 `shakir@google.com`，不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -33224,3 +33225,289 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：SCM 二作 / 存储级内存与存储系统技术展望 → serves **data / harness / pretrain**；未发信：无 A 级现行邮箱 + 无 arXiv / xianlun 中文版。 |
+
+### 2479. Antti Tarvainen（待跟踪（只建档）· Mean Teacher #1263 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Antti Tarvainen（`语言=芬兰语称谓问候+英文正文(判据=芬兰姓名族属 Antti Tarvainen + Aalto University / The Curious AI Company 芬兰机构；未发信)`） |
+| 机构 | 论文时 The Curious AI Company / Aalto University〔PDF 首页〕；现况未核 |
+| 代表论文 | Mean teachers are better role models: Weight-averaged consistency targets improve semi-supervised deep learning results（**#1263** 一作；arXiv:1703.01780v6 / NeurIPS 2017） |
+| 邮箱 | PDF 首页明文 `antti.tarvainen@aalto.fi`（2018 旧邮箱，仅记录不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Mean Teacher 一作 / 权重 EMA 教师 + 一致性正则 → serves **vision / data / zhulong / pretrain / posttrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/1703.01780v1` 404）。 |
+
+### 2480. Harri Valpola（待跟踪（只建档）· Mean Teacher #1263 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Harri Valpola（`语言=芬兰语称谓问候+英文正文(判据=芬兰姓名族属 Harri Valpola + The Curious AI Company 芬兰机构；未发信)`） |
+| 机构 | 论文时 The Curious AI Company〔PDF 首页〕；现况未核 |
+| 代表论文 | Mean teachers are better role models: Weight-averaged consistency targets improve semi-supervised deep learning results（**#1263** 二作；arXiv:1703.01780v6 / NeurIPS 2017） |
+| 邮箱 | PDF 首页明文 `harri@cai.fi`（2018 旧邮箱，仅记录不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Mean Teacher 二作 / 半监督一致性训练 → serves **vision / data / zhulong / pretrain / posttrain / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/1703.01780v1` 404）。 |
+
+### 2481. Remi Lam（待跟踪（只建档）· GraphCast #1264 一作 / 共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Remi Lam（`语言=法文称谓问候+英文正文(判据=法文姓名族属 Remi + Google DeepMind 英/美机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind〔PDF 首页〕；现况未核 |
+| 代表论文 | GraphCast: Learning skillful medium-range global weather forecasting（**#1264** 一作/共同一作；arXiv:2212.12794v2 / Science 2023，DOI 10.1126/science.adi2336） |
+| 邮箱 | PDF 通讯明文 `remilam@google.com`（2023 论文邮箱，仅记录不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：GraphCast 一作 / GNN 中期天气预报 / 自回归多步训练 → serves **pretrain / data / harness / zhulong / SLM / vision**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2212.12794v1` 404）。 |
+
+### 2482. Alvaro Sanchez-Gonzalez（待跟踪（只建档）· GraphCast #1264 共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alvaro Sanchez-Gonzalez（`语言=西班牙语称谓问候+英文正文(判据=西语姓名族属 + Google DeepMind 英/美机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind〔PDF 首页〕；现况未核 |
+| 代表论文 | GraphCast: Learning skillful medium-range global weather forecasting（**#1264** 共同一作；arXiv:2212.12794v2 / Science 2023） |
+| 邮箱 | PDF 通讯明文 `alvarosg@google.com`（2023 论文邮箱，仅记录不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：GraphCast 共同一作 / 图神经网络与学习模拟器 → serves **pretrain / data / harness / zhulong / vision**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2212.12794v1` 404）。 |
+
+### 2483. Matthew Willson（待跟踪（只建档）· GraphCast #1264 共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Matthew Willson（`语言=英文(判据=英语姓名族属 + Google DeepMind 机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind〔PDF 首页〕；现况未核 |
+| 代表论文 | GraphCast: Learning skillful medium-range global weather forecasting（**#1264** 共同一作；arXiv:2212.12794v2 / Science 2023） |
+| 邮箱 | PDF 通讯明文 `matthjw@google.com`（2023 论文邮箱，仅记录不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：GraphCast 共同一作 / 中期天气预报评测与极端事件 → serves **pretrain / data / harness / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2212.12794v1` 404）。 |
+
+### 2484. Peter Wirnsberger（待跟踪（只建档）· GraphCast #1264 共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Peter Wirnsberger（`语言=德文称谓问候+英文正文(判据=德文姓名族属 Wirnsberger + Google DeepMind 英/美机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind〔PDF 首页〕；现况未核 |
+| 代表论文 | GraphCast: Learning skillful medium-range global weather forecasting（**#1264** 共同一作；arXiv:2212.12794v2 / Science 2023） |
+| 邮箱 | 未见个人明文邮箱（不猜）；未找到 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：GraphCast 共同一作 / 图神经网络数值天气预报 → serves **pretrain / data / harness / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2212.12794v1` 404）。 |
+
+### 2485. Meire Fortunato（待跟踪（只建档）· GraphCast #1264 共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Meire Fortunato（`语言=英文(判据=姓名族属不明确 + Google DeepMind 美国机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Google DeepMind〔PDF 首页〕；现况未核 |
+| 代表论文 | GraphCast: Learning skillful medium-range global weather forecasting（**#1264** 共同一作；arXiv:2212.12794v2 / Science 2023） |
+| 邮箱 | 未见个人明文邮箱（不猜）；未找到 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：GraphCast 共同一作 / 机器学习天气预报 → serves **pretrain / data / harness / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2212.12794v1` 404）。 |
+
+### 2486. Ferran Alet（待跟踪（只建档）· GraphCast #1264 共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ferran Alet（`语言=西班牙语称谓问候+英文正文(判据=加泰罗尼亚/西语姓名族属 Ferran + Google DeepMind 英/美机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind〔PDF 首页〕；现况未核 |
+| 代表论文 | GraphCast: Learning skillful medium-range global weather forecasting（**#1264** 共同一作；arXiv:2212.12794v2 / Science 2023） |
+| 邮箱 | 未见个人明文邮箱（不猜）；未找到 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：GraphCast 共同一作 / 图网络学习模拟 → serves **pretrain / data / harness / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2212.12794v1` 404）。 |
+
+### 2487. Suman Ravuri（待跟踪（只建档）· GraphCast #1264 共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Suman Ravuri（`语言=英文(判据=印度姓名族属 + Google DeepMind 英国机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Google DeepMind〔PDF 首页〕；现况未核 |
+| 代表论文 | GraphCast: Learning skillful medium-range global weather forecasting（**#1264** 共同一作；arXiv:2212.12794v2 / Science 2023） |
+| 邮箱 | 未见个人明文邮箱（不猜）；未找到 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：GraphCast 共同一作 / 降水临近预报与学习模拟 → serves **pretrain / data / harness / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2212.12794v1` 404）。 |
+
+### 2488. Timo Ewalds（待跟踪（只建档）· GraphCast #1264 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Timo Ewalds（`语言=德文称谓问候+英文正文(判据=德/北欧姓名族属 Timo Ewalds + Google DeepMind 机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind〔PDF 首页〕；现况未核 |
+| 代表论文 | GraphCast: Learning skillful medium-range global weather forecasting（**#1264** 作者；arXiv:2212.12794v2 / Science 2023） |
+| 邮箱 | 未见个人明文邮箱（不猜）；未找到 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：GraphCast 作者 / 高性能训练与推理系统 → serves **pretrain / data / harness / zhulong / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2212.12794v1` 404）。 |
+
+### 2489. Zach Eaton-Rosen（待跟踪（只建档）· GraphCast #1264 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zach Eaton-Rosen（`语言=英文(判据=英语姓名族属 + Google DeepMind 机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind〔PDF 首页〕；现况未核 |
+| 代表论文 | GraphCast: Learning skillful medium-range global weather forecasting（**#1264** 作者；arXiv:2212.12794v2 / Science 2023） |
+| 邮箱 | 未见个人明文邮箱（不猜）；未找到 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：GraphCast 作者 / 极端天气评估 → serves **pretrain / data / harness / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2212.12794v1` 404）。 |
+
+### 2490. Weihua Hu（待跟踪（只建档）· GraphCast #1264 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Weihua Hu（`语言=中文(判据=拼音名可还原中文名 + Google DeepMind 机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind〔PDF 首页〕；现况未核 |
+| 代表论文 | GraphCast: Learning skillful medium-range global weather forecasting（**#1264** 作者；arXiv:2212.12794v2 / Science 2023） |
+| 邮箱 | 未见个人明文邮箱（不猜）；未找到 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：GraphCast 作者 / 几何与图机器学习 → serves **pretrain / data / harness / zhulong / vision**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2212.12794v1` 404）。 |
+
+### 2491. Alexander Merose（待跟踪（只建档）· GraphCast #1264 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alexander Merose（`语言=英文(判据=英语姓名族属 + Google Research 美国机构；未发信)`） |
+| 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
+| 代表论文 | GraphCast: Learning skillful medium-range global weather forecasting（**#1264** 作者；arXiv:2212.12794v2 / Science 2023） |
+| 邮箱 | 未见个人明文邮箱（不猜）；未找到 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：GraphCast 作者 / 气象数据与工具链 → serves **pretrain / data / harness / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2212.12794v1` 404）。 |
+
+### 2492. Stephan Hoyer（待跟踪（只建档）· GraphCast #1264 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Stephan Hoyer（`语言=德文称谓问候+英文正文(判据=德文姓名族属 Hoyer + Google Research 美国机构；未发信)`） |
+| 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
+| 代表论文 | GraphCast: Learning skillful medium-range global weather forecasting（**#1264** 作者；arXiv:2212.12794v2 / Science 2023） |
+| 邮箱 | 未见个人明文邮箱（不猜）；未找到 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：GraphCast 作者 / 科学计算库与数据管线 → serves **pretrain / data / harness / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2212.12794v1` 404）。 |
+
+### 2493. George Holland（待跟踪（只建档）· GraphCast #1264 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | George Holland（`语言=英文(判据=英语姓名族属 + Google DeepMind 英国机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind〔PDF 首页〕；现况未核 |
+| 代表论文 | GraphCast: Learning skillful medium-range global weather forecasting（**#1264** 作者；arXiv:2212.12794v2 / Science 2023） |
+| 邮箱 | 未见个人明文邮箱（不猜）；未找到 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：GraphCast 作者 / 学习模拟器与系统工程 → serves **pretrain / data / harness / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2212.12794v1` 404）。 |
+
+### 2494. Jacklynn Stott（待跟踪（只建档）· GraphCast #1264 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jacklynn Stott（`语言=英文(判据=英语姓名族属 + Google DeepMind 机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind〔PDF 首页〕；现况未核 |
+| 代表论文 | GraphCast: Learning skillful medium-range global weather forecasting（**#1264** 作者；arXiv:2212.12794v2 / Science 2023） |
+| 邮箱 | 未见个人明文邮箱（不猜）；未找到 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：GraphCast 作者 / 天气模型研发 → serves **pretrain / data / harness / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2212.12794v1` 404）。 |
+
+### 2495. Alexander Pritzel（待跟踪（只建档）· GraphCast #1264 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alexander Pritzel（`语言=德文称谓问候+英文正文(判据=德文姓名族属 Pritzel + Google DeepMind 机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind〔PDF 首页〕；现况未核 |
+| 代表论文 | GraphCast: Learning skillful medium-range global weather forecasting（**#1264** 作者；arXiv:2212.12794v2 / Science 2023） |
+| 邮箱 | 未见个人明文邮箱（不猜）；未找到 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：GraphCast 作者 / 深度学习架构与大规模训练 → serves **pretrain / data / harness / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2212.12794v1` 404）。 |
+
+### 2496. Peter Battaglia（待跟踪（只建档）· GraphCast #1264 末位/通讯）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Peter Battaglia（`语言=英文(判据=英语姓名族属 + Google DeepMind 英国机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind〔PDF 首页〕；现况未核 |
+| 代表论文 | GraphCast: Learning skillful medium-range global weather forecasting（**#1264** 末位/通讯；arXiv:2212.12794v2 / Science 2023） |
+| 邮箱 | PDF 通讯明文 `peterbattaglia@google.com`（2023 论文邮箱，仅记录不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：GraphCast 通讯 / 图网络学习模拟器 → serves **pretrain / data / harness / zhulong / vision**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2212.12794v1` 404）。 |
+
+### 2497. Bradley Brown（待跟踪（只建档）· Large Language Monkeys #1265 一作/共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Bradley Brown（`语言=英文(判据=英语姓名族属 + Stanford University / University of Oxford 机构；未发信)`） |
+| 机构 | 论文时 Stanford University / University of Oxford〔PDF 首页〕；现况未核 |
+| 代表论文 | Large Language Monkeys: Scaling Inference Compute with Repeated Sampling（**#1265** 一作/共同一作；arXiv:2407.21787v3） |
+| 邮箱 | PDF 首页明文 `bradley.brown@cs.ox.ac.uk`（2024 论文邮箱，仅记录不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Large Language Monkeys 一作 / 重复采样与推理 scaling law → serves **harness / posttrain / SLM / zhulong / pretrain / data**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2407.21787v1` 404）。 |
+
+### 2498. Jordan Juravsky（待跟踪（只建档）· Large Language Monkeys #1265 共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jordan Juravsky（`语言=英文(判据=英语姓名族属 + Stanford University 机构；未发信)`） |
+| 机构 | 论文时 Stanford University〔PDF 首页〕；现况未核 |
+| 代表论文 | Large Language Monkeys: Scaling Inference Compute with Repeated Sampling（**#1265** 共同一作；arXiv:2407.21787v3） |
+| 邮箱 | PDF 首页明文 `jbj@stanford.edu`（2024 论文邮箱，仅记录不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Large Language Monkeys 共同一作 / 重复采样与验证器 → serves **harness / posttrain / SLM / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2407.21787v1` 404）。 |
+
+### 2499. Ryan Ehrlich（待跟踪（只建档）· Large Language Monkeys #1265 共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ryan Ehrlich（`语言=英文(判据=英语姓名族属 + Stanford University 机构；未发信)`） |
+| 机构 | 论文时 Stanford University〔PDF 首页〕；现况未核 |
+| 代表论文 | Large Language Monkeys: Scaling Inference Compute with Repeated Sampling（**#1265** 共同一作；arXiv:2407.21787v3） |
+| 邮箱 | PDF 首页明文 `ryanehrlich@stanford.edu`（2024 论文邮箱，仅记录不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Large Language Monkeys 共同一作 / 推理时计算扩展 → serves **harness / posttrain / SLM / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2407.21787v1` 404）。 |
+
+### 2500. Ronald Clark（待跟踪（只建档）· Large Language Monkeys #1265 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ronald Clark（`语言=英文(判据=英语姓名族属 + University of Oxford 英国机构；未发信)`） |
+| 机构 | 论文时 University of Oxford〔PDF 首页〕；现况未核 |
+| 代表论文 | Large Language Monkeys: Scaling Inference Compute with Repeated Sampling（**#1265** 作者；arXiv:2407.21787v3） |
+| 邮箱 | PDF 首页明文 `ronald.clark@cs.ox.ac.uk`（2024 论文邮箱，仅记录不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Large Language Monkeys 作者 / 推理缩放与机器人视觉背景 → serves **harness / posttrain / SLM / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2407.21787v1` 404）。 |
