@@ -1,12 +1,12 @@
    WAITING: 0
 
-> 🚀 opencode session 2026-12-25 17:34 · **🔴 600k MLLM pipeline 运行中 · Stage 1.5 step 12550/59000 (~21%), loss ~1.7 (fluct 1.3–2.8), 2.7 smp/s（稳态）**：
+> 🚀 opencode session 2026-12-25 17:43 · **🔴 600k MLLM pipeline 运行中 · Stage 1.5 step 13850/59000 (~23.5%), loss ~1.7 (fluct 1.3–2.4), 2.7 smp/s（稳态）**：
 > inbox RUN_ID 372（只读通知）：新 ckpt `hf_iter_600000` 已就绪 → 已启动 600k 三阶段训练（与 580k/480k 同参数），三方对比将回答 480k→580k 的 TextVQA(-26pp)/MMBench(-13pp) 退化是否持续。
-> **Pipeline**: `baize2b_mllm_600k/run_pipeline_600k.sh` (PID 690019 alive, 3h40m) · CUDA_VISIBLE_DEVICES=7 · LLM=hf_iter_600000 · 数据复用 480k 的 stage{1,1.5,2} 数据集。
+> **Pipeline**: `baize2b_mllm_600k/run_pipeline_600k.sh` (PID 690019 alive, 3h49m) · CUDA_VISIBLE_DEVICES=7 · LLM=hf_iter_600000 · 数据复用 480k 的 stage{1,1.5,2} 数据集。
 > **Stage 1 ✅ 完成**: 11994 steps, avg loss 3.19, 5892s (~1.6h), 4.1 smp/s。ckpt `stage1.0_final/checkpoint-11994`。
-> **Stage 1.5 运行中**: step 12550/59000 (21%), loss ~1.7 (fluct 1.3–2.8), 2.7 smp/s。ckpt-12000 saved 17:31。ETA Stage 1.5 ~22:20, Stage 2 ~10h, Eval ~1h, 全 pipeline ETA Dec 26 ~09:30。
+> **Stage 1.5 运行中**: step 13850/59000 (23.5%), loss ~1.7 (fluct 1.3–2.4), 2.7 smp/s。ckpt-12000 saved 17:31。ETA Stage 1.5 ~22:20, Stage 2 ~10h, Eval ~1h, 全 pipeline ETA Dec 26 ~09:30。
 > **交付物**: `reports/report_baize2b_mllm_600k_vs_580k_vs_480k_zh.html` + `baize2b_mllm_600k_vs_580k_vs_480k_summary.json`（三方对比报告脚本已就绪）。
-> GPU: 0-3=sglang(95-97%) · 4=idle · 5=posttrain SFT(100%) · 6=posttrain(100%) · 7=600k MLLM Stage 1.5(20GB,61%)。vision loop PID 1848345 存活(46h)。无新 inbox 令。**WAITING: 0**。
+> GPU: 0-3=sglang(0%) · 4=idle · 5=posttrain SFT(100%) · 6=posttrain(100%) · 7=600k MLLM Stage 1.5(19GB,49%)。vision loop PID 1848345 存活(46h)。无新 inbox 令。**WAITING: 0**。
 
 > 📦 12-25 08:05–17:3x 的逐次心跳已归档（内容同上，无变化）。
 > **全部活跃令仍 ✅**：580k MLLM ✅ · 480k MLLM ✅ · L2 六集 ✅ · SWE-bench Mini ✅ · 新评测集调研 ✅。**WAITING: 0**。
