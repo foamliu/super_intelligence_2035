@@ -6,6 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-25 19:0x · r550 · 19:00 时窗）**：作者 **2401** 人（编号最大 **2401**，本轮 **+5**：`#1245 Show and Tell` → **Alexander Toshev #2397**（1；论文时 Google〔PDF 首页〕；只建档；既有 **Oriol Vinyals #36/#171/#468 / Samy Bengio #486 / Dumitru Erhan #1806** 增补 #1245 代表作）；`#1246 DAgger` → **Stéphane Ross #2398 / Geoffrey J. Gordon #2399 / J. Andrew Bagnell #2400**（3；论文时 Carnegie Mellon University〔PDF 首页〕；只建档）；`#1247 Inception-v4 / Inception-ResNet` → **Alex Alemi #2401**（1；论文时 Google Inc.〔PDF 首页〕；只建档；既有 **Christian Szegedy #102 / Sergey Ioffe #101 / Vincent Vanhoucke #606** 增补 #1247 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
+
 > **当前计数（2026-12-25 18:0x · r549 · 18:00 时窗）**：作者 **2396** 人（编号最大 **2396**，本轮 **+2**：`#1242 On the Measure of Intelligence` → 0 新（既有 **François Chollet #1982** 增补 #1242 代表作）；`#1243 DeepFool` → **Seyed-Mohsen Moosavi-Dezfooli #2395 / Pascal Frossard #2396**（2；论文时 EPFL〔PDF 首页〕；只建档；既有 **Alhussein Fawzi #1583** 增补 #1243 代表作）；`#1244 MnasNet` → 0 新（7 位既有：**Mingxing Tan #395 / Bo Chen #1939 / Ruoming Pang #2031 / Vijay Vasudevan #1167 / Mark Sandler #413 / Andrew Howard #1942 / Quoc V. Le #247/#446** 增补 #1244 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 
 > **当前计数（2026-12-25 17:0x · r548 · 17:00 时窗）**：作者 **2394** 人（编号最大 **2394**，本轮 **+10**：`#1239 Conditional Image Generation with PixelCNN Decoders` → **Nal Kalchbrenner #2385 / Lasse Espeholt #2386**（2；论文时 Google DeepMind〔PDF 首页〕；只建档；既有 **Aäron van den Oord #391 / Oriol Vinyals #36/#171/#468 / Alex Graves #408 / Koray Kavukcuoglu #31** 增补 #1239 代表作）；`#1240 SegNet` → **Vijay Badrinarayanan #2387 / Alex Kendall #2388 / Roberto Cipolla #2389**（3；论文时 University of Cambridge〔PDF 首页〕；只建档）；`#1241 Large Scale Distributed Deep Networks（DistBelief）` → **Mark Z. Mao #2390 / Marc'Aurelio Ranzato #2391 / Andrew Senior #2392 / Ke Yang #2393 / Kai Chen #2394**（5；论文时 Google Inc., Mountain View〔PDF 首页〕；只建档；Kai Chen #2394 与 #551 Shanghai AI Lab Kai Chen 同名不同机构，勿合并；既有 **Jeffrey Dean #883/#919 / Greg Corrado #2080 / Rajat Monga #1162 / Matthieu Devin #1159 / Quoc V. Le #247/#446 / Paul Tucker #1166 / Andrew Y. Ng #965** 增补 #1241 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
@@ -939,7 +941,7 @@
 |:--|:--|
 | 姓名 | Oriol Vinyals |
 | 机构 | **Discovery Loop**（联合创始人 & CTO，X bio 自述）· **224 Ventures** 合伙人；发表时 Google DeepMind VP、Gemini TL（1.0–4.0） |
-| 代表论文 | Sequence to Sequence Learning（arXiv `1409.3215`，二作）· Gemini（arXiv `2312.11805`，Gemini TL）· AlphaStar（X bio 自述参与）· **Matching Networks for One Shot Learning**（**#1126** 一作；NeurIPS 2016 29:3637–3645，arXiv:1606.04080v2） · **Population Based Training of Neural Networks（#1232，七作；arXiv:1711.09846v2；论文时 DeepMind）** · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，三十五作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** | · **Conditional Image Generation with PixelCNN Decoders（#1239，三作；arXiv:1606.05328v2；NeurIPS 2016；论文时 Google DeepMind）**
+| 代表论文 | Sequence to Sequence Learning（arXiv `1409.3215`，二作）· Gemini（arXiv `2312.11805`，Gemini TL）· AlphaStar（X bio 自述参与）· **Matching Networks for One Shot Learning**（**#1126** 一作；NeurIPS 2016 29:3637–3645，arXiv:1606.04080v2） · **Population Based Training of Neural Networks（#1232，七作；arXiv:1711.09846v2；论文时 DeepMind）** · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，三十五作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** | · **Conditional Image Generation with PixelCNN Decoders（#1239，三作；arXiv:1606.05328v2；NeurIPS 2016；论文时 Google DeepMind）** · **Show and Tell: A Neural Image Caption Generator（#1245，一作；arXiv:1411.4555v2；CVPR 2015；论文时 Google）**
 | 邮箱 | **未找到**（`research.google/people/oriolvinyals/` 实测 `404`；无个人主页可核 ⇒ 不发信） |
 | 主页 | 未找到（同上） |
 | X 账号 | **@OriolVinyalsML**（`200`；bio = `Co-founder & CTO of Discovery Loop; Partner, 224 Ventures / Past: Google DeepMind VP, Gemini TL (1.0 to 4.0), Alpha{Fold,Star,Code}, seq2seq, distillation` ⇒ 与 seq2seq / Gemini 作者身份一致） |
@@ -1817,7 +1819,7 @@
 |:--|:--|
 | 姓名 | Sergey Ioffe（英文写信） |
 | 机构 | **Google**（OpenAlex authorships；现职本轮未核） |
-| 代表论文 | Batch Normalization（arXiv `1502.03167`，**一作**，ICML 2015，B 轨 **#101**） |
+| 代表论文 | Batch Normalization（arXiv `1502.03167`，**一作**，ICML 2015，B 轨 **#101**） | · **Inception-v4, Inception-ResNet and the Impact of Residual Connections on Learning（#1247，二作；arXiv:1602.07261v2；AAAI 2017；论文时 Google Inc.）**
 | 邮箱 | **未找到**（无公开个人主页；未用论文旧地址） |
 | 主页 | **未找到现行个人主页** |
 | X 账号 | **未找到 X**（未从任何可访问页面读到 handle） |
@@ -1832,7 +1834,7 @@
 |:--|:--|
 | 姓名 | Christian Szegedy（英文写信） |
 | 机构 | **Google**（OpenAlex authorships；现职本轮未核） |
-| 代表论文 | Batch Normalization（arXiv `1502.03167`，**二作**，B 轨 **#101**）· Explaining and Harnessing Adversarial Examples（**#1042**，三作，arXiv `1412.6572v3`，ICLR 2015；论文时 Google）· Intriguing properties of neural networks（**#1116**，一作，arXiv `1312.6199v4`，ICLR 2014；论文时 Google Inc.） |
+| 代表论文 | Batch Normalization（arXiv `1502.03167`，**二作**，B 轨 **#101**）· Explaining and Harnessing Adversarial Examples（**#1042**，三作，arXiv `1412.6572v3`，ICLR 2015；论文时 Google）· Intriguing properties of neural networks（**#1116**，一作，arXiv `1312.6199v4`，ICLR 2014；论文时 Google Inc.） | · **Inception-v4, Inception-ResNet and the Impact of Residual Connections on Learning（#1247，一作；arXiv:1602.07261v2；AAAI 2017；论文时 Google Inc.）**
 | 邮箱 | **未找到** |
 | 主页 | **未找到现行个人主页** |
 | X 账号 | **未找到 X**（未从任何可访问页面读到 handle） |
@@ -3014,7 +3016,7 @@
 |:--|:--|
 | 姓名 | Oriol Vinyals（加泰罗尼亚语姓名 ⇒ 西班牙语称谓问候 + 英文正文） |
 | 机构 | **Google DeepMind（VP / Distinguished Researcher）**（AlphaCode 末位作者，B 轨 #183；机构取自论文署名与 X bio 常述，本表未逐字核 bio） |
-| 代表论文 | **Competition-Level Code Generation with AlphaCode**（arXiv `2203.07814`，Science 2022，末位）· seq2seq / AlphaStar / Gemini 系列 · **Population Based Training of Neural Networks（#1232，七作；arXiv:1711.09846v2；论文时 DeepMind）** · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，三十五作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** | · **Conditional Image Generation with PixelCNN Decoders（#1239，三作；arXiv:1606.05328v2；NeurIPS 2016；论文时 Google DeepMind）**
+| 代表论文 | **Competition-Level Code Generation with AlphaCode**（arXiv `2203.07814`，Science 2022，末位）· seq2seq / AlphaStar / Gemini 系列 · **Population Based Training of Neural Networks（#1232，七作；arXiv:1711.09846v2；论文时 DeepMind）** · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，三十五作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** | · **Conditional Image Generation with PixelCNN Decoders（#1239，三作；arXiv:1606.05328v2；NeurIPS 2016；论文时 Google DeepMind）** · **Show and Tell: A Neural Image Caption Generator（#1245，合著；arXiv:1411.4555v2；CVPR 2015；论文时 Google）**
 | 邮箱 | **未找到公开邮箱**（`oriolvinyals.com` 实测为**同名西班牙治疗师**站点 ⇒ 已丢弃，🚫 不据此建档） |
 | 主页 | 未找到（同名站点假阳性，见上） |
 | X 账号 | **`@OriolVinyalsML`**（**单源**：`x.com/OriolVinyalsML` `200` / 169,237 B，`og:title` = `Oriol Vinyals (@OriolVinyalsML) on X`；⚠️ 未取到 `og:description`/主页链接做第二源 ⇒ **不计入「X 已核验」计数**，🚫 不当作已 follow） |
@@ -6834,7 +6836,7 @@
 |:--|:--|
 | 姓名 | Oriol Vinyals（加泰罗尼亚/西班牙姓名族属 ⇒ 英文兜底） |
 | 机构 | **Google DeepMind**（论文 2015 时为 Google Brain；现职以 Google DeepMind 记，未臆造具体头衔） |
-| 代表论文 | **Pointer Networks**（2015，B 轨 **#502**，arXiv `1506.03134`，**一作**；NeurIPS 2015）· 亦为 **Sequence to Sequence Learning**（2014，arXiv `1409.3215`）合著者 · **Population Based Training of Neural Networks（#1232，七作；arXiv:1711.09846v2；论文时 DeepMind）** · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，三十五作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** | · **Conditional Image Generation with PixelCNN Decoders（#1239，三作；arXiv:1606.05328v2；NeurIPS 2016；论文时 Google DeepMind）**
+| 代表论文 | **Pointer Networks**（2015，B 轨 **#502**，arXiv `1506.03134`，**一作**；NeurIPS 2015）· 亦为 **Sequence to Sequence Learning**（2014，arXiv `1409.3215`）合著者 · **Population Based Training of Neural Networks（#1232，七作；arXiv:1711.09846v2；论文时 DeepMind）** · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，三十五作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** | · **Conditional Image Generation with PixelCNN Decoders（#1239，三作；arXiv:1606.05328v2；NeurIPS 2016；论文时 Google DeepMind）** · **Show and Tell: A Neural Image Caption Generator（#1245，合著；arXiv:1411.4555v2；CVPR 2015；论文时 Google）**
 | 邮箱 | **未公开**（未取得 A/B 级明文地址；🚫 不臆造） |
 | 主页 | **未定位**（未找到其现行个人主页明文；🚫 不臆造） |
 | X 账号 | **`@OriolVinyalsML`**（`x.com/OriolVinyalsML` `HTTP 200`；`og:title`=`Oriol Vinyals (@OriolVinyalsML) on X`，姓名逐字精确匹配；⚠️ 未拿到 bio、亦无本人主页外链二次核 ⇒ **单源、待核**，不计入已核验） |
@@ -7068,7 +7070,7 @@
 |:--|:--|
 | 姓名 | Samy Bengio |
 | 机构 | **Google Research（论文时）**（Scheduled Sampling PDF 首页作者块逐字 `Google Research, Mountain View, CA, USA`；**现职未逐字核，不臆造**；Scheduled Sampling 一作） |
-| 代表论文 | **Scheduled Sampling for Sequence Prediction with RNNs**（NIPS 2015，B 轨 **#519**，arXiv `1506.03099`，**一作**）· 序列生成 / 暴露偏差 |
+| 代表论文 | **Scheduled Sampling for Sequence Prediction with RNNs**（NIPS 2015，B 轨 **#519**，arXiv `1506.03099`，**一作**）· 序列生成 / 暴露偏差 | · **Show and Tell: A Neural Image Caption Generator（#1245，三作；arXiv:1411.4555v2；CVPR 2015；论文时 Google）**
 | 邮箱 | **B 级** `bengio@google.com`（Scheduled Sampling PDF 首页作者邮箱行逐字 `{bengio,vinyals,ndjaitly,noam}@google.com`；单源、2015 旧地址、时效存疑 ⇒ 不发信） |
 | 主页 | **未定位**（本轮未找到稳定本人主页；🚫 不臆造） |
 | X 账号 | **未找到 X**（候选 `x.com/samybengio` `HTTP 404` / `og:title`=`User Profile Not Found`；不猜） |
@@ -8630,7 +8632,7 @@
 |:--|:--|
 | 姓名 | Vincent Vanhoucke（英文姓名族属 ⇒ 英文写信） |
 | 机构 | **Google / Google Research**（Inception-v3 发表时；⚠️ 本轮未独立复核其现机构） |
-| 代表论文 | **Rethinking the Inception Architecture for Computer Vision（Inception-v3）**（`1512.00567`，B 轨 **#643**，第 2 作者，2015 arXiv） · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，三十二作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** |
+| 代表论文 | **Rethinking the Inception Architecture for Computer Vision（Inception-v3）**（`1512.00567`，B 轨 **#643**，第 2 作者，2015 arXiv） · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，三十二作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** | · **Inception-v4, Inception-ResNet and the Impact of Residual Connections on Learning（#1247，三作；arXiv:1602.07261v2；AAAI 2017；论文时 Google Inc.）**
 | 邮箱 | `vanhoucke@google.com`（论文 PDF 首页明文 2015；**未在主页复核、标待核**，不据此发信） |
 | 主页 | 未定位（`vincentvanhoucke.com` 经代理 `000`；不猜） |
 | X 账号 | **未找到 X**（`x.com/vanhoucke` = Maarten Vanhoucke，他人；`@VinVanhoucke` 404 ⇒ 不猜） |
@@ -24340,7 +24342,7 @@
 |:--|:--|
 | 姓名 | Dumitru Erhan（`语言=英文(判据=罗马尼亚语系姓名族属 + 美国 Google 机构；英文兜底；未发信)`） |
 | 机构 | 论文时 Google Inc.〔PDF 首页〕；现况未核 |
-| 代表论文 | Intriguing properties of neural networks（**#1116** 五作；arXiv:1312.6199v4 / ICLR 2014） |
+| 代表论文 | Intriguing properties of neural networks（**#1116** 五作；arXiv:1312.6199v4 / ICLR 2014） | · **Show and Tell: A Neural Image Caption Generator（#1245，四作；arXiv:1411.4555v2；CVPR 2015；论文时 Google）**
 | 邮箱 | PDF 首页未见邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -32150,3 +32152,68 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：最小 l2 对抗扰动 DeepFool / 鲁棒性度量 ρ_adv / 迭代线性化 / 对抗微调 → serves **harness / vision / zhulong / posttrain / data / SLM / pretrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
+
+### 2397. Alexander Toshev（待跟踪（只建档）· Show and Tell #1245 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alexander Toshev（`语言=英文(判据=保加利亚语系姓名族属 Toshev + 美国 Google 机构；判据不明确 ⇒ 英文兜底；未发信)`） |
+| 机构 | 论文时 Google〔PDF 首页明文 Google〕；现况未核 |
+| 代表论文 | Show and Tell: A Neural Image Caption Generator（**#1245** 二作；CVPR 2015 pp.3156–3164；arXiv:1411.4555v2） |
+| 邮箱 | PDF 首页明文 2014 旧邮箱 `toshev@google.com`（仅记录，不用于联系；不猜现行地址） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：NIC CNN+LSTM 图像描述 / CNN 预训练冻结 + 顶层微调 / beam 20 / BLEU-METEOR-CIDEr 与人评对照 → serves **vision / harness / data / pretrain / posttrain / SLM / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/1411.4555v1` 404）。 |
+
+### 2398. Stéphane Ross（待跟踪（只建档）· DAgger #1246 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Stéphane Ross（`语言=法文称谓问候+英文正文(判据=法语姓名族属 Stéphane + 美国 CMU 机构；按规范欧洲语言不全文母语；未发信)`） |
+| 机构 | 论文时 Carnegie Mellon University, Robotics Institute〔PDF 首页〕；现况未核 |
+| 代表论文 | A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning（**#1246** 一作；AISTATS 2011 pp.627–635；arXiv:1011.0686v3） |
+| 邮箱 | PDF 首页明文 2010/2011 旧邮箱 `stephaneross@cmu.edu`（仅记录，不用于联系；不猜现行地址） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：DAgger / Algorithm 3.1 / `π_i=β_iπ*+(1−β_i)π̂_i` / β 调度 I(i=1) vs p^{i−1} / T²ε→uTε / Super TuxKart 15 轮后不再坠轨 / Mario 3030 / OCR 85.5% → serves **harness / posttrain / zhulong / data / pretrain / SLM / vision**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/1011.0686v1` 404）。 |
+
+### 2399. Geoffrey J. Gordon（待跟踪（只建档）· DAgger #1246 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Geoffrey J. Gordon（`语言=英文(判据=英语姓名族属 + 美国 Carnegie Mellon University 机构；未发信)`） |
+| 机构 | 论文时 Carnegie Mellon University, Machine Learning Department〔PDF 首页〕；现况未核 |
+| 代表论文 | A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning（**#1246** 二作；AISTATS 2011 pp.627–635；arXiv:1011.0686v3） |
+| 邮箱 | PDF 首页明文 2010/2011 旧邮箱 `ggordon@cs.cmu.edu`（仅记录，不用于联系；不猜现行地址） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：DAgger / 模仿学习归约为 no-regret 在线学习 / 误差复合 T²ε→uTε / on-policy 状态分布聚合 → serves **harness / posttrain / zhulong / data / pretrain / SLM / vision**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/1011.0686v1` 404）。 |
+
+### 2400. J. Andrew Bagnell（待跟踪（只建档）· DAgger #1246 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | J. Andrew Bagnell（`语言=英文(判据=英语姓名族属 + 美国 Carnegie Mellon University 机构；未发信)`） |
+| 机构 | 论文时 Carnegie Mellon University, Robotics Institute〔PDF 首页〕；现况未核 |
+| 代表论文 | A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning（**#1246** 三作；AISTATS 2011 pp.627–635；arXiv:1011.0686v3） |
+| 邮箱 | PDF 首页明文 2010/2011 旧邮箱 `dbagnell@ri.cmu.edu`（仅记录，不用于联系；不猜现行地址） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：DAgger / 序贯预测与模仿学习的 no-regret 归约 / 策略自身诱导状态分布 / on-policy 数据聚合与验证选轮 → serves **harness / posttrain / zhulong / data / pretrain / SLM / vision**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/1011.0686v1` 404）。 |
+
+### 2401. Alex Alemi（待跟踪（只建档）· Inception-v4 / Inception-ResNet #1247 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alex Alemi（`语言=英文(判据=英语/伊朗语系姓名族属 + 美国 Google 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Google Inc., Mountain View, CA〔PDF 首页〕；现况未核 |
+| 代表论文 | Inception-v4, Inception-ResNet and the Impact of Residual Connections on Learning（**#1247** 四作；AAAI 2017；arXiv:1602.07261v2） |
+| 邮箱 | PDF 首页明文 2016 旧邮箱 `alemi@google.com`（仅记录，不用于联系；不猜现行地址） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Inception-v4 / Inception-ResNet-v1/v2 / 残差加速训练 / 激活缩放 0.1–0.3 稳定超宽残差 / width>1000 不稳定 / 单 crop 20.0/5.0、144-crop 17.7/3.8、ensemble test top-5 3.08% → serves **vision / pretrain / harness / zhulong / SLM / data / posttrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/1602.07261v1` 404）。 |
