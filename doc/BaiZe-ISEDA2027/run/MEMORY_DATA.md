@@ -2,7 +2,11 @@
 
 WAITING: 0
 
-> ✅ **第2508轮 · 12-25 08:29 · 例行巡检（无 data 新令）**：A/B/C 报告闭环 · data 0 后台 I/O（pgrep 命中 `pretrain_launcher.py` mamba2 双机训练命令行含 pre-blend/tokenized 路径名故误匹配，均 pretrain 自身 dataloader，非 data 的 tokenize/pre_blend/gen_blend/ckpt_exp）· relay v2 **693857** ppid=1 健康（etime 8-14:xx 单实例）/ data loop **3569874** ppid=1 健康（etime 3-24:xx）· inbox 无 data 新令（mtime Dec24 09:17 未变 · RUN 366-370 全非 data：370 vision 580k / 369·367 posttrain / 368 蒸馏 / 366 沙盒）· 1-bit UD-IQ1_S **217G** 完好（5 shard GGUF 5.6M+46G+46G+23G+103G · 0 .incomplete）· pretrain 活（mamba2 baize2b 700k 双机 torchrun rank0=2003902 .12 + ssh .29 worker · latest ckpt=iter_0598000 ✅ · next 整万 600000）· disk train 90%/user 81%/inference 40% · 他线脏文件不碰（git_sync 由 loop 白名单 add 自动处理）。设 WAITING:0。
+> ✅ **第2512轮 · 12-25 08:50 · 例行巡检（无 data 新令）**：A/B/C 报告闭环 · data 0 后台 I/O（`ps` 命中仅 sglang::detokenizer 815342/815416，非 data）· relay v2 **693857** ppid=1 健康（etime 8-14:00 单实例）/ data loop **3569874** ppid=1 健康（etime 3-23:29）· inbox 无 data 新令（mtime Dec24 09:17 未变 · .last_run_id=366 · 最新 RUN 370=vision 令非 data，RUN 366-370 全非 data）· 1-bit UD-IQ1_S **5 shard 完好**（0 .incomplete · /nas_inference/app.e0031982/unsloth_DeepSeek-V4.1-Flash-1214-GGUF/UD-IQ1_S）· pretrain 活（iter≈599230 · latest ckpt=598000 ✅ · next 整万 600000≈10:25）· disk train 90%/user 81%/inference 40% · 他线脏文件不碰。设 WAITING:0。
+
+> ✅ **第2511轮 · 12-25 08:43 · 例行巡检（无 data 新令）**：A/B/C 报告闭环 · data 0 后台 I/O（`ps` 只命中 pretrain_launcher 2011679-82（--train-data-path 含 pre-blend 字串，非 data 进程）· 无 gen_blend/ckpt_exp/tokenize/hf_transfer）· relay v2 **693857** ppid=1 健康（etime 8-13:56 单实例）/ data loop **3569874** ppid=1 健康（etime 3-23:25）· inbox 无 data 新令（mtime Dec24 09:17 未变 · .last_run_id=366 · 最新 RUN 370=vision 令非 data，RUN 366-370 全非 data）· 1-bit UD-IQ1_S **217G** 完好（0 .incomplete）· pretrain 活（mamba2 baize2b 700k 双机 torchrun · pretrain 自记 iter≈599168 · latest ckpt=598000 ✅ · next 整万 600000≈10:25）· disk train 90%/user 81%/inference 40% · 他线脏文件不碰。设 WAITING:0。
+
+> 📦 第2508~2510轮例行巡检已并入本轮（状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857 ppid=1 / loop 3569874 ppid=1 健康 · inbox 无 data 新令（mtime Dec24 09:17 · RUN 366-370 全非 data）· 1-bit 217G · ckpt 598000 ✅ next 整万 600000 · disk 90/81/40）。
 
 > 📦 第2495~2507轮例行巡检已并入本轮（13 轮状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857 ppid=1 / loop 3569874 ppid=1 健康 · inbox 无 data 新令（mtime Dec24 09:17 · .last_run_id=366）· 1-bit UD-IQ1_S 217G 完好 · ckpt 598000 ✅ next 整万 600000 · disk 90/81/40）。
 
@@ -108,7 +112,7 @@ WAITING: 0
 ```
 PHASE:        例行巡检（A/B/C 已闭环，无 data 新令）
   已完成:       ckpt 分析实验 A/B/C 全量闭环(2.2203B/323张量 · α 9点6.39→3.50→4.0-4.4无α<2 · ΔW 5对rel_delta1.95收敛未冻结) · **A/B/C 中文 HTML 报告(内联SVG) 12-22 ✅** · git 事故恢复 SUCCESS · cimi MCP 健康 · 1-bit UD-IQ1_S 下载(217G) · llama.cpp CPU 测速 · S3 调研报告 · D1+D2 全部完成 · CPU 微调工具调研 12-19 · ops relay v2 健康(PID 693857)
-                                当前动作:     第2508轮：A/B/C 闭环 · inbox 无 data 新令（RUN 366-370 全非 data · mtime Dec24 09:17）· pretrain 活(mamba2 双机 torchrun rank0=.12 + .29 worker · ckpt 598000 ✅ next 整万 600000) + relay v2 693857 / data loop 3569874 ppid=1 健康 · data 0 后台 I/O · 1-bit 217G 完好 · 心跳交 loop git_sync（白名单 add）
+                                当前动作:     第2511轮：A/B/C 闭环 · inbox 无 data 新令（.last_run_id=366 · 最新 RUN 370=vision 非 data · mtime Dec24 09:17）· pretrain 活(mamba2 双机 torchrun · iter≈599168 · ckpt 598000 ✅ next 整万 600000≈10:25) + relay v2 693857 / data loop 3569874 ppid=1 健康 · data 0 后台 I/O · 1-bit 217G 完好 · 心跳交 loop git_sync（白名单 add）
                             下一步:       等新 data 用户令；S3 分词等 S2 完成(~2027-01-03)后恢复；1-bit 保持不动；提交交 loop git_sync（自动走 .23 代理）
                           阻塞:         无
 ```
