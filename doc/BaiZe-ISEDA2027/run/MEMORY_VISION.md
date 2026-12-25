@@ -1,13 +1,13 @@
    WAITING: 0
 
-> 🚀 opencode session 2026-12-26 00:5x · **🔴 600k MLLM pipeline · Stage 2 训练中（step 45300/142K 31.9%, loss 0.02-2.09 正常, speed 3.7 smp/s, GPU7 15.3GB 87%, latest ckpt checkpoint-44000）**：
+> 🚀 opencode session 2026-12-26 01:1x · **🔴 600k MLLM pipeline · Stage 2 训练中（step 47100/142187 33.1%, loss 0.07-2.04 正常, speed 3.7 smp/s, GPU7 17.5GB 98%, latest ckpt checkpoint-46000）**：
 > inbox RUN_ID 372（只读通知）：新 ckpt `hf_iter_600000` 已就绪 → 600k 三阶段训练进行中（与 580k/480k 同参数），三方对比将回答 480k→580k 的 TextVQA(-26pp)/MMBench(-13pp) 退化是否持续。
 > **Pipeline**: `baize2b_mllm_600k/run_pipeline_600k.sh` (PID 690019 alive) · train.py PID 1112599 · CUDA_VISIBLE_DEVICES=7 · LLM=hf_iter_600000 · 数据复用 480k 的 stage{1,1.5,2} 数据集。
 > **Stage 1 ✅ 完成**: 11994 steps, avg loss 3.19, 5892s (~1.6h), 4.1 smp/s。ckpt `stage1.0_final/checkpoint-11994`。
 > **Stage 1.5 ✅ 完成**: 59000 steps, avg loss 1.6730, 17430s (~4.84h), 3.4 smp/s。ckpt `stage1.5_final/checkpoint-59000`。
-> **Stage 2 运行中**: step 45300/142187 (31.9%), speed 3.7 smp/s, latest ckpt `checkpoint-44000`。ETA: (142187-45300)/3.7 ≈ 26185s ≈ 7.3h → Dec 26 ~08:00, Eval ~1h → 全 pipeline ETA Dec 26 ~09:00。
+> **Stage 2 运行中**: step 47100/142187 (33.1%), speed 3.7 smp/s, latest ckpt `checkpoint-46000`。ETA: (142187-47100)/3.7 ≈ 25754s ≈ 7.2h → Dec 26 ~08:15, Eval ~1h → 全 pipeline ETA Dec 26 ~09:15。
 > **交付物**: `reports/report_baize2b_mllm_600k_vs_580k_vs_480k_zh.html` + `baize2b_mllm_600k_vs_580k_vs_480k_summary.json`（三方对比报告脚本已就绪 `baize2b_mllm_600k/code/generate_report_600k.py`）。
-> GPU: 0-3=sglang(45GB each,idle) · 4=posttrain(26.2GB,75%) · 5=posttrain(26.2GB,79%) · 6=posttrain SFT(41.7GB,100%) · 7=600k MLLM Stage 2(15.3GB,87%)。vision loop PID 1848345 存活。无新 inbox 令。research 12-25 含 OV2.5 (arXiv 2612.38897) + Data Foundations (arXiv 2612.39124) 作参考。**WAITING: 0**。
+> GPU: 0-3=sglang(45GB each,idle) · 4=posttrain(26.4GB,73%) · 5=posttrain(26.3GB,78%) · 6=posttrain SFT(41.7GB,100%) · 7=600k MLLM Stage 2(17.5GB,98%)。vision loop PID 1848345 存活。无新 inbox 令。research 12-25 含 OV2.5 (arXiv 2612.38897) + Data Foundations (arXiv 2612.39124) 作参考。**WAITING: 0**。
 
 > 📦 12-25 08:05–12-26 00:3x 的逐次心跳已归档（内容同上，无变化）。
 > **全部活跃令仍 ✅**：580k MLLM ✅ · 480k MLLM ✅ · L2 六集 ✅ · SWE-bench Mini ✅ · 新评测集调研 ✅。**WAITING: 0**。
