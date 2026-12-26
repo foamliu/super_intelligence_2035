@@ -1,0 +1,19 @@
+{
+  "model": "grpo_hlr_sft_400upd",
+  "harness": "HF transformers CPU",
+  "limit": 100,
+  "thinking": false,
+  "timestamp": "2026-12-27T02:36:00",
+  "results": {
+    "gsm8k": 0.32,
+    "math": 0.14,
+    "humaneval": 0.33,
+    "mbpp": 0.22,
+    "bbh": 0.65,
+    "mmlu": 0.25
+  },
+  "l2_avg": 0.3183,
+  "l2_avg_pct": "31.83%",
+  "verdict": "NEGATIVE (vs balanced_295k 33.0%, best 33.67%)",
+  "note": "hlr_sft=combined_large with higher lr SFT, then GRPO 400upd. code=0 persistent in GRPO."
+}
