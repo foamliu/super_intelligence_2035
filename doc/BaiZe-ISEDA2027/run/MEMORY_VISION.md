@@ -1,9 +1,9 @@
   WAITING: 0
 
-> 🚀 opencode session 2026-12-26 14:4x · **心跳·610k HF ckpt 仍未落盘 NFS · watcher 修复并重启(PID 2109858)·SSH .12 超时(infra)·无新令**：
-> ① **610k HF ckpt 仍未落盘**：`/nas_data/app.e0031982/models/baize2b/` 最新仍为 `hf_iter_600000`（Dec 25 13:38）。pretrain MEMORY（origin/main 14:1x）确认 iter≈612510/700k·ckpt 612000 ✅ 已落盘 .12·L1 610k DONE 60.12%·L2 610k 进行中（gsm8k 4%/math 5%/humaneval 33%/mbpp 0%/bbh 运行中·mmlu 待跑）·**HF 转换后的 610k 尚未拷贝到 NFS**。**watcher 修复**：上轮 watcher PID 2093773 实际存活但 safetensors 检测有 bug（`model-*.safetensors` 不匹配 baize2b 单文件 `model.safetensors`）→ 已 kill+修复+重启 PID 2109858（`watch_610k_then_pipeline.sh`，改为同时检测 `model.safetensors` 和 `model-*.safetensors`）。`run_pipeline_610k.sh` 已创建（镜像 600k 脚本，LLM=hf_iter_610000，GPU7），落盘后自动启动三阶段训练+评测。**SSH .12 超时**（port 22 timeout = infra·非能力），无法触发拷贝。pretrain loop 仍在 .12 运行，应能自行拷贝。
+> 🚀 opencode session 2026-12-26 14:5x · **心跳·610k HF ckpt 仍未落盘 NFS · watcher 存活(PID 2109858)·SSH .12/.29 均超时(infra)·无新令**：
+> ① **610k HF ckpt 仍未落盘**：`/nas_data/app.e0031982/models/baize2b/` 最新仍为 `hf_iter_600000`（Dec 25 13:38）。pretrain MEMORY（origin/main 14:45）确认 iter≈612770/700k·ckpt 612000 ✅·hf_iter 610000 ✅ 已发布于 .12·**L1 610k DONE Avg=60.12%**·**L2 610k COMPLETE Avg=13.67%**（gsm8k 4%/math 5%/humaneval 33%/mbpp 0%/bbh 18%/mmlu 22%·全 DONE@14:13）·**610k HF 尚未拷贝到 NFS**。watcher PID 2109858 存活（~10min），`run_pipeline_610k.sh` 就绪（GPU7），落盘后自动启动三阶段训练+评测。**SSH .12/.29 均超时**（port 22 timeout = infra·非能力），无法触发拷贝。pretrain loop 仍在 .12 运行，应能自行拷贝。
 > ② **GQA BLOCKED（infra·非能力）**：ModelScope 仅 challenge split 无 QA · HF/Stanford/GitHub 均不可达。pipeline 保留 GQA slot（graceful 0%infra）。
-> ③ 无新 inbox 令（RUN_ID 372 已处理）；GPU7 空闲(0MiB)，GPU4+6=posttrain，GPU5=posttrain，GPU0-3=sglang idle。load~184 · RAM 690GB avail · /nas_data 15TB free。research 日报 12-26 vision 建议 3 条 = 输入参考非新令。**WAITING: 0**。
+> ③ 无新 inbox 令（RUN_ID 372 已处理）；GPU7 空闲(0MiB)，GPU4-6=posttrain SFT(100%)，GPU0-3=sglang idle。load~178 · RAM 688GB avail · /nas_data 15TB free。research 日报 12-26 vision 建议 3 条（CADFlow 多模态 eval / KV cache / S4D LRA）= 输入参考非新令。**WAITING: 0**。
 
 > 🚀 opencode session 2026-12-26 09:1x · **🔴 600k MLLM pipeline 全部完成 ✅ · 三阶段训练 + 6 组评测 + 三方对比报告交付**：
 > inbox RUN_ID 372（只读通知）：新 ckpt `hf_iter_600000` → 600k 三阶段训练 + 全评测 + 对比报告**全部完成**。
