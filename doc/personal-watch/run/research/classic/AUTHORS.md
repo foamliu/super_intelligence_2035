@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-27 03:0x · r583 · 03:00 时窗）**：作者 **2965** 人（编号最大 **2965**，本轮 **+12**：`#1344 FlowNet` → 新 **Philipp Fischer #2954 / Alexey Dosovitskiy #2955 / Eddy Ilg #2956 / Philip Häusser #2957 / Caner Hazırbaş #2958 / Vladimir Golkov #2959 / Patrick van der Smagt #2960 / Daniel Cremers #2961 / Thomas Brox #2962**（9；论文时 University of Freiburg / Technical University of Munich〔PDF 首页〕；只建档）；`#1345 CornerNet` → 新 **Hei Law #2963**（1；论文时 Princeton University〔PDF 首页〕；只建档；既有 **Jia Deng #308** 增补 #1345 代表作）；`#1346 Stacked Denoising Autoencoders` → 新 **Isabelle Lajoie #2964 / Pierre-Antoine Manzagol #2965**（2；论文时 Université de Montréal / University of Toronto〔PDF 首页〕；只建档；既有 **Pascal Vincent #1053 / Hugo Larochelle #1609 / Yoshua Bengio #110** 增补 #1346 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-27 02:0x · r582 · 02:00 时窗）**：作者 **2953** 人（编号最大 **2953**，本轮 **+14**：`#1341 Pix2Struct` → 新 **Iulia Turc #2940 / Hexiang Hu #2941 / Julian Eisenschlos #2942**（3；论文时 Google Research / succinctly.ai / University of Cambridge〔PDF 首页〕；只建档；既有 **Kenton Lee #1867 / Mandar Joshi #2553 / Urvashi Khandelwal #2277 / Peter Shaw #2552 / Kristina Toutanova #1868 / Fangyu Liu #549 / Ming-Wei Chang #86** 增补 #1341 代表作）；`#1342 Donut` → 新 **Geewook Kim #2943 / Teakgyu Hong #2944 / Moonbin Yim #2945 / Jeongyeon Nam #2946 / Jinyoung Park #2947 / Jinyeong Yim #2948 / Wonseok Hwang #2949 / Dongyoon Han #2950 / Seunghyun Park #2951**（9；论文时 NAVER CLOVA / Upstage / NAVER Search / NAVER AI Lab / Google / Tmax / LBox〔PDF 首页〕；只建档；既有 **Sangdoo Yun #601** 增补 #1342 代表作）；`#1343 CLIPort` → 新 **Lucas Manuelli #2952 / Dieter Fox #2953**（2；论文时 University of Washington / NVIDIA〔PDF 首页〕；只建档；既有 **Mohit Shridhar #1438** 增补 #1343 代表作）；均只建档，X 未找到（不猜）；X 已核验 **252** 不变）
 > **当前计数（2026-12-27 01:0x · r581 · 01:00 时窗）**：作者 **2939** 人（编号最大 **2939**，本轮 **+8**：`#1338 Conceptual Captions` → 新 **Piyush Sharma #2932 / Nan Ding #2933 / Sebastian Goodman #2934 / Radu Soricut #2935**（4）；`#1339 WinoGrande` → 新 **Keisuke Sakaguchi #2936 / Ronan Le Bras #2937 / Chandra Bhagavatula #2938 / Yejin Choi #2939**（4）；`#1340 NASNet` → 0 新（既有 **Barret Zoph #445・#622 / Vijay Vasudevan #1167 / Jonathon Shlens #605 / Quoc V. Le #247・#446** 增补 #1340 代表作）；均只建档，X 未找到（不猜）；X 已核验 **252** 不变）
 > **当前计数（2026-12-27 00:0x · r580 · 00:00 时窗）**：作者 **2931** 人（编号最大 **2931**，本轮 **+18**：`#1335 SimMIM` → 新 **Zhenda Xie #2914 / Zheng Zhang #2915 / Yue Cao #2916 / Yutong Lin #2917 / Jianmin Bao #2918 / Zhuliang Yao #2919 / Qi Dai #2920**（7；论文时 Tsinghua / MSRA / Xi'an Jiaotong〔PDF 首页〕；只建档；既有 **Han Hu #2093** 增补 #1335 代表作；⚠️ Zhenda Xie #2914 与 #2862〔DeepSeek LLM〕同名且 OpenAlex ID 不同，未合并）；`#1336 Progressive Neural Networks` → 新 **Andrei A. Rusu #2921 / Neil C. Rabinowitz #2922 / Guillaume Desjardins #2923 / Hubert Soyer #2924 / Raia Hadsell #2925**（5；论文时 Google DeepMind London〔PDF 首页〕；只建档；既有 **James Kirkpatrick #675 / Koray Kavukcuoglu #31 / Razvan Pascanu #677** 增补 #1336 代表作）；`#1337 VideoMAE V2` → 新 **Bingkun Huang #2926 / Zhiyu Zhao #2927 / Zhan Tong #2928 / Yinan He #2929 / Yi Wang #2930 / Yali Wang #2931**（6；论文时 Nanjing University / Shanghai AI Lab / SIAT CAS〔PDF 首页〕；只建档；既有 **Limin Wang #288・#553 / Yu Qiao #2276** 增补 #1337 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
@@ -1981,7 +1982,7 @@
 |:--|:--|
 | 姓名 | Yoshua Bengio |
 | 机构 | Université de Montréal · Mila（科学总监）· LawZero（据本人 X bio） |
-| 代表论文 | Deep Learning（Nature 2015，B 轨 #110，二作）· A Neural Probabilistic Language Model（**#882**，JMLR 2003，一作）· Understanding the Difficulty of Training Deep Feedforward Neural Networks（**#985**，AISTATS 2010，二作；Xavier 归一化初始化）· Algorithms for Hyper-Parameter Optimization（**#1054**，NIPS 2011，三作；TPE/GP）· Curriculum Learning（**#1143**，ICML 2009 pp.41–48，一作）· FitNets: Hints for Thin Deep Nets（**#1148** 末位；ICLR 2015，arXiv:1412.6550v4）· **BinaryConnect: Training Deep Neural Networks with binary weights during propagations（#1218 二作；NIPS 2015，arXiv:1511.00363v3）** · 注意力 / 神经概率语言模型系列 |
+| 代表论文 | Deep Learning（Nature 2015，B 轨 #110，二作）· A Neural Probabilistic Language Model（**#882**，JMLR 2003，一作）· **Stacked Denoising Autoencoders（#1346 四作；JMLR 11(110):3371–3408，2010）**· Understanding the Difficulty of Training Deep Feedforward Neural Networks（**#985**，AISTATS 2010，二作；Xavier 归一化初始化）· Algorithms for Hyper-Parameter Optimization（**#1054**，NIPS 2011，三作；TPE/GP）· Curriculum Learning（**#1143**，ICML 2009 pp.41–48，一作）· FitNets: Hints for Thin Deep Nets（**#1148** 末位；ICLR 2015，arXiv:1412.6550v4）· **BinaryConnect: Training Deep Neural Networks with binary weights during propagations（#1218 二作；NIPS 2015，arXiv:1511.00363v3）** · 注意力 / 神经概率语言模型系列 |
 | 邮箱 | **未找到**（`iro.umontreal.ca/~bengioy/` 返回 **反爬挑战页**（Anubis，`HTTP 200` 但正文是 challenge）；`mila.quebec/en/directory/yoshua-bengio` `200` / 209,040 B 只有**媒体联系人** `medias@mila.quebec`，**非本人邮箱**）⇒ **不猜、不发信** |
 | 主页 | <https://yoshuabengio.org/>（`200` / 48,108 B）· Mila 目录页（`200`） |
 | X 账号 | **@Yoshua_Bengio**（核验：Mila 目录页 `href="https://x.com/yoshua_bengio?lang=en"` + `x.com/Yoshua_Bengio` 页面 `og:title` = `Yoshua Bengio (@Yoshua_Bengio) on X`、bio 自述 `Turing Award recipient ... @UMontreal, @LawZero_ & @Mila_Quebec`） |
@@ -4779,7 +4780,7 @@
 |:--|:--|
 | 姓名 | Jia Deng 邓嘉（拼音姓名族属 ⇒ 中文发信） |
 | 机构 | **Princeton University**（ILSVRC 二作；本人主页 `cs.princeton.edu/~jiadeng/` 现行在岗） |
-| 代表论文 | **ImageNet Large Scale Visual Recognition Challenge**（`1409.0575`，B 轨 #338，二作）· ImageNet: A Large-Scale Hierarchical Image Database（**#1113**，CVPR 2009 pp.248–255，一作） |
+| 代表论文 | **ImageNet Large Scale Visual Recognition Challenge**（`1409.0575`，B 轨 #338，二作）· ImageNet: A Large-Scale Hierarchical Image Database（**#1113**，CVPR 2009 pp.248–255，一作）· **CornerNet: Detecting Objects as Paired Keypoints（#1345 末位；ECCV 2018 pp.765–781，arXiv:1808.01244v2）** |
 | 邮箱 | **jiadeng@princeton.edu**（来源：本人主页 `https://www.cs.princeton.edu/~jiadeng/` `200` / 5,495 B，页内 JS `showemail('princeton.edu','jiadeng')` 明文可还原，非图片混淆） |
 | 主页 | <https://www.cs.princeton.edu/~jiadeng/>（`200` / 5,495 B） |
 | X 账号 | **未找到**（主页本轮未见 X 链接；🚫 不猜 handle） |
@@ -14480,7 +14481,7 @@
 |:--|:--|
 | 姓名 | Pascal Vincent（`语言=法文称谓+英文正文(判据=法语姓名族属 + 加拿大法语机构；未发信)`） |
 | 机构 | **Université de Montréal**（论文时；现况本轮未逐字核） |
-| 代表论文 | A Neural Probabilistic Language Model（**#882**，JMLR 3:1137–1155，2003，三作）· **Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture（I-JEPA）**（**#1133** 五作；CVPR 2023 pp.15619–15629，arXiv:2301.08243v3） |
+| 代表论文 | A Neural Probabilistic Language Model（**#882**，JMLR 3:1137–1155，2003，三作）· **Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture（I-JEPA）**（**#1133** 五作；CVPR 2023 pp.15619–15629，arXiv:2301.08243v3）· **Stacked Denoising Autoencoders（#1346 一作；JMLR 11(110):3371–3408，2010）** |
 | 邮箱 | 未核（本人旧页 `https://www.iro.umontreal.ca/~vincentp/` 返回 Anubis 反爬挑战页，无 A 级明文现行邮箱；论文 PDF 内 `vincentp@iro.umontreal.ca` 为旧地址，**不据 PDF 邮箱发送**） |
 | 主页 | 未取到可读个人页（反爬 challenge） |
 | X 账号 | 未找到 X（不猜） |
@@ -21718,7 +21719,7 @@
 |:--|:--|
 | 姓名 | Hugo Larochelle（`语言=法语称谓问候 + 英文正文(判据=法语姓名族属 + 加拿大 Université de Sherbrooke；未发信)`） |
 | 机构 | Université de Sherbrooke, Canada（论文时） |
-| 代表论文 | Practical Bayesian Optimization of Machine Learning Algorithms（**#1040** 二作）· **Domain-Adversarial Training of Neural Networks（#1193，五作；arXiv:1505.07818v4 / JMLR 2016）** |
+| 代表论文 | Practical Bayesian Optimization of Machine Learning Algorithms（**#1040** 二作）· **Domain-Adversarial Training of Neural Networks（#1193，五作；arXiv:1505.07818v4 / JMLR 2016）**· **Stacked Denoising Autoencoders（#1346 二作；JMLR 11(110):3371–3408，2010）** |
 | 邮箱 | 未找到 A 级现行明文页 ⇒ 只建档 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -39431,3 +39432,159 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**CLIPort**（语义-空间双流 + 语言条件操作）→ serves **harness / vision / data / pretrain / zhulong / designflow / posttrain / SLM**；未发信：PDF 有旧明文邮箱 + 无 xianlun 中文版（`/abs/2109.12098v1`–`v5` 404 已核）⇒ 只建档。 |
+
+### 2954. Philipp Fischer（待跟踪（只建档）· FlowNet #1344 一作/共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Philipp Fischer（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + 德国弗赖堡/慕尼黑机构)；未发信`） |
+| 机构 | 论文时 University of Freiburg〔PDF 首页〕；现况未核 |
+| 代表论文 | FlowNet: Learning Optical Flow with Convolutional Networks（**#1344** 一作/共同一作〔与 Alexey Dosovitskiy 共同一作 ‡〕（共 9 位）；ICCV 2015 pp.2758–2766，arXiv:1504.06852v2） |
+| 邮箱 | PDF 首页明文 `fischer@cs.uni-freiburg.de`（旧邮箱，仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**FlowNet**（端到端光流 CNN + correlation layer + Flying Chairs 合成数据）→ serves **vision / data / zhulong / pretrain / harness / posttrain / SLM**；未发信：PDF 有旧明文邮箱 + 无 xianlun 中文版（`/abs/1504.06852v1`、`v2` 404 已核）⇒ 只建档。 |
+
+### 2955. Alexey Dosovitskiy（待跟踪（只建档）· FlowNet #1344 二作/共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alexey Dosovitskiy（`语言=俄文称谓问候+英文正文(判据=俄语姓名族属 + 德国弗赖堡/慕尼黑机构)；未发信`） |
+| 机构 | 论文时 University of Freiburg〔PDF 首页〕；现况未核 |
+| 代表论文 | FlowNet: Learning Optical Flow with Convolutional Networks（**#1344** 二作/共同一作〔与 Philipp Fischer 共同一作 ‡〕（共 9 位）；ICCV 2015 pp.2758–2766，arXiv:1504.06852v2） |
+| 邮箱 | PDF 首页明文 `dosovits@cs.uni-freiburg.de`（旧邮箱，仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**FlowNet**（端到端光流 CNN + correlation layer + Flying Chairs 合成数据）→ serves **vision / data / zhulong / pretrain / harness / posttrain / SLM**；未发信：PDF 有旧明文邮箱 + 无 xianlun 中文版（`/abs/1504.06852v1`、`v2` 404 已核）⇒ 只建档。 |
+
+### 2956. Eddy Ilg（待跟踪（只建档）· FlowNet #1344 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Eddy Ilg（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + 德国弗赖堡机构)；未发信`） |
+| 机构 | 论文时 University of Freiburg〔PDF 首页〕；现况未核 |
+| 代表论文 | FlowNet: Learning Optical Flow with Convolutional Networks（**#1344** 三作（共 9 位）；ICCV 2015 pp.2758–2766，arXiv:1504.06852v2） |
+| 邮箱 | PDF 首页明文 `ilg@cs.uni-freiburg.de`（旧邮箱，仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**FlowNet**（端到端光流 CNN + correlation layer + Flying Chairs 合成数据）→ serves **vision / data / zhulong / pretrain / harness / posttrain / SLM**；未发信：PDF 有旧明文邮箱 + 无 xianlun 中文版（`/abs/1504.06852v1`、`v2` 404 已核）⇒ 只建档。 |
+
+### 2957. Philip Häusser（待跟踪（只建档）· FlowNet #1344 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Philip Häusser（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + 德国慕尼黑机构)；未发信`） |
+| 机构 | 论文时 Technical University of Munich〔PDF 首页〕；现况未核 |
+| 代表论文 | FlowNet: Learning Optical Flow with Convolutional Networks（**#1344** 四作（共 9 位）；ICCV 2015 pp.2758–2766，arXiv:1504.06852v2） |
+| 邮箱 | PDF 首页明文 `haeusser@cs.tum.edu`（旧邮箱，仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**FlowNet**（端到端光流 CNN + correlation layer + Flying Chairs 合成数据）→ serves **vision / data / zhulong / pretrain / harness / posttrain / SLM**；未发信：PDF 有旧明文邮箱 + 无 xianlun 中文版（`/abs/1504.06852v1`、`v2` 404 已核）⇒ 只建档。 |
+
+### 2958. Caner Hazırbaş（待跟踪（只建档）· FlowNet #1344 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Caner Hazırbaş（`语言=英文(判据=土耳其姓名族属；非表内语言→英文兜底 + 德国慕尼黑机构)；未发信`） |
+| 机构 | 论文时 Technical University of Munich〔PDF 首页〕；现况未核 |
+| 代表论文 | FlowNet: Learning Optical Flow with Convolutional Networks（**#1344** 五作（共 9 位）；ICCV 2015 pp.2758–2766，arXiv:1504.06852v2） |
+| 邮箱 | PDF 首页明文 `hazirbas@cs.tum.edu`（旧邮箱，仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**FlowNet**（端到端光流 CNN + correlation layer + Flying Chairs 合成数据）→ serves **vision / data / zhulong / pretrain / harness / posttrain / SLM**；未发信：PDF 有旧明文邮箱 + 无 xianlun 中文版（`/abs/1504.06852v1`、`v2` 404 已核）⇒ 只建档。 |
+
+### 2959. Vladimir Golkov（待跟踪（只建档）· FlowNet #1344 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Vladimir Golkov（`语言=俄文称谓问候+英文正文(判据=俄语姓名族属 + 德国慕尼黑机构)；未发信`） |
+| 机构 | 论文时 Technical University of Munich〔PDF 首页〕；现况未核 |
+| 代表论文 | FlowNet: Learning Optical Flow with Convolutional Networks（**#1344** 六作（共 9 位）；ICCV 2015 pp.2758–2766，arXiv:1504.06852v2） |
+| 邮箱 | PDF 首页明文 `golkov@cs.tum.edu`（旧邮箱，仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**FlowNet**（端到端光流 CNN + correlation layer + Flying Chairs 合成数据）→ serves **vision / data / zhulong / pretrain / harness / posttrain / SLM**；未发信：PDF 有旧明文邮箱 + 无 xianlun 中文版（`/abs/1504.06852v1`、`v2` 404 已核）⇒ 只建档。 |
+
+### 2960. Patrick van der Smagt（待跟踪（只建档）· FlowNet #1344 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Patrick van der Smagt（`语言=荷兰文称谓问候+英文正文(判据=荷兰语姓名族属〔van der Smagt〕 + 德国慕尼黑机构)；未发信`） |
+| 机构 | 论文时 Technical University of Munich〔PDF 首页〕；现况未核 |
+| 代表论文 | FlowNet: Learning Optical Flow with Convolutional Networks（**#1344** 七作（共 9 位）；ICCV 2015 pp.2758–2766，arXiv:1504.06852v2） |
+| 邮箱 | PDF 首页明文 `smagt@brml.org`（旧邮箱，仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**FlowNet**（端到端光流 CNN + correlation layer + Flying Chairs 合成数据）→ serves **vision / data / zhulong / pretrain / harness / posttrain / SLM**；未发信：PDF 有旧明文邮箱 + 无 xianlun 中文版（`/abs/1504.06852v1`、`v2` 404 已核）⇒ 只建档。 |
+
+### 2961. Daniel Cremers（待跟踪（只建档）· FlowNet #1344 八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Daniel Cremers（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + 德国慕尼黑机构)；未发信`） |
+| 机构 | 论文时 Technical University of Munich〔PDF 首页〕；现况未核 |
+| 代表论文 | FlowNet: Learning Optical Flow with Convolutional Networks（**#1344** 八作（共 9 位）；ICCV 2015 pp.2758–2766，arXiv:1504.06852v2） |
+| 邮箱 | PDF 首页明文 `cremers@tum.de`（旧邮箱，仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**FlowNet**（端到端光流 CNN + correlation layer + Flying Chairs 合成数据）→ serves **vision / data / zhulong / pretrain / harness / posttrain / SLM**；未发信：PDF 有旧明文邮箱 + 无 xianlun 中文版（`/abs/1504.06852v1`、`v2` 404 已核）⇒ 只建档。 |
+
+### 2962. Thomas Brox（待跟踪（只建档）· FlowNet #1344 九作/末位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Thomas Brox（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + 德国弗赖堡机构)；未发信`） |
+| 机构 | 论文时 University of Freiburg〔PDF 首页〕；现况未核 |
+| 代表论文 | FlowNet: Learning Optical Flow with Convolutional Networks（**#1344** 九作/末位（共 9 位）；ICCV 2015 pp.2758–2766，arXiv:1504.06852v2） |
+| 邮箱 | PDF 首页明文 `brox@cs.uni-freiburg.de`（旧邮箱，仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**FlowNet**（端到端光流 CNN + correlation layer + Flying Chairs 合成数据）→ serves **vision / data / zhulong / pretrain / harness / posttrain / SLM**；未发信：PDF 有旧明文邮箱 + 无 xianlun 中文版（`/abs/1504.06852v1`、`v2` 404 已核）⇒ 只建档。 |
+
+### 2963. Hei Law（待跟踪（只建档）· CornerNet #1345 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hei Law（`语言=中文(判据=粤语拼音姓名族属〔Hei Law〕 + 美国 Princeton 机构)；未发信`） |
+| 机构 | 论文时 Princeton University〔PDF 首页〕；现况未核（OpenAlex 记 University of Michigan，未逐字核） |
+| 代表论文 | CornerNet: Detecting Objects as Paired Keypoints（**#1345** 一作（共 2 位）；ECCV 2018 pp.765–781，arXiv:1808.01244v2） |
+| 邮箱 | PDF 首页明文 `heilaw@cs.princeton.edu`（旧邮箱，仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**CornerNet**（无锚框成对关键点检测 + corner pooling + hourglass）→ serves **vision / harness / zhulong / data / designflow / pretrain / SLM**；未发信：PDF 有旧明文邮箱 + 无 xianlun 中文版（`/abs/1808.01244v1`、`v2` 404 已核）⇒ 只建档。 |
+
+### 2964. Isabelle Lajoie（待跟踪（只建档）· Stacked Denoising Autoencoders #1346 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Isabelle Lajoie（`语言=法文称谓问候+英文正文(判据=法语姓名族属 + 加拿大 Université de Montréal)；未发信`） |
+| 机构 | 论文时 Université de Montréal〔PDF 首页〕；现况未核 |
+| 代表论文 | Stacked Denoising Autoencoders: Learning Useful Representations in a Deep Network with a Local Denoising Criterion（**#1346** 三作（共 5 位）；JMLR 11(110):3371–3408，2010） |
+| 邮箱 | PDF 首页明文 `ISABELLE.LAJOIE.1@UMONTREAL.CA`（旧邮箱，仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**Stacked Denoising Autoencoders**（去噪准则 + 逐层堆叠预训练）→ serves **pretrain / data / zhulong / SLM / posttrain / harness / vision**；未发信：PDF 有旧明文邮箱 + 无 arXiv/xianlun 中文版 ⇒ 只建档。 |
+
+### 2965. Pierre-Antoine Manzagol（待跟踪（只建档）· Stacked Denoising Autoencoders #1346 五作/末位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Pierre-Antoine Manzagol（`语言=法文称谓问候+英文正文(判据=法语姓名族属 + 加拿大 Université de Montréal)；未发信`） |
+| 机构 | 论文时 Université de Montréal〔PDF 首页〕；现况未核 |
+| 代表论文 | Stacked Denoising Autoencoders: Learning Useful Representations in a Deep Network with a Local Denoising Criterion（**#1346** 五作/末位（共 5 位）；JMLR 11(110):3371–3408，2010） |
+| 邮箱 | PDF 首页明文 `PIERRE-ANTOINE.MANZAGOL@UMONTREAL.CA`（旧邮箱，仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**Stacked Denoising Autoencoders**（去噪准则 + 逐层堆叠预训练）→ serves **pretrain / data / zhulong / SLM / posttrain / harness / vision**；未发信：PDF 有旧明文邮箱 + 无 arXiv/xianlun 中文版 ⇒ 只建档。 |
