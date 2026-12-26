@@ -3,9 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [06:42] **wake3260 · 心跳 · 三任务全健康推进**: GRPO-800upd L2 gsm8k eval RUNNING(PID 2949376, 47min wall, model loaded 06:02, NemotronH CPU ref-kernel 极慢无 mamba_ssm/causal_conv1d, results.jsonl 仍空, 预计需数小时); code-SFT GPU5 PID 1441247 **step6750/9062(74.5%)** loss=0.26 14.8s/step ETA~Dec27 17:00; 600k SFT GPU6 PID 1442451 **step7970/9247(86.2%)** loss=0.21 12.5s/step ETA~Dec27 12:00; 3 个 L2 wait 脚本活(2949400/2949417); relay 活(PID 1969246, RUN_ID 372); vision.17 活(GPU7 100% util 22GB); GPU4 空闲(CPU-only eval); inbox 无新可执行令(RUN_ID 372=600k notice 已知). **下一步**: 等 GRPO-800upd L2 六集完→汇总; 等 600k-SFT(~12:00)/code-SFT(~17:00)完→各自 L2 eval 自动触发。
+> [07:08] **wake3261 · 心跳 + 修复 L2 wait 脚本 nice 语法 bug**: GRPO-800upd L2 gsm8k eval RUNNING(PID 2949376, ~1h12m, CPU NemotronH 极慢, results 仍空); code-SFT GPU5 step6840/9062(**75.5%**) loss=0.26 14.8s/step ETA~12:50; 600k SFT GPU6 step8080/9247(**87.4%**) loss=0.30 12.5s/step ETA~09:25; relay 活(PID 1969246, RUN_ID 372); vision.17 活(GPU7 100%); GPU4 空闲; inbox 无新令. **修复**: GRPO-800 L2 wait 脚本有 `nice -n 19 OMP_NUM_THREADS=4 python3` bug→OMP 被当命令名→6 集全失败; 600k-SFT waiter 同 bug. 已杀 3 个重复/buggy waiter(2357351/2949400/2949417)+1 buggy 600k waiter(2357402), 起了 2 个修复版: `/tmp/wait_grpo800_remaining_l2.sh`(PID 2996983, 等 gsm8k 完→跑剩 5 集)+`/tmp/wait_600k_sft_l2_fixed.sh`(PID 2996982, 等 600k SFT 完→跑 6 集). code-SFT waiter(1670183)语法正确(env vars before nice)无需修. **下一步**: 等 GRPO-800 六集完→汇总; 等 600k-SFT(~09:25)/code-SFT(~12:50)完→各自 L2 eval 自动触发.
 
-> 📦 **wake3258（2026-12-27 06:25 · 心跳 · 已归档）**：GRPO-800upd L2 gsm8k RUNNING(29min); code-SFT 73.7%; 600k SFT 85.2%; relay 活; vision.17 活; 无新令。
+> 📦 **wake3260（2026-12-27 06:42 · 心跳 · 已归档）**：GRPO-800upd L2 gsm8k RUNNING(47min); code-SFT 74.5%; 600k SFT 86.2%; 3 个 L2 wait 脚本活(含 buggy); relay 活; vision.17 活; 无新令。
 > 📦 **wake3257（2026-12-27 06:13 · 心跳 · 已归档）**：GRPO-800upd L2 gsm8k RUNNING(17min); code-SFT 73.2%; 600k SFT 84.7%; relay 活; vision.17 活; 无新令。
 > 📦 **wake3256（2026-12-27 06:07 · 心跳 · 已归档）**：GRPO-800upd L2 gsm8k RUNNING(12min in); code-SFT 72.8%; 600k SFT 84.4%; relay 活; vision.17 活; 无新令。
 
