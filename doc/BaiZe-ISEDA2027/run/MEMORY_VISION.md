@@ -1,6 +1,6 @@
   WAITING: 0
 
-> 🚀 opencode session 2026-12-26 23:29 · **600k+RiCEViT MLLM · Stage 1 ✅ · Stage 1.5 训练中 step 19900/59000 (33.7%) · 2.2 samples/s · loss ~1.1-2.7 · checkpoint-18000 已存 · 偶发 OOM warning 非致命(~0.2% skip) · pipeline 自主运行 · ETA ~Dec 28 03:00**：
+> 🚀 opencode session 2026-12-27 00:0x · **600k+RiCEViT MLLM · Stage 1 ✅ · Stage 1.5 训练中 step 21350/59000 (36.2%) · 2.2 samples/s · loss ~1.3-2.7 · checkpoint-20000 已存 · 偶发 OOM warning 非致命(~0.2% skip) · pipeline 自主运行 · ETA ~Dec 28 03:00**：
 > **用户令 (12-26)**：将 baize2b MLLM 流水线的视觉编码器从 SigLIP 替换为 RiCEViT，评测集切换为 ChartQA/DocVQA/MMMU/MME/OCRBench/WaveView，与 600k+SigLIP 对比。
 > **RiCEViT**：`rice-vit-large-patch14-560` (MLCDVisionModel, hidden=1024, 1601 tokens, 24层, 560px) vs SigLIP (hidden=1152, 729 tokens, 384px)。RiCEViT 更多 token → 训练速度 ~2.2 samples/s（vs SigLIP ~3.8）。
 > **Stage 1 ✅ 完成**：11994 steps, avg loss 3.8950, 5694s (~1.6h)。ckpt: `stage1.0_final/checkpoint-11994/projector.pt`。
