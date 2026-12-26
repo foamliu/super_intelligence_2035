@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-26 21:0x · r577 · 21:00 时窗）**：作者 **2885** 人（编号最大 **2885**，本轮 **+89**：`#1326 Align your Latents（Video LDM）` → 新 **Huan Ling #2797 / Seung Wook Kim #2798 / Sanja Fidler #2799 / Karsten Kreis #2800**（4；NVIDIA / Vector Institute / University of Toronto；只建档；既有 **Andreas Blattmann #2615 / Robin Rombach #443 / Tim Dockhorn #2616** 增补 #1326 代表作）；`#1327 Kosmos-2` → 新 **Zhiliang Peng #2801**（1；Microsoft Research；只建档；既有 **Wenhui Wang #354 / Li Dong #485 / Yaru Hao #2681 / Shaohan Huang #2680 / Shuming Ma #140 / Furu Wei #139** 增补 #1327 代表作）；`#1328 DeepSeek LLM` → 新 **Xiao Bi #2802 … Yuheng Zou #2885**（84；DeepSeek-AI；只建档；既有 **Daya Guo #240 / Peiyi Wang #241** 增补 #1328 代表作；⚠️ Xiaodong Liu #2833 与 #1905〔UniLM/Microsoft〕、Yao Zhao #2881 与 #2557〔PEGASUS/Google〕同名不同人，未合并）；均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-26 20:0x · r576 · 20:00 时窗）**：作者 **2796** 人（编号最大 **2796**，本轮 **+3**：`#1323 SPP-net` → 0 新（既有 **Kaiming He #24 / Xiangyu Zhang #1634 / Shaoqing Ren #491 / Jian Sun #1635** 增补 #1323 代表作）；`#1324 MixMatch` → **Nicolas Papernot #2794 / Avital Oliver #2795**（2；论文时 Google Research〔PDF 首页〕；只建档；既有 **David Berthelot #1918 / Nicholas Carlini #1754 / Ian Goodfellow #98 / Colin Raffel #88** 增补 #1324 代表作）；`#1325 ByT5` → **Sharan Narang #2796**（1；论文时 Google Research〔PDF 首页〕；只建档；既有 **Linting Xue #1923 / Aditya Barua #1927 / Noah Constant #1924 / Rami Al-Rfou #1668 / Mihir Sanjay Kale #1925（本论文署名 Mihir Kale）/ Adam Roberts #1758 / Colin Raffel #88** 增补 #1325 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-26 19:0x · r575 · 19:00 时窗）**：作者 **2793** 人（编号最大 **2793**，本轮 **+20**：`#1320 DeepNet` → **Hongyu Wang #2774 / Dongdong Zhang #2775**（2；论文时 Microsoft Research / UCAS〔PDF 首页；OpenAlex〕；只建档；既有 **Shuming Ma #140 / Li Dong #485 / Shaohan Huang #2680 / Furu Wei #139** 增补 #1320 代表作）；`#1321 BYOL` → **Jean-Bastien Grill #2776 / Florent Altché #2777 / Corentin Tallec #2778 / Pierre H. Richemond #2779 / Elena Buchatskaya #2780 / Carl Doersch #2781 / Bernardo Avila Pires #2782 / Zhaohan Daniel Guo #2783 / Mohammad Gheshlaghi Azar #2784 / Bilal Piot #2785 / Rémi Munos #2786 / Michal Valko #2787**（12；论文时 DeepMind / Imperial College London〔PDF 首页；OpenAlex〕；只建档；既有 **Florian Strub #2559 / Koray Kavukcuoglu #31** 增补 #1321 代表作）；`#1322 LLMCompiler` → **Sehoon Kim #2788 / Suhong Moon #2789 / Ryan Tabrizi #2790 / Nicholas Lee #2791 / Michael W. Mahoney #2792 / Amir Gholami #2793**（6；论文时 UC Berkeley / ICSI / LBNL〔PDF 首页；OpenAlex〕；只建档；既有 **Kurt Keutzer #753** 增补 #1322 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-26 18:0x · r574 · 18:00 时窗）**：作者 **2773** 人（编号最大 **2773**，本轮 **+27**：`#1317 KAN` → **Ziming Liu #2747 / Yixuan Wang #2748 / Sachin Vaidya #2749 / Fabian Ruehle #2750 / James Halverson #2751 / Marin Soljačić #2752 / Thomas Y. Hou #2753 / Max Tegmark #2754**（8；论文时 MIT / Caltech / Northeastern / NSF AI Institute〔PDF 首页〕；只建档）；`#1318 GLM-130B` → **Zhengxiao Du #2755 / Zihan Wang #2756 / Hanyu Lai #2757 / Zhuoyi Yang #2758 / Yifan Xu #2759 / Wendi Zheng #2760 / Xiao Xia #2761 / Weng Lam Tam #2762 / Zixuan Ma #2763 / Yufei Xue #2764 / Jidong Zhai #2765 / Wenguang Chen #2766 / Peng Zhang #2767**（13；论文时 Tsinghua University / Zhipu.AI〔PDF 首页〕；只建档；既有 **Aohan Zeng #546 / Xiao Liu #2633 / Ming Ding #547 / Yuxiao Dong #2637 / Jie Tang #304・#414** 增补 #1318 代表作）；`#1319 LeanDojo` → **Kaiyu Yang #2768 / Aidan M. Swope #2769 / Rahul Chalamala #2770 / Peiyang Song #2771 / Shixing Yu #2772 / Saad Godil #2773**（6；论文时 Caltech / NVIDIA / MIT / UC Santa Barbara / UT Austin〔PDF 首页〕；只建档；既有 **Alex Gu #177・#2431 / Ryan Prenger #646 / Anima Anandkumar #129** 增补 #1319 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
@@ -2622,7 +2623,7 @@
 |:--|:--|
 | 姓名 | Furu Wei（韦福如；中文姓名族属 ⇒ 中文） |
 | 机构 | **Microsoft Research**（论文 `⋄` 通讯作者；论文脚注：F. Wei 等 with Microsoft Research） |
-| 代表论文 | The Era of 1-bit LLMs（BitNet b1.58，arXiv `2402.17764`，**通讯作者**，B 轨 #144）· **BEiT: BERT Pre-Training of Image Transformers**（arXiv `2106.08254`，**末位作者**，B 轨 **#518**，2026-11-30 补录）· Unified Language Model Pre-training for Natural Language Understanding and Generation（**#1138** 共同一作；NeurIPS 2019，arXiv:1905.03197v3）· 长期负责 Microsoft Research 的 NLP / 大模型研究线 | · Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers（**#1306** 十三作/末位；IEEE TASLP 2025，arXiv:2301.02111v1）· Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 十八作/通讯；NeurIPS 2023，arXiv:2302.14045v2） · DeepNet: Scaling Transformers to 1,000 Layers（**#1320** 末作/通讯 †；TPAMI 2024，arXiv:2203.00555v1） |
+| 代表论文 | The Era of 1-bit LLMs（BitNet b1.58，arXiv `2402.17764`，**通讯作者**，B 轨 #144）· **BEiT: BERT Pre-Training of Image Transformers**（arXiv `2106.08254`，**末位作者**，B 轨 **#518**，2026-11-30 补录）· Unified Language Model Pre-training for Natural Language Understanding and Generation（**#1138** 共同一作；NeurIPS 2019，arXiv:1905.03197v3）· 长期负责 Microsoft Research 的 NLP / 大模型研究线 | · Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers（**#1306** 十三作/末位；IEEE TASLP 2025，arXiv:2301.02111v1）· Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 十八作/通讯；NeurIPS 2023，arXiv:2302.14045v2） · DeepNet: Scaling Transformers to 1,000 Layers（**#1320** 末作/通讯 †；TPAMI 2024，arXiv:2203.00555v1） · **Kosmos-2: Grounding Multimodal Large Language Models to the World（#1327 七作〔末位/通讯〕；ICLR 2024，arXiv:2306.14824v3）** |
 | 邮箱 | **fuwei@microsoft.com**（来源：本人主页 `https://thegenerality.com/`，实测 `HTTP 200` / 10,937 B，`<title>Furu Wei's Homepage</title>`，明文出现 **4 次**） |
 | 主页 | <https://thegenerality.com/>（`200` / 10,937 B） |
 | X 账号 | **未找到 X**（`x.com/furuwei` 实测 **`404`**；不尝试其它拼写猜测） |
@@ -2635,7 +2636,7 @@
 |:--|:--|
 | 姓名 | Shuming Ma（中文姓名族属 ⇒ 若发信应用中文） |
 | 机构 | **Microsoft Research**（BitNet b1.58 一作；论文脚注：S. Ma 等 with Microsoft Research） |
-| 代表论文 | The Era of 1-bit LLMs（BitNet b1.58，arXiv `2402.17764`，**一作**，B 轨 #144） | · Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 六作/共同一作；NeurIPS 2023，arXiv:2302.14045v2） · DeepNet: Scaling Transformers to 1,000 Layers（**#1320** 共同一作 ∗；TPAMI 2024，arXiv:2203.00555v1） |
+| 代表论文 | The Era of 1-bit LLMs（BitNet b1.58，arXiv `2402.17764`，**一作**，B 轨 #144） | · Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 六作/共同一作；NeurIPS 2023，arXiv:2302.14045v2） · DeepNet: Scaling Transformers to 1,000 Layers（**#1320** 共同一作 ∗；TPAMI 2024，arXiv:2203.00555v1） · **Kosmos-2: Grounding Multimodal Large Language Models to the World（#1327 六作；ICLR 2024，arXiv:2306.14824v3）** |
 | 邮箱 | **未找到**（个人站 `shumingma.com` 实测 `HTTP 200` / 9,464 B，页内无 `mailto:`、无明文邮箱 ⇒ **不猜地址**；论文 PDF 亦无作者邮箱） |
 | 主页 | <https://shumingma.com/>（`200` / 9,464 B） |
 | X 账号 | **未找到 X**（`x.com/shumingma` 虽 `200`，但 `og:title` = `Shu Ming Ma (@shumingma)`、`og:description` = **6 followers · 538 following · Oakland, CA**，与论文作者身份不符 ⇒ **不登记**，与「不猜 handle」纪律一致） |
@@ -3945,7 +3946,7 @@
 |:--|:--|
 | 姓名 | Daya Guo / 郭达雅（中文姓名族属 ⇒ 若发信应用**中文全文**） |
 | 机构 | **DeepSeek**（DeepSeek-Coder 一作；本人主页自述 `AI Researcher in DeepSeek` 2023-07 至 2026-04，此前中山大学博士 + MSRA 联合培养） |
-| 代表论文 | **DeepSeek-Coder**（`2401.14196`，B 轨 #258 一作）· DeepSeek-R1（`2501.12948`，已收 B 轨）· GraphCodeBERT（**#1137** 一作；ICLR 2021，arXiv:2009.08366v4）· **CodeBERT: A Pre-Trained Model for Programming and Natural Languages**（**#1174** 共同一作/二作；Findings of EMNLP 2020，arXiv:2002.08155v4） |
+| 代表论文 | **DeepSeek-Coder**（`2401.14196`，B 轨 #258 一作）· DeepSeek-R1（`2501.12948`，已收 B 轨）· GraphCodeBERT（**#1137** 一作；ICLR 2021，arXiv:2009.08366v4）· **CodeBERT: A Pre-Trained Model for Programming and Natural Languages**（**#1174** 共同一作/二作；Findings of EMNLP 2020，arXiv:2002.08155v4） · **DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（#1328 第 16 位共作〔共 86 位〕；arXiv:2401.02954v1）** |
 | 邮箱 | **guody5@mail2.sysu.edu.cn** / **A**（本人主页 `https://guoday.github.io/` 页内 `mailto:` 明文，2026-11-19 实测 `200` / 74,157 B） |
 | 主页 | <https://guoday.github.io/>（`200` / 74,157 B） |
 | X 账号 | **未找到**（页内无 `x.com` / `twitter.com` 链接） |
@@ -3958,7 +3959,7 @@
 |:--|:--|
 | 姓名 | Peiyi Wang / 王培懿（中文姓名族属 ⇒ 若发信应用**中文全文**） |
 | 机构 | **北京大学**计算机学院（博士 2020–2025，OpenReview 档案）；论文署名单位含「多媒体信息处理国家重点实验室」与 DeepSeek-AI |
-| 代表论文 | **Math-Shepherd**（`2312.08935`，B 轨 #259 一作）· Math-Minos 等 |
+| 代表论文 | **Math-Shepherd**（`2312.08935`，B 轨 #259 一作）· Math-Minos 等 · **DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（#1328 第 56 位共作〔共 86 位〕；arXiv:2401.02954v1）** |
 | 邮箱 | **未找到可核现行地址**（`api.github.com/users/Wangpeiyi9979` 的 `email` = `null`；Google Scholar 仅显示 `stu.pku.edu.cn` 域名，**非完整地址**）⇒ 🚫 不猜 |
 | 主页 | **未找到**（`wangpeiyi9979.github.io` / `peiyiwang.github.io` 均 `404`） |
 | X 账号 | **未找到** |
@@ -5378,7 +5379,7 @@
 |:--|:--|
 | 姓名 | Wenhui Wang 王文辉（`语言=中文(判据=拼音姓名族属可还原中文名 + 中文教育 / 机构背景；🚫 未因论文英文、微软美国机构判英文)`） |
 | 机构 | **Microsoft Research**（论文署名；MSR 官方人员页 `https://www.microsoft.com/en-us/research/people/wenwan/` `HTTP 200` / 170,385 B 当前在册） |
-| 代表论文 | **MiniLM: Deep Self-Attention Distillation for Task-Agnostic Compression of Pre-Trained Transformers**（`2002.10957`，B 轨 #388，一作）· Unified Language Model Pre-training for Natural Language Understanding and Generation（**#1138** 三作 / 共同一作；NeurIPS 2019，arXiv:1905.03197v3） | · Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 三作/共同一作；NeurIPS 2023，arXiv:2302.14045v2） |
+| 代表论文 | **MiniLM: Deep Self-Attention Distillation for Task-Agnostic Compression of Pre-Trained Transformers**（`2002.10957`，B 轨 #388，一作）· Unified Language Model Pre-training for Natural Language Understanding and Generation（**#1138** 三作 / 共同一作；NeurIPS 2019，arXiv:1905.03197v3） | · Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 三作/共同一作；NeurIPS 2023，arXiv:2302.14045v2） · **Kosmos-2: Grounding Multimodal Large Language Models to the World（#1327 二作〔共同一作〕；ICLR 2024，arXiv:2306.14824v3）** |
 | 邮箱 | **wenwan@microsoft.com**（来源 ① MSR 官方人员页 `200` / 170,385 B，页内 `mailto:` 为十六进制实体 `&#119;e&#110;w&#097;n&#064;microsoft.com` ⇒ 解码 `wenwan@microsoft.com`；来源 ② ar5iv 全文 `200` / 319,259 B 首页作者块明文 `{wenwan,fuwei,lidong1,t-habao,nanya,mingzhou}@microsoft.com`。**两源一致，2026-11-24 18:0x 复核**） |
 | 主页 | <https://www.microsoft.com/en-us/research/people/wenwan/>（`HTTP 200` / 170,385 B） |
 | X 账号 | **未找到**（MSR 人员页与论文页均无 x.com / twitter.com 外链；不猜 handle） |
@@ -6539,7 +6540,7 @@
 |:--|:--|
 | 姓名 | Robin Rombach（德文姓名族属；机构在德国 / 美国 ⇒ 按 SPEC「母语称谓 + 英文正文」可，但本轮仅建档不发） |
 | 机构 | **Black Forest Labs**（联合创始人；Latent Diffusion / Stable Diffusion 一作；VQ-GAN 二作时在 LMU Munich） |
-| 代表论文 | **Taming Transformers（VQ-GAN）**（CVPR 2021，二作，B 轨 **#476**）· Latent Diffusion（已在表内） |
+| 代表论文 | **Taming Transformers（VQ-GAN）**（CVPR 2021，二作，B 轨 **#476**）· Latent Diffusion（已在表内） · **Align your Latents: High-Resolution Video Synthesis with Latent Diffusion Models（#1326 二作〔共同一作〕；CVPR 2023，arXiv:2304.08818v2）** |
 | 邮箱 | **未定位明文**（GitHub 个人页 <https://github.com/rromb> 未公开邮箱；不绕过、不猜测 ⇒ 无 A 级，不发信） |
 | 主页 | GitHub <https://github.com/rromb>（`HTTP 200` / 176,313 B） |
 | X 账号 | **`@robrombach`**（双源：① GitHub 个人页外链 `twitter.com/robrombach`；② 代理抓 `x.com/robrombach` `200` / 198,702 B，`og:title` = `Robin Rombach (@robrombach) on X`） |
@@ -7086,7 +7087,7 @@
 |:--|:--|
 | 姓名 | Li Dong（拼音姓名可还原中文名「李东」，**汉字未核**；MSR 页与 PDF 均用 Li Dong） |
 | 机构 | **Microsoft Research（Redmond / MSRA）**（MSR 官方 people 页 + BEiT PDF 首页邮箱域 `microsoft.com`；BEiT 二作 / 共同核心作者） |
-| 代表论文 | **BEiT: BERT Pre-Training of Image Transformers**（ICLR 2022，B 轨 **#518**，arXiv `2106.08254`，**二作**）· Unified Language Model Pre-training for Natural Language Understanding and Generation（**#1138** 一作 / 共同一作；NeurIPS 2019，arXiv:1905.03197v3）· 掩码图像建模 / 视觉预训练 | · Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 二作/共同一作；NeurIPS 2023，arXiv:2302.14045v2） · DeepNet: Scaling Transformers to 1,000 Layers（**#1320** 三作；TPAMI 2024，arXiv:2203.00555v1） |
+| 代表论文 | **BEiT: BERT Pre-Training of Image Transformers**（ICLR 2022，B 轨 **#518**，arXiv `2106.08254`，**二作**）· Unified Language Model Pre-training for Natural Language Understanding and Generation（**#1138** 一作 / 共同一作；NeurIPS 2019，arXiv:1905.03197v3）· 掩码图像建模 / 视觉预训练 | · Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 二作/共同一作；NeurIPS 2023，arXiv:2302.14045v2） · DeepNet: Scaling Transformers to 1,000 Layers（**#1320** 三作；TPAMI 2024，arXiv:2203.00555v1） · **Kosmos-2: Grounding Multimodal Large Language Models to the World（#1327 三作〔共同一作〕；ICLR 2024，arXiv:2306.14824v3）** |
 | 邮箱 | **A 级** `lidong1@microsoft.com`（MSR 官方 people 页 `https://www.microsoft.com/en-us/research/people/lidong1/` 的 `mailto:` HTML 实体解码 + BEiT PDF 首页逐字，**双源一致**，2026-11-30 18:0x 复核 / 页面 173,781 B） |
 | 主页 | **MSR 官方 people 页** <https://www.microsoft.com/en-us/research/people/lidong1/>（`HTTP 200`；个人 `donglixp.github.io` 已 `404`） |
 | X 账号 | **未找到 X**（不猜） |
@@ -35024,7 +35025,7 @@
 |:--|:--|
 | 姓名 | Andreas Blattmann（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + 美国 Stability AI 机构；未发信)`） |
 | 机构 | 论文时 Stability AI, Applied Research (United States)〔PDF 首页〕；现况未核 |
-| 代表论文 | SDXL: Improving Latent Diffusion Models for High-Resolution Image Synthesis（**#1296** 四作；ICLR 2024，arXiv:2307.01952v1） |
+| 代表论文 | SDXL: Improving Latent Diffusion Models for High-Resolution Image Synthesis（**#1296** 四作；ICLR 2024，arXiv:2307.01952v1） · **Align your Latents: High-Resolution Video Synthesis with Latent Diffusion Models（#1326 一作〔共同一作〕；CVPR 2023，arXiv:2304.08818v2）** |
 | 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -35037,7 +35038,7 @@
 |:--|:--|
 | 姓名 | Tim Dockhorn（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + 美国 Stability AI 机构；未发信)`） |
 | 机构 | 论文时 Stability AI, Applied Research (United States)〔PDF 首页〕；现况未核 |
-| 代表论文 | SDXL: Improving Latent Diffusion Models for High-Resolution Image Synthesis（**#1296** 五作；ICLR 2024，arXiv:2307.01952v1） |
+| 代表论文 | SDXL: Improving Latent Diffusion Models for High-Resolution Image Synthesis（**#1296** 五作；ICLR 2024，arXiv:2307.01952v1） · **Align your Latents: High-Resolution Video Synthesis with Latent Diffusion Models（#1326 四作〔共同一作〕；CVPR 2023，arXiv:2304.08818v2）** |
 | 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -35869,7 +35870,7 @@
 |:--|:--|
 | 姓名 | Shaohan Huang（`语言=中文(判据=华人/拼音姓名族属 + Microsoft 机构；未发信)`） |
 | 机构 | 论文时 Microsoft〔PDF 首页〕；现况未核 |
-| 代表论文 | Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 一作/共同一作；NeurIPS 2023，arXiv:2302.14045v2） · DeepNet: Scaling Transformers to 1,000 Layers（**#1320** 四作；TPAMI 2024，arXiv:2203.00555v1） |
+| 代表论文 | Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 一作/共同一作；NeurIPS 2023，arXiv:2302.14045v2） · DeepNet: Scaling Transformers to 1,000 Layers（**#1320** 四作；TPAMI 2024，arXiv:2203.00555v1） · **Kosmos-2: Grounding Multimodal Large Language Models to the World（#1327 五作；ICLR 2024，arXiv:2306.14824v3）** |
 | 邮箱 | PDF 首页未见明文本人邮箱 ⇒ 只建档（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -35882,7 +35883,7 @@
 |:--|:--|
 | 姓名 | Yaru Hao（`语言=中文(判据=华人/拼音姓名族属 + Microsoft 机构；未发信)`） |
 | 机构 | 论文时 Microsoft〔PDF 首页〕；现况未核 |
-| 代表论文 | Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 四作；NeurIPS 2023，arXiv:2302.14045v2） |
+| 代表论文 | Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 四作；NeurIPS 2023，arXiv:2302.14045v2） · **Kosmos-2: Grounding Multimodal Large Language Models to the World（#1327 四作；ICLR 2024，arXiv:2306.14824v3）** |
 | 邮箱 | PDF 首页未见明文本人邮箱 ⇒ 只建档（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -37384,3 +37385,1160 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**token-free 字节级预训练 / 多语 / 大模型训练** → serves **pretrain / data / SLM / zhulong / harness**；未发信：PDF 明文为 2021/2022 旧邮箱、无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2105.13626v1` 404）⇒ 只建档。 |
+
+### 2797. Huan Ling（待跟踪（只建档）· Align your Latents #1326 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Huan Ling（`语言=中文(判据=拼音姓名族属 + 加拿大/美国机构)；未发信`） |
+| 机构 | 论文时 NVIDIA / Vector Institute / University of Toronto〔PDF 首页〕；现况未核 |
+| 代表论文 | Align your Latents: High-Resolution Video Synthesis with Latent Diffusion Models（**#1326** 三作（共同一作）；CVPR 2023，arXiv:2304.08818v2） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**Align your Latents** → serves **vision / data / pretrain / zhulong / harness**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2304.08818v1` 404）⇒ 只建档。 |
+
+### 2798. Seung Wook Kim（待跟踪（只建档）· Align your Latents #1326 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Seung Wook Kim（`语言=韩文(判据=韩文姓名族属 + 加拿大/美国机构)；未发信`） |
+| 机构 | 论文时 NVIDIA / Vector Institute / University of Toronto〔PDF 首页〕；现况未核 |
+| 代表论文 | Align your Latents: High-Resolution Video Synthesis with Latent Diffusion Models（**#1326** 五作；CVPR 2023，arXiv:2304.08818v2） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**Align your Latents** → serves **vision / data / pretrain / zhulong / harness**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2304.08818v1` 404）⇒ 只建档。 |
+
+### 2799. Sanja Fidler（待跟踪（只建档）· Align your Latents #1326 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sanja Fidler（`语言=英文(判据=塞尔维亚/南欧姓名族属 + 加拿大机构；非表内语言→英文兜底)；未发信`） |
+| 机构 | 论文时 NVIDIA / Vector Institute / University of Toronto〔PDF 首页〕；现况未核 |
+| 代表论文 | Align your Latents: High-Resolution Video Synthesis with Latent Diffusion Models（**#1326** 六作；CVPR 2023，arXiv:2304.08818v2） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**Align your Latents** → serves **vision / data / pretrain / zhulong / harness**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2304.08818v1` 404）⇒ 只建档。 |
+
+### 2800. Karsten Kreis（待跟踪（只建档）· Align your Latents #1326 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Karsten Kreis（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + 美国 NVIDIA 机构)；未发信`） |
+| 机构 | 论文时 NVIDIA〔PDF 首页〕；现况未核 |
+| 代表论文 | Align your Latents: High-Resolution Video Synthesis with Latent Diffusion Models（**#1326** 七作（末位）；CVPR 2023，arXiv:2304.08818v2） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**Align your Latents** → serves **vision / data / pretrain / zhulong / harness**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2304.08818v1` 404）⇒ 只建档。 |
+
+### 2801. Zhiliang Peng（待跟踪（只建档）· Kosmos-2 #1327 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhiliang Peng（`语言=中文(判据=拼音姓名族属 + 美国 Microsoft Research 机构)；未发信`） |
+| 机构 | 论文时 Microsoft Research〔PDF 首页〕；现况未核 |
+| 代表论文 | Kosmos-2: Grounding Multimodal Large Language Models to the World（**#1327** 一作（共同一作）；ICLR 2024，arXiv:2306.14824v3） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**Kosmos-2** → serves **vision / data / pretrain / harness / zhulong / posttrain / SLM**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2306.14824v1` 404）⇒ 只建档。 |
+
+### 2802. Xiao Bi（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xiao Bi（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 1 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2803. Deli Chen（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Deli Chen（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 2 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2804. Guanting Chen（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Guanting Chen（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 3 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2805. Shanhuang Chen（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Shanhuang Chen（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 4 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2806. Damai Dai（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Damai Dai（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 5 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2807. Chengqi Deng（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chengqi Deng（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 6 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2808. Honghui Ding（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Honghui Ding（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 7 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2809. Kai Dong（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kai Dong（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 8 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2810. Qiushi Du（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Qiushi Du（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 9 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2811. Zhe Fu（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhe Fu（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 10 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2812. Huazuo Gao（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Huazuo Gao（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 11 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2813. Kaige Gao（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kaige Gao（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 12 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2814. Wenjun Gao（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Wenjun Gao（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 13 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2815. Ruiqi Ge（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ruiqi Ge（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 14 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2816. Kang Guan（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kang Guan（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 15 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2817. Jianzhong Guo（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jianzhong Guo（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 17 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2818. Guangbo Hao（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Guangbo Hao（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 18 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2819. Zhewen Hao（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhewen Hao（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 19 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2820. Ying He（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ying He（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 20 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2821. Wenjie Hu（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Wenjie Hu（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 21 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2822. Panpan Huang（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Panpan Huang（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 22 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2823. Erhang Li（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Erhang Li（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 23 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2824. Guowei Li（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Guowei Li（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 24 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2825. Jiashi Li（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jiashi Li（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 25 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2826. Yao Li（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yao Li（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 26 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2827. Y. K. Li（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Y. K. Li（`语言=中文(判据=DeepSeek-AI 中国团队 + 缩写姓名)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 27 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2828. Wenfeng Liang（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Wenfeng Liang（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 28 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2829. Fangyun Lin（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Fangyun Lin（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 29 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2830. A. X. Liu（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | A. X. Liu（`语言=中文(判据=DeepSeek-AI 中国团队 + 缩写姓名)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 30 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2831. Bo Liu（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Bo Liu（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 31 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2832. Wen Liu（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Wen Liu（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 32 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2833. Xiaodong Liu（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xiaodong Liu（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 33 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。⚠️ 与既有 **Xiaodong Liu #1905**（UniLM / Microsoft）同名不同人，未合并。 |
+
+### 2834. Xin Liu（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xin Liu（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 34 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2835. Yiyuan Liu（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yiyuan Liu（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 35 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2836. Haoyu Lu（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Haoyu Lu（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 36 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2837. Shanghao Lu（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Shanghao Lu（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 37 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2838. Fuli Luo（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Fuli Luo（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 38 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2839. Shirong Ma（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Shirong Ma（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 39 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2840. Xiaotao Nie（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xiaotao Nie（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 40 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2841. Tian Pei（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tian Pei（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 41 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2842. Yishi Piao（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yishi Piao（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 42 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2843. Junjie Qiu（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Junjie Qiu（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 43 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2844. Hui Qu（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hui Qu（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 44 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2845. Tongzheng Ren（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tongzheng Ren（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 45 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2846. Zehui Ren（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zehui Ren（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 46 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2847. Chong Ruan（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chong Ruan（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 47 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2848. Zhangli Sha（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhangli Sha（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 48 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2849. Zhihong Shao（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhihong Shao（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 49 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2850. Junxiao Song（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Junxiao Song（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 50 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2851. Xuecheng Su（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xuecheng Su（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 51 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2852. Jingxiang Sun（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jingxiang Sun（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 52 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2853. Yaofeng Sun（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yaofeng Sun（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 53 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2854. Minghui Tang（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Minghui Tang（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 54 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2855. Bingxuan Wang（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Bingxuan Wang（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 55 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2856. Shiyu Wang（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Shiyu Wang（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 57 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2857. Yaohui Wang（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yaohui Wang（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 58 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2858. Yongji Wang（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yongji Wang（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 59 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2859. Tong Wu（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tong Wu（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 60 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2860. Y. Wu（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Y. Wu（`语言=中文(判据=DeepSeek-AI 中国团队 + 缩写姓名)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 61 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2861. Xin Xie（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xin Xie（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 62 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2862. Zhenda Xie（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhenda Xie（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 63 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2863. Ziwei Xie（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ziwei Xie（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 64 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2864. Yiliang Xiong（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yiliang Xiong（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 65 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2865. Hanwei Xu（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hanwei Xu（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 66 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2866. R. X. Xu（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | R. X. Xu（`语言=中文(判据=DeepSeek-AI 中国团队 + 缩写姓名)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 67 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2867. Yanhong Xu（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yanhong Xu（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 68 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2868. Dejian Yang（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Dejian Yang（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 69 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2869. Yuxiang You（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yuxiang You（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 70 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2870. Shuiping Yu（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Shuiping Yu（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 71 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2871. Xingkai Yu（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xingkai Yu（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 72 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2872. B. Zhang（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | B. Zhang（`语言=中文(判据=DeepSeek-AI 中国团队 + 缩写姓名)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 73 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2873. Haowei Zhang（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Haowei Zhang（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 74 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2874. Lecong Zhang（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Lecong Zhang（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 75 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2875. Liyue Zhang（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Liyue Zhang（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 76 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2876. Mingchuan Zhang（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mingchuan Zhang（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 77 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2877. Minghua Zhang（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Minghua Zhang（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 78 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2878. Wentao Zhang（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Wentao Zhang（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 79 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2879. Yichao Zhang（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yichao Zhang（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 80 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2880. Chenggang Zhao（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chenggang Zhao（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 81 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2881. Yao Zhao（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yao Zhao（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 82 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。⚠️ 与既有 **Yao Zhao #2557**（PEGASUS / Google）同名不同人，未合并。 |
+
+### 2882. Shangyan Zhou（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Shangyan Zhou（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 83 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2883. Shunfeng Zhou（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Shunfeng Zhou（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 84 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2884. Qihao Zhu（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Qihao Zhu（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 85 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2885. Yuheng Zou（待跟踪（只建档）· DeepSeek LLM #1328 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yuheng Zou（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 86 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
