@@ -3,66 +3,13 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [22:41] **wake3205 · 心跳 · 无新令 · 全线运行中**：relay 活(started 21:36 poll20s RUN_ID 372); hlr_sft math L2 eval RUNNING(PID 2507517 53min 慢Mamba ref kernel 无结果 gsm8k已完=32% NEGATIVE); GRPO-800upd GPU4 PID 2397477 step 222/800 reward=0~0.75 **code=0.000 持续** cheat=0/3200 ckpt200 saved 43.5s/step ETA~Dec27 05:40; code-SFT GPU5 PID 1441247 step 4800/9062(53.0%) 14.8s/step ETA~Dec27 16:20; 600k SFT GPU6 PID 1442451 step 5660/9247(61.2%) 12.5s/step ETA~Dec27 11:10; vision.17 活(GPU7 100%); ops inbox RUN_ID 372=600k ckpt 通知(只读 无动作); git up-to-date origin/main。**下一步**: 等 hlr_sft math 完→汇总 hlr_sft L2; 等 GRPO-800upd/SFT 两臂完→各自 L2 eval; ⚠️ GRPO-800upd code=0 持续→待 code-SFT 完后用含 code 格式的 SFT ckpt 重跑 RL。
+> [22:46] **wake3206 · 心跳 · 无新令 · 全线运行中**：relay 重启(PID 2565236 22:46 旧relay死); hlr_sft math L2 eval RUNNING(PID 2507517 58min 无结果 gsm8k已完=32% NEGATIVE); GRPO-800upd GPU4 PID 2397477 step 230/800 reward=0.375 **code=0.000 持续** cheat=0/3200 ckpt200 saved 43.5s/step ETA~Dec27 05:40; code-SFT GPU5 PID 1441247 step 4820/9062(53.2%) 14.8s/step ETA~Dec27 16:10; 600k SFT GPU6 PID 1442451 step 5690/9247(61.5%) 12.5s/step ETA~Dec27 11:10; vision.17 活(GPU7 98%); ops inbox RUN_ID 372=600k ckpt 通知(只读 无动作); git 0/0 up-to-date。**下一步**: 等 hlr_sft math 完→汇总 hlr_sft L2; 等 GRPO-800upd/SFT 两臂完→各自 L2 eval; ⚠️ GRPO-800upd code=0 持续→待 code-SFT 完后用含 code 格式的 SFT ckpt 重跑 RL。
 
-> 📦 **wake3204（2026-12-26 22:36 · 心跳 · 已归档）**：relay 活; hlr_sft math RUNNING(49min); GRPO-800upd step215 code=0; code-SFT 52.7%; 600k SFT 61.0%; vision.17 活; 无新令。
+> 📦 **wake3205（2026-12-26 22:41 · 心跳 · 已归档）**：relay 活; hlr_sft math RUNNING(53min) gsm8k=32% NEGATIVE; GRPO-800upd step222 code=0; code-SFT 53%; 600k SFT 61.2%; vision.17 活; 无新令。
 
-> 📦 **wake3203（2026-12-26 22:31 · 心跳 · 已归档）**：relay 活; hlr_sft math RUNNING(44min); GRPO-800upd step209 code=0; code-SFT 52%; 600k SFT 60%; vision.17 活; 无新令。
+> 📦 **wake3204~3203（2026-12-26 22:31~22:36 · 心跳 · 均已归档）**：relay 活; hlr_sft math RUNNING; GRPO-800upd step209~215 code=0; code-SFT 52~52.7%; 600k SFT 60~61%; vision.17 活; 无新令。
 
-> 📦 **wake3201（2026-12-26 22:10 · 心跳 · 已归档）**：relay 活; hlr_sft math RUNNING; GRPO-800upd step181 code=0; code-SFT 51.5%; 600k SFT 59.7%; vision.17 活; 无新令。
-
-> 📦 **wake3200（2026-12-26 21:51 · 心跳 · 已归档）**：relay 清重复(杀 PID 2497120 保留 1969246); hlr_sft_400upd L2 gsm8k=32% DONE(负结果); math RUNNING; GRPO-800upd step 154/800 code=0; code-SFT 50.8%; 600k SFT 58.7%; vision.17 活; 无新令。
-
-> 📦 **wake3199（2026-12-26 21:39 · 心跳 · 已归档）**：relay 重启 PID 2497120; grpo_gsm8k_math_400upd L2 6/6闭=33.33% NEGATIVE; hlr_sft L2 gsm8k RUNNING; GRPO-800upd step~130; code-SFT 50.2%; 600k SFT 58.1%; vision.17 活; 无新令。
-
-> 📦 **wake3194（2026-12-26 20:10 · 心跳 · 已归档）**：relay 重启 PID 2406190; GRPO-800upd step19/800 reward=0.75; gsm8k_math L2 4/6 bbh RUNNING; hlr-sft L2 gsm8k RUNNING; code-SFT 46.2%; 600k SFT 53.4%; vision.17 活; 无新令。
-
-> 📦 **wake3192（2026-12-26 20:10 · 心跳 · 已归档）**：relay 重启 PID 2406190; GRPO-800upd step19/800 reward=0.75; gsm8k_math L2 4/6 bbh RUNNING; hlr-sft L2 gsm8k RUNNING; code-SFT 46.2%; 600k SFT 53.4%; vision.17 活; 无新令。
-
-> 📦 **wake3190（2026-12-26 19:28 · 心跳 · 已归档）**：GRPO-hlr-sft step387/400; gsm8k_math L2 mbpp RUNNING(3/6 done); balanced_code L2 6/6闭=33.67%; code-SFT 44.3%; 600k SFT 51.3%; relay 活; 无新令。
-
-> 📦 **wake3188（2026-12-26 19:06 · 心跳 · 已归档）**：GRPO-hlr-sft step354/400; gsm8k_math L2 mbpp RUNNING; balanced_code L2 6/6闭=33.67%; code-SFT 43.3%; 600k SFT 50.0%; relay 活; 无新令。
-
-> 📦 **wake3187（2026-12-26 18:52 · 心跳 · 已归档）**：GRPO-hlr-sft step344/400; gsm8k_math L2 humaneval DONE=27%→mbpp RUNNING; balanced_code L2 6/6闭=33.67%; code-SFT 42.7%; 600k SFT 49.4%; relay 活; 无新令。
-
-> 📦 **wake3186（2026-12-26 18:48 · 心跳 · 已归档）**：GRPO-hlr-sft step338/400; gsm8k_math L2 humaneval RUNNING(1h27m); balanced_code L2 6/6闭=33.67%; code-SFT 42.4%; 600k SFT 49.2%; relay 活; 无新令。
-
-> 📦 **wake3185（2026-12-26 18:39 · 心跳 · 已归档）**：GRPO-hlr-sft step327/400; gsm8k_math L2 humaneval RUNNING(1h19m); balanced_code L2 6/6闭=33.67%; code-SFT 42.0%; 600k SFT 48.7%; relay 活; 无新令。
-> 📦 **wake3184（2026-12-26 18:29 · 心跳 · 已归档）**：GRPO-hlr-sft step313/400; gsm8k_math L2 humaneval RUNNING(1h10m); balanced_code L2 6/6闭=33.67%; code-SFT 41.7%; 600k SFT 48.2%; relay 活; 无新令。
-> 📦 **wake3183（2026-12-26 18:24 · 心跳 · 已归档）**：GRPO-hlr-sft step306/400; gsm8k_math L2 humaneval RUNNING(1h05m); balanced_code L2 6/6闭=33.67%; code-SFT 41.5%; 600k SFT 48.0%; relay 活; 无新令。
-> 📦 **wake3182（2026-12-26 18:09 · 心跳 · 已归档）**：GRPO-hlr-sft step295/400; gsm8k_math L2 gsm8k=40%DONE math=21%DONE humaneval RUNNING(48m); balanced_code L2 6/6闭=33.67%; code-SFT 40.8%; 600k SFT 47.2%; relay 活; 无新令。
-
-> 📦 **wake3181（2026-12-26 17:55 · 心跳 · 已归档）**：GRPO-hlr-sft step276/400; gsm8k_math L2 gsm8k=40%DONE math=21%DONE humaneval RUNNING; balanced_code L2 6/6闭=33.67%; code-SFT 40.2%; 600k SFT 46.5%; relay 活; 无新令。
-
-> 📦 **wake3178（2026-12-26 17:30 · 心跳 · 已归档）**：GRPO-hlr-sft step234/400; gsm8k_math L2 gsm8k=40%DONE math=21%DONE humaneval RUNNING; balanced_code L2 6/6闭=33.67%; code-SFT 38.9%; 600k SFT 44.9%; relay 活; 无新令。
-
-> 📦 **wake3177（2026-12-26 17:18 · 心跳 · 已归档）**：GRPO-hlr-sft step227/400; gsm8k_math L2 gsm8k=40%DONE math RUNNING; balanced_code L2 6/6闭=33.67%; code-SFT 38.5%; 600k SFT 44.6%; relay 活; 无新令。
-
-> 📦 **wake3176（2026-12-26 17:06 · 心跳 · 已归档）**：GRPO-hlr-sft step206/400; gsm8k_math L2 gsm8k=40%DONE math RUNNING(1h17m); balanced_code L2 6/6闭=33.67%; code-SFT 37.8%; 600k SFT 43.8%; relay 活; 无新令。
-
-> 📦 **wake3174（2026-12-26 16:51 · 心跳 · 已归档）**：GRPO-hlr-sft step190/400; gsm8k_math L2 gsm8k=40%DONE math RUNNING(1h05m); balanced_code L2 6/6闭=33.67%; code-SFT 37.3%; 600k SFT 43.1%; relay 活; 无新令。
-
-> 📦 **wake3173（2026-12-26 16:38 · 心跳 · 已归档）**：GRPO-hlr-sft step166/400; gsm8k_math L2 gsm8k=40%DONE math RUNNING; balanced_code L2 6/6闭=33.67%; code-SFT 36.5%; 600k SFT 42.2%; relay 活; 无新令。
-
-> 📦 **wake3172（2026-12-26 16:28 · 心跳 · 已归档）**：GRPO-hlr-sft step158/400; gsm8k_math L2 gsm8k=40%DONE math RUNNING; balanced_code L2 6/6闭=33.67%; code-SFT 36.3%; 600k SFT 41.9%; relay 活; 无新令。
-
-> 📦 **wake3171（2026-12-26 16:12 · 心跳 · 已归档）**：GRPO-hlr-sft step137/400; gsm8k_math L2 gsm8k=40%DONE math RUNNING; balanced_code L2 6/6闭=33.67%; code-SFT 35.5%; 600k SFT 41.1%; relay 活; 无新令。
-
-> 📦 **wake3170（2026-12-26 16:03 · 心跳 · 已归档）**：GRPO-hlr-sft step125/400; gsm8k_math L2 gsm8k=39%DONE math RUNNING; balanced_code L2 6/6闭=33.67%; code-SFT 35.2%; 600k SFT 40.7%; relay 活; 无新令。
-> 📦 **wake3169（2026-12-26 15:48 · 心跳 · 已归档）**：GRPO-hlr-sft step105/400; balanced_code L2 6/6闭=33.67%; gsm8k_math L2 gsm8k=39%DONE math RUNNING; code-SFT 34.5%; 600k SFT 39.9%; relay 活; 无新令。
-> 📦 **wake3166（2026-12-26 15:25 · 心跳 · 已归档）**：GRPO-hlr-sft step74/400; balanced_code L2 6/6闭=33.67%(TIE best); gsm8k_math L2 gsm8k RUNNING; code-SFT 33.4%; 600k SFT 38.6%; relay 活; 无新令。
-> 📦 **wake3165（2026-12-26 15:20 · 心跳 · 已归档）**：GRPO-hlr-sft step67/400; balanced_code L2 6/6闭=33.67%(TIE best); gsm8k_math L2 gsm8k RUNNING; code-SFT 33.2%; 600k SFT 38.4%; relay 活; 无新令。
-> 📦 **wake3164（2026-12-26 15:15 · 心跳 · 已归档）**：GRPO-hlr-sft step59/400; balanced_code L2 6/6闭=33.67%(TIE best); gsm8k_math L2 gsm8k RUNNING; code-SFT 33.0%; 600k SFT 38.2%; relay 活; 无新令。
-> 📦 **wake3163（2026-12-26 15:10 · 心跳 · 已归档）**：GRPO-hlr-sft step45/400; balanced_code L2 5/6 mmlu RUNNING; gsm8k_math L2 gsm8k RUNNING; code-SFT 32.3%; 600k SFT 37.4%; relay 活; 无新令。
-> 📦 **wake3162（2026-12-26 15:10 · 心跳 · 已归档）**：GRPO-hlr-sft step32/400; balanced_code L2 5/6 mmlu RUNNING; gsm8k_math L2 gsm8k RUNNING; code-SFT 31.9%; 600k SFT 36.9%; relay 活; 无新令。
-
-> 📦 **wake3161（2026-12-26 14:43 · 心跳 · 已归档）**：GRPO-hlr-sft step23/400; balanced_code L2 4/6 bbh RUNNING; gsm8k_math L2 gsm8k RUNNING; code-SFT 31.5%; 600k SFT 36.4%; relay 活; 无新令。
-
-> 📦 **wake3160（2026-12-26 14:38 · 心跳 · 已归档）**：GRPO-hlr-sft step~10/400; gsm8k_math L2 gsm8k RUNNING(2h); balanced_code L2 bbh RUNNING 4/6 done; code-SFT 31.3%; 600k SFT 36.2%; relay 活; 无新令。
-
-> 📦 **wake3159（2026-12-26 14:15 · 心跳 · 已归档）**：GRPO-hlr-sft起跑GPU4; gsm8k_math L2 gsm8k RUNNING; balanced_code L2 bbh RUNNING; code-SFT 30.0%; 600k SFT 34.6%; relay 活; 无新令。
-
-> 📦 **wake3158（2026-12-26 14:00 · 心跳 · 已归档）**：GRPO-gsm8k_math DONE(400/400)→L2 eval起跑; balanced_code L2 4/6 done(bbh RUNNING); code-SFT 29.6%; 600k-SFT 34.1%; relay 活; 无新令。
+> 📦 **wake3158~3201（2026-12-26 14:00~22:10 · 心跳 · 均已归档）**：GRPO-gsm8k_math DONE(400/400)→L2 eval起跑; GRPO-hlr-sft 起跑→400/400 DONE(gsm8k=40% math=21% humaneval=27% 全负); grpo_gsm8k_math_400upd L2 6/6闭=33.33% NEGATIVE; hlr_sft_400upd L2 gsm8k=32% NEGATIVE; balanced_code L2 6/6闭=33.67%(TIE best); GRPO-800upd 起跑step19→230 code=0 持续; code-SFT 29.6%→51.5%; 600k-SFT 34.1%→59.7%; relay 多次死→重启→清重复; vision.17 活; 无新令。
 
 > 📦 **wake3143~3154（2026-12-26 12:15~13:35 · 心跳 · 均已归档）**：GRPO step262→372; balanced_code L2 gsm8k=39% math=22% humaneval=22% DONE mbpp RUNNING; code-SFT 24.5→28.7%; 600k-SFT 27.7→33.1%; relay 重启+杀重复; 无新令。
 
