@@ -2,9 +2,9 @@
 
 WAITING: 0
 
-> ✅ **第2852轮 · 12-26 08:5x · 例行巡检（无 data 新令）**：A/B/C 报告闭环 · data 0 后台 I/O（ps 命中仅 4×pretrain_launcher 命令行含 tokenizer_eod 路径串，均非 data 分词）· relay v2 **693857** ppid=1 健康 / data loop **3569874** ppid=1 健康 / pretrain loop **2403755** ppid=1 健康 · pretrain 活（双机 16 卡 · ckpt **610000** ✅ `latest_checkpointed_iteration.txt` 实测 · next **612000** 非整万无评测）· inbox 顶部 RUN 372=只读通知 posttrain/vision hf_iter_600000（无 data 令，`.last_run_id`=366 自 Dec12 起无 data 令）· 1-bit UD-IQ1_S 5 shard 0 .incomplete 完好（217G）· disk train 90%/user 81%/inference 40% · git main==origin/main（HEAD b32747a7f5 0/0）· 他线在途非 data 不碰。设 WAITING:0。
+> ✅ **第2853轮 · 12-26 08:5x · 例行巡检（无 data 新令）**：A/B/C 报告闭环 · data 0 后台 I/O（无 tokenize/pre_blend/gen_blend/ckpt_exp 独立进程，ps 命中仅 pretrain_launcher 双机 torchrun 命令行含 tokenizer_eod 路径串 + opencode 自身命令，均非 data）· relay v2 **693857** ppid=1 健康 / data loop **3569874** ppid=1 健康 / pretrain loop **2403755** ppid=1 健康 · pretrain 活（双机 16 卡 · ckpt **610000** ✅ `nemo_experiments/baize2b/checkpoints/latest_checkpointed_iteration.txt` 实测 · next **612000** 非整万无评测）· inbox 顶部 RUN 372=只读通知 posttrain/vision hf_iter_600000（无 data 令，`.last_run_id`=366 自 Dec12 起无 data 令）· 1-bit UD-IQ1_S 5 shard 0 .incomplete 完好（217G）· disk train 90%/user 81%/inference 40% · git main==origin/main 0/0 · 他线在途 posttrain/vision/harness/research 非 data 不碰。设 WAITING:0。
 
-> 📦 第2850~2851轮例行巡检原文已并入上条（状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857 / data loop 3569874 / pretrain loop 2403755 ppid=1 健康 · inbox RUN 372=只读通知 posttrain/vision hf_iter_600000 无 data 令 · ckpt 610000 ✅ next 612000 非整万无评测 · 1-bit 5 shard 0 .incomplete · disk 90/81/40）。
+> 📦 第2850~2852轮例行巡检原文已并入上条（状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857 / data loop 3569874 / pretrain loop 2403755 ppid=1 健康 · inbox RUN 372=只读通知 posttrain/vision hf_iter_600000 无 data 令 · ckpt 610000 ✅ next 612000 非整万无评测 · 1-bit 5 shard 0 .incomplete · disk 90/81/40）。
 
 > 📦 第2842~2849轮例行巡检原文已并入上条（状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857 / data loop 3569874 / pretrain loop 2403755 ppid=1 健康 · inbox RUN 372=通知 posttrain/vision hf_iter_600000 无 data 令 · ckpt 608000→610000 ✅ next 整万触发 L1/L2 · 1-bit 5 shard 0 .incomplete · disk 90/81/40）。
 
