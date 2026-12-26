@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-26 12:0x · r568 · 12:00 时窗）**：作者 **2652** 人（编号最大 **2652**，本轮 **+21**：`#1299 ImageReward` → **Jiazheng Xu #2632 / Xiao Liu #2633 / Yuchen Wu #2634 / Yuxuan Tong #2635 / Qinkai Li #2636 / Yuxiao Dong #2637**（6；论文时 Tsinghua University / Zhipu AI / BUPT〔PDF 首页〕；只建档；既有 **Ming Ding #547 / Jie Tang #304・#414** 增补 #1299 代表作）；`#1300 HPS v2` → **Xiaoshi Wu #2638 / Yiming Hao #2639 / Keqiang Sun #2640 / Yixiong Chen #2641 / Feng Zhu #2642 / Rui Zhao #2643**（6；论文时 CUHK / CUHK-SZ SRIBD / SenseTime Research / SJTU 清源研究院 / CPII〔PDF 首页〕；只建档；既有 **Hongsheng Li #2275** 增补 #1300 代表作）；`#1301 PixArt-α` → **Junsong Chen #2644 / Jincheng Yu #2645 / Chongjian Ge #2646 / Lewei Yao #2647 / Yue Wu #2648 / Zhongdao Wang #2649 / James Kwok #2650 / Huchuan Lu #2651 / Zhenguo Li #2652**（9；论文时 Huawei Noah's Ark Lab / DLUT / HKU / HKUST〔PDF 首页〕；只建档；既有 **Enze Xie #632 / Ping Luo #534** 增补 #1301 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-26 11:0x · r567 · 11:00 时窗）**：作者 **2631** 人（编号最大 **2631**，本轮 **+20**：`#1296 SDXL` → **Dustin Podell #2612 / Zion English #2613 / Kyle Lacey #2614 / Andreas Blattmann #2615 / Tim Dockhorn #2616 / Jonas Müller #2617 / Joe Penna #2618**（7；论文时 Stability AI, Applied Research〔PDF 首页〕；只建档；既有 **Robin Rombach #105** 增补 #1296 代表作）；`#1297 Few-Shot Parameter-Efficient Fine-Tuning (IA)^3` → **Haokun Liu #2619 / Derek Tam #2620 / Mohammed Muqeeth #2621 / Jay Mohta #2622 / Tenghao Huang #2623 / Mohit Bansal #2624**（6；论文时 UNC Chapel Hill〔PDF 首页〕；只建档；既有 **Colin Raffel #88** 增补 #1297 代表作）；`#1298 MineDojo` → **Guanzhi Wang #2625 / Yunfan Jiang #2626 / Ajay Mandlekar #2627 / Yuncong Yang #2628 / Haoyi Zhu #2629 / Andrew Tang #2630 / De-An Huang #2631**（7；论文时 NVIDIA / Caltech / Stanford / Columbia / SJTU / UT Austin〔PDF 首页〕；只建档；既有 **Linxi Fan #104 / Yuke Zhu #1827 / Anima Anandkumar #129** 增补 #1298 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-26 10:0x · r566 · 10:00 时窗）**：作者 **2611** 人（编号最大 **2611**，本轮 **+21**：`#1293 Make-A-Video` → **Uriel Singer #2591 / Adam Polyak #2592 / Thomas Hayes #2593 / Xi Yin #2594 / Jie An #2595 / Songyang Zhang #2596 / Qiyuan Hu #2597 / Harry Yang #2598 / Oron Ashual #2599 / Oran Gafni #2600 / Sonal Gupta #2601 / Yaniv Taigman #2602**（12；论文时 Meta AI / University of Rochester〔PDF 首页〕；只建档；既有 **Devi Parikh #620** 增补 #1293 代表作）；`#1294 Atlas` → **Maria Lomeli #2603 / Fabio Petroni #2604**（2；论文时 Meta AI Research / ENS-PSL / Inria / UCL〔PDF 首页〕；只建档；既有 **Gautier Izacard #470 / Patrick Lewis #89 / Lucas Hosseini #2551 / Timo Schick #90 / Jane Dwivedi-Yu #475 / Armand Joulin #1678 / Sebastian Riedel #133 / Edouard Grave #1844** 增补 #1294 代表作）；`#1295 xLSTM` → **Maximilian Beck #2605 / Korbinian Pöppel #2606 / Markus Spanring #2607 / Andreas Auer #2608 / Oleksandra Prudnikova #2609 / Michael Kopp #2610 / Johannes Brandstetter #2611**（7；论文时 JKU Linz / NXAI〔PDF 首页〕；只建档；既有 **Günter Klambauer #633 / Sepp Hochreiter #630** 增补 #1295 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-26 09:0x · r565 · 09:00 时窗）**：作者 **2590** 人（编号最大 **2590**，本轮 **+28**：`#1290 AlphaGeometry` → **Trieu H. Trinh #2563 / He He #2564**（2；论文时 Google (United States) / New York University〔OpenAlex + PMC BioC 全文〕；只建档；既有 **Yuhuai Wu #932 / Quoc V. Le #247/#446 / Minh-Thang Luong #631** 增补 #1290 代表作）；`#1291 AlphaTensor` → **Aja Huang #2565 / Thomas Hubert #2566 / Julian Schrittwieser #2567 / Grzegorz Świrszcz #2568**（4；论文时 Google DeepMind (United Kingdom)〔OpenAlex〕；只建档；既有 **Alhussein Fawzi #1583 / Matej Balog #1575 / Bernardino Romera-Paredes #1572 / Mohammadamin Barekatain #1573 / Alexander Novikov #1574 / Francisco J. R. Ruiz #1578 / David Silver #35 / Demis Hassabis #30 / Pushmeet Kohli #1582** 增补 #1291 代表作）；`#1292 AlphaDev` → **Daniel J. Mankowitz #2569 / Andrea Michi #2570 / Anton Zhernov #2571 / Marco Gelmi #2572 / Marco Selvi #2573 / Cosmin Păduraru #2574 / Edouard Leurent #2575 / Shariq Iqbal #2576 / Jean-Baptiste Lespiau #2577 / Alex Ahern #2578 / Thomas Köppe #2579 / Kevin Millikin #2580 / Stephen Gaffney #2581 / Sophie Elster #2582 / Jackson Broshear #2583 / Chris Gamble #2584 / Kieran Milan #2585 / Robert Tung #2586 / Minjae Hwang #2587 / Ali Taylan Cemgil #2588 / Yujia Li #2589 / Amol Mandhane #2590**（22；论文时 Google DeepMind (United Kingdom) / Google (United States)〔OpenAlex〕；只建档；既有 **Mohammadamin Barekatain #1573 / Thomas Hubert #2566 / Julian Schrittwieser #2567 / Demis Hassabis #30 / Pushmeet Kohli #1582 / Martin Riedmiller #1843 / Oriol Vinyals #36 / David Silver #35** 增补 #1292 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
@@ -4707,7 +4708,7 @@
 |:--|:--|
 | 姓名 | Jie Tang（唐杰；中文姓名族属 ⇒ 中文发信） |
 | 机构 | **清华大学计算机系**（KEG 知识工程组负责人；本人主页自述 Professor of Computer Science、ACM / AAAI / IEEE Fellow） |
-| 代表论文 | **CogVideoX: Text-to-Video Diffusion Models with An Expert Transformer**（`2408.06072`，B 轨 #330，末位 / 资深作者）· GLM-4（`2406.12793`，B 轨已收，团队署名含他） · **Dota 2 with Large Scale Deep Reinforcement Learning（#1231，二十三作；arXiv:1912.06680v1；论文时 OpenAI）** |
+| 代表论文 | **CogVideoX: Text-to-Video Diffusion Models with An Expert Transformer**（`2408.06072`，B 轨 #330，末位 / 资深作者）· GLM-4（`2406.12793`，B 轨已收，团队署名含他） · **Dota 2 with Large Scale Deep Reinforcement Learning（#1231，二十三作；arXiv:1912.06680v1；论文时 OpenAI）** · **ImageReward: Learning and Evaluating Human Preferences for Text-to-Image Generation**（**#1299** 七作 / 通讯；NeurIPS 2023 pp.15903–15935，DOI `10.52202/075280-0700`，arXiv:2304.05977v4） |
 | 邮箱 | **jietang@tsinghua.edu.cn**（来源：本人主页 `keg.cs.tsinghua.edu.cn/jietang/` `200` / 217,822 B，页内 `E-Mail: jietang at tsinghua . edu . cn` 明文；发送前当场复核） |
 | 主页 | <https://keg.cs.tsinghua.edu.cn/jietang/>（`200` / 217,822 B） |
 | X 账号 | **@jietang**（主页自挂 `twitter.com/jietang`；`x.com/jietang` 经代理 `200` / 180,469 B，`og:title` = `jietang (@jietang) on X`，bio = `Professor @ Tsinghua, Founder of … AGI, LLM.` ⇒ 双源核验） |
@@ -6148,7 +6149,7 @@
 |:--|:--|
 | 姓名 | Jie Tang（唐杰，中文姓名 ⇒ `语言=中文`，判据=华人姓名族属 + 清华大学机构） |
 | 机构 | **清华大学** 计算机科学与技术系教授 · KEG（Knowledge Engineering Group） |
-| 代表论文 | **GPT Understands, Too（P-Tuning）**（`2103.10385`，B 轨 #449，末位 / 通讯）· AMiner / 图神经网络与知识图谱系列 · **Dota 2 with Large Scale Deep Reinforcement Learning（#1231，二十三作；arXiv:1912.06680v1；论文时 OpenAI）** |
+| 代表论文 | **GPT Understands, Too（P-Tuning）**（`2103.10385`，B 轨 #449，末位 / 通讯）· AMiner / 图神经网络与知识图谱系列 · **Dota 2 with Large Scale Deep Reinforcement Learning（#1231，二十三作；arXiv:1912.06680v1；论文时 OpenAI）** · **ImageReward: Learning and Evaluating Human Preferences for Text-to-Image Generation**（**#1299** 七作 / 通讯；NeurIPS 2023 pp.15903–15935，DOI `10.52202/075280-0700`，arXiv:2304.05977v4） |
 | 邮箱 | **`jietang@tsinghua.edu.cn`**（本人主页 <https://keg.cs.tsinghua.edu.cn/jietang/> `HTTP 200` / 217,568 B 页内可见 `E-Mail:&nbsp; jietang at tsinghua . edu . cn` ⇒ 还原；**A 级**） |
 | 主页 | <https://keg.cs.tsinghua.edu.cn/jietang/>（`200` / 217,568 B） |
 | X 账号 | **`@jietang`**（本人主页 `href` 外链 `twitter.com/jietang` + 代理抓 `x.com/jietang` `200` / 182,716 B，`og:title` = `jietang (@jietang) on X` ⇒ **双源**） |
@@ -7711,7 +7712,7 @@
 |:--|:--|
 | 姓名 | Ping Luo（`语言=中文(判据=拼音姓名「Ping Luo」可还原中文名 + 华裔族属；机构香港大学 ⇒ 中文)`） |
 | 机构 | **The University of Hong Kong**（MaskPlace 末位 / 通讯；PDF 首页 `The University of Hong Kong`，邮箱 `{ylai,ymu,pluo}@cs.hku.hk`） |
-| 代表论文 | MaskPlace: Fast Chip Placement via Reinforced Visual Representation Learning（arXiv `2211.13382`，B 轨 **#569**，**末位 / 通讯**，NeurIPS 2022；共 3 位） · **Sparse R-CNN: End-to-End Object Detection with Learnable Proposals**（**#1273** 末位；arXiv:2011.12450v2 / CVPR 2021） · **Pyramid Vision Transformer: A Versatile Backbone for Dense Prediction without Convolutions（PVT）**（**#1279** 八作；arXiv:2102.12122v2 / ICCV 2021；论文时 The University of Hong Kong） |
+| 代表论文 | MaskPlace: Fast Chip Placement via Reinforced Visual Representation Learning（arXiv `2211.13382`，B 轨 **#569**，**末位 / 通讯**，NeurIPS 2022；共 3 位） · **Sparse R-CNN: End-to-End Object Detection with Learnable Proposals**（**#1273** 末位；arXiv:2011.12450v2 / CVPR 2021） · **Pyramid Vision Transformer: A Versatile Backbone for Dense Prediction without Convolutions（PVT）**（**#1279** 八作；arXiv:2102.12122v2 / ICCV 2021；论文时 The University of Hong Kong） · **PixArt-α: Fast Training of Diffusion Transformer for Photorealistic Text-to-Image Synthesis**（**#1301** 九作；ICLR 2024，arXiv:2310.00426v3） |
 | 邮箱 | **A 级** `pluo@cs.hku.hk`（arXiv `2211.13382` PDF 首页明文 `{ylai,ymu,pluo}@cs.hku.hk`；2026-12-02 复核 PDF `200`） |
 | 主页 | 未找到可信公开主页（本轮 `luoping.github.io` / `pingluo-hku.github.io` 均 `404`；`i.cs.hku.hk/~pluo/` 返回极小页 ⇒ 不据此断言） |
 | X 账号 | **未找到可信 X**（本轮未定位到强绑定账号 ⇒ 不猜） |
@@ -7881,7 +7882,7 @@
 |:--|:--|
 | 姓名 | Ming Ding 丁铭（`语言=中文(判据=拼音姓名「Ming Ding」可还原中文名 + 华裔族属；机构 Zhipu/Tsinghua)`） |
 | 机构 | **Zhipu AI**（CogVLM 通讯作者；合著含 Tsinghua / Beihang） |
-| 代表论文 | CogVLM: Visual Expert for Pretrained Language Models（arXiv `2311.03079`，B 轨 **#581**，**通讯**，NeurIPS 2024；共 16 位） |
+| 代表论文 | CogVLM: Visual Expert for Pretrained Language Models（arXiv `2311.03079`，B 轨 **#581**，**通讯**，NeurIPS 2024；共 16 位） · **ImageReward: Learning and Evaluating Human Preferences for Text-to-Image Generation**（**#1299** 六作；NeurIPS 2023 pp.15903–15935，DOI `10.52202/075280-0700`，arXiv:2304.05977v4） |
 | 邮箱 | **A/B 级** `ming.ding@zhipuai.cn`（arXiv `2311.03079` PDF 首页脚注 `Correspondence to: Ming Ding <ming.ding@zhipuai.cn>, Jie Tang <jietang@tsinghua.edu.cn>`；2026-12-03 复核 PDF `200` / 13,620,269 B / `%PDF-` / `pdftotext`） |
 | 主页 | 未定位可信公开主页 |
 | X 账号 | **未找到可信 X**（未定位强绑定账号 ⇒ 不猜） |
@@ -8987,7 +8988,7 @@
 |:--|:--|
 | 姓名 | Enze Xie（`语言=中文(判据=华人姓名族属)`） |
 | 机构 | **The University of Hong Kong（SegFormer 一作；PDF 首页机构；现职需核）** |
-| 代表论文 | **SegFormer: Simple and Efficient Design for Semantic Segmentation with Transformers**（`2105.15203`，B 轨 #668，一作，NeurIPS 2021） · **Pyramid Vision Transformer: A Versatile Backbone for Dense Prediction without Convolutions（PVT）**（**#1279** 二作；arXiv:2102.12122v2 / ICCV 2021；论文时 The University of Hong Kong） |
+| 代表论文 | **SegFormer: Simple and Efficient Design for Semantic Segmentation with Transformers**（`2105.15203`，B 轨 #668，一作，NeurIPS 2021） · **Pyramid Vision Transformer: A Versatile Backbone for Dense Prediction without Convolutions（PVT）**（**#1279** 二作；arXiv:2102.12122v2 / ICCV 2021；论文时 The University of Hong Kong） · **PixArt-α: Fast Training of Diffusion Transformer for Photorealistic Text-to-Image Synthesis**（**#1301** 五作 / 通讯；ICLR 2024，arXiv:2310.00426v3） |
 | 邮箱 | 未找到（SegFormer PDF 无明文邮箱；主页本轮 `enze-xie.github.io` / `enzexie.com` 均 404 / 不可达，不猜） |
 | 主页 | 未可靠定位（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -30590,7 +30591,7 @@
 |:--|:--|
 | 姓名 | Hongsheng Li（`语言=中文(判据=拼音姓名族属 + 香港中文大学机构；未发信)`） |
 | 机构 | 论文时 CUHK MMLab / CPII of InnoHK〔PDF 首页〕；现况未核 |
-| 代表论文 | LLaMA-Adapter: Efficient Fine-tuning of Language Models with Zero-init Attention（**#1214** 九作；ICLR 2024，arXiv:2303.16199v3） |
+| 代表论文 | LLaMA-Adapter: Efficient Fine-tuning of Language Models with Zero-init Attention（**#1214** 九作；ICLR 2024，arXiv:2303.16199v3） · **Human Preference Score v2: A Solid Benchmark for Evaluating Human Preferences of Text-to-Image Synthesis**（**#1300** 末位；arXiv 预印本，arXiv:2306.09341v2） |
 | 邮箱 | PDF 首页明文 `hsli@ee.cuhk.edu.hk`（2024；未核现行、不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -35226,3 +35227,276 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：MineDojo 八作 → serves **harness / data / vision / posttrain / pretrain / zhulong / designflow**；未发信：PDF 无明文邮箱、无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2206.08853v1` 404）⇒ 不发信。 |
+
+### 2632. Jiazheng Xu（待跟踪（只建档）· ImageReward: Learning and Evaluating Human Preferences for Text-to-Image Generation 一作（共同一作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jiazheng Xu（`语言=中文(判据=华人/拼音姓名族属 + 清华大学机构)`；未发信） |
+| 机构 | 论文时 Tsinghua University (China)〔PDF 首页〕；现况未核 |
+| 代表论文 | ImageReward: Learning and Evaluating Human Preferences for Text-to-Image Generation（**#1299** 一作（共同一作）；NeurIPS 2023 pp.15903–15935，DOI `10.52202/075280-0700`，arXiv:2304.05977v4） |
+| 邮箱 | PDF 未明文本人邮箱（通讯 `yuxiaod@tsinghua.edu.cn` / `jietang@tsinghua.edu.cn`，2023 旧邮箱仅记录、不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ImageReward 一作（共同一作；137k 专家比较 / 偏好准确率 65.14% / ReFL） → serves **vision / posttrain / zhulong / harness / data**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2304.05977v1、/abs/2304.05977v2、/abs/2304.05977v4` 404 已核）⇒ 只建档。 |
+
+### 2633. Xiao Liu（待跟踪（只建档）· ImageReward: Learning and Evaluating Human Preferences for Text-to-Image Generation 二作（共同一作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xiao Liu（`语言=中文(判据=华人/拼音姓名族属 + 清华/智谱机构)`；未发信） |
+| 机构 | 论文时 Tsinghua University / Zhipu AI (China)〔PDF 首页 + OpenAlex〕；现况未核 |
+| 代表论文 | ImageReward: Learning and Evaluating Human Preferences for Text-to-Image Generation（**#1299** 二作（共同一作）；NeurIPS 2023 pp.15903–15935，DOI `10.52202/075280-0700`，arXiv:2304.05977v4） |
+| 邮箱 | PDF 未明文本人邮箱（通讯 `yuxiaod@tsinghua.edu.cn` / `jietang@tsinghua.edu.cn`，2023 旧邮箱仅记录、不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ImageReward 二作（共同一作；137k 专家比较 / BLIP backbone / ReFL） → serves **vision / posttrain / zhulong / harness / data**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2304.05977v1、/abs/2304.05977v2、/abs/2304.05977v4` 404 已核）⇒ 只建档。 |
+
+### 2634. Yuchen Wu（待跟踪（只建档）· ImageReward: Learning and Evaluating Human Preferences for Text-to-Image Generation 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yuchen Wu（`语言=中文(判据=华人/拼音姓名族属 + 清华大学机构)`；未发信） |
+| 机构 | 论文时 Tsinghua University (China)〔PDF 首页〕；现况未核 |
+| 代表论文 | ImageReward: Learning and Evaluating Human Preferences for Text-to-Image Generation（**#1299** 三作；NeurIPS 2023 pp.15903–15935，DOI `10.52202/075280-0700`，arXiv:2304.05977v4） |
+| 邮箱 | PDF 未明文本人邮箱（通讯 `yuxiaod@tsinghua.edu.cn` / `jietang@tsinghua.edu.cn`，2023 旧邮箱仅记录、不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ImageReward 三作（偏好数据标注 / 评测） → serves **vision / posttrain / zhulong / harness / data**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2304.05977v1、/abs/2304.05977v2、/abs/2304.05977v4` 404 已核）⇒ 只建档。 |
+
+### 2635. Yuxuan Tong（待跟踪（只建档）· ImageReward: Learning and Evaluating Human Preferences for Text-to-Image Generation 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yuxuan Tong（`语言=中文(判据=华人/拼音姓名族属 + 清华大学机构)`；未发信） |
+| 机构 | 论文时 Tsinghua University (China)〔PDF 首页〕；现况未核 |
+| 代表论文 | ImageReward: Learning and Evaluating Human Preferences for Text-to-Image Generation（**#1299** 四作；NeurIPS 2023 pp.15903–15935，DOI `10.52202/075280-0700`，arXiv:2304.05977v4） |
+| 邮箱 | PDF 未明文本人邮箱（通讯 `yuxiaod@tsinghua.edu.cn` / `jietang@tsinghua.edu.cn`，2023 旧邮箱仅记录、不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ImageReward 四作（偏好数据标注 / 评测） → serves **vision / posttrain / zhulong / harness / data**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2304.05977v1、/abs/2304.05977v2、/abs/2304.05977v4` 404 已核）⇒ 只建档。 |
+
+### 2636. Qinkai Li（待跟踪（只建档）· ImageReward: Learning and Evaluating Human Preferences for Text-to-Image Generation 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Qinkai Li（`语言=中文(判据=华人/拼音姓名族属 + 中国高校机构)`；未发信） |
+| 机构 | 论文时 Tsinghua University / Beijing University of Posts and Telecommunications (China)〔PDF 首页〕；现况未核 |
+| 代表论文 | ImageReward: Learning and Evaluating Human Preferences for Text-to-Image Generation（**#1299** 五作；NeurIPS 2023 pp.15903–15935，DOI `10.52202/075280-0700`，arXiv:2304.05977v4） |
+| 邮箱 | PDF 未明文本人邮箱（通讯 `yuxiaod@tsinghua.edu.cn` / `jietang@tsinghua.edu.cn`，2023 旧邮箱仅记录、不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ImageReward 五作（偏好数据管线） → serves **vision / posttrain / zhulong / harness / data**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2304.05977v1、/abs/2304.05977v2、/abs/2304.05977v4` 404 已核）⇒ 只建档。 |
+
+### 2637. Yuxiao Dong（待跟踪（只建档）· ImageReward: Learning and Evaluating Human Preferences for Text-to-Image Generation 八作 / 通讯）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yuxiao Dong（`语言=中文(判据=华人/拼音姓名族属 + 清华大学机构)`；未发信） |
+| 机构 | 论文时 Tsinghua University (China)〔PDF 首页〕；现况未核 |
+| 代表论文 | ImageReward: Learning and Evaluating Human Preferences for Text-to-Image Generation（**#1299** 八作 / 通讯；NeurIPS 2023 pp.15903–15935，DOI `10.52202/075280-0700`，arXiv:2304.05977v4） |
+| 邮箱 | PDF 明文 `yuxiaod@tsinghua.edu.cn`（通讯；2023 旧邮箱仅记录、未核现行、不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ImageReward 八作 / 通讯（首个通用 T2I 偏好奖励模型 + ReFL） → serves **vision / posttrain / zhulong / harness / data**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2304.05977v1、/abs/2304.05977v2、/abs/2304.05977v4` 404 已核）⇒ 只建档。 |
+
+### 2638. Xiaoshi Wu（待跟踪（只建档）· Human Preference Score v2: A Solid Benchmark for Evaluating Human Preferences of Text-to-Image Synthesis 一作（共同一作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xiaoshi Wu（`语言=中文(判据=华人/拼音姓名族属 + 香港中文大学机构)`；未发信） |
+| 机构 | 论文时 The Chinese University of Hong Kong (China)〔PDF 首页〕；现况未核 |
+| 代表论文 | Human Preference Score v2: A Solid Benchmark for Evaluating Human Preferences of Text-to-Image Synthesis（**#1300** 一作（共同一作）；arXiv 预印本，arXiv:2306.09341v2） |
+| 邮箱 | PDF 明文 `wuxiaoshi@link.cuhk.edu.hk`（2023 旧邮箱仅记录、未核现行、不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：HPS v2 一作（共同一作；HPD v2 798,090 偏好 / HPS v2 83.3%） → serves **vision / harness / data / posttrain / zhulong / SLM / designflow**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2306.09341v1、/abs/2306.09341v2` 404 已核）⇒ 只建档。 |
+
+### 2639. Yiming Hao（待跟踪（只建档）· Human Preference Score v2: A Solid Benchmark for Evaluating Human Preferences of Text-to-Image Synthesis 二作（共同一作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yiming Hao（`语言=中文(判据=华人/拼音姓名族属 + 香港 CPII 机构)`；未发信） |
+| 机构 | 论文时 Centre for Perceptual and Interactive Intelligence (CPII, Hong Kong)〔PDF 首页〕；现况未核 |
+| 代表论文 | Human Preference Score v2: A Solid Benchmark for Evaluating Human Preferences of Text-to-Image Synthesis（**#1300** 二作（共同一作）；arXiv 预印本，arXiv:2306.09341v2） |
+| 邮箱 | PDF 明文 `ymhao@cpii.hk`（2023 旧邮箱仅记录、未核现行、不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：HPS v2 二作（共同一作；HPD v2 标注与基准） → serves **vision / harness / data / posttrain / zhulong / SLM / designflow**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2306.09341v1、/abs/2306.09341v2` 404 已核）⇒ 只建档。 |
+
+### 2640. Keqiang Sun（待跟踪（只建档）· Human Preference Score v2: A Solid Benchmark for Evaluating Human Preferences of Text-to-Image Synthesis 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Keqiang Sun（`语言=中文(判据=华人/拼音姓名族属 + 香港中文大学机构)`；未发信） |
+| 机构 | 论文时 The Chinese University of Hong Kong (China)〔PDF 首页〕；现况未核 |
+| 代表论文 | Human Preference Score v2: A Solid Benchmark for Evaluating Human Preferences of Text-to-Image Synthesis（**#1300** 三作；arXiv 预印本，arXiv:2306.09341v2） |
+| 邮箱 | PDF 明文 `kqsun@link.cuhk.edu.hk`（2023 旧邮箱仅记录、未核现行、不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：HPS v2 三作（偏好数据集与评测） → serves **vision / harness / data / posttrain / zhulong / SLM / designflow**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2306.09341v1、/abs/2306.09341v2` 404 已核）⇒ 只建档。 |
+
+### 2641. Yixiong Chen（待跟踪（只建档）· Human Preference Score v2: A Solid Benchmark for Evaluating Human Preferences of Text-to-Image Synthesis 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yixiong Chen（`语言=中文(判据=华人/拼音姓名族属 + 中国高校机构)`；未发信） |
+| 机构 | 论文时 CUHK-SZ / SRIBD (China)〔PDF 首页〕；现况未核 |
+| 代表论文 | Human Preference Score v2: A Solid Benchmark for Evaluating Human Preferences of Text-to-Image Synthesis（**#1300** 四作；arXiv 预印本，arXiv:2306.09341v2） |
+| 邮箱 | PDF 明文 `yixiongchen@link.cuhk.edu.cn`（2023 旧邮箱仅记录、未核现行、不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：HPS v2 四作（偏好模型评测） → serves **vision / harness / data / posttrain / zhulong / SLM / designflow**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2306.09341v1、/abs/2306.09341v2` 404 已核）⇒ 只建档。 |
+
+### 2642. Feng Zhu（待跟踪（只建档）· Human Preference Score v2: A Solid Benchmark for Evaluating Human Preferences of Text-to-Image Synthesis 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Feng Zhu（`语言=中文(判据=华人/拼音姓名族属 + 商汤机构)`；未发信） |
+| 机构 | 论文时 SenseTime Research (China)〔PDF 首页〕；现况未核 |
+| 代表论文 | Human Preference Score v2: A Solid Benchmark for Evaluating Human Preferences of Text-to-Image Synthesis（**#1300** 五作；arXiv 预印本，arXiv:2306.09341v2） |
+| 邮箱 | PDF 明文 `zhufeng@sensetime.com`（2023 旧邮箱仅记录、未核现行、不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：HPS v2 五作（偏好模型与生成模型评测） → serves **vision / harness / data / posttrain / zhulong / SLM / designflow**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2306.09341v1、/abs/2306.09341v2` 404 已核）⇒ 只建档。 |
+
+### 2643. Rui Zhao（待跟踪（只建档）· Human Preference Score v2: A Solid Benchmark for Evaluating Human Preferences of Text-to-Image Synthesis 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Rui Zhao（`语言=中文(判据=华人/拼音姓名族属 + 商汤/上海交大机构)`；未发信） |
+| 机构 | 论文时 SenseTime Research / Qing Yuan Research Institute, SJTU (China)〔PDF 首页〕；现况未核 |
+| 代表论文 | Human Preference Score v2: A Solid Benchmark for Evaluating Human Preferences of Text-to-Image Synthesis（**#1300** 六作；arXiv 预印本，arXiv:2306.09341v2） |
+| 邮箱 | PDF 明文 `zhaorui@sensetime.com`（2023 旧邮箱仅记录、未核现行、不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：HPS v2 六作（偏好模型与基准） → serves **vision / harness / data / posttrain / zhulong / SLM / designflow**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2306.09341v1、/abs/2306.09341v2` 404 已核）⇒ 只建档。 |
+
+### 2644. Junsong Chen（待跟踪（只建档）· PixArt-α: Fast Training of Diffusion Transformer for Photorealistic Text-to-Image Synthesis 一作（共同一作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Junsong Chen（`语言=中文(判据=华人/拼音姓名族属 + 华为/中国高校机构)`；未发信） |
+| 机构 | 论文时 Huawei Noah's Ark Lab / Dalian University of Technology / HKU〔PDF 首页〕；现况未核 |
+| 代表论文 | PixArt-α: Fast Training of Diffusion Transformer for Photorealistic Text-to-Image Synthesis（**#1301** 一作（共同一作）；ICLR 2024，arXiv:2310.00426v3） |
+| 邮箱 | PDF 明文 `jschen@mail.dlut.edu.cn`（2023 旧邮箱仅记录、未核现行、不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：PixArt-α 一作（共同一作；三阶段训练 / 25M 图 / 753 A100 天 / FID 7.32） → serves **pretrain / vision / data / SLM / zhulong / posttrain / harness / designflow**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2310.00426v1、/abs/2310.00426v2、/abs/2310.00426v4` 404 已核）⇒ 只建档。 |
+
+### 2645. Jincheng Yu（待跟踪（只建档）· PixArt-α: Fast Training of Diffusion Transformer for Photorealistic Text-to-Image Synthesis 二作（共同一作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jincheng Yu（`语言=中文(判据=华人/拼音姓名族属 + 华为/香港科大机构)`；未发信） |
+| 机构 | 论文时 Huawei Noah's Ark Lab / HKUST〔PDF 首页〕；现况未核 |
+| 代表论文 | PixArt-α: Fast Training of Diffusion Transformer for Photorealistic Text-to-Image Synthesis（**#1301** 二作（共同一作）；ICLR 2024，arXiv:2310.00426v3） |
+| 邮箱 | PDF 明文 `yujincheng4@huawei.com`（2023 旧邮箱仅记录、未核现行、不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：PixArt-α 二作（共同一作；高效 DiT 训练） → serves **pretrain / vision / data / SLM / zhulong / posttrain / harness / designflow**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2310.00426v1、/abs/2310.00426v2、/abs/2310.00426v4` 404 已核）⇒ 只建档。 |
+
+### 2646. Chongjian Ge（待跟踪（只建档）· PixArt-α: Fast Training of Diffusion Transformer for Photorealistic Text-to-Image Synthesis 三作（共同一作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chongjian Ge（`语言=中文(判据=华人/拼音姓名族属 + 华为/香港大学机构)`；未发信） |
+| 机构 | 论文时 Huawei Noah's Ark Lab / HKU〔PDF 首页〕；现况未核 |
+| 代表论文 | PixArt-α: Fast Training of Diffusion Transformer for Photorealistic Text-to-Image Synthesis（**#1301** 三作（共同一作）；ICLR 2024，arXiv:2310.00426v3） |
+| 邮箱 | PDF 明文 `rhettgee@connect.hku.hk`（2023 旧邮箱仅记录、未核现行、不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：PixArt-α 三作（共同一作；高效 DiT 训练） → serves **pretrain / vision / data / SLM / zhulong / posttrain / harness / designflow**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2310.00426v1、/abs/2310.00426v2、/abs/2310.00426v4` 404 已核）⇒ 只建档。 |
+
+### 2647. Lewei Yao（待跟踪（只建档）· PixArt-α: Fast Training of Diffusion Transformer for Photorealistic Text-to-Image Synthesis 四作（共同一作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Lewei Yao（`语言=中文(判据=华人/拼音姓名族属 + 华为/香港科大机构)`；未发信） |
+| 机构 | 论文时 Huawei Noah's Ark Lab / HKUST〔PDF 首页〕；现况未核 |
+| 代表论文 | PixArt-α: Fast Training of Diffusion Transformer for Photorealistic Text-to-Image Synthesis（**#1301** 四作（共同一作）；ICLR 2024，arXiv:2310.00426v3） |
+| 邮箱 | PDF 明文 `yao.lewei@huawei.com`（2023 旧邮箱仅记录、未核现行、不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：PixArt-α 四作（共同一作；高效 DiT 训练 / 数据管线） → serves **pretrain / vision / data / SLM / zhulong / posttrain / harness / designflow**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2310.00426v1、/abs/2310.00426v2、/abs/2310.00426v4` 404 已核）⇒ 只建档。 |
+
+### 2648. Yue Wu（待跟踪（只建档）· PixArt-α: Fast Training of Diffusion Transformer for Photorealistic Text-to-Image Synthesis 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yue Wu（`语言=中文(判据=华人/拼音姓名族属 + 华为机构)`；未发信） |
+| 机构 | 论文时 Huawei Noah's Ark Lab〔PDF 首页〕；现况未核 |
+| 代表论文 | PixArt-α: Fast Training of Diffusion Transformer for Photorealistic Text-to-Image Synthesis（**#1301** 六作；ICLR 2024，arXiv:2310.00426v3） |
+| 邮箱 | PDF 首页未明文本人邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：PixArt-α 六作（DiT 架构 / 训练） → serves **pretrain / vision / data / SLM / zhulong / posttrain / harness / designflow**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2310.00426v1、/abs/2310.00426v2、/abs/2310.00426v4` 404 已核）⇒ 只建档。 |
+
+### 2649. Zhongdao Wang（待跟踪（只建档）· PixArt-α: Fast Training of Diffusion Transformer for Photorealistic Text-to-Image Synthesis 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhongdao Wang（`语言=中文(判据=华人/拼音姓名族属 + 华为机构)`；未发信） |
+| 机构 | 论文时 Huawei Noah's Ark Lab〔PDF 首页〕；现况未核 |
+| 代表论文 | PixArt-α: Fast Training of Diffusion Transformer for Photorealistic Text-to-Image Synthesis（**#1301** 七作；ICLR 2024，arXiv:2310.00426v3） |
+| 邮箱 | PDF 首页未明文本人邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：PixArt-α 七作（DiT 架构 / 训练） → serves **pretrain / vision / data / SLM / zhulong / posttrain / harness / designflow**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2310.00426v1、/abs/2310.00426v2、/abs/2310.00426v4` 404 已核）⇒ 只建档。 |
+
+### 2650. James Kwok（待跟踪（只建档）· PixArt-α: Fast Training of Diffusion Transformer for Photorealistic Text-to-Image Synthesis 八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | James Kwok（`语言=中文(判据=华人姓名族属 + 香港科大机构)`；未发信） |
+| 机构 | 论文时 HKUST〔PDF 首页〕；现况未核 |
+| 代表论文 | PixArt-α: Fast Training of Diffusion Transformer for Photorealistic Text-to-Image Synthesis（**#1301** 八作；ICLR 2024，arXiv:2310.00426v3） |
+| 邮箱 | PDF 首页未明文本人邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：PixArt-α 八作（模型与训练） → serves **pretrain / vision / data / SLM / zhulong / posttrain / harness / designflow**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2310.00426v1、/abs/2310.00426v2、/abs/2310.00426v4` 404 已核）⇒ 只建档。 |
+
+### 2651. Huchuan Lu（待跟踪（只建档）· PixArt-α: Fast Training of Diffusion Transformer for Photorealistic Text-to-Image Synthesis 十作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Huchuan Lu（`语言=中文(判据=华人/拼音姓名族属 + 大连理工机构)`；未发信） |
+| 机构 | 论文时 Dalian University of Technology (China)〔PDF 首页〕；现况未核 |
+| 代表论文 | PixArt-α: Fast Training of Diffusion Transformer for Photorealistic Text-to-Image Synthesis（**#1301** 十作；ICLR 2024，arXiv:2310.00426v3） |
+| 邮箱 | PDF 首页未明文本人邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：PixArt-α 十作（模型与训练） → serves **pretrain / vision / data / SLM / zhulong / posttrain / harness / designflow**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2310.00426v1、/abs/2310.00426v2、/abs/2310.00426v4` 404 已核）⇒ 只建档。 |
+
+### 2652. Zhenguo Li（待跟踪（只建档）· PixArt-α: Fast Training of Diffusion Transformer for Photorealistic Text-to-Image Synthesis 十一作（末位））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhenguo Li（`语言=中文(判据=华人/拼音姓名族属 + 华为机构)`；未发信） |
+| 机构 | 论文时 Huawei Noah's Ark Lab (China)〔PDF 首页〕；现况未核 |
+| 代表论文 | PixArt-α: Fast Training of Diffusion Transformer for Photorealistic Text-to-Image Synthesis（**#1301** 十一作（末位）；ICLR 2024，arXiv:2310.00426v3） |
+| 邮箱 | PDF 明文 `Li.Zhenguo@huawei.com`（2023 旧邮箱仅记录、未核现行、不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：PixArt-α 末位（高效 DiT 训练 / 项目负责） → serves **pretrain / vision / data / SLM / zhulong / posttrain / harness / designflow**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2310.00426v1、/abs/2310.00426v2、/abs/2310.00426v4` 404 已核）⇒ 只建档。 |
