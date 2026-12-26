@@ -1,10 +1,9 @@
    WAITING: 0
  
-> 🚀 opencode session 2026-12-26 09:3x · **心跳·610k pipeline 预备 + GQA infra 排查 + 状态头修正**：
-> ① 修正 MEMORY 状态头（原标 Stage 2 训练中 → 实际已全部完成 ✅）。
-> ② **610k pipeline 预备完成**：`baize2b_mllm_610k/run_pipeline_610k.sh` + `generate_report_610k.py`（四方对比 610k vs 600k vs 580k vs 480k）已就绪。等 pretrain 610k ckpt 落盘即可启动（pretrain iter=608k/700k，ckpt 608k 已落盘，610k ETA ~2h）。
-> ③ **GQA infra 排查**：ModelScope `lmms-lab/GQA` 仅缓存 `challenge` split（1590 条无答案），`val`/`test`/`dev` split 均不可用；HF 不可达；ModelScope val 下载超时（>60s）。GQA=0%(infra) 持续 480k/580k/600k 三轮 = **infra 问题非能力结论**。暂记 BLOCKED，后续可尝试：a) 从 GQA 官网下载 questions+answers JSON（小文件）+ 图片子集；b) 换用其他 VLM benchmark 替代。
-> ④ GPU7 空闲，GPU6=posttrain SFT。无新 inbox 令。**WAITING: 0**。
+> 🚀 opencode session 2026-12-26 10:0x · **心跳·610k HF ckpt 仍未落盘 + GQA 深度排查（确认 BLOCKED）**：
+> ① **610k HF ckpt 仍未落盘**：pretrain MEMORY 09:52 心跳显示 iter≈610.5k、raw ckpt 610000 已存在、L1/L2 eval 进行中（5/6 + gsm8k 49/100）。`/nas_data/app.e0031982/models/baize2b/` 最新仍为 `hf_iter_600000`（600k）。610k pipeline 脚本就绪（`/nas_data/app.e0031982/models/baize2b_mllm_610k/run_pipeline_610k.sh`），待 HF ckpt 落盘即启动。
+> ② **GQA 深度排查（确认 BLOCKED·非能力）**：a) ModelScope `lmms-lab/GQA` 仅缓存 `challenge` split（1590 条，仅 id+image，**无 question/answer**）→ 不可评测；b) HF 不可达（proxy 对 HF SSL 证书不匹配超时）；c) hf-mirror.com API 308 重定向到 huggingface.co（不可达），仅文件 resolve 可用但不知具体 parquet 路径；d) GQA 官网 nlp.stanford.edu 503 ERR_CONNECT_FAIL；e) GitHub raw 404。**结论：GQA 在当前网络环境下确实 BLOCKED，需等 HF 可达或换 benchmark**。后续 610k pipeline 仍保留 GQA slot（eval 代码会 graceful 返回 0%(infra)），与 480k/580k/600k 口径一致。
+> ③ GPU7 空闲，GPU4-6=posttrain SFT。无新 inbox 令。**WAITING: 0**。
 
 > 🚀 opencode session 2026-12-26 09:1x · **🔴 600k MLLM pipeline 全部完成 ✅ · 三阶段训练 + 6 组评测 + 三方对比报告交付**：
 > inbox RUN_ID 372（只读通知）：新 ckpt `hf_iter_600000` → 600k 三阶段训练 + 全评测 + 对比报告**全部完成**。
