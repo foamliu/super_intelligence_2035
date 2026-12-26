@@ -3,7 +3,7 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [20:49] **wake3195 · 心跳 · relay 重启 · 无新令**：relay 死(20:04 起的后无 pgrep)→重启 PID 2448644 20:46; GRPO-800upd GPU4 PID 2397477 step 68/800 reward 0.06-0.63(math only code=0) 44s/step ETA~Dec27 05:40; gsm8k_math L2 bbh RUNNING(PID 2405648 46m) + hlr_sft L2 gsm8k RUNNING(PID 2393260 59m) 均无结果(CPU NemotronH 慢); code-SFT GPU5 step 4340/9062(47.9%) loss=0.38 14.8s/step ETA~Dec27 16:15; 600k SFT GPU6 step 5130/9247(55.5%) loss=0.58 12.5s/step ETA~Dec27 11:05; vision GPU7 活(PID 2438769 5382MiB). git merge origin/main(behind 1→0, 清 index.lock). 无完成事件、无新令。**下一步**: 等 bbh+hlr_sft L2 eval 完→6/6闭; 等 GRPO-800upd/SFT 两臂完。
+> [21:02] **wake3196 · 心跳 · relay 清重复 · 无新令**：3 relay 实例(1969246/2406190/2448644 全 ppid=1)→kill 2 个新重复保留最老 1969246(8.8h); GRPO-800upd GPU4 PID 2397477 step 89/800 reward 0-0.56(math only code=0) 44s/step ETA~Dec27 05:40; gsm8k_math L2 bbh RUNNING(PID 2405648 58m) + hlr_sft L2 gsm8k RUNNING(PID 2393260 71m) 均无结果(CPU NemotronH 慢); code-SFT GPU5 step 4400/9062(48.6%) loss=0.35 14.8s/step ETA~Dec27 16:10; 600k SFT GPU6 step 5190/9247(56.1%) loss=0.43 12.5s/step ETA~Dec27 11:05; vision GPU7 活(PID 2438769 20397MiB). ops inbox 无新 bash(RUN_ID 372 通知 600k ckpt 已知在用). git pull --rebase autostash 冲突(别线文件)→已 checkout --theirs. 无完成事件、无新令。**下一步**: 等 bbh+hlr_sft L2 eval 完→6/6闭; 等 GRPO-800upd/SFT 两臂完。
 
 > 📦 **wake3194（2026-12-26 20:10 · 心跳 · 已归档）**：relay 重启 PID 2406190; GRPO-800upd step19/800 reward=0.75; gsm8k_math L2 4/6 bbh RUNNING; hlr-sft L2 gsm8k RUNNING; code-SFT 46.2%; 600k SFT 53.4%; vision.17 活; 无新令。
 
@@ -134,9 +134,9 @@ WAITING: 0
 | GPU | 用途 | 状态 |
 |:--:|:--|:--|
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
-| 4 | **GRPO-800upd on balanced_295k** (PID 2397477): gsm8k_math_combined, G8, 800upd. step68/800 ~44s/step ETA~Dec27 05:40 | ✅ 训练中 |
-| 5 | **code-enhanced-290k SFT** (PID 1441247): sft_code_enhanced_290k.jsonl, 1ep lr=5e-5. step4340/9062(47.9%) ~14.8s/step ETA~Dec27 16:15 | ✅ 训练中 |
-| 6 | **600k SFT** (PID 1442451): hf_iter_600000 + balanced_295k, lr=5e-5, 1epoch. step5130/9247(55.5%) ~12.5s/step ETA~Dec27 11:00 | ✅ 训练中 |
+| 4 | **GRPO-800upd on balanced_295k** (PID 2397477): gsm8k_math_combined, G8, 800upd. step89/800 ~44s/step ETA~Dec27 05:40 | ✅ 训练中 |
+| 5 | **code-enhanced-290k SFT** (PID 1441247): sft_code_enhanced_290k.jsonl, 1ep lr=5e-5. step4400/9062(48.6%) ~14.8s/step ETA~Dec27 16:10 | ✅ 训练中 |
+| 6 | **600k SFT** (PID 1442451): hf_iter_600000 + balanced_295k, lr=5e-5, 1epoch. step5190/9247(56.1%) ~12.5s/step ETA~Dec27 11:05 | ✅ 训练中 |
 | 7 | vision MLLM (PID 2438769, 5382MiB, 0% util) | ✅ 活 |
 
 - vLLM venv 持久 `/nas_data/app.e0031982/venvs/vllm_serve`（v0.33.0+torch2.14+cu130+transformers5.20.2）。survey serve 细节（GLM:8096/Mistral:8095/MiniCPM5 parser/skip_special_tokens）见 ARCHIVE_OPERATOR_POSTTRAIN.md。
