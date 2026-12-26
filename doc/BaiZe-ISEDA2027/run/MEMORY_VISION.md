@@ -1,10 +1,10 @@
   WAITING: 0
 
-> 🚀 opencode session 2026-12-26 10:3x · **心跳·610k HF ckpt 仍未落盘 NFS（pretrain 报 hf_iter_610000 ✅ 08:39 但 .12→NFS 拷贝未完成）**：
-> ① **610k HF ckpt 仍未落盘**：pretrain MEMORY 10:14 心跳显示 `hf_iter_610000 ✅（08:39）+ GGUF ✅（08:51）`·L1 610000 ✅ DONE Avg=60.12%·L2 610000 进行中（gsm8k 69/100）。**但** `/nas_data/app.e0031982/models/baize2b/` 最新仍为 `hf_iter_600000`（600k，Dec 25 13:38）。pretrain 的 `hf_iter_610000 ✅` 指 `.12` 本地 `nemo_experiments/baize2b/hf_iter_610000/` 的 HF 转换完成，**拷贝到 NFS 路径尚未完成**。SSH `.12`→timeout（`.17` 无法直连 `.12`），无法检查或触发拷贝。610k pipeline 脚本就绪（`/nas_data/app.e0031982/models/baize2b_mllm_610k/run_pipeline_610k.sh`），待 HF ckpt 落盘 NFS 即启动。
-> ② **GQA 深度排查（确认 BLOCKED·非能力）**：ModelScope 仅 challenge split 无 QA · HF 不可达 · hf-mirror 308→HF · Stanford 503 · GitHub raw 404。后续 pipeline 仍保留 GQA slot（graceful 0%infra）。
-> ③ **Research 12-26 输入**：CADFlow（arXiv 2612.41332，130 题 CAD agent 含电路/PCB，双轨评测）可作多模态 agent 评测参考；RSIBench（agent 自改 harness 留出评测）可作 harness 线参考；S4D LRA 图像任务可作 SSM 视觉骨干消融。无紧急可执行项。
-> ④ GPU7 空闲，GPU4-6=posttrain SFT。无新 inbox 令。**WAITING: 0**。
+> 🚀 opencode session 2026-12-26 10:4x · **心跳·610k HF ckpt 仍未落盘 NFS · 自动监听器已部署**：
+> ① **610k HF ckpt 仍未落盘**：`/nas_data/app.e0031982/models/baize2b/` 最新仍为 `hf_iter_600000`（Dec 25 13:38）。pretrain 报 `hf_iter_610000 ✅（08:39）` 指 `.12` 本地，拷贝到 NFS 未完成。SSH `.12`/`.29`→timeout。
+> ② **自动监听器已部署**（PID 1878311）：`baize2b_mllm_610k/watch_and_launch.sh` 每 60s 轮询 `hf_iter_610000`，落盘后自动启动 `run_pipeline_610k.sh`。日志→`baize2b_mllm_610k/logs/watcher.log`。
+> ③ **GQA BLOCKED（infra·非能力）**：ModelScope 仅 challenge split 无 QA · HF/Stanford/GitHub 均不可达。pipeline 保留 GQA slot（graceful 0%infra）。
+> ④ **Research 12-26**：CADFlow/RSIBench/S4D 已阅，无紧急可执行项。GPU7 空闲，GPU4-6=posttrain SFT。无新 inbox 令。**WAITING: 0**。
 
 > 🚀 opencode session 2026-12-26 09:1x · **🔴 600k MLLM pipeline 全部完成 ✅ · 三阶段训练 + 6 组评测 + 三方对比报告交付**：
 > inbox RUN_ID 372（只读通知）：新 ckpt `hf_iter_600000` → 600k 三阶段训练 + 全评测 + 对比报告**全部完成**。
