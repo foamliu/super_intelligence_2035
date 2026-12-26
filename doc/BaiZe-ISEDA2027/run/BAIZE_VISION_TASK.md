@@ -4,45 +4,6 @@
 
 ---
 
-### 🔴 用户令 · 2026-12-26 · **换评测集（ChartQA/DocVQA/MMMU/MME/OCRBench）+ RiCEViT 视觉编码器 + 600k 主干重训对比**
-
-> **用户原话**：「把评测集从 TextVQA、MMBench、VQAv2 换成 ChartQA、DocVQA、MMMU、MME、OCRBench。用 600k 做主干，RiCEViT 做视觉编码器重新训练，再次对比。」
-
-> **任务**：
->
-> #### 1. 评测集更换（替换 TextVQA / MMBench / VQAv2）
-> - **去掉**：TextVQA、MMBench、VQAv2
-> - **改用**（5 个 OCR/文档/图表/多学科理解基准）：
->   - **ChartQA**（图表问答）
->   - **DocVQA**（文档问答）
->   - **MMMU**（多学科大学级多模态理解）
->   - **MME**（综合多模态评测）
->   - **OCRBench**（OCR 综合）
-> - WaveView 领域评测保留（与上轮同协议，可继续对比）
-> - 口径沿用上轮：每 benchmark 同采样/同 prompt/同判分，报告写明 model / stage / benchmark / n / 评测脚本路径
-
-> #### 2. 视觉编码器换成 RiCEViT
-> - 用 **RiCEViT** 作为视觉编码器（替代原 SigLIP）
-> - 模型来源/下载/路径请 vision 自行搜索确认（你有 web search 能力；本机无 `/nas_train`，不要依赖他人给的路径）
-
-> #### 3. LLM 主干 = hf_iter_600000
-> - LLM 主干用 `/nas_data/app.e0031982/models/baize2b/hf_iter_600000`
-> - 方法沿用 LLaVA-OneVision 三阶段（Stage 1 projector → Stage 1.5 → Stage 2，同前参数）
-> - 训练完成后用 **新的 5 个评测集** 出分，与 **600k + SigLIP** 的上轮结果对比
-
-> #### 4. 交付
-> - [ ] 三阶段训练完成，每阶段 loss 曲线 + ckpt
-> - [ ] 5 个新 benchmark 分数（ChartQA / DocVQA / MMMU / MME / OCRBench）+ WaveView
-> - [ ] 中文 HTML 报告 + 原始 JSON 落盘（与 600k+SigLIP 对比）
-> - [ ] 负结果照写
-> - [ ] `MEMORY_VISION.md` 顶部更新 + daily 记录
-
-> **GPU/排期**：自行安排（有 610k pipeline 在跑就先收尾，再排本令）
->
-> **WAITING: 1**
-
----
-
 ### 🔴 用户令 · 2026-12-21（已交付 ✅）· **把 baize2b 训练成 MLLM（LLaVA-OneVision-2.5 方法 · 三阶段）**
 
 > **用户原话**：「安排 vision 使用 LLaVA-OneVision-2.5 的数据和方法，把 /nas_data/app.e0031982/models/baize2b 训练成 MLLM，进行评测吧。LLaVA-OneVision-2.5 的训练数据太大，可以先从下面三个开始：stage-1：LLaVA-558K-Webdataset, stage-1.5:LLaVA-OneVision-1.5-Mid-Training-Webdataset-Quick-Start-3M, stage-2：LLaVA-NeXT-780k-webdataset」
