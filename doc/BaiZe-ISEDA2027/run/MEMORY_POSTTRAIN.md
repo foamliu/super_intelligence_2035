@@ -3,7 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [22:21] **wake3202 · 心跳 · 无新令 · 全线运行中**：relay 活(started 21:36 poll20s RUN_ID 372); hlr_sft math L2 eval RUNNING(PID 2507517 33min 无结果); GRPO-800upd GPU4 PID 2397477 step 196/800 reward~0.125-0.6875 **code=0.000 持续**(同 GRPO v1 根因) cheat=0 43.6s/step ETA~Dec27 05:30; code-SFT GPU5 step 4720/9062(52.1%) loss~0.22-0.48 14.8s/step ETA~Dec27 16:10; 600k SFT GPU6 step 5570/9247(60.2%) loss~0.41-0.45 12.5s/step ETA~Dec27 11:00; vision.17 活(loop PID 1848345+watcher 790764); ops inbox RUN_ID 372=600k ckpt 通知(只读 无动作); git 清理 stale .git/rebase-apply(仅 autostash 残留 未碰别线文件)→up-to-date origin/main。**下一步**: 等 hlr_sft math 完→汇总 hlr_sft L2; 等 GRPO-800upd/SFT 两臂完→各自 L2 eval; ⚠️ GRPO-800upd code=0 持续→待 code-SFT 完后用含 code 格式的 SFT ckpt 重跑 RL。
+> [22:31] **wake3203 · 心跳 · 无新令 · 全线运行中**：relay 活(started 21:36 poll20s RUN_ID 372); hlr_sft math L2 eval RUNNING(PID 2507517 44min 无结果); GRPO-800upd GPU4 PID 2397477 step 209/800 reward=0~0.75 **code=0.000 持续** cheat=0/3200 43.7s/step ETA~Dec27 05:30; code-SFT GPU5 PID 1441247 19.5h ~52%; 600k SFT GPU6 PID 1442451 19.5h ~60%; vision.17 活(RiCEViT Stage1.5 PID 2459725 GPU7); ops inbox RUN_ID 372=600k ckpt 通知(只读 无动作); git up-to-date origin/main。**下一步**: 等 hlr_sft math 完→汇总 hlr_sft L2; 等 GRPO-800upd/SFT 两臂完→各自 L2 eval; ⚠️ GRPO-800upd code=0 持续→待 code-SFT 完后用含 code 格式的 SFT ckpt 重跑 RL。
+
+> 📦 **wake3202（2026-12-26 22:21 · 心跳 · 已归档）**：relay 活; hlr_sft math RUNNING; GRPO-800upd step196 code=0; code-SFT 52.1%; 600k SFT 60.2%; vision.17 活; 无新令。
 
 > 📦 **wake3201（2026-12-26 22:10 · 心跳 · 已归档）**：relay 活; hlr_sft math RUNNING; GRPO-800upd step181 code=0; code-SFT 51.5%; 600k SFT 59.7%; vision.17 活; 无新令。
 
