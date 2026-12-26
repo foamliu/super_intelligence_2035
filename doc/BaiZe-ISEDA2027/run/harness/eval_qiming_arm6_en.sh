@@ -101,12 +101,15 @@ RC=$?
 echo "[$(date '+%T')] run_evaluation rc=$RC" | tee -a "$LOG"
 
 # ── 抽取 resolved/failed/infra ──
+# no_report 分类（2026-12-26 修正）：空 patch + token>0 ⇒ ability 失败；空 patch + 0-token ⇒ infra；
+# 非空 patch 但无 report ⇒ timeout/eval error ⇒ failed。🚫 一律 no_report 当 infra 会虚高 Pass@1。
 python3 -c "
 import json, os, glob
 run_id = '$RUN_ID'
 eval_log_root = os.path.join('$SWB_DIR', 'logs', 'evaluation')
 model = 'qiming-$MODEL_SUFFIX'
 all_ids = [l.strip() for l in open('$IDS_FILE') if l.strip()]
+merged_map = {p.get('instance_id'): p for p in json.load(open('$MERGED'))}
 summary = {'harness': 'qiming', 'harness_code': 'qiming', 'run_id': run_id,
            'model_suffix': '$MODEL_SUFFIX', 'run_tag': '$RUN_TAG', 'lang': 'en',
            'n': len(all_ids), 'resolved': [], 'failed': [], 'infra_or_quota': []}
@@ -116,7 +119,15 @@ for iid in all_ids:
         cands = glob.glob(os.path.join(eval_log_root, run_id, '*', iid, 'report.json'))
         rj = cands[0] if cands else None
     if rj is None or not os.path.exists(rj):
-        summary['infra_or_quota'].append(iid + '(no_report)'); continue
+        p = merged_map.get(iid)
+        patch = (p.get('model_patch') or '').strip() if p else ''
+        u = p.get('usage') if (p and isinstance(p.get('usage'), dict)) else {}
+        tt = u.get('total_tokens', (p or {}).get('total_tokens'))
+        if not patch and tt in (None, 0):
+            summary['infra_or_quota'].append(iid + '(empty_patch_0token)')
+        else:
+            summary['failed'].append(iid)  # ability 空 patch 或 timeout/eval error
+        continue
     try:
         rep = json.load(open(rj))
         inst_rep = rep.get(iid, rep) if isinstance(rep, dict) else {}
