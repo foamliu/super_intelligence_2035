@@ -3,7 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [21:39] **wake3199 · 心跳 · 无新令 · 全线运行中**：relay WAS DEAD → 重启 PID 2497120; **grpo_gsm8k_math_400upd L2 6/6闭**: gsm8k=40% math=21% humaneval=27% mbpp=17% bbh=70% mmlu=**25%** → avg=**33.33%** → **NOT new best** (低于 balanced_code 33.67%)，负结果照写：GRPO-on-gsm8k_math 未提升 L2; hlr_sft_400upd L2 gsm8k RUNNING(PID 2393260 106min! mamba_ssm fallback→极慢 仍无结果); GRPO-800upd GPU4 PID 2397477 活 1h44m step~130/800 cheat=0/1600 ckpt100 saved ETA~Dec27 05:30; code-SFT GPU5 step 4550/9062(50.2%) loss=0.47 14.8s/step ETA~Dec27 15:40; 600k SFT GPU6 step 5370/9247(58.1%) loss=0.24 12.5s/step ETA~Dec27 10:20; vision.17 活 GPU7; ops inbox RUN_ID 372 无新令; git synced 28ae72e4e8. **下一步**: 等 hlr_sft gsm8k 完→看是否有新 best; 等 GRPO-800upd/SFT 两臂完→各自 L2 eval。
+> [21:51] **wake3200 · 心跳 · 无新令 · 全线运行中**：relay 清重复(杀 PID 2497120 保留 1969246); **hlr_sft_400upd L2 gsm8k=32% DONE**(负结果 vs balanced_295k 39%), math RUNNING(PID 2507517 mamba_ssm fallback ~57s/q ETA~1.5h); GRPO-800upd GPU4 PID 2397477 step 154/800 reward~0.44 code=0 cheat=0/1600 43s/step ETA~Dec27 05:30; code-SFT GPU5 step 4600/9062(50.8%) loss=0.41 14.8s/step ETA~Dec27 16:00; 600k SFT GPU6 step 5430/9247(58.7%) loss=0.75 12.5s/step ETA~Dec27 11:00; vision.17 活 GPU7 100%; ops inbox RUN_ID 372 无新令; git synced. **下一步**: 等 hlr_sft math 完→汇总 hlr_sft L2; 等 GRPO-800upd/SFT 两臂完→各自 L2 eval。
+
+> 📦 **wake3199（2026-12-26 21:39 · 心跳 · 已归档）**：relay 重启 PID 2497120; grpo_gsm8k_math_400upd L2 6/6闭=33.33% NEGATIVE; hlr_sft L2 gsm8k RUNNING; GRPO-800upd step~130; code-SFT 50.2%; 600k SFT 58.1%; vision.17 活; 无新令。
 
 > 📦 **wake3194（2026-12-26 20:10 · 心跳 · 已归档）**：relay 重启 PID 2406190; GRPO-800upd step19/800 reward=0.75; gsm8k_math L2 4/6 bbh RUNNING; hlr-sft L2 gsm8k RUNNING; code-SFT 46.2%; 600k SFT 53.4%; vision.17 活; 无新令。
 
