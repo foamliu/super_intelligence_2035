@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-26 08:0x · r564 · 08:00 时窗）**：作者 **2562** 人（编号最大 **2562**，本轮 **+4**：`#1287 FiLM` → **Florian Strub #2559**（1；论文时 Univ. Lille / CNRS / Inria + MILA〔PDF 首页〕；只建档；既有 **Ethan Perez #2184 / Harm de Vries #2437 / Vincent Dumoulin #1965 / Aaron C. Courville #420** 增补 #1287 代表作）；`#1288 CIDEr` → **Ramakrishna Vedantam #2560**（1；论文时 Virginia Tech〔PDF 首页〕；只建档；既有 **C. Lawrence Zitnick #1649 / Devi Parikh #620** 增补 #1288 代表作）；`#1289 METEOR` → **Satanjeev Banerjee #2561 / Alon Lavie #2562**（2；论文时 Carnegie Mellon University LTI〔PDF 首页〕；只建档）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-26 07:2x · r563 · 07:00 时窗后补）**：作者 **2558** 人（编号最大 **2558**，本轮 **+7**：`#1284 Self-Attention with Relative Position Representations` → **Peter Shaw #2552**（1；论文时 Google〔PDF 首页〕；只建档；既有 **Ashish Vaswani #3 / Jakob Uszkoreit #1872** 增补 #1284 代表作）；`#1285 TriviaQA` → **Mandar Joshi #2553 / Eunsol Choi #2554 / Daniel S. Weld #2555**（3；论文时 Allen Institute for AI / University of Washington〔PDF 首页〕；只建档；既有 **Luke Zettlemoyer #228** 增补 #1285 代表作）；`#1286 PEGASUS` → **Jingqing Zhang #2556 / Yao Zhao #2557 / Mohammad Saleh #2558**（3；论文时 Imperial College London / Google Research〔PDF 首页〕；只建档；既有 **Peter J. Liu #292** 增补 #1286 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-26 07:0x · r562 · 07:00 时窗）**：作者 **2551** 人（编号最大 **2551**，本轮 **+5**：`#1281 ZeRO-Infinity` → **Jeff Rasley #2547 / Shaden Smith #2548**（2；论文时 Microsoft〔PDF 首页〕；只建档；既有 **Samyam Rajbhandari #1734 / Olatunji Ruwase #1736 / Yuxiong He #1740** 增补 #1281 代表作）；`#1282 Learning without Forgetting` → **Zhizhong Li #2549 / Derek Hoiem #2550**（2；论文时 University of Illinois at Urbana-Champaign〔PDF 首页〕；只建档）；`#1283 Contriever` → **Lucas Hosseini #2551**（1；论文时 Meta AI Research〔PDF 首页〕；只建档；既有 **Gautier Izacard #470 / Mathilde Caron #147/#347 / Sebastian Riedel #133 / Piotr Bojanowski #1839 / Armand Joulin #1678 / Edouard Grave #1844** 增补 #1283 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-26 06:0x · r561 · 06:00 时窗）**：作者 **2546** 人（编号最大 **2546**，本轮 **+14**：`#1278 PSPNet` → **Jianping Shi #2533 / Xiaojuan Qi #2534 / Xiaogang Wang #2535 / Jiaya Jia #2536**（4；论文时 The Chinese University of Hong Kong / SenseTime Group Limited〔PDF 首页〕；只建档；既有 **Hengshuang Zhao #296** 增补 #1278 代表作）；`#1279 PVT` → **Xiang Li #2537 / Deng-Ping Fan #2538 / Kaitao Song #2539 / Ding Liang #2540 / Tong Lu #2541 / Ling Shao #2542**（6；论文时 Nanjing University / HKU / NJUST / IIAI / SenseTime Research〔PDF 首页〕；只建档；既有 **Wenhai Wang #182 / Enze Xie #632 / Ping Luo #534** 增补 #1279 代表作）；`#1280 YOLOX` → **Zheng Ge #2543 / Songtao Liu #2544 / Feng Wang #2545 / Zeming Li #2546**（4；论文时 Megvii Technology〔PDF 首页〕；只建档；既有 **Jian Sun #1635** 增补 #1280 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
@@ -6222,7 +6223,7 @@
 |:--|:--|
 | 姓名 | Aaron C. Courville |
 | 机构 | **Mila – Quebec AI Institute / Université de Montréal** 教授（深度学习、生成模型） |
-| 代表论文 | **Show, Attend and Tell: Neural Image Caption Generation with Visual Attention**（`1502.03044`，B 轨 2026-11-28 收录，资深作者） |
+| 代表论文 | **Show, Attend and Tell: Neural Image Caption Generation with Visual Attention**（`1502.03044`，B 轨 2026-11-28 收录，资深作者）；**FiLM: Visual Reasoning with a General Conditioning Layer**（`1709.07871`，B 轨 **#1287**，末位；AAAI 2018，论文时 MILA/Université de Montréal + CIFAR Fellow） |
 | 邮箱 | **A 级** `courvila@mila.quebec`（MILA 官方人员页 <https://mila.quebec/en/person/aaron-courville/> `HTTP 200` / 165,375 B 页内 `mailto:courvila@mila.quebec` 明文） |
 | 主页 | <https://mila.quebec/en/person/aaron-courville/>（`200` / 165,375 B） |
 | X 账号 | **未找到 X**（该页仅 Mila 机构账号 `@Mila_Quebec`，无本人 handle；未猜） |
@@ -8827,7 +8828,7 @@
 |:--|:--|
 | 姓名 | Devi Parikh（职业名；印度裔，本线不臆断汉字） |
 | 机构 | **Georgia Institute of Technology（Associate Professor）× Yutori AI（Co-CEO）**（Grad-CAM `1610.02391` 共同作者，PDF 上标 Georgia Tech；X bio 自述现 Yutori） |
-| 代表论文 | **Grad-CAM: Visual Explanations from Deep Networks via Gradient-based Localization**（`1610.02391`，B 轨 **#658**，共同作者，IJCV 2019）；**VQA: Visual Question Answering**（**#1058**，ICCV 2015，共同作者，r487 增补）；视觉问答 / 视觉归因方向 |
+| 代表论文 | **Grad-CAM: Visual Explanations from Deep Networks via Gradient-based Localization**（`1610.02391`，B 轨 **#658**，共同作者，IJCV 2019）；**VQA: Visual Question Answering**（**#1058**，ICCV 2015，共同作者，r487 增补）；**CIDEr: Consensus-based Image Description Evaluation**（`1411.5726`，B 轨 **#1288**，末位；CVPR 2015，论文时 Virginia Tech）；视觉问答 / 视觉归因方向 |
 | 邮箱 | **deviparikh.dp@gmail.com**（A 级：本人主页 <https://deviparikh.com/> `mailto:` 明文，2026-12-06 实测） |
 | 主页 | <https://deviparikh.com/>（`200`） |
 | X 账号 | **@deviparikh**（三重：本人主页外链 `twitter.com/deviparikh` + `x.com/deviparikh` `200`，`og:title`=`Devi Parikh (@deviparikh) on X`，bio=`Co-CEO @yutori_ai ... Previously: ... Georgia Tech.`） |
@@ -22254,7 +22255,7 @@
 |:--|:--|
 | 姓名 | C. Lawrence Zitnick（`语言=英文(判据=英语姓名族属 + 论文时机构未列；未发信)`） |
 | 机构 | 论文时机构未在 PDF 首页列出（arXiv:1505.00468v7）；现况未核 |
-| 代表论文 | VQA: Visual Question Answering（**#1058** 六作，ICCV 2015 pp.2425–2433）· **CLEVR: A Diagnostic Dataset for Compositional Language and Elementary Visual Reasoning**（**#1122** 五作；CVPR 2017 pp.1988–1997，arXiv:1612.06890v1，论文时 Facebook AI Research） |
+| 代表论文 | VQA: Visual Question Answering（**#1058** 六作，ICCV 2015 pp.2425–2433）· **CLEVR: A Diagnostic Dataset for Compositional Language and Elementary Visual Reasoning**（**#1122** 五作；CVPR 2017 pp.1988–1997，arXiv:1612.06890v1，论文时 Facebook AI Research）· **CIDEr: Consensus-based Image Description Evaluation**（**#1288** 二作；CVPR 2015 pp.4566–4575，arXiv:1411.5726v2，论文时 Microsoft Research） |
 | 邮箱 | 无 A 级明文现行页 ⇒ 只建档 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -26422,7 +26423,7 @@
 |:--|:--|
 | 姓名 | Vincent Dumoulin（`语言=法文称谓问候+英文正文(判据=法语姓名族属 + 加拿大 Université de Montréal/Mila 法语区机构；未发信)`） |
 | 机构 | 论文时 Montreal Institute for Learning Algorithms (Mila) / Université de Montréal〔PDF 首页〕；现况未核 |
-| 代表论文 | Improved Training of Wasserstein GANs（**#1151** 四作；NeurIPS 30 (2017)，arXiv:1704.00028v3） |
+| 代表论文 | Improved Training of Wasserstein GANs（**#1151** 四作；NeurIPS 30 (2017)，arXiv:1704.00028v3）· **FiLM: Visual Reasoning with a General Conditioning Layer**（**#1287** 四作；AAAI 2018，arXiv:1709.07871v2） |
 | 邮箱 | PDF 首页明文 2017 旧邮箱 `vincent.dumoulin@umontreal.ca`〔仅记录，不用于联系〕 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -29315,7 +29316,7 @@
 |:--|:--|
 | 姓名 | Ethan Perez（`语言=英文(判据=英文姓名族属 + 美国 Anthropic 机构；未发信)`） |
 | 机构 | 论文时 Anthropic / Redwood Research / Mila / Oxford / ARC / Open Philanthropy / Apart Research 之一〔PDF 首页共列 7 机构〕；现况未核 |
-| 代表论文 | Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training（**#1199** 末位通讯；arXiv:2401.05566v3（2024 预印本）） |
+| 代表论文 | Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training（**#1199** 末位通讯；arXiv:2401.05566v3（2024 预印本））· **FiLM: Visual Reasoning with a General Conditioning Layer**（**#1287** 一作；AAAI 2018，arXiv:1709.07871v2，论文时 MILA/Université de Montréal + Rice University） |
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -32693,7 +32694,7 @@
 |:--|:--|
 | 姓名 | Harm de Vries（`语言=荷兰语称谓问候+英文正文(判据=荷兰语姓名族属 de Vries + ServiceNow Research 机构)；未发信`） |
 | 机构 | 论文时 ServiceNow Research〔PDF 首页〕；现况未核 |
-| 代表论文 | BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions（**#1252** 三十二作（通讯）；arXiv:2406.15877v5 / ICLR 2025） |
+| 代表论文 | BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions（**#1252** 三十二作（通讯）；arXiv:2406.15877v5 / ICLR 2025）· **FiLM: Visual Reasoning with a General Conditioning Layer**（**#1287** 三作；AAAI 2018，arXiv:1709.07871v2，论文时 MILA/Université de Montréal + Univ. Lille） |
 | 邮箱 | PDF 未见个人明文邮箱（通讯 `contact@bigcode-project.org`，仅记录不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -34273,3 +34274,55 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：PEGASUS 三作 / GSG 目标 + MLM 联合（100k–200k 增益、500k 抑制）+ vocab 96k → serves **pretrain / data / posttrain / harness / zhulong / SLM**；未发信：仅 2020 旧邮箱 + 无 xianlun 中文版 ⇒ 不发信。 |
+
+### 2559. Florian Strub（待跟踪（只建档）· FiLM #1287 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Florian Strub（`语言=法文称谓问候+英文正文(判据=法文姓名族属 + Univ. Lille/CNRS/Inria 法国机构，按 §2 欧洲语言规则)；未发信`） |
+| 机构 | 论文时 Univ. Lille, CNRS, Centrale Lille, Inria, UMR 9189 CRIStAL + MILA, Université de Montréal〔PDF 首页〕；现况未核 |
+| 代表论文 | FiLM: Visual Reasoning with a General Conditioning Layer（**#1287** 二作；AAAI 2018，arXiv:1709.07871v2） |
+| 邮箱 | 仅记录 2017 旧邮箱 `florian.strub@inria.fr`〔不用于发信〕；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：FiLM 二作 / γ/β 条件调制 + CLEVR 97.7% → serves **vision / zhulong / harness / pretrain / posttrain / data / SLM**；未发信：仅 2017 旧邮箱 + 无 xianlun 中文版（`/abs/1709.07871v1` 404）⇒ 不发信。 |
+
+### 2560. Ramakrishna Vedantam（待跟踪（只建档）· CIDEr #1288 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ramakrishna Vedantam（`语言=英文(判据=南亚姓名族属→英文兜底 + Virginia Tech 美国机构)；未发信`） |
+| 机构 | 论文时 Virginia Tech〔PDF 首页〕；现况未核 |
+| 代表论文 | CIDEr: Consensus-based Image Description Evaluation（**#1288** 一作；CVPR 2015 pp.4566–4575，arXiv:1411.5726v2） |
+| 邮箱 | 仅记录 2014 旧邮箱 `vrama91@vt.edu`〔不用于发信〕；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：CIDEr 一作 / 人类共识 n-gram TF-IDF 指标 + PASCAL-50S/ABSTRACT-50S → serves **vision / harness / zhulong / posttrain / data**；未发信：仅 2014 旧邮箱 + 无 xianlun 中文版（`/abs/1411.5726v1` 404）⇒ 不发信。 |
+
+### 2561. Satanjeev Banerjee（待跟踪（只建档）· METEOR #1289 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Satanjeev Banerjee（`语言=英文(判据=南亚姓名族属→英文兜底 + Carnegie Mellon University 美国机构)；未发信`） |
+| 机构 | 论文时 Language Technologies Institute, Carnegie Mellon University〔PDF 首页〕；现况未核 |
+| 代表论文 | METEOR: An Automatic Metric for MT Evaluation with Improved Correlation with Human Judgments（**#1289** 一作；ACL Workshop 2005 pp.65–72，ACL Anthology W05-0909） |
+| 邮箱 | 仅记录 2005 旧邮箱 `banerjee+@cs.cmu.edu`〔不用于发信〕；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：METEOR 一作 / F_mean + chunk penalty 指标 → serves **harness / zhulong / posttrain / data**；未发信：仅 2005 旧邮箱 + 无 xianlun 中文版（无 arXiv 条目）⇒ 不发信。 |
+
+### 2562. Alon Lavie（待跟踪（只建档）· METEOR #1289 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alon Lavie（`语言=英文(判据=英文姓名族属 + Carnegie Mellon University 美国机构)；未发信`） |
+| 机构 | 论文时 Language Technologies Institute, Carnegie Mellon University〔PDF 首页〕；现况未核 |
+| 代表论文 | METEOR: An Automatic Metric for MT Evaluation with Improved Correlation with Human Judgments（**#1289** 二作；ACL Workshop 2005 pp.65–72，ACL Anthology W05-0909） |
+| 邮箱 | 仅记录 2005 旧邮箱 `alavie@cs.cmu.edu`〔不用于发信〕；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：METEOR 二作 / 系统级相关 0.964 + 指标成分消融 → serves **harness / zhulong / posttrain / data**；未发信：仅 2005 旧邮箱 + 无 xianlun 中文版（无 arXiv 条目）⇒ 不发信。 |
