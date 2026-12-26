@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-27 07:0x · r587 · 07:00 时窗）**：作者 **3008** 人（编号最大 **3008**，本轮 **+8**：`#1356 DPT` → 新 **René Ranftl #3001**（1；论文时 Intel Labs〔PDF 首页〕；只建档；既有 **Alexey Bochkovskiy #2514 / Vladlen Koltun #2529** 增补 #1356 代表作）；`#1357 Informer` → 新 **Haoyi Zhou #3002 / Shanghang Zhang #3003 / Jieqi Peng #3004 / Shuai Zhang #3005 / Jianxin Li #3006 / Hui Xiong #3007 / Wancai Zhang #3008**（7；论文时 Beihang University / UC Berkeley / Rutgers University / SEDD Company〔PDF 首页〕；只建档）；`#1358 GQA` → 0 新（既有 **Drew A. Hudson #1746 / Christopher D. Manning #459** 增补 #1358 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-27 06:0x · r586 · 06:00 时窗）**：作者 **3000** 人（编号最大 **3000**，本轮 **+4**：`#1353 Two-Stream Convolutional Networks` → 0 新（既有 **Karen Simonyan #406 / Andrew Zisserman #405** 增补 #1353 代表作）；`#1354 PixelCNN++` → 新 **Andrej Karpathy #2997**（1；论文时 OpenAI〔PDF 首页〕；只建档；既有 **Tim Salimans #604 / Xi Chen #2117 / Diederik P. Kingma #99** 增补 #1354 代表作）；`#1355 Swin Transformer V2` → 新 **Yixuan Wei #2998 / Jia Ning #2999 / Baining Guo #3000**（3；论文时 Microsoft Research Asia〔PDF 首页〕；只建档；既有 **Ze Liu #161 / Han Hu #2093 / Yutong Lin #2917 / Zhuliang Yao #2919 / Zhenda Xie #2914 / Yue Cao #2916 / Zheng Zhang #2915 / Li Dong #485 / Furu Wei #139** 增补 #1355 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-27 05:0x · r585 · 05:00 时窗）**：作者 **2996** 人（编号最大 **2996**，本轮 **+14**：`#1350 Offline RL with Implicit Q-Learning` → 新 **Ilya Kostrikov #2983 / Ashvin Nair #2984**（2；论文时 UC Berkeley〔PDF 首页〕；只建档；既有 **Sergey Levine #37** 增补 #1350 代表作）；`#1351 Align before Fuse（ALBEF）` → 新 **Junnan Li #2985 / Ramprasaath R. Selvaraju #2986 / Akhilesh Deepak Gotmare #2987 / Steven Hoi #2988**（4；论文时 Salesforce Research〔PDF 首页〕；只建档；既有 **Shafiq Joty #457 / Caiming Xiong #312** 增补 #1351 代表作）；`#1352 OBELICS` → 新 **Hugo Laurençon #2989 / Lucile Saulnier #2990 / Léo Tronchon #2991 / Stas Bekman #2992 / Thomas Wang #2993 / Siddharth Karamcheti #2994 / Douwe Kiela #2995 / Matthieu Cord #2996**（8；论文时 Hugging Face / Sorbonne Université / Stanford University〔PDF 首页〕；只建档；既有 **Amanpreet Singh #340・#543 / Anton Lozhkov #200 / Alexander M. Rush #1936 / Victor Sanh #337** 增补 #1352 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-27 04:0x · r584 · 04:00 时窗）**：作者 **2982** 人（编号最大 **2982**，本轮 **+17**：`#1347 CogView` → 新 **Wenyi Hong #2966 / Chang Zhou #2967 / Da Yin #2968 / Xu Zou #2969 / Zhou Shao #2970 / Hongxia Yang #2971**（6；论文时 Tsinghua University / DAMO Academy, Alibaba Group / BAAI〔PDF 首页〕；只建档；既有 **Ming Ding #547 / Zhuoyi Yang #2758 / Wendi Zheng #2760 / Junyang Lin #135 / Jie Tang #304・#414** 增补 #1347 代表作）；`#1348 Offline RL as One Big Sequence Modeling Problem` → 新 **Michael Janner #2972 / Qiyang Li #2973**（2；论文时 UC Berkeley〔PDF 首页〕；只建档；既有 **Sergey Levine #37** 增补 #1348 代表作）；`#1349 AppAgent` → 新 **Chi Zhang #2974 / Zhao Yang #2975 / Jiaxuan Liu #2976 / Yanda Li #2977 / Yucheng Han #2978 / Xin Chen #2979 / Zebiao Huang #2980 / Bin Fu #2981 / Gang Yu #2982**（9；论文时 Tencent〔PDF 首页〕；只建档）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
@@ -6757,7 +6758,7 @@
 |:--|:--|
 | 姓名 | Christopher D. Manning（英语姓名族属 ⇒ 英文） |
 | 机构 | **Stanford University**（CS & Linguistics；X 页 bio 逐字 `Founder @stanfordnlp, cs224n NLP & @StanfordHAI—Prof. Emer. CS & Linguistics @Stanford`） |
-| 代表论文 | **RAPTOR**（2024，B 轨 **#493**，arXiv `2401.18059`，末位资深作者；ICLR 2024）· **GloVe**（**#876**，EMNLP 2014 pp. 1532–1543，末位作者） |
+| 代表论文 | **RAPTOR**（2024，B 轨 **#493**，arXiv `2401.18059`，末位资深作者；ICLR 2024）· **GloVe**（**#876**，EMNLP 2014 pp. 1532–1543，末位作者）· **GQA: A New Dataset for Real-World Visual Reasoning and Compositional Question Answering**（**#1358** 末位作者；CVPR 2019 pp.6693–6702，DOI 10.1109/CVPR.2019.00686，arXiv:1902.09506v3） |
 | 邮箱 | **B 级** `manning@cs.stanford.edu`（<https://web.stanford.edu/~manning/> `200` / 1,177 B 明文；**页面页脚 `Last modified: Wed Sep 6 11:14:13 PDT 2000` ⇒ 时效存疑，记为 B 级、本轮不发信**；其现行主页 `nlp.stanford.edu/~manning/` 经代理 `000` / 直连 `502`，未能取到现行明文地址） |
 | 主页 | 现行主页未取到（`https://nlp.stanford.edu/~manning/` 代理 `000` / 直连 `502`）；仅旧「ex home page」<https://web.stanford.edu/~manning/> `200` / 1,177 B |
 | X 账号 | **`@chrmanning`（单源待核，不计入已核验）**：代理抓 `x.com/chrmanning` `200` / 194,803 B，`og:title` = `Christopher Manning (@chrmanning) / X`、bio = `Founder @stanfordnlp, cs224n NLP & @StanfordHAI—Prof. Emer. CS & Linguistics @Stanford—GP @aixventureshq—p/t MTS @moonlake—Australian 🇦🇺—Do #NLProc & #AI` ⇒ 与本人身份强匹配，但缺「本人主页外链」第二源 ⇒ 按铁律记待核 |
@@ -23599,7 +23600,7 @@
 |:--|:--|
 | 姓名 | Drew A. Hudson（`语言=英文(判据=英文姓名族属 + 美国 Stanford 机构；英文兜底；未发信)`） |
 | 机构 | 论文时 Center for Research on Foundation Models (CRFM), Stanford HAI / Stanford University〔PDF 首页〕；现况未核 |
-| 代表论文 | On the Opportunities and Risks of Foundation Models（**#1102** 二作；arXiv:2108.07258v3，2021-08-16 / v3 2022-07-12，DOI `10.48550/arXiv.2108.07258`；共 114 位作者） |
+| 代表论文 | On the Opportunities and Risks of Foundation Models（**#1102** 二作；arXiv:2108.07258v3，2021-08-16 / v3 2022-07-12，DOI `10.48550/arXiv.2108.07258`；共 114 位作者）· **GQA: A New Dataset for Real-World Visual Reasoning and Compositional Question Answering**（**#1358** 一作；CVPR 2019 pp.6693–6702，DOI 10.1109/CVPR.2019.00686，arXiv:1902.09506v3） |
 | 邮箱 | 未找到 A 级明文现行邮箱（不猜；PDF 首页仅通讯 Percy Liang `pliang@cs.stanford.edu`〔不用于联系〕） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -33720,7 +33721,7 @@
 |:--|:--|
 | 姓名 | Alexey Bochkovskiy（`语言=俄语称谓+英文正文(判据=俄语姓名族属 Alexey Bochkovskiy；未发信)`） |
 | 机构 | 论文时无机构署名（PDF 首页仅个人 gmail `alexeyab84@gmail.com`；合作者在 Academia Sinica）〔PDF 首页〕；现况未核 |
-| 代表论文 | YOLOv4: Optimal Speed and Accuracy of Object Detection（**#1272** 共同一作 *；arXiv:2004.10934v1 / 预印本 2020） |
+| 代表论文 | YOLOv4: Optimal Speed and Accuracy of Object Detection（**#1272** 共同一作 *；arXiv:2004.10934v1 / 预印本 2020）· **Vision Transformers for Dense Prediction（DPT）**（**#1356** 二作；ICCV 2021 pp.12159–12168，DOI 10.1109/ICCV48922.2021.01196，arXiv:2103.13413v1） |
 | 邮箱 | PDF 首页明文 `alexeyab84@gmail.com`（2020 论文邮箱，未核现行 ⇒ 仅记录不用于发信） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -33915,7 +33916,7 @@
 |:--|:--|
 | 姓名 | Vladlen Koltun（`语言=俄语称谓问候+英文正文(判据=俄语姓名族属 Vladlen Koltun + 美国 Intel Labs 机构；未发信)`） |
 | 机构 | 论文时 Intel Labs, Santa Clara, CA〔PDF 首页〕；现况未核 |
-| 代表论文 | An Empirical Evaluation of Generic Convolutional and Recurrent Networks for Sequence Modeling（**#1276** 末位；arXiv:1803.01271v2 / 预印本 2018） |
+| 代表论文 | An Empirical Evaluation of Generic Convolutional and Recurrent Networks for Sequence Modeling（**#1276** 末位；arXiv:1803.01271v2 / 预印本 2018）· **Vision Transformers for Dense Prediction（DPT）**（**#1356** 末位作者；ICCV 2021 pp.12159–12168，DOI 10.1109/ICCV48922.2021.01196，arXiv:2103.13413v1） |
 | 邮箱 | PDF 首页明文 2018 通讯邮箱 `vkoltun@gmail.edu`（仅记录不用于联系）；未找到 A 级现行明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -40045,3 +40046,107 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**Swin Transformer V2**（res-post-norm + scaled cosine attention + Log-CPB + SimMIM + 3B/1,536²）→ serves **vision / pretrain / zhulong / data / harness / SLM / designflow**；未发信：PDF 有旧明文邮箱 + 无 xianlun 中文版（`/abs/2111.09883v1`、`v2` 404 已核）⇒ 只建档。 |
+
+### 3001. René Ranftl（待跟踪（只建档）· DPT #1356 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | René Ranftl（`语言=德语称谓问候+英文正文(判据=德语姓名族属 + 美国 Intel Labs 机构)；未发信`） |
+| 机构 | 论文时 Intel Labs〔PDF 首页〕；现况未核 |
+| 代表论文 | Vision Transformers for Dense Prediction（**#1356** 一作；ICCV 2021 pp.12159–12168，DOI 10.1109/ICCV48922.2021.01196，arXiv:2103.13413v1） |
+| 邮箱 | PDF 首页明文 `rene.ranftl@intel.com`（2021 旧邮箱，仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DPT**（ViT 稠密预测 + Reassemble/Fusion + zero-shot 深度 23–28% 提升 + ADE20K 49.02 / Pascal Context 60.46）→ serves **vision / designflow / pretrain / harness / data / SLM / zhulong**；未发信：PDF 有旧明文邮箱 + 无 xianlun 中文版（`/abs/2103.13413v1` 404 已核）⇒ 只建档。 |
+
+### 3002. Haoyi Zhou（待跟踪（只建档）· Informer #1357 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Haoyi Zhou（`语言=中文(判据=拼音姓名族属 + 中国 Beihang University 机构)；未发信`） |
+| 机构 | 论文时 Beihang University〔PDF 首页〕；现况未核 |
+| 代表论文 | Informer: Beyond Efficient Transformer for Long Sequence Time-Series Forecasting（**#1357** 一作；AAAI 2021 35(12):11106–11115，DOI 10.1609/aaai.v35i12.17325，arXiv:2012.07436v3） |
+| 邮箱 | PDF 首页明文 `zhouhy@act.buaa.edu.cn`（2020/2021 旧邮箱，仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**Informer**（ProbSparse O(L log L) + 自注意力蒸馏 + 生成式解码器 + 长序列时序预测）→ serves **zhulong / pretrain / harness / data / SLM / designflow**；未发信：PDF 有旧明文邮箱 + 无 xianlun 中文版（`/abs/2012.07436v1`、`v3` 404 已核）⇒ 只建档。 |
+
+### 3003. Shanghang Zhang（待跟踪（只建档）· Informer #1357 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Shanghang Zhang（`语言=中文(判据=拼音姓名族属 + 华人研究者；论文时 UC Berkeley)；未发信`） |
+| 机构 | 论文时 UC Berkeley〔PDF 首页〕；现况未核 |
+| 代表论文 | Informer: Beyond Efficient Transformer for Long Sequence Time-Series Forecasting（**#1357** 二作；AAAI 2021 35(12):11106–11115，DOI 10.1609/aaai.v35i12.17325，arXiv:2012.07436v3） |
+| 邮箱 | PDF 首页明文 `shz@eecs.berkeley.edu`（2020/2021 旧邮箱，仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**Informer**（ProbSparse O(L log L) + 自注意力蒸馏 + 生成式解码器 + 长序列时序预测）→ serves **zhulong / pretrain / harness / data / SLM / designflow**；未发信：PDF 有旧明文邮箱 + 无 xianlun 中文版（`/abs/2012.07436v1`、`v3` 404 已核）⇒ 只建档。 |
+
+### 3004. Jieqi Peng（待跟踪（只建档）· Informer #1357 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jieqi Peng（`语言=中文(判据=拼音姓名族属 + 中国 Beihang University 机构)；未发信`） |
+| 机构 | 论文时 Beihang University〔PDF 首页〕；现况未核 |
+| 代表论文 | Informer: Beyond Efficient Transformer for Long Sequence Time-Series Forecasting（**#1357** 三作；AAAI 2021 35(12):11106–11115，DOI 10.1609/aaai.v35i12.17325，arXiv:2012.07436v3） |
+| 邮箱 | PDF 首页明文 `pengjq@act.buaa.edu.cn`（2020/2021 旧邮箱，仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**Informer**（ProbSparse O(L log L) + 自注意力蒸馏 + 生成式解码器 + 长序列时序预测）→ serves **zhulong / pretrain / harness / data / SLM / designflow**；未发信：PDF 有旧明文邮箱 + 无 xianlun 中文版（`/abs/2012.07436v1`、`v3` 404 已核）⇒ 只建档。 |
+
+### 3005. Shuai Zhang（待跟踪（只建档）· Informer #1357 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Shuai Zhang（`语言=中文(判据=拼音姓名族属 + 中国 Beihang University 机构)；未发信`） |
+| 机构 | 论文时 Beihang University〔PDF 首页〕；现况未核 |
+| 代表论文 | Informer: Beyond Efficient Transformer for Long Sequence Time-Series Forecasting（**#1357** 四作；AAAI 2021 35(12):11106–11115，DOI 10.1609/aaai.v35i12.17325，arXiv:2012.07436v3） |
+| 邮箱 | PDF 首页明文 `zhangs@act.buaa.edu.cn`（2020/2021 旧邮箱，仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**Informer**（ProbSparse O(L log L) + 自注意力蒸馏 + 生成式解码器 + 长序列时序预测）→ serves **zhulong / pretrain / harness / data / SLM / designflow**；未发信：PDF 有旧明文邮箱 + 无 xianlun 中文版（`/abs/2012.07436v1`、`v3` 404 已核）⇒ 只建档。 |
+
+### 3006. Jianxin Li（待跟踪（只建档）· Informer #1357 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jianxin Li（`语言=中文(判据=拼音姓名族属 + 中国 Beihang University 机构)；未发信`） |
+| 机构 | 论文时 Beihang University〔PDF 首页〕；现况未核 |
+| 代表论文 | Informer: Beyond Efficient Transformer for Long Sequence Time-Series Forecasting（**#1357** 五作；AAAI 2021 35(12):11106–11115，DOI 10.1609/aaai.v35i12.17325，arXiv:2012.07436v3） |
+| 邮箱 | PDF 首页明文 `lijx@act.buaa.edu.cn`（2020/2021 旧邮箱，仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**Informer**（ProbSparse O(L log L) + 自注意力蒸馏 + 生成式解码器 + 长序列时序预测）→ serves **zhulong / pretrain / harness / data / SLM / designflow**；未发信：PDF 有旧明文邮箱 + 无 xianlun 中文版（`/abs/2012.07436v1`、`v3` 404 已核）⇒ 只建档。 |
+
+### 3007. Hui Xiong（待跟踪（只建档）· Informer #1357 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hui Xiong（`语言=中文(判据=拼音姓名族属 + 华人研究者；论文时 Rutgers University)；未发信`） |
+| 机构 | 论文时 Rutgers University〔PDF 首页〕；现况未核 |
+| 代表论文 | Informer: Beyond Efficient Transformer for Long Sequence Time-Series Forecasting（**#1357** 六作；AAAI 2021 35(12):11106–11115，DOI 10.1609/aaai.v35i12.17325，arXiv:2012.07436v3） |
+| 邮箱 | PDF 首页明文 `xionghui@gmail.com`（2020/2021 旧邮箱，仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**Informer**（ProbSparse O(L log L) + 自注意力蒸馏 + 生成式解码器 + 长序列时序预测）→ serves **zhulong / pretrain / harness / data / SLM / designflow**；未发信：PDF 有旧明文邮箱 + 无 xianlun 中文版（`/abs/2012.07436v1`、`v3` 404 已核）⇒ 只建档。 |
+
+### 3008. Wancai Zhang（待跟踪（只建档）· Informer #1357 末作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Wancai Zhang（`语言=中文(判据=拼音姓名族属 + 中国 SEDD Company 机构)；未发信`） |
+| 机构 | 论文时 SEDD Company〔PDF 首页〕；现况未核 |
+| 代表论文 | Informer: Beyond Efficient Transformer for Long Sequence Time-Series Forecasting（**#1357** 末作（共 7 位）；AAAI 2021 35(12):11106–11115，DOI 10.1609/aaai.v35i12.17325，arXiv:2012.07436v3） |
+| 邮箱 | PDF 首页明文 `zhangwancaibuaa@gmail.com`（2020/2021 旧邮箱，仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**Informer**（ProbSparse O(L log L) + 自注意力蒸馏 + 生成式解码器 + 长序列时序预测）→ serves **zhulong / pretrain / harness / data / SLM / designflow**；未发信：PDF 有旧明文邮箱 + 无 xianlun 中文版（`/abs/2012.07436v1`、`v3` 404 已核）⇒ 只建档。 |
