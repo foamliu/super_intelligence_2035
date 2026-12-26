@@ -410,5 +410,27 @@
     "n_done": 6,
     "status": "6/6",
     "note": "balanced_295k SFT on hf_iter_570000 base (vs 480k) — NEGATIVE: 28.0% < 33.0% (480k). gsm8k 33 vs 39, mbpp 1 vs 24, bbh 59 vs 70. Newer pretrain ckpt (570k) SFTs worse than 480k on L2."
+  },
+  "grpo_combined_on_balanced_200upd": {
+    "gsm8k": 0.38,
+    "math": 0.21,
+    "humaneval": 0.21,
+    "mbpp": 0.18,
+    "bbh": 0.72,
+    "mmlu": 0.24,
+    "l2_avg": 32.33,
+    "n_done": 6,
+    "note": "GRPO combined reward on balanced_295k SFT, 200upd — NEGATIVE (< best 33.67%)"
+  },
+  "grpo_math_on_balanced_200upd": {
+    "gsm8k": 0.4,
+    "math": 0.18,
+    "humaneval": 0.21,
+    "mbpp": 0.22,
+    "bbh": 0.71,
+    "mmlu": 0.24,
+    "l2_avg": 32.67,
+    "n_done": 6,
+    "note": "GRPO math reward on balanced_295k SFT, 200upd — NEGATIVE (< best 33.67%)"
   }
 }
