@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-27 00:0x · r580 · 00:00 时窗）**：作者 **2931** 人（编号最大 **2931**，本轮 **+18**：`#1335 SimMIM` → 新 **Zhenda Xie #2914 / Zheng Zhang #2915 / Yue Cao #2916 / Yutong Lin #2917 / Jianmin Bao #2918 / Zhuliang Yao #2919 / Qi Dai #2920**（7；论文时 Tsinghua / MSRA / Xi'an Jiaotong〔PDF 首页〕；只建档；既有 **Han Hu #2093** 增补 #1335 代表作；⚠️ Zhenda Xie #2914 与 #2862〔DeepSeek LLM〕同名且 OpenAlex ID 不同，未合并）；`#1336 Progressive Neural Networks` → 新 **Andrei A. Rusu #2921 / Neil C. Rabinowitz #2922 / Guillaume Desjardins #2923 / Hubert Soyer #2924 / Raia Hadsell #2925**（5；论文时 Google DeepMind London〔PDF 首页〕；只建档；既有 **James Kirkpatrick #675 / Koray Kavukcuoglu #31 / Razvan Pascanu #677** 增补 #1336 代表作）；`#1337 VideoMAE V2` → 新 **Bingkun Huang #2926 / Zhiyu Zhao #2927 / Zhan Tong #2928 / Yinan He #2929 / Yi Wang #2930 / Yali Wang #2931**（6；论文时 Nanjing University / Shanghai AI Lab / SIAT CAS〔PDF 首页〕；只建档；既有 **Limin Wang #288・#553 / Yu Qiao #2276** 增补 #1337 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-26 23:0x · r579 · 23:00 时窗）**：作者 **2913** 人（编号最大 **2913**，本轮 **+15**：`#1332 Pay Attention to MLPs（gMLP）` → 新 **Zihang Dai #2899 / David R. So #2900**（2；论文时 Google Research, Brain Team〔PDF 首页〕；只建档；既有 **Hanxiao Liu #1684 / Quoc V. Le #247・#446** 增补 #1332 代表作）；`#1333 Efficient Training of Language Models to Fill in the Middle（FIM）` → 新 **Mohammad Bavarian #2901 / Heewoo Jun #2902 / Nikolas Tezak #2903 / Christine McLeavey #2904 / Jerry Tworek #2905 / Mark Chen #2906**（6；论文时 OpenAI〔PDF 首页〕；只建档；既有 **John Schulman #96・#389** 增补 #1333 代表作）；`#1334 MetaFormer Is Actually What You Need for Vision` → 新 **Weihao Yu #2907 / Mi Luo #2908 / Pan Zhou #2909 / Chenyang Si #2910 / Yichen Zhou #2911 / Xinchao Wang #2912 / Jiashi Feng #2913**（7；论文时 Sea AI Lab / National University of Singapore〔PDF 首页〕；只建档；既有 **Shuicheng Yan #1718** 增补 #1334 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-26 22:0x · r578 · 22:00 时窗）**：作者 **2898** 人（编号最大 **2898**，本轮 **+13**：`#1329 Fuzz4All` → 新 **Matteo Paltenghi #2886 / Jia Le Tian #2887 / Michael Pradel #2888**（3；University of Stuttgart / UIUC；只建档；既有 **Chunqiu Steven Xia #244 / Lingming Zhang #243** 增补 #1329 代表作）；`#1330 AnalogCoder` → 新 **Sungyoung Lee #2889 / Guojin Chen #2890 / Souradip Poddar #2891 / Mengkang Hu #2892**（4；UT Austin / CUHK / HKU；只建档；既有 **Yao Lai #533 / David Z. Pan #103 / Ping Luo #534** 增补 #1330 代表作）；`#1331 SnapKV` → 新 **Yuhong Li #2893 / Yingbing Huang #2894 / Bowen Yang #2895 / Bharat Venkitesh #2896 / Acyr Locatelli #2897 / Hanchen Ye #2898**（6；UIUC / Cohere；只建档；既有 **Tianle Cai #246 / Patrick Lewis #89 / Deming Chen #434** 增补 #1331 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-26 21:0x · r577 · 21:00 时窗）**：作者 **2885** 人（编号最大 **2885**，本轮 **+89**：`#1326 Align your Latents（Video LDM）` → 新 **Huan Ling #2797 / Seung Wook Kim #2798 / Sanja Fidler #2799 / Karsten Kreis #2800**（4；NVIDIA / Vector Institute / University of Toronto；只建档；既有 **Andreas Blattmann #2615 / Robin Rombach #443 / Tim Dockhorn #2616** 增补 #1326 代表作）；`#1327 Kosmos-2` → 新 **Zhiliang Peng #2801**（1；Microsoft Research；只建档；既有 **Wenhui Wang #354 / Li Dong #485 / Yaru Hao #2681 / Shaohan Huang #2680 / Shuming Ma #140 / Furu Wei #139** 增补 #1327 代表作）；`#1328 DeepSeek LLM` → 新 **Xiao Bi #2802 … Yuheng Zou #2885**（84；DeepSeek-AI；只建档；既有 **Daya Guo #240 / Peiyi Wang #241** 增补 #1328 代表作；⚠️ Xiaodong Liu #2833 与 #1905〔UniLM/Microsoft〕、Yao Zhao #2881 与 #2557〔PEGASUS/Google〕同名不同人，未合并）；均只建档，X 未找到（不猜）。
@@ -906,7 +907,7 @@
 |:--|:--|
 | 姓名 | Koray Kavukcuoglu |
 | 机构 | **Google DeepMind**（SVP）· Google 首席 AI 架构师 |
-| 代表论文 | DQN（Nature 2015，**二作**）· 早期 CNN 特征学习（NIPS 2013）· **Matching Networks for One Shot Learning**（**#1126** 四作；NeurIPS 2016 29:3637–3645，arXiv:1606.04080v2）；**Spatial Transformer Networks**（**#1203** 四作；NIPS 2015，arXiv:1506.02025v3） · **Population Based Training of Neural Networks（#1232，十二作；arXiv:1711.09846v2；论文时 DeepMind）** | · **Conditional Image Generation with PixelCNN Decoders（#1239，六作/末位；arXiv:1606.05328v2；NeurIPS 2016；论文时 Google DeepMind）** · Bootstrap your own latent: A new approach to self-supervised Learning（**#1321** 十二作；NeurIPS 2020，arXiv:2006.07733v3）
+| 代表论文 | DQN（Nature 2015，**二作**）· 早期 CNN 特征学习（NIPS 2013）· **Matching Networks for One Shot Learning**（**#1126** 四作；NeurIPS 2016 29:3637–3645，arXiv:1606.04080v2）；**Spatial Transformer Networks**（**#1203** 四作；NIPS 2015，arXiv:1506.02025v3） · **Population Based Training of Neural Networks（#1232，十二作；arXiv:1711.09846v2；论文时 DeepMind）** | · **Conditional Image Generation with PixelCNN Decoders（#1239，六作/末位；arXiv:1606.05328v2；NeurIPS 2016；论文时 Google DeepMind）** · Bootstrap your own latent: A new approach to self-supervised Learning（**#1321** 十二作；NeurIPS 2020，arXiv:2006.07733v3） · **Progressive Neural Networks（#1336 六作；arXiv:1606.04671v4；论文时 Google DeepMind）** |
 | 邮箱 | **未找到**（无公开个人邮箱） |
 | 主页 | 未找到 |
 | X 账号 | **@koraykv**（核验：X 页 `og:description` = `SVP, Google DeepMind / Chief AI Architect, Google.`；`HTTP 200`） |
@@ -4516,7 +4517,7 @@
 |:--|:--|
 | 姓名 | Limin Wang（主页直接写「王利民」，中文名有据） |
 | 机构 | **南京大学**（Nanjing University，计算机系 / 多媒体计算组 MCG；主页域 `wanglimin.github.io` 写明） |
-| 代表论文 | **VideoMAE**（`2203.12602`，B 轨 #309，末位）· 视频自监督预训练与动作识别主线 |
+| 代表论文 | **VideoMAE**（`2203.12602`，B 轨 #309，末位）· 视频自监督预训练与动作识别主线 · **VideoMAE V2: Scaling Video Masked Autoencoders with Dual Masking（#1337 一作〔共同一作 ∗〕；CVPR 2023 pp.14549–14560，arXiv:2303.16727v2）** |
 | 邮箱 | `lmwang.nju@gmail.com`（**A 级**：本人主页 `https://wanglimin.github.io/` 页内明文 `lmwang.nju [at] gmail.com`，2026-11-21 09:0x 实测 `HTTP 200` / 55,527 B，按 `[at]` 规则确定性还原） |
 | 主页 | <https://wanglimin.github.io/> |
 | X 账号 | **未找到**（主页未见 X 链接；🚫 不猜） |
@@ -7974,7 +7975,7 @@
 |:--|:--|
 | 姓名 | Limin Wang（`语言=中文(判据=中文姓名王利民 + 华人研究者；机构南京大学)`） |
 | 机构 | **Nanjing University**（教授；MVBench 通讯作者之一） |
-| 代表论文 | MVBench: A Comprehensive Multi-modal Video Understanding Benchmark（arXiv `2311.17005`，B 轨 **#589**，**通讯作者**，CVPR 2024） |
+| 代表论文 | MVBench: A Comprehensive Multi-modal Video Understanding Benchmark（arXiv `2311.17005`，B 轨 **#589**，**通讯作者**，CVPR 2024） · **VideoMAE V2: Scaling Video Masked Autoencoders with Dual Masking（#1337 一作〔共同一作 ∗〕；CVPR 2023 pp.14549–14560，arXiv:2303.16727v2）** |
 | 邮箱 | **A 级** `lmwang.nju@gmail.com`（本人主页 <https://wanglimin.github.io/> `200` / 55,527 B，页面明文 `Email: lmwang.nju [at] gmail.com`；2026-12-03 复核） |
 | 主页 | <https://wanglimin.github.io/>（`200` / 55,527 B，`<title>`=`Limin Wang`） |
 | X 账号 | **未找到 X**（本人主页无 x/twitter 外链；不猜 handle） |
@@ -9563,7 +9564,7 @@
 |:--|:--|
 | 姓名 | James Kirkpatrick（`语言=英文(判据=英语姓名族属 Kirkpatrick + 英国/DeepMind)`） |
 | 机构 | **Google DeepMind**（EWC 一作；OpenAlex 机构核 = Google DeepMind） |
-| 代表论文 | **Overcoming catastrophic forgetting in neural networks**（EWC，arXiv `1612.00796`，B 轨 #713，一作 / 共 9 人，PNAS 2017，被引 OpenAlex 13,467 / Crossref 6,961） |
+| 代表论文 | **Overcoming catastrophic forgetting in neural networks**（EWC，arXiv `1612.00796`，B 轨 #713，一作 / 共 9 人，PNAS 2017，被引 OpenAlex 13,467 / Crossref 6,961） · **Progressive Neural Networks（#1336 五作；论文时 Google DeepMind；arXiv:1606.04671v4）** |
 | 邮箱 | 未找到（不猜；DeepMind 未公开个人邮箱，本轮未定位可读明文） |
 | 主页 | 未单独核（以 OpenAlex 机构 + arXiv 作者为据） |
 | X 账号 | 未找到 X（不猜） |
@@ -9589,7 +9590,7 @@
 |:--|:--|
 | 姓名 | Razvan Pascanu（`语言=英文(判据=罗马尼亚姓名 Pascanu，但机构 DeepMind〔英国〕、以英文发表；罗马尼亚语不在"母语问候"清单内 ⇒ 英文兜底)`） |
 | 机构 | **Google DeepMind**（EWC 二作；曾提出梯度裁剪经典工作；OpenAlex 机构核 = Google DeepMind） |
-| 代表论文 | **Overcoming catastrophic forgetting in neural networks**（EWC，arXiv `1612.00796`，B 轨 #713，第二作者 / 共 9 人，PNAS 2017，被引 OpenAlex 13,467 / Crossref 6,961） |
+| 代表论文 | **Overcoming catastrophic forgetting in neural networks**（EWC，arXiv `1612.00796`，B 轨 #713，第二作者 / 共 9 人，PNAS 2017，被引 OpenAlex 13,467 / Crossref 6,961） · **Progressive Neural Networks（#1336 七作；arXiv:1606.04671v4；论文时 Google DeepMind）** |
 | 邮箱 | 未找到（不猜；DeepMind 未公开个人邮箱） |
 | 主页 | 未单独核（以 OpenAlex 机构 + arXiv 作者为据；个人站点 GET 未见明文邮箱） |
 | X 账号 | 未找到 X（`x.com/rpascanu` GET `404` ⇒ 不猜） |
@@ -28105,7 +28106,7 @@
 |:--|:--|
 | 姓名 | Han Hu（`语言=中文(判据=拼音姓名族属 Han Hu + 中国/微软亚洲研究院机构；未发信)`） |
 | 机构 | 论文时 Microsoft Research Asia〔PDF 首页〕；现况未核 |
-| 代表论文 | Deformable Convolutional Networks（**#1187** 六作；ICCV 2017，arXiv:1703.06211v3） |
+| 代表论文 | Deformable Convolutional Networks（**#1187** 六作；ICCV 2017，arXiv:1703.06211v3） · **SimMIM: A Simple Framework for Masked Image Modeling（#1335 八作〔末位；PDF 首页星标〕；CVPR 2022 pp.9643–9653，arXiv:2111.09886v2）** |
 | 邮箱 | PDF 首页明文 2017 旧邮箱 `hanhu@microsoft.com`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -30619,7 +30620,7 @@
 |:--|:--|
 | 姓名 | Yu Qiao（`语言=中文(判据=拼音姓名族属 + 中国上海人工智能实验室机构；未发信)`） |
 | 机构 | 论文时 Shanghai Artificial Intelligence Laboratory〔PDF 首页〕；现况未核 |
-| 代表论文 | LLaMA-Adapter: Efficient Fine-tuning of Language Models with Zero-init Attention（**#1214** 十作（末位；arXiv 元数据；PDF v3 首页标通讯†）；ICLR 2024，arXiv:2303.16199v3） |
+| 代表论文 | LLaMA-Adapter: Efficient Fine-tuning of Language Models with Zero-init Attention（**#1214** 十作（末位；arXiv 元数据；PDF v3 首页标通讯†）；ICLR 2024，arXiv:2303.16199v3） · **VideoMAE V2: Scaling Video Masked Autoencoders with Dual Masking（#1337 八作〔末位〕；CVPR 2023 pp.14549–14560，arXiv:2303.16727v2）** |
 | 邮箱 | PDF 首页明文 `qiaoyu@pjlab.org.cn`（2024；未核现行、不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -38244,7 +38245,7 @@
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
-| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+| 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 ⚠️ 另有 SimMIM #1335 同名作者 **Zhenda Xie #2914**（论文时 Tsinghua / MSRA；OpenAlex A5112985153；与本人 DeepSeek-AI OpenAlex A5166001339 不同，未合并）。 |
 
 ### 2863. Ziwei Xie（待跟踪（只建档）· DeepSeek LLM #1328 共作）
 
@@ -38908,3 +38909,237 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**MetaFormer / PoolFormer** → serves **vision / pretrain / data / zhulong / harness / SLM**；未发信：PDF 分组明文邮箱（B 级）+ 无 xianlun 中文版（`/abs/2111.11418v1`、`v2`、`v3` 404）⇒ 只建档。 |
+
+### 2914. Zhenda Xie（待跟踪（只建档）· SimMIM #1335 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhenda Xie（`语言=中文(判据=拼音姓名族属 + 中国清华/美国 MSRA 机构)；未发信`） |
+| 机构 | 论文时 Tsinghua University / Microsoft Research Asia〔PDF 首页〕；现况未核 |
+| 代表论文 | SimMIM: A Simple Framework for Masked Image Modeling（**#1335** 第 1 位共作（共同一作 ∗）（共 8 位）；CVPR 2022，arXiv:2111.09886v2） |
+| 邮箱 | `t-zhxie@microsoft.com` / B（PDF 首页明文 2021 旧邮箱，仅记录；未找到 A 级现行明文邮箱） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**SimMIM** → serves **vision / pretrain / data / zhulong / SLM / harness**；⚠️ 与 #2862 Zhenda Xie〔DeepSeek LLM〕同名、OpenAlex ID 不同（A5112985153 vs A5166001339），未合并。；未发信：PDF 有旧邮箱但无 xianlun 中文版（`/abs/2111.09886v1`、`v2` 404 已核） ⇒ 只建档。 |
+
+### 2915. Zheng Zhang（待跟踪（只建档）· SimMIM #1335 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zheng Zhang（`语言=中文(判据=拼音姓名族属 + 美国 MSRA 机构)；未发信`） |
+| 机构 | 论文时 Microsoft Research Asia〔PDF 首页〕；现况未核 |
+| 代表论文 | SimMIM: A Simple Framework for Masked Image Modeling（**#1335** 第 2 位共作（共同一作 ∗）（共 8 位）；CVPR 2022，arXiv:2111.09886v2） |
+| 邮箱 | `zhez@microsoft.com` / B（PDF 首页明文 2021 旧邮箱，仅记录；未找到 A 级现行明文邮箱） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**SimMIM** → serves **vision / pretrain / data / zhulong / SLM / harness**；未发信：PDF 有旧邮箱但无 xianlun 中文版（`/abs/2111.09886v1`、`v2` 404 已核） ⇒ 只建档。 |
+
+### 2916. Yue Cao（待跟踪（只建档）· SimMIM #1335 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yue Cao（`语言=中文(判据=拼音姓名族属 + 美国 MSRA 机构)；未发信`） |
+| 机构 | 论文时 Microsoft Research Asia〔PDF 首页〕；现况未核 |
+| 代表论文 | SimMIM: A Simple Framework for Masked Image Modeling（**#1335** 第 3 位共作（共同一作 ∗）（共 8 位）；CVPR 2022，arXiv:2111.09886v2） |
+| 邮箱 | `yuecao@microsoft.com` / B（PDF 首页明文 2021 旧邮箱，仅记录；未找到 A 级现行明文邮箱） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**SimMIM** → serves **vision / pretrain / data / zhulong / SLM / harness**；未发信：PDF 有旧邮箱但无 xianlun 中文版（`/abs/2111.09886v1`、`v2` 404 已核） ⇒ 只建档。 |
+
+### 2917. Yutong Lin（待跟踪（只建档）· SimMIM #1335 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yutong Lin（`语言=中文(判据=拼音姓名族属 + 中国西安交大机构)；未发信`） |
+| 机构 | 论文时 Xi'an Jiaotong University〔PDF 首页〕；现况未核 |
+| 代表论文 | SimMIM: A Simple Framework for Masked Image Modeling（**#1335** 第 4 位共作（共 8 位）；CVPR 2022，arXiv:2111.09886v2） |
+| 邮箱 | `t-yutonglin@microsoft.com` / B（PDF 首页明文 2021 旧邮箱，仅记录；未找到 A 级现行明文邮箱） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**SimMIM** → serves **vision / pretrain / data / zhulong / SLM / harness**；未发信：PDF 有旧邮箱但无 xianlun 中文版（`/abs/2111.09886v1`、`v2` 404 已核） ⇒ 只建档。 |
+
+### 2918. Jianmin Bao（待跟踪（只建档）· SimMIM #1335 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jianmin Bao（`语言=中文(判据=拼音姓名族属 + 美国 MSRA 机构)；未发信`） |
+| 机构 | 论文时 Microsoft Research Asia〔PDF 首页〕；现况未核 |
+| 代表论文 | SimMIM: A Simple Framework for Masked Image Modeling（**#1335** 第 5 位共作（共 8 位）；CVPR 2022，arXiv:2111.09886v2） |
+| 邮箱 | `jianmin.bao@microsoft.com` / B（PDF 首页明文 2021 旧邮箱，仅记录；未找到 A 级现行明文邮箱） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**SimMIM** → serves **vision / pretrain / data / zhulong / SLM / harness**；未发信：PDF 有旧邮箱但无 xianlun 中文版（`/abs/2111.09886v1`、`v2` 404 已核） ⇒ 只建档。 |
+
+### 2919. Zhuliang Yao（待跟踪（只建档）· SimMIM #1335 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhuliang Yao（`语言=中文(判据=拼音姓名族属 + 中国清华机构)；未发信`） |
+| 机构 | 论文时 Tsinghua University〔PDF 首页〕；现况未核 |
+| 代表论文 | SimMIM: A Simple Framework for Masked Image Modeling（**#1335** 第 6 位共作（共 8 位）；CVPR 2022，arXiv:2111.09886v2） |
+| 邮箱 | `t-zhuyao@microsoft.com` / B（PDF 首页明文 2021 旧邮箱，仅记录；未找到 A 级现行明文邮箱） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**SimMIM** → serves **vision / pretrain / data / zhulong / SLM / harness**；未发信：PDF 有旧邮箱但无 xianlun 中文版（`/abs/2111.09886v1`、`v2` 404 已核） ⇒ 只建档。 |
+
+### 2920. Qi Dai（待跟踪（只建档）· SimMIM #1335 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Qi Dai（`语言=中文(判据=拼音姓名族属 + 美国 MSRA 机构)；未发信`） |
+| 机构 | 论文时 Microsoft Research Asia〔PDF 首页〕；现况未核 |
+| 代表论文 | SimMIM: A Simple Framework for Masked Image Modeling（**#1335** 第 7 位共作（共 8 位）；CVPR 2022，arXiv:2111.09886v2） |
+| 邮箱 | `qid@microsoft.com` / B（PDF 首页明文 2021 旧邮箱，仅记录；未找到 A 级现行明文邮箱） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**SimMIM** → serves **vision / pretrain / data / zhulong / SLM / harness**；未发信：PDF 有旧邮箱但无 xianlun 中文版（`/abs/2111.09886v1`、`v2` 404 已核） ⇒ 只建档。 |
+
+### 2921. Andrei A. Rusu（待跟踪（只建档）· Progressive Neural Networks #1336 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Andrei A. Rusu（`语言=英文(判据=罗马尼亚姓名族属；罗马尼亚语非表内语言→英文兜底；机构 DeepMind London)；未发信`） |
+| 机构 | 论文时 Google DeepMind London〔PDF 首页〕；现况未核 |
+| 代表论文 | Progressive Neural Networks（**#1336** 第 1 位共作（共同一作 ∗）（共 8 位）；arXiv 预印本 2016（v4 2022-10-22），arXiv:1606.04671v4） |
+| 邮箱 | `andreirusu@google.com` / B（PDF 首页明文 2016 旧邮箱，仅记录；未找到 A 级现行明文邮箱） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**Progressive Neural Networks** → serves **posttrain / pretrain / SLM / zhulong / data / harness**；未发信：PDF 有旧邮箱但无 xianlun 中文版（`/abs/1606.04671v1`、`v4` 404 已核） ⇒ 只建档。 |
+
+### 2922. Neil C. Rabinowitz（待跟踪（只建档）· Progressive Neural Networks #1336 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Neil C. Rabinowitz（`语言=英文(判据=英语姓名族属 + Google DeepMind London)；未发信`） |
+| 机构 | 论文时 Google DeepMind London〔PDF 首页〕；现况未核 |
+| 代表论文 | Progressive Neural Networks（**#1336** 第 2 位共作（共同一作 ∗）（共 8 位）；arXiv 预印本 2016（v4 2022-10-22），arXiv:1606.04671v4） |
+| 邮箱 | `ncr@google.com` / B（PDF 首页明文 2016 旧邮箱，仅记录；未找到 A 级现行明文邮箱） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**Progressive Neural Networks** → serves **posttrain / pretrain / SLM / zhulong / data / harness**；未发信：PDF 有旧邮箱但无 xianlun 中文版（`/abs/1606.04671v1`、`v4` 404 已核） ⇒ 只建档。 |
+
+### 2923. Guillaume Desjardins（待跟踪（只建档）· Progressive Neural Networks #1336 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Guillaume Desjardins（`语言=法文称谓问候+英文正文(判据=法文姓名族属 + Google DeepMind London)；未发信`） |
+| 机构 | 论文时 Google DeepMind London〔PDF 首页〕；现况未核 |
+| 代表论文 | Progressive Neural Networks（**#1336** 第 3 位共作（共同一作 ∗）（共 8 位）；arXiv 预印本 2016（v4 2022-10-22），arXiv:1606.04671v4） |
+| 邮箱 | `gdesjardins@google.com` / B（PDF 首页明文 2016 旧邮箱，仅记录；未找到 A 级现行明文邮箱） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**Progressive Neural Networks** → serves **posttrain / pretrain / SLM / zhulong / data / harness**；未发信：PDF 有旧邮箱但无 xianlun 中文版（`/abs/1606.04671v1`、`v4` 404 已核） ⇒ 只建档。 |
+
+### 2924. Hubert Soyer（待跟踪（只建档）· Progressive Neural Networks #1336 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hubert Soyer（`语言=法文称谓问候+英文正文(判据=法文姓名族属 + Google DeepMind London)；未发信`） |
+| 机构 | 论文时 Google DeepMind London〔PDF 首页〕；现况未核 |
+| 代表论文 | Progressive Neural Networks（**#1336** 第 4 位共作（共 8 位）；arXiv 预印本 2016（v4 2022-10-22），arXiv:1606.04671v4） |
+| 邮箱 | `soyer@google.com` / B（PDF 首页明文 2016 旧邮箱，仅记录；未找到 A 级现行明文邮箱） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**Progressive Neural Networks** → serves **posttrain / pretrain / SLM / zhulong / data / harness**；未发信：PDF 有旧邮箱但无 xianlun 中文版（`/abs/1606.04671v1`、`v4` 404 已核） ⇒ 只建档。 |
+
+### 2925. Raia Hadsell（待跟踪（只建档）· Progressive Neural Networks #1336 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Raia Hadsell（`语言=英文(判据=英语姓名族属 + Google DeepMind London)；未发信`） |
+| 机构 | 论文时 Google DeepMind London〔PDF 首页〕；现况未核 |
+| 代表论文 | Progressive Neural Networks（**#1336** 第 8 位共作（末位）（共 8 位）；arXiv 预印本 2016（v4 2022-10-22），arXiv:1606.04671v4） |
+| 邮箱 | `raia@google.com` / B（PDF 首页明文 2016 旧邮箱，仅记录；未找到 A 级现行明文邮箱） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**Progressive Neural Networks** → serves **posttrain / pretrain / SLM / zhulong / data / harness**；未发信：PDF 有旧邮箱但无 xianlun 中文版（`/abs/1606.04671v1`、`v4` 404 已核） ⇒ 只建档。 |
+
+### 2926. Bingkun Huang（待跟踪（只建档）· VideoMAE V2 #1337 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Bingkun Huang（`语言=中文(判据=拼音姓名族属 + 中国南京大学/上海 AI Lab 机构)；未发信`） |
+| 机构 | 论文时 Nanjing University / Shanghai AI Lab〔PDF 首页〕；现况未核 |
+| 代表论文 | VideoMAE V2: Scaling Video Masked Autoencoders with Dual Masking（**#1337** 第 2 位共作（共同一作 ∗）（共 8 位）；CVPR 2023，arXiv:2303.16727v2） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**VideoMAE V2** → serves **vision / pretrain / data / zhulong / SLM / harness**；未发信：PDF 首页无明文邮箱 + 无 xianlun 中文版（`/abs/2303.16727v1`、`v2` 404 已核） ⇒ 只建档。 |
+
+### 2927. Zhiyu Zhao（待跟踪（只建档）· VideoMAE V2 #1337 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhiyu Zhao（`语言=中文(判据=拼音姓名族属 + 中国南京大学/上海 AI Lab 机构)；未发信`） |
+| 机构 | 论文时 Nanjing University / Shanghai AI Lab〔PDF 首页〕；现况未核 |
+| 代表论文 | VideoMAE V2: Scaling Video Masked Autoencoders with Dual Masking（**#1337** 第 3 位共作（共 8 位）；CVPR 2023，arXiv:2303.16727v2） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**VideoMAE V2** → serves **vision / pretrain / data / zhulong / SLM / harness**；未发信：PDF 首页无明文邮箱 + 无 xianlun 中文版（`/abs/2303.16727v1`、`v2` 404 已核） ⇒ 只建档。 |
+
+### 2928. Zhan Tong（待跟踪（只建档）· VideoMAE V2 #1337 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhan Tong（`语言=中文(判据=拼音姓名族属 + 中国南京大学机构)；未发信`） |
+| 机构 | 论文时 Nanjing University〔PDF 首页〕；现况未核 |
+| 代表论文 | VideoMAE V2: Scaling Video Masked Autoencoders with Dual Masking（**#1337** 第 4 位共作（共 8 位）；CVPR 2023，arXiv:2303.16727v2） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**VideoMAE V2** → serves **vision / pretrain / data / zhulong / SLM / harness**；未发信：PDF 首页无明文邮箱 + 无 xianlun 中文版（`/abs/2303.16727v1`、`v2` 404 已核） ⇒ 只建档。 |
+
+### 2929. Yinan He（待跟踪（只建档）· VideoMAE V2 #1337 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yinan He（`语言=中文(判据=拼音姓名族属 + 中国上海 AI Lab 机构)；未发信`） |
+| 机构 | 论文时 Shanghai AI Lab〔PDF 首页〕；现况未核 |
+| 代表论文 | VideoMAE V2: Scaling Video Masked Autoencoders with Dual Masking（**#1337** 第 5 位共作（共 8 位）；CVPR 2023，arXiv:2303.16727v2） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**VideoMAE V2** → serves **vision / pretrain / data / zhulong / SLM / harness**；未发信：PDF 首页无明文邮箱 + 无 xianlun 中文版（`/abs/2303.16727v1`、`v2` 404 已核） ⇒ 只建档。 |
+
+### 2930. Yi Wang（待跟踪（只建档）· VideoMAE V2 #1337 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yi Wang（`语言=中文(判据=拼音姓名族属 + 中国上海 AI Lab 机构)；未发信`） |
+| 机构 | 论文时 Shanghai AI Lab〔PDF 首页〕；现况未核 |
+| 代表论文 | VideoMAE V2: Scaling Video Masked Autoencoders with Dual Masking（**#1337** 第 6 位共作（共 8 位）；CVPR 2023，arXiv:2303.16727v2） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**VideoMAE V2** → serves **vision / pretrain / data / zhulong / SLM / harness**；⚠️ 常见同名，按本论文机构 Shanghai AI Lab 单独建档，未与任何同名条目合并。；未发信：PDF 首页无明文邮箱 + 无 xianlun 中文版（`/abs/2303.16727v1`、`v2` 404 已核） ⇒ 只建档。 |
+
+### 2931. Yali Wang（待跟踪（只建档）· VideoMAE V2 #1337 共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yali Wang（`语言=中文(判据=拼音姓名族属 + 中国上海 AI Lab/SIAT 机构)；未发信`） |
+| 机构 | 论文时 Shanghai AI Lab / Shenzhen Institute of Advanced Technology, CAS〔PDF 首页〕；现况未核 |
+| 代表论文 | VideoMAE V2: Scaling Video Masked Autoencoders with Dual Masking（**#1337** 第 7 位共作（共 8 位）；CVPR 2023，arXiv:2303.16727v2） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**VideoMAE V2** → serves **vision / pretrain / data / zhulong / SLM / harness**；未发信：PDF 首页无明文邮箱 + 无 xianlun 中文版（`/abs/2303.16727v1`、`v2` 404 已核） ⇒ 只建档。 |

@@ -5879,3 +5879,8 @@
 | 2026-12-26 | 2612.40502 | The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache | cs.LG | 收录 |
 | 2026-12-26 | 2612.41057 | Nesterov Policy Optimization | cs.LG | 收录 |
 | 2026-12-26 | 2612.40754 | Probe, Predict, Plan: Hardware-Aware Test-Time Scaling on Personal Devices | cs.CL | 收录 |
+| 2026-12-27 | 2612.41283 | HyLin: Modality-Aware Hybrid Attention for Efficient Long-Context Vision-Language Models | cs.AI | 收录 |
+| 2026-12-27 | 2612.41368 | RSI-Galaxy: Evolve, Scale and Internalize Harness for General Agents | cs.AI | 收录 |
+| 2026-12-27 | 2612.39844 | DiffScope: Differential Testing of Overeager Behavior in Coding-Agent Harnesses | cs.SE | 收录 |
+| 2026-12-27 | 2612.40980 | SURCO: Survivor Compensation for Recurrent State Pruning of State Space Models | cs.AI | 收录 |
+| 2026-12-27 | 2612.40269 | TraceCraft: Synthesizing and Verifying Agent Trajectories in Executable Environments | cs.AI | 收录 |
