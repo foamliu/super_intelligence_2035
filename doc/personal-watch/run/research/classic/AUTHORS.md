@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-26 22:0x · r578 · 22:00 时窗）**：作者 **2898** 人（编号最大 **2898**，本轮 **+13**：`#1329 Fuzz4All` → 新 **Matteo Paltenghi #2886 / Jia Le Tian #2887 / Michael Pradel #2888**（3；University of Stuttgart / UIUC；只建档；既有 **Chunqiu Steven Xia #244 / Lingming Zhang #243** 增补 #1329 代表作）；`#1330 AnalogCoder` → 新 **Sungyoung Lee #2889 / Guojin Chen #2890 / Souradip Poddar #2891 / Mengkang Hu #2892**（4；UT Austin / CUHK / HKU；只建档；既有 **Yao Lai #533 / David Z. Pan #103 / Ping Luo #534** 增补 #1330 代表作）；`#1331 SnapKV` → 新 **Yuhong Li #2893 / Yingbing Huang #2894 / Bowen Yang #2895 / Bharat Venkitesh #2896 / Acyr Locatelli #2897 / Hanchen Ye #2898**（6；UIUC / Cohere；只建档；既有 **Tianle Cai #246 / Patrick Lewis #89 / Deming Chen #434** 增补 #1331 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-26 21:0x · r577 · 21:00 时窗）**：作者 **2885** 人（编号最大 **2885**，本轮 **+89**：`#1326 Align your Latents（Video LDM）` → 新 **Huan Ling #2797 / Seung Wook Kim #2798 / Sanja Fidler #2799 / Karsten Kreis #2800**（4；NVIDIA / Vector Institute / University of Toronto；只建档；既有 **Andreas Blattmann #2615 / Robin Rombach #443 / Tim Dockhorn #2616** 增补 #1326 代表作）；`#1327 Kosmos-2` → 新 **Zhiliang Peng #2801**（1；Microsoft Research；只建档；既有 **Wenhui Wang #354 / Li Dong #485 / Yaru Hao #2681 / Shaohan Huang #2680 / Shuming Ma #140 / Furu Wei #139** 增补 #1327 代表作）；`#1328 DeepSeek LLM` → 新 **Xiao Bi #2802 … Yuheng Zou #2885**（84；DeepSeek-AI；只建档；既有 **Daya Guo #240 / Peiyi Wang #241** 增补 #1328 代表作；⚠️ Xiaodong Liu #2833 与 #1905〔UniLM/Microsoft〕、Yao Zhao #2881 与 #2557〔PEGASUS/Google〕同名不同人，未合并）；均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-26 20:0x · r576 · 20:00 时窗）**：作者 **2796** 人（编号最大 **2796**，本轮 **+3**：`#1323 SPP-net` → 0 新（既有 **Kaiming He #24 / Xiangyu Zhang #1634 / Shaoqing Ren #491 / Jian Sun #1635** 增补 #1323 代表作）；`#1324 MixMatch` → **Nicolas Papernot #2794 / Avital Oliver #2795**（2；论文时 Google Research〔PDF 首页〕；只建档；既有 **David Berthelot #1918 / Nicholas Carlini #1754 / Ian Goodfellow #98 / Colin Raffel #88** 增补 #1324 代表作）；`#1325 ByT5` → **Sharan Narang #2796**（1；论文时 Google Research〔PDF 首页〕；只建档；既有 **Linting Xue #1923 / Aditya Barua #1927 / Noah Constant #1924 / Rami Al-Rfou #1668 / Mihir Sanjay Kale #1925（本论文署名 Mihir Kale）/ Adam Roberts #1758 / Colin Raffel #88** 增补 #1325 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-26 19:0x · r575 · 19:00 时窗）**：作者 **2793** 人（编号最大 **2793**，本轮 **+20**：`#1320 DeepNet` → **Hongyu Wang #2774 / Dongdong Zhang #2775**（2；论文时 Microsoft Research / UCAS〔PDF 首页；OpenAlex〕；只建档；既有 **Shuming Ma #140 / Li Dong #485 / Shaohan Huang #2680 / Furu Wei #139** 增补 #1320 代表作）；`#1321 BYOL` → **Jean-Bastien Grill #2776 / Florent Altché #2777 / Corentin Tallec #2778 / Pierre H. Richemond #2779 / Elena Buchatskaya #2780 / Carl Doersch #2781 / Bernardo Avila Pires #2782 / Zhaohan Daniel Guo #2783 / Mohammad Gheshlaghi Azar #2784 / Bilal Piot #2785 / Rémi Munos #2786 / Michal Valko #2787**（12；论文时 DeepMind / Imperial College London〔PDF 首页；OpenAlex〕；只建档；既有 **Florian Strub #2559 / Koray Kavukcuoglu #31** 增补 #1321 代表作）；`#1322 LLMCompiler` → **Sehoon Kim #2788 / Suhong Moon #2789 / Ryan Tabrizi #2790 / Nicholas Lee #2791 / Michael W. Mahoney #2792 / Amir Gholami #2793**（6；论文时 UC Berkeley / ICSI / LBNL〔PDF 首页；OpenAlex〕；只建档；既有 **Kurt Keutzer #753** 增补 #1322 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
@@ -1675,7 +1676,7 @@
 |:--|:--|
 | 姓名 | Patrick Lewis（按英文写） |
 | 机构 | Cohere（lead RAG, tool-use and agents）· 曾任 Meta AI / FAIR、UCL |
-| 代表论文 | RAG（arXiv `2005.11401`，B 轨 #82，一作） · **Atlas: Few-shot Learning with Retrieval Augmented Language Models**（**#1294** 共同一作；arXiv:2208.03299v3，2022，Meta AI） |
+| 代表论文 | RAG（arXiv `2005.11401`，B 轨 #82，一作） · **Atlas: Few-shot Learning with Retrieval Augmented Language Models**（**#1294** 共同一作；arXiv:2208.03299v3，2022，Meta AI） · **SnapKV: LLM Knows What You are Looking for Before Generation**（`2404.14469`，B 轨 **#1331**，第 8/9 作者，NeurIPS 2024） |
 | 邮箱 | **未找到**（主页 `patricklewis.io` 实测 `HTTP 200` / 26,895 B，邮箱为**模板占位** `hello.[first].[last] [at] gmail.com` ⇒ **不给具体地址、不猜、不发信**） |
 | 主页 | <https://patricklewis.io>（实测 `HTTP 200` / 26,895 B） |
 | X 账号 | **@PSH_Lewis**（双重核验：本人主页 `href="https://twitter.com/PSH_Lewis"` + X 页 bio `London-based AI/NLP Research Scientist. I lead RAG, Tool-use and Agents at Cohere...`） |
@@ -1879,7 +1880,7 @@
 |:--|:--|
 | 姓名 | David Z. Pan（OpenAlex 记 `David Zhigang Pan`；UT Austin 教授，EDA 方向） |
 | 机构 | **The University of Texas at Austin, ECE**（OpenAlex authorships） |
-| 代表论文 | DREAMPlace（DAC 2019，DOI `10.1145/3316781.3317803`，**末位作者**，B 轨 **#103**） |
+| 代表论文 | DREAMPlace（DAC 2019，DOI `10.1145/3316781.3317803`，**末位作者**，B 轨 **#103**） · **AnalogCoder: Analog Circuit Design via Training-Free Code Generation**（`2405.14918`，B 轨 **#1330**，第 6/7 作者（通讯），AAAI 2025） |
 | 邮箱 | **dpan@ece.utexas.edu**（来源：本人现行主页 `https://users.ece.utexas.edu/~dpan/` 实测 `HTTP 200` / 55,267 B，页内明文 `dpan at ece.utexas.edu` ⇒ 按页面规则还原；**未用论文 PDF 旧地址**） |
 | 主页 | <https://users.ece.utexas.edu/~dpan/>（实测 `HTTP 200` / 55,267 B） |
 | X 账号 | **未找到 X**（`@davidzpan` 页面 `og:title` = `davidzpan (@davidzpan) on X`，但 **0 followers、bio 空** ⇒ 无身份信息，不登记） |
@@ -3986,7 +3987,7 @@
 |:--|:--|
 | 姓名 | Lingming Zhang / 张令明（中文姓名族属 ⇒ 若发信应用**中文全文**） |
 | 机构 | **University of Illinois Urbana-Champaign**（Siebel School of Computing and Data Science 副教授；软件工程 / 程序修复方向） |
-| 代表论文 | **Agentless**（`2407.01489`，B 轨 #262 末位作者 / 通讯）· LLM 程序修复与测试生成系列 |
+| 代表论文 | **Agentless**（`2407.01489`，B 轨 #262 末位作者 / 通讯）· LLM 程序修复与测试生成系列 · **Fuzz4All**（`2308.04748`，B 轨 **#1329**，末位作者，ICSE 2024） |
 | 邮箱 | **lingming@illinois.edu** / **A**（本人主页 `https://lingming.cs.illinois.edu/` 页内 `mailto:` 明文，2026-11-19 实测 `200` / 22,815 B；⚠️ `llingming.github.io` 已 `404`，勿再用旧地址） |
 | 主页 | <https://lingming.cs.illinois.edu/>（`200` / 22,815 B） |
 | X 账号 | **未找到**（页内无 `x.com` / `twitter.com` 链接；🚫 不猜） |
@@ -3999,7 +4000,7 @@
 |:--|:--|
 | 姓名 | Chunqiu Steven Xia（中文姓名族属 夏春秋 ⇒ 若发信应用**中文全文**） |
 | 机构 | **University of Illinois Urbana-Champaign**（博士生；与 #243 同组） |
-| 代表论文 | **Agentless**（`2407.01489`，B 轨 #262 一作）· 程序修复 / LLM4SE 相关 |
+| 代表论文 | **Agentless**（`2407.01489`，B 轨 #262 一作）· 程序修复 / LLM4SE 相关 · **Fuzz4All**（`2308.04748`，B 轨 **#1329**，**一作**，ICSE 2024） |
 | 邮箱 | **chunqiu2@illinois.edu** / **B**（论文 PDF 首页明文分组写法 `{chunqiu2, yinlind2, sorend2, lingming}@illinois.edu`，按确定性还原；PDF `200` / 1,384,716 B；⚠️ 未见个人主页 `mailto:`，故不标 A） |
 | 主页 | **未找到**（`stevenxia9903.github.io` 实测 `404`；🚫 不凭推测填） |
 | X 账号 | **未找到** |
@@ -4025,7 +4026,7 @@
 |:--|:--|
 | 姓名 | Tianle Cai / 蔡天乐（中文姓名族属 ⇒ 若发信应用**中文全文**；人在 Princeton 不改判据） |
 | 机构 | **Princeton University**（PhD candidate，导师 Kai Li / Jason D. Lee；主页自述本科毕业于北京大学，师从 Liwei Wang / Di He；曾 part-time 在 Together.ai 与 Tri Dao 合作） |
-| 代表论文 | **Medusa**（`2401.10774`，B 轨 #267 一作）· 推理加速 / 解码方向 |
+| 代表论文 | **Medusa**（`2401.10774`，B 轨 #267 一作）· 推理加速 / 解码方向 · **SnapKV: LLM Knows What You are Looking for Before Generation**（`2404.14469`，B 轨 **#1331**，第 7/9 作者，NeurIPS 2024） |
 | 邮箱 | **tianle.cai@princeton.edu** / **B**（ar5iv 论文 HTML 作者块明文，2026-11-20 实测 `200`；本人主页 `https://tianle.website/` `200` / **6,114 B** 已核身份含「Tianle Cai (蔡天乐) … PhD candidate at Princeton University」，但页内**无 `mailto:`** ⇒ 不标 A） |
 | 主页 | <https://tianle.website/>（`200` / 6,114 B） |
 | X 账号 | **未找到**（页内无 `x.com` / `twitter.com` 链接；🚫 不猜） |
@@ -6422,7 +6423,7 @@
 |:--|:--|
 | 姓名 | Deming Chen（拼音姓名族属 ⇒ 若发信应中文） |
 | 机构 | **University of Illinois Urbana-Champaign**（Department of Electrical and Computer Engineering, ECE） |
-| 代表论文 | **FPGA / EDA / 硬件加速方向**（本人 UIUC ECE 目录页实测含相关研究领域；本轮未逐条核具体论文，故不写 arXiv ID，避免臆造） |
+| 代表论文 | **SnapKV: LLM Knows What You are Looking for Before Generation**（`2404.14469`，B 轨 **#1331**，**末位作者**，NeurIPS 2024） · FPGA / EDA / 硬件加速方向（本人 UIUC ECE 目录页实测含相关研究领域） |
 | 邮箱 | **A 级** `dchen@illinois.edu`（UIUC ECE 目录页 <https://ece.illinois.edu/about/directory/faculty/dchen> 实测 `HTTP 200` / 82,812 B，页内明文；同页另有院系账号 `@eceILLINOIS`，非本人 ⇒ 不登记 X） |
 | 主页 | <https://ece.illinois.edu/about/directory/faculty/dchen>（`200` / 82,812 B） |
 | X 账号 | **未找到 X**（仅院系账号 `@eceILLINOIS`；不猜本人 handle） |
@@ -7711,7 +7712,7 @@
 |:--|:--|
 | 姓名 | Yao Lai（`语言=中文(判据=拼音姓名「Yao Lai」可还原中文名 + 华裔族属；机构香港大学 ⇒ 中文)`） |
 | 机构 | **The University of Hong Kong**（MaskPlace 一作；PDF 首页 `Department of Computer Science, The University of Hong Kong`，邮箱 `{ylai,ymu,pluo}@cs.hku.hk`） |
-| 代表论文 | MaskPlace: Fast Chip Placement via Reinforced Visual Representation Learning（arXiv `2211.13382`，B 轨 **#569**，**一作**，NeurIPS 2022；共 3 位，末位 Ping Luo） |
+| 代表论文 | MaskPlace: Fast Chip Placement via Reinforced Visual Representation Learning（arXiv `2211.13382`，B 轨 **#569**，**一作**，NeurIPS 2022；共 3 位，末位 Ping Luo） · **AnalogCoder: Analog Circuit Design via Training-Free Code Generation**（`2405.14918`，B 轨 **#1330**，**一作**，AAAI 2025） |
 | 邮箱 | **A 级** `ylai@cs.hku.hk`（arXiv `2211.13382` PDF 首页明文 `{ylai,ymu,pluo}@cs.hku.hk`；2026-12-02 复核 PDF `200` / 3,258,761 B / `%PDF-` / `pdftotext`） |
 | 主页 | 未找到可信公开主页（本轮尝试 `luoyao.github.io` / `ylai.github.io` / `yaolai.github.io` 均 `404` ⇒ 不猜） |
 | X 账号 | **未找到可信 X**（本轮未定位到本人主页外链或强绑定账号 ⇒ 不猜） |
@@ -7724,7 +7725,7 @@
 |:--|:--|
 | 姓名 | Ping Luo（`语言=中文(判据=拼音姓名「Ping Luo」可还原中文名 + 华裔族属；机构香港大学 ⇒ 中文)`） |
 | 机构 | **The University of Hong Kong**（MaskPlace 末位 / 通讯；PDF 首页 `The University of Hong Kong`，邮箱 `{ylai,ymu,pluo}@cs.hku.hk`） |
-| 代表论文 | MaskPlace: Fast Chip Placement via Reinforced Visual Representation Learning（arXiv `2211.13382`，B 轨 **#569**，**末位 / 通讯**，NeurIPS 2022；共 3 位） · **Sparse R-CNN: End-to-End Object Detection with Learnable Proposals**（**#1273** 末位；arXiv:2011.12450v2 / CVPR 2021） · **Pyramid Vision Transformer: A Versatile Backbone for Dense Prediction without Convolutions（PVT）**（**#1279** 八作；arXiv:2102.12122v2 / ICCV 2021；论文时 The University of Hong Kong） · **PixArt-α: Fast Training of Diffusion Transformer for Photorealistic Text-to-Image Synthesis**（**#1301** 九作；ICLR 2024，arXiv:2310.00426v3） |
+| 代表论文 | MaskPlace: Fast Chip Placement via Reinforced Visual Representation Learning（arXiv `2211.13382`，B 轨 **#569**，**末位 / 通讯**，NeurIPS 2022；共 3 位） · **Sparse R-CNN: End-to-End Object Detection with Learnable Proposals**（**#1273** 末位；arXiv:2011.12450v2 / CVPR 2021） · **Pyramid Vision Transformer: A Versatile Backbone for Dense Prediction without Convolutions（PVT）**（**#1279** 八作；arXiv:2102.12122v2 / ICCV 2021；论文时 The University of Hong Kong） · **PixArt-α: Fast Training of Diffusion Transformer for Photorealistic Text-to-Image Synthesis**（**#1301** 九作；ICLR 2024，arXiv:2310.00426v3） · **AnalogCoder: Analog Circuit Design via Training-Free Code Generation**（`2405.14918`，B 轨 **#1330**，末位 / 通讯，AAAI 2025） |
 | 邮箱 | **A 级** `pluo@cs.hku.hk`（arXiv `2211.13382` PDF 首页明文 `{ylai,ymu,pluo}@cs.hku.hk`；2026-12-02 复核 PDF `200`） |
 | 主页 | 未找到可信公开主页（本轮 `luoping.github.io` / `pingluo-hku.github.io` 均 `404`；`i.cs.hku.hk/~pluo/` 返回极小页 ⇒ 不据此断言） |
 | X 账号 | **未找到可信 X**（本轮未定位到强绑定账号 ⇒ 不猜） |
@@ -38542,3 +38543,172 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**DeepSeek LLM** → serves **pretrain / data / posttrain / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2401.02954v1` 404）⇒ 只建档。 |
+
+### 2886. Matteo Paltenghi（待跟踪（只建档）· Fuzz4All #1329 第 2 位共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Matteo Paltenghi（`语言=意大利语称谓问候+英文正文(判据=意大利语姓名族属 + 德国斯图加特机构)；未发信`） |
+| 机构 | 论文时 University of Stuttgart, Germany〔PDF 首页〕；现况未核 |
+| 代表论文 | Fuzz4All: Universal Fuzzing with Large Language Models（**#1329** 第 2 位共作（共 5 位）；ICSE 2024，arXiv:2308.04748v3） |
+| 邮箱 | `mattepalte@live.it` / A（PDF 首页明文） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**Fuzz4All** → serves **harness / data / zhulong / designflow**；未发信：PDF 有明文邮箱但无 xianlun 中文版（`/abs/2308.04748v1`、`v2`、`v3` 404）⇒ 只建档。 |
+
+### 2887. Jia Le Tian（待跟踪（只建档）· Fuzz4All #1329 第 3 位共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jia Le Tian（`语言=中文(判据=拼音姓名族属 + 美国 UIUC 机构)；未发信`） |
+| 机构 | 论文时 University of Illinois Urbana-Champaign〔PDF 首页〕；现况未核 |
+| 代表论文 | Fuzz4All: Universal Fuzzing with Large Language Models（**#1329** 第 3 位共作（共 5 位）；ICSE 2024，arXiv:2308.04748v3） |
+| 邮箱 | `jialelt2@illinois.edu` / A（PDF 首页明文） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**Fuzz4All** → serves **harness / data / zhulong / designflow**；未发信：PDF 有明文邮箱但无 xianlun 中文版（`/abs/2308.04748v1`、`v2`、`v3` 404）⇒ 只建档。 |
+
+### 2888. Michael Pradel（待跟踪（只建档）· Fuzz4All #1329 第 4 位共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Michael Pradel（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + 德国斯图加特机构)；未发信`） |
+| 机构 | 论文时 University of Stuttgart, Germany〔PDF 首页〕；现况未核 |
+| 代表论文 | Fuzz4All: Universal Fuzzing with Large Language Models（**#1329** 第 4 位共作（共 5 位）；ICSE 2024，arXiv:2308.04748v3） |
+| 邮箱 | `michael@binaervarianz.de` / A（PDF 首页明文） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**Fuzz4All** → serves **harness / data / zhulong / designflow**；未发信：PDF 有明文邮箱但无 xianlun 中文版（`/abs/2308.04748v1`、`v2`、`v3` 404）⇒ 只建档。 |
+
+### 2889. Sungyoung Lee（待跟踪（只建档）· AnalogCoder #1330 第 2 位共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sungyoung Lee（`语言=韩文(判据=韩文姓名族属 + 美国 UT Austin 机构；姓名族属优先于机构)；未发信`） |
+| 机构 | 论文时 The University of Texas at Austin〔PDF 首页〕；现况未核 |
+| 代表论文 | AnalogCoder: Analog Circuit Design via Training-Free Code Generation（**#1330** 第 2 位共作（共 7 位）；AAAI 2025，arXiv:2405.14918v2） |
+| 邮箱 | PDF 仅列通讯作者邮箱（`pluo@cs.hku.hk` / `dpan@ece.utexas.edu`），本人未单列 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**AnalogCoder** → serves **designflow / harness / data / zhulong**；未发信：无本人明文邮箱 + 无 xianlun 中文版（`/abs/2405.14918v1`、`v2` 404）⇒ 只建档。 |
+
+### 2890. Guojin Chen（待跟踪（只建档）· AnalogCoder #1330 第 3 位共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Guojin Chen（`语言=中文(判据=拼音姓名族属 + 香港中文大学机构)；未发信`） |
+| 机构 | 论文时 The Chinese University of Hong Kong〔PDF 首页〕；现况未核 |
+| 代表论文 | AnalogCoder: Analog Circuit Design via Training-Free Code Generation（**#1330** 第 3 位共作（共 7 位）；AAAI 2025，arXiv:2405.14918v2） |
+| 邮箱 | PDF 仅列通讯作者邮箱（`pluo@cs.hku.hk` / `dpan@ece.utexas.edu`），本人未单列 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**AnalogCoder** → serves **designflow / harness / data / zhulong**；未发信：无本人明文邮箱 + 无 xianlun 中文版（`/abs/2405.14918v1`、`v2` 404）⇒ 只建档。 |
+
+### 2891. Souradip Poddar（待跟踪（只建档）· AnalogCoder #1330 第 4 位共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Souradip Poddar（`语言=英文(判据=南亚/印度姓名族属；非表内语言→英文兜底)；未发信`） |
+| 机构 | 论文时 The University of Texas at Austin〔PDF 首页〕；现况未核 |
+| 代表论文 | AnalogCoder: Analog Circuit Design via Training-Free Code Generation（**#1330** 第 4 位共作（共 7 位）；AAAI 2025，arXiv:2405.14918v2） |
+| 邮箱 | PDF 仅列通讯作者邮箱（`pluo@cs.hku.hk` / `dpan@ece.utexas.edu`），本人未单列 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**AnalogCoder** → serves **designflow / harness / data / zhulong**；未发信：无本人明文邮箱 + 无 xianlun 中文版（`/abs/2405.14918v1`、`v2` 404）⇒ 只建档。 |
+
+### 2892. Mengkang Hu（待跟踪（只建档）· AnalogCoder #1330 第 5 位共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mengkang Hu（`语言=中文(判据=拼音姓名族属 + 香港大学机构)；未发信`） |
+| 机构 | 论文时 The University of Hong Kong〔PDF 首页〕；现况未核 |
+| 代表论文 | AnalogCoder: Analog Circuit Design via Training-Free Code Generation（**#1330** 第 5 位共作（共 7 位）；AAAI 2025，arXiv:2405.14918v2） |
+| 邮箱 | PDF 仅列通讯作者邮箱（`pluo@cs.hku.hk` / `dpan@ece.utexas.edu`），本人未单列 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**AnalogCoder** → serves **designflow / harness / data / zhulong**；未发信：无本人明文邮箱 + 无 xianlun 中文版（`/abs/2405.14918v1`、`v2` 404）⇒ 只建档。 |
+
+### 2893. Yuhong Li（待跟踪（只建档）· SnapKV #1331 第 1 位共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yuhong Li（`语言=中文(判据=拼音姓名族属 + 美国 UIUC 机构)；未发信`） |
+| 机构 | 论文时 University of Illinois Urbana-Champaign〔PDF 首页〕；现况未核 |
+| 代表论文 | SnapKV: LLM Knows What You are Looking for Before Generation（**#1331** 第 1 位共作（共 9 位），**共同一作 ∗**；NeurIPS 2024，arXiv:2404.14469v2） |
+| 邮箱 | `leeyh@illinois.edu` / B（PDF 首页分组写法 `{leeyh, yh21, hanchen8, dchen}@illinois.edu`，按用户名确定性还原） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**SnapKV** → serves **harness / pretrain / zhulong / data**；未发信：无 xianlun 中文版（`/abs/2404.14469v1`、`v2` 404）⇒ 只建档。 |
+
+### 2894. Yingbing Huang（待跟踪（只建档）· SnapKV #1331 第 2 位共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yingbing Huang（`语言=中文(判据=拼音姓名族属 + 美国 UIUC 机构)；未发信`） |
+| 机构 | 论文时 University of Illinois Urbana-Champaign〔PDF 首页〕；现况未核 |
+| 代表论文 | SnapKV: LLM Knows What You are Looking for Before Generation（**#1331** 第 2 位共作（共 9 位），**共同一作 ∗**；NeurIPS 2024，arXiv:2404.14469v2） |
+| 邮箱 | `yh21@illinois.edu` / B（PDF 首页分组写法 `{leeyh, yh21, hanchen8, dchen}@illinois.edu`，按用户名确定性还原） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**SnapKV** → serves **harness / pretrain / zhulong / data**；未发信：无 xianlun 中文版（`/abs/2404.14469v1`、`v2` 404）⇒ 只建档。 |
+
+### 2895. Bowen Yang（待跟踪（只建档）· SnapKV #1331 第 3 位共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Bowen Yang（`语言=中文(判据=拼音姓名族属 + 加拿大 Cohere 机构)；未发信`） |
+| 机构 | 论文时 Cohere〔PDF 首页〕；现况未核 |
+| 代表论文 | SnapKV: LLM Knows What You are Looking for Before Generation（**#1331** 第 3 位共作（共 9 位）；NeurIPS 2024，arXiv:2404.14469v2） |
+| 邮箱 | `bowen@cohere.com` / B（PDF 首页分组写法 `{bowen, bharat, acyr, patrick}@cohere.com`，按用户名确定性还原） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**SnapKV** → serves **harness / pretrain / zhulong / data**；未发信：无 xianlun 中文版（`/abs/2404.14469v1`、`v2` 404）⇒ 只建档。 |
+
+### 2896. Bharat Venkitesh（待跟踪（只建档）· SnapKV #1331 第 4 位共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Bharat Venkitesh（`语言=英文(判据=南亚/印度姓名族属；非表内语言→英文兜底)；未发信`） |
+| 机构 | 论文时 Cohere〔PDF 首页〕；现况未核 |
+| 代表论文 | SnapKV: LLM Knows What You are Looking for Before Generation（**#1331** 第 4 位共作（共 9 位）；NeurIPS 2024，arXiv:2404.14469v2） |
+| 邮箱 | `bharat@cohere.com` / B（PDF 首页分组写法 `{bowen, bharat, acyr, patrick}@cohere.com`，按用户名确定性还原） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**SnapKV** → serves **harness / pretrain / zhulong / data**；未发信：无 xianlun 中文版（`/abs/2404.14469v1`、`v2` 404）⇒ 只建档。 |
+
+### 2897. Acyr Locatelli（待跟踪（只建档）· SnapKV #1331 第 5 位共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Acyr Locatelli（`语言=英文(判据=南欧/罗马姓名族属；非表内语言→英文兜底)；未发信`） |
+| 机构 | 论文时 Cohere〔PDF 首页〕；现况未核 |
+| 代表论文 | SnapKV: LLM Knows What You are Looking for Before Generation（**#1331** 第 5 位共作（共 9 位）；NeurIPS 2024，arXiv:2404.14469v2） |
+| 邮箱 | `acyr@cohere.com` / B（PDF 首页分组写法 `{bowen, bharat, acyr, patrick}@cohere.com`，按用户名确定性还原） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**SnapKV** → serves **harness / pretrain / zhulong / data**；未发信：无 xianlun 中文版（`/abs/2404.14469v1`、`v2` 404）⇒ 只建档。 |
+
+### 2898. Hanchen Ye（待跟踪（只建档）· SnapKV #1331 第 6 位共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hanchen Ye（`语言=中文(判据=拼音姓名族属 + 美国 UIUC 机构)；未发信`） |
+| 机构 | 论文时 University of Illinois Urbana-Champaign〔PDF 首页〕；现况未核 |
+| 代表论文 | SnapKV: LLM Knows What You are Looking for Before Generation（**#1331** 第 6 位共作（共 9 位）；NeurIPS 2024，arXiv:2404.14469v2） |
+| 邮箱 | `hanchen8@illinois.edu` / B（PDF 首页分组写法 `{leeyh, yh21, hanchen8, dchen}@illinois.edu`，按用户名确定性还原） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**SnapKV** → serves **harness / pretrain / zhulong / data**；未发信：无 xianlun 中文版（`/abs/2404.14469v1`、`v2` 404）⇒ 只建档。 |
