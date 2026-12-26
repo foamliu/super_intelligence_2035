@@ -3,7 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [07:08] **wake3261 · 心跳 + 修复 L2 wait 脚本 nice 语法 bug**: GRPO-800upd L2 gsm8k eval RUNNING(PID 2949376, ~1h12m, CPU NemotronH 极慢, results 仍空); code-SFT GPU5 step6840/9062(**75.5%**) loss=0.26 14.8s/step ETA~12:50; 600k SFT GPU6 step8080/9247(**87.4%**) loss=0.30 12.5s/step ETA~09:25; relay 活(PID 1969246, RUN_ID 372); vision.17 活(GPU7 100%); GPU4 空闲; inbox 无新令. **修复**: GRPO-800 L2 wait 脚本有 `nice -n 19 OMP_NUM_THREADS=4 python3` bug→OMP 被当命令名→6 集全失败; 600k-SFT waiter 同 bug. 已杀 3 个重复/buggy waiter(2357351/2949400/2949417)+1 buggy 600k waiter(2357402), 起了 2 个修复版: `/tmp/wait_grpo800_remaining_l2.sh`(PID 2996983, 等 gsm8k 完→跑剩 5 集)+`/tmp/wait_600k_sft_l2_fixed.sh`(PID 2996982, 等 600k SFT 完→跑 6 集). code-SFT waiter(1670183)语法正确(env vars before nice)无需修. **下一步**: 等 GRPO-800 六集完→汇总; 等 600k-SFT(~09:25)/code-SFT(~12:50)完→各自 L2 eval 自动触发.
+> [07:21] **wake3263 · 心跳**: relay 活(PID 3000698, 07:14:24 起); GRPO-800upd L2 gsm8k RUNNING(PID 2949376, 86min, CPU Mamba ref-impl 慢, outdir 仍空); code-SFT(PID 1441247) step 6910/9062(**76.2%**) loss=0.30 14.8s/step ETA~16:12; 600k SFT(PID 1442451) step 8150/9247(**88.1%**) loss=0.32 12.5s/step ETA~11:09; 3 wait scripts 全活(1670183/2996982/2996983); vision.17 活(GPU6-7 100%); GPU4 空闲; inbox RUN_ID 372=600k 通知(只读,已 actioned) 无新 posttrain 令; HEAD=origin/main 0/0. **下一步**: 等 GRPO-800 六集完→汇总; 等 600k-SFT(~11:09)/code-SFT(~16:12)完→各自 L2 eval 自动触发.
+
+> 📦 **wake3262（2026-12-27 07:14 · 心跳 + relay 重启 · 已归档）**：relay 已死→重启 PID 3000698; GRPO-800upd L2 gsm8k RUNNING(78min); code-SFT 75.9%; 600k SFT 87%+; 3 wait scripts 活; vision.17 活; 无新令。
 
 > 📦 **wake3260（2026-12-27 06:42 · 心跳 · 已归档）**：GRPO-800upd L2 gsm8k RUNNING(47min); code-SFT 74.5%; 600k SFT 86.2%; 3 个 L2 wait 脚本活(含 buggy); relay 活; vision.17 活; 无新令。
 > 📦 **wake3257（2026-12-27 06:13 · 心跳 · 已归档）**：GRPO-800upd L2 gsm8k RUNNING(17min); code-SFT 73.2%; 600k SFT 84.7%; relay 活; vision.17 活; 无新令。
