@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-26 11:0x · r567 · 11:00 时窗）**：作者 **2631** 人（编号最大 **2631**，本轮 **+20**：`#1296 SDXL` → **Dustin Podell #2612 / Zion English #2613 / Kyle Lacey #2614 / Andreas Blattmann #2615 / Tim Dockhorn #2616 / Jonas Müller #2617 / Joe Penna #2618**（7；论文时 Stability AI, Applied Research〔PDF 首页〕；只建档；既有 **Robin Rombach #105** 增补 #1296 代表作）；`#1297 Few-Shot Parameter-Efficient Fine-Tuning (IA)^3` → **Haokun Liu #2619 / Derek Tam #2620 / Mohammed Muqeeth #2621 / Jay Mohta #2622 / Tenghao Huang #2623 / Mohit Bansal #2624**（6；论文时 UNC Chapel Hill〔PDF 首页〕；只建档；既有 **Colin Raffel #88** 增补 #1297 代表作）；`#1298 MineDojo` → **Guanzhi Wang #2625 / Yunfan Jiang #2626 / Ajay Mandlekar #2627 / Yuncong Yang #2628 / Haoyi Zhu #2629 / Andrew Tang #2630 / De-An Huang #2631**（7；论文时 NVIDIA / Caltech / Stanford / Columbia / SJTU / UT Austin〔PDF 首页〕；只建档；既有 **Linxi Fan #104 / Yuke Zhu #1827 / Anima Anandkumar #129** 增补 #1298 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-26 10:0x · r566 · 10:00 时窗）**：作者 **2611** 人（编号最大 **2611**，本轮 **+21**：`#1293 Make-A-Video` → **Uriel Singer #2591 / Adam Polyak #2592 / Thomas Hayes #2593 / Xi Yin #2594 / Jie An #2595 / Songyang Zhang #2596 / Qiyuan Hu #2597 / Harry Yang #2598 / Oron Ashual #2599 / Oran Gafni #2600 / Sonal Gupta #2601 / Yaniv Taigman #2602**（12；论文时 Meta AI / University of Rochester〔PDF 首页〕；只建档；既有 **Devi Parikh #620** 增补 #1293 代表作）；`#1294 Atlas` → **Maria Lomeli #2603 / Fabio Petroni #2604**（2；论文时 Meta AI Research / ENS-PSL / Inria / UCL〔PDF 首页〕；只建档；既有 **Gautier Izacard #470 / Patrick Lewis #89 / Lucas Hosseini #2551 / Timo Schick #90 / Jane Dwivedi-Yu #475 / Armand Joulin #1678 / Sebastian Riedel #133 / Edouard Grave #1844** 增补 #1294 代表作）；`#1295 xLSTM` → **Maximilian Beck #2605 / Korbinian Pöppel #2606 / Markus Spanring #2607 / Andreas Auer #2608 / Oleksandra Prudnikova #2609 / Michael Kopp #2610 / Johannes Brandstetter #2611**（7；论文时 JKU Linz / NXAI〔PDF 首页〕；只建档；既有 **Günter Klambauer #633 / Sepp Hochreiter #630** 增补 #1295 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-26 09:0x · r565 · 09:00 时窗）**：作者 **2590** 人（编号最大 **2590**，本轮 **+28**：`#1290 AlphaGeometry` → **Trieu H. Trinh #2563 / He He #2564**（2；论文时 Google (United States) / New York University〔OpenAlex + PMC BioC 全文〕；只建档；既有 **Yuhuai Wu #932 / Quoc V. Le #247/#446 / Minh-Thang Luong #631** 增补 #1290 代表作）；`#1291 AlphaTensor` → **Aja Huang #2565 / Thomas Hubert #2566 / Julian Schrittwieser #2567 / Grzegorz Świrszcz #2568**（4；论文时 Google DeepMind (United Kingdom)〔OpenAlex〕；只建档；既有 **Alhussein Fawzi #1583 / Matej Balog #1575 / Bernardino Romera-Paredes #1572 / Mohammadamin Barekatain #1573 / Alexander Novikov #1574 / Francisco J. R. Ruiz #1578 / David Silver #35 / Demis Hassabis #30 / Pushmeet Kohli #1582** 增补 #1291 代表作）；`#1292 AlphaDev` → **Daniel J. Mankowitz #2569 / Andrea Michi #2570 / Anton Zhernov #2571 / Marco Gelmi #2572 / Marco Selvi #2573 / Cosmin Păduraru #2574 / Edouard Leurent #2575 / Shariq Iqbal #2576 / Jean-Baptiste Lespiau #2577 / Alex Ahern #2578 / Thomas Köppe #2579 / Kevin Millikin #2580 / Stephen Gaffney #2581 / Sophie Elster #2582 / Jackson Broshear #2583 / Chris Gamble #2584 / Kieran Milan #2585 / Robert Tung #2586 / Minjae Hwang #2587 / Ali Taylan Cemgil #2588 / Yujia Li #2589 / Amol Mandhane #2590**（22；论文时 Google DeepMind (United Kingdom) / Google (United States)〔OpenAlex〕；只建档；既有 **Mohammadamin Barekatain #1573 / Thomas Hubert #2566 / Julian Schrittwieser #2567 / Demis Hassabis #30 / Pushmeet Kohli #1582 / Martin Riedmiller #1843 / Oriol Vinyals #36 / David Silver #35** 增补 #1292 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-26 08:0x · r564 · 08:00 时窗）**：作者 **2562** 人（编号最大 **2562**，本轮 **+4**：`#1287 FiLM` → **Florian Strub #2559**（1；论文时 Univ. Lille / CNRS / Inria + MILA〔PDF 首页〕；只建档；既有 **Ethan Perez #2184 / Harm de Vries #2437 / Vincent Dumoulin #1965 / Aaron C. Courville #420** 增补 #1287 代表作）；`#1288 CIDEr` → **Ramakrishna Vedantam #2560**（1；论文时 Virginia Tech〔PDF 首页〕；只建档；既有 **C. Lawrence Zitnick #1649 / Devi Parikh #620** 增补 #1288 代表作）；`#1289 METEOR` → **Satanjeev Banerjee #2561 / Alon Lavie #2562**（2；论文时 Carnegie Mellon University LTI〔PDF 首页〕；只建档）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
@@ -1648,7 +1649,7 @@
 |:--|:--|
 | 姓名 | Colin Raffel（按英文写） |
 | 机构 | University of Toronto（Associate Professor）· Vector Institute（Associate Research Director）· Hugging Face（Faculty Researcher） |
-| 代表论文 | T5（arXiv `1910.10683`，B 轨 #81，一作）· **Extracting Training Data from Large Language Models（#1105，末位；arXiv:2012.07805v2 / USENIX Security 2021）** · FixMatch（**#1140**，末位；arXiv:2001.07685v2 / NeurIPS 2020）· mT5（**#1141**，末位；arXiv:2010.11934v3 / NAACL-HLT 2021） |
+| 代表论文 | T5（arXiv `1910.10683`，B 轨 #81，一作）· **Extracting Training Data from Large Language Models（#1105，末位；arXiv:2012.07805v2 / USENIX Security 2021）** · FixMatch（**#1140**，末位；arXiv:2001.07685v2 / NeurIPS 2020）· mT5（**#1141**，末位；arXiv:2010.11934v3 / NAACL-HLT 2021） · Few-Shot Parameter-Efficient Fine-Tuning is Better and Cheaper than In-Context Learning（**#1297**，末位；NeurIPS 2022 pp.1950–1965，DOI `10.52202/068431-0142`，arXiv:2205.05638v2） |
 | 邮箱 | **未找到**（主页 `colinraffel.com` 实测 `HTTP 200` / 2,635 B，**无 `mailto:`**；`cv.html` 经代理 `200` / 121,811 B，页内亦无邮箱 ⇒ 按纪律不猜 `first.last@utoronto.ca`） |
 | 主页 | <https://colinraffel.com>（实测 `HTTP 200`；直连偶发超时，代理 `200`） |
 | X 账号 | **未找到 X**（`x.com/colinraffel` 实测 **`404`**；主页无 X 链接 ⇒ 不查不猜） |
@@ -1880,7 +1881,7 @@
 |:--|:--|
 | 姓名 | Jim Fan（arXiv 署名 `Linxi Fan`） |
 | 机构 | **NVIDIA**（X bio：`NVIDIA Director of Robotics & Distinguished Scientist. Co-Lead of GEAR lab. Solving Physical AGI`） |
-| 代表论文 | Voyager: An Open-Ended Embodied Agent with Large Language Models（arXiv `2305.16291`，**第 7 作者**；本轮只核了 arXiv `id_list` 元数据，未收进 B 轨清单） |
+| 代表论文 | Voyager: An Open-Ended Embodied Agent with Large Language Models（arXiv `2305.16291`，**第 7 作者**；本轮只核了 arXiv `id_list` 元数据，未收进 B 轨清单） · MineDojo: Building Open-Ended Embodied Agents with Internet-Scale Knowledge（**#1298**，一作；NeurIPS 2022 pp.18343–18362，DOI `10.52202/068431-1333`，arXiv:2206.08853v2） |
 | 邮箱 | **未找到**（无公开个人主页邮箱） |
 | 主页 | **未找到现行个人主页**（仅 X） |
 | X 账号 | **@DrJimFan**（核验：`x.com/DrJimFan` `HTTP 200`，`og:title` = `Jim Fan (@DrJimFan) on X`，bio 与 NVIDIA 职务一致） |
@@ -1895,7 +1896,7 @@
 |:--|:--|
 | 姓名 | Robin Rombach |
 | 机构 | **Black Forest Labs**（联合创始人 / CEO；LDM 论文发表时为 LMU Munich 博士生） |
-| 代表论文 | High-Resolution Image Synthesis with Latent Diffusion Models（arXiv `2112.10752`，**一作**） |
+| 代表论文 | High-Resolution Image Synthesis with Latent Diffusion Models（arXiv `2112.10752`，**一作**） · SDXL: Improving Latent Diffusion Models for High-Resolution Image Synthesis（**#1296**，末位；ICLR 2024，arXiv:2307.01952v1） |
 | 邮箱 | **未找到**（无公开个人主页邮箱；BFL 官网只给机构联系入口 ⇒ 按令**不猜**） |
 | 主页 | **未找到现行个人主页**（`robinrombach.github.io` 实测 `404`、`people.mpi-inf.mpg.de/~rrombach/` 实测 `404`） |
 | X 账号 | **@robrombach**（核验：`x_fetch.py` 实测 `200`，`og:title` = `Robin Rombach (@robrombach) / X`；bio = `long-term PhD student and intern. Generative Models at ...`；时间线首条为其本人原推 `FLUX-mimic goes brrr`，2026-11-12） |
@@ -2478,7 +2479,7 @@
 |:--|:--|
 | 姓名 | Anima Anandkumar（印度裔美国人 ⇒ 发信按**英文**） |
 | 机构 | **Caltech**（Bren Professor of Computing + Mathematical Sciences）· 兼 NVIDIA |
-| 代表论文 | Voyager（arXiv `2305.16291`，**末位 / 通讯方向**）· Tensorly / Neural Operator 系列 |
+| 代表论文 | Voyager（arXiv `2305.16291`，**末位 / 通讯方向**）· Tensorly / Neural Operator 系列 · MineDojo: Building Open-Ended Embodied Agents with Internet-Scale Knowledge（**#1298**，末位；NeurIPS 2022 pp.18343–18362，DOI `10.52202/068431-1333`，arXiv:2206.08853v2） |
 | 邮箱 | **未找到**（`caltech.edu/people/anima-anandkumar` `404`、`caltech.edu/people/anima` `404`、`cms.caltech.edu/people/anima` `200` 但无 `mailto`；个人站 `anima-anandkumar.com` 直连与代理均 `000`）⇒ **不猜地址，本轮不发信** |
 | 主页 | <https://www.cms.caltech.edu/people/anima>（`200` / 196,451 B） |
 | X 账号 | **@AnimaAnandkumar**（核验：`x.com/AnimaAnandkumar` `200` / 179,246 B，`og:title` = `Prof. Anima Anandkumar (@AnimaAnandkumar) on X`，bio 含 `Bren Professor @caltech`） |
@@ -24631,7 +24632,7 @@
 |:--|:--|
 | 姓名 | Yuke Zhu（`语言=中文(判据=拼音姓名族属 + 美国 Stanford 机构；未发信)`） |
 | 机构 | 论文时 Stanford University〔PDF 首页〕；现况未核 |
-| 代表论文 | Visual Genome: Connecting Language and Vision Using Crowdsourced Dense Image Annotations（**#1125** 二作；IJCV 123(1):32–73，2017，arXiv:1602.07332v1） |
+| 代表论文 | Visual Genome: Connecting Language and Vision Using Crowdsourced Dense Image Annotations（**#1125** 二作；IJCV 123(1):32–73，2017，arXiv:1602.07332v1） · MineDojo: Building Open-Ended Embodied Agents with Internet-Scale Knowledge（**#1298**，九作；NeurIPS 2022 pp.18343–18362，DOI `10.52202/068431-1333`，arXiv:2206.08853v2） |
 | 邮箱 | PDF 首页未见邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -34965,3 +34966,263 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：xLSTM 八作 → serves **pretrain / SLM / zhulong / harness / data**；未发信：PDF 无明文邮箱、无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2405.04517v1` 404）⇒ 不发信。 |
+
+### 2612. Dustin Podell（待跟踪（只建档）· SDXL #1296 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Dustin Podell（`语言=英文(判据=英文姓名族属 + 美国 Stability AI 机构)；未发信`） |
+| 机构 | 论文时 Stability AI, Applied Research (United States)〔PDF 首页〕；现况未核 |
+| 代表论文 | SDXL: Improving Latent Diffusion Models for High-Resolution Image Synthesis（**#1296** 一作；ICLR 2024，arXiv:2307.01952v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：SDXL 一作 → serves **vision / data / pretrain / harness / zhulong / posttrain**；未发信：PDF 无明文邮箱、无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2307.01952v1` 404）⇒ 不发信。 |
+
+### 2613. Zion English（待跟踪（只建档）· SDXL #1296 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zion English（`语言=英文(判据=英文姓名族属 + 美国 Stability AI 机构)；未发信`） |
+| 机构 | 论文时 Stability AI, Applied Research (United States)〔PDF 首页〕；现况未核 |
+| 代表论文 | SDXL: Improving Latent Diffusion Models for High-Resolution Image Synthesis（**#1296** 二作；ICLR 2024，arXiv:2307.01952v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：SDXL 二作 → serves **vision / data / pretrain / harness / zhulong / posttrain**；未发信：PDF 无明文邮箱、无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2307.01952v1` 404）⇒ 不发信。 |
+
+### 2614. Kyle Lacey（待跟踪（只建档）· SDXL #1296 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kyle Lacey（`语言=英文(判据=英文姓名族属 + 美国 Stability AI 机构)；未发信`） |
+| 机构 | 论文时 Stability AI, Applied Research (United States)〔PDF 首页〕；现况未核 |
+| 代表论文 | SDXL: Improving Latent Diffusion Models for High-Resolution Image Synthesis（**#1296** 三作；ICLR 2024，arXiv:2307.01952v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：SDXL 三作 → serves **vision / data / pretrain / harness / zhulong / posttrain**；未发信：PDF 无明文邮箱、无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2307.01952v1` 404）⇒ 不发信。 |
+
+### 2615. Andreas Blattmann（待跟踪（只建档）· SDXL #1296 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Andreas Blattmann（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + 美国 Stability AI 机构；未发信)`） |
+| 机构 | 论文时 Stability AI, Applied Research (United States)〔PDF 首页〕；现况未核 |
+| 代表论文 | SDXL: Improving Latent Diffusion Models for High-Resolution Image Synthesis（**#1296** 四作；ICLR 2024，arXiv:2307.01952v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：SDXL 四作 → serves **vision / data / pretrain / harness / zhulong / posttrain**；未发信：PDF 无明文邮箱、无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2307.01952v1` 404）⇒ 不发信。 |
+
+### 2616. Tim Dockhorn（待跟踪（只建档）· SDXL #1296 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tim Dockhorn（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + 美国 Stability AI 机构；未发信)`） |
+| 机构 | 论文时 Stability AI, Applied Research (United States)〔PDF 首页〕；现况未核 |
+| 代表论文 | SDXL: Improving Latent Diffusion Models for High-Resolution Image Synthesis（**#1296** 五作；ICLR 2024，arXiv:2307.01952v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：SDXL 五作 → serves **vision / data / pretrain / harness / zhulong / posttrain**；未发信：PDF 无明文邮箱、无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2307.01952v1` 404）⇒ 不发信。 |
+
+### 2617. Jonas Müller（待跟踪（只建档）· SDXL #1296 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jonas Müller（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + 美国 Stability AI 机构；未发信)`） |
+| 机构 | 论文时 Stability AI, Applied Research (United States)〔PDF 首页〕；现况未核 |
+| 代表论文 | SDXL: Improving Latent Diffusion Models for High-Resolution Image Synthesis（**#1296** 六作；ICLR 2024，arXiv:2307.01952v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：SDXL 六作 → serves **vision / data / pretrain / harness / zhulong / posttrain**；未发信：PDF 无明文邮箱、无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2307.01952v1` 404）⇒ 不发信。 |
+
+### 2618. Joe Penna（待跟踪（只建档）· SDXL #1296 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Joe Penna（`语言=英文(判据=英文名 + 美国 Stability AI 机构；姓氏族属不确定→英文兜底)；未发信`） |
+| 机构 | 论文时 Stability AI, Applied Research (United States)〔PDF 首页〕；现况未核 |
+| 代表论文 | SDXL: Improving Latent Diffusion Models for High-Resolution Image Synthesis（**#1296** 七作；ICLR 2024，arXiv:2307.01952v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：SDXL 七作 → serves **vision / data / pretrain / harness / zhulong / posttrain**；未发信：PDF 无明文邮箱、无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2307.01952v1` 404）⇒ 不发信。 |
+
+### 2619. Haokun Liu（待跟踪（只建档）· (IA)^3 / T-Few #1297 一作（共同一作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Haokun Liu（`语言=中文(判据=华人/拼音姓名族属 + 美国 UNC Chapel Hill 机构)；未发信`） |
+| 机构 | 论文时 Department of Computer Science, University of North Carolina at Chapel Hill (United States)〔PDF 首页〕；现况未核 |
+| 代表论文 | Few-Shot Parameter-Efficient Fine-Tuning is Better and Cheaper than In-Context Learning（**#1297** 一作（共同一作）；NeurIPS 2022 pp.1950–1965，DOI `10.52202/068431-0142`，arXiv:2205.05638v2） |
+| 邮箱 | 2022 旧邮箱 `haokunl@cs.unc.edu`（PDF 首页；仅记录，不用于发信）；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：(IA)^3 / T-Few 一作 → serves **posttrain / SLM / zhulong / harness / pretrain**；未发信：仅 2022 旧邮箱、无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2205.05638v1` 404）⇒ 不发信。 |
+
+### 2620. Derek Tam（待跟踪（只建档）· (IA)^3 / T-Few #1297 二作（共同一作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Derek Tam（`语言=中文(判据=华人姓氏族属 Tam + 美国 UNC Chapel Hill 机构)；未发信`） |
+| 机构 | 论文时 Department of Computer Science, University of North Carolina at Chapel Hill (United States)〔PDF 首页〕；现况未核 |
+| 代表论文 | Few-Shot Parameter-Efficient Fine-Tuning is Better and Cheaper than In-Context Learning（**#1297** 二作（共同一作）；NeurIPS 2022 pp.1950–1965，DOI `10.52202/068431-0142`，arXiv:2205.05638v2） |
+| 邮箱 | 2022 旧邮箱 `dtredsox@cs.unc.edu`（PDF 首页；仅记录，不用于发信）；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：(IA)^3 / T-Few 二作 → serves **posttrain / SLM / zhulong / harness / pretrain**；未发信：仅 2022 旧邮箱、无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2205.05638v1` 404）⇒ 不发信。 |
+
+### 2621. Mohammed Muqeeth（待跟踪（只建档）· (IA)^3 / T-Few #1297 三作（共同一作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mohammed Muqeeth（`语言=英文(判据=阿拉伯/南亚姓名族属 + 美国 UNC Chapel Hill 机构；英文兜底)；未发信`） |
+| 机构 | 论文时 Department of Computer Science, University of North Carolina at Chapel Hill (United States)〔PDF 首页〕；现况未核 |
+| 代表论文 | Few-Shot Parameter-Efficient Fine-Tuning is Better and Cheaper than In-Context Learning（**#1297** 三作（共同一作）；NeurIPS 2022 pp.1950–1965，DOI `10.52202/068431-0142`，arXiv:2205.05638v2） |
+| 邮箱 | 2022 旧邮箱 `muqeeth@cs.unc.edu`（PDF 首页；仅记录，不用于发信）；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：(IA)^3 / T-Few 三作 → serves **posttrain / SLM / zhulong / harness / pretrain**；未发信：仅 2022 旧邮箱、无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2205.05638v1` 404）⇒ 不发信。 |
+
+### 2622. Jay Mohta（待跟踪（只建档）· (IA)^3 / T-Few #1297 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jay Mohta（`语言=英文(判据=印度姓名族属 + 美国 UNC Chapel Hill 机构)；未发信`） |
+| 机构 | 论文时 Department of Computer Science, University of North Carolina at Chapel Hill (United States)〔PDF 首页〕；现况未核 |
+| 代表论文 | Few-Shot Parameter-Efficient Fine-Tuning is Better and Cheaper than In-Context Learning（**#1297** 四作；NeurIPS 2022 pp.1950–1965，DOI `10.52202/068431-0142`，arXiv:2205.05638v2） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：(IA)^3 / T-Few 四作 → serves **posttrain / SLM / zhulong / harness / pretrain**；未发信：PDF 无明文邮箱、无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2205.05638v1` 404）⇒ 不发信。 |
+
+### 2623. Tenghao Huang（待跟踪（只建档）· (IA)^3 / T-Few #1297 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tenghao Huang（`语言=中文(判据=华人/拼音姓名族属 + 美国 UNC Chapel Hill 机构)；未发信`） |
+| 机构 | 论文时 Department of Computer Science, University of North Carolina at Chapel Hill (United States)〔PDF 首页〕；现况未核 |
+| 代表论文 | Few-Shot Parameter-Efficient Fine-Tuning is Better and Cheaper than In-Context Learning（**#1297** 五作；NeurIPS 2022 pp.1950–1965，DOI `10.52202/068431-0142`，arXiv:2205.05638v2） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：(IA)^3 / T-Few 五作 → serves **posttrain / SLM / zhulong / harness / pretrain**；未发信：PDF 无明文邮箱、无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2205.05638v1` 404）⇒ 不发信。 |
+
+### 2624. Mohit Bansal（待跟踪（只建档）· (IA)^3 / T-Few #1297 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mohit Bansal（`语言=英文(判据=印度姓名族属 + 美国 UNC Chapel Hill 机构)；未发信`） |
+| 机构 | 论文时 Department of Computer Science, University of North Carolina at Chapel Hill (United States)〔PDF 首页〕；现况未核 |
+| 代表论文 | Few-Shot Parameter-Efficient Fine-Tuning is Better and Cheaper than In-Context Learning（**#1297** 六作；NeurIPS 2022 pp.1950–1965，DOI `10.52202/068431-0142`，arXiv:2205.05638v2） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：(IA)^3 / T-Few 六作 → serves **posttrain / SLM / zhulong / harness / pretrain**；未发信：PDF 无明文邮箱、无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2205.05638v1` 404）⇒ 不发信。 |
+
+### 2625. Guanzhi Wang（待跟踪（只建档）· MineDojo #1298 二作（共同一作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Guanzhi Wang（`语言=中文(判据=华人/拼音姓名族属 + 美国 Caltech 机构)；未发信`） |
+| 机构 | 论文时 Caltech (United States)〔PDF 首页〕；现况未核 |
+| 代表论文 | MineDojo: Building Open-Ended Embodied Agents with Internet-Scale Knowledge（**#1298** 二作（共同一作）；NeurIPS 2022 pp.18343–18362，DOI `10.52202/068431-1333`，arXiv:2206.08853v2） |
+| 邮箱 | 2022 通讯邮箱 `guanzhi@caltech.edu`（PDF 末页；仅记录，不用于发信）；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：MineDojo 二作 → serves **harness / data / vision / posttrain / pretrain / zhulong / designflow**；未发信：仅 2022 通讯旧邮箱、无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2206.08853v1` 404）⇒ 不发信。 |
+
+### 2626. Yunfan Jiang（待跟踪（只建档）· MineDojo #1298 三作（共同一作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yunfan Jiang（`语言=中文(判据=华人/拼音姓名族属 + 美国 Stanford 机构)；未发信`） |
+| 机构 | 论文时 Stanford University (United States)〔PDF 首页〕；现况未核 |
+| 代表论文 | MineDojo: Building Open-Ended Embodied Agents with Internet-Scale Knowledge（**#1298** 三作（共同一作）；NeurIPS 2022 pp.18343–18362，DOI `10.52202/068431-1333`，arXiv:2206.08853v2） |
+| 邮箱 | 2022 通讯邮箱 `yunfanj@cs.stanford.edu`（PDF 末页；仅记录，不用于发信）；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：MineDojo 三作 → serves **harness / data / vision / posttrain / pretrain / zhulong / designflow**；未发信：仅 2022 通讯旧邮箱、无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2206.08853v1` 404）⇒ 不发信。 |
+
+### 2627. Ajay Mandlekar（待跟踪（只建档）· MineDojo #1298 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ajay Mandlekar（`语言=英文(判据=印度姓名族属 + 美国 NVIDIA 机构)；未发信`） |
+| 机构 | 论文时 NVIDIA (United States)〔PDF 首页〕；现况未核 |
+| 代表论文 | MineDojo: Building Open-Ended Embodied Agents with Internet-Scale Knowledge（**#1298** 四作；NeurIPS 2022 pp.18343–18362，DOI `10.52202/068431-1333`，arXiv:2206.08853v2） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：MineDojo 四作 → serves **harness / data / vision / posttrain / pretrain / zhulong / designflow**；未发信：PDF 无明文邮箱、无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2206.08853v1` 404）⇒ 不发信。 |
+
+### 2628. Yuncong Yang（待跟踪（只建档）· MineDojo #1298 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yuncong Yang（`语言=中文(判据=华人/拼音姓名族属 + 美国 Columbia 机构)；未发信`） |
+| 机构 | 论文时 Columbia University (United States)〔PDF 首页〕；现况未核 |
+| 代表论文 | MineDojo: Building Open-Ended Embodied Agents with Internet-Scale Knowledge（**#1298** 五作；NeurIPS 2022 pp.18343–18362，DOI `10.52202/068431-1333`，arXiv:2206.08853v2） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：MineDojo 五作 → serves **harness / data / vision / posttrain / pretrain / zhulong / designflow**；未发信：PDF 无明文邮箱、无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2206.08853v1` 404）⇒ 不发信。 |
+
+### 2629. Haoyi Zhu（待跟踪（只建档）· MineDojo #1298 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Haoyi Zhu（`语言=中文(判据=华人/拼音姓名族属 + 中国 SJTU 机构)；未发信`） |
+| 机构 | 论文时 Shanghai Jiao Tong University (China)〔PDF 首页〕；现况未核 |
+| 代表论文 | MineDojo: Building Open-Ended Embodied Agents with Internet-Scale Knowledge（**#1298** 六作；NeurIPS 2022 pp.18343–18362，DOI `10.52202/068431-1333`，arXiv:2206.08853v2） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：MineDojo 六作 → serves **harness / data / vision / posttrain / pretrain / zhulong / designflow**；未发信：PDF 无明文邮箱、无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2206.08853v1` 404）⇒ 不发信。 |
+
+### 2630. Andrew Tang（待跟踪（只建档）· MineDojo #1298 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Andrew Tang（`语言=英文(判据=英文名 + 美国 Columbia 机构；姓氏族属不确定→英文兜底)；未发信`） |
+| 机构 | 论文时 Columbia University (United States)〔PDF 首页〕；现况未核 |
+| 代表论文 | MineDojo: Building Open-Ended Embodied Agents with Internet-Scale Knowledge（**#1298** 七作；NeurIPS 2022 pp.18343–18362，DOI `10.52202/068431-1333`，arXiv:2206.08853v2） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：MineDojo 七作 → serves **harness / data / vision / posttrain / pretrain / zhulong / designflow**；未发信：PDF 无明文邮箱、无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2206.08853v1` 404）⇒ 不发信。 |
+
+### 2631. De-An Huang（待跟踪（只建档）· MineDojo #1298 八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | De-An Huang（`语言=中文(判据=华人/拼音姓名族属 + 美国 NVIDIA 机构)；未发信`） |
+| 机构 | 论文时 NVIDIA (United States)〔PDF 首页〕；现况未核 |
+| 代表论文 | MineDojo: Building Open-Ended Embodied Agents with Internet-Scale Knowledge（**#1298** 八作；NeurIPS 2022 pp.18343–18362，DOI `10.52202/068431-1333`，arXiv:2206.08853v2） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：MineDojo 八作 → serves **harness / data / vision / posttrain / pretrain / zhulong / designflow**；未发信：PDF 无明文邮箱、无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2206.08853v1` 404）⇒ 不发信。 |
