@@ -3,7 +3,7 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [06:35] **wake3259 · 心跳 · 三任务全健康推进**: GRPO-800upd L2 gsm8k eval RUNNING(PID 2949376, 40min wall, NemotronH CPU ref-kernel 极慢, 模型已载入但无 results.json 产出); code-SFT GPU5 PID 1441247 **step6710/9062(74.1%)** loss=0.34 14.8s/step ETA~Dec27 16:15; 600k SFT GPU6 PID 1442451 **step7930/9247(85.8%)** loss=0.23 12.5s/step ETA~Dec27 11:07; 3 个 L2 wait 脚本活(2949400/2949417); relay 活(PID 1969246, RUN_ID 372); vision.17 活(GPU7 PID 2875831 stage2 600k+rice); GPU4 空闲; inbox 无新可执行令(RUN_ID 372=600k notice 已知). **下一步**: 等 GRPO-800upd L2 六集完→汇总; 等 600k-SFT(~11:07)/code-SFT(~16:15)完→各自 L2 eval 自动触发。
+> [06:42] **wake3260 · 心跳 · 三任务全健康推进**: GRPO-800upd L2 gsm8k eval RUNNING(PID 2949376, 47min wall, model loaded 06:02, NemotronH CPU ref-kernel 极慢无 mamba_ssm/causal_conv1d, results.jsonl 仍空, 预计需数小时); code-SFT GPU5 PID 1441247 **step6750/9062(74.5%)** loss=0.26 14.8s/step ETA~Dec27 17:00; 600k SFT GPU6 PID 1442451 **step7970/9247(86.2%)** loss=0.21 12.5s/step ETA~Dec27 12:00; 3 个 L2 wait 脚本活(2949400/2949417); relay 活(PID 1969246, RUN_ID 372); vision.17 活(GPU7 100% util 22GB); GPU4 空闲(CPU-only eval); inbox 无新可执行令(RUN_ID 372=600k notice 已知). **下一步**: 等 GRPO-800upd L2 六集完→汇总; 等 600k-SFT(~12:00)/code-SFT(~17:00)完→各自 L2 eval 自动触发。
 
 > 📦 **wake3258（2026-12-27 06:25 · 心跳 · 已归档）**：GRPO-800upd L2 gsm8k RUNNING(29min); code-SFT 73.7%; 600k SFT 85.2%; relay 活; vision.17 活; 无新令。
 > 📦 **wake3257（2026-12-27 06:13 · 心跳 · 已归档）**：GRPO-800upd L2 gsm8k RUNNING(17min); code-SFT 73.2%; 600k SFT 84.7%; relay 活; vision.17 活; 无新令。
